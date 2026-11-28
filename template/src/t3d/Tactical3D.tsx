@@ -32,6 +32,9 @@ type Timed = {from: Anchor; to?: Anchor};
 type ScreenItem = Timed & ({type: 'title'; lines: string[]; y?: number; size?: number; gold?: number[]; sub?: string; reveal?: 'mask' | 'block'; hold?: number; noOut?: boolean} | {type: 'stamp'; text: string; y?: number; tone?: 'gold' | 'white'; badge?: string; /** fully on from its first frame (hook frame 0: no fade-in) */ instant?: boolean} | {type: 'pin'; player: string; text: string; tone?: 'gold' | 'red' | 'white'; dy?: number; z?: number; size?: number} | {type: 'freeze'; label?: string} | {type: 'rewind'} | {type: 'logo'; big?: boolean; y?: number; width?: number} | {type: 'grade'} | {type: 'scrim'; opacity?: number} | {type: 'step'; n: number; text: string; y?: number} | {type: 'counter'; steps: Anchor[]; total?: number; y?: number; base?: number} | {type: 'stepCount'; player: string; labels: string[]; y?: number; gatherLabel?: boolean}
   /** 2026-11-19 (Spain PnR 2.0): frame dims around one player; small read chip; punch-in / whip on the 3D layer; flash */
   | {type: 'focus'; player: string; r?: number; strength?: number; z?: number} | {type: 'hud'; tag: string; text: string; y?: number}
+  /** 2026-11-28 (Shuffle Cut V2, opt-in): selective depth of field: a soft blur of the 3D layer above and below a focus
+   *  band that follows one player (or a fixed y); list it BEFORE titles so they stay sharp */
+  | {type: 'dof'; player?: string; y?: number; band?: number; amount?: number; z?: number}
   /** 2026-11-19 (catch fix): DIAGNOSTIC ONLY, never in a delivered episode: ball phase, owner, play time and a label */
   | {type: 'debugPhase'; label?: string}
   | {type: 'punch'; amount?: number} | {type: 'whip'; amount?: number; dir?: number} | {type: 'flash'; color?: string; strength?: number}
@@ -434,6 +437,19 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
             const p = posAt(play.tracks[s.player], Math.max(0, Math.min(play.duration, pt))) as V2;
             const q = proj([p[0], p[1], s.z ?? 1.1]);
             return q.visible ? <FocusVignette key={i} x={q.x} y={q.y} age={s.age} dur={s.dur} r={s.r} strength={s.strength} /> : null;
+          }
+          case 'dof': {
+            let y = s.y ?? 960;
+            if (s.player) {
+              const p = posAt(play.tracks[s.player], Math.max(0, Math.min(play.duration, pt))) as V2;
+              const q = proj([p[0], p[1], s.z ?? 1.0]);
+              if (q.visible) y = q.y;
+            }
+            const band = s.band ?? 430;
+            const amt = (s.amount ?? 3) * Math.max(0, Math.min(1, s.age / 0.3, (s.dur - s.age) / 0.3));
+            if (amt < 0.05) return null;
+            const m = `linear-gradient(to bottom, #000 0px, #000 ${Math.round(y - band)}px, transparent ${Math.round(y - band * 0.4)}px, transparent ${Math.round(y + band * 0.4)}px, #000 ${Math.round(y + band)}px, #000 100%)`;
+            return <AbsoluteFill key={i} style={{backdropFilter: `blur(${amt.toFixed(2)}px)`, WebkitBackdropFilter: `blur(${amt.toFixed(2)}px)`, maskImage: m, WebkitMaskImage: m}} />;
           }
           case 'hud':
             return <TacticalHUD key={i} tag={s.tag} text={s.text} age={s.age} dur={s.dur} y={s.y} />;

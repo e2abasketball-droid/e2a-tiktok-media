@@ -18,6 +18,9 @@ CAMS = {  # orbit rigs (engine coordinates): target, dist, pitch (0 = straight d
     "side": {"type": "orbit", "target": [0.0, 5.0, 0.6], "dist": 15.0, "pitch": 64, "yaw": -90, "fov": 70},
     # 2026-11-28 Shuffle Cut: the whole half court from the top of the key to the baseline (action at y 1.5-10.5)
     "half": {"type": "orbit", "target": [0.0, 5.8, 0.0], "dist": 17.0, "pitch": 46, "yaw": 0, "fov": 46},
+    # 2026-11-28 Shuffle Cut V2: tighter fixed view (all ten still in frame) and a fixed low view on the screen + cut
+    "half2": {"type": "orbit", "target": [0.4, 5.9, 0.0], "dist": 14.2, "pitch": 50, "yaw": 0, "fov": 46},
+    "screen": {"type": "orbit", "target": [1.9, 5.6, 0.9], "dist": 8.5, "pitch": 70, "yaw": -35, "fov": 50},
 }
 
 ap = argparse.ArgumentParser()

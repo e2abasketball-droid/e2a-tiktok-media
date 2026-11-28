@@ -372,6 +372,9 @@ const bodyAt0 = (clip: Clip32, play: Play, id: string, c: RigC, t: number): Body
   const inAir = !!clip.shot && t > clip.shot.t0 && t < clip.shot.t1;
   // leg-reach cap: how far a supporting leg pulls the pelvis down at time x. On the ground it is low-passed over
   // +-0.12 s (Gaussian): a hard cap that releases at lift-off popped the pelvis up to 19 cm in 3 frames (QC, 2.78 s)
+  // opt-in play.motionTune (2026-11-28, Shuffle Cut V2): capLeg = leg-reach margin, capSupport = support ramp of the
+  // cap; a tighter reach keeps the push-off knee from locking straight for 1-2 frames (leg_overreach 0.999)
+  const TUNE = (play as Play & {motionTune?: {capLeg?: number; capSupport?: number}}).motionTune ?? {};
   const capDrop = (x: number, pz0: number, fs: [FootState, FootState], pc: V3, air: boolean) => {
     let z = pz0;
     for (let i = 0; i < 2; i++) {
@@ -380,10 +383,10 @@ const bodyAt0 = (clip: Clip32, play: Play, id: string, c: RigC, t: number): Body
       const side = i === 0 ? -1 : 1;
       const hp = add(pc, mul(right(hipYaw), side * c.hipHalf));
       const dh = Math.hypot(hp[0] - f.ankle[0], hp[1] - f.ankle[1]);
-      const L = c.legLen * 0.955; // margin for the mesh hip joint (pelvis tilt / width), so the mesh reach guard stays idle
+      const L = c.legLen * (air ? 0.955 : (TUNE.capLeg ?? 0.955)); // margin for the mesh hip joint (pelvis tilt / width), so the mesh reach guard stays idle
       const zmax = f.ankle[2] + Math.sqrt(Math.max(0, L * L - dh * dh)) + (air ? 0 : (1 - f.support) * 0.3);
       const over = z - (zmax - 0.02);
-      const w = air ? 1 : smooth(f.support / 0.35);
+      const w = air ? 1 : smooth(f.support / (TUNE.capSupport ?? 0.35));
       if (over > 0) z = lerp(z, zmax - 0.02 + 0.02 * (1 - Math.exp(-over / 0.02)), w);
     }
     return pz0 - z;
