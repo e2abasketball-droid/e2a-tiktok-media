@@ -21,6 +21,10 @@ CAMS = {  # orbit rigs (engine coordinates): target, dist, pitch (0 = straight d
     # 2026-11-28 Shuffle Cut V2: tighter fixed view (all ten still in frame) and a fixed low view on the screen + cut
     "half2": {"type": "orbit", "target": [0.4, 5.9, 0.0], "dist": 14.2, "pitch": 50, "yaw": 0, "fov": 46},
     "screen": {"type": "orbit", "target": [1.9, 5.6, 0.9], "dist": 8.5, "pitch": 70, "yaw": -35, "fov": 50},
+    # 2026-11-28 The Hidden Layup (BLOB): the thrower behind the endline (owner y -1.1) to the top right (owner (2.6, 9.0))
+    # and the right corner (owner x 6.9 = engine -6.9); all ten players in frame
+    "blob": {"type": "orbit", "target": [-1.9, 4.0, 0.0], "dist": 15.8, "pitch": 48, "yaw": 0, "fov": 50},
+    "blobscreen": {"type": "orbit", "target": [-1.6, 4.6, 0.9], "dist": 9.0, "pitch": 66, "yaw": 25, "fov": 50},
 }
 
 ap = argparse.ArgumentParser()
