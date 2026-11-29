@@ -1,0 +1,15 @@
+{"episode": "E2A Sports: The Hidden Layup V3 (BLOB box, screen the screener)", "narrator": "E2A standard (Nathaniel, eleven_v4) - tools/narrator.py",
+ "hooks_considered": {
+   "A": "Watch how number four gets wide open.",
+   "B": "Two screens. One defender. No way back.",
+   "C": "His defender was right there... and then he wasn't.",
+   "chosen": "A. The hook shot shows O4 free with X4 trailing, and A names exactly what to watch (concrete image, no claim we cannot prove). E2A data (hub docs/content-intelligence/ganchos.md, snapshot 2026-11-28, low confidence): numeric-contrast hooks like B retain well (72 %) but are already overused on the account; C is relatable but vaguer about who to watch."},
+ "lines": [["tag:urgent, intriguing", "Watch how number four gets wide open."],
+           ["tag:quick, confident", "Box set. Four sets the first screen."],
+           ["tag:measured, confident", "One cuts to the corner, and his defender follows."],
+           ["tag:low, building suspense", "But the real target is the screener."],
+           ["tag:building intensity", "Now five screens for four."],
+           ["tag:excited, energetic reveal", "His defender runs into five... and has to take the long way around!"],
+           ["tag:fast payoff", "Four is already at the rim. One pass. Easy finish."],
+           ["tag:calm, authoritative", "That's screen the screener."],
+           ["tag:punchy", "The first screen sets up the second."]]}

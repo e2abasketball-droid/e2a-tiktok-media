@@ -1,0 +1,2387 @@
+{
+ "schema": "e2a-tactical-play/1",
+ "id": "e2a_hidden_layup_v3",
+ "episode": "The Hidden Layup V3: box BLOB, screen the screener",
+ "status": "CANONICAL V3 (owner brief 2026-11-28 23:55Z). Every render, replay and graphic of V3 is generated from this file.",
+ "reference": {
+  "file": "WhatsApp Video 2026-11-28 at 23.39.04.mp4",
+  "available": true,
+  "frames": "576x1024, 13.37 s, inspected at 4 fps",
+  "note": "Uploaded 2026-11-28 after the first pass. Class A (observed, from its overhead diagram): box set, O3 inbounds from the right of the basket; O4 steps up and screens on the basket side of O1; O1 curls to the right corner; O2 clears to the top right; O5 crosses the lane and screens O4's defender; O4 curls over the top of O5 and dives to the left of the rim; O3 passes across under the basket for the layup. Class B/C: the defence (live footage too small to read), all timings, the exact spots. Watermarked third-party clip: used only as a coaching reference, nothing copied."
+ },
+ "originality": "Original E2A 5v5 possession. Coaching principles only; no copied diagrams, footage or graphics.",
+ "principle_sources": [
+  "FIBA Official Basketball Rules 2024, art. 17 Throw-in (thrower out of bounds, 5 s release, may not touch the court before the release)",
+  "FIBA Official Basketball Rules 2024, art. 33.7 Screening: legal and illegal (stationary, both feet, cylinder; one normal step outside vision; 1-2 steps vs a moving opponent)",
+  "FIBA WABC Coaching Manual: box set out of bounds, screen the screener (the first screener becomes the second option)",
+  "Coach's Clipboard / Breakthrough Basketball: BLOB box plays, the first screen must look real to draw the help"
+ ],
+ "coordinates": {
+  "system": "owner",
+  "origin": "centre of the attacking endline",
+  "x": "lateral metres; negative = LEFT of the overhead diagram (basket at the top)",
+  "y": "metres from the endline toward half court",
+  "hoop": [
+   0,
+   1.575,
+   3.05
+  ],
+  "units": "player centres",
+  "engine_mapping": "engine x = -owner x, engine y = owner y, engine t = owner t + engine_offset_s",
+  "engine_offset_s": 0.6
+ },
+ "anchors_brief": {
+  "O1": [
+   2.25,
+   5.65
+  ],
+  "O2": [
+   -2.25,
+   5.65
+  ],
+  "O3": [
+   3.0,
+   -1.1
+  ],
+  "O4": [
+   2.15,
+   2.8
+  ],
+  "O5": [
+   -2.15,
+   2.8
+  ],
+  "X1": [
+   2.8,
+   5.1
+  ],
+  "X2": [
+   -2.7,
+   5.1
+  ],
+  "X3": [
+   4.3,
+   1.1
+  ],
+  "X4": [
+   2.75,
+   3.4
+  ],
+  "X5": [
+   -1.25,
+   3.25
+  ]
+ },
+ "anchors_T0": {
+  "O1": [
+   2.25,
+   5.65
+  ],
+  "O2": [
+   -2.25,
+   5.65
+  ],
+  "O3": [
+   3.0,
+   -1.1
+  ],
+  "O4": [
+   2.15,
+   2.8
+  ],
+  "O5": [
+   -2.15,
+   2.8
+  ],
+  "X1": [
+   2.8,
+   5.1
+  ],
+  "X2": [
+   -2.7,
+   5.1
+  ],
+  "X3": [
+   4.3,
+   1.1
+  ],
+  "X4": [
+   2.75,
+   3.4
+  ],
+  "X5": [
+   -1.25,
+   3.25
+  ]
+ },
+ "designed_spots": {
+  "O1_jab": [
+   1.7,
+   6.3
+  ],
+  "screen1_spot_O4": [
+   3.2,
+   5.12
+  ],
+  "O1_brush": [
+   3.68,
+   5.66
+  ],
+  "O1_wing": [
+   6.9,
+   2.4
+  ],
+  "O4_sell": [
+   3.45,
+   5.42
+  ],
+  "screen2_spot_O5": [
+   1.22,
+   4.55
+  ],
+  "O4_brush": [
+   1.3,
+   5.25
+  ],
+  "O4_catch": [
+   -1.35,
+   2.7
+  ],
+  "O4_release": [
+   -0.85,
+   2.05
+  ],
+  "O4_landing": [
+   -0.62,
+   1.72
+  ],
+  "O2_clear": [
+   2.6,
+   9.0
+  ]
+ },
+ "timeline_owner_s": {
+  "start": -0.6,
+  "k0": 0.0,
+  "o4_go": -0.6,
+  "o1_jab": 0.23,
+  "k1": 1.25,
+  "screen1_set": 1.25,
+  "o1_plant": 1.42,
+  "x1_contact": 2.02,
+  "o1_brush": 2.12,
+  "o2_go": 1.27,
+  "o5_go": 1.1,
+  "screen1_release": 2.25,
+  "k2": 2.25,
+  "screen2_set": 2.62,
+  "k3": 2.62,
+  "o4_sell": 2.62,
+  "o4_plant": 2.85,
+  "x4_react": 3.05,
+  "brush2": 3.5,
+  "x4_contact": 3.4,
+  "k4": 3.5,
+  "x4_over": 3.65,
+  "screen2_release": 3.75,
+  "rel": 4.0,
+  "k5": 4.0,
+  "catch": 4.45,
+  "k6": 4.45,
+  "lay": 4.95,
+  "k7": 4.95,
+  "make": 5.41,
+  "end": 6.0
+ },
+ "players": [
+  {
+   "id": "O1",
+   "team": "O",
+   "role": "Right elbow: first-screen beneficiary; jab, exits over O4 to the right perimeter (the apparent first option)"
+  },
+  {
+   "id": "O2",
+   "team": "O",
+   "role": "Left elbow: clears to the top / right of the key (spacing, keeps X2 away)"
+  },
+  {
+   "id": "O3",
+   "team": "O",
+   "role": "Inbounder out of bounds right of the basket; reads both screens, passes to O4"
+  },
+  {
+   "id": "O4",
+   "team": "O",
+   "role": "Right block: FIRST screener (for O1), then uses O5's screen and scores (the hidden layup)"
+  },
+  {
+   "id": "O5",
+   "team": "O",
+   "role": "Left block: SECOND screener (screens O4's defender X4)"
+  },
+  {
+   "id": "X1",
+   "team": "X",
+   "guards": "O1",
+   "role": "Follows O1, runs into the first screen, trails to the wing"
+  },
+  {
+   "id": "X2",
+   "team": "X",
+   "guards": "O2",
+   "role": "Follows O2's clear, help side"
+  },
+  {
+   "id": "X3",
+   "team": "X",
+   "guards": "O3",
+   "role": "On the court facing the thrower, shades the right outlet"
+  },
+  {
+   "id": "X4",
+   "team": "X",
+   "guards": "O4",
+   "role": "Stays home on O4 (no help on O1); runs into O5's screen, has to go over the top, the long way"
+  },
+  {
+   "id": "X5",
+   "team": "X",
+   "guards": "O5",
+   "role": "Stays with O5 on his basket side (closes the low route), no switch"
+  }
+ ],
+ "keyframes": [
+  {
+   "k": "K0",
+   "t": 0.0,
+   "what": "Initial box: O3 has the ball out of bounds, O1/O2 at the elbows, O4/O5 on the blocks",
+   "ball_owner": "O3",
+   "screen_state": "none",
+   "defensive_reaction": "none (formation)",
+   "players": {
+    "O1": {
+     "pos": [
+      2.25,
+      5.65
+     ],
+     "root_velocity": [
+      -0.001,
+      -0.001
+     ],
+     "speed": 0.001,
+     "state": "set (alive)",
+     "assignment": "offence"
+    },
+    "O2": {
+     "pos": [
+      -2.25,
+      5.65
+     ],
+     "root_velocity": [
+      0.001,
+      -0.001
+     ],
+     "speed": 0.001,
+     "state": "set",
+     "assignment": "offence"
+    },
+    "O3": {
+     "pos": [
+      3,
+      -1.1
+     ],
+     "root_velocity": [
+      -0.001,
+      0.001
+     ],
+     "speed": 0.001,
+     "state": "holding (out of bounds)",
+     "assignment": "offence"
+    },
+    "O4": {
+     "pos": [
+      2.15,
+      2.8
+     ],
+     "root_velocity": [
+      1.262,
+      0.295
+     ],
+     "speed": 1.296,
+     "state": "set",
+     "assignment": "offence"
+    },
+    "O5": {
+     "pos": [
+      -2.15,
+      2.8
+     ],
+     "root_velocity": [
+      0.001,
+      0.001
+     ],
+     "speed": 0.001,
+     "state": "set",
+     "assignment": "offence"
+    },
+    "X1": {
+     "pos": [
+      2.8,
+      5.1
+     ],
+     "root_velocity": [
+      -0.001,
+      0.001
+     ],
+     "speed": 0.001,
+     "state": "stance (basket side)",
+     "assignment": "guards O1"
+    },
+    "X2": {
+     "pos": [
+      -2.7,
+      5.1
+     ],
+     "root_velocity": [
+      0.001,
+      0.001
+     ],
+     "speed": 0.001,
+     "state": "stance",
+     "assignment": "guards O2"
+    },
+    "X3": {
+     "pos": [
+      4.3,
+      1.1
+     ],
+     "root_velocity": [
+      -0.0,
+      -0.001
+     ],
+     "speed": 0.001,
+     "state": "pressure stance (in court)",
+     "assignment": "guards O3"
+    },
+    "X4": {
+     "pos": [
+      2.75,
+      3.4
+     ],
+     "root_velocity": [
+      -0.001,
+      0.001
+     ],
+     "speed": 0.001,
+     "state": "stance",
+     "assignment": "guards O4"
+    },
+    "X5": {
+     "pos": [
+      -1.25,
+      3.25
+     ],
+     "root_velocity": [
+      0.001,
+      0.001
+     ],
+     "speed": 0.001,
+     "state": "stance",
+     "assignment": "guards O5"
+    }
+   }
+  },
+  {
+   "k": "K1",
+   "t": 1.25,
+   "what": "FIRST screen set: O4 stationary on the basket side of O1, behind X1; X4 stays home, lane side of O4",
+   "ball_owner": "O3",
+   "screen_state": "screen 1 SET (O4 on X1)",
+   "defensive_reaction": "X1 follows O1's jab up; X4 stays home, lane side of O4",
+   "players": {
+    "O1": {
+     "pos": [
+      1.7,
+      6.3
+     ],
+     "root_velocity": [
+      0,
+      0
+     ],
+     "speed": 0.0,
+     "state": "end of jab (plant)",
+     "assignment": "offence"
+    },
+    "O2": {
+     "pos": [
+      -2.25,
+      5.65
+     ],
+     "root_velocity": [
+      0,
+      0
+     ],
+     "speed": 0.0,
+     "state": "set",
+     "assignment": "offence"
+    },
+    "O3": {
+     "pos": [
+      3,
+      -1.1
+     ],
+     "root_velocity": [
+      0,
+      0
+     ],
+     "speed": 0.0,
+     "state": "holding, reading",
+     "assignment": "offence"
+    },
+    "O4": {
+     "pos": [
+      3.2,
+      5.12
+     ],
+     "root_velocity": [
+      -0.003,
+      0.03
+     ],
+     "speed": 0.03,
+     "state": "FIRST SCREEN SET (stationary)",
+     "assignment": "offence"
+    },
+    "O5": {
+     "pos": [
+      -2.063,
+      2.937
+     ],
+     "root_velocity": [
+      1.106,
+      1.678
+     ],
+     "speed": 2.009,
+     "state": "set",
+     "assignment": "offence"
+    },
+    "X1": {
+     "pos": [
+      2.15,
+      5.75
+     ],
+     "root_velocity": [
+      0,
+      0
+     ],
+     "speed": 0.0,
+     "state": "followed O1 up (basket side)",
+     "assignment": "guards O1"
+    },
+    "X2": {
+     "pos": [
+      -2.7,
+      5.1
+     ],
+     "root_velocity": [
+      0,
+      0
+     ],
+     "speed": 0.0,
+     "state": "stance",
+     "assignment": "guards O2"
+    },
+    "X3": {
+     "pos": [
+      3.886,
+      0.775
+     ],
+     "root_velocity": [
+      -0.841,
+      -0.661
+     ],
+     "speed": 1.069,
+     "state": "shading the right outlet",
+     "assignment": "guards O3"
+    },
+    "X4": {
+     "pos": [
+      2.35,
+      4.4
+     ],
+     "root_velocity": [
+      -0.0,
+      0.009
+     ],
+     "speed": 0.009,
+     "state": "home on O4, lane side",
+     "assignment": "guards O4"
+    },
+    "X5": {
+     "pos": [
+      -1.25,
+      3.25
+     ],
+     "root_velocity": [
+      0.024,
+      0.0
+     ],
+     "speed": 0.024,
+     "state": "stance",
+     "assignment": "guards O5"
+    }
+   }
+  },
+  {
+   "k": "K2",
+   "t": 2.25,
+   "what": "First action complete: O1 curls to the right corner, X1 trails; O4 releases, X4 still on him",
+   "ball_owner": "O3",
+   "screen_state": "screen 1 released; O5 approaching",
+   "defensive_reaction": "X1 runs into the first screen and trails O1; X4 does NOT help on O1, he stays on O4",
+   "players": {
+    "O1": {
+     "pos": [
+      4.194,
+      5.325
+     ],
+     "root_velocity": [
+      4.049,
+      -2.5
+     ],
+     "speed": 4.759,
+     "state": "curling to the corner",
+     "assignment": "offence"
+    },
+    "O2": {
+     "pos": [
+      -0.365,
+      7.261
+     ],
+     "root_velocity": [
+      4.044,
+      2.702
+     ],
+     "speed": 4.863,
+     "state": "clearing",
+     "assignment": "offence"
+    },
+    "O3": {
+     "pos": [
+      3,
+      -1.1
+     ],
+     "root_velocity": [
+      0,
+      0
+     ],
+     "speed": 0.0,
+     "state": "holding",
+     "assignment": "offence"
+    },
+    "O4": {
+     "pos": [
+      3.2,
+      5.12
+     ],
+     "root_velocity": [
+      0.014,
+      0.019
+     ],
+     "speed": 0.024,
+     "state": "releasing the screen",
+     "assignment": "offence"
+    },
+    "O5": {
+     "pos": [
+      0.653,
+      4.506
+     ],
+     "root_velocity": [
+      3.437,
+      0.593
+     ],
+     "speed": 3.488,
+     "state": "crossing to the second screen",
+     "assignment": "offence"
+    },
+    "X1": {
+     "pos": [
+      3.031,
+      5.763
+     ],
+     "root_velocity": [
+      1.545,
+      1.516
+     ],
+     "speed": 2.165,
+     "state": "trailing over the top",
+     "assignment": "guards O1"
+    },
+    "X2": {
+     "pos": [
+      -1.174,
+      6.294
+     ],
+     "root_velocity": [
+      3.577,
+      2.51
+     ],
+     "speed": 4.37,
+     "state": "following O2",
+     "assignment": "guards O2"
+    },
+    "X3": {
+     "pos": [
+      3.6,
+      0.55
+     ],
+     "root_velocity": [
+      0,
+      0
+     ],
+     "speed": 0.0,
+     "state": "shading the outlet",
+     "assignment": "guards O3"
+    },
+    "X4": {
+     "pos": [
+      2.35,
+      4.4
+     ],
+     "root_velocity": [
+      0,
+      0
+     ],
+     "speed": 0.0,
+     "state": "home on O4 (basket side)",
+     "assignment": "guards O4"
+    },
+    "X5": {
+     "pos": [
+      0.45,
+      3.8
+     ],
+     "root_velocity": [
+      2.016,
+      0.413
+     ],
+     "speed": 2.058,
+     "state": "sliding with O5",
+     "assignment": "guards O5"
+    }
+   }
+  },
+  {
+   "k": "K3",
+   "t": 2.62,
+   "what": "SECOND screen set: O5 stationary in X4's slide lane, X5 under him; O4 sells a pop, X4 shifts with him",
+   "ball_owner": "O3",
+   "screen_state": "screen 2 SET (O5 in X4's slide lane)",
+   "defensive_reaction": "X4 shifts with O4's sell (basket side); X5 sits under O5",
+   "players": {
+    "O1": {
+     "pos": [
+      5.542,
+      4.138
+     ],
+     "root_velocity": [
+      3.157,
+      -3.862
+     ],
+     "speed": 4.988,
+     "state": "corner",
+     "assignment": "offence"
+    },
+    "O2": {
+     "pos": [
+      1.234,
+      8.241
+     ],
+     "root_velocity": [
+      4.189,
+      2.415
+     ],
+     "speed": 4.835,
+     "state": "top right",
+     "assignment": "offence"
+    },
+    "O3": {
+     "pos": [
+      3,
+      -1.1
+     ],
+     "root_velocity": [
+      0,
+      0
+     ],
+     "speed": 0.0,
+     "state": "reading",
+     "assignment": "offence"
+    },
+    "O4": {
+     "pos": [
+      3.36,
+      5.33
+     ],
+     "root_velocity": [
+      0.014,
+      0.019
+     ],
+     "speed": 0.024,
+     "state": "selling the pop",
+     "assignment": "offence"
+    },
+    "O5": {
+     "pos": [
+      1.22,
+      4.55
+     ],
+     "root_velocity": [
+      0.009,
+      -0.004
+     ],
+     "speed": 0.01,
+     "state": "SECOND SCREEN SET (stationary)",
+     "assignment": "offence"
+    },
+    "X1": {
+     "pos": [
+      3.909,
+      5.664
+     ],
+     "root_velocity": [
+      2.969,
+      -1.885
+     ],
+     "speed": 3.517,
+     "state": "with O1",
+     "assignment": "guards O1"
+    },
+    "X2": {
+     "pos": [
+      0.312,
+      7.249
+     ],
+     "root_velocity": [
+      4.181,
+      2.506
+     ],
+     "speed": 4.874,
+     "state": "with O2",
+     "assignment": "guards O2"
+    },
+    "X3": {
+     "pos": [
+      3.6,
+      0.55
+     ],
+     "root_velocity": [
+      0,
+      0
+     ],
+     "speed": 0.0,
+     "state": "pressure",
+     "assignment": "guards O3"
+    },
+    "X4": {
+     "pos": [
+      2.45,
+      4.52
+     ],
+     "root_velocity": [
+      0,
+      0
+     ],
+     "speed": 0.0,
+     "state": "shifts with O4 (basket side, ~1.1 m)",
+     "assignment": "guards O4"
+    },
+    "X5": {
+     "pos": [
+      1,
+      3.82
+     ],
+     "root_velocity": [
+      0.027,
+      -0.003
+     ],
+     "speed": 0.027,
+     "state": "under O5 (basket side)",
+     "assignment": "guards O5"
+    }
+   }
+  },
+  {
+   "k": "K4",
+   "t": 3.5,
+   "what": "O4 bursts over the top of O5; X4 slides left and runs into O5 (X5 closes the low route)",
+   "ball_owner": "O3",
+   "screen_state": "screen 2 set, X4 in contact",
+   "defensive_reaction": "X4 slides left on the basket side and runs into O5; the low route is closed by X5",
+   "players": {
+    "O1": {
+     "pos": [
+      6.9,
+      2.4
+     ],
+     "root_velocity": [
+      0,
+      0
+     ],
+     "speed": 0.0,
+     "state": "corner",
+     "assignment": "offence"
+    },
+    "O2": {
+     "pos": [
+      2.6,
+      9
+     ],
+     "root_velocity": [
+      0,
+      0
+     ],
+     "speed": 0.0,
+     "state": "top right",
+     "assignment": "offence"
+    },
+    "O3": {
+     "pos": [
+      3,
+      -1.1
+     ],
+     "root_velocity": [
+      0,
+      0
+     ],
+     "speed": 0.0,
+     "state": "reading the cut",
+     "assignment": "offence"
+    },
+    "O4": {
+     "pos": [
+      1.3,
+      5.25
+     ],
+     "root_velocity": [
+      -5.13,
+      -1.329
+     ],
+     "speed": 5.299,
+     "state": "BURST over the top of O5",
+     "assignment": "offence"
+    },
+    "O5": {
+     "pos": [
+      1.22,
+      4.55
+     ],
+     "root_velocity": [
+      0,
+      0
+     ],
+     "speed": 0.0,
+     "state": "screen (stationary, contact)",
+     "assignment": "offence"
+    },
+    "X1": {
+     "pos": [
+      6.047,
+      3.056
+     ],
+     "root_velocity": [
+      1.392,
+      -1.94
+     ],
+     "speed": 2.388,
+     "state": "with O1",
+     "assignment": "guards O1"
+    },
+    "X2": {
+     "pos": [
+      2.25,
+      8.35
+     ],
+     "root_velocity": [
+      0,
+      0
+     ],
+     "speed": 0.0,
+     "state": "with O2",
+     "assignment": "guards O2"
+    },
+    "X3": {
+     "pos": [
+      3.6,
+      0.55
+     ],
+     "root_velocity": [
+      0,
+      0
+     ],
+     "speed": 0.0,
+     "state": "pressure",
+     "assignment": "guards O3"
+    },
+    "X4": {
+     "pos": [
+      1.819,
+      4.681
+     ],
+     "root_velocity": [
+      -0.218,
+      0.829
+     ],
+     "speed": 0.857,
+     "state": "CONTACT with O5 (slide lane closed)",
+     "assignment": "guards O4"
+    },
+    "X5": {
+     "pos": [
+      1,
+      3.82
+     ],
+     "root_velocity": [
+      0,
+      0
+     ],
+     "speed": 0.0,
+     "state": "closes the low route, looks at O4",
+     "assignment": "guards O5"
+    }
+   }
+  },
+  {
+   "k": "K5",
+   "t": 4.0,
+   "what": "X4 goes over the top, the long way; O4 dives to the left of the rim; O3 releases the throw-in",
+   "ball_owner": "O3 (release)",
+   "screen_state": "screen 2 released, X4 rerouted over the top",
+   "defensive_reaction": "X4 plants, backs up and goes over the top (the long way); X5 stays with O5",
+   "players": {
+    "O1": {
+     "pos": [
+      6.9,
+      2.4
+     ],
+     "root_velocity": [
+      0,
+      0
+     ],
+     "speed": 0.0,
+     "state": "corner",
+     "assignment": "offence"
+    },
+    "O2": {
+     "pos": [
+      2.6,
+      9
+     ],
+     "root_velocity": [
+      0,
+      0
+     ],
+     "speed": 0.0,
+     "state": "top right",
+     "assignment": "offence"
+    },
+    "O3": {
+     "pos": [
+      3,
+      -1.1
+     ],
+     "root_velocity": [
+      0,
+      0
+     ],
+     "speed": 0.0,
+     "state": "PASS release",
+     "assignment": "offence"
+    },
+    "O4": {
+     "pos": [
+      -0.635,
+      3.822
+     ],
+     "root_velocity": [
+      -2.45,
+      -3.748
+     ],
+     "speed": 4.477,
+     "state": "diving to the rim",
+     "assignment": "offence"
+    },
+    "O5": {
+     "pos": [
+      1.563,
+      4.717
+     ],
+     "root_velocity": [
+      2.379,
+      1.158
+     ],
+     "speed": 2.646,
+     "state": "popping to the elbow",
+     "assignment": "offence"
+    },
+    "X1": {
+     "pos": [
+      6.25,
+      2.75
+     ],
+     "root_velocity": [
+      0,
+      0
+     ],
+     "speed": 0.0,
+     "state": "with O1",
+     "assignment": "guards O1"
+    },
+    "X2": {
+     "pos": [
+      2.25,
+      8.35
+     ],
+     "root_velocity": [
+      0,
+      0
+     ],
+     "speed": 0.0,
+     "state": "with O2",
+     "assignment": "guards O2"
+    },
+    "X3": {
+     "pos": [
+      3.6,
+      0.55
+     ],
+     "root_velocity": [
+      0,
+      0
+     ],
+     "speed": 0.0,
+     "state": "reacting to the pass",
+     "assignment": "guards O3"
+    },
+    "X4": {
+     "pos": [
+      0.991,
+      5.273
+     ],
+     "root_velocity": [
+      -3.704,
+      -0.432
+     ],
+     "speed": 3.73,
+     "state": "over the top, the long way",
+     "assignment": "guards O4"
+    },
+    "X5": {
+     "pos": [
+      1.006,
+      3.825
+     ],
+     "root_velocity": [
+      0.391,
+      0.313
+     ],
+     "speed": 0.501,
+     "state": "with O5 (no switch)",
+     "assignment": "guards O5"
+    }
+   }
+  },
+  {
+   "k": "K6",
+   "t": 4.45,
+   "what": "O4 catches in motion left of the rim, X4 two steps behind",
+   "ball_owner": "O4",
+   "screen_state": "none",
+   "defensive_reaction": "X4 two steps behind; X5 with O5",
+   "players": {
+    "O1": {
+     "pos": [
+      6.9,
+      2.4
+     ],
+     "root_velocity": [
+      0,
+      0
+     ],
+     "speed": 0.0,
+     "state": "corner",
+     "assignment": "offence"
+    },
+    "O2": {
+     "pos": [
+      2.6,
+      9
+     ],
+     "root_velocity": [
+      0,
+      0
+     ],
+     "speed": 0.0,
+     "state": "top right",
+     "assignment": "offence"
+    },
+    "O3": {
+     "pos": [
+      2.967,
+      -0.578
+     ],
+     "root_velocity": [
+      -0.178,
+      2.749
+     ],
+     "speed": 2.755,
+     "state": "stepping in",
+     "assignment": "offence"
+    },
+    "O4": {
+     "pos": [
+      -1.35,
+      2.7
+     ],
+     "root_velocity": [
+      -0.27,
+      -1.472
+     ],
+     "speed": 1.497,
+     "state": "CATCH (in motion)",
+     "assignment": "offence"
+    },
+    "O5": {
+     "pos": [
+      2.643,
+      5.242
+     ],
+     "root_velocity": [
+      1.583,
+      0.768
+     ],
+     "speed": 1.759,
+     "state": "outlet at the elbow",
+     "assignment": "offence"
+    },
+    "X1": {
+     "pos": [
+      6.25,
+      2.75
+     ],
+     "root_velocity": [
+      0,
+      0
+     ],
+     "speed": 0.0,
+     "state": "with O1",
+     "assignment": "guards O1"
+    },
+    "X2": {
+     "pos": [
+      2.25,
+      8.35
+     ],
+     "root_velocity": [
+      0,
+      0
+     ],
+     "speed": 0.0,
+     "state": "help side",
+     "assignment": "guards O2"
+    },
+    "X3": {
+     "pos": [
+      3.297,
+      0.839
+     ],
+     "root_velocity": [
+      -1.947,
+      1.858
+     ],
+     "speed": 2.692,
+     "state": "sinking",
+     "assignment": "guards O3"
+    },
+    "X4": {
+     "pos": [
+      -0.017,
+      4.608
+     ],
+     "root_velocity": [
+      -1.429,
+      -1.879
+     ],
+     "speed": 2.361,
+     "state": "chasing (two steps behind)",
+     "assignment": "guards O4"
+    },
+    "X5": {
+     "pos": [
+      1.85,
+      4.5
+     ],
+     "root_velocity": [
+      2.039,
+      1.634
+     ],
+     "speed": 2.613,
+     "state": "with O5",
+     "assignment": "guards O5"
+    }
+   }
+  },
+  {
+   "k": "K7",
+   "t": 4.95,
+   "what": "O4 releases the left-hand layup off the glass",
+   "ball_owner": "O4 (release)",
+   "screen_state": "none",
+   "defensive_reaction": "late contest from behind",
+   "players": {
+    "O1": {
+     "pos": [
+      6.9,
+      2.4
+     ],
+     "root_velocity": [
+      0,
+      0
+     ],
+     "speed": 0.0,
+     "state": "corner",
+     "assignment": "offence"
+    },
+    "O2": {
+     "pos": [
+      2.6,
+      9
+     ],
+     "root_velocity": [
+      0,
+      0
+     ],
+     "speed": 0.0,
+     "state": "top right",
+     "assignment": "offence"
+    },
+    "O3": {
+     "pos": [
+      2.879,
+      0.662
+     ],
+     "root_velocity": [
+      -0.118,
+      1.297
+     ],
+     "speed": 1.303,
+     "state": "in court",
+     "assignment": "offence"
+    },
+    "O4": {
+     "pos": [
+      -0.85,
+      2.05
+     ],
+     "root_velocity": [
+      1.2,
+      -1.207
+     ],
+     "speed": 1.702,
+     "state": "LAYUP release (airborne)",
+     "assignment": "offence"
+    },
+    "O5": {
+     "pos": [
+      2.946,
+      5.389
+     ],
+     "root_velocity": [
+      -0.171,
+      -0.087
+     ],
+     "speed": 0.191,
+     "state": "outlet at the elbow",
+     "assignment": "offence"
+    },
+    "X1": {
+     "pos": [
+      6.25,
+      2.75
+     ],
+     "root_velocity": [
+      0,
+      0
+     ],
+     "speed": 0.0,
+     "state": "with O1",
+     "assignment": "guards O1"
+    },
+    "X2": {
+     "pos": [
+      1.935,
+      7.965
+     ],
+     "root_velocity": [
+      -1.136,
+      -1.388
+     ],
+     "speed": 1.793,
+     "state": "help side",
+     "assignment": "guards O2"
+    },
+    "X3": {
+     "pos": [
+      2.339,
+      1.754
+     ],
+     "root_velocity": [
+      -1.052,
+      1.006
+     ],
+     "speed": 1.455,
+     "state": "sinking",
+     "assignment": "guards O3"
+    },
+    "X4": {
+     "pos": [
+      -0.697,
+      3.589
+     ],
+     "root_velocity": [
+      -0.797,
+      -1.515
+     ],
+     "speed": 1.711,
+     "state": "late contest from behind",
+     "assignment": "guards O4"
+    },
+    "X5": {
+     "pos": [
+      2.33,
+      4.887
+     ],
+     "root_velocity": [
+      0.087,
+      0.078
+     ],
+     "speed": 0.117,
+     "state": "with O5",
+     "assignment": "guards O5"
+    }
+   }
+  }
+ ],
+ "tracks_owner": {
+  "O1": [
+   [
+    -0.6,
+    [
+     2.3,
+     5.72
+    ]
+   ],
+   [
+    0.0,
+    [
+     2.25,
+     5.65
+    ]
+   ],
+   [
+    0.23,
+    [
+     2.25,
+     5.65
+    ]
+   ],
+   [
+    1.15,
+    [
+     1.7,
+     6.3
+    ]
+   ],
+   [
+    1.42,
+    [
+     1.7,
+     6.3
+    ]
+   ],
+   [
+    1.62,
+    [
+     1.98,
+     6.37
+    ]
+   ],
+   [
+    1.87,
+    [
+     2.8,
+     6.3
+    ]
+   ],
+   [
+    2.12,
+    [
+     3.68,
+     5.66
+    ]
+   ],
+   [
+    2.39,
+    [
+     4.75,
+     4.95
+    ]
+   ],
+   [
+    2.72,
+    [
+     5.85,
+     3.75
+    ]
+   ],
+   [
+    3.27,
+    [
+     6.9,
+     2.4
+    ]
+   ],
+   [
+    6.0,
+    [
+     6.9,
+     2.4
+    ]
+   ]
+  ],
+  "O2": [
+   [
+    -0.6,
+    [
+     -2.3,
+     5.7
+    ]
+   ],
+   [
+    0.0,
+    [
+     -2.25,
+     5.65
+    ]
+   ],
+   [
+    1.27,
+    [
+     -2.25,
+     5.65
+    ]
+   ],
+   [
+    2.19,
+    [
+     -0.6,
+     7.1
+    ]
+   ],
+   [
+    3.16,
+    [
+     2.6,
+     9.0
+    ]
+   ],
+   [
+    6.0,
+    [
+     2.6,
+     9.0
+    ]
+   ]
+  ],
+  "O3": [
+   [
+    -0.6,
+    [
+     3.05,
+     -1.15
+    ]
+   ],
+   [
+    0.0,
+    [
+     3.0,
+     -1.1
+    ]
+   ],
+   [
+    4.13,
+    [
+     3.0,
+     -1.1
+    ]
+   ],
+   [
+    4.8,
+    [
+     2.9,
+     0.4
+    ]
+   ],
+   [
+    6.0,
+    [
+     2.85,
+     0.55
+    ]
+   ]
+  ],
+  "O4": [
+   [
+    -0.6,
+    [
+     2.0,
+     2.5
+    ]
+   ],
+   [
+    0.0,
+    [
+     2.15,
+     2.8
+    ]
+   ],
+   [
+    0.5,
+    [
+     3.0,
+     3.22
+    ]
+   ],
+   [
+    1.25,
+    [
+     3.2,
+     5.12
+    ]
+   ],
+   [
+    2.25,
+    [
+     3.2,
+     5.12
+    ]
+   ],
+   [
+    2.62,
+    [
+     3.36,
+     5.33
+    ]
+   ],
+   [
+    2.85,
+    [
+     3.36,
+     5.33
+    ]
+   ],
+   [
+    3.08,
+    [
+     3.1,
+     5.4
+    ]
+   ],
+   [
+    3.3,
+    [
+     2.3,
+     5.43
+    ]
+   ],
+   [
+    3.5,
+    [
+     1.3,
+     5.25
+    ]
+   ],
+   [
+    3.71,
+    [
+     0.3,
+     4.85
+    ]
+   ],
+   [
+    3.94,
+    [
+     -0.48,
+     4.05
+    ]
+   ],
+   [
+    4.17,
+    [
+     -1.0,
+     3.25
+    ]
+   ],
+   [
+    4.45,
+    [
+     -1.35,
+     2.7
+    ]
+   ],
+   [
+    4.95,
+    [
+     -0.85,
+     2.05
+    ]
+   ],
+   [
+    5.22,
+    [
+     -0.62,
+     1.72
+    ]
+   ],
+   [
+    5.7,
+    [
+     -0.45,
+     1.3
+    ]
+   ],
+   [
+    6.0,
+    [
+     -0.45,
+     1.3
+    ]
+   ]
+  ],
+  "O5": [
+   [
+    -0.6,
+    [
+     -2.18,
+     2.75
+    ]
+   ],
+   [
+    0.0,
+    [
+     -2.15,
+     2.8
+    ]
+   ],
+   [
+    1.1,
+    [
+     -2.15,
+     2.8
+    ]
+   ],
+   [
+    1.6,
+    [
+     -1.4,
+     3.75
+    ]
+   ],
+   [
+    2.05,
+    [
+     -0.1,
+     4.35
+    ]
+   ],
+   [
+    2.35,
+    [
+     0.95,
+     4.55
+    ]
+   ],
+   [
+    2.62,
+    [
+     1.22,
+     4.55
+    ]
+   ],
+   [
+    3.75,
+    [
+     1.22,
+     4.55
+    ]
+   ],
+   [
+    4.3,
+    [
+     2.35,
+     5.1
+    ]
+   ],
+   [
+    6.0,
+    [
+     2.4,
+     5.12
+    ]
+   ]
+  ],
+  "X1": [
+   [
+    -0.6,
+    [
+     2.85,
+     5.05
+    ]
+   ],
+   [
+    0.0,
+    [
+     2.8,
+     5.1
+    ]
+   ],
+   [
+    0.36,
+    [
+     2.8,
+     5.1
+    ]
+   ],
+   [
+    1.02,
+    [
+     2.15,
+     5.75
+    ]
+   ],
+   [
+    1.62,
+    [
+     2.15,
+     5.75
+    ]
+   ],
+   [
+    2.02,
+    [
+     2.7,
+     5.45
+    ]
+   ],
+   [
+    2.32,
+    [
+     3.15,
+     5.85
+    ]
+   ],
+   [
+    2.6,
+    [
+     3.85,
+     5.7
+    ]
+   ],
+   [
+    2.9,
+    [
+     4.75,
+     4.9
+    ]
+   ],
+   [
+    3.22,
+    [
+     5.55,
+     3.75
+    ]
+   ],
+   [
+    3.54,
+    [
+     6.1,
+     2.98
+    ]
+   ],
+   [
+    3.74,
+    [
+     6.25,
+     2.75
+    ]
+   ],
+   [
+    6.0,
+    [
+     6.25,
+     2.75
+    ]
+   ]
+  ],
+  "X2": [
+   [
+    -0.6,
+    [
+     -2.75,
+     5.05
+    ]
+   ],
+   [
+    0.0,
+    [
+     -2.7,
+     5.1
+    ]
+   ],
+   [
+    1.47,
+    [
+     -2.7,
+     5.1
+    ]
+   ],
+   [
+    2.35,
+    [
+     -0.8,
+     6.55
+    ]
+   ],
+   [
+    3.34,
+    [
+     2.25,
+     8.35
+    ]
+   ],
+   [
+    4.6,
+    [
+     2.25,
+     8.35
+    ]
+   ],
+   [
+    5.15,
+    [
+     1.8,
+     7.8
+    ]
+   ],
+   [
+    6.0,
+    [
+     1.8,
+     7.8
+    ]
+   ]
+  ],
+  "X3": [
+   [
+    -0.6,
+    [
+     4.32,
+     1.15
+    ]
+   ],
+   [
+    0.0,
+    [
+     4.3,
+     1.1
+    ]
+   ],
+   [
+    0.56,
+    [
+     4.3,
+     1.1
+    ]
+   ],
+   [
+    1.79,
+    [
+     3.6,
+     0.55
+    ]
+   ],
+   [
+    4.18,
+    [
+     3.6,
+     0.55
+    ]
+   ],
+   [
+    4.83,
+    [
+     2.5,
+     1.6
+    ]
+   ],
+   [
+    6.0,
+    [
+     2.45,
+     1.65
+    ]
+   ]
+  ],
+  "X4": [
+   [
+    -0.6,
+    [
+     2.78,
+     3.35
+    ]
+   ],
+   [
+    0.0,
+    [
+     2.75,
+     3.4
+    ]
+   ],
+   [
+    0.15,
+    [
+     2.75,
+     3.4
+    ]
+   ],
+   [
+    0.6,
+    [
+     2.5,
+     3.8
+    ]
+   ],
+   [
+    1.25,
+    [
+     2.35,
+     4.4
+    ]
+   ],
+   [
+    2.3,
+    [
+     2.35,
+     4.4
+    ]
+   ],
+   [
+    2.45,
+    [
+     2.45,
+     4.52
+    ]
+   ],
+   [
+    3.05,
+    [
+     2.45,
+     4.52
+    ]
+   ],
+   [
+    3.23,
+    [
+     2.22,
+     4.56
+    ]
+   ],
+   [
+    3.4,
+    [
+     1.88,
+     4.62
+    ]
+   ],
+   [
+    3.55,
+    [
+     1.81,
+     4.73
+    ]
+   ],
+   [
+    3.75,
+    [
+     1.66,
+     5.05
+    ]
+   ],
+   [
+    3.97,
+    [
+     1.1,
+     5.28
+    ]
+   ],
+   [
+    4.17,
+    [
+     0.4,
+     5.08
+    ]
+   ],
+   [
+    4.4,
+    [
+     0.05,
+     4.7
+    ]
+   ],
+   [
+    4.66,
+    [
+     -0.35,
+     4.18
+    ]
+   ],
+   [
+    4.93,
+    [
+     -0.68,
+     3.62
+    ]
+   ],
+   [
+    6.0,
+    [
+     -0.72,
+     3.55
+    ]
+   ]
+  ],
+  "X5": [
+   [
+    -0.6,
+    [
+     -1.28,
+     3.2
+    ]
+   ],
+   [
+    0.0,
+    [
+     -1.25,
+     3.25
+    ]
+   ],
+   [
+    1.25,
+    [
+     -1.25,
+     3.25
+    ]
+   ],
+   [
+    1.7,
+    [
+     -0.55,
+     3.35
+    ]
+   ],
+   [
+    2.25,
+    [
+     0.45,
+     3.8
+    ]
+   ],
+   [
+    2.62,
+    [
+     1.0,
+     3.82
+    ]
+   ],
+   [
+    3.97,
+    [
+     1.0,
+     3.82
+    ]
+   ],
+   [
+    4.45,
+    [
+     1.85,
+     4.5
+    ]
+   ],
+   [
+    6.0,
+    [
+     1.9,
+     4.55
+    ]
+   ]
+  ]
+ },
+ "ball_events": [
+  {
+   "t": 0.0,
+   "event": "the ball is at O3's disposal out of bounds (5 s count starts)"
+  },
+  {
+   "t": 4.0,
+   "event": "throw-in release O3 -> O4 (chest pass under the basket, lead)"
+  },
+  {
+   "t": 4.45,
+   "event": "O4 catches (K6)"
+  },
+  {
+   "t": 4.95,
+   "event": "layup release, left hand, off the glass (K7)"
+  },
+  {
+   "t": 5.41,
+   "event": "make"
+  }
+ ],
+ "screens": [
+  {
+   "n": 1,
+   "screener": "O4",
+   "screened": "X1",
+   "for": "O1",
+   "type": "blind screen on the ball side of the elbow defender",
+   "set_at": 1.25,
+   "released_at": 2.25,
+   "spot": [
+    3.2,
+    5.12
+   ]
+  },
+  {
+   "n": 2,
+   "screener": "O5",
+   "screened": "X4",
+   "for": "O4",
+   "type": "screen the screener (in the middle-left of the paint, on X4's recovery line)",
+   "set_at": 2.62,
+   "released_at": 3.75,
+   "spot": [
+    1.22,
+    4.55
+   ]
+  }
+ ],
+ "throw_in": {
+  "thrower": "O3",
+  "spot": [
+   3.0,
+   -1.1
+  ],
+  "release_s": 4.0,
+  "limit_s": 5.0,
+  "rule": "FIBA art. 17: out of bounds at the designated place, release within 5 s, no court contact before the release"
+ },
+ "coverage": {
+  "name": "man-to-man; X4 stays home on O4 through the first screen; X5 stays with O5 (no switch on the second screen)",
+  "x4_show": false,
+  "honesty": "ONE designed coverage (Class C: the reference footage does not show the defence). If X5 switches onto O4, O5 is the open man (slip to the rim); if X4 cheats under early, O4 can flare back."
+ },
+ "defensive_causes": {
+  "X1": [
+   {
+    "t": -0.6,
+    "cause": "pre-roll: guards O1"
+   },
+   {
+    "t": 0.23,
+    "cause": "O1 jabs up and in: follows, basket side"
+   },
+   {
+    "t": 1.42,
+    "cause": "O1 plants and curls: chases"
+   }
+  ],
+  "X2": [
+   {
+    "t": -0.6,
+    "cause": "pre-roll: guards O2"
+   },
+   {
+    "t": 1.27,
+    "cause": "O2 clears: follows"
+   },
+   {
+    "t": 4.45,
+    "cause": "O4 catches: sinks to help"
+   }
+  ],
+  "X3": [
+   {
+    "t": -0.6,
+    "cause": "pre-roll: guards the thrower"
+   },
+   {
+    "t": 0.23,
+    "cause": "O1/O4 action on the right: shades the right-side outlet"
+   },
+   {
+    "t": 4.0,
+    "cause": "O3 passes: turns and sinks"
+   }
+  ],
+  "X4": [
+   {
+    "t": -0.6,
+    "cause": "pre-roll: guards O4"
+   },
+   {
+    "t": 0.0,
+    "cause": "O4 walks up around him: steps lane side, stays home"
+   },
+   {
+    "t": 2.1,
+    "cause": "O1 is gone, O4 is about to release: shifts with him"
+   },
+   {
+    "t": 2.85,
+    "cause": "O4 bursts left: slides left (basket side)"
+   },
+   {
+    "t": 3.4,
+    "cause": "runs into O5's screen: plants, goes over the top"
+   }
+  ],
+  "X5": [
+   {
+    "t": -0.6,
+    "cause": "pre-roll: guards O5"
+   },
+   {
+    "t": 1.1,
+    "cause": "O5 crosses: slides with him, basket side"
+   },
+   {
+    "t": 3.75,
+    "cause": "O5 pops to the elbow: follows him"
+   },
+   {
+    "t": 4.45,
+    "cause": "O4 has caught: stays with O5"
+   }
+  ]
+ },
+ "corrections_log": [
+  {
+   "date": "2026-11-28",
+   "what": "anchors T0",
+   "change": "all ten brief anchors kept exactly (validator: no overlap, O3 out of bounds, everyone else in bounds). The reference board draws a slightly wider, higher box (blocks ~(+-2.9, 2.5), elbows ~(+-2.9, 6.2)); the brief's anchors are used because the board is schematic"
+  },
+  {
+   "date": "2026-11-28",
+   "what": "O1 destination (brief K2 (+5.6, 6.5)) -> right corner (6.90, 2.40)",
+   "change": "the reference board shows O1 curling around O4 toward the baseline and finishing in the right corner (~(+7.0, 2.4)), not at the right wing. Class A wins over the brief's proposed coordinate"
+  },
+  {
+   "date": "2026-11-28",
+   "what": "O2 destination (brief K2 (+0.8, 8.2)) -> top right (2.60, 9.00)",
+   "change": "reference board: O2 clears diagonally to ~(+2.8, 9.2)"
+  },
+  {
+   "date": "2026-11-28",
+   "what": "second screen spot (brief K3 (-0.2, 3.7)) -> (1.70, 4.80)",
+   "change": "reference board: O5 crosses to the right side of the lane (~(+1.7, 4.8)) and O4 curls OVER THE TOP of him before diving to the left of the rim. The brief's spot would have O4 cut on the baseline side of O5, a different action"
+  },
+  {
+   "date": "2026-11-28",
+   "what": "O4 route to the first screen",
+   "change": "a straight line from the right block to the screen spot runs through X4's anchor. O4 walks up the lane side first (2.25, 3.90) and X4 opens to (3.55, 4.30), basket side"
+  },
+  {
+   "date": "2026-11-28",
+   "what": "first screen spot",
+   "change": "basket side of O1 as in the reference, behind X1 at (3.20, 5.12): set 1.22 m from X1 (one normal step, outside his vision) after O1's jab took X1 up"
+  },
+  {
+   "date": "2026-11-28",
+   "what": "O5 route",
+   "change": "a straight line from the left block to the screen spot runs through X5's anchor. O5 crosses above him (-1.40, 3.75) while X5 slides on his basket side"
+  },
+  {
+   "date": "2026-11-28",
+   "what": "X4 coverage (Class C, V2)",
+   "change": "V2: X4 showed on O1's curl. Superseded in V3"
+  },
+  {
+   "date": "2026-11-29",
+   "what": "V3 coverage (owner brief 23:55Z)",
+   "change": "V2 mixed two explanations (X4 helps on O1 AND X4 is delayed by the second screen); its own data showed X5 0.86 m from O4 at the throw-in release and X4 closer to the passer than O4 at the catch. V3 keeps ONE scenario: X4 stays home on O4, the second screen alone frees him"
+  },
+  {
+   "date": "2026-11-29",
+   "what": "V3 second screen",
+   "change": "O5 sets at (1.35, 4.55), inside X4's slide lane (X4 is basket side of O4); X5 sits under O5 so the short route is closed; O4 sells a pop, then bursts over the top; X4 slides into O5, plants and has to go over the top"
+  },
+  {
+   "date": "2026-11-29",
+   "what": "O4 route to the first screen",
+   "change": "goes around the outside of X4's anchor (3.05, 2.95) -> (3.55, 3.75) so X4 can stay lane side without a collision"
+  }
+ ],
+ "lesson": {
+  "video_id": "e2a-hidden-layup-blob-v3",
+  "play_name": "The Hidden Layup",
+  "concept": "BLOB box: screen the screener",
+  "formation": "box (two elbows, two blocks), thrower right of the basket",
+  "phases": [
+   "box set",
+   "first screen (O4 for O1)",
+   "decoy exit",
+   "O4 sells the pop",
+   "second screen (O5 on X4)",
+   "X4 the long way",
+   "throw-in pass",
+   "catch",
+   "layup"
+  ],
+  "coaching_points": [
+   "the first screen must look real: O1 sells the jab and exits hard",
+   "O4 holds the screen until O1 is gone, then reads O5",
+   "O5 sets on X4's recovery line with time and space (legal)",
+   "O4 brushes O5's shoulder: no gap for X4",
+   "O3 passes when O4 clears the screen, away from X3"
+  ],
+  "questions": [
+   {
+    "q": "Who is the real scoring target?",
+    "a": "O4, the first screener"
+   },
+   {
+    "q": "Which screen creates the advantage?",
+    "a": "the second (O5 on X4)"
+   },
+   {
+    "q": "Why can't X4 recover?",
+    "a": "O5 closes his slide lane and X5 closes the low route, so he has to go over the top, the long way"
+   },
+   {
+    "q": "How could the defence stop it?",
+    "a": "X4 stays home, or X5 switches onto O4 (then O5 slips to the rim)"
+   }
+  ]
+ }
+}

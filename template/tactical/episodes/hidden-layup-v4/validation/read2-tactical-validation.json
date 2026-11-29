@@ -1,0 +1,700 @@
+{
+ "play": "hidden-layup-v4-b",
+ "passed": 80,
+ "warnings": 10,
+ "failed": 0,
+ "verdict": "PASS",
+ "rows": [
+  {
+   "section": "roster",
+   "check": "10 players: 5 offence, 5 defence, all tracked",
+   "status": "PASS",
+   "value": "5 O / 5 X"
+  },
+  {
+   "section": "roster",
+   "check": "every defender guards one distinct attacker",
+   "status": "PASS",
+   "value": "O1,O2,O3,O4,O5"
+  },
+  {
+   "section": "fidelity",
+   "check": "T0 anchors reproduced within 0.03 m",
+   "status": "PASS",
+   "value": "max 0.000 m (O4)"
+  },
+  {
+   "section": "fidelity",
+   "check": "brief T0 anchors kept except documented corrections",
+   "status": "PASS",
+   "value": "none moved (all ten anchors exactly as in the brief)"
+  },
+  {
+   "section": "fidelity",
+   "check": "K0..K7 reproduced within 0.03 m (all ten players)",
+   "status": "PASS",
+   "value": "max 0.016 m (O1@K3)"
+  },
+  {
+   "section": "bounds",
+   "check": "everyone except the thrower in bounds (centre >= 0.2 m inside the lines)",
+   "status": "PASS",
+   "value": "ok"
+  },
+  {
+   "section": "throw-in",
+   "check": "thrower out of bounds until the release (body centre >= 0.30 m behind the endline)",
+   "status": "PASS",
+   "value": "max y -1.10 m"
+  },
+  {
+   "section": "throw-in",
+   "check": "throw-in spot beside the backboard, not directly behind it (|x| > 0.9 m)",
+   "status": "PASS",
+   "value": "x +3.00 m"
+  },
+  {
+   "section": "throw-in",
+   "check": "released within 5 s of the ball being at his disposal (margin >= 0.5 s)",
+   "status": "PASS",
+   "value": "release 4.00 s (limit 5.00)"
+  },
+  {
+   "section": "throw-in",
+   "check": "the ball stays in the thrower's hands until the release",
+   "status": "PASS",
+   "value": "478/478 frames"
+  },
+  {
+   "section": "throw-in",
+   "check": "the thrower steps onto the court only after the release",
+   "status": "PASS",
+   "value": "first on court +4.65 s"
+  },
+  {
+   "section": "throw-in",
+   "check": "the thrower's defender stays on the court (y >= 0.2 m)",
+   "status": "PASS",
+   "value": "min y 0.55 m"
+  },
+  {
+   "section": "motion",
+   "check": "O1 top speed <= 7.5 m/s",
+   "status": "PASS",
+   "value": "4.99 m/s at +2.59 s"
+  },
+  {
+   "section": "motion",
+   "check": "O1 acceleration <= 14.0 m/s^2",
+   "status": "WARN",
+   "value": "13.7 m/s^2 at +3.23 s"
+  },
+  {
+   "section": "motion",
+   "check": "O2 top speed <= 7.5 m/s",
+   "status": "PASS",
+   "value": "5.17 m/s at +2.43 s"
+  },
+  {
+   "section": "motion",
+   "check": "O2 acceleration <= 14.0 m/s^2",
+   "status": "WARN",
+   "value": "12.4 m/s^2 at +3.12 s"
+  },
+  {
+   "section": "motion",
+   "check": "O3 top speed <= 7.5 m/s",
+   "status": "PASS",
+   "value": "2.98 m/s at +4.58 s"
+  },
+  {
+   "section": "motion",
+   "check": "O3 acceleration <= 14.0 m/s^2",
+   "status": "WARN",
+   "value": "10.8 m/s^2 at +4.26 s"
+  },
+  {
+   "section": "motion",
+   "check": "O4 top speed <= 7.5 m/s",
+   "status": "PASS",
+   "value": "5.37 m/s at +3.52 s"
+  },
+  {
+   "section": "motion",
+   "check": "O4 acceleration <= 14.0 m/s^2",
+   "status": "WARN",
+   "value": "12.2 m/s^2 at +3.12 s"
+  },
+  {
+   "section": "motion",
+   "check": "O5 top speed <= 7.5 m/s",
+   "status": "PASS",
+   "value": "3.94 m/s at +2.12 s"
+  },
+  {
+   "section": "motion",
+   "check": "O5 acceleration <= 14.0 m/s^2",
+   "status": "WARN",
+   "value": "12.9 m/s^2 at +1.23 s"
+  },
+  {
+   "section": "motion",
+   "check": "X1 top speed <= 7.5 m/s",
+   "status": "PASS",
+   "value": "4.56 m/s at +2.98 s"
+  },
+  {
+   "section": "motion",
+   "check": "X1 acceleration <= 14.0 m/s^2",
+   "status": "WARN",
+   "value": "12.9 m/s^2 at +2.07 s"
+  },
+  {
+   "section": "motion",
+   "check": "X2 top speed <= 7.5 m/s",
+   "status": "PASS",
+   "value": "4.92 m/s at +2.53 s"
+  },
+  {
+   "section": "motion",
+   "check": "X2 acceleration <= 14.0 m/s^2",
+   "status": "WARN",
+   "value": "10.8 m/s^2 at +3.30 s"
+  },
+  {
+   "section": "motion",
+   "check": "X3 top speed <= 7.5 m/s",
+   "status": "PASS",
+   "value": "2.95 m/s at +4.61 s"
+  },
+  {
+   "section": "motion",
+   "check": "X3 acceleration <= 14.0 m/s^2",
+   "status": "WARN",
+   "value": "11.0 m/s^2 at +4.31 s"
+  },
+  {
+   "section": "motion",
+   "check": "X4 top speed <= 7.5 m/s",
+   "status": "PASS",
+   "value": "3.77 m/s at +4.08 s"
+  },
+  {
+   "section": "motion",
+   "check": "X4 acceleration <= 14.0 m/s^2",
+   "status": "WARN",
+   "value": "13.9 m/s^2 at +3.99 s"
+  },
+  {
+   "section": "motion",
+   "check": "X5 top speed <= 7.5 m/s",
+   "status": "PASS",
+   "value": "2.65 m/s at +3.73 s"
+  },
+  {
+   "section": "motion",
+   "check": "X5 acceleration <= 14.0 m/s^2",
+   "status": "WARN",
+   "value": "13.1 m/s^2 at +4.06 s"
+  },
+  {
+   "section": "collisions",
+   "check": "no bodies overlap (>= 0.5 m centre to centre)",
+   "status": "PASS",
+   "value": "min 0.53 m (O4-X4 at +0.33 s)"
+  },
+  {
+   "section": "ball",
+   "check": "ball 3D speed <= 16 m/s frame to frame (no teleports)",
+   "status": "PASS",
+   "value": "max 8.4 m/s"
+  },
+  {
+   "section": "ball",
+   "check": "ball always in a hand or in flight until the layup",
+   "status": "PASS",
+   "value": "0 orphan frames"
+  },
+  {
+   "section": "pass",
+   "check": "pass O3->O5 clears every reach envelope (OPEN)",
+   "status": "PASS",
+   "value": "OPEN: closest X5 0.45 m at +4.43 s, ball 1.19 m"
+  },
+  {
+   "section": "pass",
+   "check": "pass O3->O5 never passes through a body",
+   "status": "PASS",
+   "value": "ok"
+  },
+  {
+   "section": "pass",
+   "check": "pass O3->O5 passes under the backboard (>= 0.5 m below its lower edge)",
+   "status": "PASS",
+   "value": "never under the board plane"
+  },
+  {
+   "section": "pass",
+   "check": "pass O3->O5 speed 6-14 m/s",
+   "status": "PASS",
+   "value": "9.6 m/s over 4.34 m"
+  },
+  {
+   "section": "screen1",
+   "check": "O4 is stationary while screen 1 is set (<= 0.15 m/s)",
+   "status": "PASS",
+   "value": "max 0.000 m/s from 1.25 to 2.25 s"
+  },
+  {
+   "section": "screen1",
+   "check": "set with legal space from X1 (stationary, outside his vision: >= 1.2 m)",
+   "status": "PASS",
+   "value": "1.22 m at 1.25 s; X1 0.00 m/s, screener at 160 deg from his facing"
+  },
+  {
+   "section": "screen1",
+   "check": "screen 1 is effective: X1 reaches O4's body (contact <= 0.65 m)",
+   "status": "PASS",
+   "value": "min 0.55 m at +2.10 s"
+  },
+  {
+   "section": "screen1",
+   "check": "X1 moves into the screener, not the reverse",
+   "status": "PASS",
+   "value": "at contact O4 0.00 m/s, X1 1.93 m/s"
+  },
+  {
+   "section": "screen2",
+   "check": "O5 is stationary while screen 2 is set (<= 0.15 m/s)",
+   "status": "PASS",
+   "value": "max 0.000 m/s from 2.62 to 3.50 s"
+  },
+  {
+   "section": "screen2",
+   "check": "set with legal space from X4 (stationary, outside his vision: >= 1.2 m)",
+   "status": "PASS",
+   "value": "1.23 m at 2.62 s; X4 0.00 m/s, screener at 137 deg from his facing"
+  },
+  {
+   "section": "screen2",
+   "check": "screen 2 is effective: X4 reaches O5's body (contact <= 0.65 m)",
+   "status": "PASS",
+   "value": "min 0.61 m at +3.50 s"
+  },
+  {
+   "section": "screen2",
+   "check": "X4 moves into the screener, not the reverse",
+   "status": "PASS",
+   "value": "at contact O5 0.03 m/s, X4 0.86 m/s"
+  },
+  {
+   "section": "screen-the-screener",
+   "check": "the first screener is the one screened for (O4 sets screen 1, uses screen 2)",
+   "status": "PASS",
+   "value": "screen 1 by O4, screen 2 for O4"
+  },
+  {
+   "section": "screen-the-screener",
+   "check": "screen 2 is set after screen 1 is released and before the cutter uses it (>= 0.15 s before his burst)",
+   "status": "PASS",
+   "value": "release 1 2.25, set 2 2.62, O4 burst 3.04"
+  },
+  {
+   "section": "cuts",
+   "check": "exit: O1 does not burst before the screen is set (+0.15 s)",
+   "status": "PASS",
+   "value": "burst onset +1.57 s; set 1.25"
+  },
+  {
+   "section": "cuts",
+   "check": "exit: O1 never passes through O4 (>= 0.5 m)",
+   "status": "PASS",
+   "value": "min 0.72 m at +2.11 s"
+  },
+  {
+   "section": "cuts",
+   "check": "exit: O1 cuts tight off O4 (brush <= 0.75 m)",
+   "status": "PASS",
+   "value": "min 0.72 m"
+  },
+  {
+   "section": "cuts",
+   "check": "exit: change of pace at the plant (cut >= 2.5x plant speed)",
+   "status": "PASS",
+   "value": "plant 0.50 m/s, cut 4.76 m/s"
+  },
+  {
+   "section": "cuts",
+   "check": "hidden cut: O4 does not burst before the screen is set (+0.15 s)",
+   "status": "PASS",
+   "value": "burst onset +3.04 s; set 2.62"
+  },
+  {
+   "section": "cuts",
+   "check": "hidden cut: O4 never passes through O5 (>= 0.5 m)",
+   "status": "PASS",
+   "value": "min 0.67 m at +3.54 s"
+  },
+  {
+   "section": "cuts",
+   "check": "hidden cut: O4 cuts tight off O5 (brush <= 0.75 m)",
+   "status": "PASS",
+   "value": "min 0.67 m"
+  },
+  {
+   "section": "cuts",
+   "check": "hidden cut: change of pace at the plant (cut >= 2.5x plant speed)",
+   "status": "PASS",
+   "value": "plant 0.24 m/s, cut 5.39 m/s"
+  },
+  {
+   "section": "cuts",
+   "check": "a plant / first-step burst at the start of both cuts",
+   "status": "PASS",
+   "value": "O1 +1.44 s, O4 +2.87 s"
+  },
+  {
+   "section": "coverage",
+   "check": "X4 trails (farther from the hoop than O4) at the catch",
+   "status": "PASS",
+   "value": "X4 3.20 / O4 2.71 m from the hoop"
+  },
+  {
+   "section": "coverage",
+   "check": "X4 stays home: <= 1.4 m from O4 for the whole first screen",
+   "status": "PASS",
+   "value": "max 1.11 m"
+  },
+  {
+   "section": "coverage",
+   "check": "X4 does not help on O1 (>= 1.8 m from O1 while he exits)",
+   "status": "PASS",
+   "value": "min 1.84 m"
+  },
+  {
+   "section": "coverage",
+   "check": "X4 is on O4 before the second screen (<= 1.5 m): the screen, not the help, frees O4",
+   "status": "PASS",
+   "value": "max 1.22 m"
+  },
+  {
+   "section": "coverage",
+   "check": "X5 is attached to O5 until the decision (<= 1.2 m)",
+   "status": "PASS",
+   "value": "max 1.01 m"
+  },
+  {
+   "section": "coverage",
+   "check": "X5 has left O5 at the throw-in release (>= 2.0 m from O5)",
+   "status": "PASS",
+   "value": "2.06 m"
+  },
+  {
+   "section": "coverage",
+   "check": "X5 takes O4 away at the release (<= 1.0 m from O4)",
+   "status": "PASS",
+   "value": "0.60 m"
+  },
+  {
+   "section": "coverage",
+   "check": "X5 is between O4 and the hoop at the release (closer to the hoop)",
+   "status": "PASS",
+   "value": "X5 2.25 / O4 2.71 m from the hoop"
+  },
+  {
+   "section": "coverage",
+   "check": "O4 is covered while the ball is in the air (X4 or X5 <= 1.0 m)",
+   "status": "PASS",
+   "value": "min 0.56 m"
+  },
+  {
+   "section": "coverage",
+   "check": "O5 rolls as X5 commits (roll onset within 0.4 s of X5 leaving him, never before X4's contact)",
+   "status": "PASS",
+   "value": "X5 leaves +3.72 s, roll +3.57 s, X4 contact 3.40"
+  },
+  {
+   "section": "coverage",
+   "check": "O5 is open at the catch (nearest defender >= 1.5 m)",
+   "status": "PASS",
+   "value": "X5 1.52 m"
+  },
+  {
+   "section": "coverage",
+   "check": "X5 recovers but is late (closer than at the release, still >= 1.2 m at the catch)",
+   "status": "PASS",
+   "value": "1.52 m"
+  },
+  {
+   "section": "coverage",
+   "check": "X1 stays with O1 on the wing (<= 1.2 m once he arrives)",
+   "status": "PASS",
+   "value": "max 0.95 m"
+  },
+  {
+   "section": "coverage",
+   "check": "X2 stays connected to O2 (<= 1.6 m)",
+   "status": "PASS",
+   "value": "max 1.44 m"
+  },
+  {
+   "section": "coverage",
+   "check": "X3 guards the thrower from the court (0.9-2.6 m until the pass)",
+   "status": "PASS",
+   "value": "1.76-2.56 m"
+  },
+  {
+   "section": "coverage",
+   "check": "no defender is motionless (each moves >= 0.3 m)",
+   "status": "PASS",
+   "value": "all move"
+  },
+  {
+   "section": "finish",
+   "check": "O5's layup released within 1.5 m of the hoop",
+   "status": "PASS",
+   "value": "0.81 m"
+  },
+  {
+   "section": "finish",
+   "check": "nearest defender >= 1.0 m at the release (late contest only)",
+   "status": "PASS",
+   "value": "X5 1.24 m"
+  },
+  {
+   "section": "finish",
+   "check": "catch to release 0.4-0.9 s (gather + two steps, no dribble)",
+   "status": "PASS",
+   "value": "0.40 s"
+  },
+  {
+   "section": "finish",
+   "check": "O5 finishes on the right side with the right hand",
+   "status": "PASS",
+   "value": "hand 1, x 0.62"
+  },
+  {
+   "section": "causes",
+   "check": "X1: every movement onset follows a declared cause by >= 0.15 s",
+   "status": "PASS",
+   "value": "+0.42s <- O1 jabs up and in: follows, basket side (+0.187s); +1.66s <- O1 plants and curls: chases (+0.238s)"
+  },
+  {
+   "section": "causes",
+   "check": "X2: every movement onset follows a declared cause by >= 0.15 s",
+   "status": "PASS",
+   "value": "+1.55s <- O2 clears: follows (+0.28s); +4.65s <- O4 catches: sinks to help (+0.2s)"
+  },
+  {
+   "section": "causes",
+   "check": "X3: every movement onset follows a declared cause by >= 0.15 s",
+   "status": "PASS",
+   "value": "+0.77s <- O1/O4 action on the right: shades the right-side outlet (+0.537s); +3.16s <- O3 looks at O1 in the corner: shades the corner outlet (+0.308s); +4.23s <- O3 passes: turns and sinks (+0.233s); +5.52s <- O3 passes: turns and sinks (+1.517s)"
+  },
+  {
+   "section": "causes",
+   "check": "X4: every movement onset follows a declared cause by >= 0.15 s",
+   "status": "PASS",
+   "value": "+0.24s <- O4 walks up around him: steps lane side, stays home (+0.242s); +2.32s <- O1 is gone, O4 is about to release: shifts with him (+0.217s); +3.09s <- O4 bursts left: slides left (basket side) (+0.242s)"
+  },
+  {
+   "section": "causes",
+   "check": "X5: every movement onset follows a declared cause by >= 0.15 s",
+   "status": "PASS",
+   "value": "+1.31s <- O5 crosses: slides with him, basket side (+0.208s); +3.09s <- O4 bursts toward the rim over the top of O5: X5 jumps to help on the cut (leaves O5) (+0.242s)"
+  },
+  {
+   "section": "truth",
+   "check": "SCREEN 1 SET is true from the set to O1's brush",
+   "status": "PASS",
+   "value": "[[1.25, 2.258]]"
+  },
+  {
+   "section": "truth",
+   "check": "SCREEN 2 SET is true from the set to X4's contact",
+   "status": "PASS",
+   "value": "[[2.625, 3.508]]"
+  },
+  {
+   "section": "truth",
+   "check": "X4 DELAYED is true from the contact to the catch",
+   "status": "PASS",
+   "value": "[[3.4, 4.683]]"
+  },
+  {
+   "section": "truth",
+   "check": "X5 HELPS is true at the throw-in release",
+   "status": "PASS",
+   "value": "[[3.717, 4.458]]"
+  },
+  {
+   "section": "truth",
+   "check": "5 ROLLS is true from the release of the screen to the catch",
+   "status": "PASS",
+   "value": "[[3.558, 4.85]]"
+  },
+  {
+   "section": "truth",
+   "check": "O5 OPEN (every defender >= 1.5 m) at the catch",
+   "status": "PASS",
+   "value": "[[3.925, 4.467]]"
+  },
+  {
+   "section": "truth",
+   "check": "O4 is NOT open at the throw-in release (the help took him away)",
+   "status": "PASS",
+   "value": "[[3.592, 3.75], [4.392, 4.85]]"
+  }
+ ],
+ "lanes": {
+  "O3->O5": {
+   "state": "OPEN",
+   "closest": "X5",
+   "clearance_m": 0.453,
+   "per_defender": {
+    "X1": 3.596,
+    "X2": 4.954,
+    "X3": 0.687,
+    "X4": 1.365,
+    "X5": 0.453
+   }
+  }
+ },
+ "truth_windows_owner_s": {
+  "screen1_set": [
+   [
+    1.25,
+    2.258
+   ]
+  ],
+  "screen2_set": [
+   [
+    2.625,
+    3.508
+   ]
+  ],
+  "x4_delayed": [
+   [
+    3.4,
+    4.683
+   ]
+  ],
+  "o4_open": [
+   [
+    3.592,
+    3.75
+   ],
+   [
+    4.392,
+    4.85
+   ]
+  ],
+  "x5_help": [
+   [
+    3.717,
+    4.458
+   ]
+  ],
+  "o5_roll": [
+   [
+    3.558,
+    4.85
+   ]
+  ],
+  "o5_open": [
+   [
+    3.925,
+    4.467
+   ]
+  ]
+ },
+ "defensive_audit": {
+  "X1": [
+   {
+    "onset": 0.417,
+    "cause": "O1 jabs up and in: follows, basket side",
+    "reaction": 0.187
+   },
+   {
+    "onset": 1.658,
+    "cause": "O1 plants and curls: chases",
+    "reaction": 0.238
+   }
+  ],
+  "X2": [
+   {
+    "onset": 1.55,
+    "cause": "O2 clears: follows",
+    "reaction": 0.28
+   },
+   {
+    "onset": 4.65,
+    "cause": "O4 catches: sinks to help",
+    "reaction": 0.2
+   }
+  ],
+  "X3": [
+   {
+    "onset": 0.767,
+    "cause": "O1/O4 action on the right: shades the right-side outlet",
+    "reaction": 0.537
+   },
+   {
+    "onset": 3.158,
+    "cause": "O3 looks at O1 in the corner: shades the corner outlet",
+    "reaction": 0.308
+   },
+   {
+    "onset": 4.233,
+    "cause": "O3 passes: turns and sinks",
+    "reaction": 0.233
+   },
+   {
+    "onset": 5.517,
+    "cause": "O3 passes: turns and sinks",
+    "reaction": 1.517
+   }
+  ],
+  "X4": [
+   {
+    "onset": 0.242,
+    "cause": "O4 walks up around him: steps lane side, stays home",
+    "reaction": 0.242
+   },
+   {
+    "onset": 2.317,
+    "cause": "O1 is gone, O4 is about to release: shifts with him",
+    "reaction": 0.217
+   },
+   {
+    "onset": 3.092,
+    "cause": "O4 bursts left: slides left (basket side)",
+    "reaction": 0.242
+   }
+  ],
+  "X5": [
+   {
+    "onset": 1.308,
+    "cause": "O5 crosses: slides with him, basket side",
+    "reaction": 0.208
+   },
+   {
+    "onset": 3.092,
+    "cause": "O4 bursts toward the rim over the top of O5: X5 jumps to help on the cut (leaves O5)",
+    "reaction": 0.242
+   }
+  ]
+ },
+ "contacts_owner_s": {
+  "screen1": 2.1,
+  "screen2": 3.4999999999999996
+ },
+ "limits": {
+  "speed_max": 7.5,
+  "accel_max": 14.0,
+  "step_still_m": 1.2,
+  "step_moving_m": 1.6,
+  "screen_still_mps": 0.15,
+  "reaction_min_s": 0.15
+ }
+}

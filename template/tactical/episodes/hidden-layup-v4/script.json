@@ -1,0 +1,14 @@
+{"episode": "E2A Sports: The Hidden Layup V4 (BLOB box, screen the screener, two reads)", "narrator": "E2A standard (Nathaniel, eleven_v4) - tools/narrator.py",
+ "hooks_considered": {
+   "A": "This action gives you two finishes.",
+   "B": "Watch what happens after five screens for four.",
+   "C": "One screen. Two right answers.",
+   "chosen": "A (the owner's suggested direction): it promises the payoff of the whole video (two finishes) and sets up the read structure; B is a good watch-cue but does not say why to keep watching; C is punchy but abstract before the viewer has seen the action. No performance data ranks them; editorial choice."},
+ "lines": [["tag:urgent, intriguing", "This action gives you two finishes."],
+           ["tag:quick, confident", "Box set. Four screens for one... then five screens for four."],
+           ["tag:measured, building suspense", "Now the defense has to choose."],
+           ["tag:confident, clear", "If X5 stays home... four is open at the rim."],
+           ["tag:low, building suspense", "But if X5 jumps to help on the cut..."],
+           ["tag:excited, energetic reveal", "five rolls, and now HE's the one wide open!"],
+           ["tag:calm, authoritative", "Same action. Two finishes."],
+           ["tag:punchy", "Read the help."]]}
