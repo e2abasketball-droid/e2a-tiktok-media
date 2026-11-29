@@ -49,14 +49,14 @@ Verdict: **PASS** (72 pass, 2 warn, 0 fail).
 | INSIDE | top speed <= 7.5 m/s (all ten) | PASS | max 6.54 m/s (O2 at +2.32 s) |
 | INSIDE | acceleration <= 14.0 m/s^2 (all ten) | WARN | max 13.6 m/s^2 (X2 at +4.46 s) |
 | INSIDE | no bodies overlap (>= 0.5 m centre to centre) | PASS | min 0.65 m (O4-X3 at +3.30 s) |
-| INSIDE | ball 3D speed <= 16 m/s frame to frame (no teleports) | PASS | max 13.7 m/s |
+| INSIDE | ball 3D speed <= 16 m/s frame to frame (no teleports) | PASS | max 14.0 m/s |
 | INSIDE | ball always in a hand or in flight until the finish | PASS | 0 orphan frames |
 | INSIDE | pass O1->O3 clears every reach envelope (OPEN) | PASS | OPEN: closest X2 0.36 m at +0.92 s, ball 2.18 m |
 | INSIDE | pass O1->O3 never passes through a body | PASS | ok |
 | INSIDE | pass O1->O3 speed 6-14 m/s | PASS | 10.8 m/s over 6.50 m |
-| INSIDE | pass O3->O5 clears every reach envelope (OPEN) | PASS | OPEN: closest X1 0.40 m at +3.38 s, ball 2.22 m |
+| INSIDE | pass O3->O5 clears every reach envelope (OPEN) | PASS | OPEN: closest X1 0.41 m at +3.43 s, ball 2.23 m |
 | INSIDE | pass O3->O5 never passes through a body | PASS | ok |
-| INSIDE | pass O3->O5 speed 6-14 m/s | PASS | 9.8 m/s over 6.35 m |
+| INSIDE | pass O3->O5 speed 6-14 m/s | PASS | 10.6 m/s over 6.35 m |
 | INSIDE | X3 never leaves O4 at the high post (<= 1.8 m after the reversal catch) | PASS | max 0.99 m |
 | INSIDE | the wings stay high until the read pass (no corner drop: y >= 4.4 m) | PASS | min y 5.00 m |
 | INSIDE | O2's baseline run is continuous (left corner to right corner, never below 0.6 m/s on the way) | PASS | +0.84 s x -6.89 -> +3.52 s x 6.87 |
@@ -64,19 +64,19 @@ Verdict: **PASS** (72 pass, 2 warn, 0 fail).
 | INSIDE | the run starts with the reversal (within 0.2 s of the reversal pass) | PASS | run +0.84 s, pass +0.90 s |
 | INSIDE | DECISION state: X5 between the two threats (O5 and O2 each within 2.2 m of him) | PASS | X5-O5 1.46 m, X5-O2 1.68 m |
 | INSIDE | O5 never stands in O2's running lane (>= 1.2 m) | PASS | min 1.65 m |
-| INSIDE | X5 FLIES OUT before the pass (corner closeout started before the release) | PASS | onset +2.78 s, pass +3.35 s |
+| INSIDE | X5 FLIES OUT before the pass (corner closeout started before the release) | PASS | onset +2.78 s, pass +3.40 s |
 | INSIDE | the corner three is taken away (X5 would be <= 1.3 m from O2 at a corner catch 0.7 s after the release) | PASS | 1.11 m |
-| INSIDE | O5 moves into the space only AFTER X5 leaves (onset >= 0.15 s after X5) | PASS | X5 +2.78 s, O5 +2.96 s |
-| INSIDE | X5 has left the interior when the pass is thrown (>= 2.0 m from O5) | PASS | 2.07 m |
+| INSIDE | O5 moves into the space only AFTER X5 leaves (onset >= 0.15 s after X5) | PASS | X5 +2.78 s, O5 +2.98 s |
+| INSIDE | X5 has left the interior when the pass is thrown (>= 2.0 m from O5) | PASS | 2.27 m |
 | INSIDE | O5 is open at the catch (nearest defender >= 2.0 m) | PASS | X3 3.29 m |
-| INSIDE | help is late at the release (nearest defender >= 1.2 m) | PASS | X2 1.86 m |
+| INSIDE | help is late at the release (nearest defender >= 1.2 m) | PASS | X2 1.23 m |
 | INSIDE | finish released within 1.5 m of the hoop | PASS | 0.77 m |
 | INSIDE | X3 honours O4 at the catch (<= 1.5 m): the next pass is O4 if he helps | PASS | 0.93 m |
 | INSIDE | no defender is motionless after the reversal catch (each moves >= 0.3 m) | PASS | all move |
 | INSIDE | X1: every movement onset follows a declared cause by >= 0.15 s | PASS | +1.09s <- reversal pass released: sprints from the (+0.192s) |
 | INSIDE | X2: every movement onset follows a declared cause by >= 0.15 s | PASS | +1.14s <- reversal pass released: ball away -> sin (+0.242s); +3.64s <- pass released to O5: rotates across from (+0.292s) |
 | INSIDE | X3: every movement onset follows a declared cause by >= 0.15 s | PASS | -0.06s <- pre-roll: middle, behind O4 at the high  (+0.542s); +1.12s <- reversal pass released: shades right, st (+0.225s); +3.42s <- reversal pass released: shades right, st (+2.517s); +4.02s <- pass released inside: one step toward O5 (+0.667s) |
-| INSIDE | X4: every movement onset follows a declared cause by >= 0.15 s | PASS | -0.12s <- pre-roll: right wing (+0.483s); +1.01s <- ball on the far side: sinks to the weak- (+1.008s); +3.54s <- pass released inside: sinks one step fro (+0.192s) |
+| INSIDE | X4: every movement onset follows a declared cause by >= 0.15 s | PASS | -0.12s <- pre-roll: right wing (+0.483s); +1.01s <- ball on the far side: sinks to the weak- (+1.008s); +3.62s <- pass released inside: sinks one step fro (+0.267s) |
 | INSIDE | X5: every movement onset follows a declared cause by >= 0.15 s | PASS | +4.27s <- pass released to O5 behind him: turns, t (+0.917s) |
 
 ## Advantage timeline (computed from the dump, owner seconds)
@@ -115,21 +115,21 @@ Verdict: **PASS** (72 pass, 2 warn, 0 fail).
    1.78
   ],
   "x5_closeout_onset_s": 2.783,
-  "o5_move_onset_s": 2.958,
-  "pass_release_s": 3.35,
-  "x5_to_o5_at_release_m": 2.07,
+  "o5_move_onset_s": 2.983,
+  "pass_release_s": 3.4,
+  "x5_to_o5_at_release_m": 2.27,
   "catch_s": 4.0,
   "nearest_at_catch": {
    "id": "X3",
    "m": 3.29
   },
   "x3_to_o4_at_catch_m": 0.93,
-  "x4_to_o5_at_catch_m": 5.31,
+  "x4_to_o5_at_catch_m": 5.72,
   "x2_to_o5_at_catch_m": 3.84,
-  "finish_release_s": 4.35,
+  "finish_release_s": 4.65,
   "nearest_at_release": {
    "id": "X2",
-   "m": 1.86
+   "m": 1.23
   }
  }
 }

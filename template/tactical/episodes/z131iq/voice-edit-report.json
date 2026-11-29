@@ -17,17 +17,17 @@
   }
  },
  "S": {
-  "voice_s": 21.02,
+  "voice_s": 23.52,
   "words": 52,
-  "last_end": 20.885,
+  "last_end": 23.385,
   "line_start": {
    "alt1": 0.1,
-   "reverse": 3.205,
-   "stays": 7.176,
-   "three": 10.215,
-   "flies": 12.665,
-   "attack": 14.767,
-   "close": 17.845
+   "reverse": 3.305,
+   "stays": 8.576,
+   "three": 11.615,
+   "flies": 14.665,
+   "attack": 16.767,
+   "close": 20.345
   }
  },
  "scribe_shift_s": {

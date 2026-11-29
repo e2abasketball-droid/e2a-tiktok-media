@@ -12,7 +12,7 @@ import json, os
 D = os.path.dirname(os.path.abspath(__file__))
 T = os.path.dirname(os.path.dirname(os.path.dirname(D)))
 load = lambda b: json.load(open(os.path.join(T, "tactical", "plays", f"z131iq-{b}.json")))
-CAM = {"A": {"type": "orbit", "target": [-0.25, 5.6, 0.0], "dist": 27.5, "pitch": 20, "yaw": 0, "fov": 50},
+CAM = {"A": {"type": "orbit", "target": [-0.1, 8.6, 0.6], "dist": 19.5, "pitch": 10, "yaw": 0, "fov": 74},   # V6 tactical overhead family (a 27.5 m camera showed two light pools on the floor)
        "B": {"type": "orbit", "target": [-2.47, 4.56, 0.0], "dist": 18.25, "pitch": 40, "yaw": -20, "fov": 50},
        "C": {"type": "orbit", "target": [-1.13, 6.4, 0.0], "dist": 17.75, "pitch": 44, "yaw": -10, "fov": 50}}
 

@@ -278,7 +278,7 @@
    "section": "INSIDE",
    "check": "ball 3D speed <= 16 m/s frame to frame (no teleports)",
    "status": "PASS",
-   "value": "max 13.7 m/s"
+   "value": "max 14.0 m/s"
   },
   {
    "section": "INSIDE",
@@ -308,7 +308,7 @@
    "section": "INSIDE",
    "check": "pass O3->O5 clears every reach envelope (OPEN)",
    "status": "PASS",
-   "value": "OPEN: closest X1 0.40 m at +3.38 s, ball 2.22 m"
+   "value": "OPEN: closest X1 0.41 m at +3.43 s, ball 2.23 m"
   },
   {
    "section": "INSIDE",
@@ -320,7 +320,7 @@
    "section": "INSIDE",
    "check": "pass O3->O5 speed 6-14 m/s",
    "status": "PASS",
-   "value": "9.8 m/s over 6.35 m"
+   "value": "10.6 m/s over 6.35 m"
   },
   {
    "section": "INSIDE",
@@ -368,7 +368,7 @@
    "section": "INSIDE",
    "check": "X5 FLIES OUT before the pass (corner closeout started before the release)",
    "status": "PASS",
-   "value": "onset +2.78 s, pass +3.35 s"
+   "value": "onset +2.78 s, pass +3.40 s"
   },
   {
    "section": "INSIDE",
@@ -380,13 +380,13 @@
    "section": "INSIDE",
    "check": "O5 moves into the space only AFTER X5 leaves (onset >= 0.15 s after X5)",
    "status": "PASS",
-   "value": "X5 +2.78 s, O5 +2.96 s"
+   "value": "X5 +2.78 s, O5 +2.98 s"
   },
   {
    "section": "INSIDE",
    "check": "X5 has left the interior when the pass is thrown (>= 2.0 m from O5)",
    "status": "PASS",
-   "value": "2.07 m"
+   "value": "2.27 m"
   },
   {
    "section": "INSIDE",
@@ -398,7 +398,7 @@
    "section": "INSIDE",
    "check": "help is late at the release (nearest defender >= 1.2 m)",
    "status": "PASS",
-   "value": "X2 1.86 m"
+   "value": "X2 1.23 m"
   },
   {
    "section": "INSIDE",
@@ -440,7 +440,7 @@
    "section": "INSIDE",
    "check": "X4: every movement onset follows a declared cause by >= 0.15 s",
    "status": "PASS",
-   "value": "-0.12s <- pre-roll: right wing (+0.483s); +1.01s <- ball on the far side: sinks to the weak- (+1.008s); +3.54s <- pass released inside: sinks one step fro (+0.192s)"
+   "value": "-0.12s <- pre-roll: right wing (+0.483s); +1.01s <- ball on the far side: sinks to the weak- (+1.008s); +3.62s <- pass released inside: sinks one step fro (+0.267s)"
   },
   {
    "section": "INSIDE",
@@ -489,13 +489,13 @@
   "inside:O3->O5": {
    "state": "OPEN",
    "closest": "X1",
-   "clearance_m": 0.399,
+   "clearance_m": 0.41,
    "per_defender": {
-    "X1": 0.399,
-    "X2": 2.591,
-    "X3": 0.834,
-    "X4": 1.63,
-    "X5": 2.999
+    "X1": 0.41,
+    "X2": 2.432,
+    "X3": 0.736,
+    "X4": 1.633,
+    "X5": 3.139
    }
   }
  },
@@ -554,12 +554,12 @@
    "x5_inside": [
     [
      2.6,
-     3.275
+     3.3
     ]
    ],
    "x5_out": [
     [
-     3.342,
+     3.367,
      5.3
     ]
    ],
@@ -571,8 +571,8 @@
    ],
    "o5_open": [
     [
-     3.317,
-     4.367
+     3.342,
+     4.4
     ]
    ]
   }
@@ -693,9 +693,9 @@
      "reaction": 1.008
     },
     {
-     "onset": 3.542,
+     "onset": 3.617,
      "cause": "pass released inside: sinks one step from the wing",
-     "reaction": 0.192
+     "reaction": 0.267
     }
    ],
    "X5": [
@@ -740,21 +740,21 @@
     1.78
    ],
    "x5_closeout_onset_s": 2.783,
-   "o5_move_onset_s": 2.958,
-   "pass_release_s": 3.35,
-   "x5_to_o5_at_release_m": 2.07,
+   "o5_move_onset_s": 2.983,
+   "pass_release_s": 3.4,
+   "x5_to_o5_at_release_m": 2.27,
    "catch_s": 4.0,
    "nearest_at_catch": {
     "id": "X3",
     "m": 3.29
    },
    "x3_to_o4_at_catch_m": 0.93,
-   "x4_to_o5_at_catch_m": 5.31,
+   "x4_to_o5_at_catch_m": 5.72,
    "x2_to_o5_at_catch_m": 3.84,
-   "finish_release_s": 4.35,
+   "finish_release_s": 4.65,
    "nearest_at_release": {
     "id": "X2",
-    "m": 1.86
+    "m": 1.23
    }
   }
  },

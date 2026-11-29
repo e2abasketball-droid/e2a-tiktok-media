@@ -29,7 +29,7 @@ ORDER = {"M": ["hook", "bottom", "reverse", "choose", "stays", "three", "flies",
 # silence inserted AFTER each line (s): room for the picture (run, decision freeze, payoffs, rewind)
 GAP_AFTER = {"M": {"hook": 0.45, "bottom": 0.50, "reverse": 1.20, "choose": 1.10, "stays": 0.15, "three": 1.70, "flies": 0.10,
                    "attack": 1.30, "recap": 0.70, "close": 0.0},
-             "S": {"alt1": 0.30, "reverse": 1.00, "stays": 0.15, "three": 1.30, "flies": 0.10, "attack": 1.10, "close": 0.0}}
+             "S": {"alt1": 0.40, "reverse": 2.30, "stays": 0.15, "three": 1.90, "flies": 0.10, "attack": 1.60, "close": 0.0}}
 
 
 def load(p):

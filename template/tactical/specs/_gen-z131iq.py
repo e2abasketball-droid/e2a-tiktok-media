@@ -37,7 +37,7 @@ HOOP = (0.0, 1.575)
 M = {"start": -PRE, "k0": 0.0, "engage": 0.75, "rel1": 0.90, "run": 0.80, "c1": 1.50, "x1_on": 2.20, "decision": 2.60}
 BR = {
     "corner": {"rel": 2.75, "catch": 3.45, "shot": 3.80, "make": 4.80, "end": 5.40},
-    "inside": {"x5_out": 2.62, "rel": 3.35, "catch": 4.00, "lay": 4.35, "make": 4.75, "end": 5.30},
+    "inside": {"x5_out": 2.62, "rel": 3.40, "catch": 4.00, "lay": 4.65, "make": 5.05, "end": 5.30},
 }
 DEC = M["decision"]
 
@@ -101,14 +101,16 @@ BRANCH = {
         "O3": [(5.30, O3C)],
         "O4": [(3.00, (0.25, 6.10)), (3.30, (0.20, 6.00)), (5.30, (0.20, 6.00))],   # shows hands at the line: X3 must stay
         # O5: reads X5 leaving, steps into the lane behind him, target hands, catch, gather, right-hand finish
-        "O5": [(2.90, O5B), (3.05, (2.42, 2.41)), (3.20, (2.05, 2.26)), (3.40, (1.55, 2.06)), (3.65, (1.24, 1.96)), (4.00, (1.12, 1.88)),
-               (4.35, (0.72, 1.85)), (4.70, (0.50, 1.45)), (5.30, (0.50, 1.45))],
+        "O5": [(2.90, O5B), (3.08, (2.44, 2.40)), (3.25, (2.12, 2.27)), (3.42, (1.70, 2.10)), (3.62, (1.36, 1.97)), (3.82, (1.18, 1.90)), (4.00, (1.12, 1.88)),
+               (4.30, (0.95, 1.86)), (4.65, (0.72, 1.85)), (5.00, (0.50, 1.45)), (5.30, (0.50, 1.45))],
+        # catch on the move, 1-2 gather AFTER the catch, finish 0.65 s later (a layup 0.35 s after the catch put the V4
+        # gather steps BEFORE the catch: his feet froze during the run and the solver sat him on the floor)
         "X1": [(2.80, (2.95, 8.85)), (3.50, (2.90, 8.65)), (5.30, (2.90, 8.65))],
         # X2: weak-side help, late
         "X2": [(3.55, ELB2), (3.72, (-2.52, 4.93)), (3.92, (-2.10, 4.55)), (4.15, (-1.30, 3.80)), (4.40, (-0.50, 3.00)), (4.75, (-0.20, 2.55)), (5.05, (-0.12, 2.42)), (5.30, (-0.12, 2.42))],
         # X3: one step toward the ball, stays with O4 (his rule)
         "X3": [(3.35, (0.45, 5.40)), (3.75, (0.35, 5.05)), (4.35, (0.35, 5.25)), (5.30, (0.35, 5.25))],
-        "X4": [(3.50, WING4), (4.00, (4.70, 5.80)), (5.30, (4.70, 5.80))],
+        "X4": [(3.50, WING4), (4.10, (4.92, 6.12)), (5.30, (4.92, 6.12))],
         # X5: FLIES OUT with the runner and takes the corner three away; turns to the pass too late
         "X5": [(2.80, (1.42, 1.73)), (3.00, (1.90, 1.65)), (3.20, (2.80, 1.55)), (3.45, (4.20, 1.46)), (3.70, (5.32, 1.42)),
                (4.00, (5.78, 1.43)), (4.15, (5.78, 1.43)), (4.50, (5.55, 1.52)), (4.85, (5.35, 1.58)), (5.30, (5.35, 1.58))],
@@ -226,7 +228,10 @@ def actions(br):
         acts["O3"][-1] = FACE("rim", M["c1"] + 0.1, 2.85)
         acts["O3"].append(FACE("O5", 2.9, end))
         acts["O2"] = [FACE("ball", -PRE, 3.1), {"type": "catchReady", "from": et(3.15), "to": et(3.6), "face": "O3"}, FACE("ball", 3.65, end)]
-        acts["O5"] = [FACE("ball", -PRE, 3.5), {"type": "catchReady", "from": et(3.55), "to": et(b["catch"] + 0.05), "face": "O3"},
+        # O5 runs to the rim FACING it for >= 0.6 s (compile33 merges footwork pieces < 0.6 s: a short run window was swallowed
+        # into a 2.7 m/s offensive shuffle and he sat on the floor, motion validator pelvis_low 0.09, 2026-11-29); he shows
+        # hands to O3 only for the slow last steps (< 1 m/s)
+        acts["O5"] = [FACE("ball", -PRE, 2.83), FACE("rim", 2.85, 3.66), {"type": "catchReady", "from": et(3.7), "to": et(b["catch"] + 0.05), "face": "O3"},
                       FACE("rim", b["catch"] + 0.1, end)]
         acts["O4"] = [FACE("ball", -PRE, 3.0), {"type": "catchReady", "from": et(3.05), "to": et(3.6), "face": "O3"}, FACE("ball", 3.65, end)]
         acts["X5"] = [ST("ball", -PRE, DEC), {"type": "closeout", "from": et(DEC + 0.05), "to": et(3.55), "face": "O2"},

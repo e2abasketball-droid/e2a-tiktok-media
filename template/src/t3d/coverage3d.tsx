@@ -87,6 +87,21 @@ export const COVERAGE_SCHEMES: Record<string, CoverageScheme> = {
       X4: {label: 'X4 · TAIL', r: [3.1, 0.85], rh: 1.1, labelOff: [0, -0.95]},
     },
   },
+  // 2026-11-29 (Basketball IQ "Beat the 1-3-1"): the brief's roles. X1 TOP, X2 / X4 WINGS, X3 MIDDLE (high post), X5
+  // BASELINE (the one bottom defender who must choose between the corner runner and the post). Opt-in; '1-3-1' unchanged.
+  '1-3-1b': {
+    name: '1-3-1 zone',
+    ids: ['X1', 'X2', 'X3', 'X4', 'X5'],
+    gap: 0.16,
+    reveal: ['X1', 'X2', 'X3', 'X4', 'X5'],
+    roles: {
+      X1: {label: 'X1 · TOP', r: [1.95, 1.3], rh: 1.3, labelOff: [0, 1.3]},
+      X2: {label: 'X2 · WING', r: [1.55, 1.55], rh: 1.25, labelOff: [0, 1.2]},
+      X3: {label: 'X3 · MIDDLE', r: [1.35, 1.25], rh: 1.15, labelOff: [0, -1.05]},
+      X4: {label: 'X4 · WING', r: [1.55, 1.55], rh: 1.25, labelOff: [0, 1.2]},
+      X5: {label: 'X5 · BASELINE', r: [2.4, 0.85], rh: 1.1, labelOff: [0, -0.95]},
+    },
+  },
   // 2026-11-25 (3-2 Zone Defense reel): conventional half-court 3-2, low defender takes the corner. Three on ONE line up
   // top (X1 middle, X2 LEFT wing repo x > 0, X3 RIGHT wing), two low (X4 left block, X5 right block). Wider, shallower top
   // areas (perimeter), deeper low areas (block + short corner + corner). Rules: produccion/zone32d-2026-11-25/.
