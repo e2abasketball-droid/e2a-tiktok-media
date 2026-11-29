@@ -59,6 +59,21 @@ export const COVERAGE_SCHEMES: Record<string, CoverageScheme> = {
   },
   // 2026-11-23 (1-3-1 Zone reel): half-court corner-trapping 1-3-1. X1 chaser/top, X2 left wing (repo x > 0), X3 right
   // wing, X5 center, X4 tail/warrior: a wide, shallow band along the baseline (both corners over time, never at once).
+  // 2026-11-28 (Zone 2-3 Breaker V6): same 2-3 shape, but the brief's roles: X4 is the MIDDLE defender (the one the high-post
+  // catch puts in conflict), X3 / X5 are the low corners. Opt-in; '2-3' is unchanged for every earlier episode.
+  '2-3m': {
+    name: '2-3 zone',
+    ids: ['X1', 'X2', 'X3', 'X4', 'X5'],
+    gap: 0.16,
+    reveal: ['X1', 'X2', 'X3', 'X4', 'X5'],
+    roles: {
+      X1: {label: 'X1 · TOP', r: [1.75, 1.45], rh: 1.35, labelOff: [0, 1.25]},
+      X2: {label: 'X2 · TOP', r: [1.75, 1.45], rh: 1.35, labelOff: [0, 1.25]},
+      X3: {label: 'X3 · LOW', r: [1.6, 1.75], rh: 1.3, labelOff: [0, -1.55]},
+      X4: {label: 'X4 · MIDDLE', r: [1.55, 1.45], rh: 1.3, labelOff: [0, -1.2]},
+      X5: {label: 'X5 · LOW', r: [1.6, 1.75], rh: 1.3, labelOff: [0, -1.55]},
+    },
+  },
   '1-3-1': {
     name: '1-3-1 zone',
     ids: ['X1', 'X2', 'X3', 'X4', 'X5'],

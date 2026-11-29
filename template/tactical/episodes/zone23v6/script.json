@@ -1,0 +1,12 @@
+{"episode": "E2A Production V6.0: The 2-3 Zone Breaker (final script = Script A 'The Mistake', data-chosen; alt hook = Script C at the end of the same take)",
+ "narrator": "E2A standard (Nathaniel, eleven_v4) - tools/narrator.py",
+ "lines": [["tag:urgent, challenging", "Stop passing around the two-three zone!"],
+           ["tag:quick, direct", "Two up top. Three down low. They just shift."],
+           ["tag:confident, building", "Want to beat it? Get the ball HERE... at the free-throw line."],
+           ["tag:slower, focused", "Now the middle defender has to choose."],
+           ["tag:strong, decisive", "If he stays low... SHOOT IT!"],
+           ["tag:excited discovery", "If he steps up... DUMP IT DOWN!"],
+           ["tag:fast, energetic", "And if the corner defender collapses... KICK IT OUT!"],
+           ["tag:controlled, authoritative", "One catch. Three reads."],
+           ["tag:punchy, memorable", "Don't just move the ball. Make the zone choose."],
+           ["tag:intriguing, confident", "One catch. Three ways to punish a two-three zone."]]}
