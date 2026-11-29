@@ -59,7 +59,7 @@ def check(voice_id, model_id, episode=None):
 
 def process_cmd(a):
     cmd = ["python3", os.path.join(ROOT, "template", "scripts", "voice-dynamics.py"), "--voice", a.voice, "--words", a.words,
-           "--curve", a.curve, "--out", a.out, "--preserve", "--mix-lufs", "-16"]
+           "--curve", a.curve, "--out", a.out, "--preserve", "--mix-lufs", "-14"]  # E2A official loudness (owner 2026-11-29)
     if a.music:
         cmd += ["--music", a.music, "--mix-out", a.mix_out, "--duration", str(a.duration)]
     if a.report:
