@@ -1,0 +1,154 @@
+{
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "durationSec": 31.4,
+ "picture": "reel_v1_picture.mp4",
+ "pictureFrames": 776,
+ "segmentStarts": [
+  0,
+  87,
+  117,
+  132,
+  147,
+  222,
+  269,
+  290,
+  307,
+  331,
+  410,
+  455,
+  478,
+  505,
+  564,
+  610,
+  656,
+  716
+ ],
+ "dropFrame": 564,
+ "location": {
+  "from": 0.25,
+  "to": 2.75,
+  "text": "BARCELONA",
+  "sub": "TRAINING DAY \u00b7 28.11.2026"
+ },
+ "captions": [
+  {
+   "from": 0.31,
+   "to": 2.69,
+   "speaker": "presenter",
+   "text": "Good morning, this is E2A, and today we are in Barcelona.",
+   "gold": [
+    "E2A,",
+    "Barcelona."
+   ]
+  },
+  {
+   "from": 3.05,
+   "to": 5.34,
+   "text": "Every club has a story worth telling.",
+   "gold": [
+    "club",
+    "story"
+   ]
+  },
+  {
+   "from": 8.45,
+   "to": 10.39,
+   "text": "The work behind every session.",
+   "gold": [
+    "work"
+   ]
+  },
+  {
+   "from": 10.6,
+   "to": 12.15,
+   "text": "That's why we're launching",
+   "gold": [
+    "launching"
+   ]
+  },
+  {
+   "from": 12.15,
+   "to": 13.62,
+   "text": "E2A Inside Basketball.",
+   "gold": [
+    "E2A",
+    "Inside",
+    "Basketball."
+   ],
+   "hideAfter": 13.62
+  },
+  {
+   "from": 14.2,
+   "to": 16.05,
+   "text": "We want to visit clubs and academies,",
+   "gold": [
+    "clubs",
+    "academies,"
+   ],
+   "showFrom": 14.95
+  },
+  {
+   "from": 16.15,
+   "to": 18.49,
+   "text": "and show the world what makes them different.",
+   "gold": [
+    "world",
+    "different."
+   ]
+  }
+ ],
+ "bigWords": [
+  {
+   "from": 5.55,
+   "to": 6.4,
+   "word": "THE PLAYERS"
+  },
+  {
+   "from": 6.47,
+   "to": 7.35,
+   "word": "THE COACHES"
+  },
+  {
+   "from": 7.41,
+   "to": 8.35,
+   "word": "THE CULTURE"
+  }
+ ],
+ "title": {
+  "from": 13.67,
+  "to": 14.95,
+  "kicker": "INTRODUCING",
+  "line1": "E2A",
+  "line2": "INSIDE BASKETBALL"
+ },
+ "rimZoom": {
+  "segFrom": 656,
+  "zoomIn": [
+   20,
+   34
+  ],
+  "scale": 1.85,
+  "madeFlash": 44,
+  "track": "track_s17_rim.json"
+ },
+ "cta": {
+  "from": 23.87,
+  "to": 25.87,
+  "lines": [
+   "WE WANT TO",
+   "VISIT YOUR CLUB"
+  ],
+  "goldLine": 1
+ },
+ "endCard": {
+  "from": 25.87,
+  "handle": "DM @E2A_BASKETBALL",
+  "ask": "SEND YOUR CLUB NAME + CITY",
+  "askAt": 27.2,
+  "sign": "LET'S TELL YOUR STORY",
+  "signAt": 27.45,
+  "tag": "E2A INSIDE BASKETBALL \u00b7 YOUR CLUB. YOUR STORY."
+ }
+}

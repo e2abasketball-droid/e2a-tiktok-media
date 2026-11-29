@@ -1,0 +1,91 @@
+{
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "durationSec": 19.9,
+ "picture": "story_v1_picture.mp4",
+ "pictureFrames": 481,
+ "segmentStarts": [
+  0,
+  87,
+  117,
+  192,
+  271,
+  316,
+  362,
+  421
+ ],
+ "dropFrame": 316,
+ "location": {
+  "from": 0.25,
+  "to": 2.75,
+  "text": "BARCELONA",
+  "sub": "TRAINING DAY \u00b7 28.11.2026"
+ },
+ "captions": [
+  {
+   "from": 0.31,
+   "to": 2.69,
+   "speaker": "presenter",
+   "text": "Good morning, this is E2A, and today we are in Barcelona.",
+   "gold": [
+    "E2A,",
+    "Barcelona."
+   ]
+  },
+  {
+   "from": 3.0,
+   "to": 5.31,
+   "text": "Every club has a story worth telling.",
+   "gold": [
+    "club",
+    "story"
+   ]
+  },
+  {
+   "from": 6.5,
+   "to": 8.05,
+   "text": "That's why we're launching",
+   "gold": [
+    "launching"
+   ]
+  },
+  {
+   "from": 8.05,
+   "to": 9.0,
+   "text": "E2A Inside Basketball.",
+   "gold": [
+    "E2A",
+    "Inside",
+    "Basketball."
+   ],
+   "hideAfter": 9.0
+  }
+ ],
+ "bigWords": [],
+ "title": {
+  "from": 9.03,
+  "to": 10.5,
+  "kicker": "INTRODUCING",
+  "line1": "E2A",
+  "line2": "INSIDE BASKETBALL"
+ },
+ "cta": {
+  "from": 14.03,
+  "to": 16.03,
+  "lines": [
+   "WE WANT TO",
+   "VISIT YOUR CLUB"
+  ],
+  "goldLine": 1
+ },
+ "endCard": {
+  "from": 16.03,
+  "handle": "DM @E2A_BASKETBALL",
+  "ask": "SEND YOUR CLUB NAME + CITY",
+  "askAt": 16.9,
+  "sign": "LET'S TELL YOUR STORY",
+  "signAt": 18.2,
+  "tag": "E2A INSIDE BASKETBALL \u00b7 YOUR CLUB. YOUR STORY."
+ }
+}
