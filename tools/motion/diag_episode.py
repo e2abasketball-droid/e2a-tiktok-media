@@ -25,6 +25,11 @@ CAMS = {  # orbit rigs (engine coordinates): target, dist, pitch (0 = straight d
     # and the right corner (owner x 6.9 = engine -6.9); all ten players in frame
     "blob": {"type": "orbit", "target": [-1.9, 4.0, 0.0], "dist": 15.8, "pitch": 48, "yaw": 0, "fov": 50},
     "blobscreen": {"type": "orbit", "target": [-1.6, 4.6, 0.9], "dist": 9.0, "pitch": 66, "yaw": 25, "fov": 50},
+    # 2026-11-29 Hidden Layup V3 (portrait diagnostics): B = the second screen (O4 over the top, X4 into O5, the long way)
+    # seen from above the top of the key so the three bodies separate on screen; C = thrower, cutter, screener, X4, X5 and
+    # the basket in one elevated view (the passing window)
+    "blobscreen2": {"type": "orbit", "target": [-0.6, 4.4, 0.4], "dist": 10.5, "pitch": 40, "yaw": 15, "fov": 52},
+    "blobpass": {"type": "orbit", "target": [-0.5, 2.7, 0.3], "dist": 13.0, "pitch": 42, "yaw": -18, "fov": 54},
 }
 
 ap = argparse.ArgumentParser()
