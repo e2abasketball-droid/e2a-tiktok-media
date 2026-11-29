@@ -1,0 +1,347 @@
+[
+{
+"text": "One",
+"start": 0.1,
+"end": 0.26
+},
+{
+"text": "defender",
+"start": 0.38,
+"end": 0.74
+},
+{
+"text": "can't",
+"start": 0.82,
+"end": 1.06
+},
+{
+"text": "cover",
+"start": 1.22,
+"end": 1.38
+},
+{
+"text": "both",
+"start": 1.5,
+"end": 1.62
+},
+{
+"text": "of",
+"start": 1.7,
+"end": 1.78
+},
+{
+"text": "these.",
+"start": 1.86,
+"end": 2.34
+},
+{
+"text": "Against",
+"start": 3.055,
+"end": 3.375
+},
+{
+"text": "a",
+"start": 3.415,
+"end": 3.455
+},
+{
+"text": "one-three-one,",
+"start": 3.535,
+"end": 4.575
+},
+{
+"text": "watch",
+"start": 4.655,
+"end": 4.895
+},
+{
+"text": "the",
+"start": 5.015,
+"end": 5.135
+},
+{
+"text": "bottom",
+"start": 5.295,
+"end": 5.455
+},
+{
+"text": "defender.",
+"start": 5.575,
+"end": 6.095
+},
+{
+"text": "Reverse",
+"start": 6.795,
+"end": 7.115
+},
+{
+"text": "the",
+"start": 7.155,
+"end": 7.195
+},
+{
+"text": "ball...",
+"start": 7.275,
+"end": 7.728
+},
+{
+"text": "and",
+"start": 7.782,
+"end": 7.835
+},
+{
+"text": "send",
+"start": 7.915,
+"end": 8.075
+},
+{
+"text": "a",
+"start": 8.155,
+"end": 8.235
+},
+{
+"text": "runner",
+"start": 8.395,
+"end": 8.555
+},
+{
+"text": "behind",
+"start": 8.675,
+"end": 8.955
+},
+{
+"text": "the",
+"start": 9.035,
+"end": 9.115
+},
+{
+"text": "zone.",
+"start": 9.275,
+"end": 9.635
+},
+{
+"text": "Now",
+"start": 11.08,
+"end": 11.32
+},
+{
+"text": "he",
+"start": 11.4,
+"end": 11.56
+},
+{
+"text": "has",
+"start": 11.64,
+"end": 11.8
+},
+{
+"text": "to",
+"start": 11.88,
+"end": 11.96
+},
+{
+"text": "choose.",
+"start": 12.04,
+"end": 12.64
+},
+{
+"text": "If",
+"start": 13.881,
+"end": 13.89
+},
+{
+"text": "he",
+"start": 13.97,
+"end": 14.05
+},
+{
+"text": "stays",
+"start": 14.13,
+"end": 14.37
+},
+{
+"text": "inside...",
+"start": 14.77,
+"end": 15.223
+},
+{
+"text": "the",
+"start": 15.277,
+"end": 15.33
+},
+{
+"text": "corner",
+"start": 15.53,
+"end": 15.73
+},
+{
+"text": "opens",
+"start": 15.81,
+"end": 16.05
+},
+{
+"text": "up.",
+"start": 16.209,
+"end": 16.62
+},
+{
+"text": "That's",
+"start": 16.92,
+"end": 17.16
+},
+{
+"text": "your",
+"start": 17.24,
+"end": 17.4
+},
+{
+"text": "three!",
+"start": 17.56,
+"end": 17.84
+},
+{
+"text": "But",
+"start": 19.77,
+"end": 19.78
+},
+{
+"text": "if",
+"start": 19.86,
+"end": 19.94
+},
+{
+"text": "he",
+"start": 20.02,
+"end": 20.1
+},
+{
+"text": "flies",
+"start": 20.18,
+"end": 20.5
+},
+{
+"text": "out",
+"start": 20.58,
+"end": 20.66
+},
+{
+"text": "to",
+"start": 20.74,
+"end": 20.82
+},
+{
+"text": "the",
+"start": 20.9,
+"end": 20.98
+},
+{
+"text": "corner...",
+"start": 21.18,
+"end": 21.5
+},
+{
+"text": "attack",
+"start": 21.872,
+"end": 21.908
+},
+{
+"text": "the",
+"start": 21.948,
+"end": 21.988
+},
+{
+"text": "space",
+"start": 22.068,
+"end": 22.308
+},
+{
+"text": "he",
+"start": 22.388,
+"end": 22.468
+},
+{
+"text": "leaves",
+"start": 22.548,
+"end": 22.708
+},
+{
+"text": "at",
+"start": 22.788,
+"end": 22.868
+},
+{
+"text": "the",
+"start": 22.908,
+"end": 22.948
+},
+{
+"text": "rim!",
+"start": 23.028,
+"end": 23.468
+},
+{
+"text": "Stays",
+"start": 25.165,
+"end": 25.325
+},
+{
+"text": "inside?",
+"start": 25.405,
+"end": 26.125
+},
+{
+"text": "Corner.",
+"start": 26.285,
+"end": 26.845
+},
+{
+"text": "Flies",
+"start": 27.005,
+"end": 27.245
+},
+{
+"text": "out?",
+"start": 27.405,
+"end": 27.805
+},
+{
+"text": "Inside.",
+"start": 27.965,
+"end": 28.685
+},
+{
+"text": "One",
+"start": 29.61,
+"end": 29.69
+},
+{
+"text": "defender.",
+"start": 29.77,
+"end": 30.49
+},
+{
+"text": "Two",
+"start": 30.57,
+"end": 30.73
+},
+{
+"text": "threats.",
+"start": 30.89,
+"end": 31.57
+},
+{
+"text": "Make",
+"start": 31.61,
+"end": 31.77
+},
+{
+"text": "him",
+"start": 31.89,
+"end": 32.01
+},
+{
+"text": "choose.",
+"start": 32.25,
+"end": 32.65
+}
+]
