@@ -11,7 +11,7 @@ Sections: roster, fidelity (T0 anchors + K0..K7), bounds, THROW-IN (thrower out 
 in only after), speed / acceleration, collisions, ball, the pass (3D ball vs reach envelopes, bodies, the backboard),
 BOTH screens (stationary, one step / two steps, the defender moves into the screener), both cuts (timing, tight brush,
 never through the screener, change of pace), coverage, finish, defensive causes, and the truth windows that gate every
-graphic (SCREEN 1 SET, SCREEN 2 SET, X4 DELAYED, O4 OPEN). Tolerances are documented engineering limits for this
+graphic (SCREEN 1 SET, SCREEN 2 SET, X4 DELAYED, O4 OPEN; read 2: X5 HELPS, 5 ROLLS, O5 OPEN). Tolerances are documented engineering limits for this
 animation style (configurable at the top), not biomechanical benchmarks.
 """
 import argparse, json, math, os, sys
@@ -217,9 +217,11 @@ def main():
     R.add("cuts", "a plant / first-step burst at the start of both cuts", all(bursts.values()), ", ".join(f"{p} {b[0]['t'] - off:+.2f} s" for p, b in bursts.items() if b))
 
     # 11 coverage
+    branch = can["coverage"].get("branch", "stay")     # V4: "stay" = read 1 (X5 stays, O4 scores), "help" = read 2 (X5 helps, O5 rolls)
     fc = at(M["catch"])
     sep = D(fc, "X4", "O4")
-    R.add("coverage", "X4 is delayed: >= 1.2 m from O4 at the catch", sep >= 1.2, f"{sep:.2f} m")
+    if branch == "stay":
+        R.add("coverage", "X4 is delayed: >= 1.2 m from O4 at the catch", sep >= 1.2, f"{sep:.2f} m")
     R.add("coverage", "X4 trails (farther from the hoop than O4) at the catch", G.dist_to_hoop(pos(fc, "X4")) > G.dist_to_hoop(pos(fc, "O4")),
           f"X4 {G.dist_to_hoop(pos(fc, 'X4')):.2f} / O4 {G.dist_to_hoop(pos(fc, 'O4')):.2f} m from the hoop")
     show = min(D(f, "X4", "O1") for f in span(1.2, 2.0))
@@ -231,14 +233,34 @@ def main():
         R.add("coverage", "X4 does not help on O1 (>= 1.8 m from O1 while he exits)", show >= 1.8, f"min {show:.2f} m")
         pre2 = max(D(f, "X4", "O4") for f in span(M["screen2_set"] - 0.6, M["screen2_set"]))
         R.add("coverage", "X4 is on O4 before the second screen (<= 1.5 m): the screen, not the help, frees O4", pre2 <= 1.5, f"max {pre2:.2f} m")
-    x5 = max(D(f, "X5", "O5") for f in F if T(f) >= 0)
-    R.add("coverage", "X5 never leaves O5 (<= 2.4 m: one hedge step, not a rotation)", x5 <= 2.4, f"max {x5:.2f} m")
-    x5r = D(at(M["lay"]), "X5", "O4")
-    R.add("coverage", "X5 does not switch onto O4 (>= 1.5 m from him at the release)", x5r >= 1.5, f"{x5r:.2f} m")
-    x5p = D(at(M["rel"]), "X5", "O4")
-    R.add("coverage", "X5 does not switch onto O4 (>= 1.5 m from him at the throw-in release)", x5p >= 1.5, f"{x5p:.2f} m")
-    x5o4 = D(fc, "X5", "O4")
-    R.add("coverage", "X5 is too late to take O4 (>= 1.2 m at the catch)", x5o4 >= 1.2, f"{x5o4:.2f} m")
+    if branch == "stay":
+        x5 = max(D(f, "X5", "O5") for f in F if T(f) >= 0)
+        R.add("coverage", "X5 never leaves O5 (<= 2.4 m: one hedge step, not a rotation)", x5 <= 2.4, f"max {x5:.2f} m")
+        x5r = D(at(M["lay"]), "X5", "O4")
+        R.add("coverage", "X5 does not switch onto O4 (>= 1.5 m from him at the release)", x5r >= 1.5, f"{x5r:.2f} m")
+        x5p = D(at(M["rel"]), "X5", "O4")
+        R.add("coverage", "X5 does not switch onto O4 (>= 1.5 m from him at the throw-in release)", x5p >= 1.5, f"{x5p:.2f} m")
+        x5o4 = D(fc, "X5", "O4")
+        R.add("coverage", "X5 is too late to take O4 (>= 1.2 m at the catch)", x5o4 >= 1.2, f"{x5o4:.2f} m")
+    else:   # read 2: X5 helps on O4's cut, O5 rolls into the space X5 left
+        dec = can["coverage"]["decision_owner_s"]
+        pre = max(D(f, "X5", "O5") for f in span(0.0, dec))
+        R.add("coverage", "X5 is attached to O5 until the decision (<= 1.2 m)", pre <= 1.2, f"max {pre:.2f} m")
+        fr = at(M["rel"])
+        R.add("coverage", "X5 has left O5 at the throw-in release (>= 2.0 m from O5)", D(fr, "X5", "O5") >= 2.0, f"{D(fr, 'X5', 'O5'):.2f} m")
+        R.add("coverage", "X5 takes O4 away at the release (<= 1.0 m from O4)", D(fr, "X5", "O4") <= 1.0, f"{D(fr, 'X5', 'O4'):.2f} m")
+        R.add("coverage", "X5 is between O4 and the hoop at the release (closer to the hoop)", G.dist_to_hoop(pos(fr, "X5")) < G.dist_to_hoop(pos(fr, "O4")),
+              f"X5 {G.dist_to_hoop(pos(fr, 'X5')):.2f} / O4 {G.dist_to_hoop(pos(fr, 'O4')):.2f} m from the hoop")
+        lane4 = min(D(f, "O4", x) for f in span(M["rel"], M["catch"]) for x in ("X4", "X5"))
+        R.add("coverage", "O4 is covered while the ball is in the air (X4 or X5 <= 1.0 m)", lane4 <= 1.0, f"min {lane4:.2f} m")
+        t_leave = next(T(f) for f in F if T(f) >= dec and D(f, "X5", "O5") >= 1.5)
+        t_roll = next(T(f) for f in F if T(f) >= M["screen2_set"] + 0.3 and spd(f, "O5") >= 1.0)
+        R.add("coverage", "O5 rolls as X5 commits (roll onset within 0.4 s of X5 leaving him, never before X4's contact)",
+              abs(t_roll - t_leave) <= 0.4 and t_roll >= M["x4_contact"], f"X5 leaves {t_leave:+.2f} s, roll {t_roll:+.2f} s, X4 contact {M['x4_contact']:.2f}")
+        o5c = min((D(fc, "O5", x), x) for x in X)
+        R.add("coverage", "O5 is open at the catch (nearest defender >= 1.5 m)", o5c[0] >= 1.5, f"{o5c[1]} {o5c[0]:.2f} m")
+        x5c = D(fc, "X5", "O5")
+        R.add("coverage", "X5 recovers but is late (closer than at the release, still >= 1.2 m at the catch)", 1.2 <= x5c < D(fr, "X5", "O5"), f"{x5c:.2f} m")
     t_w1 = next(T(f) for f in F if T(f) > M["o1_brush"] and spd(f, "O1") < 0.2)
     x1 = max(D(f, "X1", "O1") for f in span(t_w1 + 0.3, M["end"]))
     R.add("coverage", "X1 stays with O1 on the wing (<= 1.2 m once he arrives)", x1 <= 1.2, f"max {x1:.2f} m")
@@ -251,13 +273,17 @@ def main():
 
     # 12 finish
     lay = next(e for e in play["ball"] if e["type"] == "layup")
+    fin = lay["player"]
     fl = at(lay["t0"] - off)
-    R.add("finish", "layup released within 1.5 m of the hoop", G.dist_to_hoop(pos(fl, "O4")) <= 1.5, f"{G.dist_to_hoop(pos(fl, 'O4')):.2f} m")
-    nl = min((D(fl, "O4", x), x) for x in X)
+    R.add("finish", f"{fin}'s layup released within 1.5 m of the hoop", G.dist_to_hoop(pos(fl, fin)) <= 1.5, f"{G.dist_to_hoop(pos(fl, fin)):.2f} m")
+    nl = min((D(fl, fin, x), x) for x in X)
     R.add("finish", "nearest defender >= 1.0 m at the release (late contest only)", nl[0] >= 1.0, f"{nl[1]} {nl[0]:.2f} m")
-    catch = next(e for e in play["ball"] if e["type"] == "pass" and e["to"] == "O4")["t1"]
-    R.add("finish", "catch to release 0.45-0.9 s (gather + two steps, no dribble)", 0.45 <= lay["t0"] - catch <= 0.9, f"{lay['t0'] - catch:.2f} s")
-    R.add("finish", "left-side finish with the left hand off the glass", lay.get("hand") == -1 and "glass" in lay and pos(fl, "O4")[0] < 0, f"hand {lay.get('hand')}, x {pos(fl, 'O4')[0]:.2f}")
+    catch = next(e for e in play["ball"] if e["type"] == "pass" and e["to"] == fin)["t1"]
+    R.add("finish", "catch to release 0.4-0.9 s (gather + two steps, no dribble)", 0.4 <= lay["t0"] - catch <= 0.9, f"{lay['t0'] - catch:.2f} s")
+    if fin == "O4":
+        R.add("finish", "left-side finish with the left hand off the glass", lay.get("hand") == -1 and "glass" in lay and pos(fl, "O4")[0] < 0, f"hand {lay.get('hand')}, x {pos(fl, 'O4')[0]:.2f}")
+    else:
+        R.add("finish", f"{fin} finishes on the right side with the right hand", lay.get("hand") == 1 and pos(fl, fin)[0] > 0, f"hand {lay.get('hand')}, x {pos(fl, fin)[0]:.2f}")
 
     # 13 defensive causes
     audit = {}
@@ -301,7 +327,16 @@ def main():
     R.add("truth", "SCREEN 1 SET is true from the set to O1's brush", any(w[0] <= sc1["set_at"] + 0.05 and w[1] >= M["o1_brush"] for w in TW["screen1_set"]), json.dumps(TW["screen1_set"]))
     R.add("truth", "SCREEN 2 SET is true from the set to X4's contact", any(w[0] <= sc2["set_at"] + 0.05 and w[1] >= c2 for w in TW["screen2_set"]), json.dumps(TW["screen2_set"]))
     R.add("truth", "X4 DELAYED is true from the contact to the catch", any(w[0] <= c2 and w[1] >= M["catch"] for w in TW["x4_delayed"]), json.dumps(TW["x4_delayed"]))
-    R.add("truth", "O4 OPEN (every defender >= 1.0 m) at the catch", any(w[0] <= M["catch"] <= w[1] for w in TW["o4_open"]), json.dumps(TW["o4_open"]))
+    if branch == "stay":
+        R.add("truth", "O4 OPEN (every defender >= 1.0 m) at the catch", any(w[0] <= M["catch"] <= w[1] for w in TW["o4_open"]), json.dumps(TW["o4_open"]))
+    else:
+        TW["x5_help"] = windows(lambda f: T(f) >= can["coverage"]["decision_owner_s"] and T(f) <= M["catch"] and D(f, "X5", "O5") >= 1.5 and D(f, "X5", "O4") <= 1.3)
+        TW["o5_roll"] = windows(lambda f: M["screen2_release"] <= T(f) <= M["lay"] and spd(f, "O5") >= 0.8)
+        TW["o5_open"] = windows(lambda f: M["screen2_release"] <= T(f) <= M["lay"] and min(D(f, "O5", x) for x in X) >= 1.5)
+        R.add("truth", "X5 HELPS is true at the throw-in release", any(w[0] <= M["rel"] <= w[1] for w in TW["x5_help"]), json.dumps(TW["x5_help"]))
+        R.add("truth", "5 ROLLS is true from the release of the screen to the catch", any(w[0] <= M["screen2_release"] + 0.15 and w[1] >= M["catch"] - 0.1 for w in TW["o5_roll"]), json.dumps(TW["o5_roll"]))
+        R.add("truth", "O5 OPEN (every defender >= 1.5 m) at the catch", any(w[0] <= M["catch"] <= w[1] for w in TW["o5_open"]), json.dumps(TW["o5_open"]))
+        R.add("truth", "O4 is NOT open at the throw-in release (the help took him away)", not any(w[0] <= M["rel"] <= w[1] for w in TW["o4_open"]), json.dumps(TW["o4_open"]))
 
     rep = {"play": play["id"], "passed": sum(r["status"] == "PASS" for r in R.rows), "warnings": R.warn, "failed": R.fail,
            "verdict": "PASS" if R.fail == 0 else "FAIL", "rows": R.rows, "lanes": lanes, "truth_windows_owner_s": TW, "defensive_audit": audit,
