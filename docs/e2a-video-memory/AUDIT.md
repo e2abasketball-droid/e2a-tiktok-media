@@ -3,9 +3,9 @@
 ## 1. Phase-1 audit: where knowledge lived before this checkpoint
 | Source | Durable? | Coverage | Problem |
 |---|---|---|---|
-| Project memory (79 notes, ~237 KB) | yes (shared store) | Per video/topic: decisions, ids, commits, lessons, owner rules | Fragmented, chronological, many superseded lines (Deuce, −14 LUFS, +2h task), no index by topic, not in the repo |
+| Project memory (79 notes, ~237 KB) | yes (shared store) | Per video/topic: decisions, ids, commits, lessons, owner rules | Fragmented, chronological, many superseded lines (Deuce, −14 vs −16 LUFS, +2h task), no index by topic, not in the repo |
 | `template/TACTICAL3D.md` (265 l., Spanish) | yes, branch only | Engine features changelog 12–21 Nov | Stops at Realism V2; not on main |
-| `produccion/tactical/FORMATO-CHICAGO.md`, `PROCEDIMIENTO.md`, `PROMPT-DIARIO.md` | yes, branch | Format, daily pipeline | Still names Deuce and −14 LUFS |
+| `produccion/tactical/FORMATO-CHICAGO.md`, `PROCEDIMIENTO.md`, `PROMPT-DIARIO.md` | yes, branch | Format, daily pipeline | Still names Deuce (its −14 LUFS matches the official standard) |
 | `produccion/E2A_NARRATION_STANDARD.md`, `horns-roll-pop-minimal/E2A_BASKETBALL_VISUAL_STANDARD_V1.md`, `arrow131-v2/*STANDARD.md` | yes, branch | Narrator, look, floor graphics/voice dynamics | Scattered per production folder |
 | Per-episode docs (`tactical/episodes/<id>/docs`, `ENTREGA.md` in project folders) | yes | Exact build steps and QC per video | Need an index → `11-video-index.md` |
 | Knowledge Hub (`docs/content-intelligence` on branch 5436df; `docs/sistemas/produccion-video.md` on main) | yes | Performance insights; older system docs | Not linked from the media repo |
@@ -20,13 +20,18 @@ repo was modified. Project memory: new note `e2a-video-memory-system` + index li
 | Conflict | Resolution in docs |
 |---|---|
 | Narrator Deuce (format docs, older notes) vs Nathaniel (27 Nov) | Nathaniel is the rule (explicit owner supersession); Deuce = historic |
-| Mix −14 LUFS (format, visual standard, studio config) vs −16 (narration standard, latest videos) | **Unresolved formally**; practice = −16; flagged in `07` and state §6 |
+| Mix −14 LUFS (format, visual standard, studio config) vs −16 (narration standard, latest videos) | **Resolved by owner 29 Nov 15:32 UTC: −14 LUFS ±1 LU, TP ≤ −1 dBTP**, dynamics preserved, −16 legacy videos not re-rendered; branch files saying −16 fixed at consolidation |
 | "Every Reel → trial +2 h automatically" (task) vs task disabled 18 Nov and trials made by hand at owner-chosen offsets | Rule = every Reel gets a modified trial; mechanism = manual per order |
 | Visual standard says HORNS look is default vs code default `athleteRenderer: legacy` | Standard applies per episode (preset keys); code default unchanged by design |
 | Chicago format 32–36 s vs later briefs 28–53 s and data (30–40 s best) | Format kept; length per brief, aim 28–40 s |
 | Max 2 overlays (visual std) vs max 3 (Blind Pig brief) | 2 by default; 3 only if a brief says so |
 | `config/tactical_studio.json` "PILOT direct_delegated" vs expired delegation and disabled tasks | Stale config text; not an authorisation |
-| Memory says 3-2 Zone trial "left to the +2h task" but the task was disabled | No trial exists (LIVE read) — recorded as gap |
+| Memory says 3-2 Zone trial "left to the +2h task" but the task was disabled | Owner confirmed 29 Nov: trial NOT published (automation inactive); do not publish |
+
+## 3b. Update 2026-11-29 15:45 UTC (owner message 15:32 UTC)
+- Loudness unified to −14 LUFS ±1 LU / TP ≤ −1 dBTP in CLAUDE.md, `07`, `08`, state; dynamics rule added; −16 legacy videos not re-rendered.
+- 3-2 Zone Defense trial recorded as NOT published (automation inactive), do not publish (state §2, `11`).
+- Branch overlap re-checked: this branch adds 17 new files only; no other remote branch has a root `CLAUDE.md` or `docs/`.
 
 ## 4. Gaps (could not verify or recover)
 - Original long conversations (exact wording of many briefs/feedback) — only summaries in memory and saved brief files.
@@ -44,7 +49,7 @@ repo was modified. Project memory: new note `e2a-video-memory-system` + index li
 | 1 | Video production objective | `01` §Who / Positioning | yes |
 | 2 | Tools and code components | `03` §2–5, CLAUDE.md §1–2 | yes |
 | 3 | Editing principles | `02` | yes |
-| 4 | Mandatory visual/audio rules | CLAUDE.md §3, `01`, `07` | yes (LUFS conflict flagged) |
+| 4 | Mandatory visual/audio rules | CLAUDE.md §3, `01`, `07` | yes (−14 single standard) |
 | 5 | How players and ball are represented | `03` §3, `04` §1 | yes |
 | 6 | How to create a new animation | `04` §2 | yes |
 | 7 | How realism is evaluated | `04` §3 | yes |

@@ -40,7 +40,10 @@ Last full memory checkpoint: 2026-11-29 (see `docs/e2a-video-memory/AUDIT.md`).
 8. **One voice take per new video; re-edits reuse it.** Ask before any paid generation unless the owner already approved
    credits for that video. Quote with `estimate_only` first (v3/v4 tags add cost).
 9. Videos in **English**; talk to the owner in **Spanish**. No AI labels unless required (owner).
-10. Football and comedy are separate lines: do not touch basketball pipelines from them (and vice versa).
+10. **Loudness = −14 LUFS integrated ±1 LU, true peak ≤ −1 dBTP** (owner, 2026-11-29). Keep dynamics: fixed gain + limiter,
+    never overcompress; electronic vs slow-motion contrast and narration clarity must survive. Approved −16 videos are NOT
+    re-rendered. Branch docs/config still saying −16 are superseded (see `07-music-audio.md` §3).
+11. Football and comedy are separate lines: do not touch basketball pipelines from them (and vice versa).
 
 ## 4. Publishing & safety (hard gates)
 - **Never publish, schedule, edit or delete Metricool posts without an explicit owner order in the current thread.**
@@ -60,7 +63,7 @@ Last full memory checkpoint: 2026-11-29 (see `docs/e2a-video-memory/AUDIT.md`).
 3. Play: `template/tactical/specs/_gen-<id>.py` → `template/tactical/plays/*.json` → validator
    (`tools/*_validate.py` / `tools/iq_play_validate.py`, `node scripts/test-play.mts`, `test-branches.mts`).
 4. Voice: `python3 tools/narrator.py params script.json` → one ElevenLabs take → `check` → Scribe words (connect from the
-   TTS node in the same flow = 0 cr; wait for TTS to finish) → `voice-dynamics.py --preserve --mix-lufs -16`.
+   TTS node in the same flow = 0 cr; wait for TTS to finish) → `voice-dynamics.py --preserve --mix-lufs -14`.
 5. Edit generator `template/tactical/episodes/_gen-<id>.py` (shots anchored to unique multi-word phrases) → props.
 6. QC before final render: `qc-tactical3d.mts`, `qc-bounds.mts` (0), `frame-fit.mts` (0), `qc-realism-v33.mts` (ball-body 0),
    stills at phone size. Render: `cd template && npx remotion render ... --gl=swangle --browser-executable=<headless shell>

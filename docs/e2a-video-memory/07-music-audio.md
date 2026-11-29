@@ -36,17 +36,28 @@ adds them in the Instagram app.
 | Quirky hip-hop/funk | Comedy | standard for comedy line |
 Treat dark techno/breakbeat/shuffle as approved options for aggressive tactical edits, not as mandatory.
 
-## 3. Mix targets (current, with the conflict flagged)
-- **Narration-era standard (27 Nov onwards):** `voice-dynamics.py --preserve --mix-lufs -16` → final **−16 LUFS**
-  integrated, TP ≤ −1 dBTP, voice ~12 LU over music (~16 LU in phone band). Used by IQ01 V3, IQ02, Shuffle, Hidden
-  Layup, Zone V6. [CODE `produccion/E2A_NARRATION_STANDARD.md`]
-- **Earlier standard:** −14 LUFS ±1, TP ≤ −1 (Chicago format, visual standard v1, `config/tactical_studio.json`).
-- **Conflict (unresolved formally):** visual standard says −14, narration standard says −16. Latest practice = −16 for
-  Nathaniel videos. Ask the owner once if a delivery spec demands −14; otherwise follow −16. `scripts/trial-variant.sh` keeps the
-  master's loudness (no loudnorm, no limiter); the disabled +2h task recipe used loudnorm −14.
+## 3. Mix target — SINGLE OFFICIAL STANDARD [OWNER 2026-11-29 15:32 UTC]
+- **−14 LUFS integrated (±1 LU, i.e. −15…−13), true peak max −1 dBTP**, for every new master (tactical, IQ, comedy,
+  real-footage, football). No other target is valid.
+- **Dynamics first (owner):** never overcompress the soundtrack to hit the number. Fast electronic sections, psychedelic
+  slow-motion transitions and the narration must keep their intended contrast and clarity. Reach −14 with a fixed master
+  gain + true-peak limiter at the end (no loudnorm over the whole mix, no extra bus compression, never raise the music
+  to fix loudness). If −14 cannot be reached without audible limiting, stop at the lower edge (−15) and report it; do
+  not squash. Check LRA before/after the master stage and keep it close to the pre-master value.
+- **Command:** `voice-dynamics.py --preserve --mix-lufs -14` (the script's own default/docs may still say −16 on the
+  production branches — always pass `-14` explicitly).
+- **Legacy masters at −16:** IQ01 V3, IQ02, Shuffle Cut V2, Hidden Layup V4, Zone V6 and other 27–29 Nov Nathaniel videos
+  were approved at −16. **Do not re-render or re-master them** because of this rule [OWNER]. Re-edits of those videos
+  that produce a new master use −14.
+- **Superseded texts (do not follow):** `produccion/E2A_NARRATION_STANDARD.md` and `config/e2a-narrator-default.json`
+  (branches 7z7nri/qy77tc) say −16; `FORMATO-CHICAGO.md`, visual standard v1 and `config/tactical_studio.json` already say
+  −14. Those branch files are updated to −14 in the engine consolidation PR (owner-gated), not edited in place now.
+- Trials: `scripts/trial-variant.sh` keeps the master's loudness (no loudnorm, no limiter) → a −14 master gives a −14 trial;
+  a legacy −16 master keeps −16 for its trial (no re-master). The disabled +2h task recipe used loudnorm −14 [HISTORIC].
+- Voice ~12 LU over music (~16 LU in phone band).
 - Music 12–16 dB under voice in briefs; `e2a_music.py` leaves it ~21 dB under → add +6.5…+10 dB to land in range.
 - Fixed master gain + limiter at the end (no loudnorm over SFX cuts; never raise music to fix loudness).
-- Remotion plays mono vo at 0.707/channel; raw renders come out ~−16.7…−17.2 LUFS → mix offline: render **muted** and
+- Remotion plays mono vo at 0.707/channel; raw renders come out ~−16.7…−17.2 LUFS (below target) → mix offline: render **muted** and
   mux `mix.wav` with ffmpeg (faster, exact).
 - Voice tail: fade 0.15 s to silence; **never pad with looped room tone** (`np.resize` loop at 0.217 s sounded like
   clicks). Inserted gaps = digital silence via `tactical-voice.py gapFill silence` (current) — the 11 Nov "acoustic gaps"

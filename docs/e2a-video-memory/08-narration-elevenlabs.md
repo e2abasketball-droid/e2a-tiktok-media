@@ -36,7 +36,7 @@ Full standard: `produccion/E2A_NARRATION_STANDARD.md` (+ `config/e2a-narrator-de
    0.03–0.24 s late → snap splits to silences (Zone V6 voice script).
 5. Voice fit: `_voice-<id>.py` inserts silences / reorders whole phrases (`tactical-voice-edit.py`, 0 cr), alt hook can
    be recorded as the last line of the same take.
-6. `voice-dynamics.py --preserve --mix-lufs -16` (EQ, 1.6:1 comp, per-line +0…+1 dB curve, never lowers a line;
+6. `voice-dynamics.py --preserve --mix-lufs -14` (official −14 LUFS ±1 LU, TP ≤ −1 dBTP, see `07` §3; EQ, 1.6:1 comp, per-line +0…+1 dB curve, never lowers a line;
    `voice-emphasis.py` for word gain). Save the raw take in the episode folder **and** the project folder.
 7. Subtitles from Scribe words (`make-srt.py`, `subtitleGroups` by sentence, 2–4 word bursts).
 

@@ -1,6 +1,6 @@
 # CURRENT PRODUCTION STATE
 
-**As of 2026-11-29 15:25 UTC (16:25 Madrid / 02:25 Sydney 30 Nov).** Evidence: Metricool `getScheduledPosts`
+**As of 2026-11-29 15:45 UTC (loudness + Zone trial update)** — previous snapshot 15:25 UTC (16:25 Madrid / 02:25 Sydney 30 Nov).** Evidence: Metricool `getScheduledPosts`
 (brand 7681319, 26 Nov 00:00 → 3 Dec 23:59 Sydney) and `list_triggers`, both read at ~15:20 UTC; project memory.
 Update this file at the end of every task (date + evidence). Describe reality only.
 
@@ -15,8 +15,10 @@ After these times: re-read Metricool and record PUBLISHED + URLs (do not assume)
 ## 2. Published, verified today (status PUBLISHED with public URL)
 2-3 Zone Breaker V6 main 446314903 (IG+TT, 29 Nov) · Shuffle Cut V2 445833598 + trial 445833704 · IQ02 V2 445262207 +
 trial 445262342 · IQ01 V3 444896800 + trial B 444912293 · 4 Rules P2 444029594 + trial 444029766 · Zero Cut V2
-443502694, aggressive trial 443502880, TikTok 443502999 · 3-2 Zone Defense 442577250 (IG+TT; **no trial found**) ·
+443502694, aggressive trial 443502880, TikTok 443502999 · 3-2 Zone Defense 442577250 (IG+TT main only; trial **NOT published**, see below) ·
 Comedy EP001 V03 442493135 + trial 442493162 · NBA vs EuroLeague trial 441343480.
+**3-2 Zone Defense trial reel: NOT published** [OWNER 2026-11-29]. It was left to the +2 h Trial Reels task, which was
+inactive, so it never ran. Do not assume it exists and **do not publish it now**; only a new explicit owner order changes this.
 No YouTube posts via Metricool in this window (YouTube line handled through the Drive library, see §4).
 
 ## 3. Delivered, awaiting the owner (NOT published)
@@ -51,8 +53,8 @@ expired 21 Nov. Trial reels are now created by hand per owner order.
 
 ## 6. Known open technical issues
 V3.3 P1 motion jerks (head/pelvis at start, fast wrist), one-frame skeleton flags, small players in 9:16 wide shots,
-no real cloth, ball briefly hidden in long orbits, `legLoad` leg must be data-driven, LUFS standard conflict (−14 visual
-standard vs −16 narration standard; current practice −16), visual standard not applied to any automated pipeline.
+no real cloth, ball briefly hidden in long orbits, `legLoad` leg must be data-driven, branch docs/config still saying −16 LUFS
+(superseded by the official −14; fix in consolidation PR), visual standard not applied to any automated pipeline.
 
 ## 7. Exact next steps
 1. After 30 Nov 09:49 Sydney: verify Hidden Layup V4 main/trial and Zone V6 trial in Metricool; update §1–§2 and memory.
@@ -60,4 +62,4 @@ standard vs −16 narration standard; current practice −16), visual standard n
 3. Owner decision on the YouTube library MP4 copy route.
 4. Ask the owner whether to open a consolidation PR (`qy77tc` + side branches → main) so future work starts from main.
 5. Next new reel: start from `qy77tc` (or `5436df` for scheme 2-3m), follow `CLAUDE.md` §5, Nathaniel narrator.
-6. Optionally ask the owner to confirm −16 LUFS as the single mix target.
+6. Loudness decided (owner 29 Nov): −14 LUFS ±1 LU, TP ≤ −1 dBTP, dynamics preserved; legacy −16 videos not re-rendered.
