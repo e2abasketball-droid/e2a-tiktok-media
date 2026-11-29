@@ -3,7 +3,7 @@
 Master `e2a-how-to-beat-23-zone-v1-master.mp4`: 1080×1920, 30 fps, H.264 CRF 16, AAC 224 kbps 48 kHz, **28.79 s**,
 40.2 MB, sha256 `870257ba0603f37cf3110337eacb595aaca2fde97461feff1ef7d5c0517fb022` (render file; the project-folder
 copy may read differently because the folder adds metadata). Alternative hook: `e2a-how-to-beat-23-zone-v1-hookC.mp4`
-(see the bottom of this report). **Not published.**
+(see the bottom of this report). Master A published by owner order on 2026-11-29 (see the end).
 
 ## Process actually run (brief Part 23)
 
