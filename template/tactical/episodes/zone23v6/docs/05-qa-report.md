@@ -73,5 +73,11 @@ Other honest notes:
 - Human checks still needed: phone-speaker listen, one full-speed watch by the owner.
 
 ## Alternative hook export
-`e2a-how-to-beat-23-zone-v1-hookC.mp4` (29.8 s): same edit and take, opening "One catch. Three ways to punish a two-three
-zone." Same checks are run on it before delivery (results in `README.md` of the delivery folder).
+`e2a-how-to-beat-23-zone-v1-hookC.mp4` (29.85 s, 1080×1920, 30 fps, AAC 224 kbps): same edit and take, opening "One catch.
+Three ways to punish a two-three zone." Every later shot is shifted by exactly 1.055 s. Checks on the final file:
+`qc-video.py` (16 LUFS config) **PASS, 0 warnings**, -16.0 LUFS, true peak -1.5 dBTP; `qc-floor-flicker.py` **0 bad frames / 893**,
+0 blinks in the 4 frozen spans (`build/qc-C/`). SRT: `e2a-how-to-beat-23-zone-v1-hookC.srt`.
+
+## Publication (owner order 2026-11-29 11:29 UTC)
+Master A scheduled in Metricool for IG Reel + TikTok 29 Nov 22:40 Sydney (post 446314903); IG Trial Reel 30 Nov 06:40 Sydney
+(post 446315010) with a modified copy (3 % zoom, grade, voice EQ, -14 LUFS, SSIM 0.65; `media/manual/zone-23-breaker-v6-2026-11-29-trial.mp4`).

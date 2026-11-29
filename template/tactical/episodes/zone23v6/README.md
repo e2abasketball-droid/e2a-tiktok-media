@@ -1,7 +1,7 @@
 # How to beat the 2-3 zone · V6.0 "The 2-3 Zone Breaker" (2026-11-28)
 
 Final: `e2a-how-to-beat-23-zone-v1-master.mp4` (28.8 s) + alternative hook `e2a-how-to-beat-23-zone-v1-hookC.mp4` (29.8 s),
-not in git, delivered in the project folder `tactical-studio/zone-23-breaker-v6/`. **Not published.**
+not in git, delivered in the project folder `tactical-studio/zone-23-breaker-v6/`. Master A published by owner order on 2026-11-29 (Metricool 446314903 IG+TikTok, trial 446315010); hook C QC PASS (`docs/05-qa-report.md`).
 
 | Brief deliverable | Where |
 |---|---|
