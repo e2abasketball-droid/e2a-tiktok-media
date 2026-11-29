@@ -1,0 +1,767 @@
+{
+ "passed": 72,
+ "warnings": 2,
+ "failed": 0,
+ "verdict": "PASS",
+ "rows": [
+  {
+   "section": "common",
+   "check": "both branches draw the SAME common state (players and ball) until the decision 2.6 s",
+   "status": "PASS",
+   "value": "max diff 0.0000 m (-)"
+  },
+  {
+   "section": "common",
+   "check": "ball events identical up to the decision",
+   "status": "PASS",
+   "value": "identical"
+  },
+  {
+   "section": "CORNER",
+   "check": "10 players (5 O, 5 X) all tracked for the whole play",
+   "status": "PASS",
+   "value": "721 frames"
+  },
+  {
+   "section": "CORNER",
+   "check": "1-3-1 shape at K0: one top, three across the middle (left-middle-right), one on the baseline",
+   "status": "PASS",
+   "value": "X1 y8.8 X2 y6.0 X3 y5.3 X4 y6.0 X5 y1.9"
+  },
+  {
+   "section": "CORNER",
+   "check": "two-guard front vs the one-man top (O1 and O3 on opposite slots)",
+   "status": "PASS",
+   "value": "O1 (-2.600000000000002, 8.499999999999998), O3 (2.8000000000000003, 8.4)"
+  },
+  {
+   "section": "CORNER",
+   "check": "everyone in bounds (centre >= 0.2 m inside the lines)",
+   "status": "PASS",
+   "value": "ok"
+  },
+  {
+   "section": "CORNER",
+   "check": "top speed <= 7.5 m/s (all ten)",
+   "status": "PASS",
+   "value": "max 6.54 m/s (O2 at +2.32 s)"
+  },
+  {
+   "section": "CORNER",
+   "check": "acceleration <= 14.0 m/s^2 (all ten)",
+   "status": "WARN",
+   "value": "max 13.4 m/s^2 (X2 at +1.23 s)"
+  },
+  {
+   "section": "CORNER",
+   "check": "no bodies overlap (>= 0.5 m centre to centre)",
+   "status": "PASS",
+   "value": "min 0.65 m (O5-X5 at +3.32 s)"
+  },
+  {
+   "section": "CORNER",
+   "check": "ball 3D speed <= 16 m/s frame to frame (no teleports)",
+   "status": "PASS",
+   "value": "max 14.8 m/s"
+  },
+  {
+   "section": "CORNER",
+   "check": "ball always in a hand or in flight until the finish",
+   "status": "PASS",
+   "value": "0 orphan frames"
+  },
+  {
+   "section": "CORNER",
+   "check": "pass O1->O3 clears every reach envelope (OPEN)",
+   "status": "PASS",
+   "value": "OPEN: closest X2 0.36 m at +0.92 s, ball 2.18 m"
+  },
+  {
+   "section": "CORNER",
+   "check": "pass O1->O3 never passes through a body",
+   "status": "PASS",
+   "value": "ok"
+  },
+  {
+   "section": "CORNER",
+   "check": "pass O1->O3 speed 6-14 m/s",
+   "status": "PASS",
+   "value": "10.8 m/s over 6.50 m"
+  },
+  {
+   "section": "CORNER",
+   "check": "pass O3->O2 clears every reach envelope (OPEN)",
+   "status": "PASS",
+   "value": "OPEN: closest X1 0.53 m at +2.77 s, ball 2.22 m"
+  },
+  {
+   "section": "CORNER",
+   "check": "pass O3->O2 never passes through a body",
+   "status": "PASS",
+   "value": "ok"
+  },
+  {
+   "section": "CORNER",
+   "check": "pass O3->O2 speed 6-14 m/s",
+   "status": "PASS",
+   "value": "11.0 m/s over 7.67 m"
+  },
+  {
+   "section": "CORNER",
+   "check": "X3 never leaves O4 at the high post (<= 1.8 m after the reversal catch)",
+   "status": "PASS",
+   "value": "max 1.10 m"
+  },
+  {
+   "section": "CORNER",
+   "check": "the wings stay high until the read pass (no corner drop: y >= 4.4 m)",
+   "status": "PASS",
+   "value": "min y 5.00 m"
+  },
+  {
+   "section": "CORNER",
+   "check": "O2's baseline run is continuous (left corner to right corner, never below 0.6 m/s on the way)",
+   "status": "PASS",
+   "value": "+0.84 s x -6.89 -> +3.52 s x 6.87"
+  },
+  {
+   "section": "CORNER",
+   "check": "O2 runs BEHIND the zone (under every defender, y < X5's y while passing the lane)",
+   "status": "PASS",
+   "value": "ok"
+  },
+  {
+   "section": "CORNER",
+   "check": "the run starts with the reversal (within 0.2 s of the reversal pass)",
+   "status": "PASS",
+   "value": "run +0.84 s, pass +0.90 s"
+  },
+  {
+   "section": "CORNER",
+   "check": "DECISION state: X5 between the two threats (O5 and O2 each within 2.2 m of him)",
+   "status": "PASS",
+   "value": "X5-O5 1.46 m, X5-O2 1.68 m"
+  },
+  {
+   "section": "CORNER",
+   "check": "O5 never stands in O2's running lane (>= 1.2 m)",
+   "status": "PASS",
+   "value": "min 1.65 m"
+  },
+  {
+   "section": "CORNER",
+   "check": "X5 STAYS INSIDE: within 1.5 m of O5 (help stance) when the skip pass is thrown",
+   "status": "PASS",
+   "value": "1.31 m"
+  },
+  {
+   "section": "CORNER",
+   "check": "X5 closes out only AFTER the pass is thrown (cause >= 0.15 s)",
+   "status": "PASS",
+   "value": "sprint onset +3.14 s"
+  },
+  {
+   "section": "CORNER",
+   "check": "O2 is open at the catch (nearest defender >= 3.0 m)",
+   "status": "PASS",
+   "value": "X5 3.89 m"
+  },
+  {
+   "section": "CORNER",
+   "check": "closeout late at the release (nearest defender > 1.2 m, still closing)",
+   "status": "PASS",
+   "value": "X5 2.12 m at 4.2 m/s"
+  },
+  {
+   "section": "CORNER",
+   "check": "O2's FEET outside the three-point line at the release (centre >= 0.20 m beyond the corner line)",
+   "status": "PASS",
+   "value": "centre x 6.88 (corner line 6.6), y 1.32"
+  },
+  {
+   "section": "CORNER",
+   "check": "O2 in bounds with his feet (centre <= 7.15 m from the middle)",
+   "status": "PASS",
+   "value": "6.88 m"
+  },
+  {
+   "section": "CORNER",
+   "check": "catch to release 0.25-0.6 s (catch-and-shoot)",
+   "status": "PASS",
+   "value": "0.35 s"
+  },
+  {
+   "section": "CORNER",
+   "check": "O2 under control at the catch (<= 1.6 m/s)",
+   "status": "PASS",
+   "value": "1.40 m/s"
+  },
+  {
+   "section": "CORNER",
+   "check": "no defender is motionless after the reversal catch (each moves >= 0.3 m)",
+   "status": "PASS",
+   "value": "all move"
+  },
+  {
+   "section": "CORNER",
+   "check": "X1: every movement onset follows a declared cause by >= 0.15 s",
+   "status": "PASS",
+   "value": "+1.09s <- reversal pass released: sprints from the (+0.192s); +2.96s <- skip pass released: turns, sinks one ste (+0.208s)"
+  },
+  {
+   "section": "CORNER",
+   "check": "X2: every movement onset follows a declared cause by >= 0.15 s",
+   "status": "PASS",
+   "value": "+1.14s <- reversal pass released: ball away -> sin (+0.242s); +3.29s <- ball skipped to the far corner: sinks on (+0.542s)"
+  },
+  {
+   "section": "CORNER",
+   "check": "X3: every movement onset follows a declared cause by >= 0.15 s",
+   "status": "PASS",
+   "value": "-0.06s <- pre-roll: middle, behind O4 at the high  (+0.542s); +1.12s <- reversal pass released: shades right, st (+0.225s); +3.22s <- ball in the corner: drops one step, O4 s (+0.467s)"
+  },
+  {
+   "section": "CORNER",
+   "check": "X4: every movement onset follows a declared cause by >= 0.15 s",
+   "status": "PASS",
+   "value": "-0.12s <- pre-roll: right wing (+0.483s); +1.01s <- ball on the far side: sinks to the weak- (+1.008s); +3.04s <- skip pass released over his head: drops  (+0.292s)"
+  },
+  {
+   "section": "CORNER",
+   "check": "X5: every movement onset follows a declared cause by >= 0.15 s",
+   "status": "PASS",
+   "value": "no onsets"
+  },
+  {
+   "section": "INSIDE",
+   "check": "10 players (5 O, 5 X) all tracked for the whole play",
+   "status": "PASS",
+   "value": "709 frames"
+  },
+  {
+   "section": "INSIDE",
+   "check": "1-3-1 shape at K0: one top, three across the middle (left-middle-right), one on the baseline",
+   "status": "PASS",
+   "value": "X1 y8.8 X2 y6.0 X3 y5.3 X4 y6.0 X5 y1.9"
+  },
+  {
+   "section": "INSIDE",
+   "check": "two-guard front vs the one-man top (O1 and O3 on opposite slots)",
+   "status": "PASS",
+   "value": "O1 (-2.600000000000002, 8.499999999999998), O3 (2.8000000000000003, 8.4)"
+  },
+  {
+   "section": "INSIDE",
+   "check": "everyone in bounds (centre >= 0.2 m inside the lines)",
+   "status": "PASS",
+   "value": "ok"
+  },
+  {
+   "section": "INSIDE",
+   "check": "top speed <= 7.5 m/s (all ten)",
+   "status": "PASS",
+   "value": "max 6.54 m/s (O2 at +2.32 s)"
+  },
+  {
+   "section": "INSIDE",
+   "check": "acceleration <= 14.0 m/s^2 (all ten)",
+   "status": "WARN",
+   "value": "max 13.6 m/s^2 (X2 at +4.46 s)"
+  },
+  {
+   "section": "INSIDE",
+   "check": "no bodies overlap (>= 0.5 m centre to centre)",
+   "status": "PASS",
+   "value": "min 0.65 m (O4-X3 at +3.30 s)"
+  },
+  {
+   "section": "INSIDE",
+   "check": "ball 3D speed <= 16 m/s frame to frame (no teleports)",
+   "status": "PASS",
+   "value": "max 13.7 m/s"
+  },
+  {
+   "section": "INSIDE",
+   "check": "ball always in a hand or in flight until the finish",
+   "status": "PASS",
+   "value": "0 orphan frames"
+  },
+  {
+   "section": "INSIDE",
+   "check": "pass O1->O3 clears every reach envelope (OPEN)",
+   "status": "PASS",
+   "value": "OPEN: closest X2 0.36 m at +0.92 s, ball 2.18 m"
+  },
+  {
+   "section": "INSIDE",
+   "check": "pass O1->O3 never passes through a body",
+   "status": "PASS",
+   "value": "ok"
+  },
+  {
+   "section": "INSIDE",
+   "check": "pass O1->O3 speed 6-14 m/s",
+   "status": "PASS",
+   "value": "10.8 m/s over 6.50 m"
+  },
+  {
+   "section": "INSIDE",
+   "check": "pass O3->O5 clears every reach envelope (OPEN)",
+   "status": "PASS",
+   "value": "OPEN: closest X1 0.40 m at +3.38 s, ball 2.22 m"
+  },
+  {
+   "section": "INSIDE",
+   "check": "pass O3->O5 never passes through a body",
+   "status": "PASS",
+   "value": "ok"
+  },
+  {
+   "section": "INSIDE",
+   "check": "pass O3->O5 speed 6-14 m/s",
+   "status": "PASS",
+   "value": "9.8 m/s over 6.35 m"
+  },
+  {
+   "section": "INSIDE",
+   "check": "X3 never leaves O4 at the high post (<= 1.8 m after the reversal catch)",
+   "status": "PASS",
+   "value": "max 0.99 m"
+  },
+  {
+   "section": "INSIDE",
+   "check": "the wings stay high until the read pass (no corner drop: y >= 4.4 m)",
+   "status": "PASS",
+   "value": "min y 5.00 m"
+  },
+  {
+   "section": "INSIDE",
+   "check": "O2's baseline run is continuous (left corner to right corner, never below 0.6 m/s on the way)",
+   "status": "PASS",
+   "value": "+0.84 s x -6.89 -> +3.52 s x 6.87"
+  },
+  {
+   "section": "INSIDE",
+   "check": "O2 runs BEHIND the zone (under every defender, y < X5's y while passing the lane)",
+   "status": "PASS",
+   "value": "ok"
+  },
+  {
+   "section": "INSIDE",
+   "check": "the run starts with the reversal (within 0.2 s of the reversal pass)",
+   "status": "PASS",
+   "value": "run +0.84 s, pass +0.90 s"
+  },
+  {
+   "section": "INSIDE",
+   "check": "DECISION state: X5 between the two threats (O5 and O2 each within 2.2 m of him)",
+   "status": "PASS",
+   "value": "X5-O5 1.46 m, X5-O2 1.68 m"
+  },
+  {
+   "section": "INSIDE",
+   "check": "O5 never stands in O2's running lane (>= 1.2 m)",
+   "status": "PASS",
+   "value": "min 1.65 m"
+  },
+  {
+   "section": "INSIDE",
+   "check": "X5 FLIES OUT before the pass (corner closeout started before the release)",
+   "status": "PASS",
+   "value": "onset +2.78 s, pass +3.35 s"
+  },
+  {
+   "section": "INSIDE",
+   "check": "the corner three is taken away (X5 would be <= 1.3 m from O2 at a corner catch 0.7 s after the release)",
+   "status": "PASS",
+   "value": "1.11 m"
+  },
+  {
+   "section": "INSIDE",
+   "check": "O5 moves into the space only AFTER X5 leaves (onset >= 0.15 s after X5)",
+   "status": "PASS",
+   "value": "X5 +2.78 s, O5 +2.96 s"
+  },
+  {
+   "section": "INSIDE",
+   "check": "X5 has left the interior when the pass is thrown (>= 2.0 m from O5)",
+   "status": "PASS",
+   "value": "2.07 m"
+  },
+  {
+   "section": "INSIDE",
+   "check": "O5 is open at the catch (nearest defender >= 2.0 m)",
+   "status": "PASS",
+   "value": "X3 3.29 m"
+  },
+  {
+   "section": "INSIDE",
+   "check": "help is late at the release (nearest defender >= 1.2 m)",
+   "status": "PASS",
+   "value": "X2 1.86 m"
+  },
+  {
+   "section": "INSIDE",
+   "check": "finish released within 1.5 m of the hoop",
+   "status": "PASS",
+   "value": "0.77 m"
+  },
+  {
+   "section": "INSIDE",
+   "check": "X3 honours O4 at the catch (<= 1.5 m): the next pass is O4 if he helps",
+   "status": "PASS",
+   "value": "0.93 m"
+  },
+  {
+   "section": "INSIDE",
+   "check": "no defender is motionless after the reversal catch (each moves >= 0.3 m)",
+   "status": "PASS",
+   "value": "all move"
+  },
+  {
+   "section": "INSIDE",
+   "check": "X1: every movement onset follows a declared cause by >= 0.15 s",
+   "status": "PASS",
+   "value": "+1.09s <- reversal pass released: sprints from the (+0.192s)"
+  },
+  {
+   "section": "INSIDE",
+   "check": "X2: every movement onset follows a declared cause by >= 0.15 s",
+   "status": "PASS",
+   "value": "+1.14s <- reversal pass released: ball away -> sin (+0.242s); +3.64s <- pass released to O5: rotates across from (+0.292s)"
+  },
+  {
+   "section": "INSIDE",
+   "check": "X3: every movement onset follows a declared cause by >= 0.15 s",
+   "status": "PASS",
+   "value": "-0.06s <- pre-roll: middle, behind O4 at the high  (+0.542s); +1.12s <- reversal pass released: shades right, st (+0.225s); +3.42s <- reversal pass released: shades right, st (+2.517s); +4.02s <- pass released inside: one step toward O5 (+0.667s)"
+  },
+  {
+   "section": "INSIDE",
+   "check": "X4: every movement onset follows a declared cause by >= 0.15 s",
+   "status": "PASS",
+   "value": "-0.12s <- pre-roll: right wing (+0.483s); +1.01s <- ball on the far side: sinks to the weak- (+1.008s); +3.54s <- pass released inside: sinks one step fro (+0.192s)"
+  },
+  {
+   "section": "INSIDE",
+   "check": "X5: every movement onset follows a declared cause by >= 0.15 s",
+   "status": "PASS",
+   "value": "+4.27s <- pass released to O5 behind him: turns, t (+0.917s)"
+  }
+ ],
+ "lanes": {
+  "corner:O1->O3": {
+   "state": "OPEN",
+   "closest": "X2",
+   "clearance_m": 0.357,
+   "per_defender": {
+    "X1": 0.454,
+    "X2": 0.357,
+    "X3": 1.631,
+    "X4": 1.458,
+    "X5": 5.013
+   }
+  },
+  "corner:O3->O2": {
+   "state": "OPEN",
+   "closest": "X1",
+   "clearance_m": 0.531,
+   "per_defender": {
+    "X1": 0.531,
+    "X2": 5.039,
+    "X3": 2.243,
+    "X4": 0.912,
+    "X5": 2.681
+   }
+  },
+  "inside:O1->O3": {
+   "state": "OPEN",
+   "closest": "X2",
+   "clearance_m": 0.357,
+   "per_defender": {
+    "X1": 0.454,
+    "X2": 0.357,
+    "X3": 1.631,
+    "X4": 1.458,
+    "X5": 5.013
+   }
+  },
+  "inside:O3->O5": {
+   "state": "OPEN",
+   "closest": "X1",
+   "clearance_m": 0.399,
+   "per_defender": {
+    "X1": 0.399,
+    "X2": 2.591,
+    "X3": 0.834,
+    "X4": 1.63,
+    "X5": 2.999
+   }
+  }
+ },
+ "truth_windows_owner_s": {
+  "corner": {
+   "shape_131": [
+    [
+     -0.6,
+     3.667
+    ]
+   ],
+   "x5_between": [
+    [
+     2.192,
+     2.733
+    ]
+   ],
+   "x5_inside": [
+    [
+     2.6,
+     3.6
+    ]
+   ],
+   "x5_out": [
+    [
+     3.7,
+     5.4
+    ]
+   ],
+   "o2_open": [
+    [
+     2.667,
+     3.833
+    ]
+   ],
+   "o5_open": [
+    [
+     3.658,
+     5.4
+    ]
+   ]
+  },
+  "inside": {
+   "shape_131": [
+    [
+     -0.6,
+     3.975
+    ]
+   ],
+   "x5_between": [
+    [
+     2.192,
+     2.733
+    ]
+   ],
+   "x5_inside": [
+    [
+     2.6,
+     3.275
+    ]
+   ],
+   "x5_out": [
+    [
+     3.342,
+     5.3
+    ]
+   ],
+   "o2_open": [
+    [
+     2.667,
+     3.592
+    ]
+   ],
+   "o5_open": [
+    [
+     3.317,
+     4.367
+    ]
+   ]
+  }
+ },
+ "defensive_audit": {
+  "corner": {
+   "X1": [
+    {
+     "onset": 1.092,
+     "cause": "reversal pass released: sprints from the left gap to the ball at the right slot",
+     "reaction": 0.192
+    },
+    {
+     "onset": 2.958,
+     "cause": "skip pass released: turns, sinks one step",
+     "reaction": 0.208
+    }
+   ],
+   "X2": [
+    {
+     "onset": 1.142,
+     "cause": "reversal pass released: ball away -> sinks to the weak-side elbow (help + skip watch)",
+     "reaction": 0.242
+    },
+    {
+     "onset": 3.292,
+     "cause": "ball skipped to the far corner: sinks one more step",
+     "reaction": 0.542
+    }
+   ],
+   "X3": [
+    {
+     "onset": -0.058,
+     "cause": "pre-roll: middle, behind O4 at the high post",
+     "reaction": 0.542
+    },
+    {
+     "onset": 1.125,
+     "cause": "reversal pass released: shades right, stays on O4",
+     "reaction": 0.225
+    },
+    {
+     "onset": 3.217,
+     "cause": "ball in the corner: drops one step, O4 still at the line",
+     "reaction": 0.467
+    }
+   ],
+   "X4": [
+    {
+     "onset": -0.117,
+     "cause": "pre-roll: right wing",
+     "reaction": 0.483
+    },
+    {
+     "onset": 1.008,
+     "cause": "ball on the far side: sinks to the weak-side help spot",
+     "reaction": 1.008
+    },
+    {
+     "onset": 3.042,
+     "cause": "skip pass released over his head: drops from the wing toward the corner, late",
+     "reaction": 0.292
+    }
+   ],
+   "X5": []
+  },
+  "inside": {
+   "X1": [
+    {
+     "onset": 1.092,
+     "cause": "reversal pass released: sprints from the left gap to the ball at the right slot",
+     "reaction": 0.192
+    }
+   ],
+   "X2": [
+    {
+     "onset": 1.142,
+     "cause": "reversal pass released: ball away -> sinks to the weak-side elbow (help + skip watch)",
+     "reaction": 0.242
+    },
+    {
+     "onset": 3.642,
+     "cause": "pass released to O5: rotates across from the weak side, late",
+     "reaction": 0.292
+    }
+   ],
+   "X3": [
+    {
+     "onset": -0.058,
+     "cause": "pre-roll: middle, behind O4 at the high post",
+     "reaction": 0.542
+    },
+    {
+     "onset": 1.125,
+     "cause": "reversal pass released: shades right, stays on O4",
+     "reaction": 0.225
+    },
+    {
+     "onset": 3.417,
+     "cause": "reversal pass released: shades right, stays on O4",
+     "reaction": 2.517
+    },
+    {
+     "onset": 4.017,
+     "cause": "pass released inside: one step toward O5, back to O4 (never leaves the high post)",
+     "reaction": 0.667
+    }
+   ],
+   "X4": [
+    {
+     "onset": -0.117,
+     "cause": "pre-roll: right wing",
+     "reaction": 0.483
+    },
+    {
+     "onset": 1.008,
+     "cause": "ball on the far side: sinks to the weak-side help spot",
+     "reaction": 1.008
+    },
+    {
+     "onset": 3.542,
+     "cause": "pass released inside: sinks one step from the wing",
+     "reaction": 0.192
+    }
+   ],
+   "X5": [
+    {
+     "onset": 4.267,
+     "cause": "pass released to O5 behind him: turns, too far to recover",
+     "reaction": 0.917
+    }
+   ]
+  }
+ },
+ "advantage_timeline": {
+  "corner": {
+   "defense_shift_s": 0.75,
+   "o2_run_start_s": 0.842,
+   "decision_s": 2.6,
+   "x5_at_decision": [
+    1.25,
+    1.78
+   ],
+   "pass_release_s": 2.75,
+   "x5_recovery_onset_s": 3.142,
+   "catch_s": 3.45,
+   "nearest_at_catch": {
+    "id": "X5",
+    "m": 3.89,
+    "time_to_contest_s": 0.45
+   },
+   "shot_release_s": 3.8,
+   "nearest_at_release": {
+    "id": "X5",
+    "m": 2.12,
+    "closing_mps": 4.2
+   },
+   "x4_at_release_m": 2.7,
+   "advantage": "O2 releases 0.35 s after the catch; the nearest defender would need 0.45 s at 6.0 m/s to reach contest range"
+  },
+  "inside": {
+   "decision_s": 2.6,
+   "x5_at_decision": [
+    1.25,
+    1.78
+   ],
+   "x5_closeout_onset_s": 2.783,
+   "o5_move_onset_s": 2.958,
+   "pass_release_s": 3.35,
+   "x5_to_o5_at_release_m": 2.07,
+   "catch_s": 4.0,
+   "nearest_at_catch": {
+    "id": "X3",
+    "m": 3.29
+   },
+   "x3_to_o4_at_catch_m": 0.93,
+   "x4_to_o5_at_catch_m": 5.31,
+   "x2_to_o5_at_catch_m": 3.84,
+   "finish_release_s": 4.35,
+   "nearest_at_release": {
+    "id": "X2",
+    "m": 1.86
+   }
+  }
+ },
+ "limits": {
+  "speed_max": 7.5,
+  "accel_max": 14.0,
+  "min_gap": 0.5,
+  "reaction_min_s": 0.15
+ }
+}
