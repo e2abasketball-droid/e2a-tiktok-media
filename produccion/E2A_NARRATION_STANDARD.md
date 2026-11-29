@@ -40,12 +40,17 @@ Natural delivery + high energy + emotional variation + dynamic pacing + credible
 - **One take per script, never regenerated once it is in an edit.** Re-edits reuse the take. A *new* video, or a version the owner asks to be performed differently, gets a new take with the same narrator.
 
 ## 3. Audio processing (same chain as the approved master)
-`template/scripts/voice-dynamics.py --preserve --mix-lufs -16` (or `python3 tools/narrator.py process ... --run`):
+`template/scripts/voice-dynamics.py --preserve --mix-lufs -14` (or `python3 tools/narrator.py process ... --run`):
 - **Tone:** highpass 85 Hz · -2 dB @ 300 Hz · +3 dB @ 2.8 kHz (Q 1.4) · -1.5 dB @ 7 kHz · de-esser 0.45.
 - **Compression (preserve):** threshold -18 dB, 1.6:1, attack 8 ms, release 140 ms.
 - **Emotional curve:** per-line offsets of 0 to +1 dB, changed only inside pauses. A line is never turned down.
-- **Output:** voice stem at -16 LUFS. Music is ducked under the voice. Final mix -16 LUFS integrated, true peak ≤ -1 dBTP.
-- **Measured on the approved master:** -16.0 LUFS / -1.5 dBTP / LRA 4 · voice 12 LU over the music, ~16 LU in the phone band.
+- **Output:** voice stem at -16 LUFS (internal stem level, before the mix). Music is ducked under the voice.
+- **Final mix = E2A official loudness (owner, 2026-11-29): -14 LUFS integrated ±1 LU, true peak ≤ -1 dBTP.**
+  Reached with one static master gain + true-peak limiter; no whole-mix loudnorm, no extra bus compression, never raise the
+  music to fix loudness. **Preserve dynamics:** fast electronic sections, slow-motion transitions and the narration keep
+  their contrast and clarity; check LRA before/after the master stage. If -14 needs audible limiting, stop at -15 and report.
+- **Legacy:** masters approved at -16 LUFS (27–29 Nov Nathaniel videos, e.g. IQ01 V3, IQ02, Shuffle V2, Hidden Layup V4,
+  Zone V6; measured -16.0 LUFS / -1.5 dBTP / LRA 4, voice 12 LU over music) are **not re-rendered or re-mastered**.
 - No ball-bounce or dribble sounds, no fake crowd, no gratuitous whooshes.
 
 ## 4. How every pipeline uses it
