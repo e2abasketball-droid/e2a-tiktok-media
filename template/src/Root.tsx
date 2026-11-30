@@ -1,5 +1,7 @@
 import React from 'react';
 import {Composition} from 'remotion';
+import {ContentServicesCTAOverlay} from './cta/E2A_ContentServicesCTA';
+import type {ContentServicesCTAProps} from './cta/E2A_ContentServicesCTA';
 import {Shell, Word} from './Daily';
 import {Main} from './Main';
 import {PLANS, DUR} from './plans';
@@ -110,5 +112,19 @@ export const Root: React.FC = () => (
     />
     <Composition id="ChoreoLabV" component={ChoreoLab} durationInFrames={30} fps={30} width={1080} height={1920} defaultProps={{play: euroA as never, view: 'side', t0: 1.0, t1: 3.4, rate: 0.5}} />
     <Composition id="Probe3D" component={Probe} durationInFrames={300} fps={60} width={1080} height={1920} defaultProps={{cam: 'broadcast'}} />
-  </>
+      {/* Reusable B2B CTA as a transparent overlay (config/content-services-cta.json, tools/apply_content_cta.py) */}
+    <Composition
+      id="ContentServicesCTAOverlay"
+      component={ContentServicesCTAOverlay as unknown as React.FC<Record<string, unknown>>}
+      durationInFrames={90}
+      fps={FPS}
+      width={1080}
+      height={1920}
+      defaultProps={{from: 0, duration: 3} as ContentServicesCTAProps as Record<string, unknown>}
+      calculateMetadata={({props}) => {
+        const p = props as ContentServicesCTAProps & {totalSeconds?: number};
+        return {durationInFrames: Math.max(1, Math.round((p.totalSeconds ?? (p.from ?? 0) + (p.duration ?? 3)) * FPS))};
+      }}
+    />
+</>
 );
