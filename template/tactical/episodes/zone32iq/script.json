@@ -1,0 +1,13 @@
+{"episode": "E2A Basketball IQ V5.0: How to beat a 3-2 zone (ATTACK THE MIDDLE. PUNISH THE ROTATION.). Master = lines 1-9 (hook A); short / trial = hook C (line 10) + lines 3, 5, 6, 7, 9; alt hooks 10-11 recorded at the END of the same take (never regenerate).",
+ "narrator": "E2A standard (Nathaniel, eleven_v4) - tools/narrator.py",
+ "lines": [["tag:direct, confident", "This is how you break a three-two zone."],
+           ["tag:quick, clear", "Three up top. Two down low."],
+           ["tag:fast, informative", "Move the ball... and flash your big to the high post."],
+           ["tag:slower, suspense", "Now watch what happens when the defense reacts."],
+           ["tag:building", "The help steps up..."],
+           ["tag:rising excitement", "and the space behind him opens."],
+           ["tag:energetic, decisive", "Time the cut, make the pass, and finish at the rim!"],
+           ["tag:calm, teaching", "Help steps up. Space opens. Baseline cut."],
+           ["tag:punchy, memorable", "Attack the middle. Punish the rotation."],
+           ["tag:urgent, challenging", "Stop shooting over the three-two zone. Go through the middle!"],
+           ["tag:intriguing", "The three-two zone has a hole. Right here."]]}

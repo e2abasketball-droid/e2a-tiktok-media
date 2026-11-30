@@ -1,0 +1,80 @@
+{
+ "short": {
+  "file": "tactical/episodes/zone32iq/build/e2a-beat-32-zone-v5-short.mp4",
+  "frames": 630,
+  "bad_frames": 0,
+  "bad_list": [],
+  "frozen": [],
+  "shots": [
+   {
+    "shot": "hook",
+    "gold_mean": 35221.1,
+    "gold_jitter_mean": 0.0065,
+    "gold_jitter_p99": 0.0183,
+    "gold_jitter_max": 0.0201
+   },
+   {
+    "shot": "circ",
+    "gold_mean": 16325.8,
+    "gold_jitter_mean": 0.0274,
+    "gold_jitter_p99": 0.0991,
+    "gold_jitter_max": 0.1029
+   },
+   {
+    "shot": "flash",
+    "gold_mean": 13001.6,
+    "gold_jitter_mean": 0.0095,
+    "gold_jitter_p99": 0.0459,
+    "gold_jitter_max": 0.0493
+   },
+   {
+    "shot": "rot",
+    "gold_mean": 7426.7,
+    "gold_jitter_mean": 0.0176,
+    "gold_jitter_p99": 0.083,
+    "gold_jitter_max": 0.113
+   },
+   {
+    "shot": "fin",
+    "gold_mean": 5968.4,
+    "gold_jitter_mean": 0.0073,
+    "gold_jitter_p99": 0.0395,
+    "gold_jitter_max": 0.0418
+   },
+   {
+    "shot": "close",
+    "gold_mean": 24947.9,
+    "gold_jitter_mean": 0.0086,
+    "gold_jitter_p99": 0.076,
+    "gold_jitter_max": 0.2209
+   }
+  ],
+  "cuts": [
+   {
+    "t": 3.0,
+    "frame": 90,
+    "diff": 5.848
+   },
+   {
+    "t": 4.277,
+    "frame": 128,
+    "diff": 4.551
+   },
+   {
+    "t": 7.4,
+    "frame": 222,
+    "diff": 2.288
+   },
+   {
+    "t": 13.292,
+    "frame": 399,
+    "diff": 2.287
+   },
+   {
+    "t": 15.9,
+    "frame": 477,
+    "diff": 2.419
+   }
+  ]
+ }
+}
