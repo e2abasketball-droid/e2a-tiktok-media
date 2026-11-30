@@ -1,0 +1,92 @@
+{
+ "V4": {
+  "file": "tactical/episodes/zone212v4/build/e2a-how-to-beat-212-zone-v4-master-nocta.mp4",
+  "frames": 1189,
+  "bad_frames": 0,
+  "bad_list": [],
+  "frozen": [],
+  "shots": [
+   {
+    "shot": "open",
+    "gold_mean": 7895.9,
+    "gold_jitter_mean": 0.0237,
+    "gold_jitter_p99": 0.157,
+    "gold_jitter_max": 0.6454
+   },
+   {
+    "shot": "shoot",
+    "gold_mean": 4079.4,
+    "gold_jitter_mean": 0.023,
+    "gold_jitter_p99": 0.17,
+    "gold_jitter_max": 0.21
+   },
+   {
+    "shot": "dump",
+    "gold_mean": 8738.3,
+    "gold_jitter_mean": 0.0382,
+    "gold_jitter_p99": 0.6626,
+    "gold_jitter_max": 1.9508
+   },
+   {
+    "shot": "middle",
+    "gold_mean": 7153.9,
+    "gold_jitter_mean": 0.0432,
+    "gold_jitter_p99": 0.6158,
+    "gold_jitter_max": 2.7581
+   },
+   {
+    "shot": "kick",
+    "gold_mean": 20871.2,
+    "gold_jitter_mean": 0.0415,
+    "gold_jitter_p99": 0.9372,
+    "gold_jitter_max": 3.1453
+   },
+   {
+    "shot": "recap",
+    "gold_mean": 12770.0,
+    "gold_jitter_mean": 0.0233,
+    "gold_jitter_p99": 0.3013,
+    "gold_jitter_max": 0.6856
+   },
+   {
+    "shot": "close",
+    "gold_mean": 715.9,
+    "gold_jitter_mean": 0.1154,
+    "gold_jitter_p99": 1.7172,
+    "gold_jitter_max": 5.8952
+   }
+  ],
+  "cuts": [
+   {
+    "t": 11.52,
+    "frame": 346,
+    "diff": 2.703
+   },
+   {
+    "t": 16.676,
+    "frame": 500,
+    "diff": 0.532
+   },
+   {
+    "t": 21.713,
+    "frame": 651,
+    "diff": 0.645
+   },
+   {
+    "t": 26.813,
+    "frame": 804,
+    "diff": 0.515
+   },
+   {
+    "t": 31.897,
+    "frame": 957,
+    "diff": 7.678
+   },
+   {
+    "t": 36.343,
+    "frame": 1090,
+    "diff": 1.533
+   }
+  ]
+ }
+}

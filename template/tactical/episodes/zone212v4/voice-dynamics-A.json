@@ -1,0 +1,59 @@
+{
+ "lines": [
+  [
+   "Want to BREAK a two-one-two zone?",
+   1.0,
+   "A"
+  ],
+  [
+   "One wing pass. FOUR ways to punish it.",
+   1.0,
+   "A"
+  ],
+  [
+   "Two up, one in the middle, two down low.",
+   0.0,
+   "B"
+  ],
+  [
+   "Get the ball to the wing, and make the defense choose.",
+   0.5,
+   "C"
+  ],
+  [
+   "If the low defender stays, and the top can't recover... SHOOT.",
+   1.0,
+   "D"
+  ],
+  [
+   "But if the low defender flies out, punish the space behind him.",
+   1.0,
+   "D"
+  ],
+  [
+   "If the middle defender drops... the HIGH POST opens.",
+   1.0,
+   "D"
+  ],
+  [
+   "And if the top defender helps? Kick it out. Make them pay.",
+   1.5,
+   "D"
+  ],
+  [
+   "Shoot. Dump. Middle. Kick.",
+   0.8,
+   "E"
+  ],
+  [
+   "One wing catch. Four reads.",
+   0.5,
+   "E"
+  ],
+  [
+   "That's how you attack a two-one-two zone.",
+   0.5,
+   "E"
+  ]
+ ]
+}

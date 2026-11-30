@@ -33,6 +33,18 @@
       "align": "left",
       "bottomY": 1484,
       "fontScale": 0.92
+    },
+    "C_clubShort": {
+      "status": "used on 2-1-2 V4 (owner brief 2026-11-30 22:47Z): secondary overlay, educational close stays primary",
+      "variant": "minimal",
+      "headline": "VIDEOS LIKE OURS\nFOR YOUR CLUB?",
+      "action": "DM ‘CONTENT’",
+      "animation": "fadeRise",
+      "placement": "upper",
+      "topY": 300,
+      "align": "left",
+      "fontScale": 0.92,
+      "backgroundOpacity": 0.55
     }
   },
   "copyTests": {
@@ -56,5 +68,10 @@
     "Do not cover the ball, the scoring action, the logo or burned-in subtitles; pick bottomY/topY per video from a still of the final shot.",
     "Visible >= 2.2 s at full opacity; if the video ends while it is on screen, it ends on the readable CTA (no exit, no added black).",
     "Disable (enabled false) on collaborations, sponsored or partner videos: flag them for owner review instead."
-  ]
+  ],
+  "captionCTA": {
+    "_doc": "Instagram caption line (owner brief 2026-11-30 22:47Z), after the educational description",
+    "default": "🎬 Want videos like ours for your academy or sports brand?\nDM us 'CONTENT' and let's create something together.",
+    "alternative": "Want videos like this for your academy or brand? DM us 'CONTENT'."
+  }
 }
