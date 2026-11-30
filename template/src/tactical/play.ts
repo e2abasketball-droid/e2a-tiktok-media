@@ -25,7 +25,11 @@ export type BallEvent =
    *  setYawHook), not along the travel facing. present: a handoff offer (fake or real) — the ball travels `amt` m toward
    *  player `toward` (and `dz` m up/down) between `from` and `peak`, stays to `hold`, and comes back to the pocket by `to`. */
   | {type: 'hold'; player: string; from: number; to: number; dribble?: boolean; hand?: 1 | -1; cross?: number[]; pocket?: boolean;
-     present?: {toward: string; from: number; peak: number; hold?: number; to: number; amt: number; dz?: number}}
+     present?: {toward: string; from: number; peak: number; hold?: number; to: number; amt: number; dz?: number};
+     /** (2026-11-30, 2-1-2 zone DEFENSE) opt-in defensive rebound: the hold starts on the LOOSE ball of the last missed
+      *  shot (missPos, where it is at `from`) and is secured into the rebounder's hands over `rebound` s (true = 0.3 s);
+      *  plays without the key are unchanged */
+     rebound?: number | boolean}
   /** eyes (2026-11-19, Blind Pig): seconds before t0 the passer's eyes go to the receiver (default 0.6);
    *  lead: a lead pass caught in stride (test-play allows a faster receiver at the catch) */
   | {type: 'pass'; from: string; to: string; t0: number; t1: number; style?: 'chest' | 'bounce' | 'overhead' | 'handoff'; side?: number; eyes?: number; lead?: boolean; phased?: boolean; /** overhead only: peak height of the arc (m, default 2.4); 2026-11-23 1-3-1 skip over the zone */ arc?: number;
@@ -546,6 +550,16 @@ const ballAtRaw = (play: Play, t: number, ps: Record<string, PlayerState>): Ball
       // the ball sits in the hand of a body that turns smoothly: average the facing over the last 0.15 s
       // (a raw facing that snaps from "rest" to "running" swung the ball sideways at 15+ m/s)
       let h = cur.pocket ? pocketSpot(play, cur, t) : isHanded(cur) ? handedSpot(play, cur, t) : smoothHand(play, cur.player, t);
+      if (cur.rebound) {
+        const RB = cur.rebound === true ? 0.3 : cur.rebound;
+        const ms = [...ev].reverse().find((e): e is Extract<BallEvent, {type: 'shot' | 'layup'}> => (e.type === 'shot' || e.type === 'layup') && e.make === false && e.t1 <= cur.from + 1e-6);
+        if (ms && t - cur.from < RB) {
+          const r0 = release(stateOf(play, ms.player, ms.t0), ms.type);
+          const lp = missPos(r0, ms.type === 'shot' ? ms.side ?? 1 : 1, cur.from - ms.t1);
+          const u = Math.max(0, (t - cur.from) / RB), w = u * u * (3 - 2 * u);
+          return {pos: [lp[0] + (h[0] - lp[0]) * w, lp[1] + (h[1] - lp[1]) * w, lp[2] + (h[2] - lp[2]) * w], holder: cur.player, event: cur};
+        }
+      }
       // pick-up after a handed dribble (2026-11-20, Double Drag): the ball comes from the dribbling hand to the
       // two-hand spot in front of the chest over the first 0.2 s of the hold (was a 0.3 m jump in one frame)
       if (!cur.dribble) {

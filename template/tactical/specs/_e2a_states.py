@@ -21,7 +21,10 @@ RELOCATE for offensive players who hold a spot or drift to a new one).
 
 STATES = ("ZONE_HOLD", "BALL_TRACK", "PASS_RECOGNITION", "LATERAL_ADJUSTMENT", "CLOSEOUT", "HELP_ROTATION", "RECOVERY",
           "CUT_PREPARATION", "CUT_ACCELERATION", "CATCH_PREPARATION", "PASS_RELEASE", "SHOT_PREPARATION", "SHOT_RELEASE",
-          "LANDING", "SET", "RELOCATE", "DRIBBLE")
+          "LANDING", "SET", "RELOCATE", "DRIBBLE",
+          # defensive states (2-1-2 zone DEFENSE brief 2026-11-30 19:23Z); additive, earlier plays are unchanged
+          "PASS_ANTICIPATION", "HELP_POSITION", "HIGH_POST_DENIAL", "LOW_POST_PROTECTION", "WEAK_SIDE_RIM_HELP",
+          "CUTTER_COMMUNICATION", "SHOT_CONTEST", "BOX_OUT", "REBOUND", "CRASH")
 # states in which the player keeps his spot: only stance / weight shifts, no meaningful displacement
 HOLD_STATES = ("ZONE_HOLD", "BALL_TRACK", "PASS_RECOGNITION", "SET", "CATCH_PREPARATION", "SHOT_PREPARATION", "PASS_RELEASE")
 HOLD_MAX_M = 0.30          # max displacement allowed inside one hold state
@@ -44,7 +47,9 @@ def events_from_ball(ball, offset, extra=None):
             put(f"{e['to']}_CATCH", e["t1"])
         elif e["type"] in ("shot", "layup"):
             put(f"{e['player']}_SHOT_RELEASE", e["t0"])
-            put(f"{e['player']}_MAKE", e["t1"])
+            put(f"{e['player']}_{'MAKE' if e.get('make', True) else 'MISS'}", e["t1"])
+        elif e["type"] == "hold" and e.get("rebound"):
+            put(f"{e['player']}_REBOUND_SECURED", e["from"])
     ev.update(extra or {})
     return ev
 
