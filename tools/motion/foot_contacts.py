@@ -58,6 +58,20 @@ def contacts(fr, side):
     return res
 
 
+def snaps(fr, hz):
+    """largest one-frame CHANGE of horizontal velocity (m/s) of a toe / heel point near the floor (z < 3 cm in three
+    frames): a swing that ends away from its planted spot snaps the foot at touchdown; a low but smooth swing does not"""
+    worst, at = 0.0, 0.0
+    for a, b, c in zip(fr, fr[1:], fr[2:]):
+        for P in ("toeL", "toeR", "heelL", "heelR"):
+            p, q, r = a["J"][P], b["J"][P], c["J"][P]
+            if max(p[2], q[2], r[2]) < 0.03:
+                dv = math.hypot(r[0] - 2 * q[0] + p[0], r[1] - 2 * q[1] + p[1]) * hz
+                if dv > worst:
+                    worst, at = dv, c["t"]
+    return round(worst, 2), round(at, 3)
+
+
 def reach(fr, leg):
     """max hip-centre -> supporting-ankle distance / leg length (3D) per player"""
     worst, at = 0.0, 0.0
@@ -84,18 +98,21 @@ def main():
         cs = {"L": contacts(fr, 0), "R": contacts(fr, 1)}
         allc = cs["L"] + cs["R"]
         rr, rt = reach(fr, p["leg"])
+        sv, st = snaps(fr, d["hz"])
         rep["players"][pid] = {"contacts": len(allc), "drift_max": max([c["drift"] for c in allc] or [0]),
                                "over_tol": sum(1 for c in allc if c["drift"] > TOL), "planted_s": round(sum(c["dur"] for c in allc), 2),
-                               "reach_max": rr, "reach_at": rt, "feet": cs}
+                               "reach_max": rr, "reach_at": rt,
+                               "snap_max_ms": sv, "snap_at": st, "feet": cs}
     json.dump(rep, open(a.out, "w"), indent=1)
     if a.md:
         L = [f"# Foot contacts: {d['play']}", "", f"Contact drift = min(heel drift while the heel is down, toe drift while the toe is down), "
-             f"per planted interval. Tolerance {TOL * 100:.0f} cm. Reach = hip -> supporting ankle / leg length.", "",
-             "| player | contacts | planted s | drift max (cm) | over tol | reach max | at |", "|---|---|---|---|---|---|---|"]
+             f"per planted interval. Tolerance {TOL * 100:.0f} cm. Reach = hip -> supporting ankle / leg length. "
+             f"Snap = largest one-frame change of horizontal velocity of a toe / heel point near the floor (z < 3 cm), m/s.", "",
+             "| player | contacts | planted s | drift max (cm) | over tol | reach max | at | snap max (dv m/s) | at |", "|---|---|---|---|---|---|---|---|---|"]
         for pid, r in rep["players"].items():
-            L.append(f"| {pid} | {r['contacts']} | {r['planted_s']} | {r['drift_max'] * 100:.1f} | {r['over_tol']} | {r['reach_max']} | {r['reach_at']} |")
+            L.append(f"| {pid} | {r['contacts']} | {r['planted_s']} | {r['drift_max'] * 100:.1f} | {r['over_tol']} | {r['reach_max']} | {r['reach_at']} | {r['snap_max_ms']} | {r['snap_at']} |")
         open(a.md, "w").write("\n".join(L) + "\n")
-    print(json.dumps({k: {x: v[x] for x in ("contacts", "drift_max", "over_tol", "reach_max")} for k, v in rep["players"].items()}))
+    print(json.dumps({k: {x: v[x] for x in ("contacts", "drift_max", "over_tol", "reach_max", "snap_max_ms", "snap_at")} for k, v in rep["players"].items()}))
     if a.video:
         render(d, rep, a.video, a.fps, a.title)
 

@@ -226,7 +226,7 @@ def main():
     json.dump({"pass": not fails, "rows": r.rows}, open(a.out, "w"), indent=1)
     with open(a.md, "w") as fh:
         n = {s: sum(1 for x in r.rows if x["status"] == s) for s in ("PASS", "WARN", "FAIL")}
-        fh.write(f"# 2-1-2 zone DEFENSE V1: defensive movement + coverage audit\n\nPASS {n['PASS']} · WARN {n['WARN']} · FAIL {n['FAIL']}\n\n")
+        fh.write(f"# 2-1-2 zone DEFENSE ({play.get('id', '?')}): defensive movement + coverage audit\n\nPASS {n['PASS']} · WARN {n['WARN']} · FAIL {n['FAIL']}\n\n")
         sec = None
         for x in r.rows:
             if x["section"] != sec:

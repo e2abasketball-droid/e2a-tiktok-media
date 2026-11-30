@@ -1,4 +1,4 @@
-# 2-1-2 zone DEFENSE V1: defensive movement + coverage audit
+# 2-1-2 zone DEFENSE (zone212def2): defensive movement + coverage audit
 
 PASS 70 · WARN 0 · FAIL 0
 

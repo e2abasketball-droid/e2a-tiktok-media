@@ -405,6 +405,23 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
     }
   }
   steps.sort((a, b) => a.land - b.land || a.s - b.s);
+  // L5: two steps of the same foot that land (almost) together cannot both swing: the later one would start inside the
+  // earlier swing and snap the foot to its own target at touchdown (zone212def2 X5 18.54 s: 18 cm in one frame). They
+  // merge into ONE swing: the earlier lift, the later landing and target.
+  if (L5) {
+    for (const s of [0, 1] as const) {
+      const fs = steps.filter((x) => x.s === s && !x.air);
+      for (let i = 1; i < fs.length; i++) {
+        const a = fs[i - 1], b = fs[i];
+        if (b.land >= a.land + 0.16 || b.lift >= a.land) continue;
+        const {lift} = a;
+        Object.assign(a, b, {lift, land: Math.max(a.land, b.land)});
+        steps.splice(steps.indexOf(b), 1);
+        fs.splice(i, 1);
+        i--;
+      }
+    }
+  }
   // sanity: per foot, lift after the previous landing of that foot
   for (const s of [0, 1] as const) {
     const fs = steps.filter((x) => x.s === s);

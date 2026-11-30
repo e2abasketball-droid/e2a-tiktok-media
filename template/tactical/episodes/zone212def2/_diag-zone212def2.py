@@ -101,3 +101,11 @@ if __name__ == "__main__":
         e, L = episode(f"compare-{v}", parts, plays={"P": pl}, stampless=True, v1=True)
         json.dump(e, open(os.path.join(out, f"compare-{v}.json"), "w"))
         print(f"compare-{v}", round(L, 2), "s")
+    # close-up V1 vs V2 at the two worst V1 moments (V1 engine times): first rotation (split collapse) from the side at
+    # x0.5, then shot / box-out / rebound from the side camera of diagnostic E at x0.5
+    CLOSE = [(4.0, 5.9, SIDE_A), (15.6, 18.4, SIDE_E)]
+    for v, pl in (("v1", PLAY1), ("v2", PLAY)):
+        parts = [((a if v == "v1" else S1(a)), (b if v == "v1" else S1(a) + (b - a)), rig, None, 0.5) for a, b, rig in CLOSE]
+        e, L = episode(f"compare-close-{v}", parts, plays={"P": pl}, stampless=True, v1=True)
+        json.dump(e, open(os.path.join(out, f"compare-close-{v}.json"), "w"))
+        print(f"compare-close-{v}", round(L, 2), "s")

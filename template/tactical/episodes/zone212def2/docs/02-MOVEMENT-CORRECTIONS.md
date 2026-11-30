@@ -17,6 +17,9 @@ Measured numbers come from the same tools as the audit (motion dump of the solve
   backpedal 0.30–0.48 m; closeout chop 0.30 m.
 * First reaction step: a move that starts from rest gets a +0.5 phase offset, so the first foot lands early instead of 0.5 s late.
 * Shuffle: the lead foot (the side of travel) steps first.
+* Two steps of the same foot that land almost together are merged into one swing (earlier lift, later target). Found in the
+  first full-render review: X5 at 18.54 s engine (corner closeout settle) had an off-ball step and a stance step overlapping,
+  and the foot snapped 18 cm in one frame at touchdown. `foot_contacts.py` now measures this ("snap").
 * Defensive run posture stays low: lean ≥ 0.26 → 0.16 and drop ≥ 0.15 → 0.07 as speed rises, with no stance ↔ run posture swap on
   short moves.
 
@@ -27,7 +30,9 @@ Measured numbers come from the same tools as the audit (motion dump of the solve
 | Leg over-reach frames (hip → planted ankle ≥ 0.99 leg) | 30 | 1 (X4, 27.13 s engine, 1 frame) |
 | Max knee flexion | 172° | 115° |
 | Planted contacts | 90 | 193 |
-| Motion validator flags | 59 | 12 (11 toe touchdown skims + 1 over-reach frame) |
+| Motion validator flags | 59 | 11 (10 toe touchdown skims of 2.0–3.4 cm + 1 over-reach frame) |
+| Planted contact drift (max, any player) | 1.2 cm | 0.02 cm |
+| Touchdown snap (max one-frame velocity change of a foot near the floor) | 1.5 m/s | 2.4 m/s (before the merge fix X5 jumped 18 cm in one frame, ≈ 10 m/s estimated) |
 
 ## 2. Locomotion mode from the move, not from peak speed (fixes #4)
 
@@ -83,7 +88,7 @@ defenders are calm before the first pass: rule "X2 does not move before O1's pas
 
 ## 7. Tactical rules kept
 
-`tools/zone212def_validate.py` on V2: **PASS, 71 checks** (positions, coverage, "move on the pass, arrive on the catch", speeds,
+`tools/zone212def_validate.py` on V2: **PASS, 70 checks, 0 warnings, 0 failures** (positions, coverage, "move on the pass, arrive on the catch", speeds,
 accelerations ≤ 9.5 m/s², ball tracking). Two checks were generalised, not loosened: the block mark is read from the play
 (`marks.block`) instead of a hardcoded 8.1 s, and the denial check accepts the new `deny` action as well as the trap.
 
@@ -92,5 +97,6 @@ accelerations ≤ 9.5 m/s², ball tracking). Two checks were generalised, not lo
 * X2 arrives about 1 s after some catches: the acceleration limits make the long slides slower than V1's.
 * Reaction spread is 60–80 ms between defenders: realistic, but subtle on screen.
 * One over-reach frame (X4, 27.13 s engine).
-* Toe tips skim the floor for 1–2 frames before touchdown (2.0–3.4 cm, 11 events). Planted contacts do not slide (see `04-QA-V2.md`).
+* Toe tips skim the floor for 1–2 frames before touchdown (2.0–3.4 cm, 10 events). V2 has more, lower and quicker defensive steps
+  than V1, so the snap value is a little higher than V1's (2.4 vs 1.5 m/s), with no one-frame jump. Planted contacts do not slide (see `04-QA-V2.md`).
 * The box-out turn is a stepping turn, not a pivot.

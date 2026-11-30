@@ -15,6 +15,7 @@ Set `"loco5": true` in the play JSON (plus `"v4"` and `athleteRenderer v33` as u
 | Stances `boxout`, `deny` (actions with the same names in the play) | `compile33.ts` stanceAt, `library33.ts` stance table |
 | Arm modes `boxout`, `deny` (lane arm from the ball side), `chin`; `brake` intermediate on run → hand transitions | `motion33.ts`, `library33.ts` arm timeline |
 | Rebound jump segment `{k:'rebound', t, H}` (1-2 stop, apex at the catch, reach → give → chin, head on the ball) | `library33.ts`, `compile33.ts` |
+| Same-foot step merge (no overlapping swings) | `library33.ts` after the step sort |
 | Off-ball micro adjustments; `play.loco5calm[id] = [[t0, t1], …]` to keep a player still | `compile33.ts` |
 
 ## Spec side: `tactical/specs/_e2a_locomotion.py`
@@ -32,7 +33,8 @@ kind to the engine through the action (`closeout`, `boxout`, `deny`) where one e
 ## E2A_MOTION_QA
 
 * `tools/motion/foot_contacts.py` (new): planted intervals per foot, contact drift (min of heel / toe drift while on the floor),
-  hip → supporting-ankle reach, Markdown + JSON report, and `--video` a top-down 1080×1920 foot-contact debug film (footprints
+  hip → supporting-ankle reach, touchdown snap (largest one-frame change of a foot's horizontal velocity
+  near the floor: catches a swing that lands away from its planted spot), Markdown + JSON report, and `--video` a top-down 1080×1920 foot-contact debug film (footprints
   left cyan / right orange, red above 2 cm, root trails). Input: the dump of `scripts/motion-dump-v4.mts`.
 * Existing and unchanged: `tools/motion/motion_validate.py`, `scripts/qc-realism-v33.mts`.
 
@@ -64,5 +66,5 @@ It still validates V1 (fallback 8.1 s).
 
 1. Copy the play spec, import `_e2a_locomotion`, give every move a kind, use `LOC.reaction` for defenders' starts.
 2. Add `"loco5": true`. Use the `closeout`, `deny`, `boxout` actions and a `rebound` segment where needed.
-3. Run the pipeline above. Gates: motion validator flags, contact drift ≤ 2 cm, reach < 1.0, tactical validator PASS.
+3. Run the pipeline above. Gates: motion validator flags, contact drift ≤ 2 cm, reach < 1.0, snap < 4 m/s, tactical validator PASS.
 4. Render the continuous-possession diagnostic before any edit or graphics.
