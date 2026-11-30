@@ -1,0 +1,69 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -18.15,
+ "voice_in": {
+  "I": -23.7,
+  "LRA": 6.8,
+  "TP": -4.3
+ },
+ "voice_out": {
+  "I": -16.2,
+  "LRA": 5.6,
+  "TP": -2.0
+ },
+ "lines": [
+  {
+   "text": "How to beat a three-two zone.",
+   "phase": "A",
+   "target_off": 1.0,
+   "level_in_db": -19.05,
+   "gain_db": 0.41,
+   "level_out_rel_db": -0.46
+  },
+  {
+   "text": "Against a three-two zone, get the ball into the high post.",
+   "phase": "B",
+   "target_off": 0.5,
+   "level_in_db": -18.15,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.0
+  },
+  {
+   "text": "Now watch what happens when the help steps up.",
+   "phase": "C",
+   "target_off": 0.0,
+   "level_in_db": -20.59,
+   "gain_db": 0.94,
+   "level_out_rel_db": -1.53
+  },
+  {
+   "text": "He leaves space behind him.",
+   "phase": "D",
+   "target_off": 0.5,
+   "level_in_db": -16.97,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.18
+  },
+  {
+   "text": "Time the cut. Make the pass. Easy finish.",
+   "phase": "D",
+   "target_off": 1.0,
+   "level_in_db": -17.76,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.31
+  },
+  {
+   "text": "That's how you punish the rotation.",
+   "phase": "E",
+   "target_off": 0.5,
+   "level_in_db": -19.75,
+   "gain_db": 0.61,
+   "level_out_rel_db": -1.25
+  }
+ ],
+ "mix": {
+  "I": -14.6,
+  "LRA": 5.9,
+  "TP": -1.5
+ }
+}

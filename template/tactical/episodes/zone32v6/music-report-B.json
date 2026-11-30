@@ -1,0 +1,47 @@
+{
+ "track": "../music/cinematic/cine-06.mp3",
+ "offset_s": 6.44,
+ "duck_db": 4.0,
+ "reference_lufs": -26.8,
+ "bed_lufs": -26.8,
+ "event_hits": [
+  {
+   "event_s": 2.4,
+   "hit_s": 2.42,
+   "strength": 1.16
+  },
+  {
+   "event_s": 6.4,
+   "hit_s": 6.43,
+   "strength": 1.05
+  },
+  {
+   "event_s": 7.8,
+   "hit_s": 7.76,
+   "strength": 1.75
+  },
+  {
+   "event_s": 11.05,
+   "hit_s": 11.1,
+   "strength": 0.3
+  },
+  {
+   "event_s": 13.95,
+   "hit_s": 13.98,
+   "strength": 1.1
+  },
+  {
+   "event_s": 17.1,
+   "hit_s": 17.09,
+   "strength": 1.11
+  }
+ ],
+ "onset_strength_percentile_of_hits": [
+  99.6,
+  99.2,
+  100.0,
+  93.2,
+  99.3,
+  99.5
+ ]
+}

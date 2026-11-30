@@ -1218,7 +1218,18 @@ const lookAt = (x: Ctx, b: Body): {yaw: number; pitch: number} => {
   let k = 0;
   while (k + 1 < ks.length && ks[k + 1].t <= b.t) k++;
   let [yw, pt] = yawPitchOf(ks[k].at);
-  if (k > 0) {
+  // (2026-11-30, 3-2 zone V6, opt-in `lookChain`) blend from where the head ACTUALLY is when a key starts, not from the
+  // previous key's target: two keys 1 frame apart made the head flick through the first target (O5 1400 deg/s in V5)
+  if (k > 0 && (x.play as {lookChain?: boolean}).lookChain) {
+    const eff = (j: number, t: number): [number, number] => {
+      const tg = yawPitchOf(ks[j].at);
+      if (j === 0) return tg;
+      const [y0, p0] = eff(j - 1, ks[j].t);
+      const u = smooth((t - ks[j].t) / (ks[j].b ?? 0.25));
+      return [y0 + wrap(tg[0] - y0) * u, lerp(p0, tg[1], u)];
+    };
+    [yw, pt] = eff(k, b.t);
+  } else if (k > 0) {
     const u = smooth((b.t - ks[k].t) / (ks[k].b ?? 0.25));
     if (u < 1) {
       const [y0, p0] = yawPitchOf(ks[k - 1].at);
@@ -1226,7 +1237,11 @@ const lookAt = (x: Ctx, b: Body): {yaw: number; pitch: number} => {
       pt = lerp(p0, pt, u);
     }
   }
-  const off = clamp(wrap(yw - b.chestYaw), -1.22, 1.22);
+  const rel = wrap(yw - b.chestYaw);
+  let off = clamp(rel, -1.22, 1.22);
+  // (lookChain) a target BEHIND the chest flipped the clamped head from +70 to -70 deg in one frame as the chest turned
+  // (X5 recovering): fade the offset to 0 between 110 and 180 deg so the head turns WITH the body instead
+  if ((x.play as {lookChain?: boolean}).lookChain) off *= 1 - smooth((Math.abs(rel) - 1.92) / (Math.PI - 1.92));
   return {yaw: b.chestYaw + off, pitch: pt};
 };
 
