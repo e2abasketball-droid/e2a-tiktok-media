@@ -1040,6 +1040,27 @@ const modeOut = (x: Ctx, m: ArmKey32['m'], b: Body): ArmOut => {
         const s = i === 0 ? -1 : 1;
         return {tip: armRel(b, i, 0.5, 0.24, -0.08), dir: norm(add(add(mul(R, s * 0.55), mul(F, 0.55)), mul(UP, 0.35))), pole: norm(add(mul(UP, -0.85), mul(F, -0.3)))};
       });
+    // E2A_ATHLETIC_LOCOMOTION (2026-11-30, opt-in play.loco5 stances / rebound)
+    case 'boxout':
+      // box-out: elbows out wide and up, forearms vertical, palms forward ("make yourself wide"), hands above the elbows
+      return free((i) => {
+        const s = i === 0 ? -1 : 1;
+        return {tip: armRel(b, i, 0.36, 0.12, 0.08), dir: norm(add(add(mul(UP, 0.85), mul(F, 0.35)), mul(R, s * 0.12))), pole: norm(add(add(mul(R, s * 0.8), mul(UP, -0.4)), mul(F, -0.3)))};
+      });
+    case 'deny': {
+      // high-post denial: the ball-side arm extended into the passing lane (palm to the ball), the other forearm bent
+      // on the cutter's body (feel him), chest to the man, head to the ball
+      const bp = engineBall(play, t);
+      const sideR = (bp[0] - b.chest[0]) * R[0] + (bp[1] - b.chest[1]) * R[1] > 0 ? 1 : 0;
+      return free((i) => {
+        const s = i === 0 ? -1 : 1;
+        if (i === sideR) return {tip: armRel(b, i, 0.52, 0.3, 0.1), dir: norm(add(add(mul(R, s * 0.7), mul(F, 0.45)), mul(UP, 0.3))), pole: norm(add(mul(UP, -0.8), mul(F, -0.35)))};
+        return {tip: armRel(b, i, 0.1, 0.26, -0.3), dir: norm(add(add(mul(F, 0.6), mul(R, s * -0.2)), mul(UP, -0.45))), pole: norm(add(mul(R, s * 0.75), mul(UP, -0.55)))};
+      });
+    }
+    case 'chin':
+      // rebound secured: ball under the chin, elbows out, two hands (protect it from the strip)
+      return grip2(b, c, add(add(b.chest, mul(fwd(b.chestYaw), 0.26)), mul(UP, 0.06)));
     case 'set':
       return gripShot(b, c, setBall(b), 0);
     case 'shoot':

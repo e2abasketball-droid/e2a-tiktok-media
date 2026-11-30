@@ -133,7 +133,7 @@ def main():
         ("X1 covers the high post (<= 0.8 m from the free-throw line middle)", d2(pos("X1", t), (0, 5.8)) <= 0.8, round(d2(pos("X1", t), (0, 5.8)), 2)),
         ("X3 is not a second trapper (> 2.5 m from O4)", d2(pos("X3", t), o4) > 2.5, round(d2(pos("X3", t), o4), 2))])
     # the cutter: X3 is between the ball and O5 when O5 arrives on the block
-    t = 8.1
+    t = mk.get("block", 8.1)  # V2 marks the moment (its timeline carries real-time holds)
     b, o5, x3 = pos("O4", t), pos("O5", t), pos("X3", t)
     seg = (o5[0] - b[0], o5[1] - b[1])
     u = ((x3[0] - b[0]) * seg[0] + (x3[1] - b[1]) * seg[1]) / (seg[0] ** 2 + seg[1] ** 2)
@@ -148,7 +148,7 @@ def main():
     cov("HIGH-POST FLASH", t, [
         ("O3 is at the high post (<= 0.9 m from the free-throw line middle)", d2(o3, (0, 5.8)) <= 0.9, round(d2(o3, (0, 5.8)), 2)),
         ("X3 denies: on the ball side of O3 (0.6 < u < 1), <= 0.6 m off the lane", 0.6 < u < 1 and off <= 0.6, {"u": round(u, 2), "off": round(off, 2)}),
-        ("X3 is in a denial posture (trap arms in the lane)", any(x["type"] == "trap" and x["from"] <= t <= x["to"] for x in play["actions"]["X3"]), "trap"),
+        ("X3 is in a denial posture (trap arms or V2 deny stance in the lane)", any(x["type"] in ("trap", "deny") and x["from"] <= t <= x["to"] for x in play["actions"]["X3"]), "deny/trap"),
         ("no pass to O3 at the high post; no fake steal (ball stays with O2)", at(t)["h"] == "O2" and at(t + 0.6)["h"] == "O2", at(t)["h"])])
     t = mk["top"]
     cov("BALL TOP", t, [

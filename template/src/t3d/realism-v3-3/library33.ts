@@ -32,7 +32,7 @@ import {posAt, sample} from '../../tactical/play.ts';
 import type {ArmKey, Clip31, Key, Step} from '../realism-v3-1/clips.ts';
 
 export type Face = 'path' | 'rim' | string | number;
-export type Stance = 'ready' | 'triple' | 'defense' | 'relaxed' | 'closeout' | 'screen' | 'trap' | 'help';
+export type Stance = 'ready' | 'triple' | 'defense' | 'relaxed' | 'closeout' | 'screen' | 'trap' | 'help' | 'boxout' | 'deny';
 export type Seg =
   | {k: 'stand'; t0: number; t1: number; pose?: Stance; face?: Face}
   | {k: 'move'; t0: number; t1: number; mode?: 'run' | 'shuffle' | 'backpedal' | 'closeout'; face?: Face; arms?: 'trap' | 'wall'}
@@ -53,15 +53,18 @@ export type Seg =
   | {k: 'burst'; t: number; side: 0 | 1; wide?: number}
   | {k: 'look'; t: number; at: string; b?: number}
   //   open    while running, the hips / chest open toward a target (a roller shows the passer his chest and hands)
-  | {k: 'open'; t0: number; t1: number; at: string; max?: number};
+  | {k: 'open'; t0: number; t1: number; at: string; max?: number}
+  // E2A_ATHLETIC_LOCOMOTION (2026-11-30, opt-in play.loco5): a two-foot rebound jump whose apex meets the ball at t
+  // (catch at the top, land, chin the ball); the jump uses the jump-shot phase clock without the shot's arms / ball
+  | {k: 'rebound'; t: number; H?: number};
 export type PassStyle = 'chest' | 'bounce' | 'overhead' | 'handoff';
 /** V3.3 body profile: deterministic per player (compile33 derives it from the play: role, height table, seed) */
 export type Profile = {height?: number; cadence?: number; intensity?: number; posture?: number; hand?: 1 | -1};
 export type Vary = {seed: number; timing?: number; amp?: number; profile?: Profile};
-export type ArmKey32 = Omit<ArmKey, 'm'> & {m: ArmKey['m'] | 'closeout' | 'pass' | 'jumpshot' | 'relaxed' | 'screen' | 'handoff' | 'take' | 'layup' | 'trap' | 'wall'};
+export type ArmKey32 = Omit<ArmKey, 'm'> & {m: ArmKey['m'] | 'closeout' | 'pass' | 'jumpshot' | 'relaxed' | 'screen' | 'handoff' | 'take' | 'layup' | 'trap' | 'wall' | 'boxout' | 'deny' | 'chin'};
 export type Clip32 = Omit<Clip31, 'arms'> & {
   arms: ArmKey32[];
-  shot?: {release: number; t0: number; t1: number; H: number; dipT: number; gatherT: number; recoverT: number; armT?: number; quick?: boolean; layup?: {hand: 1 | -1}};
+  shot?: {release: number; t0: number; t1: number; H: number; dipT: number; gatherT: number; recoverT: number; armT?: number; quick?: boolean; layup?: {hand: 1 | -1}; reb?: boolean};
   pass?: {t: number; to: string};
   stanceW: Key[]; // extra half-width of the stance (m) added to every planted lateral offset
   /** V3.3: every ball window of the player [start, end) with how it starts (catch / start / handoff) and ends */
@@ -106,6 +109,7 @@ const hash = (s: number) => {
 const vr = (seed: number, k: number, amp: number) => (hash(seed * 7919 + k * 104729) * 2 - 1) * amp;
 
 const clamp = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp5 = (a: number, b: number, u: number) => a + (b - a) * u;
 const smooth = (x: number) => {
   const u = clamp(x);
   return u * u * (3 - 2 * u);
@@ -171,6 +175,11 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
   const segs = [...script];
   const of = <T extends Seg['k']>(k: T) => segs.filter((s) => s.k === k) as Extract<Seg, {k: T}>[];
   const layupSeg = of('layup')[0];
+  // E2A_ATHLETIC_LOCOMOTION (opt-in play.loco5): displacement-matched footsteps, defensive run posture, closeout chop
+  // steps, box-out / denial stances, rebound jump. Plays without the key build exactly as before.
+  const L5 = !!(play as Play & {loco5?: boolean}).loco5;
+  const rebSeg = L5 ? of('rebound')[0] : undefined;
+  const isDef = PF.posture >= 0.3;
   const shotSeg = of('jumpshot')[0] ?? (layupSeg ? {k: 'jumpshot' as const, release: layupSeg.release, H: layupSeg.H ?? 0.42, quick: false} : undefined);
   // ---------------------------------------------------------------- heading (path direction, or facing targets)
   let lastH = faceAngle(c, (segs.find((s) => s.k === 'stand') as {face?: Face} | undefined)?.face ?? 'rim', 0, 0);
@@ -179,7 +188,7 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
     const v = c.vel(t + 0.06); // anticipation: the body turns toward where the track goes 60 ms later
     const sp = Math.hypot(v[0], v[1]);
     const pathH = sp > 0.35 ? Math.atan2(v[1], v[0]) : lastH;
-    if (seg?.k === 'move' && (seg.mode === 'shuffle' || seg.mode === 'backpedal')) return faceAngle(c, seg.face ?? 'rim', t, pathH);
+    if (seg?.k === 'move' && (seg.mode === 'shuffle' || seg.mode === 'backpedal' || (L5 && seg.mode === 'closeout'))) return faceAngle(c, seg.face ?? 'rim', t, pathH);
     if (seg?.k === 'stand') return faceAngle(c, seg.face, t, lastH);
     const op = segs.find((q): q is Extract<Seg, {k: 'open'}> => q.k === 'open' && t >= q.t0 && t <= q.t1);
     if (op && seg?.k === 'move') return pathH + clamp(wrap(faceAngle(c, op.at, t, pathH) - pathH), -(op.max ?? 1.0), op.max ?? 1.0);
@@ -246,14 +255,35 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
     // anchors inside this move: forced steps, and the end of the move
     const fz = forced.filter((f) => f.t > mv.t0 + 0.05 && f.t <= mv.t1 + 0.02);
     let ta = mv.t0;
+    if (L5 && (mode === 'shuffle' || mode === 'closeout') && c.speed(mv.t0 + 0.15) > 0.2) {
+      // lateral footwork: the LEAD foot (travel side) steps first, the feet never cross
+      const v = c.vel(mv.t0 + 0.15), hh = hAt(mv.t0 + 0.15);
+      const lat = v[0] * Math.cos(hh - Math.PI / 2) + v[1] * Math.sin(hh - Math.PI / 2);
+      if (mode === 'shuffle') lastSide = (lat > 0 ? 0 : 1) as 0 | 1; // next auto step = 1 - lastSide = the lead side
+    }
     // V4: a run that ends in a layup take-off has no closing step (the take-off foot is already planted)
     const tkL = layupSeg ? layupSeg.release + 0.035 - Math.sqrt((2 * (layupSeg.H ?? 0.42)) / 9.81) : -9;
     const endsInLayup = Math.abs(mv.t1 - tkL) < 0.05;
     const marks = [...fz.map((f) => ({t: f.t, side: f.side as 0 | 1 | -1, f})), ...((fz.length && Math.abs(fz[fz.length - 1].t - mv.t1) < 0.03) || endsInLayup ? [] : [{t: mv.t1, side: -1 as const, f: undefined}])];
+    // E2A_ATHLETIC_LOCOMOTION step planner: the step rate is never slower than the root travel allows (root travel per
+    // step <= the mode's step length), and a move from rest takes its first step within ~0.2 s (V1 audit: the first
+    // rotation's first landing came 0.5 s after the onset, the root ran 1 m away from the planted foot and the leg-reach
+    // cap pulled the pelvis to 9 % of the leg length: bodies in splits on the floor, zone212def 4.5-4.75 s)
+    const stepLen = (v: number) => mode === 'shuffle' ? clamp(0.3 + 0.05 * v, 0.3, 0.42) : mode === 'backpedal' ? clamp(0.3 + 0.08 * v, 0.3, 0.48) : mode === 'closeout' ? 0.3 : clamp(0.4 + 0.12 * v, 0.4, 0.95);
+    const rate = (t: number) => {
+      const v = c.speed(t);
+      const base = gait(v).cad * K.cad;
+      if (!L5) return base;
+      const dec = (c.speed(t + 0.06) - c.speed(t - 0.06)) / 0.12 < -2.5 ? 0.82 : 1; // braking strides are shorter
+      const r = Math.max(base, v / (stepLen(v) * dec));
+      return mode === 'closeout' ? Math.min(Math.max(r, 4.6), 7) : Math.min(r, 6.2);
+    };
     for (const mk of marks) {
       // integrate the cadence over [ta, mk.t]
       let ph = 0;
-      for (let t = ta; t < mk.t; t += 0.01) ph += gait(c.speed(t)).cad * K.cad * 0.01;
+      for (let t = ta; t < mk.t; t += 0.01) ph += rate(t) * 0.01;
+      // L5: from rest the first step is a reaction step (half a cycle ahead)
+      if (L5 && ta === mv.t0 && c.speed(mv.t0) < 0.4) ph += 0.5;
       let n = Math.max(1, Math.round(ph));
       // side parity: the forced foot lands last
       const firstSide = (1 - lastSide) as 0 | 1;
@@ -266,8 +296,9 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
       // landings at equal cadence phase
       const landAt: number[] = [];
       let acc = 0, k = 1;
+      if (L5 && ta === mv.t0 && c.speed(mv.t0) < 0.4) acc = 0.5 * (n / Math.max(1e-6, ph));
       for (let t = ta; t < mk.t && k <= nAuto; t += 0.005) {
-        acc += gait(c.speed(t)).cad * K.cad * 0.005 * (n / Math.max(1e-6, ph));
+        acc += rate(t) * 0.005 * (n / Math.max(1e-6, ph));
         if (acc >= k) {
           landAt.push(t);
           k++;
@@ -286,7 +317,10 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
         if (prev >= 0) lift = Math.max(lift, prev + 0.08);
         const sg = s === 0 ? -1 : 1;
         const first = steps.length === 0 || tl - mv.t0 < 0.35;
-        if (mode === 'shuffle') {
+        if (L5 && mode === 'closeout') {
+          // chop steps: short, quick, wide, heels down early (braking), the chest stays up
+          push({s, lift: Math.max(lift, tl - 0.16), land: tl, f: 0.1, l: sg * (0.2 + K.width), h: 0.045, heel: -0.1, toeOff: 0.2});
+        } else if (mode === 'shuffle') {
           push({s, lift, land: tl, f: 0.02, l: sg * (0.27 + K.width), h: 0.05, heel: 0, toeOff: 0.15});
         } else if (mode === 'backpedal') {
           push({s, lift, land: tl, f: -0.05, l: sg * (0.15 + K.width), h: 0.07, toeOff: 0.25});
@@ -326,6 +360,17 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
   for (const st of of('step')) if (!steps.some((x) => Math.abs(x.land - st.land) < 1e-6 && x.s === st.side)) push({s: st.side, lift: st.lift, land: st.land, f: st.f, l: st.l, heel: st.heel, h: st.h, toeOff: st.toeOff, yaw: st.yaw});
   // the jump shot: both feet leave at takeoff, land on the balls of the feet, slightly forward and wider
   let shot: Clip32['shot'];
+  if (!shotSeg && rebSeg) {
+    // rebound: two-foot take-off, the apex (+-30 ms) meets the ball at rebSeg.t, landing absorbed, ball chinned
+    const H = rebSeg.H ?? 0.42;
+    const Tf = 2 * Math.sqrt((2 * H) / 9.81);
+    const t0 = rebSeg.t + 0.03 - Tf / 2;
+    const t1 = t0 + Tf;
+    const gatherT = t0 - PUSH33 - 0.34;
+    shot = {release: rebSeg.t, t0, t1, H, dipT: t0 - PUSH33 - 0.2, gatherT, recoverT: t1 + 0.55, armT: gatherT, quick: true, reb: true};
+    push({s: 1, lift: t0, land: t1, f: 0.04, l: 0.17 + K.width, heel: 0.3, air: true});
+    push({s: 0, lift: t0, land: t1 + 0.02, f: 0.02, l: -0.17 - K.width, heel: 0.3, air: true});
+  }
   if (shotSeg) {
     const H = shotSeg.H ?? 0.46;
     const Tf = 2 * Math.sqrt((2 * H) / 9.81);
@@ -383,6 +428,8 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
   };
   const widthOf = (t: number) => {
     const p = stanceOf(t);
+    if (L5 && p === 'boxout') return 0.2;
+    if (L5 && p === 'deny') return 0.12;
     return p === 'trap' ? 0.18 : p === 'help' ? 0.15 : p === 'defense' ? 0.14 : p === 'screen' ? 0.15 : p === 'closeout' ? 0.08 : p === 'triple' ? 0.06 : p === 'ready' ? 0.04 : 0;
   };
   const stanceW = keysOf((t) => (widthOf(t - 0.15) + widthOf(t) + widthOf(t + 0.15)) / 3, 0, c.dur, 0.1);
@@ -404,6 +451,13 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
     else if (p === 'closeout') L = 0.12;
     else if (p === 'trap') L = 0.22; // V4: chest up, hips back, hands high (the pass over the top is taken away)
     else if (p === 'help') L = 0.3;
+    else if (p === 'boxout') L = 0.22; // hips back into the opponent, chest up, eyes to the rim
+    else if (p === 'deny') L = 0.27;
+    if (L5 && p === undefined) {
+      const mv = segs.find((q): q is Extract<Seg, {k: 'move'}> => q.k === 'move' && t >= q.t0 && t <= q.t1);
+      if (mv?.mode === 'closeout') L = 0.16; // chop: chest up, the trunk resists the deceleration
+      else if (isDef && mv) L = Math.max(L, lerp5(0.26, 0.16, smooth((v - 2.6) / 2.2))); // athletic defensive run (low)
+    }
     // V4 burst: sink before the push, the trunk drives forward through the first two steps
     for (const bu of of('burst')) L += -0.06 * Math.exp(-(((t - bu.t + 0.12) / 0.1) ** 2)) + 0.3 * Math.exp(-(((t - bu.t - 0.22) / 0.2) ** 2));
     // V3.3: same counter-lean / drive, spread over +-0.13 s (the head popped 60-115 m/s^2 on every plant in V3.2)
@@ -415,7 +469,12 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
   const dropF = (t: number) => {
     const v = c.speed(t);
     const p = stanceOf(t);
-    let d = p === 'trap' ? 0.2 : p === 'help' ? 0.23 : p === 'defense' ? 0.22 : p === 'screen' ? 0.15 : p === 'triple' ? 0.15 : p === 'ready' ? 0.1 : p === 'closeout' ? 0.12 : p === 'relaxed' ? 0.02 : 0.05 + 0.012 * Math.min(v, 6);
+    let d = p === 'boxout' ? 0.27 : p === 'deny' ? 0.2 : p === 'trap' ? 0.2 : p === 'help' ? 0.23 : p === 'defense' ? 0.22 : p === 'screen' ? 0.15 : p === 'triple' ? 0.15 : p === 'ready' ? 0.1 : p === 'closeout' ? 0.12 : p === 'relaxed' ? 0.02 : 0.05 + 0.012 * Math.min(v, 6);
+    if (L5 && p === undefined) {
+      const mv = segs.find((q): q is Extract<Seg, {k: 'move'}> => q.k === 'move' && t >= q.t0 && t <= q.t1);
+      if (mv?.mode === 'closeout') d = 0.17; // sit down into the chop
+      else if (isDef && mv) d = Math.max(d, lerp5(0.15, 0.07, smooth((v - 2.6) / 2.2))); // stay low through short rotations
+    }
     for (const pl of plants) d += 0.1 * Math.exp(-(((t - pl.t - 0.03) / 0.12) ** 2)); // centre of mass drops on the plant
     for (const ct of catches) d += 0.05 * Math.exp(-(((t - ct.t - 0.12) / 0.13) ** 2)); // elbows and knees absorb the catch
     for (const bu of of('burst')) d += 0.09 * Math.exp(-(((t - bu.t + 0.05) / 0.14) ** 2)); // V4: load the hips before the first step
@@ -443,6 +502,7 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
   };
   // the jump shot owns lean / drop during its cycle (motion32 shotPhase); keep the keys neutral there
   const inShot = (t: number) => !!shot && t > shot.gatherT && t < shot.recoverT;
+  // (L5 rebound: the jump clock owns lean / drop like a shot)
   const lean = keysOf(lowpass((t) => (inShot(t) ? 0.12 : leanF(t))), 0, c.dur);
   const drop = keysOf(lowpass((t) => (inShot(t) ? 0.1 : dropF(t))), 0, c.dur);
   const chest = keysOf((t) => (inShot(t) ? 0.12 : chestF(t)), 0, c.dur);
@@ -453,10 +513,15 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
   const arms: ArmKey32[] = [];
   const timeline: {t: number; m: ArmKey32['m']; b: number}[] = [];
   for (const s of segs) {
-    if (s.k === 'stand') timeline.push({t: s.t0, m: s.pose === 'trap' ? 'trap' : s.pose === 'help' ? 'wall' : s.pose === 'defense' ? 'defense' : s.pose === 'screen' ? 'screen' : s.pose === 'triple' ? 'triple' : s.pose === 'closeout' ? 'closeout' : s.pose === 'relaxed' ? 'relaxed' : 'ready', b: 0.35});
-    if (s.k === 'move') timeline.push({t: s.t0 + jt(timeline.length), m: s.arms ? s.arms : s.mode === 'shuffle' ? 'defense' : s.mode === 'closeout' ? 'closeout' : 'run', b: 0.25});
+    if (s.k === 'stand' && L5 && (s.pose === 'boxout' || s.pose === 'deny')) timeline.push({t: s.t0, m: s.pose, b: 0.3});
+    else if (s.k === 'stand') timeline.push({t: s.t0, m: s.pose === 'trap' ? 'trap' : s.pose === 'help' ? 'wall' : s.pose === 'defense' ? 'defense' : s.pose === 'screen' ? 'screen' : s.pose === 'triple' ? 'triple' : s.pose === 'closeout' ? 'closeout' : s.pose === 'relaxed' ? 'relaxed' : 'ready', b: 0.35});
+    // L5: run -> closeout / rebound reach pass through 'brake' (hands in front of the chest): a direct blend from the
+    // low-back running hand to the raised hand folded the elbow past 165 deg for 3 frames (V2 first pass, X1 15.28 s)
+    if (L5 && s.k === 'move' && s.mode === 'closeout') timeline.push({t: s.t0 - 0.1, m: 'brake', b: 0.14}, {t: s.t0 + 0.08, m: 'closeout', b: 0.22});
+    else if (s.k === 'move') timeline.push({t: s.t0 + jt(timeline.length), m: s.arms ? s.arms : s.mode === 'shuffle' ? 'defense' : s.mode === 'closeout' ? 'closeout' : 'run', b: 0.25});
     if (s.k === 'plant') timeline.push({t: s.t - 0.3, m: 'brake', b: 0.18}, {t: s.t + 0.14, m: 'run', b: 0.22});
     if (s.k === 'catch' && s.style === 'handoff') timeline.push({t: s.t - 0.42, m: 'take', b: 0.3}, {t: s.t, m: 'give', b: 0}, {t: s.t + 0.3, m: 'pocket', b: 0.2});
+    else if (s.k === 'catch' && shot?.reb && Math.abs(s.t - shot.release) < 0.05) timeline.push({t: s.t - 0.72, m: 'brake', b: 0.16}, {t: s.t - 0.5, m: 'reach', b: 0.28}, {t: s.t, m: 'give', b: 0}, {t: s.t + 0.34, m: 'chin', b: 0.22});
     else if (s.k === 'catch') timeline.push({t: s.t - 0.45, m: 'reach', b: 0.3}, {t: s.t, m: 'give', b: 0}, {t: s.t + 0.42, m: 'pocket', b: 0.2});
     if (s.k === 'dribbleRun') timeline.push({t: s.t0, m: 'dribble', b: s.t0 < 0.05 ? 0 : 0.2}, {t: s.t1, m: 'gather', b: 0.22});
     // V3.3: the gather after a bounce blends over 0.25 s (0.08 s in V3.2 = the 994 m/s^2 wrist pop at the pick-up)
@@ -474,10 +539,10 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
   // ball modes are taken, and inside the jump-shot cycle only the jump shot (a stand 'ready' key at 7.4 s took the
   // ball out of the hands mid-shot: QC palm gap 0.8 m at the release)
   // V3.3: every possession window (catch -> release, or start -> release); inside a window only ball modes are taken
-  const BALL = ['reach', 'take', 'give', 'pocket', 'triple', 'jab', 'dribble', 'gather', 'jumpshot', 'pass', 'handoff', 'layup'];
-  const wins = windowsOf(segs, shot);
+  const BALL = ['reach', 'take', 'give', 'pocket', 'triple', 'jab', 'dribble', 'gather', 'jumpshot', 'pass', 'handoff', 'layup', 'chin'];
+  const wins = windowsOf(segs, shot?.reb ? undefined : shot);
   for (const k of timeline) {
-    if (shot && k.t > (shot.armT ?? shot.gatherT) + 1e-6 && k.t < shot.recoverT - 1e-6) continue;
+    if (shot && !shot.reb && k.t > (shot.armT ?? shot.gatherT) + 1e-6 && k.t < shot.recoverT - 1e-6) continue;
     if (wins.some((w) => k.t > w.a - (w.start === 'catch' ? 0.45 : w.start === 'handoff' ? 0.42 : 0) + 1e-6 && k.t < w.b - 1e-6) && !BALL.includes(k.m as string)) continue;
     arms.push({t: Math.max(0, k.t), m: k.m, b: k.b});
   }
@@ -491,6 +556,7 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
     if (s.k === 'plant' && s.cut) look.push({t: s.t - 0.25, at: 'ahead', b: 0.2});
     if (s.k === 'catch') look.push({t: s.t - 1.2, at: s.from ?? 'ball', b: 0.3}, {t: s.t - 0.35, at: 'ball', b: 0.2}, {t: s.t + 0.25, at: 'rim', b: 0.4});
     if (s.k === 'pass') look.push({t: s.t - 0.6, at: s.to, b: 0.25});
+    if (s.k === 'rebound' && shot?.reb) look.push({t: shot.gatherT - 0.3, at: 'ball', b: 0.25}, {t: shot.t1 + 0.35, at: 'path', b: 0.4});
     if (s.k === 'jumpshot' && shot) look.push({t: shot.armT ?? shot.gatherT, at: 'rim', b: 0.25}, {t: shot.release + 0.1, at: 'ball', b: 0.3}, {t: shot.t1 + 0.4, at: 'rim', b: 0.4});
     if (s.k === 'layup' && shot) look.push({t: shot.gatherT + 0.05, at: 'rim', b: 0.15}, {t: shot.t1 + 0.35, at: 'ball', b: 0.35});
     if (s.k === 'look') look.push({t: s.t, at: s.at, b: s.b ?? 0.2});
