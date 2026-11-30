@@ -1,0 +1,154 @@
+{
+ "short": {
+  "file": "tactical/episodes/z131iq/build/e2a-how-to-beat-131-zone-v1-short.mp4",
+  "frames": 779,
+  "bad_frames": 60,
+  "bad_list": [
+   719,
+   720,
+   721,
+   722,
+   723,
+   724,
+   725,
+   726,
+   727,
+   728,
+   729,
+   730,
+   731,
+   732,
+   733,
+   734,
+   735,
+   736,
+   737,
+   738,
+   739,
+   740,
+   741,
+   742,
+   743,
+   744,
+   745,
+   746,
+   747,
+   748,
+   749,
+   750,
+   751,
+   752,
+   753,
+   754,
+   755,
+   756,
+   757,
+   758,
+   759,
+   760,
+   761,
+   762,
+   763,
+   764,
+   765,
+   766,
+   767,
+   768
+  ],
+  "frozen": [
+   {
+    "span": [
+     6.315,
+     8.356
+    ],
+    "n": 61,
+    "diff_mean": 0.602,
+    "diff_p99": 1.982,
+    "diff_max": 2.0,
+    "blinks": 0,
+    "blink_frames": [],
+    "dips": []
+   },
+   {
+    "span": [
+     20.625,
+     23.634999999999998
+    ],
+    "n": 89,
+    "diff_mean": 0.44,
+    "diff_p99": 1.499,
+    "diff_max": 1.578,
+    "blinks": 0,
+    "blink_frames": [],
+    "dips": [
+     {
+      "series": "luma",
+      "frame": 665,
+      "t": 22.17,
+      "depth": 1.18,
+      "frames": 10
+     }
+    ]
+   }
+  ],
+  "shots": [
+   {
+    "shot": "hook",
+    "gold_mean": 33845.2,
+    "gold_jitter_mean": 0.004,
+    "gold_jitter_p99": 0.0187,
+    "gold_jitter_max": 0.0217
+   },
+   {
+    "shot": "reverse",
+    "gold_mean": 16889.2,
+    "gold_jitter_mean": 0.0409,
+    "gold_jitter_p99": 0.4428,
+    "gold_jitter_max": 2.6573
+   },
+   {
+    "shot": "readA",
+    "gold_mean": 12972.6,
+    "gold_jitter_mean": 0.0075,
+    "gold_jitter_p99": 0.0347,
+    "gold_jitter_max": 0.0528
+   },
+   {
+    "shot": "readB",
+    "gold_mean": 11741.8,
+    "gold_jitter_mean": 0.018,
+    "gold_jitter_p99": 0.1787,
+    "gold_jitter_max": 1.1722
+   },
+   {
+    "shot": "close",
+    "gold_mean": 3096.4,
+    "gold_jitter_mean": 0.1933,
+    "gold_jitter_p99": 4.4417,
+    "gold_jitter_max": 11.4
+   }
+  ],
+  "cuts": [
+   {
+    "t": 3.185,
+    "frame": 96,
+    "diff": 2.509
+   },
+   {
+    "t": 8.456,
+    "frame": 254,
+    "diff": 10.386
+   },
+   {
+    "t": 14.545,
+    "frame": 436,
+    "diff": 0.647
+   },
+   {
+    "t": 20.225,
+    "frame": 607,
+    "diff": 49.491
+   }
+  ]
+ }
+}

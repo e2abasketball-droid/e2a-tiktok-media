@@ -79,7 +79,7 @@ CAM_PASSC = orb([-3.33, 4.47, 0.6], 14.25, 56, -40, 52)    # READ A: skip pass t
 CAM_CORNER = orb([-3.67, 2.01, 0.6], 18.0, 50, -30, 52)    # READ A: catch + shot, late closeout, ball to the rim
 CAM_INSIDE = orb([-1.37, 4.68, 0.6], 16.25, 56, -30, 52)   # READ B: X5 flies out, pass to O5, X2 help, X3 on O4
 CAM_INSIDE2 = orb([-0.64, 3.51, 0.6], 14.75, 56, -30, 52)  # READ B: catch + finish at the rim
-CAM_RECAP = orb([-2.37, 4.95, 0.6], 20.5, 16, 0, 60)       # overhead at the decision frame, both lanes
+CAM_RECAP = orb([-0.1, 7.6, 0.6], 19.0, 10, 0, 74)       # tactical overhead at the decision frame (V6 family, centred: off-centre overheads catch the arena side lights as white blobs)
 
 
 def inv(remap, pt):
@@ -274,7 +274,7 @@ def build(words, voice, music, env, mode):
                     chip("ATTACK INSIDE.", t_lay, d, "blue", 380, 72)])
 
     # RECAP (M): overhead on the decision frame, the two rules ------------------------------------------------------------
-    rules = lambda a1, a2, to: [chip("STAY INSIDE → CORNER", a1, to, "gold", 300, 68), chip("CLOSE OUT → INSIDE", a2, to, "blue", 400, 68)]
+    rules = lambda a1, a2, to: [chip("STAY INSIDE → CORNER", a1, to, "gold", 250, 66), chip("CLOSE OUT → INSIDE", a2, to, "blue", 345, 66)]
     if mode == "M":
         sid = "recap"
         d = dur[sid]
