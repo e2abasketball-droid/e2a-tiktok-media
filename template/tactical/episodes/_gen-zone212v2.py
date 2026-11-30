@@ -215,7 +215,7 @@ def build(words, voice, music, env):
     add("dump", "05 READ 2 DUMP (reset): X5 closes out, the baseline opens behind him, bounce pass to O5, layup", "D", rm,
         [key(0, CAM_SHOOT_W), key(0.4, CAM_DUMP, "inOut"), key(t_rel - 0.1, CAM_DUMP, "inOut"), key(t_rel + 0.8, CAM_DUMP_W, "inOut")],
         after_rewind(ce.items(f)) + [glow(t_make, d + 0.3)],
-        [rewind(), stamp("RESET · SAME PASS", 0.0, 0.8, 110)] + ce.chips(f, 330, 66, end=MD["make"] + 0.3) + [reads([(0.0, 1)], 0.0, d + 0.3)])
+        [rewind(), stamp("RESET · SAME PASS", 0.0, 0.8, 262)] + ce.chips(f, 330, 66, end=MD["make"] + 0.3) + [reads([(0.0, 1)], 0.0, d + 0.3)])
     assert f(ce.t_move) <= tout + 0.3 and u0 <= t_rel, ("X5 must be moving out at 'jumps out' and out before the pass", f(ce.t_move), u0, tout)
 
     # 06 READ 3 MIDDLE (reset): X5 closes out, X3 DROPS onto O5 -> the high post opens -> O4 flashes, catches, jumper ----
@@ -231,7 +231,7 @@ def build(words, voice, music, env):
     add("middle", "06 READ 3 MIDDLE (reset): X3 drops to the block, the high post opens, O4 flashes, catches and rises", "M", rm,
         [key(0, CAM_DUMP_W), key(0.4, CAM_MID, "inOut"), key(t_c, CAM_MID, "inOut"), key(t_c + 0.9, CAM_MID_W, "inOut")],
         after_rewind(ce.items(f)) + [glow(t_make, d + 0.3)],
-        [rewind(), stamp("RESET · SAME PASS", 0.0, 0.8, 110)] + ce.chips(f, 330, 66, end=MM["make"] + 0.1) + [reads([(0.0, 2)], 0.0, d + 0.3)])
+        [rewind(), stamp("RESET · SAME PASS", 0.0, 0.8, 262)] + ce.chips(f, 330, 66, end=MM["make"] + 0.1) + [reads([(0.0, 2)], 0.0, d + 0.3)])
     assert f(ce.t_move) <= tdrop + 0.3 and q0 <= t_rel, ("X3 must be dropping at 'drops' and dropped before the pass", f(ce.t_move), q0, tdrop)
 
     # 07 READ 4 KICK (nested in READ 3: rewind to O4's catch): ONLY X1 helps on O4 -> O3 alone -> skip pass, three ------
@@ -249,7 +249,7 @@ def build(words, voice, music, env):
         [key(0, CAM_MID_W), key(0.4, CAM_KICK, "inOut"), key(t_k - 0.1, CAM_KICK, "inOut"), key(t_k + 0.8, CAM_KICK_W, "inOut")],
         ce.items(f) + [{"type": "closeout", "id": "X1", "t0": MK["rel2"], "t1": MK["shot"], "late": MK["shot"], "label": True, "from": r3(t_kc - 0.2), "to": r3(d + 0.3)},
                        glow(t_make, d + 0.3)],
-        [rewind(), stamp("READ 4 · IF THE TOP HELPS", 0.0, 1.1, 110)] + ce.chips(f, 330, 66, end=MK["make"] + 0.2) + [reads([(0.0, 3)], 0.0, d + 0.3)])
+        [rewind(), stamp("READ 4 · IF THE TOP HELPS", 0.0, 1.1, 262)] + ce.chips(f, 330, 66, end=MK["make"] + 0.2) + [reads([(0.0, 3)], 0.0, d + 0.3)])
     assert f(ce.t_move) <= thelp + 0.3 and c0 <= t_k, ("X1 must be helping at 'helps' and on O4 before the kick", f(ce.t_move), c0, thelp)
 
     # 08 RECAP: slow-motion replay of the wing catch (no freeze), the four answers lit with the words -----------------
