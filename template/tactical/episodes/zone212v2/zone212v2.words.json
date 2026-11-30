@@ -1,0 +1,437 @@
+[
+{
+"text": "One",
+"start": 0.167,
+"end": 0.247
+},
+{
+"text": "wing",
+"start": 0.327,
+"end": 0.567
+},
+{
+"text": "catch.",
+"start": 0.647,
+"end": 1.127
+},
+{
+"text": "Four",
+"start": 1.287,
+"end": 1.527
+},
+{
+"text": "reads.",
+"start": 1.607,
+"end": 2.247
+},
+{
+"text": "Two",
+"start": 2.487,
+"end": 2.647
+},
+{
+"text": "up.",
+"start": 2.727,
+"end": 3.167
+},
+{
+"text": "One",
+"start": 3.367,
+"end": 3.447
+},
+{
+"text": "in",
+"start": 3.527,
+"end": 3.567
+},
+{
+"text": "the",
+"start": 3.607,
+"end": 3.687
+},
+{
+"text": "middle.",
+"start": 3.847,
+"end": 4.167
+},
+{
+"text": "Two",
+"start": 4.327,
+"end": 4.487
+},
+{
+"text": "low.",
+"start": 4.647,
+"end": 5.047
+},
+{
+"text": "Swing",
+"start": 5.287,
+"end": 5.447
+},
+{
+"text": "it",
+"start": 5.527,
+"end": 5.607
+},
+{
+"text": "to",
+"start": 5.687,
+"end": 5.767
+},
+{
+"text": "the",
+"start": 5.807,
+"end": 5.847
+},
+{
+"text": "wing.",
+"start": 5.927,
+"end": 6.407
+},
+{
+"text": "Read",
+"start": 6.647,
+"end": 6.807
+},
+{
+"text": "one.",
+"start": 6.967,
+"end": 7.247
+},
+{
+"text": "The",
+"start": 7.367,
+"end": 7.407
+},
+{
+"text": "low",
+"start": 7.447,
+"end": 7.607
+},
+{
+"text": "man",
+"start": 7.687,
+"end": 7.847
+},
+{
+"text": "stays",
+"start": 7.927,
+"end": 8.167
+},
+{
+"text": "home,",
+"start": 8.247,
+"end": 8.527
+},
+{
+"text": "and",
+"start": 8.567,
+"end": 8.647
+},
+{
+"text": "the",
+"start": 8.727,
+"end": 8.807
+},
+{
+"text": "top",
+"start": 8.887,
+"end": 9.047
+},
+{
+"text": "man",
+"start": 9.127,
+"end": 9.287
+},
+{
+"text": "is",
+"start": 9.367,
+"end": 9.527
+},
+{
+"text": "too",
+"start": 9.647,
+"end": 9.767
+},
+{
+"text": "far.",
+"start": 9.847,
+"end": 10.247
+},
+{
+"text": "Shoot",
+"start": 10.407,
+"end": 10.647
+},
+{
+"text": "it.",
+"start": 10.727,
+"end": 10.967
+},
+{
+"text": "Read",
+"start": 11.207,
+"end": 11.447
+},
+{
+"text": "two.",
+"start": 11.527,
+"end": 11.954
+},
+{
+"text": "The",
+"start": 11.98,
+"end": 12.007
+},
+{
+"text": "low",
+"start": 12.087,
+"end": 12.247
+},
+{
+"text": "man",
+"start": 12.367,
+"end": 12.487
+},
+{
+"text": "jumps",
+"start": 12.527,
+"end": 12.807
+},
+{
+"text": "out.",
+"start": 12.887,
+"end": 13.167
+},
+{
+"text": "The",
+"start": 13.207,
+"end": 13.367
+},
+{
+"text": "baseline",
+"start": 13.607,
+"end": 13.847
+},
+{
+"text": "is",
+"start": 13.967,
+"end": 14.087
+},
+{
+"text": "empty.",
+"start": 14.167,
+"end": 14.607
+},
+{
+"text": "Dump",
+"start": 14.727,
+"end": 14.887
+},
+{
+"text": "it.",
+"start": 14.967,
+"end": 15.454
+},
+{
+"text": "Read",
+"start": 15.528,
+"end": 15.768
+},
+{
+"text": "three.",
+"start": 15.848,
+"end": 16.381
+},
+{
+"text": "The",
+"start": 16.435,
+"end": 16.488
+},
+{
+"text": "middle",
+"start": 16.568,
+"end": 16.648
+},
+{
+"text": "man",
+"start": 16.728,
+"end": 16.968
+},
+{
+"text": "drops",
+"start": 17.128,
+"end": 17.288
+},
+{
+"text": "to",
+"start": 17.368,
+"end": 17.448
+},
+{
+"text": "cover.",
+"start": 17.688,
+"end": 17.981
+},
+{
+"text": "The",
+"start": 18.035,
+"end": 18.088
+},
+{
+"text": "high",
+"start": 18.168,
+"end": 18.248
+},
+{
+"text": "post",
+"start": 18.328,
+"end": 18.648
+},
+{
+"text": "opens.",
+"start": 18.728,
+"end": 19.248
+},
+{
+"text": "Hit",
+"start": 19.288,
+"end": 19.448
+},
+{
+"text": "the",
+"start": 19.528,
+"end": 19.608
+},
+{
+"text": "middle.",
+"start": 19.888,
+"end": 20.174
+},
+{
+"text": "Read",
+"start": 20.248,
+"end": 20.488
+},
+{
+"text": "four.",
+"start": 20.568,
+"end": 21.128
+},
+{
+"text": "One",
+"start": 21.208,
+"end": 21.368
+},
+{
+"text": "top",
+"start": 21.448,
+"end": 21.528
+},
+{
+"text": "defender",
+"start": 21.648,
+"end": 22.008
+},
+{
+"text": "helps",
+"start": 22.088,
+"end": 22.328
+},
+{
+"text": "on",
+"start": 22.368,
+"end": 22.408
+},
+{
+"text": "the",
+"start": 22.488,
+"end": 22.568
+},
+{
+"text": "catch.",
+"start": 22.728,
+"end": 23.128
+},
+{
+"text": "His",
+"start": 23.208,
+"end": 23.288
+},
+{
+"text": "shooter",
+"start": 23.328,
+"end": 23.608
+},
+{
+"text": "is",
+"start": 23.688,
+"end": 23.768
+},
+{
+"text": "alone.",
+"start": 24.008,
+"end": 24.408
+},
+{
+"text": "Kick",
+"start": 24.488,
+"end": 24.568
+},
+{
+"text": "it",
+"start": 24.648,
+"end": 24.728
+},
+{
+"text": "out.",
+"start": 24.808,
+"end": 25.288
+},
+{
+"text": "Shoot.",
+"start": 25.659,
+"end": 26.008
+},
+{
+"text": "Dump.",
+"start": 26.128,
+"end": 26.568
+},
+{
+"text": "Middle.",
+"start": 26.728,
+"end": 27.128
+},
+{
+"text": "Kick.",
+"start": 27.288,
+"end": 27.768
+},
+{
+"text": "Follow",
+"start": 27.848,
+"end": 28.088
+},
+{
+"text": "for",
+"start": 28.248,
+"end": 28.408
+},
+{
+"text": "more",
+"start": 28.488,
+"end": 28.728
+},
+{
+"text": "European",
+"start": 28.808,
+"end": 29.288
+},
+{
+"text": "basketball.",
+"start": 29.368,
+"end": 30.328
+}
+]
