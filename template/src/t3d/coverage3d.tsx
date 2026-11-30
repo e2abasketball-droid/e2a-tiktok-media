@@ -74,6 +74,21 @@ export const COVERAGE_SCHEMES: Record<string, CoverageScheme> = {
       X5: {label: 'X5 · LOW', r: [1.6, 1.75], rh: 1.3, labelOff: [0, -1.55]},
     },
   },
+  // 2026-11-30 (Basketball IQ "How to beat a 2-1-2 zone"): two up top (X1 / X2), ONE MIDDLE defender at the free-throw
+  // line (X3, a separate layer, higher than a 2-3 centre), two low (X4 / X5). Opt-in; no earlier scheme changes.
+  '2-1-2': {
+    name: '2-1-2 zone',
+    ids: ['X1', 'X2', 'X3', 'X4', 'X5'],
+    gap: 0.16,
+    reveal: ['X1', 'X2', 'X3', 'X4', 'X5'],
+    roles: {
+      X1: {label: 'X1 · TOP', r: [1.75, 1.4], rh: 1.3, labelOff: [0, 1.25]},
+      X2: {label: 'X2 · TOP', r: [1.75, 1.4], rh: 1.3, labelOff: [0, 1.25]},
+      X3: {label: 'X3 · MIDDLE', r: [1.45, 1.35], rh: 1.2, labelOff: [0, 1.15]},
+      X4: {label: 'X4 · LOW', r: [1.6, 1.7], rh: 1.3, labelOff: [0, -1.5]},
+      X5: {label: 'X5 · LOW', r: [1.6, 1.7], rh: 1.3, labelOff: [0, -1.5]},
+    },
+  },
   '1-3-1': {
     name: '1-3-1 zone',
     ids: ['X1', 'X2', 'X3', 'X4', 'X5'],

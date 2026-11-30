@@ -55,6 +55,10 @@ type ScreenItem = Timed & ({type: 'title'; lines: string[]; y?: number; size?: n
      /** V3 2026-11-24 (opt-in): 'depth' = grows out of the court (0.35 -> 1.06 -> 1, shadow deepens); out = anchor where it lifts off and fades (0.28 s) */ enter?: 'depth'; out?: Anchor}
   | {type: 'verdict'; text: string; tone: 'red' | 'green'; y?: number; size?: number}
   | {type: 'section'; n: string; text: string; y?: number}
+  /** 2026-11-30 (2-1-2 zone, opt-in): E2A FOUR-READ label interface: a row of numbered read tabs (1 SHOOT, 2 DUMP...).
+   *  keys = [anchor, index] steps: index >= 0 lights that tab (gold, slightly larger) and dims the others; -1 = all
+   *  neutral; 99 = all lit (recap). Reusable for any 2-5 read decision tree. */
+  | {type: 'reads'; labels: string[]; keys: [Anchor, number][]; y?: number; size?: number}
   /** 2026-11-24 (NBA vs EuroLeague): league tag, NBA vs EUROLEAGUE lock-up, regulation clocks, a player's personal-foul
    *  track, a big 1-2-3 count. Inner times are anchors (resolved like `counter` steps). */
   | {type: 'league'; league: League; y?: number; align?: 'left' | 'center' | 'right'; size?: number}
@@ -536,6 +540,30 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
                   </svg>
                   <span style={{font: `400 ${sz}px Anton, Impact, sans-serif`, color: '#FFFFFF', letterSpacing: 2, lineHeight: 1.05}}>{s.text}</span>
                 </div>
+              </div>
+            );
+          }
+          case 'reads': {
+            const o = Math.max(0, Math.min(1, s.age / 0.2, (s.dur - s.age) / 0.25));
+            const ks = s.keys.map(([a, n]) => [toLocal(a) - (lt - s.age), n] as [number, number]).sort((x, z) => x[0] - z[0]);
+            let cur = -1, since = s.age;
+            for (const [t0, n] of ks) if (s.age >= t0) { cur = n; since = s.age - t0; }
+            const sz = s.size ?? 40;
+            return (
+              <div key={i} style={{position: 'absolute', left: 30, right: 30, top: s.y ?? 1240, display: 'flex', justifyContent: 'center', gap: 14, opacity: o}}>
+                {s.labels.map((lab, j) => {
+                  const on = cur === 99 || cur === j;
+                  const dim = cur >= 0 && cur !== 99 && cur !== j;
+                  const pop = cur === j ? 1 + 0.08 * Math.max(0, 1 - Math.abs(since - 0.12) / 0.12) : 1;
+                  return (
+                    <div key={j} data-qc="stamp" style={{display: 'flex', alignItems: 'stretch', borderRadius: 10, overflow: 'hidden', opacity: dim ? 0.38 : 1,
+                      transform: `scale(${((on ? 1.06 : 1) * pop).toFixed(3)})`, boxShadow: on ? '0 0 22px rgba(255,196,71,0.55)' : '0 4px 14px rgba(0,0,0,0.45)',
+                      border: on ? '3px solid #FFC447' : '3px solid rgba(201,162,77,0.45)'}}>
+                      <span style={{background: on ? '#FFC447' : '#C9A24D', color: '#0B1C3D', font: `400 ${sz}px Anton, Impact, sans-serif`, padding: '4px 12px 0'}}>{j + 1}</span>
+                      <span style={{background: on ? '#0B1C3D' : 'rgba(11,28,61,0.88)', color: on ? '#FFC447' : '#FFFFFF', font: `400 ${sz}px Anton, Impact, sans-serif`, letterSpacing: 2, padding: '4px 14px 0'}}>{lab}</span>
+                    </div>
+                  );
+                })}
               </div>
             );
           }

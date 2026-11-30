@@ -13,5 +13,15 @@
   "track": "hiphop_a",
   "story": "curiosity",
   "out": "template/public/rules4t/music.mp3"
+ },
+ {
+  "track": "cine-10",
+  "story": "tactical",
+  "out": "template/public/zone212/music-A.mp3"
+ },
+ {
+  "track": "cine-10",
+  "story": "tactical",
+  "out": "template/public/zone212/music-B.mp3"
  }
 ]
