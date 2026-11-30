@@ -1,0 +1,11 @@
+{"episode": "E2A Basketball IQ - How to beat a 2-1-2 zone V3 (owner brief 2026-11-30 18:32Z): new opening 'Here's how to beat a 2-1-2 zone.' / 'Two up, one in the middle, two down low.' / 'Get it to the wing, and make the defense choose.'; reads as V2; recap with 'One wing catch. Four reads.' One take, never regenerate.",
+ "narrator": "E2A standard (Nathaniel, eleven_v4) - tools/narrator.py",
+ "lines": [["tag:confident, direct, energetic, like a coach starting a film session", "Here's how to beat a two-one-two zone."],
+           ["tag:clear, steady teaching, natural rhythm", "Two up, one in the middle, two down low."],
+           ["tag:energetic, decisive", "Get it to the wing, and make the defense choose."],
+           ["tag:fast and decisive", "Read one. The low man stays home, and the top man is too far. Shoot it."],
+           ["tag:quick, sharp", "Read two. The low man jumps out. The baseline is empty. Dump it."],
+           ["tag:building, more intense", "Read three. The middle man drops to cover. The high post opens. Hit the middle."],
+           ["tag:emphatic, punchy", "Read four. One top defender helps on the catch. His shooter is alone. Kick it out."],
+           ["tag:confident, rhythmic", "Shoot. Dump. Middle. Kick. One wing catch. Four reads."],
+           ["tag:warm, upbeat", "Follow for more European basketball."]]}
