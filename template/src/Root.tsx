@@ -19,6 +19,8 @@ import elevatorEdit from '../tactical/episodes/elevator-screen.json';
 import elevatorWords from '../tactical/episodes/elevator-screen.words.json';
 import playA from '../tactical/plays/elevator-a-chase.json';
 import playB from '../tactical/plays/elevator-b-switch.json';
+// E2A Defensive Masterclass Part 1: one master composition (scenes Hook, Tip01-05, Closing; tactical/episodes/_gen-dm1.py)
+import dm1Props from '../tactical/episodes/dm1/props.json';
 
 const elevator = {...elevatorEdit, words: elevatorWords, plays: {A: playA, B: playB}} as unknown as TacticalEpisode;
 
@@ -95,6 +97,19 @@ export const Root: React.FC = () => (
       width={1080}
       height={1920}
       defaultProps={{episode: staggerEpisodeV2}}
+      calculateMetadata={({props}) => {
+        const fps = props.episode.fps ?? 30;
+        return {fps, durationInFrames: Math.ceil(tactical3dDuration(props.episode) * fps)};
+      }}
+    />
+    <Composition
+      id="DefensiveMasterclassPart1"
+      component={Tactical3D}
+      durationInFrames={2364}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={dm1Props as never}
       calculateMetadata={({props}) => {
         const fps = props.episode.fps ?? 30;
         return {fps, durationInFrames: Math.ceil(tactical3dDuration(props.episode) * fps)};

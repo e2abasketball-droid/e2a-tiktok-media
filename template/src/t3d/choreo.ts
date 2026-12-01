@@ -33,7 +33,10 @@ export type Choreo = {
   /** attacker: [t, fwd, side(+ = player's right), zRel(pelvis)] ball in the body frame from the gather to the release */
   ballKeys?: [number, number, number, number][];
   /** attacker: n bounces from `from`, back in the hand at ev.gather */
-  dribble?: {from: number; n: number};
+  dribble?: {from: number; n: number; floor?: number[]; side?: [number, number][]};
+  /* opt-in (2026-12-01, Defensive Masterclass): dribble.floor = explicit floor-contact times (hesitations, speed changes);
+   * dribble.side = [t, side] keys (+ = the player's right): the ball crosses over and the dribbling hand follows the side
+   * of the ball (right hand when side > 0, left when side < 0). Plays without them keep the even n-bounce dribble. */
   /** attacker: the finish off the glass. Opt-in (2026-12-01): no `glass` = one arc straight to the rim (floater);
    *  `miss` = the ball comes off the rim to `out` at `tOut` and then bounces on the floor (no swish, no net) */
   flight?: {glass?: V3; tGlass?: number; rim: V3; tRim: number; miss?: {out: V3; tOut: number}};
@@ -221,6 +224,19 @@ const para = (p0: V3, p1: V3, T: number, tau: number): V3 => {
 };
 const paraVel = (p0: V3, p1: V3, T: number, tau: number): V3 => [(p1[0] - p0[0]) / T, (p1[1] - p0[1]) / T, (p1[2] - p0[2] + 0.5 * G * T * T) / T - G * tau];
 
+/** dribble with explicit floor contacts: 1 in the hand (midway between contacts, at `from` and at the gather), 0 on the floor */
+export const dribbleDown = (floor: number[], from: number, tg: number, t: number): number => {
+  const H = [from, ...floor.slice(0, -1).map((f, i) => (f + floor[i + 1]) / 2), tg];
+  for (let k = 0; k < floor.length; k++) {
+    const a = H[k], f = floor[k], b = H[k + 1];
+    if (t <= f) return t <= a ? 1 : Math.cos((Math.PI / 2) * clamp((t - a) / (f - a)));
+    if (t <= b) return Math.sin((Math.PI / 2) * clamp((t - f) / (b - f)));
+  }
+  return 1;
+};
+/** lateral side of the dribbled ball in the body frame (+ = the player's right) */
+export const dribbleSide = (c: Choreo, t: number, dflt: number): number => (c.dribble?.side?.length ? hermite(c.dribble.side, t)[0] : dflt);
+
 const STAND_FRAC = 0.955;
 /** the ball in the holder's body frame (fwd, side, zRel) -> world */
 const bodyBall = (c: Choreo, t: number, dm: D, f: number, s: number, zr: number): V3 => {
@@ -241,11 +257,16 @@ export const choreoBall = (play: ChoreoPlay, t: number, dimsOf: (id: string) => 
   const k0 = keys[0];
   if (c.dribble && t < tg) {
     const from = c.dribble.from;
-    const u = clamp((t - from) / (tg - from));
-    const cyc = u * c.dribble.n;
-    const down = Math.abs(Math.cos(Math.PI * cyc)); // 1 in the hand, 0 on the floor
+    let down: number;
+    if (c.dribble.floor && c.dribble.floor.length) down = dribbleDown(c.dribble.floor, from, tg, t);
+    else {
+      const u = clamp((t - from) / (tg - from));
+      const cyc = u * c.dribble.n;
+      down = Math.abs(Math.cos(Math.PI * cyc)); // 1 in the hand, 0 on the floor
+    }
     const handZ = pelvisAt(c, t, dm)[2] + k0[3];
-    const pos = bodyBall(c, t, dm, k0[1] + 0.16 * (1 - down), k0[2] + 0.03 * (1 - down), 0);
+    const sd = dribbleSide(c, t, k0[2]);
+    const pos = bodyBall(c, t, dm, k0[1] + 0.16 * (1 - down), sd + 0.03 * Math.sign(sd || 1) * (1 - down), 0);
     pos[2] = 0.121 + (handZ - 0.121) * Math.pow(down, 0.8);
     return {pos, holder: id, phase: 'dribble'};
   }
@@ -391,10 +412,13 @@ export const choreoPose = (play: ChoreoPlay, id: string, t: number, ballPos: V3,
       const tl = ev.land ?? Infinity;
       // run swing before the gather (left arm), dribble hand on the ball (right)
       if (t < tg) {
-        if (i === 1) {
-          const handOn: V3 = [ballPos[0], ballPos[1], Math.max(ballPos[2] + 0.1, pelvis[2] - 0.05)];
-          blend(1, handOn, norm(add(mul(chestR, 0.6), [0, 0, -0.6])));
-        } else blend(1, L(0.26, 0.3, -0.32), norm(add(mul(chestR, side), [0, 0, -0.5])));
+        // dribbling hand: the right one unless dribble.side moves the ball to the left (crossover, opt-in)
+        const sd = c.dribble?.side?.length ? dribbleSide(c, t, 0.15) : 0.15;
+        const wR = smooth((sd + 0.07) / 0.14);
+        const wOn = i === 1 ? wR : 1 - wR;
+        const handOn: V3 = [ballPos[0], ballPos[1], Math.max(ballPos[2] + 0.1, pelvis[2] - 0.05)];
+        blend(1, L(0.26, 0.3, -0.32), norm(add(mul(chestR, side), [0, 0, -0.5])));
+        blend(wOn, handOn, norm(add(mul(chestR, side * 0.6), [0, 0, -0.6])));
       }
       // gather: the left hand comes over the ball in the last 0.12 s, both hands secure it at tg
       const both = smooth((t - (tg - 0.12)) / 0.12) * (1 - smooth((t - tr) / 0.06));
