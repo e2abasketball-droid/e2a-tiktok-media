@@ -1,0 +1,235 @@
+{
+ "episode": "e2a-horns-defensive-reads-v1",
+ "mp4": "/home/user/e2a-tiktok-media/template/tactical/episodes/hornsdr/build/e2a-horns-defensive-reads-v1-social.mp4",
+ "result": "PASS",
+ "checks": {
+  "technical": {
+   "pass": true,
+   "width": 1080,
+   "height": 1920,
+   "fps": 30.0,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "duration": 50.867,
+   "mb": 27.730037
+  },
+  "audio": {
+   "pass": true,
+   "I": -14.8,
+   "TP": -1.8,
+   "margin_lu": 0.2,
+   "tp_headroom_db": 0.8
+  }
+ },
+ "warnings": [
+  {
+   "check": "cuts",
+   "why": "hard cut where no shot starts",
+   "items": [
+    {
+     "frame": 1506,
+     "t": 50.2,
+     "diff": 37.9
+    }
+   ]
+  }
+ ],
+ "planned_shots": [
+  {
+   "shot": "intro1",
+   "start": 4.067,
+   "hard_cut": false
+  },
+  {
+   "shot": "intro2",
+   "start": 8.433,
+   "hard_cut": false
+  },
+  {
+   "shot": "action",
+   "start": 11.8,
+   "hard_cut": false
+  },
+  {
+   "shot": "decision",
+   "start": 16.133,
+   "hard_cut": false
+  },
+  {
+   "shot": "readA1",
+   "start": 19.367,
+   "hard_cut": false
+  },
+  {
+   "shot": "readA2",
+   "start": 22.533,
+   "hard_cut": false
+  },
+  {
+   "shot": "readB1",
+   "start": 24.9,
+   "hard_cut": false
+  },
+  {
+   "shot": "readB2",
+   "start": 28.767,
+   "hard_cut": false
+  },
+  {
+   "shot": "readB3",
+   "start": 31.967,
+   "hard_cut": true
+  },
+  {
+   "shot": "lesson1",
+   "start": 34,
+   "hard_cut": true
+  },
+  {
+   "shot": "lesson2",
+   "start": 36.733,
+   "hard_cut": true
+  },
+  {
+   "shot": "close1",
+   "start": 40.833,
+   "hard_cut": true
+  },
+  {
+   "shot": "close2",
+   "start": 42.767,
+   "hard_cut": true
+  },
+  {
+   "shot": "close3",
+   "start": 45.6,
+   "hard_cut": false
+  }
+ ],
+ "moments": [
+  {
+   "t": 0.5666666666666667,
+   "label": "hook: screen",
+   "shot": "hook",
+   "kind": "mark",
+   "prio": 1
+  },
+  {
+   "t": 1.4,
+   "label": "hook: roll",
+   "shot": "hook",
+   "kind": "mark",
+   "prio": 1
+  },
+  {
+   "t": 2.2333333333333334,
+   "label": "hook: decision",
+   "shot": "hook",
+   "kind": "mark",
+   "prio": 1
+  },
+  {
+   "t": 12.466666666666667,
+   "label": "action: screen",
+   "shot": "action",
+   "kind": "mark",
+   "prio": 1
+  },
+  {
+   "t": 13.766666666666667,
+   "label": "action: roll",
+   "shot": "action",
+   "kind": "mark",
+   "prio": 1
+  },
+  {
+   "t": 17.0333,
+   "label": "decision: freeze FREEZE",
+   "shot": "decision",
+   "kind": "freeze",
+   "prio": 1
+  },
+  {
+   "t": 22.23336666666667,
+   "label": "readA1: pickup",
+   "shot": "readA1",
+   "kind": "mark",
+   "prio": 1
+  },
+  {
+   "t": 22.69996666666667,
+   "label": "readA2: rel",
+   "shot": "readA2",
+   "kind": "mark",
+   "prio": 1
+  },
+  {
+   "t": 23.5333,
+   "label": "readA2: lay",
+   "shot": "readA2",
+   "kind": "mark",
+   "prio": 1
+  },
+  {
+   "t": 24.099966666666667,
+   "label": "readA2: make",
+   "shot": "readA2",
+   "kind": "mark",
+   "prio": 1
+  },
+  {
+   "t": 28.8667,
+   "label": "readB2: pickup",
+   "shot": "readB2",
+   "kind": "mark",
+   "prio": 1
+  },
+  {
+   "t": 29.4667,
+   "label": "readB2: o1stop",
+   "shot": "readB2",
+   "kind": "mark",
+   "prio": 1
+  },
+  {
+   "t": 32.13336666666667,
+   "label": "readB3: catch",
+   "shot": "readB3",
+   "kind": "mark",
+   "prio": 1
+  },
+  {
+   "t": 32.63336666666667,
+   "label": "readB3: shot",
+   "shot": "readB3",
+   "kind": "mark",
+   "prio": 1
+  },
+  {
+   "t": 33.73336666666667,
+   "label": "readB3: make",
+   "shot": "readB3",
+   "kind": "mark",
+   "prio": 1
+  },
+  {
+   "t": 34.35,
+   "label": "lesson1: freeze FREEZE",
+   "shot": "lesson1",
+   "kind": "freeze",
+   "prio": 1
+  }
+ ],
+ "timing": {
+  "moments_s": 0.14,
+  "probe_loudness_s": 0.42,
+  "frame_analysis_s": 4.49,
+  "contact_sheet_s": 6.03,
+  "total_s": 11.07
+ },
+ "contact_sheet": "/home/user/e2a-tiktok-media/template/tactical/episodes/hornsdr/build/qcvideo/contact-sheet.png",
+ "not_measured": [
+  "player-on-player occlusion (needs depth or an ID pass)",
+  "text over a key player (needs projected player boxes per frame: see qc-tactical3d rays)"
+ ]
+}

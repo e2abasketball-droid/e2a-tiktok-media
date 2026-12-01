@@ -14,7 +14,7 @@ const inOut = (age: number, dur: number, fin = 0.28, fout = 0.22) => Math.min(eo
 /** reveal 'mask' (default, unchanged): each line slides up inside a clipping mask (half glyphs for ~0.2 s).
  *  reveal 'block' (2026-11-23, 1-3-1 V2 typography fix): no clipping at all; the whole block fades + rises 18 px, so every
  *  glyph is complete on every frame. */
-export const KineticTitle: React.FC<{lines: string[]; age: number; dur: number; y?: number; size?: number; gold?: number[]; sub?: string; reveal?: 'mask' | 'block'; hold?: number; noOut?: boolean}> = ({lines, age, dur, y = 300, size = 120, gold = [], sub, reveal = 'mask', hold = 0, noOut = false}) => {
+export const KineticTitle: React.FC<{lines: string[]; age: number; dur: number; y?: number; size?: number; gold?: number[]; red?: number[]; sub?: string; reveal?: 'mask' | 'block'; hold?: number; noOut?: boolean}> = ({lines, age, dur, y = 300, size = 120, gold = [], red = [], sub, reveal = 'mask', hold = 0, noOut = false}) => {
   // block mode: `hold` first lines are already on screen (continuation of the previous title, no re-entry = no ghost),
   // `noOut` = hard cut at the end (the next title takes over on the same frame)
   const out = noOut ? 1 : clamp((dur - age) / 0.22);
@@ -35,7 +35,7 @@ export const KineticTitle: React.FC<{lines: string[]; age: number; dur: number; 
                 fontSize: size,
                 lineHeight: 1.04,
                 letterSpacing: 1,
-                color: gold.includes(i) ? GOLD : WHITE,
+                color: red.includes(i) ? '#E5483A' : gold.includes(i) ? GOLD : WHITE,
                 transform: block ? undefined : `translateY(${(1 - a) * 100}%) scale(${1 + 0.04 * (1 - eo(age / 0.6))})`,
                 transformOrigin: 'left bottom',
                 textShadow: '0 6px 30px rgba(0,0,0,0.65), 0 2px 0 rgba(0,0,0,0.35)',

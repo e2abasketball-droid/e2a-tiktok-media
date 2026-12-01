@@ -25,6 +25,8 @@ import type {CylinderOv} from './cylinder3d';
 import {Cylinder3D} from './cylinder3d';
 import type {CueOv} from './cues3d';
 import {Cues3D} from './cues3d';
+import type {DecisionOv} from './decision3d';
+import {Decision3D} from './decision3d';
 
 export const GOLD3 = '#E0B455';
 export const RED3 = '#E5483A';
@@ -144,7 +146,9 @@ export type Ov3 =
   | RulesOv
   | CylinderOv
   /** 2026-11-26 (Zero Cut TEST): body cues on the rendered V3.3 body (cues3d.tsx): legLoad, pivotArc */
-  | CueOv;
+  | CueOv
+  /** E2A Decision Lens + Branch Fork (HORNS defensive reads, opt-in) */
+  | DecisionOv;
 
 /** counted steps of a choreo player: the first plants after the gather, in order */
 export const countedSteps = (play: Play, id: string) => {
@@ -824,6 +828,9 @@ export const Overlays3D: React.FC<{play: Play; pt: number; items: LiveOv3[]}> = 
           case 'legLoad':
           case 'pivotArc':
             return <Cues3D key={i} play={play} pt={pt} o={o} a={a} />;
+          case 'decisionLens':
+          case 'branchFork':
+            return <Decision3D key={i} play={play} pt={pt} o={o} a={a} />;
           default:
             return null;
         }
