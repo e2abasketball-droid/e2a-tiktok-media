@@ -1,0 +1,117 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -19.37,
+ "voice_in": {
+  "I": -24.2,
+  "LRA": 3.2,
+  "TP": -5.9
+ },
+ "voice_out": {
+  "I": -16.2,
+  "LRA": 3.1,
+  "TP": -2.0
+ },
+ "lines": [
+  {
+   "text": "He hit the floor. No whistle.",
+   "phase": "A",
+   "target_off": 1.0,
+   "level_in_db": -19.93,
+   "gain_db": 0.06,
+   "level_out_rel_db": -0.36
+  },
+  {
+   "text": "Here's what the ref saw.",
+   "phase": "A",
+   "target_off": 1.0,
+   "level_in_db": -18.76,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.64
+  },
+  {
+   "text": "Every player owns an invisible space: the CYLINDER.",
+   "phase": "B",
+   "target_off": 0.5,
+   "level_in_db": -19.37,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.0
+  },
+  {
+   "text": "In front, the palms. Behind, his backside. On the sides, the arms and legs.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.26,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.01
+  },
+  {
+   "text": "And it goes straight up.",
+   "phase": "B",
+   "target_off": 0.5,
+   "level_in_db": -21.19,
+   "gain_db": 0.82,
+   "level_out_rel_db": -0.86
+  },
+  {
+   "text": "This defender is set: facing the attacker, both feet on the floor.",
+   "phase": "C",
+   "target_off": 0.0,
+   "level_in_db": -18.54,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.73
+  },
+  {
+   "text": "Then he jumps STRAIGHT UP, inside his cylinder.",
+   "phase": "C",
+   "target_off": 1.0,
+   "level_in_db": -17.85,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.36
+  },
+  {
+   "text": "The attacker leaves his space and creates the contact. No foul on the defender.",
+   "phase": "C",
+   "target_off": 0.5,
+   "level_in_db": -18.42,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.87
+  },
+  {
+   "text": "Now, same drive. But this time, the defender leans out and swipes the shooter's arm.",
+   "phase": "D",
+   "target_off": 0.5,
+   "level_in_db": -18.13,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.26
+  },
+  {
+   "text": "He left his cylinder and caused the contact. FOUL.",
+   "phase": "D",
+   "target_off": 1.5,
+   "level_in_db": -18.71,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.53
+  },
+  {
+   "text": "So next time there's contact, don't just watch the fall. Watch the position, and who caused it.",
+   "phase": "E",
+   "target_off": 0.0,
+   "level_in_db": -18.97,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.44
+  },
+  {
+   "text": "That's Basketball IQ.",
+   "phase": "E",
+   "target_off": 0.5,
+   "level_in_db": -18.04,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.14
+  }
+ ],
+ "mix": {
+  "I": -14.6,
+  "LRA": 3.0,
+  "TP": -1.5
+ }
+}
