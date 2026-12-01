@@ -398,7 +398,7 @@ if __name__ == "__main__":
         # the measured trigger: X5 up, the gold space open behind him, O5 starting the dive, O1 in the gap
         et_ = o(VAL["truth_windows_owner_s"]["space_open"][0][0] + 0.02)
         ws = [{"text": "DESTROY", "start": 0.0, "end": 0.4}]
-        ep = {"id": "e2a-23-baseline-backscreen-dive-v1-cover", "title": "DESTROY THE 2-3 ZONE", "fps": 30, "tail": 2.6, "autoSfx": False,
+        ep = {"id": "e2a-23-baseline-backscreen-dive-v1-cover", "title": "DESTROY THE 2-3 ZONE", "fps": 30, "voice": "bsdive23/music-A.mp3", "tail": 2.6, "autoSfx": False,
               "pinV2": True, "env": a.env, "athleteRenderer": "v33", "words": ws, "subtitleGroups": [], "noSubtitles": True, "subtitleY": 2400,
               "gradeBottom": 0.3, "plays": {"P": PLAY},
               "shots": [{"id": "cover", "name": "COVER: the trigger frozen", "at": 0.0, "play": "P", "remap": [[0, et_], [3.0, et_ + 0.001]],

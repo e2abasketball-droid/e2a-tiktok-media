@@ -1,0 +1,54 @@
+{
+  "input": "/home/user/e2a-tiktok-media/template/tactical/episodes/bsdive23/build/master-nocta-A.mp4",
+  "output": "/home/user/e2a-tiktok-media/template/tactical/episodes/bsdive23/build/master-cta-A.mp4",
+  "cta_from_s": 43.05,
+  "cta_visible_s": 2.38,
+  "props": {
+    "enabled": true,
+    "variant": "minimal",
+    "duration": 3.3800000000000026,
+    "headline": "VIDEOS LIKE OURS?",
+    "action": "DM ‘CONTENT’",
+    "eyebrow": "E2A SPORTS",
+    "animation": "fadeRise",
+    "backgroundOpacity": 0.6,
+    "placement": "lower",
+    "bottomY": 1490,
+    "align": "center",
+    "fontScale": 1,
+    "from": 0
+  },
+  "input_probe": {
+    "duration": 45.43,
+    "w": 1080,
+    "h": 1920,
+    "fps": "30/1",
+    "frames": 1359,
+    "audio": {
+      "codec_name": "aac",
+      "channels": 1,
+      "sample_rate": "48000",
+      "bit_rate": "213596"
+    }
+  },
+  "output_probe": {
+    "duration": 45.43,
+    "w": 1080,
+    "h": 1920,
+    "fps": "30/1",
+    "frames": 1359,
+    "audio": {
+      "codec_name": "aac",
+      "channels": 1,
+      "sample_rate": "48000",
+      "bit_rate": "213596"
+    }
+  },
+  "same_frames": true,
+  "same_size": true,
+  "duration_delta_s": 0.0,
+  "audio_identical": true,
+  "psnr_before_cta_db": "49.382655",
+  "sha256": "71b43fc8eeb4baa2849f4d492aae0311070f651dc863ac00ef650e2bacc44d96",
+  "pass": true
+}
