@@ -1,0 +1,71 @@
+{
+"duration": 43.724,
+"cuts": {
+"open": 0.0,
+"setup": 5.6333,
+"loop": 9.2,
+"base": 12.2,
+"gap": 15.0333,
+"step": 18.6,
+"trig": 20.9333,
+"dive": 22.5,
+"pass": 24.8333,
+"timing": 28.7333,
+"wait": 32.1333,
+"close": 36.1667,
+"iq": 39.4667
+},
+"dur": {
+"open": 5.633,
+"setup": 3.567,
+"loop": 3.0,
+"base": 2.833,
+"gap": 3.567,
+"step": 2.333,
+"trig": 1.567,
+"dive": 2.333,
+"pass": 3.9,
+"timing": 3.4,
+"wait": 4.033,
+"close": 3.3,
+"iq": 4.257
+},
+"report": {
+"open_engine": [
+[
+0,
+1.697
+],
+[
+5.633,
+7.33
+]
+],
+"backscreen_shown_from": 1.467,
+"cause_effect": {
+"helper": "X5",
+"attacker": "O5",
+"passer": "O1",
+"moves_engine_s": 12.55,
+"origin": [
+-0.462,
+2.722
+],
+"space": [
+-0.95,
+2.35
+],
+"space_min_clear_m": 1.5,
+"opens_engine_s": 12.983,
+"attack_release_engine_s": 13.1,
+"catch_engine_s": 13.5,
+"clear_at_catch_m": 1.79,
+"labels": [
+"HE STEPS UP",
+"SPACE BEHIND",
+"DIVE"
+]
+},
+"x5_up_from_step_shot": 2.2
+}
+}

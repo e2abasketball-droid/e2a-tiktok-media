@@ -1,0 +1,577 @@
+[
+{
+"text": "STOP",
+"start": 0.25,
+"end": 0.33
+},
+{
+"text": "letting",
+"start": 0.41,
+"end": 0.65
+},
+{
+"text": "the",
+"start": 0.73,
+"end": 0.81
+},
+{
+"text": "two-three",
+"start": 0.93,
+"end": 1.29
+},
+{
+"text": "zone",
+"start": 1.37,
+"end": 1.69
+},
+{
+"text": "sit",
+"start": 1.81,
+"end": 1.93
+},
+{
+"text": "comfortably",
+"start": 2.01,
+"end": 2.49
+},
+{
+"text": "in",
+"start": 2.53,
+"end": 2.57
+},
+{
+"text": "the",
+"start": 2.65,
+"end": 2.73
+},
+{
+"text": "paint.",
+"start": 3.05,
+"end": 3.41
+},
+{
+"text": "Make",
+"start": 3.45,
+"end": 3.53
+},
+{
+"text": "the",
+"start": 3.61,
+"end": 3.69
+},
+{
+"text": "middle",
+"start": 3.81,
+"end": 3.93
+},
+{
+"text": "step",
+"start": 4.01,
+"end": 4.25
+},
+{
+"text": "up...",
+"start": 4.33,
+"end": 4.69
+},
+{
+"text": "then",
+"start": 4.73,
+"end": 4.81
+},
+{
+"text": "attack",
+"start": 4.97,
+"end": 5.29
+},
+{
+"text": "behind",
+"start": 5.37,
+"end": 5.69
+},
+{
+"text": "it.",
+"start": 5.77,
+"end": 6.21
+},
+{
+"text": "One",
+"start": 6.56,
+"end": 6.72
+},
+{
+"text": "goes",
+"start": 6.76,
+"end": 6.96
+},
+{
+"text": "to",
+"start": 7.0,
+"end": 7.04
+},
+{
+"text": "the",
+"start": 7.12,
+"end": 7.2
+},
+{
+"text": "top.",
+"start": 7.28,
+"end": 7.72
+},
+{
+"text": "Three",
+"start": 7.92,
+"end": 8.16
+},
+{
+"text": "sinks",
+"start": 8.24,
+"end": 8.56
+},
+{
+"text": "to",
+"start": 8.64,
+"end": 8.72
+},
+{
+"text": "keep",
+"start": 8.8,
+"end": 8.88
+},
+{
+"text": "the",
+"start": 8.96,
+"end": 9.04
+},
+{
+"text": "floor",
+"start": 9.16,
+"end": 9.28
+},
+{
+"text": "spaced.",
+"start": 9.36,
+"end": 9.92
+},
+{
+"text": "Four",
+"start": 10.13,
+"end": 10.29
+},
+{
+"text": "loops",
+"start": 10.37,
+"end": 10.61
+},
+{
+"text": "across...",
+"start": 10.69,
+"end": 11.33
+},
+{
+"text": "and",
+"start": 11.41,
+"end": 11.49
+},
+{
+"text": "pins",
+"start": 11.65,
+"end": 11.81
+},
+{
+"text": "the",
+"start": 11.89,
+"end": 11.97
+},
+{
+"text": "top",
+"start": 12.05,
+"end": 12.21
+},
+{
+"text": "defender.",
+"start": 12.33,
+"end": 12.85
+},
+{
+"text": "Two",
+"start": 13.121,
+"end": 13.139
+},
+{
+"text": "runs",
+"start": 13.219,
+"end": 13.379
+},
+{
+"text": "the",
+"start": 13.459,
+"end": 13.539
+},
+{
+"text": "baseline,",
+"start": 13.819,
+"end": 14.139
+},
+{
+"text": "and",
+"start": 14.179,
+"end": 14.339
+},
+{
+"text": "screens",
+"start": 14.419,
+"end": 14.739
+},
+{
+"text": "the",
+"start": 14.819,
+"end": 14.899
+},
+{
+"text": "back",
+"start": 15.019,
+"end": 15.139
+},
+{
+"text": "line.",
+"start": 15.219,
+"end": 15.619
+},
+{
+"text": "Now",
+"start": 15.969,
+"end": 16.209
+},
+{
+"text": "One",
+"start": 16.289,
+"end": 16.529
+},
+{
+"text": "attacks",
+"start": 16.609,
+"end": 17.009
+},
+{
+"text": "the",
+"start": 17.089,
+"end": 17.169
+},
+{
+"text": "gap.",
+"start": 17.329,
+"end": 17.689
+},
+{
+"text": "Watch",
+"start": 17.889,
+"end": 18.049
+},
+{
+"text": "the",
+"start": 18.129,
+"end": 18.209
+},
+{
+"text": "middle",
+"start": 18.289,
+"end": 18.369
+},
+{
+"text": "of",
+"start": 18.449,
+"end": 18.529
+},
+{
+"text": "the",
+"start": 18.609,
+"end": 18.689
+},
+{
+"text": "zone...",
+"start": 19.009,
+"end": 19.338
+},
+{
+"text": "The",
+"start": 19.538,
+"end": 19.618
+},
+{
+"text": "middle",
+"start": 19.698,
+"end": 19.778
+},
+{
+"text": "defender",
+"start": 19.858,
+"end": 20.498
+},
+{
+"text": "HAS",
+"start": 20.578,
+"end": 20.818
+},
+{
+"text": "to",
+"start": 20.898,
+"end": 20.978
+},
+{
+"text": "step",
+"start": 21.098,
+"end": 21.218
+},
+{
+"text": "up.",
+"start": 21.298,
+"end": 21.618
+},
+{
+"text": "THAT",
+"start": 21.868,
+"end": 22.268
+},
+{
+"text": "is",
+"start": 22.348,
+"end": 22.428
+},
+{
+"text": "the",
+"start": 22.508,
+"end": 22.588
+},
+{
+"text": "trigger.",
+"start": 22.668,
+"end": 23.148
+},
+{
+"text": "Five",
+"start": 23.448,
+"end": 23.688
+},
+{
+"text": "dives",
+"start": 23.848,
+"end": 24.088
+},
+{
+"text": "into",
+"start": 24.168,
+"end": 24.328
+},
+{
+"text": "the",
+"start": 24.408,
+"end": 24.488
+},
+{
+"text": "space",
+"start": 24.648,
+"end": 24.808
+},
+{
+"text": "behind",
+"start": 24.928,
+"end": 25.128
+},
+{
+"text": "him.",
+"start": 25.208,
+"end": 25.614
+},
+{
+"text": "One",
+"start": 25.781,
+"end": 26.021
+},
+{
+"text": "hard",
+"start": 26.101,
+"end": 26.341
+},
+{
+"text": "diagonal",
+"start": 26.421,
+"end": 26.821
+},
+{
+"text": "pass.",
+"start": 26.901,
+"end": 27.341
+},
+{
+"text": "Catch.",
+"start": 27.461,
+"end": 28.061
+},
+{
+"text": "Finish.",
+"start": 28.101,
+"end": 28.751
+},
+{
+"text": "But",
+"start": 29.651,
+"end": 29.661
+},
+{
+"text": "the",
+"start": 29.741,
+"end": 29.821
+},
+{
+"text": "timing",
+"start": 29.901,
+"end": 30.381
+},
+{
+"text": "is",
+"start": 30.461,
+"end": 30.701
+},
+{
+"text": "everything.",
+"start": 30.781,
+"end": 31.608
+},
+{
+"text": "Don't",
+"start": 31.634,
+"end": 31.821
+},
+{
+"text": "dive",
+"start": 31.901,
+"end": 32.141
+},
+{
+"text": "early.",
+"start": 32.221,
+"end": 32.868
+},
+{
+"text": "Wait",
+"start": 33.068,
+"end": 33.228
+},
+{
+"text": "for",
+"start": 33.268,
+"end": 33.308
+},
+{
+"text": "him",
+"start": 33.388,
+"end": 33.468
+},
+{
+"text": "to",
+"start": 33.548,
+"end": 33.628
+},
+{
+"text": "step",
+"start": 33.708,
+"end": 33.948
+},
+{
+"text": "up...",
+"start": 34.028,
+"end": 34.481
+},
+{
+"text": "then",
+"start": 34.535,
+"end": 34.588
+},
+{
+"text": "attack",
+"start": 34.748,
+"end": 34.988
+},
+{
+"text": "the",
+"start": 35.068,
+"end": 35.148
+},
+{
+"text": "space",
+"start": 35.228,
+"end": 35.468
+},
+{
+"text": "he",
+"start": 35.588,
+"end": 35.708
+},
+{
+"text": "just",
+"start": 35.788,
+"end": 36.028
+},
+{
+"text": "left.",
+"start": 36.228,
+"end": 36.588
+},
+{
+"text": "Stop",
+"start": 37.088,
+"end": 37.168
+},
+{
+"text": "playing",
+"start": 37.248,
+"end": 37.488
+},
+{
+"text": "around",
+"start": 37.568,
+"end": 37.808
+},
+{
+"text": "the",
+"start": 37.888,
+"end": 37.968
+},
+{
+"text": "zone.",
+"start": 38.288,
+"end": 38.648
+},
+{
+"text": "Make",
+"start": 38.688,
+"end": 38.928
+},
+{
+"text": "it",
+"start": 39.048,
+"end": 39.168
+},
+{
+"text": "choose.",
+"start": 39.248,
+"end": 40.057
+},
+{
+"text": "That's",
+"start": 40.407,
+"end": 40.647
+},
+{
+"text": "Basketball",
+"start": 40.727,
+"end": 41.207
+},
+{
+"text": "IQ.",
+"start": 41.447,
+"end": 42.087
+}
+]
