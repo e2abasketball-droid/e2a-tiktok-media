@@ -293,6 +293,8 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
       .filter((o) => o.age >= 0 && o.age < o.dur);
   const ov = live(shot.ov3).map((o) => {
     if (o.type === 'route' && o.fromPlay) return {...o, pts: routeOf(ep.plays[o.fromPlay], o.player, o.t0, o.t1, 1 / 30)};
+    // V2 cylinder (2026-12-01): ghost / reference limb path from ANOTHER play (E2A_GhostReplay)
+    if ((o.type === 'limbTrail' || o.type === 'ghostBody') && o.fromPlay) return {...o, refPlay: ep.plays[o.fromPlay]};
     return o;
   }) as unknown as LiveOv3[];
   const scr = live(shot.screen);
@@ -318,7 +320,7 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
         const rm2 = resolveRemap(sp.remap, play2, toLocal);
         const pt2 = remapAt(rm2, lt);
         const cam2 = camera3At(play2, sp.camera.map((k) => ({...k, at: toLocal(k.at)})), lt, pt2);
-        const ov2 = live(sp.ov3) as unknown as LiveOv3[];
+        const ov2 = live(sp.ov3).map((o) => ((o.type === 'limbTrail' || o.type === 'ghostBody') && (o as {fromPlay?: string}).fromPlay ? {...o, refPlay: ep.plays[(o as {fromPlay: string}).fromPlay]} : o)) as unknown as LiveOv3[];
         return {h1, play: play2, pt: pt2, cam: cam2, cam1: cam, ov: ov2, hide: sp.hide, renderer: sp.athleteRenderer, seam: sp.seam};
       })()
     : undefined;

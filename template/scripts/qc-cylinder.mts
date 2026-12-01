@@ -205,3 +205,22 @@ if (process.argv.includes('--solve-reach')) {
   fs.writeFileSync('tactical/specs/_cylinder-reach.json', JSON.stringify({hit, t, forearm: fa.map((x) => +x.toFixed(3)), armLen: +(px.dims.upper + px.dims.fore).toFixed(3)}));
   console.log('reach', hit, 'armLen', (px.dims.upper + px.dims.fore).toFixed(3), 'dist', len(v).toFixed(3));
 }
+
+// V2 (2026-12-01 18:03Z brief): --solve-dwell t1,t2,... = the same palm-on-forearm wrist target at several play times
+// (the hand STAYS on the shooting forearm and follows it down), written to tactical/specs/_cylinder-dwell.json
+if (arg('--solve-dwell')) {
+  const out: {t: number; hit: number[]; dist: number}[] = [];
+  for (const ts of arg('--solve-dwell')!.split(',')) {
+    const t = +ts;
+    const po = P(O, t), px = P(X, t);
+    const fa: V3 = add(po.elbow[1], mul(sub(po.wrist[1], po.elbow[1]), 0.6));
+    const sh = px.shoulder[0];
+    const R = right(px.chestYaw), F = fwd(px.chestYaw);
+    const toward = sub(fa, sh);
+    const w: V3 = add(sub(fa, mul(toward, 0.07 / (len(toward) || 1))), [0, 0, 0.04]);
+    const v = sub(w, sh);
+    out.push({t, hit: [+(-dot(v, R)).toFixed(3), +dot(v, F).toFixed(3), +v[2].toFixed(3)], dist: +len(v).toFixed(3)});
+  }
+  fs.writeFileSync('tactical/specs/_cylinder-dwell.json', JSON.stringify(out));
+  console.log('dwell', JSON.stringify(out));
+}

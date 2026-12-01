@@ -818,6 +818,8 @@ export const Overlays3D: React.FC<{play: Play; pt: number; items: LiveOv3[]}> = 
             return <Rules3D key={i} play={play} pt={pt} o={o} a={a} />;
           case 'cylinder':
           case 'contact':
+          case 'limbTrail':
+          case 'ghostBody':
             return <Cylinder3D key={i} play={play} pt={pt} o={o} a={a} />;
           case 'legLoad':
           case 'pivotArc':

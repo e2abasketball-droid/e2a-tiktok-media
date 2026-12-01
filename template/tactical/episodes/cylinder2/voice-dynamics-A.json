@@ -1,0 +1,54 @@
+{
+ "lines": [
+  [
+   "Big contact. No whistle. And the referee might be right.",
+   1.0,
+   "A"
+  ],
+  [
+   "Every player has an invisible cylinder: the space they're entitled to.",
+   0.5,
+   "B"
+  ],
+  [
+   "Watch the defender. Legal position. Straight up.",
+   0.0,
+   "C"
+  ],
+  [
+   "In this example, that contact isn't a defensive foul.",
+   0.5,
+   "C"
+  ],
+  [
+   "Now watch the same drive again.",
+   0.0,
+   "D"
+  ],
+  [
+   "This time, he leans forward and hits the shooter's arm.",
+   1.0,
+   "D"
+  ],
+  [
+   "That's illegal contact. Defensive foul.",
+   1.5,
+   "D"
+  ],
+  [
+   "See the difference?",
+   0.5,
+   "E"
+  ],
+  [
+   "It's not about the contact. It's about legal position, movement, and who causes illegal contact.",
+   0.0,
+   "E"
+  ],
+  [
+   "That's Basketball IQ.",
+   0.5,
+   "E"
+  ]
+ ]
+}

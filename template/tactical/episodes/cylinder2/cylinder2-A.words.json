@@ -1,0 +1,397 @@
+[
+{
+"text": "Big",
+"start": 0.3,
+"end": 0.314
+},
+{
+"text": "contact.",
+"start": 0.394,
+"end": 1.234
+},
+{
+"text": "No",
+"start": 1.274,
+"end": 1.434
+},
+{
+"text": "whistle.",
+"start": 1.514,
+"end": 2.181
+},
+{
+"text": "And",
+"start": 2.207,
+"end": 2.234
+},
+{
+"text": "the",
+"start": 2.274,
+"end": 2.314
+},
+{
+"text": "referee",
+"start": 2.394,
+"end": 2.874
+},
+{
+"text": "might",
+"start": 2.954,
+"end": 3.114
+},
+{
+"text": "be",
+"start": 3.194,
+"end": 3.274
+},
+{
+"text": "right.",
+"start": 3.354,
+"end": 3.794
+},
+{
+"text": "Every",
+"start": 6.094,
+"end": 6.334
+},
+{
+"text": "player",
+"start": 6.494,
+"end": 6.814
+},
+{
+"text": "has",
+"start": 6.894,
+"end": 6.974
+},
+{
+"text": "an",
+"start": 7.054,
+"end": 7.094
+},
+{
+"text": "invisible",
+"start": 7.134,
+"end": 7.694
+},
+{
+"text": "cylinder:",
+"start": 7.854,
+"end": 8.574
+},
+{
+"text": "the",
+"start": 8.654,
+"end": 8.814
+},
+{
+"text": "space",
+"start": 9.014,
+"end": 9.214
+},
+{
+"text": "they're",
+"start": 9.294,
+"end": 9.454
+},
+{
+"text": "entitled",
+"start": 9.574,
+"end": 10.014
+},
+{
+"text": "to.",
+"start": 10.094,
+"end": 10.454
+},
+{
+"text": "Watch",
+"start": 10.954,
+"end": 11.114
+},
+{
+"text": "the",
+"start": 11.194,
+"end": 11.234
+},
+{
+"text": "defender.",
+"start": 11.274,
+"end": 12.154
+},
+{
+"text": "Legal",
+"start": 12.234,
+"end": 12.394
+},
+{
+"text": "position.",
+"start": 12.554,
+"end": 13.314
+},
+{
+"text": "Straight",
+"start": 13.354,
+"end": 13.674
+},
+{
+"text": "up.",
+"start": 13.754,
+"end": 14.074
+},
+{
+"text": "In",
+"start": 14.874,
+"end": 14.887
+},
+{
+"text": "this",
+"start": 14.967,
+"end": 15.047
+},
+{
+"text": "example,",
+"start": 15.127,
+"end": 15.807
+},
+{
+"text": "that",
+"start": 15.847,
+"end": 16.007
+},
+{
+"text": "contact",
+"start": 16.087,
+"end": 16.567
+},
+{
+"text": "isn't",
+"start": 16.727,
+"end": 17.047
+},
+{
+"text": "a",
+"start": 17.074,
+"end": 17.1
+},
+{
+"text": "defensive",
+"start": 17.127,
+"end": 17.687
+},
+{
+"text": "foul.",
+"start": 17.727,
+"end": 18.207
+},
+{
+"text": "Now",
+"start": 18.907,
+"end": 19.067
+},
+{
+"text": "watch",
+"start": 19.147,
+"end": 19.307
+},
+{
+"text": "the",
+"start": 19.387,
+"end": 19.547
+},
+{
+"text": "same",
+"start": 19.627,
+"end": 19.867
+},
+{
+"text": "drive",
+"start": 19.947,
+"end": 20.187
+},
+{
+"text": "again.",
+"start": 20.347,
+"end": 20.907
+},
+{
+"text": "This",
+"start": 21.257,
+"end": 21.337
+},
+{
+"text": "time,",
+"start": 21.577,
+"end": 21.897
+},
+{
+"text": "he",
+"start": 21.977,
+"end": 22.057
+},
+{
+"text": "leans",
+"start": 22.137,
+"end": 22.457
+},
+{
+"text": "forward",
+"start": 22.537,
+"end": 22.857
+},
+{
+"text": "and",
+"start": 22.937,
+"end": 23.097
+},
+{
+"text": "hits",
+"start": 23.177,
+"end": 23.417
+},
+{
+"text": "the",
+"start": 23.457,
+"end": 23.497
+},
+{
+"text": "shooter's",
+"start": 23.577,
+"end": 23.977
+},
+{
+"text": "arm.",
+"start": 24.057,
+"end": 24.544
+},
+{
+"text": "That's",
+"start": 24.994,
+"end": 25.314
+},
+{
+"text": "illegal",
+"start": 25.394,
+"end": 25.794
+},
+{
+"text": "contact.",
+"start": 25.874,
+"end": 26.554
+},
+{
+"text": "Defensive",
+"start": 26.674,
+"end": 27.234
+},
+{
+"text": "foul.",
+"start": 27.314,
+"end": 27.794
+},
+{
+"text": "See",
+"start": 29.694,
+"end": 29.774
+},
+{
+"text": "the",
+"start": 29.854,
+"end": 29.934
+},
+{
+"text": "difference?",
+"start": 30.174,
+"end": 30.574
+},
+{
+"text": "It's",
+"start": 32.574,
+"end": 32.67
+},
+{
+"text": "not",
+"start": 32.75,
+"end": 32.83
+},
+{
+"text": "about",
+"start": 32.91,
+"end": 33.15
+},
+{
+"text": "the",
+"start": 33.23,
+"end": 33.31
+},
+{
+"text": "contact.",
+"start": 33.75,
+"end": 34.217
+},
+{
+"text": "It's",
+"start": 34.243,
+"end": 34.31
+},
+{
+"text": "about",
+"start": 34.35,
+"end": 34.59
+},
+{
+"text": "legal",
+"start": 34.67,
+"end": 34.91
+},
+{
+"text": "position,",
+"start": 34.99,
+"end": 35.67
+},
+{
+"text": "movement,",
+"start": 35.71,
+"end": 36.31
+},
+{
+"text": "and",
+"start": 36.35,
+"end": 36.59
+},
+{
+"text": "who",
+"start": 36.71,
+"end": 36.83
+},
+{
+"text": "causes",
+"start": 36.91,
+"end": 37.39
+},
+{
+"text": "illegal",
+"start": 37.47,
+"end": 37.79
+},
+{
+"text": "contact.",
+"start": 37.87,
+"end": 38.51
+},
+{
+"text": "That's",
+"start": 39.06,
+"end": 39.46
+},
+{
+"text": "Basketball",
+"start": 39.66,
+"end": 40.02
+},
+{
+"text": "IQ.",
+"start": 40.26,
+"end": 40.78
+}
+]
