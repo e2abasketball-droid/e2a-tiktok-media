@@ -10,13 +10,15 @@
 //   floor    cinema floor: softer specular on the wood (no glare on wing / corner camera angles)
 //   overlay  defence overlays follow the BODY: the dmHip arc sits outside the mesh hips and is depth-tested (the body
 //            hides its far side instead of the arc slicing through the torso)
-export type AthleteFix = {hands?: boolean; garment?: boolean; feet?: boolean; floor?: boolean; overlay?: boolean};
-export const AFIX: Required<AthleteFix> = {hands: false, garment: false, feet: false, floor: false, overlay: false};
+//   matte    COVER STILLS ONLY (tools/cover): no court/arena/fog, pure green background -> player alpha mask
+export type AthleteFix = {hands?: boolean; garment?: boolean; feet?: boolean; floor?: boolean; overlay?: boolean; matte?: boolean};
+export const AFIX: Required<AthleteFix> = {hands: false, garment: false, feet: false, floor: false, overlay: false, matte: false};
 export const setAthleteFix = (f?: AthleteFix) => {
   AFIX.hands = !!f?.hands;
   AFIX.garment = !!f?.garment;
   AFIX.feet = !!f?.feet;
   AFIX.floor = !!f?.floor;
   AFIX.overlay = !!f?.overlay;
+  AFIX.matte = !!f?.matte;
 };
-export const afixKey = () => `${AFIX.hands ? 'h' : ''}${AFIX.garment ? 'g' : ''}${AFIX.feet ? 'f' : ''}${AFIX.floor ? 'l' : ''}${AFIX.overlay ? 'o' : ''}`;
+export const afixKey = () => `${AFIX.hands ? 'h' : ''}${AFIX.garment ? 'g' : ''}${AFIX.feet ? 'f' : ''}${AFIX.floor ? 'l' : ''}${AFIX.overlay ? 'o' : ''}${AFIX.matte ? 'm' : ''}`;
