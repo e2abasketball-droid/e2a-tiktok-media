@@ -616,6 +616,9 @@
  "series": "E2A Defensive Masterclass",
  "episode": "Part 1",
  "gap0": 1.1,
+ "separation": {},
+ "armAvoid": true,
+ "ballAvoid": true,
  "tracks": {
   "O1": [
    [

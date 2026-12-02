@@ -26,10 +26,12 @@ import type {League} from './leagues';
 import {countedSteps} from './overlays3d';
 import '../theme';
 import {LOGO} from '../brand';
+import {setAthleteFix} from './athleteFix.ts';
+import type {AthleteFix} from './athleteFix.ts';
 
 type Word = {text: string; start: number; end: number};
 type Timed = {from: Anchor; to?: Anchor};
-type ScreenItem = Timed & ({type: 'title'; lines: string[]; y?: number; size?: number; gold?: number[]; sub?: string; reveal?: 'mask' | 'block'; hold?: number; noOut?: boolean} | {type: 'stamp'; text: string; y?: number; tone?: 'gold' | 'white'; badge?: string; /** fully on from its first frame (hook frame 0: no fade-in) */ instant?: boolean} | {type: 'pin'; player: string; text: string; tone?: 'gold' | 'red' | 'white'; dy?: number; z?: number; size?: number} | {type: 'freeze'; label?: string} | {type: 'rewind'} | {type: 'logo'; big?: boolean; y?: number; width?: number} | {type: 'grade'} | {type: 'scrim'; opacity?: number} | {type: 'step'; n: number; text: string; y?: number} | {type: 'counter'; steps: Anchor[]; total?: number; y?: number; base?: number} | {type: 'stepCount'; player: string; labels: string[]; y?: number; gatherLabel?: boolean}
+type ScreenItem = Timed & ({type: 'title'; lines: string[]; y?: number; size?: number; gold?: number[]; sub?: string; reveal?: 'mask' | 'block'; hold?: number; noOut?: boolean} | {type: 'stamp'; text: string; y?: number; tone?: 'gold' | 'white'; badge?: string; /** fully on from its first frame (hook frame 0: no fade-in) */ instant?: boolean} | {type: 'pin'; player: string; text: string; tone?: 'gold' | 'red' | 'white'; dy?: number; z?: number; size?: number} | {type: 'freeze'; label?: string} | {type: 'rewind'} | {type: 'logo'; big?: boolean; y?: number; width?: number} | {type: 'grade'} | {type: 'scrim'; opacity?: number; band?: [number, number]} | {type: 'step'; n: number; text: string; y?: number} | {type: 'counter'; steps: Anchor[]; total?: number; y?: number; base?: number} | {type: 'stepCount'; player: string; labels: string[]; y?: number; gatherLabel?: boolean}
   /** 2026-11-19 (Spain PnR 2.0): frame dims around one player; small read chip; punch-in / whip on the 3D layer; flash */
   | {type: 'focus'; player: string; r?: number; strength?: number; z?: number} | {type: 'hud'; tag: string; text: string; y?: number}
   /** 2026-11-28 (Shuffle Cut V2, opt-in): selective depth of field: a soft blur of the 3D layer above and below a focus
@@ -269,6 +271,7 @@ const BoundsProbe: React.FC<{frame: number}> = ({frame}) => {
 export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({episode: ep, qcProbe}) => {
   const frame = useCurrentFrame();
   const {fps, width: W, height: H} = useVideoConfig();
+  setAthleteFix((ep as {athleteFix?: AthleteFix}).athleteFix);
   const logo = useLogo();
   const t = frame / fps;
   const laid = React.useMemo(() => layout(ep), [ep]);
@@ -342,7 +345,7 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
 
   return (
     <AbsoluteFill style={{background: '#050A15'}}>
-      <AbsoluteFill style={{filter: [freezeOn ? 'saturate(0.72) brightness(0.94) contrast(1.04)' : '', fx.blur > 0.05 ? `blur(${fx.blur.toFixed(2)}px)` : ''].join(' ').trim() || undefined, transform: fx.scale !== 1 || fx.tx !== 0 ? `translateX(${fx.tx.toFixed(1)}px) scale(${fx.scale.toFixed(4)})` : undefined}}>
+      <AbsoluteFill style={{filter: [freezeOn ? ((ep as {freezeLook?: string}).freezeLook === 'bright' ? 'saturate(1.04) brightness(1.05) contrast(1.06)' : 'saturate(0.72) brightness(0.94) contrast(1.04)') : '', fx.blur > 0.05 ? `blur(${fx.blur.toFixed(2)}px)` : ''].join(' ').trim() || undefined, transform: fx.scale !== 1 || fx.tx !== 0 ? `translateX(${fx.tx.toFixed(1)}px) scale(${fx.scale.toFixed(4)})` : undefined}}>
         {!qcProbe && panels && (
           <>
             {panels.map((P, i) => (
@@ -432,7 +435,12 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
             return <RewindTag key={i} age={s.age} dur={s.dur} />;
           case 'scrim':
             // navy veil that lifts a closing question off the court
-            return <AbsoluteFill key={i} style={{background: '#050A15', opacity: (s.opacity ?? 0.5) * Math.min(1, s.age / 0.3)}} />;
+            // band (V2 2026-12-02, opt-in): a soft navy band behind the text only, the rest of the frame keeps its light
+            return s.band ? (
+              <AbsoluteFill key={i} style={{background: `linear-gradient(180deg, rgba(5,10,21,0) ${s.band[0] - 8}%, rgba(5,10,21,1) ${s.band[0]}%, rgba(5,10,21,1) ${s.band[1]}%, rgba(5,10,21,0) ${s.band[1] + 8}%)`, opacity: (s.opacity ?? 0.5) * Math.min(1, s.age / 0.3)}} />
+            ) : (
+              <AbsoluteFill key={i} style={{background: '#050A15', opacity: (s.opacity ?? 0.5) * Math.min(1, s.age / 0.3)}} />
+            );
           case 'step':
             return <StepBadge key={i} n={s.n} text={s.text} age={s.age} dur={s.dur} y={s.y} />;
           case 'counter':

@@ -25,7 +25,7 @@ Scenes (play ids):
                  same drive, push-off and slide: contained.
   dm1-close      CLOSING: 1.1 m, active hands, O1 crosses over and drives, X1 slides and stays in front, O1 crosses
                  back low - the ball is exposed for a moment (the next episode starts here; nothing is taken)."""
-import importlib.util, json, math, os
+import importlib.util, json, math, os, sys
 
 D = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location("dm1lib", os.path.join(D, "_dm1_lib.py"))
@@ -35,6 +35,8 @@ Actor, PI = L.Actor, L.PI
 OUT = os.path.join(os.path.dirname(D), "plays")
 EP = os.path.join(os.path.dirname(D), "episodes", "dm1")
 HO, HX = -PI / 2, PI / 2           # attacker / defender headings at the top of the key
+V2 = "--v2" in sys.argv            # V2 realism pass (owner brief 2026-12-02): python3 _gen-dm1.py --v2
+SEP = {"dm1-t1-close": lambda t: 0.72 if t < 0.55 else 0.97, "dm1-hook": 0.97}   # per-play minimum pelvis distance (m)
 XS = (0.0, 6.9)                    # X1's set spot (pelvis) in every top-of-the-key scene
 RIM = [0.0, 1.575, 3.05]
 FAR = 9.9                          # gather time used when the attacker keeps his dribble to the end
@@ -86,6 +88,10 @@ def play(pid, title, concept, actors, dur, holder="O1", marks=None, **extra):
     p.update(extra)
     for c in ch.values():
         c.pop("_role", None)
+    if V2:  # V2 (2026-12-02): capsule-aware spacing on the choreography (qc-dm-collide.mts), "too close" shots keep 0.72 m
+        p["separation"] = L.separate(ch, dur, dmin=SEP.get(pid, 0.86))
+        p["armAvoid"] = True  # choreo.ts opt-in: free arms clear the other bodies
+        p["ballAvoid"] = True  # choreo.ts opt-in: the dribble clears the dribbler's own legs
     p["tracks"] = L.tracks(ch, dur)
     return p
 
@@ -154,6 +160,8 @@ def t1_close():
 def t1_far():
     a, x = attacker(XS[1] + 2.4, z=0.88), defender(z=0.8)
     a.extra["ballKeys"] = [[0.0, 0.3, 0.2, 0.08], [0.95, 0.3, 0.08, 0.18], [1.12, 0.26, 0.06, 0.42], [1.3, 0.18, 0.1, 0.95], [1.42, 0.12, 0.14, 1.18]]
+    if V2:  # same fix as shot(): the gather in front of the bulky chest, not inside it
+        a.extra["ballKeys"] = [[0.0, 0.3, 0.2, 0.08], [0.95, 0.44, 0.1, 0.18], [1.12, 0.42, 0.08, 0.42], [1.3, 0.32, 0.1, 0.95], [1.42, 0.22, 0.14, 1.18]]
     a.extra["dribble"] = {"from": 0.0, "n": 3, "floor": [0.24, 0.56, 0.86]}
     a.ev.update({"gather": 0.95, "release": 1.42, "land": 1.78})
     a.extra["flight"] = {"rim": [0.03, 1.58, 3.06], "tRim": 2.4}
@@ -247,6 +255,8 @@ def wing_teammate():
 
 def shot(a, y0, x0, tg, tr, rim, miss=None, dribble_floor=None):
     a.extra["ballKeys"] = [[0.0, 0.3, 0.2, 0.08], [tg, 0.3, 0.08, 0.18], [tg + 0.17, 0.26, 0.06, 0.42], [tr - 0.12, 0.18, 0.1, 0.95], [tr, 0.12, 0.14, 1.18]]
+    if V2:  # the gather / dip in front of the BULKY V3.2 chest (the V1 keys put the ball 0.18 m into the trunk mesh)
+        a.extra["ballKeys"] = [[0.0, 0.3, 0.2, 0.08], [tg, 0.44, 0.1, 0.18], [tg + 0.17, 0.42, 0.08, 0.42], [tr - 0.12, 0.32, 0.1, 0.95], [tr, 0.22, 0.14, 1.18]]
     a.extra["dribble"] = {"from": 0.0, "n": len(dribble_floor), "floor": dribble_floor}
     a.ev.update({"gather": tg, "release": tr, "land": tr + 0.36})
     fl = {"rim": rim, "tRim": tr + 0.95}

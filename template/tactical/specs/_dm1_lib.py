@@ -256,3 +256,81 @@ def qc(play, slide_ids=("X1",), dt=1 / 30):
             seen.add(key)
             out.append(s)
     return out, stats
+
+
+# ---------------------------------------------------------------- V2 (2026-12-02): deterministic body separation
+def separate(ch, dur, dmin=0.86, dt=0.05, win=0.2):
+    """Capsule-aware spacing between players, applied to the CHOREOGRAPHY (no runtime physics, same result every render).
+    The V3.2 mesh is bulky (torso capsule r 0.15 m, upper arms swinging up to ~0.3 m outside it): a pelvis-to-pelvis
+    distance under ~0.85 m on a drive-by puts an arm or a shoulder inside the other body (qc-dm-collide.mts).
+    For every pair the deficit (dmin - distance) is computed on a dt grid, widened by a max filter (+-win s) and smoothed
+    (so the push eases in and out, no pop), and each player is moved half of it along the line between the pelvises.
+    The pelvis keys are resampled on the dt grid (Catmull-Rom of the original curve, same shape where untouched); planted
+    feet move with the offset at their landing time (the leg IK absorbs the small change while planted).
+    dmin may be a function of t (a 'too close' teaching shot keeps a smaller distance in its set-up)."""
+    ids = list(ch)
+    dur = max([dur] + [c["pelvis"][-1][0] for c in ch.values()])  # keep keys authored past the clip end
+    n = int(round(dur / dt)) + 1
+    ts = [round(i * dt, 4) for i in range(n)]
+    off = {pid: [[0.0, 0.0] for _ in ts] for pid in ids}
+    for i in range(len(ids)):
+        for j in range(i + 1, len(ids)):
+            a, b = ch[ids[i]], ch[ids[j]]
+            dfc, dirs = [], []
+            for t in ts:
+                dm = dmin(t) if callable(dmin) else dmin
+                pa, pb = hermite(a["pelvis"], t), hermite(b["pelvis"], t)
+                vx, vy = pa[0] - pb[0], pa[1] - pb[1]
+                d = math.hypot(vx, vy) or 1e-6
+                dfc.append(max(0.0, dm - d))
+                dirs.append((vx / d, vy / d))
+            w = max(1, int(round(win / dt)))
+            mx = [max(dfc[max(0, k - w):k + w + 1]) for k in range(n)]
+            sm = []
+            for k in range(n):  # triangular smoothing over +-w
+                acc = wsum = 0.0
+                for q in range(-w, w + 1):
+                    if 0 <= k + q < n:
+                        ww = w + 1 - abs(q)
+                        acc += mx[k + q] * ww
+                        wsum += ww
+                sm.append(max(acc / wsum, dfc[k]))
+            for k in range(n):
+                if sm[k] <= 0:
+                    continue
+                dx, dy = dirs[k]
+                off[ids[i]][k][0] += dx * sm[k] / 2
+                off[ids[i]][k][1] += dy * sm[k] / 2
+                off[ids[j]][k][0] -= dx * sm[k] / 2
+                off[ids[j]][k][1] -= dy * sm[k] / 2
+    moved = {}
+    for pid in ids:
+        o = off[pid]
+        if max(abs(v[0]) + abs(v[1]) for v in o) < 1e-4:
+            continue
+        c = ch[pid]
+        at = lambda t: o[min(n - 1, max(0, int(round(t / dt))))]
+        c["pelvis"] = [[t, r4(p[0] + o[k][0]), r4(p[1] + o[k][1]), r4(p[2])] for k, t in enumerate(ts) for p in [hermite(c["pelvis"], t)]]
+        c["feet0"] = [[r4(f[0] + at(0)[0]), r4(f[1] + at(0)[1]), f[2]] for f in c["feet0"]]
+        for s in c["steps"]:
+            v = at(s["land"])
+            s["at"] = [r4(s["at"][0] + v[0]), r4(s["at"][1] + v[1])]
+        moved[pid] = round(max(math.hypot(*v) for v in o), 3)
+    # feet / knees: a step that lands within fmin of another player's foot (planted or landing) is pushed away along
+    # the line between the two feet (the thigh capsules r 0.085 m cross well before the feet touch)
+    fmin = 0.34
+    for pid in ids:
+        for st in sorted(ch[pid]["steps"], key=lambda q: q["land"]):
+            for other in ids:
+                if other == pid:
+                    continue
+                for fo in (0, 1):
+                    for tt in (st["land"], st["land"] + 0.15):
+                        (ox, oy), _ = foot_at(ch[other], fo, tt)
+                        vx, vy = st["at"][0] - ox, st["at"][1] - oy
+                        d = math.hypot(vx, vy) or 1e-6
+                        if d < fmin:
+                            k = (fmin - d) / d
+                            st["at"] = [r4(st["at"][0] + vx * k), r4(st["at"][1] + vy * k)]
+                            moved[f"{pid}.foot"] = round(max(moved.get(f"{pid}.foot", 0), fmin - d), 3)
+    return moved

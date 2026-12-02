@@ -25,6 +25,7 @@ import type {Play} from '../tactical/play.ts';
 import {sample} from '../tactical/play.ts';
 import {W3} from './Athlete';
 import {poseAt} from './rig.ts';
+import {AFIX} from './athleteFix.ts';
 import type {PlayWithActions} from './rig.ts';
 
 type Tone = 'red' | 'gold' | 'white';
@@ -196,13 +197,17 @@ const Hip: React.FC<{play: Play; pt: number; o: Extract<DefenseOv, {type: 'dmHip
   const z = (p.hip[0][2] + p.hip[1][2]) / 2;
   const c = p.pelvis;
   const arc: V3[] = [];
+  // V2 (AFIX.overlay): the arc runs OUTSIDE the mesh hips (r 0.42 m; the V3.2 body is ~0.36 m wide at the shorts)
+  // and is depth-tested, so the body hides the far side instead of the arc slicing through the torso
+  const R = AFIX.overlay ? 0.42 : 0.34;
+  const dt = !AFIX.overlay;
   for (let k = 0; k <= 24; k++) {
     const ang = h - 1.25 + (2.5 * k) / 24;
-    arc.push([c[0] + Math.cos(ang) * 0.34, c[1] + Math.sin(ang) * 0.34, z]);
+    arc.push([c[0] + Math.cos(ang) * R, c[1] + Math.sin(ang) * R, z]);
   }
   const out: React.ReactNode[] = [
-    <mesh key="arc" geometry={tube(arc, 0.008)} material={basic(GOLD, 0.95 * a, false)} renderOrder={19} />,
-    <mesh key="tick" geometry={tube([[c[0] + F[0] * 0.3, c[1] + F[1] * 0.3, z], [c[0] + F[0] * 0.46, c[1] + F[1] * 0.46, z]], 0.01)} material={basic(GOLD, 0.95 * a, false)} renderOrder={19} />,
+    <mesh key="arc" geometry={tube(arc, AFIX.overlay ? 0.01 : 0.008)} material={basic(GOLD, 0.95 * a, !dt)} renderOrder={19} />,
+    <mesh key="tick" geometry={tube([[c[0] + F[0] * (R - 0.04), c[1] + F[1] * (R - 0.04), z], [c[0] + F[0] * (R + 0.12), c[1] + F[1] * (R + 0.12), z]], 0.01)} material={basic(GOLD, 0.95 * a, !dt)} renderOrder={19} />,
   ];
   if (o.route) {
     const dx = o.route[0] - c[0], dy = o.route[1] - c[1];

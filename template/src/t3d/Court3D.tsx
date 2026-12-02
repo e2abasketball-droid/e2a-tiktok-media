@@ -3,6 +3,7 @@
 // stanchion, glass board, rim, net) and a dark arena around it (apron, stands, light strips,
 // overhead rigs) so the court reads as a physical space instead of a floating rectangle.
 import React from 'react';
+import {AFIX} from './athleteFix.ts';
 import * as THREE from 'three';
 import {COURTS, FIBA, joinY} from '../tactical/geometry.ts';
 import type {CourtRules} from '../tactical/geometry.ts';
@@ -327,6 +328,10 @@ export const Court3D: React.FC<{logo?: HTMLImageElement; swish?: number; env?: S
         {env === 'arena' ? (
           // V4 arena: satin maple, a soft broad sheen (no hot spot), contact shadows read on it
           <meshStandardMaterial map={tex.map} roughnessMap={tex.rough} roughness={0.68} metalness={0.0} envMapIntensity={0.3} color="#F2ECE4" />
+        ) : env === 'cinema' && AFIX.floor ? (
+          // V2 cinema floor (2026-12-02, opt-in episode.athleteFix.floor): the wing / corner cameras look along the key
+          // light's reflection; a lower specular lobe and a rougher satin kill the glare band, the planks keep their grain
+          <meshPhysicalMaterial map={tex.map} roughnessMap={tex.rough} roughness={0.93} metalness={0.0} specularIntensity={0.35} envMapIntensity={0.22} />
         ) : env === 'cinema' ? (
           <meshStandardMaterial map={tex.map} roughnessMap={tex.rough} roughness={0.8} metalness={0.0} envMapIntensity={0.36} />
         ) : env === 'academy' ? (

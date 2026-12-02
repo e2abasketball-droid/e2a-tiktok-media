@@ -15,7 +15,7 @@ Plays: tactical/plays/dm1-*.json (tactical/specs/_gen-dm1.py, numeric QC in epis
 Voice: ONE Nathaniel take (episodes/dm1/_voice-dm1.py -> public/dm1/voice.wav + episodes/dm1/words.json).
   python3 tactical/episodes/_gen-dm1.py --out props.json [--voice dm1/mix.wav] [--music dm1/music.wav]
 Writes episodes/dm1/scene-manifest.json and episodes/dm1/episode-config.json and validates every scene boundary."""
-import argparse, importlib.util, json, math, os
+import argparse, importlib.util, json, math, os, sys
 
 D = os.path.dirname(os.path.abspath(__file__))
 T = os.path.dirname(os.path.dirname(D))
@@ -25,6 +25,7 @@ _s = importlib.util.spec_from_file_location("dm1lib", os.path.join(T, "tactical"
 LIB = importlib.util.module_from_spec(_s)
 _s.loader.exec_module(LIB)
 NAMES = ["hook", "t1-close", "t1-far", "contain", "t2-reach", "t3-passive", "t3-active", "t4-square", "t4-angle", "t5-lunge", "t5-chop", "close"]
+V2 = "--v2" in sys.argv
 PLAYS = {n: json.load(open(os.path.join(T, "tactical", "plays", f"dm1-{n}.json"))) for n in NAMES}
 TH4 = PLAYS["t4-angle"]["stage"]["rotation"]
 r3 = lambda x: round(x, 3)
@@ -369,6 +370,14 @@ def build(words, voice, music):
           "subtitleHide": hide, "keywords": kw, "gradeBottom": 0.28, "shots": shots, "plays": PLAYS}
     if music:
         ep["music"] = {"src": music, "volume": 1}
+    if V2:  # V2 realism pass (owner brief 2026-12-02): opt-in engine fixes, brighter freeze, band scrim behind the end card
+        ep["id"] = "e2a-defensive-masterclass-part1-v2"
+        ep["athleteFix"] = {"hands": True, "garment": True, "feet": True, "floor": True, "overlay": True}
+        ep["freezeLook"] = "bright"
+        for sh in shots:
+            for it in sh.get("screen", []):
+                if it["type"] == "scrim":
+                    it.update({"opacity": 0.62, "band": [33, 70]})
     return {"episode": ep}, c, t_end, events, anchors
 
 
@@ -429,17 +438,19 @@ if __name__ == "__main__":
     ap.add_argument("--out", required=True)
     ap.add_argument("--voice", default="dm1/voice.wav")
     ap.add_argument("--music")
+    ap.add_argument("--v2", action="store_true", help="V2 realism pass: plays from _gen-dm1.py --v2, athleteFix, bright freeze")
     a = ap.parse_args()
     words = json.load(open(os.path.join(DM, "words.json")))
     props, cuts, t_end, events, anchors = build(words, a.voice, a.music)
     m = manifest(props["episode"]["shots"], t_end, events, anchors, words)
     errs = validate(m, words)
     m["validation"] = {"pass": not errs, "errors": errs}
-    json.dump(m, open(os.path.join(DM, "scene-manifest.json"), "w"), indent=1)
+    sfx = "-v2" if a.v2 else ""
+    json.dump(m, open(os.path.join(DM, f"scene-manifest{sfx}.json"), "w"), indent=1)
     cfg = {k: v for k, v in props["episode"].items() if k not in ("shots", "plays", "words")}
     cfg.update({"composition": "DefensiveMasterclassPart1", "renders": "Tactical3DV2 engine", "scenes": [s for s, _ in SCENES],
                 "plays": sorted(f"dm1-{n}" for n in NAMES), "cuts": cuts, "durationSec": t_end, "durationFrames": m["durationFrames"]})
-    json.dump(cfg, open(os.path.join(DM, "episode-config.json"), "w"), indent=1)
+    json.dump(cfg, open(os.path.join(DM, f"episode-config{sfx}.json"), "w"), indent=1)
     json.dump(props, open(a.out, "w"))
     close = sum(1 for s in props["episode"]["shots"] for k in s["camera"][:1] if k["rig"]["dist"] <= 4.6)
     print(json.dumps({"t_end": t_end, "frames": m["durationFrames"], "shots": len(props["episode"]["shots"]), "closeShots": close,

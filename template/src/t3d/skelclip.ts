@@ -14,6 +14,7 @@ import type {V3} from '../tactical/geometry.ts';
 import {posAt} from '../tactical/play.ts';
 import type {BallHint, PlayWithActions, Pose} from './rig.ts';
 import {actionsOf, dimsFor, ik2, poseAt, PLAYER_HEIGHTS} from './rig.ts';
+import {AFIX} from './athleteFix.ts';
 
 export type Q = [number, number, number, number]; // x y z w
 export type ClipBone = {name: string; parent: string | null; head: V3; tail: V3; R: Q};
@@ -648,6 +649,38 @@ export const bonesFromPose = (c: SkelRig, P: Pose, scale = 1, hipsUp?: V3): {bon
   const ankleOff = Rj('ankleL')[2] - P.dims.ankleH; // mesh ankle joint height over the sole minus the engine's
   // the mesh pelvis sits higher by the leg-length and ankle-height differences (hips bone head = middle of the hips)
   const lift: V3 = [0, 0, legRest - legEng + ankleOff];
+  // V2 (2026-12-02, opt-in AFIX.feet): RIGID MESH FOOT on the engine's foot pivot. The legacy mapping raised the mesh
+  // ankle with the engine ankle when the engine heel peeled (pivot on the toe) but kept the mesh foot flat (heel z from
+  // the toe), so the whole shoe floated 4-8 cm before every push and after every heel-first plant (QC qc-dm-feet.mts).
+  // Here the mesh foot takes the engine's pitch and yaw, and the mesh point that is on the floor (ball joint when the
+  // heel is up, heel joint when the toe is up, blended through flat) is put exactly where the engine's pivot is: the
+  // ankle is solved from it. Flat feet land where they did before (same horizontal ankle), planted pivots cannot slide.
+  const footFix: ({ank: V3; heel: V3; toe: V3} | null)[] = [null, null];
+  if (AFIX.feet) {
+    const aH = P.dims.ankleH, fl = P.dims.foot;
+    const p0 = Math.atan2(0.7 * aH, 0.78 * fl);
+    for (let i = 0; i < 2; i++) {
+      const s = S[i];
+      const A = P.ankle[i], T = P.toe[i];
+      const dh: V3 = [T[0] - A[0], T[1] - A[1], 0];
+      const Fh = norm(dh);
+      const p = Math.atan2(-(T[2] - A[2]), Math.hypot(dh[0], dh[1])) - p0; // + = heel up
+      const hd = -0.25 * fl, hv = -0.7 * aH;
+      const H: V3 = [A[0] + Fh[0] * (hd * Math.cos(p) + hv * Math.sin(p)), A[1] + Fh[1] * (hd * Math.cos(p) + hv * Math.sin(p)), A[2] + hv * Math.cos(p) - hd * Math.sin(p)];
+      const u = Math.max(0, Math.min(1, p / 0.1 + 0.5));
+      const lam = u * u * (3 - 2 * u);
+      const liftZ = Math.max(0, (1 - lam) * H[2] + lam * T[2] - 0.3 * aH);
+      const A0h: V3 = [(1 - lam) * (H[0] + Fh[0] * 0.25 * fl) + lam * (T[0] - Fh[0] * 0.78 * fl), (1 - lam) * (H[1] + Fh[1] * 0.25 * fl) + lam * (T[1] - Fh[1] * 0.78 * fl), 0];
+      const qy = qz(Math.atan2(Fh[1], Fh[0]) + Math.PI / 2);
+      const Qf = qmul(qaxis(cross([0, 0, 1], Fh), p), qy);
+      const Ra = Rj(`ankle${s}`), Rh = Rj(`heel${s}`), Rb = Rj(`ball${s}`), Rt = Rj(`toe${s}`);
+      const Rp = add(mul(Rh, 1 - lam), mul(Rb, lam));
+      const flat = qrot(qy, sub(Rp, Ra));
+      const pivot: V3 = [A0h[0] + flat[0], A0h[1] + flat[1], liftZ + Rp[2]];
+      const ank = sub(pivot, qrot(Qf, sub(Rp, Ra)));
+      footFix[i] = {ank, heel: qrot(Qf, sub(Rh, Ra)), toe: qrot(Qf, sub(Rt, Ra))};
+    }
+  }
   for (let i = 0; i < 2; i++) {
     const s = S[i];
     J[`hip${s}`] = add(P.hip[i], lift);
@@ -656,9 +689,10 @@ export const bonesFromPose = (c: SkelRig, P: Pose, scale = 1, hipsUp?: V3): {bon
     J[`wrist${s}`] = add(P.wrist[i], lift);
     J[`hand${s}`] = add(P.hand[i], lift);
     const fwd = norm([P.toe[i][0] - P.ankle[i][0], P.toe[i][1] - P.ankle[i][1], 0]);
-    const ank = add(P.ankle[i], [0, 0, ankleOff]);
-    J[`toe${s}`] = add(P.toe[i], [0, 0, ankleOff * 0.3]);
-    J[`heel${s}`] = [ank[0] - fwd[0] * 0.08, ank[1] - fwd[1] * 0.08, Math.max(0, P.toe[i][2] - 0.01)];
+    const ff = footFix[i];
+    const ank = ff ? ff.ank : add(P.ankle[i], [0, 0, ankleOff]);
+    J[`toe${s}`] = ff ? add(ank, ff.toe) : add(P.toe[i], [0, 0, ankleOff * 0.3]);
+    J[`heel${s}`] = ff ? add(ank, ff.heel) : [ank[0] - fwd[0] * 0.08, ank[1] - fwd[1] * 0.08, Math.max(0, P.toe[i][2] - 0.01)];
     const L1 = len(sub(Rj(`knee${s}`), Rj(`hip${s}`)));
     const L2 = len(sub(Rj(`ankle${s}`), Rj(`knee${s}`)));
     const sol = ik2(J[`hip${s}`], ank, L1, L2, sub(P.knee[i], P.hip[i]));
@@ -701,7 +735,7 @@ export const bonesFromPose = (c: SkelRig, P: Pose, scale = 1, hipsUp?: V3): {bon
   let drop = 0;
   for (const s of S) {
     const i = s === 'L' ? 0 : 1;
-    const v = sub(fkTo(`thigh.${s}`), add(P.ankle[i], [0, 0, ankleOff]));
+    const v = sub(fkTo(`thigh.${s}`), footFix[i] ? footFix[i]!.ank : add(P.ankle[i], [0, 0, ankleOff]));
     const L = (len(sub(Rj(`knee${s}`), Rj(`hip${s}`))) + len(sub(Rj(`ankle${s}`), Rj(`knee${s}`)))) * 0.998;
     const vh = Math.hypot(v[0], v[1]);
     // V3.2 weighs each leg by its support (a swing foot behind the hip released the guard in one frame, QC 2.80 s)
@@ -716,13 +750,17 @@ export const bonesFromPose = (c: SkelRig, P: Pose, scale = 1, hipsUp?: V3): {bon
     // legs again from the MESH hip joints (mesh hip width), so the soles land exactly on the engine's feet
     const i = s === 'L' ? 0 : 1;
     const hp = fkTo(`thigh.${s}`);
-    const ank = add(P.ankle[i], [0, 0, ankleOff]);
+    const ank = footFix[i] ? footFix[i]!.ank : add(P.ankle[i], [0, 0, ankleOff]);
     const L1 = len(sub(Rj(`knee${s}`), Rj(`hip${s}`)));
     const L2 = len(sub(Rj(`ankle${s}`), Rj(`knee${s}`)));
     const sol = ik2(hp, ank, L1, L2, sub(P.knee[i], P.hip[i]));
     J[`hip${s}`] = hp;
     J[`knee${s}`] = sol.mid;
     J[`ankle${s}`] = sol.end;
+    if (footFix[i]) {
+      J[`heel${s}`] = add(sol.end, footFix[i]!.heel);
+      J[`toe${s}`] = add(sol.end, footFix[i]!.toe);
+    }
   }
   for (const s of S) {
     const sh = fkTo(`upperarm.${s}`);
