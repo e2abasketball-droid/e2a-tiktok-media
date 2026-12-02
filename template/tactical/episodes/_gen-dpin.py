@@ -53,6 +53,8 @@ BODY = [("boom", "First, the boomerang. Out... and straight back. The top of the
         ("close", "Same action. Three reads. Don't just run the play. Read the defense."),
         ("iq", "That's Basketball IQ.")]
 
+BODY_T = ("pins", "skip", "shoot", "but", "over", "seal", "iq")   # short trial (owner 2 Dec 21:02Z)
+
 
 def sub_groups(lines):
     out = []
@@ -167,9 +169,9 @@ def build(words, voice, music, env, lines, mode):
     fr30 = lambda x: round(round(x * 30) / 30, 4)  # cuts on frame boundaries (trial = hook render + body frames)
     hw = W[hook]
     # second hook shot starts on the word that names the zone ("One action" A, "until" B, "create" C)
-    i_z = {"hook": 4, "altB": 5, "altC": 6}[hook]
+    i_z = {"hook": 4, "altB": 5, "altC": 6}[hook]   # T uses altB
     cuts = {"open": 0.0, "zone": fr30(hw[i_z]["start"] - 0.12)}
-    order = ["open", "zone"] + [k for k, _ in BODY]
+    order = ["open", "zone"] + [k for k, _ in lines[1:]]
     for k in order[2:]:
         cuts[k] = fr30(s0(k) - 0.12)
     dur = {k: r3((cuts[order[i + 1]] if i + 1 < len(order) else t_end) - cuts[k]) for i, k in enumerate(order)}
@@ -186,72 +188,94 @@ def build(words, voice, music, env, lines, mode):
         shots.append({"id": sid, "name": name, "at": cuts[sid], "play": play, "remap": rm, "camera": cam, "ov3": ov3, "screen": screen})
         return rm
 
-    # 01 OPEN: the two pins already set (frozen crawl) + title on frame 0 -------------------------------------------------
-    d = dur["open"]
-    i_two = next((i for i, x in enumerate(hw) if x["text"].strip(".,!").upper() in ("TWO", "ONE")), 0)
-    i_three = next((i for i, x in enumerate(hw) if x["text"].strip(".,!").upper() == "THREE"), None)
-    t_two = min(hw[i_two]["start"], d - 1.0)
-    t_three = hw[i_three]["start"] if i_three is not None else d * 0.6
-    rm = add("open", "01 OPEN: the double pin already set (crawl 3.97->4.06 owner) + DOUBLE PIN title; TWO screens = both tags",
-             [[0, o(3.97)], [d, o(4.06)]],
-             [key(0, CAM_PINS0), key(d, CAM_PINS, "inOut")],
-             [stag("O4", "X2", 1, "PIN", o(M["S"]["pins"]), max(0.15, t_two - 0.05), d + 0.2, (-1.3, 0.6)),
-              stag("O3", "X4", 2, "PIN", o(3.6), max(0.45, t_two + 0.3), d + 0.2, (-1.4, -0.9))],
-             [{**ttl(["DOUBLE", "PIN"], [1], 0.0, d, 260, 120), "reveal": "block", "hold": 2},
-              chip("2 SCREENS · 3 READS", max(0.6, t_three - 0.05), d, "gold", 520)])
-    gate("S", "x2_pinned", rm, 0.0, d)
-    gate("S", "x4_pinned", rm, 0.0, d)
+    if mode != "T":
+        # 01 OPEN: the two pins already set (frozen crawl) + title on frame 0 -------------------------------------------------
+        d = dur["open"]
+        i_two = next((i for i, x in enumerate(hw) if x["text"].strip(".,!").upper() in ("TWO", "ONE")), 0)
+        i_three = next((i for i, x in enumerate(hw) if x["text"].strip(".,!").upper() == "THREE"), None)
+        t_two = min(hw[i_two]["start"], d - 1.0)
+        t_three = hw[i_three]["start"] if i_three is not None else d * 0.6
+        rm = add("open", "01 OPEN: the double pin already set (crawl 3.97->4.06 owner) + DOUBLE PIN title; TWO screens = both tags",
+                 [[0, o(3.97)], [d, o(4.06)]],
+                 [key(0, CAM_PINS0), key(d, CAM_PINS, "inOut")],
+                 [stag("O4", "X2", 1, "PIN", o(M["S"]["pins"]), max(0.15, t_two - 0.05), d + 0.2, (-1.3, 0.6)),
+                  stag("O3", "X4", 2, "PIN", o(3.6), max(0.45, t_two + 0.3), d + 0.2, (-1.4, -0.9))],
+                 [{**ttl(["DOUBLE", "PIN"], [1], 0.0, d, 260, 120), "reveal": "block", "hold": 2},
+                  chip("2 SCREENS · 3 READS", max(0.6, t_three - 0.05), d, "gold", 520)])
+        gate("S", "x2_pinned", rm, 0.0, d)
+        gate("S", "x4_pinned", rm, 0.0, d)
 
-    # 02 ZONE: rewind to the set 2-3, coverage, "breaks the 2-3 zone" -----------------------------------------------------
-    d = dur["zone"]
-    e_zone = o(-0.25)
-    i_zw = next((i for i, x in enumerate(hw) if x["text"].lower().startswith(("2-3", "two-three"))), None)
-    t_z = (hw[i_zw]["start"] - cuts["zone"]) if i_zw is not None and i_zw >= i_z else 0.35
-    rm = add("zone", "02 ZONE (rewind): the set 2-3 zone, coverage on the five defenders, VS THE 2-3 ZONE",
-             [[0, o(4.06)], [0.28, max(0.0, e_zone - (d - 0.28))], [d, e_zone]],
-             [key(0, CAM_WIDE), key(d, CAM_WIDE2, "inOut")],
-             after_rewind([cov(0.3, d + 0.2, mode="active", active=["X1", "X2", "X3", "X4", "X5"], dim=0.35,
-                               activeKeys=[[0.3, ["X1", "X2"]], [0.7, ["X3", "X4", "X5"]], [1.1, ["X1", "X2", "X3", "X4", "X5"]]])]),
-             [rewind(), chip("VS THE 2-3 ZONE", max(0.35, t_z - 0.05), d, "gold")])
-    assert gate("S", "shape_23", rm, 0.3, d)[1] >= d - 0.04, "the set 2-3 must be on screen for the whole zone shot"
+        # 02 ZONE: rewind to the set 2-3, coverage, "breaks the 2-3 zone" -----------------------------------------------------
+        d = dur["zone"]
+        e_zone = o(-0.25)
+        i_zw = next((i for i, x in enumerate(hw) if x["text"].lower().startswith(("2-3", "two-three"))), None)
+        t_z = (hw[i_zw]["start"] - cuts["zone"]) if i_zw is not None and i_zw >= i_z else 0.35
+        rm = add("zone", "02 ZONE (rewind): the set 2-3 zone, coverage on the five defenders, VS THE 2-3 ZONE",
+                 [[0, o(4.06)], [0.28, max(0.0, e_zone - (d - 0.28))], [d, e_zone]],
+                 [key(0, CAM_WIDE), key(d, CAM_WIDE2, "inOut")],
+                 after_rewind([cov(0.3, d + 0.2, mode="active", active=["X1", "X2", "X3", "X4", "X5"], dim=0.35,
+                                   activeKeys=[[0.3, ["X1", "X2"]], [0.7, ["X3", "X4", "X5"]], [1.1, ["X1", "X2", "X3", "X4", "X5"]]])]),
+                 [rewind(), chip("VS THE 2-3 ZONE", max(0.35, t_z - 0.05), d, "gold")])
+        assert gate("S", "shape_23", rm, 0.3, d)[1] >= d - 0.04, "the set 2-3 must be on screen for the whole zone shot"
 
-    # 03 BOOM: out to the wing and straight back; X1's out-and-back trail -------------------------------------------------
-    d = dur["boom"]
-    t_out, t_str, t_back, t_top, t_rec = L("boom", 3), L("boom", 5), L("boom", 6), L("boom", 7), L("boom", 13)
-    e_boom = o(2.0)
-    rm = add("boom", "03 BOOM: O1->O2 on 'Out', O2->O1 on 'straight back'; X1 jumps out and recovers (trail)",
-             [[0, e_zone], [t_out, o(M["S"]["p1"])], [t_str, o(M["S"]["p2"])], [t_back + 0.2, o(M["S"]["p2c"])], [d, e_boom]],
-             [key(0, CAM_WIDE2), key(1.3, CAM_BOOM, "inOut"), key(d, CAM_BOOM)],
-             [lane("O1", "O2", GOLD, t_out - 0.15, t_str - 0.1, 1.4, dstAt=o(M["S"]["p1c"])),
-              lane("O2", "O1", GOLD, t_str - 0.1, t_top, 1.4, dstAt=o(M["S"]["p2c"])),
-              lock("X1", t_top - 0.05, d + 0.2, WHITE), route("X1", o(0.25), o(2.0), t_top - 0.05, d + 0.2, WHITE, 0.11)],
-             [chip("BOOMERANG", 0.15, t_top - 0.1, "gold"), pin("X1", "TOP OF THE ZONE", t_top, t_rec - 0.05, "white"),
-              chip("JUMPS · RECOVERS", t_rec - 0.05, d, "gold")])
-    gate("S", "x1_out", rm, t_out, t_top)
+    else:
+        # T (short trial) 01 OPEN: the set 2-3 on frame 0, real clock: "The 2-3 zone looks safe..."
+        d = dur["open"]
+        rm = add("open", "T01 OPEN: the set 2-3 (coverage while the validator says shape_23) + DOUBLE PIN title, real clock",
+                 [[0, o(-0.3)], [d, o(1.7)]],
+                 [key(0, CAM_WIDE), key(d, CAM_WIDE2, "inOut")],
+                 [cov(0.0, d, mode="active", active=["X1", "X2", "X3", "X4", "X5"], dim=0.35)],
+                 [{**ttl(["DOUBLE", "PIN"], [1], 0.0, d, 260, 120), "reveal": "block", "hold": 2}])
+        c0, c1 = gate("S", "shape_23", rm, 0.0, d)
+        shots[-1]["ov3"][0]["to"] = c1
+        # T02 HIT: "until these TWO screens hit." = the exchange arriving, O3's pin lands on "hit"
+        d = dur["zone"]
+        t_two = max(0.1, hw[7]["start"] - cuts["zone"])
+        rm = add("zone", "T02 HIT: 3 and 4 exchange (crossing routes); O3 plants on X4",
+                 [[0, o(1.7)], [d, o(3.62)]],
+                 [key(0, CAM_WIDE2), key(d, CAM_EXCH, "inOut")],
+                 [route("O3", o(M["S"]["exch"]), o(3.6), 0.05, d + 0.2), route("O4", o(2.4), o(4.0), 0.05, d + 0.2),
+                  stag("O3", "X4", 2, "PIN", o(3.6), max(0.1, inv([[0, o(1.7)], [d, o(3.62)]], o(3.6)) - 0.05), d + 0.2, (-1.4, -0.9))],
+                 [chip("2 SCREENS", t_two - 0.05, d, "gold")])
+    e_zone, e_boom, e_swing, e_exch = o(-0.25), o(2.0), o(3.05), o(3.62)
+    if "boom" in dur:
+        # 03 BOOM: out to the wing and straight back; X1's out-and-back trail -------------------------------------------------
+        d = dur["boom"]
+        t_out, t_str, t_back, t_top, t_rec = L("boom", 3), L("boom", 5), L("boom", 6), L("boom", 7), L("boom", 13)
+        e_boom = o(2.0)
+        rm = add("boom", "03 BOOM: O1->O2 on 'Out', O2->O1 on 'straight back'; X1 jumps out and recovers (trail)",
+                 [[0, e_zone], [t_out, o(M["S"]["p1"])], [t_str, o(M["S"]["p2"])], [t_back + 0.2, o(M["S"]["p2c"])], [d, e_boom]],
+                 [key(0, CAM_WIDE2), key(1.3, CAM_BOOM, "inOut"), key(d, CAM_BOOM)],
+                 [lane("O1", "O2", GOLD, t_out - 0.15, t_str - 0.1, 1.4, dstAt=o(M["S"]["p1c"])),
+                  lane("O2", "O1", GOLD, t_str - 0.1, t_top, 1.4, dstAt=o(M["S"]["p2c"])),
+                  lock("X1", t_top - 0.05, d + 0.2, WHITE), route("X1", o(0.25), o(2.0), t_top - 0.05, d + 0.2, WHITE, 0.11)],
+                 [chip("BOOMERANG", 0.15, t_top - 0.1, "gold"), pin("X1", "TOP OF THE ZONE", t_top, t_rec - 0.05, "white"),
+                  chip("JUMPS · RECOVERS", t_rec - 0.05, d, "gold")])
+        gate("S", "x1_out", rm, t_out, t_top)
 
-    # 04 SWING: swing again, the zone shifts left, the right side is empty -------------------------------------------------
-    d = dur["swing"]
-    t_now, t_right = L("swing", 3), L("swing", 10)
-    e_swing = o(3.05)
-    rm = add("swing", "04 SWING: O1->O2 again on 'Swing'; the zone shifts left on 'shifts'; the right side is empty (validator right_empty)",
-             [[0, e_boom], [0.3, o(M["S"]["p3"] + 0.02)], [t_now, o(M["S"]["p3c"])], [t_right, o(2.95)], [d, e_swing]],
-             [key(0, CAM_BOOM), key(0.9, CAM_WIDE, "inOut"), key(d, CAM_WIDE2, "inOut")],
-             [lane("O1", "O2", GOLD, 0.1, t_now, 1.4, dstAt=o(M["S"]["p3c"])),
-              cov(t_now - 0.05, t_right, mode="active", active=["X1", "X2", "X3", "X4", "X5"], dim=0.35)],
-             [chip("SWING IT AGAIN", 0.15, t_now - 0.1, "gold"), chip("THE ZONE SHIFTS LEFT", t_now - 0.05, t_right - 0.1, "gold")])
-    q0, _ = gate("S", "right_empty", rm, t_right, d)
-    shots[-1]["ov3"].append({**space(WING, q0, d + 0.2, 1.3)})
-    shots[-1]["screen"].append(chip("RIGHT SIDE: EMPTY", t_right - 0.05, d, "gold"))
+        # 04 SWING: swing again, the zone shifts left, the right side is empty -------------------------------------------------
+        d = dur["swing"]
+        t_now, t_right = L("swing", 3), L("swing", 10)
+        e_swing = o(3.05)
+        rm = add("swing", "04 SWING: O1->O2 again on 'Swing'; the zone shifts left on 'shifts'; the right side is empty (validator right_empty)",
+                 [[0, e_boom], [0.3, o(M["S"]["p3"] + 0.02)], [t_now, o(M["S"]["p3c"])], [t_right, o(2.95)], [d, e_swing]],
+                 [key(0, CAM_BOOM), key(0.9, CAM_WIDE, "inOut"), key(d, CAM_WIDE2, "inOut")],
+                 [lane("O1", "O2", GOLD, 0.1, t_now, 1.4, dstAt=o(M["S"]["p3c"])),
+                  cov(t_now - 0.05, t_right, mode="active", active=["X1", "X2", "X3", "X4", "X5"], dim=0.35)],
+                 [chip("SWING IT AGAIN", 0.15, t_now - 0.1, "gold"), chip("THE ZONE SHIFTS LEFT", t_now - 0.05, t_right - 0.1, "gold")])
+        q0, _ = gate("S", "right_empty", rm, t_right, d)
+        shots[-1]["ov3"].append({**space(WING, q0, d + 0.2, 1.3)})
+        shots[-1]["screen"].append(chip("RIGHT SIDE: EMPTY", t_right - 0.05, d, "gold"))
 
-    # 05 EXCH: 3 and 4 exchange (routes cross) ------------------------------------------------------------------------------
-    d = dur["exch"]
-    e_exch = o(3.62)
-    rm = add("exch", "05 EXCH: O3 and O4 exchange (crossing routes), O3 arrives at its pin",
-             [[0, e_swing], [d, e_exch]],
-             [key(0, CAM_WIDE2), key(d, CAM_EXCH, "inOut")],
-             [mk("O3", 0.0, d + 0.2), mk("O4", 0.0, d + 0.2),
-              route("O3", o(M["S"]["exch"]), o(3.6), 0.05, d + 0.2), route("O4", o(2.4), o(4.0), 0.05, d + 0.2)],
-             [chip("3 ⇄ 4 EXCHANGE", 0.1, d, "gold")])
+        # 05 EXCH: 3 and 4 exchange (routes cross) ------------------------------------------------------------------------------
+        d = dur["exch"]
+        e_exch = o(3.62)
+        rm = add("exch", "05 EXCH: O3 and O4 exchange (crossing routes), O3 arrives at its pin",
+                 [[0, e_swing], [d, e_exch]],
+                 [key(0, CAM_WIDE2), key(d, CAM_EXCH, "inOut")],
+                 [mk("O3", 0.0, d + 0.2), mk("O4", 0.0, d + 0.2),
+                  route("O3", o(M["S"]["exch"]), o(3.6), 0.05, d + 0.2), route("O4", o(2.4), o(4.0), 0.05, d + 0.2)],
+                 [chip("3 ⇄ 4 EXCHANGE", 0.1, d, "gold")])
 
     # 06 PINS: 4 pins the top defender, 3 pins the back line --------------------------------------------------------------
     d = dur["pins"]
@@ -355,16 +379,17 @@ def build(words, voice, music, env, lines, mode):
     shots[-1]["ov3"].append(glow(inv(rm, o(Ml["make"])), d + 0.2))
     rep["seal_gates"] = {"x4_over_from": x0, "seal": [s0_, s1_]}
 
-    # 12 CLOSE: same action, three reads: wide replay of the base action -------------------------------------------------
-    d = dur["close"]
-    t_3r, t_dont = L("close", 2), L("close", 4)
-    rm = add("close", "12 CLOSE (rewind): wide replay of the double pin; THREE READS; DON'T JUST RUN THE PLAY",
-             [[0, min(PEND["S"], o(Ml["make"] + 0.3))], [0.28, o(2.6)], [d, o(4.95)]],
-             [key(0, CAM_CLOSE), key(d, CAM_CLOSE2, "inOut")],
-             after_rewind([stag("O4", "X2", 1, "PIN", o(M["S"]["pins"]), 0.3, d + 0.2, (-1.3, 0.6)),
-                           stag("O3", "X4", 2, "PIN", o(3.6), 0.3, d + 0.2, (-1.4, -0.9))]),
-             [rewind(), chip("SAME ACTION", 0.3, t_3r - 0.1, "gold"), chip("SHOOTER · SCREENER · SEAL", t_3r - 0.05, t_dont - 0.1, "gold"),
-              {**ttl(["DON'T JUST RUN", "THE PLAY."], [], t_dont - 0.05, d, 250, 86), "noOut": False}])
+    if "close" in dur:
+        # 12 CLOSE: same action, three reads: wide replay of the base action -------------------------------------------------
+        d = dur["close"]
+        t_3r, t_dont = L("close", 2), L("close", 4)
+        rm = add("close", "12 CLOSE (rewind): wide replay of the double pin; THREE READS; DON'T JUST RUN THE PLAY",
+                 [[0, min(PEND["S"], o(Ml["make"] + 0.3))], [0.28, o(2.6)], [d, o(4.95)]],
+                 [key(0, CAM_CLOSE), key(d, CAM_CLOSE2, "inOut")],
+                 after_rewind([stag("O4", "X2", 1, "PIN", o(M["S"]["pins"]), 0.3, d + 0.2, (-1.3, 0.6)),
+                               stag("O3", "X4", 2, "PIN", o(3.6), 0.3, d + 0.2, (-1.4, -0.9))]),
+                 [rewind(), chip("SAME ACTION", 0.3, t_3r - 0.1, "gold"), chip("SHOOTER · SCREENER · SEAL", t_3r - 0.05, t_dont - 0.1, "gold"),
+                  {**ttl(["DON'T JUST RUN", "THE PLAY."], [], t_dont - 0.05, d, 250, 86), "noOut": False}])
 
     # 13 IQ: READ THE DEFENSE + logo; CTA added after render (apply_content_cta.py) ---------------------------------------
     d = dur["iq"]
@@ -394,7 +419,7 @@ def build(words, voice, music, env, lines, mode):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
-    ap.add_argument("--mode", default="A", choices=["A", "B", "C"])
+    ap.add_argument("--mode", default="A", choices=["A", "B", "C", "T"])
     ap.add_argument("--voice")
     ap.add_argument("--music")
     ap.add_argument("--env", default="cinema")
@@ -416,7 +441,7 @@ if __name__ == "__main__":
         json.dump({"episode": ep}, open(a.out, "w"))
         print("cover props", a.out)
         sys.exit(0)
-    lines = LINES_HOOK[a.mode] + BODY
+    lines = LINES_HOOK["B"] + [x for x in BODY if x[0] in BODY_T] if a.mode == "T" else LINES_HOOK[a.mode] + BODY
     words = json.load(open(os.path.join(BD, f"dpin-{a.mode}.words.json")))
     words = [{**x, "text": "2-3" + x["text"][len("two-three"):] if x["text"].lower().startswith("two-three") else x["text"]} for x in words]
     props, meta = build(words, a.voice or f"dpin/voice-{a.mode}.wav", a.music, a.env, lines, a.mode)

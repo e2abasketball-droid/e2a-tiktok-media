@@ -25,8 +25,10 @@ LINES = [("hook", "TWO screens. THREE reads. One action that breaks the two-thre
          ("iq", "That's Basketball IQ.", 0.5, "E"),
          ("altB", "The two-three zone looks safe... until these TWO screens hit.", 1.0, "A"),
          ("altC", "Watch ONE action create THREE different scoring options.", 1.0, "A")]
-HOOKS = {"A": ["hook"], "B": ["altB"], "C": ["altC"]}
+HOOKS = {"A": ["hook"], "B": ["altB"], "C": ["altC"], "T": ["altB"]}
 BODY = ["boom", "swing", "exch", "pins", "skip", "shoot", "but", "over", "seal", "close", "iq"]
+# T = SHORT TRIAL (owner 2 Dec 21:02Z: "bastante distinta y algo más corta"): hook B, no boomerang/swing/exchange/close lines
+BODIES = {"T": ["pins", "skip", "shoot", "but", "over", "seal", "iq"]}
 # silence (s) placed BEFORE each line: what the picture needs (title lands, the exchange, the shot drops, the rewinds)
 GAP = {"altB": 0.0, "altC": 0.0, "boom": 0.35, "swing": 0.2, "exch": 0.15, "pins": 0.15, "skip": 0.15, "shoot": 0.15,
        "but": 0.55, "over": 0.3, "seal": 0.5, "close": 0.6, "iq": 0.35}
@@ -37,7 +39,7 @@ TAIL = 1.0
 def placements(start, end, seg):
     out = {}
     for mode, hook in HOOKS.items():
-        order = hook + BODY
+        order = hook + BODIES.get(mode, BODY)
         t, place = FIRST, {}
         for k in order:
             if k != hook[0]:

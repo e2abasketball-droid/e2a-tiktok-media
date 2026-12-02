@@ -56,6 +56,21 @@
    "iq": 47.603
   }
  },
+ "T": {
+  "voice_s": 34.174,
+  "words": 88,
+  "last_end": 33.038,
+  "line_start": {
+   "altB": 0.25,
+   "pins": 4.055,
+   "skip": 7.35,
+   "shoot": 10.362,
+   "but": 14.929,
+   "over": 16.524,
+   "seal": 24.071,
+   "iq": 31.23
+  }
+ },
  "scribe_shift_s": {
   "hook": -0.118,
   "boom": -0.196,
