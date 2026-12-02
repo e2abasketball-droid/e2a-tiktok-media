@@ -522,8 +522,14 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
     if (s.k === 'plant') timeline.push({t: s.t - 0.3, m: 'brake', b: 0.18}, {t: s.t + 0.14, m: 'run', b: 0.22});
     if (s.k === 'catch' && s.style === 'handoff') timeline.push({t: s.t - 0.42, m: 'take', b: 0.3}, {t: s.t, m: 'give', b: 0}, {t: s.t + 0.3, m: 'pocket', b: 0.2});
     else if (s.k === 'catch' && shot?.reb && Math.abs(s.t - shot.release) < 0.05) timeline.push({t: s.t - 0.72, m: 'brake', b: 0.16}, {t: s.t - 0.5, m: 'reach', b: 0.28}, {t: s.t, m: 'give', b: 0}, {t: s.t + 0.34, m: 'chin', b: 0.22});
+    // (2026-12-02, 2-3 dive V3) a catch that goes STRAIGHT into a live dribble (a dribbleRun starting at the catch): the
+    // catch's 'pocket' key at +0.42 s used to come after the dribble key and the arms (= the ball) stayed in the pocket
+    // until the gather, i.e. the handler ran with the ball in both hands. Now: reach -> give -> dribble at +0.1 s.
+    else if (s.k === 'catch' && segs.some((d) => d.k === 'dribbleRun' && Math.abs(d.t0 - s.t) < 0.05)) timeline.push({t: s.t - 0.45, m: 'reach', b: 0.3}, {t: s.t, m: 'give', b: 0}, {t: s.t + 0.1, m: 'dribble', b: 0.2});
     else if (s.k === 'catch') timeline.push({t: s.t - 0.45, m: 'reach', b: 0.3}, {t: s.t, m: 'give', b: 0}, {t: s.t + 0.42, m: 'pocket', b: 0.2});
-    if (s.k === 'dribbleRun') timeline.push({t: s.t0, m: 'dribble', b: s.t0 < 0.05 ? 0 : 0.2}, {t: s.t1, m: 'gather', b: 0.22});
+    const fromCatch = s.k === 'dribbleRun' && segs.some((c) => c.k === 'catch' && Math.abs(c.t - s.t0) < 0.05);
+    if (s.k === 'dribbleRun' && !fromCatch) timeline.push({t: s.t0, m: 'dribble', b: s.t0 < 0.05 ? 0 : 0.2});
+    if (s.k === 'dribbleRun') timeline.push({t: s.t1, m: 'gather', b: 0.22});
     // V3.3: the gather after a bounce blends over 0.25 s (0.08 s in V3.2 = the 994 m/s^2 wrist pop at the pick-up)
     // and the dribble mode owns the ball 0.18 s BEFORE the push (V3.2 switched jab -> dribble AT the push, while the
     // ball already falls: 900 m/s^2 wrist pop at 6.10 s in V3.3's first pass)
