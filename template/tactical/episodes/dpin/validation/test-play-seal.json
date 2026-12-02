@@ -30,7 +30,7 @@
    "play": "dpin-seal",
    "check": "acceleration ≤ 22 m/s² (no jerks)",
    "ok": true,
-   "value": "20.5 m/s² (O3@11.67)"
+   "value": "21.7 m/s² (O3@12.00)"
   },
   {
    "play": "dpin-seal",

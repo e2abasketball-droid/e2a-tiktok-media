@@ -1,0 +1,117 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -18.47,
+ "voice_in": {
+  "I": -23.5,
+  "LRA": 3.1,
+  "TP": -5.4
+ },
+ "voice_out": {
+  "I": -16.2,
+  "LRA": 2.7,
+  "TP": -2.0
+ },
+ "lines": [
+  {
+   "text": "TWO screens. THREE reads. One action that breaks the two-three zone.",
+   "phase": "A",
+   "target_off": 1.0,
+   "level_in_db": -17.89,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.54
+  },
+  {
+   "text": "First, the boomerang. Out... and straight back. The top of the zone jumps, then recovers.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.48,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.93
+  },
+  {
+   "text": "Swing it again. Now the zone shifts left... and the right side is empty.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.47,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.0
+  },
+  {
+   "text": "Three and Four exchange.",
+   "phase": "B",
+   "target_off": 0.5,
+   "level_in_db": -17.82,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.74
+  },
+  {
+   "text": "Four pins the top defender. Three pins the back line.",
+   "phase": "C",
+   "target_off": 0.5,
+   "level_in_db": -18.67,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.12
+  },
+  {
+   "text": "One relocates behind the pins... skip pass!",
+   "phase": "C",
+   "target_off": 1.0,
+   "level_in_db": -17.74,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.62
+  },
+  {
+   "text": "Both pins hold, nobody can close out. Shooter. Wide open three.",
+   "phase": "C",
+   "target_off": 1.0,
+   "level_in_db": -17.86,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.59
+  },
+  {
+   "text": "But read the defense.",
+   "phase": "D",
+   "target_off": 0.5,
+   "level_in_db": -21.48,
+   "gain_db": 2.01,
+   "level_out_rel_db": -0.84
+  },
+  {
+   "text": "If the top defender goes OVER the pin... attack the closeout. The middle HAS to help... and the screener is free. Layup.",
+   "phase": "D",
+   "target_off": 0.5,
+   "level_in_db": -19.46,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.95
+  },
+  {
+   "text": "If the back defender fights over his pin... Three seals the next man on his back. Bounce pass. Drop step. Layup.",
+   "phase": "E",
+   "target_off": 0.5,
+   "level_in_db": -18.89,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.51
+  },
+  {
+   "text": "Same action. Three reads. Don't just run the play. Read the defense.",
+   "phase": "E",
+   "target_off": 1.0,
+   "level_in_db": -19.55,
+   "gain_db": 0.58,
+   "level_out_rel_db": -0.53
+  },
+  {
+   "text": "That's Basketball IQ.",
+   "phase": "E",
+   "target_off": 0.5,
+   "level_in_db": -19.71,
+   "gain_db": 0.24,
+   "level_out_rel_db": -0.96
+  }
+ ],
+ "mix": {
+  "I": -14.6,
+  "LRA": 2.6,
+  "TP": -1.5
+ }
+}

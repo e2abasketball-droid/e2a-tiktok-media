@@ -205,6 +205,9 @@ def main():
     TW["x2_pinned"] = windows(lambda f: Dd(f, "X2", "O4") <= 1.15 and spd(f, "O4") <= 0.15)
     TW["x4_pinned"] = windows(lambda f: Dd(f, "X4", "O3") <= 1.15 and spd(f, "O3") <= 0.15)
     TW["o1_open"] = windows(lambda f: near(f, "O1")[0] >= 2.5)
+    wing = (5.20, 6.50)
+    TW["right_empty"] = windows(lambda f: min(math.hypot(pos(f, x)[0] - wing[0], pos(f, x)[1] - wing[1]) for x in X) >= 3.0)
+    TW["x1_out"] = windows(lambda f: pos(f, "X1")[0] <= -2.8)
     tl = {"T0 first pass": M["p1"], "boomerang return": M["p2"], "second swing": M["p3"], "exchange starts": M["exch"], "pins set": M["pins"],
           "skip release": M["skip"], "catch": M["catch"]}
     if rd == "shooter":

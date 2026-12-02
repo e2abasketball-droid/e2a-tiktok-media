@@ -1,0 +1,64 @@
+{
+ "lines": [
+  [
+   "Watch ONE action create THREE different scoring options.",
+   1.0,
+   "A"
+  ],
+  [
+   "First, the boomerang. Out... and straight back. The top of the zone jumps, then recovers.",
+   0.0,
+   "B"
+  ],
+  [
+   "Swing it again. Now the zone shifts left... and the right side is empty.",
+   0.0,
+   "B"
+  ],
+  [
+   "Three and Four exchange.",
+   0.5,
+   "B"
+  ],
+  [
+   "Four pins the top defender. Three pins the back line.",
+   0.5,
+   "C"
+  ],
+  [
+   "One relocates behind the pins... skip pass!",
+   1.0,
+   "C"
+  ],
+  [
+   "Both pins hold, nobody can close out. Shooter. Wide open three.",
+   1.0,
+   "C"
+  ],
+  [
+   "But read the defense.",
+   0.5,
+   "D"
+  ],
+  [
+   "If the top defender goes OVER the pin... attack the closeout. The middle HAS to help... and the screener is free. Layup.",
+   0.5,
+   "D"
+  ],
+  [
+   "If the back defender fights over his pin... Three seals the next man on his back. Bounce pass. Drop step. Layup.",
+   0.5,
+   "E"
+  ],
+  [
+   "Same action. Three reads. Don't just run the play. Read the defense.",
+   1.0,
+   "E"
+  ],
+  [
+   "That's Basketball IQ.",
+   0.5,
+   "E"
+  ]
+ ]
+}
