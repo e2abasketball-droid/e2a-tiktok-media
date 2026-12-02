@@ -60,6 +60,7 @@ Branch = media repo `claude/...` (short id = `project-thread-<id>`). Voice = nar
 | Football FB-SETPIECE-001 V09 / third-man run V02 | branches football-setpiece-001 @ 617cfd1 (PR #17), football-phase2-third-man-run | UNPUB, publishing OFF |
 | Magic Johnson 1980 cinematic (AI images) V2 | `/mnt/project-files/piloto-magic-1980/`, branch manual-2026-11-08 | 420216573 MEM-SCHED (8 Nov) [HISTORIC line] |
 | Defensive Masterclass Part 1 — 5 small fixes (1 Dec, V1, 78.8 s, master + trial) | `claude/project-thread-pf5wsp` 882f441, `template/tactical/episodes/_gen-dm1.py` + `dm1/`, comp `DefensiveMasterclassPart1`, MP4s in `media/manual/defensive-masterclass-p1-2026-12-01*.mp4` | [OUTPUT] delivered UNPUBLISHED, awaiting owner |
+| Defensive Masterclass Part 1 V2 — realism + score rebuild (2 Dec, 78.8 s, same take) | `claude/project-thread-pf5wsp` f9f99a8+, `_gen-dm1.py --v2` (plays + episode), comp `DefensiveMasterclassPart1V2`, opt-in `episode.athleteFix` / `play.armAvoid` / `play.ballAvoid`, score `tools/audio/dm_masterclass_score.py`, report `template/tactical/episodes/dm1/docs/V2-REPORT.md` | [OUTPUT] delivered UNPUBLISHED, awaiting owner |
 | 2D/Pro curiosity & history reels (Oct–10 Nov) | main / feature branches, `template/episodes/` | [HISTORIC] daily task off since 10 Nov |
 
 Psychological / mindset content so far = Hide in Games (V1–V4) and the older 2D "self-talk" episode (3 Nov). Hammer
