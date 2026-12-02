@@ -78,12 +78,12 @@ CAM_WIDE2 = orb([-0.4, 8.0], 22.8, 57, 0, 52)       # pans toward the empty righ
 CAM_BOOM = orb([1.5, 7.6], 15.0, 57, 10)              # fit O1,O2,X1,X2,X3,O5 (engine 4.7-7.0)
 CAM_EXCH = orb([-2.2, 5.3], 12.2, 60, 0)               # fit O3,O4,X2,X4,X5,O1 (engine 7.9-8.6)
 CAM_SKIP = orb([0.44, 8.4], 22.0, 57, 0)              # fit incl. the skip arc
-CAM_SHOOT = orb([-3.08, 3.6], 14.75, 54, -10)         # fit O1,O3,O4,X2,X4 + ball (engine 9.9-11.5)
-CAM_SHOOT2 = orb([-3.2, 3.6], 14.2, 54, -14)
-CAM_OVER = orb([-2.24, 5.12], 14.5, 54, -20)          # fit O1,O4,X2,X5,X4 + ball (engine 9.9-12.6)
-CAM_OVER2 = orb([-2.0, 5.0], 14.0, 54, -16)
-CAM_SEAL = orb([-3.55, 3.6], 13.9, 57, 6)             # fit O1,O3,X4,X5 + ball (engine 9.9-12.6)
-CAM_SEAL2 = orb([-3.4, 3.5], 13.4, 57, 2)
+CAM_SHOOT = orb([-3.08, 3.92], 15.25, 54, -10)         # fit O1,O3,O4,X2,X4 + ball (engine 9.9-11.5)
+CAM_SHOOT2 = orb([-3.2, 3.92], 14.8, 54, -14)
+CAM_OVER = orb([-2.24, 5.62], 14.25, 57, -16)          # fit O1,O4,X2,X5,X4 + ball (engine 9.9-12.6)
+CAM_OVER2 = orb([-2.1, 5.5], 13.9, 57, -14)
+CAM_SEAL = orb([-3.55, 3.88], 13.9, 57, 6)             # fit O1,O3,X4,X5 + ball (engine 9.9-12.6)
+CAM_SEAL2 = orb([-3.45, 3.85], 13.6, 57, 2)
 CAM_CLOSE = orb([0.07, 5.87], 23.5, 57, 10, 52)       # fit: all ten
 CAM_CLOSE2 = orb([0.07, 5.8], 22.6, 57, 6, 52)
 
@@ -384,7 +384,7 @@ def build(words, voice, music, env, lines, mode):
           "Shooter.", "open", "OVER", "HAS", "help...", "free.", "Layup.", "fights", "seals", "Bounce", "Drop", "Read", "IQ.", "ONE", "safe..."]
     ep = {"id": f"e2a-double-pin-v1-{mode}", "title": "DOUBLE PIN", "fps": 30, "voice": voice,
           "tail": r3(t_end - words[-1]["end"]), "autoSfx": False, "pinV2": True, "env": env, "athleteRenderer": "v33", "words": words,
-          "subtitleGroups": sub_groups(lines), "subtitleBlock": True, "subtitleCommas": True, "subtitleY": 1500,
+          "subtitleGroups": sub_groups(lines), "subtitleBlock": True, "subtitleCommas": True, "subtitleY": 1360,
           "keywords": kw, "gradeBottom": 0.3, "shots": shots, "plays": PLAYS}
     if music:
         ep["music"] = {"src": music, "volume": 1}
