@@ -1,0 +1,162 @@
+{
+ "passed": 26,
+ "failed": 0,
+ "results": [
+  {
+   "play": "dpin-shooter",
+   "check": "5 attackers and 5 defenders",
+   "ok": true,
+   "value": "5 O / 5 X"
+  },
+  {
+   "play": "dpin-shooter",
+   "check": "every player has a track over the whole play",
+   "ok": true,
+   "value": "tracks"
+  },
+  {
+   "play": "dpin-shooter",
+   "check": "zone 2-3: every defender owns a floor area",
+   "ok": true,
+   "value": "X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "dpin-shooter",
+   "check": "top speed ≤ 7.5 m/s (no teleports)",
+   "ok": true,
+   "value": "6.07 m/s (O4@8.21)"
+  },
+  {
+   "play": "dpin-shooter",
+   "check": "acceleration ≤ 22 m/s² (no jerks)",
+   "ok": true,
+   "value": "20.4 m/s² (X2@10.12)"
+  },
+  {
+   "play": "dpin-shooter",
+   "check": "no two bodies overlap (≥ 0.5 m centre to centre)",
+   "ok": true,
+   "value": "0.54 m (O3-X4@9.87)"
+  },
+  {
+   "play": "dpin-shooter",
+   "check": "everyone stays in bounds",
+   "ok": true,
+   "value": "ok"
+  },
+  {
+   "play": "dpin-shooter",
+   "check": "ball horizontal speed ≤ 15 m/s and continuous",
+   "ok": true,
+   "value": "13.2 m/s"
+  },
+  {
+   "play": "dpin-shooter",
+   "check": "ball always held, in flight or dropping after a make",
+   "ok": true,
+   "value": "0 orphan samples"
+  },
+  {
+   "play": "dpin-shooter",
+   "check": "pass O1→O2: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "1.95 m (X1@5.16)"
+  },
+  {
+   "play": "dpin-shooter",
+   "check": "pass O1→O2: speed 6–14 m/s",
+   "ok": true,
+   "value": "10.6 m/s over 5.8 m"
+  },
+  {
+   "play": "dpin-shooter",
+   "check": "pass O1→O2: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "dpin-shooter",
+   "check": "pass O2→O1: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "2.00 m (X1@6.16)"
+  },
+  {
+   "play": "dpin-shooter",
+   "check": "pass O2→O1: speed 6–14 m/s",
+   "ok": true,
+   "value": "11.7 m/s over 5.8 m"
+  },
+  {
+   "play": "dpin-shooter",
+   "check": "pass O2→O1: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "dpin-shooter",
+   "check": "pass O1→O2: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "1.89 m (X1@7.22)"
+  },
+  {
+   "play": "dpin-shooter",
+   "check": "pass O1→O2: speed 6–14 m/s",
+   "ok": true,
+   "value": "10.6 m/s over 5.8 m"
+  },
+  {
+   "play": "dpin-shooter",
+   "check": "pass O1→O2: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "dpin-shooter",
+   "check": "pass O2→O1: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "2.32 m (X1@9.15)"
+  },
+  {
+   "play": "dpin-shooter",
+   "check": "pass O2→O1: speed 6–14 m/s",
+   "ok": true,
+   "value": "13.2 m/s over 11.2 m"
+  },
+  {
+   "play": "dpin-shooter",
+   "check": "pass O2→O1: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "dpin-shooter",
+   "check": "O1 shoots from behind the FIBA 3-pt line",
+   "ok": true,
+   "value": "7.16 m from the basket"
+  },
+  {
+   "play": "dpin-shooter",
+   "check": "shot flight 0.9–1.3 s",
+   "ok": true,
+   "value": "1.05 s"
+  },
+  {
+   "play": "dpin-shooter",
+   "check": "O1 is open (nearest defender ≥ 1.8 m)",
+   "ok": true,
+   "value": "4.55 m"
+  },
+  {
+   "play": "dpin-shooter",
+   "check": "O3 screen 8.62–11.2s is legal (stationary ≤ 0.15 m/s)",
+   "ok": true,
+   "value": "0.000 m/s"
+  },
+  {
+   "play": "dpin-shooter",
+   "check": "O4 screen 9.02–11.2s is legal (stationary ≤ 0.15 m/s)",
+   "ok": true,
+   "value": "0.084 m/s"
+  }
+ ]
+}
