@@ -7,6 +7,7 @@ import {Pro, proDuration} from './pro/Pro';
 import type {Episode} from './pro/types';
 import pilot from '../episodes/pilot.json';
 import {Probe} from './t3d/Probe';
+import {AnimLab, animLabFrames} from './t3d/AnimLab';
 import {ChoreoLab} from './t3d/ChoreoLab';
 import euroA from '../tactical/plays/euro-a.json';
 import {Tactical3D, tactical3dDuration} from './t3d/Tactical3D';
@@ -123,6 +124,10 @@ export const Root: React.FC = () => (
       calculateMetadata={({props}) => ({durationInFrames: Math.ceil(((props.t1 - props.t0) / props.rate) * 30) + 1})}
     />
     <Composition id="ChoreoLabV" component={ChoreoLab} durationInFrames={30} fps={30} width={1080} height={1920} defaultProps={{play: euroA as never, view: 'side', t0: 1.0, t1: 3.4, rate: 0.5}} />
+    <Composition id="AnimLab" component={AnimLab} durationInFrames={30} fps={30} width={1080} height={1920} defaultProps={{play: euroA as never, t0: 0, t1: 1, rate: 1, cams: []}}
+      calculateMetadata={({props}) => ({durationInFrames: animLabFrames(props)})} />
+    <Composition id="AnimLabSq" component={AnimLab} durationInFrames={30} fps={30} width={1080} height={1080} defaultProps={{play: euroA as never, t0: 0, t1: 1, rate: 1, cams: []}}
+      calculateMetadata={({props}) => ({durationInFrames: animLabFrames(props)})} />
     <Composition id="Probe3D" component={Probe} durationInFrames={300} fps={60} width={1080} height={1920} defaultProps={{cam: 'broadcast'}} />
   </>
 );

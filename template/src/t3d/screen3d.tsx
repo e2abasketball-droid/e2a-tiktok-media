@@ -134,12 +134,13 @@ export const FreezeFrame: React.FC<{age: number; dur: number; label?: string}> =
   );
 };
 
-export const RewindTag: React.FC<{age: number; dur: number}> = ({age, dur}) => {
+// label (2026-12-03 FBCV V2 opt-in): replaces 'REWIND' (e.g. 'REPETICIÓN'); default unchanged
+export const RewindTag: React.FC<{age: number; dur: number; label?: string}> = ({age, dur, label}) => {
   const a = inOut(age, dur, 0.08, 0.12);
   return (
     <>
       <div style={{position: 'absolute', inset: 0, background: `rgba(${T.navyRgb},0.18)`, opacity: a}} />
-      <div data-qc="rewind" data-qc-text="1" style={{position: 'absolute', left: 60, top: 258, fontFamily: BODY, fontWeight: 900, fontSize: 30, letterSpacing: 5, color: WHITE, opacity: a}}>◀◀ REWIND</div>
+      <div data-qc="rewind" data-qc-text="1" style={{position: 'absolute', left: 60, top: 258, fontFamily: BODY, fontWeight: 900, fontSize: 30, letterSpacing: 5, color: WHITE, opacity: a}}>◀◀ {label ?? 'REWIND'}</div>
       {Array.from({length: 5}, (_, i) => (
         <div key={i} style={{position: 'absolute', left: 0, right: 0, top: ((age * 2400 + i * 380) % 1920) | 0, height: 2, background: 'rgba(255,255,255,0.18)', opacity: a}} />
       ))}

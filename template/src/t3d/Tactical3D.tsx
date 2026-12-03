@@ -430,7 +430,7 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
           case 'freeze':
             return <FreezeFrame key={i} age={s.age} dur={s.dur} label={s.label} />;
           case 'rewind':
-            return <RewindTag key={i} age={s.age} dur={s.dur} />;
+            return <RewindTag key={i} age={s.age} dur={s.dur} label={(s as {label?: string}).label} />;
           case 'scrim':
             // navy veil that lifts a closing question off the court
             return <AbsoluteFill key={i} style={{background: '#050A15', opacity: (s.opacity ?? 0.5) * Math.min(1, s.age / 0.3)}} />;

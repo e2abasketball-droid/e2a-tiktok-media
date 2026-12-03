@@ -281,8 +281,14 @@ export const Scene3D: React.FC<SceneProps> = ({play, pt, cam, W, H, hide = [], c
   const av33 = isV33(athleteRenderer);
   const PK32 = athleteMesh === 'v31' ? PLAYER3D_V31 : PLAYER3D_V32;
   const mot32: Motion = athleteMotion ?? 'v32';
-  const offGlb = av33 ? PLAYER3D_V33.off.glb : av32 ? PK32.off.glb : av31 ? PLAYER3D_V31.off.glb : av3 ? PLAYER3D_V3.off.glb : rv2 ? PLAYER3D.off.glbV2 : PLAYER3D.off.glb;
-  const defGlb = av33 ? PLAYER3D_V33.def.glb : av32 ? PK32.def.glb : av31 ? PLAYER3D_V31.def.glb : av3 ? PLAYER3D_V3.def.glb : rv2 ? PLAYER3D.def.glbV2 : PLAYER3D.def.glb;
+  // 2026-12-03 (FBCV V2): opt-in garment variant per play (play.garment = 'straps' | 'fbcv'): the V3.2/V3.3 mesh with
+  // continuous shoulder straps (tools/garment/jersey_straps.py), e.g. players3d/e2a_player_off_v32_fbcv.glb. Default unchanged.
+  const garment = (play as {garment?: string}).garment;
+  const gx = (src: string) => (garment && (av33 || av32) && src.endsWith('_v32.glb') ? src.replace('_v32.glb', `_v32_${garment}.glb`) : src);
+  const offGlb0 = av33 ? PLAYER3D_V33.off.glb : av32 ? PK32.off.glb : av31 ? PLAYER3D_V31.off.glb : av3 ? PLAYER3D_V3.off.glb : rv2 ? PLAYER3D.off.glbV2 : PLAYER3D.off.glb;
+  const defGlb0 = av33 ? PLAYER3D_V33.def.glb : av32 ? PK32.def.glb : av31 ? PLAYER3D_V31.def.glb : av3 ? PLAYER3D_V3.def.glb : rv2 ? PLAYER3D.def.glbV2 : PLAYER3D.def.glb;
+  const offGlb = gx(offGlb0);
+  const defGlb = gx(defGlb0);
   // Realism V3.1: while an authored clip holds the ball, the ball is its hand socket (else the engine ball)
   const rig31 = (id: string) => PLAYER3D_V31[play.players.find((q) => q.id === id)?.team === 'X' ? 'def' : 'off'].rig;
   const rig32 = (id: string) => PK32[play.players.find((q) => q.id === id)?.team === 'X' ? 'def' : 'off'].rig;
@@ -318,7 +324,8 @@ export const Scene3D: React.FC<SceneProps> = ({play, pt, cam, W, H, hide = [], c
         const spec = skel?.[p.id];
         const variant = p.team === 'X' ? 'def' : 'off';
         const pkg = PLAYER3D[variant];
-        const pkgGlb = av33 ? PLAYER3D_V33[variant].glb : av32 ? PK32[variant].glb : av31 ? PLAYER3D_V31[variant].glb : av3 ? PLAYER3D_V3[variant].glb : rv2 ? pkg.glbV2 : pkg.glb;
+        const pkgGlb0 = av33 ? PLAYER3D_V33[variant].glb : av32 ? PK32[variant].glb : av31 ? PLAYER3D_V31[variant].glb : av3 ? PLAYER3D_V3[variant].glb : rv2 ? pkg.glbV2 : pkg.glb;
+        const pkgGlb = gx(pkgGlb0);
         const glbSrc = spec?.glb ?? pkgGlb;
         const cloth = rv2 && !spec?.glb ? clothAt(play, p.id, pt) : undefined;
         const glb = glbs[glbSrc]?.scene ?? null;

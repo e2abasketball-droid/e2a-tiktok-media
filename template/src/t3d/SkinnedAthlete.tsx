@@ -160,7 +160,7 @@ const shortsTexture = (col: string) => {
 // once mip-mapped) and anisotropy 8.
 const jerseyTexV3 = new Map<string, THREE.Texture>();
 export const jerseyTextureV3 = (kit: Record<string, string>, num: string) => {
-  const key = `${kit.jersey}|${kit.trim}|${kit.number}|${num}`;
+  const key = `${kit.jersey}|${kit.trim}|${kit.number}|${kit.numOutline ?? ''}|${kit.vCollar ?? ''}|${num}`;
   const hit = jerseyTexV3.get(key);
   if (hit) return hit;
   const W = 2048;
@@ -181,6 +181,22 @@ export const jerseyTextureV3 = (kit: Record<string, string>, num: string) => {
   g.fillStyle = kit.trim;
   for (const u of [0, 0.5, 1]) g.fillRect(u * W - 7, 0, 14, H);
   const key2 = shade(kit.jersey, dark ? 0.55 : 0.35);
+  if (kit.vCollar) {
+    // 2026-12-03 (FBCV pilot V2, opt-in: kit.vCollar): V-shaped collar trim on the front panel (FBCV selection kit). Painted,
+    // not cut: the skinned body has no chest skin under the jersey, so a real V opening would show the inside of the back
+    // panel. Front neckline measured on e2a_player_off_v32_fbcv.glb: u 0.64-0.86 at v 0.04; apex ~7 cm below (v 0.135).
+    g.save();
+    g.lineJoin = 'miter';
+    g.lineCap = 'butt';
+    g.strokeStyle = kit.trim;
+    g.lineWidth = 26;
+    g.beginPath();
+    g.moveTo(0.655 * W, 0.02 * H);
+    g.lineTo(0.75 * W, 0.135 * H);
+    g.lineTo(0.845 * W, 0.02 * H);
+    g.stroke();
+    g.restore();
+  }
   g.textAlign = 'center';
   g.textBaseline = 'middle';
   for (const [u, s] of [
@@ -192,12 +208,16 @@ export const jerseyTextureV3 = (kit: Record<string, string>, num: string) => {
     g.scale(1.0 * s, 0.86 * s);
     g.font = '900 440px Anton, Impact, sans-serif';
     g.lineJoin = 'round';
+    // 2026-12-03 (FBCV pilot V2, opt-in: kit.numOutline): one solid outline colour around the digits (FBCV selection
+    // kit: orange digits with a white outline); without it, trim outline + jersey keyline as before (default unchanged).
     g.lineWidth = 34;
-    g.strokeStyle = kit.trim;
+    g.strokeStyle = kit.numOutline ?? kit.trim;
     g.strokeText(num, 0, 0);
-    g.lineWidth = 16;
-    g.strokeStyle = key2;
-    g.strokeText(num, 0, 0);
+    if (!kit.numOutline) {
+      g.lineWidth = 16;
+      g.strokeStyle = key2;
+      g.strokeText(num, 0, 0);
+    }
     g.fillStyle = kit.number;
     g.fillText(num, 0, 0);
     g.restore();

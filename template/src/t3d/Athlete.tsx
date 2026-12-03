@@ -29,8 +29,8 @@ export const KITS_IQ: Record<'O' | 'X', Kit> = {
  *  Valencian selection home kit seen in FBCV photos (royal blue, red-orange trim and numbers; no sponsor or maker marks);
  *  defence in a neutral white/charcoal kit that is no real team. `full` asks the skinned athlete to recolour shorts, trim,
  *  socks and shoes too (the legacy GLB bakes E2A navy/gold into them). Default kits unchanged. */
-export const KITS_FBCV: Record<'O' | 'X', Kit & {full?: string}> = {
-  O: {jersey: '#1446A8', trim: '#F24F00', number: '#FF5A0F', shorts: '#1446A8', shoe: '#F2F2F0', sole: '#1A1A1A', sock: '#F4F4F4', full: '1'},
+export const KITS_FBCV: Record<'O' | 'X', Kit & {full?: string; numOutline?: string; vCollar?: string}> = {
+  O: {jersey: '#1446A8', trim: '#F24F00', number: '#FF5A0F', numOutline: '#FFFFFF', vCollar: '1', shorts: '#1446A8', shoe: '#F2F2F0', sole: '#1A1A1A', sock: '#F4F4F4', full: '1'},
   X: {jersey: '#F3F2EF', trim: '#3A3F4A', number: '#2B2F38', shorts: '#F3F2EF', shoe: '#2B2F38', sole: '#F2F2F2', sock: '#F3F2EF', full: '1'},
 };
 export const kitOf = (play: {kitSet?: string} | undefined, team: 'O' | 'X'): Kit => (play?.kitSet === 'fbcv' ? KITS_FBCV : play?.kitSet === 'iq' ? KITS_IQ : KITS)[team];
