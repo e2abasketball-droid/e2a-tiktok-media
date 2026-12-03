@@ -135,7 +135,7 @@ rewind = lambda d=0.35: {"type": "rewind", "from": 0.0, "to": r3(d + 0.02)}
 def build(words, voice, music, env, lines, mode):
     W = line_words(words, lines)
     s0 = lambda k: W[k][0]["start"]
-    t_end = r3(W["cta"][-1]["end"] + 2.6)
+    t_end = r3(W["cta"][-1]["end"] + 2.2)
     fr30 = lambda x: round(round(x * 30) / 30, 4)
     order = [k for k, _ in lines]
     cuts = {order[0]: 0.0}

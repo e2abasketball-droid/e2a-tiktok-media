@@ -1,0 +1,13 @@
+{
+ "generation_id": "lIJLJ5PN5tZhcHOqUYYT",
+ "flow_id": "5fULvdc5hOCJOiVGOXQd",
+ "session_id": "w7Z1jTzV9QOVEJyGwS5R",
+ "credits": 955.9,
+ "duration_s": 38.64,
+ "voice": "Nathaniel 9rR45HW0vcBmpCbkc4m9",
+ "model": "eleven_v4",
+ "generations_count": 1,
+ "owner_ok": "2026-12-03T14:15Z decision card",
+ "sha256_mp3": "0abe83281f14544e193cae190279e8b6432f3f0d4c83435119886f8d875bd9e8",
+ "note": "ONE take for V3 master (hook A) and trial (hook B at the end). Never regenerate."
+}

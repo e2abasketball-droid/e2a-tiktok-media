@@ -30,8 +30,8 @@ HOOKS = {"A": ["hook", "promise"], "B": ["hookB", "promiseB"]}
 BODY = ["watch", "setup", "r1a", "r1b", "r1c", "q2", "r2", "q3", "r3", "close", "cta"]
 BODIES = {}
 # silence (s) placed BEFORE each line = the time the picture needs (V3: one idea at a time, 34-37 s)
-GAP = {"hook": 0.0, "hookB": 0.0, "promise": 0.25, "promiseB": 0.25, "watch": 0.45, "setup": 0.55, "r1a": 0.6, "r1b": 0.5,
-       "r1c": 0.3, "q2": 1.0, "r2": 0.45, "q3": 0.75, "r3": 0.45, "close": 1.4, "cta": 0.55}
+GAP = {"hook": 0.0, "hookB": 0.0, "promise": 0.15, "promiseB": 0.15, "watch": 0.3, "setup": 0.3, "r1a": 0.4, "r1b": 0.3,
+       "r1c": 0.2, "q2": 0.55, "r2": 0.3, "q3": 0.4, "r3": 0.3, "close": 0.9, "cta": 0.35}
 FIRST = 0.05
 TAIL = 1.0
 
@@ -131,13 +131,13 @@ def main():
         for n, k in enumerate(order):
             a, b = start[k], end[k]
             lead = seg[k][0][0]["start"] - a
-            cap = FIRST if n == 0 else 0.25   # narration from frame 1: almost no lead-in on the hook
+            cap = FIRST if n == 0 else 0.10   # narration from frame 1: almost no lead-in on the hook
             if lead > cap:   # keep at most `cap` s of the silence before the first word
                 a = seg[k][0][0]["start"] - cap
                 lead = cap
             tail = b - seg[k][0][-1]["end"]
-            if tail > 0.35:
-                b = seg[k][0][-1]["end"] + 0.35
+            if tail > 0.15:
+                b = seg[k][0][-1]["end"] + 0.15
             if n > 0:   # first word = previous line's last word + GAP, but never inside the previous clip's tail
                 place[k] = round(max(words_out[-1]["end"] + GAP[k], t + lead), 3)
             pad = place[k] - lead - t
