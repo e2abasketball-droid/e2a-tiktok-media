@@ -58,7 +58,7 @@ type ScreenItem = Timed & ({type: 'title'; lines: string[]; y?: number; size?: n
   /** 2026-11-30 (2-1-2 zone, opt-in): E2A FOUR-READ label interface: a row of numbered read tabs (1 SHOOT, 2 DUMP...).
    *  keys = [anchor, index] steps: index >= 0 lights that tab (gold, slightly larger) and dims the others; -1 = all
    *  neutral; 99 = all lit (recap). Reusable for any 2-5 read decision tree. */
-  | {type: 'reads'; labels: string[]; keys: [Anchor, number][]; y?: number; size?: number}
+  | {type: 'reads'; labels: string[]; keys: [Anchor, number][]; y?: number; size?: number; fadeIn?: boolean; fadeOut?: boolean}
   /** 2026-11-24 (NBA vs EuroLeague): league tag, NBA vs EUROLEAGUE lock-up, regulation clocks, a player's personal-foul
    *  track, a big 1-2-3 count. Inner times are anchors (resolved like `counter` steps). */
   | {type: 'league'; league: League; y?: number; align?: 'left' | 'center' | 'right'; size?: number}
@@ -546,7 +546,8 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
             );
           }
           case 'reads': {
-            const o = Math.max(0, Math.min(1, s.age / 0.2, (s.dur - s.age) / 0.25));
+            // fadeIn / fadeOut false (opt-in): the tabs persist across cuts without a dip (default: fade both ends)
+            const o = Math.max(0, Math.min(1, s.fadeIn === false ? 1 : s.age / 0.2, s.fadeOut === false ? 1 : (s.dur - s.age) / 0.25));
             const ks = s.keys.map(([a, n]) => [toLocal(a) - (lt - s.age), n] as [number, number]).sort((x, z) => x[0] - z[0]);
             let cur = -1, since = s.age;
             for (const [t0, n] of ks) if (s.age >= t0) { cur = n; since = s.age - t0; }
