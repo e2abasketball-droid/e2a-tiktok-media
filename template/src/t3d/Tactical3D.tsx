@@ -276,6 +276,8 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
   const T = React.useMemo(() => makeTacticalResolver(ep.words), [ep]);
   const cues = React.useMemo(() => autoCues(ep, laid, T, fps), [ep, laid, T, fps]);
   if (!logo) return null;
+  // 2026-12-03 (FBCV V4 edu, opt-in): ep.noCourtLogo = no logo painted on the court (no institutional branding)
+  const courtLogo = (ep as {noCourtLogo?: boolean}).noCourtLogo ? undefined : logo;
   const cur = laid.find((l) => t >= l.start && t < l.end) ?? laid[laid.length - 1];
   const {shot, start, end} = cur;
   const lt = t - start;
@@ -348,7 +350,7 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
           <>
             {panels.map((P, i) => (
               <div key={i} style={{position: 'absolute', left: 0, top: P.y0, width: W, height: P.h, overflow: 'hidden'}}>
-                <Scene3D play={P.play} pt={P.pt} cam={P.cam} W={W} H={P.h} hide={P.pn.hide ?? shot.hide} logo={logo} env={shot.env ?? ep.env} faces={ep.faces} players3d={shot.players3d ?? ep.players3d} instNs={`p${i}:`}
+                <Scene3D play={P.play} pt={P.pt} cam={P.cam} W={W} H={P.h} hide={P.pn.hide ?? shot.hide} logo={courtLogo} env={shot.env ?? ep.env} faces={ep.faces} players3d={shot.players3d ?? ep.players3d} instNs={`p${i}:`}
                   athleteRenderer={P.pn.athleteRenderer ?? shot.athleteRenderer ?? ep.athleteRenderer} athleteMotion={P.pn.athleteMotion} athleteMesh={P.pn.athleteMesh} neutral={P.pn.neutral} debug32={P.pn.debug32} />
               </div>
             ))}
@@ -358,7 +360,7 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
           </>
         )}
         {!qcProbe && !split && !panels && (
-          <Scene3D play={play} pt={pt} cam={cam} W={W} H={H} hide={shot.hide} logo={logo} env={shot.env ?? ep.env} faces={ep.faces} players3d={shot.players3d ?? ep.players3d} athleteRenderer={shot.athleteRenderer ?? ep.athleteRenderer}
+          <Scene3D play={play} pt={pt} cam={cam} W={W} H={H} hide={shot.hide} logo={courtLogo} env={shot.env ?? ep.env} faces={ep.faces} players3d={shot.players3d ?? ep.players3d} athleteRenderer={shot.athleteRenderer ?? ep.athleteRenderer}
             athleteMotion={shot.athleteMotion} athleteMesh={shot.athleteMesh} neutral={shot.neutral} debug32={shot.debug32}>
             <Overlays3D play={play} pt={pt} items={ov} />
           </Scene3D>
@@ -366,12 +368,12 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
         {!qcProbe && split && !panels && (
           <>
             <div style={{position: 'absolute', left: 0, top: 0, width: split.w1, height: split.h1, overflow: 'hidden'}}>
-              <Scene3D play={play} pt={pt} cam={split.cam1} W={split.w1} H={split.h1} hide={shot.hide} logo={logo} env={shot.env ?? ep.env} faces={ep.faces} players3d={shot.players3d ?? ep.players3d} athleteRenderer={shot.athleteRenderer ?? ep.athleteRenderer}>
+              <Scene3D play={play} pt={pt} cam={split.cam1} W={split.w1} H={split.h1} hide={shot.hide} logo={courtLogo} env={shot.env ?? ep.env} faces={ep.faces} players3d={shot.players3d ?? ep.players3d} athleteRenderer={shot.athleteRenderer ?? ep.athleteRenderer}>
                 <Overlays3D play={play} pt={pt} items={ov} />
               </Scene3D>
             </div>
             <div style={split.side ? {position: 'absolute', left: split.w1, top: 0, width: W - split.w1, height: H, overflow: 'hidden'} : {position: 'absolute', left: 0, top: split.h1, width: W, height: H - split.h1, overflow: 'hidden'}}>
-              <Scene3D play={split.play} pt={split.pt} cam={split.cam} W={split.side ? W - split.w1 : W} H={split.side ? H : H - split.h1} hide={split.hide} logo={logo} env={shot.env ?? ep.env} faces={ep.faces} players3d={shot.players3d ?? ep.players3d} instNs="split:" athleteRenderer={split.renderer ?? shot.athleteRenderer ?? ep.athleteRenderer}>
+              <Scene3D play={split.play} pt={split.pt} cam={split.cam} W={split.side ? W - split.w1 : W} H={split.side ? H : H - split.h1} hide={split.hide} logo={courtLogo} env={shot.env ?? ep.env} faces={ep.faces} players3d={shot.players3d ?? ep.players3d} instNs="split:" athleteRenderer={split.renderer ?? shot.athleteRenderer ?? ep.athleteRenderer}>
                 <Overlays3D play={split.play} pt={split.pt} items={split.ov} />
               </Scene3D>
             </div>

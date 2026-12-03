@@ -2,7 +2,7 @@
 // premium word-by-word subtitles, freeze/rewind treatments and the logo. Designed for 1080x1920
 // inside the Reels/TikTok/Shorts safe area (top 220 px, bottom 420 px, right 150 px kept clear).
 import React from 'react';
-import {Img, staticFile} from 'remotion';
+import {Img, staticFile, useVideoConfig} from 'remotion';
 import {BODY, DISPLAY, GOLD, NAVY, WHITE} from '../pro/brand';
 import {T} from './brandTheme';
 
@@ -85,16 +85,21 @@ export const SAFE = {left: 40, right: 1080 - 40, top: 220, bottom: 1920 - 420, r
  *  the safe area (it slides sideways / down when the player is near an edge); the leader line keeps
  *  pointing at the player. Script, play and edit timing are untouched. */
 export const PinLabel: React.FC<{x: number; y: number; text: string; age: number; dur: number; tone?: 'gold' | 'red' | 'white'; dy?: number; dx?: number; size?: number}> = ({x, y, text, age, dur, tone = 'gold', dy = -70, dx = 0, size = 40}) => {
+  // 2026-12-03 (FBCV V4 edu): frame-size aware. Portrait 1080x1920 keeps the exact previous SAFE box; any other
+  // frame (16:9) uses its own size, so pins on the right half of a landscape frame are no longer dropped.
+  const {width: FW, height: FH} = useVideoConfig();
+  const land = FW !== 1080 || FH !== 1920;
+  const SF = land ? {left: 60, right: FW - 60, top: 70, railX: FW - 60, railY0: FH} : SAFE;
   // the player itself is out of shot: no label (it was never visible before either)
-  if (x < 0 || x > 1080 || y < 0 || y > 1920) return null;
+  if (x < 0 || x > FW || y < 0 || y > FH) return null;
   const a = inOut(age, dur, 0.25, 0.2);
   const bg = tone === 'red' ? '#E5483A' : tone === 'white' ? 'rgba(255,255,255,0.95)' : GOLD;
   const fg = tone === 'white' ? NAVY : tone === 'red' ? WHITE : NAVY;
-  const ty = Math.max(SAFE.top + size * 1.5, y + dy);
+  const ty = Math.max(SF.top + size * 1.5, y + dy);
   // full-scale box (the pop-in scale only shrinks it): text + horizontal padding 2x16 + safety 6
   const half = (textWidth(text, `900 ${size}px ${BODY}`, 1.5) + 32 + 6) / 2;
-  const right = ty > SAFE.railY0 ? SAFE.railX : SAFE.right; // ty = bottom edge of the label box
-  const cx = Math.min(Math.max(x + dx, SAFE.left + half), right - half);
+  const right = ty > SF.railY0 ? SF.railX : SF.right; // ty = bottom edge of the label box
+  const cx = Math.min(Math.max(x + dx, SF.left + half), right - half);
   const lead = Math.abs(y - ty);
   // side placement (V2): the leader runs diagonally from the player to the near edge of the label
   const side = Math.abs(cx - x) > half;
@@ -104,7 +109,7 @@ export const PinLabel: React.FC<{x: number; y: number; text: string; age: number
   return (
     <>
       {side ? (
-        <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, opacity: a * 0.9}}>
+        <svg width={FW} height={FH} style={{position: 'absolute', left: 0, top: 0, opacity: a * 0.9}}>
           <line x1={x} y1={y} x2={x + (ex - x) * grow} y2={y + (ey - y) * grow} stroke={bg} strokeWidth={3} />
         </svg>
       ) : (
@@ -121,15 +126,19 @@ export const PinLabel: React.FC<{x: number; y: number; text: string; age: number
 export const FreezeFrame: React.FC<{age: number; dur: number; label?: string}> = ({age, dur, label = 'FREEZE'}) => {
   const a = inOut(age, dur, 0.15, 0.15);
   const L = 70;
+  // 2026-12-03 (FBCV V4 edu): a non-portrait frame puts the brackets in its own corners; portrait unchanged
+  const {width: FW, height: FH} = useVideoConfig();
+  const land = FW !== 1080 || FH !== 1920;
+  const TOP = land ? 50 : 240, BOT = land ? 50 : 440;
   const corner = (s: React.CSSProperties) => <div style={{position: 'absolute', width: L, height: L, borderColor: GOLD, borderStyle: 'solid', borderWidth: 0, opacity: a, ...s}} />;
   return (
     <>
-      {corner({left: 40, top: 240, borderLeftWidth: 5, borderTopWidth: 5})}
-      {corner({right: 40, top: 240, borderRightWidth: 5, borderTopWidth: 5})}
-      {corner({left: 40, bottom: 440, borderLeftWidth: 5, borderBottomWidth: 5})}
-      {corner({right: 40, bottom: 440, borderRightWidth: 5, borderBottomWidth: 5})}
+      {corner({left: 40, top: TOP, borderLeftWidth: 5, borderTopWidth: 5})}
+      {corner({right: 40, top: TOP, borderRightWidth: 5, borderTopWidth: 5})}
+      {corner({left: 40, bottom: BOT, borderLeftWidth: 5, borderBottomWidth: 5})}
+      {corner({right: 40, bottom: BOT, borderRightWidth: 5, borderBottomWidth: 5})}
       {/* label '' (2026-11-24 V3 opt-in): corners only, no tag */}
-      {label ? <div data-qc="freeze" style={{position: 'absolute', right: 60, top: 258, fontFamily: BODY, fontWeight: 900, fontSize: 26, letterSpacing: 5, color: NAVY, background: GOLD, padding: '4px 12px', borderRadius: 6, opacity: a}}>❚❚ {label}</div> : null}
+      {label ? <div data-qc="freeze" style={{position: 'absolute', right: 60, top: TOP + 18, fontFamily: BODY, fontWeight: 900, fontSize: 26, letterSpacing: 5, color: NAVY, background: GOLD, padding: '4px 12px', borderRadius: 6, opacity: a}}>❚❚ {label}</div> : null}
     </>
   );
 };
