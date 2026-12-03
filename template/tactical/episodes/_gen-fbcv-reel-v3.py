@@ -164,12 +164,12 @@ for x in s['sfx']:
     if x['name'] == 'swish':
         x['at'] = L('caseB', MAKE_B)
 # camera: wide while X2 jumps; on the pop it moves to frame passer + shooter; tight-ish on the catch -> release with
-# the rim direction in frame; then follows the ball and lands on the rim for the make (no flashy moves, eased keys)
+# the rim direction in frame (target on the shooter: preview 1 had him under the subtitle band); then follows the ball and lands on the rim for the make (no flashy moves, eased keys)
 s['camera'] = [
     {'at': 0, 'rig': {'type': 'orbit', 'target': [-0.4, 5.2, 0], 'dist': 12.5, 'pitch': 46, 'yaw': -10, 'fov': 42}},
     {'at': L('caseB', B_F[1]), 'rig': {'type': 'orbit', 'target': [-0.4, 5.2, 0], 'dist': 12.5, 'pitch': 46, 'yaw': -10, 'fov': 42}},
-    {'at': L('caseB', CATCH_B - 0.1), 'rig': {'type': 'orbit', 'target': [0.3, 7.6, 1.0], 'dist': 8.4, 'pitch': 56, 'yaw': -8, 'fov': 44}, 'ease': 'inOut'},
-    {'at': L('caseB', REL_B + 0.1), 'rig': {'type': 'orbit', 'target': [0.4, 8.0, 1.3], 'dist': 7.6, 'pitch': 58, 'yaw': -6, 'fov': 45}, 'ease': 'inOut'},
+    {'at': L('caseB', CATCH_B - 0.1), 'rig': {'type': 'orbit', 'target': [0.7, 8.3, 1.0], 'dist': 8.4, 'pitch': 56, 'yaw': -8, 'fov': 44}, 'ease': 'inOut'},
+    {'at': L('caseB', REL_B + 0.1), 'rig': {'type': 'orbit', 'target': [0.75, 8.35, 1.3], 'dist': 7.6, 'pitch': 58, 'yaw': -6, 'fov': 45}, 'ease': 'inOut'},
     {'at': L('caseB', MAKE_B - 0.15), 'rig': {'type': 'orbit', 'target': [0.2, 3.8, 2.4], 'dist': 9.0, 'pitch': 64, 'yaw': -5, 'fov': 46}, 'ease': 'inOut'},
     {'at': '@end', 'rig': {'type': 'orbit', 'target': [0.2, 3.5, 2.4], 'dist': 8.8, 'pitch': 65, 'yaw': -5, 'fov': 46}, 'ease': 'linear'}]
 
