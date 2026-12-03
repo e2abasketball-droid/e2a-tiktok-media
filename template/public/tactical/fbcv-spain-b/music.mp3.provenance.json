@@ -1,0 +1,5 @@
+{
+ "licence_key": "music/synth/tactical",
+ "source": "E2A in-house synth engine music/e2a_music.py --story tactical --no-sfx --soft-edges (no samples)",
+ "sha256": "bf283a0ed5e86d562143dcaf23db51e1c8c3cc2af41f5bea90117208dc9a30b0"
+}

@@ -23,8 +23,13 @@ import type {RulesOv} from './rules3d';
 import {Rules3D} from './rules3d';
 import type {CueOv} from './cues3d';
 import {Cues3D} from './cues3d';
+import {T} from './brandTheme';
 
-export const GOLD3 = '#E0B455';
+// 2026-12-03: live binding (brand theme); default unchanged
+export let GOLD3 = T.gold3;
+export const setGold3 = (c: string) => {
+  GOLD3 = c;
+};
 export const RED3 = '#E5483A';
 export const WHITE3 = '#FFFFFF';
 
@@ -183,7 +188,7 @@ const printTex = (() => {
     g.strokeStyle = '#FFF6DF';
     g.stroke();
     if (foot === 1) g.scale(-1, 1);
-    g.fillStyle = '#0B1C3D';
+    g.fillStyle = T.navy;
     g.font = '900 190px Anton, Inter, sans-serif';
     g.textAlign = 'center';
     g.textBaseline = 'middle';
@@ -527,7 +532,7 @@ export const Overlays3D: React.FC<{play: Play; pt: number; items: LiveOv3[]}> = 
           case 'marker': {
             const p = P(o.player);
             const att = (o.team ?? (o.player.startsWith('O') ? 'attack' : 'defense')) === 'attack';
-            const col = o.color ?? (att ? '#C9A24D' : '#FFFFFF');
+            const col = o.color ?? (att ? T.gold : '#FFFFFF');
             // focus level from keys [[shotSecond, level], ...] (linear), default 0.65 = normal
             const fk = o.focusKeys ?? [];
             let lv = 0.65;

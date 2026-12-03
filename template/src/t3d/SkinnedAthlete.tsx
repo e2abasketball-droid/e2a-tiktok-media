@@ -128,6 +128,31 @@ export const jerseyTexture = (kit: Record<string, string>, num: string) => {
   return t;
 };
 
+// 2026-12-03 (FBCV pilot): plain shorts fabric in a kit colour (same deterministic speckle as the jersey)
+const shortsTex = new Map<string, THREE.Texture>();
+const shortsTexture = (col: string) => {
+  const hit = shortsTex.get(col);
+  if (hit) return hit;
+  const c = document.createElement('canvas');
+  c.width = 512;
+  c.height = 256;
+  const g = c.getContext('2d')!;
+  g.fillStyle = col;
+  g.fillRect(0, 0, 512, 256);
+  const dark = new THREE.Color(col).getHSL({h: 0, s: 0, l: 0}).l < 0.5;
+  const n1 = shade(col, dark ? 1.35 : 1.03);
+  const n2 = shade(col, dark ? 0.62 : 0.94);
+  for (let i = 0; i < 2600; i++) {
+    g.fillStyle = i % 2 ? n1 : n2;
+    g.fillRect((i * 7919) % 512, (i * 3571) % 256, 1, 1);
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.flipY = false;
+  shortsTex.set(col, t);
+  return t;
+};
+
 // ---------------------------------------------------------------- Realism V3 jersey texture (2026-11-22, athleteRenderer 'v3')
 // The v1 texture (1024 x 512, gold digits with a GOLD outline on navy) read as a gold blob at phone size: no edge between
 // fill and outline, digits squashed to 0.74. V3: 2048 x 1024, digits with a navy KEYLINE between the fill and the trim
@@ -371,6 +396,17 @@ const instanceOf = (template: THREE.Group, key: string, bonesDesc: ClipBone[], l
         const c = mm.clone();
         c.color = new THREE.Color(look.skin);
         return matte(c);
+      }
+      // 2026-12-03 (FBCV pilot): a kit with `full` recolours the parts the GLB bakes in (shorts, trim, socks, shoes)
+      if (look.kit?.full && !mm.name.startsWith('E2A_jersey')) {
+        const n = mm.name;
+        const col = n.startsWith('E2A_shorts') ? look.kit.shorts : n.startsWith('E2A_trim') ? look.kit.trim : n.startsWith('E2A_sock') ? look.kit.sock : n.startsWith('E2A_shoe') ? look.kit.shoe : n.startsWith('E2A_sole') ? look.kit.sole : undefined;
+        if (col) {
+          const c = mm.clone();
+          if (n.startsWith('E2A_shorts')) c.map = shortsTexture(col);
+          c.color = new THREE.Color(n.startsWith('E2A_shorts') ? '#ffffff' : col);
+          return matte(c);
+        }
       }
       if (mm.name.startsWith('E2A_jersey') && look.num && look.kit) {
         const c = mm.clone();

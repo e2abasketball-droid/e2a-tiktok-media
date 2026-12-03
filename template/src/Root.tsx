@@ -98,6 +98,20 @@ export const Root: React.FC = () => (
         return {fps, durationInFrames: Math.ceil(tactical3dDuration(props.episode) * fps)};
       }}
     />
+    {/* 2026-12-03 (FBCV pilot): the same engine in 16:9 for long-form educational videos (opt-in composition) */}
+    <Composition
+      id="Tactical3DLandscape"
+      component={Tactical3D}
+      durationInFrames={30 * 34}
+      fps={30}
+      width={1920}
+      height={1080}
+      defaultProps={{episode: staggerEpisodeV2}}
+      calculateMetadata={({props}) => {
+        const fps = props.episode.fps ?? 30;
+        return {fps, durationInFrames: Math.ceil(tactical3dDuration(props.episode) * fps)};
+      }}
+    />
     <Composition
       id="ChoreoLab"
       component={ChoreoLab}

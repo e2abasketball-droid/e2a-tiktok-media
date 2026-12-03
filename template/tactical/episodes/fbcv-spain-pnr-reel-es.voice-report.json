@@ -1,0 +1,84 @@
+{
+ "source": "public/tactical/fbcv-spain/voice-raw.mp3",
+ "source_sec": 29.68,
+ "preroll": 0.12,
+ "output": "public/tactical/fbcv-spain/voice.wav",
+ "output_sec": 34.53,
+ "inserted_total_sec": 4.73,
+ "last_word_end": 34.61,
+ "gaps": [
+  {
+   "after": "Dos bloqueos.",
+   "natural_silence": [
+    2.35,
+    2.68
+   ],
+   "natural_sec": 0.33,
+   "target_sec": 0.7,
+   "inserted_sec": 0.37,
+   "cut_at_source": 2.585,
+   "why": "hook titles land"
+  },
+  {
+   "after": "frenar la continuaci\u00f3n.",
+   "natural_silence": [
+    9.39,
+    9.82
+   ],
+   "natural_sec": 0.43,
+   "target_sec": 1.1,
+   "inserted_sec": 0.67,
+   "cut_at_source": 9.585,
+   "why": "both screens drawn before Case A"
+  },
+  {
+   "after": "nadie recoge al que contin\u00faa.",
+   "natural_silence": [
+    14.17,
+    14.53
+   ],
+   "natural_sec": 0.36,
+   "target_sec": 0.9,
+   "inserted_sec": 0.54,
+   "cut_at_source": 14.335,
+   "why": "freeze: the roller is alone"
+  },
+  {
+   "after": "bajo el aro.",
+   "natural_silence": [
+    16.98,
+    17.31
+   ],
+   "natural_sec": 0.33,
+   "target_sec": 1.5,
+   "inserted_sec": 1.17,
+   "cut_at_source": 17.215,
+   "why": "layup lands + CANASTA F\u00c1CIL"
+  },
+  {
+   "after": "Tiro liberado.",
+   "natural_silence": [
+    22.68,
+    23.04
+   ],
+   "natural_sec": 0.36,
+   "target_sec": 1.8,
+   "inserted_sec": 1.44,
+   "cut_at_source": 22.825,
+   "why": "ball flight to the swish + TIRO LIBERADO"
+  },
+  {
+   "after": "conceder algo.",
+   "natural_silence": [
+    27.74,
+    28.2
+   ],
+   "natural_sec": 0.46,
+   "target_sec": 1.0,
+   "inserted_sec": 0.54,
+   "cut_at_source": 28.025,
+   "why": "title holds before the closing question"
+  }
+ ],
+ "note": "one approved take, never re-synthesised or time-stretched; only room tone inserted at acoustic silences"
+}

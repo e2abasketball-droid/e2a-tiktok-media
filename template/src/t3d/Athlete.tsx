@@ -25,7 +25,15 @@ export const KITS_IQ: Record<'O' | 'X', Kit> = {
   O: {jersey: '#F3F1EC', trim: '#C9A24D', number: '#B8892F', shorts: '#F3F1EC', shoe: '#F2F2F0', sole: '#1A1A1A', sock: '#F4F4F4'},
   X: {jersey: '#0E2147', trim: '#FFFFFF', number: '#FFFFFF', shorts: '#0E2147', shoe: '#1D1F24', sole: '#F2F2F2', sock: '#1D1F24'},
 };
-export const kitOf = (play: {kitSet?: string} | undefined, team: 'O' | 'X'): Kit => (play?.kitSet === 'iq' ? KITS_IQ : KITS)[team];
+/** 2026-12-03 (FBCV pilot, opt-in per play: play.kitSet = 'fbcv'): attack in a concept FBCV kit inspired by the 25-26
+ *  Valencian selection home kit seen in FBCV photos (royal blue, red-orange trim and numbers; no sponsor or maker marks);
+ *  defence in a neutral white/charcoal kit that is no real team. `full` asks the skinned athlete to recolour shorts, trim,
+ *  socks and shoes too (the legacy GLB bakes E2A navy/gold into them). Default kits unchanged. */
+export const KITS_FBCV: Record<'O' | 'X', Kit & {full?: string}> = {
+  O: {jersey: '#1446A8', trim: '#F24F00', number: '#FF5A0F', shorts: '#1446A8', shoe: '#F2F2F0', sole: '#1A1A1A', sock: '#F4F4F4', full: '1'},
+  X: {jersey: '#F3F2EF', trim: '#3A3F4A', number: '#2B2F38', shorts: '#F3F2EF', shoe: '#2B2F38', sole: '#F2F2F2', sock: '#F3F2EF', full: '1'},
+};
+export const kitOf = (play: {kitSet?: string} | undefined, team: 'O' | 'X'): Kit => (play?.kitSet === 'fbcv' ? KITS_FBCV : play?.kitSet === 'iq' ? KITS_IQ : KITS)[team];
 
 export const SKINS = ['#6B4630', '#C68E63', '#8D5A3B', '#E0B08A', '#4E3122', '#B57A52', '#9C6847', '#D9A27A', '#5C3B28', '#A87250'];
 

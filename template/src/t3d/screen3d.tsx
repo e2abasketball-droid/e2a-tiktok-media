@@ -4,7 +4,7 @@
 import React from 'react';
 import {Img, staticFile} from 'remotion';
 import {BODY, DISPLAY, GOLD, NAVY, WHITE} from '../pro/brand';
-import {LOGO} from '../brand';
+import {T} from './brandTheme';
 
 const clamp = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const eo = (x: number) => 1 - Math.pow(1 - clamp(x), 3);
@@ -60,7 +60,7 @@ export const Stamp: React.FC<{text: string; age: number; dur: number; y?: number
   const s = 0.9 + 0.1 * eo(age / 0.3);
   return (
     <div style={{position: 'absolute', left: 0, right: 0, top: y, display: 'flex', justifyContent: 'center', opacity: a, transform: `translateY(${(1 - eo(age / 0.3)) * 30}px) scale(${s})`}}>
-      <div data-qc="stamp" style={{display: 'flex', alignItems: 'center', gap: 18, background: 'rgba(11,28,61,0.92)', border: `3px solid ${GOLD}`, borderRadius: 18, padding: '14px 30px', boxShadow: '0 14px 50px rgba(0,0,0,0.55)'}}>
+      <div data-qc="stamp" style={{display: 'flex', alignItems: 'center', gap: 18, background: `rgba(${T.navyRgb},0.92)`, border: `3px solid ${GOLD}`, borderRadius: 18, padding: '14px 30px', boxShadow: '0 14px 50px rgba(0,0,0,0.55)'}}>
         {badge && <span style={{fontFamily: DISPLAY, fontSize: 70, color: NAVY, background: GOLD, borderRadius: 12, padding: '0 16px', lineHeight: 1.15}}>{badge}</span>}
         <span style={{fontFamily: DISPLAY, fontSize: 78, letterSpacing: 2, color: tone === 'gold' ? GOLD : WHITE, lineHeight: 1.1}}>{text}</span>
       </div>
@@ -138,7 +138,7 @@ export const RewindTag: React.FC<{age: number; dur: number}> = ({age, dur}) => {
   const a = inOut(age, dur, 0.08, 0.12);
   return (
     <>
-      <div style={{position: 'absolute', inset: 0, background: 'rgba(11,28,61,0.18)', opacity: a}} />
+      <div style={{position: 'absolute', inset: 0, background: `rgba(${T.navyRgb},0.18)`, opacity: a}} />
       <div data-qc="rewind" data-qc-text="1" style={{position: 'absolute', left: 60, top: 258, fontFamily: BODY, fontWeight: 900, fontSize: 30, letterSpacing: 5, color: WHITE, opacity: a}}>◀◀ REWIND</div>
       {Array.from({length: 5}, (_, i) => (
         <div key={i} style={{position: 'absolute', left: 0, right: 0, top: ((age * 2400 + i * 380) % 1920) | 0, height: 2, background: 'rgba(255,255,255,0.18)', opacity: a}} />
@@ -149,7 +149,7 @@ export const RewindTag: React.FC<{age: number; dur: number}> = ({age, dur}) => {
 
 export const Logo: React.FC<{age: number; big?: boolean; y?: number; width?: number}> = ({age, big, y, width}) => (
   <div style={{position: 'absolute', left: 0, right: 0, top: y ?? (big ? 1010 : 1640), display: 'flex', justifyContent: 'center', opacity: eo(age / 0.4)}}>
-    <Img data-qc="logo" src={staticFile(LOGO)} style={{width: width ?? (big ? 380 : 170), opacity: 0.95}} />
+    <Img data-qc="logo" src={staticFile(T.logo)} style={{width: width ?? (big ? 380 : 170), opacity: 0.95}} />
   </div>
 );
 
@@ -242,7 +242,7 @@ export const StepBadge: React.FC<{n: number; text: string; age: number; dur: num
     <div style={{position: 'absolute', left: 60, top: y, display: 'flex', alignItems: 'center', gap: 0, opacity: a, transform: `translateX(${(1 - pop) * -14}px)`}}>
       <div data-qc="stamp" style={{display: 'flex', alignItems: 'center', boxShadow: '0 14px 44px rgba(0,0,0,0.5)', borderRadius: 60}}>
         <div style={{width: 112, height: 112, borderRadius: 56, background: GOLD, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: DISPLAY, fontSize: 78, color: NAVY, transform: `scale(${0.6 + 0.4 * eo(age / 0.25)})`, zIndex: 1}}>{n}</div>
-        <div style={{marginLeft: -26, paddingLeft: 44, paddingRight: 30, height: 86, display: 'flex', alignItems: 'center', background: 'rgba(11,28,61,0.94)', border: `3px solid ${GOLD}`, borderLeft: 'none', borderRadius: '0 18px 18px 0', fontFamily: DISPLAY, fontSize: 60, letterSpacing: 2, color: GOLD, clipPath: `inset(0 ${(1 - eo((age - 0.1) / 0.35)) * 100}% 0 0)`}}>{text}</div>
+        <div style={{marginLeft: -26, paddingLeft: 44, paddingRight: 30, height: 86, display: 'flex', alignItems: 'center', background: `rgba(${T.navyRgb},0.94)`, border: `3px solid ${GOLD}`, borderLeft: 'none', borderRadius: '0 18px 18px 0', fontFamily: DISPLAY, fontSize: 60, letterSpacing: 2, color: GOLD, clipPath: `inset(0 ${(1 - eo((age - 0.1) / 0.35)) * 100}% 0 0)`}}>{text}</div>
       </div>
     </div>
   );
@@ -258,7 +258,7 @@ export const OfferCounter: React.FC<{steps: number[]; total: number; age: number
   const full = k >= total;
   return (
     <div style={{position: 'absolute', left: 60, top: y, opacity: a}}>
-      <div data-qc="stamp" style={{display: 'flex', alignItems: 'center', gap: 16, background: full ? GOLD : 'rgba(11,28,61,0.94)', border: `3px solid ${GOLD}`, borderRadius: 18, padding: '8px 26px 8px 18px', boxShadow: '0 12px 40px rgba(0,0,0,0.5)'}}>
+      <div data-qc="stamp" style={{display: 'flex', alignItems: 'center', gap: 16, background: full ? GOLD : `rgba(${T.navyRgb},0.94)`, border: `3px solid ${GOLD}`, borderRadius: 18, padding: '8px 26px 8px 18px', boxShadow: '0 12px 40px rgba(0,0,0,0.5)'}}>
         <svg width="58" height="58" viewBox="0 0 24 24">
           <path d="M7 11V5.5a1.5 1.5 0 0 1 3 0V10m0-5.5V4a1.5 1.5 0 0 1 3 0v6m0-5a1.5 1.5 0 0 1 3 0v6m0-3.5a1.5 1.5 0 0 1 3 0V15a7 7 0 0 1-7 7h-1.2a6 6 0 0 1-4.8-2.4l-3.2-4.3a1.6 1.6 0 0 1 2.5-2L7 15" fill="none" stroke={full ? NAVY : GOLD} strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
@@ -282,7 +282,7 @@ export const StepCounter: React.FC<{pt: number; gather: number; lands: number[];
   const label = k > 0 ? labels[k - 1] : g && gatherLabel ? 'GATHER' : '';
   return (
     <div style={{position: 'absolute', left: 60, top: y, opacity: a, display: 'flex', alignItems: 'center', gap: 18}}>
-      <div data-qc="stamp" style={{display: 'flex', alignItems: 'center', gap: 14, background: 'rgba(11,28,61,0.94)', border: `3px solid ${GOLD}`, borderRadius: 18, padding: '10px 18px', boxShadow: '0 12px 40px rgba(0,0,0,0.5)'}}>
+      <div data-qc="stamp" style={{display: 'flex', alignItems: 'center', gap: 14, background: `rgba(${T.navyRgb},0.94)`, border: `3px solid ${GOLD}`, borderRadius: 18, padding: '10px 18px', boxShadow: '0 12px 40px rgba(0,0,0,0.5)'}}>
         <span style={{fontFamily: DISPLAY, fontSize: 40, letterSpacing: 2, color: g ? GOLD : 'rgba(255,255,255,0.45)', marginRight: 4}}>GATHER</span>
         {lands.map((_, i) => {
           const on = i < k;
@@ -332,7 +332,7 @@ export const TacticalHUD: React.FC<{tag: string; text: string; age: number; dur:
     <div style={{position: 'absolute', left: 60, top: y, opacity: a, transform: `translateX(${(1 - eo(age / 0.3)) * -16}px)`}}>
       <div data-qc="stamp" style={{display: 'flex', alignItems: 'center', boxShadow: '0 10px 30px rgba(0,0,0,0.45)', borderRadius: 10, overflow: 'hidden'}}>
         <span style={{fontFamily: DISPLAY, fontSize: 44, lineHeight: 1.2, color: NAVY, background: GOLD, padding: '0 16px'}}>{tag}</span>
-        <span style={{fontFamily: BODY, fontWeight: 900, fontSize: 30, letterSpacing: 3, color: WHITE, background: 'rgba(11,28,61,0.92)', padding: '12px 18px', clipPath: `inset(0 ${(1 - eo((age - 0.08) / 0.3)) * 100}% 0 0)`}}>{text}</span>
+        <span style={{fontFamily: BODY, fontWeight: 900, fontSize: 30, letterSpacing: 3, color: WHITE, background: `rgba(${T.navyRgb},0.92)`, padding: '12px 18px', clipPath: `inset(0 ${(1 - eo((age - 0.08) / 0.3)) * 100}% 0 0)`}}>{text}</span>
       </div>
     </div>
   );

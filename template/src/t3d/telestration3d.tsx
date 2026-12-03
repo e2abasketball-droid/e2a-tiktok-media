@@ -15,6 +15,7 @@ import type {V2, V3} from '../tactical/geometry.ts';
 import type {Play} from '../tactical/play.ts';
 import {posAt, sample} from '../tactical/play.ts';
 import {W3} from './Athlete';
+import {T} from './brandTheme';
 
 const clamp = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const eo = (x: number) => 1 - Math.pow(1 - clamp(x), 3);
@@ -87,7 +88,7 @@ export const textTex = (() => {
     const g2 = c.getContext('2d')!;
     g2.clearRect(0, 0, c.width, c.height);
     if (plate) {
-      g2.fillStyle = 'rgba(11,28,61,0.78)';
+      g2.fillStyle = `rgba(${T.navyRgb},0.78)`;
       const r = 26;
       g2.beginPath();
       g2.roundRect(4, 4, c.width - 8, c.height - 8, r);
@@ -132,7 +133,7 @@ export const Telestration3D: React.FC<{play: Play; pt: number; o: TeleOv & {age:
   switch (o.type) {
     case 'spot': {
       const p = at2(play, pt, o.player, o.at);
-      const col = o.color ?? (o.player?.startsWith('X') ? '#F06A55' : '#F2C76A');
+      const col = o.color ?? (o.player?.startsWith('X') ? '#F06A55' : T.telGold);
       const k = o.strength ?? 1;
       // pulse in (overshoot), then a slow breath while it holds
       const pop = o.age < 0.35 ? 0.75 + 0.35 * Math.sin((Math.PI / 2) * (o.age / 0.35)) : 1.1 - 0.1 * eo((o.age - 0.35) / 0.25);
@@ -157,7 +158,7 @@ export const Telestration3D: React.FC<{play: Play; pt: number; o: TeleOv & {age:
     }
     case 'ripple': {
       const p = at2(play, pt, o.player, o.at);
-      const col = o.color ?? '#F2C76A';
+      const col = o.color ?? T.telGold;
       const R = o.r ?? 1.6;
       const per = o.period ?? 0.55;
       const n = o.rings ?? 2;
@@ -186,7 +187,7 @@ export const Telestration3D: React.FC<{play: Play; pt: number; o: TeleOv & {age:
       const base = at2(play, pt, o.player, o.at);
       const c: V2 = [base[0] + (o.offset?.[0] ?? 0), base[1] + (o.offset?.[1] ?? 0)];
       const {right, up} = yawAxes(o.yaw ?? 0);
-      const t = textTex(o.text, o.color ?? '#F2C76A', o.plate ?? false);
+      const t = textTex(o.text, o.color ?? T.telGold, o.plate ?? false);
       const h = (o.size ?? 0.9) * (0.92 + 0.08 * eo(o.age / 0.3));
       // mask reveal from the left (baseline direction), then hold
       const rev = eo(o.age / 0.35);
@@ -200,7 +201,7 @@ export const Telestration3D: React.FC<{play: Play; pt: number; o: TeleOv & {age:
       if (!f.inFlight) return null;
       const len = o.len ?? 0.22;
       const N = 12;
-      const col = o.color ?? '#FFE3A3';
+      const col = o.color ?? T.telGoldSoft;
       return (
         <group>
           {Array.from({length: N}, (_, i) => {
@@ -221,7 +222,7 @@ export const Telestration3D: React.FC<{play: Play; pt: number; o: TeleOv & {age:
     case 'ghostTrail': {
       const n = o.n ?? 5;
       const len = o.len ?? 0.45;
-      const col = o.color ?? (o.player.startsWith('X') ? '#F06A55' : '#F2C76A');
+      const col = o.color ?? (o.player.startsWith('X') ? '#F06A55' : T.telGold);
       const now = posAt(play.tracks[o.player], clamp(pt, 0, play.duration));
       return (
         <group>
@@ -258,7 +259,7 @@ export const Telestration3D: React.FC<{play: Play; pt: number; o: TeleOv & {age:
       const L = Math.hypot(vs[0] - at[0], vs[1] - at[1]) || 1;
       const n: V2 = [(vs[0] - at[0]) / L, (vs[1] - at[1]) / L];
       const side: V2 = [-n[1], n[0]];
-      const gold = '#F2C76A';
+      const gold = T.telGold;
       const c: V2 = [me[0] + n[0] * 0.18, me[1] + n[1] * 0.18];
       // stencil: a short wide bar (the wall the defender meets) + a soft pad under both feet
       const bar = floorQuad(c, side, n, 1.25 * pop, 0.16, 0.015);
@@ -272,7 +273,7 @@ export const Telestration3D: React.FC<{play: Play; pt: number; o: TeleOv & {age:
       // one pulse ring at the plant (play time, so a rewind / slow motion keeps it honest)
       const pu = clamp(since / 0.5);
       const {right, up} = yawAxes(o.yaw ?? 0);
-      const num = textTex(String(o.n), '#0B1C3D', false);
+      const num = textTex(String(o.n), T.navy, false);
       const lab = textTex(o.label, gold, true);
       const hs = (o.size ?? 0.42) * pop;
       const off = o.labelOffset ?? [0, 0];
@@ -319,9 +320,9 @@ export const PassTravel: React.FC<{play: Play; pt: number; src: string; dst: str
     <group>
       <mesh geometry={ribbon(line, 0.42, 0.01)} material={flat(col, 0.12 * a)} />
       <mesh geometry={ribbon(line, 0.08, 0.013)} material={flat(col, 0.75 * a)} />
-      {u < 0.999 && <mesh geometry={ribbon(tail, 0.2, 0.015)} material={add('#FFE3A3', 0.9 * a)} />}
+      {u < 0.999 && <mesh geometry={ribbon(tail, 0.2, 0.015)} material={add(T.telGoldSoft, 0.9 * a)} />}
       {u < 0.999 && (
-        <mesh position={W3([head[0], head[1], 0.016])} rotation={[-Math.PI / 2, 0, 0]} scale={0.38} material={add('#FFE3A3', 0.9 * a, radial())}>
+        <mesh position={W3([head[0], head[1], 0.016])} rotation={[-Math.PI / 2, 0, 0]} scale={0.38} material={add(T.telGoldSoft, 0.9 * a, radial())}>
           <planeGeometry args={[2, 2]} />
         </mesh>
       )}

@@ -11,7 +11,7 @@ import {ballPhase, posAt, routeOf, sample} from '../tactical/play.ts';
 import type {CamKey3} from './camera3d.ts';
 import {camera3At} from './camera3d.ts';
 import type {LiveOv3, Ov3} from './overlays3d';
-import {Overlays3D, projector} from './overlays3d';
+import {Overlays3D, projector, setGold3} from './overlays3d';
 import type {PlayWithActions} from './rig.ts';
 import {Scene3D} from './Scene';
 import type {AthleteRenderer} from './realism-v3/index.ts';
@@ -25,7 +25,8 @@ import type {SbTeam} from './broadcast';
 import type {League} from './leagues';
 import {countedSteps} from './overlays3d';
 import '../theme';
-import {LOGO} from '../brand';
+import {applyBrandTheme} from './brandTheme';
+import {T as BT} from './brandTheme';
 
 type Word = {text: string; start: number; end: number};
 type Timed = {from: Anchor; to?: Anchor};
@@ -72,6 +73,7 @@ type ScreenItem = Timed & ({type: 'title'; lines: string[]; y?: number; size?: n
  *  rendered exactly as before. */
 export type Split3 = {play: string; remap: RemapKey[]; camera: CamKeyA[]; ov3?: (Timed & Ov3)[]; hide?: string[]; ratio?: number; athleteRenderer?: AthleteRenderer;
   /** 2026-11-24 V2: 'brand' = thin navy/gold seam (default: the original red/gold/blue seam) */ seam?: 'brand';
+  /** 2026-12-03 (FBCV pilot, opt-in): 'h' = side by side (shot's view on the LEFT `ratio` of the width); default stacked */ dir?: 'h';
   /** V3 2026-11-24 (opt-in): animated split [anchor, ratio] keys (smoothstep between keys), e.g. 1 -> 0.5 = the second court
    *  slides in from the bottom while both cameras keep moving; overrides `ratio` */ ratioKeys?: [Anchor, number][]};
 type CamKeyA = Omit<CamKey3, 'at'> & {at: Anchor};
@@ -225,7 +227,7 @@ const useLogo = () => {
   const [h] = React.useState(() => delayRender('logo + fonts'));
   React.useEffect(() => {
     const img = new Image();
-    img.src = staticFile(LOGO);
+    img.src = staticFile(BT.courtLogo);
     Promise.all([new Promise((r) => (img.onload = r)), document.fonts.load('150px Anton'), document.fonts.load('900 40px Inter')]).then(() => {
       setLogo(img);
       continueRender(h);
@@ -263,6 +265,9 @@ const BoundsProbe: React.FC<{frame: number}> = ({frame}) => {
 };
 
 export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({episode: ep, qcProbe}) => {
+  // 2026-12-03 (FBCV pilot): opt-in brand theme (episode.brand); set before any child reads it. Default 'e2a' = unchanged.
+  applyBrandTheme((ep as {brand?: string}).brand);
+  setGold3(BT.gold3);
   const frame = useCurrentFrame();
   const {fps, width: W, height: H} = useVideoConfig();
   const logo = useLogo();
@@ -308,14 +313,16 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
             }
           }
         }
-        const h1 = Math.min(H, Math.round(H * ratio));
-        if (h1 >= H - 1) return undefined; // animated split fully open: single view (no zero-height canvas)
+        const side = sp.dir === 'h';
+        const h1 = side ? H : Math.min(H, Math.round(H * ratio));
+        const w1 = side ? Math.min(W, Math.round(W * ratio)) : W;
+        if (side ? w1 >= W - 1 : h1 >= H - 1) return undefined; // animated split fully open: single view (no zero-height canvas)
         const play2 = ep.plays[sp.play];
         const rm2 = resolveRemap(sp.remap, play2, toLocal);
         const pt2 = remapAt(rm2, lt);
         const cam2 = camera3At(play2, sp.camera.map((k) => ({...k, at: toLocal(k.at)})), lt, pt2);
         const ov2 = live(sp.ov3) as unknown as LiveOv3[];
-        return {h1, play: play2, pt: pt2, cam: cam2, cam1: cam, ov: ov2, hide: sp.hide, renderer: sp.athleteRenderer, seam: sp.seam};
+        return {h1, w1, side, play: play2, pt: pt2, cam: cam2, cam1: cam, ov: ov2, hide: sp.hide, renderer: sp.athleteRenderer, seam: sp.seam};
       })()
     : undefined;
   const panels = shot.panels
@@ -346,7 +353,7 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
               </div>
             ))}
             {panels.slice(1).map((P, i) => (
-              <div key={`b${i}`} style={{position: 'absolute', left: 0, right: 0, top: P.y0 - 2, height: 4, background: '#FFC447', boxShadow: '0 0 12px rgba(0,0,0,0.6)'}} />
+              <div key={`b${i}`} style={{position: 'absolute', left: 0, right: 0, top: P.y0 - 2, height: 4, background: BT.amber, boxShadow: '0 0 12px rgba(0,0,0,0.6)'}} />
             ))}
           </>
         )}
@@ -358,17 +365,17 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
         )}
         {!qcProbe && split && !panels && (
           <>
-            <div style={{position: 'absolute', left: 0, top: 0, width: W, height: split.h1, overflow: 'hidden'}}>
-              <Scene3D play={play} pt={pt} cam={split.cam1} W={W} H={split.h1} hide={shot.hide} logo={logo} env={shot.env ?? ep.env} faces={ep.faces} players3d={shot.players3d ?? ep.players3d} athleteRenderer={shot.athleteRenderer ?? ep.athleteRenderer}>
+            <div style={{position: 'absolute', left: 0, top: 0, width: split.w1, height: split.h1, overflow: 'hidden'}}>
+              <Scene3D play={play} pt={pt} cam={split.cam1} W={split.w1} H={split.h1} hide={shot.hide} logo={logo} env={shot.env ?? ep.env} faces={ep.faces} players3d={shot.players3d ?? ep.players3d} athleteRenderer={shot.athleteRenderer ?? ep.athleteRenderer}>
                 <Overlays3D play={play} pt={pt} items={ov} />
               </Scene3D>
             </div>
-            <div style={{position: 'absolute', left: 0, top: split.h1, width: W, height: H - split.h1, overflow: 'hidden'}}>
-              <Scene3D play={split.play} pt={split.pt} cam={split.cam} W={W} H={H - split.h1} hide={split.hide} logo={logo} env={shot.env ?? ep.env} faces={ep.faces} players3d={shot.players3d ?? ep.players3d} instNs="split:" athleteRenderer={split.renderer ?? shot.athleteRenderer ?? ep.athleteRenderer}>
+            <div style={split.side ? {position: 'absolute', left: split.w1, top: 0, width: W - split.w1, height: H, overflow: 'hidden'} : {position: 'absolute', left: 0, top: split.h1, width: W, height: H - split.h1, overflow: 'hidden'}}>
+              <Scene3D play={split.play} pt={split.pt} cam={split.cam} W={split.side ? W - split.w1 : W} H={split.side ? H : H - split.h1} hide={split.hide} logo={logo} env={shot.env ?? ep.env} faces={ep.faces} players3d={shot.players3d ?? ep.players3d} instNs="split:" athleteRenderer={split.renderer ?? shot.athleteRenderer ?? ep.athleteRenderer}>
                 <Overlays3D play={split.play} pt={split.pt} items={split.ov} />
               </Scene3D>
             </div>
-            <div style={split.seam === 'brand' ? {position: 'absolute', left: 0, right: 0, top: split.h1 - 4, height: 8, background: '#0B1C3D', borderTop: '2px solid #C9A24D', borderBottom: '2px solid #C9A24D', boxShadow: '0 0 18px rgba(0,0,0,0.6)'} : {position: 'absolute', left: 0, right: 0, top: split.h1 - 3, height: 6, background: 'linear-gradient(90deg, rgba(229,72,58,0.95), #FFC447 50%, rgba(110,168,255,0.95))', boxShadow: '0 0 18px rgba(0,0,0,0.6)'}} />
+            <div style={split.side ? {position: 'absolute', top: 0, bottom: 0, left: split.w1 - 4, width: 8, background: BT.navy, borderLeft: `2px solid ${BT.gold}`, borderRight: `2px solid ${BT.gold}`, boxShadow: '0 0 18px rgba(0,0,0,0.6)'} : split.seam === 'brand' ? {position: 'absolute', left: 0, right: 0, top: split.h1 - 4, height: 8, background: BT.navy, borderTop: `2px solid ${BT.gold}`, borderBottom: `2px solid ${BT.gold}`, boxShadow: '0 0 18px rgba(0,0,0,0.6)'} : {position: 'absolute', left: 0, right: 0, top: split.h1 - 3, height: 6, background: `linear-gradient(90deg, rgba(229,72,58,0.95), ${BT.amber} 50%, rgba(110,168,255,0.95))`, boxShadow: '0 0 18px rgba(0,0,0,0.6)'}} />
           </>
         )}
       </AbsoluteFill>
@@ -410,13 +417,13 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
             const pulse = ur > 0 ? 1 + 0.06 * Math.sin((s.age - (tr ?? 0)) * 6) * ur : 1;
             const o = Math.max(0, Math.min(1, s.age / 0.12, (s.dur - s.age) / 0.2)) * (1 - 0.55 * uw);
             const D = s.size ?? 96;
-            const fill = ur > 0 ? `rgba(201,162,77,${(0.25 + 0.75 * ur).toFixed(3)})` : 'rgba(11,28,61,0.92)';
-            const ink = ur > 0.5 ? '#0B1C3D' : '#FFFFFF';
+            const fill = ur > 0 ? `rgba(${BT.goldRgb},${(0.25 + 0.75 * ur).toFixed(3)})` : `rgba(${BT.navyRgb},0.92)`;
+            const ink = ur > 0.5 ? BT.navy : '#FFFFFF';
             return (
               <div key={i} data-qc="stamp" style={{position: 'absolute', left: q.x - D / 2, top: q.y - D, width: D, height: D, opacity: o, transform: `scale(${(pop * pulse).toFixed(3)})`, transformOrigin: '50% 100%'}}>
-                <div style={{width: D, height: D, borderRadius: '50%', background: fill, border: `${Math.round(D * 0.07)}px solid ${uw > 0 ? '#8A93A6' : '#C9A24D'}`, boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center', color: ink, font: `400 ${Math.round(D * 0.6)}px Anton, Impact, sans-serif`, lineHeight: 1, paddingTop: Math.round(D * 0.04), boxShadow: ur > 0 ? `0 0 ${Math.round(30 * ur)}px rgba(255,196,71,0.85)` : '0 6px 18px rgba(0,0,0,0.55)'}}>{s.text}</div>
+                <div style={{width: D, height: D, borderRadius: '50%', background: fill, border: `${Math.round(D * 0.07)}px solid ${uw > 0 ? '#8A93A6' : '${BT.gold}'}`, boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center', color: ink, font: `400 ${Math.round(D * 0.6)}px Anton, Impact, sans-serif`, lineHeight: 1, paddingTop: Math.round(D * 0.04), boxShadow: ur > 0 ? `0 0 ${Math.round(30 * ur)}px rgba(${BT.amberRgb},0.85)` : '0 6px 18px rgba(0,0,0,0.55)'}}>{s.text}</div>
                 {uw > 0 && <div style={{position: 'absolute', left: D * 0.12, top: D / 2 - 5, width: D * 0.76 * uw, height: 10, borderRadius: 5, background: '#E5483A', transform: 'rotate(-35deg)', transformOrigin: '50% 50%'}} />}
-                <div style={{position: 'absolute', left: D / 2 - 8, top: D - 2, width: 0, height: 0, borderLeft: '8px solid transparent', borderRight: '8px solid transparent', borderTop: `12px solid ${uw > 0 ? '#8A93A6' : '#C9A24D'}`}} />
+                <div style={{position: 'absolute', left: D / 2 - 8, top: D - 2, width: 0, height: 0, borderLeft: '8px solid transparent', borderRight: '8px solid transparent', borderTop: `12px solid ${uw > 0 ? '#8A93A6' : '${BT.gold}'}`}} />
               </div>
             );
           }
@@ -482,17 +489,17 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
               <div key={i} style={{position: 'absolute', left: 0, right: 0, top: s.y ?? 300, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: o}}>
                 <div data-qc="stamp" style={{color: '#FFFFFF', font: '400 54px Anton, Impact, sans-serif', letterSpacing: 4, textShadow: '0 4px 18px rgba(0,0,0,0.6)'}}>{s.label ?? 'YOUR CALL'}</div>
                 <div style={{display: 'flex', alignItems: 'center', gap: 28, marginTop: 14}}>
-                  <div style={{width: W, height: 22, borderRadius: 11, background: 'rgba(5,10,21,0.72)', border: '2px solid rgba(201,162,77,0.55)', overflow: 'hidden'}}>
-                    <div style={{width: `${(fr * 100).toFixed(2)}%`, height: '100%', background: 'linear-gradient(90deg,#A9842F,#FFC447)', borderRadius: 11}} />
+                  <div style={{width: W, height: 22, borderRadius: 11, background: 'rgba(5,10,21,0.72)', border: `2px solid rgba(${BT.goldRgb},0.55)`, overflow: 'hidden'}}>
+                    <div style={{width: `${(fr * 100).toFixed(2)}%`, height: '100%', background: `linear-gradient(90deg,#A9842F,${BT.amber})`, borderRadius: 11}} />
                   </div>
-                  <div style={{width: 84, height: 84, borderRadius: 42, background: '#0B1C3D', border: '4px solid #C9A24D', display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${tick.toFixed(3)})`, color: '#FFC447', font: '400 56px Anton, Impact, sans-serif'}}>{n}</div>
+                  <div style={{width: 84, height: 84, borderRadius: 42, background: BT.navy, border: `4px solid ${BT.gold}`, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${tick.toFixed(3)})`, color: BT.amber, font: '400 56px Anton, Impact, sans-serif'}}>{n}</div>
                 </div>
               </div>
             );
           }
           case 'chip': {
             const o = Math.max(0, Math.min(1, s.age / 0.18, (s.dur - s.age) / 0.22));
-            const col = s.tone === 'red' ? '#E5483A' : s.tone === 'blue' ? '#6EA8FF' : '#FFC447';
+            const col = s.tone === 'red' ? '#E5483A' : s.tone === 'blue' ? '#6EA8FF' : BT.amber;
             const k = 0.92 + 0.08 * Math.min(1, s.age / 0.18);
             const al = s.align ?? 'left';
             return (
@@ -518,7 +525,7 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
             if (o <= 0) return null;
             return (
               <div key={i} style={{position: 'absolute', left: 0, right: 0, top: s.y ?? 520, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: o}}>
-                <div data-qc="stamp" style={{transform: `${depth ? `translateY(${((1 - Math.min(1, u / 0.6)) * 40 - ou * 30).toFixed(1)}px) ` : ''}scale(${k.toFixed(3)})`, font: `400 ${s.size ?? 230}px Anton, Impact, sans-serif`, color: '#FFC447', lineHeight: 1, letterSpacing: 4, textShadow: '0 0 34px rgba(255,196,71,0.55), 0 8px 26px rgba(0,0,0,0.6)', WebkitTextStroke: '3px #0B1C3D'}}>{s.text}</div>
+                <div data-qc="stamp" style={{transform: `${depth ? `translateY(${((1 - Math.min(1, u / 0.6)) * 40 - ou * 30).toFixed(1)}px) ` : ''}scale(${k.toFixed(3)})`, font: `400 ${s.size ?? 230}px Anton, Impact, sans-serif`, color: BT.amber, lineHeight: 1, letterSpacing: 4, textShadow: `0 0 34px rgba(${BT.amberRgb},0.55), 0 8px 26px rgba(0,0,0,0.6)`, WebkitTextStroke: `3px ${BT.navy}`}}>{s.text}</div>
                 {s.sub && <div style={{marginTop: 10, padding: '6px 18px', borderRadius: 8, background: 'rgba(5,10,21,0.78)', color: '#FFFFFF', font: '700 34px Inter, sans-serif', letterSpacing: 3}}>{s.sub}</div>}
               </div>
             );
@@ -545,8 +552,8 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
             return (
               <div key={i} style={{position: 'absolute', left: 0, right: 0, top: s.y ?? 200, display: 'flex', justifyContent: 'center', opacity: o, transform: `translateY(${(-14 * x * x).toFixed(1)}px)`}}>
                 <div data-qc="stamp" style={{display: 'flex', alignItems: 'stretch', borderRadius: 10, overflow: 'hidden', boxShadow: '0 6px 22px rgba(0,0,0,0.45)'}}>
-                  <span style={{background: '#C9A24D', color: '#0B1C3D', font: '400 60px Anton, Impact, sans-serif', padding: '6px 18px 2px'}}>{s.n}</span>
-                  <span style={{background: 'rgba(11,28,61,0.92)', color: '#FFFFFF', font: '400 60px Anton, Impact, sans-serif', letterSpacing: 3, padding: '6px 22px 2px'}}>{s.text}</span>
+                  <span style={{background: BT.gold, color: BT.navy, font: '400 60px Anton, Impact, sans-serif', padding: '6px 18px 2px'}}>{s.n}</span>
+                  <span style={{background: `rgba(${BT.navyRgb},0.92)`, color: '#FFFFFF', font: '400 60px Anton, Impact, sans-serif', letterSpacing: 3, padding: '6px 22px 2px'}}>{s.text}</span>
                 </div>
               </div>
             );
@@ -556,7 +563,7 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
             const dot = (fill: string, ring: string, dash: boolean): React.CSSProperties => ({width: 26, height: 26, borderRadius: '50%', border: `4px ${dash ? 'dashed' : 'solid'} ${ring}`, background: fill, boxSizing: 'border-box'});
             return (
               <div key={i} style={{position: 'absolute', left: 40, top: s.y ?? 150, display: 'flex', flexDirection: 'column', gap: 12, opacity: o}}>
-                {[['#C9A24D33', '#C9A24D', false, 'ATTACK'], ['#FFFFFF14', '#FFFFFF', true, 'DEFENSE']].map(([f, r, d, lab]) => (
+                {[['#C9A24D33', BT.gold, false, 'ATTACK'], ['#FFFFFF14', '#FFFFFF', true, 'DEFENSE']].map(([f, r, d, lab]) => (
                   <div key={lab as string} style={{display: 'flex', alignItems: 'center', gap: 12}}>
                     <span style={dot(f as string, r as string, d as boolean)} />
                     <span style={{color: '#FFFFFF', font: '700 30px Inter, sans-serif', letterSpacing: 3, textShadow: '0 2px 8px rgba(0,0,0,0.7)'}}>{lab as string}</span>
@@ -604,7 +611,8 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
             return null;
         }
       })}
-      <PremiumSubtitles words={ep.words} t={t} keys={ep.keywords ?? []} hideRanges={subHide} sizes={ep.subtitleGroups} block={ep.subtitleBlock} commas={ep.subtitleCommas} sentence={ep.subtitleCase === 'sentence'} size={ep.subtitleSize} y={(ep.subtitleYAt ?? []).map(([a, b, yy]) => [T(a), T(b), yy] as [number, number, number]).find(([a, b]) => t >= a && t < b)?.[2] ?? ep.subtitleY ?? 1290} />
+      {/* 2026-12-03 (FBCV pilot, opt-in): ep.noSubtitles = clean master without burned-in subtitles */}
+      {!(ep as {noSubtitles?: boolean}).noSubtitles && <PremiumSubtitles words={ep.words} t={t} keys={ep.keywords ?? []} hideRanges={subHide} sizes={ep.subtitleGroups} block={ep.subtitleBlock} commas={ep.subtitleCommas} sentence={ep.subtitleCase === 'sentence'} size={ep.subtitleSize} y={(ep.subtitleYAt ?? []).map(([a, b, yy]) => [T(a), T(b), yy] as [number, number, number]).find(([a, b]) => t >= a && t < b)?.[2] ?? ep.subtitleY ?? 1290} />}
       {qcProbe && <BoundsProbe frame={frame} />}
       {!qcProbe && <Audio src={staticFile(ep.voiceMix ?? ep.voice)} />}
       {!qcProbe && ep.music?.src && <Audio src={staticFile(ep.music.src)} volume={ep.music.volume ?? 1} />}

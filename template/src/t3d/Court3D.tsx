@@ -8,13 +8,15 @@ import {COURTS, FIBA, joinY} from '../tactical/geometry.ts';
 import type {CourtRules} from '../tactical/geometry.ts';
 
 /** 2026-11-24 (NBA vs EuroLeague): secondary tone per line set; E2A navy apron and gold stripe stay. Default (fiba) as before. */
-const KEY_PAINT: Record<CourtRules, string> = {fiba: 'rgba(11,28,61,0.9)', nba: 'rgba(11,28,61,0.9)'};
+// key paint follows the brand theme (src/t3d/brandTheme.ts; default E2A navy)
+const KEY_PAINT: Record<CourtRules, () => string> = {fiba: () => `rgba(${T.navyRgb},0.9)`, nba: () => `rgba(${T.navyRgb},0.9)`};
 const APRON_WORD: Record<CourtRules, string> = {fiba: '', nba: ''};
 const APRON_INK: Record<CourtRules, string> = {fiba: 'rgba(255,255,255,0.9)', nba: 'rgba(255,255,255,0.9)'};
 
 import {W3} from './Athlete';
 import {useThree} from '@react-three/fiber';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
+import {T} from './brandTheme';
 
 // texture covers x in [-8.5, 8.5], y in [-1.5, 15.5] (17 m x 17 m); FULL court (2026-11-24, 1-3-1 arrow press, opt-in
 // per play `court: 'full'`): y in [-1.5, 29.5] (17 m x 31 m), the far half mirrored about half court (y = 14)
@@ -44,8 +46,8 @@ const rnd = (i: number) => {
 
 export type CourtLook = {paint?: string; word?: string; ink?: string};
 export const buildFloor = (logo?: HTMLImageElement, full = false, rules: CourtRules = 'fiba', look?: CourtLook) => {
-  const fk = (full ? 'full' : 'half') + (rules === 'fiba' ? '' : rules) + (look ? JSON.stringify(look) : '');
-  const paintCol = look?.paint ?? KEY_PAINT[rules], apronWord = look?.word ?? APRON_WORD[rules], apronInk = look?.ink ?? APRON_INK[rules];
+  const fk = (full ? 'full' : 'half') + (rules === 'fiba' ? '' : rules) + (look ? JSON.stringify(look) : '') + (T.name === 'e2a' ? '' : T.name);
+  const paintCol = look?.paint ?? KEY_PAINT[rules](), apronWord = look?.word ?? APRON_WORD[rules], apronInk = look?.ink ?? APRON_INK[rules];
   const C = COURTS[rules];
   const B0 = C.baseY;
   if (floorTexs[fk]) return floorTexs[fk];
@@ -101,7 +103,7 @@ export const buildFloor = (logo?: HTMLImageElement, full = false, rules: CourtRu
     g.fillRect(a, b, c2 - a, d - b);
   };
   // out of bounds apron (navy) around the court
-  g.fillStyle = 'rgba(11,28,61,0.94)';
+  g.fillStyle = `rgba(${T.navyRgb},0.94)`;
   const [lx] = toPx(-C.halfW, B0);
   const [rx] = toPx(C.halfW, B0);
   const [, by] = toPx(0, B0);
@@ -111,7 +113,7 @@ export const buildFloor = (logo?: HTMLImageElement, full = false, rules: CourtRu
   const L2 = 2 * FIBA.halfL;
   if (full) g.fillRect(0, 0, PX, toPx(0, L2)[1]);
   paint(-C.keyHalfW, B0, C.keyHalfW, C.ftY, paintCol);
-  if (full) paint(-C.keyHalfW, L2 - C.ftY, C.keyHalfW, L2, 'rgba(11,28,61,0.9)');
+  if (full) paint(-C.keyHalfW, L2 - C.ftY, C.keyHalfW, L2, `rgba(${T.navyRgb},0.9)`);
   // lines
   g.strokeStyle = 'rgba(250,248,240,0.96)';
   g.lineWidth = m2px(0.05);
@@ -178,12 +180,12 @@ export const buildFloor = (logo?: HTMLImageElement, full = false, rules: CourtRu
     const [cx, cy] = toPx(0, full ? FIBA.halfL : C.halfY - 0.9);
     const w = m2px(1.6);
     const h = (w * logo.height) / logo.width;
-    g.globalAlpha = 0.5;
+    g.globalAlpha = T.courtLogoAlpha;
     g.drawImage(logo, cx - w / 2, cy - h / 2, w, h);
     g.globalAlpha = 1;
   }
   // gold baseline accent stripe on the apron
-  g.fillStyle = 'rgba(201,162,77,0.85)';
+  g.fillStyle = `rgba(${T.goldRgb},0.85)`;
   const [, by2] = toPx(0, B0 - 0.55);
   g.fillRect(lx, by2, rx - lx, m2px(0.06));
   if (full) g.fillRect(lx, toPx(0, L2 + 0.55)[1], rx - lx, m2px(0.06));
@@ -282,11 +284,11 @@ export const Basket: React.FC<{swish?: number; snap?: boolean}> = ({swish = 0, s
       </mesh>
       <mesh position={[0, 0.45, boardZ + 1.9]} castShadow receiveShadow>
         <boxGeometry args={[1.4, 0.9, 1.4]} />
-        <meshStandardMaterial color="#0B1C3D" roughness={0.6} />
+        <meshStandardMaterial color={T.navy} roughness={0.6} />
       </mesh>
       <mesh position={[0, 0.91, boardZ + 1.9]}>
         <boxGeometry args={[1.42, 0.03, 1.42]} />
-        <meshStandardMaterial color="#C9A24D" roughness={0.35} metalness={0.6} />
+        <meshStandardMaterial color={T.gold} roughness={0.35} metalness={0.6} />
       </mesh>
       {/* rim */}
       <mesh position={[bx, by, bz]} rotation={[Math.PI / 2, 0, 0]} castShadow>
@@ -465,11 +467,11 @@ const Stand: React.FC<{origin: [number, number, number]; along: [number, number,
       {/* LED ribbon on the front wall of the stand */}
       <mesh position={[origin[0] - out[0] * 0.05, origin[1] + 0.55, origin[2] - out[2] * 0.05]} rotation={[0, rotY, 0]}>
         <boxGeometry args={[0.02, 0.12, length]} />
-        <meshBasicMaterial color="#C9A24D" toneMapped={false} />
+        <meshBasicMaterial color={T.gold} toneMapped={false} />
       </mesh>
       <mesh position={[origin[0] - out[0] * 0.03, origin[1] + 0.3, origin[2] - out[2] * 0.03]} rotation={[0, rotY, 0]}>
         <boxGeometry args={[0.03, 0.6, length]} />
-        <meshStandardMaterial color="#0B1C3D" roughness={0.6} />
+        <meshStandardMaterial color={T.navy} roughness={0.6} />
       </mesh>
     </group>
   );

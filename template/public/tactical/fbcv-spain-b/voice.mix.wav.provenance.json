@@ -1,0 +1,5 @@
+{
+ "licence_key": "voice/elevenlabs/fbcv-formacion-es",
+ "source": "voice.wav + EQ/compression/loudnorm on the voice stem only",
+ "sha256": "ce087ca2bae64abbd706e79be10358d71bd54e0d644aa4a48870308ff3c4b345"
+}

@@ -1,0 +1,311 @@
+{
+ "id": "spain-c-drive",
+ "title": "Spain PnR (FBCV) - read 1: nobody contains the ball, the handler scores",
+ "duration": 5.0,
+ "notes": [
+  "X1 trails over the screen, X5 is held by the blind screen: O1 turns the corner and finishes."
+ ],
+ "players": [
+  {
+   "id": "O1",
+   "team": "O",
+   "role": "Ball handler"
+  },
+  {
+   "id": "O2",
+   "team": "O",
+   "role": "Back-screener (shooter)"
+  },
+  {
+   "id": "O3",
+   "team": "O",
+   "role": "Spacer, right corner"
+  },
+  {
+   "id": "O4",
+   "team": "O",
+   "role": "Spacer, left corner"
+  },
+  {
+   "id": "O5",
+   "team": "O",
+   "role": "Ball screener / roller"
+  },
+  {
+   "id": "X1",
+   "team": "X",
+   "role": "On the ball",
+   "guards": "O1"
+  },
+  {
+   "id": "X2",
+   "team": "X",
+   "role": "On the back-screener",
+   "guards": "O2"
+  },
+  {
+   "id": "X3",
+   "team": "X",
+   "role": "Right corner",
+   "guards": "O3"
+  },
+  {
+   "id": "X4",
+   "team": "X",
+   "role": "Left corner",
+   "guards": "O4"
+  },
+  {
+   "id": "X5",
+   "team": "X",
+   "role": "On the roller (drop)",
+   "guards": "O5"
+  }
+ ],
+ "start": {
+  "O1": [
+   0.0,
+   9.0
+  ],
+  "O2": [
+   1.6,
+   2.6
+  ],
+  "O3": [
+   6.6,
+   1.3
+  ],
+  "O4": [
+   -6.6,
+   1.3
+  ],
+  "O5": [
+   -2.0,
+   6.4
+  ],
+  "X1": [
+   0.0,
+   8.1
+  ],
+  "X2": [
+   2.0,
+   3.6
+  ],
+  "X3": [
+   5.6,
+   2.1
+  ],
+  "X4": [
+   -5.6,
+   2.1
+  ],
+  "X5": [
+   -1.4,
+   5.6
+  ]
+ },
+ "legs": {
+  "O5": [
+   {
+    "at": 0.0,
+    "to": [
+     -0.75,
+     8.1
+    ],
+    "speed": 4.0
+   },
+   {
+    "at": 1.4,
+    "via": [
+     [
+      0.4,
+      6.8
+     ]
+    ],
+    "to": [
+     1.6,
+     5.4
+    ],
+    "speed": 4.5
+   }
+  ],
+  "O1": [
+   {
+    "at": 0.75,
+    "via": [
+     [
+      -1.6,
+      9.0
+     ],
+     [
+      -2.6,
+      7.6
+     ],
+     [
+      -2.2,
+      5.0
+     ]
+    ],
+    "to": [
+     -0.6,
+     2.55
+    ],
+    "speed": 5.2
+   }
+  ],
+  "X1": [
+   {
+    "at": 1.55,
+    "via": [
+     [
+      -0.9,
+      8.9
+     ],
+     [
+      -2.2,
+      8.3
+     ]
+    ],
+    "to": [
+     -2.6,
+     6.4
+    ],
+    "speed": 4.0
+   }
+  ],
+  "O2": [
+   {
+    "at": 0.2,
+    "to": [
+     -1.0,
+     5.2
+    ],
+    "speed": 4.0
+   }
+  ],
+  "X2": [
+   {
+    "at": 0.2,
+    "to": [
+     -0.4,
+     5.9
+    ],
+    "speed": 3.6
+   }
+  ],
+  "X5": [
+   {
+    "at": 0.5,
+    "to": [
+     -1.6,
+     6.0
+    ],
+    "speed": 1.2
+   }
+  ]
+ },
+ "ball": [
+  {
+   "type": "hold",
+   "player": "O1",
+   "from": 0,
+   "to": 3.3,
+   "dribble": true
+  },
+  {
+   "type": "layup",
+   "player": "O1",
+   "t0": 3.3,
+   "t1": 3.7,
+   "make": true
+  }
+ ],
+ "screens": [],
+ "marks": {
+  "start": 0,
+  "ballscreen": 0.85,
+  "backscreen": 1.7,
+  "turn": 1.6,
+  "release": 3.3,
+  "make": 3.7,
+  "end": 5.0
+ },
+ "actions": {
+  "X3": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 5,
+    "face": "O1"
+   }
+  ],
+  "X4": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 5,
+    "face": "O1"
+   }
+  ],
+  "X5": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 5,
+    "face": "O1"
+   }
+  ],
+  "X1": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 1.2,
+    "face": "O1"
+   }
+  ],
+  "O5": [
+   {
+    "type": "screen",
+    "from": 0.85,
+    "to": 1.4,
+    "face": "X1"
+   }
+  ],
+  "O2": [
+   {
+    "type": "screen",
+    "from": 1.7,
+    "to": 5.0,
+    "face": "X5"
+   }
+  ],
+  "X2": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 5,
+    "face": "O2"
+   }
+  ]
+ },
+ "claims": [
+  {
+   "type": "near_rim",
+   "player": "O1",
+   "at": "release",
+   "max": 1.9,
+   "says": "the handler gets to the rim"
+  },
+  {
+   "type": "open",
+   "player": "O1",
+   "at": "release",
+   "min": 1.0,
+   "says": "nobody contains the ball"
+  }
+ ],
+ "kitSet": "fbcv",
+ "courtLook": {
+  "paint": "rgba(0,56,130,0.88)"
+ }
+}
