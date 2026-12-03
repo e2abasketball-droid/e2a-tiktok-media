@@ -101,10 +101,21 @@ for o in s['screen']:
 for x in s['sfx']:
     if x['name'] == 'swish':
         x['at'] = 'Tiro liberado+1.37'
+for o in s['ov3']:
+    if o['type'] in ('ring', 'separation') and 'O2' in (o.get('player'), o.get('a')):
+        o['to'] = 'Tiro liberado+0.4'   # the camera leaves the shooter to follow the ball to the rim
+for k in s['camera']:
+    if k['at'] == 'Se abre':   # preview V2: O2 popped into the subtitle band; aim further out so the pop stays mid-frame
+        k['rig']['target'] = [-0.2, 7.6, 0.9]
+# camera: the v1 keys stayed on the shooter, so the rim was out of frame at the make (preview V2, 25.7 s). Follow the
+# ball up to the rim during the flight so the +3 lands on a visible make.
+s['camera'] = [k for k in s['camera'] if k['at'] != '@end'] + [
+    {'at': 'Tiro liberado+0.35', 'rig': {'type': 'orbit', 'target': [0.3, 7.6, 1.6], 'dist': 7.4, 'pitch': 60, 'yaw': -5, 'fov': 46}, 'ease': 'inOut'},
+    {'at': 'Tiro liberado+1.25', 'rig': {'type': 'orbit', 'target': [0.2, 3.6, 2.4], 'dist': 9.0, 'pitch': 66, 'yaw': -5, 'fov': 46}, 'ease': 'inOut'},
+    {'at': '@end', 'rig': {'type': 'orbit', 'target': [0.2, 3.4, 2.4], 'dist': 8.8, 'pitch': 66, 'yaw': -5, 'fov': 46}, 'ease': 'linear'}]
 
 for o in S['caseB']['screen']:
     if o.get('type') == 'pin' and o.get('text') == 'SOLO':
-        o['dy'] = -140
         o['from'] = 'Se abre'   # after the pop starts: O2 is clear of X2 / O5
 # --- takeaway: "Dos bloqueos. Tres amenazas a la vez."
 s = S['takeaway']
