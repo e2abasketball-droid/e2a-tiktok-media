@@ -1218,6 +1218,24 @@ const lookAt = (x: Ctx, b: Body): {yaw: number; pitch: number} => {
   let k = 0;
   while (k + 1 < ks.length && ks[k + 1].t <= b.t) k++;
   let [yw, pt] = yawPitchOf(ks[k].at);
+  if ((x.play as {v33look?: number}).v33look === 2) {
+    // opt-in (2026-12-03, FBCV Reel V3): chained blend. Each key blends from the head direction the previous keys
+    // produced at this instant (not from the previous key's raw target), so two keys at (almost) the same time, or a
+    // key that starts before the previous blend has finished, can no longer make the head jump. FBCV V2 shooter: a
+    // look key at the catch and the jump-shot 'rim' key fell on the same frame -> 50 deg head snaps at 3.40 / 3.72 s.
+    let [y, p] = yawPitchOf(ks[0].at);
+    for (let j = 1; j <= k; j++) {
+      const u = smooth((b.t - ks[j].t) / (ks[j].b ?? 0.25));
+      if (u <= 0) continue;
+      const [yj, pj] = yawPitchOf(ks[j].at);
+      y = y + wrap(yj - y) * u;
+      p = lerp(p, pj, u);
+    }
+    // soft limit of the neck turn (a hard clamp at 70 deg made the head flip sides when the target crossed behind)
+    const d = wrap(y - b.chestYaw);
+    const off = Math.sign(d) * 1.22 * Math.tanh(Math.abs(d) / 1.22);
+    return {yaw: b.chestYaw + off, pitch: p};
+  }
   if (k > 0) {
     const u = smooth((b.t - ks[k].t) / (ks[k].b ?? 0.25));
     if (u < 1) {

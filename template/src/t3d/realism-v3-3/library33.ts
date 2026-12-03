@@ -465,8 +465,12 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
     if (s.k === 'dribble') timeline.push({t: s.push - 0.32, m: 'jab', b: 0.12}, {t: s.push - 0.18, m: 'dribble', b: 0.16}, {t: s.catch + 0.06, m: 'gather', b: 0.25});
     if (s.k === 'pass' && s.style === 'handoff') timeline.push({t: Math.max(s.t - 0.36, Math.max(-1, ...segs.filter((d): d is Extract<Seg, {k: 'dribbleRun'}> => d.k === 'dribbleRun' && d.t1 <= s.t).map((d) => d.t1)) + 0.1), m: 'handoff', b: 0.26}, {t: (s.t1 ?? s.t + 0.2) + 0.32, m: 'screen', b: 0.35});
     else if (s.k === 'pass') timeline.push({t: s.t - 0.3, m: 'pocket', b: 0.15}, {t: s.t - 0.14, m: 'pass', b: 0.1}, {t: s.t + 0.45, m: 'ready', b: 0.4});
-    if (s.k === 'jumpshot' && shot) timeline.push({t: shot.armT ?? shot.gatherT, m: 'jumpshot', b: 0.2}, {t: shot.recoverT, m: 'ready', b: 0.45});
-    if (s.k === 'layup' && shot) timeline.push({t: shot.armT ?? shot.gatherT, m: 'layup', b: 0.12}, {t: shot.recoverT, m: 'ready', b: 0.45});
+    // opt-in (2026-12-03, FBCV Reel V3): play.v33shotRecover = 'relaxed' -> after the landing the shooter's arms come down
+    // to his sides (default 'ready' held both hands out in front at chest height for the rest of the play)
+    const rec = ((play as Play & {v33shotRecover?: string}).v33shotRecover ?? 'ready') as ArmKey32['m'];
+    const recB = rec === 'ready' ? 0.45 : 0.6;
+    if (s.k === 'jumpshot' && shot) timeline.push({t: shot.armT ?? shot.gatherT, m: 'jumpshot', b: 0.2}, {t: shot.recoverT, m: rec, b: recB});
+    if (s.k === 'layup' && shot) timeline.push({t: shot.armT ?? shot.gatherT, m: 'layup', b: 0.12}, {t: shot.recoverT, m: rec, b: recB});
     if (s.k === 'burst') timeline.push({t: s.t - 0.05, m: 'run', b: 0.12});
   }
   timeline.sort((a, b) => a.t - b.t);
