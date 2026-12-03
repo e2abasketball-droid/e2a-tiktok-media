@@ -150,9 +150,20 @@ def main():
     R.add(S, "first frame reads 2-1-2: X1 / X2 highest, X5 centred (|x| <= 1.0) and >= 1.0 m above X3 / X4, X3 / X4 on opposite sides",
           min(P0["X1"][1], P0["X2"][1]) > P0["X5"][1] + 1.5 and abs(P0["X5"][0]) <= 1.0 and P0["X5"][1] >= low + 1.0 and P0["X3"][0] * P0["X4"][0] < 0,
           ", ".join(f"{x} ({P0[x][0]:.1f}, {P0[x][1]:.1f})" for x in X))
-    setf = [f for f in F if T(f) <= -0.1]
+    t_set = min(0.0, M.get("approach", 0.0)) - 0.1      # V3: the screeners' approach starts before owner t = 0
+    setf = [f for f in F if T(f) <= t_set]
     dset = max((G.dist(pos(f, x), pos(f0, x)), x) for f in setf for x in ids)
-    R.add(S, "nobody moves during the set", dset[0] <= 0.05, f"max {dset[0]:.3f} m ({dset[1]})")
+    R.add(S, f"nobody moves during the set (until {t_set:+.2f} s)", dset[0] <= 0.05, f"max {dset[0]:.3f} m ({dset[1]})")
+    if "approach" in M:   # V3: both screeners start deeper and visibly travel up to the top defenders
+        for s_, on in (("O2", "X1"), ("O5", "X2")):
+            fs = at(M["screens"])
+            dtrav = G.dist(pos(f0, s_), pos(fs, s_))
+            R.add(S, f"V3 {s_} starts deeper (closer to the basket) and travels >= 3 m up to {on}",
+                  pos(f0, s_)[1] < pos(fs, s_)[1] - 2.5 and dtrav >= 3.0, f"{dtrav:.2f} m, y {pos(f0, s_)[1]:.1f} -> {pos(fs, s_)[1]:.1f}")
+            gap = min(Dd(f, s_, x) for f in F if T(f) <= M["screens"] for x in X if x != on)
+            R.add(S, f"V3 {s_}'s approach keeps >= {MIN_GAP} m from every other defender", gap >= MIN_GAP, f"min {gap:.2f} m")
+        o1 = max(G.dist(pos(f, "O1"), pos(f0, "O1")) for f in F if T(f) <= M["drive"] - 0.05)
+        R.add(S, "V3 O1 stays at the top (<= 0.8 m from his spot) until the screens are set", o1 <= 0.8, f"max {o1:.2f} m")
 
     # ------------------------------------------------------------------------------------------- common structure
     S = "SCREENS"
