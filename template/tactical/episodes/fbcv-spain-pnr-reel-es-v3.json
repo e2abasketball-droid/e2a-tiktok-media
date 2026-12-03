@@ -1,0 +1,1094 @@
+{
+ "id": "fbcv-spain-pnr-reel-es-v3",
+ "title": "FBCV x E2A pilot: Spain Pick & Roll Reel ES v3 (private demo, not for publication)",
+ "fps": 30,
+ "voiceRaw": "tactical/fbcv-spain-v2/voice-raw.mp3",
+ "wordsRaw": "fbcv-spain-pnr-reel-es-v2.words-raw.json",
+ "voice": "tactical/fbcv-spain-v2/voice.wav",
+ "preroll": 0.12,
+ "tail": 2.0,
+ "gaps": [
+  {
+   "after": "Dos bloqueos.",
+   "sec": 0.7,
+   "why": "hook titles land"
+  },
+  {
+   "after": "frenar la continuación.",
+   "sec": 1.0,
+   "why": "both screens drawn before Case A"
+  },
+  {
+   "after": "nadie recoge al que continúa.",
+   "sec": 0.6,
+   "why": "freeze: the roller is alone"
+  },
+  {
+   "after": "bajo el aro.",
+   "sec": 1.3,
+   "why": "layup lands, then +2"
+  },
+  {
+   "after": "Tiro liberado.",
+   "sec": 1.7,
+   "why": "ball flight to the swish, then +3"
+  },
+  {
+   "after": "conceder algo.",
+   "sec": 0.9,
+   "why": "title holds before the closing question"
+  }
+ ],
+ "plays": {
+  "A": "fbcv-v3-a-roll",
+  "B": "fbcv-v3-b-pop"
+ },
+ "musicDrop": "Si el defensor",
+ "musicPayoff": "Tres amenazas",
+ "shots": [
+  {
+   "id": "hook",
+   "name": "Hook — one pick-and-roll, two screens",
+   "at": 0,
+   "play": "A",
+   "remap": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     1.95,
+     1.85
+    ],
+    [
+     2.35,
+     2.0,
+     "out"
+    ],
+    [
+     3.15,
+     2.0
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.6,
+       7.4,
+       1.0
+      ],
+      "dist": 8.5,
+      "pitch": 52,
+      "yaw": 180,
+      "fov": 46
+     }
+    },
+    {
+     "at": "@end",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.8,
+       6.6,
+       0.9
+      ],
+      "dist": 10.0,
+      "pitch": 55,
+      "yaw": 170,
+      "fov": 46
+     },
+     "ease": "inOut"
+    }
+   ],
+   "ov3": [
+    {
+     "type": "ring",
+     "player": "O5",
+     "from": "Un",
+     "to": "@end"
+    },
+    {
+     "type": "ring",
+     "player": "O2",
+     "from": "Dos",
+     "to": "@end",
+     "pulse": true
+    }
+   ],
+   "screen": [
+    {
+     "type": "title",
+     "lines": [
+      "UN BLOQUEO DIRECTO."
+     ],
+     "from": 0.05,
+     "to": "Dos-0.05",
+     "y": 270,
+     "size": 92
+    },
+    {
+     "type": "title",
+     "lines": [
+      "DOS BLOQUEOS."
+     ],
+     "gold": [
+      0
+     ],
+     "from": "Dos",
+     "to": "@end",
+     "y": 270,
+     "size": 130
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0,
+     "name": "whoosh",
+     "volume": 0.12
+    },
+    {
+     "at": "Dos",
+     "name": "impact",
+     "volume": 0.09
+    }
+   ]
+  },
+  {
+   "id": "setup",
+   "name": "Setup — ball screen, back screen on the big",
+   "at": "El Spain-0.15",
+   "play": "A",
+   "remap": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     1.15,
+     1.13
+    ],
+    [
+     1.4,
+     1.24,
+     "out"
+    ],
+    [
+     3.5,
+     1.24
+    ],
+    [
+     3.65,
+     1.3,
+     "in"
+    ],
+    [
+     3.91,
+     1.55
+    ],
+    [
+     4.18,
+     1.82
+    ],
+    [
+     4.7,
+     2.33
+    ],
+    [
+     5.1,
+     2.46,
+     "out"
+    ],
+    [
+     7.76,
+     2.46
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.8,
+       6.0,
+       0
+      ],
+      "dist": 15.5,
+      "pitch": 36,
+      "yaw": 0,
+      "fov": 40
+     }
+    },
+    {
+     "at": "@end",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.8,
+       5.6,
+       0
+      ],
+      "dist": 14.5,
+      "pitch": 38,
+      "yaw": 0,
+      "fov": 40
+     },
+     "ease": "linear"
+    }
+   ],
+   "ov3": [
+    {
+     "type": "screen",
+     "player": "O5",
+     "n": 1,
+     "facing": 0.0,
+     "from": 1.15,
+     "to": "@end"
+    },
+    {
+     "type": "route",
+     "player": "O2",
+     "t0": 0.2,
+     "t1": 1.55,
+     "draw": 0.27,
+     "from": 3.91,
+     "to": "@end",
+     "width": 0.09
+    },
+    {
+     "type": "screen",
+     "at": [
+      -0.98,
+      5.3
+     ],
+     "n": 2,
+     "facing": 2.214,
+     "from": 4.18,
+     "to": "@end"
+    },
+    {
+     "type": "ring",
+     "player": "X5",
+     "from": "pívot",
+     "to": "@end"
+    }
+   ],
+   "screen": [
+    {
+     "type": "title",
+     "lines": [
+      "SPAIN PICK & ROLL"
+     ],
+     "gold": [
+      0
+     ],
+     "sub": "Bloqueo directo + bloqueo ciego al pívot",
+     "from": "Spain",
+     "to": "Bloqueo directo arriba-0.05",
+     "y": 250,
+     "size": 100
+    },
+    {
+     "type": "pin",
+     "player": "O5",
+     "text": "BLOQUEO DIRECTO",
+     "from": 1.83,
+     "to": 3.6,
+     "dy": -150,
+     "size": 42
+    },
+    {
+     "type": "pin",
+     "player": "O2",
+     "text": "BLOQUEO CIEGO",
+     "from": 4.18,
+     "to": "@end",
+     "dy": -150,
+     "size": 42
+    },
+    {
+     "type": "freeze",
+     "label": "PAUSA",
+     "from": 1.45,
+     "to": 3.45
+    },
+    {
+     "type": "freeze",
+     "label": "PAUSA",
+     "from": 5.15,
+     "to": 7.76
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0,
+     "name": "reverse_cymbal",
+     "volume": 0.12
+    },
+    {
+     "at": "directo arriba",
+     "name": "tick",
+     "volume": 0.17
+    },
+    {
+     "at": "bloqueo ciego",
+     "name": "tick",
+     "volume": 0.17
+    }
+   ]
+  },
+  {
+   "id": "caseA",
+   "name": "Case A — X2 stays, nobody picks up the roller",
+   "at": "Si el defensor-0.1",
+   "play": "A",
+   "remap": [
+    [
+     0.0,
+     1.55
+    ],
+    [
+     0.51,
+     2.01
+    ],
+    [
+     0.69,
+     2.09,
+     "out"
+    ],
+    [
+     2.59,
+     2.09
+    ],
+    [
+     2.75,
+     2.15,
+     "in"
+    ],
+    [
+     2.99,
+     2.37
+    ],
+    [
+     3.24,
+     2.47,
+     "out"
+    ],
+    [
+     4.51,
+     2.47
+    ],
+    [
+     4.71,
+     2.55,
+     "in"
+    ],
+    [
+     5.27,
+     3.08
+    ],
+    [
+     5.74,
+     3.5
+    ],
+    [
+     6.22,
+     3.92
+    ],
+    [
+     7.54,
+     5.02
+    ],
+    [
+     8.52,
+     5.45,
+     "out"
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.4,
+       5.2,
+       0
+      ],
+      "dist": 12.5,
+      "pitch": 46,
+      "yaw": 10,
+      "fov": 42
+     }
+    },
+    {
+     "at": 4.31,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.6,
+       4.2,
+       0.8
+      ],
+      "dist": 10.5,
+      "pitch": 54,
+      "yaw": 15,
+      "fov": 44
+     },
+     "ease": "inOut"
+    },
+    {
+     "at": 5.52,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       0.3,
+       2.4,
+       1.2
+      ],
+      "dist": 6.8,
+      "pitch": 64,
+      "yaw": 20,
+      "fov": 46
+     },
+     "ease": "inOut"
+    },
+    {
+     "at": "@end",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       0.3,
+       2.2,
+       1.4
+      ],
+      "dist": 6.2,
+      "pitch": 66,
+      "yaw": 20,
+      "fov": 46
+     },
+     "ease": "linear"
+    }
+   ],
+   "ov3": [
+    {
+     "type": "ring",
+     "player": "X2",
+     "from": "se queda con",
+     "to": 4.51
+    },
+    {
+     "type": "ring",
+     "player": "X5",
+     "from": "nadie",
+     "to": 4.51
+    },
+    {
+     "type": "route",
+     "player": "O5",
+     "t0": 1.4,
+     "t1": 3.08,
+     "trail": true,
+     "from": 2.59,
+     "to": "@end",
+     "width": 0.09
+    },
+    {
+     "type": "passLane",
+     "src": "O1",
+     "dst": "O5",
+     "from": 4.71,
+     "to": 5.27
+    },
+    {
+     "type": "ring",
+     "player": "O5",
+     "from": 5.27,
+     "to": "@end",
+     "pulse": true
+    }
+   ],
+   "screen": [
+    {
+     "type": "pin",
+     "player": "X2",
+     "text": "SE QUEDA",
+     "tone": "red",
+     "from": "se queda con",
+     "to": 2.59
+    },
+    {
+     "type": "pin",
+     "player": "X5",
+     "text": "BLOQUEADO",
+     "tone": "red",
+     "from": "nadie",
+     "to": 4.51
+    },
+    {
+     "type": "freeze",
+     "label": "PAUSA",
+     "from": 0.74,
+     "to": 2.54
+    },
+    {
+     "type": "stamp",
+     "text": "PASE A LA CONTINUACIÓN",
+     "from": 4.76,
+     "to": 5.67,
+     "y": 300
+    },
+    {
+     "type": "stamp",
+     "text": "CANASTA FÁCIL",
+     "badge": "+2",
+     "from": 6.37,
+     "to": "@end",
+     "y": 330
+    },
+    {
+     "type": "freeze",
+     "label": "PAUSA",
+     "from": 3.29,
+     "to": 4.46
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0,
+     "name": "whoosh",
+     "volume": 0.085
+    },
+    {
+     "at": "nadie",
+     "name": "tick",
+     "volume": 0.21
+    },
+    {
+     "at": 4.71,
+     "name": "whip",
+     "volume": 0.085
+    },
+    {
+     "at": 6.22,
+     "name": "swish",
+     "volume": 0.3
+    }
+   ]
+  },
+  {
+   "id": "caseB",
+   "name": "Case B — X2 jumps the roller, O2 pops",
+   "at": "Si salta-0.15",
+   "play": "B",
+   "remap": [
+    [
+     0.0,
+     1.6
+    ],
+    [
+     0.39,
+     1.95
+    ],
+    [
+     0.67,
+     2.21
+    ],
+    [
+     0.87,
+     2.27,
+     "out"
+    ],
+    [
+     3.23,
+     2.27
+    ],
+    [
+     3.43,
+     2.36,
+     "in"
+    ],
+    [
+     4.07,
+     3.05
+    ],
+    [
+     4.58,
+     3.55
+    ],
+    [
+     5.09,
+     4.05
+    ],
+    [
+     6.2,
+     5.12
+    ],
+    [
+     6.82,
+     5.7
+    ],
+    [
+     7.4,
+     6.02,
+     "out"
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.4,
+       5.2,
+       0
+      ],
+      "dist": 12.5,
+      "pitch": 46,
+      "yaw": -10,
+      "fov": 42
+     }
+    },
+    {
+     "at": 3.23,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.4,
+       5.2,
+       0
+      ],
+      "dist": 12.5,
+      "pitch": 46,
+      "yaw": -10,
+      "fov": 42
+     }
+    },
+    {
+     "at": 4.48,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       0.3,
+       7.6,
+       1.0
+      ],
+      "dist": 8.4,
+      "pitch": 56,
+      "yaw": -8,
+      "fov": 44
+     },
+     "ease": "inOut"
+    },
+    {
+     "at": 5.19,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       0.4,
+       8.0,
+       1.3
+      ],
+      "dist": 7.6,
+      "pitch": 58,
+      "yaw": -6,
+      "fov": 45
+     },
+     "ease": "inOut"
+    },
+    {
+     "at": 6.05,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       0.2,
+       3.8,
+       2.4
+      ],
+      "dist": 9.0,
+      "pitch": 64,
+      "yaw": -5,
+      "fov": 46
+     },
+     "ease": "inOut"
+    },
+    {
+     "at": "@end",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       0.2,
+       3.5,
+       2.4
+      ],
+      "dist": 8.8,
+      "pitch": 65,
+      "yaw": -5,
+      "fov": 46
+     },
+     "ease": "linear"
+    }
+   ],
+   "ov3": [
+    {
+     "type": "ring",
+     "player": "X2",
+     "from": "salta",
+     "to": "Se abre"
+    },
+    {
+     "type": "route",
+     "player": "X2",
+     "t0": 1.95,
+     "t1": 3.1,
+     "trail": true,
+     "width": 0.09,
+     "from": "salta",
+     "to": "Se abre"
+    },
+    {
+     "type": "route",
+     "player": "O2",
+     "t0": 2.05,
+     "t1": 3.55,
+     "trail": true,
+     "from": 3.23,
+     "to": 4.88,
+     "width": 0.09
+    },
+    {
+     "type": "passLane",
+     "src": "O1",
+     "dst": "O2",
+     "from": 4.07,
+     "to": 4.58
+    },
+    {
+     "type": "ring",
+     "player": "O2",
+     "from": 4.58,
+     "to": 5.39,
+     "pulse": true
+    },
+    {
+     "type": "separation",
+     "a": "O2",
+     "b": "X5",
+     "from": 4.58,
+     "to": 5.39
+    }
+   ],
+   "screen": [
+    {
+     "type": "rewind",
+     "from": 0,
+     "to": 0.35,
+     "label": "REPETICIÓN"
+    },
+    {
+     "type": "pin",
+     "player": "X2",
+     "text": "SALTA A LA CONTINUACIÓN",
+     "tone": "red",
+     "from": "salta+0.2",
+     "to": "Se abre"
+    },
+    {
+     "type": "pin",
+     "player": "O2",
+     "text": "SOLO",
+     "from": "Se abre",
+     "to": 4.58
+    },
+    {
+     "type": "stamp",
+     "text": "TIRO LIBERADO",
+     "badge": "+3",
+     "from": 6.35,
+     "to": "@end",
+     "y": 330
+    },
+    {
+     "type": "freeze",
+     "label": "PAUSA",
+     "from": 0.92,
+     "to": 3.18
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0,
+     "name": "reverse_cymbal",
+     "volume": 0.09
+    },
+    {
+     "at": "salta",
+     "name": "tick",
+     "volume": 0.21
+    },
+    {
+     "at": "Se abre",
+     "name": "whoosh",
+     "volume": 0.085
+    },
+    {
+     "at": 6.2,
+     "name": "swish",
+     "volume": 0.32
+    }
+   ]
+  },
+  {
+   "id": "takeaway",
+   "name": "Takeaway: two screens, three threats",
+   "at": "Dos bloqueos#2-0.15",
+   "play": "A",
+   "remap": [
+    [
+     0,
+     1.85
+    ],
+    [
+     "@end",
+     1.95
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.8,
+       5.6,
+       0
+      ],
+      "dist": 14.5,
+      "pitch": 38,
+      "yaw": 0,
+      "fov": 40
+     }
+    },
+    {
+     "at": "@end",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.8,
+       5.6,
+       0
+      ],
+      "dist": 13.5,
+      "pitch": 40,
+      "yaw": 0,
+      "fov": 40
+     },
+     "ease": "linear"
+    }
+   ],
+   "ov3": [
+    {
+     "type": "screen",
+     "player": "O5",
+     "n": 1,
+     "facing": 0.0,
+     "from": 0,
+     "to": "@end"
+    },
+    {
+     "type": "screen",
+     "at": [
+      -0.98,
+      5.3
+     ],
+     "n": 2,
+     "facing": 2.214,
+     "from": 0,
+     "to": "@end"
+    },
+    {
+     "type": "route",
+     "player": "O5",
+     "t0": 1.4,
+     "t1": 3.05,
+     "draw": 0.6,
+     "from": "Tres amenazas",
+     "to": "@end",
+     "width": 0.09
+    },
+    {
+     "type": "route",
+     "player": "O2",
+     "fromPlay": "B",
+     "t0": 2.05,
+     "t1": 2.95,
+     "draw": 0.6,
+     "color": "#FFFFFF",
+     "from": "Tres amenazas",
+     "to": "@end",
+     "width": 0.09
+    }
+   ],
+   "screen": [
+    {
+     "type": "title",
+     "lines": [
+      "DOS BLOQUEOS.",
+      "TRES AMENAZAS."
+     ],
+     "gold": [
+      1
+     ],
+     "from": 0.05,
+     "to": "La defensa-0.05",
+     "y": 250,
+     "size": 96
+    },
+    {
+     "type": "title",
+     "lines": [
+      "LA DEFENSA",
+      "CONCEDE ALGO."
+     ],
+     "gold": [
+      1
+     ],
+     "from": "La defensa",
+     "to": "@end",
+     "y": 250,
+     "size": 100
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0,
+     "name": "tick",
+     "volume": 0.17
+    }
+   ]
+  },
+  {
+   "id": "close",
+   "name": "Closing question (no CTA)",
+   "at": "algo.>+0.85",
+   "play": "A",
+   "remap": [
+    [
+     0,
+     1.95
+    ],
+    [
+     "@end",
+     2.0
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.8,
+       5.6,
+       0
+      ],
+      "dist": 13.5,
+      "pitch": 40,
+      "yaw": 0,
+      "fov": 40
+     }
+    },
+    {
+     "at": "@end",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.8,
+       5.6,
+       0
+      ],
+      "dist": 12.6,
+      "pitch": 38,
+      "yaw": 0,
+      "fov": 40
+     },
+     "ease": "linear"
+    }
+   ],
+   "ov3": [],
+   "screen": [
+    {
+     "type": "scrim",
+     "opacity": 0.55,
+     "from": 0,
+     "to": "@end"
+    },
+    {
+     "type": "title",
+     "lines": [
+      "¿TÚ CÓMO",
+      "LO DEFENDERÍAS?"
+     ],
+     "gold": [
+      1
+     ],
+     "from": 0.05,
+     "to": "@end",
+     "y": 600,
+     "size": 130
+    },
+    {
+     "type": "logo",
+     "big": true,
+     "width": 230,
+     "y": 1060,
+     "from": "defenderías?>",
+     "to": "@end"
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0,
+     "name": "impact",
+     "volume": 0.08
+    }
+   ]
+  }
+ ],
+ "keywords": [
+  "spain pick and roll",
+  "dos bloqueos",
+  "bloqueo directo",
+  "bloqueo ciego",
+  "pase a la continuación",
+  "dos puntos",
+  "salta",
+  "se abre",
+  "tiro liberado",
+  "tres amenazas"
+ ],
+ "subtitleHide": [
+  [
+   0,
+   "El Spain-0.2"
+  ],
+  [
+   "algo.>+0.85",
+   "defenderías?>+2"
+  ]
+ ],
+ "music": {
+  "src": "tactical/fbcv-spain-v2/music.mp3",
+  "volume": 1
+ },
+ "voiceMix": "tactical/fbcv-spain-v2/voice.mix.wav",
+ "brand": "fbcv",
+ "narrator_override": true,
+ "override_owner_message": "Owner MASTER PROMPT E2A BASKETBALL x FBCV (2026-12-03): Spanish narration with a voice from Spain; owner approved the voice spend on the decision card (Jaime yUBiFsgmyIvzo44axZ87, eleven_v4, one take 629 cr). Exception to the Nathaniel standard for this FBCV pilot only.",
+ "athleteRenderer": "v33",
+ "pinV2": true
+}
