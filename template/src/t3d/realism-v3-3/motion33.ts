@@ -566,6 +566,12 @@ const takeSpot = (play: Play, ev: PassEv, t: number): V3 => {
  *  and the 'chin it' spot (ball protected under the chin, elbows out) */
 const rebBall = (b: Body) => add(add(b.head, mul(fwd(b.chestYaw), 0.2)), mul(UP, 0.4));
 const chinBall = (b: Body) => add(add(b.chest, mul(fwd(b.chestYaw), 0.33)), mul(UP, -0.01));
+/** Rebound IQ V2 opt-in (play.v33arms2): human arms. The V1 catch point (0.2 m in front of the head, 0.4 m over it)
+ *  put both arms straight up, vertical and parallel; V2 catches higher in FRONT (arms ~150 deg, elbows soft), toward
+ *  the incoming ball, and the shoulder girdle elevates with the arms (see girdle33) */
+const A2 = (play: Play) => !!(play as {v33arms2?: boolean}).v33arms2;
+const rebBall2 = (b: Body) => add(add(b.head, mul(fwd(b.chestYaw), 0.34)), mul(UP, 0.33));
+const rebBallP = (play: Play, b: Body) => (A2(play) ? rebBall2(b) : rebBall(b));
 type RebEv = Extract<BallEvent, {type: 'reb'}>;
 const rebOf = (play: Play, id: string) => play.ball.find((e): e is RebEv => e.type === 'reb' && e.player === id);
 const shotOf = (play: Play, id: string, t: number) => play.ball.find((e): e is ShotEv => (e.type === 'shot' || e.type === 'layup') && e.player === id && Math.abs(e.t0 - t) < 0.02);
@@ -593,7 +599,7 @@ const flightOf = (play: Play, ev: BallEvent, k: number): Flight => {
     // Rebound IQ: off the ring (the missed shot's contact point) into the rebounder's overhead catch point at t1
     const rb = bodyOf(play, ev.player, ev.t1);
     const P0 = engineBall(play, ev.t0);
-    f = {t0: ev.t0, t1: ev.t1, P0, P1: ev.to && !rb ? ev.to : rb ? rebBall(rb) : engineBall(play, ev.t1), style: 'reb', ev};
+    f = {t0: ev.t0, t1: ev.t1, P0, P1: ev.to && !rb ? ev.to : rb ? rebBallP(play, rb) : engineBall(play, ev.t1), style: 'reb', ev};
   } else throw new Error('not a flight');
   fcache.set(key, f);
   return f;
@@ -925,6 +931,95 @@ const reboundOut = (x: Ctx, b: Body): ArmOut => {
   const ball = add(p, mul(sub(chinBall(b), tgt), smooth(u)));
   return grip2(b, x.c, ball);
 };
+/** per-arm mix of two arm outputs (arm i at weight u[i]); palms / weights fade like armsK */
+const mixArms = (a: ArmOut, z: ArmOut, u: [number, number]): ArmOut => {
+  const L = (p: V3, q: V3, w: number) => lerp3(p, q, w);
+  const out: ArmOut = {tip: [a.tip[0], a.tip[1]], dir: [a.dir[0], a.dir[1]], pole: [a.pole[0], a.pole[1]], palm: [null, null], pw: [0, 0]};
+  for (let i = 0; i < 2; i++) {
+    const w = u[i];
+    out.tip[i] = L(a.tip[i], z.tip[i], w);
+    out.dir[i] = norm(L(a.dir[i], z.dir[i], w));
+    out.pole[i] = norm(L(a.pole[i], z.pole[i], w));
+    const pa = a.palm[i], pz = z.palm[i];
+    out.palm[i] = pa && pz ? L(pa, pz, w) : pz ?? pa;
+    const wa = pa ? a.pw?.[i] ?? 1 : 0, wz = pz ? z.pw?.[i] ?? 1 : 0;
+    out.pw![i] = pa && pz ? lerp(wa, wz, w) : pz ? wz * w : wa * (1 - w);
+  }
+  if (z.ball && a.ball) out.ball = lerp3(a.ball, z.ball, (u[0] + u[1]) / 2);
+  else if (z.ball || a.ball) out.ball = z.ball ?? a.ball;
+  return out;
+};
+/** Rebound IQ V2 (opt-in play.v33arms2): the rebound catch in continuous phases on the jump clock (tc = apex = catch):
+ *  track (hands ready) -> load (arms swing down / back with the knee dip, elbows bent) -> push-off (the arms DRIVE up,
+ *  lead hand ~60 ms ahead, elbows still bent mid-way) -> reach (arms extend up and FORWARD toward the incoming ball,
+ *  palms turned to the ball, fingers spread 8 cm wider) -> contact at the apex (the hands close on the flight's end
+ *  point: it IS the body-derived catch point, no snap) -> give with the ball's incoming velocity -> pull down past the
+ *  forehead to the chin, elbows out -> landing (legs absorb, ball stays chinned). Contest without the ball: V1 path. */
+const reboundOut2 = (x: Ctx, b: Body): ArmOut => {
+  const s = x.clip.shot!;
+  const t = b.t;
+  const tc = s.release;
+  const ev = rebOf(x.play, x.id);
+  const own = !!s.reb?.ball && !!ev;
+  if (!own) return reboundOut(x, b);
+  const F = fwd(b.chestYaw), R = right(b.chestYaw);
+  const lead = x.clip.profile.hand > 0 ? 1 : 0;
+  const L0 = tc - 0.64, L1 = tc - 0.4;
+  // the rebound arm key starts early (compile armT); a seal in progress keeps its arms until the release, then the
+  // hands come up to track the ball (no seal -> hands switch while still holding the space)
+  const sealed = x.clip.arms.some((q) => q.m === 'boxout' && q.t < t);
+  const ready = modeOut(x, 'hands', b);
+  const hands = sealed ? mixArms(modeOut(x, 'boxout', b), ready, [0, 1].map((i) => smooth((t - (L0 - 0.14) - (i === lead ? 0 : 0.05)) / 0.2)) as [number, number]) : ready;
+  // load: hands drop to the lower chest, elbows back (counter-movement of the jump)
+  const load = free((i) => {
+    const sd = i === 0 ? -1 : 1;
+    return {tip: armRel(b, i, 0.2, 0.2, -0.3), dir: norm(add(add(mul(F, 0.75), mul(UP, 0.3)), mul(R, sd * 0.12))), pole: norm(add(add(mul(R, sd * 0.6), mul(UP, -0.6)), mul(F, -0.45)))};
+  });
+  // drive: mid-way up, elbows bent ~70 deg, hands at the forehead in front (the arm swing that helps the jump)
+  const drive = free((i) => {
+    const sd = i === 0 ? -1 : 1;
+    return {tip: armRel(b, i, 0.2, 0.42, 0.36), dir: norm(add(add(mul(UP, 0.8), mul(F, 0.5)), mul(R, sd * 0.06))), pole: norm(add(add(mul(R, sd * 0.7), mul(UP, -0.45)), mul(F, 0.1)))};
+  });
+  const tgt = rebBall2(b);
+  const g0 = grip2(b, x.c, tgt);
+  const k = 0.08 * (1 - smooth((t - (tc - 0.12)) / 0.12));
+  const reach: ArmOut = {...g0, ball: undefined, palm: [add(g0.palm[0]!, mul(R, -k)), add(g0.palm[1]!, mul(R, k))], tip: [add(g0.tip[0], mul(R, -k)), add(g0.tip[1], mul(R, k))],
+    // elbows soft and forward-out at full reach (not locked, not flared)
+    pole: [norm(add(add(mul(R, -0.65), mul(F, 0.45)), mul(UP, -0.35))), norm(add(add(mul(R, 0.65), mul(F, 0.45)), mul(UP, -0.35)))]};
+  // trail hand slightly lower / later until the last 60 ms (asymmetry of a real two-hand reach)
+  const tr = 1 - lead;
+  const late = 1 - smooth((t - (tc - 0.09)) / 0.07);
+  reach.tip[tr] = add(reach.tip[tr], [0, 0, -0.025 * late]);
+  reach.palm[tr] = add(reach.palm[tr]!, [0, 0, -0.025 * late]);
+  if (t < tc) {
+    const off = (i: number) => (i === lead ? 0.06 : 0);
+    if (t < L1 + 0.06) {
+      const u = smooth((t - L0) / (L1 - L0));
+      const base = t < L0 ? hands : mixArms(hands, load, [u, u]);
+      const ud = [0, 1].map((i) => smooth((t + off(i) - L1) / 0.16)) as [number, number];
+      return ud[0] > 0 || ud[1] > 0 ? mixArms(base, drive, ud) : base;
+    }
+    const ud = [0, 1].map((i) => smooth((t + off(i) - L1) / 0.16)) as [number, number];
+    const ur = [0, 1].map((i) => smooth((t + off(i) - (L1 + 0.12)) / (tc - 0.02 - (L1 + 0.12)))) as [number, number];
+    return mixArms(mixArms(mixArms(hands, load, [1, 1]), drive, ud), reach, ur);
+  }
+  // caught: the ball keeps 35 % of its incoming velocity (give), then the elbows pull it past the forehead to the chin
+  const idx = x.play.ball.indexOf(ev!);
+  const f = flightOf(x.play, ev!, idx);
+  const T = 0.4;
+  const v1 = mul(flightAt(x.play, f, tc - 1e-4).v, 0.35);
+  const end = chinBall(bodyAt(x.clip, x.play, x.id, x.c, tc + T));
+  const u = clamp((t - tc) / T);
+  const p = herm3(f.P1, v1, end, [0, 0, 0], T, u);
+  const ball = add(p, mul(sub(chinBall(b), end), smooth(u)));
+  const g = grip2(b, x.c, ball);
+  // chin it: elbows OUT (protect) as the ball comes down
+  // (the elbows start from the reach's poles at the contact: no pole jump at the catch frame)
+  const w = smooth((t - tc) / 0.38);
+  const rp: [V3, V3] = [norm(add(add(mul(R, -0.65), mul(F, 0.45)), mul(UP, -0.35))), norm(add(add(mul(R, 0.65), mul(F, 0.45)), mul(UP, -0.35)))];
+  g.pole = [norm(lerp3(rp[0], norm(add(mul(R, -0.9), mul(UP, -0.25))), w)), norm(lerp3(rp[1], norm(add(mul(R, 0.9), mul(UP, -0.25))), w))];
+  return g;
+};
 const modeOut = (x: Ctx, m: ArmKey32['m'], b: Body): ArmOut => {
   const {clip, play, c} = x;
   const t = b.t;
@@ -1090,12 +1185,31 @@ const modeOut = (x: Ctx, m: ArmKey32['m'], b: Body): ArmOut => {
     case 'jumpshot':
       return clip.shot?.layup ? layupOut(x, b) : jumpshotOut(x, b);
     case 'hands':
+      if (A2(play))
+        // V2: ready hands with life: lead hand 3 cm higher, per-arm low-frequency drift (1-1.5 cm), elbows soft
+        return free((i) => {
+          const s = i === 0 ? -1 : 1;
+          const ld = (hand > 0 ? 1 : 0) === i ? 1 : 0;
+          const ph = (clip.vary.seed % 5) * 1.3 + i * 2.3;
+          const d1 = 0.012 * Math.sin(2 * Math.PI * 0.9 * t + ph), d2 = 0.009 * Math.sin(2 * Math.PI * 1.45 * t + ph * 0.7);
+          return {tip: armRel(b, i, 0.22 + d2, 0.36 + d1 * 0.5, 0.12 + 0.03 * ld + d1), dir: norm(add(add(mul(UP, 0.8), mul(F, 0.42)), mul(R, s * 0.14))), pole: norm(add(add(mul(R, s * 0.72), mul(UP, -0.6)), mul(F, -0.1)))};
+        });
       // Rebound IQ: hands up, ready to rebound (elbows bent, palms forward at head height, inside the cylinder)
       return free((i) => {
         const s = i === 0 ? -1 : 1;
         return {tip: armRel(b, i, 0.16, 0.24, 0.16), dir: norm(add(add(mul(UP, 0.85), mul(F, 0.3)), mul(R, s * 0.1))), pole: norm(add(add(mul(R, s * 0.75), mul(UP, -0.55)), mul(F, -0.2)))};
       });
     case 'boxout':
+      if (A2(play))
+        // V2 legal seal: upper arms out to the side (inside the stance width), elbows bent ~90 deg, forearms up, palms
+        // forward-up at head height: the body (hips, back) holds the space, the hands stay free for the ball. Never
+        // reaching back, hooking or pushing. Alive: per-arm drift 1.5-2 cm and a slow breath, not a frozen frame.
+        return free((i) => {
+          const s = i === 0 ? -1 : 1;
+          const ph = (clip.vary.seed % 7) * 0.9 + i * 1.7;
+          const d1 = 0.017 * Math.sin(2 * Math.PI * 0.75 * t + ph), d2 = 0.012 * Math.sin(2 * Math.PI * 1.3 * t + ph * 1.4);
+          return {tip: armRel(b, i, 0.22 + d2, 0.12 + 0.5 * d1, 0.17 + d1), dir: norm(add(add(mul(UP, 0.9), mul(F, 0.28)), mul(R, s * 0.1))), pole: norm(add(add(mul(R, s * 0.92), mul(UP, -0.3)), mul(F, -0.12)))};
+        });
       // Rebound IQ legal seal: arms bent and up, elbows out only to the width of the stance (FIBA cylinder), palms up
       // ready for the ball; nothing reaches back to hold or push the opponent
       return free((i) => {
@@ -1107,7 +1221,7 @@ const modeOut = (x: Ctx, m: ArmKey32['m'], b: Body): ArmOut => {
     case 'chin':
       return grip2(b, c, chinBall(b));
     case 'rebound':
-      return reboundOut(x, b);
+      return A2(play) ? reboundOut2(x, b) : reboundOut(x, b);
     case 'layup':
       return layupOut(x, b);
     case 'trap':
@@ -1198,6 +1312,15 @@ const armsK = (x: Ctx, b: Body, k: number): ArmOut => {
   const cur = modeOut(x, ks[k].m, b);
   if (k === 0) return cur;
   const u = ks[k].b > 0 ? smooth((b.t - ks[k].t) / ks[k].b) : 1;
+  if (A2(x.play) && ks[k].b > 0) {
+    // V2: the two arms do not change mode in lockstep: the other arm follows the lead (strong-side) arm 70 ms later
+    const ld = x.clip.profile.hand > 0 ? 1 : 0;
+    const ui = [0, 1].map((i) => smooth((b.t - ks[k].t - (i === ld ? 0 : 0.07)) / ks[k].b)) as [number, number];
+    if (ui[0] >= 1 && ui[1] >= 1) return cur;
+    const pv = armsK(x, b, k - 1);
+    // (only free arms: a ball held by both hands keeps one clock, both palms stay on it)
+    if (!pv.ball && !cur.ball) return mixArms(pv, cur, ui);
+  }
   if (u >= 1) return cur;
   const prev = armsK(x, b, k - 1);
   const L = (a: V3, z: V3) => lerp3(a, z, u);
@@ -1382,6 +1505,58 @@ const grab33 = (play: Play, id: string, t: number, b: Body, a: ArmOut): ArmOut =
   return out;
 };
 
+/** Rebound IQ V2 (opt-in play.v33arms2): shoulder girdle + secondary arm motion, applied on the final arm targets.
+ *  1. turn lag: free arms (no ball, no palm target) trail the chest's yaw rate by ~70 ms (they swing with the turn
+ *     instead of being bolted to the chest frame);
+ *  2. scapulohumeral rhythm: each clavicle ELEVATES with its arm (0.2 deg per arm deg above 50, max 22 deg) and
+ *     PROTRACTS when the arm reaches forward (max 12 deg), retracts a little when it goes back; slow breath (0.8 deg);
+ *  3. elbow poles adapt with the arm's elevation: overhead arms point the elbows forward-out (not flared sideways).
+ *  Returns the elevated shoulders + the girdle the bone solver needs (Pose.girdle). */
+const arms2Post = (x: Ctx, b: Body, a0: ArmOut): {a: ArmOut; sh: [V3, V3]; girdle: {mid: V3; side: V3}} => {
+  const a: ArmOut = {...a0, tip: [a0.tip[0], a0.tip[1]], dir: [a0.dir[0], a0.dir[1]], pole: [a0.pole[0], a0.pole[1]]};
+  const F = fwd(b.chestYaw), R = right(b.chestYaw);
+  const tu = b.trunk;
+  // 1. turn lag
+  const bp = bodyAt(x.clip, x.play, x.id, x.c, Math.max(0, b.t - 0.07));
+  const lagA = clamp(-0.5 * wrap(b.chestYaw - bp.chestYaw), -0.28, 0.28);
+  if (!a.ball && Math.abs(lagA) > 1e-4) {
+    for (let i = 0; i < 2; i++) {
+      // fades out as a palm target takes the hand (no switch when a reach starts)
+      const g = lagA * (1 - (a.palm[i] ? a.pw?.[i] ?? 1 : 0));
+      const ca = Math.cos(g), sa = Math.sin(g);
+      const rz = (v: V3): V3 => [v[0] * ca - v[1] * sa, v[0] * sa + v[1] * ca, v[2]];
+      a.tip[i] = add(b.chest, rz(sub(a.tip[i], b.chest)));
+      a.dir[i] = rz(a.dir[i]);
+      a.pole[i] = rz(a.pole[i]);
+    }
+  }
+  // 2. girdle
+  const mid = mul(add(b.shoulders[0], b.shoulders[1]), 0.5);
+  const side = sub(b.shoulders[0], b.shoulders[1]);
+  const breath = (0.8 * Math.PI / 180) * Math.sin(2 * Math.PI * 0.3 * b.t + (x.clip.vary.seed % 5));
+  const sh: [V3, V3] = [b.shoulders[0], b.shoulders[1]];
+  for (let i = 0; i < 2; i++) {
+    const v = sub(b.shoulders[i], mid);
+    const Lc = len(v);
+    const d = norm(sub(a.tip[i], b.shoulders[i]));
+    const el = Math.acos(clamp(dot(d, mul(tu, -1)), -1, 1)); // 0 hanging, PI overhead
+    const elev = Math.min(0.384, 0.2 * Math.max(0, el - 0.873)) + breath;
+    const fw = dot(d, F);
+    const prot = clamp(0.21 * Math.max(0, fw) * smooth((el - 0.5) / 0.6) - 0.1 * Math.max(0, -fw), -0.1, 0.21);
+    const lat = norm(v);
+    const nv = norm(add(add(mul(lat, Math.cos(elev) * Math.cos(prot)), mul(F, Math.cos(elev) * Math.sin(prot))), mul(tu, Math.sin(elev))));
+    sh[i] = add(mid, mul(nv, Lc));
+    // 3. elbow pole by elevation
+    const hi = smooth((el - 1.4) / 1.05);
+    if (hi > 0) {
+      const s = i === 0 ? -1 : 1;
+      const nat = norm(add(add(mul(R, s * 0.7), mul(F, 0.45)), mul(tu, -0.3)));
+      a.pole[i] = norm(lerp3(a.pole[i], nat, 0.55 * hi));
+    }
+  }
+  void R;
+  return {a, sh, girdle: {mid, side}};
+};
 export const motionV33 = (play: Play, id: string, t: number, rig: RigV3): Motion33 | null => {
   const clip = clip33For(play, id);
   if (!clip) return null;
@@ -1392,6 +1567,14 @@ export const motionV33 = (play: Play, id: string, t: number, rig: RigV3): Motion
   const x: Ctx = {clip, play, id, c};
   const b = bodyAt(clip, play, id, c, t);
   let a = grab33(play, id, t, b, armsAt(x, b));
+  let shN: [V3, V3] = b.shoulders;
+  let girdle: {mid: V3; side: V3} | undefined;
+  if (A2(play)) {
+    const g = arms2Post(x, b, a);
+    a = g.a;
+    shN = g.sh;
+    girdle = g.girdle;
+  }
   const held = inWindow(clip, t) && !!a.ball;
   const look = lookAt(x, b);
   const dz: V3 = [0, 0, -c.ankleOff];
@@ -1404,8 +1587,9 @@ export const motionV33 = (play: Play, id: string, t: number, rig: RigV3): Motion
     knee: [E(add(lerp3(b.hips[0], b.feet[0].ankle, 0.5), mul(fwd(b.feet[0].yaw), 0.3))), E(add(lerp3(b.hips[1], b.feet[1].ankle, 0.5), mul(fwd(b.feet[1].yaw), 0.3)))],
     ankle: [E(b.feet[0].ankle), E(b.feet[1].ankle)],
     toe: [toeOf(b.feet[0]), toeOf(b.feet[1])],
-    shoulder: [E(b.shoulders[0]), E(b.shoulders[1])],
-    elbow: [E(add(b.shoulders[0], mul(aa.pole[0], 0.2))), E(add(b.shoulders[1], mul(aa.pole[1], 0.2)))],
+    shoulder: [E(shN[0]), E(shN[1])],
+    elbow: [E(add(shN[0], mul(aa.pole[0], 0.2))), E(add(shN[1], mul(aa.pole[1], 0.2)))],
+    ...(girdle ? {girdle: {mid: E(girdle.mid), side: girdle.side}} : {}),
     wrist: [E(sub(aa.tip[0], mul(aa.dir[0], 0.1))), E(sub(aa.tip[1], mul(aa.dir[1], 0.1)))],
     hand: [E(aa.tip[0]), E(aa.tip[1])],
     airborne: Math.max(0, b.air),

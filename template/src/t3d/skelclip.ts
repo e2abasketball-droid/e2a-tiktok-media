@@ -568,14 +568,14 @@ const lerpPose = (a: Pose, b: Pose, u: number): Pose => {
 // ---------------------------------------------------------------- Pose -> bone rotations (for the mesh outside the clip)
 // Same two-vector frames as tools/blender/retarget.py, calibrated on the clip's rest joints.
 type Frames = Record<string, Q>;
-const framesOf = (J: Record<string, V3>, chestYaw?: number, hinge0?: Record<string, V3>, hipsUp?: V3): Frames => {
+const framesOf = (J: Record<string, V3>, chestYaw?: number, hinge0?: Record<string, V3>, hipsUp?: V3, girdle?: {mid: V3; side: V3}): Frames => {
   const side = sub(J.hipL, J.hipR);
-  const midS = mul(add(J.shoulderL, J.shoulderR), 0.5);
+  const midS = girdle ? girdle.mid : mul(add(J.shoulderL, J.shoulderR), 0.5);
   const up = sub(J.chest, J.pelvis);
   const F: Frames = {};
   // hipsUp (Realism V3.1 only): the pelvis tilts on its own axis instead of following the trunk line
   F.hips = twoVec(hipsUp ?? up, side);
-  F.chest = twoVec(up, sub(J.shoulderL, J.shoulderR));
+  F.chest = twoVec(up, girdle ? girdle.side : sub(J.shoulderL, J.shoulderR));
   const hs: V3 = chestYaw !== undefined ? [-Math.sin(chestYaw), Math.cos(chestYaw), 0] : sub(J.shoulderL, J.shoulderR);
   F.head = twoVec(sub(J.head, J.chest), hs);
   for (const s of ['L', 'R']) {
@@ -678,7 +678,8 @@ export const bonesFromPose = (c: SkelRig, P: Pose, scale = 1, hipsUp?: V3): {bon
     out.spine = qslerp(out.hips, out.chest, 0.5);
     return out;
   };
-  let F = framesOf(J, P.chestYaw, hinge0, hipsUp);
+  const gd = P.girdle ? {mid: add(P.girdle.mid, lift), side: P.girdle.side} : undefined;
+  let F = framesOf(J, P.chestYaw, hinge0, hipsUp, gd);
   let bones = toBones(F);
   const hipsRest = mul(c.bones.find((b) => b.name === 'hips')!.head, scale);
   const midRest = mul(add(Rj('hipL'), Rj('hipR')), 0.5);
@@ -740,7 +741,7 @@ export const bonesFromPose = (c: SkelRig, P: Pose, scale = 1, hipsUp?: V3): {bon
     J[`hand${s}`] = add(arm.end, mul(hd, A3));
   }
   const keep = {L: F['clavicle.L'], R: F['clavicle.R'], hips: F.hips, chest: F.chest};
-  F = framesOf(J, P.chestYaw, hinge0, hipsUp);
+  F = framesOf(J, P.chestYaw, hinge0, hipsUp, gd);
   F['clavicle.L'] = keep.L; // keep the trunk and clavicles that placed the hips and shoulders
   F['clavicle.R'] = keep.R;
   F.hips = keep.hips;

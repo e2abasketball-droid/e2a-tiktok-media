@@ -1,0 +1,131 @@
+{
+ "id": "reb2-heights",
+ "title": "Rebounding IQ V2: 6'7\" vs 7'0\" (illustration, not archival)",
+ "duration": 4.0,
+ "squareUp": true,
+ "catchV2": 2,
+ "handBallClear": true,
+ "v33": "compile",
+ "realism": 3,
+ "v4": true,
+ "motionTune": {
+  "capLeg": 0.93
+ },
+ "kitSet": "iqfull",
+ "garment": "straps",
+ "v33look": 2,
+ "v33shotRecover": "relaxed",
+ "v33arms2": true,
+ "faceDecal": {
+  "player": "X7",
+  "src": "rebound-iq-v2/private/face.png",
+  "w": 0.31,
+  "h": 0.33,
+  "up": 0.075,
+  "fwd": 0.12,
+  "wrap": 1.05,
+  "tint": "#EDE3DA"
+ },
+ "players": [
+  {
+   "id": "X7",
+   "team": "X",
+   "role": "6'7\""
+  },
+  {
+   "id": "O9",
+   "team": "O",
+   "role": "7'0\""
+  }
+ ],
+ "tracks": {
+  "X7": [
+   [
+    0.0,
+    -0.55,
+    8.0
+   ],
+   [
+    4.0,
+    -0.55,
+    8.0
+   ]
+  ],
+  "O9": [
+   [
+    0.0,
+    0.55,
+    8.0
+   ],
+   [
+    4.0,
+    0.55,
+    8.0
+   ]
+  ]
+ },
+ "ball": [
+  {
+   "type": "hold",
+   "player": "O9",
+   "from": 0.0,
+   "to": 4.0
+  }
+ ],
+ "actions": {
+  "X7": [
+   {
+    "type": "face",
+    "from": 0,
+    "to": 4.0,
+    "face": -1.5707963267948966
+   },
+   {
+    "type": "relax",
+    "from": 0,
+    "to": 4.0
+   }
+  ],
+  "O9": [
+   {
+    "type": "face",
+    "from": 0,
+    "to": 4.0,
+    "face": -1.5707963267948966
+   },
+   {
+    "type": "relax",
+    "from": 0,
+    "to": 4.0
+   }
+  ]
+ },
+ "v33extra": {
+  "X7": [
+   {
+    "k": "look",
+    "t": 0.0,
+    "at": -1.5708,
+    "b": 0.1
+   },
+   {
+    "k": "look",
+    "t": 1.1,
+    "at": -1.0,
+    "b": 0.5
+   },
+   {
+    "k": "look",
+    "t": 2.5,
+    "at": -1.45,
+    "b": 0.5
+   }
+  ]
+ },
+ "marks": {
+  "start": 0.0,
+  "end": 4.0
+ },
+ "screens": [],
+ "claims": []
+}

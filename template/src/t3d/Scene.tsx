@@ -19,6 +19,7 @@ import './players/index.ts'; // side effect: registers the player rigs
 import type {PlayWithSkel} from './skelclip.ts';
 import {bonesFromPose, getClip, meshScale, skelPoseAt} from './skelclip.ts';
 import {SkinnedAthlete, useGlbs} from './SkinnedAthlete';
+import {FaceDecal3D, useFaceTex, type FaceDecal} from './faceDecal3d';
 import {KITS, kitOf} from './Athlete';
 import {PLAYER3D, describePlan, planPlayers3d, playWithPlan} from './player3d.ts';
 import {PLAYER3D_V3, isV3, isV31, isV32, isV33} from './realism-v3/index.ts';
@@ -295,12 +296,13 @@ export const Scene3D: React.FC<SceneProps> = ({play, pt, cam, W, H, hide = [], c
   const ballPos = av33 ? ballV33(play, pt) : av32 ? (mot32 === 'v32' ? ballV32(play, pt, rig32) : mot32 === 'v31' ? ballV31(play, pt, rig32) : undefined) ?? ball.pos : av31 ? ballV31(play, pt, rig31) ?? ball.pos : ball.pos;
   const dbg32: Athlete32[] = [];
   const glbs = useGlbs(anyC ? [offGlb, defGlb, ...labGlbs] : labGlbs);
+  const faceTex = useFaceTex((play as {faceDecal?: FaceDecal}).faceDecal?.src);
   // the canvas only renders on frame changes (Remotion ThreeCanvas): mount it once the meshes are loaded (or failed)
   const glbWanted = anyC ? [offGlb, defGlb, ...labGlbs] : labGlbs;
   const glbReady = glbWanted.every((g) => glbs[g]);
   const failed = Object.entries(glbs).filter(([, g]) => g.error).map(([k, g]) => `${k}: ${g.error}`);
   logPlan(`[E2A players3d] ${PLAYER3D.version} play ${play.id}: ${describePlan(plan).join(' | ')}${failed.length ? ` | FALLBACK A for mesh players: ${failed.join('; ')}` : ''}`);
-  if (!glbReady) return null;
+  if (!glbReady || faceTex === null) return null;
   return (
     <ThreeCanvas
       width={W}
@@ -355,6 +357,12 @@ export const Scene3D: React.FC<SceneProps> = ({play, pt, cam, W, H, hide = [], c
             <React.Fragment key={p.id}>
               <SkinnedAthlete scene={glb} clipBones={rig.bones} bones={a.fr.bones} hips={a.fr.hips} inst={`${instNs ?? ''}v33:${neutral ? 'n' : 'c'}:${p.id}`} scale={a.sc} skin={skin} num={num} kit={kitOf(play as {kitSet?: string}, p.team)}
                 look={env === 'academy' || env === 'cinema' ? 'academy' : undefined} cloth32={a.cloth} v3 morph={a.fr.morph} neutral={neutral} />
+              {(() => {
+                // opt-in (2026-12-04, Rebounding IQ V2): head-anchored face cutout on one player (faceDecal3d.tsx)
+                const fd = (play as {faceDecal?: FaceDecal}).faceDecal;
+                if (!fd || fd.player !== p.id || pt < (fd.from ?? -1) || pt > (fd.to ?? 1e9)) return null;
+                return <FaceDecal3D cfg={fd} tex={faceTex} rig={rig} bones={a.fr.bones} hips={a.fr.hips} sc={a.sc} />;
+              })()}
               <ContactShadows pose={a.pose} />
             </React.Fragment>
           );

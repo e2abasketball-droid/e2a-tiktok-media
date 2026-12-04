@@ -63,6 +63,11 @@ export type Pose = {
   reachW?: [number, number];
   headYaw: number; // where the head looks (radians): eyes on the ball, within the neck's range
   headPitch?: number; // + = chin down (character actions only)
+  /** Rebound IQ V2 opt-in (play.v33arms2): shoulder girdle. `mid` = the clavicles' sternal anchor, `side` = the neutral
+   *  shoulder line (L - R). With it the clavicles rotate about the sternum toward the (elevated / protracted) shoulders
+   *  and the chest frame keeps the neutral shoulder line. Absent = the legacy yoke (clavicle = shoulder - shoulder mid,
+   *  which can never elevate when both shoulders rise together). */
+  girdle?: {mid: V3; side: V3};
   dims: Dims;
 };
 

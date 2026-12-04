@@ -114,6 +114,8 @@ const compilePlayer = (play: Play, id: string): Compiled33 => {
   const V4 = !!(play as Play & {v4?: boolean}).v4;
   const stanceAt = (t: number): Stance => {
     if (t > tEnd) return 'relaxed';
+    // opt-in (2026-12-04, Rebounding IQ V2): an explicit 'relax' action stands the player up (portrait / heights beat)
+    if (actAt(t, 'relax')) return 'relaxed';
     if (actAt(t, 'boxout')) return 'boxout';
     if (actAt(t, 'crash')) return 'crash';
     if (holding(t) && actAt(t, 'chin')) return 'chin';
