@@ -58,19 +58,19 @@ key = lambda at, rig, ease=None: {'at': round(at, 3), 'rig': rig, **({'ease': ea
 r3 = lambda x: round(x, 3)
 
 # cameras (rim (0, 1.575, 3.05); the battle around (-2.4, 2.3); heights pair at y = 8)
-CAM_OPEN = orb([-0.4, 3.2, 1.4], 12.0, 62, 120, 50)        # both pairs, the flight, the rim
-CAM_OPEN2 = orb([-0.6, 2.9, 1.4], 10.4, 64, 122, 50)
-CAM_FACE0 = orb([-0.15, 8.0, 1.5], 5.4, 88, 180, 38)        # Rodman prominent (front), restrained push-in
-CAM_FACE1 = orb([-0.2, 8.0, 1.56], 4.7, 88, 182, 38)
+CAM_OPEN = orb([-1.1, 2.4, 0.9], 12.4, 62, 120, 50)        # both pairs, the flight, the rim
+CAM_OPEN2 = orb([-1.0, 1.9, 0.6], 12.0, 62, 118, 50)
+CAM_FACE0 = orb([-0.02, 8.0, 1.5], 5.6, 88, 180, 38)        # Rodman prominent (front), restrained push-in
+CAM_FACE1 = orb([-0.1, 8.0, 1.56], 5.0, 88, 181, 38)
 CAM_EDGE = orb([2.4, 4.4, 1.4], 11.0, 62, -63, 50)
 CAM_READ = orb([0.2, 3.4, 2.0], 13.2, 66, -40, 50)
 CAM_SEAL0 = orb([-2.2, 2.8, 1.15], 7.4, 80, -120, 46)       # approach: wide enough for X7 coming from the lane
 CAM_SEAL = orb([-2.45, 2.35, 1.0], 4.6, 84, -120, 44)       # three-quarter medium: torso, hips, feet of both
-CAM_ATK = orb([-1.5, 2.0, 2.0], 6.8, 80, -118, 46)          # rim + path + jump + catch + landing, one camera
-CAM_ATK2 = orb([-1.9, 1.95, 2.1], 6.2, 82, -112, 46)
-CAM_REP = orb([-2.05, 1.9, 1.85], 5.6, 86, -128, 44)        # replay: hands, ball, shoulders, landing
+CAM_ATK = orb([-1.6, 2.0, 2.6], 7.8, 82, -118, 46)          # rim + path + jump + catch + landing, one camera
+CAM_ATK2 = orb([-1.9, 1.95, 2.45], 7.0, 82, -112, 46)
+CAM_REP = orb([-2.0, 1.85, 1.85], 5.6, 86, -116, 44)        # replay: hands, ball, shoulders, landing
 CAM_DIFF = orb([-0.4, 2.6, 1.4], 10.8, 66, 125, 50)
-CAM_FIN = orb([-2.0, 1.95, 1.75], 5.2, 84, -125, 42)
+CAM_FIN = orb([-1.95, 1.85, 1.75], 5.2, 84, -96, 42)
 
 
 def ring(p, fr, to, color=GOLD, size=1.0, pulse=False):
@@ -135,7 +135,8 @@ def build(words, voice, music, hook='A', env='cinema'):
                              {'type': 'punch', 'from': r3(tstop), 'to': r3(tstop + 0.25)},
                              {'type': 'freeze', 'from': r3(tstop), 'to': r3(tstop + hold)},
                              ttl(title, gold, tstop, d, 250, 96),
-                             pin('X7', 'READY EARLY', tstop + 0.1, d, 'gold', 40), pin('X4', 'WAITING', tstop + 0.25, d, 'red', 40)]})
+                             dict(pin('X7', 'READY EARLY', tstop + 0.1, d, 'gold', 40), z=0.0, dy=44),
+                             dict(pin('X4', 'WAITING', tstop + 0.25, d, 'red', 40), z=0.0, dy=40)]})
 
     # 02 RODMAN: the owner-supplied face on X7 (illustration), prominent, restrained push-in, real head motion ---------------------
     d = dur['rodman']
@@ -225,7 +226,7 @@ def build(words, voice, music, hook='A', env='cinema'):
     t_c2, t_l2 = inv(rm, CATCH + 0.0), inv(rm, LAND)
     EV.update(catch_replay=cuts['replay'] + t_c2, land=cuts['replay'] + t_l2)
     shots.append({'id': 'replay', 'name': '06b REPLAY: two hands, secure it', 'at': cuts['replay'], 'play': 'READY', 'remap': rm,
-                  'camera': [key(0, CAM_REP), key(d, orb([-2.05, 1.9, 1.7], 5.2, 86, -134, 44), 'inOut')],
+                  'camera': [key(0, CAM_REP), key(d, orb([-1.98, 1.8, 1.65], 5.2, 86, -110, 44), 'inOut')],
                   'ov3': [{'type': 'handRing', 'player': 'X7', 'hand': 0, 'color': GOLD, 'from': r3(t_c2 - 0.15), 'to': r3(t_l2)},
                           {'type': 'handRing', 'player': 'X7', 'hand': 1, 'color': GOLD, 'from': r3(t_c2 - 0.15), 'to': r3(t_l2)}],
                   'screen': [{'type': 'rewind', 'from': 0.0, 'to': 0.3}, chip('TWO HANDS', ttwo - 0.1, t_l2, 'gold', 380, 52),
@@ -247,17 +248,17 @@ def build(words, voice, music, hook='A', env='cinema'):
     rm = [[0, CATCH - 0.35], [d, min(PDUR, LAND + 0.55)]]
     SP['height'] = speeds(rm, 0.12, 1.25, 'height')
     shots.append({'id': 'height', 'name': '08 HEIGHT HELPS. POSITION WINS.', 'at': cuts['height'], 'play': 'READY', 'remap': rm,
-                  'camera': [key(0, CAM_FIN), key(d, orb([-2.0, 1.95, 1.7], 5.6, 84, -135, 42), 'linear')],
+                  'camera': [key(0, CAM_FIN), key(d, orb([-1.95, 1.85, 1.7], 5.6, 84, -90, 42), 'linear')],
                   'ov3': [ring('X7', 0.0, d, GOLD, 1.0), ring('O9', 0.0, d, WHITE, 0.95)],
                   'screen': [ttl(['HEIGHT HELPS.'], [], 0.05, tbut - 0.05, 250, 100),
                              ttl(['ANTICIPATION', '+ POSITION'], [0, 1], tbut - 0.05, d, 250, 100),
-                             pin('X7', '6\'7"', 0.4, d, 'gold', 42), pin('O9', '7\'0"', 0.4, d, 'white', 42)]})
+                             pin('O9', '7\'0"', 0.4, d, 'white', 42)]})
 
     # 09 END ---------------------------------------------------------------------------------------------------------------------------
     d = dur['iq']
     rm = [[0, min(PDUR - 0.6, LAND + 0.55)], [d, PDUR]]
     shots.append({'id': 'iq', 'name': "09 END: That's Basketball IQ.", 'at': cuts['iq'], 'play': 'READY', 'remap': rm,
-                  'camera': [key(0, orb([-2.0, 1.95, 1.4], 6.6, 82, -132, 40)), key(d, orb([-2.0, 1.95, 1.4], 7.2, 82, -138, 40), 'linear')],
+                  'camera': [key(0, orb([-1.95, 1.8, 1.4], 6.6, 82, -112, 40)), key(d, orb([-1.95, 1.8, 1.4], 7.2, 82, -106, 40), 'linear')],
                   'ov3': [ring('X7', 0.0, d, GOLD, 1.0)],
                   'screen': [ttl(['READ.', 'SEAL.', 'ATTACK.'], [2], 0.05, d, 250, 112),
                              chip('BASKETBALL IQ', 0.25, d, 'gold', 720, 52), {'type': 'logo', 'big': True, 'y': 1300, 'from': 0.4, 'to': r3(d)}]})

@@ -48,6 +48,13 @@ stillness, L/R symmetry, timing lag, hand acceleration, palm-to-ball gap). V1 nu
 
 ## 3. Before / after (same choreography, only the arm system switched: `reb2-proof-v1arms` vs `reb2-proof`)
 
-Measured with `qc-realism-v33` (X7 + O9): **43 defect rows with the V1 arms → 7 with V2 arms**. All V1-arm elbow rows
-(30, folded beyond 155°) are gone. Remaining rows: running-arm swing pop at 1.30 s (exists in V1 too, run mode), arm
-drive at 2.83 s (460 m/s², an explosive arm swing), O9 landing ankle. Rebound audit on `reb2-ready`: 20/20.
+Measured with `qc-realism-v33 --players X7,O9 --motion v33` (re-measured 4 Dec 18:30Z after the final choreography):
+**39 defect rows with the V1 arms → 7 with V2 arms**. X7 max elbow flexion 158° (V1 arms, folded) → 153°; peak wrist
+acceleration in the catch window 904 → 463 m/s² (`qc-arms-v33`). Remaining rows: running-arm swing at 1.30 s (exists in V1
+too, run mode), arm drive at ~2.83 s (an explosive arm swing), O9 landing ankle. Rebound audit on `reb2-ready`: 20/20.
+
+Shoulder girdle (`qc-arms-v33`, X7): seal window 1.6–2.5 s scapulohumeral slope −0.01/+0.01 (V1) → **0.27/0.21** (V2,
+human range 0.2–0.3); mean clavicle elevation −7.5° → +4.4°. Catch window 2.5–3.6 s: mean clavicle −7.5° → +9.8°
+(shoulders now visibly lift with the overhead reach), but the slope stays ≈0 there: the clavicle rises early and holds
+while the arm travels 60–154°. Known residual, not visible at normal speed; next step is to drive it from the arm
+elevation of the reach key instead of the post pass.

@@ -182,11 +182,11 @@ def heights():
     return {'id': 'reb2-heights', 'title': "Rebounding IQ V2: 6'7\" vs 7'0\" (illustration, not archival)", 'duration': D, **COMMON,
             'faceDecal': FACE,
             'players': [{'id': 'X7', 'team': 'X', 'role': "6'7\""}, {'id': 'O9', 'team': 'O', 'role': "7'0\""}],
-            'tracks': {'X7': [[0.0, -0.55, 8.0], [D, -0.55, 8.0]], 'O9': [[0.0, 0.55, 8.0], [D, 0.55, 8.0]]},
+            'tracks': {'X7': [[0.0, -0.55, 8.0], [D, -0.55, 8.0]], 'O9': [[0.0, 0.45, 8.0], [D, 0.45, 8.0]]},
             'ball': [{'type': 'hold', 'player': 'O9', 'from': 0.0, 'to': D}],
             'actions': {'X7': [{'type': 'face', 'from': 0, 'to': D, 'face': -math.pi / 2}, {'type': 'relax', 'from': 0, 'to': D}],
                         'O9': [{'type': 'face', 'from': 0, 'to': D, 'face': -math.pi / 2}, {'type': 'relax', 'from': 0, 'to': D}]},
-            'v33extra': {'X7': [{'k': 'look', 't': 0.0, 'at': -1.5708, 'b': 0.1}, {'k': 'look', 't': 1.1, 'at': -1.0, 'b': 0.5},
+            'v33extra': {'X7': [{'k': 'look', 't': 0.0, 'at': -1.5708, 'b': 0.1}, {'k': 'look', 't': 1.1, 'at': -1.12, 'b': 0.5},
                                 {'k': 'look', 't': 2.5, 'at': -1.45, 'b': 0.5}]},
             'marks': {'start': 0.0, 'end': D}, 'screens': [], 'claims': []}
 
