@@ -589,7 +589,9 @@ const flightOf = (play: Play, ev: BallEvent, k: number): Flight => {
     const sb = bodyOf(play, ev.player, ev.t0);
     const lh = ev.type === 'layup' ? (ev as {hand?: number}).hand : undefined; // V4: one-hand layup release on the finishing side
     const P0 = sb ? (lh ? layupRel(sb, lh) : ev.type === 'layup' && (ev as {reach?: boolean}).reach ? layupBall(sb) : releaseBall(sb)) : engineBall(play, ev.t0);
-    const aim: V3 = ev.make === false ? engineBall(play, ev.t1) : [RIM3[0], RIM3[1], RIM3[2] + 0.05];
+    // opt-in (2026-12-04, EuroLeague vs NBA rim rule): an explicit ball-centre contact point on the ring for a miss
+    const aimX = (ev as {aim?: V3}).aim;
+    const aim: V3 = aimX ?? (ev.make === false ? engineBall(play, ev.t1) : [RIM3[0], RIM3[1], RIM3[2] + 0.05]);
     f = {t0: ev.t0, t1: ev.t1, P0, P1: aim, style: ev.type, ev};
     // V4 opt-in bank shot: the ball meets the glass at `glass` = [x, z] (front face of the board, ball centre one radius
     // off it) at 60 % of the flight and drops into the rim from there (two gravity arcs; the board reverses vy)
@@ -889,6 +891,8 @@ const dribbleAt = (x: Ctx, d: Drib, t: number): {ball: V3; palm: V3; touching: b
  *  (the flight ENDS at the body-derived catch point), then give with the ball's incoming velocity and bring it to the chin
  *  (C1), and keep it there through the landing. Without the ball (contest) the hands reach up and come back down. */
 const reboundOut = (x: Ctx, b: Body): ArmOut => {
+  const tcfg0 = tipOf(x.play, x.id);
+  if (tcfg0) return tipOut(x, b, tcfg0);
   const s = x.clip.shot!;
   const t = b.t;
   const tc = s.release;
@@ -955,7 +959,88 @@ const mixArms = (a: ArmOut, z: ArmOut, u: [number, number]): ArmOut => {
  *  palms turned to the ball, fingers spread 8 cm wider) -> contact at the apex (the hands close on the flight's end
  *  point: it IS the body-derived catch point, no snap) -> give with the ball's incoming velocity -> pull down past the
  *  forehead to the chin, elbows out -> landing (legs absorb, ball stays chinned). Contest without the ball: V1 path. */
+/** opt-in (2026-12-04, EuroLeague vs NBA rim rule): play.v33tip[id] = {t, hand, out}: a contesting rebound jump
+ *  (action rebjump with from = t) whose LEAD hand meets the loose ball at the apex and redirects it along `out`
+ *  (the palm is on the side of the ball opposite to `out`, one ball radius + 12 mm off the centre: contact, not
+ *  inside). Phases on the jump clock: ready -> load (arms down / back with the dip) -> drive (lead arm up in front)
+ *  -> reach (palm onto the ball's path, fingers up and toward it, elbow soft and out) -> contact -> follow-through
+ *  along `out` -> arm down for the landing. The off arm rises to shoulder height for balance. */
+type TipCfg = {t: number; hand: 0 | 1; out: V3};
+const tipOf = (play: Play, id: string): TipCfg | undefined => ((play as {v33tip?: Record<string, TipCfg>}).v33tip ?? {})[id];
+const tipOut = (x: Ctx, b: Body, cfg: TipCfg): ArmOut => {
+  const t = b.t, tc = cfg.t;
+  const li = cfg.hand, oi = 1 - li;
+  const F = fwd(b.chestYaw), R = right(b.chestYaw);
+  const sgn = (i: number) => (i === 0 ? -1 : 1);
+  const hands = modeOut(x, 'hands', b);
+  const relaxed = modeOut(x, 'relaxed', b);
+  const out = norm(cfg.out);
+  const Bc = ballV33(x.play, tc);
+  // a swat is a FINGER-PAD contact: the fingers (pointing at the ball, tilted up so they lie along its lower surface)
+  // touch it; the palm centre stays FP metres further back along -out (fingers ~9 cm long)
+  const FP = 0.085;
+  const palmC = add(Bc, mul(out, -(BR + FP)));
+  const Bt = ballV33(x.play, Math.min(t, tc));
+  const palmT = t <= tc ? add(Bt, mul(out, -(BR + FP))) : palmC;
+  const dirC = norm(add(mul(out, 0.9), mul(UP, 0.42)));
+  const poleC = norm(add(add(mul(R, sgn(li) * 0.7), mul(UP, -0.55)), mul(F, -0.25)));
+  const L0 = tc - 0.62, L1 = tc - 0.40, D1 = tc - 0.2;
+  const load = free((i) => ({tip: armRel(b, i, 0.2, 0.12, -0.36), dir: norm(add(add(mul(F, 0.55), mul(UP, -0.6)), mul(R, sgn(i) * 0.15))), pole: norm(add(add(mul(R, sgn(i) * 0.6), mul(UP, -0.5)), mul(F, -0.55)))}));
+  const drive = free((i) => i === li
+    ? {tip: armRel(b, i, 0.12, 0.3, 0.5), dir: norm(add(mul(UP, 0.85), mul(F, 0.45))), pole: norm(add(add(mul(R, sgn(i) * 0.75), mul(UP, -0.5)), mul(F, 0.1)))}
+    : {tip: armRel(b, i, 0.3, 0.22, 0.06), dir: norm(add(add(mul(F, 0.6), mul(UP, 0.3)), mul(R, sgn(i) * 0.5))), pole: norm(add(mul(UP, -0.85), mul(F, -0.3)))});
+  const mixA = (a: ArmOut, z: ArmOut, u: [number, number]): ArmOut => ({
+    tip: [lerp3(a.tip[0], z.tip[0], u[0]), lerp3(a.tip[1], z.tip[1], u[1])],
+    dir: [norm(lerp3(a.dir[0], z.dir[0], u[0])), norm(lerp3(a.dir[1], z.dir[1], u[1]))],
+    pole: [norm(lerp3(a.pole[0], z.pole[0], u[0])), norm(lerp3(a.pole[1], z.pole[1], u[1]))],
+    palm: [0, 1].map((i) => (z.palm[i] && a.palm[i] ? lerp3(a.palm[i]!, z.palm[i]!, u[i]) : z.palm[i] ?? a.palm[i])) as [V3 | null, V3 | null],
+    pw: [0, 1].map((i) => (z.palm[i] ? (z.pw?.[i] ?? 1) * u[i] : 0) + (a.palm[i] ? (a.pw?.[i] ?? 1) * (1 - u[i]) : 0)) as [number, number],
+  });
+  const reach = (p: V3): ArmOut => {
+    const o = free((i) => (i === li ? {tip: add(p, mul(dirC, x.c.handLen * 0.55)), dir: dirC, pole: poleC} : {tip: armRel(b, i, 0.34, 0.18, 0.1), dir: norm(add(add(mul(F, 0.5), mul(UP, 0.35)), mul(R, sgn(i) * 0.55))), pole: norm(add(mul(UP, -0.85), mul(F, -0.3)))}));
+    o.palm[li] = p;
+    o.pw = [li === 0 ? 1 : 0, li === 1 ? 1 : 0];
+    return o;
+  };
+  if (t < L0) return hands;
+  if (t < L1) return mixA(hands, load, [smooth((t - L0) / (L1 - L0)), smooth((t - L0) / (L1 - L0))]);
+  if (t < D1) {
+    const u = smooth((t - L1) / (D1 - L1));
+    return mixA(load, drive, [u, u]);
+  }
+  if (t <= tc) {
+    const u = smooth((t - D1) / (tc - D1));
+    // the palm approaches from below / behind the contact point along a short curve (never through the ball)
+    // (outside the ring first: back along -out and only a little lower, so the hand rises OUTSIDE the cylinder and
+    // enters it above the ring)
+    const w = 1 - u;
+    const pre = add(palmT, add(mul(flat(mul(out, -1)), 0.3 * w), mul(UP, -0.1 * w)));
+    return mixA(drive, reach(pre), [u, u]);
+  }
+  // follow-through: a short wrist / hand push along `out` (6 cm, braking), then the hand is pulled BACK toward the
+  // own shoulder and up (clear of the ring) before the arm comes down beside the body for the landing
+  const tf = 0.06, tb = 0.12;
+  const uf = clamp((t - tc) / tf);
+  const ft = reach(add(palmC, add(mul(out, 0.05 * (1 - (1 - uf) * (1 - uf))), mul(UP, 0.02 * uf))));
+  ft.palm = [null, null];
+  ft.pw = [0, 0];
+  if (t < tc + tf) return mixA(reach(palmC), ft, [smooth(uf), smooth(uf)]);
+  // out of the cylinder: straight back over the own shoulder side (radius 0.55 m from the basket axis), at least
+  // 0.16 m above the ring, while the body starts to come down
+  const sh = b.shoulders[li];
+  const ax = flat(sub([sh[0], sh[1], 0], [RIM3[0], RIM3[1], 0]));
+  const bp: V3 = [RIM3[0] + ax[0] * 0.58, RIM3[1] + ax[1] * 0.58, Math.max(RIM3[2] + 0.16, sh[2] + 0.4)];
+  const back = reach(bp);
+  back.palm = [null, null];
+  back.pw = [0, 0];
+  const ub = smooth((t - tc - tf) / tb);
+  if (t < tc + tf + tb) return mixA(ft, back, [ub, ub]);
+  const ud = smooth((t - tc - tf - tb) / 0.45);
+  return mixA(back, mixA(hands, relaxed, [0.35, 0.35]), [ud, ud]);
+};
 const reboundOut2 = (x: Ctx, b: Body): ArmOut => {
+  const tcfg = tipOf(x.play, x.id);
+  if (tcfg) return tipOut(x, b, tcfg);
   const s = x.clip.shot!;
   const t = b.t;
   const tc = s.release;
@@ -1671,12 +1756,26 @@ export const ballV33 = (play: Play, t: number): V3 => {
     const m = motionV33(play, h.player, tt, rigFor(play, h.player));
     if (m?.ball) return m.ball;
   }
+  const ba = ballArcAt(play, tt);
+  if (ba) return ba.p;
   return engineBall(play, tt);
+};
+/** opt-in (2026-12-04, EuroLeague vs NBA rim rule): an explicit loose-ball path after a ring contact, as a list of
+ *  gravity arcs [{t0, t1, P0, P1}] (ring -> touch, touch -> floor, floor bounces). Pure function of t. Plays without
+ *  `ballArcs` are unchanged. */
+type BallArc = {t0: number; t1: number; P0: V3; P1: V3};
+export const ballArcAt = (play: Play, t: number): {p: V3; v: V3} | null => {
+  const arcs = (play as {ballArcs?: BallArc[]}).ballArcs;
+  if (!arcs?.length) return null;
+  const a = arcs.find((q) => t >= q.t0 && t < q.t1) ?? (t >= arcs[arcs.length - 1].t1 ? arcs[arcs.length - 1] : null);
+  if (!a) return null;
+  return arc(a.P0, a.P1, a.t0, a.t1, Math.min(t, a.t1));
 };
 /** who owns the ball for the debug / QA counters: holder id, 'flight', or null */
 export const ballOwner33 = (play: Play, t: number): string | null => {
   const tt = clamp(t, 0, play.duration);
   if (flightIdx(play, tt) >= 0) return 'flight';
+  if (ballArcAt(play, tt)) return 'flight';
   const h = play.ball.find((e): e is Extract<BallEvent, {type: 'hold'}> => e.type === 'hold' && tt >= e.from && tt < e.to);
   return h ? h.player : null;
 };
