@@ -1,0 +1,425 @@
+{
+ "video": "E2A_Rebounding_IQ_v1_master.mp4 (hook A)",
+ "duration_s": 46.34,
+ "fps": 30,
+ "edit_events_s": {
+  "hook_freeze": 1.88,
+  "release_edge": 9.97,
+  "read_release": 14.57,
+  "rim": 28.18,
+  "catch": 31.933,
+  "land": 32.595,
+  "end_card": 42.82
+ },
+ "shots": [
+  {
+   "id": "hook",
+   "name": "01 HOOK A",
+   "start_s": 0.0,
+   "dur_s": 2.54,
+   "play": "LATE",
+   "remap_local_to_play_s": [
+    [
+     0,
+     0.15200000000000014
+    ],
+    [
+     1.88,
+     1.75
+    ],
+    [
+     2.54,
+     1.75
+    ]
+   ],
+   "overlays3d": [
+    "ring",
+    "rebArc"
+   ],
+   "screen": [
+    "STOP / WAITING FOR / THE MISS.",
+    "freeze",
+    "WAITING",
+    "punch"
+   ]
+  },
+  {
+   "id": "rodman",
+   "name": "02 PROOF: Rodman 6'7\", 7 straight rebounding seasons",
+   "start_s": 2.54,
+   "dur_s": 6.315,
+   "play": "HEIGHTS",
+   "remap_local_to_play_s": [
+    [
+     0,
+     0.2
+    ],
+    [
+     6.315,
+     2.7260000000000004
+    ]
+   ],
+   "overlays3d": [
+    "ring",
+    "ring"
+   ],
+   "screen": [
+    "DENNIS RODMAN",
+    "6'7\"",
+    "7'0\"",
+    "NBA REBOUNDING LEADER / 7 SEASONS IN A ROW",
+    "1991-92 TO 1997-98",
+    "Generic E2A players. Not archival footage."
+   ]
+  },
+  {
+   "id": "edge",
+   "name": "03 EDGE: he reacted before everyone else",
+   "start_s": 8.855,
+   "dur_s": 3.758,
+   "play": "READY",
+   "remap_local_to_play_s": [
+    [
+     0,
+     0.55
+    ],
+    [
+     1.1150000000000002,
+     1.0
+    ],
+    [
+     3.758,
+     1.55
+    ]
+   ],
+   "overlays3d": [
+    "ring",
+    "ring"
+   ],
+   "screen": [
+    "RELEASE",
+    "MOVES ON THE RELEASE",
+    "flash"
+   ]
+  },
+  {
+   "id": "read",
+   "name": "04 READ: release, angle, flight",
+   "start_s": 12.613,
+   "dur_s": 6.607,
+   "play": "READY",
+   "remap_local_to_play_s": [
+    [
+     0,
+     0.0
+    ],
+    [
+     1.9570000000000007,
+     1.0
+    ],
+    [
+     4.477,
+     1.7999999999999998
+    ],
+    [
+     6.607,
+     1.7999999999999998
+    ]
+   ],
+   "overlays3d": [
+    "ring",
+    "rebArc",
+    "openSpace"
+   ],
+   "screen": [
+    "rewind",
+    "READ",
+    "freeze",
+    "RELEASE",
+    "ANGLE",
+    "FLIGHT",
+    "A HINT, NOT A GUARANTEE",
+    "LIKELY AREA"
+   ]
+  },
+  {
+   "id": "seal",
+   "name": "05 SEAL: find your man, turn, hold your spot",
+   "start_s": 19.22,
+   "dur_s": 6.26,
+   "play": "READY",
+   "remap_local_to_play_s": [
+    [
+     0,
+     0.95
+    ],
+    [
+     2.5400000000000027,
+     1.5
+    ],
+    [
+     3.3900000000000006,
+     1.95
+    ],
+    [
+     6.26,
+     1.95
+    ]
+   ],
+   "overlays3d": [
+    "ring",
+    "ring",
+    "print",
+    "hipMark"
+   ],
+   "screen": [
+    "rewind",
+    "SEAL",
+    "YOUR MAN",
+    "TURN",
+    "HOLD YOUR SPOT",
+    "freeze",
+    "NO PUSH.  NO HOLD.",
+    "Legal box-out: body position, arms inside your cylinder."
+   ]
+  },
+  {
+   "id": "attack",
+   "name": "06 ATTACK: into its path, balance, two hands",
+   "start_s": 25.48,
+   "dur_s": 8.173,
+   "play": "READY",
+   "remap_local_to_play_s": [
+    [
+     0,
+     1.95
+    ],
+    [
+     2.1400000000000032,
+     1.95
+    ],
+    [
+     2.700000000000003,
+     2.05
+    ],
+    [
+     3.7800000000000047,
+     2.22
+    ],
+    [
+     5.060000000000002,
+     2.351
+    ],
+    [
+     6.540000000000006,
+     2.69
+    ],
+    [
+     8.173,
+     3.5389999999999997
+    ]
+   ],
+   "overlays3d": [
+    "ring",
+    "rebArc",
+    "handRing",
+    "handRing"
+   ],
+   "screen": [
+    "ATTACK",
+    "freeze",
+    "IN FLIGHT",
+    "OFF THE RIM",
+    "LOOSE",
+    "SECURED",
+    "INTO ITS PATH",
+    "BALANCE",
+    "TWO HANDS"
+   ]
+  },
+  {
+   "id": "diff",
+   "name": "07 DIFF: late vs ready",
+   "start_s": 33.653,
+   "dur_s": 5.048,
+   "play": "LATE",
+   "remap_local_to_play_s": [
+    [
+     0,
+     1.1
+    ],
+    [
+     5.048,
+     3.35
+    ]
+   ],
+   "overlays3d": [
+    "ring"
+   ],
+   "screen": [
+    "LATE",
+    "READY",
+    "REACTS LATE",
+    "WINS THE SPACE FIRST"
+   ]
+  },
+  {
+   "id": "height",
+   "name": "08 HEIGHT HELPS. POSITION WINS.",
+   "start_s": 38.701,
+   "dur_s": 4.119,
+   "play": "READY",
+   "remap_local_to_play_s": [
+    [
+     0,
+     2.42
+    ],
+    [
+     0.35,
+     2.67
+    ],
+    [
+     4.119,
+     2.67
+    ]
+   ],
+   "overlays3d": [
+    "ring",
+    "ring"
+   ],
+   "screen": [
+    "freeze",
+    "HEIGHT HELPS.",
+    "ANTICIPATION / + POSITION",
+    "6'7\"",
+    "7'0\""
+   ]
+  },
+  {
+   "id": "iq",
+   "name": "09 END: That's Basketball IQ.",
+   "start_s": 42.82,
+   "dur_s": 3.52,
+   "play": "READY",
+   "remap_local_to_play_s": [
+    [
+     0,
+     3.389
+    ],
+    [
+     3.52,
+     3.389
+    ]
+   ],
+   "overlays3d": [
+    "ring"
+   ],
+   "screen": [
+    "freeze",
+    "READ. / SEAL. / ATTACK.",
+    "BASKETBALL IQ",
+    "logo"
+   ]
+  }
+ ],
+ "plays": {
+  "reb-ready": {
+   "marks": {
+    "start": 0.0,
+    "release": 1.0,
+    "read": 1.0,
+    "find": 1.1,
+    "contact": 1.5,
+    "seal": 1.65,
+    "rim": 2.05,
+    "attack": 2.15,
+    "takeoff": 2.351,
+    "catch": 2.67,
+    "land": 2.989,
+    "end": 4.4
+   },
+   "ball": [
+    {
+     "type": "hold",
+     "player": "O2",
+     "from": 0.0,
+     "to": 1.0
+    },
+    {
+     "type": "shot",
+     "player": "O2",
+     "t0": 1.0,
+     "t1": 2.05,
+     "make": false,
+     "hit": 0.08,
+     "hitLat": -0.26
+    },
+    {
+     "type": "reb",
+     "player": "X7",
+     "t0": 2.05,
+     "t1": 2.67,
+     "H": 0.5
+    },
+    {
+     "type": "hold",
+     "player": "X7",
+     "from": 2.67,
+     "to": 4.45
+    }
+   ]
+  },
+  "reb-late": {
+   "marks": {
+    "start": 0.0,
+    "release": 1.0,
+    "crash": 1.05,
+    "rim": 2.05,
+    "lateMove": 2.12,
+    "takeoff": 2.351,
+    "catch": 2.67,
+    "land": 2.989,
+    "end": 4.4
+   },
+   "ball": [
+    {
+     "type": "hold",
+     "player": "O2",
+     "from": 0.0,
+     "to": 1.0
+    },
+    {
+     "type": "shot",
+     "player": "O2",
+     "t0": 1.0,
+     "t1": 2.05,
+     "make": false,
+     "hit": 0.08,
+     "hitLat": -0.26
+    },
+    {
+     "type": "reb",
+     "player": "O9",
+     "t0": 2.05,
+     "t1": 2.67,
+     "H": 0.5
+    },
+    {
+     "type": "hold",
+     "player": "O9",
+     "from": 2.67,
+     "to": 4.45
+    }
+   ]
+  }
+ },
+ "ball_lifecycle": [
+  "HELD (shooter) 0-1.00",
+  "IN FLIGHT shot 1.00-2.05",
+  "RING CONTACT 2.05 (far-left side of the ring)",
+  "LOOSE rebound arc 2.05-2.67",
+  "SECURED two-hand catch at jump apex 2.67",
+  "CHIN 2.67-3.01",
+  "HELD landing 2.99+"
+ ]
+}

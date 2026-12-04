@@ -29,3 +29,13 @@
 | E2A_ReboundCatchIK | engine: `reboundOut` grip2 two-hand catch at rebBall, palms close in the last 0.1 s, herm3 to chin |
 | E2A_JerseyMeshQA | qa/E2A_Rebound_JerseyMeshQA_sheet.png (front/back, 8 poses) |
 | Player highlight | gold ring (E2A player) / white ring (opponent) / red ring (mistake) |
+
+## Final edit decisions (v1)
+| # | Decision | Why |
+|---|---|---|
+| 15 | Main = hook A "STOP waiting for the miss." | it matches the picture (the navy player watching the ball, frozen) and lands in 2.5 s; B is the trial hook; C (question, 3.7 s) is the slowest start |
+| 16 | Trial = hook B version through scripts/trial-variant.sh (3 % zoom, grade, voice EQ, re-encode), SSIM 0.61 vs the master | owner trial rule: different file, same voice take |
+| 17 | Final true-peak limiter at −2 dBFS before AAC (AAC overshoot took −1.5 to −0.4 dBTP) | master −14.8 LUFS / −1.8 dBTP (qc-video PASS) |
+| 18 | Subtitles hidden in the LATE/READY split and on the end card | the split's bottom panel sits under the subtitle band; the chips (REACTS LATE / WINS THE SPACE FIRST) carry the words |
+| 19 | Rodman and split shots re-rendered as frame ranges and spliced with trim+concat (same props) | text overlap fix found on review; no full re-render |
+| 20 | Music cine-09 (E2A library, ElevenLabs instrumental), offset 0, ducked −4 dB; no bounce/dribble SFX added | 45 s track; last ~1.3 s of the end card is voice tail + silence |
