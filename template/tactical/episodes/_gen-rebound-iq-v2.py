@@ -65,7 +65,7 @@ CAM_FACE1 = orb([-0.1, 8.0, 1.56], 5.0, 88, 181, 38)
 CAM_EDGE = orb([2.4, 4.4, 1.4], 11.0, 62, -63, 50)
 CAM_READ = orb([0.2, 3.4, 2.0], 13.2, 66, -40, 50)
 CAM_SEAL0 = orb([-2.2, 2.8, 1.15], 7.4, 80, -120, 46)       # approach: wide enough for X7 coming from the lane
-CAM_SEAL = orb([-2.45, 2.35, 1.0], 4.6, 84, -120, 44)       # three-quarter medium: torso, hips, feet of both
+CAM_SEAL = orb([-2.32, 2.45, 1.0], 4.6, 84, -120, 44)       # three-quarter medium: torso, hips, feet of both
 CAM_ATK = orb([-1.6, 2.0, 2.6], 7.8, 82, -118, 46)          # rim + path + jump + catch + landing, one camera
 CAM_ATK2 = orb([-1.9, 1.95, 2.45], 7.0, 82, -112, 46)
 CAM_REP = orb([-2.0, 1.85, 1.85], 5.6, 86, -116, 44)        # replay: hands, ball, shoulders, landing
@@ -240,7 +240,7 @@ def build(words, voice, music, hook='A', env='cinema'):
     shots.append({'id': 'diff', 'name': '07 DIFF: the opening, played out', 'at': cuts['diff'], 'play': 'OPEN', 'remap': rm,
                   'camera': [key(0, CAM_DIFF), key(d, orb([-0.9, 2.5, 1.5], 9.4, 68, 128, 50), 'inOut')],
                   'ov3': [ring('X4', 0.0, d, RED, 1.0), ring('X7', 0.0, d, GOLD, 1.0)],
-                  'screen': [pin('X4', 'REACTS LATE', tlate, d, 'red', 40), pin('X7', 'WINS THE SPACE FIRST', tother, d, 'gold', 40)]})
+                  'screen': [dict(pin('X4', 'REACTS LATE', tlate, d, 'red', 40), z=0.0, dy=40), chip('WINS THE SPACE FIRST', tother, d, 'gold', 330, 52)]})
 
     # 08 HEIGHT: the catch over the taller player, slow, no freeze --------------------------------------------------------------------
     d = dur['height']

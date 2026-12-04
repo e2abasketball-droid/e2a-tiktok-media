@@ -20,9 +20,12 @@ export type FaceDecal = {player: string; src: string; from?: number; to?: number
 
 const texCache = new Map<string, Promise<THREE.Texture | 'err'>>();
 /** load the face texture OUTSIDE the three canvas (DOM React, like useGlbs): holds the frame until it is ready */
+const texDone = new Map<string, THREE.Texture | 'err'>();
 export const useFaceTex = (src: string | undefined): THREE.Texture | null | 'err' | 'none' => {
-  const [tex, setTex] = React.useState<THREE.Texture | null | 'err'>(null);
-  const [h] = React.useState(() => (src ? delayRender(`face ${src}`, {timeoutInMilliseconds: 60000}) : null));
+  // the delayRender handle is taken per src during render (not only at mount): the Scene stays mounted across shots, so
+  // the src can appear mid-episode (Rebounding V2 fix: 2 black frames at the Rodman cut when the handle was mount-only)
+  const [tex, setTex] = React.useState<{src?: string; t: THREE.Texture | 'err' | null}>({t: null});
+  const h = React.useMemo(() => (src && !texDone.has(src) ? delayRender(`face ${src}`, {timeoutInMilliseconds: 60000}) : null), [src]);
   React.useEffect(() => {
     if (!src) return;
     let p = texCache.get(src);
@@ -40,12 +43,20 @@ export const useFaceTex = (src: string | undefined): THREE.Texture | null | 'err
       );
       texCache.set(src, p);
     }
-    p.then((t) => setTex(t));
-  }, [src]);
-  React.useEffect(() => {
-    if (tex && h !== null) continueRender(h);
-  }, [tex, h]);
-  return src ? tex : 'none';
+    let live = true;
+    p.then((t) => {
+      texDone.set(src, t);
+      if (live) setTex({src, t});
+      if (h !== null) continueRender(h);
+    });
+    return () => {
+      live = false;
+    };
+  }, [src, h]);
+  if (!src) return 'none';
+  const done = texDone.get(src);
+  if (done) return done;
+  return tex.src === src ? tex.t : null;
 };
 
 /** shell geometry in the head frame (x right, y up, z forward; metres at scale 1): orthographic UVs of a frontal photo */
