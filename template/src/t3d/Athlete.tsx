@@ -33,7 +33,13 @@ export const KITS_FBCV: Record<'O' | 'X', Kit & {full?: string; numOutline?: str
   O: {jersey: '#1446A8', trim: '#F24F00', number: '#FF5A0F', numOutline: '#FFFFFF', vCollar: '1', shorts: '#1446A8', shoe: '#F2F2F0', sole: '#1A1A1A', sock: '#F4F4F4', full: '1'},
   X: {jersey: '#F3F2EF', trim: '#3A3F4A', number: '#2B2F38', shorts: '#F3F2EF', shoe: '#2B2F38', sole: '#F2F2F2', sock: '#F3F2EF', full: '1'},
 };
-export const kitOf = (play: {kitSet?: string} | undefined, team: 'O' | 'X'): Kit => (play?.kitSet === 'fbcv' ? KITS_FBCV : play?.kitSet === 'iq' ? KITS_IQ : KITS)[team];
+/** 2026-12-04 (Rebound IQ, opt-in play.kitSet = 'iqfull'): the IQ kits with every part recoloured (the straps garment
+ *  meshes bake the default shorts colours: a navy jersey over white shorts otherwise) */
+export const KITS_IQF: Record<'O' | 'X', Kit & {full?: string}> = {
+  O: {...KITS_IQ.O, shorts: '#F3F1EC', shoe: '#F2F2F0', sock: '#F4F4F4', full: '1'},
+  X: {...KITS_IQ.X, shorts: '#0E2147', shoe: '#1D1F24', sock: '#1D1F24', full: '1'},
+};
+export const kitOf = (play: {kitSet?: string} | undefined, team: 'O' | 'X'): Kit => (play?.kitSet === 'fbcv' ? KITS_FBCV : play?.kitSet === 'iqfull' ? KITS_IQF : play?.kitSet === 'iq' ? KITS_IQ : KITS)[team];
 
 export const SKINS = ['#6B4630', '#C68E63', '#8D5A3B', '#E0B08A', '#4E3122', '#B57A52', '#9C6847', '#D9A27A', '#5C3B28', '#A87250'];
 

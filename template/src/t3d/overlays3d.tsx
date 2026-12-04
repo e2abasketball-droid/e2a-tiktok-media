@@ -797,6 +797,7 @@ export const Overlays3D: React.FC<{play: Play; pt: number; items: LiveOv3[]}> = 
           case 'ripple':
           case 'floorText':
           case 'ballTrail':
+          case 'rebArc':
           case 'ghostTrail':
           case 'screenTag':
             return <Telestration3D key={i} play={play} pt={pt} o={o} a={a} />;

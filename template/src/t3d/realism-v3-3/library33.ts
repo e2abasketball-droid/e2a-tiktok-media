@@ -32,10 +32,10 @@ import {posAt, sample} from '../../tactical/play.ts';
 import type {ArmKey, Clip31, Key, Step} from '../realism-v3-1/clips.ts';
 
 export type Face = 'path' | 'rim' | string | number;
-export type Stance = 'ready' | 'triple' | 'defense' | 'relaxed' | 'closeout' | 'screen' | 'trap' | 'help';
+export type Stance = 'ready' | 'triple' | 'defense' | 'relaxed' | 'closeout' | 'screen' | 'trap' | 'help' | 'boxout' | 'crash' | 'chin';
 export type Seg =
   | {k: 'stand'; t0: number; t1: number; pose?: Stance; face?: Face}
-  | {k: 'move'; t0: number; t1: number; mode?: 'run' | 'shuffle' | 'backpedal' | 'closeout'; face?: Face; arms?: 'trap' | 'wall'}
+  | {k: 'move'; t0: number; t1: number; mode?: 'run' | 'shuffle' | 'backpedal' | 'closeout'; face?: Face; arms?: 'trap' | 'wall' | 'boxout' | 'hands'}
   | {k: 'plant'; t: number; side: 0 | 1; cut?: number; wide?: number}
   | {k: 'step'; side: 0 | 1; lift: number; land: number; f: number; l: number; heel?: number; h?: number; toeOff?: number; yaw?: number}
   | {k: 'pivot'; side: 0 | 1; t0: number; t1: number; dyaw: number}
@@ -53,15 +53,20 @@ export type Seg =
   | {k: 'burst'; t: number; side: 0 | 1; wide?: number}
   | {k: 'look'; t: number; at: string; b?: number}
   //   open    while running, the hips / chest open toward a target (a roller shows the passer his chest and hands)
-  | {k: 'open'; t0: number; t1: number; at: string; max?: number};
+  | {k: 'open'; t0: number; t1: number; at: string; max?: number}
+  // Rebound IQ (2026-12-04, opt-in primitive; plays without it compile exactly as before):
+  //   rebound  two-foot rebound jump on the jump-shot phase clock (dip, load, take-off, rise, apex AT the catch, descent,
+  //            landing, absorption); ball = true: both hands meet the ball at its highest point, give, and chin it;
+  //            ball = false: a contesting jump (hands go up, nothing is caught)
+  | {k: 'rebound'; catch: number; H?: number; ball?: boolean};
 export type PassStyle = 'chest' | 'bounce' | 'overhead' | 'handoff';
 /** V3.3 body profile: deterministic per player (compile33 derives it from the play: role, height table, seed) */
 export type Profile = {height?: number; cadence?: number; intensity?: number; posture?: number; hand?: 1 | -1};
 export type Vary = {seed: number; timing?: number; amp?: number; profile?: Profile};
-export type ArmKey32 = Omit<ArmKey, 'm'> & {m: ArmKey['m'] | 'closeout' | 'pass' | 'jumpshot' | 'relaxed' | 'screen' | 'handoff' | 'take' | 'layup' | 'trap' | 'wall'};
+export type ArmKey32 = Omit<ArmKey, 'm'> & {m: ArmKey['m'] | 'closeout' | 'pass' | 'jumpshot' | 'relaxed' | 'screen' | 'handoff' | 'take' | 'layup' | 'trap' | 'wall' | 'boxout' | 'hands' | 'rebound' | 'chin'};
 export type Clip32 = Omit<Clip31, 'arms'> & {
   arms: ArmKey32[];
-  shot?: {release: number; t0: number; t1: number; H: number; dipT: number; gatherT: number; recoverT: number; armT?: number; quick?: boolean; layup?: {hand: 1 | -1}};
+  shot?: {release: number; t0: number; t1: number; H: number; dipT: number; gatherT: number; recoverT: number; armT?: number; quick?: boolean; layup?: {hand: 1 | -1}; reb?: {ball: boolean}};
   pass?: {t: number; to: string};
   stanceW: Key[]; // extra half-width of the stance (m) added to every planted lateral offset
   /** V3.3: every ball window of the player [start, end) with how it starts (catch / start / handoff) and ends */
@@ -79,14 +84,16 @@ export type Clip32 = Omit<Clip31, 'arms'> & {
 const PUSH33 = 0.17; // = motion33 PUSH (leg extension before take-off)
 /** V3.3 possession windows from the script: a catch (or the start of a player who has the ball at t = 0) opens one,
  *  the next pass / shot release closes it */
-export const windowsOf = (segs: Seg[], shot?: {release: number}): Clip32['windows'] => {
+export const windowsOf = (segs: Seg[], shot?: {release: number; reb?: unknown}): Clip32['windows'] => {
   type W = Clip32['windows'][number];
   const opens: {t: number; start: W['start']; from?: string}[] = segs.filter((s): s is Extract<Seg, {k: 'catch'}> => s.k === 'catch').map((s) => ({t: s.t, start: s.style === 'handoff' ? 'handoff' : 'catch', from: s.from}));
+  for (const r of segs) if (r.k === 'rebound' && r.ball !== false) opens.push({t: r.catch, start: 'catch'});
+  if (shot && (shot as {reb?: unknown}).reb) shot = undefined;
   const closes: {t: number; end: W['end']; to?: string}[] = [
     ...segs.filter((s): s is Extract<Seg, {k: 'pass'}> => s.k === 'pass').map((s) => ({t: s.style === 'handoff' ? s.t1 ?? s.t + 0.2 : s.t, end: (s.style === 'handoff' ? 'handoff' : 'pass') as W['end'], to: s.to})),
     ...(shot ? [{t: shot.release, end: 'shot' as const}] : []),
   ].sort((a, b) => a.t - b.t);
-  const startsWithBall = segs.some((s) => (s.k === 'dribbleRun' && s.t0 < 0.05) || (s.k === 'stand' && s.t0 < 0.05 && s.pose === 'triple'));
+  const startsWithBall = segs.some((s) => (s.k === 'dribbleRun' && s.t0 < 0.05) || (s.k === 'stand' && s.t0 < 0.05 && (s.pose === 'triple' || s.pose === 'chin')));
   if (startsWithBall && (!opens.length || closes.length && closes[0].t < opens[0].t)) opens.unshift({t: 0, start: 'start'});
   opens.sort((a, b) => a.t - b.t);
   const out: W[] = [];
@@ -171,7 +178,9 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
   const segs = [...script];
   const of = <T extends Seg['k']>(k: T) => segs.filter((s) => s.k === k) as Extract<Seg, {k: T}>[];
   const layupSeg = of('layup')[0];
-  const shotSeg = of('jumpshot')[0] ?? (layupSeg ? {k: 'jumpshot' as const, release: layupSeg.release, H: layupSeg.H ?? 0.42, quick: false} : undefined);
+  const rebSeg = of('rebound')[0];
+  const shotSeg = of('jumpshot')[0] ?? (layupSeg ? {k: 'jumpshot' as const, release: layupSeg.release, H: layupSeg.H ?? 0.42, quick: false}
+    : rebSeg ? {k: 'jumpshot' as const, release: rebSeg.catch - 0.035, H: rebSeg.H ?? 0.5, quick: false} : undefined);
   // ---------------------------------------------------------------- heading (path direction, or facing targets)
   let lastH = faceAngle(c, (segs.find((s) => s.k === 'stand') as {face?: Face} | undefined)?.face ?? 'rim', 0, 0);
   const rawHeading = (t: number): number => {
@@ -340,6 +349,16 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
     const gatherT = shotSeg.quick ? Math.min(armT, t0 - PUSH33 - 0.24) : armT;
     const dipT = Math.max(t0 - 0.5, gatherT + 0.35 * (t0 - PUSH33 - gatherT));
     shot = {release: shotSeg.release, t0, t1, H, dipT, gatherT, recoverT: t1 + 0.55, armT, quick: !!shotSeg.quick};
+    if (rebSeg && !of('jumpshot').length && !layupSeg) {
+      // Rebound IQ: the catch is AT the apex (release = catch - 35 ms keeps the shot clock's apex on the catch); the
+      // hands start rising with the load, 0.55 s before the take-off; the dip is a quick counter-movement (0.35 s)
+      shot.release = rebSeg.catch;
+      shot.reb = {ball: rebSeg.ball !== false};
+      shot.armT = t0 - 0.55;
+      shot.gatherT = t0 - 0.55;
+      shot.dipT = t0 - PUSH33 - 0.3;
+      shot.recoverT = t1 + 0.5;
+    }
     if (layupSeg) {
       // V4 layup: the gather starts at the catch (or 0.45 s before the take-off), the dip is the penultimate step (short);
       // take-off foot = opposite the finishing hand, it trails and lands last; the other knee drives up and lands first
@@ -383,7 +402,7 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
   };
   const widthOf = (t: number) => {
     const p = stanceOf(t);
-    return p === 'trap' ? 0.18 : p === 'help' ? 0.15 : p === 'defense' ? 0.14 : p === 'screen' ? 0.15 : p === 'closeout' ? 0.08 : p === 'triple' ? 0.06 : p === 'ready' ? 0.04 : 0;
+    return p === 'boxout' ? 0.17 : p === 'crash' ? 0.12 : p === 'chin' ? 0.13 : p === 'trap' ? 0.18 : p === 'help' ? 0.15 : p === 'defense' ? 0.14 : p === 'screen' ? 0.15 : p === 'closeout' ? 0.08 : p === 'triple' ? 0.06 : p === 'ready' ? 0.04 : 0;
   };
   const stanceW = keysOf((t) => (widthOf(t - 0.15) + widthOf(t) + widthOf(t + 0.15)) / 3, 0, c.dur, 0.1);
   // ---------------------------------------------------------------- trunk / pelvis channels from the track and segments
@@ -398,6 +417,9 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
     let L = 0.1 + 0.035 * Math.min(v, 6) + 0.05 * clamp(a, -6, 6);
     const p = stanceOf(t);
     if (p === 'defense') L = 0.34;
+    else if (p === 'boxout') L = 0.3; // Rebound IQ: sit, hips back, chest up
+    else if (p === 'crash') L = 0.24;
+    else if (p === 'chin') L = 0.24;
     else if (p === 'screen') L = 0.14;
     else if (p === 'triple') L = 0.26;
     else if (p === 'ready') L = 0.2;
@@ -415,7 +437,7 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
   const dropF = (t: number) => {
     const v = c.speed(t);
     const p = stanceOf(t);
-    let d = p === 'trap' ? 0.2 : p === 'help' ? 0.23 : p === 'defense' ? 0.22 : p === 'screen' ? 0.15 : p === 'triple' ? 0.15 : p === 'ready' ? 0.1 : p === 'closeout' ? 0.12 : p === 'relaxed' ? 0.02 : 0.05 + 0.012 * Math.min(v, 6);
+    let d = p === 'boxout' ? 0.24 : p === 'crash' ? 0.15 : p === 'chin' ? 0.16 : p === 'trap' ? 0.2 : p === 'help' ? 0.23 : p === 'defense' ? 0.22 : p === 'screen' ? 0.15 : p === 'triple' ? 0.15 : p === 'ready' ? 0.1 : p === 'closeout' ? 0.12 : p === 'relaxed' ? 0.02 : 0.05 + 0.012 * Math.min(v, 6);
     for (const pl of plants) d += 0.1 * Math.exp(-(((t - pl.t - 0.03) / 0.12) ** 2)); // centre of mass drops on the plant
     for (const ct of catches) d += 0.05 * Math.exp(-(((t - ct.t - 0.12) / 0.13) ** 2)); // elbows and knees absorb the catch
     for (const bu of of('burst')) d += 0.09 * Math.exp(-(((t - bu.t + 0.05) / 0.14) ** 2)); // V4: load the hips before the first step
@@ -453,7 +475,7 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
   const arms: ArmKey32[] = [];
   const timeline: {t: number; m: ArmKey32['m']; b: number}[] = [];
   for (const s of segs) {
-    if (s.k === 'stand') timeline.push({t: s.t0, m: s.pose === 'trap' ? 'trap' : s.pose === 'help' ? 'wall' : s.pose === 'defense' ? 'defense' : s.pose === 'screen' ? 'screen' : s.pose === 'triple' ? 'triple' : s.pose === 'closeout' ? 'closeout' : s.pose === 'relaxed' ? 'relaxed' : 'ready', b: 0.35});
+    if (s.k === 'stand') timeline.push({t: s.t0, m: s.pose === 'boxout' ? 'boxout' : s.pose === 'crash' ? 'hands' : s.pose === 'chin' ? 'chin' : s.pose === 'trap' ? 'trap' : s.pose === 'help' ? 'wall' : s.pose === 'defense' ? 'defense' : s.pose === 'screen' ? 'screen' : s.pose === 'triple' ? 'triple' : s.pose === 'closeout' ? 'closeout' : s.pose === 'relaxed' ? 'relaxed' : 'ready', b: 0.35});
     if (s.k === 'move') timeline.push({t: s.t0 + jt(timeline.length), m: s.arms ? s.arms : s.mode === 'shuffle' ? 'defense' : s.mode === 'closeout' ? 'closeout' : 'run', b: 0.25});
     if (s.k === 'plant') timeline.push({t: s.t - 0.3, m: 'brake', b: 0.18}, {t: s.t + 0.14, m: 'run', b: 0.22});
     if (s.k === 'catch' && s.style === 'handoff') timeline.push({t: s.t - 0.42, m: 'take', b: 0.3}, {t: s.t, m: 'give', b: 0}, {t: s.t + 0.3, m: 'pocket', b: 0.2});
@@ -472,13 +494,14 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
     if (s.k === 'jumpshot' && shot) timeline.push({t: shot.armT ?? shot.gatherT, m: 'jumpshot', b: 0.2}, {t: shot.recoverT, m: rec, b: recB});
     if (s.k === 'layup' && shot) timeline.push({t: shot.armT ?? shot.gatherT, m: 'layup', b: 0.12}, {t: shot.recoverT, m: rec, b: recB});
     if (s.k === 'burst') timeline.push({t: s.t - 0.05, m: 'run', b: 0.12});
+    if (s.k === 'rebound' && shot?.reb) timeline.push({t: shot.armT ?? shot.gatherT, m: 'rebound', b: 0.25}, ...(shot.reb.ball ? [] : [{t: shot.recoverT, m: 'hands' as const, b: 0.45}]));
   }
   timeline.sort((a, b) => a.t - b.t);
   // ball windows own the arms: between the catch (or the start, for a player who has the ball) and the release only
   // ball modes are taken, and inside the jump-shot cycle only the jump shot (a stand 'ready' key at 7.4 s took the
   // ball out of the hands mid-shot: QC palm gap 0.8 m at the release)
   // V3.3: every possession window (catch -> release, or start -> release); inside a window only ball modes are taken
-  const BALL = ['reach', 'take', 'give', 'pocket', 'triple', 'jab', 'dribble', 'gather', 'jumpshot', 'pass', 'handoff', 'layup'];
+  const BALL = ['reach', 'take', 'give', 'pocket', 'triple', 'jab', 'dribble', 'gather', 'jumpshot', 'pass', 'handoff', 'layup', 'rebound', 'chin'];
   const wins = windowsOf(segs, shot);
   for (const k of timeline) {
     if (shot && k.t > (shot.armT ?? shot.gatherT) + 1e-6 && k.t < shot.recoverT - 1e-6) continue;
@@ -498,6 +521,7 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
     if (s.k === 'jumpshot' && shot) look.push({t: shot.armT ?? shot.gatherT, at: 'rim', b: 0.25}, {t: shot.release + 0.1, at: 'ball', b: 0.3}, {t: shot.t1 + 0.4, at: 'rim', b: 0.4});
     if (s.k === 'layup' && shot) look.push({t: shot.gatherT + 0.05, at: 'rim', b: 0.15}, {t: shot.t1 + 0.35, at: 'ball', b: 0.35});
     if (s.k === 'look') look.push({t: s.t, at: s.at, b: s.b ?? 0.2});
+    if (s.k === 'rebound' && shot?.reb) look.push({t: (shot.armT ?? shot.gatherT) - 0.1, at: 'ball', b: 0.25});
   }
   look.sort((a, b) => a.t - b.t);
   // ---------------------------------------------------------------- ball

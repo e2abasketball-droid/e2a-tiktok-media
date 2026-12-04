@@ -562,6 +562,12 @@ const takeSpot = (play: Play, ev: PassEv, t: number): V3 => {
   const d = pb ? flat(sub(pb.pelvis, rb.pelvis)) : fwd(rb.chestYaw);
   return add(add(rb.pelvis, mul(d, 0.36)), [0, 0, 0.16]);
 };
+/** Rebound IQ (2026-12-04): the overhead catch point of a two-hand rebound (both arms up, slightly in front of the head)
+ *  and the 'chin it' spot (ball protected under the chin, elbows out) */
+const rebBall = (b: Body) => add(add(b.head, mul(fwd(b.chestYaw), 0.2)), mul(UP, 0.4));
+const chinBall = (b: Body) => add(add(b.chest, mul(fwd(b.chestYaw), 0.33)), mul(UP, -0.01));
+type RebEv = Extract<BallEvent, {type: 'reb'}>;
+const rebOf = (play: Play, id: string) => play.ball.find((e): e is RebEv => e.type === 'reb' && e.player === id);
 const shotOf = (play: Play, id: string, t: number) => play.ball.find((e): e is ShotEv => (e.type === 'shot' || e.type === 'layup') && e.player === id && Math.abs(e.t0 - t) < 0.02);
 
 // ---------------------------------------------------------------- flights (ballistic, from body-derived end points)
@@ -583,6 +589,11 @@ const flightOf = (play: Play, ev: BallEvent, k: number): Flight => {
     // off it) at 60 % of the flight and drops into the rim from there (two gravity arcs; the board reverses vy)
     const gl = (ev as {glass?: [number, number]}).glass;
     if (gl) f.bank = [gl[0], FIBA.basket[1] - 0.375 + BALL_R, gl[1]];
+  } else if (ev.type === 'reb') {
+    // Rebound IQ: off the ring (the missed shot's contact point) into the rebounder's overhead catch point at t1
+    const rb = bodyOf(play, ev.player, ev.t1);
+    const P0 = engineBall(play, ev.t0);
+    f = {t0: ev.t0, t1: ev.t1, P0, P1: ev.to && !rb ? ev.to : rb ? rebBall(rb) : engineBall(play, ev.t1), style: 'reb', ev};
   } else throw new Error('not a flight');
   fcache.set(key, f);
   return f;
@@ -614,7 +625,14 @@ const flightAt = (play: Play, f: Flight, t: number): {p: V3; v: V3} => {
   }
   return arc(f.P0, f.P1, f.t0, f.t1, t);
 };
-const flightIdx = (play: Play, t: number): number => play.ball.findIndex((e) => (e.type === 'pass' || e.type === 'shot' || e.type === 'layup') && t >= e.t0 && t < e.t1);
+const flightIdx = (play: Play, t: number): number => play.ball.findIndex((e) => (e.type === 'pass' || e.type === 'shot' || e.type === 'layup' || e.type === 'reb') && t >= e.t0 && t < e.t1);
+/** Rebound IQ: the authoritative flight of the ball at t (pass / shot / rebound), for audits and graphics */
+export const flightAt33 = (play: Play, t: number): {p: V3; v: V3; type: string} | null => {
+  const i = flightIdx(play, t);
+  if (i < 0) return null;
+  const f = flightOf(play, play.ball[i], i);
+  return {...flightAt(play, f, t), type: play.ball[i].type};
+};
 
 /** cubic Hermite between two points (vectors), with end velocities (m/s) and duration T */
 const herm3 = (p0: V3, v0: V3, p1: V3, v1: V3, T: number, u: number): V3 => [0, 1, 2].map((k) => herm(p0[k], v0[k] * T, p1[k], v1[k] * T, clamp(u))) as V3;
@@ -860,6 +878,53 @@ const dribbleAt = (x: Ctx, d: Drib, t: number): {ball: V3; palm: V3; touching: b
   return {ball, palm, touching};
 };
 
+/** Rebound IQ (2026-12-04): arms of the rebound jump, on the jump-shot phase clock (clip.shot.reb). Hands up while the
+ *  legs load, both hands reach to the catch point (palms open a few cm wider than the ball), meet the ball at the apex
+ *  (the flight ENDS at the body-derived catch point), then give with the ball's incoming velocity and bring it to the chin
+ *  (C1), and keep it there through the landing. Without the ball (contest) the hands reach up and come back down. */
+const reboundOut = (x: Ctx, b: Body): ArmOut => {
+  const s = x.clip.shot!;
+  const t = b.t;
+  const tc = s.release;
+  const hands = modeOut(x, 'hands', b);
+  const mix = (a: ArmOut, z: ArmOut, u: number): ArmOut => {
+    const L = (p: V3, q: V3) => lerp3(p, q, u);
+    return {tip: [L(a.tip[0], z.tip[0]), L(a.tip[1], z.tip[1])], dir: [norm(L(a.dir[0], z.dir[0])), norm(L(a.dir[1], z.dir[1]))], pole: [norm(L(a.pole[0], z.pole[0])), norm(L(a.pole[1], z.pole[1]))],
+      palm: [z.palm[0] && a.palm[0] ? L(a.palm[0], z.palm[0]) : z.palm[0] ?? a.palm[0], z.palm[1] && a.palm[1] ? L(a.palm[1], z.palm[1]) : z.palm[1] ?? a.palm[1]],
+      pw: [0, 1].map((i) => (z.palm[i] ? (z.pw?.[i] ?? 1) * u : 0) + (a.palm[i] ? (a.pw?.[i] ?? 1) * (1 - u) : 0)) as [number, number], ...(z.ball ? {ball: z.ball} : {})};
+  };
+  const ev = rebOf(x.play, x.id);
+  const own = !!s.reb?.ball && !!ev;
+  const R = right(b.chestYaw);
+  const open = (g: ArmOut, k: number): ArmOut => {
+    // palms open k metres wider than the ball (fingers spread, ready), closing to 0 at the contact
+    const p0 = g.palm[0] ? add(g.palm[0], mul(R, -k)) : null, p1 = g.palm[1] ? add(g.palm[1], mul(R, k)) : null;
+    return {...g, ball: undefined, palm: [p0, p1], tip: [add(g.tip[0], mul(R, -k)), add(g.tip[1], mul(R, k))]};
+  };
+  const R0 = tc - 0.46; // the reach starts as the legs extend (take-off is ~0.32 s before the apex)
+  if (t < R0) return hands;
+  if (t < tc || !own) {
+    const tgt = rebBall(b);
+    const g = open(grip2(b, x.c, tgt), 0.07 * (1 - smooth((t - (tc - 0.1)) / 0.1)));
+    if (!own) {
+      // contest: up to the catch height, then the arms come down with the descent (no ball)
+      const up = mix(hands, {...g, palm: [null, null], pw: [0, 0]}, smooth((t - R0) / 0.3));
+      if (t < tc + 0.08) return up;
+      return mix(up, hands, smooth((t - (tc + 0.08)) / 0.4));
+    }
+    return mix(hands, g, smooth((t - R0) / 0.32));
+  }
+  // caught: the ball keeps 35 % of its incoming velocity into the hands, the elbows absorb it to the chin
+  const idx = x.play.ball.indexOf(ev!);
+  const f = flightOf(x.play, ev!, idx);
+  const T = 0.34;
+  const v1 = mul(flightAt(x.play, f, tc - 1e-4).v, 0.35);
+  const tgt = chinBall(bodyAt(x.clip, x.play, x.id, x.c, tc + T));
+  const u = clamp((t - tc) / T);
+  const p = herm3(f.P1, v1, tgt, [0, 0, 0], T, u);
+  const ball = add(p, mul(sub(chinBall(b), tgt), smooth(u)));
+  return grip2(b, x.c, ball);
+};
 const modeOut = (x: Ctx, m: ArmKey32['m'], b: Body): ArmOut => {
   const {clip, play, c} = x;
   const t = b.t;
@@ -1024,6 +1089,25 @@ const modeOut = (x: Ctx, m: ArmKey32['m'], b: Body): ArmOut => {
     }
     case 'jumpshot':
       return clip.shot?.layup ? layupOut(x, b) : jumpshotOut(x, b);
+    case 'hands':
+      // Rebound IQ: hands up, ready to rebound (elbows bent, palms forward at head height, inside the cylinder)
+      return free((i) => {
+        const s = i === 0 ? -1 : 1;
+        return {tip: armRel(b, i, 0.16, 0.24, 0.16), dir: norm(add(add(mul(UP, 0.85), mul(F, 0.3)), mul(R, s * 0.1))), pole: norm(add(add(mul(R, s * 0.75), mul(UP, -0.55)), mul(F, -0.2)))};
+      });
+    case 'boxout':
+      // Rebound IQ legal seal: arms bent and up, elbows out only to the width of the stance (FIBA cylinder), palms up
+      // ready for the ball; nothing reaches back to hold or push the opponent
+      return free((i) => {
+        const s = i === 0 ? -1 : 1;
+        const ph = (clip.vary.seed % 7) * 0.9 + i * 1.7;
+        const wob = 0.015 * Math.sin(2 * Math.PI * 1.1 * t + ph);
+        return {tip: armRel(b, i, 0.17, 0.1, 0.2 + wob), dir: norm(add(add(mul(UP, 0.92), mul(R, s * 0.12)), mul(F, 0.2))), pole: norm(add(add(mul(R, s * 0.85), mul(UP, -0.45)), mul(F, -0.15)))};
+      });
+    case 'chin':
+      return grip2(b, c, chinBall(b));
+    case 'rebound':
+      return reboundOut(x, b);
     case 'layup':
       return layupOut(x, b);
     case 'trap':

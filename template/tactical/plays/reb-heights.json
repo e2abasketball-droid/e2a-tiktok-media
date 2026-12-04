@@ -1,0 +1,88 @@
+{
+ "id": "reb-heights",
+ "title": "Rebound IQ: 6'7\" vs 7'0\" (generic models, not archival)",
+ "duration": 3.0,
+ "squareUp": true,
+ "catchV2": 2,
+ "handBallClear": true,
+ "v33": "compile",
+ "realism": 3,
+ "v4": true,
+ "motionTune": {
+  "capLeg": 0.93
+ },
+ "kitSet": "iqfull",
+ "garment": "straps",
+ "v33look": 2,
+ "v33shotRecover": "relaxed",
+ "players": [
+  {
+   "id": "X7",
+   "team": "X",
+   "role": "6'7\""
+  },
+  {
+   "id": "O9",
+   "team": "O",
+   "role": "7'0\""
+  }
+ ],
+ "tracks": {
+  "X7": [
+   [
+    0.0,
+    -0.55,
+    8.0
+   ],
+   [
+    3.0,
+    -0.55,
+    8.0
+   ]
+  ],
+  "O9": [
+   [
+    0.0,
+    0.55,
+    8.0
+   ],
+   [
+    3.0,
+    0.55,
+    8.0
+   ]
+  ]
+ },
+ "ball": [
+  {
+   "type": "hold",
+   "player": "O9",
+   "from": 0.0,
+   "to": 3.0
+  }
+ ],
+ "actions": {
+  "X7": [
+   {
+    "type": "face",
+    "from": 0,
+    "to": 3.0,
+    "face": -1.5707963267948966
+   }
+  ],
+  "O9": [
+   {
+    "type": "face",
+    "from": 0,
+    "to": 3.0,
+    "face": -1.5707963267948966
+   }
+  ]
+ },
+ "marks": {
+  "start": 0.0,
+  "end": 3.0
+ },
+ "screens": [],
+ "claims": []
+}

@@ -16,6 +16,7 @@ import type {Play} from '../tactical/play.ts';
 import {posAt, sample} from '../tactical/play.ts';
 import {W3} from './Athlete';
 import {T} from './brandTheme';
+import {flightAt33} from './realism-v3-3/motion33.ts';
 
 const clamp = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const eo = (x: number) => 1 - Math.pow(1 - clamp(x), 3);
@@ -29,6 +30,11 @@ export type TeleOv =
   | {type: 'ripple'; player?: string; at?: V2; color?: string; r?: number; rings?: number; period?: number}
   | {type: 'floorText'; text: string; at?: V2; player?: string; offset?: V2; yaw?: number; size?: number; color?: string; plate?: boolean}
   | {type: 'ballTrail'; len?: number; color?: string}
+  /** 2026-12-04 Rebound IQ (E2A_ReboundTrajectory, opt-in): the AUTHORITATIVE ball flight (shot -> ring -> rebound, the
+   *  same arcs the v33 ball follows, flightAt33) drawn as a dotted tube between play times t0..t1. Dots up to the ball are
+   *  solid; `ahead` seconds of the future path are drawn fainter (the read: where the ball is going before it gets there).
+   *  `rim` marks the ring contact (start of the rebound flight) with a ring that flashes once the ball touches it. */
+  | {type: 'rebArc'; t0: number; t1: number; ahead?: number; color?: string; rim?: boolean; size?: number}
   | {type: 'ghostTrail'; player: string; len?: number; n?: number; color?: string; columns?: boolean}
   /** 2026-11-21 (BLOB V2, brief VFX 02 + 08): ONE screen annotation = floor stencil under the screener's feet with a
    *  facing arrow toward the defender he screens, a circled screen number and a plated floor label ("O2 SCREENS X5").
@@ -218,6 +224,31 @@ export const Telestration3D: React.FC<{play: Play; pt: number; o: TeleOv & {age:
           })}
         </group>
       );
+    }
+    case 'rebArc': {
+      const col = o.color ?? T.telGold;
+      const step = 0.025, sz = o.size ?? 0.045;
+      const pos = (t: number): V3 => (flightAt33(play, t)?.p ?? (sample(play, t).ball.pos as V3));
+      const lim = Math.min(o.t1, pt + (o.ahead ?? 0));
+      const dots: React.ReactNode[] = [];
+      for (let t = o.t0, i = 0; t <= lim + 1e-6; t += step, i++) {
+        const past = t <= pt;
+        dots.push(
+          <mesh key={i} position={W3(pos(t))} material={add(col, (past ? 0.85 : 0.4) * a)}>
+            <sphereGeometry args={[past ? sz : sz * 0.8, 10, 6]} />
+          </mesh>);
+      }
+      const reb = play.ball.find((e): e is Extract<typeof e, {type: 'reb'}> => e.type === 'reb' && e.t0 >= o.t0 - 0.01 && e.t0 <= o.t1);
+      let rim: React.ReactNode = null;
+      if (o.rim && reb && pt >= reb.t0 - 0.02) {
+        const h = pos(reb.t0 + 1e-3);
+        const k = clamp((pt - reb.t0) / 0.35);
+        rim = (
+          <mesh position={W3(h)} rotation={[-Math.PI / 2, 0, 0]} material={add(col, (1 - 0.6 * k) * a)}>
+            <ringGeometry args={[0.16 + 0.22 * eo(k), 0.2 + 0.24 * eo(k), 40]} />
+          </mesh>);
+      }
+      return <group>{dots}{rim}</group>;
     }
     case 'ghostTrail': {
       const n = o.n ?? 5;

@@ -65,6 +65,11 @@ const compilePlayer = (play: Play, id: string): Compiled33 => {
   const passesIn = ev.filter((e): e is Extract<BallEvent, {type: 'pass'}> => e.type === 'pass' && e.to === id);
   const shots = ev.filter((e): e is Extract<BallEvent, {type: 'shot'}> => e.type === 'shot' && e.player === id);
   const layups = ev.filter((e): e is Extract<BallEvent, {type: 'layup'}> => e.type === 'layup' && e.player === id);
+  // Rebound IQ (2026-12-04, opt-in): a 'reb' event caught by this player -> a two-foot rebound jump with the apex at the
+  // catch; an action {type: 'rebjump', from: catchT} -> a contesting jump without the ball. H from the event / action.
+  const rebs: {catch: number; H: number; ball: boolean}[] = [
+    ...ev.filter((e): e is Extract<BallEvent, {type: 'reb'}> => e.type === 'reb' && e.player === id).map((e) => ({catch: e.t1, H: (e as {H?: number}).H ?? 0.5, ball: true})),
+    ...acts.filter((a) => a.type === 'rebjump').map((a) => ({catch: a.from, H: (a as {H?: number}).H ?? 0.45, ball: false}))];
   if (!(play as Play & {v4?: boolean}).v4) for (const l of layups) unsupported.push(`layup ${r3(l.t0)} s (no layup primitive yet: jump shot used)`);
   const holding = (t: number) => holds.some((h) => t >= h.from && t < h.to && !h.dribble);
   const dribbling = (t: number) => holds.some((h) => t >= h.from && t < h.to && !!h.dribble);
@@ -109,6 +114,9 @@ const compilePlayer = (play: Play, id: string): Compiled33 => {
   const V4 = !!(play as Play & {v4?: boolean}).v4;
   const stanceAt = (t: number): Stance => {
     if (t > tEnd) return 'relaxed';
+    if (actAt(t, 'boxout')) return 'boxout';
+    if (actAt(t, 'crash')) return 'crash';
+    if (holding(t) && actAt(t, 'chin')) return 'chin';
     if (V4 && def && actAt(t, 'trap')) return 'trap';
     if (V4 && def && actAt(t, 'help')) return 'help';
     if (def) return actAt(t, 'closeout') || actAt(t, 'contest') ? 'closeout' : 'defense';
@@ -139,6 +147,7 @@ const compilePlayer = (play: Play, id: string): Compiled33 => {
     // a defender shuffles only at shuffle speeds (<= 1.8 m/s) and backpedals only up to 2.6 m/s; faster he turns and
     // runs (first 5v5 compile: X4 shuffled 7 m at 2.8 m/s, long flight phases, pelvis pops 150-350 m/s^2)
     if (sp > 2.6) return 'run';
+    if (actAt(t, 'boxout')) return sp <= 1.8 ? 'shuffle' : 'run'; // Rebound IQ: the seal is held with shuffle steps
     const f = faceAt(t);
     let tgt: [number, number] | null = null;
     if (typeof f === 'string' && play.tracks[f]) {
@@ -184,6 +193,22 @@ const compilePlayer = (play: Play, id: string): Compiled33 => {
     pieces[0].a = a;
     pieces[pieces.length - 1].b = b;
     for (let i = 1; i < pieces.length; i++) pieces[i].a = pieces[i - 1].b;
+    // opt-in (2026-12-04, Rebound IQ): play.v33pieces[id] = [{a, b, mode}] forces the footwork pieces of this player's
+    // move intervals (short approach / seal / attack phases < 0.6 s are otherwise merged into one majority mode)
+    const fp = ((play as Play & {v33pieces?: Record<string, {a: number; b: number; mode: 'run' | 'shuffle' | 'backpedal'}[]>}).v33pieces ?? {})[id];
+    if (fp?.length) {
+      const inside = fp.filter((q) => q.b > a + 1e-6 && q.a < b - 1e-6).map((q) => ({a: Math.max(a, q.a), b: Math.min(b, q.b), m: q.mode}));
+      if (inside.length) {
+        pieces.length = 0;
+        let cur = a;
+        for (const q of inside.sort((x, y) => x.a - y.a)) {
+          if (q.a > cur + 1e-6) pieces.push({a: cur, b: q.a, m: 'run'});
+          pieces.push(q);
+          cur = q.b;
+        }
+        if (cur < b - 1e-6) pieces.push({a: cur, b, m: 'run'});
+      }
+    }
     // V4: the 0.6 s merge could swallow a fast run into a shuffle (X4 iq02 shuffled at 2.5 m/s: legs at full
     // reach, pelvis dropped 0.2 m, 246 m/s^2 pop). A shuffle piece whose peak speed exceeds 2.1 m/s is run instead.
     if (V4 && def) for (const pc of pieces) {
@@ -204,7 +229,8 @@ const compilePlayer = (play: Play, id: string): Compiled33 => {
     for (const pc of pieces) {
       const f = faceAt((pc.a + pc.b) / 2);
       const mid = (pc.a + pc.b) / 2;
-      const armsV4 = V4 && def && pc.m !== 'run' ? (actAt(mid, 'trap') ? 'trap' as const : actAt(mid, 'help') ? 'wall' as const : undefined) : undefined;
+      const armsV4 = actAt(mid, 'boxout') ? 'boxout' as const : actAt(mid, 'crash') ? 'hands' as const
+        : V4 && def && pc.m !== 'run' ? (actAt(mid, 'trap') ? 'trap' as const : actAt(mid, 'help') ? 'wall' as const : undefined) : undefined;
       script.push({k: 'move', t0: r3(pc.a), t1: r3(pc.b), mode: pc.m, face: pc.m === 'run' ? 'path' : f, ...(armsV4 ? {arms: armsV4} : {})});
       if (pc.m !== 'run') summary.push(`${pc.m} ${r3(pc.a)}-${r3(pc.b)} s`);
     }
@@ -236,6 +262,7 @@ const compilePlayer = (play: Play, id: string): Compiled33 => {
     const H = Hx ?? (Number.isFinite(lastCatch) && s.t0 - lastCatch < 0.7 ? 0.22 : 0.44);
     return s.t0 + 0.035 - Math.sqrt((2 * H) / 9.81);
   });
+  for (const r of rebs.slice(0, 1)) takeoffs.push(r.catch - Math.sqrt((2 * r.H) / 9.81));
   const oneTwo: Seg[] = [];
   // V4: a running layup keeps moving into the take-off: legal 1-2 gather steps INSIDE the run (step 1 = the knee-drive
   // foot, step 2 = the take-off foot, which pushes for 0.17 s), the run ends at the take-off, the body lands and stands
@@ -258,9 +285,12 @@ const compilePlayer = (play: Play, id: string): Compiled33 => {
       {k: 'step', side: tkF, lift: r3(v.tk - 0.38), land: r3(v.tk - 0.17), f: 0.3, l: sg(tkF) * 0.11, heel: -0.18, h: 0.1});
     summary.push(`layup gather: step ${kdF ? 'R' : 'L'} ${r3(v.tk - 0.4)} s, step ${tkF ? 'R' : 'L'} ${r3(v.tk - 0.17)} s, take-off ${r3(v.tk)} s, ${v.hand === 1 ? 'right' : 'left'} hand`);
   }
-  for (const tk of V4 ? takeoffs.slice(0, shots.length) : takeoffs) {
+  const nShotTk = shots.length + layups.length;
+  for (const [k, tk] of (V4 ? [...takeoffs.slice(0, shots.length), ...takeoffs.slice(shots.length + layups.length)] : takeoffs).entries()) {
     const stop = tk - 0.06;
-    const i = ivs.findIndex((x) => x.moving && x.a < stop - 0.3 && x.b > stop);
+    // Rebound IQ: a rebound jump may come out of a short attack (>= 0.12 s of run): the 1-2 stop still plants both feet
+    const isReb = (V4 ? k >= shots.length : k >= nShotTk) && rebs.length > 0;
+    const i = ivs.findIndex((x) => x.moving && x.a < stop - (isReb ? 0.12 : 0.3) && x.b > stop);
     if (i < 0) continue;
     const after = ivs[i].b;
     ivs[i].b = stop;
@@ -306,6 +336,10 @@ const compilePlayer = (play: Play, id: string): Compiled33 => {
     summary.push(`catch from ${p.from} ${r3(p.t1)} s`);
   }
   for (const v of v4Lay) script.push({k: 'layup', release: r3(v.l.t0), H: v.H, hand: v.hand});
+  for (const r of rebs.slice(0, 1)) {
+    script.push({k: 'rebound', catch: r3(r.catch), H: r.H, ball: r.ball});
+    summary.push(`rebound jump, apex ${r3(r.catch)} s, H ${r.H} m${r.ball ? ', catches the ball' : ' (contest, no ball)'}`);
+  }
   for (const s of [...shots, ...(V4 ? [] : layups)]) {
     const lastCatch = Math.max(-Infinity, ...passesIn.map((p) => p.t1).filter((x) => x < s.t0));
     const quick = Number.isFinite(lastCatch) && s.t0 - lastCatch < 0.7;
@@ -341,4 +375,4 @@ const compilePlayer = (play: Play, id: string): Compiled33 => {
   script.sort((a, b) => tOf(a) - tOf(b));
   return {script, profile, role, unsupported, summary};
 };
-const tOf = (s: Seg) => ('t0' in s ? s.t0 : 't' in s ? s.t : 'release' in s ? s.release : 'land' in s ? s.land : 'push' in s ? s.push : 0);
+const tOf = (s: Seg) => (s.k === 'rebound' ? s.catch - 0.6 : 't0' in s ? s.t0 : 't' in s ? s.t : 'release' in s ? s.release : 'land' in s ? s.land : 'push' in s ? s.push : 0);

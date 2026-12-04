@@ -453,9 +453,11 @@ const avg = (sim: Sim, t: number, pick: (r: SimRow) => number, w = 0.12) => {
   return s / n;
 };
 
-export const PLAYER_HEIGHTS: Record<string, number> = {O1: 1.88, O2: 1.98, O3: 2.0, O4: 2.06, O5: 2.11, X1: 1.91, X2: 1.99, X3: 2.01, X4: 2.05, X5: 2.09};
+export const PLAYER_HEIGHTS: Record<string, number> = {O1: 1.88, O2: 1.98, O3: 2.0, O4: 2.06, O5: 2.11, X1: 1.91, X2: 1.99, X3: 2.01, X4: 2.05, X5: 2.09,
+  // Rebound IQ (2026-12-04): a 6'7" rebounder (2.01 m) and a 7'0" centre (2.13 m), ids used only by those plays
+  X7: 2.01, O9: 2.13};
 /** silhouettes (2026-11-13): the point guard lighter and compact, the bigs stronger — readable in close shots */
-export const PLAYER_BUILD: Record<string, number> = {O1: 0.92, O2: 0.97, O3: 1.0, O4: 1.07, O5: 1.14, X1: 0.95, X2: 0.98, X3: 1.0, X4: 1.06, X5: 1.12};
+export const PLAYER_BUILD: Record<string, number> = {O1: 0.92, O2: 0.97, O3: 1.0, O4: 1.07, O5: 1.14, X1: 0.95, X2: 0.98, X3: 1.0, X4: 1.06, X5: 1.12, X7: 1.06, O9: 1.12};
 const dimsOf = (id: string) => dimsFor(PLAYER_HEIGHTS[id] ?? 2.0, PLAYER_BUILD[id] ?? 1);
 // authored footwork (choreo.ts): the ball of a choreo play comes from the holder's authored path
 setBallHook((play, t) => {

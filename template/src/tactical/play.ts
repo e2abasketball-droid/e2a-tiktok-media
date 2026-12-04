@@ -35,7 +35,13 @@ export type BallEvent =
      /** (2026-11-27, Basketball IQ 02) opt-in: overhead load window in seconds (default 0.35): the ball rises above the
       *  head only during the last `load` s of the hold, so a freeze just before it still shows a triple-threat ball */
      load?: number}
-  | {type: 'shot'; player: string; t0: number; t1: number; make?: boolean; side?: 1 | -1}
+  /** hit (2026-12-04, Rebound IQ, opt-in): where a MISSED shot meets the ring, metres along the shot direction from the
+   *  rim centre (default 0.2 = back of the ring; negative = front rim) */
+  | {type: 'shot'; player: string; t0: number; t1: number; make?: boolean; side?: 1 | -1; hit?: number; hitLat?: number}
+  /** reb (2026-12-04, Rebound IQ, opt-in): the ball comes OFF the ring at t0 (the end of the missed shot just before it)
+   *  and flies under gravity into `player`'s hands at t1 (V3.3 aims at the body-derived overhead catch point; the
+   *  engine fallback aims at `to`). `reach` = false: nobody catches it here (loose ball to `to`). */
+  | {type: 'reb'; player: string; t0: number; t1: number; to?: [number, number, number]}
   | {type: 'layup'; player: string; t0: number; t1: number; make?: boolean};
 
 export type Screen = {
@@ -188,15 +194,18 @@ const RIM: V3 = [FIBA.basket[0], FIBA.basket[1], FIBA.rimZ];
 
 /** missed shot (2026-11-17): the ball meets the back of the ring, not the centre, then kicks out to the side
  *  (`side` +1/-1, seen from the shooter) and bounces on the floor. Made shots keep the original path. */
-const missHit = (r0: V3): {hit: V3; dir: V2; perp: V2} => {
+export const missHit = (r0: V3, off = 0.2, lat = 0): {hit: V3; dir: V2; perp: V2} => {
   const dx = RIM[0] - r0[0];
   const dy = RIM[1] - r0[1];
   const n = Math.hypot(dx, dy) || 1;
   const dir: V2 = [dx / n, dy / n];
-  return {hit: [RIM[0] + dir[0] * 0.2, RIM[1] + dir[1] * 0.2, RIM[2] + 0.13], dir, perp: [-dir[1], dir[0]]};
+  const perp: V2 = [-dir[1], dir[0]];
+  return {hit: [RIM[0] + dir[0] * off + perp[0] * lat, RIM[1] + dir[1] * off + perp[1] * lat, RIM[2] + 0.13], dir, perp};
 };
-export const missPos = (r0: V3, side: number, dt: number): V3 => {
-  const {hit, dir, perp} = missHit(r0);
+/** (2026-12-04, Rebound IQ) the ring contact point of a missed shot event (engine release point, `hit` offset) */
+export const missHitOf = (play: Play, e: {player: string; t0: number; hit?: number; type: string}): V3 => missHit(release(stateOf(play, e.player, e.t0), 'shot'), e.hit ?? 0.2, (e as {hitLat?: number}).hitLat ?? 0).hit;
+export const missPos = (r0: V3, side: number, dt: number, off = 0.2): V3 => {
+  const {hit, dir, perp} = missHit(r0, off);
   const vx = -dir[0] * 1.3 + perp[0] * side * 1.9;
   const vy = -dir[1] * 1.3 + perp[1] * side * 1.9;
   let vz = 2.1;
@@ -425,7 +434,7 @@ export const ballPhase = (play: Play, t: number): {phase: BallPhaseName; owner?:
   const ev = play.ball;
   const cur = ev.find((e) => (e.type === 'hold' ? t >= e.from && t <= e.to : t >= e.t0 && t <= e.t1));
   if (!cur) return {phase: 'LOOSE'};
-  if (cur.type === 'pass') return {phase: t - cur.t0 < 0.05 ? 'RELEASED' : 'IN_FLIGHT'};
+  if (cur.type === 'pass' || cur.type === 'reb') return {phase: t - cur.t0 < 0.05 ? 'RELEASED' : 'IN_FLIGHT'};
   if (cur.type !== 'hold') return {phase: 'SHOT', owner: cur.player};
   const fromPass = !cur.dribble && ev.some((e) => e.type === 'pass' && e.to === cur.player && Math.abs(e.t1 - cur.from) < 1e-6);
   const next = ev.find((e) => (e.type === 'shot' || e.type === 'layup') && e.player === cur.player && Math.abs(e.t0 - cur.to) < 1e-6);
@@ -700,10 +709,20 @@ const ballAtRaw = (play: Play, t: number, ps: Record<string, PlayerState>): Ball
       }
       return {pos: [x, y, z], inFlight: 'pass', event: cur, progress: u};
     }
+    if (cur.type === 'reb') {
+      // (2026-12-04, Rebound IQ) off the ring under gravity into the rebounder's hands (engine fallback path)
+      const sh = [...ev].reverse().find((e): e is Extract<BallEvent, {type: 'shot'}> => e.type === 'shot' && e.t1 <= cur.t0 + 1e-6);
+      const P0: V3 = sh ? missHitOf(play, sh) : [RIM[0], RIM[1], RIM[2] + 0.13];
+      const q = ps[cur.player];
+      const P1: V3 = cur.to ?? [q.pos[0] + Math.cos(q.facing) * 0.2, q.pos[1] + Math.sin(q.facing) * 0.2, 2.75];
+      const T = Math.max(1e-3, cur.t1 - cur.t0), tau = Math.min(T, Math.max(0, t - cur.t0));
+      const w = tau / T;
+      return {pos: [P0[0] + (P1[0] - P0[0]) * w, P0[1] + (P1[1] - P0[1]) * w, P0[2] + (P1[2] - P0[2]) * w + 0.5 * 9.81 * tau * (T - tau)], inFlight: 'shot', event: cur, progress: w};
+    }
     // shot or layup: release above the head, parabola into the rim
     const r0 = release(stateOf(play, cur.player, cur.t0), cur.type);
     const apex = cur.type === 'shot' ? 4.75 : 3.45;
-    const aim: V3 = cur.make === false ? missHit(r0).hit : [RIM[0], RIM[1], RIM[2] + 0.05];
+    const aim: V3 = cur.make === false ? missHit(r0, (cur as {hit?: number}).hit ?? 0.2, (cur as {hitLat?: number}).hitLat ?? 0).hit : [RIM[0], RIM[1], RIM[2] + 0.05];
     const x = r0[0] + (aim[0] - r0[0]) * u;
     const y = r0[1] + (aim[1] - r0[1]) * u;
     // quadratic through r0 (u=0), apex-ish (u~0.55), rim (u=1)
@@ -715,7 +734,7 @@ const ballAtRaw = (play: Play, t: number, ps: Record<string, PlayerState>): Ball
   const done = [...ev].reverse().find((e) => (e.type === 'hold' ? e.to : e.t1) <= t);
   if (done && (done.type === 'shot' || done.type === 'layup') && done.make === false) {
     const r0 = release(stateOf(play, done.player, done.t0), done.type);
-    return {pos: missPos(r0, done.type === 'shot' ? done.side ?? 1 : 1, t - done.t1), event: done};
+    return {pos: missPos(r0, done.type === 'shot' ? done.side ?? 1 : 1, t - done.t1, (done as {hit?: number}).hit ?? 0.2), event: done};
   }
   if (done && (done.type === 'shot' || done.type === 'layup')) {
     const dt = t - done.t1;

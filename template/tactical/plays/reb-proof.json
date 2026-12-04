@@ -1,0 +1,428 @@
+{
+ "v33pieces": {
+  "X7": [
+   {
+    "a": 1.0,
+    "b": 1.62,
+    "mode": "run"
+   },
+   {
+    "a": 2.08,
+    "b": 3.0,
+    "mode": "run"
+   }
+  ]
+ },
+ "v33still": {
+  "X7": [
+   [
+    1.62,
+    2.08
+   ]
+  ]
+ },
+ "id": "reb-proof",
+ "title": "Rebound IQ motion proof (shooter, rebounder, opponent, ball, basket; no graphics)",
+ "duration": 4.4,
+ "squareUp": true,
+ "catchV2": 2,
+ "handBallClear": true,
+ "v33": "compile",
+ "realism": 3,
+ "v4": true,
+ "motionTune": {
+  "capLeg": 0.93
+ },
+ "kitSet": "iqfull",
+ "garment": "straps",
+ "v33look": 2,
+ "v33shotRecover": "relaxed",
+ "players": [
+  {
+   "id": "O2",
+   "team": "O",
+   "role": "Shooter, right wing three"
+  },
+  {
+   "id": "O9",
+   "team": "O",
+   "role": "7'0\" centre, crashes the glass from the weak side"
+  },
+  {
+   "id": "X7",
+   "team": "X",
+   "role": "6'7\" rebounder (E2A): read, seal, attack",
+   "guards": "O9"
+  }
+ ],
+ "tracks": {
+  "O2": [
+   [
+    0.0,
+    5.0,
+    6.0
+   ],
+   [
+    4.4,
+    5.0,
+    6.0
+   ]
+  ],
+  "X7": [
+   [
+    0.0,
+    -1.6,
+    3.52
+   ],
+   [
+    1.0,
+    -1.6,
+    3.52
+   ],
+   [
+    1.12,
+    -1.7,
+    3.38
+   ],
+   [
+    1.5,
+    -2.26,
+    2.42
+   ],
+   [
+    1.62,
+    -2.32,
+    2.32
+   ],
+   [
+    2.08,
+    -2.32,
+    2.32
+   ],
+   [
+    2.18,
+    -2.25,
+    2.13
+   ],
+   [
+    2.291,
+    -2.13,
+    1.88
+   ],
+   [
+    2.67,
+    -2.0,
+    1.75
+   ],
+   [
+    2.989,
+    -1.95,
+    1.7
+   ],
+   [
+    3.439,
+    -1.92,
+    1.71
+   ],
+   [
+    4.4,
+    -1.92,
+    1.71
+   ]
+  ],
+  "O9": [
+   [
+    0.0,
+    -4.2,
+    3.72
+   ],
+   [
+    1.05,
+    -4.2,
+    3.72
+   ],
+   [
+    1.3,
+    -3.6,
+    3.3
+   ],
+   [
+    1.55,
+    -3.05,
+    2.75
+   ],
+   [
+    1.75,
+    -2.93,
+    2.58
+   ],
+   [
+    2.1,
+    -2.9,
+    2.5
+   ],
+   [
+    2.55,
+    -2.62,
+    2.2
+   ],
+   [
+    3.0,
+    -2.58,
+    2.16
+   ],
+   [
+    4.4,
+    -2.62,
+    2.2
+   ]
+  ]
+ },
+ "ball": [
+  {
+   "type": "hold",
+   "player": "O2",
+   "from": 0.0,
+   "to": 1.0
+  },
+  {
+   "type": "shot",
+   "player": "O2",
+   "t0": 1.0,
+   "t1": 2.05,
+   "make": false,
+   "hit": 0.08,
+   "hitLat": -0.26
+  },
+  {
+   "type": "reb",
+   "player": "X7",
+   "t0": 2.05,
+   "t1": 2.67,
+   "H": 0.5
+  },
+  {
+   "type": "hold",
+   "player": "X7",
+   "from": 2.67,
+   "to": 4.45
+  }
+ ],
+ "marks": {
+  "start": 0.0,
+  "release": 1.0,
+  "read": 1.0,
+  "find": 1.1,
+  "contact": 1.5,
+  "seal": 1.65,
+  "rim": 2.05,
+  "attack": 2.15,
+  "takeoff": 2.351,
+  "catch": 2.67,
+  "land": 2.989,
+  "end": 4.4
+ },
+ "actions": {
+  "O2": [
+   {
+    "type": "face",
+    "from": 0.0,
+    "to": 2.6,
+    "face": "rim"
+   }
+  ],
+  "X7": [
+   {
+    "type": "face",
+    "from": 0.0,
+    "to": 1.08,
+    "face": "ball"
+   },
+   {
+    "type": "face",
+    "from": 1.1,
+    "to": 1.5,
+    "face": "O9"
+   },
+   {
+    "type": "boxout",
+    "from": 1.58,
+    "to": 2.08,
+    "face": "rim"
+   },
+   {
+    "type": "face",
+    "from": 2.09,
+    "to": 3.189,
+    "face": 0.0
+   },
+   {
+    "type": "chin",
+    "from": 2.67,
+    "to": 4.4,
+    "face": 0.25
+   }
+  ],
+  "O9": [
+   {
+    "type": "face",
+    "from": 0.0,
+    "to": 1.02,
+    "face": "ball"
+   },
+   {
+    "type": "crash",
+    "from": 1.3,
+    "to": 2.6,
+    "face": "rim"
+   },
+   {
+    "type": "rebjump",
+    "from": 2.98,
+    "to": 2.98,
+    "H": 0.4
+   },
+   {
+    "type": "face",
+    "from": 2.62,
+    "to": 4.4,
+    "face": "X7"
+   }
+  ]
+ },
+ "v33extra": {
+  "X7": [
+   {
+    "k": "look",
+    "t": 0.9,
+    "at": "ball",
+    "b": 0.2
+   },
+   {
+    "k": "look",
+    "t": 1.1,
+    "at": "O9",
+    "b": 0.22
+   },
+   {
+    "k": "look",
+    "t": 1.62,
+    "at": "ball",
+    "b": 0.3
+   },
+   {
+    "k": "step",
+    "side": 1,
+    "lift": 1.02,
+    "land": 1.19,
+    "f": 0.16,
+    "l": 0.12,
+    "heel": -0.1,
+    "h": 0.08
+   },
+   {
+    "k": "step",
+    "side": 0,
+    "lift": 1.15,
+    "land": 1.32,
+    "f": 0.18,
+    "l": -0.12,
+    "heel": -0.1,
+    "h": 0.08
+   },
+   {
+    "k": "step",
+    "side": 1,
+    "lift": 1.29,
+    "land": 1.46,
+    "f": 0.14,
+    "l": 0.14,
+    "heel": -0.1,
+    "h": 0.08
+   },
+   {
+    "k": "step",
+    "side": 0,
+    "lift": 1.44,
+    "land": 1.6,
+    "f": 0.02,
+    "l": -0.2,
+    "heel": -0.1,
+    "h": 0.08
+   },
+   {
+    "k": "step",
+    "side": 1,
+    "lift": 1.66,
+    "land": 1.82,
+    "f": -0.05,
+    "l": 0.3,
+    "heel": -0.1,
+    "h": 0.08
+   },
+   {
+    "k": "step",
+    "side": 0,
+    "lift": 1.8,
+    "land": 1.97,
+    "f": -0.04,
+    "l": -0.3,
+    "heel": -0.1,
+    "h": 0.08
+   }
+  ],
+  "O9": [
+   {
+    "k": "look",
+    "t": 1.0,
+    "at": "ball",
+    "b": 0.25
+   },
+   {
+    "k": "step",
+    "side": 1,
+    "lift": 1.07,
+    "land": 1.23,
+    "f": 0.18,
+    "l": 0.12,
+    "heel": -0.1,
+    "h": 0.08
+   },
+   {
+    "k": "step",
+    "side": 0,
+    "lift": 1.2,
+    "land": 1.36,
+    "f": 0.2,
+    "l": -0.12,
+    "heel": -0.1,
+    "h": 0.08
+   },
+   {
+    "k": "step",
+    "side": 1,
+    "lift": 1.33,
+    "land": 1.49,
+    "f": 0.15,
+    "l": 0.13,
+    "heel": -0.1,
+    "h": 0.08
+   },
+   {
+    "k": "step",
+    "side": 0,
+    "lift": 1.47,
+    "land": 1.63,
+    "f": 0.04,
+    "l": -0.17,
+    "heel": -0.1,
+    "h": 0.08
+   }
+  ]
+ },
+ "screens": [],
+ "claims": [],
+ "notes": [
+  "Rebound IQ (4 Dec 2026): generated by tactical/specs/_gen-rebound-iq.py; do not edit by hand."
+ ]
+}
