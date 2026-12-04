@@ -6,3 +6,4 @@ produccion/tactical/*/out-render-*.log
 produccion/tactical/prueba-*/render-*.log
 produccion/tactical/prueba-*/qc-*/frames/
 template/public/rebound-iq-v2/private/
+template/public/rebound-iq-v2/*.wav
