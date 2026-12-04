@@ -1,0 +1,575 @@
+{
+ "verdict": "PASS",
+ "fail": 0,
+ "warn": 3,
+ "rows": [
+  {
+   "section": "read 1",
+   "check": "everyone except the thrower in bounds",
+   "status": "PASS",
+   "value": "ok"
+  },
+  {
+   "section": "read 1",
+   "check": "top speed <= 7.5 m/s",
+   "status": "PASS",
+   "value": "6.53 m/s (O2@1.96)"
+  },
+  {
+   "section": "read 1",
+   "check": "acceleration <= 30.0 m/s2 (warn > 22.0)",
+   "status": "WARN",
+   "value": "24.6 (X2@1.64)"
+  },
+  {
+   "section": "read 1",
+   "check": "no overlap (>= 0.5 m centre to centre)",
+   "status": "PASS",
+   "value": "0.56 m (O1-X1@3.1)"
+  },
+  {
+   "section": "read 1",
+   "check": "throw-in: O3 out of bounds until the release",
+   "status": "PASS",
+   "value": "max y -0.55 m"
+  },
+  {
+   "section": "read 1",
+   "check": "throw-in: released within 5 s of the ball at his disposal (owner 0), margin 0.5 s",
+   "status": "PASS",
+   "value": "1.95 s"
+  },
+  {
+   "section": "read 1",
+   "check": "throw-in: thrower does not move laterally > 1 m before the release (FIBA 17.3.1)",
+   "status": "PASS",
+   "value": "0.02 m"
+  },
+  {
+   "section": "read 1",
+   "check": "pass lane: ball never within 0.6 m of a defender below 2.65 m",
+   "status": "PASS",
+   "value": "0.85 m (X3@2.04)"
+  },
+  {
+   "section": "read 1",
+   "check": "O2 open at the catch (nearest defender >= 1.0 m)",
+   "status": "PASS",
+   "value": "2.73 m (X3)"
+  },
+  {
+   "section": "read 1",
+   "check": "ball owned by O2 after the catch",
+   "status": "PASS",
+   "value": "O2"
+  },
+  {
+   "section": "read 1",
+   "check": "screen 1 (O5 on X2): O5 stationary while set (1.00-1.78)",
+   "status": "PASS",
+   "value": "0.000 m/s"
+  },
+  {
+   "section": "read 1",
+   "check": "screen 1 (O5 on X2): set at least one normal step from X2 (>= 1.0 m)",
+   "status": "PASS",
+   "value": "1.68 m"
+  },
+  {
+   "section": "read 1",
+   "check": "screen 1 (O5 on X2): X2 runs into the screen (<= 1.0 m)",
+   "status": "PASS",
+   "value": "0.78 m @ 1.7"
+  },
+  {
+   "section": "read 1",
+   "check": "X2 CAUGHT on the screen before the pass",
+   "status": "PASS",
+   "value": "[[1.692, 1.908], [2.158, 2.4]]"
+  },
+  {
+   "section": "read 1",
+   "check": "O2 OPEN from the release to the catch",
+   "status": "PASS",
+   "value": "[[1.692, 2.658]]"
+  },
+  {
+   "section": "read 1",
+   "check": "O2 lays up within 1.5 m of the rim",
+   "status": "PASS",
+   "value": "0.94 m"
+  },
+  {
+   "section": "read 1",
+   "check": "catch -> release 0.6-0.8 s (gather step + take-off after the catch, FBCV V4 method A)",
+   "status": "PASS",
+   "value": "0.67 s"
+  },
+  {
+   "section": "read 2",
+   "check": "everyone except the thrower in bounds",
+   "status": "PASS",
+   "value": "ok"
+  },
+  {
+   "section": "read 2",
+   "check": "top speed <= 7.5 m/s",
+   "status": "PASS",
+   "value": "7.22 m/s (X2@2.97)"
+  },
+  {
+   "section": "read 2",
+   "check": "acceleration <= 30.0 m/s2 (warn > 22.0)",
+   "status": "WARN",
+   "value": "25.4 (X1@3.3)"
+  },
+  {
+   "section": "read 2",
+   "check": "no overlap (>= 0.5 m centre to centre)",
+   "status": "PASS",
+   "value": "0.53 m (O1-X1@2.97)"
+  },
+  {
+   "section": "read 2",
+   "check": "throw-in: O3 out of bounds until the release",
+   "status": "PASS",
+   "value": "max y -0.55 m"
+  },
+  {
+   "section": "read 2",
+   "check": "throw-in: released within 5 s of the ball at his disposal (owner 0), margin 0.5 s",
+   "status": "PASS",
+   "value": "4.27 s"
+  },
+  {
+   "section": "read 2",
+   "check": "throw-in: thrower does not move laterally > 1 m before the release (FIBA 17.3.1)",
+   "status": "PASS",
+   "value": "0.02 m"
+  },
+  {
+   "section": "read 2",
+   "check": "pass lane: ball never within 0.6 m of a defender below 2.65 m",
+   "status": "PASS",
+   "value": "0.78 m (X3@4.35)"
+  },
+  {
+   "section": "read 2",
+   "check": "O1 open at the catch (nearest defender >= 1.8 m)",
+   "status": "PASS",
+   "value": "3.26 m (X1)"
+  },
+  {
+   "section": "read 2",
+   "check": "ball owned by O1 after the catch",
+   "status": "PASS",
+   "value": "O1"
+  },
+  {
+   "section": "read 2",
+   "check": "screen 1 (O5 on X2): O5 stationary while set (1.00-1.78)",
+   "status": "PASS",
+   "value": "0.000 m/s"
+  },
+  {
+   "section": "read 2",
+   "check": "screen 1 (O5 on X2): set at least one normal step from X2 (>= 1.0 m)",
+   "status": "PASS",
+   "value": "1.68 m"
+  },
+  {
+   "section": "read 2",
+   "check": "screen 1 (O5 on X2): X2 runs into the screen (<= 1.0 m)",
+   "status": "PASS",
+   "value": "0.78 m @ 1.7"
+  },
+  {
+   "section": "read 2",
+   "check": "stagger screen 1 (O4 on X1): O4 stationary while set (1.78-3.30)",
+   "status": "PASS",
+   "value": "0.000 m/s"
+  },
+  {
+   "section": "read 2",
+   "check": "stagger screen 1 (O4 on X1): set at least one normal step from X1 (>= 1.0 m)",
+   "status": "PASS",
+   "value": "5.41 m"
+  },
+  {
+   "section": "read 2",
+   "check": "stagger screen 1 (O4 on X1): X1 runs into the screen (<= 1.0 m)",
+   "status": "PASS",
+   "value": "0.56 m @ 3.19"
+  },
+  {
+   "section": "read 2",
+   "check": "stagger screen 2 (O5 on X1): O5 stationary while set (3.10-4.20)",
+   "status": "PASS",
+   "value": "0.000 m/s"
+  },
+  {
+   "section": "read 2",
+   "check": "stagger screen 2 (O5 on X1): set at least one normal step from X1 (>= 1.0 m)",
+   "status": "PASS",
+   "value": "3.95 m"
+  },
+  {
+   "section": "read 2",
+   "check": "stagger screen 2 (O5 on X1): X1 runs into the screen (<= 1.0 m)",
+   "status": "PASS",
+   "value": "0.99 m @ 4.2"
+  },
+  {
+   "section": "read 2",
+   "check": "decision 1: X5 helps on O2's cut (O2 not open in the lane)",
+   "status": "PASS",
+   "value": "[[1.658, 2.125]]"
+  },
+  {
+   "section": "read 2",
+   "check": "STAGGER: O4 set before O1 reaches him (3.06)",
+   "status": "PASS",
+   "value": "[[1.7, 3.308]]"
+  },
+  {
+   "section": "read 2",
+   "check": "STAGGER: O5 set before O1 reaches him (3.71)",
+   "status": "PASS",
+   "value": "[[3.075, 4.208]]"
+  },
+  {
+   "section": "read 2",
+   "check": "decision 2: X5 stays home through the pass",
+   "status": "PASS",
+   "value": "[[3.0, 4.8]]"
+  },
+  {
+   "section": "read 2",
+   "check": "O1 OPEN from the release to the catch",
+   "status": "PASS",
+   "value": "[[4.05, 5.308]]"
+  },
+  {
+   "section": "read 2",
+   "check": "O1 shoots from behind the 3-pt line (6.75 m + feet)",
+   "status": "PASS",
+   "value": "7.06 m"
+  },
+  {
+   "section": "read 2",
+   "check": "closeout arrives late (nearest defender at the release >= 1.2 m)",
+   "status": "PASS",
+   "value": "2.06 m (X1)"
+  },
+  {
+   "section": "read 3",
+   "check": "everyone except the thrower in bounds",
+   "status": "PASS",
+   "value": "ok"
+  },
+  {
+   "section": "read 3",
+   "check": "top speed <= 7.5 m/s",
+   "status": "PASS",
+   "value": "7.22 m/s (X2@2.97)"
+  },
+  {
+   "section": "read 3",
+   "check": "acceleration <= 30.0 m/s2 (warn > 22.0)",
+   "status": "WARN",
+   "value": "24.7 (X2@1.64)"
+  },
+  {
+   "section": "read 3",
+   "check": "no overlap (>= 0.5 m centre to centre)",
+   "status": "PASS",
+   "value": "0.53 m (O1-X1@2.97)"
+  },
+  {
+   "section": "read 3",
+   "check": "throw-in: O3 out of bounds until the release",
+   "status": "PASS",
+   "value": "max y -0.55 m"
+  },
+  {
+   "section": "read 3",
+   "check": "throw-in: released within 5 s of the ball at his disposal (owner 0), margin 0.5 s",
+   "status": "PASS",
+   "value": "4.18 s"
+  },
+  {
+   "section": "read 3",
+   "check": "throw-in: thrower does not move laterally > 1 m before the release (FIBA 17.3.1)",
+   "status": "PASS",
+   "value": "0.02 m"
+  },
+  {
+   "section": "read 3",
+   "check": "pass lane: ball never within 0.6 m of a defender below 2.65 m",
+   "status": "PASS",
+   "value": "0.68 m (X3@4.24)"
+  },
+  {
+   "section": "read 3",
+   "check": "O5 open at the catch (nearest defender >= 1.0 m)",
+   "status": "PASS",
+   "value": "1.55 m (X1)"
+  },
+  {
+   "section": "read 3",
+   "check": "ball owned by O5 after the catch",
+   "status": "PASS",
+   "value": "O5"
+  },
+  {
+   "section": "read 3",
+   "check": "screen 1 (O5 on X2): O5 stationary while set (1.00-1.78)",
+   "status": "PASS",
+   "value": "0.000 m/s"
+  },
+  {
+   "section": "read 3",
+   "check": "screen 1 (O5 on X2): set at least one normal step from X2 (>= 1.0 m)",
+   "status": "PASS",
+   "value": "1.68 m"
+  },
+  {
+   "section": "read 3",
+   "check": "screen 1 (O5 on X2): X2 runs into the screen (<= 1.0 m)",
+   "status": "PASS",
+   "value": "0.78 m @ 1.7"
+  },
+  {
+   "section": "read 3",
+   "check": "stagger screen 1 (O4 on X1): O4 stationary while set (1.78-3.30)",
+   "status": "PASS",
+   "value": "0.000 m/s"
+  },
+  {
+   "section": "read 3",
+   "check": "stagger screen 1 (O4 on X1): set at least one normal step from X1 (>= 1.0 m)",
+   "status": "PASS",
+   "value": "5.41 m"
+  },
+  {
+   "section": "read 3",
+   "check": "stagger screen 1 (O4 on X1): X1 runs into the screen (<= 1.0 m)",
+   "status": "PASS",
+   "value": "0.56 m @ 3.19"
+  },
+  {
+   "section": "read 3",
+   "check": "stagger screen 2 (O5 on X1): O5 stationary while set (3.10-3.72)",
+   "status": "PASS",
+   "value": "0.000 m/s"
+  },
+  {
+   "section": "read 3",
+   "check": "stagger screen 2 (O5 on X1): set at least one normal step from X1 (>= 1.0 m)",
+   "status": "PASS",
+   "value": "3.95 m"
+  },
+  {
+   "section": "read 3",
+   "check": "stagger screen 2 (O5 on X1): X1 runs into the screen (<= 9 m)",
+   "status": "PASS",
+   "value": "2.78 m @ 3.72"
+  },
+  {
+   "section": "read 3",
+   "check": "decision 1: X5 helps on O2's cut (O2 not open in the lane)",
+   "status": "PASS",
+   "value": "[[1.658, 2.125]]"
+  },
+  {
+   "section": "read 3",
+   "check": "STAGGER: O4 set before O1 reaches him (3.06)",
+   "status": "PASS",
+   "value": "[[1.7, 3.308]]"
+  },
+  {
+   "section": "read 3",
+   "check": "STAGGER: O5 set before O1 reaches him (3.71)",
+   "status": "PASS",
+   "value": "[[3.075, 3.725]]"
+  },
+  {
+   "section": "read 3",
+   "check": "decision 2: X5 SWITCHES onto O1 before the release",
+   "status": "PASS",
+   "value": "[[3.817, 5.0]]"
+  },
+  {
+   "section": "read 3",
+   "check": "O1 covered by the switch at the release (X5 <= 1.6 m)",
+   "status": "PASS",
+   "value": "0.90 m"
+  },
+  {
+   "section": "read 3",
+   "check": "O5 OPEN from the release to the catch",
+   "status": "PASS",
+   "value": "[[3.7, 4.8]]"
+  },
+  {
+   "section": "read 3",
+   "check": "O5 lays up within 1.5 m of the rim",
+   "status": "PASS",
+   "value": "0.97 m"
+  },
+  {
+   "section": "read 3",
+   "check": "catch -> release 0.6-0.8 s (gather step + take-off after the catch, FBCV V4 method A)",
+   "status": "PASS",
+   "value": "0.67 s"
+  },
+  {
+   "section": "branches",
+   "check": "read 1 and read 2 draw the same positions before the decision (1.15 s)",
+   "status": "PASS",
+   "value": "max 0.4 cm (O2)"
+  },
+  {
+   "section": "branches",
+   "check": "read 2 and read 3 draw the same positions before the decision (3.15 s)",
+   "status": "PASS",
+   "value": "max 0.1 cm (X1)"
+  },
+  {
+   "section": "branches",
+   "check": "read 1 and read 3 draw the same positions before the decision (1.15 s)",
+   "status": "PASS",
+   "value": "max 0.4 cm (O2)"
+  }
+ ],
+ "truth_windows_owner_s": {
+  "1": {
+   "o5_screen1": [
+    [
+     0.992,
+     1.792
+    ]
+   ],
+   "x2_caught": [
+    [
+     1.692,
+     1.908
+    ],
+    [
+     2.158,
+     2.4
+    ]
+   ],
+   "o2_open": [
+    [
+     1.692,
+     2.658
+    ]
+   ],
+   "x5_home": [
+    [
+     1.0,
+     2.358
+    ]
+   ]
+  },
+  "2": {
+   "o5_screen1": [
+    [
+     0.992,
+     1.9
+    ]
+   ],
+   "x5_help_cut": [
+    [
+     1.658,
+     2.125
+    ]
+   ],
+   "o4_set": [
+    [
+     1.7,
+     3.308
+    ]
+   ],
+   "o5_set2": [
+    [
+     3.075,
+     4.208
+    ]
+   ],
+   "x1_trail": [
+    [
+     3.225,
+     4.9
+    ]
+   ],
+   "x5_home": [
+    [
+     3.0,
+     4.8
+    ]
+   ],
+   "o1_open": [
+    [
+     4.05,
+     5.308
+    ]
+   ]
+  },
+  "3": {
+   "o5_screen1": [
+    [
+     0.992,
+     1.9
+    ]
+   ],
+   "x5_help_cut": [
+    [
+     1.658,
+     2.125
+    ]
+   ],
+   "o4_set": [
+    [
+     1.7,
+     3.308
+    ]
+   ],
+   "o5_set2": [
+    [
+     3.075,
+     3.725
+    ]
+   ],
+   "x1_trail": [
+    [
+     3.225,
+     4.9
+    ]
+   ],
+   "x5_switch": [
+    [
+     3.817,
+     5.0
+    ]
+   ],
+   "o5_dive": [
+    [
+     3.842,
+     4.65
+    ]
+   ],
+   "o5_open": [
+    [
+     3.7,
+     4.8
+    ]
+   ]
+  }
+ },
+ "decisions_owner_s": {
+  "d1": 1.15,
+  "d2": 3.15
+ }
+}

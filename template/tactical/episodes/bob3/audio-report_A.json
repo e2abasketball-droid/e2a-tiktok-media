@@ -1,0 +1,101 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -18.45,
+ "voice_in": {
+  "I": -22.9,
+  "LRA": 3.7,
+  "TP": -4.9
+ },
+ "voice_out": {
+  "I": -16.1,
+  "LRA": 3.0,
+  "TP": -2.0
+ },
+ "lines": [
+  {
+   "text": "STOP wasting your baseline inbounds.",
+   "phase": "A",
+   "target_off": 1.0,
+   "level_in_db": -18.05,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.47
+  },
+  {
+   "text": "This one set gives you three ways to score.",
+   "phase": "A",
+   "target_off": 0.5,
+   "level_in_db": -19.29,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.62
+  },
+  {
+   "text": "Ball on the left. Five sets a back screen for two.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.54,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.16
+  },
+  {
+   "text": "If his defender gets caught... two is open at the rim.",
+   "phase": "B",
+   "target_off": 0.5,
+   "level_in_db": -18.37,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.16
+  },
+  {
+   "text": "If not, two clears through. Four and five screen back to back... and one comes flying off them.",
+   "phase": "C",
+   "target_off": 0.0,
+   "level_in_db": -19.05,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.46
+  },
+  {
+   "text": "Wide open on the wing!",
+   "phase": "C",
+   "target_off": 1.0,
+   "level_in_db": -16.95,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.31
+  },
+  {
+   "text": "But if five's defender switches out to stop the shot...",
+   "phase": "D",
+   "target_off": 0.0,
+   "level_in_db": -19.66,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.03
+  },
+  {
+   "text": "five keeps going. Nobody's left at the rim!",
+   "phase": "D",
+   "target_off": 1.0,
+   "level_in_db": -17.28,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.29
+  },
+  {
+   "text": "Every screen here creates a second threat.",
+   "phase": "E",
+   "target_off": 0.0,
+   "level_in_db": -20.89,
+   "gain_db": 0.94,
+   "level_out_rel_db": -1.29
+  },
+  {
+   "text": "Run it. Read it. Save it for your next game.",
+   "phase": "E",
+   "target_off": 0.5,
+   "level_in_db": -20.17,
+   "gain_db": 0.72,
+   "level_out_rel_db": -0.87
+  }
+ ],
+ "mix": {
+  "I": -14.5,
+  "LRA": 2.8,
+  "TP": -1.5
+ }
+}
