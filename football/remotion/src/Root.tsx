@@ -8,6 +8,7 @@ import {shortCornerCutback, shortCornerCutbackHookB, shortCornerCutbackV04} from
 import {nearPostDecoyV05, nearPostDecoyV06} from './episodes/nearPostDecoy';
 import {offBallTimingV07, offBallTimingV07Wide, offBallTimingV08} from './episodes/offBallTiming';
 import {cornerRateTest, narratedV09, narratedV09Silent} from './episodes/narratedV09';
+import {BodyOrientationVideo, bodyOrientationV01} from './fbsys/BodyOrientationVideo';
 
 export const Root: React.FC = () => (
   <>
@@ -31,6 +32,9 @@ export const Root: React.FC = () => (
     {[1, 0.9, 0.85, 0.8].map((k) => (
       <Composition key={k} id={`FBSetPiece001V09Rate${Math.round(k * 100)}`} component={FBTactical3D} durationInFrames={Math.round(cornerRateTest(k).duration * 30)} fps={30} width={1080} height={1920} defaultProps={{episode: cornerRateTest(k)}} />
     ))}
+    {/* FB-20261204 body orientation (owner directive 4 Dec): no voice, FOOTBALL MOTION SYSTEM v1; 60 fps master + 30 fps half-size preview */}
+    <Composition id="FBBodyOrientationV01" component={BodyOrientationVideo} durationInFrames={Math.round(bodyOrientationV01.duration * 60)} fps={60} width={1080} height={1920} defaultProps={{epId: bodyOrientationV01.id}} />
+    <Composition id="FBBodyOrientationV01Preview" component={BodyOrientationVideo} durationInFrames={Math.round(bodyOrientationV01.duration * 30)} fps={30} width={540} height={960} defaultProps={{epId: bodyOrientationV01.id}} />
     <Composition id="FBSetPiece001V07WideTest" component={FBTactical3D} durationInFrames={Math.round(offBallTimingV07Wide.duration * 30)} fps={30} width={1080} height={1920} defaultProps={{episode: offBallTimingV07Wide}} />
   </>
 );

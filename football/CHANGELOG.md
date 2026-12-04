@@ -1,6 +1,22 @@
 # Cambios de E2A Football
 Historial propio de la división Football (independiente del de Basketball). La más reciente arriba.
 
+## 2026-12-04 — FOOTBALL MOTION SYSTEM v1 y vídeo FB-20261204 «Body orientation and first touch under pressure»
+- Directiva del propietario (4-dic, 16:34Z): primer vídeo de fútbol de juego abierto, sin voz, y sistema de
+  animación propio. Sustituye para este encargo la regla anterior de «solo balón parado».
+- Rama `claude/football-body-orientation` (desde la V09, sin fusionar nada).
+- `remotion/src/fbsys/motion.ts`: movimiento único para render y QC (planificador de pasos 240 Hz, IK de dos
+  huesos, toe-off, torso/cabeza independientes, eventos de contacto con el balón, balón con frenado y rodadura).
+- `remotion/src/fbsys/render3d.tsx`: personaje de cápsulas sobre el esqueleto real, botas orientadas, balón,
+  gráficos planos (flechas, sombra de cobertura, anillos, cono de visión).
+- `remotion/src/fbsys/scenarios/bodyOrientation.ts`: 5 escenarios (CLOSED, OPEN, OUTSIDE, INSIDE_PASS, INSIDE_DRIVE).
+- `remotion/src/fbsys/BodyOrientationVideo.tsx`: motor de segmentos (pantalla completa / dividida), cámaras de
+  auto-encuadre; composiciones `FBBodyOrientationV01` (60 fps) y `FBBodyOrientationV01Preview`.
+- QC: `qa/qc_body_orientation.{ts,mjs}` (61 comprobaciones, 61 PASS), `qa/topview_body_orientation.py`,
+  prueba nueva (70 en total), `qa/qc_render.py --fps`. Documentación: `documentation/MOTION-SYSTEM-V1.md`.
+- Música: biblioteca propia E2A (`music/synth`, sin créditos), sin bus de efectos, −14,1 LUFS / −1,4 dBTP.
+  0 créditos de ElevenLabs ni de ningún otro servicio. Nada publicado.
+
 ## 2026-11-23 — Set Pieces Studio: FB-SETPIECE-001 «The simple short corner»
 - Directiva del propietario SET PIECES STUDIO V1.0 (01:55 Madrid): Football se centra solo en balón parado; hoja de
   ruta de 8 vídeos registrada (`tactical-library/setpieces/roadmap.json`), cada vídeo necesita aprobación del anterior.
