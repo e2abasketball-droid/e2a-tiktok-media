@@ -1072,6 +1072,16 @@ const modeOut = (x: Ctx, m: ArmKey32['m'], b: Body): ArmOut => {
         return {tip: armRel(b, i, 0.2, 0.26, -0.4), dir: norm(add(add(mul(F, 0.45), mul(UP, -0.85)), mul(R, s * 0.15))), pole: norm(add(mul(R, s * 0.7), mul(UP, -0.6)))};
       });
     case 'defense':
+      // E2A_NATURAL_ZONE_ARMS (2026-12-05, opt-in play.calmArms, 2-1-2 rotations V1): owner flagged robotic, flared
+      // elbows. Hands just outside the hips / low chest, in front of the body, elbows DOWN and slightly back, small
+      // live hand work. Without the flag the V3.3 stance below is unchanged.
+      if ((play as Play & {calmArms?: boolean}).calmArms) return free((i) => {
+        const s = i === 0 ? -1 : 1;
+        const ph = (clip.vary.seed % 13) * 0.7 + i * 1.9;
+        const wob = 0.02 * Math.sin(2 * Math.PI * 1.1 * t + ph), wob2 = 0.015 * Math.sin(2 * Math.PI * 0.75 * t + ph * 1.3);
+        const hi = i === 1 ? 0.05 : 0;
+        return {tip: armRel(b, i, 0.2 + wob2, 0.34, -0.36 + hi + wob), dir: norm(add(add(mul(F, 0.75), mul(UP, 0.35)), mul(R, s * 0.12))), pole: norm(add(add(mul(UP, -0.85), mul(F, -0.45)), mul(R, s * 0.08)))};
+      });
       // defensive stance: hands outside the shoulders, palms forward-up, ACTIVE (V3.3: small deterministic hand work)
       return free((i) => {
         const s = i === 0 ? -1 : 1;
@@ -1083,6 +1093,8 @@ const modeOut = (x: Ctx, m: ArmKey32['m'], b: Body): ArmOut => {
     case 'closeout':
       return free((i) => {
         const s = i === 0 ? -1 : 1;
+        // opt-in play.calmArms: the off hand stays low and close (no flared elbow); the high hand is unchanged
+        if (i === 0 && (play as Play & {calmArms?: boolean}).calmArms) return {tip: armRel(b, i, 0.24, 0.3, -0.34), dir: norm(add(add(mul(F, 0.7), mul(UP, 0.3)), mul(R, s * 0.2))), pole: norm(add(add(mul(UP, -0.85), mul(F, -0.4)), mul(R, s * 0.1)))};
         if (i === 1) return {tip: armRel(b, i, 0.08, 0.3, 0.62), dir: norm(add(mul(UP, 0.9), mul(F, 0.35))), pole: norm(add(mul(R, s * 0.7), mul(F, -0.3)))};
         return {tip: armRel(b, i, 0.5, 0.22, -0.22), dir: norm(add(add(mul(R, s * 0.6), mul(F, 0.3)), mul(UP, 0.2))), pole: norm(add(mul(UP, -0.8), mul(F, -0.3)))};
       });
