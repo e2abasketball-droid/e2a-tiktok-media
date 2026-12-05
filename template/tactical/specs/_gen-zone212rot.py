@@ -180,7 +180,7 @@ def kind_for(pid, L, onball):
     return "run"
 
 
-def build(rel):
+def build(rel, end_min=0.0):
     m = {}
     for k in OFF:
         m[k] = MJ(OS[k]); m[k].name = k
@@ -219,7 +219,7 @@ def build(rel):
                        "defender_moves": moves, "note": hint})
         t_prev = t1
         cur = b
-    END = r3(t_prev + TAIL)
+    END = r3(max(t_prev + TAIL, end_min))
     ball.append({"type": "hold", "player": cur, "from": r3(t_prev), "to": END})
     for p in m.values():
         p.hold(END)
@@ -270,13 +270,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--timing", help="JSON {release: [10 engine seconds]} from the voice fit")
     a = ap.parse_args()
-    rel = list(REL)
+    rel, end_min = list(REL), 0.0
     if a.timing:
-        rel = json.load(open(a.timing))["release"]
+        tj = json.load(open(a.timing))
+        rel, end_min = tj["release"], tj.get("end_min", 0.0)
     assert len(rel) == len(PASSES)
     for i in range(1, len(rel)):
         assert rel[i] > rel[i - 1] + PASSES[i - 1][5] + 0.45, ("hold too short before pass", i + 1)
-    m, ball, events, END = build(rel)
+    m, ball, events, END = build(rel, end_min)
     acts = actions(ball, events, END)
     for mv in MOVES:
         print("  %(pid)-3s %(kind)-9s %(t0)6.2f -> %(t1)6.2f  L %(L).2f m  peak %(peak).2f m/s" % mv)

@@ -56,6 +56,8 @@ def build(words, voice, music, hook, preview=None):
     we = lambda i: words[i]["end"]
     END = PLAY["duration"]
     t_end = r3(preview or END)
+    if preview:  # composition length = last word end + tail, so clip the words to the preview window
+        words = [{**x, "end": min(x["end"], preview - 0.05)} for x in words if x["start"] < preview - 0.2]
     E = {e["event_id"]: e for e in EV}
     mv = lambda eid, p: E[eid]["defender_moves"].get(p)
     ov3, screen = [], []
@@ -108,13 +110,13 @@ def build(words, voice, music, hook, preview=None):
         k = find(words, "nearest guard steps out")
         screen.append(pin("X2", "CLOSE OUT", w(k + 2) - 0.05, E["E06"]["production_release_s"] + 0.3))
         k2 = find(words, "protects the middle")
-        screen.append(pin("X1", "PROTECT THE MIDDLE", w(k2) - 0.05, E["E06"]["production_release_s"] + 0.3))
+        screen.append(pin("X1", "PROTECT THE MIDDLE", w(k2) - 0.05, max(E["E06"]["production_release_s"] + 0.3, we(k2 + 2) + 0.9)))
         k3 = find(words, "low defender closes out")
         screen.append(pin("X4", "CLOSE OUT", w(k3 + 2) - 0.05, E["E07"]["production_release_s"] + 0.2))
         k4 = find(words, "Reverse the ball")
         screen.append(chip("ROTATE TOGETHER", w(k4) - 0.05, E["E09"]["production_catch_s"] + 0.6, "gold", 200, 60))
-        k5 = find(words, "Defend the space", E["E09"]["production_catch_s"])
-        screen.append(ttl(["MOVE TOGETHER"], [0], w(k5) - 0.1, t_end + 0.1, 150, 100))
+        k5 = find(words, "All five move together", E["E08"]["production_catch_s"])
+        screen.append(ttl(["MOVE TOGETHER"], [0], w(k5 + 2) - 0.1, t_end + 0.1, 150, 100))
     except KeyError:
         pass
     shot = {"id": "one", "name": "ONE continuous play, one camera, real time", "at": 0.0, "play": "P",
