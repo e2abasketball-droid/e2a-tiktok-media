@@ -197,7 +197,7 @@ def build(words, voice, voice_mix=None):
     t_rc = r3(0.3 / 0.4)
     t_sub = L(wd('fla', 8) - 0.05, sh)                  # "excessive"
     shots.append({'id': sh, 'name': '04c FLAGRANT replay 0.4x, 3/4 view: contact, then the reaction', 'at': r3(cuts[sh]), 'play': 'F', 'remap': rm,
-                  'camera': [key(0, orb(fol(['O3', 'X3'], 1.1, 0.5), 4.9, 82, 148, 44)), key(d, orb(fol(['O3', 'X3'], 1.1, 0.5), 4.5, 83, 160, 42), 'linear')],
+                  'camera': [key(0, orb(fol(['O3', 'X3'], 1.1, 0.5), 5.5, 82, 128, 44)), key(d, orb(fol(['O3', 'X3'], 1.1, 0.5), 5.9, 82, 120, 44), 'linear')],
                   'ov3': [ov('nfContact', t_rc, d, player='X3', hand=0, at=PF, color=RED, size=0.7),
                           ov('nfHalo', 0.0, d, player='X3', color=RED)],
                   'screen': [{'type': 'rewind', 'from': 0.0, 'to': 0.3},
