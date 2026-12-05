@@ -22,9 +22,9 @@ import type {Play} from '../../tactical/play.ts';
 // (./nfScreen.tsx) WITHOUT touching the shared component, the rim-rule copy or the shared overlay dispatcher.
 import type {NFFxOv} from './nffx3d';
 import {NFFx3D} from './nffx3d';
-import {NFCats, NFCounter, NFEnd, NFLabel, NFPenalty, NFSeason, NFStrike} from './nfScreen';
+import {NFCats, NFCompare, NFCounter, NFEnd, NFEnd2, NFLabel, NFMorph, NFPenalty, NFSeason, NFStrike} from './nfScreen';
 const RIMFX = new Set(['rimGlow', 'rimCyl', 'contactFlash']);
-const NFFX = new Set(['nfContact', 'nfHalo', 'nfArrow']);
+const NFFX = new Set(['nfContact', 'nfHalo', 'nfArrow', 'nfOutline']);
 const OverlaysRR: React.FC<{play: Play; pt: number; items: LiveOv3[]}> = ({play, pt, items}) => (
   <group>
     <Overlays3D play={play} pt={pt} items={items.filter((o) => !RIMFX.has(o.type as string) && !NFFX.has(o.type as string))} />
@@ -109,7 +109,10 @@ type ScreenItem = Timed & ({type: 'title'; lines: string[]; y?: number; size?: n
   | {type: 'nfLabel'; y: number; text: string; tone: 'orange' | 'red'; sub?: string; subAt?: Anchor}
   | {type: 'nfPenalty'; y: number; ftAt: Anchor; gdAt: Anchor; gdY: number; note?: string; noteAt?: Anchor}
   | {type: 'nfCounter'; y: number; ticks: [Anchor, Anchor]; outAt: Anchor; rule?: string}
-  | {type: 'nfEnd'; y: number; text: string});
+  | {type: 'nfEnd'; y: number; text: string}
+  | {type: 'nfMorph'; y: number; strikeAt: Anchor; splitAt: Anchor}
+  | {type: 'nfCompare'; y: number; ftAt: Anchor; gdAt: Anchor; gdY: number; note?: string; noteAt?: Anchor}
+  | {type: 'nfEnd2'; y: number; lineAt: Anchor});
 /** 2026-11-22 (Chicago V3 split screen): a SECOND live 3D view stacked under the shot's own view (same clock, own play,
  *  remap, camera and world graphics). The shot's view takes the top `ratio` of the frame. Shots without `split` are
  *  rendered exactly as before. */
@@ -677,12 +680,18 @@ export const Tactical3DNF: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({
             return <NFCounter key={i} age={s.age} dur={s.dur} y={s.y} ticks={[rel(s.ticks[0], s.age), rel(s.ticks[1], s.age)]} outAt={rel(s.outAt, s.age)} rule={s.rule} />;
           case 'nfEnd':
             return <NFEnd key={i} age={s.age} dur={s.dur} y={s.y} text={s.text} />;
+          case 'nfMorph':
+            return <NFMorph key={i} age={s.age} dur={s.dur} y={s.y} strikeAt={rel(s.strikeAt, s.age)} splitAt={rel(s.splitAt, s.age)} />;
+          case 'nfCompare':
+            return <NFCompare key={i} age={s.age} dur={s.dur} y={s.y} ftAt={rel(s.ftAt, s.age)} gdAt={rel(s.gdAt, s.age)} gdY={s.gdY} note={s.note} noteAt={s.noteAt !== undefined ? rel(s.noteAt, s.age) : undefined} />;
+          case 'nfEnd2':
+            return <NFEnd2 key={i} age={s.age} dur={s.dur} y={s.y} lineAt={rel(s.lineAt, s.age)} />;
           default:
             return null;
         }
       })}
       {/* 2026-12-03 (FBCV pilot, opt-in): ep.noSubtitles = clean master without burned-in subtitles */}
-      {(ep as {rrSubs?: boolean}).rrSubs && <RRSubtitles words={ep.words} t={t} y={ep.subtitleY ?? 1290} size={ep.subtitleSize} sizes={ep.subtitleGroups ?? [ep.words.length]} hide={subHide} />}
+      {(ep as {rrSubs?: boolean}).rrSubs && <RRSubtitles words={ep.words} t={t} y={(ep.subtitleYAt ?? []).map(([a, b, yy]) => [T(a), T(b), yy] as [number, number, number]).find(([a, b]) => t >= a && t < b)?.[2] ?? ep.subtitleY ?? 1290} size={ep.subtitleSize} sizes={ep.subtitleGroups ?? [ep.words.length]} hide={subHide} />}
       {!(ep as {noSubtitles?: boolean}).noSubtitles && !(ep as {rrSubs?: boolean}).rrSubs && <PremiumSubtitles words={ep.words} t={t} keys={ep.keywords ?? []} hideRanges={subHide} sizes={ep.subtitleGroups} block={ep.subtitleBlock} commas={ep.subtitleCommas} sentence={ep.subtitleCase === 'sentence'} size={ep.subtitleSize} y={(ep.subtitleYAt ?? []).map(([a, b, yy]) => [T(a), T(b), yy] as [number, number, number]).find(([a, b]) => t >= a && t < b)?.[2] ?? ep.subtitleY ?? 1290} />}
       {qcProbe && <BoundsProbe frame={frame} />}
       {!qcProbe && <Audio src={staticFile(ep.voiceMix ?? ep.voice)} />}

@@ -202,3 +202,129 @@ export const NFEnd: React.FC<{age: number; dur: number; y: number; text: string}
     </div>
   );
 };
+
+// ============================================================ V02 (repair brief 2026-12-05): light graphics, no big opaque boxes
+const shadowTxt = '0 4px 18px rgba(0,0,0,0.75), 0 0 2px rgba(0,0,0,0.9)';
+
+/** V02 HOOK: "THE OLD RULE / UNSPORTSMANLIKE FOUL" (outlined, translucent), struck at strikeAt, then it SPLITS at splitAt:
+ *  the old word collapses and DISRUPTIVE (orange, left) + FLAGRANT (red, right) fly out of its centre */
+export const NFMorph: React.FC<{age: number; dur: number; y: number; strikeAt: number; splitAt: number}> = ({age, dur, y, strikeAt, splitAt}) => {
+  const a = fade(age, dur, 0.12);
+  const u = eo(age / 0.18);
+  const s = eio((age - strikeAt) / 0.2);
+  const v = age - splitAt;
+  const gone = eio(v / 0.16);
+  const out = (i: number) => eo((v - 0.04 * i) / 0.24);
+  const chip = (text: string, col: string, i: number) => {
+    const k = out(i);
+    if (k <= 0) return null;
+    const dx = (i === 0 ? -1 : 1) * 250 * k;
+    const pop = 0.6 + 0.4 * k + 0.06 * Math.max(0, 1 - Math.abs(v - 0.3 - 0.04 * i) / 0.1);
+    return (
+      <div key={i} style={{position: 'absolute', left: '50%', top: 18, transform: `translateX(calc(-50% + ${dx.toFixed(1)}px)) scale(${pop.toFixed(3)})`, opacity: Math.min(1, k * 1.6)}}>
+        <div data-qc="stamp" style={{padding: '6px 22px 2px', borderRadius: 14, border: `4px solid ${col}`, background: 'rgba(11,28,61,0.55)', boxShadow: `0 0 26px ${col}88`, font: `400 84px ${ANTON}`, color: WHITE, letterSpacing: 2, lineHeight: 1.08, textShadow: shadowTxt}}>{text}</div>
+      </div>
+    );
+  };
+  return (
+    <div style={{position: 'absolute', left: 0, right: 0, top: y, height: 200, opacity: a}}>
+      {gone < 1 && (
+        <div style={{position: 'absolute', left: 0, right: 0, top: 0, display: 'flex', justifyContent: 'center', opacity: 1 - gone, transform: `scale(${((0.9 + 0.1 * u) * (1 - 0.35 * gone)).toFixed(3)})`}}>
+          <div data-qc="stamp" style={{position: 'relative', padding: '8px 30px 6px', textAlign: 'center'}}>
+            <div style={{font: `800 30px ${INTER}`, color: GOLD, letterSpacing: 6, textShadow: shadowTxt, opacity: 1 - 0.4 * s}}>THE OLD RULE</div>
+            <div style={{font: `400 96px ${ANTON}`, color: WHITE, letterSpacing: 2, lineHeight: 1.05, textShadow: shadowTxt, opacity: 1 - 0.35 * s}}>UNSPORTSMANLIKE FOUL</div>
+            <div style={{position: 'absolute', left: 18, top: '60%', height: 11, borderRadius: 6, width: `calc(${(s * 100).toFixed(1)}% - 36px)`, background: RED, boxShadow: `0 0 20px ${RED}`, transform: 'rotate(-4deg)', transformOrigin: 'left center'}} />
+          </div>
+        </div>
+      )}
+      {v >= 0 && [chip('DISRUPTIVE', ORANGE, 0), chip('FLAGRANT', RED, 1)]}
+    </div>
+  );
+};
+
+/** V02 COMPARISON (left/right split): heads over each half; at ftAt both get "2 FT + POSSESSION" (icons); at gdAt each
+ *  half gets its disqualification counter (DIS: 0 of 2, does not count; FLA: 1 of 2, counts); note at noteAt */
+export const NFCompare: React.FC<{age: number; dur: number; y: number; ftAt: number; gdAt: number; gdY: number; note?: string; noteAt?: number}> = ({age, dur, y, ftAt, gdAt, gdY, note, noteAt = 0}) => {
+  const a = fade(age, dur, 0.2);
+  const half = (i: number, el: React.ReactNode) => <div key={i} style={{width: 540, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>{el}</div>;
+  const head = (text: string, col: string, i: number) => {
+    const k = eo((age - 0.06 * i) / 0.28);
+    return half(i, (
+      <div data-qc="stamp" style={{textAlign: 'center', transform: `translateY(${((1 - k) * -26).toFixed(1)}px)`, opacity: k}}>
+        <div style={{font: `400 78px ${ANTON}`, color: WHITE, letterSpacing: 2, lineHeight: 1.0, textShadow: shadowTxt}}>{text}</div>
+        <div style={{height: 7, marginTop: 6, borderRadius: 4, background: col, boxShadow: `0 0 16px ${col}`}} />
+      </div>
+    ));
+  };
+  const f = age - ftAt;
+  const ft = (i: number) => {
+    const v = f - 0.08 * i;
+    if (v < 0) return half(i, null);
+    const k = 0.85 + 0.15 * eo(v / 0.16) + 0.05 * Math.max(0, 1 - Math.abs(v - 0.18) / 0.1);
+    return half(i, (
+      <div data-qc="stamp" style={{transform: `scale(${k.toFixed(3)})`, opacity: eo(v / 0.12), display: 'flex', alignItems: 'center', gap: 10, padding: '6px 14px 4px 8px', borderRadius: 40, background: 'rgba(11,28,61,0.62)', border: `2px solid ${GOLD}`}}>
+        <svg width={50} height={50} viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill={GOLD} /><text x="20" y="27" textAnchor="middle" fontFamily="Anton, Impact, sans-serif" fontSize="19" fill={NAVY}>2 FT</text></svg>
+        <span style={{font: `400 40px ${ANTON}`, color: WHITE, letterSpacing: 1, paddingTop: 3, textShadow: shadowTxt}}>+</span>
+        <svg width={50} height={50} viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="none" stroke={GOLD} strokeWidth="3" /><path d="M11 20 H27 M21 13 L28 20 L21 27" stroke={WHITE} strokeWidth="3.4" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        <span style={{font: `400 36px ${ANTON}`, color: WHITE, letterSpacing: 1.2, paddingTop: 3, textShadow: shadowTxt}}>BALL</span>
+      </div>
+    ));
+  };
+  const g = age - gdAt;
+  const gd = (yes: boolean, col: string, i: number) => {
+    const v = g - 0.14 * i;
+    if (v < 0) return half(i, null);
+    const k = 0.85 + 0.15 * eo(v / 0.16);
+    const fill = yes ? eo((v - 0.25) / 0.2) : 0;
+    const pip = (n: number) => {
+      const on = yes && n === 0 ? fill : 0;
+      return (
+        <div key={n} style={{width: 58, height: 58, borderRadius: 29, border: `4px solid ${yes ? col : 'rgba(255,255,255,0.55)'}`, background: on > 0 ? col : 'rgba(11,28,61,0.35)', boxShadow: on > 0 ? `0 0 ${(22 * on).toFixed(0)}px ${col}` : undefined, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${(1 + 0.18 * on * Math.max(0, 1 - (v - 0.45) / 0.25)).toFixed(3)})`}}>
+          <span style={{font: `400 30px ${ANTON}`, color: WHITE, opacity: yes ? 1 : 0.55, paddingTop: 2}}>{n + 1}</span>
+        </div>
+      );
+    };
+    return half(i, (
+      <div data-qc="stamp" style={{transform: `scale(${k.toFixed(3)})`, opacity: eo(v / 0.12), display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10}}>
+        <div style={{font: `900 25px ${INTER}`, color: WHITE, letterSpacing: 2, textShadow: shadowTxt}}>DISQUALIFICATION COUNT</div>
+        <div style={{display: 'flex', gap: 16, opacity: yes ? 1 : 0.7}}>{[pip(0), pip(1)]}</div>
+        <div style={{padding: '4px 16px 2px', borderRadius: 10, background: yes ? col : 'rgba(11,28,61,0.6)', border: yes ? '2px solid #FFFFFF' : '2px solid rgba(255,255,255,0.4)', font: `400 40px ${ANTON}`, color: WHITE, letterSpacing: 1.5}}>{yes ? 'COUNTS' : 'DOES NOT COUNT'}</div>
+      </div>
+    ));
+  };
+  const n = note ? eo((age - noteAt) / 0.3) : 0;
+  return (
+    <>
+      <div style={{position: 'absolute', left: 0, right: 0, top: y, display: 'flex', opacity: a}}>{[head('DISRUPTIVE', ORANGE, 0), head('FLAGRANT', RED, 1)]}</div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: y + 128, display: 'flex', opacity: a}}>{[ft(0), ft(1)]}</div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: gdY, display: 'flex', opacity: a}}>{[gd(false, ORANGE, 0), gd(true, RED, 1)]}</div>
+      {note && n > 0 && (
+        <div style={{position: 'absolute', left: 0, right: 0, top: gdY + 200, display: 'flex', justifyContent: 'center', opacity: a * n}}>
+          <div data-qc="stamp" style={{padding: '5px 16px', borderRadius: 10, background: 'rgba(11,28,61,0.6)', font: `700 27px ${INTER}`, color: 'rgba(255,255,255,0.95)', letterSpacing: 0.5, textAlign: 'center', maxWidth: 960, textShadow: shadowTxt}}>{note}</div>
+        </div>
+      )}
+    </>
+  );
+};
+
+/** V02 END: both classifications (outlined chips), then DIFFERENT FOULS. / DIFFERENT CONSEQUENCES. (the E2A logo is
+ *  the episode's 'logo' item, timed after this) */
+export const NFEnd2: React.FC<{age: number; dur: number; y: number; lineAt: number}> = ({age, dur, y, lineAt}) => {
+  const a = fade(age, dur, 0.2, 0.01);
+  const chip = (text: string, col: string, i: number) => {
+    const k = eo((age - 0.1 * i) / 0.26);
+    return <div key={i} data-qc="stamp" style={{opacity: k, transform: `translateY(${((1 - k) * 20).toFixed(1)}px)`, padding: '4px 20px 0', borderRadius: 12, border: `4px solid ${col}`, background: 'rgba(11,28,61,0.5)', boxShadow: `0 0 22px ${col}77`, font: `400 66px ${ANTON}`, color: WHITE, letterSpacing: 2, lineHeight: 1.1, textShadow: shadowTxt}}>{text}</div>;
+  };
+  const l = (i: number) => eo((age - lineAt - 0.35 * i) / 0.3);
+  return (
+    <div style={{position: 'absolute', left: 0, right: 0, top: y, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: a}}>
+      <ELPlate h={76} u={eo(age / 0.3)} />
+      <div style={{display: 'flex', gap: 34, marginTop: 30}}>{[chip('DISRUPTIVE', ORANGE, 0), chip('FLAGRANT', RED, 1)]}</div>
+      <div data-qc="stamp" style={{marginTop: 40, textAlign: 'center'}}>
+        {['DIFFERENT FOULS.', 'DIFFERENT CONSEQUENCES.'].map((s, i) => (
+          <div key={i} style={{opacity: l(i), transform: `translateY(${((1 - l(i)) * 18).toFixed(1)}px)`, font: `400 ${i ? 86 : 96}px ${ANTON}`, color: i ? GOLD : WHITE, letterSpacing: 2, lineHeight: 1.08, textShadow: shadowTxt}}>{s}</div>
+        ))}
+      </div>
+    </div>
+  );
+};
