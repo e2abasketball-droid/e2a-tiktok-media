@@ -80,8 +80,18 @@ for (const p of plays) {
   } else check(`[${p.id}] known result`, false, String(p.branch.result));
   check(`[${p.id}] payoff metadata matches the ball event`, !!last && p.branch.payoff?.type === last.type && Math.abs(p.branch.payoff.t - last.t1) < 1e-3, JSON.stringify(p.branch.payoff));
 }
-check('the two branches have different results', A.branch.result !== B.branch.result, `${A.branch.result} vs ${B.branch.result}`);
-const de = Math.hypot(ends[A.id][0] - ends[B.id][0], ends[A.id][1] - ends[B.id][1]);
-check('different end states: the finishers end ≥ 4 m apart', de >= 4, `${de.toFixed(2)} m`);
+// opt-in (2026-12-05, Off-Ball Screen to Seal): `branch.distinctBy: 'finisher'` = the same kind of finish (two rim
+// finishes) by DIFFERENT receivers; the different-outcome proof is then: different finisher AND different receiver of
+// the last pass. Without the flag the original contract applies unchanged.
+const lastOf = (p: typeof A) => p.ball.filter((e: {type: string}) => e.type === 'shot' || e.type === 'layup').at(-1);
+const lastPass = (p: typeof A) => p.ball.filter((e: {type: string}) => e.type === 'pass').at(-1);
+if (A.branch.distinctBy === 'finisher' && B.branch.distinctBy === 'finisher') {
+  check('different finishers (same kind of finish, different player)', lastOf(A)?.player !== lastOf(B)?.player, `${lastOf(A)?.player} vs ${lastOf(B)?.player}`);
+  check('the last pass goes to a different receiver', lastPass(A)?.to !== lastPass(B)?.to, `${lastPass(A)?.to} vs ${lastPass(B)?.to}`);
+} else {
+  check('the two branches have different results', A.branch.result !== B.branch.result, `${A.branch.result} vs ${B.branch.result}`);
+  const de = Math.hypot(ends[A.id][0] - ends[B.id][0], ends[A.id][1] - ends[B.id][1]);
+  check('different end states: the finishers end ≥ 4 m apart', de >= 4, `${de.toFixed(2)} m`);
+}
 console.log(failed ? `\n${failed} branch check(s) FAILED` : '\nall branch checks passed');
 process.exit(failed ? 1 : 0);
