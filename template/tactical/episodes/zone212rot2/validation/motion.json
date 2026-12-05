@@ -1,0 +1,587 @@
+{
+ "play": "zone212rot2",
+ "hz": 60,
+ "thresholds": {
+  "v_max": 8.0,
+  "pelvis_pop": 60.0,
+  "foot_slide": 0.02,
+  "floor_pen": -0.01,
+  "contact_z": 0.02,
+  "leg_overreach": 0.985,
+  "stiff_knee": 12.0,
+  "bob_min": 0.015,
+  "face_travel": 60.0,
+  "yaw_rate": 600.0,
+  "yaw_rate_frames": 4,
+  "knee_max": 150.0,
+  "knee_hyper": -3.0,
+  "elbow_max": 160.0,
+  "body_gap": 0.42,
+  "ball_jump": 0.6,
+  "palm_gap": 0.05,
+  "gaze": 50.0,
+  "pelvis_low": 0.62
+ },
+ "summary": {
+  "leg_overreach": 5,
+  "foot_slide": 9,
+  "ball_teleport": 1,
+  "palm_gap": 1
+ },
+ "n_defects": 16,
+ "players": {
+  "O1": {
+   "v_max": 0.0,
+   "pelvis_acc_max": [
+    9.0,
+    0.8667
+   ],
+   "pelvis_min_ratio": 0.871,
+   "contacts": 2,
+   "foot_slide_max": 0.0,
+   "floor_min": -0.0,
+   "overreach_frames": 0,
+   "run_support_knee_mean": null,
+   "cadence_moving": null,
+   "yaw_rate_max": 269.0,
+   "knee_flex_range": [
+    50.0,
+    75.4
+   ],
+   "elbow_flex_max": 137.0,
+   "stand_knee_mean": 57.5,
+   "source": "v33-compiled",
+   "palm_gap_p95": 0.012
+  },
+  "O2": {
+   "v_max": 0.0,
+   "pelvis_acc_max": [
+    9.1,
+    7.3667
+   ],
+   "pelvis_min_ratio": 0.884,
+   "contacts": 10,
+   "foot_slide_max": 0.027,
+   "floor_min": -0.0,
+   "overreach_frames": 0,
+   "run_support_knee_mean": null,
+   "cadence_moving": null,
+   "yaw_rate_max": 269.0,
+   "knee_flex_range": [
+    50.6,
+    81.1
+   ],
+   "elbow_flex_max": 139.3,
+   "stand_knee_mean": 58.1,
+   "source": "v33-compiled",
+   "palm_gap_p95": 0.012
+  },
+  "O3": {
+   "v_max": 0.0,
+   "pelvis_acc_max": [
+    9.0,
+    12.6167
+   ],
+   "pelvis_min_ratio": 0.857,
+   "contacts": 11,
+   "foot_slide_max": 0.021,
+   "floor_min": -0.0,
+   "overreach_frames": 0,
+   "run_support_knee_mean": null,
+   "cadence_moving": null,
+   "yaw_rate_max": 274.0,
+   "knee_flex_range": [
+    53.5,
+    85.1
+   ],
+   "elbow_flex_max": 136.9,
+   "stand_knee_mean": 65.8,
+   "source": "v33-compiled",
+   "palm_gap_p95": 0.012
+  },
+  "O4": {
+   "v_max": 0.0,
+   "pelvis_acc_max": [
+    9.1,
+    17.7167
+   ],
+   "pelvis_min_ratio": 0.87,
+   "contacts": 12,
+   "foot_slide_max": 0.017,
+   "floor_min": -0.0,
+   "overreach_frames": 0,
+   "run_support_knee_mean": null,
+   "cadence_moving": null,
+   "yaw_rate_max": 269.0,
+   "knee_flex_range": [
+    55.8,
+    83.3
+   ],
+   "elbow_flex_max": 140.7,
+   "stand_knee_mean": 63.0,
+   "source": "v33-compiled",
+   "palm_gap_p95": 0.012
+  },
+  "O5": {
+   "v_max": 0.0,
+   "pelvis_acc_max": [
+    9.0,
+    14.3167
+   ],
+   "pelvis_min_ratio": 0.881,
+   "contacts": 11,
+   "foot_slide_max": 0.032,
+   "floor_min": -0.0,
+   "overreach_frames": 0,
+   "run_support_knee_mean": null,
+   "cadence_moving": null,
+   "yaw_rate_max": 268.0,
+   "knee_flex_range": [
+    55.8,
+    75.5
+   ],
+   "elbow_flex_max": 140.3,
+   "stand_knee_mean": 60.3,
+   "source": "v33-compiled",
+   "palm_gap_p95": 0.012
+  },
+  "X1": {
+   "v_max": 5.81,
+   "pelvis_acc_max": [
+    24.9,
+    2.2833
+   ],
+   "pelvis_min_ratio": 0.811,
+   "contacts": 52,
+   "foot_slide_max": 0.026,
+   "floor_min": -0.0,
+   "overreach_frames": 1,
+   "run_support_knee_mean": 80.5,
+   "cadence_moving": 4.85,
+   "yaw_rate_max": 377.0,
+   "knee_flex_range": [
+    5.1,
+    121.3
+   ],
+   "elbow_flex_max": 153.0,
+   "stand_knee_mean": 83.3,
+   "source": "v33-compiled"
+  },
+  "X2": {
+   "v_max": 5.81,
+   "pelvis_acc_max": [
+    29.3,
+    4.8333
+   ],
+   "pelvis_min_ratio": 0.811,
+   "contacts": 59,
+   "foot_slide_max": 0.031,
+   "floor_min": -0.0,
+   "overreach_frames": 5,
+   "run_support_knee_mean": 76.3,
+   "cadence_moving": 5.0,
+   "yaw_rate_max": 350.0,
+   "knee_flex_range": [
+    5.1,
+    118.3
+   ],
+   "elbow_flex_max": 153.9,
+   "stand_knee_mean": 80.0,
+   "source": "v33-compiled"
+  },
+  "X3": {
+   "v_max": 5.41,
+   "pelvis_acc_max": [
+    19.6,
+    17.5667
+   ],
+   "pelvis_min_ratio": 0.813,
+   "contacts": 47,
+   "foot_slide_max": 0.016,
+   "floor_min": -0.0,
+   "overreach_frames": 0,
+   "run_support_knee_mean": 77.7,
+   "cadence_moving": 4.88,
+   "yaw_rate_max": 348.0,
+   "knee_flex_range": [
+    36.0,
+    117.5
+   ],
+   "elbow_flex_max": 151.4,
+   "stand_knee_mean": 82.9,
+   "source": "v33-compiled"
+  },
+  "X4": {
+   "v_max": 5.32,
+   "pelvis_acc_max": [
+    23.8,
+    14.15
+   ],
+   "pelvis_min_ratio": 0.818,
+   "contacts": 28,
+   "foot_slide_max": 0.022,
+   "floor_min": -0.0,
+   "overreach_frames": 0,
+   "run_support_knee_mean": 78.0,
+   "cadence_moving": 5.78,
+   "yaw_rate_max": 351.0,
+   "knee_flex_range": [
+    42.7,
+    117.4
+   ],
+   "elbow_flex_max": 154.1,
+   "stand_knee_mean": 81.7,
+   "source": "v33-compiled"
+  },
+  "X5": {
+   "v_max": 5.4,
+   "pelvis_acc_max": [
+    23.1,
+    18.7833
+   ],
+   "pelvis_min_ratio": 0.818,
+   "contacts": 42,
+   "foot_slide_max": 0.025,
+   "floor_min": -0.0,
+   "overreach_frames": 0,
+   "run_support_knee_mean": 78.7,
+   "cadence_moving": 4.88,
+   "yaw_rate_max": 326.0,
+   "knee_flex_range": [
+    48.5,
+    116.7
+   ],
+   "elbow_flex_max": 153.1,
+   "stand_knee_mean": 81.3,
+   "source": "v33-compiled"
+  }
+ },
+ "pair_min": {
+  "O1-O2": [
+   5.735,
+   7.2
+  ],
+  "O1-O3": [
+   6.152,
+   14.35
+  ],
+  "O1-O4": [
+   9,
+   0
+  ],
+  "O1-O5": [
+   9,
+   0
+  ],
+  "O1-X1": [
+   1.238,
+   21.0833
+  ],
+  "O1-X2": [
+   1.206,
+   8.8
+  ],
+  "O1-X3": [
+   4.388,
+   9.05
+  ],
+  "O1-X4": [
+   7.791,
+   15.7167
+  ],
+  "O1-X5": [
+   7.677,
+   19
+  ],
+  "O2-O3": [
+   9,
+   0
+  ],
+  "O2-O4": [
+   5.651,
+   13.2167
+  ],
+  "O2-O5": [
+   9,
+   0
+  ],
+  "O2-X1": [
+   1.046,
+   3.55
+  ],
+  "O2-X2": [
+   5.365,
+   3.6
+  ],
+  "O2-X3": [
+   5.943,
+   3.65
+  ],
+  "O2-X4": [
+   9,
+   0
+  ],
+  "O2-X5": [
+   5.522,
+   17.4333
+  ],
+  "O3-O4": [
+   9,
+   0
+  ],
+  "O3-O5": [
+   5.781,
+   15.5167
+  ],
+  "O3-X1": [
+   5.616,
+   12.8667
+  ],
+  "O3-X2": [
+   1.081,
+   19.5
+  ],
+  "O3-X3": [
+   5.737,
+   19.4
+  ],
+  "O3-X4": [
+   5.626,
+   13.8
+  ],
+  "O3-X5": [
+   9,
+   0
+  ],
+  "O4-O5": [
+   9,
+   0
+  ],
+  "O4-X1": [
+   4.88,
+   6.4
+  ],
+  "O4-X2": [
+   7.571,
+   6.3667
+  ],
+  "O4-X3": [
+   4.408,
+   6.9167
+  ],
+  "O4-X4": [
+   9,
+   0
+  ],
+  "O4-X5": [
+   1.01,
+   6.9333
+  ],
+  "O5-X1": [
+   8.079,
+   14.25
+  ],
+  "O5-X2": [
+   5.294,
+   14.4333
+  ],
+  "O5-X3": [
+   4.417,
+   14.4833
+  ],
+  "O5-X4": [
+   1.031,
+   14.3167
+  ],
+  "O5-X5": [
+   9,
+   0
+  ],
+  "X1-X2": [
+   3.115,
+   1.7167
+  ],
+  "X1-X3": [
+   2.639,
+   10.6
+  ],
+  "X1-X4": [
+   5.647,
+   10.15
+  ],
+  "X1-X5": [
+   4.036,
+   15.1
+  ],
+  "X2-X3": [
+   2.739,
+   2.0667
+  ],
+  "X2-X4": [
+   3.917,
+   18.6667
+  ],
+  "X2-X5": [
+   5.75,
+   18.4833
+  ],
+  "X3-X4": [
+   3.086,
+   13.35
+  ],
+  "X3-X5": [
+   2.529,
+   18.5
+  ],
+  "X4-X5": [
+   4.938,
+   19.2
+  ]
+ },
+ "defects": [
+  {
+   "player": "X2",
+   "t_engine": 4.267,
+   "t_owner": 3.067,
+   "video": [],
+   "kind": "leg_overreach",
+   "value": 0.999,
+   "note": "1 frames, root outruns the stride"
+  },
+  {
+   "player": "X5",
+   "t_engine": 4.383,
+   "t_owner": 3.183,
+   "video": [],
+   "kind": "foot_slide",
+   "value": 0.025,
+   "note": "L toe 4.38-6.37"
+  },
+  {
+   "player": "O2",
+   "t_engine": 4.55,
+   "t_owner": 3.35,
+   "video": [],
+   "kind": "foot_slide",
+   "value": 0.027,
+   "note": "L toe 4.55-10.50"
+  },
+  {
+   "player": "O5",
+   "t_engine": 4.833,
+   "t_owner": 3.633,
+   "video": [],
+   "kind": "foot_slide",
+   "value": 0.032,
+   "note": "R toe 4.83-9.20"
+  },
+  {
+   "player": "X2",
+   "t_engine": 7.033,
+   "t_owner": 5.833,
+   "video": [],
+   "kind": "leg_overreach",
+   "value": 0.999,
+   "note": "2 frames, root outruns the stride"
+  },
+  {
+   "player": "O3",
+   "t_engine": 7.15,
+   "t_owner": 5.95,
+   "video": [],
+   "kind": "foot_slide",
+   "value": 0.02,
+   "note": "L toe 7.15-12.97"
+  },
+  {
+   "player": "X4",
+   "t_engine": 9.133,
+   "t_owner": 7.933,
+   "video": [],
+   "kind": "foot_slide",
+   "value": 0.022,
+   "note": "L toe 9.13-9.98"
+  },
+  {
+   "player": "X2",
+   "t_engine": 10.083,
+   "t_owner": 8.883,
+   "video": [],
+   "kind": "foot_slide",
+   "value": 0.02,
+   "note": "R toe 10.08-10.82"
+  },
+  {
+   "player": "X1",
+   "t_engine": 10.717,
+   "t_owner": 9.517,
+   "video": [],
+   "kind": "foot_slide",
+   "value": 0.026,
+   "note": "R toe 10.72-12.98"
+  },
+  {
+   "player": "X2",
+   "t_engine": 10.917,
+   "t_owner": 9.717,
+   "video": [],
+   "kind": "foot_slide",
+   "value": 0.031,
+   "note": "R toe 10.92-12.83"
+  },
+  {
+   "player": "O3",
+   "t_engine": 13.083,
+   "t_owner": 11.883,
+   "video": [],
+   "kind": "foot_slide",
+   "value": 0.021,
+   "note": "L toe 13.08-17.28"
+  },
+  {
+   "player": "X2",
+   "t_engine": 13.383,
+   "t_owner": 12.183,
+   "video": [],
+   "kind": "leg_overreach",
+   "value": 0.996,
+   "note": "1 frames, root outruns the stride"
+  },
+  {
+   "player": "X1",
+   "t_engine": 13.483,
+   "t_owner": 12.283,
+   "video": [],
+   "kind": "leg_overreach",
+   "value": 0.999,
+   "note": "1 frames, root outruns the stride"
+  },
+  {
+   "player": "X2",
+   "t_engine": 17.333,
+   "t_owner": 16.133,
+   "video": [],
+   "kind": "leg_overreach",
+   "value": 0.997,
+   "note": "1 frames, root outruns the stride"
+  },
+  {
+   "player": "ball",
+   "t_engine": 21.083,
+   "t_owner": 19.883,
+   "video": [],
+   "kind": "ball_teleport",
+   "value": 0.852,
+   "note": ""
+  },
+  {
+   "player": "O1",
+   "t_engine": 21.083,
+   "t_owner": 19.883,
+   "video": [],
+   "kind": "palm_gap",
+   "value": 0.678,
+   "note": "1 frames"
+  }
+ ]
+}

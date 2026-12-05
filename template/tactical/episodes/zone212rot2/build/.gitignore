@@ -1,0 +1,6 @@
+# regenerable renders (delivered copies live in project files)
+*.mp4
+*.log
+*.jpg
+status.txt
+parts.txt

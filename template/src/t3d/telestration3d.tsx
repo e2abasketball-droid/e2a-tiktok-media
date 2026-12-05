@@ -32,7 +32,12 @@ export type TeleOv =
   /** 2026-11-21 (BLOB V2, brief VFX 02 + 08): ONE screen annotation = floor stencil under the screener's feet with a
    *  facing arrow toward the defender he screens, a circled screen number and a plated floor label ("O2 SCREENS X5").
    *  Nothing is drawn before `plantAt` (play time of the two-foot plant); the stencil pops and pulses once from there. */
-  | {type: 'screenTag'; player: string; vs: string; n: number; label: string; plantAt: number; yaw?: number; labelOffset?: V2; size?: number};
+  | {type: 'screenTag'; player: string; vs: string; n: number; label: string; plantAt: number; yaw?: number; labelOffset?: V2; size?: number}
+  /** 2026-12-05 (2-1-2 rotations V2, E2A_ZoneFormationReveal): the defence's lines read as groups on the floor. Each group
+   *  (two players = a soft stadium band between them, one player = a disc) follows the REAL player positions every frame
+   *  (posAt, so it stretches and travels with the rotation) and carries a plated floor number (2 / 1 / 2) on the camera-left
+   *  side. Groups pop in one after the other (stagger s). Nothing is screen-fixed. */
+  | {type: 'formation'; groups: {ids: string[]; label: string; labelOffset?: V2}[]; stagger?: number; yaw?: number; color?: string; band?: number; labelSize?: number};
 
 const radial = (() => {
   let t: THREE.Texture | null = null;
@@ -126,6 +131,31 @@ export const yawAxes = (yawDeg: number): {right: V2; up: V2} => {
   return {right: [-Math.cos(y), -Math.sin(y)], up: fwd};
 };
 
+const stadiumTex = (() => {
+  const cache = new Map<number, THREE.Texture>();
+  return (aspect: number) => {
+    const k = Math.max(1, Math.round(aspect * 4) / 4);
+    const hit = cache.get(k);
+    if (hit) return hit;
+    const H = 128;
+    const c = document.createElement('canvas');
+    c.width = Math.round(H * k);
+    c.height = H;
+    const g = c.getContext('2d')!;
+    g.beginPath();
+    g.roundRect(6, 6, c.width - 12, H - 12, (H - 12) / 2);
+    g.fillStyle = 'rgba(255,255,255,0.22)';
+    g.fill();
+    g.lineWidth = 7;
+    g.strokeStyle = 'rgba(255,255,255,1)';
+    g.stroke();
+    const t = new THREE.CanvasTexture(c);
+    t.anisotropy = 8;
+    cache.set(k, t);
+    return t;
+  };
+})();
+
 const at2 = (play: Play, pt: number, player?: string, at?: V2): V2 => (player ? posAt(play.tracks[player], clamp(pt, 0, play.duration)) : at ?? [0, 1.575]);
 
 export const Telestration3D: React.FC<{play: Play; pt: number; o: TeleOv & {age: number; dur: number}; a: number}> = ({play, pt, o, a}) => {
@@ -194,6 +224,43 @@ export const Telestration3D: React.FC<{play: Play; pt: number; o: TeleOv & {age:
       const ws = w * rev;
       const cc: V2 = [c[0] - right[0] * (w - ws) / 2, c[1] - right[1] * (w - ws) / 2];
       return <mesh geometry={floorQuad(cc, right, up, Math.max(0.01, ws), h, 0.021, Math.max(0.001, rev))} material={flat('#FFFFFF', 0.95 * a, t.tex)} />;
+    }
+    case 'formation': {
+      const col = o.color ?? '#C9A24D';
+      const bw = o.band ?? 1.35;
+      const {right} = yawAxes(o.yaw ?? 90);
+      return (
+        <group>
+          {o.groups.map((gr, i) => {
+            const u = eo((o.age - i * (o.stagger ?? 0.14)) / 0.3);
+            if (u <= 0) return null;
+            const ps = gr.ids.map((id) => at2(play, pt, id));
+            const c: V2 = [ps.reduce((s, q) => s + q[0], 0) / ps.length, ps.reduce((s, q) => s + q[1], 0) / ps.length];
+            let dir: V2 = [1, 0];
+            let L = 0;
+            if (ps.length > 1) {
+              const dx = ps[ps.length - 1][0] - ps[0][0];
+              const dy = ps[ps.length - 1][1] - ps[0][1];
+              L = Math.hypot(dx, dy);
+              dir = L > 1e-3 ? [dx / L, dy / L] : dir;
+            }
+            const len = (L + bw) * (0.85 + 0.15 * u);
+            const h = bw * (0.85 + 0.15 * u);
+            const up: V2 = [-dir[1], dir[0]];
+            const off = gr.labelOffset ?? [-right[0] * (bw * 0.5 + 0.75), -right[1] * (bw * 0.5 + 0.75)];
+            const lc: V2 = [c[0] + off[0], c[1] + off[1]];
+            const t = textTex(gr.label, col, true);
+            const lh = (o.labelSize ?? 1.05) * (0.8 + 0.2 * u);
+            const ax = yawAxes(o.yaw ?? 90);
+            return (
+              <group key={i}>
+                <mesh geometry={floorQuad(c, dir, up, len, h, 0.014)} material={flat(col, 0.9 * u * a, stadiumTex(len / h))} />
+                <mesh geometry={floorQuad(lc, ax.right, ax.up, lh * t.aspect, lh, 0.022)} material={flat('#FFFFFF', 0.95 * u * a, t.tex)} />
+              </group>
+            );
+          })}
+        </group>
+      );
     }
     case 'ballTrail': {
       const f = sample(play, pt).ball;

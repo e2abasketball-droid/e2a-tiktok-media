@@ -1,0 +1,48 @@
+{
+ "A": {
+  "voice_s": 20.54,
+  "line_start": {
+   "hookA": 0.3,
+   "corner1": 3.495,
+   "wing": 8.883,
+   "corner2": 12.821,
+   "reverse": 16.486
+  },
+  "last_end": 19.926
+ },
+ "release": [
+  0.85,
+  3.325,
+  6.155,
+  7.205,
+  8.623,
+  12.561,
+  14.264,
+  16.386,
+  17.516,
+  18.926
+ ],
+ "end_min": 21.076,
+ "B": {
+  "voice_s": 20.54,
+  "line_start": {
+   "hookB": 0.3,
+   "corner1": 3.495,
+   "wing": 8.883,
+   "corner2": 12.821,
+   "reverse": 16.486
+  },
+  "last_end": 19.926
+ },
+ "C": {
+  "voice_s": 20.54,
+  "line_start": {
+   "hookC": 0.3,
+   "corner1": 3.495,
+   "wing": 8.883,
+   "corner2": 12.821,
+   "reverse": 16.486
+  },
+  "last_end": 19.926
+ }
+}
