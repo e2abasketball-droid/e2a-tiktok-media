@@ -1,0 +1,46 @@
+{
+  "photo": "/home/user/work1922/restored/E2A_1922_restored_working.png",
+  "fps": 30,
+  "duration": 7.0,
+  "t_land": 4.0,
+  "t_live": 4.7,
+  "start_view_scale": 1.15,
+  "sheet_label": [
+    "LA JORNADA DEPORTIVA  ·  No. 91  ·  15 DECEMBER 1922",
+    "Europa vs Laietà, Barcelona, 8 December 1922  ·  Editorial archival presentation, not the original page layout"
+  ],
+  "final_view": {
+    "width_frac": 0.97,
+    "cx": 0.5,
+    "cy": 0.5
+  },
+  "ground": {
+    "y0": 0.5,
+    "far": 0.0,
+    "d0": 0.22,
+    "d1": 1.0,
+    "feather": 0.006
+  },
+  "objects": "objects_1922.json",
+  "object_feather_px": 1.6,
+  "live": {
+    "push": 0.045,
+    "drift": [
+      -0.012,
+      -0.006
+    ],
+    "parallax_px": 7.0,
+    "parallax_dir": [
+      1.0,
+      0.18
+    ]
+  },
+  "grain": 0.016,
+  "crf": 17,
+  "push_bezier": [
+    0.7,
+    0.0,
+    0.35,
+    1.0
+  ]
+}

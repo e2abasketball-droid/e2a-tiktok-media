@@ -1,0 +1,12 @@
+{
+  "photo": "/home/user/work1922/restored/placeholder_restored.png",
+  "fps": 30, "start_view_scale": 1.15, "duration": 7.0, "t_land": 4.0, "t_live": 4.7,
+  "sheet_label": ["LA JORNADA DEPORTIVA  ·  No. 91  ·  BARCELONA, 15 DECEMBER 1922",
+                  "Archival presentation by E2A Sports. Photograph reproduced from the published page; layout is not the original page."],
+  "final_view": {"width_frac": 0.96, "cx": 0.5, "cy": 0.5},
+  "layers": [
+    {"name": "background", "depth": 0.0, "polygon": [[0,0],[1,0],[1,0.42],[0,0.42]]},
+    {"name": "players", "depth": 1.0, "polygon": [[0.15,0.5],[0.65,0.5],[0.65,0.75],[0.15,0.75]]}
+  ],
+  "live": {"push": 0.03, "drift": [0.004, -0.002], "parallax_px": 5.0, "parallax_dir": [1.0, 0.25]}
+}
