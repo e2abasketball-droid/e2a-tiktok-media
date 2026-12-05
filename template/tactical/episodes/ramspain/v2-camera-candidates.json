@@ -1,0 +1,58 @@
+{
+ "A": [
+  "A  HIGH CENTRAL MIDCOURT",
+  {
+   "target": [
+    0,
+    5.0,
+    0.6
+   ],
+   "dist": 21.75,
+   "pitch": 48,
+   "yaw": 0,
+   "fov": 60
+  }
+ ],
+ "B": [
+  "B  OFFSET HIGH MIDCOURT",
+  {
+   "target": [
+    0,
+    5.0,
+    0.6
+   ],
+   "dist": 19,
+   "pitch": 48,
+   "yaw": -6,
+   "fov": 70
+  }
+ ],
+ "C": [
+  "C  HIGHER OVERVIEW",
+  {
+   "target": [
+    0,
+    5.0,
+    0.6
+   ],
+   "dist": 22.5,
+   "pitch": 36,
+   "yaw": 0,
+   "fov": 60
+  }
+ ],
+ "D": [
+  "D  OPTIMISED HYBRID",
+  {
+   "target": [
+    0,
+    4.6,
+    0.6
+   ],
+   "dist": 18,
+   "pitch": 44,
+   "yaw": 0,
+   "fov": 70
+  }
+ ]
+}
