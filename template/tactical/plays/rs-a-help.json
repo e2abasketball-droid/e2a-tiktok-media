@@ -1,0 +1,1380 @@
+{
+ "id": "rs-a-help",
+ "title": "RAM Spain PnR Skip - READ 1: X2 helps on the roll -> skip pass -> corner three",
+ "duration": 9.0,
+ "squareUp": true,
+ "catchV2": 2,
+ "handBallClear": true,
+ "v33": "compile",
+ "realism": 3,
+ "v4": true,
+ "motionTune": {
+  "capLeg": 0.93
+ },
+ "kitSet": "iqfull",
+ "garment": "straps",
+ "v33look": 2,
+ "v33shotRecover": "relaxed",
+ "v33arms2": true,
+ "screens": [],
+ "concept": "ram-spain-pnr-skip",
+ "source": "Third-party reel 'Barcelona Ram Spain PNR Skip' (EuroLeague footage + 2 diagrams, analysed only, never reused); E2A didactic reconstruction; FIBA court (3-pt 6.75 m, corner 6.60 m).",
+ "players": [
+  {
+   "id": "O1",
+   "team": "O",
+   "role": "Ball handler: brings it in, uses the ball screen, attacks the RIGHT wing, reads the low man"
+  },
+  {
+   "id": "O2",
+   "team": "O",
+   "role": "RAM screener for O5, then relocates to the LEFT corner (weak-side shooter)"
+  },
+  {
+   "id": "O3",
+   "team": "O",
+   "role": "Spain back-screener: flashes to the free-throw line, back-screens X5, pops to the right slot"
+  },
+  {
+   "id": "O4",
+   "team": "O",
+   "role": "Strong-side spacer: right corner"
+  },
+  {
+   "id": "O5",
+   "team": "O",
+   "role": "Uses the RAM, sets the ball screen high, rolls behind the back screen"
+  },
+  {
+   "id": "X1",
+   "team": "X",
+   "role": "On the ball: hit by the ball screen, trails over the top",
+   "guards": "O1"
+  },
+  {
+   "id": "X2",
+   "team": "X",
+   "role": "On O2: weak-side LOW MAN, the help decision (helps = A / stays = B)",
+   "guards": "O2"
+  },
+  {
+   "id": "X3",
+   "team": "X",
+   "role": "On the back-screener O3: stays attached, follows the pop",
+   "guards": "O3"
+  },
+  {
+   "id": "X4",
+   "team": "X",
+   "role": "On O4: strong-side corner, one pass away, stays",
+   "guards": "O4"
+  },
+  {
+   "id": "X5",
+   "team": "X",
+   "role": "On O5: caught by the RAM (forced into a drop), then back-screened by O3",
+   "guards": "O5"
+  }
+ ],
+ "tracks": {
+  "O1": [
+   [
+    0.0,
+    4.4,
+    11.0,
+    "fly"
+   ],
+   [
+    0.6,
+    3.8,
+    10.85
+   ],
+   [
+    1.4,
+    3.05,
+    10.6
+   ],
+   [
+    2.2,
+    2.55,
+    10.45
+   ],
+   [
+    2.7,
+    2.3,
+    10.4
+   ],
+   [
+    3.0,
+    2.0,
+    10.38
+   ],
+   [
+    3.3,
+    1.2,
+    10.42
+   ],
+   [
+    3.6,
+    -0.2,
+    10.35
+   ],
+   [
+    3.9,
+    -1.55,
+    9.9
+   ],
+   [
+    4.2,
+    -2.8,
+    8.95
+   ],
+   [
+    4.4,
+    -3.5,
+    8.25
+   ],
+   [
+    4.75,
+    -4.35,
+    7.2
+   ],
+   [
+    4.98,
+    -4.58,
+    6.9
+   ],
+   [
+    9.0,
+    -4.6,
+    6.88
+   ]
+  ],
+  "O2": [
+   [
+    0.0,
+    5.4,
+    6.9,
+    "fly"
+   ],
+   [
+    0.3,
+    5.1,
+    6.3
+   ],
+   [
+    0.6,
+    4.4,
+    5.3
+   ],
+   [
+    0.85,
+    3.75,
+    4.5
+   ],
+   [
+    1.05,
+    3.38,
+    4.14
+   ],
+   [
+    1.2,
+    3.25,
+    4.05
+   ],
+   [
+    1.8,
+    3.25,
+    4.05
+   ],
+   [
+    1.92,
+    3.35,
+    4.06
+   ],
+   [
+    2.05,
+    3.62,
+    4.04
+   ],
+   [
+    2.2,
+    4.05,
+    3.85
+   ],
+   [
+    2.4,
+    4.6,
+    3.4
+   ],
+   [
+    2.65,
+    5.35,
+    2.65
+   ],
+   [
+    3.15,
+    6.5,
+    1.75
+   ],
+   [
+    3.6,
+    6.95,
+    1.38
+   ],
+   [
+    3.8,
+    7.0,
+    1.35
+   ],
+   [
+    4.4,
+    7.0,
+    1.35
+   ],
+   [
+    9.0,
+    7.0,
+    1.35
+   ]
+  ],
+  "O5": [
+   [
+    0.0,
+    4.4,
+    1.9,
+    "fly"
+   ],
+   [
+    1.0,
+    4.45,
+    1.95
+   ],
+   [
+    1.25,
+    4.38,
+    2.55
+   ],
+   [
+    1.5,
+    4.05,
+    3.65
+   ],
+   [
+    1.7,
+    3.65,
+    4.7
+   ],
+   [
+    2.0,
+    2.9,
+    5.9
+   ],
+   [
+    2.35,
+    1.95,
+    7.3
+   ],
+   [
+    2.7,
+    1.05,
+    8.6
+   ],
+   [
+    2.92,
+    0.62,
+    9.3
+   ],
+   [
+    3.05,
+    0.55,
+    9.4
+   ],
+   [
+    3.5,
+    0.55,
+    9.4
+   ],
+   [
+    3.65,
+    0.53,
+    9.3
+   ],
+   [
+    3.8,
+    0.52,
+    9.05
+   ],
+   [
+    4.0,
+    0.5,
+    8.5
+   ],
+   [
+    4.2,
+    0.5,
+    7.75
+   ],
+   [
+    4.4,
+    0.5,
+    6.95
+   ],
+   [
+    4.65,
+    0.5,
+    5.95
+   ],
+   [
+    4.95,
+    0.46,
+    5.02
+   ],
+   [
+    5.3,
+    0.4,
+    4.35
+   ],
+   [
+    5.7,
+    0.36,
+    4.1
+   ],
+   [
+    9.0,
+    0.36,
+    4.08
+   ]
+  ],
+  "O3": [
+   [
+    0.0,
+    -3.1,
+    2.2,
+    "fly"
+   ],
+   [
+    1.5,
+    -3.1,
+    2.25
+   ],
+   [
+    1.9,
+    -2.6,
+    2.9
+   ],
+   [
+    2.4,
+    -1.6,
+    4.0
+   ],
+   [
+    2.9,
+    -0.85,
+    5.3
+   ],
+   [
+    3.3,
+    -0.62,
+    6.0
+   ],
+   [
+    3.65,
+    -0.7,
+    6.6
+   ],
+   [
+    3.88,
+    -0.75,
+    6.8
+   ],
+   [
+    4.4,
+    -0.75,
+    6.8
+   ],
+   [
+    4.5,
+    -0.8,
+    6.85
+   ],
+   [
+    4.8,
+    -1.5,
+    7.6
+   ],
+   [
+    5.1,
+    -2.1,
+    8.3
+   ],
+   [
+    5.4,
+    -2.35,
+    8.55
+   ],
+   [
+    9.0,
+    -2.35,
+    8.55
+   ]
+  ],
+  "O4": [
+   [
+    0.0,
+    -3.4,
+    5.6,
+    "fly"
+   ],
+   [
+    1.0,
+    -3.5,
+    5.5
+   ],
+   [
+    1.6,
+    -4.3,
+    4.6
+   ],
+   [
+    2.2,
+    -5.6,
+    3.2
+   ],
+   [
+    2.7,
+    -6.6,
+    2.0
+   ],
+   [
+    3.1,
+    -6.95,
+    1.45
+   ],
+   [
+    4.4,
+    -6.95,
+    1.45
+   ],
+   [
+    9.0,
+    -6.95,
+    1.45
+   ]
+  ],
+  "X1": [
+   [
+    0.0,
+    3.85,
+    10.2,
+    "fly"
+   ],
+   [
+    0.6,
+    3.3,
+    10.05
+   ],
+   [
+    1.4,
+    2.6,
+    9.8
+   ],
+   [
+    2.2,
+    2.1,
+    9.65
+   ],
+   [
+    2.7,
+    1.9,
+    9.62
+   ],
+   [
+    3.0,
+    1.65,
+    9.62
+   ],
+   [
+    3.25,
+    1.12,
+    9.66
+   ],
+   [
+    3.55,
+    1.05,
+    9.72
+   ],
+   [
+    3.75,
+    0.85,
+    10.15
+   ],
+   [
+    3.95,
+    0.15,
+    10.42
+   ],
+   [
+    4.2,
+    -1.0,
+    10.05
+   ],
+   [
+    4.4,
+    -1.95,
+    9.45
+   ],
+   [
+    4.7,
+    -3.0,
+    8.55
+   ],
+   [
+    5.0,
+    -3.5,
+    8.05
+   ],
+   [
+    5.3,
+    -3.65,
+    7.85
+   ],
+   [
+    9.0,
+    -3.65,
+    7.85
+   ]
+  ],
+  "X2": [
+   [
+    0.0,
+    4.55,
+    6.2,
+    "fly"
+   ],
+   [
+    0.3,
+    4.3,
+    5.85
+   ],
+   [
+    0.6,
+    3.55,
+    5.0
+   ],
+   [
+    0.9,
+    2.75,
+    4.5
+   ],
+   [
+    1.15,
+    2.5,
+    4.4
+   ],
+   [
+    1.8,
+    2.5,
+    4.4
+   ],
+   [
+    2.0,
+    2.75,
+    4.3
+   ],
+   [
+    2.6,
+    3.6,
+    3.6
+   ],
+   [
+    3.2,
+    4.3,
+    2.9
+   ],
+   [
+    3.7,
+    4.55,
+    2.55
+   ],
+   [
+    4.4,
+    4.6,
+    2.45
+   ],
+   [
+    4.65,
+    3.9,
+    2.75
+   ],
+   [
+    4.95,
+    2.75,
+    3.1
+   ],
+   [
+    5.3,
+    1.45,
+    3.45
+   ],
+   [
+    5.6,
+    1.4,
+    3.45
+   ],
+   [
+    5.95,
+    2.55,
+    2.95
+   ],
+   [
+    6.3,
+    3.85,
+    2.45
+   ],
+   [
+    6.65,
+    4.95,
+    2.05
+   ],
+   [
+    6.95,
+    5.65,
+    1.8
+   ],
+   [
+    7.4,
+    5.85,
+    1.74
+   ],
+   [
+    9.0,
+    5.85,
+    1.74
+   ]
+  ],
+  "X5": [
+   [
+    0.0,
+    3.7,
+    2.3,
+    "fly"
+   ],
+   [
+    1.0,
+    3.72,
+    2.4
+   ],
+   [
+    1.3,
+    3.62,
+    2.95
+   ],
+   [
+    1.52,
+    3.42,
+    3.42
+   ],
+   [
+    1.85,
+    3.3,
+    3.5
+   ],
+   [
+    2.0,
+    2.95,
+    3.55
+   ],
+   [
+    2.2,
+    2.4,
+    3.85
+   ],
+   [
+    2.5,
+    1.75,
+    5.0
+   ],
+   [
+    2.9,
+    1.25,
+    6.4
+   ],
+   [
+    3.3,
+    0.92,
+    7.3
+   ],
+   [
+    3.6,
+    0.1,
+    7.55
+   ],
+   [
+    3.9,
+    -0.82,
+    7.55
+   ],
+   [
+    4.05,
+    -0.98,
+    7.47
+   ],
+   [
+    4.4,
+    -1.0,
+    7.45
+   ],
+   [
+    4.48,
+    -0.92,
+    7.52
+   ],
+   [
+    4.66,
+    -0.5,
+    7.76
+   ],
+   [
+    4.85,
+    -0.02,
+    7.58
+   ],
+   [
+    5.05,
+    0.22,
+    6.95
+   ],
+   [
+    5.25,
+    0.1,
+    6.0
+   ],
+   [
+    5.6,
+    -0.3,
+    5.15
+   ],
+   [
+    6.0,
+    -0.42,
+    4.9
+   ],
+   [
+    9.0,
+    -0.42,
+    4.9
+   ]
+  ],
+  "X3": [
+   [
+    0.0,
+    -2.4,
+    2.7,
+    "fly"
+   ],
+   [
+    1.5,
+    -2.4,
+    2.75
+   ],
+   [
+    1.9,
+    -2.05,
+    2.6
+   ],
+   [
+    2.4,
+    -1.4,
+    3.4
+   ],
+   [
+    2.9,
+    -0.95,
+    4.55
+   ],
+   [
+    3.3,
+    -1.1,
+    5.3
+   ],
+   [
+    3.85,
+    -1.45,
+    5.85
+   ],
+   [
+    4.4,
+    -1.6,
+    6.0
+   ],
+   [
+    4.8,
+    -2.05,
+    6.95
+   ],
+   [
+    5.1,
+    -2.3,
+    7.45
+   ],
+   [
+    5.4,
+    -2.25,
+    7.75
+   ],
+   [
+    9.0,
+    -2.25,
+    7.75
+   ]
+  ],
+  "X4": [
+   [
+    0.0,
+    -2.7,
+    4.9,
+    "fly"
+   ],
+   [
+    1.0,
+    -2.75,
+    4.85
+   ],
+   [
+    1.6,
+    -3.4,
+    4.15
+   ],
+   [
+    2.2,
+    -4.6,
+    3.0
+   ],
+   [
+    2.7,
+    -5.5,
+    2.25
+   ],
+   [
+    3.2,
+    -5.7,
+    2.05
+   ],
+   [
+    4.4,
+    -5.7,
+    2.05
+   ],
+   [
+    9.0,
+    -5.7,
+    2.05
+   ]
+  ]
+ },
+ "ball": [
+  {
+   "type": "hold",
+   "player": "O1",
+   "from": 0,
+   "to": 4.57,
+   "dribble": true
+  },
+  {
+   "type": "hold",
+   "player": "O1",
+   "from": 4.57,
+   "to": 5.0
+  },
+  {
+   "type": "pass",
+   "from": "O1",
+   "to": "O2",
+   "t0": 5.0,
+   "t1": 6.05,
+   "style": "overhead",
+   "eyes": 0.4,
+   "phased": true,
+   "arc": 3.1
+  },
+  {
+   "type": "hold",
+   "player": "O2",
+   "from": 6.05,
+   "to": 6.68
+  },
+  {
+   "type": "shot",
+   "player": "O2",
+   "t0": 6.68,
+   "t1": 7.75,
+   "make": true,
+   "three": true
+  }
+ ],
+ "marks": {
+  "start": 0.0,
+  "ram": 1.22,
+  "ramhit": 1.6,
+  "ramoff": 1.8,
+  "relocate": 1.85,
+  "ballscreen": 3.05,
+  "screenhit": 3.3,
+  "roll": 3.52,
+  "backscreen": 3.9,
+  "backhit": 4.15,
+  "decide": 4.4,
+  "tag": 5.3,
+  "pass": 5.0,
+  "catch": 6.05,
+  "release": 6.68,
+  "make": 7.75,
+  "end": 9.0
+ },
+ "actions": {
+  "O1": [
+   {
+    "type": "face",
+    "from": 3.85,
+    "to": 4.35,
+    "face": "O5"
+   },
+   {
+    "type": "face",
+    "from": 4.45,
+    "to": 5.2,
+    "face": "O2"
+   },
+   {
+    "type": "face",
+    "from": 5.25,
+    "to": 9.0,
+    "face": "ball"
+   }
+  ],
+  "O2": [
+   {
+    "type": "face",
+    "from": 0.0,
+    "to": 0.7,
+    "face": "ball"
+   },
+   {
+    "type": "screen",
+    "from": 1.22,
+    "to": 1.8,
+    "face": "X5"
+   },
+   {
+    "type": "face",
+    "from": 1.85,
+    "to": 4.4,
+    "face": "ball"
+   },
+   {
+    "type": "catchReady",
+    "from": 5.45,
+    "to": 6.05,
+    "face": "O1"
+   },
+   {
+    "type": "face",
+    "from": 6.109999999999999,
+    "to": 7.75,
+    "face": "rim"
+   },
+   {
+    "type": "celebrate",
+    "from": 8.0,
+    "to": 8.7
+   }
+  ],
+  "O3": [
+   {
+    "type": "face",
+    "from": 0.0,
+    "to": 3.6,
+    "face": "ball"
+   },
+   {
+    "type": "screen",
+    "from": 3.9,
+    "to": 4.45,
+    "face": "X5"
+   },
+   {
+    "type": "face",
+    "from": 4.5,
+    "to": 9.0,
+    "face": "ball"
+   }
+  ],
+  "O4": [
+   {
+    "type": "face",
+    "from": 0.0,
+    "to": 9.0,
+    "face": "ball"
+   }
+  ],
+  "O5": [
+   {
+    "type": "face",
+    "from": 0.0,
+    "to": 1.0,
+    "face": "ball"
+   },
+   {
+    "type": "screen",
+    "from": 3.06,
+    "to": 3.5,
+    "face": "X1"
+   },
+   {
+    "type": "roll",
+    "from": 3.52,
+    "to": 4.6,
+    "face": "O1"
+   },
+   {
+    "type": "seal",
+    "from": 5.3,
+    "to": 6.4,
+    "face": "X2"
+   },
+   {
+    "type": "face",
+    "from": 6.45,
+    "to": 9.0,
+    "face": "ball"
+   }
+  ],
+  "X1": [
+   {
+    "type": "stance",
+    "from": 0.0,
+    "to": 3.2,
+    "face": "O1"
+   },
+   {
+    "type": "bump",
+    "from": 3.25,
+    "to": 3.55
+   },
+   {
+    "type": "stance",
+    "from": 3.62,
+    "to": 9.0,
+    "face": "O1"
+   }
+  ],
+  "X2": [
+   {
+    "type": "stance",
+    "from": 0.0,
+    "to": 0.95,
+    "face": "O2"
+   },
+   {
+    "type": "stance",
+    "from": 1.0,
+    "to": 1.8,
+    "face": "O5"
+   },
+   {
+    "type": "stance",
+    "from": 1.9,
+    "to": 4.38,
+    "face": "ball"
+   },
+   {
+    "type": "stance",
+    "from": 4.42,
+    "to": 5.55,
+    "face": "O5"
+   },
+   {
+    "type": "closeout",
+    "from": 5.62,
+    "to": 6.65,
+    "face": "O2"
+   },
+   {
+    "type": "contest",
+    "from": 6.66,
+    "to": 7.2,
+    "face": "O2"
+   },
+   {
+    "type": "stance",
+    "from": 7.3,
+    "to": 9.0,
+    "face": "ball"
+   }
+  ],
+  "X3": [
+   {
+    "type": "stance",
+    "from": 0.0,
+    "to": 9.0,
+    "face": "O3"
+   }
+  ],
+  "X4": [
+   {
+    "type": "stance",
+    "from": 0.0,
+    "to": 2.75,
+    "face": "O4"
+   },
+   {
+    "type": "stance",
+    "from": 2.8,
+    "to": 9.0,
+    "face": "ball"
+   }
+  ],
+  "X5": [
+   {
+    "type": "stance",
+    "from": 0.0,
+    "to": 1.45,
+    "face": "O5"
+   },
+   {
+    "type": "bump",
+    "from": 1.5,
+    "to": 1.85,
+    "face": "O2"
+   },
+   {
+    "type": "stance",
+    "from": 1.9,
+    "to": 4.0,
+    "face": "O1"
+   },
+   {
+    "type": "bump",
+    "from": 4.05,
+    "to": 4.45,
+    "face": "O3"
+   },
+   {
+    "type": "stance",
+    "from": 4.5,
+    "to": 9.0,
+    "face": "O5"
+   }
+  ]
+ },
+ "v33extra": {
+  "O5": [
+   {
+    "k": "look",
+    "t": 0.6,
+    "at": "O2",
+    "b": 0.2
+   },
+   {
+    "k": "burst",
+    "t": 1.28,
+    "side": 1,
+    "wide": 0.3
+   },
+   {
+    "k": "look",
+    "t": 2.2,
+    "at": "X1",
+    "b": 0.2
+   },
+   {
+    "k": "burst",
+    "t": 3.54,
+    "side": 0,
+    "wide": 0.3
+   },
+   {
+    "k": "look",
+    "t": 3.95,
+    "at": "O1",
+    "b": 0.2
+   }
+  ],
+  "O1": [
+   {
+    "k": "look",
+    "t": 0.4,
+    "at": "X1",
+    "b": 0.2
+   },
+   {
+    "k": "burst",
+    "t": 3.22,
+    "side": 1,
+    "wide": 0.3
+   },
+   {
+    "k": "look",
+    "t": 4.15,
+    "at": "X2",
+    "b": 0.2
+   },
+   {
+    "k": "look",
+    "t": 4.62,
+    "at": "O2",
+    "b": 0.2
+   }
+  ],
+  "O2": [
+   {
+    "k": "look",
+    "t": 0.85,
+    "at": "X5",
+    "b": 0.2
+   },
+   {
+    "k": "look",
+    "t": 2.6,
+    "at": "O1",
+    "b": 0.2
+   },
+   {
+    "k": "look",
+    "t": 4.9,
+    "at": "O1",
+    "b": 0.2
+   }
+  ],
+  "O3": [
+   {
+    "k": "look",
+    "t": 3.55,
+    "at": "X5",
+    "b": 0.2
+   }
+  ],
+  "X5": [
+   {
+    "k": "look",
+    "t": 1.2,
+    "at": "O5",
+    "b": 0.15
+   },
+   {
+    "k": "look",
+    "t": 2.4,
+    "at": "O1",
+    "b": 0.15
+   },
+   {
+    "k": "look",
+    "t": 4.5,
+    "at": "O5",
+    "b": 0.15
+   }
+  ],
+  "X2": [
+   {
+    "k": "look",
+    "t": 1.0,
+    "at": "O5",
+    "b": 0.2
+   },
+   {
+    "k": "look",
+    "t": 2.4,
+    "at": "O2",
+    "b": 0.2
+   },
+   {
+    "k": "look",
+    "t": 4.0,
+    "at": "O5",
+    "b": 0.2
+   }
+  ]
+ },
+ "claims": [
+  {
+   "type": "near",
+   "a": "O2",
+   "b": "X5",
+   "at": "ramhit",
+   "max": 0.8,
+   "says": "the RAM screen frees the big"
+  },
+  {
+   "type": "near",
+   "a": "O5",
+   "b": "X1",
+   "at": "screenhit",
+   "max": 0.75,
+   "says": "the big sets the pick"
+  },
+  {
+   "type": "near",
+   "a": "O3",
+   "b": "X5",
+   "at": "backhit",
+   "max": 0.8,
+   "says": "a second player back-screens the roller's defender"
+  },
+  {
+   "type": "far",
+   "a": "X5",
+   "b": "O5",
+   "at": "decide",
+   "min": 1.5,
+   "says": "the roller is ahead of his defender at the decision"
+  },
+  {
+   "type": "far",
+   "a": "X2",
+   "b": "O2",
+   "at": "pass",
+   "min": 3.0,
+   "says": "If the corner defender helps stop the roll"
+  },
+  {
+   "type": "near",
+   "a": "X2",
+   "b": "O5",
+   "at": "tag",
+   "max": 1.6,
+   "says": "the corner defender helps on the roll"
+  },
+  {
+   "type": "open",
+   "player": "O2",
+   "at": "release",
+   "min": 1.8,
+   "says": "the skip pass finds the open shooter"
+  },
+  {
+   "type": "behind_arc",
+   "player": "O2",
+   "at": "release",
+   "says": "Catch. Shoot. Three."
+  },
+  {
+   "type": "order",
+   "marks": [
+    "ram",
+    "ballscreen",
+    "roll",
+    "backscreen",
+    "decide",
+    "pass",
+    "catch",
+    "release",
+    "make"
+   ],
+   "says": "order"
+  }
+ ],
+ "notes": [
+  "Generated by tactical/specs/_gen-ramspain-skip.py (branch A); identical to the other read up to 4.4 s."
+ ]
+}
