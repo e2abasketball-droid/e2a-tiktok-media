@@ -41,7 +41,7 @@ export type Seg =
   | {k: 'pivot'; side: 0 | 1; t0: number; t1: number; dyaw: number}
   | {k: 'catch'; t: number; from?: string; style?: PassStyle}
   | {k: 'dribble'; push: number; floor: number; catch: number}
-  | {k: 'dribbleRun'; t0: number; t1: number; hand?: 1 | -1; floors: number[]}
+  | {k: 'dribbleRun'; t0: number; t1: number; hand?: 1 | -1; floors: number[]; /** opt-in crossover times (2026-12-05, L13.04 reject) */ cross?: number[]}
   | {k: 'pass'; t: number; to: string; style?: PassStyle; t1?: number}
   | {k: 'jumpshot'; release: number; H?: number; quick?: boolean}
   // E2A Motion Engine V4 (2026-11-28, opt-in primitives; plays that do not use them compile exactly as before):
@@ -66,7 +66,7 @@ export type Clip32 = Omit<Clip31, 'arms'> & {
   stanceW: Key[]; // extra half-width of the stance (m) added to every planted lateral offset
   /** V3.3: every ball window of the player [start, end) with how it starts (catch / start / handoff) and ends */
   windows: {a: number; b: number; start: 'catch' | 'start' | 'handoff'; end: 'pass' | 'shot' | 'handoff' | 'none'; from?: string; to?: string}[];
-  dribbles: {t0: number; t1: number; hand: 1 | -1; floors: number[]; push?: number[]; catch?: number[]}[];
+  dribbles: {t0: number; t1: number; hand: 1 | -1; floors: number[]; push?: number[]; catch?: number[]; cross?: number[]}[];
   passes: {t: number; to: string; style: PassStyle; t1?: number}[];
   catches: {t: number; from?: string; style: PassStyle}[];
   stances: {t0: number; t1: number; pose?: Stance}[];
@@ -519,7 +519,7 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
     stanceW, vary: {...V, profile: PF, k: K}, script, facing: heading,
     windows: wins, passes,
     // single bounces of a script ('dribble' push / floor / catch) run on the SAME live-dribble model with their exact times
-    dribbles: [...of('dribbleRun').map((d) => ({t0: d.t0, t1: d.t1, hand: d.hand ?? 1, floors: d.floors})),
+    dribbles: [...of('dribbleRun').map((d) => ({t0: d.t0, t1: d.t1, hand: d.hand ?? 1, floors: d.floors, ...(d.cross?.length ? {cross: d.cross} : {})})),
       ...of('dribble').map((d) => ({t0: d.push - 0.18, t1: d.catch + 0.3, hand: 1 as const, floors: [d.floor], push: [d.push], catch: [d.catch]}))].sort((a, b) => a.t0 - b.t0),
     catches: catches.map((x) => ({t: x.t, from: x.from, style: x.style ?? 'chest'})),
     stances: of('stand').map((x) => ({t0: x.t0, t1: x.t1, pose: x.pose})), profile: PF,

@@ -765,23 +765,39 @@ const followOut = (x: Ctx, b: Body, s: NonNullable<Clip32['shot']>): ArmOut => {
 };
 
 // ---------------------------------------------------------------- live dribble (V3.3)
+const sideAt33 = (di: {side?: number}, d: {hand: 1 | -1}) => ((di.side ?? d.hand) >= 0 ? 1 : -1);
 type Drib = Clip32['dribbles'][number];
 const DOWN = 0.31, UPF = 0.37;
 const NU = 0.8, NF = -0.3, NR = 0.4; // palm on the top-OUTSIDE of the ball (forearm clear of it, QC 6.84-7.0 s) // shares of a bounce period: ball falling after the push / rising into the hand
 /** one live dribble: the ball's path (free fall after the push, floor contact, rebound, caught by the hand on top of it,
  *  pushed again) and the dribbling hand's palm (on the ball while in contact, a smooth path while the ball is free) */
-const dribbleAt = (x: Ctx, d: Drib, t: number): {ball: V3; palm: V3; touching: boolean} => {
+const dribbleAt = (x: Ctx, d: Drib, t: number): {ball: V3; palm: V3; touching: boolean; xw?: number; pOld?: V3; hOld?: number; side?: number} => {
   const fl = d.floors;
   const spot = (q: number): V3 => {
     const b = bodyAt(x.clip, x.play, x.id, x.c, clamp(q, 0, x.play.duration));
     const sp = Math.min(5, b.speed);
-    return add(add(b.root, mul(right(b.chestYaw), d.hand * (0.4 + 0.015 * sp))), mul(fwd(b.chestYaw), 0.3 + 0.05 * sp));
+    const sd = sideAt(q);
+    // crossover bounce: the ball also travels a little further forward while it crosses in front of the body
+    return add(add(b.root, mul(right(b.chestYaw), sd * (0.4 + 0.015 * sp))), mul(fwd(b.chestYaw), 0.3 + 0.05 * sp + 0.1 * (1 - Math.abs(sd))));
   };
   const topZ = (q: number) => {
     const b = bodyAt(x.clip, x.play, x.id, x.c, clamp(q, 0, x.play.duration));
     return b.pelvis[2] - 0.02 - 0.03 * Math.min(1, b.speed / 5);
   };
   const per = (k: number) => (k + 1 < fl.length ? fl[k + 1] - fl[k] : k > 0 ? fl[k] - fl[k - 1] : 0.5);
+  // opt-in crossover (2026-12-05): the bounce whose floor contact is a cross time carries the ball from one hand to the
+  // other (lateral side +-1 -> 0 at the floor -> -+1 at the catch); without d.cross sideAt() === d.hand everywhere
+  const xk = (d.cross ?? []).map((c) => fl.findIndex((f) => Math.abs(f - c) < 1e-3)).filter((k) => k >= 0);
+  function sideAt(q: number): number {
+    let s = d.hand as number;
+    for (const k of xk) {
+      const a = P(k), z = C(k);
+      if (q >= z) s = -s;
+      else if (q > a) return s * (1 - 2 * smooth((q - a) / Math.max(1e-3, z - a)));
+      else break;
+    }
+    return s;
+  }
   // phase boundaries: push p_k before floor k, catch c_k after floor k
   const P = (k: number) => d.push?.[k] ?? fl[k] - DOWN * per(k > 0 ? k - 1 : k);
   const C = (k: number) => d.catch?.[k] ?? fl[k] + UPF * per(k);
@@ -830,11 +846,12 @@ const dribbleAt = (x: Ctx, d: Drib, t: number): {ball: V3; palm: V3; touching: b
   const ball: V3 = [sp[0], sp[1], z.z];
   const b = bodyAt(x.clip, x.play, x.id, x.c, t);
   const F = fwd(b.chestYaw), R = right(b.chestYaw);
-  const n = norm(add(add(mul(UP, NU), mul(F, NF)), mul(R, d.hand * NR)));
-  const palmOn = (q: number): V3 => {
+  const sgn = (q: number) => (sideAt(q) >= 0 ? 1 : -1);
+  const n = norm(add(add(mul(UP, NU), mul(F, NF)), mul(R, sgn(t) * NR)));
+  const palmOn = (q: number, hs?: number): V3 => {
     const s2 = spot(q);
     const bb = bodyAt(x.clip, x.play, x.id, x.c, clamp(q, 0, x.play.duration));
-    const n2 = norm(add(add(mul(UP, NU), mul(fwd(bb.chestYaw), NF)), mul(right(bb.chestYaw), d.hand * NR)));
+    const n2 = norm(add(add(mul(UP, NU), mul(fwd(bb.chestYaw), NF)), mul(right(bb.chestYaw), (hs ?? sgn(q)) * NR)));
     return add([s2[0], s2[1], zAt(q).z], mul(n2, BR));
   };
   // contact intervals: [C(k-1) or start, P(k)] and [C(last), t1]
@@ -856,8 +873,17 @@ const dribbleAt = (x: Ctx, d: Drib, t: number): {ball: V3; palm: V3; touching: b
     const zb0 = topZ(a) - 0.03;
     const va: V3 = [0, 0, -0.6 * downV(k - 1, zb0)], vz: V3 = [0, 0, Math.max(0.2, ballisticUp(k - 1, z1).v)];
     palm = herm3(pa, va, pz, vz, T, u);
+    // crossover bounce: two hands. The pushing hand follows through and waits (its palm stays near the push point), the
+    // receiving hand comes across to meet the ball at the catch; the arm case blends the two by xw
+    if (xk.includes(k - 1)) {
+      const hOld = -sgn(z1 + 1e-3);
+      const pOld = add(palmOn(a, hOld), [0, 0, 0.05 * smooth(u)]);
+      const pNew0 = add(palmOn(z1), [0, 0, 0.1]);
+      const pNew = herm3(pNew0, [0, 0, 0], palmOn(z1), vz, T, smooth(u));
+      return {ball, palm: pNew, touching, xw: smooth(u), pOld, hOld};
+    }
   }
-  return {ball, palm, touching};
+  return {ball, palm, touching, side: sideAt(t)};
 };
 
 const modeOut = (x: Ctx, m: ArmKey32['m'], b: Body): ArmOut => {
@@ -1007,19 +1033,37 @@ const modeOut = (x: Ctx, m: ArmKey32['m'], b: Body): ArmOut => {
         return dribble32(x, b);
       }
       const di = dribbleAt(x, d, clamp(t, d.t0, d.t1));
-      const si = d.hand > 0 ? 1 : 0, oi = 1 - si;
-      const dR = norm(add(add(mul(F, 0.85), mul(UP, -0.25)), mul(R, -d.hand * 0.1)));
-      const out: ArmOut = {ball: di.ball, palm: [null, null], dir: [UP, UP], tip: [UP, UP], pole: [UP, UP]};
-      // the dribble hand follows its palm path in BOTH phases (palm on the ball, hand waiting above it): switching the
-      // palm correction on / off at every touch popped the wrist 450-670 m/s^2 per bounce (5v5 O1)
-      out.palm[si] = di.palm;
-      out.dir[si] = dR;
-      out.tip[si] = add(di.palm, mul(dR, c.handLen * 0.55));
-      out.pole[si] = norm(add(add(mul(R, d.hand * 0.75), mul(F, -0.3)), mul(UP, -0.3)));
-      // off hand: protects the ball (forearm up in front, toward the defender side)
-      out.tip[oi] = armRel(b, oi, 0.3, 0.34, -0.24);
-      out.dir[oi] = norm(add(mul(F, 0.7), mul(R, -d.hand * 0.35)));
-      out.pole[oi] = norm(add(mul(R, -d.hand * 0.7), mul(UP, -0.6)));
+      const armsFor = (hand: number, palm: V3): ArmOut => {
+        const si = hand > 0 ? 1 : 0, oi = 1 - si;
+        const dR = norm(add(add(mul(F, 0.85), mul(UP, -0.25)), mul(R, -hand * 0.1)));
+        const o: ArmOut = {ball: di.ball, palm: [null, null], dir: [UP, UP], tip: [UP, UP], pole: [UP, UP]};
+        // the dribble hand follows its palm path in BOTH phases (palm on the ball, hand waiting above it): switching the
+        // palm correction on / off at every touch popped the wrist 450-670 m/s^2 per bounce (5v5 O1)
+        o.palm[si] = palm;
+        o.dir[si] = dR;
+        o.tip[si] = add(palm, mul(dR, c.handLen * 0.55));
+        o.pole[si] = norm(add(add(mul(R, hand * 0.75), mul(F, -0.3)), mul(UP, -0.3)));
+        // off hand: protects the ball (forearm up in front, toward the defender side)
+        o.tip[oi] = armRel(b, oi, 0.3, 0.34, -0.24);
+        o.dir[oi] = norm(add(mul(F, 0.7), mul(R, -hand * 0.35)));
+        o.pole[oi] = norm(add(mul(R, -hand * 0.7), mul(UP, -0.6)));
+        return o;
+      };
+      if (d.cross?.length) {
+        if (di.xw === undefined) return armsFor(sideAt33(di, d), di.palm);
+        // crossover bounce (opt-in): blend the pushing-hand set into the receiving-hand set; both palms stay driven
+        const A = armsFor(di.hOld!, di.pOld!), B = armsFor(-di.hOld!, di.palm), w = di.xw;
+        const L = (p: V3, q: V3) => lerp3(p, q, w);
+        const so = di.hOld! > 0 ? 1 : 0, sn = 1 - so;
+        const palm: [V3 | null, V3 | null] = [null, null];
+        palm[so] = di.pOld!;
+        palm[sn] = di.palm;
+        const pw: [number, number] = [0, 0];
+        pw[so] = 1 - w;
+        pw[sn] = w;
+        return {ball: di.ball, palm, pw, tip: [L(A.tip[0], B.tip[0]), L(A.tip[1], B.tip[1])], dir: [norm(L(A.dir[0], B.dir[0])), norm(L(A.dir[1], B.dir[1]))], pole: [norm(L(A.pole[0], B.pole[0])), norm(L(A.pole[1], B.pole[1]))]};
+      }
+      const out = armsFor(d.hand, di.palm);
       return out;
     }
     case 'jumpshot':

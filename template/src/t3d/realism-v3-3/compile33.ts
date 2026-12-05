@@ -294,7 +294,16 @@ const compilePlayer = (play: Play, id: string): Compiled33 => {
         k++;
       }
     }
-    script.push({k: 'dribbleRun', t0: r3(t0), t1: r3(t1), hand: (h.hand ?? 1) as 1 | -1, floors});
+    // opt-in crossover (2026-12-05, L13.04 Rejecting the Screen): hold.cross times -> the nearest bounce IS the crossover
+    // (pushed by one hand, floor contact in front of the body centre, caught by the other hand); plays without it unchanged
+    const cross = (h.cross ?? []).filter((c) => c > t0 + 0.2 && c < t1 - 0.2);
+    for (const c of cross) {
+      if (!floors.length) break;
+      let bi = 0;
+      floors.forEach((f, i) => { if (Math.abs(f - c) < Math.abs(floors[bi] - c)) bi = i; });
+      floors[bi] = r3(c);
+    }
+    script.push({k: 'dribbleRun', t0: r3(t0), t1: r3(t1), hand: (h.hand ?? 1) as 1 | -1, floors, ...(cross.length ? {cross: cross.map(r3)} : {})});
     summary.push(`dribble ${r3(t0)}-${r3(t1)} s, ${floors.length} bounces`);
   }
   for (const p of passesOut) {
