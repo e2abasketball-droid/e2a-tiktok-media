@@ -13,6 +13,8 @@ import euroA from '../tactical/plays/euro-a.json';
 import {Tactical3D, tactical3dDuration} from './t3d/Tactical3D';
 import {Tactical3DRR, tactical3dDuration as rrDuration} from './t3d/rimrule/Tactical3DRR';
 import type {Episode3 as RREpisode} from './t3d/rimrule/Tactical3DRR';
+import {Tactical3DNF, tactical3dDuration as nfDuration} from './t3d/newfouls/Tactical3DNF';
+import type {Episode3 as NFEpisode} from './t3d/newfouls/Tactical3DNF';
 import {staggerEpisode, staggerEpisodeV2} from './t3d/episode';
 import {Tactical, tacticalDuration} from './tactical/Tactical';
 import type {TacticalEpisode} from './tactical/edit';
@@ -113,6 +115,20 @@ export const Root: React.FC = () => (
       calculateMetadata={({props}) => {
         const fps = props.episode.fps ?? 30;
         return {fps, durationInFrames: Math.ceil(rrDuration(props.episode) * fps)};
+      }}
+    />
+    {/* 2026-12-05 (EuroLeague new fouls): LOCAL copy with the foul-analysis effects (opt-in composition) */}
+    <Composition
+      id="Tactical3DNewFouls"
+      component={Tactical3DNF}
+      durationInFrames={30 * 38}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={{episode: staggerEpisodeV2 as unknown as NFEpisode}}
+      calculateMetadata={({props}) => {
+        const fps = props.episode.fps ?? 30;
+        return {fps, durationInFrames: Math.ceil(nfDuration(props.episode) * fps)};
       }}
     />
     {/* 2026-12-03 (FBCV pilot): the same engine in 16:9 for long-form educational videos (opt-in composition) */}

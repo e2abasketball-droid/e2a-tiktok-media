@@ -5,6 +5,10 @@ out/
 public/music/
 public/tactical/**/*.wav
 public/leagues/
+public/newfouls/euroleague.png
+public/newfouls/*.wav
+public/newfouls/*.mp3
+!public/newfouls/take-raw.mp3
 public/zone32d/
 # 2026-12-03 FBCV pilot: third-party (FBCV) logo files are private demo material, never committed.
 # Copy them with scripts/fbcv-brand-assets.sh from the private project folder.
