@@ -36,6 +36,17 @@ export type ElevatorDoorsOv = {
   shutColor?: string;
   /** global opacity multiplier */
   opacity?: number;
+  /** 2026-12-06 Box Elevator V2 (opt-in): 2 = Dynamic Elevator Doors V2, FLAT ONLY (no vertical leaves): short floor
+   *  screen bars at the screeners' inner edges, a narrow floor corridor (two edge lines + faint fill) sized to the live
+   *  free gap, and four states computed from real positions every frame:
+   *  OPEN (cutter approaching) -> CUT (cutter inside the corridor: fill brightens, short cutter trail) -> CLOSE (cutter
+   *  through, the edges converge with the screeners, seam when free gap < shutGap) -> SEPARATION (optional `chaser`: thin
+   *  dashed line chaser -> cutter while the gap they leave grows). Undefined / 1 = V1 leaves (byte-identical). */
+  v?: 1 | 2;
+  /** V2: the defender forced around the screens (SEPARATION state) */
+  chaser?: string;
+  /** V2: hide the separation line after this play time */
+  sepUntil?: number;
 };
 
 const GOLD = '#FFC447', WHITE = '#FFFFFF';
@@ -60,7 +71,89 @@ const strip = (a: V2, b: V2, w: number, z: number) => {
   return quad([[a[0] + n[0], a[1] + n[1], z], [b[0] + n[0], b[1] + n[1], z], [b[0] - n[0], b[1] - n[1], z], [a[0] - n[0], a[1] - n[1], z]]);
 };
 
-export const ElevatorDoors3D: React.FC<{play: Play; pt: number; o: ElevatorDoorsOv & {age: number}; a: number}> = ({play, pt, o, a}) => {
+export const ElevatorDoors3D: React.FC<{play: Play; pt: number; o: ElevatorDoorsOv & {age: number}; a: number}> = (props) =>
+  props.o.v === 2 ? <ElevatorDoorsV2 {...props} /> : <ElevatorDoorsV1 {...props} />;
+
+/** dashed floor strip a -> b (dash, gap in metres) */
+const dashes = (a: V2, b: V2, w: number, z: number, dash = 0.28, gapL = 0.2) => {
+  const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const out: THREE.BufferGeometry[] = [];
+  for (let s = 0; s < L - 0.02; s += dash + gapL) {
+    const e = Math.min(L, s + dash);
+    out.push(strip([a[0] + ((b[0] - a[0]) * s) / L, a[1] + ((b[1] - a[1]) * s) / L], [a[0] + ((b[0] - a[0]) * e) / L, a[1] + ((b[1] - a[1]) * e) / L], w, z));
+  }
+  return out;
+};
+
+const ElevatorDoorsV2: React.FC<{play: Play; pt: number; o: ElevatorDoorsOv & {age: number}; a: number}> = ({play, pt, o, a}) => {
+  const t = Math.max(0, Math.min(play.duration, pt));
+  const P = (id: string, tt = t): V2 => posAt(play.tracks[id], Math.max(0, Math.min(play.duration, tt)));
+  const A = P(o.doors[0]), B = P(o.doors[1]);
+  const d: V2 = [B[0] - A[0], B[1] - A[1]];
+  const gap = Math.hypot(d[0], d[1]) || 1e-6;
+  const n: V2 = [d[0] / gap, d[1] / gap];
+  let ax: V2 = [-n[1], n[0]];
+  const want = o.axis ?? [0, 1];
+  if (ax[0] * want[0] + ax[1] * want[1] < 0) ax = [-ax[0], -ax[1]];
+  const body = o.body ?? 0.62, shutGap = o.shutGap ?? 0.62;
+  const free = gap - body;
+  const len = o.len ?? 1.6, hl = len * 0.5;
+  const col = o.color ?? GOLD, scol = o.shutColor ?? WHITE;
+  const k = a * (o.opacity ?? 1);
+  const rise = eo(o.age / 0.35);
+  const ea: V2 = [A[0] + n[0] * body * 0.5, A[1] + n[1] * body * 0.5];
+  const eb: V2 = [B[0] - n[0] * body * 0.5, B[1] - n[1] * body * 0.5];
+  const c0: V2 = [(ea[0] + eb[0]) / 2, (ea[1] + eb[1]) / 2];
+  // cutter's coordinate along the corridor axis (< 0 approaching, ~0 inside, > 0 through)
+  const along = (id: string, tt = t) => { const q = P(id, tt); return (q[0] - c0[0]) * ax[0] + (q[1] - c0[1]) * ax[1]; };
+  const sC = o.cutter ? along(o.cutter) : -9;
+  const inK = o.cutter ? clamp(1 - Math.abs(sC) / 1.3) : 0;            // CUT weight
+  const through = o.cutter ? clamp((sC - 0.6) / 0.6) : 0;               // cutter past the gap
+  const openK = clamp((free - shutGap) / 0.5);
+  const shutK = 1 - clamp((free - shutGap) / 0.25);                     // CLOSE seam weight
+  const els: React.ReactNode[] = [];
+  const at = (e: V2, s: number): V2 => [e[0] + ax[0] * s, e[1] + ax[1] * s];
+  // short flat screen bars (the screeners' feet line), always on
+  const bar = (e: V2, key: string) => {
+    els.push(<mesh key={`${key}b`} geometry={strip(at(e, -0.42 * rise), at(e, 0.42 * rise), 0.075, 0.015)} material={mat(col, 0.92 * k)} />);
+  };
+  bar(ea, 'A');
+  bar(eb, 'B');
+  // corridor: edge lines continue the bars along the axis, fill = live free gap
+  const edgeOp = (0.35 + 0.45 * Math.max(inK, 1 - through)) * k * rise;
+  for (const [e, key] of [[ea, 'eA'], [eb, 'eB']] as [V2, string][]) {
+    els.push(<mesh key={key} geometry={strip(at(e, -hl), at(e, hl), 0.03, 0.013)} material={mat(shutK > 0.5 ? scol : col, edgeOp)} />);
+  }
+  if (free > 0.04) {
+    const fw = free;
+    const q = (s: number, r: number): [number, number, number] => [c0[0] + ax[0] * s * hl + n[0] * r * fw * 0.5, c0[1] + ax[1] * s * hl + n[1] * r * fw * 0.5, 0.01];
+    const fillOp = (0.08 + 0.1 * openK + 0.18 * inK) * (1 - 0.7 * shutK) * k * rise;
+    els.push(<mesh key="cf" geometry={quad([q(-1, -1), q(1, -1), q(1, 1), q(-1, 1)])} material={mat(col, fillOp)} />);
+  }
+  // CUT: short cutter trail through the corridor (last 0.45 s of his path, only near the gap)
+  if (o.cutter && inK > 0.02) {
+    const pts: V2[] = [];
+    for (let s = t - 0.45; s <= t + 1e-6; s += 1 / 30) pts.push(P(o.cutter, s));
+    for (let i = 0; i < pts.length - 1; i++) {
+      const f = (i + 1) / pts.length;
+      els.push(<mesh key={`tr${i}`} geometry={strip(pts[i], pts[i + 1], 0.12, 0.016)} material={mat(col, 0.75 * f * inK * k)} />);
+    }
+  }
+  // CLOSE: a short white seam across the corridor once the gap is shut
+  if (shutK > 0.02) {
+    els.push(<mesh key="sm" geometry={strip(ea, eb, 0.07, 0.017)} material={mat(scol, 0.9 * shutK * k)} />);
+  }
+  // SEPARATION: thin dashed line chaser -> cutter while the chaser is still on the wrong side
+  if (o.chaser && o.cutter && through > 0.5 && (o.sepUntil === undefined || t < o.sepUntil)) {
+    const pc = P(o.cutter), px = P(o.chaser);
+    const fade = o.sepUntil === undefined ? 1 : clamp((o.sepUntil - t) / 0.25);
+    const g = dashes(px, pc, 0.05, 0.018, 0.22, 0.16);
+    g.forEach((gg, i) => els.push(<mesh key={`sp${i}`} geometry={gg} material={mat(scol, 0.85 * fade * clamp((through - 0.5) * 2) * k)} />));
+  }
+  return <group>{els}</group>;
+};
+
+const ElevatorDoorsV1: React.FC<{play: Play; pt: number; o: ElevatorDoorsOv & {age: number}; a: number}> = ({play, pt, o, a}) => {
   const t = Math.max(0, Math.min(play.duration, pt));
   const P = (id: string, tt = t): V2 => posAt(play.tracks[id], Math.max(0, Math.min(play.duration, tt)));
   const A = P(o.doors[0]), B = P(o.doors[1]);

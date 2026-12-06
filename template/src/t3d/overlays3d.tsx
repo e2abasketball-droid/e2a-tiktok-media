@@ -122,7 +122,8 @@ export type Ov3 =
      label?: string; labelYaw?: number; labelOffset?: V2; labelSize?: number;
      /** 2026-11-24 (arrow press): a lit court line (half-court line, sideline) with no arrowhead */
      noHead?: boolean}
-  | {type: 'screen'; player?: string; at?: V2; n: number; facing?: number}
+  /** flat (2026-12-06 Box Elevator V2, opt-in): short floor-anchored screen indicator only (no upright panel) */
+  | {type: 'screen'; player?: string; at?: V2; n: number; facing?: number; flat?: boolean}
   /** travel (2026-11-19): seconds for a lit segment to run from the passer to the catch point; dstAt = play time of the catch */
   | {type: 'passLane'; src: string; dst: string | V2; color?: string; travel?: number; dstAt?: number; /** opt-in width scale (IQ01 V3: 1.6 for phone legibility) */ w?: number}
   /** 2026-11-19 broadcast telestration (telestration3d.tsx): spot, ripple, floorText, ballTrail, ghostTrail */
@@ -628,6 +629,18 @@ export const Overlays3D: React.FC<{play: Play; pt: number; items: LiveOv3[]}> = 
             const side: V2 = [-n[1], n[0]];
             const c = W3([p[0] + n[0] * 0.38, p[1] + n[1] * 0.38, 0.9 * pop]);
             const rotY = Math.atan2(side[0], -side[1]);
+            if (o.flat) {
+              // short T on the floor: a bar across the screener's chest line + a stub toward the defender he hits
+              const b0: V2 = [p[0] + n[0] * 0.32, p[1] + n[1] * 0.32];
+              const hw = 0.5 * pop;
+              return (
+                <group key={i}>
+                  <mesh geometry={ribbon([[b0[0] - side[0] * hw, b0[1] - side[1] * hw], [b0[0] + side[0] * hw, b0[1] + side[1] * hw]], 0.09, 0.016)} material={basic(GOLD3, 0.95 * a)} />
+                  <mesh geometry={ribbon([[b0[0] - side[0] * hw * 1.1, b0[1] - side[1] * hw * 1.1], [b0[0] + side[0] * hw * 1.1, b0[1] + side[1] * hw * 1.1]], 0.3, 0.011)} material={basic(GOLD3, 0.16 * a)} />
+                  <mesh geometry={ribbon([[p[0], p[1]], [b0[0], b0[1]]], 0.05, 0.015)} material={basic(GOLD3, 0.7 * a)} />
+                </group>
+              );
+            }
             return (
               <group key={i}>
                 <mesh position={c} rotation={[0, rotY, 0]} scale={[1, pop, 1]} material={basic(GOLD3, 0.24 * a)}>
