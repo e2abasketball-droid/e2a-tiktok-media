@@ -1,0 +1,119 @@
+{
+ "duration": 30.846,
+ "cuts": {
+  "hook": 0.0,
+  "setup": 3.583,
+  "read1": 4.871,
+  "read2": 10.845,
+  "read3": 17.589,
+  "recap1": 25.163,
+  "recap2": 25.963,
+  "recap3": 26.763,
+  "diagram": 27.637
+ },
+ "dur": {
+  "hook": 3.583,
+  "setup": 1.288,
+  "read1": 5.974,
+  "read2": 6.744,
+  "read3": 7.574,
+  "recap1": 0.8,
+  "recap2": 0.8,
+  "recap3": 0.874,
+  "diagram": 3.209
+ },
+ "sfx": [
+  {
+   "t": 1.925,
+   "name": "impact",
+   "vol": 0.8
+  },
+  {
+   "t": 3.583,
+   "name": "whoosh",
+   "vol": 0.5
+  },
+  {
+   "t": 9.725,
+   "name": "swish",
+   "vol": 0.55
+  },
+  {
+   "t": 10.845,
+   "name": "rewind",
+   "vol": 0.5
+  },
+  {
+   "t": 12.123,
+   "name": "tick",
+   "vol": 0.45
+  },
+  {
+   "t": 17.289,
+   "name": "swish",
+   "vol": 0.55
+  },
+  {
+   "t": 17.589,
+   "name": "rewind",
+   "vol": 0.5
+  },
+  {
+   "t": 19.341,
+   "name": "impact",
+   "vol": 0.75
+  },
+  {
+   "t": 20.954,
+   "name": "whoosh",
+   "vol": 0.55
+  },
+  {
+   "t": 23.13,
+   "name": "swish",
+   "vol": 0.6
+  },
+  {
+   "t": 25.163,
+   "name": "tick",
+   "vol": 0.5
+  },
+  {
+   "t": 25.963,
+   "name": "tick",
+   "vol": 0.5
+  },
+  {
+   "t": 26.763,
+   "name": "tick",
+   "vol": 0.5
+  },
+  {
+   "t": 27.637,
+   "name": "whoosh",
+   "vol": 0.4
+  }
+ ],
+ "hook_speed": [
+  0.71
+ ],
+ "read1_speeds": [
+  0.02,
+  0.86,
+  0.9
+ ],
+ "read2_speeds": [
+  -6.94,
+  0.88,
+  0.81,
+  0.83
+ ],
+ "read3_speeds": [
+  -9.85,
+  0.98,
+  0.85,
+  0.77,
+  0.9
+ ],
+ "read3_freeze": 1.613
+}
