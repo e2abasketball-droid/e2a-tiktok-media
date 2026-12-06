@@ -49,7 +49,7 @@ type ScreenItem = Timed & ({type: 'title'; lines: string[]; y?: number; size?: n
   /** 2026-11-23 E2A Visual Standard v1: small ATTACK / DEFENSE key, top-left, so the two marker styles read instantly */
   | {type: 'legend'; y?: number}
   /** 2026-11-22 (Chicago V3): outcome chip (red TRAIL / blue UNDER / gold), anchored to a screen side and height */
-  | {type: 'chip'; text: string; y?: number; tone?: 'red' | 'blue' | 'gold'; align?: 'left' | 'center' | 'right'; size?: number}
+  | {type: 'chip'; text: string; y?: number; tone?: 'red' | 'blue' | 'gold'; align?: 'left' | 'center' | 'right'; size?: number; /** 2026-12-06 Box Elevator V3 (opt-in): 'editorial' = no dark box, white Anton with soft shadow + thin gold rule */ look?: 'editorial'}
   /** 2026-11-24 (4 Rules): score number (+1 / +2 / +3) that pops (scale 1.45 -> 0.94 -> 1, 0.32 s), settles and fades;
    *  verdict badge with a round icon (red X = violation / foul, green check = legal); section tag "01 TRAVELING" */
   | {type: 'score'; text: string; y?: number; size?: number; sub?: string;
@@ -506,7 +506,9 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
             const al = s.align ?? 'left';
             return (
               <div key={i} style={{position: 'absolute', left: 110, right: 110, top: s.y ?? 420, display: 'flex', justifyContent: al === 'left' ? 'flex-start' : al === 'right' ? 'flex-end' : 'center', opacity: o}}>
-                <div data-qc="stamp" style={{transform: `scale(${k.toFixed(3)})`, transformOrigin: al === 'left' ? 'left center' : al === 'right' ? 'right center' : 'center', padding: '10px 22px 8px', borderRadius: 10, background: 'rgba(5,10,21,0.78)', borderLeft: `8px solid ${col}`, color: '#FFFFFF', font: `400 ${s.size ?? 58}px Anton, Impact, sans-serif`, letterSpacing: 2, lineHeight: 1.05, boxShadow: '0 6px 22px rgba(0,0,0,0.45)'}}>
+                <div data-qc="stamp" style={{transform: `scale(${k.toFixed(3)})`, transformOrigin: al === 'left' ? 'left center' : al === 'right' ? 'right center' : 'center', ...(s.look === 'editorial'
+                  ? {padding: '2px 4px 8px', background: 'transparent', borderBottom: `4px solid ${col}`, textShadow: '0 2px 10px rgba(0,0,0,0.85), 0 0 2px rgba(0,0,0,0.9)'}
+                  : {padding: '10px 22px 8px', borderRadius: 10, background: 'rgba(5,10,21,0.78)', borderLeft: `8px solid ${col}`}), color: '#FFFFFF', font: `400 ${s.size ?? 58}px Anton, Impact, sans-serif`, letterSpacing: 2, lineHeight: 1.05, boxShadow: s.look === 'editorial' ? 'none' : '0 6px 22px rgba(0,0,0,0.45)'}}>
                   {s.text.split('→').map((part, j, arr) => (
                     <React.Fragment key={j}>
                       <span style={{color: j === 0 ? '#FFFFFF' : col}}>{part.trim()}</span>

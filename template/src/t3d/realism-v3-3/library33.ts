@@ -215,6 +215,8 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
   // turns at most 3.2 rad/s (~180 deg in 1 s, a pivot / re-facing step pattern) instead of 6 rad/s; the feet follow
   // with auto pivot steps (see below). Default (flag off) is byte-identical.
   const TURN = !!(play as Play & {turnSteps?: boolean}).turnSteps;
+  // V3 (2026-12-06, opt-in): play.turnStepsThr overrides the pivot trigger angle (rad, default 0.42 = V2 behaviour)
+  const TURN_THR = (play as Play & {turnStepsThr?: number}).turnStepsThr ?? 0.42;
   const standAt = (t: number) => c.speed(t) < 0.45 && !segs.some((q) => q.k === 'move' && t >= q.t0 && t <= q.t1);
   {
     const Wk = hs.map((k) => (TURN && standAt(k[0]) ? 3.2 : 6) * 0.05);
@@ -404,7 +406,7 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
       const h = hAt(t + 0.1);
       const dv = ([0, 1] as const).map((s) => Math.abs(wrap(h - yawAt(s, t))));
       const s = (dv[0] >= dv[1] ? 0 : 1) as 0 | 1;
-      if (dv[s] < 0.42) continue;
+      if (dv[s] < TURN_THR) continue;
       if (busy(s, t, t + 0.2) || busy((1 - s) as 0 | 1, t, t + 0.2)) continue;
       const st: Step = {s, lift: r3x(t), land: r3x(t + 0.2), f: 0, l: 0, h: 0.045, heel: 0, toeOff: 0.12};
       steps.push(st);

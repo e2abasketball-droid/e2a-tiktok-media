@@ -17,8 +17,8 @@ import type {TeleOvBP} from './telestration3d-bp';
 import {TelestrationBP} from './telestration3d-bp';
 import type {ZoneGridOv} from './zone3d';
 import {ZoneGrid3D} from './zone3d';
-import type {ElevatorDoorsOv} from './elevator3d';
-import {ElevatorDoors3D} from './elevator3d';
+import type {DefSepOv, ElevatorDoorsOv} from './elevator3d';
+import {DefSep3D, ElevatorDoors3D} from './elevator3d';
 import type {CoverageFamilyOv} from './coverage3d';
 import {Coverage3D, CoverageFx3D} from './coverage3d';
 import type {RulesOv} from './rules3d';
@@ -111,7 +111,8 @@ const cut = (pts: V2[], u: number): V2[] => {
 };
 
 export type Ov3 =
-  | {type: 'ring'; player: string; color?: string; pulse?: boolean; size?: number}
+  | {type: 'ring'; player: string; color?: string; pulse?: boolean; size?: number;
+     /** 2026-12-06 Box Elevator V3 (opt-in): thin, small, low-opacity ring (no fill), soft fade in */ lite?: boolean}
   /** 2026-11-23 E2A Basketball Visual Standard v1: player marker. Attack = solid gold ring + soft floor glow;
    *  defence = thinner, segmented white ring (shape AND colour differ, readable at phone size). Pops in with a slight
    *  overshoot and ONE soft ripple; `focus` (0..1, keyed in shot seconds via focusKeys) lifts size/opacity, `dim` lowers. */
@@ -121,7 +122,10 @@ export type Ov3 =
      /** 2026-11-21 (BLOB V2 fork): a plated floor label at the arrow tip, read from camera yaw `labelYaw` */
      label?: string; labelYaw?: number; labelOffset?: V2; labelSize?: number;
      /** 2026-11-24 (arrow press): a lit court line (half-court line, sideline) with no arrowhead */
-     noHead?: boolean}
+     noHead?: boolean;
+     /** 2026-12-06 Box Elevator V3 (opt-in) PROGRESSIVE TRAIL DECAY: only the last `decay` seconds of the path are drawn,
+      *  fading from the tail to the head; once the player has run it the trail shrinks away (no long history on screen) */
+     decay?: number}
   /** flat (2026-12-06 Box Elevator V2, opt-in): short floor-anchored screen indicator only (no upright panel) */
   | {type: 'screen'; player?: string; at?: V2; n: number; facing?: number; flat?: boolean}
   /** travel (2026-11-19): seconds for a lit segment to run from the passer to the catch point; dstAt = play time of the catch */
@@ -138,6 +142,8 @@ export type Ov3 =
   | WallOv
   /** 2026-12-06 (Box Elevator): dynamic screening corridor between two screeners (elevator3d.tsx) */
   | ElevatorDoorsOv
+  /** 2026-12-06 (Box Elevator V3): dynamic defensive separation, live metres (elevator3d.tsx) */
+  | DefSepOv
   /** floor light (radial) at a spot or under a player; hoop:true also lights the rim */
   | {type: 'glow'; at?: V2; player?: string; r?: number; color?: string; hoop?: boolean; strength?: number}
   /** 2026-11-18 (Eurostep): shoe print pinned to the floor where a COUNTED step lands (n = 1, 2 after the gather);
@@ -523,6 +529,16 @@ export const Overlays3D: React.FC<{play: Play; pt: number; items: LiveOv3[]}> = 
             const pulse = o.pulse ? 1 + 0.12 * Math.sin(o.age * 7) : 1;
             const grow = (0.6 + 0.4 * easeOut(o.age / 0.3)) * (o.size ?? 1);
             const col = o.color ?? (o.player.startsWith('O') ? GOLD3 : RED3);
+            if (o.lite) {
+              const k = (o.size ?? 1) * (0.85 + 0.15 * easeOut(o.age / 0.35));
+              const fa = Math.min(1, o.age / 0.3) * a;
+              return (
+                <group key={i} position={W3([p[0], p[1], 0.015])} rotation={[-Math.PI / 2, 0, 0]} scale={k}>
+                  <mesh material={basic(col, 0.85 * fa)}><ringGeometry args={[0.36, 0.405, 48]} /></mesh>
+                  <mesh material={basic(col, 0.07 * fa)}><circleGeometry args={[0.36, 48]} /></mesh>
+                </group>
+              );
+            }
             return (
               <group key={i} position={W3([p[0], p[1], 0.015])} rotation={[-Math.PI / 2, 0, 0]} scale={grow * pulse}>
                 <mesh material={basic(col, 0.95 * a)}>
@@ -595,7 +611,27 @@ export const Overlays3D: React.FC<{play: Play; pt: number; items: LiveOv3[]}> = 
           }
           case 'route': {
             const t1 = o.trail ? Math.min(o.t1, pt) : o.t1;
-            const t0 = o.consume ? Math.max(o.t0, Math.min(pt, o.t1)) : o.t0;
+            const t0 = o.decay ? Math.max(o.t0, pt - o.decay) : o.consume ? Math.max(o.t0, Math.min(pt, o.t1)) : o.t0;
+            if (o.decay) {
+              if (t1 - t0 < 0.04) return null;
+              const pts = routeOf(play, o.player, t0, t1, 1 / 30);
+              if (pts.length < 2) return null;
+              const col = o.color ?? (o.player.startsWith('O') ? GOLD3 : RED3);
+              const w = o.width ?? 0.13;
+              const n = 5, seg = Math.max(2, Math.ceil(pts.length / n));
+              const out: React.ReactNode[] = [];
+              for (let k = 0; k < n; k++) {
+                const piece = pts.slice(k * seg, Math.min(pts.length, (k + 1) * seg + 1));
+                if (piece.length < 2) continue;
+                const f = (k + 1) / n;                        // tail faint -> head strong
+                out.push(<mesh key={`d${k}`} geometry={ribbon(piece, w, 0.013, o.dashed)} material={basic(col, (0.15 + 0.8 * f * f) * a)} />);
+              }
+              const tip = pts[pts.length - 1], prev = pts[Math.max(0, pts.length - 4)];
+              const moving = pt < o.t1 - 0.02;
+              if (!o.noHead && moving && Math.hypot(tip[0] - prev[0], tip[1] - prev[1]) > 0.05)
+                out.push(<mesh key="dh" geometry={arrowHead(tip, [tip[0] - prev[0], tip[1] - prev[1]], w * 3.0)} material={basic(col, 0.95 * a)} />);
+              return <group key={i}>{out}</group>;
+            }
             if (t1 - t0 < 0.05 && !o.pts) return null;
             const pts = o.pts ?? routeOf(play, o.player, t0, t1, 1 / 30);
             const u = o.draw ? easeOut(o.age / o.draw) : 1;
@@ -755,6 +791,8 @@ export const Overlays3D: React.FC<{play: Play; pt: number; items: LiveOv3[]}> = 
             return <Wall3D key={i} play={play} pt={pt} o={o} a={a} />;
           case 'elevatorDoors':
             return <ElevatorDoors3D key={i} play={play} pt={pt} o={o} a={a} />;
+          case 'defSep':
+            return <DefSep3D key={i} play={play} pt={pt} o={o} a={a} textTex={textTex} floorQuad={floorQuad} yawAxes={yawAxes} />;
           case 'print': {
             const st = countedSteps(play, o.player)[o.n - 1];
             if (!st || pt < st.land - 1 / 60) return null;

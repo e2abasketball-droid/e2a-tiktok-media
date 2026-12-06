@@ -44,7 +44,7 @@ const rnd = (i: number) => {
   return x - Math.floor(x);
 };
 
-export type CourtLook = {paint?: string; word?: string; ink?: string};
+export type CourtLook = {paint?: string; word?: string; ink?: string; /** 2026-12-06 Box Elevator V3 (opt-in, cinema env): 0..1 softer parquet sheen (fewer hot reflections under arrows/markers) */ matte?: number};
 export const buildFloor = (logo?: HTMLImageElement, full = false, rules: CourtRules = 'fiba', look?: CourtLook) => {
   const fk = (full ? 'full' : 'half') + (rules === 'fiba' ? '' : rules) + (look ? JSON.stringify(look) : '') + (T.name === 'e2a' ? '' : T.name);
   const paintCol = look?.paint ?? KEY_PAINT[rules](), apronWord = look?.word ?? APRON_WORD[rules], apronInk = look?.ink ?? APRON_INK[rules];
@@ -330,7 +330,7 @@ export const Court3D: React.FC<{logo?: HTMLImageElement; swish?: number; env?: S
           // V4 arena: satin maple, a soft broad sheen (no hot spot), contact shadows read on it
           <meshStandardMaterial map={tex.map} roughnessMap={tex.rough} roughness={0.68} metalness={0.0} envMapIntensity={0.3} color="#F2ECE4" />
         ) : env === 'cinema' ? (
-          <meshStandardMaterial map={tex.map} roughnessMap={tex.rough} roughness={0.8} metalness={0.0} envMapIntensity={0.36} />
+          <meshStandardMaterial map={tex.map} roughnessMap={tex.rough} roughness={0.8 + 0.15 * (look?.matte ?? 0)} metalness={0.0} envMapIntensity={0.36 * (1 - 0.6 * (look?.matte ?? 0))} />
         ) : env === 'academy' ? (
           <meshStandardMaterial map={tex.map} roughness={0.74} metalness={0.0} envMapIntensity={0.28} />
         ) : (

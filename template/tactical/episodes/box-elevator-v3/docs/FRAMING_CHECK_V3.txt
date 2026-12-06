@@ -1,0 +1,11 @@
+OK   hook           76 fr  X2: EDGE 11fr 0.0-0.33s
+WARN switch         63 fr  O2: CUT 1fr 2.5-2.5s, EDGE 3fr 2.54-2.6s, SUBS 13fr 4.17-4.57s
+OK   box           186 fr  
+OK   elev           93 fr  
+OK   cut           168 fr  
+OK   opt1#1         52 fr  O1: SUBS 17fr 21.07-21.61s
+OK   opt1#2         85 fr  
+OK   opt2#1         89 fr  
+OK   opt2#2         58 fr  
+OK   take          148 fr  
+OK   take/split    148 fr  
