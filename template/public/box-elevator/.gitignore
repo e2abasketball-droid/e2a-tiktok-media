@@ -1,0 +1,3 @@
+# Regenerable from the raw take + music bed (tactical/episodes/btz/_voice-btz.py, _audio-btz.sh)
+*.wav
+silence.wav

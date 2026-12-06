@@ -215,7 +215,7 @@ def build(words, voice, music):
     d = dur['box']
     t_box, t_st, t_fo, t_fi, t_cl = L('box', 0, 'box'), L('box', 4, 'box'), L('box', 7, 'box'), L('box', 12, 'box'), L('box', 13, 'box')
     rw = 0.5
-    rm = [[0, MB['pass'] - 0.2], [rw, 0.0]] + fit([[max(rw + 0.05, t_st - 0.9), 0.0], [t_fo + 0.2, MA['bump1'] + 0.1], [t_fi + 0.2, MA['bump2'] + 0.1], [d, MA['o3end'] - 0.15]])
+    rm = [[0, MB['pass'] - 0.2], [rw, 0.0]] + fit([[max(rw + 0.05, t_st - 0.9), 0.0], [L('box', 8, 'box') + 0.1, MA['bump1']], [L('box', 13, 'box') + 0.2, MA['bump2']], [d, MA['o3end'] + 0.25]])
     t_b1, t_b2 = inv(rm, MA['bump1']), inv(rm, MA['bump2'])
     f1, f2 = facing('A', 'O4', 'X3', MA['bump1']), facing('A', 'O5', 'X3', MA['bump2'])
     add('box', '04 BOX + STAGGER: O3 off O4 then O5 to the right wing', 'A', rm, [key(0, CAM_E), key(rw, CAM_A, 'inOut'), key(t_st, CAM_A), key(t_fi, CAM_B, 'inOut'), key(d, CAM_B2)],
@@ -233,7 +233,7 @@ def build(words, voice, music):
     # 05 ELEVATOR REVEAL — screeners reposition (routes), the corridor opens, O2's diagonal through the gap
     d = dur['elev']
     t_wt, t_rp, t_op, t_cu = L('elev', 1, 'elev'), L('elev', 5, 'elev'), L('elev', 6, 'elev'), L('elev', 12, 'elev')
-    rm = fit([[0, MA['o3end'] - 0.15], [t_op + 0.3, MA['built'] + 0.05], [t_cu - 0.1, MA['cut'] + 0.35], [d, MA['through'] - 0.3]])
+    rm = fit([[0, MA['o3end'] + 0.25], [t_op + 0.3, MA['built'] + 0.05], [t_cu - 0.1, MA['cut'] + 0.35], [d, MA['through'] - 0.3]])
     add('elev', '05 ELEVATOR: reposition, open the gap, O2 cuts', 'A', rm, [key(0, CAM_B2), key(t_wt + 0.2, CAM_C, 'inOut'), key(d, CAM_C2, 'linear')],
         [route('O4', 'A', MA['o3end'] - 1.3, MA['doorA'], 0.0, t_op + 0.6, WHITE, False), route('O5', 'A', MA['o3end'] - 1.1, MA['doorB'], 0.0, t_op + 0.6, WHITE, False),
          mk('O4', 0.0, d), mk('O5', 0.0, d), doors(t_rp, d, MA['shut']), ring('X2', t_op, d, RED, 0.85), ring('O2', t_op - 0.2, d, GOLD, 0.95, True),
