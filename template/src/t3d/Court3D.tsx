@@ -325,7 +325,7 @@ export const Court3D: React.FC<{logo?: HTMLImageElement; swish?: number; env?: S
     <group>
       {/* parquet */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[px, 0, pz]} receiveShadow>
-        <planeGeometry args={[SPAN, spanY]} />
+        <planeGeometry args={[SPAN, spanY, 12, 12]} />
         {env === 'arena' ? (
           // V4 arena: satin maple, a soft broad sheen (no hot spot), contact shadows read on it
           <meshStandardMaterial map={tex.map} roughnessMap={tex.rough} roughness={0.68} metalness={0.0} envMapIntensity={0.3} color="#F2ECE4" />
@@ -338,9 +338,11 @@ export const Court3D: React.FC<{logo?: HTMLImageElement; swish?: number; env?: S
         )}
       </mesh>
       {/* dark arena floor beyond the texture */}
+      {/* 2026-12-06 (off-ball seal 0:40): the 80 m plane 5 mm under the parquet won the depth test on whole triangles for
+          single frames under swangle (near top-down cameras) -> both planes subdivided (small triangles) + polygon offset; no visual change otherwise */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.005, -7]} receiveShadow>
-        <planeGeometry args={[80, 80]} />
-        <meshStandardMaterial color="#070D1A" roughness={0.9} />
+        <planeGeometry args={[80, 80, 16, 16]} />
+        <meshStandardMaterial color="#070D1A" roughness={0.9} polygonOffset polygonOffsetFactor={4} polygonOffsetUnits={64} />
       </mesh>
       <Arena env={env === 'arena' ? 'cinema' : env} full={full} />
       <Basket swish={swish} snap={netSnap} />
