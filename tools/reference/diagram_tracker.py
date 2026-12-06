@@ -10,7 +10,7 @@ The reference video and its frames are NEVER written to the repo: only numbers (
       --out template/tactical/episodes/offball-seal/reference/
 
 Config (json): init_time, init {id: [px, py]} (offence ids start with 'O', defence with 'X'), t0, t1, step,
-calibration {px_per_m, basket_px [x, y], basket_u}, colour thresholds (optional), edge_x (right frame edge column).
+calibration {px_per_m, basket_px [x, y], basket_u}, o_rule ('green' default | 'blue' offence discs), edge_x (right frame edge column).
 Court frame of the output: u = metres from the baseline towards half court, v = metres from the court's long axis,
 +v = the UPPER side of the reference picture.
 """
@@ -21,11 +21,12 @@ from scipy import ndimage as nd
 from scipy.optimize import linear_sum_assignment
 
 
-def blobs(path, edge_x):
+def blobs(path, edge_x, o_rule='green'):
     a = np.array(Image.open(path).convert('RGB')).astype(int)
     R, G, B = a[..., 0], a[..., 1], a[..., 2]
     out = {}
-    for name, m in (('O', (G > R + 35) & (G > B + 20)), ('X', (R > 130) & (G < 100) & (B < 90) & (R > G + 70))):
+    om = ((B - G > 45) & (B > R + 80)) if o_rule == 'blue' else ((G > R + 35) & (G > B + 20))
+    for name, m in (('O', om), ('X', (R > 130) & (G < 100) & (B < 90) & (R > G + 70))):
         lab, n = nd.label(nd.binary_opening(m, iterations=1))
         res = []
         for i in range(1, n + 1):
@@ -43,7 +44,7 @@ def track(files, fps, cfg):
     def run(order):
         pos = {k: np.array(v, float) for k, v in init.items()}; vel = {k: np.zeros(2) for k in init}; out = {}; prevb = None
         for i in order:
-            o = blobs(files[i], cfg.get('edge_x', 384)); rec = {}
+            o = blobs(files[i], cfg.get('edge_x', 384), cfg.get('o_rule', 'green')); rec = {}
             for team in 'OX':
                 dets = [b for b in o[team] if b[2] > 200 and y0 < b[1] < y1]
                 ids = [k for k in pos if k[0] == team]; pred = [pos[k] + vel[k] for k in ids]; used = set()

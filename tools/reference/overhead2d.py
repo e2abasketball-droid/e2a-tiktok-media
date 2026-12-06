@@ -8,7 +8,7 @@ identity never changes), the screen line while it is set, and a caption with the
 E2A palette (navy / gold / white). No third-party material.
 
   python3 -I tools/reference/overhead2d.py --play P.json --dump D.json --out clip.mp4 --label "OPTION 1 - SWITCH" \
-      [--assign '[[0,{"X1":"O1",...}],[7.6,{"X3":"O4","X4":"O3"}]]'] [--screen '[t0,t1,u,v,ang_deg_uv]'] [--w 1280]
+      [--assign '[[0,{"X1":"O1",...}],[7.6,{"X3":"O4","X4":"O3"}]]'] [--screen '[t0,t1,u,v,ang_deg_uv]' or a list] [--zone '[["X2","X1","X3"],["X4","X5"]]'] [--w 1280]
 """
 import argparse, json, math, os, subprocess, tempfile
 from PIL import Image, ImageDraw, ImageFont
@@ -29,7 +29,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--play', required=True); ap.add_argument('--dump', required=True); ap.add_argument('--out', required=True)
     ap.add_argument('--label', default=''); ap.add_argument('--sub', default=''); ap.add_argument('--assign', default='')
-    ap.add_argument('--screen', default=''); ap.add_argument('--w', type=int, default=1280); ap.add_argument('--hold_end', type=float, default=1.0)
+    ap.add_argument('--screen', default=''); ap.add_argument('--zone', default='', help='json list of defender chains, e.g. [["X2","X1","X3"],["X4","X5"]]: zone lines instead of man assignments'); ap.add_argument('--w', type=int, default=1280); ap.add_argument('--hold_end', type=float, default=1.0)
     a = ap.parse_args()
     P = json.load(open(a.play)); D = json.load(open(a.dump)); tm = P.get('timeMap', {'K': 1, 'tRef0': 0, 'hold0': 0, 'xs': 1})
     fps = D['fps']; F = D['frames']; W = a.w; H = W * 9 // 16
@@ -40,7 +40,11 @@ def main():
     px = lambda u, v: (cx + ((U1 + U0) / 2 - u) * sc, cy - v * sc)     # basket on the right: u grows to the LEFT
     f_num, f_lab, f_small = font(int(sc * 0.42)), font(int(H * 0.042)), font(int(H * 0.026), False)
     asg = json.loads(a.assign) if a.assign else [[0, {f'X{i}': f'O{i}' for i in range(1, 6)}]]
-    scr = json.loads(a.screen) if a.screen else None
+    scr = json.loads(a.screen) if a.screen else []
+    scr = [scr] if scr and not isinstance(scr[0], list) else scr      # one screen or a list of screens
+    zone = json.loads(a.zone) if a.zone else None
+    if zone:
+        asg = []
     trail = {}
     tmp = tempfile.mkdtemp()
     n = len(F) + int(a.hold_end * fps)
@@ -87,10 +91,14 @@ def main():
             for s0 in range(0, int(L), seg * 2):
                 f0, f1 = s0 / L, min(1, (s0 + seg) / L)
                 d.line([(p[0] + (q[0] - p[0]) * f0, p[1] + (q[1] - p[1]) * f0), (p[0] + (q[0] - p[0]) * f1, p[1] + (q[1] - p[1]) * f1)], fill=(150, 165, 190), width=2)
-        # screen line
-        if scr and scr[0] <= t <= scr[1]:
-            u, v, ang = scr[2], scr[3], math.radians(scr[4]); du, dv = math.cos(ang) * 0.6, math.sin(ang) * 0.6
-            d.line([px(u - du, v - dv), px(u + du, v + dv)], fill=GOLD, width=max(4, int(sc * 0.12)))
+        # zone lines (first / second line of the zone, through the defenders' live positions)
+        for ch in (zone or []):
+            d.line([px(*pos[k]) for k in ch], fill=(120, 150, 200), width=max(2, int(sc * 0.05)))
+        # screen lines (one or several, each [t0, t1, u, v, angle_deg_uv])
+        for sc_ in scr:
+            if sc_[0] <= t <= sc_[1]:
+                u, v, ang = sc_[2], sc_[3], math.radians(sc_[4]); du, dv = math.cos(ang) * 0.6, math.sin(ang) * 0.6
+                d.line([px(u - du, v - dv), px(u + du, v + dv)], fill=GOLD, width=max(4, int(sc * 0.12)))
         rad = 0.36 * sc
         for k, (u, v) in pos.items():
             x, y = px(u, v)
