@@ -1,3 +1,3 @@
 # Editorial silences opened after each V02 line (s): read orientations, freezes, scoring beats, recap panels.
-GAP_AFTER = {"hook1": 0.55, "hook2": 1.45, "r1a": 0.15, "r1b": 2.1, "r2a": 0.25, "r2s": 0.1, "r2b": 2.5, "r3a": 0.9, "r3b": 1.0, "close": 0.0}
-GAP_AFTER["close1"] = 1.1   # inside the last TTS line: recap panels between "option." and "Read what..."
+# Sized on the real take (speech 32 s) for the brief's 48-55 s runtime: slower, readable reads.
+GAP_AFTER = {"hook1": 0.8, "hook2": 2.6, "r1a": 0.6, "r1b": 3.3, "r2a": 0.15, "r2s": 0.1, "r2b": 3.4, "r3a": 1.4, "r3b": 1.6, "close1": 2.2, "close2": 0.0}

@@ -96,7 +96,7 @@ def build(words, voice, music, env):
     s0 = lambda k: W[k][0]["start"]
     wd = lambda k, i: W[k][i]["start"]
     we = lambda k, i: W[k][i]["end"]
-    t_end = r3(W["close2"][-1]["end"] + 1.8)
+    t_end = r3(W["close2"][-1]["end"] + 2.8)
     cuts = {"hook": 0.0, "hook2": s0("hook2") - 0.12, "read1": we("hook2", -1) + 0.25, "read2": we("r1b", -1) + 0.75,
             "read3": we("r2b", -1) + 1.15, "recap1": we("r3b", -1) + 0.75}
     rec = (s0("close2") - 0.15) - cuts["recap1"]
@@ -140,9 +140,11 @@ def build(words, voice, music, env):
 
     # 03 READ 1: orientation -> X2 caught -> O2 cuts -> pass -> layup ----------------------------------------------------
     d = dur["read1"]
-    ttwo = L("r1a", 3, "read1")                                     # "two." the play starts on the name
+    ttwo = 1.9                                                      # 1.9 s orientation (inbounder, cutter), then the play runs (V02 review: 3.6 s freeze was too long)
     thit, tlay = L("r1b", 5, "read1"), Le("r1b", 9, "read1")
-    rm = [[0, OW(0.0)], [ttwo, OW(0.0)], [thit, M1["catch"]], [tlay + 0.3, M1["make"]], [tlay + 0.75, M1["make"] + 0.4], [d, M1["make"] + 0.4]]
+    tbk = Le("r1a", 8, "read1")                                     # end of "basket.": hold on the read (X2 caught, O2 open)
+    tgo1 = thit - 0.75
+    rm = [[0, OW(0.0)], [ttwo, OW(0.0)], [tbk, OW(1.75)], [tgo1, OW(1.75)], [thit, M1["catch"]], [tlay + 0.3, M1["make"]], [tlay + 0.75, M1["make"] + 0.4], [d, M1["make"] + 0.4]]
     rel, cat, mak = inv(rm, M1["pass"]), inv(rm, M1["catch"]), inv(rm, M1["make"])
     c0, c1 = gate("r1", "x2_caught", rm, 0.0, cat)
     o0, o1 = gate("r1", "o2_open", rm, 0.0, cat + 0.2)
@@ -156,20 +158,25 @@ def build(words, voice, music, env):
                              chip("READ 1", 0.05, ttwo + 1.2, "gold", 300, 56), chip("BASKET CUT", 0.3, cat, "gold", 380, 46),
                              pin("O3", "INBOUNDER", 0.15, ttwo, "white", 36), pin("O2", "CUTTER", 0.35, ttwo + 0.6, "gold", 40),
                              pin("X2", "LOSES HIM", c0, min(c1, cat), "red", 36), pin("O2", "OPEN", max(o0, rel - 0.1), min(o1, cat + 0.2), "gold", 44),
-                             chip("LAYUP", mak, d, "gold", 300, 60), {"type": "freeze", "from": r3(tlay + 0.75), "to": r3(d)}]})
+                             chip("LAYUP", mak, d, "gold", 300, 60), {"type": "freeze", "from": r3(tlay + 0.75), "to": r3(d)},
+                             {"type": "freeze", "from": r3(tbk), "to": r3(tgo1)}]})
+    add_ev("read1", tbk, "tick", 0.45)
     add_ev("read1", mak, "swish", 0.55)
     report["read1_speeds"] = speeds(rm)
 
     # 04 READ 2: rewind, orientation -> cut covered -> SCREEN 1 / SCREEN 2 (one camera, slow) -> O1 open -> three --------
     d = dur["read2"]
     rw = 0.4
-    tcov = L("r2a", 3, "read2")                                     # "covered,"
-    tstg = Le("r2a", 10, "read2")                                   # end of "screens."
-    tsc1, tsc2 = L("r2s", 1, "read2"), L("r2s", 3, "read2")         # "one..." / "two..."
+    tcov = Le("r2a", 4, "read2")                                    # end of "covered,"
+    tsc1, tsc2 = L("r2s", 0, "read2"), L("r2s", 2, "read2")         # "Screen" / "screen" (labels)
+    tsc1e, tsc2e = Le("r2s", 1, "read2"), Le("r2s", 3, "read2")     # end of "one..." / "two...": the contacts land here
     tpass, topen, tthree = L("r2b", 3, "read2"), L("r2b", 8, "read2"), Le("r2b", 9, "read2")
     c1t, c2t = OW(3.12), OW(4.18)                                   # O4 then O5 meet X1 (marks x1_contact1/2 engine 3.72 / 4.78)
-    rm = [[0, M1["make"] + 0.4], [rw, OW(1.0)], [rw + 0.9, OW(1.0)], [tcov, OW(1.9)], [tsc1, c1t], [tsc2, c2t], [topen, M2["catch"]],
-          [tthree + 0.25, M2["shot"] + 0.35], [d - 0.35, M2["make"]], [d, M2["make"] + 0.2]]
+    tfr = tcov + 0.83                                               # freeze on the set: four and five, the screeners
+    tres = tsc1e - 0.87
+    assert tres > tfr + 0.6, (tfr, tres)
+    rm = [[0, M1["make"] + 0.4], [rw, OW(1.0)], [rw + 0.9, OW(1.0)], [tcov, OW(2.1)], [tfr, OW(2.6)], [tres, OW(2.6)], [tsc1e, c1t], [tsc2e, c2t],
+          [topen, M2["catch"]], [tthree + 0.25, M2["shot"] + 0.35], [d - 0.35, M2["make"]], [d, M2["make"] + 0.2]]
     rel2, cat2, sh2, mak2 = inv(rm, M2["pass"]), inv(rm, M2["catch"]), inv(rm, M2["shot"]), inv(rm, M2["make"])
     h0, h1 = gate("r2", "x5_help_cut", rm, rw, tsc1)
     q40, q41 = gate("r2", "o4_set", rm, rw, cat2)
@@ -180,13 +187,14 @@ def build(words, voice, music, env):
                              key(cat2 + 0.55, CAM_WING, "inOut"), key(sh2 + 0.1, CAM_WING), key(sh2 + 0.85, CAM_SHOT, "inOut"), key(d, CAM_SHOT)],
                   "ov3": [ring("O2", rw, tcov + 0.2, GOLD, 0.85), ring("X5", h0, h1 + 0.4, RED, 0.95, True),
                           ring("O1", rw + 0.2, sh2 + 0.25, GOLD, 1.0),
-                          ring("O4", max(q40, tsc1 - 0.5), min(q41, cat2), GOLD, 0.8), ring("O5", max(q50, tsc2 - 0.4), min(q51, cat2), GOLD, 0.8),
-                          STAG("O4", "X1", 1, OW(1.78), max(q40, tsc1 - 0.5), min(q41, cat2) + 0.1, -8),
+                          ring("O4", tfr, min(q41, cat2), GOLD, 0.8), ring("O5", tfr, cat2, GOLD, 0.8),
+                          STAG("O4", "X1", 1, OW(1.78), max(q40, tsc1 - 0.3), min(q41, cat2) + 0.1, -8),
                           STAG("O5", "X1", 2, OW(3.08), max(q50, tsc2 - 0.4), min(q51, cat2) + 0.1, -12),
-                          route("O1", OW(1.55), M2["catch"], tstg - 0.4, cat2 + 0.1, GOLD, 0.6, 0.12, consume=True),
+                          route("O1", OW(1.55), M2["catch"], tres, cat2 + 0.1, GOLD, 0.6, 0.12, consume=True),
                           {"type": "ballPath", "src": "O3", "dst": "O1", "color": GOLD, "draw": 0.2, "from": r3(rel2), "to": r3(cat2 + 0.2)},
                           {"type": "glow", "hoop": True, "r": 1.2, "color": GOLD, "strength": 0.55, "from": r3(mak2), "to": r3(d)}],
                   "screen": [{"type": "rewind", "from": 0.0, "to": rw}, {"type": "freeze", "from": r3(rw), "to": r3(rw + 0.9)},
+                             {"type": "freeze", "from": r3(tfr), "to": r3(tres)}, pin("O4", "4", tfr + 0.1, tres, "gold", 40), pin("O5", "5", tfr + 0.25, tres, "gold", 40),
                              chip("READ 2", rw, tsc1 - 0.3, "gold", 300, 56), chip("STAGGERED THREE", rw + 0.1, tsc1 - 0.3, "gold", 380, 46),
                              pin("X5", "CUT COVERED", max(h0, rw + 0.05), min(h1 + 0.4, tsc1 - 0.2), "red", 36),
                              chip("SCREEN 1", tsc1 - 0.15, tsc2 - 0.1, "gold", 300, 60), chip("SCREEN 2", tsc2 - 0.1, cat2 - 0.1, "gold", 300, 60),
@@ -197,7 +205,8 @@ def build(words, voice, music, env):
     add_ev("read2", tsc2 - 0.1, "tick", 0.5)
     add_ev("read2", mak2, "swish", 0.55)
     report["read2_speeds"] = speeds(rm)
-    report["read2_screens_speed"] = round((c2t - c1t) / (tsc2 - tsc1), 2)
+    report["read2_screens_speed"] = round((c2t - c1t) / (tsc2e - tsc1e), 2)
+    report["read2_set_freeze"] = r3(tres - tfr)
 
     # 05 READ 3: rewind, X5 outlined -> SWITCH freeze (red arrow, gold opening) -> dive, pass, finish --------------------
     d = dur["read3"]
@@ -205,7 +214,7 @@ def build(words, voice, music, env):
     tgo = L("r3b", 0, "read3") - 0.05
     trim, tfin = L("r3b", 4, "read3"), Le("r3b", 7, "read3")
     pfz = OW(3.92)
-    rm = [[0, M2["make"] + 0.2], [rw, OW(2.55)], [rw + 0.9, OW(2.55)], [tsw, pfz], [tgo, pfz], [trim, M3["catch"]], [tfin + 0.3, M3["make"]],
+    rm = [[0, M2["make"] + 0.2], [rw, OW(1.95)], [rw + 0.9, OW(1.95)], [tsw, pfz], [tgo, pfz], [trim, M3["catch"]], [tfin + 0.3, M3["make"]],
           [tfin + 0.75, M3["make"] + 0.4], [d, M3["make"] + 0.4]]
     rel3, cat3, mak3 = inv(rm, M3["pass"]), inv(rm, M3["catch"]), inv(rm, M3["make"])
     w0, w1 = gate("r3", "x5_switch", rm, rw, cat3)

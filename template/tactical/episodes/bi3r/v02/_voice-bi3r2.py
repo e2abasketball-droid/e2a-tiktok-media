@@ -56,6 +56,10 @@ if __name__ == "__main__":
     want = [norm(x) for _, t in S["lines"] for x in t.split()]
     assert [norm(w["text"]) for w in W] == want, ([w["text"] for w in W], want)
     A = anchors(W, silences(a.take))
+    if os.path.exists(os.path.join(D, "voice-anchors-manual.json")):
+        # nearest-silence matching mis-paired 3 pauses on this take (TTS runs up to 0.35 s late after 22 s); the anchors
+        # were then set by hand, in order, from the silencedetect list (checked 2026-12-06)
+        A = [tuple(x) for x in json.load(open(os.path.join(D, "voice-anchors-manual.json")))]
     fix = fixer(A)
     for w in W:
         w["start"], w["end"] = round(fix(w["start"]), 3), round(fix(w["end"]), 3)
@@ -81,5 +85,5 @@ if __name__ == "__main__":
     filt.append("".join(labels) + f"amix=inputs={len(segs)}:normalize=0,apad=pad_dur=0.5[o]")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a.take, "-filter_complex", ";".join(filt), "-map", "[o]", "-ar", "48000", "-ac", "1", a.out_wav], check=True)
     json.dump(out, open(a.out_words, "w"), indent=0)
-    json.dump({"anchors": A}, open(os.path.join(D, "voice-anchors.json"), "w"))
+    json.dump({"anchors": A}, open(os.path.join(D, "voice-anchors-used.json"), "w"))
     print(json.dumps({"voice_end": round(t, 3), "words": len(out), "anchors": len(A), "segments": [[round(x, 3) for x in s] for s in segs]}))

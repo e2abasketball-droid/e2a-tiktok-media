@@ -1,0 +1,109 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -19.16,
+ "voice_in": {
+  "I": -23.6,
+  "LRA": 8.1,
+  "TP": -4.5
+ },
+ "voice_out": {
+  "I": -16.2,
+  "LRA": 7.6,
+  "TP": -2.0
+ },
+ "lines": [
+  {
+   "text": "STOP... forcing this inbound pass!",
+   "phase": "A",
+   "target_off": 1.0,
+   "level_in_db": -17.61,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.3
+  },
+  {
+   "text": "This baseline play has three reads.",
+   "phase": "A",
+   "target_off": 1.0,
+   "level_in_db": -18.41,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.62
+  },
+  {
+   "text": "First, watch the two. He cuts to the basket.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.86,
+   "gain_db": 0.19,
+   "level_out_rel_db": -1.64
+  },
+  {
+   "text": "If his defender loses him, hit him for the layup.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.47,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.64
+  },
+  {
+   "text": "If that cut is covered, four and five set staggered screens.",
+   "phase": "C",
+   "target_off": 0.0,
+   "level_in_db": -19.01,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.01
+  },
+  {
+   "text": "Screen one... screen two...",
+   "phase": "C",
+   "target_off": 0.0,
+   "level_in_db": -18.95,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.26
+  },
+  {
+   "text": "and the one comes off both for an open three.",
+   "phase": "C",
+   "target_off": 1.0,
+   "level_in_db": -16.7,
+   "gain_db": 0.0,
+   "level_out_rel_db": 2.25
+  },
+  {
+   "text": "Now watch the five's defender. If he switches onto the shooter...",
+   "phase": "D",
+   "target_off": 0.0,
+   "level_in_db": -20.32,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.05
+  },
+  {
+   "text": "five dives to the rim for the finish.",
+   "phase": "D",
+   "target_off": 1.0,
+   "level_in_db": -17.24,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.41
+  },
+  {
+   "text": "Don't force the first option.",
+   "phase": "E",
+   "target_off": 0.0,
+   "level_in_db": -19.66,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.39
+  },
+  {
+   "text": "Read what the defense gives you.",
+   "phase": "E",
+   "target_off": 0.0,
+   "level_in_db": -20.21,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.95
+  }
+ ],
+ "mix": {
+  "I": -14.7,
+  "LRA": 8.0,
+  "TP": -1.5
+ }
+}

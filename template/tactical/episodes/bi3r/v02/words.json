@@ -1,0 +1,512 @@
+[
+{
+"text": "STOP...",
+"start": 0.06,
+"end": 0.875,
+"line": "hook1"
+},
+{
+"text": "forcing",
+"start": 0.875,
+"end": 1.282,
+"line": "hook1"
+},
+{
+"text": "this",
+"start": 1.364,
+"end": 1.445,
+"line": "hook1"
+},
+{
+"text": "inbound",
+"start": 1.527,
+"end": 1.853,
+"line": "hook1"
+},
+{
+"text": "pass!",
+"start": 1.934,
+"end": 2.464,
+"line": "hook1"
+},
+{
+"text": "This",
+"start": 3.384,
+"end": 3.541,
+"line": "hook2"
+},
+{
+"text": "baseline",
+"start": 3.619,
+"end": 4.01,
+"line": "hook2"
+},
+{
+"text": "play",
+"start": 4.089,
+"end": 4.324,
+"line": "hook2"
+},
+{
+"text": "has",
+"start": 4.48,
+"end": 4.715,
+"line": "hook2"
+},
+{
+"text": "three",
+"start": 4.794,
+"end": 5.029,
+"line": "hook2"
+},
+{
+"text": "reads.",
+"start": 5.107,
+"end": 5.773,
+"line": "hook2"
+},
+{
+"text": "First,",
+"start": 8.493,
+"end": 9.054,
+"line": "r1a"
+},
+{
+"text": "watch",
+"start": 9.241,
+"end": 9.447,
+"line": "r1a"
+},
+{
+"text": "the",
+"start": 9.516,
+"end": 9.585,
+"line": "r1a"
+},
+{
+"text": "two.",
+"start": 9.654,
+"end": 10.102,
+"line": "r1a"
+},
+{
+"text": "He",
+"start": 10.472,
+"end": 10.609,
+"line": "r1a"
+},
+{
+"text": "cuts",
+"start": 10.678,
+"end": 10.884,
+"line": "r1a"
+},
+{
+"text": "to",
+"start": 10.953,
+"end": 11.021,
+"line": "r1a"
+},
+{
+"text": "the",
+"start": 11.056,
+"end": 11.09,
+"line": "r1a"
+},
+{
+"text": "basket.",
+"start": 11.159,
+"end": 11.708,
+"line": "r1a"
+},
+{
+"text": "If",
+"start": 12.428,
+"end": 12.437,
+"line": "r1b"
+},
+{
+"text": "his",
+"start": 12.517,
+"end": 12.596,
+"line": "r1b"
+},
+{
+"text": "defender",
+"start": 12.676,
+"end": 13.076,
+"line": "r1b"
+},
+{
+"text": "loses",
+"start": 13.156,
+"end": 13.475,
+"line": "r1b"
+},
+{
+"text": "him,",
+"start": 13.555,
+"end": 13.794,
+"line": "r1b"
+},
+{
+"text": "hit",
+"start": 13.977,
+"end": 14.117,
+"line": "r1b"
+},
+{
+"text": "him",
+"start": 14.187,
+"end": 14.257,
+"line": "r1b"
+},
+{
+"text": "for",
+"start": 14.327,
+"end": 14.361,
+"line": "r1b"
+},
+{
+"text": "the",
+"start": 14.396,
+"end": 14.466,
+"line": "r1b"
+},
+{
+"text": "layup.",
+"start": 14.536,
+"end": 14.99,
+"line": "r1b"
+},
+{
+"text": "If",
+"start": 18.41,
+"end": 18.428,
+"line": "r2a"
+},
+{
+"text": "that",
+"start": 18.552,
+"end": 18.675,
+"line": "r2a"
+},
+{
+"text": "cut",
+"start": 18.757,
+"end": 18.839,
+"line": "r2a"
+},
+{
+"text": "is",
+"start": 18.921,
+"end": 19.086,
+"line": "r2a"
+},
+{
+"text": "covered,",
+"start": 19.168,
+"end": 19.702,
+"line": "r2a"
+},
+{
+"text": "four",
+"start": 19.893,
+"end": 20.051,
+"line": "r2a"
+},
+{
+"text": "and",
+"start": 20.131,
+"end": 20.29,
+"line": "r2a"
+},
+{
+"text": "five",
+"start": 20.449,
+"end": 20.608,
+"line": "r2a"
+},
+{
+"text": "set",
+"start": 20.687,
+"end": 20.925,
+"line": "r2a"
+},
+{
+"text": "staggered",
+"start": 21.005,
+"end": 21.402,
+"line": "r2a"
+},
+{
+"text": "screens.",
+"start": 21.481,
+"end": 22.196,
+"line": "r2a"
+},
+{
+"text": "Screen",
+"start": 22.466,
+"end": 22.739,
+"line": "r2s"
+},
+{
+"text": "one...",
+"start": 22.876,
+"end": 23.32,
+"line": "r2s"
+},
+{
+"text": "screen",
+"start": 23.677,
+"end": 24.082,
+"line": "r2s"
+},
+{
+"text": "two...",
+"start": 24.163,
+"end": 24.649,
+"line": "r2s"
+},
+{
+"text": "and",
+"start": 24.869,
+"end": 24.875,
+"line": "r2b"
+},
+{
+"text": "the",
+"start": 24.953,
+"end": 25.03,
+"line": "r2b"
+},
+{
+"text": "one",
+"start": 25.107,
+"end": 25.262,
+"line": "r2b"
+},
+{
+"text": "comes",
+"start": 25.34,
+"end": 25.494,
+"line": "r2b"
+},
+{
+"text": "off",
+"start": 25.572,
+"end": 25.804,
+"line": "r2b"
+},
+{
+"text": "both",
+"start": 25.881,
+"end": 26.113,
+"line": "r2b"
+},
+{
+"text": "for",
+"start": 26.191,
+"end": 26.268,
+"line": "r2b"
+},
+{
+"text": "an",
+"start": 26.345,
+"end": 26.5,
+"line": "r2b"
+},
+{
+"text": "open",
+"start": 26.577,
+"end": 26.964,
+"line": "r2b"
+},
+{
+"text": "three.",
+"start": 27.042,
+"end": 27.506,
+"line": "r2b"
+},
+{
+"text": "Now",
+"start": 31.026,
+"end": 31.168,
+"line": "r3a"
+},
+{
+"text": "watch",
+"start": 31.24,
+"end": 31.454,
+"line": "r3a"
+},
+{
+"text": "the",
+"start": 31.525,
+"end": 31.597,
+"line": "r3a"
+},
+{
+"text": "five's",
+"start": 31.668,
+"end": 31.953,
+"line": "r3a"
+},
+{
+"text": "defender.",
+"start": 32.061,
+"end": 32.703,
+"line": "r3a"
+},
+{
+"text": "If",
+"start": 32.996,
+"end": 33.064,
+"line": "r3a"
+},
+{
+"text": "he",
+"start": 33.132,
+"end": 33.2,
+"line": "r3a"
+},
+{
+"text": "switches",
+"start": 33.269,
+"end": 33.609,
+"line": "r3a"
+},
+{
+"text": "onto",
+"start": 33.712,
+"end": 33.814,
+"line": "r3a"
+},
+{
+"text": "the",
+"start": 33.882,
+"end": 33.95,
+"line": "r3a"
+},
+{
+"text": "shooter...",
+"start": 34.018,
+"end": 34.666,
+"line": "r3a"
+},
+{
+"text": "five",
+"start": 36.186,
+"end": 36.334,
+"line": "r3b"
+},
+{
+"text": "dives",
+"start": 36.424,
+"end": 36.782,
+"line": "r3b"
+},
+{
+"text": "to",
+"start": 36.827,
+"end": 36.872,
+"line": "r3b"
+},
+{
+"text": "the",
+"start": 36.961,
+"end": 37.051,
+"line": "r3b"
+},
+{
+"text": "rim",
+"start": 37.185,
+"end": 37.319,
+"line": "r3b"
+},
+{
+"text": "for",
+"start": 37.409,
+"end": 37.499,
+"line": "r3b"
+},
+{
+"text": "the",
+"start": 37.588,
+"end": 37.678,
+"line": "r3b"
+},
+{
+"text": "finish.",
+"start": 37.946,
+"end": 38.439,
+"line": "r3b"
+},
+{
+"text": "Don't",
+"start": 40.159,
+"end": 40.311,
+"line": "close1"
+},
+{
+"text": "force",
+"start": 40.382,
+"end": 40.594,
+"line": "close1"
+},
+{
+"text": "the",
+"start": 40.664,
+"end": 40.806,
+"line": "close1"
+},
+{
+"text": "first",
+"start": 40.947,
+"end": 41.089,
+"line": "close1"
+},
+{
+"text": "option.",
+"start": 41.16,
+"end": 41.761,
+"line": "close1"
+},
+{
+"text": "Read",
+"start": 44.081,
+"end": 44.304,
+"line": "close2"
+},
+{
+"text": "what",
+"start": 44.378,
+"end": 44.452,
+"line": "close2"
+},
+{
+"text": "the",
+"start": 44.526,
+"end": 44.6,
+"line": "close2"
+},
+{
+"text": "defense",
+"start": 44.823,
+"end": 45.045,
+"line": "close2"
+},
+{
+"text": "gives",
+"start": 45.082,
+"end": 45.267,
+"line": "close2"
+},
+{
+"text": "you.",
+"start": 45.342,
+"end": 45.638,
+"line": "close2"
+}
+]
