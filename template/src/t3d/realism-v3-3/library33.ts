@@ -170,6 +170,7 @@ const keysOf = (f: (t: number) => number, t0: number, t1: number, dt = 0.05): Ke
 
 /** build the Clip32 of player `id` from a script of primitives (sorted by time) */
 export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, label: string): Clip32 => {
+  const r3x = (x: number) => Math.round(x * 1000) / 1000;
   const c = ctxOf(play, id);
   const V = {seed: vary.seed, timing: vary.timing ?? 1, amp: vary.amp ?? 1};
   // V3.3 profile: cadence scales the step rate, posture lowers / raises the base drop and lean, intensity the arm swing
@@ -210,11 +211,16 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
   }
   // turn-rate limit 6 rad/s, centred (mean of a forward and a backward rate-limited pass: the turn starts before and
   // ends after the raw switch). A raw facing switch turned the body 99 deg in 0.13 s (QC trio O2 0.73 s, head pop)
+  // E2A Natural Pivot System (2026-12-06, Box Elevator V2, opt-in play.turnSteps): a player who turns while STANDING
+  // turns at most 3.2 rad/s (~180 deg in 1 s, a pivot / re-facing step pattern) instead of 6 rad/s; the feet follow
+  // with auto pivot steps (see below). Default (flag off) is byte-identical.
+  const TURN = !!(play as Play & {turnSteps?: boolean}).turnSteps;
+  const standAt = (t: number) => c.speed(t) < 0.45 && !segs.some((q) => q.k === 'move' && t >= q.t0 && t <= q.t1);
   {
-    const W = 6 * 0.05;
+    const Wk = hs.map((k) => (TURN && standAt(k[0]) ? 3.2 : 6) * 0.05);
     const fw = hs.map((k) => k[1]), bw = hs.map((k) => k[1]);
-    for (let i = 1; i < fw.length; i++) fw[i] = fw[i - 1] + clamp(fw[i] - fw[i - 1], -W, W);
-    for (let i = bw.length - 2; i >= 0; i--) bw[i] = bw[i + 1] + clamp(bw[i] - bw[i + 1], -W, W);
+    for (let i = 1; i < fw.length; i++) fw[i] = fw[i - 1] + clamp(fw[i] - fw[i - 1], -Wk[i], Wk[i]);
+    for (let i = bw.length - 2; i >= 0; i--) bw[i] = bw[i + 1] + clamp(bw[i] - bw[i + 1], -Wk[i], Wk[i]);
     hs.forEach((k, i) => (k[1] = (fw[i] + bw[i]) / 2));
   }
   // light smoothing (3-tap) so the heading has no corners
@@ -376,6 +382,35 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
     } else {
       push({s: 1, lift: t0, land: t1, f: 0.08, l: 0.17 + K.width, heel: 0.3, air: true});
       push({s: 0, lift: t0, land: t1, f: 0.06, l: -0.17 - K.width, heel: 0.3, air: true});
+    }
+  }
+  // E2A Natural Pivot System (opt-in play.turnSteps): while standing, when the body heading has turned more than 24 deg
+  // away from a planted foot, that foot is picked up and re-placed under the new heading (short, low pivot step,
+  // 0.2 s, one foot at a time, the other foot keeps the weight). Hips never turn over locked feet (QC twist), and a
+  // screener re-facing his defender takes 2-4 small steps like a real one. Jump shots / layups keep their own feet.
+  if (TURN) {
+    const busy = (s: 0 | 1, a: number, b: number) => steps.some((x) => x.s === s && x.lift < b + 0.06 && x.land > a - 0.06);
+    const airW = shot ? [shot.t0 - 0.3, shot.recoverT] : null;
+    const yawAt = (s: 0 | 1, t: number) => {
+      const last = steps.filter((x) => x.s === s && x.land <= t).sort((a, b) => b.land - a.land)[0];
+      return hAt(last ? last.land : 0);
+    };
+    let lastAuto = -1;
+    const auto: Step[] = [];
+    for (let t = 0.1; t < c.dur - 0.25; t += 0.02) {
+      if (!standAt(t) || !standAt(t + 0.2)) continue;
+      if (airW && t > airW[0] && t < airW[1]) continue;
+      if (t < lastAuto + 0.18) continue;
+      const h = hAt(t + 0.1);
+      const dv = ([0, 1] as const).map((s) => Math.abs(wrap(h - yawAt(s, t))));
+      const s = (dv[0] >= dv[1] ? 0 : 1) as 0 | 1;
+      if (dv[s] < 0.42) continue;
+      if (busy(s, t, t + 0.2) || busy((1 - s) as 0 | 1, t, t + 0.2)) continue;
+      const st: Step = {s, lift: r3x(t), land: r3x(t + 0.2), f: 0, l: 0, h: 0.045, heel: 0, toeOff: 0.12};
+      steps.push(st);
+      auto.push(st);
+      steps.sort((a, b) => a.land - b.land || a.s - b.s);
+      lastAuto = t;
     }
   }
   steps.sort((a, b) => a.land - b.land || a.s - b.s);
