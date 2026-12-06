@@ -17,6 +17,8 @@ import type {TeleOvBP} from './telestration3d-bp';
 import {TelestrationBP} from './telestration3d-bp';
 import type {ZoneGridOv} from './zone3d';
 import {ZoneGrid3D} from './zone3d';
+import type {ElevatorDoorsOv} from './elevator3d';
+import {ElevatorDoors3D} from './elevator3d';
 import type {CoverageFamilyOv} from './coverage3d';
 import {Coverage3D, CoverageFx3D} from './coverage3d';
 import type {RulesOv} from './rules3d';
@@ -133,6 +135,8 @@ export type Ov3 =
   | {type: 'blocked'; at: V2; color?: string}
   /** 2026-11-18 (Break the 3-2): defensive WALL tied to the real defenders (see wall3d below) */
   | WallOv
+  /** 2026-12-06 (Box Elevator): dynamic screening corridor between two screeners (elevator3d.tsx) */
+  | ElevatorDoorsOv
   /** floor light (radial) at a spot or under a player; hoop:true also lights the rim */
   | {type: 'glow'; at?: V2; player?: string; r?: number; color?: string; hoop?: boolean; strength?: number}
   /** 2026-11-18 (Eurostep): shoe print pinned to the floor where a COUNTED step lands (n = 1, 2 after the gather);
@@ -736,6 +740,8 @@ export const Overlays3D: React.FC<{play: Play; pt: number; items: LiveOv3[]}> = 
             return <CoverageFx3D key={i} play={play} pt={pt} o={o} a={a} />;
           case 'wall':
             return <Wall3D key={i} play={play} pt={pt} o={o} a={a} />;
+          case 'elevatorDoors':
+            return <ElevatorDoors3D key={i} play={play} pt={pt} o={o} a={a} />;
           case 'print': {
             const st = countedSteps(play, o.player)[o.n - 1];
             if (!st || pt < st.land - 1 / 60) return null;
