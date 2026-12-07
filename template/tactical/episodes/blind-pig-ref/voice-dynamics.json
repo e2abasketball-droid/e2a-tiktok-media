@@ -1,14 +1,14 @@
 {
  "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
- "reference_db": -19.61,
+ "reference_db": -180.0,
  "voice_in": {
-  "I": -22.8,
-  "LRA": 3.5,
+  "I": -21.2,
+  "LRA": 9.1,
   "TP": -4.8
  },
  "voice_out": {
-  "I": -16.2,
-  "LRA": 3.1,
+  "I": -16.1,
+  "LRA": 9.0,
   "TP": -2.0
  },
  "lines": [
@@ -16,70 +16,70 @@
    "text": "STOP fighting for the pass!",
    "phase": "A",
    "target_off": 1.0,
-   "level_in_db": -16.99,
+   "level_in_db": -18.06,
    "gain_db": 0.0,
-   "level_out_rel_db": 2.27
+   "level_out_rel_db": 164.22
   },
   {
    "text": "When your defender denies you, punish him with this.",
    "phase": "A",
    "target_off": 0.5,
-   "level_in_db": -18.01,
+   "level_in_db": -22.65,
    "gain_db": 0.0,
-   "level_out_rel_db": 1.41
+   "level_out_rel_db": 159.66
   },
   {
    "text": "This is the Blind Pig Action. Watch the defender denying the wing.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.33,
+   "level_in_db": -180.0,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.25
+   "level_out_rel_db": 0.0
   },
   {
    "text": "Instead of forcing the pass, move the ball to the high post.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.89,
+   "level_in_db": -180.0,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.25
+   "level_out_rel_db": 0.0
   },
   {
    "text": "Now watch the cutter. He plants, changes direction, and attacks behind his defender.",
    "phase": "B",
    "target_off": 0.5,
-   "level_in_db": -18.96,
+   "level_in_db": -23.39,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.48
+   "level_out_rel_db": 159.0
   },
   {
    "text": "The high post reads the cut and finds him at the rim. Wide open.",
    "phase": "A",
    "target_off": 1.0,
-   "level_in_db": -18.16,
+   "level_in_db": -180.0,
    "gain_db": 0.0,
-   "level_out_rel_db": 1.33
+   "level_out_rel_db": 0.0
   },
   {
    "text": "Don't fight the denial. Read it.",
    "phase": "B",
    "target_off": 0.5,
-   "level_in_db": -21.49,
-   "gain_db": 0.88,
-   "level_out_rel_db": -1.01
+   "level_in_db": -180.0,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.0
   },
   {
    "text": "Go backdoor.",
    "phase": "A",
    "target_off": 1.0,
-   "level_in_db": -16.38,
+   "level_in_db": -17.44,
    "gain_db": 0.0,
-   "level_out_rel_db": 3.07
+   "level_out_rel_db": 164.89
   }
  ],
  "mix": {
-  "I": -14.7,
-  "LRA": 2.7,
+  "I": -14.5,
+  "LRA": 25.9,
   "TP": -1.5
  }
 }

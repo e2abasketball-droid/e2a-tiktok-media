@@ -11,8 +11,9 @@ SRC = os.path.join(T, 'public/tactical/blindpigref/voice-raw.mp3')
 OUT = os.path.join(T, 'public/tactical/blindpigref/voice.wav')
 W = json.load(open(os.path.join(E, 'blindpigref.words-raw.json')))['words']
 # extra silence (s) AFTER the word with this text (first occurrence from the previous match on)
-GAPS = [('pass!', 0.25), ('this.', 0.75), ('Action.', 0.3), ('wing.', 0.55), ('post.', 0.6), ('plants,', 0.35),
-        ('defender.', 0.3), ('open.', 0.8), ('it.', 0.15)]
+# V01b (owner 7 Dec 02:32Z: pauses sounded like cuts) -> gaps roughly halved, 'plants,' gap removed, 12 ms fades at each splice
+GAPS = [('pass!', 0.12), ('this.', 0.4), ('Action.', 0.12), ('wing.', 0.25), ('post.', 0.3), ('plants,', 0.0),
+        ('defender.', 0.15), ('open.', 0.4), ('it.', 0.08)]
 LEAD = 0.12            # silence before the first word (the hook hits almost at once)
 
 cuts, i = [], 0
@@ -31,7 +32,9 @@ parts = []
 sil = lambda d, n: subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', f'anullsrc=r=48000:cl=mono', '-t', str(d), f'{tmp}/{n}.wav'], check=True)
 sil(LEAD, 'lead'); parts.append(f'{tmp}/lead.wav')
 for k, (a, b, g) in enumerate(segs):
-    args = ['ffmpeg', '-v', 'error', '-y', '-i', SRC, '-ss', str(a)] + (['-to', str(b)] if b else []) + ['-ar', '48000', '-ac', '1', f'{tmp}/s{k}.wav']
+    ln = (b - a) if b else 60.0
+    fx = 'afade=t=in:d=0.012' + (f',afade=t=out:st={max(0.0, ln - 0.012):.3f}:d=0.012' if b and g else '')
+    args = ['ffmpeg', '-v', 'error', '-y', '-i', SRC, '-ss', str(a)] + (['-to', str(b)] if b else []) + ['-af', fx, '-ar', '48000', '-ac', '1', f'{tmp}/s{k}.wav']
     subprocess.run(args, check=True); parts.append(f'{tmp}/s{k}.wav')
     if g:
         sil(g, f'g{k}'); parts.append(f'{tmp}/g{k}.wav')
