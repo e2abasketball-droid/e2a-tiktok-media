@@ -192,11 +192,11 @@ def build(words, voice, music):
     if (F2 - F1) / d > 1.3:
         rm = [[0, F2 - 1.3 * d], [d, F2]]
     YP, PP = -40, 50
-    rigP = orbit(['O1', 'O2', 'X2'], F2, YP, PP, 46, safe=(0.08, 0.08, 0.30, 0.24), dmin=5.0)
+    rigP = orbit(['O1', 'O2', 'X2'], F2, YP, PP, 40, safe=(0.08, 0.08, 0.30, 0.24), dmin=5.0)
     cam = [key(0, scaled(rigP, 1.04)), key(d, rigP, 'inOut')]
     o1, o2 = pos('O1', F2), pos('O2', F2)
     xm = [r3(o1[0] + (o2[0] - o1[0]) * 0.62), r3(o1[1] + (o2[1] - o1[1]) * 0.62)]
-    t_x = r3(min(d - 0.6, max(0.6, (M['fight2'] - rm[0][1]) / max(1e-6, (rm[1][1] - rm[0][1]) / d))))
+    t_x = r3(min(d - 0.8, max(0.5, (M['fight2'] - 0.3 - rm[0][1]) / max(1e-6, (rm[1][1] - rm[0][1]) / d))))
     add('wrong', '02 WRONG DECISION: O2 pops for the same lane again, X2 keeps it, red X on the attempted pass', rm, cam,
         [lring('X2', 0.0, d, RED), lane('O1', 'O2', 0.0, d, RED, 1.2),
          {'type': 'blocked', 'at': xm, 'color': RED, 'from': t_x, 'to': r3(d)}],
@@ -232,9 +232,9 @@ def build(words, voice, music):
     d = dur['cut']
     p0 = M['catch4'] + 0.15
     t_at = L('cut', 1, 'cut')
-    rm = [[0, p0], [max(0.35, t_at - 0.05), M['plant'] + 0.1], [d, M['pass'] - 0.05]]
+    rm = [[0, p0], [max(0.35, t_at - 0.05), M['plant'] + 0.1], [d, M['pass'] - 0.3]]
     if (M['plant'] + 0.1 - p0) / rm[1][0] < 0.2:
-        rm = [[0, p0], [d, M['pass'] - 0.05]]
+        rm = [[0, p0], [d, M['pass'] - 0.3]]
     YC, PC = -28, 50
     cam = tmc(rm, 0.0, d, lambda pt: (['O2', 'X2'], [(-3.2, 2.9, 0.0)]), YC, PC, fov=42, dmin=4.6, look=(0.0, 0.2, 0.45),
               safe=(0.10, 0.10, 0.28, 0.25), max_speed=2.2)
@@ -246,7 +246,7 @@ def build(words, voice, music):
     # ------------------------------------------------ 06 PAYOFF (D low finish angle): one cut, one pass, easy finish
     d = dur['payoff']
     t_c1, t_p1, t_fin = L('payoff', 0, 'payoff'), L('payoff', 2, 'payoff'), L('payoff', 4, 'payoff')
-    rm = [[0, M['pass'] - 0.05], [t_p1 + 0.15, M['pass'] + 0.12], [t_fin, M['catch'] + 0.25], [d, min(PLAY['duration'] - 0.05, M['make'] + 0.55)]]
+    rm = [[0, M['pass'] - 0.3], [t_p1 + 0.15, M['pass'] + 0.12], [t_fin, M['catch'] + 0.25], [d, min(PLAY['duration'] - 0.05, M['make'] + 0.55)]]
     t_pa, t_ca, t_mk = inv(rm, M['pass']), inv(rm, M['catch']), inv(rm, M['make'])
     YD, PD = 26, 66
     cam = tmc(rm, 0.0, d, lambda pt: (['O2', 'X2'] + (['O4'] if pt < M['catch'] else []), RIM3), YD, PD, fov=44, dmin=5.0,
@@ -271,7 +271,7 @@ def build(words, voice, music):
         [title(['DENIAL'], [], r3(min(t_den, t_hp - 0.6)), r3(d - RW), size=78, noOut=True),
          title(['DENIAL', 'HIGH POST'], [], r3(t_hp), r3(d - RW), size=78, hold=1, noOut=True),
          title(['DENIAL', 'HIGH POST', 'BACKDOOR'], [2], r3(t_bd), r3(d - RW), size=78, hold=2),
-         {'type': 'logo', 'big': False, 'y': 1440, 'from': r3(max(0.0, d - RW - 1.3)), 'to': r3(d - RW)},
+         {'type': 'logo', 'big': False, 'y': 1600, 'from': r3(max(0.0, d - RW - 1.3)), 'to': r3(d - RW)},
          {'type': 'rewind', 'label': '', 'from': r3(d - RW), 'to': r3(d)}], lo=0.0, rewind=True)
 
     kw = ["won't", 'Perfect.', 'Stop', 'overplays,', 'better.', 'high', 'post.', 'behind', 'One', 'cut.', 'pass.', 'easy', 'finish.', 'advantage.']
@@ -282,7 +282,7 @@ def build(words, voice, music):
     ep = {'id': 'e2a-blind-pig-v02', 'title': 'BLIND PIG ACTION V02', 'fps': 30, 'voice': voice,
           'tail': r3(t_end - e0('lesson')), 'autoSfx': False, 'pinV2': True, 'env': 'cinema', 'athleteRenderer': 'v33',
           'words': [w for k, _ in LINES for w in W[k]], 'subtitleGroups': groups, 'subtitleBlock': True, 'subtitleCommas': True,
-          'subtitleCase': 'sentence', 'subtitleY': SUB_Y, 'subtitleSize': 50, 'subtitleHide': [[r3(e0('lesson') + 0.3), t_end]],
+          'subtitleCase': 'sentence', 'subtitleY': SUB_Y, 'subtitleSize': 50, 'subtitleHide': [[r3(min(e0('lesson') + 0.3, cuts['lesson'] + dur['lesson'] - 0.55 - 1.3)), t_end]],
           'keywords': kw, 'gradeBottom': 0.15, 'shots': shots, 'plays': PL}
     if music:
         ep['music'] = {'src': music, 'volume': 1}
