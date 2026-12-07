@@ -14,3 +14,10 @@ template/public/box-elevator-v3/*.wav
 # THE EUROPEAN WAY documentary: rendered audio + 3D insert (regenerate with documentary/european-way/_audio-ew.sh and the ew3d render)
 template/public/european-way/*.wav
 template/public/european-way/ew3d.mp4
+# THE EUROPEAN WAY V02: third-party photos (Commons CC BY / CC BY-SA), their cut-outs and the owner-supplied NBA mark stay
+# out of this public repo (kept in the private project folder); provenance is committed. Rendered audio + 3D insert too.
+template/public/european-way-v2/photos/*.jpg
+template/public/european-way-v2/cut/
+template/public/european-way-v2/logos/
+template/public/european-way-v2/*.wav
+template/public/european-way-v2/ew3d-v02.mp4

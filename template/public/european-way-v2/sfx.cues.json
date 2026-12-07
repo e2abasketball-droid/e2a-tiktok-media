@@ -1,0 +1,77 @@
+[
+{
+"t": 0.14,
+"sound": "impact_big",
+"db": -6
+},
+{
+"t": 7.44,
+"sound": "bass_hit",
+"db": -14
+},
+{
+"t": 10.43,
+"sound": "whip",
+"db": -20
+},
+{
+"t": 11.76,
+"sound": "whip",
+"db": -20
+},
+{
+"t": 13.87,
+"sound": "impact",
+"db": -15
+},
+{
+"t": 15.47,
+"sound": "tick",
+"db": -18
+},
+{
+"t": 20.432,
+"sound": "impact",
+"db": -19
+},
+{
+"t": 27.282,
+"sound": "tick",
+"db": -15
+},
+{
+"t": 28.733,
+"sound": "whip",
+"db": -20
+},
+{
+"t": 30.582,
+"sound": "whip",
+"db": -20
+},
+{
+"t": 32.075,
+"sound": "whip",
+"db": -20
+},
+{
+"t": 36.542,
+"sound": "whoosh",
+"db": -18
+},
+{
+"t": 46.804,
+"sound": "impact",
+"db": -13
+},
+{
+"t": 51.234,
+"sound": "impact",
+"db": -14
+},
+{
+"t": 56.368,
+"sound": "bass_hit",
+"db": -15
+}
+]

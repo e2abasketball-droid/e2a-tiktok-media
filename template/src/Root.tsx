@@ -12,6 +12,7 @@ import {ChoreoLab} from './t3d/ChoreoLab';
 import euroA from '../tactical/plays/euro-a.json';
 import {Tactical3D, tactical3dDuration} from './t3d/Tactical3D';
 import {EuropeanWay, ewDuration} from './documentary/EuropeanWay';
+import {EuropeanWayV02, ewV02Duration} from './documentary/EuropeanWayV02';
 import ewWords from '../documentary/european-way/ew.words.json';
 import {staggerEpisode, staggerEpisodeV2} from './t3d/episode';
 import {Tactical, tacticalDuration} from './tactical/Tactical';
@@ -141,6 +142,16 @@ export const Root: React.FC = () => (
       height={1920}
       defaultProps={{words: ewWords, audio: 'european-way/nathaniel-ew-take-raw.mp3', clip3d: 'european-way/ew3d.mp4', clip3dAt: 37.6, tail: 0.5}}
       calculateMetadata={({props}) => ({durationInFrames: Math.ceil(ewDuration(props) * 30)})}
+    />
+    <Composition
+      id="EuropeanWayV02"
+      component={EuropeanWayV02}
+      durationInFrames={30 * 58}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={{words: ewWords, audio: 'european-way/nathaniel-ew-take-raw.mp3', clip3d: 'european-way-v2/ew3d-v02.mp4', clip3dAt: 37.6, tail: 0.5, hook: 'B' as const}}
+      calculateMetadata={({props}) => ({durationInFrames: Math.ceil((props.previewHookOnly ? 3.2 : ewV02Duration(props)) * 30)})}
     />
     </>
 );

@@ -14,7 +14,7 @@ import MAP from './europeanWayMap.json';
 
 // Anton's repo subset has no Latin Extended-A (Č, Ć, š...): the OFL Google Fonts latin-ext subset fills those glyphs only
 loadFont({family: 'AntonExt', url: staticFile('european-way/anton-latin-ext.woff2'), weight: '400'});
-const DISPLAY = 'Anton, AntonExt, Impact, sans-serif';
+export const DISPLAY = 'Anton, AntonExt, Impact, sans-serif';
 
 export type EWWord = {text: string; start: number; end: number};
 export type EuropeanWayProps = {
@@ -27,28 +27,28 @@ export type EuropeanWayProps = {
   cover?: boolean; // cover still: no subtitles, cover title at the bottom
 };
 
-const NAVY = '#0B1C3D';
-const NAVY2 = '#12294D';
-const GOLD = '#C9A24D';
-const GOLD_DEEP = '#A9842F';
-const WHITE = '#FFFFFF';
-const GREY = '#8A94A8';
+export const NAVY = '#0B1C3D';
+export const NAVY2 = '#12294D';
+export const GOLD = '#C9A24D';
+export const GOLD_DEEP = '#A9842F';
+export const WHITE = '#FFFFFF';
+export const GREY = '#8A94A8';
 
-const clamp = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
-const eo = (x: number) => 1 - Math.pow(1 - clamp(x), 3);
-const eio = (x: number) => {
+export const clamp = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+export const eo = (x: number) => 1 - Math.pow(1 - clamp(x), 3);
+export const eio = (x: number) => {
   const u = clamp(x);
   return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
 };
-const lerp = (a: number, b: number, u: number) => a + (b - a) * u;
+export const lerp = (a: number, b: number, u: number) => a + (b - a) * u;
 /** fade in at a, out at b */
-const win = (t: number, a: number, b: number, fi = 0.25, fo = 0.25) => Math.min(eo((t - a) / fi), eo((b - t) / fo));
-const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+export const win = (t: number, a: number, b: number, fi = 0.25, fo = 0.25) => Math.min(eo((t - a) / fi), eo((b - t) / fo));
+export const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 
 export const ewDuration = (p: EuropeanWayProps) => p.words[p.words.length - 1].end + p.tail;
 
 /** start time of the n-th occurrence of a phrase in the narration */
-const makeCue = (words: EWWord[]) => (phrase: string, nth = 0) => {
+export const makeCue = (words: EWWord[]) => (phrase: string, nth = 0) => {
   const ph = phrase.split(/\s+/).map(norm);
   let k = 0;
   for (let i = 0; i + ph.length <= words.length; i++) {
@@ -61,11 +61,11 @@ const makeCue = (words: EWWord[]) => (phrase: string, nth = 0) => {
 };
 
 // ------------------------------------------------------------------------------------------------ map
-type Cam = {t: number; x: number; y: number; z: number};
-const P = MAP.points as unknown as Record<string, [number, number]>;
-const mid = (a: [number, number], b: [number, number], f = 0.5): [number, number] => [lerp(a[0], b[0], f), lerp(a[1], b[1], f)];
+export type Cam = {t: number; x: number; y: number; z: number};
+export const P = MAP.points as unknown as Record<string, [number, number]>;
+export const mid = (a: [number, number], b: [number, number], f = 0.5): [number, number] => [lerp(a[0], b[0], f), lerp(a[1], b[1], f)];
 
-const camAt = (keys: Cam[], t: number): Cam => {
+export const camAt = (keys: Cam[], t: number): Cam => {
   if (t <= keys[0].t) return keys[0];
   for (let i = 0; i + 1 < keys.length; i++) {
     const a = keys[i], b = keys[i + 1];
@@ -79,7 +79,7 @@ const camAt = (keys: Cam[], t: number): Cam => {
   return keys[keys.length - 1];
 };
 
-const arcPath = (a: [number, number], b: [number, number], lift = 0.28) => {
+export const arcPath = (a: [number, number], b: [number, number], lift = 0.28) => {
   const m = mid(a, b);
   const dx = b[0] - a[0], dy = b[1] - a[1];
   const L = Math.hypot(dx, dy);
@@ -87,7 +87,7 @@ const arcPath = (a: [number, number], b: [number, number], lift = 0.28) => {
   return `M${a[0]},${a[1]} Q${c[0]},${c[1]} ${b[0]},${b[1]}`;
 };
 
-const MapLayer: React.FC<{cam: Cam; focusY: number; hi: Record<string, number>; dim: number; children?: React.ReactNode}> = ({cam, focusY, hi, dim, children}) => {
+export const MapLayer: React.FC<{cam: Cam; focusY: number; hi: Record<string, number>; dim: number; children?: React.ReactNode}> = ({cam, focusY, hi, dim, children}) => {
   const tx = 540 - cam.x * cam.z;
   const ty = focusY - cam.y * cam.z;
   return (
@@ -126,7 +126,7 @@ const MapLayer: React.FC<{cam: Cam; focusY: number; hi: Record<string, number>; 
 };
 
 /** pin in map units (drawn inside the map group, constant screen size) */
-const Pin: React.FC<{p: [number, number]; z: number; a: number; label?: string; pulse?: number; size?: number}> = ({p, z, a, label, pulse = 0, size = 1}) => {
+export const Pin: React.FC<{p: [number, number]; z: number; a: number; label?: string; pulse?: number; size?: number}> = ({p, z, a, label, pulse = 0, size = 1}) => {
   if (a <= 0) return null;
   const s = size / z;
   return (
@@ -143,7 +143,7 @@ const Pin: React.FC<{p: [number, number]; z: number; a: number; label?: string; 
 };
 
 // ------------------------------------------------------------------------------------------------ type helpers
-const Txt: React.FC<{children: React.ReactNode; y: number; size: number; color?: string; font?: string; weight?: number; a?: number; rise?: number; ls?: number; x?: number; align?: 'center' | 'left'; shadow?: boolean}> = ({
+export const Txt: React.FC<{children: React.ReactNode; y: number; size: number; color?: string; font?: string; weight?: number; a?: number; rise?: number; ls?: number; x?: number; align?: 'center' | 'left'; shadow?: boolean}> = ({
   children, y, size, color = WHITE, font = DISPLAY, weight = 400, a = 1, rise = 0, ls = 1, x = 0, align = 'center', shadow = true,
 }) =>
   a <= 0 ? null : (
@@ -159,7 +159,7 @@ const Txt: React.FC<{children: React.ReactNode; y: number; size: number; color?:
   );
 
 // simplified national flags (geometry only; Serbia = civil tricolour without the coat of arms)
-const Flag: React.FC<{c: 'GRC' | 'SRB' | 'FRA' | 'DEU' | 'SVN'; w?: number}> = ({c, w = 84}) => {
+export const Flag: React.FC<{c: 'GRC' | 'SRB' | 'FRA' | 'DEU' | 'SVN'; w?: number}> = ({c, w = 84}) => {
   const h = (w * 2) / 3;
   const stripes = (cols: string[], vertical = false) =>
     cols.map((col, i) =>
@@ -187,7 +187,7 @@ const Flag: React.FC<{c: 'GRC' | 'SRB' | 'FRA' | 'DEU' | 'SVN'; w?: number}> = (
   );
 };
 
-const Trophy: React.FC<{size: number; color?: string}> = ({size, color = GOLD}) => (
+export const Trophy: React.FC<{size: number; color?: string}> = ({size, color = GOLD}) => (
   // generic cup icon (not a replica of any federation trophy)
   <svg width={size} height={size} viewBox="0 0 100 100">
     <path d="M28 12h44v18c0 16-9 27-22 29-13-2-22-13-22-29z" fill={color} />
