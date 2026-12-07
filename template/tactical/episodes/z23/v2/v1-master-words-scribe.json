@@ -1,0 +1,536 @@
+[
+{
+"text": "If",
+"start": 0.14,
+"end": 0.28,
+"line": "hook"
+},
+{
+"text": "only",
+"start": 0.36,
+"end": 0.6,
+"line": "hook"
+},
+{
+"text": "one",
+"start": 0.84,
+"end": 1.02,
+"line": "hook"
+},
+{
+"text": "defender",
+"start": 1.08,
+"end": 1.48,
+"line": "hook"
+},
+{
+"text": "moves,",
+"start": 1.56,
+"end": 1.9,
+"line": "hook"
+},
+{
+"text": "your",
+"start": 2.08,
+"end": 2.22,
+"line": "hook"
+},
+{
+"text": "two-three",
+"start": 2.3,
+"end": 2.7,
+"line": "hook"
+},
+{
+"text": "zone",
+"start": 2.8,
+"end": 3.08,
+"line": "hook"
+},
+{
+"text": "is",
+"start": 3.14,
+"end": 3.32,
+"line": "hook"
+},
+{
+"text": "already",
+"start": 3.4,
+"end": 3.9,
+"line": "hook"
+},
+{
+"text": "in",
+"start": 3.94,
+"end": 4.04,
+"line": "hook"
+},
+{
+"text": "trouble.",
+"start": 4.12,
+"end": 4.46,
+"line": "hook"
+},
+{
+"text": "Two",
+"start": 5.04,
+"end": 5.18,
+"line": "form"
+},
+{
+"text": "defenders",
+"start": 5.24,
+"end": 5.68,
+"line": "form"
+},
+{
+"text": "up",
+"start": 5.76,
+"end": 5.88,
+"line": "form"
+},
+{
+"text": "top,",
+"start": 5.96,
+"end": 6.22,
+"line": "form"
+},
+{
+"text": "three",
+"start": 6.64,
+"end": 6.88,
+"line": "form"
+},
+{
+"text": "behind.",
+"start": 6.98,
+"end": 7.48,
+"line": "form"
+},
+{
+"text": "When",
+"start": 8.08,
+"end": 8.18,
+"line": "wing"
+},
+{
+"text": "the",
+"start": 8.22,
+"end": 8.32,
+"line": "wing"
+},
+{
+"text": "ball",
+"start": 8.36,
+"end": 8.52,
+"line": "wing"
+},
+{
+"text": "moves",
+"start": 8.6,
+"end": 8.82,
+"line": "wing"
+},
+{
+"text": "to",
+"start": 8.88,
+"end": 8.96,
+"line": "wing"
+},
+{
+"text": "the",
+"start": 9.0,
+"end": 9.1,
+"line": "wing"
+},
+{
+"text": "wing,",
+"start": 9.16,
+"end": 9.38,
+"line": "wing"
+},
+{
+"text": "the",
+"start": 9.58,
+"end": 9.68,
+"line": "wing"
+},
+{
+"text": "nearest",
+"start": 9.78,
+"end": 10.14,
+"line": "wing"
+},
+{
+"text": "top",
+"start": 10.18,
+"end": 10.34,
+"line": "wing"
+},
+{
+"text": "defender",
+"start": 10.38,
+"end": 10.8,
+"line": "wing"
+},
+{
+"text": "steps",
+"start": 10.92,
+"end": 11.2,
+"line": "wing"
+},
+{
+"text": "out.",
+"start": 11.319,
+"end": 11.54,
+"line": "wing"
+},
+{
+"text": "The",
+"start": 11.84,
+"end": 11.96,
+"line": "wing"
+},
+{
+"text": "other",
+"start": 12.02,
+"end": 12.2,
+"line": "wing"
+},
+{
+"text": "four",
+"start": 12.32,
+"end": 12.56,
+"line": "wing"
+},
+{
+"text": "adjust",
+"start": 12.62,
+"end": 13.1,
+"line": "wing"
+},
+{
+"text": "to",
+"start": 13.14,
+"end": 13.24,
+"line": "wing"
+},
+{
+"text": "protect",
+"start": 13.26,
+"end": 13.6,
+"line": "wing"
+},
+{
+"text": "the",
+"start": 13.64,
+"end": 13.74,
+"line": "wing"
+},
+{
+"text": "space",
+"start": 13.78,
+"end": 14.06,
+"line": "wing"
+},
+{
+"text": "behind",
+"start": 14.14,
+"end": 14.54,
+"line": "wing"
+},
+{
+"text": "him.",
+"start": 14.56,
+"end": 14.72,
+"line": "wing"
+},
+{
+"text": "In",
+"start": 15.35,
+"end": 15.41,
+"line": "corner"
+},
+{
+"text": "the",
+"start": 15.45,
+"end": 15.53,
+"line": "corner"
+},
+{
+"text": "corner,",
+"start": 15.61,
+"end": 15.95,
+"line": "corner"
+},
+{
+"text": "the",
+"start": 16.19,
+"end": 16.29,
+"line": "corner"
+},
+{
+"text": "low",
+"start": 16.37,
+"end": 16.53,
+"line": "corner"
+},
+{
+"text": "defender",
+"start": 16.59,
+"end": 16.97,
+"line": "corner"
+},
+{
+"text": "takes",
+"start": 17.05,
+"end": 17.27,
+"line": "corner"
+},
+{
+"text": "the",
+"start": 17.31,
+"end": 17.43,
+"line": "corner"
+},
+{
+"text": "ball",
+"start": 17.47,
+"end": 17.73,
+"line": "corner"
+},
+{
+"text": "while",
+"start": 17.93,
+"end": 18.05,
+"line": "corner"
+},
+{
+"text": "the",
+"start": 18.09,
+"end": 18.19,
+"line": "corner"
+},
+{
+"text": "rest",
+"start": 18.29,
+"end": 18.63,
+"line": "corner"
+},
+{
+"text": "shift",
+"start": 18.71,
+"end": 18.93,
+"line": "corner"
+},
+{
+"text": "to",
+"start": 18.99,
+"end": 19.07,
+"line": "corner"
+},
+{
+"text": "protect",
+"start": 19.09,
+"end": 19.43,
+"line": "corner"
+},
+{
+"text": "the",
+"start": 19.47,
+"end": 19.57,
+"line": "corner"
+},
+{
+"text": "middle",
+"start": 19.65,
+"end": 19.89,
+"line": "corner"
+},
+{
+"text": "and",
+"start": 20.03,
+"end": 20.15,
+"line": "corner"
+},
+{
+"text": "the",
+"start": 20.19,
+"end": 20.27,
+"line": "corner"
+},
+{
+"text": "rim.",
+"start": 20.35,
+"end": 20.61,
+"line": "corner"
+},
+{
+"text": "Reverse",
+"start": 21.21,
+"end": 21.59,
+"line": "rev"
+},
+{
+"text": "the",
+"start": 21.63,
+"end": 21.69,
+"line": "rev"
+},
+{
+"text": "ball",
+"start": 21.75,
+"end": 22.01,
+"line": "rev"
+},
+{
+"text": "and",
+"start": 22.19,
+"end": 22.27,
+"line": "rev"
+},
+{
+"text": "the",
+"start": 22.31,
+"end": 22.39,
+"line": "rev"
+},
+{
+"text": "entire",
+"start": 22.43,
+"end": 22.93,
+"line": "rev"
+},
+{
+"text": "defense",
+"start": 22.99,
+"end": 23.39,
+"line": "rev"
+},
+{
+"text": "adjusts",
+"start": 23.51,
+"end": 23.93,
+"line": "rev"
+},
+{
+"text": "again.",
+"start": 23.99,
+"end": 24.37,
+"line": "rev"
+},
+{
+"text": "Watch",
+"start": 24.77,
+"end": 25.01,
+"line": "rev"
+},
+{
+"text": "all",
+"start": 26.85,
+"end": 27.07,
+"line": "watch"
+},
+{
+"text": "five",
+"start": 27.15,
+"end": 27.37,
+"line": "watch"
+},
+{
+"text": "defenders.",
+"start": 27.45,
+"end": 28.03,
+"line": "watch"
+},
+{
+"text": "Every",
+"start": 28.39,
+"end": 28.67,
+"line": "watch"
+},
+{
+"text": "pass",
+"start": 28.79,
+"end": 29.15,
+"line": "watch"
+},
+{
+"text": "changes",
+"start": 29.23,
+"end": 29.589,
+"line": "watch"
+},
+{
+"text": "their",
+"start": 29.65,
+"end": 29.75,
+"line": "watch"
+},
+{
+"text": "positions.",
+"start": 29.809,
+"end": 30.41,
+"line": "watch"
+},
+{
+"text": "Five",
+"start": 32.05,
+"end": 32.27,
+"line": "five"
+},
+{
+"text": "defenders,",
+"start": 32.33,
+"end": 32.91,
+"line": "five"
+},
+{
+"text": "one",
+"start": 33.33,
+"end": 33.55,
+"line": "five"
+},
+{
+"text": "connected",
+"start": 33.67,
+"end": 34.11,
+"line": "five"
+},
+{
+"text": "defense.",
+"start": 34.17,
+"end": 34.69,
+"line": "five"
+},
+{
+"text": "Follow",
+"start": 35.19,
+"end": 35.49,
+"line": "close"
+},
+{
+"text": "for",
+"start": 35.59,
+"end": 35.71,
+"line": "close"
+},
+{
+"text": "more",
+"start": 35.79,
+"end": 35.99,
+"line": "close"
+},
+{
+"text": "European",
+"start": 36.05,
+"end": 36.53,
+"line": "close"
+},
+{
+"text": "basketball.",
+"start": 36.61,
+"end": 37.21,
+"line": "close"
+}
+]

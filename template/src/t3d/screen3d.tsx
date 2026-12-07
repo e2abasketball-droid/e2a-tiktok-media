@@ -167,7 +167,7 @@ type W = {text: string; start: number; end: number};
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 
 /** premium subtitles: max two short lines, words appear exactly when spoken, key words in gold */
-export const PremiumSubtitles: React.FC<{words: W[]; t: number; keys: string[]; y?: number; size?: number; hideRanges?: [number, number][]; sizes?: number[]; block?: boolean; sentence?: boolean; commas?: boolean}> = ({words, t, keys, y = 1290, size = 56, hideRanges = [], sizes, block = false, sentence = false, commas = false}) => {
+export const PremiumSubtitles: React.FC<{words: W[]; t: number; keys: string[]; y?: number; size?: number; hideRanges?: [number, number][]; sizes?: number[]; block?: boolean; sentence?: boolean; commas?: boolean; plate?: boolean}> = ({words, t, keys, y = 1290, size = 56, hideRanges = [], sizes, block = false, sentence = false, commas = false, plate = false}) => {
   const groups = React.useMemo(() => {
     // explicit burst sizes (2026-11-15, Ghost Screen brief: 3-7 words per burst) when the episode gives them
     if (sizes && sizes.reduce((a, b) => a + b, 0) === words.length) {
@@ -210,7 +210,9 @@ export const PremiumSubtitles: React.FC<{words: W[]; t: number; keys: string[]; 
   const outA = clamp((end - t) / 0.18);
   return (
     // 2026-11-24 (NBA vs EuroLeague V3, opt-in `sentence`): sentence case, centred on the frame, slightly lighter weight
-    <div style={{position: 'absolute', left: sentence ? 70 : 90, right: sentence ? 70 : 170, top: y, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: `4px ${size * 0.26}px`, opacity: outA}}>
+    <div style={{position: 'absolute', left: sentence ? 70 : 90, right: sentence ? 70 : 170, top: y, display: 'flex', justifyContent: 'center', opacity: outA}}>
+    {/* 2026-12-07 (2-3 Zone V2, opt-in `subtitlePlate`): soft navy plate behind the sense unit, so court lines never touch the text */}
+    <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: `4px ${size * 0.26}px`, ...(plate ? {background: `rgba(${T.navyRgb},0.62)`, padding: '8px 22px 10px', borderRadius: 16} : {})}}>
       {g.map((w, i) => {
         // block mode (Ghost V2 brief: no word-by-word reveal): the whole sense unit appears at once
         const t0 = block ? g[0].start : w.start;
@@ -239,6 +241,7 @@ export const PremiumSubtitles: React.FC<{words: W[]; t: number; keys: string[]; 
           </span>
         );
       })}
+    </div>
     </div>
   );
 };

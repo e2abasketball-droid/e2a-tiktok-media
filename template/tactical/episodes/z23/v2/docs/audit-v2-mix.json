@@ -1,0 +1,205 @@
+{
+ "audio": "public/z23v2/mix.final.wav",
+ "lufs": -14.0,
+ "true_peak": -1.5,
+ "clipped_samples": 0,
+ "speech_ref_db": -16.6,
+ "events": [
+  {
+   "from": 3.41,
+   "to": 3.5,
+   "dur": 0.09,
+   "class": "C",
+   "after": "zone",
+   "before": "already",
+   "digital_s": 0,
+   "min_db_rel": -30.5,
+   "abrupt": false
+  },
+  {
+   "from": 4.87,
+   "to": 4.93,
+   "dur": 0.06,
+   "class": "B",
+   "after": "TROUBLE.",
+   "before": "Two",
+   "digital_s": 0,
+   "min_db_rel": -26.1,
+   "abrupt": false
+  },
+  {
+   "from": 7.32,
+   "to": 7.55,
+   "dur": 0.23,
+   "class": "B",
+   "after": "behind.",
+   "before": "When",
+   "digital_s": 0,
+   "min_db_rel": -40.5,
+   "abrupt": false
+  },
+  {
+   "from": 9.13,
+   "to": 9.22,
+   "dur": 0.09,
+   "class": "B",
+   "after": "wing,",
+   "before": "the",
+   "digital_s": 0,
+   "min_db_rel": -30.4,
+   "abrupt": false
+  },
+  {
+   "from": 9.78,
+   "to": 9.84,
+   "dur": 0.06,
+   "class": "C",
+   "after": "nearest",
+   "before": "top",
+   "digital_s": 0,
+   "min_db_rel": -27.9,
+   "abrupt": false
+  },
+  {
+   "from": 11.0,
+   "to": 11.05,
+   "dur": 0.05,
+   "class": "C",
+   "after": "steps",
+   "before": "out,",
+   "digital_s": 0,
+   "min_db_rel": -27.5,
+   "abrupt": false
+  },
+  {
+   "from": 11.47,
+   "to": 11.55,
+   "dur": 0.08,
+   "class": "B",
+   "after": "out,",
+   "before": "while",
+   "digital_s": 0,
+   "min_db_rel": -30.5,
+   "abrupt": false
+  },
+  {
+   "from": 13.55,
+   "to": 13.74,
+   "dur": 0.19,
+   "class": "B",
+   "after": "him.",
+   "before": "When",
+   "digital_s": 0,
+   "min_db_rel": -30.0,
+   "abrupt": false
+  },
+  {
+   "from": 14.95,
+   "to": 15.1,
+   "dur": 0.15,
+   "class": "B",
+   "after": "corner,",
+   "before": "the",
+   "digital_s": 0,
+   "min_db_rel": -32.8,
+   "abrupt": false
+  },
+  {
+   "from": 22.0,
+   "to": 22.06,
+   "dur": 0.06,
+   "class": "B",
+   "after": "again.",
+   "before": "Watch",
+   "digital_s": 0,
+   "min_db_rel": -28.5,
+   "abrupt": false
+  },
+  {
+   "from": 23.99,
+   "to": 24.07,
+   "dur": 0.08,
+   "class": "B",
+   "after": "defenders.",
+   "before": "Every",
+   "digital_s": 0,
+   "min_db_rel": -29.7,
+   "abrupt": false
+  },
+  {
+   "from": 29.79,
+   "to": 29.85,
+   "dur": 0.06,
+   "class": "B",
+   "after": "defence.",
+   "before": "Follow",
+   "digital_s": 0,
+   "min_db_rel": -24.9,
+   "abrupt": false
+  },
+  {
+   "from": 32.13,
+   "to": 32.2,
+   "dur": 0.07,
+   "class": "B",
+   "after": "basketball.",
+   "before": "",
+   "digital_s": 0,
+   "min_db_rel": -31.2,
+   "abrupt": false
+  },
+  {
+   "from": 32.54,
+   "to": 32.67,
+   "dur": 0.13,
+   "class": "B",
+   "after": "basketball.",
+   "before": "",
+   "digital_s": 0,
+   "min_db_rel": -29.5,
+   "abrupt": false
+  },
+  {
+   "from": 32.73,
+   "to": 33.28,
+   "dur": 0.55,
+   "class": "A",
+   "after": "basketball.",
+   "before": "",
+   "digital_s": 0,
+   "min_db_rel": -76.7,
+   "abrupt": false
+  }
+ ],
+ "gain_jumps": [
+  [
+   9.7,
+   -13.7
+  ],
+  [
+   21.2,
+   -10.1
+  ],
+  [
+   28.7,
+   -15.6
+  ],
+  [
+   29.3,
+   -10.3
+  ],
+  [
+   31.8,
+   11.1
+  ]
+ ],
+ "checks": [],
+ "summary": {
+  "A": 1,
+  "B": 11,
+  "C": 3,
+  "D": 0,
+  "E": 0,
+  "F": 0
+ }
+}

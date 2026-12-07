@@ -219,7 +219,10 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
   const TURN_THR = (play as Play & {turnStepsThr?: number}).turnStepsThr ?? 0.42;
   const standAt = (t: number) => c.speed(t) < 0.45 && !segs.some((q) => q.k === 'move' && t >= q.t0 && t <= q.t1);
   {
-    const Wk = hs.map((k) => (TURN && standAt(k[0]) ? 3.2 : 6) * 0.05);
+    // V4 (2026-12-07, 2-3 Zone V2, opt-in play.turnStepsAccel = m/s): the same capped turn rate also while the player is
+    // still slower than this (first steps of a move): the hips no longer whip round over the planted feet at a start
+    const ACC = (play as Play & {turnStepsAccel?: number}).turnStepsAccel ?? 0;
+    const Wk = hs.map((k) => (TURN && (standAt(k[0]) || (ACC > 0 && c.speed(k[0]) < ACC)) ? 3.2 : 6) * 0.05);
     const fw = hs.map((k) => k[1]), bw = hs.map((k) => k[1]);
     for (let i = 1; i < fw.length; i++) fw[i] = fw[i - 1] + clamp(fw[i] - fw[i - 1], -Wk[i], Wk[i]);
     for (let i = bw.length - 2; i >= 0; i--) bw[i] = bw[i + 1] + clamp(bw[i] - bw[i + 1], -Wk[i], Wk[i]);

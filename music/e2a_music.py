@@ -48,6 +48,9 @@ def mix_cfg():
             d.update({k: v for k, v in json.load(f).get('music', {}).items() if not k.startswith('_')})
     except (OSError, ValueError):
         pass
+    # 2026-12-07 (2-3 Zone V2, opt-in): per-video overrides, e.g. E2A_MIX_OVERRIDE='{"silenceBeforePayoff": 0}' for a continuous bed
+    if os.environ.get('E2A_MIX_OVERRIDE'):
+        d.update(json.loads(os.environ['E2A_MIX_OVERRIDE']))
     return d
 
 # ---------------------------------------------------------------------------------------------

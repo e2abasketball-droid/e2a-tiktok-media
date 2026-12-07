@@ -1,0 +1,435 @@
+{
+"script": "If only ONE DEFENDER moves, your two-three zone is already IN TROUBLE. Two defenders up top, three behind. When the ball moves to the wing, the nearest top defender steps out, while the other four adjust behind him. When it goes to the corner, the low defender takes over, and the rest protect the middle and the rim. Reverse the ball, and the whole defence shifts again. Watch all five defenders. Every pass changes their positions. Five defenders. One connected defence. Follow for more European basketball.",
+"words": [
+{
+"text": "If",
+"start": 0.1,
+"end": 0.26
+},
+{
+"text": "only",
+"start": 0.36,
+"end": 0.62
+},
+{
+"text": "ONE",
+"start": 0.88,
+"end": 1.08
+},
+{
+"text": "DEFENDER",
+"start": 1.14,
+"end": 1.54
+},
+{
+"text": "moves,",
+"start": 1.62,
+"end": 1.94
+},
+{
+"text": "your",
+"start": 2.18,
+"end": 2.34
+},
+{
+"text": "two-three",
+"start": 2.4,
+"end": 2.82
+},
+{
+"text": "zone",
+"start": 2.94,
+"end": 3.2
+},
+{
+"text": "is",
+"start": 3.3,
+"end": 3.52
+},
+{
+"text": "already",
+"start": 3.64,
+"end": 4.12
+},
+{
+"text": "IN",
+"start": 4.16,
+"end": 4.26
+},
+{
+"text": "TROUBLE.",
+"start": 4.32,
+"end": 4.7
+},
+{
+"text": "Two",
+"start": 5.18,
+"end": 5.3
+},
+{
+"text": "defenders",
+"start": 5.34,
+"end": 5.74
+},
+{
+"text": "up",
+"start": 5.8,
+"end": 5.9
+},
+{
+"text": "top,",
+"start": 5.96,
+"end": 6.22
+},
+{
+"text": "three",
+"start": 6.54,
+"end": 6.76
+},
+{
+"text": "behind.",
+"start": 6.84,
+"end": 7.3
+},
+{
+"text": "When",
+"start": 7.68,
+"end": 7.78
+},
+{
+"text": "the",
+"start": 7.82,
+"end": 7.88
+},
+{
+"text": "ball",
+"start": 7.94,
+"end": 8.119
+},
+{
+"text": "moves",
+"start": 8.18,
+"end": 8.4
+},
+{
+"text": "to",
+"start": 8.46,
+"end": 8.54
+},
+{
+"text": "the",
+"start": 8.58,
+"end": 8.68
+},
+{
+"text": "wing,",
+"start": 8.76,
+"end": 9.04
+},
+{
+"text": "the",
+"start": 9.28,
+"end": 9.38
+},
+{
+"text": "nearest",
+"start": 9.46,
+"end": 9.86
+},
+{
+"text": "top",
+"start": 9.92,
+"end": 10.12
+},
+{
+"text": "defender",
+"start": 10.16,
+"end": 10.58
+},
+{
+"text": "steps",
+"start": 10.72,
+"end": 11.0
+},
+{
+"text": "out,",
+"start": 11.2,
+"end": 11.44
+},
+{
+"text": "while",
+"start": 11.64,
+"end": 11.76
+},
+{
+"text": "the",
+"start": 11.8,
+"end": 11.94
+},
+{
+"text": "other",
+"start": 12.0,
+"end": 12.16
+},
+{
+"text": "four",
+"start": 12.28,
+"end": 12.5
+},
+{
+"text": "adjust",
+"start": 12.56,
+"end": 12.9
+},
+{
+"text": "behind",
+"start": 12.96,
+"end": 13.3
+},
+{
+"text": "him.",
+"start": 13.32,
+"end": 13.48
+},
+{
+"text": "When",
+"start": 13.82,
+"end": 13.9
+},
+{
+"text": "it",
+"start": 13.92,
+"end": 13.98
+},
+{
+"text": "goes",
+"start": 14.02,
+"end": 14.22
+},
+{
+"text": "to",
+"start": 14.28,
+"end": 14.36
+},
+{
+"text": "the",
+"start": 14.4,
+"end": 14.48
+},
+{
+"text": "corner,",
+"start": 14.56,
+"end": 14.92
+},
+{
+"text": "the",
+"start": 15.16,
+"end": 15.24
+},
+{
+"text": "low",
+"start": 15.36,
+"end": 15.54
+},
+{
+"text": "defender",
+"start": 15.6,
+"end": 15.96
+},
+{
+"text": "takes",
+"start": 16.04,
+"end": 16.28
+},
+{
+"text": "over,",
+"start": 16.379,
+"end": 16.62
+},
+{
+"text": "and",
+"start": 16.82,
+"end": 16.9
+},
+{
+"text": "the",
+"start": 16.92,
+"end": 17.02
+},
+{
+"text": "rest",
+"start": 17.08,
+"end": 17.32
+},
+{
+"text": "protect",
+"start": 17.38,
+"end": 17.68
+},
+{
+"text": "the",
+"start": 17.72,
+"end": 17.8
+},
+{
+"text": "middle",
+"start": 17.88,
+"end": 18.14
+},
+{
+"text": "and",
+"start": 18.28,
+"end": 18.38
+},
+{
+"text": "the",
+"start": 18.4,
+"end": 18.48
+},
+{
+"text": "rim.",
+"start": 18.56,
+"end": 18.8
+},
+{
+"text": "Reverse",
+"start": 19.14,
+"end": 19.52
+},
+{
+"text": "the",
+"start": 19.56,
+"end": 19.62
+},
+{
+"text": "ball,",
+"start": 19.68,
+"end": 20.0
+},
+{
+"text": "and",
+"start": 20.06,
+"end": 20.14
+},
+{
+"text": "the",
+"start": 20.16,
+"end": 20.28
+},
+{
+"text": "whole",
+"start": 20.36,
+"end": 20.56
+},
+{
+"text": "defence",
+"start": 20.62,
+"end": 21.06
+},
+{
+"text": "shifts",
+"start": 21.12,
+"end": 21.4
+},
+{
+"text": "again.",
+"start": 21.46,
+"end": 21.78
+},
+{
+"text": "Watch",
+"start": 22.18,
+"end": 22.4
+},
+{
+"text": "all",
+"start": 22.64,
+"end": 22.9
+},
+{
+"text": "five",
+"start": 22.98,
+"end": 23.24
+},
+{
+"text": "defenders.",
+"start": 23.3,
+"end": 23.9
+},
+{
+"text": "Every",
+"start": 24.28,
+"end": 24.56
+},
+{
+"text": "pass",
+"start": 24.7,
+"end": 25.08
+},
+{
+"text": "changes",
+"start": 25.16,
+"end": 25.52
+},
+{
+"text": "their",
+"start": 25.58,
+"end": 25.68
+},
+{
+"text": "positions.",
+"start": 25.74,
+"end": 26.32
+},
+{
+"text": "Five",
+"start": 26.76,
+"end": 27.0
+},
+{
+"text": "defenders.",
+"start": 27.06,
+"end": 27.64
+},
+{
+"text": "One",
+"start": 28.1,
+"end": 28.34
+},
+{
+"text": "connected",
+"start": 28.48,
+"end": 29.0
+},
+{
+"text": "defence.",
+"start": 29.06,
+"end": 29.6
+},
+{
+"text": "Follow",
+"start": 30.02,
+"end": 30.32
+},
+{
+"text": "for",
+"start": 30.42,
+"end": 30.54
+},
+{
+"text": "more",
+"start": 30.62,
+"end": 30.84
+},
+{
+"text": "European",
+"start": 30.9,
+"end": 31.36
+},
+{
+"text": "basketball.",
+"start": 31.44,
+"end": 32.02
+}
+]
+}

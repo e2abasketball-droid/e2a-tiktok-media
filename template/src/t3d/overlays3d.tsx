@@ -797,6 +797,10 @@ export const Overlays3D: React.FC<{play: Play; pt: number; items: LiveOv3[]}> = 
           case 'activeRing':
           case 'passDash':
           case 'sideTint':
+          case 'prevMarks':
+          case 'groupBand':
+          case 'protect':
+          case 'ballTrack':
             return <ZoneTeach3D key={i} play={play} pt={pt} o={o} a={a} />;
           case 'elevatorDoors':
             return <ElevatorDoors3D key={i} play={play} pt={pt} o={o} a={a} />;
