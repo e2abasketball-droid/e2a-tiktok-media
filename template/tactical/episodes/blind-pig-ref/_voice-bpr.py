@@ -34,7 +34,10 @@ sil(LEAD, 'lead'); parts.append(f'{tmp}/lead.wav')
 for k, (a, b, g) in enumerate(segs):
     ln = (b - a) if b else 60.0
     fx = 'afade=t=in:d=0.012' + (f',afade=t=out:st={max(0.0, ln - 0.012):.3f}:d=0.012' if b and g else '')
-    args = ['ffmpeg', '-v', 'error', '-y', '-i', SRC, '-ss', str(a)] + (['-to', str(b)] if b else []) + ['-af', fx, '-ar', '48000', '-ac', '1', f'{tmp}/s{k}.wav']
+    # trim INSIDE the filter graph so the fades see segment-local time (an output -ss kept the source clock and the
+    # fade-out silenced every segment after the first: V01b bug found 7 Dec 22:50Z)
+    trim = f'atrim=start={a}' + (f':end={b}' if b else '') + ',asetpts=PTS-STARTPTS'
+    args = ['ffmpeg', '-v', 'error', '-y', '-i', SRC, '-af', trim + ',' + fx, '-ar', '48000', '-ac', '1', f'{tmp}/s{k}.wav']
     subprocess.run(args, check=True); parts.append(f'{tmp}/s{k}.wav')
     if g:
         sil(g, f'g{k}'); parts.append(f'{tmp}/g{k}.wav')
