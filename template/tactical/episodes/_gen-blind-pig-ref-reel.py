@@ -200,9 +200,9 @@ def build(words, voice, music):
     rm = [[0, M['catch4'] + 0.1], [t_pl - 0.2, M['catch4'] + 0.1], [t_pl - 0.1, M['plant']], [t_at, M['cut'] + 0.22], [d, M['pass'] - 0.15]]
     t_cut = inv(rm, M['cut'])
     o2p = pos('O2', M['plant'] + 0.05)
-    cam = tmc(rm, 0.0, d, lambda pt: (['O2', 'X2'], [(-1.6, 2.5, 0.0), (0.0, 1.575, 3.05)]), YAW, PITCH + 4, fov=46, dmin=6.0, look=(0.0, 0.25, 0.5))
+    cam = tmc(rm, 0.0, d, lambda pt: (['O2', 'X2'], [(-2.0, 2.7, 0.0)]), YAW, PITCH + 4, fov=46, dmin=5.0, look=(0.0, 0.25, 0.5), safe=(0.08, 0.08, 0.22, 0.24))
     add('cut', '04 BACKDOOR: O2 sells, plants, turns the hips and cuts behind X2 (slow motion)', rm, cam,
-        [lring('O2', 0.0, d), lring('X2', 0.0, d, RED),
+        [lring('O2', 0.0, d),
          {'type': 'glow', 'at': [r3(o2p[0]), r3(o2p[1])], 'r': 0.45, 'color': GOLD, 'from': r3(t_pl - 0.1), 'to': r3(t_cut + 0.3)},
          gold_route('O2', M['cut'] - 0.05, M['pass'], t_cut - 0.1, d, 1.0), red_route('X2', M['x2turn'], M['pass'], t_cut + 0.4, d, 0.8)],
         [lab('PLANT', t_pl - 0.15, t_at - 0.1, 60), lab('BACKDOOR', t_at - 0.1, d, 64)], lo=0.15)
@@ -230,7 +230,7 @@ def build(words, voice, music):
     rm = [[0, M['flash'] + 0.9], [d, min(M['catch'] + 0.2, M['flash'] + 0.9 + d * 0.85)]]
     cam = tmc(rm, 0.0, d, lambda pt: (['O4', 'O2', 'X2'], RIM3[:1]), YAW + 6, PITCH - 4, fov=48)
     add('lesson', '06 RECAP: DENIAL -> HIGH POST -> BACKDOOR (replay)', rm, cam,
-        [lring('X2', 0.0, d, RED), lring('O4', 0.0, d), gold_route('O2', M['cut'] - 0.05, M['catch'], 0.0, d, 1.0)],
+        [lring('O4', 0.0, d), gold_route('O2', M['cut'] - 0.05, M['catch'], 0.0, d, 1.0), red_route('X2', M['x2turn'], M['catch'], 0.0, d, 0.8)],
         [{'type': 'rewind', 'label': 'REPLAY', 'from': 0.0, 'to': 0.35},
          title(['DENIAL → HIGH POST', '→ BACKDOOR'], [1], 0.1, d, size=78)], lo=0.2, hi=1.0)
     # ---------------------------------------------------------------- 07 CLOSE: "Go backdoor." on the last frame, then 1.2 s logo
