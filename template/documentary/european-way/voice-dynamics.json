@@ -1,0 +1,125 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -19.38,
+ "voice_in": {
+  "I": -24.4,
+  "LRA": 3.3,
+  "TP": -5.8
+ },
+ "voice_out": {
+  "I": -16.2,
+  "LRA": 2.7,
+  "TP": -2.0
+ },
+ "lines": [
+  {
+   "text": "STOP overlooking European basketball.",
+   "phase": "A",
+   "target_off": 1.0,
+   "level_in_db": -17.02,
+   "gain_db": 0.0,
+   "level_out_rel_db": 2.02
+  },
+  {
+   "text": "From twenty nineteen to twenty twenty-four, European-born players won five of six NBA MVP awards.",
+   "phase": "A",
+   "target_off": 0.5,
+   "level_in_db": -18.43,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.99
+  },
+  {
+   "text": "Giannis twice. Joki\u0107 three times.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.38,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.06
+  },
+  {
+   "text": "And seventy Europeans made NBA opening-night rosters this season.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.15,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.25
+  },
+  {
+   "text": "So where did they learn the game?",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.37,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.09
+  },
+  {
+   "text": "Luka joined Real Madrid at thirteen, and reached the first team at sixteen.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.31,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.06
+  },
+  {
+   "text": "Before the NBA, he was already EuroLeague MVP.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.51,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.85
+  },
+  {
+   "text": "Joki\u0107 developed in Serbia. Giannis played in Greece. Wembanyama came through French basketball.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.38,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.11
+  },
+  {
+   "text": "Different journeys. But look at the skills.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -22.22,
+   "gain_db": 1.35,
+   "level_out_rel_db": -1.61
+  },
+  {
+   "text": "Read the game: see the help coming. Move without the ball: cut into space. Make the right decision: the extra pass.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.1,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.82
+  },
+  {
+   "text": "Germany even won the twenty twenty-three World Cup, and the twenty twenty-five EuroBasket.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.05,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.23
+  },
+  {
+   "text": "The NBA is the biggest stage. Europe helps build the stars.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.93,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.6
+  },
+  {
+   "text": "Learn the European Way.",
+   "phase": "A",
+   "target_off": 0.5,
+   "level_in_db": -19.2,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.27
+  }
+ ],
+ "mix": {
+  "I": -14.9,
+  "LRA": 2.7,
+  "TP": -1.5
+ }
+}

@@ -11,6 +11,8 @@ import {AnimLab, animLabFrames} from './t3d/AnimLab';
 import {ChoreoLab} from './t3d/ChoreoLab';
 import euroA from '../tactical/plays/euro-a.json';
 import {Tactical3D, tactical3dDuration} from './t3d/Tactical3D';
+import {EuropeanWay, ewDuration} from './documentary/EuropeanWay';
+import ewWords from '../documentary/european-way/ew.words.json';
 import {staggerEpisode, staggerEpisodeV2} from './t3d/episode';
 import {Tactical, tacticalDuration} from './tactical/Tactical';
 import type {TacticalEpisode} from './tactical/edit';
@@ -129,5 +131,16 @@ export const Root: React.FC = () => (
     <Composition id="AnimLabSq" component={AnimLab} durationInFrames={30} fps={30} width={1080} height={1080} defaultProps={{play: euroA as never, t0: 0, t1: 1, rate: 1, cams: []}}
       calculateMetadata={({props}) => ({durationInFrames: animLabFrames(props)})} />
     <Composition id="Probe3D" component={Probe} durationInFrames={300} fps={60} width={1080} height={1920} defaultProps={{cam: 'broadcast'}} />
-  </>
+      {/* 2026-12-07: E2A THE EUROPEAN WAY documentary format (typography + map + original 3D), opt-in composition */}
+    <Composition
+      id="EuropeanWay"
+      component={EuropeanWay}
+      durationInFrames={30 * 58}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={{words: ewWords, audio: 'european-way/nathaniel-ew-take-raw.mp3', clip3d: 'european-way/ew3d.mp4', clip3dAt: 37.6, tail: 0.5}}
+      calculateMetadata={({props}) => ({durationInFrames: Math.ceil(ewDuration(props) * 30)})}
+    />
+    </>
 );

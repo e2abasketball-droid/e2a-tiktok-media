@@ -11,3 +11,6 @@ template/public/rebound-iq-v2/*.wav
 # Box Elevator V2 rendered audio (regenerate with _audio-bxe2.sh)
 template/public/box-elevator-v2/*.wav
 template/public/box-elevator-v3/*.wav
+# THE EUROPEAN WAY documentary: rendered audio + 3D insert (regenerate with documentary/european-way/_audio-ew.sh and the ew3d render)
+template/public/european-way/*.wav
+template/public/european-way/ew3d.mp4
