@@ -1,0 +1,44 @@
+{
+ "lines": [
+  [
+   "If only ONE defender moves, your two-three zone is already in trouble.",
+   1.5,
+   "A"
+  ],
+  [
+   "Two defenders up top. Three behind.",
+   0.0,
+   "B"
+  ],
+  [
+   "When the ball moves to the wing, the nearest top defender steps out. The other four adjust to protect the space behind him.",
+   0.0,
+   "B"
+  ],
+  [
+   "In the corner, the low defender takes the ball, while the rest shift to protect the middle and the rim.",
+   0.3,
+   "B"
+  ],
+  [
+   "Reverse the ball, and the entire defence adjusts again.",
+   0.8,
+   "A"
+  ],
+  [
+   "Watch all five defenders. Every pass changes their positions.",
+   1.0,
+   "A"
+  ],
+  [
+   "Five defenders. One connected defence.",
+   1.0,
+   "A"
+  ],
+  [
+   "Follow for more European basketball.",
+   0.5,
+   "A"
+  ]
+ ]
+}

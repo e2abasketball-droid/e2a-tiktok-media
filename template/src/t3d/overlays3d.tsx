@@ -19,6 +19,8 @@ import type {ZoneGridOv} from './zone3d';
 import {ZoneGrid3D} from './zone3d';
 import type {DefSepOv, ElevatorDoorsOv} from './elevator3d';
 import {DefSep3D, ElevatorDoors3D} from './elevator3d';
+import type {ZoneTeachOv} from './zonelinks3d';
+import {ZoneTeach3D} from './zonelinks3d';
 import type {CoverageFamilyOv} from './coverage3d';
 import {Coverage3D, CoverageFx3D} from './coverage3d';
 import type {RulesOv} from './rules3d';
@@ -140,6 +142,8 @@ export type Ov3 =
   | {type: 'blocked'; at: V2; color?: string}
   /** 2026-11-18 (Break the 3-2): defensive WALL tied to the real defenders (see wall3d below) */
   | WallOv
+  /** 2026-12-07 (How the 2-3 Zone Really Works): connected defensive structure, active ring, pass dash, side tint */
+  | ZoneTeachOv
   /** 2026-12-06 (Box Elevator): dynamic screening corridor between two screeners (elevator3d.tsx) */
   | ElevatorDoorsOv
   /** 2026-12-06 (Box Elevator V3): dynamic defensive separation, live metres (elevator3d.tsx) */
@@ -789,6 +793,11 @@ export const Overlays3D: React.FC<{play: Play; pt: number; items: LiveOv3[]}> = 
             return <CoverageFx3D key={i} play={play} pt={pt} o={o} a={a} />;
           case 'wall':
             return <Wall3D key={i} play={play} pt={pt} o={o} a={a} />;
+          case 'zoneLinks':
+          case 'activeRing':
+          case 'passDash':
+          case 'sideTint':
+            return <ZoneTeach3D key={i} play={play} pt={pt} o={o} a={a} />;
           case 'elevatorDoors':
             return <ElevatorDoors3D key={i} play={play} pt={pt} o={o} a={a} />;
           case 'defSep':
@@ -857,6 +866,7 @@ export const Overlays3D: React.FC<{play: Play; pt: number; items: LiveOv3[]}> = 
           case 'rebArc':
           case 'ghostTrail':
           case 'screenTag':
+          case 'formation':
             return <Telestration3D key={i} play={play} pt={pt} o={o} a={a} />;
           case 'arrow3d':
           case 'lockRing':

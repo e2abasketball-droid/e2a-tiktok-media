@@ -1,0 +1,447 @@
+[
+{
+"text": "If",
+"start": 0.084,
+"end": 0.244
+},
+{
+"text": "only",
+"start": 0.324,
+"end": 0.804
+},
+{
+"text": "ONE",
+"start": 0.884,
+"end": 0.964
+},
+{
+"text": "defender",
+"start": 1.044,
+"end": 1.524
+},
+{
+"text": "moves,",
+"start": 1.604,
+"end": 2.004
+},
+{
+"text": "your",
+"start": 2.084,
+"end": 2.244
+},
+{
+"text": "two-three",
+"start": 2.324,
+"end": 2.724
+},
+{
+"text": "zone",
+"start": 2.804,
+"end": 3.044
+},
+{
+"text": "is",
+"start": 3.124,
+"end": 3.364
+},
+{
+"text": "already",
+"start": 3.444,
+"end": 3.924
+},
+{
+"text": "in",
+"start": 4.004,
+"end": 4.084
+},
+{
+"text": "trouble.",
+"start": 4.164,
+"end": 4.684
+},
+{
+"text": "Two",
+"start": 5.064,
+"end": 5.144
+},
+{
+"text": "defenders",
+"start": 5.224,
+"end": 5.704
+},
+{
+"text": "up",
+"start": 5.784,
+"end": 5.944
+},
+{
+"text": "top.",
+"start": 6.104,
+"end": 6.464
+},
+{
+"text": "Three",
+"start": 6.664,
+"end": 6.904
+},
+{
+"text": "behind.",
+"start": 6.984,
+"end": 7.704
+},
+{
+"text": "When",
+"start": 8.213,
+"end": 8.224
+},
+{
+"text": "the",
+"start": 8.264,
+"end": 8.304
+},
+{
+"text": "ball",
+"start": 8.384,
+"end": 8.544
+},
+{
+"text": "moves",
+"start": 8.624,
+"end": 8.864
+},
+{
+"text": "to",
+"start": 8.904,
+"end": 8.944
+},
+{
+"text": "the",
+"start": 9.024,
+"end": 9.104
+},
+{
+"text": "wing,",
+"start": 9.184,
+"end": 9.637
+},
+{
+"text": "the",
+"start": 9.691,
+"end": 9.744
+},
+{
+"text": "nearest",
+"start": 9.824,
+"end": 10.144
+},
+{
+"text": "top",
+"start": 10.224,
+"end": 10.384
+},
+{
+"text": "defender",
+"start": 10.504,
+"end": 10.864
+},
+{
+"text": "steps",
+"start": 10.944,
+"end": 11.264
+},
+{
+"text": "out.",
+"start": 11.344,
+"end": 11.877
+},
+{
+"text": "The",
+"start": 11.931,
+"end": 11.984
+},
+{
+"text": "other",
+"start": 12.064,
+"end": 12.304
+},
+{
+"text": "four",
+"start": 12.384,
+"end": 12.544
+},
+{
+"text": "adjust",
+"start": 12.624,
+"end": 13.104
+},
+{
+"text": "to",
+"start": 13.184,
+"end": 13.264
+},
+{
+"text": "protect",
+"start": 13.464,
+"end": 13.664
+},
+{
+"text": "the",
+"start": 13.704,
+"end": 13.744
+},
+{
+"text": "space",
+"start": 13.944,
+"end": 14.144
+},
+{
+"text": "behind",
+"start": 14.264,
+"end": 14.544
+},
+{
+"text": "him.",
+"start": 14.624,
+"end": 14.904
+},
+{
+"text": "In",
+"start": 15.426,
+"end": 15.434
+},
+{
+"text": "the",
+"start": 15.514,
+"end": 15.594
+},
+{
+"text": "corner,",
+"start": 15.674,
+"end": 16.194
+},
+{
+"text": "the",
+"start": 16.234,
+"end": 16.314
+},
+{
+"text": "low",
+"start": 16.394,
+"end": 16.554
+},
+{
+"text": "defender",
+"start": 16.634,
+"end": 17.034
+},
+{
+"text": "takes",
+"start": 17.114,
+"end": 17.274
+},
+{
+"text": "the",
+"start": 17.354,
+"end": 17.434
+},
+{
+"text": "ball,",
+"start": 17.514,
+"end": 17.967
+},
+{
+"text": "while",
+"start": 18.021,
+"end": 18.074
+},
+{
+"text": "the",
+"start": 18.154,
+"end": 18.234
+},
+{
+"text": "rest",
+"start": 18.314,
+"end": 18.634
+},
+{
+"text": "shift",
+"start": 18.794,
+"end": 18.954
+},
+{
+"text": "to",
+"start": 19.034,
+"end": 19.114
+},
+{
+"text": "protect",
+"start": 19.274,
+"end": 19.434
+},
+{
+"text": "the",
+"start": 19.514,
+"end": 19.594
+},
+{
+"text": "middle",
+"start": 19.674,
+"end": 19.994
+},
+{
+"text": "and",
+"start": 20.074,
+"end": 20.154
+},
+{
+"text": "the",
+"start": 20.234,
+"end": 20.314
+},
+{
+"text": "rim.",
+"start": 20.394,
+"end": 20.794
+},
+{
+"text": "Reverse",
+"start": 21.501,
+"end": 21.634
+},
+{
+"text": "the",
+"start": 21.714,
+"end": 21.794
+},
+{
+"text": "ball,",
+"start": 21.994,
+"end": 22.221
+},
+{
+"text": "and",
+"start": 22.247,
+"end": 22.274
+},
+{
+"text": "the",
+"start": 22.354,
+"end": 22.434
+},
+{
+"text": "entire",
+"start": 22.634,
+"end": 22.994
+},
+{
+"text": "defence",
+"start": 23.114,
+"end": 23.474
+},
+{
+"text": "adjusts",
+"start": 23.554,
+"end": 24.034
+},
+{
+"text": "again.",
+"start": 24.114,
+"end": 24.762
+},
+{
+"text": "Watch",
+"start": 26.434,
+"end": 26.754
+},
+{
+"text": "all",
+"start": 26.914,
+"end": 27.154
+},
+{
+"text": "five",
+"start": 27.234,
+"end": 27.394
+},
+{
+"text": "defenders.",
+"start": 27.474,
+"end": 28.394
+},
+{
+"text": "Every",
+"start": 28.434,
+"end": 28.754
+},
+{
+"text": "pass",
+"start": 28.834,
+"end": 29.234
+},
+{
+"text": "changes",
+"start": 29.434,
+"end": 29.634
+},
+{
+"text": "their",
+"start": 29.714,
+"end": 29.794
+},
+{
+"text": "positions.",
+"start": 29.874,
+"end": 30.839
+},
+{
+"text": "Five",
+"start": 32.275,
+"end": 32.355
+},
+{
+"text": "defenders.",
+"start": 32.475,
+"end": 33.315
+},
+{
+"text": "One",
+"start": 33.395,
+"end": 33.635
+},
+{
+"text": "connected",
+"start": 33.715,
+"end": 34.195
+},
+{
+"text": "defence.",
+"start": 34.315,
+"end": 35.084
+},
+{
+"text": "Follow",
+"start": 35.255,
+"end": 35.495
+},
+{
+"text": "for",
+"start": 35.655,
+"end": 35.815
+},
+{
+"text": "more",
+"start": 35.935,
+"end": 36.055
+},
+{
+"text": "European",
+"start": 36.135,
+"end": 36.615
+},
+{
+"text": "basketball.",
+"start": 36.815,
+"end": 37.579
+}
+]

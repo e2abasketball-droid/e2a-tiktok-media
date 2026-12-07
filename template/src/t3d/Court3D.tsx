@@ -44,7 +44,7 @@ const rnd = (i: number) => {
   return x - Math.floor(x);
 };
 
-export type CourtLook = {paint?: string; word?: string; ink?: string; /** 2026-12-06 Box Elevator V3 (opt-in, cinema env): 0..1 softer parquet sheen (fewer hot reflections under arrows/markers) */ matte?: number};
+export type CourtLook = {paint?: string; word?: string; ink?: string; /** 2026-12-06 Box Elevator V3 (opt-in, cinema env): 0..1 softer parquet sheen (fewer hot reflections under arrows/markers) */ matte?: number; /** 2026-12-07 2-3 Zone reel (opt-in): rotate the centre logo 180 deg so it reads upright from basket-at-top cameras */ logoFlip?: boolean};
 export const buildFloor = (logo?: HTMLImageElement, full = false, rules: CourtRules = 'fiba', look?: CourtLook) => {
   const fk = (full ? 'full' : 'half') + (rules === 'fiba' ? '' : rules) + (look ? JSON.stringify(look) : '') + (T.name === 'e2a' ? '' : T.name);
   const paintCol = look?.paint ?? KEY_PAINT[rules](), apronWord = look?.word ?? APRON_WORD[rules], apronInk = look?.ink ?? APRON_INK[rules];
@@ -181,7 +181,11 @@ export const buildFloor = (logo?: HTMLImageElement, full = false, rules: CourtRu
     const w = m2px(1.6);
     const h = (w * logo.height) / logo.width;
     g.globalAlpha = T.courtLogoAlpha;
-    g.drawImage(logo, cx - w / 2, cy - h / 2, w, h);
+    if (look?.logoFlip) {
+      g.save(); g.translate(cx, cy); g.rotate(Math.PI);
+      g.drawImage(logo, -w / 2, -h / 2, w, h);
+      g.restore();
+    } else g.drawImage(logo, cx - w / 2, cy - h / 2, w, h);
     g.globalAlpha = 1;
   }
   // gold baseline accent stripe on the apron
@@ -314,7 +318,7 @@ export const Basket: React.FC<{swish?: number; snap?: boolean}> = ({swish = 0, s
  *  dark stands from ANY orbit direction, a slightly lifted navy background and a warmer key on faces. */
 export type SceneEnv = 'practice' | 'game' | 'academy' | 'cinema' | 'arena';
 
-export const Court3D: React.FC<{logo?: HTMLImageElement; swish?: number; env?: SceneEnv; netSnap?: boolean; full?: boolean; farBasket?: boolean; rules?: CourtRules; look?: CourtLook}> = ({logo, swish, env, netSnap, full = false, farBasket = false, rules = 'fiba', look}) => {
+export const Court3D: React.FC<{logo?: HTMLImageElement; swish?: number; env?: SceneEnv; netSnap?: boolean; full?: boolean; farBasket?: boolean; rules?: CourtRules; look?: CourtLook; noCeiling?: boolean}> = ({logo, swish, env, netSnap, full = false, farBasket = false, rules = 'fiba', look, noCeiling = false}) => {
   const lk = look ? JSON.stringify(look) : '';
   const tex = React.useMemo(() => buildFloor(logo, full, rules, look), [logo, full, rules, lk]); // eslint-disable-line react-hooks/exhaustive-deps
   const spanY = full ? 31 : SPAN;
@@ -344,7 +348,7 @@ export const Court3D: React.FC<{logo?: HTMLImageElement; swish?: number; env?: S
         <planeGeometry args={[80, 80, 16, 16]} />
         <meshStandardMaterial color="#070D1A" roughness={0.9} polygonOffset polygonOffsetFactor={4} polygonOffsetUnits={64} />
       </mesh>
-      <Arena env={env === 'arena' ? 'cinema' : env} full={full} />
+      <Arena env={env === 'arena' ? 'cinema' : env} full={full} noCeiling={noCeiling} />
       <Basket swish={swish} snap={netSnap} />
       {/* full court: NO far basket unit by default - from the tactical camera behind the offence its stanchion stands
           between the lens and the press (it hid the ball handler); only the floor marks of the far half are drawn */}
@@ -516,7 +520,8 @@ const PracticeGym: React.FC = () => (
   </group>
 );
 
-export const Arena: React.FC<{env?: SceneEnv; full?: boolean}> = ({env, full = false}) => env === 'practice' ? <PracticeGym /> : (
+// 2026-12-07 (2-3 zone reel, opt-in play.noCeiling): no ceiling light discs (near-overhead cameras above 17 m)
+export const Arena: React.FC<{env?: SceneEnv; full?: boolean; noCeiling?: boolean}> = ({env, full = false, noCeiling = false}) => env === 'practice' ? <PracticeGym /> : (
   <group>
     <EnvMap />
     {/* behind the baseline (world y < 0 -> three z > 0) */}
@@ -527,7 +532,7 @@ export const Arena: React.FC<{env?: SceneEnv; full?: boolean}> = ({env, full = f
     {/* far end */}
     <Stand origin={[0, 0, full ? -32.2 : -30]} along={[1, 0, 0]} out={[0, 0, -1]} length={30} rows={14} seed={4} />
     {/* ceiling light banks */}
-    {Array.from({length: 18}, (_, i) => {
+    {!noCeiling && Array.from({length: 18}, (_, i) => {
       const x = ((i % 6) - 2.5) * 4.2;
       const z = -Math.floor(i / 6) * 9 - 2;
       return (
