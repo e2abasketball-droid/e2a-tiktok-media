@@ -1,0 +1,556 @@
+{
+ "id": "blindpig-ref-a",
+ "title": "Blind Pig (reference-accurate): deny, flash to the high post, backdoor, layup",
+ "duration": 6.4,
+ "concept": "blind-pig",
+ "source": "Third-party Instagram reel 'Blind Pig Action' (screen recording, analysed only, never reused); master possession MSU vs Duke ref 16.0-25.9 s; coordinates estimated from broadcast frames (+-1 m); FIBA court",
+ "players": [
+  {
+   "id": "O1",
+   "team": "O",
+   "role": "Point guard, right slot: dribbles, cannot reach the denied wing, enters to the high post"
+  },
+  {
+   "id": "O2",
+   "team": "O",
+   "role": "Right wing (low): denied, plants and cuts backdoor (the cutter)"
+  },
+  {
+   "id": "O3",
+   "team": "O",
+   "role": "Left wing: weak-side spacing (no action)"
+  },
+  {
+   "id": "O4",
+   "team": "O",
+   "role": "Big: flashes from the middle of the lane to the high post, the passer"
+  },
+  {
+   "id": "O5",
+   "team": "O",
+   "role": "Left block: weak-side spacing (no screen)"
+  },
+  {
+   "id": "X1",
+   "team": "X",
+   "role": "On the ball",
+   "guards": "O1"
+  },
+  {
+   "id": "X2",
+   "team": "X",
+   "role": "Denies the O1 -> O2 pass (ball side, top-side of O2)",
+   "guards": "O2"
+  },
+  {
+   "id": "X3",
+   "team": "X",
+   "role": "Weak-side help on O3",
+   "guards": "O3"
+  },
+  {
+   "id": "X4",
+   "team": "X",
+   "role": "Behind O4 in the lane, trails the flash",
+   "guards": "O4"
+  },
+  {
+   "id": "X5",
+   "team": "X",
+   "role": "On O5, weak-side help",
+   "guards": "O5"
+  }
+ ],
+ "ball": [
+  {
+   "type": "hold",
+   "player": "O1",
+   "from": 0,
+   "to": 1.4,
+   "dribble": true
+  },
+  {
+   "type": "hold",
+   "player": "O1",
+   "from": 1.4,
+   "to": 1.75
+  },
+  {
+   "type": "pass",
+   "from": "O1",
+   "to": "O4",
+   "t0": 1.75,
+   "t1": 2.25,
+   "style": "chest"
+  },
+  {
+   "type": "hold",
+   "player": "O4",
+   "from": 2.25,
+   "to": 3.275
+  },
+  {
+   "type": "pass",
+   "from": "O4",
+   "to": "O2",
+   "t0": 3.275,
+   "t1": 3.695,
+   "style": "bounce",
+   "eyes": 0.45,
+   "lead": true
+  },
+  {
+   "type": "hold",
+   "player": "O2",
+   "from": 3.695,
+   "to": 4.185
+  },
+  {
+   "type": "layup",
+   "player": "O2",
+   "t0": 4.185,
+   "t1": 4.585,
+   "make": true
+  }
+ ],
+ "marks": {
+  "start": 0,
+  "show": 0.15,
+  "deny": 0.955,
+  "flash": 1.155,
+  "entry": 1.75,
+  "catch4": 2.25,
+  "plant": 2.37,
+  "cut": 2.61,
+  "x2turn": 2.89,
+  "look": 2.825,
+  "pass": 3.275,
+  "catch": 3.695,
+  "finish": 4.185,
+  "make": 4.585,
+  "end": 6.4
+ },
+ "actions": {
+  "O1": [
+   {
+    "type": "face",
+    "from": 0,
+    "to": 1.455,
+    "face": "O2"
+   }
+  ],
+  "O2": [
+   {
+    "type": "call",
+    "from": 0.5,
+    "to": 2.3200000000000003,
+    "amt": 0.55
+   },
+   {
+    "type": "celebrate",
+    "from": 5.085,
+    "to": 6.300000000000001
+   }
+  ],
+  "X2": [
+   {
+    "type": "topLock",
+    "from": 0.7549999999999999,
+    "to": 2.89,
+    "face": "O2"
+   }
+  ],
+  "X1": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 1.95,
+    "face": "O1"
+   }
+  ],
+  "X3": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 6.4,
+    "face": "O3"
+   }
+  ],
+  "X5": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 6.4,
+    "face": "O5"
+   }
+  ],
+  "X4": [
+   {
+    "type": "stance",
+    "from": 2.055,
+    "to": 6.4,
+    "face": "O4"
+   }
+  ],
+  "O3": [],
+  "O4": [],
+  "O5": []
+ },
+ "claims": [
+  {
+   "type": "near",
+   "a": "X2",
+   "b": "O2",
+   "at": "deny",
+   "max": 1.1,
+   "says": "Watch the defender denying the wing"
+  },
+  {
+   "type": "reacts_after",
+   "player": "O4",
+   "event": "deny",
+   "min": 0.15,
+   "says": "move the ball to the high post"
+  },
+  {
+   "type": "reacts_after",
+   "player": "X4",
+   "event": "flash",
+   "min": 0.2,
+   "says": "X4 trails the flash"
+  },
+  {
+   "type": "reacts_after",
+   "player": "X2",
+   "event": "cut",
+   "min": 0.22,
+   "says": "attacks behind his defender (X2 turns late)"
+  },
+  {
+   "type": "far",
+   "a": "X2",
+   "b": "O2",
+   "at": "catch",
+   "min": 1.3,
+   "says": "finds him at the rim"
+  },
+  {
+   "type": "near_rim",
+   "player": "O2",
+   "at": "finish",
+   "max": 1.5,
+   "says": "finds him at the rim"
+  },
+  {
+   "type": "order",
+   "marks": [
+    "show",
+    "deny",
+    "flash",
+    "entry",
+    "catch4",
+    "plant",
+    "cut",
+    "look",
+    "pass",
+    "catch",
+    "finish",
+    "make"
+   ],
+   "says": "DENIAL -> HIGH POST -> BACKDOOR"
+  }
+ ],
+ "screens": [],
+ "notes": [
+  "Ref 16.0 s: O1 right slot with the ball, X2 denies O2 on the right wing.",
+  "Ref 16.6-18.0 s: O4 flashes lane -> high post. Ref 18.6 s: entry O1 -> O4.",
+  "Ref 20.8-23.2 s: O2 plants and cuts backdoor; drawn pass O4 -> O2 (S1: completed here).",
+  "No screens. Weak side only spaces."
+ ],
+ "turnSteps": true,
+ "turnStepsThr": 0.42,
+ "courtLook": {
+  "matte": 1
+ },
+ "squareUp": true,
+ "catchV2": 2,
+ "handBallClear": true,
+ "v33": "compile",
+ "realism": 3,
+ "v4": true,
+ "motionTune": {
+  "capLeg": 0.93
+ },
+ "kitSet": "iqfull",
+ "garment": "straps",
+ "v33look": 2,
+ "v33shotRecover": "relaxed",
+ "v33arms2": true,
+ "tracks": {
+  "O1": [
+   [
+    0,
+    -2.6,
+    8.6
+   ],
+   [
+    0.3,
+    -2.6,
+    8.6
+   ],
+   [
+    0.83,
+    -2.3,
+    8.3
+   ],
+   [
+    6.4,
+    -2.3,
+    8.3
+   ]
+  ],
+  "O2": [
+   [
+    0,
+    -5.7,
+    4.2
+   ],
+   [
+    0.15,
+    -5.7,
+    4.2
+   ],
+   [
+    0.803,
+    -5.95,
+    4.85
+   ],
+   [
+    2.61,
+    -5.95,
+    4.85
+   ],
+   [
+    3.013,
+    -5.55,
+    4
+   ],
+   [
+    3.341,
+    -4.2,
+    3.05
+   ],
+   [
+    3.704,
+    -2.35,
+    2.4
+   ],
+   [
+    4.223,
+    -0.95,
+    1.95
+   ],
+   [
+    6.4,
+    -0.95,
+    1.95
+   ]
+  ],
+  "O3": [
+   [
+    0,
+    5,
+    6.8
+   ],
+   [
+    6.4,
+    5,
+    6.8
+   ]
+  ],
+  "O4": [
+   [
+    0,
+    -0.8,
+    3
+   ],
+   [
+    1.155,
+    -0.8,
+    3
+   ],
+   [
+    1.677,
+    -0.7,
+    4.3
+   ],
+   [
+    2.257,
+    -0.4,
+    5.8
+   ],
+   [
+    6.4,
+    -0.4,
+    5.8
+   ]
+  ],
+  "O5": [
+   [
+    0,
+    2.6,
+    2.6
+   ],
+   [
+    6.4,
+    2.6,
+    2.6
+   ]
+  ],
+  "X1": [
+   [
+    0,
+    -2.95,
+    7.95
+   ],
+   [
+    0.55,
+    -2.95,
+    7.95
+   ],
+   [
+    1.005,
+    -2.85,
+    7.6
+   ],
+   [
+    2,
+    -2.85,
+    7.6
+   ],
+   [
+    2.639,
+    -2.2,
+    7.05
+   ],
+   [
+    6.4,
+    -2.2,
+    7.05
+   ]
+  ],
+  "X2": [
+   [
+    0,
+    -5.1,
+    4.55
+   ],
+   [
+    0.4,
+    -5.1,
+    4.55
+   ],
+   [
+    0.988,
+    -5.2,
+    5.35
+   ],
+   [
+    2.89,
+    -5.2,
+    5.35
+   ],
+   [
+    3.316,
+    -5,
+    4.4
+   ],
+   [
+    3.644,
+    -4.1,
+    3.4
+   ],
+   [
+    4.092,
+    -3.2,
+    2.85
+   ],
+   [
+    6.4,
+    -3.2,
+    2.85
+   ]
+  ],
+  "X3": [
+   [
+    0,
+    3.8,
+    5.6
+   ],
+   [
+    3.01,
+    3.8,
+    5.6
+   ],
+   [
+    3.847,
+    3.3,
+    5
+   ],
+   [
+    6.4,
+    3.3,
+    5
+   ]
+  ],
+  "X4": [
+   [
+    0,
+    -0.85,
+    2.35
+   ],
+   [
+    1.405,
+    -0.85,
+    2.35
+   ],
+   [
+    2.037,
+    -0.3,
+    4
+   ],
+   [
+    2.521,
+    0.3,
+    5
+   ],
+   [
+    6.4,
+    0.3,
+    5
+   ]
+  ],
+  "X5": [
+   [
+    0,
+    1.85,
+    2.2
+   ],
+   [
+    2.96,
+    1.85,
+    2.2
+   ],
+   [
+    3.577,
+    1.2,
+    2.3
+   ],
+   [
+    6.4,
+    1.2,
+    2.3
+   ]
+  ]
+ }
+}
