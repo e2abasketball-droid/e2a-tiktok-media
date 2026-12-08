@@ -88,18 +88,38 @@ class FCPlay(Play):
                 self.oob.append({'player': k, 'to': 999.0})
         return self
 
-    def steal(self, a, x, t0, style='chest', fl=None, mark='steal', **kw):
+    def steal(self, a, x, t0, style='chest', fl=None, mark='steal', over_trap=None, **kw):
         """a pass from attacker `a` intercepted by defender `x` (the ball is caught by the defender)"""
         c = self.pass_(a, x, t0, style=style, fl=fl, mark=mark, **kw)
+        self.ball[-1]['intercept'] = True
+        if over_trap:  # the trappers the pass leaves from (lane check skips them for 0.45 s, as lob())
+            self.ball[-1]['overTrap'] = list(over_trap)
         self.events.append({'type': 'steal', 't': r3(t0), 'catch': c, 'by': x, 'from': a})
         return c
+
+    def lob(self, a, b, t0, arc=3.8, over_trap=None, lead=False, mark=None, speed=9.0):
+        """overhead pass with a realistic flight (~speed m/s horizontally); over_trap = the trappers it is lobbed over"""
+        import math as _m
+        pa, pb = self.pos(a, t0), self.pos(b, t0 + 0.9)
+        d = _m.hypot(pa[0] - pb[0], pa[1] - pb[1])
+        c = self.pass_(a, b, t0, style='overhead', arc=arc, fl=r3(max(0.6, 0.2 + d / speed)), lead=lead, mark=mark)
+        if over_trap:
+            self.ball[-1]['overTrap'] = list(over_trap)
+        return c
+
+    def pass_(self, a, b, t0, *args, **kw):
+        """a pass out of a trap ends that trap at the release (the trappers rotate from there)"""
+        for e in self.events:
+            if e['type'] == 'trap' and e['ball'] == a and e['t'] <= t0 < e['until']:
+                e['until'] = r3(t0)
+        return super().pass_(a, b, t0, *args, **kw)
 
     def event(self, type_, t, **kw):
         self.events.append({'type': type_, 't': r3(t), **kw})
 
-    def trap(self, t, ball, d1, d2, until=None):
+    def trap(self, t, ball, d1, d2, until=None, settle=0.6):
         """mark a trap on the ball handler (validator: legal distance, no gap, support behind it)"""
-        self.events.append({'type': 'trap', 't': r3(t), 'until': r3(until if until else t + 1.2), 'ball': ball, 'by': [d1, d2]})
+        self.events.append({'type': 'trap', 't': r3(t), 'until': r3(until if until else t + 1.2), 'ball': ball, 'by': [d1, d2], 'settle': settle})
         self.mark('trap' if 'trap' not in self.marks else 'trap2', t)
 
     def to_dict(self):
@@ -112,6 +132,13 @@ class FCPlay(Play):
             if p['id'] in ROLE_D:
                 p['role'] = ROLE_D[p['id']]
         d['coords'] = {'coach_to_engine': 'x = -sx, y = y', 'basket': [0, 1.575], 'far_basket': [0, 26.425], 'court': 'full'}
+        ti = [e for e in self.events if e['type'] == 'throw-in']
+        if ti:
+            # engine/test-play.mts throw-in contract (far endline): thrower out until the release, 5 s (FIBA art. 17)
+            d['inbound'] = {'player': ti[0]['from'], 'release': ti[0]['t'], 'limit': 5, 'margin': 0.5, 'far': True}
+        elif any(o['to'] > 900 for o in self.oob):
+            # formation-only play (the throw-in is never released inside it): thrower out of bounds the whole play
+            d['inbound'] = {'player': [o for o in self.oob if o['to'] > 900][0]['player'], 'release': d['duration'], 'limit': 999, 'margin': 0, 'far': True}
         d['learnMeta'].update({'oob': self.oob, 'events': self.events, 'flags': self.flags, 'labels': LABEL})
         return d
 

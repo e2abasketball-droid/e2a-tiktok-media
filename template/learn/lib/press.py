@@ -40,9 +40,9 @@ PRESS_R = {
     'SET':    {'X1': (0.75, 27.3), 'X2': (2.9, 23.0), 'X3': (-2.9, 23.0), 'X4': (0.4, 19.4), 'X5': (0.0, 9.0)},
     'CORNER': {'X1': (4.7, 25.0), 'X2': (5.35, 24.3), 'X3': (1.6, 22.4), 'X4': (4.3, 20.4), 'X5': (2.0, 10.5)},
     'BACK':   {'X1': (-1.6, 23.0), 'X2': (2.6, 23.2), 'X3': (0.65, 25.9), 'X4': (0.0, 19.4), 'X5': (0.0, 9.5)},
-    'SIDE':   {'X1': (1.0, 17.5), 'X2': (5.0, 16.75), 'X3': (-1.5, 14.6), 'X4': (5.1, 15.2), 'X5': (2.5, 7.5)},
-    'SIDE_FC': {'X1': (1.2, 15.0), 'X2': (5.0, 13.75), 'X3': (-1.6, 11.5), 'X4': (5.1, 12.2), 'X5': (2.4, 5.6)},
-    'MIDDLE': {'X1': (-1.6, 17.8), 'X2': (3.4, 17.4), 'X3': (-3.0, 16.6), 'X4': (0.9, 19.6), 'X5': (0.0, 6.0)},
+    'SIDE':   {'X1': (2.4, 17.4), 'X2': (5.0, 16.75), 'X3': (-2.8, 16.6), 'X4': (5.1, 15.2), 'X5': (2.5, 7.5)},
+    'SIDE_FC': {'X1': (2.2, 14.6), 'X2': (5.0, 13.75), 'X3': (-2.0, 11.8), 'X4': (5.1, 12.2), 'X5': (2.4, 5.6)},
+    'MIDDLE': {'X1': (2.4, 16.6), 'X2': (4.6, 15.8), 'X3': (-2.6, 17.2), 'X4': (0.9, 19.6), 'X5': (0.0, 6.0)},
     'SKIP':   {'X1': (-3.2, 23.1), 'X2': (0.5, 21.2), 'X3': (-4.95, 20.8), 'X4': (-3.8, 18.0), 'X5': (-2.0, 9.6)},
     'LONG':   {'X1': (0.5, 10.5), 'X2': (3.4, 9.4), 'X3': (-3.0, 7.4), 'X4': (-0.5, 4.4), 'X5': (2.0, 6.8)},
 }
@@ -101,7 +101,8 @@ class PressPlay(FCPlay):
                 continue
             k = (kinds or {}).get(x) or ('adjust' if L < 0.8 else 'shuffle' if L < 2.2 else 'sprint' if L > 6 else 'run')
             st = max(t_rel + (react or {}).get(x, REACT[x]), self.m[x].t + 0.02)
-            ends[x] = self.m[x].go(st, [tgt], k, tag='press:' + state, vmax=(vmax or {}).get(x))
+            vm = (vmax or {}).get(x) or (5.75 if k == 'sprint' else None)   # sprint capped: <= 12 m/s2 over 0.2 s
+            ends[x] = self.m[x].go(st, [tgt], k, tag='press:' + state, vmax=vm)
         self.press_events.append({'t': r3(t_rel), 'state': state, 'side': side, 'over': {k: list(v) for k, v in (over or {}).items()},
                                   'ends': {k: r3(v) for k, v in ends.items()}})
         return ends
@@ -110,6 +111,10 @@ class PressPlay(FCPlay):
         d = super().to_dict()
         d['learnMeta']['press'] = self.press_events
         d['press'] = {'type': '1-2-1-1', 'side': 'defence'}
+        # press = an area defence: test-play.mts checks that every defender owns an area (no man-to-man match-ups)
+        d['zone'] = {'type': '1-2-1-1 diamond press', 'side': 'defence', 'areas': {
+            'X1': 'inbounder, first trapper', 'X2': 'right wing, trap right', 'X3': 'left wing, trap left',
+            'X4': 'middle lane, up-the-line pass', 'X5': 'safety, long pass and the basket'}}
         return d
 
 
