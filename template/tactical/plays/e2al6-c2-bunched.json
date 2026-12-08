@@ -2556,7 +2556,8 @@
   "release": 4.6,
   "limit": 999,
   "margin": 0,
-  "far": true
+  "far": true,
+  "formation": true
  },
  "press": {
   "type": "1-2-1-1",
