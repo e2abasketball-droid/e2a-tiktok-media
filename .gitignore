@@ -21,3 +21,9 @@ template/public/european-way-v2/cut/
 template/public/european-way-v2/logos/
 template/public/european-way-v2/*.wav
 template/public/european-way-v2/ew3d-v02.mp4
+# THE EUROPEAN WAY EP02 (Luka): third-party photos/cut-outs, NBA mark, rendered audio stay out of the public repo (provenance committed)
+template/public/european-way-ep02/photos/*.jpg
+template/public/european-way-ep02/cut/
+template/public/european-way-ep02/logos/
+template/public/european-way-ep02/*.wav
+template/public/european-way-ep02/*.mp3

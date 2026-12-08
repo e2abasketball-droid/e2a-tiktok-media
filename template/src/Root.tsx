@@ -13,6 +13,8 @@ import euroA from '../tactical/plays/euro-a.json';
 import {Tactical3D, tactical3dDuration} from './t3d/Tactical3D';
 import {EuropeanWay, ewDuration} from './documentary/EuropeanWay';
 import {EuropeanWayV02, ewV02Duration} from './documentary/EuropeanWayV02';
+import {EuropeanWayEP02, ewEP02Duration} from './documentary/EuropeanWayEP02';
+import ep02Words from '../documentary/european-way/ep02/words.json';
 import ewWords from '../documentary/european-way/ew.words.json';
 import {staggerEpisode, staggerEpisodeV2} from './t3d/episode';
 import {Tactical, tacticalDuration} from './tactical/Tactical';
@@ -152,6 +154,16 @@ export const Root: React.FC = () => (
       height={1920}
       defaultProps={{words: ewWords, audio: 'european-way/nathaniel-ew-take-raw.mp3', clip3d: 'european-way-v2/ew3d-v02.mp4', clip3dAt: 37.6, tail: 0.5, hook: 'B' as const}}
       calculateMetadata={({props}) => ({durationInFrames: Math.ceil((props.previewHookOnly ? 3.2 : ewV02Duration(props)) * 30)})}
+    />
+    <Composition
+      id="EuropeanWayEP02"
+      component={EuropeanWayEP02}
+      durationInFrames={30 * 50}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={{words: ep02Words, tail: 0.9, hook: 'A' as const}}
+      calculateMetadata={({props}) => ({durationInFrames: Math.ceil(ewEP02Duration(props) * 30)})}
     />
     </>
 );
