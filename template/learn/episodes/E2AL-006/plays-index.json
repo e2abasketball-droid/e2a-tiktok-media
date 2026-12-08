@@ -1,0 +1,335 @@
+{
+ "e2al6-c1-wants": {
+  "title": "E2AL-006 what the diamond wants: catch on the sideline / corner, trap",
+  "duration": 5.01,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 2.01,
+   "trap": 2.71,
+   "catch": 2.01,
+   "end": 5.01
+  }
+ },
+ "e2al6-c2-balanced": {
+  "title": "E2AL-006 balanced alignment vs the diamond (before the throw-in)",
+  "duration": 4.6,
+  "marks": {
+   "start": 0.0,
+   "end": 4.6
+  }
+ },
+ "e2al6-c2-bunched": {
+  "title": "E2AL-006 mistake: everyone runs to the ball, empty middle",
+  "duration": 4.6,
+  "marks": {
+   "start": 0.0,
+   "end": 4.6
+  }
+ },
+ "e2al6-c3-vcut": {
+  "title": "E2AL-006 V-cut: catch high, open to the court",
+  "duration": 4.95,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.928,
+   "inbound_c": 3.221,
+   "catch": 3.221,
+   "end": 4.95
+  }
+ },
+ "e2al6-c3-backdoor": {
+  "title": "E2AL-006 backdoor: the wing overplays, long throw-in up the sideline",
+  "duration": 5.85,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.55,
+   "inbound_c": 2.899,
+   "catch": 2.899,
+   "end": 5.85
+  }
+ },
+ "e2al6-c3-screen": {
+  "title": "E2AL-006 run the baseline + legal screen for the left receiver",
+  "duration": 5.077,
+  "marks": {
+   "start": 0.0,
+   "inbound": 2.0,
+   "inbound_c": 3.273,
+   "catch": 3.273,
+   "end": 5.077
+  }
+ },
+ "e2al6-c5-r1": {
+  "title": "E2AL-006 middle read 1: advance the ball ahead",
+  "duration": 10.035,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.928,
+   "inbound_c": 3.221,
+   "catch": 3.221,
+   "to_middle": 4.221,
+   "to_middle_c": 4.816,
+   "triangle1": 3.171,
+   "triangle2": 5.116,
+   "ahead": 5.816,
+   "ahead_c": 6.965,
+   "end": 10.035
+  }
+ },
+ "e2al6-c5-r2": {
+  "title": "E2AL-006 middle read 2: space in front, attack with the dribble",
+  "duration": 8.584,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.928,
+   "inbound_c": 3.221,
+   "catch": 3.221,
+   "to_middle": 4.221,
+   "to_middle_c": 4.816,
+   "triangle1": 3.171,
+   "triangle2": 5.116,
+   "attack": 5.166,
+   "end": 8.584
+  }
+ },
+ "e2al6-c5-r3": {
+  "title": "E2AL-006 middle read 3: the defence collapses, reverse the ball",
+  "duration": 10.24,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.928,
+   "inbound_c": 3.221,
+   "catch": 3.221,
+   "to_middle": 4.221,
+   "to_middle_c": 4.816,
+   "triangle1": 3.171,
+   "triangle2": 5.116,
+   "reverse": 5.816,
+   "reverse_c": 6.667,
+   "end": 10.24
+  }
+ },
+ "e2al6-c5-closed": {
+  "title": "E2AL-006 mistake: forced pass into a closed middle lane (steal)",
+  "duration": 5.921,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.928,
+   "inbound_c": 3.221,
+   "catch": 3.221,
+   "steal": 4.221,
+   "steal_c": 4.641,
+   "end": 5.921
+  }
+ },
+ "e2al6-c6-s1": {
+  "title": "E2AL-006 trap escape 1: D3 jumps the flash, outlet behind",
+  "duration": 8.352,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.05,
+   "inbound_c": 2.097,
+   "trap": 2.847,
+   "catch": 2.097,
+   "trap_set": 2.847,
+   "outlet": 4.297,
+   "outlet_c": 4.855,
+   "end": 8.352
+  }
+ },
+ "e2al6-c6-s2": {
+  "title": "E2AL-006 trap escape 2: weak wing late, pass through the gap, 4 v 3 -> 2 v 1",
+  "duration": 15.459,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.05,
+   "inbound_c": 2.097,
+   "trap": 2.847,
+   "catch": 2.097,
+   "trap_set": 2.847,
+   "gap": 4.297,
+   "gap_c": 5.079,
+   "attack": 5.379,
+   "three_two": 8.907,
+   "three_two_c": 9.615,
+   "commit": 11.236,
+   "two_one": 12.613,
+   "two_one_c": 13.261,
+   "layup": 13.859,
+   "layup_in": 14.259,
+   "gather": 13.261,
+   "end": 15.459
+  }
+ },
+ "e2al6-c6-s3": {
+  "title": "E2AL-006 trap escape 3: safety steps up, over the first line",
+  "duration": 14.896,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.05,
+   "inbound_c": 2.097,
+   "trap": 2.847,
+   "catch": 2.097,
+   "trap_set": 2.847,
+   "over": 4.297,
+   "over_c": 6.129,
+   "layup": 13.296,
+   "layup_in": 13.696,
+   "gather": 12.698,
+   "end": 14.896
+  }
+ },
+ "e2al6-c7-reverse": {
+  "title": "E2AL-006 ball reversal: back to the inbounder, then across",
+  "duration": 11.914,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.928,
+   "inbound_c": 3.221,
+   "catch": 3.221,
+   "back": 4.221,
+   "back_c": 4.959,
+   "across": 5.959,
+   "across_c": 6.809,
+   "eight_start": 3.221,
+   "attack": 7.059,
+   "ahead": 9.9,
+   "ahead_c": 10.514,
+   "front": 10.514,
+   "end": 11.914
+  }
+ },
+ "e2al6-c7-passive": {
+  "title": "E2AL-006 mistake: side-to-side passing without purpose (8 seconds)",
+  "duration": 13.216,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.928,
+   "inbound_c": 3.221,
+   "catch": 3.221,
+   "back": 4.221,
+   "back_c": 4.959,
+   "across": 6.259,
+   "across_c": 7.109,
+   "eight_start": 3.221,
+   "back2": 8.609,
+   "back2_c": 9.376,
+   "side3": 10.876,
+   "side3_c": 11.692,
+   "end": 13.216
+  }
+ },
+ "e2al6-c8-beat": {
+  "title": "E2AL-006 dribble: beat the trap before it arrives",
+  "duration": 7.231,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.928,
+   "inbound_c": 3.221,
+   "catch": 3.221,
+   "attack": 3.421,
+   "end": 7.231
+  }
+ },
+ "e2al6-c10-static": {
+  "title": "E2AL-006 mistake: static teammates in a trap, back to the court, forced pass",
+  "duration": 6.897,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.05,
+   "inbound_c": 2.097,
+   "trap": 2.847,
+   "steal": 5.097,
+   "steal_c": 5.597,
+   "catch": 2.097,
+   "end": 6.897
+  }
+ },
+ "e2al6-c10-dribble": {
+  "title": "E2AL-006 mistake: too much dribbling into the half-court trap",
+  "duration": 7.771,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.928,
+   "inbound_c": 3.221,
+   "catch": 3.221,
+   "dribble": 3.571,
+   "trap": 5.871,
+   "end": 7.771
+  }
+ },
+ "e2al6-c10-rush": {
+  "title": "E2AL-006 mistake: rushed shot right after breaking the press",
+  "duration": 10.673,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.928,
+   "inbound_c": 3.221,
+   "catch": 3.221,
+   "shot": 8.403,
+   "shot_in": 9.473,
+   "end": 10.673
+  }
+ },
+ "e2al6-p1-middle": {
+  "title": "E2AL-006 possession 1: through the middle, 4 v 3, layup",
+  "duration": 12.466,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.928,
+   "inbound_c": 3.221,
+   "catch": 3.221,
+   "to_middle": 4.221,
+   "to_middle_c": 4.68,
+   "ahead": 5.68,
+   "ahead_c": 7.22,
+   "attack": 7.47,
+   "layup_pass": 9.548,
+   "layup_pass_c": 10.268,
+   "layup": 10.866,
+   "layup_in": 11.266,
+   "gather": 10.268,
+   "end": 12.466
+  }
+ },
+ "e2al6-p2-reversal": {
+  "title": "E2AL-006 possession 2: ball reversal, 3 v 2, extra pass, corner three",
+  "duration": 16.556,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.928,
+   "inbound_c": 3.221,
+   "catch": 3.221,
+   "back": 4.221,
+   "back_c": 4.959,
+   "across": 5.959,
+   "across_c": 6.809,
+   "attack": 7.059,
+   "three_two": 10.338,
+   "three_two_c": 10.978,
+   "extra": 12.807,
+   "extra_c": 13.836,
+   "shot": 14.286,
+   "shot_in": 15.356,
+   "end": 16.556
+  }
+ },
+ "e2al6-p3-trap": {
+  "title": "E2AL-006 possession 3: escape the completed trap, then half-court offence",
+  "duration": 11.909,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.05,
+   "inbound_c": 2.097,
+   "trap": 2.847,
+   "to_middle": 4.197,
+   "to_middle_c": 4.979,
+   "ahead": 5.979,
+   "ahead_c": 7.296,
+   "slow": 7.696,
+   "halfcourt": 9.496,
+   "end": 11.909
+  }
+ }
+}

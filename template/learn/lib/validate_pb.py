@@ -15,8 +15,8 @@ checks on top of learn/lib/validate.py (speed, overlap, ball chain, pass geometr
   closely guarded    Art. 27      no hold (not dribbling) longer than 5 s with a defender within 1 m
   corner catch       teaching     no catch inside the backcourt corner box (|sx| >= 5.2 and y >= 24.5) unless the play
                                   declares meta 'cornerCatch' (mistake demos)
-  defence active     brief        while the ball is live in the backcourt every defender moves >= 0.25 m in each 1.5 s
-                                  window, or is within 1.6 m of the ball (on-ball pressure counts as active)
+  defence active     brief        while the ball is live in the backcourt every defender moves >= 0.25 m within each 1.5 s
+                                  window, or is within 1.6 m of the ball (on-ball pressure) or 1.2 m of an attacker (denial)
   claims             'advantage' claims {'type':'advantage','t':..,'off':4,'def':3,'ahead_of':'ball'} are recounted:
                                   attackers / defenders between the ball and the attacked basket (y < ball y + 0.5)
 
@@ -124,14 +124,15 @@ def check_play(pl):
     ck('no catch in the backcourt corner box', (not cc) or meta.get('cornerCatch'), str(cc) + (' (declared mistake demo)' if cc and meta.get('cornerCatch') else ''))
     # defence active while the ball is live in the backcourt
     lazy = []
-    t = (first_touch or 0.0)
+    t = first_touch if first_touch is not None else (0.0 if meta.get('live') else 999.0)
     end_bc = min(D, t_front if t_front is not None else D)
     while t + 1.5 <= end_bc:
         b, _ = ball_pos(pl, t)
         for x in DEF:
-            mv = dist(pos(pl, x, t), pos(pl, x, t + 1.5))
+            mv = max(dist(pos(pl, x, t), pos(pl, x, t + k * 0.1)) for k in range(1, 16))    # moved >= 0.25 m inside the window
             near = b is not None and min(dist(pos(pl, x, t + s), ball_pos(pl, t + s)[0] or b) for s in (0, 0.75, 1.5)) < 1.6
-            if mv < 0.25 and not near and not meta.get('freezeOk'):
+            deny = min(dist(pos(pl, x, t + 0.75), pos(pl, o, t + 0.75)) for o in OFF) < 1.2      # tight denial = active
+            if mv < 0.25 and not near and not deny and not meta.get('freezeOk'):
                 lazy.append((x, round(t, 2)))
         t += 0.5
     ck('defence active (no static defender while the ball is live in the backcourt)', not lazy, str(lazy[:6]))

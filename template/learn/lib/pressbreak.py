@@ -7,9 +7,9 @@ diamond alignment + reaction rules). Nothing here moves a defender by hand excep
 defensive choice (e.g. "the middle defender jumps the flash"): those choices are still made with the press.py rule
 helpers, so the press behaves the same way in 005 and 006.
 
-Frame (E2AL-005 coach frame): sx = metres to the RIGHT seen from behind the attacked basket's half court... the offence
-attacks the basket at y = 0 (rim y = 1.575), the half-court line is y = 14, the throw-in comes from behind the far endline
-(y = 28). Engine x = -sx.
+Frame (fullcourt.py coach frame): sx = metres to the RIGHT seen from behind the endline the offence inbounds from,
+looking at the basket it attacks; the offence attacks the basket at y = 0 (rim y = 1.575), the centre line is y = 14,
+the throw-in comes from behind the far endline (y = 28). Engine x = -sx.
 
 Offensive roles (numbering kept in every alignment of every lesson):
     O4  inbounder (passer; after the throw-in he steps in as the safety / reversal outlet)
@@ -29,16 +29,17 @@ numerical advantages, transition offence, decision-making under pressure):
 """
 import math
 
-from playkit import r3
+from playkit import r3, R4
+from press import PressPlay, press_spots, OFF_SET
 
 # ------------------------------------------------------------------------------------------------ offensive spots
 HALF, ENDLINE = 14.0, 28.0
 FT_EXT = ENDLINE - 5.8          # backcourt free-throw line extended (y = 22.2)
 SPOTS_PB = {
-    'INB': (1.9, 28.75), 'INB_L': (-1.9, 28.75),          # thrower-in: behind the endline, beside the backboard (never behind it)
-    'REC_R': (4.4, FT_EXT), 'REC_L': (-4.4, FT_EXT),      # first receivers, free-throw line extended
-    'MID': (0.0, 16.4),                                   # middle man, a step inside the backcourt
-    'DEEP': (-1.2, 9.6),                                  # deep man in the frontcourt
+    'INB': OFF_SET['O4'], 'INB_L': (-OFF_SET['O4'][0], OFF_SET['O4'][1]),          # thrower-in: behind the endline, beside the backboard (never behind it)
+    'REC_R': (3.6, 22.6), 'REC_L': (-3.6, 22.6),          # first receivers, free-throw line extended (E2AL-005 OFF_SET x)
+    'MID': OFF_SET['O3'],                                 # middle man
+    'DEEP': OFF_SET['O5'],                                # deep man in the frontcourt
     'SAFE_R': (2.2, 25.4), 'SAFE_L': (-2.2, 25.4),        # thrower-in after stepping in (behind the ball)
     'CATCH_R': (4.8, 21.0), 'CATCH_L': (-4.8, 21.0),      # good first catch: high, off the sideline
     'CORNER_R': (6.3, 26.6), 'CORNER_L': (-6.3, 26.6),    # bad first catch: backcourt corner (trap)
@@ -143,3 +144,109 @@ def advantage(pl, t, margin=0.5):
     o = sum(1 for k in ['O1', 'O2', 'O3', 'O4', 'O5'] if _pos(pl, k, t)[1] < by + margin)
     x = sum(1 for k in ['X1', 'X2', 'X3', 'X4', 'X5'] if _pos(pl, k, t)[1] < by + margin)
     return o, x
+
+
+# ------------------------------------------------------------------------------------------------ play class
+class PBPlay(PressPlay):
+    """PressPlay (E2AL-005 rules) seen from the offence: press-break metadata for validate_pb.py + 'alive' defenders
+    (a settled defender keeps a small stance shuffle towards the ball instead of standing still)."""
+
+    def __init__(self, pid, title, concept='e2a-learn-pressbreak'):
+        super().__init__(pid, title, concept=concept)
+        self.pb = {'inbound': True, 'ballReady': 0.0}
+
+    def trap_at(self, t, ball_pt, side=1, state='CORNER', react=None, kinds=None, extra=None, only=None):
+        """first trap on a sideline catch at ball_pt, built from the E2AL-005 CORNER rule (ball-side wing cuts off the
+        sideline / up-court side, D1 closes the middle side ~1 m from the ball, weak wing rotates into the middle lane,
+        D4 slides into the up-the-line lane, D5 deep ball side). Spots follow the real catch point."""
+        bx, by = ball_pt
+        s = side
+        wing, weak = ('X2', 'X3') if s > 0 else ('X3', 'X2')
+        cl = lambda x: max(-7.05, min(7.05, x))
+        over = {
+            wing: (r3(cl(bx - 0.1 * s)), r3(by - 1.05)),
+            'X1': (r3(cl(bx - 0.85 * s)), r3(by + 0.5)),
+            weak: (r3(bx * 0.28), r3(by - 2.6)),
+            'X4': (r3(cl(bx - 1.25 * s)), r3(by - 4.6)),
+            'X5': (r3(bx * 0.35), r3(min(10.5, by - 12.5))),
+        }
+        over.update(extra or {})
+        return self.press(t, state, side, over=over, react=react, kinds=kinds, only=only)
+
+    def alive(self, amp=0.4, gap=1.0):
+        """stance shuffle: every defender pause longer than `gap` s gets small shuffles (amp m) towards / away from the
+        ball, so no defender stands still while the ball is live (validator 'defence active')"""
+        for x in ['X1', 'X2', 'X3', 'X4', 'X5']:
+            mv = self.m[x]
+            out = [mv.wp[0]]
+            for a, b in zip(mv.wp, mv.wp[1:]):
+                dt = b[0] - a[0]
+                still = abs(a[1] - b[1]) < 1e-3 and abs(a[2] - b[2]) < 1e-3
+                if dt > gap and still:
+                    n = max(2, int(dt / 0.5))
+                    for i in range(1, n):
+                        t = a[0] + dt * i / n
+                        h = self.holder_at(t)
+                        bp = self.pos(h, t) if h else (0.0, 20.0)
+                        vx, vy = bp[0] - a[1], bp[1] - a[2]
+                        L = math.hypot(vx, vy) or 1.0
+                        if h and L < 1.5:          # on-ball / trapping defender: keeps the legal distance, no shuffle in
+                            continue
+                        k = amp * (1 if i % 2 else -0.6)
+                        ok = None
+                        for ux, uy in ((vx / L, vy / L), (-vy / L, vx / L), (vy / L, -vx / L)):   # towards the ball, else sideways
+                            nx = max(-7.1, min(7.1, a[1] + ux * k))
+                            ny = max(0.4, min(27.5, a[2] + uy * k))
+                            if all(math.hypot(nx - self.pos(o, t)[0], ny - self.pos(o, t)[1]) > 1.0 for o in ['O1', 'O2', 'O3', 'O4', 'O5']):
+                                ok = (nx, ny)
+                                break
+                        if ok:
+                            out.append([R4(t), R4(ok[0]), R4(ok[1])])
+                out.append(b)
+            mv.wp = out
+
+    def move(self, pid, t0, pts, kind='run', dur=None, vmax=None, tag=None):
+        # sprint top speed capped at 5.7 m/s so the braking phase stays under the validator's 12 m/s2
+        if kind == 'sprint' and vmax is None:
+            vmax = 5.7
+        return super().move(pid, t0, pts, kind, dur, vmax, tag)
+
+    def press(self, t_rel, state, side=1, over=None, only=None, kinds=None, react=None, onball=None, vmax=None):
+        spots = press_spots(state, side)
+        spots.update(over or {})
+        vm = {}
+        for x, tgt in spots.items():          # same kind decision as press.PressPlay.press: cap only the sprints
+            cur = self.m[x].pos
+            if (kinds or {}).get(x) == 'sprint' or (not (kinds or {}).get(x) and math.hypot(tgt[0] - cur[0], tgt[1] - cur[1]) > 6):
+                vm[x] = 5.7
+        vm.update(vmax or {})
+        return super().press(t_rel, state, side, over=over, only=only, kinds=kinds, react=react, onball=onball, vmax=vm)
+
+    def holder_at(self, t):
+        for e in self.ball:
+            if e['type'] == 'hold' and e['from'] - 1e-6 <= t <= e['to'] + 1e-6:
+                return e['player']
+        return self.holder
+
+    def finish(self, end=None, tail=1.2):
+        E = super().finish(end, tail)
+        self.alive()
+        return E
+
+    def to_dict(self):
+        d = super().to_dict()
+        d['pbMeta'] = self.pb
+        return d
+
+
+def setup_pb(pid, title, side=1, off=None, deff=None, ball='O4'):
+    """balanced alignment vs the diamond SET (E2AL-005 OFF_SET, receivers on the free-throw line extended)"""
+    p = PBPlay(pid, title)
+    o = {k: S(v) for k, v in ALIGN['balanced'].items()}
+    if side < 0:                       # numbering is kept (O1 right, O2 left); only the thrower-in changes side
+        o['O4'] = S('INB_L')
+    o.update(off or {})
+    dd = press_spots('SET', side)
+    dd.update(deff or {})
+    p.start(o, dd, ball=ball)
+    return p
