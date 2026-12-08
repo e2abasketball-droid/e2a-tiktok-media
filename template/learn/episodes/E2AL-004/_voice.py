@@ -25,8 +25,12 @@ TAIL = 4.0          # end card after "More than a game."
 PAUSES = {0: 1.2, 1: 0.8, 2: 0.6, 3: 1.0, 4: 1.0, 5: 0.8, 6: 0.8, 7: 1.2, 8: 1.5, 9: 1.4, 10: 1.6, 11: 1.0,
           12: 0.8, 13: 0.6, 14: 1.4, 15: 1.2, 16: 1.8, 17: 0.8, 18: 1.2, 19: 0.8, 20: 1.0, 21: 1.8, 22: 1.6,
           23: 0.8, 24: 1.2, 25: 1.4, 26: 2.0, 27: 1.2, 28: 0.8, 29: 1.2, 30: 1.6, 31: 2.2, 32: 0.8, 33: 1.5,
-          34: 1.2, 35: 0.8, 36: 1.4, 37: 1.4, 38: 1.4, 39: 1.4, 40: 1.4, 41: 1.0, 42: 0.8, 43: 2.2, 44: 2.2,
-          45: 2.2, 46: 2.2, 47: 2.2, 48: 2.2, 49: 2.2, 50: 2.2, 51: 2.2, 52: 0.8, 53: 1.4}
+          34: 1.2, 35: 0.8, 36: 1.4, 37: 1.4, 38: 1.4, 39: 1.4, 40: 1.4, 41: 1.0, 42: 0.8, 43: 1.3, 44: 1.3,
+          45: 1.3, 46: 1.3, 47: 1.3, 48: 1.3, 49: 1.3, 50: 1.3, 51: 1.3, 52: 0.8, 53: 1.4}
+# extra silence INSIDE a line, after the given word (sentence end): the incorrect clip plays out before the correction
+MID = {(8, 'paint.'): 0.8, (15, 'penetration.'): 0.8, (25, 'decisions.'): 0.8, (31, 'collapses.'): 1.0,
+       (43, 'communication.'): 1.6, (44, 'angle.'): 1.6, (45, 'recovery.'): 1.6, (46, 'switch.'): 1.6, (47, 'hedge.'): 1.6,
+       (48, 'blitz.'): 1.6, (49, 'roller.'): 1.6, (50, 'rotation.'): 1.6, (51, 'coverages.'): 1.6}
 norm = lambda s: re.sub('[^a-z0-9]', '', s.lower())
 
 
@@ -56,6 +60,7 @@ def main():
     words = json.load(open(os.path.join(D, 'e2al004.words.json')))
     x = load(RAW)
     sil = silences(RAW)
+    sil_short = silences(RAW, d=0.1)
     # words per line
     L, i = [], 0
     for tag, text in lines:
@@ -66,16 +71,24 @@ def main():
         i += n
     assert i == len(words)
     cuts, skipped = [], []
-    for k, pause in sorted(PAUSES.items()):
-        e, s = L[k][-1]['e'], L[k + 1][0]['s']
+    bounds = [(k, -1, p) for k, p in PAUSES.items()]
+    for (k, word), p in MID.items():
+        j = [norm(w['w']) for w in L[k]].index(norm(word))
+        bounds.append((k, j, p))
+    for k, j, pause in sorted(bounds, key=lambda b: (b[0], b[1] if b[1] >= 0 else 999)):
+        e, s = (L[k][-1]['e'], L[k + 1][0]['s']) if j < 0 else (L[k][j]['e'], L[k][j + 1]['s'])
         cand = [(a, b) for a, b in sil if b > e - 0.45 and a < s + 0.45 and b - a >= 0.22]
+        if not cand and j >= 0:
+            # inside a line the narrator sometimes breathes shorter: accept a measured silence >= 0.1 s (cut level is
+            # still checked below, -50 dB max)
+            cand = [(a, b) for a, b in sil_short if b > e - 0.3 and a < s + 0.3 and b - a >= 0.1]
         if not cand:
-            skipped.append(k)
+            skipped.append((k, j))
             continue
         a, b = min(cand, key=lambda ab: abs((ab[0] + ab[1]) / 2 - (e + s) / 2))
         q = (b - a) / 4
         c = quietest(x, a + q, b - q)          # middle half of the measured silence: farthest from both words
-        cuts.append({'after_line': k, 'silence': [round(a, 3), round(b, 3)], 'cut': round(c, 4), 'pause': pause})
+        cuts.append({'after_line': k, 'after_word': None if j < 0 else L[k][j]['w'], 'silence': [round(a, 3), round(b, 3)], 'cut': round(c, 4), 'pause': pause})
     # assemble: lead + take with inserted silence + tail
     parts, last = [np.zeros(int(LEAD * SR), np.float32)], 0
     for c in cuts:
