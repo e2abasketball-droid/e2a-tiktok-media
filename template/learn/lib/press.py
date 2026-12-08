@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+"""E2A LEARN - 1-2-1-1 DIAMOND PRESS SYSTEM (reusable, 2026-12-08, E2AL-005; E2AL-006 reuses it from the offense side).
+
+ONE rule set, used by every play of both lessons (frame = fullcourt.py coach frame: offense inbounds from behind y = 28,
+attacks the y = 0 basket; sx > 0 = the viewer's right when looking down the court the way the offense attacks):
+
+  roles   D1 (X1) inbound defender · D2 (X2) right wing · D3 (X3) left wing · D4 (X4) middle interceptor · D5 (X5) safety
+  SET     after a made basket. D1 in front of the inbounder, shaded to the middle (shows the corner, takes the middle);
+          wings on the inside shoulder of the first receivers, a step up-court (the catch is allowed wide, never in the
+          middle); D4 in the middle lane; D5 deep, deeper than the deepest attacker.
+  CORNER  first catch in a deep corner = first trap: ball-side wing cuts off the sideline / up-court side, D1 closes the
+          middle side (knee to knee, ~1 m from the ball, no contact). D4 slides ball side into the up-the-line lane,
+          the weak-side wing rotates into the middle lane (the line ball -> middle), D5 stays deep and shades ball side.
+  BACK    pass back to the inbounder (stepped in): the weak wing (now nearest) pressures the ball, D1 recovers to the
+          middle, the trapping wing drops back to its wing, D4 back to the middle; then the diamond flips sides and the
+          same CORNER rule applies on the other side.
+  SIDE    pass up the sideline: second trap near half court - the trapping wing chases from behind, D4 cuts the ball off
+          in front; D1 rotates to the middle, the weak wing drops to the back weak-side lane, D5 deep ball side.
+  MIDDLE  pass to the middle (the dangerous one): D4 stops the ball (contain, no lunge), everybody else sprints back
+          below the ball, D5 protects the basket.
+  SKIP    skip to the weak sideline: the weak wing closes out and contains (no trap until support arrives), D1 sprints
+          across, D4 slides to the new ball-side lane, the trapping wing rotates to the middle, D5 shades over.
+  LONG    long pass over the press: D5 stops the ball in front of the basket (no fly-by) and delays; the rest sprint
+          back to the paint, then match up.
+  BROKEN  ball past the trap and moving forward: press over. Basket first, ball second, most dangerous player third,
+          talk, match up, recover into the half-court defense (man-to-man in E2AL-005).
+
+side = +1 when the ball side is the right (sx > 0), -1 = mirrored (D2 <-> D3 swap roles).
+Spots below are the SETTLED positions (coach frame); plays may override one spot (overrides are logged in learnMeta).
+"""
+import math
+from playkit import r3, REACT
+from fullcourt import FCPlay, hold_all
+
+# typical offense vs the diamond (inbound from the right of the basket): O4 inbounds, O1 / O2 first receivers,
+# O3 middle, O5 deep outlet in the frontcourt
+OFF_SET = {'O4': (1.35, 28.75), 'O1': (3.6, 23.4), 'O2': (-3.6, 23.4), 'O3': (0.3, 18.3), 'O5': (-1.6, 11.6)}
+
+PRESS_R = {
+    'SET':    {'X1': (0.75, 27.3), 'X2': (2.9, 23.0), 'X3': (-2.9, 23.0), 'X4': (0.4, 19.4), 'X5': (0.0, 9.0)},
+    'CORNER': {'X1': (4.7, 25.0), 'X2': (5.35, 24.3), 'X3': (1.6, 22.4), 'X4': (4.3, 20.4), 'X5': (2.0, 10.5)},
+    'BACK':   {'X1': (-1.6, 23.0), 'X2': (2.6, 23.2), 'X3': (0.65, 25.9), 'X4': (0.0, 19.4), 'X5': (0.0, 9.5)},
+    'SIDE':   {'X1': (1.0, 17.5), 'X2': (5.0, 16.75), 'X3': (-1.5, 14.6), 'X4': (5.1, 15.2), 'X5': (2.5, 7.5)},
+    'SIDE_FC': {'X1': (1.2, 15.0), 'X2': (5.0, 13.75), 'X3': (-1.6, 11.5), 'X4': (5.1, 12.2), 'X5': (2.4, 5.6)},
+    'MIDDLE': {'X1': (-1.6, 17.8), 'X2': (3.4, 17.4), 'X3': (-3.0, 16.6), 'X4': (0.9, 19.6), 'X5': (0.0, 6.0)},
+    'SKIP':   {'X1': (-3.2, 23.1), 'X2': (0.5, 21.2), 'X3': (-4.95, 20.8), 'X4': (-3.8, 18.0), 'X5': (-2.0, 9.6)},
+    'LONG':   {'X1': (0.5, 10.5), 'X2': (3.4, 9.4), 'X3': (-3.0, 7.4), 'X4': (-0.5, 4.4), 'X5': (2.0, 6.8)},
+}
+SWAP = {'X1': 'X1', 'X2': 'X3', 'X3': 'X2', 'X4': 'X4', 'X5': 'X5'}
+# who does what, per state (ball side +1; for -1 swap X2/X3) - the five questions of Chapter 6
+JOBS = {
+    'SET':    {'ball': 'X1', 'middle': 'X4', 'nearest': 'X2', 'basket': 'X5', 'recover': ['X3']},
+    'CORNER': {'ball': 'X1+X2 (trap)', 'middle': 'X3', 'nearest': 'X4', 'basket': 'X5', 'recover': []},
+    'BACK':   {'ball': 'X3', 'middle': 'X1', 'nearest': 'X2', 'basket': 'X5', 'recover': ['X4']},
+    'SIDE':   {'ball': 'X2+X4 (trap)', 'middle': 'X1', 'nearest': 'X3', 'basket': 'X5', 'recover': []},
+    'MIDDLE': {'ball': 'X4', 'middle': 'X4', 'nearest': 'X2', 'basket': 'X5', 'recover': ['X1', 'X2', 'X3']},
+    'SKIP':   {'ball': 'X3', 'middle': 'X2', 'nearest': 'X4', 'basket': 'X5', 'recover': ['X1']},
+    'LONG':   {'ball': 'X5', 'middle': 'X1', 'nearest': 'X4', 'basket': 'X4', 'recover': ['X1', 'X2', 'X3']},
+}
+
+
+def press_spots(state, side=1):
+    """settled spots of the five defenders (coach frame) for a press state; side -1 mirrors and swaps D2/D3"""
+    src = PRESS_R[state]
+    if side > 0:
+        return dict(src)
+    return {SWAP[x]: (-p[0], p[1]) for x, p in src.items()}
+
+
+def jobs(state, side=1):
+    j = dict(JOBS[state])
+    if side < 0:
+        sw = lambda s: s.replace('X2', '#').replace('X3', 'X2').replace('#', 'X3') if isinstance(s, str) else [sw(v) for v in s]
+        j = {k: sw(v) for k, v in j.items()}
+    return j
+
+
+def off_set(side=1):
+    return dict(OFF_SET) if side > 0 else {k: (-p[0], p[1]) for k, p in OFF_SET.items()}
+
+
+class PressPlay(FCPlay):
+    """FCPlay + the diamond press reactions"""
+
+    def __init__(self, pid, title, concept='e2a-learn-press'):
+        super().__init__(pid, title, concept=concept)
+        self.press_events = []
+
+    def press(self, t_rel, state, side=1, over=None, only=None, kinds=None, react=None, onball=None, vmax=None):
+        """the defenders react at t_rel (a pass release or a dribble) and settle on press_spots(state, side) (+ overrides).
+        Long moves are sprints (no stance while running), short ones shuffle / adjust; trappers arrive with the catch."""
+        spots = press_spots(state, side)
+        spots.update(over or {})
+        ends = {}
+        for x in ['X1', 'X2', 'X3', 'X4', 'X5']:
+            if (only is not None and x not in only) or x not in spots:
+                continue
+            tgt, cur = spots[x], self.m[x].pos
+            L = math.hypot(tgt[0] - cur[0], tgt[1] - cur[1])
+            if L < 0.12:
+                continue
+            k = (kinds or {}).get(x) or ('adjust' if L < 0.8 else 'shuffle' if L < 2.2 else 'sprint' if L > 6 else 'run')
+            st = max(t_rel + (react or {}).get(x, REACT[x]), self.m[x].t + 0.02)
+            ends[x] = self.m[x].go(st, [tgt], k, tag='press:' + state, vmax=(vmax or {}).get(x))
+        self.press_events.append({'t': r3(t_rel), 'state': state, 'side': side, 'over': {k: list(v) for k, v in (over or {}).items()},
+                                  'ends': {k: r3(v) for k, v in ends.items()}})
+        return ends
+
+    def to_dict(self):
+        d = super().to_dict()
+        d['learnMeta']['press'] = self.press_events
+        d['press'] = {'type': '1-2-1-1', 'side': 'defence'}
+        return d
+
+
+def setup(pid, title, side=1, off=None, deff=None, ball='O4'):
+    p = PressPlay(pid, title)
+    o = off_set(side)
+    o.update(off or {})
+    dd = press_spots('SET', side)
+    dd.update(deff or {})
+    p.start(o, dd, ball=ball)
+    return p
