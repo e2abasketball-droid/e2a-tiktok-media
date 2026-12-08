@@ -100,7 +100,7 @@ export const EuropeanWayEP02: React.FC<EuropeanWayEP02Props> = (props) => {
     const lt = tt - b.from;
     const big = k === 2;
     const inP = k === 0 ? 1 : clamp(lt / 0.26);
-    const faceSize = (big ? 330 : 300) * (1 + 0.05 * clamp(lt / 2.2)) * (k === 0 && !opts.loop ? 1 + 0.12 * (1 - eo(tt / 0.5)) : 1);
+    const faceSize = (big ? 330 : 300) * (1 + 0.13 * eio(clamp(lt / 2.8))) * (k === 0 && !opts.loop ? 1 + 0.12 * (1 - eo(tt / 0.5)) : 1);
     return (
       <AbsoluteFill key={`hk${k}`}>
         <SeriesPhoto img={b.img} faceSize={faceSize * 1.6} fy={760} blur={22} dim={0.62} grade="cold" />
@@ -225,7 +225,7 @@ export const EuropeanWayEP02: React.FC<EuropeanWayEP02Props> = (props) => {
             {/* ============ 2. THIS IS LUKA DONČIĆ (iris out of the NBA mark) */}
             {t > S.intro && t < S.map + 0.35 && (
               <AbsoluteFill style={{opacity: 1 - eo((t - S.map) / 0.3)}}>
-                <SeriesPhoto img={IMG.el1718close} faceSize={700 * (1 + 0.06 * clamp((t - S.intro) / 3))} fy={640} mask="iris" maskP={(t - S.intro) / 0.45} maskAt={[50, 57]} grade="doc" />
+                <SeriesPhoto img={IMG.el1718close} faceSize={700 * (1 + 0.14 * clamp((t - S.intro) / 2.4))} fy={640} mask="iris" maskP={(t - S.intro) / 0.45} maskAt={[50, 57]} grade="doc" />
                 <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(11,28,61,0) 46%, rgba(11,28,61,0.95) 70%)'}} />
                 <Txt y={1090} size={150} ls={6} a={eo((t - C.intro - 0.3) / 0.2)} rise={(1 - eo((t - C.intro - 0.3) / 0.3)) * 30}>LUKA</Txt>
                 <Txt y={1235} size={200} ls={4} color={GOLD} a={eo((t - C.intro - 0.5) / 0.2)} rise={(1 - eo((t - C.intro - 0.5) / 0.3)) * 30}>DONČIĆ</Txt>
@@ -276,7 +276,7 @@ export const EuropeanWayEP02: React.FC<EuropeanWayEP02Props> = (props) => {
               <AbsoluteFill style={{opacity: 1 - eo((t - S.pros) / 0.25)}}>
                 <SeriesPhoto img={IMG.y2015} faceSize={520} fy={700} blur={20} dim={0.6} />
                 <div style={{position: 'absolute', left: 76, top: 226, width: 928, height: 928, borderRadius: 30, border: `6px solid ${GOLD}`, opacity: eo((t - S.debut) / 0.3)}} />
-                <SeriesPhoto img={IMG.y2015} box={{x: 82, y: 232, w: 916, h: 916}} fx={458} fy={330} faceSize={300 * (1 + 0.06 * clamp((t - S.debut) / 3))} radius={26} mask="iris" maskP={(t - S.debut) / 0.35} grade="doc" />
+                <SeriesPhoto img={IMG.y2015} box={{x: 82, y: 232, w: 916, h: 916}} fx={458} fy={330} faceSize={300 * (1 + 0.14 * clamp((t - S.debut) / 4))} radius={26} mask="iris" maskP={(t - S.debut) / 0.35} grade="doc" />
                 <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(11,28,61,0) 55%, rgba(11,28,61,0.9) 70%)'}} />
                 <AgeNumber value={16} from={13} p={(t - C.at16 + 0.05) / 0.45} x={80} y={1080} size={330} align="left" a={eo((t - C.at16 + 0.1) / 0.15)} />
                 <div style={{position: 'absolute', left: 430, top: 1150, opacity: eo((t - C.at16) / 0.25)}}>
@@ -291,7 +291,7 @@ export const EuropeanWayEP02: React.FC<EuropeanWayEP02Props> = (props) => {
             {/* ============ 5. AGAINST EXPERIENCED PROFESSIONALS (EuroLeague, 2015-16 debut season) */}
             {t > S.pros - 0.05 && t < S.rail + 0.3 && (
               <AbsoluteFill style={{opacity: 1 - eo((t - S.rail) / 0.25)}}>
-                <SeriesPhoto img={IMG.el2016} faceSize={120 * (1 + 0.16 * clamp((t - S.pros) / 3.5))} fx={560} fy={420} mask="bars" maskP={(t - S.pros) / 0.35} grade="cold" />
+                <SeriesPhoto img={IMG.el2016} faceSize={120 * (1 + 0.32 * clamp((t - S.pros) / 5.2))} fx={560} fy={420} mask="bars" maskP={(t - S.pros) / 0.35} grade="cold" />
                 <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(11,28,61,0.55) 0%, rgba(11,28,61,0) 22%, rgba(11,28,61,0) 50%, rgba(11,28,61,0.95) 74%)'}} />
                 <div style={{position: 'absolute', left: 70, top: 1120}}>
                   <div style={{fontFamily: BODY, fontWeight: 800, fontSize: 30, color: GOLD, letterSpacing: 6, opacity: eo((t - S.pros - 0.1) / 0.25)}}>NOT JUST MINUTES</div>
@@ -305,7 +305,7 @@ export const EuropeanWayEP02: React.FC<EuropeanWayEP02Props> = (props) => {
 
             {/* ============ 6. THE DEVELOPMENT YEARS: 2015 -> 2018 rail */}
             {t > S.rail - 0.05 && t < S.mvp + 0.3 && (
-              <AbsoluteFill style={{opacity: win(t, S.rail, S.mvp + 0.15, 0.25, 0.18)}}>
+              <AbsoluteFill style={{opacity: win(t, S.rail, S.mvp + 0.15, 0.25, 0.18), transform: `scale(${1 + 0.05 * clamp((t - S.rail) / 3.8)})`}}>
                 {bgGrad}
                 <Txt y={210} size={150} ls={4} rise={(1 - eo((t - C.by18) / 0.3)) * 26}>BY 2018</Txt>
                 <Txt y={380} size={56} ls={4} color={GOLD} a={eo((t - C.stars + 0.05) / 0.25)}>ONE OF EUROPE'S BIGGEST STARS</Txt>
@@ -328,7 +328,7 @@ export const EuropeanWayEP02: React.FC<EuropeanWayEP02Props> = (props) => {
             {/* a. EuroLeague MVP: photo right, title left */}
             {t > S.mvp - 0.05 && t < S.ff + 0.3 && (
               <AbsoluteFill style={{opacity: 1 - eo((t - S.ff) / 0.2)}}>
-                <SeriesPhoto img={IMG.el1718} faceSize={340 * (1 + 0.06 * clamp((t - S.mvp) / 2))} fx={700} fy={560} mask="wipeR" maskP={(t - S.mvp) / 0.3} grade="doc" />
+                <SeriesPhoto img={IMG.el1718} faceSize={340 * (1 + 0.12 * clamp((t - S.mvp) / 2.2))} fx={700} fy={560} mask="wipeR" maskP={(t - S.mvp) / 0.3} grade="doc" />
                 <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(11,28,61,0.96) 0%, rgba(11,28,61,0.7) 36%, rgba(11,28,61,0) 60%)'}} />
                 <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(11,28,61,0) 70%, rgba(11,28,61,0.85) 100%)'}} />
                 <div style={{position: 'absolute', left: 64, top: 760}}>
@@ -343,7 +343,7 @@ export const EuropeanWayEP02: React.FC<EuropeanWayEP02Props> = (props) => {
             {/* b. Final Four MVP: big close portrait, title on top, Belgrade */}
             {t > S.ff - 0.05 && t < S.champ + 0.3 && (
               <AbsoluteFill style={{opacity: 1 - eo((t - S.champ) / 0.2)}}>
-                <SeriesPhoto img={IMG.el1718close} faceSize={620 * (1 + 0.07 * clamp((t - S.ff) / 1.6))} fx={540} fy={1000} mask="wipeUp" maskP={(t - S.ff) / 0.3} grade="warm" />
+                <SeriesPhoto img={IMG.el1718close} faceSize={620 * (1 + 0.14 * clamp((t - S.ff) / 2.2))} fx={540} fy={1000} mask="wipeUp" maskP={(t - S.ff) / 0.3} grade="warm" />
                 <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(11,28,61,0.97) 0%, rgba(11,28,61,0.8) 26%, rgba(11,28,61,0) 46%, rgba(11,28,61,0) 78%, rgba(11,28,61,0.85) 100%)'}} />
                 <div style={{position: 'absolute', left: 0, right: 0, top: 190, textAlign: 'center'}}>
                   <div style={{fontFamily: DISPLAY, fontSize: 130, color: WHITE, lineHeight: 1, opacity: eo((t - C.ffmvp) / 0.2), transform: `translateY(${(1 - eo((t - C.ffmvp) / 0.3)) * -40}px)`}}>FINAL FOUR</div>
@@ -419,7 +419,7 @@ export const EuropeanWayEP02: React.FC<EuropeanWayEP02Props> = (props) => {
             {/* ============ 9. NOT AN UNKNOWN KID (NBA rookie season photo, Dec 2018) */}
             {t > S.so - 0.05 && t < S.mont + 0.3 && (
               <AbsoluteFill style={{opacity: 1 - eo((t - S.mont) / 0.2)}}>
-                <SeriesPhoto img={IMG.nba2018} faceSize={300 * (1 + 0.06 * clamp((t - S.so) / 3))} fy={600} mask="wipeL" maskP={(t - S.so) / 0.3} grade="cold" />
+                <SeriesPhoto img={IMG.nba2018} faceSize={300 * (1 + 0.16 * clamp((t - S.so) / 4.2))} fy={600} mask="wipeL" maskP={(t - S.so) / 0.3} grade="cold" />
                 <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(11,28,61,0) 45%, rgba(11,28,61,0.95) 70%)'}} />
                 <div style={{position: 'absolute', left: 0, right: 0, top: 1110, textAlign: 'center'}}>
                   <div style={{position: 'relative', display: 'inline-block', opacity: eo((t - C.unknown + 0.1) / 0.2)}}>
@@ -445,10 +445,10 @@ export const EuropeanWayEP02: React.FC<EuropeanWayEP02Props> = (props) => {
               const c = cuts[i];
               const card = {x: 140, y: 260, w: 800, h: 900};
               return (
-                <AbsoluteFill style={{opacity: 1 - eo((t - S.end) / 0.22)}}>
+                <AbsoluteFill style={{opacity: 1 - eo((t - S.end) / 0.22), transform: `scale(${1 + 0.04 * clamp((t - S.mont) / 3.4)})`}}>
                   <SeriesPhoto img={c.img} faceSize={500} fy={700} blur={22} dim={0.6} />
                   <div style={{position: 'absolute', left: card.x - 5, top: card.y - 5, width: card.w + 10, height: card.h + 10, borderRadius: 28, border: `5px solid ${GOLD}`}} />
-                  <SeriesPhoto img={c.img} box={card} fx={400} fy={340} faceSize={(c.img === IMG.el1718close ? 330 : 260) * (1.04 + 0.05 * lt)} radius={24} grade={i === 2 ? 'warm' : 'doc'} />
+                  <SeriesPhoto img={c.img} box={card} fx={400} fy={340} faceSize={(c.img === IMG.el1718close ? 330 : 260) * (1.04 + (i === cuts.length - 1 ? 0.07 : 0.05) * lt)} radius={24} grade={i === 2 ? 'warm' : 'doc'} />
                   {i === 2 && <div style={{position: 'absolute', left: card.x + 30, top: card.y + 30, opacity: eo(lt / 0.25)}}><CupTrophy size={150} /></div>}
                   <AbsoluteFill style={{background: WHITE, opacity: 0.3 * (1 - clamp(lt / 0.09)), mixBlendMode: 'screen'}} />
                   {c.age === 'NBA' ? (
@@ -468,7 +468,7 @@ export const EuropeanWayEP02: React.FC<EuropeanWayEP02Props> = (props) => {
               const loopA = eo((t - (total - 0.45)) / 0.4);
               return (
                 <>
-                  <AbsoluteFill style={{opacity: eo((t - S.end) / 0.2)}}>
+                  <AbsoluteFill style={{opacity: eo((t - S.end) / 0.2), transform: `scale(${1 + 0.05 * clamp((t - S.end) / 2.6)})`}}>
                     {bgGrad}
                     <Txt y={600} size={90} ls={14} rise={(1 - eo((t - C.way) / 0.3)) * 30}>THE</Txt>
                     <Txt y={700} size={146} color={GOLD} ls={3} a={eo((t - C.way - 0.15) / 0.2)} rise={(1 - eo((t - C.way - 0.15) / 0.3)) * 30}>EUROPEAN WAY</Txt>
