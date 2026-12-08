@@ -120,12 +120,20 @@ def check_play(pl):
             if sp > 16 or sp < 3 or d0 > 1.2 or d1 > 1.3:
                 bad.append((e['from'], e['to'], round(sp, 1)))
     ck('passes: realistic ball speed 3-16 m/s, from passer to receiver', not bad, str(bad))
-    if pl.get('zone'):
+    if pl.get('zone') and pl['zone'].get('type', '2-3') == '2-3':
         x5 = [p for i, p in enumerate(P['X5'])]
         bad = [round(ts[i], 2) for i, p in enumerate(x5) if ts[i] < zone_end and (abs(p[0]) > 3.1 or p[1] > 4.7)]
         ck('zone: X5 stays in the interior (high-post step-up allowed to 4.7 m)', not bad, str(bad[:3]))
         top = [i for i in range(len(ts)) if ts[i] < zone_end and min(P['X1'][i][1], P['X2'][i][1]) < max(P['X3'][i][1], P['X4'][i][1]) - 0.3]
         ck('zone: top line never behind the low line', not top, str([round(ts[i], 2) for i in top[:3]]))
+    if pl.get('zone') and pl['zone'].get('type') == '3-2':
+        # (E2AL-008) 3-2 zone: the two low defenders stay low (y <= 4.3, high-post step-up allowed) and somebody always
+        # protects the rim (a defender within 2.6 m of it) while the ball is outside
+        bad = [round(ts[i], 2) for i in range(len(ts)) if ts[i] < zone_end and max(P['X4'][i][1], P['X5'][i][1]) > 4.4]
+        ck('3-2 zone: both low defenders stay low (step-up to 4.4 m)', not bad, str(bad[:3]))
+        rim = (0.0, 1.575)
+        bad = [round(ts[i], 2) for i in range(len(ts)) if ts[i] < zone_end and min(dist(P[x][i], rim) for x in DEF) > 2.6]
+        ck('3-2 zone: a defender always near the rim (<= 2.6 m)', not bad, str(bad[:3]))
     for c in pl.get('claims', []):
         if c.get('type') == 'open':
             t = pl['marks'][c['at']]
