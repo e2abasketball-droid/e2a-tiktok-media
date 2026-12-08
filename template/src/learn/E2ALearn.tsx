@@ -29,7 +29,8 @@ export type LearnItem = Timed &
     | {type: 'badge'; text: string; tone?: 'gold' | 'white' | 'red'}
     | {type: 'summary'; heading: string; items: Pt[]}
     | {type: 'outro'; line1: string; line2: string}
-    | {type: 'legend'}
+    /** labels (2026-12-08 E2AL-003, opt-in): [offense, defense]; default = the E2AL-001 zone labels */
+    | {type: 'legend'; labels?: [string, string]}
     | {type: 'progress'; marks: number[]; end: number}
     | {type: 'bug'}
     /** thumbnail overlay (render one still with only this item) */
@@ -190,12 +191,12 @@ const Outro: React.FC<{s: Extract<LearnItem, {type: 'outro'}>; age: number}> = (
   );
 };
 
-const Legend: React.FC<{age: number; dur: number}> = ({age, dur}) => {
+const Legend: React.FC<{age: number; dur: number; labels?: [string, string]}> = ({age, dur, labels}) => {
   const o = fade(age, dur, 0.4, 0.4);
   const dot = (fill: string, ring: string, dash: boolean): React.CSSProperties => ({width: 22, height: 22, borderRadius: '50%', border: `3px ${dash ? 'dashed' : 'solid'} ${ring}`, background: fill, boxSizing: 'border-box'});
   return (
     <div style={{position: 'absolute', left: 64, bottom: 56, display: 'flex', gap: 30, opacity: o * 0.92, background: `rgba(${NAVY_RGB},0.7)`, padding: '12px 20px'}}>
-      {([['rgba(201,162,77,0.25)', GOLD, false, 'OFFENSE 1–5'], ['rgba(255,255,255,0.08)', WHITE, true, 'ZONE DEFENSE']] as const).map(([f, r, d, l]) => (
+      {([['rgba(201,162,77,0.25)', GOLD, false, labels?.[0] ?? 'OFFENSE 1–5'], ['rgba(255,255,255,0.08)', WHITE, true, labels?.[1] ?? 'ZONE DEFENSE']] as const).map(([f, r, d, l]) => (
         <div key={l} style={{display: 'flex', alignItems: 'center', gap: 10}}>
           <span style={dot(f, r, d)} />
           <span style={{font: `700 18px ${INTER}`, letterSpacing: 3, color: WHITE}}>{l}</span>
@@ -266,7 +267,7 @@ export const LearnLayer: React.FC<{items: LearnItem[]}> = ({items}) => {
           case 'badge': return <Badge key={i} s={s} age={age} dur={dur} />;
           case 'summary': return <Summary key={i} s={s} t={t} age={age} dur={dur} />;
           case 'outro': return <Outro key={i} s={s} age={age} />;
-          case 'legend': return <Legend key={i} age={age} dur={dur} />;
+          case 'legend': return <Legend key={i} age={age} dur={dur} labels={s.labels} />;
           case 'progress': return <Progress key={i} s={s} t={t} age={age} dur={dur} />;
           case 'bug': return <Bug key={i} age={age} dur={dur} />;
           case 'thumb': return <Thumb key={i} s={s} />;
