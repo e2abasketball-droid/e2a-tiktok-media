@@ -71,7 +71,7 @@ L=[
 [C,"Possession two."],
 [C,"A baseline drive. The low man meets it, and the defense X-outs. Both shooters covered."],
 [C,"Possession three."],
-[C,"Pick and roll. The low man tags the roller. The extra pass meets a controlled closeout."],
+[C,"Pick and roll. The low man tags the roller, and the big recovers. Kick-out. Extra pass. A controlled closeout."],
 [S,"See the ball and your man. Protect the basket. Help with purpose. Rotate together. Communicate. Recover under control. Finish the possession."],
 ['tag:calm, warm, confident',"E2A Learn. More than a game."],
 ]
