@@ -15,5 +15,6 @@ for ((a=0; a<N; a+=CH)); do
     --concurrency=${CONC:-3} --timeout=240000 --log=error --muted --codec=h264 --crf=16 --pixel-format=yuv420p
   mv $f.part.mp4 $f
   echo "chunk $a-$b done $(date +%T)"
+  [ -n "$ONE" ] && exit 0
 done
 echo DONE $N

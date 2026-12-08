@@ -253,7 +253,7 @@ def build(words, voice, music=None):
               ('X3', 'SUPPORT THE MIDDLE', W(7, 'support'), gr - 0.1, 'gold')]))
     pr0 = m['p_rev1'] - 0.2
     pts = [(gr, pr0), (t1, min(m['p_rev2_c'] + 0.9, pr0 + (t1 - gr) * 1.0))]
-    add('02-low-rev', gr, 'rot', RM(gr, t1, pts), [key(gr, CAM_MAIN), key(t1, CAM_MAIN)],
+    add('02-low-rev', gr, 'rot', RM(gr, t1, pts), [key(gr, push(CAM_MAIN, 0.92)), key(t1, push(CAM_MAIN, 0.92))],
         markers(gr, t1) + [ring('X3', gr, t1, WHITE, 0.95), ring('X4', gr, t1, WHITE, 0.95),
                            route('X3', m['p_rev2'], m['p_rev2_c'] + 0.9, gr + 0.2, t1, WHITE, True),
                            route('X4', m['p_rev2'], m['p_rev2_c'] + 0.9, gr + 0.2, t1, WHITE, True)]
