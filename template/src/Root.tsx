@@ -11,6 +11,7 @@ import {AnimLab, animLabFrames} from './t3d/AnimLab';
 import {ChoreoLab} from './t3d/ChoreoLab';
 import euroA from '../tactical/plays/euro-a.json';
 import {Tactical3D, tactical3dDuration} from './t3d/Tactical3D';
+import {E2ALearn} from './learn/E2ALearn';
 import {staggerEpisode, staggerEpisodeV2} from './t3d/episode';
 import {Tactical, tacticalDuration} from './tactical/Tactical';
 import type {TacticalEpisode} from './tactical/edit';
@@ -111,6 +112,21 @@ export const Root: React.FC = () => (
       calculateMetadata={({props}) => {
         const fps = props.episode.fps ?? 30;
         return {fps, durationInFrames: Math.ceil(tactical3dDuration(props.episode) * fps)};
+      }}
+    />
+    {/* 2026-12-08 E2A LEARN (premium 16:9 library, pilot E2AL-001): Tactical3D + the reusable Learn graphic layer. Additive. */}
+    <Composition
+      id="E2ALearn"
+      component={E2ALearn}
+      durationInFrames={30 * 10}
+      fps={30}
+      width={1920}
+      height={1080}
+      defaultProps={{episode: staggerEpisodeV2 as unknown as Record<string, unknown>, learn: []}}
+      calculateMetadata={({props}) => {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const ep = props.episode as any;
+        return {fps: ep.fps ?? 30, durationInFrames: Math.ceil(tactical3dDuration(ep) * (ep.fps ?? 30))};
       }}
     />
     <Composition
