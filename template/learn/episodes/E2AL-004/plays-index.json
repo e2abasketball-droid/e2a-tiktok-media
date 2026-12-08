@@ -1,0 +1,330 @@
+{
+ "e2al4-drop-good": {
+  "title": "E2AL-004 drop: two on two, ball goes back out",
+  "duration": 6.735,
+  "marks": {
+   "start": 0.0,
+   "screen": 2.05,
+   "set": 2.05,
+   "go": 2.2,
+   "drop": 0.45,
+   "drive": 2.2,
+   "p_out": 4.3,
+   "p_out_c": 5.135,
+   "end": 6.735
+  },
+  "coverage": "drop",
+  "option": "good"
+ },
+ "e2al4-drop-pullup": {
+  "title": "E2AL-004 drop (deep): pull-up in front of the big",
+  "duration": 5.979,
+  "marks": {
+   "start": 0.0,
+   "screen": 2.05,
+   "set": 2.05,
+   "go": 2.2,
+   "drop": 0.45,
+   "drive": 2.2,
+   "shot": 3.859,
+   "shot_in": 4.779,
+   "end": 5.979
+  },
+  "coverage": "drop",
+  "option": "pullup"
+ },
+ "e2al4-drop-pop": {
+  "title": "E2AL-004 drop: the screener pops",
+  "duration": 7.825,
+  "marks": {
+   "start": 0.0,
+   "screen": 2.05,
+   "set": 2.05,
+   "go": 2.2,
+   "drop": 0.45,
+   "drive": 2.2,
+   "p_pop": 4.25,
+   "p_pop_c": 5.005,
+   "shot": 5.555,
+   "shot_in": 6.625,
+   "end": 7.825
+  },
+  "coverage": "drop",
+  "option": "pop"
+ },
+ "e2al4-hedge-good": {
+  "title": "E2AL-004 hedge and recover, low man tags",
+  "duration": 6.616,
+  "marks": {
+   "start": 0.0,
+   "screen": 2.05,
+   "set": 2.05,
+   "go": 2.2,
+   "hedge": 1.95,
+   "pushed": 2.2,
+   "recover": 3.25,
+   "tag": 2.55,
+   "p_out": 4.5,
+   "p_out_c": 5.116,
+   "end": 6.616
+  },
+  "coverage": "hedge",
+  "option": "good"
+ },
+ "e2al4-hedge-late": {
+  "title": "E2AL-004 hedge: late recovery, pass behind the hedge",
+  "duration": 7.368,
+  "marks": {
+   "start": 0.0,
+   "screen": 2.05,
+   "set": 2.05,
+   "go": 2.2,
+   "hedge": 1.95,
+   "pushed": 2.2,
+   "p_roll": 3.55,
+   "p_roll_c": 4.426,
+   "layup": 5.768,
+   "layup_in": 6.168,
+   "gather": 5.17,
+   "end": 7.368
+  },
+  "coverage": "hedge",
+  "option": "late"
+ },
+ "e2al4-hedge-notag": {
+  "title": "E2AL-004 mistake: nobody tags the roller",
+  "duration": 7.368,
+  "marks": {
+   "start": 0.0,
+   "screen": 2.05,
+   "set": 2.05,
+   "go": 2.2,
+   "hedge": 1.95,
+   "pushed": 2.2,
+   "p_roll": 3.55,
+   "p_roll_c": 4.426,
+   "layup": 5.768,
+   "layup_in": 6.168,
+   "gather": 5.17,
+   "end": 7.368
+  },
+  "coverage": "hedge",
+  "option": "notag"
+ },
+ "e2al4-hedge-over": {
+  "title": "E2AL-004 mistake: overcommitted hedge",
+  "duration": 7.671,
+  "marks": {
+   "start": 0.0,
+   "screen": 2.05,
+   "set": 2.05,
+   "go": 2.2,
+   "hedge": 1.95,
+   "drive": 2.2,
+   "layup": 6.071,
+   "layup_in": 6.471,
+   "gather": 5.473,
+   "end": 7.671
+  },
+  "coverage": "hedge",
+  "option": "over"
+ },
+ "e2al4-switch-good": {
+  "title": "E2AL-004 switch: early call, flat step-up, attached to the roller",
+  "duration": 6.266,
+  "marks": {
+   "start": 0.0,
+   "screen": 2.05,
+   "set": 2.05,
+   "go": 2.2,
+   "call": 1.2,
+   "switch": 2.15,
+   "contained": 2.2,
+   "p_out": 4.0,
+   "p_out_c": 4.766,
+   "end": 6.266
+  },
+  "coverage": "switch",
+  "option": "good"
+ },
+ "e2al4-switch-bad": {
+  "title": "E2AL-004 switch: late call, separation, drive through the gap",
+  "duration": 7.894,
+  "marks": {
+   "start": 0.0,
+   "screen": 2.05,
+   "set": 2.05,
+   "go": 2.2,
+   "late": 2.55,
+   "drive": 2.2,
+   "layup": 6.294,
+   "layup_in": 6.694,
+   "gather": 5.696,
+   "end": 7.894
+  },
+  "coverage": "switch",
+  "option": "bad"
+ },
+ "e2al4-mixed": {
+  "title": "E2AL-004 mistake: two defenders, two coverages",
+  "duration": 8.592,
+  "marks": {
+   "start": 0.0,
+   "screen": 2.05,
+   "set": 2.05,
+   "go": 2.2,
+   "call": 1.2,
+   "switch": 2.15,
+   "contained": 2.2,
+   "p_roll": 3.75,
+   "p_roll_c": 4.496,
+   "layup": 6.992,
+   "layup_in": 7.392,
+   "gather": 6.394,
+   "end": 8.592
+  },
+  "coverage": "switch",
+  "option": "mixed"
+ },
+ "e2al4-scram": {
+  "title": "E2AL-004 scram switch",
+  "duration": 4.6,
+  "marks": {
+   "start": 0.0,
+   "mismatch": 0.2,
+   "scram": 0.7,
+   "no entry": 1.6,
+   "end": 4.6
+  },
+  "coverage": "switch",
+  "option": "scram"
+ },
+ "e2al4-blitz-good": {
+  "title": "E2AL-004 blitz: trap, retreat, ball back out",
+  "duration": 6.578,
+  "marks": {
+   "start": 0.0,
+   "screen": 2.05,
+   "set": 2.05,
+   "go": 2.2,
+   "trap": 2.8,
+   "retreat": 3.164,
+   "p_back": 4.135,
+   "p_back_c": 5.078,
+   "end": 6.578
+  },
+  "coverage": "blitz",
+  "option": "good"
+ },
+ "e2al4-blitz-short": {
+  "title": "E2AL-004 blitz: short roll 4 v 3, weak-side corner",
+  "duration": 8.638,
+  "marks": {
+   "start": 0.0,
+   "screen": 2.05,
+   "set": 2.05,
+   "go": 2.2,
+   "trap": 2.8,
+   "p_short": 3.25,
+   "p_short_c": 3.829,
+   "stepup": 3.579,
+   "p_corner": 4.829,
+   "p_corner_c": 5.868,
+   "shot": 6.368,
+   "shot_in": 7.438,
+   "end": 8.638
+  },
+  "coverage": "blitz",
+  "option": "short"
+ },
+ "e2al4-blitz-split": {
+  "title": "E2AL-004 mistake: split blitz",
+  "duration": 8.708,
+  "marks": {
+   "start": 0.0,
+   "screen": 2.05,
+   "set": 2.05,
+   "go": 2.2,
+   "trap": 2.2,
+   "gap": 2.8,
+   "split": 3.2,
+   "layup": 7.108,
+   "layup_in": 7.508,
+   "gather": 6.51,
+   "end": 8.708
+  },
+  "coverage": "blitz",
+  "option": "split"
+ },
+ "e2al4-ice-good": {
+  "title": "E2AL-004 ICE: top side, baseline, contain",
+  "duration": 6.58,
+  "marks": {
+   "start": 0.0,
+   "screen": 2.05,
+   "set": 2.05,
+   "ice": 0.7,
+   "x5low": 0.6,
+   "baseline": 2.2,
+   "p_out": 3.9,
+   "p_out_c": 4.958,
+   "end": 6.58
+  },
+  "coverage": "ice",
+  "option": "good"
+ },
+ "e2al4-ice-bad": {
+  "title": "E2AL-004 ICE: angle set late, middle drive",
+  "duration": 7.952,
+  "marks": {
+   "start": 0.0,
+   "screen": 2.05,
+   "set": 2.05,
+   "square": 1.25,
+   "middle": 2.2,
+   "layup": 6.352,
+   "layup_in": 6.752,
+   "gather": 5.754,
+   "end": 7.952
+  },
+  "coverage": "ice",
+  "option": "bad"
+ },
+ "e2al4-ice-pop": {
+  "title": "E2AL-004 ICE: the pop",
+  "duration": 7.446,
+  "marks": {
+   "start": 0.0,
+   "screen": 2.05,
+   "set": 2.05,
+   "ice": 0.7,
+   "x5low": 0.6,
+   "baseline": 2.2,
+   "p_pop": 3.85,
+   "p_pop_c": 4.626,
+   "shot": 5.176,
+   "shot_in": 6.246,
+   "end": 7.446
+  },
+  "coverage": "ice",
+  "option": "pop"
+ },
+ "e2al4-nocall": {
+  "title": "E2AL-004 mistake: no communication",
+  "duration": 7.763,
+  "marks": {
+   "start": 0.0,
+   "screen": 2.05,
+   "set": 2.05,
+   "go": 2.2,
+   "blind": 2.05,
+   "drive": 2.2,
+   "layup": 6.163,
+   "layup_in": 6.563,
+   "gather": 5.565,
+   "end": 7.763
+  },
+  "coverage": "drop",
+  "option": "nocall"
+ }
+}

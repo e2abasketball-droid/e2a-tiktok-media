@@ -71,6 +71,12 @@ def check_play(pl):
                 lim = 0.8 if (ka[0] == kb[0]) else 0.62
                 if any(s['t0'] - 0.6 <= t <= s['t1'] + 0.6 for s in shots):
                     lim = min(lim, 0.5)
+                # screen contact (2026-12-08, E2AL-004): during a 'screen' action (+0.9 s for the fight over it) the screener
+                # and the defender he screens may touch: 0.5 m body-to-body is the legal contact distance
+                for x_, y_ in ((ka, kb), (kb, ka)):
+                    for sa in pl.get('actions', {}).get(x_, []):
+                        if sa['type'] == 'screen' and sa.get('face') == y_ and sa['from'] - 0.3 <= t <= sa['to'] + 0.9:
+                            lim = min(lim, 0.5)
                 if d < lim and d - lim < worst[0]:
                     worst = (d - lim, (ka, kb, round(t, 2), round(d, 2)))
     ck('no overlap between bodies', worst[1] is None, str(worst[1]))
