@@ -318,7 +318,7 @@ export const Scene3D: React.FC<SceneProps> = ({play, pt, cam, W, H, hide = [], c
       <color attach="background" args={[env === 'practice' ? '#1B140E' : env === 'academy' ? '#04070F' : env === 'cinema' ? '#071022' : '#050A15']} />
       <fog attach="fog" args={[env === 'practice' ? '#1B140E' : env === 'academy' ? '#04070F' : env === 'cinema' ? '#071022' : '#050A15', env === 'academy' ? 12 : env === 'cinema' ? 22 : 14, env === 'academy' ? 34 : env === 'cinema' ? 58 : 40]} />
       <ArenaLights focus={arena ? W3([0, 5.5, 0]) : W3([cam.target[0] * 0.5, Math.max(2, cam.target[1] * 0.7 + 1.5), 0])} env={arena ? 'arena' : env} />
-      <Court3D logo={logo} swish={swish} env={arena ? 'arena' : env} netSnap={realismV3(play)} full={(play as {court?: string}).court === 'full'} noCeiling={!!(play as {noCeiling?: boolean}).noCeiling}
+      <Court3D logo={logo} swish={swish} env={arena ? 'arena' : env} netSnap={realismV3(play)} full={(play as {court?: string}).court === 'full'} farBasket={!!(play as {farBasket?: boolean}).farBasket /* 2026-12-08 E2AL-005 opt-in */} noCeiling={!!(play as {noCeiling?: boolean}).noCeiling}
         rules={(play as {courtRules?: 'fiba' | 'nba'}).courtRules} look={(play as {courtLook?: {paint?: string; word?: string; ink?: string; matte?: number; logoFlip?: boolean}}).courtLook} />
       {play.players.map((p, i) => {
         if (hide.includes(p.id)) return null;

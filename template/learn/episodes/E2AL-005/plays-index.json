@@ -1,0 +1,23 @@
+{
+ "e2al5-set": {
+  "title": "The diamond before the inbound",
+  "duration": 6.4,
+  "marks": {
+   "start": 0.0,
+   "end": 6.4
+  },
+  "flags": {}
+ },
+ "e2al5-trap1": {
+  "title": "First trap in the corner",
+  "duration": 4.308,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.15,
+   "inbound_c": 1.899,
+   "trap": 1.899,
+   "end": 4.308
+  },
+  "flags": {}
+ }
+}
