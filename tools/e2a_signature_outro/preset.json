@@ -1,0 +1,21 @@
+{
+  "name": "E2A_SIGNATURE_OUTRO",
+  "version": "1.0",
+  "notes": "Times in seconds from the first outro frame. Derived from the approved gym-training end screen (29 Nov 2026: navy #0B1C3D, 2026 colour logo at 42 % of frame width, diagonal light sweep masked to the logo, soft glow) and tightened to ~1.8 s for Reels.",
+  "background": "#0B1C3D",
+  "logo": "assets/e2a_logo_2026_color.png",
+  "logo_width_frac": 0.42,
+  "logo_center_y_frac": 0.5,
+  "duration": 1.8,
+  "entry": {
+    "from": "black",
+    "plate_fade": [0.0, 0.2],
+    "bloom": [0.0, 0.35],
+    "bloom_amount": 0.18
+  },
+  "reveal": {"t": [0.05, 0.42], "scale_from": 0.94},
+  "sweep": {"t": [0.32, 1.1], "band": 0.13, "angle_deg": 22, "strength": 0.75},
+  "glow": {"base": 0.08, "sweep": 0.32, "radius_frac": 0.035},
+  "pulse": {"amount": 0.012, "width": 0.16},
+  "settle_push": 0.008
+}
