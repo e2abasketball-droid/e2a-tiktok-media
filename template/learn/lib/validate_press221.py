@@ -22,7 +22,7 @@ def check(pl):
     ck = lambda name, ok, info='': R.append({'play': pl['id'], 'check': name, 'pass': bool(ok), 'expected_fail': bool(mistake) and not ok, 'info': info})
     D = pl['duration']
     marks = pl.get('marks', {})
-    stop = min([marks[k] for k in ('middle', 'long', 'broken', 'zone23', 'beat') if k in marks] + [D])
+    stop = min([marks[k] for k in ('middle', 'long', 'broken', 'zone23', 'beat', 'steal') if k in marks] + [D])
     ev = pl.get('learnMeta', {}).get('events', [])
     traps = [e for e in ev if e['type'] == 'trap']
     wide, high = [], []

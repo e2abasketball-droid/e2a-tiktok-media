@@ -1,0 +1,354 @@
+{
+ "e2al10-core": {
+  "title": "Set, first catch, sideline trap",
+  "duration": 7.279,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.829,
+   "catch": 1.829,
+   "dribble": 2.279,
+   "trap": 4.279,
+   "trap2": 4.279,
+   "end": 7.279
+  },
+  "flags": {}
+ },
+ "e2al10-core-left": {
+  "title": "The same press, mirrored: trap on the left",
+  "duration": 7.42,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.97,
+   "trap": 4.42,
+   "end": 7.42
+  },
+  "flags": {}
+ },
+ "e2al10-reverse": {
+  "title": "Reversal: the front line moves together",
+  "duration": 7.48,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.829,
+   "catch": 1.829,
+   "back": 3.129,
+   "rev": 4.599,
+   "rev_c": 5.48,
+   "end": 7.48
+  },
+  "flags": {}
+ },
+ "e2al10-chase-bad": {
+  "title": "Mistake: chasing the ball opens the middle",
+  "duration": 6.541,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.829,
+   "catch": 1.829,
+   "middle": 2.979,
+   "middle_c": 3.579,
+   "end": 6.541
+  },
+  "flags": {
+   "mistake": "chase"
+  }
+ },
+ "e2al10-early-bad": {
+  "title": "Mistake: the second line traps too early",
+  "duration": 7.739,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.829,
+   "catch": 1.829,
+   "trap": 3.279,
+   "upline": 3.879,
+   "upline_c": 4.658,
+   "end": 7.739
+  },
+  "flags": {
+   "mistake": "trap-early"
+  }
+ },
+ "e2al10-s1-back": {
+  "title": "Situation 1: the safety pass back",
+  "duration": 8.838,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.829,
+   "catch": 1.829,
+   "dribble": 2.279,
+   "trap": 4.279,
+   "trap2": 4.279,
+   "back": 5.479,
+   "back_c": 6.638,
+   "end": 8.838
+  },
+  "flags": {}
+ },
+ "e2al10-s2-reverse": {
+  "title": "Situation 2: the reversal",
+  "duration": 12.531,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.829,
+   "catch": 1.829,
+   "dribble": 2.279,
+   "trap": 4.279,
+   "trap2": 4.279,
+   "back": 5.479,
+   "back_c": 6.638,
+   "rev": 7.638,
+   "rev_c": 8.524,
+   "end": 12.531
+  },
+  "flags": {}
+ },
+ "e2al10-s3-middle": {
+  "title": "Situation 3: the pass into the middle",
+  "duration": 5.929,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.829,
+   "catch": 1.829,
+   "middle": 2.929,
+   "middle_c": 3.529,
+   "end": 5.929
+  },
+  "flags": {}
+ },
+ "e2al10-s4-forward": {
+  "title": "Situation 4: the pass up the sideline (contain)",
+  "duration": 9.471,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.829,
+   "catch": 1.829,
+   "dribble": 2.279,
+   "trap": 4.279,
+   "trap2": 4.279,
+   "forward": 6.104,
+   "forward_c": 6.871,
+   "end": 9.471
+  },
+  "flags": {}
+ },
+ "e2al10-s4-trap": {
+  "title": "Situation 4: second trap with support",
+  "duration": 9.671,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.829,
+   "catch": 1.829,
+   "dribble": 2.279,
+   "trap": 4.279,
+   "trap2": 7.371,
+   "forward": 6.104,
+   "forward_c": 6.871,
+   "end": 9.671
+  },
+  "flags": {}
+ },
+ "e2al10-s5-long": {
+  "title": "Situation 5: the long pass",
+  "duration": 9.022,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.829,
+   "catch": 1.829,
+   "dribble": 2.279,
+   "trap": 4.279,
+   "trap2": 4.279,
+   "long": 5.279,
+   "long_c": 6.124,
+   "end": 9.022
+  },
+  "flags": {}
+ },
+ "e2al10-contain": {
+  "title": "Containment: no trap, the ball crosses late",
+  "duration": 13.709,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.829,
+   "catch": 1.829,
+   "cross": 5.229,
+   "zone23": 5.729,
+   "zone_set": 10.06,
+   "end": 13.709
+  },
+  "flags": {}
+ },
+ "e2al10-openmid-bad": {
+  "title": "Mistake: an open middle behind the trap",
+  "duration": 9.646,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.829,
+   "catch": 1.829,
+   "dribble": 2.279,
+   "trap": 4.279,
+   "trap2": 4.279,
+   "middle": 5.179,
+   "middle_c": 5.846,
+   "end": 9.646
+  },
+  "flags": {
+   "mistake": "open-middle"
+  }
+ },
+ "e2al10-broken": {
+  "title": "Press broken: sprint back into the 2-3",
+  "duration": 9.779,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.829,
+   "catch": 1.829,
+   "middle": 2.829,
+   "middle_c": 3.429,
+   "broken": 3.979,
+   "zone23": 7.179,
+   "end": 9.779
+  },
+  "flags": {}
+ },
+ "e2al10-keeppress-bad": {
+  "title": "Mistake: pressing a broken press",
+  "duration": 9.36,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.829,
+   "catch": 1.829,
+   "middle": 2.829,
+   "middle_c": 3.429,
+   "broken": 3.979,
+   "kick": 6.779,
+   "kick_c": 7.56,
+   "end": 9.36
+  },
+  "flags": {
+   "mistake": "keep-pressing"
+  }
+ },
+ "e2al10-wide-bad": {
+  "title": "Mistake: front line too wide",
+  "duration": 4.775,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.897,
+   "middle": 1.0,
+   "end": 4.775
+  },
+  "flags": {
+   "mistake": "front-wide"
+  }
+ },
+ "e2al10-nocall-bad": {
+  "title": "Mistake: silent rotation, the diagonal is open",
+  "duration": 10.662,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.829,
+   "catch": 1.829,
+   "dribble": 2.279,
+   "trap": 4.279,
+   "trap2": 4.279,
+   "diagonal": 6.579,
+   "diagonal_c": 7.581,
+   "end": 10.662
+  },
+  "flags": {
+   "mistake": "no-call"
+  }
+ },
+ "e2al10-safetyhigh-bad": {
+  "title": "Mistake: safety too high",
+  "duration": 13.837,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.829,
+   "catch": 1.829,
+   "dribble": 2.279,
+   "trap": 4.279,
+   "trap2": 4.279,
+   "long": 6.9,
+   "long_c": 8.318,
+   "layup": 12.237,
+   "layup_in": 12.637,
+   "gather": 11.639,
+   "end": 13.837
+  },
+  "flags": {
+   "mistake": "safety-high"
+  }
+ },
+ "e2al10-slowrev-bad": {
+  "title": "Mistake: a slow reversal",
+  "duration": 8.779,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.829,
+   "catch": 1.829,
+   "rev": 4.549,
+   "rev_c": 5.43,
+   "drive": 5.68,
+   "end": 8.779
+  },
+  "flags": {
+   "mistake": "slow-reversal"
+  }
+ },
+ "e2al10-reach-bad": {
+  "title": "Mistake: a reaching foul in the trap",
+  "duration": 6.679,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.829,
+   "catch": 1.829,
+   "dribble": 2.279,
+   "trap": 4.279,
+   "trap2": 4.279,
+   "foul": 5.179,
+   "end": 6.679
+  },
+  "flags": {
+   "mistake": "reach"
+  }
+ },
+ "e2al10-p1": {
+  "title": "Possession 1: sideline trap, turnover",
+  "duration": 9.188,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.829,
+   "catch": 1.829,
+   "dribble": 2.279,
+   "trap": 4.279,
+   "trap2": 4.279,
+   "steal": 5.379,
+   "steal_c": 5.982,
+   "end": 9.188
+  },
+  "flags": {}
+ }
+}
