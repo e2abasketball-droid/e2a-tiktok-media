@@ -1,0 +1,365 @@
+{
+ "e2al3-r1": {
+  "title": "E2AL-003 read 1: X2 stays home, nobody takes the roll -> pass to the roller",
+  "duration": 6.361,
+  "marks": {
+   "start": 0.0,
+   "ballscreen": 0.94,
+   "ballscreen_hit": 1.22,
+   "contact1": 1.22,
+   "attack": 1.02,
+   "backscreen": 1.55,
+   "backscreen_hit": 1.82,
+   "contact2": 1.82,
+   "roll": 1.4,
+   "pop": 2.05,
+   "p_roll": 2.55,
+   "p_roll_c": 3.17,
+   "layup": 4.761,
+   "layup_in": 5.161,
+   "gather": 4.163,
+   "end": 6.361
+  },
+  "read": 1
+ },
+ "e2al3-r2": {
+  "title": "E2AL-003 read 2: X2 leaves to stop the roll -> O2 pops for the three",
+  "duration": 6.534,
+  "marks": {
+   "start": 0.0,
+   "ballscreen": 0.94,
+   "ballscreen_hit": 1.22,
+   "contact1": 1.22,
+   "attack": 1.02,
+   "backscreen": 1.55,
+   "backscreen_hit": 1.82,
+   "contact2": 1.82,
+   "roll": 1.4,
+   "tag": 1.95,
+   "pop": 2.05,
+   "p_pop": 3.05,
+   "p_pop_c": 3.764,
+   "shot": 4.264,
+   "shot_in": 5.334,
+   "end": 6.534
+  },
+  "read": 2
+ },
+ "e2al3-r3": {
+  "title": "E2AL-003 read 3: X5 escapes to the roll, X2 home -> O1 attacks the space, pull-up",
+  "duration": 5.5,
+  "marks": {
+   "start": 0.0,
+   "ballscreen": 0.94,
+   "ballscreen_hit": 1.22,
+   "contact1": 1.22,
+   "attack": 1.02,
+   "backscreen": 1.55,
+   "backscreen_hit": 1.82,
+   "contact2": 1.82,
+   "roll": 1.4,
+   "pop": 2.05,
+   "read": 2.75,
+   "shot": 3.38,
+   "shot_in": 4.3,
+   "end": 5.5
+  },
+  "read": 3
+ },
+ "e2al3-c2-bad": {
+  "title": "E2AL-003 ch2: poor spacing (corners up, back screener too high, paint crowded)",
+  "duration": 5.8,
+  "marks": {
+   "start": 0.0,
+   "ballscreen": 0.94,
+   "ballscreen_hit": 1.22,
+   "contact1": 1.22,
+   "attack": 1.02,
+   "roll": 1.4,
+   "dead": 2.7,
+   "end": 5.8
+  }
+ },
+ "e2al3-c3-early": {
+  "title": "E2AL-003 ch3: back screen too early (before the roll): X5 sees it, steps around, nothing changes",
+  "duration": 5.4,
+  "marks": {
+   "start": 0.0,
+   "ballscreen": 0.94,
+   "ballscreen_hit": 1.22,
+   "contact1": 1.22,
+   "attack": 1.02,
+   "backscreen": 1.3,
+   "roll": 1.4,
+   "pop": 2.3,
+   "early": 1.3,
+   "end": 5.4
+  }
+ },
+ "e2al3-c3-late": {
+  "title": "E2AL-003 ch3: back screen too late: X5 is already with the roller, the screen hits nobody",
+  "duration": 5.4,
+  "marks": {
+   "start": 0.0,
+   "ballscreen": 0.94,
+   "ballscreen_hit": 1.22,
+   "contact1": 1.22,
+   "attack": 1.02,
+   "roll": 1.4,
+   "backscreen": 3.6,
+   "late": 3.6,
+   "end": 5.4
+  }
+ },
+ "e2al3-c5-drop": {
+  "title": "E2AL-003 ch5: deep drop, the back screen pins X5 where he wants to stand, roller catches in front of the rim",
+  "duration": 6.231,
+  "marks": {
+   "start": 0.0,
+   "ballscreen": 0.94,
+   "ballscreen_hit": 1.22,
+   "contact1": 1.22,
+   "attack": 1.02,
+   "backscreen": 1.7,
+   "backscreen_hit": 1.95,
+   "roll": 1.4,
+   "open": 2.3,
+   "p_roll": 2.55,
+   "p_roll_c": 3.196,
+   "layup": 4.631,
+   "layup_in": 5.031,
+   "gather": 4.033,
+   "end": 6.231
+  }
+ },
+ "e2al3-c5-switch": {
+  "title": "E2AL-003 ch5: switch, then the back screen on the small defender, the roller seals and scores",
+  "duration": 6.898,
+  "marks": {
+   "start": 0.0,
+   "ballscreen": 0.94,
+   "ballscreen_hit": 1.22,
+   "backscreen": 1.75,
+   "backscreen_hit": 2.2,
+   "switch": 1.25,
+   "roll": 1.4,
+   "p_in": 3.3,
+   "p_in_c": 4.25,
+   "layup": 5.298,
+   "layup_in": 5.698,
+   "gather": 4.7,
+   "end": 6.898
+  }
+ },
+ "e2al3-c5-slip": {
+  "title": "E2AL-003 ch5: early switch, the screener slips before contact and dives",
+  "duration": 5.269,
+  "marks": {
+   "start": 0.0,
+   "slip": 0.85,
+   "p_slip": 1.3,
+   "p_slip_c": 1.985,
+   "layup": 3.669,
+   "layup_in": 4.069,
+   "gather": 3.071,
+   "end": 5.269
+  }
+ },
+ "e2al3-c5-hedge": {
+  "title": "E2AL-003 ch5: hedge, pass behind it to the short roll, 4 v 3, the roller scores from the middle",
+  "duration": 5.72,
+  "marks": {
+   "start": 0.0,
+   "ballscreen": 0.94,
+   "ballscreen_hit": 1.22,
+   "backscreen": 2.0,
+   "backscreen_hit": 2.4,
+   "hedge": 1.15,
+   "shortroll": 1.6,
+   "p_short": 2.05,
+   "p_short_c": 2.67,
+   "shot": 3.6,
+   "shot_in": 4.52,
+   "end": 5.72
+  }
+ },
+ "e2al3-c6-help": {
+  "title": "E2AL-003 ch6: weak-side X4 helps on the roller, O4 lifts, kick-out, open three",
+  "duration": 6.961,
+  "marks": {
+   "start": 0.0,
+   "ballscreen": 0.94,
+   "ballscreen_hit": 1.22,
+   "contact1": 1.22,
+   "attack": 1.02,
+   "backscreen": 1.55,
+   "backscreen_hit": 1.82,
+   "contact2": 1.82,
+   "roll": 1.4,
+   "pop": 2.05,
+   "help": 2.25,
+   "lift": 2.2,
+   "p_kick": 3.15,
+   "p_kick_c": 4.191,
+   "shot": 4.691,
+   "shot_in": 5.761,
+   "end": 6.961
+  }
+ },
+ "e2al3-m-angle": {
+  "title": "E2AL-003 ch7 mistake: flat screen angle, no contact, X1 goes over and stays in front",
+  "duration": 4.6,
+  "marks": {
+   "start": 0.0,
+   "ballscreen": 0.94,
+   "noangle": 1.0,
+   "end": 4.6
+  }
+ },
+ "e2al3-m-norelocate": {
+  "title": "E2AL-003 ch7 mistake: the back screener stays in the paint, X2 guards two players",
+  "duration": 5.4,
+  "marks": {
+   "start": 0.0,
+   "ballscreen": 0.94,
+   "ballscreen_hit": 1.22,
+   "contact1": 1.22,
+   "attack": 1.02,
+   "backscreen": 1.55,
+   "backscreen_hit": 1.82,
+   "contact2": 1.82,
+   "roll": 1.4,
+   "stuck": 2.9,
+   "end": 5.4
+  }
+ },
+ "e2al3-m-rollstop": {
+  "title": "E2AL-003 ch7 mistake: the roller stops too early, X5 recovers in front",
+  "duration": 4.6,
+  "marks": {
+   "start": 0.0,
+   "ballscreen": 0.94,
+   "ballscreen_hit": 1.22,
+   "contact1": 1.22,
+   "attack": 1.02,
+   "backscreen": 1.55,
+   "backscreen_hit": 1.82,
+   "contact2": 1.82,
+   "stop": 2.1,
+   "end": 4.6
+  }
+ },
+ "e2al3-m-predetermine": {
+  "title": "E2AL-003 ch7 mistake: the ball handler decided before the read, the pass goes into the help",
+  "duration": 5.4,
+  "marks": {
+   "start": 0.0,
+   "ballscreen": 0.94,
+   "ballscreen_hit": 1.22,
+   "contact1": 1.22,
+   "attack": 1.02,
+   "backscreen": 1.55,
+   "backscreen_hit": 1.82,
+   "contact2": 1.82,
+   "roll": 1.4,
+   "pop": 2.05,
+   "p_bad": 2.6,
+   "p_bad_c": 3.24,
+   "help": 2.3,
+   "end": 5.4
+  }
+ },
+ "e2al3-m-moving": {
+  "title": "E2AL-003 ch7 mistake: moving screen (contact while the screener is still moving) = offensive foul",
+  "duration": 3.6,
+  "marks": {
+   "start": 0.0,
+   "ballscreen": 0.94,
+   "ballscreen_hit": 1.1,
+   "foul": 1.1,
+   "end": 3.6
+  }
+ },
+ "e2al3-m-static": {
+  "title": "E2AL-003 ch7 mistake: everybody else stands still, the help is free",
+  "duration": 5.2,
+  "marks": {
+   "start": 0.0,
+   "ballscreen": 0.94,
+   "ballscreen_hit": 1.22,
+   "contact1": 1.22,
+   "attack": 1.02,
+   "roll": 1.4,
+   "free": 2.6,
+   "end": 5.2
+  }
+ },
+ "e2al3-g1": {
+  "title": "E2AL-003 ch8 possession 1 (drop): X2 leaves to stop the roll, O2 pops, three",
+  "duration": 9.134,
+  "marks": {
+   "start": 0.0,
+   "action": 2.6,
+   "ballscreen": 3.54,
+   "ballscreen_hit": 3.82,
+   "contact1": 3.82,
+   "attack": 3.62,
+   "backscreen": 4.15,
+   "backscreen_hit": 4.42,
+   "contact2": 4.42,
+   "roll": 4.0,
+   "pop": 4.65,
+   "tag": 4.55,
+   "p_pop": 5.65,
+   "p_pop_c": 6.364,
+   "shot": 6.864,
+   "shot_in": 7.934,
+   "end": 9.134
+  },
+  "game": 1
+ },
+ "e2al3-g2": {
+  "title": "E2AL-003 ch8 possession 2 (switch): back screen on the small defender, seal, finish",
+  "duration": 9.498,
+  "marks": {
+   "start": 0.0,
+   "action": 2.6,
+   "ballscreen": 3.54,
+   "ballscreen_hit": 3.82,
+   "backscreen": 4.35,
+   "backscreen_hit": 4.8,
+   "switch": 3.85,
+   "roll": 4.0,
+   "p_in": 5.9,
+   "p_in_c": 6.85,
+   "layup": 7.898,
+   "layup_in": 8.298,
+   "gather": 7.3,
+   "end": 9.498
+  },
+  "game": 2
+ },
+ "e2al3-g3": {
+  "title": "E2AL-003 ch8 possession 3 (hedge): short roll, the weak-side defender steps up, kick to the corner three",
+  "duration": 9.732,
+  "marks": {
+   "start": 0.0,
+   "action": 2.6,
+   "ballscreen": 3.54,
+   "ballscreen_hit": 3.82,
+   "backscreen": 4.6,
+   "backscreen_hit": 5.0,
+   "hedge": 3.75,
+   "shortroll": 4.2,
+   "p_short": 4.65,
+   "p_short_c": 5.27,
+   "p_corner": 6.1,
+   "p_corner_c": 7.012,
+   "shot": 7.462,
+   "shot_in": 8.532,
+   "stepup": 5.85,
+   "end": 9.732
+  },
+  "game": 3
+ }
+}
