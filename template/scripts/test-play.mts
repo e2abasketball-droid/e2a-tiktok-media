@@ -94,7 +94,8 @@ for (const f of files) {
     const lim = (inb.limit ?? 5) - (inb.margin ?? 0.5);
     check(p.id, `throw-in: released ≤ ${lim.toFixed(1)} s (FIBA 5 s with margin)`, inb.release <= lim, `${inb.release.toFixed(2)} s`);
     const first = (p.ball as {type: string; from?: string; t0?: number}[]).find((e) => e.type === 'pass');
-    check(p.id, `throw-in: the first pass leaves ${inb.player} at the release`, !!first && first.from === inb.player && Math.abs((first.t0 ?? -1) - inb.release) < 1e-3, first ? `${first.from} @ ${first.t0}` : 'no pass');
+    // 2026-12-08 E2AL-005 (additive): a formation-only play (inbound.formation) never releases the throw-in inside the clip
+    if (!(inb as {formation?: boolean}).formation) check(p.id, `throw-in: the first pass leaves ${inb.player} at the release`, !!first && first.from === inb.player && Math.abs((first.t0 ?? -1) - inb.release) < 1e-3, first ? `${first.from} @ ${first.t0}` : 'no pass');
   }
 
   let bmax = 0, lost = 0;
