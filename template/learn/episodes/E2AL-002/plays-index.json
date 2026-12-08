@@ -1,0 +1,195 @@
+{
+ "e2al2-rot": {
+  "title": "E2AL-002 ch3: 2-3 rotations (top, wing, corner, reversal, skip)",
+  "duration": 17.676,
+  "marks": {
+   "start": 0.0,
+   "top": 0.0,
+   "p_wing": 1.6,
+   "p_wing_c": 2.336,
+   "p_corner": 4.536,
+   "p_corner_c": 5.334,
+   "p_back": 7.334,
+   "p_back_c": 8.132,
+   "p_rev1": 9.532,
+   "p_rev1_c": 10.268,
+   "p_rev2": 11.268,
+   "p_rev2_c": 12.004,
+   "p_skip": 13.904,
+   "p_skip_c": 15.676,
+   "end": 17.676
+  }
+ },
+ "e2al2-hp": {
+  "title": "E2AL-002 ch4: high post catch, then high post -> short corner",
+  "duration": 6.616,
+  "marks": {
+   "start": 0.0,
+   "flash": 0.5,
+   "p_hp": 1.426,
+   "p_hp_c": 2.15,
+   "stepup": 1.426,
+   "p_sc": 3.65,
+   "p_sc_c": 4.416,
+   "end": 6.616
+  }
+ },
+ "e2al2-sc": {
+  "title": "E2AL-002 ch4: pass to the short corner",
+  "duration": 4.101,
+  "marks": {
+   "start": 0.0,
+   "p_sc": 0.9,
+   "p_sc_c": 1.701,
+   "end": 4.101
+  }
+ },
+ "e2al2-overload": {
+  "title": "E2AL-002 ch4: defending the overload",
+  "duration": 8.93,
+  "marks": {
+   "start": 0.0,
+   "cut": 0.3,
+   "p_wing": 3.996,
+   "p_wing_c": 4.732,
+   "stretch": 4.732,
+   "p_corner": 6.132,
+   "p_corner_c": 6.93,
+   "end": 8.93
+  }
+ },
+ "e2al2-c5-bad": {
+  "title": "E2AL-002 ch5: undisciplined zone (ball-watching, free cutter, flying closeout)",
+  "duration": 7.127,
+  "marks": {
+   "start": 0.0,
+   "p_rev1": 0.6,
+   "p_rev1_c": 1.336,
+   "screen": 1.3,
+   "cut": 2.75,
+   "p_rev2": 2.336,
+   "p_rev2_c": 3.072,
+   "fake": 3.172,
+   "p_cut": 4.072,
+   "p_cut_c": 4.929,
+   "layup": 5.527,
+   "layup_in": 5.927,
+   "gather": 4.929,
+   "end": 7.127
+  }
+ },
+ "e2al2-c5-good": {
+  "title": "E2AL-002 ch5: disciplined zone (cutter called and bumped, screen called, controlled closeout)",
+  "duration": 6.508,
+  "marks": {
+   "start": 0.0,
+   "p_rev1": 0.6,
+   "p_rev1_c": 1.336,
+   "screen": 1.3,
+   "cut": 1.0,
+   "p_rev2": 2.336,
+   "p_rev2_c": 3.072,
+   "bump": 3.891,
+   "p_back": 4.372,
+   "p_back_c": 5.108,
+   "end": 6.508
+  }
+ },
+ "e2al2-reb": {
+  "title": "E2AL-002 ch6: find a body, box out, rebound, outlet",
+  "duration": 8.697,
+  "marks": {
+   "start": 0.0,
+   "shot": 0.9,
+   "rim": 1.95,
+   "find": 1.02,
+   "reb": 2.75,
+   "p_outlet": 4.268,
+   "p_outlet_c": 5.085,
+   "run": 5.235,
+   "end": 8.697
+  }
+ },
+ "e2al2-m-nobox": {
+  "title": "E2AL-002 ch7 mistake: no box-out",
+  "duration": 4.35,
+  "marks": {
+   "start": 0.0,
+   "shot": 0.9,
+   "rim": 1.95,
+   "reb": 2.55,
+   "end": 4.35
+  }
+ },
+ "e2al2-m-static": {
+  "title": "E2AL-002 ch7 mistake: standing still when the ball moves",
+  "duration": 4.406,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.7,
+   "p_wing_c": 1.436,
+   "shot": 2.136,
+   "shot_in": 3.206,
+   "end": 4.406
+  }
+ },
+ "e2al2-m-double": {
+  "title": "E2AL-002 ch7 mistake: two defenders on the same player",
+  "duration": 6.154,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.7,
+   "p_wing_c": 1.436,
+   "double": 2.036,
+   "p_corner": 2.536,
+   "p_corner_c": 3.334,
+   "shot": 3.884,
+   "shot_in": 4.954,
+   "end": 6.154
+  }
+ },
+ "e2al2-m-hp-good": {
+  "title": "E2AL-002 ch7 correct: the high post is occupied",
+  "duration": 4.972,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.5,
+   "p_wing_c": 1.236,
+   "flash": 0.95,
+   "p_back": 2.836,
+   "p_back_c": 3.572,
+   "end": 4.972
+  }
+ },
+ "e2al2-full": {
+  "title": "E2AL-002 ch8: complete possession vs the 2-3 zone (contested shot, defensive rebound)",
+  "duration": 18.856,
+  "marks": {
+   "start": 0.0,
+   "p_entry": 0.6,
+   "p_entry_c": 1.336,
+   "p_rev1": 2.336,
+   "p_rev1_c": 3.072,
+   "baseline": 2.336,
+   "p_rev2": 4.072,
+   "p_rev2_c": 4.808,
+   "p_hp": 5.817,
+   "p_hp_c": 6.541,
+   "stepup": 5.817,
+   "p_sc": 7.691,
+   "p_sc_c": 8.45,
+   "p_kick": 9.55,
+   "p_kick_c": 10.355,
+   "p_skip": 11.355,
+   "p_skip_c": 13.124,
+   "drive": 13.674,
+   "wall": 14.274,
+   "shot": 15.136,
+   "rim": 16.056,
+   "boxout": 15.256,
+   "reb": 16.856,
+   "secured": 16.856,
+   "end": 18.856
+  }
+ }
+}

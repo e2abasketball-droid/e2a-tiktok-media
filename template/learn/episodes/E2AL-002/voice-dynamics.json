@@ -1,0 +1,405 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -19.26,
+ "voice_in": {
+  "I": -25.2,
+  "LRA": 5.6,
+  "TP": -4.9
+ },
+ "voice_out": {
+  "I": -16.3,
+  "LRA": 5.1,
+  "TP": -2.0
+ },
+ "lines": [
+  {
+   "text": "The two-three zone defense. You will learn what every defender does, how the five move together, and how a good zone finishes every possession.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.9,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.49
+  },
+  {
+   "text": "Chapter one. Understanding the two-three zone.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.38,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.84
+  },
+  {
+   "text": "Two defenders at the top. Two low defenders, one on each side of the lane. And one in the middle, in front of the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.35,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.96
+  },
+  {
+   "text": "The objectives. Protect the paint. Limit penetration. Take away easy shots inside. Force contested shots outside. And stay balanced as a unit.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.46,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.14
+  },
+  {
+   "text": "A zone is not five players standing in areas. It is an active system. Every pass moves all five.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.93,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.4
+  },
+  {
+   "text": "Chapter two. Individual responsibilities.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.51,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.11
+  },
+  {
+   "text": "The top defenders pressure the ball, keep their hands in the passing lanes, and never let the ball into the middle. When one goes to the ball, the other drops.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.26,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.03
+  },
+  {
+   "text": "The low defenders cover the wing and the corner on their side, stop baseline drives, and support the middle. On every reversal, they travel the furthest.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.4,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.91
+  },
+  {
+   "text": "The middle defender is the anchor. Protects the rim, controls the high post, and calls every rotation, because the middle sees the whole floor.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.77,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.55
+  },
+  {
+   "text": "Chapter three. Defensive rotations.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.33,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.1
+  },
+  {
+   "text": "Coaches teach these rules in different ways. What matters is that all five follow the same ones.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.28,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.08
+  },
+  {
+   "text": "Ball at the top. Both top defenders show, and keep the ball out of the middle. The back three hold the paint.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.99,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.18
+  },
+  {
+   "text": "Ball on the wing. The nearest top defender closes out. The other drops to the free-throw line. The middle slides to the ball-side block, and the weak-side low defender protects the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.36,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.99
+  },
+  {
+   "text": "Ball in the corner. The low defender takes it. The middle fronts the post. The top defender sinks to the elbow, and the weak side covers the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.93,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.4
+  },
+  {
+   "text": "Ball reversed. Everybody moves while the ball is in the air. The other top defender closes out, and the low defenders swap jobs.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.17,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.13
+  },
+  {
+   "text": "Skip pass. The weak-side low defender closes out short and under control, and everybody else slides one spot toward the ball.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.6,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.71
+  },
+  {
+   "text": "Pressure on the ball. Help behind it. Someone at the rim. Always.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.98,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.24
+  },
+  {
+   "text": "Chapter four. The high post and the short corner.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.56,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.27
+  },
+  {
+   "text": "The high post sits between our two lines. When it catches, the middle steps up to the ball, and both low defenders pinch toward the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.82,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.49
+  },
+  {
+   "text": "The short corner. The ball-side low defender plays the ball, the middle takes the post, and the weak side comes to the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.91,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.42
+  },
+  {
+   "text": "High post to short corner is the most dangerous pass. The low defender meets the catch, and the middle recovers to the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.11,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.14
+  },
+  {
+   "text": "The overload puts three attackers on one side. The zone stretches, the weak side slides over, and the rim is never empty.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.57,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.69
+  },
+  {
+   "text": "Every answer has a price. Stepping up opens the space behind you. Pinching opens the corners. Decide early, and talk.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.55,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.35
+  },
+  {
+   "text": "Chapter five. Communication and discipline.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.47,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.26
+  },
+  {
+   "text": "An undisciplined zone. Everybody watches the ball. Nobody calls the cutter. The closeout flies past the shooter.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.2,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.04
+  },
+  {
+   "text": "Same action. The cutter is called and bumped. The screen is called. The closeout arrives under control, and the gaps stay protected.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.16,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.06
+  },
+  {
+   "text": "See the ball and your area. Close out short. Protect the gaps. Never collapse without a reason. Recover fast.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.36,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.15
+  },
+  {
+   "text": "Chapter six. Defensive rebounding.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.19,
+   "gain_db": 0.44,
+   "level_out_rel_db": -1.59
+  },
+  {
+   "text": "In a zone, nobody starts on one player. So when the shot goes up, every defender must find a body first.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.72,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.51
+  },
+  {
+   "text": "Find the nearest attacker in your area, make contact, and box out. Most misses land on the weak side. The top defenders take the long rebounds.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.23,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.04
+  },
+  {
+   "text": "The possession is not over until we have the ball. Secure it, outlet, and run.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.02,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.08
+  },
+  {
+   "text": "Chapter seven. Common mistakes.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.03,
+   "gain_db": 0.28,
+   "level_out_rel_db": -1.64
+  },
+  {
+   "text": "Standing still when the ball moves. Move on the pass.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.0,
+   "gain_db": 0.25,
+   "level_out_rel_db": -1.42
+  },
+  {
+   "text": "Two defenders on the same player. One takes the ball, one holds the area.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.05,
+   "gain_db": 0.29,
+   "level_out_rel_db": -1.55
+  },
+  {
+   "text": "An empty high post. Somebody must be there.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.92,
+   "gain_db": 1.16,
+   "level_out_rel_db": -1.71
+  },
+  {
+   "text": "Losing the baseline cutter. Call the cut, and bump the cutter.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.61,
+   "gain_db": 0.86,
+   "level_out_rel_db": -1.66
+  },
+  {
+   "text": "Flying at a shooter. Close out short, with high hands.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.16,
+   "gain_db": 0.41,
+   "level_out_rel_db": -1.69
+  },
+  {
+   "text": "A slow weak side. Rotate while the ball is in the air.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.54,
+   "gain_db": 0.78,
+   "level_out_rel_db": -1.45
+  },
+  {
+   "text": "No box-out. Find a body before you find the ball.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -22.04,
+   "gain_db": 1.28,
+   "level_out_rel_db": -1.87
+  },
+  {
+   "text": "Chapter eight. A complete possession, at game speed.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.77,
+   "gain_db": 0.02,
+   "level_out_rel_db": -1.61
+  },
+  {
+   "text": "Now, slowly.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.26,
+   "gain_db": 0.5,
+   "level_out_rel_db": -1.28
+  },
+  {
+   "text": "The reversal moves the zone, and the low defenders swap jobs on the pass.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.75,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.66
+  },
+  {
+   "text": "The high post catches. The middle steps up, and the low defenders pinch.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.61,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.38
+  },
+  {
+   "text": "The ball goes to the short corner. The low defender meets it, and the middle recovers to the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.65,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.64
+  },
+  {
+   "text": "The skip pass. The weak side closes out short. The drive meets a wall, and the shot is contested.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.59,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.23
+  },
+  {
+   "text": "Box out. Rebound. Now the possession is over.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.75,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.73
+  },
+  {
+   "text": "To play a great two-three zone. Protect the paint. Move collectively. Communicate constantly. Rotate with discipline. And finish with a rebound.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.37,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.09
+  },
+  {
+   "text": "E2A Learn. More than a game.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.59,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.28
+  }
+ ],
+ "mix": {
+  "I": -14.6,
+  "LRA": 5.7,
+  "TP": -1.5
+ }
+}

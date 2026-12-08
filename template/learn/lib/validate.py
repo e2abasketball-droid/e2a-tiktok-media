@@ -94,12 +94,21 @@ def check_play(pl):
             if abs(e['t0'] - t) > 1e-3 or e['from'] != holder:
                 ok, info = False, f"pass {e['from']}->{e['to']} at {e['t0']} (holder {holder}, t {t})"
             holder, t = e['to'], e['t1']
+        elif e['type'] == 'reb':
+            # (E2AL-002) rebound: starts where the missed shot ends, nobody holds the ball before it
+            if abs(e['t0'] - t) > 1e-3 or holder is not None:
+                ok, info = False, f"reb by {e['player']} at {e['t0']} (holder {holder}, t {t})"
+            holder, t = e['player'], e['t1']
         else:
             if abs(e['t0'] - t) > 1e-3 or e['player'] != holder:
                 ok, info = False, f"{e['type']} by {e['player']} (holder {holder})"
             holder, t = None, e['t1']
     ck('ball chain (holds, passes, shots contiguous)', ok, info)
-    ck('nothing after the shot', not shots or ev[-1] in shots, '')
+    made = [s for s in shots if s.get('make') is not False]
+    ck('nothing after a made shot', not made or ev[-1] in made, '')
+    # (E2AL-002) zone checks stop at the ring contact of a missed shot that is rebounded (box-outs, outlet, transition)
+    rebs = [e for e in ev if e['type'] == 'reb']
+    zone_end = rebs[0]['t0'] if rebs else 1e9
     bad = []
     for e in ev:
         if e['type'] == 'pass':
@@ -113,9 +122,9 @@ def check_play(pl):
     ck('passes: realistic ball speed 3-16 m/s, from passer to receiver', not bad, str(bad))
     if pl.get('zone'):
         x5 = [p for i, p in enumerate(P['X5'])]
-        bad = [round(ts[i], 2) for i, p in enumerate(x5) if abs(p[0]) > 3.1 or p[1] > 4.7]
+        bad = [round(ts[i], 2) for i, p in enumerate(x5) if ts[i] < zone_end and (abs(p[0]) > 3.1 or p[1] > 4.7)]
         ck('zone: X5 stays in the interior (high-post step-up allowed to 4.7 m)', not bad, str(bad[:3]))
-        top = [i for i in range(len(ts)) if min(P['X1'][i][1], P['X2'][i][1]) < max(P['X3'][i][1], P['X4'][i][1]) - 0.3]
+        top = [i for i in range(len(ts)) if ts[i] < zone_end and min(P['X1'][i][1], P['X2'][i][1]) < max(P['X3'][i][1], P['X4'][i][1]) - 0.3]
         ck('zone: top line never behind the low line', not top, str([round(ts[i], 2) for i in top[:3]]))
     for c in pl.get('claims', []):
         if c.get('type') == 'open':
