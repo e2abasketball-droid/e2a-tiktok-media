@@ -1,22 +1,313 @@
 {
- "e2al5-set": {
-  "title": "The diamond before the inbound",
-  "duration": 6.4,
-  "marks": {
-   "start": 0.0,
-   "end": 6.4
-  },
-  "flags": {}
- },
  "e2al5-trap1": {
   "title": "First trap in the corner",
-  "duration": 4.308,
+  "duration": 5.099,
   "marks": {
    "start": 0.0,
    "inbound": 1.15,
    "inbound_c": 1.899,
    "trap": 1.899,
-   "end": 4.308
+   "end": 5.099
+  },
+  "flags": {}
+ },
+ "e2al5-deny-good": {
+  "title": "Deny the middle, give the sideline",
+  "duration": 5.794,
+  "marks": {
+   "start": 0.0,
+   "inbound": 2.05,
+   "inbound_c": 2.794,
+   "trap": 2.794,
+   "end": 5.794
+  },
+  "flags": {}
+ },
+ "e2al5-back": {
+  "title": "Situation 1: pass back to the inbounder",
+  "duration": 8.378,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.15,
+   "inbound_c": 1.899,
+   "trap": 1.899,
+   "trap2": 5.778,
+   "back": 3.149,
+   "back_c": 3.911,
+   "flip": 4.911,
+   "end": 8.378
+  },
+  "flags": {}
+ },
+ "e2al5-sideline": {
+  "title": "Situation 2: pass up the sideline, second trap after crossing, deflection",
+  "duration": 10.37,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.15,
+   "inbound_c": 1.899,
+   "trap": 1.899,
+   "cross": 4.577,
+   "trap2": 5.958,
+   "side": 3.149,
+   "side_c": 4.327,
+   "deflect": 7.458,
+   "deflect_c": 8.082,
+   "end": 10.37
+  },
+  "flags": {}
+ },
+ "e2al5-middle": {
+  "title": "Situation 3: pass to the middle",
+  "duration": 7.069,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.15,
+   "inbound_c": 1.899,
+   "trap": 1.899,
+   "middle": 3.149,
+   "middle_c": 4.269,
+   "end": 7.069
+  },
+  "flags": {}
+ },
+ "e2al5-skip": {
+  "title": "Situation 4: skip pass",
+  "duration": 7.348,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.15,
+   "inbound_c": 1.899,
+   "trap": 1.899,
+   "skip": 3.149,
+   "skip_c": 4.748,
+   "end": 7.348
+  },
+  "flags": {}
+ },
+ "e2al5-long": {
+  "title": "Situation 5: long pass over the press",
+  "duration": 8.977,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.15,
+   "inbound_c": 1.899,
+   "trap": 1.899,
+   "long": 2.999,
+   "long_c": 5.177,
+   "end": 8.977
+  },
+  "flags": {}
+ },
+ "e2al5-broken-good": {
+  "title": "Press broken: sprint back, basket first, stop the ball",
+  "duration": 9.974,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.15,
+   "inbound_c": 1.899,
+   "beat": 2.899,
+   "beat_c": 4.021,
+   "attack": 4.221,
+   "broken": 2.449,
+   "kick": 6.771,
+   "kick_c": 7.574,
+   "end": 9.974
+  },
+  "flags": {}
+ },
+ "e2al5-broken-bad": {
+  "title": "MISTAKE: chasing the ball after the press is broken",
+  "duration": 10.335,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.15,
+   "inbound_c": 1.899,
+   "beat": 2.899,
+   "beat_c": 4.021,
+   "attack": 4.221,
+   "broken": 2.449,
+   "kick": 5.78,
+   "kick_c": 7.112,
+   "layup": 8.735,
+   "layup_in": 9.135,
+   "gather": 8.137,
+   "end": 10.335
+  },
+  "flags": {
+   "mistake": "keeps pressing a broken press"
+  }
+ },
+ "e2al5-deny-bad": {
+  "title": "MISTAKE: first receiver catches in the middle",
+  "duration": 4.964,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.75,
+   "inbound_c": 1.6,
+   "ahead": 2.6,
+   "ahead_c": 3.364,
+   "middle_c": 1.6,
+   "end": 4.964
+  },
+  "flags": {
+   "mistake": "catch in the middle"
+  }
+ },
+ "e2al5-early-bad": {
+  "title": "MISTAKE: trapping too early",
+  "duration": 4.25,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.45,
+   "inbound_c": 2.45,
+   "early": 0.75,
+   "end": 4.25
+  },
+  "flags": {
+   "mistake": "trap too early"
+  }
+ },
+ "e2al5-nosupport-bad": {
+  "title": "MISTAKE: trapping without support",
+  "duration": 7.192,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.15,
+   "inbound_c": 1.899,
+   "trap": 1.899,
+   "side": 2.949,
+   "side_c": 3.783,
+   "end": 7.192
+  },
+  "flags": {
+   "mistake": "trap without support"
+  }
+ },
+ "e2al5-angle-bad": {
+  "title": "MISTAKE: bad trapping angles",
+  "duration": 5.607,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.15,
+   "inbound_c": 1.899,
+   "escape": 2.649,
+   "end": 5.607
+  },
+  "flags": {
+   "mistake": "bad angle"
+  }
+ },
+ "e2al5-split-bad": {
+  "title": "MISTAKE: a gap between the trappers",
+  "duration": 5.456,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.15,
+   "inbound_c": 1.899,
+   "split": 2.799,
+   "end": 5.456
+  },
+  "flags": {
+   "mistake": "split"
+  }
+ },
+ "e2al5-emptymid-bad": {
+  "title": "MISTAKE: an empty middle",
+  "duration": 7.478,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.15,
+   "inbound_c": 1.899,
+   "trap": 1.899,
+   "middle": 3.049,
+   "middle_c": 3.99,
+   "end": 7.478
+  },
+  "flags": {
+   "mistake": "empty middle"
+  }
+ },
+ "e2al5-gamble-bad": {
+  "title": "MISTAKE: gambling for the steal",
+  "duration": 7.441,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.15,
+   "inbound_c": 1.899,
+   "trap": 1.899,
+   "side": 3.099,
+   "side_c": 4.241,
+   "attack": 4.541,
+   "end": 7.441
+  },
+  "flags": {
+   "mistake": "gamble"
+  }
+ },
+ "e2al5-safety-bad": {
+  "title": "MISTAKE: the safety plays too high",
+  "duration": 9.561,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.15,
+   "inbound_c": 1.899,
+   "trap": 1.899,
+   "long": 2.999,
+   "long_c": 5.408,
+   "layup": 7.961,
+   "layup_in": 8.361,
+   "gather": 7.363,
+   "end": 9.561
+  },
+  "flags": {
+   "mistake": "safety too high"
+  }
+ },
+ "e2al5-silent-bad": {
+  "title": "MISTAKE: silent rotations",
+  "duration": 8.746,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.15,
+   "inbound_c": 1.899,
+   "trap": 1.899,
+   "skip": 3.149,
+   "skip_c": 4.748,
+   "middle": 5.898,
+   "middle_c": 6.946,
+   "end": 8.746
+  },
+  "flags": {
+   "mistake": "silent rotation: middle empty"
+  }
+ },
+ "e2al5-foul-bad": {
+  "title": "MISTAKE: reaching in the trap",
+  "duration": 4.499,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.15,
+   "inbound_c": 1.899,
+   "trap": 1.899,
+   "foul": 3.499,
+   "end": 4.499
+  },
+  "flags": {
+   "mistake": "foul"
+  }
+ },
+ "e2al5-pos1": {
+  "title": "Possession 1: sideline, trap, interception",
+  "duration": 6.749,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.15,
+   "inbound_c": 1.899,
+   "trap": 1.899,
+   "steal": 3.399,
+   "steal_c": 4.149,
+   "end": 6.749
   },
   "flags": {}
  }
