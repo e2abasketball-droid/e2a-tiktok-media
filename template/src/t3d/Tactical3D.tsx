@@ -30,7 +30,7 @@ import {T as BT} from './brandTheme';
 
 type Word = {text: string; start: number; end: number};
 type Timed = {from: Anchor; to?: Anchor};
-type ScreenItem = Timed & ({type: 'title'; lines: string[]; y?: number; size?: number; gold?: number[]; sub?: string; reveal?: 'mask' | 'block'; hold?: number; noOut?: boolean} | {type: 'stamp'; text: string; y?: number; tone?: 'gold' | 'white'; badge?: string; /** fully on from its first frame (hook frame 0: no fade-in) */ instant?: boolean} | {type: 'pin'; player: string; text: string; tone?: 'gold' | 'red' | 'white'; dy?: number; z?: number; size?: number} | {type: 'freeze'; label?: string} | {type: 'rewind'} | {type: 'logo'; big?: boolean; y?: number; width?: number} | {type: 'grade'} | {type: 'scrim'; opacity?: number} | {type: 'step'; n: number; text: string; y?: number} | {type: 'counter'; steps: Anchor[]; total?: number; y?: number; base?: number} | {type: 'stepCount'; player: string; labels: string[]; y?: number; gatherLabel?: boolean}
+type ScreenItem = Timed & ({type: 'title'; lines: string[]; y?: number; size?: number; gold?: number[]; sub?: string; reveal?: 'mask' | 'block'; hold?: number; noOut?: boolean} | {type: 'stamp'; text: string; y?: number; tone?: 'gold' | 'white'; badge?: string; /** fully on from its first frame (hook frame 0: no fade-in) */ instant?: boolean} | {type: 'pin'; player: string; text: string; tone?: 'gold' | 'red' | 'white'; dy?: number; z?: number; size?: number} | {type: 'freeze'; label?: string} | {type: 'rewind'} | {type: 'logo'; big?: boolean; y?: number; width?: number} | {type: 'grade'} | {type: 'scrim'; opacity?: number} | {type: 'step'; n: number; text: string; y?: number} | {type: 'counter'; steps: Anchor[]; total?: number; y?: number; base?: number} | {type: 'stepCount'; player: string; labels: string[]; y?: number; gatherLabel?: boolean} | {type: 'advCount'; players: string[]; nA: number; nD: number; sub?: string; dx?: number; dy?: number; size?: number}
   /** 2026-11-19 (Spain PnR 2.0): frame dims around one player; small read chip; punch-in / whip on the 3D layer; flash */
   | {type: 'focus'; player: string; r?: number; strength?: number; z?: number} | {type: 'hud'; tag: string; text: string; y?: number}
   /** 2026-11-28 (Shuffle Cut V2, opt-in): selective depth of field: a soft blur of the 3D layer above and below a focus
@@ -390,6 +390,30 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
             return <KineticTitle key={i} lines={s.lines} age={s.age} dur={s.dur} y={s.y} size={s.size} gold={s.gold} sub={s.sub} reveal={s.reveal} hold={s.hold} noOut={s.noOut} />;
           case 'stamp':
             return <Stamp key={i} text={s.text} age={s.instant ? s.age + 0.3 : s.age} dur={s.instant ? s.dur + 0.3 : s.dur} y={s.y} tone={s.tone} badge={s.badge} />;
+          case 'advCount': {
+            // 2026-12-08 E2A Dynamic Numerical Advantage counter: "2 VS 1" next to the advantage (centroid of the listed players,
+            // projected from the floor), 2 green / VS white / 1 red, clamped inside the safe area
+            const ps = s.players.map((id) => posAt(play.tracks[id], Math.max(0, Math.min(play.duration, pt))) as V2);
+            const c: V2 = [ps.reduce((u, q) => u + q[0], 0) / ps.length, ps.reduce((u, q) => u + q[1], 0) / ps.length];
+            const q = proj([c[0], c[1], 0]);
+            const D = s.size ?? 150;
+            const u = Math.min(1, s.age / 0.22);
+            const k = u < 1 ? 0.6 + 0.5 * Math.sin((Math.PI / 2) * u) : 1.1 - 0.1 * Math.min(1, (s.age - 0.22) / 0.15);
+            const o = Math.max(0, Math.min(1, s.age / 0.1, (s.dur - s.age) / 0.2));
+            const x = Math.max(260, Math.min(W - 260, q.x + (s.dx ?? 0)));
+            const y = Math.max(300, Math.min(H - 520, q.y + (s.dy ?? -260)));
+            const sh = '0 0 26px rgba(0,0,0,0.55), 0 6px 18px rgba(0,0,0,0.6)';
+            return (
+              <div key={i} data-qc="stamp" style={{position: 'absolute', left: x - 300, top: y - D * 0.6, width: 600, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: o, transform: `scale(${k.toFixed(3)})`}}>
+                <div style={{display: 'flex', alignItems: 'baseline', gap: D * 0.16, padding: `${D * 0.06}px ${D * 0.22}px`, borderRadius: D * 0.14, background: 'rgba(5,10,21,0.72)', border: `3px solid ${BT.gold}`, font: `400 ${D}px Anton, Impact, sans-serif`, lineHeight: 1, letterSpacing: 2, textShadow: sh}}>
+                  <span style={{color: '#3DDC84'}}>{s.nA}</span>
+                  <span style={{color: '#FFFFFF', fontSize: D * 0.5}}>VS</span>
+                  <span style={{color: '#E5483A'}}>{s.nD}</span>
+                </div>
+                {s.sub && <div style={{marginTop: 10, padding: '5px 16px', borderRadius: 8, background: 'rgba(5,10,21,0.8)', color: '#FFFFFF', font: '700 32px Inter, sans-serif', letterSpacing: 3}}>{s.sub}</div>}
+              </div>
+            );
+          }
           case 'pin': {
             // V2: anchored to the posed head (or below the feet when the head spot covers another player)
             if (ep.pinV2) {
