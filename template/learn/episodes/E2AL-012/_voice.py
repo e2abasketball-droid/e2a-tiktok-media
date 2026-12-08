@@ -61,6 +61,7 @@ def main():
     words = json.load(open(os.path.join(D, 'e2al012.words.json')))
     x = load(RAW)
     sil = silences(RAW)
+    sil2 = silences(RAW, db=-45, d=0.1)          # fallback: short breaths between fast lines (mistake list, possession calls)
     # words per line
     L, i = [], 0
     for tag, text in lines:
@@ -75,6 +76,8 @@ def main():
     bounds += [(L[k][j]['e'], L[k][j + 1]['s'], p, f'{k}.{j}') for (k, j), p in WORD_PAUSES.items()]
     for e, s, pause, k in sorted(bounds):
         cand = [(a, b) for a, b in sil if b > e - 0.45 and a < s + 0.45 and b - a >= 0.22]
+        if not cand:
+            cand = [(a, b) for a, b in sil2 if b > e - 0.45 and a < s + 0.45 and b - a >= 0.12]
         if not cand:
             skipped.append(k)
             continue
