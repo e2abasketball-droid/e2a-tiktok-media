@@ -1,0 +1,389 @@
+{
+ "e2al8-c1-shift": {
+  "title": "E2AL-008 ch1: the 3-2 zone shifts with every pass",
+  "duration": 15.594,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 1.2,
+   "p_wing_c": 1.936,
+   "p_corner": 3.8,
+   "p_corner_c": 4.594,
+   "p_back": 6.4,
+   "p_back_c": 7.198,
+   "p_top": 8.2,
+   "p_top_c": 8.936,
+   "p_lwing": 9.936,
+   "p_lwing_c": 10.672,
+   "p_lcorner": 12.2,
+   "p_lcorner_c": 12.994,
+   "end": 15.594
+  }
+ },
+ "e2al8-c3-bad": {
+  "title": "E2AL-008 ch3: ineffective alignment (perimeter in front of defenders, static middle)",
+  "duration": 9.238,
+  "marks": {
+   "start": 0.0,
+   "p1": 1.2,
+   "p1_c": 1.838,
+   "p2": 3.2,
+   "p2_c": 3.75,
+   "p3": 5.2,
+   "p3_c": 5.75,
+   "p4": 7.0,
+   "p4_c": 7.638,
+   "static": 2.0,
+   "end": 9.238
+  }
+ },
+ "e2al8-c3-good": {
+  "title": "E2AL-008 ch3: balanced alignment (gaps, corner, short corner, middle)",
+  "duration": 6.807,
+  "marks": {
+   "start": 0.0,
+   "p1": 1.0,
+   "p1_c": 1.668,
+   "p_corner": 2.768,
+   "p_corner_c": 3.807,
+   "three": 4.707,
+   "end": 6.807
+  }
+ },
+ "e2al8-c4-r1": {
+  "title": "E2AL-008 ch4 read 1: low defender closes out, baseline drive, inside pass",
+  "duration": 5.839,
+  "marks": {
+   "start": 0.0,
+   "p_corner": 0.7,
+   "p_corner_c": 1.494,
+   "others": 1.0,
+   "fake": 1.544,
+   "drive": 1.944,
+   "p_in": 3.221,
+   "p_in_c": 3.641,
+   "layup": 4.239,
+   "layup_in": 4.639,
+   "gather": 3.641,
+   "end": 5.839
+  },
+  "read": 1
+ },
+ "e2al8-c4-r2": {
+  "title": "E2AL-008 ch4 read 2: wing defender rotates down, extra pass, reversal",
+  "duration": 6.364,
+  "marks": {
+   "start": 0.0,
+   "p_corner": 0.7,
+   "p_corner_c": 1.494,
+   "rotate": 0.85,
+   "p_extra": 2.494,
+   "p_extra_c": 3.292,
+   "p_rev": 3.692,
+   "p_rev_c": 4.564,
+   "end": 6.364
+  },
+  "read": 2
+ },
+ "e2al8-c4-r3": {
+  "title": "E2AL-008 ch4 read 3: nobody arrives in time, corner three",
+  "duration": 4.264,
+  "marks": {
+   "start": 0.0,
+   "p_corner": 0.7,
+   "p_corner_c": 1.494,
+   "late": 1.694,
+   "shot": 1.994,
+   "shot_in": 3.064,
+   "end": 4.264
+  },
+  "read": 3
+ },
+ "e2al8-c5-baseline": {
+  "title": "E2AL-008 ch5: baseline cut to the short corner, post seal between the lows",
+  "duration": 8.119,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.8,
+   "p_wing_c": 1.536,
+   "cut": 0.95,
+   "choose": 2.73,
+   "p_post": 4.704,
+   "p_post_c": 5.457,
+   "layup": 6.519,
+   "layup_in": 6.919,
+   "gather": 5.921,
+   "end": 8.119
+  }
+ },
+ "e2al8-c6-a-short": {
+  "title": "E2AL-008 ch6 A: low defender takes the corner, short corner open",
+  "duration": 6.738,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.6,
+   "p_wing_c": 1.336,
+   "overload": 1.636,
+   "p_corner": 2.336,
+   "p_corner_c": 3.13,
+   "p_sc": 3.58,
+   "p_sc_c": 4.068,
+   "shot": 4.618,
+   "shot_in": 5.538,
+   "end": 6.738
+  },
+  "read": "short"
+ },
+ "e2al8-c6-b-wing": {
+  "title": "E2AL-008 ch6 B: wing defender helps down, wing open",
+  "duration": 7.198,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.6,
+   "p_wing_c": 1.336,
+   "overload": 1.636,
+   "p_corner": 2.336,
+   "p_corner_c": 3.13,
+   "p_extra": 3.63,
+   "p_extra_c": 4.428,
+   "shot": 4.928,
+   "shot_in": 5.998,
+   "end": 7.198
+  },
+  "read": "wing"
+ },
+ "e2al8-c6-c-reverse": {
+  "title": "E2AL-008 ch6 C: the defence adjusts well, reverse the ball",
+  "duration": 9.1,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.6,
+   "p_wing_c": 1.336,
+   "overload": 1.636,
+   "p_corner": 2.336,
+   "p_corner_c": 3.13,
+   "adjusted": 3.93,
+   "p_back": 4.33,
+   "p_back_c": 5.128,
+   "p_rev1": 5.478,
+   "p_rev1_c": 6.326,
+   "p_rev2": 6.676,
+   "p_rev2_c": 7.3,
+   "end": 9.1
+  },
+  "read": "reverse"
+ },
+ "e2al8-c7-r1": {
+  "title": "E2AL-008 ch7 read 1: low defender steps up, baseline behind him",
+  "duration": 6.39,
+  "marks": {
+   "start": 0.0,
+   "flash": 0.4,
+   "p_hp": 1.384,
+   "p_hp_c": 2.011,
+   "face": 2.211,
+   "stepup": 1.384,
+   "p_base": 2.761,
+   "p_base_c": 3.471,
+   "layup": 4.79,
+   "layup_in": 5.19,
+   "gather": 4.192,
+   "end": 6.39
+  },
+  "read": "baseline"
+ },
+ "e2al8-c7-r2": {
+  "title": "E2AL-008 ch7 read 2: wing sinks to dig, find the shooter",
+  "duration": 6.093,
+  "marks": {
+   "start": 0.0,
+   "flash": 0.4,
+   "p_hp": 1.384,
+   "p_hp_c": 2.011,
+   "face": 2.211,
+   "sink": 1.384,
+   "p_kick": 2.711,
+   "p_kick_c": 3.323,
+   "shot": 3.823,
+   "shot_in": 4.893,
+   "end": 6.093
+  },
+  "read": "shooter"
+ },
+ "e2al8-c7-r3": {
+  "title": "E2AL-008 ch7 read 3: nobody comes, attack the space",
+  "duration": 5.649,
+  "marks": {
+   "start": 0.0,
+   "flash": 0.4,
+   "p_hp": 1.384,
+   "p_hp_c": 2.011,
+   "face": 2.211,
+   "attack": 2.611,
+   "shot": 3.529,
+   "shot_in": 4.449,
+   "end": 5.649
+  },
+  "read": "space"
+ },
+ "e2al8-c7-deny": {
+  "title": "E2AL-008 ch7: top defender drops into the high post, perimeter open",
+  "duration": 4.17,
+  "marks": {
+   "start": 0.0,
+   "flash": 0.4,
+   "drop": 0.6,
+   "shot": 1.9,
+   "shot_in": 2.97,
+   "end": 4.17
+  },
+  "read": "deny"
+ },
+ "e2al8-c8-skip": {
+  "title": "E2AL-008 ch8: overload, shift, skip, attack the long closeout",
+  "duration": 11.706,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.6,
+   "p_wing_c": 1.336,
+   "p_corner": 2.336,
+   "p_corner_c": 3.13,
+   "shift": 3.63,
+   "p_back": 3.68,
+   "p_back_c": 4.478,
+   "p_skip": 4.828,
+   "p_skip_c": 6.288,
+   "fake": 6.338,
+   "drive": 6.768,
+   "p_kick": 8.167,
+   "p_kick_c": 8.886,
+   "shot": 9.436,
+   "shot_in": 10.506,
+   "end": 11.706
+  }
+ },
+ "e2al8-c8-late": {
+  "title": "E2AL-008 ch8: late skip, the lane is closed, turnover",
+  "duration": 10.209,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.6,
+   "p_wing_c": 1.336,
+   "p_corner": 2.336,
+   "p_corner_c": 3.13,
+   "shift": 3.63,
+   "p_back": 3.68,
+   "p_back_c": 4.478,
+   "late": 7.099,
+   "p_skip": 7.099,
+   "p_skip_c": 8.409,
+   "steal": 8.409,
+   "end": 10.209
+  }
+ },
+ "e2al8-c9-congest": {
+  "title": "E2AL-008 ch9 mistake: two players on the same baseline spot",
+  "duration": 4.764,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.8,
+   "p_wing_c": 1.536,
+   "crowd": 3.364,
+   "end": 4.764
+  }
+ },
+ "e2al8-c9-forced": {
+  "title": "E2AL-008 ch9 mistake: forcing a pass through a closed lane",
+  "duration": 3.335,
+  "marks": {
+   "start": 0.0,
+   "fronted": 0.3,
+   "p_force": 1.1,
+   "p_force_c": 1.735,
+   "steal": 1.735,
+   "end": 3.335
+  }
+ },
+ "e2al8-c9-nothreat": {
+  "title": "E2AL-008 ch9 mistake: moving without a threat",
+  "duration": 7.511,
+  "marks": {
+   "start": 0.0,
+   "cuts": 0.5,
+   "p1": 2.6,
+   "p1_c": 3.268,
+   "end": 7.511
+  }
+ },
+ "e2al8-c9-early": {
+  "title": "E2AL-008 ch9 mistake: contested shot too early",
+  "duration": 3.936,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.6,
+   "p_wing_c": 1.336,
+   "shot": 1.686,
+   "rim": 2.736,
+   "contest": 1.686,
+   "end": 3.936
+  }
+ },
+ "e2al8-g1": {
+  "title": "E2AL-008 possession 1: corner catch, interior finish",
+  "duration": 9.753,
+  "marks": {
+   "start": 0.0,
+   "p1": 0.7,
+   "p1_c": 1.436,
+   "p2": 2.436,
+   "p2_c": 3.308,
+   "p_corner": 4.308,
+   "p_corner_c": 5.388,
+   "seal": 5.588,
+   "p_in": 5.988,
+   "p_in_c": 6.621,
+   "layup": 8.153,
+   "layup_in": 8.553,
+   "gather": 7.555,
+   "end": 9.753
+  }
+ },
+ "e2al8-g2": {
+  "title": "E2AL-008 possession 2: overload, reversal, weak-side shot",
+  "duration": 9.411,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.6,
+   "p_wing_c": 1.336,
+   "p_corner": 2.336,
+   "p_corner_c": 3.13,
+   "shift": 3.63,
+   "p_back": 3.68,
+   "p_back_c": 4.478,
+   "p_rev1": 4.828,
+   "p_rev1_c": 5.724,
+   "p_rev2": 6.074,
+   "p_rev2_c": 6.641,
+   "shot": 7.141,
+   "shot_in": 8.211,
+   "end": 9.411
+  }
+ },
+ "e2al8-g3": {
+  "title": "E2AL-008 possession 3: baseline cut + high-post flash, step-up punished",
+  "duration": 6.556,
+  "marks": {
+   "start": 0.0,
+   "flash": 0.5,
+   "cut": 0.9,
+   "p_hp": 1.484,
+   "p_hp_c": 2.111,
+   "stepup": 1.784,
+   "p_base": 2.811,
+   "p_base_c": 3.524,
+   "layup": 4.956,
+   "layup_in": 5.356,
+   "gather": 4.358,
+   "end": 6.556
+  }
+ }
+}
