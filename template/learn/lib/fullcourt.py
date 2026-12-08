@@ -138,7 +138,7 @@ class FCPlay(Play):
             d['inbound'] = {'player': ti[0]['from'], 'release': ti[0]['t'], 'limit': 5, 'margin': 0.5, 'far': True}
         elif any(o['to'] > 900 for o in self.oob):
             # formation-only play (the throw-in is never released inside it): thrower out of bounds the whole play
-            d['inbound'] = {'player': [o for o in self.oob if o['to'] > 900][0]['player'], 'release': d['duration'], 'limit': 999, 'margin': 0, 'far': True}
+            d['inbound'] = {'player': [o for o in self.oob if o['to'] > 900][0]['player'], 'release': d['duration'], 'limit': 999, 'margin': 0, 'far': True, 'formation': True}
         d['learnMeta'].update({'oob': self.oob, 'events': self.events, 'flags': self.flags, 'labels': LABEL})
         return d
 
