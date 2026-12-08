@@ -604,7 +604,7 @@ def build(words, voice, music=None):
     ep = {'id': 'e2al-007-european-spacing', 'title': 'E2A LEARN 007 - European Spacing Principles', 'fps': 30, 'voice': voice,
           'tail': r3(END - words[-1]['end']), 'autoSfx': False, 'pinV2': True, 'env': 'cinema', 'athleteRenderer': 'v33',
           'words': [{'text': w['text'], 'start': w['start'], 'end': w['end']} for w in words], 'noSubtitles': True,
-          'shots': shots, 'plays': PL}
+          'shots': sorted(shots, key=lambda s: float(s['at'])), 'plays': PL}
     if music:
         ep['music'] = {'src': music, 'volume': 1}
     chapters = [{'n': 0, 'title': 'Intro', 'start': 0.0}] + [{'n': n, 'title': CHAPTERS[n - 1], 'start': r3(chs[n - 1])} for n in range(1, 11)]
