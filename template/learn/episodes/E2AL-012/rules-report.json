@@ -1,0 +1,720 @@
+{
+ "pass": 119,
+ "total": 119,
+ "checks": [
+  {
+   "play": "e2al12-rot",
+   "check": "pressure on the ball at 3.9s (O2)",
+   "pass": true,
+   "info": "1.06 m"
+  },
+  {
+   "play": "e2al12-rot",
+   "check": "someone at the rim at 3.9s",
+   "pass": true,
+   "info": "0.59 m"
+  },
+  {
+   "play": "e2al12-rot",
+   "check": "pressure on the ball at 7.1s (O4)",
+   "pass": true,
+   "info": "0.90 m"
+  },
+  {
+   "play": "e2al12-rot",
+   "check": "someone at the rim at 7.1s",
+   "pass": true,
+   "info": "0.98 m"
+  },
+  {
+   "play": "e2al12-rot",
+   "check": "pressure on the ball at 10.1s (O2)",
+   "pass": true,
+   "info": "1.06 m"
+  },
+  {
+   "play": "e2al12-rot",
+   "check": "someone at the rim at 10.1s",
+   "pass": true,
+   "info": "0.59 m"
+  },
+  {
+   "play": "e2al12-rot",
+   "check": "pressure on the ball at 12.3s (O1)",
+   "pass": true,
+   "info": "1.10 m"
+  },
+  {
+   "play": "e2al12-rot",
+   "check": "someone at the rim at 12.3s",
+   "pass": true,
+   "info": "2.18 m"
+  },
+  {
+   "play": "e2al12-rot",
+   "check": "pressure on the ball at 14.2s (O3)",
+   "pass": true,
+   "info": "1.06 m"
+  },
+  {
+   "play": "e2al12-rot",
+   "check": "someone at the rim at 14.2s",
+   "pass": true,
+   "info": "0.59 m"
+  },
+  {
+   "play": "e2al12-rot",
+   "check": "pressure on the ball at 17.9s (O2)",
+   "pass": true,
+   "info": "1.06 m"
+  },
+  {
+   "play": "e2al12-rot",
+   "check": "someone at the rim at 17.9s",
+   "pass": true,
+   "info": "0.59 m"
+  },
+  {
+   "play": "e2al12-c4-good",
+   "check": "pressure on the ball at 2.8s (O4)",
+   "pass": true,
+   "info": "0.84 m"
+  },
+  {
+   "play": "e2al12-c4-good",
+   "check": "someone at the rim at 2.8s",
+   "pass": true,
+   "info": "0.98 m"
+  },
+  {
+   "play": "e2al12-c4-good",
+   "check": "pressure on the ball at 5.5s (O2)",
+   "pass": true,
+   "info": "1.06 m"
+  },
+  {
+   "play": "e2al12-c4-good",
+   "check": "someone at the rim at 5.5s",
+   "pass": true,
+   "info": "0.59 m"
+  },
+  {
+   "play": "e2al12-c5-base",
+   "check": "pressure on the ball at 5.0s (O5)",
+   "pass": true,
+   "info": "0.88 m"
+  },
+  {
+   "play": "e2al12-c5-base",
+   "check": "someone at the rim at 5.0s",
+   "pass": true,
+   "info": "1.43 m"
+  },
+  {
+   "play": "e2al12-c5-base",
+   "check": "pressure on the ball at 7.4s (O2)",
+   "pass": true,
+   "info": "1.06 m"
+  },
+  {
+   "play": "e2al12-c5-base",
+   "check": "someone at the rim at 7.4s",
+   "pass": true,
+   "info": "0.59 m"
+  },
+  {
+   "play": "e2al12-c6-deny",
+   "check": "pressure on the ball at 4.2s (O1)",
+   "pass": true,
+   "info": "1.10 m"
+  },
+  {
+   "play": "e2al12-c6-deny",
+   "check": "someone at the rim at 4.2s",
+   "pass": true,
+   "info": "2.18 m"
+  },
+  {
+   "play": "e2al12-c6-base",
+   "check": "pressure on the ball at 4.1s (O5)",
+   "pass": true,
+   "info": "1.04 m"
+  },
+  {
+   "play": "e2al12-c6-base",
+   "check": "someone at the rim at 4.1s",
+   "pass": true,
+   "info": "1.78 m"
+  },
+  {
+   "play": "e2al12-c6-base",
+   "check": "pressure on the ball at 6.2s (O4)",
+   "pass": true,
+   "info": "0.87 m"
+  },
+  {
+   "play": "e2al12-c6-base",
+   "check": "someone at the rim at 6.2s",
+   "pass": true,
+   "info": "1.13 m"
+  },
+  {
+   "play": "e2al12-c6-rev",
+   "check": "pressure on the ball at 4.1s (O5)",
+   "pass": true,
+   "info": "1.04 m"
+  },
+  {
+   "play": "e2al12-c6-rev",
+   "check": "someone at the rim at 4.1s",
+   "pass": true,
+   "info": "1.78 m"
+  },
+  {
+   "play": "e2al12-c6-rev",
+   "check": "pressure on the ball at 6.1s (O3)",
+   "pass": true,
+   "info": "0.93 m"
+  },
+  {
+   "play": "e2al12-c6-rev",
+   "check": "someone at the rim at 6.1s",
+   "pass": true,
+   "info": "0.59 m"
+  },
+  {
+   "play": "e2al12-c7-good",
+   "check": "pressure on the ball at 2.9s (O4)",
+   "pass": true,
+   "info": "0.85 m"
+  },
+  {
+   "play": "e2al12-c7-good",
+   "check": "someone at the rim at 2.9s",
+   "pass": true,
+   "info": "0.98 m"
+  },
+  {
+   "play": "e2al12-c7-good",
+   "check": "pressure on the ball at 5.4s (O2)",
+   "pass": true,
+   "info": "1.03 m"
+  },
+  {
+   "play": "e2al12-c7-good",
+   "check": "someone at the rim at 5.4s",
+   "pass": true,
+   "info": "0.80 m"
+  },
+  {
+   "play": "e2al12-c8-fast",
+   "check": "pressure on the ball at 4.1s (O3)",
+   "pass": true,
+   "info": "1.06 m"
+  },
+  {
+   "play": "e2al12-c8-fast",
+   "check": "someone at the rim at 4.1s",
+   "pass": true,
+   "info": "0.59 m"
+  },
+  {
+   "play": "e2al12-c8-fast",
+   "check": "pressure on the ball at 6.3s (O1)",
+   "pass": true,
+   "info": "1.10 m"
+  },
+  {
+   "play": "e2al12-c8-fast",
+   "check": "someone at the rim at 6.3s",
+   "pass": true,
+   "info": "2.18 m"
+  },
+  {
+   "play": "e2al12-c10-32",
+   "check": "pressure on the ball at 3.3s (O2)",
+   "pass": true,
+   "info": "1.06 m"
+  },
+  {
+   "play": "e2al12-c10-32",
+   "check": "someone at the rim at 3.3s",
+   "pass": true,
+   "info": "0.59 m"
+  },
+  {
+   "play": "e2al12-c10-32",
+   "check": "pressure on the ball at 6.1s (O4)",
+   "pass": true,
+   "info": "0.90 m"
+  },
+  {
+   "play": "e2al12-c10-32",
+   "check": "someone at the rim at 6.1s",
+   "pass": true,
+   "info": "0.98 m"
+  },
+  {
+   "play": "e2al12-g3-good",
+   "check": "pressure on the ball at 2.7s (O2)",
+   "pass": true,
+   "info": "1.06 m"
+  },
+  {
+   "play": "e2al12-g3-good",
+   "check": "someone at the rim at 2.7s",
+   "pass": true,
+   "info": "0.80 m"
+  },
+  {
+   "play": "e2al12-g3-good",
+   "check": "pressure on the ball at 4.8s (O4)",
+   "pass": true,
+   "info": "0.85 m"
+  },
+  {
+   "play": "e2al12-g3-good",
+   "check": "someone at the rim at 4.8s",
+   "pass": true,
+   "info": "0.98 m"
+  },
+  {
+   "play": "e2al12-rot",
+   "check": "top+0.5: X1 pressures the ball",
+   "pass": true,
+   "info": "X1 1.10 m"
+  },
+  {
+   "play": "e2al12-rot",
+   "check": "top+0.5: X4 on the left block",
+   "pass": true,
+   "info": "X4 0.00 m from (-1.95, 2.55)"
+  },
+  {
+   "play": "e2al12-rot",
+   "check": "top+0.5: X5 on the right block",
+   "pass": true,
+   "info": "X5 0.00 m from (1.95, 2.55)"
+  },
+  {
+   "play": "e2al12-rot",
+   "check": "p_wing_c+1.3: X3 closes out",
+   "pass": true,
+   "info": "X3 1.06 m"
+  },
+  {
+   "play": "e2al12-rot",
+   "check": "p_wing_c+1.3: X1 drops to the ball-side elbow",
+   "pass": true,
+   "info": "X1 0.00 m from (1.85, 6.0)"
+  },
+  {
+   "play": "e2al12-rot",
+   "check": "p_wing_c+1.3: X2 sinks to the free-throw line",
+   "pass": true,
+   "info": "X2 0.00 m from (-0.95, 5.75)"
+  },
+  {
+   "play": "e2al12-rot",
+   "check": "p_wing_c+1.3: X5 takes the ball-side post",
+   "pass": true,
+   "info": "X5 0.00 m from (2.9, 2.45)"
+  },
+  {
+   "play": "e2al12-rot",
+   "check": "p_wing_c+1.3: X4 at the rim",
+   "pass": true,
+   "info": "X4 0.59 m from the rim"
+  },
+  {
+   "play": "e2al12-rot",
+   "check": "p_corner_c+1.3: X5 (low) takes the corner",
+   "pass": true,
+   "info": "X5 0.90 m"
+  },
+  {
+   "play": "e2al12-rot",
+   "check": "p_corner_c+1.3: X4 crosses to the ball-side post",
+   "pass": true,
+   "info": "X4 along 4.53 off 0.44"
+  },
+  {
+   "play": "e2al12-rot",
+   "check": "p_corner_c+1.3: X3 sinks into the gap (cuts off the pass back)",
+   "pass": true,
+   "info": "X3 0.00 m from (4.3, 4.85)"
+  },
+  {
+   "play": "e2al12-rot",
+   "check": "p_corner_c+1.3: X1 holds the high post",
+   "pass": true,
+   "info": "X1 0.00 m from (1.6, 5.5)"
+  },
+  {
+   "play": "e2al12-rot",
+   "check": "p_corner_c+1.3: X2 drops to the rim",
+   "pass": true,
+   "info": "X2 0.98 m from the rim"
+  },
+  {
+   "play": "e2al12-rot",
+   "check": "p_rev2_c+1.3: X2 closes out (mirror)",
+   "pass": true,
+   "info": "X2 1.06 m"
+  },
+  {
+   "play": "e2al12-rot",
+   "check": "p_rev2_c+1.3: X1 at the left elbow",
+   "pass": true,
+   "info": "X1 0.00 m from (-1.85, 6.0)"
+  },
+  {
+   "play": "e2al12-rot",
+   "check": "p_rev2_c+1.3: X3 sinks",
+   "pass": true,
+   "info": "X3 0.00 m from (0.95, 5.75)"
+  },
+  {
+   "play": "e2al12-rot",
+   "check": "p_rev2_c+1.3: X4 on the left post",
+   "pass": true,
+   "info": "X4 0.00 m from (-2.9, 2.45)"
+  },
+  {
+   "play": "e2al12-rot",
+   "check": "p_rev2_c+1.3: X5 at the rim",
+   "pass": true,
+   "info": "X5 0.59 m from the rim"
+  },
+  {
+   "play": "e2al12-rot",
+   "check": "p_skip_c+0.9: weak-side wing X3 closes out short",
+   "pass": true,
+   "info": "X3 1.06 m"
+  },
+  {
+   "play": "e2al12-rot",
+   "check": "p_skip_c+0.9: X1 slid to the right elbow",
+   "pass": true,
+   "info": "X1 0.00 m from (1.85, 6.0)"
+  },
+  {
+   "play": "e2al12-rot",
+   "check": "p_skip_c+0.9: X4 slid to the rim",
+   "pass": true,
+   "info": "X4 0.59 m from the rim"
+  },
+  {
+   "play": "e2al12-c4-good",
+   "check": "p_corner_c+1.0: X5 closes out",
+   "pass": true,
+   "info": "X5 0.84 m"
+  },
+  {
+   "play": "e2al12-c4-good",
+   "check": "p_corner_c+1.0: X4 takes the post",
+   "pass": true,
+   "info": "X4 along 4.48 off 0.54"
+  },
+  {
+   "play": "e2al12-c4-good",
+   "check": "p_corner_c+1.0: X2 at the rim",
+   "pass": true,
+   "info": "X2 0.98 m from the rim"
+  },
+  {
+   "play": "e2al12-c5-base",
+   "check": "take+0.0: X4 takes the baseline cutter first",
+   "pass": true,
+   "info": "0.78 m"
+  },
+  {
+   "play": "e2al12-c5-base",
+   "check": "p_sc_c+1.0: X5 plays the short corner",
+   "pass": true,
+   "info": "X5 0.88 m"
+  },
+  {
+   "play": "e2al12-c5-base",
+   "check": "p_sc_c+1.0: X4 inside",
+   "pass": true,
+   "info": "X4 along 3.03 off 0.67"
+  },
+  {
+   "play": "e2al12-c5-base",
+   "check": "p_sc_c+1.0: X2 at the rim",
+   "pass": true,
+   "info": "X2 1.58 m from the rim"
+  },
+  {
+   "play": "e2al12-c6-deny",
+   "check": "drop+0.3: X1 dropped between the ball and the high post",
+   "pass": true,
+   "info": "1.02 m"
+  },
+  {
+   "play": "e2al12-c6-shot",
+   "check": "p_hp_c+0.8: X1 turns and pressures the high post",
+   "pass": true,
+   "info": "X1 0.85 m"
+  },
+  {
+   "play": "e2al12-c6-shot",
+   "check": "p_hp_c+0.8: the lows stay home (both inside 3.3 m of the rim)",
+   "pass": true,
+   "info": "1.78 / 1.78 m"
+  },
+  {
+   "play": "e2al12-c6-base",
+   "check": "p_hp_c+0.8: X1 turns and pressures the high post",
+   "pass": true,
+   "info": "X1 1.04 m"
+  },
+  {
+   "play": "e2al12-c6-base",
+   "check": "p_hp_c+0.8: the lows stay home (both inside 3.3 m of the rim)",
+   "pass": true,
+   "info": "1.78 / 1.78 m"
+  },
+  {
+   "play": "e2al12-c6-drive",
+   "check": "p_hp_c+0.8: X1 turns and pressures the high post",
+   "pass": true,
+   "info": "X1 1.10 m"
+  },
+  {
+   "play": "e2al12-c6-drive",
+   "check": "p_hp_c+0.8: the lows stay home (both inside 3.3 m of the rim)",
+   "pass": true,
+   "info": "1.78 / 1.77 m"
+  },
+  {
+   "play": "e2al12-c6-rev",
+   "check": "p_hp_c+0.8: X1 turns and pressures the high post",
+   "pass": true,
+   "info": "X1 1.04 m"
+  },
+  {
+   "play": "e2al12-c6-rev",
+   "check": "p_hp_c+0.8: the lows stay home (both inside 3.3 m of the rim)",
+   "pass": true,
+   "info": "1.78 / 1.78 m"
+  },
+  {
+   "play": "e2al12-c6-base",
+   "check": "p_base_c+1.0: the low closes out the baseline pass",
+   "pass": true,
+   "info": "X5 0.87 m"
+  },
+  {
+   "play": "e2al12-c6-rev",
+   "check": "p_rev_c+1.0: X2 closes out the reversal",
+   "pass": true,
+   "info": "X2 0.93 m"
+  },
+  {
+   "play": "e2al12-c6-step",
+   "check": "step+0.6: variation: X4 steps up",
+   "pass": true,
+   "info": "X4 0.95 m"
+  },
+  {
+   "play": "e2al12-c6-step",
+   "check": "step+0.6: the rim is still covered (X2 behind it)",
+   "pass": true,
+   "info": "X2 1.49 m from the rim"
+  },
+  {
+   "play": "e2al12-c7-good",
+   "check": "p_corner_c+1.0: X5 in the corner",
+   "pass": true,
+   "info": "X5 0.85 m"
+  },
+  {
+   "play": "e2al12-c7-good",
+   "check": "p_corner_c+1.0: X4 fronts the short corner",
+   "pass": true,
+   "info": "0.86 m"
+  },
+  {
+   "play": "e2al12-c7-good",
+   "check": "p_corner_c+1.0: X2 at the rim",
+   "pass": true,
+   "info": "X2 0.98 m from the rim"
+  },
+  {
+   "play": "e2al12-c8-fast",
+   "check": "arrive+0.0: anticipation: X2 arrives with the catch",
+   "pass": true,
+   "info": "X2 1.06 m"
+  },
+  {
+   "play": "e2al12-c9-reb",
+   "check": "box-out X2 on O3 (rim contact + 0.25 s)",
+   "pass": true,
+   "info": "0.76 m apart"
+  },
+  {
+   "play": "e2al12-c9-reb",
+   "check": "box-out X4 on O5 (rim contact + 0.25 s)",
+   "pass": true,
+   "info": "0.72 m apart"
+  },
+  {
+   "play": "e2al12-c9-reb",
+   "check": "box-out X3 on O2 (rim contact + 0.25 s)",
+   "pass": true,
+   "info": "0.72 m apart"
+  },
+  {
+   "play": "e2al12-g1",
+   "check": "box-out X4 on O5 (rim contact + 0.25 s)",
+   "pass": true,
+   "info": "0.72 m apart"
+  },
+  {
+   "play": "e2al12-g1",
+   "check": "box-out X2 on O3 (rim contact + 0.25 s)",
+   "pass": true,
+   "info": "0.72 m apart"
+  },
+  {
+   "play": "e2al12-g3-good",
+   "check": "box-out X2 on O3 (rim contact + 0.25 s)",
+   "pass": true,
+   "info": "0.74 m apart"
+  },
+  {
+   "play": "e2al12-g3-good",
+   "check": "box-out X4 on O5 (rim contact + 0.25 s)",
+   "pass": true,
+   "info": "0.73 m apart"
+  },
+  {
+   "play": "e2al12-c6-shot",
+   "check": "defensive rebound secured",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al12-c9-reb",
+   "check": "defensive rebound secured",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al12-g1",
+   "check": "defensive rebound secured",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al12-g2",
+   "check": "defensive rebound secured",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al12-g3-good",
+   "check": "defensive rebound secured",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al12-c4-wild",
+   "check": "MISTAKE shown: the offense scores",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al12-c4-late",
+   "check": "MISTAKE shown: the offense scores",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al12-c5-collapse",
+   "check": "MISTAKE shown: the offense scores",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al12-c7-bad",
+   "check": "MISTAKE shown: the offense scores",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al12-c8-slow",
+   "check": "MISTAKE shown: the offense scores",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al12-m-static",
+   "check": "MISTAKE shown: the offense scores",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al12-m-double",
+   "check": "MISTAKE shown: the offense scores",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al12-m-post",
+   "check": "MISTAKE shown: the offense scores",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al12-m-hp",
+   "check": "MISTAKE shown: the offense scores",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al12-m-over",
+   "check": "MISTAKE shown: the offense scores",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al12-m-base",
+   "check": "MISTAKE shown: the offense scores",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al12-g3-bad",
+   "check": "MISTAKE shown: the offense scores",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al12-c9-nobox",
+   "check": "MISTAKE shown: offensive rebound",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al12-m-double",
+   "check": "MISTAKE shown: both lows within 1.6 m of the cutter",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al12-c10",
+   "check": "comparison: 3-2 rim protector is a WING (X2) that travels further than the 2-3 one",
+   "pass": true,
+   "info": "3-2 X2 3.42 m, 2-3 X3 0.67 m"
+  },
+  {
+   "play": "e2al12-c10",
+   "check": "comparison: ball at the top, 3-2 has more defenders above the free-throw line",
+   "pass": true,
+   "info": ""
+  }
+ ]
+}

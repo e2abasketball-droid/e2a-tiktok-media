@@ -1,0 +1,453 @@
+{
+ "e2al12-rot": {
+  "title": "E2AL-012 ch3: 3-2 rotations (top, wing, corner, reversal, left wing, skip)",
+  "duration": 18.864,
+  "marks": {
+   "start": 0.0,
+   "top": 0.0,
+   "p_wing": 2.0,
+   "p_wing_c": 2.736,
+   "p_corner": 5.136,
+   "p_corner_c": 5.934,
+   "p_back": 8.134,
+   "p_back_c": 8.932,
+   "p_rev1": 10.332,
+   "p_rev1_c": 11.068,
+   "p_rev2": 12.268,
+   "p_rev2_c": 13.004,
+   "p_skip": 15.204,
+   "p_skip_c": 16.664,
+   "end": 18.864
+  }
+ },
+ "e2al12-c4-good": {
+  "title": "E2AL-012 ch4: corner closeout (good)",
+  "duration": 6.096,
+  "marks": {
+   "start": 0.0,
+   "p_corner": 0.8,
+   "p_corner_c": 1.598,
+   "closeout": 1.598,
+   "p_back": 3.498,
+   "p_back_c": 4.296,
+   "end": 6.096
+  }
+ },
+ "e2al12-c4-wild": {
+  "title": "E2AL-012 ch4: corner closeout (wild)",
+  "duration": 6.323,
+  "marks": {
+   "start": 0.0,
+   "p_corner": 0.8,
+   "p_corner_c": 1.598,
+   "flyby": 1.798,
+   "drive": 1.948,
+   "p_dump": 3.225,
+   "p_dump_c": 3.675,
+   "layup": 4.723,
+   "layup_in": 5.123,
+   "gather": 4.125,
+   "end": 6.323
+  }
+ },
+ "e2al12-c4-late": {
+  "title": "E2AL-012 ch4: corner closeout (late)",
+  "duration": 4.468,
+  "marks": {
+   "start": 0.0,
+   "p_corner": 0.8,
+   "p_corner_c": 1.598,
+   "late": 1.598,
+   "shot": 2.198,
+   "shot_in": 3.268,
+   "end": 4.468
+  }
+ },
+ "e2al12-c5-base": {
+  "title": "E2AL-012 ch5: baseline cut, then the short-corner catch",
+  "duration": 7.838,
+  "marks": {
+   "start": 0.0,
+   "cut": 0.4,
+   "take": 1.4,
+   "handoff": 1.6,
+   "p_sc": 3.032,
+   "p_sc_c": 3.833,
+   "p_out": 5.433,
+   "p_out_c": 6.238,
+   "end": 7.838
+  }
+ },
+ "e2al12-c5-collapse": {
+  "title": "E2AL-012 ch5 mistake: everybody collapses, the shooter is open",
+  "duration": 6.076,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.6,
+   "sink": 1.2,
+   "p_kick": 1.998,
+   "p_kick_c": 3.206,
+   "shot": 3.806,
+   "shot_in": 4.876,
+   "end": 6.076
+  }
+ },
+ "e2al12-c6-deny": {
+  "title": "E2AL-012 ch6: discourage the high-post entry",
+  "duration": 4.636,
+  "marks": {
+   "start": 0.0,
+   "flash": 0.5,
+   "drop": 1.2,
+   "p_back": 2.3,
+   "p_back_c": 3.036,
+   "end": 4.636
+  }
+ },
+ "e2al12-c6-shot": {
+  "title": "E2AL-012 ch6: high post catch -> shot",
+  "duration": 7.155,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.4,
+   "p_wing_c": 1.136,
+   "p_hp": 2.136,
+   "p_hp_c": 2.885,
+   "catch": 2.885,
+   "shot": 3.885,
+   "rim": 4.805,
+   "reb": 5.555,
+   "end": 7.155
+  }
+ },
+ "e2al12-c6-base": {
+  "title": "E2AL-012 ch6: high post catch -> base",
+  "duration": 6.79,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.4,
+   "p_wing_c": 1.136,
+   "p_hp": 2.136,
+   "p_hp_c": 2.885,
+   "catch": 2.885,
+   "p_base": 4.085,
+   "p_base_c": 4.99,
+   "end": 6.79
+  }
+ },
+ "e2al12-c6-drive": {
+  "title": "E2AL-012 ch6: high post catch -> drive",
+  "duration": 7.613,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.4,
+   "p_wing_c": 1.136,
+   "p_hp": 2.136,
+   "p_hp_c": 2.885,
+   "catch": 2.885,
+   "drive": 3.485,
+   "wall": 4.385,
+   "p_out": 5.085,
+   "p_out_c": 6.013,
+   "end": 7.613
+  }
+ },
+ "e2al12-c6-rev": {
+  "title": "E2AL-012 ch6: high post catch -> rev",
+  "duration": 6.693,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.4,
+   "p_wing_c": 1.136,
+   "p_hp": 2.136,
+   "p_hp_c": 2.885,
+   "catch": 2.885,
+   "p_rev": 4.085,
+   "p_rev_c": 4.893,
+   "end": 6.693
+  }
+ },
+ "e2al12-c6-step": {
+  "title": "E2AL-012 ch6 variation: a low defender steps up to the high post",
+  "duration": 5.085,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.4,
+   "p_wing_c": 1.136,
+   "p_hp": 2.136,
+   "p_hp_c": 2.885,
+   "step": 2.885,
+   "end": 5.085
+  }
+ },
+ "e2al12-c7-good": {
+  "title": "E2AL-012 ch7: defending the overload (good)",
+  "duration": 5.996,
+  "marks": {
+   "start": 0.0,
+   "p_corner": 0.9,
+   "p_corner_c": 1.698,
+   "front": 1.998,
+   "p_back": 3.398,
+   "p_back_c": 4.196,
+   "end": 5.996
+  }
+ },
+ "e2al12-c7-bad": {
+  "title": "E2AL-012 ch7: defending the overload (wrong)",
+  "duration": 7.202,
+  "marks": {
+   "start": 0.0,
+   "p_corner": 0.9,
+   "p_corner_c": 1.698,
+   "stays": 1.998,
+   "p_sc": 2.698,
+   "p_sc_c": 3.118,
+   "layup": 5.602,
+   "layup_in": 6.002,
+   "gather": 5.004,
+   "end": 7.202
+  }
+ },
+ "e2al12-c8-slow": {
+  "title": "E2AL-012 ch8: reversal, reactive",
+  "duration": 6.042,
+  "marks": {
+   "start": 0.0,
+   "p_rev1": 0.6,
+   "p_rev1_c": 1.336,
+   "p_rev2": 2.186,
+   "p_rev2_c": 2.922,
+   "shot": 3.772,
+   "shot_in": 4.842,
+   "end": 6.042
+  }
+ },
+ "e2al12-c8-fast": {
+  "title": "E2AL-012 ch8: reversal, anticipating",
+  "duration": 6.458,
+  "marks": {
+   "start": 0.0,
+   "p_rev1": 0.6,
+   "p_rev1_c": 1.336,
+   "p_rev2": 2.186,
+   "p_rev2_c": 2.922,
+   "arrive": 2.922,
+   "p_back": 4.322,
+   "p_back_c": 5.058,
+   "end": 6.458
+  }
+ },
+ "e2al12-c9-reb": {
+  "title": "E2AL-012 ch9: box out, rebound, outlet",
+  "duration": 9.182,
+  "marks": {
+   "start": 0.0,
+   "shot": 0.9,
+   "rim": 1.95,
+   "find": 1.02,
+   "reb": 2.75,
+   "secured": 2.75,
+   "p_outlet": 4.534,
+   "p_outlet_c": 5.376,
+   "run": 5.526,
+   "end": 9.182
+  }
+ },
+ "e2al12-c9-nobox": {
+  "title": "E2AL-012 ch9: mistake: no box-out",
+  "duration": 4.35,
+  "marks": {
+   "start": 0.0,
+   "shot": 0.9,
+   "rim": 1.95,
+   "reb": 2.55,
+   "end": 4.35
+  }
+ },
+ "e2al12-c10-32": {
+  "title": "E2AL-012 ch10: same offense vs the 3-2",
+  "duration": 7.134,
+  "marks": {
+   "start": 0.0,
+   "top": 0.0,
+   "p_wing": 1.4,
+   "p_wing_c": 2.136,
+   "p_corner": 4.136,
+   "p_corner_c": 4.934,
+   "end": 7.134
+  }
+ },
+ "e2al12-c10-23": {
+  "title": "E2AL-012 ch10: same offense vs the 2-3 (E2AL-002 rules)",
+  "duration": 7.134,
+  "marks": {
+   "start": 0.0,
+   "top": 0.0,
+   "p_wing": 1.4,
+   "p_wing_c": 2.136,
+   "p_corner": 4.136,
+   "p_corner_c": 4.934,
+   "end": 7.134
+  }
+ },
+ "e2al12-m-static": {
+  "title": "E2AL-012 ch11 mistake: standing still when the ball moves",
+  "duration": 6.354,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.7,
+   "p_wing_c": 1.436,
+   "p_corner": 2.436,
+   "p_corner_c": 3.234,
+   "shot": 4.084,
+   "shot_in": 5.154,
+   "end": 6.354
+  }
+ },
+ "e2al12-m-double": {
+  "title": "E2AL-012 ch11 mistake: both low defenders on the same player",
+  "duration": 5.552,
+  "marks": {
+   "start": 0.0,
+   "double": 2.926,
+   "p_dive": 2.51,
+   "p_dive_c": 3.354,
+   "layup": 3.952,
+   "layup_in": 4.352,
+   "gather": 3.354,
+   "end": 5.552
+  }
+ },
+ "e2al12-m-post": {
+  "title": "E2AL-012 ch11 mistake: losing the post",
+  "duration": 4.499,
+  "marks": {
+   "start": 0.0,
+   "seal": 1.1,
+   "p_post": 1.501,
+   "p_post_c": 2.301,
+   "layup": 2.899,
+   "layup_in": 3.299,
+   "gather": 2.301,
+   "end": 4.499
+  }
+ },
+ "e2al12-m-hp": {
+  "title": "E2AL-012 ch11 mistake: X1 does not drop, the high post is open",
+  "duration": 5.58,
+  "marks": {
+   "start": 0.0,
+   "p_hp": 1.538,
+   "p_hp_c": 2.26,
+   "shot": 3.46,
+   "shot_in": 4.38,
+   "end": 5.58
+  }
+ },
+ "e2al12-m-over": {
+  "title": "E2AL-012 ch11 mistake: overplaying the perimeter",
+  "duration": 4.807,
+  "marks": {
+   "start": 0.0,
+   "over": 0.9,
+   "p_dive": 1.768,
+   "p_dive_c": 2.609,
+   "layup": 3.207,
+   "layup_in": 3.607,
+   "gather": 2.609,
+   "end": 4.807
+  }
+ },
+ "e2al12-m-base": {
+  "title": "E2AL-012 ch11 mistake: an uncontested baseline drive",
+  "duration": 7.289,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.6,
+   "p_wing_c": 1.336,
+   "drive": 1.786,
+   "layup": 5.689,
+   "layup_in": 6.089,
+   "gather": 5.091,
+   "end": 7.289
+  }
+ },
+ "e2al12-g1": {
+  "title": "E2AL-012 ch12 possession 1: perimeter ball movement",
+  "duration": 11.718,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.7,
+   "p_wing_c": 1.436,
+   "p_rev1": 2.436,
+   "p_rev1_c": 3.172,
+   "p_rev2": 4.022,
+   "p_rev2_c": 4.758,
+   "p_skip": 5.758,
+   "p_skip_c": 7.218,
+   "closeout": 7.218,
+   "shot": 8.068,
+   "rim": 9.118,
+   "boxout": 8.188,
+   "reb": 9.918,
+   "secured": 9.918,
+   "end": 11.718
+  }
+ },
+ "e2al12-g2": {
+  "title": "E2AL-012 ch12 possession 2: corner and short corner",
+  "duration": 8.924,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.6,
+   "p_wing_c": 1.336,
+   "p_corner": 2.336,
+   "p_corner_c": 3.134,
+   "cut": 1.836,
+   "p_sc": 4.134,
+   "p_sc_c": 4.554,
+   "shot": 5.454,
+   "rim": 6.374,
+   "reb": 7.124,
+   "secured": 7.124,
+   "end": 8.924
+  }
+ },
+ "e2al12-g3-bad": {
+  "title": "E2AL-012 ch12 possession 3: the overload (X4 late)",
+  "duration": 9.572,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.8,
+   "p_wing_c": 1.536,
+   "p_corner": 2.836,
+   "p_corner_c": 3.634,
+   "p_sc": 4.634,
+   "p_sc_c": 5.054,
+   "layup": 7.972,
+   "layup_in": 8.372,
+   "gather": 7.374,
+   "end": 9.572
+  }
+ },
+ "e2al12-g3-good": {
+  "title": "E2AL-012 ch12 possession 3: the overload (corrected)",
+  "duration": 10.032,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.8,
+   "p_wing_c": 1.536,
+   "p_corner": 2.836,
+   "p_corner_c": 3.634,
+   "front": 3.934,
+   "p_back": 5.034,
+   "p_back_c": 5.832,
+   "shot": 6.382,
+   "rim": 7.432,
+   "reb": 8.232,
+   "secured": 8.232,
+   "end": 10.032
+  }
+ }
+}
