@@ -558,7 +558,8 @@ def build(words, voice, music=None):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
-    ap.add_argument('--words', default=os.path.join(D, 'e2al009.est.words.json'))
+    _fit = os.path.join(D, 'e2al009.fit.words.json')
+    ap.add_argument('--words', default=_fit if os.path.exists(_fit) else os.path.join(D, 'e2al009.est.words.json'))
     ap.add_argument('--voice', default='e2al009/voice.wav')
     ap.add_argument('--music')
     ap.add_argument('--out', required=True)

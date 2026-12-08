@@ -101,7 +101,9 @@ def main():
     fit = []
     for k, seg in enumerate(L):
         for w in seg:
-            fit.append({'text': w['w'], 'start': round(shift(w['s']), 3), 'end': round(shift(w['e']), 3), 'line': k})
+            # Scribe pads a word's end up to the next word: a word must not swallow an inserted pause (end <= the cut)
+            e = min([w['e']] + [c['cut'] for c in cuts if w['s'] < c['cut'] < w['e']])
+            fit.append({'text': w['w'], 'start': round(shift(w['s']), 3), 'end': round(shift(e - 1e-4), 3), 'line': k})
     # checks: no word straddles a cut (alignment), each cut lies inside a measured silence, words in order
     def lvl(c, w=0.04):
         seg = x[max(0, int((c - w) * SR)):int((c + w) * SR)]
