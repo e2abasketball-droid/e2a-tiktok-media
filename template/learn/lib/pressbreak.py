@@ -155,7 +155,7 @@ class PBPlay(PressPlay):
         super().__init__(pid, title, concept=concept)
         self.pb = {'inbound': True, 'ballReady': 0.0}
 
-    def trap_at(self, t, ball_pt, side=1, state='CORNER', react=None, kinds=None, extra=None, only=None):
+    def trap_at(self, t, ball_pt, side=1, state='CORNER', react=None, kinds=None, extra=None, only=None, tight=False):
         """first trap on a sideline catch at ball_pt, built from the E2AL-005 CORNER rule (ball-side wing cuts off the
         sideline / up-court side, D1 closes the middle side ~1 m from the ball, weak wing rotates into the middle lane,
         D4 slides into the up-the-line lane, D5 deep ball side). Spots follow the real catch point."""
@@ -164,8 +164,9 @@ class PBPlay(PressPlay):
         wing, weak = ('X2', 'X3') if s > 0 else ('X3', 'X2')
         cl = lambda x: max(-7.05, min(7.05, x))
         over = {
-            wing: (r3(cl(bx - 0.1 * s)), r3(by - 1.05)),
-            'X1': (r3(cl(bx - 0.85 * s)), r3(by + 0.5)),
+            wing: (r3(cl(bx - (0.4 if tight else 0.1) * s)), r3(by - (0.95 if tight else 1.05))),
+            # D1 on the middle / back side: tight = trap set (trappers <= 1.7 m apart, E2AL-005 rule); loose = still arriving
+            'X1': (r3(cl(bx - 0.8 * s)), r3(by + 0.35)) if tight else (r3(cl(bx - 0.95 * s)), r3(by + 0.75)),
             weak: (r3(bx * 0.28), r3(by - 2.6)),
             'X4': (r3(cl(bx - 1.25 * s)), r3(by - 4.6)),
             'X5': (r3(bx * 0.35), r3(min(10.5, by - 12.5))),
@@ -173,7 +174,7 @@ class PBPlay(PressPlay):
         over.update(extra or {})
         return self.press(t, state, side, over=over, react=react, kinds=kinds, only=only)
 
-    def alive(self, amp=0.4, gap=1.0):
+    def alive(self, amp=0.4, gap=0.8):
         """stance shuffle: every defender pause longer than `gap` s gets small shuffles (amp m) towards / away from the
         ball, so no defender stands still while the ball is live (validator 'defence active')"""
         for x in ['X1', 'X2', 'X3', 'X4', 'X5']:
@@ -181,7 +182,7 @@ class PBPlay(PressPlay):
             out = [mv.wp[0]]
             for a, b in zip(mv.wp, mv.wp[1:]):
                 dt = b[0] - a[0]
-                still = abs(a[1] - b[1]) < 1e-3 and abs(a[2] - b[2]) < 1e-3
+                still = abs(a[1] - b[1]) < 0.03 and abs(a[2] - b[2]) < 0.03
                 if dt > gap and still:
                     n = max(2, int(dt / 0.5))
                     for i in range(1, n):
@@ -191,10 +192,14 @@ class PBPlay(PressPlay):
                         vx, vy = bp[0] - a[1], bp[1] - a[2]
                         L = math.hypot(vx, vy) or 1.0
                         if h and L < 1.5:          # on-ball / trapping defender: keeps the legal distance, no shuffle in
+                            out.append([R4(t), a[1], a[2]])         # (an explicit hold key: no drift towards a later key)
                             continue
                         k = amp * (1 if i % 2 else -0.6)
                         ok = None
-                        for ux, uy in ((vx / L, vy / L), (-vy / L, vx / L), (vy / L, -vx / L)):   # towards the ball, else sideways
+                        dirs = ((vx / L, vy / L), (-vy / L, vx / L), (vy / L, -vx / L))   # towards the ball, else sideways
+                        if x == 'X5':                                  # the safety mirrors the ball sideways, stays deep
+                            dirs = ((1.0 if vx >= 0 else -1.0, 0.0), (-1.0 if vx >= 0 else 1.0, 0.0))
+                        for ux, uy in dirs:
                             nx = max(-7.1, min(7.1, a[1] + ux * k))
                             ny = max(0.4, min(27.5, a[2] + uy * k))
                             if all(math.hypot(nx - self.pos(o, t)[0], ny - self.pos(o, t)[1]) > 1.0 for o in ['O1', 'O2', 'O3', 'O4', 'O5']):
@@ -231,10 +236,72 @@ class PBPlay(PressPlay):
     def finish(self, end=None, tail=1.2):
         E = super().finish(end, tail)
         self.alive()
+        self.keep_safety()
         return E
+
+    def keep_safety(self, margin=1.0, vmax=5.0, step=0.04, soft=0.5):
+        """E2AL-005 rule 'safety deep' seen from the offence: D5 keeps every attacker (and every other defender) in front of
+        him, `margin` m deeper, until the press is beaten (marks 'long' / 'broken' / 'beat') or the ball reaches the
+        frontcourt. A slope-limited, smoothed ceiling is built from that rule and D5's down-court coordinate becomes the
+        soft minimum of his own track and the ceiling (no kinks); x is unchanged. Untouched when the rule already holds."""
+        stop = min([self.marks[k] for k in ('long', 'broken', 'beat') if k in self.marks] + [self.END])
+        mv = self.m['X5']
+        ts = [i * step for i in range(int(self.END / step) + 1)]
+        if ts[-1] < self.END - 1e-6:
+            ts.append(self.END)
+        n = len(ts)
+        orig = [mv.at(t) for t in ts]
+        req, live = [], True
+        for t in ts:
+            h = self.holder_at(t)
+            if h and h.startswith('O') and self.pos(h, t)[1] < 14.0:
+                live = False
+            if t > stop or not live:
+                req.append(60.0)
+                continue
+            ys = [self.pos(o, t)[1] for o in ['O1', 'O2', 'O3', 'O4', 'O5']] + [self.pos(x, t)[1] for x in ['X1', 'X2', 'X3', 'X4']]
+            req.append(min(ys) - margin)
+        if all(o[1] <= r - soft for o, r in zip(orig, req)):
+            return
+        env = req[:]
+        for i in range(1, n):
+            env[i] = min(env[i], env[i - 1] + vmax * step)
+        for i in range(n - 2, -1, -1):
+            env[i] = min(env[i], env[i + 1] + vmax * step)
+        k = int(0.3 / step)
+        for _ in range(2):
+            env = [sum(env[max(0, i - k):i + k + 1]) / len(env[max(0, i - k):i + k + 1]) for i in range(n)]
+        smin = lambda a, b: min(a, b) - soft * math.log1p(math.exp(-abs(a - b) / soft))
+        def env_at(t):
+            q = min(n - 2, int(t / step))
+            f = (t - ts[q]) / max(1e-9, ts[q + 1] - ts[q])
+            return env[q] + (env[q + 1] - env[q]) * max(0.0, min(1.0, f))
+        if all(o[1] <= env_at(t) - 6 * soft for t, o in zip(ts, orig)):
+            return
+        # D5's own keys keep their times and x (the engine splines them); only y is lowered. Sparse keys are added
+        # (every 0.2 s) where the ceiling bends inside a long gap, so the spline follows it.
+        keys = []
+        for a, b in zip(mv.wp, mv.wp[1:] + [None]):
+            keys.append([a[0], a[1], R4(smin(a[2], env_at(a[0])))])
+            if b is None:
+                continue
+            m = int((b[0] - a[0]) / 0.2)
+            for q in range(1, m):
+                t = a[0] + (b[0] - a[0]) * q / m
+                u = q / m
+                oy = a[2] + (b[2] - a[2]) * u
+                if env_at(t) - oy < 6 * soft:
+                    keys.append([R4(t), R4(a[1] + (b[1] - a[1]) * u), R4(smin(oy, env_at(t)))])
+        mv.wp = keys
+        self.pb.setdefault('notes', []).append('keep_safety: D5 kept %.1f m deeper than the deepest attacker until %.2f s' % (margin, stop))
 
     def to_dict(self):
         d = super().to_dict()
+        # numerical-advantage claims live in pbMeta (validate_pb.py recounts them); engine claims keep only its own types
+        adv = [c for c in d.get('claims', []) if c.get('type') == 'advantage']
+        d['claims'] = [c for c in d.get('claims', []) if c.get('type') != 'advantage']
+        if adv:
+            self.pb['advantages'] = adv
         d['pbMeta'] = self.pb
         return d
 

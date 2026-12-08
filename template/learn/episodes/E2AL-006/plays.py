@@ -40,9 +40,9 @@ def drib(p, pid, t0, t1, pts, kind='run', mark=None):
     return p.dribble(pid, r3(s0), r3(s0 + dur), pts, kind, mark=mark)
 
 
-def ib(p, rec, t, style='overhead', step=None):
+def ib(p, rec, t, style='overhead', step=None, **kw):
     """throw-in by O4 (after a made basket); optional step-in spot for the thrower-in"""
-    return p.inbound('O4', rec, t, style=style, step_in=step)
+    return p.inbound('O4', rec, t, style=style, step_in=step, **kw)
 
 
 def good_catch(p, t0=0.15, react=None, extra=None):
@@ -60,8 +60,8 @@ def good_catch(p, t0=0.15, react=None, extra=None):
 def c1_wants():
     p = setup_pb('e2al6-c1-wants', 'E2AL-006 what the diamond wants: catch on the sideline / corner, trap')
     p.move('O1', 0.2, [(5.5, 25.0)], 'jog')
-    c = ib(p, 'O1', 1.0, step=S('SAFE_R'))
-    p.trap_at(1.0, (5.5, 25.0), 1)
+    c = ib(p, 'O1', 1.0, step=S('SAFE_R'), fl=0.8)
+    p.trap_at(1.0, (5.5, 25.0), 1, tight=True)
     p.move('O3', 1.2, [(1.4, 19.2)], 'jog')
     p.move('O2', 1.3, [(-3.2, 21.4)], 'jog')
     p.trap(r3(c + 0.7), 'O1', 'X1', 'X2', until=c + 3.0)
@@ -86,11 +86,13 @@ def c2_balanced():
 
 def c2_bunched():
     p = setup_pb('e2al6-c2-bunched', 'E2AL-006 mistake: everyone runs to the ball, empty middle')
-    p.move('O1', 0.3, [(4.1, 23.6), (3.4, 24.7)], 'jog')
-    p.move('O2', 0.35, [(-4.3, 23.8), (-1.8, 24.8), (1.6, 24.4)], 'run')
-    p.move('O3', 0.3, [(4.8, 22.6)], 'run')
+    p.move('O1', 0.3, [(4.4, 24.0)], 'jog')
+    p.move('O1', p.m['O1'].t + 0.02, [(3.4, 24.9)], 'jog')
+    p.move('O2', 0.35, [(-4.3, 23.8)], 'run')
+    p.move('O2', p.m['O2'].t + 0.02, [(-1.8, 24.8), (1.6, 24.4)], 'run')
+    p.move('O3', 0.3, [(5.4, 21.6)], 'run')
     p.move('O5', 0.25, [(-0.9, 20.6)], 'sprint')
-    p.press(0.45, 'SET', 1, over={'X2': (3.95, 23.6), 'X3': (0.6, 22.8), 'X4': (0.3, 20.0), 'X5': (0.0, 14.2), 'X1': (1.0, 27.3)})
+    p.press(0.45, 'SET', 1, over={'X2': (4.4, 22.7), 'X3': (0.6, 22.8), 'X4': (0.3, 20.0), 'X5': (0.0, 14.2), 'X1': (1.0, 27.3)})
     p.pb.update({'inbound': False})
     return reg(p, end=4.6)
 
@@ -112,9 +114,9 @@ def c3_backdoor():
     p.move('O1', 0.15, [(3.4, 23.7)], 'jog')       # jab towards the ball: D2 jumps it
     p.move('X2', 0.3, [(3.6, 24.6)], 'shuffle')
     p.move('O1', 0.95, [(5.0, 20.0), (5.9, 16.6)], 'sprint', tag='backdoor')
-    rel = 1.55
+    rel = 2.1
     c = ib(p, 'O1', rel, step=S('SAFE_R'))
-    p.press(rel, 'SIDE', 1, over={'X2': (5.4, 18.0), 'X4': (5.0, 15.3), 'X1': (1.2, 21.5), 'X3': (-1.0, 17.5), 'X5': (2.4, 8.2)},
+    p.press(rel, 'SIDE', 1, over={'X2': (5.4, 18.0), 'X4': (5.0, 15.3), 'X1': (1.2, 21.5), 'X3': (-1.0, 17.5), 'X5': (1.6, 4.6)},
             kinds={'X2': 'sprint', 'X1': 'sprint'})
     drib(p, 'O1', c + 0.35, c + 1.3, [(6.0, 13.2)], 'run')
     p.move('O5', rel, [(2.4, 6.5)], 'run')
@@ -129,11 +131,12 @@ def c3_screen():
                  deff={'X2': (3.2, 23.5)})           # D2 denies O1 hard
     p.move('O4', 0.2, [(-1.4, 28.8)], 'run', tag='runs the baseline')
     p.move('O3', 0.1, [(-2.65, 22.0)], 'run', tag='screen')
-    p.act('O3', {'type': 'screen', 'face': 'X3', 'from': 1.0, 'to': 1.9})
-    p.move('X3', 1.0, [(-2.9, 23.4)], 'shuffle')
-    p.move('O2', 1.0, [(-4.4, 23.4), (-5.0, 21.4)], 'cut', tag='off the screen')
+    p.act('O3', {'type': 'screen', 'face': 'X3', 'from': 1.9, 'to': 2.8})
+    p.move('X3', 1.9, [(-2.9, 23.4)], 'shuffle')
+    p.move('O2', 1.75, [(-4.4, 23.4)], 'cut', tag='sets up the screen')
+    p.move('O2', p.m['O2'].t + 0.05, [(-5.0, 21.4)], 'cut', tag='off the screen')
     p.move('X1', 0.3, [(-0.8, 27.3)], 'shuffle')
-    rel = 2.0
+    rel = 2.9
     c = ib(p, 'O2', rel, step=(-2.2, 25.5))
     p.trap_at(rel, (-5.0, 21.4), -1, react={'X3': 0.9}, extra={'X1': (-4.6, 22.6)})
     p.move('O1', rel + 0.2, [(4.6, 20.2)], 'jog', tag='up-court, away from D2')
@@ -214,13 +217,13 @@ def trap_base(pid, title, sol):
     rel = 1.05
     c = ib(p, 'O1', rel, step=(2.8, 26.4))
     late = {'X3': 0.95} if sol == 's2' else None
-    p.trap_at(rel, TRAPC, 1, react=late)
+    p.trap_at(rel, TRAPC, 1, react=late, tight=True)
     p.trap(r3(c + 0.75), 'O1', 'X1', 'X2', until=c + 3.2)
     p.mark('catch', c)
     p.mark('trap_set', c + 0.75)
     # four teammates help
     p.move('O3', c + 0.7, [(3.2, 21.0)], 'cut', tag='middle flash')
-    p.move('O4', p.m['O4'].t + 0.02, [(3.3, 26.0)], 'jog', tag='outlet behind')
+    p.move('O4', p.m['O4'].t + 0.02, [(5.0, 26.4) if sol == 's1' else (3.3, 26.0)], 'jog', tag='outlet behind')
     p.move('O5', c + 0.1, [(6.3, 17.4)], 'run', tag='up the sideline')
     p.move('O2', c + 0.1, [(-2.0, 11.6)], 'run', tag='deep')
     p.act('O1', {'type': 'face', 'face': 'O4', 'from': r3(c + 0.9), 'to': r3(c + 1.5)})       # pivot: look back
@@ -230,40 +233,45 @@ def trap_base(pid, title, sol):
         # the middle defender (D3) jumps the flash -> outlet behind is open
         p.move('X3', c + 1.6, [(3.1, 20.0)], 'shuffle', tag='jumps the flash')
         c2 = p.pass_('O1', 'O4', tp, 'bounce', mark='outlet')
+        p.ball[-1]['overTrap'] = ['X1', 'X2']    # bounce pass under the trappers' hands
         p.move('O3', tp + 0.1, [(1.2, 19.2)], 'jog', tag='clears the lane')
         p.press(tp, 'BACK', 1, over={'X3': (2.6, 25.0), 'X1': (0.6, 23.0), 'X2': (4.9, 22.2), 'X4': (2.8, 18.6), 'X5': (1.0, 9.5)},
-                react={'X3': 1.1, 'X1': 0.0})
+                react={'X3': 1.1, 'X1': 0.45})
         p.move('O2', c2, [(-4.8, 21.0)], 'run', tag='reversal')
         p.pb.update({'endsInBackcourt': True})
         end = c2 + 1.8
     elif sol == 's2':
         # the weak wing (D3) rotates late -> gap in the middle; then 4 v 3 -> 3 v 2 -> 2 v 1
-        c2 = p.pass_('O1', 'O3', tp, 'overhead', arc=2.8, mark='gap')
-        p.press(tp, 'MIDDLE', 1, over={'X4': (2.3, 18.6), 'X3': (-1.0, 16.0), 'X1': (4.2, 18.6), 'X2': (5.0, 14.0), 'X5': (0.0, 7.0)},
-                kinds={'X3': 'sprint'}, react={'X2': 0.75})
+        c2 = p.pass_('O1', 'O3', tp, 'overhead', fl=0.5, arc=2.7, mark='gap')
+        p.ball[-1]['overTrap'] = ['X1', 'X2']
+        p.press(tp, 'MIDDLE', 1, over={'X4': (1.2, 13.0), 'X3': (-1.0, 16.0), 'X1': (3.6, 17.8), 'X2': (5.0, 14.0), 'X5': (0.0, 7.0)},
+                kinds={'X3': 'sprint'}, react={'X2': 0.3, 'X1': 0.6})
         p.move('O1', tp + 0.05, [(6.6, 21.6), (6.0, 12.0)], 'sprint', tag='fills the lane')
         p.move('O5', c2 - 0.3, [(5.9, 9.0)], 'run')
         p.move('O2', c2 - 0.4, [(-4.6, 9.6)], 'run')
         d0 = r3(c2 + 0.3)
         e = drib(p, 'O3', d0, d0 + 2.2, [(1.4, 15.0), (0.4, 10.2)], 'run', mark='attack')
-        p.move('X4', d0 + 0.2, [(0.6, 9.1)], 'run', tag='stops the ball')
+        p.move('X4', d0 + 0.6, [(0.6, 8.4)], 'sprint', tag='stops the ball')
         p.move('X3', d0 + 0.3, [(-1.4, 11.2)], 'run', tag='trails')
         p.move('X5', d0 + 0.2, [(1.4, 4.0)], 'shuffle')
-        p.claim(type='advantage', t=r3(d0 + 2.25), off=4, **{'def': 3})
-        p.claim(type='advantage', t=r3(e), off=3, **{'def': 2})
+        p.claim(type='advantage', t=r3(d0 + 2.25), off=4, says='Beat the trap: four on three.', **{'def': 3})
+        p.claim(type='advantage', t=r3(e), off=3, says='Three on two becomes two on one.', **{'def': 2})
         c3 = p.pass_('O3', 'O2', r3(e + 0.15), 'chest', mark='three_two')
-        p.move('O2', c3 - 0.3, [(-4.2, 7.2)], 'adjust')
+        p.move('O2', c3 - 0.3, [(-4.2, 7.2)], 'run')
         d1 = r3(c3 + 0.25)
         e2 = drib(p, 'O2', d1, d1 + 0.9, [(-2.6, 4.6)], 'run', mark='commit')
-        p.move('X5', d1 + 0.1, [(-1.7, 3.4)], 'run', tag='commits')
-        p.move('O5', c3, [(3.0, 3.0), (1.2, 2.2)], 'cut')
-        p.claim(type='advantage', t=r3(e2 - 0.1), off=2, **{'def': 1})
+        p.move('X5', d1 + 0.1, [(-2.6, 3.3)], 'run', tag='commits')
+        p.move('O5', c3 + 0.8, [(3.0, 3.0), (1.2, 2.2)], 'cut')
+        p.claim(type='advantage', t=r3(e2 - 0.1), off=2, says='Three on two becomes two on one.', **{'def': 1})
         c4 = p.pass_('O2', 'O5', r3(e2 + 0.05), 'bounce', mark='two_one')
         p.layup('O5', c4, finish=(0.45, 1.45))
         end = None
     else:   # s3: the safety steps up -> throw over the first line to the deep man
         p.move('X5', c + 0.6, [(4.6, 15.0)], 'run', tag='steps up')
+        p.mark('broken', c + 0.6)                  # the safety leaves the basket: the long pass is on
         c2 = p.pass_('O1', 'O2', tp, 'overhead', arc=3.6, mark='over')
+        p.ball[-1]['overTrap'] = ['X1', 'X2']
+        p.flags['mistake'] = 'safety-steps-up'      # the press error this solution punishes (validate_press: expected)
         p.press(tp, 'LONG', 1, over={'X5': (1.2, 3.6), 'X4': (0.8, 9.6), 'X3': (-0.4, 13.6), 'X1': (4.2, 17.0), 'X2': (4.6, 15.0)},
                 kinds={'X5': 'sprint', 'X4': 'sprint', 'X3': 'sprint'})
         p.move('O2', tp, [(-1.6, 10.6)], 'jog')
@@ -276,18 +284,18 @@ def trap_base(pid, title, sol):
 def c7_reverse(pid='e2al6-c7-reverse', title='E2AL-006 ball reversal: back to the inbounder, then across', passive=False):
     p = setup_pb(pid, title, off={'O2': (-3.6, 22.6)})
     rel, c = good_catch(p)
-    p.move('O4', p.m['O4'].t + 0.02, [(1.4, 25.2)], 'jog', tag='safety outlet')
+    p.move('O4', p.m['O4'].t + 0.02, [(3.4, 25.6)], 'jog', tag='safety outlet')
     p.move('O2', rel + 0.4, [(-5.0, 23.6)], 'jog', tag='reversal spot')
     p.move('O3', rel + 0.3, [(-0.6, 18.4)], 'jog')
     t2 = r3(c + 0.55)
     c2 = p.pass_('O1', 'O4', t2, 'chest', mark='back')
-    p.press(t2, 'BACK', 1, over={'X3': (0.7, 24.2), 'X1': (-1.7, 22.6), 'X2': (5.6, 19.9), 'X4': (0.2, 19.6), 'X5': (0.0, 9.5)},
+    p.press(t2, 'BACK', 1, over={'X3': (2.0, 23.9), 'X1': (-1.7, 22.6), 'X2': (5.6, 19.9), 'X4': (0.2, 19.6), 'X5': (0.0, 9.5)},
             kinds={'X3': 'run'}, react={'X1': 0.9})
     t3 = r3(c2 + (1.0 if not passive else 1.3))
     c3 = p.pass_('O4', 'O2', t3, 'chest', mark='across')
     p.mark('eight_start', c)
     if not passive:
-        p.press(t3, 'SKIP', 1, over={'X3': (-2.6, 23.4), 'X1': (-3.0, 21.2), 'X4': (-3.6, 17.6), 'X2': (0.4, 20.8), 'X5': (-2.0, 9.6)},
+        p.press(t3, 'SKIP', 1, over={'X3': (-2.6, 23.4), 'X1': (-3.0, 21.2), 'X4': (-3.6, 17.6), 'X2': (0.4, 20.8), 'X5': (-2.2, 6.6)},
                 kinds={'X3': 'sprint', 'X1': 'sprint'})
         d0 = r3(c3 + 0.25)
         e = drib(p, 'O2', d0, d0 + 1.8, [(-5.6, 18.6), (-5.2, 14.6)], 'run', mark='attack')
@@ -317,7 +325,7 @@ def c8_beat():
     rel, c = good_catch(p, react={'X2': 0.5, 'X1': 0.35}, extra={'X2': (4.9, 22.6)})   # D2 late, arrives behind the ball
     d0 = r3(c + 0.2)
     e = drib(p, 'O1', d0, d0 + 1.9, [(5.8, 17.6), (5.6, 12.6)], 'run', mark='attack')
-    p.press(d0, 'SIDE', 1, over={'X4': (4.6, 13.0), 'X2': (5.0, 17.0), 'X1': (2.4, 19.6), 'X3': (-0.8, 15.6), 'X5': (2.2, 7.0)},
+    p.press(d0, 'SIDE', 1, over={'X4': (4.6, 13.0), 'X2': (5.0, 17.0), 'X1': (2.4, 19.6), 'X3': (-0.8, 15.6), 'X5': (1.2, 4.4)},
             react={'X4': 0.45}, kinds={'X4': 'run'})
     p.move('O3', rel + 0.3, [(0.8, 16.6)], 'run')
     p.move('O5', rel + 0.2, [(1.2, 6.2)], 'run')
@@ -332,7 +340,7 @@ def c10_static():
     p.move('O1', 0.95, [TRAPC], 'cut')
     rel = 1.05
     c = ib(p, 'O1', rel, step=(0.6, 26.9))
-    p.trap_at(rel, TRAPC, 1)
+    p.trap_at(rel, TRAPC, 1, tight=True)
     p.trap(r3(c + 0.75), 'O1', 'X1', 'X2', until=c + 3.6)
     p.act('O1', {'type': 'face', 'face': 'O4', 'from': r3(c + 0.05), 'to': r3(c + 2.2)})      # back to the court
     t2 = r3(c + 3.0)
@@ -348,7 +356,7 @@ def c10_dribble():
     rel, c = good_catch(p, react={'X2': 0.25})
     d0 = r3(c + 0.35)
     e = drib(p, 'O1', d0, d0 + 2.4, [(5.9, 19.9), (6.5, 17.8), (6.5, 16.2)], 'jog', mark='dribble')
-    p.press(d0 + 0.4, 'SIDE', 1, over={'X2': (5.35, 16.7), 'X4': (6.2, 15.1), 'X1': (2.4, 18.6), 'X3': (-0.4, 15.8), 'X5': (2.3, 8.0)})
+    p.press(d0 + 0.4, 'SIDE', 1, over={'X2': (5.6, 16.9), 'X4': (5.7, 15.3), 'X1': (2.4, 18.6), 'X3': (-0.4, 15.8), 'X5': (2.3, 8.0)})
     p.trap(r3(e - 0.1), 'O1', 'X2', 'X4', until=e + 1.6)
     p.move('O3', rel + 1.4, [(0.0, 19.8)], 'jog')
     p.move('O2', rel + 0.5, [(-3.6, 17.4)], 'jog')
@@ -369,7 +377,8 @@ def c10_rush():
     p.move('X4', d0 + 0.6, [(0.5, 8.4)], 'sprint', tag='contest')
     p.move('O2', rel + 0.4, [(-4.6, 10.4)], 'run')
     p.move('O5', rel + 0.2, [(4.6, 8.2)], 'run')
-    p.shot('O3', r3(e + 0.1), make=False, three=True)
+    p.shot('O3', r3(e + 0.35), make=False, three=True)
+    p.ball[-1]['contested'] = True          # the mistake: a contested first shot
     return reg(p)
 
 
@@ -377,24 +386,24 @@ def c10_rush():
 def p1_middle():
     p = setup_pb('e2al6-p1-middle', 'E2AL-006 possession 1: through the middle, 4 v 3, layup')
     rel, c = good_catch(p)
-    p.move('O3', rel + 0.75, [(3.0, 19.8)], 'cut', tag='flash behind the wing')
+    p.move('O3', rel + 0.75, [(2.2, 19.4)], 'cut', tag='flash behind the wing')
     p.move('O2', rel + 0.3, [(-4.6, 15.6), (-5.0, 12.4)], 'run', tag='left lane')
     p.move('O5', rel + 0.1, [(1.4, 7.0)], 'run')
     t2 = r3(c + 0.55)
-    c2 = p.pass_('O1', 'O3', t2, 'chest', mark='to_middle')
-    p.press(t2, 'MIDDLE', 1, over={'X4': (3.0, 18.4), 'X3': (-2.6, 13.4), 'X1': (1.0, 20.6), 'X2': (4.2, 20.0), 'X5': (0.0, 6.2)},
+    c2 = p.pass_('O1', 'O3', t2, 'chest', fl=0.5, mark='to_middle')
+    p.press(t2, 'MIDDLE', 1, over={'X4': (2.0, 17.8), 'X3': (-2.6, 13.4), 'X1': (1.0, 20.6), 'X2': (4.6, 19.2), 'X5': (0.2, 4.4)},
             kinds={'X3': 'sprint'})
     p.move('O1', t2 + 0.3, [(5.4, 16.0), (5.6, 9.6)], 'sprint', tag='right lane')
     t3 = r3(c2 + 0.7)
     c3 = p.pass_('O3', 'O2', t3, 'overhead', arc=2.9, mark='ahead')
-    p.move('O3', t3 - 0.3, [(1.6, 18.2), (0.8, 11.6)], 'sprint')
+    p.move('O3', t3 - 0.3, [(0.5, 17.4), (0.4, 11.6)], 'sprint')
     p.move('X3', t3 + 0.1, [(-2.4, 7.0)], 'sprint')
     p.move('X4', t3 + 0.2, [(2.4, 9.6)], 'sprint')
-    p.claim(type='advantage', t=r3(c3 + 0.9), off=4, **{'def': 3})
+    p.claim(type='advantage', t=r3(c3 + 0.9), off=4, says='Four on three, the safety must choose.', **{'def': 3})
     d1 = r3(c3 + 0.25)
     e = drib(p, 'O2', d1, d1 + 1.3, [(-3.0, 6.0)], 'run', mark='attack')
-    p.move('X5', d1 + 0.5, [(-1.8, 4.2)], 'run', tag='safety chooses')
-    p.move('O5', c3, [(2.2, 4.6), (1.0, 2.6)], 'cut')
+    p.move('X5', d1 + 0.1, [(-2.7, 4.4)], 'run', tag='safety chooses')
+    p.move('O5', c3 + 0.7, [(1.6, 4.4), (1.0, 2.6)], 'cut')
     c4 = p.pass_('O2', 'O5', r3(e + 0.05), 'bounce', mark='layup_pass')
     p.layup('O5', c4, finish=(0.45, 1.45))
     return reg(p)
@@ -403,17 +412,17 @@ def p1_middle():
 def p2_reversal():
     p = setup_pb('e2al6-p2-reversal', 'E2AL-006 possession 2: ball reversal, 3 v 2, extra pass, corner three')
     rel, c = good_catch(p)
-    p.move('O4', p.m['O4'].t + 0.02, [(1.4, 25.2)], 'jog')
+    p.move('O4', p.m['O4'].t + 0.02, [(3.4, 25.6)], 'jog')
     p.move('O2', rel + 0.4, [(-5.0, 23.6)], 'jog')
     p.move('O3', rel + 0.3, [(-0.4, 18.6)], 'jog')
     p.move('O5', rel, [(-1.6, 11.8)], 'jog')
     t2 = r3(c + 0.5)
     c2 = p.pass_('O1', 'O4', t2, 'chest', mark='back')
-    p.press(t2, 'BACK', 1, over={'X3': (0.7, 24.2), 'X1': (-1.7, 22.6), 'X2': (5.6, 19.9), 'X4': (0.2, 19.6), 'X5': (0.0, 9.5)},
+    p.press(t2, 'BACK', 1, over={'X3': (2.0, 23.9), 'X1': (-1.7, 22.6), 'X2': (5.6, 19.9), 'X4': (0.2, 19.6), 'X5': (0.0, 9.5)},
             kinds={'X3': 'run'}, react={'X1': 0.9})
     t3 = r3(c2 + 1.0)
     c3 = p.pass_('O4', 'O2', t3, 'chest', mark='across')
-    p.press(t3, 'SKIP', 1, over={'X3': (-2.6, 23.4), 'X1': (-3.0, 21.2), 'X4': (-3.6, 17.6), 'X2': (0.4, 20.8), 'X5': (-2.0, 9.6)},
+    p.press(t3, 'SKIP', 1, over={'X3': (-2.6, 23.4), 'X1': (-3.0, 21.2), 'X4': (-3.6, 17.6), 'X2': (0.4, 20.8), 'X5': (-2.2, 6.6)},
             kinds={'X3': 'sprint', 'X1': 'sprint'})
     d0 = r3(c3 + 0.25)
     e = drib(p, 'O2', d0, d0 + 2.0, [(-5.6, 18.6), (-5.0, 13.0)], 'run', mark='attack')
@@ -423,10 +432,10 @@ def p2_reversal():
     p.move('X4', d0 + 0.2, [(-2.6, 10.4)], 'sprint')
     p.move('X5', d0 + 0.2, [(0.6, 4.4)], 'run')
     c4 = p.pass_('O2', 'O3', r3(e + 0.05), 'chest', mark='three_two')
-    p.claim(type='advantage', t=r3(c4 - 0.9), off=3, **{'def': 2})
+    p.claim(type='advantage', t=r3(c4 - 0.9), off=3, says='Three on two, one extra pass, open shot.', **{'def': 2})
     d1 = r3(c4 + 0.25)
     e2 = drib(p, 'O3', d1, d1 + 0.9, [(0.2, 7.2)], 'run')
-    p.move('X5', d1, [(0.4, 6.0)], 'run', tag='steps up')
+    p.move('X5', d1, [(-0.2, 5.8)], 'run', tag='steps up')
     p.move('X4', d1 + 0.1, [(-1.4, 5.4)], 'run')
     c5 = p.pass_('O3', 'O5', r3(e2 + 0.05), 'chest', mark='extra')
     p.shot('O5', r3(c5 + 0.45), make=True, three=True)
@@ -440,7 +449,7 @@ def p3_trap():
     p.move('O2', 0.95, [tc], 'cut')
     rel = 1.05
     c = ib(p, 'O2', rel, step=(-2.8, 26.4))
-    p.trap_at(rel, tc, -1, react={'X2': 0.75})
+    p.trap_at(rel, tc, -1, react={'X2': 0.75}, tight=True)
     p.trap(r3(c + 0.75), 'O2', 'X1', 'X3', until=c + 2.6)
     p.act('O2', {'type': 'face', 'face': 'O4', 'from': r3(c + 0.9), 'to': r3(c + 1.4)})
     p.act('O2', {'type': 'face', 'face': 'O3', 'from': r3(c + 1.4), 'to': r3(c + 2.0)})
@@ -449,18 +458,19 @@ def p3_trap():
     p.move('O1', c + 0.1, [(4.6, 17.4)], 'run')
     p.move('O5', c + 0.1, [(1.6, 11.0)], 'jog')
     t2 = r3(c + 2.1)
-    c2 = p.pass_('O2', 'O3', t2, 'overhead', arc=2.8, mark='to_middle')
+    c2 = p.pass_('O2', 'O3', t2, 'overhead', fl=0.5, arc=2.7, mark='to_middle')
+    p.ball[-1]['overTrap'] = ['X1', 'X3']    # over the trappers' hands
     p.press(t2, 'MIDDLE', -1, over={'X4': (-2.0, 17.6), 'X2': (1.4, 15.0), 'X1': (-4.2, 18.6), 'X3': (-6.0, 16.8), 'X5': (0.0, 5.0)},
             kinds={'X2': 'sprint'})
     p.move('O1', t2, [(5.0, 12.6)], 'run')
     t3 = r3(c2 + 0.8)
     c3 = p.pass_('O3', 'O1', t3, 'chest', mark='ahead')
     # BROKEN: the press is over, the defence has recovered -> no forced shot, set the half-court offence
-    p.press(t3, 'LONG', 1, over={'X2': (3.6, 9.6), 'X4': (0.6, 7.0), 'X5': (0.0, 3.0), 'X1': (-2.6, 8.4), 'X3': (-4.2, 10.4)},
+    p.press(t3, 'LONG', 1, over={'X2': (3.6, 9.6), 'X4': (0.6, 7.0), 'X5': (0.0, 3.0), 'X1': (-2.6, 9.0), 'X3': (-4.2, 10.4)},
             kinds={k: 'sprint' for k in ['X1', 'X2', 'X3', 'X4']})
     d0 = r3(c3 + 0.4)
     e = drib(p, 'O1', d0, d0 + 1.8, [(3.2, 10.6), (0.6, 9.4)], 'jog', mark='slow')
-    p.move('O3', t3 + 0.2, [(-3.0, 12.0), (-5.0, 7.0)], 'run', tag='left wing')
+    p.move('O3', t3 + 0.2, [(-5.8, 15.0), (-5.4, 7.0)], 'run', tag='left wing')
     p.move('O2', t3 + 0.6, [(-2.0, 17.0), (5.0, 7.4)], 'run', tag='right wing')
     p.move('O5', t3 + 0.3, [(2.6, 2.4)], 'jog', tag='post')
     p.move('O4', t3 + 0.4, [(-3.4, 15.4), (-2.6, 5.4)], 'run', tag='elbow')
