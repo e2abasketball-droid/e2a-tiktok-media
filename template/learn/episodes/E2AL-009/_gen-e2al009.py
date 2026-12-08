@@ -50,8 +50,8 @@ CAM_MAIN = cam(COURT)
 CAM_PANEL = cam(COURT, safe=(0.03, 0.34, 0.12, 0.09))
 CAM_LEFT = cam(COURT, safe=(0.36, 0.03, 0.12, 0.09))
 CAM_SUM = cam(COURT, safe=(0.52, 0.03, 0.14, 0.10))
-CAM_WEAK = cam((-7.3, 1.2, -0.1, 8.2), pitch=40, safe=(0.05, 0.05, 0.13, 0.13))      # weak side: X-out, closeouts
-CAM_WEAK_PANEL = cam((-7.3, 1.2, -0.1, 8.2), pitch=40, safe=(0.05, 0.36, 0.13, 0.13))
+CAM_WEAK = cam((-7.3, 3.0, -0.1, 8.2), pitch=40, safe=(0.05, 0.05, 0.13, 0.13))      # weak side: X-out, closeouts
+CAM_WEAK_PANEL = cam((-7.3, 3.0, -0.1, 8.2), pitch=40, safe=(0.05, 0.36, 0.13, 0.13))
 CAM_BALL = cam((-1.6, 7.3, -0.1, 8.8), pitch=40, safe=(0.05, 0.05, 0.13, 0.13))       # ball side: drives
 CAM_INTRO = {**CAM_MAIN, 'yaw': -24, 'pitch': 46, 'dist': round(CAM_MAIN['dist'] * 0.92, 3)}
 key = lambda at, rig, ease='inOut': {'at': r3(at), 'rig': rig, 'ease': ease}
@@ -288,14 +288,14 @@ def build(words, voice, music=None):
          markers(t0, t1) + passes('mid-stunt', W(12, 'returns'), t1) + [route('X1', 1.0, 2.8, W(12, 'one') - 0.2, t1, GOLD, True)],
          [pin('X1', 'STUNT: ONE STEP IN', W(12, 'one'), W(12, 'driver') - 0.1, 'gold'), pin('O2', 'HESITATES', W(12, 'hesitates') - 0.1, W(12, 'recovers'), 'white'),
           pin('X2', 'RECOVERS', W(12, 'recovers') - 0.1, W(12, 'helper'), 'gold'), pin('X1', 'BACK TO HIS MAN', W(12, 'returns') - 0.1, t1, 'gold')])
-    item('name', S(12) - 0.2, W(12, 'driver') - 0.1, text='STUNT', sub='Show help. Then get back.')
+    item('name', S(12) - 0.2, W(12, 'driver') - 0.1, text='STUNT', sub='Show help. Then get back.', kicker='TECHNIQUE')
     t0, t1 = r3(S(13) - 0.2), r3(S(14) - 0.2)
     clip('04-commit', t0, t1, 'mid-commit', [(t0, 0.6), (W(13, 'commits') + 0.1, 1.05), (W(13, 'stops') + 0.3, 2.0), (W(13, 'kickout') + 0.1, 2.55),
                                              (W(13, 'closes') + 0.4, 3.5), (t1, DUR['mid-commit'])], [key(t0, CAM_BALL), key(W(13, 'kickout') - 0.3, CAM_MAIN), key(t1, CAM_MAIN)],
          markers(t0, t1) + calls('mid-commit') + passes('mid-commit', W(13, 'kickout') - 0.3, t1) + [ring('X1', W(13, 'commits') - 0.1, t1, GOLD, 1.0, True),
                                                                                                     route('X1', 2.5, 3.9, W(13, 'kickout') - 0.2, t1, GOLD, True)],
          [pin('X1', 'STOPS THE BALL', W(13, 'stops') - 0.1, W(13, 'kickout') - 0.1, 'gold'), pin('X1', 'CLOSES OUT TO HIS MAN', W(13, 'closes') - 0.1, t1, 'gold')])
-    item('name', S(13) - 0.2, W(13, 'stops') - 0.1, text='COMMIT', sub='Stop the ball. Recover on the pass.')
+    item('name', S(13) - 0.2, W(13, 'stops') - 0.1, text='COMMIT', sub='Stop the ball. Recover on the pass.', kicker='TECHNIQUE')
     t0, t1 = r3(S(14) - 0.2), r3(S(15) - 0.2)
     clip('04-early', t0, t1, 'mid-early', [(t0, 0.0), (W(14, 'pass') + 0.1, 0.95), (W(14, 'open') + 0.2, 2.25), (t1, 3.8)], [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
          markers(t0, t1) + passes('mid-early', t0, t1, GOLD) + [ring('X1', t0 + 0.1, t1, RED, 1.0), ring('O1', W(14, 'open') - 0.2, t1, GOLD, 1.0, True)],
@@ -315,7 +315,7 @@ def build(words, voice, music=None):
     clip('05-who', t0, t1, 'shell', [(t0, 2.4), (t1, 2.4001)], [key(t0, CAM_MAIN), key(t1, push(CAM_MAIN, 0.95), 'linear')],
          markers(t0, t1) + [ring('X4', S(16), t1, GOLD, 1.05, True), space(0.0, 1.575, W(16, 'last') - 0.2, t1, 1.15), band(['X3', 'X4'], W(16, 'lowest'), W(16, 'last'), WHITE, 0.2)],
          [pin('X4', 'LOW MAN', S(16) + 0.1, t1, 'gold')])
-    item('name', S(16) - 0.2, t1, text='THE LOW MAN', sub='Lowest weak-side defender · the last layer')
+    item('name', S(16) - 0.2, t1, text='THE LOW MAN', sub='Lowest weak-side defender · the last layer', kicker='ROLE')
     t0, t1 = r3(S(17) - 0.2), r3(S(18) - 0.2)
     clip('05-baseline', t0, t1, 'base-rot', [(t0, 0.5), (W(17, 'meets') + 0.2, 1.3), (t1, 2.2)], [key(t0, CAM_BALL), key(t1, CAM_BALL)],
          std('base-rot', t0, t1) + calls('base-rot', skip=('GOT CORNER!', 'GOT WING!')) + [route('O2', 0.8, 2.6, t0, t1), route('X4', 1.05, 2.0, W(17, 'he') - 0.2, t1, GOLD, True),
@@ -396,7 +396,7 @@ def build(words, voice, music=None):
                                                                                        ring('X1', W(33, 'top'), W(33, 'beaten'), GOLD, 0.95), ring('X2', W(33, 'beaten'), t1, GOLD, 0.95)],
          [pin('X3', 'HIGH → CORNER', W(32, 'high'), W(33, 'top') - 0.1, 'gold'), pin('X4', 'LOW → WING', W(32, 'low'), W(33, 'top') - 0.1, 'gold'),
           pin('X1', 'STAYS HOME', W(33, 'top') + 0.1, t1, 'white'), pin('X2', 'TAKES THE DRIVER', W(33, 'beaten'), t1, 'white')])
-    item('name', S(32) - 0.2, W(32, 'high') - 0.1, text='X-OUT', sub='Two closeouts. Paths cross.')
+    item('name', S(32) - 0.2, W(32, 'high') - 0.1, text='X-OUT', sub='Two closeouts. Paths cross.', kicker='ROTATION')
     item('caption', W(32, 'Their'), W(33, 'top') - 0.1, text='THEIR PATHS CROSS')
     t0, t1 = r3(S(34) - 0.2), r3(S(35) - 0.2)
     clip('08-call', t0, t1, 'xout', [(t0, 2.1), (t1, 6.3)], [key(t0, CAM_WEAK), key(t1, CAM_WEAK)],
@@ -486,7 +486,7 @@ def build(words, voice, music=None):
         b = r3(S(k + 1) - 0.2)
         g0 = max(a + 0.2, Ee(k) - 0.4)
         clip(f'11-p{j + 1}-game', a, b, play, [(a, 0.0), (g0, 0.0), (b, DUR[play])], [key(a, CAM_MAIN), key(b, CAM_MAIN)], std(play, a, b), maxv=1.1)
-        item('name', max(a + CARD, S(k) - 0.1), b - 0.2, text=head, sub=sub)
+        item('name', max(a + CARD, S(k) - 0.1), b - 0.2, text=head, sub=sub, kicker='5 ON 5')
         item('badge', g0, b, text='GAME SPEED')
     # possession 1 analysis + the incorrect version
     t0, t1 = r3(S(52) - 0.2), r3(S(53) - 0.2)
@@ -543,6 +543,7 @@ def build(words, voice, music=None):
     item('bug', gH + 0.4, cut['outro'])
     item('progress', gH, cut['outro'], marks=[r3(c) for c in chs[1:]], end=r3(cut['outro']))
 
+    shots.sort(key=lambda sh: sh['at'])        # the engine expects shots in time order (possession loop adds game clips first)
     ep = {'id': 'e2al-009-help-defense-rotations', 'title': 'E2A LEARN 009 - Help Defense & Defensive Rotations', 'fps': 30, 'voice': voice,
           'tail': r3(END - words[-1]['end']), 'autoSfx': False, 'pinV2': True, 'env': 'cinema', 'athleteRenderer': 'v33',
           'words': [{'text': w['text'], 'start': w['start'], 'end': w['end']} for w in words], 'noSubtitles': True,
