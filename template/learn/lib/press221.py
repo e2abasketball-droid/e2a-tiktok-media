@@ -47,7 +47,7 @@ SAFE = (2.2, 25.4)
 PRESS221_R = {
     'SET':      {'X1': (2.6, 21.8), 'X2': (-2.6, 21.8), 'X3': (3.2, 16.5), 'X4': (-3.2, 16.5), 'X5': (-0.4, 7.8)},
     'CATCH':    {'X1': (2.85, 21.75), 'X2': (0.4, 21.0), 'X3': (4.6, 17.6), 'X4': (-1.2, 16.4), 'X5': (0.6, 8.0)},
-    'TRAP':     {'X1': (5.1, 17.85), 'X2': (1.6, 17.0), 'X3': (5.6, 16.3), 'X4': (-0.6, 12.0), 'X5': (2.6, 9.0)},
+    'TRAP':     {'X1': (5.1, 17.85), 'X2': (2.0, 17.5), 'X3': (5.6, 16.3), 'X4': (-0.6, 12.0), 'X5': (2.6, 9.0)},
     'BACK':     {'X1': (1.9, 24.1), 'X2': (-2.4, 22.2), 'X3': (3.2, 16.5), 'X4': (-3.2, 16.5), 'X5': (-0.4, 7.8)},
     'MIDDLE':   {'X1': (2.6, 15.4), 'X2': (-2.4, 15.8), 'X3': (0.9, 16.9), 'X4': (-1.0, 12.5), 'X5': (0.0, 7.0)},
     'MIDDLE_STAY':     {'X1': (1.6, 19.2), 'X2': (-1.2, 19.4), 'X3': (2.0, 15.2), 'X4': (-2.0, 15.2), 'X5': (0.0, 7.6)},
@@ -120,7 +120,7 @@ def trap_spots(ball, side=1, extra=None):
     sp = {
         sc: (r3(cl(bx - 0.5 * s)), r3(by - 1.1)),
         fr: (r3(cl(bx - 1.0 * s)), r3(by + 0.45)),
-        wf: (r3(1.6 * s), r3(by - 0.4)),
+        wf: (r3(2.0 * s), r3(by + 0.1)),
         ws: (r3(-0.6 * s), r3(min(12.6, by - 5.4))),
         'X5': (r3(2.6 * s), r3(min(9.4, by - 8.4))),
     }
@@ -133,6 +133,12 @@ class Press221Play(PressPlay):
 
     def __init__(self, pid, title, concept='e2a-learn-press221'):
         super().__init__(pid, title, concept=concept)
+
+    def move(self, pid, t0, pts, kind='run', dur=None, vmax=None, tag=None):
+        """sprints capped at 5.75 m/s peak (keeps acceleration <= 12 m/s2 over 0.2 s, as press.py)"""
+        if kind == 'sprint' and vmax is None:
+            vmax = 5.75
+        return super().move(pid, t0, pts, kind, dur, vmax, tag)
 
     def press221(self, t_rel, state, side=1, over=None, only=None, kinds=None, react=None, vmax=None, spots=None):
         """the defenders react at t_rel (a pass release or a dribble) and settle on press221_spots(state, side)
