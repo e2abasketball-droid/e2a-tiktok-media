@@ -1,14 +1,14 @@
 {
  "e2al6-c1-wants": {
   "title": "E2AL-006 what the diamond wants: catch on the sideline / corner, trap",
-  "duration": 5.01,
+  "duration": 4.8,
   "marks": {
    "start": 0.0,
    "inbound": 1.0,
-   "inbound_c": 2.01,
-   "trap": 2.71,
-   "catch": 2.01,
-   "end": 5.01
+   "inbound_c": 1.8,
+   "trap": 2.5,
+   "catch": 1.8,
+   "end": 4.8
   }
  },
  "e2al6-c2-balanced": {
@@ -40,24 +40,24 @@
  },
  "e2al6-c3-backdoor": {
   "title": "E2AL-006 backdoor: the wing overplays, long throw-in up the sideline",
-  "duration": 5.85,
+  "duration": 6.703,
   "marks": {
    "start": 0.0,
-   "inbound": 1.55,
-   "inbound_c": 2.899,
-   "catch": 2.899,
-   "end": 5.85
+   "inbound": 2.1,
+   "inbound_c": 3.752,
+   "catch": 3.752,
+   "end": 6.703
   }
  },
  "e2al6-c3-screen": {
   "title": "E2AL-006 run the baseline + legal screen for the left receiver",
-  "duration": 5.077,
+  "duration": 5.968,
   "marks": {
    "start": 0.0,
-   "inbound": 2.0,
-   "inbound_c": 3.273,
-   "catch": 3.273,
-   "end": 5.077
+   "inbound": 2.9,
+   "inbound_c": 4.164,
+   "catch": 4.164,
+   "end": 5.968
   }
  },
  "e2al6-c5-r1": {
@@ -134,13 +134,13 @@
    "catch": 2.097,
    "trap_set": 2.847,
    "outlet": 4.297,
-   "outlet_c": 4.855,
+   "outlet_c": 4.818,
    "end": 8.352
   }
  },
  "e2al6-c6-s2": {
   "title": "E2AL-006 trap escape 2: weak wing late, pass through the gap, 4 v 3 -> 2 v 1",
-  "duration": 15.459,
+  "duration": 14.512,
   "marks": {
    "start": 0.0,
    "inbound": 1.05,
@@ -149,17 +149,17 @@
    "catch": 2.097,
    "trap_set": 2.847,
    "gap": 4.297,
-   "gap_c": 5.079,
-   "attack": 5.379,
-   "three_two": 8.907,
-   "three_two_c": 9.615,
-   "commit": 11.236,
-   "two_one": 12.613,
-   "two_one_c": 13.261,
-   "layup": 13.859,
-   "layup_in": 14.259,
-   "gather": 13.261,
-   "end": 15.459
+   "gap_c": 4.797,
+   "attack": 5.097,
+   "three_two": 8.625,
+   "three_two_c": 9.333,
+   "commit": 10.281,
+   "two_one": 11.658,
+   "two_one_c": 12.314,
+   "layup": 12.912,
+   "layup_in": 13.312,
+   "gather": 12.314,
+   "end": 14.512
   }
  },
  "e2al6-c6-s3": {
@@ -172,6 +172,7 @@
    "trap": 2.847,
    "catch": 2.097,
    "trap_set": 2.847,
+   "broken": 2.697,
    "over": 4.297,
    "over_c": 6.129,
    "layup": 13.296,
@@ -182,42 +183,42 @@
  },
  "e2al6-c7-reverse": {
   "title": "E2AL-006 ball reversal: back to the inbounder, then across",
-  "duration": 11.914,
+  "duration": 12.047,
   "marks": {
    "start": 0.0,
    "inbound": 1.928,
    "inbound_c": 3.221,
    "catch": 3.221,
    "back": 4.221,
-   "back_c": 4.959,
-   "across": 5.959,
-   "across_c": 6.809,
+   "back_c": 4.907,
+   "across": 5.907,
+   "across_c": 6.942,
    "eight_start": 3.221,
-   "attack": 7.059,
-   "ahead": 9.9,
-   "ahead_c": 10.514,
-   "front": 10.514,
-   "end": 11.914
+   "attack": 7.192,
+   "ahead": 10.033,
+   "ahead_c": 10.647,
+   "front": 10.647,
+   "end": 12.047
   }
  },
  "e2al6-c7-passive": {
   "title": "E2AL-006 mistake: side-to-side passing without purpose (8 seconds)",
-  "duration": 13.216,
+  "duration": 13.352,
   "marks": {
    "start": 0.0,
    "inbound": 1.928,
    "inbound_c": 3.221,
    "catch": 3.221,
    "back": 4.221,
-   "back_c": 4.959,
-   "across": 6.259,
-   "across_c": 7.109,
+   "back_c": 4.907,
+   "across": 6.207,
+   "across_c": 7.242,
    "eight_start": 3.221,
-   "back2": 8.609,
-   "back2_c": 9.376,
-   "side3": 10.876,
-   "side3_c": 11.692,
-   "end": 13.216
+   "back2": 8.742,
+   "back2_c": 9.512,
+   "side3": 11.012,
+   "side3_c": 11.828,
+   "end": 13.352
   }
  },
  "e2al6-c8-beat": {
@@ -261,75 +262,75 @@
  },
  "e2al6-c10-rush": {
   "title": "E2AL-006 mistake: rushed shot right after breaking the press",
-  "duration": 10.673,
+  "duration": 10.923,
   "marks": {
    "start": 0.0,
    "inbound": 1.928,
    "inbound_c": 3.221,
    "catch": 3.221,
-   "shot": 8.403,
-   "shot_in": 9.473,
-   "end": 10.673
+   "shot": 8.653,
+   "shot_in": 9.723,
+   "end": 10.923
   }
  },
  "e2al6-p1-middle": {
   "title": "E2AL-006 possession 1: through the middle, 4 v 3, layup",
-  "duration": 12.466,
+  "duration": 12.421,
   "marks": {
    "start": 0.0,
    "inbound": 1.928,
    "inbound_c": 3.221,
    "catch": 3.221,
    "to_middle": 4.221,
-   "to_middle_c": 4.68,
-   "ahead": 5.68,
-   "ahead_c": 7.22,
-   "attack": 7.47,
-   "layup_pass": 9.548,
-   "layup_pass_c": 10.268,
-   "layup": 10.866,
-   "layup_in": 11.266,
-   "gather": 10.268,
-   "end": 12.466
+   "to_middle_c": 4.721,
+   "ahead": 5.721,
+   "ahead_c": 7.175,
+   "attack": 7.425,
+   "layup_pass": 9.503,
+   "layup_pass_c": 10.223,
+   "layup": 10.821,
+   "layup_in": 11.221,
+   "gather": 10.223,
+   "end": 12.421
   }
  },
  "e2al6-p2-reversal": {
   "title": "E2AL-006 possession 2: ball reversal, 3 v 2, extra pass, corner three",
-  "duration": 16.556,
+  "duration": 16.689,
   "marks": {
    "start": 0.0,
    "inbound": 1.928,
    "inbound_c": 3.221,
    "catch": 3.221,
    "back": 4.221,
-   "back_c": 4.959,
-   "across": 5.959,
-   "across_c": 6.809,
-   "attack": 7.059,
-   "three_two": 10.338,
-   "three_two_c": 10.978,
-   "extra": 12.807,
-   "extra_c": 13.836,
-   "shot": 14.286,
-   "shot_in": 15.356,
-   "end": 16.556
+   "back_c": 4.907,
+   "across": 5.907,
+   "across_c": 6.942,
+   "attack": 7.192,
+   "three_two": 10.471,
+   "three_two_c": 11.111,
+   "extra": 12.94,
+   "extra_c": 13.969,
+   "shot": 14.419,
+   "shot_in": 15.489,
+   "end": 16.689
   }
  },
  "e2al6-p3-trap": {
   "title": "E2AL-006 possession 3: escape the completed trap, then half-court offence",
-  "duration": 11.909,
+  "duration": 11.627,
   "marks": {
    "start": 0.0,
    "inbound": 1.05,
    "inbound_c": 2.097,
    "trap": 2.847,
    "to_middle": 4.197,
-   "to_middle_c": 4.979,
-   "ahead": 5.979,
-   "ahead_c": 7.296,
-   "slow": 7.696,
-   "halfcourt": 9.496,
-   "end": 11.909
+   "to_middle_c": 4.697,
+   "ahead": 5.697,
+   "ahead_c": 7.014,
+   "slow": 7.414,
+   "halfcourt": 9.214,
+   "end": 11.627
   }
  }
 }

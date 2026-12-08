@@ -136,7 +136,7 @@ def check_play(pl):
                 lazy.append((x, round(t, 2)))
         t += 0.5
     ck('defence active (no static defender while the ball is live in the backcourt)', not lazy, str(lazy[:6]))
-    for c in pl.get('claims', []):
+    for c in pl.get('claims', []) + (pl.get('pbMeta') or {}).get('advantages', []):
         if c.get('type') != 'advantage':
             continue
         r = count_ahead(pl, c['t'])
