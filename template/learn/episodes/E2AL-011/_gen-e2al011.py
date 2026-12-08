@@ -590,7 +590,11 @@ def build(words, voice, music=None):
         spd = (gs1 - gs0) / (gend - st)
         assert spd <= 1.12, (play, spd)
         mk = M[play]
-        clip(f'11-{play}-live', st, gend, play, [(st, gs0), (gend, gs1)], [key(st, C_FULL), key(gend, C_FULL)],
+        g_of = lambda pt: st + (pt - gs0) / spd           # follow camera keyed to the play's own marks
+        FOLLOW = {'p1': [(1.2, C_BACK), (6.9, C_BACK), (9.0, C_MID), (11.4, C_FRONT)],
+                  'p2': [(1.2, C_BACK), (4.2, C_BACK), (6.6, C_MID), (8.4, C_FRONT)],
+                  'p3': [(1.2, C_BACK), (4.0, C_BACK), (6.6, C_MID), (8.6, C_FRONT)]}[play]
+        clip(f'11-{play}-live', st, gend, play, [(st, gs0), (gend, gs1)], [key(g_of(pt), c) for pt, c in FOLLOW] + [key(gend, FOLLOW[-1][1])],
              [], [], maxv=1.12)
         item('badge', st, gend, text='GAME SPEED')
         item('name', S(kt) - 0.2, Ee(kt) + 1.6, kicker='THREE POSSESSIONS', text=nm, sub=sub)

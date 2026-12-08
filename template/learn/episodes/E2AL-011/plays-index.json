@@ -167,7 +167,7 @@
  },
  "e2al11-c6-early": {
   "title": "E2AL-011 trap response 1: pass before the trap closes, up the line behind the second-liner",
-  "duration": 7.087,
+  "duration": 7.136,
   "marks": {
    "start": 0.0,
    "inbound": 0.9,
@@ -178,7 +178,7 @@
    "trap_coming": 2.958,
    "early": 3.258,
    "early_c": 4.188,
-   "end": 7.087
+   "end": 7.136
   }
  },
  "e2al11-c6-outlet": {
