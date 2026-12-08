@@ -1,0 +1,509 @@
+#!/usr/bin/env python3
+"""E2A LEARN - play kit (reusable, 2026-12-08, pilot E2AL-001).
+
+Writes play JSON for the existing 3D engine (template/src/t3d, same schema as tactical/plays/*.json) from a short,
+readable description: spots, passes, cuts, dribbles, shots, layups and ZONE REACTIONS. Every E2A Learn episode builds
+its plays with this kit so the motion rules (speeds, reaction delays, closeouts, catch/shot timing) are the same in every
+lesson, and the validator (validate.py) checks every play the same way.
+
+Coordinates: authored in the COACH frame (what the viewer sees from behind the half-court line, basket at the top):
+    sx = metres to the RIGHT of the basket centre line, y = metres from the baseline (rim centre at (0, 1.575)).
+    The engine frame is x = -sx (engine +x = left of the screen when the camera yaw is 0), same y.
+Players: offence O1..O5, defence X1..X5. Zone numbering (2-3): X1 top-left, X2 top-right, X3 low-left, X4 low-right,
+X5 middle (coach frame).
+
+Typical use (see learn/episodes/E2AL-001/plays.py):
+    P = Play('e2al-c4-r1', 'High post read 1')
+    P.start({'O1': 'TOP', ...}, zone_spots('TOP'))
+    c = P.pass_('O1', 'O2', 0.6)                  # returns the catch time
+    P.zone(0.6, 'R_WING', catch=c)                # all five defenders react to the pass
+    P.move('O4', 0.7, [(1.3, 5.3)], 'cut')
+    P.write()
+"""
+import json, math, os
+
+R4 = lambda v: round(v, 4)
+r3 = lambda v: round(v, 3)
+RIM = (0.0, 1.575)
+OFF = ['O1', 'O2', 'O3', 'O4', 'O5']
+DEF = ['X1', 'X2', 'X3', 'X4', 'X5']
+TEMPLATE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+PLAYS_DIR = os.path.join(TEMPLATE, 'tactical', 'plays')
+G, JUMP_H = 9.81, 0.42
+AIR_UP = math.sqrt(2 * JUMP_H / G)
+
+# ------------------------------------------------------------------------------------------------ court spots (coach)
+# FIBA half court: lane +-2.45, free-throw line y 5.8, three-point arc r 6.75 (corner lines sx +-6.6 up to y ~2.99).
+SPOTS = {
+    'TOP': (0.0, 8.75), 'TOP_DEEP': (0.0, 10.2),
+    'R_SLOT': (2.3, 8.55), 'L_SLOT': (-2.3, 8.55),
+    'R_WING': (5.05, 7.0), 'L_WING': (-5.05, 7.0),
+    'R_WING_DEEP': (6.0, 8.3), 'L_WING_DEEP': (-6.0, 8.3),
+    'R_CORNER': (6.85, 1.25), 'L_CORNER': (-6.85, 1.25),
+    'R_SHORT': (4.25, 0.95), 'L_SHORT': (-4.25, 0.95),
+    'HIGH_POST': (0.0, 5.25), 'R_ELBOW': (2.3, 5.6), 'L_ELBOW': (-2.3, 5.6),
+    'R_BLOCK': (2.75, 2.25), 'L_BLOCK': (-2.75, 2.25),
+}
+# a defender standing "in front of" an attacker: 1 m towards the rim
+def toward_rim(p, d=1.0):
+    vx, vy = RIM[0] - p[0], RIM[1] - p[1]
+    L = math.hypot(vx, vy) or 1
+    return (r3(p[0] + vx / L * d), r3(p[1] + vy / L * d))
+
+
+# ------------------------------------------------------------------------------------------------ 2-3 zone positions
+# Settled spots by ball location (right side; the left side is mirrored). Coach-standard 2-3 rules:
+#  ball top     : X1/X2 split the top attacker, X3/X4 low on the lane edges, X5 in front of the rim.
+#  ball wing    : near top defender (X2) closes out, far top (X1) drops to the free-throw line, X5 ball-side block,
+#                 ball-side low (X4) low wing / short corner, weak-side low (X3) in front of the rim.
+#  ball corner  : X4 takes the corner, X5 fronts the ball-side post, X2 sinks to the elbow, X1 high post, X3 rim.
+#  ball short c.: X4 plays the ball, X5 ball-side low post, X3 rim, X2 elbow, X1 middle.
+#  ball high p. : (default) the top two pinch back, X5 holds the rim area. Reads override this explicitly.
+ZONE_R = {
+    'TOP':       {'X1': (-1.65, 7.05), 'X2': (1.65, 7.05), 'X3': (-3.25, 2.55), 'X4': (3.25, 2.55), 'X5': (0.0, 2.75)},
+    'R_SLOT':    {'X1': (-0.6, 6.6), 'X2': (1.95, 7.35), 'X3': (-2.9, 2.45), 'X4': (3.35, 2.6), 'X5': (0.6, 2.7)},
+    'R_WING':    {'X1': (0.55, 6.3), 'X2': (4.15, 6.1), 'X3': (-1.25, 2.3), 'X4': (4.15, 2.75), 'X5': (1.95, 2.25)},
+    'R_CORNER':  {'X1': (0.3, 5.45), 'X2': (3.15, 5.0), 'X3': (-0.6, 2.15), 'X4': (6.0, 1.65), 'X5': (2.35, 1.85)},
+    'R_SHORT':   {'X1': (0.15, 5.5), 'X2': (3.0, 5.3), 'X3': (-0.8, 2.1), 'X4': (3.55, 1.55), 'X5': (1.6, 2.35)},
+    'HIGH_POST': {'X1': (-0.9, 6.45), 'X2': (0.9, 6.45), 'X3': (-2.6, 2.5), 'X4': (2.6, 2.5), 'X5': (0.0, 3.05)},
+}
+MIRROR = {'X1': 'X2', 'X2': 'X1', 'X3': 'X4', 'X4': 'X3', 'X5': 'X5'}
+
+
+def zone_spots(key):
+    """settled 2-3 spots (coach frame) for a ball location key: TOP, R_/L_ SLOT, WING, CORNER, SHORT, HIGH_POST"""
+    if key in ZONE_R:
+        return dict(ZONE_R[key])
+    if key.startswith('L_') and ('R_' + key[2:]) in ZONE_R:
+        src = ZONE_R['R_' + key[2:]]
+        return {MIRROR[x]: (-p[0], p[1]) for x, p in src.items()}
+    raise KeyError(key)
+
+
+# ------------------------------------------------------------------------------------------------ motion primitives
+def catmull(pts, n=40):
+    if len(pts) == 2:
+        return [(pts[0][0] + (pts[1][0] - pts[0][0]) * i / n, pts[0][1] + (pts[1][1] - pts[0][1]) * i / n) for i in range(n + 1)]
+    P = [pts[0]] + list(pts) + [pts[-1]]
+    out = []
+    for k in range(1, len(P) - 2):
+        p0, p1, p2, p3 = P[k - 1], P[k], P[k + 1], P[k + 2]
+        for i in range(n if k < len(P) - 3 else n + 1):
+            u = i / n
+            out.append(tuple(0.5 * (2 * p1[j] + (-p0[j] + p2[j]) * u + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * u * u
+                                    + (-p0[j] + 3 * p1[j] - 3 * p2[j] + p3[j]) * u ** 3) for j in (0, 1)))
+    return out
+
+
+def arclen(path):
+    S = [0.0]
+    for a, b in zip(path, path[1:]):
+        S.append(S[-1] + math.hypot(b[0] - a[0], b[1] - a[1]))
+    return S
+
+
+def at_s(path, S, s):
+    if s <= 0:
+        return path[0]
+    for i in range(1, len(S)):
+        if S[i] >= s:
+            f = (s - S[i - 1]) / max(1e-9, S[i] - S[i - 1])
+            return (path[i - 1][0] + (path[i][0] - path[i - 1][0]) * f, path[i - 1][1] + (path[i][1] - path[i - 1][1]) * f)
+    return path[-1]
+
+
+# kind -> (vmax m/s, ramp-up s, braking s) for bursts; min-jerk kinds are capped by peak speed
+BURST = {'cut': (5.6, 0.88, 0.72), 'run': (5.0, 0.8, 0.75), 'closeout': (5.4, 0.78, 0.72), 'sprint': (6.0, 0.92, 0.75)}
+MJ_PEAK = {'jog': 3.4, 'shuffle': 2.8, 'adjust': 2.4, 'walk': 1.6, 'drift': 2.0}
+
+
+def burst_curve(kind, L, vmax=None):
+    vm, tu, td = BURST[kind]
+    vm = vmax or vm
+    if L < vm * (tu + td) / 2:
+        k = math.sqrt(2 * L / (vm * (tu + td)))
+        vm, tu, td = vm * k, tu * k, td * k
+    tc = max(0.0, (L - vm * (tu + td) / 2) / vm)
+    Tm = tu + tc + td
+
+    def s(t):
+        if t <= tu:
+            return vm / 2 * (t - tu / math.pi * math.sin(math.pi * t / tu))
+        s1 = vm * tu / 2
+        if t <= tu + tc:
+            return s1 + vm * (t - tu)
+        x = min(t - tu - tc, td)
+        return s1 + vm * tc + vm / 2 * (x + td / math.pi * math.sin(math.pi * x / td))
+    return Tm, s, vm
+
+
+def mj(L, peak, dur=None):
+    # minimum-jerk: peak speed 1.875 L/T, peak acceleration 5.77 L/T^2 (kept <= 8 m/s^2)
+    Tm = dur if dur else max(0.55, 1.875 * L / peak, math.sqrt(5.77 * L / 8.0))
+    return Tm, (lambda t: L * (lambda u: 10 * u ** 3 - 15 * u ** 4 + 6 * u ** 5)(min(1.0, max(0.0, t / Tm)))), 1.875 * L / Tm
+
+
+class Mover:
+    def __init__(self, name, start):
+        self.name = name
+        self.wp = [[0.0, R4(start[0]), R4(start[1])]]
+        self.pos = (start[0], start[1])
+        self.t = 0.0
+        self.moves = []
+
+    def go(self, t0, pts, kind, dur=None, vmax=None, tag=None):
+        assert t0 >= self.t - 1e-6, (self.name, 'move starts before the previous one ended', t0, self.t)
+        t0 = max(t0, self.t)
+        if t0 > self.t + 1e-6:
+            self.wp.append([R4(t0), R4(self.pos[0]), R4(self.pos[1])])
+        path = catmull([self.pos] + [tuple(p) for p in pts])
+        S = arclen(path)
+        L = S[-1]
+        if L < 0.03:
+            return t0
+        if kind in BURST and not dur:
+            Tm, sf, vpk = burst_curve(kind, L, vmax)
+        else:
+            Tm, sf, vpk = mj(L, MJ_PEAK.get(kind, 3.0), dur)
+        n = max(2, int(round(Tm / 0.04)))
+        for i in range(1, n + 1):
+            p = at_s(path, S, min(L, sf(Tm * i / n)))
+            self.wp.append([R4(t0 + Tm * i / n), R4(p[0]), R4(p[1])])
+        self.pos, self.t = tuple(pts[-1]), t0 + Tm
+        self.moves.append({'kind': kind, 't0': r3(t0), 't1': r3(self.t), 'L': r3(L), 'peak': round(vpk, 2), 'tag': tag})
+        return self.t
+
+    def raw(self, keys):
+        """append explicit [t, sx, y] keys (layup gather / takeoff / landing)"""
+        for t, x, y in keys:
+            assert t >= self.t - 1e-6, (self.name, t, self.t)
+            self.wp.append([R4(t), R4(x), R4(y)])
+            self.pos, self.t = (x, y), t
+
+    def at(self, t):
+        w = self.wp
+        if t <= w[0][0]:
+            return (w[0][1], w[0][2])
+        for a, b in zip(w, w[1:]):
+            if a[0] <= t <= b[0]:
+                f = (t - a[0]) / max(1e-9, b[0] - a[0])
+                return (a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f)
+        return (w[-1][1], w[-1][2])
+
+    def hold(self, t):
+        if t > self.t + 1e-6:
+            self.wp.append([R4(t), R4(self.pos[0]), R4(self.pos[1])])
+            self.t = t
+
+
+def flight(style, d):
+    if style == 'overhead':
+        return r3(0.45 + d / 10.0)
+    if style == 'bounce':
+        return r3(0.22 + d / 10.5)
+    return r3(0.25 + d / 11.0)
+
+
+REACT = {'X1': 0.12, 'X2': 0.12, 'X3': 0.16, 'X4': 0.16, 'X5': 0.2}
+
+
+class Play:
+    """one play (game speed). Everything in coach frame; write() converts to the engine frame."""
+
+    def __init__(self, pid, title, concept='e2a-learn'):
+        self.pid, self.title, self.concept = pid, title, concept
+        self.m = {}
+        self.ball = []
+        self.holder, self.tb = None, 0.0
+        self.marks = {'start': 0.0}
+        self.claims = []
+        self.extra_act = {k: [] for k in OFF + DEF}
+        self.zone_events = []
+        self.shots = []
+        self.dribbles = []
+        self.notes = []
+
+    # ---------------------------------------------------------------- setup
+    def start(self, off, deff, ball='O1'):
+        for k, v in off.items():
+            self.m[k] = Mover(k, SPOTS[v] if isinstance(v, str) else v)
+        for k, v in deff.items():
+            self.m[k] = Mover(k, v)
+        assert sorted(self.m) == sorted(OFF + DEF), sorted(self.m)
+        self.holder = ball
+        return self
+
+    def pos(self, pid, t=None):
+        return self.m[pid].at(self.m[pid].t if t is None else t)
+
+    # ---------------------------------------------------------------- players
+    def move(self, pid, t0, pts, kind='run', dur=None, vmax=None, tag=None):
+        pts = [SPOTS[p] if isinstance(p, str) else p for p in pts]
+        return self.m[pid].go(t0, pts, kind, dur, vmax, tag)
+
+    def zone(self, t_rel, key_or_spots, catch=None, onball=None, only=None, over=None, react=None, kinds=None):
+        """the five zone defenders react to a pass released at t_rel: settle on zone_spots(key) (+ overrides).
+        onball = the defender who closes out on the receiver (burst 'closeout' when the move is long)."""
+        spots = zone_spots(key_or_spots) if isinstance(key_or_spots, str) else dict(key_or_spots)
+        spots.update(over or {})
+        ends = {}
+        for x in DEF:
+            if only is not None and x not in only:
+                continue
+            if x not in spots:
+                continue
+            tgt = spots[x]
+            cur = self.m[x].pos
+            L = math.hypot(tgt[0] - cur[0], tgt[1] - cur[1])
+            if L < 0.12:
+                continue
+            k = (kinds or {}).get(x)
+            if not k:
+                if x == onball and L >= 2.2:
+                    k = 'closeout'
+                elif L < 0.8:
+                    k = 'adjust'
+                elif L < 2.4:
+                    k = 'shuffle'
+                else:
+                    k = 'run'
+            st = t_rel + (react or {}).get(x, REACT[x]) - (0.05 if x == onball else 0)
+            st = max(st, self.m[x].t + 0.02)
+            ends[x] = self.m[x].go(st, [tgt], k, tag='zone')
+        self.zone_events.append({'t': r3(t_rel), 'key': key_or_spots if isinstance(key_or_spots, str) else 'custom', 'onball': onball,
+                                 'catch': catch, 'ends': {k: r3(v) for k, v in ends.items()}})
+        return ends
+
+    # ---------------------------------------------------------------- ball
+    def _hold_to(self, t, **kw):
+        if t > self.tb + 1e-6:
+            self.ball.append({'type': 'hold', 'player': self.holder, 'from': r3(self.tb), 'to': r3(t), **kw})
+            self.tb = t
+
+    def pass_(self, a, b, t0, style='chest', fl=None, lead=False, arc=None, mark=None, eyes=0.35, min_hold=1.0):
+        assert a == self.holder, ('pass from a player without the ball', a, self.holder, t0)
+        if self.ball and self.ball[-1]['type'] == 'pass':
+            t0 = max(t0, self.tb + min_hold)  # catch -> re-direct: 1.0 s default (no ball whip when the pass turns ~180 deg)
+        self._hold_to(t0)
+        pa, pb = self.pos(a, t0), self.pos(b, t0 + (fl or 0.6))
+        d = math.hypot(pa[0] - pb[0], pa[1] - pb[1])
+        fl = fl or flight(style, d)
+        t1 = r3(t0 + fl)
+        ev = {'type': 'pass', 'from': a, 'to': b, 't0': r3(t0), 't1': t1, 'style': style, 'eyes': eyes}
+        if style == 'overhead':
+            ev['arc'] = arc or (3.4 if d > 9 else 3.0)
+        if style in ('chest', 'bounce'):
+            ev['ballistic'] = True
+        if lead:
+            ev['lead'] = True
+        self.ball.append(ev)
+        self.holder, self.tb = b, t1
+        if mark:
+            self.marks[mark] = r3(t0)
+            self.marks[mark + '_c'] = t1
+        return t1
+
+    def dribble(self, pid, t0, t1, pts, kind='jog', mark=None):
+        """live dribble from t0 (ball already in pid's hands) moving along pts, picked up at t1"""
+        assert pid == self.holder
+        self._hold_to(t0)
+        P = [SPOTS[p] if isinstance(p, str) else p for p in pts]
+        L = arclen(catmull([self.m[pid].pos] + P))[-1]
+        end = self.m[pid].go(t0, P, kind, dur=max(t1 - t0, math.sqrt(5.77 * L / 10.0)), tag='dribble')
+        self.ball.append({'type': 'hold', 'player': pid, 'from': r3(t0), 'to': r3(end), 'dribble': True})
+        self.tb = end
+        self.dribbles.append((pid, r3(t0), r3(end)))
+        if mark:
+            self.marks[mark] = r3(t0)
+        return end
+
+    def shot(self, pid, rel, make=True, three=None, mark='shot'):
+        assert pid == self.holder
+        self._hold_to(rel)
+        p = self.pos(pid, rel)
+        d = math.hypot(p[0] - RIM[0], p[1] - RIM[1])
+        three = (d > 6.7) if three is None else three
+        t1 = r3(rel + (1.07 if three else 0.92))
+        ev = {'type': 'shot', 'player': pid, 't0': r3(rel), 't1': t1, 'make': make}
+        ev['three'] = bool(three)
+        self.ball.append(ev)
+        self.holder, self.tb = None, t1
+        self.shots.append((pid, r3(rel), t1))
+        self.marks[mark] = r3(rel)
+        self.marks[mark + '_in'] = t1
+        return t1
+
+    def layup(self, pid, t_catch, finish=None, mark='layup', v_gather=2.3):
+        """from the catch: (approach with a live dribble when needed) -> gather step -> takeoff -> finish at the rim.
+        The approach is a Hermite curve that starts at rest and reaches the gather with running speed (no pop)."""
+        assert pid == self.holder
+        mv = self.m[pid]
+        v0 = 0.0
+        if mv.t > t_catch + 1e-3:
+            # caught on the move (lead pass to a cutter): cut the run at the catch and keep its speed into the approach
+            a, b = mv.at(t_catch - 0.04), mv.at(t_catch)
+            v0 = math.hypot(b[0] - a[0], b[1] - a[1]) / 0.04
+            mv.wp = [w for w in mv.wp if w[0] < t_catch - 1e-6] + [[R4(t_catch), R4(b[0]), R4(b[1])]]
+            mv.pos, mv.t = b, t_catch
+        c = self.pos(pid, t_catch)
+        f = finish or (math.copysign(0.75, c[0]) if abs(c[0]) > 0.3 else 0.0, 1.35)
+        vx, vy = f[0] - c[0], f[1] - c[1]
+        L = math.hypot(vx, vy)
+        ux, uy = vx / L, vy / L
+        tk = (f[0] - ux * 0.55, f[1] - uy * 0.55)
+        g = (tk[0] - ux * 0.72, tk[1] - uy * 0.72)
+        La = math.hypot(g[0] - c[0], g[1] - c[1]) if L > 1.35 else 0.0
+        self.m[pid].hold(t_catch)
+        t = t_catch
+        if La > 0.05:
+            Ta = max(0.45, (2 * La) / (v_gather + v0) * 0.95, math.sqrt(6 * La / 8.0))
+            n = max(4, int(round(Ta / 0.04)))
+            keys = []
+            for i in range(1, n + 1):
+                u = i / n
+                h10, h01, h11 = u ** 3 - 2 * u * u + u, -2 * u ** 3 + 3 * u * u, u ** 3 - u * u
+                s = h10 * Ta * v0 + h01 * La + h11 * Ta * v_gather
+                keys.append([r3(t + Ta * u), c[0] + ux * 0 + (g[0] - c[0]) * s / La, c[1] + (g[1] - c[1]) * s / La])
+            self.m[pid].raw(keys)
+            if Ta > 0.55:
+                self._hold_to(t)
+                self.ball.append({'type': 'hold', 'player': pid, 'from': r3(t), 'to': r3(t + Ta - 0.05), 'dribble': True})
+                self.tb = r3(t + Ta - 0.05)
+                self.dribbles.append((pid, r3(t), self.tb))
+            t = r3(t + Ta)
+        else:
+            g = c
+        GA = r3(t)
+        TK = r3(GA + 0.34)
+        REL = r3(TK + AIR_UP - 0.035)
+        MAKE = r3(REL + 0.40)
+        LAND = r3(TK + 2 * AIR_UP)
+        self.m[pid].raw([[TK, *tk], [r3(TK + AIR_UP), f[0], f[1]], [LAND, f[0] + ux * 0.12, f[1] + uy * 0.12],
+                         [r3(LAND + 0.5), f[0] + ux * 0.3 - uy * 0.0, f[1] + uy * 0.3]])
+        self._hold_to(REL)
+        self.ball.append({'type': 'layup', 'player': pid, 't0': REL, 't1': MAKE, 'make': True})
+        self.holder, self.tb = None, MAKE
+        self.shots.append((pid, REL, MAKE))
+        self.marks[mark] = REL
+        self.marks[mark + '_in'] = MAKE
+        self.marks['gather'] = GA
+        return MAKE
+
+    def mark(self, k, t):
+        self.marks[k] = r3(t)
+
+    def claim(self, **c):
+        self.claims.append(c)
+
+    def act(self, pid, a):
+        self.extra_act[pid].append(a)
+
+    # ---------------------------------------------------------------- output
+    def finish(self, end=None, tail=1.2):
+        END = r3(max([end or 0, self.tb + tail] + [mv.t + 0.4 for mv in self.m.values()]))
+        if self.holder:
+            self._hold_to(END)
+        for mv in self.m.values():
+            mv.hold(END)
+        self.END = END
+        self.marks['end'] = END
+        return END
+
+    def _actions(self):
+        END = self.END
+        passes = [e for e in self.ball if e['type'] == 'pass']
+        holds = [e for e in self.ball if e['type'] == 'hold']
+        acts = {}
+        for o in OFF:
+            segs = []
+            for p in passes:
+                if p['to'] == o:
+                    segs.append((p['t0'] - 0.3, p['t1'] + 0.04, {'type': 'catchReady', 'face': p['from']}, 2))
+                if p['from'] == o:
+                    segs.append((p['t0'] - 0.32, p['t0'] + 0.22, {'type': 'face', 'face': p['to']}, 3))
+            for h in holds:
+                if h['player'] == o and not h.get('dribble') and h['to'] - h['from'] > 1.0:
+                    segs.append((h['from'] + 0.06, h['to'] - 0.34, {'type': 'face', 'face': 'rim'}, 1))
+            for pid, a, b in self.shots:
+                if pid == o:
+                    segs.append((a - 0.25, b + 0.3, {'type': 'face', 'face': 'rim'}, 4))
+            for a in self.extra_act[o]:
+                segs.append((a['from'], a['to'], {k: v for k, v in a.items() if k not in ('from', 'to')}, 5))
+            acts[o] = self._resolve(segs, END, {'type': 'face', 'face': 'ball'})
+        for x in DEF:
+            segs = []
+            mv = self.m[x]
+            for m in mv.moves:
+                if m['kind'] == 'closeout':
+                    segs.append((m['t0'] + 0.25, m['t1'], {'type': 'closeout', 'face': self._nearest_off(x, m['t1'])}, 3))
+                elif m['kind'] in ('run', 'sprint', 'cut'):
+                    # a running defender is not in a stance (rule: no stance while moving)
+                    segs.append((m['t0'], m['t1'] + 0.1, {'type': 'face', 'face': 'ball'}, 2))
+            for pid, a, b in self.shots:
+                p = self.m[pid].at(a)
+                d = math.hypot(*(lambda q: (q[0] - p[0], q[1] - p[1]))(mv.at(a)))
+                if d < 2.4:
+                    segs.append((a - 0.05, b, {'type': 'contest', 'face': pid}, 4))
+            for a in self.extra_act[x]:
+                segs.append((a['from'], a['to'], {k: v for k, v in a.items() if k not in ('from', 'to')}, 5))
+            acts[x] = self._resolve(segs, END, {'type': 'stance', 'face': 'ball'})
+        return acts
+
+    def _nearest_off(self, x, t):
+        p = self.m[x].at(t)
+        return min(OFF, key=lambda o: math.hypot(self.m[o].at(t)[0] - p[0], self.m[o].at(t)[1] - p[1]))
+
+    @staticmethod
+    def _resolve(segs, END, default):
+        """non-overlapping action list; higher priority wins where segments overlap; gaps filled with the default"""
+        N = int(math.ceil(END / 0.02)) + 1
+        own = [None] * N
+        pr = [-1] * N
+        for a, b, d, p in segs:
+            i0, i1 = max(0, int(round(a / 0.02))), min(N, int(round(b / 0.02)))
+            for i in range(i0, i1):
+                if p > pr[i]:
+                    own[i], pr[i] = d, p
+        out, i = [], 0
+        while i < N:
+            d = own[i] or default
+            j = i
+            while j + 1 < N and (own[j + 1] or default) is d:
+                j += 1
+            t0, t1 = r3(i * 0.02), r3(min(END, (j + 1) * 0.02))
+            if t1 - t0 >= 0.06 or not out:
+                out.append({**d, 'from': t0, 'to': t1})
+            else:
+                out[-1]['to'] = t1
+            i = j + 1
+        # tiny gaps between actions: fill to keep the list contiguous
+        for k in range(1, len(out)):
+            out[k]['from'] = out[k - 1]['to']
+        return out
+
+    def to_dict(self):
+        if not hasattr(self, 'END'):
+            self.finish()
+        acts = self._actions()
+        eng = lambda a: {**a, 'face': a['face']} if 'face' in a else a
+        players = [{'id': o, 'team': 'O', 'role': r} for o, r in zip(OFF, ['Point guard', 'Wing', 'Wing', 'Forward', 'Center'])] + \
+                  [{'id': x, 'team': 'X', 'role': r} for x, r in zip(DEF, ['Top left', 'Top right', 'Low left', 'Low right', 'Middle'])]
+        tracks = {k: [[t, R4(-x) + 0.0, y] for t, x, y in mv.wp] for k, mv in self.m.items()}
+        return {'id': self.pid, 'title': self.title, 'duration': self.END, 'concept': self.concept,
+                'source': 'E2A Learn original teaching play (learn/lib/playkit.py); coach-standard 2-3 zone rules, FIBA half court.',
+                'turnSteps': True, 'turnStepsThr': 0.3, 'turnStepsAccel': 1.2, 'noCeiling': True, 'calmArms': True,
+                'courtLook': {'matte': 1.0, 'logoFlip': True, 'paint': 'rgba(11,28,61,0.45)'},
+                'squareUp': True, 'catchV2': 2, 'handBallClear': True, 'v33': 'compile', 'realism': 3, 'v4': True,
+                'motionTune': {'capLeg': 0.93}, 'kitSet': 'iqfull', 'garment': 'straps', 'v33look': 2, 'v33arms2': True,
+                'v33shotRecover': 'relaxed',
+                'zone': {'type': '2-3', 'side': 'defence'}, 'players': players, 'tracks': tracks, 'ball': self.ball,
+                'actions': {k: [eng(a) for a in v] for k, v in acts.items()}, 'claims': self.claims, 'screens': [],
+                'marks': self.marks, 'coords': {'coach_to_engine': 'x = -sx, y = y', 'basket': [0, 1.575]},
+                'learnMeta': {'zoneEvents': self.zone_events, 'moves': {k: v.moves for k, v in self.m.items()}, 'shots': self.shots,
+                              'dribbles': self.dribbles},
+                'notes': ['Generated by learn/lib/playkit.py.'] + self.notes}
+
+    def write(self, out_dir=PLAYS_DIR):
+        d = self.to_dict()
+        json.dump(d, open(os.path.join(out_dir, self.pid + '.json'), 'w'), indent=1)
+        return d

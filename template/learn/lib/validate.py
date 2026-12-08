@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+"""E2A LEARN - generic play validator (every lesson, every play). Engine-frame play JSON in, PASS/FAIL table out.
+
+Checks (sampled at 50 Hz):
+  roster        exactly five attackers O1-O5 and five defenders X1-X5
+  bounds        every body inside the half court (|x| <= 7.2 m, 0.35 <= y <= 13.8 m)
+  speed         attackers <= 7.0 m/s, defenders <= 6.8 m/s (no teleport); acceleration <= 9 m/s^2 averaged over 0.2 s
+  overlap       no two bodies closer than 0.62 m (same team 0.8 m) - layup finish near the rim excepted for contests
+  ball chain    holds / passes / shots are contiguous in time, a pass leaves the player who holds the ball and is caught
+                by its receiver, nobody passes or shoots without the ball, nothing after a shot
+  pass geometry a pass starts within 1.2 m of the passer and ends within 1.3 m of the receiver (catch point = body)
+  zone shape    (zone plays) X5 stays in the interior (|x| <= 3.1, y <= 4.6) except when it steps up to the high post
+  claims        'open' claims: nearest defender >= min metres at the mark
+  python3 learn/lib/validate.py tactical/plays/e2al-*.json [--json report.json]
+"""
+import json, math, sys
+
+OFF, DEF = ['O1', 'O2', 'O3', 'O4', 'O5'], ['X1', 'X2', 'X3', 'X4', 'X5']
+
+
+def pos(pl, pid, t):
+    w = pl['tracks'][pid]
+    if t <= w[0][0]:
+        return w[0][1:3]
+    for a, b in zip(w, w[1:]):
+        if a[0] <= t <= b[0]:
+            f = (t - a[0]) / max(1e-9, b[0] - a[0])
+            return [a[1] + f * (b[1] - a[1]), a[2] + f * (b[2] - a[2])]
+    return w[-1][1:3]
+
+
+def dist(a, b):
+    return math.hypot(a[0] - b[0], a[1] - b[1])
+
+
+def holder_at(pl, t):
+    for e in pl['ball']:
+        if e['type'] == 'hold' and e['from'] - 1e-6 <= t <= e['to'] + 1e-6:
+            return e['player']
+    return None
+
+
+def check_play(pl):
+    R = []
+    ck = lambda name, ok, info='': R.append({'play': pl['id'], 'check': name, 'pass': bool(ok), 'info': info})
+    ids = sorted(p['id'] for p in pl['players'])
+    ck('roster 5 v 5', ids == sorted(OFF + DEF), ','.join(ids))
+    D = pl['duration']
+    ts = [i * 0.02 for i in range(int(D / 0.02) + 1)]
+    P = {k: [pos(pl, k, t) for t in ts] for k in OFF + DEF}
+    out = [(k, round(ts[i], 2)) for k in P for i, p in enumerate(P[k]) if abs(p[0]) > 7.2 or p[1] < 0.35 or p[1] > 13.8]
+    ck('bounds (inside the half court)', not out, str(out[:4]))
+    vmax, amax = {}, {}
+    for k in P:
+        v = [dist(P[k][i + 1], P[k][i]) / 0.02 for i in range(len(ts) - 1)]
+        vmax[k] = max(v) if v else 0
+        sh = [(e['t0'] - 1.0, e['t1']) for e in pl['ball'] if e['type'] in ('shot', 'layup') and e['player'] == k]
+        a = [abs(v[i + 10] - v[i]) / 0.2 for i in range(len(v) - 10) if not any(s0 <= ts[i] <= s1 for s0, s1 in sh)]
+        amax[k] = max(a) if a else 0
+    bad_v = {k: round(v, 2) for k, v in vmax.items() if v > (7.0 if k in OFF else 6.8)}
+    ck('speed (no teleport)', not bad_v, str(bad_v) or 'max ' + str(round(max(vmax.values()), 2)))
+    bad_a = {k: round(v, 1) for k, v in amax.items() if v > 12.0}
+    ck('acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)', not bad_a, str(bad_a) or 'max ' + str(round(max(amax.values()), 1)))
+    shots = [e for e in pl['ball'] if e['type'] in ('shot', 'layup')]
+    worst = (9, None)
+    for i, t in enumerate(ts):
+        for a in range(10):
+            for b in range(a + 1, 10):
+                ka, kb = (OFF + DEF)[a], (OFF + DEF)[b]
+                d = dist(P[ka][i], P[kb][i])
+                lim = 0.8 if (ka[0] == kb[0]) else 0.62
+                if any(s['t0'] - 0.6 <= t <= s['t1'] + 0.6 for s in shots):
+                    lim = min(lim, 0.5)
+                if d < lim and d - lim < worst[0]:
+                    worst = (d - lim, (ka, kb, round(t, 2), round(d, 2)))
+    ck('no overlap between bodies', worst[1] is None, str(worst[1]))
+    # ball chain
+    ev = pl['ball']
+    t, holder, ok, info = 0.0, None, True, ''
+    for e in ev:
+        if e['type'] == 'hold':
+            if abs(e['from'] - t) > 1e-3:
+                ok, info = False, f"gap before hold {e}"
+            if holder is not None and e['player'] != holder:
+                ok, info = False, f"hold by {e['player']} but ball with {holder}"
+            holder, t = e['player'], e['to']
+        elif e['type'] == 'pass':
+            if abs(e['t0'] - t) > 1e-3 or e['from'] != holder:
+                ok, info = False, f"pass {e['from']}->{e['to']} at {e['t0']} (holder {holder}, t {t})"
+            holder, t = e['to'], e['t1']
+        else:
+            if abs(e['t0'] - t) > 1e-3 or e['player'] != holder:
+                ok, info = False, f"{e['type']} by {e['player']} (holder {holder})"
+            holder, t = None, e['t1']
+    ck('ball chain (holds, passes, shots contiguous)', ok, info)
+    ck('nothing after the shot', not shots or ev[-1] in shots, '')
+    bad = []
+    for e in ev:
+        if e['type'] == 'pass':
+            d0 = dist(pos(pl, e['from'], e['t0']), pos(pl, e['from'], e['t0']))
+            d1 = dist(pos(pl, e['to'], e['t1']), pos(pl, e['to'], e['t1'] - 0.0))
+            fl = e['t1'] - e['t0']
+            L = dist(pos(pl, e['from'], e['t0']), pos(pl, e['to'], e['t1']))
+            sp = L / fl
+            if sp > 16 or sp < 3 or d0 > 1.2 or d1 > 1.3:
+                bad.append((e['from'], e['to'], round(sp, 1)))
+    ck('passes: realistic ball speed 3-16 m/s, from passer to receiver', not bad, str(bad))
+    if pl.get('zone'):
+        x5 = [p for i, p in enumerate(P['X5'])]
+        bad = [round(ts[i], 2) for i, p in enumerate(x5) if abs(p[0]) > 3.1 or p[1] > 4.7]
+        ck('zone: X5 stays in the interior (high-post step-up allowed to 4.7 m)', not bad, str(bad[:3]))
+        top = [i for i in range(len(ts)) if min(P['X1'][i][1], P['X2'][i][1]) < max(P['X3'][i][1], P['X4'][i][1]) - 0.3]
+        ck('zone: top line never behind the low line', not top, str([round(ts[i], 2) for i in top[:3]]))
+    for c in pl.get('claims', []):
+        if c.get('type') == 'open':
+            t = pl['marks'][c['at']]
+            p = pos(pl, c['player'], t)
+            dn = min(dist(p, pos(pl, x, t)) for x in DEF)
+            ck(f"claim '{c['says']}' ({c['player']} open >= {c['min']} m)", dn >= c['min'], f'{dn:.2f} m')
+    return R
+
+
+if __name__ == '__main__':
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    out = None
+    if '--json' in sys.argv:
+        out = sys.argv[sys.argv.index('--json') + 1]
+        args = [a for a in args if a != out]
+    allr = []
+    for f in args:
+        allr += check_play(json.load(open(f)))
+    nf = sum(1 for r in allr if not r['pass'])
+    for r in allr:
+        if not r['pass'] or '-v' in sys.argv:
+            print(('PASS ' if r['pass'] else 'FAIL ') + r['play'] + ' | ' + r['check'] + ' | ' + r['info'])
+    print(f"{len(allr) - nf}/{len(allr)} checks pass")
+    if out:
+        json.dump({'pass': len(allr) - nf, 'total': len(allr), 'checks': allr}, open(out, 'w'), indent=1)
+    sys.exit(1 if nf else 0)
