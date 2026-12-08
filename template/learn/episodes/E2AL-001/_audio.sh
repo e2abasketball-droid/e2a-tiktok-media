@@ -9,7 +9,10 @@ python3 learn/episodes/E2AL-001/_gen-e2al001.py --voice e2al001/voice.wav --out 
 DUR=$(python3 -c "import json;print(json.load(open('/tmp/e2al/meta.json'))['duration'])")
 CH1=$(python3 -c "import json;print(json.load(open('/tmp/e2al/meta.json'))['cuts']['ch1'])")
 CH7=$(python3 -c "import json;print(json.load(open('/tmp/e2al/meta.json'))['cuts']['ch7'])")
-python3 ../music/e2a_music.py --words learn/episodes/E2AL-001/e2al001.fit.words.json --story tactical --track ${E2AL_TRACK:-hiphop_a} \
+# music plan: the groove must carry the end card, so its "voice end" is moved to 2.3 s before the end (chords fade out
+# under the logo, no digital silence); continuous bed (no strategic drop-out before the payoff)
+python3 -c "import json;w=json.load(open('learn/episodes/E2AL-001/e2al001.fit.words.json'));w[-1]['end']=round($DUR-2.3,3);json.dump(w,open('/tmp/e2al/music-words.json','w'))"
+E2A_MIX_OVERRIDE='{"silenceBeforePayoff": 0}' python3 ../music/e2a_music.py --words /tmp/e2al/music-words.json --story tactical --track ${E2AL_TRACK:-hiphop_a} \
   --out public/e2al001/music.mp3 --duration $DUR --drop-at $CH1 --payoff-at $CH7 --history "" --no-duck \
   --no-sfx --soft-edges --mix-json /tmp/e2al/music-mix.json > /dev/null
 python3 scripts/voice-dynamics.py --voice public/e2al001/voice.wav --words learn/episodes/E2AL-001/e2al001.fit.words.json \

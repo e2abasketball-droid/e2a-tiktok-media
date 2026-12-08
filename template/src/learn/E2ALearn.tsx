@@ -32,6 +32,8 @@ export type LearnItem = Timed &
     | {type: 'legend'}
     | {type: 'progress'; marks: number[]; end: number}
     | {type: 'bug'}
+    /** thumbnail overlay (render one still with only this item) */
+    | {type: 'thumb'; kicker: string; badge: string; title: string[]; sub: string}
   );
 export type LearnEpisode = {episode: Record<string, unknown>; learn: LearnItem[]};
 
@@ -223,12 +225,31 @@ const Bug: React.FC<{age: number; dur: number}> = ({age, dur}) => (
   </div>
 );
 
+
+const Thumb: React.FC<{s: Extract<LearnItem, {type: 'thumb'}>}> = ({s}) => (
+  <AbsoluteFill>
+    <AbsoluteFill style={{background: `linear-gradient(90deg, rgba(${NAVY_RGB},0.97) 0%, rgba(${NAVY_RGB},0.9) 38%, rgba(${NAVY_RGB},0.25) 62%, rgba(${NAVY_RGB},0) 80%)`}} />
+    <Logo h={120} style={{position: 'absolute', left: 90, top: 80}} />
+    <div style={{position: 'absolute', left: 90, top: 250, width: 1000}}>
+      <div style={{display: 'flex', alignItems: 'center', gap: 18}}>
+        <div style={{background: GOLD, color: NAVY, font: `400 44px/1 ${ANTON}`, padding: '10px 16px 6px'}}>{s.badge}</div>
+        <div style={{font: `800 32px ${INTER}`, letterSpacing: 8, color: GOLD}}>{s.kicker}</div>
+      </div>
+      <div style={{height: 26}} />
+      {s.title.map((l, k) => (
+        <div key={k} style={{font: `400 150px/1.0 ${ANTON}`, color: k === s.title.length - 1 ? GOLD : WHITE, letterSpacing: 2, textShadow: '0 6px 30px rgba(0,0,0,0.45)'}}>{l}</div>
+      ))}
+      <div style={{font: `700 40px ${INTER}`, color: 'rgba(255,255,255,0.92)', marginTop: 26, letterSpacing: 1}}>{s.sub}</div>
+    </div>
+  </AbsoluteFill>
+);
+
 export const LearnLayer: React.FC<{items: LearnItem[]}> = ({items}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
   // draw order: in-court graphics first, full-screen cards last
-  const rank: Record<string, number> = {progress: 0, bug: 1, legend: 1, tag: 2, badge: 2, point: 3, caption: 3, summary: 4, chapter: 5, intro: 6, outro: 7};
+  const rank: Record<string, number> = {progress: 0, bug: 1, legend: 1, tag: 2, badge: 2, point: 3, caption: 3, summary: 4, chapter: 5, intro: 6, outro: 7, thumb: 8};
   const live = items
     .filter((s) => t >= s.from && t < s.to)
     .sort((a, b) => rank[a.type] - rank[b.type]);
@@ -248,6 +269,7 @@ export const LearnLayer: React.FC<{items: LearnItem[]}> = ({items}) => {
           case 'legend': return <Legend key={i} age={age} dur={dur} />;
           case 'progress': return <Progress key={i} s={s} t={t} age={age} dur={dur} />;
           case 'bug': return <Bug key={i} age={age} dur={dur} />;
+          case 'thumb': return <Thumb key={i} s={s} />;
           default: return null;
         }
       })}
