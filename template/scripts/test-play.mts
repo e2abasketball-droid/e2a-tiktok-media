@@ -80,13 +80,17 @@ for (const f of files) {
   // (baseline, y >= -1.5 m); he must stay OUT (centre y <= -0.2 m: both feet behind the line) until the release, release
   // the ball before limit - margin (FIBA art. 17: 5 s), and the ball must leave HIM (first pass of the play from him).
   const inb = p.inbound as {player: string; release: number; limit?: number; margin?: number} | undefined;
-  const oob = ids.filter((id) => p.tracks[id].some((w: number[]) => Math.abs(w[1]) > FIBA.halfW - 0.2 || w[2] > ((p as {court?: string}).court === 'full' ? 2 * FIBA.halfL - 0.2 : FIBA.halfL) ||
-    (inb && id === inb.player ? w[2] < -1.5 : w[2] < 0.2)));
+  // 2026-12-08 E2AL-005 (additive): full court + inbound.far = throw-in from behind the FAR endline (y = 28): the thrower
+  // may stand up to 1.5 m behind it (until the release, then he steps in); everyone else as before
+  const full = (p as {court?: string}).court === 'full';
+  const far = !!(inb as {far?: boolean} | undefined)?.far;
+  const oob = ids.filter((id) => p.tracks[id].some((w: number[]) => Math.abs(w[1]) > FIBA.halfW - 0.2 || w[2] > (full ? (far && id === inb!.player ? 2 * FIBA.halfL + 1.5 : 2 * FIBA.halfL - 0.2) : FIBA.halfL) ||
+    (inb && !far && id === inb.player ? w[2] < -1.5 : w[2] < 0.2)));
   check(p.id, 'everyone stays in bounds' + (inb ? ` (thrower ${inb.player} on the baseline)` : ''), oob.length === 0, oob.join(',') || 'ok');
   if (inb) {
     let ymax = -99;
-    for (let t = 0; t <= inb.release + 1e-9; t += DT) ymax = Math.max(ymax, posAt(p.tracks[inb.player], t)[1]);
-    check(p.id, `throw-in: ${inb.player} out of bounds until the release (centre y ≤ -0.2 m)`, ymax <= -0.2, `max y ${ymax.toFixed(2)} m to ${inb.release.toFixed(2)} s`);
+    for (let t = 0; t <= inb.release + 1e-9; t += DT) ymax = Math.max(ymax, far ? 2 * FIBA.halfL - posAt(p.tracks[inb.player], t)[1] : posAt(p.tracks[inb.player], t)[1]);
+    check(p.id, `throw-in: ${inb.player} out of bounds until the release (centre ${far ? 'y ≥ 28.2' : 'y ≤ -0.2'} m)`, ymax <= -0.2, `max ${far ? 'depth' : 'y'} ${ymax.toFixed(2)} m to ${inb.release.toFixed(2)} s`);
     const lim = (inb.limit ?? 5) - (inb.margin ?? 0.5);
     check(p.id, `throw-in: released ≤ ${lim.toFixed(1)} s (FIBA 5 s with margin)`, inb.release <= lim, `${inb.release.toFixed(2)} s`);
     const first = (p.ball as {type: string; from?: string; t0?: number}[]).find((e) => e.type === 'pass');
@@ -110,7 +114,12 @@ for (const f of files) {
       for (let t = e.t0 + 0.04; t <= e.t1 - 0.04; t += DT) {
         const fr = sample(p, t);
         if (fr.ball.pos[2] > 2.4) continue;
+        // 2026-12-08 E2AL-005 (opt-in): a pass out of a trap is lobbed over the trappers' hands (e.overTrap = their ids,
+        // ignored for the first 0.45 s of the flight); an interception (e.intercept) is caught BY a defender (ignored)
+        const ev = e as {overTrap?: string[]; intercept?: boolean};
         for (const x of X) {
+          if (ev.intercept && x.id === e.to) continue;
+          if (ev.overTrap && ev.overTrap.includes(x.id) && t - e.t0 < 0.45) continue;
           const g = d2(fr.ball.pos, fr.players[x.id].pos);
           if (g < near) [near, who] = [g, `${x.id}@${t.toFixed(2)}`];
         }

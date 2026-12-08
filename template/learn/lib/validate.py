@@ -118,7 +118,7 @@ def check_play(pl):
             if sp > 16 or sp < 3 or d0 > 1.2 or d1 > 1.3:
                 bad.append((e['from'], e['to'], round(sp, 1)))
     ck('passes: realistic ball speed 3-16 m/s, from passer to receiver', not bad, str(bad))
-    if pl.get('zone'):
+    if pl.get('zone') and pl['zone'].get('type', '2-3') == '2-3':   # 2-3 zone checks only (2026-12-08: presses carry a zone block too)
         x5 = [p for i, p in enumerate(P['X5'])]
         bad = [round(ts[i], 2) for i, p in enumerate(x5) if abs(p[0]) > 3.1 or p[1] > 4.7]
         ck('zone: X5 stays in the interior (high-post step-up allowed to 4.7 m)', not bad, str(bad[:3]))
