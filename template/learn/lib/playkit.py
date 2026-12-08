@@ -389,6 +389,49 @@ class Play:
         self.marks['gather'] = GA
         return MAKE
 
+    # ---------------------------------------------------------------- missed shot + defensive rebound (E2AL-002, additive)
+    def miss(self, pid, rel, hit=0.12, hitLat=0.0, side=None, three=None, mark='shot'):
+        """missed jump shot: the ball meets the ring at t1 (hit = metres along the shot line from the rim centre, hitLat =
+        sideways, + = engine +x). Returns the ring-contact time. Follow with rebound()."""
+        assert pid == self.holder
+        self._hold_to(rel)
+        p = self.pos(pid, rel)
+        d = math.hypot(p[0] - RIM[0], p[1] - RIM[1])
+        three = (d > 6.7) if three is None else three
+        t1 = r3(rel + (1.05 if three else 0.92))
+        ev = {'type': 'shot', 'player': pid, 't0': r3(rel), 't1': t1, 'make': False, 'hit': hit, 'hitLat': hitLat, 'three': bool(three)}
+        if side:
+            ev['side'] = side
+        self.ball.append(ev)
+        self.holder, self.tb = None, t1
+        self.shots.append((pid, r3(rel), t1))
+        self.marks[mark] = r3(rel)
+        self.marks['rim'] = t1
+        return t1
+
+    def rebound(self, pid, catch, H=0.42, mark='reb'):
+        """the ball comes off the ring (end of the last missed shot) into pid's hands at `catch` (two-hand catch at the
+        apex of a jump of H m; engine 'reb' event). pid then holds the ball (chin)."""
+        assert self.holder is None and self.ball and self.ball[-1]['type'] == 'shot' and self.ball[-1].get('make') is False
+        t0 = self.tb
+        self.ball.append({'type': 'reb', 'player': pid, 't0': r3(t0), 't1': r3(catch), 'H': H})
+        self.holder, self.tb = pid, r3(catch)
+        self.marks[mark] = r3(catch)
+        self.act(pid, {'type': 'chin', 'from': r3(catch), 'to': r3(catch + 0.9), 'face': 'ball'})
+        return r3(catch)
+
+    def boxout(self, x, o, t0, t1, dist=0.72, kind='shuffle'):
+        """defender x finds attacker o at t0, steps between o and the rim (dist m in front of o) and seals until t1"""
+        po = self.m[o].pos          # where the attacker's queued movement ends (move the attacker first)
+        vx, vy = RIM[0] - po[0], RIM[1] - po[1]
+        L = math.hypot(vx, vy) or 1
+        tgt = (r3(po[0] + vx / L * dist), r3(po[1] + vy / L * dist))
+        t0 = r3(max(t0, self.m[x].t + 0.01))
+        end = self.move(x, t0, [tgt], kind, tag='boxout')
+        self.act(x, {'type': 'face', 'from': r3(t0), 'to': r3(t0 + 0.3), 'face': o})
+        self.act(x, {'type': 'boxout', 'from': r3(max(t0 + 0.3, end - 0.1)), 'to': r3(t1), 'face': 'rim'})
+        return end
+
     def mark(self, k, t):
         self.marks[k] = r3(t)
 
