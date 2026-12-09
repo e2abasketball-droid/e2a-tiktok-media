@@ -1,0 +1,900 @@
+{
+ "pass": 149,
+ "total": 149,
+ "checks": [
+  {
+   "play": "e2al29-area",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al29-area",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-area",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al29-area",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al29-area",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al29-area",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al29-area",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al29-area",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-area",
+   "check": "zone: X5 stays in the interior (high-post step-up allowed to 4.7 m) until the forced rotation",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-area",
+   "check": "zone: top line never behind the low line",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-area",
+   "check": "claim 'Nobody is there' (O4 open >= 2.0 m)",
+   "pass": true,
+   "info": "2.36 m"
+  },
+  {
+   "play": "e2al29-areabad",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al29-areabad",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-areabad",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al29-areabad",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al29-areabad",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al29-areabad",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al29-areabad",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al29-areabad",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-areabad",
+   "check": "zone: X5 stays in the interior (high-post step-up allowed to 4.7 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-areabad",
+   "check": "zone: top line never behind the low line",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-base131",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al29-base131",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-base131",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al29-base131",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al29-base131",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al29-base131",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al29-base131",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al29-base131",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-base131",
+   "check": "1-3-1 zone: the baseline defender stays low (y <= 3.4 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-base131",
+   "check": "1-3-1 zone: the rim is never empty for more than 0.8 s (defender <= 3.0 m)",
+   "pass": true,
+   "info": "longest gap 0.00 s ending None"
+  },
+  {
+   "play": "e2al29-base131",
+   "check": "1-3-1 zone: the middle defender stays in the middle band",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-base131",
+   "check": "claim 'The corner three is open' (O3 open >= 2.0 m)",
+   "pass": true,
+   "info": "4.68 m"
+  },
+  {
+   "play": "e2al29-crowd",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al29-crowd",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-crowd",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al29-crowd",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al29-crowd",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al29-crowd",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al29-crowd",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al29-crowd",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-crowd",
+   "check": "zone: X5 stays in the interior (high-post step-up allowed to 4.7 m) until the forced rotation",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-crowd",
+   "check": "zone: top line never behind the low line",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-delay32",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al29-delay32",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-delay32",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al29-delay32",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al29-delay32",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al29-delay32",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al29-delay32",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al29-delay32",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-delay32",
+   "check": "3-2 zone: both low defenders stay low (step-up to 4.4 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-delay32",
+   "check": "3-2 zone: a defender always near the rim (<= 2.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-delay32",
+   "check": "claim 'the layup is open' (O2 open >= 1.3 m)",
+   "pass": true,
+   "info": "1.62 m"
+  },
+  {
+   "play": "e2al29-inner23",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al29-inner23",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-inner23",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al29-inner23",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al29-inner23",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al29-inner23",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al29-inner23",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al29-inner23",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-inner23",
+   "check": "zone: X5 stays in the interior (high-post step-up allowed to 4.7 m) until the forced rotation",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-inner23",
+   "check": "zone: top line never behind the low line",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-inner23",
+   "check": "claim 'Too far' (O4 open >= 1.9 m)",
+   "pass": true,
+   "info": "2.91 m"
+  },
+  {
+   "play": "e2al29-inner23b",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al29-inner23b",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-inner23b",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al29-inner23b",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al29-inner23b",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al29-inner23b",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al29-inner23b",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al29-inner23b",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-inner23b",
+   "check": "zone: X5 stays in the interior (high-post step-up allowed to 4.7 m) until the forced rotation",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-inner23b",
+   "check": "zone: top line never behind the low line",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-inner23b",
+   "check": "claim 'Layup' (O5 open >= 1.3 m)",
+   "pass": true,
+   "info": "1.84 m"
+  },
+  {
+   "play": "e2al29-late",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al29-late",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-late",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al29-late",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al29-late",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al29-late",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al29-late",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al29-late",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-late",
+   "check": "zone: X5 stays in the interior (high-post step-up allowed to 4.7 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-late",
+   "check": "zone: top line never behind the low line",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-moving",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al29-moving",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-moving",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al29-moving",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al29-moving",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al29-moving",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al29-moving",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al29-moving",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-moving",
+   "check": "zone: X5 stays in the interior (high-post step-up allowed to 4.7 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-moving",
+   "check": "zone: top line never behind the low line",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-ovl23",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al29-ovl23",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-ovl23",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al29-ovl23",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al29-ovl23",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al29-ovl23",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al29-ovl23",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al29-ovl23",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-ovl23",
+   "check": "zone: X5 stays in the interior (high-post step-up allowed to 4.7 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-ovl23",
+   "check": "zone: top line never behind the low line",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-ovl23",
+   "check": "claim 'Open three' (O3 open >= 2.0 m)",
+   "pass": true,
+   "info": "4.34 m"
+  },
+  {
+   "play": "e2al29-pnr23",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al29-pnr23",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-pnr23",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al29-pnr23",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al29-pnr23",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al29-pnr23",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al29-pnr23",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al29-pnr23",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-pnr23",
+   "check": "zone: X5 stays in the interior (high-post step-up allowed to 4.7 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-pnr23",
+   "check": "zone: top line never behind the low line",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-pnr23",
+   "check": "claim 'The wing is open' (O2 open >= 2.0 m)",
+   "pass": true,
+   "info": "2.23 m"
+  },
+  {
+   "play": "e2al29-stand",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al29-stand",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-stand",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al29-stand",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al29-stand",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al29-stand",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al29-stand",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al29-stand",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-stand",
+   "check": "zone: X5 stays in the interior (high-post step-up allowed to 4.7 m) until the forced rotation",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-stand",
+   "check": "zone: top line never behind the low line",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-top32",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al29-top32",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-top32",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al29-top32",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al29-top32",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al29-top32",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al29-top32",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al29-top32",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-top32",
+   "check": "3-2 zone: both low defenders stay low (step-up to 4.4 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-top32",
+   "check": "3-2 zone: a defender always near the rim (<= 2.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-top32",
+   "check": "claim 'Open shot' (O1 open >= 2.0 m)",
+   "pass": true,
+   "info": "2.49 m"
+  },
+  {
+   "play": "e2al29-wrong",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al29-wrong",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-wrong",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al29-wrong",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al29-wrong",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al29-wrong",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al29-wrong",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al29-wrong",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-wrong",
+   "check": "zone: X5 stays in the interior (high-post step-up allowed to 4.7 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al29-wrong",
+   "check": "zone: top line never behind the low line",
+   "pass": true,
+   "info": "[]"
+  }
+ ]
+}
