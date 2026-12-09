@@ -744,6 +744,7 @@ def ball_rules(play, secure=0.3):
     merge_dribbles(play)
     pullup_gather(play)
     no_carry(play)
+    clear_lanes(play)
     play['dribbleGuard'] = True
     return play
 
@@ -799,3 +800,117 @@ def no_carry(play, gather=1.9, pickup=0.5):
                     h['from'] = new
         i += 1
     return play
+
+
+def _bump_track(tr, t0, t1, dx, dy):
+    """add a smooth offset (0 -> (dx, dy) -> 0, smoothstep in and out) to a waypoint track between t0 and t1"""
+    tm = 0.5 * (t0 + t1)
+    for t in (t0, tm, t1):
+        if not any(abs(w[0] - t) < 1e-4 for w in tr):
+            p = _ppos(tr, t)
+            tr.append([round(t, 4), round(p[0], 4), round(p[1], 4)])
+    tr.sort(key=lambda w: w[0])
+    for w in tr:
+        if t0 < w[0] < t1:
+            u = (w[0] - t0) / (t1 - t0)
+            k = 1 - abs(2 * u - 1)
+            k = k * k * k * (k * (6 * k - 15) + 10)      # smootherstep: zero velocity AND acceleration at the ends
+            w[1] = round(w[1] + dx * k, 4)
+            w[2] = round(w[2] + dy * k, 4)
+
+
+def clear_lanes(play, clear=0.75, onball=1.7, max_nudge=0.6):
+    """E2A rule (2026-12-09, owner reviews E2AL-002/003 + audit of 004-012: 'the ball goes through the defender'): a
+    pass is only thrown into an open lane. For every pass, any player within `clear` m of the ball's ground path while
+    the ball is below head height is fixed: (a) the passer's own on-ball defender (within `onball` m of the passer at
+    the release) plays the passer's other shoulder: a smooth lateral step out of the lane (<= max_nudge m, around the
+    release); (b) anybody else in the lane in the middle of the flight -> the pass becomes a lob over him (overhead, high
+    arc), as a coach would teach ('pase bombeado'). Teammates / blockers right next to the receiver are left to the
+    audit (ball_contact_audit.mts) and the play author."""
+    tr = play['tracks']
+    for e in play['ball']:
+        if e['type'] != 'pass' or e.get('intercept') or e.get('style') == 'handoff':
+            continue
+        a = _ppos(tr[e['from']], e['t0'])
+        b = _ppos(tr[e['to']], e['t1'])
+        L = math.dist(a, b)
+        if L < 1.0:
+            continue
+        ux, uy = (b[0] - a[0]) / L, (b[1] - a[1]) / L
+        team = e['from'][0]
+        lob = False
+        for pid in list(tr):
+            if pid in (e['from'], e['to']):
+                continue
+            worst = None
+            for k in range(1, 20):
+                u = k / 20
+                t = e['t0'] + (e['t1'] - e['t0']) * u
+                q = _ppos(tr[pid], t)
+                bx, by = a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u
+                dd = math.dist(q, (bx, by))
+                if dd < clear and (worst is None or dd < worst[0]):
+                    worst = (dd, u, t, q)
+            if worst is None:
+                continue
+            dd, u, t, q = worst
+            if u > 0.85:
+                continue                                   # at the receiver: catch contact, author's call
+            near_passer = math.dist(_ppos(tr[pid], e['t0']), a) < onball
+            if pid[0] != team and ((near_passer and u < 0.45) or L < 5.0):
+                # (short passes cannot be lobbed: the defender in the lane is stepped out of it instead)
+                # (a) step the on-ball defender out of the lane, perpendicular, on the side he already leans to
+                cx = (q[0] - a[0]) * uy - (q[1] - a[1]) * ux     # signed lateral offset
+                sgn = 1 if cx >= 0 else -1
+                need = min(max_nudge, clear - abs(cx) + 0.05)
+                if need > 0:
+                    # wide window (>= 1.1 s in, 1.2 s out): the step adds < 5 m/s2 (validators: <= 12 m/s2). Tried on the
+                    # side he leans to, then the other, full then 3/4 size; kept only if no body overlap and no
+                    # acceleration spike results, else the play is left as is for the audit / author
+                    w0, w1 = max(0.0, min(e['t0'], t) - 1.1), max(e['t0'] + 1.2, t + 0.9)
+                    base = [list(w) for w in tr[pid]]
+                    for sg, kk in ((sgn, 1.0), (-sgn, 1.0), (sgn, 0.75), (-sgn, 0.75)):
+                        n2 = need if sg == sgn else need + 2 * abs(cx)
+                        if n2 * kk > max_nudge + 0.25:
+                            continue
+                        tr[pid] = [list(w) for w in base]
+                        _bump_track(tr[pid], w0, w1, sg * uy * n2 * kk, -sg * ux * n2 * kk)
+                        if _nudge_ok(play, pid, w0, w1, base):
+                            break
+                    else:
+                        tr[pid] = base
+            elif 0.15 <= u <= 0.85 and e.get('style') != 'overhead':
+                lob = True
+        if lob:
+            e['style'] = 'overhead'
+            e['arc'] = max(e.get('arc', 0), 3.4)
+            e['lobbed'] = True                             # marker: clear_lanes turned it into a lob
+    return play
+
+
+def _acc_max(tr, t0, t1):
+    best = 0.0
+    t = t0
+    while t <= t1:
+        p0, p1, p2 = _ppos(tr, t - 0.1), _ppos(tr, t), _ppos(tr, t + 0.1)
+        best = max(best, math.hypot(p0[0] - 2 * p1[0] + p2[0], p0[1] - 2 * p1[1] + p2[1]) / 0.01)
+        t += 0.02
+    return best
+
+
+def _nudge_ok(play, pid, t0, t1, base, gap=0.62, acc=11.8):
+    """a clear_lanes step is kept only if it creates no body overlap (validate.py: 0.62 m, same team 0.8 m), no
+    acceleration spike above the original, and the player is not a trapper (press traps keep their geometry)"""
+    for ev in (play.get('learnMeta') or {}).get('events', []):
+        if ev.get('type') == 'trap' and pid in ev.get('by', []) and ev['t'] < t1 and ev.get('until', 999) > t0:
+            return False
+    tr = play['tracks']
+    t = t0
+    while t <= t1:
+        p = _ppos(tr[pid], t)
+        for q, qt in tr.items():
+            g = (0.82 if q[0] == pid[0] else gap + 0.03)
+            if q != pid and math.dist(p, _ppos(qt, t)) < g and math.dist(_ppos(base, t), _ppos(qt, t)) >= g - 1e-6:
+                return False
+        t += 0.02
+    return _acc_max(tr[pid], t0, t1) <= max(acc, _acc_max(base, t0, t1) + 0.3)

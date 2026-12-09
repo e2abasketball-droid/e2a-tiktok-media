@@ -4810,14 +4810,14 @@
    "type": "hold",
    "player": "O3",
    "from": 5.116,
-   "to": 8.303,
+   "to": 8.153,
    "dribble": true,
    "hand": -1
   },
   {
    "type": "hold",
    "player": "O3",
-   "from": 8.303,
+   "from": 8.153,
    "to": 8.653
   },
   {

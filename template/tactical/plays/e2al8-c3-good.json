@@ -2470,9 +2470,11 @@
    "to": "O3",
    "t0": 2.768,
    "t1": 3.807,
-   "style": "bounce",
+   "style": "overhead",
    "eyes": 0.35,
-   "ballistic": true
+   "ballistic": true,
+   "arc": 3.4,
+   "lobbed": true
   },
   {
    "type": "hold",

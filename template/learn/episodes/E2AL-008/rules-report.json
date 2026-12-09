@@ -18,7 +18,7 @@
    "play": "e2al8-c1-shift",
    "check": "pressure on the ball at 5.8s (O4)",
    "pass": true,
-   "info": "0.92 m"
+   "info": "0.97 m"
   },
   {
    "play": "e2al8-c1-shift",
@@ -184,13 +184,13 @@
   },
   {
    "play": "e2al8-g1",
-   "check": "pressure on the ball at 7.8s (O5)",
+   "check": "pressure on the ball at 8.1s (O5)",
    "pass": true,
    "info": "1.14 m"
   },
   {
    "play": "e2al8-g1",
-   "check": "someone at the rim at 7.8s",
+   "check": "someone at the rim at 8.1s",
    "pass": true,
    "info": "0.78 m"
   },
@@ -252,7 +252,7 @@
    "play": "e2al8-c1-shift",
    "check": "p_corner_c+1.2: right low X5 closes out the corner",
    "pass": true,
-   "info": "X5 0.92 m"
+   "info": "X5 0.97 m"
   },
   {
    "play": "e2al8-c1-shift",
@@ -336,7 +336,7 @@
    "play": "e2al8-c7-r1",
    "check": "p_hp_c+0.3: right low X5 steps up to the high post",
    "pass": true,
-   "info": "X5 1.50 m"
+   "info": "X5 1.58 m"
   },
   {
    "play": "e2al8-c8-late",

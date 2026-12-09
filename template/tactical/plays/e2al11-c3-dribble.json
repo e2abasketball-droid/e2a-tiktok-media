@@ -3669,9 +3669,11 @@
    "to": "O5",
    "t0": 4.508,
    "t1": 5.413,
-   "style": "chest",
+   "style": "overhead",
    "eyes": 0.35,
-   "ballistic": true
+   "ballistic": true,
+   "arc": 3.4,
+   "lobbed": true
   },
   {
    "type": "hold",

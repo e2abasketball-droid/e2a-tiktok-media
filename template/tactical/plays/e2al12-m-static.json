@@ -304,9 +304,11 @@
    "to": "O2",
    "t0": 0.7,
    "t1": 1.436,
-   "style": "chest",
+   "style": "overhead",
    "eyes": 0.35,
-   "ballistic": true
+   "ballistic": true,
+   "arc": 3.4,
+   "lobbed": true
   },
   {
    "type": "hold",

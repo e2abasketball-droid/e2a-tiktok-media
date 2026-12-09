@@ -2578,14 +2578,14 @@
    "type": "hold",
    "player": "O2",
    "from": 0.8,
-   "to": 2.495,
+   "to": 2.115,
    "dribble": true,
    "hand": -1
   },
   {
    "type": "hold",
    "player": "O2",
-   "from": 2.495,
+   "from": 2.115,
    "to": 2.615
   },
   {

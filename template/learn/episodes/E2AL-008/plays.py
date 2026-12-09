@@ -392,8 +392,8 @@ def g1():
     p.move('O1', r3(c), [(1.6, 8.6)], 'drift')
     c = p.pass_('O2', 'O1', r3(c + 0.9), mark='p2'); p.zone(p.marks['p2'], 'R_SLOT', catch=c, onball='X1')
     p.move('O2', r3(c), [(-5.9, 5.3)], 'drift')
-    c = p.pass_('O1', 'O3', r3(c + 0.9), mark='p_corner', style='bounce')
-    p.zone(p.marks['p_corner'], {**Z('R_CORNER'), 'X4': (2.3, 3.35)}, catch=c, onball='X5', react={'X4': 0.35})
+    c = p.pass_('O1', 'O3', r3(c + 0.9), mark='p_corner', style='overhead', arc=3.2)  # 9 Dec: 7 m skip over X1 (a bounce went through his legs)
+    p.zone(p.marks['p_corner'], {**Z('R_CORNER'), 'X4': (2.3, 3.35)}, catch=c, onball='X5', react={'X4': 0.35, 'X5': 0.45})  # X5 closes out as the lob lands, not before it
     p.move('O5', r3(c - 0.25), [(2.75, 2.65)], 'adjust', tag='seal')
     p.act('O5', {'type': 'seal', 'from': r3(c), 'to': r3(c + 1.0), 'face': 'ball'})
     p.mark('seal', r3(c + 0.2))

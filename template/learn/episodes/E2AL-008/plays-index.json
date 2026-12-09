@@ -329,7 +329,7 @@
  },
  "e2al8-g1": {
   "title": "E2AL-008 possession 1: corner catch, interior finish",
-  "duration": 9.753,
+  "duration": 10.026,
   "marks": {
    "start": 0.0,
    "p1": 0.7,
@@ -337,14 +337,14 @@
    "p2": 2.436,
    "p2_c": 3.308,
    "p_corner": 4.308,
-   "p_corner_c": 5.388,
-   "seal": 5.588,
-   "p_in": 5.988,
-   "p_in_c": 6.621,
-   "layup": 8.153,
-   "layup_in": 8.553,
-   "gather": 7.555,
-   "end": 9.753
+   "p_corner_c": 5.661,
+   "seal": 5.861,
+   "p_in": 6.261,
+   "p_in_c": 6.894,
+   "layup": 8.426,
+   "layup_in": 8.826,
+   "gather": 7.828,
+   "end": 10.026
   }
  },
  "e2al8-g2": {
