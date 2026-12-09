@@ -556,7 +556,7 @@ def build(words, voice, music=None):
         va = max(a, S(k) - 0.2)
         item('verdict', va + 0.02, gc, kind='mistake', label=f'MISTAKE #{i + 1}', hold=1.4)
         item('caption', va + 0.35, gc, text=txt, tone='red')
-        item('verdict', gc + 0.02, b, kind='correct', label='THE RIGHT WAY', hold=1.4)
+        item('verdict', gc + 0.02, b, kind='correct', label='CORRECT EXECUTION', hold=1.4)
         item('caption', gc + 0.35, b, text=fix)
 
     # =========================================================================================== CH10 SUMMARY + END
