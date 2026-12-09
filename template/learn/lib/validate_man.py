@@ -55,6 +55,13 @@ def check_man(pl):
             if g['t'] <= t:
                 cur[g['x']] = g['o']
         for x, o in cur.items():
+            # (E2AL-023, additive) a match-up defender returning to his AREA (learnMeta.areaSpots): no man to check; he must
+            # be on his way (within 5 m of the spot, or getting closer)
+            sp = [a for a in meta.get('areaSpots', []) if a['x'] == x and a['t0'] <= t < a['t1']]
+            if sp:
+                if dist(pos(pl, x, t), sp[0]['at']) > 5.0 and dist(pos(pl, x, t), sp[0]['at']) >= dist(pos(pl, x, max(0, t - 0.3)), sp[0]['at']):
+                    bad.append((x, 'area', t))
+                continue
             px, po = pos(pl, x, t), pos(pl, o, t)
             d = dist(px, po)
             helpful = dist(px, RIM) < dist(po, RIM) + 0.3 and d < 6.5
