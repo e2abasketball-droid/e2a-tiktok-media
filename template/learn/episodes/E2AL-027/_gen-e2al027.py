@@ -218,6 +218,7 @@ def build(words, voice, music=None):
 
     def replay(sid, a, b, play, p0, p1, cm, single=True, double=True):
         """game-speed replay of the whole action (wide camera), then hold the last frame"""
+        p0 = max(p0, p1 - (b - a) + 0.3)       # end on the ball going in, then a short hold
         p1 = min(p1, p0 + (b - a))
         clip(sid, a, b, play, [(a, p0), (a + (p1 - p0), p1), (b, p1 + 0.0001)], [key(a, cm), key(b, push(cm, 0.97), 'linear')],
              markers(a, b) + screens(play, a, b, single=single, double=double) + passes(play, a, b, GOLD), maxv=1.0)
@@ -316,7 +317,7 @@ def build(words, voice, music=None):
     item('badge', S(13) - 0.1, t1, text='SLOW MOTION')
     t0, t1 = B(14), cut['ch5']
     rp = r3(Ee(14) + 0.8)
-    replay('04-replay', rp, t1, 'single', s['cut'] - 0.3, s['shot_in'] + 0.3, CAM_LOW, double=False)
+    replay('04-replay', rp, t1, 'single', s['cut'] + 0.3, s['shot_in'] + 0.3, CAM_LOW, double=False)
     clip('04-shot', t0, rp, 'single', [(t0, s['single_hit'] + 0.3), (W(14, 'arrives') + 0.2, s['p_catch_c'] - 0.05), (W(14, 'Catch') + 0.1, s['p_catch_c'] + 0.05),
                                        (W(14, 'shoot') + 0.4, s['shot'] + 0.35), (Ee(14) + 0.8, s['shot_in'] + 0.5)],
          [key(t0, CAM_L), key(Ee(14) + 0.8, CAM_L)],
@@ -341,7 +342,7 @@ def build(words, voice, music=None):
     item('badge', S(17) - 0.1, t1, text='SLOW MOTION')
     t0, t1 = B(18), cut['ch6']
     rp = r3(Ee(18) + 0.7)
-    replay('05-replay', rp, t1, 'double', d['set'] - 0.2, d['shot_in'] + 0.3, CAM_LOW, single=False)
+    replay('05-replay', rp, t1, 'double', d['cut'], d['shot_in'] + 0.3, CAM_LOW, single=False)
     clip('05-shot', t0, rp, 'double', [(t0, d['p_catch_c'] - 0.1), (W(18, 'Open') + 0.4, d['shot_in'] + 0.2), (Ee(18) + 0.7, d['shot_in'] + 0.5)],
          [key(t0, CAM_R), key(Ee(18) + 0.7, CAM_R)],
          markers(t0, t1) + screens('double', t0, t1, single=False) + passes('double', t0, t1) + [ring('O2', S(18), Ee(18) + 0.6, GOLD, 1.0, True)],
@@ -420,7 +421,7 @@ def build(words, voice, music=None):
          [pin('O5', 'THE SCREENERS HOLD', S(28), W(28, 'defender') - 0.15, 'gold'), pin('X2', 'BEHIND TWO BODIES', W(28, 'defender'), t1, 'red')], maxv=0.4)
     t0, t1 = B(29), cut['ch9']
     rp = r3(Ee(29) + 0.6)
-    replay('08-replay', rp, t1, 'curl', 0.4, c['layup_in'] + 0.3, CAM_LOW, single=False)
+    replay('08-replay', rp, t1, 'curl', c['cut'] + 0.6, c['layup_in'] + 0.3, CAM_LOW, single=False)
     clip('08-finish', t0, rp, 'curl', [(t0, c['p_curl_c'] - 0.05), (W(29, 'two') - 0.1, c['p_curl_c'] + 0.1), (W(29, 'finish') + 0.3, c['layup_in'] + 0.2),
                                        (Ee(29) + 0.6, c['layup_in'] + 0.6)],
          [key(t0, CAM_R), key(Ee(29) + 0.6, CAM_R)],
@@ -449,7 +450,7 @@ def build(words, voice, music=None):
     item('badge', S(32) - 0.1, t1, text='SLOW MOTION · FRAME BY FRAME')
     t0, t1 = B(33), cut['ch10']
     rp = r3(Ee(33) + 0.7)
-    replay('09-replay', rp, t1, 'fade', 0.3, fd['shot_in'] + 0.3, CAM_LOW, double=False)
+    replay('09-replay', rp, t1, 'fade', fd['cut'], fd['shot_in'] + 0.3, CAM_LOW, double=False)
     clip('09-shot', t0, rp, 'fade', [(t0, fd['p_catch_c'] - 0.25), (W(33, 'Feet') - 0.1, fd['p_catch_c'] + 0.05), (W(33, 'three') + 0.4, fd['shot_in'] + 0.2),
                                      (Ee(33) + 0.7, fd['shot_in'] + 0.5)],
          [key(t0, CAM_L), key(Ee(33) + 0.7, CAM_L)],
@@ -479,7 +480,7 @@ def build(words, voice, music=None):
     item('badge', S(36) - 0.1, t1, text='SLOW MOTION · FRAME BY FRAME')
     t0, t1 = B(37), cut['ch11']
     rp = r3(Ee(37) + 0.8)
-    replay('10-replay', rp, t1, 'bd', 0.4, bd['layup_in'] + 0.3, CAM_LOW, double=False)
+    replay('10-replay', rp, t1, 'bd', bd['cut'] + 0.6, bd['layup_in'] + 0.3, CAM_LOW, double=False)
     clip('10-layup', t0, rp, 'bd', [(t0, bd['p_bd_c'] - 0.35), (W(37, 'Layup') + 0.5, bd['layup_in'] + 0.2), (Ee(37) + 0.8, bd['layup_in'] + 0.6)],
          [key(t0, CAM_L), key(Ee(37) + 0.8, CAM_L)],
          markers(t0, t1) + screens('bd', t0, t1, double=False) + passes('bd', t0, t1) + [ring('O2', S(37), Ee(37) + 0.7, GOLD, 1.0, True)],

@@ -1,0 +1,437 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -19.32,
+ "voice_in": {
+  "I": -24.9,
+  "LRA": 5.6,
+  "TP": -3.8
+ },
+ "voice_out": {
+  "I": -16.2,
+  "LRA": 5.2,
+  "TP": -2.0
+ },
+ "lines": [
+  {
+   "text": "The Floppy Action. One shooter, three screeners, and a decision he makes on the move.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.23,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.05
+  },
+  {
+   "text": "Great shooters are rarely open by accident. Somebody screens for them, and they know how to use it.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.15,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.24
+  },
+  {
+   "text": "The Floppy is a simple set, used from youth basketball to the EuroLeague. The shooter starts under the basket, and he chooses his side.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.9,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.41
+  },
+  {
+   "text": "In this lesson: the alignment, both sides, four cuts, the counters, and the mistakes that kill it.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.39,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.13
+  },
+  {
+   "text": "The idea is simple. The shooter's defender has to follow him through a crowd of bodies.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.02,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.3
+  },
+  {
+   "text": "One side has a single screen. The other side has a double screen. The defense does not know where he is going.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.51,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.24
+  },
+  {
+   "text": "And the shooter does not decide in advance. He reads his defender, before and during the screen.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.71,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.67
+  },
+  {
+   "text": "Here is the alignment. The point guard has the ball at the top of the key.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.91,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.61
+  },
+  {
+   "text": "The shooter starts under the basket. One screener on the left block.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.34,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.09
+  },
+  {
+   "text": "Two screeners side by side on the right: one on the block, one just above it.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.95,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.47
+  },
+  {
+   "text": "The wings are empty. That is where the shooter wants to catch.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.76,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.49
+  },
+  {
+   "text": "Example one. The single-screen side.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.48,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.17
+  },
+  {
+   "text": "The shooter walks his man toward the double screen. Then he changes direction, and comes back hard off the single.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.55,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.74
+  },
+  {
+   "text": "Shoulder to shoulder with the screener. The defender is stuck behind the screen.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.38,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.22
+  },
+  {
+   "text": "Feet set before the ball arrives. Catch, and shoot.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.93,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.98
+  },
+  {
+   "text": "Example two. The double-screen side.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.2,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.02
+  },
+  {
+   "text": "Two bodies make a wall. The defender has to go all the way around it.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.63,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.71
+  },
+  {
+   "text": "The screeners are still, with a wide base. The shooter runs tight to the screen, and pops out to the wing.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.74,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.42
+  },
+  {
+   "text": "Chest to the rim on the catch. Open shot.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.76,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.16
+  },
+  {
+   "text": "Now, the most important skill. Reading the defender.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.39,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.01
+  },
+  {
+   "text": "Before the screen, the shooter looks at him. Is he on my back, below the screen, or above it?",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.88,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.47
+  },
+  {
+   "text": "During the screen, he feels where the defender is. The defender's choice tells him which cut to make.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.04,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.69
+  },
+  {
+   "text": "Stuck behind the screen: straight cut. Chasing: curl. Cheating under: fade. Locking the top: backdoor.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.51,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.41
+  },
+  {
+   "text": "The straight cut. The defender is late, trapped behind the screen.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.26,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.18
+  },
+  {
+   "text": "The shooter comes off the screen in a straight line to the wing, and turns his chest to the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.91,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.4
+  },
+  {
+   "text": "Change of pace. Slow into the screen, fast out of it.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.35,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.84
+  },
+  {
+   "text": "The curl. This defender chases, right on the shooter's hip.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.59,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.34
+  },
+  {
+   "text": "If the shooter pops to the wing, the defender is still with him. So he curls tight around the screener, toward the basket.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.2,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.06
+  },
+  {
+   "text": "The screeners hold. The defender is stuck behind two bodies.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.78,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.26
+  },
+  {
+   "text": "Catch on the move, two steps, finish at the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -16.96,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.92
+  },
+  {
+   "text": "The fade. This time, the defender anticipates the curl, and cuts under the screen.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.47,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.34
+  },
+  {
+   "text": "Now the space is behind the screen, not in front of it.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.62,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.34
+  },
+  {
+   "text": "The shooter fades away to the corner. The screener turns, and walls off the defender.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.74,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.53
+  },
+  {
+   "text": "A long pass. Feet set. Open three.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -16.95,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.82
+  },
+  {
+   "text": "The backdoor counter. The defender locks the top side, between the shooter and the ball.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.71,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.54
+  },
+  {
+   "text": "He takes away the wing. But he gives up the basket.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.44,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.17
+  },
+  {
+   "text": "The shooter plants his outside foot, and cuts back to the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.58,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.61
+  },
+  {
+   "text": "The pass goes over the top. Layup.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -16.59,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.99
+  },
+  {
+   "text": "When the shooter is covered, the play is not over.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.21,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.19
+  },
+  {
+   "text": "Here, the defense switches. Now a big defender is guarding the shooter.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.69,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.36
+  },
+  {
+   "text": "He catches, and attacks the slower defender off the dribble, all the way to the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -16.76,
+   "gain_db": 0.0,
+   "level_out_rel_db": 2.1
+  },
+  {
+   "text": "Here, the screener's defender steps in to stop the curl.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.5,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.21
+  },
+  {
+   "text": "So the screener pops out. One pass, open shot. The first option is gone. The second one is open.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.81,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.27
+  },
+  {
+   "text": "Leaving too early. The screen is not set, and the defender is still attached. Wait for the screener, then go.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.69,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.33
+  },
+  {
+   "text": "Poor screen angles. The screener faces the wrong way, and the defender slides through. Screen his body, with your back to where the shooter is going.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.29,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.09
+  },
+  {
+   "text": "Cutting too far from the screener. The defender goes through the gap. Run shoulder to shoulder.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.71,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.4
+  },
+  {
+   "text": "Predetermining the cut. He curls into a defender who already went under. Read him, and fade.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.73,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.33
+  },
+  {
+   "text": "Receiving with poor body orientation. He catches drifting, and the closeout arrives. Feet set, chest to the rim, before the catch.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.59,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.34
+  },
+  {
+   "text": "Forcing the shot. The defender is there. Do not force it. Make the extra pass to the open screener.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.76,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.48
+  },
+  {
+   "text": "Two sides, four cuts, one shooter who reads.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.92,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.32
+  },
+  {
+   "text": "Wait for the screen. Run shoulder to shoulder. Change pace. Read the defender, before and during the screen. Catch ready. And take what the defense gives you.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.44,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.14
+  },
+  {
+   "text": "E2A Learn. More than a game.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.0,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.38
+  }
+ ],
+ "mix": {
+  "I": -14.5,
+  "LRA": 9.9,
+  "TP": -1.5
+ }
+}
