@@ -44,7 +44,7 @@ def catch_x(p, x, frm, t0, t1):
 
 LINEUP_5OUT = {'O1': 'TOP', 'O2': 'R_WING', 'O3': 'L_WING', 'O4': 'R_CORNER', 'O5': 'L_CORNER'}
 # ball at the top: both top defenders SHOW on the ball (closer than the shared kit's neutral TOP picture)
-TOP2 = {**zone_spots('TOP'), 'X1': (-1.15, 7.5), 'X2': (1.15, 7.5)}
+TOP2 = {**zone_spots('TOP'), 'X1': (-1.0, 7.3), 'X2': (1.0, 7.3)}   # 9 Dec: 1 m off the top->wing pass lanes (ball-contact audit)
 WING_SET = {'O1': 'TOP', 'O2': 'R_WING', 'O3': 'L_WING', 'O4': 'L_ELBOW', 'O5': 'R_SHORT'}
 
 
@@ -129,7 +129,7 @@ def action(pid, title, good):
     c = p.pass_('O2', 'O1', 0.6, mark='p_rev1')
     p.zone(0.6, {**TOP2, 'X5': (0.4, 2.7)}, catch=c)
     # the screener steps into the top defender's path to the left wing
-    p.move('O4', 0.9, [(-2.85, 6.45)], 'jog', tag='screen')
+    p.move('O4', 0.9, [(-2.85, 6.2)], 'jog', tag='screen')
     p.mark('screen', 1.3)
     # the cutter runs the baseline from the right short corner to the left block
     tcut = 1.0 if good else 2.75
@@ -139,7 +139,7 @@ def action(pid, title, good):
     c2 = p.pass_('O1', 'O3', t, mark='p_rev2')
     if good:
         # X1 goes over the screen and arrives short, hands high; X3 low wing; X5 bumps the cutter; X4 to the rim
-        p.move('X1', r3(max(t + 0.08, p.m['X1'].t + 0.002)), [(-2.6, 7.35), (-3.7, 7.0), (-4.2, 6.35)], 'run', tag='zone')
+        p.move('X1', r3(max(t + 0.25, p.m['X1'].t + 0.002)), [(-2.4, 7.05), (-3.5, 6.72), (-4.2, 6.3)], 'run', tag='zone')   # 9 Dec: under the reversal lane
         p.zone(t, {'X2': (-0.55, 6.3), 'X3': (-4.1, 2.8), 'X4': (1.2, 2.35)}, catch=c2, only={'X2', 'X3', 'X4'})
         p.zone(t - 0.05, {'X5': (-1.55, 1.75)}, only={'X5'}, react={'X5': 0.0}, kinds={'X5': 'run'})
         p.act('X1', {'type': 'closeout', 'face': 'O3', 'from': r3(p.m['X1'].t - 0.45), 'to': r3(p.m['X1'].t + 1.2)})
@@ -192,10 +192,13 @@ def rebound(pid, title, good):
         # outlet and run
         p.move('X1', r3(catch + 0.1), [(-4.4, 7.6)], 'run', tag='outlet')
         t_out = r3(max(catch + 1.0, p.m['X1'].t - 0.2))
-        c = p.pass_('X3', 'X1', t_out, mark='p_outlet')
+        # 9 Dec (ball-contact audit): chin, pivot to the outside, two-hand OVERHEAD outlet over the crashers' heads
+        c = p.pass_('X3', 'X1', t_out, style='overhead', arc=2.9, mark='p_outlet')
         catch_x(p, 'X1', 'X3', t_out, c)
         p.dribble('X1', r3(c + 0.15), r3(c + 2.1), [(-3.6, 10.2), (-2.6, 12.9)], kind='jog', mark='run')
-        for o, q in (('O3', (-3.3, 6.5)), ('O4', (-0.8, 7.0)), ('O5', (4.6, 5.0)), ('O1', (0.0, 11.6)), ('O2', (3.8, 9.4))):
+        # the crashers sprint back through the middle (the weak-side wing runs inside the outlet lane, not across it)
+        p.move('O3', r3(catch + 0.3), [(-2.2, 5.0), (-1.6, 7.4)], 'jog', tag='back')
+        for o, q in (('O4', (-0.4, 7.9)), ('O5', (4.6, 5.0)), ('O1', (0.0, 11.6)), ('O2', (3.8, 9.4))):
             p.move(o, r3(catch + 0.3), [q], 'jog', tag='back')
         for x, q in (('X3', (-2.4, 6.0)), ('X5', (-0.4, 6.4)), ('X4', (1.6, 6.6)), ('X2', (3.0, 9.8))):
             p.move(x, r3(max(p.m[x].t, c + 0.2)), [q], 'jog', tag='run')
@@ -227,7 +230,7 @@ def double():
     p = Play('e2al2-m-double', 'E2AL-002 ch7 mistake: two defenders on the same player', concept='e2a-learn-defense')
     p.start(LINEUP_5OUT, TOP2)
     c = p.pass_('O1', 'O2', 0.7, mark='p_wing')
-    p.zone(0.7, {**zone_spots('R_WING'), 'X4': (4.75, 5.15)}, catch=c, onball='X2', kinds={'X4': 'run'})
+    p.zone(0.7, {**zone_spots('R_WING'), 'X4': (4.5, 5.2)}, catch=c, onball='X2', kinds={'X4': 'run'})   # 9 Dec: off the wing->corner lane
     p.mark('double', c + 0.6)
     t = r3(c + 1.1)
     c2 = p.pass_('O2', 'O4', t, mark='p_corner')
@@ -268,13 +271,13 @@ def full():
     p.move('O4', r3(c + 0.2), [(-1.2, 5.3), (-0.25, 4.95)], 'cut', tag='flash')
     t = r3(p.m['O4'].t - 0.3)
     c = p.pass_('O3', 'O4', t, mark='p_hp')
-    p.zone(t, {'X5': (-0.25, 3.95), 'X3': (-2.35, 2.0), 'X4': (0.95, 2.05), 'X2': (0.8, 6.05), 'X1': (-3.55, 6.25)},
+    p.zone(t, {'X5': (-0.25, 3.95), 'X3': (-1.85, 2.0), 'X4': (0.95, 2.05), 'X2': (0.8, 6.05), 'X1': (-3.55, 6.25)},
            catch=c, onball='X5', kinds={'X5': 'closeout'}, react={'X5': 0.08})
     p.mark('stepup', t)
     # high post -> short corner: X3 meets the catch, X5 recovers, X4 to the rim; the right wing drifts to the corner
     t = r3(c + 1.15)
     c = p.pass_('O4', 'O5', t, style='bounce', mark='p_sc')
-    p.zone(t, {**zone_spots('L_SHORT'), 'X3': (-3.35, 0.85), 'X2': (0.7, 5.9), 'X1': (-3.1, 5.6)}, catch=c, onball='X3', react={'X3': 0.08, 'X5': 0.1})
+    p.zone(t, {**zone_spots('L_SHORT'), 'X3': (-3.2, 0.6), 'X2': (0.7, 5.9), 'X1': (-3.1, 5.6)}, catch=c, onball='X3', react={'X3': 0.1, 'X5': 0.1})
     p.move('O4', r3(t + 0.25), [(1.0, 4.9), (2.0, 6.3)], 'jog')
     p.move('O2', r3(t + 0.1), [(6.2, 3.6), (6.85, 1.3)], 'jog', tag='drift')
     # kick out to the left wing

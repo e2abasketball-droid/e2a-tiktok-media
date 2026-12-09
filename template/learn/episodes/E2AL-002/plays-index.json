@@ -97,7 +97,7 @@
  },
  "e2al2-reb": {
   "title": "E2AL-002 ch6: find a body, box out, rebound, outlet",
-  "duration": 8.697,
+  "duration": 8.954,
   "marks": {
    "start": 0.0,
    "shot": 0.9,
@@ -105,9 +105,9 @@
    "find": 1.02,
    "reb": 2.75,
    "p_outlet": 4.268,
-   "p_outlet_c": 5.085,
-   "run": 5.235,
-   "end": 8.697
+   "p_outlet_c": 5.342,
+   "run": 5.492,
+   "end": 8.954
   }
  },
  "e2al2-m-nobox": {
