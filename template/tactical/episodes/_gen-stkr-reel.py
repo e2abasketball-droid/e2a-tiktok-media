@@ -186,7 +186,7 @@ def prev(ids, at, t1, fr, to):
     return {'type': 'prevMarks', 'ids': ids, 'at': r3(at), 't1': r3(t1), 'from': r3(fr), 'to': r3(to)}
 
 
-def dual(fr, to, at=None, resolve=None, resolve_at=None, prev_t=None, measure=False, zones=True):
+def dual(fr, to, at=None, resolve=None, resolve_at=None, prev_t=None, measure=False, zones=True, fin=None, fout=None):
     """E2A DYNAMIC DUAL THREAT SYSTEM (src/t3d/dualthreat3d.tsx): X2 between the roller (O5) and the shooter (O2)"""
     o = {'type': 'dualThreat', 'defender': 'X2', 'roller': 'O5', 'shooter': 'O2', 'others': ['X1', 'X5'], 'from': r3(fr), 'to': r3(to),
          'at': at or {'roller': 0.0, 'shooter': 0.25, 'def': 0.5, 'links': 0.65}, 'zones': zones}
@@ -196,6 +196,10 @@ def dual(fr, to, at=None, resolve=None, resolve_at=None, prev_t=None, measure=Fa
         o['prevT'] = r3(prev_t)
     if measure:
         o['measure'] = True
+    if fin is not None:
+        o['fin'] = fin
+    if fout is not None:
+        o['fout'] = fout             # 0 = continuous across a cut (no blink)
     return o
 
 
@@ -292,17 +296,17 @@ def build(words, voice, cam='B', hook='A', hook_words=None):
     rm = [[0, p_u], [d, p_r]]
     t_rim, t_sho = L('roll', 5, 'roll'), L('roll', 8, 'roll')
     camR = tmc('three', rm, 0.0, d, lambda pt: (ALL, RIM3[:1]), YAW, PITCH, FOV)
-    camR = camR[:-1] + [key(d, cam_dec)]
+    camR = [k for k in camR[:-1] if k['at'] < d - 0.85] + [key(d - 0.6, cam_dec, 'inOut'), key(d, cam_dec)]   # settle on the master frame before the cut
     add('roll', '05 ROLL + LIFT simultaneous: two threats appear together', 'three', rm, camR,
         [yel('O5', MA['roll'], DEC + 0.3, 0.0, d, 1.2), yel('O2', MA['lift'], DEC + 0.3, 0.0, d, 1.2),
-         dual(t_rim - 0.2, d, at={'roller': 0.0, 'shooter': t_sho - t_rim + 0.1, 'def': 99, 'links': 99})],
+         dual(t_rim - 0.2, d, at={'roller': 0.0, 'shooter': t_sho - t_rim + 0.1, 'def': 99, 'links': 99}, fout=0)],
         [lab('TWO THREATS', t_sho - 0.1, d, 60)], lo=0.15,
         req={'ids': ALL, 'from': 0.0, 'to': d, 'rim': True})
     # ------------------------------------------------ THE DILEMMA: X2 between both (ultra slow, same frame, no cut on the decision)
     d = dur['watch']
     rm = [[0, p_r], [d, DEC]]
     add('watch', '06 DILEMMA: X2 red ring + two dotted responsibility lines (roller / shooter)', 'three', rm, [key(0, cam_dec), key(d, cam_dec)],
-        [dual(0.0, d, at={'roller': 0.0, 'shooter': 0.0, 'def': 0.15, 'links': 0.4})],
+        [dual(0.0, d, at={'roller': -1.0, 'shooter': -1.0, 'def': 0.15, 'links': 0.4}, fin=0, fout=0)],
         [lab('ONE DEFENSIVE DECISION', 0.35, d, 56)], lo=0.05,
         req={'ids': ALL, 'from': 0.0, 'to': d, 'rim': True})
     # ------------------------------------------------ READ A: he helps -> responsibility transfer -> space -> pass -> three
@@ -314,7 +318,7 @@ def build(words, voice, cam='B', hook='A', hook_words=None):
     camA = [key(0, cam_dec)] + camA[1:]
     add('r1', '07 READ A: X2 HELPS (previous spot) -> shooter space -> pass window -> catch & shoot, rim in frame -> +3 after the make',
         'three', rm, camA,
-        [dual(0.0, t_ca, at={'roller': 0.0, 'shooter': 0.0, 'def': 0.0, 'links': 0.0}, resolve='roll', resolve_at=0.12, prev_t=DEC),
+        [dual(0.0, t_ca, at={'roller': -1.0, 'shooter': -1.0, 'def': -1.0, 'links': -1.0}, resolve='roll', resolve_at=0.12, prev_t=DEC, fin=0),
          dual(t_ca - 0.05, t_rl + 0.35, at={'roller': 99, 'shooter': 0.0, 'def': 99, 'links': 99}, measure=True),
          pdash('O1', 'O2', MA['pass'], MA['catch'], t_pa - 0.3, t_ca + 0.35),
          dred('X2', MA['x2close'], MA['release'], t_pa, t_rl + 0.3, 0.9)],
