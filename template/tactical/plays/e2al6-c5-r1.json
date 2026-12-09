@@ -5582,7 +5582,8 @@
    "player": "O2",
    "from": 7.265,
    "to": 8.835,
-   "dribble": true
+   "dribble": true,
+   "hand": -1
   },
   {
    "type": "hold",
@@ -6262,5 +6263,6 @@
  "pbMeta": {
   "inbound": true,
   "ballReady": 0.0
- }
+ },
+ "dribbleGuard": true
 }

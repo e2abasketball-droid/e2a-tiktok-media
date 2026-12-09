@@ -137,12 +137,17 @@ class MPlay(Play):
         self.m[pid].hold(t)
 
     # ---------------------------------------------------------------- ball
-    def dribble_to(self, t, pid=None):
-        """the holder keeps a live dribble until t (moving or not)"""
+    def dribble_to(self, t, pid=None, hand=None):
+        """the holder keeps a live dribble until t (moving or not); hand -1/+1 fixes the hand (auto rules leave it)"""
         pid = pid or self.holder
         assert pid == self.holder
         if t > self.tb + 1e-6:
-            self.ball.append({'type': 'hold', 'player': pid, 'from': r3(self.tb), 'to': r3(t), 'dribble': True})
+            ev = {'type': 'hold', 'player': pid, 'from': r3(self.tb), 'to': r3(t), 'dribble': True}
+            if hand in (1, -1):
+                ev.update(hand=hand, handSet=True)
+            elif hand == 'engine':  # keep the engine's classic (unhanded) dribble, no auto hand / crossover
+                ev.update(handSet=True)
+            self.ball.append(ev)
             self.dribbles.append((pid, r3(self.tb), r3(t)))
             self.tb = t
 
@@ -190,6 +195,19 @@ class MPlay(Play):
     def to_dict(self):
         d = super().to_dict()
         d.pop('zone', None)
+        if getattr(self, 'shot_ready', False):
+            d['shotReady'] = True  # engine opt-in (2026-12-09): catch-and-shoot receivers catch facing the rim
+            # V3.3 bodies take their facing from the actions: a catch-and-shoot receiver faces the RIM from 0.3 s before
+            # the catch to the release (owner review E2AL-003 2:26: caught with his back to the rim, turned while shooting)
+            ev = d['ball']
+            for i, e in enumerate(ev):
+                if e['type'] != 'pass':
+                    continue
+                j = i + 1
+                while j < len(ev) and ev[j]['type'] == 'hold' and ev[j]['player'] == e['to'] and not ev[j].get('dribble'):
+                    j += 1
+                if j > i + 1 and j < len(ev) and ev[j]['type'] == 'shot' and ev[j]['player'] == e['to']:
+                    d['actions'].setdefault(e['to'], []).append({'type': 'shotready', 'face': 'rim', 'from': r3(e['t1'] - 0.3), 'to': r3(ev[j]['t0'])})
         d['source'] = 'E2A Learn original teaching play (learn/lib/mankit.py); man-to-man, FIBA half court.'
         names = {'O1': 'Ball handler', 'O2': 'Back screener', 'O3': 'Ball-side corner', 'O4': 'Weak-side corner', 'O5': 'Screener / roller'}
         for p in d['players']:

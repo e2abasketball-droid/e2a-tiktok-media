@@ -3330,5 +3330,6 @@
  "pbMeta": {
   "inbound": true,
   "ballReady": 0.0
- }
+ },
+ "dribbleGuard": true
 }

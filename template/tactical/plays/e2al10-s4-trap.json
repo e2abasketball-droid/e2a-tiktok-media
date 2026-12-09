@@ -5559,5 +5559,6 @@
    "X4": "second line left: lanes, sideline trap",
    "X5": "safety: long pass and the basket"
   }
- }
+ },
+ "dribbleGuard": true
 }

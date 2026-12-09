@@ -4707,7 +4707,8 @@
    "player": "O2",
    "from": 5.549,
    "to": 7.14,
-   "dribble": true
+   "dribble": true,
+   "hand": -1
   },
   {
    "type": "hold",
@@ -5373,5 +5374,6 @@
   "inbound": true,
   "ballReady": 0.0,
   "endsInBackcourt": true
- }
+ },
+ "dribbleGuard": true
 }

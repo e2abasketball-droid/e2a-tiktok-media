@@ -1,7 +1,7 @@
 {
  "e2al3-r1": {
   "title": "E2AL-003 read 1: X2 stays home, nobody takes the roll -> pass to the roller",
-  "duration": 6.361,
+  "duration": 5.815,
   "marks": {
    "start": 0.0,
    "ballscreen": 0.94,
@@ -14,17 +14,17 @@
    "roll": 1.4,
    "pop": 2.05,
    "p_roll": 2.55,
-   "p_roll_c": 3.17,
-   "layup": 4.761,
-   "layup_in": 5.161,
-   "gather": 4.163,
-   "end": 6.361
+   "p_roll_c": 3.27,
+   "layup": 4.215,
+   "layup_in": 4.615,
+   "gather": 3.617,
+   "end": 5.815
   },
   "read": 1
  },
  "e2al3-r2": {
   "title": "E2AL-003 read 2: X2 leaves to stop the roll -> O2 pops for the three",
-  "duration": 6.534,
+  "duration": 6.57,
   "marks": {
    "start": 0.0,
    "ballscreen": 0.94,
@@ -37,11 +37,11 @@
    "roll": 1.4,
    "tag": 1.95,
    "pop": 2.05,
-   "p_pop": 3.05,
-   "p_pop_c": 3.764,
-   "shot": 4.264,
-   "shot_in": 5.334,
-   "end": 6.534
+   "p_pop": 3.35,
+   "p_pop_c": 3.85,
+   "shot": 4.3,
+   "shot_in": 5.37,
+   "end": 6.57
   },
   "read": 2
  },
@@ -112,8 +112,8 @@
   }
  },
  "e2al3-c5-drop": {
-  "title": "E2AL-003 ch5: deep drop, the back screen pins X5 where he wants to stand, roller catches in front of the rim",
-  "duration": 6.231,
+  "title": "E2AL-003 ch5: deep drop, the back screen traps X5 above it, lob behind the screener, roller finishes",
+  "duration": 5.848,
   "marks": {
    "start": 0.0,
    "ballscreen": 0.94,
@@ -125,11 +125,11 @@
    "roll": 1.4,
    "open": 2.3,
    "p_roll": 2.55,
-   "p_roll_c": 3.196,
-   "layup": 4.631,
-   "layup_in": 5.031,
-   "gather": 4.033,
-   "end": 6.231
+   "p_roll_c": 3.33,
+   "layup": 4.248,
+   "layup_in": 4.648,
+   "gather": 3.65,
+   "end": 5.848
   }
  },
  "e2al3-c5-switch": {
@@ -153,34 +153,34 @@
  },
  "e2al3-c5-slip": {
   "title": "E2AL-003 ch5: early switch, the screener slips before contact and dives",
-  "duration": 5.269,
+  "duration": 4.688,
   "marks": {
    "start": 0.0,
    "slip": 0.85,
-   "p_slip": 1.3,
-   "p_slip_c": 1.985,
-   "layup": 3.669,
-   "layup_in": 4.069,
-   "gather": 3.071,
-   "end": 5.269
+   "p_slip": 1.45,
+   "p_slip_c": 2.17,
+   "layup": 3.088,
+   "layup_in": 3.488,
+   "gather": 2.49,
+   "end": 4.688
   }
  },
  "e2al3-c5-hedge": {
   "title": "E2AL-003 ch5: hedge, pass behind it to the short roll, 4 v 3, the roller scores from the middle",
-  "duration": 5.72,
+  "duration": 5.77,
   "marks": {
    "start": 0.0,
    "ballscreen": 0.94,
    "ballscreen_hit": 1.22,
-   "backscreen": 2.0,
-   "backscreen_hit": 2.4,
+   "backscreen": 2.1,
+   "backscreen_hit": 2.5,
    "hedge": 1.15,
    "shortroll": 1.6,
    "p_short": 2.05,
    "p_short_c": 2.67,
-   "shot": 3.6,
-   "shot_in": 4.52,
-   "end": 5.72
+   "shot": 3.65,
+   "shot_in": 4.57,
+   "end": 5.77
   }
  },
  "e2al3-c6-help": {
@@ -264,7 +264,7 @@
    "roll": 1.4,
    "pop": 2.05,
    "p_bad": 2.6,
-   "p_bad_c": 3.24,
+   "p_bad_c": 3.232,
    "help": 2.3,
    "end": 5.4
   }
@@ -296,7 +296,7 @@
  },
  "e2al3-g1": {
   "title": "E2AL-003 ch8 possession 1 (drop): X2 leaves to stop the roll, O2 pops, three",
-  "duration": 9.134,
+  "duration": 9.17,
   "marks": {
    "start": 0.0,
    "action": 2.6,
@@ -310,11 +310,11 @@
    "roll": 4.0,
    "pop": 4.65,
    "tag": 4.55,
-   "p_pop": 5.65,
-   "p_pop_c": 6.364,
-   "shot": 6.864,
-   "shot_in": 7.934,
-   "end": 9.134
+   "p_pop": 5.95,
+   "p_pop_c": 6.45,
+   "shot": 6.9,
+   "shot_in": 7.97,
+   "end": 9.17
   },
   "game": 1
  },
@@ -341,24 +341,24 @@
  },
  "e2al3-g3": {
   "title": "E2AL-003 ch8 possession 3 (hedge): short roll, the weak-side defender steps up, kick to the corner three",
-  "duration": 9.732,
+  "duration": 10.1,
   "marks": {
    "start": 0.0,
    "action": 2.6,
    "ballscreen": 3.54,
    "ballscreen_hit": 3.82,
-   "backscreen": 4.6,
-   "backscreen_hit": 5.0,
+   "backscreen": 4.7,
+   "backscreen_hit": 5.1,
    "hedge": 3.75,
    "shortroll": 4.2,
    "p_short": 4.65,
    "p_short_c": 5.27,
    "p_corner": 6.1,
-   "p_corner_c": 7.012,
-   "shot": 7.462,
-   "shot_in": 8.532,
+   "p_corner_c": 7.38,
+   "shot": 7.83,
+   "shot_in": 8.9,
    "stepup": 5.85,
-   "end": 9.732
+   "end": 10.1
   },
   "game": 3
  }

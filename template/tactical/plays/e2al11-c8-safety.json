@@ -6446,7 +6446,8 @@
    "player": "O2",
    "from": 8.992,
    "to": 10.206,
-   "dribble": true
+   "dribble": true,
+   "hand": -1
   },
   {
    "type": "hold",
@@ -7279,5 +7280,6 @@
     "def": 1
    }
   ]
- }
+ },
+ "dribbleGuard": true
 }

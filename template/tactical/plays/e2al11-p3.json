@@ -8171,7 +8171,8 @@
    "player": "O3",
    "from": 4.228,
    "to": 6.715,
-   "dribble": true
+   "dribble": true,
+   "hand": -1
   },
   {
    "type": "hold",
@@ -8824,5 +8825,6 @@
  "pbMeta": {
   "inbound": true,
   "ballReady": 0.0
- }
+ },
+ "dribbleGuard": true
 }

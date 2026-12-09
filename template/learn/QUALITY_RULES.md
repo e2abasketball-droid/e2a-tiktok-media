@@ -1,0 +1,61 @@
+# E2A Learn — reglas de calidad del balón, la táctica y la edición
+
+Origen: revisión del propietario de E2AL-003 *Spain Pick and Roll* (9 dic 2026), sumada a las de E2AL-001 y E2AL-002.
+Cada regla tiene un **detector** (auditoría que encuentra el error y no edita nada) y una **prevención** (la opción
+opt-in que lo evita al generar la jugada). Ninguna cambia los valores por defecto del motor: los vídeos ya terminados
+se renderizan exactamente igual.
+
+## Errores encontrados en V1 y su causa
+
+| Minuto V1 | Error visto | Causa real | Arreglo |
+|---|---|---|---|
+| 0:44, 0:48, 2:18 | el balón se escapa de las manos al recibir; avanza sin botar | el bote empezaba **en el mismo fotograma de la recepción**: el balón tocaba el suelo 0,25 s después del contacto, detrás del cuerpo que todavía giraba. Además `layup()` frenaba a un receptor que venía corriendo (límite de aceleración desde parado) y le metía un "bote" de 1 s sobre 1,2 m | `secure_catches` + aproximación en carrera |
+| 2:26 | recibe de espaldas al aro y tira girando | el tirador del pop llegaba a su sitio **después** del pase, corriendo hacia fuera (de espaldas al aro: −150°) | llega asentado antes del pase; acción `shotready` (cara al aro); a la suelta queda a 8° |
+| 2:54 | el pase atraviesa a un compañero; la zona está saturada | pase picado a través del bloqueador; el bloqueador, su defensor y el rodador a menos de 1,6 m | rediseño: X5 atrapado por encima del bloqueo, pase **bombeado** a la espalda del bloqueador, rodador por la mitad izquierda (≥ 1,4 m del bloqueo) |
+| 3:12 | recepción y bandeja sin control | bote en la recepción (como 0:44) y el plano se cortaba en la suelta | recepción asegurada; el plano llega hasta la canasta |
+| 3:17 | pase al *slip* | pase picado largo | **bombeado** con carga por encima de la cabeza (recoge el bote antes de lanzar) |
+| 3:26, cap. 8 | *short roll* demasiado cerca de la ayuda | recepción en x = −0,15 m, a 1,2–1,4 m de X2 | *short roll* en la mitad derecha (x ≈ +0,75 m); la ayuda a ≥ 2 m; el bloqueo de O2 fuera de la trayectoria del bombeado |
+| cap. 7 | errores poco identificables sin audio | solo un badge pequeño "MISTAKE" | sello `verdict` grande: **MISTAKE #1–#8** (rojo, ✕) y **CORRECT EXECUTION** (dorado, ✓) |
+| varios | mano de bote del lado del defensor | sin regla de mano | mano protectora + **cruce** cuando el defensor cambia de lado (bloqueo directo) |
+
+## Reglas (detector → prevención)
+
+1. **Nadie bota en el fotograma de la recepción.** `ballhandling_audit.py` regla **CATCH** →
+   `playkit.secure_catches()` (opt-in `play.secure_catch = SECURE_CATCH`): 0,3 s con el balón en las dos manos
+   (bolsillo del pecho) y luego el bote, que el motor saca desde el bolsillo por delante del tronco.
+2. **Recepción en carrera → bandeja:** gather + 2 pasos; recepción → despegue ≤ 2,4 m sin bote (regla **LAYUP**).
+   Con `secure_catch`, `layup()` mantiene la velocidad del receptor (curva de Bézier con la tangente de la carrera:
+   sin frenazo ni pico de aceleración) y solo bota si de verdad hace falta.
+3. **Recepción en movimiento → bote:** el balón sale antes del segundo paso (≤ 0,9 m, FIBA 25.2.1) (regla **TRAVEL**).
+4. **Mano protectora** (regla **HAND**, ahora con cruces): `playkit.auto_cross()` empieza el bote con la mano contraria
+   al defensor y cruza cuando el defensor cambia de lado; `dribble_to(t, hand=±1)` la fija a mano y `hand='engine'`
+   deja el bote clásico (cuando el cuerpo gira mucho, el bote "con mano" sigue al giro y latiguea).
+5. **Tirador listo:** recibe un *catch-and-shoot* mirando al aro. `mankit` (`p.shot_ready = True`) añade la acción
+   `shotready` (cara al aro) de 0,3 s antes de la recepción a la suelta; el motor 2D tiene la misma opción
+   (`play.shotReady`). El tirador debe **llegar parado** a su sitio antes del pase.
+6. **Ningún pase atraviesa un cuerpo.** `ball_contact_audit.mts` (de E2AL-002): CONTACT / INTERCEPT = error;
+   NEAR por encima de 2,4 m = bombeado legítimo. Si el pase cruza a un jugador: bombeado (`style='overhead'`,
+   `arc` 3,0–3,4, con recogida antes de lanzar) o mover al jugador, nunca "picado a través".
+7. **Spacing ofensivo.** `learn/tools/spacing_audit.py` (nuevo): **CLOSE** (dos atacantes < 2 m durante ≥ 0,3 s fuera
+   de un bloqueo), **PAINT** (≥ 3 atacantes en la zona ≥ 0,4 s), **CROWD** (en la recepción, un segundo defensor
+   —no el suyo, contando los cambios— a < 1,6 m). En V1 marcaba exactamente drop, hedge y g3; en V2, 0 en las
+   jugadas correctas (solo en los errores que se enseñan a propósito).
+8. **Errores enseñados sin errores de animación.** Un "pase forzado" es una **intercepción** (el defensor recibe),
+   no un balón que atraviesa al defensor.
+9. **Common Mistakes:** `verdict` `MISTAKE #N` al empezar cada error y `CORRECT EXECUTION` al empezar la solución,
+   sin pausas añadidas; se entiende sin audio.
+10. **Cada plano de finalización llega hasta la canasta** (el balón entra antes del corte).
+
+## Cómo comprobar una jugada nueva
+
+```bash
+python3 learn/tools/ballhandling_audit.py tactical/plays/<ep>-*.json   # CATCH TRAVEL HAND SHORT LAYUP POCKET
+npx tsx learn/tools/ball_contact_audit.mts tactical/plays/<ep>-*.json   # balón contra los 10 jugadores
+python3 learn/tools/spacing_audit.py tactical/plays/<ep>-*.json         # CLOSE PAINT CROWD
+python3 learn/lib/validate_man.py tactical/plays/<ep>-*.json            # (hombre a hombre) bloqueos, defensa activa
+npx tsx scripts/test-play.mts tactical/plays/<ep>-*.json                # motor: velocidades, carriles, tiros abiertos
+npx tsx learn/tools/closeup.mts <props> <out> <shot> <player> vt0 vt1   # fotos en primer plano para revisar a ojo
+```
+
+Resultado E2AL-003 V2: ball-handling 0/20, contacto 0 CONTACT/INTERCEPT, man 259/259, motor 283/285 (los dos
+fallos son los errores enseñados: bloqueo en movimiento y pase interceptado).

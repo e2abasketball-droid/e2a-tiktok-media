@@ -2195,7 +2195,8 @@
    "player": "O1",
    "from": 2.799,
    "to": 4.256,
-   "dribble": true
+   "dribble": true,
+   "hand": -1
   },
   {
    "type": "hold",
@@ -2604,5 +2605,6 @@
    "X4": "middle lane, up-the-line pass",
    "X5": "safety, long pass and the basket"
   }
- }
+ },
+ "dribbleGuard": true
 }

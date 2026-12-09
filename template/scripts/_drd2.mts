@@ -1,0 +1,13 @@
+import fs from 'node:fs';
+await import(process.cwd() + '/src/t3d/rig.ts');
+const {ballV33, resetV33Caches, motionV33} = await import(process.cwd() + '/src/t3d/realism-v3-3/motion33.ts');
+const {PLAYER3D_V32} = await import(process.cwd() + '/src/t3d/realism-v3-2/index.ts');
+const play = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
+const id = process.argv[3]; const a = +process.argv[4], b = +process.argv[5];
+resetV33Caches();
+const rig = PLAYER3D_V32[id.startsWith('X') ? 'def' : 'off'].rig;
+const m = motionV33(play, id, a, rig);
+console.log('arms', JSON.stringify(m?.clip?.arms?.filter((k: any) => k.t > a - 1 && k.t < b + 0.5)));
+const zs = [];
+for (let t = a; t <= b; t += 0.05) zs.push(ballV33(play, t)[2].toFixed(2));
+console.log(zs.join(' '));

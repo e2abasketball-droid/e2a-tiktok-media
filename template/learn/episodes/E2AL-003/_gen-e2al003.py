@@ -404,13 +404,14 @@ def build(words, voice, music=None):
     t1 = cut['c5-switch']
     md = M['c5-drop']
     rm = RM('c5-drop', t0, 0.0).hold(W(29, 'sits') - 0.3).reach(W(29, 'hits') + 0.1, md['backscreen_hit'], 0.75).reach(W(29, 'catches') + 0.3, md['p_roll_c'], 0.8) \
-        .hold(S(30) - 0.1).reach(W(30, 'pulls') - 0.1, md['p_roll_c'] + 0.0002, 0.1).play(t1, 0.08)
+        .reach(S(30) - 0.1, md['layup_in'] + 0.15, 0.85).hold(t1)  # V2: the finish is shown (lob -> catch -> two steps -> layup)
     add('05-drop', t0, 'c5-drop', rm, still(CAM_MAIN, t0, t1),
-        markers(t0, t1) + [ring('X5', W(29, 'sits') - 0.2, W(29, 'hits') + 0.6, WHITE, 0.95), space(0.3, 2.4, W(29, 'sits'), W(29, 'hits'), 1.0, None, 0, WHITE),
+        markers(t0, t1) + [ring('X5', W(29, 'sits') - 0.2, W(29, 'hits') + 0.6, WHITE, 0.95), space(-0.6, 2.9, W(29, 'sits'), W(29, 'hits'), 1.0, None, 0, WHITE),
                            scr('c5-drop', 'O2', 'X5', md['backscreen_hit'], W(29, 'back') - 0.2, S(30)), route('O5', 1.4, 3.3, W(29, 'hits'), S(30))]
         + passes('c5-drop', 0, 99, W(29, 'hits'), S(30))
-        + [space(2.6, 6.7, W(30, 'pulls') - 0.2, t1, 0.9), ghost('O2', [(0.6, 3.95), (0.3, 5.6), (-0.9, 7.4), (-1.6, 8.3)], W(30, 'pops') - 0.2, t1, GOLD)],
-        [pin('X5', 'DEEP DROP', W(29, 'sits'), W(29, 'hits') - 0.1, 'white'), pin('O5', 'CATCHES IN FRONT OF THE RIM', W(29, 'catches'), S(30), 'gold'),
+        + [space(2.6, 6.7, W(30, 'pulls') - 0.2, t1, 0.9), ghost('O2', [(0.62, 4.3), (0.3, 5.8), (-0.9, 7.4), (-1.6, 8.3)], W(30, 'pops') - 0.2, t1, GOLD)],
+        [pin('X5', 'DEEP DROP', W(29, 'sits'), W(29, 'hits') - 0.1, 'white'), pin('X5', 'TRAPPED ON THE SCREEN', W(29, 'hits'), W(29, 'catches') - 0.1, 'red'),
+         pin('O5', 'LOB BEHIND THE SCREEN', W(29, 'catches'), S(30), 'gold'),
          pin('O1', 'PULL-UP', W(30, 'pulls'), t1, 'gold'), pin('O2', 'OR POP', W(30, 'pops'), t1, 'gold')])
     item('badge', S(29), t1, text='VS DROP')
     item('caption', S(29) + 0.1, S(30) - 0.1, text='THE BACK SCREEN HITS HIM IN THE DROP', sub='the roller catches in front of the basket')
@@ -422,7 +423,7 @@ def build(words, voice, music=None):
     msw = M['c5-switch']
     rm = RM('c5-switch', t0, 0.2).reach(W(31, 'exchange') + 0.2, msw['switch'] + 0.05, 0.75).hold(W(31, 'small') + 0.4) \
         .reach(W(32, 'small') + 0.2, msw['backscreen_hit'] + 0.05, 0.75).reach(W(32, 'seals') + 0.5, 3.4, 0.8).reach(W(32, 'delivers') + 0.3, msw['p_in'] + 0.2, 0.8) \
-        .play(t1, 0.8)
+        .play(t1, 1.0)  # V2: through the make (V1 cut on the release)
     add('05-switch', t0, 'c5-switch', rm, [key(t0, CAM_MAIN), key(W(32, 'seals') - 0.5, CAM_MAIN), key(t1, CAM_CLOSE_LOW)],
         markers(t0, t1) + [cov('X5', 'O1', W(31, 'exchange') + 0.1, W(32, 'seals'), WHITE), cov('X1', 'O5', W(31, 'exchange') + 0.1, W(32, 'seals'), WHITE),
                            scr('c5-switch', 'O2', 'X1', msw['backscreen_hit'], S(32) - 0.1, W(32, 'seals')), ring('X1', W(31, 'small'), t1, RED, 0.85),
@@ -455,7 +456,7 @@ def build(words, voice, music=None):
         markers(t0, t1) + [route('X5', 1.0, 1.8, W(34, 'jumps') - 0.3, S(35), RED, True), ring('X5', W(34, 'jumps'), S(35), RED, 0.9),
                            ring('O5', W(35, 'four'), W(35, 'scores'), GOLD, 1.0), ring('O2', W(35, 'four'), W(35, 'hits'), GOLD, 0.9),
                            ring('O3', W(35, 'four'), W(35, 'hits'), GOLD, 0.9), ring('O4', W(35, 'four'), W(35, 'hits'), GOLD, 0.9),
-                           space(0.0, 5.6, W(35, 'hits'), W(35, 'scores') + 0.6, 0.95)] + passes('c5-hedge', 0, 99, W(35, 'hits') - 0.4, t1),
+                           space(0.8, 5.0, W(35, 'hits'), W(35, 'scores') + 0.6, 0.95)] + passes('c5-hedge', 0, 99, W(35, 'hits') - 0.4, t1),
         [pin('X5', 'HEDGES HIGH', W(34, 'jumps'), S(35), 'red'), pin('O5', 'SHORT ROLL', W(35, 'hits'), W(35, 'scores') + 0.5, 'gold')])
     item('badge', S(34), t1, text='VS HEDGE')
     item('caption', S(34) + 0.1, S(35) - 0.1, text='FIVE\'S DEFENDER JUMPS OUT HIGH', sub='to stop one')
@@ -542,11 +543,11 @@ def build(words, voice, music=None):
         span = f - a
         rm = RM(mk, a, p0).hold(a + 0.35).reach(f - 0.3, p1, 0.9).hold(f)
         add(f'07-m{i + 1}', a, mk, rm, still(cm, a, f), markers(a, f) + ovm(a, f), [pin(pins[0], pins[1], a + 0.8, f, 'red')])
-        item('badge', a + 0.05, f, text='MISTAKE', tone='red')
+        item('verdict', a + 0.02, f, kind='mistake', label=f'MISTAKE #{i + 1}', hold=1.1)  # V2 (owner review): numbered, readable without audio
         item('caption', a + 0.1, f, text=lab_m, tone='red')
         rm = RM(ck, f, q0).reach(b, q1, 0.9)
         add(f'07-c{i + 1}', f, ck, rm, still(cm, f, b), markers(f, b) + ovc(f, b), [pin(pins[2], pins[3], f + 0.3, b, 'gold')])
-        item('badge', f + 0.05, b, text='CORRECT')
+        item('verdict', f + 0.02, b, kind='correct', label='CORRECT EXECUTION', hold=1.0)
         item('caption', f + 0.1, b, text=lab_c)
         del span
 
@@ -573,7 +574,7 @@ def build(words, voice, music=None):
         if gk == 'g1':
             rm = RM(gk, rp, mg['ballscreen'] - 0.4).hold(S(kr) + 0.9).reach(W(kr, 'leaves') + 0.2, mg['tag'] + 0.3, 0.5) \
                 .reach(W(kr, 'pops') + 0.3, mg['pop'] + 0.6, 0.5).reach(W(kr, 'finds') + 0.2, mg['p_pop'] + 0.1, 0.6) \
-                .reach(W(kr, 'three') + 0.1, mg['shot'] + 0.2, 0.8).play(b, 0.95)
+                .reach(W(kr, 'three') + 0.1, mg['shot'] + 0.2, 0.9).reach(b, fin + 0.15, 1.1)  # V2: through the make
             ov = [route('X2', mg['tag'] - 0.1, mg['tag'] + 1.1, W(kr, 'leaves') - 0.2, b, RED, True), route('O2', mg['pop'], mg['pop'] + 1.6, W(kr, 'pops') - 0.3, b),
                   ring('O2', W(kr, 'finds'), b, GOLD, 1.0, True)] + passes(gk, mg['ballscreen'], 99, W(kr, 'finds') - 0.4, b)
             pins = [pin('X2', 'LEAVES', W(kr, 'leaves'), W(kr, 'pops'), 'red'), pin('O2', 'POP · THREE', W(kr, 'finds'), b, 'gold')]

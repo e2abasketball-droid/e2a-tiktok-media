@@ -7807,19 +7807,6 @@
    "type": "hold",
    "player": "O1",
    "from": 5.229,
-   "to": 8.129,
-   "dribble": true
-  },
-  {
-   "type": "hold",
-   "player": "O1",
-   "from": 8.129,
-   "to": 8.429
-  },
-  {
-   "type": "hold",
-   "player": "O1",
-   "from": 8.429,
    "to": 10.06,
    "dribble": true
   },
@@ -8451,5 +8438,6 @@
    "X4": "second line left: lanes, sideline trap",
    "X5": "safety: long pass and the basket"
   }
- }
+ },
+ "dribbleGuard": true
 }

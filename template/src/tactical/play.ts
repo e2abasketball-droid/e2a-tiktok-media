@@ -810,7 +810,19 @@ export const stateOf = (play: Play, id: string, t: number): PlayerState => {
     const pa = posAt(play.tracks[id], Math.max(0, inc.t1 - 0.55)), pb = posAt(play.tracks[id], inc.t1);
     const pp = posAt(play.tracks[inc.from], inc.t0);
     const side = Math.sign((pb[0] - pa[0]) * (pp[1] - pb[1]) - (pb[1] - pa[1]) * (pp[0] - pb[0])) || 1;
-    facing = catchV2(play) ? facing + (catchFacing(facing, look(pp), speed, side) - facing) * wq : blendAngle(facing, look(pp), wq);
+    // shot-ready catch (2026-12-09, E2AL-003 V2, opt-in `play.shotReady`): a catch-and-shoot receiver (his hold after this
+    // pass ends in a shot) meets the ball with his feet and chest already turned to the rim, opening only to the passer
+    // (80 % rim, 20 % passer). Without it the pop shooter caught square to the passer / with his back to the rim and
+    // turned while rising (owner review, 2:26).
+    let toP = look(pp);
+    if ((play as {shotReady?: boolean}).shotReady) {
+      const i = play.ball.indexOf(inc);
+      let j = i + 1;
+      while (j < play.ball.length && play.ball[j].type === 'hold' && (play.ball[j] as {player?: string}).player === id && !(play.ball[j] as {dribble?: boolean}).dribble) j++;
+      const nx = play.ball[j];
+      if (j > i + 1 && nx && nx.type === 'shot' && nx.player === id) toP = blendAngle(look(FIBA.basket), toP, 0.2);
+    }
+    facing = catchV2(play) ? facing + (catchFacing(facing, toP, speed, side) - facing) * wq : blendAngle(facing, toP, wq);
   }
   const st: PlayerState = {spec, pos, vel, speed, facing, stride: distAt(wp, t)};
   if (stateCache.size > 20000) stateCache.clear();

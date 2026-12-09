@@ -8,6 +8,8 @@ a coach sees at once. Detects, never edits.
   SHORT      a dribble with a long move and too few bounces (> 1.4 m of travel per bounce)
   POCKET     (v33) a catch / pass arm key that lands inside a live dribble and holds the ball in the pocket
   REDRIB     (2026-12-09) a dribble picked up and restarted by the same player (double dribble on screen)
+  CATCH      (2026-12-09, E2AL-003) a dribble that starts ON the catch (no secured two-hand phase >= 0.25 s first):
+             the engine bounces the ball within 0.25 s of the contact and it leaves the receiver's hands (playkit secure_catches)
   LAYUP      catch -> take-off of a layup with more ground than a legal gather (> 2.4 m without a dribble)
   python3 learn/tools/ballhandling_audit.py tactical/plays/x.json [...] [--json out.json]
 """
@@ -76,6 +78,8 @@ def audit(play):
         nxt = ev[i + 1] if i + 1 < len(ev) else None
         if e.get('dribble'):
             dur = e['to'] - e['from']
+            if prev is not None and prev['type'] == 'pass' and prev['to'] == e['player'] and abs(prev['t1'] - e['from']) < 1e-3:
+                out.append(('CATCH', e['player'], round(e['from'], 2), round(e['to'], 2), 'dribble starts on the catch frame: secure the ball first (playkit secure_catches)'))
             # POCKET: v33 arm keys of a catch (+0.42 s 'pocket') or a pass (-0.3 s 'pocket') inside the live dribble keep
             # the ball in the chest pocket while the handler moves (renders as a travel) unless play.dribbleGuard
             if not play.get('dribbleGuard') and play.get('v33'):
@@ -106,6 +110,12 @@ def audit(play):
                 j += 1
             if j < len(ev) and ev[j]['type'] == 'hold' and ev[j].get('dribble') and ev[j]['player'] == e['player']:
                 out.append(('REDRIB', e['player'], round(e['to'], 2), round(ev[j]['from'], 2), 'dribble picked up and started again (double dribble): merge (playkit.merge_dribbles)'))
+                hk = hand * (-1) ** sum(1 for c in e.get('cross', []) if c <= t)  # crossovers switch the hand (2026-12-09)
+                if d < 3.0 and side == hk and all(abs(t - c) > 0.2 for c in e.get('cross', [])):
+                    bad += 1
+                    worst = worst or (round(t, 2), pid, round(d, 2))
+            if bad >= 3:
+                out.append(('HAND', e['player'], round(e['from'], 2), round(e['to'], 2), f"{'right' if hand == 1 else 'left'} hand, defender on that side {worst}"))
             if L / n > 1.4:
                 out.append(('SHORT', e['player'], round(e['from'], 2), round(e['to'], 2), f'{L:.1f} m for ~{n} bounces'))
             continue
@@ -130,6 +140,8 @@ def audit(play):
         if kind == 'layup':
             if L > 2.4:
                 out.append(('LAYUP', e['player'], round(t0, 2), round(e['to'], 2), f'{L:.1f} m from the catch to the take-off without a dribble'))
+        elif cm and nxt and nxt.get('dribble') and L <= 0.9:
+            pass                           # (2026-12-09, E2AL-003) moving catch -> dribble: the ball leaves before the 2nd step (FIBA 25.2.1)
         elif L > allow:
             what = 'before the first bounce' if (nxt and nxt.get('dribble')) else f'before the {kind}'
             out.append(('TRAVEL', e['player'], round(t0, 2), round(e['to'], 2), f'{L:.2f} m with the ball, no dribble, {what} (allowed {allow} m)'))

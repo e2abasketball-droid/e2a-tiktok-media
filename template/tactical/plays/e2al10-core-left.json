@@ -2830,7 +2830,8 @@
    "player": "O2",
    "from": 2.42,
    "to": 4.42,
-   "dribble": true
+   "dribble": true,
+   "hand": -1
   },
   {
    "type": "hold",
@@ -3306,5 +3307,6 @@
    "X4": "second line left: lanes, sideline trap",
    "X5": "safety: long pass and the basket"
   }
- }
+ },
+ "dribbleGuard": true
 }

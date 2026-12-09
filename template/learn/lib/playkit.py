@@ -339,11 +339,14 @@ class Play:
         assert pid == self.holder
         mv = self.m[pid]
         v0 = 0.0
+        vin = None
         if mv.t > t_catch + 1e-3:
             # caught on the move (lead pass to a cutter): cut the run at the catch and keep its speed into the approach
             a, b = mv.at(t_catch - 0.04), mv.at(t_catch)
             v0 = math.hypot(b[0] - a[0], b[1] - a[1]) / 0.04
-            mv.wp = [w for w in mv.wp if w[0] < t_catch - 1e-6] + [[R4(t_catch), R4(b[0]), R4(b[1])]]
+            vin = ((b[0] - a[0]) / 0.04, (b[1] - a[1]) / 0.04)
+            cut = 0.02 if getattr(self, 'secure_catch', 0) else 1e-6  # no sample 0.6 ms before the catch key (velocity spike)
+            mv.wp = [w for w in mv.wp if w[0] < t_catch - cut] + [[R4(t_catch), R4(b[0]), R4(b[1])]]
             mv.pos, mv.t = b, t_catch
         c = self.pos(pid, t_catch)
         f = finish or (math.copysign(0.75, c[0]) if abs(c[0]) > 0.3 else 0.0, 1.35)
@@ -357,10 +360,23 @@ class Play:
         t = t_catch
         if La > 0.05:
             Ta = max(0.45, (2 * La) / (v_gather + v0) * 0.95, math.sqrt(6 * La / 8.0))
+            if getattr(self, 'secure_catch', 0) and v0 > 1.0:
+                # (2026-12-09, E2AL-003 V2, opt-in) a receiver caught ON THE RUN keeps running: the from-rest acceleration
+                # bound made a 2.5 m/s roller slow down into a 1 s 'dribble' over 1.2 m (the ball left his hands)
+                Ta = max(0.32, (2 * La) / (v_gather + v0))
             n = max(4, int(round(Ta / 0.04)))
             keys = []
+            gx, gy = (g[0] - c[0]) / La, (g[1] - c[1]) / La
             for i in range(1, n + 1):
                 u = i / n
+                if getattr(self, 'secure_catch', 0) and vin is not None and v0 > 1.0:
+                    # cubic Bezier whose start tangent is the run INTO the catch (the straight Hermite turned the runner's
+                    # velocity on the catch frame: 25-28 m/s2 in test-play)
+                    P1 = (c[0] + vin[0] * Ta / 3, c[1] + vin[1] * Ta / 3)
+                    P2 = (g[0] - gx * v_gather * Ta / 3, g[1] - gy * v_gather * Ta / 3)
+                    b0, b1, b2, b3 = (1 - u) ** 3, 3 * u * (1 - u) ** 2, 3 * u * u * (1 - u), u ** 3
+                    keys.append([r3(t + Ta * u), b0 * c[0] + b1 * P1[0] + b2 * P2[0] + b3 * g[0], b0 * c[1] + b1 * P1[1] + b2 * P2[1] + b3 * g[1]])
+                    continue
                 h10, h01, h11 = u ** 3 - 2 * u * u + u, -2 * u ** 3 + 3 * u * u, u ** 3 - u * u
                 s = h10 * Ta * v0 + h01 * La + h11 * Ta * v_gather
                 keys.append([r3(t + Ta * u), c[0] + ux * 0 + (g[0] - c[0]) * s / La, c[1] + (g[1] - c[1]) * s / La])
@@ -548,7 +564,7 @@ class Play:
 
     def write(self, out_dir=PLAYS_DIR):
         d = self.to_dict()
-        ball_rules(d)
+        ball_rules(d, getattr(self, 'secure_catch', SECURE_CATCH))
         json.dump(d, open(os.path.join(out_dir, self.pid + '.json'), 'w'), indent=1)
         return d
 
@@ -605,7 +621,7 @@ def auto_hands(play):
     """E2A rule: every dribble without an explicit hand gets the protecting hand (left when the defender is on the
     right). Only 'hand': -1 is written (right = engine default), so right-handed dribbles stay byte-identical."""
     for h in play['ball']:
-        if h['type'] == 'hold' and h.get('dribble') and 'hand' not in h:
+        if h['type'] == 'hold' and h.get('dribble') and 'hand' not in h and not h.get('handSet'):
             if dribble_hand(play, h) == -1:
                 h['hand'] = -1
     return play
@@ -645,10 +661,86 @@ def merge_dribbles(play, gap=0.35):
     return play
 
 
-def ball_rules(play):
-    """the shared E2A ball-handling rules every Learn play gets when it is written: protecting hand per dribble
-    (auto_hands), back-to-back dribbles merged with crossovers (merge_dribbles), v33 dribbleGuard"""
+# ---------------------------------------------------------------- catch control (2026-12-09, owner review E2AL-003)
+SECURE_CATCH = 0.3  # s the ball stays in both hands after a catch before the first bounce
+
+
+def secure_catches(play, secure=SECURE_CATCH, min_dribble=0.3):
+    """E2A rule: nobody dribbles on the catch frame. A dribble hold that starts where a pass ends (the engine bounces the
+    ball within 0.25 s of the contact, from a hand that is still turning: in V1 the ball left the receiver's hands and hit
+    the floor behind him, E2AL-003 0:44 / 0:48 / 2:18 / 3:12) becomes CATCH (two hands, chest pocket) for `secure` s and
+    then the dribble, which the engine starts from the pocket (pocket -> dribbling hand, in front of the trunk). A dribble
+    too short to keep `min_dribble` s after the secure phase is held the whole time (the caller must make that legal:
+    ballhandling_audit TRAVEL / LAYUP). Only holds whose start is a pass end are touched."""
+    ends = {(e['to'], round(e['t1'], 3)) for e in play['ball'] if e['type'] == 'pass'}
+    out = []
+    for e in play['ball']:
+        if e['type'] == 'hold' and e.get('dribble') and (e['player'], round(e['from'], 3)) in ends:
+            cut = round(e['from'] + secure, 3)
+            if e['to'] - cut >= min_dribble:
+                out.append({'type': 'hold', 'player': e['player'], 'from': e['from'], 'to': cut, 'pocket': True, 'secure': True})
+                out.append({**e, 'from': cut})
+                continue
+            out.append({k: v for k, v in e.items() if k not in ('dribble', 'hand', 'cross')} | {'pocket': True, 'secure': True})
+            continue
+        out.append(e)
+    play['ball'] = out
+    return play
+
+
+def auto_cross(play, near=3.0, min_run=0.45, step=0.1):
+    """(2026-12-09, E2AL-003 V2, opt-in) protecting hand WITH crossovers: when the nearest defender changes side during one
+    dribble (a ball screen: the handler sells one way, the defender goes under/over, he comes off the other side), the
+    dribble starts in the hand away from the defender and crosses over where the defender switches sides. Runs shorter
+    than `min_run` s are ignored (a defender passing behind). Overwrites hand/cross of dribbles it decides on."""
+    for h in play['ball']:
+        if h['type'] != 'hold' or not h.get('dribble') or h.get('handSet'):
+            continue
+        ts = [h['from'] + k * step for k in range(int((h['to'] - h['from']) / step) + 1)]
+        sides = []
+        for t in ts:
+            s, d, _ = defender_side(play, h['player'], t)
+            sides.append(s if d < near else 0)
+        runs = []  # [side, t0, t1]
+        for t, s in zip(ts, sides):
+            if s == 0:
+                continue
+            if runs and runs[-1][0] == s:
+                runs[-1][2] = t
+            else:
+                runs.append([s, t, t])
+        runs = [r for r in runs if r[2] - r[1] >= min_run - 1e-6] or runs[:1]
+        merged = []
+        for r in runs:
+            if merged and merged[-1][0] == r[0]:
+                merged[-1][2] = r[2]
+            else:
+                merged.append(r)
+        if not merged:
+            continue
+        h['hand'] = -merged[0][0]
+        cross = [round((a[2] + b[1]) / 2, 3) for a, b in zip(merged, merged[1:])]
+        cross = [c for c in cross if h['from'] + 0.2 < c < h['to'] - 0.2]
+        if cross:
+            h['cross'] = cross
+        else:
+            h.pop('cross', None)
+        if h['hand'] == 1 and not cross:
+            h.pop('hand', None)
+    return play
+
+
+def ball_rules(play, secure=0.3):
+    """the shared E2A ball-handling rules every Learn play gets when it is written (2026-12-09, owner reviews of
+    E2AL-001/002/003, applied to 004-012): (1) secure_catches: nobody dribbles on the catch frame, (2) auto_hands +
+    auto_cross: protecting hand, crossing over where the defender changes side, (3) merge_dribbles: back-to-back
+    dribbles are ONE live dribble with crossover bounces (no pick-up + re-dribble), (4) v33 dribbleGuard.
+    `secure` = 0 skips (1) and the crossover search (E2AL-001/002 behaviour)."""
+    if secure:
+        secure_catches(play, secure)
     auto_hands(play)
+    if secure:
+        auto_cross(play)
     merge_dribbles(play)
     play['dribbleGuard'] = True
     return play

@@ -4548,5 +4548,6 @@
   "notes": [
    "keep_safety: D5 kept 1.0 m deeper than the deepest attacker until 7.23 s"
   ]
- }
+ },
+ "dribbleGuard": true
 }

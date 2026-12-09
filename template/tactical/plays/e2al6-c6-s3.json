@@ -5809,7 +5809,8 @@
    "player": "O2",
    "from": 6.129,
    "to": 12.648,
-   "dribble": true
+   "dribble": true,
+   "hand": -1
   },
   {
    "type": "hold",
@@ -6474,5 +6475,6 @@
   "notes": [
    "keep_safety: D5 kept 1.0 m deeper than the deepest attacker until 2.70 s"
   ]
- }
+ },
+ "dribbleGuard": true
 }

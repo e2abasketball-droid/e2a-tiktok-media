@@ -7150,7 +7150,8 @@
    "player": "O3",
    "from": 5.097,
    "to": 8.475,
-   "dribble": true
+   "dribble": true,
+   "hand": -1
   },
   {
    "type": "hold",
@@ -8029,5 +8030,6 @@
     "def": 1
    }
   ]
- }
+ },
+ "dribbleGuard": true
 }

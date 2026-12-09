@@ -2577,5 +2577,6 @@
  "pbMeta": {
   "inbound": false,
   "ballReady": 0.0
- }
+ },
+ "dribbleGuard": true
 }
