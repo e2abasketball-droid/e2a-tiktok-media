@@ -45,6 +45,22 @@ se renderizan exactamente igual.
 9. **Common Mistakes:** `verdict` `MISTAKE #N` al empezar cada error y `CORRECT EXECUTION` al empezar la solución,
    sin pausas añadidas; se entiende sin audio.
 10. **Cada plano de finalización llega hasta la canasta** (el balón entra antes del corte).
+11. **Reglas compartidas `playkit.ball_rules()` (revisión 004–012, 9 dic).** Todas las jugadas Learn pasan por ellas
+    al escribirse (en orden): `secure_catches` (bote mínimo 0,55 s), `no_catch_carry` (recepción o **rebote** en
+    carrera y después balón en las manos: ≤ 1,2 m antes de pase/tiro/final, ≤ 1,9 m antes del primer bote; si no,
+    recepción segura + bote), `auto_hands` + `auto_cross` (incluye la ayuda que llega en los últimos botes),
+    `merge_dribbles` (un solo bote vivo, sin coger y volver a botar = dobles), `pullup_gather` (el bote acaba ≥ 0,5 s
+    antes del tiro o la bandeja), `no_carry` (después de botar, ≤ 1,9 m con el balón en las manos) y `clear_lanes`
+    (defensor del pasador o en un pase corto: paso lateral suave fuera de la línea, comprobado contra choques,
+    aceleraciones y trampas; si no cabe, o hay alguien en mitad del vuelo: **pase bombeado**).
+12. **El reboteador llega antes que el balón.** Atraparlo a mitad de carrera = pasos (E2AL-012). Fija la recepción
+    del rebote en la llegada (`catch = max(rim + x, llegada − 0,1)`) o acorta el desplazamiento.
+13. **Pasa y después corre.** El corte después del pase empieza en la suelta, no antes (E2AL-006 p1).
+14. **Salir de una trampa:** pivota (≤ 0,45 m) para abrir el ángulo antes del pase atrás; nunca un picado entre las
+    piernas del trampeador. El defensor que "se compromete" en un 2c1 sube al balón y deja libre la línea al cortador.
+15. **Auditoría de sujeción en el render v33:** `npx tsx learn/tools/ballgrip_audit.mts <jugadas>` (LOOSE, SNAP > 7 m/s,
+    SIDE, STUCK). SNAP ≤ 8 m/s en un tiro precipitado se acepta tras revisar el primer plano.
+16. **Errores comunes:** `verdict` `MISTAKE #N` + `THE RIGHT WAY` en 004–012 (sin cambiar guion, tiempos ni cortes).
 
 ## Cómo comprobar una jugada nueva
 
@@ -52,6 +68,7 @@ se renderizan exactamente igual.
 python3 learn/tools/ballhandling_audit.py tactical/plays/<ep>-*.json   # CATCH TRAVEL HAND SHORT LAYUP POCKET
 npx tsx learn/tools/ball_contact_audit.mts tactical/plays/<ep>-*.json   # balón contra los 10 jugadores
 python3 learn/tools/spacing_audit.py tactical/plays/<ep>-*.json         # CLOSE PAINT CROWD
+npx tsx learn/tools/ballgrip_audit.mts tactical/plays/<ep>-*.json      # balón en las manos del render v33
 python3 learn/lib/validate_man.py tactical/plays/<ep>-*.json            # (hombre a hombre) bloqueos, defensa activa
 npx tsx scripts/test-play.mts tactical/plays/<ep>-*.json                # motor: velocidades, carriles, tiros abiertos
 npx tsx learn/tools/closeup.mts <props> <out> <shot> <player> vt0 vt1   # fotos en primer plano para revisar a ojo
