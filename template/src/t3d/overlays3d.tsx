@@ -21,6 +21,8 @@ import type {DefSepOv, ElevatorDoorsOv} from './elevator3d';
 import {DefSep3D, ElevatorDoors3D} from './elevator3d';
 import type {ZoneTeachOv} from './zonelinks3d';
 import {ZoneTeach3D} from './zonelinks3d';
+import type {RespOv} from './resp3d';
+import {Resp3D} from './resp3d';
 import type {CoverageFamilyOv} from './coverage3d';
 import {Coverage3D, CoverageFx3D} from './coverage3d';
 import type {RulesOv} from './rules3d';
@@ -144,6 +146,8 @@ export type Ov3 =
   | WallOv
   /** 2026-12-07 (How the 2-3 Zone Really Works): connected defensive structure, active ring, pass dash, side tint */
   | ZoneTeachOv
+  /** 2026-12-08 (The 1-3-1 Zone Explained; E2AL-013 opt-in): responsibility map, dynamic trap zone, lane denial (resp3d.tsx) */
+  | RespOv
   /** 2026-12-06 (Box Elevator): dynamic screening corridor between two screeners (elevator3d.tsx) */
   | ElevatorDoorsOv
   /** 2026-12-06 (Box Elevator V3): dynamic defensive separation, live metres (elevator3d.tsx) */
@@ -802,6 +806,10 @@ export const Overlays3D: React.FC<{play: Play; pt: number; items: LiveOv3[]}> = 
           case 'protect':
           case 'ballTrack':
             return <ZoneTeach3D key={i} play={play} pt={pt} o={o} a={a} />;
+          case 'respMap':
+          case 'trapZone':
+          case 'laneDeny':
+            return <Resp3D key={i} play={play} pt={pt} o={o} a={a} />;
           case 'elevatorDoors':
             return <ElevatorDoors3D key={i} play={play} pt={pt} o={o} a={a} />;
           case 'defSep':
