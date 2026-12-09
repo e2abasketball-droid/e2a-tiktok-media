@@ -1,0 +1,454 @@
+{
+ "e2al11-c1-shape": {
+  "title": "E2AL-011 the 2-2-1 from the offence: throw-in allowed, sideline funnel, trap with two lines",
+  "duration": 6.858,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.758,
+   "catch": 1.758,
+   "eight_start": 1.758,
+   "funnel": 2.258,
+   "trap": 4.858,
+   "end": 6.858
+  }
+ },
+ "e2al11-c2-align": {
+  "title": "E2AL-011 alignment: width, depth, one player between the lines (before the throw-in)",
+  "duration": 4.6,
+  "marks": {
+   "start": 0.0,
+   "end": 4.6
+  }
+ },
+ "e2al11-c2-behind": {
+  "title": "E2AL-011 mistake: three players lined up behind the second line, no angles",
+  "duration": 4.6,
+  "marks": {
+   "start": 0.0,
+   "end": 4.6
+  },
+  "mistake": "behind"
+ },
+ "e2al11-c3-reverse": {
+  "title": "E2AL-011 first line: back to the inbounder, then across, the gap opens",
+  "duration": 8.34,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.758,
+   "catch": 1.758,
+   "eight_start": 1.758,
+   "back": 2.758,
+   "back_c": 3.323,
+   "across": 4.323,
+   "across_c": 5.249,
+   "gap": 5.549,
+   "end": 8.34
+  }
+ },
+ "e2al11-c3-flash": {
+  "title": "E2AL-011 first line: middle flash behind the front line, pass behind it",
+  "duration": 6.948,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.758,
+   "catch": 1.758,
+   "eight_start": 1.758,
+   "behind": 2.758,
+   "behind_c": 3.384,
+   "ahead": 4.384,
+   "ahead_c": 5.548,
+   "end": 6.948
+  }
+ },
+ "e2al11-c3-dribble": {
+  "title": "E2AL-011 first line: overplayed passes, controlled dribble to the middle",
+  "duration": 6.613,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.758,
+   "catch": 1.758,
+   "eight_start": 1.758,
+   "change": 2.208,
+   "ahead": 4.508,
+   "ahead_c": 5.413,
+   "end": 6.613
+  }
+ },
+ "e2al11-c4-gap": {
+  "title": "E2AL-011 between the lines: flash on the commit, catch, three choices",
+  "duration": 6.297,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.758,
+   "catch": 1.758,
+   "eight_start": 1.758,
+   "gap": 3.108,
+   "gap_c": 3.791,
+   "choices": 4.391,
+   "end": 6.297
+  }
+ },
+ "e2al11-c4-early": {
+  "title": "E2AL-011 mistake: flash too early, the space closes",
+  "duration": 4.358,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.758,
+   "catch": 1.758,
+   "eight_start": 1.758,
+   "closed": 2.158,
+   "end": 4.358
+  },
+  "mistake": "early-flash"
+ },
+ "e2al11-c4-behind": {
+  "title": "E2AL-011 behind a defender vs one step into the gap",
+  "duration": 6.949,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.758,
+   "catch": 1.758,
+   "eight_start": 1.758,
+   "hidden": 2.058,
+   "open": 4.873,
+   "open_c": 5.549,
+   "end": 6.949
+  }
+ },
+ "e2al11-c5-reverse": {
+  "title": "E2AL-011 ball reversal: one side, back, across, the far lane opens",
+  "duration": 10.391,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.758,
+   "catch": 1.758,
+   "eight_start": 1.758,
+   "one_side": 2.108,
+   "back": 3.508,
+   "back_c": 4.105,
+   "across": 5.105,
+   "across_c": 6.061,
+   "attack": 6.311,
+   "forward": 8.317,
+   "forward_c": 8.991,
+   "look": 6.161,
+   "end": 10.391
+  }
+ },
+ "e2al11-c5-passive": {
+  "title": "E2AL-011 mistake: passing just to pass (eight seconds)",
+  "duration": 12.569,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.758,
+   "catch": 1.758,
+   "eight_start": 1.758,
+   "one_side": 2.108,
+   "back": 3.508,
+   "back_c": 4.105,
+   "across": 5.505,
+   "across_c": 6.461,
+   "back2": 7.961,
+   "back2_c": 8.748,
+   "side3": 10.248,
+   "side3_c": 11.069,
+   "end": 12.569
+  },
+  "mistake": "passive"
+ },
+ "e2al11-c6-early": {
+  "title": "E2AL-011 trap response 1: pass before the trap closes, up the line behind the second-liner",
+  "duration": 7.136,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.758,
+   "catch": 1.758,
+   "eight_start": 1.758,
+   "sideline": 2.158,
+   "trap_coming": 2.958,
+   "early": 3.258,
+   "early_c": 4.188,
+   "end": 7.136
+  }
+ },
+ "e2al11-c6-outlet": {
+  "title": "E2AL-011 trap response 2: trapped, pivot, ball high, outlet behind",
+  "duration": 9.74,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.758,
+   "catch": 1.758,
+   "eight_start": 1.758,
+   "sideline": 2.158,
+   "trap_coming": 2.958,
+   "trap": 3.858,
+   "outlet": 5.558,
+   "outlet_c": 6.413,
+   "weak": 7.413,
+   "weak_c": 8.44,
+   "end": 9.74
+  }
+ },
+ "e2al11-c6-gap": {
+  "title": "E2AL-011 trap response 3: the trapper left a gap, pass between the lines",
+  "duration": 8.892,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.758,
+   "catch": 1.758,
+   "eight_start": 1.758,
+   "sideline": 2.158,
+   "trap_coming": 2.958,
+   "trap": 3.858,
+   "gap": 5.058,
+   "gap_c": 5.869,
+   "attack": 6.169,
+   "end": 8.892
+  }
+ },
+ "e2al11-c6-dribble": {
+  "title": "E2AL-011 mistake: dribbling down the sideline into the trap",
+  "duration": 7.558,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.758,
+   "catch": 1.758,
+   "eight_start": 1.758,
+   "sideline": 2.158,
+   "trap_coming": 2.958,
+   "trap": 3.858,
+   "closely": 4.458,
+   "end": 7.558
+  },
+  "mistake": "sideline-dribble"
+ },
+ "e2al11-c7-r1": {
+  "title": "E2AL-011 read 1: the second-liner steps up, pass behind him",
+  "duration": 7.005,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.758,
+   "catch": 1.758,
+   "eight_start": 1.758,
+   "gap": 3.008,
+   "gap_c": 3.728,
+   "react": 4.228,
+   "behind": 4.728,
+   "behind_c": 5.605,
+   "end": 7.005
+  }
+ },
+ "e2al11-c7-r2": {
+  "title": "E2AL-011 read 2: the second line stays deep, turn, face, advance",
+  "duration": 7.328,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.758,
+   "catch": 1.758,
+   "eight_start": 1.758,
+   "gap": 3.008,
+   "gap_c": 3.728,
+   "react": 4.228,
+   "advance": 4.328,
+   "end": 7.328
+  }
+ },
+ "e2al11-c7-r3": {
+  "title": "E2AL-011 read 3: the defence collapses, find the weak side",
+  "duration": 8.451,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.758,
+   "catch": 1.758,
+   "eight_start": 1.758,
+   "gap": 3.008,
+   "gap_c": 3.728,
+   "react": 4.228,
+   "weak": 4.728,
+   "weak_c": 5.591,
+   "attack": 5.891,
+   "end": 8.451
+  }
+ },
+ "e2al11-c8-safety": {
+  "title": "E2AL-011 attacking the safety: 3 v 2 -> 2 v 1, layup",
+  "duration": 13.691,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.758,
+   "catch": 1.758,
+   "eight_start": 1.758,
+   "gap": 3.008,
+   "gap_c": 3.728,
+   "behind": 4.728,
+   "behind_c": 5.6,
+   "attack": 5.9,
+   "three_two": 7.732,
+   "three_two_c": 8.742,
+   "commit": 8.992,
+   "two_one": 10.256,
+   "two_one_c": 10.893,
+   "layup": 12.091,
+   "layup_in": 12.491,
+   "gather": 11.493,
+   "end": 13.691
+  }
+ },
+ "e2al11-c10-outside": {
+  "title": "E2AL-011 mistake: everyone outside the press",
+  "duration": 5.904,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.704,
+   "catch": 1.704,
+   "eight_start": 1.704,
+   "trap": 4.004,
+   "end": 5.904
+  },
+  "mistake": "outside"
+ },
+ "e2al11-c10-crowd": {
+  "title": "E2AL-011 mistake: two players in one space",
+  "duration": 4.158,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.758,
+   "catch": 1.758,
+   "eight_start": 1.758,
+   "end": 4.158
+  },
+  "mistake": "crowd"
+ },
+ "e2al11-c10-force": {
+  "title": "E2AL-011 mistake: forcing the middle pass (steal)",
+  "duration": 4.658,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.758,
+   "catch": 1.758,
+   "eight_start": 1.758,
+   "steal": 2.758,
+   "steal_c": 3.178,
+   "end": 4.658
+  },
+  "mistake": "forced-middle"
+ },
+ "e2al11-c10-nodeep": {
+  "title": "E2AL-011 mistake: nobody deep, the safety joins the press",
+  "duration": 4.926,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.758,
+   "catch": 1.758,
+   "eight_start": 1.758,
+   "end": 4.926
+  },
+  "mistake": "no-deep"
+ },
+ "e2al11-c10-rush": {
+  "title": "E2AL-011 mistake: rushed shot right after breaking the press",
+  "duration": 9.363,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.758,
+   "catch": 1.758,
+   "eight_start": 1.758,
+   "shot": 7.093,
+   "shot_in": 8.163,
+   "end": 9.363
+  },
+  "mistake": "rushed-shot"
+ },
+ "e2al11-p1": {
+  "title": "E2AL-011 possession 1: reversal, catch between the lines, 3 v 2, layup",
+  "duration": 16.874,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.758,
+   "catch": 1.758,
+   "eight_start": 1.758,
+   "back": 2.758,
+   "back_c": 3.323,
+   "across": 4.323,
+   "across_c": 5.249,
+   "gap": 6.249,
+   "gap_c": 6.885,
+   "ahead": 7.885,
+   "ahead_c": 8.783,
+   "attack": 9.083,
+   "three_two": 10.915,
+   "three_two_c": 11.925,
+   "commit": 12.175,
+   "two_one": 13.439,
+   "two_one_c": 14.076,
+   "layup": 15.274,
+   "layup_in": 15.674,
+   "gather": 14.676,
+   "end": 16.874
+  }
+ },
+ "e2al11-p2": {
+  "title": "E2AL-011 possession 2: see the trap coming, pass early up the line, 2 v 1, score",
+  "duration": 12.731,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.758,
+   "catch": 1.758,
+   "eight_start": 1.758,
+   "sideline": 2.158,
+   "trap_coming": 2.958,
+   "early": 3.258,
+   "early_c": 4.188,
+   "middle": 5.188,
+   "middle_c": 6.815,
+   "commit": 7.115,
+   "two_one": 8.674,
+   "two_one_c": 9.418,
+   "layup": 11.131,
+   "layup_in": 11.531,
+   "gather": 10.533,
+   "end": 12.731
+  }
+ },
+ "e2al11-p3": {
+  "title": "E2AL-011 possession 3: press broken, no advantage, half-court offence",
+  "duration": 11.847,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.758,
+   "catch": 1.758,
+   "eight_start": 1.758,
+   "gap": 3.008,
+   "gap_c": 3.728,
+   "cross": 4.228,
+   "broken": 4.228,
+   "halfcourt": 6.715,
+   "end": 11.847
+  }
+ }
+}
