@@ -526,7 +526,8 @@ def build(words, voice, music=None):
         rate_b = 0.85
         ptsb = [(a, sb)] + play_at(a + 0.15, sb, min(PL[pb]['duration'], sb + (split - a - 0.15) * rate_b), rate_b)
         add(f'07-m{i + 1}-bad', a, pb, RM(a, split, ptsb), [key(a, cm), key(split, cm)], markers(a, split) + passes(pb, 0, 99, a, split) + ovb(a, split))
-        ptsg = [(split, sg)] + play_at(split + 0.1, sg, min(PL[pg]['duration'], sg + (b - split - 0.1) * 0.9), 0.9)
+        rg = 0.82 if k == 38 else 0.9     # 9 Dec: the box-out clip ends on the secured rebound, before the outlet is in the air
+        ptsg = [(split, sg)] + play_at(split + 0.1, sg, min(PL[pg]['duration'], sg + (b - split - 0.1) * rg), rg)
         add(f'07-m{i + 1}-good', split, pg, RM(split, b, ptsg), [key(split, cm), key(b, cm)], markers(split, b) + passes(pg, sg - 0.05, 99, split, b) + ovg(split, b))
         # 9 Dec owner review: a 2-3 word verdict stamp opens every wrong and every right clip (reusable 'verdict' item);
         # the description caption (bottom) comes in as the stamp lands
@@ -540,7 +541,7 @@ def build(words, voice, music=None):
     mf = M['full']
     item('chapter', t0, Ee(39) + 0.6, n=8, total=8, title='A COMPLETE POSSESSION', sub='at game speed')
     cut['replay'] = r3(S(40) - 0.15)
-    g_go = Ee(39) - 2.0
+    g_go = Ee(39) - 2.35   # 9 Dec: the live possession now ends on the secured rebound
     p_go = max(0.0, mf['end'] - (cut['replay'] - g_go) - 0.6)
     p_go = 0.0
     add('08-live', t0, 'full', RM(t0, cut['replay'], [(t0, 0.0)] + play_at(g_go, 0.0, min(mf['end'], cut['replay'] - g_go), 1.0)),

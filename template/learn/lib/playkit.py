@@ -303,14 +303,18 @@ class Play:
             self.marks[mark + '_c'] = t1
         return t1
 
-    def dribble(self, pid, t0, t1, pts, kind='jog', mark=None):
-        """live dribble from t0 (ball already in pid's hands) moving along pts, picked up at t1"""
+    def dribble(self, pid, t0, t1, pts, kind='jog', mark=None, hand=None):
+        """live dribble from t0 (ball already in pid's hands) moving along pts, picked up at t1.
+        hand: None = automatic protecting hand (auto_hands at write), 1 = right, -1 = left (explicit, never overridden)"""
         assert pid == self.holder
         self._hold_to(t0)
         P = [SPOTS[p] if isinstance(p, str) else p for p in pts]
         L = arclen(catmull([self.m[pid].pos] + P))[-1]
         end = self.m[pid].go(t0, P, kind, dur=max(t1 - t0, math.sqrt(5.77 * L / 10.0)), tag='dribble')
-        self.ball.append({'type': 'hold', 'player': pid, 'from': r3(t0), 'to': r3(end), 'dribble': True})
+        ev = {'type': 'hold', 'player': pid, 'from': r3(t0), 'to': r3(end), 'dribble': True}
+        if hand in (1, -1):
+            ev['hand'] = hand
+        self.ball.append(ev)
         self.tb = end
         self.dribbles.append((pid, r3(t0), r3(end)))
         if mark:
@@ -414,6 +418,9 @@ class Play:
         apex of a jump of H m; engine 'reb' event). pid then holds the ball (chin)."""
         assert self.holder is None and self.ball and self.ball[-1]['type'] == 'shot' and self.ball[-1].get('make') is False
         t0 = self.tb
+        # 9 Dec (E2AL-002 owner review, travel audit): the rebounder must have arrived before the catch; a queued move
+        # still running after the catch would carry the ball (travel). The catch waits for the end of his move.
+        catch = max(catch, self.m[pid].t)
         self.ball.append({'type': 'reb', 'player': pid, 't0': r3(t0), 't1': r3(catch), 'H': H})
         self.holder, self.tb = pid, r3(catch)
         self.marks[mark] = r3(catch)

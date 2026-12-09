@@ -97,28 +97,28 @@
  },
  "e2al2-reb": {
   "title": "E2AL-002 ch6: find a body, box out, rebound, outlet",
-  "duration": 8.954,
+  "duration": 9.444,
   "marks": {
    "start": 0.0,
    "shot": 0.9,
    "rim": 1.95,
    "find": 1.02,
-   "reb": 2.75,
-   "p_outlet": 4.268,
-   "p_outlet_c": 5.342,
-   "run": 5.492,
-   "end": 8.954
+   "reb": 3.24,
+   "p_outlet": 4.758,
+   "p_outlet_c": 5.832,
+   "run": 5.982,
+   "end": 9.444
   }
  },
  "e2al2-m-nobox": {
   "title": "E2AL-002 ch7 mistake: no box-out",
-  "duration": 4.35,
+  "duration": 5.399,
   "marks": {
    "start": 0.0,
    "shot": 0.9,
    "rim": 1.95,
-   "reb": 2.55,
-   "end": 4.35
+   "reb": 3.599,
+   "end": 5.399
   }
  },
  "e2al2-m-static": {
@@ -163,7 +163,7 @@
  },
  "e2al2-full": {
   "title": "E2AL-002 ch8: complete possession vs the 2-3 zone (contested shot, defensive rebound)",
-  "duration": 18.856,
+  "duration": 19.349,
   "marks": {
    "start": 0.0,
    "p_entry": 0.6,
@@ -187,9 +187,9 @@
    "shot": 15.136,
    "rim": 16.056,
    "boxout": 15.256,
-   "reb": 16.856,
-   "secured": 16.856,
-   "end": 18.856
+   "reb": 17.349,
+   "secured": 17.349,
+   "end": 19.349
   }
  }
 }
