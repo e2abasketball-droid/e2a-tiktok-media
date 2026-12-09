@@ -1,0 +1,453 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -19.07,
+ "voice_in": {
+  "I": -25.0,
+  "LRA": 5.1,
+  "TP": -5.4
+ },
+ "voice_out": {
+  "I": -16.3,
+  "LRA": 5.0,
+  "TP": -2.0
+ },
+ "lines": [
+  {
+   "text": "Post defense and double teams. Stop the scorer closest to the rim, without giving up open shots.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.55,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.52
+  },
+  {
+   "text": "The post player is closest to the basket. One catch, one turn, two points.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.33,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.29
+  },
+  {
+   "text": "Good post defense starts before the catch. Position, anticipation, and help.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.56,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.41
+  },
+  {
+   "text": "You can also send a second defender. But every double team leaves someone open.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.19,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.07
+  },
+  {
+   "text": "He wants to seal you as close to the rim as possible.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.66,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.54
+  },
+  {
+   "text": "Meet him early. Low hips, strong legs. Hold your ground, and move him higher, away from the block.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.48,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.71
+  },
+  {
+   "text": "Use your body, not your hands. A light touch to feel him is legal. A push is a foul.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.19,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.04
+  },
+  {
+   "text": "Every metre you take away from him makes his shot harder.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.81,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.42
+  },
+  {
+   "text": "Example one. Defending behind. The post is high, outside the block.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.04,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.05
+  },
+  {
+   "text": "The defender stays behind him. Chest close, one hand up to bother the catch.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.82,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.17
+  },
+  {
+   "text": "The advantage: no lob, and the help stays home. The risk: he catches the ball.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.18,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.1
+  },
+  {
+   "text": "So stay tight. Take away his turn, and keep his back to the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.17,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.11
+  },
+  {
+   "text": "Example two. Three-quarter denial. Ball on the wing: the defender plays the high side.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.95,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.25
+  },
+  {
+   "text": "One arm and one leg in the passing lane. The easy pass to his chest is gone.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.37,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.74
+  },
+  {
+   "text": "When the ball goes toward the corner, step over the top, in front of him. Never go behind.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.27,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.82
+  },
+  {
+   "text": "The advantage: you deny the easy entry. The risk: lose contact, and he seals you.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.16,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.03
+  },
+  {
+   "text": "Example three. Full-front denial. He already has deep position, so the defender fronts him.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.17,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.02
+  },
+  {
+   "text": "The direct pass is gone. The only pass left is the lob.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.0,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.1
+  },
+  {
+   "text": "That is why the weak-side defender must be in the paint. Here he comes, and takes the lob away.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.92,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.09
+  },
+  {
+   "text": "The advantage: no catch at all. The risk: without help, the lob is a layup.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.76,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.33
+  },
+  {
+   "text": "Defending the entry pass is a team job.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.22,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.07
+  },
+  {
+   "text": "The defender on the passer pressures the ball. Active hands, no easy angle.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.58,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.43
+  },
+  {
+   "text": "The post defender reads the pass, and beats him to the ball.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.28,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.83
+  },
+  {
+   "text": "A slow entry pass becomes a turnover.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.96,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.1
+  },
+  {
+   "text": "If he catches it, make the shot difficult. Do not reach for the ball.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.6,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.44
+  },
+  {
+   "text": "The baseline move. He drops toward the baseline. Slide, keep your chest in front, and cut him off.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.59,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.44
+  },
+  {
+   "text": "The middle move. He turns into the lane. Stay down on his fakes.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.81,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.34
+  },
+  {
+   "text": "Contest with your arms straight up, inside your own cylinder. Vertical is legal. Jumping into him is a foul.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.59,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.57
+  },
+  {
+   "text": "Example four. A short help from a perimeter defender: the dig.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.85,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.18
+  },
+  {
+   "text": "The post dribbles to the middle. The guard at the top steps in, with his hand at the ball.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.8,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.2
+  },
+  {
+   "text": "He digs from one pass away, never from a shooter in the corner.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.45,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.68
+  },
+  {
+   "text": "The ball comes out, and he is already back, under control.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -16.68,
+   "gain_db": 0.0,
+   "level_out_rel_db": 2.0
+  },
+  {
+   "text": "Example five. The double team from the baseline, after the first dribble.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.86,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.02
+  },
+  {
+   "text": "He puts the ball on the floor, toward the baseline. That dribble is the trigger.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.37,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.28
+  },
+  {
+   "text": "The low man comes across, from his blind side. High hands, no fouls.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.04,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.76
+  },
+  {
+   "text": "Behind the trap, the weak side sinks. Someone always protects the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.09,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.07
+  },
+  {
+   "text": "Example six. The double from the perimeter, right on the catch.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.17,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.16
+  },
+  {
+   "text": "The passer's defender drops on the catch, from the high side. The post has no time to turn.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.26,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.16
+  },
+  {
+   "text": "The advantage: he cannot read it. The risk: the passer is open.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.45,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.45
+  },
+  {
+   "text": "So the rest of the defense is already moving.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.59,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.42
+  },
+  {
+   "text": "Every double team leaves one attacker open. The rotation decides what kind of shot he gets.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.79,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.61
+  },
+  {
+   "text": "Example seven. The pass goes back out. The nearest defender closes out, and everyone rotates.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.13,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.06
+  },
+  {
+   "text": "The trapper does not stand and watch. He sprints to the open man.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.84,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.04
+  },
+  {
+   "text": "Example eight. The skip pass. The defender who sank closes out under control. High hand, no fly-by.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.15,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.25
+  },
+  {
+   "text": "Protect the rim first, then the open shot. Talk on every rotation.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.67,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.7
+  },
+  {
+   "text": "Allowing deep catches. He catches on the block, one turn, two points. Fight early, and move him higher.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.75,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.25
+  },
+  {
+   "text": "Losing contact before the entry pass. He watches the ball, and gets sealed. Keep contact, and see the ball.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.65,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.45
+  },
+  {
+   "text": "Fronting without weak-side help. The lob is a layup. Front only when the help is in the paint.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.05,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.04
+  },
+  {
+   "text": "Double-teaming too early. The post sees it coming. Wait for the catch, or the first dribble.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.94,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.83
+  },
+  {
+   "text": "Poor rotation behind the trap. Nobody protects the rim. Rotate to the rim, every time.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.42,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.32
+  },
+  {
+   "text": "Giving up an open perimeter shot. The helper stays too long. Help, then recover.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.6,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.53
+  },
+  {
+   "text": "Eight examples. One idea: protect the rim, and recover to the shooters.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.32,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.32
+  },
+  {
+   "text": "Fight for position. Behind, three-quarter, or front with help. Make every entry hard. Dig and recover. Double on the trigger, and rotate behind it.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.4,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.42
+  },
+  {
+   "text": "E2A Learn. More than a game.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.2,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.09
+  }
+ ],
+ "mix": {
+  "I": -14.6,
+  "LRA": 5.9,
+  "TP": -1.4
+ }
+}
