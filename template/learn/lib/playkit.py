@@ -405,6 +405,49 @@ class Play:
         self.marks['gather'] = GA
         return MAKE
 
+    # ---------------------------------------------------------------- missed shot + defensive rebound (E2AL-002, additive)
+    def miss(self, pid, rel, hit=0.12, hitLat=0.0, side=None, three=None, mark='shot'):
+        """missed jump shot: the ball meets the ring at t1 (hit = metres along the shot line from the rim centre, hitLat =
+        sideways, + = engine +x). Returns the ring-contact time. Follow with rebound()."""
+        assert pid == self.holder
+        self._hold_to(rel)
+        p = self.pos(pid, rel)
+        d = math.hypot(p[0] - RIM[0], p[1] - RIM[1])
+        three = (d > 6.7) if three is None else three
+        t1 = r3(rel + (1.05 if three else 0.92))
+        ev = {'type': 'shot', 'player': pid, 't0': r3(rel), 't1': t1, 'make': False, 'hit': hit, 'hitLat': hitLat, 'three': bool(three)}
+        if side:
+            ev['side'] = side
+        self.ball.append(ev)
+        self.holder, self.tb = None, t1
+        self.shots.append((pid, r3(rel), t1))
+        self.marks[mark] = r3(rel)
+        self.marks['rim'] = t1
+        return t1
+
+    def rebound(self, pid, catch, H=0.42, mark='reb'):
+        """the ball comes off the ring (end of the last missed shot) into pid's hands at `catch` (two-hand catch at the
+        apex of a jump of H m; engine 'reb' event). pid then holds the ball (chin)."""
+        assert self.holder is None and self.ball and self.ball[-1]['type'] == 'shot' and self.ball[-1].get('make') is False
+        t0 = self.tb
+        self.ball.append({'type': 'reb', 'player': pid, 't0': r3(t0), 't1': r3(catch), 'H': H})
+        self.holder, self.tb = pid, r3(catch)
+        self.marks[mark] = r3(catch)
+        self.act(pid, {'type': 'chin', 'from': r3(catch), 'to': r3(catch + 0.9), 'face': 'ball'})
+        return r3(catch)
+
+    def boxout(self, x, o, t0, t1, dist=0.72, kind='shuffle'):
+        """defender x finds attacker o at t0, steps between o and the rim (dist m in front of o) and seals until t1"""
+        po = self.m[o].pos          # where the attacker's queued movement ends (move the attacker first)
+        vx, vy = RIM[0] - po[0], RIM[1] - po[1]
+        L = math.hypot(vx, vy) or 1
+        tgt = (r3(po[0] + vx / L * dist), r3(po[1] + vy / L * dist))
+        t0 = r3(max(t0, self.m[x].t + 0.01))
+        end = self.move(x, t0, [tgt], kind, tag='boxout')
+        self.act(x, {'type': 'face', 'from': r3(t0), 'to': r3(t0 + 0.3), 'face': o})
+        self.act(x, {'type': 'boxout', 'from': r3(max(t0 + 0.3, end - 0.1)), 'to': r3(t1), 'face': 'rim'})
+        return end
+
     def mark(self, k, t):
         self.marks[k] = r3(t)
 
@@ -521,12 +564,7 @@ class Play:
 
     def write(self, out_dir=PLAYS_DIR):
         d = self.to_dict()
-        if getattr(self, 'secure_catch', 0):
-            secure_catches(d, self.secure_catch)  # opt-in (E2AL-003 V2): no dribble on the catch frame
-        auto_hands(d)
-        if getattr(self, 'secure_catch', 0):
-            auto_cross(d)  # opt-in (E2AL-003 V2): crossover where the defender changes side
-        d['dribbleGuard'] = True
+        ball_rules(d, getattr(self, 'secure_catch', SECURE_CATCH))
         json.dump(d, open(os.path.join(out_dir, self.pid + '.json'), 'w'), indent=1)
         return d
 
@@ -589,11 +627,45 @@ def auto_hands(play):
     return play
 
 
+def merge_dribbles(play, gap=0.35):
+    """E2A rule (2026-12-09, owner review E2A Learn 004-012: 'cambios de mano poco naturales', pick-up + re-dribble):
+    back-to-back dribbles of the same player (only a pause < `gap` s without a dribble between them) are ONE live
+    dribble. A hand change between them becomes a crossover bounce ('cross' times, rendered by v33 for dribbleGuard
+    plays and by play.ts dribbleSide), never a gather and a new dribble (= double dribble on screen)."""
+    ev = play['ball']
+    out = []
+    for e in ev:
+        if (e['type'] == 'hold' and e.get('dribble') and out):
+            # previous dribble of the same player, optionally followed by one short non-dribble hold
+            j = len(out) - 1
+            if out[j]['type'] == 'hold' and not out[j].get('dribble') and out[j]['player'] == e['player'] and out[j]['to'] - out[j]['from'] < gap and j > 0:
+                j -= 1
+            a = out[j]
+            if a['type'] == 'hold' and a.get('dribble') and a['player'] == e['player'] and e['from'] - a['to'] < gap:
+                del out[j + 1:]
+                h0 = a.get('hand', 1)
+                cur = h0
+                for c in a.get('cross', []):
+                    cur = -cur
+                h1 = e.get('hand', 1)
+                cross = list(a.get('cross', []))
+                if h1 != cur:
+                    cross.append(round((a['to'] + e['from']) / 2, 3))
+                cross += e.get('cross', [])
+                a['to'] = e['to']
+                if cross:
+                    a['cross'] = cross
+                continue
+        out.append(e)
+    play['ball'] = out
+    return play
+
+
 # ---------------------------------------------------------------- catch control (2026-12-09, owner review E2AL-003)
 SECURE_CATCH = 0.3  # s the ball stays in both hands after a catch before the first bounce
 
 
-def secure_catches(play, secure=SECURE_CATCH, min_dribble=0.3):
+def secure_catches(play, secure=SECURE_CATCH, min_dribble=0.55):  # 0.55 (was 0.3): room for one real bounce
     """E2A rule: nobody dribbles on the catch frame. A dribble hold that starts where a pass ends (the engine bounces the
     ball within 0.25 s of the contact, from a hand that is still turning: in V1 the ball left the receiver's hands and hit
     the floor behind him, E2AL-003 0:44 / 0:48 / 2:18 / 3:12) becomes CATCH (two hands, chest pocket) for `secure` s and
@@ -655,4 +727,75 @@ def auto_cross(play, near=3.0, min_run=0.45, step=0.1):
             h.pop('cross', None)
         if h['hand'] == 1 and not cross:
             h.pop('hand', None)
+    return play
+
+
+def ball_rules(play, secure=0.3):
+    """the shared E2A ball-handling rules every Learn play gets when it is written (2026-12-09, owner reviews of
+    E2AL-001/002/003, applied to 004-012): (1) secure_catches: nobody dribbles on the catch frame, (2) auto_hands +
+    auto_cross: protecting hand, crossing over where the defender changes side, (3) merge_dribbles: back-to-back
+    dribbles are ONE live dribble with crossover bounces (no pick-up + re-dribble), (4) v33 dribbleGuard.
+    `secure` = 0 skips (1) and the crossover search (E2AL-001/002 behaviour)."""
+    if secure:
+        secure_catches(play, secure)
+    auto_hands(play)
+    if secure:
+        auto_cross(play)
+    merge_dribbles(play)
+    pullup_gather(play)
+    no_carry(play)
+    play['dribbleGuard'] = True
+    return play
+
+
+def pullup_gather(play, gather=0.5, min_dribble=0.4):
+    """(2026-12-09, E2AL-004 drop pull-up) a shot or layup taken off the dribble needs a real pick-up: the dribble ends
+    >= `gather` s before the release / take-off (two-hand gather, set, rise). With 0.12 s the v33 shot arms started inside
+    the dribble and the handler ran the last bounces holding the ball. Only shortens dribbles that stay >= min_dribble."""
+    ev = play['ball']
+    for i, e in enumerate(ev[:-2]):
+        h, nx = ev[i + 1], ev[i + 2]
+        if e['type'] == 'hold' and e.get('dribble') and h['type'] == 'hold' and not h.get('dribble') and h['player'] == e['player'] \
+                and nx['type'] == 'shot' and nx['player'] == e['player'] and nx['t0'] - e['to'] < gather - 1e-6:
+            new = round(nx['t0'] - gather, 3)
+            if new - e['from'] >= min_dribble:
+                e['to'] = new
+                h['from'] = new
+                e['cross'] = [c for c in e.get('cross', []) if c < new - 0.2]
+                if not e['cross']:
+                    e.pop('cross')
+    return play
+
+
+def _plen(tr, t0, t1, dt=0.02):
+    L, p, t = 0.0, _ppos(tr, t0), t0
+    while t < t1 - 1e-9:
+        t = min(t1, t + dt)
+        q = _ppos(tr, t)
+        L += math.dist(p, q)
+        p = q
+    return L
+
+
+def no_carry(play, gather=1.9, pickup=0.5):
+    """(2026-12-09, E2AL-005 / 010 steals: the defender dribbled 0.6 s and then ran 4 m holding the ball = travel) a
+    held ball after a dribble may cover at most a legal gather (`gather` m). Otherwise the dribble goes on: to the end of
+    the play when nothing follows, or until `pickup` s before the pass / shot / layup that follows."""
+    ev = play['ball']
+    i = 1
+    while i < len(ev):
+        d, h = ev[i - 1], ev[i]
+        if d['type'] == 'hold' and d.get('dribble') and h['type'] == 'hold' and not h.get('dribble') and h['player'] == d['player']:
+            tr = play['tracks'][h['player']]
+            if _plen(tr, h['from'], h['to']) > gather:
+                nx = ev[i + 1] if i + 1 < len(ev) else None
+                if nx is None or nx['type'] == 'hold':
+                    d['to'] = h['to']
+                    del ev[i]
+                    continue
+                new = round(h['to'] - pickup, 3)
+                if new > d['to']:
+                    d['to'] = new
+                    h['from'] = new
+        i += 1
     return play

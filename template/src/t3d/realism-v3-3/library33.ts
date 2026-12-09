@@ -41,7 +41,7 @@ export type Seg =
   | {k: 'pivot'; side: 0 | 1; t0: number; t1: number; dyaw: number}
   | {k: 'catch'; t: number; from?: string; style?: PassStyle}
   | {k: 'dribble'; push: number; floor: number; catch: number}
-  | {k: 'dribbleRun'; t0: number; t1: number; hand?: 1 | -1; floors: number[]}
+  | {k: 'dribbleRun'; t0: number; t1: number; hand?: 1 | -1; floors: number[]; /** 2026-12-09 crossovers (dribbleGuard plays): hand switches on the bounce at each time */ cross?: number[]}
   | {k: 'pass'; t: number; to: string; style?: PassStyle; t1?: number}
   | {k: 'jumpshot'; release: number; H?: number; quick?: boolean}
   // E2A Motion Engine V4 (2026-11-28, opt-in primitives; plays that do not use them compile exactly as before):
@@ -71,7 +71,7 @@ export type Clip32 = Omit<Clip31, 'arms'> & {
   stanceW: Key[]; // extra half-width of the stance (m) added to every planted lateral offset
   /** V3.3: every ball window of the player [start, end) with how it starts (catch / start / handoff) and ends */
   windows: {a: number; b: number; start: 'catch' | 'start' | 'handoff'; end: 'pass' | 'shot' | 'handoff' | 'none'; from?: string; to?: string}[];
-  dribbles: {t0: number; t1: number; hand: 1 | -1; floors: number[]; push?: number[]; catch?: number[]}[];
+  dribbles: {t0: number; t1: number; hand: 1 | -1; floors: number[]; push?: number[]; catch?: number[]; cross?: number[]}[];
   passes: {t: number; to: string; style: PassStyle; t1?: number}[];
   catches: {t: number; from?: string; style: PassStyle}[];
   stances: {t0: number; t1: number; pose?: Stance}[];
@@ -354,7 +354,11 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
     // V3.3: catch-and-shoot timing adapts to the time the play gives after the catch (the dip IS the catch absorption
     // when the release comes < 1 s after the catch); the fixed 1.05 s gather of V3.2 started the shot before the catch
     const lastCatch = Math.max(-Infinity, ...of('catch').map((x) => x.t).filter((x) => x < shotSeg.release));
-    const armT = Math.max(t0 - 1.05, Number.isFinite(lastCatch) ? lastCatch + 0.02 : -Infinity);
+    // 2026-12-09 (dribbleGuard, E2AL-004 drop pull-up): a shot off the dribble starts its arms at the pick-up, never inside
+    // the live dribble (armT up to 1.05 s before the take-off took the arms off the ball for the last bounces)
+    const lastDrib = (play as Play & {dribbleGuard?: boolean}).dribbleGuard
+      ? Math.max(-Infinity, ...of('dribbleRun').map((x) => x.t1).filter((x) => x < shotSeg.release + 1e-6)) : -Infinity;
+    const armT = Math.max(t0 - 1.05, Number.isFinite(lastCatch) ? lastCatch + 0.02 : -Infinity, Number.isFinite(lastDrib) ? lastDrib - 0.06 : -Infinity);
     // quick catch-and-shoot (catch < ~0.4 s before the takeoff): the legs start the dip DURING the 1-2 hop, before the
     // ball is in the hands (armT = when the hands own the shot); otherwise gather = armT as in V3.2
     const gatherT = shotSeg.quick ? Math.min(armT, t0 - PUSH33 - 0.24) : armT;
@@ -377,7 +381,7 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
       const tk: 0 | 1 = hand === 1 ? 0 : 1; // right hand -> left foot take-off
       const kd = (1 - tk) as 0 | 1;
       shot.layup = {hand};
-      shot.gatherT = Number.isFinite(lastCatch) ? Math.max(lastCatch + 0.02, t0 - 0.62) : t0 - 0.45;
+      shot.gatherT = Math.max(Number.isFinite(lastCatch) ? Math.max(lastCatch + 0.02, t0 - 0.62) : t0 - 0.45, Number.isFinite(lastDrib) ? Math.min(lastDrib - 0.06, t0 - 0.2) : -Infinity);
       shot.armT = shot.gatherT;
       shot.dipT = Math.max(shot.gatherT + 0.05, t0 - PUSH33 - 0.12);
       shot.recoverT = t1 + 0.5;
@@ -558,6 +562,12 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
         else if (nt - ct >= 0.12) k.t = nt;
         else timeline.splice(i, 1);
       }
+      // (3) 2026-12-09 (E2A Learn 004-012 review): a catch straight into a dribble (dribble starts AT the catch) put the
+      // catch's 'give' key at the same time as the 'dribble' key; the sort kept 'give' last, so the receiver ran the
+      // whole dribble with the ball in his hands (renders as a travel, no bounce). The dribble key now follows the give.
+      const dk = timeline.find((k) => k.m === 'dribble' && Math.abs(k.t - d.t0) < 1e-6);
+      const gv = timeline.find((k) => k.m === 'give' && k.t >= d.t0 - 0.02 && k.t < d.t0 + 0.3);
+      if (dk && gv && dk.t <= gv.t + 0.06) dk.t = gv.t + 0.08;
       const pk = timeline.find((k) => k.m === 'pass' && k.t > d.t1 - 0.4 && k.t <= d.t1 + 0.02);
       const gk = timeline.find((k) => k.m === 'gather' && Math.abs(k.t - d.t1) < 1e-6);
       if (pk && gk) gk.t = Math.max(d.t0 + 0.2, pk.t - 0.12);
@@ -610,7 +620,7 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
     stanceW, vary: {...V, profile: PF, k: K}, script, facing: heading,
     windows: wins, passes,
     // single bounces of a script ('dribble' push / floor / catch) run on the SAME live-dribble model with their exact times
-    dribbles: [...of('dribbleRun').map((d) => ({t0: d.t0, t1: d.t1, hand: d.hand ?? 1, floors: d.floors})),
+    dribbles: [...of('dribbleRun').map((d) => ({t0: d.t0, t1: d.t1, hand: d.hand ?? 1, floors: d.floors, ...(d.cross?.length ? {cross: d.cross} : {})})),
       ...of('dribble').map((d) => ({t0: d.push - 0.18, t1: d.catch + 0.3, hand: 1 as const, floors: [d.floor], push: [d.push], catch: [d.catch]}))].sort((a, b) => a.t0 - b.t0),
     catches: catches.map((x) => ({t: x.t, from: x.from, style: x.style ?? 'chest'})),
     stances: of('stand').map((x) => ({t0: x.t0, t1: x.t1, pose: x.pose})), profile: PF,

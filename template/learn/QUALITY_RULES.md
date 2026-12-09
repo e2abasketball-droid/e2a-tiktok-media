@@ -59,3 +59,11 @@ npx tsx learn/tools/closeup.mts <props> <out> <shot> <player> vt0 vt1   # fotos 
 
 Resultado E2AL-003 V2: ball-handling 0/20, contacto 0 CONTACT/INTERCEPT, man 259/259, motor 283/285 (los dos
 fallos son los errores enseñados: bloqueo en movimiento y pase interceptado).
+
+### Integración de las reglas compartidas (2026-12-09, commit de 004-012 2ea2269)
+- E2AL-003 usa `ball_rules` (secure catch 0,3 s + bote mínimo 0,55 s + pull-up gather 0,5 s + crossovers en v33).
+- Con el bote mínimo de 0,55 s los botes cortos del short roll (hedge / g3) pasaban a balón retenido = TRAVEL:
+  el bote se alargó a 3,55 s y el tiro / pase se retrasó (hedge tiro 4,05; g3 pase T+3,75), con X5 y X4 retrasados para
+  que el tirador siga abierto (test-play ≥ 1,8 m).
+- `ballgrip_audit` marca SNAP 7,8 m/s (umbral 7) en el hedge a 3,59 s: es la recogida del bote (balón sube del suelo al
+  pecho), revisada en close-up fotograma a fotograma (closeup.mts 209,25–209,85 s): movimiento continuo, aceptado.

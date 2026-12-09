@@ -7,6 +7,7 @@ a coach sees at once. Detects, never edits.
   HAND       a dribble whose hand (default right) is on the side of the nearest defender within 3 m (ball not protected)
   SHORT      a dribble with a long move and too few bounces (> 1.4 m of travel per bounce)
   POCKET     (v33) a catch / pass arm key that lands inside a live dribble and holds the ball in the pocket
+  REDRIB     (2026-12-09) a dribble picked up and restarted by the same player (double dribble on screen)
   CATCH      (2026-12-09, E2AL-003) a dribble that starts ON the catch (no secured two-hand phase >= 0.25 s first):
              the engine bounces the ball within 0.25 s of the contact and it leaves the receiver's hands (playkit secure_catches)
   LAYUP      catch -> take-off of a layup with more ground than a legal gather (> 2.4 m without a dribble)
@@ -91,11 +92,24 @@ def audit(play):
             L = path(tr, e['from'], e['to'])
             n = max(1, round(dur * 2.0))
             hand = e.get('hand', 1)
+            # 2026-12-09: crossovers ('cross' times, merge_dribbles) switch the hand inside one live dribble
+            hand_at = lambda t: hand * (-1) ** sum(1 for c in e.get('cross', []) if c <= t)
             # side of the nearest defender over the dribble
             bad, worst = 0, None
             for k in range(1, 10):
                 t = e['from'] + dur * k / 10
                 side, d, pid = dribble_hand_side(play, e, t)
+                if d < 3.0 and side == hand_at(t):
+                    bad += 1
+                    worst = worst or (round(t, 2), pid, round(d, 2))
+            if bad >= 3:
+                out.append(('HAND', e['player'], round(e['from'], 2), round(e['to'], 2), f"{'right' if hand_at(worst[0]) == 1 else 'left'} hand, defender on that side {worst}"))
+            # REDRIBBLE (2026-12-09): a new dribble by the same player right after this one = pick-up + re-dribble on screen
+            j = i + 1
+            while j < len(ev) and ev[j]['type'] == 'hold' and not ev[j].get('dribble') and ev[j]['player'] == e['player'] and ev[j]['to'] - ev[j]['from'] < 0.35:
+                j += 1
+            if j < len(ev) and ev[j]['type'] == 'hold' and ev[j].get('dribble') and ev[j]['player'] == e['player']:
+                out.append(('REDRIB', e['player'], round(e['to'], 2), round(ev[j]['from'], 2), 'dribble picked up and started again (double dribble): merge (playkit.merge_dribbles)'))
                 hk = hand * (-1) ** sum(1 for c in e.get('cross', []) if c <= t)  # crossovers switch the hand (2026-12-09)
                 if d < 3.0 and side == hk and all(abs(t - c) > 0.2 for c in e.get('cross', [])):
                     bad += 1
