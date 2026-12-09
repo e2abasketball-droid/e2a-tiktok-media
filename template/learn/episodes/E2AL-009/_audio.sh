@@ -19,5 +19,6 @@ python3 scripts/voice-dynamics.py --voice public/e2al009/voice.wav --words learn
   --curve learn/episodes/E2AL-009/curve.json --out public/e2al009/voice.mix.wav --preserve --music-gain ${E2AL_MUSIC_DB:-2.0} \
   --music public/e2al009/music.mp3 --mix-out public/e2al009/mix.wav --mix-lufs -14 --duration $DUR \
   --report learn/episodes/E2AL-009/voice-dynamics.json
-ffmpeg -v error -y -i public/e2al009/mix.wav -af "alimiter=limit=-2.0dB:level=disabled:attack=1:release=60:asc=1" -ar 48000 -c:a pcm_s24le public/e2al009/mix.final.wav
+ffmpeg -v error -y -i public/e2al009/mix.wav -af "volume=1.4dB,aresample=192000,alimiter=limit=-2.3dB:level=disabled:attack=1:release=80:asc=1,aresample=48000" -c:a pcm_s24le public/e2al009/mix.final.wav
+# 4x oversampled limiter: the AAC 320k master measured TP +0.3 dBTP with the plain limiter; this gives -1.6 dBTP after AAC
 echo "AUDIO $DUR"
