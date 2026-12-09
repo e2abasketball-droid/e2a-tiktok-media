@@ -1,0 +1,295 @@
+{
+ "e2al19-c2-align": {
+  "title": "E2AL-019 man-to-man pressure: everyone denied, one safety deep",
+  "duration": 5.0,
+  "marks": {
+   "start": 0.0,
+   "end": 5.0
+  }
+ },
+ "e2al19-c2-long": {
+  "title": "E2AL-019 nobody deep: the long pass beats everyone",
+  "duration": 10.962,
+  "marks": {
+   "start": 0.0,
+   "long": 2.15,
+   "long_c": 3.37,
+   "inbound": 2.15,
+   "inbound_c": 3.37,
+   "layup": 9.362,
+   "layup_in": 9.762,
+   "gather": 8.764,
+   "end": 10.962
+  }
+ },
+ "e2al19-c3-vcut": {
+  "title": "E2AL-019 V-cut vs denial: walk him down, plant, explode back to the ball",
+  "duration": 7.813,
+  "marks": {
+   "start": 0.0,
+   "plant": 1.825,
+   "inbound": 2.641,
+   "inbound_c": 3.551,
+   "catch": 3.551,
+   "end": 7.813
+  }
+ },
+ "e2al19-c3-backdoor": {
+  "title": "E2AL-019 backdoor: D1 jumps the V-cut, O1 goes behind him",
+  "duration": 7.895,
+  "marks": {
+   "start": 0.0,
+   "plant": 1.348,
+   "long": 1.898,
+   "long_c": 3.238,
+   "inbound": 1.898,
+   "inbound_c": 3.238,
+   "catch": 3.238,
+   "end": 7.895
+  }
+ },
+ "e2al19-c4-inbound": {
+  "title": "E2AL-019 inbounder: step back, ball high, fake, pass away from the hands",
+  "duration": 4.939,
+  "marks": {
+   "start": 0.0,
+   "plant": 1.615,
+   "inbound": 2.317,
+   "inbound_c": 3.236,
+   "catch": 3.236,
+   "end": 4.939
+  }
+ },
+ "e2al19-c4-corner": {
+  "title": "E2AL-019 mistake: catching in the corner, the trap is waiting",
+  "duration": 4.591,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.25,
+   "inbound_c": 1.991,
+   "trap": 2.591,
+   "end": 4.591
+  }
+ },
+ "e2al19-c5-screen": {
+  "title": "E2AL-019 screen for the denied point guard: shoulder to shoulder, back to the ball",
+  "duration": 7.782,
+  "marks": {
+   "start": 0.0,
+   "screen": 1.884,
+   "screen_hit": 2.684,
+   "inbound": 3.267,
+   "inbound_c": 4.182,
+   "catch": 4.182,
+   "end": 7.782
+  }
+ },
+ "e2al19-c5-switch": {
+  "title": "E2AL-019 the defense switches the screen: the screener seals and slips",
+  "duration": 7.944,
+  "marks": {
+   "start": 0.0,
+   "screen": 1.884,
+   "inbound": 3.719,
+   "inbound_c": 4.411,
+   "catch": 4.411,
+   "end": 7.944
+  }
+ },
+ "e2al19-c6-protect": {
+  "title": "E2AL-019 protect the ball: chin, then dribble with the hand away from the defender",
+  "duration": 7.219,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.577,
+   "inbound_c": 1.367,
+   "catch": 1.367,
+   "end": 7.219
+  }
+ },
+ "e2al19-c7-pace": {
+  "title": "E2AL-019 change of pace: slow down, he settles, crossover, burst",
+  "duration": 7.882,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.577,
+   "inbound_c": 1.367,
+   "catch": 1.367,
+   "hesitate": 3.446,
+   "burst": 4.446,
+   "end": 7.882
+  }
+ },
+ "e2al19-c7-retreat": {
+  "title": "E2AL-019 retreat dribble: pushed to the sideline, two dribbles back, attack again",
+  "duration": 8.86,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.577,
+   "inbound_c": 1.367,
+   "catch": 1.367,
+   "sideline": 4.169,
+   "retreat": 4.169,
+   "end": 8.86
+  }
+ },
+ "e2al19-c8-ahead": {
+  "title": "E2AL-019 pass ahead: beat your man, look ahead, throw over the lane defender",
+  "duration": 13.264,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.577,
+   "inbound_c": 1.367,
+   "catch": 1.367,
+   "ahead": 4.672,
+   "ahead_c": 5.963,
+   "layup": 11.664,
+   "layup_in": 12.064,
+   "gather": 11.066,
+   "end": 13.264
+  }
+ },
+ "e2al19-c9-jump": {
+  "title": "E2AL-019 jump switch: see him leave, pass before he arrives",
+  "duration": 8.6,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.577,
+   "inbound_c": 1.367,
+   "catch": 1.367,
+   "jump": 3.117,
+   "jump_arrive": 4.067,
+   "ahead": 3.617,
+   "ahead_c": 4.535,
+   "end": 8.6
+  }
+ },
+ "e2al19-c9-ignore": {
+  "title": "E2AL-019 mistake: ignoring the approaching defender",
+  "duration": 7.337,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.577,
+   "inbound_c": 1.367,
+   "catch": 1.367,
+   "jump": 3.267,
+   "jump_arrive": 4.217,
+   "trap": 4.567,
+   "steal": 5.717,
+   "steal_c": 6.137,
+   "end": 7.337
+  }
+ },
+ "e2al19-c10-pivot": {
+  "title": "E2AL-019 double team on the catch: pivot away, ball high, find the outlet",
+  "duration": 8.876,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.74,
+   "inbound_c": 1.609,
+   "trap": 2.109,
+   "outlet": 3.559,
+   "outlet_c": 4.059,
+   "end": 8.876
+  }
+ },
+ "e2al19-c10-retreat": {
+  "title": "E2AL-019 retreat dribble stretches the trap, then pass over it",
+  "duration": 10.769,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.577,
+   "inbound_c": 1.367,
+   "catch": 1.367,
+   "retreat": 3.767,
+   "jump": 3.017,
+   "jump_arrive": 3.967,
+   "trap": 4.167,
+   "over": 5.017,
+   "over_c": 6.141,
+   "end": 10.769
+  }
+ },
+ "e2al19-c11-game": {
+  "title": "E2AL-019 game speed: V-cut, change of pace, beat the jump, three on two, layup",
+  "duration": 15.18,
+  "marks": {
+   "start": 0.0,
+   "inbound": 2.196,
+   "inbound_c": 3.02,
+   "catch": 3.02,
+   "hesitate": 4.832,
+   "jump": 6.252,
+   "jump_arrive": 7.202,
+   "ahead": 6.752,
+   "ahead_c": 7.65,
+   "extra": 10.457,
+   "extra_c": 11.02,
+   "layup": 13.58,
+   "layup_in": 13.98,
+   "gather": 12.982,
+   "end": 15.18
+  }
+ },
+ "e2al19-c11-recover": {
+  "title": "E2AL-019 the defense recovers: set up the half-court offense",
+  "duration": 9.816,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.577,
+   "inbound_c": 1.367,
+   "catch": 1.367,
+   "set": 7.811,
+   "set_c": 8.516,
+   "end": 9.816
+  }
+ },
+ "e2al19-m1-pickup": {
+  "title": "E2AL-019 mistake 1: picking up the dribble too early",
+  "duration": 6.115,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.577,
+   "inbound_c": 1.367,
+   "catch": 1.367,
+   "trap": 4.215,
+   "end": 6.115
+  }
+ },
+ "e2al19-m2-sideline": {
+  "title": "E2AL-019 mistake 2: dribbling to the sideline with no escape",
+  "duration": 6.577,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.577,
+   "inbound_c": 1.367,
+   "catch": 1.367,
+   "trap": 4.777,
+   "end": 6.577
+  }
+ },
+ "e2al19-m4-angle": {
+  "title": "E2AL-019 mistake 4: poor receiving angle, the pass is stolen",
+  "duration": 3.47,
+  "marks": {
+   "start": 0.0,
+   "steal": 1.35,
+   "steal_c": 1.97,
+   "inbound": 1.35,
+   "end": 3.47
+  }
+ },
+ "e2al19-m5-force": {
+  "title": "E2AL-019 mistake 5: forcing a pass under pressure",
+  "duration": 4.459,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.74,
+   "inbound_c": 1.609,
+   "trap": 2.109,
+   "steal": 2.759,
+   "steal_c": 3.259,
+   "end": 4.459
+  }
+ }
+}
