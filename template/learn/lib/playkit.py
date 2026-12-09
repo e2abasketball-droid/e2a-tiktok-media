@@ -548,5 +548,65 @@ class Play:
 
     def write(self, out_dir=PLAYS_DIR):
         d = self.to_dict()
+        auto_hands(d)
+        d['dribbleGuard'] = True
         json.dump(d, open(os.path.join(out_dir, self.pid + '.json'), 'w'), indent=1)
         return d
+
+
+# ---------------------------------------------------------------- ball-handling rules (2026-12-09, owner review E2AL-001)
+def _ppos(tr, t):
+    if t <= tr[0][0]:
+        return tr[0][1], tr[0][2]
+    for a, b in zip(tr, tr[1:]):
+        if a[0] <= t <= b[0]:
+            u = (t - a[0]) / max(1e-9, b[0] - a[0])
+            return a[1] + u * (b[1] - a[1]), a[2] + u * (b[2] - a[2])
+    return tr[-1][1], tr[-1][2]
+
+
+def defender_side(play, pid, t):
+    """(side, dist, defender) of the nearest defender relative to pid's heading at t, ENGINE frame.
+    side +1 = on the handler's right, -1 = left. Heading = direction of travel, or the rim when standing."""
+    tr = play['tracks'][pid]
+    p = _ppos(tr, t)
+    a, b = _ppos(tr, t - 0.15), _ppos(tr, t + 0.15)
+    hx, hy = b[0] - a[0], b[1] - a[1]
+    if math.hypot(hx, hy) < 0.05:
+        hx, hy = -p[0], 1.575 - p[1]
+    n = math.hypot(hx, hy) or 1
+    hx, hy = hx / n, hy / n
+    best = None
+    for x, ttr in play['tracks'].items():
+        if x.startswith('X'):
+            q = _ppos(ttr, t)
+            d = math.dist(p, q)
+            if best is None or d < best[0]:
+                best = (d, x, q)
+    d, x, q = best
+    rx, ry = q[0] - p[0], q[1] - p[1]
+    return (1 if rx * hy - ry * hx > 0 else -1), d, x
+
+
+def dribble_hand(play, h, near=4.0):
+    """protecting hand for a dribble hold: the hand AWAY from the nearest defender (weighted 1/d over the dribble,
+    defenders within `near` m). None = no defender close enough (keep the engine default, right hand)."""
+    w = 0.0
+    dur = h['to'] - h['from']
+    for k in range(1, 12):
+        side, d, _ = defender_side(play, h['player'], h['from'] + dur * k / 12)
+        if d < near:
+            w += side / max(0.6, d)
+    if abs(w) < 1e-6:
+        return None
+    return -1 if w > 0 else 1
+
+
+def auto_hands(play):
+    """E2A rule: every dribble without an explicit hand gets the protecting hand (left when the defender is on the
+    right). Only 'hand': -1 is written (right = engine default), so right-handed dribbles stay byte-identical."""
+    for h in play['ball']:
+        if h['type'] == 'hold' and h.get('dribble') and 'hand' not in h:
+            if dribble_hand(play, h) == -1:
+                h['hand'] = -1
+    return play
