@@ -1,0 +1,429 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -18.94,
+ "voice_in": {
+  "I": -24.9,
+  "LRA": 5.8,
+  "TP": -5.4
+ },
+ "voice_out": {
+  "I": -16.3,
+  "LRA": 5.5,
+  "TP": -1.9
+ },
+ "lines": [
+  {
+   "text": "How to attack a matchup zone. It looks like a zone, but it guards you like man-to-man.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.54,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.39
+  },
+  {
+   "text": "A matchup zone mixes two defenses. Every defender guards a player, but only inside his own area.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.45,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.47
+  },
+  {
+   "text": "When you leave his area, he hands you to a teammate. That handoff is where the defense is weakest.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.97,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.05
+  },
+  {
+   "text": "Matchup zones are not all the same. Here we use one version: a two-three matchup that matches your set.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.85,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.11
+  },
+  {
+   "text": "First, recognize it. Start in a one-two-two set, and look at the defense.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.59,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.6
+  },
+  {
+   "text": "Five defenders, five attackers, one on one. It looks like man-to-man.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.94,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.08
+  },
+  {
+   "text": "Now send a cutter through the lane, and watch his defender.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.75,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.2
+  },
+  {
+   "text": "He follows the cutter to the lane line. Then he lets him go, and returns to his area. That is a matchup zone.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.75,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.12
+  },
+  {
+   "text": "Compare it with a traditional two-three zone. The zone keeps its shape: two defenders up, three down.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.55,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.57
+  },
+  {
+   "text": "Against one guard, the two top defenders split the point, and the wings are open gaps.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.19,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.21
+  },
+  {
+   "text": "The matchup changes its shape. One defender on the point, one on each wing. No easy gaps.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.16,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.26
+  },
+  {
+   "text": "The zone guards space. Man-to-man guards players. The matchup guards players, inside a space.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.48,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.52
+  },
+  {
+   "text": "To beat it, know its rules. These are the rules of this version.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.77,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.69
+  },
+  {
+   "text": "On the ball: pressure, like man-to-man. Off the ball: sink into the gaps, like a zone.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.75,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.94
+  },
+  {
+   "text": "A cutter is followed to the lane line, then handed to the back line. The defender returns to his area.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.07,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.19
+  },
+  {
+   "text": "So every time a player moves, ask one question. Is his defender following him, or protecting an area?",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.85,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.15
+  },
+  {
+   "text": "Follows all the way: man-to-man. Never follows: a zone. Follows, then lets go: a matchup.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.49,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.35
+  },
+  {
+   "text": "Spacing comes first. One attacker in each area, four to five metres apart.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.66,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.67
+  },
+  {
+   "text": "Now one defender cannot guard two players, and every handoff is a long way.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.43,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.45
+  },
+  {
+   "text": "Fill the top, both wings, the corner, and keep one player on the block.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.19,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.7
+  },
+  {
+   "text": "Cutting is your best weapon. Every cut forces the defense to make a decision.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.96,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.05
+  },
+  {
+   "text": "The point guard passes to the wing, and cuts through the lane to the weak-side corner.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.85,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.15
+  },
+  {
+   "text": "His defender follows to the lane line, and hands him to the back line. The others fill behind the cut.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.92,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.0
+  },
+  {
+   "text": "Three defenders exchange players at once. For a moment, nobody is sure who guards whom.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.66,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.26
+  },
+  {
+   "text": "Now, screen the defender who has to follow.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.12,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.14
+  },
+  {
+   "text": "The corner runs the baseline. His defender follows him across the lane.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.36,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.46
+  },
+  {
+   "text": "The post screens the follower. The next defender must leave the post, or give up the corner.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.68,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.27
+  },
+  {
+   "text": "He stays home. The pass goes to the corner. Open shot. Screen the responsibility, not the nearest man.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.04,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.63
+  },
+  {
+   "text": "An exchange is a moment, not a position. Attack it while it happens.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.85,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.99
+  },
+  {
+   "text": "The cut has pulled the defense into an exchange. The ball moves fast: to the top, then to the wing.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.96,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.03
+  },
+  {
+   "text": "The wing defender is still coming back from the lane. Catch, and shoot.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.42,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.23
+  },
+  {
+   "text": "If he recovers in time, drive the closeout. The back line must help, and the corner is open.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.75,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.05
+  },
+  {
+   "text": "Overload one side. Four attackers on the ball side, one on the weak side.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.48,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.45
+  },
+  {
+   "text": "The matchup slides with the overload. One defender is left on the weak side, in the lane.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.86,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.11
+  },
+  {
+   "text": "Move the ball to the corner, back to the wing, and skip it to the weak side.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.74,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.25
+  },
+  {
+   "text": "One defender cannot guard the rim and the shooter. Long closeout, open shot.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.09,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.45
+  },
+  {
+   "text": "The high post is the soft spot between the top and the back line.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.26,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.33
+  },
+  {
+   "text": "The post flashes to the free-throw line, and catches facing the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.34,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.4
+  },
+  {
+   "text": "The middle defender steps up. The low defender slides in to protect the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.85,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.07
+  },
+  {
+   "text": "Now the short corner is open. High post to short corner, and an easy finish.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.66,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.13
+  },
+  {
+   "text": "Let's put it together, at game speed.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.21,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.33
+  },
+  {
+   "text": "Pass, cut, and fill. The defense exchanges. Quick reversal, a drive, and the help comes.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.4,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.7
+  },
+  {
+   "text": "Kick it to the corner. Open shot.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.79,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.97
+  },
+  {
+   "text": "Treating it like a static zone. The ball goes around, nobody moves, every pass is guarded. Cut, and make them exchange.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.8,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.04
+  },
+  {
+   "text": "Standing still after passing. The passer watches, and his defender relaxes. Pass, then cut, and make him decide.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.58,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.69
+  },
+  {
+   "text": "Cutting without purpose. The cutter runs into a crowded area. Cut into empty space, and fill behind him.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.06,
+   "gain_db": 0.62,
+   "level_out_rel_db": -1.67
+  },
+  {
+   "text": "Poor spacing. Two attackers in one area, and one defender guards both. Keep four to five metres apart.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.27,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.3
+  },
+  {
+   "text": "Ignoring defensive exchanges. The exchange is over before the ball moves. Move the ball while they are still exchanging.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.08,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.06
+  },
+  {
+   "text": "Recognize it first. Watch the cutter's defender: follows, then lets go. That is a matchup.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.49,
+   "gain_db": 0.05,
+   "level_out_rel_db": -1.61
+  },
+  {
+   "text": "Space the floor. Cut with purpose, and fill behind every cut. Screen the responsibility. Attack the exchange. Overload, and skip. Use the high post.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.87,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.04
+  },
+  {
+   "text": "E2A Learn. More than a game.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.09,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.0
+  }
+ ],
+ "mix": {
+  "I": -14.6,
+  "LRA": 5.9,
+  "TP": -1.5
+ }
+}

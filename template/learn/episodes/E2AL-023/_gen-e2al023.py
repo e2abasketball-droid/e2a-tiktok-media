@@ -257,7 +257,7 @@ def build(words, voice, music=None):
     t0, t1 = cut['ch2'], r3(S(6) - 0.2)
     gF = W(5, 'Five')
     clip('02-set', t0, t1, 'base', [(t0, 0.0), (t1, 0.35)], [key(t0, CAM_HIGH), key(gF, CAM_MAIN), key(t1, CAM_MAIN)],
-         markers(t0, t1) + [ftext('POINT', 0, 10.0, W(4, 'onetwotwo') - 0.1, gF, 0.42), ftext('WING', 5.0, 8.15, W(4, 'onetwotwo'), gF, 0.42),
+         markers(t0, t1) + [ftext('POINT', 1.9, 9.35, W(4, 'onetwotwo') - 0.1, gF, 0.42), ftext('WING', 5.0, 8.15, W(4, 'onetwotwo'), gF, 0.42),
                             ftext('WING', -5.0, 8.15, W(4, 'onetwotwo'), gF, 0.42), ftext('CORNER', -6.0, 0.35, W(4, 'onetwotwo') + 0.1, gF, 0.42),
                             ftext('POST', 3.05, 0.55, W(4, 'onetwotwo') + 0.1, gF, 0.42)] + covs(gF + 0.1, t1))
     item('caption', S(4), gF - 0.2, text='1-2-2 SET', sub='point · two wings · corner · post')
@@ -270,7 +270,7 @@ def build(words, voice, music=None):
                                       (W(7, 'go') + 0.2, H + 0.4), (gR + 0.3, H + 1.25), (W(7, 'matchup') + 0.3, H + 2.0), (t1, DUR['id-mu'])],
          [key(t0, CAM_MAIN), key(W(6, 'watch') - 0.2, CAM_LEFT_P), key(t1, CAM_LEFT_P)],
          markers(t0, t1) + passes('id-mu', t0, t1) + [route('O1', CUT0, H + 1.5, W(6, 'cutter') - 0.2, t1, GOLD), ring('X1', W(6, 'watch') - 0.1, t1, GOLD, 1.05, True),
-                                                      ftext('LANE LINE', -2.45, 5.25, gL - 0.3, gR, 0.38, GOLD)] + areas(gR - 0.2, t1, ('X1',)) +
+                                                      ftext('LANE LINE', -2.45, 5.25, gL - 0.3, gR, 0.5, GOLD)] + areas(gR - 0.2, t1, ('X1',)) +
          [prev(['X1'], H, H + 1.6, gR - 0.2, t1)] + calls('id-mu', skip=('SWITCH!',)),
          [pin('X1', 'FOLLOWS', W(7, 'follows') - 0.1, gT - 0.1, 'gold'), pin('X1', 'LETS GO', gT, gR - 0.1, 'gold'), pin('X1', 'RETURNS TO HIS AREA', gR, t1, 'gold')],
          maxv=0.85)
@@ -322,7 +322,7 @@ def build(words, voice, music=None):
     gHd = W(14, 'handed')
     clip('04-handoff', t0, t1, 'id-mu', [(t0, CUT0 - 0.1), (W(14, 'lane') + 0.2, H - 0.3), (gHd + 0.1, H + 0.2), (W(14, 'returns') + 0.3, H + 1.1), (t1, H + 1.8)],
          [key(t0, CAM_LEFT_P), key(t1, CAM_LEFT_P)],
-         markers(t0, t1) + [route('O1', CUT0, H + 1.4, t0, t1, GOLD), ftext('LANE LINE', -2.45, 5.25, t0, gHd, 0.38, GOLD)] + areas(W(14, 'returns') - 0.2, t1, ('X1',)) +
+         markers(t0, t1) + [route('O1', CUT0, H + 1.4, t0, t1, GOLD), ftext('LANE LINE', -2.45, 5.25, t0, gHd, 0.5, GOLD)] + areas(W(14, 'returns') - 0.2, t1, ('X1',)) +
          [prev(['X1'], H, H + 1.6, W(14, 'returns') - 0.2, t1)] + calls('id-mu', skip=('SWITCH!',)), maxv=0.8)
     item('point', S(14) - 0.1, t1 + 0.2, heading='A cutter', items=[
         {'text': 'Followed to the lane line', 'at': r3(W(14, 'followed') - 0.05)}, {'text': 'Handed to the back line', 'at': r3(gHd - 0.05)},
@@ -342,9 +342,9 @@ def build(words, voice, music=None):
          markers(gN - 0.15, gFo - 0.15) + [route('O1', CUT0, H + 1.0, gN - 0.15, gFo - 0.15, GOLD), ring('X1', gN, gFo - 0.15, WHITE, 1.0)], maxv=1.1)
     clip('04-test-mu', gFo - 0.15, t1, 'id-mu', [(gFo - 0.15, CUT0 + 0.2), (W(16, 'go') + 0.3, H + 0.5), (t1, H + 1.6)], [key(gFo - 0.15, CAM_LEFT), key(t1, CAM_LEFT)],
          markers(gFo - 0.15, t1) + [route('O1', CUT0, H + 1.2, gFo - 0.15, t1, GOLD), ring('X1', gFo, t1, GOLD, 1.0, True)] + calls('id-mu', skip=('SWITCH!',)), maxv=1.0)
-    item('table', S(16) - 0.15, t1 + 0.2, heading='THE TEST: WATCH THE CUTTER\'S DEFENDER', cols=[
-        {'text': 'MAN-TO-MAN', 'at': r3(S(16))}, {'text': 'ZONE', 'at': r3(gN - 0.1)}, {'text': 'MATCHUP', 'at': r3(gFo - 0.1)}], rows=[
-        {'label': 'He…', 'at': r3(S(16)), 'cells': ['follows all the way', 'never follows', 'follows, then lets go']}])
+    item('caption', S(16), gN - 0.2, text='FOLLOWS ALL THE WAY', sub='man-to-man')
+    item('caption', gN - 0.1, gFo - 0.2, text='NEVER FOLLOWS', sub='a zone')
+    item('caption', gFo - 0.1, t1, text='FOLLOWS, THEN LETS GO', sub='a matchup', tone='gold')
 
     # =========================================================================================== CH5 SPACING
     card(5, 'One attacker in each area')
@@ -450,7 +450,7 @@ def build(words, voice, music=None):
          markers(t0, t1) + [space(0.2, 5.35, W(36, 'soft') - 0.2, W(37, 'line') + 0.3, 1.1, GOLD), route('O5', hp['flash'], hp['hp_c'], S(37) - 0.1, t1, GOLD),
                             ring('X4', gSl - 0.15, t1, RED, 1.0), space(-4.35, 0.95, W(39, 'short') - 0.2, W(39, 'corner', 1) + 0.4, 0.9, GOLD)] +
          passes('hipost', t0, t1, GOLD, hp['hp'] - 0.1) + calls('hipost'),
-         [pin('O5', 'FACES THE RIM', W(37, 'facing') - 0.1, W(38, 'steps') - 0.1, 'gold'), pin('X1', 'STEPS UP', W(38, 'steps') - 0.1, gSl - 0.1, 'white'),
+         [pin('O5', 'FACES THE RIM', W(37, 'facing') - 0.1, W(38, 'steps') - 0.1, 'gold'), pin('X5', 'STEPS UP', W(38, 'steps') - 0.1, gSl - 0.1, 'white'),
           pin('O4', 'SHORT CORNER', W(39, 'short') - 0.1, t1, 'gold')], maxv=1.05)
     item('point', S(36) - 0.1, S(37) + 1.0, heading='The high post', items=[
         {'text': 'Between the top and the back line', 'at': r3(W(36, 'between') - 0.05)}])
