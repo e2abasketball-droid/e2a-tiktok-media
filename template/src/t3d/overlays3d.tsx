@@ -22,7 +22,9 @@ import {DefSep3D, ElevatorDoors3D} from './elevator3d';
 import type {ZoneTeachOv} from './zonelinks3d';
 import {ZoneTeach3D} from './zonelinks3d';
 import type {NumAdvOv} from './advantage3d';
+import type {DualThreatOv, StackLineOv} from './dualthreat3d';
 import {NumAdvantage3D} from './advantage3d';
+import {DualThreat3D, StackLine3D} from './dualthreat3d';
 import type {CoverageFamilyOv} from './coverage3d';
 import {Coverage3D, CoverageFx3D} from './coverage3d';
 import type {RulesOv} from './rules3d';
@@ -148,6 +150,8 @@ export type Ov3 =
   | ZoneTeachOv
   /** 2026-12-08 (Triple Screen Zone Overload V2): E2A Dynamic Numerical Advantage (advantage3d.tsx) */
   | NumAdvOv
+  | DualThreatOv
+  | StackLineOv
   /** 2026-12-06 (Box Elevator): dynamic screening corridor between two screeners (elevator3d.tsx) */
   | ElevatorDoorsOv
   /** 2026-12-06 (Box Elevator V3): dynamic defensive separation, live metres (elevator3d.tsx) */
@@ -808,6 +812,10 @@ export const Overlays3D: React.FC<{play: Play; pt: number; items: LiveOv3[]}> = 
             return <ZoneTeach3D key={i} play={play} pt={pt} o={o} a={a} />;
           case 'numAdvantage':
             return <NumAdvantage3D key={i} play={play} pt={pt} o={o} a={a} />;
+          case 'dualThreat':
+            return <DualThreat3D key={i} play={play} pt={pt} o={o} a={a} />;
+          case 'stackLine':
+            return <StackLine3D key={i} play={play} pt={pt} o={o} a={a} />;
           case 'elevatorDoors':
             return <ElevatorDoors3D key={i} play={play} pt={pt} o={o} a={a} />;
           case 'defSep':
