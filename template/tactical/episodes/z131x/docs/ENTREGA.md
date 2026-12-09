@@ -2,6 +2,10 @@
 
 Brief del propietario: 8 dic 2026 23:17Z. **No publicado.** Rama `claude/project-thread-w32vha` (base difcbo a8c55bd).
 
+## Dónde están
+La carpeta del proyecto está llena (10 GB): solo admite archivos pequeños. Los vídeos e imágenes están en el repo de medios,
+rama `claude/project-thread-w32vha`, carpeta `media/manual/the-1-3-1-zone-explained-2026-12-08*`. En la carpeta del proyecto: SRT y documentos.
+
 ## Entregables
 | # | Entregable | Archivo |
 |---|---|---|
