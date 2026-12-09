@@ -405,7 +405,7 @@ def build(words, voice, music=None):
     fn = M['finish']
     t0, t1 = r3(S(32) - 0.2), r3(S(33) - 0.2)
     clip('08-finish', t0, t1, 'finish', [(t0, 0.5), (W(32, 'comes') + 0.2, 1.9), (W(32, 'open') + 0.2, fn['gather'] - 0.3), (W(32, 'Finish') + 0.4, fn['layup_in']), (t1, fn['layup_in'] + 0.4)],
-         [key(t0, CAM_DRIVE_N), key(t1, CAM_DRIVE_N)],
+         [key(t0, CAM_MAIN_N), key(t1, CAM_MAIN_N)],
          markers(t0, t1) + [route('O1', 0.55, fn['layup'], t0 + 0.1, t1, GOLD), ring('X5', W(32, 'help') - 0.1, W(32, 'open'), WHITE, 0.95), space(0.9, 1.6, W(32, 'rim') - 0.1, t1, 0.7)],
          [pin('X5', 'STAYS HOME', W(32, 'help') - 0.1, W(32, 'rim') - 0.1, 'white'), pin('O1', 'FINISH', W(32, 'Finish') - 0.2, t1, 'gold')], maxv=1.0)
     item('name', S(32) - 0.2, W(32, 'rim') - 0.2, text='READ 2 · NO HELP', sub='Nobody comes. Do not pass.', kicker='ANSWER: FINISH AT THE RIM')
