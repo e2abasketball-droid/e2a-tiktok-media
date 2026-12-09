@@ -9,7 +9,7 @@ Checks (sampled at 50 Hz):
   ball chain    holds / passes / shots are contiguous in time, a pass leaves the player who holds the ball and is caught
                 by its receiver, nobody passes or shoots without the ball, nothing after a shot
   pass geometry a pass starts within 1.2 m of the passer and ends within 1.3 m of the receiver (catch point = body)
-  zone shape    (zone plays) X5 stays in the interior (|x| <= 3.1, y <= 4.6) except when it steps up to the high post
+  zone shape    (zone plays; 3-2 and 1-3-1 variants below) X5 stays in the interior (|x| <= 3.1, y <= 4.6) except when it steps up to the high post
   claims        'open' claims: nearest defender >= min metres at the mark
   python3 learn/lib/validate.py tactical/plays/e2al-*.json [--json report.json]
 """
@@ -141,6 +141,17 @@ def check_play(pl):
         rim = (0.0, 1.575)
         bad = [round(ts[i], 2) for i in range(len(ts)) if ts[i] < zone_end and min(dist(P[x][i], rim) for x in DEF) > 2.6]
         ck('3-2 zone: a defender always near the rim (<= 2.6 m)', not bad, str(bad[:3]))
+    if pl.get('zone') and pl['zone'].get('type') == '1-3-1':
+        # (E2AL-013, additive) 1-3-1 zone: the baseline defender stays low (y <= 3.4 m: both corners, the block, the
+        # rim) and somebody protects the rim (<= 2.6 m) while the ball is outside; the middle stays between the elbows'
+        # band (|x| <= 3.7 m, 1.8 <= y <= 6.8 m: high post, ball-side post, never on the perimeter)
+        bad = [round(ts[i], 2) for i in range(len(ts)) if ts[i] < zone_end and P['X5'][i][1] > 3.4]
+        ck('1-3-1 zone: the baseline defender stays low (y <= 3.4 m)', not bad, str(bad[:3]))
+        rim = (0.0, 1.575)
+        bad = [round(ts[i], 2) for i in range(len(ts)) if ts[i] < zone_end and min(dist(P[x][i], rim) for x in DEF) > 2.6]
+        ck('1-3-1 zone: a defender always near the rim (<= 2.6 m)', not bad, str(bad[:3]))
+        bad = [round(ts[i], 2) for i in range(len(ts)) if ts[i] < zone_end and (abs(P['X3'][i][0]) > 3.7 or not 1.8 <= P['X3'][i][1] <= 6.8)]
+        ck('1-3-1 zone: the middle defender stays in the middle band', not bad, str(bad[:3]))
     for c in pl.get('claims', []):
         if c.get('type') == 'open':
             t = pl['marks'][c['at']]
