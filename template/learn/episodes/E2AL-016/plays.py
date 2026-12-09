@@ -62,11 +62,15 @@ def skip(pid, title, side='L', style='ctrl', dist=1.0, shade=15.0, late=0.0, via
     side 'L': O2 -> O3, X3 closes out (shooter side). side 'R': O3 -> O2, X2 closes out (driver side)."""
     key0, key1, a, b, x = ('R_WING', 'L_WING', 'O2', 'O3', 'X3') if side == 'L' else ('L_WING', 'R_WING', 'O3', 'O2', 'X2')
     p = setup(pid, title, ball=a, key=key0)
+    s0 = spots(key0)
+    xa = 'X' + a[1]
+    s0[xa] = (s0[xa][0], s0[xa][1] - (0.25 if side == 'L' else 0.5))      # the passer's defender a step lower: the skip leaves over his top hand
+    place(p, s0)
     p.ball_key = key1
     p.hold_to(0.9)
     c = p.pass_(a, b, 0.9, style='overhead', arc=3.6, mark='skip')
     p.shift(0.9, key1, skip=(x,))
-    if via is None and overrun == 0:
+    if via is None and overrun == 0 and dist < 1.9:
         # approach under the skip pass (baseline side of its line) until the ball has passed, then up to the spot
         ox = OFF5[b][0]
         via = (ox - math.copysign(1.75, ox), 5.2)
@@ -77,7 +81,7 @@ def skip(pid, title, side='L', style='ctrl', dist=1.0, shade=15.0, late=0.0, via
 
 
 def ctrl_swing(pid='e2al16-ctrl', title='E2AL-016 controlled closeout: sprint, chop, arm\'s length, the ball moves on'):
-    p, c, arr = skip(pid, title, 'L', 'ctrl', dist=1.0, shade=18)
+    p, c, arr = skip(pid, title, 'L', 'ctrl', dist=1.0, shade=10)
     t = r3(max(c, arr) + 1.25)
     c2 = p.pass_('O3', 'O1', t, mark='swing')
     p.shift(t, 'TOP', skip=('X3',), onball='X1')
@@ -114,8 +118,13 @@ def nonshooter(pid='e2al16-nonshooter', title='E2AL-016 non-shooter: short close
     p.mark('shoot', t)
     rim = p.miss('O3', t, hit=0.14, three=True)
     p.move('X5', t + 0.25, [(0.85, 2.2)], 'adjust', tag='boxes out, rebounds')
+    p.act('X5', {'type': 'boxout', 'face': 'rim', 'from': r3(t + 0.3), 'to': r3(rim + 0.5)})
     p.move('X3', t + 0.1, [(-3.9, 5.3)], 'jog', tag='after the shot: finds his man')
-    p.rebound('X5', r3(rim + 0.55))
+    p.rebound('X5', r3(rim + 0.8))
+    p.ball[-1]['to'] = [-0.58, 2.25, 2.75]    # catch in front of his chest pocket (engine frame), no snap into the chin
+    for a_ in p.extra_act['X5']:                 # chin the ball facing the outlet (face 'ball' = himself once he holds it)
+        if a_['type'] == 'chin':
+            a_['face'] = 'rim'
     return reg(p, end=rim + 1.6)
 
 
@@ -179,7 +188,7 @@ def stance(pid='e2al16-stance', title='E2AL-016 defensive stance on the ball: lo
         co.upright(p, 'X1', 0.0, t + 0.9)
         end = p.dribble('O1', t, t + 1.4, [(1.15, 8.0), (1.55, 6.6), (1.25, 5.35)], 'run', mark='dribble')
         co.follow(p, 'X1', 'O1', t + 0.4, end + 0.4, gap=1.7, side=0.5)
-        p.move('X2', t + 0.5, [(2.9, 5.6)], 'shuffle', tag='helps late')
+        p.move('X2', t + 0.5, [(3.2, 5.5)], 'shuffle', tag='helps late')
         rel = r3(end + 0.55)
         p.shot('O1', rel, three=False)
         p.claim(type='open', player='O1', at='shot', min=1.2, says='upright stance: beaten by one step, open pull-up')
@@ -211,7 +220,7 @@ def footwork(pid='e2al16-footwork', title='E2AL-016 footwork: slide against a co
     co.contain(p, 'X1', 'O1', e2 + 0.12, e3 + 0.3, dist=1.0, shade=0, lag=0.2, blend=0.3)
     p.move('X3', 2.9, [(-3.95, 6.5)], 'shuffle', tag='gap')
     t2 = r3(e3 + 0.55)
-    c2 = p.pass_('O1', 'O3', t2, mark='swing')
+    c2 = p.pass_('O1', 'O3', t2, fl=0.45, mark='swing')
     p.move('X3', t2 + 0.05, [co.closeout_spot(OFF5['O3'], 1.1, 15)], 'shuffle')
     p.move('X1', t2 + 0.15, [(-1.6, 7.55)], 'shuffle', tag='jump to the ball')
     return reg(p, end=c2 + 1.2)
@@ -271,7 +280,7 @@ def help_recover(pid='e2al16-help', title='E2AL-016 help on the middle drive, re
 def long_rot(pid='e2al16-long', title='E2AL-016 long rotation: baseline drive, low man, kick to the far corner, long closeout'):
     p = setup(pid, title)
     p.hold_to(0.8)
-    end = p.dribble('O2', 0.8, 2.95, [(5.6, 5.3), (5.15, 3.55), (3.95, 2.5), (2.95, 2.15)], 'run', mark='drive')
+    end = p.dribble('O2', 0.8, 3.1, [(5.6, 5.3), (5.15, 3.55), (3.95, 2.5), (2.95, 2.15)], 'run', mark='drive')
     chase(p, 'X2', 'O2', 1.0, end + 0.5, gap=0.7, lag=0.3, side=0.0)
     trap_box(p, 1.35)
     p.guard('X4', 'O2', 1.4)
@@ -285,8 +294,8 @@ def long_rot(pid='e2al16-long', title='E2AL-016 long rotation: baseline drive, l
     p.move('X1', t + 0.2, [(-4.35, 6.2)], 'run', tag='rotate up: takes the wing')
     p.call(t + 0.25, 'X1', 'GOT WING!')
     p.move('X2', t + 0.2, [(0.1, 7.95)], 'sprint', vmax=5.6, tag='beaten defender sprints to the top')
-    for x, o in (('X3', 'O4'), ('X1', 'O3'), ('X2', 'O1')):
-        p.guard(x, o, t + 0.3)
+    for x, o, dt in (('X3', 'O4', 0.3), ('X1', 'O3', 0.3), ('X2', 'O1', 1.1)):
+        p.guard(x, o, t + dt)
     p.move('X4', c + 0.3, [(0.9, 2.3)], 'shuffle', tag='help behind the closeout')
     t2 = r3(max(c, arr) + 1.0)
     c2 = p.pass_('O4', 'O3', t2, mark='swing')
@@ -302,7 +311,7 @@ def m_overrun(pid='e2al16-m-overrun', title='E2AL-016 mistake: overrunning the s
     p.mark('drive', t)
     end = p.dribble('O3', t, t + 1.25, [(-4.55, 5.7), (-3.35, 4.35), (-2.45, 3.85)], 'run', mark='dribble')
     co.follow(p, 'X3', 'O3', arr + 0.55, end + 0.5, gap=3.1, side=0.4)
-    p.move('X4', t + 1.1, [(-2.8, 2.85)], 'run', tag='must help')
+    p.move('X4', t + 1.1, [(-3.9, 2.55)], 'run', tag='must help: too late')
     rel = r3(end + 0.5)
     p.shot('O3', rel, three=False)
     p.claim(type='open', player='O3', at='shot', min=1.2, says='overrun: the shooter drives by, pull-up')
@@ -318,7 +327,7 @@ def m_nobal(pid='e2al16-m-nobal', title='E2AL-016 mistake: closeout without bala
     p.move('X3', j + 0.1, [(-3.75, 6.7)], 'adjust', tag='bites: no balance')
     t = r3(j + 0.6)
     p.mark('drive', t)
-    end = p.dribble('O3', t, t + 1.45, [(-5.7, 5.4), (-5.35, 3.65), (-3.6, 2.35)], 'run', mark='dribble')
+    end = p.dribble('O3', t, t + 2.5, [(-5.7, 5.4), (-5.35, 3.65), (-3.6, 2.35), (-2.2, 1.85)], 'run', mark='dribble')
     co.follow(p, 'X3', 'O3', t + 0.3, end + 0.4, gap=1.2, side=0.4)
     p.layup('O3', end, finish=(-0.75, 1.4))
     p.claim(type='open', player='O3', at='gather', min=0.9, says='no balance: one jab and a baseline drive')
@@ -329,7 +338,7 @@ def m_straight(pid='e2al16-m-straight', title='E2AL-016 mistake: square closeout
     p, c, arr = skip(pid, title, 'R', 'nobal', dist=0.85, shade=0, late=0.25)
     t = r3(max(c, arr) + 0.2)
     p.mark('drive', t)
-    end = p.dribble('O2', t, t + 1.3, [(4.2, 6.95), (3.15, 5.25), (2.0, 3.6)], 'run', mark='dribble')
+    end = p.dribble('O2', t, t + 2.3, [(5.35, 5.75), (4.6, 4.7), (3.2, 3.55), (1.5, 2.55)], 'run', mark='dribble')
     co.follow(p, 'X2', 'O2', t + 0.3, end + 0.4, gap=1.2, side=0.45)
     p.layup('O2', end, finish=(0.75, 1.4))
     p.claim(type='open', player='O2', at='gather', min=0.9, says='straight line to the rim')
@@ -360,8 +369,8 @@ def possession(pid='e2al16-pos', title='E2AL-016 full possession: closeout, help
     # 2 middle drive, X1 helps with his feet, kick-out, X1 recovers
     t = r3(max(c1, a1) + 0.55)
     p.mark('drive1', t)
-    end = p.dribble('O2', t, t + 1.75, [(4.45, 7.3), (3.5, 6.6), (2.95, 5.45), (2.65, 4.6)], 'run', mark='d1')
-    chase(p, 'X2', 'O2', t + 0.25, end + 0.5, gap=0.7, lag=0.3, side=0.85)
+    end = p.dribble('O2', t, t + 1.9, [(4.45, 7.3), (3.5, 6.6), (2.95, 5.45), (2.65, 4.6)], 'run', mark='d1')
+    co.follow(p, 'X2', 'O2', t + 0.25, end + 0.5, gap=0.8, side=0.85)
     p.move('X1', t + 0.2, [(2.4, 5.55)], 'run', tag='helps')
     p.call(t + 0.2, 'X1', 'HELP!')
     p.move('X4', t + 0.4, [(-0.6, 2.45)], 'shuffle')
@@ -383,10 +392,10 @@ def possession(pid='e2al16-pos', title='E2AL-016 full possession: closeout, help
     # 4 baseline drive on the left: the low man (X5) meets it, the weak side sinks, kick to the far corner, long rotation
     d = r3(max(c3, a3) + 0.45)
     p.mark('drive2', d)
-    end2 = p.dribble('O3', d, d + 2.15, [(-5.6, 5.3), (-5.15, 3.55), (-3.95, 2.5), (-2.95, 2.15)], 'run', mark='d2')
-    chase(p, 'X3', 'O3', d + 0.2, end2 + 0.5, gap=0.7, lag=0.3, side=0.0)
+    end2 = p.dribble('O3', d, d + 2.3, [(-5.6, 5.3), (-5.15, 3.55), (-3.95, 2.5), (-2.95, 2.15)], 'run', mark='d2')
+    co.follow(p, 'X3', 'O3', d + 0.2, end2 + 0.5, gap=0.8, side=0.0)
     trap_box(p, d + 0.25, 'X5', at=(-2.0, 2.85))
-    p.guard('X5', 'O3', d + 0.3)
+    p.guard('X5', 'O3', d + 1.0)
     p.move('X2', d + 0.4, [(1.25, 2.7)], 'shuffle', tag='sinks')
     p.move('X1', d + 0.45, [(-0.35, 5.5)], 'run', tag='fills')
     p.move('X4', d + 0.5, [(-5.95, 2.0)], 'adjust', tag='stays home')

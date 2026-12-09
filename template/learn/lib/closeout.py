@@ -71,7 +71,16 @@ def _profile(L, vmax, a_up, chop, v_chop, a_brake, a_end, v0=0.0, overrun=0.0, d
         v = nv
         t += dt
         out.append((t, s))
-    return out
+    # soft landing (2026-12-09): the sqrt braking curve ends with a one-sample stop (25-28 m/s2 in test-play); a 7-tap
+    # moving average over the last 0.3 s (+ 0.1 s settled tail) rounds the final stop without moving the spot
+    out += [(t + dt * (k + 1), Lt) for k in range(5)]
+    n = len(out)
+    k0 = max(1, n - 21)
+    sm = list(out)
+    for i in range(k0, n - 1):
+        w = [out[j][1] for j in range(max(0, i - 3), min(n, i + 4))]
+        sm[i] = (out[i][0], sum(w) / len(w))
+    return sm
 
 
 STYLES = {
@@ -81,7 +90,7 @@ STYLES = {
     'short':   (4.8, 6.5, 0.9, 1.8, 6.0, 4.8),
     'long':    (5.9, 6.5, 1.6, 2.2, 6.0, 5.0),
     'fly':     (5.6, 6.5, 0.0, 5.6, 7.0, 6.8),
-    'nobal':   (5.4, 6.5, 0.0, 5.4, 8.4, 8.4),
+    'nobal':   (5.5, 6.5, 0.0, 5.5, 7.5, 7.5),
 }
 
 

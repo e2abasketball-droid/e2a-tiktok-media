@@ -80,7 +80,7 @@ def check(pl):
             elif c.get('teach') == 'late':
                 ck(f'{tag}: TEACHING late closeout (stop > catch + 0.6 s)', tc is not None and ta > tc + 0.6, f'stop {ta:.2f} / catch {tc:.2f}')
         else:
-            ck(f'{tag}: MISTAKE arrives fast (>= 3.0 m/s 0.5 m before the stop)', v_in >= 3.0, f'{v_in:.2f} m/s')
+            ck(f'{tag}: MISTAKE arrives fast (>= 2.8 m/s 0.5 m before the stop; controlled <= 2.4)', v_in >= 2.8, f'{v_in:.2f} m/s')
         if st not in ('fly',) and abs(c.get('shade', 0)) >= 10:
             po, px = cpos(pl, o, ta), cpos(pl, x, ta)
             u = (RIM[0] - po[0], RIM[1] - po[1])
