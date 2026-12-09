@@ -1,0 +1,389 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -19.12,
+ "voice_in": {
+  "I": -24.2,
+  "LRA": 7.8,
+  "TP": -4.5
+ },
+ "voice_out": {
+  "I": -16.2,
+  "LRA": 7.0,
+  "TP": -2.0
+ },
+ "lines": [
+  {
+   "text": "Screening against a zone. Most teams only screen against man-to-man. That is a mistake.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.63,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.33
+  },
+  {
+   "text": "A good screen bends a zone. It holds a defender in his area, and forces a teammate to do two jobs.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.81,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.33
+  },
+  {
+   "text": "Ball screens, off-ball screens, baseline screens, and how to combine them with overloads and skip passes.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.42,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.73
+  },
+  {
+   "text": "In man-to-man, a defender follows a player. Screen him, and he chases his man around it.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.32,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.76
+  },
+  {
+   "text": "In a zone, a defender guards an area. He moves on every pass, to the same spots, at the same time.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.02,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.12
+  },
+  {
+   "text": "That makes him predictable. We know where he is going, before he goes.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.08,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.06
+  },
+  {
+   "text": "So we do not screen the man. We screen his path to his next area.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.94,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.27
+  },
+  {
+   "text": "Ball at the top. The pass goes to the right wing, and the top defender has to close out.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.78,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.27
+  },
+  {
+   "text": "Our big steps into his path before the pass, and holds his ground. Legal, still, feet set.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.98,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.08
+  },
+  {
+   "text": "Now the low defender has to come up to the wing. One defender, two areas: the wing and the corner.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.46,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.62
+  },
+  {
+   "text": "Swing it to the corner. Nobody is there.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -16.33,
+   "gain_db": 0.0,
+   "level_out_rel_db": 2.45
+  },
+  {
+   "text": "A ball screen against a two-three. The screen hits the top defender on the ball side.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.28,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.13
+  },
+  {
+   "text": "The handler attacks the gap. The other guard has to take him, and the middle steps up.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.16,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.2
+  },
+  {
+   "text": "Two defenders on the ball. The screener rolls, and the low man sinks to him.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.46,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.75
+  },
+  {
+   "text": "The wing is open. His defender is still behind the screen.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -16.96,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.85
+  },
+  {
+   "text": "Against a zone, the ball screen is not for the shot. It is for the pass after the drive.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.21,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.06
+  },
+  {
+   "text": "Against a three-two, the top line is three defenders. When the ball goes to the wing, the point defender sinks.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.65,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.46
+  },
+  {
+   "text": "Pass back to the top. He has to come up. Our big screens his recovery, from the high post.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.18,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.18
+  },
+  {
+   "text": "He is late, and the other wing is too far. Open shot.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -16.67,
+   "gain_db": 0.0,
+   "level_out_rel_db": 2.09
+  },
+  {
+   "text": "The bottom line protects the paint, and it also guards the corners.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.71,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.61
+  },
+  {
+   "text": "In a two-three, the low defender takes the corner pass. Our big sets a screen inside him, before the pass.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.52,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.39
+  },
+  {
+   "text": "He cannot get out. The middle has to cover the corner, from the paint. Too far.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -16.97,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.77
+  },
+  {
+   "text": "The one-three-one has one baseline defender for two corners. On every skip, he runs the baseline.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.37,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.18
+  },
+  {
+   "text": "Screen the baseline. The big sets up in his lane, and the skip goes over the top.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.5,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.45
+  },
+  {
+   "text": "He has to go around the screen. The corner three is open.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -16.54,
+   "gain_db": 0.0,
+   "level_out_rel_db": 2.17
+  },
+  {
+   "text": "Corner shooters love zone screens. The shooter waits, set, feet ready, facing the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.57,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.38
+  },
+  {
+   "text": "The pass arrives with the contact, not after it. Catch, and shoot.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.41,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.35
+  },
+  {
+   "text": "And if the middle runs to the corner, the screener rolls into the space he left. Layup.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -16.33,
+   "gain_db": 0.0,
+   "level_out_rel_db": 2.43
+  },
+  {
+   "text": "Every zone rotates. The rotations are predictable, so they can be screened too.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.69,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.49
+  },
+  {
+   "text": "Three-two. Ball to the corner. The weak-side low defender slides across to the ball-side post.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.69,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.47
+  },
+  {
+   "text": "The passer cuts to the rim. Our big screens the rotation. One second late, and the layup is open.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.34,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.38
+  },
+  {
+   "text": "Overload one side. Four players against the strong side of the zone.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.88,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.34
+  },
+  {
+   "text": "The zone shifts with the ball. The weak side has one defender left, and a long way to go.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.37,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.22
+  },
+  {
+   "text": "The skip goes up. The big screens the closeout. Open three.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.75,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.01
+  },
+  {
+   "text": "In a game, all of this happens in two seconds.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.77,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.54
+  },
+  {
+   "text": "Late clock: a ball screen, a drive into the gap, a kick-out.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.39,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.26
+  },
+  {
+   "text": "After a timeout: overload, screen, skip.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.29,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.23
+  },
+  {
+   "text": "Every possession: screen the next area, and read who leaves his own.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.38,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.18
+  },
+  {
+   "text": "Mistake one. A screen without a purpose. That defender was not going anywhere. Correct: screen his path to the next area.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.05,
+   "gain_db": 0.43,
+   "level_out_rel_db": -1.56
+  },
+  {
+   "text": "Mistake two. A moving screen. The screener steps into him. Offensive foul. Correct: get set first, feet still.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.69,
+   "gain_db": 1.07,
+   "level_out_rel_db": -1.75
+  },
+  {
+   "text": "Mistake three. Poor timing. The screen comes after the pass, and the closeout is already there. Correct: screen first, pass on the contact.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.99,
+   "gain_db": 0.37,
+   "level_out_rel_db": -1.5
+  },
+  {
+   "text": "Mistake four. The wrong defender. He screens the middle, and the low man closes out. Correct: screen the defender who covers the pass.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.84,
+   "gain_db": 0.22,
+   "level_out_rel_db": -1.52
+  },
+  {
+   "text": "Mistake five. He screens next to the shooter, and brings a defender with him. Correct: screen away from the receiver's spot.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.29,
+   "gain_db": 0.66,
+   "level_out_rel_db": -1.51
+  },
+  {
+   "text": "Mistake six. He screens, and stands. The defense recovers. Correct: after the screen, roll or seal into the open space.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.67,
+   "gain_db": 1.04,
+   "level_out_rel_db": -1.57
+  },
+  {
+   "text": "Screen areas, not players. Screen the path, before the pass. Make one defender do two jobs. Stay legal. And after every screen, the screener is the next option.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.04,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.89
+  },
+  {
+   "text": "E2A Learn. More than a game.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.99,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.03
+  }
+ ],
+ "mix": {
+  "I": -14.6,
+  "LRA": 7.0,
+  "TP": -1.5
+ }
+}
