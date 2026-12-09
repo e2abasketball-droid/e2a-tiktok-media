@@ -1,0 +1,310 @@
+{
+ "e2al20-base": {
+  "title": "E2AL-020 the start: gap drive, help, kick-out to the wing",
+  "duration": 5.922,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.7,
+   "kick": 2.328,
+   "kick_c": 2.922,
+   "catch": 2.922,
+   "end": 5.922
+  },
+  "calls": [
+   {
+    "t": 1.0,
+    "player": "X3",
+    "text": "HELP!"
+   }
+  ]
+ },
+ "e2al20-ex1": {
+  "title": "E2AL-020 example 1: late closeout, catch-and-shoot",
+  "duration": 5.612,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.7,
+   "kick": 2.328,
+   "kick_c": 2.922,
+   "catch": 2.922,
+   "shot": 3.342,
+   "shot_in": 4.412,
+   "end": 5.612
+  },
+  "calls": [
+   {
+    "t": 1.0,
+    "player": "X3",
+    "text": "HELP!"
+   }
+  ]
+ },
+ "e2al20-ex2": {
+  "title": "E2AL-020 example 2: aggressive closeout, drive past his shoulder, layup",
+  "duration": 8.17,
+  "marks": {
+   "start": 0.0,
+   "drive": 3.242,
+   "kick": 2.328,
+   "kick_c": 2.922,
+   "catch": 2.922,
+   "fly": 2.922,
+   "layup": 6.57,
+   "layup_in": 6.97,
+   "gather": 5.972,
+   "end": 8.17
+  },
+  "calls": [
+   {
+    "t": 1.0,
+    "player": "X3",
+    "text": "HELP!"
+   }
+  ]
+ },
+ "e2al20-fake": {
+  "title": "E2AL-020 shot fake: a hard closeout bites, drive, pull-up",
+  "duration": 8.017,
+  "marks": {
+   "start": 0.0,
+   "drive": 3.802,
+   "kick": 2.328,
+   "kick_c": 2.922,
+   "catch": 2.922,
+   "fake": 3.322,
+   "shot": 5.897,
+   "shot_in": 6.817,
+   "end": 8.017
+  },
+  "calls": [
+   {
+    "t": 1.0,
+    "player": "X3",
+    "text": "HELP!"
+   }
+  ]
+ },
+ "e2al20-ex3": {
+  "title": "E2AL-020 example 3: controlled closeout takes the middle, side step and pull-up",
+  "duration": 7.011,
+  "marks": {
+   "start": 0.0,
+   "drive": 3.342,
+   "kick": 2.328,
+   "kick_c": 2.922,
+   "catch": 2.922,
+   "sidestep": 4.311,
+   "shot": 4.891,
+   "shot_in": 5.811,
+   "end": 7.011
+  },
+  "calls": [
+   {
+    "t": 1.0,
+    "player": "X3",
+    "text": "HELP!"
+   }
+  ]
+ },
+ "e2al20-ex4": {
+  "title": "E2AL-020 example 4: beat him middle, the top defender helps, kick-out three",
+  "duration": 9.14,
+  "marks": {
+   "start": 0.0,
+   "drive": 4.121,
+   "kick": 2.328,
+   "kick_c": 2.922,
+   "catch": 2.922,
+   "close_end": 4.271,
+   "help": 4.521,
+   "kick2": 5.772,
+   "kick2_c": 6.45,
+   "help_c": 6.45,
+   "shot": 6.87,
+   "shot_in": 7.94,
+   "end": 9.14
+  },
+  "calls": [
+   {
+    "t": 1.0,
+    "player": "X3",
+    "text": "HELP!"
+   },
+   {
+    "t": 4.571,
+    "player": "X1",
+    "text": "BALL!"
+   }
+  ]
+ },
+ "e2al20-ex5": {
+  "title": "E2AL-020 example 5: second rotation, extra pass, open three",
+  "duration": 10.84,
+  "marks": {
+   "start": 0.0,
+   "drive": 4.121,
+   "kick": 2.328,
+   "kick_c": 2.922,
+   "catch": 2.922,
+   "close_end": 4.271,
+   "help": 4.521,
+   "kick2": 5.772,
+   "kick2_c": 6.45,
+   "help_c": 6.45,
+   "extra": 7.45,
+   "extra_c": 8.15,
+   "shot": 8.57,
+   "shot_in": 9.64,
+   "end": 10.84
+  },
+  "calls": [
+   {
+    "t": 1.0,
+    "player": "X3",
+    "text": "HELP!"
+   },
+   {
+    "t": 4.571,
+    "player": "X1",
+    "text": "BALL!"
+   },
+   {
+    "t": 5.872,
+    "player": "X2",
+    "text": "GOT HIM!"
+   }
+  ]
+ },
+ "e2al20-m-predet": {
+  "title": "E2AL-020 mistake 1: predetermined shot over a controlled closeout",
+  "duration": 7.602,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.7,
+   "kick": 2.328,
+   "kick_c": 2.922,
+   "catch": 2.922,
+   "shot": 3.372,
+   "rim": 4.422,
+   "reb": 6.402,
+   "end": 7.602
+  },
+  "calls": [
+   {
+    "t": 1.0,
+    "player": "X3",
+    "text": "HELP!"
+   }
+  ]
+ },
+ "e2al20-m-hold": {
+  "title": "E2AL-020 mistake 2: holding the ball too long",
+  "duration": 6.672,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.7,
+   "kick": 2.328,
+   "kick_c": 2.922,
+   "catch": 2.922,
+   "hold": 3.322,
+   "reset": 4.922,
+   "reset_c": 5.472,
+   "end": 6.672
+  },
+  "calls": [
+   {
+    "t": 1.0,
+    "player": "X3",
+    "text": "HELP!"
+   }
+  ]
+ },
+ "e2al20-m-into": {
+  "title": "E2AL-020 mistake 3: drives straight into a set defender",
+  "duration": 7.691,
+  "marks": {
+   "start": 0.0,
+   "drive": 4.291,
+   "kick": 2.328,
+   "kick_c": 2.922,
+   "catch": 2.922,
+   "stuck": 5.241,
+   "reset": 5.941,
+   "reset_c": 6.491,
+   "end": 7.691
+  },
+  "calls": [
+   {
+    "t": 1.0,
+    "player": "X3",
+    "text": "HELP!"
+   }
+  ]
+ },
+ "e2al20-m-nohelp": {
+  "title": "E2AL-020 mistake 4: drives into the helper, forced shot",
+  "duration": 8.991,
+  "marks": {
+   "start": 0.0,
+   "drive": 4.121,
+   "kick": 2.328,
+   "kick_c": 2.922,
+   "catch": 2.922,
+   "close_end": 4.271,
+   "help": 4.521,
+   "shot": 6.371,
+   "rim": 7.291,
+   "reb": 7.791,
+   "end": 8.991
+  },
+  "calls": [
+   {
+    "t": 1.0,
+    "player": "X3",
+    "text": "HELP!"
+   },
+   {
+    "t": 4.571,
+    "player": "X1",
+    "text": "BALL!"
+   }
+  ]
+ },
+ "e2al20-m-noextra": {
+  "title": "E2AL-020 mistake 5: contested shot, the extra pass is open",
+  "duration": 10.0,
+  "marks": {
+   "start": 0.0,
+   "drive": 4.121,
+   "kick": 2.328,
+   "kick_c": 2.922,
+   "catch": 2.922,
+   "close_end": 4.271,
+   "help": 4.521,
+   "kick2": 5.772,
+   "kick2_c": 6.45,
+   "help_c": 6.45,
+   "shot": 7.2,
+   "rim": 8.25,
+   "reb": 8.8,
+   "end": 10.0
+  },
+  "calls": [
+   {
+    "t": 1.0,
+    "player": "X3",
+    "text": "HELP!"
+   },
+   {
+    "t": 4.571,
+    "player": "X1",
+    "text": "BALL!"
+   },
+   {
+    "t": 5.872,
+    "player": "X2",
+    "text": "GOT HIM!"
+   }
+  ]
+ }
+}

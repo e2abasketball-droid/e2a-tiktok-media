@@ -574,11 +574,20 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
     }
     timeline.sort((a, b) => a.t - b.t);
   }
+  // opt-in (2026-12-09, E2AL-020 Attacking Closeouts): play.shotFake = true + a {type: 'fake', from, to} action on the
+  // holder -> shot fake: the ball rises to the shooting set point ('set', the jump-shot pocket at the forehead) and comes
+  // back to triple threat. No jump, no release; the feet keep the stance. Plays without the flag are unchanged.
+  const fakeOn = !!(play as Play & {shotFake?: boolean}).shotFake;
+  if (fakeOn) {
+    const acts = ((play as unknown as {actions?: Record<string, {type: string; from: number; to: number}[]>}).actions?.[id] ?? []).filter((a) => a.type === 'fake');
+    for (const f of acts) timeline.push({t: f.from, m: 'set' as ArmKey32['m'], b: 0.16}, {t: f.to, m: 'triple', b: 0.2});
+    if (acts.length) timeline.sort((a, b) => a.t - b.t);
+  }
   // ball windows own the arms: between the catch (or the start, for a player who has the ball) and the release only
   // ball modes are taken, and inside the jump-shot cycle only the jump shot (a stand 'ready' key at 7.4 s took the
   // ball out of the hands mid-shot: QC palm gap 0.8 m at the release)
   // V3.3: every possession window (catch -> release, or start -> release); inside a window only ball modes are taken
-  const BALL = ['reach', 'take', 'give', 'pocket', 'triple', 'jab', 'dribble', 'gather', 'jumpshot', 'pass', 'handoff', 'layup', 'rebound', 'chin'];
+  const BALL = ['reach', 'take', 'give', 'pocket', 'triple', 'jab', 'dribble', 'gather', 'jumpshot', 'pass', 'handoff', 'layup', 'rebound', 'chin', ...(fakeOn ? ['set'] : [])];
   const wins = windowsOf(segs, shot);
   for (const k of timeline) {
     if (shot && k.t > (shot.armT ?? shot.gatherT) + 1e-6 && k.t < shot.recoverT - 1e-6) continue;

@@ -61,6 +61,12 @@ se renderizan exactamente igual.
 15. **Auditoría de sujeción en el render v33:** `npx tsx learn/tools/ballgrip_audit.mts <jugadas>` (LOOSE, SNAP > 7 m/s,
     SIDE, STUCK). SNAP ≤ 8 m/s en un tiro precipitado se acepta tras revisar el primer plano.
 16. **Errores comunes:** `verdict` `MISTAKE #N` + `THE RIGHT WAY` en 004–012 (sin cambiar guion, tiempos ni cortes).
+17. **Finta de tiro (E2AL-020).** Acción `{type: 'fake', face: 'rim', from, to}` + `play.shotFake = true` (opt-in del
+    motor v33, `library33.ts`): los brazos suben a `set` (balón a la frente) y vuelven a `triple`. Sin el flag no
+    cambia nada. Las acciones extra con la misma prioridad se resuelven por orden: el `face_rim` previo debe acabar
+    en el inicio de la finta. El defensor "pica" (salto/contest) después del inicio de la finta, nunca antes.
+18. **Ayuda que llega tarde en la penetración por el centro:** `auto_cross(min_run=0.3)` para cambiar la mano del
+    bote lejos del ayudante; el bote de una penetración que acaba en tiro dura ≥ 1,6 s (SHORT).
 
 ## Cómo comprobar una jugada nueva
 
