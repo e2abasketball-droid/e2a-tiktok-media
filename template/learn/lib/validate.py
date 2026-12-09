@@ -48,8 +48,15 @@ def check_play(pl):
     D = pl['duration']
     ts = [i * 0.02 for i in range(int(D / 0.02) + 1)]
     P = {k: [pos(pl, k, t) for t in ts] for k in OFF + DEF}
-    out = [(k, round(ts[i], 2)) for k in P for i, p in enumerate(P[k]) if abs(p[0]) > 7.2 or p[1] < 0.35 or p[1] > 13.8]
-    ck('bounds (inside the half court)', not out, str(out[:4]))
+    if pl.get('court') == 'full':
+        # 2026-12-08 E2AL-005 (additive): FIBA full court 28 m; an inbounder may stand behind the endline until the throw-in
+        oob = {o['player']: o['to'] for o in pl.get('learnMeta', {}).get('oob', [])}
+        out = [(k, round(ts[i], 2)) for k in P for i, p in enumerate(P[k]) if abs(p[0]) > 7.2 or p[1] < 0.35 or
+               (p[1] > 27.65 and not (k in oob and ts[i] <= oob[k] + 0.6 and p[1] < 29.4))]
+        ck('bounds (inside the full court; throw-in from behind the endline)', not out, str(out[:4]))
+    else:
+        out = [(k, round(ts[i], 2)) for k in P for i, p in enumerate(P[k]) if abs(p[0]) > 7.2 or p[1] < 0.35 or p[1] > 13.8]
+        ck('bounds (inside the half court)', not out, str(out[:4]))
     vmax, amax = {}, {}
     for k in P:
         v = [dist(P[k][i + 1], P[k][i]) / 0.02 for i in range(len(ts) - 1)]
