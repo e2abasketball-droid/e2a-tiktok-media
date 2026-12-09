@@ -222,7 +222,7 @@ def build(words, voice, music=None):
                                     {**ring('O5', None, None, GOLD, 1.0), 'pfrom': g1['p_swing'], 'pto': g1['p_kick']},
                                     {**ring('O1', None, None, GOLD, 1.0, True), 'pfrom': g1['p_kick'], 'pto': g1['end']}]
          + passes('g1', 0, 99, S(0) - 0.4, t1))
-    item('point', S(1) - 0.1, t1 + 0.2, heading='Without the ball', items=[
+    item('point', W(1, 'timing') - 0.35, t1 + 0.2, heading='Without the ball', items=[
         {'text': 'Timing', 'at': r3(W(1, 'timing') - 0.05)}, {'text': 'Spacing', 'at': r3(W(1, 'spacing') - 0.05)},
         {'text': 'Reading your defender', 'at': r3(W(1, 'reading') - 0.05), 'tone': 'white'}])
     t0, t1 = seg(2)
