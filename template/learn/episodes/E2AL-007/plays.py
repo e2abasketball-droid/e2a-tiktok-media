@@ -94,7 +94,7 @@ def mid(pid, title, variant, entry=False):
         p.lmove('X1', end + 0.1, [(1.25, 2.75)], 'run', tag='too late')
         return reg(p)
     # x2 / short / fly / extra / reloc / static: the wing's defender helps in the gap
-    p.help('X2', t_go + 0.55, (-0.35, 4.95) if variant == 'reloc' else (-0.6, 4.5), 'run')
+    p.help('X2', t_go + 0.55, (-0.2, 5.3) if variant == 'reloc' else (-0.6, 4.5), 'run')  # reloc: 9 Dec, help higher so the kick-out passes behind him (was 0.66 m from the ball)
     p.lmove('X5', t_go + 0.7, [(-1.35, 2.25)], 'adjust', tag='holds the big')
     if variant == 'static':
         # MISTAKE: the weak-side wing stays still behind his defender: X2 helps AND stays in the passing lane
