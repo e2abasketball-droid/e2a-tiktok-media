@@ -537,6 +537,33 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
     if (s.k === 'rebound' && shot?.reb) timeline.push({t: shot.armT ?? shot.gatherT, m: 'rebound', b: 0.25}, ...(shot.reb.ball ? [] : [{t: shot.recoverT, m: 'hands' as const, b: 0.45}]));
   }
   timeline.sort((a, b) => a.t - b.t);
+  // opt-in (2026-12-09, E2A Learn 001 V2, owner review "moves with the ball without dribbling"): play.dribbleGuard.
+  // A live dribble owns the arms. Without it, a catch's 'pocket' key (+0.42 s) that falls AFTER the start of a dribble
+  // that begins < 0.5 s after the catch (catch, short look / fake, drive) kept the ball in the chest pocket for the whole
+  // dribble: the handler ran with the ball in his hands (travel) while the bounce schedule existed. Same for a pass's
+  // 'pocket' key (-0.3 s) that fell inside the dribble, and a 'gather' key at the dribble end that came AFTER the pass
+  // key (the gather overrode the pass motion). Rules: (1) a 'pocket' key inside [t0 - 0.12, t1) of a dribble moves to
+  // t0 - 0.15 when that is still >= 0.12 s after its catch, else it is dropped (give -> dribble); (2) a pass key within
+  // 0.4 s before the dribble end pulls the 'gather' key to 0.12 s before the pass key.
+  if ((play as Play & {dribbleGuard?: boolean}).dribbleGuard) {
+    const runs = segs.filter((d): d is Extract<Seg, {k: 'dribbleRun'}> => d.k === 'dribbleRun');
+    const catchTs = segs.filter((c) => c.k === 'catch').map((c) => (c as Extract<Seg, {k: 'catch'}>).t);
+    for (const d of runs) {
+      for (let i = timeline.length - 1; i >= 0; i--) {
+        const k = timeline[i];
+        if (k.m !== 'pocket' || k.t < d.t0 - 0.12 || k.t >= d.t1) continue;
+        const ct = Math.max(-9, ...catchTs.filter((c) => c <= k.t));
+        const nt = d.t0 - 0.15;
+        if (k.t < d.t0 && nt - ct >= 0.12) k.t = nt;
+        else if (nt - ct >= 0.12) k.t = nt;
+        else timeline.splice(i, 1);
+      }
+      const pk = timeline.find((k) => k.m === 'pass' && k.t > d.t1 - 0.4 && k.t <= d.t1 + 0.02);
+      const gk = timeline.find((k) => k.m === 'gather' && Math.abs(k.t - d.t1) < 1e-6);
+      if (pk && gk) gk.t = Math.max(d.t0 + 0.2, pk.t - 0.12);
+    }
+    timeline.sort((a, b) => a.t - b.t);
+  }
   // ball windows own the arms: between the catch (or the start, for a player who has the ball) and the release only
   // ball modes are taken, and inside the jump-shot cycle only the jump shot (a stand 'ready' key at 7.4 s took the
   // ball out of the hands mid-shot: QC palm gap 0.8 m at the release)
