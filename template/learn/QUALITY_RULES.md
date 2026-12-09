@@ -68,6 +68,21 @@ se renderizan exactamente igual.
 18. **Ayuda que llega tarde en la penetración por el centro:** `auto_cross(min_run=0.3)` para cambiar la mano del
     bote lejos del ayudante; el bote de una penetración que acaba en tiro dura ≥ 1,6 s (SHORT).
 
+## Bloqueos escalonados (E2AL-030, kit `learn/lib/stagger.py`)
+
+- **El defensor se calcula, no se dibuja.** `STPlay.chase()` sigue al cortador con dirección tangente alrededor de
+  cada bloqueador, choca en el contacto (`bump`), frena y nunca baja de 0,66 m con un rival ni de 0,84 m con un
+  compañero. Los bloqueos se registran con `commit_screens()` (contacto o fallo según la distancia real).
+- **Curls = arcos.** Un curl a ~5 m/s necesita radio ≥ 1,3 m para quedar ≤ 22 m/s² en `test-play`; las esquinas de la
+  ruta dan picos aunque el suavizado las esconda en `validate_man`.
+- **Bandeja intacta.** `write()` suaviza todas las pistas pero devuelve al tirador de la bandeja su pista exacta desde
+  0,55 s antes del despegue (los apoyos no se mueven).
+- **Defensor bloqueado.** `validate_man` exime de «defensa activa» durante 1,8 s (y < 6 m) al defensor que acaba de
+  recibir un bloqueo con contacto.
+- **Etiquetas de dos bloqueadores alineados:** la segunda bajo los pies (`'z': 0, 'dy': 78`), nunca dos encima.
+- Resultado E2AL-030: man 198/198, manejo 0, contacto 0, agarre 0, motor 237/238 (el fallo es el bloqueo en
+  movimiento que enseña el error #3).
+
 ## Cómo comprobar una jugada nueva
 
 ```bash
