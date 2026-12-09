@@ -8,7 +8,7 @@
    "p_entry_c": 1.64,
    "cut": 0.9,
    "lane": 2.316,
-   "fill": 5.142,
+   "fill": 5.27,
    "handoff": 2.316,
    "p_rev": 5.448,
    "p_rev_c": 6.188,
@@ -48,7 +48,7 @@
    "p_entry_c": 1.64,
    "cut": 0.9,
    "lane": 2.514,
-   "fill": 5.341,
+   "fill": 5.469,
    "p_layup": 2.64,
    "p_layup_c": 3.477,
    "layup": 4.075,
@@ -62,19 +62,19 @@
  },
  "e2al24-cut-double": {
   "title": "E2AL-024 cutter exchange (double)",
-  "duration": 9.252,
+  "duration": 9.38,
   "marks": {
    "start": 0.0,
    "p_entry": 0.9,
    "p_entry_c": 1.64,
    "cut": 0.9,
    "lane": 2.316,
-   "fill": 5.142,
-   "p_open": 5.642,
-   "p_open_c": 6.382,
-   "shot": 6.982,
-   "shot_in": 8.052,
-   "end": 9.252
+   "fill": 5.27,
+   "p_open": 5.77,
+   "p_open_c": 6.51,
+   "shot": 7.11,
+   "shot_in": 8.18,
+   "end": 9.38
   },
   "calls": [],
   "mistake": true,
@@ -89,7 +89,7 @@
    "p_entry_c": 1.64,
    "cut": 0.9,
    "lane": 2.514,
-   "fill": 5.341,
+   "fill": 5.469,
    "letgo": 2.754,
    "p_layup": 2.64,
    "p_layup_c": 3.475,
@@ -120,7 +120,7 @@
    "p_entry_c": 1.64,
    "cut": 0.9,
    "lane": 2.316,
-   "fill": 5.142,
+   "fill": 5.27,
    "p_rev": 5.448,
    "p_rev_c": 6.188,
    "end": 7.588
@@ -138,7 +138,7 @@
    "p_entry_c": 1.64,
    "cut": 0.9,
    "lane": 2.316,
-   "fill": 5.142,
+   "fill": 5.27,
    "p_rev": 5.448,
    "p_rev_c": 6.188,
    "end": 7.588
@@ -197,7 +197,7 @@
  },
  "e2al24-rules": {
   "title": "E2AL-024 on the ball, one pass away, two passes away; the drive",
-  "duration": 8.848,
+  "duration": 8.722,
   "marks": {
    "start": 0.0,
    "p_wing": 0.8,
@@ -206,9 +206,9 @@
    "drive": 4.14,
    "help": 5.298,
    "p_kick": 5.948,
-   "p_kick_c": 6.648,
+   "p_kick_c": 6.522,
    "recover": 5.948,
-   "end": 8.848
+   "end": 8.722
   },
   "calls": [
    {

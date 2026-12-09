@@ -117,6 +117,7 @@ def new(pid, title, ball='O1', off=None, defence='matchup', start=None):
     p.secure_catch = 0.3
     p.avoid = 0.85
     p.paint_sink = True
+    p.min_off_default = True       # off the ball, never closer than 1 m to his man (kit opt-in)
     p.onball_gap = 1.1
     p.avoid_team = 1.1
     off = off or SET
@@ -294,11 +295,17 @@ def rules():
     # X5 (the paint is his area) steps in front of the driver, then recovers to the post
     stop = (2.35, 4.35)
     p.no_avoid = {'X5': (td + 0.25, end + 2.2)}       # his help spot is scripted clear of the driver (0.95 m)
+    # X2 is beaten by the first step: he trails on the driver's high hip (that is why X5 has to step in)
+    p.force('X2', r3(td + 0.15), r3(end + 0.9), lambda t: (lambda o: (o[0] + 0.5, o[1] + 0.72))(p.m['O2'].at(max(td, t - 0.12))))
     p.force('X5', r3(td + 0.25), r3(end + 2.2), lerp_path([(td + 0.25, p.m['X5'].at(td)), (end - 0.1, stop), (end + 0.75, stop), (end + 2.2, (2.55, 3.05))]))
     p.mark('help', r3(end - 0.1))
     p.call(td + 0.3, 'X5', 'HELP!')
+    # O1 backfills behind the drive (the kick-out lane stays clear of X1, who follows him)
+    p.move('O1', r3(td + 0.2), [(1.7, 8.3)], 'jog', tag='backfill')
     tk = r3(end + 0.55)
     c2 = p.pass_('O2', 'O1', tk, mark='p_kick')
+    # X1 stunts at the drive from the middle (one pass away, in the gap, off the kick-out lane), then closes out
+    p.force('X1', r3(td + 0.2), r3(c2 - 0.15), lerp_path([(td + 0.2, p.rule_pos('X1', td + 0.2)), (end, (0.4, 7.4)), (c2 - 0.15, (0.55, 7.45))]))
     p.move('O2', r3(tk + 0.15), [(4.7, 6.6)], 'jog', tag='back out to the wing')
     p.mark('recover', tk)
     return reg(p, end=c2 + 2.2, amax=6.0)
