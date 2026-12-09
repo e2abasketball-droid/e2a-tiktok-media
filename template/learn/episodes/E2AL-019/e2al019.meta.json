@@ -1,0 +1,378 @@
+{
+ "duration": 359.951,
+ "cuts": {
+  "ch1": 11.926,
+  "ch2": 31.886,
+  "ch3": 53.366,
+  "ch4": 81.536,
+  "ch5": 108.186,
+  "ch6": 131.236,
+  "ch7": 159.066,
+  "ch8": 180.646,
+  "ch9": 199.086,
+  "ch10": 223.576,
+  "ch11": 249.186,
+  "replay": 280.314,
+  "ch12": 297.447,
+  "ch13": 333.557,
+  "summary": 337.037,
+  "outro": 353.231
+ },
+ "chapters": [
+  {
+   "n": 0,
+   "title": "Intro",
+   "start": 0.0
+  },
+  {
+   "n": 1,
+   "title": "Introduction",
+   "start": 11.926
+  },
+  {
+   "n": 2,
+   "title": "Recognizing man-to-man pressure",
+   "start": 31.886
+  },
+  {
+   "n": 3,
+   "title": "Creating separation before receiving",
+   "start": 53.366
+  },
+  {
+   "n": 4,
+   "title": "Inbound positioning",
+   "start": 81.536
+  },
+  {
+   "n": 5,
+   "title": "Using screens to receive the ball",
+   "start": 108.186
+  },
+  {
+   "n": 6,
+   "title": "Protecting the ball under pressure",
+   "start": 131.236
+  },
+  {
+   "n": 7,
+   "title": "Changing pace and direction",
+   "start": 159.066
+  },
+  {
+   "n": 8,
+   "title": "Passing ahead",
+   "start": 180.646
+  },
+  {
+   "n": 9,
+   "title": "Recognizing jump switches",
+   "start": 199.086
+  },
+  {
+   "n": 10,
+   "title": "Escaping double teams",
+   "start": 223.576
+  },
+  {
+   "n": 11,
+   "title": "Attacking the resulting advantage",
+   "start": 249.186
+  },
+  {
+   "n": 12,
+   "title": "Common mistakes",
+   "start": 297.447
+  },
+  {
+   "n": 13,
+   "title": "Key takeaways",
+   "start": 333.557
+  }
+ ],
+ "speeds": {
+  "00-intro": [
+   0.68
+  ],
+  "00-calm": [
+   0.26,
+   1.0
+  ],
+  "01-every": [
+   0.23
+  ],
+  "01-habits": [
+   0.36,
+   0.81,
+   1.0
+  ],
+  "02-read": [
+   0.4
+  ],
+  "02-deep": [
+   0.35,
+   1.08
+  ],
+  "03-sep": [
+   0.62
+  ],
+  "03-vcut": [
+   0.9,
+   0.7,
+   0.6,
+   0.14
+  ],
+  "03-catch": [
+   0.41,
+   0.17,
+   0.9
+  ],
+  "03-backdoor": [
+   1.05,
+   0.46,
+   0.83
+  ],
+  "04-spot": [
+   0.14,
+   0.19
+  ],
+  "04-five": [
+   0.08,
+   0.9
+  ],
+  "04-high": [
+   0.32
+  ],
+  "04-corner": [
+   0.94,
+   1.0
+  ],
+  "05-denied": [
+   0.1,
+   0.32
+  ],
+  "05-free": [
+   0.31,
+   0.54,
+   1.0
+  ],
+  "05-switch": [
+   1.0,
+   0.49,
+   0.66
+  ],
+  "06-chin": [
+   0.24,
+   0.22,
+   0.26
+  ],
+  "06-side": [
+   0.47
+  ],
+  "06-change": [
+   0.9,
+   0.41
+  ],
+  "07-pace": [
+   0.17,
+   0.37,
+   0.3,
+   1.0
+  ],
+  "07-retreat": [
+   1.0,
+   0.46,
+   1.0
+  ],
+  "08-beat": [
+   0.22
+  ],
+  "08-ahead": [
+   0.21,
+   1.0
+  ],
+  "09-run": [
+   0.16,
+   0.25,
+   0.1
+  ],
+  "09-see": [
+   0.17
+  ],
+  "09-pass": [
+   0.68,
+   0.82
+  ],
+  "10-pivot": [
+   0.4,
+   0.12,
+   0.42,
+   0.9
+  ],
+  "10-retreat": [
+   0.85,
+   0.5,
+   0.71,
+   0.48
+  ],
+  "10-help": [
+   0.29
+  ],
+  "11-open": [
+   0.22,
+   0.49,
+   0.46
+  ],
+  "11-attack": [
+   0.37,
+   1.12
+  ],
+  "11-live": [
+   1.08
+  ],
+  "11-replay1": [
+   0.7,
+   1.12,
+   1.12,
+   1.01,
+   0.76
+  ],
+  "11-replay2": [
+   0.28,
+   1.12,
+   1.12
+  ],
+  "11-recover": [
+   1.12,
+   0.98
+  ],
+  "12-card": [
+   0.18
+  ],
+  "12-m1-bad": [
+   1.0
+  ],
+  "12-m1-good": [
+   1.05
+  ],
+  "12-m2-bad": [
+   1.0
+  ],
+  "12-m2-good": [
+   1.05
+  ],
+  "12-m3-bad": [
+   1.0
+  ],
+  "12-m3-good": [
+   1.05
+  ],
+  "12-m4-bad": [
+   0.8
+  ],
+  "12-m4-good": [
+   1.05
+  ],
+  "12-m5-bad": [
+   1.0
+  ],
+  "12-m5-good": [
+   1.05
+  ],
+  "13-summary": [
+   0.75
+  ],
+  "13-decide": [
+   0.69
+  ],
+  "13-end": [
+   0.0
+  ]
+ },
+ "cams": {
+  "FULL": {
+   "type": "orbit",
+   "target": [
+    -0.318,
+    14.35,
+    0.6
+   ],
+   "dist": 35.275,
+   "pitch": 52,
+   "yaw": 90,
+   "fov": 34
+  },
+  "BACK": {
+   "type": "orbit",
+   "target": [
+    -1.248,
+    20.9,
+    0.6
+   ],
+   "dist": 22.122,
+   "pitch": 52,
+   "yaw": 90,
+   "fov": 34
+  },
+  "MID": {
+   "type": "orbit",
+   "target": [
+    -0.854,
+    15.5,
+    0.6
+   ],
+   "dist": 26.729,
+   "pitch": 52,
+   "yaw": 90,
+   "fov": 34
+  },
+  "FRONT": {
+   "type": "orbit",
+   "target": [
+    -1.003,
+    9.35,
+    0.6
+   ],
+   "dist": 24.949,
+   "pitch": 52,
+   "yaw": 90,
+   "fov": 34
+  },
+  "ACT": {
+   "type": "orbit",
+   "target": [
+    -2.978,
+    18.8,
+    0.6
+   ],
+   "dist": 19.708,
+   "pitch": 50,
+   "yaw": 90,
+   "fov": 34
+  },
+  "CATCH": {
+   "type": "orbit",
+   "target": [
+    -3.583,
+    23.2,
+    0.6
+   ],
+   "dist": 14.98,
+   "pitch": 48,
+   "yaw": 90,
+   "fov": 34
+  },
+  "INB": {
+   "type": "orbit",
+   "target": [
+    -2.625,
+    24.1,
+    0.6
+   ],
+   "dist": 18.611,
+   "pitch": 48,
+   "yaw": 90,
+   "fov": 34
+  }
+ }
+}
