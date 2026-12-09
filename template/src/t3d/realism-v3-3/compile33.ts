@@ -328,6 +328,7 @@ const compilePlayer = (play: Play, id: string): Compiled33 => {
     }
     // 2026-12-09 (owner review E2A Learn: unnatural hand changes / pick-up + re-dribble): a dribbleGuard play merges
     // back-to-back dribbles into ONE live dribble whose hand switches with a crossover bounce at each `cross` time
+    if (!floors.length && (play as {dribbleGuard?: boolean}).dribbleGuard) continue; // 2026-12-09: no bounce fits = a held ball (NaN guard)
     const cross = (play as {dribbleGuard?: boolean}).dribbleGuard ? ((h as {cross?: number[]}).cross ?? []).filter((c) => c > t0 && c < t1) : [];
     script.push({k: 'dribbleRun', t0: r3(t0), t1: r3(t1), hand: (h.hand ?? 1) as 1 | -1, floors, ...(cross.length ? {cross: cross.map(r3)} : {})});
     summary.push(`dribble ${r3(t0)}-${r3(t1)} s, ${floors.length} bounces`);

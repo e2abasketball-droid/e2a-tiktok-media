@@ -354,7 +354,11 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
     // V3.3: catch-and-shoot timing adapts to the time the play gives after the catch (the dip IS the catch absorption
     // when the release comes < 1 s after the catch); the fixed 1.05 s gather of V3.2 started the shot before the catch
     const lastCatch = Math.max(-Infinity, ...of('catch').map((x) => x.t).filter((x) => x < shotSeg.release));
-    const armT = Math.max(t0 - 1.05, Number.isFinite(lastCatch) ? lastCatch + 0.02 : -Infinity);
+    // 2026-12-09 (dribbleGuard, E2AL-004 drop pull-up): a shot off the dribble starts its arms at the pick-up, never inside
+    // the live dribble (armT up to 1.05 s before the take-off took the arms off the ball for the last bounces)
+    const lastDrib = (play as Play & {dribbleGuard?: boolean}).dribbleGuard
+      ? Math.max(-Infinity, ...of('dribbleRun').map((x) => x.t1).filter((x) => x < shotSeg.release + 1e-6)) : -Infinity;
+    const armT = Math.max(t0 - 1.05, Number.isFinite(lastCatch) ? lastCatch + 0.02 : -Infinity, Number.isFinite(lastDrib) ? lastDrib - 0.06 : -Infinity);
     // quick catch-and-shoot (catch < ~0.4 s before the takeoff): the legs start the dip DURING the 1-2 hop, before the
     // ball is in the hands (armT = when the hands own the shot); otherwise gather = armT as in V3.2
     const gatherT = shotSeg.quick ? Math.min(armT, t0 - PUSH33 - 0.24) : armT;
@@ -377,7 +381,7 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
       const tk: 0 | 1 = hand === 1 ? 0 : 1; // right hand -> left foot take-off
       const kd = (1 - tk) as 0 | 1;
       shot.layup = {hand};
-      shot.gatherT = Number.isFinite(lastCatch) ? Math.max(lastCatch + 0.02, t0 - 0.62) : t0 - 0.45;
+      shot.gatherT = Math.max(Number.isFinite(lastCatch) ? Math.max(lastCatch + 0.02, t0 - 0.62) : t0 - 0.45, Number.isFinite(lastDrib) ? Math.min(lastDrib - 0.06, t0 - 0.2) : -Infinity);
       shot.armT = shot.gatherT;
       shot.dipT = Math.max(shot.gatherT + 0.05, t0 - PUSH33 - 0.12);
       shot.recoverT = t1 + 0.5;

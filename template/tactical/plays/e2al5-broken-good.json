@@ -5729,7 +5729,11 @@
    "player": "O3",
    "from": 4.221,
    "to": 6.521,
-   "dribble": true
+   "dribble": true,
+   "hand": 1,
+   "cross": [
+    5.071
+   ]
   },
   {
    "type": "hold",

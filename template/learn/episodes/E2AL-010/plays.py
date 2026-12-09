@@ -226,6 +226,10 @@ p.press221(t, 'LONG', 1, over={'X5': (3.75, 4.75), 'X4': (-0.5, 4.0), 'X3': (2.6
 p.move('O1', t + 0.4, [(4.6, 13.6)], 'run')
 p.move('O3', t + 0.3, [(0.8, 12.0)], 'run')
 p.move('O5', cl + 0.15, [(5.4, 6.0)], 'adjust', tag='held up')
+# 9 Dec review: O5 catches in stride and keeps running ~5 m: he must dribble (it was a travel); held up by X5 after it
+assert p.holder == 'O5' and abs(p.tb - cl) < 1e-6
+p.ball.append({'type': 'hold', 'player': 'O5', 'from': r3(cl), 'to': r3(cl + 1.5), 'dribble': True})
+p.tb = r3(cl + 1.5)
 reg(p, end=r3(cl + 2.6))
 
 # =========================================================================== CHAPTER 7 + 11 (P2): controlled pressure

@@ -1960,7 +1960,11 @@
    "from": 0.7,
    "to": 2.6,
    "dribble": true,
-   "hand": -1
+   "hand": -1,
+   "cross": [
+    1.25,
+    2.05
+   ]
   },
   {
    "type": "hold",

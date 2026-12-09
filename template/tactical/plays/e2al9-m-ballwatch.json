@@ -595,6 +595,14 @@
    "type": "hold",
    "player": "O4",
    "from": 2.55,
+   "to": 2.85,
+   "pocket": true,
+   "secure": true
+  },
+  {
+   "type": "hold",
+   "player": "O4",
+   "from": 2.85,
    "to": 3.598,
    "dribble": true,
    "hand": -1

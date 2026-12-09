@@ -8427,8 +8427,8 @@
    "player": "O2",
    "from": 14.076,
    "to": 14.626,
-   "dribble": true,
-   "hand": -1
+   "pocket": true,
+   "secure": true
   },
   {
    "type": "hold",

@@ -41,7 +41,7 @@
  },
  "e2al5-sideline": {
   "title": "Situation 2: pass up the sideline, second trap after crossing, deflection",
-  "duration": 10.37,
+  "duration": 10.882,
   "marks": {
    "start": 0.0,
    "inbound": 1.15,
@@ -53,7 +53,7 @@
    "side_c": 4.327,
    "deflect": 7.458,
    "deflect_c": 8.082,
-   "end": 10.37
+   "end": 10.882
   },
   "flags": {}
  },

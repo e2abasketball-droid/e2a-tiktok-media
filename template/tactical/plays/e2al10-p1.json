@@ -3772,14 +3772,16 @@
    "type": "hold",
    "player": "X2",
    "from": 5.982,
-   "to": 7.582,
-   "dribble": true
+   "to": 6.282,
+   "pocket": true,
+   "secure": true
   },
   {
    "type": "hold",
    "player": "X2",
-   "from": 7.582,
-   "to": 9.188
+   "from": 6.282,
+   "to": 9.188,
+   "dribble": true
   }
  ],
  "actions": {

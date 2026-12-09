@@ -1579,6 +1579,14 @@
    "type": "hold",
    "player": "O3",
    "from": 3.471,
+   "to": 3.771,
+   "pocket": true,
+   "secure": true
+  },
+  {
+   "type": "hold",
+   "player": "O3",
+   "from": 3.771,
    "to": 4.142,
    "dribble": true
   },

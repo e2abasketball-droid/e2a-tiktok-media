@@ -5501,6 +5501,21 @@
    "type": "hold",
    "player": "O5",
    "from": 6.124,
+   "to": 6.424,
+   "pocket": true,
+   "secure": true
+  },
+  {
+   "type": "hold",
+   "player": "O5",
+   "from": 6.424,
+   "to": 7.624,
+   "dribble": true
+  },
+  {
+   "type": "hold",
+   "player": "O5",
+   "from": 7.624,
    "to": 9.022
   }
  ],
@@ -5590,12 +5605,18 @@
     "type": "catchReady",
     "face": "O1",
     "from": 4.98,
-    "to": 6.18
+    "to": 6.16
+   },
+   {
+    "type": "face",
+    "face": "ball",
+    "from": 6.16,
+    "to": 7.68
    },
    {
     "type": "face",
     "face": "rim",
-    "from": 6.18,
+    "from": 7.68,
     "to": 8.68
    },
    {

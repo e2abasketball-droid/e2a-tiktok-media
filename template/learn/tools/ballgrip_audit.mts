@@ -3,7 +3,8 @@
 // (athleteV33 + ballV33), so it sees what the viewer sees. Detects, never edits.
 //   LOOSE      a held (not dribbled) ball more than 10 cm from BOTH palms for >= 0.05 s (escapes the hands), outside the
 //              first 0.12 s after a catch and the last 0.08 s before a pass / shot / layup
-//   SNAP       a held ball moving > 7 m/s relative to the holder's chest (the ball jumps between grips)
+//   SNAP       a held ball moving > 7 m/s relative to the holder's chest (the ball jumps between grips); the last 0.3 s
+//              before a pass / shot (the throw itself) is not checked
 //   SIDE       a live dribble whose ball sits on the side opposite to the dribbling hand (> 12 cm across the body axis)
 //              for >= 0.1 s, outside the crossover bounces (the hand and the ball disagree: reads as a hand swap)
 //   STUCK      a live dribble whose ball never comes within 0.35 m of the floor for > 0.9 s (carried, not bounced)
@@ -64,7 +65,8 @@ for (const f of files) {
       if (!isDrib) {
         run = gap > 0.1 ? run + 1 : 0;
         if (run >= Math.round(0.05 * HZ)) flag('LOOSE', t, `ball ${(gap * 100).toFixed(0)} cm off both palms`);
-        if (lastBall && lastChest) {
+        // the last 0.3 s before a pass / shot is the throwing motion itself (ball accelerates out of the pocket)
+        if (lastBall && lastChest && !(next && next.type !== 'hold' && t > h.to! - 0.3)) {
           const rel = len(sub(sub(ball, lastBall), sub(chest, lastChest))) * HZ;
           if (rel > 7) flag('SNAP', t, `held ball jumps ${rel.toFixed(1)} m/s relative to the body`);
         }

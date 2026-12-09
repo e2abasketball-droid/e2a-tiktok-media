@@ -5808,6 +5808,14 @@
    "type": "hold",
    "player": "O2",
    "from": 6.129,
+   "to": 6.429,
+   "pocket": true,
+   "secure": true
+  },
+  {
+   "type": "hold",
+   "player": "O2",
+   "from": 6.429,
    "to": 12.648,
    "dribble": true,
    "hand": -1

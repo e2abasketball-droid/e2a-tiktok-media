@@ -665,7 +665,7 @@ def merge_dribbles(play, gap=0.35):
 SECURE_CATCH = 0.3  # s the ball stays in both hands after a catch before the first bounce
 
 
-def secure_catches(play, secure=SECURE_CATCH, min_dribble=0.3):
+def secure_catches(play, secure=SECURE_CATCH, min_dribble=0.55):  # 0.55 (was 0.3): room for one real bounce
     """E2A rule: nobody dribbles on the catch frame. A dribble hold that starts where a pass ends (the engine bounces the
     ball within 0.25 s of the contact, from a hand that is still turning: in V1 the ball left the receiver's hands and hit
     the floor behind him, E2AL-003 0:44 / 0:48 / 2:18 / 3:12) becomes CATCH (two hands, chest pocket) for `secure` s and
@@ -742,5 +742,60 @@ def ball_rules(play, secure=0.3):
     if secure:
         auto_cross(play)
     merge_dribbles(play)
+    pullup_gather(play)
+    no_carry(play)
     play['dribbleGuard'] = True
+    return play
+
+
+def pullup_gather(play, gather=0.5, min_dribble=0.4):
+    """(2026-12-09, E2AL-004 drop pull-up) a shot or layup taken off the dribble needs a real pick-up: the dribble ends
+    >= `gather` s before the release / take-off (two-hand gather, set, rise). With 0.12 s the v33 shot arms started inside
+    the dribble and the handler ran the last bounces holding the ball. Only shortens dribbles that stay >= min_dribble."""
+    ev = play['ball']
+    for i, e in enumerate(ev[:-2]):
+        h, nx = ev[i + 1], ev[i + 2]
+        if e['type'] == 'hold' and e.get('dribble') and h['type'] == 'hold' and not h.get('dribble') and h['player'] == e['player'] \
+                and nx['type'] == 'shot' and nx['player'] == e['player'] and nx['t0'] - e['to'] < gather - 1e-6:
+            new = round(nx['t0'] - gather, 3)
+            if new - e['from'] >= min_dribble:
+                e['to'] = new
+                h['from'] = new
+                e['cross'] = [c for c in e.get('cross', []) if c < new - 0.2]
+                if not e['cross']:
+                    e.pop('cross')
+    return play
+
+
+def _plen(tr, t0, t1, dt=0.02):
+    L, p, t = 0.0, _ppos(tr, t0), t0
+    while t < t1 - 1e-9:
+        t = min(t1, t + dt)
+        q = _ppos(tr, t)
+        L += math.dist(p, q)
+        p = q
+    return L
+
+
+def no_carry(play, gather=1.9, pickup=0.5):
+    """(2026-12-09, E2AL-005 / 010 steals: the defender dribbled 0.6 s and then ran 4 m holding the ball = travel) a
+    held ball after a dribble may cover at most a legal gather (`gather` m). Otherwise the dribble goes on: to the end of
+    the play when nothing follows, or until `pickup` s before the pass / shot / layup that follows."""
+    ev = play['ball']
+    i = 1
+    while i < len(ev):
+        d, h = ev[i - 1], ev[i]
+        if d['type'] == 'hold' and d.get('dribble') and h['type'] == 'hold' and not h.get('dribble') and h['player'] == d['player']:
+            tr = play['tracks'][h['player']]
+            if _plen(tr, h['from'], h['to']) > gather:
+                nx = ev[i + 1] if i + 1 < len(ev) else None
+                if nx is None or nx['type'] == 'hold':
+                    d['to'] = h['to']
+                    del ev[i]
+                    continue
+                new = round(h['to'] - pickup, 3)
+                if new > d['to']:
+                    d['to'] = new
+                    h['from'] = new
+        i += 1
     return play

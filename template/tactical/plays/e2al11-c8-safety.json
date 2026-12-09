@@ -6470,7 +6470,8 @@
    "player": "O1",
    "from": 10.893,
    "to": 11.443,
-   "dribble": true
+   "pocket": true,
+   "secure": true
   },
   {
    "type": "hold",

@@ -114,8 +114,9 @@ def sideline(pid, title, steal=True):
         ce = p.steal('O3', 'X1', ts, style='chest', mark='deflect', over_trap=['X2', 'X4'])
         p.event('deflection', ts, by='X1')
         p.move('X1', ce + 0.1, [(1.4, 19.6)], 'run', tag='turnover, push')
-        p.ball.append({'type': 'hold', 'player': 'X1', 'from': r3(ce), 'to': r3(ce + 0.6), 'dribble': True})
-        p.tb, p.holder = r3(ce + 0.6), 'X1'
+        # 9 Dec review: the stealer dribbles the whole push (0.6 s then 4 m holding the ball was a travel)
+        p.ball.append({'type': 'hold', 'player': 'X1', 'from': r3(ce), 'to': r3(ce + 1.6), 'dribble': True})
+        p.tb, p.holder = r3(ce + 1.6), 'X1'
         return reg(p, end=r3(ce + 1.6))
     return reg(p, end=r3(d1 + 2.2))
 

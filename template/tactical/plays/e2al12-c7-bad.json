@@ -1293,6 +1293,14 @@
    "type": "hold",
    "player": "O5",
    "from": 3.118,
+   "to": 3.418,
+   "pocket": true,
+   "secure": true
+  },
+  {
+   "type": "hold",
+   "player": "O5",
+   "from": 3.418,
    "to": 4.954,
    "dribble": true
   },

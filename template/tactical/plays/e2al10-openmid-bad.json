@@ -5239,7 +5239,10 @@
    "from": 6.096,
    "to": 8.446,
    "dribble": true,
-   "hand": -1
+   "hand": -1,
+   "cross": [
+    7.546
+   ]
   },
   {
    "type": "hold",
