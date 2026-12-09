@@ -495,7 +495,7 @@ def build(words, voice, music=None):
     if music:
         ep['music'] = {'src': music, 'volume': 1}
     chapters = [{'n': 0, 'title': 'Intro', 'start': 0.0}] + [{'n': n, 'title': CHAPTERS[n - 1], 'start': r3(chs[n - 1])} for n in range(1, 12)]
-    chapters[1]['title'] = 'Why closeouts matter'
+    chapters = [chapters[0]] + chapters[2:]          # YouTube: the title sequence and chapter 1 (Intro) are one 0:00 chapter
     meta = {'duration': END, 'cuts': {k: r3(v) for k, v in cut.items()}, 'chapters': chapters, 'speeds': SPEEDS, 'lag': LAG,
             'cams': {'MAIN': CAM_MAIN, 'LW': CAM_LW, 'RW': CAM_RW, 'TOP': CAM_TOP, 'STANCE': CAM_STANCE, 'SUM': CAM_SUM}}
     return {'episode': ep, 'learn': learn}, meta
