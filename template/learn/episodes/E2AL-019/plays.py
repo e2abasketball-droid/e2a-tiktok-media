@@ -309,7 +309,7 @@ def c9_jump():
     rel = r3(t1 + 0.02)                                  # the pass ends the dribble, before the jumper arrives
     p.move('O1', rel + 0.35, [(3.4, 18.8), (2.8, 15.6)], 'run')   # pass and go, inside the jumper
     tj = r3(rel - 0.5)                                   # dribbler ~4.5 m away: D2 leaves O2
-    ta = p.jump('X2', 'O1', tj, ahead=0.85, travel=0.95)
+    ta = p.jump('X2', 'O1', tj, ahead=1.1, travel=0.95)
     p.move('O2', tj + 0.1, [(3.4, 14.6), (2.2, 13.6)], 'cut', tag='open: his man left')
     c2 = p.lob('O1', 'O2', rel, arc=3.2, speed=10.0, lead=True, mark='ahead')
     p.switch('X1', 'O2', rel + 0.1)                      # SWITCH: the beaten defender runs to the jumper's man
@@ -417,8 +417,8 @@ def c11_game():
     rel = r3(e + 0.02)
     p.move('O1', rel + 0.35, [(3.0, 18.4), (2.6, 15.6)], 'run')
     tj = r3(rel - 0.5)
-    ta = p.jump('X2', 'O1', tj, ahead=0.85, travel=0.95)
-    p.move('O2', tj - 0.3, [(3.4, 14.4), (1.8, 12.4)], 'cut')
+    ta = p.jump('X2', 'O1', tj, ahead=1.1, travel=0.95)
+    p.move('O2', tj - 0.3, [(4.0, 13.8), (2.2, 12.3)], 'cut')
     c2 = p.pass_('O1', 'O2', rel, style='chest', lead=True, mark='ahead')
     p.switch('X1', 'O2', rel + 0.15)
     p.mode('X2', 'man', ta + 0.1, man='O1', deny=0)

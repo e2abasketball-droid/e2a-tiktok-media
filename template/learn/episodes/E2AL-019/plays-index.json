@@ -151,7 +151,7 @@
  },
  "e2al19-c9-jump": {
   "title": "E2AL-019 jump switch: see him leave, pass before he arrives",
-  "duration": 8.6,
+  "duration": 8.615,
   "marks": {
    "start": 0.0,
    "inbound": 0.577,
@@ -160,8 +160,8 @@
    "jump": 3.117,
    "jump_arrive": 4.067,
    "ahead": 3.617,
-   "ahead_c": 4.535,
-   "end": 8.6
+   "ahead_c": 4.55,
+   "end": 8.615
   }
  },
  "e2al19-c9-ignore": {
@@ -212,7 +212,7 @@
  },
  "e2al19-c11-game": {
   "title": "E2AL-019 game speed: V-cut, change of pace, beat the jump, three on two, layup",
-  "duration": 15.18,
+  "duration": 15.222,
   "marks": {
    "start": 0.0,
    "inbound": 2.196,
@@ -222,13 +222,13 @@
    "jump": 6.252,
    "jump_arrive": 7.202,
    "ahead": 6.752,
-   "ahead_c": 7.65,
-   "extra": 10.457,
-   "extra_c": 11.02,
-   "layup": 13.58,
-   "layup_in": 13.98,
-   "gather": 12.982,
-   "end": 15.18
+   "ahead_c": 7.688,
+   "extra": 10.499,
+   "extra_c": 11.062,
+   "layup": 13.622,
+   "layup_in": 14.022,
+   "gather": 13.024,
+   "end": 15.222
   }
  },
  "e2al19-c11-recover": {
