@@ -1,6 +1,6 @@
 #!/bin/bash
 # E2AL-019 render (from template/), resumable: muted 1080p chunks of $CH frames into $W, then concat + the final mix.
-#   bash learn/episodes/E2AL-019/_render.sh [CH=450] [W=/tmp/e2al19/chunks]
+#   bash learn/episodes/E2AL-019/_render.sh [CH=450] [W=/tmp/e2al19/chunks] [ONE=1: stop after one chunk, for <10 min foreground calls]
 set -e
 HS=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell
 P=learn/episodes/E2AL-019/e2al019.props.json
@@ -15,5 +15,6 @@ for ((a=0; a<N; a+=CH)); do
     --concurrency=${CONC:-3} --timeout=240000 --log=error --muted --codec=h264 --crf=16 --pixel-format=yuv420p
   mv $f.part.mp4 $f
   echo "chunk $a-$b done $(date +%T)"
+  [ -n "$ONE" ] && exit 0
 done
 echo DONE $N
