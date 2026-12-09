@@ -75,10 +75,10 @@ def c2_long():
                  off={'O5': (-1.8, 17.2)})
     p.mode('X5', 'deny', 0.0, deny=0.95)              # the safety has joined the pressure: nobody deep
     p.move('O5', 0.3, [(-2.2, 18.0)], 'jog')         # one step towards the ball (D5 follows him up)
-    t = p.move('O5', 1.05, [(-2.0, 11.0), (-1.5, 4.4)], 'jog', tag='goes long')
+    t = p.move('O5', 1.05, [(-2.0, 11.0), (-1.5, 4.4)], 'run', tag='goes long')
     p.lag('X5', 1.0, 6.4, 1.35)                       # D5 turns late: beaten
     rel = 2.15
-    c = ib(p, 'O5', rel, lob=dict(arc=4.6, speed=12.5, lead=True, mark='long'), step=(1.6, 25.8))
+    c = ib(p, 'O5', rel, lob=dict(arc=4.6, speed=11.5, lead=True, mark='long'), step=(1.6, 25.8))
     p.ball[-1]['overTrap'] = ['X4']                    # thrown over the hands of the thrower's defender
     p.layup('O5', c)
     p.spot('X5', c + 0.9, (-0.2, 3.9), vmax=5.5)       # arrives too late: trails the layup

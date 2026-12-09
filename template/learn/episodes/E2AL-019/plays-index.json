@@ -9,17 +9,17 @@
  },
  "e2al19-c2-long": {
   "title": "E2AL-019 nobody deep: the long pass beats everyone",
-  "duration": 10.962,
+  "duration": 7.73,
   "marks": {
    "start": 0.0,
    "long": 2.15,
-   "long_c": 3.37,
+   "long_c": 3.974,
    "inbound": 2.15,
-   "inbound_c": 3.37,
-   "layup": 9.362,
-   "layup_in": 9.762,
-   "gather": 8.764,
-   "end": 10.962
+   "inbound_c": 3.974,
+   "layup": 6.13,
+   "layup_in": 6.53,
+   "gather": 5.532,
+   "end": 7.73
   }
  },
  "e2al19-c3-vcut": {
