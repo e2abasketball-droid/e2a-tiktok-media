@@ -116,6 +116,10 @@ def check_play(pl):
     # (E2AL-002) zone checks stop at the ring contact of a missed shot that is rebounded (box-outs, outlet, transition)
     rebs = [e for e in ev if e['type'] == 'reb']
     zone_end = rebs[0]['t0'] if rebs else 1e9
+    # (E2AL-013, additive) an interception ends the zone possession too
+    steals = [e for e in ev if e['type'] == 'pass' and e.get('intercept')]
+    if steals:
+        zone_end = min(zone_end, steals[0]['t0'])
     bad = []
     for e in ev:
         if e['type'] == 'pass':
@@ -145,11 +149,22 @@ def check_play(pl):
         # (E2AL-013, additive) 1-3-1 zone: the baseline defender stays low (y <= 3.4 m: both corners, the block, the
         # rim) and somebody protects the rim (<= 2.6 m) while the ball is outside; the middle stays between the elbows'
         # band (|x| <= 3.7 m, 1.8 <= y <= 6.8 m: high post, ball-side post, never on the perimeter)
-        bad = [round(ts[i], 2) for i in range(len(ts)) if ts[i] < zone_end and P['X5'][i][1] > 3.4]
-        ck('1-3-1 zone: the baseline defender stays low (y <= 3.4 m)', not bad, str(bad[:3]))
+        # opt-in variation (play['x5StepUp'], Play131.x5_stepup = True): the baseline defender steps up to the high post (<= 4.4 m)
+        lim5 = 4.4 if pl.get('x5StepUp') else 3.4
+        bad = [round(ts[i], 2) for i in range(len(ts)) if ts[i] < zone_end and P['X5'][i][1] > lim5]
+        ck(f'1-3-1 zone: the baseline defender stays low (y <= {lim5} m)', not bad, str(bad[:3]))
         rim = (0.0, 1.575)
-        bad = [round(ts[i], 2) for i in range(len(ts)) if ts[i] < zone_end and min(dist(P[x][i], rim) for x in DEF) > 2.6]
-        ck('1-3-1 zone: a defender always near the rim (<= 2.6 m)', not bad, str(bad[:3]))
+        # the 1-3-1 accepts a short gap while the baseline defender and the weak wing swap the job (ball reversal, skip):
+        # no stretch longer than 0.8 s without a defender within 3.0 m of the rim
+        run, worst = 0.0, (0.0, None)
+        for i in range(len(ts)):
+            if ts[i] < zone_end and min(dist(P[x][i], rim) for x in DEF) > 3.0:
+                run += 0.02
+                if run > worst[0]:
+                    worst = (run, round(ts[i], 2))
+            else:
+                run = 0.0
+        ck('1-3-1 zone: the rim is never empty for more than 0.8 s (defender <= 3.0 m)', worst[0] <= 0.8, f'longest gap {worst[0]:.2f} s ending {worst[1]}')
         bad = [round(ts[i], 2) for i in range(len(ts)) if ts[i] < zone_end and (abs(P['X3'][i][0]) > 3.7 or not 1.8 <= P['X3'][i][1] <= 6.8)]
         ck('1-3-1 zone: the middle defender stays in the middle band', not bad, str(bad[:3]))
     for c in pl.get('claims', []):

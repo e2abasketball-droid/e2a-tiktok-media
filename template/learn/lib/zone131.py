@@ -93,9 +93,19 @@ class Play131(Play):
         self.act(x, {'type': 'closeout', 'face': o, 'from': r3(end - 0.25), 'to': r3(t_end or end + 1.4)})
         return end
 
+    def steal(self, a, x, t0, style='overhead', fl=None, arc=None, mark='steal', **kw):
+        """a pass from attacker `a` intercepted by defender `x` (the defender catches it; clear_lanes skips it)"""
+        c = self.pass_(a, x, t0, style=style, fl=fl, arc=arc, mark=mark, **kw)
+        self.ball[-1]['intercept'] = True
+        self.act(x, {'type': 'catchReady', 'face': a, 'from': r3(t0 + 0.1), 'to': r3(c + 0.04)})
+        self.marks['steal_c'] = c
+        return c
+
     def to_dict(self):
         d = Play.to_dict(self)
         d['zone'] = {'type': '1-3-1', 'side': 'defence'}
+        if getattr(self, 'x5_stepup', False):
+            d['x5StepUp'] = True        # validate.py: baseline defender may step up to 4.4 m (high-post variation)
         d['source'] = 'E2A Learn original teaching play (learn/lib/zone131.py); one 1-3-1 zone rotation system, FIBA half court.'
         for p in d['players']:
             if p['team'] == 'X':
