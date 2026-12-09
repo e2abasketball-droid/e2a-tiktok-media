@@ -551,10 +551,13 @@ def build(words, voice, music=None):
              std(bad, a, gc) + passes(bad, 0, 99, a, gc, GOLD) + [ring(p, S(k), gc, RED, 1.0) for p in rg], maxv=1.0)
         clip(f'09-m{i + 1}-good', gc, b, good, [(gc, pg), (b, DUR[good])], [key(gc, cm2), key(b, cm2)],
              std(good, gc, b) + passes(good, 0, 99, gc, b) + [ring(p, gc + 0.1, b, GOLD, 1.0) for p in rg])
-        item('badge', max(a, S(k) - 0.2), gc, text=f'MISTAKE {i + 1} / 9', tone='red')
-        item('caption', max(a, S(k) - 0.1), gc, text=txt, tone='red')
-        item('badge', gc, b, text='CORRECT')
-        item('caption', gc + 0.05, b, text=fix)
+        # 9 Dec owner review (E2AL-002/003 rule): a 2-3 word verdict stamp opens every wrong and every right clip
+        # (reusable 'verdict' item, red X / gold tick); the description caption lands with the stamp
+        va = max(a, S(k) - 0.2)
+        item('verdict', va + 0.02, gc, kind='mistake', label=f'MISTAKE #{i + 1}', hold=1.4)
+        item('caption', va + 0.35, gc, text=txt, tone='red')
+        item('verdict', gc + 0.02, b, kind='correct', label='THE RIGHT WAY', hold=1.4)
+        item('caption', gc + 0.35, b, text=fix)
 
     # =========================================================================================== CH10 SUMMARY + END
     t0 = r3(S(52) - 0.6)

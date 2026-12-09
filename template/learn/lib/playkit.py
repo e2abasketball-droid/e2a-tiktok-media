@@ -548,8 +548,7 @@ class Play:
 
     def write(self, out_dir=PLAYS_DIR):
         d = self.to_dict()
-        auto_hands(d)
-        d['dribbleGuard'] = True
+        ball_rules(d)
         json.dump(d, open(os.path.join(out_dir, self.pid + '.json'), 'w'), indent=1)
         return d
 
@@ -609,4 +608,47 @@ def auto_hands(play):
         if h['type'] == 'hold' and h.get('dribble') and 'hand' not in h:
             if dribble_hand(play, h) == -1:
                 h['hand'] = -1
+    return play
+
+
+def merge_dribbles(play, gap=0.35):
+    """E2A rule (2026-12-09, owner review E2A Learn 004-012: 'cambios de mano poco naturales', pick-up + re-dribble):
+    back-to-back dribbles of the same player (only a pause < `gap` s without a dribble between them) are ONE live
+    dribble. A hand change between them becomes a crossover bounce ('cross' times, rendered by v33 for dribbleGuard
+    plays and by play.ts dribbleSide), never a gather and a new dribble (= double dribble on screen)."""
+    ev = play['ball']
+    out = []
+    for e in ev:
+        if (e['type'] == 'hold' and e.get('dribble') and out):
+            # previous dribble of the same player, optionally followed by one short non-dribble hold
+            j = len(out) - 1
+            if out[j]['type'] == 'hold' and not out[j].get('dribble') and out[j]['player'] == e['player'] and out[j]['to'] - out[j]['from'] < gap and j > 0:
+                j -= 1
+            a = out[j]
+            if a['type'] == 'hold' and a.get('dribble') and a['player'] == e['player'] and e['from'] - a['to'] < gap:
+                del out[j + 1:]
+                h0 = a.get('hand', 1)
+                cur = h0
+                for c in a.get('cross', []):
+                    cur = -cur
+                h1 = e.get('hand', 1)
+                cross = list(a.get('cross', []))
+                if h1 != cur:
+                    cross.append(round((a['to'] + e['from']) / 2, 3))
+                cross += e.get('cross', [])
+                a['to'] = e['to']
+                if cross:
+                    a['cross'] = cross
+                continue
+        out.append(e)
+    play['ball'] = out
+    return play
+
+
+def ball_rules(play):
+    """the shared E2A ball-handling rules every Learn play gets when it is written: protecting hand per dribble
+    (auto_hands), back-to-back dribbles merged with crossovers (merge_dribbles), v33 dribbleGuard"""
+    auto_hands(play)
+    merge_dribbles(play)
+    play['dribbleGuard'] = True
     return play

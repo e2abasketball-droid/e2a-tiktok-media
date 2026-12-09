@@ -218,7 +218,7 @@
  },
  "e2al4-blitz-short": {
   "title": "E2AL-004 blitz: short roll 4 v 3, weak-side corner",
-  "duration": 8.638,
+  "duration": 8.917,
   "marks": {
    "start": 0.0,
    "screen": 2.05,
@@ -229,10 +229,10 @@
    "p_short_c": 3.829,
    "stepup": 3.579,
    "p_corner": 4.829,
-   "p_corner_c": 5.868,
-   "shot": 6.368,
-   "shot_in": 7.438,
-   "end": 8.638
+   "p_corner_c": 6.147,
+   "shot": 6.647,
+   "shot_in": 7.717,
+   "end": 8.917
   },
   "coverage": "blitz",
   "option": "short"

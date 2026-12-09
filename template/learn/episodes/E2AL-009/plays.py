@@ -11,7 +11,7 @@ import json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', '..', 'lib'))
-from playkit import r3  # noqa: E402
+from playkit import r3, ball_rules  # noqa: E402
 from helpkit import (OFF5, spots, setup, drive_baseline, drive_middle, trap_box, sink_fill, closeout, toward, chase, step_back, smooth_tracks)  # noqa: E402
 import pnr  # noqa: E402
 
@@ -35,6 +35,7 @@ def reg(p, end=None, **meta):
     d = p.to_dict()
     keep = [e['player'] for e in d['ball'] if e['type'] == 'layup']
     smooth_tracks(d, keep=keep)
+    ball_rules(d)                            # 2026-12-09 owner review: shared ball-handling rules (playkit)
     json.dump(d, open(os.path.join(PLAYS, p.pid + '.json'), 'w'), indent=1)
     return p
 

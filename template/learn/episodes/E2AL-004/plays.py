@@ -257,8 +257,10 @@ def blitz(pid, title, option):
     p.move('X3', max(c - 0.25, p.m['X3'].t + 0.02), [(-0.35, 5.3)], 'adjust', tag='steps up')
     p.mark('stepup', c - 0.25)
     t2 = r3(c + 0.7)
-    c2 = p.pass_('O5', 'O3', t2, mark='p_corner')
-    p.move('X4', t2 + 0.25, [(-5.55, 2.45)], 'closeout', tag='late rotation')
+    # 9 Dec owner review: overhead skip from the short roll; X4's late closeout comes down from the wing ABOVE the pass
+    # lane (was (-5.55, 2.45), 0.5 m from the ball line: the ball went through his arms)
+    c2 = p.pass_('O5', 'O3', t2, style='overhead', mark='p_corner')
+    p.move('X4', t2 + 0.35, [(-5.2, 3.3)], 'closeout', tag='late rotation')
     p.shot('O3', r3(c2 + 0.5), three=True)
     p.claim(type='open', player='O3', at='shot', min=1.4, says='the weak-side corner is open')
     return reg(p)
