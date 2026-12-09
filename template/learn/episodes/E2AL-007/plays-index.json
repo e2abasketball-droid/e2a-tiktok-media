@@ -1,0 +1,450 @@
+{
+ "e2al7-crowd": {
+  "title": "E2AL-007 crowded offense: one defender guards two",
+  "duration": 4.679,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.6,
+   "help": 0.95,
+   "stuck": 1.966,
+   "p_out": 2.916,
+   "p_out_c": 3.479,
+   "end": 4.679
+  }
+ },
+ "e2al7-al5": {
+  "title": "E2AL-007 five-out",
+  "duration": 4.841,
+  "marks": {
+   "start": 0.0,
+   "p1": 0.9,
+   "p1_c": 1.641,
+   "end": 4.841
+  }
+ },
+ "e2al7-al41": {
+  "title": "E2AL-007 four-out one-in",
+  "duration": 4.906,
+  "marks": {
+   "start": 0.0,
+   "p1": 0.9,
+   "p1_c": 1.906,
+   "end": 4.906
+  }
+ },
+ "e2al7-al32": {
+  "title": "E2AL-007 three-out two-in",
+  "duration": 4.841,
+  "marks": {
+   "start": 0.0,
+   "p1": 0.9,
+   "p1_c": 1.641,
+   "end": 4.841
+  }
+ },
+ "e2al7-dyn": {
+  "title": "E2AL-007 dynamic spacing: ball, cut, screen, help",
+  "duration": 13.638,
+  "marks": {
+   "start": 0.0,
+   "p1": 0.8,
+   "p1_c": 1.541,
+   "cut": 1.891,
+   "fill": 2.691,
+   "bscreen": 8.127,
+   "bscreen_hit": 8.577,
+   "drive": 8.377,
+   "help": 8.827,
+   "p_kick": 10.14,
+   "p_kick_c": 10.918,
+   "shot": 11.368,
+   "shot_in": 12.438,
+   "end": 13.638
+  }
+ },
+ "e2al7-mid-x5": {
+  "title": "E2AL-007 middle drive, the big steps up: drop-off",
+  "duration": 5.554,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.55,
+   "help": 1.3,
+   "p_drop": 2.325,
+   "p_drop_c": 2.906,
+   "layup": 3.954,
+   "layup_in": 4.354,
+   "gather": 3.356,
+   "end": 5.554
+  }
+ },
+ "e2al7-mid-x2": {
+  "title": "E2AL-007 middle drive, the wing defender helps: kick-out",
+  "duration": 5.82,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.55,
+   "help": 1.1,
+   "p_kick": 2.355,
+   "p_kick_c": 3.1,
+   "shot": 3.55,
+   "shot_in": 4.62,
+   "end": 5.82
+  }
+ },
+ "e2al7-mid-none": {
+  "title": "E2AL-007 middle drive, nobody helps: finish",
+  "duration": 5.386,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.55,
+   "layup": 3.786,
+   "layup_in": 4.186,
+   "gather": 3.188,
+   "end": 5.386
+  }
+ },
+ "e2al7-mid-bad": {
+  "title": "E2AL-007 middle drive, mistake: the far wing runs to the ball",
+  "duration": 4.855,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.55,
+   "stuck": 2.305,
+   "end": 4.855
+  }
+ },
+ "e2al7-mid-short": {
+  "title": "E2AL-007 middle drive, kick, late closeout: shoot",
+  "duration": 5.881,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.55,
+   "help": 1.1,
+   "p_kick": 2.355,
+   "p_kick_c": 3.161,
+   "shot": 3.611,
+   "shot_in": 4.681,
+   "end": 5.881
+  }
+ },
+ "e2al7-mid-fly": {
+  "title": "E2AL-007 middle drive, kick, flying closeout: attack it",
+  "duration": 8.348,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.55,
+   "help": 1.1,
+   "p_kick": 2.355,
+   "p_kick_c": 3.161,
+   "attack": 3.461,
+   "help2": 3.911,
+   "p_corner": 4.969,
+   "p_corner_c": 5.628,
+   "shot": 6.078,
+   "shot_in": 7.148,
+   "end": 8.348
+  }
+ },
+ "e2al7-mid-extra": {
+  "title": "E2AL-007 middle drive, kick, rotation: extra pass",
+  "duration": 7.405,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.55,
+   "help": 1.1,
+   "p_kick": 2.355,
+   "p_kick_c": 3.161,
+   "p_extra": 3.711,
+   "p_extra_c": 4.685,
+   "shot": 5.135,
+   "shot_in": 6.205,
+   "end": 7.405
+  }
+ },
+ "e2al7-mid-reloc": {
+  "title": "E2AL-007 middle drive, weak side relocates into the blind side",
+  "duration": 5.911,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.55,
+   "help": 1.1,
+   "p_kick": 2.355,
+   "p_kick_c": 3.191,
+   "shot": 3.641,
+   "shot_in": 4.711,
+   "end": 5.911
+  }
+ },
+ "e2al7-mid-static": {
+  "title": "E2AL-007 middle drive, mistake: standing still behind the help",
+  "duration": 4.955,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.55,
+   "help": 1.1,
+   "stuck": 2.305,
+   "end": 4.955
+  }
+ },
+ "e2al7-bl-drop": {
+  "title": "E2AL-007 baseline drive, the big steps up: drop-off",
+  "duration": 5.367,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.55,
+   "lift": 0.6,
+   "bigaway": 0.8,
+   "help": 1.3,
+   "p_drop": 2.441,
+   "p_drop_c": 3.169,
+   "layup": 3.767,
+   "layup_in": 4.167,
+   "gather": 3.169,
+   "end": 5.367
+  }
+ },
+ "e2al7-bl-corner": {
+  "title": "E2AL-007 baseline drive, rotation onto the big: corner open",
+  "duration": 6.646,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.55,
+   "lift": 0.6,
+   "bigaway": 0.8,
+   "help": 1.3,
+   "help2": 1.4,
+   "rotate": 1.4,
+   "p_corner": 2.441,
+   "p_corner_c": 3.926,
+   "shot": 4.376,
+   "shot_in": 5.446,
+   "end": 6.646
+  }
+ },
+ "e2al7-bl-bad": {
+  "title": "E2AL-007 baseline drive, mistake: the weak-side corner comes up",
+  "duration": 5.027,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.55,
+   "lift": 0.6,
+   "bigaway": 0.8,
+   "help": 1.3,
+   "help2": 1.4,
+   "rotate": 1.4,
+   "p_back": 2.691,
+   "p_back_c": 3.727,
+   "end": 5.027
+  }
+ },
+ "e2al7-ws-close": {
+  "title": "E2AL-007 mistake: weak side too close together",
+  "duration": 5.027,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.55,
+   "lift": 0.6,
+   "bigaway": 0.8,
+   "help": 1.3,
+   "help2": 1.4,
+   "rotate": 1.4,
+   "p_back": 2.691,
+   "p_back_c": 3.727,
+   "end": 5.027
+  }
+ },
+ "e2al7-ws-cut": {
+  "title": "E2AL-007 weak-side baseline cut",
+  "duration": 5.798,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.6,
+   "help": 1.2,
+   "headturn": 1.2,
+   "cut": 1.55,
+   "p_cut": 2.932,
+   "p_cut_c": 3.6,
+   "layup": 4.198,
+   "layup_in": 4.598,
+   "gather": 3.6,
+   "end": 5.798
+  }
+ },
+ "e2al7-pr-good": {
+  "title": "E2AL-007 pick and roll spacing, corner deep: roller free",
+  "duration": 7.749,
+  "marks": {
+   "start": 0.0,
+   "screen": 2.05,
+   "set": 2.05,
+   "go": 2.2,
+   "hedge": 1.95,
+   "pushed": 2.2,
+   "p_roll": 3.65,
+   "p_roll_c": 4.811,
+   "layup": 6.149,
+   "layup_in": 6.549,
+   "gather": 5.551,
+   "end": 7.749
+  }
+ },
+ "e2al7-pr-poor": {
+  "title": "E2AL-007 pick and roll spacing, mistake: corner too close",
+  "duration": 5.855,
+  "marks": {
+   "start": 0.0,
+   "screen": 2.05,
+   "set": 2.05,
+   "go": 2.2,
+   "hedge": 1.95,
+   "pushed": 2.2,
+   "tag": 2.7,
+   "nopass": 3.65,
+   "end": 5.855
+  }
+ },
+ "e2al7-pr-clog": {
+  "title": "E2AL-007 pick and roll spacing, mistake: interior player in the roll lane",
+  "duration": 5.85,
+  "marks": {
+   "start": 0.0,
+   "screen": 2.05,
+   "set": 2.05,
+   "go": 2.2,
+   "hedge": 1.95,
+   "pushed": 2.2,
+   "blocked": 3.4,
+   "end": 5.85
+  }
+ },
+ "e2al7-pr-dunker": {
+  "title": "E2AL-007 pick and roll spacing, interior player at the dunker spot",
+  "duration": 7.727,
+  "marks": {
+   "start": 0.0,
+   "screen": 2.05,
+   "set": 2.05,
+   "go": 2.2,
+   "hedge": 1.95,
+   "pushed": 2.2,
+   "p_roll": 3.65,
+   "p_roll_c": 4.815,
+   "layup": 6.127,
+   "layup_in": 6.527,
+   "gather": 5.529,
+   "end": 7.727
+  }
+ },
+ "e2al7-pr-reloc": {
+  "title": "E2AL-007 pick and roll spacing, help from the wing: relocation",
+  "duration": 7.189,
+  "marks": {
+   "start": 0.0,
+   "screen": 2.05,
+   "set": 2.05,
+   "go": 2.2,
+   "hedge": 1.95,
+   "pushed": 2.2,
+   "help": 2.65,
+   "p_kick": 3.85,
+   "p_kick_c": 4.469,
+   "shot": 4.919,
+   "shot_in": 5.989,
+   "end": 7.189
+  }
+ },
+ "e2al7-m-close": {
+  "title": "E2AL-007 mistake: too close to the ball handler",
+  "duration": 3.934,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.6,
+   "help": 0.72,
+   "stuck": 1.434,
+   "end": 3.934
+  }
+ },
+ "e2al7-m-cutlane": {
+  "title": "E2AL-007 mistake: cutting into the driving lane",
+  "duration": 4.157,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.6,
+   "cut": 0.8,
+   "stuck": 1.757,
+   "end": 4.157
+  }
+ },
+ "e2al7-m-swing": {
+  "title": "E2AL-007 mistake: passing without purpose",
+  "duration": 9.606,
+  "marks": {
+   "start": 0.0,
+   "p_o2": 0.6,
+   "p_o2_c": 1.341,
+   "p_o1": 2.391,
+   "p_o1_c": 3.132,
+   "p_o3": 4.182,
+   "p_o3_c": 4.923,
+   "p_o5": 5.973,
+   "p_o5_c": 6.756,
+   "end": 9.606
+  }
+ },
+ "e2al7-g1": {
+  "title": "E2AL-007 possession 1: middle drive, kick, extra pass",
+  "duration": 9.0,
+  "marks": {
+   "start": 0.0,
+   "p_entry": 0.7,
+   "p_entry_c": 1.395,
+   "drive": 2.145,
+   "help": 2.695,
+   "p_kick": 3.95,
+   "p_kick_c": 4.756,
+   "p_extra": 5.306,
+   "p_extra_c": 6.28,
+   "shot": 6.73,
+   "shot_in": 7.8,
+   "end": 9.0
+  }
+ },
+ "e2al7-g2": {
+  "title": "E2AL-007 possession 2: baseline drive, weak-side corner",
+  "duration": 8.452,
+  "marks": {
+   "start": 0.0,
+   "p_entry": 0.6,
+   "p_entry_c": 1.556,
+   "drive": 2.356,
+   "lift": 2.406,
+   "bigaway": 2.606,
+   "help": 3.106,
+   "help2": 3.206,
+   "rotate": 3.206,
+   "p_corner": 4.247,
+   "p_corner_c": 5.732,
+   "shot": 6.182,
+   "shot_in": 7.252,
+   "end": 8.452
+  }
+ },
+ "e2al7-g3": {
+  "title": "E2AL-007 possession 3: pick and roll, tag, kick, extra pass",
+  "duration": 9.795,
+  "marks": {
+   "start": 0.0,
+   "screen": 2.05,
+   "set": 2.05,
+   "drive": 2.2,
+   "tag": 2.55,
+   "p_corner": 4.15,
+   "p_corner_c": 5.689,
+   "p_extra": 6.289,
+   "p_extra_c": 7.075,
+   "shot": 7.525,
+   "shot_in": 8.595,
+   "end": 9.795
+  }
+ }
+}
