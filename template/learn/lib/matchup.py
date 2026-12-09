@@ -1,0 +1,236 @@
+#!/usr/bin/env python3
+"""E2A LEARN - MATCH-UP ZONE system (reusable, 2026-12-09, pilot E2AL-023 How to Attack a Matchup Zone).
+
+ONE variant, written once, used by every play of a match-up lesson: the 2-3 MATCH-UP that mirrors the offensive set.
+
+  match the set   from a 2-3 base the defence copies the offence's shape: vs a 1-2-2 one defender on the point (X1),
+                  one on each wing (X2 right, X3 left: X3 is the 2-3's left forward stepping up), the back line X4 (left
+                  corner / block) and X5 (right block / post)
+  on the ball     pressure, like man-to-man: 1 m in front of the ball, between the ball and the rim
+  off the ball    sink into the gaps, like a zone: off the man toward the ball, sagged toward the rim (two passes away =
+                  deeper, in the lane)
+  cutters         a perimeter defender FOLLOWS his cutter to the lane line, then HANDS him to the back-line defender of
+                  that side ("YOURS!") and RETURNS to his area to pick up whoever fills it (exchange)
+  baseline runner the back-line defender follows him across the lane, the other back-line defender picks him up on his side
+  identification  follows all the way = man-to-man; never follows = zone; follows, then lets go = match-up
+
+Defenders are SIMULATED BY RULE from the scripted offence: each defender has an assignment timeline (an attacker, or an
+area spot while he returns) and a rule position (on ball / off ball / area); a pursuit filter (reaction, max speed,
+max acceleration) moves him there, so late recoveries and long handoffs come from the rules, not from hand-made paths.
+Overrides (`force`) cover screens (a screened defender stuck behind the screen) and deliberate mistakes.
+
+Coach frame (playkit): sx metres right of the basket line, y from the baseline, rim (0, 1.575). Writes playkit plays
+(same motion and ball rules), validated with validate_man.py (+ learn/tools/matchup_audit.py for the match-up rules).
+"""
+import math
+from playkit import r3, RIM, OFF, DEF, R4
+from mankit import MPlay
+
+# the 1-2-2 set used in every example (O4 left corner, O5 right block) and the matched defence
+SET122 = {'O1': (0.0, 8.9), 'O2': (5.0, 6.9), 'O3': (-5.0, 6.9), 'O4': (-6.55, 1.45), 'O5': (3.05, 1.95)}
+LANE_X, FT_Y = 2.45, 5.8
+AREA = {   # where each match-up defender lives (area anchor, used while he returns after a handoff)
+    'X1': (0.0, 7.6), 'X2': (3.9, 6.2), 'X3': (-3.9, 6.2), 'X4': (-3.3, 2.2), 'X5': (2.6, 2.1)}
+# traditional 2-3 zone anchors (shape never changes; only shifts with the ball). Same IDs: X1/X2 up, X3 low left,
+# X4 low middle, X5 low right
+ZONE23 = {'X1': (-1.9, 7.1), 'X2': (1.9, 7.1), 'X3': (-3.1, 2.7), 'X4': (0.0, 2.3), 'X5': (3.1, 2.7)}
+
+NAMES = {'O1': 'Point', 'O2': 'Right wing', 'O3': 'Left wing', 'O4': 'Left corner', 'O5': 'Post (right block)'}
+DNAMES = {'X1': 'Point defender', 'X2': 'Right-wing defender', 'X3': 'Left-wing defender', 'X4': 'Back line, left',
+          'X5': 'Back line, right (post)'}
+
+
+def _u(a, b):
+    vx, vy = b[0] - a[0], b[1] - a[1]
+    L = math.hypot(vx, vy) or 1.0
+    return vx / L, vy / L, L
+
+
+def in_lane(p):
+    return abs(p[0]) <= LANE_X and p[1] <= FT_Y
+
+
+class MUPlay(MPlay):
+    """mankit play + match-up assignments simulated by rule"""
+
+    def __init__(self, pid, title, defence='matchup'):
+        super().__init__(pid, title, concept='e2a-learn-matchup')
+        self.defence = defence           # 'matchup' | 'man' | 'zone' (comparison plays)
+        self.asg = {x: [] for x in DEF}  # [(t, kind, target)] kind 'man' (attacker id) | 'spot' (point) | 'zone' (anchor)
+        self.forces = {x: [] for x in DEF}
+        self.exchanges = []
+        self.calls = []
+        self.react = {x: 0.16 for x in DEF}
+        self.vmax = {x: 5.4 for x in DEF}
+        self.tune = {}
+
+    # ------------------------------------------------------------------ offence helpers (lenient start like helpkit)
+    def move(self, pid, t0, pts, kind='run', dur=None, vmax=None, tag=None):
+        t0 = max(t0, self.m[pid].t + 0.02) if t0 < self.m[pid].t else t0
+        return super().move(pid, t0, pts, kind, dur, vmax, tag)
+
+    def call(self, t, x, text):
+        self.calls.append({'t': r3(t), 'player': x, 'text': text})
+
+    # ------------------------------------------------------------------ assignments
+    def match(self, t=0.0, pairs=None):
+        """everyone guards the attacker in his area (default Xn -> On)"""
+        for x in DEF:
+            o = (pairs or {}).get(x, 'O' + x[1])
+            self.assign(t, x, o)
+
+    def assign(self, t, x, target, kind=None):
+        k = kind or ('man' if isinstance(target, str) else 'spot')
+        self.asg[x].append((t, k, target))
+        if k == 'man':
+            self.guard(x, target, t)
+
+    def zone_all(self, t=0.0):
+        for x in DEF:
+            self.asg[x].append((t, 'zone', ZONE23[x]))
+
+    def handoff(self, t, o, x_from, x_to, back_to=None, t_pick=None, call='YOURS!'):
+        """x_from has followed cutter o to the lane line: at t he lets him go, x_to takes him; x_from returns to his area
+        (back_to = a point, or an attacker id he picks up at t_pick)"""
+        self.assign(t, x_to, o)
+        self.assign(t, x_from, AREA[x_from] if back_to is None or not isinstance(back_to, str) else AREA[x_from], 'spot')
+        if isinstance(back_to, tuple):
+            self.asg[x_from][-1] = (t, 'spot', back_to)
+        if isinstance(back_to, str):
+            self.assign(t_pick if t_pick else t + 0.8, x_from, back_to)
+        self.exchanges.append({'t': r3(t), 'cutter': o, 'from': x_from, 'to': x_to, 'returns': back_to if isinstance(back_to, str) else 'area'})
+        if call:
+            self.call(t - 0.1, x_from, call)
+        self.marks.setdefault('handoff', r3(t))
+        return t
+
+    def force(self, x, t0, t1, pt):
+        """override: between t0 and t1 x wants to be at pt (screened, a deliberate mistake...)"""
+        self.forces[x].append((t0, t1, pt))
+
+    # ------------------------------------------------------------------ simulation
+    def _ball(self, t):
+        """(ball point, holder or receiver) at t; during a pass: the receiver once the pass is in the air (defenders read
+        the release)"""
+        for e in self.ball:
+            if e['type'] == 'hold' and e['from'] - 1e-6 <= t <= e['to'] + 1e-6:
+                return self.m[e['player']].at(t), e['player']
+            if e['type'] == 'pass' and e['t0'] - 1e-6 <= t <= e['t1'] + 1e-6:
+                return self.m[e['to']].at(e['t1']), e['to']
+            if e['type'] in ('shot', 'layup') and e['t0'] - 1e-6 <= t:
+                return RIM, None
+            if e['type'] == 'reb' and e['t0'] - 1e-6 <= t <= e['t1'] + 1e-6:
+                return self.m[e['player']].at(t), e['player']
+        last = self.ball[-1] if self.ball else None
+        if last and last['type'] == 'hold':
+            return self.m[last['player']].at(t), last['player']
+        return RIM, None
+
+    def _current(self, x, t):
+        cur = None
+        for a in self.asg[x]:
+            if a[0] <= t + 1e-9:
+                cur = a
+        return cur
+
+    def rule_pos(self, x, t):
+        for t0, t1, pt in self.forces[x]:
+            if t0 <= t <= t1:
+                return pt(t) if callable(pt) else pt
+        tr = max(0.0, t - self.react[x])
+        B, bh = self._ball(tr)
+        a = self._current(x, t)
+        if a is None:
+            return self.m[x].at(0)
+        _, kind, tgt = a
+        if kind == 'zone':                                   # traditional zone: anchor shifted toward the ball
+            A = tgt
+            sx, sy = 0.36 * (B[0] - A[0]), 0.22 * (B[1] - A[1])
+            P = (A[0] + max(-2.2, min(2.2, sx)), A[1] + max(-1.2, min(1.4, sy)))
+            if bh is not None and math.hypot(B[0] - A[0], B[1] - A[1]) < 3.6 and self._nearest_zone(B, tr) == x:
+                ux, uy, L = _u(B, RIM)
+                return (B[0] + ux * 1.05, B[1] + uy * 1.05)
+            return P
+        if kind == 'spot':
+            ux, uy, L = _u(tgt, B)
+            k = min(1.0, 0.18 * L)
+            return (tgt[0] + ux * k, tgt[1] + uy * k)
+        M = self.m[tgt].at(tr)
+        if bh == tgt:                                        # on the ball: pressure, between the ball and the rim
+            ux, uy, L = _u(M, RIM)
+            d = 0.95 if L > 2.2 else 0.7
+            return (M[0] + ux * d, M[1] + uy * d)
+        ux, uy, Lb = _u(M, B)                                # off the ball: off the man toward the ball, sagged
+        rx, ry, Lr = _u(M, RIM)
+        tu = self.tune.get(x, {})
+        if Lb < 7.0:
+            a_, b_ = tu.get('a1', 0.2), tu.get('b1', 0.85)
+        else:
+            a_, b_ = tu.get('a2', 0.3), tu.get('b2', 1.5)
+        if Lr < 3.2:                                         # a post: side / three-quarter front, not deep
+            a_, b_ = 0.16, 0.35
+        P = (M[0] + ux * Lb * a_ + rx * b_, M[1] + uy * Lb * a_ + ry * b_)
+        dx, dy = P[0] - M[0], P[1] - M[1]
+        L = math.hypot(dx, dy)
+        if L > 3.0:
+            P = (M[0] + dx / L * 3.0, M[1] + dy / L * 3.0)
+        return (P[0], max(0.75, P[1]))
+
+    def _nearest_zone(self, B, t):
+        return min(DEF, key=lambda x: math.hypot(ZONE23[x][0] - B[0], ZONE23[x][1] - B[1]))
+
+    def simulate(self, END=None, dt=0.02, amax=7.5, tau=0.22):
+        """pursuit filter over the whole play: every defender moves toward his rule position with a reaction delay
+        (in rule_pos), a speed cap and an acceleration cap. Writes the defenders' tracks (coach frame) and run
+        segments (for the 'no stance while running' action rule)."""
+        END = END or self.END
+        n = int(math.ceil(END / dt))
+        for x in DEF:
+            p = self.rule_pos(x, 0.0)
+            v = (0.0, 0.0)
+            wp = [[0.0, R4(p[0]), R4(p[1])]]
+            runs, run0 = [], None
+            for i in range(1, n + 1):
+                t = min(END, i * dt)
+                D = self.rule_pos(x, t)
+                vd = ((D[0] - p[0]) / tau, (D[1] - p[1]) / tau)
+                sp = math.hypot(*vd)
+                vm = self.vmax[x]
+                if sp > vm:
+                    vd = (vd[0] / sp * vm, vd[1] / sp * vm)
+                dv = (vd[0] - v[0], vd[1] - v[1])
+                a = math.hypot(*dv) / dt
+                if a > amax:
+                    dv = (dv[0] / a * amax, dv[1] / a * amax)
+                v = (v[0] + dv[0], v[1] + dv[1])
+                p = (p[0] + v[0] * dt, p[1] + v[1] * dt)
+                p = (max(-7.0, min(7.0, p[0])), max(0.5, p[1]))
+                wp.append([R4(t), R4(p[0]), R4(p[1])])
+                spd = math.hypot(*v)
+                if spd > 3.0 and run0 is None:
+                    run0 = t
+                elif spd < 2.4 and run0 is not None:
+                    if t - run0 > 0.3:
+                        runs.append((run0, t))
+                    run0 = None
+            if run0 is not None and END - run0 > 0.3:
+                runs.append((run0, END))
+            mv = self.m[x]
+            mv.wp, mv.pos, mv.t = wp, p, END
+            mv.moves = [{'kind': 'run', 't0': r3(a), 't1': r3(b), 'L': 0, 'peak': 0, 'tag': 'rule'} for a, b in runs]
+        return END
+
+    # ------------------------------------------------------------------ output
+    def to_dict(self):
+        d = super().to_dict()
+        for p in d['players']:
+            if p['team'] == 'O':
+                p['role'] = self.roles.get(p['id'], NAMES[p['id']])
+            else:
+                p['role'] = self.roles.get(p['id'], DNAMES[p['id']])
+        d['source'] = 'E2A Learn original teaching play (learn/lib/matchup.py on playkit/mankit); 2-3 match-up zone (mirrors the set, cutters handed off at the lane line), FIBA half court.'
+        d['learnMeta']['matchup'] = {'defence': self.defence, 'assign': {x: [[r3(a[0]), a[1], a[2] if isinstance(a[2], str) else [r3(a[2][0]), r3(a[2][1])]] for a in v] for x, v in self.asg.items()},
+                                     'exchanges': self.exchanges, 'forces': {x: [[r3(a), r3(b)] for a, b, _ in v] for x, v in self.forces.items() if v}}
+        d['learnMeta']['calls'] = self.calls
+        d['notes'] = ['Generated by learn/lib/matchup.py (2-3 match-up, rule-simulated defence).'] + self.notes
+        return d
