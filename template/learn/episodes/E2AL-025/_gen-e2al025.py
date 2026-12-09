@@ -96,6 +96,11 @@ def links(fr, to, pairs=None, color=WHITE):
     return [{'type': 'passLane', 'src': x, 'dst': o, 'color': color, 'w': 0.7, 'from': fr, 'to': to} for x, o in pairs]
 
 
+DRIFT = {'02-first': 0, '02-second': -5, '06-pair': 4, '08-close': 4, '08-help': -5, '12-m3-bad': 4, '12-m4-bad': -4,
+         '12-m5-bad': 4}
+DRIFTED = []
+
+
 def build(words, voice, music=None):
     lines = json.load(open(os.path.join(D, 'script.json')))['lines']
     L = [[w for w in words if w['line'] == k] for k in range(len(lines))]
@@ -168,6 +173,13 @@ def build(words, voice, music=None):
             o['from'], o['to'] = loc(o['from']), loc(o['to'])
             sc.append(o)
         cams = cams or [key(t0, CAM_ACT), key(t1, CAM_ACT)]
+        if sid in DRIFT and cams[-1]['rig'].get('type') == 'orbit':
+            # QC freezedetect (master v1): static wide/held shots read as a frozen frame -> slow push-in + small orbit
+            r = dict(cams[-1]['rig'])
+            r['dist'] = round(r['dist'] * (1.06 if sid == '02-first' else 0.93), 3)
+            r['yaw'] = r['yaw'] + DRIFT[sid]
+            cams = cams[:-1] + [{**cams[-1], 'rig': r}]
+            DRIFTED.append(sid)
         shots.append({'id': sid, 'name': sid, 'at': r3(t0), 'play': play, 'remap': [[loc(a), r3(b)] for a, b in rm],
                       'camera': [{**c, 'at': loc(c['at'])} for c in cams], 'ov3': conv, 'screen': sc, 'sfx': []})
         return p2g
@@ -523,4 +535,4 @@ if __name__ == '__main__':
     json.dump(props, open(a.out, 'w'))
     if a.meta:
         json.dump(meta, open(a.meta, 'w'), indent=1)
-    print(json.dumps({'duration': meta['duration'], 'chapters': meta['chapters']}, indent=0))
+    print('DRIFTED', DRIFTED, file=sys.stderr); print(json.dumps({'duration': meta['duration'], 'chapters': meta['chapters']}, indent=0))
