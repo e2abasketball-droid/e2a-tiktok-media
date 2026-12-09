@@ -23,3 +23,6 @@ PROTECT THE RIM? / GUARD THE THREE? / ONE DEFENDER. YOU CHOOSE. → REWIND → B
 stack line + STACK PICK-AND-ROLL → SCREEN → TWO THREATS → ONE DEFENSIVE DECISION → HE HELPS → FIND THE SHOOTER, +3 →
 REWIND → STAYS HOME → HIT THE ROLL, +2 → HELP ON THE ROLL. FIND THE SHOOTER. / STAY WITH THE SHOOTER. HIT THE ROLL. →
 HOW WOULD YOU GUARD IT? → FOLLOW FOR MORE EUROPEAN BASKETBALL → logo (1.2 s).
+
+## V2 (9 Dec)
+Narration unchanged: same take, same words, same SRT timings (the optional line about the small advantage was not added; 0 ElevenLabs credits). Audio rebuilt with `_audio-stkr2.sh` only to move the music drop to the V2 read-A cut.

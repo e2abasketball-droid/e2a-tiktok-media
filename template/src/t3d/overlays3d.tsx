@@ -25,6 +25,8 @@ import type {NumAdvOv} from './advantage3d';
 import type {DualThreatOv, StackLineOv} from './dualthreat3d';
 import {NumAdvantage3D} from './advantage3d';
 import {DualThreat3D, StackLine3D} from './dualthreat3d';
+import type {BallTrailOv, CorridorOv, FocusArcOv, SeparationOv, SpaceRevealOv} from './advfx3d';
+import {BallTrail3D, Corridor3D, FocusArc3D, Separation3D, SpaceReveal3D} from './advfx3d';
 import type {CoverageFamilyOv} from './coverage3d';
 import {Coverage3D, CoverageFx3D} from './coverage3d';
 import type {RulesOv} from './rules3d';
@@ -152,6 +154,11 @@ export type Ov3 =
   | NumAdvOv
   | DualThreatOv
   | StackLineOv
+  | SeparationOv
+  | SpaceRevealOv
+  | CorridorOv
+  | BallTrailOv
+  | FocusArcOv
   /** 2026-12-06 (Box Elevator): dynamic screening corridor between two screeners (elevator3d.tsx) */
   | ElevatorDoorsOv
   /** 2026-12-06 (Box Elevator V3): dynamic defensive separation, live metres (elevator3d.tsx) */
@@ -816,6 +823,16 @@ export const Overlays3D: React.FC<{play: Play; pt: number; items: LiveOv3[]}> = 
             return <DualThreat3D key={i} play={play} pt={pt} o={o} a={a} />;
           case 'stackLine':
             return <StackLine3D key={i} play={play} pt={pt} o={o} a={a} />;
+          case 'separation':
+            return <Separation3D key={i} play={play} pt={pt} o={o} a={a} />;
+          case 'spaceReveal':
+            return <SpaceReveal3D key={i} play={play} pt={pt} o={o} a={a} />;
+          case 'corridor':
+            return <Corridor3D key={i} play={play} pt={pt} o={o} a={a} />;
+          case 'ballTrail':
+            return <BallTrail3D key={i} play={play} pt={pt} o={o} a={a} />;
+          case 'focusArc':
+            return <FocusArc3D key={i} play={play} pt={pt} o={o} a={a} />;
           case 'elevatorDoors':
             return <ElevatorDoors3D key={i} play={play} pt={pt} o={o} a={a} />;
           case 'defSep':

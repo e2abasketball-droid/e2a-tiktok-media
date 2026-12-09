@@ -70,6 +70,18 @@ x1_detour = sum(d(pos0(F0[i], 'X1'), pos0(F0[i - 1], 'X1')) for i in range(1, le
 x1_direct = d(pos0(fr0(tb), 'X1'), pos0(fr0(tb + 1.4), 'X1'))
 check(sc, 'X1 goes OVER the screen (detour, path longer than the straight line)', x1_detour > x1_direct * 1.08, f'{x1_detour:.2f} vs {x1_direct:.2f} m')
 check(sc, 'X1 chases (never frozen: >= 2.5 m in the 1.4 s after the bump)', x1_detour >= 2.5, f'{x1_detour:.2f} m')
+# V2 (owner 9 Dec 17:12Z) E2A COMPACT SCREEN RECOVERY: small, temporary advantage; centre-to-centre O1-X1 from the render dump
+sep = [(g['t'], d(pos0(g, 'X1'), pos0(g, 'O1'))) for g in F0 if M['o1go'] <= g['t'] <= M['decide'] + 0.5]
+smax = max(x for _, x in sep)
+check(sc, 'V2 X1 RECOVERY: max O1-X1 separation <= 2.3 m (screen = small advantage, X1 never out of the play)', smax <= 2.3, f'{smax:.2f} m')
+sdec = d(pos0(fr0(M['decide']), 'X1'), pos0(fr0(M['decide']), 'O1'))
+check(sc, 'V2 X1 RECOVERY: X1 back on the ball handler at the decision (0.8-1.7 m: pressure, advantage kept)', 0.8 <= sdec <= 1.7, f'{sdec:.2f} m')
+o2 = sum(1 for _, x in sep if x > 2.0) / 120
+check(sc, 'V2 X1 RECOVERY: time with separation > 2 m <= 0.4 s', o2 <= 0.4, f'{o2:.2f} s')
+mscr = min(d(pos0(g, 'X1'), pos0(g, 'O5')) for g in F0 if M['scrSet'] <= g['t'] <= M['decide'])
+check(sc, 'V2 X1 RECOVERY: never through the screener (centre >= 0.58 m)', mscr >= 0.58, f'{mscr:.2f} m')
+frozen = sum(1 for g in F0 if M['o1go'] <= g['t'] <= M.get('o1end', M['decide']) and spd0(g, 'X1') < 0.05) / 120
+check(sc, 'V2 X1 RECOVERY: never frozen while the ball handler moves (<= 0.25 s, reaction only)', frozen <= 0.25, f'{frozen:.2f} s')
 # ---------------------------------------------------------------- roll + lift simultaneity
 check(sc, 'roll and lift start together (<= 0.2 s apart)', abs(M['roll'] - M['lift']) <= 0.2, f"{M['roll']} / {M['lift']}")
 g = fr0(M['decide'])

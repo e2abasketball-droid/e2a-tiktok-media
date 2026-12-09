@@ -23,10 +23,12 @@ The engine (orbit yaw 0) draws +x on the LEFT, so x is flipped ONCE at the end (
 
   python3 tactical/specs/_gen-stack-r.py -> tactical/plays/stkr-three.json, stkr-roll.json (+ episodes/stkr/STACK_PNR_DECISION_STATE.json)
 """
-import copy, json, math, os
+import copy, json, math, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import screen_recovery as SR  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PLAYS = os.path.join(HERE, '..', 'plays')
+PLAYS = os.environ.get('STKR_OUT') or os.path.join(HERE, '..', 'plays')
 G, H = 9.81, 0.42
 AIR_UP = math.sqrt(2 * H / G)
 r3 = lambda x: round(x, 3)
@@ -162,6 +164,28 @@ tr['X2'] = hold(tr['X2'], T['decide'])
 # X5 starts back to the roller after the show (late: he had to stop the ball first)
 T['x5back'] = r3(max(T['x5show'], T['decide']))     # holds the show until X2 decides (both reads share it)
 X5_FROM = tuple(tr['X5'][-1][1:3])
+# ---- X1 = E2A COMPACT SCREEN RECOVERY (V2, owner brief 9 Dec 17:12Z). RECOVERY=A keeps the V1 hand-made path (comparison only).
+RECOVERY = os.environ.get('STKR_RECOVERY', 'C')
+REC_PARAMS = {'B': dict(react=0.25, trail=1.35, side=-0.3, delay=0.55, v_fight=1.0, vmax=4.4, acc=5.5),
+              'C': dict(react=0.18, trail=0.9, side=-0.4, delay=0.4, v_fight=1.2, vmax=4.8, acc=6.5)}
+if os.environ.get('STKR_REC_JSON'):
+    REC_PARAMS[RECOVERY] = dict(REC_PARAMS[RECOVERY], **json.loads(os.environ['STKR_REC_JSON']))
+if RECOVERY in REC_PARAMS:
+    x1s, REC = SR.simulate(tr['O1'], tr['O5'], STACK['X1'], T['X1set'], 10.0, T['o1go'], T['scrSet'],
+                           others=[(tr['X5'], 0.55)], **REC_PARAMS[RECOVERY])
+    tr['X1'] = [k for k in tr['X1'] if k[0] < T['X1set'] - 1e-6] + x1s
+    if REC['contact']:
+        T['bump'] = REC['contact']
+    T['x1rec'] = REC['free'] or T['bump']
+    # arrival on the rear hip = first instant after the sprint where his speed drops under 1.3 m/s
+    _sprint = False
+    for a_, b_ in zip(x1s, x1s[1:]):
+        _v = dist(a_[1:3], b_[1:3]) / max(1e-6, b_[0] - a_[0])
+        if a_[0] > T['x1rec'] and _v > 2.5:
+            _sprint = True
+        if _sprint and _v < 1.3:
+            T['x1trail'] = r3(a_[0]); break
+    print('X1 recovery', RECOVERY, REC)
 COMMON = copy.deepcopy(tr)
 CT = dict(T)
 
@@ -173,9 +197,13 @@ def common_actions():
                {'type': 'screen', 'from': T['scrSet'], 'to': r3(T['use'] + 0.1), 'face': 'X1'},
                {'type': 'face', 'from': r3(T['roll'] + 0.05), 'to': 40.0, 'face': 'rim'}],
         'O2': [{'type': 'face', 'from': 0.0, 'to': 40.0, 'face': 'ball'}],
-        'X1': [{'type': 'stance', 'from': 0.0, 'to': T['bump'], 'face': 'O1'},
-               {'type': 'bump', 'from': T['bump'], 'to': r3(T['bump'] + 0.25), 'face': 'O5'},
-               {'type': 'stance', 'from': r3(T['bump'] + 0.3), 'to': 40.0, 'face': 'O1'}],
+        'X1': ([{'type': 'stance', 'from': 0.0, 'to': T['bump'], 'face': 'O1'},
+                {'type': 'bump', 'from': T['bump'], 'to': r3(T['x1rec']), 'face': 'O5'},
+                # STATE 5: hips open and he RUNS (no stance / no side shuffle while sprinting); stance again on arrival
+                {'type': 'stance', 'from': r3(T['x1trail']), 'to': 40.0, 'face': 'O1'}] if 'x1trail' in T else
+               [{'type': 'stance', 'from': 0.0, 'to': T['bump'], 'face': 'O1'},
+                {'type': 'bump', 'from': T['bump'], 'to': r3(T['bump'] + 0.25), 'face': 'O5'},
+                {'type': 'stance', 'from': r3(T['bump'] + 0.3), 'to': 40.0, 'face': 'O1'}]),
         'X5': [{'type': 'stance', 'from': 0.0, 'to': 40.0, 'face': 'ball'}],
         'X2': [{'type': 'stance', 'from': 0.0, 'to': 40.0, 'face': 'ball'}],
     }
@@ -183,7 +211,8 @@ def common_actions():
 
 V33X = {'O1': [{'k': 'look', 't': r3(T['o1go'] - 0.6), 'at': 'X1', 'b': 0.2}, {'k': 'burst', 't': T['o1go'], 'side': -1, 'wide': 0.3},
                {'k': 'look', 't': r3(T['decide'] - 0.15), 'at': 'X2', 'b': 0.25}],
-        'X1': [{'k': 'look', 't': 0.4, 'at': 'O1', 'b': 0.15}],
+        'X1': [{'k': 'look', 't': 0.4, 'at': 'O1', 'b': 0.15}] + ([{'k': 'look', 't': r3(T['bump'] - 0.2), 'at': 'O5', 'b': 0.12},
+                                                              {'k': 'look', 't': r3(T['x1rec']), 'at': 'O1', 'b': 0.15}] if 'x1trail' in T else []),
         'X5': [{'k': 'look', 't': r3(T['use'] - 0.2), 'at': 'O1', 'b': 0.15}],
         'X2': [{'k': 'look', 't': r3(T['roll']), 'at': 'O5', 'b': 0.2}, {'k': 'look', 't': r3(T['decide'] - 0.2), 'at': 'O2', 'b': 0.2}],
         'O2': [{'k': 'look', 't': r3(T['lift'] + 0.3), 'at': 'ball', 'b': 0.2}],
@@ -226,8 +255,9 @@ def build(branch):
         tr['X2'] = cut_after(tr['X2'], D) + x2h[1:] + hold([], T['x2close'], X2_HELP) + x2c[1:]
         x5r, _ = run(smooth([X5_FROM, (-1.35, 6.55), (-0.95, 5.75)], 1), T['x5back'], v=3.6, acc=6.0, dec=6.0)
         tr['X5'] = tr['X5'] + x5r[1:]
-        x1r, _ = run([at(tr['X1'], T['x1rec']), (-3.05, 8.25)], r3(T['x1rec'] + 0.05), v=1.6, acc=4.0, dec=4.0)
-        tr['X1'] = tr['X1'] + x1r[1:]
+        if RECOVERY not in REC_PARAMS:
+            x1r, _ = run([at(tr['X1'], T['x1rec']), (-3.05, 8.25)], r3(T['x1rec'] + 0.05), v=1.6, acc=4.0, dec=4.0)
+            tr['X1'] = tr['X1'] + x1r[1:]
         ball_tail = [{'type': 'pass', 'from': 'O1', 'to': 'O2', 't0': PASS, 't1': CATCH, 'style': 'chest', 'eyes': 0.4, 'ballistic': True},
                      {'type': 'hold', 'player': 'O2', 'from': CATCH, 'to': REL},
                      {'type': 'shot', 'player': 'O2', 't0': REL, 't1': MAKE, 'make': True, 'three': True}]
@@ -268,8 +298,9 @@ def build(branch):
         x5r, T['x5late'] = run(smooth([X5_FROM, (-1.2, 6.75), (-0.72, 5.55), (-0.5, 4.4), (-0.42, 3.62)], 1), T['x5back'],
                                v=4.3, acc=6.0, dec=5.0)
         tr['X5'] = tr['X5'] + x5r[1:]
-        x1r, _ = run([at(tr['X1'], T['x1rec']), (-3.05, 8.25)], r3(T['x1rec'] + 0.05), v=1.6, acc=4.0, dec=4.0)
-        tr['X1'] = tr['X1'] + x1r[1:]
+        if RECOVERY not in REC_PARAMS:
+            x1r, _ = run([at(tr['X1'], T['x1rec']), (-3.05, 8.25)], r3(T['x1rec'] + 0.05), v=1.6, acc=4.0, dec=4.0)
+            tr['X1'] = tr['X1'] + x1r[1:]
         ball_tail = [{'type': 'pass', 'from': 'O1', 'to': 'O5', 't0': PASS, 't1': CATCH, 'style': 'bounce', 'eyes': 0.35, 'ballistic': True, 'lead': True},
                      {'type': 'hold', 'player': 'O5', 'from': CATCH, 'to': REL},
                      {'type': 'layup', 'player': 'O5', 't0': REL, 't1': MAKE, 'make': True, 'hand': 0, 'H': H}]
@@ -342,7 +373,7 @@ def main():
         json.dump(p, open(os.path.join(PLAYS, p['id'] + '.json'), 'w'), indent=1, ensure_ascii=False)
         print(p['id'], p['duration'], {k: v for k, v in p['marks'].items() if k in ('stack', 'o5go', 'scrSet', 'o1go', 'use', 'bump', 'roll', 'decide', 'help', 'stay', 'pass', 'catch', 'release', 'make', 'pop')})
     st = decision_state(plays)
-    out = os.path.join(HERE, '..', 'episodes', 'stkr')
+    out = os.environ.get('STKR_OUT') or os.path.join(HERE, '..', 'episodes', 'stkr')
     os.makedirs(out, exist_ok=True)
     json.dump(st, open(os.path.join(out, 'STACK_PNR_DECISION_STATE.json'), 'w'), indent=1)
     print('screen use distance O1-O5 %.2f' % d_use, 'decide', st['t'])
