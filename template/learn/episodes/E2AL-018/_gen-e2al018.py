@@ -421,8 +421,8 @@ def build(words, voice, music=None):
     t0, t1 = t1, r3(S(40) - 0.15)
     clip('09-long', t0, t1, 'long', [(t0, mlg['long'] - 0.1), (t1, DUR['long'])], [key(t0, CAM_FRONT), key(t1, CAM_FRONT)],
          std('long', t0, t1) + passes('long', mlg['long'] - 0.2, 99, t0, t1, GOLD) + [ring('X5', t0, t1, GOLD, 1.0, True), ring('X3', W(39, 'help'), t1, GOLD, 1.0)],
-         [pin('X5', 'NEVER JUMPS · STOPS THE LONG PASS', t0 + 0.3, W(39, 'delays'), 'gold'), pin('X5', 'DELAYS', W(39, 'delays'), t1, 'gold'),
-          pin('X3', 'HELP ARRIVES', W(39, 'help'), t1, 'gold')], maxv=0.8)
+         [pin('X5', 'NEVER JUMPS · STOPS THE LONG PASS', t0 + 0.3, W(39, 'delays'), 'gold'), pin('X5', 'DELAYS', W(39, 'delays'), W(39, 'help'), 'gold'),
+          pin('X5', 'DELAYS · HELP ARRIVES', W(39, 'help'), t1, 'gold')], maxv=0.8)   # one tag: X3 arrives next to X5
     t0, t1 = t1, r3(S(41) - 0.6)
     mb = M['basket-bad']
     clip('09-layup', t0, t1, 'basket-bad', [(t0, mb['long'] - 0.2), (t1, DUR['basket-bad'])], [key(t0, CAM_FRONT), key(t1, CAM_FRONT)],
