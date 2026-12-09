@@ -1,0 +1,254 @@
+{
+ "e2al25-set": {
+  "title": "The 1-2-2 set after a made basket",
+  "duration": 4.0,
+  "marks": {
+   "start": 0.0,
+   "end": 4.0
+  },
+  "flags": {}
+ },
+ "e2al25-cmp-1211": {
+  "title": "Compare: the 1-2-1-1 diamond",
+  "duration": 4.0,
+  "marks": {
+   "start": 0.0,
+   "end": 4.0
+  },
+  "flags": {}
+ },
+ "e2al25-cmp-221": {
+  "title": "Compare: the 2-2-1",
+  "duration": 4.0,
+  "marks": {
+   "start": 0.0,
+   "end": 4.0
+  },
+  "flags": {}
+ },
+ "e2al25-core": {
+  "title": "Set, inbound, push, sideline trap",
+  "duration": 7.535,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.735,
+   "catch": 1.735,
+   "dribble": 2.235,
+   "trap": 4.535,
+   "trap2": 4.535,
+   "end": 7.535
+  },
+  "flags": {}
+ },
+ "e2al25-back": {
+  "title": "The pass back: contain, reset",
+  "duration": 9.025,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.735,
+   "catch": 1.735,
+   "dribble": 2.235,
+   "trap": 4.535,
+   "trap2": 4.535,
+   "back": 5.735,
+   "back_c": 6.825,
+   "end": 9.025
+  },
+  "flags": {}
+ },
+ "e2al25-reverse": {
+  "title": "Reversal: the whole press moves together",
+  "duration": 15.855,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.735,
+   "catch": 1.735,
+   "back": 3.235,
+   "back_c": 3.735,
+   "rev": 4.735,
+   "rev_c": 5.532,
+   "contain": 6.132,
+   "cross": 10.032,
+   "zone32": 9.932,
+   "zone_set": 13.332,
+   "end": 15.855
+  },
+  "flags": {}
+ },
+ "e2al25-middle": {
+  "title": "A catch in the middle: stop it in front",
+  "duration": 8.522,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.735,
+   "catch": 1.735,
+   "middle": 2.985,
+   "middle_c": 4.062,
+   "out": 5.462,
+   "out_c": 6.522,
+   "end": 8.522
+  },
+  "flags": {}
+ },
+ "e2al25-steal": {
+  "title": "The lazy middle pass: D2 steals it",
+  "duration": 9.535,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.735,
+   "catch": 1.735,
+   "dribble": 2.235,
+   "trap": 4.535,
+   "trap2": 4.535,
+   "steal": 5.535,
+   "steal_c": 6.035,
+   "end": 9.535
+  },
+  "flags": {}
+ },
+ "e2al25-forward": {
+  "title": "Pass up the sideline: stop it in front, recover",
+  "duration": 14.029,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.735,
+   "catch": 1.735,
+   "dribble": 2.235,
+   "trap": 4.535,
+   "trap2": 4.535,
+   "forward": 5.535,
+   "forward_c": 6.405,
+   "stopped": 7.105,
+   "zone32": 8.905,
+   "zone_set": 10.505,
+   "end": 14.029
+  },
+  "flags": {}
+ },
+ "e2al25-long": {
+  "title": "The long pass: the safety stays home and delays",
+  "duration": 10.658,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.735,
+   "catch": 1.735,
+   "dribble": 2.235,
+   "trap": 4.535,
+   "trap2": 4.535,
+   "long": 6.49,
+   "long_c": 7.858,
+   "delay": 8.158,
+   "end": 10.658
+  },
+  "flags": {}
+ },
+ "e2al25-middle-bad": {
+  "title": "Mistake: an easy middle pass",
+  "duration": 8.544,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.735,
+   "catch": 1.735,
+   "middle": 2.885,
+   "middle_c": 3.644,
+   "attack": 3.994,
+   "end": 8.544
+  },
+  "flags": {
+   "mistake": "middle-open"
+  }
+ },
+ "e2al25-nosupport-bad": {
+  "title": "Mistake: trapping without support",
+  "duration": 10.494,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.735,
+   "catch": 1.735,
+   "dribble": 2.235,
+   "trap": 4.535,
+   "trap2": 4.535,
+   "middle": 5.435,
+   "middle_c": 6.094,
+   "attack": 6.444,
+   "end": 10.494
+  },
+  "flags": {
+   "mistake": "no-support"
+  }
+ },
+ "e2al25-flat-bad": {
+  "title": "Mistake: a flat back line",
+  "duration": 10.052,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.735,
+   "catch": 1.735,
+   "long": 3.135,
+   "long_c": 4.879,
+   "layup": 8.452,
+   "layup_in": 8.852,
+   "gather": 7.854,
+   "end": 10.052
+  },
+  "flags": {
+   "mistake": "flat-back"
+  }
+ },
+ "e2al25-overcommit-bad": {
+  "title": "Mistake: overcommitting to one side",
+  "duration": 13.527,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.735,
+   "catch": 1.735,
+   "dribble": 2.235,
+   "trap": 4.535,
+   "trap2": 4.535,
+   "back": 5.535,
+   "back_c": 6.625,
+   "rev": 7.625,
+   "rev_c": 8.477,
+   "attack": 8.827,
+   "end": 13.527
+  },
+  "flags": {
+   "mistake": "overcommit"
+  }
+ },
+ "e2al25-basket-bad": {
+  "title": "Mistake: the safety gambles, the basket is empty",
+  "duration": 12.04,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.735,
+   "catch": 1.735,
+   "dribble": 2.235,
+   "trap": 4.535,
+   "trap2": 4.535,
+   "middle": 5.535,
+   "middle_c": 6.311,
+   "long": 7.311,
+   "long_c": 8.024,
+   "layup": 10.44,
+   "layup_in": 10.84,
+   "gather": 9.842,
+   "end": 12.04
+  },
+  "flags": {
+   "mistake": "basket"
+  }
+ }
+}
