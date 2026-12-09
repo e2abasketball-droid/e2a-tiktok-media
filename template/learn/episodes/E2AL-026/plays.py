@@ -452,8 +452,9 @@ def c11_slow(pid='e2al26-c11-slow', title='E2AL-026 no numbers: the defense is b
     d0 = r3(c2 + 0.5)
     e = drib(p, 'O3', d0, d0 + 2.6, [(1.0, 15.8), (0.6, 10.8)], 'jog', mark='cross')
     # the defence is back (half-court 1-2-2 / 3-2 zone): no numbers -> no rush, set the half-court offence
-    p.zone(d0, 'TOP', kinds={'X2': 'sprint', 'X3': 'sprint', 'X4': 'run', 'X5': 'run'}, only=['X2', 'X3', 'X4', 'X5'])
-    p.move('X1', d0 + 0.12, [(3.2, 15.2), (0.3, 7.9)], 'sprint', tag='sprints back around the ball')
+    p.zone(d0, 'TOP', kinds={'X2': 'run', 'X3': 'run', 'X4': 'run', 'X5': 'run'}, only=['X2', 'X3', 'X4', 'X5'],
+           vmax={'X2': 4.4, 'X3': 4.4, 'X4': 4.0, 'X5': 4.0})
+    p.move('X1', d0 + 0.12, [(3.2, 15.2), (0.3, 7.9)], 'run', vmax=4.6, tag='runs back around the ball')
     p.mark('broken', d0)
     p.move('O1', e - 0.6, [(5.4, 6.4)], 'jog', tag='right wing')
     p.move('O2', e - 0.8, [(-5.4, 6.4)], 'jog', tag='left wing')
@@ -577,7 +578,7 @@ def m6_rush():
     t2 = r3(c + 1.3)
     c2 = p.pass_('O1', 'O3', t2, 'chest')
     p.press(t2, 'MIDDLE', 1, over={'X2': (-1.8, 15.4), 'X3': (3.2, 14.6), 'X1': (4.0, 16.4), 'X5': (1.8, 10.6), 'X4': (-0.6, 5.4)},
-            kinds={'X1': 'sprint', 'X2': 'sprint', 'X3': 'sprint'})
+            kinds={'X1': 'run', 'X2': 'run', 'X3': 'run'}, vmax={'X1': 4.8, 'X2': 4.8, 'X3': 4.8})
     d0 = r3(c2 + 0.35)
     e = drib(p, 'O3', d0, d0 + 1.8, [(0.9, 13.4), (0.5, 9.4)], 'jog')
     p.move('X5', d0 + 0.5, [(0.9, 8.0)], 'run', tag='contest')

@@ -2240,6 +2240,17 @@
     "type": "face",
     "face": "ball",
     "from": 1.72,
+    "to": 1.86
+   },
+   {
+    "type": "face",
+    "from": 1.86,
+    "to": 2.8
+   },
+   {
+    "type": "face",
+    "face": "ball",
+    "from": 2.8,
     "to": 3.2
    },
    {
@@ -2300,6 +2311,17 @@
     "type": "face",
     "face": "ball",
     "from": 1.64,
+    "to": 1.8
+   },
+   {
+    "type": "face",
+    "from": 1.8,
+    "to": 3.6
+   },
+   {
+    "type": "face",
+    "face": "ball",
+    "from": 3.6,
     "to": 4.0
    },
    {

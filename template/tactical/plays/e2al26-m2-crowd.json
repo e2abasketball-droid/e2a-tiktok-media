@@ -1984,6 +1984,17 @@
     "type": "face",
     "face": "ball",
     "from": 1.06,
+    "to": 1.2
+   },
+   {
+    "type": "face",
+    "from": 1.2,
+    "to": 2.14
+   },
+   {
+    "type": "face",
+    "face": "ball",
+    "from": 2.14,
     "to": 2.54
    },
    {

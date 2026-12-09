@@ -98,6 +98,7 @@ class PB122Play(PBPlay):
         super().__init__(pid, title, concept=concept)
         self.safety = 'X4'          # the deeper back defender (set by setup122pb from the deepest attacker's side)
         self.alive_merge = True     # pressbreak.alive: a run of standing keys = one pause (keep_safety keys)
+        self.retreat_face = True    # playkit._actions: a defender sprinting back to his basket turns and runs
         self.safety_from = 0.0      # keep_safety applies from this time (a back defender who takes over on a reversal)
 
     def press(self, t_rel, state, side=1, over=None, only=None, kinds=None, react=None, onball=None, vmax=None, spots=None):

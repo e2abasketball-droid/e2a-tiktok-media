@@ -4488,6 +4488,17 @@
     "type": "face",
     "face": "ball",
     "from": 1.06,
+    "to": 1.2
+   },
+   {
+    "type": "face",
+    "from": 1.2,
+    "to": 2.14
+   },
+   {
+    "type": "face",
+    "face": "ball",
+    "from": 2.14,
     "to": 2.54
    },
    {
@@ -4520,6 +4531,17 @@
     "type": "face",
     "face": "ball",
     "from": 4.04,
+    "to": 4.2
+   },
+   {
+    "type": "face",
+    "from": 4.2,
+    "to": 5.58
+   },
+   {
+    "type": "face",
+    "face": "ball",
+    "from": 5.58,
     "to": 5.98
    },
    {
@@ -4540,6 +4562,17 @@
     "type": "face",
     "face": "ball",
     "from": 4.08,
+    "to": 4.24
+   },
+   {
+    "type": "face",
+    "from": 4.24,
+    "to": 5.66
+   },
+   {
+    "type": "face",
+    "face": "ball",
+    "from": 5.66,
     "to": 6.06
    },
    {
