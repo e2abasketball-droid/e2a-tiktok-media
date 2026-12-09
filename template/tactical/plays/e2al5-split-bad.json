@@ -2196,7 +2196,10 @@
    "from": 2.799,
    "to": 4.256,
    "dribble": true,
-   "hand": -1
+   "hand": -1,
+   "cross": [
+    3.849
+   ]
   },
   {
    "type": "hold",

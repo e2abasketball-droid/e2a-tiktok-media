@@ -471,10 +471,11 @@ def build(words, voice, music=None):
              std(bad, a, gc) + passes(bad, pb - 0.5, 99, a, gc, GOLD) + [ring(p, S(k), gc, RED, 1.0) for p in rg], maxv=1.0)
         clip(f'09-m{i + 1}-good', gc, b, good, [(gc, pg), (b, DUR[good])], [key(gc, cm), key(b, cm)],
              std(good, gc, b) + passes(good, pg - 0.2, 99, gc, b) + [ring(p, gc + 0.1, b, GOLD, 1.0) for p in rg])
-        item('badge', max(a + 2.0 if i == 0 else a, S(k) - 0.1), gc, text=f'MISTAKE {i + 1} / 9', tone='red')
-        item('caption', max(a, S(k) - 0.1), gc, text=txt, tone='red')
-        item('badge', gc, b, text='CORRECT')
-        item('caption', gc + 0.05, b, text=fix)
+        va = max(a + 2.0 if i == 0 else a, S(k) - 0.1)
+        item('verdict', va, gc, kind='mistake', label=f'MISTAKE #{i + 1}', hold=1.4)
+        item('caption', max(a, S(k) - 0.1, va + 0.35), gc, text=txt, tone='red')
+        item('verdict', gc + 0.02, b, kind='correct', label='THE RIGHT WAY', hold=1.4)
+        item('caption', gc + 0.35, b, text=fix)
 
     # =========================================================================================== CH10 WHEN TO USE IT
     cut['ch10'] = ch(10)

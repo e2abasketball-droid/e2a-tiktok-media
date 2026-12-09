@@ -640,10 +640,10 @@ def build(words, voice, music=None):
         add(f'11-m{i + 1:02d}-good', split, pg, RM(split, b, fit(split, b, g0, g1, lead=0.1)), [key(split, cmg), key(b, cmg)],
             markers(split, b) + passes(pg, g0 - 0.1, 99, split, b) + ([ring(rg, split + 0.3, b, GOLD, 1.0, True)] if rg else [])
             + ([prev(DEF, g0 + 0.25, g1, split + 0.9, b)] if pg == 'rot' else []))
-        item('badge', a + 0.05, split, text=f'MISTAKE {i + 1} / 11', tone='red')
-        item('caption', a + 0.1, split, text=lb, tone='red')
-        item('badge', split + 0.05, b, text='CORRECT')
-        item('caption', split + 0.1, b, text=lg)
+        item('verdict', a + 0.05, split, kind='mistake', label=f'MISTAKE #{i + 1}', hold=1.4)
+        item('caption', a + 0.35, split, text=lb, tone='red')
+        item('verdict', split + 0.05, b, kind='correct', label='THE RIGHT WAY', hold=1.4)
+        item('caption', split + 0.35, b, text=lg)
 
     # ================================================================================ CH12 COMPLETE GAME SITUATIONS
     t0 = cut['ch12']

@@ -432,10 +432,11 @@ def build(words, voice, music=None):
         clip(f'10-m{i + 1}-bad', a, gc, bad, [(a, pb), (max(a + 0.1, S(k) - 0.1), pb + 0.001), (gc, DUR[bad])], [key(a, cmb), key(gc, cmb)],
              std(a, gc) + passes(bad, 0, 99, a, gc, RED), maxv=1.0)
         clip(f'10-m{i + 1}-good', gc, b, good, [(gc, pg), (b, DUR[good])], [key(gc, cmb), key(b, cmb)], std(gc, b) + passes(good, 0, 99, gc, b, GOLD))
-        item('badge', max(a, S(k) - 0.2), gc, text=f'MISTAKE {i + 1} / 11', tone='red')
-        item('caption', max(a, S(k) - 0.1), gc, text=txt, tone='red')
-        item('badge', gc, b, text='CORRECT')
-        item('caption', gc + 0.05, b, text=fix)
+        va = max(a, S(k) - 0.2)
+        item('verdict', va + 0.02, gc, kind='mistake', label=f'MISTAKE #{i + 1}', hold=1.4)
+        item('caption', va + 0.35, gc, text=txt, tone='red')
+        item('verdict', gc + 0.02, b, kind='correct', label='THE RIGHT WAY', hold=1.4)
+        item('caption', gc + 0.35, b, text=fix)
     # mistake-specific accents (added to the shots just built: rings and pins on the key players)
     acc = {'10-m1-bad': [ring('O1', None, None, RED, 1.0, True), trap_area('corner_r', None, None, RED)], '10-m3-bad': [space(0.0, 18.2, None, None, 1.6, color=RED)],
            '10-m4-bad': [ring('O1', None, None, RED, 1.0, True)], '10-m5-bad': [ring('O1', None, None, RED, 1.0, True)],

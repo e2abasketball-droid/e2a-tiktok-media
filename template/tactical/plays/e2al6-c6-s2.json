@@ -7153,7 +7153,8 @@
    "dribble": true,
    "hand": -1,
    "cross": [
-    7.447
+    7.447,
+    8.047
    ]
   },
   {
@@ -7176,12 +7177,14 @@
    "type": "hold",
    "player": "O2",
    "from": 9.333,
-   "to": 10.281
+   "to": 9.633,
+   "pocket": true,
+   "secure": true
   },
   {
    "type": "hold",
    "player": "O2",
-   "from": 10.281,
+   "from": 9.633,
    "to": 11.608,
    "dribble": true
   },

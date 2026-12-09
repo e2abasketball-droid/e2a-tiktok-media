@@ -697,6 +697,8 @@ def auto_cross(play, near=3.0, min_run=0.45, step=0.1):
         if h['type'] != 'hold' or not h.get('dribble') or h.get('handSet'):
             continue
         ts = [h['from'] + k * step for k in range(int((h['to'] - h['from']) / step) + 1)]
+        if h['to'] - ts[-1] > 0.02:
+            ts.append(h['to'])   # (2026-12-09, E2AL-009 gap help) a helper arriving in the last bounces counts too
         sides = []
         for t in ts:
             s, d, _ = defender_side(play, h['player'], t)
@@ -709,7 +711,7 @@ def auto_cross(play, near=3.0, min_run=0.45, step=0.1):
                 runs[-1][2] = t
             else:
                 runs.append([s, t, t])
-        runs = [r for r in runs if r[2] - r[1] >= min_run - 1e-6] or runs[:1]
+        runs = [r for r in runs if r[2] - r[1] >= min_run - 1e-6 or (r[2] >= h['to'] - 1e-6 and r[2] - r[1] >= min_run - step - 1e-6)] or runs[:1]
         merged = []
         for r in runs:
             if merged and merged[-1][0] == r[0]:
@@ -740,12 +742,49 @@ def ball_rules(play, secure=0.3):
         secure_catches(play, secure)
     auto_hands(play)
     if secure:
+        no_catch_carry(play, secure)
+        auto_hands(play)
         auto_cross(play)
     merge_dribbles(play)
     pullup_gather(play)
     no_carry(play)
     clear_lanes(play)
     play['dribbleGuard'] = True
+    return play
+
+
+def no_catch_carry(play, secure=SECURE_CATCH, gather=1.2, first=1.9, pickup=0.5, min_dribble=0.55):
+    """(2026-12-09, E2AL-006 / 012 review) a ball caught on the move (pass or rebound) and then HELD may cover a legal
+    gather only: `gather` m before a pass / shot / the end, `first` m before the first bounce. Longer carries become
+    secure catch (`secure` s, two hands) + dribble: up to `pickup` s before the pass / shot that follows, to the end of the
+    play when nothing follows, or (hold then dribble) the dribble simply starts after the secure phase. Rebounds count
+    as catches. Holds that start the play (throw-ins, a set inbounder running the endline) are not touched."""
+    ends = {(e['to'], round(e['t1'], 3)) for e in play['ball'] if e['type'] == 'pass'}
+    ends |= {(e['player'], round(e['t1'], 3)) for e in play['ball'] if e['type'] == 'reb'}
+    ev = play['ball']
+    i = 0
+    while i < len(ev):
+        h = ev[i]
+        if h['type'] == 'hold' and not h.get('dribble') and (h['player'], round(h['from'], 3)) in ends:
+            tr = play['tracks'].get(h['player']) if isinstance(play['tracks'], dict) else None
+            nx = ev[i + 1] if i + 1 < len(ev) else None
+            if tr is not None:
+                L = _plen(tr, h['from'], h['to'])
+                cut = round(h['from'] + secure, 3)
+                if nx is not None and nx['type'] == 'hold' and nx.get('dribble') and nx['player'] == h['player']:
+                    if L > first and nx['from'] > cut + 1e-6:
+                        h['to'] = cut
+                        nx['from'] = cut
+                        h['pocket'] = h['secure'] = True
+                elif L > gather:
+                    end = h['to'] if nx is None or nx['type'] == 'hold' else round(h['to'] - pickup, 3)
+                    if end - cut >= min_dribble:
+                        dr = {'type': 'hold', 'player': h['player'], 'from': cut, 'to': end, 'dribble': True}
+                        rest = [{'type': 'hold', 'player': h['player'], 'from': end, 'to': h['to']}] if end < h['to'] - 1e-6 else []
+                        ev[i:i + 1] = [{**h, 'to': cut, 'pocket': True, 'secure': True}, dr] + rest
+                        i += 2 + len(rest)
+                        continue
+        i += 1
     return play
 
 
@@ -879,6 +918,10 @@ def clear_lanes(play, clear=0.75, onball=1.7, max_nudge=0.6):
                             break
                     else:
                         tr[pid] = base
+                        # (2026-12-09, E2AL-006 / 011) no safe step (a trapper, a crowded spot): the pass goes OVER
+                        # him instead of through his legs ('pase bombeado'), if the ball would really touch him
+                        if e.get('style') != 'overhead' and u >= 0.1:
+                            lob = True
             elif 0.15 <= u <= 0.85 and e.get('style') != 'overhead':
                 lob = True
         if lob:

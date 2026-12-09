@@ -472,10 +472,11 @@ def build(words, voice, music=None):
         if good == 'shell':
             good_ov += [band(DEF, gc + 0.1, b, GOLD, 0.14)] + [route(x, 3.67, 4.9, gc, b, WHITE, True) for x in DEF]
         clip(f'10-m{i + 1}-good', gc, b, good, [(gc, pg), (b, gb)], [key(gc, cm), key(b, cm)], good_ov)
-        item('badge', max(a, S(k) - 0.2), gc, text=f'MISTAKE {i + 1} / 10', tone='red')
-        item('caption', max(a, S(k) - 0.1), gc, text=txt, tone='red')
-        item('badge', gc, b, text='CORRECT')
-        item('caption', gc + 0.05, b, text=fix)
+        va = max(a, S(k) - 0.2)
+        item('verdict', va + 0.02, gc, kind='mistake', label=f'MISTAKE #{i + 1}', hold=1.4)
+        item('caption', va + 0.35, gc, text=txt, tone='red')
+        item('verdict', gc + 0.02, b, kind='correct', label='THE RIGHT WAY', hold=1.4)
+        item('caption', gc + 0.35, b, text=fix)
 
     # =========================================================================================== CH11 THREE POSSESSIONS + SUMMARY
     card(11, 'Game speed. Then slowly.')

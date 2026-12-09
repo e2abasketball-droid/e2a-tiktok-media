@@ -568,10 +568,11 @@ def build(words, voice, music=None):
              passes(bad, pb - 1, 99, a, gc, RED) + [ring(p, S(k), gc, RED, 1.05) for p in rb], maxv=1.12)
         clip(f'10-m{i + 1}-good', gc, b, good, [(gc, pg), (b, DUR[good])], [key(gc, cm), key(b, cm)],
              passes(good, pg - 0.5, 99, gc, b, GOLD) + [ring(p, gc + 0.1, b, GOLD, 1.05, True) for p in rg], maxv=1.12)
-        item('badge', max(a, S(k) - 0.2), gc, text=f'MISTAKE {i + 1} / 10', tone='red')
-        item('caption', max(a, S(k) - 0.1), gc, text=txt, tone='red')
-        item('badge', gc, b, text='CORRECT')
-        item('caption', gc + 0.05, b, text=fix)
+        va = max(a, S(k) - 0.2)
+        item('verdict', va + 0.02, gc, kind='mistake', label=f'MISTAKE #{i + 1}', hold=1.4)
+        item('caption', va + 0.35, gc, text=txt, tone='red')
+        item('verdict', gc + 0.02, b, kind='correct', label='THE RIGHT WAY', hold=1.4)
+        item('caption', gc + 0.35, b, text=fix)
 
     # =========================================================================================== CH11 THREE POSSESSIONS
     t0 = cut['ch11'] = r3(S(55) - 0.6)

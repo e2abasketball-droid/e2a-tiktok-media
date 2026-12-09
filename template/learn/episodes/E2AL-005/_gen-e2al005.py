@@ -288,10 +288,11 @@ def build(words, voice, music=None):
              XP.get(bad, lambda a, b: [])(S(k) + 0.3, gc))
         clip(f'08-m{i + 1}-good', gc, b, good, [(gc, gs), (b, ge)], [key(gc, C[cm]), key(b, C[cm])],
              std(good, gc, b) + [ring(p, gc + 0.1, b, GOLD, 1.0) for p in rg])
-        item('badge', max(a, S(k) - 0.2), gc, text=f'MISTAKE {i + 1} / 11', tone='red')
-        item('caption', max(a, S(k) - 0.1), gc, text=txt, tone='red')
-        item('badge', gc, b, text='CORRECT')
-        item('caption', gc + 0.05, b, text=fix)
+        va = max(a, S(k) - 0.2)
+        item('verdict', va + 0.02, gc, kind='mistake', label=f'MISTAKE #{i + 1}', hold=1.4)
+        item('caption', va + 0.35, gc, text=txt, tone='red')
+        item('verdict', gc + 0.02, b, kind='correct', label='THE RIGHT WAY', hold=1.4)
+        item('caption', gc + 0.35, b, text=fix)
     cut['ch9'] = b
 
     # =========================================================================================== CH9 (lines 40-41)

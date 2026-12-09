@@ -232,6 +232,8 @@ def trap_base(pid, title, sol):
     if sol == 's1':
         # the middle defender (D3) jumps the flash -> outlet behind is open
         p.move('X3', c + 1.6, [(3.1, 20.0)], 'shuffle', tag='jumps the flash')
+        # (9 Dec review) pivot away from D1 first (0.43 m, legal pivot): the bounce lane no longer runs through his legs
+        p.move('O1', r3(tp - 0.55), [(5.95, 23.55)], 'adjust', tag='pivot away')
         c2 = p.pass_('O1', 'O4', tp, 'bounce', mark='outlet')
         p.ball[-1]['overTrap'] = ['X1', 'X2']    # bounce pass under the trappers' hands
         p.move('O3', tp + 0.1, [(1.2, 19.2)], 'jog', tag='clears the lane')
@@ -396,7 +398,7 @@ def p1_middle():
     p.move('O1', t2 + 0.3, [(5.4, 16.0), (5.6, 9.6)], 'sprint', tag='right lane')
     t3 = r3(c2 + 0.7)
     c3 = p.pass_('O3', 'O2', t3, 'overhead', arc=2.9, mark='ahead')
-    p.move('O3', t3 - 0.3, [(0.5, 17.4), (0.4, 11.6)], 'sprint')
+    p.move('O3', r3(p.ball[-1]['t0'] - 0.05), [(0.5, 17.4), (0.4, 11.6)], 'sprint')   # (9 Dec) pass, THEN go (was 0.6 s early: travel)
     p.move('X3', t3 + 0.1, [(-2.4, 7.0)], 'sprint')
     p.move('X4', t3 + 0.2, [(2.4, 9.6)], 'sprint')
     p.claim(type='advantage', t=r3(c3 + 0.9), off=4, says='Four on three, the safety must choose.', **{'def': 3})

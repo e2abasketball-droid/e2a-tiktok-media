@@ -137,6 +137,9 @@ def audit(play):
         if after_drib:
             allow = 1.9                    # pick-up of a dribble: gather + 2 steps
         kind = nxt['type'] if nxt else 'end'
+        ib = play.get('inbound') or {}
+        if j == 0 and ib.get('player') == e['player'] and e['to'] <= ib.get('release', -1) + 1e-6:
+            continue                       # throw-in: the inbounder may run the endline after a made basket (FIBA Art. 17, validate_pb)
         if kind == 'layup':
             if L > 2.4:
                 out.append(('LAYUP', e['player'], round(t0, 2), round(e['to'], 2), f'{L:.1f} m from the catch to the take-off without a dribble'))

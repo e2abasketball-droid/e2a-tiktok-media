@@ -361,7 +361,7 @@ def finish_3v2(p, b, w, cu, t_catch, s, chasers):
         p.move(x, d0 + 0.1, [tgt], 'sprint', tag='chases back')
     p.claim(type='advantage', t=r3(e), off=3, **{'def': 2})
     c2 = p.pass_(b, w, r3(e + 0.1), 'chest', mark='three_two')
-    p.move('X5', c2 - 0.35, [(-2.5 * s, 4.6)], 'run', tag='commits')
+    p.move('X5', c2 - 0.35, [(-2.6 * s, 5.8)], 'run', tag='commits')  # (9 Dec) steps UP to the ball: the bounce lane to the cutter stays open
     p.claim(type='advantage', t=r3(c2 + 0.05), off=2, **{'def': 1})
     d1 = r3(c2 + 0.25)
     p.move(b, d1 - 0.1, [(1.4 * s, 5.0), (0.5 * s, 3.2)], 'cut', tag='cuts to the rim')

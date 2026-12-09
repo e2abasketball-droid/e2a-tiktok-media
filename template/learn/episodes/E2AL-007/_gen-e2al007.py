@@ -539,8 +539,9 @@ def build(words, voice, music=None):
         if play == 'm-swing':
             ov += passes('m-swing', 0, 99, t0, t1)
         clip(f'09-{n + 1}', t0, t1, play, [(t0, p0), (t1, DUR[play])], [key(t0, CAM_MAIN), key(t1, push(CAM_MAIN, 0.97), 'linear')], ov)
-        item('badge', max(t0 + 0.1, S(k) - 0.3), t1, text=f'MISTAKE {n + 1} / 8', tone='red')
-        item('caption', S(k), fx, text=bad, tone='red')
+        va = max(t0 + 0.1, S(k) - 0.3)
+        item('verdict', va, t1, kind='mistake', label=f'MISTAKE #{n + 1}', hold=1.4)
+        item('caption', max(S(k), va + 0.35), fx, text=bad, tone='red')
         item('caption', fx, t1, text='FIX: ' + fix)
 
     # =========================================================================================== CH10 GAME SITUATIONS

@@ -240,29 +240,29 @@
  },
  "e2al12-c9-reb": {
   "title": "E2AL-012 ch9: box out, rebound, outlet",
-  "duration": 9.182,
+  "duration": 9.666,
   "marks": {
    "start": 0.0,
    "shot": 0.9,
    "rim": 1.95,
    "find": 1.02,
-   "reb": 2.75,
-   "secured": 2.75,
-   "p_outlet": 4.534,
-   "p_outlet_c": 5.376,
-   "run": 5.526,
-   "end": 9.182
+   "reb": 3.234,
+   "secured": 3.234,
+   "p_outlet": 5.018,
+   "p_outlet_c": 5.86,
+   "run": 6.01,
+   "end": 9.666
   }
  },
  "e2al12-c9-nobox": {
   "title": "E2AL-012 ch9: mistake: no box-out",
-  "duration": 4.35,
+  "duration": 4.893,
   "marks": {
    "start": 0.0,
    "shot": 0.9,
    "rim": 1.95,
-   "reb": 2.55,
-   "end": 4.35
+   "reb": 3.093,
+   "end": 4.893
   }
  },
  "e2al12-c10-32": {

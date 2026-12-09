@@ -606,13 +606,13 @@ def build(words, voice, music=None):
         rt = fit_rate(a + 0.1, gf - 0.05, m0, m1, 0.5, 1.05)
         add(f'09-m{k}', a, mp, RM(a, gf, [(a, m0)] + run(a + 0.1, m0, m1, rt)), [key(a, CAM_MAIN), key(gf, CAM_MAIN)],
             markers(a, gf) + MIS_OV[k](a, gf))
-        item('badge', a + 0.05, gf, text='MISTAKE', tone='red')
-        item('caption', a + 0.1, gf, text=mlabel, sub='incorrect', tone='red')
+        item('verdict', a + 0.05, gf, kind='mistake', label=f'MISTAKE #{k - 29}', hold=1.4)
+        item('caption', a + 0.35, gf, text=mlabel, sub='incorrect', tone='red')
         rt = fit_rate(gf + 0.1, t1 - 0.05, f0, f1, 0.5, 1.05)
         add(f'09-f{k}', gf, fp, RM(gf, t1, [(gf, f0)] + run(gf + 0.1, f0, f1, rt)), [key(gf, CAM_MAIN), key(t1, CAM_MAIN)],
             markers(gf, t1) + FIX_OV[k](gf, t1))
-        item('badge', gf + 0.05, t1, text='CORRECT', tone='gold')
-        item('caption', gf + 0.1, t1 + (0.1 if k < 37 else -0.1), text=flabel, sub='correct', tone='gold')
+        item('verdict', gf + 0.05, t1, kind='correct', label='THE RIGHT WAY', hold=1.4)
+        item('caption', gf + 0.35, t1 + (0.1 if k < 37 else -0.1), text=flabel, sub='correct', tone='gold')
         ct = t1
     cut['ch10'] = r3(ct)
 
