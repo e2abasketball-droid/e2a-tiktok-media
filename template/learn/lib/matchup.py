@@ -63,6 +63,8 @@ class MUPlay(MPlay):
         self.react = {x: 0.16 for x in DEF}
         self.vmax = {x: 5.4 for x in DEF}
         self.tune = {}
+        self.paint_sink = False           # opt-in: two passes away = in the lane (E2AL-024)
+        self.avoid = 0.0                  # opt-in body avoidance in simulate() (E2AL-024 uses 0.7 m)
 
     # ------------------------------------------------------------------ offence helpers (lenient start like helpkit)
     def move(self, pid, t0, pts, kind='run', dur=None, vmax=None, tag=None):
@@ -158,7 +160,7 @@ class MUPlay(MPlay):
         M = self.m[tgt].at(tr)
         if bh == tgt:                                        # on the ball: pressure, between the ball and the rim
             ux, uy, L = _u(M, RIM)
-            d = 0.95 if L > 2.2 else 0.7
+            d = self.tune.get(x, {}).get('onball', getattr(self, 'onball_gap', 0.95)) if L > 2.2 else 0.7
             return (M[0] + ux * d, M[1] + uy * d)
         ux, uy, Lb = _u(M, B)                                # off the ball: off the man toward the ball, sagged
         rx, ry, Lr = _u(M, RIM)
@@ -172,19 +174,37 @@ class MUPlay(MPlay):
         P = (M[0] + ux * Lb * a_ + rx * b_, M[1] + uy * Lb * a_ + ry * b_)
         dx, dy = P[0] - M[0], P[1] - M[1]
         L = math.hypot(dx, dy)
-        if L > 3.0:
-            P = (M[0] + dx / L * 3.0, M[1] + dy / L * 3.0)
+        cap = tu.get('cap', 3.0)
+        if L > cap:
+            P = (M[0] + dx / L * cap, M[1] + dy / L * cap)
+        # (E2AL-024, additive) the ball pull and the rim pull can cancel (man above the ball line, e.g. at the elbow
+        # with the ball on the wing): the defender then stood ON his man (0.4 m, body overlap). Off the ball he keeps
+        # at least min_off metres, along the same direction (rim side when the two cancel completely).
+        mo = tu.get('min_off', 0.0 if Lr < 3.2 else 1.0)
+        if mo and L < mo:
+            ex, ey = (dx / L, dy / L) if L > 0.15 else ((rx + ux) / (math.hypot(rx + ux, ry + uy) or 1), (ry + uy) / (math.hypot(rx + ux, ry + uy) or 1))
+            P = (M[0] + ex * mo, M[1] + ey * mo)
+        if self.paint_sink and not tu.get('no_sink'):
+            # (E2AL-024, opt-in) TWO PASSES AWAY = IN THE PAINT: the weak side sinks into the lane (|x| <= 1.9 m) and
+            # protects the rim; a weak-side corner / low defender becomes the rim protector. Blended in smoothly between
+            # 6 and 8 m from the ball (and away from the rim area) so the target never jumps.
+            sm = lambda u: (lambda v: v * v * (3 - 2 * v))(min(1.0, max(0.0, u)))
+            w = sm((Lb - 6.0) / 2.0) * sm((Lr - 2.7) / 1.0)
+            if w > 0:
+                S = (max(-1.9, min(1.9, M[0] * 0.35)), max(2.2, min(5.0, M[1] * 0.55 + 1.2)))
+                P = (P[0] + (S[0] - P[0]) * w, P[1] + (S[1] - P[1]) * w)
         return (P[0], max(0.75, P[1]))
 
     def _nearest_zone(self, B, t):
         return min(DEF, key=lambda x: math.hypot(ZONE23[x][0] - B[0], ZONE23[x][1] - B[1]))
 
-    def simulate(self, END=None, dt=0.02, amax=7.5, tau=0.22):
+    def simulate(self, END=None, dt=0.02, amax=7.5, tau=0.22, settle=0.0):
         """pursuit filter over the whole play: every defender moves toward his rule position with a reaction delay
         (in rule_pos), a speed cap and an acceleration cap. Writes the defenders' tracks (coach frame) and run
         segments (for the 'no stance while running' action rule)."""
         END = END or self.END
         n = int(math.ceil(END / dt))
+        done = {}
         for x in DEF:
             p = self.rule_pos(x, 0.0)
             v = (0.0, 0.0)
@@ -192,7 +212,20 @@ class MUPlay(MPlay):
             runs, run0 = [], None
             for i in range(1, n + 1):
                 t = min(END, i * dt)
-                D = self.rule_pos(x, t)
+                D = self.rule_pos(x, min(t, END - settle) if settle else t)   # settle: targets frozen at the end -> at rest
+                na = getattr(self, 'no_avoid', {})      # no_avoid {x: (t0, t1)}: scripted contact with ATTACKERS (box-out
+                av = self.avoid                         # seal, help stop); teammates are still avoided
+                offs = () if (x in na and na[x][0] <= t <= na[x][1]) else OFF
+                if av:
+                    # (E2AL-024, opt-in) steer around bodies: the target is pushed away from any body inside the margin
+                    # (smooth, through the same speed / acceleration caps; the hard push below is only a fallback)
+                    for q, rr in [(self.m[o].at(t), self.avoid) for o in offs] + [(done[y](t), getattr(self, 'avoid_team', self.avoid + 0.15)) for y in done]:
+                        ex, ey = p[0] - q[0], p[1] - q[1]
+                        dd = math.hypot(ex, ey)
+                        m_ = rr + 0.35
+                        if 1e-6 < dd < m_:
+                            k = (m_ - dd) * 2.2
+                            D = (D[0] + ex / dd * k, D[1] + ey / dd * k)
                 vd = ((D[0] - p[0]) / tau, (D[1] - p[1]) / tau)
                 sp = math.hypot(*vd)
                 vm = self.vmax[x]
@@ -205,6 +238,17 @@ class MUPlay(MPlay):
                 v = (v[0] + dv[0], v[1] + dv[1])
                 p = (p[0] + v[0] * dt, p[1] + v[1] * dt)
                 p = (max(-7.0, min(7.0, p[0])), max(0.5, p[1]))
+                if av:
+                    # (E2AL-024, opt-in) bodies never pass through each other: a defender is pushed out radially from
+                    # any attacker and any already-simulated defender closer than `avoid` metres (he goes around)
+                    for q, rr in [(self.m[o].at(t), self.avoid) for o in offs] + [(done[y](t), getattr(self, "avoid_team", self.avoid + 0.15)) for y in done]:
+                        ex, ey = p[0] - q[0], p[1] - q[1]
+                        dd = math.hypot(ex, ey)
+                        if dd < rr - 0.1:
+                            rr = rr - 0.1
+                            if dd < 1e-6:
+                                ex, ey, dd = 0.0, -1.0, 1.0
+                            p = (q[0] + ex / dd * rr, q[1] + ey / dd * rr)
                 wp.append([R4(t), R4(p[0]), R4(p[1])])
                 spd = math.hypot(*v)
                 if spd > 3.0 and run0 is None:
@@ -217,6 +261,7 @@ class MUPlay(MPlay):
                 runs.append((run0, END))
             mv = self.m[x]
             mv.wp, mv.pos, mv.t = wp, p, END
+            done[x] = mv.at
             mv.moves = [{'kind': 'run', 't0': r3(a), 't1': r3(b), 'L': 0, 'peak': 0, 'tag': 'rule'} for a, b in runs]
         return END
 
