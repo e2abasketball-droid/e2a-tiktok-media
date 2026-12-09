@@ -1,0 +1,485 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -19.4,
+ "voice_in": {
+  "I": -25.0,
+  "LRA": 4.3,
+  "TP": -3.8
+ },
+ "voice_out": {
+  "I": -16.3,
+  "LRA": 3.5,
+  "TP": -2.0
+ },
+ "lines": [
+  {
+   "text": "The Spain pick and roll. How it works, how to space it and time it, and how the ball handler reads the defense, instead of running one fixed play.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.38,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.91
+  },
+  {
+   "text": "Chapter one. Understanding the Spain pick and roll.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.56,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.61
+  },
+  {
+   "text": "It starts as a normal pick and roll. Five sets a ball screen for one, and rolls to the basket.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.6,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.8
+  },
+  {
+   "text": "Then a third player arrives. Two sets a back screen on five's defender, the player who has to stop the roll.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.35,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.0
+  },
+  {
+   "text": "Three roles. The ball handler. The rolling big. And the back screener, who then relocates.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.99,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.42
+  },
+  {
+   "text": "One action, three threats at once. Every defender must decide, and one wrong decision is enough.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.15,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.22
+  },
+  {
+   "text": "Watch it once, at game speed.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -25.82,
+   "gain_db": 4.5,
+   "level_out_rel_db": -3.1
+  },
+  {
+   "text": "Chapter two. Initial positioning and spacing.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.01,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.74
+  },
+  {
+   "text": "One starts at the top, with space on both sides. Five screens high, with an angle that sends one downhill, toward the elbow.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.98,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.4
+  },
+  {
+   "text": "Two starts low on the weak side, behind the play. Three and four fill the corners, and keep the paint empty for the roll.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.26,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.25
+  },
+  {
+   "text": "Now, poor spacing. The corners come up, two starts too high, and the paint is crowded.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.69,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.34
+  },
+  {
+   "text": "One defender now guards two attackers. The action dies.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.2,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.18
+  },
+  {
+   "text": "Chapter three. Timing and execution.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.15,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.89
+  },
+  {
+   "text": "Step by step. Five sets the ball screen. One attacks off it, shoulder to hip.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.32,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.97
+  },
+  {
+   "text": "Five rolls to the basket, and his defender drops to stop him.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.23,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.14
+  },
+  {
+   "text": "Now two sets the back screen, on the defender's blind side, just as he turns to the roll.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.5,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.15
+  },
+  {
+   "text": "Two relocates, and one reads the defense.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.57,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.06
+  },
+  {
+   "text": "The back screen must hit the defender while he moves toward the roll.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.76,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.6
+  },
+  {
+   "text": "Too early. Five has not rolled yet. The defender sees the screen, steps around it, and nothing changes.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.43,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.0
+  },
+  {
+   "text": "Too late. The defender has already recovered to the roller. The screen hits nobody.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.84,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.39
+  },
+  {
+   "text": "Chapter four. Three main reads. Same action, three different defenses.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.73,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.35
+  },
+  {
+   "text": "Read one.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.45,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.0
+  },
+  {
+   "text": "The back screen holds five's defender, and two's defender stays with the screener. Nobody takes the roll. One hits five.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.19,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.77
+  },
+  {
+   "text": "Read two.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.85,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.37
+  },
+  {
+   "text": "Two's defender leaves to stop the roll. Two pops to the arc, and catches for an open three.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.75,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.28
+  },
+  {
+   "text": "Read three.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.89,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.4
+  },
+  {
+   "text": "Five's defender escapes and takes the roll. Two's defender stays home. Nobody is in front of the ball. One attacks, and scores.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.95,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.53
+  },
+  {
+   "text": "Same action. Three reactions. One reads the defense first, then decides.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.26,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.16
+  },
+  {
+   "text": "Chapter five. Attacking different coverages.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.6,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.52
+  },
+  {
+   "text": "Against drop. Five's defender sits deep to protect the rim. The back screen hits him right there, and the roller catches in front of the basket.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.77,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.59
+  },
+  {
+   "text": "If he stays deep, one pulls up, or two pops.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.61,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.21
+  },
+  {
+   "text": "Against a switch. The defenders exchange, and a small defender now guards five.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.33,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.12
+  },
+  {
+   "text": "Two back-screens the small defender. Five seals him under the basket, and one delivers the ball inside.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.35,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.14
+  },
+  {
+   "text": "If they switch too early, five slips the screen, and dives before the switch is set.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.4,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.04
+  },
+  {
+   "text": "Against a hedge. Five's defender jumps out high, to stop one.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.4,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.08
+  },
+  {
+   "text": "Behind the hedge, it is four against three. One hits five on the short roll, and five scores from the middle.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.92,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.48
+  },
+  {
+   "text": "Chapter six. The other two players.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -22.15,
+   "gain_db": 1.25,
+   "level_out_rel_db": -1.79
+  },
+  {
+   "text": "Three and four stay wide, keep their defenders out of the paint, and move when the ball moves.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.71,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.76
+  },
+  {
+   "text": "Here, the weak-side defender helps on the roller. Four lifts, one kicks it out, and the help is punished with an open three.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.3,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.09
+  },
+  {
+   "text": "Five players run this action, not three.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.92,
+   "gain_db": 1.01,
+   "level_out_rel_db": -1.62
+  },
+  {
+   "text": "Chapter seven. Common mistakes.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.47,
+   "gain_db": 0.56,
+   "level_out_rel_db": -1.67
+  },
+  {
+   "text": "Flat screen angle. The defender goes over it easily. Set the angle, so one can turn the corner.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.3,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.12
+  },
+  {
+   "text": "Corners too high. The paint is crowded. Keep the floor wide.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.28,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.77
+  },
+  {
+   "text": "The back screen comes too early, or too late. It must hit the defender as he turns to the roll.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.91,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.53
+  },
+  {
+   "text": "The back screener stays in the paint, and his defender guards two players. Screen, then relocate.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.19,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.28
+  },
+  {
+   "text": "The roller stops too early, and his defender recovers. Roll all the way to the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.65,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.8
+  },
+  {
+   "text": "The ball handler decides before the read, and the pass goes into the help. Read first, then pass.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.11,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.35
+  },
+  {
+   "text": "Moving screen. Contact while the screener is still moving is a foul. Arrive, stop, then screen.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.26,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.14
+  },
+  {
+   "text": "Everybody else stands still, and the help is free. Keep moving after the first action.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.4,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.0
+  },
+  {
+   "text": "Chapter eight. Complete game situations.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.47,
+   "gain_db": 0.57,
+   "level_out_rel_db": -1.57
+  },
+  {
+   "text": "Possession one, at game speed.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -24.61,
+   "gain_db": 3.71,
+   "level_out_rel_db": -2.27
+  },
+  {
+   "text": "Now, slowly. Two's defender leaves to stop the roll. Two pops, and one finds him for three.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.37,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.89
+  },
+  {
+   "text": "Possession two.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -26.59,
+   "gain_db": 4.5,
+   "level_out_rel_db": -3.68
+  },
+  {
+   "text": "The defense switches. Two screens the small defender, five seals him inside, and finishes at the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.71,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.21
+  },
+  {
+   "text": "Possession three.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -27.76,
+   "gain_db": 4.5,
+   "level_out_rel_db": -4.54
+  },
+  {
+   "text": "A hedge. One finds five on the short roll. The weak-side defender steps up, and five finds four in the corner.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.62,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.23
+  },
+  {
+   "text": "The Spain pick and roll: spacing, timing, screen angles, defensive reads, and collective decisions.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.36,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.03
+  },
+  {
+   "text": "E2A Learn. More than a game.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.22,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.39
+  }
+ ],
+ "mix": {
+  "I": -14.6,
+  "LRA": 3.9,
+  "TP": -1.4
+ }
+}

@@ -29,7 +29,8 @@ export type LearnItem = Timed &
     | {type: 'badge'; text: string; tone?: 'gold' | 'white' | 'red'}
     | {type: 'summary'; heading: string; items: Pt[]}
     | {type: 'outro'; line1: string; line2: string}
-    | {type: 'legend'}
+    /** labels (2026-12-08 E2AL-003, opt-in): [offense, defense]; default = the E2AL-001 zone labels */
+    | {type: 'legend'; labels?: [string, string]}
     | {type: 'progress'; marks: number[]; end: number}
     | {type: 'bug'}
     /** thumbnail overlay (render one still with only this item) */
@@ -44,7 +45,7 @@ export type LearnItem = Timed &
        /** panels per row (wraps; default all in one row) */ cols?: number;
        /** closing line under the panels, shown from `noteAge` seconds into the item */ note?: string; noteSub?: string; noteAge?: number}
     /** 2026-12-08 E2AL-004: big coverage name card over the court (lower-left), e.g. DROP / HEDGE */
-    | {type: 'name'; text: string; sub?: string; tone?: 'gold' | 'white' | 'red'}
+    | {type: 'name'; text: string; sub?: string; tone?: 'gold' | 'white' | 'red'; kicker?: string}
   );
 export type DiagramPanel = {play: string; t0: number; t1: number; label: string; sub?: string; tone?: 'gold' | 'white' | 'red';
   /** players to ring (e.g. ['X5']) */ ring?: string[]; /** seconds of trail behind each player */ trail?: number};
@@ -205,12 +206,12 @@ const Outro: React.FC<{s: Extract<LearnItem, {type: 'outro'}>; age: number}> = (
   );
 };
 
-const Legend: React.FC<{age: number; dur: number}> = ({age, dur}) => {
+const Legend: React.FC<{age: number; dur: number; labels?: [string, string]}> = ({age, dur, labels}) => {
   const o = fade(age, dur, 0.4, 0.4);
   const dot = (fill: string, ring: string, dash: boolean): React.CSSProperties => ({width: 22, height: 22, borderRadius: '50%', border: `3px ${dash ? 'dashed' : 'solid'} ${ring}`, background: fill, boxSizing: 'border-box'});
   return (
     <div style={{position: 'absolute', left: 64, bottom: 56, display: 'flex', gap: 30, opacity: o * 0.92, background: `rgba(${NAVY_RGB},0.7)`, padding: '12px 20px'}}>
-      {([['rgba(201,162,77,0.25)', GOLD, false, 'OFFENSE 1–5'], ['rgba(255,255,255,0.08)', WHITE, true, 'ZONE DEFENSE']] as const).map(([f, r, d, l]) => (
+      {([['rgba(201,162,77,0.25)', GOLD, false, labels?.[0] ?? 'OFFENSE 1–5'], ['rgba(255,255,255,0.08)', WHITE, true, labels?.[1] ?? 'ZONE DEFENSE']] as const).map(([f, r, d, l]) => (
         <div key={l} style={{display: 'flex', alignItems: 'center', gap: 10}}>
           <span style={dot(f, r, d)} />
           <span style={{font: `700 18px ${INTER}`, letterSpacing: 3, color: WHITE}}>{l}</span>
@@ -280,7 +281,7 @@ const Name: React.FC<{s: Extract<LearnItem, {type: 'name'}>; age: number; dur: n
   const c = toneCol(s.tone);
   return (
     <div style={{position: 'absolute', left: 64, top: 150, opacity: o, transform: `translateX(${(1 - u) * -40}px)`}}>
-      <div style={{font: `700 20px ${INTER}`, letterSpacing: 8, color: c, marginBottom: 6}}>COVERAGE</div>
+      <div style={{font: `700 20px ${INTER}`, letterSpacing: 8, color: c, marginBottom: 6}}>{s.kicker ?? 'COVERAGE'}</div>
       <div style={{font: `400 112px/0.95 ${ANTON}`, color: WHITE, letterSpacing: 3, textShadow: '0 6px 26px rgba(0,0,0,0.5)'}}>{s.text}</div>
       <div style={{height: 4, width: 180 * easeOut((age - 0.2) / 0.6), background: c, margin: '14px 0 10px'}} />
       {s.sub && <div style={{font: `600 26px ${INTER}`, color: 'rgba(255,255,255,0.9)', letterSpacing: 1, maxWidth: 640, textShadow: '0 2px 10px rgba(0,0,0,0.6)'}}>{s.sub}</div>}
@@ -466,7 +467,7 @@ export const LearnLayer: React.FC<{items: LearnItem[]; plays?: Record<string, Pl
           case 'badge': return <Badge key={i} s={s} age={age} dur={dur} />;
           case 'summary': return <Summary key={i} s={s} t={t} age={age} dur={dur} />;
           case 'outro': return <Outro key={i} s={s} age={age} />;
-          case 'legend': return <Legend key={i} age={age} dur={dur} />;
+          case 'legend': return <Legend key={i} age={age} dur={dur} labels={s.labels} />;
           case 'progress': return <Progress key={i} s={s} t={t} age={age} dur={dur} />;
           case 'bug': return <Bug key={i} age={age} dur={dur} />;
           case 'thumb': return <Thumb key={i} s={s} />;
