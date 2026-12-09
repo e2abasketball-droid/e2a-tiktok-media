@@ -1,0 +1,197 @@
+{
+ "e2al13-rot": {
+  "title": "E2AL-013 ch4: 1-3-1 rotations (top, wing, corner, wing, top, left wing)",
+  "duration": 15.828,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 2.2,
+   "p_wing_c": 2.936,
+   "p_corner": 5.336,
+   "p_corner_c": 6.134,
+   "p_back": 8.334,
+   "p_back_c": 9.132,
+   "p_top": 10.632,
+   "p_top_c": 11.492,
+   "p_left": 12.892,
+   "p_left_c": 13.628,
+   "end": 15.828
+  }
+ },
+ "e2al13-ctrap": {
+  "title": "E2AL-013 ch5: corner trap on the pass, escape passes denied, lob picked off",
+  "duration": 8.238,
+  "marks": {
+   "start": 0.0,
+   "p_corner": 0.9,
+   "p_corner_c": 1.698,
+   "trap": 2.689,
+   "lob": 3.598,
+   "p_lob": 3.598,
+   "p_lob_c": 4.438,
+   "steal_c": 4.438,
+   "run": 4.888,
+   "end": 8.238
+  }
+ },
+ "e2al13-trapsoft": {
+  "title": "E2AL-013 ch5 + MISTAKE #2: late, soft corner trap gets split",
+  "duration": 6.484,
+  "marks": {
+   "start": 0.0,
+   "p_corner": 0.9,
+   "p_corner_c": 1.698,
+   "gap": 2.598,
+   "split": 2.448,
+   "drive": 2.448,
+   "p_dump": 3.786,
+   "p_dump_c": 4.286,
+   "layup": 4.884,
+   "layup_in": 5.284,
+   "gather": 4.286,
+   "end": 6.484
+  }
+ },
+ "e2al13-wtrap": {
+  "title": "E2AL-013 ch6: wing trap (chaser + wing), interceptor steals the soft skip",
+  "duration": 9.236,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 1.2,
+   "p_wing_c": 1.936,
+   "trap": 2.945,
+   "skip": 3.936,
+   "p_skip": 3.936,
+   "p_skip_c": 5.436,
+   "steal_c": 5.436,
+   "run": 5.886,
+   "end": 9.236
+  }
+ },
+ "e2al13-hpgood": {
+  "title": "E2AL-013 ch7: the middle sits between the ball and the flash",
+  "duration": 5.316,
+  "marks": {
+   "start": 0.0,
+   "flash": 0.8,
+   "deny": 1.716,
+   "out": 2.716,
+   "end": 5.316
+  }
+ },
+ "e2al13-hpbad": {
+  "title": "E2AL-013 ch7 + MISTAKE #3: the middle watches the ball, flash catch beats the trap",
+  "duration": 8.791,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 1.0,
+   "p_wing_c": 1.736,
+   "p_flash": 3.428,
+   "p_flash_c": 4.197,
+   "p_kick": 5.197,
+   "p_kick_c": 5.921,
+   "shot": 6.521,
+   "shot_in": 7.591,
+   "end": 8.791
+  }
+ },
+ "e2al13-hpin": {
+  "title": "E2AL-013 ch7: the ball gets into the high post - middle plays it, chaser digs, wings pinch",
+  "duration": 6.522,
+  "marks": {
+   "start": 0.0,
+   "p_in": 1.719,
+   "p_in_c": 2.365,
+   "dig": 3.148,
+   "p_out": 4.065,
+   "p_out_c": 4.722,
+   "end": 6.522
+  }
+ },
+ "e2al13-skipw": {
+  "title": "E2AL-013 ch8: skip to the weak-side wing, X2 closes out short, everybody slides",
+  "duration": 6.268,
+  "marks": {
+   "start": 0.0,
+   "p_skip": 1.0,
+   "p_skip_c": 2.46,
+   "p_back": 4.06,
+   "p_back_c": 4.668,
+   "end": 6.268
+  }
+ },
+ "e2al13-skipcgood": {
+  "title": "E2AL-013 ch8: skip to the far corner, baseline defender leaves early",
+  "duration": 6.675,
+  "marks": {
+   "start": 0.0,
+   "windup": 0.7,
+   "p_skip": 1.0,
+   "p_skip_c": 3.0,
+   "arrive": 3.312,
+   "p_swing": 4.3,
+   "p_swing_c": 5.075,
+   "end": 6.675
+  }
+ },
+ "e2al13-skipclate": {
+  "title": "E2AL-013 ch8: skip to the far corner, baseline defender leaves late",
+  "duration": 6.185,
+  "marks": {
+   "start": 0.0,
+   "windup": 0.7,
+   "p_skip": 1.0,
+   "p_skip_c": 3.0,
+   "late": 3.0,
+   "shot": 3.45,
+   "shot_in": 4.52,
+   "end": 6.185
+  }
+ },
+ "e2al13-reb": {
+  "title": "E2AL-013 ch9: rebounding after a trap",
+  "duration": 10.628,
+  "marks": {
+   "start": 0.0,
+   "p_out": 1.0,
+   "p_out_c": 2.202,
+   "shot": 2.802,
+   "rim": 3.852,
+   "miss": 2.802,
+   "reb": 4.802,
+   "p_outlet": 6.54,
+   "p_outlet_c": 7.228,
+   "run": 7.578,
+   "end": 10.628
+  }
+ },
+ "e2al13-rebbad": {
+  "title": "E2AL-013 ch9: rebounding after a trap (no box-out)",
+  "duration": 7.724,
+  "marks": {
+   "start": 0.0,
+   "p_out": 1.0,
+   "p_out_c": 2.202,
+   "shot": 2.802,
+   "rim": 3.852,
+   "miss": 2.802,
+   "reb": 5.176,
+   "layup": 6.124,
+   "layup_in": 6.524,
+   "gather": 5.526,
+   "end": 7.724
+  }
+ },
+ "e2al13-static": {
+  "title": "E2AL-013 MISTAKE #1: a static zone, open shot",
+  "duration": 4.788,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 1.2,
+   "p_wing_c": 1.968,
+   "wait": 1.968,
+   "shot": 2.518,
+   "shot_in": 3.588,
+   "end": 4.788
+  }
+ }
+}
