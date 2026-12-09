@@ -12,6 +12,7 @@ sampled at 50 Hz (coach frame sx = -x) while the ball is in the backcourt, befor
   middle       from the first catch, a defender who is not guarding the ball (> 2.2 m from it) is in the middle lane
                (|sx| <= 2.6 m, from 1 m above the ball to 6.5 m below it); a ball caught IN the middle lane needs a
                defender in front of it (<= 2.5 m) instead
+  8 s          (plays where the offence crosses) the ball is in the frontcourt <= 8 s after the inbound catch (FIBA)
   trap timing  the wing trapper is not within 2.2 m of the ball handler earlier than 0.9 s before the trap
 Plays flagged learnMeta.flags.mistake are TEACHING MISTAKES: their failures are listed as expected, not as errors.
   python3 learn/lib/validate_press122.py tactical/plays/e2al25-*.json [--json report.json]
@@ -60,6 +61,18 @@ def check(pl):
             if not stopper and not any(abs(X[x][0]) <= 2.6 and pb[1] - 6.5 <= X[x][1] <= pb[1] + 1.0 and math.dist(X[x], pb) > 2.2 for x in DEF):
                 mid.append(round(t, 2))
         t += 0.02
+    # FIBA 8 s: from the first control in the backcourt (the inbound catch) to the ball in the frontcourt
+    t0c = marks.get('inbound_c')
+    if t0c is not None:
+        tx, t = None, t0c
+        while t <= D:
+            h = holder_at(pl, t)
+            if h in OFF and pos(pl, h, t)[1] < 14.0:
+                tx = t
+                break
+            t += 0.02
+        if tx is not None:
+            ck('FIBA 8 s: the ball reaches the frontcourt within 8 s of the inbound catch', tx - t0c <= 8.0, f'{tx - t0c:.2f} s')
     ck('1-2-2: the deepest defender is a back-liner, deeper than every attacker', not deep, str(deep[:2]))
     ck('1-2-2: back line staggered (never flat, |dy| >= 1.5 m)', not flat, str(flat[:2]))
     ck('1-2-2: back line stays behind the wings', not high, str(high[:2]))

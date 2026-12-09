@@ -60,7 +60,7 @@
  },
  "e2al25-reverse": {
   "title": "Reversal: the whole press moves together",
-  "duration": 15.855,
+  "duration": 15.955,
   "marks": {
    "start": 0.0,
    "inbound": 1.0,
@@ -71,10 +71,10 @@
    "rev": 4.735,
    "rev_c": 5.532,
    "contain": 6.132,
-   "cross": 10.032,
-   "zone32": 9.932,
-   "zone_set": 13.332,
-   "end": 15.855
+   "cross": 10.232,
+   "zone32": 10.032,
+   "zone_set": 13.532,
+   "end": 15.955
   },
   "flags": {}
  },
@@ -207,7 +207,7 @@
  },
  "e2al25-overcommit-bad": {
   "title": "Mistake: overcommitting to one side",
-  "duration": 13.527,
+  "duration": 18.935,
   "marks": {
    "start": 0.0,
    "inbound": 1.0,
@@ -216,12 +216,14 @@
    "dribble": 2.235,
    "trap": 4.535,
    "trap2": 4.535,
-   "back": 5.535,
-   "back_c": 6.625,
-   "rev": 7.625,
-   "rev_c": 8.477,
-   "attack": 8.827,
-   "end": 13.527
+   "rev": 5.435,
+   "rev_c": 6.606,
+   "ahead": 7.156,
+   "ahead_c": 8.135,
+   "layup": 17.335,
+   "layup_in": 17.735,
+   "gather": 16.737,
+   "end": 18.935
   },
   "flags": {
    "mistake": "overcommit"
