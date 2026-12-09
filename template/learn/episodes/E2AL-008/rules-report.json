@@ -1,0 +1,360 @@
+{
+ "pass": 59,
+ "total": 59,
+ "checks": [
+  {
+   "play": "e2al8-c1-shift",
+   "check": "pressure on the ball at 3.1s (O2)",
+   "pass": true,
+   "info": "1.06 m"
+  },
+  {
+   "play": "e2al8-c1-shift",
+   "check": "someone at the rim at 3.1s",
+   "pass": true,
+   "info": "0.59 m"
+  },
+  {
+   "play": "e2al8-c1-shift",
+   "check": "pressure on the ball at 5.8s (O4)",
+   "pass": true,
+   "info": "0.92 m"
+  },
+  {
+   "play": "e2al8-c1-shift",
+   "check": "someone at the rim at 5.8s",
+   "pass": true,
+   "info": "0.98 m"
+  },
+  {
+   "play": "e2al8-c1-shift",
+   "check": "pressure on the ball at 11.9s (O3)",
+   "pass": true,
+   "info": "1.06 m"
+  },
+  {
+   "play": "e2al8-c1-shift",
+   "check": "someone at the rim at 11.9s",
+   "pass": true,
+   "info": "0.59 m"
+  },
+  {
+   "play": "e2al8-c1-shift",
+   "check": "pressure on the ball at 14.2s (O5)",
+   "pass": true,
+   "info": "0.92 m"
+  },
+  {
+   "play": "e2al8-c1-shift",
+   "check": "someone at the rim at 14.2s",
+   "pass": true,
+   "info": "0.98 m"
+  },
+  {
+   "play": "e2al8-c3-good",
+   "check": "pressure on the ball at 5.0s (O3)",
+   "pass": true,
+   "info": "0.92 m"
+  },
+  {
+   "play": "e2al8-c3-good",
+   "check": "someone at the rim at 5.0s",
+   "pass": true,
+   "info": "0.98 m"
+  },
+  {
+   "play": "e2al8-c4-r1",
+   "check": "pressure on the ball at 2.7s (O3)",
+   "pass": true,
+   "info": "1.44 m"
+  },
+  {
+   "play": "e2al8-c4-r1",
+   "check": "someone at the rim at 2.7s",
+   "pass": true,
+   "info": "0.94 m"
+  },
+  {
+   "play": "e2al8-c4-r2",
+   "check": "pressure on the ball at 5.8s (O1)",
+   "pass": true,
+   "info": "1.42 m"
+  },
+  {
+   "play": "e2al8-c4-r2",
+   "check": "someone at the rim at 5.8s",
+   "pass": true,
+   "info": "2.16 m"
+  },
+  {
+   "play": "e2al8-c5-baseline",
+   "check": "pressure on the ball at 2.7s (O2)",
+   "pass": true,
+   "info": "1.06 m"
+  },
+  {
+   "play": "e2al8-c5-baseline",
+   "check": "someone at the rim at 2.7s",
+   "pass": true,
+   "info": "0.59 m"
+  },
+  {
+   "play": "e2al8-c6-a-short",
+   "check": "pressure on the ball at 4.3s (O4)",
+   "pass": true,
+   "info": "1.59 m"
+  },
+  {
+   "play": "e2al8-c6-a-short",
+   "check": "someone at the rim at 4.3s",
+   "pass": true,
+   "info": "0.64 m"
+  },
+  {
+   "play": "e2al8-c6-c-reverse",
+   "check": "pressure on the ball at 4.3s (O3)",
+   "pass": true,
+   "info": "0.92 m"
+  },
+  {
+   "play": "e2al8-c6-c-reverse",
+   "check": "someone at the rim at 4.3s",
+   "pass": true,
+   "info": "0.74 m"
+  },
+  {
+   "play": "e2al8-c6-c-reverse",
+   "check": "pressure on the ball at 6.3s (O1)",
+   "pass": true,
+   "info": "2.07 m"
+  },
+  {
+   "play": "e2al8-c6-c-reverse",
+   "check": "someone at the rim at 6.3s",
+   "pass": true,
+   "info": "0.56 m"
+  },
+  {
+   "play": "e2al8-c6-c-reverse",
+   "check": "pressure on the ball at 7.5s (O5)",
+   "pass": true,
+   "info": "2.10 m"
+  },
+  {
+   "play": "e2al8-c6-c-reverse",
+   "check": "someone at the rim at 7.5s",
+   "pass": true,
+   "info": "1.45 m"
+  },
+  {
+   "play": "e2al8-c6-c-reverse",
+   "check": "pressure on the ball at 8.5s (O5)",
+   "pass": true,
+   "info": "1.39 m"
+  },
+  {
+   "play": "e2al8-c6-c-reverse",
+   "check": "someone at the rim at 8.5s",
+   "pass": true,
+   "info": "0.59 m"
+  },
+  {
+   "play": "e2al8-c7-r1",
+   "check": "pressure on the ball at 4.7s (O3)",
+   "pass": true,
+   "info": "1.38 m"
+  },
+  {
+   "play": "e2al8-c7-r1",
+   "check": "someone at the rim at 4.7s",
+   "pass": true,
+   "info": "0.49 m"
+  },
+  {
+   "play": "e2al8-c8-skip",
+   "check": "pressure on the ball at 7.5s (O5)",
+   "pass": true,
+   "info": "1.67 m"
+  },
+  {
+   "play": "e2al8-c8-skip",
+   "check": "someone at the rim at 7.5s",
+   "pass": true,
+   "info": "0.66 m"
+  },
+  {
+   "play": "e2al8-g1",
+   "check": "pressure on the ball at 7.8s (O5)",
+   "pass": true,
+   "info": "1.14 m"
+  },
+  {
+   "play": "e2al8-g1",
+   "check": "someone at the rim at 7.8s",
+   "pass": true,
+   "info": "0.78 m"
+  },
+  {
+   "play": "e2al8-g2",
+   "check": "pressure on the ball at 6.9s (O5)",
+   "pass": true,
+   "info": "2.26 m"
+  },
+  {
+   "play": "e2al8-g2",
+   "check": "someone at the rim at 6.9s",
+   "pass": true,
+   "info": "1.37 m"
+  },
+  {
+   "play": "e2al8-g3",
+   "check": "pressure on the ball at 4.7s (O4)",
+   "pass": true,
+   "info": "1.52 m"
+  },
+  {
+   "play": "e2al8-g3",
+   "check": "someone at the rim at 4.7s",
+   "pass": true,
+   "info": "0.45 m"
+  },
+  {
+   "play": "e2al8-c1-shift",
+   "check": "p_wing_c+1.2: right wing X3 closes out",
+   "pass": true,
+   "info": "X3 1.06 m"
+  },
+  {
+   "play": "e2al8-c1-shift",
+   "check": "p_wing_c+1.2: top X1 sinks to the ball-side elbow",
+   "pass": true,
+   "info": "X1 0.00 m from (1.85, 6.0)"
+  },
+  {
+   "play": "e2al8-c1-shift",
+   "check": "p_wing_c+1.2: weak wing X2 drops to the free-throw line",
+   "pass": true,
+   "info": "X2 0.00 m from (-0.95, 5.75)"
+  },
+  {
+   "play": "e2al8-c1-shift",
+   "check": "p_wing_c+1.2: right low X5 on the ball-side block",
+   "pass": true,
+   "info": "X5 0.00 m from (2.9, 2.45)"
+  },
+  {
+   "play": "e2al8-c1-shift",
+   "check": "p_wing_c+1.2: weak low X4 at the rim",
+   "pass": true,
+   "info": "X4 0.59 m from the rim"
+  },
+  {
+   "play": "e2al8-c1-shift",
+   "check": "p_corner_c+1.2: right low X5 closes out the corner",
+   "pass": true,
+   "info": "X5 0.92 m"
+  },
+  {
+   "play": "e2al8-c1-shift",
+   "check": "p_corner_c+1.2: left low X4 slides across to front the post",
+   "pass": true,
+   "info": "X4 0.00 m from (2.35, 1.9)"
+  },
+  {
+   "play": "e2al8-c1-shift",
+   "check": "p_corner_c+1.2: weak wing X2 drops to the rim",
+   "pass": true,
+   "info": "X2 0.98 m from the rim"
+  },
+  {
+   "play": "e2al8-c1-shift",
+   "check": "p_corner_c+1.2: right wing X3 sinks",
+   "pass": true,
+   "info": "X3 0.00 m from (4.3, 4.85)"
+  },
+  {
+   "play": "e2al8-c1-shift",
+   "check": "p_lwing_c+1.2: left wing X2 closes out",
+   "pass": true,
+   "info": "X2 1.06 m"
+  },
+  {
+   "play": "e2al8-c1-shift",
+   "check": "p_lwing_c+1.2: top X1 sinks to the ball-side elbow",
+   "pass": true,
+   "info": "X1 0.00 m from (-1.85, 6.0)"
+  },
+  {
+   "play": "e2al8-c1-shift",
+   "check": "p_lwing_c+1.2: weak wing X3 drops to the free-throw line",
+   "pass": true,
+   "info": "X3 0.00 m from (0.95, 5.75)"
+  },
+  {
+   "play": "e2al8-c1-shift",
+   "check": "p_lwing_c+1.2: left low X4 on the block",
+   "pass": true,
+   "info": "X4 0.00 m from (-2.9, 2.45)"
+  },
+  {
+   "play": "e2al8-c1-shift",
+   "check": "p_lwing_c+1.2: weak low X5 at the rim",
+   "pass": true,
+   "info": "X5 0.59 m from the rim"
+  },
+  {
+   "play": "e2al8-c1-shift",
+   "check": "p_lcorner_c+1.2: left low X4 closes out the corner",
+   "pass": true,
+   "info": "X4 0.92 m"
+  },
+  {
+   "play": "e2al8-c1-shift",
+   "check": "p_lcorner_c+1.2: right low X5 slides across",
+   "pass": true,
+   "info": "X5 0.00 m from (-2.35, 1.9)"
+  },
+  {
+   "play": "e2al8-c1-shift",
+   "check": "p_lcorner_c+1.2: weak wing X3 drops to the rim",
+   "pass": true,
+   "info": "X3 0.98 m from the rim"
+  },
+  {
+   "play": "e2al8-c4-r1",
+   "check": "p_corner_c+0.25: low defender closing out the corner",
+   "pass": true,
+   "info": "X5 1.53 m"
+  },
+  {
+   "play": "e2al8-c4-r3",
+   "check": "shot+0.0: nobody arrives: corner shooter has space",
+   "pass": true,
+   "info": "3.25 m"
+  },
+  {
+   "play": "e2al8-c7-r1",
+   "check": "p_hp_c+0.3: right low X5 steps up to the high post",
+   "pass": true,
+   "info": "X5 1.50 m"
+  },
+  {
+   "play": "e2al8-c8-late",
+   "check": "MISTAKE shown: pass intercepted by the zone",
+   "pass": true,
+   "info": "X2"
+  },
+  {
+   "play": "e2al8-c9-forced",
+   "check": "MISTAKE shown: pass intercepted by the zone",
+   "pass": true,
+   "info": "X5"
+  },
+  {
+   "play": "e2al8-c9-congest",
+   "check": "MISTAKE shown: two attackers on the same spot (< 2.0 m)",
+   "pass": true,
+   "info": "1.42 m"
+  }
+ ]
+}

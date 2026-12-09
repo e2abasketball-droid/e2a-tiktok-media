@@ -1,0 +1,1482 @@
+{
+ "pass": 246,
+ "total": 246,
+ "checks": [
+  {
+   "play": "e2al8-c1-shift",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al8-c1-shift",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c1-shift",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al8-c1-shift",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al8-c1-shift",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al8-c1-shift",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al8-c1-shift",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al8-c1-shift",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c1-shift",
+   "check": "3-2 zone: both low defenders stay low (step-up to 4.4 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c1-shift",
+   "check": "3-2 zone: a defender always near the rim (<= 2.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c3-bad",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al8-c3-bad",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c3-bad",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al8-c3-bad",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al8-c3-bad",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al8-c3-bad",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al8-c3-bad",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al8-c3-bad",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c3-bad",
+   "check": "3-2 zone: both low defenders stay low (step-up to 4.4 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c3-bad",
+   "check": "3-2 zone: a defender always near the rim (<= 2.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c3-good",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al8-c3-good",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c3-good",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al8-c3-good",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al8-c3-good",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al8-c3-good",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al8-c3-good",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al8-c3-good",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c3-good",
+   "check": "3-2 zone: both low defenders stay low (step-up to 4.4 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c3-good",
+   "check": "3-2 zone: a defender always near the rim (<= 2.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c4-r1",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al8-c4-r1",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c4-r1",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al8-c4-r1",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al8-c4-r1",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al8-c4-r1",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al8-c4-r1",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al8-c4-r1",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c4-r1",
+   "check": "3-2 zone: both low defenders stay low (step-up to 4.4 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c4-r1",
+   "check": "3-2 zone: a defender always near the rim (<= 2.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c4-r1",
+   "check": "claim 'X4 leaves the post to stop the drive' (O5 open >= 1.1 m)",
+   "pass": true,
+   "info": "1.27 m"
+  },
+  {
+   "play": "e2al8-c4-r2",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al8-c4-r2",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c4-r2",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al8-c4-r2",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al8-c4-r2",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al8-c4-r2",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al8-c4-r2",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al8-c4-r2",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c4-r2",
+   "check": "3-2 zone: both low defenders stay low (step-up to 4.4 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c4-r2",
+   "check": "3-2 zone: a defender always near the rim (<= 2.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c4-r2",
+   "check": "claim 'the wing is open for the extra pass' (O2 open >= 1.8 m)",
+   "pass": true,
+   "info": "1.86 m"
+  },
+  {
+   "play": "e2al8-c4-r3",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al8-c4-r3",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c4-r3",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al8-c4-r3",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al8-c4-r3",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al8-c4-r3",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al8-c4-r3",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al8-c4-r3",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c4-r3",
+   "check": "3-2 zone: both low defenders stay low (step-up to 4.4 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c4-r3",
+   "check": "3-2 zone: a defender always near the rim (<= 2.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c4-r3",
+   "check": "claim 'nobody arrives in time: corner three' (O3 open >= 1.8 m)",
+   "pass": true,
+   "info": "3.25 m"
+  },
+  {
+   "play": "e2al8-c5-baseline",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al8-c5-baseline",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c5-baseline",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al8-c5-baseline",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al8-c5-baseline",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al8-c5-baseline",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al8-c5-baseline",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al8-c5-baseline",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c5-baseline",
+   "check": "3-2 zone: both low defenders stay low (step-up to 4.4 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c5-baseline",
+   "check": "3-2 zone: a defender always near the rim (<= 2.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c5-baseline",
+   "check": "claim 'the post catches between the two low defenders' (O5 open >= 0.7 m)",
+   "pass": true,
+   "info": "0.96 m"
+  },
+  {
+   "play": "e2al8-c6-a-short",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al8-c6-a-short",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c6-a-short",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al8-c6-a-short",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al8-c6-a-short",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al8-c6-a-short",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al8-c6-a-short",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al8-c6-a-short",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c6-a-short",
+   "check": "3-2 zone: both low defenders stay low (step-up to 4.4 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c6-a-short",
+   "check": "3-2 zone: a defender always near the rim (<= 2.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c6-a-short",
+   "check": "claim 'short corner open behind the closeout' (O4 open >= 1.5 m)",
+   "pass": true,
+   "info": "1.95 m"
+  },
+  {
+   "play": "e2al8-c6-b-wing",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al8-c6-b-wing",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c6-b-wing",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al8-c6-b-wing",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al8-c6-b-wing",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al8-c6-b-wing",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al8-c6-b-wing",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al8-c6-b-wing",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c6-b-wing",
+   "check": "3-2 zone: both low defenders stay low (step-up to 4.4 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c6-b-wing",
+   "check": "3-2 zone: a defender always near the rim (<= 2.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c6-b-wing",
+   "check": "claim 'wing open after the help' (O2 open >= 1.6 m)",
+   "pass": true,
+   "info": "1.82 m"
+  },
+  {
+   "play": "e2al8-c6-c-reverse",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al8-c6-c-reverse",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c6-c-reverse",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al8-c6-c-reverse",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al8-c6-c-reverse",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al8-c6-c-reverse",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al8-c6-c-reverse",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al8-c6-c-reverse",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c6-c-reverse",
+   "check": "3-2 zone: both low defenders stay low (step-up to 4.4 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c6-c-reverse",
+   "check": "3-2 zone: a defender always near the rim (<= 2.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c6-c-reverse",
+   "check": "claim 'the weak side is empty after the shift' (O5 open >= 1.8 m)",
+   "pass": true,
+   "info": "2.43 m"
+  },
+  {
+   "play": "e2al8-c7-deny",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al8-c7-deny",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c7-deny",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al8-c7-deny",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al8-c7-deny",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al8-c7-deny",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al8-c7-deny",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al8-c7-deny",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c7-deny",
+   "check": "3-2 zone: both low defenders stay low (step-up to 4.4 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c7-deny",
+   "check": "3-2 zone: a defender always near the rim (<= 2.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c7-deny",
+   "check": "claim 'the top defender left the perimeter' (O1 open >= 1.8 m)",
+   "pass": true,
+   "info": "1.98 m"
+  },
+  {
+   "play": "e2al8-c7-r1",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al8-c7-r1",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c7-r1",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al8-c7-r1",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al8-c7-r1",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al8-c7-r1",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al8-c7-r1",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al8-c7-r1",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c7-r1",
+   "check": "3-2 zone: both low defenders stay low (step-up to 4.4 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c7-r1",
+   "check": "3-2 zone: a defender always near the rim (<= 2.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c7-r1",
+   "check": "claim 'the baseline behind the step-up' (O3 open >= 1.1 m)",
+   "pass": true,
+   "info": "3.04 m"
+  },
+  {
+   "play": "e2al8-c7-r2",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al8-c7-r2",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c7-r2",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al8-c7-r2",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al8-c7-r2",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al8-c7-r2",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al8-c7-r2",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al8-c7-r2",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c7-r2",
+   "check": "3-2 zone: both low defenders stay low (step-up to 4.4 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c7-r2",
+   "check": "3-2 zone: a defender always near the rim (<= 2.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c7-r2",
+   "check": "claim 'the dig leaves the shooter' (O2 open >= 1.6 m)",
+   "pass": true,
+   "info": "1.64 m"
+  },
+  {
+   "play": "e2al8-c7-r3",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al8-c7-r3",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c7-r3",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al8-c7-r3",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al8-c7-r3",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al8-c7-r3",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al8-c7-r3",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al8-c7-r3",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c7-r3",
+   "check": "3-2 zone: both low defenders stay low (step-up to 4.4 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c7-r3",
+   "check": "3-2 zone: a defender always near the rim (<= 2.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c7-r3",
+   "check": "claim 'nobody comes: attack the space' (O5 open >= 1.6 m)",
+   "pass": true,
+   "info": "1.72 m"
+  },
+  {
+   "play": "e2al8-c8-late",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al8-c8-late",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c8-late",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al8-c8-late",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al8-c8-late",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al8-c8-late",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al8-c8-late",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al8-c8-late",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c8-late",
+   "check": "3-2 zone: both low defenders stay low (step-up to 4.4 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c8-late",
+   "check": "3-2 zone: a defender always near the rim (<= 2.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c8-skip",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al8-c8-skip",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c8-skip",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al8-c8-skip",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al8-c8-skip",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al8-c8-skip",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al8-c8-skip",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al8-c8-skip",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c8-skip",
+   "check": "3-2 zone: both low defenders stay low (step-up to 4.4 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c8-skip",
+   "check": "3-2 zone: a defender always near the rim (<= 2.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c8-skip",
+   "check": "claim 'the skip makes the weak wing close out a long way' (O5 open >= 1.5 m)",
+   "pass": true,
+   "info": "1.60 m"
+  },
+  {
+   "play": "e2al8-c8-skip",
+   "check": "claim 'move it again: open shot' (O1 open >= 1.6 m)",
+   "pass": true,
+   "info": "2.21 m"
+  },
+  {
+   "play": "e2al8-c9-congest",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al8-c9-congest",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c9-congest",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al8-c9-congest",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al8-c9-congest",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al8-c9-congest",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al8-c9-congest",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al8-c9-congest",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c9-congest",
+   "check": "3-2 zone: both low defenders stay low (step-up to 4.4 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c9-congest",
+   "check": "3-2 zone: a defender always near the rim (<= 2.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c9-early",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al8-c9-early",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c9-early",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al8-c9-early",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al8-c9-early",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al8-c9-early",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al8-c9-early",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al8-c9-early",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c9-early",
+   "check": "3-2 zone: both low defenders stay low (step-up to 4.4 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c9-early",
+   "check": "3-2 zone: a defender always near the rim (<= 2.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c9-forced",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al8-c9-forced",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c9-forced",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al8-c9-forced",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al8-c9-forced",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al8-c9-forced",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al8-c9-forced",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al8-c9-forced",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c9-forced",
+   "check": "3-2 zone: both low defenders stay low (step-up to 4.4 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c9-forced",
+   "check": "3-2 zone: a defender always near the rim (<= 2.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c9-nothreat",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al8-c9-nothreat",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c9-nothreat",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al8-c9-nothreat",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al8-c9-nothreat",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al8-c9-nothreat",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al8-c9-nothreat",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al8-c9-nothreat",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c9-nothreat",
+   "check": "3-2 zone: both low defenders stay low (step-up to 4.4 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-c9-nothreat",
+   "check": "3-2 zone: a defender always near the rim (<= 2.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-g1",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al8-g1",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-g1",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al8-g1",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al8-g1",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al8-g1",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al8-g1",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al8-g1",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-g1",
+   "check": "3-2 zone: both low defenders stay low (step-up to 4.4 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-g1",
+   "check": "3-2 zone: a defender always near the rim (<= 2.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-g1",
+   "check": "claim 'the post seals the late defender' (O5 open >= 0.65 m)",
+   "pass": true,
+   "info": "0.85 m"
+  },
+  {
+   "play": "e2al8-g2",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al8-g2",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-g2",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al8-g2",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al8-g2",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al8-g2",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al8-g2",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al8-g2",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-g2",
+   "check": "3-2 zone: both low defenders stay low (step-up to 4.4 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-g2",
+   "check": "3-2 zone: a defender always near the rim (<= 2.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-g2",
+   "check": "claim 'reversal beats the shift' (O5 open >= 1.5 m)",
+   "pass": true,
+   "info": "1.77 m"
+  },
+  {
+   "play": "e2al8-g3",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al8-g3",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-g3",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al8-g3",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al8-g3",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al8-g3",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al8-g3",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al8-g3",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-g3",
+   "check": "3-2 zone: both low defenders stay low (step-up to 4.4 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-g3",
+   "check": "3-2 zone: a defender always near the rim (<= 2.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al8-g3",
+   "check": "claim 'the cutter behind the step-up' (O4 open >= 1.1 m)",
+   "pass": true,
+   "info": "3.22 m"
+  }
+ ]
+}
