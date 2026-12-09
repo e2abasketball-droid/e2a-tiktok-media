@@ -25,3 +25,6 @@ Tactical3D engine as is and adds one composition (`E2ALearn`, registered additiv
 3. `_voice.py` (pauses) → `_gen-*.py` → stills of every chapter → fix.
 4. `_audio.sh` → `_render.sh` → concat + mux → QC (loudness, silencedetect, frames, contact sheet) → thumbnail → SRT.
 5. Deliver to `/mnt/project-files/E2A_LEARN/<ID>_<SLUG>/`. Never publish without an explicit owner order.
+
+## Calidad (9 dic 2026)
+Reglas de balón, táctica y edición con sus auditorías y opciones opt-in: [QUALITY_RULES.md](QUALITY_RULES.md).

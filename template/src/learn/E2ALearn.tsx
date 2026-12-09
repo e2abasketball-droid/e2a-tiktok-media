@@ -27,6 +27,10 @@ export type LearnItem = Timed &
     | {type: 'point'; heading: string; items: Pt[]; side?: 'right' | 'left'}
     | {type: 'caption'; text: string; tone?: 'gold' | 'white' | 'red'; sub?: string}
     | {type: 'badge'; text: string; tone?: 'gold' | 'white' | 'red'}
+    /** Common Mistakes verdict (9 Dec, owner review of E2AL-002): a 2-3 word stamp when a mistake or its correct version
+     *  starts ("MISTAKE #3", "THE RIGHT WAY"); big at the top for `hold` s, then it settles into the top-right badge
+     *  for the rest of the clip. Red = mistake, gold = correct. Reusable in any Learn "wrong, then right" section. */
+    | {type: 'verdict'; kind: 'mistake' | 'correct'; label: string; hold?: number}
     | {type: 'summary'; heading: string; items: Pt[]}
     | {type: 'outro'; line1: string; line2: string}
     /** labels (2026-12-08 E2AL-003, opt-in): [offense, defense]; default = the E2AL-001 zone labels */
@@ -155,6 +159,46 @@ const Badge: React.FC<{s: Extract<LearnItem, {type: 'badge'}>; age: number; dur:
   );
 };
 
+const Verdict: React.FC<{s: Extract<LearnItem, {type: 'verdict'}>; age: number; dur: number}> = ({s, age, dur}) => {
+  const bad = s.kind === 'mistake';
+  const c = bad ? RED : GOLD;
+  const hold = Math.min(s.hold ?? 1.5, Math.max(0.6, dur - 0.8));
+  const out = clamp((dur - age) / 0.3);
+  // big stamp: wipe + settle in 0.3 s, holds, then lifts and shrinks away while the compact badge takes its place
+  const inU = easeOut(age / 0.3);
+  const leave = easeOut((age - hold) / 0.35);
+  const bigO = Math.min(clamp(age / 0.12), 1 - leave) * out;
+  const icon = (size: number, col: string) => (
+    <svg width={size} height={size} viewBox="0 0 40 40" style={{display: 'block'}}>
+      {bad ? <path d="M11 11 L29 29 M29 11 L11 29" stroke={col} strokeWidth={6} strokeLinecap="square" />
+        : <path d="M9 21 L17 29 L32 12" stroke={col} strokeWidth={6} strokeLinecap="square" fill="none" />}
+    </svg>
+  );
+  const smallU = easeOut((age - hold - 0.1) / 0.35);
+  return (
+    <>
+      {bigO > 0.001 && (
+        <div style={{position: 'absolute', left: 0, right: 0, top: 118, display: 'flex', justifyContent: 'center', opacity: bigO,
+          transform: `translateY(${-leave * 40}px) scale(${(1.1 - 0.1 * inU) * (1 - 0.25 * leave)})`}}>
+          <div style={{display: 'flex', alignItems: 'stretch', boxShadow: '0 10px 40px rgba(0,0,0,0.45)',
+            clipPath: `inset(0 ${(1 - inU) * 100}% 0 0)`}}>
+            <div style={{background: c, width: 104, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>{icon(58, bad ? WHITE : NAVY)}</div>
+            <div style={{background: `rgba(${NAVY_RGB},0.94)`, borderTop: `3px solid ${c}`, borderBottom: `3px solid ${c}`, padding: '20px 40px 14px',
+              font: `400 76px/1 ${ANTON}`, color: WHITE, letterSpacing: 3}}>{s.label}</div>
+          </div>
+        </div>
+      )}
+      {smallU > 0.001 && (
+        <div style={{position: 'absolute', right: 64, top: 54, opacity: smallU * out, transform: `translateY(${(1 - smallU) * -10}px)`,
+          display: 'flex', alignItems: 'center', gap: 12, background: `rgba(${NAVY_RGB},0.9)`, padding: '10px 20px 8px 12px', border: `2px solid ${c}`}}>
+          <div style={{background: c, width: 30, height: 30, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>{icon(22, bad ? WHITE : NAVY)}</div>
+          <div style={{font: `400 30px/1 ${ANTON}`, letterSpacing: 2, color: WHITE}}>{s.label}</div>
+        </div>
+      )}
+    </>
+  );
+};
+
 const Summary: React.FC<{s: Extract<LearnItem, {type: 'summary'}>; t: number; age: number; dur: number}> = ({s, t, age, dur}) => {
   const o = fade(age, dur, 0.5, 0.5);
   return (
@@ -250,7 +294,7 @@ export const LearnLayer: React.FC<{items: LearnItem[]}> = ({items}) => {
   const {fps} = useVideoConfig();
   const t = frame / fps;
   // draw order: in-court graphics first, full-screen cards last
-  const rank: Record<string, number> = {progress: 0, bug: 1, legend: 1, tag: 2, badge: 2, point: 3, caption: 3, summary: 4, chapter: 5, intro: 6, outro: 7, thumb: 8};
+  const rank: Record<string, number> = {progress: 0, bug: 1, legend: 1, tag: 2, badge: 2, verdict: 3, point: 3, caption: 3, summary: 4, chapter: 5, intro: 6, outro: 7, thumb: 8};
   const live = items
     .filter((s) => t >= s.from && t < s.to)
     .sort((a, b) => rank[a.type] - rank[b.type]);
@@ -265,6 +309,7 @@ export const LearnLayer: React.FC<{items: LearnItem[]}> = ({items}) => {
           case 'point': return <Point key={i} s={s} t={t} age={age} dur={dur} />;
           case 'caption': return <Caption key={i} s={s} age={age} dur={dur} />;
           case 'badge': return <Badge key={i} s={s} age={age} dur={dur} />;
+          case 'verdict': return <Verdict key={i} s={s} age={age} dur={dur} />;
           case 'summary': return <Summary key={i} s={s} t={t} age={age} dur={dur} />;
           case 'outro': return <Outro key={i} s={s} age={age} />;
           case 'legend': return <Legend key={i} age={age} dur={dur} labels={s.labels} />;

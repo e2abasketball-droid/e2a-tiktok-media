@@ -15,6 +15,7 @@ import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', '..', 'lib'))
 from mankit import MPlay, r3  # noqa: E402
+from playkit import SECURE_CATCH, PLAYS_DIR as PLAYS  # noqa: E402
 
 ALL = {}
 START_OFF = {'O1': (0.0, 9.0), 'O2': (-1.6, 2.6), 'O3': (6.6, 1.3), 'O4': (-6.6, 1.3), 'O5': (2.0, 6.4)}
@@ -24,7 +25,11 @@ START_DEF = {'X1': (0.0, 8.15), 'X2': (-2.0, 3.6), 'X3': (5.5, 2.2), 'X4': (-4.6
 def reg(p, end=None, **meta):
     p.finish(end=end)
     ALL[p.pid] = {'title': p.title, 'duration': p.END, 'marks': p.marks, **meta}
-    p.write()
+    d = p.write()
+    h0 = getattr(p, 'ball_hand0', None)
+    if h0:  # V2: protecting hand of the first dribble set by hand (ballhandling_audit HAND)
+        d['ball'][0]['hand'] = h0
+        json.dump(d, open(os.path.join(PLAYS, p.pid + '.json'), 'w'), indent=1)
     return p
 
 
@@ -34,6 +39,8 @@ def T_(p, pid, T, pts):
 
 def new(pid, title, T=0.0, start_off=None, start_def=None):
     p = MPlay(pid, title)
+    p.shot_ready = True
+    p.secure_catch = SECURE_CATCH  # V2 (owner review 9 Dec): no dribble on the catch frame, runners keep their speed
     p.start(dict(start_off or START_OFF), dict(start_def or START_DEF))
     return p
 
@@ -73,7 +80,8 @@ def roll_start(p, T=0.0):
 def pop(p, T=0.0, t0=2.05):
     """O2 relocates to the left slot behind the arc (feet behind the line), turns to the ball"""
     d = t0 - 2.05
-    T_(p, 'O2', T, [(2.4 + d, (0.85, 5.75)), (2.7 + d, (0.4, 6.5)), (3.0 + d, (-0.35, 7.4)), (3.3 + d, (-1.05, 8.1)), (3.6 + d, (-1.5, 8.38))])
+    # V2 (owner review 2:26): he ARRIVES and is set (feet behind the line, turned to the rim) ~0.2 s before the catch
+    T_(p, 'O2', T, [(2.35 + d, (0.9, 5.8)), (2.65 + d, (0.3, 6.7)), (2.95 + d, (-0.5, 7.6)), (3.2 + d, (-1.1, 8.1)), (3.4 + d, (-1.4, 8.33)), (3.6 + d, (-1.5, 8.38))])
     p.mark('pop', T + t0)
 
 
@@ -99,7 +107,7 @@ def read1(pid='e2al3-r1', T=0.0, title='E2AL-003 read 1: X2 stays home, nobody t
     pop(p, T); x2_home(p, T)
     corners(p, T)
     p.dribble_to(T + 2.55)
-    c = p.pass_('O1', 'O5', T + 2.55, style='overhead', lead=True, fl=0.62, arc=2.9, mark='p_roll')
+    c = p.pass_('O1', 'O5', T + 2.55, style='overhead', lead=True, fl=0.72, arc=3.0, mark='p_roll')
     p.layup('O5', c, finish=(-0.6, 1.4))
     p.claim(type='open', player='O5', at='p_roll_c', min=1.3, says='nobody takes the roll')
     return reg(p, read=1)
@@ -117,10 +125,10 @@ def read2(pid='e2al3-r2', T=0.0, title='E2AL-003 read 2: X2 leaves to stop the r
     p.act('X5', {'type': 'closeout', 'face': 'O2', 'from': T + 3.85, 'to': T + 4.5})
     pop(p, T)
     corners(p, T)
-    p.dribble_to(T + 3.05)
-    c = p.pass_('O1', 'O2', T + 3.05, style='chest', mark='p_pop')
-    p.hold_to(r3(c + 0.5))
-    p.shot('O2', r3(c + 0.5), three=True)
+    p.dribble_to(T + 3.35)
+    c = p.pass_('O1', 'O2', T + 3.35, style='chest', fl=0.5, mark='p_pop')
+    p.hold_to(r3(c + 0.45))
+    p.shot('O2', r3(c + 0.45), three=True)
     p.claim(type='open', player='O2', at='p_pop_c', min=2.0, says='the back screener is open on the pop')
     return reg(p, read=2)
 
@@ -204,26 +212,32 @@ def c3_late():
 
 # ------------------------------------------------------------------------------------------------ CHAPTER 5: coverages
 def c5_drop():
-    dfn = dict(START_DEF, X5=(1.0, 4.6), X2=(-1.6, 3.7))
-    p = new('e2al3-c5-drop', 'E2AL-003 ch5: deep drop, the back screen pins X5 where he wants to stand, roller catches in front of the rim', start_def=dfn)
+    """V2 (owner review 2:54): X5 sits in the deep drop in the middle of the lane; O2 comes across from the weak block and
+    sets the back screen on X5's RIM side, so X5 is trapped above the screen. O5 rolls down the LEFT half of the lane
+    (>= 1.4 m from the screen), and O1 lobs the ball over the pinned pair into the space behind the screener's back.
+    O2 / X2 stay on the right of the lane, the left of the paint is empty for the finish."""
+    dfn = dict(START_DEF, X5=(0.6, 5.2), X2=(-1.95, 1.95))
+    p = new('e2al3-c5-drop', 'E2AL-003 ch5: deep drop, the back screen traps X5 above it, lob behind the screener, roller finishes', start_def=dfn)
     ballscreen(p)
-    T_(p, 'O2', 0, [(0.20, (-1.58, 2.66)), (0.70, (-1.0, 3.0)), (1.20, (-0.1, 3.5)), (1.45, (0.38, 3.8)), (1.70, (0.6, 3.95)), (3.6, (0.6, 3.95))])
-    p.screen('O2', 'X5', 1.70, 3.6, contact=1.95, kind='back')
-    T_(p, 'X2', 0, [(0.4, (-1.6, 3.75)), (1.2, (-1.35, 3.85)), (1.7, (-1.3, 3.8))])
-    T_(p, 'X5', 0, [(0.6, (1.05, 4.65)), (1.4, (1.0, 4.7)), (1.95, (0.95, 4.55)), (2.4, (1.2, 4.45)), (2.8, (1.35, 3.7)), (3.2, (0.85, 2.95)), (3.5, (0.45, 2.6))])
-    T_(p, 'O5', 0, [(1.58, (0.62, 7.86)), (1.80, (0.25, 7.4)), (2.10, (-0.1, 6.45)), (2.45, (-0.25, 5.35)), (2.8, (-0.3, 4.45)), (3.15, (-0.35, 3.7)), (3.45, (-0.4, 3.2))])
+    T_(p, 'O2', 0, [(0.25, (-1.45, 2.75)), (0.7, (-0.75, 3.25)), (1.15, (0.1, 3.85)), (1.45, (0.5, 4.2)), (1.70, (0.62, 4.3)), (3.5, (0.62, 4.3)),
+                    (3.9, (1.3, 4.0)), (4.4, (2.4, 3.5)), (4.8, (2.9, 3.3))])
+    p.screen('O2', 'X5', 1.70, 3.5, contact=1.95, kind='back')
+    T_(p, 'X2', 0, [(0.3, (-1.55, 2.15)), (0.8, (-0.55, 2.6)), (1.3, (0.55, 3.2)), (1.75, (1.25, 3.8)), (3.6, (1.3, 3.75)), (4.1, (1.3, 3.2)), (4.6, (1.6, 2.9))])
+    T_(p, 'X5', 0, [(0.6, (0.6, 5.25)), (1.4, (0.6, 5.2)), (1.95, (0.62, 5.05)), (2.4, (0.7, 5.15)), (2.9, (0.6, 5.35)), (3.3, (0.0, 4.95)),
+                    (3.7, (-0.3, 4.05)), (4.1, (-0.4, 3.25))])
+    p.act('X5', {'type': 'bump', 'from': 1.91, 'to': 2.3})
+    T_(p, 'O5', 0, [(1.58, (0.62, 7.86)), (1.80, (0.25, 7.4)), (2.10, (-0.3, 6.62)), (2.45, (-0.75, 5.65)), (2.8, (-0.95, 4.65)), (3.15, (-0.9, 3.75)),
+                    (3.45, (-0.8, 3.2))])
     p.roll('O5', 1.42, 3.0)
     T_(p, 'O1', 0, [(1.95, (2.85, 7.3)), (2.3, (3.0, 6.8)), (2.6, (3.05, 6.6))])
     T_(p, 'X1', 0, [(1.95, (2.05, 8.45)), (2.3, (2.6, 7.7)), (2.7, (2.85, 7.35))])
-    T_(p, 'O2', 0, [(4.1, (1.5, 3.45)), (4.6, (2.5, 3.2))])
-    T_(p, 'X2', 0, [(3.4, (-1.3, 3.85)), (4.2, (-0.9, 3.6))])
     corners(p)
     p.mark('roll', 1.40)
     p.mark('open', 2.3)
     p.dribble_to(2.55)
-    c = p.pass_('O1', 'O5', 2.55, style='bounce', lead=True, mark='p_roll')
-    p.layup('O5', c, finish=(-0.6, 1.4))
-    p.claim(type='open', player='O5', at='p_roll_c', min=0.85, says='roller catches in front of the rim')
+    c = p.pass_('O1', 'O5', 2.55, style='overhead', lead=True, fl=0.78, arc=3.3, mark='p_roll')
+    p.layup('O5', c, finish=(-0.5, 1.45))
+    p.claim(type='open', player='O5', at='p_roll_c', min=1.3, says='lob behind the screener, X5 trapped above the screen')
     return reg(p)
 
 
@@ -260,9 +274,9 @@ def c5_switch(pid='e2al3-c5-switch', T=0.0, pre=None):
 def c5_slip():
     p = new('e2al3-c5-slip', 'E2AL-003 ch5: early switch, the screener slips before contact and dives')
     T_(p, 'O5', 0, [(0.30, (1.7, 6.8)), (0.60, (1.25, 7.5)), (0.85, (1.0, 7.72)), (1.1, (0.7, 7.3)), (1.4, (0.35, 6.35)), (1.75, (0.05, 5.0)),
-                    (2.1, (-0.15, 3.75)), (2.45, (-0.3, 2.6))])
+                    (2.1, (-0.12, 3.85)), (2.45, (-0.25, 2.95))])
     p.roll('O5', 0.85, 2.0)
-    T_(p, 'X5', 0, [(0.5, (1.95, 6.3)), (0.9, (2.15, 7.4)), (1.2, (1.75, 8.3)), (1.6, (1.2, 8.45))])
+    T_(p, 'X5', 0, [(0.5, (1.95, 6.3)), (0.9, (2.15, 7.4)), (1.2, (1.8, 8.3)), (1.6, (1.35, 8.55))])
     T_(p, 'X1', 0, [(0.4, (-0.1, 8.2)), (0.9, (0.3, 8.1)), (1.2, (0.15, 7.55)), (1.6, (1.1, 6.9)), (2.0, (0.95, 5.6)), (2.4, (0.65, 4.6)), (2.75, (0.45, 4.2)), (3.2, (0.3, 3.2)), (3.7, (0.15, 2.6))])
     p.guard('X5', 'O1', 0.85); p.guard('X1', 'O5', 0.85)
     p.act('X5', {'type': 'call', 'from': 0.45, 'to': 0.8})
@@ -271,9 +285,11 @@ def c5_slip():
     T_(p, 'X2', 0, [(0.5, (-2.2, 3.5)), (1.0, (-3.0, 4.2)), (1.6, (-3.6, 5.2)), (2.0, (-3.8, 5.6))])
     corners(p, 0, t=2.0)
     p.mark('slip', 0.85)
-    p.dribble_to(1.3)
-    c = p.pass_('O1', 'O5', 1.3, style='bounce', lead=True, mark='p_slip')
-    p.layup('O5', c, finish=(-0.6, 1.4))
+    p.dribble_to(1.2)
+    p.hold_to(1.45)  # pick-up and load overhead
+    # V2 (owner review 3:17): lob over the switch into the diver's run, caught above the head in front of the rim
+    c = p.pass_('O1', 'O5', 1.45, style='overhead', lead=True, fl=0.72, arc=3.3, mark='p_slip')
+    p.layup('O5', c, finish=(-0.55, 1.45))
     p.claim(type='open', player='O5', at='p_slip_c', min=0.9, says='the slip beats the switch')
     return reg(p)
 
@@ -287,12 +303,14 @@ def hedge(p, T=0.0):
     T_(p, 'X1', T, [(0.38, (-0.24, 8.22)), (0.80, (-0.1, 8.3)), (1.10, (0.32, 8.52)), (1.32, (0.48, 8.7)), (1.6, (0.95, 9.4)), (1.95, (1.85, 10.15)),
                     (2.3, (2.4, 10.45)), (2.6, (2.3, 10.25))])
     T_(p, 'X5', T, [(0.5, (1.6, 6.4)), (0.9, (1.75, 7.45)), (1.25, (1.95, 8.45)), (1.55, (2.1, 8.9)), (1.8, (2.12, 8.98)), (2.1, (1.95, 8.55)),
-                    (2.4, (1.6, 7.65)), (2.7, (1.95, 7.1)), (3.05, (1.85, 6.5)), (3.4, (1.5, 5.9)), (3.7, (1.2, 5.4)), (4.0, (1.0, 5.15))])
+                    (2.4, (1.85, 7.65)), (2.6, (1.95, 7.4)), (2.85, (2.45, 7.2)), (3.1, (2.6, 6.6)), (3.4, (2.45, 6.1)), (3.7, (2.25, 5.8)), (4.0, (2.0, 5.5))])
     p.act('X5', {'type': 'blitz', 'face': 'O1', 'from': T + 1.15, 'to': T + 1.75})
-    T_(p, 'O5', T, [(1.7, (0.6, 7.65)), (2.0, (0.3, 6.85)), (2.3, (0.08, 6.2)), (2.6, (-0.03, 5.88)), (2.85, (-0.08, 5.75))])
+    # V2 (owner review 3:26): the short roll stays on the RIGHT half (x ~0.75), away from the weak-side help
+    T_(p, 'O5', T, [(1.7, (0.55, 7.62)), (2.0, (0.3, 6.9)), (2.3, (0.45, 6.25)), (2.6, (0.7, 5.85)), (2.85, (0.76, 5.75))])
     p.roll('O5', T + 1.42, T + 2.4)
-    T_(p, 'O2', T, [(0.5, (-1.2, 3.4)), (1.0, (-0.35, 4.75)), (1.45, (0.65, 6.05)), (1.85, (1.2, 6.7)), (2.0, (1.25, 6.8)), (2.6, (1.25, 6.8))])
-    p.screen('O2', 'X5', T + 2.0, T + 2.6, contact=T + 2.4, kind='back')
+    # V2: the back screen is set low on X5's recovery line (right of the lane), off the lob's flight and >= 1.4 m from the roll
+    T_(p, 'O2', T, [(0.5, (-1.2, 3.4)), (1.0, (0.0, 4.6)), (1.45, (1.2, 5.8)), (1.8, (1.72, 6.38)), (2.1, (1.9, 6.6)), (2.85, (1.9, 6.6))])
+    p.screen('O2', 'X5', T + 2.1, T + 2.8, contact=T + 2.5, kind='back')
     p.mark('hedge', T + 1.15)
     p.mark('shortroll', T + 1.6)
 
@@ -300,14 +318,14 @@ def hedge(p, T=0.0):
 def c5_hedge():
     p = new('e2al3-c5-hedge', 'E2AL-003 ch5: hedge, pass behind it to the short roll, 4 v 3, the roller scores from the middle')
     hedge(p)
-    T_(p, 'O2', 0, [(3.0, (0.95, 7.4)), (3.35, (0.25, 8.05)), (3.7, (-0.8, 8.45)), (4.0, (-1.4, 8.45)), (4.3, (-1.6, 8.4))])
-    T_(p, 'X2', 0, [(0.6, (-1.75, 4.0)), (1.0, (-1.3, 4.3)), (1.8, (-1.25, 4.95)), (2.6, (-1.2, 5.1)), (3.2, (-1.3, 5.6)), (3.6, (-1.5, 6.4)), (4.0, (-1.6, 6.8))])
+    T_(p, 'O2', 0, [(3.25, (1.6, 6.92)), (3.5, (0.95, 7.5)), (3.8, (0.0, 8.15)), (4.15, (-0.9, 8.42)), (4.5, (-1.4, 8.42)), (4.8, (-1.55, 8.4))])
+    T_(p, 'X2', 0, [(0.6, (-1.75, 4.0)), (1.0, (-1.45, 4.3)), (1.8, (-1.55, 4.95)), (2.6, (-1.7, 5.15)), (3.2, (-1.85, 5.65)), (3.6, (-1.95, 6.4)), (4.0, (-1.95, 6.8))])
     corners(p, 0, t=3.0)
     p.dribble_to(2.05)
-    c = p.pass_('O1', 'O5', 2.05, style='overhead', fl=0.62, arc=2.9, mark='p_short')
-    T_(p, 'O5', 0, [(3.2, (-0.15, 4.55)), (3.45, (-0.15, 4.4))])
-    p.dribble_to(3.3)
-    p.shot('O5', 3.6, three=False)
+    c = p.pass_('O1', 'O5', 2.05, style='overhead', fl=0.62, arc=3.4, mark='p_short')
+    T_(p, 'O5', 0, [(3.0, (0.8, 5.55)), (3.35, (0.88, 4.7)), (3.5, (0.9, 4.55))])
+    p.dribble_to(3.35, hand=-1)  # left hand: X5 recovers on his right
+    p.shot('O5', 3.65, three=False)
     p.claim(type='open', player='O5', at='p_short_c', min=1.2, says='short-roll catch in the middle, 4 v 3')
     return reg(p)
 
@@ -348,7 +366,7 @@ def m_angle():
                     (2.3, (2.65, 7.1)), (2.6, (2.7, 6.95))])
     T_(p, 'O5', 0, [(1.75, (0.9, 7.25)), (2.1, (0.45, 6.3)), (2.5, (0.05, 5.15)), (2.85, (-0.1, 4.6)), (3.1, (-0.12, 4.5))])
     T_(p, 'X5', 0, [(0.55, (1.48, 5.75)), (1.4, (1.6, 5.9)), (1.9, (1.25, 5.3)), (2.4, (0.75, 4.5))])
-    p.dribble_to(3.4)
+    p.dribble_to(3.4, hand='engine')  # X1 goes over and turns in front: a handed dribble whips with the body
     p.mark('noangle', 1.0)
     return reg(p, end=3.6)
 
@@ -390,11 +408,12 @@ def m_predetermine():
     T_(p, 'X1', 0, [(1.95, (2.05, 8.45)), (2.3, (2.72, 7.95)), (2.7, (3.05, 7.58)), (3.0, (3.2, 7.35))])
     T_(p, 'O5', 0, [(2.45, (-0.72, 5.45)), (2.8, (-0.86, 4.98)), (3.1, (-0.95, 4.95))])
     T_(p, 'X2', 0, [(1.95, (0.4, 4.75)), (2.3, (0.05, 4.65)), (2.7, (-0.3, 4.5)), (3.1, (-0.45, 4.35))])
-    T_(p, 'X5', 0, [(2.1, (1.5, 5.85)), (2.45, (1.6, 5.5)), (2.9, (0.95, 5.15)), (3.3, (0.4, 5.15))])
+    T_(p, 'X5', 0, [(2.1, (1.5, 5.85)), (2.45, (1.65, 5.9)), (2.9, (1.45, 6.05)), (3.3, (0.9, 5.95))])
     pop(p)
     corners(p)
     p.dribble_to(2.6)
-    c = p.pass_('O1', 'O5', 2.6, style='bounce', mark='p_bad')
+    # V2: the forced pass is INTERCEPTED by the help (X2 steps into the lane and catches it): no ball through a body
+    c = p.pass_('O1', 'X2', 2.6, style='chest', mark='p_bad')
     p.hold_to(4.2)
     p.mark('help', 2.3)
     return reg(p, end=4.3)
@@ -439,6 +458,8 @@ def pre(pid, title):
     """2.6 s of game flow before the action: O1 brings the ball up, O3 fills the corner, O2 cuts to the weak block,
     O5 comes up from the block to his screening spot. Every defender stays with his man."""
     p = MPlay(pid, title)
+    p.secure_catch = SECURE_CATCH
+    p.shot_ready = True
     p.start(dict(PRE_OFF), dict(PRE_DEF))
     T_(p, 'O1', 0, [(0.8, (-1.0, 11.4)), (1.7, (-0.45, 10.0)), (2.6, (0.0, 9.0))])
     T_(p, 'X1', 0, [(0.8, (-0.85, 10.5)), (1.7, (-0.35, 9.1)), (2.6, (0.0, 8.15))])
@@ -466,10 +487,10 @@ def g1():
     pop(p, T)
     corners(p, T)
     p.mark('tag', T + 1.95)
-    p.dribble_to(T + 3.05)
-    c = p.pass_('O1', 'O2', T + 3.05, style='chest', mark='p_pop')
-    p.hold_to(r3(c + 0.5))
-    p.shot('O2', r3(c + 0.5), three=True)
+    p.dribble_to(T + 3.35)
+    c = p.pass_('O1', 'O2', T + 3.35, style='chest', fl=0.5, mark='p_pop')
+    p.hold_to(r3(c + 0.45))
+    p.shot('O2', r3(c + 0.45), three=True)
     p.claim(type='open', player='O2', at='p_pop_c', min=2.0, says='O2 open on the pop')
     return reg(p, game=1)
 
@@ -484,18 +505,19 @@ def g3():
     p = pre('e2al3-g3', 'E2AL-003 ch8 possession 3 (hedge): short roll, the weak-side defender steps up, kick to the corner three')
     T = TP
     hedge(p, T)
-    T_(p, 'O2', T, [(3.0, (0.95, 7.4)), (3.35, (0.25, 8.05)), (3.7, (-0.8, 8.45)), (4.0, (-1.4, 8.45)), (4.3, (-1.6, 8.4))])
-    T_(p, 'X2', T, [(0.6, (-1.75, 4.0)), (1.0, (-1.3, 4.3)), (1.8, (-1.25, 4.95)), (2.6, (-1.2, 5.2)), (3.1, (-0.9, 6.4)), (3.6, (-1.0, 7.4)), (4.0, (-1.2, 7.7))])
+    T_(p, 'O2', T, [(3.25, (1.6, 6.92)), (3.5, (0.95, 7.5)), (3.8, (0.0, 8.15)), (4.15, (-0.9, 8.42)), (4.5, (-1.4, 8.42)), (4.8, (-1.55, 8.4))])
+    T_(p, 'X2', T, [(0.6, (-1.75, 4.0)), (1.0, (-1.3, 4.3)), (1.8, (-1.35, 4.95)), (2.6, (-1.4, 5.3)), (3.1, (-1.25, 6.4)), (3.6, (-1.1, 7.4)), (4.0, (-1.2, 7.7))])
     T_(p, 'X3', T, [(3.0, (5.2, 2.4))])
     # weak-side X4 steps up on the short roll, O4 is alone in the corner
-    T_(p, 'X4', T, [(2.45, (-4.45, 2.68)), (2.8, (-4.05, 2.82)), (3.1, (-3.2, 3.1)), (3.4, (-2.0, 3.5)), (3.65, (-0.95, 3.74)), (3.9, (-0.45, 3.78)), (4.15, (-0.6, 3.68)),
-                    (4.5, (-1.35, 3.38)), (4.8, (-2.6, 2.85)), (5.1, (-3.9, 2.35)), (5.4, (-4.85, 2.0)), (5.75, (-5.3, 1.84)), (6.05, (-5.42, 1.8))])
+    # V2: X4 steps up IN FRONT of the roller (rim side), >= 1.8 m from him; the kick goes over the top
+    T_(p, 'X4', T, [(2.45, (-4.45, 2.68)), (2.8, (-4.05, 2.82)), (3.1, (-3.0, 3.05)), (3.4, (-1.6, 3.35)), (3.65, (-0.75, 3.48)), (3.9, (-0.45, 3.5)), (4.15, (-0.7, 3.4)),
+                    (4.5, (-1.6, 3.1)), (4.8, (-2.8, 2.7)), (5.1, (-3.95, 2.3)), (5.4, (-4.85, 2.0)), (5.75, (-5.3, 1.84)), (6.05, (-5.42, 1.8))])
     p.act('X4', {'type': 'closeout', 'face': 'O4', 'from': T + 4.4, 'to': T + 5.0})
     p.dribble_to(T + 2.05)
-    c = p.pass_('O1', 'O5', T + 2.05, style='overhead', fl=0.62, arc=2.9, mark='p_short')
-    T_(p, 'O5', T, [(3.2, (-0.2, 4.95)), (3.45, (-0.22, 4.8))])
-    p.dribble_to(T + 3.25)
-    c2 = p.pass_('O5', 'O4', T + 3.5, style='chest', mark='p_corner')
+    c = p.pass_('O1', 'O5', T + 2.05, style='overhead', fl=0.62, arc=3.4, mark='p_short')
+    T_(p, 'O5', T, [(3.0, (0.8, 5.55)), (3.3, (0.86, 5.0)), (3.5, (0.88, 4.9))])
+    p.dribble_to(T + 3.3, hand=-1)
+    c2 = p.pass_('O5', 'O4', T + 3.5, style='overhead', arc=3.0, mark='p_corner')
     p.hold_to(r3(c2 + 0.45))
     p.shot('O4', r3(c2 + 0.45), three=True)
     p.mark('stepup', T + 3.25)
