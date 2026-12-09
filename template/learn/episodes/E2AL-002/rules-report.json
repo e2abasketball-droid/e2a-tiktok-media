@@ -126,7 +126,7 @@
    "play": "e2al2-c5-good",
    "check": "pressure on the ball at 4.3s (O3)",
    "pass": true,
-   "info": "1.07 m"
+   "info": "1.10 m"
   },
   {
    "play": "e2al2-c5-good",
@@ -138,7 +138,7 @@
    "play": "e2al2-c5-good",
    "check": "pressure on the ball at 6.3s (O1)",
    "pass": true,
-   "info": "1.70 m"
+   "info": "1.76 m"
   },
   {
    "play": "e2al2-c5-good",
@@ -162,7 +162,7 @@
    "play": "e2al2-m-hp-good",
    "check": "pressure on the ball at 4.8s (O1)",
    "pass": true,
-   "info": "1.70 m"
+   "info": "1.76 m"
   },
   {
    "play": "e2al2-m-hp-good",
@@ -348,7 +348,7 @@
    "play": "e2al2-full",
    "check": "p_sc_c+1.0: low-left meets the catch",
    "pass": true,
-   "info": "X3 0.91 m"
+   "info": "X3 1.11 m"
   },
   {
    "play": "e2al2-full",

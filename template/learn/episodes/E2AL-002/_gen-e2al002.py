@@ -528,10 +528,12 @@ def build(words, voice, music=None):
         add(f'07-m{i + 1}-bad', a, pb, RM(a, split, ptsb), [key(a, cm), key(split, cm)], markers(a, split) + passes(pb, 0, 99, a, split) + ovb(a, split))
         ptsg = [(split, sg)] + play_at(split + 0.1, sg, min(PL[pg]['duration'], sg + (b - split - 0.1) * 0.9), 0.9)
         add(f'07-m{i + 1}-good', split, pg, RM(split, b, ptsg), [key(split, cm), key(b, cm)], markers(split, b) + passes(pg, sg - 0.05, 99, split, b) + ovg(split, b))
-        item('badge', a + 0.05, split, text=f'MISTAKE {i + 1} / 7', tone='red')
-        item('caption', a + 0.1, split, text=lb, tone='red')
-        item('badge', split + 0.05, b, text='CORRECT')
-        item('caption', split + 0.1, b, text=lg)
+        # 9 Dec owner review: a 2-3 word verdict stamp opens every wrong and every right clip (reusable 'verdict' item);
+        # the description caption (bottom) comes in as the stamp lands
+        item('verdict', a + 0.02, split, kind='mistake', label=f'MISTAKE #{i + 1}', hold=1.4)
+        item('caption', a + 0.4, split, text=lb, tone='red')
+        item('verdict', split + 0.02, b, kind='correct', label='THE RIGHT WAY', hold=1.4)
+        item('caption', split + 0.4, b, text=lg)
 
     # ================================================================================== CH8 COMPLETE POSSESSION
     t0 = cut['ch8']
