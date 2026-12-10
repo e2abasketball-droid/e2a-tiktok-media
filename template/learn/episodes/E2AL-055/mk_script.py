@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""E2AL-055 script source -> script.json (one Nathaniel take, prompt <= 5,000 characters incl. tags).
+Press Break Using the Inbounder (offence; expands E2AL-006 diamond break, E2AL-011 2-2-1 break, E2AL-019 man-press break).
+FIBA throw-in rules: Official Basketball Rules Art. 17 (designated place, 1 m lateral limit, made-basket endline freedom,
+5 s, thrower may not touch the ball on court before another player), Art. 23 (a player out of bounds touching the ball),
+Art. 28 (8 s), Art. 33 (legal screen: stationary, inside his cylinder)."""
+import json, os
+C = 'calm, clear coaching tone'
+E = 'energetic, building intensity, clear'
+O = 'calm, confident, authoritative coaching tone'
+L = [
+ (O, "Press break using the inbounder. Most teams forget him after the first pass. The best teams use him."),
+ (C, "Chapter one. The forgotten offensive player."),
+ (C, "In E2A Learn six, eleven and nineteen, we broke three presses. Today, one player: the inbounder."),
+ (C, "Many inbounders stand still out of bounds, or drift behind the ball. Five attackers become four."),
+ (C, "This inbounder steps in at once, to a new angle. The receiver always has a way back."),
+ (C, "He sees the whole press in front of him."),
+ (C, "Chapter two. Initial inbound positioning."),
+ (C, "FIBA rules. After a violation or a foul, the throw-in is taken where the referee designates. The thrower may step back, but not move sideways more than one metre."),
+ (C, "After a made basket, it is different. He may take it from anywhere behind the endline, run along it, or pass to a teammate who is also behind it."),
+ (C, "Always: five seconds to release, no step onto the court before it, and no touching the ball again until another player has."),
+ (C, "After a basket, he runs the endline away from his defender, and changes the angle of the first pass."),
+ (C, "Then the key step. He enters the court before he can receive the ball back."),
+ (C, "Chapter three. Returning the ball to the inbounder."),
+ (C, "After the pass, he steps in a few metres behind the ball, slightly toward the middle."),
+ (C, "This is the safety outlet. When the trap starts to close, the receiver passes back before it closes."),
+ (C, "The return pass moves the pressure. The trappers turn, the front defender runs again."),
+ (C, "From the new angle, the middle and the weak side open. Eight seconds keep running: go back to go forward."),
+ (C, "Chapter four. The inbounder as a reversal player."),
+ (C, "He catches, and reverses it right away to the weak side. Eyes up before the catch."),
+ (C, "Against the diamond, the front defender chases and the far wing must sprint. The weak side attacks the gap."),
+ (C, "Against the two-two-one, the front line slides across together. Reverse before the slide arrives."),
+ (C, "If the reversal is denied, pivot and look to the middle. Never force it."),
+ (C, "Chapter five. The inbounder as a middle receiver."),
+ (C, "Sometimes the best space is not behind the ball, but in the gap behind the front line."),
+ (C, "When nobody guards the middle, the inbounder cuts into the gap and catches facing up the floor."),
+ (C, "But someone must replace him. A teammate rotates back as the new safety. Never leave the ball without a pass behind it."),
+ (C, "Chapter six. Give-and-go actions."),
+ (C, "He passes, then cuts hard up the floor, behind his defender."),
+ (C, "If the defender turns his head to the ball, the return pass is open, and the inbounder is already past the press."),
+ (C, "If the cut is denied, he keeps going and clears the middle. The ball handler reads the next window."),
+ (C, "Chapter seven. Using the inbounder as a screener."),
+ (C, "Once on the court, he can screen. Legally: stationary, arms and hips in."),
+ (C, "He screens the defender guarding the ball handler. The dribbler uses it, gets separation, and advances."),
+ (C, "Or he screens for another receiver, who cuts free to the middle. Then the inbounder pops back as the safety."),
+ (C, "Chapter eight. Attacking different pressing systems."),
+ (C, "Against the diamond, the first trap comes early. His first job is the safety outlet, then the reversal."),
+ (C, "Against the two-two-one, he becomes the reversal player, and sometimes the middle receiver."),
+ (C, "Against man-to-man, his defender often leaves him to help. He becomes the cutter and the screener."),
+ (C, "Same player, different job. Read the structure, then choose the role."),
+ (C, "Chapter nine. Common mistakes."),
+ (C, "Staying out of bounds after the pass. Step in at once."),
+ (C, "Following right behind the ball handler. Give an angle, not a shadow."),
+ (C, "Standing in a passing lane. Move out of it."),
+ (C, "Receiving without scanning. Look at the defense before the ball arrives."),
+ (C, "Forcing the return pass when it is covered. Find another window."),
+ (C, "No safety support. When the inbounder cuts, somebody replaces him."),
+ (C, "Illegal throw-in. Moving sideways more than one metre from the designated spot. The ball goes to the other team."),
+ (C, "Chapter ten. Complete game situations."),
+ (E, "Possession one, at game speed."),
+ (C, "Against the diamond. Back to the inbounder, now on the court, and straight across to the weak side. The press arrives late. Three on two."),
+ (E, "Possession two."),
+ (C, "Against the two-two-one. The inbounder steps into the middle gap and faces up. A teammate replaces him behind the ball. Pass ahead, layup."),
+ (E, "Possession three."),
+ (C, "Against man-to-man. The inbounder screens for the ball handler. Separation, up the floor, and the inbounder pops back as the outlet."),
+ (O, "The inbounder is the fifth attacker. Step in legally. Give a safe pass back. Reverse, fill the middle, cut, or screen. And always keep a pass behind the ball."),
+ (O, "Use all five players. E2A Learn. More than a game."),
+]
+s = {'id': 'E2AL-055', 'title': 'Press Break Using the Inbounder',
+     'note': 'E2A Learn 055. ONE continuous Nathaniel take (eleven_v4, no voice settings, prompt limit 5,000 characters). The edit generator finds each line by its index.',
+     'lines': [['tag:' + t, x] for t, x in L]}
+D = os.path.dirname(os.path.abspath(__file__))
+json.dump(s, open(os.path.join(D, 'script.json'), 'w'), indent=1, ensure_ascii=False)
