@@ -228,7 +228,7 @@ def build(words, voice, music=None):
          passes('mid-bad', 2.5, 5, g0 - 0.2, t1, WHITE) + [ring('X1', g0, W(0, 'broken.'), GOLD, 1.0), ring('X2', g0, W(0, 'broken.'), GOLD, 1.0),
                                                          space(*pos('mid-bad', 'O2', mb['middle_c']), W(0, 'broken.') + 0.2, W(0, 'decide'), 1.1, color=RED)],
          [pin('O1', 'THE TRAP', g0 + 0.1, W(0, 'broken.') - 0.1, 'white'), pin('O2', 'THE PRESS IS BROKEN', W(0, 'broken.'), W(0, 'decide') - 0.1, 'red')], maxv=1.0)
-    item('intro', 0, g0 + 1.6, kicker='E2A LEARN  ·  DEFENSE  ·  PRESS DEFENSE', title=['THE 1-2-1-1 PRESS', 'INTO HALF-COURT DEFENSE'],
+    item('intro', 0, g0 + 0.7, kicker='E2A LEARN  ·  DEFENSE  ·  PRESS DEFENSE', title=['THE 1-2-1-1 PRESS', 'INTO HALF-COURT DEFENSE'],
          sub='Two systems, one defense.', code='E2AL-059')
     item('caption', W(0, 'next'), t1 + 0.2, text='THE NEXT FOUR SECONDS')
 
@@ -379,12 +379,12 @@ def build(words, voice, music=None):
     item('caption', S(27), t1, text='CROSS-MATCHES')
     t0, t1 = t1, nxt(29)
     clip('05-keep', t0, t1, 'man', [(t0, mn['middle_c'] - 0.6 + (t0 - nxt(27))), (t1, mn['wing'] - 0.05)], hold(C_FRONT, t0, t1),
-         [ring('X2', t0, t1, GOLD, 1.05), ring('O2', t0, t1, WHITE, 1.0)], [pin('O2', 'BALL STILL ATTACKING', S(28), t1, 'white'), pin('X2', 'KEEP IT', S(28) + 0.3, t1, 'gold')], maxv=1.0)
+         [ring('X2', t0, t1, GOLD, 1.05), ring('O2', t0, t1, WHITE, 1.0)], [pin('O2', 'BALL STILL ATTACKING', S(28), W(28, 'ball') - 0.1, 'white'), pin('X2', 'KEEP THE CROSS-MATCH', W(28, 'ball'), t1, 'gold')], maxv=1.0)
     t0, t1 = t1, chcut(6)
     clip('05-switch', t0, t1, 'man', [(t0, mn['wing'] - 0.05), (W(29, 'call'), mn['wing_c'] + 0.2), (W(29, 'trade'), mn['switch'] + 0.3), (W(29, 'Both'), mn['home'] - 0.4),
                                       (t1, DUR['man'])],
          [key(t0, C_FRONT), key(t1, C_HALF)], passes('man', 8, 99, t0, t1, WHITE) + [ring('X4', W(29, 'call'), t1, GOLD, 1.05, True), ring('X2', W(29, 'call'), t1, GOLD, 1.05, True)],
-         [pin('O2', 'THE BALL STOPS', S(29), W(29, 'call') - 0.1, 'white'), call('X4', '"SWITCH!"', W(29, 'call'), t1), pin('X2', 'TRADE BACK', W(29, 'trade'), t1, 'gold')], maxv=1.12)
+         [pin('O2', 'THE BALL STOPS', S(29), W(29, 'call') - 0.1, 'white'), call('X4', '"SWITCH!"', W(29, 'call'), W(29, 'trade') - 0.1), pin('X2', 'TRADE BACK', W(29, 'trade'), t1, 'gold')], maxv=1.12)
     item('caption', W(29, 'Both'), t1 + 0.1, text='BOTH TALK BEFORE EITHER LEAVES')
 
     # =========================================================================================== CH6 NUMBERS
@@ -545,7 +545,7 @@ def build(words, voice, music=None):
     FOL2 = [(mn['middle'] - 0.5, C_FAR), (mn['push'] + 0.4, C_MID), (mn['slow'], C_FRONT)]
     A2 = [(None, mn['push']), (W(56, 'One'), mn['cross']), (W(56, 'stops.'), mn['stopped']), (W(56, 'switch'), mn['switch']), (W(56, 'home.'), mn['home'])]
     pins2 = [pin('X5', 'INSIDE OUT', S(56), W(56, 'One') - 0.1, 'gold'), pin('X2', 'CROSS-MATCH · HELD', W(56, 'One'), W(56, 'switch') - 0.1, 'gold'),
-             call('X4', '"SWITCH!"', W(56, 'switch'), 999), pin('X2', 'HOME', W(56, 'home.'), 999, 'gold')]
+             call('X4', '"SWITCH!"', W(56, 'switch'), W(56, 'home.') - 0.1), pin('X2', 'HOME', W(56, 'home.'), 999, 'gold')]
     game(2, 55, 'man', mn['middle'] - 0.5, 0, FOL2, C_HALF, 56, A2, pins2, passes('man', 2.5, 99, None, None, WHITE) + [ring('X2', W(56, 'One'), 999, GOLD, 1.05, True)])
     # possession 3: emergency recovery against 3 on 2
     FOL3 = [(m32['middle'] - 0.3, C_FAR), (m32['push'] + 0.6, C_MID), (m32['push'] + 2.4, C_FRONT)]
