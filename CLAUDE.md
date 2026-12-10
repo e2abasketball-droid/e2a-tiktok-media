@@ -37,7 +37,9 @@ Last full memory checkpoint: 2026-11-29 (see `docs/e2a-video-memory/AUDIT.md`).
    max 2 tactical overlays, one visual idea at a time, no silence > ~2.9 s).
 6. **Content type → framework; CLARITY > FRAMEWORK.** Dynamic editing must improve tactical understanding, never obscure it.
 7. **Validate the basketball first**: canonical play file → generator → validator PASS → preview → edit → render.
-8. **One voice take per new video; re-edits reuse it.** Ask before any paid generation unless the owner already approved
+8. **AUDIO SYSTEM V2 (2026-12-10): one CONTINUOUS take (one paragraph, short tags), never insert silence to reach a length, validate with
+   `tools/e2a_narration_validator.py` (raw / processed / render). VISUAL SYSTEM V2: basket-up formations, Mobile-First camera (`v2_lib.mcam`).**
+   **One voice take per new video; re-edits reuse it.** Ask before any paid generation unless the owner already approved
    credits for that video. Quote with `estimate_only` first (v3/v4 tags add cost).
 9. Videos in **English**; talk to the owner in **Spanish**. No AI labels unless required (owner).
 10. **Loudness = −14 LUFS integrated ±1 LU, true peak ≤ −1 dBTP** (owner, 2026-11-29). Keep dynamics: fixed gain + limiter,

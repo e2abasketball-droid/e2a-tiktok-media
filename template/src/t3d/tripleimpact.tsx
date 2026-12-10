@@ -16,7 +16,21 @@ import {T as BT} from './brandTheme';
 const clamp = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const eo = (u: number) => 1 - Math.pow(1 - clamp(u), 3);
 
-export type ChoiceItem = {type: 'choice'; options: {label: string; sub?: string}[]; pickAt?: number; pick?: number; title?: string; y?: number};
+export type ChoiceItem = {type: 'choice'; options: {label: string; sub?: string; mini?: '2-3' | '3-2'}[]; pickAt?: number; pick?: number; title?: string; y?: number; compact?: boolean};
+// V2 (2026-12-10): `mini` draws a small formation silhouette (basket at the top, 5 dots in two lines); `compact` = smaller cards
+const MINI: Record<string, [number, number][]> = {'2-3': [[-0.32, 0.72], [0.32, 0.72], [-0.62, 0.3], [0, 0.22], [0.62, 0.3]],
+  '3-2': [[-0.62, 0.66], [0, 0.78], [0.62, 0.66], [-0.36, 0.26], [0.36, 0.26]]};
+const Mini: React.FC<{z: string; col: string; w: number}> = ({z, col, w}) => {
+  const h = w * 0.62;
+  const P = MINI[z] ?? [];
+  return (
+    <svg width={w} height={h} viewBox="-1 0 2 1.24" style={{display: 'block', margin: '6px auto 0'}}>
+      <path d="M -0.98 0.02 L 0.98 0.02 M -0.36 0.02 L -0.36 0.5 L 0.36 0.5 L 0.36 0.02 M -0.8 0.02 Q -0.8 0.95 0 0.95 Q 0.8 0.95 0.8 0.02" stroke={col} strokeOpacity={0.45} strokeWidth={0.025} fill="none" />
+      <circle cx={0} cy={0.12} r={0.05} stroke={col} strokeWidth={0.025} fill="none" />
+      {P.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={0.085} fill={col} />)}
+    </svg>
+  );
+};
 export type BlueprintItem = {type: 'blueprint'; label?: string; strength?: number};
 export type LabTableItem = {type: 'labTable'; cols: [string, string]; rows: {label: string; a: string; b: string; hi?: 'a' | 'b'}[]; y?: number; note?: string; rowAt?: number[]};
 
@@ -36,12 +50,13 @@ export const ChoiceCards: React.FC<{s: ChoiceItem; age: number; dur: number}> = 
           const on = s.pick === i ? pk : 0;
           const off = s.pick != null && s.pick !== i ? pk : 0;
           return (
-            <div key={i} data-qc="stamp" style={{width: 330, padding: '18px 0 16px', borderRadius: 14, textAlign: 'center',
+            <div key={i} data-qc="stamp" style={{width: s.compact ? 250 : 330, padding: s.compact ? '10px 0 12px' : '18px 0 16px', borderRadius: 14, textAlign: 'center',
               background: on > 0 ? `rgba(${BT.goldRgb},${(0.2 + 0.75 * on).toFixed(3)})` : 'rgba(5,10,21,0.84)',
               border: `5px solid ${on > 0.5 ? BT.amber : 'rgba(255,255,255,0.85)'}`, opacity: enter * (1 - 0.55 * off),
               transform: `translateY(${((1 - enter) * 40).toFixed(1)}px) scale(${(1 + 0.06 * on - 0.04 * off).toFixed(3)})`,
               boxShadow: on > 0 ? `0 0 ${Math.round(34 * on)}px rgba(${BT.amberRgb},0.7)` : '0 10px 26px rgba(0,0,0,0.5)'}}>
-              <div style={{font: '400 132px Anton, Impact, sans-serif', lineHeight: 1, color: on > 0.5 ? BT.navy : '#FFFFFF', letterSpacing: 2}}>{op.label}</div>
+              <div style={{font: `400 ${s.compact ? 96 : 132}px Anton, Impact, sans-serif`, lineHeight: 1, color: on > 0.5 ? BT.navy : '#FFFFFF', letterSpacing: 2}}>{op.label}</div>
+              {op.mini && <Mini z={op.mini} col={on > 0.5 ? BT.navy : '#FFFFFF'} w={s.compact ? 150 : 190} />}
               {op.sub && <div style={{marginTop: 8, font: '800 30px Inter, sans-serif', letterSpacing: 2, color: on > 0.5 ? BT.navy : BT.amber}}>{op.sub}</div>}
             </div>
           );

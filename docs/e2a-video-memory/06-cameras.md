@@ -56,3 +56,10 @@ bundle (~16 s/still), projected-separation grids (yaw × pitch × dist) as in `_
 ## 5. Pending [PROPOSAL]
 Floor compass for orientation in orbits; automatic camera selection from play events; keep the ball visible during
 orbits (BLOB V2 hid it 0.3 s).
+
+## 6. Mobile-First Tactical Camera (VISUAL SYSTEM V2, 2026-12-10) [CODE] [OUTPUT]
+For every situation fit three candidates with `v2_lib.mcam`: C1 = the V1 diagonal (yaw −40, pitch 40, fov 44, all ten players),
+C2 = elevated and closer (yaw 0, pitch 38–44, fov 38), C3 = near-overhead (pitch 30; pitch 20 made players < 4 % of frame height).
+Record player px and floor px/m (`CAMERA_REPORT`); aim for +15–25 % player size or more versus C1. Basket at the TOP for every
+formation and comparison; same camera for the 2-3 and 3-2 versions of a comparison. Split panels get their own camera fitted to the
+panel aspect (1080/960). Measured gains in Triple Impact V2: A/B +27–105 %, C overhead formations +1 % (foreshortening) but floor +64 %.

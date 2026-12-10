@@ -263,3 +263,11 @@ Gates:
 Más:
   - **Biblioteca de movimientos:** `src/t3d/motion-library.v1.json`. Lista cada movimiento, su fuente, sus parámetros, su gate y su estado.
   - **Episodio de ejemplo:** `tactical/specs/_gen-chicago-v2.py` (jugadas) y `tactical/episodes/_gen-chicago-v2.py` (reel). La comparación privada está en `tactical/episodes/_gen-realism-ab.py`.
+
+## 2026-12-10 — Triple Impact V2: AUDIO SYSTEM V2 + VISUAL SYSTEM V2 (opt-in)
+- `src/t3d/zonev2.tsx`: nuevos tipos `ov3` `respCells` (mapa de responsabilidad individual por defensor, recortado por bisectrices,
+  con `focus` y `merge` = fusión de cobertura) y `driveWindow` (cuña de espacio libre real hasta el primer defensor del cono).
+- `src/t3d/tripleimpact.tsx`: opciones de `choice` con `mini` ('2-3'|'3-2', mini-pista SVG con canasta arriba) y `compact`.
+- `audio-mix.json`: ducking suave (4 dB / graves 3 dB / solo pausas ≥ 1,0 s).
+- Herramientas: `tools/e2a_narration_validator.py`, `tools/e2a_waveform_compare.py`, `tools/narrator.py` modo continuo por defecto.
+- Episodios: `tactical/episodes/ti/v2/` (generadores A/B/C, `v2_lib.py`, render `_render-tiv2.sh`, docs).

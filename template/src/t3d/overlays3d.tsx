@@ -25,6 +25,8 @@ import type {NumAdvOv} from './advantage3d';
 import type {DualThreatOv, StackLineOv} from './dualthreat3d';
 import type {RespOv} from './resp3d';
 import {Resp3D} from './resp3d';
+import type {ZoneV2Ov} from './zonev2';
+import {ZoneV23D} from './zonev2';
 import {NumAdvantage3D} from './advantage3d';
 import {DualThreat3D, StackLine3D} from './dualthreat3d';
 import type {BallTrailOv, CorridorOv, FocusArcOv, SeparationOv, SpaceRevealOv} from './advfx3d';
@@ -162,6 +164,8 @@ export type Ov3 =
   | BallTrailOv
   | FocusArcOv
   | RespOv
+  /** 2026-12-10 (Triple Impact V2): Responsibility Map V2 + Coverage Merge + Dynamic Space Compression (zonev2.tsx) */
+  | ZoneV2Ov
   /** 2026-12-06 (Box Elevator): dynamic screening corridor between two screeners (elevator3d.tsx) */
   | ElevatorDoorsOv
   /** 2026-12-06 (Box Elevator V3): dynamic defensive separation, live metres (elevator3d.tsx) */
@@ -824,6 +828,9 @@ export const Overlays3D: React.FC<{play: Play; pt: number; items: LiveOv3[]}> = 
           case 'trapZone':
           case 'laneDeny':
             return <Resp3D key={i} play={play} pt={pt} o={o} a={a} />;
+          case 'respCells':
+          case 'driveWindow':
+            return <ZoneV23D key={i} play={play} pt={pt} o={o} a={a} />;
           case 'numAdvantage':
             return <NumAdvantage3D key={i} play={play} pt={pt} o={o} a={a} />;
           case 'dualThreat':

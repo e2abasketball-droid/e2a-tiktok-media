@@ -18,6 +18,12 @@ Full standard: `produccion/E2A_NARRATION_STANDARD.md` (+ `config/e2a-narrator-de
 - Override only with `narrator_override: true` + `override_owner_message` in that episode's config; `narrator.py check`
   fails without both.
 
+## 1b. Continuous prompt — AUDIO SYSTEM V2 (2026-12-10) [CODE]
+The legacy prompt (one paragraph + one direction tag per sentence) restarts the delivery at every line. `tools/narrator.py` now builds
+ONE paragraph with only the first tag (`"flow": "lines"` keeps legacy). Guards: ≤ 2 tags, ≤ 12 words per tag (a 23–30-word tag was
+partly READ ALOUD in Triple Impact V2 take B and had to be trimmed), no `[pause]`, no `...`, no line breaks. Never insert pauses
+afterwards (see 07 §AUDIO SYSTEM V2). Validator: `tools/e2a_narration_validator.py`.
+
 ## 2. History [HISTORIC]
 - **Deuce** (`DaueUomjhh8LFuAV8aGj`): narrator from 11 Nov to 26 Nov; eleven_v4 with tone tags, later eleven_v3 tagged
   takes ("much more animated" for Arrow Press V3), one 2-take run for the Chicago pilot. Many delivered reels and their
