@@ -377,7 +377,7 @@ class MPPlay(FCPlay):
         # render spline must not see that as a jerk. A last pass keeps the body distances after the smoothing.
         for x in DEF:
             k = out[x]
-            for _ in range(2):
+            for _ in range(getattr(self, 'smooth_passes', 2)):      # (E2AL-054, opt-in) more passes = softer hip-chase switches
                 sm = [k[0]]
                 N = len(k)
                 for j in range(1, N):
