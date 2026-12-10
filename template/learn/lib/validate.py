@@ -167,6 +167,26 @@ def check_play(pl):
         ck('1-3-1 zone: the rim is never empty for more than 0.8 s (defender <= 3.0 m)', worst[0] <= 0.8, f'longest gap {worst[0]:.2f} s ending {worst[1]}')
         bad = [round(ts[i], 2) for i in range(len(ts)) if ts[i] < zone_end and (abs(P['X3'][i][0]) > 3.7 or not 1.8 <= P['X3'][i][1] <= 6.8)]
         ck('1-3-1 zone: the middle defender stays in the middle band', not bad, str(bad[:3]))
+    if pl.get('zone') and pl['zone'].get('type') == '2-1-2':
+        # (E2AL-057, additive) 2-1-2 zone: the two lows stay low (y <= 3.6 m: blocks, corners, rim), the central defender
+        # stays in the middle band (|x| <= 3.2 m, 1.2 <= y <= 5.7 m: high post, mid-post, ball-side block, never on the
+        # perimeter) and the rim is never empty for more than 0.8 s (a defender within 2.8 m) while the ball is outside
+        bad = [round(ts[i], 2) for i in range(len(ts)) if ts[i] < zone_end and max(P['X3'][i][1], P['X4'][i][1]) > 3.6
+               and not pl.get('lowStepUp')]
+        ck('2-1-2 zone: both low defenders stay low (y <= 3.6 m)', not bad, str(bad[:3]))
+        bad = [round(ts[i], 2) for i in range(len(ts)) if ts[i] < zone_end and (abs(P['X5'][i][0]) > 3.2 or not 1.2 <= P['X5'][i][1] <= 5.7)]
+        ck('2-1-2 zone: the central defender stays in the middle band', not bad, str(bad[:3]))
+        rim = (0.0, 1.575)
+        run, worst = 0.0, (0.0, None)
+        for i in range(len(ts)):
+            if ts[i] < zone_end and min(dist(P[x][i], rim) for x in DEF) > 2.8:
+                run += 0.02
+                if run > worst[0]:
+                    worst = (run, round(ts[i], 2))
+            else:
+                run = 0.0
+        ck('2-1-2 zone: the rim is never empty for more than 0.8 s (defender <= 2.8 m)', worst[0] <= 0.8 or pl.get('rimOpenTaught'),
+           f'longest gap {worst[0]:.2f} s ending {worst[1]}')
     for c in pl.get('claims', []):
         if c.get('type') == 'open':
             t = pl['marks'][c['at']]
