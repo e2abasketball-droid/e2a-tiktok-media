@@ -1,0 +1,299 @@
+{
+ "e2al59-zone": {
+  "title": "E2AL-059 planned recovery: diamond press into the 2-3 zone",
+  "duration": 15.667,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.15,
+   "inbound_c": 1.899,
+   "trap": 1.899,
+   "back": 3.049,
+   "back_c": 3.811,
+   "push": 4.161,
+   "change": 7.946,
+   "trigger": 7.946,
+   "slow": 8.016,
+   "fill": 8.146,
+   "set": 11.112,
+   "p_wing": 11.412,
+   "p_wing_c": 11.973,
+   "p_back": 13.573,
+   "p_back_c": 14.267,
+   "end": 15.667
+  }
+ },
+ "e2al59-mid": {
+  "title": "E2AL-059 press broken in the middle: basket, ball, sprint, match up",
+  "duration": 11.676,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.15,
+   "inbound_c": 1.899,
+   "trap": 1.899,
+   "middle": 2.899,
+   "middle_c": 3.993,
+   "change": 2.899,
+   "trigger": 2.899,
+   "push": 4.293,
+   "slow": 6.713,
+   "stopped": 8.562,
+   "swing": 9.012,
+   "swing_c": 9.768,
+   "organized": 10.368,
+   "end": 11.676
+  }
+ },
+ "e2al59-mid-bad": {
+  "title": "E2AL-059 MISTAKE: chasing the ball after the press is broken",
+  "duration": 11.16,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.15,
+   "inbound_c": 1.899,
+   "trap": 1.899,
+   "middle": 2.899,
+   "middle_c": 3.993,
+   "change": 2.899,
+   "trigger": 2.899,
+   "push": 4.293,
+   "kick": 7.182,
+   "kick_c": 8.102,
+   "layup": 9.56,
+   "layup_in": 9.96,
+   "gather": 8.962,
+   "end": 11.16
+  }
+ },
+ "e2al59-mid-slow": {
+  "title": "E2AL-059 MISTAKE: recovering too slowly",
+  "duration": 11.141,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.15,
+   "inbound_c": 1.899,
+   "trap": 1.899,
+   "middle": 2.899,
+   "middle_c": 3.993,
+   "change": 2.899,
+   "trigger": 2.899,
+   "push": 4.293,
+   "kick": 7.292,
+   "kick_c": 8.083,
+   "layup": 9.541,
+   "layup_in": 9.941,
+   "gather": 8.943,
+   "end": 11.141
+  }
+ },
+ "e2al59-mid-trap2": {
+  "title": "E2AL-059 MISTAKE: a second trap without support",
+  "duration": 13.116,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.15,
+   "inbound_c": 1.899,
+   "trap": 1.899,
+   "middle": 2.899,
+   "middle_c": 3.993,
+   "change": 2.899,
+   "trigger": 2.899,
+   "push": 4.293,
+   "trap2": 5.969,
+   "over": 6.419,
+   "over_c": 7.945,
+   "attack": 8.145,
+   "kick": 9.457,
+   "kick_c": 10.15,
+   "layup": 11.516,
+   "layup_in": 11.916,
+   "gather": 10.918,
+   "n_2v1": 8.145,
+   "end": 13.116
+  }
+ },
+ "e2al59-man": {
+  "title": "E2AL-059 recovery into man-to-man: inside out, cross-match, switch back",
+  "duration": 12.6,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.15,
+   "inbound_c": 1.899,
+   "trap": 1.899,
+   "middle": 2.899,
+   "middle_c": 3.993,
+   "change": 2.899,
+   "trigger": 2.899,
+   "push": 4.293,
+   "slow": 6.709,
+   "stopped": 8.523,
+   "cross": 6.393,
+   "wing": 8.973,
+   "wing_c": 9.8,
+   "switch": 10.5,
+   "home": 12.0,
+   "end": 12.6
+  }
+ },
+ "e2al59-man-own": {
+  "title": "E2AL-059 MISTAKE: searching for your own man too early",
+  "duration": 12.609,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.15,
+   "inbound_c": 1.899,
+   "trap": 1.899,
+   "middle": 2.899,
+   "middle_c": 3.993,
+   "change": 2.899,
+   "trigger": 2.899,
+   "push": 4.293,
+   "slow": 6.709,
+   "stopped": 8.523,
+   "swing": 8.923,
+   "swing_c": 9.539,
+   "shot": 10.339,
+   "shot_in": 11.409,
+   "end": 12.609
+  }
+ },
+ "e2al59-long": {
+  "title": "E2AL-059 long pass beyond the press: stop the ball, protect the rim",
+  "duration": 9.131,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.15,
+   "inbound_c": 1.899,
+   "trap": 1.899,
+   "long": 2.999,
+   "long_c": 5.166,
+   "change": 3.099,
+   "trigger": 3.099,
+   "out": 6.866,
+   "out_c": 7.531,
+   "end": 9.131
+  }
+ },
+ "e2al59-long-bad": {
+  "title": "E2AL-059 MISTAKE: nobody protects the basket",
+  "duration": 8.366,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.15,
+   "inbound_c": 1.899,
+   "trap": 1.899,
+   "long": 2.999,
+   "long_c": 5.271,
+   "change": 3.099,
+   "trigger": 3.099,
+   "layup": 6.766,
+   "layup_in": 7.166,
+   "gather": 6.168,
+   "end": 8.366
+  }
+ },
+ "e2al59-2v1": {
+  "title": "E2AL-059 two on one after the press: fake, drop, contest",
+  "duration": 10.66,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.15,
+   "inbound_c": 1.899,
+   "trap": 1.899,
+   "middle": 2.899,
+   "middle_c": 3.993,
+   "change": 2.899,
+   "trigger": 2.899,
+   "push": 4.293,
+   "fake": 6.822,
+   "pass": 7.672,
+   "pass_c": 8.462,
+   "layup": 9.06,
+   "layup_in": 9.46,
+   "gather": 8.462,
+   "n_2v1": 4.393,
+   "end": 10.66
+  }
+ },
+ "e2al59-3v2": {
+  "title": "E2AL-059 three on two after the press: tandem until the trailers arrive",
+  "duration": 12.248,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.15,
+   "inbound_c": 1.899,
+   "trap": 1.899,
+   "middle": 2.899,
+   "middle_c": 3.993,
+   "change": 2.899,
+   "trigger": 2.899,
+   "push": 4.293,
+   "wing": 7.508,
+   "wing_c": 8.228,
+   "trailers": 9.428,
+   "back": 9.928,
+   "back_c": 10.648,
+   "n_3v2": 4.493,
+   "end": 12.248
+  }
+ },
+ "e2al59-cut": {
+  "title": "E2AL-059 early offense: baseline cut behind the zone (bump and pass on)",
+  "duration": 6.474,
+  "marks": {
+   "start": 0.0,
+   "change": 0.0,
+   "trigger": 0.0,
+   "wing": 0.9,
+   "wing_c": 1.637,
+   "cut": 1.3,
+   "bump": 2.1,
+   "pass_on": 3.0,
+   "back": 4.537,
+   "back_c": 5.274,
+   "end": 6.474
+  }
+ },
+ "e2al59-seal": {
+  "title": "E2AL-059 early offense: interior seal (front, weak-side help)",
+  "duration": 6.951,
+  "marks": {
+   "start": 0.0,
+   "change": 0.0,
+   "trigger": 0.0,
+   "wing": 0.9,
+   "wing_c": 1.637,
+   "seal": 1.9,
+   "back": 4.237,
+   "back_c": 4.974,
+   "end": 6.951
+  }
+ },
+ "e2al59-talk": {
+  "title": "E2AL-059 communication: one defender, one threat",
+  "duration": 5.998,
+  "marks": {
+   "start": 0.0,
+   "change": 0.0,
+   "trigger": 0.0,
+   "drive": 0.3,
+   "out": 3.882,
+   "out_c": 4.598,
+   "end": 5.998
+  }
+ },
+ "e2al59-talk-bad": {
+  "title": "E2AL-059 MISTAKE: silent recovery, two on the driver, open corner",
+  "duration": 6.992,
+  "marks": {
+   "start": 0.0,
+   "change": 0.0,
+   "trigger": 0.0,
+   "drive": 0.3,
+   "kick": 3.432,
+   "kick_c": 4.222,
+   "shot": 4.722,
+   "shot_in": 5.792,
+   "end": 6.992
+  }
+ }
+}
