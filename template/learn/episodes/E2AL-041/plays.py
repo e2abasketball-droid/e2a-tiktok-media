@@ -86,7 +86,7 @@ def trail(pid, title, t_in=0.5, ent=False):
 
 
 # =================================================================================================== UNDER -> CATCH AND SHOOT
-UNDER_X2 = [(3.9, 5.1), (2.35, 5.05), (0.0, 5.05), (-2.35, 5.0), (-3.85, 5.45), (-4.6, 6.15)]
+UNDER_X2 = [(3.9, 5.1), (2.35, 5.05), (0.0, 5.05), (-2.35, 5.0), (-3.75, 5.35)]
 
 
 def under(pid, title, ent=False):
@@ -105,9 +105,9 @@ def under(pid, title, ent=False):
     p.lmove('X5', r3(go - 0.1), [(-1.45, 4.15)], 'adjust', tag='gives him room under the screen')
     rel, c = wing_pass(p, end)
     triple(p, 'O2', c)
-    p.lmove('X2', max(r3(ux + 0.02), r3(c - 0.25)), [front(CATCH, 1.95)], 'closeout', tag='closes out from below: late')
+    p.lmove('X2', max(r3(ux + 0.02), r3(c - 0.1)), [front(CATCH, 1.95)], 'closeout', tag='closes out from below: late')
     p.teach('X2', go, 30.0, 'went under both screens: the space is above him')
-    p.shot('O2', r3(c + 0.55), three=True)
+    p.shot('O2', r3(c + 0.45), three=True)
     p.claim(type='open', player='O2', at='shot', min=1.4, says='under the screens: catch and shoot')
     return reg(p)
 
@@ -157,15 +157,16 @@ def anticip(pid, title, force=False, ent=False, help_=False):
     p.act('X2', {'type': 'face', 'face': 'O2', 'from': r3(tx - 0.1), 'to': r3(tx + 3.0)})
     if force:
         end = p.cut('O2', go, LANE, 'sprint', name='iverson', tag='runs to the wing anyway')
-        p.lmove('X2', tx + 0.05, [front(CATCH, 0.95)], 'adjust', tag='waits at the catch')
+        p.lmove('X2', tx + 0.05, [front(CATCH, 1.35)], 'adjust', tag='waits at the catch')
         rel, c = wing_pass(p, end + 0.55)
         triple(p, 'O2', c)
         rim = p.miss('O2', r3(c + 0.55), hit=0.15)
         p.ball[-1]['contested'] = True
         p.mark('contest', c)
-        p.lmove('X5', c, [(-1.2, 3.3)], 'run', tag='boxes the paint')
+        p.lmove('X5', c, [(-0.55, 2.55)], 'run', tag='boxes the paint')
         p.act('X5', {'type': 'face', 'face': 'rim', 'from': r3(rim - 0.8), 'to': r3(rim + 0.55)})
         p.rebound('X5', r3(rim + 0.55))
+        p.ball[-1]['to'] = [0.55, 2.23, 2.55]   # engine frame: into the chin pocket (the fallback catch point sat 0.4 m behind it)
         p.extra_act['X5'][-1]['face'] = 'rim'
         return reg(p)
     up = p.cut('O2', go, LANE[:3] + [PLANT], 'sprint', name='up', tag='across the top: reads the defender')
@@ -192,11 +193,10 @@ def anticip(pid, title, force=False, ent=False, help_=False):
     p.mark('help', th)
     p.lmove('O5', r3(th + 0.25), [(-2.4, 4.7), (-2.35, 3.0)], 'cut', tag='dives behind the help')
     p.mark('dive', r3(th + 0.25))
-    triple(p, 'O2', c, 0.3, face='O5')
     fin = (-1.15, 1.6)
     t2 = r3(c + 0.55)
     p.hold_to(t2)
-    c2 = p.pass_('O2', 'O5', t2, style='bounce', mark='p_dump')
+    c2 = p.pass_('O2', 'O5', t2, style='bounce', fl=r3(dist(p.pos('O2', t2), p.pos('O5', t2 + 0.3)) / 7.5), mark='p_dump')
     p.layup('O5', c2, finish=fin)
     p.lmove('X4', r3(c2 - 0.4), [(0.6, 2.9)], 'run', tag='rotates late')
     p.claim(type='open', player='O5', at='p_dump_c', min=0.9, says='anticipation, the help rotates: the screener finishes')
@@ -306,7 +306,7 @@ def pnr(pid, title, cov='drop', ent=False):
     p.stagger['contacts'].append({'screener': 'O5', 'defender': 'X2', 't': r3(hit - 0.05), 'v': 1.4})
     if cov == 'drop':
         p.lmove('X5', r3(t_bs - 0.5), [(-2.6, 5.6)], 'shuffle', tag='drop: late, stays back')
-        p.drive('O2', t_d, [(-4.95, 8.25), (-3.75, 8.4), (-2.5, 7.75), (-1.55, 7.05)], t_d + 1.85)
+        p.drive('O2', t_d, [(-4.95, 8.25), (-3.75, 8.4), (-2.5, 7.75), (-1.55, 7.05)], t_d + 2.1)
         p.lmove('X2', r3(hit + 0.15), [(-4.5, 8.0), (-3.5, 8.6), (-2.75, 8.4)], 'run', tag='over the screen: chases behind')
         p.lmove('X5', r3(t_d + 0.9), [(-1.95, 5.25)], 'shuffle', tag='contains, too deep')
         p.lmove('O5', r3(t_bs + 0.6), [(-3.75, 6.6), (-3.1, 4.9)], 'jog', tag='rolls')
@@ -325,7 +325,7 @@ def pnr(pid, title, cov='drop', ent=False):
     p.lmove('O5', t_roll, [(-3.2, 6.3), (-2.2, 4.5), (-1.35, 3.1)], 'run', tag='rolls into the open paint')
     p.roll('O5', t_roll, r3(t_roll + 1.6))
     p.mark('roll', t_roll)
-    p.lmove('X5', r3(t_roll + 0.35), [(-4.0, 7.6), (-3.4, 5.7)], 'run', tag='recovers: behind the roller')
+    p.lmove('X5', r3(t_roll + 0.35), [(-3.0, 7.5), (-3.3, 5.7)], 'run', tag='recovers: behind the roller')
     p.lmove('X4', r3(t_roll + 0.5), [(1.0, 4.2)], 'run', tag='low help: too far')
     fin = (-0.6, 1.6)
     tc = p.catch_on_run('O5', t_roll + 0.5, fin, 2.4)
@@ -346,7 +346,7 @@ def dho(pid, title):
     p = IVPlay(pid, title)
     p.screens_on(0.3)
     go, end = p.sell_and_go(0.5, lane=LANE[:5] + [(-3.0, 7.55)])
-    p.trail_bumps(out=(-1.9, 7.45))
+    p.trail_bumps(out=(-2.35, 7.15))
     p.dribble('O1', r3(go + 0.2), r3(p.marks['past2'] - 0.1), [(-0.9, 9.6), HO], kind='jog')
     p.lmove('X1', r3(go + 0.3), [(-0.8, 9.0), (-2.2, 9.15)], 'shuffle', tag='follows the ball, high side')
     t_ho = r3(end - 0.02)
@@ -357,7 +357,7 @@ def dho(pid, title):
     s2 = p._screen_body('O5')
     s2['t_off'] = r3(p.marks['past2'] + 0.4)
     p.lmove('O5', r3(p.marks['past2'] + 0.45), [(-3.0, 4.6), (-4.6, 2.7), (-5.8, 2.0)], 'jog', tag='clears to the short corner: empties the paint')
-    p.lmove('X5', r3(p.marks['past2'] + 0.75), [(-2.2, 3.9), (-4.45, 1.95)], 'jog', tag='goes with him')
+    p.lmove('X5', r3(p.marks['past2'] + 0.5), [(-3.05, 3.35), (-4.55, 1.9)], 'run', tag='goes with him')
     s1 = p._screen_body('O4')
     s1['t_off'] = r3(p.marks['past1'] + 0.9)
     p.lmove('O4', r3(p.marks['past1'] + 0.95), [(4.0, 7.1), (5.3, 6.4)], 'jog', tag='lifts to the right wing')
@@ -365,7 +365,7 @@ def dho(pid, title):
     t_d = r3(c + 0.3)
     p.drive('O2', t_d, [(-3.6, 6.4), (-2.7, 4.7), (-1.6, 3.45)], t_d + 1.75)
     p.mark('drive', t_d)
-    p.lmove('X2', r3(t_d + 0.1), [(-2.7, 6.6), (-2.0, 5.0)], 'run', tag='behind again: chases')
+    p.lmove('X2', r3(t_d + 0.1), [(-2.7, 6.6), (-2.0, 5.0)], 'run', vmax=5.6, tag='behind again: chases')
     p.teach('X2', t_d, 30.0, 'behind after the handoff')
     th = r3(t_d + 0.6)
     p.lmove('X3', th, [(2.2, 2.6), (-0.4, 2.85)], 'run', tag='weak-side help: leaves the corner')

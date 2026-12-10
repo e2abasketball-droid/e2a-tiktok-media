@@ -25,7 +25,7 @@
  },
  "e2al41-under": {
   "title": "E2AL-041 under: catch and shoot",
-  "duration": 7.458,
+  "duration": 7.358,
   "marks": {
    "start": 0.0,
    "sell": 0.5,
@@ -37,11 +37,11 @@
    "under": 1.889,
    "p_wing": 3.792,
    "p_wing_c": 4.638,
-   "shot": 5.188,
-   "shot_in": 6.258,
+   "shot": 5.088,
+   "shot_in": 6.158,
    "screen1": 0.3,
    "screen2": 0.3,
-   "end": 7.458
+   "end": 7.358
   }
  },
  "e2al41-anticip": {
@@ -121,7 +121,7 @@
  },
  "e2al41-pnr-drop": {
   "title": "E2AL-041 into pick and roll: drop, pull-up",
-  "duration": 10.558,
+  "duration": 10.808,
   "marks": {
    "start": 0.0,
    "sell": 0.5,
@@ -135,15 +135,15 @@
    "p_wing_c": 4.638,
    "bs": 5.988,
    "drive": 6.238,
-   "shot": 8.438,
-   "shot_in": 9.358,
+   "shot": 8.688,
+   "shot_in": 9.608,
    "screen1": 0.3,
    "screen1_hit": 3.007,
    "screen2": 0.3,
    "screen2_hit": 4.365,
    "ballscreen": 5.988,
    "ballscreen_hit": 6.721,
-   "end": 10.558
+   "end": 10.808
   },
   "coverage": "drop"
  },
@@ -410,7 +410,7 @@
  },
  "e2al41-game1": {
   "title": "E2AL-041 game 1: under, open three",
-  "duration": 8.458,
+  "duration": 8.358,
   "marks": {
    "start": 0.0,
    "entry": 0.3,
@@ -423,11 +423,11 @@
    "under": 2.889,
    "p_wing": 4.792,
    "p_wing_c": 5.638,
-   "shot": 6.188,
-   "shot_in": 7.258,
+   "shot": 6.088,
+   "shot_in": 7.158,
    "screen1": 0.3,
    "screen2": 0.3,
-   "end": 8.458
+   "end": 8.358
   }
  },
  "e2al41-game2": {
@@ -466,7 +466,7 @@
  },
  "e2al41-game3": {
   "title": "E2AL-041 game 3: anticipation, the screener finishes",
-  "duration": 10.267,
+  "duration": 10.125,
   "marks": {
    "start": 0.0,
    "entry": 0.3,
@@ -482,13 +482,13 @@
    "help": 5.273,
    "dive": 5.523,
    "p_dump": 6.997,
-   "p_dump_c": 7.413,
-   "layup": 8.667,
-   "layup_in": 9.067,
-   "gather": 8.069,
+   "p_dump_c": 7.271,
+   "layup": 8.525,
+   "layup_in": 8.925,
+   "gather": 7.927,
    "screen1": 0.3,
    "screen2": 0.3,
-   "end": 10.267
+   "end": 10.125
   }
  }
 }
