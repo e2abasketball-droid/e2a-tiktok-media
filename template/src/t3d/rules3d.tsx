@@ -36,7 +36,10 @@ export type RulesOv =
   /** 2026-11-24 (NBA vs EuroLeague): the lane (key) of a line set, filled; a measured floor line from the point under the
    *  basket centre to a floor point (static width, drawn once with `draw`) */
   | {type: 'lane'; color?: string; opacity?: number; rules?: CourtRules}
-  | {type: 'measure'; end: [number, number]; color?: string; width?: number; draw?: number};
+  | {type: 'measure'; end: [number, number]; color?: string; width?: number; draw?: number}
+  /** 2026-12-10 (E2AL-036 half-court traps, opt-in): a court line highlighted, from a to b (engine floor coords): a
+   *  static-width ribbon + a soft wider glow ribbon, drawn once with `draw` s, fixed height (no flicker) */
+  | {type: 'floorLine'; a: [number, number]; b: [number, number]; color?: string; width?: number; glow?: number; draw?: number};
 
 const clamp = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const eo = (x: number) => 1 - Math.pow(1 - clamp(x), 3);
@@ -180,6 +183,18 @@ export const Rules3D: React.FC<{play: Play; pt: number; o: RulesOv & {age: numbe
         <group>
           <mesh geometry={shapeGeo(o.rules, 'lane')} position={[0, 0.016, 0]} renderOrder={2} rotation={[-Math.PI / 2, 0, 0]} material={mat(col, (o.opacity ?? 0.18) * a)} />
           <mesh geometry={ribbonGeo(edge, 0.12, 0.017)} material={mat(col, 0.95 * a)} />
+        </group>
+      );
+    }
+    case 'floorLine': {
+      const col = o.color ?? '#E5483A';
+      const u = clamp(o.draw ? o.age / o.draw : 1);
+      const e: [number, number] = [o.a[0] + (o.b[0] - o.a[0]) * u, o.a[1] + (o.b[1] - o.a[1]) * u];
+      const w = o.width ?? 0.11;
+      return (
+        <group>
+          <mesh geometry={ribbonGeo([o.a, e], o.glow ?? 0.5, 0.012)} material={mat(col, 0.22 * a, true)} />
+          <mesh geometry={ribbonGeo([o.a, e], w, 0.014)} material={mat(col, 0.95 * a)} />
         </group>
       );
     }

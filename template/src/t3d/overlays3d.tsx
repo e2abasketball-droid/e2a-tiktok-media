@@ -942,6 +942,7 @@ export const Overlays3D: React.FC<{play: Play; pt: number; items: LiveOv3[]}> = 
           case 'arc3':
           case 'lane':
           case 'measure':
+          case 'floorLine':
             return <Rules3D key={i} play={play} pt={pt} o={o} a={a} />;
           case 'cylinder':
           case 'contact':
