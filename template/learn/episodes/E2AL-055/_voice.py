@@ -16,17 +16,17 @@ T = os.path.dirname(os.path.dirname(os.path.dirname(D)))
 SR = 48000
 RAW = os.path.join(T, 'public/e2al055/take-raw.mp3')
 OUT = os.path.join(T, 'public/e2al055/voice.wav')
-LEAD = 2.2
+LEAD = 3.0
 GS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gamespeed.json'))) if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gamespeed.json')) else {}
 GS1, GS2, GS3 = GS.get('p1', 11.7), GS.get('p2', 8.9), GS.get('p3', 8.8)          # intro card before the first word
 TAIL = 3.0
-_P = {0: 0.3, 1: 0.2, 5: 0.3, 6: 0.2, 7: 0.5, 8: 0.4, 9: 0.4, 11: 0.3, 12: 0.2, 14: 0.3, 16: 0.3, 17: 0.2, 19: 0.3, 21: 0.3, 22: 0.2, 24: 0.3, 25: 0.3, 26: 0.2, 28: 0.3, 29: 0.3, 30: 0.2, 32: 0.3, 33: 0.3, 34: 0.2, 37: 0.3, 38: 0.6, 39: 0.2, 40: 0.4, 41: 0.4, 42: 0.4, 43: 0.4, 44: 0.4, 45: 0.4, 46: 1.0, 47: 0.2, 48: GS1, 49: 0.6, 50: GS2, 51: 0.6, 52: GS3, 53: 0.8, 54: 0.4}
+_P = {0: 0.3, 1: 0.2, 5: 0.3, 6: 0.2, 7: 0.3, 8: 0.4, 9: 0.4, 11: 0.3, 12: 0.2, 14: 0.3, 16: 0.3, 17: 0.2, 19: 0.3, 21: 0.3, 22: 0.2, 24: 0.3, 25: 0.3, 26: 0.2, 28: 0.3, 29: 0.3, 30: 0.2, 32: 0.3, 33: 0.3, 34: 0.2, 37: 0.3, 38: 0.4, 39: 0.2, 40: 0.4, 41: 0.4, 42: 0.4, 43: 0.4, 44: 0.4, 45: 0.3, 46: 0.7, 47: 0.2, 48: GS1, 49: 0.6, 50: GS2, 51: 0.6, 52: GS3, 53: 0.6, 54: 0.4}
 # extra silence (s) AFTER script line index k (see script.json): the picture keeps playing while the narrator waits.
 # Budget: master <= 6:00 (brief 4-6 min); the three game-speed possessions (GS1-3, gamespeed.json) take most of it.
 PAUSES = _P
 # extra silence INSIDE a line, after the given word: the mistake clip plays out before the correction
-MID = {(40, 'pass.'): 0.8, (41, 'handler.'): 0.8, (42, 'lane.'): 0.8, (43, 'scanning.'): 0.8, (44, 'covered.'): 0.8,
-       (45, 'support.'): 0.6, (46, 'spot.'): 0.4}
+MID = {(40, 'pass.'): 0.7, (41, 'handler.'): 0.7, (42, 'lane.'): 0.7, (43, 'scanning.'): 0.7, (44, 'covered.'): 0.7,
+       (45, 'support.'): 0.5, (46, 'spot.'): 0.4}
 norm = lambda s: re.sub('[^a-z0-9]', '', s.lower())
 
 
