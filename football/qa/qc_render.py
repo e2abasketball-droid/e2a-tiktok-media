@@ -51,6 +51,7 @@ def main():
     ap.add_argument('video')
     ap.add_argument('--out')
     ap.add_argument('--silent', action='store_true')
+    ap.add_argument('--fps', type=int, default=30, help='expected frame rate (FB-20261204 body orientation: 60)')
     ap.add_argument('--duration', help='MIN-MAX seconds, overrides division.json (set pieces: 20-25)')
     a = ap.parse_args()
     spec = L.division()['video']
@@ -64,7 +65,7 @@ def main():
     au = [s for s in p['streams'] if s['codec_type'] == 'audio']
     dur = float(p['format']['duration'])
     add('format 1080x1920', (v['width'], v['height']) == (1080, 1920), f"{v['width']}x{v['height']}")
-    add('30 fps', v['r_frame_rate'] in ('30/1', '30000/1000'), v['r_frame_rate'])
+    add(f'{a.fps} fps', v['r_frame_rate'] in (f'{a.fps}/1', f'{a.fps}000/1000'), v['r_frame_rate'])
     add('codecs h264 + aac', v['codec_name'] == 'h264' and bool(au) and au[0]['codec_name'] == 'aac', f"{v['codec_name']} + {au[0]['codec_name'] if au else 'none'}")
     ds = spec.get('duration_s', {'min': 30, 'max': 45})
     if a.duration:
@@ -91,7 +92,7 @@ def main():
         if a1 > 12 and a2 > 12 and nb < 0.35 * min(a1, a2):
             pops.append(i)
     add('no 1-frame pops', not pops, f'{len(pops)} frames' + (f': {pops[:10]}' if pops else ''), level='WARN')
-    cuts = [round((i + 1) / 30, 2) for i in np.where(d > 22)[0]]
+    cuts = [round((i + 1) / a.fps, 2) for i in np.where(d > 22)[0]]
     res.append({'check': 'hard cuts (info)', 'status': 'INFO', 'detail': ', '.join(map(str, cuts[:20])) or 'none'})
     for r in res:
         print(f"{r['status']:8} {r['check']} — {r['detail']}")
