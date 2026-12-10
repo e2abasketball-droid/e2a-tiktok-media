@@ -277,7 +277,7 @@
  },
  "e2al50-keep": {
   "title": "E2AL-050 handoff counter: fake it, keep it, drive the gap",
-  "duration": 9.706,
+  "duration": 8.971,
   "marks": {
    "start": 0.0,
    "p_entry": 1.4,
@@ -287,10 +287,10 @@
    "jump": 3.57,
    "fake": 4.02,
    "drive": 4.34,
-   "layup": 8.106,
-   "layup_in": 8.506,
-   "gather": 7.508,
-   "end": 9.706
+   "layup": 7.371,
+   "layup_in": 7.771,
+   "gather": 6.773,
+   "end": 8.971
   }
  },
  "e2al50-dhobd": {
@@ -325,7 +325,7 @@
    "ho_c": 4.24,
    "jump": 3.92,
    "slip": 4.47,
-   "p_slip": 5.284,
+   "p_slip": 5.252,
    "p_slip_c": 5.962,
    "layup": 8.228,
    "layup_in": 8.628,
@@ -336,7 +336,7 @@
  },
  "e2al50-dhopnr": {
   "title": "E2AL-050 handoff into a second pick and roll",
-  "duration": 11.064,
+  "duration": 12.282,
   "marks": {
    "start": 0.0,
    "p_entry": 1.4,
@@ -346,17 +346,17 @@
    "ho": 4.02,
    "ho_c": 4.24,
    "contained": 4.92,
-   "second screen": 5.669,
-   "second screen_hit": 5.989,
-   "screen2": 5.669,
-   "drive2": 5.919,
-   "p_roll2": 7.537,
-   "p_roll2_c": 8.151,
-   "layup": 9.464,
-   "layup_in": 9.864,
-   "gather": 8.866,
+   "second screen": 6.879,
+   "second screen_hit": 7.199,
+   "screen2": 6.879,
+   "drive2": 7.129,
+   "p_roll2": 8.751,
+   "p_roll2_c": 9.369,
+   "layup": 10.682,
+   "layup_in": 11.082,
+   "gather": 10.084,
    "dhoscreen": 4.04,
-   "end": 11.064
+   "end": 12.282
   }
  },
  "e2al50-flare": {

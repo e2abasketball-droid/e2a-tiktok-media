@@ -38,6 +38,25 @@ def steal(p, a, x, t, style='chest', mark='p_forced'):
     return c
 
 
+def trail(p, x, o, t0, t1, lag=0.6, off=(0.35, 0.25), mind=1.15, step=0.3, ramp=0.0):
+    """defender x chases offensive player o from behind: o's spot `lag` s ago (+off), never closer than mind
+    (ramp: blend from x's own spot at t0 into the chase over `ramp` s)"""
+    pts, t = [], t0
+    s0 = p.pos(x, t0)
+    while t < t1:
+        a, n = p.pos(o, t - lag), p.pos(o, t)
+        q = (a[0] + off[0], a[1] + off[1])
+        w = min(1.0, (t - t0) / ramp) if ramp else 1.0
+        w = w * w * (3 - 2 * w)
+        q = (s0[0] + (q[0] - s0[0]) * w, s0[1] + (q[1] - s0[1]) * w)
+        d = math.hypot(q[0] - n[0], q[1] - n[1])
+        if d < mind:
+            q = (n[0] + (q[0] - n[0]) * mind / max(d, 1e-3), n[1] + (q[1] - n[1]) * mind / max(d, 1e-3))
+        pts.append((r3(t), (round(q[0], 3), round(q[1], 3))))
+        t += step
+    p.timed(x, pts)
+
+
 # ------------------------------------------------------------------------------------------- chapter 1-2: the alignment
 def align(pid='e2al50-align', lead=LEAD, hold=5.0):
     """game-speed entry into Horns, then the picture holds (O1 dribbling at the top)"""
@@ -293,14 +312,17 @@ def spain(pid='e2al50-spain', lead=0.0, pop=False, title=None):
     G = ball_screen(p, 'drop')
     B = (1.05, 5.55)                      # the back screen, on X5's way from the drop to the roller
     p.lmove('O4', T + 1.0, [(-1.2, 6.15), B], 'jog', tag='drops behind the ball screen')
-    p.lmove('X4', T + 1.5, [(-1.1, 5.0), (-0.3, 6.55)], 'shuffle', tag='follows, sagged')
+    p.lmove('X4', T + 1.5, [(-1.3, 5.3), (-1.0, 6.9)], 'shuffle', tag='follows, sagged')
     tb = r3(max(p.m['O4'].t + 0.05, G + 0.6, p.m['X5'].t + 0.2))
     p.hold_until('O4', tb + 0.8)
     p.lmove('O5', G + 0.45, [(0.6, 7.6), (-0.05, 5.4), (-0.15, 3.4)], 'run', tag='rolls past the back screen')
     p.roll('O5', G + 0.45, G + 2.0)
     p.mark('roll', G + 0.45)
     hit = r3(tb + 0.35)
-    p.timed('X5', [(hit - 0.5, (1.8, 6.5)), (hit, (1.62, 6.25)), (hit + 0.35, (1.68, 6.3)), (hit + 0.9, (1.55, 5.2)), (hit + 1.5, (0.8, 3.7))])
+    if pop:      # the helper took the roll: X5 stays caught behind the back screen a beat longer
+        p.timed('X5', [(hit - 0.5, (1.8, 6.5)), (hit, (1.62, 6.25)), (hit + 0.35, (1.68, 6.3)), (hit + 0.9, (1.65, 5.6)), (hit + 1.6, (1.4, 4.65))])
+    else:
+        p.timed('X5', [(hit - 0.5, (1.8, 6.5)), (hit, (1.62, 6.25)), (hit + 0.35, (1.68, 6.3)), (hit + 0.9, (1.55, 5.2)), (hit + 1.5, (0.8, 3.7))])
     p.screen('O4', 'X5', tb, tb + 0.8, contact=hit, kind='back', label='spain')
     p.action('spain', tb)
     p.guard('X5', 'O5', hit + 0.9)
@@ -315,7 +337,7 @@ def spain(pid='e2al50-spain', lead=0.0, pop=False, title=None):
         p.layup('O5', c, finish=(0.0, 1.45))
         p.claim(type='open', player='O5', at='p_roll_c', min=1.0, says='the big is caught: the roller is free')
     else:
-        p.lmove('X4', hit - 0.1, [(0.6, 4.6)], 'run', tag='helps on the roll')
+        p.lmove('X4', hit - 0.1, [(-0.75, 5.2), (0.3, 4.2)], 'run', tag='helps on the roll')
         p.guard('X4', 'O5', hit - 0.1)
         p.mark('help', hit - 0.1)
         t = r3(max(t, p.m['O4'].t - 0.4))
@@ -351,14 +373,14 @@ def dho_setup(pid, title, lead=0.0, o5dive=True, x4=(-2.4, 7.25)):
 
 def dho_keep():
     """fake handoff: X3 and X4 both jump toward the receiver -> O4 keeps it and drives the gap to the rim"""
-    p, c, ta, th, tp = dho_setup('e2al50-keep', 'E2AL-050 handoff counter: fake it, keep it, drive the gap', x4=(-3.25, 7.3))
-    p.route('O3', [(th - 0.15, (-4.2, 8.0)), (th + 0.11, tp), (th + 0.5, (-2.4, 9.2)), (th + 0.85, (-1.85, 9.35))])
-    p.lmove('X3', c + 0.3, [(-5.3, 4.6), (-4.55, 6.85), (-3.75, 8.75)], 'run', tag='jumps the handoff')
+    p, c, ta, th, tp = dho_setup('e2al50-keep', 'E2AL-050 handoff counter: fake it, keep it, drive the gap', x4=(-1.95, 8.05))
+    p.route('O3', [(th - 0.15, (-4.2, 8.0)), (th + 0.11, tp), (th + 0.5, (-2.4, 9.2)), (th + 0.85, (-1.85, 9.6))])
+    p.lmove('X3', c + 0.3, [(-5.3, 4.6), (-4.45, 6.4), (-3.9, 7.5)], 'run', tag='jumps the handoff')
     p.mark('jump', th - 0.45)
     p.fake('O4', 'O3', th)
     fin = (-0.55, 1.4)
-    p.dribble('O4', th + 0.32, th + 1.5, [(-2.5, 6.9), (-1.55, 4.55)], 'run', mark='drive')
-    p.lmove('X4', th + 0.45, [(-2.95, 6.7), (-1.9, 4.6), (-1.15, 2.9)], 'run', tag='beaten, chases')
+    p.dribble('O4', th + 0.32, th + 1.85, [(-2.5, 6.9), (-1.6, 4.6), (-1.05, 3.25)], 'run', mark='drive')
+    p.lmove('X4', th + 0.6, [(-1.95, 7.0), (-1.95, 5.2), (-1.85, 3.9)], 'run', tag='beaten, chases')
     p.lmove('X5', th + 0.8, [(0.85, 3.0)], 'run', tag='late help')
     p.layup('O4', p.m['O4'].t, finish=fin)
     p.claim(type='open', player='O4', at='gather', min=1.0, says='fake handoff: the gap is open')
@@ -389,10 +411,10 @@ def dho_bd():
 def dho_slip():
     """the handoff happens, X4 jumps out hard at the receiver -> O4 slips to the rim, O3 hits him"""
     p, c, ta, th, tp = dho_setup('e2al50-slip', 'E2AL-050 handoff counter: the big defender jumps out, slip')
-    p.route('O3', [(th - 0.15, (-4.2, 8.0)), (th + 0.11, tp), (th + 0.55, (-2.2, 9.15)), (th + 0.95, (-1.75, 9.3))])
+    p.route('O3', [(th - 0.15, (-4.2, 8.0)), (th + 0.11, tp), (th + 0.55, (-2.85, 9.45)), (th + 0.85, (-2.7, 9.5))])
     c2 = p.handoff('O4', 'O3', th, screen_on='X3', screen_off=th + 0.4)
     p.ball_side_hip('X3', 'O3', 0.3, th + 1.0, screens=['O4'], side='over', stances=[(0.0, 'straight'), (c + 0.8, 'ihip')])
-    p.lmove('X4', th - 0.1, [(-1.7, 8.7)], 'closeout', tag='jumps out at the receiver')
+    p.lmove('X4', th - 0.1, [(-1.95, 8.7)], 'closeout', tag='jumps out at the receiver')
     p.guard('X4', 'O3', th)
     p.mark('jump', th - 0.1)
     fin = (-0.4, 1.4)
@@ -414,28 +436,29 @@ def dho_pnr():
     p.route('O3', [(th - 0.15, (-4.2, 8.0)), (th + 0.11, tp), (th + 0.55, (-2.45, 9.25)), (th + 0.9, (-2.3, 9.3))])
     c2 = p.handoff('O4', 'O3', th, screen_on='X3', screen_off=th + 0.4)
     p.ball_side_hip('X3', 'O3', 0.3, th + 0.8, screens=['O4'], side='over', stances=[(0.0, 'straight'), (c + 0.8, 'ihip')])
-    p.lmove('X3', th + 0.85, [(-2.0, 8.4)], 'shuffle', tag='recovers in front: contained')
+    p.lmove('X3', th + 0.85, [(-3.1, 9.3), (-2.95, 8.55), (-2.3, 8.3)], 'shuffle', tag='recovers in front: contained')
     p.mark('contained', th + 0.9)
-    p.lmove('O4', th + 0.5, [(-3.6, 6.9), (-4.6, 7.3)], 'jog', tag='spaces out after the handoff')
-    p.lmove('X4', th + 0.55, [(-3.6, 6.4)], 'shuffle', tag='follows')
-    S2 = (-1.15, 8.7)
+    p.lmove('O4', th + 0.5, [(-3.8, 7.65), (-4.6, 7.3)], 'jog', tag='spaces out after the handoff')
+    p.lmove('X4', th + 0.55, [(-3.55, 6.5)], 'shuffle', tag='follows')
+    S2 = (-1.45, 8.6)
     p.lmove('O5', th - 0.9, [(1.0, 7.0), S2], 'jog', tag='comes up for the second screen')
-    p.lmove('X5', th - 0.7, [(0.35, 6.4), (-0.95, 7.2)], 'shuffle', tag='drop, with his man')
-    ts = r3(max(p.m['O5'].t + 0.05, th + 1.0))
+    p.lmove('X5', th - 0.7, [(0.35, 6.4), (-0.75, 7.05)], 'shuffle', tag='drop, with his man')
+    ts = r3(max(p.m['O5'].t + 0.05, p.m['X3'].t + 0.1, th + 1.0))
     p.dribble_to(ts + 0.2, 'O3')
     p.screen('O5', 'X3', ts, ts + 0.7, contact=ts + 0.32, kind='ball', label='second screen')
     p.act('X3', {'type': 'bump', 'from': r3(ts + 0.28), 'to': r3(ts + 0.6)})
     p.mark('screen2', ts)
     g2 = ts + 0.25
-    p.dribble('O3', g2, g2 + 1.35, [(-1.1, 9.6), (0.0, 8.9), (0.75, 7.4)], 'run', mark='drive2')
-    p.lmove('X3', ts + 0.6, [(-1.4, 7.7), (0.0, 7.6)], 'jog', tag='goes under, late')
+    p.dribble('O3', g2, g2 + 1.35, [(-1.05, 9.65), (0.0, 8.95), (0.75, 7.45)], 'run', mark='drive2')
     p.lmove('X5', g2 + 0.2, [(-0.05, 6.75)], 'shuffle', tag='contains')
-    p.lmove('O5', g2 + 0.35, [(-1.25, 7.3), (-0.6, 5.0), (-0.3, 3.4)], 'run', tag='rolls')
+    p.lmove('O5', g2 + 0.35, [(-1.05, 7.4), (-0.6, 5.0), (-0.3, 3.4)], 'run', tag='rolls')
     p.roll('O5', g2 + 0.35, g2 + 1.8)
+    p.lmove('X5', g2 + 1.0, [(-0.6, 5.7), (-0.8, 4.8)], 'run', tag='late to the roller')
     t = r3(p.m['O3'].t + 0.05)
     c3 = p.pass_('O3', 'O5', t, style='bounce', lead=True, mark='p_roll2')
-    p.lmove('X5', c3 - 0.3, [(-0.55, 4.6), (-0.4, 3.0)], 'run', tag='late')
     p.layup('O5', c3, finish=(-0.2, 1.45))
+    p.lmove('X5', p.m['X5'].t + 0.05, [(-0.55, 3.1)], 'jog', tag='too late')
+    p.lmove('X3', g2 + 0.7, [(-2.3, 9.0), (-1.75, 9.75), (-0.7, 9.85), (0.15, 9.2)], 'run', tag='stuck on the screen, chases over the top')
     return reg(p)
 
 
@@ -477,11 +500,11 @@ def flare(pid='e2al50-flare', slip=False):
         t0 = ts + 1.25
         p.cut('O4', t0, [(-0.9, 7.0), (-0.5, 4.4)], tag='slips to the rim')
         p.mark('slip', t0)
-        p.lmove('X1', t0 + 0.3, [(-0.65, 7.6), (-0.4, 5.6), (-0.3, 3.7)], 'run', tag='late')
         p.lmove('X5', t0 + 0.4, [(1.3, 4.1)], 'run', tag='late help')
         tc = p.catch_on_run('O4', t0, fin, 2.6)
         c2 = p.lead_pass('O5', 'O4', tc, style='bounce', mark='p_slip')
         p.layup('O4', c2, finish=fin)
+        trail(p, 'X1', 'O4', hit + 1.5, c2 + 2.2)   # beaten by the screen: chases the slip from behind
         p.claim(type='open', player='O4', at='p_slip_c', min=0.9, says='flare taken away: the screener slips')
     return reg(p)
 
