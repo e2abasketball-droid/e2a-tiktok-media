@@ -1,12 +1,12 @@
 #!/bin/bash
-# E2AL-030 render (from template/), resumable: muted 1080p chunks of $CH frames into $W, then concat + the final mix.
-#   bash learn/episodes/E2AL-030/_render.sh [CH=450] [W=/tmp/e2al30/chunks]
+# E2AL-032 render (from template/), resumable: muted 1080p chunks of $CH frames into $W, then concat + the final mix.
+#   bash learn/episodes/E2AL-032/_render.sh [CH=450] [W=/tmp/e2al32/chunks]
 set -e
 HS=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell
-P=learn/episodes/E2AL-030/e2al030.props.json
-W=${W:-/tmp/e2al30/chunks}; CH=${CH:-450}
+P=learn/episodes/E2AL-032/e2al032.props.json
+W=${W:-/tmp/e2al32/chunks}; CH=${CH:-450}
 mkdir -p $W
-N=$(python3 -c "import json,math;m=json.load(open('learn/episodes/E2AL-030/e2al030.meta.json'));print(math.ceil(m['duration']*30))")
+N=$(python3 -c "import json,math;m=json.load(open('learn/episodes/E2AL-032/e2al032.meta.json'));print(math.ceil(m['duration']*30))")
 for ((a=0; a<N; a+=CH)); do
   b=$((a+CH-1)); [ $b -ge $N ] && b=$((N-1))
   f=$W/c$(printf %05d $a).mp4
