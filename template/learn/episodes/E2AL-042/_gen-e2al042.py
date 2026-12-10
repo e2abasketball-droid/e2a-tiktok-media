@@ -300,8 +300,8 @@ def build(words, voice, music=None):
     item('caption', W(10, 'The'), t1, text='THE LOW DEFENDERS: THE RIM AND THE BASELINE', tone='white')
     mo = M['overload']
     t0, t1 = seg(11)
-    clip('02-short', t0, t1, 'overload', [(t0, mo['p_corner'] + 0.2), (t1, mo['p_post'] + 0.5)], same(CAM_L, t0, t1),
-         std('overload', t0, t1) + [space(-3.3, 1.0, S(11), t1, 0.9)], [pin('O5', 'SHORT CORNER', W(11, 'short') - 0.2, t1, 'gold')])
+    clip('02-short', t0, t1, 'overload', [(t0, mo['p_corner'] + 0.2), (t1, mo['p_post'] + 0.5)], same(CAM_R, t0, t1),
+         std('overload', t0, t1) + [space(2.9, 0.9, S(11), t1, 0.9), ring('X4', S(11), t1, WHITE, 1.0)], [pin('O5', 'SHORT CORNER', W(11, 'short') - 0.2, t1, 'gold')])
     item('caption', S(11), t1, text='THE SHORT CORNER: BEHIND THE LOW DEFENDER')
     t0, t1 = seg(12)
     clip('02-gaps', t0, t1, 'gaps', [(t0, mg['p_corner'] - 0.2), (t1, mg['p_back'] + 1.0)], same(CAM_MAIN, t0, t1), std('gaps', t0, t1))
@@ -406,13 +406,13 @@ def build(words, voice, music=None):
     # =========================================================================================== 06 OVERLOADS
     chapter(6, 32, 'CREATING DYNAMIC OVERLOADS', 'Make one defender choose.')
     t0, t1 = seg(32)
-    clip('06-set', t0, t1, 'overload', [(t0, 0.2), (t1, mo['p_corner'] + 0.5)], same(CAM_L, t0, t1),
+    clip('06-set', t0, t1, 'overload', [(t0, 0.2), (t1, mo['p_corner'] + 0.5)], same(CAM_R, t0, t1),
          std('overload', t0, t1) + [ring('O3', W(32, 'wing') - 0.2, t1, GOLD, 0.9), ring('O4', W(32, 'corner') - 0.2, t1, GOLD, 0.9),
                                     ring('O5', W(32, 'short') - 0.2, t1, GOLD, 0.9)])
     item('caption', S(32), t1, text='OVERLOAD ONE SIDE: WING · CORNER · SHORT CORNER')
     t0, t1 = seg(33)
-    clip('06-choose', t0, t1, 'overload', [(t0, mo['p_corner'] + 0.5), (t1, mo['layup_in'] + 0.3)], same(CAM_L, t0, t1),
-         std('overload', t0, t1) + [ring('X3', S(33), t1, RED, 1.0, True)], [pin('X3', '?', W(33, 'choose') - 0.3, t1, 'white')], maxv=0.8)
+    clip('06-choose', t0, t1, 'overload', [(t0, mo['p_corner'] + 0.5), (t1, mo['layup_in'] + 0.3)], same(CAM_R, t0, t1),
+         std('overload', t0, t1) + [ring('X4', S(33), t1, RED, 1.0, True)], [pin('X4', '?', W(33, 'choose') - 0.3, t1, 'white')], maxv=0.8)
     item('caption', S(33), W(33, 'Someone') - 0.1, text='ONE LOW DEFENDER · THE CORNER AND THE SHORT CORNER', tone='white')
     item('caption', W(33, 'Someone'), t1, text='SOMEONE HAS TO CHOOSE')
     mr = M['overload-rev']
