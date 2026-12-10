@@ -1,0 +1,459 @@
+{
+ "e2al14-c2-shift": {
+  "title": "E2AL-014 ch2: the 1-3-1 shifts, the baseline defender covers both corners",
+  "duration": 13.491,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 1.0,
+   "p_wing_c": 1.736,
+   "p_corner": 2.836,
+   "p_corner_c": 3.63,
+   "p_back": 4.83,
+   "p_back_c": 5.628,
+   "p_top": 6.628,
+   "p_top_c": 7.377,
+   "p_lwing": 8.377,
+   "p_lwing_c": 9.197,
+   "p_lcorner": 10.297,
+   "p_lcorner_c": 11.091,
+   "end": 13.491
+  }
+ },
+ "e2al14-c3-bad": {
+  "title": "E2AL-014 ch3: attackers in front of the defenders",
+  "duration": 7.13,
+  "marks": {
+   "start": 0.0,
+   "p1": 1.0,
+   "p1_c": 1.71,
+   "p2": 2.81,
+   "p2_c": 3.52,
+   "p3": 4.62,
+   "p3_c": 5.33,
+   "static": 1.6,
+   "end": 7.13
+  }
+ },
+ "e2al14-c3-good": {
+  "title": "E2AL-014 ch3: two guards in the gaps, middle, two on the baseline",
+  "duration": 6.683,
+  "marks": {
+   "start": 0.0,
+   "threats": 0.6,
+   "p1": 1.3,
+   "p1_c": 1.968,
+   "p_corner": 3.068,
+   "p_corner_c": 4.107,
+   "two_corners": 4.707,
+   "end": 6.683
+  }
+ },
+ "e2al14-c4-wing": {
+  "title": "E2AL-014 ch4: wing steps up to the guard, the pass behind him to the wing",
+  "duration": 5.598,
+  "marks": {
+   "start": 0.0,
+   "p_guard": 1.0,
+   "p_guard_c": 1.668,
+   "stepup": 1.868,
+   "p_wing": 2.218,
+   "p_wing_c": 2.878,
+   "shot": 3.328,
+   "shot_in": 4.398,
+   "end": 5.598
+  },
+  "read": "wing"
+ },
+ "e2al14-c4-hp": {
+  "title": "E2AL-014 ch4: wing steps up, the high post flashes behind him",
+  "duration": 7.036,
+  "marks": {
+   "start": 0.0,
+   "p_guard": 1.0,
+   "p_guard_c": 1.668,
+   "stepup": 1.868,
+   "p_hp": 2.218,
+   "p_hp_c": 2.748,
+   "p_kick": 3.498,
+   "p_kick_c": 4.266,
+   "shot": 4.766,
+   "shot_in": 5.836,
+   "end": 7.036
+  },
+  "read": "hp"
+ },
+ "e2al14-c5-middle": {
+  "title": "E2AL-014 ch5: corner catch, baseline defender out, middle defender drops, high post",
+  "duration": 6.755,
+  "marks": {
+   "start": 0.0,
+   "p_corner": 0.8,
+   "p_corner_c": 1.594,
+   "empty": 1.894,
+   "p_hp": 2.294,
+   "p_hp_c": 3.211,
+   "p_in": 3.911,
+   "p_in_c": 4.557,
+   "layup": 5.155,
+   "layup_in": 5.555,
+   "gather": 4.557,
+   "end": 6.755
+  },
+  "read": "middle"
+ },
+ "e2al14-c5-wing": {
+  "title": "E2AL-014 ch5: the wing defender takes the corner, the wing is free",
+  "duration": 5.712,
+  "marks": {
+   "start": 0.0,
+   "p_corner": 0.8,
+   "p_corner_c": 1.594,
+   "wing_down": 1.794,
+   "p_back": 2.144,
+   "p_back_c": 2.942,
+   "shot": 3.442,
+   "shot_in": 4.512,
+   "end": 5.712
+  },
+  "read": "wing"
+ },
+ "e2al14-c6-lay": {
+  "title": "E2AL-014 ch6: baseline runner, short corner catch, layup",
+  "duration": 8.905,
+  "marks": {
+   "start": 0.0,
+   "p1": 0.8,
+   "p1_c": 1.468,
+   "p_wing": 2.068,
+   "p_wing_c": 2.605,
+   "run": 1.2,
+   "p_sc": 4.049,
+   "p_sc_c": 4.85,
+   "layup": 7.305,
+   "layup_in": 7.705,
+   "gather": 6.707,
+   "end": 8.905
+  },
+  "read": "layup"
+ },
+ "e2al14-c6-dump": {
+  "title": "E2AL-014 ch6: short corner catch, the middle defender helps, dump-off",
+  "duration": 8.725,
+  "marks": {
+   "start": 0.0,
+   "p1": 0.8,
+   "p1_c": 1.468,
+   "p_wing": 2.068,
+   "p_wing_c": 2.605,
+   "run": 1.2,
+   "p_sc": 4.049,
+   "p_sc_c": 4.85,
+   "p_dump": 5.6,
+   "p_dump_c": 6.205,
+   "shot": 6.605,
+   "shot_in": 7.525,
+   "end": 8.725
+  },
+  "read": "dump"
+ },
+ "e2al14-c6-kick": {
+  "title": "E2AL-014 ch6: short corner catch, the wing sinks, kick to the corner",
+  "duration": 11.211,
+  "marks": {
+   "start": 0.0,
+   "p1": 0.8,
+   "p1_c": 1.468,
+   "p_wing": 2.068,
+   "p_wing_c": 2.605,
+   "run": 1.2,
+   "p_sc": 4.049,
+   "p_sc_c": 4.85,
+   "p_kick": 7.983,
+   "p_kick_c": 8.491,
+   "shot": 8.941,
+   "shot_in": 10.011,
+   "end": 11.211
+  },
+  "read": "kick"
+ },
+ "e2al14-c7-stepup": {
+  "title": "E2AL-014 ch7: high post catch, baseline defender steps up, pass behind him",
+  "duration": 6.995,
+  "marks": {
+   "start": 0.0,
+   "p_rev": 0.7,
+   "p_rev_c": 1.237,
+   "head": 0.75,
+   "flash": 0.8,
+   "p_hp": 2.064,
+   "p_hp_c": 2.709,
+   "face": 3.109,
+   "p_base": 3.609,
+   "p_base_c": 4.301,
+   "layup": 5.395,
+   "layup_in": 5.795,
+   "gather": 4.797,
+   "end": 6.995
+  },
+  "read": "baseline"
+ },
+ "e2al14-c7-pinch": {
+  "title": "E2AL-014 ch7: high post catch, the wing pinches, hit the open shooter",
+  "duration": 7.023,
+  "marks": {
+   "start": 0.0,
+   "p_rev": 0.7,
+   "p_rev_c": 1.237,
+   "head": 0.75,
+   "flash": 0.8,
+   "p_hp": 2.064,
+   "p_hp_c": 2.709,
+   "face": 3.109,
+   "p_kick": 3.609,
+   "p_kick_c": 4.253,
+   "shot": 4.753,
+   "shot_in": 5.823,
+   "end": 7.023
+  },
+  "read": "shooter"
+ },
+ "e2al14-c7-shoot": {
+  "title": "E2AL-014 ch7: high post catch, nobody comes, shoot",
+  "duration": 5.779,
+  "marks": {
+   "start": 0.0,
+   "p_rev": 0.7,
+   "p_rev_c": 1.237,
+   "head": 0.75,
+   "flash": 0.8,
+   "p_hp": 2.064,
+   "p_hp_c": 2.709,
+   "face": 3.109,
+   "shot": 3.659,
+   "shot_in": 4.579,
+   "end": 5.779
+  },
+  "read": "shoot"
+ },
+ "e2al14-c8-reversal": {
+  "title": "E2AL-014 ch8: fast reversal, two quick passes",
+  "duration": 6.464,
+  "marks": {
+   "start": 0.0,
+   "p1": 0.8,
+   "p1_c": 1.337,
+   "p2": 1.687,
+   "p2_c": 2.355,
+   "p3": 2.705,
+   "p3_c": 3.744,
+   "shot": 4.194,
+   "shot_in": 5.264,
+   "end": 6.464
+  }
+ },
+ "e2al14-c8-skip": {
+  "title": "E2AL-014 ch8: skip pass to the far corner, long baseline rotation",
+  "duration": 5.592,
+  "marks": {
+   "start": 0.0,
+   "p_wing_c": 0.5,
+   "shift": 1.0,
+   "p_skip": 1.1,
+   "p_skip_c": 2.872,
+   "shot": 3.322,
+   "shot_in": 4.392,
+   "end": 5.592
+  }
+ },
+ "e2al14-c9-wingtrap": {
+  "title": "E2AL-014 ch9: wing trap, pivot away, pass out to the guard behind it",
+  "duration": 4.264,
+  "marks": {
+   "start": 0.0,
+   "p_wing_c": 0.4,
+   "trap": 1.085,
+   "pivot": 0.9,
+   "outlets": 1.3,
+   "p_out": 1.75,
+   "p_out_c": 2.664,
+   "end": 4.264
+  },
+  "read": "wing"
+ },
+ "e2al14-c9-cornertrap": {
+  "title": "E2AL-014 ch9: corner trap, pivot, pass to the middle",
+  "duration": 7.672,
+  "marks": {
+   "start": 0.0,
+   "p_corner": 0.8,
+   "p_corner_c": 1.594,
+   "trap": 2.296,
+   "pivot": 2.094,
+   "outlets": 2.494,
+   "p_out": 2.944,
+   "p_out_c": 4.05,
+   "p_in": 4.8,
+   "p_in_c": 5.474,
+   "layup": 6.072,
+   "layup_in": 6.472,
+   "gather": 5.474,
+   "end": 7.672
+  }
+ },
+ "e2al14-c10-short": {
+  "title": "E2AL-014 ch10: out of the trap, fast pass, the long closeout stops short: shoot",
+  "duration": 7.404,
+  "marks": {
+   "start": 0.0,
+   "p_wing_c": 0.4,
+   "trap": 1.085,
+   "pivot": 0.9,
+   "outlets": 1.3,
+   "p_out": 1.75,
+   "p_out_c": 2.664,
+   "p_corner": 3.064,
+   "p_corner_c": 4.684,
+   "four_v_three": 2.264,
+   "shot": 5.134,
+   "shot_in": 6.204,
+   "end": 7.404
+  },
+  "read": "short"
+ },
+ "e2al14-c10-fly": {
+  "title": "E2AL-014 ch10: long closeout flies at the shooter: shot fake, drive",
+  "duration": 8.819,
+  "marks": {
+   "start": 0.0,
+   "p_wing_c": 0.4,
+   "trap": 1.085,
+   "pivot": 0.9,
+   "outlets": 1.3,
+   "p_out": 1.75,
+   "p_out_c": 2.664,
+   "p_corner": 3.064,
+   "p_corner_c": 4.684,
+   "four_v_three": 2.264,
+   "fake": 4.764,
+   "drive": 5.184,
+   "shot": 6.699,
+   "shot_in": 7.619,
+   "end": 8.819
+  },
+  "read": "fly"
+ },
+ "e2al14-c10-extra": {
+  "title": "E2AL-014 ch10: long closeout under control, help comes: one more pass",
+  "duration": 9.138,
+  "marks": {
+   "start": 0.0,
+   "p_wing_c": 0.4,
+   "trap": 1.085,
+   "pivot": 0.9,
+   "outlets": 1.3,
+   "p_out": 1.75,
+   "p_out_c": 2.664,
+   "p_corner": 3.064,
+   "p_corner_c": 4.684,
+   "four_v_three": 2.264,
+   "p_extra": 5.284,
+   "p_extra_c": 6.368,
+   "shot": 6.868,
+   "shot_in": 7.938,
+   "end": 9.138
+  },
+  "read": "extra"
+ },
+ "e2al14-m1-wrong": {
+  "title": "E2AL-014 mistake 1: dribbling into the trap",
+  "duration": 7.022,
+  "marks": {
+   "start": 0.0,
+   "p1": 0.7,
+   "p1_c": 1.368,
+   "dribble": 1.968,
+   "trap": 3.023,
+   "p_force": 4.316,
+   "p_force_c": 5.522,
+   "steal_c": 5.522,
+   "steal": 5.522,
+   "end": 7.022
+  },
+  "verdict": "mistake"
+ },
+ "e2al14-m1-right": {
+  "title": "E2AL-014 mistake 1 fix: pass before the trap arrives",
+  "duration": 6.292,
+  "marks": {
+   "start": 0.0,
+   "p1": 0.7,
+   "p1_c": 1.368,
+   "dribble": 1.868,
+   "p_early": 2.81,
+   "p_early_c": 3.522,
+   "shot": 4.022,
+   "shot_in": 5.092,
+   "end": 6.292
+  },
+  "verdict": "right"
+ },
+ "e2al14-m2-wrong": {
+  "title": "E2AL-014 mistake 2: poor spacing",
+  "duration": 4.85,
+  "marks": {
+   "start": 0.0,
+   "crowd": 0.4,
+   "p1": 1.0,
+   "p1_c": 1.405,
+   "p2": 2.405,
+   "p2_c": 3.05,
+   "covered": 3.55,
+   "end": 4.85
+  },
+  "verdict": "mistake"
+ },
+ "e2al14-m3-wrong": {
+  "title": "E2AL-014 mistake 3: slow ball movement",
+  "duration": 8.644,
+  "marks": {
+   "start": 0.0,
+   "p1": 0.8,
+   "p1_c": 1.337,
+   "p2": 3.337,
+   "p2_c": 4.005,
+   "hold": 4.305,
+   "p3": 6.005,
+   "p3_c": 7.044,
+   "set": 7.044,
+   "end": 8.644
+  },
+  "verdict": "mistake"
+ },
+ "e2al14-m4-wrong": {
+  "title": "E2AL-014 mistake 4: ignoring the baseline",
+  "duration": 3.668,
+  "marks": {
+   "start": 0.0,
+   "p1": 0.8,
+   "p1_c": 1.468,
+   "nobody": 1.668,
+   "sandwich": 2.368,
+   "end": 3.668
+  },
+  "verdict": "mistake"
+ },
+ "e2al14-m5-wrong": {
+  "title": "E2AL-014 mistake 5: forcing a pass through a defender",
+  "duration": 3.34,
+  "marks": {
+   "start": 0.0,
+   "closed": 0.6,
+   "p_force": 1.2,
+   "p_force_c": 1.84,
+   "steal_c": 1.84,
+   "steal": 1.84,
+   "end": 3.34
+  },
+  "verdict": "mistake"
+ }
+}
