@@ -1,0 +1,461 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -19.21,
+ "voice_in": {
+  "I": -24.9,
+  "LRA": 3.0,
+  "TP": -5.2
+ },
+ "voice_out": {
+  "I": -16.3,
+  "LRA": 2.8,
+  "TP": -2.0
+ },
+ "lines": [
+  {
+   "text": "The run and jump. Man-to-man pressure, a surprise switch, and one question for every defender: jump, trap, or recover?",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.93,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.03
+  },
+  {
+   "text": "This is not a zone press. In the one-two-one-one and the two-two-one, each defender guards an area. Here, each defender starts with a man.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.33,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.92
+  },
+  {
+   "text": "The zone presses wait for the ball in their traps. The run and jump creates the trap where the dribbler cannot see it.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.89,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.3
+  },
+  {
+   "text": "The goal is not a steal every time. It is a rushed decision, a lost second, and a defense that never breaks.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.2,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.03
+  },
+  {
+   "text": "Four actions. Learn the difference.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.7,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.74
+  },
+  {
+   "text": "The jump switch: a teammate jumps into the dribbler's path, and the two defenders exchange men.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.28,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.08
+  },
+  {
+   "text": "The double-team trap: the jumper stops the ball, and the first defender stays. Two on the ball.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.59,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.36
+  },
+  {
+   "text": "The rotation: the defenders behind the ball move up, one man each, to take away the passes.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.63,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.48
+  },
+  {
+   "text": "And the recovery: when the action fails, everyone sprints back and finds a man. Not every switch ends in a trap.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.36,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.25
+  },
+  {
+   "text": "After a made basket, all five defenders pick up their men, full court.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.59,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.68
+  },
+  {
+   "text": "D one plays the receiver at an arm's length. The catch is allowed, but only wide.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.6,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.65
+  },
+  {
+   "text": "D two, ahead of the ball, sits off his man, in the dribbler's path. D three helps in the middle. D five stays deeper than the deepest attacker.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.26,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.01
+  },
+  {
+   "text": "D four faces the inbounder, then drops to the middle. The pass back is allowed: it goes away from the basket.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.49,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.19
+  },
+  {
+   "text": "D one sits on the middle shoulder and pushes the dribbler towards the sideline.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.93,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.38
+  },
+  {
+   "text": "No reaching. No gambling. Move your feet, turn him, and make him dribble fast in one direction.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.49,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.68
+  },
+  {
+   "text": "Every hard dribble towards D two is a step into the trap.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.55,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.18
+  },
+  {
+   "text": "If he turns his back, or speeds up with his head down, the jumper is ready.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.05,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.93
+  },
+  {
+   "text": "Five signals tell the jumper: go.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.44,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.65
+  },
+  {
+   "text": "One. An uncontrolled dribble.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.03,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.77
+  },
+  {
+   "text": "Two. A change of direction that turns the dribbler's back to the jumper.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.58,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.35
+  },
+  {
+   "text": "Three. The dribbler loses his vision of the floor.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.17,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.21
+  },
+  {
+   "text": "Four. The ball approaches the sideline.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.76,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.45
+  },
+  {
+   "text": "Five. A teammate in the right spot: ahead of the ball, on the blind side, a few steps away.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.99,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.18
+  },
+  {
+   "text": "D two leaves when the dribbler is about four steps away, and arrives set: feet planted, square to the ball, no contact. D one runs to D two's man. That is the jump switch.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.71,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.46
+  },
+  {
+   "text": "Now the trap. D two stops the ball, and D one does not leave.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.21,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.07
+  },
+  {
+   "text": "D one closes from behind, on the middle side. Knees close, hands up, no reaching. The sideline is the third defender.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.7,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.5
+  },
+  {
+   "text": "Both defenders arrive with their feet, not their hands. Contact is a foul, not a steal.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.78,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.56
+  },
+  {
+   "text": "The dribbler must stop. Now he needs a pass, under pressure, with the clock running.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.73,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.23
+  },
+  {
+   "text": "Trap when the dribbler is turned, near the line, and the help behind you is ready. If not, switch.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.01,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.14
+  },
+  {
+   "text": "A trap leaves one attacker open. The rotation decides which one.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.12,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.08
+  },
+  {
+   "text": "D five shades to the pass up the line, still the deepest. D four takes the middle lane.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.91,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.26
+  },
+  {
+   "text": "D three sinks to the weak side, between the ball and the basket.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.47,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.2
+  },
+  {
+   "text": "The open players are behind the ball, far from the basket. Those passes are allowed.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.07,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.08
+  },
+  {
+   "text": "Without a trap, the chain is the same: D three picks up D two's man, and D one runs to D three's man. Everyone moves up one man.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.29,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.04
+  },
+  {
+   "text": "The trapped player looks for three passes: up the line, the middle, and back.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.19,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.11
+  },
+  {
+   "text": "Read his eyes and the ball, not your man. Shoot the lane only when you can get there first.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.21,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.05
+  },
+  {
+   "text": "A lob up the line, D five steps in front. Turnover.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.24,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.75
+  },
+  {
+   "text": "Leave too early, and you open the pass behind you.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.71,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.39
+  },
+  {
+   "text": "Whatever happens up the floor, one rule stays: somebody owns the basket.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.79,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.37
+  },
+  {
+   "text": "The deepest defender never jumps. He stops the long pass, and delays the two-on-one until help arrives.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.86,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.39
+  },
+  {
+   "text": "A turnover is a bonus. An easy layup is a failure of the whole system.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.03,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.87
+  },
+  {
+   "text": "Sometimes the offense wins. A quick pass out of the jump, and the ball is past the first line.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.9,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.72
+  },
+  {
+   "text": "Recover. Sprint back, below the ball. Basket first.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.8,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.08
+  },
+  {
+   "text": "Stop the ball. The nearest defender takes the most dangerous player.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.15,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.0
+  },
+  {
+   "text": "Talk, find a man, and switch back to your own only when the ball is stopped.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.05,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.01
+  },
+  {
+   "text": "Seconds later, the run and jump is a half-court man-to-man.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.28,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.75
+  },
+  {
+   "text": "One. Jumping too early. The dribbler sees it and passes. Fix: leave when his head is down, arrive with the dribble.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.38,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.15
+  },
+  {
+   "text": "Two. Poor communication. The jumper goes, the defender behind him does not know. Fix: call jump, switch, trap.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.87,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.73
+  },
+  {
+   "text": "Three. Leaving an easy pass. The trap is set, but the middle is empty. Fix: someone always takes the next pass.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.51,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.34
+  },
+  {
+   "text": "Four. Failing to rotate. The jumper's man is wide open. Fix: everyone moves up one man.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.72,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.57
+  },
+  {
+   "text": "Five. Forgetting the basket. The safety jumps too. Fix: the deepest defender stays home.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.79,
+   "gain_db": 1.09,
+   "level_out_rel_db": -1.7
+  },
+  {
+   "text": "Pressure the ball, and push it towards a teammate.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.84,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.42
+  },
+  {
+   "text": "Jump on a signal, not on a guess. Switch, trap, or rotate, and say it out loud.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.73,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.56
+  },
+  {
+   "text": "Protect the passes, protect the basket, and when it fails, recover together.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.75,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.75
+  },
+  {
+   "text": "E2A Learn. More than a game.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.72,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.47
+  }
+ ],
+ "mix": {
+  "I": -14.6,
+  "LRA": 2.7,
+  "TP": -1.5
+ }
+}
