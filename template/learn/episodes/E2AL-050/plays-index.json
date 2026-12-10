@@ -21,7 +21,7 @@
  },
  "e2al50-pnr": {
   "title": "E2AL-050 Horns pick and roll: the helper stays home, hit the roller",
-  "duration": 7.477,
+  "duration": 7.669,
   "marks": {
    "start": 0.0,
    "set": 2.05,
@@ -39,13 +39,13 @@
    "layup": 5.877,
    "layup_in": 6.277,
    "gather": 5.279,
-   "end": 7.477
+   "end": 7.669
   },
   "side": "right"
  },
  "e2al50-pnr-l": {
   "title": "E2AL-050 Horns pick and roll with the left elbow",
-  "duration": 7.477,
+  "duration": 7.669,
   "marks": {
    "start": 0.0,
    "set": 2.05,
@@ -63,7 +63,7 @@
    "layup": 5.877,
    "layup_in": 6.277,
    "gather": 5.279,
-   "end": 7.477
+   "end": 7.669
   },
   "side": "left"
  },
@@ -131,7 +131,7 @@
  },
  "e2al50-rollpop2": {
   "title": "E2AL-050 roll and pop: he stays home, the roller is open",
-  "duration": 7.477,
+  "duration": 7.669,
   "marks": {
    "start": 0.0,
    "set": 2.05,
@@ -148,7 +148,7 @@
    "layup": 5.877,
    "layup_in": 6.277,
    "gather": 5.279,
-   "end": 7.477
+   "end": 7.669
   }
  },
  "e2al50-bd": {
@@ -325,7 +325,7 @@
    "ho_c": 4.24,
    "jump": 3.92,
    "slip": 4.47,
-   "p_slip": 5.252,
+   "p_slip": 5.267,
    "p_slip_c": 5.962,
    "layup": 8.228,
    "layup_in": 8.628,
@@ -394,6 +394,356 @@
    "layup_in": 7.665,
    "gather": 6.667,
    "end": 8.865
+  }
+ },
+ "e2al50-switch": {
+  "title": "E2AL-050 against the switch: seal the smaller defender",
+  "duration": 9.114,
+  "marks": {
+   "start": 0.0,
+   "set": 2.05,
+   "go": 2.2,
+   "screen": 2.05,
+   "screen_hit": 2.22,
+   "ballscreen": 2.05,
+   "switch": 2.2,
+   "drive": 2.2,
+   "o4top": 2.5,
+   "seal": 3.9,
+   "p_post": 4.45,
+   "p_post_c": 5.501,
+   "layup": 7.514,
+   "layup_in": 7.914,
+   "gather": 6.916,
+   "end": 9.114
+  }
+ },
+ "e2al50-hedge": {
+  "title": "E2AL-050 against the hedge: hit the roller early",
+  "duration": 7.571,
+  "marks": {
+   "start": 0.0,
+   "set": 2.05,
+   "go": 2.2,
+   "screen": 2.05,
+   "screen_hit": 2.22,
+   "ballscreen": 2.05,
+   "drive": 2.2,
+   "hedge": 1.95,
+   "o4top": 2.5,
+   "roll": 2.7,
+   "p_roll": 3.45,
+   "p_roll_c": 4.56,
+   "layup": 5.971,
+   "layup_in": 6.371,
+   "gather": 5.373,
+   "end": 7.571
+  }
+ },
+ "e2al50-blitz": {
+  "title": "E2AL-050 against the blitz: short roll, four on three",
+  "duration": 9.319,
+  "marks": {
+   "start": 0.0,
+   "set": 2.05,
+   "go": 2.2,
+   "screen": 2.05,
+   "screen_hit": 2.22,
+   "ballscreen": 2.05,
+   "drive": 2.2,
+   "trap": 2.8,
+   "retreat": 3.175,
+   "roll": 2.65,
+   "p_short": 3.94,
+   "p_short_c": 4.62,
+   "4v3": 4.72,
+   "stepup": 4.27,
+   "p_dump": 5.62,
+   "p_dump_c": 6.356,
+   "layup": 7.719,
+   "layup_in": 8.119,
+   "gather": 7.121,
+   "end": 9.319
+  }
+ },
+ "e2al50-bsdho": {
+  "title": "E2AL-050 consecutive actions: ball screen, then a handoff",
+  "duration": 10.392,
+  "marks": {
+   "start": 0.0,
+   "set": 2.05,
+   "go": 2.2,
+   "screen": 2.05,
+   "screen_hit": 2.22,
+   "ballscreen": 2.05,
+   "drive": 2.2,
+   "o4top": 2.5,
+   "roll": 2.65,
+   "contained": 3.6,
+   "p_rev": 3.95,
+   "p_rev_c": 4.572,
+   "bring": 4.872,
+   "ho": 6.272,
+   "ho_c": 6.492,
+   "dho": 6.272,
+   "shot": 8.272,
+   "shot_in": 9.192,
+   "dhoscreen": 6.292,
+   "dhoscreen_hit": 6.612,
+   "end": 10.392
+  }
+ },
+ "e2al50-rev": {
+  "title": "E2AL-050 consecutive actions: pick and roll, then the weak-side reversal",
+  "duration": 8.36,
+  "marks": {
+   "start": 0.0,
+   "set": 2.05,
+   "go": 2.2,
+   "screen": 2.05,
+   "screen_hit": 2.22,
+   "ballscreen": 2.05,
+   "drive": 2.2,
+   "show": 2.15,
+   "o4top": 2.5,
+   "roll": 2.65,
+   "tag": 2.95,
+   "p_rev": 3.8,
+   "p_rev_c": 4.52,
+   "reversal": 3.8,
+   "p_swing": 4.97,
+   "p_swing_c": 5.59,
+   "shot": 6.09,
+   "shot_in": 7.16,
+   "end": 8.36
+  }
+ },
+ "e2al50-deny2": {
+  "title": "E2AL-050 consecutive actions: the entry is denied, second screen",
+  "duration": 9.143,
+  "marks": {
+   "start": 0.0,
+   "denied": 0.65,
+   "set": 3.55,
+   "go": 3.7,
+   "screen": 3.55,
+   "screen_hit": 3.72,
+   "ballscreen": 3.55,
+   "drive": 3.7,
+   "show": 3.65,
+   "roll": 4.15,
+   "pop": 4.0,
+   "help": 4.2,
+   "p_pop": 5.15,
+   "p_pop_c": 6.373,
+   "shot": 6.873,
+   "shot_in": 7.943,
+   "end": 9.143
+  }
+ },
+ "e2al50-m-static": {
+  "title": "E2AL-050 mistake: static elbows, the help is free",
+  "duration": 5.2,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.6,
+   "help": 1.4,
+   "crowd": 2.3,
+   "end": 5.2
+  }
+ },
+ "e2al50-m-bigs": {
+  "title": "E2AL-050 mistake: both bigs roll into the same space",
+  "duration": 6.4,
+  "marks": {
+   "start": 0.0,
+   "set": 2.05,
+   "go": 2.2,
+   "screen": 2.05,
+   "screen_hit": 2.22,
+   "ballscreen": 2.05,
+   "drive": 2.2,
+   "roll": 2.65,
+   "crowd": 3.8,
+   "end": 6.4
+  }
+ },
+ "e2al50-m-predet": {
+  "title": "E2AL-050 mistake: a predetermined read, the pass goes into the help",
+  "duration": 5.921,
+  "marks": {
+   "start": 0.0,
+   "set": 2.05,
+   "go": 2.2,
+   "screen": 2.05,
+   "screen_hit": 2.22,
+   "ballscreen": 2.05,
+   "drive": 2.2,
+   "show": 2.15,
+   "o4top": 2.5,
+   "roll": 2.65,
+   "tag": 2.8,
+   "p_forced": 3.75,
+   "p_forced_c": 4.621,
+   "steal": 4.621,
+   "end": 5.921
+  }
+ },
+ "e2al50-m-angle": {
+  "title": "E2AL-050 mistake: a bad screen angle",
+  "duration": 5.5,
+  "marks": {
+   "start": 0.0,
+   "set": 2.05,
+   "go": 2.2,
+   "screen": 2.05,
+   "ballscreen": 2.05,
+   "drive": 2.2,
+   "noadv": 3.1,
+   "end": 5.5
+  }
+ },
+ "e2al50-m-moving": {
+  "title": "E2AL-050 mistake: a moving screen, offensive foul",
+  "duration": 5.0,
+  "marks": {
+   "start": 0.0,
+   "screen": 2.1,
+   "screen_hit": 2.25,
+   "ballscreen": 2.1,
+   "drive": 2.0,
+   "foul": 2.25,
+   "end": 5.0
+  }
+ },
+ "e2al50-m-stop": {
+  "title": "E2AL-050 mistake: stopping after one action",
+  "duration": 7.0,
+  "marks": {
+   "start": 0.0,
+   "set": 2.05,
+   "go": 2.2,
+   "screen": 2.05,
+   "screen_hit": 2.22,
+   "ballscreen": 2.05,
+   "drive": 2.2,
+   "roll": 2.65,
+   "dead": 4.6,
+   "end": 7.0
+  }
+ },
+ "e2al50-m-force": {
+  "title": "E2AL-050 mistake: forcing a pass into a closed window",
+  "duration": 3.299,
+  "marks": {
+   "start": 0.0,
+   "denied": 0.65,
+   "p_forced": 1.45,
+   "p_forced_c": 1.999,
+   "steal": 1.999,
+   "end": 3.299
+  }
+ },
+ "e2al50-g1": {
+  "title": "E2AL-050 game 1: Horns pick and roll, the low man is late",
+  "duration": 10.269,
+  "marks": {
+   "start": 0.0,
+   "bring": 0.0,
+   "horns": 2.6,
+   "set": 4.65,
+   "go": 4.8,
+   "screen": 4.65,
+   "screen_hit": 4.82,
+   "ballscreen": 4.65,
+   "drive": 4.8,
+   "show": 4.75,
+   "o4top": 5.1,
+   "roll": 5.25,
+   "home": 5.7,
+   "p_roll": 6.3,
+   "p_roll_c": 7.164,
+   "layup": 8.477,
+   "layup_in": 8.877,
+   "gather": 7.879,
+   "end": 10.269
+  },
+  "side": "right"
+ },
+ "e2al50-g2": {
+  "title": "E2AL-050 game 2: elbow entry, handoff, kick, extra pass",
+  "duration": 13.734,
+  "marks": {
+   "start": 0.0,
+   "bring": 5.02,
+   "horns": 2.6,
+   "p_entry": 4.0,
+   "p_entry_c": 4.62,
+   "elbow_entry": 4.0,
+   "ho": 6.62,
+   "ho_c": 6.84,
+   "dho": 6.62,
+   "drive": 7.14,
+   "help": 7.57,
+   "p_kick": 9.12,
+   "p_kick_c": 9.894,
+   "p_extra": 10.344,
+   "p_extra_c": 10.964,
+   "shot": 11.464,
+   "shot_in": 12.534,
+   "dhoscreen": 6.64,
+   "dhoscreen_hit": 7.06,
+   "end": 13.734
+  }
+ },
+ "e2al50-g3": {
+  "title": "E2AL-050 game 3: Horns into Spain, the roller finishes",
+  "duration": 10.496,
+  "marks": {
+   "start": 0.0,
+   "bring": 0.0,
+   "horns": 2.6,
+   "set": 4.65,
+   "go": 4.8,
+   "screen": 4.65,
+   "screen_hit": 4.82,
+   "ballscreen": 4.65,
+   "drive": 4.8,
+   "roll": 5.25,
+   "spain": 6.059,
+   "spain_hit": 6.409,
+   "pop": 6.909,
+   "p_roll": 6.859,
+   "p_roll_c": 7.581,
+   "layup": 8.896,
+   "layup_in": 9.296,
+   "gather": 8.298,
+   "end": 10.496
+  }
+ },
+ "e2al50-g4": {
+  "title": "E2AL-050 game 4: the entry is denied, second screen, open three",
+  "duration": 11.743,
+  "marks": {
+   "start": 0.0,
+   "bring": 0.0,
+   "horns": 2.6,
+   "denied": 3.25,
+   "set": 6.15,
+   "go": 6.3,
+   "screen": 6.15,
+   "screen_hit": 6.32,
+   "ballscreen": 6.15,
+   "drive": 6.3,
+   "show": 6.25,
+   "roll": 6.75,
+   "pop": 6.6,
+   "help": 6.8,
+   "p_pop": 7.75,
+   "p_pop_c": 8.973,
+   "shot": 9.473,
+   "shot_in": 10.543,
+   "end": 11.743
   }
  }
 }

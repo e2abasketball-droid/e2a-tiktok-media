@@ -135,7 +135,7 @@ def ball_screen(p, cov='drop', screener='O5', legal=True, angle='good', drive=No
     T = p.T
     G = T + T_GO
     xs = 'X' + screener[1]
-    spot = SCREEN if angle == 'good' else (0.35, 9.75)
+    spot = SCREEN if angle == 'good' else (1.25, 8.75)   # too wide and square: not on X1's hip, nobody is hit
     if legal:
         p.lmove(screener, T + 0.25, [spot], 'jog', dur=T_SET - 0.25, tag='to the screen')
     else:
