@@ -29,7 +29,10 @@ export type RulesOv =
   /** 2026-11-24 (NBA vs EuroLeague): the lane (key) of a line set, filled; a measured floor line from the point under the
    *  basket centre to a floor point (static width, drawn once with `draw`) */
   | {type: 'lane'; color?: string; opacity?: number; rules?: CourtRules}
-  | {type: 'measure'; end: [number, number]; color?: string; width?: number; draw?: number};
+  | {type: 'measure'; end: [number, number]; color?: string; width?: number; draw?: number}
+  /** 2026-12-10 (E2AL-045, 1-3-1 three-quarter press): a straight floor ribbon from `a` to `b` (engine floor metres), static
+   *  width (a wide, low-opacity ribbon = a floor band, e.g. a pressure zone); drawn once with `draw` (s) */
+  | {type: 'pressLine'; a: [number, number]; b: [number, number]; color?: string; width?: number; opacity?: number; draw?: number; z?: number};
 
 const clamp = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const eo = (x: number) => 1 - Math.pow(1 - clamp(x), 3);
@@ -175,6 +178,11 @@ export const Rules3D: React.FC<{play: Play; pt: number; o: RulesOv & {age: numbe
           <mesh geometry={ribbonGeo(edge, 0.12, 0.017)} material={mat(col, 0.95 * a)} />
         </group>
       );
+    }
+    case 'pressLine': {
+      const u = clamp(o.draw ? o.age / o.draw : 1);
+      const e: [number, number] = [o.a[0] + (o.b[0] - o.a[0]) * u, o.a[1] + (o.b[1] - o.a[1]) * u];
+      return <mesh geometry={ribbonGeo([o.a, e], o.width ?? 0.12, o.z ?? 0.013)} material={mat(o.color ?? '#E0B455', (o.opacity ?? 0.95) * a)} />;
     }
     case 'measure': {
       const col = o.color ?? '#FFFFFF';
