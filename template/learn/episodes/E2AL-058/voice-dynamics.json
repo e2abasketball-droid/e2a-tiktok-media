@@ -1,0 +1,501 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -19.47,
+ "voice_in": {
+  "I": -25.0,
+  "LRA": 3.4,
+  "TP": -4.5
+ },
+ "voice_out": {
+  "I": -16.4,
+  "LRA": 3.2,
+  "TP": -2.0
+ },
+ "lines": [
+  {
+   "text": "The two-one-two three-quarter court press. Two in front. One in the middle. Two at home.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.05,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.42
+  },
+  {
+   "text": "Chapter one. Understanding the pressing structure.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.78,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.35
+  },
+  {
+   "text": "Two front defenders pick up near the free-throw line. One central interceptor guards the middle. Two deep defenders stay home.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.02,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.47
+  },
+  {
+   "text": "Controlled pressure. We allow the inbound, we never chase, we take the middle away, and we trap only on the trigger.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.06,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.44
+  },
+  {
+   "text": "Not the two-two-one press, which keeps one safety. Not the two-one-two zone, which waits in the half court.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.14,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.43
+  },
+  {
+   "text": "This is our version. Other coaches use other rules. All five must play the same ones.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.13,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.39
+  },
+  {
+   "text": "Chapter two. Front-line responsibilities.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.08,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.7
+  },
+  {
+   "text": "The front pair starts inside the receivers, close enough that nobody dribbles between them.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.81,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.7
+  },
+  {
+   "text": "The ball-side defender meets the catch on the inside shoulder. Arm's length, no reach. He turns the ball to the sideline.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.05,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.48
+  },
+  {
+   "text": "His partner sinks into the middle and closes the central driving lane.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.27,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.32
+  },
+  {
+   "text": "And they talk. Ball. Help. Middle.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.76,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.3
+  },
+  {
+   "text": "Chapter three. The central interceptor.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.09,
+   "gain_db": 0.12,
+   "level_out_rel_db": -1.64
+  },
+  {
+   "text": "The middle defender lives between the lines. Every forward pass must get past him.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.73,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.76
+  },
+  {
+   "text": "He reads the passer's eyes. When a pass floats, he jumps it.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.47,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.0
+  },
+  {
+   "text": "Controlled interceptions: he only goes when he is sure. If not, he stops the ball in front.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.53,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.03
+  },
+  {
+   "text": "When the ball moves on, he recovers to the middle first.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.71,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.93
+  },
+  {
+   "text": "Chapter four. The two deep defenders.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.62,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.11
+  },
+  {
+   "text": "The deep pair protects the basket. Always deeper than the deepest attacker.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.05,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.44
+  },
+  {
+   "text": "Ball side reads the pass up the sideline. Weak side guards the basket and the diagonal.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.5,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.05
+  },
+  {
+   "text": "They never both leave. If one steps up, the other drops to the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.55,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.11
+  },
+  {
+   "text": "They see everything: they call the cutters early.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.5,
+   "gain_db": 0.52,
+   "level_out_rel_db": -1.44
+  },
+  {
+   "text": "Chapter five. Creating selective traps.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.9,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.49
+  },
+  {
+   "text": "The trigger: sideline, head down, near the centre line. Now the middle defender comes.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.85,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.55
+  },
+  {
+   "text": "From the front, low and under control. The front defender closes from behind and seals the middle. Knee to knee. No gap.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.86,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.54
+  },
+  {
+   "text": "Hands up, vertical. Reaching is a foul. The sideline, the centre line and the eight seconds trap with us.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.29,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.11
+  },
+  {
+   "text": "Behind the trap, three adjust. The weak front defender takes the middle.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.84,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.31
+  },
+  {
+   "text": "Ball-side deep takes the pass up the line. Weak-side deep takes the basket.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.45,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.11
+  },
+  {
+   "text": "The pass back is free. We give it. Never the middle. Never the basket.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.14,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.19
+  },
+  {
+   "text": "Chapter six. Responding to ball reversal.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.7,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.13
+  },
+  {
+   "text": "Back, then across. Nobody chases.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.91,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.58
+  },
+  {
+   "text": "The shape slides while the ball is in the air. The new ball-side front defender meets it. His partner sinks.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.26,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.34
+  },
+  {
+   "text": "The interceptor and the deep pair slide too. Same shape, other side.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.04,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.63
+  },
+  {
+   "text": "Chasing destroys the spacing. One defender out of line, and the gaps open.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.83,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.45
+  },
+  {
+   "text": "Chapter seven. Defending central progression.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.29,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.03
+  },
+  {
+   "text": "The offense wants the ball behind the front line.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.74,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.65
+  },
+  {
+   "text": "If it gets there, the middle defender stops it in front. No lunge.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.87,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.43
+  },
+  {
+   "text": "The front pair digs from behind and sprints back below the ball. The deep pair holds the basket.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.19,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.11
+  },
+  {
+   "text": "The weak spot: during a trap, the middle belongs to a teammate who is still arriving. Quick passes find that gap.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.86,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.68
+  },
+  {
+   "text": "Chapter eight. Transition into half-court defense.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.6,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.32
+  },
+  {
+   "text": "The ball crosses half court under control. The press is over.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.74,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.61
+  },
+  {
+   "text": "Call it. Sprint back. Basket first, ball second, shooters third.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.56,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.16
+  },
+  {
+   "text": "The same five shrink into the two-one-two zone. The front pair at the top, the interceptor in the middle, the deep pair low.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.83,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.58
+  },
+  {
+   "text": "The press is finished. Protect the paint.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -22.07,
+   "gain_db": 1.1,
+   "level_out_rel_db": -2.27
+  },
+  {
+   "text": "Chapter nine. Common mistakes.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.56,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.2
+  },
+  {
+   "text": "Front defenders too far apart. The dribbler splits them. Stay close enough to help.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.69,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.24
+  },
+  {
+   "text": "An open middle. The interceptor drifts to the ball, and one pass breaks the press. He never leaves the middle.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.36,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.06
+  },
+  {
+   "text": "Unsupported traps. Nobody covers the pass up the line. Trap only when the three behind are ready.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.6,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.14
+  },
+  {
+   "text": "Poor depth. Both deep defenders play high. One pass over the top: layup. One always stays home.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.56,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.13
+  },
+  {
+   "text": "Gambling. The interceptor jumps a pass he cannot reach. Now the offense has numbers. Go only when sure.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.91,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.41
+  },
+  {
+   "text": "Delayed recovery. The press is broken, and everyone jogs. Sprint back, protect the basket.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.09,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.79
+  },
+  {
+   "text": "Chapter ten. Complete game situations.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.02,
+   "gain_db": 0.05,
+   "level_out_rel_db": -1.51
+  },
+  {
+   "text": "Situation one. Controlled pressure.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -23.03,
+   "gain_db": 2.06,
+   "level_out_rel_db": -2.31
+  },
+  {
+   "text": "Inbound allowed. Turned, contained, reversed, nobody chases. The offense crosses late, and the zone is waiting.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.0,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.42
+  },
+  {
+   "text": "Situation two. The sideline trap.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -24.44,
+   "gain_db": 3.46,
+   "level_out_rel_db": -2.7
+  },
+  {
+   "text": "Turned up the line, trapped before half court. The pass to the middle is picked off.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.28,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.09
+  },
+  {
+   "text": "Situation three. The central attack.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -25.59,
+   "gain_db": 4.5,
+   "level_out_rel_db": -3.13
+  },
+  {
+   "text": "A flash behind the front line. The middle defender stops it, the deep pair holds, the front sprints back. Contested shot.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.39,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.17
+  },
+  {
+   "text": "Compared with the two-two-one: it traps with a second-line defender and leaves one safety. The two-one-two traps with the interceptor and keeps two at home.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.2,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.26
+  },
+  {
+   "text": "Less risk, more control. Its weakness: the gaps behind the front line.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.74,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.17
+  },
+  {
+   "text": "Two in front. One in the middle. Two at home. Trap with support. E2A Learn. More than a game.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.61,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.79
+  }
+ ],
+ "mix": {
+  "I": -14.7,
+  "LRA": 3.5,
+  "TP": -1.5
+ }
+}
