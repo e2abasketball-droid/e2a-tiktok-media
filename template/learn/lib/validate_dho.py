@@ -30,13 +30,17 @@ def check_dho(pl):
         far = max(dist(pos(pl, g, t0 + k * 0.02), pos(pl, r, t0 + k * 0.02)) for k in range(int((t1 - t0) / 0.02) + 1))
         ck(f'{tag}: hand to hand (0.15-0.35 s, bodies <= 1.0 m)', ok and far <= 1.0, f'{far:.2f} m')
         vm = max(speed(pl, g, t0 - 0.3 + k * 0.05) for k in range(int((t1 - t0 + 0.3) / 0.05) + 1))
-        ck(f'{tag}: giver planted', vm <= 0.35, f'max {vm:.2f} m/s')
+        if h.get('legal', True):
+            ck(f'{tag}: giver planted', vm <= 0.35, f'max {vm:.2f} m/s')
+        else:  # a moving screen taught as a MISTAKE (legal=False): the giver must visibly move (shown as a foul)
+            vm = max(speed(pl, g, t0 + k * 0.05) for k in range(int((t1 - t0 + 0.8) / 0.05) + 1))
+            ck(f'{tag}: moving screen shown (illegal by design, giver moves)', vm > 0.35, f'max {vm:.2f} m/s')
         drib = [e for e in pl['ball'] if e['type'] == 'hold' and e['player'] == g and e.get('dribble') and e['to'] > t0 - 0.25 + 1e-3 and e['from'] < t0]
         ck(f'{tag}: ball in the pocket before the exchange (no dribble into it)', not drib, str(drib[:1]))
         vr = speed(pl, r, (t0 + t1) / 2)
         ck(f'{tag}: receiver takes it on the move', 0.8 <= vr <= 5.5, f'{vr:.2f} m/s')
         dm = min(dist(pos(pl, g, t0 - 0.4 + k * 0.02), pos(pl, r, t0 - 0.4 + k * 0.02)) for k in range(int((t1 - t0 + 0.8) / 0.02) + 1))
-        ck(f'{tag}: shoulder to shoulder (closest >= 0.8 m)', dm >= 0.8, f'{dm:.2f} m')
+        ck(f'{tag}: shoulder to shoulder (closest >= 0.8 m)', dm >= (0.8 if h.get('legal', True) else 0.65), f'{dm:.2f} m')
     for f in meta.get('fakes', []):
         g, t = f['giver'], f['t']
         tag = f'fake {g} @{t}'

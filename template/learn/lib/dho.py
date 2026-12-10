@@ -125,7 +125,7 @@ class DHOPlay(STPlay):
         tgt = screen_on or ('X' + recv[1])
         so = screen_off if screen_off is not None else t + 1.1
         self.set_at(giver, r3(t + 0.02), r3(so), target=tgt, label=label + 'screen', legal=legal)
-        self.dho['handoffs'].append({'giver': giver, 'receiver': recv, 't0': r3(t), 't1': r3(t + take), 'screen_on': tgt,
+        self.dho['handoffs'].append({'giver': giver, 'receiver': recv, 't0': r3(t), 't1': r3(t + take), 'screen_on': tgt, 'legal': legal,
                                      'spot': [R4(v) for v in self.m[giver].at(t)], 'present': pres})
         self.marks[mark] = r3(t)
         self.marks[mark + '_c'] = r3(t + take)
@@ -172,7 +172,7 @@ class DHOPlay(STPlay):
 # ------------------------------------------------------------------------------------------------ the standard action
 def standard(pid, title, mirror=False, t_ho=T_HO, recv_after=None, x2_side='over', x2_until=None, x5=None, see=None,
              off=None, d0=None, roles=None, lead=0.0, recv_before=None, x2_stances=None, handoff=True, ho_legal=True,
-             pre_chase=None, x2_screens=('O5',)):
+             pre_chase=None, x2_screens=('O5',), x2_kw=None):
     """the standard DHO up to (and including) the exchange + the receiver's defender chase until x2_until.
     recv_after: [(dt, coach pt)] the receiver's route AFTER the take (dt = s after the exchange starts) (default: turn the corner downhill to the right of the
     giver). x5: callable(p) authoring the giver's defender (default: he stays in a drop between the giver and the rim).
@@ -202,6 +202,6 @@ def standard(pid, title, mirror=False, t_ho=T_HO, recv_after=None, x2_side='over
     if pre_chase:
         pre_chase(p, th)
     # the receiver's defender: guards him on the wing, chases on the inside hip into the giver's body
-    p.ball_side_hip('X2', 'O2', 0.0, x2_until or (th + 1.0), screens=list(x2_screens), side=x2_side, see=see,
-                    stances=x2_stances or [(0.0, 'straight'), (T + 0.8, 'ihip')])
+    st = [(t, (s[0], p.M(s[1])) if isinstance(s, tuple) else s) for t, s in (x2_stances or [(0.0, 'straight'), (T + 0.8, 'ihip')])]
+    p.ball_side_hip('X2', 'O2', 0.0, x2_until or (th + 1.0), screens=list(x2_screens), side=x2_side, see=see, stances=st, **(x2_kw or {}))
     return p, c
