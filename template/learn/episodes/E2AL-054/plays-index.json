@@ -312,7 +312,7 @@
  },
  "e2al54-g3-wrong": {
   "title": "E2AL-054 possession 3 done wrong: nobody helps, nobody talks, layup",
-  "duration": 16.957,
+  "duration": 15.833,
   "marks": {
    "start": 0.0,
    "plant": 1.825,
@@ -320,10 +320,10 @@
    "inbound_c": 3.551,
    "catch": 3.551,
    "cross": 5.471,
-   "layup": 15.357,
-   "layup_in": 15.757,
-   "gather": 14.759,
-   "end": 16.957
+   "layup": 14.233,
+   "layup_in": 14.633,
+   "gather": 13.635,
+   "end": 15.833
   }
  }
 }

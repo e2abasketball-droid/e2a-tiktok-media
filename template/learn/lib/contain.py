@@ -14,7 +14,7 @@ Two layers:
 2. Edit side (play = the written play JSON dict, coach frame (sx, y), engine x = -sx):
      role_at(play, x, t)                    -> (role, man)
      role_pins(play, t, fr, to, pin, ids)   one pin per defender: BALL / DENY / HELP / DEEP / TRAP (+ D-number)
-     assignment_tethers(play, fr, to)       defender -> his man elastic link (white, turns coral when he is > 3.2 m
+     assignment_tethers(play, fr, to)       defender -> his man elastic link (white, turns coral when he is > ~4.7 m
                                             away = lost / switched / helping); follows the CURRENT man from roles
      cushion(d, o, fr, to)                  arm's-length separation bar between the on-ball defender and the dribbler
      contain_wedge(play, d, t, fr, to)      gold wedge from the on-ball defender toward the MIDDLE he takes away
@@ -115,7 +115,7 @@ def assignment_tethers(play, fr, to, ids=DEF, pfrom=None, pto=None):
             else:
                 segs.append([t0, nxt[0], m])
         for t0, t1, m in segs:
-            o = {'type': 'tether', 'a': x, 'b': m, 'rest': 1.6, 'snap': 3.4, 'from': fr, 'to': to}
+            o = {'type': 'tether', 'a': x, 'b': m, 'rest': 3.4, 'snap': 6.0, 'from': fr, 'to': to}
             lo, hi = max(t0, pfrom if pfrom is not None else -1), min(t1, pto if pto is not None else 9e9)
             if hi <= lo:
                 continue

@@ -68,11 +68,19 @@ def vcut_catch(p, t0=0.3, sell=(3.0, 19.9), catch=(5.05, 22.5), rel_lead=0.62):
     return rel, c
 
 
+def recover_front(p, c, front=(4.35, 21.6)):
+    """after the V-cut catch D1 recovers IN FRONT on the MIDDLE side (never circles behind him: no side flip for the
+    dribble hand) while the receiver chins and faces the court"""
+    p.spot('X1', c - 0.2, front, vmax=5.0)
+    p.mode('X1', 'onball', c + 0.75, man='O1', front=1.1, trail=False)
+    p.mode('X1', 'man', c + 1.4, deny=0.95, front=1.3)               # an arm's length (body centres ~1.3 m)
+
+
 def caught(pid, title, off=None, **kw):
     """deny alignment, O1 catches off a V-cut; D1 picks him up on the ball (middle shoulder)"""
     p = setup_mp(pid, title, off=off)
     rel, c = vcut_catch(p, **kw)
-    p.mode('X1', 'man', c - 0.1, deny=0.95)
+    recover_front(p, c)
     return p, rel, c
 
 
@@ -254,7 +262,7 @@ def trap_play(pid, title, out='steal'):
     O4 and everyone sprints back to a man."""
     p = setup_mp(pid, title, align='deny', off={'O2': (5.4, 15.6), 'O3': (-3.6, 20.0), 'O5': (-1.6, 9.8)})
     rel, c = vcut_catch(p)
-    p.mode('X1', 'man', c - 0.1, deny=0.95)
+    recover_front(p, c)
     p.mode('X2', 'man', 0.0, man='O2', deny=0.95)
     a = drib(p, 'O1', c + 0.95, c + 2.1, [(5.6, 20.6), (6.3, 18.8)], 'jog')
     p.mode('X1', 'onball', c + 1.1, man='O1', front=1.0, shade=-0.9)    # turned to the sideline
@@ -513,7 +521,7 @@ def g3(pid, title, help_=True):
         p.move('O5', b, [(-0.6, 9.2)], 'jog')
         p.pb.update({'endsInBackcourt': True})
         return reg(p, end=r3(min(d + 0.6, c + 7.7)))
-    d = drib(p, 'O1', b + 0.02, b + 1.6, [(1.4, 10.0), (0.9, 6.2)], 'run')
+    d = drib(p, 'O1', b + 0.02, b + 1.6, [(1.5, 10.6), (1.0, 4.4)], 'run', vavg=2.7)
     p.move('O4', c + 0.6, [(0.8, 21.4)], 'jog')
     p.layup('O1', d)
     p.pb.update({'mistake': 'no help, no talk'})
