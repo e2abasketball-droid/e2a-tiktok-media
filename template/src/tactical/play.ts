@@ -635,18 +635,23 @@ const ballAtRaw = (play: Play, t: number, ps: Record<string, PlayerState>): Ball
           const b = posAt(wp, x + 1 / 120);
           return Math.hypot(b[0] - a[0], b[1] - a[1]) * 60;
         };
-        const rate = (x: number) => 1.75 + 0.6 * Math.min(1, spd(x) / 5) + 0.1 * Math.sin(1.3 * (x - cur.from));
+        // (2026-12-02, 2-3 dive V2) opt-in `clockFrom`: the dribble cadence/phase is integrated from this time instead of
+        // the hold's start, so a dribble that now starts later (after an added intro pass) bounces exactly like the
+        // original dribble that started at `clockFrom` (seamless splice with already-rendered footage). Plays without the
+        // key are unchanged.
+        const c0 = (cur as {clockFrom?: number}).clockFrom ?? cur.from;
+        const rate = (x: number) => 1.75 + 0.6 * Math.min(1, spd(x) / 5) + 0.1 * Math.sin(1.3 * (x - c0));
         const step = 1 / 60;
         const integ = (x1: number) => {
           let c = 0;
-          for (let x = cur.from; x < x1 - 1e-9; x += step) c += rate(Math.min(x1, x + step / 2)) * Math.min(step, x1 - x);
+          for (let x = c0; x < x1 - 1e-9; x += step) c += rate(Math.min(x1, x + step / 2)) * Math.min(step, x1 - x);
           return c;
         };
         const total = integ(dTo);
         const n = Math.max(1, Math.round(total));
         const c = (integ(t) * n) / total;
         const sp = Math.min(1, spd(t) / 5);
-        let hz = 1.05 - 0.17 * sp + 0.04 * Math.sin(0.9 * (t - cur.from) + 1);
+        let hz = 1.05 - 0.17 * sp + 0.04 * Math.sin(0.9 * (t - c0) + 1);
         const endW = Math.max(0, Math.min(1, (t - (dTo - 0.2)) / 0.2));
         hz += (h[2] - hz) * endW;
         // ...and starts from the hand height of a held ball (catch -> first dribble without a jump)

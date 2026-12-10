@@ -2,3 +2,7 @@
 *.wav
 *.log
 *.png
+# local QA renders and frame dumps (regenerable, not versioned)
+v2/qa3/
+v3/qa/
+*.frames.json
