@@ -133,6 +133,20 @@ class STPlay(OBPlay):
                     if nx * (b[0] - m[0]) + ny * (b[1] - m[1]) < 0:
                         nx, ny = -nx, -ny
                     tg = (m[0] - ex * 0.45 + nx * 0.55 + mvx * 0.1, m[1] - ey * 0.45 + ny * 0.55 + mvy * 0.1)
+            elif st == 'rimhip':
+                # (2026-12-10, E2AL-041, opt-in) chasing on the RIM-SIDE hip: 0.45 m behind and 0.55 m toward the basket
+                # side of his man's run - the line a screener set just below a cutter's path (Iverson cut) cuts
+                sp = math.hypot(mvx, mvy)
+                if sp < 0.4:
+                    u = unit(m, RIM)
+                    tg = (m[0] + u[0] * 0.9, m[1] + u[1] * 0.9)
+                else:
+                    ex, ey = mvx / sp, mvy / sp
+                    nx, ny = -ey, ex
+                    if nx * (RIM[0] - m[0]) + ny * (RIM[1] - m[1]) < 0:
+                        nx, ny = -nx, -ny
+                    ro = getattr(self, 'rimhip_off', 0.55)
+                    tg = (m[0] - ex * 0.45 + nx * ro + mvx * 0.1, m[1] - ey * 0.45 + ny * ro + mvy * 0.1)
             elif st == 'hip':
                 # tight chase: 0.75 m behind his man along the man's motion (on his hip)
                 sp = math.hypot(mvx, mvy)
