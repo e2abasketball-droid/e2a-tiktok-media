@@ -1,0 +1,541 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -19.15,
+ "voice_in": {
+  "I": -25.0,
+  "LRA": 4.5,
+  "TP": -3.6
+ },
+ "voice_out": {
+  "I": -16.2,
+  "LRA": 4.1,
+  "TP": -1.9
+ },
+ "lines": [
+  {
+   "text": "One defender follows your best scorer everywhere. The other four play zone.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.94,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.08
+  },
+  {
+   "text": "That is the box-and-one: built to take one player away, and make the other four beat it.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.25,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.63
+  },
+  {
+   "text": "So don't force the ball to your star. Make the defense pay for every player it ignores.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.08,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.07
+  },
+  {
+   "text": "First, recognize it. Watch your scorer's defender.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.63,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.6
+  },
+  {
+   "text": "Send him through the lane. If only his man follows him all the way, it is a box-and-one.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.92,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.23
+  },
+  {
+   "text": "Four defenders hold a box. One chaser denies every catch.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.06,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.0
+  },
+  {
+   "text": "Don't force every possession through him. It has become four against four, inside a zone.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.27,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.05
+  },
+  {
+   "text": "A box has gaps. Your job is to stand in them.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.84,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.76
+  },
+  {
+   "text": "One player in the high post, in the middle of the box.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.4,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.69
+  },
+  {
+   "text": "One in the short corner, behind the low defender.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.24,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.09
+  },
+  {
+   "text": "One in the corner, where the box cannot reach.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.82,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.21
+  },
+  {
+   "text": "One high, one low: never two players in the same gap.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.35,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.66
+  },
+  {
+   "text": "Then reverse the ball. Every pass moves the box, and the gaps grow.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.29,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.21
+  },
+  {
+   "text": "Until the scorer or his chaser gets involved, this is four on four against a zone. Play it like one.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.37,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.85
+  },
+  {
+   "text": "Your scorer does not need the ball to hurt the defense.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.92,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.37
+  },
+  {
+   "text": "He relocates weak side, and his chaser has to go.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.43,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.25
+  },
+  {
+   "text": "He runs the baseline, corner to corner. The chaser follows, through the low defenders' space.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.84,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.31
+  },
+  {
+   "text": "Now the ball side has more room.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.4,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.81
+  },
+  {
+   "text": "Purposeful movement beats demanding the ball. Every cut drags a defender away from the action.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.42,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.68
+  },
+  {
+   "text": "Now use your scorer as a screener.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.41,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.94
+  },
+  {
+   "text": "A legal screen: feet wide, arms in, still before contact.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.82,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.34
+  },
+  {
+   "text": "Read the defense. If the chaser helps on the cutter, the scorer pops open.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.59,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.54
+  },
+  {
+   "text": "If he stays attached, the zone defender takes the cutter alone, and a gap opens.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.29,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.21
+  },
+  {
+   "text": "If they exchange, the scorer slips to the rim before it is complete.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.15,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.11
+  },
+  {
+   "text": "The high post is the softest spot in the box.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.91,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.77
+  },
+  {
+   "text": "Catch at the free-throw line and face up. Both top defenders pinch in.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.36,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.32
+  },
+  {
+   "text": "If nobody steps up, it is an open shot.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.67,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.68
+  },
+  {
+   "text": "If a low defender steps up, hit the short corner behind him.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.06,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.06
+  },
+  {
+   "text": "If the other low defender slides over, throw the high-low to the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.69,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.41
+  },
+  {
+   "text": "And if the top defender sinks, kick it out to the weak-side shooter.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.63,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.62
+  },
+  {
+   "text": "Overload one side: wing, corner and short corner, with the scorer pulling his chaser along.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.37,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.86
+  },
+  {
+   "text": "One low defender cannot guard the corner and the short corner. Someone has to choose.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.36,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.23
+  },
+  {
+   "text": "The chaser is busy with the scorer, so the gap opens for a teammate.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.15,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.13
+  },
+  {
+   "text": "If the box shifts and takes it away, don't force it. Reverse the ball.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.65,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.32
+  },
+  {
+   "text": "Sometimes your scorer needs a touch. Earn it, don't force it.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.4,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.28
+  },
+  {
+   "text": "A stagger: the chaser fights over both screens, the top defender bumps and recovers.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.23,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.47
+  },
+  {
+   "text": "A backdoor cut, when the chaser overplays the denial.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.59,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.34
+  },
+  {
+   "text": "Screen the chaser himself, and make the zone decide who takes the scorer.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.97,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.08
+  },
+  {
+   "text": "Or relocate after help, into the space behind a collapsing box.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.74,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.33
+  },
+  {
+   "text": "None of this is automatic. The chaser fights, the zone helps. Read it.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.94,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.92
+  },
+  {
+   "text": "It is designed to stop one player. So the other four must create.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.29,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.25
+  },
+  {
+   "text": "A guard drives the gap between the top defenders, draws two, and kicks to the corner.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.56,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.48
+  },
+  {
+   "text": "The big catches at the elbow, and hits a cutter on the baseline.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.53,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.56
+  },
+  {
+   "text": "When three players can create, a defense built for one stops working.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.68,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.37
+  },
+  {
+   "text": "Forcing passes to the scorer. The chaser jumps the lane. Turnover.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.32,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.34
+  },
+  {
+   "text": "The right way: move the ball, and let the scorer move without it.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.27,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.88
+  },
+  {
+   "text": "Four players standing and watching.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.23,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.73
+  },
+  {
+   "text": "The right way: cut, screen, and fill the gaps.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.5,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.46
+  },
+  {
+   "text": "Nobody in the high post. The box stays compact.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.67,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.92
+  },
+  {
+   "text": "The right way: put a passer at the free-throw line.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.28,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.19
+  },
+  {
+   "text": "Too much dribbling. The zone has time to recover.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.03,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.13
+  },
+  {
+   "text": "The right way: catch, look, pass. Dribble only with a purpose.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.5,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.51
+  },
+  {
+   "text": "Three players inside. No room to finish.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.02,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.1
+  },
+  {
+   "text": "The right way: one high, one low, everyone else spaced.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.32,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.61
+  },
+  {
+   "text": "A rushed, contested shot after one pass.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.19,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.3
+  },
+  {
+   "text": "The right way: reverse the ball, and take the open shot.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.98,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.99
+  },
+  {
+   "text": "Three complete possessions.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.91,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.68
+  },
+  {
+   "text": "Possession one: the decoy.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.51,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.43
+  },
+  {
+   "text": "The scorer clears, the chaser follows. High-post catch, the low defender steps up, the short corner finishes.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.04,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.05
+  },
+  {
+   "text": "Possession two: the scorer screens.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.84,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.62
+  },
+  {
+   "text": "He screens the top defender. The chaser stays attached, the bump is late: catch and shoot.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.02,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.0
+  },
+  {
+   "text": "Possession three: patience.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.43,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.31
+  },
+  {
+   "text": "Reversal, drive, kick. The box shifts every time, until the chaser is caught on a screen, and the scorer is open.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.45,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.38
+  },
+  {
+   "text": "Recognize it. Attack the four-man zone. Use your scorer to move and to screen. Own the high post. And let everyone create.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.38,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.27
+  },
+  {
+   "text": "E2A Learn. More than a game.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.34,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.02
+  }
+ ],
+ "mix": {
+  "I": -14.6,
+  "LRA": 4.9,
+  "TP": -1.5
+ }
+}
