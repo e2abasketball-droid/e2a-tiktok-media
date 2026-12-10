@@ -47,6 +47,10 @@ Last full memory checkpoint: 2026-11-29 (see `docs/e2a-video-memory/AUDIT.md`).
     never overcompress; electronic vs slow-motion contrast and narration clarity must survive. Approved −16 videos are NOT
     re-rendered. Branch docs/config still saying −16 are superseded (see `07-music-audio.md` §3).
 11. Football and comedy are separate lines: do not touch basketball pipelines from them (and vice versa).
+12. **SOUND DESIGN SYSTEM v1 (owner, 2026-12-10)**: SFX only from the E2A Sound Design Library (`template/public/sfx/e2a/`),
+    placed with `tools/audio/e2a_sound_events.py` (separate SFX stems; the continuous voice is never cut, padded or moved),
+    5–10 purposeful events per ~35–40 s, then `tools/audio/e2a_audio_gate.py` PASS + human listening. Standard:
+    `produccion/E2A_SOUND_DESIGN_STANDARD.md`. Legacy `public/sfx/*.mp3` are not for new reels.
 
 ## 4. Publishing & safety (hard gates)
 - **Never publish, schedule, edit or delete Metricool posts without an explicit owner order in the current thread.**
@@ -71,7 +75,8 @@ Last full memory checkpoint: 2026-11-29 (see `docs/e2a-video-memory/AUDIT.md`).
 6. QC before final render: `qc-tactical3d.mts`, `qc-bounds.mts` (0), `frame-fit.mts` (0), `qc-realism-v33.mts` (ball-body 0),
    stills at phone size. Render: `cd template && npx remotion render ... --gl=swangle --browser-executable=<headless shell>
    --concurrency=1..4 --timeout=240000` (one render at a time; full-court/V4 → concurrency 1).
-7. After render: `scripts/qc-video.py`, `scripts/qc-floor-flicker.py` (0 blinks), loudness, contact sheet, trial variant
+7. Sound design (rule 12): events file → `e2a_sound_events.py render` → add `sfx_sum.wav` to the mix → `e2a_audio_gate.py`.
+8. After render: `scripts/qc-video.py`, `scripts/qc-floor-flicker.py` (0 blinks), loudness, contact sheet, trial variant
    (`scripts/trial-variant.sh`), cover, SRT, `ENTREGA.md`. Deliver to `/mnt/project-files/tactical-studio/<slug>/`.
 Details: `docs/e2a-video-memory/09-production-automation.md`.
 
