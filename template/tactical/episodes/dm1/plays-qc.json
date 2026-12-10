@@ -1,0 +1,340 @@
+{
+ "dm1-hook": {
+  "issues": [
+   "O1 t=2.57 foot 0 out of reach (1.02 of the leg): pelvis would drop",
+   "X1 t=2.53 foot 1 out of reach (1.01 of the leg): pelvis would drop"
+  ],
+  "stats": {
+   "O1": {
+    "reach_max": 1.1,
+    "pelvis_acc_max": 19.7,
+    "feet_w": [
+     0.06,
+     1.05
+    ]
+   },
+   "X1": {
+    "reach_max": 1.012,
+    "pelvis_acc_max": 6.7,
+    "feet_w": [
+     0.12,
+     0.79
+    ]
+   },
+   "min_body_gap": 0.588
+  },
+  "duration": 2.6
+ },
+ "dm1-t1-close": {
+  "issues": [
+   "O1 t=2.97 foot 0 out of reach (1.02 of the leg): pelvis would drop",
+   "X1 t=3.03 foot 1 out of reach (1.02 of the leg): pelvis would drop"
+  ],
+  "stats": {
+   "O1": {
+    "reach_max": 1.149,
+    "pelvis_acc_max": 17.5,
+    "feet_w": [
+     0.06,
+     1.04
+    ]
+   },
+   "X1": {
+    "reach_max": 1.132,
+    "pelvis_acc_max": 15.6,
+    "feet_w": [
+     0.13,
+     0.73
+    ]
+   },
+   "min_body_gap": 0.34
+  },
+  "duration": 3.2
+ },
+ "dm1-t1-far": {
+  "issues": [
+   "O1 pelvis acceleration peak 28.5 m/s^2 (> 25) at t=1.13"
+  ],
+  "stats": {
+   "O1": {
+    "reach_max": 0.954,
+    "pelvis_acc_max": 28.5,
+    "feet_w": [
+     0.42,
+     0.42
+    ]
+   },
+   "X1": {
+    "reach_max": 0.939,
+    "pelvis_acc_max": 15.6,
+    "feet_w": [
+     0.43,
+     0.76
+    ]
+   },
+   "min_body_gap": 0.607
+  },
+  "duration": 2.8
+ },
+ "dm1-contain": {
+  "issues": [
+   "O1 pelvis acceleration peak 31.2 m/s^2 (> 25) at t=1.40"
+  ],
+  "stats": {
+   "O1": {
+    "reach_max": 0.936,
+    "pelvis_acc_max": 31.2,
+    "feet_w": [
+     0.04,
+     0.81
+    ]
+   },
+   "X1": {
+    "reach_max": 0.916,
+    "pelvis_acc_max": 12.9,
+    "feet_w": [
+     0.37,
+     1.05
+    ]
+   },
+   "min_body_gap": 0.481
+  },
+  "duration": 3.6
+ },
+ "dm1-t2-reach": {
+  "issues": [
+   "O1 t=3.00 foot 0 out of reach (1.00 of the leg): pelvis would drop",
+   "X1 t=2.27 foot 0 out of reach (1.01 of the leg): pelvis would drop"
+  ],
+  "stats": {
+   "O1": {
+    "reach_max": 1.03,
+    "pelvis_acc_max": 14.5,
+    "feet_w": [
+     0.06,
+     0.9
+    ]
+   },
+   "X1": {
+    "reach_max": 1.061,
+    "pelvis_acc_max": 8.3,
+    "feet_w": [
+     0.24,
+     0.84
+    ]
+   },
+   "min_body_gap": 0.53
+  },
+  "duration": 3.1
+ },
+ "dm1-t3-passive": {
+  "issues": [
+   "O1 pelvis acceleration peak 33.6 m/s^2 (> 25) at t=1.17"
+  ],
+  "stats": {
+   "O1": {
+    "reach_max": 0.96,
+    "pelvis_acc_max": 33.6,
+    "feet_w": [
+     0.42,
+     0.42
+    ]
+   },
+   "X1": {
+    "reach_max": 0.902,
+    "pelvis_acc_max": 0.5,
+    "feet_w": [
+     0.48,
+     0.48
+    ]
+   },
+   "O2": {
+    "reach_max": 0.862,
+    "pelvis_acc_max": 0,
+    "feet_w": [
+     0.44,
+     0.44
+    ]
+   },
+   "min_body_gap": 0.719
+  },
+  "duration": 3.2
+ },
+ "dm1-t3-active": {
+  "issues": [
+   "O1 pelvis acceleration peak 40.2 m/s^2 (> 25) at t=1.33",
+   "X1 t=1.60 foot 0 out of reach (1.00 of the leg): pelvis would drop"
+  ],
+  "stats": {
+   "O1": {
+    "reach_max": 0.92,
+    "pelvis_acc_max": 40.2,
+    "feet_w": [
+     0.42,
+     0.42
+    ]
+   },
+   "X1": {
+    "reach_max": 1.11,
+    "pelvis_acc_max": 9.9,
+    "feet_w": [
+     0.55,
+     0.65
+    ]
+   },
+   "O2": {
+    "reach_max": 0.862,
+    "pelvis_acc_max": 0,
+    "feet_w": [
+     0.44,
+     0.44
+    ]
+   },
+   "min_body_gap": 0.528
+  },
+  "duration": 3.2
+ },
+ "dm1-t4-square": {
+  "issues": [
+   "X1 t=2.33 foot 0 out of reach (1.01 of the leg): pelvis would drop"
+  ],
+  "stats": {
+   "O1": {
+    "reach_max": 0.935,
+    "pelvis_acc_max": 22.3,
+    "feet_w": [
+     0.08,
+     0.81
+    ]
+   },
+   "X1": {
+    "reach_max": 1.139,
+    "pelvis_acc_max": 6.1,
+    "feet_w": [
+     0.21,
+     0.73
+    ]
+   },
+   "X2": {
+    "reach_max": 0.81,
+    "pelvis_acc_max": 1.0,
+    "feet_w": [
+     0.56,
+     0.56
+    ]
+   },
+   "min_body_gap": 0.479
+  },
+  "duration": 3.6
+ },
+ "dm1-t4-angle": {
+  "issues": [
+   "O1 t=2.60 foot 1 out of reach (1.00 of the leg): pelvis would drop"
+  ],
+  "stats": {
+   "O1": {
+    "reach_max": 1.015,
+    "pelvis_acc_max": 17.7,
+    "feet_w": [
+     0.11,
+     0.81
+    ]
+   },
+   "X1": {
+    "reach_max": 0.988,
+    "pelvis_acc_max": 16.6,
+    "feet_w": [
+     0.49,
+     1.16
+    ]
+   },
+   "X2": {
+    "reach_max": 0.93,
+    "pelvis_acc_max": 11.4,
+    "feet_w": [
+     0.56,
+     0.86
+    ]
+   },
+   "min_body_gap": 0.477
+  },
+  "duration": 4.0
+ },
+ "dm1-t5-lunge": {
+  "issues": [
+   "O1 pelvis acceleration peak 28.3 m/s^2 (> 25) at t=1.20",
+   "X1 t=0.60 foot 1 out of reach (1.06 of the leg): pelvis would drop"
+  ],
+  "stats": {
+   "O1": {
+    "reach_max": 0.941,
+    "pelvis_acc_max": 28.3,
+    "feet_w": [
+     0.1,
+     0.84
+    ]
+   },
+   "X1": {
+    "reach_max": 1.128,
+    "pelvis_acc_max": 20.2,
+    "feet_w": [
+     0.06,
+     0.99
+    ]
+   },
+   "min_body_gap": 0.48
+  },
+  "duration": 3.8
+ },
+ "dm1-t5-chop": {
+  "issues": [
+   "O1 t=2.63 foot 0 out of reach (1.01 of the leg): pelvis would drop",
+   "X1 t=0.60 foot 1 out of reach (1.03 of the leg): pelvis would drop"
+  ],
+  "stats": {
+   "O1": {
+    "reach_max": 1.063,
+    "pelvis_acc_max": 14.1,
+    "feet_w": [
+     0.09,
+     0.82
+    ]
+   },
+   "X1": {
+    "reach_max": 1.028,
+    "pelvis_acc_max": 22.2,
+    "feet_w": [
+     0.07,
+     1.09
+    ]
+   },
+   "min_body_gap": 0.631
+  },
+  "duration": 3.8
+ },
+ "dm1-close": {
+  "issues": [
+   "O1 pelvis acceleration peak 30.8 m/s^2 (> 25) at t=2.40"
+  ],
+  "stats": {
+   "O1": {
+    "reach_max": 0.911,
+    "pelvis_acc_max": 30.8,
+    "feet_w": [
+     0.05,
+     0.8
+    ]
+   },
+   "X1": {
+    "reach_max": 0.886,
+    "pelvis_acc_max": 17.9,
+    "feet_w": [
+     0.39,
+     1.06
+    ]
+   },
+   "min_body_gap": 0.478
+  },
+  "duration": 3.2
+ }
+}

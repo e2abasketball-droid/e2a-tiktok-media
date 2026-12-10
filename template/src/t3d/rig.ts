@@ -466,7 +466,7 @@ export const PLAYER_BUILD: Record<string, number> = {O1: 0.92, O2: 0.97, O3: 1.0
 const dimsOf = (id: string) => dimsFor(PLAYER_HEIGHTS[id] ?? 2.0, PLAYER_BUILD[id] ?? 1);
 // authored footwork (choreo.ts): the ball of a choreo play comes from the holder's authored path
 setBallHook((play, t) => {
-  const b = choreoBall(play as unknown as ChoreoPlay, t, dimsOf);
+  const b = choreoBall(play as unknown as ChoreoPlay, t, dimsOf, ik2);
   return b ? {pos: b.pos, holder: b.holder, inFlight: b.phase === 'flight' ? 'layup' : undefined} : undefined;
 });
 
@@ -560,7 +560,7 @@ export type BallHint = {holder?: string; pos: V3; lag?: V3; look?: V3; down?: nu
 export const poseAt = (play: PlayWithActions, id: string, t: number, ball: BallHint, rim: V3): Pose => {
   const D = dimsOf(id);
   const cp = play as unknown as ChoreoPlay;
-  if (cp.choreo?.[id]) return {...choreoPose(cp, id, t, ball.pos, rim, D, ik2), dims: D};
+  if (cp.choreo?.[id]) return {...choreoPose(cp, id, t, ball.pos, rim, D, ik2, dimsOf), dims: D};
   const sim = simulate(play, id, D);
   const r = rowAt(sim, t);
   const acts = actionsOf(play, id);

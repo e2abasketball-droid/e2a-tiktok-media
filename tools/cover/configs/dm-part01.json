@@ -1,0 +1,30 @@
+{
+  "series": "E2A DEFENSIVE MASTERCLASS",
+  "part": "PART 01",
+  "episode_props": "tactical/episodes/dm1/props-v2.json",
+  "composition": "DefensiveMasterclassPart1V2",
+  "bundle": "/tmp/bundle-cover",
+  "candidates": [
+    {
+      "name": "final",
+      "play": "contain",
+      "t": 0.15,
+      "z": 1.6,
+      "dist": 4.5,
+      "pitch": 88,
+      "yaw": -125,
+      "fov": 36,
+      "scale": 2,
+      "matte": true
+    }
+  ],
+  "cover": {
+    "identifier": "E2A DEFENSIVE MASTERCLASS — PART 01",
+    "headline": [
+      "STOP GETTING",
+      "COOKED."
+    ],
+    "tag": "5 DEFENSIVE FIXES",
+    "crop_top": 120
+  }
+}

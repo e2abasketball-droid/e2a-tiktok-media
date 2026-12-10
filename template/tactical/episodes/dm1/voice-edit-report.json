@@ -1,0 +1,82 @@
+{
+ "take": "voice-raw.mp3 (ElevenLabs flow GXyyGq12TLE7SAwfxQ7m, generation iXvk4pwkH3a23K4H3uiz, 1,383 cr)",
+ "raw_s": 59.6,
+ "fit_s": 77.2,
+ "gaps": [
+  [
+   4.15,
+   0.9,
+   "hook: five previews + BECOME A DEFENSIVE NIGHTMARE"
+  ],
+  [
+   9.62,
+   1.6,
+   "tip 1 wrong: slow motion of the first step"
+  ],
+  [
+   11.95,
+   0.6,
+   "tip 1 too far: the open jumper lands"
+  ],
+  [
+   15.35,
+   1.6,
+   "tip 1 right: containment payoff"
+  ],
+  [
+   21.3,
+   1.4,
+   "tip 2 wrong: the reach and the blow-by"
+  ],
+  [
+   24.5,
+   1.8,
+   "tip 2 right: feet, hips, legal position"
+  ],
+  [
+   27.5,
+   1.0,
+   "tip 3 wrong: the uncontested jumper"
+  ],
+  [
+   33.1,
+   0.8,
+   "tip 3 right: contest replay"
+  ],
+  [
+   37.9,
+   1.2,
+   "tip 4 wrong: the open middle lane"
+  ],
+  [
+   41.05,
+   1.0,
+   "tip 4 right: hip direction guide in slow motion"
+  ],
+  [
+   43.6,
+   1.0,
+   "tip 4 right: the drive goes to the help"
+  ],
+  [
+   48.35,
+   1.6,
+   "tip 5 wrong: the lunge and the blow-by"
+  ],
+  [
+   53.3,
+   1.8,
+   "tip 5 right: plant, deceleration, push-off"
+  ],
+  [
+   55.35,
+   1.0,
+   "closing: all five together"
+  ],
+  [
+   57.33,
+   0.3,
+   "closing: freeze before the steal"
+  ]
+ ]
+}

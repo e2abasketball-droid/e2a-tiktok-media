@@ -11,6 +11,7 @@ import {clothAt} from './cloth2.ts';
 import {Athlete, SKINS, W3} from './Athlete';
 import type {FaceState} from './Athlete';
 import {ArenaLights, Court3D, type SceneEnv} from './Court3D';
+import {AFIX} from './athleteFix.ts';
 import type {PlayWithActions} from './rig.ts';
 import {poseAt} from './rig.ts';
 import type {Cam3} from './camera3d.ts';
@@ -320,8 +321,10 @@ export const Scene3D: React.FC<SceneProps> = ({play, pt, cam, W, H, hide = [], c
       camera={{fov: cam.fov, near: 0.1, far: 120}}
     >
       <CameraSync cam={cam} />
+      {AFIX.matte ? <color attach="background" args={['#00FF00']} /> : (<>
       <color attach="background" args={[env === 'practice' ? '#1B140E' : env === 'academy' ? '#04070F' : env === 'cinema' ? '#071022' : '#050A15']} />
       <fog attach="fog" args={[env === 'practice' ? '#1B140E' : env === 'academy' ? '#04070F' : env === 'cinema' ? '#071022' : '#050A15', env === 'academy' ? 12 : env === 'cinema' ? 22 : 14, env === 'academy' ? 34 : env === 'cinema' ? 58 : 40]} />
+      </>)}
       <ArenaLights focus={arena ? W3([0, 5.5, 0]) : W3([cam.target[0] * 0.5, Math.max(2, cam.target[1] * 0.7 + 1.5), 0])} env={arena ? 'arena' : env} />
       <Court3D logo={logo} swish={swish} env={arena ? 'arena' : env} netSnap={realismV3(play)} full={(play as {court?: string}).court === 'full'} farBasket={!!(play as {farBasket?: boolean}).farBasket /* 2026-12-08 E2AL-005 opt-in */} noCeiling={!!(play as {noCeiling?: boolean}).noCeiling}
         rules={(play as {courtRules?: 'fiba' | 'nba'}).courtRules} look={(play as {courtLook?: {paint?: string; word?: string; ink?: string; matte?: number; logoFlip?: boolean}}).courtLook} />

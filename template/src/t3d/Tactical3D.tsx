@@ -280,6 +280,7 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
   setGold3(BT.gold3);
   const frame = useCurrentFrame();
   const {fps, width: W, height: H} = useVideoConfig();
+  setAthleteFix((ep as {athleteFix?: AthleteFix}).athleteFix);
   const logo = useLogo();
   const t = frame / fps;
   const laid = React.useMemo(() => layout(ep), [ep]);
@@ -357,7 +358,7 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
 
   return (
     <AbsoluteFill style={{background: '#050A15'}}>
-      <AbsoluteFill style={{filter: [freezeOn ? 'saturate(0.72) brightness(0.94) contrast(1.04)' : '', fx.blur > 0.05 ? `blur(${fx.blur.toFixed(2)}px)` : ''].join(' ').trim() || undefined, transform: fx.scale !== 1 || fx.tx !== 0 ? `translateX(${fx.tx.toFixed(1)}px) scale(${fx.scale.toFixed(4)})` : undefined}}>
+      <AbsoluteFill style={{filter: [freezeOn ? ((ep as {freezeLook?: string}).freezeLook === 'bright' ? 'saturate(1.04) brightness(1.05) contrast(1.06)' : 'saturate(0.72) brightness(0.94) contrast(1.04)') : '', fx.blur > 0.05 ? `blur(${fx.blur.toFixed(2)}px)` : ''].join(' ').trim() || undefined, transform: fx.scale !== 1 || fx.tx !== 0 ? `translateX(${fx.tx.toFixed(1)}px) scale(${fx.scale.toFixed(4)})` : undefined}}>
         {!qcProbe && panels && (
           <>
             {panels.map((P, i) => (
@@ -471,7 +472,12 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
             return <RewindTag key={i} age={s.age} dur={s.dur} label={(s as {label?: string}).label} />;
           case 'scrim':
             // navy veil that lifts a closing question off the court
-            return <AbsoluteFill key={i} style={{background: '#050A15', opacity: (s.opacity ?? 0.5) * Math.min(1, s.age / 0.3)}} />;
+            // band (V2 2026-12-02, opt-in): a soft navy band behind the text only, the rest of the frame keeps its light
+            return s.band ? (
+              <AbsoluteFill key={i} style={{background: `linear-gradient(180deg, rgba(5,10,21,0) ${s.band[0] - 8}%, rgba(5,10,21,1) ${s.band[0]}%, rgba(5,10,21,1) ${s.band[1]}%, rgba(5,10,21,0) ${s.band[1] + 8}%)`, opacity: (s.opacity ?? 0.5) * Math.min(1, s.age / 0.3)}} />
+            ) : (
+              <AbsoluteFill key={i} style={{background: '#050A15', opacity: (s.opacity ?? 0.5) * Math.min(1, s.age / 0.3)}} />
+            );
           case 'step':
             return <StepBadge key={i} n={s.n} text={s.text} age={s.age} dur={s.dur} y={s.y} />;
           case 'counter':

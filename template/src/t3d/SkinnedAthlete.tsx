@@ -8,6 +8,7 @@
 // Scene3D falls back to the capsule athlete (reason in the render log).
 import React from 'react';
 import * as THREE from 'three';
+import {AFIX} from './athleteFix.ts';
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js';
 import {continueRender, delayRender, staticFile} from 'remotion';
@@ -312,7 +313,7 @@ const copyClothAttrs = (jersey: THREE.BufferGeometry, trim: THREE.BufferGeometry
 };
 /** v2 cloth material: secondary motion before the projection (object space), small depth bias after it (skin poking
  *  through at the straps / armholes), inside of the shirt drawn darker (DoubleSide: the loose hem shows its inside) */
-const cloth2Material = (mat: THREE.Material, U: ClothU, bias: number, strap: number, inside: boolean, v3 = false, v32?: {panel: number}) => {
+const cloth2Material = (mat: THREE.Material, U: ClothU, bias: number, strap: number, inside: boolean, v3 = false, v32?: {panel: number}, hemBias = 0) => {
   mat.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, U);
     sh.vertexShader =
@@ -345,13 +346,13 @@ ${v32 && v32.panel > 0 ? `      { vec2 sh2 = uSway.xz; float sl = length(sh2); f
   }`);
     sh.vertexShader = sh.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
   {
-    vec4 mvB = mvPosition; mvB.z += ${bias.toFixed(4)}${strap ? ` + ${strap.toFixed(4)} * e2aStrap` : ''};
+    vec4 mvB = mvPosition; mvB.z += ${bias.toFixed(4)}${strap ? ` + ${strap.toFixed(4)} * e2aStrap` : ''}${hemBias ? ` + ${hemBias.toFixed(4)} * clamp(_e2a_hem * 2.5, 0.0, 1.0)` : ''};
     vec4 pB = projectionMatrix * mvB;
     gl_Position.z = pB.z / pB.w * gl_Position.w;
   }`);
     if (inside) sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n  if (!gl_FrontFacing) diffuseColor.rgb *= 0.42;');
   };
-  mat.customProgramCacheKey = () => `e2a-cloth2-${bias}-${strap}-${inside ? 1 : 0}${v3 ? '-g3' : ''}${v32 ? `-v32-${v32.panel}` : ''}`;
+  mat.customProgramCacheKey = () => `e2a-cloth2-${bias}-${strap}-${inside ? 1 : 0}${v3 ? '-g3' : ''}${v32 ? `-v32-${v32.panel}` : ''}${hemBias ? `-hb2${hemBias}` : ''}`;
   mat.needsUpdate = true;
 };
 
@@ -376,8 +377,8 @@ const g3Geometry = (src: THREE.BufferGeometry, out: {P: Float32Array; J: Uint16A
 /** one independent instance of a player mesh: own skeleton (pose state), own skin and jersey materials */
 type Inst = {obj: THREE.Object3D; rig: Rig; cloth?: ClothU; clothS?: ClothU; morphs?: THREE.Mesh[]};
 const instances = new Map<string, Inst>();
-const instanceOf = (template: THREE.Group, key: string, bonesDesc: ClipBone[], look: {skin?: string; num?: string; kit?: Record<string, string>; profile?: 'academy'; cloth2?: boolean; g3?: boolean; v3?: boolean; v32?: boolean; neutral?: boolean}) => {
-  const k = `${template.uuid}|${key}|${look.skin}|${look.num}|${look.profile ?? ''}|${look.cloth2 ? 2 : 1}${look.g3 ? '|g3' : ''}${look.v3 ? '|v3' : ''}${look.v32 ? '|v32' : ''}${look.neutral ? '|neutral' : ''}`;
+const instanceOf = (template: THREE.Group, key: string, bonesDesc: ClipBone[], look: {skin?: string; num?: string; kit?: Record<string, string>; profile?: 'academy'; cloth2?: boolean; g3?: boolean; v3?: boolean; v32?: boolean; neutral?: boolean; garment?: boolean}) => {
+  const k = `${template.uuid}|${key}|${look.skin}|${look.num}|${look.profile ?? ''}|${look.cloth2 ? 2 : 1}${look.g3 ? '|g3' : ''}${look.v3 ? '|v3' : ''}${look.v32 ? '|v32' : ''}${look.neutral ? '|neutral' : ''}${look.garment ? '|garment' : ''}`;
   let it = instances.get(k);
   if (it) return it;
   const obj = SkeletonUtils.clone(template);
@@ -467,7 +468,11 @@ const instanceOf = (template: THREE.Group, key: string, bonesDesc: ClipBone[], l
       for (const mt of ms) {
         const isTrim = mt.name.startsWith('E2A_trim');
         mt.side = jer && !isTrim ? THREE.DoubleSide : THREE.FrontSide;
-        if (jer) cloth2Material(mt, clothU!, isTrim ? 0.016 : 0.012, 0.03, !isTrim, true, {panel: 0.15});
+        // V2 garment layering (athleteFix.garment): the jersey's lower part gets +7 cm x hem of depth bias, more than the
+        // shorts' 5 cm, so where the hem overlaps the waistband the JERSEY is drawn (clean hem line) instead of the shorts
+        // poking through it in jagged patches
+        const hb = look.garment ? 0.07 : 0;
+        if (jer) cloth2Material(mt, clothU!, isTrim ? 0.016 : 0.012, 0.03, !isTrim, true, {panel: 0.15}, hb);
         else cloth2Material(mt, clothUS!, isTrim ? 0.036 : 0.05, 0, false, true, {panel: 0});
       }
       m.material = Array.isArray(m.material) ? ms : ms[0];
@@ -595,7 +600,7 @@ export const SkinnedAthlete: React.FC<{
   cloth32?: {jersey?: Cloth & {maxDisp?: number}; shorts?: Cloth & {maxDisp?: number}};
   neutral?: boolean;
 }> = ({scene, clipBones, bones, hips, inst = 'lab', scale = 1, skin, num, kit, look, cloth, g3, v3, morph, cloth32, neutral}) => {
-  const {obj, rig, cloth: cu, clothS: cus, morphs} = instanceOf(scene, inst, clipBones, {skin, num, kit, profile: look, cloth2: !!cloth || !!cloth32, g3: !!cloth && !!g3 && !v3, v3: !!v3, v32: !!cloth32, neutral});
+  const {obj, rig, cloth: cu, clothS: cus, morphs} = instanceOf(scene, inst, clipBones, {skin, num, kit, profile: look, cloth2: !!cloth || !!cloth32, g3: !!cloth && !!g3 && !v3, v3: !!v3, v32: !!cloth32, neutral, garment: AFIX.garment});
   if (morphs?.length) {
     for (const m of morphs) {
       const d = m.morphTargetDictionary!;
