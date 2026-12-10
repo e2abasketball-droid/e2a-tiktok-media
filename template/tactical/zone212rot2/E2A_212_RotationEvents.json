@@ -1,0 +1,1424 @@
+{
+ "id": "E2A_212_RotationEvents",
+ "version": "V2",
+ "brief": "owner master brief 2026-12-05 00:07Z",
+ "reference": {
+  "file": "WhatsApp Video 2026-12-05 at 00.54.43.mp4",
+  "duration_s": 11.133,
+  "fps": 60,
+  "frames": 669,
+  "size": [
+   384,
+   848
+  ]
+ },
+ "transform": {
+  "system": "repo (engine)",
+  "source_to_engine": "x=(412.5-py)/30, y=(386.3-px)/30",
+  "basket": [
+   0,
+   1.575
+  ]
+ },
+ "offence_spots": {
+  "O1": [
+   0.3,
+   8.9
+  ],
+  "O2": [
+   5.7,
+   6.9
+  ],
+  "O3": [
+   -5.6,
+   7.0
+  ],
+  "O4": [
+   6.85,
+   1.3
+  ],
+  "O5": [
+   -6.85,
+   1.3
+  ]
+ },
+ "defence_spots": {
+  "BASE": {
+   "X1": [
+    0.249,
+    7.651
+   ],
+   "X2": [
+    -3.0,
+    6.4
+   ],
+   "X3": [
+    0.1,
+    4.35
+   ],
+   "X4": [
+    -2.4,
+    1.5
+   ],
+   "X5": [
+    2.6,
+    1.5
+   ]
+  },
+  "W_UP": {
+   "X1": [
+    4.896,
+    6.149
+   ],
+   "X2": [
+    0.3,
+    6.8
+   ],
+   "X3": [
+    0.45,
+    4.0
+   ],
+   "X4": [
+    -2.4,
+    1.5
+   ],
+   "X5": [
+    3.1,
+    1.45
+   ]
+  },
+  "C_UP": {
+   "X1": [
+    4.75,
+    5.75
+   ],
+   "X2": [
+    0.15,
+    4.85
+   ],
+   "X3": [
+    2.35,
+    1.3
+   ],
+   "X4": [
+    -2.35,
+    1.5
+   ],
+   "X5": [
+    5.801,
+    1.342
+   ]
+  },
+  "W_UP2": {
+   "X1": [
+    4.896,
+    6.149
+   ],
+   "X2": [
+    0.25,
+    6.2
+   ],
+   "X3": [
+    0.4,
+    4.0
+   ],
+   "X4": [
+    -2.4,
+    1.5
+   ],
+   "X5": [
+    3.0,
+    1.45
+   ]
+  },
+  "TOP2": {
+   "X1": [
+    3.4,
+    6.3
+   ],
+   "X2": [
+    0.249,
+    7.651
+   ],
+   "X3": [
+    0.2,
+    4.5
+   ],
+   "X4": [
+    -2.45,
+    1.5
+   ],
+   "X5": [
+    2.6,
+    1.45
+   ]
+  },
+  "W_LOW": {
+   "X1": [
+    0.0,
+    6.4
+   ],
+   "X2": [
+    -4.81,
+    6.235
+   ],
+   "X3": [
+    -0.3,
+    3.7
+   ],
+   "X4": [
+    -2.9,
+    1.5
+   ],
+   "X5": [
+    2.55,
+    1.45
+   ]
+  },
+  "C_LOW": {
+   "X1": [
+    0.4,
+    4.9
+   ],
+   "X2": [
+    -3.9,
+    5.75
+   ],
+   "X3": [
+    -2.4,
+    1.4
+   ],
+   "X4": [
+    -5.801,
+    1.342
+   ],
+   "X5": [
+    2.55,
+    1.45
+   ]
+  },
+  "W_UP3": {
+   "X1": [
+    4.896,
+    6.149
+   ],
+   "X2": [
+    0.2,
+    6.5
+   ],
+   "X3": [
+    0.15,
+    3.7
+   ],
+   "X4": [
+    -2.4,
+    1.55
+   ],
+   "X5": [
+    3.0,
+    1.4
+   ]
+  },
+  "C_UP2": {
+   "X1": [
+    4.8,
+    5.85
+   ],
+   "X2": [
+    0.0,
+    4.75
+   ],
+   "X3": [
+    2.3,
+    1.35
+   ],
+   "X4": [
+    -2.35,
+    1.5
+   ],
+   "X5": [
+    5.801,
+    1.342
+   ]
+  },
+  "W_LOW2": {
+   "X1": [
+    0.25,
+    7.1
+   ],
+   "X2": [
+    -4.81,
+    6.235
+   ],
+   "X3": [
+    -0.7,
+    4.0
+   ],
+   "X4": [
+    -2.8,
+    1.5
+   ],
+   "X5": [
+    2.2,
+    1.45
+   ]
+  },
+  "BASE2": {
+   "X1": [
+    0.249,
+    7.651
+   ],
+   "X2": [
+    -3.0,
+    6.4
+   ],
+   "X3": [
+    0.1,
+    4.35
+   ],
+   "X4": [
+    -2.4,
+    1.5
+   ],
+   "X5": [
+    2.6,
+    1.5
+   ]
+  }
+ },
+ "duration": 21.076,
+ "events": [
+  {
+   "event_id": "E01",
+   "source_release_s": 0.62,
+   "source_catch_s": 1.1,
+   "production_release_s": 0.85,
+   "production_catch_s": 1.4,
+   "ball_origin": "O1",
+   "ball_destination": "O2",
+   "pass_style": "chest",
+   "ball_owner_before": "O1",
+   "ball_owner_after": "O2",
+   "phase_after_catch": "W_UP",
+   "active_defender": "X1",
+   "supporting_defenders": [
+    "X2",
+    "X5"
+   ],
+   "defender_moves": {
+    "X1": {
+     "kind": "closeout",
+     "start": 1.052,
+     "end": 2.529,
+     "from": null,
+     "to": [
+      4.896,
+      6.149
+     ],
+     "L": 4.884
+    },
+    "X2": {
+     "kind": "run",
+     "start": 1.021,
+     "end": 2.286,
+     "from": null,
+     "to": [
+      0.3,
+      6.8
+     ],
+     "L": 3.324
+    },
+    "X3": {
+     "kind": "adjust",
+     "start": 1.034,
+     "end": 1.724,
+     "from": null,
+     "to": [
+      0.45,
+      4.0
+     ],
+     "L": 0.495
+    },
+    "X5": {
+     "kind": "adjust",
+     "start": 1.013,
+     "end": 1.708,
+     "from": null,
+     "to": [
+      3.1,
+      1.45
+     ],
+     "L": 0.502
+    }
+   },
+   "note": "wing: nearest guard steps out, the other protects the middle",
+   "narration_cue": "Watch the whole zone",
+   "graphic_event": [
+    "gold ring under X1 from release",
+    "text 'WHOLE ZONE SHIFTS.' 1.70-3.35 s"
+   ]
+  },
+  {
+   "event_id": "E02",
+   "source_release_s": 1.52,
+   "source_catch_s": 1.93,
+   "production_release_s": 3.325,
+   "production_catch_s": 3.875,
+   "ball_origin": "O2",
+   "ball_destination": "O4",
+   "pass_style": "chest",
+   "ball_owner_before": "O2",
+   "ball_owner_after": "O4",
+   "phase_after_catch": "C_UP",
+   "active_defender": "X5",
+   "supporting_defenders": [
+    "X2",
+    "X3"
+   ],
+   "defender_moves": {
+    "X1": {
+     "kind": "adjust",
+     "start": 3.52,
+     "end": 4.159,
+     "from": null,
+     "to": [
+      4.75,
+      5.75
+     ],
+     "L": 0.425
+    },
+    "X2": {
+     "kind": "shuffle",
+     "start": 3.482,
+     "end": 5.01,
+     "from": null,
+     "to": [
+      0.15,
+      4.85
+     ],
+     "L": 1.956
+    },
+    "X3": {
+     "kind": "run",
+     "start": 3.526,
+     "end": 4.787,
+     "from": null,
+     "to": [
+      2.35,
+      1.3
+     ],
+     "L": 3.302
+    },
+    "X5": {
+     "kind": "closeout",
+     "start": 3.507,
+     "end": 4.595,
+     "from": null,
+     "to": [
+      5.801,
+      1.342
+     ],
+     "L": 2.703
+    }
+   },
+   "note": "corner: the low defender closes out, the back line shifts",
+   "narration_cue": "Into the corner, the low defender",
+   "graphic_event": [
+    "gold ring under X5 from release",
+    "text '2\u20131\u20132 ZONE' 3.40-8.82 s"
+   ]
+  },
+  {
+   "event_id": "E03",
+   "source_release_s": 2.43,
+   "source_catch_s": 2.82,
+   "production_release_s": 6.155,
+   "production_catch_s": 6.705,
+   "ball_origin": "O4",
+   "ball_destination": "O2",
+   "pass_style": "chest",
+   "ball_owner_before": "O4",
+   "ball_owner_after": "O2",
+   "phase_after_catch": "W_UP2",
+   "active_defender": "X1",
+   "supporting_defenders": [
+    "X2",
+    "X3",
+    "X5"
+   ],
+   "defender_moves": {
+    "X1": {
+     "kind": "adjust",
+     "start": 6.357,
+     "end": 6.996,
+     "from": null,
+     "to": [
+      4.896,
+      6.149
+     ],
+     "L": 0.425
+    },
+    "X2": {
+     "kind": "shuffle",
+     "start": 6.338,
+     "end": 7.396,
+     "from": null,
+     "to": [
+      0.25,
+      6.2
+     ],
+     "L": 1.354
+    },
+    "X3": {
+     "kind": "run",
+     "start": 6.955,
+     "end": 8.221,
+     "from": null,
+     "to": [
+      0.4,
+      4.0
+     ],
+     "L": 3.331
+    },
+    "X5": {
+     "kind": "run",
+     "start": 7.005,
+     "end": 8.167,
+     "from": null,
+     "to": [
+      3.0,
+      1.45
+     ],
+     "L": 2.803
+    }
+   },
+   "note": "back out: X1 stays on the wing, X3 / X5 recover",
+   "narration_cue": "Ball back out, everyone",
+   "graphic_event": [
+    "gold ring under X1 from release"
+   ]
+  },
+  {
+   "event_id": "E04",
+   "source_release_s": 3.33,
+   "source_catch_s": 3.75,
+   "production_release_s": 7.205,
+   "production_catch_s": 7.755,
+   "ball_origin": "O2",
+   "ball_destination": "O1",
+   "pass_style": "chest",
+   "ball_owner_before": "O2",
+   "ball_owner_after": "O1",
+   "phase_after_catch": "TOP2",
+   "active_defender": "X2",
+   "supporting_defenders": [
+    "X1",
+    "X3"
+   ],
+   "defender_moves": {
+    "X1": {
+     "kind": "shuffle",
+     "start": 7.415,
+     "end": 8.59,
+     "from": null,
+     "to": [
+      3.4,
+      6.3
+     ],
+     "L": 1.504
+    },
+    "X2": {
+     "kind": "shuffle",
+     "start": 7.436,
+     "end": 8.569,
+     "from": null,
+     "to": [
+      0.249,
+      7.651
+     ],
+     "L": 1.451
+    },
+    "X3": {
+     "kind": "adjust",
+     "start": 8.261,
+     "end": 8.981,
+     "from": null,
+     "to": [
+      0.2,
+      4.5
+     ],
+     "L": 0.539
+    },
+    "X5": {
+     "kind": "adjust",
+     "start": 8.207,
+     "end": 8.827,
+     "from": null,
+     "to": [
+      2.6,
+      1.45
+     ],
+     "L": 0.4
+    }
+   },
+   "note": "reversal to the top: X2 steps up, X1 recovers",
+   "narration_cue": "everyone recovers.",
+   "graphic_event": [
+    "gold ring under X2 from release"
+   ]
+  },
+  {
+   "event_id": "E05",
+   "source_release_s": 4.27,
+   "source_catch_s": 4.65,
+   "production_release_s": 8.623,
+   "production_catch_s": 9.173,
+   "ball_origin": "O1",
+   "ball_destination": "O3",
+   "pass_style": "chest",
+   "ball_owner_before": "O1",
+   "ball_owner_after": "O3",
+   "phase_after_catch": "W_LOW",
+   "active_defender": "X2",
+   "supporting_defenders": [
+    "X1",
+    "X3",
+    "X4"
+   ],
+   "defender_moves": {
+    "X1": {
+     "kind": "run",
+     "start": 8.811,
+     "end": 10.091,
+     "from": null,
+     "to": [
+      0.0,
+      6.4
+     ],
+     "L": 3.401
+    },
+    "X2": {
+     "kind": "closeout",
+     "start": 8.793,
+     "end": 10.334,
+     "from": null,
+     "to": [
+      -4.81,
+      6.235
+     ],
+     "L": 5.253
+    },
+    "X3": {
+     "kind": "shuffle",
+     "start": 9.021,
+     "end": 9.846,
+     "from": null,
+     "to": [
+      -0.3,
+      3.7
+     ],
+     "L": 0.943
+    },
+    "X4": {
+     "kind": "adjust",
+     "start": 8.843,
+     "end": 9.537,
+     "from": null,
+     "to": [
+      -2.9,
+      1.5
+     ],
+     "L": 0.5
+    }
+   },
+   "note": "other wing: X2 steps out, X1 protects the middle",
+   "narration_cue": "To the wing, the nearest",
+   "graphic_event": [
+    "gold ring under X2 from release"
+   ]
+  },
+  {
+   "event_id": "E06",
+   "source_release_s": 5.17,
+   "source_catch_s": 5.52,
+   "production_release_s": 12.561,
+   "production_catch_s": 13.111,
+   "ball_origin": "O3",
+   "ball_destination": "O5",
+   "pass_style": "chest",
+   "ball_owner_before": "O3",
+   "ball_owner_after": "O5",
+   "phase_after_catch": "C_LOW",
+   "active_defender": "X4",
+   "supporting_defenders": [
+    "X1",
+    "X2",
+    "X3"
+   ],
+   "defender_moves": {
+    "X1": {
+     "kind": "shuffle",
+     "start": 12.766,
+     "end": 13.979,
+     "from": null,
+     "to": [
+      0.4,
+      4.9
+     ],
+     "L": 1.552
+    },
+    "X2": {
+     "kind": "shuffle",
+     "start": 12.718,
+     "end": 13.581,
+     "from": null,
+     "to": [
+      -3.9,
+      5.75
+     ],
+     "L": 1.031
+    },
+    "X3": {
+     "kind": "run",
+     "start": 12.737,
+     "end": 13.962,
+     "from": null,
+     "to": [
+      -2.4,
+      1.4
+     ],
+     "L": 3.114
+    },
+    "X4": {
+     "kind": "closeout",
+     "start": 12.796,
+     "end": 13.924,
+     "from": null,
+     "to": [
+      -5.801,
+      1.342
+     ],
+     "L": 2.905
+    }
+   },
+   "note": "other corner: X4 closes out, X3 to the block",
+   "narration_cue": "Other corner? Same rule,",
+   "graphic_event": [
+    "gold ring under X4 from release",
+    "text 'STEPS OUT' 13.16-14.46 s"
+   ]
+  },
+  {
+   "event_id": "E07",
+   "source_release_s": 6.0,
+   "source_catch_s": 6.55,
+   "production_release_s": 14.264,
+   "production_catch_s": 15.114,
+   "ball_origin": "O5",
+   "ball_destination": "O2",
+   "pass_style": "overhead",
+   "ball_owner_before": "O5",
+   "ball_owner_after": "O2",
+   "phase_after_catch": "W_UP3",
+   "active_defender": "X1",
+   "supporting_defenders": [
+    "X2",
+    "X3",
+    "X4"
+   ],
+   "defender_moves": {
+    "X1": {
+     "kind": "closeout",
+     "start": 14.466,
+     "end": 15.906,
+     "from": null,
+     "to": [
+      4.896,
+      6.149
+     ],
+     "L": 4.666
+    },
+    "X2": {
+     "kind": "run",
+     "start": 14.44,
+     "end": 15.862,
+     "from": null,
+     "to": [
+      0.2,
+      6.5
+     ],
+     "L": 4.168
+    },
+    "X3": {
+     "kind": "run",
+     "start": 14.45,
+     "end": 15.736,
+     "from": null,
+     "to": [
+      0.15,
+      3.7
+     ],
+     "L": 3.434
+    },
+    "X4": {
+     "kind": "run",
+     "start": 14.508,
+     "end": 15.789,
+     "from": null,
+     "to": [
+      -2.4,
+      1.55
+     ],
+     "L": 3.407
+    },
+    "X5": {
+     "kind": "adjust",
+     "start": 14.428,
+     "end": 15.051,
+     "from": null,
+     "to": [
+      3.0,
+      1.4
+     ],
+     "L": 0.403
+    }
+   },
+   "note": "skip: all five shift across",
+   "narration_cue": "and the back line shifts across.",
+   "graphic_event": [
+    "gold ring under X1 from release"
+   ]
+  },
+  {
+   "event_id": "E08",
+   "source_release_s": 6.93,
+   "source_catch_s": 7.35,
+   "production_release_s": 16.386,
+   "production_catch_s": 16.936,
+   "ball_origin": "O2",
+   "ball_destination": "O4",
+   "pass_style": "chest",
+   "ball_owner_before": "O2",
+   "ball_owner_after": "O4",
+   "phase_after_catch": "C_UP2",
+   "active_defender": "X5",
+   "supporting_defenders": [
+    "X2",
+    "X3"
+   ],
+   "defender_moves": {
+    "X1": {
+     "kind": "adjust",
+     "start": 16.604,
+     "end": 17.154,
+     "from": null,
+     "to": [
+      4.8,
+      5.85
+     ],
+     "L": 0.314
+    },
+    "X2": {
+     "kind": "shuffle",
+     "start": 16.559,
+     "end": 17.935,
+     "from": null,
+     "to": [
+      0.0,
+      4.75
+     ],
+     "L": 1.761
+    },
+    "X3": {
+     "kind": "run",
+     "start": 16.583,
+     "end": 17.821,
+     "from": null,
+     "to": [
+      2.3,
+      1.35
+     ],
+     "L": 3.185
+    },
+    "X5": {
+     "kind": "closeout",
+     "start": 16.569,
+     "end": 17.677,
+     "from": null,
+     "to": [
+      5.801,
+      1.342
+     ],
+     "L": 2.802
+    }
+   },
+   "note": "corner again: X5 closes out",
+   "narration_cue": "Reverse the ball, and the entire",
+   "graphic_event": [
+    "gold ring under X5 from release",
+    "text 'ROTATE TOGETHER' 16.44-18.82 s"
+   ]
+  },
+  {
+   "event_id": "E09",
+   "source_release_s": 7.77,
+   "source_catch_s": 8.35,
+   "production_release_s": 17.516,
+   "production_catch_s": 18.416,
+   "ball_origin": "O4",
+   "ball_destination": "O3",
+   "pass_style": "overhead",
+   "ball_owner_before": "O4",
+   "ball_owner_after": "O3",
+   "phase_after_catch": "W_LOW2",
+   "active_defender": "X2",
+   "supporting_defenders": [
+    "X1",
+    "X3",
+    "X5"
+   ],
+   "defender_moves": {
+    "X1": {
+     "kind": "run",
+     "start": 17.701,
+     "end": 19.225,
+     "from": null,
+     "to": [
+      0.25,
+      7.1
+     ],
+     "L": 4.719
+    },
+    "X2": {
+     "kind": "closeout",
+     "start": 17.975,
+     "end": 19.478,
+     "from": null,
+     "to": [
+      -4.81,
+      6.235
+     ],
+     "L": 5.034
+    },
+    "X3": {
+     "kind": "run",
+     "start": 17.861,
+     "end": 19.253,
+     "from": null,
+     "to": [
+      -0.7,
+      4.0
+     ],
+     "L": 4.003
+    },
+    "X4": {
+     "kind": "adjust",
+     "start": 17.735,
+     "end": 18.358,
+     "from": null,
+     "to": [
+      -2.8,
+      1.5
+     ],
+     "L": 0.403
+    },
+    "X5": {
+     "kind": "run",
+     "start": 17.717,
+     "end": 19.034,
+     "from": null,
+     "to": [
+      2.2,
+      1.45
+     ],
+     "L": 3.603
+    }
+   },
+   "note": "skip back: X2 closes out, all five shift",
+   "narration_cue": "and the entire defense adjusts together.",
+   "graphic_event": [
+    "gold ring under X2 from release",
+    "text 'MOVE TOGETHER' 19.03-21.18 s"
+   ]
+  },
+  {
+   "event_id": "E10",
+   "source_release_s": 8.73,
+   "source_catch_s": 9.15,
+   "production_release_s": 18.926,
+   "production_catch_s": 19.476,
+   "ball_origin": "O3",
+   "ball_destination": "O1",
+   "pass_style": "chest",
+   "ball_owner_before": "O3",
+   "ball_owner_after": "O1",
+   "phase_after_catch": "BASE2",
+   "active_defender": "X1",
+   "supporting_defenders": [
+    "X2",
+    "X3"
+   ],
+   "defender_moves": {
+    "X1": {
+     "kind": "adjust",
+     "start": 19.265,
+     "end": 19.993,
+     "from": null,
+     "to": [
+      0.249,
+      7.651
+     ],
+     "L": 0.551
+    },
+    "X2": {
+     "kind": "shuffle",
+     "start": 19.518,
+     "end": 20.938,
+     "from": null,
+     "to": [
+      -3.0,
+      6.4
+     ],
+     "L": 1.818
+    },
+    "X3": {
+     "kind": "shuffle",
+     "start": 19.293,
+     "end": 20.086,
+     "from": null,
+     "to": [
+      0.1,
+      4.35
+     ],
+     "L": 0.873
+    },
+    "X4": {
+     "kind": "adjust",
+     "start": 19.16,
+     "end": 19.78,
+     "from": null,
+     "to": [
+      -2.4,
+      1.5
+     ],
+     "L": 0.4
+    },
+    "X5": {
+     "kind": "adjust",
+     "start": 19.112,
+     "end": 19.735,
+     "from": null,
+     "to": [
+      2.6,
+      1.5
+     ],
+     "L": 0.403
+    }
+   },
+   "note": "back to the top: the 2-1-2 is set again",
+   "narration_cue": "adjusts together.",
+   "graphic_event": [
+    "gold ring under X1 from release",
+    "text 'MOVE TOGETHER' 19.03-21.18 s"
+   ]
+  }
+ ],
+ "moves": [
+  {
+   "pid": "X1",
+   "kind": "closeout",
+   "profile": "burst",
+   "t0": 1.052,
+   "t1": 2.529,
+   "L": 4.884,
+   "peak": 5.8,
+   "peak_acc": 12.7
+  },
+  {
+   "pid": "X2",
+   "kind": "run",
+   "profile": "burst",
+   "t0": 1.021,
+   "t1": 2.286,
+   "L": 3.324,
+   "peak": 5.26,
+   "peak_acc": 12.1
+  },
+  {
+   "pid": "X3",
+   "kind": "adjust",
+   "t0": 1.034,
+   "t1": 1.724,
+   "L": 0.495,
+   "peak": 1.34
+  },
+  {
+   "pid": "X5",
+   "kind": "adjust",
+   "t0": 1.013,
+   "t1": 1.708,
+   "L": 0.502,
+   "peak": 1.35
+  },
+  {
+   "pid": "X1",
+   "kind": "adjust",
+   "t0": 3.52,
+   "t1": 4.159,
+   "L": 0.425,
+   "peak": 1.25
+  },
+  {
+   "pid": "X2",
+   "kind": "shuffle",
+   "t0": 3.482,
+   "t1": 5.01,
+   "L": 1.956,
+   "peak": 2.4
+  },
+  {
+   "pid": "X3",
+   "kind": "run",
+   "profile": "burst",
+   "t0": 3.526,
+   "t1": 4.787,
+   "L": 3.302,
+   "peak": 5.24,
+   "peak_acc": 12.1
+  },
+  {
+   "pid": "X5",
+   "kind": "closeout",
+   "profile": "burst",
+   "t0": 3.507,
+   "t1": 4.595,
+   "L": 2.703,
+   "peak": 4.97,
+   "peak_acc": 12.7
+  },
+  {
+   "pid": "X1",
+   "kind": "adjust",
+   "t0": 6.357,
+   "t1": 6.996,
+   "L": 0.425,
+   "peak": 1.25
+  },
+  {
+   "pid": "X2",
+   "kind": "shuffle",
+   "t0": 6.338,
+   "t1": 7.396,
+   "L": 1.354,
+   "peak": 2.4
+  },
+  {
+   "pid": "X3",
+   "kind": "run",
+   "profile": "burst",
+   "t0": 6.955,
+   "t1": 8.221,
+   "L": 3.331,
+   "peak": 5.26,
+   "peak_acc": 12.1
+  },
+  {
+   "pid": "X5",
+   "kind": "run",
+   "profile": "burst",
+   "t0": 7.005,
+   "t1": 8.167,
+   "L": 2.803,
+   "peak": 4.83,
+   "peak_acc": 12.1
+  },
+  {
+   "pid": "X1",
+   "kind": "shuffle",
+   "t0": 7.415,
+   "t1": 8.59,
+   "L": 1.504,
+   "peak": 2.4
+  },
+  {
+   "pid": "X2",
+   "kind": "shuffle",
+   "t0": 7.436,
+   "t1": 8.569,
+   "L": 1.451,
+   "peak": 2.4
+  },
+  {
+   "pid": "X3",
+   "kind": "adjust",
+   "t0": 8.261,
+   "t1": 8.981,
+   "L": 0.539,
+   "peak": 1.4
+  },
+  {
+   "pid": "X5",
+   "kind": "adjust",
+   "t0": 8.207,
+   "t1": 8.827,
+   "L": 0.4,
+   "peak": 1.21
+  },
+  {
+   "pid": "X1",
+   "kind": "run",
+   "profile": "burst",
+   "t0": 8.811,
+   "t1": 10.091,
+   "L": 3.401,
+   "peak": 5.32,
+   "peak_acc": 12.1
+  },
+  {
+   "pid": "X2",
+   "kind": "closeout",
+   "profile": "burst",
+   "t0": 8.793,
+   "t1": 10.334,
+   "L": 5.253,
+   "peak": 5.8,
+   "peak_acc": 12.7
+  },
+  {
+   "pid": "X3",
+   "kind": "shuffle",
+   "t0": 9.021,
+   "t1": 9.846,
+   "L": 0.943,
+   "peak": 2.14
+  },
+  {
+   "pid": "X4",
+   "kind": "adjust",
+   "t0": 8.843,
+   "t1": 9.537,
+   "L": 0.5,
+   "peak": 1.35
+  },
+  {
+   "pid": "X1",
+   "kind": "shuffle",
+   "t0": 12.766,
+   "t1": 13.979,
+   "L": 1.552,
+   "peak": 2.4
+  },
+  {
+   "pid": "X2",
+   "kind": "shuffle",
+   "t0": 12.718,
+   "t1": 13.581,
+   "L": 1.031,
+   "peak": 2.24
+  },
+  {
+   "pid": "X3",
+   "kind": "run",
+   "profile": "burst",
+   "t0": 12.737,
+   "t1": 13.962,
+   "L": 3.114,
+   "peak": 5.09,
+   "peak_acc": 12.1
+  },
+  {
+   "pid": "X4",
+   "kind": "closeout",
+   "profile": "burst",
+   "t0": 12.796,
+   "t1": 13.924,
+   "L": 2.905,
+   "peak": 5.15,
+   "peak_acc": 12.7
+  },
+  {
+   "pid": "X1",
+   "kind": "closeout",
+   "profile": "burst",
+   "t0": 14.466,
+   "t1": 15.906,
+   "L": 4.666,
+   "peak": 5.8,
+   "peak_acc": 12.7
+  },
+  {
+   "pid": "X2",
+   "kind": "run",
+   "profile": "burst",
+   "t0": 14.44,
+   "t1": 15.862,
+   "L": 4.168,
+   "peak": 5.4,
+   "peak_acc": 12.1
+  },
+  {
+   "pid": "X3",
+   "kind": "run",
+   "profile": "burst",
+   "t0": 14.45,
+   "t1": 15.736,
+   "L": 3.434,
+   "peak": 5.34,
+   "peak_acc": 12.1
+  },
+  {
+   "pid": "X4",
+   "kind": "run",
+   "profile": "burst",
+   "t0": 14.508,
+   "t1": 15.789,
+   "L": 3.407,
+   "peak": 5.32,
+   "peak_acc": 12.1
+  },
+  {
+   "pid": "X5",
+   "kind": "adjust",
+   "t0": 14.428,
+   "t1": 15.051,
+   "L": 0.403,
+   "peak": 1.21
+  },
+  {
+   "pid": "X1",
+   "kind": "adjust",
+   "t0": 16.604,
+   "t1": 17.154,
+   "L": 0.314,
+   "peak": 1.07
+  },
+  {
+   "pid": "X2",
+   "kind": "shuffle",
+   "t0": 16.559,
+   "t1": 17.935,
+   "L": 1.761,
+   "peak": 2.4
+  },
+  {
+   "pid": "X3",
+   "kind": "run",
+   "profile": "burst",
+   "t0": 16.583,
+   "t1": 17.821,
+   "L": 3.185,
+   "peak": 5.14,
+   "peak_acc": 12.1
+  },
+  {
+   "pid": "X5",
+   "kind": "closeout",
+   "profile": "burst",
+   "t0": 16.569,
+   "t1": 17.677,
+   "L": 2.802,
+   "peak": 5.06,
+   "peak_acc": 12.7
+  },
+  {
+   "pid": "X1",
+   "kind": "run",
+   "profile": "burst",
+   "t0": 17.701,
+   "t1": 19.225,
+   "L": 4.719,
+   "peak": 5.4,
+   "peak_acc": 12.1
+  },
+  {
+   "pid": "X2",
+   "kind": "closeout",
+   "profile": "burst",
+   "t0": 17.975,
+   "t1": 19.478,
+   "L": 5.034,
+   "peak": 5.8,
+   "peak_acc": 12.7
+  },
+  {
+   "pid": "X3",
+   "kind": "run",
+   "profile": "burst",
+   "t0": 17.861,
+   "t1": 19.253,
+   "L": 4.003,
+   "peak": 5.4,
+   "peak_acc": 12.1
+  },
+  {
+   "pid": "X4",
+   "kind": "adjust",
+   "t0": 17.735,
+   "t1": 18.358,
+   "L": 0.403,
+   "peak": 1.21
+  },
+  {
+   "pid": "X5",
+   "kind": "run",
+   "profile": "burst",
+   "t0": 17.717,
+   "t1": 19.034,
+   "L": 3.603,
+   "peak": 5.4,
+   "peak_acc": 12.1
+  },
+  {
+   "pid": "X1",
+   "kind": "adjust",
+   "t0": 19.265,
+   "t1": 19.993,
+   "L": 0.551,
+   "peak": 1.42
+  },
+  {
+   "pid": "X2",
+   "kind": "shuffle",
+   "t0": 19.518,
+   "t1": 20.938,
+   "L": 1.818,
+   "peak": 2.4
+  },
+  {
+   "pid": "X3",
+   "kind": "shuffle",
+   "t0": 19.293,
+   "t1": 20.086,
+   "L": 0.873,
+   "peak": 2.06
+  },
+  {
+   "pid": "X4",
+   "kind": "adjust",
+   "t0": 19.16,
+   "t1": 19.78,
+   "L": 0.4,
+   "peak": 1.21
+  },
+  {
+   "pid": "X5",
+   "kind": "adjust",
+   "t0": 19.112,
+   "t1": 19.735,
+   "L": 0.403,
+   "peak": 1.21
+  }
+ ],
+ "late_starts": {
+  "4:X2": 0.064,
+  "4:X3": 0.859,
+  "4:X5": 0.826,
+  "5:X3": 0.198,
+  "9:X2": 0.273,
+  "9:X3": 0.152,
+  "9:X5": 0.009,
+  "10:X1": 0.154,
+  "10:X2": 0.432,
+  "10:X3": 0.191
+ }
+}

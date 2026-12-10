@@ -1,0 +1,7 @@
+# regenerable renders and stems (delivered copies live in project files)
+*.mp4
+*.log
+*.jpg
+status.txt
+parts.txt
+E2A_212_RotationEvents.json
