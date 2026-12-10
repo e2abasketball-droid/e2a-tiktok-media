@@ -1,0 +1,502 @@
+[
+{
+"text": "The",
+"start": 0.134,
+"end": 0.141
+},
+{
+"text": "most",
+"start": 0.221,
+"end": 0.461
+},
+{
+"text": "dangerous",
+"start": 0.621,
+"end": 0.941
+},
+{
+"text": "player",
+"start": 1.021,
+"end": 1.261
+},
+{
+"text": "in",
+"start": 1.301,
+"end": 1.341
+},
+{
+"text": "this",
+"start": 1.421,
+"end": 1.581
+},
+{
+"text": "inbound",
+"start": 1.661,
+"end": 2.141
+},
+{
+"text": "isn't",
+"start": 2.221,
+"end": 2.541
+},
+{
+"text": "the",
+"start": 2.621,
+"end": 2.701
+},
+{
+"text": "first",
+"start": 2.821,
+"end": 2.941
+},
+{
+"text": "cutter.",
+"start": 3.021,
+"end": 3.661
+},
+{
+"text": "This",
+"start": 4.03,
+"end": 4.27
+},
+{
+"text": "one",
+"start": 4.35,
+"end": 4.59
+},
+{
+"text": "set",
+"start": 4.67,
+"end": 4.91
+},
+{
+"text": "gives",
+"start": 5.07,
+"end": 5.23
+},
+{
+"text": "you",
+"start": 5.35,
+"end": 5.47
+},
+{
+"text": "three",
+"start": 5.63,
+"end": 5.79
+},
+{
+"text": "ways",
+"start": 5.87,
+"end": 6.11
+},
+{
+"text": "to",
+"start": 6.19,
+"end": 6.27
+},
+{
+"text": "score.",
+"start": 6.43,
+"end": 6.79
+},
+{
+"text": "Ball",
+"start": 7.07,
+"end": 7.23
+},
+{
+"text": "on",
+"start": 7.27,
+"end": 7.31
+},
+{
+"text": "the",
+"start": 7.39,
+"end": 7.47
+},
+{
+"text": "left.",
+"start": 7.63,
+"end": 7.95
+},
+{
+"text": "Five",
+"start": 8.11,
+"end": 8.35
+},
+{
+"text": "sets",
+"start": 8.43,
+"end": 8.67
+},
+{
+"text": "a",
+"start": 8.75,
+"end": 8.83
+},
+{
+"text": "back",
+"start": 8.91,
+"end": 9.07
+},
+{
+"text": "screen",
+"start": 9.23,
+"end": 9.39
+},
+{
+"text": "for",
+"start": 9.47,
+"end": 9.55
+},
+{
+"text": "two.",
+"start": 9.63,
+"end": 9.99
+},
+{
+"text": "If",
+"start": 10.181,
+"end": 10.19
+},
+{
+"text": "his",
+"start": 10.27,
+"end": 10.35
+},
+{
+"text": "defender",
+"start": 10.43,
+"end": 10.75
+},
+{
+"text": "gets",
+"start": 10.83,
+"end": 11.07
+},
+{
+"text": "caught...",
+"start": 11.15,
+"end": 11.59
+},
+{
+"text": "two",
+"start": 11.79,
+"end": 11.95
+},
+{
+"text": "is",
+"start": 12.07,
+"end": 12.19
+},
+{
+"text": "open",
+"start": 12.27,
+"end": 12.51
+},
+{
+"text": "at",
+"start": 12.55,
+"end": 12.59
+},
+{
+"text": "the",
+"start": 12.67,
+"end": 12.71
+},
+{
+"text": "rim.",
+"start": 12.75,
+"end": 13.07
+},
+{
+"text": "If",
+"start": 14.432,
+"end": 14.45
+},
+{
+"text": "not,",
+"start": 14.53,
+"end": 15.09
+},
+{
+"text": "two",
+"start": 15.17,
+"end": 15.33
+},
+{
+"text": "clears",
+"start": 15.41,
+"end": 15.73
+},
+{
+"text": "through.",
+"start": 15.81,
+"end": 16.45
+},
+{
+"text": "Four",
+"start": 16.53,
+"end": 16.61
+},
+{
+"text": "and",
+"start": 16.69,
+"end": 16.85
+},
+{
+"text": "five",
+"start": 16.97,
+"end": 17.09
+},
+{
+"text": "screen",
+"start": 17.17,
+"end": 17.49
+},
+{
+"text": "back",
+"start": 17.57,
+"end": 17.73
+},
+{
+"text": "to",
+"start": 17.81,
+"end": 17.89
+},
+{
+"text": "back...",
+"start": 17.97,
+"end": 18.37
+},
+{
+"text": "and",
+"start": 18.45,
+"end": 18.53
+},
+{
+"text": "one",
+"start": 18.61,
+"end": 18.77
+},
+{
+"text": "comes",
+"start": 18.85,
+"end": 19.09
+},
+{
+"text": "flying",
+"start": 19.25,
+"end": 19.65
+},
+{
+"text": "off",
+"start": 19.73,
+"end": 19.81
+},
+{
+"text": "them.",
+"start": 19.89,
+"end": 20.29
+},
+{
+"text": "Wide",
+"start": 20.743,
+"end": 20.77
+},
+{
+"text": "open",
+"start": 20.85,
+"end": 21.09
+},
+{
+"text": "on",
+"start": 21.13,
+"end": 21.17
+},
+{
+"text": "the",
+"start": 21.25,
+"end": 21.29
+},
+{
+"text": "wing!",
+"start": 21.33,
+"end": 21.81
+},
+{
+"text": "But",
+"start": 22.744,
+"end": 22.751
+},
+{
+"text": "if",
+"start": 22.831,
+"end": 22.911
+},
+{
+"text": "five's",
+"start": 22.991,
+"end": 23.311
+},
+{
+"text": "defender",
+"start": 23.431,
+"end": 23.791
+},
+{
+"text": "switches",
+"start": 23.911,
+"end": 24.191
+},
+{
+"text": "out",
+"start": 24.271,
+"end": 24.431
+},
+{
+"text": "to",
+"start": 24.511,
+"end": 24.591
+},
+{
+"text": "stop",
+"start": 24.711,
+"end": 24.831
+},
+{
+"text": "the",
+"start": 24.871,
+"end": 24.911
+},
+{
+"text": "shot...",
+"start": 25.071,
+"end": 25.711
+},
+{
+"text": "five",
+"start": 26.091,
+"end": 26.331
+},
+{
+"text": "keeps",
+"start": 26.411,
+"end": 26.571
+},
+{
+"text": "going.",
+"start": 26.651,
+"end": 27.211
+},
+{
+"text": "Nobody's",
+"start": 27.371,
+"end": 27.851
+},
+{
+"text": "left",
+"start": 27.971,
+"end": 28.091
+},
+{
+"text": "at",
+"start": 28.131,
+"end": 28.171
+},
+{
+"text": "the",
+"start": 28.251,
+"end": 28.291
+},
+{
+"text": "rim!",
+"start": 28.331,
+"end": 28.771
+},
+{
+"text": "Every",
+"start": 29.651,
+"end": 29.891
+},
+{
+"text": "screen",
+"start": 29.971,
+"end": 30.291
+},
+{
+"text": "here",
+"start": 30.371,
+"end": 30.611
+},
+{
+"text": "creates",
+"start": 30.691,
+"end": 31.011
+},
+{
+"text": "a",
+"start": 31.091,
+"end": 31.251
+},
+{
+"text": "second",
+"start": 31.451,
+"end": 31.651
+},
+{
+"text": "threat.",
+"start": 31.731,
+"end": 32.211
+},
+{
+"text": "Run",
+"start": 32.779,
+"end": 32.811
+},
+{
+"text": "it.",
+"start": 32.891,
+"end": 33.291
+},
+{
+"text": "Read",
+"start": 33.411,
+"end": 33.531
+},
+{
+"text": "it.",
+"start": 33.611,
+"end": 33.931
+},
+{
+"text": "Save",
+"start": 34.091,
+"end": 34.251
+},
+{
+"text": "it",
+"start": 34.331,
+"end": 34.411
+},
+{
+"text": "for",
+"start": 34.491,
+"end": 34.571
+},
+{
+"text": "your",
+"start": 34.651,
+"end": 34.731
+},
+{
+"text": "next",
+"start": 34.851,
+"end": 34.971
+},
+{
+"text": "game.",
+"start": 35.051,
+"end": 35.611
+}
+]
