@@ -8,7 +8,7 @@
   screen miss      a screen marked hit=False: the target never comes within 0.75 m (no contact) of the screener while it is set
   defence active   every defender is within 3.2 m of his man OR between his man and the rim/ball (help) at every second
                    (no defender wandering), using the play's guard log for switches;
-                   exempt up to 1.8 s after a screen hits him (screened, < 6 m)
+                   exempt up to 1.8 s after a screen hits him (screened, < 6 m) and inside a declared learnMeta.taught window
   python3 learn/lib/validate_man.py tactical/plays/e2al3-*.json [--json report.json] [-v]
 """
 import json, math, sys, os

@@ -1,0 +1,461 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -19.12,
+ "voice_in": {
+  "I": -24.7,
+  "LRA": 4.9,
+  "TP": -4.7
+ },
+ "voice_out": {
+  "I": -16.2,
+  "LRA": 4.8,
+  "TP": -2.0
+ },
+ "lines": [
+  {
+   "text": "Two screeners. One gap. The shooter runs through it, and the doors close behind him.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.58,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.67
+  },
+  {
+   "text": "The elevator screen: an off-ball action that frees a shooter on the perimeter.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.11,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.03
+  },
+  {
+   "text": "The shooter. Two screeners, side by side. The passer. And one player spacing the weak side.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.87,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.3
+  },
+  {
+   "text": "At game speed.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.62,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.79
+  },
+  {
+   "text": "The doors close legally: one short step, then completely still, before the defender arrives. He has to go all the way around.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.46,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.78
+  },
+  {
+   "text": "The shooter starts under the rim, his defender close.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.12,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.0
+  },
+  {
+   "text": "The screeners stand side by side inside the arc, about one metre apart.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.39,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.83
+  },
+  {
+   "text": "The passer at the opposite slot: a clear angle to the exit.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.47,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.35
+  },
+  {
+   "text": "The fifth player in the weak-side corner, so his defender cannot help.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.61,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.38
+  },
+  {
+   "text": "Screeners too far apart, or a crowded slot, and the action is predictable.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.39,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.82
+  },
+  {
+   "text": "The screeners set first. The shooter waits.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.87,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.6
+  },
+  {
+   "text": "He sells the other side, plants, and runs through the gap.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.45,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.62
+  },
+  {
+   "text": "Once his hips are through, both screeners take one short step together.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.12,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.15
+  },
+  {
+   "text": "Still before the defender arrives, at least two normal steps away. That is the FIBA time and distance rule for a moving opponent.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.98,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.22
+  },
+  {
+   "text": "Never step into his path at the last moment. That is a moving screen.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.92,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.1
+  },
+  {
+   "text": "Change speed: slow to set up the defender, then explode.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.2,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.16
+  },
+  {
+   "text": "Sell the other side, then take a tight angle through the middle of the gap.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.51,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.6
+  },
+  {
+   "text": "Hands ready before the ball. Feet under you, chest to the rim, balanced.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.22,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.09
+  },
+  {
+   "text": "If the defender jumps the exit, don't force it.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.03,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.01
+  },
+  {
+   "text": "He trails. The doors close on him. Catch and shoot.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.11,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.89
+  },
+  {
+   "text": "He anticipates the exit and runs around the outside. Plant, and cut backdoor.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.22,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.05
+  },
+  {
+   "text": "They switch. A smaller defender is left on the screener. Seal him, and score inside.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.97,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.32
+  },
+  {
+   "text": "Aggressive help: a defender leaves his screener to jump at the shooter. That screener slips to the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.35,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.22
+  },
+  {
+   "text": "The slip, when his defender helps.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.01,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.88
+  },
+  {
+   "text": "The backdoor, when the defender cheats.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.72,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.61
+  },
+  {
+   "text": "The passer's defender sinks: the extra pass, open three.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.93,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.16
+  },
+  {
+   "text": "A switch: the mismatch is inside.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.33,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.05
+  },
+  {
+   "text": "No shot? The screener follows the ball. Pick and roll.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.23,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.1
+  },
+  {
+   "text": "The elevator does not have to finish with the shooter. It has to finish with the best shot.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.43,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.3
+  },
+  {
+   "text": "A decoy cut along the baseline, then back up through the doors.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.71,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.5
+  },
+  {
+   "text": "From horns: the ball moves to the slot, the screeners slide into the doors.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.84,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.5
+  },
+  {
+   "text": "Disguise it, but keep the gap, the exit and the weak-side corner open.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.04,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.09
+  },
+  {
+   "text": "Closing the doors into the defender. Offensive foul.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.97,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.77
+  },
+  {
+   "text": "The right way: close early, then stay still.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.08,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.08
+  },
+  {
+   "text": "Screeners too far apart. The defender follows him straight through.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.02,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.0
+  },
+  {
+   "text": "The right way: shoulder to shoulder.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.84,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.77
+  },
+  {
+   "text": "Leaving before the screen is set.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.34,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.9
+  },
+  {
+   "text": "The right way: wait, then go.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.65,
+   "gain_db": 0.04,
+   "level_out_rel_db": -1.63
+  },
+  {
+   "text": "One predictable speed. No room to close the doors.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.79,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.3
+  },
+  {
+   "text": "The right way: slow, then explode.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.52,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.49
+  },
+  {
+   "text": "A late pass.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.93,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.08
+  },
+  {
+   "text": "The right way: pass as he comes through.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.48,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.61
+  },
+  {
+   "text": "Congestion around the exit.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.75,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.56
+  },
+  {
+   "text": "The right way: hold your spacing.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.29,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.18
+  },
+  {
+   "text": "A contested shot against anticipation.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.16,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.04
+  },
+  {
+   "text": "The right way: go backdoor.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.17,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.98
+  },
+  {
+   "text": "Three possessions, five on five. Game speed, then the analysis.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.77,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.34
+  },
+  {
+   "text": "Possession one.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.36,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.63
+  },
+  {
+   "text": "The decoy moves his defender. The doors close legally, two steps ahead of him. Open three.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.62,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.64
+  },
+  {
+   "text": "Possession two.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.43,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.21
+  },
+  {
+   "text": "He anticipates and runs over the top. The shooter plants, cuts backdoor, and finishes.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.12,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.01
+  },
+  {
+   "text": "Possession three.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.56,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.44
+  },
+  {
+   "text": "The switch leaves a smaller defender on the screener. He seals, and scores inside.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.06,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.31
+  },
+  {
+   "text": "Timing first. Legal screens, still before the contact. And read the defense: take what it gives you.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.2,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.93
+  },
+  {
+   "text": "E2A Learn. More than a game.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.58,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.78
+  }
+ ],
+ "mix": {
+  "I": -14.6,
+  "LRA": 5.7,
+  "TP": -1.4
+ }
+}
