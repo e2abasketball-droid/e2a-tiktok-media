@@ -1,0 +1,623 @@
+{
+ "schema": "e2a-tactical-play/1-single",
+ "id": "e2a_tsfw-three",
+ "episode": "TWO SCREENS. FOUR WAYS TO SCORE.",
+ "read": "three",
+ "label": "2/4 OPEN THREE",
+ "evidence": "HYPOTHETICAL variation (not in the reference)",
+ "status": "CANONICAL (owner brief 2026-12-02 23:49Z). Every render, replay and graphic of this read is generated from this file.",
+ "originality": "Original E2A 5v5 3D animation of a public coaching concept. No copied footage, graphics, captions, voice, music or edit.",
+ "coordinates": {
+  "system": "owner",
+  "origin": "centre of the attacking baseline",
+  "x": "negative = LEFT of the overhead (basket at the top)",
+  "y": "metres toward half court",
+  "hoop": [
+   0,
+   1.575,
+   3.05
+  ],
+  "engine_mapping": "engine x = -owner x, y = owner y, t = owner t + engine_offset_s",
+  "engine_offset_s": 4.0,
+  "reference_mapping": "reference diagram (basket on the left) rotated 90 deg: diagram top sideline = owner +x"
+ },
+ "zone": {
+  "type": "2-1-2",
+  "variant": "half-court 2-1-2 (X5 ~1.9 m higher than X3 / X4, centred)",
+  "areas": {
+   "X1": "top-left / left elbow",
+   "X2": "top-right / right elbow",
+   "X3": "right low (strong side)",
+   "X4": "left low (weak side)",
+   "X5": "middle, protects the paint"
+  }
+ },
+ "players": [
+  {
+   "id": "O1",
+   "team": "O",
+   "role": "Primary ball-handler: dribbles right over both screens to the right wing"
+  },
+  {
+   "id": "O2",
+   "team": "O",
+   "role": "First screener: screens X1, then pops to the top"
+  },
+  {
+   "id": "O3",
+   "team": "O",
+   "role": "Strong-side corner: lifts, then the baseline cutter"
+  },
+  {
+   "id": "O4",
+   "team": "O",
+   "role": "Weak-side perimeter: lifts to the weak wing, keeps X4 honest (spacing)"
+  },
+  {
+   "id": "O5",
+   "team": "O",
+   "role": "Second screener: screens X2, then the interior option (dive)"
+  },
+  {
+   "id": "X1",
+   "team": "X",
+   "zone": "top-left",
+   "role": "First perimeter zone defender"
+  },
+  {
+   "id": "X2",
+   "team": "X",
+   "zone": "top-right",
+   "role": "Second perimeter zone defender"
+  },
+  {
+   "id": "X3",
+   "team": "X",
+   "zone": "right low",
+   "role": "Strong-side low defender"
+  },
+  {
+   "id": "X4",
+   "team": "X",
+   "zone": "left low",
+   "role": "Weak-side low defender"
+  },
+  {
+   "id": "X5",
+   "team": "X",
+   "zone": "middle",
+   "role": "Central zone defender"
+  }
+ ],
+ "start": {
+  "O1": [
+   -4.2,
+   9.4
+  ],
+  "O2": [
+   0.0,
+   6.6
+  ],
+  "O3": [
+   6.55,
+   1.3
+  ],
+  "O4": [
+   -6.55,
+   1.3
+  ],
+  "O5": [
+   2.7,
+   3.4
+  ],
+  "X1": [
+   -2.5,
+   7.0
+  ],
+  "X2": [
+   1.55,
+   6.65
+  ],
+  "X3": [
+   3.6,
+   2.3
+  ],
+  "X4": [
+   -3.5,
+   2.3
+  ],
+  "X5": [
+   0.0,
+   4.2
+  ]
+ },
+ "timeline_owner_s": {
+  "screens": 1.95,
+  "drive": 2.1,
+  "D": 4.0,
+  "arrive": 4.9,
+  "shot": 5.15,
+  "make": 6.2,
+  "end": 6.95
+ },
+ "decision_point_owner_s": 4.0,
+ "spots": {
+  "SCR_O2": [
+   -1.85,
+   7.65
+  ],
+  "SCR_O5": [
+   2.35,
+   6.85
+  ],
+  "SPOT": [
+   4.4,
+   7.3
+  ],
+  "LIFT3": [
+   6.6,
+   3.6
+  ],
+  "LIFT4": [
+   -6.1,
+   4.0
+  ]
+ },
+ "screens": [
+  {
+   "screener": "O2",
+   "on": "X1",
+   "set": 1.95,
+   "release": 4.45
+  },
+  {
+   "screener": "O5",
+   "on": "X2",
+   "set": 1.95,
+   "release": 5.2
+  }
+ ],
+ "moves": {
+  "O2": [
+   {
+    "t0": 0.5,
+    "t1": 1.95,
+    "kind": "jog",
+    "path": [
+     [
+      0.0,
+      6.6
+     ],
+     [
+      -1.85,
+      7.65
+     ]
+    ]
+   },
+   {
+    "t0": 4.5,
+    "t1": 5.65,
+    "kind": "jog",
+    "path": [
+     [
+      -1.85,
+      7.65
+     ],
+     [
+      -1.2,
+      8.7
+     ]
+    ]
+   }
+  ],
+  "O5": [
+   {
+    "t0": 0.0,
+    "t1": 1.95,
+    "kind": "cut",
+    "path": [
+     [
+      2.7,
+      3.4
+     ],
+     [
+      2.75,
+      5.7
+     ],
+     [
+      2.35,
+      6.85
+     ]
+    ]
+   }
+  ],
+  "O1": [
+   {
+    "t0": 2.1,
+    "t1": 4.9,
+    "kind": "cut",
+    "path": [
+     [
+      -4.2,
+      9.4
+     ],
+     [
+      -2.0,
+      8.8
+     ],
+     [
+      0.3,
+      8.6
+     ],
+     [
+      2.6,
+      8.35
+     ],
+     [
+      4.4,
+      7.3
+     ]
+    ]
+   }
+  ],
+  "O3": [
+   {
+    "t0": 2.4,
+    "t1": 3.9,
+    "kind": "jog",
+    "path": [
+     [
+      6.55,
+      1.3
+     ],
+     [
+      6.6,
+      3.6
+     ]
+    ]
+   }
+  ],
+  "O4": [
+   {
+    "t0": 2.3,
+    "t1": 4.25,
+    "kind": "jog",
+    "path": [
+     [
+      -6.55,
+      1.3
+     ],
+     [
+      -6.1,
+      4.0
+     ]
+    ]
+   }
+  ],
+  "X1": [
+   {
+    "t0": 2.25,
+    "t1": 2.75,
+    "kind": "adjust",
+    "path": [
+     [
+      -2.5,
+      7.0
+     ],
+     [
+      -2.25,
+      7.05
+     ]
+    ]
+   },
+   {
+    "t0": 4.5,
+    "t1": 5.5,
+    "kind": "run",
+    "path": [
+     [
+      -2.25,
+      7.05
+     ],
+     [
+      -0.6,
+      6.75
+     ]
+    ]
+   }
+  ],
+  "X2": [
+   {
+    "t0": 3.0,
+    "t1": 3.5,
+    "kind": "adjust",
+    "path": [
+     [
+      1.55,
+      6.65
+     ],
+     [
+      1.65,
+      6.75
+     ]
+    ]
+   },
+   {
+    "t0": 5.25,
+    "t1": 6.6,
+    "kind": "run",
+    "path": [
+     [
+      1.65,
+      6.75
+     ],
+     [
+      2.3,
+      6.05
+     ],
+     [
+      3.4,
+      6.6
+     ]
+    ]
+   }
+  ],
+  "X4": [
+   {
+    "t0": 2.6,
+    "t1": 3.55,
+    "kind": "shuffle",
+    "path": [
+     [
+      -3.5,
+      2.3
+     ],
+     [
+      -2.4,
+      2.45
+     ]
+    ]
+   }
+  ],
+  "X5": [
+   {
+    "t0": 2.9,
+    "t1": 3.6,
+    "kind": "adjust",
+    "path": [
+     [
+      0.0,
+      4.2
+     ],
+     [
+      0.45,
+      4.2
+     ]
+    ]
+   },
+   {
+    "t0": 5.3,
+    "t1": 6.25,
+    "kind": "adjust",
+    "path": [
+     [
+      0.45,
+      4.2
+     ],
+     [
+      0.55,
+      3.4
+     ]
+    ]
+   }
+  ],
+  "X3": [
+   {
+    "t0": 2.6,
+    "t1": 3.2,
+    "kind": "adjust",
+    "path": [
+     [
+      3.6,
+      2.3
+     ],
+     [
+      3.9,
+      2.45
+     ]
+    ]
+   },
+   {
+    "t0": 5.1,
+    "t1": 6.65,
+    "kind": "closeout",
+    "path": [
+     [
+      3.9,
+      2.45
+     ],
+     [
+      4.75,
+      5.45
+     ]
+    ]
+   }
+  ]
+ },
+ "move_peaks": {
+  "O2 0.50-1.95 jog": {
+   "len_m": 2.127,
+   "peak_mps": 2.751,
+   "min_T": 1.431
+  },
+  "O2 4.50-5.65 jog": {
+   "len_m": 1.235,
+   "peak_mps": 2.013,
+   "min_T": 1.09
+  },
+  "O5 0.00-1.95 cut": {
+   "len_m": 3.503,
+   "peak_mps": 3.368,
+   "min_T": 1.7
+  },
+  "O1 2.10-4.90 cut": {
+   "len_m": 8.952,
+   "peak_mps": 5.995,
+   "min_T": 2.797
+  },
+  "O3 2.40-3.90 jog": {
+   "len_m": 2.301,
+   "peak_mps": 2.876,
+   "min_T": 1.488
+  },
+  "O4 2.30-4.25 jog": {
+   "len_m": 2.737,
+   "peak_mps": 2.632,
+   "min_T": 1.623
+  },
+  "X1 2.25-2.75 adjust": {
+   "len_m": 0.255,
+   "peak_mps": 0.956,
+   "min_T": 0.495
+  },
+  "X1 4.50-5.50 run": {
+   "len_m": 1.677,
+   "peak_mps": 3.144,
+   "min_T": 1.037
+  },
+  "X2 3.00-3.50 adjust": {
+   "len_m": 0.141,
+   "peak_mps": 0.53,
+   "min_T": 0.4
+  },
+  "X2 5.25-6.60 run": {
+   "len_m": 2.058,
+   "peak_mps": 2.859,
+   "min_T": 1.149
+  },
+  "X4 2.60-3.55 shuffle": {
+   "len_m": 1.11,
+   "peak_mps": 2.191,
+   "min_T": 0.895
+  },
+  "X5 2.90-3.60 adjust": {
+   "len_m": 0.45,
+   "peak_mps": 1.205,
+   "min_T": 0.658
+  },
+  "X5 5.30-6.25 adjust": {
+   "len_m": 0.806,
+   "peak_mps": 1.591,
+   "min_T": 0.945
+  },
+  "X3 2.60-3.20 adjust": {
+   "len_m": 0.335,
+   "peak_mps": 1.048,
+   "min_T": 0.568
+  },
+  "X3 5.10-6.65 closeout": {
+   "len_m": 3.118,
+   "peak_mps": 3.971,
+   "min_T": 1.544
+  }
+ },
+ "defensive_causes": {
+  "X1": [
+   {
+    "t": -4.0,
+    "cause": "set: left elbow of the 2-1-2, ball on his side"
+   },
+   {
+    "t": 2.05,
+    "cause": "O1 dribbles right: X1 slides with the ball and runs into O2's screen"
+   },
+   {
+    "t": 4.3,
+    "cause": "O1 is past both screens: X1 releases from O2 and recovers to the top"
+   }
+  ],
+  "X2": [
+   {
+    "t": -4.0,
+    "cause": "set: right elbow of the 2-1-2"
+   },
+   {
+    "t": 2.8,
+    "cause": "O1 is coming to his side: X2 slides to stay in front and runs into O5's screen"
+   },
+   {
+    "t": 5.05,
+    "cause": "O1 rises: X2 fights around O5's screen, too late"
+   }
+  ],
+  "X3": [
+   {
+    "t": -4.0,
+    "cause": "set: right low area, O3 in his corner"
+   },
+   {
+    "t": 2.4,
+    "cause": "O3 lifts up the sideline: X3 shades up with him"
+   },
+   {
+    "t": 4.9,
+    "cause": "O1 stops behind the arc: X3 leaves the corner to close out, far too late"
+   }
+  ],
+  "X4": [
+   {
+    "t": -4.0,
+    "cause": "set: left low area"
+   },
+   {
+    "t": 2.3,
+    "cause": "ball moving to the right and O4 lifting: X4 sinks toward the middle (weak-side help)"
+   }
+  ],
+  "X5": [
+   {
+    "t": -4.0,
+    "cause": "set: the middle of the 2-1-2, protects the paint"
+   },
+   {
+    "t": 2.7,
+    "cause": "ball crossing to the right: X5 shades ball-side"
+   },
+   {
+    "t": 5.15,
+    "cause": "shot in the air: X5 finds a body to box out"
+   }
+  ]
+ },
+ "ball_events_engine_s": [
+  {
+   "type": "hold",
+   "player": "O1",
+   "from": 0,
+   "to": 6.1
+  },
+  {
+   "type": "hold",
+   "player": "O1",
+   "from": 6.1,
+   "to": 8.9,
+   "dribble": true,
+   "hand": 1
+  },
+  {
+   "type": "hold",
+   "player": "O1",
+   "from": 8.9,
+   "to": 9.15
+  },
+  {
+   "type": "shot",
+   "player": "O1",
+   "t0": 9.15,
+   "t1": 10.2,
+   "make": true,
+   "three": true
+  }
+ ],
+ "honesty": "Teaching model of ONE defensive response per read. Read 01 follows the reference; reads 02-04 are hypothetical. A real zone can communicate, switch or stay home; the read follows what the defense does."
+}

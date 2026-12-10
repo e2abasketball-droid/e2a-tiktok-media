@@ -1,0 +1,102 @@
+{
+ "passed": 16,
+ "failed": 0,
+ "results": [
+  {
+   "play": "tsfw3-cut",
+   "check": "5 attackers and 5 defenders",
+   "ok": true,
+   "value": "5 O / 5 X"
+  },
+  {
+   "play": "tsfw3-cut",
+   "check": "every player has a track over the whole play",
+   "ok": true,
+   "value": "tracks"
+  },
+  {
+   "play": "tsfw3-cut",
+   "check": "zone 2-1-2: every defender owns a floor area",
+   "ok": true,
+   "value": "X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "tsfw3-cut",
+   "check": "top speed ≤ 7.5 m/s (no teleports)",
+   "ok": true,
+   "value": "6.01 m/s (O1@7.49)"
+  },
+  {
+   "play": "tsfw3-cut",
+   "check": "acceleration ≤ 22 m/s² (no jerks)",
+   "ok": true,
+   "value": "15.6 m/s² (X2@9.76)"
+  },
+  {
+   "play": "tsfw3-cut",
+   "check": "no two bodies overlap (≥ 0.5 m centre to centre)",
+   "ok": true,
+   "value": "0.68 m (O5-X2@9.10)"
+  },
+  {
+   "play": "tsfw3-cut",
+   "check": "everyone stays in bounds",
+   "ok": true,
+   "value": "ok"
+  },
+  {
+   "play": "tsfw3-cut",
+   "check": "ball horizontal speed ≤ 15 m/s and continuous",
+   "ok": true,
+   "value": "11.8 m/s"
+  },
+  {
+   "play": "tsfw3-cut",
+   "check": "ball always held, in flight or dropping after a make",
+   "ok": true,
+   "value": "0 orphan samples"
+  },
+  {
+   "play": "tsfw3-cut",
+   "check": "pass O1→O3: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "1.47 m (X3@9.64)"
+  },
+  {
+   "play": "tsfw3-cut",
+   "check": "pass O1→O3: speed 6–14 m/s",
+   "ok": true,
+   "value": "11.8 m/s over 5.9 m"
+  },
+  {
+   "play": "tsfw3-cut",
+   "check": "pass O1→O3: receiver under control at the catch (≤ 5.5 m/s, lead pass in stride)",
+   "ok": true,
+   "value": "3.03 m/s"
+  },
+  {
+   "play": "tsfw3-cut",
+   "check": "O3 lays up within 1.5 m of the rim",
+   "ok": true,
+   "value": "1.32 m"
+  },
+  {
+   "play": "tsfw3-cut",
+   "check": "O3 is open (nearest defender ≥ 1 m)",
+   "ok": true,
+   "value": "1.37 m"
+  },
+  {
+   "play": "tsfw3-cut",
+   "check": "O2 screen 5.97–8.45s is legal (stationary ≤ 0.15 m/s)",
+   "ok": true,
+   "value": "0.000 m/s"
+  },
+  {
+   "play": "tsfw3-cut",
+   "check": "O5 screen 5.97–8.7s is legal (stationary ≤ 0.15 m/s)",
+   "ok": true,
+   "value": "0.000 m/s"
+  }
+ ]
+}

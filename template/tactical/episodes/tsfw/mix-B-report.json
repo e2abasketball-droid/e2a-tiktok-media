@@ -1,0 +1,117 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -18.37,
+ "voice_in": {
+  "I": -23.9,
+  "LRA": 3.8,
+  "TP": -6.7
+ },
+ "voice_out": {
+  "I": -16.2,
+  "LRA": 2.8,
+  "TP": -2.0
+ },
+ "lines": [
+  {
+   "text": "The two-one-two zone looks solid... until two screens hit it.",
+   "phase": "A",
+   "target_off": 1.0,
+   "level_in_db": -18.7,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.23
+  },
+  {
+   "text": "Screen both top defenders... and attack the gap.",
+   "phase": "B",
+   "target_off": 0.5,
+   "level_in_db": -18.82,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.43
+  },
+  {
+   "text": "If the low defender steps up... your corner player cuts behind him. Easy finish.",
+   "phase": "B",
+   "target_off": 0.5,
+   "level_in_db": -17.92,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.43
+  },
+  {
+   "text": "But what if he stays home?",
+   "phase": "C",
+   "target_off": 0.5,
+   "level_in_db": -19.39,
+   "gain_db": 0.02,
+   "level_out_rel_db": -0.75
+  },
+  {
+   "text": "If nobody closes out... you've got the three.",
+   "phase": "C",
+   "target_off": 1.0,
+   "level_in_db": -17.71,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.78
+  },
+  {
+   "text": "What if the MIDDLE defender steps out?",
+   "phase": "C",
+   "target_off": 0.5,
+   "level_in_db": -18.97,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.36
+  },
+  {
+   "text": "Your screener dives into the space he leaves behind.",
+   "phase": "D",
+   "target_off": 1.0,
+   "level_in_db": -17.97,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.4
+  },
+  {
+   "text": "Now watch the last defender.",
+   "phase": "D",
+   "target_off": 0.0,
+   "level_in_db": -22.11,
+   "gain_db": 2.24,
+   "level_out_rel_db": -1.23
+  },
+  {
+   "text": "He rotates to stop the cut.",
+   "phase": "D",
+   "target_off": 0.5,
+   "level_in_db": -19.83,
+   "gain_db": 0.46,
+   "level_out_rel_db": -0.87
+  },
+  {
+   "text": "Don't force the finish. Make the EXTRA pass.",
+   "phase": "E",
+   "target_off": 1.0,
+   "level_in_db": -18.72,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.51
+  },
+  {
+   "text": "Same action. Four different answers. Read the defense.",
+   "phase": "E",
+   "target_off": 1.0,
+   "level_in_db": -18.62,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.17
+  },
+  {
+   "text": "Follow for more European basketball.",
+   "phase": "E",
+   "target_off": 0.5,
+   "level_in_db": -16.92,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.47
+  }
+ ],
+ "mix": {
+  "I": -14.6,
+  "LRA": 2.8,
+  "TP": -1.5
+ }
+}

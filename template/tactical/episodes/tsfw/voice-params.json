@@ -1,0 +1,7 @@
+{
+ "model_id": "eleven_v4",
+ "voice_id": "9rR45HW0vcBmpCbkc4m9",
+ "generations_count": 1,
+ "prompt": "[urgent, commanding, a coach who knows the answer] STOP passing around the zone. Two screens. FOUR ways to score.\n\n[quick, clear, conversational] Screen both top defenders... and attack the gap.\n\n[rising intensity] If the low defender steps up... your corner player cuts behind him. Easy finish.\n\n[curious, quick] But what if he stays home?\n\n[energetic reveal, fast payoff] If nobody closes out... you've got the three.\n\n[intriguing, building] What if the MIDDLE defender steps out?\n\n[sharp, confident] Your screener dives into the space he leaves behind.\n\n[low, suspense] Now watch the last defender.\n\n[tense, building] He rotates to stop the cut.\n\n[energetic reveal, the big payoff] Don't force the finish. Make the EXTRA pass.\n\n[confident close, strong] Same action. Four different answers. Read the defense.\n\n[punchy, friendly] Follow for more European basketball.\n\n[tense, commanding, alternative opening] The two-one-two zone looks solid... until two screens hit it.",
+ "_note": "leave voice_settings unset (the approved V3 take used the connector defaults); never re-run a call to retry"
+}

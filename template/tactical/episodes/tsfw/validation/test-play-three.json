@@ -1,0 +1,90 @@
+{
+ "passed": 14,
+ "failed": 0,
+ "results": [
+  {
+   "play": "tsfw-three",
+   "check": "5 attackers and 5 defenders",
+   "ok": true,
+   "value": "5 O / 5 X"
+  },
+  {
+   "play": "tsfw-three",
+   "check": "every player has a track over the whole play",
+   "ok": true,
+   "value": "tracks"
+  },
+  {
+   "play": "tsfw-three",
+   "check": "zone 2-1-2: every defender owns a floor area",
+   "ok": true,
+   "value": "X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "tsfw-three",
+   "check": "top speed ≤ 7.5 m/s (no teleports)",
+   "ok": true,
+   "value": "6.01 m/s (O1@7.49)"
+  },
+  {
+   "play": "tsfw-three",
+   "check": "acceleration ≤ 22 m/s² (no jerks)",
+   "ok": true,
+   "value": "18.5 m/s² (X2@9.84)"
+  },
+  {
+   "play": "tsfw-three",
+   "check": "no two bodies overlap (≥ 0.5 m centre to centre)",
+   "ok": true,
+   "value": "0.58 m (O5-X2@9.68)"
+  },
+  {
+   "play": "tsfw-three",
+   "check": "everyone stays in bounds",
+   "ok": true,
+   "value": "ok"
+  },
+  {
+   "play": "tsfw-three",
+   "check": "ball horizontal speed ≤ 15 m/s and continuous",
+   "ok": true,
+   "value": "6.7 m/s"
+  },
+  {
+   "play": "tsfw-three",
+   "check": "ball always held, in flight or dropping after a make",
+   "ok": true,
+   "value": "0 orphan samples"
+  },
+  {
+   "play": "tsfw-three",
+   "check": "O1 shoots from behind the FIBA 3-pt line",
+   "ok": true,
+   "value": "7.22 m from the basket"
+  },
+  {
+   "play": "tsfw-three",
+   "check": "shot flight 0.9–1.3 s",
+   "ok": true,
+   "value": "1.05 s"
+  },
+  {
+   "play": "tsfw-three",
+   "check": "O1 is open (nearest defender ≥ 1.8 m)",
+   "ok": true,
+   "value": "2.80 m"
+  },
+  {
+   "play": "tsfw-three",
+   "check": "O2 screen 5.97–8.45s is legal (stationary ≤ 0.15 m/s)",
+   "ok": true,
+   "value": "0.000 m/s"
+  },
+  {
+   "play": "tsfw-three",
+   "check": "O5 screen 5.97–9.2s is legal (stationary ≤ 0.15 m/s)",
+   "ok": true,
+   "value": "0.000 m/s"
+  }
+ ]
+}
