@@ -1,0 +1,59 @@
+{
+ "play": "cyl2-legal",
+ "legal": true,
+ "contact": {
+  "t": 2.158,
+  "parts": [
+   "O1.handR",
+   "X1.forearmL"
+  ],
+  "at": [
+   0.01,
+   4.013,
+   2.216
+  ],
+  "maxPenetration_cm": 4.1
+ },
+ "x1": {
+  "setFor_s": 1.64,
+  "takeoff": 2.025,
+  "driftToContact_cm": 0,
+  "handOutside_cm": [
+   -15.4,
+   -15.6
+  ],
+  "airborneAtContact": true
+ },
+ "o1": {
+  "airborneAtContact": true,
+  "movingTowardX1": true,
+  "release": 2.06
+ },
+ "body": {
+  "t": 2.183,
+  "parts": [
+   "torso",
+   "torso"
+  ],
+  "at": [
+   0.262,
+   4.094,
+   1.793
+  ],
+  "maxPen_cm": 1.7
+ },
+ "minFootToBasket_m": 2.3,
+ "heldFailFrames": 0,
+ "checks": {
+  "legalPosition": true,
+  "semicircle": true,
+  "penetration": true,
+  "ballHeld": true,
+  "vertical": true,
+  "handsInside": true,
+  "attackerCaused": true,
+  "torsoContact": true,
+  "bodyPenetration": true
+ },
+ "pass": true
+}

@@ -34,10 +34,17 @@ export type Choreo = {
   ballKeys?: [number, number, number, number][];
   /** attacker: n bounces from `from`, back in the hand at ev.gather */
   dribble?: {from: number; n: number};
-  /** attacker: the finish off the glass */
-  flight?: {glass: V3; tGlass: number; rim: V3; tRim: number};
+  /** attacker: the finish off the glass. Opt-in (2026-12-01): no `glass` = one arc straight to the rim (floater);
+   *  `miss` = the ball comes off the rim to `out` at `tOut` and then bounces on the floor (no swish, no net) */
+  flight?: {glass?: V3; tGlass?: number; rim: V3; tRim: number; miss?: {out: V3; tOut: number}};
   /** defender: contest with hand 0 (left) or 1 (right) */
   contest?: {from: number; peak: number; to: number; hand: 0 | 1};
+  /** opt-in (2026-12-01, Cylinder Principle rules episode): AUTHORED hand targets layered over the arm logic above.
+   *  hands[i] = [t, out, fwd, up, w] keys (cubic Hermite): the hand of arm i (0 left, 1 right) goes to the point `out` m
+   *  to the outside, `fwd` m in front of and `up` m above that shoulder (chest frame, world up), blended with weight w.
+   *  Used for: both arms straight up (verticality), a reach down onto the shooter's arm, the referee's foul signal,
+   *  hands breaking a fall. Plays without the key are unchanged. */
+  hands?: Partial<Record<'0' | '1', [number, number, number, number, number][]>>;
 };
 export type ChoreoPlay = {id: string; duration: number; choreo?: Record<string, Choreo>; ballHolder?: string};
 
@@ -250,10 +257,38 @@ export const choreoBall = (play: ChoreoPlay, t: number, dimsOf: (id: string) => 
   const fl = c.flight;
   const kr = hermite(keys, tr);
   const P0 = bodyBall(c, tr, dm, kr[0], kr[1], kr[2]);
-  if (t < fl.tGlass) return {pos: para(P0, fl.glass, fl.tGlass - tr, t - tr), phase: 'flight'};
-  if (t < fl.tRim) return {pos: para(fl.glass, fl.rim, fl.tRim - fl.tGlass, t - fl.tGlass), phase: 'flight'};
+  const g0: V3 = fl.glass ?? P0;
+  const tg0 = fl.glass ? fl.tGlass! : tr;
+  if (fl.glass && t < tg0) return {pos: para(P0, g0, tg0 - tr, t - tr), phase: 'flight'};
+  if (t < fl.tRim) return {pos: para(g0, fl.rim, fl.tRim - tg0, t - tg0), phase: 'flight'};
+  if (fl.miss) {
+    // off the front of the rim: one arc out to `out`, then decaying bounces along the same horizontal line
+    const m = fl.miss;
+    if (t < m.tOut) return {pos: para(fl.rim, m.out, m.tOut - fl.tRim, t - fl.tRim), phase: 'flight'};
+    const vo = paraVel(fl.rim, m.out, m.tOut - fl.tRim, m.tOut - fl.tRim);
+    let after = t - m.tOut;
+    let vz = 0.62 * Math.abs(vo[2]);
+    let x = m.out[0];
+    let y = m.out[1];
+    const hx = vo[0] * 0.7;
+    const hy = vo[1] * 0.7;
+    const z0 = m.out[2];
+    // first rise from the floor point (out[2] is expected to be the floor-contact height 0.121)
+    for (let i = 0; i < 10; i++) {
+      const tf = (2 * vz) / G;
+      if (after <= tf || vz < 0.25) {
+        const tt = Math.min(after, tf);
+        return {pos: [x + hx * tt, y + hy * tt, z0 + Math.max(0, vz * tt - 0.5 * G * tt * tt)], phase: 'floor'};
+      }
+      after -= tf;
+      x += hx * tf;
+      y += hy * tf;
+      vz *= 0.6;
+    }
+    return {pos: [x, y, z0], phase: 'floor'};
+  }
   // through the net: the arc's downward speed braked by the net, centred under the ring, then the floor
-  const vIn = paraVel(fl.glass, fl.rim, fl.tRim - fl.tGlass, fl.tRim - fl.tGlass);
+  const vIn = paraVel(g0, fl.rim, fl.tRim - tg0, fl.tRim - tg0);
   const dt = t - fl.tRim;
   const v0 = 0.45 * Math.min(0, vIn[2]);
   const z0 = fl.rim[2];
@@ -389,6 +424,18 @@ export const choreoPose = (play: ChoreoPlay, id: string, t: number, ballPos: V3,
         const d = sub(ballPos, sh);
         const reach = Math.min(armLen * 0.97, Math.max(0.2, len(d) - 0.3));
         blend(w, add(sh, mul(norm(add(norm(d), [0, 0, 0.35])), reach)), norm(add(mul(chestF, -0.3), [0, 0, -1])));
+      }
+    }
+    // opt-in authored hand targets (Cylinder Principle): layered last, so they win where their weight is 1
+    const hk = c.hands?.[String(i) as '0' | '1'];
+    if (hk && hk.length) {
+      const k = hermite(hk, t);
+      const w = clamp(k[3]);
+      if (w > 0) {
+        const p = L(k[0], k[1], k[2]);
+        // elbow bends outward and down for a reach / a fall; outward and back for an arm overhead
+        const pp = k[2] > 0.25 ? norm(add(add(mul(chestR, side * 0.8), mul(chestF, -0.35)), [0, 0, -0.2])) : norm(add(add(mul(chestR, side * 0.7), mul(chestF, -0.2)), [0, 0, -0.7]));
+        blend(w, p, pp);
       }
     }
     hand.push(tgt);

@@ -38,5 +38,25 @@
   "track": "cine-09",
   "story": "tactical",
   "out": "/home/user/e2a-tiktok-media/template/public/zone212def/music-A.mp3"
+ },
+ {
+  "track": "cine-10",
+  "story": "tactical",
+  "out": "/home/user/e2a-tiktok-media/template/public/cylinder/music-A.mp3"
+ },
+ {
+  "track": "cine-10",
+  "story": "tactical",
+  "out": "/home/user/e2a-tiktok-media/template/public/cylinder/music-B.mp3"
+ },
+ {
+  "track": "cine-10",
+  "story": "tactical",
+  "out": "/home/user/e2a-tiktok-media/template/public/cylinder2/music-P.mp3"
+ },
+ {
+  "track": "cine-10",
+  "story": "tactical",
+  "out": "/home/user/e2a-tiktok-media/template/public/cylinder2/music-B.mp3"
  }
 ]

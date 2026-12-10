@@ -304,6 +304,8 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
       .filter((o) => o.age >= 0 && o.age < o.dur);
   const ov = live(shot.ov3).map((o) => {
     if (o.type === 'route' && o.fromPlay) return {...o, pts: routeOf(ep.plays[o.fromPlay], o.player, o.t0, o.t1, 1 / 30)};
+    // V2 cylinder (2026-12-01): ghost / reference limb path from ANOTHER play (E2A_GhostReplay)
+    if ((o.type === 'limbTrail' || o.type === 'ghostBody') && o.fromPlay) return {...o, refPlay: ep.plays[o.fromPlay]};
     return o;
   }) as unknown as LiveOv3[];
   const scr = live(shot.screen);
