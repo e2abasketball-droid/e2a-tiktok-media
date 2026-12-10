@@ -1,0 +1,438 @@
+{
+ "id": "e2al52-m-assume-pb",
+ "title": "E2AL-052 mistake: assuming a teammate will get it (putback)",
+ "duration": 2.448,
+ "concept": "e2a-learn-rebound",
+ "source": "E2A Learn original teaching play (learn/lib/rebound.py on helpkit / playkit); man-to-man defensive rebounding, FIBA half court.",
+ "turnSteps": true,
+ "turnStepsThr": 0.3,
+ "turnStepsAccel": 1.2,
+ "noCeiling": true,
+ "calmArms": true,
+ "courtLook": {
+  "matte": 1.0,
+  "logoFlip": true,
+  "paint": "rgba(11,28,61,0.45)"
+ },
+ "squareUp": true,
+ "catchV2": 2,
+ "handBallClear": true,
+ "v33": "compile",
+ "realism": 3,
+ "v4": true,
+ "motionTune": {
+  "capLeg": 0.93
+ },
+ "kitSet": "iqfull",
+ "garment": "straps",
+ "v33look": 2,
+ "v33arms2": true,
+ "v33shotRecover": "relaxed",
+ "players": [
+  {
+   "id": "O1",
+   "team": "O",
+   "role": "Top"
+  },
+  {
+   "id": "O2",
+   "team": "O",
+   "role": "Right wing"
+  },
+  {
+   "id": "O3",
+   "team": "O",
+   "role": "Left wing"
+  },
+  {
+   "id": "O4",
+   "team": "O",
+   "role": "Left corner"
+  },
+  {
+   "id": "O5",
+   "team": "O",
+   "role": "Right corner"
+  },
+  {
+   "id": "X1",
+   "team": "X",
+   "role": "One pass away (gap)",
+   "guards": "O1"
+  },
+  {
+   "id": "X2",
+   "team": "X",
+   "role": "On the ball",
+   "guards": "O2"
+  },
+  {
+   "id": "X3",
+   "team": "X",
+   "role": "Help side",
+   "guards": "O3"
+  },
+  {
+   "id": "X4",
+   "team": "X",
+   "role": "Low man",
+   "guards": "O4"
+  },
+  {
+   "id": "X5",
+   "team": "X",
+   "role": "One pass away",
+   "guards": "O5"
+  }
+ ],
+ "tracks": {
+  "O1": [
+   [
+    0.0,
+    0.3,
+    7.6
+   ],
+   [
+    2.448,
+    0.3,
+    7.6
+   ]
+  ],
+  "O2": [
+   [
+    0.0,
+    -4.6,
+    6.9
+   ],
+   [
+    2.448,
+    -4.6,
+    6.9
+   ]
+  ],
+  "O3": [
+   [
+    0.0,
+    5.25,
+    6.55
+   ],
+   [
+    2.448,
+    5.25,
+    6.55
+   ]
+  ],
+  "O4": [
+   [
+    0.0,
+    4.6,
+    2.2
+   ],
+   [
+    2.448,
+    4.6,
+    2.2
+   ]
+  ],
+  "O5": [
+   [
+    0.0,
+    -1.25,
+    2.75
+   ],
+   [
+    0.25,
+    -1.25,
+    2.75
+   ],
+   [
+    0.59,
+    -0.7562,
+    2.1691
+   ],
+   [
+    0.883,
+    -0.4,
+    1.75
+   ],
+   [
+    1.175,
+    -0.3223,
+    1.6586
+   ],
+   [
+    1.675,
+    -0.2057,
+    1.5214
+   ],
+   [
+    2.448,
+    -0.2057,
+    1.5214
+   ]
+  ],
+  "X1": [
+   [
+    0.0,
+    0.263,
+    6.861
+   ],
+   [
+    2.448,
+    0.263,
+    6.861
+   ]
+  ],
+  "X2": [
+   [
+    0.0,
+    -1.9,
+    4.1
+   ],
+   [
+    2.448,
+    -1.9,
+    4.1
+   ]
+  ],
+  "X3": [
+   [
+    0.0,
+    4.524,
+    5.862
+   ],
+   [
+    2.448,
+    4.524,
+    5.862
+   ]
+  ],
+  "X4": [
+   [
+    0.0,
+    3.867,
+    2.1
+   ],
+   [
+    2.448,
+    3.867,
+    2.1
+   ]
+  ],
+  "X5": [
+   [
+    0.0,
+    -0.15,
+    3.15
+   ],
+   [
+    2.448,
+    -0.15,
+    3.15
+   ]
+  ]
+ },
+ "ball": [
+  {
+   "type": "hold",
+   "player": "O5",
+   "from": 0.0,
+   "to": 0.848
+  },
+  {
+   "type": "layup",
+   "player": "O5",
+   "t0": 0.848,
+   "t1": 1.248,
+   "make": true,
+   "contested": true
+  }
+ ],
+ "actions": {
+  "O1": [
+   {
+    "type": "face",
+    "face": "ball",
+    "from": 0.0,
+    "to": 2.448
+   }
+  ],
+  "O2": [
+   {
+    "type": "face",
+    "face": "ball",
+    "from": 0.0,
+    "to": 2.448
+   }
+  ],
+  "O3": [
+   {
+    "type": "face",
+    "face": "ball",
+    "from": 0.0,
+    "to": 2.448
+   }
+  ],
+  "O4": [
+   {
+    "type": "face",
+    "face": "ball",
+    "from": 0.0,
+    "to": 2.448
+   }
+  ],
+  "O5": [
+   {
+    "type": "face",
+    "face": "ball",
+    "from": 0.0,
+    "to": 0.6
+   },
+   {
+    "type": "face",
+    "face": "rim",
+    "from": 0.6,
+    "to": 1.54
+   },
+   {
+    "type": "face",
+    "face": "ball",
+    "from": 1.54,
+    "to": 2.448
+   }
+  ],
+  "X1": [
+   {
+    "type": "face",
+    "face": "ball",
+    "from": 0.0,
+    "to": 1.2
+   },
+   {
+    "type": "stance",
+    "face": "ball",
+    "from": 1.2,
+    "to": 2.448
+   }
+  ],
+  "X2": [
+   {
+    "type": "face",
+    "face": "ball",
+    "from": 0.0,
+    "to": 1.2
+   },
+   {
+    "type": "stance",
+    "face": "ball",
+    "from": 1.2,
+    "to": 2.448
+   }
+  ],
+  "X3": [
+   {
+    "type": "face",
+    "face": "ball",
+    "from": 0.0,
+    "to": 1.2
+   },
+   {
+    "type": "stance",
+    "face": "ball",
+    "from": 1.2,
+    "to": 2.448
+   }
+  ],
+  "X4": [
+   {
+    "type": "face",
+    "face": "ball",
+    "from": 0.0,
+    "to": 1.2
+   },
+   {
+    "type": "stance",
+    "face": "ball",
+    "from": 1.2,
+    "to": 2.448
+   }
+  ],
+  "X5": [
+   {
+    "type": "face",
+    "face": "ball",
+    "from": 0.0,
+    "to": 1.24
+   },
+   {
+    "type": "stance",
+    "face": "ball",
+    "from": 1.24,
+    "to": 2.448
+   }
+  ]
+ },
+ "claims": [],
+ "screens": [],
+ "marks": {
+  "start": 0.0,
+  "putback": 0.848,
+  "putback_in": 1.248,
+  "gather": 0.25,
+  "score": 1.248,
+  "end": 2.448
+ },
+ "coords": {
+  "coach_to_engine": "x = -sx, y = y",
+  "basket": [
+   0,
+   1.575
+  ]
+ },
+ "learnMeta": {
+  "zoneEvents": [],
+  "moves": {
+   "O1": [],
+   "O2": [],
+   "O3": [],
+   "O4": [],
+   "O5": [],
+   "X1": [],
+   "X2": [],
+   "X3": [],
+   "X4": [],
+   "X5": []
+  },
+  "shots": [
+   [
+    "O5",
+    0.848,
+    1.248
+   ]
+  ],
+  "dribbles": [],
+  "man": {
+   "X1": "O1",
+   "X2": "O2",
+   "X3": "O3",
+   "X4": "O4",
+   "X5": "O5"
+  },
+  "guardLog": [],
+  "screens": [],
+  "calls": [],
+  "help": {
+   "alignment": "five-out",
+   "ball": "R_WING"
+  },
+  "rebound": {
+   "boxouts": [],
+   "rebounds": [],
+   "threats": []
+  }
+ },
+ "notes": [
+  "Generated by learn/lib/rebound.py."
+ ],
+ "dribbleGuard": true
+}

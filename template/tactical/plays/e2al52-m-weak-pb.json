@@ -1,0 +1,607 @@
+{
+ "id": "e2al52-m-weak-pb",
+ "title": "E2AL-052 mistake: the weak-side threat left open (putback)",
+ "duration": 3.456,
+ "concept": "e2a-learn-rebound",
+ "source": "E2A Learn original teaching play (learn/lib/rebound.py on helpkit / playkit); man-to-man defensive rebounding, FIBA half court.",
+ "turnSteps": true,
+ "turnStepsThr": 0.3,
+ "turnStepsAccel": 1.2,
+ "noCeiling": true,
+ "calmArms": true,
+ "courtLook": {
+  "matte": 1.0,
+  "logoFlip": true,
+  "paint": "rgba(11,28,61,0.45)"
+ },
+ "squareUp": true,
+ "catchV2": 2,
+ "handBallClear": true,
+ "v33": "compile",
+ "realism": 3,
+ "v4": true,
+ "motionTune": {
+  "capLeg": 0.93
+ },
+ "kitSet": "iqfull",
+ "garment": "straps",
+ "v33look": 2,
+ "v33arms2": true,
+ "v33shotRecover": "relaxed",
+ "players": [
+  {
+   "id": "O1",
+   "team": "O",
+   "role": "Top"
+  },
+  {
+   "id": "O2",
+   "team": "O",
+   "role": "Right wing"
+  },
+  {
+   "id": "O3",
+   "team": "O",
+   "role": "Left wing"
+  },
+  {
+   "id": "O4",
+   "team": "O",
+   "role": "Left corner"
+  },
+  {
+   "id": "O5",
+   "team": "O",
+   "role": "Right corner"
+  },
+  {
+   "id": "X1",
+   "team": "X",
+   "role": "One pass away (gap)",
+   "guards": "O1"
+  },
+  {
+   "id": "X2",
+   "team": "X",
+   "role": "On the ball",
+   "guards": "O2"
+  },
+  {
+   "id": "X3",
+   "team": "X",
+   "role": "Help side",
+   "guards": "O3"
+  },
+  {
+   "id": "X4",
+   "team": "X",
+   "role": "Low man",
+   "guards": "O4"
+  },
+  {
+   "id": "X5",
+   "team": "X",
+   "role": "One pass away",
+   "guards": "O5"
+  }
+ ],
+ "tracks": {
+  "O1": [
+   [
+    0.0,
+    -0.3,
+    7.6
+   ],
+   [
+    3.456,
+    -0.3,
+    7.6
+   ]
+  ],
+  "O2": [
+   [
+    0.0,
+    -5.25,
+    6.55
+   ],
+   [
+    3.456,
+    -5.25,
+    6.55
+   ]
+  ],
+  "O3": [
+   [
+    0.0,
+    3.6,
+    4.4
+   ],
+   [
+    3.456,
+    3.6,
+    4.4
+   ]
+  ],
+  "O4": [
+   [
+    0.0,
+    2.3,
+    1.65
+   ],
+   [
+    0.25,
+    2.3,
+    1.65
+   ],
+   [
+    0.29,
+    2.2991,
+    1.65
+   ],
+   [
+    0.331,
+    2.2963,
+    1.6501
+   ],
+   [
+    0.371,
+    2.2917,
+    1.6502
+   ],
+   [
+    0.411,
+    2.2853,
+    1.6504
+   ],
+   [
+    0.452,
+    2.2771,
+    1.6506
+   ],
+   [
+    0.492,
+    2.2671,
+    1.6509
+   ],
+   [
+    0.532,
+    2.2554,
+    1.6512
+   ],
+   [
+    0.573,
+    2.242,
+    1.6516
+   ],
+   [
+    0.613,
+    2.2268,
+    1.652
+   ],
+   [
+    0.653,
+    2.21,
+    1.6525
+   ],
+   [
+    0.694,
+    2.1915,
+    1.653
+   ],
+   [
+    0.734,
+    2.1714,
+    1.6536
+   ],
+   [
+    0.774,
+    2.1497,
+    1.6542
+   ],
+   [
+    0.815,
+    2.1263,
+    1.6548
+   ],
+   [
+    0.855,
+    2.1014,
+    1.6555
+   ],
+   [
+    0.895,
+    2.0749,
+    1.6563
+   ],
+   [
+    0.936,
+    2.0469,
+    1.657
+   ],
+   [
+    0.976,
+    2.0173,
+    1.6579
+   ],
+   [
+    1.016,
+    1.9862,
+    1.6587
+   ],
+   [
+    1.057,
+    1.9537,
+    1.6596
+   ],
+   [
+    1.097,
+    1.9197,
+    1.6606
+   ],
+   [
+    1.137,
+    1.8843,
+    1.6615
+   ],
+   [
+    1.178,
+    1.8474,
+    1.6626
+   ],
+   [
+    1.218,
+    1.8091,
+    1.6636
+   ],
+   [
+    1.258,
+    1.7695,
+    1.6647
+   ],
+   [
+    1.598,
+    1.0498,
+    1.6847
+   ],
+   [
+    1.891,
+    0.5,
+    1.7
+   ],
+   [
+    2.183,
+    0.38,
+    1.7033
+   ],
+   [
+    2.683,
+    0.2001,
+    1.7083
+   ],
+   [
+    3.456,
+    0.2001,
+    1.7083
+   ]
+  ],
+  "O5": [
+   [
+    0.0,
+    -1.8,
+    2.8
+   ],
+   [
+    3.456,
+    -1.8,
+    2.8
+   ]
+  ],
+  "X1": [
+   [
+    0.0,
+    -0.263,
+    6.861
+   ],
+   [
+    3.456,
+    -0.263,
+    6.861
+   ]
+  ],
+  "X2": [
+   [
+    0.0,
+    -4.488,
+    5.828
+   ],
+   [
+    3.456,
+    -4.488,
+    5.828
+   ]
+  ],
+  "X3": [
+   [
+    0.0,
+    3.018,
+    3.943
+   ],
+   [
+    3.456,
+    3.018,
+    3.943
+   ]
+  ],
+  "X4": [
+   [
+    0.0,
+    1.1,
+    2.9
+   ],
+   [
+    3.456,
+    1.1,
+    2.9
+   ]
+  ],
+  "X5": [
+   [
+    0.0,
+    -1.188,
+    2.384
+   ],
+   [
+    3.456,
+    -1.188,
+    2.384
+   ]
+  ]
+ },
+ "ball": [
+  {
+   "type": "hold",
+   "player": "O4",
+   "from": 0.0,
+   "to": 0.25
+  },
+  {
+   "type": "hold",
+   "player": "O4",
+   "from": 0.25,
+   "to": 1.208,
+   "dribble": true,
+   "hand": -1
+  },
+  {
+   "type": "hold",
+   "player": "O4",
+   "from": 1.208,
+   "to": 1.856
+  },
+  {
+   "type": "layup",
+   "player": "O4",
+   "t0": 1.856,
+   "t1": 2.256,
+   "make": true,
+   "contested": true
+  }
+ ],
+ "actions": {
+  "O1": [
+   {
+    "type": "face",
+    "face": "ball",
+    "from": 0.0,
+    "to": 3.456
+   }
+  ],
+  "O2": [
+   {
+    "type": "face",
+    "face": "ball",
+    "from": 0.0,
+    "to": 3.456
+   }
+  ],
+  "O3": [
+   {
+    "type": "face",
+    "face": "ball",
+    "from": 0.0,
+    "to": 3.456
+   }
+  ],
+  "O4": [
+   {
+    "type": "face",
+    "face": "ball",
+    "from": 0.0,
+    "to": 1.6
+   },
+   {
+    "type": "face",
+    "face": "rim",
+    "from": 1.6,
+    "to": 2.56
+   },
+   {
+    "type": "face",
+    "face": "ball",
+    "from": 2.56,
+    "to": 3.456
+   }
+  ],
+  "O5": [
+   {
+    "type": "face",
+    "face": "ball",
+    "from": 0.0,
+    "to": 3.456
+   }
+  ],
+  "X1": [
+   {
+    "type": "face",
+    "face": "ball",
+    "from": 0.0,
+    "to": 1.2
+   },
+   {
+    "type": "stance",
+    "face": "ball",
+    "from": 1.2,
+    "to": 3.456
+   }
+  ],
+  "X2": [
+   {
+    "type": "face",
+    "face": "ball",
+    "from": 0.0,
+    "to": 1.2
+   },
+   {
+    "type": "stance",
+    "face": "ball",
+    "from": 1.2,
+    "to": 3.456
+   }
+  ],
+  "X3": [
+   {
+    "type": "face",
+    "face": "ball",
+    "from": 0.0,
+    "to": 1.2
+   },
+   {
+    "type": "stance",
+    "face": "ball",
+    "from": 1.2,
+    "to": 3.456
+   }
+  ],
+  "X4": [
+   {
+    "type": "face",
+    "face": "ball",
+    "from": 0.0,
+    "to": 1.2
+   },
+   {
+    "type": "stance",
+    "face": "ball",
+    "from": 1.2,
+    "to": 1.8
+   },
+   {
+    "type": "contest",
+    "face": "O4",
+    "from": 1.8,
+    "to": 2.26
+   },
+   {
+    "type": "stance",
+    "face": "ball",
+    "from": 2.26,
+    "to": 3.456
+   }
+  ],
+  "X5": [
+   {
+    "type": "face",
+    "face": "ball",
+    "from": 0.0,
+    "to": 1.2
+   },
+   {
+    "type": "stance",
+    "face": "ball",
+    "from": 1.2,
+    "to": 1.8
+   },
+   {
+    "type": "contest",
+    "face": "O4",
+    "from": 1.8,
+    "to": 2.26
+   },
+   {
+    "type": "stance",
+    "face": "ball",
+    "from": 2.26,
+    "to": 3.456
+   }
+  ]
+ },
+ "claims": [],
+ "screens": [],
+ "marks": {
+  "start": 0.0,
+  "putback": 1.856,
+  "putback_in": 2.256,
+  "gather": 1.258,
+  "score": 2.256,
+  "end": 3.456
+ },
+ "coords": {
+  "coach_to_engine": "x = -sx, y = y",
+  "basket": [
+   0,
+   1.575
+  ]
+ },
+ "learnMeta": {
+  "zoneEvents": [],
+  "moves": {
+   "O1": [],
+   "O2": [],
+   "O3": [],
+   "O4": [],
+   "O5": [],
+   "X1": [],
+   "X2": [],
+   "X3": [],
+   "X4": [],
+   "X5": []
+  },
+  "shots": [
+   [
+    "O4",
+    1.856,
+    2.256
+   ]
+  ],
+  "dribbles": [
+   [
+    "O4",
+    0.25,
+    1.208
+   ]
+  ],
+  "man": {
+   "X1": "O1",
+   "X2": "O2",
+   "X3": "O3",
+   "X4": "O4",
+   "X5": "O5"
+  },
+  "guardLog": [],
+  "screens": [],
+  "calls": [],
+  "help": {
+   "alignment": "five-out",
+   "ball": "R_WING"
+  },
+  "rebound": {
+   "boxouts": [],
+   "rebounds": [],
+   "threats": []
+  }
+ },
+ "notes": [
+  "Generated by learn/lib/rebound.py."
+ ],
+ "dribbleGuard": true
+}

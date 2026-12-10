@@ -49,6 +49,12 @@ def check_man(pl):
     log = sorted(meta.get('guardLog', []), key=lambda g: g['t'])
     bad = []
     D = pl['duration']
+    # (2026-12-10, E2AL-052, additive) the defence stops "defending" when it wins the ball: a rebound caught by a defender
+    # or an intercepted pass ends the possession (outlet / transition afterwards is not man-to-man defence)
+    won = [e['t1'] for e in pl['ball'] if (e['type'] == 'reb' and e['player'].startswith('X'))
+           or (e['type'] == 'pass' and (e.get('intercept') or e['to'].startswith('X') and e['from'].startswith('O')))]
+    if won:
+        D = min(D, min(won))
     for k in range(int(D) + 1):
         t = min(D, float(k))
         cur = dict(man)
