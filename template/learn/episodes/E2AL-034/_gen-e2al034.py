@@ -331,7 +331,7 @@ def build(words, voice, music=None):
     m5 = m['m5']
     t0, t1 = seg(18)
     g = sh('04-late', 18, 'm5', m5['catch'] - 0.2, m5['gone'] + 0.5, CAM_TOP, [ring('O5', S(18), t1, RED, 1.0)],
-           anchors=[(t0, m5['catch'] - 0.2), (W(18, 'recovered') + 0.1, m5['gone']), (t1 - 0.15, m5['gone'] + 0.5)])
+           anchors=[(t0, m5['catch'] - 0.2), (WE(18, 'late') + 0.1, m5['gone']), (t1 - 0.15, m5['gone'] + 0.5)])
     adv(t0 + 0.2, t1, gone=g(m5['gone']))
     item('caption', S(18), W(18, 'One') - 0.1, text='TIMING IS EVERYTHING')
     item('caption', W(18, 'One'), t1, text='ONE SECOND LATE = THE DEFENSE HAS RECOVERED', tone='red')
@@ -389,14 +389,14 @@ def build(words, voice, music=None):
     item('caption', W(26, 'Behind'), t1, text='BEHIND IT: 4 ATTACKERS · 3 DEFENDERS')
     t0 = seg(27)[0]
     t1 = seg(28)[1]
-    g = clip('06-recover', t0, t1, 'm5', [(t0, m5['catch'] - 0.1), (W(28, 'See'), m5['gone'] - 0.35), (W(28, 'gone'), m5['gone']), (t1 - 0.15, m5['gone'] + 0.9)],
+    g = clip('06-recover', t0, t1, 'm5', [(t0, m5['catch'] - 0.1), (WE(28, 'seconds') - 0.3, m5['gone'] - 0.3), (WE(28, 'seconds') + 0.15, m5['gone']), (t1 - 0.15, m5['gone'] + 0.9)],
              [key(t0, CAM_MAIN), key(t1, push(CAM_MAIN, 0.95), 'linear')],
              std('m5', t0, t1) + [proute('X1', m5['recover'], m5['gone'], m5['catch'], m5['gone'], RED, True),
                                   proute('X5', m5['recover'], m5['gone'], m5['catch'], m5['gone'], RED, True),
-                                  ring('X1', W(27, 'trappers') - 0.2, W(28, 'gone'), RED, 0.95), ring('X5', W(27, 'trappers') - 0.2, W(28, 'gone'), RED, 0.95),
-                                  ring('X3', W(27, 'helpers') - 0.2, W(28, 'gone'), WHITE, 0.9), ring('X4', W(27, 'helpers') - 0.2, W(28, 'gone'), WHITE, 0.9)])
+                                  ring('X1', W(27, 'trappers') - 0.2, t1, RED, 0.95), ring('X5', W(27, 'trappers') - 0.2, t1, RED, 0.95),
+                                  ring('X3', W(27, 'helpers') - 0.2, t1, WHITE, 0.9), ring('X4', W(27, 'helpers') - 0.2, t1, WHITE, 0.9)])
     adv(t0 + 0.1, t1, gone=g(m5['gone']), label='BEHIND THE TRAP')
-    item('badge', S(27) - 0.1, W(28, 'gone'), text='SLOW MOTION', tone='white')
+    item('badge', S(27) - 0.1, WE(28, 'seconds') + 0.15, text='SLOW MOTION', tone='white')
     item('caption', S(27), W(27, 'helpers') - 0.1, text='THE RECOVERY: THE TRAPPERS SPRINT BACK', tone='white')
     item('caption', W(27, 'helpers'), Ee(27) + 0.4, text='… AND THE HELPERS ROTATE', tone='white')
     item('caption', S(28), W(28, 'See') - 0.1, text='THE ADVANTAGE LASTS ABOUT 2 SECONDS')
