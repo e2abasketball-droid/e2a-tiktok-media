@@ -442,8 +442,9 @@ def dho_slip():
 def dho_pnr():
     """the handoff is contained (X3 recovers in front) -> the second big comes up and sets a ball screen: pick and roll"""
     p, c, ta, th, tp = dho_setup('e2al50-dhopnr', 'E2AL-050 handoff into a second pick and roll', o5dive=False)
-    p.route('O3', [(th - 0.15, (-4.2, 8.0)), (th + 0.11, tp), (th + 0.6, (-2.75, 9.4)), (th + 1.05, (-2.4, 9.4))])
+    p.route('O3', [(th - 0.15, (-4.2, 8.0)), (th + 0.11, tp), (th + 0.55, (-2.7, 9.4)), (th + 1.0, (-2.45, 9.5))])
     c2 = p.handoff('O4', 'O3', th, screen_on='X3', screen_off=th + 0.4)
+    p.act('O3', {'type': 'face', 'face': 'rim', 'from': r3(c2 + 0.05), 'to': r3(th + 1.2)})   # no catch-facing wrap after the take
     p.ball_side_hip('X3', 'O3', 0.3, th + 0.8, screens=['O4'], side='over', stances=[(0.0, 'straight'), (c + 0.8, 'ihip')])
     p.lmove('X3', th + 0.85, [(-3.1, 9.3), (-2.95, 8.55), (-2.3, 8.3)], 'shuffle', tag='recovers in front: contained')
     p.mark('contained', th + 0.9)
@@ -453,7 +454,7 @@ def dho_pnr():
     p.lmove('O5', th - 0.9, [(1.0, 7.0), S2], 'jog', tag='comes up for the second screen')
     p.lmove('X5', th - 0.7, [(0.35, 6.4), (-0.75, 7.05)], 'shuffle', tag='drop, with his man')
     ts = r3(max(p.m['O5'].t + 0.45, p.m['X3'].t + 0.1, th + 1.0))
-    p.dribble_to(ts + 0.2, 'O3')
+    p.dribble_to(ts + 0.2, 'O3', hand=-1)
     p.screen('O5', 'X3', ts, ts + 0.52, contact=ts + 0.32, kind='ball', label='second screen')
     p.act('X3', {'type': 'bump', 'from': r3(ts + 0.28), 'to': r3(ts + 0.6)})
     p.mark('screen2', ts)

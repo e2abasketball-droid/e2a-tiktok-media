@@ -337,7 +337,7 @@
  },
  "e2al50-dhopnr": {
   "title": "E2AL-050 handoff into a second pick and roll",
-  "duration": 11.898,
+  "duration": 11.859,
   "marks": {
    "start": 0.0,
    "p_entry": 1.4,
@@ -347,18 +347,18 @@
    "ho": 4.02,
    "ho_c": 4.24,
    "contained": 4.92,
-   "second screen": 6.482,
-   "second screen_hit": 6.802,
-   "screen2": 6.482,
-   "drive2": 6.732,
-   "p_roll2": 8.367,
-   "p_roll2_c": 8.985,
-   "layup": 10.298,
-   "layup_in": 10.698,
-   "gather": 9.7,
+   "second screen": 6.438,
+   "second screen_hit": 6.758,
+   "screen2": 6.438,
+   "drive2": 6.688,
+   "p_roll2": 8.328,
+   "p_roll2_c": 8.946,
+   "layup": 10.259,
+   "layup_in": 10.659,
+   "gather": 9.661,
    "dhoscreen": 4.04,
    "dhoscreen_hit": 4.34,
-   "end": 11.898
+   "end": 11.859
   }
  },
  "e2al50-flare": {
