@@ -375,7 +375,7 @@ def build(words, voice, music=None):
     chapter(6, t0, 'Paint first · then match up')
     mo = M['c6-own']
     t1 = nxt(33)
-    clip('06-lanes', t0, t1, 'p1', [(t0, m1['change'] - 0.1), (S(32), m1['change'] + 0.2), (t1, m1['change'] + 2.6)], [key(t0, C_FULL), key(t1, C_FULL)],
+    clip('06-lanes', t0, t1, 'p1', [(t0, m1['change'] - 0.1), (S(32), m1['change'] + 0.2), (t1, m1['change'] + 2.6)], drift(C_FULL, t0, t1, 0.93, 5),
          [run('p1', x, m1['change'], m1['change'] + 3.4, S(32), t1) for x in ('X2', 'X3', 'X4', 'X5')] + [space(0.0, 3.2, W(32, 'paint'), t1, 1.4)],
          [pin('X3', 'STRAIGHT LANES', W(32, 'straight'), W(32, 'not') - 0.1, 'gold'), pin('O1', 'NOT TO THE BALL', W(32, 'not'), t1, 'white')], maxv=1.0)
     t0, t1 = t1, nxt(34)
