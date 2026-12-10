@@ -1,4 +1,64 @@
 {
+ "e2al32-deny": {
+  "title": "The chaser denies: the target never catches",
+  "duration": 10.342,
+  "marks": {
+   "start": 0.0,
+   "vcut": 2.691,
+   "p_left": 3.241,
+   "p_left_c": 3.977,
+   "p_top": 5.377,
+   "p_top_c": 6.113,
+   "vcut2": 7.054,
+   "end": 10.342
+  },
+  "chapter": 3
+ },
+ "e2al32-attach": {
+  "title": "Baseline cut: the chaser stays attached",
+  "duration": 8.263,
+  "marks": {
+   "start": 0.0,
+   "cut": 1.502,
+   "under": 3.415,
+   "p_left": 4.827,
+   "p_left_c": 5.563,
+   "end": 8.263
+  },
+  "chapter": 3
+ },
+ "e2al32-contest": {
+  "title": "He catches: contest, box out, rebound",
+  "duration": 7.775,
+  "marks": {
+   "start": 0.0,
+   "vcut": 2.436,
+   "p_catch": 3.186,
+   "p_catch_c": 3.975,
+   "shot": 4.575,
+   "rim": 5.625,
+   "find": 4.695,
+   "reb": 6.375,
+   "end": 7.775
+  },
+  "chapter": 3
+ },
+ "e2al32-gamble": {
+  "title": "MISTAKE: the chaser gambles, back cut",
+  "duration": 5.803,
+  "marks": {
+   "start": 0.0,
+   "jump": 0.9,
+   "bd": 1.37,
+   "p_bd": 1.914,
+   "p_bd_c": 3.183,
+   "shot": 3.683,
+   "shot_in": 4.603,
+   "end": 5.803
+  },
+  "chapter": 3,
+  "mistake": true
+ },
  "e2al32-rot": {
   "title": "Box rotations: top, wing, corner, other side",
   "duration": 12.804,
@@ -17,5 +77,100 @@
    "end": 12.804
   },
   "chapter": 4
+ },
+ "e2al32-rothp": {
+  "title": "Box rotation: the high post",
+  "duration": 8.966,
+  "marks": {
+   "start": 0.0,
+   "p_hp": 1.87,
+   "p_hp_c": 2.429,
+   "p_out": 4.029,
+   "p_out_c": 4.624,
+   "end": 8.966
+  },
+  "chapter": 4
+ },
+ "e2al32-drive": {
+  "title": "He catches and drives: stunt, step up, recover",
+  "duration": 10.305,
+  "marks": {
+   "start": 0.0,
+   "p_catch": 3.033,
+   "p_catch_c": 3.822,
+   "drive": 4.922,
+   "stop": 6.472,
+   "p_kick": 6.822,
+   "p_kick_c": 7.505,
+   "end": 10.305
+  },
+  "chapter": 5
+ },
+ "e2al32-post": {
+  "title": "Post catch: X1 behind, X5 digs",
+  "duration": 9.467,
+  "marks": {
+   "start": 0.0,
+   "seal": 3.594,
+   "p_post": 3.894,
+   "p_post_c": 4.606,
+   "p_out": 5.856,
+   "p_out_c": 6.767,
+   "end": 9.467
+  },
+  "chapter": 5
+ },
+ "e2al32-offscreen": {
+  "title": "Off-ball screen: chase over, bump and recover",
+  "duration": 9.396,
+  "marks": {
+   "start": 0.0,
+   "set": 1.3,
+   "go": 1.717,
+   "by": 2.609,
+   "p_wing": 4.128,
+   "p_wing_c": 4.862,
+   "p_back": 6.162,
+   "p_back_c": 6.896,
+   "pindown": 1.3,
+   "end": 9.396
+  },
+  "chapter": 6
+ },
+ "e2al32-switch": {
+  "title": "MISTAKE: the chaser switches, the box breaks",
+  "duration": 7.772,
+  "marks": {
+   "start": 0.0,
+   "set": 1.3,
+   "go": 1.717,
+   "by": 2.609,
+   "p_wing": 4.128,
+   "p_wing_c": 4.862,
+   "shot": 5.462,
+   "shot_in": 6.532,
+   "pindown": 1.3,
+   "end": 7.772
+  },
+  "chapter": 6,
+  "mistake": true
+ },
+ "e2al32-g2": {
+  "title": "Possession 2: a screen to free him",
+  "duration": 8.862,
+  "marks": {
+   "start": 0.0,
+   "set": 1.3,
+   "go": 1.717,
+   "by": 2.609,
+   "p_wing": 4.128,
+   "p_wing_c": 4.862,
+   "shot": 5.512,
+   "rim": 6.562,
+   "reb": 7.562,
+   "pindown": 1.3,
+   "end": 8.862
+  },
+  "chapter": 10
  }
 }
