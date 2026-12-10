@@ -296,6 +296,27 @@ export type Body = {
   feet: [FootState, FootState]; pelvis: V3; hipsUp: V3; hips: [V3, V3]; trunk: V3; chest: V3; head: V3; shoulders: [V3, V3]; amp: number; air: number; shot: ShotP;
 };
 
+/** opt-in (2026-12-05, EuroLeague new fouls reel): `play.v33react = [{player, t, dir: [x, y], amp, decay?}]` = the
+ *  trunk of `player` is pushed along the world direction `dir` from the contact time `t` on (0 before: the reaction
+ *  never starts before the contact). Rise 70 ms, exponential recovery (decay s, default 0.32) with a small rebound.
+ *  amp in radians of trunk tilt (0.10-0.30). Plays without the key are unchanged. */
+export type React33 = {player: string; t: number; dir: [number, number]; amp: number; decay?: number};
+const reactLR = (play: Play, id: string, t: number, h: number): {lean: number; roll: number} => {
+  const rs = ((play as Play & {v33react?: React33[]}).v33react ?? []).filter((r) => r.player === id);
+  let lean = 0, roll = 0;
+  for (const r of rs) {
+    const u = t - r.t;
+    if (u <= 0) continue;
+    const dec = r.decay ?? 0.32;
+    const env = smooth(u / 0.07) * Math.exp(-Math.max(0, u - 0.07) / dec) * Math.cos(Math.min(Math.PI * 0.6, Math.max(0, u - 0.07) * 2.6));
+    const d = norm([r.dir[0], r.dir[1], 0]);
+    const fw = dot(d, fwd(h)), sd = dot(d, right(h));
+    lean += r.amp * env * fw;      // pushed backward (fw < 0) = trunk leans back
+    roll += -r.amp * env * sd;     // pushed to the right = trunk tilts right (roll < 0)
+  }
+  return {lean, roll};
+};
+
 const bmemo = new WeakMap<Clip32, Map<string, Body>>();
 export const bodyAt = (clip: Clip32, play: Play, id: string, c: RigC, t: number): Body => {
   let m = bmemo.get(clip);
@@ -330,7 +351,13 @@ const bodyAt0 = (clip: Clip32, play: Play, id: string, c: RigC, t: number): Body
   const sp = shotPhase(clip, t, baseDrop);
   let lean = keyAt(clip.lean, t);
   if (sp.lean !== null) lean = lerp(lean, sp.lean, sp.w);
-  const roll = keyAt(clip.roll, t);
+  let roll = keyAt(clip.roll, t);
+  // opt-in (2026-12-05, EuroLeague new fouls): contact reaction impulses on the trunk, AFTER the contact frame only
+  {
+    const rx = reactLR(play, id, t, h);
+    lean += rx.lean;
+    roll += rx.roll;
+  }
   let bob = 0;
   for (const st of clip.steps) if (!st.air && Math.abs(t - st.land - 0.07) < 0.2) bob += 0.03 * amp * Math.exp(-(((t - st.land - 0.07) / 0.075) ** 2));
   const sw = [fL.support, fR.support];
@@ -1009,6 +1036,216 @@ const mixArms = (a: ArmOut, z: ArmOut, u: [number, number]): ArmOut => {
   else if (z.ball || a.ball) out.ball = z.ball ?? a.ball;
   return out;
 };
+/** opt-in (2026-12-05, EuroLeague new fouls reel, flagrant demo): `play.v33strike = [{player, target, hand, t0, t, t1,
+ *  dz?, out?}]` = a high arm swing of `player` that MEETS the upper chest / collarbone of `target` at `t` (palm on the
+ *  surface, solved on the target's own V3.3 body; never inside it), wind-up from t0, follow-through and release to t1.
+ *  dz: height over the target's chest point (default 0.10); out: surface offset (default 0.17). */
+export type Strike33 = {player: string; target: string; hand: 0 | 1; t0: number; t: number; t1: number; dz?: number; out?: number};
+const strike33 = (play: Play, id: string, t: number, b: Body, a: ArmOut): ArmOut => {
+  const ss = ((play as Play & {v33strike?: Strike33[]}).v33strike ?? []).filter((g) => g.player === id && t > g.t0 && t < g.t1);
+  let out = a;
+  for (const g of ss) {
+    const team = play.players.find((p) => p.id === g.target)?.team === 'X' ? 'def' : 'off';
+    const HOLD = 0.14;
+    const tc = Math.min(t, g.t + HOLD);  // the palm stays on the target (follows it) for 140 ms after the hit
+    const m = motionV33(play, g.target, tc, PLAYER3D_V32[team].rig);
+    if (!m) continue;
+    const tb = m.body;
+    const sh = b.shoulders[g.hand];
+    const toG = norm([sh[0] - tb.chest[0], sh[1] - tb.chest[1], 0]);
+    const C: V3 = add(add(tb.chest, [0, 0, g.dz ?? 0.1]), mul(toG, g.out ?? 0.17));
+    // wind-up: forearm cocked across the own chest (hand in front of the chest, raised); swing: the arm extends
+    // outward and up into C (approaches the target's body from its own side, never through it); after: carries on
+    // 14 cm past the contact line, then drops
+    const W: V3 = add(add(b.chest, mul(fwd(b.chestYaw), 0.3)), add(mul(norm(sub(C, b.chest)), 0.05), [0, 0, 0.12]));
+    const F2: V3 = add(C, add(mul(norm(sub(C, W)), 0.14), [0, 0, -0.05]));
+    let P: V3;
+    let w = 1;
+    const tw = Math.max(g.t0 + 0.05, g.t - 0.17);
+    if (t < tw) {
+      const u = smooth((t - g.t0) / (tw - g.t0));
+      P = lerp3(out.tip[g.hand], W, u);
+    } else if (t < g.t) {
+      const u = (t - tw) / (g.t - tw);
+      const e = u * u * (3 - 2 * u) * 0.5 + u * 0.5;           // fast, nearly linear swing
+      P = lerp3(W, C, e);
+      P = add(P, [0, 0, 0.06 * Math.sin(Math.PI * e)]);          // slight arc over
+    } else if (t < g.t + HOLD) {
+      P = C;                                                       // contact: the arm drives the target
+    } else {
+      const u = smooth((t - g.t - HOLD) / 0.16);
+      P = lerp3(C, F2, u);
+      w = smooth((g.t1 - t) / Math.max(0.05, g.t1 - g.t - HOLD - 0.16));
+    }
+    const reach = 0.66;
+    const d = sub(P, sh);
+    if (len(d) > reach) P = add(sh, mul(norm(d), reach));
+    const tip = [...out.tip] as [V3, V3];
+    const dir = [...out.dir] as [V3, V3];
+    const palm = [...out.palm] as [V3 | null, V3 | null];
+    tip[g.hand] = lerp3(out.tip[g.hand], P, w);
+    dir[g.hand] = norm(lerp3(out.dir[g.hand], norm(sub(P, sh)), w));
+    if (t >= g.t && t < g.t + HOLD) palm[g.hand] = tip[g.hand];
+    out = {...out, tip, dir, palm, contact: out.contact ?? (t >= g.t && t < g.t + HOLD ? `strike ${g.target}` : undefined)};
+  }
+  return out;
+};
+
+/** opt-in (2026-12-05, EuroLeague new fouls V02 repair): `play.v33hold = [{player, target, hand, t0, t, t1, rel?,
+ *  at: [lat, fwd, up], from: [lat, fwd, up], pole?: [out, up, fwd], reach?, press?}]` = a CONTROLLED contact arm:
+ *  - the contact point is defined on the TARGET's trunk surface in the target's own trunk frame (lat = across the
+ *    shoulders toward the attacker's side, fwd = chest forward, up = along the spine from the chest) and is re-solved
+ *    every frame on the target's moving body: the palm stays on the same spot of the jersey (no sliding);
+ *  - reach [t0, t]: the hand leaves its free (running) path and goes to a pre-contact point 16 cm OUTSIDE the body
+ *    along `from` (the approach side, target frame), then presses in along -from to the surface (never through);
+ *  - hold [t, t1]: palm on the jersey (+2.2 cm cloth / palm thickness), fingers pointing into it;
+ *  - release [t1, t1 + rel]: the hand backs out along `from` and blends back into the free arm;
+ *  - pole: the elbow hint in the attacker's chest frame (out = away from the body on the hand's side), blended in,
+ *    so the elbow never flips while the arm crosses in front of the body. */
+export type Hold33 = {player: string; target: string; hand: 0 | 1; t0: number; t: number; t1: number; rel?: number;
+  at: [number, number, number]; from: [number, number, number]; fingers?: [number, number, number]; pole?: [number, number, number]; reach?: number; press?: number; strike?: boolean; tilt?: number; side?: 1 | -1};
+const hold33Ref = new Map<string, {side: number; C: V3; n: V3; lat: V3; fw: V3; up: V3}>();
+/** the target's rendered trunk at t: pelvis / chest / neck bone heads, the shoulder line, and the chest bone rotation
+ *  (rest -> world), from the same solve the renderer skins the mesh with */
+const solvedTrunk33 = (play: Play, id: string, t: number) => {
+  const rig = rigFor(play, id);
+  const m = motionV33(play, id, clamp(t, 0, play.duration), rig);
+  if (!m) return null;
+  const fr = framesV33(rig, m);
+  const at = fkHeads(rig, fr.bones, fr.hips, m.c.scale);
+  const fb = rig.bones.find((x) => x.name === 'chest');
+  if (!fb) return null;
+  const D = qmul(fr.bones.chest, qconj(fb.R));
+  const pelvis = at('hips'), chest = at('chest'), neck = at('neck');
+  const up = norm(sub(neck, pelvis));
+  let right = sub(at('upperarm.R'), at('upperarm.L'));
+  right = norm(sub(right, mul(up, dot(right, up))));
+  const fw = norm([up[1] * right[2] - up[2] * right[1], up[2] * right[0] - up[0] * right[2], up[0] * right[1] - up[1] * right[0]]);
+  return {pelvis, chest, neck, up, right, fw, D};
+};
+const hold33 = (play: Play, id: string, t: number, b: Body, a: ArmOut): ArmOut => {
+  const hs = ((play as Play & {v33hold?: Hold33[]}).v33hold ?? []).filter((g) => g.player === id && t > g.t0 && t < g.t1 + (g.rel ?? 0.3));
+  let out = a;
+  for (const g of hs) {
+    const rel = g.rel ?? 0.3;
+    // V02: the contact is solved on the target's RENDERED skeleton (framesV33 + fkHeads, the same bones the mesh is
+    // skinned to): at the contact time the point is put on the anat33 trunk surface (elliptic section around the
+    // pelvis -> neck axis, as the QC measures it) and stored in the target's CHEST BONE frame; every later frame it is
+    // carried by that bone (rigid with the jersey): no sliding, no sinking when the trunk leans / bends.
+    // strike: after the release the point is frozen at t1 in world space (the target was hit away).
+    const tt = g.strike ? Math.min(t, g.t1) : t;
+    const sk = `${play.id}|${id}|${g.target}|${g.t}`;
+    let ref = hold33Ref.get(sk);
+    if (!ref) {
+      const s0 = solvedTrunk33(play, g.target, g.t);
+      const ac = bodyOf(play, id, g.t);
+      if (!s0 || !ac) continue;
+      const cA = rigConsts(rigFor(play, id), id);
+      const acW: V3 = add(ac.chest, [0, 0, -cA.ankleOff]);
+      const side = g.side ?? (dot(sub(acW, s0.chest), s0.right) >= 0 ? 1 : -1); // opt-in g.side forces the target's side (+1 right)
+      const lat = mul(s0.right, side);
+      const dx = g.at[0], dy = g.at[1];
+      const L = Math.hypot(dx, dy) || 1;
+      const ry = dy >= 0 ? 0.15 : 0.105;
+      const re = 1 / Math.sqrt((dx / L) ** 2 / 0.185 ** 2 + (dy / L) ** 2 / ry ** 2);
+      const nrm = norm(add(mul(lat, dx / L), mul(s0.fw, dy / L)));
+      const axisP = add(s0.chest, mul(s0.up, g.at[2]));
+      // the axis point at that height on the pelvis -> neck line (the anat33 / QC trunk axis)
+      const ax = sub(s0.neck, s0.pelvis);
+      const u = clamp(dot(sub(axisP, s0.pelvis), ax) / dot(ax, ax), 0.05, 0.95);
+      const onAxis = add(s0.pelvis, mul(ax, u));
+      const Cw = add(onAxis, mul(nrm, re + (g.press ?? 0.012)));
+      const toRest = (v: V3) => qrot(qconj(s0.D), v) as V3;
+      ref = {side, C: toRest(sub(Cw, s0.chest)), n: toRest(nrm),
+        lat: toRest(lat), fw: toRest(s0.fw), up: toRest(s0.up)};
+      hold33Ref.set(sk, ref);
+    }
+    const st = solvedTrunk33(play, g.target, tt);
+    if (!st) continue;
+    const cA = rigConsts(rigFor(play, id), id);
+    // world (rendered) -> the attacker's body space (his pose is shifted by -ankleOff when it is rendered)
+    const toB = (p: V3): V3 => add(p, [0, 0, cA.ankleOff]);
+    const rot = (v: V3) => qrot(st.D, v) as V3;
+    const nrm = norm(rot(ref.n));
+    const F = {lat: norm(rot(ref.lat)), fw: norm(rot(ref.fw)), up: norm(rot(ref.up))};
+    const toW = (v: [number, number, number]): V3 => add(add(mul(F.lat, v[0]), mul(F.fw, v[1])), mul(F.up, v[2]));
+    const Cl: V3 = toB(add(st.chest, rot(ref.C)));
+    const fromW = norm(toW(g.from));
+    // the PALM lies on the surface at C: the fingers run ALONG the surface (tangent), so the hand tip (the solver's
+    // target) is 7 cm from C along that tangent and never inside the body
+    const fing0 = g.fingers ? toW(g.fingers) : mul(F.up, -1);
+    const fingT = norm(sub(fing0, mul(nrm, dot(fing0, nrm))));
+    const Ct: V3 = add(Cl, mul(fingT, 0.07));
+    const P0: V3 = add(Ct, mul(fromW, 0.16));
+    const sh = b.shoulders[g.hand];
+    const free = out.tip[g.hand];
+    let P: V3;
+    let w = smooth((t - g.t0) / 0.16);  // blend in from the free arm (no direction / elbow jump at t0)
+    const tp = Math.max(g.t0 + 0.06, g.t - 0.18);
+    if (t < g.t) {
+      // ONE continuous reach (quadratic Bezier free -> P0 -> Ct): no stop at the pre-contact point; the end tangent
+      // is Ct - P0, so the hand arrives from OUTSIDE the body along -from; the speed eases out into the contact
+      const v = clamp((t - g.t0) / (g.t - g.t0), 0, 1);
+      const u = 1 - (1 - v) * (1 - v) * (1 - v) * (1 - 0.6 * v);   // fast start, soft arrival
+      const q = 1 - u;
+      P = add(add(mul(free, q * q), mul(P0, 2 * u * q)), mul(Ct, u * u));
+      P = add(P, [0, 0, 0.04 * Math.sin(Math.PI * u)]);
+    } else if (t < g.t1) {
+      P = Ct;
+    } else {
+      const u = smooth((t - g.t1) / rel);
+      // grab: backs out along the approach side; strike: the arm recoils 10 cm off the chest and drops (never across)
+      const rTo: V3 = g.strike ? add(add(Ct, mul(fromW, 0.1)), [0, 0, -0.16]) : add(P0, [0, 0, -0.06]);
+      P = lerp3(Ct, rTo, Math.min(1, u * 1.6));
+      w = Math.min(w, 1 - smooth((t - g.t1 - rel * 0.35) / (rel * 0.65)));
+    }
+    const reach = g.reach ?? 0.64;
+    const d = sub(P, sh);
+    // SOFT reach clamp (C1): past 86 % of the reach the distance is compressed with tanh, so an arm waiting for a
+    // target still out of reach stays slightly bent instead of locking straight and snapping at contact
+    const kn = reach * 0.86, ld = len(d);
+    if (g.strike && ld > kn) P = add(sh, mul(norm(d), kn + (reach - kn) * Math.tanh((ld - kn) / (reach - kn))));
+    else if (!g.strike && ld > reach) P = add(sh, mul(norm(d), reach));
+    const tip = [...out.tip] as [V3, V3];
+    const dir = [...out.dir] as [V3, V3];
+    const pole = [...out.pole] as [V3, V3];
+    const palm = [...out.palm] as [V3 | null, V3 | null];
+    const pw = [...(out.pw ?? [0, 0])] as [number, number];
+    tip[g.hand] = lerp3(out.tip[g.hand], P, w);
+    // fingers: into the contact (along -from), a little down; before contact along the reach
+    // opt-in tilt: fingers angled INTO the surface by `tilt` (heel-of-hand contact): the wrist and forearm stay off the body
+    const into = g.tilt ? norm(sub(fingT, mul(nrm, g.tilt))) : fingT;
+    const dirW = t < g.t ? norm(lerp3(norm(sub(P, sh)), into, smooth((t - tp) / Math.max(0.05, g.t - tp)))) : into;
+    dir[g.hand] = norm(lerp3(out.dir[g.hand], dirW, w));
+    // WRIST clamp (C1): the solver puts the wrist 10 cm behind the tip along dir; when that wrist is past ~88 % of the
+    // arm length the elbow would lock straight (and snap bent at contact), so the tip is pulled in with a tanh knee
+    // (strike holds only: a grab is a deliberate full reach to the jersey)
+    if (g.strike) {
+      const Wr = sub(tip[g.hand], mul(dir[g.hand], 0.1)), dw = sub(Wr, sh), lw = len(dw);
+      const armL = rigConsts(rigFor(play, id), id).arm, kA = armL * 0.84, mA = armL * 0.94;
+      if (lw > kA) tip[g.hand] = add(tip[g.hand], mul(norm(dw), kA + (mA - kA) * Math.tanh((lw - kA) / (mA - kA)) - lw));
+    }
+    if (g.pole) {
+      const Fa = fwd(b.chestYaw), Ra = right(b.chestYaw);
+      const outS = g.hand === 1 ? Ra : mul(Ra, -1);
+      const pw0 = norm(add(add(mul(outS, g.pole[0]), [0, 0, g.pole[1]]), mul(Fa, g.pole[2])));
+      pole[g.hand] = norm(lerp3(out.pole[g.hand], pw0, w * smooth((t - g.t0) / 0.12)));
+    }
+    const inHold = t >= g.t - 0.02 && t < g.t1;
+    // the palm target takes the hand GRADUALLY (0.25 s before the contact -> contact, and out over the release), so
+    // the free-arm filters (arms2 turn lag, v33armSmooth) hand over without a one-frame switch
+    const pk = t < g.t1 ? smooth((t - (g.t - 0.25)) / 0.25) : 1 - smooth((t - g.t1) / (rel * 0.6));
+    if (pk > 1e-3) {
+      // the palm target gets the same soft knee (a palm target out of reach would lock the elbow just like the tip)
+      const armL = rigConsts(rigFor(play, id), id).arm, dp = sub(Cl, sh), lp = len(dp), kP = armL * 0.9, mP = armL * 1.0;
+      palm[g.hand] = g.strike && lp > kP ? add(sh, mul(norm(dp), kP + (mP - kP) * Math.tanh((lp - kP) / (mP - kP)))) : Cl;
+      pw[g.hand] = Math.max(pw[g.hand], pk * w);
+    }
+    out = {...out, tip, dir, pole, palm, pw, contact: out.contact ?? (inHold ? `hold ${g.target}` : undefined)};
+  }
+  return out;
+};
+
 /** Rebound IQ V2 (opt-in play.v33arms2): the rebound catch in continuous phases on the jump clock (tc = apex = catch):
  *  track (hands ready) -> load (arms swing down / back with the knee dip, elbows bent) -> push-off (the arms DRIVE up,
  *  lead hand ~60 ms ahead, elbows still bent mid-way) -> reach (arms extend up and FORWARD toward the incoming ball,
@@ -1776,7 +2013,38 @@ export const motionV33 = (play: Play, id: string, t: number, rig: RigV3): Motion
   const c = rigConsts(rig, id);
   const x: Ctx = {clip, play, id, c};
   const b = bodyAt(clip, play, id, c, t);
-  let a = grab33(play, id, t, b, armsAt(x, b));
+  let a = hold33(play, id, t, b, strike33(play, id, t, b, grab33(play, id, t, b, armsAt(x, b))));
+  // opt-in (2026-12-05, EuroLeague new fouls V02): play.v33armSmooth = [ids]: Gaussian low-pass (sigma 30 ms) of the
+  // FREE hands' targets (no palm target, no ball) over neighbouring times, so the sprint swing never stops dead
+  // (elbow velocity discontinuities); contact / ball hands are untouched. Off for every play without the flag.
+  if (((play as {v33armSmooth?: string[]}).v33armSmooth ?? []).includes(id)) {
+    const raw = (tt: number): ArmOut => {
+      const bb = bodyAt(clip, play, id, c, clamp(tt, 0, play.duration));
+      return hold33(play, id, tt, bb, strike33(play, id, tt, bb, grab33(play, id, tt, bb, armsAt(x, bb))));
+    };
+    const ks = [-2, -1, 1, 2].map((k) => ({k, w: Math.exp(-(((k * 0.015) / 0.03) ** 2) / 2), a: raw(t + k * 0.015)}));
+    const tip = [...a.tip] as [V3, V3], dir = [...a.dir] as [V3, V3], pole = [...a.pole] as [V3, V3];
+    for (let i = 0; i < 2; i++) {
+      if (a.ball) continue;
+      // hands under a palm target are filtered less, in proportion to its weight (no switch)
+      const keep = Math.max(a.palm[i] ? (a.pw?.[i] ?? 1) : 0, ...ks.map((q) => (q.a.palm[i] ? (q.a.pw?.[i] ?? 1) : 0)));
+      if (keep >= 0.999) continue;
+      // positions relative to the own chest (the body itself is not smoothed)
+      let ws = 1;
+      let pt = sub(a.tip[i], b.chest), dr = a.dir[i], pl = a.pole[i];
+      for (const q of ks) {
+        const bq = bodyAt(clip, play, id, c, clamp(t + q.k * 0.015, 0, play.duration));
+        pt = add(pt, mul(sub(q.a.tip[i], bq.chest), q.w));
+        dr = add(dr, mul(q.a.dir[i], q.w));
+        pl = add(pl, mul(q.a.pole[i], q.w));
+        ws += q.w;
+      }
+      tip[i] = lerp3(add(b.chest, mul(pt, 1 / ws)), a.tip[i], keep);
+      dir[i] = norm(lerp3(norm(dr), a.dir[i], keep));
+      pole[i] = norm(lerp3(norm(pl), a.pole[i], keep));
+    }
+    a = {...a, tip, dir, pole};
+  }
   let shN: [V3, V3] = b.shoulders;
   let girdle: {mid: V3; side: V3} | undefined;
   if (A2(play)) {
@@ -1907,6 +2175,7 @@ export const ballOwner33 = (play: Play, t: number): string | null => {
 
 export const resetV33Caches = () => {
   mcache.clear();
+  hold33Ref.clear();
   ccache.clear();
   fcache.clear();
   osc.clear();

@@ -1,0 +1,10 @@
+{"lines": [
+ ["EuroLeague has officially replaced the old UNSPORTSMANLIKE foul.", 1.0, "A"],
+ ["For the twenty-six, twenty-seven season, there are two new categories... DISRUPTIVE... and FLAGRANT.", 0.5, "B"],
+ ["A disruptive foul stops the play unfairly. Like grabbing a player to kill a fast break.", 0.0, "C"],
+ ["A flagrant foul goes further. Reckless, dangerous, or excessive contact.", 1.0, "D"],
+ ["In these situations, both mean TWO free throws, plus possession.", 0.0, "E"],
+ ["But only FLAGRANT fouls count toward disqualification.", 0.5, "E"],
+ ["Two flagrant fouls... and you're OUT.", 1.0, "F"],
+ ["Did you know EuroLeague changed this?", 0.0, "F"]
+]}

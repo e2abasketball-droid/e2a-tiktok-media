@@ -5,9 +5,15 @@ out/
 public/music/
 public/tactical/**/*.wav
 public/leagues/
+public/newfouls/euroleague.png
+public/newfouls/*.wav
+public/newfouls/*.mp3
+!public/newfouls/take-raw.mp3
 public/zone32d/
 # 2026-12-03 FBCV pilot: third-party (FBCV) logo files are private demo material, never committed.
 # Copy them with scripts/fbcv-brand-assets.sh from the private project folder.
 public/brand/fbcv/
 # FBCV pilot Video B take (18 MB flac): copy kept in /mnt/project-files/fbcv-pilot/internal/voz/B_voice_raw_concat.flac
 public/tactical/fbcv-spain-b/voice-raw.flac
+# EuroLeague new fouls V02 audio build outputs (regenerate with tactical/episodes/newfouls2/_audio-newfouls2.sh)
+public/newfouls2/

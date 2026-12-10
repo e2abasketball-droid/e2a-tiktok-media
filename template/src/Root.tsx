@@ -119,6 +119,20 @@ export const Root: React.FC = () => (
         return {fps, durationInFrames: Math.ceil(rrDuration(props.episode) * fps)};
       }}
     />
+    {/* 2026-12-05 (EuroLeague new fouls): LOCAL copy with the foul-analysis effects (opt-in composition) */}
+    <Composition
+      id="Tactical3DNewFouls"
+      component={Tactical3DNF}
+      durationInFrames={30 * 38}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={{episode: staggerEpisodeV2 as unknown as NFEpisode}}
+      calculateMetadata={({props}) => {
+        const fps = props.episode.fps ?? 30;
+        return {fps, durationInFrames: Math.ceil(nfDuration(props.episode) * fps)};
+      }}
+    />
     {/* 2026-12-03 (FBCV pilot): the same engine in 16:9 for long-form educational videos (opt-in composition) */}
     <Composition
       id="Tactical3DLandscape"
