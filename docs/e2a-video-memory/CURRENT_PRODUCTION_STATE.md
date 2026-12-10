@@ -10,6 +10,9 @@ Update this file at the end of every task (date + evidence). Describe reality on
 | 446478671 IG REEL + TikTok | Hidden Layup V4 master | 30 Nov 05:49 / 29 Nov 19:49 | qy77tc 2626432 `media/manual/hidden-layup-v4-2026-11-29.mp4` |
 | 446480103 IG TRIAL_REEL | Hidden Layup V4 trial variant | 30 Nov 09:49 / 29 Nov 23:49 | same commit, `-trial.mp4` |
 | 446315010 IG TRIAL_REEL | 2-3 Zone Breaker V6 trial (hook C caption) | 30 Nov 06:40 / 29 Nov 20:40 | 5436df |
+| 463201250 TikTok (public) | E2A Stories EP01 "One Pair of Shoes" (Giannis) FULL V002 — owner test publication, owner order 11 Dec 00:13 Madrid | 11 Dec 13:15 / 11 Dec 03:15 | branch `claude/e2a-stories-ep01-giannis-v002` 74b1309 `media/manual/e2a-stories-giannis-ep01-v002-20261211.mp4` (sha256 5b38d09e…, Metricool copy verified) |
+| 463201398 IG TRIAL_REEL | same, modified trial variant (3 % zoom, grade/sharpen, voice EQ; SSIM 0.85; −14.1 LUFS) | 11 Dec 13:15 / 11 Dec 03:15 | same commit, `-trial.mp4` (sha256 d85a09f9…, verified) |
+Note: E2A Stories is a separate production line (its own project folder, not this repo's pipeline); music rights for public use were still pending at scheduling time.
 After these times: re-read Metricool and record PUBLISHED + URLs (do not assume).
 
 ## 2. Published, verified today (status PUBLISHED with public URL)
