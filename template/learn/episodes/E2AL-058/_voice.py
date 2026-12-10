@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """E2AL-058 narration fit (audio-first). ONE Nathaniel take (9rR45HW0vcBmpCbkc4m9, eleven_v4, one generation, no voice
-settings, tags per line; 4,994 cr, 10 Dec 2026 ~04:43Z; flow AipeNTKP3L8CnZvkPHnF, node UvOIRwxy3R9xpiyCqpm1,
-session 05msBKGbSiAuMy3F9eba, generation 4VDoDdLZzqOVPXh8STzt, 305.7 s). Never regenerate. Word timings: Scribe from the
-TTS node (node tVcaJxXwcWvRJYdOIAhm, 0 cr, 784 words exact).
+settings, tags per line; 2,499 cr, 10 Dec 2026 ~20:39Z; flow 1nNgO6OsJqELVJO08RZn, node aWaB3XUIV6rg7Cfh1F4d,
+session KhFlOnpkhKbnuaLrtj1v, generation u1ooJxTnCCyWTRICkxCy, 308.5 s). Never regenerate. Word timings: Scribe from the
+TTS node (node A90SjTICdTDhqeIFMwht, 0 cr, 778 words exact). Independent ASR check of the audio file (Scribe on the
+uploaded take, node eSRpfqx50ukMm9qzLXBs): 799/799 normalised tokens identical to the script, no repeated or missing lines.
 
 Same method as E2AL-004/006/026: the take stays one file; the ONLY edit is inserting silence at line boundaries / inside a
 line, cut at the quietest 20 ms inside a silence measured by ffmpeg in the take itself. The longer pauses after lines 51,
