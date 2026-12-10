@@ -8,11 +8,11 @@ T = os.path.dirname(os.path.dirname(os.path.dirname(D)))
 sys.path.insert(0, os.path.join(T, 'learn', 'lib'))
 from fullcourt import fc_cam  # noqa: E402
 GOLD, WHITE = '#C9A24D', '#FFFFFF'
-props = json.load(open(os.path.join(D, 'e2al054.props.json')))
+props = json.load(open(os.environ.get('PROPS', os.path.join(D, 'e2al054.props.json'))))
 ep = props['episode']
 play = 'c3-contain'
-tj = ep['plays'][play]['marks']['zig2'] + 0.35
-cam = {**fc_cam((-2.0, 7.6, 13.5, 25.5), pitch=46, safe=(0.03, 0.03, 0.05, 0.05)), 'at': 0, 'ease': 'inOut'}
+tj = ep['plays'][play]['marks'][os.environ.get('TMARK', 'zig2')] + float(os.environ.get('TOFF', '0.35'))
+cam = {**fc_cam(tuple(float(v) for v in os.environ.get('TBOX', '-2.0,7.6,13.5,25.5').split(',')), pitch=46, safe=(0.03, 0.03, 0.05, 0.05)), 'at': 0, 'ease': 'inOut'}
 cam = {'at': 0, 'rig': {k: v for k, v in cam.items() if k not in ('at', 'ease')}, 'ease': 'inOut'}
 mk = [{'type': 'marker', 'player': p, 'from': 0, 'to': 2} for p in ['O1', 'O2', 'O3', 'O4', 'O5', 'X1', 'X2', 'X3', 'X4', 'X5']]
 import contain as CK  # noqa: E402
