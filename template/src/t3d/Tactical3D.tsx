@@ -21,6 +21,8 @@ import {FocusVignette, FreezeFrame, KineticTitle, Logo, OfferCounter, PinLabel, 
 import {Flash} from '../pro/fx';
 import {ClockDuel, Count3, FoulTrack, LeagueTag, VsTitle} from './leagues';
 import {ArcKey, BroadcastScoreboard, LeagueLogo} from './broadcast';
+import {Blueprint, ChoiceCards, LabTable} from './tripleimpact';
+import type {BlueprintItem, ChoiceItem, LabTableItem} from './tripleimpact';
 import type {SbTeam} from './broadcast';
 import type {League} from './leagues';
 import {countedSteps} from './overlays3d';
@@ -30,7 +32,7 @@ import {T as BT} from './brandTheme';
 
 type Word = {text: string; start: number; end: number};
 type Timed = {from: Anchor; to?: Anchor};
-type ScreenItem = Timed & ({type: 'title'; lines: string[]; y?: number; size?: number; gold?: number[]; sub?: string; reveal?: 'mask' | 'block'; hold?: number; noOut?: boolean} | {type: 'stamp'; text: string; y?: number; tone?: 'gold' | 'white'; badge?: string; /** fully on from its first frame (hook frame 0: no fade-in) */ instant?: boolean} | {type: 'pin'; player: string; text: string; tone?: 'gold' | 'red' | 'white'; dy?: number; z?: number; size?: number} | {type: 'freeze'; label?: string} | {type: 'rewind'} | {type: 'logo'; big?: boolean; y?: number; width?: number} | {type: 'grade'} | {type: 'scrim'; opacity?: number} | {type: 'step'; n: number; text: string; y?: number} | {type: 'counter'; steps: Anchor[]; total?: number; y?: number; base?: number} | {type: 'stepCount'; player: string; labels: string[]; y?: number; gatherLabel?: boolean}
+type ScreenItem = Timed & ({type: 'title'; lines: string[]; y?: number; size?: number; gold?: number[]; /** 2026-12-08 z131x opt-in: colour of the `gold` lines (red = pressure, green = opportunity) */ accent?: string; sub?: string; reveal?: 'mask' | 'block'; hold?: number; noOut?: boolean} | {type: 'stamp'; text: string; y?: number; tone?: 'gold' | 'white'; badge?: string; /** fully on from its first frame (hook frame 0: no fade-in) */ instant?: boolean} | {type: 'pin'; player: string; text: string; tone?: 'gold' | 'red' | 'white' | 'tag' | 'tagRed'; dy?: number; z?: number; size?: number} | {type: 'freeze'; label?: string} | {type: 'rewind'} | {type: 'logo'; big?: boolean; y?: number; width?: number} | {type: 'grade'} | {type: 'scrim'; opacity?: number} | {type: 'step'; n: number; text: string; y?: number} | {type: 'counter'; steps: Anchor[]; total?: number; y?: number; base?: number} | {type: 'stepCount'; player: string; labels: string[]; y?: number; gatherLabel?: boolean} | {type: 'advCount'; players: string[]; nA: number; nD: number; sub?: string; dx?: number; dy?: number; size?: number}
   /** 2026-11-19 (Spain PnR 2.0): frame dims around one player; small read chip; punch-in / whip on the 3D layer; flash */
   | {type: 'focus'; player: string; r?: number; strength?: number; z?: number} | {type: 'hud'; tag: string; text: string; y?: number}
   /** 2026-11-28 (Shuffle Cut V2, opt-in): selective depth of field: a soft blur of the 3D layer above and below a focus
@@ -49,7 +51,7 @@ type ScreenItem = Timed & ({type: 'title'; lines: string[]; y?: number; size?: n
   /** 2026-11-23 E2A Visual Standard v1: small ATTACK / DEFENSE key, top-left, so the two marker styles read instantly */
   | {type: 'legend'; y?: number}
   /** 2026-11-22 (Chicago V3): outcome chip (red TRAIL / blue UNDER / gold), anchored to a screen side and height */
-  | {type: 'chip'; text: string; y?: number; tone?: 'red' | 'blue' | 'gold'; align?: 'left' | 'center' | 'right'; size?: number; /** 2026-12-06 Box Elevator V3 (opt-in): 'editorial' = no dark box, white Anton with soft shadow + thin gold rule */ look?: 'editorial'}
+  | {type: 'chip'; text: string; y?: number; /** 2026-12-08 z131x: + green (opportunity) / white (neutral) */ tone?: 'red' | 'blue' | 'gold' | 'green' | 'white'; align?: 'left' | 'center' | 'right'; size?: number; /** 2026-12-06 Box Elevator V3 (opt-in): 'editorial' = no dark box, white Anton with soft shadow + thin gold rule */ look?: 'editorial'}
   /** 2026-11-24 (4 Rules): score number (+1 / +2 / +3) that pops (scale 1.45 -> 0.94 -> 1, 0.32 s), settles and fades;
    *  verdict badge with a round icon (red X = violation / foul, green check = legal); section tag "01 TRAVELING" */
   | {type: 'score'; text: string; y?: number; size?: number; sub?: string;
@@ -67,7 +69,9 @@ type ScreenItem = Timed & ({type: 'title'; lines: string[]; y?: number; size?: n
   | {type: 'scoreboard'; league: League; logo?: string | null; teams?: [SbTeam, SbTeam] | null; period: string; clock: string; shot?: number | null; run?: Anchor | null; highlight?: Anchor | null; dim?: Anchor | null; y?: number; width?: number; plate?: string}
   | {type: 'leagueLogo'; league: League; src?: string | null; y: number; h?: number; w?: number; delay?: number; align?: 'left' | 'center'; plate?: string; variant?: 'card' | 'tab'; dock?: 'above' | 'below'}
   /** V3 2026-11-24: one key for two coloured lines (league, colour, value) */
-  | {type: 'arcKey'; rows: {league: League; color: string; value: string}[]; y?: number});
+  | {type: 'arcKey'; rows: {league: League; color: string; value: string}[]; y?: number}
+  /** 2026-12-10 Triple Impact (opt-in, tripleimpact.tsx): decision cards, blueprint look, comparison lab table */
+  | ChoiceItem | BlueprintItem | LabTableItem);
 /** 2026-11-22 (Chicago V3 split screen): a SECOND live 3D view stacked under the shot's own view (same clock, own play,
  *  remap, camera and world graphics). The shot's view takes the top `ratio` of the frame. Shots without `split` are
  *  rendered exactly as before. */
@@ -387,9 +391,33 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
       {scr.map((s, i) => {
         switch (s.type) {
           case 'title':
-            return <KineticTitle key={i} lines={s.lines} age={s.age} dur={s.dur} y={s.y} size={s.size} gold={s.gold} sub={s.sub} reveal={s.reveal} hold={s.hold} noOut={s.noOut} />;
+            return <KineticTitle key={i} lines={s.lines} age={s.age} dur={s.dur} y={s.y} size={s.size} gold={s.gold} accent={s.accent} sub={s.sub} reveal={s.reveal} hold={s.hold} noOut={s.noOut} />;
           case 'stamp':
             return <Stamp key={i} text={s.text} age={s.instant ? s.age + 0.3 : s.age} dur={s.instant ? s.dur + 0.3 : s.dur} y={s.y} tone={s.tone} badge={s.badge} />;
+          case 'advCount': {
+            // 2026-12-08 E2A Dynamic Numerical Advantage counter: "2 VS 1" next to the advantage (centroid of the listed players,
+            // projected from the floor), 2 green / VS white / 1 red, clamped inside the safe area
+            const ps = s.players.map((id) => posAt(play.tracks[id], Math.max(0, Math.min(play.duration, pt))) as V2);
+            const c: V2 = [ps.reduce((u, q) => u + q[0], 0) / ps.length, ps.reduce((u, q) => u + q[1], 0) / ps.length];
+            const q = proj([c[0], c[1], 0]);
+            const D = s.size ?? 150;
+            const u = Math.min(1, s.age / 0.22);
+            const k = u < 1 ? 0.6 + 0.5 * Math.sin((Math.PI / 2) * u) : 1.1 - 0.1 * Math.min(1, (s.age - 0.22) / 0.15);
+            const o = Math.max(0, Math.min(1, s.age / 0.1, (s.dur - s.age) / 0.2));
+            const x = Math.max(260, Math.min(W - 260, q.x + (s.dx ?? 0)));
+            const y = Math.max(300, Math.min(H - 520, q.y + (s.dy ?? -260)));
+            const sh = '0 0 26px rgba(0,0,0,0.55), 0 6px 18px rgba(0,0,0,0.6)';
+            return (
+              <div key={i} data-qc="stamp" style={{position: 'absolute', left: x - 300, top: y - D * 0.6, width: 600, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: o, transform: `scale(${k.toFixed(3)})`}}>
+                <div style={{display: 'flex', alignItems: 'baseline', gap: D * 0.16, padding: `${D * 0.06}px ${D * 0.22}px`, borderRadius: D * 0.14, background: 'rgba(5,10,21,0.72)', border: `3px solid ${BT.gold}`, font: `400 ${D}px Anton, Impact, sans-serif`, lineHeight: 1, letterSpacing: 2, textShadow: sh}}>
+                  <span style={{color: '#3DDC84'}}>{s.nA}</span>
+                  <span style={{color: '#FFFFFF', fontSize: D * 0.5}}>VS</span>
+                  <span style={{color: '#E5483A'}}>{s.nD}</span>
+                </div>
+                {s.sub && <div style={{marginTop: 10, padding: '5px 16px', borderRadius: 8, background: 'rgba(5,10,21,0.8)', color: '#FFFFFF', font: '700 32px Inter, sans-serif', letterSpacing: 3}}>{s.sub}</div>}
+              </div>
+            );
+          }
           case 'pin': {
             // V2: anchored to the posed head (or below the feet when the head spot covers another player)
             if (ep.pinV2) {
@@ -501,7 +529,7 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
           }
           case 'chip': {
             const o = Math.max(0, Math.min(1, s.age / 0.18, (s.dur - s.age) / 0.22));
-            const col = s.tone === 'red' ? '#E5483A' : s.tone === 'blue' ? '#6EA8FF' : BT.amber;
+            const col = s.tone === 'red' ? '#E5483A' : s.tone === 'blue' ? '#6EA8FF' : s.tone === 'green' ? '#3DDC84' : s.tone === 'white' ? '#FFFFFF' : BT.amber;
             const k = 0.92 + 0.08 * Math.min(1, s.age / 0.18);
             const al = s.align ?? 'left';
             return (
@@ -602,6 +630,14 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
           }
           case 'leagueLogo':
             return <LeagueLogo key={i} league={s.league} src={s.src} age={s.age} dur={s.dur} y={s.y} h={s.h} w={s.w} delay={s.delay} align={s.align} plate={s.plate} variant={s.variant} dock={s.dock} />;
+          case 'choice': {
+            const pa = (s as ChoiceItem).pickAt;
+            return <ChoiceCards key={i} s={{...(s as ChoiceItem), pickAt: pa == null ? undefined : toLocal(pa) - (lt - s.age)}} age={s.age} dur={s.dur} />;
+          }
+          case 'blueprint':
+            return <Blueprint key={i} s={s as BlueprintItem} age={s.age} dur={s.dur} />;
+          case 'labTable':
+            return <LabTable key={i} s={s as LabTableItem} age={s.age} dur={s.dur} />;
           case 'arcKey':
             return <ArcKey key={i} rows={s.rows} age={s.age} dur={s.dur} y={s.y} />;
           case 'flash':

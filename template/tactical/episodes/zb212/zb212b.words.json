@@ -1,0 +1,442 @@
+[
+{
+"text": "One",
+"start": 0.14,
+"end": 0.28
+},
+{
+"text": "screen,",
+"start": 0.38,
+"end": 0.76
+},
+{
+"text": "two",
+"start": 1.16,
+"end": 1.36
+},
+{
+"text": "ways",
+"start": 1.42,
+"end": 1.64
+},
+{
+"text": "to",
+"start": 1.7,
+"end": 1.8
+},
+{
+"text": "score.",
+"start": 1.86,
+"end": 2.34
+},
+{
+"text": "Here's",
+"start": 2.88,
+"end": 3.1
+},
+{
+"text": "how",
+"start": 3.14,
+"end": 3.24
+},
+{
+"text": "to",
+"start": 3.3,
+"end": 3.38
+},
+{
+"text": "create",
+"start": 3.42,
+"end": 3.72
+},
+{
+"text": "a",
+"start": 3.76,
+"end": 3.84
+},
+{
+"text": "problem",
+"start": 3.88,
+"end": 4.26
+},
+{
+"text": "for",
+"start": 4.32,
+"end": 4.4
+},
+{
+"text": "the",
+"start": 4.44,
+"end": 4.54
+},
+{
+"text": "two-one-two",
+"start": 4.6,
+"end": 5.22
+},
+{
+"text": "zone.",
+"start": 5.34,
+"end": 5.66
+},
+{
+"text": "Send",
+"start": 6.06,
+"end": 6.22
+},
+{
+"text": "the",
+"start": 6.26,
+"end": 6.32
+},
+{
+"text": "ball",
+"start": 6.36,
+"end": 6.52
+},
+{
+"text": "to",
+"start": 6.58,
+"end": 6.64
+},
+{
+"text": "the",
+"start": 6.68,
+"end": 6.76
+},
+{
+"text": "wing",
+"start": 6.84,
+"end": 7.06
+},
+{
+"text": "while",
+"start": 7.12,
+"end": 7.26
+},
+{
+"text": "your",
+"start": 7.3,
+"end": 7.44
+},
+{
+"text": "opposite",
+"start": 7.52,
+"end": 7.86
+},
+{
+"text": "shooter",
+"start": 7.94,
+"end": 8.22
+},
+{
+"text": "drops",
+"start": 8.34,
+"end": 8.62
+},
+{
+"text": "to",
+"start": 8.66,
+"end": 8.72
+},
+{
+"text": "the",
+"start": 8.78,
+"end": 8.84
+},
+{
+"text": "corner.",
+"start": 8.9,
+"end": 9.24
+},
+{
+"text": "Now,",
+"start": 9.62,
+"end": 9.8
+},
+{
+"text": "your",
+"start": 9.9,
+"end": 10.0
+},
+{
+"text": "big",
+"start": 10.12,
+"end": 10.26
+},
+{
+"text": "screens",
+"start": 10.34,
+"end": 10.66
+},
+{
+"text": "the",
+"start": 10.7,
+"end": 10.78
+},
+{
+"text": "low",
+"start": 10.84,
+"end": 10.98
+},
+{
+"text": "defender",
+"start": 11.02,
+"end": 11.46
+},
+{
+"text": "and",
+"start": 11.6,
+"end": 11.68
+},
+{
+"text": "the",
+"start": 11.72,
+"end": 11.78
+},
+{
+"text": "ball",
+"start": 11.86,
+"end": 12.04
+},
+{
+"text": "skips",
+"start": 12.2,
+"end": 12.48
+},
+{
+"text": "across",
+"start": 12.54,
+"end": 12.8
+},
+{
+"text": "the",
+"start": 12.84,
+"end": 12.92
+},
+{
+"text": "court.",
+"start": 12.98,
+"end": 13.3
+},
+{
+"text": "Watch",
+"start": 13.62,
+"end": 13.82
+},
+{
+"text": "that",
+"start": 13.88,
+"end": 14.0
+},
+{
+"text": "defender.",
+"start": 14.04,
+"end": 14.5
+},
+{
+"text": "If",
+"start": 14.76,
+"end": 14.82
+},
+{
+"text": "he",
+"start": 14.84,
+"end": 14.9
+},
+{
+"text": "gets",
+"start": 14.94,
+"end": 15.16
+},
+{
+"text": "caught",
+"start": 15.22,
+"end": 15.46
+},
+{
+"text": "on",
+"start": 15.5,
+"end": 15.58
+},
+{
+"text": "the",
+"start": 15.62,
+"end": 15.7
+},
+{
+"text": "screen,",
+"start": 15.76,
+"end": 16.12
+},
+{
+"text": "you've",
+"start": 16.32,
+"end": 16.44
+},
+{
+"text": "got",
+"start": 16.46,
+"end": 16.56
+},
+{
+"text": "a",
+"start": 16.6,
+"end": 16.66
+},
+{
+"text": "chance",
+"start": 16.72,
+"end": 17.02
+},
+{
+"text": "for",
+"start": 17.04,
+"end": 17.12
+},
+{
+"text": "the",
+"start": 17.16,
+"end": 17.24
+},
+{
+"text": "corner",
+"start": 17.32,
+"end": 17.58
+},
+{
+"text": "three.",
+"start": 17.66,
+"end": 17.98
+},
+{
+"text": "If",
+"start": 18.28,
+"end": 18.34
+},
+{
+"text": "he",
+"start": 18.36,
+"end": 18.46
+},
+{
+"text": "fights",
+"start": 18.54,
+"end": 18.82
+},
+{
+"text": "through",
+"start": 18.86,
+"end": 19.06
+},
+{
+"text": "and",
+"start": 19.08,
+"end": 19.16
+},
+{
+"text": "closes",
+"start": 19.22,
+"end": 19.6
+},
+{
+"text": "out,",
+"start": 19.7,
+"end": 19.88
+},
+{
+"text": "look",
+"start": 20.14,
+"end": 20.28
+},
+{
+"text": "for",
+"start": 20.32,
+"end": 20.38
+},
+{
+"text": "the",
+"start": 20.42,
+"end": 20.52
+},
+{
+"text": "screener",
+"start": 20.58,
+"end": 21.04
+},
+{
+"text": "opening",
+"start": 21.1,
+"end": 21.42
+},
+{
+"text": "inside.",
+"start": 21.46,
+"end": 22.0
+},
+{
+"text": "Read",
+"start": 22.4,
+"end": 22.6
+},
+{
+"text": "the",
+"start": 22.64,
+"end": 22.7
+},
+{
+"text": "defense.",
+"start": 22.76,
+"end": 23.26
+},
+{
+"text": "Don't",
+"start": 23.52,
+"end": 23.8
+},
+{
+"text": "force",
+"start": 23.88,
+"end": 24.12
+},
+{
+"text": "the",
+"start": 24.16,
+"end": 24.26
+},
+{
+"text": "shot.",
+"start": 24.3,
+"end": 24.62
+},
+{
+"text": "One",
+"start": 24.98,
+"end": 25.12
+},
+{
+"text": "screen,",
+"start": 25.22,
+"end": 25.58
+},
+{
+"text": "two",
+"start": 25.96,
+"end": 26.1
+},
+{
+"text": "ways",
+"start": 26.16,
+"end": 26.38
+},
+{
+"text": "to",
+"start": 26.42,
+"end": 26.5
+},
+{
+"text": "score.",
+"start": 26.58,
+"end": 26.92
+}
+]

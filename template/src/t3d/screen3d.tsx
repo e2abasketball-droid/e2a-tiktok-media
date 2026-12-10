@@ -14,7 +14,7 @@ const inOut = (age: number, dur: number, fin = 0.28, fout = 0.22) => Math.min(eo
 /** reveal 'mask' (default, unchanged): each line slides up inside a clipping mask (half glyphs for ~0.2 s).
  *  reveal 'block' (2026-11-23, 1-3-1 V2 typography fix): no clipping at all; the whole block fades + rises 18 px, so every
  *  glyph is complete on every frame. */
-export const KineticTitle: React.FC<{lines: string[]; age: number; dur: number; y?: number; size?: number; gold?: number[]; sub?: string; reveal?: 'mask' | 'block'; hold?: number; noOut?: boolean}> = ({lines, age, dur, y = 300, size = 120, gold = [], sub, reveal = 'mask', hold = 0, noOut = false}) => {
+export const KineticTitle: React.FC<{lines: string[]; age: number; dur: number; y?: number; size?: number; gold?: number[]; accent?: string; sub?: string; reveal?: 'mask' | 'block'; hold?: number; noOut?: boolean}> = ({lines, age, dur, y = 300, size = 120, gold = [], accent, sub, reveal = 'mask', hold = 0, noOut = false}) => {
   // block mode: `hold` first lines are already on screen (continuation of the previous title, no re-entry = no ghost),
   // `noOut` = hard cut at the end (the next title takes over on the same frame)
   const out = noOut ? 1 : clamp((dur - age) / 0.22);
@@ -35,7 +35,7 @@ export const KineticTitle: React.FC<{lines: string[]; age: number; dur: number; 
                 fontSize: size,
                 lineHeight: 1.04,
                 letterSpacing: 1,
-                color: gold.includes(i) ? GOLD : WHITE,
+                color: gold.includes(i) ? (accent ?? GOLD) : WHITE,
                 transform: block ? undefined : `translateY(${(1 - a) * 100}%) scale(${1 + 0.04 * (1 - eo(age / 0.6))})`,
                 transformOrigin: 'left bottom',
                 textShadow: '0 6px 30px rgba(0,0,0,0.65), 0 2px 0 rgba(0,0,0,0.35)',
@@ -84,7 +84,7 @@ export const SAFE = {left: 40, right: 1080 - 40, top: 220, bottom: 1920 - 420, r
 /** label pinned to a player (projected from 3D), with a short leader line. The label box is kept inside
  *  the safe area (it slides sideways / down when the player is near an edge); the leader line keeps
  *  pointing at the player. Script, play and edit timing are untouched. */
-export const PinLabel: React.FC<{x: number; y: number; text: string; age: number; dur: number; tone?: 'gold' | 'red' | 'white'; dy?: number; dx?: number; size?: number}> = ({x, y, text, age, dur, tone = 'gold', dy = -70, dx = 0, size = 40}) => {
+export const PinLabel: React.FC<{x: number; y: number; text: string; age: number; dur: number; tone?: 'gold' | 'red' | 'white' | 'tag' | 'tagRed'; dy?: number; dx?: number; size?: number}> = ({x, y, text, age, dur, tone = 'gold', dy = -70, dx = 0, size = 40}) => {
   // 2026-12-03 (FBCV V4 edu): frame-size aware. Portrait 1080x1920 keeps the exact previous SAFE box; any other
   // frame (16:9) uses its own size, so pins on the right half of a landscape frame are no longer dropped.
   const {width: FW, height: FH} = useVideoConfig();
@@ -93,7 +93,10 @@ export const PinLabel: React.FC<{x: number; y: number; text: string; age: number
   // the player itself is out of shot: no label (it was never visible before either)
   if (x < 0 || x > FW || y < 0 || y > FH) return null;
   const a = inOut(age, dur, 0.25, 0.2);
-  const bg = tone === 'red' ? '#E5483A' : tone === 'white' ? 'rgba(255,255,255,0.95)' : GOLD;
+  // 2026-12-09 (Stack PnR V2, opt-in): 'tag' / 'tagRed' = discreet broadcast tag (translucent navy, white text, thin coloured edge)
+  const tag = tone === 'tag' || tone === 'tagRed';
+  const edge = tone === 'tagRed' ? '#E5483A' : GOLD;
+  const bg = tag ? edge : tone === 'red' ? '#E5483A' : tone === 'white' ? 'rgba(255,255,255,0.95)' : GOLD;
   const fg = tone === 'white' ? NAVY : tone === 'red' ? WHITE : NAVY;
   const ty = Math.max(SF.top + size * 1.5, y + dy);
   // full-scale box (the pop-in scale only shrinks it): text + horizontal padding 2x16 + safety 6
@@ -116,7 +119,11 @@ export const PinLabel: React.FC<{x: number; y: number; text: string; age: number
         <div style={{position: 'absolute', left: x - 1.5, top: Math.min(y, ty), width: 3, height: lead * grow, background: bg, opacity: a * 0.9}} />
       )}
       <div style={{position: 'absolute', left: cx, top: ty, transform: `translate(-50%, -100%) scale(${0.85 + 0.15 * eo(age / 0.25)})`, opacity: a}}>
-        <div data-qc="pin" style={{fontFamily: BODY, fontWeight: 900, fontSize: size, letterSpacing: 1.5, color: fg, background: bg, padding: '6px 16px', borderRadius: 10, whiteSpace: 'nowrap', boxShadow: '0 8px 24px rgba(0,0,0,0.45)'}}>{text}</div>
+        {tag ? (
+          <div data-qc="pin" style={{fontFamily: BODY, fontWeight: 800, fontSize: size, letterSpacing: 2, color: WHITE, background: 'rgba(11,28,61,0.72)', padding: '5px 14px 5px 12px', borderLeft: `4px solid ${edge}`, borderRadius: 4, whiteSpace: 'nowrap', boxShadow: '0 6px 18px rgba(0,0,0,0.35)'}}>{text}</div>
+        ) : (
+          <div data-qc="pin" style={{fontFamily: BODY, fontWeight: 900, fontSize: size, letterSpacing: 1.5, color: fg, background: bg, padding: '6px 16px', borderRadius: 10, whiteSpace: 'nowrap', boxShadow: '0 8px 24px rgba(0,0,0,0.45)'}}>{text}</div>
+        )}
       </div>
     </>
   );

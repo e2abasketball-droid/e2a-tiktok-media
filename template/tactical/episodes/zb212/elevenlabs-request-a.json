@@ -1,0 +1,7 @@
+{
+ "model_id": "eleven_v4",
+ "voice_id": "9rR45HW0vcBmpCbkc4m9",
+ "generations_count": 1,
+ "prompt": "[urgent, shouting coach] STOP passing around the zone! Attack behind it. [fast, energetic, confident coach] Against a two-one-two, move the ball to one side and send your opposite shooter to the corner. Now watch the big man. He screens the defender who needs to recover. Throw the skip pass before the defence gets back. If the shooter's open, take the three. But what if the defender gets through? Look inside. The screener can open up for a quick finish if the help doesn't arrive. One screen. Two ways to score.",
+ "_note": "leave voice_settings unset (the approved V3 take used the connector defaults); never re-run a call to retry"
+}

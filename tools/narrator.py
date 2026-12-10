@@ -26,20 +26,48 @@ CFG = json.load(open(os.path.join(ROOT, "config", "e2a-narrator-default.json")))
 PHASE_TAG = {p["phase"]: p["tags"][-1] for p in CFG["performance"]["arc"]}
 
 
-def build_prompt(lines):
+MAX_TAGS_CONTINUOUS = 2
+# Triple Impact V2 lesson (2026-12-10): a 30-word direction tag was partly SPOKEN by eleven_v4 at the start of take B
+# (0.3-5.9 s, trimmed off at 5.815 s). Keep every tag short.
+MAX_TAG_WORDS = 12
+
+
+def build_prompt(lines, flow="continuous"):
+    """Audio System V2 (owner 2026-12-10, Triple Impact V2): the default is ONE continuous paragraph.
+    Root cause of the E2A narration breaks: the legacy prompt put every sentence in its own paragraph ("\n\n") with its
+    own direction tag, so eleven_v4 restarted the intonation and held a pause at each line (and emphasis tags caused
+    holds inside phrases). In "continuous" mode lines are joined with a single space and only the FIRST tag (plus any
+    line whose phase starts with "tag!") is emitted. flow="lines" keeps the legacy behaviour for old scripts."""
     out, last = [], None
-    for phase, text in lines:
-        tag = phase[4:] if phase.startswith("tag:") else PHASE_TAG.get(phase)
+    for i, (phase, text) in enumerate(lines):
+        forced = phase.startswith("tag!")
+        tag = phase[4:] if phase[:4] in ("tag:", "tag!") else PHASE_TAG.get(phase)
         if tag is None:
             sys.exit(f"unknown phase {phase!r}; use one of {sorted(PHASE_TAG)} or 'tag:<words>'")
-        out.append((f"[{tag}] " if tag != last else "") + text.strip())
+        if flow == "continuous":
+            emit = i == 0 or forced
+        else:
+            emit = tag != last
+        out.append((f"[{tag}] " if emit else "") + text.strip())
         last = tag
+    if flow == "continuous":
+        prompt = " ".join(out)
+        n = prompt.count("[")
+        if n > MAX_TAGS_CONTINUOUS:
+            sys.exit(f"continuous narration: {n} direction tags (max {MAX_TAGS_CONTINUOUS}); tags restart the delivery")
+        import re
+        for t in re.findall(r"\[([^\]]*)\]", prompt):
+            if len(t.split()) > MAX_TAG_WORDS:
+                sys.exit(f"continuous narration: direction tag of {len(t.split())} words (max {MAX_TAG_WORDS}); long tags get read aloud")
+        if any(w in prompt.lower() for w in ("[pause", "...", "\n")):
+            sys.exit("continuous narration: no pause tags, ellipses or line breaks")
+        return prompt
     return "\n\n".join(out)
 
 
-def params(lines):
+def params(lines, flow="continuous"):
     return {"model_id": CFG["synthesis"]["model_id"], "voice_id": CFG["voice"]["voice_id"],
-            "generations_count": CFG["synthesis"]["generations_count"], "prompt": build_prompt(lines),
+            "generations_count": CFG["synthesis"]["generations_count"], "prompt": build_prompt(lines, flow),
             "_note": "leave voice_settings unset (the approved V3 take used the connector defaults); never re-run a call to retry"}
 
 
@@ -79,8 +107,8 @@ if __name__ == "__main__":
     p.add_argument("--music"); p.add_argument("--mix-out"); p.add_argument("--duration", type=float); p.add_argument("--report"); p.add_argument("--run", action="store_true")
     a = ap.parse_args()
     if a.cmd in ("params", "prompt"):
-        lines = json.load(open(a.script))["lines"]
-        print(json.dumps(params(lines), indent=1, ensure_ascii=False) if a.cmd == "params" else build_prompt(lines))
+        sj = json.load(open(a.script)); lines = sj["lines"]; flow = sj.get("flow", "continuous")
+        print(json.dumps(params(lines, flow), indent=1, ensure_ascii=False) if a.cmd == "params" else build_prompt(lines, flow))
     elif a.cmd == "check":
         ok, msg = check(a.voice_id, a.model_id, a.episode)
         print(msg)

@@ -1,0 +1,59 @@
+{
+ "script": "template/tactical/episodes/zb212/script-a.json",
+ "audio": "template/public/zb212/nathaniel-zb212-a-take-raw.mp3",
+ "prompt": {
+  "sent_to_elevenlabs": "[urgent, shouting coach] STOP passing around the zone! Attack behind it. [fast, energetic, confident coach] Against a two-one-two, move the ball to one side and send your opposite shooter to the corner. Now watch the big man. He screens the defender who needs to recover. Throw the skip pass before the defence gets back. If the shooter's open, take the three. But what if the defender gets through? Look inside. The screener can open up for a quick finish if the help doesn't arrive. One screen. Two ways to score.",
+  "spoken_text": "STOP passing around the zone! Attack behind it. Against a two-one-two, move the ball to one side and send your opposite shooter to the corner. Now watch the big man. He screens the defender who needs to recover. Throw the skip pass before the defence gets back. If the shooter's open, take the three. But what if the defender gets through? Look inside. The screener can open up for a quick finish if the help doesn't arrive. One screen. Two ways to score.",
+  "forbidden_hits": [],
+  "verdict": "PASS"
+ },
+ "selfsim": {
+  "max": 0.55,
+  "at": [
+   4.5,
+   20.25
+  ],
+  "verdict": "PASS"
+ },
+ "words": {
+  "expected_n": 85,
+  "heard_n": 85,
+  "diffs": [
+   {
+    "op": "replace",
+    "expected": "a",
+    "heard": "the"
+   },
+   {
+    "op": "replace",
+    "expected": "defence",
+    "heard": "defense"
+   }
+  ],
+  "heard_text": "Stop passing around the zone. Attack behind it. Against the two-one-two, move the ball to one side and send your opposite shooter to the corner. Now watch the big man. He screens the defender who needs to recover. Throw the skip pass before the defense gets back. If the shooter's open, take the three. But what if the defender gets through? Look inside. The screener can open up for a quick finish if the help doesn't arrive. One screen, two ways to score",
+  "verdict": "FAIL"
+ },
+ "repeats": {
+  "extra_repeated_4grams": [],
+  "verdict": "PASS"
+ },
+ "ending": {
+  "expected_last": "two ways to score",
+  "heard_last": "two ways to score",
+  "last_word_end_s": 25.42,
+  "audio_end_s": 25.68,
+  "verdict": "PASS"
+ },
+ "rate": {
+  "words_per_s": 3.37,
+  "verdict": "PASS"
+ },
+ "manifest": {
+  "audio_sha256": "43cc4d07a45e4604187d798eec3678432fcdd9b6b5fa174eed07bda47abce295",
+  "prompt_sha256": "56d2e802ea32a86d8bff29064b48f5e7ab18ccdb326958df1d6313f86b97f85f",
+  "script_title": "E2A 2-1-2 Zone Breaker A Aggressive Zone Killer (NORMAL reel) (continuous narration)",
+  "duration_s": 25.68
+ },
+ "perceptual_listening": "PENDING (human)",
+ "verdict": "FAIL"
+}

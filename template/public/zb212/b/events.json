@@ -1,0 +1,84 @@
+{
+ "version": "212-B-IMPOSSIBLE-DECISION",
+ "fps": 30,
+ "voice": "/home/user/e2a-tiktok-media/template/public/zb212/b/voice.proc.wav",
+ "words": "/home/user/e2a-tiktok-media/template/tactical/episodes/zb212/zb212b.words.json",
+ "library": "/home/user/e2a-tiktok-media/template/public/sfx/e2a/library.json",
+ "density": {
+  "max_events": 10,
+  "max_impacts": 2
+ },
+ "design": "Discovery and decisions: controlled impact, two DIFFERENT option accents, click on the key defender, shutter on the decision freeze, one comparison whoosh, a resolution on each possibility (max 2). Not a copy of A: no riser, no rewind whoosh.",
+ "duration": 28.52,
+ "events": [
+  {
+   "id": "hook",
+   "type": "HOOK_IMPACT",
+   "sound": "impact_hook_sub_b",
+   "offset": -0.02,
+   "rel_db": -5,
+   "voice_mode": "feature",
+   "priority": 1,
+   "visual": "ONE SCREEN title",
+   "t": 0.14
+  },
+  {
+   "id": "way2",
+   "type": "OPTION_ACCENT",
+   "sound": "accent_option_2",
+   "t": 1.466,
+   "priority": 3,
+   "visual": "option 2 shown"
+  },
+  {
+   "id": "way1",
+   "type": "OPTION_ACCENT",
+   "sound": "accent_option_1",
+   "t": 1.728,
+   "priority": 3,
+   "visual": "option 1 shown"
+  },
+  {
+   "id": "freeze",
+   "type": "DECISION_FREEZE",
+   "sound": "shutter_a",
+   "t": 13.52,
+   "priority": 2,
+   "visual": "freeze on the decision"
+  },
+  {
+   "id": "defender",
+   "type": "PLAYER_HIGHLIGHT",
+   "sound": "click_precise_a",
+   "t": 13.57,
+   "priority": 4,
+   "visual": "key defender highlighted"
+  },
+  {
+   "id": "res1",
+   "type": "MUSICAL_RESOLUTION",
+   "sound": "resolve_hit_a",
+   "t": 17.742,
+   "priority": 2,
+   "visual": "score option 1"
+  },
+  {
+   "id": "res2",
+   "type": "MUSICAL_RESOLUTION",
+   "sound": "resolve_hit_d",
+   "t": 22.047,
+   "priority": 2,
+   "visual": "score option 2",
+   "gain_db": -2
+  },
+  {
+   "id": "compare",
+   "type": "GRAPHIC_MOVE",
+   "sound": "whoosh_quick_b",
+   "t": 24.88,
+   "anchor": "peak",
+   "priority": 3,
+   "visual": "side-by-side comparison"
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "id": "STACK_PNR_DECISION_STATE",
+ "t": 5.489,
+ "engine_frame": "x flipped (yaw 0: +x drawn on the LEFT), y = m from the baseline",
+ "positions": {
+  "O1": [
+   3.117,
+   7.602
+  ],
+  "O2": [
+   -1.178,
+   6.934
+  ],
+  "O5": [
+   0.603,
+   6.428
+  ],
+  "X1": [
+   2.151,
+   8.666
+  ],
+  "X2": [
+   -0.62,
+   5.18
+  ],
+  "X5": [
+   2.109,
+   7.486
+  ]
+ },
+ "velocities": {
+  "O1": [
+   0.467,
+   -0.742
+  ],
+  "O2": [
+   -3.204,
+   3.093
+  ],
+  "O5": [
+   -0.612,
+   -4.078
+  ],
+  "X1": [
+   3.601,
+   -0.295
+  ],
+  "X2": [
+   0.0,
+   0.0
+  ],
+  "X5": [
+   -0.07,
+   -0.09
+  ]
+ },
+ "ball": "O1 (live dribble, has turned the corner)",
+ "possession": "O1",
+ "animation": {
+  "O1": "dribble drive, reading X2",
+  "O5": "roll (open to the ball)",
+  "O2": "lift out of the stack",
+  "X1": "chasing over the screen",
+  "X5": "show / contain on the ball",
+  "X2": "between roller and shooter, open stance"
+ },
+ "screens": [
+  {
+   "n": 1,
+   "screener": "O5",
+   "on": "X1",
+   "spot": [
+    0.78,
+    8.3
+   ],
+   "kind": "ball screen",
+   "side": "X1's left side"
+  }
+ ],
+ "shared_by": [
+  "stkr-three",
+  "stkr-roll"
+ ]
+}

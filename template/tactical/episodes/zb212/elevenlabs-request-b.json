@@ -1,0 +1,7 @@
+{
+ "model_id": "eleven_v4",
+ "voice_id": "9rR45HW0vcBmpCbkc4m9",
+ "generations_count": 1,
+ "prompt": "[excited, punchy coach] ONE screen! TWO ways to score! [fast, energetic, confident coach] Here's how to create a problem for the two-one-two zone. Send the ball to the wing while your opposite shooter drops to the corner. Now your big screens the low defender, and the ball skips across the court. Watch that defender. If he gets caught on the screen, you've got a chance for the corner three. If he fights through and closes out, look for the screener opening inside. Read the defence. Don't force the shot. One screen. Two ways to score.",
+ "_note": "leave voice_settings unset (the approved V3 take used the connector defaults); never re-run a call to retry"
+}

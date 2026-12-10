@@ -526,6 +526,21 @@ const PracticeGym: React.FC = () => (
   </group>
 );
 
+// 2026-12-08 (Triple Screen Zone Overload V3 fix): a high tactical camera (orbit dist 24, pitch 42 -> ~16.7 m high) can
+// pass right under a ceiling light disc (17 m). The disc then covers part of the frame as a big white half-circle
+// (TSZ V2, 11.6-12.8 s). Each disc now fades out when the camera is near it: hidden under 3 m, full strength beyond 6 m.
+// Distant discs (every normal shot) are unchanged. Deterministic: it only uses the camera of the draw call.
+const _ceilP = new THREE.Vector3();
+const _camP = new THREE.Vector3();
+function ceilingNearFade(this: THREE.Object3D, _r: THREE.WebGLRenderer, _s: THREE.Scene, cam: THREE.Camera, _g: THREE.BufferGeometry, mat: THREE.Material) {
+  this.getWorldPosition(_ceilP);
+  cam.getWorldPosition(_camP);
+  const d = _ceilP.distanceTo(_camP);
+  const o = Math.max(0, Math.min(1, (d - 3) / 3));
+  mat.opacity = o;
+  mat.depthWrite = o >= 1;
+}
+
 // 2026-12-07 (2-3 zone reel, opt-in play.noCeiling): no ceiling light discs (near-overhead cameras above 17 m)
 export const Arena: React.FC<{env?: SceneEnv; full?: boolean; noCeiling?: boolean}> = ({env, full = false, noCeiling = false}) => env === 'practice' ? <PracticeGym /> : (
   <group>
@@ -542,9 +557,9 @@ export const Arena: React.FC<{env?: SceneEnv; full?: boolean; noCeiling?: boolea
       const x = ((i % 6) - 2.5) * 4.2;
       const z = -Math.floor(i / 6) * 9 - 2;
       return (
-        <mesh key={i} position={[x, 17, z]} rotation={[Math.PI / 2, 0, 0]}>
+        <mesh key={i} position={[x, 17, z]} rotation={[Math.PI / 2, 0, 0]} onBeforeRender={ceilingNearFade}>
           <circleGeometry args={[0.55, 20]} />
-          <meshBasicMaterial color="#fff6e6" toneMapped={false} side={THREE.DoubleSide} />
+          <meshBasicMaterial color="#fff6e6" toneMapped={false} side={THREE.DoubleSide} transparent />
         </mesh>
       );
     })}

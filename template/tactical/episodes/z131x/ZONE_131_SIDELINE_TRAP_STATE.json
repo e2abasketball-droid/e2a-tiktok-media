@@ -1,0 +1,68 @@
+{
+ "id": "ZONE_131_SIDELINE_TRAP_STATE",
+ "source_play": "z131x-traps",
+ "t": 5.007,
+ "engine_frame": "x flipped (yaw 0: +x drawn on the LEFT), y = m from the baseline",
+ "positions": {
+  "O1": [
+   0.4,
+   9.15
+  ],
+  "O2": [
+   -5.6,
+   7.05
+  ],
+  "O3": [
+   -6.8,
+   1.25
+  ],
+  "O4": [
+   6.8,
+   1.25
+  ],
+  "O5": [
+   5.5,
+   7.0
+  ],
+  "X1": [
+   -4.75,
+   7.7
+  ],
+  "X2": [
+   1.35,
+   3.45
+  ],
+  "X3": [
+   -2.35,
+   5.05
+  ],
+  "X4": [
+   -5.75,
+   6.12
+  ],
+  "X5": [
+   -2.75,
+   1.95
+  ]
+ },
+ "ball": "O2 (held, trapped)",
+ "trap": {
+  "ball": "O2",
+  "defenders": [
+   "X1",
+   "X4"
+  ]
+ },
+ "responsibilities": {
+  "X1": "CHASER: trap, top side",
+  "X4": "RIGHT WING: trap, baseline side",
+  "X3": "MIDDLE: ball-side high post",
+  "X2": "LEFT WING: weak-side lane",
+  "X5": "TAIL: ball-side block"
+ },
+ "branches_start_here": [
+  "z131x-corner",
+  "z131x-tail"
+ ],
+ "note": "Orientations/velocities: every player is set (zero velocity) at this instant; facing per play actions."
+}
