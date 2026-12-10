@@ -1,0 +1,376 @@
+{
+ "e2al22-chase": {
+  "title": "E2AL-022 pindown: chase over the top, show and recover",
+  "duration": 8.194,
+  "marks": {
+   "start": 0.0,
+   "sell": 0.35,
+   "pindown": 1.744,
+   "set": 1.744,
+   "cut": 1.944,
+   "show": 2.544,
+   "p_wing": 3.572,
+   "p_wing_c": 4.394,
+   "catch": 4.394,
+   "end": 8.194,
+   "pindown_hit": 3.544
+  },
+  "calls": [
+   {
+    "t": 1.244,
+    "player": "X4",
+    "text": "SCREEN LEFT!"
+   },
+   {
+    "t": 2.344,
+    "player": "X2",
+    "text": "I'M OVER!"
+   }
+  ]
+ },
+ "e2al22-under": {
+  "title": "E2AL-022 pindown: going under against a non-shooter, meet him at the catch",
+  "duration": 8.064,
+  "marks": {
+   "start": 0.0,
+   "sell": 0.35,
+   "pindown": 1.744,
+   "set": 1.744,
+   "cut": 1.944,
+   "under": 2.244,
+   "p_wing": 3.313,
+   "p_wing_c": 4.264,
+   "catch": 4.264,
+   "end": 8.064,
+   "pindown_hit": 2.984
+  },
+  "calls": [
+   {
+    "t": 1.244,
+    "player": "X4",
+    "text": "SCREEN LEFT!"
+   }
+  ]
+ },
+ "e2al22-under-bad": {
+  "title": "E2AL-022 MISTAKE: going under against a shooter, open three behind the screen",
+  "duration": 8.12,
+  "marks": {
+   "start": 0.0,
+   "sell": 0.35,
+   "pindown": 1.744,
+   "set": 1.744,
+   "cut": 1.944,
+   "under": 2.244,
+   "p_wing": 3.571,
+   "p_wing_c": 4.384,
+   "catch": 4.384,
+   "shot": 4.804,
+   "shot_in": 5.874,
+   "end": 8.12,
+   "pindown_hit": 3.004
+  },
+  "calls": [
+   {
+    "t": 1.244,
+    "player": "X4",
+    "text": "SCREEN LEFT!"
+   }
+  ]
+ },
+ "e2al22-blind": {
+  "title": "E2AL-022 MISTAKE: losing sight of the shooter",
+  "duration": 7.92,
+  "marks": {
+   "start": 0.0,
+   "sell": 0.35,
+   "pindown": 1.744,
+   "set": 1.744,
+   "cut": 1.944,
+   "blind": 0.9,
+   "p_wing": 3.572,
+   "p_wing_c": 4.394,
+   "catch": 4.394,
+   "shot": 4.844,
+   "shot_in": 5.914,
+   "end": 7.92,
+   "pindown_hit": 3.844
+  },
+  "calls": []
+ },
+ "e2al22-overhelp": {
+  "title": "E2AL-022 MISTAKE: overhelping, the screener pops open",
+  "duration": 8.44,
+  "marks": {
+   "start": 0.0,
+   "sell": 0.35,
+   "pindown": 1.744,
+   "set": 1.744,
+   "cut": 1.944,
+   "stays": 4.044,
+   "pop": 3.75,
+   "p_pop": 4.28,
+   "p_pop_c": 4.881,
+   "catch": 4.881,
+   "shot": 5.281,
+   "shot_in": 6.201,
+   "end": 8.44,
+   "pindown_hit": 3.544
+  },
+  "calls": [
+   {
+    "t": 1.244,
+    "player": "X4",
+    "text": "SCREEN LEFT!"
+   }
+  ]
+ },
+ "e2al22-curl": {
+  "title": "E2AL-022 curl: trail on the hip, the screener's defender bumps the curl",
+  "duration": 7.774,
+  "marks": {
+   "start": 0.0,
+   "sell": 0.35,
+   "pindown": 1.744,
+   "set": 1.744,
+   "cut": 1.944,
+   "bump": 2.844,
+   "end": 7.774,
+   "pindown_hit": 3.624
+  },
+  "calls": [
+   {
+    "t": 1.244,
+    "player": "X4",
+    "text": "SCREEN LEFT!"
+   },
+   {
+    "t": 2.444,
+    "player": "X4",
+    "text": "CURL!"
+   }
+  ]
+ },
+ "e2al22-curl-bad": {
+  "title": "E2AL-022 MISTAKE: cutting under a curl, layup",
+  "duration": 8.8,
+  "marks": {
+   "start": 0.0,
+   "sell": 0.35,
+   "pindown": 1.744,
+   "set": 1.744,
+   "cut": 1.944,
+   "lost": 2.544,
+   "p_curl": 4.617,
+   "p_curl_c": 5.344,
+   "layup": 6.629,
+   "layup_in": 7.029,
+   "gather": 6.031,
+   "end": 8.8,
+   "pindown_hit": 2.984
+  },
+  "calls": [
+   {
+    "t": 1.244,
+    "player": "X4",
+    "text": "SCREEN LEFT!"
+   }
+  ]
+ },
+ "e2al22-fade": {
+  "title": "E2AL-022 pindown fade: through the gap under the screen, stunt, controlled closeout",
+  "duration": 8.96,
+  "marks": {
+   "start": 0.0,
+   "sell": 0.35,
+   "pindown": 1.744,
+   "set": 1.744,
+   "cut": 1.944,
+   "fade": 3.634,
+   "high": 3.634,
+   "gap": 4.034,
+   "stunt": 4.034,
+   "p_corner": 4.356,
+   "p_corner_c": 5.824,
+   "catch": 5.824,
+   "end": 8.96,
+   "pindown_hit": 4.284
+  },
+  "calls": [
+   {
+    "t": 1.244,
+    "player": "X4",
+    "text": "SCREEN LEFT!"
+   },
+   {
+    "t": 3.784,
+    "player": "X4",
+    "text": "FADE!"
+   }
+  ]
+ },
+ "e2al22-toplock": {
+  "title": "E2AL-022 top-lock with the help home: backdoor taken away, recover",
+  "duration": 7.703,
+  "marks": {
+   "start": 0.0,
+   "pindown": 1.603,
+   "set": 1.603,
+   "lock": 0.9,
+   "backdoor": 2.153,
+   "help": 2.453,
+   "recover": 3.353,
+   "end": 7.703
+  },
+  "calls": [
+   {
+    "t": 0.6,
+    "player": "X2",
+    "text": "TOP!"
+   },
+   {
+    "t": 2.253,
+    "player": "X4",
+    "text": "BACKDOOR!"
+   }
+  ]
+ },
+ "e2al22-toplock-bad": {
+  "title": "E2AL-022 MISTAKE: top-lock with no help behind it, backdoor layup",
+  "duration": 7.04,
+  "marks": {
+   "start": 0.0,
+   "pindown": 1.603,
+   "set": 1.603,
+   "lock": 0.9,
+   "backdoor": 2.153,
+   "p_bd": 2.085,
+   "p_bd_c": 3.278,
+   "layup": 4.201,
+   "layup_in": 4.601,
+   "gather": 3.603,
+   "end": 7.04
+  },
+  "calls": [
+   {
+    "t": 0.6,
+    "player": "X2",
+    "text": "TOP!"
+   }
+  ]
+ },
+ "e2al22-switch": {
+  "title": "E2AL-022 baseline screen: called switch",
+  "duration": 7.32,
+  "marks": {
+   "start": 0.0,
+   "baseline": 1.637,
+   "set": 1.637,
+   "cut": 1.787,
+   "call": 1.237,
+   "reverse": 5.287,
+   "reverse_c": 5.876,
+   "end": 7.32,
+   "baseline_hit": 2.857
+  },
+  "calls": [
+   {
+    "t": 1.237,
+    "player": "X5",
+    "text": "SWITCH!"
+   }
+  ]
+ },
+ "e2al22-noswitch": {
+  "title": "E2AL-022 MISTAKE: switching without communication, the screener is free",
+  "duration": 7.339,
+  "marks": {
+   "start": 0.0,
+   "baseline": 1.637,
+   "set": 1.637,
+   "cut": 1.787,
+   "slip": 3.787,
+   "p_slip": 3.932,
+   "p_slip_c": 4.719,
+   "shot": 5.219,
+   "shot_in": 6.139,
+   "end": 7.339,
+   "baseline_hit": 2.497
+  },
+  "calls": []
+ },
+ "e2al22-stagger": {
+  "title": "E2AL-022 stagger: chase through both screens, low defender stays low, high defender shows",
+  "duration": 8.768,
+  "marks": {
+   "start": 0.0,
+   "stagger1": 2.198,
+   "stagger2": 1.722,
+   "cut": 2.348,
+   "low": 2.498,
+   "show": 3.348,
+   "p_wing": 4.346,
+   "p_wing_c": 5.168,
+   "catch": 5.168,
+   "end": 8.768,
+   "stagger1_hit": 3.798,
+   "stagger2_hit": 4.342
+  },
+  "calls": [
+   {
+    "t": 1.798,
+    "player": "X5",
+    "text": "STAGGER!"
+   },
+   {
+    "t": 3.048,
+    "player": "X4",
+    "text": "SHOW!"
+   }
+  ]
+ },
+ "e2al22-back": {
+  "title": "E2AL-022 back screen: call, help first, then recover",
+  "duration": 9.72,
+  "marks": {
+   "start": 0.0,
+   "backscreen": 1.823,
+   "set": 1.823,
+   "cut": 2.043,
+   "call": 1.423,
+   "help": 2.543,
+   "pop": 4.25,
+   "recover": 4.513,
+   "p_pop": 4.815,
+   "p_pop_c": 5.383,
+   "catch": 5.383,
+   "end": 9.72,
+   "backscreen_hit": 3.883
+  },
+  "calls": [
+   {
+    "t": 1.423,
+    "player": "X5",
+    "text": "BACK SCREEN!"
+   }
+  ]
+ },
+ "e2al22-back-bad": {
+  "title": "E2AL-022 MISTAKE: no communication on the back screen, layup",
+  "duration": 9.72,
+  "marks": {
+   "start": 0.0,
+   "backscreen": 1.823,
+   "set": 1.823,
+   "cut": 2.043,
+   "p_cut": 2.908,
+   "p_cut_c": 3.75,
+   "layup": 4.668,
+   "layup_in": 5.068,
+   "gather": 4.07,
+   "end": 9.72,
+   "backscreen_hit": 3.623
+  },
+  "calls": []
+ }
+}
