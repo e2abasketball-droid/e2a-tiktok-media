@@ -1,0 +1,517 @@
+{
+ "e2al42-recog": {
+  "title": "Recognise it: only the two chasers follow",
+  "duration": 11.729,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 1.0,
+   "p_wing_c": 1.736,
+   "cut1": 1.536,
+   "cut2": 2.536,
+   "through": 9.329,
+   "end": 11.729
+  },
+  "chapter": 1
+ },
+ "e2al42-force": {
+  "title": "MISTAKE: forcing the pass to a target, steal",
+  "duration": 4.767,
+  "marks": {
+   "start": 0.0,
+   "dribble": 0.3,
+   "p_force": 1.5,
+   "p_force_c": 2.0,
+   "steal": 2.0,
+   "break": 2.5,
+   "end": 4.767
+  },
+  "chapter": 9
+ },
+ "e2al42-gaps": {
+  "title": "Three on three: high post, corners, short corner, reversal",
+  "duration": 10.171,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 1.0,
+   "p_wing_c": 1.741,
+   "p_corner": 2.841,
+   "p_corner_c": 3.639,
+   "p_back": 4.739,
+   "p_back_c": 5.537,
+   "flash": 4.837,
+   "p_hp": 6.537,
+   "p_hp_c": 7.271,
+   "end": 10.171
+  },
+  "chapter": 2
+ },
+ "e2al42-inv": {
+  "title": "Two high, one low: attack the baseline",
+  "duration": 8.24,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 1.2,
+   "p_wing_c": 1.936,
+   "p_corner": 3.136,
+   "p_corner_c": 3.927,
+   "p_dive": 4.927,
+   "p_dive_c": 5.882,
+   "layup": 6.48,
+   "layup_in": 6.88,
+   "gather": 5.882,
+   "end": 8.24
+  },
+  "chapter": 2
+ },
+ "e2al42-decoy": {
+  "title": "Decoys: both targets clear, three on three",
+  "duration": 11.212,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 1.0,
+   "p_wing_c": 1.741,
+   "clear": 1.591,
+   "three": 7.162,
+   "flash": 6.562,
+   "p_elbow": 7.896,
+   "p_elbow_c": 8.492,
+   "shot": 9.092,
+   "shot_in": 10.012,
+   "end": 11.212
+  },
+  "chapter": 3
+ },
+ "e2al42-scr-chaser": {
+  "title": "Screen the chaser: the zone helps, the screener is open",
+  "duration": 7.107,
+  "marks": {
+   "start": 0.0,
+   "set": 1.0,
+   "go": 1.25,
+   "p_wing": 2.354,
+   "p_wing_c": 2.904,
+   "p_elbow": 3.904,
+   "p_elbow_c": 4.487,
+   "shot": 4.987,
+   "shot_in": 5.907,
+   "screens the chaser": 1.0,
+   "end": 7.107
+  },
+  "chapter": 4
+ },
+ "e2al42-bscreen": {
+  "title": "A target sets the ball screen: turn the corner",
+  "duration": 6.92,
+  "marks": {
+   "start": 0.0,
+   "set": 1.3,
+   "turn": 1.75,
+   "drive": 1.75,
+   "p_dump": 4.15,
+   "p_dump_c": 4.6,
+   "layup": 5.198,
+   "layup_in": 5.598,
+   "gather": 4.6,
+   "ball screen": 1.3,
+   "end": 6.92
+  },
+  "chapter": 4
+ },
+ "e2al42-tslip": {
+  "title": "Target screens target: slip before the switch",
+  "duration": 6.322,
+  "marks": {
+   "start": 0.0,
+   "set": 1.6,
+   "go": 1.82,
+   "slip": 2.2,
+   "p_slip": 2.588,
+   "p_slip_c": 3.5,
+   "layup": 4.722,
+   "layup_in": 5.122,
+   "gather": 4.124,
+   "switch": 2.42,
+   "screen": 1.6,
+   "end": 6.322
+  },
+  "chapter": 4
+ },
+ "e2al42-swclean": {
+  "title": "MISTAKE: the same screen every time, clean switch",
+  "duration": 9.586,
+  "marks": {
+   "start": 0.0,
+   "set": 2.2,
+   "go": 2.37,
+   "p_wing": 4.282,
+   "p_wing_c": 5.034,
+   "p_back": 6.434,
+   "p_back_c": 7.186,
+   "switch": 2.17,
+   "screen": 2.2,
+   "end": 9.586
+  },
+  "chapter": 9
+ },
+ "e2al42-backdoor": {
+  "title": "Backdoor on the overplay: dump-off",
+  "duration": 7.133,
+  "marks": {
+   "start": 0.0,
+   "plant": 1.681,
+   "p_bd": 2.503,
+   "p_bd_c": 3.276,
+   "p_dump": 3.676,
+   "p_dump_c": 4.056,
+   "layup": 5.533,
+   "layup_in": 5.933,
+   "gather": 4.935,
+   "end": 7.133
+  },
+  "chapter": 4
+ },
+ "e2al42-backdoor2": {
+  "title": "Backdoor when the chaser turns his head",
+  "duration": 6.739,
+  "marks": {
+   "start": 0.0,
+   "plant": 1.681,
+   "p_bd": 2.602,
+   "p_bd_c": 3.376,
+   "layup": 5.139,
+   "layup_in": 5.539,
+   "gather": 4.541,
+   "end": 6.739
+  },
+  "chapter": 8
+ },
+ "e2al42-hp-shot": {
+  "title": "High post: nobody steps up, shot",
+  "duration": 5.388,
+  "marks": {
+   "start": 0.0,
+   "flash": 0.5,
+   "p_hp": 1.834,
+   "p_hp_c": 2.568,
+   "shot": 3.268,
+   "shot_in": 4.188,
+   "end": 5.388
+  },
+  "chapter": 5
+ },
+ "e2al42-hp-base": {
+  "title": "High post: low steps up, baseline cutter",
+  "duration": 7.372,
+  "marks": {
+   "start": 0.0,
+   "flash": 0.5,
+   "p_hp": 1.834,
+   "p_hp_c": 2.568,
+   "step": 2.868,
+   "p_base": 3.127,
+   "p_base_c": 3.88,
+   "layup": 5.772,
+   "layup_in": 6.172,
+   "gather": 5.174,
+   "end": 7.372
+  },
+  "chapter": 5
+ },
+ "e2al42-hp-kick": {
+  "title": "High post: the weak side helps, kick out",
+  "duration": 7.072,
+  "marks": {
+   "start": 0.0,
+   "flash": 0.5,
+   "p_hp": 1.834,
+   "p_hp_c": 2.568,
+   "p_kick": 3.518,
+   "p_kick_c": 4.252,
+   "shot": 4.802,
+   "shot_in": 5.872,
+   "end": 7.072
+  },
+  "chapter": 5
+ },
+ "e2al42-hp-drive": {
+  "title": "High post: attack the gap",
+  "duration": 6.76,
+  "marks": {
+   "start": 0.0,
+   "flash": 0.5,
+   "p_hp": 1.834,
+   "p_hp_c": 2.568,
+   "drive": 3.168,
+   "layup": 5.02,
+   "layup_in": 5.42,
+   "gather": 4.422,
+   "end": 6.76
+  },
+  "chapter": 5
+ },
+ "e2al42-overload": {
+  "title": "Overload: corner and short corner",
+  "duration": 8.155,
+  "marks": {
+   "start": 0.0,
+   "dribble": 0.2,
+   "p_wing": 1.15,
+   "p_wing_c": 1.758,
+   "p_corner": 2.858,
+   "p_corner_c": 3.656,
+   "p_post": 4.656,
+   "p_post_c": 5.301,
+   "layup": 6.555,
+   "layup_in": 6.955,
+   "gather": 5.957,
+   "end": 8.155
+  },
+  "chapter": 6
+ },
+ "e2al42-overload-rev": {
+  "title": "Overload taken away: reverse the ball",
+  "duration": 9.978,
+  "marks": {
+   "start": 0.0,
+   "dribble": 0.2,
+   "p_wing": 1.15,
+   "p_wing_c": 1.758,
+   "p_corner": 2.858,
+   "p_corner_c": 3.656,
+   "taken": 4.056,
+   "p_out": 4.856,
+   "p_out_c": 5.654,
+   "p_rev": 6.654,
+   "p_rev_c": 7.378,
+   "end": 9.978
+  },
+  "chapter": 6
+ },
+ "e2al42-pnr": {
+  "title": "Secondary pick and roll: the top defender alone",
+  "duration": 7.183,
+  "marks": {
+   "start": 0.0,
+   "set": 1.0,
+   "drive": 1.3,
+   "roll": 2.85,
+   "p_roll": 4.0,
+   "p_roll_c": 4.38,
+   "layup": 5.583,
+   "layup_in": 5.983,
+   "gather": 4.985,
+   "ball screen": 0.3,
+   "end": 7.183
+  },
+  "chapter": 7
+ },
+ "e2al42-creator": {
+  "title": "Secondary creator: drive and kick",
+  "duration": 8.178,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 1.2,
+   "p_wing_c": 1.936,
+   "drive": 2.636,
+   "p_kick": 4.636,
+   "p_kick_c": 5.358,
+   "shot": 5.908,
+   "shot_in": 6.978,
+   "end": 8.178
+  },
+  "chapter": 7
+ },
+ "e2al42-reloc": {
+  "title": "Target relocates behind the help",
+  "duration": 6.403,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.8,
+   "reloc": 1.3,
+   "p_kick": 2.78,
+   "p_kick_c": 3.633,
+   "shot": 4.133,
+   "shot_in": 5.203,
+   "end": 6.403
+  },
+  "chapter": 8
+ },
+ "e2al42-scr-target": {
+  "title": "Screen for a target while his chaser helps",
+  "duration": 6.216,
+  "marks": {
+   "start": 0.0,
+   "set": 0.9,
+   "go": 1.12,
+   "p_wing": 2.741,
+   "p_wing_c": 3.496,
+   "shot": 3.946,
+   "shot_in": 5.016,
+   "screen": 0.9,
+   "end": 6.216
+  },
+  "chapter": 8
+ },
+ "e2al42-cross": {
+  "title": "Targets cross: late call, open",
+  "duration": 6.904,
+  "marks": {
+   "start": 0.0,
+   "set": 1.4,
+   "go": 1.57,
+   "lost": 2.17,
+   "p_wing": 3.382,
+   "p_wing_c": 4.134,
+   "shot": 4.634,
+   "shot_in": 5.704,
+   "screen": 1.4,
+   "end": 6.904
+  },
+  "chapter": 8
+ },
+ "e2al42-extra": {
+  "title": "Reversal, drive, kick, extra pass to the target",
+  "duration": 9.209,
+  "marks": {
+   "start": 0.0,
+   "p_rev": 1.0,
+   "p_rev_c": 1.741,
+   "drive": 2.341,
+   "p_kick": 3.824,
+   "p_kick_c": 4.698,
+   "extra": 4.998,
+   "p_extra": 5.698,
+   "p_extra_c": 6.439,
+   "shot": 6.939,
+   "shot_in": 8.009,
+   "end": 9.209
+  },
+  "chapter": 8
+ },
+ "e2al42-passive": {
+  "title": "MISTAKE: passive secondary creators",
+  "duration": 6.491,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.9,
+   "p_wing_c": 1.641,
+   "looks": 2.241,
+   "shot": 4.241,
+   "rim": 5.291,
+   "end": 6.491
+  },
+  "chapter": 9
+ },
+ "e2al42-crowd": {
+  "title": "MISTAKE: two players in the same gap",
+  "duration": 6.961,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.9,
+   "p_wing_c": 1.641,
+   "drive": 2.341,
+   "shot": 4.841,
+   "rim": 5.761,
+   "end": 6.961
+  },
+  "chapter": 9
+ },
+ "e2al42-static": {
+  "title": "MISTAKE: static high post",
+  "duration": 6.382,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.9,
+   "p_wing_c": 1.641,
+   "static": 1.941,
+   "p_back": 3.041,
+   "p_back_c": 3.782,
+   "end": 6.382
+  },
+  "chapter": 9
+ },
+ "e2al42-rush": {
+  "title": "MISTAKE: contested shot after one pass",
+  "duration": 4.236,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.9,
+   "p_wing_c": 1.636,
+   "shot": 1.986,
+   "rim": 3.036,
+   "contest": 1.936,
+   "end": 4.236
+  },
+  "chapter": 9
+ },
+ "e2al42-g1": {
+  "title": "Possession 1: secondary creators, high post, baseline cut",
+  "duration": 12.409,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.8,
+   "p_wing_c": 1.541,
+   "p_corner": 2.641,
+   "p_corner_c": 3.439,
+   "p_back": 4.539,
+   "p_back_c": 5.337,
+   "flash": 5.537,
+   "p_hp": 6.871,
+   "p_hp_c": 7.605,
+   "step": 7.905,
+   "p_base": 8.164,
+   "p_base_c": 8.917,
+   "layup": 10.809,
+   "layup_in": 11.209,
+   "gather": 10.211,
+   "end": 12.409
+  },
+  "chapter": 10
+ },
+ "e2al42-g2": {
+  "title": "Possession 2: targets screen, late switch, slip",
+  "duration": 9.776,
+  "marks": {
+   "start": 0.0,
+   "p_swing": 0.8,
+   "p_swing_c": 1.513,
+   "p_back": 2.513,
+   "p_back_c": 3.226,
+   "set": 5.126,
+   "go": 5.346,
+   "slip": 5.726,
+   "p_slip": 6.042,
+   "p_slip_c": 6.954,
+   "layup": 8.176,
+   "layup_in": 8.576,
+   "gather": 7.578,
+   "switch": 5.946,
+   "screen": 5.126,
+   "end": 9.776
+  },
+  "chapter": 10
+ },
+ "e2al42-g3": {
+  "title": "Possession 3: reversal, drive, kick, extra pass",
+  "duration": 12.491,
+  "marks": {
+   "start": 0.0,
+   "p_first": 0.8,
+   "p_first_c": 1.541,
+   "p_rev0": 2.541,
+   "p_rev0_c": 3.282,
+   "p_rev": 4.282,
+   "p_rev_c": 5.023,
+   "drive": 5.623,
+   "p_kick": 7.106,
+   "p_kick_c": 7.98,
+   "extra": 8.28,
+   "p_extra": 8.98,
+   "p_extra_c": 9.721,
+   "shot": 10.221,
+   "shot_in": 11.291,
+   "end": 12.491
+  },
+  "chapter": 10
+ }
+}
