@@ -48,8 +48,8 @@ CAM_PANEL = cam(COURT, safe=(0.03, 0.34, 0.12, 0.08))           # key-point pane
 CAM_SUM = cam(COURT, safe=(0.52, 0.03, 0.14, 0.10))              # summary list on the left
 CAM_TOP = cam(COURT, pitch=16, fov=40, safe=(0.03, 0.03, 0.11, 0.07))
 CAM_TOP_PANEL = cam(COURT, pitch=16, fov=40, safe=(0.03, 0.34, 0.11, 0.07))
-CAM_CLOSE = cam((-4.6, 6.4, 0.2, 8.6), pitch=36, safe=(0.04, 0.04, 0.13, 0.15))
-CAM_CLOSE_L = cam((-6.4, 4.6, 0.2, 8.6), pitch=36, safe=(0.04, 0.04, 0.13, 0.15))
+CAM_CLOSE = cam((-4.0, 7.4, 0.0, 8.6), pitch=36, safe=(0.04, 0.04, 0.13, 0.15))
+CAM_CLOSE_L = cam((-7.4, 4.0, 0.0, 8.6), pitch=36, safe=(0.04, 0.04, 0.13, 0.15))
 CAM_INTRO_A = {**CAM_MAIN, 'yaw': -24, 'pitch': 46, 'dist': round(CAM_MAIN['dist'] * 0.92, 3)}
 key = lambda at, rig, ease='inOut': {'at': r3(at), 'rig': rig, 'ease': ease}
 
@@ -186,7 +186,8 @@ def build(words, voice, music=None):
         out = []
         for i, (p, txt, a, b, tone) in enumerate(specs):
             if i + 1 < len(specs):
-                b = min(b, specs[i + 1][2] + hold)
+                h = 0.0 if specs[i + 1][0] == p else hold   # same player: the old pin leaves as the new one arrives
+                b = min(b, specs[i + 1][2] + h)
             out.append((p, txt, a, b, tone))
         return pins(out)
     c = lambda k, lead=0.25: r3(S(k) - lead)                  # cut inside a chapter: just before line k
@@ -432,7 +433,7 @@ def build(words, voice, music=None):
         [key(t0, CAM_CLOSE), key(t1, push(CAM_CLOSE, 0.95), 'linear')],
         markers(t0, t1) + [prev(DEF, m7['p_corner'] - 0.05, m7['front'] + 1.0, S(30) + 1.4, t1)] + passes('c7-good', 0, m7['p_corner'] + 0.1, g - 0.2, t1),
         seq([('X3', 'TAKES THE CORNER', S(30) + 0.1, t1, 'gold'), ('X5', 'MEETS THE SHORT CORNER', W(30, 'meets') - 0.3, t1, 'gold'),
-             ('X4', 'CROSSES TO THE POST', W(30, 'crosses') - 0.3, t1, 'gold'), ('X1', 'COVERS THE WING', W(30, 'covers') - 0.3, t1, 'gold')]))
+             ('X4', 'CROSSES TO THE POST', W(30, 'crosses') - 0.3, t1, 'gold'), ('X1', 'COVERS THE WING', W(30, 'covers') - 0.3, t1, 'gold')], hold=0.0))
     badge(t0, t1, 'THE OVERLOAD, DEFENDED  ·  SLOW MOTION')
     t0, t1 = t1, r3(W(31, 'And') - 0.2)
     still('07-price', t0, t1, 'c7-good', m7['front'] + 1.0, CAM_MAIN, [space(-4.6, 6.0, S(31) + 0.3, t1, 1.2, None, 0, RED), ring('O3', S(31) + 0.3, t1, RED, 0.9)])
