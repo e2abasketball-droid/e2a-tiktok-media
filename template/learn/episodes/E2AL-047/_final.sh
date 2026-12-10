@@ -7,7 +7,7 @@ set -e
 W=${W:-/tmp/e2al47/chunks}; OUT=$1
 ls $W/c*.mp4 | grep -v part | sort | sed "s/^/file '/; s/$/'/" > $W/list.txt
 ffmpeg -v error -y -f concat -safe 0 -i $W/list.txt -i public/e2al047/mix.final.wav -map 0:v -map 1:a -c:v copy \
-  -af 'volume=0.8dB,aresample=192000,alimiter=limit=0.70:attack=0.5:release=40:level=disabled,aresample=48000' -c:a aac -b:a 320k \
+  -af 'lowpass=f=17500,volume=0.8dB,aresample=192000,alimiter=limit=0.68:attack=0.5:release=40:level=disabled,aresample=48000' -c:a aac -b:a 320k \
   -shortest -movflags +faststart "$OUT"
 echo "== format"; ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height,r_frame_rate -of compact "$OUT"
 echo "== loudness (muxed MP4)"; ffmpeg -nostats -i "$OUT" -map 0:a -af ebur128=peak=true -f null - 2>&1 | tail -12 | grep -E 'I:|LRA:|Peak'
