@@ -38,7 +38,8 @@ Last full memory checkpoint: 2026-11-29 (see `docs/e2a-video-memory/AUDIT.md`).
 6. **Content type → framework; CLARITY > FRAMEWORK.** Dynamic editing must improve tactical understanding, never obscure it.
 7. **Validate the basketball first**: canonical play file → generator → validator PASS → preview → edit → render.
 8. **AUDIO SYSTEM V2 (2026-12-10): one CONTINUOUS take (one paragraph, short tags), never insert silence to reach a length, validate with
-   `tools/e2a_narration_validator.py` (raw / processed / render). VISUAL SYSTEM V2: basket-up formations, Mobile-First camera (`v2_lib.mcam`).**
+   `tools/e2a_narration_validator.py` (raw / processed / render). **Then `tools/e2a_script_integrity.py` with REAL STT (Scribe on an uploaded
+   file): the TTS alignment is NOT proof of what was spoken (B V2 restarted its script unnoticed). Always STT the master's last 10 s.** VISUAL SYSTEM V2: basket-up formations, Mobile-First camera (`v2_lib.mcam`).**
    **One voice take per new video; re-edits reuse it.** Ask before any paid generation unless the owner already approved
    credits for that video. Quote with `estimate_only` first (v3/v4 tags add cost).
 9. Videos in **English**; talk to the owner in **Spanish**. No AI labels unless required (owner).
