@@ -20,13 +20,15 @@ SR = 48000
 RAW = os.path.join(T, 'public/e2al036/take-raw.mp3')
 OUT = os.path.join(T, 'public/e2al036/voice.wav')
 LEAD = 2.8          # intro card before the first word
-TAIL = 3.4          # end card after "More than a game."
+TAIL = 3.0          # end card after "More than a game."
 # extra silence (s) AFTER script line index k (see script.json): the picture keeps playing while the narrator waits
-PAUSES = {0: 0.6, 3: 0.6, 5: 0.6, 9: 0.6, 10: 0.4, 13: 0.6, 14: 0.4, 15: 0.4, 18: 0.6, 19: 0.6, 20: 0.4, 23: 1.0, 24: 0.4, 26: 0.8,
-          27: 0.8, 28: 1.0, 29: 0.4, 32: 1.2, 33: 0.4, 34: 0.4, 37: 0.6, 38: 1.2, 39: 0.8, 47: 0.4, 50: 4.6, 51: 6.0, 52: 6.0, 53: 1.0}
+PAUSES = {0: 0.6, 3: 0.4, 5: 0.4, 9: 0.4, 10: 0.4, 13: 0.4, 14: 0.4, 15: 0.4, 18: 0.4, 19: 0.4, 20: 0.4, 23: 0.5, 24: 0.4, 26: 0.5,
+          27: 0.5, 28: 0.5, 29: 0.4, 32: 0.6, 33: 0.4, 34: 0.4, 37: 0.4, 38: 0.6, 39: 0.5, 47: 0.4,
+          # chapter 10: each possession = game speed, then the tactical replay; the line plays over the live run
+          50: 1.2, 51: 7.1, 52: 7.3, 53: 7.6}
 # extra silence INSIDE a line, after the given word: the incorrect clip plays out before the correction
-MID = {(41, 'corner.'): 0.7, (42, 'early.'): 0.7, (43, 'pass.'): 0.7, (44, 'teammates.'): 0.7, (45, 'outlet.'): 0.7,
-       (46, 'pass.'): 0.7, (47, 'line.'): 0.7, (48, 'shot.'): 0.7}
+MID = {(41, 'corner.'): 0.45, (42, 'early.'): 0.45, (43, 'pass.'): 0.45, (44, 'teammates.'): 0.45, (45, 'outlet.'): 0.45,
+       (46, 'pass.'): 0.45, (47, 'line.'): 0.45, (48, 'shot.'): 0.45}
 norm = lambda s: re.sub('[^a-z0-9]', '', s.lower())
 
 
