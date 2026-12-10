@@ -1,0 +1,178 @@
+{
+ "A": {
+  "file": "tactical/episodes/bsdive23/build/master-nocta-A.mp4",
+  "frames": 1359,
+  "bad_frames": 0,
+  "bad_list": [],
+  "frozen": [
+   {
+    "span": [
+     22.9333,
+     24.1833
+    ],
+    "n": 36,
+    "diff_mean": 2.626,
+    "diff_p99": 4.941,
+    "diff_max": 4.945,
+    "blinks": 0,
+    "blink_frames": [],
+    "dips": []
+   }
+  ],
+  "shots": [
+   {
+    "shot": "open",
+    "gold_mean": 19254.5,
+    "gold_jitter_mean": 0.0142,
+    "gold_jitter_p99": 0.0458,
+    "gold_jitter_max": 0.1292
+   },
+   {
+    "shot": "setup",
+    "gold_mean": 14845.5,
+    "gold_jitter_mean": 0.0055,
+    "gold_jitter_p99": 0.0424,
+    "gold_jitter_max": 0.0466
+   },
+   {
+    "shot": "loop",
+    "gold_mean": 10633.5,
+    "gold_jitter_mean": 0.0155,
+    "gold_jitter_p99": 0.0501,
+    "gold_jitter_max": 0.0546
+   },
+   {
+    "shot": "base",
+    "gold_mean": 14316.8,
+    "gold_jitter_mean": 0.041,
+    "gold_jitter_p99": 0.7283,
+    "gold_jitter_max": 1.1379
+   },
+   {
+    "shot": "gap",
+    "gold_mean": 8974.4,
+    "gold_jitter_mean": 0.0145,
+    "gold_jitter_p99": 0.0483,
+    "gold_jitter_max": 0.0533
+   },
+   {
+    "shot": "step",
+    "gold_mean": 6125.6,
+    "gold_jitter_mean": 0.0243,
+    "gold_jitter_p99": 0.0511,
+    "gold_jitter_max": 0.0524
+   },
+   {
+    "shot": "trig",
+    "gold_mean": 3508.9,
+    "gold_jitter_mean": 0.0698,
+    "gold_jitter_p99": 1.1613,
+    "gold_jitter_max": 1.5409
+   },
+   {
+    "shot": "dive",
+    "gold_mean": 4598.4,
+    "gold_jitter_mean": 0.0513,
+    "gold_jitter_p99": 0.5731,
+    "gold_jitter_max": 0.6459
+   },
+   {
+    "shot": "pass",
+    "gold_mean": 6282.5,
+    "gold_jitter_mean": 0.0173,
+    "gold_jitter_p99": 0.0509,
+    "gold_jitter_max": 0.0537
+   },
+   {
+    "shot": "timing",
+    "gold_mean": 10426.0,
+    "gold_jitter_mean": 0.0307,
+    "gold_jitter_p99": 0.4578,
+    "gold_jitter_max": 1.3801
+   },
+   {
+    "shot": "wait",
+    "gold_mean": 8412.4,
+    "gold_jitter_mean": 0.0127,
+    "gold_jitter_p99": 0.0514,
+    "gold_jitter_max": 0.0769
+   },
+   {
+    "shot": "close",
+    "gold_mean": 8615.2,
+    "gold_jitter_mean": 0.0588,
+    "gold_jitter_p99": 1.1132,
+    "gold_jitter_max": 1.3593
+   },
+   {
+    "shot": "iq",
+    "gold_mean": 1025.9,
+    "gold_jitter_mean": 0.0239,
+    "gold_jitter_p99": 0.5783,
+    "gold_jitter_max": 0.8464
+   }
+  ],
+  "cuts": [
+   {
+    "t": 7.3333,
+    "frame": 220,
+    "diff": 0.541
+   },
+   {
+    "t": 10.9,
+    "frame": 327,
+    "diff": 0.931
+   },
+   {
+    "t": 13.9,
+    "frame": 417,
+    "diff": 1.431
+   },
+   {
+    "t": 16.7333,
+    "frame": 502,
+    "diff": 0.612
+   },
+   {
+    "t": 20.3,
+    "frame": 609,
+    "diff": 1.675
+   },
+   {
+    "t": 22.6333,
+    "frame": 679,
+    "diff": 1.657
+   },
+   {
+    "t": 24.2333,
+    "frame": 727,
+    "diff": 36.055
+   },
+   {
+    "t": 26.5667,
+    "frame": 797,
+    "diff": 1.741
+   },
+   {
+    "t": 30.4333,
+    "frame": 913,
+    "diff": 1.275
+   },
+   {
+    "t": 33.8333,
+    "frame": 1015,
+    "diff": 1.008
+   },
+   {
+    "t": 37.8667,
+    "frame": 1136,
+    "diff": 1.49
+   },
+   {
+    "t": 41.1667,
+    "frame": 1235,
+    "diff": 1.566
+   }
+  ]
+ }
+}

@@ -1,0 +1,795 @@
+{
+ "passed": 81,
+ "warnings": 2,
+ "failed": 0,
+ "verdict": "PASS",
+ "rows": [
+  {
+   "section": "ROLL PHYSICS",
+   "check": "10 players tracked for the whole play",
+   "status": "PASS",
+   "value": "1153 frames, 9.60 s"
+  },
+  {
+   "section": "ROLL PHYSICS",
+   "check": "everyone in bounds (centre >= 0.15 m inside the lines)",
+   "status": "PASS",
+   "value": "ok"
+  },
+  {
+   "section": "ROLL PHYSICS",
+   "check": "top speed <= 7.5 m/s",
+   "status": "PASS",
+   "value": "max 5.12 m/s (X5 at +4.41 s)"
+  },
+  {
+   "section": "ROLL PHYSICS",
+   "check": "acceleration <= 20.0 m/s^2",
+   "status": "WARN",
+   "value": "max 14.8 m/s^2 (O1 at +2.83 s)"
+  },
+  {
+   "section": "ROLL PHYSICS",
+   "check": "no bodies overlap (>= 0.5 m centre to centre)",
+   "status": "PASS",
+   "value": "min 0.86 m (O5-X1 at +1.73 s)"
+  },
+  {
+   "section": "ROLL PHYSICS",
+   "check": "ball 3D speed <= 16 m/s frame to frame (no teleports)",
+   "status": "PASS",
+   "value": "max 15.6 m/s"
+  },
+  {
+   "section": "ROLL PHYSICS",
+   "check": "ball always in a hand or in flight until the finish",
+   "status": "PASS",
+   "value": "0 orphan frames"
+  },
+  {
+   "section": "ROLL PASS",
+   "check": "pass O1->O5 (bounce) clears every reach envelope (OPEN)",
+   "status": "PASS",
+   "value": "OPEN: closest X5 0.87 m at +3.83 s (ball z 1.04)"
+  },
+  {
+   "section": "ROLL PASS",
+   "check": "pass O1->O5 never passes through a body",
+   "status": "PASS",
+   "value": "ok"
+  },
+  {
+   "section": "ROLL PASS",
+   "check": "pass O1->O5 speed 6-14 m/s",
+   "status": "PASS",
+   "value": "12.1 m/s over 5.08 m"
+  },
+  {
+   "section": "ROLL HORNS",
+   "check": "O1 central slot above the arc (|x| <= 1.0, outside 6.75 m)",
+   "status": "PASS",
+   "value": "O1 (0, 9.3)"
+  },
+  {
+   "section": "ROLL HORNS",
+   "check": "O4 LEFT elbow, O5 RIGHT elbow (|x| 2.0-2.9, y 5.4-6.2)",
+   "status": "PASS",
+   "value": "O4 (-2.45, 5.8), O5 (2.45, 5.8)"
+  },
+  {
+   "section": "ROLL HORNS",
+   "check": "O2 weak-side LEFT corner three, O3 strong-side RIGHT corner three",
+   "status": "PASS",
+   "value": "O2 (-6.95, 1), O3 (6.95, 1)"
+  },
+  {
+   "section": "ROLL HORNS",
+   "check": "every defender starts between his man and the rim (closer to the hoop than his man)",
+   "status": "PASS",
+   "value": "X1 6.8<7.7, X2 4.4<7.0, X3 6.0<7.0, X4 4.0<4.9, X5 4.0<4.9"
+  },
+  {
+   "section": "ROLL HORNS",
+   "check": "X2 = the LOW MAN: sagged off O2 (1.5-3.5 m) toward the lane on the split line",
+   "status": "PASS",
+   "value": "X2-O2 2.95 m"
+  },
+  {
+   "section": "ROLL HORNS",
+   "check": "nobody moves during the set (<= 0.05 m before the action)",
+   "status": "PASS",
+   "value": "max 0.000 m (X5)"
+  },
+  {
+   "section": "ROLL SCREEN",
+   "check": "O5's screen is stationary (legal) from set to roll",
+   "status": "PASS",
+   "value": "max speed 0.000 m/s (1.75-2.60 s)"
+  },
+  {
+   "section": "ROLL SCREEN",
+   "check": "O5 screens X1 (X1 within 1.2 m and the nearest defender except X5, O5's own man who shows)",
+   "status": "PASS",
+   "value": "min 0.86 m"
+  },
+  {
+   "section": "ROLL SCREEN",
+   "check": "screen on X1's RIGHT hip (O5 right of X1, within 0.4 m in depth)",
+   "status": "PASS",
+   "value": "O5 0.50,8.35 / X1 -0.35,8.45"
+  },
+  {
+   "section": "ROLL SCREEN",
+   "check": "O1 attacks over the screen to the RIGHT (from x < 0 to x > 3, passing above the screener)",
+   "status": "PASS",
+   "value": "O1 -0.50 -> 3.55"
+  },
+  {
+   "section": "ROLL SCREEN",
+   "check": "O1 never closer than 0.7 m to his screener (uses the screen, no collision)",
+   "status": "PASS",
+   "value": "min 1.19 m"
+  },
+  {
+   "section": "ROLL SCREEN",
+   "check": "X1 goes OVER the top and TRAILS (behind O1: farther from the rim, 0.8-2.6 m away)",
+   "status": "PASS",
+   "value": "X1-O1 1.80-2.23 m"
+  },
+  {
+   "section": "ROLL SCREEN",
+   "check": "X5 shows high to contain O1 (>= 6.0 m from the rim, in O1's path) when O1 turns the corner",
+   "status": "PASS",
+   "value": "X5 7.30 m from the rim"
+  },
+  {
+   "section": "ROLL SCREEN",
+   "check": "O5 rolls (moves toward the rim, X5 still higher than him)",
+   "status": "PASS",
+   "value": "O5 5.47 m, X5 y 8.70 > O5 y 6.98"
+  },
+  {
+   "section": "ROLL SCREEN",
+   "check": "O4 lifts to the left wing behind the arc and takes X4 with him (X4 <= 1.4 m from O4, >= 4 m from the roll)",
+   "status": "PASS",
+   "value": "O4 (-4.64,7.46), X4-O4 1.17, X4-O5 4.60"
+  },
+  {
+   "section": "ROLL SCREEN",
+   "check": "X3 stays attached to the strong-side corner (<= 1.8 m from O3 until the finish)",
+   "status": "PASS",
+   "value": "max 1.66 m"
+  },
+  {
+   "section": "ROLL SCREEN",
+   "check": "O2 and O3 keep the corners (spacing) until the decision is made",
+   "status": "PASS",
+   "value": "ok"
+  },
+  {
+   "section": "ROLL DECISION",
+   "check": "X2 reacts to the ROLL (first move >= 0.15 s after the roll starts, not before)",
+   "status": "PASS",
+   "value": "roll +2.60, X2 3.04 s"
+  },
+  {
+   "section": "ROLL DECISION",
+   "check": "READ A: X2 STAYS home (<= 2.0 m from O2 from 1.1 s after the decision to the catch)",
+   "status": "PASS",
+   "value": "max X2-O2 1.77 m"
+  },
+  {
+   "section": "ROLL DECISION",
+   "check": "READ A: nobody tags the roll (nearest defender to O5 >= 1.3 m at release and catch)",
+   "status": "PASS",
+   "value": "rel X5 3.44 m, catch X5 3.84 m"
+  },
+  {
+   "section": "ROLL DECISION",
+   "check": "READ A: O5 catches IN MOTION (>= 1.5 m/s), below the free-throw line, closer to the rim than X5",
+   "status": "PASS",
+   "value": "3.15 m/s at (0.61,3.48)"
+  },
+  {
+   "section": "ROLL DECISION",
+   "check": "READ A: layup released <= 1.5 m from the hoop, nearest defender >= 1.0 m (real window, not automatic)",
+   "status": "PASS",
+   "value": "1.24 m, X5 2.50 m"
+  },
+  {
+   "section": "ROLL DECISION",
+   "check": "defenders do not freeze for the finish (X2, X5 move >= 0.5 m after the pass)",
+   "status": "PASS",
+   "value": "X1 0.53, X2 3.16, X3 1.54, X4 1.35, X5 4.76"
+  },
+  {
+   "section": "ROLL DEFENSE",
+   "check": "X1: every movement onset follows a declared basketball cause by >= 0.15 s",
+   "status": "PASS",
+   "value": "+0.35s <- O1 jabs left: X1 mirrors him; +2.17s <- O1 uses the screen to the right: X1 figh; +4.17s <- the ball leaves O1 (pocket pass): X1 sto"
+  },
+  {
+   "section": "ROLL DEFENSE",
+   "check": "X2: every movement onset follows a declared basketball cause by >= 0.15 s",
+   "status": "PASS",
+   "value": "+3.04s <- O5 starts the roll: X2 must decide (stay; +4.57s <- O5 catches at the rim: X2 rotates late"
+  },
+  {
+   "section": "ROLL DEFENSE",
+   "check": "X3: every movement onset follows a declared basketball cause by >= 0.15 s",
+   "status": "PASS",
+   "value": "+2.37s <- O1 drives to his side: X3 shades a step ; +4.54s <- O5 catches at the rim: X3 sinks late"
+  },
+  {
+   "section": "ROLL DEFENSE",
+   "check": "X4: every movement onset follows a declared basketball cause by >= 0.15 s",
+   "status": "PASS",
+   "value": "+2.27s <- O4 lifts to the left wing: X4 goes with ; +4.55s <- O5 catches at the rim: X4 sinks late"
+  },
+  {
+   "section": "ROLL DEFENSE",
+   "check": "X5: every movement onset follows a declared basketball cause by >= 0.15 s",
+   "status": "PASS",
+   "value": "+0.45s <- O5 walks up to screen: X5 follows him up; +3.67s <- O5 rolls behind him: X5 has to recover f"
+  },
+  {
+   "section": "ROLL GRAPHICS",
+   "check": "the corner is never open in read A (X2 stays)",
+   "status": "PASS",
+   "value": "[[5.333, 7.6]]"
+  },
+  {
+   "section": "CORNER PHYSICS",
+   "check": "10 players tracked for the whole play",
+   "status": "PASS",
+   "value": "1153 frames, 9.60 s"
+  },
+  {
+   "section": "CORNER PHYSICS",
+   "check": "everyone in bounds (centre >= 0.15 m inside the lines)",
+   "status": "PASS",
+   "value": "ok"
+  },
+  {
+   "section": "CORNER PHYSICS",
+   "check": "top speed <= 7.5 m/s",
+   "status": "PASS",
+   "value": "max 5.12 m/s (X2 at +5.20 s)"
+  },
+  {
+   "section": "CORNER PHYSICS",
+   "check": "acceleration <= 20.0 m/s^2",
+   "status": "WARN",
+   "value": "max 14.8 m/s^2 (O1 at +2.83 s)"
+  },
+  {
+   "section": "CORNER PHYSICS",
+   "check": "no bodies overlap (>= 0.5 m centre to centre)",
+   "status": "PASS",
+   "value": "min 0.86 m (O5-X1 at +1.73 s)"
+  },
+  {
+   "section": "CORNER PHYSICS",
+   "check": "ball 3D speed <= 16 m/s frame to frame (no teleports)",
+   "status": "PASS",
+   "value": "max 13.6 m/s"
+  },
+  {
+   "section": "CORNER PHYSICS",
+   "check": "ball always in a hand or in flight until the finish",
+   "status": "PASS",
+   "value": "0 orphan frames"
+  },
+  {
+   "section": "CORNER PASS",
+   "check": "pass O1->O2 (overhead) clears every reach envelope (OPEN)",
+   "status": "PASS",
+   "value": "OPEN: closest X2 0.65 m at +4.57 s (ball z 3.38)"
+  },
+  {
+   "section": "CORNER PASS",
+   "check": "pass O1->O2 never passes through a body",
+   "status": "PASS",
+   "value": "ok"
+  },
+  {
+   "section": "CORNER PASS",
+   "check": "pass O1->O2 speed 6-14 m/s",
+   "status": "PASS",
+   "value": "12.1 m/s over 12.06 m"
+  },
+  {
+   "section": "CORNER HORNS",
+   "check": "O1 central slot above the arc (|x| <= 1.0, outside 6.75 m)",
+   "status": "PASS",
+   "value": "O1 (0, 9.3)"
+  },
+  {
+   "section": "CORNER HORNS",
+   "check": "O4 LEFT elbow, O5 RIGHT elbow (|x| 2.0-2.9, y 5.4-6.2)",
+   "status": "PASS",
+   "value": "O4 (-2.45, 5.8), O5 (2.45, 5.8)"
+  },
+  {
+   "section": "CORNER HORNS",
+   "check": "O2 weak-side LEFT corner three, O3 strong-side RIGHT corner three",
+   "status": "PASS",
+   "value": "O2 (-6.95, 1), O3 (6.95, 1)"
+  },
+  {
+   "section": "CORNER HORNS",
+   "check": "every defender starts between his man and the rim (closer to the hoop than his man)",
+   "status": "PASS",
+   "value": "X1 6.8<7.7, X2 4.4<7.0, X3 6.0<7.0, X4 4.0<4.9, X5 4.0<4.9"
+  },
+  {
+   "section": "CORNER HORNS",
+   "check": "X2 = the LOW MAN: sagged off O2 (1.5-3.5 m) toward the lane on the split line",
+   "status": "PASS",
+   "value": "X2-O2 2.95 m"
+  },
+  {
+   "section": "CORNER HORNS",
+   "check": "nobody moves during the set (<= 0.05 m before the action)",
+   "status": "PASS",
+   "value": "max 0.000 m (X5)"
+  },
+  {
+   "section": "CORNER SCREEN",
+   "check": "O5's screen is stationary (legal) from set to roll",
+   "status": "PASS",
+   "value": "max speed 0.000 m/s (1.75-2.60 s)"
+  },
+  {
+   "section": "CORNER SCREEN",
+   "check": "O5 screens X1 (X1 within 1.2 m and the nearest defender except X5, O5's own man who shows)",
+   "status": "PASS",
+   "value": "min 0.86 m"
+  },
+  {
+   "section": "CORNER SCREEN",
+   "check": "screen on X1's RIGHT hip (O5 right of X1, within 0.4 m in depth)",
+   "status": "PASS",
+   "value": "O5 0.50,8.35 / X1 -0.35,8.45"
+  },
+  {
+   "section": "CORNER SCREEN",
+   "check": "O1 attacks over the screen to the RIGHT (from x < 0 to x > 3, passing above the screener)",
+   "status": "PASS",
+   "value": "O1 -0.50 -> 3.55"
+  },
+  {
+   "section": "CORNER SCREEN",
+   "check": "O1 never closer than 0.7 m to his screener (uses the screen, no collision)",
+   "status": "PASS",
+   "value": "min 1.19 m"
+  },
+  {
+   "section": "CORNER SCREEN",
+   "check": "X1 goes OVER the top and TRAILS (behind O1: farther from the rim, 0.8-2.6 m away)",
+   "status": "PASS",
+   "value": "X1-O1 1.80-2.23 m"
+  },
+  {
+   "section": "CORNER SCREEN",
+   "check": "X5 shows high to contain O1 (>= 6.0 m from the rim, in O1's path) when O1 turns the corner",
+   "status": "PASS",
+   "value": "X5 7.30 m from the rim"
+  },
+  {
+   "section": "CORNER SCREEN",
+   "check": "O5 rolls (moves toward the rim, X5 still higher than him)",
+   "status": "PASS",
+   "value": "O5 5.47 m, X5 y 8.70 > O5 y 6.98"
+  },
+  {
+   "section": "CORNER SCREEN",
+   "check": "O4 lifts to the left wing behind the arc and takes X4 with him (X4 <= 1.4 m from O4, >= 4 m from the roll)",
+   "status": "PASS",
+   "value": "O4 (-4.64,7.46), X4-O4 1.17, X4-O5 4.60"
+  },
+  {
+   "section": "CORNER SCREEN",
+   "check": "X3 stays attached to the strong-side corner (<= 1.8 m from O3 until the finish)",
+   "status": "PASS",
+   "value": "max 1.52 m"
+  },
+  {
+   "section": "CORNER SCREEN",
+   "check": "O2 and O3 keep the corners (spacing) until the decision is made",
+   "status": "PASS",
+   "value": "ok"
+  },
+  {
+   "section": "CORNER DECISION",
+   "check": "X2 reacts to the ROLL (first move >= 0.15 s after the roll starts, not before)",
+   "status": "PASS",
+   "value": "roll +2.60, X2 2.92 s"
+  },
+  {
+   "section": "CORNER DECISION",
+   "check": "READ B: X2 has LEFT the corner before the pass (>= 4.0 m from O2 at release)",
+   "status": "PASS",
+   "value": "X2-O2 6.42 m"
+  },
+  {
+   "section": "CORNER DECISION",
+   "check": "READ B: X2 is TAGGING the roll at the release (<= 2.2 m from O5, between O5 and the rim side)",
+   "status": "PASS",
+   "value": "X2-O5 2.14 m"
+  },
+  {
+   "section": "CORNER DECISION",
+   "check": "READ B: O1 releases only after X2 has visibly committed (>= 0.6 s after his first step)",
+   "status": "PASS",
+   "value": "X2 +2.92, release +4.05"
+  },
+  {
+   "section": "CORNER DECISION",
+   "check": "READ B: O2 catches behind the corner three line (|x| > 6.6, y < 3.0)",
+   "status": "PASS",
+   "value": "O2 (-6.95,1.00)"
+  },
+  {
+   "section": "CORNER DECISION",
+   "check": "READ B: catch-and-shoot before the closeout lands (nearest defender >= 1.2 m at release, X2 still running)",
+   "status": "PASS",
+   "value": "X2 1.99 m, X2 3.24 m/s"
+  },
+  {
+   "section": "CORNER DECISION",
+   "check": "READ B: shot is a real catch-and-shoot (release >= 0.55 s after the catch)",
+   "status": "PASS",
+   "value": "0.60 s"
+  },
+  {
+   "section": "CORNER DECISION",
+   "check": "READ B: X2 closes out (moves >= 3 m toward O2 after the pass)",
+   "status": "PASS",
+   "value": "5.24 m"
+  },
+  {
+   "section": "CORNER DECISION",
+   "check": "defenders do not freeze for the finish (X2, X5 move >= 0.5 m after the pass)",
+   "status": "PASS",
+   "value": "X1 0.51, X2 5.43, X3 0.00, X4 0.42, X5 3.10"
+  },
+  {
+   "section": "CORNER DEFENSE",
+   "check": "X1: every movement onset follows a declared basketball cause by >= 0.15 s",
+   "status": "PASS",
+   "value": "+0.35s <- O1 jabs left: X1 mirrors him; +2.17s <- O1 uses the screen to the right: X1 figh; +4.42s <- the ball leaves O1 (skip): X1 stops and "
+  },
+  {
+   "section": "CORNER DEFENSE",
+   "check": "X2: every movement onset follows a declared basketball cause by >= 0.15 s",
+   "status": "PASS",
+   "value": "+2.92s <- O5 starts the roll: X2 must decide (stay; +4.47s <- O5 catches at the rim: X2 rotates late"
+  },
+  {
+   "section": "CORNER DEFENSE",
+   "check": "X3: every movement onset follows a declared basketball cause by >= 0.15 s",
+   "status": "PASS",
+   "value": "+2.37s <- O1 drives to his side: X3 shades a step "
+  },
+  {
+   "section": "CORNER DEFENSE",
+   "check": "X4: every movement onset follows a declared basketball cause by >= 0.15 s",
+   "status": "PASS",
+   "value": "+2.27s <- O4 lifts to the left wing: X4 goes with ; +4.49s <- O5 catches at the rim: X4 sinks late"
+  },
+  {
+   "section": "CORNER DEFENSE",
+   "check": "X5: every movement onset follows a declared basketball cause by >= 0.15 s",
+   "status": "PASS",
+   "value": "+0.45s <- O5 walks up to screen: X5 follows him up; +4.08s <- O5 rolls behind him: X5 has to recover f"
+  },
+  {
+   "section": "CORNER GRAPHICS",
+   "check": "the corner is measured OPEN only AFTER X2 has left it (no premature reveal)",
+   "status": "PASS",
+   "value": "X2 left 3.167, corner open 3.342"
+  },
+  {
+   "section": "BRANCH REPLAY",
+   "check": "both reads are the SAME play until the decision (every player and the ball within 1 mm)",
+   "status": "PASS",
+   "value": "max diff 0.00 mm (O5 at +2.74)"
+  },
+  {
+   "section": "BRANCH REPLAY",
+   "check": "the first visible difference is the LOW MAN's choice (X2 diverges first, after the decision)",
+   "status": "PASS",
+   "value": "X2 differs > 0.25 m from 3.06 s"
+  }
+ ],
+ "branches": {
+  "roll": {
+   "lanes": {
+    "O1->O5": {
+     "state": "OPEN",
+     "closest": "X5",
+     "clearance_m": 0.867,
+     "at_owner_s": 3.825,
+     "ball_z": 1.04
+    }
+   },
+   "truth_windows_owner_s": {
+    "horns_set": [
+     [
+      -2.0,
+      0.008
+     ]
+    ],
+    "screen_set": [
+     [
+      1.75,
+      2.608
+     ]
+    ],
+    "x1_trails": [
+     [
+      2.9,
+      3.9
+     ]
+    ],
+    "x5_high": [
+     [
+      1.217,
+      4.225
+     ]
+    ],
+    "o5_rolling": [
+     [
+      2.9,
+      4.558
+     ]
+    ],
+    "x2_home": [
+     [
+      -2.0,
+      3.275
+     ],
+     [
+      3.55,
+      4.733
+     ],
+     [
+      4.975,
+      5.117
+     ]
+    ],
+    "x2_stays": [
+     [
+      3.55,
+      4.733
+     ]
+    ],
+    "x2_left_corner": [
+     [
+      5.175,
+      7.6
+     ]
+    ],
+    "x2_tag": [],
+    "corner_open": [
+     [
+      5.333,
+      7.6
+     ]
+    ],
+    "roll_window": [
+     [
+      3.583,
+      7.6
+     ]
+    ]
+   },
+   "defensive_audit": {
+    "X1": [
+     {
+      "onset": 0.35,
+      "cause": "O1 jabs left: X1 mirrors him"
+     },
+     {
+      "onset": 2.167,
+      "cause": "O1 uses the screen to the right: X1 fights OVER the top and trails"
+     },
+     {
+      "onset": 4.167,
+      "cause": "the ball leaves O1 (pocket pass): X1 stops and sinks"
+     }
+    ],
+    "X2": [
+     {
+      "onset": 3.042,
+      "cause": "O5 starts the roll: X2 must decide (stay with O2 or tag the roller)"
+     },
+     {
+      "onset": 4.567,
+      "cause": "O5 catches at the rim: X2 rotates late"
+     }
+    ],
+    "X3": [
+     {
+      "onset": 2.367,
+      "cause": "O1 drives to his side: X3 shades a step toward the ball, still attached to O3"
+     },
+     {
+      "onset": 4.542,
+      "cause": "O5 catches at the rim: X3 sinks late"
+     }
+    ],
+    "X4": [
+     {
+      "onset": 2.275,
+      "cause": "O4 lifts to the left wing: X4 goes with him (cannot help on the roll)"
+     },
+     {
+      "onset": 4.55,
+      "cause": "O5 catches at the rim: X4 sinks late"
+     }
+    ],
+    "X5": [
+     {
+      "onset": 0.45,
+      "cause": "O5 walks up to screen: X5 follows him up and shows (hedges) in O1's path to contain the drive"
+     },
+     {
+      "onset": 3.675,
+      "cause": "O5 rolls behind him: X5 has to recover from the hedge (late)"
+     }
+    ]
+   },
+   "x2_first_move": 3.0416999999999996
+  },
+  "corner": {
+   "lanes": {
+    "O1->O2": {
+     "state": "OPEN",
+     "closest": "X2",
+     "clearance_m": 0.651,
+     "at_owner_s": 4.567,
+     "ball_z": 3.38
+    }
+   },
+   "truth_windows_owner_s": {
+    "horns_set": [
+     [
+      -2.0,
+      0.008
+     ]
+    ],
+    "screen_set": [
+     [
+      1.75,
+      2.608
+     ]
+    ],
+    "x1_trails": [
+     [
+      2.9,
+      3.9
+     ]
+    ],
+    "x5_high": [
+     [
+      1.217,
+      4.642
+     ]
+    ],
+    "o5_rolling": [
+     [
+      2.9,
+      4.283
+     ]
+    ],
+    "x2_home": [
+     [
+      -2.0,
+      3.125
+     ],
+     [
+      5.35,
+      5.483
+     ],
+     [
+      5.65,
+      7.6
+     ]
+    ],
+    "x2_stays": [
+     [
+      5.65,
+      7.6
+     ]
+    ],
+    "x2_left_corner": [
+     [
+      3.167,
+      5.325
+     ]
+    ],
+    "x2_tag": [
+     [
+      3.967,
+      4.783
+     ]
+    ],
+    "corner_open": [
+     [
+      3.342,
+      5.2
+     ]
+    ],
+    "roll_window": [
+     [
+      3.583,
+      7.6
+     ]
+    ]
+   },
+   "defensive_audit": {
+    "X1": [
+     {
+      "onset": 0.35,
+      "cause": "O1 jabs left: X1 mirrors him"
+     },
+     {
+      "onset": 2.167,
+      "cause": "O1 uses the screen to the right: X1 fights OVER the top and trails"
+     },
+     {
+      "onset": 4.417,
+      "cause": "the ball leaves O1 (skip): X1 stops and sinks"
+     }
+    ],
+    "X2": [
+     {
+      "onset": 2.917,
+      "cause": "O5 starts the roll: X2 must decide (stay with O2 or tag the roller)"
+     },
+     {
+      "onset": 4.467,
+      "cause": "O5 catches at the rim: X2 rotates late"
+     }
+    ],
+    "X3": [
+     {
+      "onset": 2.367,
+      "cause": "O1 drives to his side: X3 shades a step toward the ball, still attached to O3"
+     }
+    ],
+    "X4": [
+     {
+      "onset": 2.275,
+      "cause": "O4 lifts to the left wing: X4 goes with him (cannot help on the roll)"
+     },
+     {
+      "onset": 4.492,
+      "cause": "O5 catches at the rim: X4 sinks late"
+     }
+    ],
+    "X5": [
+     {
+      "onset": 0.45,
+      "cause": "O5 walks up to screen: X5 follows him up and shows (hedges) in O1's path to contain the drive"
+     },
+     {
+      "onset": 4.075,
+      "cause": "O5 rolls behind him: X5 has to recover from the hedge (late)"
+     }
+    ]
+   },
+   "x2_first_move": 2.9166999999999996
+  }
+ },
+ "divergence_owner_s": 3.0583,
+ "decision_owner_s": 2.75,
+ "limits": {
+  "speed_max": 7.5,
+  "accel_max": 20.0,
+  "min_gap": 0.5,
+  "reaction_min_s": 0.15
+ }
+}

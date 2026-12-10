@@ -17,6 +17,8 @@ import {Scene3D} from './Scene';
 import type {AthleteRenderer} from './realism-v3/index.ts';
 import type {FaceCfg} from './Scene';
 import {choosePin, placePin} from './pinPlace';
+import type {SnapshotItem} from './snapshot2d';
+import {Snapshot2D} from './snapshot2d';
 import {FocusVignette, FreezeFrame, KineticTitle, Logo, OfferCounter, PinLabel, PremiumSubtitles, RewindTag, Stamp, StepBadge, StepCounter, TacticalHUD, sceneFx} from './screen3d';
 import {Flash} from '../pro/fx';
 import {ClockDuel, Count3, FoulTrack, LeagueTag, VsTitle} from './leagues';
@@ -669,6 +671,8 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
             return <ArcKey key={i} rows={s.rows} age={s.age} dur={s.dur} y={s.y} />;
           case 'flash':
             return <Flash key={i} age={s.age} color={s.color} strength={s.strength ?? 0.35} />;
+          case 'snapshot':
+            return <Snapshot2D key={i} s={s} age={s.age} dur={s.dur} />;
           case 'stepCount': {
             const cs = countedSteps(play, s.player).slice(0, s.labels.length);
             const g = (play as unknown as {choreo: Record<string, {ev: {gather: number}}>}).choreo[s.player].ev.gather;
