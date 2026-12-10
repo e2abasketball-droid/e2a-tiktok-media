@@ -1,0 +1,1892 @@
+{
+ "id": "l1304-reject",
+ "title": "E2A Learn the European Way · Unit 05 · L13.04 Rejecting the Screen (16:9 course video, not for publication)",
+ "fps": 30,
+ "voice": "tactical/l1304/voice.wav",
+ "preroll": 0.4,
+ "tail": 1.2,
+ "gaps": [
+  {
+   "after": "This is called rejecting the screen.",
+   "sec": 1.6,
+   "why": "title holds over the finished action"
+  },
+  {
+   "after": "the opposite side exposed.",
+   "sec": 1.2,
+   "why": "freeze: the open lane"
+  },
+  {
+   "after": "before the defender can recover.",
+   "sec": 0.9,
+   "why": "the drive finishes"
+  },
+  {
+   "after": "the situation,",
+   "sec": 0.6,
+   "why": "the roll plays out"
+  },
+  {
+   "after": "without interfering with the driving lane.",
+   "sec": 0.9,
+   "why": "outlet pass"
+  },
+  {
+   "after": "is only the beginning.",
+   "sec": 0.4,
+   "why": "the help structure"
+  },
+  {
+   "after": "can attack the rim.",
+   "sec": 1.0,
+   "why": "the layup"
+  },
+  {
+   "after": "a pass to an open teammate.",
+   "sec": 1.2,
+   "why": "the catch and the shot"
+  },
+  {
+   "after": "may be the better option.",
+   "sec": 3.2,
+   "why": "side-by-side comparison"
+  },
+  {
+   "after": "and read the help.",
+   "sec": 0.6,
+   "why": "steps on screen"
+  }
+ ],
+ "plays": {
+  "A": "l1304-r1",
+  "B": "l1304-r2",
+  "C": "l1304-r3",
+  "D": "l1304-r4"
+ },
+ "shots": [
+  {
+   "id": "s1_intro",
+   "name": "01 Introduction",
+   "at": 0,
+   "play": "A",
+   "remap": [
+    [
+     0,
+     0.0
+    ],
+    [
+     5.4,
+     5.4
+    ],
+    [
+     "@end",
+     5.4
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -1.6,
+       6.2,
+       0
+      ],
+      "dist": 14.5,
+      "pitch": 40,
+      "yaw": 0,
+      "fov": 38
+     }
+    },
+    {
+     "at": 5.4,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -1.6,
+       6.2,
+       0
+      ],
+      "dist": 13.5,
+      "pitch": 40,
+      "yaw": 3,
+      "fov": 38
+     },
+     "ease": "linear"
+    },
+    {
+     "at": "@end",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -1.6,
+       6.2,
+       0
+      ],
+      "dist": 13.1,
+      "pitch": 40,
+      "yaw": 4,
+      "fov": 38
+     },
+     "ease": "linear"
+    }
+   ],
+   "ov3": [],
+   "screen": [
+    {
+     "type": "scrim",
+     "opacity": 0.35,
+     "from": "This is called rejecting-0.3",
+     "to": "@end"
+    },
+    {
+     "type": "title",
+     "lines": [
+      "REJECTING THE SCREEN"
+     ],
+     "gold": [
+      0
+     ],
+     "from": "This is called rejecting-0.2",
+     "to": "@end",
+     "y": 380,
+     "size": 96,
+     "sub": "Read the defender. Attack the advantage."
+    },
+    {
+     "type": "chip",
+     "text": "L13.04 · BALL SCREENS & PICK-AND-ROLL READS",
+     "from": "This is called rejecting-0.2",
+     "to": "@end",
+     "align": "left",
+     "y": 60,
+     "size": 26,
+     "tone": "gold"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "id": "s2_read",
+   "name": "02 Reading the defender",
+   "at": "As the screener approaches-0.3",
+   "play": "A",
+   "remap": [
+    [
+     0,
+     0.3
+    ],
+    [
+     "the ball handler must read>",
+     "screen"
+    ],
+    [
+     "If the defender shifts",
+     1.72
+    ],
+    [
+     "shifts too early>",
+     1.98
+    ],
+    [
+     "@end",
+     1.98
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -1.8,
+       6.6,
+       0
+      ],
+      "dist": 12.5,
+      "pitch": 14,
+      "yaw": 0,
+      "fov": 40
+     }
+    },
+    {
+     "at": "shifts too early",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -1.8,
+       6.6,
+       0
+      ],
+      "dist": 12.5,
+      "pitch": 14,
+      "yaw": 0,
+      "fov": 40
+     }
+    },
+    {
+     "at": "turns their hips+0.3",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -2.45,
+       8.25,
+       0.6
+      ],
+      "dist": 6.0,
+      "pitch": 64,
+      "yaw": 10,
+      "fov": 36
+     },
+     "ease": "inOut"
+    },
+    {
+     "at": "they may leave-0.6",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -2.45,
+       8.25,
+       0.6
+      ],
+      "dist": 6.0,
+      "pitch": 64,
+      "yaw": 10,
+      "fov": 36
+     }
+    },
+    {
+     "at": "the opposite side exposed+0.2",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -1.8,
+       6.6,
+       0
+      ],
+      "dist": 12.0,
+      "pitch": 14,
+      "yaw": 0,
+      "fov": 40
+     },
+     "ease": "inOut"
+    },
+    {
+     "at": "@end",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -1.8,
+       6.6,
+       0
+      ],
+      "dist": 11.6,
+      "pitch": 14,
+      "yaw": 0,
+      "fov": 40
+     },
+     "ease": "linear"
+    }
+   ],
+   "ov3": [
+    {
+     "type": "screen",
+     "player": "O5",
+     "n": 1,
+     "facing": 0.0,
+     "from": "the screener approaches>",
+     "to": "If the defender shifts"
+    },
+    {
+     "type": "marker",
+     "player": "X1",
+     "team": "defense",
+     "from": "the ball handler must read",
+     "to": "they may leave"
+    },
+    {
+     "type": "legLoad",
+     "player": "X1",
+     "leg": "auto",
+     "from": "shifts too early",
+     "to": "turns their hips"
+    },
+    {
+     "type": "hipMark",
+     "player": "X1",
+     "from": "turns their hips",
+     "to": "they may leave"
+    },
+    {
+     "type": "openSpace",
+     "at": [
+      -3.75,
+      5.9
+     ],
+     "r": 1.0,
+     "rx": 2.4,
+     "angle": -1.35,
+     "from": "the opposite side exposed-0.4",
+     "to": "@end"
+    }
+   ],
+   "screen": [
+    {
+     "type": "freeze",
+     "label": "PAUSE",
+     "from": "shifts too early>",
+     "to": "@end"
+    },
+    {
+     "type": "chip",
+     "text": "EARLY ANTICIPATION",
+     "from": "shifts too early",
+     "to": "turns their hips-0.1",
+     "align": "left",
+     "y": 70,
+     "size": 34,
+     "tone": "red"
+    },
+    {
+     "type": "chip",
+     "text": "HIP POSITION",
+     "from": "turns their hips",
+     "to": "they may leave-0.1",
+     "align": "left",
+     "y": 70,
+     "size": 34,
+     "tone": "red"
+    },
+    {
+     "type": "chip",
+     "text": "OPEN DRIVING LANE",
+     "from": "the opposite side exposed-0.3",
+     "to": "@end",
+     "align": "left",
+     "y": 70,
+     "size": 34,
+     "tone": "gold"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "id": "s3_exec",
+   "name": "03 Execution, real speed",
+   "at": "The ball handler can sell-0.3",
+   "play": "A",
+   "remap": [
+    [
+     0,
+     0.9
+    ],
+    [
+     2.6,
+     3.5
+    ],
+    [
+     "@end",
+     3.5
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -2.55,
+       8.2,
+       0.7
+      ],
+      "dist": 7.2,
+      "pitch": 60,
+      "yaw": -12,
+      "fov": 38
+     }
+    },
+    {
+     "at": 1.4,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -2.55,
+       8.2,
+       0.7
+      ],
+      "dist": 7.2,
+      "pitch": 60,
+      "yaw": -12,
+      "fov": 38
+     }
+    },
+    {
+     "at": 2.6,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -2.6,
+       6.2,
+       0.6
+      ],
+      "dist": 8.6,
+      "pitch": 56,
+      "yaw": -14,
+      "fov": 38
+     },
+     "ease": "inOut"
+    },
+    {
+     "at": "@end",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -2.6,
+       6.2,
+       0.6
+      ],
+      "dist": 8.2,
+      "pitch": 56,
+      "yaw": -14,
+      "fov": 38
+     },
+     "ease": "linear"
+    }
+   ],
+   "ov3": [],
+   "screen": [
+    {
+     "type": "chip",
+     "text": "REAL SPEED",
+     "from": 0.15,
+     "to": "@end",
+     "align": "right",
+     "y": 60,
+     "size": 26,
+     "tone": "gold"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "id": "s3b_slow",
+   "name": "03b Execution, slow replay",
+   "at": "with their eyes-0.2",
+   "play": "A",
+   "remap": [
+    [
+     0,
+     1.05
+    ],
+    [
+     "controlled dribble>",
+     2.05
+    ],
+    [
+     "Then, with a sharp",
+     2.08
+    ],
+    [
+     "direction and pace>",
+     2.6
+    ],
+    [
+     "they attack the open lane",
+     2.62
+    ],
+    [
+     "before the defender can recover>",
+     3.35
+    ],
+    [
+     "@end",
+     3.45
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -2.55,
+       8.2,
+       0.7
+      ],
+      "dist": 7.2,
+      "pitch": 60,
+      "yaw": -12,
+      "fov": 38
+     }
+    },
+    {
+     "at": "direction and pace>",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -2.55,
+       8.2,
+       0.7
+      ],
+      "dist": 7.2,
+      "pitch": 60,
+      "yaw": -12,
+      "fov": 38
+     }
+    },
+    {
+     "at": "they attack the open lane+0.3",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -2.6,
+       6.2,
+       0.6
+      ],
+      "dist": 8.4,
+      "pitch": 56,
+      "yaw": -14,
+      "fov": 38
+     },
+     "ease": "inOut"
+    },
+    {
+     "at": "@end",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -2.6,
+       6.2,
+       0.6
+      ],
+      "dist": 8.0,
+      "pitch": 56,
+      "yaw": -14,
+      "fov": 38
+     },
+     "ease": "linear"
+    }
+   ],
+   "ov3": [
+    {
+     "type": "legLoad",
+     "player": "O1",
+     "leg": "auto",
+     "from": "Then, with a sharp+0.2",
+     "to": "direction and pace>"
+    },
+    {
+     "type": "route",
+     "player": "O1",
+     "t0": 2.6,
+     "t1": 3.6,
+     "from": "they attack the open lane",
+     "to": "@end",
+     "trail": true
+    }
+   ],
+   "screen": [
+    {
+     "type": "rewind",
+     "label": "REPLAY · 0.4×",
+     "from": 0,
+     "to": 0.6
+    },
+    {
+     "type": "chip",
+     "text": "SELL THE SCREEN",
+     "from": 0.7,
+     "to": "controlled dribble>",
+     "align": "left",
+     "y": 70,
+     "size": 34,
+     "tone": "gold"
+    },
+    {
+     "type": "chip",
+     "text": "CHANGE DIRECTION",
+     "from": "Then, with a sharp",
+     "to": "direction and pace>+0.2",
+     "align": "left",
+     "y": 70,
+     "size": 34,
+     "tone": "gold"
+    },
+    {
+     "type": "chip",
+     "text": "EXPLODE INTO SPACE",
+     "from": "they attack the open lane",
+     "to": "@end",
+     "align": "left",
+     "y": 70,
+     "size": 34,
+     "tone": "gold"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "id": "s4_role",
+   "name": "04 Screener reaction",
+   "at": "The screener still has-0.3",
+   "play": "A",
+   "remap": [
+    [
+     0,
+     1.5
+    ],
+    [
+     "Once the screen is rejected",
+     2.1
+    ],
+    [
+     "Once the screen is rejected",
+     2.1
+    ],
+    [
+     "maintain effective spacing-0.2",
+     4.3
+    ],
+    [
+     "@end",
+     4.3
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -1.6,
+       6.2,
+       0
+      ],
+      "dist": 14.5,
+      "pitch": 40,
+      "yaw": 0,
+      "fov": 38
+     }
+    },
+    {
+     "at": "@end",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -1.6,
+       6.2,
+       0
+      ],
+      "dist": 13.7,
+      "pitch": 40,
+      "yaw": 2,
+      "fov": 38
+     },
+     "ease": "linear"
+    }
+   ],
+   "ov3": [
+    {
+     "type": "marker",
+     "player": "O5",
+     "team": "attack",
+     "from": "an important role",
+     "to": "@end"
+    },
+    {
+     "type": "marker",
+     "player": "X5",
+     "team": "defense",
+     "from": "an important role",
+     "to": "@end"
+    },
+    {
+     "type": "route",
+     "player": "O5",
+     "t0": 2.62,
+     "t1": 4.4,
+     "from": "Once the screen is rejected",
+     "to": "@end",
+     "trail": true,
+     "color": "#8EC5F0",
+     "label": "ROLL"
+    },
+    {
+     "type": "openSpace",
+     "at": [
+      0.4,
+      5.0
+     ],
+     "r": 1.2,
+     "rx": 1.6,
+     "angle": -0.9,
+     "from": "Once the screen is rejected+0.6",
+     "to": "@end",
+     "color": "#8EC5F0"
+    }
+   ],
+   "screen": [
+    {
+     "type": "chip",
+     "text": "EXAMPLE A · ROLL INTO AVAILABLE SPACE",
+     "from": "Once the screen is rejected",
+     "to": "@end",
+     "align": "left",
+     "y": 70,
+     "size": 34,
+     "tone": "blue"
+    },
+    {
+     "type": "pin",
+     "player": "X5",
+     "text": "UP ON THE SCREEN",
+     "from": "Once the screen is rejected+0.3",
+     "to": "@end",
+     "dy": -90,
+     "size": 26,
+     "tone": "white"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "id": "s4b_space",
+   "name": "04b Screener spacing",
+   "at": "maintain effective spacing-0.2",
+   "play": "C",
+   "remap": [
+    [
+     0,
+     1.5
+    ],
+    [
+     "and relocate",
+     2.4
+    ],
+    [
+     "without interfering",
+     4.0
+    ],
+    [
+     "@end",
+     4.55
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -1.6,
+       6.2,
+       0
+      ],
+      "dist": 14.5,
+      "pitch": 40,
+      "yaw": 0,
+      "fov": 38
+     }
+    },
+    {
+     "at": "@end",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -1.6,
+       6.2,
+       0
+      ],
+      "dist": 13.7,
+      "pitch": 40,
+      "yaw": -2,
+      "fov": 38
+     },
+     "ease": "linear"
+    }
+   ],
+   "ov3": [
+    {
+     "type": "marker",
+     "player": "O5",
+     "team": "attack",
+     "from": 0,
+     "to": "@end"
+    },
+    {
+     "type": "marker",
+     "player": "X5",
+     "team": "defense",
+     "from": 0,
+     "to": "@end"
+    },
+    {
+     "type": "route",
+     "player": "O5",
+     "t0": 2.62,
+     "t1": 3.7,
+     "from": "and relocate",
+     "to": "@end",
+     "trail": true,
+     "color": "#8EC5F0",
+     "label": "RELOCATE"
+    },
+    {
+     "type": "route",
+     "player": "O1",
+     "t0": 2.2,
+     "t1": 3.85,
+     "from": "without interfering-0.6",
+     "to": "@end",
+     "trail": true
+    },
+    {
+     "type": "passLane",
+     "src": "O1",
+     "dst": "O5",
+     "from": "without interfering+0.2",
+     "to": "@end"
+    }
+   ],
+   "screen": [
+    {
+     "type": "chip",
+     "text": "EXAMPLE B · MAINTAIN SPACING",
+     "from": 0.1,
+     "to": "@end",
+     "align": "left",
+     "y": 70,
+     "size": 34,
+     "tone": "blue"
+    },
+    {
+     "type": "pin",
+     "player": "X5",
+     "text": "DROP",
+     "from": 0.3,
+     "to": "and relocate",
+     "dy": -90,
+     "size": 26,
+     "tone": "white"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "id": "s5_ctx",
+   "name": "05 Help context",
+   "at": "But beating the first defender-0.3",
+   "play": "A",
+   "remap": [
+    [
+     0,
+     1.9
+    ],
+    [
+     "is only the beginning>",
+     2.75
+    ],
+    [
+     "@end",
+     2.75
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.6,
+       5.6,
+       0
+      ],
+      "dist": 17.0,
+      "pitch": 10,
+      "yaw": 0,
+      "fov": 40
+     }
+    },
+    {
+     "at": "@end",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.6,
+       5.6,
+       0
+      ],
+      "dist": 16.4,
+      "pitch": 10,
+      "yaw": 0,
+      "fov": 40
+     },
+     "ease": "linear"
+    }
+   ],
+   "ov3": [
+    {
+     "type": "marker",
+     "player": "X1",
+     "team": "defense",
+     "from": 0.2,
+     "to": "@end"
+    },
+    {
+     "type": "marker",
+     "player": "X2",
+     "team": "defense",
+     "from": 0.35,
+     "to": "@end"
+    },
+    {
+     "type": "marker",
+     "player": "X3",
+     "team": "defense",
+     "from": 0.5,
+     "to": "@end"
+    },
+    {
+     "type": "marker",
+     "player": "X4",
+     "team": "defense",
+     "from": 0.6499999999999999,
+     "to": "@end"
+    },
+    {
+     "type": "marker",
+     "player": "X5",
+     "team": "defense",
+     "from": 0.8,
+     "to": "@end"
+    }
+   ],
+   "screen": [
+    {
+     "type": "legend",
+     "from": 0.2,
+     "to": "@end",
+     "y": 150
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "id": "s5a_home",
+   "name": "05a Help stays home",
+   "at": "If the help stays home-0.2",
+   "play": "A",
+   "remap": [
+    [
+     0,
+     2.75
+    ],
+    [
+     "attack the rim>",
+     4.6
+    ],
+    [
+     "@end",
+     4.9
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.6,
+       5.6,
+       0
+      ],
+      "dist": 17.0,
+      "pitch": 10,
+      "yaw": 0,
+      "fov": 40
+     }
+    },
+    {
+     "at": "attack the rim",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -1.0,
+       4.2,
+       1.0
+      ],
+      "dist": 12.0,
+      "pitch": 50,
+      "yaw": -6,
+      "fov": 38
+     },
+     "ease": "inOut"
+    },
+    {
+     "at": "@end",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -1.0,
+       4.2,
+       1.0
+      ],
+      "dist": 11.2,
+      "pitch": 50,
+      "yaw": -4,
+      "fov": 38
+     },
+     "ease": "linear"
+    }
+   ],
+   "ov3": [
+    {
+     "type": "ring",
+     "player": "X3",
+     "from": 0,
+     "to": "attack the rim"
+    },
+    {
+     "type": "ring",
+     "player": "X4",
+     "from": 0,
+     "to": "attack the rim"
+    },
+    {
+     "type": "route",
+     "player": "O1",
+     "t0": 2.75,
+     "t1": 3.9,
+     "from": 0,
+     "to": "@end",
+     "trail": true
+    }
+   ],
+   "screen": [
+    {
+     "type": "chip",
+     "text": "EXAMPLE A · HELP STAYS HOME → FINISH",
+     "from": 0.1,
+     "to": "@end",
+     "align": "left",
+     "y": 70,
+     "size": 34,
+     "tone": "gold"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "id": "s5b_help",
+   "name": "05b Help commits",
+   "at": "If a second defender commits-0.2",
+   "play": "B",
+   "remap": [
+    [
+     0,
+     2.6
+    ],
+    [
+     "second defender commits>",
+     3.62
+    ],
+    [
+     "the next advantage",
+     3.7
+    ],
+    [
+     "a pass to an open teammate>",
+     5.35
+    ],
+    [
+     "@end",
+     5.9
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.6,
+       5.6,
+       0
+      ],
+      "dist": 17.0,
+      "pitch": 10,
+      "yaw": 0,
+      "fov": 40
+     }
+    },
+    {
+     "at": "@end",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.6,
+       5.6,
+       0
+      ],
+      "dist": 16.2,
+      "pitch": 10,
+      "yaw": 0,
+      "fov": 40
+     },
+     "ease": "linear"
+    }
+   ],
+   "ov3": [
+    {
+     "type": "ring",
+     "player": "X4",
+     "from": "second defender commits-0.2",
+     "to": "a pass to an open",
+     "pulse": true,
+     "color": "#E0524A"
+    },
+    {
+     "type": "passLane",
+     "src": "O1",
+     "dst": "O4",
+     "from": "the next advantage",
+     "to": "a pass to an open teammate>"
+    },
+    {
+     "type": "marker",
+     "player": "O4",
+     "team": "attack",
+     "from": "a pass to an open",
+     "to": "@end"
+    }
+   ],
+   "screen": [
+    {
+     "type": "chip",
+     "text": "EXAMPLE B · HELP COMMITS → FIND THE OPEN PLAYER",
+     "from": 0.1,
+     "to": "@end",
+     "align": "left",
+     "y": 70,
+     "size": 34,
+     "tone": "gold"
+    },
+    {
+     "type": "pin",
+     "player": "X4",
+     "text": "HELP",
+     "from": "second defender commits",
+     "to": "the next advantage+0.6",
+     "dy": -90,
+     "size": 28,
+     "tone": "red"
+    },
+    {
+     "type": "freeze",
+     "label": "PAUSE",
+     "from": "second defender commits>",
+     "to": "the next advantage"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "id": "s6_no",
+   "name": "06 When not to reject",
+   "at": "Rejecting the screen is not always-0.3",
+   "play": "D",
+   "remap": [
+    [
+     0,
+     0.3
+    ],
+    [
+     "If the defender remains balanced",
+     1.95
+    ],
+    [
+     "the better option-1.6",
+     2.05
+    ],
+    [
+     "the better option-1.55",
+     2.05
+    ],
+    [
+     "@end",
+     4.9
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -1.8,
+       6.6,
+       0
+      ],
+      "dist": 12.5,
+      "pitch": 14,
+      "yaw": 0,
+      "fov": 40
+     }
+    },
+    {
+     "at": "@end",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -1.8,
+       6.6,
+       0
+      ],
+      "dist": 11.9,
+      "pitch": 14,
+      "yaw": 0,
+      "fov": 40
+     },
+     "ease": "linear"
+    }
+   ],
+   "ov3": [
+    {
+     "type": "marker",
+     "player": "X1",
+     "team": "defense",
+     "from": "If the defender remains balanced",
+     "to": "using the original screen"
+    },
+    {
+     "type": "marker",
+     "player": "X3",
+     "team": "defense",
+     "from": "the opposite driving lane",
+     "to": "using the original screen"
+    },
+    {
+     "type": "deny",
+     "player": "X3",
+     "toward": [
+      -3.75,
+      5.9
+     ],
+     "from": "the opposite driving lane",
+     "to": "using the original screen"
+    },
+    {
+     "type": "route",
+     "player": "O1",
+     "t0": 2.05,
+     "t1": 3.6,
+     "from": "using the original screen",
+     "to": "@end",
+     "trail": true
+    }
+   ],
+   "screen": [
+    {
+     "type": "freeze",
+     "label": "PAUSE",
+     "from": "If the defender remains balanced+0.3",
+     "to": "using the original screen-0.1"
+    },
+    {
+     "type": "pin",
+     "player": "X1",
+     "text": "BALANCED",
+     "from": "If the defender remains balanced+0.3",
+     "to": "using the original screen",
+     "dy": -90,
+     "size": 28,
+     "tone": "white"
+    },
+    {
+     "type": "pin",
+     "player": "X3",
+     "text": "LANE PROTECTED",
+     "from": "the opposite driving lane",
+     "to": "using the original screen",
+     "dy": -90,
+     "size": 26,
+     "tone": "white"
+    },
+    {
+     "type": "chip",
+     "text": "USE THE SCREEN",
+     "from": "using the original screen",
+     "to": "@end",
+     "align": "left",
+     "y": 70,
+     "size": 34,
+     "tone": "gold"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "id": "s6b_cmp",
+   "name": "06b Compare",
+   "at": "the better option>+0.1",
+   "play": "A",
+   "remap": [
+    [
+     0,
+     1.98
+    ],
+    [
+     "@end",
+     1.98
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -1.8,
+       6.6,
+       0
+      ],
+      "dist": 12.5,
+      "pitch": 14,
+      "yaw": 0,
+      "fov": 40
+     }
+    },
+    {
+     "at": "@end",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -1.8,
+       6.6,
+       0
+      ],
+      "dist": 12.1,
+      "pitch": 14,
+      "yaw": 0,
+      "fov": 40
+     },
+     "ease": "linear"
+    }
+   ],
+   "ov3": [
+    {
+     "type": "hipMark",
+     "player": "X1",
+     "from": 0.3,
+     "to": "@end"
+    },
+    {
+     "type": "openSpace",
+     "at": [
+      -3.75,
+      5.9
+     ],
+     "r": 0.9,
+     "rx": 2.2,
+     "angle": -1.35,
+     "from": 0.3,
+     "to": "@end"
+    }
+   ],
+   "screen": [
+    {
+     "type": "chip",
+     "text": "DEFENDER OVERPLAYS → REJECT IF THE LANE IS OPEN",
+     "from": 0.2,
+     "to": "@end",
+     "align": "left",
+     "y": 900,
+     "size": 26,
+     "tone": "gold"
+    },
+    {
+     "type": "chip",
+     "text": "DEFENDER STAYS BALANCED → READ THE SCREEN",
+     "from": 0.2,
+     "to": "@end",
+     "align": "right",
+     "y": 900,
+     "size": 26,
+     "tone": "gold"
+    }
+   ],
+   "sfx": [],
+   "split": {
+    "play": "D",
+    "remap": [
+     [
+      0,
+      1.98
+     ],
+     [
+      "@end",
+      1.98
+     ]
+    ],
+    "camera": [
+     {
+      "at": 0,
+      "rig": {
+       "type": "orbit",
+       "target": [
+        -1.8,
+        6.6,
+        0
+       ],
+       "dist": 12.5,
+       "pitch": 14,
+       "yaw": 0,
+       "fov": 40
+      }
+     },
+     {
+      "at": "@end",
+      "rig": {
+       "type": "orbit",
+       "target": [
+        -1.8,
+        6.6,
+        0
+       ],
+       "dist": 12.1,
+       "pitch": 14,
+       "yaw": 0,
+       "fov": 40
+      },
+      "ease": "linear"
+     }
+    ],
+    "ov3": [
+     {
+      "type": "deny",
+      "player": "X3",
+      "toward": [
+       -3.75,
+       5.9
+      ],
+      "from": 0.3,
+      "to": "@end"
+     }
+    ],
+    "ratio": 0.5,
+    "dir": "h"
+   }
+  },
+  {
+   "id": "s7a",
+   "name": "07 Takeaways 1",
+   "at": "Don't reject the screen-0.3",
+   "play": "A",
+   "remap": [
+    [
+     0,
+     1.5
+    ],
+    [
+     "Read the defender,",
+     1.98
+    ],
+    [
+     "@end",
+     1.98
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -1.8,
+       6.6,
+       0
+      ],
+      "dist": 12.5,
+      "pitch": 14,
+      "yaw": 0,
+      "fov": 40
+     }
+    },
+    {
+     "at": "@end",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -1.8,
+       6.6,
+       0
+      ],
+      "dist": 12.0,
+      "pitch": 14,
+      "yaw": 0,
+      "fov": 40
+     },
+     "ease": "linear"
+    }
+   ],
+   "ov3": [],
+   "screen": [
+    {
+     "type": "scrim",
+     "opacity": 0.4,
+     "from": "Read the defender,",
+     "to": "@end"
+    },
+    {
+     "type": "step",
+     "n": 1,
+     "text": "READ THE DEFENDER",
+     "from": "Read the defender,",
+     "to": "@end",
+     "y": 330
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "id": "s7b",
+   "name": "07 Takeaways 2",
+   "at": "sell the screen,-0.1",
+   "play": "A",
+   "remap": [
+    [
+     0,
+     1.2
+    ],
+    [
+     "@end",
+     2.15
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -2.55,
+       8.2,
+       0.7
+      ],
+      "dist": 7.2,
+      "pitch": 60,
+      "yaw": -12,
+      "fov": 38
+     }
+    },
+    {
+     "at": "@end",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -2.55,
+       8.2,
+       0.7
+      ],
+      "dist": 7.2,
+      "pitch": 60,
+      "yaw": -12,
+      "fov": 38
+     }
+    }
+   ],
+   "ov3": [],
+   "screen": [
+    {
+     "type": "scrim",
+     "opacity": 0.4,
+     "from": 0,
+     "to": "@end"
+    },
+    {
+     "type": "step",
+     "n": 1,
+     "text": "READ THE DEFENDER",
+     "from": 0,
+     "to": "@end",
+     "y": 330
+    },
+    {
+     "type": "step",
+     "n": 2,
+     "text": "SELL THE SCREEN",
+     "from": "sell the screen,",
+     "to": "@end",
+     "y": 440
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "id": "s7c",
+   "name": "07 Takeaways 3",
+   "at": "attack the open space-0.1",
+   "play": "A",
+   "remap": [
+    [
+     0,
+     2.3
+    ],
+    [
+     "@end",
+     3.3
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -2.6,
+       6.2,
+       0.6
+      ],
+      "dist": 9.0,
+      "pitch": 56,
+      "yaw": -14,
+      "fov": 38
+     }
+    },
+    {
+     "at": "@end",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -2.6,
+       6.2,
+       0.6
+      ],
+      "dist": 8.5,
+      "pitch": 56,
+      "yaw": -14,
+      "fov": 38
+     }
+    }
+   ],
+   "ov3": [],
+   "screen": [
+    {
+     "type": "scrim",
+     "opacity": 0.4,
+     "from": 0,
+     "to": "@end"
+    },
+    {
+     "type": "step",
+     "n": 1,
+     "text": "READ THE DEFENDER",
+     "from": 0,
+     "to": "@end",
+     "y": 330
+    },
+    {
+     "type": "step",
+     "n": 2,
+     "text": "SELL THE SCREEN",
+     "from": 0,
+     "to": "@end",
+     "y": 440
+    },
+    {
+     "type": "step",
+     "n": 3,
+     "text": "ATTACK THE OPEN SPACE",
+     "from": "attack the open space",
+     "to": "@end",
+     "y": 550
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "id": "s7d",
+   "name": "07 Takeaways 4",
+   "at": "and read the help-0.1",
+   "play": "B",
+   "remap": [
+    [
+     0,
+     3.1
+    ],
+    [
+     "@end",
+     3.9
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.6,
+       5.6,
+       0
+      ],
+      "dist": 17.0,
+      "pitch": 10,
+      "yaw": 0,
+      "fov": 40
+     }
+    },
+    {
+     "at": "@end",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.6,
+       5.6,
+       0
+      ],
+      "dist": 16.6,
+      "pitch": 10,
+      "yaw": 0,
+      "fov": 40
+     }
+    }
+   ],
+   "ov3": [],
+   "screen": [
+    {
+     "type": "scrim",
+     "opacity": 0.4,
+     "from": 0,
+     "to": "@end"
+    },
+    {
+     "type": "step",
+     "n": 1,
+     "text": "READ THE DEFENDER",
+     "from": 0,
+     "to": "@end",
+     "y": 330
+    },
+    {
+     "type": "step",
+     "n": 2,
+     "text": "SELL THE SCREEN",
+     "from": 0,
+     "to": "@end",
+     "y": 440
+    },
+    {
+     "type": "step",
+     "n": 3,
+     "text": "ATTACK THE OPEN SPACE",
+     "from": 0,
+     "to": "@end",
+     "y": 550
+    },
+    {
+     "type": "step",
+     "n": 4,
+     "text": "READ THE HELP",
+     "from": "and read the help",
+     "to": "@end",
+     "y": 660
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "id": "s7e",
+   "name": "07 Final demonstration",
+   "at": "The screen is a tool-0.2",
+   "play": "A",
+   "remap": [
+    [
+     0,
+     0.9
+    ],
+    [
+     "@end-1.6",
+     5.0
+    ],
+    [
+     "@end",
+     5.0
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -1.6,
+       6.2,
+       0
+      ],
+      "dist": 14.5,
+      "pitch": 40,
+      "yaw": 0,
+      "fov": 38
+     }
+    },
+    {
+     "at": "@end",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -1.6,
+       6.2,
+       0
+      ],
+      "dist": 13.5,
+      "pitch": 40,
+      "yaw": 3,
+      "fov": 38
+     },
+     "ease": "linear"
+    }
+   ],
+   "ov3": [],
+   "screen": [
+    {
+     "type": "scrim",
+     "opacity": 0.55,
+     "from": "@end-1.6",
+     "to": "@end"
+    },
+    {
+     "type": "title",
+     "lines": [
+      "E2A BASKETBALL"
+     ],
+     "gold": [
+      0
+     ],
+     "from": "@end-1.5",
+     "to": "@end",
+     "y": 400,
+     "size": 92,
+     "sub": "LEARN THE EUROPEAN WAY",
+     "noOut": true
+    },
+    {
+     "type": "logo",
+     "from": "@end-1.5",
+     "to": "@end",
+     "y": 700,
+     "width": 220
+    }
+   ],
+   "sfx": []
+  }
+ ],
+ "keywords": [],
+ "athleteRenderer": "v33",
+ "env": "cinema",
+ "pinV2": true,
+ "autoSfx": false,
+ "subtitleCase": "sentence",
+ "subtitleSize": 40,
+ "subtitleY": 985
+}
