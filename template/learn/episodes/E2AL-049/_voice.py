@@ -17,17 +17,18 @@ T = os.path.dirname(os.path.dirname(os.path.dirname(D)))
 SR = 48000
 RAW = os.path.join(T, 'public/e2al049/take-raw.mp3')
 OUT = os.path.join(T, 'public/e2al049/voice.wav')
-LEAD = 2.6
+LEAD = 2.2
 GS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gamespeed.json'))) if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gamespeed.json')) else {}
 GS1, GS2, GS3 = GS.get('p1', 10.0), GS.get('p2', 9.0), GS.get('p3', 11.0)          # intro card before the first word
-TAIL = 3.6
-_P = {0: 0.6, 1: 0.2, 5: 0.4, 6: 0.2, 9: 0.4, 10: 0.2, 14: 0.4, 15: 0.2, 19: 0.4, 20: 0.2, 24: 0.4, 25: 0.2, 28: 0.4, 29: 0.2,
-      33: 0.4, 34: 0.2, 37: 0.4, 38: 0.2, 41: 0.4, 42: 0.3, 43: 2.0, 44: 0.6, 45: 0.6, 46: 0.6, 47: 0.6, 48: 0.6, 49: 2.0, 50: 2.0,
-      51: 0.4, 52: GS1, 53: 1.0, 54: GS2, 55: 1.0, 56: GS3, 57: 1.2, 58: 0.4}          # end card after "More than a game."
-# extra silence (s) AFTER script line index k (see script.json): the picture keeps playing while the narrator waits
+TAIL = 3.0
+_P = {0: 0.3, 1: 0.2, 5: 0.3, 6: 0.2, 9: 0.3, 10: 0.2, 14: 0.3, 15: 0.2, 19: 0.3, 20: 0.2, 24: 0.3, 25: 0.2, 28: 0.3, 29: 0.2,
+      33: 0.3, 34: 0.2, 37: 0.3, 38: 0.2, 41: 0.3, 42: 0.3, 43: 1.0, 44: 0.4, 45: 0.4, 46: 0.4, 47: 0.4, 48: 0.4, 49: 1.2, 50: 1.2,
+      51: 0.4, 52: GS1, 53: 0.6, 54: GS2, 55: 0.6, 56: GS3, 57: 0.8, 58: 0.4}
+# extra silence (s) AFTER script line index k (see script.json): the picture keeps playing while the narrator waits.
+# Budget: master <= 6:00 (brief 4-6 min); the three game-speed possessions (GS1-3, gamespeed.json) take most of it.
 PAUSES = _P
 # extra silence INSIDE a line, after the given word: the mistake clip plays out before the correction
-MID = {(44, 'area.'): 1.2, (45, 'middle.'): 1.2, (46, 'teammates.'): 1.2, (47, 'defender.'): 1.2, (48, 'pass.'): 1.2,
+MID = {(44, 'area.'): 0.8, (45, 'middle.'): 0.8, (46, 'teammates.'): 0.8, (47, 'defender.'): 0.8, (48, 'pass.'): 0.8,
        (49, 'safety.'): 0.4, (50, 'press.'): 0.4}
 norm = lambda s: re.sub('[^a-z0-9]', '', s.lower())
 
