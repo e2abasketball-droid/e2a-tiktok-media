@@ -1,0 +1,621 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -18.96,
+ "voice_in": {
+  "I": -25.0,
+  "LRA": 3.5,
+  "TP": -4.7
+ },
+ "voice_out": {
+  "I": -16.2,
+  "LRA": 3.3,
+  "TP": -2.0
+ },
+ "lines": [
+  {
+   "text": "A big hands the ball to a guard on the move, and becomes a screen. Two threats in one second.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.87,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.11
+  },
+  {
+   "text": "The dribble handoff, from the defense's side: recognize, talk, choose.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.07,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.18
+  },
+  {
+   "text": "First, at game speed.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.43,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.84
+  },
+  {
+   "text": "The receiver's defender must get past the giver's body.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.37,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.5
+  },
+  {
+   "text": "The giver's defender must stop the ball, without giving up the roll.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.17,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.71
+  },
+  {
+   "text": "The other three protect the lane, and stay connected.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.51,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.63
+  },
+  {
+   "text": "Like a pick and roll, but faster. The ball changes hands, and the screen is already there.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.72,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.21
+  },
+  {
+   "text": "A big dribbling at a wing, not at the rim, means a handoff is coming.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.33,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.62
+  },
+  {
+   "text": "The receiver sells down, plants, and comes up toward the ball.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.37,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.59
+  },
+  {
+   "text": "Talk before the exchange. The receiver's defender calls it: handoff!",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.37,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.54
+  },
+  {
+   "text": "The giver's defender calls the coverage: over, under, switch, or show.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.48,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.51
+  },
+  {
+   "text": "All five hear it before the ball changes hands.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.6,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.48
+  },
+  {
+   "text": "Coverage one: chase over the top.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.99,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.13
+  },
+  {
+   "text": "The receiver's defender stays high and squeezes between the giver and the receiver.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.89,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.15
+  },
+  {
+   "text": "He shrinks his body and stays attached, without holding.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.48,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.54
+  },
+  {
+   "text": "The giver's defender steps up into the driving lane, then back to the giver.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.94,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.02
+  },
+  {
+   "text": "One second of containment, and the chaser is back in front.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.27,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.45
+  },
+  {
+   "text": "Coverage two: go under.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.03,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.23
+  },
+  {
+   "text": "The receiver's defender steps below the giver, and meets the receiver on the other side.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.97,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.11
+  },
+  {
+   "text": "The giver's defender opens a path for him.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.03,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.05
+  },
+  {
+   "text": "It takes away the drive. Fine against a weak shooter.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.89,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.85
+  },
+  {
+   "text": "But against a dangerous shooter, going under gives up an open three.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.57,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.45
+  },
+  {
+   "text": "Coverage three: switch the handoff.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.92,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.14
+  },
+  {
+   "text": "The call comes early. The two defenders exchange assignments.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.28,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.24
+  },
+  {
+   "text": "The new ball defender jumps out and contains the first step.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.01,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.0
+  },
+  {
+   "text": "His teammate stays between the giver and the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.85,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.24
+  },
+  {
+   "text": "The risk: a mismatch. A small defender on the big fronts the post, and the weak side helps.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.35,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.44
+  },
+  {
+   "text": "Coverage four: show or hedge.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.25,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.34
+  },
+  {
+   "text": "The giver's defender jumps out hard in the receiver's path, and pushes him wide.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.59,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.38
+  },
+  {
+   "text": "The receiver's defender fights over the top and gets back in front.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.51,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.68
+  },
+  {
+   "text": "Then the hedge recovers to the giver, fast.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.34,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.61
+  },
+  {
+   "text": "Behind it, the low man tags the roller until everyone is home.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.99,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.01
+  },
+  {
+   "text": "Coverage five: deny the handoff.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.96,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.27
+  },
+  {
+   "text": "The receiver's defender jumps the route, between the receiver and the ball. No exchange.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.1,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.07
+  },
+  {
+   "text": "The risk is the backdoor cut.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.65,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.76
+  },
+  {
+   "text": "So the low man waits in the lane, ready to step in front of the cutter.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.27,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.75
+  },
+  {
+   "text": "And the giver's defender pressures the ball, so the pass is hard to make.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.48,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.48
+  },
+  {
+   "text": "Good offenses punish defenders who guess.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.93,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.06
+  },
+  {
+   "text": "The defender jumps the exchange, and the giver keeps the ball.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.13,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.61
+  },
+  {
+   "text": "The right way: the receiver's defender stays one step off until the ball changes hands.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.72,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.19
+  },
+  {
+   "text": "The giver's defender stays between the giver and the rim, ready for the drive.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.42,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.58
+  },
+  {
+   "text": "Read the hands. React when the ball moves, not before.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.81,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.13
+  },
+  {
+   "text": "Offenses also chain actions.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.39,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.41
+  },
+  {
+   "text": "Handoff into pick and roll: call it again, and use the coverage again.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.48,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.37
+  },
+  {
+   "text": "A re-screen: the chaser stays high, the big's defender stays level.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.14,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.15
+  },
+  {
+   "text": "A backdoor after the handoff: keep vision, and the helper steps in.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.79,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.0
+  },
+  {
+   "text": "A second handoff on the other side: talk, one action at a time.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.81,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.1
+  },
+  {
+   "text": "So, which coverage?",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.12,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.27
+  },
+  {
+   "text": "Chase over against a great shooter.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.78,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.12
+  },
+  {
+   "text": "Go under against a non-shooter, and protect the lane.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.65,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.29
+  },
+  {
+   "text": "Switch with similar sizes and versatile defenders.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.2,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.27
+  },
+  {
+   "text": "Show or hedge against a dangerous driver, with sharp rotations behind it.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.51,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.48
+  },
+  {
+   "text": "Deny near the arc, with early help, to take the action away.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.85,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.14
+  },
+  {
+   "text": "Weigh the shooters, your defenders and the spot. No coverage is always right.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.22,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.24
+  },
+  {
+   "text": "Switching without a call. Both defenders go to the ball.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.0,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.89
+  },
+  {
+   "text": "The right way: call it early. One out, one in.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.14,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.25
+  },
+  {
+   "text": "Reacting before the transfer. The defender jumps, and the giver keeps it.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.22,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.35
+  },
+  {
+   "text": "The right way: wait for the ball to change hands.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.06,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.06
+  },
+  {
+   "text": "Direct penetration. The receiver turns the corner into the lane.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.66,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.22
+  },
+  {
+   "text": "The right way: the giver's defender steps up and contains.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.96,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.98
+  },
+  {
+   "text": "Ignoring the fake. Everyone flies to the receiver.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.31,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.48
+  },
+  {
+   "text": "The right way: one defender always guards the ball.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.66,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.2
+  },
+  {
+   "text": "Losing the weak side. The helper watches the ball, and his man cuts behind.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.54,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.4
+  },
+  {
+   "text": "The right way: see your man and the ball.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.92,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.08
+  },
+  {
+   "text": "Illegal contact. The chaser grabs the receiver.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.9,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.03
+  },
+  {
+   "text": "The right way: move your feet. Hands off.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.76,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.75
+  },
+  {
+   "text": "No recovery after the hedge. The roller is free at the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.21,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.66
+  },
+  {
+   "text": "The right way: hedge, then sprint back to your man.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.05,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.39
+  },
+  {
+   "text": "Four possessions, at game speed, then the replay.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.96,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.04
+  },
+  {
+   "text": "One: chase over. The drive is contained, and the pull-up is contested.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.06,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.26
+  },
+  {
+   "text": "Two: switch. Every call made, and a tough jumper.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -23.05,
+   "gain_db": 2.59,
+   "level_out_rel_db": -2.12
+  },
+  {
+   "text": "Three: hedge. The giver slips behind it, and the low man is late.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.92,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.12
+  },
+  {
+   "text": "Four: deny. The backdoor comes, and the low man steps in front of the cutter.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.8,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.07
+  },
+  {
+   "text": "Recognize it early. Talk before the exchange. React to the ball, not the fake. Defend it together.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.28,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.29
+  },
+  {
+   "text": "E2A Learn. More than a game.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.44,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.66
+  }
+ ],
+ "mix": {
+  "I": -14.6,
+  "LRA": 3.4,
+  "TP": -1.5
+ }
+}
