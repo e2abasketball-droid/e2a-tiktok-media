@@ -51,7 +51,7 @@ T_ARR, T_HO, TAKE = 1.55, 1.9, 0.22   # giver planted / exchange starts / exchan
 # giver on the HIGH side at the exchange, then the turn downhill (each lesson writes what comes after the take)
 ROUTE_UP = [(0.25, SELL), (0.95, SELL)]
 # after the take (seconds after the exchange starts): turn the corner and go downhill into the middle of the lane
-DOWNHILL = [(0.5, (-2.05, 9.05)), (0.85, (-1.15, 8.2)), (1.3, (-0.5, 6.35)), (1.75, (-0.3, 4.45))]
+DOWNHILL = [(0.55, (-2.05, 9.05)), (1.05, (-1.2, 8.25)), (1.75, (-0.55, 6.4)), (2.45, (-0.3, 4.45))]
 
 
 def mirror_pt(p, on=True):
@@ -125,7 +125,7 @@ class DHOPlay(STPlay):
         tgt = screen_on or ('X' + recv[1])
         so = screen_off if screen_off is not None else t + 1.1
         self.set_at(giver, r3(t + 0.02), r3(so), target=tgt, label=label + 'screen', legal=legal)
-        self.dho['handoffs'].append({'giver': giver, 'receiver': recv, 't0': r3(t), 't1': r3(t + take), 'screen_on': tgt,
+        self.dho['handoffs'].append({'giver': giver, 'receiver': recv, 't0': r3(t), 't1': r3(t + take), 'screen_on': tgt, 'legal': legal,
                                      'spot': [R4(v) for v in self.m[giver].at(t)], 'present': pres})
         self.marks[mark] = r3(t)
         self.marks[mark + '_c'] = r3(t + take)
@@ -171,7 +171,8 @@ class DHOPlay(STPlay):
 
 # ------------------------------------------------------------------------------------------------ the standard action
 def standard(pid, title, mirror=False, t_ho=T_HO, recv_after=None, x2_side='over', x2_until=None, x5=None, see=None,
-             off=None, d0=None, roles=None, lead=0.0):
+             off=None, d0=None, roles=None, lead=0.0, recv_before=None, x2_stances=None, handoff=True, ho_legal=True,
+             pre_chase=None, x2_screens=('O5',), x2_kw=None):
     """the standard DHO up to (and including) the exchange + the receiver's defender chase until x2_until.
     recv_after: [(dt, coach pt)] the receiver's route AFTER the take (dt = s after the exchange starts) (default: turn the corner downhill to the right of the
     giver). x5: callable(p) authoring the giver's defender (default: he stays in a drop between the giver and the rim).
@@ -179,25 +180,28 @@ def standard(pid, title, mirror=False, t_ho=T_HO, recv_after=None, x2_side='over
     supported: use off/d0 for different starts). Returns (play, t_take_end)."""
     p = DHOPlay(pid, title, mirror=mirror, off=off, d0=d0, roles=roles)
     T = lead
-    ta, th = T + T_ARR, T + t_ho
+    th = T + t_ho
+    ta = th - (T_HO - T_ARR)
     # the giver: two dribbles to the slot, planted 0.35 s before the exchange
     p.dribble_to(T + 0.3, 'O5', hand='engine')
     p.bring('O5', T + 0.3, ta, SPOT)
     # the receiver: sell down, plant, come up hard, shoulder to shoulder at the exchange (high side of the giver)
     tp = p.take_point(SPOT, (-3.4, 9.1), 0.88)
-    keys = [(T + 0.15, WING), (T + 0.6, SELL), (T + 0.72, SELL), (T + 1.3, (-5.0, 6.95)), (th - 0.15, lerp((-5.0, 6.95), tp, 0.72)),
-            (th + TAKE / 2, tp)]
+    keys = recv_before or [(T + 0.15, WING), (T + 0.6, SELL), (T + 0.72, SELL), (T + 1.3, (-5.0, 6.95)), (th - 0.15, lerp((-5.0, 6.95), tp, 0.72)),
+                           (th + TAKE / 2, tp)]
     keys += [(th + dt, q) for dt, q in (recv_after if recv_after is not None else DOWNHILL)]
     p.route('O2', keys)
-    c = p.handoff('O5', 'O2', th)
+    c = p.handoff('O5', 'O2', th, legal=ho_legal) if handoff else th
     p.mark('sell', T + 0.15)
     p.mark('up', T + 0.72)
     # the giver's defender
     if x5:
         x5(p)
     else:
-        p.move('X5', T + 0.35, [p.M((-2.35, 7.25))], 'shuffle', dur=ta - T - 0.25, tag='with the ball')
+        p.move('X5', ta - 1.2, [p.M((-2.35, 7.25))], 'shuffle', dur=1.1, tag='with the ball')
+    if pre_chase:
+        pre_chase(p, th)
     # the receiver's defender: guards him on the wing, chases on the inside hip into the giver's body
-    p.ball_side_hip('X2', 'O2', 0.0, x2_until or (th + 1.0), screens=['O5'], side=x2_side, see=see,
-                    stances=[(0.0, 'straight'), (T + 0.8, 'ihip')])
+    st = [(t, (s[0], p.M(s[1])) if isinstance(s, tuple) else s) for t, s in (x2_stances or [(0.0, 'straight'), (T + 0.8, 'ihip')])]
+    p.ball_side_hip('X2', 'O2', 0.0, x2_until or (th + 1.0), screens=list(x2_screens), side=x2_side, see=see, stances=st, **(x2_kw or {}))
     return p, c

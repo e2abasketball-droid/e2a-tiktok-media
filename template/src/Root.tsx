@@ -1,5 +1,17 @@
 import React from 'react';
 import {Composition} from 'remotion';
+import {Tactical3DRR, tactical3dDuration as rrDuration} from './t3d/rimrule/Tactical3DRR';
+import type {Episode3 as RREpisode} from './t3d/rimrule/Tactical3DRR';
+import {Tactical3DNF, tactical3dDuration as nfDuration} from './t3d/newfouls/Tactical3DNF';
+import type {Episode3 as NFEpisode} from './t3d/newfouls/Tactical3DNF';
+import {ComedyLab} from './comedy/Lab';
+import {ComedyShort, comedyDuration} from './comedy/ComedyShort';
+import {ComedyEP002, ep002Duration} from './comedy/ComedyEP002';
+import {EuropeanWay, ewDuration} from './documentary/EuropeanWay';
+import {EuropeanWayV02, ewV02Duration} from './documentary/EuropeanWayV02';
+import {EuropeanWayEP02, ewEP02Duration} from './documentary/EuropeanWayEP02';
+import ep02Words from '../documentary/european-way/ep02/words.json';
+import ewWords from '../documentary/european-way/ew.words.json';
 import {ContentServicesCTAOverlay} from './cta/E2A_ContentServicesCTA';
 import type {ContentServicesCTAProps} from './cta/E2A_ContentServicesCTA';
 import {Shell, Word} from './Daily';
@@ -209,5 +221,50 @@ export const Root: React.FC = () => (
     <Composition id="ComedyEP001" component={ComedyShort} durationInFrames={comedyDuration()} fps={30} width={1080} height={1920} defaultProps={{}} />
     <Composition id="ComedyEP002" component={ComedyEP002} durationInFrames={ep002Duration()} fps={30} width={1080} height={1920} defaultProps={{hook: 'A' as const, clean: false}} />
     <Composition id="ComedyLab" component={ComedyLab} durationInFrames={32} fps={30} width={1080} height={1920} defaultProps={{mode: 'turn' as const, who: 'AND1' as 'AND1' | 'ACE' | 'BUCKETS' | 'DEF1' | 'DEF2'}} />
+    {/* Reusable B2B CTA as a transparent overlay (config/content-services-cta.json, tools/apply_content_cta.py) */}
+    <Composition
+      id="ContentServicesCTAOverlay"
+      component={ContentServicesCTAOverlay as unknown as React.FC<Record<string, unknown>>}
+      durationInFrames={90}
+      fps={FPS}
+      width={1080}
+      height={1920}
+      defaultProps={{from: 0, duration: 3} as ContentServicesCTAProps as Record<string, unknown>}
+      calculateMetadata={({props}) => {
+        const p = props as ContentServicesCTAProps & {totalSeconds?: number};
+        return {durationInFrames: Math.max(1, Math.round((p.totalSeconds ?? (p.from ?? 0) + (p.duration ?? 3)) * FPS))};
+      }}
+    />
+    {/* 2026-12-07: E2A THE EUROPEAN WAY documentary format (typography + map + original 3D), opt-in composition */}
+    <Composition
+      id="EuropeanWay"
+      component={EuropeanWay}
+      durationInFrames={30 * 58}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={{words: ewWords, audio: 'european-way/nathaniel-ew-take-raw.mp3', clip3d: 'european-way/ew3d.mp4', clip3dAt: 37.6, tail: 0.5}}
+      calculateMetadata={({props}) => ({durationInFrames: Math.ceil(ewDuration(props) * 30)})}
+    />
+    <Composition
+      id="EuropeanWayV02"
+      component={EuropeanWayV02}
+      durationInFrames={30 * 58}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={{words: ewWords, audio: 'european-way/nathaniel-ew-take-raw.mp3', clip3d: 'european-way-v2/ew3d-v02.mp4', clip3dAt: 37.6, tail: 0.5, hook: 'B' as const}}
+      calculateMetadata={({props}) => ({durationInFrames: Math.ceil((props.previewHookOnly ? 3.2 : ewV02Duration(props)) * 30)})}
+    />
+    <Composition
+      id="EuropeanWayEP02"
+      component={EuropeanWayEP02}
+      durationInFrames={30 * 50}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={{words: ep02Words, tail: 0.9, hook: 'A' as const}}
+      calculateMetadata={({props}) => ({durationInFrames: Math.ceil(ewEP02Duration(props) * 30)})}
+    />
   </>
 );

@@ -17,8 +17,6 @@ import {Scene3D} from './Scene';
 import type {AthleteRenderer} from './realism-v3/index.ts';
 import type {FaceCfg} from './Scene';
 import {choosePin, placePin} from './pinPlace';
-import type {SnapshotItem} from './snapshot2d';
-import {Snapshot2D} from './snapshot2d';
 import {FocusVignette, FreezeFrame, KineticTitle, Logo, OfferCounter, PinLabel, PremiumSubtitles, RewindTag, Stamp, StepBadge, StepCounter, TacticalHUD, sceneFx} from './screen3d';
 import {Flash} from '../pro/fx';
 import {ClockDuel, Count3, FoulTrack, LeagueTag, VsTitle} from './leagues';
@@ -63,7 +61,7 @@ type ScreenItem = Timed & ({type: 'title'; lines: string[]; y?: number; size?: n
   /** 2026-11-30 (2-1-2 zone, opt-in): E2A FOUR-READ label interface: a row of numbered read tabs (1 SHOOT, 2 DUMP...).
    *  keys = [anchor, index] steps: index >= 0 lights that tab (gold, slightly larger) and dims the others; -1 = all
    *  neutral; 99 = all lit (recap). Reusable for any 2-5 read decision tree. */
-  | {type: 'reads'; labels: string[]; keys: [Anchor, number][]; y?: number; size?: number; fadeIn?: boolean; fadeOut?: boolean}
+  | {type: 'reads'; labels: string[]; keys: [Anchor, number][]; y?: number; size?: number}
   /** 2026-11-24 (NBA vs EuroLeague): league tag, NBA vs EUROLEAGUE lock-up, regulation clocks, a player's personal-foul
    *  track, a big 1-2-3 count. Inner times are anchors (resolved like `counter` steps). */
   | {type: 'league'; league: League; y?: number; align?: 'left' | 'center' | 'right'; size?: number}
@@ -280,7 +278,6 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
   setGold3(BT.gold3);
   const frame = useCurrentFrame();
   const {fps, width: W, height: H} = useVideoConfig();
-  setAthleteFix((ep as {athleteFix?: AthleteFix}).athleteFix);
   const logo = useLogo();
   const t = frame / fps;
   const laid = React.useMemo(() => layout(ep), [ep]);
@@ -307,8 +304,6 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
       .filter((o) => o.age >= 0 && o.age < o.dur);
   const ov = live(shot.ov3).map((o) => {
     if (o.type === 'route' && o.fromPlay) return {...o, pts: routeOf(ep.plays[o.fromPlay], o.player, o.t0, o.t1, 1 / 30)};
-    // V2 cylinder (2026-12-01): ghost / reference limb path from ANOTHER play (E2A_GhostReplay)
-    if ((o.type === 'limbTrail' || o.type === 'ghostBody') && o.fromPlay) return {...o, refPlay: ep.plays[o.fromPlay]};
     return o;
   }) as unknown as LiveOv3[];
   const scr = live(shot.screen);
@@ -358,7 +353,7 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
 
   return (
     <AbsoluteFill style={{background: '#050A15'}}>
-      <AbsoluteFill style={{filter: [freezeOn ? ((ep as {freezeLook?: string}).freezeLook === 'bright' ? 'saturate(1.04) brightness(1.05) contrast(1.06)' : 'saturate(0.72) brightness(0.94) contrast(1.04)') : '', fx.blur > 0.05 ? `blur(${fx.blur.toFixed(2)}px)` : ''].join(' ').trim() || undefined, transform: fx.scale !== 1 || fx.tx !== 0 ? `translateX(${fx.tx.toFixed(1)}px) scale(${fx.scale.toFixed(4)})` : undefined}}>
+      <AbsoluteFill style={{filter: [freezeOn ? 'saturate(0.72) brightness(0.94) contrast(1.04)' : '', fx.blur > 0.05 ? `blur(${fx.blur.toFixed(2)}px)` : ''].join(' ').trim() || undefined, transform: fx.scale !== 1 || fx.tx !== 0 ? `translateX(${fx.tx.toFixed(1)}px) scale(${fx.scale.toFixed(4)})` : undefined}}>
         {!qcProbe && panels && (
           <>
             {panels.map((P, i) => (
@@ -472,12 +467,7 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
             return <RewindTag key={i} age={s.age} dur={s.dur} label={(s as {label?: string}).label} />;
           case 'scrim':
             // navy veil that lifts a closing question off the court
-            // band (V2 2026-12-02, opt-in): a soft navy band behind the text only, the rest of the frame keeps its light
-            return s.band ? (
-              <AbsoluteFill key={i} style={{background: `linear-gradient(180deg, rgba(5,10,21,0) ${s.band[0] - 8}%, rgba(5,10,21,1) ${s.band[0]}%, rgba(5,10,21,1) ${s.band[1]}%, rgba(5,10,21,0) ${s.band[1] + 8}%)`, opacity: (s.opacity ?? 0.5) * Math.min(1, s.age / 0.3)}} />
-            ) : (
-              <AbsoluteFill key={i} style={{background: '#050A15', opacity: (s.opacity ?? 0.5) * Math.min(1, s.age / 0.3)}} />
-            );
+            return <AbsoluteFill key={i} style={{background: '#050A15', opacity: (s.opacity ?? 0.5) * Math.min(1, s.age / 0.3)}} />;
           case 'step':
             return <StepBadge key={i} n={s.n} text={s.text} age={s.age} dur={s.dur} y={s.y} />;
           case 'counter':
@@ -592,24 +582,27 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
               </div>
             );
           }
-          case 'clock': {
-            const st = s.steps.filter((q) => q.at <= s.age + 1e-6);
-            const cur = st.length ? st[st.length - 1] : s.steps[0];
-            const age = Math.max(0, s.age - cur.at);
-            const o = Math.max(0, Math.min(1, s.age / 0.15, (s.dur - s.age) / 0.25));
-            const k = 1 + 0.32 * Math.max(0, 1 - age / 0.25) ** 2;
-            const red = cur.tone === 'red';
-            const sz = s.size ?? 120;
-            const al = s.align ?? 'right';
+          case 'reads': {
+            const o = Math.max(0, Math.min(1, s.age / 0.2, (s.dur - s.age) / 0.25));
+            const ks = s.keys.map(([a, n]) => [toLocal(a) - (lt - s.age), n] as [number, number]).sort((x, z) => x[0] - z[0]);
+            let cur = -1, since = s.age;
+            for (const [t0, n] of ks) if (s.age >= t0) { cur = n; since = s.age - t0; }
+            const sz = s.size ?? 40;
             return (
-              <div key={i} style={{position: 'absolute', left: 56, right: 56, top: s.y ?? 330, display: 'flex', justifyContent: al === 'left' ? 'flex-start' : al === 'center' ? 'center' : 'flex-end', opacity: o}}>
-                <div data-qc="stamp" style={{display: 'flex', flexDirection: 'column', alignItems: 'center', minWidth: sz * 1.25, padding: '8px 18px 10px', borderRadius: 16,
-                  background: red ? 'rgba(229,72,58,0.95)' : 'rgba(11,28,61,0.9)', border: `4px solid ${red ? '#FFFFFF' : '#C9A24D'}`, boxShadow: '0 8px 26px rgba(0,0,0,0.45)'}}>
-                  <span style={{transform: `scale(${k.toFixed(3)})`, font: `400 ${sz}px Anton, Impact, sans-serif`, lineHeight: 1, color: red ? '#FFFFFF' : '#FFC447', letterSpacing: 2}}>
-                    {cur.skip ? '\u23E9' : cur.text}
-                  </span>
-                  {s.label && <span style={{marginTop: 4, font: '700 26px Inter, sans-serif', letterSpacing: 3, color: '#FFFFFF'}}>{cur.skip ? 'TIME SKIP' : s.label}</span>}
-                </div>
+              <div key={i} style={{position: 'absolute', left: 30, right: 30, top: s.y ?? 1240, display: 'flex', justifyContent: 'center', gap: 14, opacity: o}}>
+                {s.labels.map((lab, j) => {
+                  const on = cur === 99 || cur === j;
+                  const dim = cur >= 0 && cur !== 99 && cur !== j;
+                  const pop = cur === j ? 1 + 0.08 * Math.max(0, 1 - Math.abs(since - 0.12) / 0.12) : 1;
+                  return (
+                    <div key={j} data-qc="stamp" style={{display: 'flex', alignItems: 'stretch', borderRadius: 10, overflow: 'hidden', opacity: dim ? 0.38 : 1,
+                      transform: `scale(${((on ? 1.06 : 1) * pop).toFixed(3)})`, boxShadow: on ? '0 0 22px rgba(255,196,71,0.55)' : '0 4px 14px rgba(0,0,0,0.45)',
+                      border: on ? '3px solid #FFC447' : '3px solid rgba(201,162,77,0.45)'}}>
+                      <span style={{background: on ? '#FFC447' : '#C9A24D', color: '#0B1C3D', font: `400 ${sz}px Anton, Impact, sans-serif`, padding: '4px 12px 0'}}>{j + 1}</span>
+                      <span style={{background: on ? '#0B1C3D' : 'rgba(11,28,61,0.88)', color: on ? '#FFC447' : '#FFFFFF', font: `400 ${sz}px Anton, Impact, sans-serif`, letterSpacing: 2, padding: '4px 14px 0'}}>{lab}</span>
+                    </div>
+                  );
+                })}
               </div>
             );
           }
@@ -677,8 +670,6 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
             return <ArcKey key={i} rows={s.rows} age={s.age} dur={s.dur} y={s.y} />;
           case 'flash':
             return <Flash key={i} age={s.age} color={s.color} strength={s.strength ?? 0.35} />;
-          case 'snapshot':
-            return <Snapshot2D key={i} s={s} age={s.age} dur={s.dur} />;
           case 'stepCount': {
             const cs = countedSteps(play, s.player).slice(0, s.labels.length);
             const g = (play as unknown as {choreo: Record<string, {ev: {gather: number}}>}).choreo[s.player].ev.gather;

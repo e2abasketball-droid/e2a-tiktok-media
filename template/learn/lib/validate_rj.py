@@ -103,6 +103,11 @@ def check(pl):
         t = e['t'] + 1.6
         if t > D:
             continue
+        if 'beat' in marks and t > marks['beat']:
+            # (2026-12-10, E2AL-046 offence view) the offence already beat the action with a pass: the coverage after the
+            # switch is not a defensive rule any more (same exemption as the basket check). Plays without 'beat' unchanged.
+            ck(f"{e['type']} @ {e['t']}: every attacker ahead of the ball is guarded (<= 3 m)", True, f"n/a: beaten by the pass at {marks['beat']}")
+            continue
         i = int(round(t / 0.02))
         h = holder_at(pl, t)
         by = P[h][i][1] if h else 99

@@ -112,9 +112,6 @@ const compilePlayer = (play: Play, id: string): Compiled33 => {
   // ---------------------------------------------------------------- stances (standing intervals)
   // E2A Motion Engine V4 (2026-11-28) opt-in: play.v4 = true -> running layups (no jump shot), trap / help stances
   const V4 = !!(play as Play & {v4?: boolean}).v4;
-  // E2A_ATHLETIC_LOCOMOTION (2026-11-30, opt-in play.loco5): locomotion mode by distance / direction / speed, closeout
-  // sprint -> chop split, box-out and denial stances, rebound jump stop, deterministic off-ball foot adjustments
-  const L5 = !!(play as Play & {loco5?: boolean}).loco5;
   const stanceAt = (t: number): Stance => {
     if (t > tEnd) return 'relaxed';
     // opt-in (2026-12-04, Rebounding IQ V2): an explicit 'relax' action stands the player up (portrait / heights beat)
@@ -169,7 +166,7 @@ const compilePlayer = (play: Play, id: string): Compiled33 => {
     const r = pos(t);
     const fa = Math.atan2(tgt[1] - r[1], tgt[0] - r[0]);
     const a = Math.abs(wrap(Math.atan2(v[1], v[0]) - fa));
-    if (a > 0.96 && a < 2.18) return sp <= (L5 ? 2.4 : 1.8) ? 'shuffle' : 'run';
+    if (a > 0.96 && a < 2.18) return sp <= 1.8 ? 'shuffle' : 'run';
     if (a >= 2.18 && sp < 3.0) return 'backpedal';
     return 'run';
   };
@@ -220,7 +217,7 @@ const compilePlayer = (play: Play, id: string): Compiled33 => {
       if (pc.m !== 'shuffle') continue;
       let vmax = 0;
       for (let t = pc.a; t <= pc.b; t += 0.025) { const v = vel(t); vmax = Math.max(vmax, Math.hypot(v[0], v[1])); }
-      if (vmax > (L5 ? 2.5 : 2.1)) pc.m = 'run';
+      if (vmax > 2.1) pc.m = 'run';
     }
     // V4: a shuffle / backpedal piece is split where a trap or help window starts or ends (the arms change, the feet
     // keep the same footwork), so the trap arms cover exactly the trap
@@ -230,22 +227,6 @@ const compilePlayer = (play: Play, id: string): Compiled33 => {
         const i = pieces.findIndex((pc) => pc.m !== 'run' && ct > pc.a + 0.15 && ct < pc.b - 0.15);
         if (i >= 0) pieces.splice(i, 1, {a: pieces[i].a, b: ct, m: pieces[i].m}, {a: ct, b: pieces[i].b, m: pieces[i].m});
       }
-    }
-    // L5 E2A_ELITE_CLOSEOUT: a run inside a closeout window = sprint until the speed falls under 55 % of its peak,
-    // then chop steps facing the shooter (short, quick, wide, braking) into the balanced arrival
-    const chops: {a: number; b: number}[] = [];
-    if (L5 && def) for (const co of acts.filter((x) => x.type === 'closeout')) {
-      const i = pieces.findIndex((pc) => pc.m === 'run' && pc.b > co.from + 0.2 && pc.a < co.to);
-      if (i < 0) continue;
-      const pc = pieces[i];
-      let vp = 0, tp = pc.a;
-      for (let t = pc.a; t <= pc.b; t += 0.01) { const v = speed(t); if (v > vp) { vp = v; tp = t; } }
-      let tc = -1;
-      for (let t = tp; t <= pc.b; t += 0.01) if (speed(t) < 0.55 * vp) { tc = t; break; }
-      if (tc < 0 || pc.b - tc < 0.2 || tc - pc.a < 0.25) continue;
-      pieces.splice(i, 1, {a: pc.a, b: r3(tc), m: 'run'}, {a: r3(tc), b: pc.b, m: 'closeout' as never});
-      chops.push({a: tc, b: pc.b});
-      summary.push(`closeout: sprint ${r3(pc.a)}-${r3(tc)} s (peak ${r3(vp)} m/s at ${r3(tp)}), chop ${r3(tc)}-${r3(pc.b)} s`);
     }
     for (const pc of pieces) {
       const f = faceAt((pc.a + pc.b) / 2);
@@ -324,29 +305,6 @@ const compilePlayer = (play: Play, id: string): Compiled33 => {
     summary.push(`1-2 stop into the shot: steps ${r3(tk - 0.24)} / ${r3(tk - 0.08)} s, takeoff ${r3(tk)} s`);
   }
   for (const iv of ivs) (iv.moving ? pushMove : pushStands)(iv.a, iv.b);
-  // L5 off-ball life: a defender standing > 1.6 s re-sets his feet (small adjustment steps, alternate feet, deterministic
-  // per player), so a held zone shape is never a frozen statue; offence > 2.2 s gets one small weight-shift step
-  if (L5) {
-    const seed = [...id].reduce((a, ch) => a * 31 + ch.charCodeAt(0), 7);
-    const rnd = (k: number) => { const x = Math.sin(seed * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
-    let k = 0, side: 0 | 1 = (seed % 2) as 0 | 1;
-    for (const iv of ivs) {
-      if (iv.moving || iv.b - iv.a < (def ? 1.6 : 2.2) || iv.a > tEnd) continue;
-      // play.loco5calm[id] = [[a, b], ...]: windows with no adjustment step (a held set: "nobody moves before the pass")
-      const calm = ((play as Play & {loco5calm?: Record<string, [number, number][]>}).loco5calm ?? {})[id] ?? [];
-      if (holding(iv.a + 0.1) || dribbling(iv.a + 0.1)) continue;
-      const gap = def ? 1.05 : 1.9;
-      for (let t = iv.a + 0.55 + 0.4 * rnd(k++); t < iv.b - 0.45; t += gap + 0.45 * rnd(k++)) {
-        if (shots.some((s0) => Math.abs(s0.t0 - t) < 0.8) || passesIn.some((p) => Math.abs(p.t1 - t) < 0.6)) continue;
-        if (calm.some(([ca, cb]) => t > ca - 0.25 && t < cb + 0.1)) continue;
-        if (rebTk.some((tk) => t > tk - 0.9 && t < tk + 1.3)) continue;
-        const sg = side === 0 ? -1 : 1;
-        script.push({k: 'step', side, lift: r3(t - 0.17), land: r3(t), f: r3((rnd(k++) - 0.5) * 0.1), l: r3(sg * (0.17 + 0.03 * rnd(k++))), h: 0.035, heel: 0, toeOff: 0.12});
-        side = (1 - side) as 0 | 1;
-      }
-    }
-    summary.push(`off-ball adjustment steps (deterministic)`);
-  }
   script.push(...oneTwo);
   // ---------------------------------------------------------------- ball primitives
   for (const h of holds.filter((x) => x.dribble)) {

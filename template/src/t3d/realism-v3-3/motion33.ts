@@ -818,7 +818,6 @@ const followOut = (x: Ctx, b: Body, s: NonNullable<Clip32['shot']>): ArmOut => {
 };
 
 // ---------------------------------------------------------------- live dribble (V3.3)
-const sideAt33 = (di: {side?: number}, d: {hand: 1 | -1}) => ((di.side ?? d.hand) >= 0 ? 1 : -1);
 type Drib = Clip32['dribbles'][number];
 /** 2026-12-09 crossover bounces (owner review E2A Learn): for each `cross` time the hand switches on the bounce whose
  *  floor contact comes first at or after (cross - 0.05): the old hand pushes the ball low across the body, the new hand
@@ -869,19 +868,6 @@ const dribbleAt = (x: Ctx, d: Drib, t: number, palmHand?: 1 | -1): {ball: V3; pa
     return b.pelvis[2] - 0.02 - 0.03 * Math.min(1, b.speed / 5);
   };
   const per = (k: number) => (k + 1 < fl.length ? fl[k + 1] - fl[k] : k > 0 ? fl[k] - fl[k - 1] : 0.5);
-  // opt-in crossover (2026-12-05): the bounce whose floor contact is a cross time carries the ball from one hand to the
-  // other (lateral side +-1 -> 0 at the floor -> -+1 at the catch); without d.cross sideAt() === d.hand everywhere
-  const xk = (d.cross ?? []).map((c) => fl.findIndex((f) => Math.abs(f - c) < 1e-3)).filter((k) => k >= 0);
-  function sideAt(q: number): number {
-    let s = d.hand as number;
-    for (const k of xk) {
-      const a = P(k), z = C(k);
-      if (q >= z) s = -s;
-      else if (q > a) return s * (1 - 2 * smooth((q - a) / Math.max(1e-3, z - a)));
-      else break;
-    }
-    return s;
-  }
   // phase boundaries: push p_k before floor k, catch c_k after floor k
   const P = (k: number) => d.push?.[k] ?? fl[k] - DOWN * per(k > 0 ? k - 1 : k);
   const C = (k: number) => d.catch?.[k] ?? fl[k] + UPF * per(k);
@@ -956,17 +942,8 @@ const dribbleAt = (x: Ctx, d: Drib, t: number, palmHand?: 1 | -1): {ball: V3; pa
     const zb0 = topZ(a) - 0.03;
     const va: V3 = [0, 0, -0.6 * downV(k - 1, zb0)], vz: V3 = [0, 0, Math.max(0.2, ballisticUp(k - 1, z1).v)];
     palm = herm3(pa, va, pz, vz, T, u);
-    // crossover bounce: two hands. The pushing hand follows through and waits (its palm stays near the push point), the
-    // receiving hand comes across to meet the ball at the catch; the arm case blends the two by xw
-    if (xk.includes(k - 1)) {
-      const hOld = -sgn(z1 + 1e-3);
-      const pOld = add(palmOn(a, hOld), [0, 0, 0.05 * smooth(u)]);
-      const pNew0 = add(palmOn(z1), [0, 0, 0.1]);
-      const pNew = herm3(pNew0, [0, 0, 0], palmOn(z1), vz, T, smooth(u));
-      return {ball, palm: pNew, touching, xw: smooth(u), pOld, hOld};
-    }
   }
-  return {ball, palm, touching, side: sideAt(t)};
+  return {ball, palm, touching};
 };
 
 /** Rebound IQ (2026-12-04): arms of the rebound jump, on the jump-shot phase clock (clip.shot.reb). Hands up while the
@@ -1630,27 +1607,6 @@ const modeOut = (x: Ctx, m: ArmKey32['m'], b: Body): ArmOut => {
         const s = i === 0 ? -1 : 1;
         return {tip: armRel(b, i, 0.5, 0.24, -0.08), dir: norm(add(add(mul(R, s * 0.55), mul(F, 0.55)), mul(UP, 0.35))), pole: norm(add(mul(UP, -0.85), mul(F, -0.3)))};
       });
-    // E2A_ATHLETIC_LOCOMOTION (2026-11-30, opt-in play.loco5 stances / rebound)
-    case 'boxout':
-      // box-out: elbows out wide and up, forearms vertical, palms forward ("make yourself wide"), hands above the elbows
-      return free((i) => {
-        const s = i === 0 ? -1 : 1;
-        return {tip: armRel(b, i, 0.36, 0.12, 0.08), dir: norm(add(add(mul(UP, 0.85), mul(F, 0.35)), mul(R, s * 0.12))), pole: norm(add(add(mul(R, s * 0.8), mul(UP, -0.4)), mul(F, -0.3)))};
-      });
-    case 'deny': {
-      // high-post denial: the ball-side arm extended into the passing lane (palm to the ball), the other forearm bent
-      // on the cutter's body (feel him), chest to the man, head to the ball
-      const bp = engineBall(play, t);
-      const sideR = (bp[0] - b.chest[0]) * R[0] + (bp[1] - b.chest[1]) * R[1] > 0 ? 1 : 0;
-      return free((i) => {
-        const s = i === 0 ? -1 : 1;
-        if (i === sideR) return {tip: armRel(b, i, 0.52, 0.3, 0.1), dir: norm(add(add(mul(R, s * 0.7), mul(F, 0.45)), mul(UP, 0.3))), pole: norm(add(mul(UP, -0.8), mul(F, -0.35)))};
-        return {tip: armRel(b, i, 0.1, 0.26, -0.3), dir: norm(add(add(mul(F, 0.6), mul(R, s * -0.2)), mul(UP, -0.45))), pole: norm(add(mul(R, s * 0.75), mul(UP, -0.55)))};
-      });
-    }
-    case 'chin':
-      // rebound secured: ball under the chin, elbows out, two hands (protect it from the strip)
-      return grip2(b, c, add(add(b.chest, mul(fwd(b.chestYaw), 0.26)), mul(UP, 0.06)));
     case 'set':
       return gripShot(b, c, setBall(b), 0);
     case 'shoot':
@@ -1876,11 +1832,7 @@ const lookAt = (x: Ctx, b: Body): {yaw: number; pitch: number} => {
       pt = lerp(p0, pt, u);
     }
   }
-  const rel = wrap(yw - b.chestYaw);
-  let off = clamp(rel, -1.22, 1.22);
-  // (lookChain) a target BEHIND the chest flipped the clamped head from +70 to -70 deg in one frame as the chest turned
-  // (X5 recovering): fade the offset to 0 between 110 and 180 deg so the head turns WITH the body instead
-  if ((x.play as {lookChain?: boolean}).lookChain) off *= 1 - smooth((Math.abs(rel) - 1.92) / (Math.PI - 1.92));
+  const off = clamp(wrap(yw - b.chestYaw), -1.22, 1.22);
   return {yaw: b.chestYaw + off, pitch: pt};
 };
 
@@ -2179,6 +2131,7 @@ export const ballArcAt = (play: Play, t: number): {p: V3; v: V3} | null => {
   if (!a) return null;
   return arc(a.P0, a.P1, a.t0, a.t1, Math.min(t, a.t1));
 };
+const ballBusy = new Set<string>();
 /** who owns the ball for the debug / QA counters: holder id, 'flight', or null */
 export const ballOwner33 = (play: Play, t: number): string | null => {
   const tt = clamp(t, 0, play.duration);
