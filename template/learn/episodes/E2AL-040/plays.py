@@ -162,7 +162,7 @@ def offscreen(pid, title, mistake=False):
     if not mistake:
         p.chase('X2', 'O2', 0.0, end + 2.2, [(0.0, 'hip'), (end - 0.2, 'onball')], screens=['O5'], side='over', avoid=['X4', 'X5'],
                 lag=0.18, see={'O5': 1.0})
-        p.bump('X4', go + 0.35, (3.0, 3.05), 'TOP_ON', hold=0.25)
+        p.bump('X4', go + 0.35, (2.8, 2.98), 'TOP_ON', hold=0.15, vmax=1.6)
         rel = r3(end + 0.1)
         p.hold_to(rel)
         c = p.pass_('O3', 'O2', rel, style='chest', mark='p_wing')
@@ -310,7 +310,7 @@ def offswitch(pid, title, game=False):
     end = p.cut('O2', go, [(4.5, 3.4), (4.8, 5.0), (5.0, 6.85)], 'cut', name='offscreen', tag='comes off the screen')
     p.mark('go', go)
     if game:
-        p.bump('X4', go + 0.35, (3.0, 3.05), 'TOP_ON', hold=0.25)
+        p.bump('X4', go + 0.35, (2.8, 2.98), 'TOP_ON', hold=0.15, vmax=1.6)
     p.m['O1'].hold(end - 0.1)
     p._screen_body('O1')['t_off'] = r3(end - 0.15)
     p.lmove('O1', end - 0.05, [(5.2, 3.2), (6.4, 1.6)], 'jog', tag='fades to the corner')
