@@ -50,6 +50,10 @@ export type LearnItem = Timed &
        /** closing line under the panels, shown from `noteAge` seconds into the item */ note?: string; noteSub?: string; noteAge?: number}
     /** 2026-12-08 E2AL-004: big coverage name card over the court (lower-left), e.g. DROP / HEDGE */
     | {type: 'name'; text: string; sub?: string; tone?: 'gold' | 'white' | 'red'; kicker?: string}
+    /** 2026-12-10 E2AL-034 (additive): temporary numerical advantage chip (top centre), e.g. "4 v 3". A gold bar drains from
+     *  `from` to `gone` (GLOBAL s); at `gone` the chip turns red and reads `goneLabel` (the advantage has disappeared).
+     *  Without `gone` it stays gold for the whole item. */
+    | {type: 'adv'; big: string; label: string; gone?: number; goneLabel?: string}
   );
 export type DiagramPanel = {play: string; t0: number; t1: number; label: string; sub?: string; tone?: 'gold' | 'white' | 'red';
   /** players to ring (e.g. ['X5']) */ ring?: string[]; /** seconds of trail behind each player */ trail?: number};
@@ -319,6 +323,27 @@ const Legend2: React.FC<{s: Extract<LearnItem, {type: 'legend2'}>; age: number; 
   );
 };
 
+const Adv: React.FC<{s: Extract<LearnItem, {type: 'adv'}>; t: number; age: number; dur: number}> = ({s, t, age, dur}) => {
+  const o = fade(age, dur, 0.3, 0.35);
+  const isGone = s.gone !== undefined && t >= s.gone;
+  const c = isGone ? RED : GOLD;
+  const span = s.gone !== undefined ? Math.max(0.1, s.gone - s.from) : dur;
+  const left = isGone ? 0 : clamp(1 - (t - s.from) / span);
+  const pop = 0.9 + 0.1 * easeOut(age / 0.35) + (isGone ? 0.06 * clamp(1 - (t - (s.gone as number)) / 0.3) : 0);
+  return (
+    <div style={{position: 'absolute', left: 960, top: 46, transform: `translateX(-50%) scale(${pop})`, opacity: o, display: 'flex', alignItems: 'center', gap: 22,
+      background: `rgba(${NAVY_RGB},0.9)`, padding: '12px 30px 14px', border: `3px solid ${c}`, boxShadow: '0 10px 40px rgba(0,0,0,0.45)'}}>
+      <div style={{font: `400 64px/1 ${ANTON}`, color: c, letterSpacing: 2, textDecoration: isGone ? 'line-through' : 'none'}}>{s.big}</div>
+      <div style={{display: 'flex', flexDirection: 'column', gap: 10}}>
+        <div style={{font: `800 24px/1 ${INTER}`, letterSpacing: 5, color: WHITE}}>{isGone ? (s.goneLabel ?? 'ADVANTAGE GONE') : s.label}</div>
+        <div style={{width: 260, height: 8, background: 'rgba(255,255,255,0.18)'}}>
+          <div style={{width: `${left * 100}%`, height: 8, background: c}} />
+        </div>
+      </div>
+    </div>
+  );
+};
+
 const Name: React.FC<{s: Extract<LearnItem, {type: 'name'}>; age: number; dur: number}> = ({s, age, dur}) => {
   const o = fade(age, dur, 0.35, 0.4);
   const u = easeOut(age / 0.5);
@@ -518,6 +543,7 @@ export const LearnLayer: React.FC<{items: LearnItem[]; plays?: Record<string, Pl
           case 'thumb': return <Thumb key={i} s={s} />;
           case 'legend2': return <Legend2 key={i} s={s} age={age} dur={dur} />;
           case 'name': return <Name key={i} s={s} age={age} dur={dur} />;
+          case 'adv': return <Adv key={i} s={s} t={t} age={age} dur={dur} />;
           case 'table': return <Table key={i} s={s} t={t} age={age} dur={dur} />;
           case 'diagram': return <Diagram key={i} s={s} age={age} dur={dur} plays={plays} />;
           default: return null;

@@ -1,0 +1,557 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -19.06,
+ "voice_in": {
+  "I": -25.1,
+  "LRA": 4.3,
+  "TP": -6.1
+ },
+ "voice_out": {
+  "I": -16.3,
+  "LRA": 3.9,
+  "TP": -1.9
+ },
+ "lines": [
+  {
+   "text": "Two defenders jump the ball. The best teams punish it with one simple action: the short roll.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.83,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.1
+  },
+  {
+   "text": "The screener stops in the space behind the pressure, catches, and plays four on three.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.19,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.84
+  },
+  {
+   "text": "When to use it, and how to read the defense after the catch.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.09,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.99
+  },
+  {
+   "text": "After a ball screen, the screener has three choices.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.47,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.75
+  },
+  {
+   "text": "The full roll: all the way to the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.26,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.9
+  },
+  {
+   "text": "The pick and pop: out to the three-point line.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.6,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.63
+  },
+  {
+   "text": "And the short roll: he stops in the open space between the screen and the basket.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.8,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.3
+  },
+  {
+   "text": "Why stop there? Against heavy pressure, that space is empty.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.29,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.39
+  },
+  {
+   "text": "Use it when the defense puts two players on the ball.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.38,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.82
+  },
+  {
+   "text": "Against a blitz, both defenders trap the ball handler, high above the screen.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.47,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.47
+  },
+  {
+   "text": "Against an aggressive hedge, the big jumps out to stop the ball, and is late getting back.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.58,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.36
+  },
+  {
+   "text": "And against high coverages, where the big plays at the level of the screen.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.57,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.47
+  },
+  {
+   "text": "Two defenders on the ball means four against three behind it. The short roller is the bridge.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.22,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.91
+  },
+  {
+   "text": "It starts with the ball handler.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.9,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.16
+  },
+  {
+   "text": "Under pressure, stay balanced, and keep your dribble alive.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.08,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.03
+  },
+  {
+   "text": "Retreat a dribble to stretch the trap, and find the roller.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.47,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.36
+  },
+  {
+   "text": "Create a passing angle. A pocket pass, low and quick, past the trap.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.66,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.7
+  },
+  {
+   "text": "Or, when the hands are low, pass over the top.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.26,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.82
+  },
+  {
+   "text": "Timing is everything. One second late, and the defense has recovered.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.15,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.29
+  },
+  {
+   "text": "Now the short roller.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.97,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.98
+  },
+  {
+   "text": "Find the open space, usually around the free-throw line, away from the help.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.43,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.67
+  },
+  {
+   "text": "Show your hands as a target, with a low, balanced base.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.7,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.39
+  },
+  {
+   "text": "Scan before the ball arrives, and catch with your body open to the basket.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.77,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.28
+  },
+  {
+   "text": "If the help is high, receive lower. If it sinks, stop higher.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.57,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.48
+  },
+  {
+   "text": "Catch, face, decide. Quickly, and under control.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.32,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.33
+  },
+  {
+   "text": "Here is the advantage. Two defenders are on the ball.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.42,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.7
+  },
+  {
+   "text": "The pass beats the trap. Behind it: four attackers, three defenders.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.23,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.24
+  },
+  {
+   "text": "Now watch the recovery. The trappers sprint back, and the helpers rotate.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.38,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.37
+  },
+  {
+   "text": "The advantage lasts about two seconds. See it on the catch, or it is gone.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.13,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.03
+  },
+  {
+   "text": "Four defensive reactions. Four reads.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.36,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.23
+  },
+  {
+   "text": "Read one: the defense stays deep. Nobody steps up. Take the short, open shot.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.72,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.57
+  },
+  {
+   "text": "Read two: the low man steps up to stop the roller. The rim is empty. Pass inside to the dunker spot.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.91,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.04
+  },
+  {
+   "text": "Read three: the weak side collapses into the paint. Kick it to the open shooter.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.08,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.05
+  },
+  {
+   "text": "Read four: the defense closes the first options. Don't force it. Pivot, and move the ball on.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.02,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.01
+  },
+  {
+   "text": "Watch the low man first, then the weak-side helper. They give you the answer.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.57,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.42
+  },
+  {
+   "text": "The other three players make the short roll work.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.1,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.88
+  },
+  {
+   "text": "Shooters in the corners keep the helpers wide.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.88,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.19
+  },
+  {
+   "text": "A player in the dunker spot punishes the low man for stepping up.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.57,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.29
+  },
+  {
+   "text": "The weak side relocates into view, and cuts when his defender turns his head.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.78,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.25
+  },
+  {
+   "text": "And the ball handler, once out of the trap, becomes an outlet.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.44,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.42
+  },
+  {
+   "text": "The wrong way: two players drift into the lane. No space, and the help is already there.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.06,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.01
+  },
+  {
+   "text": "The short roller is a second playmaker.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.16,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.0
+  },
+  {
+   "text": "He can drive the gap and kick.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.28,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.3
+  },
+  {
+   "text": "Find the big inside with a dump-off pass.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.58,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.49
+  },
+  {
+   "text": "Make the extra pass.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -22.46,
+   "gain_db": 1.9,
+   "level_out_rel_db": -1.66
+  },
+  {
+   "text": "Hand the ball off to a cutting guard.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.07,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.95
+  },
+  {
+   "text": "Or attack a flying closeout.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.88,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.83
+  },
+  {
+   "text": "Rolling too deep. He runs into the help, and the space is wasted.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.21,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.16
+  },
+  {
+   "text": "The right way: stop in the open space.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.3,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.43
+  },
+  {
+   "text": "Catching with his back to the basket. He cannot see the defense.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.36,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.34
+  },
+  {
+   "text": "The right way: catch open to the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.84,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.98
+  },
+  {
+   "text": "Predetermining the pass. Straight into the rotation.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.53,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.47
+  },
+  {
+   "text": "The right way: read the low man first.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.33,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.24
+  },
+  {
+   "text": "Poor weak-side spacing. One helper can guard two players.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.02,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.09
+  },
+  {
+   "text": "The right way: corner and dunker spot, wide and deep.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.02,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.01
+  },
+  {
+   "text": "Holding the ball too long. The four on three is gone.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.39,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.86
+  },
+  {
+   "text": "The right way: catch, face, decide.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.9,
+   "gain_db": 0.33,
+   "level_out_rel_db": -1.84
+  },
+  {
+   "text": "Forcing a pass into a closed lane. Turnover.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.45,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.28
+  },
+  {
+   "text": "The right way: if it is closed, move it on.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.34,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.24
+  },
+  {
+   "text": "Three game situations. First, against the blitz.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.4,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.36
+  },
+  {
+   "text": "Two on the ball. Pocket pass. The low man steps up, and the dump-off finds the big for the finish.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.51,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.3
+  },
+  {
+   "text": "Second, against a hedge.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.84,
+   "gain_db": 0.28,
+   "level_out_rel_db": -1.61
+  },
+  {
+   "text": "The hedge stays too long. The weak side collapses, and the kick-out finds the shooter.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.2,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.22
+  },
+  {
+   "text": "Third, the secondary drive.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.23,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.23
+  },
+  {
+   "text": "The defense recovers. So he drives the gap, the help comes, and the extra pass finds the corner.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.22,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.31
+  },
+  {
+   "text": "Stop in the space behind the pressure. Catch open to the rim. Read the low man, then the weak side. Decide fast: the advantage is temporary.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.85,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.87
+  },
+  {
+   "text": "E2A Learn. More than a game.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.84,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.35
+  }
+ ],
+ "mix": {
+  "I": -14.6,
+  "LRA": 4.2,
+  "TP": -1.5
+ }
+}
