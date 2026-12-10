@@ -1,0 +1,7 @@
+{
+ "model_id": "eleven_v4",
+ "voice_id": "9rR45HW0vcBmpCbkc4m9",
+ "generations_count": 1,
+ "prompt": "[intriguing, urgent coach] The two-one-two zone has a blind spot. Attack it! [fast, energetic, confident coach] When the ball moves to the wing, the defence shifts and the opposite low defender has to protect the inside. Send your shooter to the far corner and use your big man to screen that defender's recovery. Now skip the ball across. If the screen buys enough time, take the corner three. But watch what happens if he recovers. The screener can open inside. Find him before the help closes the gap. Shift the zone. Screen the recovery. Attack the space.",
+ "_note": "leave voice_settings unset (the approved V3 take used the connector defaults); never re-run a call to retry"
+}
