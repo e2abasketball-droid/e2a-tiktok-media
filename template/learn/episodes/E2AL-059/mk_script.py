@@ -28,7 +28,7 @@ L = [
  (C, "D five is already deep, so he takes the middle of the back line."),
  (C, "The next defender back takes the ball-side low spot. The last one back fills the weak side."),
  (C, "The two players nearest the ball take the top. The first stops the ball, the second fills the other guard spot."),
- (C, "Nobody runs to an old spot. D four is ball side, so D four takes the low spot. Spots are filled, not owned."),
+ (C, "Nobody runs to an old spot. D four was the middle of the press. Now he is the next one back, so he takes the low spot. Spots are filled, not owned."),
  (C, "Watch it at game speed. Ball stopped, paint full, zone set."),
  (C, "Chapter five. From the diamond into man-to-man."),
  (C, "Match from the inside out. Basket first, then the ball, then the nearest open man."),
