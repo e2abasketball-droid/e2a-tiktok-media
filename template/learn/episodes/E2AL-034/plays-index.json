@@ -331,7 +331,7 @@
  },
  "e2al34-dho": {
   "title": "E2AL-034 short roller hands off",
-  "duration": 11.201,
+  "duration": 11.432,
   "marks": {
    "start": 0.0,
    "set": 2.05,
@@ -350,10 +350,10 @@
    "cut": 4.844,
    "p_dho": 6.704,
    "p_dho_c": 6.904,
-   "downhill": 7.707,
-   "shot": 9.081,
-   "shot_in": 10.001,
-   "end": 11.201
+   "downhill": 7.897,
+   "shot": 9.312,
+   "shot_in": 10.232,
+   "end": 11.432
   },
   "coverage": "blitz"
  },

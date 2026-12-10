@@ -2150,7 +2150,11 @@
    "style": "overhead",
    "eyes": 0.35,
    "arc": 3.4,
-   "intercept": true
+   "intercept": true,
+   "overTrap": [
+    "X1",
+    "X5"
+   ]
   },
   {
    "type": "hold",

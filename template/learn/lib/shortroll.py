@@ -126,7 +126,7 @@ def shortroll_base(pid, title, cov='blitz', lead=0.0, spot=SPOT, wing=False, pas
         p.guard('X5', 'O1', G + 0.1)
         p.dribble('O1', G, G + 1.05, [(0.6, 9.8), (1.35, 9.7)], 'jog', mark='attack')
         p.move('X5', G + 0.1, [(1.95, 9.0)], 'shuffle', tag='at the level, contains')
-        p.move('X1', G + 0.35, [(0.15, 10.45), (1.55, 10.7)], 'run', vmax=3.6, tag='over the top')
+        p.move('X1', G + 0.35, [(-0.45, 9.6), (0.2, 10.5), (1.55, 10.7)], 'jog', dur=1.6, tag='over the top')
         tp = max(pass_at or G + 1.1, p.m['O1'].t)
     # short roll: out of the screen, down to the open space, stop, show the hands
     p.move('O5', G + 0.45, [(spot[0] + 0.1, (S[1] + spot[1]) / 2 + 0.15), spot], 'jog', tag='short roll')
