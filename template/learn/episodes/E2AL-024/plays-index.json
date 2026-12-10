@@ -1,0 +1,440 @@
+{
+ "e2al24-cut-good": {
+  "title": "E2AL-024 cutter exchange (good)",
+  "duration": 9.867,
+  "marks": {
+   "start": 0.0,
+   "p_entry": 0.9,
+   "p_entry_c": 1.64,
+   "cut": 0.9,
+   "lane": 2.316,
+   "fill": 5.27,
+   "handoff": 2.316,
+   "p_rev": 5.448,
+   "p_rev_c": 6.188,
+   "p_corner": 7.488,
+   "p_corner_c": 8.267,
+   "end": 9.867
+  },
+  "calls": [
+   {
+    "t": 2.216,
+    "player": "X3",
+    "text": "YOURS!"
+   },
+   {
+    "t": 2.466,
+    "player": "X4",
+    "text": "GOT HIM!"
+   }
+  ],
+  "mistake": false,
+  "exchanges": [
+   {
+    "t": 2.316,
+    "cutter": "O3",
+    "from": "X3",
+    "to": "X4",
+    "returns": "O4"
+   }
+  ]
+ },
+ "e2al24-cut-nocall": {
+  "title": "E2AL-024 cutter exchange (nocall)",
+  "duration": 7.186,
+  "marks": {
+   "start": 0.0,
+   "p_entry": 0.9,
+   "p_entry_c": 1.64,
+   "cut": 0.9,
+   "lane": 2.514,
+   "fill": 5.469,
+   "p_layup": 2.64,
+   "p_layup_c": 3.477,
+   "layup": 4.075,
+   "layup_in": 4.475,
+   "gather": 3.477,
+   "end": 7.186
+  },
+  "calls": [],
+  "mistake": true,
+  "exchanges": []
+ },
+ "e2al24-cut-double": {
+  "title": "E2AL-024 cutter exchange (double)",
+  "duration": 9.38,
+  "marks": {
+   "start": 0.0,
+   "p_entry": 0.9,
+   "p_entry_c": 1.64,
+   "cut": 0.9,
+   "lane": 2.316,
+   "fill": 5.27,
+   "p_open": 5.77,
+   "p_open_c": 6.51,
+   "shot": 7.11,
+   "shot_in": 8.18,
+   "end": 9.38
+  },
+  "calls": [],
+  "mistake": true,
+  "exchanges": []
+ },
+ "e2al24-cut-late": {
+  "title": "E2AL-024 cutter exchange (late)",
+  "duration": 7.186,
+  "marks": {
+   "start": 0.0,
+   "p_entry": 0.9,
+   "p_entry_c": 1.64,
+   "cut": 0.9,
+   "lane": 2.514,
+   "fill": 5.469,
+   "letgo": 2.754,
+   "p_layup": 2.64,
+   "p_layup_c": 3.475,
+   "layup": 4.073,
+   "layup_in": 4.473,
+   "gather": 3.475,
+   "end": 7.186
+  },
+  "calls": [],
+  "mistake": true,
+  "exchanges": [
+   {
+    "t": 2.754,
+    "cutter": "O3",
+    "from": "X3",
+    "to": "X4",
+    "returns": "O4",
+    "late": true
+   }
+  ]
+ },
+ "e2al24-cut-zone": {
+  "title": "E2AL-024 cutter exchange (zone)",
+  "duration": 7.588,
+  "marks": {
+   "start": 0.0,
+   "p_entry": 0.9,
+   "p_entry_c": 1.64,
+   "cut": 0.9,
+   "lane": 2.316,
+   "fill": 5.27,
+   "p_rev": 5.448,
+   "p_rev_c": 6.188,
+   "end": 7.588
+  },
+  "calls": [],
+  "mistake": false,
+  "exchanges": []
+ },
+ "e2al24-cut-man": {
+  "title": "E2AL-024 cutter exchange (man)",
+  "duration": 7.588,
+  "marks": {
+   "start": 0.0,
+   "p_entry": 0.9,
+   "p_entry_c": 1.64,
+   "cut": 0.9,
+   "lane": 2.316,
+   "fill": 5.27,
+   "p_rev": 5.448,
+   "p_rev_c": 6.188,
+   "end": 7.588
+  },
+  "calls": [],
+  "mistake": false,
+  "exchanges": []
+ },
+ "e2al24-form": {
+  "title": "E2AL-024 the 2-3 copies a 1-2-2 (match the set)",
+  "duration": 7.14,
+  "marks": {
+   "start": 0.0,
+   "arrive": 0.3,
+   "match": 1.5,
+   "p_wing": 4.6,
+   "p_wing_c": 5.34,
+   "end": 7.14
+  },
+  "calls": [
+   {
+    "t": 1.5,
+    "player": "X1",
+    "text": "BALL!"
+   },
+   {
+    "t": 1.8,
+    "player": "X3",
+    "text": "GOT THREE!"
+   },
+   {
+    "t": 2.0,
+    "player": "X4",
+    "text": "CORNER!"
+   }
+  ],
+  "mistake": false,
+  "exchanges": []
+ },
+ "e2al24-twog": {
+  "title": "E2AL-024 two guards: the 2-3 stays a 2-3",
+  "duration": 7.861,
+  "marks": {
+   "start": 0.0,
+   "p_guard": 1.4,
+   "p_guard_c": 2.095,
+   "p_wing": 3.395,
+   "p_wing_c": 4.228,
+   "p_back": 5.628,
+   "p_back_c": 6.461,
+   "end": 7.861
+  },
+  "calls": [],
+  "mistake": false,
+  "exchanges": []
+ },
+ "e2al24-rules": {
+  "title": "E2AL-024 on the ball, one pass away, two passes away; the drive",
+  "duration": 8.722,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.8,
+   "p_wing_c": 1.54,
+   "settled": 2.74,
+   "drive": 4.14,
+   "help": 5.298,
+   "p_kick": 5.948,
+   "p_kick_c": 6.522,
+   "recover": 5.948,
+   "end": 8.722
+  },
+  "calls": [
+   {
+    "t": 4.44,
+    "player": "X5",
+    "text": "HELP!"
+   }
+  ],
+  "mistake": false,
+  "exchanges": []
+ },
+ "e2al24-bscreen": {
+  "title": "E2AL-024 ball screen: over the top, show and recover",
+  "duration": 6.393,
+  "marks": {
+   "start": 0.0,
+   "use": 2.093,
+   "bscreen": 2.443,
+   "bscreen_hit": 2.793,
+   "show": 2.643,
+   "recover": 3.243,
+   "p_wing": 4.143,
+   "p_wing_c": 4.793,
+   "end": 6.393
+  },
+  "calls": [
+   {
+    "t": 2.143,
+    "player": "X5",
+    "text": "SCREEN LEFT!"
+   }
+  ],
+  "mistake": false,
+  "exchanges": []
+ },
+ "e2al24-rev": {
+  "title": "E2AL-024 ball reversal",
+  "duration": 6.33,
+  "marks": {
+   "start": 0.0,
+   "p_top": 1.4,
+   "p_top_c": 2.14,
+   "p_left": 3.19,
+   "p_left_c": 3.93,
+   "settled": 5.03,
+   "end": 6.33
+  },
+  "calls": [],
+  "mistake": false,
+  "exchanges": []
+ },
+ "e2al24-screen-good": {
+  "title": "E2AL-024 screen away, switch by area (good)",
+  "duration": 9.208,
+  "marks": {
+   "start": 0.0,
+   "p_left": 0.7,
+   "p_left_c": 1.44,
+   "screen": 3.598,
+   "switch": 3.398,
+   "p_back": 4.207,
+   "p_back_c": 4.947,
+   "p_corner": 5.947,
+   "p_corner_c": 7.408,
+   "end": 9.208
+  },
+  "calls": [
+   {
+    "t": 3.098,
+    "player": "X5",
+    "text": "SWITCH!"
+   },
+   {
+    "t": 3.298,
+    "player": "X2",
+    "text": "SWITCH!"
+   }
+  ],
+  "mistake": false,
+  "exchanges": []
+ },
+ "e2al24-screen-late": {
+  "title": "E2AL-024 screen away, switch by area (late)",
+  "duration": 10.178,
+  "marks": {
+   "start": 0.0,
+   "p_left": 0.7,
+   "p_left_c": 1.44,
+   "screen": 3.598,
+   "screen_hit": 4.148,
+   "stuck": 4.148,
+   "p_back": 4.207,
+   "p_back_c": 4.947,
+   "p_corner": 5.947,
+   "p_corner_c": 7.408,
+   "shot": 7.908,
+   "shot_in": 8.978,
+   "end": 10.178
+  },
+  "calls": [],
+  "mistake": true,
+  "exchanges": []
+ },
+ "e2al24-hp-good": {
+  "title": "E2AL-024 high post flash (good)",
+  "duration": 7.766,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.7,
+   "p_wing_c": 1.44,
+   "flash": 2.04,
+   "arrive": 3.826,
+   "p_back": 5.226,
+   "p_back_c": 5.966,
+   "end": 7.766
+  },
+  "calls": [
+   {
+    "t": 2.24,
+    "player": "X5",
+    "text": "FLASH!"
+   },
+   {
+    "t": 2.44,
+    "player": "X4",
+    "text": "I GOT THE RIM!"
+   }
+  ],
+  "mistake": false,
+  "exchanges": []
+ },
+ "e2al24-hp-empty": {
+  "title": "E2AL-024 high post flash (empty)",
+  "duration": 9.142,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.7,
+   "p_wing_c": 1.44,
+   "flash": 2.04,
+   "arrive": 3.826,
+   "p_hp": 3.776,
+   "p_hp_c": 4.451,
+   "collapse": 4.951,
+   "p_kick": 5.601,
+   "p_kick_c": 6.372,
+   "shot": 6.872,
+   "shot_in": 7.942,
+   "end": 9.142
+  },
+  "calls": [],
+  "mistake": true,
+  "exchanges": []
+ },
+ "e2al24-weak-good": {
+  "title": "E2AL-024 weak side, back door (good)",
+  "duration": 6.876,
+  "marks": {
+   "start": 0.0,
+   "p_top": 1.3,
+   "p_top_c": 2.04,
+   "backdoor": 1.69,
+   "end": 6.876
+  },
+  "calls": [
+   {
+    "t": 1.89,
+    "player": "X3",
+    "text": "BACK DOOR!"
+   }
+  ],
+  "mistake": false,
+  "exchanges": []
+ },
+ "e2al24-weak-bad": {
+  "title": "E2AL-024 weak side, back door (bad)",
+  "duration": 6.109,
+  "marks": {
+   "start": 0.0,
+   "p_top": 1.3,
+   "p_top_c": 2.04,
+   "backdoor": 1.69,
+   "p_layup": 3.04,
+   "p_layup_c": 3.911,
+   "layup": 4.509,
+   "layup_in": 4.909,
+   "gather": 3.911,
+   "end": 6.109
+  },
+  "calls": [],
+  "mistake": true,
+  "exchanges": []
+ },
+ "e2al24-reb-good": {
+  "title": "E2AL-024 defensive rebound (good)",
+  "duration": 5.71,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.7,
+   "p_wing_c": 1.44,
+   "shot": 2.44,
+   "rim": 3.49,
+   "boxout": 2.99,
+   "reb": 4.11,
+   "end": 5.71
+  },
+  "calls": [],
+  "mistake": false,
+  "exchanges": []
+ },
+ "e2al24-reb-nobox": {
+  "title": "E2AL-024 defensive rebound (nobox)",
+  "duration": 7.481,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.7,
+   "p_wing_c": 1.44,
+   "shot": 2.44,
+   "rim": 3.49,
+   "noboxout": 2.84,
+   "reb": 4.411,
+   "putback": 5.361,
+   "putback_in": 6.281,
+   "end": 7.481
+  },
+  "calls": [],
+  "mistake": true,
+  "exchanges": []
+ }
+}

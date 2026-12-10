@@ -1,0 +1,522 @@
+{
+ "pass": 86,
+ "total": 86,
+ "checks": [
+  {
+   "play": "e2al24-cut-good",
+   "check": "one man, one defender (assignments)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al24-cut-good",
+   "check": "one man, one defender (no two defenders within 1.4 m > 1.0 s)",
+   "pass": true,
+   "info": "{'O5': 0.9}"
+  },
+  {
+   "play": "e2al24-cut-good",
+   "check": "nobody left over (returning to the area <= 1.2 s)",
+   "pass": true,
+   "info": "{'O4': 0.7}"
+  },
+  {
+   "play": "e2al24-cut-good",
+   "check": "pressure on O1 @2.5",
+   "pass": true,
+   "info": "1.17 m"
+  },
+  {
+   "play": "e2al24-cut-good",
+   "check": "rim protected @2.5",
+   "pass": true,
+   "info": "1.25 m"
+  },
+  {
+   "play": "e2al24-cut-good",
+   "check": "pressure on O2 @7.1",
+   "pass": true,
+   "info": "1.17 m"
+  },
+  {
+   "play": "e2al24-cut-good",
+   "check": "rim protected @7.1",
+   "pass": true,
+   "info": "3.20 m"
+  },
+  {
+   "play": "e2al24-cut-good",
+   "check": "pressure on O3 @9.2",
+   "pass": true,
+   "info": "1.17 m"
+  },
+  {
+   "play": "e2al24-cut-good",
+   "check": "rim protected @9.2",
+   "pass": true,
+   "info": "2.98 m"
+  },
+  {
+   "play": "e2al24-cut-good",
+   "check": "high post never empty (a flash may lead by 0.5 s)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al24-cut-good",
+   "check": "handoff X3->X4 at the lane line",
+   "pass": true,
+   "info": "x -2.40, receiver 1.09 m"
+  },
+  {
+   "play": "e2al24-cut-nocall",
+   "check": "mistake shown: nobody takes the cutter",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al24-cut-double",
+   "check": "mistake shown: two defenders on the cutter",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al24-cut-late",
+   "check": "mistake shown: let go in the middle of the paint",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al24-form",
+   "check": "one man, one defender (assignments)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al24-form",
+   "check": "one man, one defender (no two defenders within 1.4 m > 1.0 s)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al24-form",
+   "check": "nobody left over (returning to the area <= 1.2 s)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al24-form",
+   "check": "pressure on O2 @6.2",
+   "pass": true,
+   "info": "1.17 m"
+  },
+  {
+   "play": "e2al24-form",
+   "check": "rim protected @6.2",
+   "pass": true,
+   "info": "2.00 m"
+  },
+  {
+   "play": "e2al24-form",
+   "check": "high post never empty (a flash may lead by 0.5 s)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al24-twog",
+   "check": "one man, one defender (assignments)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al24-twog",
+   "check": "one man, one defender (no two defenders within 1.4 m > 1.0 s)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al24-twog",
+   "check": "nobody left over (returning to the area <= 1.2 s)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al24-twog",
+   "check": "pressure on O2 @3.0",
+   "pass": true,
+   "info": "1.17 m"
+  },
+  {
+   "play": "e2al24-twog",
+   "check": "rim protected @3.0",
+   "pass": true,
+   "info": "3.21 m"
+  },
+  {
+   "play": "e2al24-twog",
+   "check": "pressure on O4 @5.1",
+   "pass": true,
+   "info": "1.17 m"
+  },
+  {
+   "play": "e2al24-twog",
+   "check": "rim protected @5.1",
+   "pass": true,
+   "info": "2.21 m"
+  },
+  {
+   "play": "e2al24-twog",
+   "check": "pressure on O2 @7.4",
+   "pass": true,
+   "info": "1.17 m"
+  },
+  {
+   "play": "e2al24-twog",
+   "check": "rim protected @7.4",
+   "pass": true,
+   "info": "3.23 m"
+  },
+  {
+   "play": "e2al24-twog",
+   "check": "high post never empty (a flash may lead by 0.5 s)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al24-rules",
+   "check": "one man, one defender (assignments)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al24-rules",
+   "check": "one man, one defender (no two defenders within 1.4 m > 1.0 s)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al24-rules",
+   "check": "nobody left over (returning to the area <= 1.2 s)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al24-rules",
+   "check": "pressure on O2 @2.4",
+   "pass": true,
+   "info": "1.17 m"
+  },
+  {
+   "play": "e2al24-rules",
+   "check": "rim protected @2.4",
+   "pass": true,
+   "info": "2.00 m"
+  },
+  {
+   "play": "e2al24-rules",
+   "check": "pressure on O1 @7.4",
+   "pass": true,
+   "info": "1.17 m"
+  },
+  {
+   "play": "e2al24-rules",
+   "check": "rim protected @7.4",
+   "pass": true,
+   "info": "2.00 m"
+  },
+  {
+   "play": "e2al24-rules",
+   "check": "high post never empty (a flash may lead by 0.5 s)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al24-bscreen",
+   "check": "one man, one defender (assignments)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al24-bscreen",
+   "check": "one man, one defender (no two defenders within 1.4 m > 1.0 s)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al24-bscreen",
+   "check": "nobody left over (returning to the area <= 1.2 s)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al24-bscreen",
+   "check": "pressure on O2 @5.7",
+   "pass": true,
+   "info": "1.17 m"
+  },
+  {
+   "play": "e2al24-bscreen",
+   "check": "rim protected @5.7",
+   "pass": true,
+   "info": "2.00 m"
+  },
+  {
+   "play": "e2al24-bscreen",
+   "check": "high post never empty (a flash may lead by 0.5 s)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al24-rev",
+   "check": "one man, one defender (assignments)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al24-rev",
+   "check": "one man, one defender (no two defenders within 1.4 m > 1.0 s)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al24-rev",
+   "check": "nobody left over (returning to the area <= 1.2 s)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al24-rev",
+   "check": "pressure on O1 @3.0",
+   "pass": true,
+   "info": "1.17 m"
+  },
+  {
+   "play": "e2al24-rev",
+   "check": "rim protected @3.0",
+   "pass": true,
+   "info": "2.00 m"
+  },
+  {
+   "play": "e2al24-rev",
+   "check": "pressure on O3 @4.8",
+   "pass": true,
+   "info": "1.17 m"
+  },
+  {
+   "play": "e2al24-rev",
+   "check": "rim protected @4.8",
+   "pass": true,
+   "info": "1.64 m"
+  },
+  {
+   "play": "e2al24-rev",
+   "check": "high post never empty (a flash may lead by 0.5 s)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al24-screen-good",
+   "check": "one man, one defender (assignments)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al24-screen-good",
+   "check": "one man, one defender (no two defenders within 1.4 m > 1.0 s)",
+   "pass": true,
+   "info": "{'O5': 0.3}"
+  },
+  {
+   "play": "e2al24-screen-good",
+   "check": "nobody left over (returning to the area <= 1.2 s)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al24-screen-good",
+   "check": "pressure on O3 @2.3",
+   "pass": true,
+   "info": "1.17 m"
+  },
+  {
+   "play": "e2al24-screen-good",
+   "check": "rim protected @2.3",
+   "pass": true,
+   "info": "1.54 m"
+  },
+  {
+   "play": "e2al24-screen-good",
+   "check": "pressure on O1 @5.8",
+   "pass": true,
+   "info": "1.45 m"
+  },
+  {
+   "play": "e2al24-screen-good",
+   "check": "rim protected @5.8",
+   "pass": true,
+   "info": "1.17 m"
+  },
+  {
+   "play": "e2al24-screen-good",
+   "check": "pressure on O2 @8.3",
+   "pass": true,
+   "info": "1.19 m"
+  },
+  {
+   "play": "e2al24-screen-good",
+   "check": "rim protected @8.3",
+   "pass": true,
+   "info": "2.00 m"
+  },
+  {
+   "play": "e2al24-screen-good",
+   "check": "high post never empty (a flash may lead by 0.5 s)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al24-screen-late",
+   "check": "mistake shown: X2 stuck on the screen, nobody switches",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al24-hp-good",
+   "check": "one man, one defender (assignments)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al24-hp-good",
+   "check": "one man, one defender (no two defenders within 1.4 m > 1.0 s)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al24-hp-good",
+   "check": "nobody left over (returning to the area <= 1.2 s)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al24-hp-good",
+   "check": "pressure on O2 @2.3",
+   "pass": true,
+   "info": "1.17 m"
+  },
+  {
+   "play": "e2al24-hp-good",
+   "check": "rim protected @2.3",
+   "pass": true,
+   "info": "2.13 m"
+  },
+  {
+   "play": "e2al24-hp-good",
+   "check": "pressure on O1 @6.9",
+   "pass": true,
+   "info": "1.17 m"
+  },
+  {
+   "play": "e2al24-hp-good",
+   "check": "rim protected @6.9",
+   "pass": true,
+   "info": "1.08 m"
+  },
+  {
+   "play": "e2al24-hp-good",
+   "check": "high post never empty (a flash may lead by 0.5 s)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al24-hp-empty",
+   "check": "mistake shown: high post empty",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al24-weak-good",
+   "check": "one man, one defender (assignments)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al24-weak-good",
+   "check": "one man, one defender (no two defenders within 1.4 m > 1.0 s)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al24-weak-good",
+   "check": "nobody left over (returning to the area <= 1.2 s)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al24-weak-good",
+   "check": "pressure on O1 @2.9",
+   "pass": true,
+   "info": "1.17 m"
+  },
+  {
+   "play": "e2al24-weak-good",
+   "check": "rim protected @2.9",
+   "pass": true,
+   "info": "2.00 m"
+  },
+  {
+   "play": "e2al24-weak-good",
+   "check": "high post never empty (a flash may lead by 0.5 s)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al24-weak-bad",
+   "check": "mistake shown: X3 loses the back-door cutter",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al24-reb-good",
+   "check": "one man, one defender (assignments)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al24-reb-good",
+   "check": "one man, one defender (no two defenders within 1.4 m > 1.0 s)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al24-reb-good",
+   "check": "nobody left over (returning to the area <= 1.2 s)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al24-reb-good",
+   "check": "pressure on O2 @2.3",
+   "pass": true,
+   "info": "1.11 m"
+  },
+  {
+   "play": "e2al24-reb-good",
+   "check": "rim protected @2.3",
+   "pass": true,
+   "info": "2.00 m"
+  },
+  {
+   "play": "e2al24-reb-good",
+   "check": "high post never empty (a flash may lead by 0.5 s)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al24-reb-nobox",
+   "check": "mistake shown: O5 gets the offensive rebound",
+   "pass": true,
+   "info": ""
+  }
+ ]
+}

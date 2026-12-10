@@ -64,6 +64,8 @@ class MUPlay(MPlay):
         self.react = {x: 0.16 for x in DEF}
         self.vmax = {x: 5.4 for x in DEF}
         self.tune = {}
+        self.paint_sink = False           # opt-in: two passes away = in the lane (E2AL-024)
+        self.avoid = 0.0                  # opt-in body avoidance in simulate() (E2AL-024 uses 0.7 m)
 
     # ------------------------------------------------------------------ offence helpers (lenient start like helpkit)
     def move(self, pid, t0, pts, kind='run', dur=None, vmax=None, tag=None):
@@ -166,9 +168,9 @@ class MUPlay(MPlay):
         M = self.m[tgt].at(tr + lead)                      # 'lead': the receiving defender reads where the cutter goes
         if bh == tgt:                                        # on the ball: pressure, between the ball and the rim
             ux, uy, L = _u(M, RIM)
-            d = 0.95 if L > 2.2 else 0.7
+            d = self.tune.get(x, {}).get('onball', getattr(self, 'onball_gap', 0.95)) if L > 2.2 else 0.7
             if L > 2.2 and any(e['type'] == 'pass' and e['to'] == tgt and e['t0'] - 1e-6 <= t <= e['t1'] + 0.05 for e in self.ball):
-                d = 1.35                                     # closing out while the ball is in the air: arrives under control, out of the pass's line
+                d = max(d, 1.35)                             # closing out while the ball is in the air: arrives under control, out of the pass's line
             return (M[0] + ux * d, M[1] + uy * d)
         ux, uy, Lb = _u(M, B)                                # off the ball: off the man toward the ball, sagged
         rx, ry, Lr = _u(M, RIM)
@@ -189,6 +191,22 @@ class MUPlay(MPlay):
         cap = tu.get('cap', 3.0)
         if L > cap:
             P = (M[0] + dx / L * cap, M[1] + dy / L * cap)
+        # (E2AL-024, additive) the ball pull and the rim pull can cancel (man above the ball line, e.g. at the elbow
+        # with the ball on the wing): the defender then stood ON his man (0.4 m, body overlap). Off the ball he keeps
+        # at least min_off metres (opt-in: self.min_off_default or tune 'min_off'), along the same direction (rim side when the two cancel completely).
+        mo = tu.get('min_off', 0.0 if (Lr < 3.2 or not getattr(self, 'min_off_default', False)) else 1.0)
+        if mo and L < mo:
+            ex, ey = (dx / L, dy / L) if L > 0.15 else ((rx + ux) / (math.hypot(rx + ux, ry + uy) or 1), (ry + uy) / (math.hypot(rx + ux, ry + uy) or 1))
+            P = (M[0] + ex * mo, M[1] + ey * mo)
+        if self.paint_sink and not tu.get('no_sink'):
+            # (E2AL-024, opt-in) TWO PASSES AWAY = IN THE PAINT: the weak side sinks into the lane (|x| <= 1.9 m) and
+            # protects the rim; a weak-side corner / low defender becomes the rim protector. Blended in smoothly between
+            # 6 and 8 m from the ball (and away from the rim area) so the target never jumps.
+            sm = lambda u: (lambda v: v * v * (3 - 2 * v))(min(1.0, max(0.0, u)))
+            w = sm((Lb - 6.0) / 2.0) * sm((Lr - 2.7) / 1.0)
+            if w > 0:
+                S = (max(-1.9, min(1.9, M[0] * 0.35)), max(2.2, min(5.0, M[1] * 0.55 + 1.2)))
+                P = (P[0] + (S[0] - P[0]) * w, P[1] + (S[1] - P[1]) * w)
         return (P[0], max(0.75, P[1]))
 
     def _clear(self, x, D, t, done, i, r_off=1.05, r_def=1.15):
@@ -208,7 +226,7 @@ class MUPlay(MPlay):
     def _nearest_zone(self, B, t):
         return min(DEF, key=lambda x: math.hypot(ZONE23[x][0] - B[0], ZONE23[x][1] - B[1]))
 
-    def simulate(self, END=None, dt=0.02, amax=9.0, tau=0.22):
+    def simulate(self, END=None, dt=0.02, amax=9.0, tau=0.22, settle=0.0):
         """pursuit filter over the whole play: every defender moves toward his rule position with a reaction delay
         (in rule_pos), a speed cap and an acceleration cap. Writes the defenders' tracks (coach frame) and run
         segments (for the 'no stance while running' action rule)."""
@@ -224,11 +242,24 @@ class MUPlay(MPlay):
                 t = min(END, i * dt)
                 if i == n - 1 and END - t < 0.012:
                     continue
-                D = self.rule_pos(x, t)
-                if not any(a <= t <= b for a, b in self.hard.get(x, ())):
+                D = self.rule_pos(x, min(t, END - settle) if settle else t)   # (E2AL-024) settle: targets frozen at the end -> at rest
+                na = getattr(self, 'no_avoid', {})      # (E2AL-024) no_avoid {x: (t0, t1)}: scripted contact with ATTACKERS
+                av = self.avoid                         # (box-out seal, help stop); teammates are still avoided
+                offs = () if (x in na and na[x][0] <= t <= na[x][1]) else OFF
+                if av:
+                    # (E2AL-024, opt-in self.avoid) steer around bodies: the target is pushed away from any body inside the
+                    # margin (smooth, through the same speed / acceleration caps; the hard push below is only a fallback)
+                    for q, rr in [(self.m[o].at(t), self.avoid) for o in offs] + [((w[min(i, len(w) - 1)][1], w[min(i, len(w) - 1)][2]), getattr(self, 'avoid_team', self.avoid + 0.15)) for w in done.values()]:
+                        ex, ey = p[0] - q[0], p[1] - q[1]
+                        dd = math.hypot(ex, ey)
+                        m_ = rr + 0.35
+                        if 1e-6 < dd < m_:
+                            k = (m_ - dd) * 2.2
+                            D = (D[0] + ex / dd * k, D[1] + ey / dd * k)
+                elif not any(a <= t <= b for a, b in self.hard.get(x, ())):
                     D = self._clear(x, D, t, done, i)
                 vd = ((D[0] - p[0]) / tau, (D[1] - p[1]) / tau)
-                if t > END - 1.0:                             # the clip ends: everyone settles (no stop on the last frame)
+                if not settle and t > END - 1.0:              # the clip ends: everyone settles (no stop on the last frame)
                     f = max(0.0, (END - 0.4 - t) / 0.6)
                     vd = (vd[0] * f, vd[1] * f)
                 sp = math.hypot(*vd)
@@ -249,12 +280,24 @@ class MUPlay(MPlay):
                     dv = (dv[0] / a * amax, dv[1] / a * amax)
                 v = (v[0] + dv[0], v[1] + dv[1])
                 p = (p[0] + v[0] * dt, p[1] + v[1] * dt)
-                for b in [self.m[o].at(t) for o in OFF] + [(w[min(i, len(w) - 1)][1], w[min(i, len(w) - 1)][2]) for w in done.values()]:
-                    dx, dy = p[0] - b[0], p[1] - b[1]
-                    L = math.hypot(dx, dy)
-                    if 1e-6 < L < 0.86:
-                        k = min(0.86 - L, 2.5 * dt)
-                        p = (p[0] + dx / L * k, p[1] + dy / L * k)
+                if av:
+                    # (E2AL-024, opt-in) bodies never pass through each other: a defender is pushed out radially from
+                    # any attacker and any already-simulated defender closer than `avoid` metres (he goes around)
+                    for q, rr in [(self.m[o].at(t), self.avoid) for o in offs] + [((w[min(i, len(w) - 1)][1], w[min(i, len(w) - 1)][2]), getattr(self, "avoid_team", self.avoid + 0.15)) for w in done.values()]:
+                        ex, ey = p[0] - q[0], p[1] - q[1]
+                        dd = math.hypot(ex, ey)
+                        if dd < rr - 0.1:
+                            rr = rr - 0.1
+                            if dd < 1e-6:
+                                ex, ey, dd = 0.0, -1.0, 1.0
+                            p = (q[0] + ex / dd * rr, q[1] + ey / dd * rr)
+                else:
+                    for b in [self.m[o].at(t) for o in OFF] + [(w[min(i, len(w) - 1)][1], w[min(i, len(w) - 1)][2]) for w in done.values()]:
+                        dx, dy = p[0] - b[0], p[1] - b[1]
+                        L = math.hypot(dx, dy)
+                        if 1e-6 < L < 0.86:
+                            k = min(0.86 - L, 2.5 * dt)
+                            p = (p[0] + dx / L * k, p[1] + dy / L * k)
                 q = (max(-7.0, min(7.0, p[0])), max(0.5, p[1]))
                 if q != p:                                    # on the line: that velocity component is gone (no bounce)
                     v = (0.0 if q[0] != p[0] else v[0], 0.0 if q[1] != p[1] else v[1])
