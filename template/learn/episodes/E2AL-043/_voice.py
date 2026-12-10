@@ -17,12 +17,12 @@ T = os.path.dirname(os.path.dirname(os.path.dirname(D)))
 SR = 48000
 RAW = os.path.join(T, 'public/e2al043/take-raw.mp3')
 OUT = os.path.join(T, 'public/e2al043/voice.wav')
-LEAD = 2.6          # intro card before the first word
-TAIL = 3.6          # end card after "More than a game."
+LEAD = 2.2          # intro card before the first word
+TAIL = 3.0          # end card after "More than a game."
 # extra silence (s) AFTER script line index k (see script.json): the picture keeps playing while the narrator waits
-PAUSES = {0: 0.6, 1: 0.25, 2: 0.3, 3: 0.3, 4: 0.3, 5: 0.6, 6: 0.25, 7: 0.3, 8: 0.3, 9: 0.3, 10: 0.6, 11: 0.25, 12: 0.3, 13: 0.5, 14: 0.6, 15: 0.25, 16: 0.5, 17: 0.5, 18: 0.3, 19: 0.6, 20: 0.25, 21: 0.3, 22: 0.3, 23: 0.6, 24: 0.25, 25: 0.3, 26: 0.3, 27: 0.6, 28: 0.25, 29: 0.3, 30: 0.5, 31: 0.6, 32: 0.25, 33: 0.3, 34: 0.5, 35: 0.6, 36: 0.25, 37: 0.3, 38: 0.3, 39: 0.3, 40: 0.6, 41: 0.25, 42: 0.3, 43: 0.3, 44: 0.3, 45: 0.3, 46: 0.3, 47: 0.6, 48: 0.25, 49: 8.0, 50: 0.6, 51: 6.0, 52: 0.6, 53: 1.0, 54: 1.2, 55: 5.0}
+PAUSES = {0: 0.4, 1: 0.25, 2: 0.3, 3: 0.3, 4: 0.3, 5: 0.4, 6: 0.25, 7: 0.3, 8: 0.3, 9: 0.3, 10: 0.4, 11: 0.25, 12: 0.3, 13: 0.4, 14: 0.4, 15: 0.25, 16: 0.4, 17: 0.4, 18: 0.3, 19: 0.4, 20: 0.25, 21: 0.3, 22: 0.3, 23: 0.4, 24: 0.25, 25: 0.3, 26: 0.3, 27: 0.4, 28: 0.25, 29: 0.3, 30: 0.4, 31: 0.4, 32: 0.25, 33: 0.3, 34: 0.4, 35: 0.4, 36: 0.25, 37: 0.3, 38: 0.3, 39: 0.3, 40: 0.4, 41: 0.25, 42: 1.1, 43: 1.1, 44: 1.1, 45: 1.1, 46: 1.1, 47: 1.1, 48: 0.25, 49: 8.0, 50: 0.6, 51: 6.0, 52: 0.6, 53: 1.0, 54: 1.2, 55: 5.0}
 # extra silence INSIDE a line, after the given word: the mistake clip plays out before the correction
-MID = {(42, 'opens.'): 1.0, (43, 'middle.'): 1.0, (45, 'free.'): 1.0, (46, 'open.'): 1.0, (47, 'shot.'): 1.0}
+MID = {(42, 'opens.'): 0.8, (43, 'middle.'): 0.8, (44, 'coverage.'): 0.8, (45, 'free.'): 0.8, (46, 'open.'): 0.8, (47, 'shot.'): 0.8}
 norm = lambda s: re.sub('[^a-z0-9]', '', s.lower())
 
 

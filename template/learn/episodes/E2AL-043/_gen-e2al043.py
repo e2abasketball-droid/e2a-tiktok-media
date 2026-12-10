@@ -519,7 +519,7 @@ def build(words, voice, music=None):
     CLOSEPL = ('c4-late', 'c4-good', 'm-base', 'c8-nobox', 'c8-reb')
     for i, (k, wend, pb, b0, b1, pg, g0, g1, lb, lg, rb, rg) in enumerate(MIS):
         a = cut[f'm{i + 1}']
-        split = r3(L[k][ix(k, wend)]['end'] + (0.85 if k != 44 else 0.25))
+        split = r3(L[k][ix(k, wend)]['end'] + 0.3)
         b = c(k + 1) if k < 47 else chc(48)
         cut[f'm{i + 2}' if k < 47 else 'ch11'] = b
         cm = CAM_CLOSE if pb in CLOSEPL else CAM_MAIN
