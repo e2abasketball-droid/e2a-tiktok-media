@@ -1,0 +1,67 @@
+{
+ "take_s": 332.356,
+ "voice_s": 337.556,
+ "lead": 2.2,
+ "tail": 3.0,
+ "inserted_pauses": 0,
+ "script_words": 896,
+ "heard_words": 901,
+ "differences": [
+  {
+   "op": "replace",
+   "script": [
+    "weakside"
+   ],
+   "heard": [
+    "weak",
+    "side"
+   ],
+   "same_text": true
+  },
+  {
+   "op": "replace",
+   "script": [
+    "highpost"
+   ],
+   "heard": [
+    "high",
+    "post"
+   ],
+   "same_text": true
+  },
+  {
+   "op": "replace",
+   "script": [
+    "freethrow"
+   ],
+   "heard": [
+    "free",
+    "throw"
+   ],
+   "same_text": true
+  },
+  {
+   "op": "replace",
+   "script": [
+    "weakside"
+   ],
+   "heard": [
+    "weak",
+    "side"
+   ],
+   "same_text": true
+  },
+  {
+   "op": "replace",
+   "script": [
+    "highpost"
+   ],
+   "heard": [
+    "high",
+    "post"
+   ],
+   "same_text": true
+  }
+ ],
+ "words_per_s": 2.696
+}
