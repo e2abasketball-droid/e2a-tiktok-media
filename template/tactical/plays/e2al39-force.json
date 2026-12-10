@@ -1,0 +1,496 @@
+{
+ "id": "e2al39-force",
+ "title": "E2AL-039 MISTAKE: forcing the pass inside, intercepted",
+ "duration": 3.22,
+ "concept": "e2a-learn-offense",
+ "source": "E2A Learn original teaching play (learn/lib/playkit.py); coach-standard 2-3 zone rules, FIBA half court.",
+ "turnSteps": true,
+ "turnStepsThr": 0.3,
+ "turnStepsAccel": 1.2,
+ "noCeiling": true,
+ "calmArms": true,
+ "courtLook": {
+  "matte": 1.0,
+  "logoFlip": true,
+  "paint": "rgba(11,28,61,0.45)"
+ },
+ "squareUp": true,
+ "catchV2": 2,
+ "handBallClear": true,
+ "v33": "compile",
+ "realism": 3,
+ "v4": true,
+ "motionTune": {
+  "capLeg": 0.93
+ },
+ "kitSet": "iqfull",
+ "garment": "straps",
+ "v33look": 2,
+ "v33arms2": true,
+ "v33shotRecover": "relaxed",
+ "zone": {
+  "type": "2-3",
+  "side": "defence",
+  "areas": {
+   "X1": "top left: left slot and left wing until the low man arrives",
+   "X2": "top right: right slot and right wing until the low man arrives",
+   "X3": "low left: left block, left short corner and left corner",
+   "X4": "low right: right block, right short corner and right corner",
+   "X5": "middle: the rim, the paint and the high post"
+  }
+ },
+ "players": [
+  {
+   "id": "O1",
+   "team": "O",
+   "role": "Point guard"
+  },
+  {
+   "id": "O2",
+   "team": "O",
+   "role": "Wing"
+  },
+  {
+   "id": "O3",
+   "team": "O",
+   "role": "Wing"
+  },
+  {
+   "id": "O4",
+   "team": "O",
+   "role": "Forward"
+  },
+  {
+   "id": "O5",
+   "team": "O",
+   "role": "Center"
+  },
+  {
+   "id": "X1",
+   "team": "X",
+   "role": "Top left"
+  },
+  {
+   "id": "X2",
+   "team": "X",
+   "role": "Top right"
+  },
+  {
+   "id": "X3",
+   "team": "X",
+   "role": "Low left"
+  },
+  {
+   "id": "X4",
+   "team": "X",
+   "role": "Low right"
+  },
+  {
+   "id": "X5",
+   "team": "X",
+   "role": "Middle"
+  }
+ ],
+ "tracks": {
+  "O1": [
+   [
+    0.0,
+    5.05,
+    7.0
+   ],
+   [
+    3.22,
+    5.05,
+    7.0
+   ]
+  ],
+  "O2": [
+   [
+    0.0,
+    -5.05,
+    7.0
+   ],
+   [
+    3.22,
+    -5.05,
+    7.0
+   ]
+  ],
+  "O3": [
+   [
+    0.0,
+    -1.2,
+    4.9
+   ],
+   [
+    3.22,
+    -1.2,
+    4.9
+   ]
+  ],
+  "O4": [
+   [
+    0.0,
+    -6.85,
+    1.25
+   ],
+   [
+    3.22,
+    -6.85,
+    1.25
+   ]
+  ],
+  "O5": [
+   [
+    0.0,
+    -4.25,
+    0.95
+   ],
+   [
+    3.22,
+    -4.25,
+    0.95
+   ]
+  ],
+  "X1": [
+   [
+    0.0,
+    -0.55,
+    6.3
+   ],
+   [
+    3.22,
+    -0.55,
+    6.3
+   ]
+  ],
+  "X2": [
+   [
+    0.0,
+    -3.85,
+    6.35
+   ],
+   [
+    3.22,
+    -3.85,
+    6.35
+   ]
+  ],
+  "X3": [
+   [
+    0.0,
+    1.25,
+    2.3
+   ],
+   [
+    3.22,
+    1.25,
+    2.3
+   ]
+  ],
+  "X4": [
+   [
+    0.0,
+    -4.8,
+    2.2
+   ],
+   [
+    3.22,
+    -4.8,
+    2.2
+   ]
+  ],
+  "X5": [
+   [
+    0.0,
+    -2.95,
+    1.8
+   ],
+   [
+    1.25,
+    -2.95,
+    1.8
+   ],
+   [
+    1.2894,
+    -2.951,
+    1.7996
+   ],
+   [
+    1.3287,
+    -2.9575,
+    1.7971
+   ],
+   [
+    1.3681,
+    -2.9731,
+    1.7911
+   ],
+   [
+    1.4075,
+    -2.9997,
+    1.7809
+   ],
+   [
+    1.4469,
+    -3.0377,
+    1.7663
+   ],
+   [
+    1.4862,
+    -3.0864,
+    1.7475
+   ],
+   [
+    1.5256,
+    -3.144,
+    1.7254
+   ],
+   [
+    1.565,
+    -3.2078,
+    1.7008
+   ],
+   [
+    1.6044,
+    -3.275,
+    1.675
+   ],
+   [
+    1.6437,
+    -3.3422,
+    1.6492
+   ],
+   [
+    1.6831,
+    -3.406,
+    1.6246
+   ],
+   [
+    1.7225,
+    -3.4636,
+    1.6025
+   ],
+   [
+    1.7619,
+    -3.5123,
+    1.5837
+   ],
+   [
+    1.8012,
+    -3.5503,
+    1.5691
+   ],
+   [
+    1.8406,
+    -3.5769,
+    1.5589
+   ],
+   [
+    1.88,
+    -3.5925,
+    1.5529
+   ],
+   [
+    1.9194,
+    -3.599,
+    1.5504
+   ],
+   [
+    1.9587,
+    -3.6,
+    1.55
+   ],
+   [
+    3.22,
+    -3.6,
+    1.55
+   ]
+  ]
+ },
+ "ball": [
+  {
+   "type": "hold",
+   "player": "O2",
+   "from": 0.0,
+   "to": 1.2
+  },
+  {
+   "type": "pass",
+   "from": "O2",
+   "to": "X5",
+   "t0": 1.2,
+   "t1": 1.82,
+   "style": "bounce",
+   "eyes": 0.35,
+   "ballistic": true,
+   "intercept": true
+  },
+  {
+   "type": "hold",
+   "player": "X5",
+   "from": 1.82,
+   "to": 3.22
+  }
+ ],
+ "actions": {
+  "O1": [
+   {
+    "type": "face",
+    "face": "ball",
+    "from": 0.0,
+    "to": 3.22
+   }
+  ],
+  "O2": [
+   {
+    "type": "face",
+    "face": "ball",
+    "from": 0.0,
+    "to": 0.06
+   },
+   {
+    "type": "face",
+    "face": "rim",
+    "from": 0.06,
+    "to": 0.88
+   },
+   {
+    "type": "face",
+    "face": "X5",
+    "from": 0.88,
+    "to": 1.42
+   },
+   {
+    "type": "face",
+    "face": "ball",
+    "from": 1.42,
+    "to": 3.22
+   }
+  ],
+  "O3": [
+   {
+    "type": "face",
+    "face": "ball",
+    "from": 0.0,
+    "to": 3.22
+   }
+  ],
+  "O4": [
+   {
+    "type": "face",
+    "face": "ball",
+    "from": 0.0,
+    "to": 3.22
+   }
+  ],
+  "O5": [
+   {
+    "type": "face",
+    "face": "ball",
+    "from": 0.0,
+    "to": 3.22
+   }
+  ],
+  "X1": [
+   {
+    "type": "stance",
+    "face": "ball",
+    "from": 0.0,
+    "to": 3.22
+   }
+  ],
+  "X2": [
+   {
+    "type": "stance",
+    "face": "ball",
+    "from": 0.0,
+    "to": 3.22
+   }
+  ],
+  "X3": [
+   {
+    "type": "stance",
+    "face": "ball",
+    "from": 0.0,
+    "to": 3.22
+   }
+  ],
+  "X4": [
+   {
+    "type": "stance",
+    "face": "ball",
+    "from": 0.0,
+    "to": 3.22
+   }
+  ],
+  "X5": [
+   {
+    "type": "stance",
+    "face": "ball",
+    "from": 0.0,
+    "to": 1.3
+   },
+   {
+    "type": "catchReady",
+    "face": "O2",
+    "from": 1.3,
+    "to": 1.86
+   },
+   {
+    "type": "stance",
+    "face": "ball",
+    "from": 1.86,
+    "to": 3.22
+   }
+  ]
+ },
+ "claims": [],
+ "screens": [],
+ "marks": {
+  "start": 0.0,
+  "steal": 1.2,
+  "steal_c": 1.82,
+  "stuck": 2.02,
+  "end": 3.22
+ },
+ "coords": {
+  "coach_to_engine": "x = -sx, y = y",
+  "basket": [
+   0,
+   1.575
+  ]
+ },
+ "learnMeta": {
+  "zoneEvents": [],
+  "moves": {
+   "O1": [],
+   "O2": [],
+   "O3": [],
+   "O4": [],
+   "O5": [],
+   "X1": [],
+   "X2": [],
+   "X3": [],
+   "X4": [],
+   "X5": [
+    {
+     "kind": "shuffle",
+     "t0": 1.25,
+     "t1": 1.959,
+     "L": 0.696,
+     "peak": 1.84,
+     "tag": "steps into the lane"
+    }
+   ]
+  },
+  "shots": [],
+  "dribbles": [],
+  "screens": []
+ },
+ "notes": [
+  "Generated by learn/lib/playkit.py.",
+  "Screens vs zone: learn/lib/zscreen.py (E2AL-029)."
+ ],
+ "dribbleGuard": true
+}
