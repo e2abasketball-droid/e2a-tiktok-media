@@ -1,0 +1,21 @@
+{
+ "e2al32-rot": {
+  "title": "Box rotations: top, wing, corner, other side",
+  "duration": 12.804,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 1.2,
+   "p_wing_c": 1.936,
+   "p_corner": 3.236,
+   "p_corner_c": 4.034,
+   "p_back": 5.334,
+   "p_back_c": 6.132,
+   "p_top": 7.332,
+   "p_top_c": 8.068,
+   "p_left": 9.268,
+   "p_left_c": 10.004,
+   "end": 12.804
+  },
+  "chapter": 4
+ }
+}
