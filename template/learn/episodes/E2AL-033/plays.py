@@ -347,7 +347,7 @@ def stagger(pid, title, T=0.0, end_pass=True):
     return p if T else reg(p, chapter=7)
 
 
-BD = {'O1': TOP, 'O2': S['L_WING'], 'O3': S['R_WING'], 'O4': S['R_CORNER'], 'O5': (-3.55, 0.65)}
+BD = {'O1': S['R_SLOT'], 'O2': S['L_WING'], 'O3': S['R_WING'], 'O4': S['R_CORNER'], 'O5': (-3.55, 0.65)}
 
 
 def backdoor(pid, title):
@@ -368,7 +368,7 @@ def backdoor(pid, title):
     p.layup('O5', c2, finish=(-0.6, 1.25))
     p.lmove('X5', c2 - 0.2, [(0.6, 1.95)], 'run', tag='helps late')
     p.claim(type='open', player='O5', at='p_dump_c', min=0.9, says='the low defender helped: dump-off')
-    p.chase('X1', 'O2', 0.0, c2 + 0.5, [(0.0, ('lock', (-1.5, 8.8))), (tp + 0.15, 'trail')], avoid=['X2', 'X4'], lag=0.26)
+    p.chase('X1', 'O2', 0.0, c2 + 0.5, [(0.0, ('lock', (-1.0, 8.6))), (tp + 0.15, 'trail')], avoid=['X2', 'X4'], lag=0.26)
     return reg(p, chapter=7)
 
 
@@ -386,12 +386,12 @@ def scr_chaser(pid, title):
     rel = r3(end - 0.65)
     p.hold_to(rel)
     c = p.pass_('O1', 'O2', rel, style='chest', mark='p_wing', fl=0.45)
-    e1, e2 = p.bump('X3', c - 0.5, (4.3, 6.35), (2.6, 6.45), hold=0.8, what='takes the scorer for a moment')
+    e1, e2 = p.bump('X3', c - 0.5, (3.7, 6.6), (2.7, 6.8), hold=0.2, kind='run', back_kind='run', what='takes the scorer for a moment')
     p.box(rel, 'R_WING', only=['X2', 'X4', 'X5'], over={'X2': (0.35, 6.2)})
     p.chase('X1', 'O2', 0.0, c + 2.2, [(0.0, 'deny'), (go, 'hip'), (c, ('help', front(S['R_WING'], 1.0)))], screens=['O4'], side='over',
-            avoid=['X5', 'X3'], lag=0.18)
+            avoid=['X5', 'X3'], lag=0.18, bump=0.2, amax=8.0)
     pop = p.lmove('O4', c - 0.2, [(2.7, 4.0), (1.3, 4.35)], 'cut', tag='opens into the gap')
-    c2 = pass_box(p, 'O2', 'O4', c + 1.0, None, mark='p_elbow')
+    c2 = pass_box(p, 'O2', 'O4', c + 1.0, None, mark='p_elbow', past=['X3'])
     t = shoot(p, 'O4', c2, wait=0.5, claim=1.1, says='the zone helped on the scorer: the screener is open')
     p.lmove('X2', c2 - 0.2, [(0.55, 5.2)], 'closeout', tag='closes late')
     p.lmove('X5', c2 - 0.1, [(1.75, 3.35)], 'shuffle', tag='steps up late')
@@ -413,10 +413,10 @@ def relocate(pid, title):
     p.mark('reloc', 1.3)
     p.hold_to(d + 0.45)
     c = p.pass_('O1', 'O2', d + 0.45, style='chest', mark='p_kick')
-    t = shoot(p, 'O2', c, wait=0.5, claim=1.1, says='relocation: the chaser helped, the scorer moved', three=True)
-    p.lmove('X5', c - 0.35, [(5.95, 1.95)], 'closeout', tag='closes out late')
+    t = shoot(p, 'O2', c, wait=0.5, claim=0.9, says='relocation: the chaser helped, the scorer moved', three=True)
+    p.lmove('X5', c - 0.1, [(5.95, 1.95)], 'closeout', tag='closes out late')
     p.lmove('X2', c, [(-1.75, 7.0)], 'shuffle', tag='back to his spot')
-    p.chase('X1', 'O2', 0.0, t + 1.0, [(0.0, 'deny'), (1.0, ('help', (4.1, 6.3))), (1.6, 'trail')], avoid=['X3', 'X5'], lag=0.34)
+    p.chase('X1', 'O2', 0.0, t + 1.0, [(0.0, 'deny'), (1.0, ('help', (3.9, 6.7))), (2.45, 'trail')], avoid=['X3', 'X5'], lag=0.5)
     return reg(p, chapter=7)
 
 
@@ -453,7 +453,7 @@ def creator_elbow(pid, title):
     c = pass_box(p, 'O1', 'O4', fl - 0.35, 'HIGH_POST', mark='p_elbow', over={'X3': (3.25, 6.6), 'X2': (0.9, 6.0)}, fl=0.45, past=['X3'])
     triple(p, 'O4', c, 0.8)
     p.lmove('X5', c + 0.05, [(2.1, 4.35)], 'run', tag='steps up to the elbow')
-    cut_ = p.cut('O5', c + 0.1, [(-2.4, 0.7), (-0.8, 0.75), (0.4, 0.95), (1.1, 1.25)], 'run', name='baseline', tag='baseline cut')
+    cut_ = p.cut('O5', c + 0.1, [(-2.4, 0.7), (-0.8, 0.75), (0.4, 0.95), (1.1, 1.25)], 'jog', name='baseline', tag='baseline cut')
     p.mark('bcut', c + 0.1)
     fin = (0.55, 1.45)
     tc = p.catch_on_run('O5', c + 0.4, fin, 2.0)
@@ -463,6 +463,181 @@ def creator_elbow(pid, title):
     p.claim(type='open', player='O5', at='p_base_c', min=0.9, says='baseline cutter behind the step-up')
     p.chase('X1', 'O2', 0.0, c2 + 1.4, [(0.0, 'straight')])
     return reg(p, chapter=8)
+
+
+
+# =================================================================================================== CH9 MISTAKES
+MF = {'O1': TOP, 'O2': S['R_WING'], 'O3': S['L_CORNER'], 'O4': (-0.2, 5.0), 'O5': S['R_SHORT']}
+
+
+def m_force(pid, title):
+    """MISTAKE 1: forcing the pass to the denied scorer. X1 is in the lane: he jumps it and intercepts."""
+    p = BoxPlay(pid, title, MF, key='TOP')
+    p.chase('X1', 'O2', 0.0, 1.35, [(0.0, 'deny')])
+    rel = 1.55
+    p.hold_to(rel)
+    ip = (3.45, 7.55)
+    p.lmove('X1', 1.4, [ip], 'run', tag='jumps the lane')
+    c = p.pass_('O1', 'X1', rel, style='chest', fl=0.5, mark='p_force')
+    p.ball[-1]['intercept'] = True
+    p.mark('steal', c)
+    p.hold_to(c + 0.5)
+    p.dribble('X1', c + 0.5, c + 1.3, [(3.2, 9.6)], 'jog', mark='break')
+    p.lmove('O2', c - 0.1, [(4.4, 7.9)], 'adjust', tag='too late')
+    return reg(p, chapter=9, end=c + 1.5)
+
+
+MS = {'O1': TOP, 'O2': S['L_WING'], 'O3': S['R_WING'], 'O4': S['R_CORNER'], 'O5': S['L_CORNER']}
+
+
+def m_stand(pid, title):
+    """MISTAKE 2: four players standing and watching: O1 dribbles at the top, nobody moves; one pass, a contested shot"""
+    p = BoxPlay(pid, title, MS, key='TOP')
+    p.dribble_to(3.2)
+    c = pass_box(p, 'O1', 'O3', 3.25, 'R_WING', onball='X3', mark='p_wing')
+    triple(p, 'O3', c, 1.4)
+    p.hold_to(c + 1.3)
+    p.miss('O3', r3(c + 1.3), three=True)
+    p.ball[-1]['contested'] = True
+    p.act('X3', {'type': 'contest', 'from': r3(c + 1.1), 'to': r3(c + 2.0)})
+    p.chase('X1', 'O2', 0.0, c + 3.0, [(0.0, 'deny'), (c - 0.6, 'straight')])
+    return reg(p, chapter=9, end=c + 3.0)
+
+
+def m_nohp(pid, title):
+    """MISTAKE 3: nobody in the high post: the ball goes around the outside, the box stays compact, contested shot"""
+    p = BoxPlay(pid, title, MS, key='TOP')
+    c = pass_box(p, 'O1', 'O3', 0.9, 'R_WING', onball='X3', mark='p_1')
+    c = pass_box(p, 'O3', 'O1', c + 1.1, 'TOP', mark='p_2')
+    c = pass_box(p, 'O1', 'O2', c + 1.1, 'L_WING', onball='X2', mark='p_3') if False else c
+    p.hold_to(c + 0.9)
+    p.miss('O1', r3(c + 0.9), three=True)
+    p.ball[-1]['contested'] = True
+    p.lmove('X2', c - 0.1, [(-0.55, 7.75)], 'closeout', tag='contests')
+    p.act('X2', {'type': 'contest', 'from': r3(c + 0.6), 'to': r3(c + 1.6)})
+    p.chase('X1', 'O2', 0.0, c + 2.6, [(0.0, 'deny')])
+    return reg(p, chapter=9, end=c + 2.6)
+
+
+MD = {'O1': TOP, 'O2': S['R_CORNER'], 'O3': S['L_WING'], 'O4': S['R_WING'], 'O5': S['L_CORNER']}
+
+
+def m_dribble(pid, title):
+    """MISTAKE 4: too much dribbling: O1 goes side to side, the box shifts every time; he drives into the pinch and has
+    to pick it up - the zone recovered"""
+    p = BoxPlay(pid, title, MD, key='TOP')
+    e = p.dribble('O1', 0.6, 2.0, [S['R_SLOT']], 'jog')
+    p.box(0.7, 'R_SLOT', onball='X3')
+    e = p.dribble('O1', e + 0.05, e + 2.2, [(0.0, 8.95), S['L_SLOT']], 'jog')
+    p.box(e - 1.4, 'L_SLOT', onball='X2')
+    e = p.dribble('O1', e + 0.05, e + 1.2, [(-0.9, 7.6), (-0.35, 6.75)], 'run')
+    p.lmove('X2', e - 0.9, [(-0.9, 6.1)], 'shuffle', tag='pinches')
+    p.lmove('X3', e - 0.9, [(0.55, 6.2)], 'shuffle', tag='pinches')
+    p.hold_to(e + 1.4)
+    p.mark('stuck', e)
+    p.chase('X1', 'O2', 0.0, e + 1.4, [(0.0, 'deny')])
+    return reg(p, chapter=9, end=e + 1.8)
+
+
+MC = {'O1': TOP, 'O2': S['R_WING'], 'O3': S['L_WING'], 'O4': (-0.75, 3.0), 'O5': (1.0, 2.35)}
+
+
+def m_crowd(pid, title):
+    """MISTAKE 5: three players inside: O4 and O5 in the lane, O3 cuts in too. O1 drives into a crowd: no room, a
+    forced floater over two defenders"""
+    p = BoxPlay(pid, title, MC, key='TOP')
+    p.lmove('O3', 0.5, [(-3.0, 5.4), (-1.7, 4.5)], 'jog', tag='cuts into the lane')
+    d = p.drive('O1', 1.2, [(0.15, 7.4), (0.3, 5.0)], kind='run', mark='drive')
+    p.lmove('X2', 1.5, [(-0.75, 5.6)], 'shuffle', tag='pinches')
+    p.lmove('X3', 1.5, [(1.05, 5.7)], 'shuffle', tag='pinches')
+    p.hold_to(d + 0.35)
+    p.miss('O1', r3(d + 0.35))
+    p.ball[-1]['contested'] = True
+    p.act('X2', {'type': 'contest', 'from': r3(d + 0.2), 'to': r3(d + 1.1)})
+    p.chase('X1', 'O2', 0.0, d + 2.0, [(0.0, 'deny'), (1.3, 'straight')])
+    return reg(p, chapter=9, end=d + 2.0)
+
+
+def m_rush(pid, title):
+    """MISTAKE 6: one pass, a rushed contested three before the box has had to move"""
+    p = BoxPlay(pid, title, MS, key='TOP')
+    c = pass_box(p, 'O1', 'O3', 0.9, 'R_WING', onball='X3', mark='p_wing')
+    triple(p, 'O3', c, 0.5)
+    p.miss('O3', r3(c + 0.35), three=True)
+    p.ball[-1]['contested'] = True
+    p.act('X3', {'type': 'contest', 'from': r3(c + 0.1), 'to': r3(c + 1.1)})
+    p.chase('X1', 'O2', 0.0, c + 2.6, [(0.0, 'deny')])
+    return reg(p, chapter=9, end=c + 2.6)
+
+
+# =================================================================================================== CH10 GAMES
+G1 = {'O1': S['R_SLOT'], 'O2': S['R_WING'], 'O3': S['L_WING'], 'O4': (-1.4, 3.4), 'O5': S['R_SHORT']}
+
+
+def game1(pid, title):
+    """POSSESSION 1 (decoy + high post): O2 clears through the lane to the left corner, X1 follows; O4 flashes to the
+    high post and catches; X5 steps up; short corner, shot."""
+    p = BoxPlay(pid, title, G1, key='R_SLOT')
+    end = p.cut('O2', 0.7, [(3.6, 5.3), (1.4, 4.7), (-1.2, 4.7), (-3.6, 3.4), (-5.5, 1.6), S['L_CORNER']], 'jog', name='clear', tag='clears to the weak side')
+    p.mark('clear', 0.7)
+    fl = p.lmove('O4', end - 0.3, [(-0.5, 4.3), (0.0, 5.0)], 'cut', tag='flashes to the high post')
+    p.lmove('O3', 1.4, [(-5.3, 7.6)], 'adjust', tag='spaces')
+    p.dribble_to(fl - 0.9)
+    c = pass_box(p, 'O1', 'O4', fl - 0.45, 'HIGH_POST', mark='p_hp')
+    triple(p, 'O4', c, 0.9)
+    p.lmove('X5', c + 0.05, [(0.95, 4.2)], 'run', tag='steps up')
+    p.lmove('X4', c + 0.25, [(0.4, 2.2)], 'shuffle', tag='covers the rim')
+    c2 = pass_box(p, 'O4', 'O5', c + 0.85, None, style='bounce', mark='p_short')
+    t = shoot(p, 'O5', c2, wait=0.55, claim=1.4, says='possession 1: the low defender stepped up')
+    p.lmove('X5', c2 - 0.3, [(3.35, 1.85)], 'closeout', tag='recovers late')
+    p.chase('X1', 'O2', 0.0, t + 1.0, [(0.0, 'deny'), (0.8, 'trail'), (end - 0.3, 'straight')], avoid=['X4', 'X5', 'X3', 'X2'])
+    return reg(p, chapter=10)
+
+
+G2 = dict(SC)
+G2['O1'] = S['L_SLOT']
+
+
+def game2(pid, title):
+    """POSSESSION 2 (the scorer screens): O1 brings it to the top; O2 screens the top defender X3 for O3 lifting to the
+    wing; X1 stays attached, X3's bump is late: catch and shoot"""
+    p = BoxPlay(pid, title, G2, key='L_SLOT')
+    T = 1.3
+    p.dribble('O1', 0.4, 1.3, [(0.6, 8.9)], 'jog')
+    p.box(0.5, 'TOP')
+    ev = p.set_at('O2', T + 1.75, 30.0, SCR_SPOT, 'jog', target='X3', label='scorer screens')
+    up = p.lmove('O3', T + 1.9, [(6.4, 3.8), (5.2, 6.75)], 'cut', tag='lifts off the screen')
+    p.mark('lift', T + 1.9)
+    p.lmove('X3', T + 1.95, [(2.4, 6.85)], 'shuffle', tag='meets the screen')
+    ev['contact'] = r3(p.m['X3'].t)
+    p.m['X3'].hold(up)
+    c = pass_box(p, 'O1', 'O3', up - 0.6, None, mark='p_wing')
+    p.lmove('X3', c - 0.3, [(2.45, 6.0), (3.55, 5.65), (4.3, 6.3)], 'run', tag='around the screen: late closeout')
+    t = shoot(p, 'O3', c, wait=0.5, claim=1.0, says='possession 2: the bump is late', three=True)
+    p.box(c - 0.6, 'R_WING', only=['X2', 'X4', 'X5'])
+    p.chase('X1', 'O2', 0.0, t + 1.0, [(0.0, 'straight'), (T + 1.0, ('help', (3.0, 4.7)))], avoid=['X5'], lag=0.3, k=22.0, amax=7.5)
+    return reg(p, chapter=10)
+
+
+def game3(pid, title):
+    """POSSESSION 3 (patience): reversal (top -> wing -> top), a drive that collapses the box and a kick back to the wing,
+    the ball comes back to the top; meanwhile the stagger for O2: X1 is caught on the screens, catch and shoot."""
+    p = BoxPlay(pid, title, STG, key='TOP')
+    c = pass_box(p, 'O1', 'O3', 0.7, 'R_WING', onball='X3', mark='p_1')
+    c = pass_box(p, 'O3', 'O1', c + 1.1, 'TOP', mark='p_2')
+    d = p.drive('O1', c + 0.45, [(0.4, 7.6), (0.7, 6.3)], kind='run', mark='drive')
+    p.stunt('X3', c + 0.6, (1.25, 6.75), 'TOP', hold=0.3)
+    p.lmove('X2', c + 0.6, [(-0.75, 6.65)], 'shuffle', tag='pinches')
+    p.hold_to(d + 0.4)
+    c = pass_box(p, 'O1', 'O3', d + 0.4, 'R_WING', onball='X3', mark='p_3', past=['X3'])
+    p.lmove('O1', c - 0.2, [(-0.2, 8.85)], 'jog', tag='back to the top')
+    c = pass_box(p, 'O3', 'O1', c + 1.0, 'TOP', mark='p_4')
+    T = c - 1.85
+    p.chase('X1', 'O2', 0.0, T, [(0.0, 'straight')], avoid=['X4'])
+    stagger(p, 'g3', T=T, end_pass=False)
+    cc = p.marks['p_stag_c']
+    t = shoot(p, 'O2', cc, wait=0.5, claim=1.2, says='possession 3: the chaser is caught on a screen', three=True)
+    return reg(p, chapter=10)
 
 
 if __name__ == '__main__':
@@ -487,6 +662,15 @@ if __name__ == '__main__':
         (relocate, 'relocate', 'Freeing the scorer: relocate after help'),
         (creator_drive, 'creator-drive', 'Secondary creator: drive and kick'),
         (creator_elbow, 'creator-elbow', 'Secondary creator: elbow to baseline cutter'),
+        (m_force, 'm-force', 'Mistake: forcing the pass to the scorer'),
+        (m_stand, 'm-stand', 'Mistake: four players standing'),
+        (m_nohp, 'm-nohp', 'Mistake: nobody in the high post'),
+        (m_dribble, 'm-dribble', 'Mistake: too much dribbling'),
+        (m_crowd, 'm-crowd', 'Mistake: three players inside'),
+        (m_rush, 'm-rush', 'Mistake: rushed contested shot'),
+        (game1, 'game1', 'Possession 1: decoy, high post, short corner'),
+        (game2, 'game2', 'Possession 2: the scorer screens'),
+        (game3, 'game3', 'Possession 3: patience, then the scorer'),
     ]:
         if only and pid not in only:
             continue
