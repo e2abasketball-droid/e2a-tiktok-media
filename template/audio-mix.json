@@ -14,11 +14,12 @@
     "_doc": "underVoiceDb: music level under the voice while someone is talking (full band; 18 to 24 recommended). speechBandSnrDb: voice over music in 300-4000 Hz (where words live). duckDb: how far the music drops when the voice starts, relative to the gaps (mids/highs, bass). pauseMinSec: only gaps at least this long let the music come back up. bassCutDb: low shelf on the music under 140 Hz so it does not fight the voice. silenceBeforePayoff: seconds of music silence just before the payoff cut (0 disables); the music comes back on the payoff.",
     "underVoiceDb": 21,
     "speechBandSnrDb": 23,
-    "duckDb": 8,
-    "duckBassDb": 6,
-    "pauseMinSec": 0.45,
+    "duckDb": 4,
+    "duckBassDb": 3,
+    "pauseMinSec": 1.0,
     "bassCutDb": 4,
-    "silenceBeforePayoff": 0.6
+    "silenceBeforePayoff": 0.6,
+    "_v2": "2026-12-10 E2A Audio System V2 (Triple Impact V2 root-cause audit): duckDb 8->4, duckBassDb 6->3, pauseMinSec 0.45->1.0 so the bed no longer swells in every short narration pause (it made natural pauses sound like voice dropouts)."
   },
   "sfx": {
     "_doc": "gainDb: all effects relative to their default level. onSpeechDb: extra cut when an effect falls on a spoken word. budget: max automatic effects per video (an episode can still set sfxBudget). scoreSound: effect for a score change on the scoreboard (natural basketball sound).",
