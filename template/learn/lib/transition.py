@@ -28,7 +28,7 @@ Transition defensive rules (modes on top of manpress 'man' / 'onball' / 'spot' /
   P.drive('O1', 0.4, [(0, 14), (1, 8)])                       # ball handler pushes (burst, <= 5.4 m/s)
   P.write()
 """
-import math
+import json, math
 
 from playkit import r3, R4, catmull, arclen
 from fullcourt import L_COURT
@@ -36,6 +36,7 @@ from manpress import MPPlay, OFF, DEF, _u, _d, _cl
 
 RIM = (0.0, 1.575)
 V_SPRINT, V_PUSH = 5.6, 5.2
+V_DEF = 5.5          # defenders' controller ceiling: with the controller's smoothing they stay <= 6.0 m/s
 
 
 class TRPlay(MPPlay):
@@ -63,18 +64,18 @@ class TRPlay(MPPlay):
         """the time x starts reacting (recognize)"""
         return self.tr['react'].get(x, (self.tr['change'] or 0.0) + 0.3)
 
-    def rim(self, x, t, d=2.6, vmax=V_SPRINT):
+    def rim(self, x, t, d=2.6, vmax=V_DEF):
         self.mode(x, 'rim', t, d=d, vmax=vmax, tau=0.3)
         self.tr['jobs'].append({'t': r3(t), 'x': x, 'job': 'basket'})
 
-    def stop(self, x, t, ball, front=1.7, vmax=V_SPRINT, up=0.8):
+    def stop(self, x, t, ball, front=1.7, vmax=V_DEF, up=0.8):
         """up = how far (m, up the court) he may step TOWARDS the ball: a retreating defender meets the ball, he does not
         run into it (up=9 = a committed defender, chapter 4 mistake)"""
         self.mode(x, 'onball', t, man=ball, front=front, trail=False, shade=0.0, vmax=vmax, up=up)
         self.tr['jobs'].append({'t': r3(t), 'x': x, 'job': 'ball', 'on': ball})
 
     def top(self, x, t, ball, front=1.5, ymin=5.6, up=0.4):
-        self.mode(x, 'top', t, man=ball, front=front, ymin=ymin, vmax=V_SPRINT, up=up)
+        self.mode(x, 'top', t, man=ball, front=front, ymin=ymin, vmax=V_DEF, up=up)
         self.tr['jobs'].append({'t': r3(t), 'x': x, 'job': 'top', 'on': ball})
 
     def guard(self, x, o, t, mode='man', **kw):
@@ -82,7 +83,7 @@ class TRPlay(MPPlay):
         super().guard(x, o, t, mode, **kw)
         self.tr['jobs'].append({'t': r3(t), 'x': x, 'job': 'match', 'on': o})
 
-    def sprint(self, x, t, at, vmax=V_SPRINT):
+    def sprint(self, x, t, at, vmax=V_DEF):
         self.mode(x, 'spot', t, at=tuple(at), vmax=vmax, tau=0.3, ff=0.0)
         self.tr['jobs'].append({'t': r3(t), 'x': x, 'job': 'sprint', 'to': [r3(at[0]), r3(at[1])]})
 
@@ -147,6 +148,13 @@ class TRPlay(MPPlay):
             # never run up the court into an attacker who is sprinting at you: hold the line and retreat with him
             o = st.get('man')
             me = self._cur.get(x)
+            b = self.ball_xy(t)
+            hb, _ = self.holder_at(t)
+            if tg is not None and o and b is not None and hb != o and _d(self.pos(o, t), b) < 7.5 and self.pos(o, t)[1] < 14:
+                # one pass away in the half court: GAP position (E2AL-009 helpkit philosophy), off the passing line
+                # towards the basket, so a completed pass never goes through him
+                ux, uy = _u(RIM[0] - tg[0], RIM[1] - tg[1])
+                tg = _cl((tg[0] + ux * 0.9, tg[1] + uy * 0.9))
             if tg is not None and o and me is not None:
                 a, b = self.pos(o, max(0.0, t - 0.1)), self.pos(o, t)
                 if (b[1] - a[1]) / 0.1 < -1.5 and tg[1] > me[1]:
@@ -181,6 +189,7 @@ class TRPlay(MPPlay):
         return (w[-1][1], w[-1][2])
 
     def defend(self, dt=0.02, amax=7.0):
+        self.step_cap = 5.6
         self.script = {x: [list(w) for w in self.m[x].wp] for x in DEF if len(self.m[x].wp) > 1}
         super().defend(dt, amax)
         # facing: a defender sprinting back towards his basket with the ball behind him runs facing the run (no look
@@ -194,6 +203,30 @@ class TRPlay(MPPlay):
                 if bx is None or bx[1] < (p0[1] + p1[1]) / 2 - 1.0:
                     continue
                 self.act(x, {'type': 'face', 'from': r3(m['t0'] + 0.12), 'to': r3(m['t1'] - 0.35)})
+
+    def write(self, out_dir=None):
+        """playkit.write + speed cap after the shared ball rules (clear_lanes steps an on-ball / lane defender out of a
+        pass lane; on a defender already sprinting at the cap that step must not make him faster than the attack)"""
+        import os
+        from playkit import ball_rules, SECURE_CATCH, PLAYS_DIR
+        if not getattr(self, 'defended', False):
+            if not hasattr(self, 'END'):
+                self.finish()
+            self.defend()
+        d = self.to_dict()
+        ball_rules(d, getattr(self, 'secure_catch', SECURE_CATCH))
+        cap = self.step_cap + 0.25
+        for x in DEF:
+            k = d['tracks'][x]
+            for j in range(1, len(k)):
+                st_ = k[j][0] - k[j - 1][0]
+                sx_, sy_ = k[j][1] - k[j - 1][1], k[j][2] - k[j - 1][2]
+                sl_ = math.hypot(sx_, sy_)
+                if st_ > 0 and sl_ > cap * st_:
+                    f_ = cap * st_ / sl_
+                    k[j] = [k[j][0], round(k[j - 1][1] + sx_ * f_, 4), round(k[j - 1][2] + sy_ * f_, 4)]
+        json.dump(d, open(os.path.join(out_dir or PLAYS_DIR, self.pid + '.json'), 'w'), indent=1)
+        return d
 
     def holder_at(self, t):
         for e in self.ball:
@@ -225,6 +258,15 @@ class TRPlay(MPPlay):
                 p['role'] = 'D%s' % p['id'][1]
                 mans = [s.get('man') for _, s in self.plan[p['id']] if s.get('man')]
                 p['guards'] = mans[-1] if mans else 'O' + p['id'][1]     # final assignment (matches change in transition)
+        # speed dribbles in transition: ONE protecting hand, no crossover at full speed (a crossover at 5 m/s snapped the
+        # ball > 15 m/s in test-play); the hand away from the nearest defender over the dribble
+        from playkit import dribble_hand
+        for h in d['ball']:
+            if h['type'] == 'hold' and h.get('dribble') and h['to'] - h['from'] > 0.8 and not h.get('handSet'):
+                hd = dribble_hand(d, h)
+                h['handSet'] = True
+                if hd == -1:
+                    h['hand'] = -1
         d.pop('inbound', None) if not any(e['type'] == 'throw-in' for e in self.events) else None
         return d
 

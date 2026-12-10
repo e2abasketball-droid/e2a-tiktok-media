@@ -73,7 +73,7 @@ def c1_crash():
     """all five crash: rebound, outlet, O2 leaks out, long pass, layup; D1 sprints back but cannot catch him"""
     p = setup_tr('e2al38-c1-crash', 'E2AL-038 everybody crashes: one outlet, one long pass, layup',
                  off={'O5': (0.2, 26.0), 'O4': (3.4, 25.4), 'O3': (-2.4, 25.6), 'O2': (-4.4, 23.0), 'O1': (2.4, 23.7)},
-                 deff={'X1': (1.2, 23.9), 'X2': (4.3, 24.3), 'X3': (-3.4, 24.5), 'X4': (1.8, 25.4), 'X5': (-0.9, 25.3)}, ball='O5')
+                 deff={'X1': (1.2, 23.9), 'X2': (4.3, 24.3), 'X3': (-3.4, 24.5), 'X4': (2.7, 26.1), 'X5': (-0.9, 25.3)}, ball='O5')
     p.change(0.0, 'defensive rebound', by='O5')
     chin(p, 'O5', 0.0, 0.55)
     p.move('O1', 0.1, [(3.5, 22.4)], 'jog')
@@ -82,16 +82,16 @@ def c1_crash():
     c2 = p.lob('O1', 'O2', c + 0.75, arc=4.2, lead=True, mark='long', speed=10.0)
     p.layup('O2', c2)
     p.ball[-1]['contested'] = True          # the late chaser arrives behind the finish
-    p.recognize(0.0, {'X1': 0.45, 'X2': 0.35, 'X3': 0.3, 'X4': 0.4, 'X5': 0.45})
+    p.recognize(0.0, {'X1': 0.45, 'X2': 0.35, 'X3': 0.3, 'X4': 1.05, 'X5': 0.45})
     p.rim('X1', 0.45)
     p.sprint('X3', 0.3, (-2.0, 5.0))
     p.sprint('X2', 0.35, (2.2, 6.0))
-    p.sprint('X4', 0.4, (0.4, 9.0))
+    p.sprint('X4', 1.05, (0.4, 9.0))
     p.sprint('X5', 0.45, (-0.8, 12.0))
     p.run('O3', 0.6, [(-3.0, 15.0)], vmax=5.0, kind='run')
     p.run('O4', 0.8, [(2.0, 21.5), (2.2, 15.0)], vmax=5.0, kind='run')
     p.move('O5', 1.2, [(0.4, 21.0)], 'jog')
-    p.claim_n(c2 - 0.4, '1 v 0', 1, 0)
+    p.claim_n(c2, '1 v 0', 1, 0)
     p.flags['balance'] = 'nobody back'
     return reg(p)
 
@@ -105,7 +105,7 @@ def c2_long():
     p.change(0.0, 'long rebound', by='O3')
     chin(p, 'O3', 0.0, 0.3)
     p.recognize(0.0, {'X1': 0.2, 'X2': 0.3, 'X3': 0.25, 'X4': 0.35, 'X5': 0.4})
-    e = p.drive('O3', 0.35, [(-3.4, 15.0), (-2.6, 10.6)], vmax=5.3, mark='push')
+    e = p.drive('O3', 0.35, [(-3.4, 15.0), (-2.6, 10.6)], vmax=4.8, mark='push')
     p.stop('X1', 0.2, 'O3', front=1.9)
     p.sprint('X3', 0.25, (-2.6, 4.4))
     p.sprint('X2', 0.3, (2.4, 4.6))
@@ -172,6 +172,7 @@ def p1(pid='e2al38-p1', watch=False):
                  deff={'X1': (0.3, 19.6), 'X2': (5.0, 22.2), 'X3': (-5.2, 21.6), 'X4': (-1.8, 18.2), 'X5': (1.3, 24.4)}, ball='X1')
     p.move('X1', 0.0, [(0.3, 19.6)], 'adjust')
     p.track('X1', 0.0)
+    face(p, 'X1', 'X2', 0.0, 0.8)            # the passer looks at his receiver (a holder never 'faces the ball')
     p.move('O1', 0.3, [(3.9, 20.5)], 'cut', tag='jumps the lane')
     c = p.steal('X1', 'O1', 0.62, mark='steal')
     p.change(c, 'live-ball turnover', by='O1')
@@ -181,7 +182,7 @@ def p1(pid='e2al38-p1', watch=False):
         p.stop('X1', c + 0.2, 'O1', front=1.9)
         p.rim('X4', c + 0.25, d=2.4)
         p.sprint('X2', c + 0.35, (4.2, 6.8))
-        p.sprint('X3', c + 0.35, (-4.0, 7.6))
+        p.sprint('X3', c + 0.35, (-2.8, 7.4))
         p.sprint('X5', c + 0.45, (0.9, 11.0))
         e = p.drive('O1', c + 0.45, [(3.4, 16.5), (3.1, 14.0)], vmax=5.2, mark='push')
         e = p.drive('O1', e + 0.02, [(3.6, 11.0), (4.6, 8.6)], vmax=3.0, mark='slow')
@@ -198,12 +199,11 @@ def p1(pid='e2al38-p1', watch=False):
         c2 = p.pass_('O1', 'O4', e + 0.55, mark='reverse')
         p.move('O5', c2 + 0.3, [(-1.8, 3.2)], 'jog')
         p.move('O2', c2 + 0.2, [(-5.6, 7.4)], 'jog')
-        p.claim_n(c + 2.2, '4 v 3', 4, 3)
         return reg(p, end=c2 + 1.6)
     # MISTAKE: D1 watches (1.3 s), nobody stops the ball, O1 drives, D4 must take him, the rim runner is open
     p.recognize(c, {'X1': 1.3, 'X4': 0.25, 'X2': 0.5, 'X3': 0.5, 'X5': 0.6})
     p.mode('X1', 'hold', c)
-    p.sprint('X1', c + 1.3, (2.0, 8.0))
+    p.sprint('X1', c + 1.3, (1.4, 5.0))
     p.rim('X4', c + 0.25, d=2.4)
     p.sprint('X2', c + 0.5, (4.4, 7.0))
     p.sprint('X3', c + 0.5, (-4.2, 8.0))
@@ -307,7 +307,7 @@ def p2():
     p.sprint('X3', 0.15, (-1.6, 4.0))
     p.sprint('X4', 0.2, (1.4, 5.2))
     p.sprint('X5', 0.3, (0.2, 9.0))
-    p.move('O4', 0.4, [(2.6, 14.0)], 'run')
+    p.move('O4', 0.4, [(4.4, 14.0)], 'run')
     p.move('O5', 0.5, [(-2.0, 15.0)], 'run')
     p.claim_n(1.2, '3 v 2', 3, 2)
     p.flags['conceded'] = True
@@ -392,7 +392,6 @@ def c8_cross():
     p.mark('switch', c + 0.5)
     p.guard('X1', 'O1', c + 0.5)
     p.guard('X5', 'O5', c + 0.5)
-    p.claim_n(1.8, 'cross-match', 2, 2)
     return reg(p, end=c + 3.0)
 
 
@@ -405,7 +404,7 @@ def p3(pid='e2al38-p3', mistake=None):
     p = setup_tr(pid, {None: 'E2AL-038 early perimeter spacing: paint first, then out', 'trailer': 'E2AL-038 MISTAKE: ignoring the trailer',
                        'closeout': 'E2AL-038 MISTAKE: uncontrolled closeout'}[mistake],
                  off={'O1': (-0.8, 19.0), 'O2': (4.6, 19.6), 'O3': (-4.4, 20.4), 'O4': (1.6, 24.4), 'O5': (-1.6, 21.4)},
-                 deff={'X1': (0.2, 15.6), 'X2': (3.4, 17.6), 'X3': (-3.6, 18.6), 'X4': (-0.6, 16.6), 'X5': (1.4, 22.8)}, ball='O1')
+                 deff={'X1': (0.2, 15.6), 'X2': (3.4, 17.6), 'X3': (-3.6, 18.6), 'X4': (-0.6, 14.4), 'X5': (1.4, 22.8)}, ball='O1')
     p.change(0.0, 'defensive rebound, outlet', by='O1')
     p.recognize(0.0, {'X1': 0.15, 'X2': 0.2, 'X3': 0.2, 'X4': 0.2, 'X5': 0.35})
     p.stop('X1', 0.15, 'O1', front=2.0)
@@ -431,11 +430,10 @@ def p3(pid='e2al38-p3', mistake=None):
     else:
         p.mode('X5', 'spot', 3.0, at=(0.6, 4.6), vmax=3.0)
     c2 = p.pass_('O2', 'O1', c + 0.9, mark='swing')
-    p.move('O1', c2 + 0.3, [(4.8, 8.2)], 'adjust')
     if mistake == 'trailer':
         p.act('O4', {'type': 'shotready', 'face': 'rim', 'from': r3(c2 + 0.5), 'to': r3(c2 + 2.0)})
         c3 = p.pass_('O1', 'O4', c2 + 0.75, mark='trailer')
-        p.shot('O4', c3 + 0.3, make=True, three=True)
+        p.shot('O4', c3 + 0.45, make=True, three=True)
         p.flags['mistake'] = 'trailer'
         return reg(p)
     c3 = p.pass_('O1', 'O4', c2 + 0.75, mark='trailer')
@@ -445,18 +443,19 @@ def p3(pid='e2al38-p3', mistake=None):
     p.mode('X4', 'spot', c3 + 0.45, at=(-0.9, 4.2), vmax=4.0, tau=0.25)
     p.mark('help', c3 + 0.6)
     p.act('O3', {'type': 'shotready', 'face': 'rim', 'from': r3(e4 - 0.1), 'to': r3(e4 + 1.0)})
-    c4 = p.pass_('O4', 'O3', e4 + 0.1, mark='kick')
+    c4 = p.pass_('O4', 'O3', e4 + 0.1, mark='kick', style='overhead', arc=2.9, fl=0.62)
     if mistake == 'closeout':
-        p.sprint('X3', c4 - 0.05, (-6.4, 8.2), vmax=5.6)                     # flies past (no chop, no balance)
+        p.sprint('X3', c4 + 0.1, (-6.4, 8.2), vmax=5.5)                     # flies past (no chop, no balance)
         p.act('X3', {'type': 'contest', 'face': 'O3', 'from': r3(c4 - 0.1), 'to': r3(c4 + 0.6)})
         p.lag('X3', c4 + 0.5, c4 + 4, 0.6)
         p.guard('X3', 'O3', c4 + 0.75)
         e5 = p.drive('O3', c4 + 0.45, [(-4.4, 4.6), (-2.4, 2.4)], vmax=5.0, mark='blowby')
         p.guard('X4', 'O5', c4 - 0.2)
         p.layup('O3', e5 - 0.05, finish=(-0.8, 1.45))
+        p.ball[-1]['contested'] = True        # the beaten closer chases the drive
         p.flags['mistake'] = 'closeout'
         return reg(p)
-    p.stop('X3', c4 - 0.05, 'O3', front=1.05)
+    p.stop('X3', c4 + 0.12, 'O3', front=1.05)
     p.act('X3', {'type': 'closeout', 'face': 'O3', 'from': r3(c4 - 0.1), 'to': r3(c4 + 0.7)})
     p.guard('X4', 'O5', c4 + 0.1)
     p.guard('X5', 'O4', c4 + 0.1)
@@ -497,6 +496,7 @@ def c9_drag():
     p.guard('X5', 'O5', e2 - 0.1)
     p.guard('X1', 'O1', ts + 1.1)
     c = p.pass_('O1', 'O2', e2 + 0.3, mark='out')
+    p.flags['halfcourt'] = True
     return reg(p, end=c + 1.4)
 
 
@@ -512,7 +512,7 @@ def m_complain():
     c = p.inbound('O5', 'O1', 0.7, step_in=(1.4, 25.8))
     p.recognize(0.0, {'X1': 0.25, 'X2': 0.3, 'X3': 2.0, 'X4': 0.35, 'X5': 0.35})
     face(p, 'X3', 'O5', 0.1, 1.9)
-    p.stop('X1', 0.25, 'O1', front=1.8)
+    p.stop('X1', 0.25, 'O1', front=2.0)
     p.sprint('X2', 0.3, (0.6, 4.0))
     p.sprint('X4', 0.35, (2.4, 7.5))
     p.sprint('X5', 0.35, (-0.4, 9.0))
@@ -560,16 +560,16 @@ def m_norim():
     p.change(0.0, 'turnover', by='O1')
     p.recognize(0.0, {'X1': 0.1, 'X2': 0.2, 'X3': 0.2, 'X4': 0.25, 'X5': 0.4})
     p.stop('X1', 0.1, 'O1', front=1.7)
-    p.guard('X2', 'O2', 0.2)
-    p.guard('X3', 'O3', 0.2)
-    p.guard('X4', 'O4', 0.25)
+    p.guard('X2', 'O2', 0.2, deny=0.95)
+    p.guard('X3', 'O3', 0.2, deny=0.95)
+    p.guard('X4', 'O4', 0.25, deny=0.95)
     p.sprint('X5', 0.4, (1.2, 12.0))
     e = p.drive('O1', 0.2, [(3.8, 12.0), (4.4, 8.6)], vmax=4.6, mark='push')
-    p.run('O5', 0.1, [(1.2, 13.0), (0.8, 3.4)], vmax=5.2, tag='rim run')
+    p.run('O5', 0.1, [(1.2, 13.0), (0.8, 3.4)], vmax=4.5, tag='rim run')
     p.run('O2', 0.1, [(-5.2, 10.0), (-5.4, 6.8)], vmax=5.6)
     p.run('O3', 0.2, [(6.0, 12.0), (6.3, 6.0)], vmax=5.6)
     p.run('O4', 0.3, [(-1.4, 14.0), (-1.4, 9.4)], vmax=5.0, kind='run')
-    c = p.pass_('O1', 'O5', e + 0.05, style='bounce', lead=True, mark='pass')
+    c = p.pass_('O1', 'O5', e + 0.05, style='chest', lead=True, mark='pass', fl=0.5)
     p.layup('O5', c)
     p.flags['mistake'] = 'nobody at the rim'
     return reg(p)

@@ -369,6 +369,12 @@ class MPPlay(FCPlay):
                         vn = V[x][0] * -ux + V[x][1] * -uy
                         if vn > 0:
                             V[x] = (V[x][0] + ux * vn, V[x][1] + uy * vn)
+                cap_ = getattr(self, 'step_cap', None)      # opt-in (E2AL-038): a contact push never makes a body faster
+                if cap_:
+                    sx_, sy_ = nP[0] - P[x][0], nP[1] - P[x][1]
+                    sl_ = math.hypot(sx_, sy_)
+                    if sl_ > cap_ * dt:
+                        nP = (P[x][0] + sx_ * cap_ * dt / sl_, P[x][1] + sy_ * cap_ * dt / sl_)
                 P[x] = _cl(nP)
                 if i % 2 == 0 or i == n:   # keys every 0.04 s
                     out[x].append([R4(t), R4(P[x][0]), R4(P[x][1])])
@@ -401,6 +407,16 @@ class MPPlay(FCPlay):
                         ux, uy = _u(q0[0] - q[0], q0[1] - q[1])
                         q0 = (q[0] + ux * lim, q[1] + uy * lim)
                 out[x][j] = [t, R4(q0[0]), R4(q0[1])]
+        if getattr(self, 'step_cap', None):     # opt-in: the last body push never makes a defender faster than the cap
+            for x in DEF:
+                k = out[x]
+                for j in range(1, len(k)):
+                    st_ = k[j][0] - k[j - 1][0]
+                    sx_, sy_ = k[j][1] - k[j - 1][1], k[j][2] - k[j - 1][2]
+                    sl_ = math.hypot(sx_, sy_)
+                    if st_ > 0 and sl_ > self.step_cap * st_:
+                        f_ = self.step_cap * st_ / sl_
+                        k[j] = [k[j][0], R4(k[j - 1][1] + sx_ * f_), R4(k[j - 1][2] + sy_ * f_)]
         for x in DEF:
             mv = self.m[x]
             mv.wp = out[x]

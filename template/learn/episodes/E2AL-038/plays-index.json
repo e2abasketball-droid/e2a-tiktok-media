@@ -27,7 +27,7 @@
    "layup": 5.586,
    "layup_in": 5.986,
    "gather": 4.988,
-   "n_1v0": 3.629,
+   "n_1v0": 4.029,
    "end": 7.186
   }
  },
@@ -78,7 +78,6 @@
    "stopped": 6.369,
    "reverse": 6.919,
    "reverse_c": 7.62,
-   "n_4v3": 3.407,
    "end": 9.618
   }
  },
@@ -205,13 +204,12 @@
    "wing": 3.57,
    "wing_c": 4.231,
    "switch": 4.731,
-   "n_cross-match": 1.8,
    "end": 7.231
   }
  },
  "e2al38-p3": {
   "title": "E2AL-038 early perimeter spacing: paint first, then out",
-  "duration": 14.938,
+  "duration": 14.713,
   "marks": {
    "start": 0.0,
    "change": 0.0,
@@ -221,20 +219,20 @@
    "swing": 5.231,
    "swing_c": 6.232,
    "trailer": 7.232,
-   "trailer_c": 7.872,
-   "drive": 8.322,
-   "help": 8.472,
-   "kick": 10.117,
-   "kick_c": 10.778,
-   "closeout": 10.778,
-   "swing2": 12.078,
-   "swing2_c": 13.538,
-   "end": 14.938
+   "trailer_c": 7.791,
+   "drive": 8.241,
+   "help": 8.391,
+   "kick": 10.036,
+   "kick_c": 10.656,
+   "closeout": 10.656,
+   "swing2": 11.956,
+   "swing2_c": 13.313,
+   "end": 14.713
   }
  },
  "e2al38-m-trailer": {
   "title": "E2AL-038 MISTAKE: ignoring the trailer",
-  "duration": 10.442,
+  "duration": 10.511,
   "marks": {
    "start": 0.0,
    "change": 0.0,
@@ -244,15 +242,15 @@
    "swing": 5.231,
    "swing_c": 6.232,
    "trailer": 7.232,
-   "trailer_c": 7.872,
-   "shot": 8.172,
-   "shot_in": 9.242,
-   "end": 10.442
+   "trailer_c": 7.791,
+   "shot": 8.241,
+   "shot_in": 9.311,
+   "end": 10.511
   }
  },
  "e2al38-m-closeout": {
   "title": "E2AL-038 MISTAKE: uncontrolled closeout",
-  "duration": 15.883,
+  "duration": 15.761,
   "marks": {
    "start": 0.0,
    "change": 0.0,
@@ -262,16 +260,16 @@
    "swing": 5.231,
    "swing_c": 6.232,
    "trailer": 7.232,
-   "trailer_c": 7.872,
-   "drive": 8.322,
-   "help": 8.472,
-   "kick": 10.117,
-   "kick_c": 10.778,
-   "blowby": 11.228,
-   "layup": 14.283,
-   "layup_in": 14.683,
-   "gather": 13.685,
-   "end": 15.883
+   "trailer_c": 7.791,
+   "drive": 8.241,
+   "help": 8.391,
+   "kick": 10.036,
+   "kick_c": 10.656,
+   "blowby": 11.106,
+   "layup": 14.161,
+   "layup_in": 14.561,
+   "gather": 13.563,
+   "end": 15.761
   }
  },
  "e2al38-c9-drag": {
@@ -325,17 +323,17 @@
  },
  "e2al38-m-norim": {
   "title": "E2AL-038 MISTAKE: nobody protects the basket",
-  "duration": 7.04,
+  "duration": 7.812,
   "marks": {
    "start": 0.0,
    "change": 0.0,
    "push": 0.2,
    "pass": 2.994,
-   "pass_c": 3.561,
-   "layup": 5.44,
-   "layup_in": 5.84,
-   "gather": 4.842,
-   "end": 7.04
+   "pass_c": 3.494,
+   "layup": 6.212,
+   "layup_in": 6.612,
+   "gather": 5.614,
+   "end": 7.812
   }
  }
 }
