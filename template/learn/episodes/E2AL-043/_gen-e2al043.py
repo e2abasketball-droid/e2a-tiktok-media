@@ -216,6 +216,7 @@ def build(words, voice, music=None):
     LINKS = lambda fr, to, hull=False: links(fr, to, hull)
     mf = M['form']
     mc = M['cmp-122']
+    PW = mc['p_wing_c'] + 0.8                       # diagrams move with one wing pass (no frozen panels)
     PC = mc['p_corner_c'] + 1.0                     # the settled corner picture of the 1-2-2
 
     # ================================================================================================ 00 INTRO
@@ -251,15 +252,15 @@ def build(words, voice, music=None):
     t0, t1 = t1, c(5)
     still('01-vs23', t0, t1, 'cmp-122', 0.0)
     item('diagram', t0, t1 + 0.3, heading='THE 1-2-2 COMPARED WITH THE 2-3', panels=[
-        {'play': 'cmp-122', 't0': 0.0, 't1': 0.01, 'label': '1-2-2', 'sub': 'one on top · higher wings', 'tone': 'gold', 'ring': ['X1', 'X2', 'X3']},
-        {'play': 'cmp-23', 't0': 0.0, 't1': 0.01, 'label': '2-3', 'sub': 'two on top · three low', 'tone': 'white', 'ring': ['X1', 'X2']}],
+        {'play': 'cmp-122', 't0': 0.0, 't1': PW, 'label': '1-2-2', 'sub': 'one on top · higher wings', 'tone': 'gold', 'ring': ['X1', 'X2', 'X3']},
+        {'play': 'cmp-23', 't0': 0.0, 't1': PW, 'label': '2-3', 'sub': 'two on top · three low', 'tone': 'white', 'ring': ['X1', 'X2']}],
         note='THE MIDDLE IS GUARDED FROM ABOVE', noteAge=r3(W(4, 'higher') - t0))
     # line 5: the 3-2 comparison: same shape, different corner rule
     t0, t1 = t1, r3(W(5, 'In') - 0.2)
     still('01-vs32a', t0, t1, 'cmp-122', 0.0)
     item('diagram', t0, t1 + 0.2, heading='THE 1-2-2 AND THE 3-2: THE SAME SHAPE ON PAPER', panels=[
-        {'play': 'cmp-122', 't0': 0.0, 't1': 0.01, 'label': '1-2-2', 'sub': 'E2AL-043', 'tone': 'gold'},
-        {'play': 'cmp-32', 't0': 0.0, 't1': 0.01, 'label': '3-2', 'sub': 'E2AL-012', 'tone': 'white'}])
+        {'play': 'cmp-122', 't0': 0.0, 't1': PW, 'label': '1-2-2', 'sub': 'E2AL-043', 'tone': 'gold'},
+        {'play': 'cmp-32', 't0': 0.0, 't1': PW, 'label': '3-2', 'sub': 'E2AL-012', 'tone': 'white'}])
     t0, t1 = t1, r3(W(5, 'The', 2) - 0.2)
     still('01-vs32b', t0, t1, 'cmp-122', PC)
     item('diagram', t0, t1 + 0.3, heading='THE DIFFERENCE: WHO TAKES THE CORNER', panels=[
@@ -491,11 +492,11 @@ def build(words, voice, music=None):
         {'text': 'Short corners', 'at': r3(W(39, 'short') - 0.1), 'tone': 'white'}, {'text': 'Skip passes tire them', 'at': r3(W(39, 'skip') - 0.1), 'tone': 'white'}])
     t0, t1 = t1, chc(41)
     still('09-compare', t0, t1, 'cmp-122', PC)
-    item('table', t0 + 0.05, t1 + 0.3, heading='THREE HALF-COURT ZONES', cols=[{'text': '1-2-2', 'at': r3(t0 + 0.1)}, {'text': '2-3', 'at': r3(t0 + 0.2)}, {'text': '3-2 (E2A)', 'at': r3(t0 + 0.3)}],
+    item('table', t0 + 0.05, r3(W(40, 'No') - 0.1), heading='THREE HALF-COURT ZONES', cols=[{'text': '1-2-2', 'at': r3(t0 + 0.1)}, {'text': '2-3', 'at': r3(t0 + 0.2)}, {'text': '3-2 (E2A)', 'at': r3(t0 + 0.3)}],
          rows=[{'label': 'Top', 'at': r3(t0 + 0.4), 'cells': ['Pressure on the ball', 'Two guards, softer', 'Three up']},
                {'label': 'Corner', 'at': r3(W(40, 'trades') - 0.1), 'cells': ['The wing runs it', 'The forward', 'The low defender']},
-               {'label': 'Baseline / rim', 'at': r3(W(40, 'baseline') - 0.1), 'cells': ['Two at home', 'Three low · strongest', 'One at the rim']},
-               {'label': 'Best when', 'at': r3(W(40, 'Choose') - 0.1), 'cells': ['Quick wings, guards who drive', 'Size, rebounding', 'Shooters on the wings']}], hi=[0])
+               {'label': 'Baseline / rim', 'at': r3(W(40, 'coverage') - 0.1), 'cells': ['Two at home', 'Three low · strongest', 'One at the rim']},
+               {'label': 'Best when', 'at': r3(W(40, 'pressure') - 0.1), 'cells': ['Quick wings, guards who drive', 'Size, rebounding', 'Shooters on the wings']}], hi=[0])
     item('caption', W(40, 'No'), t1 + 0.1, text='NO ZONE IS BETTER EVERYWHERE', sub='choose for your players and this opponent')
     cut['ch10'] = t1
 
