@@ -133,15 +133,19 @@ class BoxPlay(STPlay):
         return box_spots(key, self.TABLE, self.MIRROR)[x]
 
     # ------------------------------------------------------------------------------------------------ temporary help
-    def bump(self, x, t0, at, back, hold=0.35, kind='shuffle', what='bump', back_kind='shuffle'):
+    def bump(self, x, t0, at, back, hold=0.35, kind='shuffle', what='bump', back_kind='shuffle', vmax=None, back_vmax=None):
         """zone defender x steps to `at` (into the cutter's / ball handler's path) at t0, holds `hold` s, then recovers to
         `back` (his box spot, a point or a key). Logged as temporary help (validate_box: back within 2.2 s)."""
         if isinstance(back, str):
             back = self.spot_of(x, back)
         t0 = max(t0, self.m[x].t + 0.02)
-        e1 = self.lmove(x, t0, [at], kind, tag=what)
+        # vmax (opt-in, E2AL-040): caps the slide's peak speed (min-jerk peak = 1.875 L / T) so the v33 rig keeps a
+        # normal defensive slide instead of a diving lunge
+        d1 = (lambda q: max(0.55, 1.875 * math.hypot(at[0] - q[0], at[1] - q[1]) / vmax))(self.m[x].pos) if vmax else None
+        e1 = self.lmove(x, t0, [at], kind, dur=d1, tag=what)
         self.m[x].hold(e1 + hold)
-        e2 = self.lmove(x, e1 + hold, [back], back_kind, tag='recovers to his spot')
+        d2 = max(0.55, 1.875 * math.hypot(back[0] - at[0], back[1] - at[1]) / back_vmax) if back_vmax else None
+        e2 = self.lmove(x, e1 + hold, [back], back_kind, dur=d2, tag='recovers to his spot')
         self.box_meta['help'].append({'x': x, 'what': what, 't0': r3(t0), 'at': [r3(at[0]), r3(at[1])], 't_back': r3(e2),
                                       'back': [r3(back[0]), r3(back[1])]})
         return e1, e2
@@ -150,9 +154,9 @@ class BoxPlay(STPlay):
         """ball screen: the screener's zone defender shows (hedges one step) and recovers"""
         return self.bump(x, t0, at, back, hold=hold, kind=kind, what='show')
 
-    def stunt(self, x, t0, at, back, hold=0.25, kind='shuffle'):
+    def stunt(self, x, t0, at, back, hold=0.25, kind='shuffle', vmax=None):
         """gap help on a drive: one step at the ball, then back"""
-        return self.bump(x, t0, at, back, hold=hold, kind=kind, what='stunt')
+        return self.bump(x, t0, at, back, hold=hold, kind=kind, what='stunt', vmax=vmax)
 
     def breaks(self, t0, t1, why):
         """a taught MISTAKE window where the box rules are broken on purpose (validate_box skips the box shape there)"""

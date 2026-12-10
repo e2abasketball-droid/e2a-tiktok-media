@@ -1,0 +1,420 @@
+{
+ "e2al40-rot": {
+  "title": "Triangle rotations: top, wing, corner, high post, weak side",
+  "duration": 13.165,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 1.3,
+   "p_wing_c": 2.036,
+   "p_corner": 3.336,
+   "p_corner_c": 4.127,
+   "p_back": 5.427,
+   "p_back_c": 6.218,
+   "p_hp": 7.305,
+   "p_hp_c": 8.034,
+   "p_weak": 9.403,
+   "p_weak_c": 10.365,
+   "end": 13.165
+  },
+  "chapter": 5
+ },
+ "e2al40-inv": {
+  "title": "Two high, one low: the baseline is open",
+  "duration": 8.24,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 1.2,
+   "p_wing_c": 1.936,
+   "p_corner": 3.136,
+   "p_corner_c": 3.927,
+   "p_dive": 4.927,
+   "p_dive_c": 5.882,
+   "layup": 6.48,
+   "layup_in": 6.88,
+   "gather": 5.882,
+   "end": 8.24
+  },
+  "chapter": 2
+ },
+ "e2al40-deny": {
+  "title": "Chaser denies one pass away, sags two passes away",
+  "duration": 8.292,
+  "marks": {
+   "start": 0.0,
+   "dribble": 0.4,
+   "vcut": 2.683,
+   "p_swing": 4.142,
+   "p_swing_c": 5.092,
+   "end": 8.292
+  },
+  "chapter": 3
+ },
+ "e2al40-offscreen": {
+  "title": "Non-target screen: chaser over, zone bump and recover",
+  "duration": 6.634,
+  "marks": {
+   "start": 0.0,
+   "set": 1.0,
+   "go": 1.17,
+   "p_wing": 3.032,
+   "p_wing_c": 3.784,
+   "shot": 4.384,
+   "rim": 5.434,
+   "contest": 4.284,
+   "screen": 1.0,
+   "end": 6.634
+  },
+  "chapter": 3
+ },
+ "e2al40-m-screen": {
+  "title": "MISTAKE: a zone defender switches onto a target",
+  "duration": 6.133,
+  "marks": {
+   "start": 0.0,
+   "set": 1.0,
+   "go": 1.17,
+   "switch": 1.47,
+   "p_slip": 2.796,
+   "p_slip_c": 3.615,
+   "layup": 4.533,
+   "layup_in": 4.933,
+   "gather": 3.935,
+   "screen": 1.0,
+   "end": 6.133
+  },
+  "chapter": 3
+ },
+ "e2al40-tcatch": {
+  "title": "A target catches: controlled closeout, gap stunt, recover",
+  "duration": 10.798,
+  "marks": {
+   "start": 0.0,
+   "p_target": 2.789,
+   "p_target_c": 3.528,
+   "drive": 4.428,
+   "p_kick": 6.728,
+   "p_kick_c": 7.998,
+   "recovered": 8.998,
+   "end": 10.798
+  },
+  "chapter": 6
+ },
+ "e2al40-overhelp": {
+  "title": "MISTAKE: double team on the target",
+  "duration": 9.36,
+  "marks": {
+   "start": 0.0,
+   "p_target": 2.789,
+   "p_target_c": 3.528,
+   "drive": 4.428,
+   "p_dump": 6.478,
+   "p_dump_c": 7.031,
+   "layup": 7.629,
+   "layup_in": 8.029,
+   "gather": 7.031,
+   "end": 9.36
+  },
+  "chapter": 6
+ },
+ "e2al40-bscreen": {
+  "title": "Ball screen between the targets: the chasers switch",
+  "duration": 8.502,
+  "marks": {
+   "start": 0.0,
+   "set": 2.1,
+   "dribble": 2.35,
+   "reset": 5.15,
+   "contained": 3.95,
+   "switch": 1.9,
+   "ball screen": 2.1,
+   "end": 8.502
+  },
+  "chapter": 7
+ },
+ "e2al40-offswitch": {
+  "title": "Off-ball screen between the targets: switch, called early",
+  "duration": 9.586,
+  "marks": {
+   "start": 0.0,
+   "set": 2.2,
+   "go": 2.37,
+   "p_wing": 4.282,
+   "p_wing_c": 5.034,
+   "p_back": 6.434,
+   "p_back_c": 7.186,
+   "switch": 2.17,
+   "screen": 2.2,
+   "end": 9.586
+  },
+  "chapter": 7
+ },
+ "e2al40-dho": {
+  "title": "Hand-off between the targets: same rule, switch",
+  "duration": 6.846,
+  "marks": {
+   "start": 0.0,
+   "dribble": 0.4,
+   "handoff": 2.496,
+   "handoff_c": 2.746,
+   "attack": 2.796,
+   "switch": 2.146,
+   "end": 6.846
+  },
+  "chapter": 7
+ },
+ "e2al40-hp": {
+  "title": "Weak spot: the high post, the low defender must choose",
+  "duration": 8.551,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 1.2,
+   "p_wing_c": 1.936,
+   "p_hp": 3.323,
+   "p_hp_c": 4.052,
+   "choose": 4.352,
+   "p_out": 5.002,
+   "p_out_c": 5.731,
+   "shot": 6.281,
+   "shot_in": 7.351,
+   "end": 8.551
+  },
+  "chapter": 8
+ },
+ "e2al40-skip": {
+  "title": "Corner spacing and quick reversal: close out on the flight",
+  "duration": 7.537,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 1.2,
+   "p_wing_c": 1.936,
+   "p_skip": 2.936,
+   "p_skip_c": 4.687,
+   "flight": 3.236,
+   "shot": 5.287,
+   "rim": 6.337,
+   "contest": 5.237,
+   "end": 7.537
+  },
+  "chapter": 8
+ },
+ "e2al40-m-weak": {
+  "title": "MISTAKE: weak-side shooter left open",
+  "duration": 7.457,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 1.2,
+   "p_wing_c": 1.936,
+   "p_skip": 2.936,
+   "p_skip_c": 4.687,
+   "shot": 5.187,
+   "shot_in": 6.257,
+   "end": 7.457
+  },
+  "chapter": 11
+ },
+ "e2al40-overload": {
+  "title": "Weak spot: interior overload, two against one low defender",
+  "duration": 8.1,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 1.2,
+   "p_wing_c": 1.936,
+   "p_corner": 2.936,
+   "p_corner_c": 3.727,
+   "p_post": 4.727,
+   "p_post_c": 5.377,
+   "layup": 6.5,
+   "layup_in": 6.9,
+   "gather": 5.902,
+   "end": 8.1
+  },
+  "chapter": 8
+ },
+ "e2al40-creator": {
+  "title": "Weak spot: a secondary creator",
+  "duration": 8.178,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 1.2,
+   "p_wing_c": 1.936,
+   "drive": 2.636,
+   "p_kick": 4.636,
+   "p_kick_c": 5.358,
+   "shot": 5.908,
+   "shot_in": 6.978,
+   "end": 8.178
+  },
+  "chapter": 8
+ },
+ "e2al40-reb": {
+  "title": "Rebounding: find a body, zone areas and chasers",
+  "duration": 6.636,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 1.2,
+   "p_wing_c": 1.936,
+   "shot": 2.836,
+   "rim": 3.886,
+   "boxout": 2.986,
+   "reb": 4.636,
+   "secured": 4.636,
+   "end": 6.636
+  },
+  "chapter": 9
+ },
+ "e2al40-oreb": {
+  "title": "MISTAKE: no box out, the crasher scores",
+  "duration": 7.106,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 1.2,
+   "p_wing_c": 1.936,
+   "shot": 2.836,
+   "rim": 3.886,
+   "boxout": 2.986,
+   "reb": 4.486,
+   "putback": 4.986,
+   "putback_in": 5.906,
+   "end": 7.106
+  },
+  "chapter": 11
+ },
+ "e2al40-m-balance": {
+  "title": "MISTAKE: losing balance, the rim is empty",
+  "duration": 8.769,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 1.2,
+   "p_wing_c": 1.936,
+   "p_corner": 2.936,
+   "p_corner_c": 3.727,
+   "p_lob": 4.727,
+   "p_lob_c": 6.068,
+   "layup": 7.169,
+   "layup_in": 7.569,
+   "gather": 6.571,
+   "end": 8.769
+  },
+  "chapter": 11
+ },
+ "e2al40-m-gamble": {
+  "title": "MISTAKE: the chaser gambles, back cut",
+  "duration": 5.804,
+  "marks": {
+   "start": 0.0,
+   "p_back": 2.497,
+   "p_back_c": 3.388,
+   "layup": 3.986,
+   "layup_in": 4.386,
+   "gather": 3.388,
+   "end": 5.804
+  },
+  "chapter": 11
+ },
+ "e2al40-m-help": {
+  "title": "MISTAKE: too much help, the double leaves a shooter",
+  "duration": 10.181,
+  "marks": {
+   "start": 0.0,
+   "p_target": 2.789,
+   "p_target_c": 3.528,
+   "drive": 4.428,
+   "p_skip": 6.228,
+   "p_skip_c": 7.361,
+   "shot": 7.911,
+   "shot_in": 8.981,
+   "end": 10.181
+  },
+  "chapter": 11
+ },
+ "e2al40-m-post": {
+  "title": "MISTAKE: poor interior protection, the post seals",
+  "duration": 8.049,
+  "marks": {
+   "start": 0.0,
+   "p_target": 2.789,
+   "p_target_c": 3.528,
+   "p_seal": 4.284,
+   "p_seal_c": 5.029,
+   "layup": 6.449,
+   "layup_in": 6.849,
+   "gather": 5.851,
+   "end": 8.049
+  },
+  "chapter": 11
+ },
+ "e2al40-g1": {
+  "title": "Game 1: both targets denied, contested shot, rebound",
+  "duration": 13.274,
+  "marks": {
+   "start": 0.0,
+   "dribble": 0.4,
+   "p_wing": 4.142,
+   "p_wing_c": 5.092,
+   "p_corner": 6.192,
+   "p_corner_c": 6.983,
+   "p_back": 8.183,
+   "p_back_c": 8.974,
+   "shot": 9.874,
+   "rim": 10.924,
+   "reb": 11.674,
+   "end": 13.274
+  },
+  "chapter": 12
+ },
+ "e2al40-g2": {
+  "title": "Game 2: screens to free the target, switch, bump and recover",
+  "duration": 11.536,
+  "marks": {
+   "start": 0.0,
+   "set": 2.2,
+   "go": 2.37,
+   "p_wing": 4.282,
+   "p_wing_c": 5.034,
+   "p_back": 6.434,
+   "p_back_c": 7.186,
+   "switch": 2.17,
+   "shot": 7.986,
+   "rim": 9.036,
+   "reb": 9.936,
+   "screen": 2.2,
+   "end": 11.536
+  },
+  "chapter": 12
+ },
+ "e2al40-g3": {
+  "title": "Game 3: high-post flash, pass to the baseline",
+  "duration": 10.887,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 1.2,
+   "p_wing_c": 1.936,
+   "p_hp": 3.323,
+   "p_hp_c": 4.052,
+   "choose": 4.352,
+   "p_base": 5.052,
+   "p_base_c": 5.924,
+   "layup": 9.287,
+   "layup_in": 9.687,
+   "gather": 8.689,
+   "end": 10.887
+  },
+  "chapter": 12
+ },
+ "e2al40-m-comm": {
+  "title": "MISTAKE: no switch call, both chasers follow the ball",
+  "duration": 8.803,
+  "marks": {
+   "start": 0.0,
+   "set": 2.1,
+   "dribble": 2.35,
+   "p_pop": 5.335,
+   "p_pop_c": 5.983,
+   "shot": 6.533,
+   "shot_in": 7.603,
+   "ball screen": 2.1,
+   "end": 8.803
+  },
+  "chapter": 11
+ }
+}
