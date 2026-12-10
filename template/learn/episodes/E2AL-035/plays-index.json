@@ -1,0 +1,73 @@
+{
+ "e2al35-align": {
+  "title": "E2AL-035 ch1-2: the 013 1-3-1 zone picture, then the extended trap picture",
+  "duration": 6.2,
+  "marks": {
+   "start": 0.0,
+   "bringup": 1.0,
+   "zone": 0.0,
+   "extend": 1.4,
+   "end": 6.2
+  }
+ },
+ "e2al35-strap": {
+  "title": "E2AL-035 ch3-4 + game 1: steer, sideline trap near half court, lob to the middle picked off by X3",
+  "duration": 10.899,
+  "marks": {
+   "start": 0.0,
+   "bringup": 0.3,
+   "cross": 1.65,
+   "steer": 2.0,
+   "sideline": 2.624,
+   "trigger": 3.733,
+   "trap": 4.283,
+   "lob": 5.883,
+   "p_lob": 5.883,
+   "p_lob_c": 6.503,
+   "run": 6.903,
+   "end": 10.899
+  }
+ },
+ "e2al35-ctrap": {
+  "title": "E2AL-035 ch5 + game 2: corner trap on the catch, post fronted, pass back denied, lob picked off",
+  "duration": 13.318,
+  "marks": {
+   "start": 0.0,
+   "bringup": 0.3,
+   "cross": 1.65,
+   "steer": 2.0,
+   "p_wing": 2.974,
+   "p_wing_c": 3.746,
+   "p_corner": 5.246,
+   "p_corner_c": 6.296,
+   "trap": 6.296,
+   "lob": 7.996,
+   "p_lob": 7.996,
+   "p_lob_c": 8.736,
+   "run": 9.136,
+   "end": 13.318
+  }
+ },
+ "e2al35-ctrapbad": {
+  "title": "E2AL-035 ch5: an unsupported corner trap, the post is open: bounce pass, layup",
+  "duration": 11.052,
+  "marks": {
+   "start": 0.0,
+   "bringup": 0.3,
+   "cross": 1.65,
+   "steer": 2.0,
+   "p_wing": 2.974,
+   "p_wing_c": 3.746,
+   "p_corner": 5.246,
+   "p_corner_c": 6.296,
+   "trap": 6.296,
+   "p_post": 7.296,
+   "p_post_c": 7.846,
+   "layup": 9.452,
+   "layup_in": 9.852,
+   "gather": 8.854,
+   "end": 11.052
+  },
+  "mistake": "unsupported-corner-trap"
+ }
+}
