@@ -105,6 +105,20 @@ export const Root: React.FC = () => (
         return {fps, durationInFrames: Math.ceil(tactical3dDuration(props.episode) * fps)};
       }}
     />
+    {/* 2026-12-04 (EuroLeague vs NBA rim rule): LOCAL copy of Tactical3D with the basket effects (opt-in composition) */}
+    <Composition
+      id="Tactical3DRimRule"
+      component={Tactical3DRR}
+      durationInFrames={30 * 34}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={{episode: staggerEpisodeV2 as unknown as RREpisode}}
+      calculateMetadata={({props}) => {
+        const fps = props.episode.fps ?? 30;
+        return {fps, durationInFrames: Math.ceil(rrDuration(props.episode) * fps)};
+      }}
+    />
     {/* 2026-12-03 (FBCV pilot): the same engine in 16:9 for long-form educational videos (opt-in composition) */}
     <Composition
       id="Tactical3DLandscape"
