@@ -1,0 +1,512 @@
+[
+{
+"text": "Think",
+"start": 0.06,
+"end": 0.212,
+"line": "hook1"
+},
+{
+"text": "you've",
+"start": 0.25,
+"end": 0.364,
+"line": "hook1"
+},
+{
+"text": "stopped",
+"start": 0.441,
+"end": 0.669,
+"line": "hook1"
+},
+{
+"text": "this",
+"start": 0.745,
+"end": 0.821,
+"line": "hook1"
+},
+{
+"text": "baseline",
+"start": 0.897,
+"end": 1.278,
+"line": "hook1"
+},
+{
+"text": "inbound?",
+"start": 1.354,
+"end": 1.925,
+"line": "hook1"
+},
+{
+"text": "Watch",
+"start": 2.045,
+"end": 2.283,
+"line": "hook2"
+},
+{
+"text": "the",
+"start": 2.362,
+"end": 2.441,
+"line": "hook2"
+},
+{
+"text": "third",
+"start": 2.52,
+"end": 2.758,
+"line": "hook2"
+},
+{
+"text": "read.",
+"start": 2.837,
+"end": 3.233,
+"line": "hook2"
+},
+{
+"text": "Here's",
+"start": 3.703,
+"end": 3.763,
+"line": "setup"
+},
+{
+"text": "how",
+"start": 3.803,
+"end": 3.883,
+"line": "setup"
+},
+{
+"text": "it",
+"start": 3.962,
+"end": 4.042,
+"line": "setup"
+},
+{
+"text": "works.",
+"start": 4.242,
+"end": 4.601,
+"line": "setup"
+},
+{
+"text": "First,",
+"start": 4.971,
+"end": 5.469,
+"line": "read1"
+},
+{
+"text": "the",
+"start": 5.601,
+"end": 5.673,
+"line": "read1"
+},
+{
+"text": "two",
+"start": 5.745,
+"end": 5.817,
+"line": "read1"
+},
+{
+"text": "cuts",
+"start": 5.96,
+"end": 6.104,
+"line": "read1"
+},
+{
+"text": "to",
+"start": 6.176,
+"end": 6.248,
+"line": "read1"
+},
+{
+"text": "the",
+"start": 6.284,
+"end": 6.32,
+"line": "read1"
+},
+{
+"text": "rim.",
+"start": 6.392,
+"end": 6.751,
+"line": "read1"
+},
+{
+"text": "If",
+"start": 7.029,
+"end": 7.071,
+"line": "read1"
+},
+{
+"text": "he's",
+"start": 7.112,
+"end": 7.279,
+"line": "read1"
+},
+{
+"text": "open,",
+"start": 7.446,
+"end": 7.696,
+"line": "read1"
+},
+{
+"text": "it's",
+"start": 7.8,
+"end": 7.948,
+"line": "read1"
+},
+{
+"text": "a",
+"start": 7.985,
+"end": 8.022,
+"line": "read1"
+},
+{
+"text": "quick",
+"start": 8.096,
+"end": 8.244,
+"line": "read1"
+},
+{
+"text": "pass",
+"start": 8.318,
+"end": 8.614,
+"line": "read1"
+},
+{
+"text": "and",
+"start": 8.651,
+"end": 8.688,
+"line": "read1"
+},
+{
+"text": "an",
+"start": 8.763,
+"end": 8.911,
+"line": "read1"
+},
+{
+"text": "easy",
+"start": 8.985,
+"end": 9.207,
+"line": "read1"
+},
+{
+"text": "layup.",
+"start": 9.281,
+"end": 9.725,
+"line": "read1"
+},
+{
+"text": "Take",
+"start": 10.945,
+"end": 10.973,
+"line": "read2"
+},
+{
+"text": "that",
+"start": 11.056,
+"end": 11.223,
+"line": "read2"
+},
+{
+"text": "away,",
+"start": 11.306,
+"end": 11.835,
+"line": "read2"
+},
+{
+"text": "and",
+"start": 11.862,
+"end": 11.89,
+"line": "read2"
+},
+{
+"text": "the",
+"start": 11.973,
+"end": 12.14,
+"line": "read2"
+},
+{
+"text": "four",
+"start": 12.223,
+"end": 12.306,
+"line": "read2"
+},
+{
+"text": "and",
+"start": 12.39,
+"end": 12.556,
+"line": "read2"
+},
+{
+"text": "five",
+"start": 12.64,
+"end": 12.89,
+"line": "read2"
+},
+{
+"text": "set",
+"start": 12.973,
+"end": 13.14,
+"line": "read2"
+},
+{
+"text": "staggered",
+"start": 13.306,
+"end": 13.64,
+"line": "read2"
+},
+{
+"text": "screens.",
+"start": 13.723,
+"end": 14.348,
+"line": "read2"
+},
+{
+"text": "The",
+"start": 14.468,
+"end": 14.48,
+"line": "open2"
+},
+{
+"text": "one",
+"start": 14.556,
+"end": 14.706,
+"line": "open2"
+},
+{
+"text": "comes",
+"start": 14.782,
+"end": 14.932,
+"line": "open2"
+},
+{
+"text": "off",
+"start": 15.008,
+"end": 15.158,
+"line": "open2"
+},
+{
+"text": "for",
+"start": 15.196,
+"end": 15.233,
+"line": "open2"
+},
+{
+"text": "an",
+"start": 15.309,
+"end": 15.384,
+"line": "open2"
+},
+{
+"text": "open",
+"start": 15.459,
+"end": 15.761,
+"line": "open2"
+},
+{
+"text": "three.",
+"start": 16.062,
+"end": 16.369,
+"line": "open2"
+},
+{
+"text": "But",
+"start": 17.689,
+"end": 17.695,
+"line": "read3"
+},
+{
+"text": "if",
+"start": 17.773,
+"end": 17.852,
+"line": "read3"
+},
+{
+"text": "the",
+"start": 17.93,
+"end": 18.008,
+"line": "read3"
+},
+{
+"text": "five's",
+"start": 18.087,
+"end": 18.4,
+"line": "read3"
+},
+{
+"text": "defender",
+"start": 18.518,
+"end": 18.949,
+"line": "read3"
+},
+{
+"text": "switches",
+"start": 19.066,
+"end": 19.341,
+"line": "read3"
+},
+{
+"text": "out",
+"start": 19.419,
+"end": 19.498,
+"line": "read3"
+},
+{
+"text": "to",
+"start": 19.576,
+"end": 19.654,
+"line": "read3"
+},
+{
+"text": "stop",
+"start": 19.733,
+"end": 19.889,
+"line": "read3"
+},
+{
+"text": "the",
+"start": 19.968,
+"end": 20.046,
+"line": "read3"
+},
+{
+"text": "shooter...",
+"start": 20.085,
+"end": 20.634,
+"line": "read3"
+},
+{
+"text": "the",
+"start": 21.004,
+"end": 21.016,
+"line": "open3"
+},
+{
+"text": "five",
+"start": 21.089,
+"end": 21.31,
+"line": "open3"
+},
+{
+"text": "dives",
+"start": 21.383,
+"end": 21.677,
+"line": "open3"
+},
+{
+"text": "straight",
+"start": 21.751,
+"end": 21.971,
+"line": "open3"
+},
+{
+"text": "to",
+"start": 22.045,
+"end": 22.118,
+"line": "open3"
+},
+{
+"text": "the",
+"start": 22.155,
+"end": 22.192,
+"line": "open3"
+},
+{
+"text": "rim.",
+"start": 22.265,
+"end": 22.78,
+"line": "open3"
+},
+{
+"text": "Nobody's",
+"start": 22.97,
+"end": 23.331,
+"line": "open3"
+},
+{
+"text": "left",
+"start": 23.404,
+"end": 23.476,
+"line": "open3"
+},
+{
+"text": "to",
+"start": 23.548,
+"end": 23.62,
+"line": "open3"
+},
+{
+"text": "stop",
+"start": 23.693,
+"end": 23.837,
+"line": "open3"
+},
+{
+"text": "him.",
+"start": 23.909,
+"end": 24.343,
+"line": "open3"
+},
+{
+"text": "Three",
+"start": 25.263,
+"end": 25.283,
+"line": "recap"
+},
+{
+"text": "options.",
+"start": 25.369,
+"end": 26.194,
+"line": "recap"
+},
+{
+"text": "Same",
+"start": 26.362,
+"end": 26.609,
+"line": "recap"
+},
+{
+"text": "inbound.",
+"start": 26.691,
+"end": 27.267,
+"line": "recap"
+},
+{
+"text": "Which",
+"start": 27.737,
+"end": 27.76,
+"line": "close"
+},
+{
+"text": "one",
+"start": 27.798,
+"end": 27.837,
+"line": "close"
+},
+{
+"text": "is",
+"start": 27.913,
+"end": 28.067,
+"line": "close"
+},
+{
+"text": "your",
+"start": 28.143,
+"end": 28.296,
+"line": "close"
+},
+{
+"text": "defense",
+"start": 28.488,
+"end": 28.68,
+"line": "close"
+},
+{
+"text": "giving",
+"start": 28.756,
+"end": 28.986,
+"line": "close"
+},
+{
+"text": "up?",
+"start": 29.063,
+"end": 29.446,
+"line": "close"
+}
+]

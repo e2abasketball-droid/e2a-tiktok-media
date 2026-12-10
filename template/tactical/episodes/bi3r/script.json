@@ -1,0 +1,13 @@
+{"episode": "E2A_BASELINE_INBOUND_THREE_READS (bi3r): One baseline inbound, three ways to score (owner brief 2026-12-05)",
+ "narrator": "E2A standard (Nathaniel, eleven_v4) - tools/narrator.py",
+ "notes": "Brief script kept; only change: 'the two cuts to the rim' kept literally (O2 cuts off O5's back screen, not a backdoor -> on-screen label BASKET CUT). One added payoff line in read 3 to state the cause on screen and in voice.",
+ "lines": [["tag:urgent, intriguing", "Think you've stopped this baseline inbound?"],
+           ["tag:punchy, confident", "Watch the third read."],
+           ["tag:quick, clear", "Here's how it works."],
+           ["tag:confident, clear", "First, the two cuts to the rim. If he's open, it's a quick pass and an easy layup."],
+           ["tag:measured, building", "Take that away, and the four and five set staggered screens."],
+           ["tag:excited, energetic reveal", "The one comes off for an open three."],
+           ["tag:low, building suspense", "But if the five's defender switches out to stop the shooter..."],
+           ["tag:excited, energetic reveal", "the five dives straight to the rim. Nobody's left to stop him."],
+           ["tag:calm, slower teaching", "Three options. Same inbound."],
+           ["tag:punchy, curious", "Which one is your defense giving up?"]]}
