@@ -578,6 +578,27 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
               </div>
             );
           }
+          case 'clock': {
+            const st = s.steps.filter((q) => q.at <= s.age + 1e-6);
+            const cur = st.length ? st[st.length - 1] : s.steps[0];
+            const age = Math.max(0, s.age - cur.at);
+            const o = Math.max(0, Math.min(1, s.age / 0.15, (s.dur - s.age) / 0.25));
+            const k = 1 + 0.32 * Math.max(0, 1 - age / 0.25) ** 2;
+            const red = cur.tone === 'red';
+            const sz = s.size ?? 120;
+            const al = s.align ?? 'right';
+            return (
+              <div key={i} style={{position: 'absolute', left: 56, right: 56, top: s.y ?? 330, display: 'flex', justifyContent: al === 'left' ? 'flex-start' : al === 'center' ? 'center' : 'flex-end', opacity: o}}>
+                <div data-qc="stamp" style={{display: 'flex', flexDirection: 'column', alignItems: 'center', minWidth: sz * 1.25, padding: '8px 18px 10px', borderRadius: 16,
+                  background: red ? 'rgba(229,72,58,0.95)' : 'rgba(11,28,61,0.9)', border: `4px solid ${red ? '#FFFFFF' : '#C9A24D'}`, boxShadow: '0 8px 26px rgba(0,0,0,0.45)'}}>
+                  <span style={{transform: `scale(${k.toFixed(3)})`, font: `400 ${sz}px Anton, Impact, sans-serif`, lineHeight: 1, color: red ? '#FFFFFF' : '#FFC447', letterSpacing: 2}}>
+                    {cur.skip ? '\u23E9' : cur.text}
+                  </span>
+                  {s.label && <span style={{marginTop: 4, font: '700 26px Inter, sans-serif', letterSpacing: 3, color: '#FFFFFF'}}>{cur.skip ? 'TIME SKIP' : s.label}</span>}
+                </div>
+              </div>
+            );
+          }
           case 'section': {
             const o = Math.max(0, Math.min(1, s.age / 0.2, (s.dur - s.age) / 0.25));
             const x = 1 - Math.min(1, s.age / 0.25);

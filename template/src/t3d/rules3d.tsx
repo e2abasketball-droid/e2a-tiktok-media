@@ -8,6 +8,13 @@
 //   area2     {color?, opacity?}                                 the FIBA two-point field-goal area, filled (inside the
 //             arc + the corner lanes down to the baseline). Stable: no opacity oscillation, depthTest on, no depthWrite
 //   arc3      {color?, width?, draw?}                             the three-point line traced (corner + arc), static width
+// 2026-11-25 (4 Rules Part 2), same rules:
+//   paint      {color?, opacity?, edge?}                          the restricted area (4.90 x 5.80 m, lines included) softly
+//              filled + its outline (offensive 3 seconds)
+//   centerLine {color?, width?, draw?}                            the half-court line lit (full court: y = 14), drawn from the
+//              centre out; the line itself belongs to the backcourt (FIBA)
+//   rimLine    {color?, half?}                                    a thin horizontal line at ring height (3.05 m) through the
+//              ring, so "above the ring" reads in a close shot (goaltending)
 // Floor graphics follow the E2A Floor Graphics Stability Standard: one mesh per idea, constant geometry while active,
 // fixed height (8-14 mm), polygonOffset, fade only by the shot's fin / fout.
 import React from 'react';
@@ -190,6 +197,34 @@ export const Rules3D: React.FC<{play: Play; pt: number; o: RulesOv & {age: numbe
           <mesh geometry={ribbonGeo([[bx - nx, by - ny], [bx + nx, by + ny]], w, 0.016)} material={mat(col, 0.95 * a)} />
           {u >= 1 && <mesh geometry={ribbonGeo([[e[0] - nx, e[1] - ny], [e[0] + nx, e[1] + ny]], w, 0.016)} material={mat(col, 0.95 * a)} />}
         </group>
+      );
+    }
+    case 'paint': {
+      const col = o.color ?? '#E0B455';
+      const {halfW: w, depth: d} = PAINT;
+      const ew = o.edge ?? 0.08;
+      return (
+        <group>
+          <mesh geometry={paintGeo()} position={[0, 0.02, 0]} renderOrder={2} rotation={[-Math.PI / 2, 0, 0]} material={mat(col, (o.opacity ?? 0.22) * a)} />
+          <mesh geometry={ribbonGeo([[-w + ew / 2, 0], [-w + ew / 2, d - ew / 2], [w - ew / 2, d - ew / 2], [w - ew / 2, 0]], ew, 0.013)} material={mat(col, 0.9 * a)} />
+        </group>
+      );
+    }
+    case 'centerLine': {
+      const col = o.color ?? '#E0B455';
+      const half = FIBA.halfW;
+      const k = clamp(o.draw ? eo(o.age / o.draw) : 1);
+      const x = Math.max(0.05, half * k);
+      return <mesh geometry={ribbonGeo([[-x, FIBA.halfL], [0, FIBA.halfL], [x, FIBA.halfL]], o.width ?? 0.12, 0.013)} material={mat(col, 0.95 * a)} />;
+    }
+    case 'rimLine': {
+      const col = o.color ?? '#FFFFFF';
+      const [bx, by] = FIBA.basket;
+      const h = o.half ?? 1.1;
+      return (
+        <mesh position={W3([bx, by, FIBA.rimZ])} rotation={[0, 0, Math.PI / 2]} material={new THREE.MeshBasicMaterial({color: col, transparent: true, opacity: 0.85 * a, toneMapped: false, depthWrite: false})}>
+          <cylinderGeometry args={[0.009, 0.009, 2 * h, 8]} />
+        </mesh>
       );
     }
   }
