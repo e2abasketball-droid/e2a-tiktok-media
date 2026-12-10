@@ -1,0 +1,429 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -19.04,
+ "voice_in": {
+  "I": -24.9,
+  "LRA": 5.8,
+  "TP": -5.1
+ },
+ "voice_out": {
+  "I": -16.3,
+  "LRA": 5.5,
+  "TP": -1.9
+ },
+ "lines": [
+  {
+   "text": "The Hammer Action. One drive, one screen, one pass. And the open shot appears in the corner nobody is watching.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.84,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.18
+  },
+  {
+   "text": "It is one of the most effective actions in modern basketball, and it starts with a simple baseline drive.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.41,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.62
+  },
+  {
+   "text": "While the defense collapses on the ball, a screen on the weak side hides the shooter.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.13,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.01
+  },
+  {
+   "text": "By the time the defense sees him, the ball is already in the air.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.54,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.47
+  },
+  {
+   "text": "Here is the whole action. The ball handler drives the baseline, hard, toward the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.86,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.14
+  },
+  {
+   "text": "The help comes. On the weak side, the shooter's defender sinks into the paint.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.5,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.46
+  },
+  {
+   "text": "The screener sets a back screen on that helper, and the shooter fades to the corner.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.17,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.08
+  },
+  {
+   "text": "The driver throws the Hammer pass over the defense. Catch, shoot, open three.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.63,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.11
+  },
+  {
+   "text": "Everything starts with spacing. Five players, five jobs.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.69,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.79
+  },
+  {
+   "text": "One, the driver, on the right wing. His job: attack the baseline and draw help.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.19,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.14
+  },
+  {
+   "text": "Two, the shooter, on the weak-side wing. He waits, then fades to the corner.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.22,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.03
+  },
+  {
+   "text": "Four, the screener, near the weak-side block. He screens the helper at the right moment.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.45,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.29
+  },
+  {
+   "text": "Five holds the high post, and three is the safety at the top. They keep their defenders busy, and give the driver an outlet.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.42,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.39
+  },
+  {
+   "text": "The Hammer only works if the drive creates help.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.04,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.01
+  },
+  {
+   "text": "Attack the baseline with speed. Get to the front of the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.72,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.03
+  },
+  {
+   "text": "Now the defense must decide. The big defender steps in to stop the ball, and the weak side sinks to protect the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.53,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.51
+  },
+  {
+   "text": "Eyes on the rim. Make them believe you are going to score.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.36,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.66
+  },
+  {
+   "text": "This is the key to the action: the timing of the screen.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.12,
+   "gain_db": 0.58,
+   "level_out_rel_db": -1.42
+  },
+  {
+   "text": "The screener waits until the helper sinks into the paint. Then he sets the screen on his back, between him and the corner.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.56,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.53
+  },
+  {
+   "text": "Set, and still. A legal screen, feet wide, arms in.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.29,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.23
+  },
+  {
+   "text": "Too early, and the defender sees it and avoids it. On time, and he cannot get back.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.96,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.02
+  },
+  {
+   "text": "The shooter's timing is just as important.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.85,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.62
+  },
+  {
+   "text": "He waits on the wing while his defender helps. When the screen is set, he fades behind it to the corner.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.24,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.13
+  },
+  {
+   "text": "Deep in the corner, feet behind the line, shoulders square to the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.29,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.81
+  },
+  {
+   "text": "He arrives before the ball, ready to catch and shoot.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.37,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.61
+  },
+  {
+   "text": "Now the pass. The driver picks up the ball, and throws it over the help.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.88,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.15
+  },
+  {
+   "text": "High enough to clear every defender, and fast enough to beat the recovery.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.58,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.31
+  },
+  {
+   "text": "Right on target, into the shooter's pocket. Catch, rise, shoot.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.73,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.09
+  },
+  {
+   "text": "Watch it again at game speed. Drive, screen, fade, pass. One rhythm.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.76,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.23
+  },
+  {
+   "text": "The Hammer is not a set play. It is a read. The defense decides the answer.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.29,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.21
+  },
+  {
+   "text": "Against deep help, the defender sinks all the way to the rim. The deeper he helps, the further he has to recover.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.84,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.13
+  },
+  {
+   "text": "The screen buries him. The corner is wide open.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.41,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.48
+  },
+  {
+   "text": "If the help never comes, do not pass. The rim is open. Finish.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.91,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.0
+  },
+  {
+   "text": "If the defense switches the screen, the screener's defender jumps out to the corner.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.38,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.2
+  },
+  {
+   "text": "Now the screener has the other defender on his back. He seals, and the driver hits him at the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.45,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.63
+  },
+  {
+   "text": "Same action, three answers. Read who helps.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.12,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.98
+  },
+  {
+   "text": "The Hammer can start from many actions. Here, from a pick and roll.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.41,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.6
+  },
+  {
+   "text": "The screener pops, and the ball handler turns the corner to attack the baseline.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.88,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.2
+  },
+  {
+   "text": "The big defender drops to stop him, and the weak side reacts the same way. Screen, fade, Hammer pass.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.43,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.36
+  },
+  {
+   "text": "And when the defender anticipates the corner pass?",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.98,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.89
+  },
+  {
+   "text": "He jumps out early, ready to steal it. Do not force it.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.03,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.03
+  },
+  {
+   "text": "The big at the high post is open, because his defender stepped in to help. Hit him in the middle.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.19,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.18
+  },
+  {
+   "text": "Screening too early. The defender sees the screen and goes around it. Wait for the help, then screen.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.06,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.03
+  },
+  {
+   "text": "Poor corner spacing. The shooter stops short, and one defender guards two players. Get deep in the corner.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.05,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.87
+  },
+  {
+   "text": "Driving without creating help. The drive stops short, nobody helps, and the shooter stays covered. Attack the rim, and make the defense react.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.37,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.38
+  },
+  {
+   "text": "Telegraphing the pass. The driver stares at the corner, and the defender jumps it. Eyes on the rim, then pass.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.04,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.01
+  },
+  {
+   "text": "Incorrect shooter timing. He runs to the corner too early, and his defender simply follows. Wait for the screen, then fade.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.59,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.47
+  },
+  {
+   "text": "Forcing the Hammer pass. The corner is covered, and the pass is stolen. Read the defense, and take the open option.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.98,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.87
+  },
+  {
+   "text": "The Hammer Action: a baseline drive, a back screen on the helper, a fade to the corner, and a pass over the top.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.9,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.08
+  },
+  {
+   "text": "Drive to create help. Screen on time. Fade behind the screen. Eyes on the rim. And read the defense: shoot, finish, or find the open man.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.62,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.6
+  },
+  {
+   "text": "E2A Learn. More than a game.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.94,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.29
+  }
+ ],
+ "mix": {
+  "I": -14.6,
+  "LRA": 5.9,
+  "TP": -1.5
+ }
+}
