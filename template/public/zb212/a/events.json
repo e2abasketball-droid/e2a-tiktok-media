@@ -1,0 +1,79 @@
+{
+ "version": "212-A-AGGRESSIVE-ZONE-KILLER",
+ "fps": 30,
+ "voice": "/home/user/e2a-tiktok-media/template/public/zb212/a/voice.proc.wav",
+ "words": "/home/user/e2a-tiktok-media/template/tactical/episodes/zb212/zb212a.words.json",
+ "library": "/home/user/e2a-tiktok-media/template/public/sfx/e2a/library.json",
+ "density": {
+  "max_events": 10,
+  "max_impacts": 2
+ },
+ "design": "Most forceful: sub impact on STOP, click on the screener, one whoosh on the route, soft screen impact, riser into the skip, deep rewind to the second read, musical resolution on the finish. Drop any event if the mix gets busy.",
+ "duration": 27.02,
+ "events": [
+  {
+   "id": "hook",
+   "type": "HOOK_IMPACT",
+   "sound": "impact_hook_sub_a",
+   "offset": -0.02,
+   "voice_mode": "feature",
+   "priority": 1,
+   "visual": "STOP title / first frame",
+   "t": 0.2
+  },
+  {
+   "id": "screener",
+   "type": "PLAYER_HIGHLIGHT",
+   "sound": "click_precise_a",
+   "t": 9.06,
+   "priority": 4,
+   "visual": "screener highlighted",
+   "gain_db": -3
+  },
+  {
+   "id": "pin",
+   "type": "SCREEN_IMPACT",
+   "sound": "impact_soft_screen",
+   "t": 9.95,
+   "priority": 3,
+   "visual": "pin screen lands on the zone defender"
+  },
+  {
+   "id": "skip",
+   "type": "PASS_REVEAL",
+   "sound": "riser_2s",
+   "t": 14.88,
+   "anchor": "end",
+   "priority": 2,
+   "visual": "skip pass, open shooter revealed"
+  },
+  {
+   "id": "finish",
+   "type": "MUSICAL_RESOLUTION",
+   "sound": "resolve_hit_a",
+   "t": 16.733,
+   "priority": 2,
+   "visual": "made shot",
+   "gain_db": -3
+  },
+  {
+   "id": "read2",
+   "type": "SECOND_READ",
+   "sound": "whoosh_deep_rewind",
+   "t": 17.0,
+   "anchor": "peak",
+   "priority": 2,
+   "visual": "back to the screen moment for read 2",
+   "gain_db": -3
+  },
+  {
+   "id": "finish2",
+   "type": "MUSICAL_RESOLUTION",
+   "sound": "resolve_hit_d",
+   "t": 23.109,
+   "priority": 2,
+   "gain_db": -2,
+   "visual": "+2 inside finish"
+  }
+ ]
+}
