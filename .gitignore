@@ -29,3 +29,4 @@ template/public/tsz2/*.wav
 # Triple Impact rendered audio (regenerate with ti/_voice-ti.py + _audio-ti.sh)
 template/public/ti/*.wav
 template/public/ti/*/*.wav
+template/comedy/*/dialogue.wav

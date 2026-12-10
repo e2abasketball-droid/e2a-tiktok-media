@@ -145,5 +145,9 @@ export const Root: React.FC = () => (
     <Composition id="AnimLabSq" component={AnimLab} durationInFrames={30} fps={30} width={1080} height={1080} defaultProps={{play: euroA as never, t0: 0, t1: 1, rate: 1, cams: []}}
       calculateMetadata={({props}) => ({durationInFrames: animLabFrames(props)})} />
     <Composition id="Probe3D" component={Probe} durationInFrames={300} fps={60} width={1080} height={1920} defaultProps={{cam: 'broadcast'}} />
+    {/* E2A YouTube Comedy (separate series): character lab + episodes */}
+    <Composition id="ComedyEP001" component={ComedyShort} durationInFrames={comedyDuration()} fps={30} width={1080} height={1920} defaultProps={{}} />
+    <Composition id="ComedyEP002" component={ComedyEP002} durationInFrames={ep002Duration()} fps={30} width={1080} height={1920} defaultProps={{hook: 'A' as const, clean: false}} />
+    <Composition id="ComedyLab" component={ComedyLab} durationInFrames={32} fps={30} width={1080} height={1920} defaultProps={{mode: 'turn' as const, who: 'AND1' as 'AND1' | 'ACE' | 'BUCKETS' | 'DEF1' | 'DEF2'}} />
   </>
 );
