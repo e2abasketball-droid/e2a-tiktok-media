@@ -48,6 +48,11 @@ ZONE131_R = {
 MIRROR131 = {'X1': 'X1', 'X2': 'X4', 'X4': 'X2', 'X3': 'X3', 'X5': 'X5'}
 ROLES131 = ['Chaser', 'Left wing', 'Middle', 'Right wing', 'Baseline']
 ROLE_SHORT = {'X1': 'CHASER', 'X2': 'LEFT WING', 'X3': 'MIDDLE', 'X4': 'RIGHT WING', 'X5': 'BASELINE'}
+AREAS131 = {'X1': 'chaser: ball pressure at the top, turns the ball, denies the pass back to the top',
+            'X2': 'left wing: left wing area; weak side = rim + skip interceptor',
+            'X3': 'middle: free-throw line, high post, ball-side post',
+            'X4': 'right wing: right wing area; weak side = rim + skip interceptor',
+            'X5': 'baseline: rim, both corners, short corners'}
 # who traps where (right side; mirror for the left)
 TRAPPERS = {'R_WING_TRAP': ('X1', 'X4'), 'R_CORNER_TRAP': ('X5', 'X4'),
             'L_WING_TRAP': ('X1', 'X2'), 'L_CORNER_TRAP': ('X5', 'X2')}
@@ -103,7 +108,7 @@ class Play131(Play):
 
     def to_dict(self):
         d = Play.to_dict(self)
-        d['zone'] = {'type': '1-3-1', 'side': 'defence'}
+        d['zone'] = {'type': '1-3-1', 'side': 'defence', 'areas': dict(AREAS131)}
         if getattr(self, 'x5_stepup', False):
             d['x5StepUp'] = True        # validate.py: baseline defender may step up to 4.4 m (high-post variation)
         d['source'] = 'E2A Learn original teaching play (learn/lib/zone131.py); one 1-3-1 zone rotation system, FIBA half court.'

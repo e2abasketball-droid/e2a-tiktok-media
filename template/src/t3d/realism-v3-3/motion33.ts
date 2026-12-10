@@ -2146,8 +2146,23 @@ export const ballV33 = (play: Play, t: number): V3 => {
   }
   const h = play.ball.find((e): e is Extract<BallEvent, {type: 'hold'}> => e.type === 'hold' && tt >= e.from && tt < e.to);
   if (h) {
-    const m = motionV33(play, h.player, tt, rigFor(play, h.player));
-    if (m?.ball) return m.ball;
+    // re-entrancy guard (2026-12-09, E2AL-013 rebbad): right after a rebound catch the holder's head / arms ask
+    // ballV33 again for the same instant -> infinite recursion (stack overflow). The inner call answers with the point
+    // where the previous flight delivered the ball (or the engine ball); the outer call still returns the hand-solved
+    // ball. Nothing changes where there was no recursion.
+    const key = `${play.id}|${tt}`;
+    if (ballBusy.has(key)) {
+      // inside the hold: the ball where the previous flight (pass / rebound) delivered it; else the engine ball
+      const prev = h.from > 0 ? play.ball.find((e) => e.type !== 'hold' && Math.abs((e as {t1?: number}).t1! - h.from) < 1e-3) : undefined;
+      return prev ? ballV33(play, Math.max(0, h.from - 1e-3)) : engineBall(play, tt);
+    }
+    ballBusy.add(key);
+    try {
+      const m = motionV33(play, h.player, tt, rigFor(play, h.player));
+      if (m?.ball) return m.ball;
+    } finally {
+      ballBusy.delete(key);
+    }
   }
   const ba = ballArcAt(play, tt);
   if (ba) return ba.p;
