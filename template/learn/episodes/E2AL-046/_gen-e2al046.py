@@ -93,7 +93,7 @@ dash = lambda a, b, t0, t1, fr, to, color=WHITE: {'type': 'passDash', 'src': a, 
 band = lambda ids, fr, to, color=WHITE, op=0.2: {'type': 'groupBand', 'ids': ids, 'color': color, 'w': 1.25, 'opacity': op, 'from': fr, 'to': to}
 space = lambda x, y, fr, to, r=0.9, rx=None, ang=0.0, color=GOLD: {'type': 'openSpace', 'at': E(x, y), 'r': r, **({'rx': rx, 'angle': ang} if rx else {}), 'color': color, 'from': fr, 'to': to}
 ftext = lambda text, x, y, fr, to, size=0.7, color=WHITE: {'type': 'floorText', 'text': text, 'at': E(x, y), 'yaw': 90, 'size': size, 'color': color, 'plate': True, 'from': fr, 'to': to}
-lane = lambda a, b, fr, to, color=GOLD: {'type': 'passLane', 'src': a, 'dst': (E(*b) if isinstance(b, tuple) else b), 'color': color, 'w': 1.4, 'from': fr, 'to': to}
+lane = lambda a, b, fr, to, color=GOLD: {'type': 'passLane', 'src': a, 'dst': (E(*b) if isinstance(b, tuple) else b), 'color': color, 'w': 2.6, 'from': fr, 'to': to}
 pin = lambda p, text, fr, to, tone='white', size=30: {'type': 'pin', 'player': p, 'text': text, 'tone': tone, 'size': size, 'from': fr, 'to': to}
 
 
@@ -308,7 +308,7 @@ def build(words, voice, music=None):
     clip('03-signal', t0, t1, 'switch', [(t0, 1.0), (S(11), mt['push'] - 0.3), (t1, mt['push'] + 0.6)], drift(C_ACT, t0, t1, 0.95, 3), links(S(11), t1), [], maxv=0.6)
     item('caption', S(11), t1 + 0.1, text='THE DRIBBLER GIVES THE SIGNAL')
     t0 = t1
-    g2, g3, g4 = W(12, 'The'), W(12, 'A'), W(12, 'Teammates')
+    g2, g3, g4 = W(12, 'The', 1), W(12, 'A'), W(12, 'Teammates')
     t1 = r3(g2 - 0.15)
     clip('03-t1', t0, t1, 'switch', [(t0, mt['push']), (t1, TJ)], [key(t0, C_ACT), key(t1, C_ACT)],
          [route('O1', mt['push'], TS, t0, t1, RED, True), ring('O1', t0 + 0.2, t1, RED, 1.05)], [pin('O1', 'UNCONTROLLED · UP THE SIDELINE', t0 + 0.2, t1, 'red')], maxv=1.0)
@@ -442,7 +442,7 @@ def build(words, voice, music=None):
          passes('esc-mid', 5, 6, t0, t1, GOLD) + [band(['X1', 'X2'], W(36, 'two'), t1, WHITE, 0.2), band(['O3', 'O2', 'O5'], W(36, 'Ahead'), t1, GOLD, 0.16)],
          [pin('X1', 'TWO DEFENDERS BEHIND THE BALL', W(36, 'two'), W(36, 'Ahead') - 0.1, 'white'), pin('O3', 'THE NUMBERS', W(36, 'numbers.') - 0.3, t1, 'gold', 34)], maxv=1.0)
     t0, t1 = t1, nxt(38)
-    g21 = W(37, 'Two')
+    g21 = W(37, 'Two', 1)
     clip('08-attack', t0, t1, 'esc-mid', [(t0, mx_['attack'] + 0.6), (W(37, 'Fill'), mx_['three_two'] - 0.3), (W(37, 'Make'), mx_['commit'] - 0.6), (W(37, 'pass.'), mx_['commit']),
                                           (g21, mx_['two_on_one']), (W(37, 'Layup.'), mx_['layup']), (t1, mx_['layup_in'] + 0.4)],
          [key(t0, C_MID), key(W(37, 'Fill'), C_FRONT), key(W(37, 'Make'), C_FIN), key(t1, C_FIN)],
@@ -539,12 +539,12 @@ def build(words, voice, music=None):
     item('badge', t0, t1, text='POSSESSION 2 · TACTICAL REPLAY')
     t0, t1 = t1, nxt(52)
     clip('10-p3-replay', t0, t1, 'esc-mid', [(t0, TS - 0.6), (W(51, 'trap'), TS), (W(51, 'Pivot,'), mx_['pivot']), (W(51, 'middle'), mx_['middle'] - 0.4),
-                                            (W(51, 'pass,'), mx_['middle']), (W(51, 'three'), mx_['attack'] + 0.3), (t1, mx_['three_two'] + 0.3)],
-         [key(t0, C_ACT), key(W(51, 'Pivot,'), C_TRAPZ), key(W(51, 'middle') - 0.2, C_WIDE), key(W(51, 'three'), C_MID), key(t1, C_MID)],
-         passes('esc-mid', 5, 6, t0, t1, GOLD) + [warn(*TRAPXY, W(51, 'trap'), W(51, 'pass,')), route('O3', mx_['pivot'], mx_['middle_c'], W(51, 'middle') - 0.2, W(51, 'three')),
-                                                  band(['O3', 'O2', 'O5'], W(51, 'three'), t1, GOLD, 0.16)],
+                                            (W(51, 'pass,'), mx_['middle']), (W(51, 'three', 1), mx_['attack'] + 0.3), (t1, mx_['three_two'] + 0.3)],
+         [key(t0, C_ACT), key(W(51, 'Pivot,'), C_TRAPZ), key(W(51, 'middle') - 0.2, C_WIDE), key(W(51, 'three', 1), C_MID), key(t1, C_MID)],
+         passes('esc-mid', 5, 6, t0, t1, GOLD) + [warn(*TRAPXY, W(51, 'trap'), W(51, 'pass,')), route('O3', mx_['pivot'], mx_['middle_c'], W(51, 'middle') - 0.2, W(51, 'three', 1)),
+                                                  band(['O3', 'O2', 'O5'], W(51, 'three', 1), t1, GOLD, 0.16)],
          [pin('O1', 'TRAPPED', W(51, 'trap'), W(51, 'Pivot,') - 0.1, 'red'), pin('O1', 'PIVOT · BALL HIGH', W(51, 'Pivot,'), W(51, 'middle') - 0.1, 'gold'),
-          pin('O3', 'MIDDLE FLASH', W(51, 'middle'), W(51, 'three') - 0.1, 'gold'), pin('O3', '3 v 2', W(51, 'three'), t1, 'gold', 34)], maxv=1.12)
+          pin('O3', 'MIDDLE FLASH', W(51, 'middle'), W(51, 'three', 1) - 0.1, 'gold'), pin('O3', '3 v 2', W(51, 'three', 1), t1, 'gold', 34)], maxv=1.12)
     item('badge', t0, t1, text='POSSESSION 3 · TACTICAL REPLAY')
     # summary + outro
     t0 = t1
