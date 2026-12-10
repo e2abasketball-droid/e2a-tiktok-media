@@ -253,7 +253,7 @@ def build(words, voice, music=None):
     mp1, mco, mhl, mpe, mrv, mdr = M['p1'], M['corner'], M['hilo'], M['pen'], M['rev'], M['drive']
     m32, m131, mtr, mdy = M['o32'], M['o131'], M['trap'], M['dyn']
     SET = mp1['set']
-    ps = lambda specs, hold=0.9: seq(specs, hold)
+    ps = lambda specs, hold=0.3: seq(specs, hold)
 
     # ===================================================================================== CH1 UNDERSTANDING OVERLOADS
     t0 = 0.0
@@ -311,7 +311,7 @@ def build(words, voice, music=None):
         [links('23', t0, t1)] + passes('p1', 0, mp1['p_wing'] + 0.1, t0, t1),
         ps([('O2', 'BALL · WING', W(5, 'Ball'), t1, 'gold'), ('O4', 'CORNER SHOOTER', W(5, 'shooter'), t1, 'gold'),
             ('O5', 'SHORT CORNER', W(5, 'big'), t1, 'gold'), ('O3', 'HIGH POST', W(5, 'Support'), t1, 'gold'),
-            ('O1', 'WEAK-SIDE SHOOTER', W(5, 'shooter', 1), t1, 'white')], hold=99), g=g, rate=0.6)
+            ('O1', 'WEAK-SIDE SHOOTER', W(5, 'shooter', 1), t1, 'white')]), g=g, rate=0.6)
     t0 = cut['c2b']
     cut['c2c'] = c(7)
     t1 = cut['c2c']
@@ -330,10 +330,10 @@ def build(words, voice, music=None):
     t0 = cut['c2d']
     cut['ch3'] = chc(9)
     t1 = cut['ch3']
-    g = W(8, 'Then') - 0.9
-    seg('02-left', t0, t1, 'p1', mp1['p_corner'] - 0.4, mp1['layup_in'] + 0.2, CAM_CLOSE,
+    g = t0 + 0.15
+    seg('02-left', t0, t1, 'p1', mp1['p_corner_c'] - 0.3, mp1['layup_in'] + 0.2, CAM_CLOSE,
         [links('23', t0, W(8, 'Then')), ring('X4', S(8), t1, GOLD, 1.0), space(4.0, 0.9, W(8, 'job'), t1, 0.8, GOLD)] + passes('p1', mp1['p_corner'] - 0.1, 99, t0, t1),
-        ps([('X4', 'HE CHOSE THE CORNER', W(8, 'choose') - 0.1, W(8, 'job') - 0.1, 'white'), ('O5', 'THE JOB HE LEFT', W(8, 'job'), t1, 'gold')]), g=g, rate=0.6)
+        ps([('X4', 'HE CHOSE THE CORNER', W(8, 'choose') - 0.1, W(8, 'job') - 0.1, 'white'), ('O5', 'THE JOB HE LEFT', W(8, 'job'), t1, 'gold')]), g=g, rate=0.85)
     item('caption', S(8), W(8, 'Then') - 0.1, text='MAKE HIM CHOOSE')
     item('caption', W(8, 'Then'), t1 + 0.1, text='THE PASS GOES TO THE JOB HE LEFT')
 
@@ -404,12 +404,12 @@ def build(words, voice, music=None):
     t0 = cut['c4c']
     cut['c4d'] = c(19)
     t1 = cut['c4d']
-    g = S(18) - 0.6
+    g = S(18) - 0.4
     seg('04-dive', t0, t1, 'o32', m32['p_corner'] - 0.25, m32['layup_in'] + 0.1, CAM_CLOSE,
         [links('32', t0, W(18, 'dives')), route('X4', m32['p_corner'], m32['p_corner_c'] + 0.6, W(18, 'slides'), t1, WHITE, True),
          route('O3', m32['p_corner'], m32['p_dive_c'], W(18, 'dives') - 0.2, t1, GOLD, False)] + passes('o32', m32['p_corner'] - 0.1, 99, t0, t1),
         ps([('X5', 'TO THE CORNER', W(18, 'goes'), t1, 'white'), ('X4', 'SLIDES ACROSS', W(18, 'slides'), t1, 'white'),
-            ('O3', 'DIVES BEHIND HIM', W(18, 'dives'), t1, 'gold')]), g=g, rate=0.55)
+            ('O3', 'DIVES BEHIND HIM', W(18, 'dives'), t1, 'gold')]), g=g, rate=0.85)
     t0 = cut['c4d']
     cut['ch5'] = chc(20)
     t1 = cut['ch5']
@@ -429,11 +429,11 @@ def build(words, voice, music=None):
     t0 = cut['c5b']
     cut['c5c'] = c(22)
     t1 = cut['c5c']
-    g = W(21, 'He') - 0.9
+    g = t0 + 0.15
     seg('05-short', t0, t1, 'o131', m131['p_corner'] - 0.3, m131['layup_in'] + 0.1, CAM_CLOSE,
         [links('131', t0, W(21, 'behind')), ring('X5', W(21, 'He'), t1, WHITE, 1.0), space(4.0, 0.9, W(21, 'behind'), t1, 0.8, GOLD)] + passes('o131', 0, 99, t0, t1),
         ps([('O2', 'WING', S(21), W(21, 'He'), 'gold'), ('O4', 'CORNER', W(21, 'corner'), W(21, 'He'), 'gold'), ('O5', 'SHORT CORNER', W(21, 'short'), W(21, 'He'), 'gold'),
-            ('X5', 'TAKES THE CORNER', W(21, 'takes') - 0.1, t1, 'white'), ('O5', 'BEHIND HIM', W(21, 'behind') - 0.1, t1, 'gold')]), g=g, rate=0.6)
+            ('X5', 'TAKES THE CORNER', W(21, 'takes') - 0.1, t1, 'white'), ('O5', 'BEHIND HIM', W(21, 'behind') - 0.1, t1, 'gold')]), g=g, rate=0.8)
     t0 = cut['c5c']
     cut['c5d'] = c(23)
     t1 = cut['c5d']
@@ -515,7 +515,7 @@ def build(words, voice, music=None):
     g = W(31, 'Skip') - 0.2
     seg('07-skip', t0, t1, 'rev', mrv['shifted'], mrv['shot_in'], CAM_MAIN,
         [links('23', t0, W(31, 'Skip')), WEAK_AREA(S(31), t1, 'ONE DEFENDER · WHOLE WEAK SIDE')] + passes('rev', mrv['p_skip'] - 0.1, 99, t0, t1),
-        ps([('X3', 'ALONE ON THE WEAK SIDE', S(31) + 0.2, t1, 'white')]), g=g, rate=0.8)
+        ps([('X3', 'ALONE ON THE WEAK SIDE', S(31) + 0.2, t1, 'white')]))
     t0 = cut['c7c']
     cut['c7d'] = c(33)
     t1 = cut['c7d']
@@ -577,7 +577,7 @@ def build(words, voice, music=None):
         (42, 9, 'dead', 0.1, mde['end'] - 0.1, 'rev', mrv['shifted'] - 0.2, mrv['shot_in'], 'A DEAD WEAK SIDE · THE ZONE IGNORES HIM', 'A READY SHOOTER ON THE WEAK SIDE', 'O1', 'O1'),
         (43, 14, 'nothreat', 0.1, mnt['end'] - 0.1, 'hilo', 1.0, mhl['layup_in'], 'NO THREAT · HIS DEFENDER LEAVES HIM', 'ONLY THREATS IN THE OVERLOAD', 'O3', 'O3'),
         (44, 9, 'force', 0.6, mfo['end'] - 0.1, 'rev', 1.5, mrv['shot_in'], 'FORCING THE PASS INSIDE', 'POST COVERED? SWING IT', 'X5', 'O1'),
-        (45, 7, 'static', 0.2, mst['end'] - 0.1, 'dyn', 1.0, mdy['shot_in'], 'STANDING STILL AFTER THE ADJUSTMENT', 'CUT · RELOCATE · FLASH', 'O3', 'O4'),
+        (45, 7, 'static', 0.2, mst['end'] - 0.1, 'dyn', 1.0, mdy['shot_in'], 'STANDING STILL AFTER THE ADJUSTMENT', 'MOVE AGAIN · CHANGE THE PICTURE', 'O3', 'O4'),
         (46, 9, 'norev', 1.5, mnr['end'] - 0.1, 'rev', 1.5, mrv['shot_in'], 'THE REVERSAL IS OPEN · NOBODY MAKES IT', 'MOVE THE BALL', 'O1', 'O1'),
     ]
     cut['m1'] = r3(W(40, 'Mistake') - 0.15)
