@@ -15,7 +15,7 @@ from ti_lib import (ALL, CYAN, DEF, GOLD, GREEN, M, PL, RED, RIM3, Edit, area, c
 
 TITLE_Y, CHIP_Y = 165, 335
 GROUPS = [3, 4, 3, 3, 3, 7, 5, 5, 3, 3, 4, 4, 3, 3, 3, 4, 6, 4, 2, 2, 5]
-B1 = (0, 60, 40)      # broadcast: low, from the top of the floor
+B1 = (6, 50, 40)      # broadcast: lower angle from the top of the floor
 B2 = (-14, 30, 46)    # high tactical
 B4 = (38, 44, 44)     # diagonal from the right
 CARDS = [{'label': '2-3', 'sub': '2 UP · 3 DOWN'}, {'label': '3-2', 'sub': '3 UP · 2 DOWN'}]

@@ -142,14 +142,14 @@ def links(z, fr, to, color=CYAN, op=0.9, width=0.08, hull=False):
     return o
 
 
-def lines_ov(z, fr, to, labels=True, size=1.35, stagger=0.25, band=1.25):
+def lines_ov(z, fr, to, labels=True, size=1.35, stagger=0.25, band=1.25, yaw=0):
     """E2A LIVE ZONE LINES: gold bands around each defensive line + a big floor number (2 / 3) at the line, live with the
     players (telestration `formation` overlay)."""
     gs = []
     for ids, lab_ in CHAINS[z]['groups']:
         top = len(ids) == (2 if z == '2-3' else 3)
         gs.append({'ids': ids, 'label': lab_ if labels else ' ', 'labelOffset': [0.0, 1.45] if top else [0.0, -1.3]})
-    return {'type': 'formation', 'groups': gs, 'stagger': stagger, 'yaw': 0, 'color': GOLD, 'band': band, 'labelSize': size,
+    return {'type': 'formation', 'groups': gs, 'stagger': stagger, 'yaw': yaw, 'color': GOLD, 'band': band, 'labelSize': size,
             'from': r3(fr), 'to': r3(to)}
 
 

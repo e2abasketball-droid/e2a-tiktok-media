@@ -15,7 +15,7 @@ from ti_lib import (ALL, CYAN, DEF, GOLD, GREEN, M, PL, RED, RIM3, Edit, area, c
 
 TITLE_Y, CHIP_Y = 150, 330
 GROUPS = [3, 4, 3, 4, 3, 5, 3, 3, 5, 6, 6, 5, 4, 3, 3, 5, 5, 5, 3, 2, 5]
-YAW, PITCH, FOV = 0, 16, 44
+YAW, PITCH, FOV = (float(x) for x in os.environ.get('TIC_CAM', '90,16,44').split(','))
 HALF = 1080 / 960
 SAFE_T = (0.05, 0.12, 0.17, 0.06)      # top panel
 SAFE_B = (0.05, 0.12, 0.1, 0.16)       # bottom panel (subtitles at the bottom of the frame)
@@ -46,10 +46,11 @@ def build(W, voice, nosubs=False):
     F = facts()
     E = Edit()
     hold = lambda d, cm: [key(0, cm), key(d, cm)]
+    LY = YAW  # floor labels face the full-screen camera
     OV = cam([('form23', [1.0]), ('form32', [1.0]), ('wing23', [1.6, 2.4]), ('wing32', [1.6, 3.0, 4.0]), ('morph', [1.0, 3.0])], ALL, YAW, PITCH, FOV,
              extra=RIM3, safe=(0.05, 0.12, 0.24, 0.24))
-    TOPC = cam([('drive23', [0.5, 2.5, 4.8]), ('wing23', [1.6, 3.0]), ('form23', [1.0])], ALL, YAW, 20, FOV, aspect=HALF, extra=RIM3, safe=SAFE_T)
-    BOTC = cam([('drive32', [0.5, 2.5, 4.8]), ('wing32', [1.6, 3.0, 4.2]), ('form32', [1.0])], ALL, YAW, 20, FOV, aspect=HALF, extra=RIM3, safe=SAFE_B)
+    TOPC = cam([('drive23', [0.5, 2.5, 4.8]), ('wing23', [1.6, 3.0]), ('form23', [1.0])], ALL, 0, 20, FOV, aspect=HALF, extra=RIM3, safe=SAFE_T)
+    BOTC = cam([('drive32', [0.5, 2.5, 4.8]), ('wing32', [1.6, 3.0, 4.2]), ('form32', [1.0])], ALL, 0, 20, FOV, aspect=HALF, extra=RIM3, safe=SAFE_B)
     md2, md3, mw2, mw3, mk = M['drive23'], M['drive32'], M['wing23'], M['wing32'], M['morph']
     BP = lambda d, lab=True: {'type': 'blueprint', **({'label': 'E2A COMPARISON LAB'} if lab else {}), 'from': 0.0, 'to': r3(d)}
     cuts = {'hook': 0.0, 'same': r3(w(14) - 0.15), 'c23': r3(w(22) - 0.12), 't1': r3(w(33) - 0.12), 'pivot': r3(w(45) - 0.12),
@@ -80,7 +81,7 @@ def build(W, voice, nosubs=False):
     d = dur['c23']
     t2, t3 = L(25, 'c23'), L(29, 'c23')
     E.add('c23', '03 COUNT 2 + 3 (live line bands + numbers)', cuts['c23'], 'form23', [[0, r3(1.0 + dur['same'])], [d, r3(1.0 + dur['same'] + d)]], hold(d, OV),
-          [lines_ov('2-3', r3(t2 - 0.05), d, stagger=r3(t3 - t2))],
+          [lines_ov('2-3', r3(t2 - 0.05), d, stagger=r3(t3 - t2), yaw=LY)],
           [BP(d), title(['THE 2-3'], [0], -0.2, d, TITLE_Y, 110),
            {'type': 'score', 'text': '2 + 3', 'size': 150, 'y': 1150, 'from': r3(t3 + 0.2), 'to': d}], req=req(d))
     # 04 TEST 01 - INSIDE: same drive vs 2-3 (top) and 3-2 (bottom), same clock; numbers at the end
@@ -111,7 +112,7 @@ def build(W, voice, nosubs=False):
     t3h, t2n = L(57, 'c32'), L(61, 'c32')
     rm = [[0, 0.55], [r3(mk['set'] - 0.55), mk['set']], [d, r3(mk['set'] + d - (mk['set'] - 0.55))]]
     E.add('c32', '07 THE 3-2: live morph (next possession), count 3 + 2', cuts['c32'], 'morph', rm, hold(d, OV),
-          [ring('X5', 0.0, d, GOLD, lite=False, size=1.15), lines_ov('3-2', r3(t3h - 0.05), d, stagger=r3(t2n - t3h))],
+          [ring('X5', 0.0, d, GOLD, lite=False, size=1.15), lines_ov('3-2', r3(t3h - 0.05), d, stagger=r3(t2n - t3h), yaw=LY)],
           [BP(d), title(['THE 3-2'], [0], -0.2, d, TITLE_Y, 110), {'type': 'micro', 'text': 'NEXT POSSESSION · NEW DEFENCE', 'y': 330, 'from': 0.0, 'to': d},
            {'type': 'score', 'text': '3 + 2', 'size': 150, 'y': 1150, 'from': r3(t2n + 0.2), 'to': d}], lo=0.0, req=req(d))
     # 07 TEST 02 - WING SHOOTER: identical swing vs 2-3 (top) / 3-2 (bottom); then the 3-2 corner
@@ -142,7 +143,7 @@ def build(W, voice, nosubs=False):
                      {'label': 'DEFENDERS ON THE WINGS', 'a': str(F['wing']['2-3']), 'b': str(F['wing']['3-2']), 'hi': 'b'},
                      {'label': 'CLOSEOUT AT THE WING CATCH', 'a': m(F['clo']['2-3']), 'b': m(F['clo']['3-2']), 'hi': 'b'},
                      {'label': 'CORNER DEFENDER RUN (3-2)', 'a': '—', 'b': m(F['run'])}]},
-           chip('MORE PRESENCE INSIDE', 0.2, d, 46, 'gold', 60, look=None), chip('MORE PRESENCE ON THE WINGS', 0.5, d, 46, 'gold', 1460, look=None)])
+           chip('MORE PRESENCE INSIDE', 0.2, d, 46, 'gold', 60, look=None), chip('MORE PRESENCE ON THE WINGS', 0.5, d, 46, 'gold', 1460, look=None)], split=split)
     # 09 CLOSE
     d = dur['close']
     t_cta = r3(we(84) - cuts['close'] + 0.05)
