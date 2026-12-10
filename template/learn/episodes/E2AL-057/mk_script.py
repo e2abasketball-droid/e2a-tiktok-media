@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+"""E2AL-057 script source -> script.json (one Nathaniel take, prompt <= 5,000 characters incl. tags).
+The 2-1-2 Zone Defense (Defense / Zone Defense). Differs from E2AL-002 (2-3: the middle defender lives at the rim):
+here the central defender starts under the free-throw line (high post) and drops to the ball-side block only when the
+ball goes to the corner. Rules kit: learn/lib/zone212.py."""
+import json, os
+C = 'calm, clear coaching tone'
+E = 'energetic, building intensity, clear'
+O = 'calm, confident, authoritative coaching tone'
+L = [
+ (O, "The two-one-two zone. Two on top, one in the middle, two on the blocks."),
+ (C, "Chapter one. Understanding the formation."),
+ (C, "Two tops above the elbows. One central defender just under the free-throw line. Two lows on the blocks."),
+ (C, "Why the middle? To own the high post, cut the passes inside, and help on every drive."),
+ (C, "Against a two-three, the middle stands higher, and the two lows guard the rim together."),
+ (C, "On paper, the two overlap, and coaches use both names. Our rule: the middle starts high, and drops only when the ball goes low."),
+ (C, "Chapter two. Individual defensive responsibilities."),
+ (C, "The tops pressure the ball, close out on the wing, and sink to the free-throw line on the weak side."),
+ (C, "The lows own the blocks, the corners and the baseline. The weak-side low owns the rim."),
+ (C, "The central defender owns the middle: the high post, the interior passes, the help."),
+ (C, "One rotation model for the whole lesson: the ball moves, all five move, on the pass."),
+ (C, "Chapter three. The central defender."),
+ (C, "Ball at the top: he sits under the free-throw line."),
+ (C, "Ball on the wing: he slides to the ball-side mid-post, between the high post and the pass inside."),
+ (C, "Ball in the corner: he recovers down to the block and fronts the post. The weak-side top fills the high post."),
+ (C, "On penetration, he steps up to stop the ball, then recovers."),
+ (C, "And he talks: ball, help, cutter, shot. He sees the whole floor."),
+ (C, "Chapter four. Perimeter coverage."),
+ (C, "Top to wing. The ball-side top closes out, the weak-side top sinks to the free-throw line. The middle slides, the lows take the post and the rim."),
+ (C, "Back to the top, and everyone returns."),
+ (C, "The tops and the middle are a triangle: when a top closes out, the middle covers the gap behind him."),
+ (C, "Chapter five. Corner and baseline defense."),
+ (C, "Wing to corner. The ball-side low takes the corner. Controlled closeout: short steps, high hand, no baseline."),
+ (C, "The middle drops to the block and fronts the post. The weak-side low owns the rim. The ball-side top cuts off the pass back."),
+ (C, "Short corner: the low plays the ball, the middle stays behind him, and the rim is never empty."),
+ (C, "Chapter six. Defending the high post and high-low actions."),
+ (C, "A flash to the high post. The middle defender fronts it from the ball side. No easy entry."),
+ (C, "If it gets in, the middle pressures, the tops dig, the lows stay home."),
+ (C, "High-low pass: the low on that side meets it early."),
+ (C, "Baseline cut: the low bodies the cutter, and the middle covers the rim behind him."),
+ (C, "Chapter seven. Defending ball reversal."),
+ (C, "Move while the ball is in the air. Arrive with the catch, not after it."),
+ (C, "On a skip, the weak-side top closes out short, and the middle crosses the lane."),
+ (C, "After every swing, the two-one-two shape comes back."),
+ (C, "Chapter eight. Defensive rebounding."),
+ (C, "Every shot: find a body, make contact, then go to the ball."),
+ (C, "The closeout defender boxes the shooter. The lows box the blocks. The weak-side top takes the long rebound."),
+ (C, "And the middle? On the release, he drops to the rim and takes the nearest crasher."),
+ (C, "Chapter nine. Strengths and vulnerabilities."),
+ (C, "It needs a smart, mobile central defender, two active tops, and two lows who rebound."),
+ (C, "Strengths: a protected high post, help on every drive, and two defenders at the rim."),
+ (C, "Weaknesses: corners and skip passes stretch the lows, and a slow middle leaves the block empty."),
+ (C, "Against the two-three, it trades baseline size for high-post control. Against the one-two-two and the three-two, it keeps two at the rim. Choose it for your players and this opponent."),
+ (C, "Chapter ten. Common mistakes."),
+ (C, "A static middle. He stays high, the post catches. Recover on the pass."),
+ (C, "Poor corner coverage. The low waits, open corner three. Leave on the pass."),
+ (C, "Delayed rotations. They wait for the catch, open shot. Move with the ball."),
+ (C, "An unprotected baseline cutter. The low watches the ball, easy layup. Body the cutter."),
+ (C, "Too much collapsing. Everyone helps, open three. One helper, the rest stay home."),
+ (C, "Wrong rebounding jobs. The middle runs out, putback. Middle to the rim, find a body."),
+ (C, "Chapter eleven. Complete game situations."),
+ (E, "Possession one. High-post protection."),
+ (C, "A flash, fronted. Second flash, catch: pressure, the tops dig. Kick-out, closeout, contested shot, rebound."),
+ (E, "Possession two. A corner and baseline attack."),
+ (C, "Corner catch, baseline drive. The low cuts it off, the middle is home. Kick out, contested, rebound."),
+ (E, "Possession three. Rapid ball reversal."),
+ (C, "First, the wrong way: the middle stays on the old side, and the post scores."),
+ (C, "Corrected: the middle crosses with the pass, the top closes out short, contested shot, rebound."),
+ (O, "Two on top. One in the middle. Two at home. Move on every pass, and finish with the rebound. E2A Learn. More than a game."),
+]
+s = {'id': 'E2AL-057', 'title': 'The 2-1-2 Zone Defense',
+     'note': 'E2A Learn 057. ONE continuous Nathaniel take (eleven_v4, no voice settings, prompt limit 5,000 characters). The edit generator finds each line by its index.',
+     'lines': [['tag:' + t, x] for t, x in L]}
+D = os.path.dirname(os.path.abspath(__file__))
+json.dump(s, open(os.path.join(D, 'script.json'), 'w'), indent=1, ensure_ascii=False)

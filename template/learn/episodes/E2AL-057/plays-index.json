@@ -1,0 +1,383 @@
+{
+ "e2al57-form": {
+  "title": "E2AL-057 ch1-2: the 2-1-2 formation (top, wing, back to the top)",
+  "duration": 8.872,
+  "marks": {
+   "start": 0.0,
+   "top": 0.0,
+   "p_wing": 3.0,
+   "p_wing_c": 3.736,
+   "p_back": 5.936,
+   "p_back_c": 6.672,
+   "end": 8.872
+  }
+ },
+ "e2al57-cmp-212": {
+  "title": "E2AL-057: same offense vs the 2-1-2 (the middle starts high)",
+  "duration": 7.534,
+  "marks": {
+   "start": 0.0,
+   "top": 0.0,
+   "p_wing": 1.6,
+   "p_wing_c": 2.336,
+   "p_corner": 4.336,
+   "p_corner_c": 5.134,
+   "end": 7.534
+  }
+ },
+ "e2al57-cmp-23": {
+  "title": "E2AL-057: same offense vs the 2-3 (E2AL-002 rules)",
+  "duration": 7.534,
+  "marks": {
+   "start": 0.0,
+   "top": 0.0,
+   "p_wing": 1.6,
+   "p_wing_c": 2.336,
+   "p_corner": 4.336,
+   "p_corner_c": 5.134,
+   "end": 7.534
+  }
+ },
+ "e2al57-mid": {
+  "title": "E2AL-057 ch3: the central defender by ball location",
+  "duration": 7.534,
+  "marks": {
+   "start": 0.0,
+   "top": 0.0,
+   "p_wing": 1.4,
+   "p_wing_c": 2.136,
+   "wing": 3.136,
+   "p_corner": 4.536,
+   "p_corner_c": 5.334,
+   "front": 5.934,
+   "end": 7.534
+  }
+ },
+ "e2al57-pen": {
+  "title": "E2AL-057 ch3: penetration support (one helper), then recover",
+  "duration": 5.032,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.8,
+   "stop": 2.031,
+   "p_kick": 2.281,
+   "p_kick_c": 2.92,
+   "recover": 2.92,
+   "end": 5.032
+  }
+ },
+ "e2al57-rot": {
+  "title": "E2AL-057 ch4: top and wings (tops and middle as a triangle)",
+  "duration": 11.144,
+  "marks": {
+   "start": 0.0,
+   "top": 0.0,
+   "p_wing": 1.4,
+   "p_wing_c": 2.136,
+   "p_back": 3.936,
+   "p_back_c": 4.672,
+   "p_lwing": 6.072,
+   "p_lwing_c": 6.808,
+   "p_back2": 8.608,
+   "p_back2_c": 9.344,
+   "end": 11.144
+  }
+ },
+ "e2al57-c5-good": {
+  "title": "E2AL-057 ch5: corner coverage (good)",
+  "duration": 6.678,
+  "marks": {
+   "start": 0.0,
+   "p_corner": 0.8,
+   "p_corner_c": 1.598,
+   "closeout": 1.598,
+   "front": 2.098,
+   "p_out": 3.598,
+   "p_out_c": 4.878,
+   "end": 6.678
+  }
+ },
+ "e2al57-c5-late": {
+  "title": "E2AL-057 ch5: corner coverage (late)",
+  "duration": 4.468,
+  "marks": {
+   "start": 0.0,
+   "p_corner": 0.8,
+   "p_corner_c": 1.598,
+   "late": 1.598,
+   "shot": 2.198,
+   "shot_in": 3.268,
+   "end": 4.468
+  }
+ },
+ "e2al57-c5-static": {
+  "title": "E2AL-057 ch5: corner coverage (static)",
+  "duration": 6.351,
+  "marks": {
+   "start": 0.0,
+   "p_corner": 0.8,
+   "p_corner_c": 1.598,
+   "static": 1.798,
+   "p_post": 2.598,
+   "p_post_c": 3.098,
+   "layup": 4.751,
+   "layup_in": 5.151,
+   "gather": 4.153,
+   "end": 6.351
+  }
+ },
+ "e2al57-c5-short": {
+  "title": "E2AL-057 ch5: short corner (low plays the ball, the middle behind him)",
+  "duration": 7.269,
+  "marks": {
+   "start": 0.0,
+   "p_short": 2.662,
+   "p_short_c": 3.062,
+   "behind": 3.762,
+   "p_out": 4.862,
+   "p_out_c": 5.669,
+   "end": 7.269
+  }
+ },
+ "e2al57-c6-deny": {
+  "title": "E2AL-057 ch6: the middle fronts the high-post flash",
+  "duration": 4.736,
+  "marks": {
+   "start": 0.0,
+   "flash": 0.5,
+   "front": 1.4,
+   "p_back": 2.4,
+   "p_back_c": 3.136,
+   "end": 4.736
+  }
+ },
+ "e2al57-c6-hilo": {
+  "title": "E2AL-057 ch6: high-post catch -> hilo",
+  "duration": 7.165,
+  "marks": {
+   "start": 0.0,
+   "p_hp": 1.37,
+   "p_hp_c": 1.79,
+   "catch": 1.79,
+   "p_hilo": 2.89,
+   "p_hilo_c": 3.39,
+   "meet": 3.39,
+   "p_out": 4.79,
+   "p_out_c": 5.565,
+   "end": 7.165
+  }
+ },
+ "e2al57-c6-kick": {
+  "title": "E2AL-057 ch6: high-post catch -> kick",
+  "duration": 7.558,
+  "marks": {
+   "start": 0.0,
+   "p_hp": 1.37,
+   "p_hp_c": 1.79,
+   "catch": 1.79,
+   "p_kick": 2.89,
+   "p_kick_c": 3.622,
+   "closeout": 3.622,
+   "p_back": 5.222,
+   "p_back_c": 5.958,
+   "end": 7.558
+  }
+ },
+ "e2al57-c6-cut": {
+  "title": "E2AL-057 ch6: baseline cut, the low bodies the cutter",
+  "duration": 5.236,
+  "marks": {
+   "start": 0.0,
+   "cut": 0.6,
+   "body": 1.9,
+   "p_back": 2.9,
+   "p_back_c": 3.636,
+   "end": 5.236
+  }
+ },
+ "e2al57-m-cut": {
+  "title": "E2AL-057 ch10 mistake: baseline cutter unprotected",
+  "duration": 5.008,
+  "marks": {
+   "start": 0.0,
+   "cut": 0.6,
+   "p_cut": 2.26,
+   "p_cut_c": 2.81,
+   "layup": 3.408,
+   "layup_in": 3.808,
+   "gather": 2.81,
+   "end": 5.008
+  }
+ },
+ "e2al57-c7-fast": {
+  "title": "E2AL-057 ch7: reversal, on the pass",
+  "duration": 6.458,
+  "marks": {
+   "start": 0.0,
+   "p_rev1": 0.6,
+   "p_rev1_c": 1.336,
+   "p_rev2": 2.186,
+   "p_rev2_c": 2.922,
+   "arrive": 2.922,
+   "p_back": 4.322,
+   "p_back_c": 5.058,
+   "end": 6.458
+  }
+ },
+ "e2al57-c7-slow": {
+  "title": "E2AL-057 ch7: reversal, waiting for the catch",
+  "duration": 5.856,
+  "marks": {
+   "start": 0.0,
+   "p_rev1": 0.6,
+   "p_rev1_c": 1.336,
+   "p_rev2": 2.186,
+   "p_rev2_c": 2.736,
+   "shot": 3.586,
+   "shot_in": 4.656,
+   "end": 5.856
+  }
+ },
+ "e2al57-c7-skip": {
+  "title": "E2AL-057 ch7: the skip pass (weak top closes out short, the middle crosses)",
+  "duration": 6.496,
+  "marks": {
+   "start": 0.0,
+   "p_skip": 1.0,
+   "p_skip_c": 2.46,
+   "closeout": 2.46,
+   "p_back": 4.16,
+   "p_back_c": 4.896,
+   "end": 6.496
+  }
+ },
+ "e2al57-c8-reb": {
+  "title": "E2AL-057 ch8: box out, rebound, outlet",
+  "duration": 8.379,
+  "marks": {
+   "start": 0.0,
+   "shot": 0.9,
+   "rim": 1.95,
+   "find": 1.02,
+   "reb": 2.75,
+   "secured": 2.75,
+   "p_outlet": 4.302,
+   "p_outlet_c": 5.179,
+   "run": 5.329,
+   "end": 8.379
+  }
+ },
+ "e2al57-c8-bad": {
+  "title": "E2AL-057 ch8: mistake: the middle runs out",
+  "duration": 4.563,
+  "marks": {
+   "start": 0.0,
+   "shot": 0.9,
+   "rim": 1.95,
+   "runs": 0.9,
+   "reb": 2.763,
+   "end": 4.563
+  }
+ },
+ "e2al57-m-collapse": {
+  "title": "E2AL-057 ch10 mistake: everyone collapses on the drive",
+  "duration": 5.89,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.8,
+   "collapse": 2.031,
+   "p_kick": 2.281,
+   "p_kick_c": 2.92,
+   "shot": 3.62,
+   "shot_in": 4.69,
+   "end": 5.89
+  }
+ },
+ "e2al57-g1": {
+  "title": "E2AL-057 ch11 possession 1: high-post protection",
+  "duration": 15.764,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.7,
+   "p_wing_c": 1.436,
+   "front": 2.436,
+   "p_back": 3.036,
+   "p_back_c": 3.772,
+   "p_hp": 5.354,
+   "p_hp_c": 5.774,
+   "catch": 5.774,
+   "p_kick": 6.874,
+   "p_kick_c": 7.597,
+   "closeout": 7.597,
+   "shot": 8.397,
+   "rim": 9.447,
+   "boxout": 8.497,
+   "reb": 10.247,
+   "secured": 10.247,
+   "p_outlet": 11.663,
+   "p_outlet_c": 12.564,
+   "run": 12.714,
+   "end": 15.764
+  }
+ },
+ "e2al57-g2": {
+  "title": "E2AL-057 ch11 possession 2: corner and baseline attack",
+  "duration": 10.265,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.6,
+   "p_wing_c": 1.336,
+   "p_corner": 2.336,
+   "p_corner_c": 3.134,
+   "drive": 3.634,
+   "wall": 4.656,
+   "p_kick": 4.856,
+   "p_kick_c": 5.715,
+   "closeout": 5.715,
+   "shot": 6.615,
+   "rim": 7.665,
+   "reb": 8.465,
+   "secured": 8.465,
+   "end": 10.265
+  }
+ },
+ "e2al57-g3-bad": {
+  "title": "E2AL-057 ch11 possession 3: rapid reversal (the middle stays)",
+  "duration": 9.577,
+  "marks": {
+   "start": 0.0,
+   "p_rev1": 0.6,
+   "p_rev1_c": 1.336,
+   "p_rev2": 2.186,
+   "p_rev2_c": 2.922,
+   "p_skip": 3.922,
+   "p_skip_c": 5.382,
+   "stays": 5.582,
+   "p_post": 6.382,
+   "p_post_c": 6.882,
+   "layup": 7.977,
+   "layup_in": 8.377,
+   "gather": 7.379,
+   "end": 9.577
+  }
+ },
+ "e2al57-g3-good": {
+  "title": "E2AL-057 ch11 possession 3: rapid reversal (corrected)",
+  "duration": 9.932,
+  "marks": {
+   "start": 0.0,
+   "p_rev1": 0.6,
+   "p_rev1_c": 1.336,
+   "p_rev2": 2.186,
+   "p_rev2_c": 2.922,
+   "p_skip": 3.922,
+   "p_skip_c": 5.382,
+   "cross": 5.582,
+   "shot": 6.282,
+   "rim": 7.332,
+   "reb": 8.132,
+   "secured": 8.132,
+   "end": 9.932
+  }
+ }
+}

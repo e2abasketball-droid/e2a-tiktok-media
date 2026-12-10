@@ -1,0 +1,418 @@
+PASS  [e2al57-c5-good] 5 attackers and 5 defenders — 5 O / 5 X
+PASS  [e2al57-c5-good] every player has a track over the whole play — tracks
+PASS  [e2al57-c5-good] zone 2-1-2: every defender owns a floor area — X1,X2,X3,X4,X5
+PASS  [e2al57-c5-good] top speed ≤ 7.5 m/s (no teleports) — 4.86 m/s (X5@4.47)
+PASS  [e2al57-c5-good] acceleration ≤ 22 m/s² (no jerks) — 21.5 m/s² (X5@4.17)
+PASS  [e2al57-c5-good] no two bodies overlap (≥ 0.5 m centre to centre) — 0.94 m (O4-X4@1.93)
+PASS  [e2al57-c5-good] everyone stays in bounds — ok
+PASS  [e2al57-c5-good] ball horizontal speed ≤ 15 m/s and continuous — 6.9 m/s
+PASS  [e2al57-c5-good] ball always held, in flight or dropping after a make — 0 orphan samples
+PASS  [e2al57-c5-good] pass O2→O4: lane open (ball ≥ 0.6 m from every defender) — 0.86 m (X2@0.84)
+PASS  [e2al57-c5-good] pass O2→O4: speed 6–14 m/s — 7.6 m/s over 6.0 m
+PASS  [e2al57-c5-good] pass O2→O4: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al57-c5-good] pass O4→O1: lane open (ball ≥ 0.6 m from every defender) — 0.88 m (X4@3.67)
+PASS  [e2al57-c5-good] pass O4→O1: speed 6–14 m/s — 6.5 m/s over 8.3 m
+PASS  [e2al57-c5-good] pass O4→O1: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al57-c5-late] 5 attackers and 5 defenders — 5 O / 5 X
+PASS  [e2al57-c5-late] every player has a track over the whole play — tracks
+PASS  [e2al57-c5-late] zone 2-1-2: every defender owns a floor area — X1,X2,X3,X4,X5
+PASS  [e2al57-c5-late] top speed ≤ 7.5 m/s (no teleports) — 4.02 m/s (X5@1.48)
+PASS  [e2al57-c5-late] acceleration ≤ 22 m/s² (no jerks) — 17.4 m/s² (X5@1.66)
+PASS  [e2al57-c5-late] no two bodies overlap (≥ 0.5 m centre to centre) — 0.56 m (X4-X5@1.75)
+PASS  [e2al57-c5-late] everyone stays in bounds — ok
+PASS  [e2al57-c5-late] ball horizontal speed ≤ 15 m/s and continuous — 6.9 m/s
+PASS  [e2al57-c5-late] ball always held, in flight or dropping after a make — 0 orphan samples
+PASS  [e2al57-c5-late] pass O2→O4: lane open (ball ≥ 0.6 m from every defender) — 0.86 m (X2@0.84)
+PASS  [e2al57-c5-late] pass O2→O4: speed 6–14 m/s — 7.6 m/s over 6.0 m
+PASS  [e2al57-c5-late] pass O2→O4: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al57-c5-late] O4 shoots from behind the FIBA 3-pt line — 6.86 m from the basket
+PASS  [e2al57-c5-late] shot flight 0.9–1.3 s — 1.07 s
+PASS  [e2al57-c5-late] O4 is open (nearest defender ≥ 1.8 m) — 2.51 m
+PASS  [e2al57-c5-late] claim "the late low: open corner three" — nearest defender 3.43 m (≥ 2.4)
+PASS  [e2al57-c5-short] 5 attackers and 5 defenders — 5 O / 5 X
+PASS  [e2al57-c5-short] every player has a track over the whole play — tracks
+PASS  [e2al57-c5-short] zone 2-1-2: every defender owns a floor area — X1,X2,X3,X4,X5
+PASS  [e2al57-c5-short] top speed ≤ 7.5 m/s (no teleports) — 5.01 m/s (O5@1.31)
+PASS  [e2al57-c5-short] acceleration ≤ 22 m/s² (no jerks) — 15.8 m/s² (O5@1.25)
+PASS  [e2al57-c5-short] no two bodies overlap (≥ 0.5 m centre to centre) — 0.80 m (O5-X3@1.12)
+PASS  [e2al57-c5-short] everyone stays in bounds — ok
+PASS  [e2al57-c5-short] ball horizontal speed ≤ 15 m/s and continuous — 6.8 m/s
+PASS  [e2al57-c5-short] ball always held, in flight or dropping after a make — 0 orphan samples
+PASS  [e2al57-c5-short] pass O4→O5: lane open (ball ≥ 0.6 m from every defender) — 0.69 m (X4@2.74)
+PASS  [e2al57-c5-short] pass O4→O5: speed 6–14 m/s — 6.9 m/s over 2.8 m
+PASS  [e2al57-c5-short] pass O4→O5: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al57-c5-short] pass O5→O2: lane open (ball ≥ 0.6 m from every defender) — 0.88 m (X4@4.90)
+PASS  [e2al57-c5-short] pass O5→O2: speed 6–14 m/s — 7.6 m/s over 6.1 m
+PASS  [e2al57-c5-short] pass O5→O2: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al57-c5-static] 5 attackers and 5 defenders — 5 O / 5 X
+PASS  [e2al57-c5-static] every player has a track over the whole play — tracks
+PASS  [e2al57-c5-static] zone 2-1-2: every defender owns a floor area — X1,X2,X3,X4,X5
+PASS  [e2al57-c5-static] top speed ≤ 7.5 m/s (no teleports) — 4.03 m/s (X4@1.32)
+PASS  [e2al57-c5-static] acceleration ≤ 22 m/s² (no jerks) — 18.7 m/s² (X4@1.52)
+PASS  [e2al57-c5-static] no two bodies overlap (≥ 0.5 m centre to centre) — 1.11 m (O5-X3@5.58)
+PASS  [e2al57-c5-static] everyone stays in bounds — ok
+PASS  [e2al57-c5-static] ball horizontal speed ≤ 15 m/s and continuous — 7.4 m/s
+PASS  [e2al57-c5-static] ball always held, in flight or dropping after a make — 0 orphan samples
+PASS  [e2al57-c5-static] pass O2→O4: lane open (ball ≥ 0.6 m from every defender) — 0.86 m (X2@0.84)
+PASS  [e2al57-c5-static] pass O2→O4: speed 6–14 m/s — 7.6 m/s over 6.0 m
+PASS  [e2al57-c5-static] pass O2→O4: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al57-c5-static] pass O4→O5: lane open (ball ≥ 0.6 m from every defender) — 0.71 m (X4@2.70)
+PASS  [e2al57-c5-static] pass O4→O5: speed 6–14 m/s — 8.6 m/s over 4.3 m
+PASS  [e2al57-c5-static] pass O4→O5: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al57-c5-static] O5 lays up within 1.5 m of the rim — 0.66 m
+PASS  [e2al57-c5-static] O5 is open (nearest defender ≥ 1 m) — 1.33 m
+PASS  [e2al57-c5-static] claim "the middle stayed high: post catch" — nearest defender 1.86 m (≥ 1)
+PASS  [e2al57-c6-cut] 5 attackers and 5 defenders — 5 O / 5 X
+PASS  [e2al57-c6-cut] every player has a track over the whole play — tracks
+PASS  [e2al57-c6-cut] zone 2-1-2: every defender owns a floor area — X1,X2,X3,X4,X5
+PASS  [e2al57-c6-cut] top speed ≤ 7.5 m/s (no teleports) — 5.62 m/s (O5@1.62)
+PASS  [e2al57-c6-cut] acceleration ≤ 22 m/s² (no jerks) — 21.1 m/s² (X3@1.16)
+PASS  [e2al57-c6-cut] no two bodies overlap (≥ 0.5 m centre to centre) — 0.70 m (O5-X3@2.38)
+PASS  [e2al57-c6-cut] everyone stays in bounds — ok
+PASS  [e2al57-c6-cut] ball horizontal speed ≤ 15 m/s and continuous — 6.4 m/s
+PASS  [e2al57-c6-cut] ball always held, in flight or dropping after a make — 0 orphan samples
+PASS  [e2al57-c6-cut] pass O2→O1: lane open (ball ≥ 0.6 m from every defender) — 1.25 m (X2@2.95)
+PASS  [e2al57-c6-cut] pass O2→O1: speed 6–14 m/s — 7.3 m/s over 5.3 m
+PASS  [e2al57-c6-cut] pass O2→O1: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al57-c6-deny] 5 attackers and 5 defenders — 5 O / 5 X
+PASS  [e2al57-c6-deny] every player has a track over the whole play — tracks
+PASS  [e2al57-c6-deny] zone 2-1-2: every defender owns a floor area — X1,X2,X3,X4,X5
+PASS  [e2al57-c6-deny] top speed ≤ 7.5 m/s (no teleports) — 4.79 m/s (O5@1.25)
+PASS  [e2al57-c6-deny] acceleration ≤ 22 m/s² (no jerks) — 12.7 m/s² (O5@1.54)
+PASS  [e2al57-c6-deny] no two bodies overlap (≥ 0.5 m centre to centre) — 0.74 m (O5-X5@2.87)
+PASS  [e2al57-c6-deny] everyone stays in bounds — ok
+PASS  [e2al57-c6-deny] ball horizontal speed ≤ 15 m/s and continuous — 6.4 m/s
+PASS  [e2al57-c6-deny] ball always held, in flight or dropping after a make — 0 orphan samples
+PASS  [e2al57-c6-deny] pass O2→O1: lane open (ball ≥ 0.6 m from every defender) — 1.25 m (X2@2.45)
+PASS  [e2al57-c6-deny] pass O2→O1: speed 6–14 m/s — 7.3 m/s over 5.3 m
+PASS  [e2al57-c6-deny] pass O2→O1: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al57-c6-hilo] 5 attackers and 5 defenders — 5 O / 5 X
+PASS  [e2al57-c6-hilo] every player has a track over the whole play — tracks
+PASS  [e2al57-c6-hilo] zone 2-1-2: every defender owns a floor area — X1,X2,X3,X4,X5
+PASS  [e2al57-c6-hilo] top speed ≤ 7.5 m/s (no teleports) — 4.82 m/s (X2@5.53)
+PASS  [e2al57-c6-hilo] acceleration ≤ 22 m/s² (no jerks) — 16.0 m/s² (O5@1.09)
+PASS  [e2al57-c6-hilo] no two bodies overlap (≥ 0.5 m centre to centre) — 0.75 m (O4-X4@5.33)
+PASS  [e2al57-c6-hilo] everyone stays in bounds — ok
+PASS  [e2al57-c6-hilo] ball horizontal speed ≤ 15 m/s and continuous — 8.3 m/s
+PASS  [e2al57-c6-hilo] ball always held, in flight or dropping after a make — 0 orphan samples
+PASS  [e2al57-c6-hilo] pass O1→O5: lane open (ball ≥ 0.6 m from every defender) — 1.40 m (X5@1.74)
+PASS  [e2al57-c6-hilo] pass O1→O5: speed 6–14 m/s — 7.1 m/s over 3.0 m
+PASS  [e2al57-c6-hilo] pass O1→O5: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al57-c6-hilo] pass O5→O4: lane open (ball ≥ 0.6 m from every defender) — 0.64 m (X5@2.93)
+PASS  [e2al57-c6-hilo] pass O5→O4: speed 6–14 m/s — 9.5 m/s over 4.8 m
+PASS  [e2al57-c6-hilo] pass O5→O4: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al57-c6-hilo] pass O4→O2: lane open (ball ≥ 0.6 m from every defender) — 0.84 m (X4@4.83)
+PASS  [e2al57-c6-hilo] pass O4→O2: speed 6–14 m/s — 7.4 m/s over 5.8 m
+PASS  [e2al57-c6-hilo] pass O4→O2: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al57-c6-kick] 5 attackers and 5 defenders — 5 O / 5 X
+PASS  [e2al57-c6-kick] every player has a track over the whole play — tracks
+PASS  [e2al57-c6-kick] zone 2-1-2: every defender owns a floor area — X1,X2,X3,X4,X5
+PASS  [e2al57-c6-kick] top speed ≤ 7.5 m/s (no teleports) — 4.82 m/s (X2@3.53)
+PASS  [e2al57-c6-kick] acceleration ≤ 22 m/s² (no jerks) — 16.0 m/s² (O5@1.09)
+PASS  [e2al57-c6-kick] no two bodies overlap (≥ 0.5 m centre to centre) — 0.81 m (O5-X5@1.88)
+PASS  [e2al57-c6-kick] everyone stays in bounds — ok
+PASS  [e2al57-c6-kick] ball horizontal speed ≤ 15 m/s and continuous — 6.5 m/s
+PASS  [e2al57-c6-kick] ball always held, in flight or dropping after a make — 0 orphan samples
+PASS  [e2al57-c6-kick] pass O1→O5: lane open (ball ≥ 0.6 m from every defender) — 1.40 m (X5@1.74)
+PASS  [e2al57-c6-kick] pass O1→O5: speed 6–14 m/s — 7.1 m/s over 3.0 m
+PASS  [e2al57-c6-kick] pass O1→O5: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al57-c6-kick] pass O5→O2: lane open (ball ≥ 0.6 m from every defender) — 0.67 m (X2@3.07)
+PASS  [e2al57-c6-kick] pass O5→O2: speed 6–14 m/s — 7.2 m/s over 5.3 m
+PASS  [e2al57-c6-kick] pass O5→O2: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al57-c6-kick] pass O2→O1: lane open (ball ≥ 0.6 m from every defender) — 1.26 m (X2@5.27)
+PASS  [e2al57-c6-kick] pass O2→O1: speed 6–14 m/s — 7.3 m/s over 5.3 m
+PASS  [e2al57-c6-kick] pass O2→O1: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al57-c7-fast] 5 attackers and 5 defenders — 5 O / 5 X
+PASS  [e2al57-c7-fast] every player has a track over the whole play — tracks
+PASS  [e2al57-c7-fast] zone 2-1-2: every defender owns a floor area — X1,X2,X3,X4,X5
+PASS  [e2al57-c7-fast] top speed ≤ 7.5 m/s (no teleports) — 4.41 m/s (X1@5.02)
+PASS  [e2al57-c7-fast] acceleration ≤ 22 m/s² (no jerks) — 12.0 m/s² (X1@3.08)
+PASS  [e2al57-c7-fast] no two bodies overlap (≥ 0.5 m centre to centre) — 1.27 m (O2-X2@0.00)
+PASS  [e2al57-c7-fast] everyone stays in bounds — ok
+PASS  [e2al57-c7-fast] ball horizontal speed ≤ 15 m/s and continuous — 6.5 m/s
+PASS  [e2al57-c7-fast] ball always held, in flight or dropping after a make — 0 orphan samples
+PASS  [e2al57-c7-fast] pass O2→O1: lane open (ball ≥ 0.6 m from every defender) — 1.29 m (X2@0.65)
+PASS  [e2al57-c7-fast] pass O2→O1: speed 6–14 m/s — 7.3 m/s over 5.3 m
+PASS  [e2al57-c7-fast] pass O2→O1: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al57-c7-fast] pass O1→O3: lane open (ball ≥ 0.6 m from every defender) — 1.13 m (X1@2.60)
+PASS  [e2al57-c7-fast] pass O1→O3: speed 6–14 m/s — 7.3 m/s over 5.3 m
+PASS  [e2al57-c7-fast] pass O1→O3: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al57-c7-fast] pass O3→O1: lane open (ball ≥ 0.6 m from every defender) — 0.93 m (X1@4.36)
+PASS  [e2al57-c7-fast] pass O3→O1: speed 6–14 m/s — 7.3 m/s over 5.3 m
+PASS  [e2al57-c7-fast] pass O3→O1: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al57-c7-skip] 5 attackers and 5 defenders — 5 O / 5 X
+PASS  [e2al57-c7-skip] every player has a track over the whole play — tracks
+PASS  [e2al57-c7-skip] zone 2-1-2: every defender owns a floor area — X1,X2,X3,X4,X5
+PASS  [e2al57-c7-skip] top speed ≤ 7.5 m/s (no teleports) — 5.37 m/s (X2@1.72)
+PASS  [e2al57-c7-skip] acceleration ≤ 22 m/s² (no jerks) — 12.0 m/s² (X2@5.16)
+PASS  [e2al57-c7-skip] no two bodies overlap (≥ 0.5 m centre to centre) — 1.13 m (O2-X2@4.22)
+PASS  [e2al57-c7-skip] everyone stays in bounds — ok
+PASS  [e2al57-c7-skip] ball horizontal speed ≤ 15 m/s and continuous — 6.8 m/s
+PASS  [e2al57-c7-skip] ball always held, in flight or dropping after a make — 0 orphan samples
+PASS  [e2al57-c7-skip] pass O3→O2: lane open (ball ≥ 0.6 m from every defender) — 0.70 m (X1@1.09)
+PASS  [e2al57-c7-skip] pass O3→O2: speed 6–14 m/s — 6.9 m/s over 10.1 m
+PASS  [e2al57-c7-skip] pass O3→O2: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al57-c7-skip] pass O2→O1: lane open (ball ≥ 0.6 m from every defender) — 1.10 m (X2@4.21)
+PASS  [e2al57-c7-skip] pass O2→O1: speed 6–14 m/s — 7.3 m/s over 5.3 m
+PASS  [e2al57-c7-skip] pass O2→O1: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al57-c7-slow] 5 attackers and 5 defenders — 5 O / 5 X
+PASS  [e2al57-c7-slow] every player has a track over the whole play — tracks
+PASS  [e2al57-c7-slow] zone 2-1-2: every defender owns a floor area — X1,X2,X3,X4,X5
+PASS  [e2al57-c7-slow] top speed ≤ 7.5 m/s (no teleports) — 4.41 m/s (X1@4.26)
+PASS  [e2al57-c7-slow] acceleration ≤ 22 m/s² (no jerks) — 12.0 m/s² (X1@4.58)
+PASS  [e2al57-c7-slow] no two bodies overlap (≥ 0.5 m centre to centre) — 1.27 m (O2-X2@0.00)
+PASS  [e2al57-c7-slow] everyone stays in bounds — ok
+PASS  [e2al57-c7-slow] ball horizontal speed ≤ 15 m/s and continuous — 14.5 m/s
+PASS  [e2al57-c7-slow] ball always held, in flight or dropping after a make — 0 orphan samples
+PASS  [e2al57-c7-slow] pass O2→O1: lane open (ball ≥ 0.6 m from every defender) — 1.29 m (X2@0.65)
+PASS  [e2al57-c7-slow] pass O2→O1: speed 6–14 m/s — 7.3 m/s over 5.3 m
+PASS  [e2al57-c7-slow] pass O2→O1: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al57-c7-slow] pass O1→O3: lane open (ball ≥ 0.6 m from every defender) — 2.03 m (X1@2.42)
+PASS  [e2al57-c7-slow] pass O1→O3: speed 6–14 m/s — 9.7 m/s over 5.3 m
+PASS  [e2al57-c7-slow] pass O1→O3: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al57-c7-slow] O3 shoots from behind the FIBA 3-pt line — 7.41 m from the basket
+PASS  [e2al57-c7-slow] shot flight 0.9–1.3 s — 1.07 s
+PASS  [e2al57-c7-slow] O3 is open (nearest defender ≥ 1.8 m) — 3.45 m
+PASS  [e2al57-c7-slow] claim "the rotation waited for the catch" — nearest defender 3.58 m (≥ 2.4)
+PASS  [e2al57-c8-bad] 5 attackers and 5 defenders — 5 O / 5 X
+PASS  [e2al57-c8-bad] every player has a track over the whole play — tracks
+PASS  [e2al57-c8-bad] zone 2-1-2: every defender owns a floor area — X1,X2,X3,X4,X5
+PASS  [e2al57-c8-bad] top speed ≤ 7.5 m/s (no teleports) — 3.65 m/s (O5@1.52)
+PASS  [e2al57-c8-bad] acceleration ≤ 22 m/s² (no jerks) — 12.3 m/s² (O5@1.79)
+PASS  [e2al57-c8-bad] no two bodies overlap (≥ 0.5 m centre to centre) — 0.57 m (O4-X4@1.45)
+PASS  [e2al57-c8-bad] everyone stays in bounds — ok
+PASS  [e2al57-c8-bad] ball horizontal speed ≤ 15 m/s and continuous — 7.0 m/s
+PASS  [e2al57-c8-bad] ball always held, in flight or dropping after a make — 0 orphan samples
+PASS  [e2al57-c8-bad] O2 shoots from behind the FIBA 3-pt line — 7.41 m from the basket
+PASS  [e2al57-c8-bad] shot flight 0.9–1.3 s — 1.05 s
+PASS  [e2al57-c8-bad] claim "nobody took the middle crasher" — nearest defender 1.50 m (≥ 0.75)
+PASS  [e2al57-c8-reb] 5 attackers and 5 defenders — 5 O / 5 X
+PASS  [e2al57-c8-reb] every player has a track over the whole play — tracks
+PASS  [e2al57-c8-reb] zone 2-1-2: every defender owns a floor area — X1,X2,X3,X4,X5
+PASS  [e2al57-c8-reb] top speed ≤ 7.5 m/s (no teleports) — 5.58 m/s (X1@6.25)
+PASS  [e2al57-c8-reb] acceleration ≤ 22 m/s² (no jerks) — 12.3 m/s² (O5@1.79)
+PASS  [e2al57-c8-reb] no two bodies overlap (≥ 0.5 m centre to centre) — 0.64 m (O4-X4@1.52)
+PASS  [e2al57-c8-reb] everyone stays in bounds — ok
+PASS  [e2al57-c8-reb] ball horizontal speed ≤ 15 m/s and continuous — 7.2 m/s
+PASS  [e2al57-c8-reb] ball always held, in flight or dropping after a make — 0 orphan samples
+PASS  [e2al57-c8-reb] O2 shoots from behind the FIBA 3-pt line — 7.41 m from the basket
+PASS  [e2al57-c8-reb] shot flight 0.9–1.3 s — 1.05 s
+PASS  [e2al57-c8-reb] pass X5→X1: lane open (ball ≥ 0.6 m from every defender) — 0.64 m (X5@4.34)
+PASS  [e2al57-c8-reb] pass X5→X1: speed 6–14 m/s — 7.9 m/s over 6.9 m
+PASS  [e2al57-c8-reb] pass X5→X1: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al57-cmp-212] 5 attackers and 5 defenders — 5 O / 5 X
+PASS  [e2al57-cmp-212] every player has a track over the whole play — tracks
+PASS  [e2al57-cmp-212] zone 2-1-2: every defender owns a floor area — X1,X2,X3,X4,X5
+PASS  [e2al57-cmp-212] top speed ≤ 7.5 m/s (no teleports) — 4.41 m/s (X2@2.27)
+PASS  [e2al57-cmp-212] acceleration ≤ 22 m/s² (no jerks) — 12.0 m/s² (X2@2.60)
+PASS  [e2al57-cmp-212] no two bodies overlap (≥ 0.5 m centre to centre) — 0.94 m (O4-X4@5.63)
+PASS  [e2al57-cmp-212] everyone stays in bounds — ok
+PASS  [e2al57-cmp-212] ball horizontal speed ≤ 15 m/s and continuous — 6.8 m/s
+PASS  [e2al57-cmp-212] ball always held, in flight or dropping after a make — 0 orphan samples
+PASS  [e2al57-cmp-212] pass O1→O2: lane open (ball ≥ 0.6 m from every defender) — 1.06 m (X2@1.87)
+PASS  [e2al57-cmp-212] pass O1→O2: speed 6–14 m/s — 7.3 m/s over 5.3 m
+PASS  [e2al57-cmp-212] pass O1→O2: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al57-cmp-212] pass O2→O4: lane open (ball ≥ 0.6 m from every defender) — 0.92 m (X2@4.38)
+PASS  [e2al57-cmp-212] pass O2→O4: speed 6–14 m/s — 7.6 m/s over 6.0 m
+PASS  [e2al57-cmp-212] pass O2→O4: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al57-cmp-23] 5 attackers and 5 defenders — 5 O / 5 X
+PASS  [e2al57-cmp-23] every player has a track over the whole play — tracks
+PASS  [e2al57-cmp-23] zone 2-3: every defender owns a floor area — X1,X2,X3,X4,X5
+PASS  [e2al57-cmp-23] top speed ≤ 7.5 m/s (no teleports) — 4.41 m/s (X2@2.29)
+PASS  [e2al57-cmp-23] acceleration ≤ 22 m/s² (no jerks) — 12.0 m/s² (X2@2.62)
+PASS  [e2al57-cmp-23] no two bodies overlap (≥ 0.5 m centre to centre) — 0.94 m (O4-X4@5.90)
+PASS  [e2al57-cmp-23] everyone stays in bounds — ok
+PASS  [e2al57-cmp-23] ball horizontal speed ≤ 15 m/s and continuous — 6.8 m/s
+PASS  [e2al57-cmp-23] ball always held, in flight or dropping after a make — 0 orphan samples
+PASS  [e2al57-cmp-23] pass O1→O2: lane open (ball ≥ 0.6 m from every defender) — 1.05 m (X2@1.87)
+PASS  [e2al57-cmp-23] pass O1→O2: speed 6–14 m/s — 7.3 m/s over 5.3 m
+PASS  [e2al57-cmp-23] pass O1→O2: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al57-cmp-23] pass O2→O4: lane open (ball ≥ 0.6 m from every defender) — 0.92 m (X2@4.38)
+PASS  [e2al57-cmp-23] pass O2→O4: speed 6–14 m/s — 7.6 m/s over 6.0 m
+PASS  [e2al57-cmp-23] pass O2→O4: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al57-form] 5 attackers and 5 defenders — 5 O / 5 X
+PASS  [e2al57-form] every player has a track over the whole play — tracks
+PASS  [e2al57-form] zone 2-1-2: every defender owns a floor area — X1,X2,X3,X4,X5
+PASS  [e2al57-form] top speed ≤ 7.5 m/s (no teleports) — 4.41 m/s (X2@6.61)
+PASS  [e2al57-form] acceleration ≤ 22 m/s² (no jerks) — 12.0 m/s² (X2@6.93)
+PASS  [e2al57-form] no two bodies overlap (≥ 0.5 m centre to centre) — 1.04 m (O5-X3@0.00)
+PASS  [e2al57-form] everyone stays in bounds — ok
+PASS  [e2al57-form] ball horizontal speed ≤ 15 m/s and continuous — 6.5 m/s
+PASS  [e2al57-form] ball always held, in flight or dropping after a make — 0 orphan samples
+PASS  [e2al57-form] pass O1→O2: lane open (ball ≥ 0.6 m from every defender) — 1.06 m (X2@3.27)
+PASS  [e2al57-form] pass O1→O2: speed 6–14 m/s — 7.3 m/s over 5.3 m
+PASS  [e2al57-form] pass O1→O2: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al57-form] pass O2→O1: lane open (ball ≥ 0.6 m from every defender) — 1.25 m (X2@5.98)
+PASS  [e2al57-form] pass O2→O1: speed 6–14 m/s — 7.3 m/s over 5.3 m
+PASS  [e2al57-form] pass O2→O1: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al57-g1] 5 attackers and 5 defenders — 5 O / 5 X
+PASS  [e2al57-g1] every player has a track over the whole play — tracks
+PASS  [e2al57-g1] zone 2-1-2: every defender owns a floor area — X1,X2,X3,X4,X5
+PASS  [e2al57-g1] top speed ≤ 7.5 m/s (no teleports) — 5.58 m/s (X1@13.63)
+PASS  [e2al57-g1] acceleration ≤ 22 m/s² (no jerks) — 16.9 m/s² (O5@5.23)
+PASS  [e2al57-g1] no two bodies overlap (≥ 0.5 m centre to centre) — 0.70 m (O5-X5@3.70)
+PASS  [e2al57-g1] everyone stays in bounds — ok
+PASS  [e2al57-g1] ball horizontal speed ≤ 15 m/s and continuous — 13.7 m/s
+PASS  [e2al57-g1] ball always held, in flight or dropping after a make — 0 orphan samples
+PASS  [e2al57-g1] pass O1→O2: lane open (ball ≥ 0.6 m from every defender) — 1.00 m (X2@1.01)
+PASS  [e2al57-g1] pass O1→O2: speed 6–14 m/s — 7.3 m/s over 5.3 m
+PASS  [e2al57-g1] pass O1→O2: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al57-g1] pass O2→O1: lane open (ball ≥ 0.6 m from every defender) — 1.25 m (X2@3.08)
+PASS  [e2al57-g1] pass O2→O1: speed 6–14 m/s — 7.3 m/s over 5.3 m
+PASS  [e2al57-g1] pass O2→O1: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al57-g1] pass O1→O5: lane open (ball ≥ 0.6 m from every defender) — 1.41 m (X2@5.73)
+PASS  [e2al57-g1] pass O1→O5: speed 6–14 m/s — 7.1 m/s over 3.0 m
+PASS  [e2al57-g1] pass O1→O5: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al57-g1] pass O5→O2: lane open (ball ≥ 0.6 m from every defender) — 0.71 m (X2@7.05)
+PASS  [e2al57-g1] pass O5→O2: speed 6–14 m/s — 7.2 m/s over 5.2 m
+PASS  [e2al57-g1] pass O5→O2: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al57-g1] O2 shoots from behind the FIBA 3-pt line — 7.41 m from the basket
+PASS  [e2al57-g1] shot flight 0.9–1.3 s — 1.05 s
+PASS  [e2al57-g1] pass X5→X1: lane open (ball ≥ 0.6 m from every defender) — 0.65 m (X5@11.70)
+PASS  [e2al57-g1] pass X5→X1: speed 6–14 m/s — 7.9 m/s over 7.2 m
+PASS  [e2al57-g1] pass X5→X1: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al57-g2] 5 attackers and 5 defenders — 5 O / 5 X
+PASS  [e2al57-g2] every player has a track over the whole play — tracks
+PASS  [e2al57-g2] zone 2-1-2: every defender owns a floor area — X1,X2,X3,X4,X5
+PASS  [e2al57-g2] top speed ≤ 7.5 m/s (no teleports) — 4.41 m/s (X2@1.27)
+PASS  [e2al57-g2] acceleration ≤ 22 m/s² (no jerks) — 17.3 m/s² (X5@3.09)
+PASS  [e2al57-g2] no two bodies overlap (≥ 0.5 m centre to centre) — 0.72 m (O5-X3@7.68)
+PASS  [e2al57-g2] everyone stays in bounds — ok
+PASS  [e2al57-g2] ball horizontal speed ≤ 15 m/s and continuous — 9.1 m/s
+PASS  [e2al57-g2] ball always held, in flight or dropping after a make — 0 orphan samples
+PASS  [e2al57-g2] pass O1→O2: lane open (ball ≥ 0.6 m from every defender) — 1.00 m (X2@0.91)
+PASS  [e2al57-g2] pass O1→O2: speed 6–14 m/s — 7.3 m/s over 5.3 m
+PASS  [e2al57-g2] pass O1→O2: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al57-g2] pass O2→O4: lane open (ball ≥ 0.6 m from every defender) — 0.86 m (X2@2.38)
+PASS  [e2al57-g2] pass O2→O4: speed 6–14 m/s — 7.6 m/s over 6.0 m
+PASS  [e2al57-g2] pass O2→O4: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al57-g2] pass O4→O2: lane open (ball ≥ 0.6 m from every defender) — 0.86 m (X4@4.91)
+PASS  [e2al57-g2] pass O4→O2: speed 6–14 m/s — 7.8 m/s over 6.7 m
+PASS  [e2al57-g2] pass O4→O2: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al57-g2] O2 shoots from behind the FIBA 3-pt line — 7.88 m from the basket
+PASS  [e2al57-g2] shot flight 0.9–1.3 s — 1.05 s
+PASS  [e2al57-g3-bad] 5 attackers and 5 defenders — 5 O / 5 X
+PASS  [e2al57-g3-bad] every player has a track over the whole play — tracks
+PASS  [e2al57-g3-bad] zone 2-1-2: every defender owns a floor area — X1,X2,X3,X4,X5
+PASS  [e2al57-g3-bad] top speed ≤ 7.5 m/s (no teleports) — 5.37 m/s (X2@4.54)
+PASS  [e2al57-g3-bad] acceleration ≤ 22 m/s² (no jerks) — 20.7 m/s² (O5@3.48)
+PASS  [e2al57-g3-bad] no two bodies overlap (≥ 0.5 m centre to centre) — 0.92 m (O5-X4@4.58)
+PASS  [e2al57-g3-bad] everyone stays in bounds — ok
+PASS  [e2al57-g3-bad] ball horizontal speed ≤ 15 m/s and continuous — 11.4 m/s
+PASS  [e2al57-g3-bad] ball always held, in flight or dropping after a make — 0 orphan samples
+PASS  [e2al57-g3-bad] pass O2→O1: lane open (ball ≥ 0.6 m from every defender) — 1.29 m (X2@0.65)
+PASS  [e2al57-g3-bad] pass O2→O1: speed 6–14 m/s — 7.3 m/s over 5.3 m
+PASS  [e2al57-g3-bad] pass O2→O1: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al57-g3-bad] pass O1→O3: lane open (ball ≥ 0.6 m from every defender) — 1.17 m (X1@2.50)
+PASS  [e2al57-g3-bad] pass O1→O3: speed 6–14 m/s — 7.3 m/s over 5.3 m
+PASS  [e2al57-g3-bad] pass O1→O3: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al57-g3-bad] pass O3→O2: lane open (ball ≥ 0.6 m from every defender) — 0.94 m (X2@5.30)
+PASS  [e2al57-g3-bad] pass O3→O2: speed 6–14 m/s — 6.9 m/s over 10.1 m
+PASS  [e2al57-g3-bad] pass O3→O2: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al57-g3-bad] pass O2→O5: lane open (ball ≥ 0.6 m from every defender) — 0.62 m (X2@6.45)
+PASS  [e2al57-g3-bad] pass O2→O5: speed 6–14 m/s — 12.6 m/s over 6.3 m
+PASS  [e2al57-g3-bad] pass O2→O5: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al57-g3-bad] O5 lays up within 1.5 m of the rim — 0.67 m
+PASS  [e2al57-g3-bad] O5 is open (nearest defender ≥ 1 m) — 1.69 m
+PASS  [e2al57-g3-bad] claim "the middle stayed on the old side: post catch" — nearest defender 1.79 m (≥ 1)
+PASS  [e2al57-g3-good] 5 attackers and 5 defenders — 5 O / 5 X
+PASS  [e2al57-g3-good] every player has a track over the whole play — tracks
+PASS  [e2al57-g3-good] zone 2-1-2: every defender owns a floor area — X1,X2,X3,X4,X5
+PASS  [e2al57-g3-good] top speed ≤ 7.5 m/s (no teleports) — 5.37 m/s (X2@4.54)
+PASS  [e2al57-g3-good] acceleration ≤ 22 m/s² (no jerks) — 20.7 m/s² (O5@3.48)
+PASS  [e2al57-g3-good] no two bodies overlap (≥ 0.5 m centre to centre) — 0.54 m (O5-X5@6.90)
+PASS  [e2al57-g3-good] everyone stays in bounds — ok
+PASS  [e2al57-g3-good] ball horizontal speed ≤ 15 m/s and continuous — 12.1 m/s
+PASS  [e2al57-g3-good] ball always held, in flight or dropping after a make — 0 orphan samples
+PASS  [e2al57-g3-good] pass O2→O1: lane open (ball ≥ 0.6 m from every defender) — 1.29 m (X2@0.65)
+PASS  [e2al57-g3-good] pass O2→O1: speed 6–14 m/s — 7.3 m/s over 5.3 m
+PASS  [e2al57-g3-good] pass O2→O1: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al57-g3-good] pass O1→O3: lane open (ball ≥ 0.6 m from every defender) — 1.17 m (X1@2.50)
+PASS  [e2al57-g3-good] pass O1→O3: speed 6–14 m/s — 7.3 m/s over 5.3 m
+PASS  [e2al57-g3-good] pass O1→O3: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al57-g3-good] pass O3→O2: lane open (ball ≥ 0.6 m from every defender) — 0.94 m (X2@5.30)
+PASS  [e2al57-g3-good] pass O3→O2: speed 6–14 m/s — 6.9 m/s over 10.1 m
+PASS  [e2al57-g3-good] pass O3→O2: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al57-g3-good] O2 shoots from behind the FIBA 3-pt line — 7.41 m from the basket
+PASS  [e2al57-g3-good] shot flight 0.9–1.3 s — 1.05 s
+PASS  [e2al57-m-collapse] 5 attackers and 5 defenders — 5 O / 5 X
+PASS  [e2al57-m-collapse] every player has a track over the whole play — tracks
+PASS  [e2al57-m-collapse] zone 2-1-2: every defender owns a floor area — X1,X2,X3,X4,X5
+PASS  [e2al57-m-collapse] top speed ≤ 7.5 m/s (no teleports) — 4.33 m/s (O1@1.46)
+PASS  [e2al57-m-collapse] acceleration ≤ 22 m/s² (no jerks) — 21.3 m/s² (X2@1.19)
+PASS  [e2al57-m-collapse] no two bodies overlap (≥ 0.5 m centre to centre) — 0.94 m (O1-X2@3.00)
+PASS  [e2al57-m-collapse] everyone stays in bounds — ok
+PASS  [e2al57-m-collapse] ball horizontal speed ≤ 15 m/s and continuous — 6.7 m/s
+PASS  [e2al57-m-collapse] ball always held, in flight or dropping after a make — 0 orphan samples
+PASS  [e2al57-m-collapse] pass O1→O2: lane open (ball ≥ 0.6 m from every defender) — 1.01 m (X2@2.37)
+PASS  [e2al57-m-collapse] pass O1→O2: speed 6–14 m/s — 6.7 m/s over 4.3 m
+PASS  [e2al57-m-collapse] pass O1→O2: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al57-m-collapse] O2 shoots from behind the FIBA 3-pt line — 7.41 m from the basket
+PASS  [e2al57-m-collapse] shot flight 0.9–1.3 s — 1.07 s
+PASS  [e2al57-m-collapse] O2 is open (nearest defender ≥ 1.8 m) — 2.06 m
+PASS  [e2al57-m-collapse] claim "everyone collapsed: open wing three" — nearest defender 3.51 m (≥ 2.4)
+PASS  [e2al57-m-cut] 5 attackers and 5 defenders — 5 O / 5 X
+PASS  [e2al57-m-cut] every player has a track over the whole play — tracks
+PASS  [e2al57-m-cut] zone 2-1-2: every defender owns a floor area — X1,X2,X3,X4,X5
+PASS  [e2al57-m-cut] top speed ≤ 7.5 m/s (no teleports) — 5.62 m/s (O5@1.62)
+PASS  [e2al57-m-cut] acceleration ≤ 22 m/s² (no jerks) — 12.3 m/s² (O5@2.45)
+PASS  [e2al57-m-cut] no two bodies overlap (≥ 0.5 m centre to centre) — 1.04 m (O5-X3@4.25)
+PASS  [e2al57-m-cut] everyone stays in bounds — ok
+PASS  [e2al57-m-cut] ball horizontal speed ≤ 15 m/s and continuous — 12.3 m/s
+PASS  [e2al57-m-cut] ball always held, in flight or dropping after a make — 0 orphan samples
+PASS  [e2al57-m-cut] pass O2→O5: lane open (ball ≥ 0.6 m from every defender) — 0.63 m (X2@2.33)
+PASS  [e2al57-m-cut] pass O2→O5: speed 6–14 m/s — 13.4 m/s over 7.4 m
+PASS  [e2al57-m-cut] pass O2→O5: receiver under control at the catch (≤ 5.5 m/s, lead pass in stride) — 0.05 m/s
+PASS  [e2al57-m-cut] O5 lays up within 1.5 m of the rim — 0.71 m
+PASS  [e2al57-m-cut] O5 is open (nearest defender ≥ 1 m) — 1.35 m
+PASS  [e2al57-m-cut] claim "nobody bodied the baseline cutter" — nearest defender 2.08 m (≥ 1)
+PASS  [e2al57-mid] 5 attackers and 5 defenders — 5 O / 5 X
+PASS  [e2al57-mid] every player has a track over the whole play — tracks
+PASS  [e2al57-mid] zone 2-1-2: every defender owns a floor area — X1,X2,X3,X4,X5
+PASS  [e2al57-mid] top speed ≤ 7.5 m/s (no teleports) — 4.41 m/s (X2@2.07)
+PASS  [e2al57-mid] acceleration ≤ 22 m/s² (no jerks) — 20.1 m/s² (X5@5.38)
+PASS  [e2al57-mid] no two bodies overlap (≥ 0.5 m centre to centre) — 0.94 m (O4-X4@5.83)
+PASS  [e2al57-mid] everyone stays in bounds — ok
+PASS  [e2al57-mid] ball horizontal speed ≤ 15 m/s and continuous — 6.8 m/s
+PASS  [e2al57-mid] ball always held, in flight or dropping after a make — 0 orphan samples
+PASS  [e2al57-mid] pass O1→O2: lane open (ball ≥ 0.6 m from every defender) — 1.06 m (X2@1.67)
+PASS  [e2al57-mid] pass O1→O2: speed 6–14 m/s — 7.3 m/s over 5.3 m
+PASS  [e2al57-mid] pass O1→O2: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al57-mid] pass O2→O4: lane open (ball ≥ 0.6 m from every defender) — 0.92 m (X2@4.58)
+PASS  [e2al57-mid] pass O2→O4: speed 6–14 m/s — 7.6 m/s over 6.0 m
+PASS  [e2al57-mid] pass O2→O4: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al57-pen] 5 attackers and 5 defenders — 5 O / 5 X
+PASS  [e2al57-pen] every player has a track over the whole play — tracks
+PASS  [e2al57-pen] zone 2-1-2: every defender owns a floor area — X1,X2,X3,X4,X5
+PASS  [e2al57-pen] top speed ≤ 7.5 m/s (no teleports) — 4.33 m/s (O1@1.46)
+PASS  [e2al57-pen] acceleration ≤ 22 m/s² (no jerks) — 12.7 m/s² (X2@1.19)
+PASS  [e2al57-pen] no two bodies overlap (≥ 0.5 m centre to centre) — 0.96 m (O1-X5@2.13)
+PASS  [e2al57-pen] everyone stays in bounds — ok
+PASS  [e2al57-pen] ball horizontal speed ≤ 15 m/s and continuous — 6.4 m/s
+PASS  [e2al57-pen] ball always held, in flight or dropping after a make — 0 orphan samples
+PASS  [e2al57-pen] pass O1→O2: lane open (ball ≥ 0.6 m from every defender) — 0.90 m (X2@2.39)
+PASS  [e2al57-pen] pass O1→O2: speed 6–14 m/s — 6.7 m/s over 4.3 m
+PASS  [e2al57-pen] pass O1→O2: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al57-rot] 5 attackers and 5 defenders — 5 O / 5 X
+PASS  [e2al57-rot] every player has a track over the whole play — tracks
+PASS  [e2al57-rot] zone 2-1-2: every defender owns a floor area — X1,X2,X3,X4,X5
+PASS  [e2al57-rot] top speed ≤ 7.5 m/s (no teleports) — 4.41 m/s (X1@6.77)
+PASS  [e2al57-rot] acceleration ≤ 22 m/s² (no jerks) — 12.0 m/s² (X2@4.93)
+PASS  [e2al57-rot] no two bodies overlap (≥ 0.5 m centre to centre) — 0.91 m (O5-X3@7.08)
+PASS  [e2al57-rot] everyone stays in bounds — ok
+PASS  [e2al57-rot] ball horizontal speed ≤ 15 m/s and continuous — 6.5 m/s
+PASS  [e2al57-rot] ball always held, in flight or dropping after a make — 0 orphan samples
+PASS  [e2al57-rot] pass O1→O2: lane open (ball ≥ 0.6 m from every defender) — 1.06 m (X2@1.67)
+PASS  [e2al57-rot] pass O1→O2: speed 6–14 m/s — 7.3 m/s over 5.3 m
+PASS  [e2al57-rot] pass O1→O2: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al57-rot] pass O2→O1: lane open (ball ≥ 0.6 m from every defender) — 1.25 m (X2@3.98)
+PASS  [e2al57-rot] pass O2→O1: speed 6–14 m/s — 7.3 m/s over 5.3 m
+PASS  [e2al57-rot] pass O2→O1: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al57-rot] pass O1→O3: lane open (ball ≥ 0.6 m from every defender) — 1.12 m (X1@6.38)
+PASS  [e2al57-rot] pass O1→O3: speed 6–14 m/s — 7.3 m/s over 5.3 m
+PASS  [e2al57-rot] pass O1→O3: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al57-rot] pass O3→O1: lane open (ball ≥ 0.6 m from every defender) — 0.94 m (X1@8.65)
+PASS  [e2al57-rot] pass O3→O1: speed 6–14 m/s — 7.3 m/s over 5.3 m
+PASS  [e2al57-rot] pass O3→O1: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+
+416/416 generic tactical checks passed
