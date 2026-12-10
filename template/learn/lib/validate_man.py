@@ -62,7 +62,10 @@ def check_man(pl):
             # a defender who has just been hit by a screen is legitimately behind (that is the screen's purpose)
             screened = any(sc.get('hit') and sc['target'] == x and sc.get('contact') is not None
                            and sc['contact'] <= t <= sc['contact'] + 1.8 for sc in meta.get('screens', []))
-            if d > 3.2 and not helpful and not (screened and d < 6.0):
+            # E2AL-060 (additive): two defenders exchanging assignments (learn/lib/scramkit.py log) are in transit
+            moving = any(x in (e['init'], e['small']) and e['t_go'] - 0.1 <= t <= max(e['t_arrive'], e['t_small_arrive']) + 0.4
+                         for e in meta.get('exchange', {}).get('exchanges', []))
+            if d > 3.2 and not helpful and not (screened and d < 6.0) and not moving:
                 bad.append((x, o, t, round(d, 1)))
     ck('defence active (near his man or in help, every second)', not bad, str(bad[:4]))
     return R
