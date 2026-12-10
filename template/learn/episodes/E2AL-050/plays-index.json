@@ -1,0 +1,399 @@
+{
+ "e2al50-align": {
+  "title": "E2AL-050 the Horns alignment",
+  "duration": 8.8,
+  "marks": {
+   "start": 0.0,
+   "bring": 0.0,
+   "horns": 2.6,
+   "end": 8.8
+  }
+ },
+ "e2al50-badspace": {
+  "title": "E2AL-050 poor Horns spacing",
+  "duration": 8.8,
+  "marks": {
+   "start": 0.0,
+   "bring": 0.0,
+   "horns": 2.6,
+   "end": 8.8
+  }
+ },
+ "e2al50-pnr": {
+  "title": "E2AL-050 Horns pick and roll: the helper stays home, hit the roller",
+  "duration": 7.477,
+  "marks": {
+   "start": 0.0,
+   "set": 2.05,
+   "go": 2.2,
+   "screen": 2.05,
+   "screen_hit": 2.22,
+   "ballscreen": 2.05,
+   "drive": 2.2,
+   "show": 2.15,
+   "o4top": 2.5,
+   "roll": 2.65,
+   "home": 3.1,
+   "p_roll": 3.7,
+   "p_roll_c": 4.564,
+   "layup": 5.877,
+   "layup_in": 6.277,
+   "gather": 5.279,
+   "end": 7.477
+  },
+  "side": "right"
+ },
+ "e2al50-pnr-l": {
+  "title": "E2AL-050 Horns pick and roll with the left elbow",
+  "duration": 7.477,
+  "marks": {
+   "start": 0.0,
+   "set": 2.05,
+   "go": 2.2,
+   "screen": 2.05,
+   "screen_hit": 2.22,
+   "ballscreen": 2.05,
+   "drive": 2.2,
+   "show": 2.15,
+   "o4top": 2.5,
+   "roll": 2.65,
+   "home": 3.1,
+   "p_roll": 3.7,
+   "p_roll_c": 4.564,
+   "layup": 5.877,
+   "layup_in": 6.277,
+   "gather": 5.279,
+   "end": 7.477
+  },
+  "side": "left"
+ },
+ "e2al50-tag": {
+  "title": "E2AL-050 Horns pick and roll: the weak corner tags, skip pass",
+  "duration": 8.131,
+  "marks": {
+   "start": 0.0,
+   "set": 2.05,
+   "go": 2.2,
+   "screen": 2.05,
+   "screen_hit": 2.22,
+   "ballscreen": 2.05,
+   "drive": 2.2,
+   "show": 2.15,
+   "o4top": 2.5,
+   "roll": 2.65,
+   "tag": 2.95,
+   "p_skip": 3.65,
+   "p_skip_c": 5.361,
+   "shot": 5.861,
+   "shot_in": 6.931,
+   "end": 8.131
+  }
+ },
+ "e2al50-drop": {
+  "title": "E2AL-050 drop: pull up",
+  "duration": 6.32,
+  "marks": {
+   "start": 0.0,
+   "set": 2.05,
+   "go": 2.2,
+   "screen": 2.05,
+   "screen_hit": 2.22,
+   "ballscreen": 2.05,
+   "drive": 2.2,
+   "o4top": 2.5,
+   "roll": 2.65,
+   "shot": 4.2,
+   "shot_in": 5.12,
+   "end": 6.32
+  }
+ },
+ "e2al50-rollpop": {
+  "title": "E2AL-050 roll and pop: the pop defender helps, the shooter is open",
+  "duration": 7.638,
+  "marks": {
+   "start": 0.0,
+   "set": 2.05,
+   "go": 2.2,
+   "screen": 2.05,
+   "screen_hit": 2.22,
+   "ballscreen": 2.05,
+   "drive": 2.2,
+   "show": 2.15,
+   "roll": 2.65,
+   "pop": 2.55,
+   "help": 2.75,
+   "p_pop": 3.65,
+   "p_pop_c": 4.868,
+   "shot": 5.368,
+   "shot_in": 6.438,
+   "end": 7.638
+  }
+ },
+ "e2al50-rollpop2": {
+  "title": "E2AL-050 roll and pop: he stays home, the roller is open",
+  "duration": 7.477,
+  "marks": {
+   "start": 0.0,
+   "set": 2.05,
+   "go": 2.2,
+   "screen": 2.05,
+   "screen_hit": 2.22,
+   "ballscreen": 2.05,
+   "drive": 2.2,
+   "show": 2.15,
+   "roll": 2.65,
+   "pop": 2.55,
+   "p_roll": 3.7,
+   "p_roll_c": 4.564,
+   "layup": 5.877,
+   "layup_in": 6.277,
+   "gather": 5.279,
+   "end": 7.477
+  }
+ },
+ "e2al50-bd": {
+  "title": "E2AL-050 elbow entry: the wing is denied, backdoor",
+  "duration": 7.632,
+  "marks": {
+   "start": 0.0,
+   "p_entry": 1.5,
+   "p_entry_c": 2.126,
+   "elbow_entry": 1.5,
+   "cut": 3.738,
+   "p_bd": 4.48,
+   "p_bd_c": 5.114,
+   "layup": 6.032,
+   "layup_in": 6.432,
+   "gather": 5.434,
+   "end": 7.632
+  }
+ },
+ "e2al50-dho": {
+  "title": "E2AL-050 elbow entry into the handoff, drive, kick, extra pass",
+  "duration": 11.134,
+  "marks": {
+   "start": 0.0,
+   "p_entry": 1.4,
+   "p_entry_c": 2.02,
+   "elbow_entry": 1.4,
+   "bring": 2.42,
+   "ho": 4.02,
+   "ho_c": 4.24,
+   "dho": 4.02,
+   "drive": 4.54,
+   "help": 4.97,
+   "p_kick": 6.52,
+   "p_kick_c": 7.294,
+   "p_extra": 7.744,
+   "p_extra_c": 8.364,
+   "shot": 8.864,
+   "shot_in": 9.934,
+   "dhoscreen": 4.04,
+   "dhoscreen_hit": 4.46,
+   "end": 11.134
+  }
+ },
+ "e2al50-split": {
+  "title": "E2AL-050 elbow entry: split, screen away and cut",
+  "duration": 9.257,
+  "marks": {
+   "start": 0.0,
+   "p_entry": 1.4,
+   "p_entry_c": 2.02,
+   "elbow_entry": 1.4,
+   "screen away": 4.237,
+   "screen away_hit": 4.787,
+   "pop": 4.387,
+   "p_top": 5.737,
+   "p_top_c": 6.487,
+   "cut": 5.687,
+   "shot": 6.987,
+   "shot_in": 8.057,
+   "end": 9.257
+  }
+ },
+ "e2al50-hilo": {
+  "title": "E2AL-050 elbow entry: high to low",
+  "duration": 7.202,
+  "marks": {
+   "start": 0.0,
+   "p_entry": 1.4,
+   "p_entry_c": 2.02,
+   "elbow_entry": 1.4,
+   "seal": 2.62,
+   "p_hilo": 3.22,
+   "p_hilo_c": 4.234,
+   "layup": 5.602,
+   "layup_in": 6.002,
+   "gather": 5.004,
+   "end": 7.202
+  }
+ },
+ "e2al50-spain": {
+  "title": "E2AL-050 Horns into Spain: the big is caught, the roller is free",
+  "duration": 7.896,
+  "marks": {
+   "start": 0.0,
+   "set": 2.05,
+   "go": 2.2,
+   "screen": 2.05,
+   "screen_hit": 2.22,
+   "ballscreen": 2.05,
+   "drive": 2.2,
+   "roll": 2.65,
+   "spain": 3.459,
+   "spain_hit": 3.809,
+   "pop": 4.309,
+   "p_roll": 4.259,
+   "p_roll_c": 4.981,
+   "layup": 6.296,
+   "layup_in": 6.696,
+   "gather": 5.698,
+   "end": 7.896
+  }
+ },
+ "e2al50-spainpop": {
+  "title": "E2AL-050 Horns into Spain: the helper tags the roll, the pop is open",
+  "duration": 8.944,
+  "marks": {
+   "start": 0.0,
+   "set": 2.05,
+   "go": 2.2,
+   "screen": 2.05,
+   "screen_hit": 2.22,
+   "ballscreen": 2.05,
+   "drive": 2.2,
+   "roll": 2.65,
+   "spain": 3.459,
+   "spain_hit": 3.809,
+   "pop": 4.309,
+   "help": 3.709,
+   "p_pop": 5.697,
+   "p_pop_c": 6.174,
+   "shot": 6.674,
+   "shot_in": 7.744,
+   "end": 8.944
+  }
+ },
+ "e2al50-keep": {
+  "title": "E2AL-050 handoff counter: fake it, keep it, drive the gap",
+  "duration": 9.706,
+  "marks": {
+   "start": 0.0,
+   "p_entry": 1.4,
+   "p_entry_c": 2.02,
+   "elbow_entry": 1.4,
+   "bring": 2.42,
+   "jump": 3.57,
+   "fake": 4.02,
+   "drive": 4.34,
+   "layup": 8.106,
+   "layup_in": 8.506,
+   "gather": 7.508,
+   "end": 9.706
+  }
+ },
+ "e2al50-dhobd": {
+  "title": "E2AL-050 handoff counter: the defender overplays, backdoor",
+  "duration": 7.714,
+  "marks": {
+   "start": 0.0,
+   "p_entry": 1.4,
+   "p_entry_c": 2.02,
+   "elbow_entry": 1.4,
+   "bring": 2.42,
+   "overplay": 2.92,
+   "cut": 3.84,
+   "p_bd": 4.442,
+   "p_bd_c": 5.196,
+   "layup": 6.114,
+   "layup_in": 6.514,
+   "gather": 5.516,
+   "end": 7.714
+  }
+ },
+ "e2al50-slip": {
+  "title": "E2AL-050 handoff counter: the big defender jumps out, slip",
+  "duration": 9.828,
+  "marks": {
+   "start": 0.0,
+   "p_entry": 1.4,
+   "p_entry_c": 2.02,
+   "elbow_entry": 1.4,
+   "bring": 2.42,
+   "ho": 4.02,
+   "ho_c": 4.24,
+   "jump": 3.92,
+   "slip": 4.47,
+   "p_slip": 5.284,
+   "p_slip_c": 5.962,
+   "layup": 8.228,
+   "layup_in": 8.628,
+   "gather": 7.63,
+   "dhoscreen": 4.04,
+   "end": 9.828
+  }
+ },
+ "e2al50-dhopnr": {
+  "title": "E2AL-050 handoff into a second pick and roll",
+  "duration": 11.064,
+  "marks": {
+   "start": 0.0,
+   "p_entry": 1.4,
+   "p_entry_c": 2.02,
+   "elbow_entry": 1.4,
+   "bring": 2.42,
+   "ho": 4.02,
+   "ho_c": 4.24,
+   "contained": 4.92,
+   "second screen": 5.669,
+   "second screen_hit": 5.989,
+   "screen2": 5.669,
+   "drive2": 5.919,
+   "p_roll2": 7.537,
+   "p_roll2_c": 8.151,
+   "layup": 9.464,
+   "layup_in": 9.864,
+   "gather": 8.866,
+   "dhoscreen": 4.04,
+   "end": 11.064
+  }
+ },
+ "e2al50-flare": {
+  "title": "E2AL-050 Horns flare: skip pass, open three",
+  "duration": 7.306,
+  "marks": {
+   "start": 0.0,
+   "p_entry": 1.4,
+   "p_entry_c": 2.02,
+   "elbow_entry": 1.4,
+   "flare": 2.486,
+   "flare_hit": 2.986,
+   "p_skip": 3.317,
+   "p_skip_c": 4.536,
+   "shot": 5.036,
+   "shot_in": 6.106,
+   "end": 7.306
+  }
+ },
+ "e2al50-flareslip": {
+  "title": "E2AL-050 Horns flare: taken away, the screener slips",
+  "duration": 8.865,
+  "marks": {
+   "start": 0.0,
+   "p_entry": 1.4,
+   "p_entry_c": 2.02,
+   "elbow_entry": 1.4,
+   "flare": 2.486,
+   "flare_hit": 2.986,
+   "jump": 2.736,
+   "slip": 3.736,
+   "p_slip": 4.688,
+   "p_slip_c": 5.274,
+   "layup": 7.265,
+   "layup_in": 7.665,
+   "gather": 6.667,
+   "end": 8.865
+  }
+ }
+}
