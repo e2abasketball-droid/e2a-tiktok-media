@@ -21,9 +21,12 @@ OUT = os.path.join(T, 'public/e2al044/voice.wav')
 LEAD = 4.0          # intro card before the first word
 TAIL = 4.0          # end card after "More than a game."
 # extra silence (s) AFTER script line index k (see script.json): the picture keeps playing while the narrator waits
-PAUSES = {0: 0.6, 1: 1.7, 2: 5.0, 3: 0.6, 4: 0.6, 5: 0.6, 6: 1.0, 7: 1.7, 8: 0.6, 9: 0.6, 10: 0.6, 11: 0.6, 12: 1.7, 13: 0.6, 14: 1.0, 15: 0.6, 16: 0.6, 17: 0.6, 18: 1.7, 19: 0.6, 20: 1.0, 21: 0.6, 22: 0.6, 23: 1.7, 24: 0.6, 25: 1.0, 26: 0.6, 27: 0.6, 28: 1.7, 29: 0.6, 30: 1.0, 31: 0.6, 32: 0.6, 33: 1.7, 34: 0.6, 35: 1.0, 36: 1.0, 37: 0.6, 38: 1.7, 39: 0.6, 40: 1.0, 41: 1.0, 42: 1.0, 43: 1.0, 44: 1.7, 45: 1.1, 46: 1.1, 47: 1.1, 48: 1.1, 49: 1.1, 50: 1.1, 51: 1.1, 52: 1.1, 53: 1.1, 54: 1.1, 55: 1.1, 56: 1.1, 57: 1.1, 58: 1.1, 59: 0.6, 60: 1.0, 61: 1.0, 62: 1.0, 63: 1.0, 64: 1.7, 65: 0.6, 66: 10.5, 67: 10.5, 68: 11.5, 69: 11.5, 70: 0.8}
+PAUSES = {0: 0.6, 1: 1.7, 2: 5.0, 3: 0.6, 4: 0.6, 5: 0.6, 6: 1.0, 7: 1.7, 8: 0.6, 9: 0.6, 10: 0.6, 11: 0.6, 12: 1.7, 13: 0.6, 14: 1.0, 15: 0.6, 16: 0.6, 17: 0.6, 18: 1.7, 19: 0.6, 20: 1.0, 21: 0.6, 22: 0.6, 23: 1.7, 24: 0.6, 25: 1.0, 26: 0.6, 27: 0.6, 28: 1.7, 29: 0.6, 30: 1.0, 31: 0.6, 32: 0.6, 33: 1.7, 34: 0.6, 35: 1.0, 36: 1.0, 37: 0.6, 38: 1.7, 39: 0.6, 40: 1.0, 41: 1.0, 42: 1.0, 43: 1.0, 44: 1.7, 45: 1.1, 46: 1.1, 47: 1.1, 48: 1.1, 49: 1.1, 50: 1.1, 51: 1.1, 52: 1.1, 53: 1.1, 54: 1.1, 55: 1.1, 56: 1.1, 57: 1.1, 58: 1.7, 59: 0.6, 60: 1.0, 61: 1.0, 62: 1.0, 63: 1.0, 64: 1.7, 65: 0.6, 66: 10.5, 67: 10.5, 68: 11.5, 69: 11.5, 70: 0.8}
 # extra silence INSIDE a line, after the given word (sentence end)
-MID = {(70, 'early.'): 0.5, (70, 'Talk.'): 0.5, (70, 'know.'): 0.5, (70, 'shooters,'): 0.3}
+# Scribe placed 'So,' (line 59) early: the nearest measured silence was inside line 59, so the chapter break is forced
+# at the real 'front.' / 'So,' silence (raw take seconds, checked by RMS: < -60 dB)
+CUT_AT = {(58, -1): 229.98}
+MID = {(59, 'So,'): 0.3, (70, 'early.'): 0.5, (70, 'Talk.'): 0.5, (70, 'know.'): 0.5, (70, 'shooters,'): 0.3}
 norm = lambda s: re.sub('[^a-z0-9]', '', s.lower())
 
 
@@ -71,6 +74,10 @@ def main():
         bounds.append((k, j, p))
     for k, j, pause in sorted(bounds, key=lambda b: (b[0], b[1] if b[1] >= 0 else 999)):
         e, s = (L[k][-1]['e'], L[k + 1][0]['s']) if j < 0 else (L[k][j]['e'], L[k][j + 1]['s'])
+        if (k, j) in CUT_AT:
+            c = CUT_AT[(k, j)]
+            cuts.append({'after_line': k, 'after_word': None if j < 0 else L[k][j]['w'], 'silence': [c, c], 'cut': c, 'pause': pause, 'forced': True})
+            continue
         cand = [(a, b) for a, b in sil if b > e - 0.45 and a < s + 0.45 and b - a >= 0.22]
         if not cand:
             # inside a line the narrator sometimes breathes shorter: accept a measured silence >= 0.1 s (cut level is
