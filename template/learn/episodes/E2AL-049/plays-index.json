@@ -1,0 +1,413 @@
+{
+ "e2al49-c1-recog": {
+  "title": "E2AL-049 the easy first pass, then straight up the sideline into the trap",
+  "duration": 7.978,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.644,
+   "catch": 1.644,
+   "allowed": 0.9,
+   "sideline": 2.094,
+   "trap_coming": 4.478,
+   "trap": 5.278,
+   "closely": 5.878,
+   "end": 7.978
+  },
+  "mistake": "dribble-into-trap"
+ },
+ "e2al49-c2-align": {
+  "title": "E2AL-049 organization: back support, two receivers high and wide, the middle, one deep",
+  "duration": 5.0,
+  "marks": {
+   "start": 0.0,
+   "end": 5.0
+  }
+ },
+ "e2al49-c3-swing": {
+  "title": "E2AL-049 move the first defender: back to the trailer, across, he must run",
+  "duration": 7.83,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.644,
+   "catch": 1.644,
+   "back": 2.644,
+   "back_c": 3.222,
+   "across": 4.222,
+   "across_c": 5.03,
+   "run": 4.272,
+   "attack": 5.43,
+   "end": 7.83
+  }
+ },
+ "e2al49-c3-drive": {
+  "title": "E2AL-049 attack the front defender toward the middle: he commits, the other side opens",
+  "duration": 6.034,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.644,
+   "catch": 1.644,
+   "drive": 2.094,
+   "commit": 2.794,
+   "other": 3.444,
+   "other_c": 4.597,
+   "end": 6.034
+  }
+ },
+ "e2al49-c4-seam": {
+  "title": "E2AL-049 between the lines: from behind a defender into the seam, scan, catch, face",
+  "duration": 7.172,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.644,
+   "catch": 1.644,
+   "hidden": 1.844,
+   "scan": 1.894,
+   "seam": 2.444,
+   "hands": 3.597,
+   "seam_pass": 3.897,
+   "seam_pass_c": 4.659,
+   "face": 5.059,
+   "end": 7.172
+  }
+ },
+ "e2al49-m-behind": {
+  "title": "E2AL-049 mistake: standing straight behind the middle defender, the pass is intercepted",
+  "duration": 5.244,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.644,
+   "catch": 1.644,
+   "hidden": 1.844,
+   "steal": 3.044,
+   "steal_c": 3.96,
+   "end": 5.244
+  },
+  "mistake": "behind"
+ },
+ "e2al49-c5-early": {
+  "title": "E2AL-049 sideline: pass early to the central support before the trap closes",
+  "duration": 7.878,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.644,
+   "catch": 1.644,
+   "sideline": 2.094,
+   "trap_coming": 2.694,
+   "early": 3.848,
+   "early_c": 4.399,
+   "weak": 5.399,
+   "weak_c": 6.355,
+   "end": 7.878
+  }
+ },
+ "e2al49-c5-back": {
+  "title": "E2AL-049 keep a pass back: retreat dribble, back to the trailer, reverse the ball",
+  "duration": 7.853,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.644,
+   "catch": 1.644,
+   "sideline": 2.094,
+   "trap_coming": 2.594,
+   "retreat": 3.308,
+   "back": 4.238,
+   "back_c": 4.732,
+   "across": 5.732,
+   "across_c": 6.653,
+   "reversed": 6.653,
+   "end": 7.853
+  }
+ },
+ "e2al49-c6-weak": {
+  "title": "E2AL-049 the weak side: back, across, attack forward right away",
+  "duration": 10.182,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.644,
+   "catch": 1.644,
+   "sideline": 2.094,
+   "shift": 2.594,
+   "back": 3.268,
+   "back_c": 3.889,
+   "across": 4.889,
+   "across_c": 5.778,
+   "attack": 6.028,
+   "ahead": 8.113,
+   "ahead_c": 8.982,
+   "beat": 8.982,
+   "end": 10.182
+  }
+ },
+ "e2al49-c6-diag": {
+  "title": "E2AL-049 diagonal pass: only when the lane is clear",
+  "duration": 8.709,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.644,
+   "catch": 1.644,
+   "up": 2.044,
+   "shift": 2.844,
+   "diagonal": 3.944,
+   "diagonal_c": 5.387,
+   "attack": 5.687,
+   "beat": 7.509,
+   "end": 8.709
+  }
+ },
+ "e2al49-c6-onemore": {
+  "title": "E2AL-049 the middle defender can step in: one more pass",
+  "duration": 8.845,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.644,
+   "catch": 1.644,
+   "up": 2.044,
+   "shift": 2.844,
+   "closed": 3.644,
+   "onemore": 3.944,
+   "onemore_c": 4.507,
+   "weak": 5.507,
+   "weak_c": 6.58,
+   "beat": 6.58,
+   "end": 8.845
+  }
+ },
+ "e2al49-m-diag": {
+  "title": "E2AL-049 mistake: forcing the diagonal pass, the middle defender intercepts",
+  "duration": 6.144,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.644,
+   "catch": 1.644,
+   "up": 2.044,
+   "shift": 2.844,
+   "steal": 3.944,
+   "steal_c": 4.894,
+   "end": 6.144
+  },
+  "mistake": "forced-diagonal"
+ },
+ "e2al49-c7-trapped": {
+  "title": "E2AL-049 escaping a completed trap: pivot, ball high, three windows, over to the middle",
+  "duration": 10.763,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.644,
+   "catch": 1.644,
+   "sideline": 2.094,
+   "trap_coming": 4.478,
+   "trap": 5.278,
+   "closed": 5.578,
+   "windows": 5.878,
+   "pivot": 5.878,
+   "over": 6.778,
+   "over_c": 7.5,
+   "forward": 8.5,
+   "forward_c": 9.563,
+   "beat": 9.563,
+   "end": 10.763
+  }
+ },
+ "e2al49-m-passive": {
+  "title": "E2AL-049 mistake: passive teammates, no window, the pass out is intercepted",
+  "duration": 9.978,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.644,
+   "catch": 1.644,
+   "sideline": 2.094,
+   "trap_coming": 4.478,
+   "trap": 5.278,
+   "closed": 5.578,
+   "frozen": 6.178,
+   "steal": 7.778,
+   "steal_c": 8.678,
+   "end": 9.978
+  },
+  "mistake": "passive"
+ },
+ "e2al49-c8-numbers": {
+  "title": "E2AL-049 behind the middle line: catch in the middle, face up, forward, 3 v 2, 2 v 1, layup",
+  "duration": 15.809,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.644,
+   "catch": 1.644,
+   "sideline": 2.094,
+   "middle": 4.066,
+   "middle_c": 4.634,
+   "face": 4.934,
+   "forward": 5.634,
+   "forward_c": 6.849,
+   "behind": 6.849,
+   "beat": 6.849,
+   "attack": 7.149,
+   "three_two": 9.159,
+   "three_two_c": 9.993,
+   "commit": 11.318,
+   "two_one": 12.378,
+   "two_one_c": 13.011,
+   "layup": 14.209,
+   "layup_in": 14.609,
+   "gather": 13.611,
+   "end": 15.809
+  }
+ },
+ "e2al49-c9-entry": {
+  "title": "E2AL-049 half-court entry: cross under control, no numbers, set up the offense",
+  "duration": 18.439,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.644,
+   "catch": 1.644,
+   "back": 2.644,
+   "back_c": 3.222,
+   "across": 4.222,
+   "across_c": 5.066,
+   "cross": 5.466,
+   "centre": 7.966,
+   "zone131": 5.766,
+   "broken": 5.766,
+   "halfcourt": 10.095,
+   "end": 18.439
+  }
+ },
+ "e2al49-m-outside": {
+  "title": "E2AL-049 mistake: nobody in the middle, everybody outside the press",
+  "duration": 7.432,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.652,
+   "catch": 1.652,
+   "sideline": 2.102,
+   "trap_coming": 4.532,
+   "trap": 5.332,
+   "end": 7.432
+  },
+  "mistake": "no-middle"
+ },
+ "e2al49-m-long": {
+  "title": "E2AL-049 mistake: ignoring the safety, the long pass over the top is his steal",
+  "duration": 5.244,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.644,
+   "catch": 1.644,
+   "steal": 2.644,
+   "steal_c": 4.044,
+   "end": 5.244
+  },
+  "mistake": "forced-long"
+ },
+ "e2al49-m-rush": {
+  "title": "E2AL-049 mistake: rushed contested shot right after breaking the press",
+  "duration": 12.037,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.644,
+   "catch": 1.644,
+   "sideline": 2.094,
+   "middle": 4.066,
+   "middle_c": 4.634,
+   "broken": 4.066,
+   "shot": 9.767,
+   "shot_in": 10.837,
+   "end": 12.037
+  },
+  "mistake": "rushed-shot"
+ },
+ "e2al49-p1": {
+  "title": "E2AL-049 possession 1: swing, seam catch, face up, forward, 3 v 2, layup",
+  "duration": 17.936,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.644,
+   "catch": 1.644,
+   "back": 2.644,
+   "back_c": 3.222,
+   "across": 4.222,
+   "across_c": 5.03,
+   "seam": 6.03,
+   "seam_c": 6.679,
+   "forward": 7.679,
+   "forward_c": 9.101,
+   "beat": 9.101,
+   "attack": 9.401,
+   "three_two": 12.18,
+   "three_two_c": 13.188,
+   "commit": 13.438,
+   "two_one": 14.498,
+   "two_one_c": 15.131,
+   "layup": 16.336,
+   "layup_in": 16.736,
+   "gather": 15.738,
+   "end": 17.936
+  }
+ },
+ "e2al49-p2": {
+  "title": "E2AL-049 possession 2: back before the trap, across, the press is late, cross under control",
+  "duration": 17.573,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.644,
+   "catch": 1.644,
+   "sideline": 2.094,
+   "trap_coming": 2.794,
+   "back": 3.907,
+   "back_c": 4.53,
+   "across": 5.53,
+   "across_c": 6.457,
+   "late": 6.857,
+   "cross": 6.707,
+   "zone131": 7.307,
+   "broken": 7.307,
+   "halfcourt": 11.519,
+   "end": 17.573
+  }
+ },
+ "e2al49-p3": {
+  "title": "E2AL-049 possession 3: trap closes, three windows, over to the middle, forward, no numbers, set up",
+  "duration": 19.69,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.644,
+   "catch": 1.644,
+   "sideline": 2.094,
+   "trap_coming": 4.478,
+   "trap": 5.278,
+   "closed": 5.578,
+   "pivot": 5.878,
+   "over": 6.778,
+   "over_c": 7.5,
+   "forward": 8.5,
+   "forward_c": 9.532,
+   "zone131": 8.7,
+   "broken": 8.7,
+   "cross": 9.882,
+   "halfcourt": 12.505,
+   "setup": 12.805,
+   "end": 19.69
+  }
+ }
+}
