@@ -21,6 +21,8 @@ import {FocusVignette, FreezeFrame, KineticTitle, Logo, OfferCounter, PinLabel, 
 import {Flash} from '../pro/fx';
 import {ClockDuel, Count3, FoulTrack, LeagueTag, VsTitle} from './leagues';
 import {ArcKey, BroadcastScoreboard, LeagueLogo} from './broadcast';
+import {Blueprint, ChoiceCards, LabTable} from './tripleimpact';
+import type {BlueprintItem, ChoiceItem, LabTableItem} from './tripleimpact';
 import type {SbTeam} from './broadcast';
 import type {League} from './leagues';
 import {countedSteps} from './overlays3d';
@@ -67,7 +69,9 @@ type ScreenItem = Timed & ({type: 'title'; lines: string[]; y?: number; size?: n
   | {type: 'scoreboard'; league: League; logo?: string | null; teams?: [SbTeam, SbTeam] | null; period: string; clock: string; shot?: number | null; run?: Anchor | null; highlight?: Anchor | null; dim?: Anchor | null; y?: number; width?: number; plate?: string}
   | {type: 'leagueLogo'; league: League; src?: string | null; y: number; h?: number; w?: number; delay?: number; align?: 'left' | 'center'; plate?: string; variant?: 'card' | 'tab'; dock?: 'above' | 'below'}
   /** V3 2026-11-24: one key for two coloured lines (league, colour, value) */
-  | {type: 'arcKey'; rows: {league: League; color: string; value: string}[]; y?: number});
+  | {type: 'arcKey'; rows: {league: League; color: string; value: string}[]; y?: number}
+  /** 2026-12-10 Triple Impact (opt-in, tripleimpact.tsx): decision cards, blueprint look, comparison lab table */
+  | ChoiceItem | BlueprintItem | LabTableItem);
 /** 2026-11-22 (Chicago V3 split screen): a SECOND live 3D view stacked under the shot's own view (same clock, own play,
  *  remap, camera and world graphics). The shot's view takes the top `ratio` of the frame. Shots without `split` are
  *  rendered exactly as before. */
@@ -626,6 +630,14 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
           }
           case 'leagueLogo':
             return <LeagueLogo key={i} league={s.league} src={s.src} age={s.age} dur={s.dur} y={s.y} h={s.h} w={s.w} delay={s.delay} align={s.align} plate={s.plate} variant={s.variant} dock={s.dock} />;
+          case 'choice': {
+            const pa = (s as ChoiceItem).pickAt;
+            return <ChoiceCards key={i} s={{...(s as ChoiceItem), pickAt: pa == null ? undefined : toLocal(pa) - (lt - s.age)}} age={s.age} dur={s.dur} />;
+          }
+          case 'blueprint':
+            return <Blueprint key={i} s={s as BlueprintItem} age={s.age} dur={s.dur} />;
+          case 'labTable':
+            return <LabTable key={i} s={s as LabTableItem} age={s.age} dur={s.dur} />;
           case 'arcKey':
             return <ArcKey key={i} rows={s.rows} age={s.age} dur={s.dur} y={s.y} />;
           case 'flash':
