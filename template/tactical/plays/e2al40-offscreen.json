@@ -6013,7 +6013,8 @@
    "make": false,
    "hit": 0.15,
    "hitLat": 0.0,
-   "three": true
+   "three": true,
+   "contested": true
   }
  ],
  "actions": {
