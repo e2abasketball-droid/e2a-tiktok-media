@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """E2AL-056 narration fit (audio-first). ONE Nathaniel take (9rR45HW0vcBmpCbkc4m9, eleven_v4, one generation, no voice
-settings, tags per line; TAKE_IDS_PENDING). Never regenerate. Word timings: Scribe (0 cr) on the take.
+settings, tags per line; Nathaniel eleven_v4 ONE take 2,499.5 cr, 298.16 s: flow zfqEDOY8ls3OqzZNqVMN node dPoFvU9YLhfkc7gt2D0K session Ui2oyVOD9OQvIKXhxqnL gen ujHAHMRHkmeFoVqlEybd. Scribe 0 cr node 3AF2CzXLC68WBs2jEgi8 session pd5Pp7KyA5bphMSFzlFq gen c9DUuopGBqdoJFhYUo2x (787/787 words, no repeats). NEVER regenerate.). Never regenerate. Word timings: Scribe (0 cr) on the take.
 
 No time-stretch, no pitch change, no line-by-line re-join. The take stays one file; the ONLY edit is inserting silence
 (teaching pauses) at line boundaries, and each cut point is the quietest 20 ms INSIDE a silence that ffmpeg silencedetect
@@ -17,12 +17,15 @@ T = os.path.dirname(os.path.dirname(os.path.dirname(D)))
 SR = 48000
 RAW = os.path.join(T, 'public/e2al056/take-raw.mp3')
 OUT = os.path.join(T, 'public/e2al056/voice.wav')
-LEAD = 4.0          # intro card before the first word
+LEAD = 3.5          # intro card before the first word
 TAIL = 4.0          # end card after "More than a game."
 # extra silence (s) AFTER script line index k (see script.json): the picture keeps playing while the narrator waits
 PAUSES = {0: 0.5, 1: 1.0, 2: 0.8, 3: 1.2, 4: 1.4, 5: 1.4, 6: 1.3, 7: 1.2, 8: 1.2, 9: 1.1, 10: 1.3, 11: 1.2, 12: 1.2, 13: 1.4, 14: 1.3, 15: 1.6, 16: 1.6, 17: 1.2, 18: 1.4, 19: 1.2, 20: 1.3, 21: 1.8, 22: 1.2, 23: 1.3, 24: 1.4, 25: 1.3, 26: 2.0, 27: 1.2, 28: 1.4, 29: 1.3, 30: 1.3, 31: 1.9, 32: 1.2, 33: 1.3, 34: 1.4, 35: 1.6, 36: 1.6, 37: 1.2, 38: 1.8, 39: 1.4, 40: 1.6, 41: 1.4, 42: 0.8, 43: 2.2, 44: 2.2, 45: 2.4, 46: 2.4, 47: 0.6, 48: 0.9, 49: 0.9, 50: 0.9, 51: 0.9, 52: 0.9, 53: 1.4, 54: 1.3, 55: 1.1, 56: 1.3, 57: 1.1, 58: 1.3, 59: 1.1, 60: 1.3, 61: 1.1, 62: 1.3, 63: 1.1, 64: 1.3, 65: 1.1, 66: 1.3, 67: 1.4, 68: 0.5, 69: 6.5, 70: 6.5, 71: 6.5, 72: 7.0, 73: 0.62}
+# brief 4-6 min: teaching pauses scaled to 40% (min 0.3 s), game possessions 4.0-4.5 s (game speed + replay)
+PAUSES = {k: (v if k in (69, 70, 71, 72) else max(0.3, round(v * 0.4, 2))) for k, v in PAUSES.items()}
+PAUSES.update({69: 4.0, 70: 4.0, 71: 4.0, 72: 4.5})
 # extra silence INSIDE a line, after the given word (sentence end)
-MID = {(73, 'early.'): 0.5, (73, 'exchange.'): 0.5, (73, 'fake.'): 0.5}
+MID = {(73, 'early.'): 0.35, (73, 'exchange.'): 0.35, (73, 'fake.'): 0.35}
 norm = lambda s: re.sub('[^a-z0-9]', '', s.lower())
 
 
