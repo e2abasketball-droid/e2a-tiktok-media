@@ -1,0 +1,865 @@
+{
+ "id": "e2a_zone212def",
+ "version": "V1",
+ "brief": "owner master brief 2026-11-30 19:23Z",
+ "play": "tactical/plays/zone212def.json",
+ "events": {
+  "O1_PASS_RELEASE": 4.0,
+  "O2_CATCH": 4.65,
+  "O2_PASS_RELEASE": 6.4,
+  "O4_CATCH": 7.0,
+  "O4_PASS_RELEASE": 9.0,
+  "O2_CATCH_2": 9.6,
+  "O2_PASS_RELEASE_2": 12.3,
+  "O1_CATCH": 12.85,
+  "O1_PASS_RELEASE_2": 14.1,
+  "O3_CATCH": 14.8,
+  "O3_SHOT_RELEASE": 15.75,
+  "O3_MISS": 16.85,
+  "X4_REBOUND_SECURED": 17.65,
+  "O3_HIGH_POST_FLASH": 9.4,
+  "O3_AT_HIGH_POST": 11.36,
+  "O5_BASELINE_CUT": 6.3
+ },
+ "marks": {
+  "start": 0.0,
+  "set": 0.0,
+  "gather": 3.72,
+  "p1": 4.0,
+  "c1": 4.65,
+  "wing": 5.550000000000001,
+  "p2": 6.4,
+  "c2": 7.0,
+  "corner": 7.8,
+  "cut": 7.699999999999999,
+  "p3": 9.0,
+  "c3": 9.6,
+  "flash": 11.36,
+  "p4": 12.3,
+  "c4": 12.85,
+  "top": 13.45,
+  "p5": 14.1,
+  "c5": 14.8,
+  "closeout": 15.22,
+  "shot": 15.75,
+  "rim": 16.85,
+  "box": 17.4,
+  "rebound": 17.65,
+  "end": 19.15
+ },
+ "calls": [
+  {
+   "t": 4.8,
+   "who": "X2",
+   "word": "BALL!",
+   "why": "X2 is on the catch: he has the ball"
+  },
+  {
+   "t": 7.7,
+   "who": "X4",
+   "word": "CUTTER!",
+   "why": "O5 cuts along the baseline in front of X4"
+  },
+  {
+   "t": 14.9,
+   "who": "X5",
+   "word": "HELP!",
+   "why": "ball on the left wing: X5 is the helper at the rim"
+  },
+  {
+   "t": 15.77,
+   "who": "X1",
+   "word": "SHOT!",
+   "why": "the shot leaves O3's hands"
+  }
+ ],
+ "states": {
+  "X2": [
+   {
+    "state": "ZONE_HOLD",
+    "from": 0.0,
+    "to": 4.15,
+    "trigger": "time",
+    "trigger_t": 0.0,
+    "reason": "two up: right elbow-extended, holds his spot while O1 dribbles"
+   },
+   {
+    "state": "CLOSEOUT",
+    "from": 4.15,
+    "to": 5.1,
+    "trigger": "O1_PASS_RELEASE",
+    "trigger_t": 4.0,
+    "reason": "ball to HIS wing: contains O2 (BALL!)"
+   },
+   {
+    "state": "BALL_TRACK",
+    "from": 5.1,
+    "to": 6.58,
+    "trigger": "O2_CATCH",
+    "trigger_t": 4.65,
+    "reason": "on the ball, under control"
+   },
+   {
+    "state": "HELP_POSITION",
+    "from": 6.58,
+    "to": 9.15,
+    "trigger": "O2_PASS_RELEASE",
+    "trigger_t": 6.4,
+    "reason": "ball to the corner: sinks to the elbow, return lane"
+   },
+   {
+    "state": "CLOSEOUT",
+    "from": 9.15,
+    "to": 10.0,
+    "trigger": "O4_PASS_RELEASE",
+    "trigger_t": 9.0,
+    "reason": "ball back out: controlled closeout to the wing"
+   },
+   {
+    "state": "BALL_TRACK",
+    "from": 10.0,
+    "to": 12.45,
+    "trigger": "O2_CATCH_2",
+    "trigger_t": 9.6,
+    "reason": "on the ball"
+   },
+   {
+    "state": "CLOSEOUT",
+    "from": 12.45,
+    "to": 14.28,
+    "trigger": "O2_PASS_RELEASE_2",
+    "trigger_t": 12.3,
+    "reason": "ball to the top: steps out to O1"
+   },
+   {
+    "state": "PASS_ANTICIPATION",
+    "from": 14.28,
+    "to": 15.99,
+    "trigger": "O1_PASS_RELEASE_2",
+    "trigger_t": 14.1,
+    "reason": "skip to the left: drops to the middle lane"
+   },
+   {
+    "state": "BOX_OUT",
+    "from": 15.99,
+    "to": 19.15,
+    "trigger": "O3_SHOT_RELEASE",
+    "trigger_t": 15.75,
+    "reason": "finds O2 crashing from the right wing"
+   }
+  ],
+  "X1": [
+   {
+    "state": "ZONE_HOLD",
+    "from": 0.0,
+    "to": 4.18,
+    "trigger": "time",
+    "trigger_t": 0.0,
+    "reason": "two up: left elbow-extended"
+   },
+   {
+    "state": "HELP_POSITION",
+    "from": 4.18,
+    "to": 6.62,
+    "trigger": "O1_PASS_RELEASE",
+    "trigger_t": 4.0,
+    "reason": "ball right: drops to the middle lane / high post"
+   },
+   {
+    "state": "HIGH_POST_DENIAL",
+    "from": 6.62,
+    "to": 9.2,
+    "trigger": "O2_PASS_RELEASE",
+    "trigger_t": 6.4,
+    "reason": "ball in the corner: covers the high post"
+   },
+   {
+    "state": "HELP_POSITION",
+    "from": 9.2,
+    "to": 12.48,
+    "trigger": "O4_PASS_RELEASE",
+    "trigger_t": 9.0,
+    "reason": "ball back to the wing: middle lane"
+   },
+   {
+    "state": "RECOVERY",
+    "from": 12.48,
+    "to": 14.25,
+    "trigger": "O2_PASS_RELEASE_2",
+    "trigger_t": 12.3,
+    "reason": "ball to the top: recovers to his side"
+   },
+   {
+    "state": "CLOSEOUT",
+    "from": 14.25,
+    "to": 15.72,
+    "trigger": "O1_PASS_RELEASE_2",
+    "trigger_t": 14.1,
+    "reason": "ball to HIS wing: controlled closeout, short steps, hand up"
+   },
+   {
+    "state": "SHOT_CONTEST",
+    "from": 15.72,
+    "to": 16.37,
+    "trigger": "O3_SHOT_RELEASE",
+    "trigger_t": 15.75,
+    "reason": "hand up, no foul (SHOT!)"
+   },
+   {
+    "state": "BOX_OUT",
+    "from": 16.37,
+    "to": 19.15,
+    "trigger": "O3_SHOT_RELEASE",
+    "trigger_t": 15.75,
+    "reason": "lands, turns, seals the shooter"
+   }
+  ],
+  "X3": [
+   {
+    "state": "ZONE_HOLD",
+    "from": 0.0,
+    "to": 4.18,
+    "trigger": "time",
+    "trigger_t": 0.0,
+    "reason": "the middle: high post"
+   },
+   {
+    "state": "HELP_POSITION",
+    "from": 4.18,
+    "to": 6.56,
+    "trigger": "O1_PASS_RELEASE",
+    "trigger_t": 4.0,
+    "reason": "shades to the ball side"
+   },
+   {
+    "state": "LOW_POST_PROTECTION",
+    "from": 6.56,
+    "to": 9.15,
+    "trigger": "O2_PASS_RELEASE",
+    "trigger_t": 6.4,
+    "reason": "ball in the corner: in front of the ball-side low post"
+   },
+   {
+    "state": "HELP_POSITION",
+    "from": 9.15,
+    "to": 10.86,
+    "trigger": "O4_PASS_RELEASE",
+    "trigger_t": 9.0,
+    "reason": "ball back out: back up to the middle"
+   },
+   {
+    "state": "HIGH_POST_DENIAL",
+    "from": 10.86,
+    "to": 12.5,
+    "trigger": "time",
+    "trigger_t": 10.86,
+    "reason": "O3 flashes: body on the ball side, arm in the lane"
+   },
+   {
+    "state": "HELP_POSITION",
+    "from": 12.5,
+    "to": 14.28,
+    "trigger": "O2_PASS_RELEASE_2",
+    "trigger_t": 12.3,
+    "reason": "ball to the top: back to the middle"
+   },
+   {
+    "state": "HELP_POSITION",
+    "from": 14.28,
+    "to": 15.99,
+    "trigger": "O1_PASS_RELEASE_2",
+    "trigger_t": 14.1,
+    "reason": "ball left: shades left"
+   },
+   {
+    "state": "BOX_OUT",
+    "from": 15.99,
+    "to": 19.15,
+    "trigger": "O3_SHOT_RELEASE",
+    "trigger_t": 15.75,
+    "reason": "finds O1 stepping in from the top"
+   }
+  ],
+  "X4": [
+   {
+    "state": "ZONE_HOLD",
+    "from": 0.0,
+    "to": 4.22,
+    "trigger": "time",
+    "trigger_t": 0.0,
+    "reason": "low left: left block"
+   },
+   {
+    "state": "WEAK_SIDE_RIM_HELP",
+    "from": 4.22,
+    "to": 6.6,
+    "trigger": "O1_PASS_RELEASE",
+    "trigger_t": 4.0,
+    "reason": "ball right: protects the rim"
+   },
+   {
+    "state": "WEAK_SIDE_RIM_HELP",
+    "from": 6.6,
+    "to": 7.7,
+    "trigger": "O2_PASS_RELEASE",
+    "trigger_t": 6.4,
+    "reason": "ball in the corner: stays at the rim"
+   },
+   {
+    "state": "CUTTER_COMMUNICATION",
+    "from": 7.7,
+    "to": 9.22,
+    "trigger": "O5_BASELINE_CUT",
+    "trigger_t": 6.3,
+    "reason": "O5 cuts along the baseline in front of him (CUTTER!)"
+   },
+   {
+    "state": "WEAK_SIDE_RIM_HELP",
+    "from": 9.22,
+    "to": 12.55,
+    "trigger": "O4_PASS_RELEASE",
+    "trigger_t": 9.0,
+    "reason": "ball back out: weak-side rim"
+   },
+   {
+    "state": "RECOVERY",
+    "from": 12.55,
+    "to": 14.3,
+    "trigger": "O2_PASS_RELEASE_2",
+    "trigger_t": 12.3,
+    "reason": "ball to the top: back to his block"
+   },
+   {
+    "state": "LOW_POST_PROTECTION",
+    "from": 14.3,
+    "to": 16.07,
+    "trigger": "O1_PASS_RELEASE_2",
+    "trigger_t": 14.1,
+    "reason": "ball on HIS side: ball-side block"
+   },
+   {
+    "state": "BOX_OUT",
+    "from": 16.07,
+    "to": 17.2,
+    "trigger": "O3_SHOT_RELEASE",
+    "trigger_t": 15.75,
+    "reason": "nobody crashes his area: goes to the ball"
+   },
+   {
+    "state": "REBOUND",
+    "from": 17.2,
+    "to": 19.15,
+    "trigger": "X4_REBOUND_SECURED",
+    "trigger_t": 17.65,
+    "reason": "two hands, chin it"
+   }
+  ],
+  "X5": [
+   {
+    "state": "ZONE_HOLD",
+    "from": 0.0,
+    "to": 4.2,
+    "trigger": "time",
+    "trigger_t": 0.0,
+    "reason": "low right: right block"
+   },
+   {
+    "state": "PASS_ANTICIPATION",
+    "from": 4.2,
+    "to": 6.55,
+    "trigger": "O1_PASS_RELEASE",
+    "trigger_t": 4.0,
+    "reason": "ball on his side: ready for the corner"
+   },
+   {
+    "state": "CLOSEOUT",
+    "from": 6.55,
+    "to": 7.55,
+    "trigger": "O2_PASS_RELEASE",
+    "trigger_t": 6.4,
+    "reason": "ball in HIS corner: controlled closeout, protects the baseline (BALL!)"
+   },
+   {
+    "state": "BALL_TRACK",
+    "from": 7.55,
+    "to": 9.2,
+    "trigger": "O4_CATCH",
+    "trigger_t": 7.0,
+    "reason": "on the ball, baseline foot"
+   },
+   {
+    "state": "RECOVERY",
+    "from": 9.2,
+    "to": 9.95,
+    "trigger": "O4_PASS_RELEASE",
+    "trigger_t": 9.0,
+    "reason": "ball out: recovers to the ball-side block (O5)"
+   },
+   {
+    "state": "LOW_POST_PROTECTION",
+    "from": 9.95,
+    "to": 12.55,
+    "trigger": "O4_PASS_RELEASE",
+    "trigger_t": 9.0,
+    "reason": "O5 on the block"
+   },
+   {
+    "state": "RECOVERY",
+    "from": 12.55,
+    "to": 14.32,
+    "trigger": "O2_PASS_RELEASE_2",
+    "trigger_t": 12.3,
+    "reason": "ball to the top: back to his block"
+   },
+   {
+    "state": "WEAK_SIDE_RIM_HELP",
+    "from": 14.32,
+    "to": 15.95,
+    "trigger": "O1_PASS_RELEASE_2",
+    "trigger_t": 14.1,
+    "reason": "ball left: rim help (HELP!)"
+   },
+   {
+    "state": "BOX_OUT",
+    "from": 15.95,
+    "to": 19.15,
+    "trigger": "O3_SHOT_RELEASE",
+    "trigger_t": 15.75,
+    "reason": "finds O5 crashing"
+   }
+  ]
+ },
+ "causes": {
+  "X2": [
+   {
+    "t": 0.0,
+    "cause": "time: two up: right elbow-extended, holds his spot while O1 dribbles",
+    "state": "ZONE_HOLD"
+   },
+   {
+    "t": 4.0,
+    "cause": "O1_PASS_RELEASE: ball to HIS wing: contains O2 (BALL!)",
+    "state": "CLOSEOUT"
+   },
+   {
+    "t": 4.65,
+    "cause": "O2_CATCH: on the ball, under control",
+    "state": "BALL_TRACK"
+   },
+   {
+    "t": 6.4,
+    "cause": "O2_PASS_RELEASE: ball to the corner: sinks to the elbow, return lane",
+    "state": "HELP_POSITION"
+   },
+   {
+    "t": 9.0,
+    "cause": "O4_PASS_RELEASE: ball back out: controlled closeout to the wing",
+    "state": "CLOSEOUT"
+   },
+   {
+    "t": 9.6,
+    "cause": "O2_CATCH_2: on the ball",
+    "state": "BALL_TRACK"
+   },
+   {
+    "t": 12.3,
+    "cause": "O2_PASS_RELEASE_2: ball to the top: steps out to O1",
+    "state": "CLOSEOUT"
+   },
+   {
+    "t": 14.1,
+    "cause": "O1_PASS_RELEASE_2: skip to the left: drops to the middle lane",
+    "state": "PASS_ANTICIPATION"
+   },
+   {
+    "t": 15.75,
+    "cause": "O3_SHOT_RELEASE: finds O2 crashing from the right wing",
+    "state": "BOX_OUT"
+   }
+  ],
+  "X1": [
+   {
+    "t": 0.0,
+    "cause": "time: two up: left elbow-extended",
+    "state": "ZONE_HOLD"
+   },
+   {
+    "t": 4.0,
+    "cause": "O1_PASS_RELEASE: ball right: drops to the middle lane / high post",
+    "state": "HELP_POSITION"
+   },
+   {
+    "t": 6.4,
+    "cause": "O2_PASS_RELEASE: ball in the corner: covers the high post",
+    "state": "HIGH_POST_DENIAL"
+   },
+   {
+    "t": 9.0,
+    "cause": "O4_PASS_RELEASE: ball back to the wing: middle lane",
+    "state": "HELP_POSITION"
+   },
+   {
+    "t": 12.3,
+    "cause": "O2_PASS_RELEASE_2: ball to the top: recovers to his side",
+    "state": "RECOVERY"
+   },
+   {
+    "t": 14.1,
+    "cause": "O1_PASS_RELEASE_2: ball to HIS wing: controlled closeout, short steps, hand up",
+    "state": "CLOSEOUT"
+   },
+   {
+    "t": 15.75,
+    "cause": "O3_SHOT_RELEASE: hand up, no foul (SHOT!)",
+    "state": "SHOT_CONTEST"
+   },
+   {
+    "t": 15.75,
+    "cause": "O3_SHOT_RELEASE: lands, turns, seals the shooter",
+    "state": "BOX_OUT"
+   }
+  ],
+  "X3": [
+   {
+    "t": 0.0,
+    "cause": "time: the middle: high post",
+    "state": "ZONE_HOLD"
+   },
+   {
+    "t": 4.0,
+    "cause": "O1_PASS_RELEASE: shades to the ball side",
+    "state": "HELP_POSITION"
+   },
+   {
+    "t": 6.4,
+    "cause": "O2_PASS_RELEASE: ball in the corner: in front of the ball-side low post",
+    "state": "LOW_POST_PROTECTION"
+   },
+   {
+    "t": 9.0,
+    "cause": "O4_PASS_RELEASE: ball back out: back up to the middle",
+    "state": "HELP_POSITION"
+   },
+   {
+    "t": 10.86,
+    "cause": "time: O3 flashes: body on the ball side, arm in the lane",
+    "state": "HIGH_POST_DENIAL"
+   },
+   {
+    "t": 12.3,
+    "cause": "O2_PASS_RELEASE_2: ball to the top: back to the middle",
+    "state": "HELP_POSITION"
+   },
+   {
+    "t": 14.1,
+    "cause": "O1_PASS_RELEASE_2: ball left: shades left",
+    "state": "HELP_POSITION"
+   },
+   {
+    "t": 15.75,
+    "cause": "O3_SHOT_RELEASE: finds O1 stepping in from the top",
+    "state": "BOX_OUT"
+   }
+  ],
+  "X4": [
+   {
+    "t": 0.0,
+    "cause": "time: low left: left block",
+    "state": "ZONE_HOLD"
+   },
+   {
+    "t": 4.0,
+    "cause": "O1_PASS_RELEASE: ball right: protects the rim",
+    "state": "WEAK_SIDE_RIM_HELP"
+   },
+   {
+    "t": 6.4,
+    "cause": "O2_PASS_RELEASE: ball in the corner: stays at the rim",
+    "state": "WEAK_SIDE_RIM_HELP"
+   },
+   {
+    "t": 6.3,
+    "cause": "O5_BASELINE_CUT: O5 cuts along the baseline in front of him (CUTTER!)",
+    "state": "CUTTER_COMMUNICATION"
+   },
+   {
+    "t": 9.0,
+    "cause": "O4_PASS_RELEASE: ball back out: weak-side rim",
+    "state": "WEAK_SIDE_RIM_HELP"
+   },
+   {
+    "t": 12.3,
+    "cause": "O2_PASS_RELEASE_2: ball to the top: back to his block",
+    "state": "RECOVERY"
+   },
+   {
+    "t": 14.1,
+    "cause": "O1_PASS_RELEASE_2: ball on HIS side: ball-side block",
+    "state": "LOW_POST_PROTECTION"
+   },
+   {
+    "t": 15.75,
+    "cause": "O3_SHOT_RELEASE: nobody crashes his area: goes to the ball",
+    "state": "BOX_OUT"
+   },
+   {
+    "t": 17.65,
+    "cause": "X4_REBOUND_SECURED: two hands, chin it",
+    "state": "REBOUND"
+   }
+  ],
+  "X5": [
+   {
+    "t": 0.0,
+    "cause": "time: low right: right block",
+    "state": "ZONE_HOLD"
+   },
+   {
+    "t": 4.0,
+    "cause": "O1_PASS_RELEASE: ball on his side: ready for the corner",
+    "state": "PASS_ANTICIPATION"
+   },
+   {
+    "t": 6.4,
+    "cause": "O2_PASS_RELEASE: ball in HIS corner: controlled closeout, protects the baseline (BALL!)",
+    "state": "CLOSEOUT"
+   },
+   {
+    "t": 7.0,
+    "cause": "O4_CATCH: on the ball, baseline foot",
+    "state": "BALL_TRACK"
+   },
+   {
+    "t": 9.0,
+    "cause": "O4_PASS_RELEASE: ball out: recovers to the ball-side block (O5)",
+    "state": "RECOVERY"
+   },
+   {
+    "t": 9.0,
+    "cause": "O4_PASS_RELEASE: O5 on the block",
+    "state": "LOW_POST_PROTECTION"
+   },
+   {
+    "t": 12.3,
+    "cause": "O2_PASS_RELEASE_2: ball to the top: back to his block",
+    "state": "RECOVERY"
+   },
+   {
+    "t": 14.1,
+    "cause": "O1_PASS_RELEASE_2: ball left: rim help (HELP!)",
+    "state": "WEAK_SIDE_RIM_HELP"
+   },
+   {
+    "t": 15.75,
+    "cause": "O3_SHOT_RELEASE: finds O5 crashing",
+    "state": "BOX_OUT"
+   }
+  ]
+ },
+ "state_system": {
+  "module": "tactical/specs/_e2a_states.py",
+  "states": [
+   "ZONE_HOLD",
+   "BALL_TRACK",
+   "PASS_RECOGNITION",
+   "LATERAL_ADJUSTMENT",
+   "CLOSEOUT",
+   "HELP_ROTATION",
+   "RECOVERY",
+   "CUT_PREPARATION",
+   "CUT_ACCELERATION",
+   "CATCH_PREPARATION",
+   "PASS_RELEASE",
+   "SHOT_PREPARATION",
+   "SHOT_RELEASE",
+   "LANDING",
+   "SET",
+   "RELOCATE",
+   "DRIBBLE",
+   "PASS_ANTICIPATION",
+   "HELP_POSITION",
+   "HIGH_POST_DENIAL",
+   "LOW_POST_PROTECTION",
+   "WEAK_SIDE_RIM_HELP",
+   "CUTTER_COMMUNICATION",
+   "SHOT_CONTEST",
+   "BOX_OUT",
+   "REBOUND",
+   "CRASH"
+  ],
+  "hold_states": [
+   "ZONE_HOLD",
+   "BALL_TRACK",
+   "PASS_RECOGNITION",
+   "SET",
+   "CATCH_PREPARATION",
+   "SHOT_PREPARATION",
+   "PASS_RELEASE"
+  ],
+  "hold_max_m": 0.3,
+  "reaction_min_s": 0.15
+ },
+ "rebound": {
+  "shooter_release_xy": [
+   5.2,
+   6.95
+  ],
+  "side": 0.3,
+  "secured": 17.65,
+  "ball_at_secure": [
+   0.912,
+   1.862,
+   1.724
+  ],
+  "x4_at_secure": [
+   1.332,
+   2.362
+  ]
+ },
+ "spots": {
+  "set": {
+   "X1": [
+    1.65,
+    7.05
+   ],
+   "X2": [
+    -1.65,
+    7.05
+   ],
+   "X3": [
+    0.0,
+    5.35
+   ],
+   "X4": [
+    1.95,
+    2.45
+   ],
+   "X5": [
+    -1.95,
+    2.45
+   ]
+  },
+  "wing": {
+   "X2": [
+    -4.35,
+    6.45
+   ],
+   "X1": [
+    0.45,
+    6.25
+   ],
+   "X3": [
+    -1.35,
+    4.85
+   ],
+   "X5": [
+    -2.9,
+    2.35
+   ],
+   "X4": [
+    0.55,
+    2.35
+   ]
+  },
+  "corner": {
+   "X5": [
+    -5.75,
+    1.75
+   ],
+   "X3": [
+    -3.05,
+    1.75
+   ],
+   "X4": [
+    -0.35,
+    2.25
+   ],
+   "X2": [
+    -3.1,
+    5.45
+   ],
+   "X1": [
+    -0.55,
+    5.55
+   ]
+  },
+  "wing2": {
+   "X2": [
+    -4.2,
+    6.6
+   ],
+   "X1": [
+    0.45,
+    6.3
+   ],
+   "X3": [
+    -1.2,
+    4.75
+   ],
+   "X5": [
+    -3.2,
+    1.85
+   ],
+   "X4": [
+    0.55,
+    2.35
+   ]
+  },
+  "top": {
+   "X2": [
+    -1.15,
+    7.95
+   ],
+   "X1": [
+    1.75,
+    7.0
+   ],
+   "X3": [
+    0.0,
+    5.3
+   ],
+   "X5": [
+    -1.95,
+    2.45
+   ],
+   "X4": [
+    1.95,
+    2.45
+   ]
+  },
+  "left": {
+   "X1": [
+    4.05,
+    6.6
+   ],
+   "X2": [
+    -0.4,
+    6.3
+   ],
+   "X3": [
+    1.3,
+    4.8
+   ],
+   "X4": [
+    2.85,
+    2.35
+   ],
+   "X5": [
+    -0.5,
+    2.3
+   ]
+  }
+ },
+ "zone": {
+  "type": "2-1-2",
+  "side": "defence",
+  "areas": {
+   "X1": "top LEFT: left elbow-extended; contains the ball on the left wing; middle lane / high post when the ball is right",
+   "X2": "top RIGHT: right elbow-extended; contains the ball on the right wing; elbow / return lane when the ball is in the right corner",
+   "X3": "MIDDLE: the high post (owner of the free-throw line); shades to the ball; front of the ball-side low post when the ball is in a corner",
+   "X4": "low LEFT: left block; rim when the ball is on the right; left corner closeout",
+   "X5": "low RIGHT: right block; right corner closeout; rim help when the ball is on the left"
+  },
+  "rules": "tactical/episodes/zone212def/docs/DEFENSIVE-LOGIC.md"
+ }
+}

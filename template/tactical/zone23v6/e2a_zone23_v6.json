@@ -1,0 +1,4416 @@
+{
+ "schema": "e2a-tactical-play/2-branches",
+ "id": "e2a_zone23_v6",
+ "episode": "The 2-3 Zone Breaker: SHOOT, DUMP, KICK",
+ "status": "CANONICAL (owner brief 2026-11-28 22:55Z). Every render, replay and graphic is generated from this file.",
+ "originality": "Original E2A 5v5 situation. Teaching concept only (high-post reads vs a 2-3); no copied graphics, layout, captions, voice or edit.",
+ "coordinates": {
+  "system": "owner",
+  "origin": "centre of the attacking baseline",
+  "x": "negative = LEFT of the overhead (basket at the top)",
+  "y": "metres toward half court",
+  "hoop": [
+   0,
+   1.575,
+   3.05
+  ],
+  "units": "player centres",
+  "engine_mapping": "engine x = -owner x, engine y = owner y, engine t = owner t + engine_offset_s",
+  "engine_offset_s": 0.6
+ },
+ "zone": {
+  "type": "2-3",
+  "variant": "half-court 2-3; X4 is the MIDDLE of the back line (brief roles)",
+  "areas": {
+   "X1": "top-left: the ball at the top / left wing, the left side of the free-throw line",
+   "X2": "top-right: the ball at the top / right wing, the right side of the free-throw line",
+   "X3": "left low: left block, left short corner, left corner",
+   "X4": "middle low: the rim and the lane; steps up only when the high post must be stopped",
+   "X5": "right low: right block, right short corner, right corner"
+  }
+ },
+ "players": [
+  {
+   "id": "O1",
+   "team": "O",
+   "role": "Entry guard: brings the ball to the top, passes into the high post, safety"
+  },
+  {
+   "id": "O2",
+   "team": "O",
+   "role": "Right-corner shooter: keeps X5 honest, the KICK option"
+  },
+  {
+   "id": "O3",
+   "team": "O",
+   "role": "Left-wing spacer: keeps X1/X3 occupied, safety outlet"
+  },
+  {
+   "id": "O4",
+   "team": "O",
+   "role": "High-post receiver and decision-maker: flashes to the free-throw line, catches, reads X4"
+  },
+  {
+   "id": "O5",
+   "team": "O",
+   "role": "Interior finisher (right short corner / block): the DUMP option behind X4"
+  },
+  {
+   "id": "X1",
+   "team": "X",
+   "zone": "top-left",
+   "role": "Upper-left zone defender"
+  },
+  {
+   "id": "X2",
+   "team": "X",
+   "zone": "top-right",
+   "role": "Upper-right zone defender"
+  },
+  {
+   "id": "X3",
+   "team": "X",
+   "zone": "left low",
+   "role": "Lower-left zone defender"
+  },
+  {
+   "id": "X4",
+   "team": "X",
+   "zone": "middle low",
+   "role": "Central back-line defender (the one who has to choose)"
+  },
+  {
+   "id": "X5",
+   "team": "X",
+   "zone": "right low",
+   "role": "Lower-right zone defender"
+  }
+ ],
+ "anchors_brief_catch_state": {
+  "O1": [
+   0.0,
+   10.8
+  ],
+  "O2": [
+   6.55,
+   5.0
+  ],
+  "O3": [
+   -6.55,
+   5.0
+  ],
+  "O4": [
+   0.25,
+   6.1
+  ],
+  "O5": [
+   -2.7,
+   2.2
+  ],
+  "X1": [
+   -2.15,
+   8.2
+  ],
+  "X2": [
+   2.15,
+   8.2
+  ],
+  "X3": [
+   -4.3,
+   3.35
+  ],
+  "X4": [
+   0.0,
+   3.25
+  ],
+  "X5": [
+   4.3,
+   3.35
+  ]
+ },
+ "catch_state_K3": {
+  "O1": [
+   0.0,
+   10.8
+  ],
+  "O2": [
+   6.95,
+   1.9
+  ],
+  "O3": [
+   -6.55,
+   5.0
+  ],
+  "O4": [
+   0.25,
+   6.1
+  ],
+  "O5": [
+   2.7,
+   2.2
+  ],
+  "X1": [
+   -1.957,
+   8.399
+  ],
+  "X2": [
+   1.962,
+   8.411
+  ],
+  "X3": [
+   -4.3,
+   3.35
+  ],
+  "X4": [
+   0.0,
+   3.25
+  ],
+  "X5": [
+   4.3,
+   3.35
+  ]
+ },
+ "common": {
+  "name": "zone23_common_state",
+  "until_owner_s": 1.5,
+  "decision_owner_s": 1.85,
+  "timeline_owner_s": {
+   "start": -0.6,
+   "k0": 0.0,
+   "o1_set": 0.35,
+   "flash": 0.15,
+   "rel1": 1.05,
+   "k3": 1.5,
+   "square": 1.85,
+   "read": 1.65
+  },
+  "keyframes": [
+   {
+    "k": "K0",
+    "t": 0.0,
+    "what": "O1 brings the ball to the top; the 2-3 set: two high, three low",
+    "players": {
+     "O1": {
+      "pos": [
+       0.18,
+       10.9
+      ],
+      "root_velocity": [
+       -0.927,
+       -0.577
+      ],
+      "speed": 1.092
+     },
+     "O2": {
+      "pos": [
+       6.95,
+       1.9
+      ],
+      "root_velocity": [
+       0.001,
+       -0.001
+      ],
+      "speed": 0.001
+     },
+     "O3": {
+      "pos": [
+       -6.62,
+       4.85
+      ],
+      "root_velocity": [
+       0.181,
+       0.373
+      ],
+      "speed": 0.414
+     },
+     "O4": {
+      "pos": [
+       -2.364,
+       2.561
+      ],
+      "root_velocity": [
+       0.508,
+       0.973
+      ],
+      "speed": 1.097
+     },
+     "O5": {
+      "pos": [
+       2.78,
+       2.12
+      ],
+      "root_velocity": [
+       -0.164,
+       0.164
+      ],
+      "speed": 0.232
+     },
+     "X1": {
+      "pos": [
+       -1.55,
+       9.05
+      ],
+      "root_velocity": [
+       -0.734,
+       -0.768
+      ],
+      "speed": 1.062
+     },
+     "X2": {
+      "pos": [
+       1.75,
+       9.05
+      ],
+      "root_velocity": [
+       0.409,
+       -0.769
+      ],
+      "speed": 0.871
+     },
+     "X3": {
+      "pos": [
+       -3.72,
+       3.02
+      ],
+      "root_velocity": [
+       -0.0,
+       0.0
+      ],
+      "speed": 0.0
+     },
+     "X4": {
+      "pos": [
+       0.1,
+       3
+      ],
+      "root_velocity": [
+       -0.001,
+       0.001
+      ],
+      "speed": 0.001
+     },
+     "X5": {
+      "pos": [
+       4.05,
+       3
+      ],
+      "root_velocity": [
+       0.001,
+       0.001
+      ],
+      "speed": 0.001
+     }
+    }
+   },
+   {
+    "k": "K1",
+    "t": 0.62,
+    "what": "O4 flashing from the left block into the gap between X1 and X2",
+    "players": {
+     "O1": {
+      "pos": [
+       0,
+       10.8
+      ],
+      "root_velocity": [
+       0,
+       0
+      ],
+      "speed": 0.0
+     },
+     "O2": {
+      "pos": [
+       6.95,
+       1.9
+      ],
+      "root_velocity": [
+       0,
+       0
+      ],
+      "speed": 0.0
+     },
+     "O3": {
+      "pos": [
+       -6.55,
+       5
+      ],
+      "root_velocity": [
+       0,
+       0
+      ],
+      "speed": 0.0
+     },
+     "O4": {
+      "pos": [
+       -1.3,
+       4.3
+      ],
+      "root_velocity": [
+       3.112,
+       3.953
+      ],
+      "speed": 5.031
+     },
+     "O5": {
+      "pos": [
+       2.7,
+       2.2
+      ],
+      "root_velocity": [
+       0,
+       0
+      ],
+      "speed": 0.0
+     },
+     "X1": {
+      "pos": [
+       -1.92,
+       8.68
+      ],
+      "root_velocity": [
+       0,
+       0
+      ],
+      "speed": 0.0
+     },
+     "X2": {
+      "pos": [
+       1.94,
+       8.7
+      ],
+      "root_velocity": [
+       0,
+       0
+      ],
+      "speed": 0.0
+     },
+     "X3": {
+      "pos": [
+       -3.876,
+       3.109
+      ],
+      "root_velocity": [
+       -0.888,
+       0.505
+      ],
+      "speed": 1.022
+     },
+     "X4": {
+      "pos": [
+       0.04,
+       3.15
+      ],
+      "root_velocity": [
+       -0.278,
+       0.695
+      ],
+      "speed": 0.749
+     },
+     "X5": {
+      "pos": [
+       4.07,
+       3.028
+      ],
+      "root_velocity": [
+       0.369,
+       0.516
+      ],
+      "speed": 0.635
+     }
+    }
+   },
+   {
+    "k": "K2",
+    "t": 1.05,
+    "what": "entry pass released O1 -> O4 (between the top two)",
+    "players": {
+     "O1": {
+      "pos": [
+       0,
+       10.8
+      ],
+      "root_velocity": [
+       0,
+       0
+      ],
+      "speed": 0.0
+     },
+     "O2": {
+      "pos": [
+       6.95,
+       1.9
+      ],
+      "root_velocity": [
+       0,
+       0
+      ],
+      "speed": 0.0
+     },
+     "O3": {
+      "pos": [
+       -6.55,
+       5
+      ],
+      "root_velocity": [
+       0,
+       0
+      ],
+      "speed": 0.0
+     },
+     "O4": {
+      "pos": [
+       0.01,
+       5.769
+      ],
+      "root_velocity": [
+       1.854,
+       2.178
+      ],
+      "speed": 2.861
+     },
+     "O5": {
+      "pos": [
+       2.7,
+       2.2
+      ],
+      "root_velocity": [
+       0,
+       0
+      ],
+      "speed": 0.0
+     },
+     "X1": {
+      "pos": [
+       -1.92,
+       8.68
+      ],
+      "root_velocity": [
+       0,
+       0
+      ],
+      "speed": 0.0
+     },
+     "X2": {
+      "pos": [
+       1.94,
+       8.7
+      ],
+      "root_velocity": [
+       0,
+       0
+      ],
+      "speed": 0.0
+     },
+     "X3": {
+      "pos": [
+       -4.255,
+       3.325
+      ],
+      "root_velocity": [
+       -0.559,
+       0.318
+      ],
+      "speed": 0.643
+     },
+     "X4": {
+      "pos": [
+       0,
+       3.25
+      ],
+      "root_velocity": [
+       0,
+       0
+      ],
+      "speed": 0.0
+     },
+     "X5": {
+      "pos": [
+       4.295,
+       3.343
+      ],
+      "root_velocity": [
+       0.204,
+       0.285
+      ],
+      "speed": 0.35
+     }
+    }
+   },
+   {
+    "k": "K3",
+    "t": 1.5,
+    "what": "O4 catches at the free-throw line (the brief's position table)",
+    "players": {
+     "O1": {
+      "pos": [
+       0,
+       10.8
+      ],
+      "root_velocity": [
+       0,
+       0
+      ],
+      "speed": 0.0
+     },
+     "O2": {
+      "pos": [
+       6.95,
+       1.9
+      ],
+      "root_velocity": [
+       0,
+       0
+      ],
+      "speed": 0.0
+     },
+     "O3": {
+      "pos": [
+       -6.55,
+       5
+      ],
+      "root_velocity": [
+       0,
+       0
+      ],
+      "speed": 0.0
+     },
+     "O4": {
+      "pos": [
+       0.25,
+       6.1
+      ],
+      "root_velocity": [
+       0,
+       0
+      ],
+      "speed": 0.0
+     },
+     "O5": {
+      "pos": [
+       2.7,
+       2.2
+      ],
+      "root_velocity": [
+       0,
+       0
+      ],
+      "speed": 0.0
+     },
+     "X1": {
+      "pos": [
+       -1.957,
+       8.399
+      ],
+      "root_velocity": [
+       -0.148,
+       -1.125
+      ],
+      "speed": 1.135
+     },
+     "X2": {
+      "pos": [
+       1.962,
+       8.411
+      ],
+      "root_velocity": [
+       0.089,
+       -1.155
+      ],
+      "speed": 1.158
+     },
+     "X3": {
+      "pos": [
+       -4.3,
+       3.35
+      ],
+      "root_velocity": [
+       0,
+       0
+      ],
+      "speed": 0.0
+     },
+     "X4": {
+      "pos": [
+       0,
+       3.25
+      ],
+      "root_velocity": [
+       0,
+       0
+      ],
+      "speed": 0.0
+     },
+     "X5": {
+      "pos": [
+       4.3,
+       3.35
+      ],
+      "root_velocity": [
+       0,
+       0
+      ],
+      "speed": 0.0
+     }
+    }
+   },
+   {
+    "k": "K4",
+    "t": 1.85,
+    "what": "O4 squared up to the rim, reading the middle defender X4 (decision point)",
+    "players": {
+     "O1": {
+      "pos": [
+       -0.115,
+       10.748
+      ],
+      "root_velocity": [
+       -0.806,
+       -0.366
+      ],
+      "speed": 0.885
+     },
+     "O2": {
+      "pos": [
+       6.95,
+       1.9
+      ],
+      "root_velocity": [
+       0,
+       0
+      ],
+      "speed": 0.0
+     },
+     "O3": {
+      "pos": [
+       -6.55,
+       5
+      ],
+      "root_velocity": [
+       0,
+       0
+      ],
+      "speed": 0.0
+     },
+     "O4": {
+      "pos": [
+       0.25,
+       6.1
+      ],
+      "root_velocity": [
+       0,
+       0
+      ],
+      "speed": 0.0
+     },
+     "O5": {
+      "pos": [
+       2.7,
+       2.2
+      ],
+      "root_velocity": [
+       0,
+       0
+      ],
+      "speed": 0.0
+     },
+     "X1": {
+      "pos": [
+       -1.911,
+       8.239
+      ],
+      "root_velocity": [
+       0.655,
+       -0.68
+      ],
+      "speed": 0.944
+     },
+     "X2": {
+      "pos": [
+       1.913,
+       8.24
+      ],
+      "root_velocity": [
+       -0.72,
+       -0.878
+      ],
+      "speed": 1.135
+     },
+     "X3": {
+      "pos": [
+       -4.281,
+       3.336
+      ],
+      "root_velocity": [
+       0.367,
+       -0.262
+      ],
+      "speed": 0.451
+     },
+     "X4": {
+      "pos": [
+       0.031,
+       3.359
+      ],
+      "root_velocity": [
+       0.312,
+       1.103
+      ],
+      "speed": 1.147
+     },
+     "X5": {
+      "pos": [
+       4.267,
+       3.331
+      ],
+      "root_velocity": [
+       -0.477,
+       -0.273
+      ],
+      "speed": 0.55
+     }
+    }
+   }
+  ],
+  "tracks_owner": {
+   "O1": [
+    [
+     -0.6,
+     [
+      0.95,
+      11.45
+     ]
+    ],
+    [
+     0.0,
+     [
+      0.18,
+      10.9
+     ]
+    ],
+    [
+     0.35,
+     [
+      0.0,
+      10.8
+     ]
+    ],
+    [
+     1.25,
+     [
+      0.0,
+      10.8
+     ]
+    ]
+   ],
+   "O2": [
+    [
+     -0.6,
+     [
+      6.92,
+      1.95
+     ]
+    ],
+    [
+     0.0,
+     [
+      6.95,
+      1.9
+     ]
+    ],
+    [
+     1.5,
+     [
+      6.95,
+      1.9
+     ]
+    ]
+   ],
+   "O3": [
+    [
+     -0.6,
+     [
+      -6.7,
+      4.7
+     ]
+    ],
+    [
+     0.0,
+     [
+      -6.62,
+      4.85
+     ]
+    ],
+    [
+     0.5,
+     [
+      -6.55,
+      5.0
+     ]
+    ],
+    [
+     1.5,
+     [
+      -6.55,
+      5.0
+     ]
+    ]
+   ],
+   "O4": [
+    [
+     -0.6,
+     [
+      -2.3,
+      2.7
+     ]
+    ],
+    [
+     0.15,
+     [
+      -2.25,
+      2.78
+     ]
+    ],
+    [
+     0.62,
+     [
+      -1.3,
+      4.3
+     ]
+    ],
+    [
+     1.02,
+     [
+      -0.05,
+      5.7
+     ]
+    ],
+    [
+     1.38,
+     [
+      0.25,
+      6.1
+     ]
+    ],
+    [
+     1.5,
+     [
+      0.25,
+      6.1
+     ]
+    ]
+   ],
+   "O5": [
+    [
+     -0.6,
+     [
+      2.85,
+      2.05
+     ]
+    ],
+    [
+     0.0,
+     [
+      2.78,
+      2.12
+     ]
+    ],
+    [
+     0.6,
+     [
+      2.7,
+      2.2
+     ]
+    ],
+    [
+     1.5,
+     [
+      2.7,
+      2.2
+     ]
+    ]
+   ],
+   "X1": [
+    [
+     -0.6,
+     [
+      -1.35,
+      9.3
+     ]
+    ],
+    [
+     0.0,
+     [
+      -1.55,
+      9.05
+     ]
+    ],
+    [
+     0.55,
+     [
+      -1.92,
+      8.68
+     ]
+    ],
+    [
+     1.2,
+     [
+      -1.92,
+      8.68
+     ]
+    ],
+    [
+     1.65,
+     [
+      -1.97,
+      8.3
+     ]
+    ]
+   ],
+   "X2": [
+    [
+     -0.6,
+     [
+      1.6,
+      9.35
+     ]
+    ],
+    [
+     0.0,
+     [
+      1.75,
+      9.05
+     ]
+    ],
+    [
+     0.55,
+     [
+      1.94,
+      8.7
+     ]
+    ],
+    [
+     1.2,
+     [
+      1.94,
+      8.7
+     ]
+    ],
+    [
+     1.65,
+     [
+      1.97,
+      8.31
+     ]
+    ]
+   ],
+   "X3": [
+    [
+     -0.6,
+     [
+      -3.7,
+      3.0
+     ]
+    ],
+    [
+     0.0,
+     [
+      -3.72,
+      3.02
+     ]
+    ],
+    [
+     0.32,
+     [
+      -3.72,
+      3.02
+     ]
+    ],
+    [
+     1.2,
+     [
+      -4.3,
+      3.35
+     ]
+    ],
+    [
+     1.5,
+     [
+      -4.3,
+      3.35
+     ]
+    ]
+   ],
+   "X4": [
+    [
+     -0.6,
+     [
+      0.15,
+      2.95
+     ]
+    ],
+    [
+     0.0,
+     [
+      0.1,
+      3.0
+     ]
+    ],
+    [
+     0.32,
+     [
+      0.1,
+      3.0
+     ]
+    ],
+    [
+     0.85,
+     [
+      0.0,
+      3.25
+     ]
+    ],
+    [
+     1.5,
+     [
+      0.0,
+      3.25
+     ]
+    ]
+   ],
+   "X5": [
+    [
+     -0.6,
+     [
+      4.0,
+      2.95
+     ]
+    ],
+    [
+     0.0,
+     [
+      4.05,
+      3.0
+     ]
+    ],
+    [
+     0.52,
+     [
+      4.05,
+      3.0
+     ]
+    ],
+    [
+     1.1,
+     [
+      4.3,
+      3.35
+     ]
+    ],
+    [
+     1.5,
+     [
+      4.3,
+      3.35
+     ]
+    ]
+   ]
+  },
+  "identical_in_every_branch": "tracks and ball events are byte-identical up to K3 (1.50 s); the validator checks the dumps frame by frame up to the first branch reaction (1.65 s)"
+ },
+ "branches": {
+  "zone23_read_shoot": {
+   "play": "tactical/plays/zone23v6-shoot.json",
+   "timeline_owner_s": {
+    "rel": 2.15,
+    "make": 3.05,
+    "end": 3.75
+   },
+   "defensive_condition": "X4 stays low (guards the space behind him); X1/X2 close from above, late",
+   "offensive_decision": "short jumper from the free-throw line",
+   "teaching_line": "When the middle defender stays low and the top doesn't close, take the jumper.",
+   "keyframes": [
+    {
+     "k": "A1",
+     "t": 2.15,
+     "what": "X4 stayed low, the top two late: O4 releases the jumper",
+     "players": {
+      "O1": {
+       "pos": [
+        -0.393,
+        10.621
+       ],
+       "root_velocity": [
+        -0.887,
+        -0.403
+       ],
+       "speed": 0.974
+      },
+      "O2": {
+       "pos": [
+        6.95,
+        1.9
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "O3": {
+       "pos": [
+        -6.55,
+        5
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "O4": {
+       "pos": [
+        0.25,
+        6.1
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "O5": {
+       "pos": [
+        2.7,
+        2.2
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "X1": {
+       "pos": [
+        -1.609,
+        7.926
+       ],
+       "root_velocity": [
+        1.231,
+        -1.276
+       ],
+       "speed": 1.773
+      },
+      "X2": {
+       "pos": [
+        1.567,
+        7.818
+       ],
+       "root_velocity": [
+        -1.427,
+        -1.739
+       ],
+       "speed": 2.249
+      },
+      "X3": {
+       "pos": [
+        -4.088,
+        3.198
+       ],
+       "root_velocity": [
+        0.735,
+        -0.525
+       ],
+       "speed": 0.903
+      },
+      "X4": {
+       "pos": [
+        0.12,
+        3.68
+       ],
+       "root_velocity": [
+        0.126,
+        0.494
+       ],
+       "speed": 0.51
+      },
+      "X5": {
+       "pos": [
+        4.057,
+        3.211
+       ],
+       "root_velocity": [
+        -0.718,
+        -0.41
+       ],
+       "speed": 0.827
+      }
+     }
+    },
+    {
+     "k": "A2",
+     "t": 3.05,
+     "what": "the ball goes in",
+     "players": {
+      "O1": {
+       "pos": [
+        -0.55,
+        10.55
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "O2": {
+       "pos": [
+        6.95,
+        1.9
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "O3": {
+       "pos": [
+        -6.55,
+        5
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "O4": {
+       "pos": [
+        0.25,
+        6.1
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "O5": {
+       "pos": [
+        2.2,
+        2.05
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "X1": {
+       "pos": [
+        -0.987,
+        7.282
+       ],
+       "root_velocity": [
+        -0.063,
+        0.067
+       ],
+       "speed": 0.092
+      },
+      "X2": {
+       "pos": [
+        0.904,
+        7.016
+       ],
+       "root_velocity": [
+        0.123,
+        0.162
+       ],
+       "speed": 0.204
+      },
+      "X3": {
+       "pos": [
+        -3.95,
+        3.1
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "X4": {
+       "pos": [
+        0,
+        3.3
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "X5": {
+       "pos": [
+        3.95,
+        3.15
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      }
+     }
+    }
+   ],
+   "tracks_owner": {
+    "O1": [
+     [
+      -0.6,
+      [
+       0.95,
+       11.45
+      ]
+     ],
+     [
+      0.0,
+      [
+       0.18,
+       10.9
+      ]
+     ],
+     [
+      0.35,
+      [
+       0.0,
+       10.8
+      ]
+     ],
+     [
+      1.25,
+      [
+       0.0,
+       10.8
+      ]
+     ],
+     [
+      1.5,
+      [
+       0.0,
+       10.8
+      ]
+     ],
+     [
+      1.6,
+      [
+       0.0,
+       10.8
+      ]
+     ],
+     [
+      2.45,
+      [
+       -0.55,
+       10.55
+      ]
+     ],
+     [
+      3.75,
+      [
+       -0.55,
+       10.55
+      ]
+     ]
+    ],
+    "O2": [
+     [
+      -0.6,
+      [
+       6.92,
+       1.95
+      ]
+     ],
+     [
+      0.0,
+      [
+       6.95,
+       1.9
+      ]
+     ],
+     [
+      1.5,
+      [
+       6.95,
+       1.9
+      ]
+     ],
+     [
+      3.75,
+      [
+       6.95,
+       1.9
+      ]
+     ]
+    ],
+    "O3": [
+     [
+      -0.6,
+      [
+       -6.7,
+       4.7
+      ]
+     ],
+     [
+      0.0,
+      [
+       -6.62,
+       4.85
+      ]
+     ],
+     [
+      0.5,
+      [
+       -6.55,
+       5.0
+      ]
+     ],
+     [
+      1.5,
+      [
+       -6.55,
+       5.0
+      ]
+     ],
+     [
+      3.75,
+      [
+       -6.55,
+       5.0
+      ]
+     ]
+    ],
+    "O4": [
+     [
+      -0.6,
+      [
+       -2.3,
+       2.7
+      ]
+     ],
+     [
+      0.15,
+      [
+       -2.25,
+       2.78
+      ]
+     ],
+     [
+      0.62,
+      [
+       -1.3,
+       4.3
+      ]
+     ],
+     [
+      1.02,
+      [
+       -0.05,
+       5.7
+      ]
+     ],
+     [
+      1.38,
+      [
+       0.25,
+       6.1
+      ]
+     ],
+     [
+      1.5,
+      [
+       0.25,
+       6.1
+      ]
+     ],
+     [
+      3.75,
+      [
+       0.25,
+       6.1
+      ]
+     ]
+    ],
+    "O5": [
+     [
+      -0.6,
+      [
+       2.85,
+       2.05
+      ]
+     ],
+     [
+      0.0,
+      [
+       2.78,
+       2.12
+      ]
+     ],
+     [
+      0.6,
+      [
+       2.7,
+       2.2
+      ]
+     ],
+     [
+      1.5,
+      [
+       2.7,
+       2.2
+      ]
+     ],
+     [
+      2.2,
+      [
+       2.7,
+       2.2
+      ]
+     ],
+     [
+      2.75,
+      [
+       2.2,
+       2.05
+      ]
+     ],
+     [
+      3.75,
+      [
+       2.2,
+       2.05
+      ]
+     ]
+    ],
+    "X1": [
+     [
+      -0.6,
+      [
+       -1.35,
+       9.3
+      ]
+     ],
+     [
+      0.0,
+      [
+       -1.55,
+       9.05
+      ]
+     ],
+     [
+      0.55,
+      [
+       -1.92,
+       8.68
+      ]
+     ],
+     [
+      1.2,
+      [
+       -1.92,
+       8.68
+      ]
+     ],
+     [
+      1.65,
+      [
+       -1.97,
+       8.3
+      ]
+     ],
+     [
+      1.68,
+      [
+       -1.97,
+       8.3
+      ]
+     ],
+     [
+      2.55,
+      [
+       -1.15,
+       7.45
+      ]
+     ],
+     [
+      3.75,
+      [
+       -1.1,
+       7.4
+      ]
+     ]
+    ],
+    "X2": [
+     [
+      -0.6,
+      [
+       1.6,
+       9.35
+      ]
+     ],
+     [
+      0.0,
+      [
+       1.75,
+       9.05
+      ]
+     ],
+     [
+      0.55,
+      [
+       1.94,
+       8.7
+      ]
+     ],
+     [
+      1.2,
+      [
+       1.94,
+       8.7
+      ]
+     ],
+     [
+      1.65,
+      [
+       1.97,
+       8.31
+      ]
+     ],
+     [
+      1.7,
+      [
+       1.97,
+       8.31
+      ]
+     ],
+     [
+      2.5,
+      [
+       1.1,
+       7.25
+      ]
+     ],
+     [
+      3.75,
+      [
+       1.05,
+       7.2
+      ]
+     ]
+    ],
+    "X3": [
+     [
+      -0.6,
+      [
+       -3.7,
+       3.0
+      ]
+     ],
+     [
+      0.0,
+      [
+       -3.72,
+       3.02
+      ]
+     ],
+     [
+      0.32,
+      [
+       -3.72,
+       3.02
+      ]
+     ],
+     [
+      1.2,
+      [
+       -4.3,
+       3.35
+      ]
+     ],
+     [
+      1.5,
+      [
+       -4.3,
+       3.35
+      ]
+     ],
+     [
+      1.75,
+      [
+       -4.3,
+       3.35
+      ]
+     ],
+     [
+      2.45,
+      [
+       -3.95,
+       3.1
+      ]
+     ],
+     [
+      3.75,
+      [
+       -3.95,
+       3.1
+      ]
+     ]
+    ],
+    "X4": [
+     [
+      -0.6,
+      [
+       0.15,
+       2.95
+      ]
+     ],
+     [
+      0.0,
+      [
+       0.1,
+       3.0
+      ]
+     ],
+     [
+      0.32,
+      [
+       0.1,
+       3.0
+      ]
+     ],
+     [
+      0.85,
+      [
+       0.0,
+       3.25
+      ]
+     ],
+     [
+      1.5,
+      [
+       0.0,
+       3.25
+      ]
+     ],
+     [
+      1.68,
+      [
+       0.0,
+       3.25
+      ]
+     ],
+     [
+      2.15,
+      [
+       0.12,
+       3.68
+      ]
+     ],
+     [
+      2.85,
+      [
+       0.0,
+       3.3
+      ]
+     ],
+     [
+      3.75,
+      [
+       0.0,
+       3.3
+      ]
+     ]
+    ],
+    "X5": [
+     [
+      -0.6,
+      [
+       4.0,
+       2.95
+      ]
+     ],
+     [
+      0.0,
+      [
+       4.05,
+       3.0
+      ]
+     ],
+     [
+      0.52,
+      [
+       4.05,
+       3.0
+      ]
+     ],
+     [
+      1.1,
+      [
+       4.3,
+       3.35
+      ]
+     ],
+     [
+      1.5,
+      [
+       4.3,
+       3.35
+      ]
+     ],
+     [
+      1.72,
+      [
+       4.3,
+       3.35
+      ]
+     ],
+     [
+      2.4,
+      [
+       3.95,
+       3.15
+      ]
+     ],
+     [
+      3.75,
+      [
+       3.95,
+       3.15
+      ]
+     ]
+    ]
+   },
+   "ball_events_engine_s": [
+    {
+     "type": "hold",
+     "player": "O1",
+     "from": 0,
+     "to": 0.95,
+     "dribble": true,
+     "hand": 1
+    },
+    {
+     "type": "hold",
+     "player": "O1",
+     "from": 0.95,
+     "to": 1.65
+    },
+    {
+     "type": "pass",
+     "from": "O1",
+     "to": "O4",
+     "t0": 1.65,
+     "t1": 2.1,
+     "style": "chest",
+     "eyes": 0.25
+    },
+    {
+     "type": "hold",
+     "player": "O4",
+     "from": 2.1,
+     "to": 2.75
+    },
+    {
+     "type": "shot",
+     "player": "O4",
+     "t0": 2.75,
+     "t1": 3.65,
+     "make": true,
+     "side": 1
+    }
+   ],
+   "defensive_causes": {
+    "X1": [
+     {
+      "t": -0.6,
+      "cause": "pre-roll: top-left area, pressure on the ball arriving at the top"
+     },
+     {
+      "t": 0.15,
+      "cause": "O4 flashes and O1 holds at the top: X1 settles between the ball and O3 (left wing)"
+     },
+     {
+      "t": 1.05,
+      "cause": "entry pass released: drops a step toward the high post"
+     },
+     {
+      "t": 1.5,
+      "cause": "O4 catches at the free-throw line: closes from above, late"
+     }
+    ],
+    "X2": [
+     {
+      "t": -0.6,
+      "cause": "pre-roll: top-right area, pressure on the ball arriving at the top"
+     },
+     {
+      "t": 0.15,
+      "cause": "O1 sets at the top: settles in the top-right gap"
+     },
+     {
+      "t": 1.05,
+      "cause": "entry pass released: drops a step toward the high post"
+     },
+     {
+      "t": 1.5,
+      "cause": "O4 catches: closes from above, late (the shot is already up)"
+     }
+    ],
+    "X3": [
+     {
+      "t": -0.6,
+      "cause": "pre-roll: left low area, O4 on the left block"
+     },
+     {
+      "t": 0.15,
+      "cause": "O4 flashes out of his area: drifts out toward O3 on the left wing"
+     },
+     {
+      "t": 1.5,
+      "cause": "ball at the high post: sinks one step"
+     }
+    ],
+    "X4": [
+     {
+      "t": -0.6,
+      "cause": "pre-roll: middle of the back line"
+     },
+     {
+      "t": 0.15,
+      "cause": "O4 flashes high: one step up, talks"
+     },
+     {
+      "t": 1.5,
+      "cause": "O4 catches: X4 shows one step but STAYS LOW (guards O5 behind him)"
+     }
+    ],
+    "X5": [
+     {
+      "t": -0.6,
+      "cause": "pre-roll: right low area (O5 short corner, O2 corner)"
+     },
+     {
+      "t": 0.35,
+      "cause": "ball set at the top: shades toward the corner shooter"
+     },
+     {
+      "t": 1.5,
+      "cause": "ball at the high post: sinks one step, stays between O5 and O2"
+     }
+    ]
+   }
+  },
+  "zone23_read_dump": {
+   "play": "tactical/plays/zone23v6-dump.json",
+   "timeline_owner_s": {
+    "rel": 2.4,
+    "catch": 2.8,
+    "lay": 3.2,
+    "make": 3.6,
+    "end": 4.3
+   },
+   "defensive_condition": "X4 steps up to the catch; X5 stays home on the corner shooter; X3 is on the weak side, late",
+   "offensive_decision": "bounce pass to O5 behind X4, right-hand finish",
+   "teaching_line": "If the middle defender steps up, punish the space behind him.",
+   "keyframes": [
+    {
+     "k": "B1",
+     "t": 2.4,
+     "what": "X4 has stepped up: O4 releases the bounce pass to O5 behind him",
+     "players": {
+      "O1": {
+       "pos": [
+        -0.545,
+        10.552
+       ],
+       "root_velocity": [
+        -0.215,
+        -0.098
+       ],
+       "speed": 0.236
+      },
+      "O2": {
+       "pos": [
+        6.95,
+        1.9
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "O3": {
+       "pos": [
+        -6.55,
+        5
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "O4": {
+       "pos": [
+        0.25,
+        6.1
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "O5": {
+       "pos": [
+        1.85,
+        2.36
+       ],
+       "root_velocity": [
+        -1.486,
+        0.205
+       ],
+       "speed": 1.5
+      },
+      "X1": {
+       "pos": [
+        -1.609,
+        7.784
+       ],
+       "root_velocity": [
+        0.533,
+        -0.762
+       ],
+       "speed": 0.93
+      },
+      "X2": {
+       "pos": [
+        1.518,
+        7.693
+       ],
+       "root_velocity": [
+        -0.623,
+        -0.85
+       ],
+       "speed": 1.054
+      },
+      "X3": {
+       "pos": [
+        -4.3,
+        3.35
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "X4": {
+       "pos": [
+        -0.659,
+        4.618
+       ],
+       "root_velocity": [
+        -0.135,
+        0.203
+       ],
+       "speed": 0.243
+      },
+      "X5": {
+       "pos": [
+        3.95,
+        3.12
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      }
+     }
+    },
+    {
+     "k": "B2",
+     "t": 2.8,
+     "what": "O5 catches in the space behind X4",
+     "players": {
+      "O1": {
+       "pos": [
+        -0.55,
+        10.55
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "O2": {
+       "pos": [
+        6.95,
+        1.9
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "O3": {
+       "pos": [
+        -6.55,
+        5
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "O4": {
+       "pos": [
+        0.25,
+        6.1
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "O5": {
+       "pos": [
+        1.52,
+        2.32
+       ],
+       "root_velocity": [
+        -1.208,
+        -0.393
+       ],
+       "speed": 1.27
+      },
+      "X1": {
+       "pos": [
+        -1.55,
+        7.7
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "X2": {
+       "pos": [
+        1.45,
+        7.6
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "X3": {
+       "pos": [
+        -3.951,
+        3.212
+       ],
+       "root_velocity": [
+        2.51,
+        -0.995
+       ],
+       "speed": 2.7
+      },
+      "X4": {
+       "pos": [
+        -0.66,
+        4.62
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "X5": {
+       "pos": [
+        3.799,
+        3.048
+       ],
+       "root_velocity": [
+        -1.402,
+        -0.671
+       ],
+       "speed": 1.554
+      }
+     }
+    },
+    {
+     "k": "B3",
+     "t": 3.2,
+     "what": "O5 releases the right-hand finish",
+     "players": {
+      "O1": {
+       "pos": [
+        -0.55,
+        10.55
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "O2": {
+       "pos": [
+        6.95,
+        1.9
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "O3": {
+       "pos": [
+        -6.55,
+        5
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "O4": {
+       "pos": [
+        0.25,
+        6.1
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "O5": {
+       "pos": [
+        0.8,
+        2.1
+       ],
+       "root_velocity": [
+        -1.556,
+        -0.585
+       ],
+       "speed": 1.663
+      },
+      "X1": {
+       "pos": [
+        -1.55,
+        7.7
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "X2": {
+       "pos": [
+        1.45,
+        7.6
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "X3": {
+       "pos": [
+        -2.697,
+        2.712
+       ],
+       "root_velocity": [
+        3.047,
+        -1.229
+       ],
+       "speed": 3.286
+      },
+      "X4": {
+       "pos": [
+        -0.461,
+        4.158
+       ],
+       "root_velocity": [
+        0.889,
+        -2.067
+       ],
+       "speed": 2.25
+      },
+      "X5": {
+       "pos": [
+        2.896,
+        2.624
+       ],
+       "root_velocity": [
+        -2.373,
+        -1.065
+       ],
+       "speed": 2.601
+      }
+     }
+    }
+   ],
+   "tracks_owner": {
+    "O1": [
+     [
+      -0.6,
+      [
+       0.95,
+       11.45
+      ]
+     ],
+     [
+      0.0,
+      [
+       0.18,
+       10.9
+      ]
+     ],
+     [
+      0.35,
+      [
+       0.0,
+       10.8
+      ]
+     ],
+     [
+      1.25,
+      [
+       0.0,
+       10.8
+      ]
+     ],
+     [
+      1.5,
+      [
+       0.0,
+       10.8
+      ]
+     ],
+     [
+      1.6,
+      [
+       0.0,
+       10.8
+      ]
+     ],
+     [
+      2.45,
+      [
+       -0.55,
+       10.55
+      ]
+     ],
+     [
+      4.3,
+      [
+       -0.55,
+       10.55
+      ]
+     ]
+    ],
+    "O2": [
+     [
+      -0.6,
+      [
+       6.92,
+       1.95
+      ]
+     ],
+     [
+      0.0,
+      [
+       6.95,
+       1.9
+      ]
+     ],
+     [
+      1.5,
+      [
+       6.95,
+       1.9
+      ]
+     ],
+     [
+      4.3,
+      [
+       6.95,
+       1.9
+      ]
+     ]
+    ],
+    "O3": [
+     [
+      -0.6,
+      [
+       -6.7,
+       4.7
+      ]
+     ],
+     [
+      0.0,
+      [
+       -6.62,
+       4.85
+      ]
+     ],
+     [
+      0.5,
+      [
+       -6.55,
+       5.0
+      ]
+     ],
+     [
+      1.5,
+      [
+       -6.55,
+       5.0
+      ]
+     ],
+     [
+      4.3,
+      [
+       -6.55,
+       5.0
+      ]
+     ]
+    ],
+    "O4": [
+     [
+      -0.6,
+      [
+       -2.3,
+       2.7
+      ]
+     ],
+     [
+      0.15,
+      [
+       -2.25,
+       2.78
+      ]
+     ],
+     [
+      0.62,
+      [
+       -1.3,
+       4.3
+      ]
+     ],
+     [
+      1.02,
+      [
+       -0.05,
+       5.7
+      ]
+     ],
+     [
+      1.38,
+      [
+       0.25,
+       6.1
+      ]
+     ],
+     [
+      1.5,
+      [
+       0.25,
+       6.1
+      ]
+     ],
+     [
+      4.3,
+      [
+       0.25,
+       6.1
+      ]
+     ]
+    ],
+    "O5": [
+     [
+      -0.6,
+      [
+       2.85,
+       2.05
+      ]
+     ],
+     [
+      0.0,
+      [
+       2.78,
+       2.12
+      ]
+     ],
+     [
+      0.6,
+      [
+       2.7,
+       2.2
+      ]
+     ],
+     [
+      1.5,
+      [
+       2.7,
+       2.2
+      ]
+     ],
+     [
+      1.85,
+      [
+       2.7,
+       2.2
+      ]
+     ],
+     [
+      2.05,
+      [
+       2.55,
+       2.24
+      ]
+     ],
+     [
+      2.4,
+      [
+       1.85,
+       2.36
+      ]
+     ],
+     [
+      2.8,
+      [
+       1.52,
+       2.32
+      ]
+     ],
+     [
+      3.2,
+      [
+       0.8,
+       2.1
+      ]
+     ],
+     [
+      3.45,
+      [
+       0.62,
+       1.92
+      ]
+     ],
+     [
+      3.95,
+      [
+       1.1,
+       1.4
+      ]
+     ],
+     [
+      4.3,
+      [
+       1.1,
+       1.4
+      ]
+     ]
+    ],
+    "X1": [
+     [
+      -0.6,
+      [
+       -1.35,
+       9.3
+      ]
+     ],
+     [
+      0.0,
+      [
+       -1.55,
+       9.05
+      ]
+     ],
+     [
+      0.55,
+      [
+       -1.92,
+       8.68
+      ]
+     ],
+     [
+      1.2,
+      [
+       -1.92,
+       8.68
+      ]
+     ],
+     [
+      1.65,
+      [
+       -1.97,
+       8.3
+      ]
+     ],
+     [
+      1.75,
+      [
+       -1.97,
+       8.3
+      ]
+     ],
+     [
+      2.6,
+      [
+       -1.55,
+       7.7
+      ]
+     ],
+     [
+      4.3,
+      [
+       -1.55,
+       7.7
+      ]
+     ]
+    ],
+    "X2": [
+     [
+      -0.6,
+      [
+       1.6,
+       9.35
+      ]
+     ],
+     [
+      0.0,
+      [
+       1.75,
+       9.05
+      ]
+     ],
+     [
+      0.55,
+      [
+       1.94,
+       8.7
+      ]
+     ],
+     [
+      1.2,
+      [
+       1.94,
+       8.7
+      ]
+     ],
+     [
+      1.65,
+      [
+       1.97,
+       8.31
+      ]
+     ],
+     [
+      1.72,
+      [
+       1.97,
+       8.31
+      ]
+     ],
+     [
+      2.6,
+      [
+       1.45,
+       7.6
+      ]
+     ],
+     [
+      4.3,
+      [
+       1.45,
+       7.6
+      ]
+     ]
+    ],
+    "X3": [
+     [
+      -0.6,
+      [
+       -3.7,
+       3.0
+      ]
+     ],
+     [
+      0.0,
+      [
+       -3.72,
+       3.02
+      ]
+     ],
+     [
+      0.32,
+      [
+       -3.72,
+       3.02
+      ]
+     ],
+     [
+      1.2,
+      [
+       -4.3,
+       3.35
+      ]
+     ],
+     [
+      1.5,
+      [
+       -4.3,
+       3.35
+      ]
+     ],
+     [
+      2.55,
+      [
+       -4.3,
+       3.35
+      ]
+     ],
+     [
+      3.35,
+      [
+       -2.3,
+       2.55
+      ]
+     ],
+     [
+      4.3,
+      [
+       -2.15,
+       2.45
+      ]
+     ]
+    ],
+    "X4": [
+     [
+      -0.6,
+      [
+       0.15,
+       2.95
+      ]
+     ],
+     [
+      0.0,
+      [
+       0.1,
+       3.0
+      ]
+     ],
+     [
+      0.32,
+      [
+       0.1,
+       3.0
+      ]
+     ],
+     [
+      0.85,
+      [
+       0.0,
+       3.25
+      ]
+     ],
+     [
+      1.5,
+      [
+       0.0,
+       3.25
+      ]
+     ],
+     [
+      1.65,
+      [
+       0.0,
+       3.25
+      ]
+     ],
+     [
+      1.85,
+      [
+       -0.08,
+       3.45
+      ]
+     ],
+     [
+      2.2,
+      [
+       -0.52,
+       4.38
+      ]
+     ],
+     [
+      2.42,
+      [
+       -0.66,
+       4.62
+      ]
+     ],
+     [
+      2.85,
+      [
+       -0.66,
+       4.62
+      ]
+     ],
+     [
+      3.62,
+      [
+       -0.2,
+       3.55
+      ]
+     ],
+     [
+      4.3,
+      [
+       -0.2,
+       3.55
+      ]
+     ]
+    ],
+    "X5": [
+     [
+      -0.6,
+      [
+       4.0,
+       2.95
+      ]
+     ],
+     [
+      0.0,
+      [
+       4.05,
+       3.0
+      ]
+     ],
+     [
+      0.52,
+      [
+       4.05,
+       3.0
+      ]
+     ],
+     [
+      1.1,
+      [
+       4.3,
+       3.35
+      ]
+     ],
+     [
+      1.5,
+      [
+       4.3,
+       3.35
+      ]
+     ],
+     [
+      1.8,
+      [
+       4.3,
+       3.35
+      ]
+     ],
+     [
+      2.3,
+      [
+       3.95,
+       3.12
+      ]
+     ],
+     [
+      2.58,
+      [
+       3.95,
+       3.12
+      ]
+     ],
+     [
+      2.85,
+      [
+       3.72,
+       3.01
+      ]
+     ],
+     [
+      3.3,
+      [
+       2.68,
+       2.53
+      ]
+     ],
+     [
+      3.62,
+      [
+       2.38,
+       2.42
+      ]
+     ],
+     [
+      4.3,
+      [
+       2.38,
+       2.42
+      ]
+     ]
+    ]
+   },
+   "ball_events_engine_s": [
+    {
+     "type": "hold",
+     "player": "O1",
+     "from": 0,
+     "to": 0.95,
+     "dribble": true,
+     "hand": 1
+    },
+    {
+     "type": "hold",
+     "player": "O1",
+     "from": 0.95,
+     "to": 1.65
+    },
+    {
+     "type": "pass",
+     "from": "O1",
+     "to": "O4",
+     "t0": 1.65,
+     "t1": 2.1,
+     "style": "chest",
+     "eyes": 0.25
+    },
+    {
+     "type": "hold",
+     "player": "O4",
+     "from": 2.1,
+     "to": 3.0
+    },
+    {
+     "type": "pass",
+     "from": "O4",
+     "to": "O5",
+     "t0": 3.0,
+     "t1": 3.4,
+     "style": "bounce",
+     "ballistic": true,
+     "lead": true,
+     "eyes": 0.12
+    },
+    {
+     "type": "hold",
+     "player": "O5",
+     "from": 3.4,
+     "to": 3.8
+    },
+    {
+     "type": "layup",
+     "player": "O5",
+     "t0": 3.8,
+     "t1": 4.2,
+     "make": true,
+     "hand": 1,
+     "H": 0.42,
+     "glass": [
+      -0.27,
+      3.42
+     ]
+    }
+   ],
+   "defensive_causes": {
+    "X1": [
+     {
+      "t": -0.6,
+      "cause": "pre-roll: top-left area, pressure on the ball arriving at the top"
+     },
+     {
+      "t": 0.15,
+      "cause": "O4 flashes and O1 holds at the top: X1 settles between the ball and O3 (left wing)"
+     },
+     {
+      "t": 1.05,
+      "cause": "entry pass released: drops a step toward the high post"
+     },
+     {
+      "t": 1.5,
+      "cause": "O4 catches: drops toward the high post"
+     }
+    ],
+    "X2": [
+     {
+      "t": -0.6,
+      "cause": "pre-roll: top-right area, pressure on the ball arriving at the top"
+     },
+     {
+      "t": 0.15,
+      "cause": "O1 sets at the top: settles in the top-right gap"
+     },
+     {
+      "t": 1.05,
+      "cause": "entry pass released: drops a step toward the high post"
+     },
+     {
+      "t": 1.5,
+      "cause": "O4 catches: drops toward the high post"
+     }
+    ],
+    "X3": [
+     {
+      "t": -0.6,
+      "cause": "pre-roll: left low area, O4 on the left block"
+     },
+     {
+      "t": 0.15,
+      "cause": "O4 flashes out of his area: drifts out toward O3 on the left wing"
+     },
+     {
+      "t": 2.4,
+      "cause": "dump pass released: rotates across from the weak side, late"
+     }
+    ],
+    "X4": [
+     {
+      "t": -0.6,
+      "cause": "pre-roll: middle of the back line"
+     },
+     {
+      "t": 0.15,
+      "cause": "O4 flashes high: one step up, talks"
+     },
+     {
+      "t": 1.5,
+      "cause": "O4 catches facing the rim: X4 STEPS UP to take the jumper away"
+     },
+     {
+      "t": 2.8,
+      "cause": "O5 catches behind him: recovers toward the rim"
+     }
+    ],
+    "X5": [
+     {
+      "t": -0.6,
+      "cause": "pre-roll: right low area (O5 short corner, O2 corner)"
+     },
+     {
+      "t": 0.35,
+      "cause": "ball set at the top: shades toward the corner shooter"
+     },
+     {
+      "t": 1.5,
+      "cause": "O4 catches: one step, stays home on the corner shooter O2"
+     },
+     {
+      "t": 2.4,
+      "cause": "dump pass released: rotates to O5, late"
+     }
+    ]
+   }
+  },
+  "zone23_read_kick": {
+   "play": "tactical/plays/zone23v6-kick.json",
+   "timeline_owner_s": {
+    "rel": 2.6,
+    "catch": 3.25,
+    "shot": 3.6,
+    "make": 4.65,
+    "end": 5.25
+   },
+   "defensive_condition": "X4 steps up; X5 collapses onto O5 (takes the dump away); nobody is left in the corner",
+   "offensive_decision": "overhead kick-out to O2 in the right corner, catch-and-shoot three (X5 late)",
+   "teaching_line": "When the wing defender collapses, find the shooter outside.",
+   "keyframes": [
+    {
+     "k": "C1",
+     "t": 2.55,
+     "what": "X5 has collapsed onto O5: the dump is gone",
+     "players": {
+      "O1": {
+       "pos": [
+        -0.55,
+        10.55
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "O2": {
+       "pos": [
+        6.95,
+        1.9
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "O3": {
+       "pos": [
+        -6.55,
+        5
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "O4": {
+       "pos": [
+        0.25,
+        6.1
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "O5": {
+       "pos": [
+        2.35,
+        2.05
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "X1": {
+       "pos": [
+        -1.554,
+        7.706
+       ],
+       "root_velocity": [
+        0.164,
+        -0.234
+       ],
+       "speed": 0.286
+      },
+      "X2": {
+       "pos": [
+        1.455,
+        7.607
+       ],
+       "root_velocity": [
+        -0.19,
+        -0.259
+       ],
+       "speed": 0.321
+      },
+      "X3": {
+       "pos": [
+        -3.431,
+        3.074
+       ],
+       "root_velocity": [
+        2.579,
+        -0.818
+       ],
+       "speed": 2.705
+      },
+      "X4": {
+       "pos": [
+        -0.66,
+        4.62
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "X5": {
+       "pos": [
+        2.55,
+        2.85
+       ],
+       "root_velocity": [
+        -0.034,
+        -0.013
+       ],
+       "speed": 0.036
+      }
+     }
+    },
+    {
+     "k": "C2",
+     "t": 2.6,
+     "what": "O4 releases the kick-out to O2",
+     "players": {
+      "O1": {
+       "pos": [
+        -0.55,
+        10.55
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "O2": {
+       "pos": [
+        6.95,
+        1.9
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "O3": {
+       "pos": [
+        -6.55,
+        5
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "O4": {
+       "pos": [
+        0.25,
+        6.1
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "O5": {
+       "pos": [
+        2.35,
+        2.05
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "X1": {
+       "pos": [
+        -1.55,
+        7.7
+       ],
+       "root_velocity": [
+        0.007,
+        -0.01
+       ],
+       "speed": 0.013
+      },
+      "X2": {
+       "pos": [
+        1.45,
+        7.6
+       ],
+       "root_velocity": [
+        -0.008,
+        -0.011
+       ],
+       "speed": 0.014
+      },
+      "X3": {
+       "pos": [
+        -3.301,
+        3.033
+       ],
+       "root_velocity": [
+        2.605,
+        -0.826
+       ],
+       "speed": 2.733
+      },
+      "X4": {
+       "pos": [
+        -0.66,
+        4.62
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "X5": {
+       "pos": [
+        2.55,
+        2.85
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      }
+     }
+    },
+    {
+     "k": "C3",
+     "t": 3.25,
+     "what": "O2 catches in the corner, shooting-ready",
+     "players": {
+      "O1": {
+       "pos": [
+        -0.55,
+        10.55
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "O2": {
+       "pos": [
+        6.9,
+        2.05
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "O3": {
+       "pos": [
+        -6.55,
+        5
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "O4": {
+       "pos": [
+        0.25,
+        6.1
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "O5": {
+       "pos": [
+        2.35,
+        2.05
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "X1": {
+       "pos": [
+        -1.55,
+        7.7
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "X2": {
+       "pos": [
+        1.829,
+        7.285
+       ],
+       "root_velocity": [
+        1.026,
+        -0.855
+       ],
+       "speed": 1.335
+      },
+      "X3": {
+       "pos": [
+        -2.25,
+        2.7
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "X4": {
+       "pos": [
+        -0.348,
+        3.996
+       ],
+       "root_velocity": [
+        1.284,
+        -2.569
+       ],
+       "speed": 2.872
+      },
+      "X5": {
+       "pos": [
+        3.594,
+        2.578
+       ],
+       "root_velocity": [
+        3.463,
+        -0.796
+       ],
+       "speed": 3.553
+      }
+     }
+    },
+    {
+     "k": "C4",
+     "t": 3.6,
+     "what": "O2 releases the three; X5 still closing out",
+     "players": {
+      "O1": {
+       "pos": [
+        -0.55,
+        10.55
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "O2": {
+       "pos": [
+        6.9,
+        2.05
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "O3": {
+       "pos": [
+        -6.55,
+        5
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "O4": {
+       "pos": [
+        0.25,
+        6.1
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "O5": {
+       "pos": [
+        2.35,
+        2.05
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "X1": {
+       "pos": [
+        -1.55,
+        7.7
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "X2": {
+       "pos": [
+        2.05,
+        7.1
+       ],
+       "root_velocity": [
+        0.01,
+        -0.009
+       ],
+       "speed": 0.013
+      },
+      "X3": {
+       "pos": [
+        -2.25,
+        2.7
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "X4": {
+       "pos": [
+        -0.1,
+        3.5
+       ],
+       "root_velocity": [
+        0,
+        0
+       ],
+       "speed": 0.0
+      },
+      "X5": {
+       "pos": [
+        4.791,
+        2.314
+       ],
+       "root_velocity": [
+        3.082,
+        -0.654
+       ],
+       "speed": 3.151
+      }
+     }
+    }
+   ],
+   "tracks_owner": {
+    "O1": [
+     [
+      -0.6,
+      [
+       0.95,
+       11.45
+      ]
+     ],
+     [
+      0.0,
+      [
+       0.18,
+       10.9
+      ]
+     ],
+     [
+      0.35,
+      [
+       0.0,
+       10.8
+      ]
+     ],
+     [
+      1.25,
+      [
+       0.0,
+       10.8
+      ]
+     ],
+     [
+      1.5,
+      [
+       0.0,
+       10.8
+      ]
+     ],
+     [
+      1.6,
+      [
+       0.0,
+       10.8
+      ]
+     ],
+     [
+      2.45,
+      [
+       -0.55,
+       10.55
+      ]
+     ],
+     [
+      5.25,
+      [
+       -0.55,
+       10.55
+      ]
+     ]
+    ],
+    "O2": [
+     [
+      -0.6,
+      [
+       6.92,
+       1.95
+      ]
+     ],
+     [
+      0.0,
+      [
+       6.95,
+       1.9
+      ]
+     ],
+     [
+      1.5,
+      [
+       6.95,
+       1.9
+      ]
+     ],
+     [
+      2.65,
+      [
+       6.95,
+       1.9
+      ]
+     ],
+     [
+      3.15,
+      [
+       6.9,
+       2.05
+      ]
+     ],
+     [
+      5.25,
+      [
+       6.9,
+       2.05
+      ]
+     ]
+    ],
+    "O3": [
+     [
+      -0.6,
+      [
+       -6.7,
+       4.7
+      ]
+     ],
+     [
+      0.0,
+      [
+       -6.62,
+       4.85
+      ]
+     ],
+     [
+      0.5,
+      [
+       -6.55,
+       5.0
+      ]
+     ],
+     [
+      1.5,
+      [
+       -6.55,
+       5.0
+      ]
+     ],
+     [
+      5.25,
+      [
+       -6.55,
+       5.0
+      ]
+     ]
+    ],
+    "O4": [
+     [
+      -0.6,
+      [
+       -2.3,
+       2.7
+      ]
+     ],
+     [
+      0.15,
+      [
+       -2.25,
+       2.78
+      ]
+     ],
+     [
+      0.62,
+      [
+       -1.3,
+       4.3
+      ]
+     ],
+     [
+      1.02,
+      [
+       -0.05,
+       5.7
+      ]
+     ],
+     [
+      1.38,
+      [
+       0.25,
+       6.1
+      ]
+     ],
+     [
+      1.5,
+      [
+       0.25,
+       6.1
+      ]
+     ],
+     [
+      5.25,
+      [
+       0.25,
+       6.1
+      ]
+     ]
+    ],
+    "O5": [
+     [
+      -0.6,
+      [
+       2.85,
+       2.05
+      ]
+     ],
+     [
+      0.0,
+      [
+       2.78,
+       2.12
+      ]
+     ],
+     [
+      0.6,
+      [
+       2.7,
+       2.2
+      ]
+     ],
+     [
+      1.5,
+      [
+       2.7,
+       2.2
+      ]
+     ],
+     [
+      1.85,
+      [
+       2.7,
+       2.2
+      ]
+     ],
+     [
+      2.4,
+      [
+       2.35,
+       2.05
+      ]
+     ],
+     [
+      5.25,
+      [
+       2.35,
+       2.05
+      ]
+     ]
+    ],
+    "X1": [
+     [
+      -0.6,
+      [
+       -1.35,
+       9.3
+      ]
+     ],
+     [
+      0.0,
+      [
+       -1.55,
+       9.05
+      ]
+     ],
+     [
+      0.55,
+      [
+       -1.92,
+       8.68
+      ]
+     ],
+     [
+      1.2,
+      [
+       -1.92,
+       8.68
+      ]
+     ],
+     [
+      1.65,
+      [
+       -1.97,
+       8.3
+      ]
+     ],
+     [
+      1.75,
+      [
+       -1.97,
+       8.3
+      ]
+     ],
+     [
+      2.6,
+      [
+       -1.55,
+       7.7
+      ]
+     ],
+     [
+      5.25,
+      [
+       -1.55,
+       7.7
+      ]
+     ]
+    ],
+    "X2": [
+     [
+      -0.6,
+      [
+       1.6,
+       9.35
+      ]
+     ],
+     [
+      0.0,
+      [
+       1.75,
+       9.05
+      ]
+     ],
+     [
+      0.55,
+      [
+       1.94,
+       8.7
+      ]
+     ],
+     [
+      1.2,
+      [
+       1.94,
+       8.7
+      ]
+     ],
+     [
+      1.65,
+      [
+       1.97,
+       8.31
+      ]
+     ],
+     [
+      1.72,
+      [
+       1.97,
+       8.31
+      ]
+     ],
+     [
+      2.6,
+      [
+       1.45,
+       7.6
+      ]
+     ],
+     [
+      2.75,
+      [
+       1.45,
+       7.6
+      ]
+     ],
+     [
+      3.6,
+      [
+       2.05,
+       7.1
+      ]
+     ],
+     [
+      5.25,
+      [
+       2.05,
+       7.1
+      ]
+     ]
+    ],
+    "X3": [
+     [
+      -0.6,
+      [
+       -3.7,
+       3.0
+      ]
+     ],
+     [
+      0.0,
+      [
+       -3.72,
+       3.02
+      ]
+     ],
+     [
+      0.32,
+      [
+       -3.72,
+       3.02
+      ]
+     ],
+     [
+      1.2,
+      [
+       -4.3,
+       3.35
+      ]
+     ],
+     [
+      1.5,
+      [
+       -4.3,
+       3.35
+      ]
+     ],
+     [
+      2.02,
+      [
+       -4.3,
+       3.35
+      ]
+     ],
+     [
+      3.2,
+      [
+       -2.25,
+       2.7
+      ]
+     ],
+     [
+      5.25,
+      [
+       -2.25,
+       2.7
+      ]
+     ]
+    ],
+    "X4": [
+     [
+      -0.6,
+      [
+       0.15,
+       2.95
+      ]
+     ],
+     [
+      0.0,
+      [
+       0.1,
+       3.0
+      ]
+     ],
+     [
+      0.32,
+      [
+       0.1,
+       3.0
+      ]
+     ],
+     [
+      0.85,
+      [
+       0.0,
+       3.25
+      ]
+     ],
+     [
+      1.5,
+      [
+       0.0,
+       3.25
+      ]
+     ],
+     [
+      1.65,
+      [
+       0.0,
+       3.25
+      ]
+     ],
+     [
+      1.85,
+      [
+       -0.08,
+       3.45
+      ]
+     ],
+     [
+      2.2,
+      [
+       -0.52,
+       4.38
+      ]
+     ],
+     [
+      2.42,
+      [
+       -0.66,
+       4.62
+      ]
+     ],
+     [
+      2.9,
+      [
+       -0.66,
+       4.62
+      ]
+     ],
+     [
+      3.55,
+      [
+       -0.1,
+       3.5
+      ]
+     ],
+     [
+      5.25,
+      [
+       -0.1,
+       3.5
+      ]
+     ]
+    ],
+    "X5": [
+     [
+      -0.6,
+      [
+       4.0,
+       2.95
+      ]
+     ],
+     [
+      0.0,
+      [
+       4.05,
+       3.0
+      ]
+     ],
+     [
+      0.52,
+      [
+       4.05,
+       3.0
+      ]
+     ],
+     [
+      1.1,
+      [
+       4.3,
+       3.35
+      ]
+     ],
+     [
+      1.5,
+      [
+       4.3,
+       3.35
+      ]
+     ],
+     [
+      1.68,
+      [
+       4.3,
+       3.35
+      ]
+     ],
+     [
+      1.9,
+      [
+       4.1,
+       3.26
+      ]
+     ],
+     [
+      2.3,
+      [
+       2.95,
+       2.98
+      ]
+     ],
+     [
+      2.55,
+      [
+       2.55,
+       2.85
+      ]
+     ],
+     [
+      2.75,
+      [
+       2.55,
+       2.85
+      ]
+     ],
+     [
+      3.0,
+      [
+       2.85,
+       2.76
+      ]
+     ],
+     [
+      3.45,
+      [
+       4.3,
+       2.42
+      ]
+     ],
+     [
+      3.8,
+      [
+       5.35,
+       2.2
+      ]
+     ],
+     [
+      4.1,
+      [
+       5.8,
+       2.12
+      ]
+     ],
+     [
+      5.25,
+      [
+       5.8,
+       2.12
+      ]
+     ]
+    ]
+   },
+   "ball_events_engine_s": [
+    {
+     "type": "hold",
+     "player": "O1",
+     "from": 0,
+     "to": 0.95,
+     "dribble": true,
+     "hand": 1
+    },
+    {
+     "type": "hold",
+     "player": "O1",
+     "from": 0.95,
+     "to": 1.65
+    },
+    {
+     "type": "pass",
+     "from": "O1",
+     "to": "O4",
+     "t0": 1.65,
+     "t1": 2.1,
+     "style": "chest",
+     "eyes": 0.25
+    },
+    {
+     "type": "hold",
+     "player": "O4",
+     "from": 2.1,
+     "to": 3.2
+    },
+    {
+     "type": "pass",
+     "from": "O4",
+     "to": "O2",
+     "t0": 3.2,
+     "t1": 3.85,
+     "style": "overhead",
+     "arc": 2.9,
+     "eyes": 0.15
+    },
+    {
+     "type": "hold",
+     "player": "O2",
+     "from": 3.85,
+     "to": 4.2
+    },
+    {
+     "type": "shot",
+     "player": "O2",
+     "t0": 4.2,
+     "t1": 5.25,
+     "make": true,
+     "side": 1
+    }
+   ],
+   "defensive_causes": {
+    "X1": [
+     {
+      "t": -0.6,
+      "cause": "pre-roll: top-left area, pressure on the ball arriving at the top"
+     },
+     {
+      "t": 0.15,
+      "cause": "O4 flashes and O1 holds at the top: X1 settles between the ball and O3 (left wing)"
+     },
+     {
+      "t": 1.05,
+      "cause": "entry pass released: drops a step toward the high post"
+     },
+     {
+      "t": 1.5,
+      "cause": "O4 catches: drops toward the high post"
+     }
+    ],
+    "X2": [
+     {
+      "t": -0.6,
+      "cause": "pre-roll: top-right area, pressure on the ball arriving at the top"
+     },
+     {
+      "t": 0.15,
+      "cause": "O1 sets at the top: settles in the top-right gap"
+     },
+     {
+      "t": 1.05,
+      "cause": "entry pass released: drops a step toward the high post"
+     },
+     {
+      "t": 1.5,
+      "cause": "O4 catches: drops toward the high post"
+     },
+     {
+      "t": 2.6,
+      "cause": "kick pass released: turns and drifts toward the ball side (too far to help)"
+     }
+    ],
+    "X3": [
+     {
+      "t": -0.6,
+      "cause": "pre-roll: left low area, O4 on the left block"
+     },
+     {
+      "t": 0.15,
+      "cause": "O4 flashes out of his area: drifts out toward O3 on the left wing"
+     },
+     {
+      "t": 1.85,
+      "cause": "X4 has left the back line: X3 sinks to protect the rim"
+     }
+    ],
+    "X4": [
+     {
+      "t": -0.6,
+      "cause": "pre-roll: middle of the back line"
+     },
+     {
+      "t": 0.15,
+      "cause": "O4 flashes high: one step up, talks"
+     },
+     {
+      "t": 1.5,
+      "cause": "O4 catches facing the rim: X4 STEPS UP to take the jumper away"
+     },
+     {
+      "t": 2.6,
+      "cause": "kick pass released: recovers toward the rim"
+     }
+    ],
+    "X5": [
+     {
+      "t": -0.6,
+      "cause": "pre-roll: right low area (O5 short corner, O2 corner)"
+     },
+     {
+      "t": 0.35,
+      "cause": "ball set at the top: shades toward the corner shooter"
+     },
+     {
+      "t": 1.5,
+      "cause": "X4 steps up and O5 is alone behind him: X5 COLLAPSES onto O5 (takes the dump away)"
+     },
+     {
+      "t": 2.6,
+      "cause": "kick pass released: closes out to the corner, late"
+     }
+    ]
+   }
+  }
+ },
+ "corrections_log": [
+  {
+   "date": "2026-11-28",
+   "what": "brief table used as the catch state (K3)",
+   "change": "the table puts O4 already at the free-throw line, which is the decision moment; the common play starts earlier (O4 on the left block, flash, entry pass) and arrives EXACTLY at the table at K3, except the three changes below"
+  },
+  {
+   "date": "2026-11-28",
+   "what": "O2 (6.55, 5.00) -> (6.95, 1.90), right corner",
+   "change": "at (6.55, 5.00) O2 is a wing above the free-throw line extended: in a 2-3 that spot belongs to the top defender X2, so X5 collapsing would not open him. In the corner he is X5's responsibility: X5's inward slide is exactly what leaves him open (Branch C), and an X5 that stays home is what keeps the dump open (Branch B). Behind the corner three (0.35 m outside the 6.60 m line, 0.55 m from the sideline)"
+  },
+  {
+   "date": "2026-11-28",
+   "what": "O5 (-2.70, 2.20) -> (2.70, 2.20), mirrored to the right short corner",
+   "change": "the dump and the kick must be the SAME defender's dilemma: with O5 on X5's side, X5 either stays with the corner (dump open behind X4) or collapses onto O5 (kick open). On the left, X5 would have to cross the lane (~5 m) to take the dump away: not physically possible in the decision time"
+  },
+  {
+   "date": "2026-11-28",
+   "what": "X1/X2 (+-2.15, 8.20) -> (+-1.95, 8.30)",
+   "change": "0.22 m narrower: at the catch they have just dropped a step toward the high post after the entry pass (a zone that does not react at all would be 'stationary cones'). The entry lane is still open between them"
+  }
+ ],
+ "honesty": "This is a teaching model of ONE high-post situation. A well-drilled 2-3 can deny the flash, front the high post or rotate in time; the reads (shoot / dump / kick) are conditional on what the defense does, never automatic."
+}

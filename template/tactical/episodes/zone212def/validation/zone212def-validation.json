@@ -1,0 +1,484 @@
+{
+ "pass": true,
+ "rows": [
+  {
+   "section": "FORMATION",
+   "check": "frame 0 reads 2-1-2 (two up / one middle / two low, X1 left, X2 right)",
+   "status": "PASS",
+   "value": {
+    "X1": [
+     1.65,
+     7.05
+    ],
+    "X2": [
+     -1.65,
+     7.05
+    ],
+    "X3": [
+     0,
+     5.35
+    ],
+    "X4": [
+     1.95,
+     2.45
+    ],
+    "X5": [
+     -1.95,
+     2.45
+    ]
+   }
+  },
+  {
+   "section": "FORMATION",
+   "check": "X1 holds his spot during the set (0-4.0 s)",
+   "status": "PASS",
+   "value": "max drift 0.000 m"
+  },
+  {
+   "section": "FORMATION",
+   "check": "X2 holds his spot during the set (0-4.0 s)",
+   "status": "PASS",
+   "value": "max drift 0.000 m"
+  },
+  {
+   "section": "FORMATION",
+   "check": "X3 holds his spot during the set (0-4.0 s)",
+   "status": "PASS",
+   "value": "max drift 0.000 m"
+  },
+  {
+   "section": "FORMATION",
+   "check": "X4 holds his spot during the set (0-4.0 s)",
+   "status": "PASS",
+   "value": "max drift 0.000 m"
+  },
+  {
+   "section": "FORMATION",
+   "check": "X5 holds his spot during the set (0-4.0 s)",
+   "status": "PASS",
+   "value": "max drift 0.000 m"
+  },
+  {
+   "section": "FORMATION",
+   "check": "O1 has the ball during the set",
+   "status": "PASS",
+   "value": "holder O1"
+  },
+  {
+   "section": "X2_HOLD",
+   "check": "X2 does not move before O1_PASS_RELEASE + 0.15 s",
+   "status": "PASS",
+   "value": "first displacement 4.300 s, O1_PASS_RELEASE 4.0 s"
+  },
+  {
+   "section": "EVENTS",
+   "check": "X1: every movement onset follows an event (>= 0.15 s) inside a moving state",
+   "status": "PASS",
+   "value": "6 onsets [4.27, 6.71, 9.29, 12.57, 14.35, 16.44]; bad []"
+  },
+  {
+   "section": "EVENTS",
+   "check": "X1: no hold state drifts more than 0.3 m",
+   "status": "PASS",
+   "value": "ok"
+  },
+  {
+   "section": "EVENTS",
+   "check": "X2: every movement onset follows an event (>= 0.15 s) inside a moving state",
+   "status": "PASS",
+   "value": "6 onsets [4.26, 6.67, 9.24, 12.56, 14.38, 16.01]; bad []"
+  },
+  {
+   "section": "EVENTS",
+   "check": "X2: no hold state drifts more than 0.3 m",
+   "status": "PASS",
+   "value": "ok"
+  },
+  {
+   "section": "EVENTS",
+   "check": "X3: every movement onset follows an event (>= 0.15 s) inside a moving state",
+   "status": "PASS",
+   "value": "7 onsets [4.27, 6.67, 9.26, 10.79, 12.57, 14.37, 16.0]; bad []"
+  },
+  {
+   "section": "EVENTS",
+   "check": "X3: no hold state drifts more than 0.3 m",
+   "status": "PASS",
+   "value": "ok"
+  },
+  {
+   "section": "EVENTS",
+   "check": "X4: every movement onset follows an event (>= 0.15 s) inside a moving state",
+   "status": "PASS",
+   "value": "6 onsets [4.31, 6.68, 9.3, 12.64, 14.38, 16.34]; bad []"
+  },
+  {
+   "section": "EVENTS",
+   "check": "X4: no hold state drifts more than 0.3 m",
+   "status": "PASS",
+   "value": "ok"
+  },
+  {
+   "section": "EVENTS",
+   "check": "X5: every movement onset follows an event (>= 0.15 s) inside a moving state",
+   "status": "PASS",
+   "value": "6 onsets [4.28, 6.66, 9.3, 12.64, 14.41, 15.98]; bad []"
+  },
+  {
+   "section": "EVENTS",
+   "check": "X5: no hold state drifts more than 0.3 m",
+   "status": "PASS",
+   "value": "ok"
+  },
+  {
+   "section": "COVERAGE",
+   "check": "[BALL WING 5.55 s] X2 contains the ball (<= 1.4 m from O2)",
+   "status": "PASS",
+   "value": 1.17
+  },
+  {
+   "section": "COVERAGE",
+   "check": "[BALL WING 5.55 s] X1 drops to the middle lane / high post (<= 0.9 m from the nail)",
+   "status": "PASS",
+   "value": 0.57
+  },
+  {
+   "section": "COVERAGE",
+   "check": "[BALL WING 5.55 s] X3 shades to the ball side (x < -0.8)",
+   "status": "PASS",
+   "value": -1.35
+  },
+  {
+   "section": "COVERAGE",
+   "check": "[BALL WING 5.55 s] X5 ready for the corner (ball-side low, x < -2.4)",
+   "status": "PASS",
+   "value": -2.9
+  },
+  {
+   "section": "COVERAGE",
+   "check": "[BALL WING 5.55 s] X4 protects the rim (<= 1.1 m)",
+   "status": "PASS",
+   "value": 0.95
+  },
+  {
+   "section": "COVERAGE",
+   "check": "[BALL WING 5.55 s] nobody else within 2.5 m of O2 (one contains, four cover)",
+   "status": "PASS",
+   "value": {
+    "X1": 5.93,
+    "X3": 4.56,
+    "X4": 7.5,
+    "X5": 5.17
+   }
+  },
+  {
+   "section": "COVERAGE",
+   "check": "[BALL CORNER 7.80 s] X5 closes out on O4 (<= 1.3 m)",
+   "status": "PASS",
+   "value": 1.09
+  },
+  {
+   "section": "COVERAGE",
+   "check": "[BALL CORNER 7.80 s] X5 protects the baseline (not above O4 by > 0.6 m: no straight line drive past the baseline side)",
+   "status": "PASS",
+   "value": 0.4
+  },
+  {
+   "section": "COVERAGE",
+   "check": "[BALL CORNER 7.80 s] X3 in front of the ball-side low post (<= 1.0 m from the right block)",
+   "status": "PASS",
+   "value": 0.48
+  },
+  {
+   "section": "COVERAGE",
+   "check": "[BALL CORNER 7.80 s] X4 stays at the rim (<= 1.2 m)",
+   "status": "PASS",
+   "value": 0.76
+  },
+  {
+   "section": "COVERAGE",
+   "check": "[BALL CORNER 7.80 s] X2 at the elbow / return lane (<= 1.0 m from the right elbow)",
+   "status": "PASS",
+   "value": 0.74
+  },
+  {
+   "section": "COVERAGE",
+   "check": "[BALL CORNER 7.80 s] X1 covers the high post (<= 0.8 m from the free-throw line middle)",
+   "status": "PASS",
+   "value": 0.6
+  },
+  {
+   "section": "COVERAGE",
+   "check": "[BALL CORNER 7.80 s] X3 is not a second trapper (> 2.5 m from O4)",
+   "status": "PASS",
+   "value": 3.8
+  },
+  {
+   "section": "COVERAGE",
+   "check": "[CUTTER ON THE BLOCK 8.10 s] X3 fronts O5: between the ball and O5 (0.5 < u < 1), <= 0.9 m off the passing line",
+   "status": "PASS",
+   "value": {
+    "u": 0.66,
+    "off": 0.75
+   }
+  },
+  {
+   "section": "COVERAGE",
+   "check": "[CUTTER ON THE BLOCK 8.10 s] no pass to O5 is thrown",
+   "status": "PASS",
+   "value": "none"
+  },
+  {
+   "section": "COVERAGE",
+   "check": "[HIGH-POST FLASH 11.36 s] O3 is at the high post (<= 0.9 m from the free-throw line middle)",
+   "status": "PASS",
+   "value": 0.57
+  },
+  {
+   "section": "COVERAGE",
+   "check": "[HIGH-POST FLASH 11.36 s] X3 denies: on the ball side of O3 (0.6 < u < 1), <= 0.6 m off the lane",
+   "status": "PASS",
+   "value": {
+    "u": 0.87,
+    "off": 0.4
+   }
+  },
+  {
+   "section": "COVERAGE",
+   "check": "[HIGH-POST FLASH 11.36 s] X3 is in a denial posture (trap arms in the lane)",
+   "status": "PASS",
+   "value": "trap"
+  },
+  {
+   "section": "COVERAGE",
+   "check": "[HIGH-POST FLASH 11.36 s] no pass to O3 at the high post; no fake steal (ball stays with O2)",
+   "status": "PASS",
+   "value": "O2"
+  },
+  {
+   "section": "COVERAGE",
+   "check": "[BALL TOP 13.45 s] X2 steps out to O1 (<= 1.7 m)",
+   "status": "PASS",
+   "value": 1.66
+  },
+  {
+   "section": "COVERAGE",
+   "check": "[BALL TOP 13.45 s] X1 recovered to his side (x > 1.2)",
+   "status": "PASS",
+   "value": 1.75
+  },
+  {
+   "section": "COVERAGE",
+   "check": "[BALL TOP 13.45 s] X3 back at the high post (<= 0.7 m)",
+   "status": "PASS",
+   "value": 0.1
+  },
+  {
+   "section": "COVERAGE",
+   "check": "[BALL TOP 13.45 s] X4 / X5 back on the blocks",
+   "status": "PASS",
+   "value": "ok"
+  },
+  {
+   "section": "COVERAGE",
+   "check": "[LEFT WING CLOSEOUT 15.75 s] X1 arrives (<= 1.3 m from O3 at the release)",
+   "status": "PASS",
+   "value": 1.2
+  },
+  {
+   "section": "COVERAGE",
+   "check": "[LEFT WING CLOSEOUT 15.75 s] controlled: a real closeout (peak > 2.5 m/s in the last 1.6 s) that has stopped (< 0.6 m/s) at the release",
+   "status": "PASS",
+   "value": [
+    2.18,
+    1.29,
+    0.48,
+    0.03,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "section": "COVERAGE",
+   "check": "[LEFT WING CLOSEOUT 15.75 s] X1 never runs past O3 (always between O3 and the rim)",
+   "status": "PASS",
+   "value": "ok"
+  },
+  {
+   "section": "COVERAGE",
+   "check": "[LEFT WING CLOSEOUT 15.75 s] X5 is the rim helper (<= 1.1 m)",
+   "status": "PASS",
+   "value": 0.88
+  },
+  {
+   "section": "COVERAGE",
+   "check": "[LEFT WING CLOSEOUT 15.75 s] O3 shoots from behind the arc",
+   "status": "PASS",
+   "value": 7.48
+  },
+  {
+   "section": "COVERAGE",
+   "check": "[BOX-OUT 17.40 s] X5 boxes out O5: contact distance 0.55-0.95 m, X5 closer to the rim",
+   "status": "PASS",
+   "value": {
+    "dist": 0.72,
+    "x_rim": 1.45,
+    "o_rim": 2.12
+   }
+  },
+  {
+   "section": "COVERAGE",
+   "check": "[BOX-OUT 17.40 s] X2 boxes out O2: contact distance 0.55-0.95 m, X2 closer to the rim",
+   "status": "PASS",
+   "value": {
+    "dist": 0.59,
+    "x_rim": 3.67,
+    "o_rim": 4.26
+   }
+  },
+  {
+   "section": "COVERAGE",
+   "check": "[BOX-OUT 17.40 s] X3 boxes out O1: contact distance 0.55-0.95 m, X3 closer to the rim",
+   "status": "PASS",
+   "value": {
+    "dist": 0.69,
+    "x_rim": 4.81,
+    "o_rim": 5.49
+   }
+  },
+  {
+   "section": "COVERAGE",
+   "check": "[BOX-OUT 17.40 s] X1 boxes out O3: contact distance 0.55-0.95 m, X1 closer to the rim",
+   "status": "PASS",
+   "value": {
+    "dist": 0.66,
+    "x_rim": 6.34,
+    "o_rim": 7.0
+   }
+  },
+  {
+   "section": "COVERAGE",
+   "check": "[REBOUND 17.65 s] X4 (the free defender in his area) secures it",
+   "status": "PASS",
+   "value": "X4"
+  },
+  {
+   "section": "COVERAGE",
+   "check": "[REBOUND 17.65 s] the ball is caught above the shoulders (z >= 1.5 m) close to X4 (<= 0.75 m)",
+   "status": "PASS",
+   "value": {
+    "z": 1.72,
+    "dist": 0.65
+   }
+  },
+  {
+   "section": "COVERAGE",
+   "check": "[REBOUND 17.65 s] no offensive player closer to the ball than X4 at the catch",
+   "status": "PASS",
+   "value": "ok"
+  },
+  {
+   "section": "COVERAGE",
+   "check": "[REBOUND 17.65 s] the ball never touched the floor before the catch",
+   "status": "PASS",
+   "value": 1.77
+  },
+  {
+   "section": "CALLS",
+   "check": "BALL! by X2 at 4.8 s is real: X2 is on the catch: he has the ball",
+   "status": "PASS",
+   "value": "ok"
+  },
+  {
+   "section": "CALLS",
+   "check": "CUTTER! by X4 at 7.7 s is real: O5 cuts along the baseline in front of X4",
+   "status": "PASS",
+   "value": "ok"
+  },
+  {
+   "section": "CALLS",
+   "check": "HELP! by X5 at 14.9 s is real: ball on the left wing: X5 is the helper at the rim",
+   "status": "PASS",
+   "value": "ok"
+  },
+  {
+   "section": "CALLS",
+   "check": "SHOT! by X1 at 15.77 s is real: the shot leaves O3's hands",
+   "status": "PASS",
+   "value": "ok"
+  },
+  {
+   "section": "KINEMATICS",
+   "check": "X1: max speed <= 5.6 m/s, max |accel| <= 9.5 m/s^2",
+   "status": "PASS",
+   "value": "v 3.58 m/s, a 8.99 m/s^2 @ 7.35 s"
+  },
+  {
+   "section": "KINEMATICS",
+   "check": "X2: max speed <= 5.6 m/s, max |accel| <= 9.5 m/s^2",
+   "status": "PASS",
+   "value": "v 4.29 m/s, a 9.06 m/s^2 @ 17.00 s"
+  },
+  {
+   "section": "KINEMATICS",
+   "check": "X3: max speed <= 5.6 m/s, max |accel| <= 9.5 m/s^2",
+   "status": "PASS",
+   "value": "v 4.40 m/s, a 9.10 m/s^2 @ 6.90 s"
+  },
+  {
+   "section": "KINEMATICS",
+   "check": "X4: max speed <= 5.6 m/s, max |accel| <= 9.5 m/s^2",
+   "status": "PASS",
+   "value": "v 2.90 m/s, a 8.99 m/s^2 @ 16.50 s"
+  },
+  {
+   "section": "KINEMATICS",
+   "check": "X5: max speed <= 5.6 m/s, max |accel| <= 9.5 m/s^2",
+   "status": "PASS",
+   "value": "v 3.99 m/s, a 8.99 m/s^2 @ 10.25 s"
+  },
+  {
+   "section": "KINEMATICS",
+   "check": "O1: max speed <= 7.0 m/s, max |accel| <= 9.5 m/s^2",
+   "status": "PASS",
+   "value": "v 3.27 m/s, a 7.99 m/s^2 @ 16.95 s"
+  },
+  {
+   "section": "KINEMATICS",
+   "check": "O2: max speed <= 7.0 m/s, max |accel| <= 9.5 m/s^2",
+   "status": "PASS",
+   "value": "v 4.04 m/s, a 8.02 m/s^2 @ 17.15 s"
+  },
+  {
+   "section": "KINEMATICS",
+   "check": "O3: max speed <= 7.0 m/s, max |accel| <= 9.5 m/s^2",
+   "status": "PASS",
+   "value": "v 5.03 m/s, a 8.06 m/s^2 @ 12.35 s"
+  },
+  {
+   "section": "KINEMATICS",
+   "check": "O4: max speed <= 7.0 m/s, max |accel| <= 9.5 m/s^2",
+   "status": "PASS",
+   "value": "v 0.00 m/s, a 0.00 m/s^2 @ 0.00 s"
+  },
+  {
+   "section": "KINEMATICS",
+   "check": "O5: max speed <= 7.0 m/s, max |accel| <= 9.5 m/s^2",
+   "status": "PASS",
+   "value": "v 5.41 m/s, a 7.97 m/s^2 @ 16.15 s"
+  },
+  {
+   "section": "KINEMATICS",
+   "check": "no two bodies closer than 0.55 m (no interpenetration)",
+   "status": "PASS",
+   "value": "min 0.59 m O2-X2 @ 17.47 s"
+  },
+  {
+   "section": "KINEMATICS",
+   "check": "ball continuity: no frame-to-frame jump > 0.2 m at 120 fps (24 m/s)",
+   "status": "PASS",
+   "value": "max 0.092 m @ 14.800 s"
+  }
+ ]
+}

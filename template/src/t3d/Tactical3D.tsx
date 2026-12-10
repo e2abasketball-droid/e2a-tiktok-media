@@ -58,6 +58,10 @@ type ScreenItem = Timed & ({type: 'title'; lines: string[]; y?: number; size?: n
      /** V3 2026-11-24 (opt-in): 'depth' = grows out of the court (0.35 -> 1.06 -> 1, shadow deepens); out = anchor where it lifts off and fades (0.28 s) */ enter?: 'depth'; out?: Anchor}
   | {type: 'verdict'; text: string; tone: 'red' | 'green'; y?: number; size?: number}
   | {type: 'section'; n: string; text: string; y?: number}
+  /** 2026-11-30 (2-1-2 zone, opt-in): E2A FOUR-READ label interface: a row of numbered read tabs (1 SHOOT, 2 DUMP...).
+   *  keys = [anchor, index] steps: index >= 0 lights that tab (gold, slightly larger) and dims the others; -1 = all
+   *  neutral; 99 = all lit (recap). Reusable for any 2-5 read decision tree. */
+  | {type: 'reads'; labels: string[]; keys: [Anchor, number][]; y?: number; size?: number}
   /** 2026-11-24 (NBA vs EuroLeague): league tag, NBA vs EUROLEAGUE lock-up, regulation clocks, a player's personal-foul
    *  track, a big 1-2-3 count. Inner times are anchors (resolved like `counter` steps). */
   | {type: 'league'; league: League; y?: number; align?: 'left' | 'center' | 'right'; size?: number}

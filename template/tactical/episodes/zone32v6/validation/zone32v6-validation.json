@@ -1,0 +1,468 @@
+{
+ "passed": 43,
+ "warnings": 1,
+ "failed": 0,
+ "verdict": "PASS",
+ "rows": [
+  {
+   "section": "PLAY",
+   "check": "10 players (5 O, 5 X) tracked for the whole play",
+   "status": "PASS",
+   "value": "745 frames"
+  },
+  {
+   "section": "PLAY",
+   "check": "3-2 shape at START_ALIGNMENT: X1 top, X2 upper left, X3 upper right, X4 lower left, X5 lower right",
+   "status": "PASS",
+   "value": "X1(-0.3,8.0) X2(-3.4,5.3) X3(3.5,5.7) X4(-2.8,2.6) X5(2.2,2.2)"
+  },
+  {
+   "section": "PLAY",
+   "check": "everyone in bounds (centre >= 0.2 m inside the lines)",
+   "status": "PASS",
+   "value": "ok"
+  },
+  {
+   "section": "PLAY",
+   "check": "top speed <= 7.5 m/s (all ten)",
+   "status": "PASS",
+   "value": "max 5.80 m/s (O1 at +1.98 s)"
+  },
+  {
+   "section": "PLAY",
+   "check": "acceleration <= 14.0 m/s^2 (all ten)",
+   "status": "WARN",
+   "value": "max 13.0 m/s^2 (X5 at +3.97 s)"
+  },
+  {
+   "section": "PLAY",
+   "check": "no bodies overlap (>= 0.5 m centre to centre)",
+   "status": "PASS",
+   "value": "min 0.61 m (O1-X4 at +2.68 s)"
+  },
+  {
+   "section": "PLAY",
+   "check": "ball 3D speed <= 16 m/s frame to frame (no teleports)",
+   "status": "PASS",
+   "value": "max 12.4 m/s"
+  },
+  {
+   "section": "PLAY",
+   "check": "ball always in a hand or in flight until the finish",
+   "status": "PASS",
+   "value": "0 orphan frames"
+  },
+  {
+   "section": "PLAY",
+   "check": "pass O1->O2 clears every reach envelope (OPEN)",
+   "status": "PASS",
+   "value": "OPEN: closest X1 0.38 m at +0.92 s, ball 1.20 m"
+  },
+  {
+   "section": "PLAY",
+   "check": "pass O1->O2 never passes through a body",
+   "status": "PASS",
+   "value": "ok"
+  },
+  {
+   "section": "PLAY",
+   "check": "pass O1->O2 speed 6-14 m/s",
+   "status": "PASS",
+   "value": "7.6 m/s over 4.16 m"
+  },
+  {
+   "section": "PLAY",
+   "check": "pass O2->O5 clears every reach envelope (OPEN)",
+   "status": "PASS",
+   "value": "OPEN: closest X2 0.39 m at +2.12 s, ball 1.40 m"
+  },
+  {
+   "section": "PLAY",
+   "check": "pass O2->O5 never passes through a body",
+   "status": "PASS",
+   "value": "ok"
+  },
+  {
+   "section": "PLAY",
+   "check": "pass O2->O5 speed 6-14 m/s",
+   "status": "PASS",
+   "value": "9.7 m/s over 4.85 m"
+  },
+  {
+   "section": "PLAY",
+   "check": "pass O5->O4 clears every reach envelope (OPEN)",
+   "status": "PASS",
+   "value": "OPEN: closest X5 0.32 m at +3.42 s, ball 0.75 m"
+  },
+  {
+   "section": "PLAY",
+   "check": "pass O5->O4 never passes through a body",
+   "status": "PASS",
+   "value": "ok"
+  },
+  {
+   "section": "PLAY",
+   "check": "pass O5->O4 speed 6-14 m/s",
+   "status": "PASS",
+   "value": "9.6 m/s over 5.30 m"
+  },
+  {
+   "section": "PLAY",
+   "check": "X1 sags onto the high post (y drops >= 0.5 m between the first pass and the high-low pass)",
+   "status": "PASS",
+   "value": "y 7.52 -> 6.75"
+  },
+  {
+   "section": "PLAY",
+   "check": "the catch BEATS X1: X1 still above O5 (y + 0.5 m) and >= 0.8 m away at the high-post catch",
+   "status": "PASS",
+   "value": "X1 y 7.80 vs O5 y 5.85, 2.03 m"
+  },
+  {
+   "section": "PLAY",
+   "check": "X5 (weak-side low) slides to the middle of the lane before the high-post catch (|x| <= 1.0 m)",
+   "status": "PASS",
+   "value": "min |x| 0.65 m"
+  },
+  {
+   "section": "PLAY",
+   "check": "X3 stays with the weak-side shooter O3 (<= 2.4 m all play): O3 occupies a real defender",
+   "status": "PASS",
+   "value": "max 2.24 m"
+  },
+  {
+   "section": "PLAY",
+   "check": "X4 goes with O1 to the ball-side corner (<= 2.0 m once O1 arrives): the overload occupies him",
+   "status": "PASS",
+   "value": "max 1.69 m"
+  },
+  {
+   "section": "PLAY",
+   "check": "O5 catches at the high post (free-throw line area: |x| <= 1.6, 5.2 <= y <= 6.6)",
+   "status": "PASS",
+   "value": "(-0.45, 5.85)"
+  },
+  {
+   "section": "PLAY",
+   "check": "O5 FLASHES (moves >= 3 m from the block to the catch, not a stationary passer)",
+   "status": "PASS",
+   "value": "3.94 m, onset +1.26 s"
+  },
+  {
+   "section": "PLAY",
+   "check": "HIGH_POST_THREAT: O5 squared to the rim (facing within 35 deg) within 4.7 m of the hoop",
+   "status": "PASS",
+   "value": "28 deg, 4.30 m"
+  },
+  {
+   "section": "PLAY",
+   "check": "DEFENDER_HELP_COMMIT: the simulation's helper is a LOW defender (first to attack O5 after the catch, X1 excluded: he trails)",
+   "status": "PASS",
+   "value": "X5 at +2.77 s"
+  },
+  {
+   "section": "PLAY",
+   "check": "X5 commits only AFTER the catch (cause >= 0.15 s)",
+   "status": "PASS",
+   "value": "onset +2.77 s, catch +2.50 s"
+  },
+  {
+   "section": "PLAY",
+   "check": "X5 REALLY commits (closes >= 1.5 m toward O5 before the high-low pass)",
+   "status": "PASS",
+   "value": "1.59 m"
+  },
+  {
+   "section": "PLAY",
+   "check": "BASELINE_CUT is timed to the commitment (O4 starts 0.05-0.5 s after the helper)",
+   "status": "PASS",
+   "value": "helper +2.77 s, cut +2.87 s"
+  },
+  {
+   "section": "PLAY",
+   "check": "O4 cuts BEHIND the help (along the baseline, y <= 1.8 m, while the helper is above y 3.0 at the pass)",
+   "status": "PASS",
+   "value": "O4 max y 1.45, X5 y 3.67"
+  },
+  {
+   "section": "PLAY",
+   "check": "PASSING_LANE_OPEN measured (segment O5->O4 clear of every defender by >= 0.9 m) BEFORE the release",
+   "status": "PASS",
+   "value": "open +3.06 s, release +3.30 s"
+  },
+  {
+   "section": "PLAY",
+   "check": "the lane is still open at the release",
+   "status": "PASS",
+   "value": "X5 1.53 m"
+  },
+  {
+   "section": "PLAY",
+   "check": "X5 turns back to the rim only after the pass (cause >= 0.15 s)",
+   "status": "PASS",
+   "value": "+3.93 s"
+  },
+  {
+   "section": "PLAY",
+   "check": "O4 open at the catch (nearest defender >= 2.0 m)",
+   "status": "PASS",
+   "value": "X3 3.41 m"
+  },
+  {
+   "section": "PLAY",
+   "check": "catch to layup >= 0.65 s (legal 1-2 gather after the catch, Motion V4 lesson)",
+   "status": "PASS",
+   "value": "0.67 s"
+  },
+  {
+   "section": "PLAY",
+   "check": "help is late at the release (nearest defender >= 1.0 m and NOT between O4 and the rim)",
+   "status": "PASS",
+   "value": "X5 1.98 m, between=False"
+  },
+  {
+   "section": "PLAY",
+   "check": "layup released within 1.5 m of the hoop (no dunk: layup event, hand 1, H 0.42)",
+   "status": "PASS",
+   "value": "0.95 m"
+  },
+  {
+   "section": "PLAY",
+   "check": "no defender is motionless after the first pass (each moves >= 0.3 m)",
+   "status": "PASS",
+   "value": "all move"
+  },
+  {
+   "section": "PLAY",
+   "check": "X1: every movement onset follows a declared cause by >= 0.15 s",
+   "status": "PASS",
+   "value": "-0.13s <- pre-roll: top of the 3-2, on the ball (+0.467s); +2.41s <- first pass released to the wing: turns t (+1.508s)"
+  },
+  {
+   "section": "PLAY",
+   "check": "X2: every movement onset follows a declared cause by >= 0.15 s",
+   "status": "PASS",
+   "value": "+1.41s <- first pass released to O2: closes out on (+0.508s); +2.73s <- ball inside to O5: sinks one step toward (+0.233s)"
+  },
+  {
+   "section": "PLAY",
+   "check": "X3: every movement onset follows a declared cause by >= 0.15 s",
+   "status": "PASS",
+   "value": "+1.14s <- ball moves to the far wing: sinks toward (+0.242s); +3.43s <- ball moves to the far wing: sinks toward (+2.533s)"
+  },
+  {
+   "section": "PLAY",
+   "check": "X4: every movement onset follows a declared cause by >= 0.15 s",
+   "status": "PASS",
+   "value": "+1.18s <- ball to the wing + O1 cutting to the bal (+0.275s); +4.09s <- ball caught at the rim on the far side:  (+0.242s)"
+  },
+  {
+   "section": "PLAY",
+   "check": "X5: every movement onset follows a declared cause by >= 0.15 s",
+   "status": "PASS",
+   "value": "+1.14s <- ball moves to the far wing: slides to th (+0.242s); +2.73s <- O5 catches at the free-throw line and fa (+0.225s); +3.88s <- bounce pass released behind him: turns a (+0.583s)"
+  },
+  {
+   "section": "PLAY",
+   "check": "event timeline complete and in order (15 brief events; the flash may start while the first pass is in the air)",
+   "status": "PASS",
+   "value": "START_ALIGNMENT=0.0 FIRST_PASS_RELEASE=0.9 FIRST_PASS_CATCH=1.45 HIGH_POST_FLASH_START=1.258 HIGH_POST_CATCH=2.5 HIGH_POST_THREAT=2.62 DEFENDER_HELP_COMMIT=2.775 BASELINE_CUT_START=2.867 PASSING_LANE_OPEN=3.058 HIGH_LOW_PASS_RELEASE=3.3 CUTTER_CATCH=3.85 LAYUP_TAKEOFF=4.297 SHOT_RELEASE=4.525 BALL_THROUGH_RIM=4.942 PLAY_END=5.6"
+  }
+ ],
+ "lanes": {
+  "O1->O2": {
+   "state": "OPEN",
+   "closest": "X1",
+   "clearance_m": 0.384,
+   "per_defender": {
+    "X1": 0.384,
+    "X2": 0.422,
+    "X3": 5.186,
+    "X4": 3.207,
+    "X5": 6.315
+   }
+  },
+  "O2->O5": {
+   "state": "OPEN",
+   "closest": "X2",
+   "clearance_m": 0.387,
+   "per_defender": {
+    "X1": 0.399,
+    "X2": 0.387,
+    "X3": 2.827,
+    "X4": 3.119,
+    "X5": 2.798
+   }
+  },
+  "O5->O4": {
+   "state": "OPEN",
+   "closest": "X5",
+   "clearance_m": 0.322,
+   "per_defender": {
+    "X1": 0.528,
+    "X2": 2.499,
+    "X3": 1.688,
+    "X4": 4.841,
+    "X5": 0.322
+   }
+  }
+ },
+ "events_owner_s": {
+  "START_ALIGNMENT": 0.0,
+  "FIRST_PASS_RELEASE": 0.9,
+  "FIRST_PASS_CATCH": 1.45,
+  "HIGH_POST_FLASH_START": 1.258,
+  "HIGH_POST_CATCH": 2.5,
+  "HIGH_POST_THREAT": 2.62,
+  "DEFENDER_HELP_COMMIT": 2.775,
+  "BASELINE_CUT_START": 2.867,
+  "PASSING_LANE_OPEN": 3.058,
+  "HIGH_LOW_PASS_RELEASE": 3.3,
+  "CUTTER_CATCH": 3.85,
+  "LAYUP_TAKEOFF": 4.297,
+  "SHOT_RELEASE": 4.525,
+  "BALL_THROUGH_RIM": 4.942,
+  "PLAY_END": 5.6
+ },
+ "advantage": {
+  "helper": "X5",
+  "helper_onset_s": 2.775,
+  "helper_gain_toward_O5_m": 1.59,
+  "lane_open_s": 3.058,
+  "lane_clearance_at_release_m": 1.53,
+  "lane_closest_at_release": "X5",
+  "nearest_at_catch": {
+   "id": "X3",
+   "m": 3.41
+  },
+  "nearest_at_release": {
+   "id": "X5",
+   "m": 1.98
+  },
+  "helper_to_O4_at_catch_m": 4.69,
+  "X3_to_O4_at_catch_m": 3.41,
+  "X4_to_O4_at_catch_m": 7.61,
+  "x1_to_O5_at_hp_catch_m": 2.03,
+  "advantage": "X5 commits 1.59 m toward O5; the lane opens at +3.06 s; O4 catches 3.41 m from the nearest defender (X3) and releases 1.98 m from X5"
+ },
+ "truth_windows_owner_s": {
+  "shape_32": [
+   [
+    -0.6,
+    2.508
+   ]
+  ],
+  "o5_flash": [
+   [
+    1.258,
+    2.508
+   ]
+  ],
+  "hp_catch": [
+   [
+    2.5,
+    3.308
+   ]
+  ],
+  "help_commit": [
+   [
+    2.933,
+    3.858
+   ]
+  ],
+  "space_open": [
+   [
+    3.108,
+    3.958
+   ]
+  ],
+  "lane_open": [
+   [
+    3.058,
+    3.308
+   ]
+  ],
+  "o4_open": [
+   [
+    2.867,
+    4.683
+   ]
+  ]
+ },
+ "defensive_audit": {
+  "X1": [
+   {
+    "onset": -0.133,
+    "cause": "pre-roll: top of the 3-2, on the ball",
+    "reaction": 0.467
+   },
+   {
+    "onset": 2.408,
+    "cause": "first pass released to the wing: turns to the ball and tracks O1 cutting through the middle (his eyes go to the cutter)",
+    "reaction": 1.508
+   }
+  ],
+  "X2": [
+   {
+    "onset": 1.408,
+    "cause": "first pass released to O2: closes out on the wing (ball defender)",
+    "reaction": 0.508
+   },
+   {
+    "onset": 2.733,
+    "cause": "ball inside to O5: sinks one step toward the lane (pinch), stays near O2",
+    "reaction": 0.233
+   }
+  ],
+  "X3": [
+   {
+    "onset": 1.142,
+    "cause": "ball moves to the far wing: sinks toward the weak elbow, stays with O3 (weak-side shooter)",
+    "reaction": 0.242
+   },
+   {
+    "onset": 3.433,
+    "cause": "ball moves to the far wing: sinks toward the weak elbow, stays with O3 (weak-side shooter)",
+    "reaction": 2.533
+   }
+  ],
+  "X4": [
+   {
+    "onset": 1.175,
+    "cause": "ball to the wing + O1 cutting to the ball-side corner: slides out to the short corner / corner (his area)",
+    "reaction": 0.275
+   },
+   {
+    "onset": 4.092,
+    "cause": "ball caught at the rim on the far side: sinks one step, too far to help",
+    "reaction": 0.242
+   }
+  ],
+  "X5": [
+   {
+    "onset": 1.142,
+    "cause": "ball moves to the far wing: slides to the middle of the lane (weak-side low = rim protector, concedes the weak short corner)",
+    "reaction": 0.242
+   },
+   {
+    "onset": 2.725,
+    "cause": "O5 catches at the free-throw line and faces the rim: steps up to stop the drive (nobody else between O5 and the rim)",
+    "reaction": 0.225
+   },
+   {
+    "onset": 3.883,
+    "cause": "bounce pass released behind him: turns and chases, late",
+    "reaction": 0.583
+   }
+  ]
+ },
+ "limits": {
+  "speed_max": 7.5,
+  "accel_max": 14.0,
+  "min_gap": 0.5,
+  "reaction_min_s": 0.15,
+  "lane_open_m": 0.9,
+  "catch_open_m": 2.0,
+  "release_open_m": 1.0
+ }
+}

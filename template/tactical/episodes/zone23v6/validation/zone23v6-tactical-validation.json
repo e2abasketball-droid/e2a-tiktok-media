@@ -1,0 +1,1018 @@
+{
+ "passed": 90,
+ "warnings": 3,
+ "failed": 0,
+ "verdict": "PASS",
+ "rows": [
+  {
+   "section": "common",
+   "check": "all three branches draw the SAME common state (players until 1.65 s, ball until the catch)",
+   "status": "PASS",
+   "value": "max diff 0.0000 m (-)"
+  },
+  {
+   "section": "common",
+   "check": "ball events identical up to the catch (K3) in every branch",
+   "status": "PASS",
+   "value": "identical"
+  },
+  {
+   "section": "SHOOT",
+   "check": "10 players (5 O, 5 X) all tracked for the whole play",
+   "status": "PASS",
+   "value": "523 frames"
+  },
+  {
+   "section": "SHOOT",
+   "check": "catch state K3 reproduced within 0.03 m",
+   "status": "PASS",
+   "value": "max 0.000 m (X1)"
+  },
+  {
+   "section": "common",
+   "check": "brief table kept at the catch except documented corrections",
+   "status": "PASS",
+   "value": "O2 3.13 m, O5 5.40 m, X1 0.28 m, X2 0.28 m"
+  },
+  {
+   "section": "SHOOT",
+   "check": "everyone in bounds (centre >= 0.2 m inside the lines)",
+   "status": "PASS",
+   "value": "ok"
+  },
+  {
+   "section": "SHOOT",
+   "check": "top speed <= 7.5 m/s (all ten)",
+   "status": "PASS",
+   "value": "max 5.19 m/s (O4 at +0.72 s)"
+  },
+  {
+   "section": "SHOOT",
+   "check": "acceleration <= 14.0 m/s^2 (all ten)",
+   "status": "WARN",
+   "value": "max 12.0 m/s^2 (O4 at +1.08 s)"
+  },
+  {
+   "section": "SHOOT",
+   "check": "no bodies overlap (>= 0.5 m centre to centre)",
+   "status": "PASS",
+   "value": "min 1.11 m (O4-X2 at +2.95 s)"
+  },
+  {
+   "section": "SHOOT",
+   "check": "ball 3D speed <= 16 m/s frame to frame (no teleports)",
+   "status": "PASS",
+   "value": "max 10.5 m/s"
+  },
+  {
+   "section": "SHOOT",
+   "check": "ball always in a hand or in flight until the finish",
+   "status": "PASS",
+   "value": "0 orphan frames"
+  },
+  {
+   "section": "SHOOT",
+   "check": "pass O1->O4 clears every reach envelope (OPEN)",
+   "status": "PASS",
+   "value": "OPEN: closest X2 0.75 m at +1.37 s, ball 1.43 m"
+  },
+  {
+   "section": "SHOOT",
+   "check": "pass O1->O4 never passes through a body",
+   "status": "PASS",
+   "value": "ok"
+  },
+  {
+   "section": "SHOOT",
+   "check": "pass O1->O4 speed 6-14 m/s",
+   "status": "PASS",
+   "value": "10.5 m/s over 4.71 m"
+  },
+  {
+   "section": "SHOOT",
+   "check": "entry pass thrown between X1 and X2 (O4 in the gap, below their line)",
+   "status": "PASS",
+   "value": "X1 x -1.92, O4 x 0.25, X2 x 1.94"
+  },
+  {
+   "section": "SHOOT",
+   "check": "O4 catches at the free-throw line (<= 0.6 m from the nail)",
+   "status": "PASS",
+   "value": "0.39 m"
+  },
+  {
+   "section": "SHOOT",
+   "check": "O4 is stopped (balanced) at the catch (<= 0.3 m/s)",
+   "status": "PASS",
+   "value": "0.00 m/s"
+  },
+  {
+   "section": "SHOOT",
+   "check": "X4 STAYS LOW (never above y 3.8 m after the catch)",
+   "status": "PASS",
+   "value": "max y 3.70 m"
+  },
+  {
+   "section": "SHOOT",
+   "check": "the jumper is open at the release (nearest defender >= 1.3 m)",
+   "status": "PASS",
+   "value": "X2 2.16 m"
+  },
+  {
+   "section": "SHOOT",
+   "check": "the top two are late (both >= 1.5 m from O4 at the catch + 0.4 s)",
+   "status": "PASS",
+   "value": "X1 2.99 m, X2 2.65 m"
+  },
+  {
+   "section": "SHOOT",
+   "check": "X4 cannot block it: >= 2.0 m from O4 at the release",
+   "status": "PASS",
+   "value": "2.42 m"
+  },
+  {
+   "section": "SHOOT",
+   "check": "short jumper from the free-throw line (3.8-5.2 m from the hoop)",
+   "status": "PASS",
+   "value": "4.53 m"
+  },
+  {
+   "section": "SHOOT",
+   "check": "catch to release 0.5-0.9 s (catch, square, shoot)",
+   "status": "PASS",
+   "value": "0.65 s"
+  },
+  {
+   "section": "SHOOT",
+   "check": "no defender is motionless after the catch (each moves >= 0.3 m)",
+   "status": "PASS",
+   "value": "all move"
+  },
+  {
+   "section": "SHOOT",
+   "check": "X1: every movement onset follows a declared cause by >= 0.15 s",
+   "status": "PASS",
+   "value": "-0.21s <- pre-roll: top-left area, pressure on the (+0.392s); +1.27s <- entry pass released: drops a step toward (+0.217s); +1.78s <- O4 catches at the free-throw line: close (+0.283s)"
+  },
+  {
+   "section": "SHOOT",
+   "check": "X2: every movement onset follows a declared cause by >= 0.15 s",
+   "status": "PASS",
+   "value": "+1.27s <- entry pass released: drops a step toward (+0.217s); +1.77s <- O4 catches: closes from above, late (the (+0.275s)"
+  },
+  {
+   "section": "SHOOT",
+   "check": "X3: every movement onset follows a declared cause by >= 0.15 s",
+   "status": "PASS",
+   "value": "+0.46s <- O4 flashes out of his area: drifts out t (+0.308s); +1.90s <- ball at the high post: sinks one step (+0.4s)"
+  },
+  {
+   "section": "SHOOT",
+   "check": "X4: every movement onset follows a declared cause by >= 0.15 s",
+   "status": "PASS",
+   "value": "+0.47s <- O4 flashes high: one step up, talks (+0.317s); +1.75s <- O4 catches: X4 shows one step but STAYS  (+0.25s)"
+  },
+  {
+   "section": "SHOOT",
+   "check": "X5: every movement onset follows a declared cause by >= 0.15 s",
+   "status": "PASS",
+   "value": "+0.62s <- ball set at the top: shades toward the c (+0.267s); +1.87s <- ball at the high post: sinks one step, s (+0.367s)"
+  },
+  {
+   "section": "DUMP",
+   "check": "10 players (5 O, 5 X) all tracked for the whole play",
+   "status": "PASS",
+   "value": "589 frames"
+  },
+  {
+   "section": "DUMP",
+   "check": "catch state K3 reproduced within 0.03 m",
+   "status": "PASS",
+   "value": "max 0.000 m (X1)"
+  },
+  {
+   "section": "DUMP",
+   "check": "everyone in bounds (centre >= 0.2 m inside the lines)",
+   "status": "PASS",
+   "value": "ok"
+  },
+  {
+   "section": "DUMP",
+   "check": "top speed <= 7.5 m/s (all ten)",
+   "status": "PASS",
+   "value": "max 5.19 m/s (O4 at +0.72 s)"
+  },
+  {
+   "section": "DUMP",
+   "check": "acceleration <= 14.0 m/s^2 (all ten)",
+   "status": "WARN",
+   "value": "max 12.0 m/s^2 (O4 at +1.08 s)"
+  },
+  {
+   "section": "DUMP",
+   "check": "no bodies overlap (>= 0.5 m centre to centre)",
+   "status": "PASS",
+   "value": "min 1.41 m (O4-X3 at -0.35 s)"
+  },
+  {
+   "section": "DUMP",
+   "check": "ball 3D speed <= 16 m/s frame to frame (no teleports)",
+   "status": "PASS",
+   "value": "max 11.1 m/s"
+  },
+  {
+   "section": "DUMP",
+   "check": "ball always in a hand or in flight until the finish",
+   "status": "PASS",
+   "value": "0 orphan frames"
+  },
+  {
+   "section": "DUMP",
+   "check": "pass O1->O4 clears every reach envelope (OPEN)",
+   "status": "PASS",
+   "value": "OPEN: closest X2 0.75 m at +1.37 s, ball 1.43 m"
+  },
+  {
+   "section": "DUMP",
+   "check": "pass O1->O4 never passes through a body",
+   "status": "PASS",
+   "value": "ok"
+  },
+  {
+   "section": "DUMP",
+   "check": "pass O1->O4 speed 6-14 m/s",
+   "status": "PASS",
+   "value": "10.5 m/s over 4.71 m"
+  },
+  {
+   "section": "DUMP",
+   "check": "pass O4->O5 clears every reach envelope (OPEN)",
+   "status": "PASS",
+   "value": "OPEN: closest X4 0.38 m at +2.44 s, ball 0.91 m"
+  },
+  {
+   "section": "DUMP",
+   "check": "pass O4->O5 never passes through a body",
+   "status": "PASS",
+   "value": "ok"
+  },
+  {
+   "section": "DUMP",
+   "check": "pass O4->O5 speed 6-14 m/s",
+   "status": "PASS",
+   "value": "10.0 m/s over 3.99 m"
+  },
+  {
+   "section": "DUMP",
+   "check": "entry pass thrown between X1 and X2 (O4 in the gap, below their line)",
+   "status": "PASS",
+   "value": "X1 x -1.92, O4 x 0.25, X2 x 1.94"
+  },
+  {
+   "section": "DUMP",
+   "check": "O4 catches at the free-throw line (<= 0.6 m from the nail)",
+   "status": "PASS",
+   "value": "0.39 m"
+  },
+  {
+   "section": "DUMP",
+   "check": "O4 is stopped (balanced) at the catch (<= 0.3 m/s)",
+   "status": "PASS",
+   "value": "0.00 m/s"
+  },
+  {
+   "section": "DUMP",
+   "check": "X4 STEPS UP to the catch (>= 1.2 m up before the pass)",
+   "status": "PASS",
+   "value": "+1.37 m (to y 4.62)"
+  },
+  {
+   "section": "DUMP",
+   "check": "X4 takes the jumper away (<= 1.8 m from O4 at the pass)",
+   "status": "PASS",
+   "value": "1.74 m"
+  },
+  {
+   "section": "DUMP",
+   "check": "O5 receives BEHIND X4 (closer to the hoop than X4)",
+   "status": "PASS",
+   "value": "O5 1.69 / X4 3.12 m from the hoop"
+  },
+  {
+   "section": "DUMP",
+   "check": "O5 is open at the catch (nearest defender >= 1.4 m)",
+   "status": "PASS",
+   "value": "X5 2.39 m"
+  },
+  {
+   "section": "DUMP",
+   "check": "X5 stayed home: >= 1.5 m from O5 when the pass is thrown",
+   "status": "PASS",
+   "value": "2.23 m"
+  },
+  {
+   "section": "DUMP",
+   "check": "O5 moves only AFTER X4 commits (onset >= 0.15 s after the catch)",
+   "status": "PASS",
+   "value": "onset +1.93 s"
+  },
+  {
+   "section": "DUMP",
+   "check": "finish released within 1.5 m of the hoop",
+   "status": "PASS",
+   "value": "0.96 m"
+  },
+  {
+   "section": "DUMP",
+   "check": "help is late at the release (nearest defender >= 1.0 m)",
+   "status": "PASS",
+   "value": "X5 2.16 m"
+  },
+  {
+   "section": "DUMP",
+   "check": "right-side finish with the right hand off the glass",
+   "status": "PASS",
+   "value": "hand 1, x 0.80"
+  },
+  {
+   "section": "DUMP",
+   "check": "no defender is motionless after the catch (each moves >= 0.3 m)",
+   "status": "PASS",
+   "value": "all move"
+  },
+  {
+   "section": "DUMP",
+   "check": "X1: every movement onset follows a declared cause by >= 0.15 s",
+   "status": "PASS",
+   "value": "-0.21s <- pre-roll: top-left area, pressure on the (+0.392s); +1.27s <- entry pass released: drops a step toward (+0.217s); +1.87s <- O4 catches: drops toward the high post (+0.367s)"
+  },
+  {
+   "section": "DUMP",
+   "check": "X2: every movement onset follows a declared cause by >= 0.15 s",
+   "status": "PASS",
+   "value": "+1.27s <- entry pass released: drops a step toward (+0.217s); +1.82s <- O4 catches: drops toward the high post (+0.325s)"
+  },
+  {
+   "section": "DUMP",
+   "check": "X3: every movement onset follows a declared cause by >= 0.15 s",
+   "status": "PASS",
+   "value": "+0.46s <- O4 flashes out of his area: drifts out t (+0.308s); +2.60s <- dump pass released: rotates across from  (+0.2s)"
+  },
+  {
+   "section": "DUMP",
+   "check": "X4: every movement onset follows a declared cause by >= 0.15 s",
+   "status": "PASS",
+   "value": "+0.47s <- O4 flashes high: one step up, talks (+0.317s); +1.71s <- O4 catches facing the rim: X4 STEPS UP t (+0.208s); +2.91s <- O4 catches facing the rim: X4 STEPS UP t (+1.408s)"
+  },
+  {
+   "section": "DUMP",
+   "check": "X5: every movement onset follows a declared cause by >= 0.15 s",
+   "status": "PASS",
+   "value": "+0.62s <- ball set at the top: shades toward the c (+0.267s); +1.88s <- O4 catches: one step, stays home on the  (+0.375s); +2.67s <- dump pass released: rotates to O5, late (+0.275s)"
+  },
+  {
+   "section": "KICK",
+   "check": "10 players (5 O, 5 X) all tracked for the whole play",
+   "status": "PASS",
+   "value": "703 frames"
+  },
+  {
+   "section": "KICK",
+   "check": "catch state K3 reproduced within 0.03 m",
+   "status": "PASS",
+   "value": "max 0.000 m (X1)"
+  },
+  {
+   "section": "KICK",
+   "check": "everyone in bounds (centre >= 0.2 m inside the lines)",
+   "status": "PASS",
+   "value": "ok"
+  },
+  {
+   "section": "KICK",
+   "check": "top speed <= 7.5 m/s (all ten)",
+   "status": "PASS",
+   "value": "max 5.19 m/s (O4 at +0.72 s)"
+  },
+  {
+   "section": "KICK",
+   "check": "acceleration <= 14.0 m/s^2 (all ten)",
+   "status": "WARN",
+   "value": "max 13.3 m/s^2 (X5 at +2.52 s)"
+  },
+  {
+   "section": "KICK",
+   "check": "no bodies overlap (>= 0.5 m centre to centre)",
+   "status": "PASS",
+   "value": "min 0.82 m (O5-X5 at +2.85 s)"
+  },
+  {
+   "section": "KICK",
+   "check": "ball 3D speed <= 16 m/s frame to frame (no teleports)",
+   "status": "PASS",
+   "value": "max 13.5 m/s"
+  },
+  {
+   "section": "KICK",
+   "check": "ball always in a hand or in flight until the finish",
+   "status": "PASS",
+   "value": "0 orphan frames"
+  },
+  {
+   "section": "KICK",
+   "check": "pass O1->O4 clears every reach envelope (OPEN)",
+   "status": "PASS",
+   "value": "OPEN: closest X2 0.75 m at +1.37 s, ball 1.43 m"
+  },
+  {
+   "section": "KICK",
+   "check": "pass O1->O4 never passes through a body",
+   "status": "PASS",
+   "value": "ok"
+  },
+  {
+   "section": "KICK",
+   "check": "pass O1->O4 speed 6-14 m/s",
+   "status": "PASS",
+   "value": "10.5 m/s over 4.71 m"
+  },
+  {
+   "section": "KICK",
+   "check": "pass O4->O2 clears every reach envelope (OPEN)",
+   "status": "PASS",
+   "value": "OPEN: closest X5 0.47 m at +2.99 s, ball 2.74 m"
+  },
+  {
+   "section": "KICK",
+   "check": "pass O4->O2 never passes through a body",
+   "status": "PASS",
+   "value": "ok"
+  },
+  {
+   "section": "KICK",
+   "check": "pass O4->O2 speed 6-14 m/s",
+   "status": "PASS",
+   "value": "12.0 m/s over 7.79 m"
+  },
+  {
+   "section": "KICK",
+   "check": "entry pass thrown between X1 and X2 (O4 in the gap, below their line)",
+   "status": "PASS",
+   "value": "X1 x -1.92, O4 x 0.25, X2 x 1.94"
+  },
+  {
+   "section": "KICK",
+   "check": "O4 catches at the free-throw line (<= 0.6 m from the nail)",
+   "status": "PASS",
+   "value": "0.39 m"
+  },
+  {
+   "section": "KICK",
+   "check": "O4 is stopped (balanced) at the catch (<= 0.3 m/s)",
+   "status": "PASS",
+   "value": "0.00 m/s"
+  },
+  {
+   "section": "KICK",
+   "check": "X4 STEPS UP to the catch (>= 1.2 m up before the pass)",
+   "status": "PASS",
+   "value": "+1.37 m (to y 4.62)"
+  },
+  {
+   "section": "KICK",
+   "check": "X4 takes the jumper away (<= 1.8 m from O4 at the pass)",
+   "status": "PASS",
+   "value": "1.74 m"
+  },
+  {
+   "section": "KICK",
+   "check": "X5 COLLAPSES onto O5 (<= 1.0 m from O5 when the kick is thrown)",
+   "status": "PASS",
+   "value": "0.82 m"
+  },
+  {
+   "section": "KICK",
+   "check": "X5 started inside only after X4 stepped up (cause >= 0.15 s)",
+   "status": "PASS",
+   "value": "onset +1.75 s"
+  },
+  {
+   "section": "KICK",
+   "check": "O2 is open at the catch (nearest defender >= 2.0 m)",
+   "status": "PASS",
+   "value": "X5 3.35 m"
+  },
+  {
+   "section": "KICK",
+   "check": "closeout is late at the release (nearest defender 0.9-2.5 m: contest, no block)",
+   "status": "PASS",
+   "value": "X5 2.13 m"
+  },
+  {
+   "section": "KICK",
+   "check": "O2 shoots from behind the three-point line",
+   "status": "PASS",
+   "value": "pos 6.90, 2.05"
+  },
+  {
+   "section": "KICK",
+   "check": "catch to release 0.25-0.6 s (catch-and-shoot)",
+   "status": "PASS",
+   "value": "0.35 s"
+  },
+  {
+   "section": "KICK",
+   "check": "the top defender on that side cannot recover to the corner (>= 4 m at the catch)",
+   "status": "PASS",
+   "value": "X2 7.29 m"
+  },
+  {
+   "section": "KICK",
+   "check": "no defender is motionless after the catch (each moves >= 0.3 m)",
+   "status": "PASS",
+   "value": "all move"
+  },
+  {
+   "section": "KICK",
+   "check": "X1: every movement onset follows a declared cause by >= 0.15 s",
+   "status": "PASS",
+   "value": "-0.21s <- pre-roll: top-left area, pressure on the (+0.392s); +1.27s <- entry pass released: drops a step toward (+0.217s); +1.87s <- O4 catches: drops toward the high post (+0.367s)"
+  },
+  {
+   "section": "KICK",
+   "check": "X2: every movement onset follows a declared cause by >= 0.15 s",
+   "status": "PASS",
+   "value": "+1.27s <- entry pass released: drops a step toward (+0.217s); +1.82s <- O4 catches: drops toward the high post (+0.325s); +2.86s <- kick pass released: turns and drifts tow (+0.258s)"
+  },
+  {
+   "section": "KICK",
+   "check": "X3: every movement onset follows a declared cause by >= 0.15 s",
+   "status": "PASS",
+   "value": "+0.46s <- O4 flashes out of his area: drifts out t (+0.308s); +2.09s <- X4 has left the back line: X3 sinks to p (+0.242s)"
+  },
+  {
+   "section": "KICK",
+   "check": "X4: every movement onset follows a declared cause by >= 0.15 s",
+   "status": "PASS",
+   "value": "+0.47s <- O4 flashes high: one step up, talks (+0.317s); +1.71s <- O4 catches facing the rim: X4 STEPS UP t (+0.208s); +2.94s <- kick pass released: recovers toward the  (+0.342s)"
+  },
+  {
+   "section": "KICK",
+   "check": "X5: every movement onset follows a declared cause by >= 0.15 s",
+   "status": "PASS",
+   "value": "+0.62s <- ball set at the top: shades toward the c (+0.267s); +1.75s <- X4 steps up and O5 is alone behind him:  (+0.25s); +2.81s <- kick pass released: closes out to the co (+0.208s)"
+  }
+ ],
+ "lanes": {
+  "shoot:O1->O4": {
+   "state": "OPEN",
+   "closest": "X2",
+   "clearance_m": 0.747,
+   "per_defender": {
+    "X1": 0.966,
+    "X2": 0.747,
+    "X3": 4.391,
+    "X4": 2.107,
+    "X5": 3.783
+   }
+  },
+  "dump:O1->O4": {
+   "state": "OPEN",
+   "closest": "X2",
+   "clearance_m": 0.747,
+   "per_defender": {
+    "X1": 0.966,
+    "X2": 0.747,
+    "X3": 4.391,
+    "X4": 2.107,
+    "X5": 3.783
+   }
+  },
+  "dump:O4->O5": {
+   "state": "OPEN",
+   "closest": "X4",
+   "clearance_m": 0.378,
+   "per_defender": {
+    "X1": 1.889,
+    "X2": 1.554,
+    "X3": 4.022,
+    "X4": 0.378,
+    "X5": 1.147
+   }
+  },
+  "kick:O1->O4": {
+   "state": "OPEN",
+   "closest": "X2",
+   "clearance_m": 0.747,
+   "per_defender": {
+    "X1": 0.966,
+    "X2": 0.747,
+    "X3": 4.391,
+    "X4": 2.107,
+    "X5": 3.783
+   }
+  },
+  "kick:O4->O2": {
+   "state": "OPEN",
+   "closest": "X5",
+   "clearance_m": 0.467,
+   "per_defender": {
+    "X1": 2.11,
+    "X2": 1.159,
+    "X3": 3.684,
+    "X4": 0.634,
+    "X5": 0.467
+   }
+  }
+ },
+ "truth_windows_owner_s": {
+  "shoot": {
+   "two_high_three_low": [
+    [
+     -0.6,
+     3.75
+    ]
+   ],
+   "o4_in_gap": [
+    [
+     0.9,
+     3.75
+    ]
+   ],
+   "x4_low": [
+    [
+     1.5,
+     3.75
+    ]
+   ],
+   "x4_up": [],
+   "o5_open": [],
+   "x5_collapsed": [],
+   "o2_open": [
+    [
+     1.5,
+     3.75
+    ]
+   ],
+   "o4_open": [
+    [
+     1.5,
+     2.6
+    ],
+    [
+     3.492,
+     3.75
+    ]
+   ]
+  },
+  "dump": {
+   "two_high_three_low": [
+    [
+     -0.6,
+     2.133
+    ],
+    [
+     3.183,
+     4.3
+    ]
+   ],
+   "o4_in_gap": [
+    [
+     0.9,
+     4.3
+    ]
+   ],
+   "x4_low": [
+    [
+     1.5,
+     1.992
+    ],
+    [
+     3.383,
+     4.3
+    ]
+   ],
+   "x4_up": [
+    [
+     2.15,
+     3.158
+    ]
+   ],
+   "o5_open": [
+    [
+     2.1,
+     4.3
+    ]
+   ],
+   "x5_collapsed": [],
+   "o2_open": [
+    [
+     1.5,
+     4.3
+    ]
+   ],
+   "o4_open": [
+    [
+     1.5,
+     4.3
+    ]
+   ]
+  },
+  "kick": {
+   "two_high_three_low": [
+    [
+     -0.6,
+     2.133
+    ],
+    [
+     3.175,
+     5.25
+    ]
+   ],
+   "o4_in_gap": [
+    [
+     0.9,
+     5.25
+    ]
+   ],
+   "x4_low": [
+    [
+     1.5,
+     1.992
+    ],
+    [
+     3.333,
+     5.25
+    ]
+   ],
+   "x4_up": [
+    [
+     2.15,
+     3.158
+    ]
+   ],
+   "o5_open": [
+    [
+     2.108,
+     2.117
+    ],
+    [
+     3.267,
+     3.275
+    ]
+   ],
+   "x5_collapsed": [
+    [
+     2.358,
+     3.108
+    ]
+   ],
+   "o2_open": [
+    [
+     1.5,
+     3.642
+    ]
+   ],
+   "o4_open": [
+    [
+     1.5,
+     5.25
+    ]
+   ]
+  }
+ },
+ "defensive_audit": {
+  "shoot": {
+   "X1": [
+    {
+     "onset": -0.208,
+     "cause": "pre-roll: top-left area, pressure on the ball arriving at the top",
+     "reaction": 0.392
+    },
+    {
+     "onset": 1.267,
+     "cause": "entry pass released: drops a step toward the high post",
+     "reaction": 0.217
+    },
+    {
+     "onset": 1.783,
+     "cause": "O4 catches at the free-throw line: closes from above, late",
+     "reaction": 0.283
+    }
+   ],
+   "X2": [
+    {
+     "onset": 1.267,
+     "cause": "entry pass released: drops a step toward the high post",
+     "reaction": 0.217
+    },
+    {
+     "onset": 1.775,
+     "cause": "O4 catches: closes from above, late (the shot is already up)",
+     "reaction": 0.275
+    }
+   ],
+   "X3": [
+    {
+     "onset": 0.458,
+     "cause": "O4 flashes out of his area: drifts out toward O3 on the left wing",
+     "reaction": 0.308
+    },
+    {
+     "onset": 1.9,
+     "cause": "ball at the high post: sinks one step",
+     "reaction": 0.4
+    }
+   ],
+   "X4": [
+    {
+     "onset": 0.467,
+     "cause": "O4 flashes high: one step up, talks",
+     "reaction": 0.317
+    },
+    {
+     "onset": 1.75,
+     "cause": "O4 catches: X4 shows one step but STAYS LOW (guards O5 behind him)",
+     "reaction": 0.25
+    }
+   ],
+   "X5": [
+    {
+     "onset": 0.617,
+     "cause": "ball set at the top: shades toward the corner shooter",
+     "reaction": 0.267
+    },
+    {
+     "onset": 1.867,
+     "cause": "ball at the high post: sinks one step, stays between O5 and O2",
+     "reaction": 0.367
+    }
+   ]
+  },
+  "dump": {
+   "X1": [
+    {
+     "onset": -0.208,
+     "cause": "pre-roll: top-left area, pressure on the ball arriving at the top",
+     "reaction": 0.392
+    },
+    {
+     "onset": 1.267,
+     "cause": "entry pass released: drops a step toward the high post",
+     "reaction": 0.217
+    },
+    {
+     "onset": 1.867,
+     "cause": "O4 catches: drops toward the high post",
+     "reaction": 0.367
+    }
+   ],
+   "X2": [
+    {
+     "onset": 1.267,
+     "cause": "entry pass released: drops a step toward the high post",
+     "reaction": 0.217
+    },
+    {
+     "onset": 1.825,
+     "cause": "O4 catches: drops toward the high post",
+     "reaction": 0.325
+    }
+   ],
+   "X3": [
+    {
+     "onset": 0.458,
+     "cause": "O4 flashes out of his area: drifts out toward O3 on the left wing",
+     "reaction": 0.308
+    },
+    {
+     "onset": 2.6,
+     "cause": "dump pass released: rotates across from the weak side, late",
+     "reaction": 0.2
+    }
+   ],
+   "X4": [
+    {
+     "onset": 0.467,
+     "cause": "O4 flashes high: one step up, talks",
+     "reaction": 0.317
+    },
+    {
+     "onset": 1.708,
+     "cause": "O4 catches facing the rim: X4 STEPS UP to take the jumper away",
+     "reaction": 0.208
+    },
+    {
+     "onset": 2.908,
+     "cause": "O4 catches facing the rim: X4 STEPS UP to take the jumper away",
+     "reaction": 1.408
+    }
+   ],
+   "X5": [
+    {
+     "onset": 0.617,
+     "cause": "ball set at the top: shades toward the corner shooter",
+     "reaction": 0.267
+    },
+    {
+     "onset": 1.875,
+     "cause": "O4 catches: one step, stays home on the corner shooter O2",
+     "reaction": 0.375
+    },
+    {
+     "onset": 2.675,
+     "cause": "dump pass released: rotates to O5, late",
+     "reaction": 0.275
+    }
+   ]
+  },
+  "kick": {
+   "X1": [
+    {
+     "onset": -0.208,
+     "cause": "pre-roll: top-left area, pressure on the ball arriving at the top",
+     "reaction": 0.392
+    },
+    {
+     "onset": 1.267,
+     "cause": "entry pass released: drops a step toward the high post",
+     "reaction": 0.217
+    },
+    {
+     "onset": 1.867,
+     "cause": "O4 catches: drops toward the high post",
+     "reaction": 0.367
+    }
+   ],
+   "X2": [
+    {
+     "onset": 1.267,
+     "cause": "entry pass released: drops a step toward the high post",
+     "reaction": 0.217
+    },
+    {
+     "onset": 1.825,
+     "cause": "O4 catches: drops toward the high post",
+     "reaction": 0.325
+    },
+    {
+     "onset": 2.858,
+     "cause": "kick pass released: turns and drifts toward the ball side (too far to help)",
+     "reaction": 0.258
+    }
+   ],
+   "X3": [
+    {
+     "onset": 0.458,
+     "cause": "O4 flashes out of his area: drifts out toward O3 on the left wing",
+     "reaction": 0.308
+    },
+    {
+     "onset": 2.092,
+     "cause": "X4 has left the back line: X3 sinks to protect the rim",
+     "reaction": 0.242
+    }
+   ],
+   "X4": [
+    {
+     "onset": 0.467,
+     "cause": "O4 flashes high: one step up, talks",
+     "reaction": 0.317
+    },
+    {
+     "onset": 1.708,
+     "cause": "O4 catches facing the rim: X4 STEPS UP to take the jumper away",
+     "reaction": 0.208
+    },
+    {
+     "onset": 2.942,
+     "cause": "kick pass released: recovers toward the rim",
+     "reaction": 0.342
+    }
+   ],
+   "X5": [
+    {
+     "onset": 0.617,
+     "cause": "ball set at the top: shades toward the corner shooter",
+     "reaction": 0.267
+    },
+    {
+     "onset": 1.75,
+     "cause": "X4 steps up and O5 is alone behind him: X5 COLLAPSES onto O5 (takes the dump away)",
+     "reaction": 0.25
+    },
+    {
+     "onset": 2.808,
+     "cause": "kick pass released: closes out to the corner, late",
+     "reaction": 0.208
+    }
+   ]
+  }
+ },
+ "limits": {
+  "speed_max": 7.5,
+  "accel_max": 14.0,
+  "min_gap": 0.5,
+  "reaction_min_s": 0.15
+ }
+}

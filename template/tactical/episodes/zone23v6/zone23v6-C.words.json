@@ -1,0 +1,362 @@
+[
+{
+"text": "One",
+"start": 0.1,
+"end": 0.26
+},
+{
+"text": "catch.",
+"start": 0.34,
+"end": 0.94
+},
+{
+"text": "Three",
+"start": 0.98,
+"end": 1.22
+},
+{
+"text": "ways",
+"start": 1.38,
+"end": 1.54
+},
+{
+"text": "to",
+"start": 1.62,
+"end": 1.78
+},
+{
+"text": "punish",
+"start": 1.86,
+"end": 2.1
+},
+{
+"text": "a",
+"start": 2.18,
+"end": 2.26
+},
+{
+"text": "two-three",
+"start": 2.34,
+"end": 2.74
+},
+{
+"text": "zone.",
+"start": 2.82,
+"end": 3.38
+},
+{
+"text": "Two",
+"start": 3.715,
+"end": 3.725
+},
+{
+"text": "up",
+"start": 3.805,
+"end": 3.965
+},
+{
+"text": "top.",
+"start": 4.085,
+"end": 4.365
+},
+{
+"text": "Three",
+"start": 4.525,
+"end": 4.685
+},
+{
+"text": "down",
+"start": 4.765,
+"end": 4.925
+},
+{
+"text": "low.",
+"start": 5.005,
+"end": 5.365
+},
+{
+"text": "They",
+"start": 5.485,
+"end": 5.565
+},
+{
+"text": "just",
+"start": 5.645,
+"end": 5.805
+},
+{
+"text": "shift.",
+"start": 5.885,
+"end": 6.405
+},
+{
+"text": "Want",
+"start": 7.03,
+"end": 7.11
+},
+{
+"text": "to",
+"start": 7.15,
+"end": 7.19
+},
+{
+"text": "beat",
+"start": 7.31,
+"end": 7.43
+},
+{
+"text": "it?",
+"start": 7.51,
+"end": 7.87
+},
+{
+"text": "Get",
+"start": 7.91,
+"end": 7.99
+},
+{
+"text": "the",
+"start": 8.07,
+"end": 8.15
+},
+{
+"text": "ball",
+"start": 8.31,
+"end": 8.47
+},
+{
+"text": "HERE...",
+"start": 8.55,
+"end": 9.057
+},
+{
+"text": "at",
+"start": 9.083,
+"end": 9.11
+},
+{
+"text": "the",
+"start": 9.19,
+"end": 9.27
+},
+{
+"text": "free-throw",
+"start": 9.35,
+"end": 9.75
+},
+{
+"text": "line.",
+"start": 9.83,
+"end": 10.23
+},
+{
+"text": "Now",
+"start": 10.845,
+"end": 11.005
+},
+{
+"text": "the",
+"start": 11.085,
+"end": 11.165
+},
+{
+"text": "middle",
+"start": 11.285,
+"end": 11.405
+},
+{
+"text": "defender",
+"start": 11.525,
+"end": 11.885
+},
+{
+"text": "has",
+"start": 12.045,
+"end": 12.205
+},
+{
+"text": "to",
+"start": 12.285,
+"end": 12.365
+},
+{
+"text": "choose.",
+"start": 12.445,
+"end": 12.965
+},
+{
+"text": "If",
+"start": 13.446,
+"end": 13.454
+},
+{
+"text": "he",
+"start": 13.534,
+"end": 13.614
+},
+{
+"text": "stays",
+"start": 13.694,
+"end": 13.934
+},
+{
+"text": "low...",
+"start": 14.014,
+"end": 14.574
+},
+{
+"text": "SHOOT",
+"start": 14.654,
+"end": 14.894
+},
+{
+"text": "IT!",
+"start": 14.974,
+"end": 15.384
+},
+{
+"text": "If",
+"start": 16.247,
+"end": 16.274
+},
+{
+"text": "he",
+"start": 16.354,
+"end": 16.434
+},
+{
+"text": "steps",
+"start": 16.594,
+"end": 16.754
+},
+{
+"text": "up...",
+"start": 16.834,
+"end": 17.261
+},
+{
+"text": "DUMP",
+"start": 17.287,
+"end": 17.474
+},
+{
+"text": "IT",
+"start": 17.554,
+"end": 17.634
+},
+{
+"text": "DOWN!",
+"start": 17.874,
+"end": 18.154
+},
+{
+"text": "And",
+"start": 18.91,
+"end": 18.99
+},
+{
+"text": "if",
+"start": 19.03,
+"end": 19.07
+},
+{
+"text": "the",
+"start": 19.15,
+"end": 19.23
+},
+{
+"text": "corner",
+"start": 19.35,
+"end": 19.47
+},
+{
+"text": "defender",
+"start": 19.55,
+"end": 19.95
+},
+{
+"text": "collapses...",
+"start": 20.03,
+"end": 20.79
+},
+{
+"text": "KICK",
+"start": 20.83,
+"end": 20.99
+},
+{
+"text": "IT",
+"start": 21.07,
+"end": 21.15
+},
+{
+"text": "OUT!",
+"start": 21.23,
+"end": 21.8
+},
+{
+"text": "One",
+"start": 23.1,
+"end": 23.153
+},
+{
+"text": "catch.",
+"start": 23.233,
+"end": 23.833
+},
+{
+"text": "Three",
+"start": 23.873,
+"end": 24.113
+},
+{
+"text": "reads.",
+"start": 24.193,
+"end": 24.84
+},
+{
+"text": "Don't",
+"start": 25.953,
+"end": 26.12
+},
+{
+"text": "just",
+"start": 26.2,
+"end": 26.36
+},
+{
+"text": "move",
+"start": 26.44,
+"end": 26.6
+},
+{
+"text": "the",
+"start": 26.68,
+"end": 26.76
+},
+{
+"text": "ball.",
+"start": 27.0,
+"end": 27.28
+},
+{
+"text": "Make",
+"start": 27.32,
+"end": 27.48
+},
+{
+"text": "the",
+"start": 27.56,
+"end": 27.64
+},
+{
+"text": "zone",
+"start": 27.72,
+"end": 28.12
+},
+{
+"text": "choose.",
+"start": 28.2,
+"end": 28.847
+}
+]

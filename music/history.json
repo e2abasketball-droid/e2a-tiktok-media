@@ -13,5 +13,30 @@
   "track": "hiphop_a",
   "story": "curiosity",
   "out": "template/public/rules4t/music.mp3"
+ },
+ {
+  "track": "cine-10",
+  "story": "tactical",
+  "out": "template/public/zone212/music-A.mp3"
+ },
+ {
+  "track": "cine-10",
+  "story": "tactical",
+  "out": "template/public/zone212/music-B.mp3"
+ },
+ {
+  "track": "cine-10",
+  "story": "tactical",
+  "out": "template/public/zone212v2/music-A.mp3"
+ },
+ {
+  "track": "cine-10",
+  "story": "tactical",
+  "out": "template/public/zone212v3/music-A.mp3"
+ },
+ {
+  "track": "cine-09",
+  "story": "tactical",
+  "out": "/home/user/e2a-tiktok-media/template/public/zone212def/music-A.mp3"
  }
 ]

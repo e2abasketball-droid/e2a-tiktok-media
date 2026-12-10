@@ -1,0 +1,44 @@
+{
+ "M": {
+  "voice_s": 31.6,
+  "words": 67,
+  "last_end": 28.887,
+  "line_start": {
+   "hook": 0.12,
+   "shape": 2.8,
+   "move": 6.45,
+   "watch": 10.1,
+   "help": 12.85,
+   "space": 14.05,
+   "finish": 16.25,
+   "recap": 21.2,
+   "close": 26.4
+  }
+ },
+ "S": {
+  "voice_s": 21.0,
+  "words": 48,
+  "last_end": 18.887,
+  "line_start": {
+   "alt1": 0.2,
+   "move": 3.6,
+   "help": 8.3,
+   "space": 9.5,
+   "finish": 11.7,
+   "close": 16.4
+  }
+ },
+ "scribe_shift_s": {
+  "hook": -0.1,
+  "shape": -0.085,
+  "move": -0.08,
+  "watch": -0.21,
+  "help": -0.045,
+  "space": -0.071,
+  "finish": -0.184,
+  "recap": -0.148,
+  "close": -0.188,
+  "alt1": -0.095,
+  "alt2": -0.04
+ }
+}

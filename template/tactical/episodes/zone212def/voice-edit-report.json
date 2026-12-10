@@ -1,0 +1,35 @@
+{
+ "A": {
+  "voice_s": 62.803,
+  "words": 157,
+  "last_end": 61.943,
+  "line_start": {
+   "intro": 0.3,
+   "form": 3.19,
+   "rule": 6.79,
+   "wing": 11.11,
+   "corner": 17.61,
+   "hp": 25.345,
+   "danger": 30.405,
+   "short": 36.283,
+   "talk": 40.443,
+   "reb": 45.083,
+   "recap": 50.863,
+   "close": 56.903
+  }
+ },
+ "scribe_shift_s": {
+  "intro": 0.075,
+  "form": -0.095,
+  "rule": -0.145,
+  "wing": -0.252,
+  "corner": -0.214,
+  "hp": -0.202,
+  "danger": -0.213,
+  "short": -0.222,
+  "talk": -0.179,
+  "reb": -0.189,
+  "recap": -0.254,
+  "close": -0.259
+ }
+}

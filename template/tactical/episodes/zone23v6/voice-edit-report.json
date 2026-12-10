@@ -1,0 +1,35 @@
+{
+ "A": {
+  "voice_s": 27.815,
+  "words": 69,
+  "last_end": 27.792
+ },
+ "C": {
+  "voice_s": 28.87,
+  "words": 72,
+  "last_end": 28.847
+ },
+ "splits": {
+  "hook|zone": 2.345,
+  "zone|here": 5.275,
+  "here|choose": 8.67,
+  "choose|shoot": 11.015,
+  "shoot|dump": 13.085,
+  "dump|kick": 15.185,
+  "kick|reads": 18.05,
+  "reads|make": 19.98,
+  "make|alt": 22.915
+ },
+ "scribe_shift_s": {
+  "hook": -0.09,
+  "zone": -0.09,
+  "here": -0.065,
+  "choose": -0.09,
+  "shoot": -0.101,
+  "dump": -0.062,
+  "kick": -0.125,
+  "reads": -0.202,
+  "make": -0.155,
+  "alt": -0.1
+ }
+}

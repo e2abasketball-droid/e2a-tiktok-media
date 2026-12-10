@@ -1,0 +1,11 @@
+{"episode": "E2A Basketball IQ - How to beat a 2-1-2 zone V2 (ONE WING CATCH. FOUR READS.). Owner brief 2026-11-30 17:19Z: short phrases, 'TWO LOW' (not 'at the rim'), ONE top defender helps in READ 4. One take, never regenerate.",
+ "narrator": "E2A standard (Nathaniel, eleven_v4) - tools/narrator.py",
+ "lines": [["tag:excited, confident, like a coach grabbing your attention", "One wing catch. Four reads."],
+           ["tag:clear, steady teaching", "Two up. One in the middle. Two low."],
+           ["tag:energetic", "Swing it to the wing."],
+           ["tag:fast and decisive", "Read one. The low man stays home, and the top man is too far. Shoot it."],
+           ["tag:quick, sharp", "Read two. The low man jumps out. The baseline is empty. Dump it."],
+           ["tag:building, more intense", "Read three. The middle man drops to cover. The high post opens. Hit the middle."],
+           ["tag:emphatic, punchy", "Read four. One top defender helps on the catch. His shooter is alone. Kick it out."],
+           ["tag:confident, rhythmic", "Shoot. Dump. Middle. Kick."],
+           ["tag:warm, upbeat", "Follow for more European basketball."]]}
