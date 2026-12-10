@@ -5676,13 +5676,11 @@
    "t1": 7.529,
    "style": "overhead",
    "eyes": 0.35,
-   "ballistic": true,
+   "arc": 3.3,
    "overTrap": [
     "X1",
     "X4"
-   ],
-   "arc": 3.4,
-   "lobbed": true
+   ]
   },
   {
    "type": "hold",

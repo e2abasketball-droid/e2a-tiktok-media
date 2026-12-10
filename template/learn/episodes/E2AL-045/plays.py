@@ -244,7 +244,7 @@ def broken_base(pid, title, recover=True):
     p, c, e = trap_base(pid, title, until_k=1.0)
     p.move('O3', r3(e - 0.2), [(1.4, 18.4)], 'adjust')
     tp = r3(e + 1.0)
-    c1 = p.pass_('O1', 'O5', tp, style='chest', fl=0.55, mark='p_line')
+    c1 = p.pass_('O1', 'O5', tp, style='overhead', arc=3.3, fl=0.55, mark='p_line')   # over the trappers' hands
     p.ball[-1]['overTrap'] = ['X1', 'X4']
     p.mark('beat', c1)
     face(p, 'O5', c1 + 0.03, 0.4)
@@ -265,7 +265,7 @@ def broken():
     p.move('O1', r3(c1 + 0.2), [(6.7, 13.4)], 'jog', tag='stays wide')
     p.move('O3', r3(c1 + 0.3), [(-0.8, 12.6)], 'run', tag='trails')
     p.move('O2', r3(c1 + 0.2), [(-3.0, 15.0), (-5.6, 7.6)], 'run', tag='fills the left wing')
-    p.move('O4', r3(c1 + 0.4), [(-0.6, 19.0), (-1.2, 13.6)], 'run', tag='trails')
+    p.move('O4', r3(c1 + 0.4), [(1.0, 18.6), (2.8, 13.4)], 'run', tag='trails to the right slot (away from O3 at the top)')
     # O5 picks up and kicks back to O3 at the top: press over -> half-court 1-3-1 (TOP), ball swung to the left wing
     tk = r3(d + 0.35)
     c2 = p.pass_('O5', 'O3', tk, style='chest', mark='p_top', min_hold=0.6)
@@ -339,7 +339,7 @@ def m_support():
     p.press131(r3(e - 0.6), 'TRAP', 1, spots={'X3': (2.4, 15.6), 'X2': (-0.4, 7.4)}, react={'X2': -0.7, 'X3': -0.1})
     p.move('X5', r3(e - 0.8), [(0.6, 8.0)], 'adjust', tag='stays home')
     tp = r3(e + 1.0)
-    c1 = p.pass_('O1', 'O5', tp, style='chest', fl=0.55, mark='p_line')
+    c1 = p.pass_('O1', 'O5', tp, style='overhead', arc=3.3, fl=0.55, mark='p_line')   # over the trappers' hands
     p.ball[-1]['overTrap'] = ['X1', 'X4']
     p.claim(type='open', player='O5', at='p_line_c', min=3.0, says='nobody covers the sideline pass')
     face(p, 'O5', c1 + 0.03, 0.35)
