@@ -26,7 +26,7 @@
    "target_off": 0.0,
    "level_in_db": -19.07,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.18
+   "level_out_rel_db": -0.19
   },
   {
    "text": "First, at game speed.",
@@ -34,7 +34,7 @@
    "target_off": 0.0,
    "level_in_db": -19.43,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.84
+   "level_out_rel_db": -0.86
   },
   {
    "text": "The receiver's defender must get past the giver's body.",
@@ -66,7 +66,7 @@
    "target_off": 0.0,
    "level_in_db": -18.72,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.21
+   "level_out_rel_db": 0.22
   },
   {
    "text": "A big dribbling at a wing, not at the rim, means a handoff is coming.",
@@ -82,7 +82,7 @@
    "target_off": 0.0,
    "level_in_db": -18.37,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.59
+   "level_out_rel_db": 0.61
   },
   {
    "text": "Talk before the exchange. The receiver's defender calls it: handoff!",
@@ -90,7 +90,7 @@
    "target_off": 0.0,
    "level_in_db": -19.37,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.54
+   "level_out_rel_db": -0.53
   },
   {
    "text": "The giver's defender calls the coverage: over, under, switch, or show.",
@@ -98,7 +98,7 @@
    "target_off": 0.0,
    "level_in_db": -18.48,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.51
+   "level_out_rel_db": 0.53
   },
   {
    "text": "All five hear it before the ball changes hands.",
@@ -106,7 +106,7 @@
    "target_off": 0.0,
    "level_in_db": -18.6,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.48
+   "level_out_rel_db": 0.49
   },
   {
    "text": "Coverage one: chase over the top.",
@@ -122,7 +122,7 @@
    "target_off": 0.0,
    "level_in_db": -18.89,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.15
+   "level_out_rel_db": 0.16
   },
   {
    "text": "He shrinks his body and stays attached, without holding.",
@@ -130,7 +130,7 @@
    "target_off": 0.0,
    "level_in_db": -19.48,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.54
+   "level_out_rel_db": -0.53
   },
   {
    "text": "The giver's defender steps up into the driving lane, then back to the giver.",
@@ -154,7 +154,7 @@
    "target_off": 0.0,
    "level_in_db": -19.03,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.23
+   "level_out_rel_db": -0.24
   },
   {
    "text": "The receiver's defender steps below the giver, and meets the receiver on the other side.",
@@ -162,7 +162,7 @@
    "target_off": 0.0,
    "level_in_db": -18.97,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.11
+   "level_out_rel_db": 0.12
   },
   {
    "text": "The giver's defender opens a path for him.",
@@ -170,7 +170,7 @@
    "target_off": 0.0,
    "level_in_db": -19.03,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.05
+   "level_out_rel_db": 0.07
   },
   {
    "text": "It takes away the drive. Fine against a weak shooter.",
@@ -178,7 +178,7 @@
    "target_off": 0.0,
    "level_in_db": -19.89,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.85
+   "level_out_rel_db": -0.83
   },
   {
    "text": "But against a dangerous shooter, going under gives up an open three.",
@@ -186,7 +186,7 @@
    "target_off": 0.0,
    "level_in_db": -18.57,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.45
+   "level_out_rel_db": 0.46
   },
   {
    "text": "Coverage three: switch the handoff.",
@@ -194,7 +194,7 @@
    "target_off": 0.0,
    "level_in_db": -19.92,
    "gain_db": 0.0,
-   "level_out_rel_db": -1.14
+   "level_out_rel_db": -1.13
   },
   {
    "text": "The call comes early. The two defenders exchange assignments.",
@@ -202,7 +202,7 @@
    "target_off": 0.0,
    "level_in_db": -19.28,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.24
+   "level_out_rel_db": -0.23
   },
   {
    "text": "The new ball defender jumps out and contains the first step.",
@@ -210,7 +210,7 @@
    "target_off": 0.0,
    "level_in_db": -19.01,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.0
+   "level_out_rel_db": 0.0
   },
   {
    "text": "His teammate stays between the giver and the rim.",
@@ -218,7 +218,7 @@
    "target_off": 0.0,
    "level_in_db": -18.85,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.24
+   "level_out_rel_db": 0.26
   },
   {
    "text": "The risk: a mismatch. A small defender on the big fronts the post, and the weak side helps.",
@@ -234,7 +234,7 @@
    "target_off": 0.0,
    "level_in_db": -19.25,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.34
+   "level_out_rel_db": -0.33
   },
   {
    "text": "The giver's defender jumps out hard in the receiver's path, and pushes him wide.",
@@ -242,7 +242,7 @@
    "target_off": 0.0,
    "level_in_db": -18.59,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.38
+   "level_out_rel_db": 0.39
   },
   {
    "text": "The receiver's defender fights over the top and gets back in front.",
@@ -250,7 +250,7 @@
    "target_off": 0.0,
    "level_in_db": -19.51,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.68
+   "level_out_rel_db": -0.67
   },
   {
    "text": "Then the hedge recovers to the giver, fast.",
@@ -258,7 +258,7 @@
    "target_off": 0.0,
    "level_in_db": -19.34,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.61
+   "level_out_rel_db": -0.6
   },
   {
    "text": "Behind it, the low man tags the roller until everyone is home.",
@@ -266,7 +266,7 @@
    "target_off": 0.0,
    "level_in_db": -17.99,
    "gain_db": 0.0,
-   "level_out_rel_db": 1.01
+   "level_out_rel_db": 1.02
   },
   {
    "text": "Coverage five: deny the handoff.",
@@ -282,7 +282,7 @@
    "target_off": 0.0,
    "level_in_db": -19.1,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.07
+   "level_out_rel_db": -0.06
   },
   {
    "text": "The risk is the backdoor cut.",
@@ -298,7 +298,7 @@
    "target_off": 0.0,
    "level_in_db": -18.27,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.75
+   "level_out_rel_db": 0.76
   },
   {
    "text": "And the giver's defender pressures the ball, so the pass is hard to make.",
@@ -306,7 +306,7 @@
    "target_off": 0.0,
    "level_in_db": -19.48,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.48
+   "level_out_rel_db": -0.47
   },
   {
    "text": "Good offenses punish defenders who guess.",
@@ -314,7 +314,7 @@
    "target_off": 0.0,
    "level_in_db": -19.93,
    "gain_db": 0.0,
-   "level_out_rel_db": -1.06
+   "level_out_rel_db": -1.05
   },
   {
    "text": "The defender jumps the exchange, and the giver keeps the ball.",
@@ -322,7 +322,7 @@
    "target_off": 0.0,
    "level_in_db": -18.13,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.61
+   "level_out_rel_db": 0.62
   },
   {
    "text": "The right way: the receiver's defender stays one step off until the ball changes hands.",
@@ -330,7 +330,7 @@
    "target_off": 0.0,
    "level_in_db": -18.72,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.19
+   "level_out_rel_db": 0.2
   },
   {
    "text": "The giver's defender stays between the giver and the rim, ready for the drive.",
@@ -354,7 +354,7 @@
    "target_off": 0.0,
    "level_in_db": -19.39,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.41
+   "level_out_rel_db": -0.4
   },
   {
    "text": "Handoff into pick and roll: call it again, and use the coverage again.",
@@ -370,7 +370,7 @@
    "target_off": 0.0,
    "level_in_db": -19.14,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.15
+   "level_out_rel_db": -0.14
   },
   {
    "text": "A backdoor after the handoff: keep vision, and the helper steps in.",
@@ -378,7 +378,7 @@
    "target_off": 0.0,
    "level_in_db": -18.79,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.0
+   "level_out_rel_db": -0.0
   },
   {
    "text": "A second handoff on the other side: talk, one action at a time.",
@@ -386,7 +386,7 @@
    "target_off": 0.0,
    "level_in_db": -18.81,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.1
+   "level_out_rel_db": -0.11
   },
   {
    "text": "So, which coverage?",
@@ -402,7 +402,7 @@
    "target_off": 0.0,
    "level_in_db": -18.78,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.12
+   "level_out_rel_db": 0.13
   },
   {
    "text": "Go under against a non-shooter, and protect the lane.",
@@ -418,7 +418,7 @@
    "target_off": 0.0,
    "level_in_db": -19.2,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.27
+   "level_out_rel_db": -0.26
   },
   {
    "text": "Show or hedge against a dangerous driver, with sharp rotations behind it.",
@@ -426,7 +426,7 @@
    "target_off": 0.0,
    "level_in_db": -18.51,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.48
+   "level_out_rel_db": 0.49
   },
   {
    "text": "Deny near the arc, with early help, to take the action away.",
@@ -434,7 +434,7 @@
    "target_off": 0.0,
    "level_in_db": -17.85,
    "gain_db": 0.0,
-   "level_out_rel_db": 1.14
+   "level_out_rel_db": 1.15
   },
   {
    "text": "Weigh the shooters, your defenders and the spot. No coverage is always right.",
@@ -442,7 +442,7 @@
    "target_off": 0.0,
    "level_in_db": -19.22,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.24
+   "level_out_rel_db": -0.23
   },
   {
    "text": "Switching without a call. Both defenders go to the ball.",
@@ -458,7 +458,7 @@
    "target_off": 0.0,
    "level_in_db": -19.14,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.25
+   "level_out_rel_db": -0.24
   },
   {
    "text": "Reacting before the transfer. The defender jumps, and the giver keeps it.",
@@ -474,7 +474,7 @@
    "target_off": 0.0,
    "level_in_db": -20.06,
    "gain_db": 0.0,
-   "level_out_rel_db": -1.06
+   "level_out_rel_db": -1.05
   },
   {
    "text": "Direct penetration. The receiver turns the corner into the lane.",
@@ -482,7 +482,7 @@
    "target_off": 0.0,
    "level_in_db": -18.66,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.22
+   "level_out_rel_db": 0.23
   },
   {
    "text": "The right way: the giver's defender steps up and contains.",
@@ -506,7 +506,7 @@
    "target_off": 0.0,
    "level_in_db": -18.66,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.2
+   "level_out_rel_db": 0.21
   },
   {
    "text": "Losing the weak side. The helper watches the ball, and his man cuts behind.",
@@ -514,7 +514,7 @@
    "target_off": 0.0,
    "level_in_db": -18.54,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.4
+   "level_out_rel_db": 0.41
   },
   {
    "text": "The right way: see your man and the ball.",
@@ -530,7 +530,7 @@
    "target_off": 0.0,
    "level_in_db": -18.9,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.03
+   "level_out_rel_db": 0.04
   },
   {
    "text": "The right way: move your feet. Hands off.",
@@ -554,31 +554,31 @@
    "target_off": 0.0,
    "level_in_db": -20.05,
    "gain_db": 0.0,
-   "level_out_rel_db": -1.39
+   "level_out_rel_db": -1.4
   },
   {
    "text": "Four possessions, at game speed, then the replay.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.96,
+   "level_in_db": -18.99,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.04
+   "level_out_rel_db": -0.07
   },
   {
    "text": "One: chase over. The drive is contained, and the pull-up is contested.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -20.06,
+   "level_in_db": -19.62,
    "gain_db": 0.0,
-   "level_out_rel_db": -1.26
+   "level_out_rel_db": -0.82
   },
   {
    "text": "Two: switch. Every call made, and a tough jumper.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -23.05,
-   "gain_db": 2.59,
-   "level_out_rel_db": -2.12
+   "level_in_db": -19.83,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.06
   },
   {
    "text": "Three: hedge. The giver slips behind it, and the low man is late.",
@@ -602,7 +602,7 @@
    "target_off": 0.0,
    "level_in_db": -20.28,
    "gain_db": 0.0,
-   "level_out_rel_db": -1.29
+   "level_out_rel_db": -1.28
   },
   {
    "text": "E2A Learn. More than a game.",
@@ -610,7 +610,7 @@
    "target_off": 0.0,
    "level_in_db": -18.44,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.66
+   "level_out_rel_db": 0.67
   }
  ],
  "mix": {

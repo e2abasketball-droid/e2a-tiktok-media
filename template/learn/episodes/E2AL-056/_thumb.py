@@ -8,7 +8,7 @@ props = json.load(open(os.environ.get('PROPS', 'learn/episodes/E2AL-056/e2al056.
 ep = props['episode']
 R = tuple(float(v) for v in os.environ.get('REG', '-5.2,-0.6,6.4,10.4').split(','))
 c = g.cam(R, pitch=float(os.environ.get('PITCH', '44')), yaw=float(os.environ.get('YAW', '-14')), safe=(0.47, 0.03, 0.08, 0.06))
-p = float(os.environ.get('PT', '2.0'))
+p = float(os.environ.get('PT', '2.25'))
 ov = g.markers(0, 5) + [g.ring('X2', 0, 5, g.GOLD, 1.05), g.ring('X5', 0, 5, g.GOLD, 1.0), g.ring('O2', 0, 5, g.RED, 1.0)]
 scr = [{**g.pin('X2', 'HANDOFF!', 0, 5, 'gold', 34), 'z': 0.0, 'dy': 78}, {'type': 'screen', 'player': 'O5', 'n': 1, 'flat': True, 'from': 0, 'to': 5}]
 ep['shots'] = [{'id': 'thumb', 'name': 'thumb', 'at': 0, 'play': 'over', 'remap': [[0, p], [5, p + 0.0005]], 'camera': [g.key(0, c), g.key(5, c)], 'ov3': ov, 'screen': scr, 'sfx': []}]

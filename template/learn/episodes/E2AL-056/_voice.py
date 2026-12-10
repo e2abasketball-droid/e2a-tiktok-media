@@ -23,9 +23,12 @@ TAIL = 4.0          # end card after "More than a game."
 PAUSES = {0: 0.5, 1: 1.0, 2: 0.8, 3: 1.2, 4: 1.4, 5: 1.4, 6: 1.3, 7: 1.2, 8: 1.2, 9: 1.1, 10: 1.3, 11: 1.2, 12: 1.2, 13: 1.4, 14: 1.3, 15: 1.6, 16: 1.6, 17: 1.2, 18: 1.4, 19: 1.2, 20: 1.3, 21: 1.8, 22: 1.2, 23: 1.3, 24: 1.4, 25: 1.3, 26: 2.0, 27: 1.2, 28: 1.4, 29: 1.3, 30: 1.3, 31: 1.9, 32: 1.2, 33: 1.3, 34: 1.4, 35: 1.6, 36: 1.6, 37: 1.2, 38: 1.8, 39: 1.4, 40: 1.6, 41: 1.4, 42: 0.8, 43: 2.2, 44: 2.2, 45: 2.4, 46: 2.4, 47: 0.6, 48: 0.9, 49: 0.9, 50: 0.9, 51: 0.9, 52: 0.9, 53: 1.4, 54: 1.3, 55: 1.1, 56: 1.3, 57: 1.1, 58: 1.3, 59: 1.1, 60: 1.3, 61: 1.1, 62: 1.3, 63: 1.1, 64: 1.3, 65: 1.1, 66: 1.3, 67: 1.4, 68: 0.5, 69: 6.5, 70: 6.5, 71: 6.5, 72: 7.0, 73: 0.62}
 # brief 4-6 min: teaching pauses scaled to 40% (min 0.3 s), game possessions 4.0-4.5 s (game speed + replay)
 PAUSES = {k: (v if k in (69, 70, 71, 72) else max(0.3, round(v * 0.4, 2))) for k, v in PAUSES.items()}
-PAUSES.update({69: 4.0, 70: 4.0, 71: 4.0, 72: 4.5})
+PAUSES.update({69: 4.0, 70: 5.0, 71: 4.3, 72: 3.2})   # replays ~3.5 s each, same total
 # extra silence INSIDE a line, after the given word (sentence end)
 MID = {(73, 'early.'): 0.35, (73, 'exchange.'): 0.35, (73, 'fake.'): 0.35}
+# Scribe runs ~0.5 s late at these two line breaks ("replay." and "contested." stretched over the silence): force the
+# measured silence that really sits between the lines (checked against the take's silencedetect speech segments)
+FORCE = {68: 268.35, 69: 273.3}
 norm = lambda s: re.sub('[^a-z0-9]', '', s.lower())
 
 
@@ -74,6 +77,8 @@ def main():
     for k, j, pause in sorted(bounds, key=lambda b: (b[0], b[1] if b[1] >= 0 else 999)):
         e, s = (L[k][-1]['e'], L[k + 1][0]['s']) if j < 0 else (L[k][j]['e'], L[k][j + 1]['s'])
         cand = [(a, b) for a, b in sil if b > e - 0.45 and a < s + 0.45 and b - a >= 0.22]
+        if j < 0 and k in FORCE:
+            cand = [(a, b) for a, b in sil if a <= FORCE[k] <= b]
         if not cand:
             # inside a line the narrator sometimes breathes shorter: accept a measured silence >= 0.1 s (cut level is
             # still checked below, -50 dB max)
