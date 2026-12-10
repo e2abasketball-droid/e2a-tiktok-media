@@ -1,0 +1,21 @@
+{
+ "e2al40-rot": {
+  "title": "Triangle rotations: top, wing, corner, high post, weak side",
+  "duration": 13.165,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 1.3,
+   "p_wing_c": 2.036,
+   "p_corner": 3.336,
+   "p_corner_c": 4.127,
+   "p_back": 5.427,
+   "p_back_c": 6.218,
+   "p_hp": 7.305,
+   "p_hp_c": 8.034,
+   "p_weak": 9.403,
+   "p_weak_c": 10.365,
+   "end": 13.165
+  },
+  "chapter": 5
+ }
+}
