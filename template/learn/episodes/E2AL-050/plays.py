@@ -38,8 +38,8 @@ def face_rim(p, pid, c, dur=0.8):
     p.act(pid, {'type': 'shotready', 'face': 'rim', 'from': r3(c - 0.3), 'to': r3(c + dur)})
 
 
-def steal(p, a, x, t, style='chest', mark='p_forced'):
-    c = p.pass_(a, x, t, style=style, mark=mark)
+def steal(p, a, x, t, style='chest', mark='p_forced', fl=None):
+    c = p.pass_(a, x, t, style=style, fl=fl, mark=mark)
     p.ball[-1]['intercept'] = True
     p.mark('steal', c)
     p.flags['turnover'] = True
@@ -138,7 +138,7 @@ def tag():
 def drop(pid='e2al50-drop'):
     """drop: X5 stays back, O1 turns the corner and pulls up at the free-throw line extended"""
     p = HPlay(pid, 'E2AL-050 drop: pull up')
-    G = ball_screen(p, 'drop', drive=[(0.95, 9.75), (1.95, 9.0), (2.45, 8.05)], x1_path=[(0.0, 9.3), (0.65, 9.85), (1.4, 9.8), (1.85, 9.45)])
+    G = ball_screen(p, 'drop', drive=[(0.95, 9.75), (1.95, 9.0), (2.45, 8.05)], x1_path=[(0.0, 9.3), (0.65, 9.85), (1.3, 9.95), (1.5, 9.8)])
     other_big_top(p, G + 0.3)
     roll(p, G + 0.45)
     corners_hold(p, G + 0.6)
@@ -224,7 +224,7 @@ def dho_base(pid, title, lead=0.0):
     p.lmove('X4', c + 0.5, [(-2.4, 7.25)], 'shuffle', tag='with the ball')
     # O3: up from the corner to the wing, sell, then shoulder to shoulder at the exchange (high side), downhill
     tp = p.take_point(spot, (-3.4, 9.1), 0.88)
-    keys = [(T + 0.5, (-6.6, 2.1)), (c + 0.1, (-6.0, 4.4)), (c + 0.68, (-5.75, 5.35)), (c + 0.85, (-5.75, 5.35)),
+    keys = [(T + 0.9, (-6.62, 1.85)), (c + 0.1, (-6.0, 4.4)), (c + 0.68, (-5.75, 5.35)), (c + 0.85, (-5.75, 5.35)),
             (c + 1.5, (-5.0, 6.95)), (th - 0.15, (-4.2, 8.0)), (th + 0.11, tp),
             (th + 0.5, (-2.05, 9.05)), (th + 0.85, (-1.15, 8.2)), (th + 1.3, (-0.6, 6.2)), (th + 1.75, (-0.35, 4.95)), (th + 2.15, (-0.3, 4.65))]
     p.route('O3', keys)
@@ -242,17 +242,17 @@ def dho_extra(pid='e2al50-dho', lead=0.0, title='E2AL-050 elbow entry into the h
     e = th + 2.15
     p.dribble_to(e, 'O3')
     p.mark('drive', c2 + 0.3)
-    p.lmove('X1', th + 0.95, [(1.35, 5.35)], 'run', tag='helps on the drive')
+    p.lmove('X1', th + 0.95, [(0.85, 6.55)], 'run', tag='helps on the drive')
     p.guard('X1', 'O3', th + 1.6)
     p.mark('help', th + 0.95)
     p.lmove('X4', th + 0.4, [(-1.8, 6.4)], 'run', tag='recovers')
     p.lmove('X5', th + 0.6, [(1.2, 2.6)], 'adjust', tag='holds the rim')
     t = r3(e + 0.35)
     c3 = p.pass_('O3', 'O1', t, style='chest', mark='p_kick')
-    p.lmove('X2', t - 0.1, [(4.6, 5.9)], 'closeout', tag='rotates up')
+    p.lmove('X2', t - 0.1, [(4.1, 6.45)], 'closeout', tag='rotates up')
     p.guard('X2', 'O1', t - 0.1)
     p.lmove('X1', c3, [(3.1, 6.3)], 'run', tag='recovers')
-    p.guard('X1', 'O2', c3 + 0.6)
+    p.guard('X1', 'O2', c3 + 0.95)
     face_rim(p, 'O1', c3, 0.3)
     t2 = r3(c3 + 0.45)
     c4 = p.pass_('O1', 'O2', t2, style='chest', fl=0.62, mark='p_extra', min_hold=0.4)
@@ -266,7 +266,7 @@ def dho_extra(pid='e2al50-dho', lead=0.0, title='E2AL-050 elbow entry into the h
 def split():
     """entry to the right elbow; the passer splits: he screens away for the left elbow (who pops up to the top, his
     defender caught on the screen) and then cuts to the rim. O5 hits the open shooter at the top."""
-    p = HPlay('e2al50-split', 'E2AL-050 elbow entry: split, screen away and cut')
+    p = HPlay('e2al50-split', 'E2AL-050 elbow entry: split, screen away and cut', d0={'X1': (-0.55, 8.6)})
     p.dribble_to(0.9, hand='engine')
     c = elbow_entry(p, 1.4, to='O5', step=(2.75, 6.45), x_to=(2.3, 5.85))
     p.lmove('X1', c - 0.1, [(0.45, 8.05)], 'adjust', tag='jumps to the ball')
@@ -298,13 +298,13 @@ def hilo():
     p = HPlay('e2al50-hilo', 'E2AL-050 elbow entry: high to low', d0={'X5': (1.75, 5.35)})
     p.dribble_to(0.9, hand='engine')
     c = elbow_entry(p, 1.4, step=(-2.75, 6.45), x_to=(-2.3, 5.85))
-    p.lmove('O5', c + 0.1, [(3.3, 4.7), (1.75, 3.05)], 'run', tag='seals and dives')
+    p.lmove('O5', c + 0.1, [(3.3, 4.7), (1.75, 3.05)], 'jog', tag='seals and dives')
     p.lmove('X5', c + 0.75, [(2.25, 4.15)], 'shuffle', tag='sealed on the high side')
     p.mark('seal', c + 0.6)
     p.lmove('X1', c, [(0.0, 7.9)], 'adjust')
     corners_hold(p, c)
     t = r3(c + 1.2)
-    c2 = p.pass_('O4', 'O5', t, style='overhead', arc=2.9, mark='p_hilo')
+    c2 = p.pass_('O4', 'O5', t, style='overhead', arc=2.9, fl=0.88, mark='p_hilo')
     p.lmove('X5', c2 + 0.1, [(1.35, 2.75)], 'run', tag='too late')
     p.layup('O5', c2, finish=(0.45, 1.45))
     p.claim(type='open', player='O5', at='p_hilo_c', min=0.7, says='sealed: high to low')
@@ -331,7 +331,7 @@ def spain(pid='e2al50-spain', lead=0.0, pop=False, title=None):
     if pop:      # the helper took the roll: X5 stays caught behind the back screen a beat longer
         p.timed('X5', [(hit - 0.5, (1.8, 6.5)), (hit, (1.62, 6.25)), (hit + 0.35, (1.68, 6.3)), (hit + 0.9, (1.65, 5.6)), (hit + 1.6, (1.4, 4.65))])
     else:
-        p.timed('X5', [(hit - 0.5, (1.8, 6.5)), (hit, (1.62, 6.25)), (hit + 0.35, (1.68, 6.3)), (hit + 0.9, (1.85, 5.5)), (hit + 1.5, (1.2, 4.0))])
+        p.timed('X5', [(hit - 0.5, (1.8, 6.5)), (hit, (1.62, 6.25)), (hit + 0.35, (1.68, 6.3)), (hit + 0.9, (2.1, 5.5)), (hit + 1.5, (1.4, 3.95))])
     p.screen('O4', 'X5', tb, tb + 0.8, contact=hit, kind='back', label='spain')
     p.action('spain', tb)
     p.guard('X5', 'O5', hit + 0.9)
@@ -350,7 +350,7 @@ def spain(pid='e2al50-spain', lead=0.0, pop=False, title=None):
         p.guard('X4', 'O5', hit - 0.1)
         p.mark('help', hit - 0.1)
         t = r3(max(t, p.m['O4'].t - 0.4))
-        c = p.pass_('O1', 'O4', t, style='chest', mark='p_pop')
+        c = p.pass_('O1', 'O4', t, style='chest', fl=0.38, mark='p_pop')
         p.lmove('X4', c - 0.35, [(0.25, 7.2)], 'closeout', tag='late closeout')
         p.guard('X4', 'O4', c - 0.35)
         face_rim(p, 'O4', c, 0.6)
@@ -376,7 +376,7 @@ def dho_setup(pid, title, lead=0.0, o5dive=True, x4=(-2.4, 7.25)):
         p.lmove('O5', c + 0.6, [(2.7, 3.2), (2.75, 1.7)], 'jog', tag='dives to the dunker spot')
         p.lmove('X5', c + 0.75, [(1.75, 2.5)], 'shuffle', tag='with his man')
     tp = p.take_point(spot, (-3.4, 9.1), 0.88)
-    p.route('O3', [(T + 0.5, (-6.6, 2.1)), (c + 0.1, (-6.0, 4.4)), (c + 0.68, (-5.75, 5.35)), (c + 0.85, (-5.75, 5.35)), (c + 1.5, (-5.0, 6.95))])
+    p.route('O3', [(T + 0.9, (-6.62, 1.85)), (c + 0.1, (-6.0, 4.4)), (c + 0.68, (-5.75, 5.35)), (c + 0.85, (-5.75, 5.35)), (c + 1.5, (-5.0, 6.95))])
     return p, c, ta, th, tp
 
 
@@ -420,7 +420,7 @@ def dho_bd():
 def dho_slip():
     """the handoff happens, X4 jumps out hard at the receiver -> O4 slips to the rim, O3 hits him"""
     p, c, ta, th, tp = dho_setup('e2al50-slip', 'E2AL-050 handoff counter: the big defender jumps out, slip')
-    p.route('O3', [(th - 0.15, (-4.2, 8.0)), (th + 0.11, tp), (th + 0.5, (-2.55, 9.3)), (th + 0.85, (-2.45, 9.4))])
+    p.route('O3', [(th - 0.15, (-4.2, 8.0)), (th + 0.11, tp), (th + 0.55, (-2.7, 9.4)), (th + 1.0, (-2.45, 9.5))])
     c2 = p.handoff('O4', 'O3', th, screen_on='X3', screen_off=th + 0.4)
     p.ball_side_hip('X3', 'O3', 0.3, th + 1.0, screens=['O4'], side='over', stances=[(0.0, 'straight'), (c + 0.8, 'ihip')])
     p.lmove('X4', th - 0.1, [(-1.75, 8.6)], 'closeout', tag='jumps out at the receiver')
@@ -442,7 +442,7 @@ def dho_slip():
 def dho_pnr():
     """the handoff is contained (X3 recovers in front) -> the second big comes up and sets a ball screen: pick and roll"""
     p, c, ta, th, tp = dho_setup('e2al50-dhopnr', 'E2AL-050 handoff into a second pick and roll', o5dive=False)
-    p.route('O3', [(th - 0.15, (-4.2, 8.0)), (th + 0.11, tp), (th + 0.55, (-2.45, 9.25)), (th + 0.9, (-2.3, 9.3))])
+    p.route('O3', [(th - 0.15, (-4.2, 8.0)), (th + 0.11, tp), (th + 0.6, (-2.75, 9.4)), (th + 1.05, (-2.4, 9.4))])
     c2 = p.handoff('O4', 'O3', th, screen_on='X3', screen_off=th + 0.4)
     p.ball_side_hip('X3', 'O3', 0.3, th + 0.8, screens=['O4'], side='over', stances=[(0.0, 'straight'), (c + 0.8, 'ihip')])
     p.lmove('X3', th + 0.85, [(-3.1, 9.3), (-2.95, 8.55), (-2.3, 8.3)], 'shuffle', tag='recovers in front: contained')
@@ -452,9 +452,9 @@ def dho_pnr():
     S2 = (-1.45, 8.6)
     p.lmove('O5', th - 0.9, [(1.0, 7.0), S2], 'jog', tag='comes up for the second screen')
     p.lmove('X5', th - 0.7, [(0.35, 6.4), (-0.75, 7.05)], 'shuffle', tag='drop, with his man')
-    ts = r3(max(p.m['O5'].t + 0.05, p.m['X3'].t + 0.1, th + 1.0))
+    ts = r3(max(p.m['O5'].t + 0.45, p.m['X3'].t + 0.1, th + 1.0))
     p.dribble_to(ts + 0.2, 'O3')
-    p.screen('O5', 'X3', ts, ts + 0.7, contact=ts + 0.32, kind='ball', label='second screen')
+    p.screen('O5', 'X3', ts, ts + 0.52, contact=ts + 0.32, kind='ball', label='second screen')
     p.act('X3', {'type': 'bump', 'from': r3(ts + 0.28), 'to': r3(ts + 0.6)})
     p.mark('screen2', ts)
     g2 = ts + 0.25
@@ -475,7 +475,7 @@ def dho_pnr():
 def flare(pid='e2al50-flare', slip=False):
     """entry to the right elbow; the left elbow sets a flare screen on X1 as the ball arrives; O1 drifts to the open left
     wing, skip pass leads him into the shot. slip=True: X4 jumps out to take the flare away -> O4 slips, O5 hits him."""
-    p = HPlay(pid, 'E2AL-050 Horns flare' + (': taken away, the screener slips' if slip else ': skip pass, open three'))
+    p = HPlay(pid, 'E2AL-050 Horns flare' + (': taken away, the screener slips' if slip else ': skip pass, open three'), d0={'X1': (-0.55, 8.6)})
     p.dribble_to(0.9, hand='engine')
     F = (-0.8, 8.5)
     p.lmove('O4', 0.75, [(-1.9, 7.1), F], 'jog', tag='to the flare screen')
@@ -492,7 +492,7 @@ def flare(pid='e2al50-flare', slip=False):
     p.lmove('X3', c, [(-5.0, 2.5)], 'adjust', tag='stays low')
     p.lmove('X2', c, [(5.0, 2.45)], 'adjust')
     if not slip:
-        p.timed('X1', [(hit - 0.3, (0.05, 8.6)), (hit, (0.0, 8.62)), (hit + 0.35, (0.05, 8.7)), (hit + 0.9, (-0.6, 9.55)), (hit + 1.6, (-2.4, 9.3)), (hit + 2.2, (-3.6, 8.3))])
+        p.timed('X1', [(hit - 0.3, (0.05, 8.6)), (hit, (0.0, 8.62)), (hit + 0.35, (0.05, 8.7)), (hit + 0.9, (-0.6, 9.55)), (hit + 1.6, (-2.3, 9.3)), (hit + 2.2, (-3.1, 8.65))])
         p.lmove('X4', ts + 0.3, [(-1.0, 7.35)], 'adjust', tag='stays with the screener')
         tc = hit + 1.55
         c2 = p.lead_pass('O5', 'O1', tc, style='overhead', mark='p_skip')
@@ -523,14 +523,15 @@ def switch_seal():
     """switch: X5 takes the ball, X1 (the small defender) is left on the screener -> O5 rolls, seals him on the high
     side at the right block, O1 throws it in over the top"""
     p = HPlay('e2al50-switch', 'E2AL-050 against the switch: seal the smaller defender')
-    G = ball_screen(p, 'switch', drive=[(0.9, 9.85), (1.9, 10.1), (3.3, 9.7)])
+    G = ball_screen(p, 'switch', drive=[(0.9, 9.85), (1.9, 10.1), (3.3, 9.8), (4.2, 8.95)])
+    p.lmove('X5', p.m['X5'].t + 0.05, [(3.4, 8.6)], 'shuffle', tag='stays in front')
     other_big_top(p, G + 0.3)
     p.lmove('O5', G + 0.45, [(1.35, 7.4), (2.15, 5.2), (2.45, 3.75)], 'run', tag='rolls, seals the small defender')
     p.lmove('X1', G + 0.6, [(0.55, 7.55), (1.2, 5.4), (1.55, 4.45)], 'run', tag='small defender on the big')
     p.mark('seal', G + 1.7)
     corners_hold(p, G + 0.6, x2=(5.2, 2.6))
     t = r3(G + 2.25)
-    c = p.pass_('O1', 'O5', t, style='overhead', arc=2.6, mark='p_post')
+    c = p.pass_('O1', 'O5', t, style='overhead', arc=2.6, fl=0.85, mark='p_post')
     p.lmove('X1', c + 0.1, [(1.3, 3.6)], 'run', tag='too small, too late')
     p.layup('O5', c, finish=(0.55, 1.45))
     p.claim(type='open', player='O5', at='p_post_c', min=0.8, says='switch: the big seals the small defender')
@@ -574,7 +575,7 @@ def blitz_short():
     p.lmove('X5', c - 0.3, [(1.75, 8.1)], 'run', tag='recovers')
     p.lmove('X1', c - 0.15, [(0.5, 9.6)], 'run', tag='recovers')
     p.guard('X5', 'O5', c + 0.9)
-    p.lmove('X4', c - 0.35, [(-0.3, 4.6)], 'run', tag='steps up')
+    p.lmove('X4', c - 0.35, [(0.65, 4.9)], 'run', tag='steps up')
     p.guard('X4', 'O5', c - 0.35)
     p.mark('stepup', c - 0.35)
     t = r3(c + 0.6)
@@ -607,7 +608,8 @@ def c_bs_dho():
     p.route('O3', [(c - 1.3, (-6.55, 2.3)), (c - 0.4, (-6.2, 4.5)), (c - 0.1, (-6.2, 4.5)), (th - 0.6, (-4.95, 6.9)), (th - 0.15, (-4.25, 8.0)), (th + 0.11, tp),
                    (th + 0.5, (-2.2, 9.0)), (th + 0.85, (-1.35, 8.15)), (th + 1.3, (-0.9, 6.9)), (th + 1.6, (-0.75, 6.55))])
     c2 = p.handoff('O4', 'O3', th, screen_on='X3')
-    p.ball_side_hip('X3', 'O3', c - 0.6, th + 1.7, screens=['O4'], side='over', stances=[(0.0, 'straight'), (c, 'ihip')])
+    p.ball_side_hip('X3', 'O3', c - 0.6, th + 1.2, screens=['O4'], side='over', stances=[(0.0, 'straight'), (c, 'ihip')])
+    p.lmove('X3', th + 1.25, [(-1.9, 8.0)], 'jog', tag='stuck behind the handoff')
     p.mark('dho', th)
     p.lmove('X5', c, [(0.6, 3.9)], 'shuffle', tag='with the roller')
     p.dribble_to(th + 1.6, 'O3')
@@ -637,7 +639,7 @@ def c_rev(pid='e2al50-rev', lead=0.0, title='E2AL-050 consecutive actions: pick 
     p.guard('X4', 'O4', c - 0.3)
     p.mark('reversal', t)
     c2 = p.pass_('O4', 'O3', r3(c + 0.45), style='chest', fl=0.62, mark='p_swing', min_hold=0.4)
-    p.lmove('X3', c2 - 0.6, [(-3.4, 3.9), (-4.75, 5.15)], 'closeout', tag='long closeout, late')
+    p.lmove('X3', c2 - 0.6, [(-3.2, 3.6), (-4.15, 4.4)], 'closeout', tag='long closeout, late')
     p.guard('X3', 'O3', c2 - 0.6)
     face_rim(p, 'O3', c2, 0.6)
     p.shot('O3', r3(c2 + 0.5), three=True)
@@ -789,7 +791,7 @@ def m_force():
     p.act('X4', {'type': 'deny', 'face': 'O1', 'from': r3(T + 0.6), 'to': r3(T + 1.6)})
     p.mark('denied', T + 0.65)
     p.dribble_to(T + 1.0, hand='engine')
-    c = steal(p, 'O1', 'X4', r3(T + 1.45))
+    c = steal(p, 'O1', 'X4', r3(T + 1.45), fl=0.45)
     p.taught('force', T + 1.0, c + 0.5)
     return reg(p, end=c + 1.3)
 

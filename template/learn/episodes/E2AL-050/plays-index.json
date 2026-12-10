@@ -189,7 +189,7 @@
    "shot": 8.864,
    "shot_in": 9.934,
    "dhoscreen": 4.04,
-   "dhoscreen_hit": 4.46,
+   "dhoscreen_hit": 4.34,
    "end": 11.134
   }
  },
@@ -214,7 +214,7 @@
  },
  "e2al50-hilo": {
   "title": "E2AL-050 elbow entry: high to low",
-  "duration": 7.202,
+  "duration": 7.074,
   "marks": {
    "start": 0.0,
    "p_entry": 1.4,
@@ -222,11 +222,11 @@
    "elbow_entry": 1.4,
    "seal": 2.62,
    "p_hilo": 3.22,
-   "p_hilo_c": 4.234,
-   "layup": 5.602,
-   "layup_in": 6.002,
-   "gather": 5.004,
-   "end": 7.202
+   "p_hilo_c": 4.1,
+   "layup": 5.474,
+   "layup_in": 5.874,
+   "gather": 4.876,
+   "end": 7.074
   }
  },
  "e2al50-spain": {
@@ -254,7 +254,7 @@
  },
  "e2al50-spainpop": {
   "title": "E2AL-050 Horns into Spain: the helper tags the roll, the pop is open",
-  "duration": 8.944,
+  "duration": 8.847,
   "marks": {
    "start": 0.0,
    "set": 2.05,
@@ -269,10 +269,10 @@
    "pop": 4.309,
    "help": 3.709,
    "p_pop": 5.697,
-   "p_pop_c": 6.174,
-   "shot": 6.674,
-   "shot_in": 7.744,
-   "end": 8.944
+   "p_pop_c": 6.077,
+   "shot": 6.577,
+   "shot_in": 7.647,
+   "end": 8.847
   }
  },
  "e2al50-keep": {
@@ -325,18 +325,19 @@
    "ho_c": 4.24,
    "jump": 3.92,
    "slip": 4.47,
-   "p_slip": 5.267,
+   "p_slip": 5.257,
    "p_slip_c": 5.962,
    "layup": 8.228,
    "layup_in": 8.628,
    "gather": 7.63,
    "dhoscreen": 4.04,
+   "dhoscreen_hit": 4.34,
    "end": 9.828
   }
  },
  "e2al50-dhopnr": {
   "title": "E2AL-050 handoff into a second pick and roll",
-  "duration": 12.282,
+  "duration": 11.898,
   "marks": {
    "start": 0.0,
    "p_entry": 1.4,
@@ -346,17 +347,18 @@
    "ho": 4.02,
    "ho_c": 4.24,
    "contained": 4.92,
-   "second screen": 6.879,
-   "second screen_hit": 7.199,
-   "screen2": 6.879,
-   "drive2": 7.129,
-   "p_roll2": 8.751,
-   "p_roll2_c": 9.369,
-   "layup": 10.682,
-   "layup_in": 11.082,
-   "gather": 10.084,
+   "second screen": 6.482,
+   "second screen_hit": 6.802,
+   "screen2": 6.482,
+   "drive2": 6.732,
+   "p_roll2": 8.367,
+   "p_roll2_c": 8.985,
+   "layup": 10.298,
+   "layup_in": 10.698,
+   "gather": 9.7,
    "dhoscreen": 4.04,
-   "end": 12.282
+   "dhoscreen_hit": 4.34,
+   "end": 11.898
   }
  },
  "e2al50-flare": {
@@ -398,7 +400,7 @@
  },
  "e2al50-switch": {
   "title": "E2AL-050 against the switch: seal the smaller defender",
-  "duration": 9.114,
+  "duration": 8.913,
   "marks": {
    "start": 0.0,
    "set": 2.05,
@@ -411,11 +413,11 @@
    "o4top": 2.5,
    "seal": 3.9,
    "p_post": 4.45,
-   "p_post_c": 5.501,
-   "layup": 7.514,
-   "layup_in": 7.914,
-   "gather": 6.916,
-   "end": 9.114
+   "p_post_c": 5.3,
+   "layup": 7.313,
+   "layup_in": 7.713,
+   "gather": 6.715,
+   "end": 8.913
   }
  },
  "e2al50-hedge": {
@@ -634,14 +636,14 @@
  },
  "e2al50-m-force": {
   "title": "E2AL-050 mistake: forcing a pass into a closed window",
-  "duration": 3.299,
+  "duration": 3.2,
   "marks": {
    "start": 0.0,
    "denied": 0.65,
    "p_forced": 1.45,
-   "p_forced_c": 1.999,
-   "steal": 1.999,
-   "end": 3.299
+   "p_forced_c": 1.9,
+   "steal": 1.9,
+   "end": 3.2
   }
  },
  "e2al50-g1": {
@@ -692,7 +694,7 @@
    "shot": 11.464,
    "shot_in": 12.534,
    "dhoscreen": 6.64,
-   "dhoscreen_hit": 7.06,
+   "dhoscreen_hit": 6.94,
    "end": 13.734
   }
  },
