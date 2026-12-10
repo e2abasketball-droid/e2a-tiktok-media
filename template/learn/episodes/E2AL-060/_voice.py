@@ -41,6 +41,7 @@ for k in range(88):
         p = 7.0
     if k == 85:
         p = 4.5                               # the corrected possession finishes
+    p += {53: 0.9, 59: 0.9, 60: 1.9, 63: 1.9, 67: 1.5, 72: 0.9, 73: 1.2}.get(k, 0.0)   # the action needs the time
     if k == 86:
         p = 0.62
     if k == 87:

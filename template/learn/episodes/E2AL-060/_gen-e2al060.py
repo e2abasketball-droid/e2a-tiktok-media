@@ -420,7 +420,7 @@ def build(words, voice, music=None):
     shot(59, 'early', ea_['p_away'], ea_['layup_in'], CAM_R, fx.entry_lane('O1', 'O5', ea_['p_away_c'], ea_['p_entry_c']) + [pring('O5', ea_['alone'], 99, RED, 1.05, True)],
          sid='59-quick')
     item('name', S(59), seg(59)[1], text='THE QUICK ENTRY', sub='→ before the exchange is finished', kicker='COUNTER 1', tone='red')
-    shot(60, 'seal', se['call'], se['layup_in'], CAM_R, [pring('O5', se['seal'], 99, RED, 1.05, True), ppin('O5', 'SEAL', se['seal'], se['p_entry'], 'red', 24),
+    shot(60, 'seal', se['scram_post'] - 0.6, se['layup_in'], CAM_R, [pring('O5', se['seal'], 99, RED, 1.05, True), ppin('O5', 'SEAL', se['seal'], se['p_entry'], 'red', 24),
          ppin('X4', 'PINNED', se['seal'] + 0.3, 99, 'white', 24, True)] + fx.call_pin(PL['seal'], EX['seal'][0]))
     item('name', S(60), seg(60)[1], text='THE SEAL', sub='→ pin the new defender as he arrives', kicker='COUNTER 2', tone='red')
     shot(61, 'backdoor', bd['scram_out'] - 0.5, bd['layup_in'], CAM_R, [pring('X1', bd['overplay'] - 0.3, 99, RED, 1.0, True),
@@ -429,7 +429,7 @@ def build(words, voice, music=None):
     shot(62, 'extra', ex['p_wing'] - 0.3, ex['shot_in'], CAM_MAIN, [pring('X1', ex['late'], ex['drive'] + 0.5, RED, 1.0), pring('O1', ex['p_extra'] - 0.5, 99, GOLD, 1.0, True),
          proute('O1', ex['p_wing'], ex['p_extra_c'], ex['p_wing'], 99)])
     item('name', S(62), seg(62)[1], text='RELOCATION · EXTRA PASS', sub='→ a late closeout, an open three', kicker='COUNTER 4', tone='red')
-    shot(63, 'rescreen', rs['rescreen'] - 0.8, rs['layup_in'], CAM_R, [pring('X1', rs['switchback'], 99, RED, 1.0, True)]
+    shot(63, 'rescreen', rs['rescreen'] - 0.3, rs['layup_in'], CAM_R, [pring('X1', rs['switchback'], 99, RED, 1.0, True)]
          + [{**c, 'color': RED} for c in fx.mismatch('X1', 'O5', rs['switchback'], 99)])
     item('name', S(63), seg(63)[1], text='THE RE-SCREEN', sub='→ the small defender is back on the big', kicker='COUNTER 5', tone='red')
     shot(64, 'backdoor-ok', bk['call'], bk['p_reverse_c'], CAM_R, fx.call_pin(PL['backdoor-ok'], EX['backdoor-ok'][0])
