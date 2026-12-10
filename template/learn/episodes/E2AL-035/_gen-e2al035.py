@@ -236,7 +236,7 @@ def build(words, voice, music=None):
     t1 = nxt(3)
     gc, gt = W(2, 'conservative'), W(2, 'trap')
     clip('01-zone-vs-trap', t0, t1, 'align', [(t0, 0.0), (gt - 0.3, 0.15), (t1, DUR['align'])],
-         [key(t0, C_MAIN), key(gt - 0.3, C_MAIN), key(t1, push(C_MAIN, 0.96), 'linear')],
+         [key(t0, push(orbit(C_MAIN, -7), 1.03)), key(gt - 0.3, C_MAIN), key(t1, push(C_MAIN, 0.96), 'linear')],
          [links(t0 + 0.3, gt - 0.1), protect(gc, gt - 0.1, ('X5',))] +
          [route(p, 1.2, DUR['align'], gt, t1, GOLD) for p in DEF], maxv=1.0)
     item('caption', S(2), gc - 0.1, text='SAME FIVE SPOTS · A DIFFERENT MISSION')
