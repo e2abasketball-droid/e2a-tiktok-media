@@ -1,0 +1,339 @@
+{
+ "e2al38-c1-balance": {
+  "title": "E2AL-038 floor balance: two back, the outlet is stopped",
+  "duration": 8.276,
+  "marks": {
+   "start": 0.0,
+   "change": 0.0,
+   "outlet": 0.8,
+   "outlet_c": 1.577,
+   "push": 1.927,
+   "slow": 4.432,
+   "stopped": 6.676,
+   "n_noadvantage": 3.4,
+   "end": 8.276
+  }
+ },
+ "e2al38-c1-crash": {
+  "title": "E2AL-038 everybody crashes: one outlet, one long pass, layup",
+  "duration": 7.186,
+  "marks": {
+   "start": 0.0,
+   "change": 0.0,
+   "outlet": 0.65,
+   "outlet_c": 1.344,
+   "long": 2.344,
+   "long_c": 4.029,
+   "layup": 5.586,
+   "layup_in": 5.986,
+   "gather": 4.988,
+   "n_1v0": 4.029,
+   "end": 7.186
+  }
+ },
+ "e2al38-c2-long": {
+  "title": "E2AL-038 long rebound: the break starts now",
+  "duration": 4.625,
+  "marks": {
+   "start": 0.0,
+   "change": 0.0,
+   "push": 0.35,
+   "end": 4.625
+  }
+ },
+ "e2al38-c2-dreb": {
+  "title": "E2AL-038 defensive rebound: sprint before the outlet",
+  "duration": 5.35,
+  "marks": {
+   "start": 0.0,
+   "change": 0.0,
+   "outlet": 1.05,
+   "outlet_c": 1.971,
+   "push": 2.371,
+   "end": 5.35
+  }
+ },
+ "e2al38-c2-made": {
+  "title": "E2AL-038 made basket, quick inbound",
+  "duration": 5.786,
+  "marks": {
+   "start": 0.0,
+   "change": 0.0,
+   "inbound": 0.7,
+   "inbound_c": 1.407,
+   "push": 1.757,
+   "end": 5.786
+  }
+ },
+ "e2al38-p1": {
+  "title": "E2AL-038 live-ball turnover: rim, ball, lanes, match up",
+  "duration": 9.618,
+  "marks": {
+   "start": 0.0,
+   "steal": 0.62,
+   "steal_c": 1.207,
+   "change": 1.207,
+   "push": 1.657,
+   "slow": 3.711,
+   "stopped": 6.369,
+   "reverse": 6.919,
+   "reverse_c": 7.62,
+   "end": 9.618
+  }
+ },
+ "e2al38-m-watch": {
+  "title": "E2AL-038 MISTAKE: watching the ball after a turnover",
+  "duration": 9.354,
+  "marks": {
+   "start": 0.0,
+   "steal": 0.62,
+   "steal_c": 1.207,
+   "change": 1.207,
+   "push": 1.607,
+   "pass": 4.847,
+   "pass_c": 5.54,
+   "layup": 7.754,
+   "layup_in": 8.154,
+   "gather": 7.156,
+   "end": 9.354
+  }
+ },
+ "e2al38-c4-hold": {
+  "title": "E2AL-038 two on one: fake, drop, contest",
+  "duration": 8.766,
+  "marks": {
+   "start": 0.0,
+   "change": 0.0,
+   "push": 0.02,
+   "fake": 1.623,
+   "pass": 2.523,
+   "pass_c": 3.235,
+   "layup": 7.166,
+   "layup_in": 7.566,
+   "gather": 6.568,
+   "n_2v1": 0.8,
+   "end": 8.766
+  }
+ },
+ "e2al38-c4-keep": {
+  "title": "E2AL-038 two on one: he keeps it, D1 stays home and contests",
+  "duration": 7.73,
+  "marks": {
+   "start": 0.0,
+   "change": 0.0,
+   "push": 0.02,
+   "layup": 6.13,
+   "layup_in": 6.53,
+   "gather": 5.532,
+   "n_2v1": 0.8,
+   "end": 7.73
+  }
+ },
+ "e2al38-c4-commit": {
+  "title": "E2AL-038 MISTAKE: two on one, committed too soon",
+  "duration": 7.363,
+  "marks": {
+   "start": 0.0,
+   "change": 0.0,
+   "push": 0.02,
+   "commit": 0.886,
+   "pass": 1.586,
+   "pass_c": 2.556,
+   "layup": 5.763,
+   "layup_in": 6.163,
+   "gather": 5.165,
+   "end": 7.363
+  }
+ },
+ "e2al38-p2": {
+  "title": "E2AL-038 three on two: tandem, extra pass, they score",
+  "duration": 8.139,
+  "marks": {
+   "start": 0.0,
+   "change": 0.0,
+   "push": 0.2,
+   "wing": 3.037,
+   "wing_c": 3.733,
+   "extra": 4.333,
+   "extra_c": 5.317,
+   "layup": 6.539,
+   "layup_in": 6.939,
+   "gather": 5.941,
+   "n_3v2": 1.2,
+   "end": 8.139
+  }
+ },
+ "e2al38-c5-tandem": {
+  "title": "E2AL-038 three on two: tandem until the trailers arrive",
+  "duration": 7.729,
+  "marks": {
+   "start": 0.0,
+   "change": 0.0,
+   "push": 0.2,
+   "wing": 3.037,
+   "wing_c": 3.733,
+   "trailers": 5.033,
+   "back": 5.433,
+   "back_c": 6.129,
+   "n_3v2": 1.2,
+   "end": 7.729
+  }
+ },
+ "e2al38-c6-own": {
+  "title": "E2AL-038 MISTAKE: searching for his own man",
+  "duration": 6.42,
+  "marks": {
+   "start": 0.0,
+   "change": 0.0,
+   "push": 0.1,
+   "skip": 2.747,
+   "skip_c": 3.83,
+   "shot": 4.15,
+   "shot_in": 5.22,
+   "end": 6.42
+  }
+ },
+ "e2al38-c8-cross": {
+  "title": "E2AL-038 cross-match, then switch back when the ball stops",
+  "duration": 7.231,
+  "marks": {
+   "start": 0.0,
+   "change": 0.0,
+   "push": 0.3,
+   "cross": 2.77,
+   "wing": 3.57,
+   "wing_c": 4.231,
+   "switch": 4.731,
+   "end": 7.231
+  }
+ },
+ "e2al38-p3": {
+  "title": "E2AL-038 early perimeter spacing: paint first, then out",
+  "duration": 14.713,
+  "marks": {
+   "start": 0.0,
+   "change": 0.0,
+   "push": 0.2,
+   "corner": 3.26,
+   "corner_c": 4.231,
+   "swing": 5.231,
+   "swing_c": 6.232,
+   "trailer": 7.232,
+   "trailer_c": 7.791,
+   "drive": 8.241,
+   "help": 8.391,
+   "kick": 10.036,
+   "kick_c": 10.656,
+   "closeout": 10.656,
+   "swing2": 11.956,
+   "swing2_c": 13.313,
+   "end": 14.713
+  }
+ },
+ "e2al38-m-trailer": {
+  "title": "E2AL-038 MISTAKE: ignoring the trailer",
+  "duration": 10.511,
+  "marks": {
+   "start": 0.0,
+   "change": 0.0,
+   "push": 0.2,
+   "corner": 3.26,
+   "corner_c": 4.231,
+   "swing": 5.231,
+   "swing_c": 6.232,
+   "trailer": 7.232,
+   "trailer_c": 7.791,
+   "shot": 8.241,
+   "shot_in": 9.311,
+   "end": 10.511
+  }
+ },
+ "e2al38-m-closeout": {
+  "title": "E2AL-038 MISTAKE: uncontrolled closeout",
+  "duration": 15.761,
+  "marks": {
+   "start": 0.0,
+   "change": 0.0,
+   "push": 0.2,
+   "corner": 3.26,
+   "corner_c": 4.231,
+   "swing": 5.231,
+   "swing_c": 6.232,
+   "trailer": 7.232,
+   "trailer_c": 7.791,
+   "drive": 8.241,
+   "help": 8.391,
+   "kick": 10.036,
+   "kick_c": 10.656,
+   "blowby": 11.106,
+   "layup": 14.161,
+   "layup_in": 14.561,
+   "gather": 13.563,
+   "end": 15.761
+  }
+ },
+ "e2al38-c9-drag": {
+  "title": "E2AL-038 into the half-court defense: early ball screen",
+  "duration": 8.311,
+  "marks": {
+   "start": 0.0,
+   "change": 0.0,
+   "talk": 0.5,
+   "push": 0.3,
+   "screen": 3.342,
+   "screen_hit": 3.892,
+   "use": 3.692,
+   "drop": 3.492,
+   "out": 6.326,
+   "out_c": 6.911,
+   "end": 8.311
+  }
+ },
+ "e2al38-m-complain": {
+  "title": "E2AL-038 MISTAKE: complaining instead of running",
+  "duration": 9.121,
+  "marks": {
+   "start": 0.0,
+   "change": 0.0,
+   "inbound": 0.7,
+   "inbound_c": 1.407,
+   "push": 1.757,
+   "kick": 5.897,
+   "kick_c": 6.531,
+   "shot": 6.851,
+   "shot_in": 7.921,
+   "end": 9.121
+  }
+ },
+ "e2al38-m-chase": {
+  "title": "E2AL-038 MISTAKE: two defenders chase the ball",
+  "duration": 7.919,
+  "marks": {
+   "start": 0.0,
+   "change": 0.0,
+   "double": 1.0,
+   "push": 0.2,
+   "pass": 2.467,
+   "pass_c": 3.505,
+   "layup": 6.319,
+   "layup_in": 6.719,
+   "gather": 5.721,
+   "end": 7.919
+  }
+ },
+ "e2al38-m-norim": {
+  "title": "E2AL-038 MISTAKE: nobody protects the basket",
+  "duration": 7.812,
+  "marks": {
+   "start": 0.0,
+   "change": 0.0,
+   "push": 0.2,
+   "pass": 2.994,
+   "pass_c": 3.494,
+   "layup": 6.212,
+   "layup_in": 6.612,
+   "gather": 5.614,
+   "end": 7.812
+  }
+ }
+}
