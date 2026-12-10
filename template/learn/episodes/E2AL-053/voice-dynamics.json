@@ -1,0 +1,453 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -19.0,
+ "voice_in": {
+  "I": -24.7,
+  "LRA": 5.4,
+  "TP": -4.5
+ },
+ "voice_out": {
+  "I": -16.2,
+  "LRA": 5.3,
+  "TP": -1.9
+ },
+ "lines": [
+  {
+   "text": "You know what a matchup zone is. Now, we make one work. Every assignment, every exchange, every screen.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.34,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.73
+  },
+  {
+   "text": "Lesson twenty-four built the idea. This is the playbook: one two-three matchup, with exact rules.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.45,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.49
+  },
+  {
+   "text": "We start in a two-three. Two guards up top, three on the back line.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.51,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.49
+  },
+  {
+   "text": "A traditional two-three guards space. The shape slides with the ball.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.35,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.24
+  },
+  {
+   "text": "The matchup copies the offense. Every defender takes a man in his area.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.32,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.35
+  },
+  {
+   "text": "Matchup rules vary between coaches. These are the E2A rules: one good answer, not the only one.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.8,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.25
+  },
+  {
+   "text": "Rule one: match the top. Against two guards, X1 and X2 take one each. Against one guard, X1 takes the point, X2 the right wing, and X3 steps up.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.09,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.06
+  },
+  {
+   "text": "Rule two: the back line matches inside out. The nearest defender takes the post, the others take the corners.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.03,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.05
+  },
+  {
+   "text": "Rule three: pressure the ball. One pass away, on the line. Two passes away, in the paint.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.67,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.27
+  },
+  {
+   "text": "Rule four: follow cutters to the lane line, then hand them off. Rule five: switch off-ball screens by area. Fight over ball screens.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.07,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.04
+  },
+  {
+   "text": "Rule six: someone always owns the rim, and the high post.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.68,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.34
+  },
+  {
+   "text": "Rule seven: talk. Every match, exchange and screen is called.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.55,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.64
+  },
+  {
+   "text": "Five-out. No post. The top three match the perimeter. X4 and X5 take the corners.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.3,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.36
+  },
+  {
+   "text": "The weak-side corner defender sinks to the rim, ready for the skip.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.07,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.01
+  },
+  {
+   "text": "Four-out, one-in. X1 and X2 take the guards, X4 the post, X3 and X5 the wings.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.01,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.08
+  },
+  {
+   "text": "Three-out, two-in. X1, X2 and X3 match the perimeter. X4 and X5 take one post each.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.28,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.22
+  },
+  {
+   "text": "Different sets, one balance: five matched, the rim protected, the weak side in the paint.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.42,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.54
+  },
+  {
+   "text": "A perimeter cut. The wing passes and cuts. X3 follows him to the lane line.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.76,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.25
+  },
+  {
+   "text": "Yours! Got him! The back line takes him, and X3 picks up the player who fills his area.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.35,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.52
+  },
+  {
+   "text": "A baseline cut. The back line owns the baseline: X4 follows him across, and hands him to X5.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.12,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.26
+  },
+  {
+   "text": "A high-post flash is different. No hand-off at the high post: his defender goes with him, ball side.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.96,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.01
+  },
+  {
+   "text": "Follow while he stays in your area, or cuts toward the ball. Hand him off when he enters a teammate's area, after the call.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.23,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.86
+  },
+  {
+   "text": "Ball screens. The guard fights over the top. The screener's defender shows, then recovers.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.22,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.22
+  },
+  {
+   "text": "A pin-down. The cutter comes up into the wing's area, so the wing defender takes him. The corner defender stays with the screener.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.92,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.12
+  },
+  {
+   "text": "A baseline screen. X5 calls the switch early and picks up the runner. X4 stays home, on the screener.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.12,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.09
+  },
+  {
+   "text": "Same read every time: the screener's defender takes the cutter, the screened defender takes the screener. Nobody chases.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.58,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.43
+  },
+  {
+   "text": "And the call comes before the screen arrives.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.85,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.3
+  },
+  {
+   "text": "The high post catches. His defender is tight, between ball and rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.39,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.56
+  },
+  {
+   "text": "The guards drop into the lanes. The back line pinches.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.93,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.03
+  },
+  {
+   "text": "High-low. The low post seals. His defender fights to the high side, and the weak side sinks behind him, against the lob.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.17,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.27
+  },
+  {
+   "text": "Five jobs: the ball, the high post, the high-low, the rim, and the skip.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.6,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.43
+  },
+  {
+   "text": "Penetration. The nearest back-line defender steps up and stops the ball.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.16,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.48
+  },
+  {
+   "text": "Everyone rotates one spot. On the kick-out, we recover and match again.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.8,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.15
+  },
+  {
+   "text": "After a lot of cutting, it looks like man-to-man.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.48,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.59
+  },
+  {
+   "text": "But the zone never leaves. Areas are filled, the weak side sinks, the rim is protected. In doubt? Find the man in your area, and call him.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.54,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.47
+  },
+  {
+   "text": "Overload. Four on one side. The top slides over, and one defender holds the weak side, in the paint.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.93,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.08
+  },
+  {
+   "text": "The skip pass. The weak-side defender closes out short, and everyone moves on the air.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.14,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.13
+  },
+  {
+   "text": "Quick cuts. The passer's defender jumps to the ball, so the cut goes behind him.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.67,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.76
+  },
+  {
+   "text": "Consecutive screens. Each one gets its own call, and its own switch.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.73,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.6
+  },
+  {
+   "text": "Miss one call, and the shooter is open.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.18,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.04
+  },
+  {
+   "text": "Unclear assignments. Two on one man, and nobody on the shooter.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.07,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.02
+  },
+  {
+   "text": "Two defenders follow one cutter. The filler is open.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.53,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.52
+  },
+  {
+   "text": "Abandoning the interior. Nobody behind the post, and the lob is easy.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.57,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.48
+  },
+  {
+   "text": "No call on the screen. The shooter comes off free.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.19,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.05
+  },
+  {
+   "text": "Excessive chasing. He follows all the way, and his area is empty.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.12,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.1
+  },
+  {
+   "text": "No recovery. After the drive, the balance is gone, and the skip is open.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.37,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.32
+  },
+  {
+   "text": "Wrong rebounding assignments. Two box out the same player, and his teammate rebounds.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.58,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.54
+  },
+  {
+   "text": "Possession one: continuous cutting.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.0,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.01
+  },
+  {
+   "text": "In the replay: every cutter followed, called, and handed off. The rim is never empty.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.63,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.48
+  },
+  {
+   "text": "Possession two: a pin-down, switched by area, then a ball screen, over the top, show and recover.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.75,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.32
+  },
+  {
+   "text": "Possession three: stop the drive, rotate, recover, and match again on the reversal.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.91,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.02
+  },
+  {
+   "text": "The traditional two-three guards space, and slides. The matchup guards a man in each area, copies the set, and hands off cutters with a call.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.89,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.19
+  },
+  {
+   "text": "One system among many. Choose your rules. Make every defender say them.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.27,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.2
+  },
+  {
+   "text": "E2A Learn. More than a game.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.32,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.71
+  }
+ ],
+ "mix": {
+  "I": -14.6,
+  "LRA": 18.9,
+  "TP": -1.5
+ }
+}

@@ -409,8 +409,9 @@ def build(words, voice, music=None):
     t0, t1 = end_of(29), cut['ch7']
     lin('06-jobs', t0, t1, 'hilo-good', hl['sink'] + 0.4, p1=DUR['hilo-good'], cams=[key(t0, CAM_PANEL), key(t1, CAM_PANEL)], ov=std(t0, t1) + allp('hilo-good', t0, t1))
     item('point', S(30) - 0.1, t1 + 0.2, heading='Five jobs', items=[
-        {'text': 'Pressure the ball', 'at': r3(W(30, 'pressure') - 0.1)}, {'text': 'Deny the high-low', 'at': r3(W(30, 'deny') - 0.1)},
-        {'text': 'Cover the rim', 'at': r3(W(30, 'cover') - 0.1)}, {'text': 'Guard the skip', 'at': r3(W(30, 'guard') - 0.1), 'tone': 'white'}])
+        {'text': 'Pressure the ball', 'at': r3(W(30, 'ball') - 0.1)}, {'text': 'Deny the high post', 'at': r3(W(30, 'post') - 0.3)},
+        {'text': 'Deny the high-low', 'at': r3(W(30, 'highlow') - 0.1)}, {'text': 'Cover the rim', 'at': r3(W(30, 'rim') - 0.1)},
+        {'text': 'Guard the skip', 'at': r3(W(30, 'skip') - 0.1), 'tone': 'white'}])
 
     # =========================================================================================== CH7 RECOVERY
     card(7, 'Stop the ball. Rotate. Recover. Re-match.')

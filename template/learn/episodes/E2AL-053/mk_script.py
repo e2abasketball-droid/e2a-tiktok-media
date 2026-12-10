@@ -41,7 +41,7 @@ L=[
 [C,"The high post catches. His defender is tight, between ball and rim."],
 [C,"The guards drop into the lanes. The back line pinches."],
 [C,"High-low. The low post seals. His defender fights to the high side, and the weak side sinks behind him, against the lob."],
-[C,"Five jobs: pressure, deny the high-low, cover the rim, guard the skip."],
+[C,"Five jobs: the ball, the high post, the high-low, the rim, and the skip."],
 # ch7 recovery (31-34)
 [R,"Penetration. The nearest back-line defender steps up and stops the ball."],
 [C,"Everyone rotates one spot. On the kick-out, we recover and match again."],
