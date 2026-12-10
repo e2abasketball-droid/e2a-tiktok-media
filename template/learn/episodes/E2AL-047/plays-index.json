@@ -1,0 +1,136 @@
+{
+ "e2al47-base": {
+  "title": "E2AL-047 the dribble handoff: trail, turn the corner, layup",
+  "duration": 7.144,
+  "marks": {
+   "start": 0.0,
+   "bring": 0.3,
+   "ho": 1.9,
+   "ho_c": 2.12,
+   "sell": 0.15,
+   "up": 0.72,
+   "roll": 2.68,
+   "layup": 5.544,
+   "layup_in": 5.944,
+   "gather": 4.946,
+   "dhoscreen": 1.92,
+   "dhoscreen_hit": 2.32,
+   "end": 7.144
+  },
+  "read": "trail"
+ },
+ "e2al47-early": {
+  "title": "E2AL-047 the wrong way: the receiver arrives early and waits",
+  "duration": 5.5,
+  "marks": {
+   "start": 0.0,
+   "bring": 0.3,
+   "ho": 1.9,
+   "ho_c": 2.12,
+   "sell": 0.15,
+   "up": 0.72,
+   "dhoscreen": 1.92,
+   "end": 5.5
+  },
+  "mistake": "early"
+ },
+ "e2al47-pullup": {
+  "title": "E2AL-047 read: the big drops deep, pull-up",
+  "duration": 5.97,
+  "marks": {
+   "start": 0.0,
+   "bring": 0.3,
+   "ho": 1.9,
+   "ho_c": 2.12,
+   "sell": 0.15,
+   "up": 0.72,
+   "drop": 2.25,
+   "shot": 3.85,
+   "shot_in": 4.77,
+   "dhoscreen": 1.92,
+   "dhoscreen_hit": 2.32,
+   "end": 5.97
+  },
+  "read": "pullup"
+ },
+ "e2al47-roll": {
+  "title": "E2AL-047 read: the big steps up, the giver rolls",
+  "duration": 7.305,
+  "marks": {
+   "start": 0.0,
+   "bring": 0.3,
+   "ho": 1.9,
+   "ho_c": 2.12,
+   "sell": 0.15,
+   "up": 0.72,
+   "stepup": 2.2,
+   "roll": 2.4,
+   "p_roll": 3.5,
+   "p_roll_c": 4.178,
+   "layup": 5.705,
+   "layup_in": 6.105,
+   "gather": 5.107,
+   "dhoscreen": 1.92,
+   "dhoscreen_hit": 2.32,
+   "end": 7.305
+  },
+  "read": "roll"
+ },
+ "e2al47-kick": {
+  "title": "E2AL-047 read: the weak-side helper comes, kick-out",
+  "duration": 8.633,
+  "marks": {
+   "start": 0.0,
+   "bring": 0.3,
+   "ho": 1.9,
+   "ho_c": 2.12,
+   "sell": 0.15,
+   "up": 0.72,
+   "help": 3.65,
+   "p_kick": 4.65,
+   "p_kick_c": 5.813,
+   "shot": 6.363,
+   "shot_in": 7.433,
+   "dhoscreen": 1.92,
+   "dhoscreen_hit": 2.32,
+   "end": 8.633
+  },
+  "read": "kick"
+ },
+ "e2al47-under": {
+  "title": "E2AL-047 read: the defender goes under, shoot behind the handoff",
+  "duration": 5.372,
+  "marks": {
+   "start": 0.0,
+   "bring": 0.3,
+   "ho": 1.9,
+   "ho_c": 2.12,
+   "sell": 0.15,
+   "up": 0.72,
+   "shot": 2.85,
+   "shot_in": 3.92,
+   "dhoscreen": 1.92,
+   "end": 5.372
+  },
+  "read": "under"
+ },
+ "e2al47-rescreen": {
+  "title": "E2AL-047 read: under, the giver screens again",
+  "duration": 7.72,
+  "marks": {
+   "start": 0.0,
+   "bring": 0.3,
+   "ho": 1.9,
+   "ho_c": 2.12,
+   "sell": 0.15,
+   "up": 0.72,
+   "rescreen": 2.7,
+   "shot": 5.6,
+   "shot_in": 6.52,
+   "dhoscreen": 1.92,
+   "rescreen_hit": 4.12,
+   "end": 7.72
+  },
+  "read": "rescreen"
+ }
+}
