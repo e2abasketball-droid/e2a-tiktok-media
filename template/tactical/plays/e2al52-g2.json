@@ -18809,6 +18809,12 @@
     "type": "stance",
     "face": "ball",
     "from": 6.72,
+    "to": 7.22
+   },
+   {
+    "type": "face",
+    "face": "rim",
+    "from": 7.22,
     "to": 7.52
    },
    {
@@ -18818,8 +18824,8 @@
     "to": 7.62
    },
    {
-    "type": "stance",
-    "face": "ball",
+    "type": "face",
+    "face": "rim",
     "from": 7.62,
     "to": 8.46
    },

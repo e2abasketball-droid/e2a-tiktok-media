@@ -8584,6 +8584,12 @@
     "type": "stance",
     "face": "ball",
     "from": 3.12,
+    "to": 3.46
+   },
+   {
+    "type": "face",
+    "face": "rim",
+    "from": 3.46,
     "to": 5.16
    },
    {

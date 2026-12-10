@@ -21,6 +21,8 @@ REB_LOG = []
 
 
 def reg(p, end=None, long_=(), **meta):
+    if getattr(p, '_putback', None) and end is not None:
+        end = min(end, p._putback[1])
     p.finish(end=end)
     for rb in p.rebs:
         ok, v = rebound_ok(rb, 'long' if rb['player'] in long_ else 'short')
@@ -31,6 +33,8 @@ def reg(p, end=None, long_=(), **meta):
     smooth_tracks(d, win=0.24, keep=keep)
     ball_rules(d)
     json.dump(d, open(os.path.join(PLAYS, p.pid + '.json'), 'w'), indent=1)
+    if getattr(p, '_putback', None):
+        _continuation(p)
     return p
 
 
@@ -61,10 +65,29 @@ def watch(p, ids, t0, t1):
         p.act(x, {'type': 'face', 'face': 'ball', 'from': r3(t0), 'to': r3(t1)})
 
 
-def putback(p, o, catch, finish=None):
-    e = p.layup(o, r3(catch + 0.35), finish=finish, mark='putback', v_gather=1.2)
-    p.ball[-1]['contested'] = True        # a putback in traffic
-    return e
+def putback(p, o, catch, finish=None, hold=0.7):
+    """the offensive rebounder scores. The V3.3 body has ONE shot window per clip (the rebound uses it), so the putback
+    is written as a CONTINUATION play '<pid>-pb' that starts exactly where this one ends (same spots, ball in o's hands);
+    the edit cuts from one to the other. This play ends `hold` s after the catch (chin)."""
+    T = r3(catch + hold)
+    p._putback = (o, T, finish)
+    return T
+
+
+def _continuation(p):
+    o, T, finish = p._putback
+    off = {f'O{i}': p.pos(f'O{i}', T) for i in range(1, 6)}
+    deff = {f'X{i}': p.pos(f'X{i}', T) for i in range(1, 6)}
+    q = setup(p.pid + '-pb', p.title + ' (putback)', ball=o, off={k: (r3(v[0]), r3(v[1])) for k, v in off.items()},
+              deff={k: (r3(v[0]), r3(v[1])) for k, v in deff.items()})
+    q.man, q.guard_log = dict(p.man), [dict(g, t=0.0) for g in p.guard_log]
+    watch(q, [f'X{i}' for i in range(1, 6)], 0.0, 1.2)
+    if p.pid.endswith('leak'):
+        q.move('X3', 0.05, [(-2.2, 8.4)], 'run', tag='too late: sprints back')
+    e = q.layup(o, 0.25, finish=finish, mark='putback', v_gather=1.0)
+    q.ball[-1]['contested'] = True        # a putback in traffic
+    q.mark('score', e)
+    return reg(q, end=e + 1.0)
 
 
 def swing(p, off, seq, t=0.9, gap=1.5):
@@ -279,8 +302,7 @@ def long_(pid, title, leak=False):
         catch = r3(rim + 1.15)
         p.grab('O3', catch, H=0.3, kind='off', note='X3 leaked out')
         p.claim(type='open', player='O3', at='reb', min=1.8, says='nobody at the long rebound')
-        e = p.layup('O3', r3(catch + 0.45), finish=(-0.5, 1.8), mark='putback')
-        p.ball[-1]['contested'] = True
+        e = putback(p, 'O3', catch, finish=(-0.5, 1.8))
         return reg(p, end=e + 1.0, long_=('O3',))
     p.crash('O3', t, [(-3.75, 5.0)], 'jog', until=rim + 0.6)
     p.box('X3', 'O3', t, rim + 0.25, kind='run')

@@ -170,6 +170,9 @@ class RPlay(HelpPlay):
         self.rebs.append({'player': pid, 't0': r3(t0), 't1': r3(catch), 'at': [r3(q[0]), r3(q[1])], 'd': r3(d), 'T': r3(T),
                           'kind': kind, 'note': note, 'dir_cos': round(cosang, 2), 'arrive': r3(arrive),
                           'late': bool(arrive > catch + 0.05)})
+        # the rebounder looks at the RIM (not 'ball') while the ball is in flight off the ring: in the V3.3 renderer the
+        # flight ends in his own hands, so a 'ball' look key there recurses (ballV33 -> motionV33 -> lookAt -> ballOf)
+        self.act(pid, {'type': 'face', 'face': 'rim', 'from': r3(t0 - 0.2), 'to': r3(catch - 0.01)})
         return self.rebound(pid, catch, H=H)
 
     # ------------------------------------------------------------------------------------------- after the rebound

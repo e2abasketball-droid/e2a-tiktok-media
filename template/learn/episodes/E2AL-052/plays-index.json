@@ -1,7 +1,7 @@
 {
  "e2al52-second": {
   "title": "E2AL-052 good defense, no box-out: second chance",
-  "duration": 11.287,
+  "duration": 9.939,
   "marks": {
    "start": 0.0,
    "p1": 0.9,
@@ -14,10 +14,20 @@
    "rim": 8.019,
    "nobox": 7.269,
    "reb": 8.739,
-   "putback": 9.687,
-   "putback_in": 10.087,
-   "gather": 9.089,
-   "end": 11.287
+   "end": 9.939
+  },
+  "calls": []
+ },
+ "e2al52-second-pb": {
+  "title": "E2AL-052 good defense, no box-out: second chance (putback)",
+  "duration": 2.448,
+  "marks": {
+   "start": 0.0,
+   "putback": 0.848,
+   "putback_in": 1.248,
+   "gather": 0.25,
+   "score": 1.248,
+   "end": 2.448
   },
   "calls": []
  },
@@ -83,18 +93,28 @@
  },
  "e2al52-m-turn": {
   "title": "E2AL-052 mistake: turning to the rim too early",
-  "duration": 7.03,
+  "duration": 4.67,
   "marks": {
    "start": 0.0,
    "shot": 1.6,
    "rim": 2.65,
    "find": 1.68,
    "reb": 3.47,
-   "putback": 5.43,
-   "putback_in": 5.83,
-   "gather": 4.832,
    "verdict": 2.65,
-   "end": 7.03
+   "end": 4.67
+  },
+  "calls": []
+ },
+ "e2al52-m-turn-pb": {
+  "title": "E2AL-052 mistake: turning to the rim too early (putback)",
+  "duration": 3.662,
+  "marks": {
+   "start": 0.0,
+   "putback": 2.062,
+   "putback_in": 2.462,
+   "gather": 1.464,
+   "score": 2.462,
+   "end": 3.662
   },
   "calls": []
  },
@@ -115,17 +135,27 @@
  },
  "e2al52-post-late": {
   "title": "E2AL-052 interior: too late, he is already deep",
-  "duration": 5.698,
+  "duration": 4.35,
   "marks": {
    "start": 0.0,
    "shot": 1.5,
    "rim": 2.55,
    "deep": 2.35,
    "reb": 3.15,
-   "putback": 4.098,
-   "putback_in": 4.498,
-   "gather": 3.5,
-   "end": 5.698
+   "end": 4.35
+  },
+  "calls": []
+ },
+ "e2al52-post-late-pb": {
+  "title": "E2AL-052 interior: too late, he is already deep (putback)",
+  "duration": 2.448,
+  "marks": {
+   "start": 0.0,
+   "putback": 0.848,
+   "putback_in": 1.248,
+   "gather": 0.25,
+   "score": 1.248,
+   "end": 2.448
   },
   "calls": []
  },
@@ -168,17 +198,27 @@
  },
  "e2al52-leak": {
   "title": "E2AL-052 mistake: releasing into transition early",
-  "duration": 8.533,
+  "duration": 4.9,
   "marks": {
    "start": 0.0,
    "shot": 1.5,
    "rim": 2.55,
    "long": 2.55,
    "reb": 3.7,
-   "putback": 6.933,
-   "putback_in": 7.333,
-   "gather": 6.335,
-   "end": 8.533
+   "end": 4.9
+  },
+  "calls": []
+ },
+ "e2al52-leak-pb": {
+  "title": "E2AL-052 mistake: releasing into transition early (putback)",
+  "duration": 7.473,
+  "marks": {
+   "start": 0.0,
+   "putback": 5.873,
+   "putback_in": 6.273,
+   "gather": 5.275,
+   "score": 6.273,
+   "end": 7.473
   },
   "calls": []
  },
@@ -318,31 +358,51 @@
  },
  "e2al52-m-assume": {
   "title": "E2AL-052 mistake: assuming a teammate will get it",
-  "duration": 5.898,
+  "duration": 4.55,
   "marks": {
    "start": 0.0,
    "shot": 1.5,
    "rim": 2.55,
    "reb": 3.35,
-   "putback": 4.298,
-   "putback_in": 4.698,
-   "gather": 3.7,
-   "end": 5.898
+   "end": 4.55
+  },
+  "calls": []
+ },
+ "e2al52-m-assume-pb": {
+  "title": "E2AL-052 mistake: assuming a teammate will get it (putback)",
+  "duration": 2.448,
+  "marks": {
+   "start": 0.0,
+   "putback": 0.848,
+   "putback_in": 1.248,
+   "gather": 0.25,
+   "score": 1.248,
+   "end": 2.448
   },
   "calls": []
  },
  "e2al52-m-weak": {
   "title": "E2AL-052 mistake: the weak-side threat left open",
-  "duration": 6.818,
+  "duration": 4.63,
   "marks": {
    "start": 0.0,
    "shot": 1.6,
    "rim": 2.65,
    "reb": 3.43,
-   "putback": 5.218,
-   "putback_in": 5.618,
-   "gather": 4.62,
-   "end": 6.818
+   "end": 4.63
+  },
+  "calls": []
+ },
+ "e2al52-m-weak-pb": {
+  "title": "E2AL-052 mistake: the weak-side threat left open (putback)",
+  "duration": 3.456,
+  "marks": {
+   "start": 0.0,
+   "putback": 1.856,
+   "putback_in": 2.256,
+   "gather": 1.258,
+   "score": 2.256,
+   "end": 3.456
   },
   "calls": []
  },
@@ -413,7 +473,7 @@
  },
  "e2al52-g4-bad": {
   "title": "E2AL-052 game 4: failed box-out, second chance",
-  "duration": 8.544,
+  "duration": 7.196,
   "marks": {
    "start": 0.0,
    "p1": 0.8,
@@ -423,10 +483,20 @@
    "shot": 4.346,
    "rim": 5.396,
    "reb": 5.996,
-   "putback": 6.944,
-   "putback_in": 7.344,
-   "gather": 6.346,
-   "end": 8.544
+   "end": 7.196
+  },
+  "calls": []
+ },
+ "e2al52-g4-bad-pb": {
+  "title": "E2AL-052 game 4: failed box-out, second chance (putback)",
+  "duration": 2.448,
+  "marks": {
+   "start": 0.0,
+   "putback": 0.848,
+   "putback_in": 1.248,
+   "gather": 0.25,
+   "score": 1.248,
+   "end": 2.448
   },
   "calls": []
  },
