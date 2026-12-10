@@ -1,0 +1,85 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -19.61,
+ "voice_in": {
+  "I": -22.7,
+  "LRA": 3.2,
+  "TP": -4.8
+ },
+ "voice_out": {
+  "I": -16.2,
+  "LRA": 2.7,
+  "TP": -2.0
+ },
+ "lines": [
+  {
+   "text": "STOP fighting for the pass!",
+   "phase": "A",
+   "target_off": 1.0,
+   "level_in_db": -17.05,
+   "gain_db": 0.0,
+   "level_out_rel_db": 2.22
+  },
+  {
+   "text": "When your defender denies you, punish him with this.",
+   "phase": "A",
+   "target_off": 0.5,
+   "level_in_db": -18.08,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.35
+  },
+  {
+   "text": "This is the Blind Pig Action. Watch the defender denying the wing.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.26,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.32
+  },
+  {
+   "text": "Instead of forcing the pass, move the ball to the high post.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.96,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.32
+  },
+  {
+   "text": "Now watch the cutter. He plants, changes direction, and attacks behind his defender.",
+   "phase": "B",
+   "target_off": 0.5,
+   "level_in_db": -18.75,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.71
+  },
+  {
+   "text": "The high post reads the cut and finds him at the rim. Wide open.",
+   "phase": "A",
+   "target_off": 1.0,
+   "level_in_db": -18.23,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.27
+  },
+  {
+   "text": "Don't fight the denial. Read it.",
+   "phase": "B",
+   "target_off": 0.5,
+   "level_in_db": -21.57,
+   "gain_db": 0.95,
+   "level_out_rel_db": -1.02
+  },
+  {
+   "text": "Go backdoor.",
+   "phase": "A",
+   "target_off": 1.0,
+   "level_in_db": -16.44,
+   "gain_db": 0.0,
+   "level_out_rel_db": 3.02
+  }
+ ],
+ "mix": {
+  "I": -14.6,
+  "LRA": 2.4,
+  "TP": -1.5
+ }
+}
