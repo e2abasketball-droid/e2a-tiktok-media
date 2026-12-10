@@ -178,13 +178,13 @@ def c5_backdoor():
     stays behind the ball: no pass"""
     p, rel, c = caught('e2al54-c5-backdoor', 'E2AL-054 backdoor covered: turn your head with him and run his cut; D5 deep')
     p.move('O2', c + 0.4, [(-3.6, 21.0)], 'jog')
-    a = drib(p, 'O1', c + 0.95, c + 1.8, [(4.4, 21.0), (3.6, 20.2)], 'jog')
+    a = drib(p, 'O1', c + 0.95, c + 1.8, [(5.25, 21.4), (5.0, 20.2)], 'jog')       # sideline side: away from D1
     t1 = p.move('O2', a - 0.6, [(-2.8, 19.6)], 'jog', tag='sells high')
     p.mark('plant', t1)
     t2 = p.move('O2', t1 + 0.05, [(-3.4, 17.0), (-3.0, 12.0)], 'run', tag='backdoor')
     p.mark('backdoor', t1)
     p.mode('X2', 'man', t1 + 0.1, man='O2', deny=0.95)                  # runs his cut (no lag): stays between man and ball
-    b = drib(p, 'O1', a + 0.02, a + 1.6, [(3.2, 18.6), (3.8, 17.0)], 'jog')
+    b = drib(p, 'O1', a + 0.02, a + 1.6, [(4.6, 18.6), (4.9, 17.0)], 'jog')
     face(p, 'O1', 'O2', t1 + 0.3, t1 + 1.1)                              # he looks: nothing there
     p.move('O3', c + 0.6, [(0.6, 17.8)], 'jog')
     p.move('O5', c + 1.0, [(-0.6, 9.8)], 'jog')
@@ -233,6 +233,7 @@ def screen_play(pid, title, kind='over'):
         c2 = p.pass_('O1', 'O3', r3(b + 0.05), style='chest', mark='open')
         p.chin('O3', c2 + 0.02, c2 + 0.5)
         p.move('O1', c2 + 0.2, [(4.4, 16.6)], 'jog')
+        p.mode('X1', 'help', c2 + 0.3, man='O1', helpmax=3.0)            # late: sags to the drive (never static)
         d = drib(p, 'O3', c2 + 0.6, c2 + 2.4, [(1.8, 16.4), (1.4, 13.0)], 'run')
         p.mode('X3', 'man', c2 + 0.1, man='O3', deny=0)
         p.lag('X3', c2, c2 + 1.6, 0.6)
@@ -384,7 +385,7 @@ def m4_lost():
     """D2 watches only the ball: O2 cuts behind him, long pass, layup; D5 too far to help"""
     p, rel, c = caught('e2al54-m4-lost', 'E2AL-054 mistake: losing your man (ball watching), backdoor behind him')
     p.move('O2', c + 0.4, [(-3.6, 21.0)], 'jog')
-    a = drib(p, 'O1', c + 0.95, c + 1.8, [(4.4, 21.0), (3.8, 20.2)], 'jog')
+    a = drib(p, 'O1', c + 0.95, c + 1.8, [(5.25, 21.4), (5.0, 20.2)], 'jog')       # sideline side: away from D1
     p.mode('X2', 'help', a - 1.2, man='O2', helpmax=5.0)                # turns his head to the ball, sags off
     t1 = p.move('O2', a - 0.6, [(-3.2, 19.8)], 'jog')
     t2 = p.move('O2', t1 + 0.05, [(-3.6, 15.0), (-2.6, 8.2), (-1.4, 4.4)], 'run', tag='backdoor')
@@ -478,8 +479,9 @@ def g2_screen():
     drib(p, 'O1', a + 0.02, go - 0.02, [(4.72, 20.22)], 'walk')          # waits for the screen: dribble alive
     b = drib(p, 'O1', go, go + 1.6, [(3.9, 18.8), (2.8, 17.4)], 'jog', mark='use')
     p.screen('O3', 'X1', ts, go + 0.9, contact=None)
-    p.spot('X1', go - 0.1, (4.3, 18.95), vmax=5.2)
-    p.mode('X1', 'onball', go + 0.55, man='O1', front=1.0, shade=-0.85)
+    p.spot('X1', go - 0.1, (4.3, 18.7), vmax=5.2)
+    p.mode('X1', 'onball', go + 0.5, man='O1', front=1.0)
+    p.mode('X1', 'onball', go + 1.7, man='O1', front=1.0, shade=-0.85)  # middle shoulder once D3 is back home
     p.spot('X3', go - 0.15, (3.1, 18.1), vmax=4.5)
     p.mode('X3', 'man', go + 0.75, man='O3', deny=0.95)
     p.mark('show', go)
@@ -492,7 +494,7 @@ def g2_screen():
     p.move('O2', b, [(-4.6, 12.0)], 'run')
     p.move('O5', c + 1.0, [(-1.2, 8.6)], 'jog')
     p.move('O4', c + 0.6, [(-0.8, 23.6)], 'jog')
-    return reg(p, end=r3(f + 0.6))
+    return reg(p, end=r3(f + 0.6), smooth=6)
 
 
 def g3(pid, title, help_=True):

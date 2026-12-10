@@ -59,15 +59,15 @@
  },
  "e2al54-c5-backdoor": {
   "title": "E2AL-054 backdoor covered: turn your head with him and run his cut; D5 deep",
-  "duration": 9.209,
+  "duration": 9.109,
   "marks": {
    "start": 0.0,
-   "plant": 6.244,
+   "plant": 6.144,
    "inbound": 2.641,
    "inbound_c": 3.551,
    "catch": 3.551,
-   "backdoor": 6.244,
-   "end": 9.209
+   "backdoor": 6.144,
+   "end": 9.109
   }
  },
  "e2al54-c6-over": {
@@ -194,20 +194,20 @@
  },
  "e2al54-m4-lost": {
   "title": "E2AL-054 mistake: losing your man (ball watching), backdoor behind him",
-  "duration": 13.18,
+  "duration": 13.107,
   "marks": {
    "start": 0.0,
    "plant": 1.825,
    "inbound": 2.641,
    "inbound_c": 3.551,
    "catch": 3.551,
-   "backdoor": 6.09,
-   "long": 7.84,
-   "long_c": 9.176,
-   "layup": 11.58,
-   "layup_in": 11.98,
-   "gather": 10.982,
-   "end": 13.18
+   "backdoor": 6.02,
+   "long": 7.77,
+   "long_c": 9.162,
+   "layup": 11.507,
+   "layup_in": 11.907,
+   "gather": 10.909,
+   "end": 13.107
   }
  },
  "e2al54-m5-gamble": {
