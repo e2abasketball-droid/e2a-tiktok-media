@@ -1,0 +1,46 @@
+{
+ "breaths": [
+  {
+   "after": "work?",
+   "take_s": 4.31,
+   "extra_s": 0.9
+  },
+  {
+   "after": "corners.#2",
+   "take_s": 14.67,
+   "extra_s": 1.6
+  },
+  {
+   "after": "sideline.",
+   "take_s": 18.39,
+   "extra_s": 1.0
+  },
+  {
+   "after": "passes.",
+   "take_s": 23.65,
+   "extra_s": 1.8
+  },
+  {
+   "after": "weakness.#1",
+   "take_s": 26.7,
+   "extra_s": 0.9
+  },
+  {
+   "after": "early.",
+   "take_s": 29.29,
+   "extra_s": 1.0
+  },
+  {
+   "after": "finish.",
+   "take_s": 33.9,
+   "extra_s": 1.6
+  },
+  {
+   "after": "moment.",
+   "take_s": 38.0,
+   "extra_s": 0.3
+  }
+ ],
+ "duration": 50.64,
+ "last_word_end": 49.12
+}
