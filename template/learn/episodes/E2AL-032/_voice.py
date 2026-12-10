@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""E2AL-030 narration fit (audio-first). ONE Nathaniel take (9rR45HW0vcBmpCbkc4m9, eleven_v4, one generation, no voice
+"""E2AL-032 narration fit (audio-first). ONE Nathaniel take (9rR45HW0vcBmpCbkc4m9, eleven_v4, one generation, no voice
 settings, tags per line; 5,000 cr, owner permission 2026-12-09 18:34Z; flow NfmYKIYDAu4Uhh1rPGQ4, node
 19IUyzjpPWOwQowrzYoo, generation jiQIjnlpOwhSvwA0uf9N, 268.3 s). Never regenerate. Word timings: Scribe (0 cr) on the take.
 
@@ -7,8 +7,8 @@ No time-stretch, no pitch change, no line-by-line re-join. The take stays one fi
 (teaching pauses) at line boundaries, and each cut point is the quietest 20 ms INSIDE a silence that ffmpeg silencedetect
 measured in the take itself (not the TTS alignment). A boundary without a measured silence next to it gets no pause.
 
-  python3 learn/episodes/E2AL-030/_voice.py      (from template/)
-  -> public/e2al030/voice.wav, learn/episodes/E2AL-030/e2al030.fit.words.json, .../voice-fit.json (cuts + checks)
+  python3 learn/episodes/E2AL-032/_voice.py      (from template/)
+  -> public/e2al032/voice.wav, learn/episodes/E2AL-032/e2al032.fit.words.json, .../voice-fit.json (cuts + checks)
 """
 import json, os, re, subprocess
 import numpy as np
@@ -16,14 +16,14 @@ import numpy as np
 D = os.path.dirname(os.path.abspath(__file__))
 T = os.path.dirname(os.path.dirname(os.path.dirname(D)))
 SR = 48000
-RAW = os.path.join(T, 'public/e2al030/take-raw.mp3')
-OUT = os.path.join(T, 'public/e2al030/voice.wav')
+RAW = os.path.join(T, 'public/e2al032/take-raw.mp3')
+OUT = os.path.join(T, 'public/e2al032/voice.wav')
 LEAD = 4.0          # intro card before the first word
 TAIL = 4.0          # end card after "More than a game."
 # extra silence (s) AFTER script line index k (see script.json): the picture keeps playing while the narrator waits
-PAUSES = {0: 1.0, 1: 1.2, 2: 3.0, 3: 1.4, 4: 2.0, 5: 3.0, 6: 1.2, 7: 1.8, 8: 3.0, 9: 3.0, 10: 1.0, 11: 2.4, 12: 3.0, 13: 1.0, 14: 2.4, 15: 3.0, 16: 2.6, 17: 2.4, 18: 2.4, 19: 3.0, 20: 1.0, 21: 2.6, 22: 2.6, 23: 2.6, 24: 2.6, 25: 3.0, 26: 2.4, 27: 2.0, 28: 3.0, 29: 1.6, 30: 2.6, 31: 2.4, 32: 3.4, 33: 2.4, 34: 2.4, 35: 3.0, 36: 1.2, 37: 2.2, 38: 3.2, 39: 1.0, 40: 2.4, 41: 2.4, 42: 3.4, 43: 1.0, 44: 2.4, 45: 2.6, 46: 3.2, 47: 2.8, 48: 2.0, 49: 2.6, 50: 2.0, 51: 2.8, 52: 2.0, 53: 2.8, 54: 2.0, 55: 2.8, 56: 2.0, 57: 2.8, 58: 3.0, 59: 1.8}
+PAUSES = {0: 1.0, 1: 1.5, 2: 1.2, 3: 2.0, 4: 0.6, 5: 1.2, 6: 1.2, 7: 1.2, 8: 2.0, 9: 0.8, 10: 1.6, 11: 2.0, 12: 1.6, 13: 2.5, 14: 0.8, 15: 1.5, 16: 2.0, 17: 2.0, 18: 1.8, 19: 2.5, 20: 0.8, 21: 1.8, 22: 2.2, 23: 1.8, 24: 2.5, 25: 0.8, 26: 2.2, 27: 2.0, 28: 2.5, 29: 0.8, 30: 2.0, 31: 2.0, 32: 2.0, 33: 2.0, 34: 2.0, 35: 2.5, 36: 1.0, 37: 1.6, 38: 2.5, 39: 1.5, 40: 2.5, 41: 1.0, 42: 3.0, 43: 3.0, 44: 3.0, 45: 2.0}
 # extra silence INSIDE a line, after the given word (sentence end)
-MID = {(59, 'floor.'): 0.5, (59, 'screens.'): 0.5, (59, 'tight.'): 0.5, (59, 'screen.'): 0.5}
+MID = {}
 norm = lambda s: re.sub('[^a-z0-9]', '', s.lower())
 
 
@@ -50,7 +50,7 @@ def quietest(x, a, b, win=0.02):
 
 def main():
     lines = json.load(open(os.path.join(D, 'script.json')))['lines']
-    words = json.load(open(os.path.join(D, 'e2al030.words.json')))
+    words = json.load(open(os.path.join(D, 'e2al032.words.json')))
     x = load(RAW)
     sil = silences(RAW)
     sil_short = silences(RAW, d=0.1)
@@ -100,10 +100,17 @@ def main():
 
     fit = []
     for k, seg in enumerate(L):
-        for w in seg:
+        for wi, w in enumerate(seg):
             # Scribe pads word ends into the silence: a word never ends after a cut that follows its start
             e = min([w['e']] + [c['cut'] - 0.001 for c in cuts if w['s'] < c['cut'] < w['e']])
-            fit.append({'text': w['w'], 'start': round(shift(w['s']), 3), 'end': round(shift(e), 3), 'line': k})
+            # ...and Scribe sometimes starts a line's first word inside the measured silence ("Two." / "Three."):
+            # the word really begins where that silence ends (after the inserted pause)
+            st = w['s']
+            for c in cuts:
+                if wi == 0 and k > 0 and st < c['cut'] < w['e'] and st >= c['silence'][0] - 0.12:
+                    st = max(st, c['silence'][1])
+            e = max(e, st + 0.05) if st > w['s'] else e
+            fit.append({'text': w['w'], 'start': round(shift(st), 3), 'end': round(shift(w['e'] if st > w['s'] else e), 3), 'line': k})
     # checks: no word straddles a cut (alignment), each cut lies inside a measured silence, words in order
     def lvl(c, w=0.04):
         seg = x[max(0, int((c - w) * SR)):int((c + w) * SR)]
@@ -113,7 +120,7 @@ def main():
     bad = [c['cut'] for c in cuts if c['rms_db_pm40ms'] > -50]
     order = all(fit[j]['start'] <= fit[j + 1]['start'] + 1e-6 for j in range(len(fit) - 1))
     dur = len(y) / SR
-    json.dump(fit, open(os.path.join(D, 'e2al030.fit.words.json'), 'w'))
+    json.dump(fit, open(os.path.join(D, 'e2al032.fit.words.json'), 'w'))
     rep = {'take_s': round(len(x) / SR, 3), 'voice_s': round(dur, 3), 'lead': LEAD, 'tail': TAIL, 'cuts': cuts,
            'skipped_boundaries': skipped, 'cuts_not_silent(>-50dB)': bad, 'words_in_order': order,
            'lines': [{'k': k, 'start': fit[sum(len(s) for s in L[:k])]['start'], 'end': fit[sum(len(s) for s in L[:k + 1]) - 1]['end']} for k in range(len(L))]}

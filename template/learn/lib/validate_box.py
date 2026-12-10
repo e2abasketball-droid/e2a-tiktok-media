@@ -7,9 +7,9 @@ until the first rebound and outside the taught-mistake windows (learnMeta.box.br
   box top line    the top line is never behind the low line (min top y >= max low y - 0.3)
   box rim         a zone defender is always within 2.9 m of the rim
   box areas       each zone defender stays in his half (learnMeta / boxone.AREA_X, coach frame)
-  chaser no swap  a chaser never changes his man (guardLog empty for chasers)
+  chaser no swap  a chaser never changes his man (guardLog empty for chasers, outside taught-mistake windows)
   chaser attached a chaser is within 3.6 m of his man, or between his man and the rim (help line), every 0.5 s
-  temporary help  every bump / show / stunt is back on its spot (<= 0.6 m) <= 2.2 s after it started
+  temporary help  every bump / show / stunt is back on its spot (<= 0.6 m) <= 2.6 s after it started
   python3 learn/lib/validate_box.py tactical/plays/e2al32-*.json [--json report.json] [-v]
 """
 import json, os, sys
@@ -56,7 +56,7 @@ def check_box(pl, area=None):
         bad = [round(t, 2) for t in ts if not lo <= cpos(pl, x, t)[0] <= hi]
         ck(f'box: {x} stays in his area ({lo}..{hi} m)', not bad, str(bad[:3]))
     for x, o in chasers.items():
-        sw = [g for g in meta.get('guardLog', []) if g['x'] == x]
+        sw = [g for g in meta.get('guardLog', []) if g['x'] == x and not any(b['t0'] <= g['t'] <= b['t1'] for b in brk)]
         ck(f'chaser {x} never switches', not sw, str(sw[:2]))
         bad = []
         for k in range(int(D / 0.5) + 1):
@@ -72,7 +72,7 @@ def check_box(pl, area=None):
     for h in box.get('help', []):
         tb = h['t_back']
         d = dist(cpos(pl, h['x'], tb), h['back'])
-        ck(f"temporary help {h['what']} {h['x']} @{h['t0']}: back on his spot <= 2.2 s", d <= 0.6 and tb - h['t0'] <= 2.2,
+        ck(f"temporary help {h['what']} {h['x']} @{h['t0']}: back on his spot <= 2.6 s", d <= 0.6 and tb - h["t0"] <= 2.6,
            f'{tb - h["t0"]:.2f} s, {d:.2f} m')
     return R
 

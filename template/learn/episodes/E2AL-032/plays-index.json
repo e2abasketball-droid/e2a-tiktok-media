@@ -1,4 +1,64 @@
 {
+ "e2al32-deny": {
+  "title": "The chaser denies: the target never catches",
+  "duration": 10.342,
+  "marks": {
+   "start": 0.0,
+   "vcut": 2.691,
+   "p_left": 3.241,
+   "p_left_c": 3.977,
+   "p_top": 5.377,
+   "p_top_c": 6.113,
+   "vcut2": 7.054,
+   "end": 10.342
+  },
+  "chapter": 3
+ },
+ "e2al32-attach": {
+  "title": "Baseline cut: the chaser stays attached",
+  "duration": 8.263,
+  "marks": {
+   "start": 0.0,
+   "cut": 1.502,
+   "under": 3.415,
+   "p_left": 4.827,
+   "p_left_c": 5.563,
+   "end": 8.263
+  },
+  "chapter": 3
+ },
+ "e2al32-contest": {
+  "title": "He catches: contest, box out, rebound",
+  "duration": 7.875,
+  "marks": {
+   "start": 0.0,
+   "vcut": 2.436,
+   "p_catch": 3.186,
+   "p_catch_c": 3.975,
+   "shot": 4.575,
+   "rim": 5.625,
+   "find": 4.695,
+   "reb": 6.475,
+   "end": 7.875
+  },
+  "chapter": 3
+ },
+ "e2al32-gamble": {
+  "title": "MISTAKE: the chaser gambles, back cut",
+  "duration": 5.803,
+  "marks": {
+   "start": 0.0,
+   "jump": 0.9,
+   "bd": 1.37,
+   "p_bd": 1.914,
+   "p_bd_c": 3.183,
+   "shot": 3.683,
+   "shot_in": 4.603,
+   "end": 5.803
+  },
+  "chapter": 3,
+  "mistake": true
+ },
  "e2al32-rot": {
   "title": "Box rotations: top, wing, corner, other side",
   "duration": 12.804,
@@ -17,5 +77,208 @@
    "end": 12.804
   },
   "chapter": 4
+ },
+ "e2al32-rothp": {
+  "title": "Box rotation: the high post",
+  "duration": 8.966,
+  "marks": {
+   "start": 0.0,
+   "p_hp": 1.87,
+   "p_hp_c": 2.429,
+   "p_out": 4.029,
+   "p_out_c": 4.624,
+   "end": 8.966
+  },
+  "chapter": 4
+ },
+ "e2al32-drive": {
+  "title": "He catches and drives: stunt, step up, recover",
+  "duration": 10.305,
+  "marks": {
+   "start": 0.0,
+   "p_catch": 3.033,
+   "p_catch_c": 3.822,
+   "drive": 4.922,
+   "stop": 6.472,
+   "p_kick": 6.822,
+   "p_kick_c": 7.505,
+   "end": 10.305
+  },
+  "chapter": 5
+ },
+ "e2al32-post": {
+  "title": "Post catch: X1 behind, X5 digs",
+  "duration": 9.467,
+  "marks": {
+   "start": 0.0,
+   "seal": 3.594,
+   "p_post": 3.894,
+   "p_post_c": 4.606,
+   "p_out": 5.856,
+   "p_out_c": 6.767,
+   "end": 9.467
+  },
+  "chapter": 5
+ },
+ "e2al32-offscreen": {
+  "title": "Off-ball screen: chase over, bump and recover",
+  "duration": 9.396,
+  "marks": {
+   "start": 0.0,
+   "set": 1.3,
+   "go": 1.717,
+   "by": 2.609,
+   "p_wing": 4.128,
+   "p_wing_c": 4.862,
+   "p_back": 6.162,
+   "p_back_c": 6.896,
+   "pindown": 1.3,
+   "end": 9.396
+  },
+  "chapter": 6
+ },
+ "e2al32-switch": {
+  "title": "MISTAKE: the chaser switches, the box breaks",
+  "duration": 7.772,
+  "marks": {
+   "start": 0.0,
+   "set": 1.3,
+   "go": 1.717,
+   "by": 2.609,
+   "p_wing": 4.128,
+   "p_wing_c": 4.862,
+   "shot": 5.462,
+   "shot_in": 6.532,
+   "pindown": 1.3,
+   "end": 7.772
+  },
+  "chapter": 6,
+  "mistake": true
+ },
+ "e2al32-g2": {
+  "title": "Possession 2: a screen to free him",
+  "duration": 8.862,
+  "marks": {
+   "start": 0.0,
+   "set": 1.3,
+   "go": 1.717,
+   "by": 2.609,
+   "p_wing": 4.128,
+   "p_wing_c": 4.862,
+   "shot": 5.512,
+   "rim": 6.562,
+   "reb": 7.562,
+   "pindown": 1.3,
+   "end": 8.862
+  },
+  "chapter": 10
+ },
+ "e2al32-ballscreen": {
+  "title": "Ball screen: fight over, show and recover",
+  "duration": 6.91,
+  "marks": {
+   "start": 0.0,
+   "set": 1.2,
+   "use": 1.3,
+   "by": 2.069,
+   "p_left": 3.45,
+   "p_left_c": 4.11,
+   "ballscreen": 1.2,
+   "ballscreen_hit": 1.8,
+   "end": 6.91
+  },
+  "chapter": 6
+ },
+ "e2al32-overload": {
+  "title": "Weakness: the overload",
+  "duration": 5.96,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.8,
+   "p_wing_c": 1.16,
+   "p_corner": 2.31,
+   "p_corner_c": 3.108,
+   "shot": 3.558,
+   "shot_in": 4.628,
+   "end": 5.96
+  },
+  "chapter": 7
+ },
+ "e2al32-baseline": {
+  "title": "Weakness: the baseline runner",
+  "duration": 7.16,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.8,
+   "p_wing_c": 1.16,
+   "run": 0.86,
+   "p_short": 3.665,
+   "p_short_c": 4.439,
+   "shot": 4.889,
+   "shot_in": 5.809,
+   "end": 7.16
+  },
+  "chapter": 7
+ },
+ "e2al32-creator": {
+  "title": "Weakness: a strong second creator",
+  "duration": 5.04,
+  "marks": {
+   "start": 0.0,
+   "split": 0.8,
+   "shot": 2.8,
+   "shot_in": 3.72,
+   "end": 5.04
+  },
+  "chapter": 7
+ },
+ "e2al32-crash": {
+  "title": "Weakness: rebounding, the crasher finds the gap",
+  "duration": 5.42,
+  "marks": {
+   "start": 0.0,
+   "shot": 3.3,
+   "rim": 1.95,
+   "reb": 2.55,
+   "shot_in": 4.22,
+   "end": 5.42
+  },
+  "chapter": 7,
+  "mistake": true
+ },
+ "e2al32-g1": {
+  "title": "Possession 1: the target never catches",
+  "duration": 12.58,
+  "marks": {
+   "start": 0.0,
+   "vcut": 2.691,
+   "p_left": 3.291,
+   "p_left_c": 4.027,
+   "cut": 4.427,
+   "shot": 9.23,
+   "rim": 10.28,
+   "tough": 9.23,
+   "reb": 11.28,
+   "end": 12.58
+  },
+  "chapter": 10
+ },
+ "e2al32-g3": {
+  "title": "Possession 3: high post, short corner, layup",
+  "duration": 11.426,
+  "marks": {
+   "start": 0.0,
+   "cut": 2.132,
+   "p_hp": 5.928,
+   "p_hp_c": 6.483,
+   "p_low": 7.483,
+   "p_low_c": 8.233,
+   "layup": 9.826,
+   "layup_in": 10.226,
+   "gather": 9.228,
+   "end": 11.426
+  },
+  "chapter": 10,
+  "mistake": true
  }
 }
