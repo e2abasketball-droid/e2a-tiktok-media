@@ -187,8 +187,8 @@ def rebound(pid, title, good):
         catch = r3(rim + 0.8)
         p.mark('find', t0)
         # the miss comes off to the weak side: X3 releases the seal and attacks the ball
-        p.move('X3', r3(max(p.m['X3'].t + 0.01, rim + 0.25)), [(-1.55, 2.05)], 'adjust')
-        p.rebound('X3', catch, H=0.42)
+        p.move('X3', r3(max(p.m['X3'].t + 0.01, rim + 0.25)), [(-1.55, 2.05)], 'shuffle')
+        catch = p.rebound('X3', catch, H=0.42)
         # outlet and run
         p.move('X1', r3(catch + 0.1), [(-4.4, 7.6)], 'run', tag='outlet')
         t_out = r3(max(catch + 1.0, p.m['X1'].t - 0.2))
@@ -206,9 +206,9 @@ def rebound(pid, title, good):
     # no box-out: everybody watches the ball, the weak-side wing crashes past X3 and takes the rebound
     for x in ('X1', 'X2', 'X3', 'X4', 'X5'):
         p.act(x, {'type': 'face', 'face': 'ball', 'from': r3(rel), 'to': r3(rim + 0.4)})
-    p.move('O3', r3(p.m['O3'].t + 0.002), [(-1.75, 1.85)], 'cut', tag='crash past')
+    p.move('O3', r3(p.m['O3'].t + 0.002), [(-1.95, 1.6)], 'cut', tag='crash past')
     catch = r3(rim + 0.6)
-    p.rebound('O3', catch, H=0.45)
+    catch = p.rebound('O3', catch, H=0.45)
     p.claim(type='open', player='O3', at='reb', min=0.75, says='nobody boxed out the weak side')
     return reg(p, end=catch + 1.8)
 
@@ -291,7 +291,7 @@ def full():
            react={'X4': 0.1, 'X5': 0.14, 'X3': 0.18, 'X1': 0.18, 'X2': 0.14})
     # the corner drives middle: X4 stays in front, X5 slides over (the wall), pull-up jumper contested -> miss
     d0 = r3(c + 0.55)
-    d1 = p.dribble('O2', d0, r3(d0 + 0.85), [(5.9, 2.25), (4.6, 3.25)], mark='drive')
+    d1 = p.dribble('O2', d0, r3(d0 + 0.85), [(5.9, 2.25), (4.6, 3.25)], mark='drive', hand=-1)   # owner 9 Dec: left hand (X4 on his right)
     p.zone(d0 + 0.1, {'X4': (3.65, 2.85), 'X5': (3.05, 3.8), 'X2': (3.5, 4.95)}, only={'X4', 'X5', 'X2'}, react={'X4': 0.0, 'X5': 0.05, 'X2': 0.1}, kinds={'X4': 'run', 'X5': 'run'})
     p.mark('wall', d0 + 0.6)
     rel = r3(d1 + 0.15)
@@ -308,8 +308,8 @@ def full():
     p.move('X2', r3(rel + 0.3), [(2.6, 5.3)], 'shuffle', tag='long')
     p.mark('boxout', t0)
     catch = r3(rim + 0.8)
-    p.move('X3', r3(max(p.m['X3'].t + 0.01, rim + 0.25)), [(-1.45, 1.85)], 'adjust')
-    p.rebound('X3', catch, H=0.42)
+    p.move('X3', r3(max(p.m['X3'].t + 0.01, rim + 0.25)), [(-1.45, 1.85)], 'shuffle')
+    catch = p.rebound('X3', catch, H=0.42)
     p.mark('secured', catch)
     return reg(p, end=catch + 2.0)
 
