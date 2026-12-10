@@ -29,3 +29,8 @@ Tactical3D engine as is and adds one composition (`E2ALearn`, registered additiv
 
 ## Calidad (9 dic 2026)
 Reglas de balón, táctica y edición con sus auditorías y opciones opt-in: [QUALITY_RULES.md](QUALITY_RULES.md).
+## Ball-handling rules (2026-12-09, owner review of E2AL-001)
+- **Protecting hand**: `Play.write()` runs `auto_hands()`. Every dribble without an explicit `hand` gets the hand away from the nearest defender (relative to the travel direction, defenders within 4 m). An explicit `hand` is never overridden.
+- **Live dribble owns the arms**: `Play.write()` sets `dribbleGuard: true` (opt-in in `src/t3d/realism-v3-3/library33.ts`). Without it, a catch's 'pocket' arm key (+0.42 s) or a pass's 'pocket' key (−0.3 s) that lands inside a dribble keeps the ball in the chest pocket while the handler moves. In the render that reads as travelling without a bounce.
+- **QC before render**: `python3 learn/tools/ballhandling_audit.py tactical/plays/<ep>-*.json` must report 0 issues (TRAVEL / HAND / SHORT / LAYUP / POCKET).
+- **QC after render**: `npx tsx learn/tools/closeup.mts <props> <out> <shotId> <player> <t0> <t1> 0.0667` renders tracking close-ups of the ball handler, frame by frame. Check every drive.
