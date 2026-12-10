@@ -1,5 +1,7 @@
 import React from 'react';
 import {Composition} from 'remotion';
+import {ContentServicesCTAOverlay} from './cta/E2A_ContentServicesCTA';
+import type {ContentServicesCTAProps} from './cta/E2A_ContentServicesCTA';
 import {Shell, Word} from './Daily';
 import {Main} from './Main';
 import {PLANS, DUR} from './plans';
