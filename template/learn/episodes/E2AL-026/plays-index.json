@@ -1,0 +1,391 @@
+{
+ "e2al26-c2-shape": {
+  "title": "E2AL-026 the 1-2-2 from the offence: first pass allowed, sideline funnel, trap point + wing",
+  "duration": 6.764,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.764,
+   "catch": 1.764,
+   "eight_start": 1.764,
+   "sideline": 2.164,
+   "trap_coming": 2.964,
+   "trap": 4.464,
+   "end": 6.764
+  }
+ },
+ "e2al26-c3-align": {
+  "title": "E2AL-026 alignment: inbounder, two high wide receivers, one between the lines, one deep",
+  "duration": 5.0,
+  "marks": {
+   "start": 0.0,
+   "end": 5.0
+  }
+ },
+ "e2al26-c4-two": {
+  "title": "E2AL-026 two outside options: the point takes one, the other is open",
+  "duration": 4.621,
+  "marks": {
+   "start": 0.0,
+   "read": 0.9,
+   "inbound": 1.6,
+   "inbound_c": 2.622,
+   "catch": 2.622,
+   "end": 4.621
+  }
+ },
+ "e2al26-c4-options": {
+  "title": "E2AL-026 four options; run the baseline to change the angle, middle flash",
+  "duration": 4.625,
+  "marks": {
+   "start": 0.0,
+   "baseline": 0.4,
+   "flash": 1.372,
+   "inbound": 2.029,
+   "inbound_c": 2.825,
+   "catch": 2.825,
+   "end": 4.625
+  }
+ },
+ "e2al26-c5-swing": {
+  "title": "E2AL-026 first line: back to the inbounder, swing it, the point cannot cover both sides",
+  "duration": 9.22,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.764,
+   "catch": 1.764,
+   "eight_start": 1.764,
+   "back": 2.764,
+   "back_c": 3.342,
+   "across": 4.342,
+   "across_c": 5.271,
+   "beaten": 5.671,
+   "attack": 5.621,
+   "end": 9.22
+  }
+ },
+ "e2al26-c6-middle": {
+  "title": "E2AL-026 the middle: flash when they commit, catch, pivot, face the court",
+  "duration": 9.038,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.764,
+   "catch": 1.764,
+   "eight_start": 1.764,
+   "flash": 2.214,
+   "middle": 3.014,
+   "middle_c": 3.595,
+   "face": 4.095,
+   "weak": 4.695,
+   "weak_c": 5.556,
+   "choices": 4.195,
+   "attack": 5.856,
+   "end": 9.038
+  }
+ },
+ "e2al26-c7-gap": {
+  "title": "E2AL-026 between the lines: from behind a defender into the gap, scan, catch, face",
+  "duration": 7.379,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.764,
+   "catch": 1.764,
+   "eight_start": 1.764,
+   "hidden": 1.964,
+   "scan": 2.114,
+   "hands": 3.5,
+   "gap": 3.8,
+   "gap_c": 4.554,
+   "ahead": 5.554,
+   "ahead_c": 6.179,
+   "beat": 6.179,
+   "end": 7.379
+  }
+ },
+ "e2al26-c7-diag": {
+  "title": "E2AL-026 diagonal pass forward: the back line shifts, the far lane opens",
+  "duration": 8.913,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.764,
+   "catch": 1.764,
+   "eight_start": 1.764,
+   "up": 2.114,
+   "shift": 2.914,
+   "diagonal": 3.887,
+   "diagonal_c": 5.346,
+   "far": 3.387,
+   "attack": 5.646,
+   "end": 8.913
+  }
+ },
+ "e2al26-c8-reverse": {
+  "title": "E2AL-026 ball reversal: back, across before the trap closes, attack the weak side",
+  "duration": 10.827,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.764,
+   "catch": 1.764,
+   "eight_start": 1.764,
+   "one_side": 2.114,
+   "trap_coming": 2.714,
+   "back": 2.984,
+   "back_c": 3.63,
+   "across": 4.63,
+   "across_c": 5.591,
+   "weak": 5.591,
+   "attack": 5.841,
+   "inside": 8.848,
+   "inside_c": 9.527,
+   "end": 10.827
+  }
+ },
+ "e2al26-c9-early": {
+  "title": "E2AL-026 sideline trap: pass before it closes, to the middle in front of the point",
+  "duration": 7.32,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.764,
+   "catch": 1.764,
+   "eight_start": 1.764,
+   "sideline": 2.164,
+   "trap_coming": 2.964,
+   "early": 3.558,
+   "early_c": 4.134,
+   "weak": 5.134,
+   "weak_c": 6.02,
+   "end": 7.32
+  }
+ },
+ "e2al26-c9-trapped": {
+  "title": "E2AL-026 trapped: stay calm, pivot away, ball high, outlet behind, reverse",
+  "duration": 9.839,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.764,
+   "catch": 1.764,
+   "eight_start": 1.764,
+   "sideline": 2.164,
+   "trap_coming": 2.964,
+   "trap": 4.064,
+   "pivot": 4.764,
+   "outlet": 5.414,
+   "outlet_c": 6.064,
+   "weak": 7.064,
+   "weak_c": 8.081,
+   "end": 9.839
+  }
+ },
+ "e2al26-c9-dribble": {
+  "title": "E2AL-026 mistake: dribbling down the sideline into the trap",
+  "duration": 7.564,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.764,
+   "catch": 1.764,
+   "eight_start": 1.764,
+   "sideline": 2.164,
+   "trap_coming": 2.964,
+   "trap": 4.264,
+   "closely": 4.864,
+   "end": 7.564
+  },
+  "mistake": "sideline-dribble"
+ },
+ "e2al26-c10-step": {
+  "title": "E2AL-026 back line read 1: a deep defender steps up, pass behind him",
+  "duration": 6.911,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.764,
+   "catch": 1.764,
+   "eight_start": 1.764,
+   "gap": 3.064,
+   "gap_c": 3.719,
+   "decide": 4.119,
+   "step": 3.364,
+   "behind": 4.719,
+   "behind_c": 5.56,
+   "beat": 5.56,
+   "end": 6.911
+  }
+ },
+ "e2al26-c10-stay": {
+  "title": "E2AL-026 back line read 2: they stay deep, dribble under control, make one commit",
+  "duration": 9.188,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.764,
+   "catch": 1.764,
+   "eight_start": 1.764,
+   "gap": 3.064,
+   "gap_c": 3.719,
+   "decide": 4.119,
+   "advance": 4.547,
+   "commit": 5.469,
+   "pass": 7.262,
+   "pass_c": 7.988,
+   "beat": 5.169,
+   "end": 9.188
+  }
+ },
+ "e2al26-c11-3v2": {
+  "title": "E2AL-026 numbers: two lines beaten, 3 v 2, make one commit, 2 v 1, layup",
+  "duration": 14.04,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.764,
+   "catch": 1.764,
+   "eight_start": 1.764,
+   "gap": 3.064,
+   "gap_c": 3.719,
+   "behind": 4.719,
+   "behind_c": 5.558,
+   "beat": 5.558,
+   "attack": 5.927,
+   "three_two": 8.26,
+   "three_two_c": 9.286,
+   "commit": 9.536,
+   "two_one": 10.596,
+   "two_one_c": 11.228,
+   "layup": 12.44,
+   "layup_in": 12.84,
+   "gather": 11.842,
+   "end": 14.04
+  }
+ },
+ "e2al26-c11-slow": {
+  "title": "E2AL-026 no numbers: the defense is back, slow down, keep the ball, set the offense",
+  "duration": 13.527,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.764,
+   "catch": 1.764,
+   "eight_start": 1.764,
+   "gap": 3.064,
+   "gap_c": 3.725,
+   "cross": 4.225,
+   "zone32": 4.225,
+   "broken": 4.225,
+   "halfcourt": 8.065,
+   "end": 13.527
+  }
+ },
+ "e2al26-p1": {
+  "title": "E2AL-026 game speed: two options, back and across, middle, diagonal ahead, 3 v 2, layup",
+  "duration": 18.286,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.6,
+   "inbound_c": 2.622,
+   "catch": 2.622,
+   "back": 3.622,
+   "back_c": 4.277,
+   "across": 5.277,
+   "across_c": 6.194,
+   "gap": 7.194,
+   "gap_c": 7.875,
+   "diagonal": 8.875,
+   "diagonal_c": 10.051,
+   "beat": 10.051,
+   "attack": 10.351,
+   "three_two": 12.506,
+   "three_two_c": 13.532,
+   "commit": 13.782,
+   "two_one": 14.842,
+   "two_one_c": 15.474,
+   "layup": 16.686,
+   "layup_in": 17.086,
+   "gather": 16.088,
+   "end": 18.286
+  }
+ },
+ "e2al26-m2-crowd": {
+  "title": "E2AL-026 mistake: poor spacing, two players in one space",
+  "duration": 4.786,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.764,
+   "catch": 1.764,
+   "eight_start": 1.764,
+   "end": 4.786
+  },
+  "mistake": "crowd"
+ },
+ "e2al26-m3-outside": {
+  "title": "E2AL-026 mistake: ignoring the middle, everybody outside the press",
+  "duration": 6.397,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.717,
+   "catch": 1.717,
+   "eight_start": 1.717,
+   "sideline": 2.117,
+   "trap_coming": 2.917,
+   "trap": 4.297,
+   "end": 6.397
+  },
+  "mistake": "outside"
+ },
+ "e2al26-m4-long": {
+  "title": "E2AL-026 mistake: forcing the long pass, the deep defender intercepts",
+  "duration": 5.314,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.764,
+   "catch": 1.764,
+   "eight_start": 1.764,
+   "steal": 2.764,
+   "steal_c": 4.114,
+   "end": 5.314
+  },
+  "mistake": "forced-long"
+ },
+ "e2al26-m5-noscan": {
+  "title": "E2AL-026 mistake: receiving without scanning, the trap is already there",
+  "duration": 6.475,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.764,
+   "catch": 1.764,
+   "eight_start": 1.764,
+   "gap": 3.349,
+   "gap_c": 4.075,
+   "trap": 4.575,
+   "trapped": 4.575,
+   "end": 6.475
+  },
+  "mistake": "no-scan"
+ },
+ "e2al26-m6-rush": {
+  "title": "E2AL-026 mistake: rushed contested shot right after breaking the press",
+  "duration": 11.587,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.764,
+   "catch": 1.764,
+   "eight_start": 1.764,
+   "shot": 9.317,
+   "shot_in": 10.387,
+   "end": 11.587
+  },
+  "mistake": "rushed-shot"
+ }
+}

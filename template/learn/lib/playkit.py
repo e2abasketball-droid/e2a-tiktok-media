@@ -505,6 +505,16 @@ class Play:
                 elif m['kind'] in ('run', 'sprint', 'cut'):
                     # a running defender is not in a stance (rule: no stance while moving)
                     segs.append((m['t0'], m['t1'] + 0.1, {'type': 'face', 'face': 'ball'}, 2))
+                    if getattr(self, 'retreat_face', False):
+                        # (opt-in, 2026-12-09 E2AL-026 QC: a defender sprinting back to his basket while facing the ball
+                        # rendered as a crouched backward slide / sitting pose) a long run towards the defended basket with
+                        # the ball behind him: no look target, so the v33 engine turns him along the run (rig.ts: heading =
+                        # velocity above 2.2 m/s); he turns back to the ball for the last 0.3 s
+                        p0, p1 = mv.at(m['t0']), mv.at(m['t1'])
+                        h = self.holder_at((m['t0'] + m['t1']) / 2) if hasattr(self, 'holder_at') else None
+                        if h and p0[1] - p1[1] > 2.5 and math.hypot(p1[0] - p0[0], p1[1] - p0[1]) > 3.0 \
+                                and self.m[h].at(m['t0'])[1] > p0[1] - 2.5 and m['t1'] - m['t0'] > 0.9:
+                            segs.append((m['t0'] + 0.15, m['t1'] - 0.3, {'type': 'face'}, 3))   # no look target: the engine heads along the run
             for pid, a, b in self.shots:
                 p = self.m[pid].at(a)
                 d = math.hypot(*(lambda q: (q[0] - p[0], q[1] - p[1]))(mv.at(a)))
