@@ -1,0 +1,427 @@
+[
+{
+"text": "Why",
+"start": 0.165,
+"end": 0.245
+},
+{
+"text": "doesn't",
+"start": 0.325,
+"end": 0.645
+},
+{
+"text": "every",
+"start": 0.725,
+"end": 1.045
+},
+{
+"text": "team",
+"start": 1.125,
+"end": 1.285
+},
+{
+"text": "defend",
+"start": 1.365,
+"end": 1.685
+},
+{
+"text": "like",
+"start": 1.765,
+"end": 1.925
+},
+{
+"text": "this?",
+"start": 2.085,
+"end": 2.285
+},
+{
+"text": "Because",
+"start": 2.725,
+"end": 3.045
+},
+{
+"text": "every",
+"start": 3.125,
+"end": 3.365
+},
+{
+"text": "zone",
+"start": 3.525,
+"end": 3.845
+},
+{
+"text": "has",
+"start": 3.925,
+"end": 4.005
+},
+{
+"text": "a",
+"start": 4.245,
+"end": 4.378
+},
+{
+"text": "different",
+"start": 4.512,
+"end": 4.645
+},
+{
+"text": "priority.",
+"start": 4.965,
+"end": 5.485
+},
+{
+"text": "In",
+"start": 5.766,
+"end": 5.846
+},
+{
+"text": "a",
+"start": 5.886,
+"end": 5.926
+},
+{
+"text": "zone,",
+"start": 6.006,
+"end": 6.486
+},
+{
+"text": "five",
+"start": 6.646,
+"end": 6.886
+},
+{
+"text": "defenders",
+"start": 7.006,
+"end": 7.446
+},
+{
+"text": "protect",
+"start": 7.526,
+"end": 7.846
+},
+{
+"text": "spaces",
+"start": 7.926,
+"end": 8.406
+},
+{
+"text": "together.",
+"start": 8.486,
+"end": 9.046
+},
+{
+"text": "A",
+"start": 9.286,
+"end": 9.366
+},
+{
+"text": "two-three",
+"start": 9.446,
+"end": 10.086
+},
+{
+"text": "has",
+"start": 10.166,
+"end": 10.406
+},
+{
+"text": "two",
+"start": 10.486,
+"end": 10.566
+},
+{
+"text": "defenders",
+"start": 10.646,
+"end": 11.126
+},
+{
+"text": "high",
+"start": 11.206,
+"end": 11.606
+},
+{
+"text": "and",
+"start": 11.726,
+"end": 11.846
+},
+{
+"text": "three",
+"start": 11.926,
+"end": 12.246
+},
+{
+"text": "near",
+"start": 12.326,
+"end": 12.406
+},
+{
+"text": "the",
+"start": 12.486,
+"end": 12.566
+},
+{
+"text": "basket.",
+"start": 12.806,
+"end": 13.206
+},
+{
+"text": "That",
+"start": 13.451,
+"end": 13.611
+},
+{
+"text": "gives",
+"start": 13.664,
+"end": 13.771
+},
+{
+"text": "you",
+"start": 13.891,
+"end": 14.011
+},
+{
+"text": "more",
+"start": 14.131,
+"end": 14.251
+},
+{
+"text": "presence",
+"start": 14.451,
+"end": 14.651
+},
+{
+"text": "inside",
+"start": 14.971,
+"end": 15.291
+},
+{
+"text": "against",
+"start": 15.371,
+"end": 15.691
+},
+{
+"text": "teams",
+"start": 15.851,
+"end": 16.011
+},
+{
+"text": "that",
+"start": 16.091,
+"end": 16.171
+},
+{
+"text": "attack",
+"start": 16.371,
+"end": 16.571
+},
+{
+"text": "the",
+"start": 16.651,
+"end": 16.731
+},
+{
+"text": "rim.",
+"start": 16.891,
+"end": 17.211
+},
+{
+"text": "But",
+"start": 17.519,
+"end": 17.531
+},
+{
+"text": "move",
+"start": 17.611,
+"end": 17.771
+},
+{
+"text": "the",
+"start": 17.811,
+"end": 17.851
+},
+{
+"text": "ball",
+"start": 17.931,
+"end": 18.171
+},
+{
+"text": "outside,",
+"start": 18.251,
+"end": 19.011
+},
+{
+"text": "and",
+"start": 19.051,
+"end": 19.131
+},
+{
+"text": "the",
+"start": 19.211,
+"end": 19.291
+},
+{
+"text": "picture",
+"start": 19.451,
+"end": 19.611
+},
+{
+"text": "changes.",
+"start": 19.691,
+"end": 20.584
+},
+{
+"text": "A",
+"start": 20.731,
+"end": 20.771
+},
+{
+"text": "three-two",
+"start": 20.811,
+"end": 21.371
+},
+{
+"text": "puts",
+"start": 21.451,
+"end": 21.691
+},
+{
+"text": "three",
+"start": 21.771,
+"end": 21.931
+},
+{
+"text": "defenders",
+"start": 22.011,
+"end": 22.491
+},
+{
+"text": "higher",
+"start": 22.571,
+"end": 23.051
+},
+{
+"text": "and",
+"start": 23.171,
+"end": 23.291
+},
+{
+"text": "two",
+"start": 23.371,
+"end": 23.611
+},
+{
+"text": "near",
+"start": 23.691,
+"end": 23.771
+},
+{
+"text": "the",
+"start": 23.851,
+"end": 23.931
+},
+{
+"text": "basket.",
+"start": 24.171,
+"end": 24.571
+},
+{
+"text": "More",
+"start": 25.431,
+"end": 25.451
+},
+{
+"text": "pressure",
+"start": 25.471,
+"end": 25.491
+},
+{
+"text": "on",
+"start": 25.511,
+"end": 25.531
+},
+{
+"text": "wing",
+"start": 25.611,
+"end": 25.851
+},
+{
+"text": "shooters,",
+"start": 25.971,
+"end": 26.518
+},
+{
+"text": "but",
+"start": 26.544,
+"end": 26.571
+},
+{
+"text": "the",
+"start": 26.651,
+"end": 26.811
+},
+{
+"text": "corners",
+"start": 26.931,
+"end": 27.291
+},
+{
+"text": "need",
+"start": 27.371,
+"end": 27.451
+},
+{
+"text": "attention.",
+"start": 27.931,
+"end": 28.451
+},
+{
+"text": "Same",
+"start": 28.572,
+"end": 28.812
+},
+{
+"text": "five",
+"start": 28.892,
+"end": 29.052
+},
+{
+"text": "defenders.",
+"start": 29.132,
+"end": 29.972
+},
+{
+"text": "Different",
+"start": 30.012,
+"end": 30.332
+},
+{
+"text": "spaces.",
+"start": 30.412,
+"end": 31.301
+},
+{
+"text": "Which",
+"start": 31.372,
+"end": 31.532
+},
+{
+"text": "one",
+"start": 31.612,
+"end": 31.692
+},
+{
+"text": "would",
+"start": 31.772,
+"end": 31.852
+},
+{
+"text": "you",
+"start": 31.932,
+"end": 32.092
+},
+{
+"text": "use?",
+"start": 32.172,
+"end": 32.652
+}
+]
