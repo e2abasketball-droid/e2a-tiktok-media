@@ -1,0 +1,373 @@
+{
+ "duration": 351.506,
+ "cuts": {
+  "ch1": 0.0,
+  "ch2": 35.286,
+  "ch3": 62.406,
+  "ch4": 85.286,
+  "ch5": 103.126,
+  "ch6": 123.373,
+  "ch7": 146.946,
+  "ch8": 162.546,
+  "ch9": 195.793,
+  "ch10": 223.233,
+  "ch11": 244.286,
+  "ch12": 271.166,
+  "ch13": 326.126,
+  "outro": 346.186
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "title": "Introduction",
+   "start": 0.0
+  },
+  {
+   "n": 2,
+   "title": "Understanding the 1-2-2 Formation",
+   "start": 35.286
+  },
+  {
+   "n": 3,
+   "title": "Initial Full-Court Positioning",
+   "start": 62.406
+  },
+  {
+   "n": 4,
+   "title": "Responsibilities of the First Defender",
+   "start": 85.286
+  },
+  {
+   "n": 5,
+   "title": "Responsibilities of the Second Line",
+   "start": 103.126
+  },
+  {
+   "n": 6,
+   "title": "Responsibilities of the Back Line",
+   "start": 123.373
+  },
+  {
+   "n": 7,
+   "title": "Influencing the Inbound Pass",
+   "start": 146.946
+  },
+  {
+   "n": 8,
+   "title": "Creating Sideline Traps",
+   "start": 162.546
+  },
+  {
+   "n": 9,
+   "title": "Defending Ball Reversals",
+   "start": 195.793
+  },
+  {
+   "n": 10,
+   "title": "Protecting the Middle",
+   "start": 223.233
+  },
+  {
+   "n": 11,
+   "title": "Recovering Into Half-Court Defense",
+   "start": 244.286
+  },
+  {
+   "n": 12,
+   "title": "Common Mistakes",
+   "start": 271.166
+  },
+  {
+   "n": 13,
+   "title": "Key Takeaways",
+   "start": 326.126
+  }
+ ],
+ "speeds": {
+  "00-hook": [
+   0.12,
+   0.32,
+   0.8,
+   0.8
+  ],
+  "01-1211": [
+   0.33
+  ],
+  "01-221": [
+   0.5
+  ],
+  "01-122": [
+   0.23
+  ],
+  "02-first": [
+   0.29
+  ],
+  "02-second": [
+   0.3
+  ],
+  "02-back": [
+   0.13
+  ],
+  "02-jobs": [
+   0.52,
+   0.27
+  ],
+  "03-set": [
+   0.08
+  ],
+  "03-front": [
+   0.07
+  ],
+  "03-back": [
+   0.02
+  ],
+  "03-see": [
+   0.27
+  ],
+  "04-inbound": [
+   0.21,
+   0.5
+  ],
+  "04-shoulder": [
+   0.27,
+   0.03,
+   0.34
+  ],
+  "04-never": [
+   0.53
+  ],
+  "04-past": [
+   0.77,
+   0.73
+  ],
+  "05-wall": [
+   0.31,
+   0.3
+  ],
+  "05-middle": [
+   0.35
+  ],
+  "05-steal": [
+   1.0
+  ],
+  "05-swap": [
+   0.63
+  ],
+  "06-upline": [
+   0.42
+  ],
+  "06-safety": [
+   0.2
+  ],
+  "06-pair": [
+   0.5,
+   0.5
+  ],
+  "06-flat": [
+   1.0,
+   1.0
+  ],
+  "07-before": [
+   0.16
+  ],
+  "07-shade": [
+   0.09,
+   0.5
+  ],
+  "07-best": [
+   0.12
+  ],
+  "08-zone": [
+   0.16,
+   0.7,
+   0.51
+  ],
+  "08-close": [
+   0.23,
+   0.23,
+   0.11
+  ],
+  "08-help": [
+   0.2
+  ],
+  "08-back": [
+   0.55
+  ],
+  "09-weak": [
+   0.36
+  ],
+  "09-cross": [
+   0.22
+  ],
+  "09-backline": [
+   0.35
+  ],
+  "09-contain": [
+   0.61
+  ],
+  "10-breaks": [
+   1.0
+  ],
+  "10-stop": [
+   0.48,
+   0.18
+  ],
+  "10-pinch": [
+   0.17
+  ],
+  "10-back": [
+   0.73
+  ],
+  "11-forward": [
+   0.35
+  ],
+  "11-jobs": [
+   0.18
+  ],
+  "11-over": [
+   0.2
+  ],
+  "11-zone": [
+   0.54
+  ],
+  "12-m1-bad": [
+   0.0,
+   0.94
+  ],
+  "12-m1-good": [
+   1.0
+  ],
+  "12-m2-bad": [
+   0.01,
+   1.0
+  ],
+  "12-m2-good": [
+   1.0
+  ],
+  "12-m3-bad": [
+   0.01,
+   1.0
+  ],
+  "12-m3-good": [
+   1.0
+  ],
+  "12-m4-bad": [
+   0.01,
+   1.0
+  ],
+  "12-m4-good": [
+   1.0
+  ],
+  "12-m5-bad": [
+   0.01,
+   0.98
+  ],
+  "12-m5-good": [
+   1.0
+  ],
+  "13-summary": [
+   0.38
+  ],
+  "13-end": [
+   0.0
+  ]
+ },
+ "cams": {
+  "FULL": {
+   "type": "orbit",
+   "target": [
+    -0.318,
+    14.35,
+    0.6
+   ],
+   "dist": 35.275,
+   "pitch": 52,
+   "yaw": 90,
+   "fov": 34
+  },
+  "BACK": {
+   "type": "orbit",
+   "target": [
+    -1.248,
+    20.9,
+    0.6
+   ],
+   "dist": 22.122,
+   "pitch": 52,
+   "yaw": 90,
+   "fov": 34
+  },
+  "MID": {
+   "type": "orbit",
+   "target": [
+    -0.854,
+    15.5,
+    0.6
+   ],
+   "dist": 26.729,
+   "pitch": 52,
+   "yaw": 90,
+   "fov": 34
+  },
+  "FRONT": {
+   "type": "orbit",
+   "target": [
+    -1.003,
+    9.35,
+    0.6
+   ],
+   "dist": 24.949,
+   "pitch": 52,
+   "yaw": 90,
+   "fov": 34
+  },
+  "ACT": {
+   "type": "orbit",
+   "target": [
+    -2.978,
+    18.8,
+    0.6
+   ],
+   "dist": 19.708,
+   "pitch": 50,
+   "yaw": 90,
+   "fov": 34
+  },
+  "TRAPZ": {
+   "type": "orbit",
+   "target": [
+    -5.152,
+    18.7,
+    0.6
+   ],
+   "dist": 11.307,
+   "pitch": 46,
+   "yaw": 90,
+   "fov": 34
+  },
+  "LEFT": {
+   "type": "orbit",
+   "target": [
+    3.136,
+    16.3,
+    0.6
+   ],
+   "dist": 24.688,
+   "pitch": 50,
+   "yaw": 90,
+   "fov": 34
+  },
+  "FORM": {
+   "type": "orbit",
+   "target": [
+    -0.82,
+    18.35,
+    0.6
+   ],
+   "dist": 27.64,
+   "pitch": 56,
+   "yaw": 90,
+   "fov": 34
+  }
+ }
+}
