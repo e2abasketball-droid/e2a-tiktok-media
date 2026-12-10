@@ -4,8 +4,8 @@
 
 Every cut, slow motion and graphic is anchored to the fitted narration words (e2al040.fit.words.json, produced by _voice.py
 from the ONE Nathaniel take). Plays: plays.py (learn/lib/tri2.py on the shared hybrid kit boxone.py of E2AL-032).
-Hybrid visual language: the TRIANGLE (X3 X4 X5) = gold zone links + hull, the CHASERS (X1 X2) = white rings + white links to
-their target, the TARGETS (O1 O2) = gold pins.
+Hybrid visual language (shared with E2AL-032): the TRIANGLE (X3 X4 X5) = white zone links + faint hull, the CHASERS (X1 X2)
+= gold lock ring + tether to their target, temporary help = dashed white route out and back.
 
   python3 learn/episodes/E2AL-040/_gen-e2al040.py --voice e2al040/mix.final.wav --out /tmp/e2al40/props.json [--meta M.json]
 """
@@ -235,7 +235,7 @@ def build(words, voice, music=None):
     mr, mi, md, mo, mt, mb = M['rot'], M['inv'], M['deny'], M['offscreen'], M['tcatch'], M['bscreen']
 
     # =========================================================================================== 01 UNDERSTANDING
-    item('intro', 0, S(0) - 0.15, kicker='E2A LEARN  ·  DEFENSE  ·  ZONE DEFENSE', title=['THE TRIANGLE', '-AND-TWO'],
+    item('intro', 0, S(0) - 0.15, kicker='E2A LEARN  ·  DEFENSE  ·  ZONE DEFENSE', title=['THE TRIANGLE', 'AND TWO'],
          sub='Three in a zone. Two chasers. Take away both creators.', code='E2AL-040')
     chapter(1, 0, 'THE TRIANGLE-AND-TWO', 'Three in a zone, two chasers.')
     t0, t1 = 0.0, B(1)
