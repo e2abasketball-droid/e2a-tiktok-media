@@ -1,0 +1,765 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -18.88,
+ "voice_in": {
+  "I": -24.8,
+  "LRA": 3.9,
+  "TP": -5.4
+ },
+ "voice_out": {
+  "I": -16.2,
+  "LRA": 3.5,
+  "TP": -1.8
+ },
+ "lines": [
+  {
+   "text": "Two players at the elbows. Two in the corners. One ball handler at the top.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.24,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.67
+  },
+  {
+   "text": "This is Horns: not one play, but a start for many.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.28,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.32
+  },
+  {
+   "text": "How to run it, read it, and keep the advantage.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.41,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.46
+  },
+  {
+   "text": "The ball handler at the top of the key.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.65,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.14
+  },
+  {
+   "text": "One player at each elbow.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.61,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.28
+  },
+  {
+   "text": "Two shooters in the corners.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.18,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.05
+  },
+  {
+   "text": "The shape is symmetrical: the defense cannot load one side.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.78,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.01
+  },
+  {
+   "text": "From one start: go right, go left, or enter at the elbow.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.06,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.87
+  },
+  {
+   "text": "The defense sees the formation, but not the action.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.91,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.02
+  },
+  {
+   "text": "Every player has a job.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.22,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.23
+  },
+  {
+   "text": "The ball handler reads the defense and picks the side.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.58,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.42
+  },
+  {
+   "text": "The elbows screen, roll, pop, and receive: the connectors.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.69,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.26
+  },
+  {
+   "text": "The corners space the floor, and punish help with the three.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.78,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.2
+  },
+  {
+   "text": "Personnel changes the menu. A shooting big pops. A rolling big dives.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.7,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.22
+  },
+  {
+   "text": "Poor spacing: corners drift up, elbows sit too close. One defender guards two.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.14,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.21
+  },
+  {
+   "text": "Good spacing: corners deep, elbows wide. Every helper has a long way to go.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.89,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.0
+  },
+  {
+   "text": "The Horns pick and roll.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.35,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.54
+  },
+  {
+   "text": "Use either elbow: pick the better matchup.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.81,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.94
+  },
+  {
+   "text": "Screen on his defender's hip; he turns the corner.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.49,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.51
+  },
+  {
+   "text": "The screener rolls hard to the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.88,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.11
+  },
+  {
+   "text": "The other elbow spaces to the top; corners stay wide.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.88,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.02
+  },
+  {
+   "text": "If the helper stays home, hit the roller.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.08,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.73
+  },
+  {
+   "text": "If the weak-side corner tags the roller, the skip pass is open.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.65,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.36
+  },
+  {
+   "text": "Now, roll and pop together.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.11,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.88
+  },
+  {
+   "text": "One elbow screens and rolls; the other pops to the three-point line.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.36,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.6
+  },
+  {
+   "text": "Two threats. Two defenders with different jobs.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.61,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.61
+  },
+  {
+   "text": "If the pop defender helps on the roll, the shooter is open.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.6,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.28
+  },
+  {
+   "text": "If he stays home, the roller is open. Spacing makes both work.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.88,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.05
+  },
+  {
+   "text": "The elbow entry: the offense plays through the elbow.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.71,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.2
+  },
+  {
+   "text": "The elbow sees the wing, the corner, and the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.81,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.19
+  },
+  {
+   "text": "If the wing defender denies, cut backdoor.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.89,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.81
+  },
+  {
+   "text": "The elbow player can dribble into a handoff.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.78,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.14
+  },
+  {
+   "text": "The passer can split: screen away, and cut.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.66,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.25
+  },
+  {
+   "text": "Or the other big seals: high to low.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.66,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.18
+  },
+  {
+   "text": "Or flow into a second screen.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.3,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.28
+  },
+  {
+   "text": "Horns into Spain pick and roll.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.14,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.94
+  },
+  {
+   "text": "One elbow sets the ball screen; the other drops behind it.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.17,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.37
+  },
+  {
+   "text": "He back screens the big's defender, then pops.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.36,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.66
+  },
+  {
+   "text": "Three players, one action. The defense must choose.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.27,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.47
+  },
+  {
+   "text": "If the big is caught by the back screen, the roller is free.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.5,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.35
+  },
+  {
+   "text": "If the guard helps on the roll, the pop is open.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.31,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.45
+  },
+  {
+   "text": "Horns into the dribble handoff.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.5,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.38
+  },
+  {
+   "text": "Elbow entry. The big dribbles toward the wing, and hands it off.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.48,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.46
+  },
+  {
+   "text": "When the defense jumps the handoff, counter it.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.57,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.12
+  },
+  {
+   "text": "Fake handoff: keep it, and drive the gap.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.87,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.11
+  },
+  {
+   "text": "Backdoor: the defender overplays, so cut behind him.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.84,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.18
+  },
+  {
+   "text": "Slip: the big's defender jumps out, so slip to the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.94,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.39
+  },
+  {
+   "text": "Or the next screen: a second pick and roll.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.08,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.33
+  },
+  {
+   "text": "The Horns flare.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.3,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.58
+  },
+  {
+   "text": "The guard passes to an elbow. The other elbow sets a flare screen.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.0,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.79
+  },
+  {
+   "text": "The angle sends him away from the ball, to the open wing.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.47,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.43
+  },
+  {
+   "text": "Screen as the ball arrives. The skip pass leads him into the shot.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.56,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.41
+  },
+  {
+   "text": "The weak side stays low: the window stays open.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.46,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.5
+  },
+  {
+   "text": "If the flare is taken away, the screener slips to the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.19,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.72
+  },
+  {
+   "text": "Horns does not win by itself. It adapts to the coverage.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.68,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.68
+  },
+  {
+   "text": "Against drop, the big stays back. Pull up, or use the pop.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.92,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.15
+  },
+  {
+   "text": "Against the switch, seal the smaller defender inside.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.92,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.14
+  },
+  {
+   "text": "Against the hedge, hit the roller early, behind it.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.68,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.12
+  },
+  {
+   "text": "Against the blitz, the short roll plays four on three.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.39,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.61
+  },
+  {
+   "text": "Against aggressive denial, cut backdoor.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.68,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.07
+  },
+  {
+   "text": "Read the coverage first. Then choose the action.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.82,
+   "gain_db": 0.44,
+   "level_out_rel_db": -1.52
+  },
+  {
+   "text": "The first action is rarely the last.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.91,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.03
+  },
+  {
+   "text": "A ball screen, then a handoff.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.3,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.49
+  },
+  {
+   "text": "An elbow entry, then a flare.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.08,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.75
+  },
+  {
+   "text": "A pick and roll, then a weak-side reversal.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.09,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.81
+  },
+  {
+   "text": "The first action is denied: a second screen.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.04,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.28
+  },
+  {
+   "text": "Stay organized. One advantage leads to the next.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.77,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.77
+  },
+  {
+   "text": "Static elbows. Nobody moves, so the help is free.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.85,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.06
+  },
+  {
+   "text": "Fix it: screen, roll, or pop.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.82,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.78
+  },
+  {
+   "text": "Poor corner spacing. One defender guards two.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.93,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.0
+  },
+  {
+   "text": "Fix it: corners deep and wide.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.14,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.0
+  },
+  {
+   "text": "Both bigs roll into the same space.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.97,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.94
+  },
+  {
+   "text": "Fix it: one rolls, one pops.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.53,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.71
+  },
+  {
+   "text": "A predetermined read: the pass goes into the help.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.0,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.08
+  },
+  {
+   "text": "Fix it: read the help, then pass.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.73,
+   "gain_db": 0.35,
+   "level_out_rel_db": -1.69
+  },
+  {
+   "text": "A bad screen angle. The defender goes over the top.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.12,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.27
+  },
+  {
+   "text": "Fix it: set it on his hip, toward the drive.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.32,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.29
+  },
+  {
+   "text": "A moving screen. Offensive foul.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.15,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.32
+  },
+  {
+   "text": "Fix it: feet set, still, before the contact.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.89,
+   "gain_db": 0.51,
+   "level_out_rel_db": -1.56
+  },
+  {
+   "text": "Stopping after one action. The possession dies.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.82,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.85
+  },
+  {
+   "text": "Fix it: flow into the next action.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.56,
+   "gain_db": 0.18,
+   "level_out_rel_db": -1.32
+  },
+  {
+   "text": "Forcing a pass into a closed window. Turnover.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.8,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.84
+  },
+  {
+   "text": "Fix it: closed? Reverse the ball.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.69,
+   "gain_db": 0.31,
+   "level_out_rel_db": -1.43
+  },
+  {
+   "text": "Four possessions, five on five. First, Horns pick and roll.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.09,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.42
+  },
+  {
+   "text": "Screen, roll, the low man is late. Layup.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.01,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.95
+  },
+  {
+   "text": "Second, elbow entry into the handoff.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.42,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.43
+  },
+  {
+   "text": "The help comes, he kicks, the extra pass finds the shooter.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.61,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.89
+  },
+  {
+   "text": "Third, Horns into Spain.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.81,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.13
+  },
+  {
+   "text": "The back screen catches the big. The roller finishes.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.71,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.78
+  },
+  {
+   "text": "Fourth, the defense denies the first option.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.71,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.18
+  },
+  {
+   "text": "So it flows into a second screen, and finds the open shot.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.67,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.73
+  },
+  {
+   "text": "Versatile starts. Real spacing. Quality screens. Read the defense. Connect the actions. Decide together.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.12,
+   "gain_db": 0.74,
+   "level_out_rel_db": -1.46
+  },
+  {
+   "text": "E2A Learn. More than a game.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.14,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.04
+  }
+ ],
+ "mix": {
+  "I": -14.6,
+  "LRA": 4.1,
+  "TP": -1.5
+ }
+}
