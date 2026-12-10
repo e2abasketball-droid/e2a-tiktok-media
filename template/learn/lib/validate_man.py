@@ -8,7 +8,7 @@
   screen miss      a screen marked hit=False: the target never comes within 0.75 m (no contact) of the screener while it is set
   defence active   every defender is within 3.2 m of his man OR between his man and the rim/ball (help) at every second
                    (no defender wandering), using the play's guard log for switches;
-                   exempt up to 1.8 s after a screen hits him (screened, < 6 m)
+                   exempt up to 1.8 s after a screen hits him (screened, < 6 m) and inside a declared learnMeta.taught window
   python3 learn/lib/validate_man.py tactical/plays/e2al3-*.json [--json report.json] [-v]
 """
 import json, math, sys, os
@@ -62,7 +62,10 @@ def check_man(pl):
             # a defender who has just been hit by a screen is legitimately behind (that is the screen's purpose)
             screened = any(sc.get('hit') and sc['target'] == x and sc.get('contact') is not None
                            and sc['contact'] <= t <= sc['contact'] + 1.8 for sc in meta.get('screens', []))
-            if d > 3.2 and not helpful and not (screened and d < 6.0):
+            # 2026-12-10 E2AL-037 (additive, opt-in): a defender the lesson SHOWS beaten or helping off his man (the read the
+            # offense punishes), declared in learnMeta.taught = [{x, t0, t1, why}]
+            taught = any(tw['x'] == x and tw['t0'] <= t <= tw['t1'] for tw in meta.get('taught', []))
+            if d > 3.2 and not helpful and not (screened and d < 6.0) and not taught:
                 bad.append((x, o, t, round(d, 1)))
     ck('defence active (near his man or in help, every second)', not bad, str(bad[:4]))
     return R
