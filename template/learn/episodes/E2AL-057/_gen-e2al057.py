@@ -506,10 +506,10 @@ def build(words, voice, music=None):
     still('09-compare', t0, t1, 'cmp-212', PW)
     item('table', t0 + 0.05, r3(W(42, 'Choose') - 0.1), heading='HALF-COURT ZONES COMPARED',
          cols=[{'text': '2-1-2', 'at': r3(t0 + 0.1)}, {'text': '2-3', 'at': r3(t0 + 0.2)}, {'text': '1-2-2', 'at': r3(t0 + 0.3)}, {'text': '3-2', 'at': r3(t0 + 0.4)}],
-         rows=[{'label': 'High post', 'at': r3(W(42, 'trades') - 0.1), 'cells': ['Owned by the middle', 'Open area', 'Top drops onto it', 'Top drops onto it']},
-               {'label': 'Baseline size', 'at': r3(W(42, 'trades') + 0.4), 'cells': ['Two low', 'Three low', 'Two low', 'Two low']},
-               {'label': 'Rim', 'at': r3(W(42, 'keeps') - 0.1), 'cells': ['Two at the rim', 'Centre at the rim', 'Two at home', 'Low takes the corner']},
-               {'label': 'Corner', 'at': r3(W(42, 'keeps') + 0.5), 'cells': ['The low', 'The forward', 'The wing', 'The low']}], hi=[0])
+         rows=[{'label': 'Baseline size', 'at': r3(W(42, 'baseline') - 0.1), 'cells': ['Two low', 'Three low', 'Two low', 'Two low']},
+               {'label': 'High post', 'at': r3(W(42, 'high-post') - 0.1), 'cells': ['Owned by the middle', 'Open area', 'Top drops onto it', 'Top drops onto it']},
+               {'label': 'Corner', 'at': r3(W(42, 'one-two-two') - 0.1), 'cells': ['The low', 'The forward', 'The wing', 'The low']},
+               {'label': 'Rim', 'at': r3(W(42, 'keeps') - 0.1), 'cells': ['Two at the rim', 'Centre at the rim', 'Two at home', 'Low takes the corner']}], hi=[0])
     item('caption', W(42, 'Choose'), t1 + 0.1, text='CHOOSE IT FOR YOUR PLAYERS', sub='and for this opponent')
     cut['ch10'] = t1
 
