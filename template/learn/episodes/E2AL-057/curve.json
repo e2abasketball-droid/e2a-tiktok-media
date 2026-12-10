@@ -1,127 +1,157 @@
 {
  "lines": [
   [
-   "The one-two-two half-court zone. One on the ball, two at the elbows, two on the blocks.",
+   "The two-one-two zone. Two on top, one in the middle, two on the blocks.",
    0.0,
    "B"
   ],
   [
-   "Chapter one. Understanding the one-two-two.",
+   "Chapter one. Understanding the formation.",
    0.0,
    "B"
   ],
   [
-   "One top defender above the free-throw line, two wings at the elbows, two lows on the blocks.",
+   "Two tops above the elbows. One central defender just under the free-throw line. Two lows on the blocks.",
    0.0,
    "B"
   ],
   [
-   "The goals: pressure the top, protect the high post, keep two at the rim.",
+   "Why the middle? To own the high post, cut the passes inside, and help on every drive.",
    0.0,
    "B"
   ],
   [
-   "Against a two-three: one defender on top instead of two, and higher wings.",
+   "Against a two-three, the middle stands higher, and the two lows guard the rim together.",
    0.0,
    "B"
   ],
   [
-   "And the three-two? The same shape on paper, and many coaches use both names. In our three-two, the low defender takes the corner. Here, the wing takes the corner and both lows stay home. The rules make the zone, not the name.",
+   "On paper, the two overlap, and coaches use both names. Our rule: the middle starts high, and drops only when the ball goes low.",
    0.0,
    "B"
   ],
   [
-   "Chapter two. Individual responsibilities.",
+   "Chapter two. Individual defensive responsibilities.",
    0.0,
    "B"
   ],
   [
-   "The top defender pressures without chasing, and drops to the high post when the ball reaches a wing.",
+   "The tops pressure the ball, close out on the wing, and sink to the free-throw line on the weak side.",
    0.0,
    "B"
   ],
   [
-   "The wings guard the elbows, close out on the wing, and follow the ball to the corner.",
+   "The lows own the blocks, the corners and the baseline. The weak-side low owns the rim.",
    0.0,
    "B"
   ],
   [
-   "The low defenders own the blocks, the post and the baseline.",
+   "The central defender owns the middle: the high post, the interior passes, the help.",
    0.0,
    "B"
   ],
   [
-   "One rule for all five: the ball moves, everyone moves.",
+   "One rotation model for the whole lesson: the ball moves, all five move, on the pass.",
    0.0,
    "B"
   ],
   [
-   "Chapter three. Defending the top and the wings.",
+   "Chapter three. The central defender.",
    0.0,
    "B"
   ],
   [
-   "Ball at the top: pressure on the ball, wings in the gaps, lows on the blocks.",
+   "Ball at the top: he sits under the free-throw line.",
    0.0,
    "B"
   ],
   [
-   "Pass to the wing. The ball-side wing closes out, the top defender sinks to the elbow, the weak-side wing drops to the free-throw line. The ball-side low takes the post, the weak-side low the rim.",
+   "Ball on the wing: he slides to the ball-side mid-post, between the high post and the pass inside.",
    0.0,
    "B"
   ],
   [
-   "Ball back to the top, and everyone returns.",
+   "Ball in the corner: he recovers down to the block and fronts the post. The weak-side top fills the high post.",
    0.0,
    "B"
   ],
   [
-   "Chapter four. Corner coverage.",
+   "On penetration, he steps up to stop the ball, then recovers.",
    0.0,
    "B"
   ],
   [
-   "Wing to corner. The ball-side wing follows the ball down. A controlled closeout: short steps, high hand, take away the baseline.",
+   "And he talks: ball, help, cutter, shot. He sees the whole floor.",
    0.0,
    "B"
   ],
   [
-   "The ball-side low stays home on the block. The top defender drops to the wing to cut off the pass back. The weak-side wing sinks into the paint, the weak-side low owns the rim.",
+   "Chapter four. Perimeter coverage.",
    0.0,
    "B"
   ],
   [
-   "A wing who flies past opens the baseline: the low must leave the post, dump-off layup.",
+   "Top to wing. The ball-side top closes out, the weak-side top sinks to the free-throw line. The middle slides, the lows take the post and the rim.",
    0.0,
    "B"
   ],
   [
-   "A late wing: open corner three.",
+   "Back to the top, and everyone returns.",
    0.0,
    "B"
   ],
   [
-   "Chapter five. Protecting the high post.",
+   "The tops and the middle are a triangle: when a top closes out, the middle covers the gap behind him.",
    0.0,
    "B"
   ],
   [
-   "A flash to the middle. The top defender drops onto the high post from behind, the wings pinch, the lows stay home.",
+   "Chapter five. Corner and baseline defense.",
    0.0,
    "B"
   ],
   [
-   "If it gets in, the top defender pressures and the lows wall up the rim.",
+   "Wing to corner. The ball-side low takes the corner. Controlled closeout: short steps, high hand, no baseline.",
    0.0,
    "B"
   ],
   [
-   "High-low pass: the low defender meets it. Kick-out: the nearest wing closes out short.",
+   "The middle drops to the block and fronts the post. The weak-side low owns the rim. The ball-side top cuts off the pass back.",
    0.0,
    "B"
   ],
   [
-   "Chapter six. Defending ball reversal.",
+   "Short corner: the low plays the ball, the middle stays behind him, and the rim is never empty.",
+   0.0,
+   "B"
+  ],
+  [
+   "Chapter six. Defending the high post and high-low actions.",
+   0.0,
+   "B"
+  ],
+  [
+   "A flash to the high post. The middle defender fronts it from the ball side. No easy entry.",
+   0.0,
+   "B"
+  ],
+  [
+   "If it gets in, the middle pressures, the tops dig, the lows stay home.",
+   0.0,
+   "B"
+  ],
+  [
+   "High-low pass: the low on that side meets it early.",
+   0.0,
+   "B"
+  ],
+  [
+   "Baseline cut: the low bodies the cutter, and the middle covers the rim behind him.",
+   0.0,
+   "B"
+  ],
+  [
+   "Chapter seven. Defending ball reversal.",
    0.0,
    "B"
   ],
@@ -131,32 +161,12 @@
    "B"
   ],
   [
-   "On a skip pass, the weak-side wing closes out short, and everyone else slides.",
+   "On a skip, the weak-side top closes out short, and the middle crosses the lane.",
    0.0,
    "B"
   ],
   [
-   "Delayed, everyone waits for the catch, and the shot is open.",
-   0.0,
-   "B"
-  ],
-  [
-   "Chapter seven. Defending offensive overloads.",
-   0.0,
-   "B"
-  ],
-  [
-   "Three on one side: wing, corner and short corner.",
-   0.0,
-   "B"
-  ],
-  [
-   "The wing takes the corner. The ball-side low meets the short corner. The weak-side low crosses to the ball-side post, and the top defender covers the wing.",
-   0.0,
-   "B"
-  ],
-  [
-   "The price: a thin weak side. And if the weak-side low is late, the short corner is a layup.",
+   "After every swing, the two-one-two shape comes back.",
    0.0,
    "B"
   ],
@@ -171,37 +181,37 @@
    "B"
   ],
   [
-   "The closeout defender boxes the shooter, the lows box the bigs, the weak-side wing takes the crasher, the top defender the long rebound.",
+   "The closeout defender boxes the shooter. The lows box the blocks. The weak-side top takes the long rebound.",
    0.0,
    "B"
   ],
   [
-   "Legal contact, no holding, no pushing. Secure the ball, and outlet.",
+   "And the middle? On the release, he drops to the rim and takes the nearest crasher.",
    0.0,
    "B"
   ],
   [
-   "Chapter nine. When to use the one-two-two.",
+   "Chapter nine. Strengths and vulnerabilities.",
    0.0,
    "B"
   ],
   [
-   "It needs a long top defender, two quick wings, and two lows who rebound.",
+   "It needs a smart, mobile central defender, two active tops, and two lows who rebound.",
    0.0,
    "B"
   ],
   [
-   "Strengths: pressure at the top, a protected high post, two at the rim, and a natural fallback from the one-two-two press.",
+   "Strengths: a protected high post, help on every drive, and two defenders at the rim.",
    0.0,
    "B"
   ],
   [
-   "Weaknesses: corners and short corners stretch the wings, and skip passes tire them.",
+   "Weaknesses: corners and skip passes stretch the lows, and a slow middle leaves the block empty.",
    0.0,
    "B"
   ],
   [
-   "Against the two-three, it trades baseline coverage for pressure at the top. No zone is better everywhere. Choose it for your players and this opponent.",
+   "Against the two-three, it trades baseline size for high-post control. Against the one-two-two and the three-two, it keeps two at the rim. Choose it for your players and this opponent.",
    0.0,
    "B"
   ],
@@ -211,32 +221,32 @@
    "B"
   ],
   [
-   "Too much top pressure. The top defender chases, the high post opens. Pressure, do not chase.",
+   "A static middle. He stays high, the post catches. Recover on the pass.",
    0.0,
    "B"
   ],
   [
-   "Open central gaps. Wings too wide, a drive up the middle. Stay in the gaps.",
+   "Poor corner coverage. The low waits, open corner three. Leave on the pass.",
    0.0,
    "B"
   ],
   [
-   "Delayed corner coverage. Leave on the pass.",
+   "Delayed rotations. They wait for the catch, open shot. Move with the ball.",
    0.0,
    "B"
   ],
   [
-   "Poor baseline protection. The low defender drifts, the baseline is free. Stay home.",
+   "An unprotected baseline cutter. The low watches the ball, easy layup. Body the cutter.",
    0.0,
    "B"
   ],
   [
-   "Wrong weak-side rotation. The weak-side wing stays high, the cutter is open. Sink.",
+   "Too much collapsing. Everyone helps, open three. One helper, the rest stay home.",
    0.0,
    "B"
   ],
   [
-   "No rebounding responsibility. Five watch the ball, second shot. Find a body.",
+   "Wrong rebounding jobs. The middle runs out, putback. Middle to the rim, find a body.",
    0.0,
    "B"
   ],
@@ -246,12 +256,12 @@
    "B"
   ],
   [
-   "Possession one. Perimeter ball circulation.",
+   "Possession one. High-post protection.",
    0.0,
    "B"
   ],
   [
-   "Wing, top, skip. Everyone moves on the pass, controlled closeout, contested three. Box out, rebound, outlet.",
+   "A flash, fronted. Second flash, catch: pressure, the tops dig. Kick-out, closeout, contested shot, rebound.",
    0.0,
    "B"
   ],
@@ -261,27 +271,27 @@
    "B"
   ],
   [
-   "Corner catch, baseline drive. The low defender is home, the drive dies. Kick out, contested, rebound.",
+   "Corner catch, baseline drive. The low cuts it off, the middle is home. Kick out, contested, rebound.",
    0.0,
    "B"
   ],
   [
-   "Possession three. The overload.",
+   "Possession three. Rapid ball reversal.",
    0.0,
    "B"
   ],
   [
-   "First, the wrong way: the weak-side low is late, the short corner scores.",
+   "First, the wrong way: the middle stays on the old side, and the post scores.",
    0.0,
    "B"
   ],
   [
-   "Corrected: the low crosses on the pass, the ball swings out, contested shot, rebound.",
+   "Corrected: the middle crosses with the pass, the top closes out short, contested shot, rebound.",
    0.0,
    "B"
   ],
   [
-   "One on the ball. Two at the elbows. Two at home. Move on every pass, and finish with the rebound. E2A Learn. More than a game.",
+   "Two on top. One in the middle. Two at home. Move on every pass, and finish with the rebound. E2A Learn. More than a game.",
    0.0,
    "B"
   ]

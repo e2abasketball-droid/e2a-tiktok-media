@@ -252,7 +252,7 @@ def hp(kind):
     if kind == 'hilo':
         p.move('O4', r3(c + 0.2), [(2.55, 1.8)], 'cut', tag='seal')
         c2 = p.pass_('O5', 'O4', t2, style='bounce', fl=0.5, mark='p_hilo')
-        p.zone(t2, {'X4': (2.05, 2.45), 'X3': (-0.3, 1.9)}, catch=c2, onball='X4', only={'X4', 'X3'},
+        p.zone(t2, {'X4': (1.9, 2.55), 'X3': (-0.3, 1.9)}, catch=c2, onball='X4', only={'X4', 'X3'},
                react={'X4': 0.0, 'X3': 0.05}, kinds={'X4': 'shuffle'})
         p.mark('meet', c2)
         tb = r3(c2 + 1.4)
