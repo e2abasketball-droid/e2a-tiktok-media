@@ -1,0 +1,11 @@
+# Third-party archival image and renders never go in this PUBLIC repo.
+source/
+restored/
+out/
+qa/
+*.png
+*.jpg
+*.jpeg
+*.tif
+*.mp4
+*.wav
