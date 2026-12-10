@@ -133,8 +133,12 @@ def check_play(pl):
     ck('passes: realistic ball speed 3-16 m/s, from passer to receiver', not bad, str(bad))
     if pl.get('zone') and pl['zone'].get('type', '2-3') == '2-3':
         x5 = [p for i, p in enumerate(P['X5'])]
-        bad = [round(ts[i], 2) for i, p in enumerate(x5) if ts[i] < zone_end and (abs(p[0]) > 3.1 or p[1] > 4.7)]
-        ck('zone: X5 stays in the interior (high-post step-up allowed to 4.7 m)', not bad, str(bad[:3]))
+        # (E2AL-029, additive, opt-in) play['x5RotateAt'] = time from which the middle defender is allowed to leave the
+        # interior because a SCREEN took the low defender out of the play (he has to cover the corner / wing): the
+        # rotation the screen forces. Before that time the normal rule applies.
+        x5_end = min(zone_end, pl.get('x5RotateAt', 1e9))
+        bad = [round(ts[i], 2) for i, p in enumerate(x5) if ts[i] < x5_end and (abs(p[0]) > 3.1 or p[1] > 4.7)]
+        ck('zone: X5 stays in the interior (high-post step-up allowed to 4.7 m)' + (' until the forced rotation' if 'x5RotateAt' in pl else ''), not bad, str(bad[:3]))
         top = [i for i in range(len(ts)) if ts[i] < zone_end and min(P['X1'][i][1], P['X2'][i][1]) < max(P['X3'][i][1], P['X4'][i][1]) - 0.3]
         ck('zone: top line never behind the low line', not top, str([round(ts[i], 2) for i in top[:3]]))
     if pl.get('zone') and pl['zone'].get('type') == '3-2':
