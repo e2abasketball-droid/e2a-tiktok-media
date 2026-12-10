@@ -255,7 +255,7 @@ def build(words, voice, music=None):
     item('intro', 0, S(0) - 0.15, kicker='E2A LEARN  ·  OFFENSE  ·  AGAINST INDIVIDUAL DEFENSE', title=['THE DRIBBLE', 'HANDOFF'],
          sub='Hand it on the move. The body becomes the screen.', code='E2AL-047')
     cut['intro'] = 0.0
-    t0, t1 = 0.0, B(1)
+    t0, t1 = 0.0, B(2)
     clip('00-base', t0, t1, 'base', [(0.0, 0.0), (S(0) - 0.4, 0.0001), (W(0, 'hands'), b_['ho'] - 0.5), (W(0, 'screen'), b_['dhoscreen_hit'] + 0.1),
                                      (t1 - 0.2, b_['layup_in'] + 0.3)],
          [key(0, {**CAM_DHO, 'yaw': -22, 'pitch': 48}), key(S(0) - 0.4, {**CAM_DHO, 'yaw': -22, 'pitch': 48}), key(t1, push(CAM_DHO, 0.97), 'linear')],
