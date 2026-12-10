@@ -12,8 +12,9 @@ Numbering (coach frame: sx metres right of the basket line seen from half court,
   Variation (TWO HIGH, ONE LOW, 'point down'): X3 high left, X4 high right, X5 low (rim)  -> TriInvPlay.
 
 ONE rotation system (primary, right side; the left side is mirrored, X3 <-> X4):
-  ball top     X5 plays the ball (non-target) / sits on the free-throw line in front of a target's drive; X3 / X4 hold
-               the lane lines in front of the blocks.
+  ball top     X5 plays the ball (non-target, key TOP_ON) / sits on the free-throw line in front of a target's drive
+               (key TOP); X3 / X4 hold the lane lines in front of the blocks.
+  target wing  (key R_WING_T) the chaser is on the ball; X5 shades the gap one step, X4 block, X3 rim.
   ball wing    X5 closes out; near low (X4) takes the ball-side block; far low (X3) in front of the rim.
   ball corner  near low (X4) closes out; far low (X3) slides across to the ball-side block; X5 drops to the ball-side
                elbow (the wing-to-post gap).
@@ -35,6 +36,8 @@ from boxone import BoxPlay, box_spots, deny_spot, dist  # noqa: E402
 
 TRI_R = {
     'TOP':       {'X5': (0.0, 6.35), 'X3': (-1.95, 2.6), 'X4': (1.95, 2.6)},
+    'TOP_ON':    {'X5': (0.0, 7.6), 'X3': (-1.95, 2.6), 'X4': (1.95, 2.6)},       # a NON-target holds the ball at the top
+    'R_WING_T':  {'X5': (2.35, 5.95), 'X3': (0.2, 2.3), 'X4': (2.55, 2.4)},      # a TARGET holds it on the wing: X5 shades the gap
     'R_SLOT':    {'X5': (1.35, 6.75), 'X3': (-1.45, 2.45), 'X4': (2.2, 2.55)},
     'R_WING':    {'X5': (4.2, 6.2), 'X3': (0.15, 2.3), 'X4': (2.6, 2.35)},
     'R_CORNER':  {'X5': (2.0, 4.95), 'X3': (2.2, 2.0), 'X4': (5.95, 1.6)},

@@ -17,5 +17,103 @@
    "end": 13.165
   },
   "chapter": 5
+ },
+ "e2al40-inv": {
+  "title": "Two high, one low: the baseline is open",
+  "duration": 8.24,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 1.2,
+   "p_wing_c": 1.936,
+   "p_corner": 3.136,
+   "p_corner_c": 3.927,
+   "p_dive": 4.927,
+   "p_dive_c": 5.882,
+   "layup": 6.48,
+   "layup_in": 6.88,
+   "gather": 5.882,
+   "end": 8.24
+  },
+  "chapter": 2
+ },
+ "e2al40-deny": {
+  "title": "Chaser denies one pass away, sags two passes away",
+  "duration": 8.427,
+  "marks": {
+   "start": 0.0,
+   "dribble": 0.4,
+   "vcut": 2.683,
+   "p_swing": 4.142,
+   "p_swing_c": 5.227,
+   "end": 8.427
+  },
+  "chapter": 3
+ },
+ "e2al40-offscreen": {
+  "title": "Non-target screen: chaser over, zone bump and recover",
+  "duration": 6.634,
+  "marks": {
+   "start": 0.0,
+   "set": 1.0,
+   "go": 1.17,
+   "p_wing": 3.032,
+   "p_wing_c": 3.784,
+   "shot": 4.384,
+   "rim": 5.434,
+   "contest": 4.284,
+   "screen": 1.0,
+   "end": 6.634
+  },
+  "chapter": 3
+ },
+ "e2al40-m-screen": {
+  "title": "MISTAKE: a zone defender switches onto a target",
+  "duration": 6.133,
+  "marks": {
+   "start": 0.0,
+   "set": 1.0,
+   "go": 1.17,
+   "switch": 1.47,
+   "p_slip": 2.796,
+   "p_slip_c": 3.615,
+   "layup": 4.533,
+   "layup_in": 4.933,
+   "gather": 3.935,
+   "screen": 1.0,
+   "end": 6.133
+  },
+  "chapter": 3
+ },
+ "e2al40-tcatch": {
+  "title": "A target catches: controlled closeout, gap stunt, recover",
+  "duration": 10.498,
+  "marks": {
+   "start": 0.0,
+   "p_target": 2.789,
+   "p_target_c": 3.528,
+   "drive": 4.428,
+   "p_kick": 6.428,
+   "p_kick_c": 7.698,
+   "recovered": 8.698,
+   "end": 10.498
+  },
+  "chapter": 6
+ },
+ "e2al40-overhelp": {
+  "title": "MISTAKE: double team on the target",
+  "duration": 9.28,
+  "marks": {
+   "start": 0.0,
+   "p_target": 2.789,
+   "p_target_c": 3.528,
+   "drive": 4.428,
+   "p_dump": 6.378,
+   "p_dump_c": 6.931,
+   "layup": 7.529,
+   "layup_in": 7.929,
+   "gather": 6.931,
+   "end": 9.28
+  },
+  "chapter": 6
  }
 }
