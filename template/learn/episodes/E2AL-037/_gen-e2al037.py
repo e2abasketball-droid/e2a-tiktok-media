@@ -451,7 +451,12 @@ def build(words, voice, music=None):
                 sc = [{**pin('O5', 'OFFENSIVE FOUL', None, None, 'red'), 'pfrom': M['m-moving']['foul'] - 0.05, 'pto': DG}]
             p_end = DG if kind == 'mistake' else min(DG, p0 + (t1 - t0) + 0.6)
             cm = CAM_LT if play in ('m-moving', 'm-wide') or (kind == 'correct' and k in (32, 34)) else CAM_L
-            clip(f'08-{n + 1}{"a" if kind == "mistake" else "b"}', t0, t1, play, [(t0, p0), (t1 - 0.15, p_end)], same(cm, t0, t1), ov, sc)
+            anc = [(t0, p0), (t1 - 0.15, p_end)]
+            if bad == 'm-moving' and kind == 'mistake':
+                # slow motion through the illegal closing (doors moving into his path, contact), then hold on the foul
+                mm = M['m-moving']
+                anc = [(t0, p0), (t0 + 2.0, mm['doors'] - 0.2), (t1 - 0.5, mm['foul'] + 0.45), (t1 - 0.15, mm['foul'] + 0.5)]
+            clip(f'08-{n + 1}{"a" if kind == "mistake" else "b"}', t0, t1, play, anc, same(cm, t0, t1), ov, sc)
             va = max(t0 + 0.1, S(kk) - 0.3)
             if kind == 'mistake':
                 item('verdict', va, t1, kind='mistake', label=f'MISTAKE #{n + 1}', hold=1.2)
