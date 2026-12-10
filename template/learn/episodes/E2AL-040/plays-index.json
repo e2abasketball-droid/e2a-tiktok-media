@@ -115,5 +115,67 @@
    "end": 9.28
   },
   "chapter": 6
+ },
+ "e2al40-bscreen": {
+  "title": "Ball screen between the targets: the chasers switch",
+  "duration": 8.502,
+  "marks": {
+   "start": 0.0,
+   "set": 2.1,
+   "dribble": 2.35,
+   "reset": 5.15,
+   "contained": 3.95,
+   "switch": 1.9,
+   "ball screen": 2.1,
+   "end": 8.502
+  },
+  "chapter": 7
+ },
+ "e2al40-m-comm": {
+  "title": "MISTAKE: no switch call, both chasers follow the ball",
+  "duration": 8.803,
+  "marks": {
+   "start": 0.0,
+   "set": 2.1,
+   "dribble": 2.35,
+   "p_pop": 5.335,
+   "p_pop_c": 5.983,
+   "shot": 6.533,
+   "shot_in": 7.603,
+   "ball screen": 2.1,
+   "end": 8.803
+  },
+  "chapter": 11
+ },
+ "e2al40-offswitch": {
+  "title": "Off-ball screen between the targets: switch, called early",
+  "duration": 9.586,
+  "marks": {
+   "start": 0.0,
+   "set": 2.2,
+   "go": 2.37,
+   "p_wing": 4.282,
+   "p_wing_c": 5.034,
+   "p_back": 6.434,
+   "p_back_c": 7.186,
+   "switch": 2.17,
+   "screen": 2.2,
+   "end": 9.586
+  },
+  "chapter": 7
+ },
+ "e2al40-dho": {
+  "title": "Hand-off between the targets: same rule, switch",
+  "duration": 6.846,
+  "marks": {
+   "start": 0.0,
+   "dribble": 0.4,
+   "handoff": 2.496,
+   "handoff_c": 2.746,
+   "attack": 2.796,
+   "switch": 2.146,
+   "end": 6.846
+  },
+  "chapter": 7
  }
 }

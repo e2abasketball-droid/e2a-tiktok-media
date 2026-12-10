@@ -233,6 +233,125 @@ def tcatch(pid, title, over=False):
     return reg(p, chapter=6)
 
 
+# =================================================================================================== TWO-PLAYER ACTIONS BETWEEN THE TARGETS
+def swchase(p, ts, t1, pre=None, post=None, kw1=None, kw2=None):
+    """the chasers switch at ts (called early): X1 O1 -> O2, X2 O2 -> O1. pre / post: {x: stances} overrides."""
+    pre, post = pre or {}, post or {}
+    av = {x: [q for q in ('X1', 'X2', 'X3', 'X4', 'X5') if q != x] for x in ('X1', 'X2')}
+    for x, o in (('X1', 'O1'), ('X2', 'O2')):
+        p.chase(x, o, 0.0, ts, pre.get(x) or stances(p, o, ts), avoid=av[x], **((kw1 or {}).get(x, {})))
+    p.switch(ts, why='screen between the targets: switch called early')
+    p.mark('switch', ts)
+    for x, o in (('X1', 'O2'), ('X2', 'O1')):
+        p.chase(x, o, ts, t1, post.get(x) or stances(p, o, t1), avoid=av[x], lag=0.2, **((kw2 or {}).get(x, {})))
+
+
+def bscreen(pid, title, mistake=False):
+    """O2 comes up and sets a ball screen for O1 at the top. Right way: the chasers SWITCH, called early - X2 jumps out in
+    front of the dribble, X1 takes the screener who pops; the zone stays home. mistake=True: nobody calls it, both chasers
+    go with the ball, O2 pops to the top wide open: catch and three."""
+    p = new(pid, title, d0={'X2': (3.9, 6.2)})
+    spot = (0.85, 8.1)
+    t_set = 2.1
+    p.set_at('O2', t_set, t_set + 0.9, spot, 'jog', target='X1', label='ball screen', hit=False)
+    p.mark('set', t_set)
+    d0 = t_set + 0.25
+    e = p.dribble('O1', d0, d0 + 1.6, [(1.95, 8.8), (3.0, 7.6)], 'jog', mark='dribble')
+    p.box(d0 + 0.3, {'X5': (0.95, 6.5), 'X3': (-1.85, 2.55), 'X4': (2.0, 2.6)})
+    p.lmove('O2', (e + 0.2) if mistake else (t_set + 0.95), [(0.65, 8.95), (-1.1, 9.15)] if mistake else [(-0.2, 9.0), (-1.1, 9.1)], 'jog',
+            tag='pops to the top')
+    if not mistake:
+        ts = t_set - 0.2
+        p.hold_to(e + 1.2)
+        rel = r3(e + 1.2)
+        p.dribble('O1', rel, rel + 1.3, [(2.2, 8.4)], 'walk', mark='reset')
+        p.box(rel, 'TOP')
+        p.mark('contained', e)
+        RIMP = (0.0, 1.575)
+        p.chase('X1', 'O1', 0.0, ts, [(0.0, 'onball')], avoid=['X2', 'X3', 'X4', 'X5'])
+        p.lmove('X2', 0.3, [(3.1, 6.75), (2.3, 6.95)], 'jog', tag='trails the screener')
+        p.switch(ts, why='ball screen between the targets: switch called early')
+        p.mark('switch', ts)
+        p.lmove('X2', ts - 0.25, [(2.05, 7.45)], 'shuffle', tag='jumps out: switch!')
+        p.m['X2'].hold(d0 + 0.7)
+        p.lmove('X2', d0 + 0.7, [(2.55, 7.15), (2.75, 6.65)], 'shuffle', tag='contains the ball')
+        p.chase('X2', 'O1', p.m['X2'].t + 0.05, rel + 2.6, [(0.0, 'onball')], avoid=['X1', 'X3', 'X4', 'X5'], lag=0.15)
+        p.chase('X1', 'O2', ts, rel + 2.6, [(0.0, ('lock', RIMP))], avoid=['X2', 'X3', 'X4', 'X5'], lag=0.2)
+    else:
+        p.breaks(t_set - 0.4, e + 3.5, 'taught mistake: no switch call, both chasers follow the ball')
+        p.lmove('X2', 0.3, [(3.1, 6.75), (2.3, 6.95)], 'jog', tag='watches the ball')
+        p.m['X1'].hold(d0 + 0.45)
+        p.lmove('X1', d0 + 0.45, [(0.35, 7.45), (1.65, 7.3), (2.55, 6.72)], 'jog', tag='hung on the screen, chases the ball')
+        p.lmove('X2', d0 - 0.1, [(2.9, 7.0), (3.95, 7.05)], 'run', tag='follows the ball (mistake)')
+        rel = r3(p.m['O2'].t - 0.3)
+        c = p.pass_('O1', 'O2', rel, style='chest', mark='p_pop')
+        p.box(rel, 'TOP')
+        triple(p, 'O2', c, 0.6)
+        p.shot('O2', r3(c + 0.55), make=True, three=True)
+        p.lmove('X2', c - 0.2, [(3.4, 8.45), (-0.3, 8.45)], 'run', tag='too late')
+        p.claim(type='open', player='O2', at='p_pop_c', min=2.0, says='nobody called the switch')
+    return reg(p, chapter=7 if not mistake else 11)
+
+
+def offswitch(pid, title):
+    """off-ball screen between the targets: O1 down screens for O2. The chasers switch, called early (before contact): X1
+    takes the cutter O2, X2 takes the screener O1, who fades to the corner. The zone stays home (no bump needed)."""
+    p = new(pid, title, off={'O3': (-0.2, 8.7), 'O1': (2.1, 5.3), 'O2': (3.55, 1.9), 'O5': (-2.6, 1.2)}, ball='O3', key='TOP_ON',
+            d0={'X1': (1.55, 5.95), 'X2': (2.75, 2.5)})
+    spot = (3.75, 4.35)
+    p.set_at('O1', 2.2, 30.0, spot, 'walk', target='X2', label='screen', hit=False)
+    p.mark('set', 2.2)
+    go = p.plant('O2', 2.25, 0.12)
+    end = p.cut('O2', go, [(4.5, 3.4), (4.8, 5.0), (5.0, 6.85)], 'cut', name='offscreen', tag='comes off the screen')
+    p.mark('go', go)
+    p.m['O1'].hold(end - 0.1)
+    p._screen_body('O1')['t_off'] = r3(end - 0.15)
+    p.lmove('O1', end - 0.05, [(5.2, 3.2), (6.4, 1.6)], 'jog', tag='fades to the corner')
+    rel = r3(end + 0.15)
+    p.hold_to(rel)
+    c = p.pass_('O3', 'O2', rel, style='chest', mark='p_wing')
+    p.box(rel, 'R_WING_T', catch=c, only=['X5', 'X3', 'X4'])
+    p.hold_to(c + 1.4)
+    c2 = pass_tri(p, 'O2', 'O3', c + 1.4, 'TOP_ON', onball='X5', mark='p_back')
+    p.hold_to(c2 + 1.2)
+    ts = r3(go - 0.2)
+    p.chase('X1', 'O1', 0.0, go + 0.7, [(0.0, 'deny'), (ts - 0.1, ('help', (4.15, 5.45)))], avoid=['X2', 'X3', 'X4', 'X5'])
+    p.chase('X2', 'O2', 0.0, go + 0.2, [(0.0, 'hip')], avoid=['X1', 'X3', 'X4', 'X5'])
+    p.switch(ts, why='off-ball screen between the targets: switch called early')
+    p.mark('switch', ts)
+    p.chase('X1', 'O2', go + 0.7, c2 + 1.2, [(0.0, 'deny'), (rel + 0.05, 'onball'), (c2 - 0.5, 'deny')], avoid=['X2', 'X3', 'X4', 'X5'], lag=0.15)
+    p.chase('X2', 'O1', go + 0.2, c2 + 1.2, [(0.0, 'deny')], avoid=['X1', 'X3', 'X4', 'X5'], lag=0.2)
+    return reg(p, chapter=7)
+
+
+def dho(pid, title):
+    """hand-off between the targets: O1 dribbles at O2 and hands it off; O2 comes over the top toward the middle. Same
+    rule: the chasers switch, called early - X1 steps into the receiver's path, X2 releases to O1, who replaces to the
+    wing. The zone stays home."""
+    p = new(pid, title)
+    e = p.dribble('O1', 0.4, 1.9, [(1.6, 8.8), (3.3, 8.25)], 'jog', mark='dribble')
+    p.box(0.7, {'X5': (0.9, 6.45), 'X3': (-1.85, 2.55), 'X4': (2.0, 2.6)})
+    p.walk('O2', 0.6, [(5.2, 6.6)], tag='waits')
+    p.lmove('O2', e - 0.75, [(4.6, 7.9), (3.85, 8.85)], 'jog', tag='comes over the top')
+    tho = r3(p.m['O2'].t - 0.15)
+    p.hold_to(tho)
+    c = p.pass_('O1', 'O2', tho, style='handoff', fl=0.25, mark='handoff')
+    e2 = p.dribble('O2', c + 0.05, c + 1.6, [(3.15, 9.2), (2.0, 9.0), (1.2, 8.4)], 'jog', mark='attack')
+    p.lmove('O1', c + 0.35, [(4.1, 7.3), (4.9, 6.5)], 'jog', tag='replaces to the wing')
+    p.box(c + 0.3, 'TOP')
+    p.hold_to(e2 + 1.3)
+    ts = r3(tho - 0.35)
+    p.chase('X1', 'O1', 0.0, c + 0.75, [(0.0, 'onball'), (e - 0.75, ('help', (2.4, 7.95)))], avoid=['X2', 'X3', 'X4', 'X5'])
+    p.chase('X2', 'O2', 0.0, e - 0.85, [(0.0, 'deny')], avoid=['X1', 'X3', 'X4', 'X5'])
+    p.m['X2'].hold(e - 0.1)
+    p.lmove('X2', e - 0.1, [(5.0, 7.45)], 'shuffle', tag='trails the receiver')
+    p.switch(ts, why='hand-off between the targets: switch called early')
+    p.mark('switch', ts)
+    p.chase('X1', 'O2', c + 0.75, e2 + 1.3, [(0.0, 'onball')], avoid=['X2', 'X3', 'X4', 'X5'], lag=0.15)
+    p.chase('X2', 'O1', c + 0.3, e2 + 1.3, [(0.0, 'deny')], avoid=['X1', 'X3', 'X4', 'X5'], lag=0.2)
+    return reg(p, chapter=7)
+
+
 if __name__ == '__main__':
     only = sys.argv[1:]
     for f, pid, title in [
@@ -243,6 +362,10 @@ if __name__ == '__main__':
         (lambda a, b: offscreen(a, b, True), 'e2al40-m-screen', 'MISTAKE: a zone defender switches onto a target'),
         (tcatch, 'e2al40-tcatch', 'A target catches: controlled closeout, gap stunt, recover'),
         (lambda a, b: tcatch(a, b, True), 'e2al40-overhelp', 'MISTAKE: double team on the target'),
+        (bscreen, 'e2al40-bscreen', 'Ball screen between the targets: the chasers switch'),
+        (offswitch, 'e2al40-offswitch', 'Off-ball screen between the targets: switch, called early'),
+        (dho, 'e2al40-dho', 'Hand-off between the targets: same rule, switch'),
+        (lambda a, b: bscreen(a, b, True), 'e2al40-m-comm', 'MISTAKE: no switch call, both chasers follow the ball'),
     ]:
         if not only or pid.split('-', 1)[1] in only:
             f(pid, title)
