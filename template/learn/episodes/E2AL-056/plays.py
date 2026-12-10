@@ -210,7 +210,7 @@ def g3_slip(pid='e2al56-g3', title='E2AL-056 game 3: hedge, the giver slips behi
     p.m['O5'].hold(th + 0.3)
     p.lmove('O5', th + 0.33, [p.M((-2.6, 6.4)), p.M((-1.9, 4.6)), p.M((-1.0, 3.1))], 'run', tag='slips early')
     p.mark('slip', th + 0.33)
-    p.lmove('X5', th + 0.8, [p.M((-2.4, 7.5)), p.M((-2.1, 5.0)), p.M((-1.9, 3.9))], 'run', vmax=5.6, tag='recovers, late')
+    p.lmove('X5', th + 0.8, [p.M((-2.6, 7.5)), p.M((-2.65, 5.0)), p.M((-2.3, 3.9)), p.M((-2.0, 3.2))], 'run', vmax=5.6, tag='recovers, late')
     p.lmove('X3', th + 1.15, [p.M((0.6, 2.5))], 'run', tag='low man, late')
     p.mark('late', th + 1.15)
     p.hold_to(th + 1.25, 'O2')
