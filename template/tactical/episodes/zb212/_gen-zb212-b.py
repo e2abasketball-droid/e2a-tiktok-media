@@ -40,8 +40,8 @@ def build(W, voice, nosubs=False):
     HB = mcam('B hook split BOTTOM (inside)', [('inside', [7.6, 8.4, 9.3])], ['O3', 'O5', 'X4', 'X3', 'X5'], c2=(10, 44, 38), safe=SB, aspect=HALF)
     WIDE = mcam('B WIDE here is how', [('three', [0.4, 1.6, 2.94])], ALLP, c2=(-14, 46, 40), safe=TIGHT)
     WING = mcam('B wing + corner', [('three', [2.94, 3.8, 4.65])], ALLP, c2=(14, 44, 38), safe=TIGHT)
-    SCR = mcam('B screen + skip (dynamic diagonal)', [('three', [4.65, 5.4, 6.2, 7.0])], ['O1', 'O3', 'O5', 'X4', 'X5', 'X3', 'X1'], c1=(-34, 40, 42),
-               c1_ids=['O1', 'O3', 'O5', 'X4', 'X5', 'X3', 'X1'], pick='C1', safe=TIGHT)
+    SCR = mcam('B screen + skip (dynamic diagonal, elevated)', [('three', [4.65, 5.4, 6.2, 7.0])], ['O1', 'O3', 'O5', 'X4', 'X5', 'X3'],
+               extra=CORN3, c2=(-24, 42, 38), safe=(0.08, 0.10, 0.15, 0.17))
     DEC = mcam('B DECISION camera (same for both reads)', [('three', [6.9, 7.7, 8.6]), ('inside', [6.6, 7.6, 8.3, 9.2])], ['O3', 'O5', 'X4', 'X5', 'X3'],
                extra=CORN3, c2=(-10, 42, 38), safe=(0.08, 0.10, 0.15, 0.17))
     OVR = mcam('B read the defence (overhead)', [('three', [6.0, 6.7])], ['O3', 'O5', 'X4', 'X5', 'X3', 'O1'], c3=(0, 22, 40), pick='C3', safe=(0.08, 0.10, 0.15, 0.17))

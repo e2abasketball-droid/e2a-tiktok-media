@@ -54,7 +54,7 @@ def build(W, voice, nosubs=False):
           [cells(0.0, d, op=0.16, stagger=0.0), pdash('O1', 'O3', M3['p0'], M3['c0'], lt(M3['p0'] - 0.05), lt(M3['c0'] + 0.3)),
            pdash('O3', 'O1', M3['p1'], M3['c1'], lt(M3['p1'] - 0.05), d)],
           [title(['STOP PASSING', 'AROUND THE ZONE!'], [1], -0.6, d, TY, 100, accent=RED, noIn=True, noOut=True),
-           chip('NO ADVANTAGE', r3(lt(M3['c0']) - 0.1), d, 56, 'white', CY + 60)], lo=0.6, req=req(d, ALLP))
+           chip('NO ADVANTAGE', r3(lt(M3['c0']) - 0.1), d, 56, 'white', 420)], lo=0.6, req=req(d, ALLP))
     # 02 ATTACK BEHIND IT: near overhead, the space behind the zone glows (weak side short corner + corner)
     d = dur['s2']; p2 = r3(p1 + dur['s1'])
     E.add('s2', '02 ATTACK BEHIND IT: near overhead, weak-side space reveal behind X4', cuts['s2'], 'three', [[0, p2], [d, M3['pass1']]], hold(d, OVER),
