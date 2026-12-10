@@ -1,0 +1,260 @@
+{
+ "e2al35-align": {
+  "title": "E2AL-035 ch1-2: the 013 1-3-1 zone picture, then the extended trap picture",
+  "duration": 6.2,
+  "marks": {
+   "start": 0.0,
+   "bringup": 1.0,
+   "zone": 0.0,
+   "extend": 1.4,
+   "end": 6.2
+  }
+ },
+ "e2al35-strap": {
+  "title": "E2AL-035 ch3-4 + game 1: steer, sideline trap near half court, lob to the middle picked off by X3",
+  "duration": 10.899,
+  "marks": {
+   "start": 0.0,
+   "bringup": 0.3,
+   "cross": 1.65,
+   "steer": 2.0,
+   "sideline": 2.624,
+   "trigger": 3.733,
+   "trap": 4.283,
+   "lob": 5.883,
+   "p_lob": 5.883,
+   "p_lob_c": 6.503,
+   "run": 6.903,
+   "end": 10.899
+  }
+ },
+ "e2al35-ctrap": {
+  "title": "E2AL-035 ch5 + game 2: corner trap on the catch, post fronted, pass back denied, lob picked off",
+  "duration": 13.318,
+  "marks": {
+   "start": 0.0,
+   "bringup": 0.3,
+   "cross": 1.65,
+   "steer": 2.0,
+   "p_wing": 2.974,
+   "p_wing_c": 3.746,
+   "p_corner": 5.246,
+   "p_corner_c": 6.296,
+   "trap": 6.296,
+   "lob": 7.996,
+   "p_lob": 7.996,
+   "p_lob_c": 8.736,
+   "run": 9.136,
+   "end": 13.318
+  }
+ },
+ "e2al35-ctrapbad": {
+  "title": "E2AL-035 ch5: an unsupported corner trap, the post is open: bounce pass, layup",
+  "duration": 11.052,
+  "marks": {
+   "start": 0.0,
+   "bringup": 0.3,
+   "cross": 1.65,
+   "steer": 2.0,
+   "p_wing": 2.974,
+   "p_wing_c": 3.746,
+   "p_corner": 5.246,
+   "p_corner_c": 6.296,
+   "trap": 6.296,
+   "p_post": 7.296,
+   "p_post_c": 7.846,
+   "layup": 9.452,
+   "layup_in": 9.852,
+   "gather": 8.854,
+   "end": 11.052
+  },
+  "mistake": "unsupported-corner-trap"
+ },
+ "e2al35-behind": {
+  "title": "E2AL-035 ch6: behind the trap: high-post flash fronted, corner cut taken, skip -> short closeout, everybody slides",
+  "duration": 10.148,
+  "marks": {
+   "start": 0.0,
+   "bringup": 0.3,
+   "cross": 1.65,
+   "steer": 2.0,
+   "sideline": 2.624,
+   "trigger": 3.733,
+   "trap": 4.283,
+   "flash": 4.683,
+   "cut": 5.183,
+   "skip": 6.583,
+   "skip_c": 8.148,
+   "end": 10.148
+  }
+ },
+ "e2al35-gamble": {
+  "title": "E2AL-035 ch7 + ch9 #6: X3 jumps the lane too early, pass to the empty high post, 4 v 3, layup",
+  "duration": 11.383,
+  "marks": {
+   "start": 0.0,
+   "bringup": 0.3,
+   "cross": 1.65,
+   "steer": 2.0,
+   "sideline": 2.624,
+   "trigger": 3.733,
+   "trap": 4.283,
+   "gamble": 4.633,
+   "p_hp": 5.433,
+   "p_hp_c": 6.033,
+   "drive": 6.483,
+   "p_dump": 8.039,
+   "p_dump_c": 8.489,
+   "layup": 9.783,
+   "layup_in": 10.183,
+   "gather": 9.185,
+   "end": 11.383
+  },
+  "mistake": "gamble"
+ },
+ "e2al35-escape": {
+  "title": "E2AL-035 ch8 + game 3: the ball escapes before the trap closes: rim first, trappers sprint back, contested three",
+  "duration": 11.565,
+  "marks": {
+   "start": 0.0,
+   "bringup": 0.3,
+   "cross": 1.65,
+   "steer": 2.0,
+   "sideline": 2.624,
+   "trigger": 3.733,
+   "reverse": 4.533,
+   "reverse_c": 5.475,
+   "reverse2": 6.325,
+   "reverse2_c": 7.115,
+   "abandon": 5.475,
+   "kick": 8.115,
+   "kick_c": 8.565,
+   "contested": 9.265,
+   "shot": 9.315,
+   "rim": 10.365,
+   "end": 11.565
+  }
+ },
+ "e2al35-m_basket": {
+  "title": "E2AL-035 ch9 #7: everybody chases the ball, nobody protects the rim: back cut, layup",
+  "duration": 12.182,
+  "marks": {
+   "start": 0.0,
+   "bringup": 0.3,
+   "cross": 1.65,
+   "steer": 2.0,
+   "sideline": 2.624,
+   "trigger": 3.733,
+   "reverse": 4.533,
+   "reverse_c": 5.475,
+   "reverse2": 6.325,
+   "reverse2_c": 7.115,
+   "p_cut": 8.115,
+   "p_cut_c": 9.534,
+   "layup": 10.582,
+   "layup_in": 10.982,
+   "gather": 9.984,
+   "end": 12.182
+  },
+  "mistake": "no-rim-protection"
+ },
+ "e2al35-m_support": {
+  "title": "E2AL-035 ch9 #1: trap without support: X5 still home, the pass down the line is free, open three",
+  "duration": 8.749,
+  "marks": {
+   "start": 0.0,
+   "bringup": 0.3,
+   "cross": 1.65,
+   "steer": 2.0,
+   "sideline": 2.624,
+   "trigger": 3.733,
+   "trap": 4.283,
+   "p_line": 5.033,
+   "p_line_c": 5.729,
+   "shot": 6.479,
+   "shot_in": 7.549,
+   "end": 8.749
+  },
+  "mistake": "trap-without-support"
+ },
+ "e2al35-m_highpost": {
+  "title": "E2AL-035 ch9 #2: X3 watches the ball: the flash catches at the high post, kick to the weak wing",
+  "duration": 10.863,
+  "marks": {
+   "start": 0.0,
+   "bringup": 0.3,
+   "cross": 1.65,
+   "steer": 2.0,
+   "sideline": 2.624,
+   "trigger": 3.733,
+   "trap": 4.283,
+   "p_hp": 5.283,
+   "p_hp_c": 5.903,
+   "p_kick": 6.953,
+   "p_kick_c": 7.793,
+   "shot": 8.593,
+   "shot_in": 9.663,
+   "end": 10.863
+  },
+  "mistake": "high-post-open"
+ },
+ "e2al35-m_angle": {
+  "title": "E2AL-035 ch9 #3: X4 comes from above: the dribbler turns back to the middle",
+  "duration": 9.387,
+  "marks": {
+   "start": 0.0,
+   "bringup": 0.3,
+   "cross": 1.65,
+   "steer": 2.0,
+   "sideline": 2.624,
+   "trigger": 3.606,
+   "angle": 4.056,
+   "middle": 4.306,
+   "p_kick": 6.815,
+   "p_kick_c": 7.787,
+   "end": 9.387
+  },
+  "mistake": "poor-angle"
+ },
+ "e2al35-m_split": {
+  "title": "E2AL-035 ch9 #4: a 2 m gap between the trappers: the dribbler splits the trap, 4 v 3, layup",
+  "duration": 10.616,
+  "marks": {
+   "start": 0.0,
+   "bringup": 0.3,
+   "cross": 1.65,
+   "steer": 2.0,
+   "sideline": 2.624,
+   "trigger": 3.694,
+   "trap": 4.244,
+   "gap": 4.344,
+   "split": 4.394,
+   "p_dump": 7.418,
+   "p_dump_c": 7.968,
+   "layup": 9.016,
+   "layup_in": 9.416,
+   "gather": 8.418,
+   "end": 10.616
+  },
+  "mistake": "gap-split"
+ },
+ "e2al35-m_shooter": {
+  "title": "E2AL-035 ch9 #5: X2 sinks under the rim and loses the weak-side shooter: skip, open three",
+  "duration": 10.128,
+  "marks": {
+   "start": 0.0,
+   "bringup": 0.3,
+   "cross": 1.65,
+   "steer": 2.0,
+   "sideline": 2.624,
+   "trigger": 3.733,
+   "trap": 4.283,
+   "skip": 5.483,
+   "skip_c": 7.158,
+   "shot": 7.858,
+   "shot_in": 8.928,
+   "end": 10.128
+  },
+  "mistake": "lost-shooter"
+ }
+}

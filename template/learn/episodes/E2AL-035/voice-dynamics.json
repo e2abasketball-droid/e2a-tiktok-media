@@ -1,0 +1,445 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -19.42,
+ "voice_in": {
+  "I": -25.0,
+  "LRA": 3.7,
+  "TP": -5.3
+ },
+ "voice_out": {
+  "I": -16.2,
+  "LRA": 3.3,
+  "TP": -2.0
+ },
+ "lines": [
+  {
+   "text": "The one-three-one half-court trap. Not a zone that waits. A zone that hunts.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.86,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.54
+  },
+  {
+   "text": "Chapter one. Understanding the half-court trap.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.23,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.01
+  },
+  {
+   "text": "Same five spots as our one-three-one zone, a different mission. The conservative zone protects the paint and contains. The trap picks up near half court, and attacks.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.09,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.35
+  },
+  {
+   "text": "Its goals: stop comfortable organization, push the ball to the sideline, trap at the right moment, close passing angles, and force rushed decisions.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.71,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.78
+  },
+  {
+   "text": "We trap selectively. The situation decides, not a painted area on the floor.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.08,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.53
+  },
+  {
+   "text": "Chapter two. Individual responsibilities.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.77,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.29
+  },
+  {
+   "text": "The chaser picks up the ball near half court and steers it. The wings trap on the sideline, and guard the passes down the line.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.64,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.82
+  },
+  {
+   "text": "The middle defender owns the high post and the central lane. The baseline defender protects the basket and both corners.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.03,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.45
+  },
+  {
+   "text": "One philosophy: two trap the ball, the three behind take the closest passes, and the farthest defender protects the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.83,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.58
+  },
+  {
+   "text": "Chapter three. Influencing the ball.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.54,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.94
+  },
+  {
+   "text": "The chaser meets the ball just past half court, on its inside shoulder. Not to steal: to take away the middle and turn him to the sideline.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.16,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.36
+  },
+  {
+   "text": "Close enough to pressure, far enough not to be beaten.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.44,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.04
+  },
+  {
+   "text": "The ball-side wing waits below, out of sight, and the middle defender shades to the ball.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.07,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.44
+  },
+  {
+   "text": "Chapter four. Trapping near half court.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.84,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.44
+  },
+  {
+   "text": "The trigger: the dribbler turns his back, lowers his head, or picks up the ball near the sideline. Now the wing comes.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.14,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.37
+  },
+  {
+   "text": "Low and under control, from the baseline side. The chaser seals the middle. Knee to knee, hands up, no reaching, no contact.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.76,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.72
+  },
+  {
+   "text": "Look at the lines. Once both feet and the ball touch the frontcourt, the ball cannot go back. The centre line is a third defender, the sideline a fourth.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.37,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.09
+  },
+  {
+   "text": "And a closely guarded player holding the ball has five seconds.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.83,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.57
+  },
+  {
+   "text": "Behind the trap: the middle defender takes the middle lane, the baseline defender the pass down the line, the weak-side wing the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.27,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.3
+  },
+  {
+   "text": "Chapter five. Corner trapping.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.02,
+   "gain_db": 0.1,
+   "level_out_rel_db": -1.7
+  },
+  {
+   "text": "A slow pass into the corner, and the wing and the baseline defender trap on the catch.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.97,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.61
+  },
+  {
+   "text": "The middle defender fronts the post. The chaser denies the pass back out. The weak-side wing protects the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.55,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.08
+  },
+  {
+   "text": "An unsupported corner trap is a gift. If the post is open, one bounce pass beats two defenders.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.59,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.2
+  },
+  {
+   "text": "Chapter six. Rotations behind the trap.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.32,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.03
+  },
+  {
+   "text": "Two trap. Three guard four players, so they take the dangerous passes first.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.7,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.23
+  },
+  {
+   "text": "A flash to the high post: the middle defender steps in front. A baseline cut: the baseline defender takes it.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.17,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.06
+  },
+  {
+   "text": "A skip pass: the weak-side wing closes out short, and everyone slides. Move while the ball is in the air.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.02,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.38
+  },
+  {
+   "text": "Chapter seven. Defensive anticipation.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.35,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.1
+  },
+  {
+   "text": "The trap forces lobs and slow passes. You are already in the lane, and the ball hangs in the air.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.13,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.36
+  },
+  {
+   "text": "Deflect it or catch it. If it beats you, recover to your area.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.36,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.97
+  },
+  {
+   "text": "Now the gamble. The middle defender jumps the lane too early. The passer sees it, the high post is empty: layup.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.09,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.27
+  },
+  {
+   "text": "Cannot get there without leaving your area? Do not go.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.19,
+   "gain_db": 0.0,
+   "level_out_rel_db": 2.0
+  },
+  {
+   "text": "Chapter eight. When to abandon the trap.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.1,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.66
+  },
+  {
+   "text": "The ball escapes. Stop trapping. Basket first: the nearest defender sprints to the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.42,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.0
+  },
+  {
+   "text": "The trappers sprint back. Talk: ball, help, corner. Find shooters, rebuild the zone.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.13,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.29
+  },
+  {
+   "text": "A defense that keeps chasing gives up the easy basket.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.85,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.41
+  },
+  {
+   "text": "Chapter nine. Common mistakes.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.66,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.24
+  },
+  {
+   "text": "Trapping without support. The pass down the line is free. Trap only when the three behind are ready.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.66,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.22
+  },
+  {
+   "text": "Leaving the high post open. The flash catches, the trap is beaten. Own the middle.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.19,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.73
+  },
+  {
+   "text": "Poor approach angle. The wing comes from above, the dribbler turns back to the middle. Come from the baseline side.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.74,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.18
+  },
+  {
+   "text": "A gap between the trappers. The dribbler splits it. Close the gap.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.25,
+   "gain_db": 0.32,
+   "level_out_rel_db": -1.47
+  },
+  {
+   "text": "Losing the weak-side shooter. Skip pass, open three. See ball, see shooter.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.38,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.18
+  },
+  {
+   "text": "Overcommitting. One missed gamble, four on three. Intercept only what you can reach.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.55,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.01
+  },
+  {
+   "text": "Forgetting the basket. Everyone chases, nobody is home. When the trap breaks, first step back to the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.09,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.65
+  },
+  {
+   "text": "Chapter ten. Complete game situations.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.24,
+   "gain_db": 0.32,
+   "level_out_rel_db": -1.37
+  },
+  {
+   "text": "Situation one. The sideline trap, at game speed.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.69,
+   "gain_db": 0.77,
+   "level_out_rel_db": -1.88
+  },
+  {
+   "text": "The chaser turns the ball, the wing traps, the middle defender reads the lob. Picked off.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.58,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.03
+  },
+  {
+   "text": "Situation two. The corner trap.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -23.43,
+   "gain_db": 2.51,
+   "level_out_rel_db": -2.35
+  },
+  {
+   "text": "Slow pass, trap on the catch. Post fronted, wing denied, rim protected. Turnover.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.88,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.47
+  },
+  {
+   "text": "Situation three. The offense escapes.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.93,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.42
+  },
+  {
+   "text": "The ball escapes before the trap closes. No chasing: rim first, trappers sprint back, the zone rebuilds. Contested shot.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.39,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.01
+  },
+  {
+   "text": "Strengths: it speeds up the offense, creates turnovers, sets the tempo. Limits: it gives up the weak side, demands fitness and talk, and patient passing teams punish it. Use it in moments, not all game.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.82,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.31
+  },
+  {
+   "text": "Steer the ball. Trap with support. Protect the basket. And know when to let it go. E2A Learn. More than a game.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.18,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.37
+  }
+ ],
+ "mix": {
+  "I": -14.6,
+  "LRA": 3.4,
+  "TP": -1.5
+ }
+}
