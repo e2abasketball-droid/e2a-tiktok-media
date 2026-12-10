@@ -100,3 +100,11 @@ Referencia aplicada: `template/tactical/episodes/_gen-spain-pnr-2-shots.py` (cap
 - **Zona segura:** los títulos van con `y` ≥ 252 y los subtítulos con `subtitleY` ≤ 1360, porque `qc-bounds` corta en y = 1500. Cuando el jugador clave queda abajo en el plano, los subtítulos suben con `subtitleYAt` (y ≈ 300).
 - **Variante de gancho (B):** cambian solo la voz y el título de apertura. La voz B es la toma corta del gancho empalmada en el silencio de la toma A antes de «As…». El vídeo B se monta con los fotogramas 0–91 de B y el resto de A, sin renderizar el cuerpo dos veces.
 - **Comparativa actual / nuevo:** la misma jugada, cámara y ventana con el perfil anterior y con el nuevo (`_gen-ddtr-lab.py`), en `comparativa/`.
+## Portada (desde el 15 nov 2026, decisión del dueño)
+- **Herramienta:** `tools/make_cover.py`. Usa un fotograma del propio vídeo (nunca imágenes externas ni generadas), 1080×1920, fondo navy #0B1C3D, título blanco/dorado #C9A24D en Anton y el logo blanco pequeño.
+- **Fotograma:** del gancho (0,5–3 s), cuando se ven a la vez el atacante que decide y su defensor en la franja central. El vídeo lleva títulos y subtítulos grabados: la herramienta usa solo la franja de acción (por defecto y 480–1180, zoom 1,2; ajusta `--band`/`--focus-x` si la acción queda fuera).
+- **Título:** la pregunta del CTA en 2–5 palabras en inglés (p. ej. «Catch or Backdoor?», «Curl or Fade?»).
+- **Recorte de perfil:** la herramienta falla si el título sale del recorte 1:1 o 3:4, o el logo del 3:4. Revisa además `profile-grid-mock.png` a tamaño de móvil.
+- **Publicación:** `cover.jpg` en el mismo commit de `tactical-media` que el MP4; `package --cover-url --cover-report`. Si falla, se programa sin portada y se anota en el informe.
+- Primera prueba: Iverson «Catch or Backdoor?», borrador de Metricool 429067806 (miniatura guardada idéntica byte a byte).
+
