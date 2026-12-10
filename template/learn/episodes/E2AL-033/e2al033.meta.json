@@ -1,0 +1,348 @@
+{
+ "duration": 361.501,
+ "cuts": {
+  "ch1": 3.06,
+  "ch2": 21.46,
+  "ch3": 44.26,
+  "ch4": 76.82,
+  "ch5": 101.382,
+  "ch6": 126.14,
+  "ch7": 152.02,
+  "ch8": 175.44,
+  "ch9": 210.369,
+  "ch10": 231.989,
+  "ch11": 282.12,
+  "ch12": 341.87,
+  "outro": 354.591
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "title": "Introduction",
+   "start": 0.0
+  },
+  {
+   "n": 2,
+   "title": "Recognizing the defensive system",
+   "start": 21.46
+  },
+  {
+   "n": 3,
+   "title": "Attacking the four-player zone",
+   "start": 44.26
+  },
+  {
+   "n": 4,
+   "title": "The targeted player as a decoy",
+   "start": 76.82
+  },
+  {
+   "n": 5,
+   "title": "The targeted player as a screener",
+   "start": 101.382
+  },
+  {
+   "n": 6,
+   "title": "High-post and high-low actions",
+   "start": 126.14
+  },
+  {
+   "n": 7,
+   "title": "Strong-side overloads",
+   "start": 152.02
+  },
+  {
+   "n": 8,
+   "title": "Freeing the targeted scorer",
+   "start": 175.44
+  },
+  {
+   "n": 9,
+   "title": "Secondary offensive creators",
+   "start": 210.369
+  },
+  {
+   "n": 10,
+   "title": "Common mistakes",
+   "start": 231.989
+  },
+  {
+   "n": 11,
+   "title": "Complete game situations",
+   "start": 282.12
+  },
+  {
+   "n": 12,
+   "title": "Summary",
+   "start": 341.87
+  }
+ ],
+ "speeds": {
+  "01-recog": [
+   0.0,
+   0.7
+  ],
+  "02-decoy-weak": [
+   0.78
+  ],
+  "03-recog": [
+   0.17
+  ],
+  "02-test": [
+   1.0
+  ],
+  "05-gaps": [
+   0.11
+  ],
+  "06-gaps": [
+   0.41
+  ],
+  "07-gaps": [
+   0.05
+  ],
+  "08-gaps": [
+   0.06
+  ],
+  "09-gaps": [
+   0.06
+  ],
+  "10-gaps": [
+   0.06
+  ],
+  "11-gaps": [
+   0.04
+  ],
+  "12-gaps": [
+   1.0
+  ],
+  "13-gaps": [
+   0.42
+  ],
+  "14-decoy-weak": [
+   0.17
+  ],
+  "15-decoy-weak": [
+   1.0
+  ],
+  "16-decoy-base": [
+   1.0
+  ],
+  "17-decoy-weak": [
+   1.0
+  ],
+  "18-decoy-base": [
+   0.4
+  ],
+  "19-scr-stay": [
+   0.3
+  ],
+  "20-scr-stay": [
+   0.35
+  ],
+  "21-scr-help": [
+   0.88
+  ],
+  "22-scr-stay": [
+   0.73
+  ],
+  "23-scr-swap": [
+   0.79
+  ],
+  "24-hp-shot": [
+   0.29
+  ],
+  "25-hp-shot": [
+   0.25
+  ],
+  "26-hp-shot": [
+   0.74
+  ],
+  "27-hp-short": [
+   0.86
+  ],
+  "28-hp-highlow": [
+   0.71
+  ],
+  "29-hp-kick": [
+   0.95
+  ],
+  "30-overload": [
+   0.1
+  ],
+  "31-overload": [
+   0.41
+  ],
+  "32-overload": [
+   0.56
+  ],
+  "33-overload-rev": [
+   1.0
+  ],
+  "34-stagger": [
+   0.25
+  ],
+  "35-stagger": [
+   0.41
+  ],
+  "36-backdoor": [
+   1.0
+  ],
+  "37-scr-chaser": [
+   1.0
+  ],
+  "38-relocate": [
+   0.88
+  ],
+  "39-stagger": [
+   0.71
+  ],
+  "40-creator-drive": [
+   0.14
+  ],
+  "41-creator-drive": [
+   0.8
+  ],
+  "42-creator-elbow": [
+   0.89
+  ],
+  "43-creator-drive": [
+   1.0
+  ],
+  "10-1a": [
+   0.67,
+   0.0
+  ],
+  "10-1b": [
+   1.0,
+   0.0
+  ],
+  "10-2a": [
+   1.0,
+   0.0
+  ],
+  "10-2b": [
+   1.0,
+   0.0
+  ],
+  "10-3a": [
+   1.0,
+   0.0
+  ],
+  "10-3b": [
+   1.0,
+   0.0
+  ],
+  "10-4a": [
+   1.0,
+   0.0
+  ],
+  "10-4b": [
+   1.0,
+   0.0
+  ],
+  "10-5a": [
+   1.0,
+   0.0
+  ],
+  "10-5b": [
+   1.0,
+   0.0
+  ],
+  "10-6a": [
+   1.0,
+   0.0
+  ],
+  "10-6b": [
+   1.0,
+   0.0
+  ],
+  "11-g1": [
+   0.89
+  ],
+  "11-g2": [
+   0.75
+  ],
+  "11-g3": [
+   0.92
+  ],
+  "11-r1": [
+   0.79,
+   0.88
+  ],
+  "11-r2": [
+   0.7
+  ],
+  "11-r3": [
+   1.0,
+   1.0
+  ],
+  "12-sum": [
+   0.0
+  ],
+  "12-end": [
+   0.0
+  ]
+ },
+ "cams": {
+  "MAIN": {
+   "type": "orbit",
+   "target": [
+    0.0,
+    5.973,
+    0.6
+   ],
+   "dist": 19.502,
+   "pitch": 36,
+   "yaw": 0,
+   "fov": 38
+  },
+  "R": {
+   "type": "orbit",
+   "target": [
+    -2.85,
+    5.583,
+    0.6
+   ],
+   "dist": 18.036,
+   "pitch": 40,
+   "yaw": 0,
+   "fov": 38
+  },
+  "L": {
+   "type": "orbit",
+   "target": [
+    2.85,
+    5.583,
+    0.6
+   ],
+   "dist": 18.036,
+   "pitch": 40,
+   "yaw": 0,
+   "fov": 38
+  },
+  "MID": {
+   "type": "orbit",
+   "target": [
+    0.0,
+    5.498,
+    0.6
+   ],
+   "dist": 16.624,
+   "pitch": 42,
+   "yaw": 0,
+   "fov": 38
+  },
+  "SUM": {
+   "type": "orbit",
+   "target": [
+    8.169,
+    5.37,
+    0.6
+   ],
+   "dist": 31.56,
+   "pitch": 36,
+   "yaw": 0,
+   "fov": 38
+  }
+ }
+}
