@@ -1,0 +1,502 @@
+{
+ "e2al47-base": {
+  "title": "E2AL-047 the dribble handoff: trail, turn the corner, layup",
+  "duration": 7.144,
+  "marks": {
+   "start": 0.0,
+   "bring": 0.3,
+   "ho": 1.9,
+   "ho_c": 2.12,
+   "sell": 0.15,
+   "up": 0.72,
+   "roll": 2.68,
+   "layup": 5.544,
+   "layup_in": 5.944,
+   "gather": 4.946,
+   "dhoscreen": 1.92,
+   "dhoscreen_hit": 2.32,
+   "end": 7.144
+  },
+  "read": "trail"
+ },
+ "e2al47-early": {
+  "title": "E2AL-047 the wrong way: the receiver arrives early and waits",
+  "duration": 5.5,
+  "marks": {
+   "start": 0.0,
+   "bring": 0.3,
+   "ho": 1.9,
+   "ho_c": 2.12,
+   "sell": 0.15,
+   "up": 0.72,
+   "dhoscreen": 1.92,
+   "end": 5.5
+  },
+  "mistake": "early"
+ },
+ "e2al47-pullup": {
+  "title": "E2AL-047 read: the big drops deep, pull-up",
+  "duration": 5.97,
+  "marks": {
+   "start": 0.0,
+   "bring": 0.3,
+   "ho": 1.9,
+   "ho_c": 2.12,
+   "sell": 0.15,
+   "up": 0.72,
+   "drop": 2.25,
+   "shot": 3.85,
+   "shot_in": 4.77,
+   "dhoscreen": 1.92,
+   "dhoscreen_hit": 2.32,
+   "end": 5.97
+  },
+  "read": "pullup"
+ },
+ "e2al47-roll": {
+  "title": "E2AL-047 read: the big steps up, the giver rolls",
+  "duration": 7.305,
+  "marks": {
+   "start": 0.0,
+   "bring": 0.3,
+   "ho": 1.9,
+   "ho_c": 2.12,
+   "sell": 0.15,
+   "up": 0.72,
+   "stepup": 2.2,
+   "roll": 2.4,
+   "p_roll": 3.5,
+   "p_roll_c": 4.178,
+   "layup": 5.705,
+   "layup_in": 6.105,
+   "gather": 5.107,
+   "dhoscreen": 1.92,
+   "dhoscreen_hit": 2.32,
+   "end": 7.305
+  },
+  "read": "roll"
+ },
+ "e2al47-kick": {
+  "title": "E2AL-047 read: the weak-side helper comes, kick-out",
+  "duration": 8.633,
+  "marks": {
+   "start": 0.0,
+   "bring": 0.3,
+   "ho": 1.9,
+   "ho_c": 2.12,
+   "sell": 0.15,
+   "up": 0.72,
+   "help": 3.65,
+   "p_kick": 4.65,
+   "p_kick_c": 5.813,
+   "shot": 6.363,
+   "shot_in": 7.433,
+   "dhoscreen": 1.92,
+   "dhoscreen_hit": 2.32,
+   "end": 8.633
+  },
+  "read": "kick"
+ },
+ "e2al47-under": {
+  "title": "E2AL-047 read: the defender goes under, shoot behind the handoff",
+  "duration": 5.372,
+  "marks": {
+   "start": 0.0,
+   "bring": 0.3,
+   "ho": 1.9,
+   "ho_c": 2.12,
+   "sell": 0.15,
+   "up": 0.72,
+   "shot": 2.85,
+   "shot_in": 3.92,
+   "dhoscreen": 1.92,
+   "end": 5.372
+  },
+  "read": "under"
+ },
+ "e2al47-rescreen": {
+  "title": "E2AL-047 read: under, the giver screens again",
+  "duration": 7.72,
+  "marks": {
+   "start": 0.0,
+   "bring": 0.3,
+   "ho": 1.9,
+   "ho_c": 2.12,
+   "sell": 0.15,
+   "up": 0.72,
+   "rescreen": 2.7,
+   "shot": 5.6,
+   "shot_in": 6.52,
+   "dhoscreen": 1.92,
+   "rescreen_hit": 4.12,
+   "end": 7.72
+  },
+  "read": "rescreen"
+ },
+ "e2al47-slip": {
+  "title": "E2AL-047 switch: the giver slips before the switch is set",
+  "duration": 6.184,
+  "marks": {
+   "start": 0.0,
+   "bring": 0.3,
+   "ho": 1.9,
+   "ho_c": 2.12,
+   "sell": 0.15,
+   "up": 0.72,
+   "switch": 1.95,
+   "slip": 2.18,
+   "p_slip": 2.839,
+   "p_slip_c": 3.617,
+   "layup": 4.584,
+   "layup_in": 4.984,
+   "gather": 3.986,
+   "dhoscreen": 1.92,
+   "dhoscreen_hit": 2.32,
+   "end": 6.184
+  },
+  "read": "slip"
+ },
+ "e2al47-seal": {
+  "title": "E2AL-047 switch: small on the big, seal and post feed",
+  "duration": 8.897,
+  "marks": {
+   "start": 0.0,
+   "bring": 0.3,
+   "ho": 1.9,
+   "ho_c": 2.12,
+   "sell": 0.15,
+   "up": 0.72,
+   "switch": 1.95,
+   "seal": 3.8,
+   "p_post": 5.1,
+   "p_post_c": 5.702,
+   "layup": 7.297,
+   "layup_in": 7.697,
+   "gather": 6.699,
+   "dhoscreen": 1.92,
+   "dhoscreen_hit": 2.32,
+   "end": 8.897
+  },
+  "read": "seal"
+ },
+ "e2al47-sdrive": {
+  "title": "E2AL-047 switch: big on the guard, attack right away",
+  "duration": 8.648,
+  "marks": {
+   "start": 0.0,
+   "bring": 0.3,
+   "ho": 1.9,
+   "ho_c": 2.12,
+   "sell": 0.15,
+   "up": 0.72,
+   "switch": 1.95,
+   "layup": 7.048,
+   "layup_in": 7.448,
+   "gather": 6.45,
+   "dhoscreen": 1.92,
+   "dhoscreen_hit": 2.32,
+   "end": 8.648
+  },
+  "read": "sdrive"
+ },
+ "e2al47-second": {
+  "title": "E2AL-047 switch: a second screen",
+  "duration": 7.72,
+  "marks": {
+   "start": 0.0,
+   "bring": 0.3,
+   "ho": 1.9,
+   "ho_c": 2.12,
+   "sell": 0.15,
+   "up": 0.72,
+   "switch": 1.95,
+   "second": 2.7,
+   "shot": 5.6,
+   "shot_in": 6.52,
+   "dhoscreen": 1.92,
+   "dhoscreen_hit": 2.32,
+   "second_hit": 4.08,
+   "end": 7.72
+  },
+  "read": "second"
+ },
+ "e2al47-fake": {
+  "title": "E2AL-047 the fake handoff: the giver keeps it",
+  "duration": 6.42,
+  "marks": {
+   "start": 0.0,
+   "bring": 0.3,
+   "sell": 0.15,
+   "up": 0.72,
+   "lean": 1.35,
+   "fake": 1.9,
+   "keep": 2.2,
+   "layup": 4.82,
+   "layup_in": 5.22,
+   "gather": 4.222,
+   "end": 6.42
+  },
+  "read": "fake"
+ },
+ "e2al47-backdoor": {
+  "title": "E2AL-047 the backdoor: beat the denial behind",
+  "duration": 5.518,
+  "marks": {
+   "start": 0.0,
+   "bring": 0.3,
+   "sell": 0.15,
+   "up": 0.72,
+   "plant": 1.6,
+   "backdoor": 1.72,
+   "p_bd": 2.295,
+   "p_bd_c": 3.0,
+   "layup": 3.918,
+   "layup_in": 4.318,
+   "gather": 3.32,
+   "end": 5.518
+  },
+  "read": "backdoor"
+ },
+ "e2al47-pin": {
+  "title": "E2AL-047 combination: pin-down into the handoff",
+  "duration": 7.894,
+  "marks": {
+   "start": 0.0,
+   "bring": 1.05,
+   "ho": 2.65,
+   "ho_c": 2.87,
+   "sell": 0.9,
+   "up": 1.47,
+   "pin": 0.95,
+   "layup": 6.294,
+   "layup_in": 6.694,
+   "gather": 5.696,
+   "dhoscreen": 2.67,
+   "dhoscreen_hit": 2.84,
+   "pindown": 0.4,
+   "pindown_hit": 1.08,
+   "end": 7.894
+  },
+  "read": "pin"
+ },
+ "e2al47-iverson": {
+  "title": "E2AL-047 combination: Iverson cut into the handoff",
+  "duration": 7.47,
+  "marks": {
+   "start": 0.0,
+   "bring": 1.8,
+   "ho": 3.4,
+   "ho_c": 3.62,
+   "sell": 1.65,
+   "up": 2.22,
+   "iverson": 1.0,
+   "shot": 5.35,
+   "shot_in": 6.27,
+   "dhoscreen": 3.42,
+   "dhoscreen_hit": 4.16,
+   "end": 7.47
+  },
+  "read": "iverson"
+ },
+ "e2al47-double": {
+  "title": "E2AL-047 combination: one handoff into a second",
+  "duration": 10.985,
+  "marks": {
+   "start": 0.0,
+   "bring": 0.3,
+   "ho": 1.9,
+   "ho_c": 2.12,
+   "sell": 0.15,
+   "up": 0.72,
+   "ho2": 4.8,
+   "ho2_c": 5.02,
+   "layup": 9.385,
+   "layup_in": 9.785,
+   "gather": 8.787,
+   "dhoscreen": 1.92,
+   "dhoscreen_hit": 2.32,
+   "end": 10.985
+  },
+  "read": "double"
+ },
+ "e2al47-mball": {
+  "title": "E2AL-047 mistake: poor ball protection",
+  "duration": 4.2,
+  "marks": {
+   "start": 0.0,
+   "bring": 0.3,
+   "sell": 0.15,
+   "up": 0.72,
+   "steal": 1.9,
+   "steal_c": 2.16,
+   "error": 1.9,
+   "o5screen": 1.6,
+   "o5screen_hit": 2.32,
+   "end": 4.2
+  },
+  "mistake": "ball"
+ },
+ "e2al47-mangle": {
+  "title": "E2AL-047 mistake: the flat receiving angle",
+  "duration": 4.9,
+  "marks": {
+   "start": 0.0,
+   "bring": 0.3,
+   "ho": 1.9,
+   "ho_c": 2.12,
+   "sell": 0.15,
+   "up": 0.72,
+   "error": 1.9,
+   "dhoscreen": 1.92,
+   "end": 4.9
+  },
+  "mistake": "angle"
+ },
+ "e2al47-mmoving": {
+  "title": "E2AL-047 mistake: the moving screen",
+  "duration": 4.5,
+  "marks": {
+   "start": 0.0,
+   "bring": 0.3,
+   "ho": 1.9,
+   "ho_c": 2.12,
+   "sell": 0.15,
+   "up": 0.72,
+   "error": 2.15,
+   "foul": 2.35,
+   "dhoscreen": 1.92,
+   "dhoscreen_hit": 2.28,
+   "end": 4.5
+  },
+  "mistake": "moving"
+ },
+ "e2al47-mspacing": {
+  "title": "E2AL-047 mistake: no weak-side spacing",
+  "duration": 5.7,
+  "marks": {
+   "start": 0.0,
+   "bring": 0.3,
+   "ho": 1.9,
+   "ho_c": 2.12,
+   "sell": 0.15,
+   "up": 0.72,
+   "error": 3.0,
+   "dhoscreen": 1.92,
+   "dhoscreen_hit": 2.32,
+   "end": 5.7
+  },
+  "mistake": "spacing"
+ },
+ "e2al47-mforce": {
+  "title": "E2AL-047 mistake: forcing the handoff against a denial",
+  "duration": 4.2,
+  "marks": {
+   "start": 0.0,
+   "bring": 0.3,
+   "sell": 0.15,
+   "up": 0.72,
+   "steal": 1.9,
+   "steal_c": 2.15,
+   "error": 1.9,
+   "end": 4.2
+  },
+  "mistake": "force"
+ },
+ "e2al47-mpredet": {
+  "title": "E2AL-047 mistake: the predetermined drive",
+  "duration": 5.547,
+  "marks": {
+   "start": 0.0,
+   "bring": 0.3,
+   "ho": 1.9,
+   "ho_c": 2.12,
+   "sell": 0.15,
+   "up": 0.72,
+   "error": 3.0,
+   "dhoscreen": 1.92,
+   "dhoscreen_hit": 2.32,
+   "end": 5.547
+  },
+  "mistake": "predet"
+ },
+ "e2al47-g1": {
+  "title": "E2AL-047 game 1: the standard handoff",
+  "duration": 7.144,
+  "marks": {
+   "start": 0.0,
+   "bring": 0.3,
+   "ho": 1.9,
+   "ho_c": 2.12,
+   "sell": 0.15,
+   "up": 0.72,
+   "roll": 2.68,
+   "layup": 5.544,
+   "layup_in": 5.944,
+   "gather": 4.946,
+   "dhoscreen": 1.92,
+   "dhoscreen_hit": 2.32,
+   "end": 7.144
+  },
+  "read": "trail"
+ },
+ "e2al47-g2": {
+  "title": "E2AL-047 game 2: against a switch, seal",
+  "duration": 8.897,
+  "marks": {
+   "start": 0.0,
+   "bring": 0.3,
+   "ho": 1.9,
+   "ho_c": 2.12,
+   "sell": 0.15,
+   "up": 0.72,
+   "switch": 1.95,
+   "seal": 3.8,
+   "p_post": 5.1,
+   "p_post_c": 5.702,
+   "layup": 7.297,
+   "layup_in": 7.697,
+   "gather": 6.699,
+   "dhoscreen": 1.92,
+   "dhoscreen_hit": 2.32,
+   "end": 8.897
+  },
+  "read": "seal"
+ },
+ "e2al47-g3": {
+  "title": "E2AL-047 game 3: the fake handoff",
+  "duration": 6.42,
+  "marks": {
+   "start": 0.0,
+   "bring": 0.3,
+   "sell": 0.15,
+   "up": 0.72,
+   "lean": 1.35,
+   "fake": 1.9,
+   "keep": 2.2,
+   "layup": 4.82,
+   "layup_in": 5.22,
+   "gather": 4.222,
+   "end": 6.42
+  },
+  "read": "fake"
+ },
+ "e2al47-g4": {
+  "title": "E2AL-047 game 4: the backdoor",
+  "duration": 5.518,
+  "marks": {
+   "start": 0.0,
+   "bring": 0.3,
+   "sell": 0.15,
+   "up": 0.72,
+   "plant": 1.6,
+   "backdoor": 1.72,
+   "p_bd": 2.295,
+   "p_bd_c": 3.0,
+   "layup": 3.918,
+   "layup_in": 4.318,
+   "gather": 3.32,
+   "end": 5.518
+  },
+  "read": "backdoor"
+ }
+}
