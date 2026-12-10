@@ -43,7 +43,7 @@
  },
  "e2al49-c3-drive": {
   "title": "E2AL-049 attack the front defender toward the middle: he commits, the other side opens",
-  "duration": 6.034,
+  "duration": 6.065,
   "marks": {
    "start": 0.0,
    "inbound": 0.9,
@@ -52,13 +52,13 @@
    "drive": 2.094,
    "commit": 2.794,
    "other": 3.444,
-   "other_c": 4.597,
-   "end": 6.034
+   "other_c": 4.665,
+   "end": 6.065
   }
  },
  "e2al49-c4-seam": {
   "title": "E2AL-049 between the lines: from behind a defender into the seam, scan, catch, face",
-  "duration": 7.172,
+  "duration": 7.188,
   "marks": {
    "start": 0.0,
    "inbound": 0.9,
@@ -67,11 +67,11 @@
    "hidden": 1.844,
    "scan": 1.894,
    "seam": 2.444,
-   "hands": 3.597,
-   "seam_pass": 3.897,
-   "seam_pass_c": 4.659,
-   "face": 5.059,
-   "end": 7.172
+   "hands": 3.613,
+   "seam_pass": 3.913,
+   "seam_pass_c": 4.7,
+   "face": 5.1,
+   "end": 7.188
   }
  },
  "e2al49-m-behind": {
@@ -91,7 +91,7 @@
  },
  "e2al49-c5-early": {
   "title": "E2AL-049 sideline: pass early to the central support before the trap closes",
-  "duration": 7.878,
+  "duration": 7.938,
   "marks": {
    "start": 0.0,
    "inbound": 0.9,
@@ -100,15 +100,15 @@
    "sideline": 2.094,
    "trap_coming": 2.694,
    "early": 3.848,
-   "early_c": 4.399,
-   "weak": 5.399,
-   "weak_c": 6.355,
-   "end": 7.878
+   "early_c": 4.459,
+   "weak": 5.459,
+   "weak_c": 6.435,
+   "end": 7.938
   }
  },
  "e2al49-c5-back": {
   "title": "E2AL-049 keep a pass back: retreat dribble, back to the trailer, reverse the ball",
-  "duration": 7.853,
+  "duration": 7.824,
   "marks": {
    "start": 0.0,
    "inbound": 0.9,
@@ -118,16 +118,16 @@
    "trap_coming": 2.594,
    "retreat": 3.308,
    "back": 4.238,
-   "back_c": 4.732,
-   "across": 5.732,
-   "across_c": 6.653,
-   "reversed": 6.653,
-   "end": 7.853
+   "back_c": 4.618,
+   "across": 5.618,
+   "across_c": 6.472,
+   "reversed": 6.472,
+   "end": 7.824
   }
  },
  "e2al49-c6-weak": {
   "title": "E2AL-049 the weak side: back, across, attack forward right away",
-  "duration": 10.182,
+  "duration": 10.146,
   "marks": {
    "start": 0.0,
    "inbound": 0.9,
@@ -136,19 +136,19 @@
    "sideline": 2.094,
    "shift": 2.594,
    "back": 3.268,
-   "back_c": 3.889,
-   "across": 4.889,
-   "across_c": 5.778,
-   "attack": 6.028,
-   "ahead": 8.113,
-   "ahead_c": 8.982,
-   "beat": 8.982,
-   "end": 10.182
+   "back_c": 3.885,
+   "across": 4.885,
+   "across_c": 5.742,
+   "attack": 5.992,
+   "ahead": 8.077,
+   "ahead_c": 8.946,
+   "beat": 8.946,
+   "end": 10.146
   }
  },
  "e2al49-c6-diag": {
   "title": "E2AL-049 diagonal pass: only when the lane is clear",
-  "duration": 8.709,
+  "duration": 9.069,
   "marks": {
    "start": 0.0,
    "inbound": 0.9,
@@ -156,16 +156,16 @@
    "catch": 1.644,
    "up": 2.044,
    "shift": 2.844,
-   "diagonal": 3.944,
-   "diagonal_c": 5.387,
-   "attack": 5.687,
-   "beat": 7.509,
-   "end": 8.709
+   "diagonal": 4.336,
+   "diagonal_c": 5.747,
+   "attack": 6.047,
+   "beat": 7.869,
+   "end": 9.069
   }
  },
  "e2al49-c6-onemore": {
   "title": "E2AL-049 the middle defender can step in: one more pass",
-  "duration": 8.845,
+  "duration": 9.252,
   "marks": {
    "start": 0.0,
    "inbound": 0.9,
@@ -173,18 +173,18 @@
    "catch": 1.644,
    "up": 2.044,
    "shift": 2.844,
-   "closed": 3.644,
-   "onemore": 3.944,
-   "onemore_c": 4.507,
-   "weak": 5.507,
-   "weak_c": 6.58,
-   "beat": 6.58,
-   "end": 8.845
+   "closed": 4.036,
+   "onemore": 4.336,
+   "onemore_c": 4.914,
+   "weak": 5.914,
+   "weak_c": 6.946,
+   "beat": 6.946,
+   "end": 9.252
   }
  },
  "e2al49-m-diag": {
   "title": "E2AL-049 mistake: forcing the diagonal pass, the middle defender intercepts",
-  "duration": 6.144,
+  "duration": 6.536,
   "marks": {
    "start": 0.0,
    "inbound": 0.9,
@@ -192,9 +192,9 @@
    "catch": 1.644,
    "up": 2.044,
    "shift": 2.844,
-   "steal": 3.944,
-   "steal_c": 4.894,
-   "end": 6.144
+   "steal": 4.336,
+   "steal_c": 5.186,
+   "end": 6.536
   },
   "mistake": "forced-diagonal"
  },
@@ -234,14 +234,14 @@
    "closed": 5.578,
    "frozen": 6.178,
    "steal": 7.778,
-   "steal_c": 8.678,
+   "steal_c": 8.278,
    "end": 9.978
   },
   "mistake": "passive"
  },
  "e2al49-c8-numbers": {
   "title": "E2AL-049 behind the middle line: catch in the middle, face up, forward, 3 v 2, 2 v 1, layup",
-  "duration": 15.809,
+  "duration": 14.972,
   "marks": {
    "start": 0.0,
    "inbound": 0.9,
@@ -249,27 +249,27 @@
    "catch": 1.644,
    "sideline": 2.094,
    "middle": 4.066,
-   "middle_c": 4.634,
-   "face": 4.934,
-   "forward": 5.634,
-   "forward_c": 6.849,
-   "behind": 6.849,
-   "beat": 6.849,
-   "attack": 7.149,
-   "three_two": 9.159,
-   "three_two_c": 9.993,
-   "commit": 11.318,
-   "two_one": 12.378,
-   "two_one_c": 13.011,
-   "layup": 14.209,
-   "layup_in": 14.609,
-   "gather": 13.611,
-   "end": 15.809
+   "middle_c": 4.669,
+   "face": 4.969,
+   "forward": 5.739,
+   "forward_c": 6.906,
+   "behind": 6.906,
+   "beat": 6.906,
+   "attack": 7.206,
+   "three_two": 9.216,
+   "three_two_c": 10.224,
+   "commit": 10.474,
+   "two_one": 11.534,
+   "two_one_c": 12.167,
+   "layup": 13.372,
+   "layup_in": 13.772,
+   "gather": 12.774,
+   "end": 14.972
   }
  },
  "e2al49-c9-entry": {
   "title": "E2AL-049 half-court entry: cross under control, no numbers, set up the offense",
-  "duration": 18.439,
+  "duration": 15.899,
   "marks": {
    "start": 0.0,
    "inbound": 0.9,
@@ -284,7 +284,7 @@
    "zone131": 5.766,
    "broken": 5.766,
    "halfcourt": 10.095,
-   "end": 18.439
+   "end": 15.899
   }
  },
  "e2al49-m-outside": {
@@ -318,7 +318,7 @@
  },
  "e2al49-m-rush": {
   "title": "E2AL-049 mistake: rushed contested shot right after breaking the press",
-  "duration": 12.037,
+  "duration": 11.842,
   "marks": {
    "start": 0.0,
    "inbound": 0.9,
@@ -326,17 +326,17 @@
    "catch": 1.644,
    "sideline": 2.094,
    "middle": 4.066,
-   "middle_c": 4.634,
+   "middle_c": 4.69,
    "broken": 4.066,
-   "shot": 9.767,
-   "shot_in": 10.837,
-   "end": 12.037
+   "shot": 9.572,
+   "shot_in": 10.642,
+   "end": 11.842
   },
   "mistake": "rushed-shot"
  },
  "e2al49-p1": {
   "title": "E2AL-049 possession 1: swing, seam catch, face up, forward, 3 v 2, layup",
-  "duration": 17.936,
+  "duration": 17.01,
   "marks": {
    "start": 0.0,
    "inbound": 0.9,
@@ -349,23 +349,23 @@
    "seam": 6.03,
    "seam_c": 6.679,
    "forward": 7.679,
-   "forward_c": 9.101,
-   "beat": 9.101,
-   "attack": 9.401,
-   "three_two": 12.18,
-   "three_two_c": 13.188,
-   "commit": 13.438,
-   "two_one": 14.498,
-   "two_one_c": 15.131,
-   "layup": 16.336,
-   "layup_in": 16.736,
-   "gather": 15.738,
-   "end": 17.936
+   "forward_c": 8.621,
+   "beat": 8.621,
+   "attack": 8.921,
+   "three_two": 11.254,
+   "three_two_c": 12.262,
+   "commit": 12.512,
+   "two_one": 13.572,
+   "two_one_c": 14.205,
+   "layup": 15.41,
+   "layup_in": 15.81,
+   "gather": 14.812,
+   "end": 17.01
   }
  },
  "e2al49-p2": {
   "title": "E2AL-049 possession 2: back before the trap, across, the press is late, cross under control",
-  "duration": 17.573,
+  "duration": 14.52,
   "marks": {
    "start": 0.0,
    "inbound": 0.9,
@@ -376,18 +376,18 @@
    "back": 3.907,
    "back_c": 4.53,
    "across": 5.53,
-   "across_c": 6.457,
-   "late": 6.857,
-   "cross": 6.707,
-   "zone131": 7.307,
-   "broken": 7.307,
-   "halfcourt": 11.519,
-   "end": 17.573
+   "across_c": 6.47,
+   "late": 6.87,
+   "cross": 6.62,
+   "zone131": 7.22,
+   "broken": 7.22,
+   "halfcourt": 10.798,
+   "end": 14.52
   }
  },
  "e2al49-p3": {
   "title": "E2AL-049 possession 3: trap closes, three windows, over to the middle, forward, no numbers, set up",
-  "duration": 19.69,
+  "duration": 19.037,
   "marks": {
    "start": 0.0,
    "inbound": 0.9,
@@ -401,13 +401,13 @@
    "over": 6.778,
    "over_c": 7.5,
    "forward": 8.5,
-   "forward_c": 9.532,
+   "forward_c": 9.585,
    "zone131": 8.7,
    "broken": 8.7,
-   "cross": 9.882,
-   "halfcourt": 12.505,
-   "setup": 12.805,
-   "end": 19.69
+   "cross": 9.935,
+   "halfcourt": 12.158,
+   "setup": 12.458,
+   "end": 19.037
   }
  }
 }

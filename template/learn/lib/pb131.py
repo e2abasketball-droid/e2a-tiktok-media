@@ -24,7 +24,7 @@ Reusable helpers: setup131pb(...), first_catch131(...), seam(P, t, side), escape
 """
 import math
 
-from playkit import r3, catmull, arclen
+from playkit import r3, R4, catmull, arclen
 from pressbreak import PBPlay, S
 from press131 import Press131Play, press131_spots, trap_spots131, ROLE131, LINES131  # noqa: F401  (E2AL-045 rule set)
 
@@ -85,6 +85,67 @@ def face(p, pid, t, dt=0.5, to='rim'):
     p.act(pid, {'type': 'face', 'face': to, 'from': r3(t), 'to': r3(t + dt)})
 
 
+def _clamped(t, y):
+    """port of src/tactical/play.ts clamped(): C2 cubic spline second derivatives, y'(t0) = y'(tn) = 0"""
+    n = len(t)
+    if n < 2:
+        return [0.0]
+    h = [t[i + 1] - t[i] for i in range(n - 1)]
+    a, b, c, d = [0.0] * n, [0.0] * n, [0.0] * n, [0.0] * n
+    b[0], c[0], d[0] = 2 * h[0], h[0], 6 * ((y[1] - y[0]) / h[0])
+    for i in range(1, n - 1):
+        a[i], b[i], c[i] = h[i - 1], 2 * (h[i - 1] + h[i]), h[i]
+        d[i] = 6 * ((y[i + 1] - y[i]) / h[i] - (y[i] - y[i - 1]) / h[i - 1])
+    a[n - 1], b[n - 1], d[n - 1] = h[n - 2], 2 * h[n - 2], 6 * (0 - (y[n - 1] - y[n - 2]) / h[n - 2])
+    for i in range(1, n):
+        w = a[i] / b[i - 1]
+        b[i] -= w * c[i - 1]
+        d[i] -= w * d[i - 1]
+    M = [0.0] * n
+    M[n - 1] = d[n - 1] / b[n - 1]
+    for i in range(n - 2, -1, -1):
+        M[i] = (d[i] - c[i] * M[i + 1]) / b[i]
+    return M
+
+
+def engine_at(wp):
+    """the position function the renderer uses (play.ts posAt: clamped spline per moving run, stops split runs)"""
+    same = lambda p, q: abs(p[1] - q[1]) < 1e-6 and abs(p[2] - q[2]) < 1e-6
+    runs, cur = [], [wp[0]]
+    for k in wp[1:]:
+        if same(k, cur[-1]):
+            if len(cur) >= 2:
+                runs.append(cur)
+            cur = [k]
+        else:
+            cur.append(k)
+    if len(cur) >= 2:
+        runs.append(cur)
+    R = []
+    for r in runs:
+        T = [k[0] for k in r]
+        X = [[k[1] for k in r], [k[2] for k in r]]
+        R.append((T, X, [_clamped(T, X[0]), _clamped(T, X[1])]))
+
+    def at(t):
+        if t <= wp[0][0]:
+            return (wp[0][1], wp[0][2])
+        if t >= wp[-1][0]:
+            return (wp[-1][1], wp[-1][2])
+        for T, X, M in R:
+            if T[0] <= t <= T[-1]:
+                i = 0
+                while i < len(T) - 2 and t > T[i + 1]:
+                    i += 1
+                h = T[i + 1] - T[i]
+                A, B = (T[i + 1] - t) / h, (t - T[i]) / h
+                return tuple(A * X[k][i] + B * X[k][i + 1] + ((A ** 3 - A) * M[k][i] + (B ** 3 - B) * M[k][i + 1]) * h * h / 6
+                             for k in (0, 1))
+        prev = [k for k in wp if k[0] <= t][-1]
+        return (prev[1], prev[2])
+    return at
+
+
 class PB131Play(PBPlay, Press131Play):
     """PBPlay (E2AL-006 offence kit) whose defenders run the 1-3-1 3/4 press rules (press131, E2AL-045).
     MRO: PBPlay -> Press131Play -> PressPlay: move() keeps the sprint cap, finish() adds the stance shuffle and keep_safety,
@@ -97,12 +158,75 @@ class PB131Play(PBPlay, Press131Play):
         self.retreat_face = True    # playkit._actions: a defender sprinting back to his basket turns and runs
         self.safety_from = 0.0
 
+    def press131(self, t_rel, state, side=1, over=None, only=None, kinds=None, react=None, vmax=None, spots=None, min_move=0.35):
+        """E2AL-045 press131 unchanged, except: a defender whose settled spot is < min_move m away keeps his spot (no
+        0.2 m 'adjust' steps): the pause is then animated by the stance shuffle (pressbreak.alive), which keeps every
+        defender visibly active (validate_pb 'defence active')."""
+        sp = dict(spots) if spots else press131_spots(state, side)
+        sp.update(over or {})
+        sp = {x: v for x, v in sp.items() if math.hypot(v[0] - self.m[x].pos[0], v[1] - self.m[x].pos[1]) >= min_move}
+        return Press131Play.press131(self, t_rel, state, side, only=only, kinds=kinds, react=react, vmax=vmax, spots=sp)
+
     def finish(self, end=None, tail=1.2):
         E = super(PBPlay, self).finish(end, tail)
         if self.safety:
             self.keep_safety(pid=self.safety, t0=self.safety_from)
         self.alive()
+        self.safety_sway(self.safety or 'X5')
         return E
+
+    def safety_sway(self, pid='X5', amp=0.3, per=2.4, step=0.04):
+        """the deep safety shades side to side (amp m, period per s; slow enough that a 0.04 s polyline stays < 22 m/s2) wherever his own track moves < 0.3 m inside a
+        1.5 s window while the ball is live in the backcourt: a reading safety is never a statue (validate_pb
+        'defence active'). Applied with a smooth envelope; elsewhere the track is unchanged."""
+        mv = self.m[pid]
+        tend = max(self.END, mv.wp[-1][0])
+        n = int(tend / step) + 1
+        ts = [round(i * step, 4) for i in range(n)]
+        at = engine_at(mv.wp)
+        P = [at(t) for t in ts]
+        live, lazy = [], []
+        alive_ = True
+        stop = min([self.marks[k] for k in ('long', 'broken', 'beat') if k in self.marks] + [tend])
+        t_in = self.marks.get('inbound_c', self.marks.get('catch', 0.0))
+        for t in ts:
+            h = self.holder_at(t)
+            if t > stop or (h and h.startswith('O') and self.pos(h, t)[1] < 14.0):
+                alive_ = False
+            live.append(alive_ and t >= t_in)
+        w = int(1.5 / step)
+        for i in range(n):
+            j = min(n - 1, i + w)
+            m = max(math.hypot(P[k][0] - P[i][0], P[k][1] - P[i][1]) for k in range(i, j + 1))
+            lazy.append(live[i] and m < 0.3)
+        env = [0.0] * n
+        for i in range(n):
+            if lazy[i]:
+                for k in range(max(0, i - 10), min(n, i + w + 11)):
+                    if live[k]:
+                        env[k] = 1.0
+        for _ in range(30):
+            env = [(env[max(0, i - 1)] + env[i] + env[min(n - 1, i + 1)]) / 3 for i in range(n)]
+        sm = lambda u: u * u * (3 - 2 * u)
+        env = [e * sm(max(0.0, min(1.0, (t - t_in) / 0.6))) * sm(max(0.0, min(1.0, (tend - 0.5 - t) / 1.0)))
+               for e, t in zip(env, ts)]
+        env = [e if e >= 1e-3 else 0.0 for e in env]
+        if max(env) < 1e-3:
+            return
+        # inside the sway window the base track is low-passed (gaussian, ~0.15 s) so the 0.04 s keys carry no corner
+        S = P
+        for _ in range(28):
+            S = [[(S[max(0, i - 1)][k] + 2 * S[i][k] + S[min(n - 1, i + 1)][k]) / 4 for k in (0, 1)] for i in range(n)]
+        E = lambda t: env[min(n - 1, max(0, int(round(t / step))))]
+        keep = [list(k) for k in mv.wp if E(k[0]) == 0.0]
+        add = []
+        for i, (t, e) in enumerate(zip(ts, env)):
+            if e > 0.0:
+                b = min(1.0, 3 * e)
+                x = P[i][0] + (S[i][0] - P[i][0]) * b + e * amp * math.sin(2 * math.pi * (t - t_in) / per)
+                y = P[i][1] + (S[i][1] - P[i][1]) * b
+                add.append([R4(t), R4(x), R4(y)])
+        mv.wp = sorted(keep + add, key=lambda k: k[0])
 
     def to_dict(self):
         d = super().to_dict()
