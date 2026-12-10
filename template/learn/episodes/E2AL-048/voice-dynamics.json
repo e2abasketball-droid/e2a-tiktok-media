@@ -1,0 +1,485 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -18.97,
+ "voice_in": {
+  "I": -24.9,
+  "LRA": 5.7,
+  "TP": -2.9
+ },
+ "voice_out": {
+  "I": -16.3,
+  "LRA": 5.4,
+  "TP": -2.0
+ },
+ "lines": [
+  {
+   "text": "Defensive denial and top lock. Take away the catch, and you take away the scorer.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.48,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.26
+  },
+  {
+   "text": "Denial defense has one goal. The scorer never catches the ball comfortably.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.24,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.66
+  },
+  {
+   "text": "Standard position. One step off, between your man and the ball. You see both, and you can help.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.12,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.26
+  },
+  {
+   "text": "Gap defense. Further off, in the gap. The pass is allowed. The drive is not.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.37,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.53
+  },
+  {
+   "text": "Aggressive denial. One hand and one foot in the passing lane. The catch becomes hard, or impossible.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.16,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.38
+  },
+  {
+   "text": "Which one you choose depends on the opponent, and on the philosophy of your team.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.71,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.28
+  },
+  {
+   "text": "Body position first. See the ball and your man at the same time.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.63,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.37
+  },
+  {
+   "text": "Your lead hand is in the passing lane, thumb down, palm to the ball.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.0,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.13
+  },
+  {
+   "text": "Stay legal. Your hands never hold, and your body never pushes him off his path.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.66,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.25
+  },
+  {
+   "text": "About one arm away. Close enough to touch the pass, far enough to react to the cut.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.68,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.2
+  },
+  {
+   "text": "Short, quick steps. Never cross your feet. React to his first step, not to his fake.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.4,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.51
+  },
+  {
+   "text": "The risk: stare at the passing lane, and you lose your man. One hard cut, and he is behind you.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.69,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.08
+  },
+  {
+   "text": "Top lock is different. You do not stand in the passing lane. You stand above your man, on the high side.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.61,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.75
+  },
+  {
+   "text": "Between him and the screen. Between him and the three-point line.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.58,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.5
+  },
+  {
+   "text": "His route to the perimeter is gone. He cannot use the screen, because you are already there.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.52,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.5
+  },
+  {
+   "text": "Denial takes away a pass. Top lock takes away a route.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.6,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.71
+  },
+  {
+   "text": "Example one. A pin-down for a dangerous shooter.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.79,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.12
+  },
+  {
+   "text": "The defender reads the screen, and jumps to the top side before it arrives.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.04,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.1
+  },
+  {
+   "text": "The shooter cannot come up. His only answer is the backdoor.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.61,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.8
+  },
+  {
+   "text": "The screener's defender stays home, near the rim, and calls it. Backdoor!",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.87,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.86
+  },
+  {
+   "text": "The lane is closed, the cutter has nothing, and the top lock defender turns and recovers.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.09,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.32
+  },
+  {
+   "text": "Example two. A stagger. Two screens for the same shooter.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.42,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.38
+  },
+  {
+   "text": "The defender locks the top side of the first screen, and he talks. Top! Top!",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.52,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.16
+  },
+  {
+   "text": "The low screener's defender stays low for the curl. The high one is ready to show.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.69,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.28
+  },
+  {
+   "text": "The weak side sinks toward the paint.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.82,
+   "gain_db": 0.35,
+   "level_out_rel_db": -1.47
+  },
+  {
+   "text": "The counters are the curl, the backdoor, or the slip. Each one runs into a helper.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.9,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.06
+  },
+  {
+   "text": "Here he curls into the paint. The low defender is waiting, and the offense resets far from the basket.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.95,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.0
+  },
+  {
+   "text": "Every denial has one weakness: the backdoor cut.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.03,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.51
+  },
+  {
+   "text": "Recognize it early. When his hips turn to the rim, he is going.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.27,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.63
+  },
+  {
+   "text": "Help comes from the weak side and the big at the rim. Call it. Backdoor!",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.88,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.76
+  },
+  {
+   "text": "Watch the passer. The lob and the bounce pass are the two windows to close.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.36,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.39
+  },
+  {
+   "text": "The beaten defender never stops. He turns, sprints, and recovers to his man.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.64,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.06
+  },
+  {
+   "text": "Top lock without team defense is just a layup.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.21,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.59
+  },
+  {
+   "text": "When one defender denies, the other four adjust.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.27,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.56
+  },
+  {
+   "text": "The weak side sinks into the gaps and the paint. The big protects the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.92,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.02
+  },
+  {
+   "text": "The scorer sees one defender in front of him. Everyone else sees a crowd behind it.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.59,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.22
+  },
+  {
+   "text": "Basket protection first. Then the dangerous scorer.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.08,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.26
+  },
+  {
+   "text": "So when do you deny? Against an elite perimeter shooter.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.05,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.0
+  },
+  {
+   "text": "Against a dangerous scorer who needs to touch the ball.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.2,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.84
+  },
+  {
+   "text": "Against a predictable entry, and late in the clock, when one catch is the whole play.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.99,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.12
+  },
+  {
+   "text": "Against a less dangerous player, play the gap. Help, and stay solid.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.66,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.85
+  },
+  {
+   "text": "Deny everybody, and the rim is open.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.99,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.25
+  },
+  {
+   "text": "Losing the ball. He stares at his man, and the drive goes right past him. See both.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.69,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.15
+  },
+  {
+   "text": "Overplaying the lane. Too far up the line, and one backdoor cut beats him. Stay one arm away.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.95,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.94
+  },
+  {
+   "text": "Illegal contact. He grabs the cutter and pushes him. Foul. Move your feet, not your hands.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.5,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.69
+  },
+  {
+   "text": "An uncontested backdoor. Nobody rotates, and it is an easy layup. Keep the help home.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.25,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.41
+  },
+  {
+   "text": "No communication. Nobody calls the screen, and the lock comes too late. Open three. Talk early.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.04,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.09
+  },
+  {
+   "text": "Denying the wrong player. He denies a weak shooter, and the gap is empty for the drive. Play the gap.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.92,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.07
+  },
+  {
+   "text": "Poor interior help. The big follows his man out, and the rim is empty. Protect the basket first.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.44,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.66
+  },
+  {
+   "text": "Possession one. The wing denies the entry. No easy catch.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.12,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.14
+  },
+  {
+   "text": "The ball goes somewhere else, far from the basket, and the clock keeps running.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.2,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.66
+  },
+  {
+   "text": "Possession two. Top lock against the stagger.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.81,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.08
+  },
+  {
+   "text": "The shooter cannot use the screens. The action is dead, and the late shot is contested.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.87,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.99
+  },
+  {
+   "text": "Possession three. The offense attacks the top lock with a backdoor cut.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.82,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.07
+  },
+  {
+   "text": "First, the wrong way. The help is late, and it is a layup.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.78,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.03
+  },
+  {
+   "text": "Now the right way. The big steps in, the pass is deflected, and everyone recovers.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.21,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.47
+  },
+  {
+   "text": "Deny the catch. Lock the route. Protect the backdoor, together.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.48,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.69
+  },
+  {
+   "text": "E2A Learn. More than a game.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.47,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.51
+  }
+ ],
+ "mix": {
+  "I": -14.7,
+  "LRA": 5.5,
+  "TP": -1.5
+ }
+}
