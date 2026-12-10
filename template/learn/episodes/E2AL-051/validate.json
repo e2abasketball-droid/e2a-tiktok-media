@@ -1,0 +1,1152 @@
+{
+ "pass": 191,
+ "total": 191,
+ "checks": [
+  {
+   "play": "e2al51-cb-hilo",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al51-cb-hilo",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al51-cb-hilo",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al51-cb-hilo",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al51-cb-hilo",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al51-cb-hilo",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al51-cb-hilo",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al51-cb-hilo",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al51-cb-hilo",
+   "check": "claim 'the top defender is on the wing: the middle is empty' (O5 open >= 1.5 m)",
+   "pass": true,
+   "info": "2.22 m"
+  },
+  {
+   "play": "e2al51-cb-hilo",
+   "check": "claim 'high-low to the weak-side block' (O4 open >= 1.3 m)",
+   "pass": true,
+   "info": "2.23 m"
+  },
+  {
+   "play": "e2al51-cb-sc",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al51-cb-sc",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al51-cb-sc",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al51-cb-sc",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al51-cb-sc",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al51-cb-sc",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al51-cb-sc",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al51-cb-sc",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al51-cb-sc",
+   "check": "claim 'the low stayed with the post: short corner' (O4 open >= 1.4 m)",
+   "pass": true,
+   "info": "1.93 m"
+  },
+  {
+   "play": "e2al51-crowd",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al51-crowd",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al51-crowd",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al51-crowd",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al51-crowd",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al51-crowd",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al51-crowd",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al51-crowd",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al51-form",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al51-form",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al51-form",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al51-form",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al51-form",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al51-form",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al51-form",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al51-form",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al51-g1",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al51-g1",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al51-g1",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al51-g1",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al51-g1",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al51-g1",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al51-g1",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al51-g1",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al51-g1",
+   "check": "claim 'drop-off layup' (O5 open >= 1.1 m)",
+   "pass": true,
+   "info": "2.83 m"
+  },
+  {
+   "play": "e2al51-g2",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al51-g2",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al51-g2",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al51-g2",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al51-g2",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al51-g2",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al51-g2",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al51-g2",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al51-g2",
+   "check": "claim 'short-corner layup' (O4 open >= 1.4 m)",
+   "pass": true,
+   "info": "1.93 m"
+  },
+  {
+   "play": "e2al51-g3",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al51-g3",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al51-g3",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al51-g3",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al51-g3",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al51-g3",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al51-g3",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al51-g3",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al51-g3",
+   "check": "claim 'skip beats the closeout' (O2 open >= 2.0 m)",
+   "pass": true,
+   "info": "3.17 m"
+  },
+  {
+   "play": "e2al51-gap-corner",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al51-gap-corner",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al51-gap-corner",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al51-gap-corner",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al51-gap-corner",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al51-gap-corner",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al51-gap-corner",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al51-gap-corner",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al51-gap-corner",
+   "check": "claim 'the wing stepped up: the corner behind him' (O3 open >= 2.4 m)",
+   "pass": true,
+   "info": "4.57 m"
+  },
+  {
+   "play": "e2al51-gap-drop",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al51-gap-drop",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al51-gap-drop",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al51-gap-drop",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al51-gap-drop",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al51-gap-drop",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al51-gap-drop",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al51-gap-drop",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al51-gap-drop",
+   "check": "claim 'the low stepped up: drop-off to the block' (O5 open >= 1.1 m)",
+   "pass": true,
+   "info": "2.83 m"
+  },
+  {
+   "play": "e2al51-gap-shot",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al51-gap-shot",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al51-gap-shot",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al51-gap-shot",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al51-gap-shot",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al51-gap-shot",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al51-gap-shot",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al51-gap-shot",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al51-gap-shot",
+   "check": "claim 'nobody came: catch and shoot' (O1 open >= 2.0 m)",
+   "pass": true,
+   "info": "2.50 m"
+  },
+  {
+   "play": "e2al51-hp-force",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al51-hp-force",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al51-hp-force",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al51-hp-force",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al51-hp-force",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al51-hp-force",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al51-hp-force",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al51-hp-force",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al51-hp-kick",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al51-hp-kick",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al51-hp-kick",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al51-hp-kick",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al51-hp-kick",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al51-hp-kick",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al51-hp-kick",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al51-hp-kick",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al51-hp-kick",
+   "check": "claim 'the wing pinched: the corner' (O3 open >= 2.4 m)",
+   "pass": true,
+   "info": "5.36 m"
+  },
+  {
+   "play": "e2al51-hp-low",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al51-hp-low",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al51-hp-low",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al51-hp-low",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al51-hp-low",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al51-hp-low",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al51-hp-low",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al51-hp-low",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al51-hp-low",
+   "check": "claim 'a low stepped up: the block behind him' (O4 open >= 1.2 m)",
+   "pass": true,
+   "info": "2.73 m"
+  },
+  {
+   "play": "e2al51-hp-rev",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al51-hp-rev",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al51-hp-rev",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al51-hp-rev",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al51-hp-rev",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al51-hp-rev",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al51-hp-rev",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al51-hp-rev",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al51-hp-rev",
+   "check": "claim 'the weak side sank: the far slot' (O2 open >= 2.2 m)",
+   "pass": true,
+   "info": "3.29 m"
+  },
+  {
+   "play": "e2al51-hp-shot",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al51-hp-shot",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al51-hp-shot",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al51-hp-shot",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al51-hp-shot",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al51-hp-shot",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al51-hp-shot",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al51-hp-shot",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al51-hp-shot",
+   "check": "claim 'X1 stays behind: free-throw-line jumper' (O5 open >= 1.5 m)",
+   "pass": true,
+   "info": "2.06 m"
+  },
+  {
+   "play": "e2al51-m-base",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al51-m-base",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al51-m-base",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al51-m-base",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al51-m-base",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al51-m-base",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al51-m-base",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al51-m-base",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al51-m-early",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al51-m-early",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al51-m-early",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al51-m-early",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al51-m-early",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al51-m-early",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al51-m-early",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al51-m-early",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al51-m-perim",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al51-m-perim",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al51-m-perim",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al51-m-perim",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al51-m-perim",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al51-m-perim",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al51-m-perim",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al51-m-perim",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al51-m-static",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al51-m-static",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al51-m-static",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al51-m-static",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al51-m-static",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al51-m-static",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al51-m-static",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al51-m-static",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al51-ov-skip",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al51-ov-skip",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al51-ov-skip",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al51-ov-skip",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al51-ov-skip",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al51-ov-skip",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al51-ov-skip",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al51-ov-skip",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al51-ov-skip",
+   "check": "claim 'the long closeout: the skip beat the rotation' (O2 open >= 2.0 m)",
+   "pass": true,
+   "info": "3.17 m"
+  },
+  {
+   "play": "e2al51-ov-weak",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al51-ov-weak",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al51-ov-weak",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al51-ov-weak",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al51-ov-weak",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al51-ov-weak",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al51-ov-weak",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al51-ov-weak",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al51-top",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al51-top",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al51-top",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al51-top",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al51-top",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al51-top",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al51-top",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al51-top",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al51-top",
+   "check": "claim 'two on the ball: the high post is free behind them' (O5 open >= 1.8 m)",
+   "pass": true,
+   "info": "1.95 m"
+  }
+ ]
+}

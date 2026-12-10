@@ -1,0 +1,2436 @@
+{
+ "passed": 405,
+ "failed": 0,
+ "results": [
+  {
+   "play": "e2al51-cb-hilo",
+   "check": "5 attackers and 5 defenders",
+   "ok": true,
+   "value": "5 O / 5 X"
+  },
+  {
+   "play": "e2al51-cb-hilo",
+   "check": "every player has a track over the whole play",
+   "ok": true,
+   "value": "tracks"
+  },
+  {
+   "play": "e2al51-cb-hilo",
+   "check": "zone 1-2-2: every defender owns a floor area",
+   "ok": true,
+   "value": "X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al51-cb-hilo",
+   "check": "top speed ≤ 7.5 m/s (no teleports)",
+   "ok": true,
+   "value": "5.41 m/s (X3@2.72)"
+  },
+  {
+   "play": "e2al51-cb-hilo",
+   "check": "acceleration ≤ 22 m/s² (no jerks)",
+   "ok": true,
+   "value": "15.3 m/s² (O1@1.22)"
+  },
+  {
+   "play": "e2al51-cb-hilo",
+   "check": "no two bodies overlap (≥ 0.5 m centre to centre)",
+   "ok": true,
+   "value": "0.86 m (O5-X2@0.00)"
+  },
+  {
+   "play": "e2al51-cb-hilo",
+   "check": "everyone stays in bounds",
+   "ok": true,
+   "value": "ok"
+  },
+  {
+   "play": "e2al51-cb-hilo",
+   "check": "ball horizontal speed ≤ 15 m/s and continuous",
+   "ok": true,
+   "value": "8.8 m/s"
+  },
+  {
+   "play": "e2al51-cb-hilo",
+   "check": "ball always held, in flight or dropping after a make",
+   "ok": true,
+   "value": "0 orphan samples"
+  },
+  {
+   "play": "e2al51-cb-hilo",
+   "check": "pass O1→O3: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "0.85 m (X3@2.08)"
+  },
+  {
+   "play": "e2al51-cb-hilo",
+   "check": "pass O1→O3: speed 6–14 m/s",
+   "ok": true,
+   "value": "7.7 m/s over 6.3 m"
+  },
+  {
+   "play": "e2al51-cb-hilo",
+   "check": "pass O1→O3: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "e2al51-cb-hilo",
+   "check": "pass O3→O5: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "0.75 m (X3@4.07)"
+  },
+  {
+   "play": "e2al51-cb-hilo",
+   "check": "pass O3→O5: speed 6–14 m/s",
+   "ok": true,
+   "value": "6.2 m/s over 7.4 m"
+  },
+  {
+   "play": "e2al51-cb-hilo",
+   "check": "pass O3→O5: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "e2al51-cb-hilo",
+   "check": "pass O5→O4: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "0.84 m (X2@6.24)"
+  },
+  {
+   "play": "e2al51-cb-hilo",
+   "check": "pass O5→O4: speed 6–14 m/s",
+   "ok": true,
+   "value": "10.1 m/s over 5.1 m"
+  },
+  {
+   "play": "e2al51-cb-hilo",
+   "check": "pass O5→O4: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "e2al51-cb-hilo",
+   "check": "O4 lays up within 1.5 m of the rim",
+   "ok": true,
+   "value": "0.54 m"
+  },
+  {
+   "play": "e2al51-cb-hilo",
+   "check": "O4 is open (nearest defender ≥ 1 m)",
+   "ok": true,
+   "value": "1.09 m"
+  },
+  {
+   "play": "e2al51-cb-hilo",
+   "check": "claim \"the top defender is on the wing: the middle is empty\"",
+   "ok": true,
+   "value": "nearest defender 2.21 m (≥ 1.5)"
+  },
+  {
+   "play": "e2al51-cb-hilo",
+   "check": "claim \"high-low to the weak-side block\"",
+   "ok": true,
+   "value": "nearest defender 2.23 m (≥ 1.3)"
+  },
+  {
+   "play": "e2al51-cb-sc",
+   "check": "5 attackers and 5 defenders",
+   "ok": true,
+   "value": "5 O / 5 X"
+  },
+  {
+   "play": "e2al51-cb-sc",
+   "check": "every player has a track over the whole play",
+   "ok": true,
+   "value": "tracks"
+  },
+  {
+   "play": "e2al51-cb-sc",
+   "check": "zone 1-2-2: every defender owns a floor area",
+   "ok": true,
+   "value": "X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al51-cb-sc",
+   "check": "top speed ≤ 7.5 m/s (no teleports)",
+   "ok": true,
+   "value": "5.41 m/s (X3@2.82)"
+  },
+  {
+   "play": "e2al51-cb-sc",
+   "check": "acceleration ≤ 22 m/s² (no jerks)",
+   "ok": true,
+   "value": "15.3 m/s² (O1@1.22)"
+  },
+  {
+   "play": "e2al51-cb-sc",
+   "check": "no two bodies overlap (≥ 0.5 m centre to centre)",
+   "ok": true,
+   "value": "0.76 m (O5-X5@3.62)"
+  },
+  {
+   "play": "e2al51-cb-sc",
+   "check": "everyone stays in bounds",
+   "ok": true,
+   "value": "ok"
+  },
+  {
+   "play": "e2al51-cb-sc",
+   "check": "ball horizontal speed ≤ 15 m/s and continuous",
+   "ok": true,
+   "value": "7.0 m/s"
+  },
+  {
+   "play": "e2al51-cb-sc",
+   "check": "ball always held, in flight or dropping after a make",
+   "ok": true,
+   "value": "0 orphan samples"
+  },
+  {
+   "play": "e2al51-cb-sc",
+   "check": "pass O1→O3: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "0.85 m (X3@2.08)"
+  },
+  {
+   "play": "e2al51-cb-sc",
+   "check": "pass O1→O3: speed 6–14 m/s",
+   "ok": true,
+   "value": "7.7 m/s over 6.3 m"
+  },
+  {
+   "play": "e2al51-cb-sc",
+   "check": "pass O1→O3: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "e2al51-cb-sc",
+   "check": "pass O3→O4: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "0.67 m (X3@4.51)"
+  },
+  {
+   "play": "e2al51-cb-sc",
+   "check": "pass O3→O4: speed 6–14 m/s",
+   "ok": true,
+   "value": "6.8 m/s over 2.4 m"
+  },
+  {
+   "play": "e2al51-cb-sc",
+   "check": "pass O3→O4: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "e2al51-cb-sc",
+   "check": "O4 lays up within 1.5 m of the rim",
+   "ok": true,
+   "value": "0.95 m"
+  },
+  {
+   "play": "e2al51-cb-sc",
+   "check": "O4 is open (nearest defender ≥ 1 m)",
+   "ok": true,
+   "value": "1.36 m"
+  },
+  {
+   "play": "e2al51-cb-sc",
+   "check": "claim \"the low stayed with the post: short corner\"",
+   "ok": true,
+   "value": "nearest defender 1.94 m (≥ 1.4)"
+  },
+  {
+   "play": "e2al51-crowd",
+   "check": "5 attackers and 5 defenders",
+   "ok": true,
+   "value": "5 O / 5 X"
+  },
+  {
+   "play": "e2al51-crowd",
+   "check": "every player has a track over the whole play",
+   "ok": true,
+   "value": "tracks"
+  },
+  {
+   "play": "e2al51-crowd",
+   "check": "zone 1-2-2: every defender owns a floor area",
+   "ok": true,
+   "value": "X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al51-crowd",
+   "check": "top speed ≤ 7.5 m/s (no teleports)",
+   "ok": true,
+   "value": "2.80 m/s (X1@2.27)"
+  },
+  {
+   "play": "e2al51-crowd",
+   "check": "acceleration ≤ 22 m/s² (no jerks)",
+   "ok": true,
+   "value": "8.2 m/s² (X4@4.42)"
+  },
+  {
+   "play": "e2al51-crowd",
+   "check": "no two bodies overlap (≥ 0.5 m centre to centre)",
+   "ok": true,
+   "value": "0.96 m (O5-X5@0.00)"
+  },
+  {
+   "play": "e2al51-crowd",
+   "check": "everyone stays in bounds",
+   "ok": true,
+   "value": "ok"
+  },
+  {
+   "play": "e2al51-crowd",
+   "check": "ball horizontal speed ≤ 15 m/s and continuous",
+   "ok": true,
+   "value": "6.0 m/s"
+  },
+  {
+   "play": "e2al51-crowd",
+   "check": "ball always held, in flight or dropping after a make",
+   "ok": true,
+   "value": "0 orphan samples"
+  },
+  {
+   "play": "e2al51-crowd",
+   "check": "pass O1→O2: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "1.17 m (X1@1.64)"
+  },
+  {
+   "play": "e2al51-crowd",
+   "check": "pass O1→O2: speed 6–14 m/s",
+   "ok": true,
+   "value": "7.3 m/s over 3.1 m"
+  },
+  {
+   "play": "e2al51-crowd",
+   "check": "pass O1→O2: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "e2al51-crowd",
+   "check": "pass O2→O1: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "1.44 m (X3@3.66)"
+  },
+  {
+   "play": "e2al51-crowd",
+   "check": "pass O2→O1: speed 6–14 m/s",
+   "ok": true,
+   "value": "7.3 m/s over 3.1 m"
+  },
+  {
+   "play": "e2al51-crowd",
+   "check": "pass O2→O1: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "e2al51-form",
+   "check": "5 attackers and 5 defenders",
+   "ok": true,
+   "value": "5 O / 5 X"
+  },
+  {
+   "play": "e2al51-form",
+   "check": "every player has a track over the whole play",
+   "ok": true,
+   "value": "tracks"
+  },
+  {
+   "play": "e2al51-form",
+   "check": "zone 1-2-2: every defender owns a floor area",
+   "ok": true,
+   "value": "X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al51-form",
+   "check": "top speed ≤ 7.5 m/s (no teleports)",
+   "ok": true,
+   "value": "4.95 m/s (X1@2.86)"
+  },
+  {
+   "play": "e2al51-form",
+   "check": "acceleration ≤ 22 m/s² (no jerks)",
+   "ok": true,
+   "value": "11.8 m/s² (X1@3.20)"
+  },
+  {
+   "play": "e2al51-form",
+   "check": "no two bodies overlap (≥ 0.5 m centre to centre)",
+   "ok": true,
+   "value": "1.25 m (O1-X1@0.00)"
+  },
+  {
+   "play": "e2al51-form",
+   "check": "everyone stays in bounds",
+   "ok": true,
+   "value": "ok"
+  },
+  {
+   "play": "e2al51-form",
+   "check": "ball horizontal speed ≤ 15 m/s and continuous",
+   "ok": true,
+   "value": "6.0 m/s"
+  },
+  {
+   "play": "e2al51-form",
+   "check": "ball always held, in flight or dropping after a make",
+   "ok": true,
+   "value": "0 orphan samples"
+  },
+  {
+   "play": "e2al51-form",
+   "check": "pass O1→O2: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "1.19 m (X1@2.26)"
+  },
+  {
+   "play": "e2al51-form",
+   "check": "pass O1→O2: speed 6–14 m/s",
+   "ok": true,
+   "value": "6.9 m/s over 4.6 m"
+  },
+  {
+   "play": "e2al51-form",
+   "check": "pass O1→O2: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "e2al51-form",
+   "check": "pass O2→O1: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "0.90 m (X1@4.11)"
+  },
+  {
+   "play": "e2al51-form",
+   "check": "pass O2→O1: speed 6–14 m/s",
+   "ok": true,
+   "value": "6.9 m/s over 4.6 m"
+  },
+  {
+   "play": "e2al51-form",
+   "check": "pass O2→O1: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "e2al51-g1",
+   "check": "5 attackers and 5 defenders",
+   "ok": true,
+   "value": "5 O / 5 X"
+  },
+  {
+   "play": "e2al51-g1",
+   "check": "every player has a track over the whole play",
+   "ok": true,
+   "value": "tracks"
+  },
+  {
+   "play": "e2al51-g1",
+   "check": "zone 1-2-2: every defender owns a floor area",
+   "ok": true,
+   "value": "X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al51-g1",
+   "check": "top speed ≤ 7.5 m/s (no teleports)",
+   "ok": true,
+   "value": "4.95 m/s (X1@1.36)"
+  },
+  {
+   "play": "e2al51-g1",
+   "check": "acceleration ≤ 22 m/s² (no jerks)",
+   "ok": true,
+   "value": "12.4 m/s² (O5@4.68)"
+  },
+  {
+   "play": "e2al51-g1",
+   "check": "no two bodies overlap (≥ 0.5 m centre to centre)",
+   "ok": true,
+   "value": "0.69 m (O1-X1@4.18)"
+  },
+  {
+   "play": "e2al51-g1",
+   "check": "everyone stays in bounds",
+   "ok": true,
+   "value": "ok"
+  },
+  {
+   "play": "e2al51-g1",
+   "check": "ball horizontal speed ≤ 15 m/s and continuous",
+   "ok": true,
+   "value": "9.5 m/s"
+  },
+  {
+   "play": "e2al51-g1",
+   "check": "ball always held, in flight or dropping after a make",
+   "ok": true,
+   "value": "0 orphan samples"
+  },
+  {
+   "play": "e2al51-g1",
+   "check": "pass O1→O2: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "1.25 m (X1@0.77)"
+  },
+  {
+   "play": "e2al51-g1",
+   "check": "pass O1→O2: speed 6–14 m/s",
+   "ok": true,
+   "value": "6.9 m/s over 4.6 m"
+  },
+  {
+   "play": "e2al51-g1",
+   "check": "pass O1→O2: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "e2al51-g1",
+   "check": "pass O2→O1: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "0.88 m (X1@2.72)"
+  },
+  {
+   "play": "e2al51-g1",
+   "check": "pass O2→O1: speed 6–14 m/s",
+   "ok": true,
+   "value": "7.1 m/s over 4.9 m"
+  },
+  {
+   "play": "e2al51-g1",
+   "check": "pass O2→O1: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "e2al51-g1",
+   "check": "pass O1→O5: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "0.62 m (X5@5.27)"
+  },
+  {
+   "play": "e2al51-g1",
+   "check": "pass O1→O5: speed 6–14 m/s",
+   "ok": true,
+   "value": "7.5 m/s over 3.7 m"
+  },
+  {
+   "play": "e2al51-g1",
+   "check": "pass O1→O5: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.01 m/s"
+  },
+  {
+   "play": "e2al51-g1",
+   "check": "O5 lays up within 1.5 m of the rim",
+   "ok": true,
+   "value": "0.68 m"
+  },
+  {
+   "play": "e2al51-g1",
+   "check": "O5 is open (nearest defender ≥ 1 m)",
+   "ok": true,
+   "value": "1.11 m"
+  },
+  {
+   "play": "e2al51-g1",
+   "check": "claim \"drop-off layup\"",
+   "ok": true,
+   "value": "nearest defender 2.83 m (≥ 1.1)"
+  },
+  {
+   "play": "e2al51-g2",
+   "check": "5 attackers and 5 defenders",
+   "ok": true,
+   "value": "5 O / 5 X"
+  },
+  {
+   "play": "e2al51-g2",
+   "check": "every player has a track over the whole play",
+   "ok": true,
+   "value": "tracks"
+  },
+  {
+   "play": "e2al51-g2",
+   "check": "zone 1-2-2: every defender owns a floor area",
+   "ok": true,
+   "value": "X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al51-g2",
+   "check": "top speed ≤ 7.5 m/s (no teleports)",
+   "ok": true,
+   "value": "5.41 m/s (X3@4.19)"
+  },
+  {
+   "play": "e2al51-g2",
+   "check": "acceleration ≤ 22 m/s² (no jerks)",
+   "ok": true,
+   "value": "15.3 m/s² (X3@4.72)"
+  },
+  {
+   "play": "e2al51-g2",
+   "check": "no two bodies overlap (≥ 0.5 m centre to centre)",
+   "ok": true,
+   "value": "0.76 m (O5-X5@4.98)"
+  },
+  {
+   "play": "e2al51-g2",
+   "check": "everyone stays in bounds",
+   "ok": true,
+   "value": "ok"
+  },
+  {
+   "play": "e2al51-g2",
+   "check": "ball horizontal speed ≤ 15 m/s and continuous",
+   "ok": true,
+   "value": "7.0 m/s"
+  },
+  {
+   "play": "e2al51-g2",
+   "check": "ball always held, in flight or dropping after a make",
+   "ok": true,
+   "value": "0 orphan samples"
+  },
+  {
+   "play": "e2al51-g2",
+   "check": "pass O2→O1: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "0.83 m (X1@0.80)"
+  },
+  {
+   "play": "e2al51-g2",
+   "check": "pass O2→O1: speed 6–14 m/s",
+   "ok": true,
+   "value": "6.9 m/s over 4.6 m"
+  },
+  {
+   "play": "e2al51-g2",
+   "check": "pass O2→O1: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "e2al51-g2",
+   "check": "pass O1→O3: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "0.84 m (X3@3.45)"
+  },
+  {
+   "play": "e2al51-g2",
+   "check": "pass O1→O3: speed 6–14 m/s",
+   "ok": true,
+   "value": "7.7 m/s over 6.3 m"
+  },
+  {
+   "play": "e2al51-g2",
+   "check": "pass O1→O3: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "e2al51-g2",
+   "check": "pass O3→O4: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "0.67 m (X3@5.88)"
+  },
+  {
+   "play": "e2al51-g2",
+   "check": "pass O3→O4: speed 6–14 m/s",
+   "ok": true,
+   "value": "6.8 m/s over 2.4 m"
+  },
+  {
+   "play": "e2al51-g2",
+   "check": "pass O3→O4: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "e2al51-g2",
+   "check": "O4 lays up within 1.5 m of the rim",
+   "ok": true,
+   "value": "0.95 m"
+  },
+  {
+   "play": "e2al51-g2",
+   "check": "O4 is open (nearest defender ≥ 1 m)",
+   "ok": true,
+   "value": "1.36 m"
+  },
+  {
+   "play": "e2al51-g2",
+   "check": "claim \"short-corner layup\"",
+   "ok": true,
+   "value": "nearest defender 1.94 m (≥ 1.4)"
+  },
+  {
+   "play": "e2al51-g3",
+   "check": "5 attackers and 5 defenders",
+   "ok": true,
+   "value": "5 O / 5 X"
+  },
+  {
+   "play": "e2al51-g3",
+   "check": "every player has a track over the whole play",
+   "ok": true,
+   "value": "tracks"
+  },
+  {
+   "play": "e2al51-g3",
+   "check": "zone 1-2-2: every defender owns a floor area",
+   "ok": true,
+   "value": "X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al51-g3",
+   "check": "top speed ≤ 7.5 m/s (no teleports)",
+   "ok": true,
+   "value": "5.41 m/s (X2@8.38)"
+  },
+  {
+   "play": "e2al51-g3",
+   "check": "acceleration ≤ 22 m/s² (no jerks)",
+   "ok": true,
+   "value": "17.8 m/s² (X1@8.33)"
+  },
+  {
+   "play": "e2al51-g3",
+   "check": "no two bodies overlap (≥ 0.5 m centre to centre)",
+   "ok": true,
+   "value": "0.92 m (O3-X1@6.37)"
+  },
+  {
+   "play": "e2al51-g3",
+   "check": "everyone stays in bounds",
+   "ok": true,
+   "value": "ok"
+  },
+  {
+   "play": "e2al51-g3",
+   "check": "ball horizontal speed ≤ 15 m/s and continuous",
+   "ok": true,
+   "value": "6.7 m/s"
+  },
+  {
+   "play": "e2al51-g3",
+   "check": "ball always held, in flight or dropping after a make",
+   "ok": true,
+   "value": "0 orphan samples"
+  },
+  {
+   "play": "e2al51-g3",
+   "check": "pass O2→O1: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "1.36 m (X1@0.86)"
+  },
+  {
+   "play": "e2al51-g3",
+   "check": "pass O2→O1: speed 6–14 m/s",
+   "ok": true,
+   "value": "6.9 m/s over 4.6 m"
+  },
+  {
+   "play": "e2al51-g3",
+   "check": "pass O2→O1: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "e2al51-g3",
+   "check": "pass O1→O3: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "0.95 m (X1@2.51)"
+  },
+  {
+   "play": "e2al51-g3",
+   "check": "pass O1→O3: speed 6–14 m/s",
+   "ok": true,
+   "value": "6.1 m/s over 3.4 m"
+  },
+  {
+   "play": "e2al51-g3",
+   "check": "pass O1→O3: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "e2al51-g3",
+   "check": "pass O3→O4: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "0.68 m (X3@4.06)"
+  },
+  {
+   "play": "e2al51-g3",
+   "check": "pass O3→O4: speed 6–14 m/s",
+   "ok": true,
+   "value": "7.4 m/s over 5.6 m"
+  },
+  {
+   "play": "e2al51-g3",
+   "check": "pass O3→O4: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "e2al51-g3",
+   "check": "pass O4→O3: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "0.81 m (X1@6.50)"
+  },
+  {
+   "play": "e2al51-g3",
+   "check": "pass O4→O3: speed 6–14 m/s",
+   "ok": true,
+   "value": "7.4 m/s over 5.6 m"
+  },
+  {
+   "play": "e2al51-g3",
+   "check": "pass O4→O3: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "e2al51-g3",
+   "check": "pass O3→O2: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "0.96 m (X1@7.17)"
+  },
+  {
+   "play": "e2al51-g3",
+   "check": "pass O3→O2: speed 6–14 m/s",
+   "ok": true,
+   "value": "6.9 m/s over 10.0 m"
+  },
+  {
+   "play": "e2al51-g3",
+   "check": "pass O3→O2: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "e2al51-g3",
+   "check": "O2 shoots from behind the FIBA 3-pt line",
+   "ok": true,
+   "value": "7.31 m from the basket"
+  },
+  {
+   "play": "e2al51-g3",
+   "check": "shot flight 0.9–1.3 s",
+   "ok": true,
+   "value": "1.07 s"
+  },
+  {
+   "play": "e2al51-g3",
+   "check": "O2 is open (nearest defender ≥ 1.8 m)",
+   "ok": true,
+   "value": "1.91 m"
+  },
+  {
+   "play": "e2al51-g3",
+   "check": "claim \"skip beats the closeout\"",
+   "ok": true,
+   "value": "nearest defender 3.17 m (≥ 2)"
+  },
+  {
+   "play": "e2al51-gap-corner",
+   "check": "5 attackers and 5 defenders",
+   "ok": true,
+   "value": "5 O / 5 X"
+  },
+  {
+   "play": "e2al51-gap-corner",
+   "check": "every player has a track over the whole play",
+   "ok": true,
+   "value": "tracks"
+  },
+  {
+   "play": "e2al51-gap-corner",
+   "check": "zone 1-2-2: every defender owns a floor area",
+   "ok": true,
+   "value": "X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al51-gap-corner",
+   "check": "top speed ≤ 7.5 m/s (no teleports)",
+   "ok": true,
+   "value": "4.53 m/s (X3@3.27)"
+  },
+  {
+   "play": "e2al51-gap-corner",
+   "check": "acceleration ≤ 22 m/s² (no jerks)",
+   "ok": true,
+   "value": "10.7 m/s² (X3@3.59)"
+  },
+  {
+   "play": "e2al51-gap-corner",
+   "check": "no two bodies overlap (≥ 0.5 m centre to centre)",
+   "ok": true,
+   "value": "1.11 m (O1-X3@1.83)"
+  },
+  {
+   "play": "e2al51-gap-corner",
+   "check": "everyone stays in bounds",
+   "ok": true,
+   "value": "ok"
+  },
+  {
+   "play": "e2al51-gap-corner",
+   "check": "ball horizontal speed ≤ 15 m/s and continuous",
+   "ok": true,
+   "value": "6.2 m/s"
+  },
+  {
+   "play": "e2al51-gap-corner",
+   "check": "ball always held, in flight or dropping after a make",
+   "ok": true,
+   "value": "0 orphan samples"
+  },
+  {
+   "play": "e2al51-gap-corner",
+   "check": "pass O2→O1: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "1.30 m (X1@0.92)"
+  },
+  {
+   "play": "e2al51-gap-corner",
+   "check": "pass O2→O1: speed 6–14 m/s",
+   "ok": true,
+   "value": "7.1 m/s over 4.9 m"
+  },
+  {
+   "play": "e2al51-gap-corner",
+   "check": "pass O2→O1: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "e2al51-gap-corner",
+   "check": "pass O1→O3: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "0.83 m (X3@2.59)"
+  },
+  {
+   "play": "e2al51-gap-corner",
+   "check": "pass O1→O3: speed 6–14 m/s",
+   "ok": true,
+   "value": "6.4 m/s over 8.1 m"
+  },
+  {
+   "play": "e2al51-gap-corner",
+   "check": "pass O1→O3: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "e2al51-gap-corner",
+   "check": "O3 shoots from behind the FIBA 3-pt line",
+   "ok": true,
+   "value": "6.86 m from the basket"
+  },
+  {
+   "play": "e2al51-gap-corner",
+   "check": "shot flight 0.9–1.3 s",
+   "ok": true,
+   "value": "1.07 s"
+  },
+  {
+   "play": "e2al51-gap-corner",
+   "check": "O3 is open (nearest defender ≥ 1.8 m)",
+   "ok": true,
+   "value": "4.54 m"
+  },
+  {
+   "play": "e2al51-gap-corner",
+   "check": "claim \"the wing stepped up: the corner behind him\"",
+   "ok": true,
+   "value": "nearest defender 4.56 m (≥ 2.4)"
+  },
+  {
+   "play": "e2al51-gap-drop",
+   "check": "5 attackers and 5 defenders",
+   "ok": true,
+   "value": "5 O / 5 X"
+  },
+  {
+   "play": "e2al51-gap-drop",
+   "check": "every player has a track over the whole play",
+   "ok": true,
+   "value": "tracks"
+  },
+  {
+   "play": "e2al51-gap-drop",
+   "check": "zone 1-2-2: every defender owns a floor area",
+   "ok": true,
+   "value": "X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al51-gap-drop",
+   "check": "top speed ≤ 7.5 m/s (no teleports)",
+   "ok": true,
+   "value": "4.72 m/s (O1@2.56)"
+  },
+  {
+   "play": "e2al51-gap-drop",
+   "check": "acceleration ≤ 22 m/s² (no jerks)",
+   "ok": true,
+   "value": "12.4 m/s² (O5@2.87)"
+  },
+  {
+   "play": "e2al51-gap-drop",
+   "check": "no two bodies overlap (≥ 0.5 m centre to centre)",
+   "ok": true,
+   "value": "0.72 m (O1-X1@2.38)"
+  },
+  {
+   "play": "e2al51-gap-drop",
+   "check": "everyone stays in bounds",
+   "ok": true,
+   "value": "ok"
+  },
+  {
+   "play": "e2al51-gap-drop",
+   "check": "ball horizontal speed ≤ 15 m/s and continuous",
+   "ok": true,
+   "value": "9.5 m/s"
+  },
+  {
+   "play": "e2al51-gap-drop",
+   "check": "ball always held, in flight or dropping after a make",
+   "ok": true,
+   "value": "0 orphan samples"
+  },
+  {
+   "play": "e2al51-gap-drop",
+   "check": "pass O2→O1: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "1.30 m (X1@0.92)"
+  },
+  {
+   "play": "e2al51-gap-drop",
+   "check": "pass O2→O1: speed 6–14 m/s",
+   "ok": true,
+   "value": "7.1 m/s over 4.9 m"
+  },
+  {
+   "play": "e2al51-gap-drop",
+   "check": "pass O2→O1: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "e2al51-gap-drop",
+   "check": "pass O1→O5: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "0.62 m (X5@3.46)"
+  },
+  {
+   "play": "e2al51-gap-drop",
+   "check": "pass O1→O5: speed 6–14 m/s",
+   "ok": true,
+   "value": "7.5 m/s over 3.7 m"
+  },
+  {
+   "play": "e2al51-gap-drop",
+   "check": "pass O1→O5: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.01 m/s"
+  },
+  {
+   "play": "e2al51-gap-drop",
+   "check": "O5 lays up within 1.5 m of the rim",
+   "ok": true,
+   "value": "0.68 m"
+  },
+  {
+   "play": "e2al51-gap-drop",
+   "check": "O5 is open (nearest defender ≥ 1 m)",
+   "ok": true,
+   "value": "1.11 m"
+  },
+  {
+   "play": "e2al51-gap-drop",
+   "check": "claim \"the low stepped up: drop-off to the block\"",
+   "ok": true,
+   "value": "nearest defender 2.83 m (≥ 1.1)"
+  },
+  {
+   "play": "e2al51-gap-shot",
+   "check": "5 attackers and 5 defenders",
+   "ok": true,
+   "value": "5 O / 5 X"
+  },
+  {
+   "play": "e2al51-gap-shot",
+   "check": "every player has a track over the whole play",
+   "ok": true,
+   "value": "tracks"
+  },
+  {
+   "play": "e2al51-gap-shot",
+   "check": "zone 1-2-2: every defender owns a floor area",
+   "ok": true,
+   "value": "X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al51-gap-shot",
+   "check": "top speed ≤ 7.5 m/s (no teleports)",
+   "ok": true,
+   "value": "4.67 m/s (X1@2.05)"
+  },
+  {
+   "play": "e2al51-gap-shot",
+   "check": "acceleration ≤ 22 m/s² (no jerks)",
+   "ok": true,
+   "value": "10.9 m/s² (X1@2.39)"
+  },
+  {
+   "play": "e2al51-gap-shot",
+   "check": "no two bodies overlap (≥ 0.5 m centre to centre)",
+   "ok": true,
+   "value": "1.11 m (O1-X1@2.75)"
+  },
+  {
+   "play": "e2al51-gap-shot",
+   "check": "everyone stays in bounds",
+   "ok": true,
+   "value": "ok"
+  },
+  {
+   "play": "e2al51-gap-shot",
+   "check": "ball horizontal speed ≤ 15 m/s and continuous",
+   "ok": true,
+   "value": "6.4 m/s"
+  },
+  {
+   "play": "e2al51-gap-shot",
+   "check": "ball always held, in flight or dropping after a make",
+   "ok": true,
+   "value": "0 orphan samples"
+  },
+  {
+   "play": "e2al51-gap-shot",
+   "check": "pass O2→O1: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "1.30 m (X1@0.92)"
+  },
+  {
+   "play": "e2al51-gap-shot",
+   "check": "pass O2→O1: speed 6–14 m/s",
+   "ok": true,
+   "value": "7.1 m/s over 4.9 m"
+  },
+  {
+   "play": "e2al51-gap-shot",
+   "check": "pass O2→O1: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "e2al51-gap-shot",
+   "check": "O1 shoots from behind the FIBA 3-pt line",
+   "ok": true,
+   "value": "7.02 m from the basket"
+  },
+  {
+   "play": "e2al51-gap-shot",
+   "check": "shot flight 0.9–1.3 s",
+   "ok": true,
+   "value": "1.07 s"
+  },
+  {
+   "play": "e2al51-gap-shot",
+   "check": "O1 is open (nearest defender ≥ 1.8 m)",
+   "ok": true,
+   "value": "2.23 m"
+  },
+  {
+   "play": "e2al51-gap-shot",
+   "check": "claim \"nobody came: catch and shoot\"",
+   "ok": true,
+   "value": "nearest defender 2.50 m (≥ 2)"
+  },
+  {
+   "play": "e2al51-hp-force",
+   "check": "5 attackers and 5 defenders",
+   "ok": true,
+   "value": "5 O / 5 X"
+  },
+  {
+   "play": "e2al51-hp-force",
+   "check": "every player has a track over the whole play",
+   "ok": true,
+   "value": "tracks"
+  },
+  {
+   "play": "e2al51-hp-force",
+   "check": "zone 1-2-2: every defender owns a floor area",
+   "ok": true,
+   "value": "X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al51-hp-force",
+   "check": "top speed ≤ 7.5 m/s (no teleports)",
+   "ok": true,
+   "value": "4.47 m/s (X2@4.25)"
+  },
+  {
+   "play": "e2al51-hp-force",
+   "check": "acceleration ≤ 22 m/s² (no jerks)",
+   "ok": true,
+   "value": "12.1 m/s² (X1@4.40)"
+  },
+  {
+   "play": "e2al51-hp-force",
+   "check": "no two bodies overlap (≥ 0.5 m centre to centre)",
+   "ok": true,
+   "value": "0.72 m (O5-X1@2.70)"
+  },
+  {
+   "play": "e2al51-hp-force",
+   "check": "everyone stays in bounds",
+   "ok": true,
+   "value": "ok"
+  },
+  {
+   "play": "e2al51-hp-force",
+   "check": "ball horizontal speed ≤ 15 m/s and continuous",
+   "ok": true,
+   "value": "6.2 m/s"
+  },
+  {
+   "play": "e2al51-hp-force",
+   "check": "ball always held, in flight or dropping after a make",
+   "ok": true,
+   "value": "0 orphan samples"
+  },
+  {
+   "play": "e2al51-hp-force",
+   "check": "pass O1→O5: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "0.75 m (X1@2.06)"
+  },
+  {
+   "play": "e2al51-hp-force",
+   "check": "pass O1→O5: speed 6–14 m/s",
+   "ok": true,
+   "value": "6.2 m/s over 3.9 m"
+  },
+  {
+   "play": "e2al51-hp-force",
+   "check": "pass O1→O5: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "e2al51-hp-force",
+   "check": "pass O5→O2: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "0.89 m (X1@3.46)"
+  },
+  {
+   "play": "e2al51-hp-force",
+   "check": "pass O5→O2: speed 6–14 m/s",
+   "ok": true,
+   "value": "7.5 m/s over 4.1 m"
+  },
+  {
+   "play": "e2al51-hp-force",
+   "check": "pass O5→O2: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "e2al51-hp-kick",
+   "check": "5 attackers and 5 defenders",
+   "ok": true,
+   "value": "5 O / 5 X"
+  },
+  {
+   "play": "e2al51-hp-kick",
+   "check": "every player has a track over the whole play",
+   "ok": true,
+   "value": "tracks"
+  },
+  {
+   "play": "e2al51-hp-kick",
+   "check": "zone 1-2-2: every defender owns a floor area",
+   "ok": true,
+   "value": "X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al51-hp-kick",
+   "check": "top speed ≤ 7.5 m/s (no teleports)",
+   "ok": true,
+   "value": "4.82 m/s (X3@4.08)"
+  },
+  {
+   "play": "e2al51-hp-kick",
+   "check": "acceleration ≤ 22 m/s² (no jerks)",
+   "ok": true,
+   "value": "12.3 m/s² (O5@1.10)"
+  },
+  {
+   "play": "e2al51-hp-kick",
+   "check": "no two bodies overlap (≥ 0.5 m centre to centre)",
+   "ok": true,
+   "value": "0.87 m (O5-X2@0.00)"
+  },
+  {
+   "play": "e2al51-hp-kick",
+   "check": "everyone stays in bounds",
+   "ok": true,
+   "value": "ok"
+  },
+  {
+   "play": "e2al51-hp-kick",
+   "check": "ball horizontal speed ≤ 15 m/s and continuous",
+   "ok": true,
+   "value": "6.2 m/s"
+  },
+  {
+   "play": "e2al51-hp-kick",
+   "check": "ball always held, in flight or dropping after a make",
+   "ok": true,
+   "value": "0 orphan samples"
+  },
+  {
+   "play": "e2al51-hp-kick",
+   "check": "pass O1→O5: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "0.72 m (X1@1.36)"
+  },
+  {
+   "play": "e2al51-hp-kick",
+   "check": "pass O1→O5: speed 6–14 m/s",
+   "ok": true,
+   "value": "6.4 m/s over 3.9 m"
+  },
+  {
+   "play": "e2al51-hp-kick",
+   "check": "pass O1→O5: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "e2al51-hp-kick",
+   "check": "pass O5→O3: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "1.13 m (X3@2.91)"
+  },
+  {
+   "play": "e2al51-hp-kick",
+   "check": "pass O5→O3: speed 6–14 m/s",
+   "ok": true,
+   "value": "6.3 m/s over 7.8 m"
+  },
+  {
+   "play": "e2al51-hp-kick",
+   "check": "pass O5→O3: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "e2al51-hp-kick",
+   "check": "O3 shoots from behind the FIBA 3-pt line",
+   "ok": true,
+   "value": "6.86 m from the basket"
+  },
+  {
+   "play": "e2al51-hp-kick",
+   "check": "shot flight 0.9–1.3 s",
+   "ok": true,
+   "value": "1.07 s"
+  },
+  {
+   "play": "e2al51-hp-kick",
+   "check": "O3 is open (nearest defender ≥ 1.8 m)",
+   "ok": true,
+   "value": "3.38 m"
+  },
+  {
+   "play": "e2al51-hp-kick",
+   "check": "claim \"the wing pinched: the corner\"",
+   "ok": true,
+   "value": "nearest defender 5.36 m (≥ 2.4)"
+  },
+  {
+   "play": "e2al51-hp-low",
+   "check": "5 attackers and 5 defenders",
+   "ok": true,
+   "value": "5 O / 5 X"
+  },
+  {
+   "play": "e2al51-hp-low",
+   "check": "every player has a track over the whole play",
+   "ok": true,
+   "value": "tracks"
+  },
+  {
+   "play": "e2al51-hp-low",
+   "check": "zone 1-2-2: every defender owns a floor area",
+   "ok": true,
+   "value": "X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al51-hp-low",
+   "check": "top speed ≤ 7.5 m/s (no teleports)",
+   "ok": true,
+   "value": "4.13 m/s (O4@2.68)"
+  },
+  {
+   "play": "e2al51-hp-low",
+   "check": "acceleration ≤ 22 m/s² (no jerks)",
+   "ok": true,
+   "value": "12.4 m/s² (O4@2.91)"
+  },
+  {
+   "play": "e2al51-hp-low",
+   "check": "no two bodies overlap (≥ 0.5 m centre to centre)",
+   "ok": true,
+   "value": "0.87 m (O5-X2@0.00)"
+  },
+  {
+   "play": "e2al51-hp-low",
+   "check": "everyone stays in bounds",
+   "ok": true,
+   "value": "ok"
+  },
+  {
+   "play": "e2al51-hp-low",
+   "check": "ball horizontal speed ≤ 15 m/s and continuous",
+   "ok": true,
+   "value": "7.6 m/s"
+  },
+  {
+   "play": "e2al51-hp-low",
+   "check": "ball always held, in flight or dropping after a make",
+   "ok": true,
+   "value": "0 orphan samples"
+  },
+  {
+   "play": "e2al51-hp-low",
+   "check": "pass O1→O5: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "0.72 m (X1@1.36)"
+  },
+  {
+   "play": "e2al51-hp-low",
+   "check": "pass O1→O5: speed 6–14 m/s",
+   "ok": true,
+   "value": "6.4 m/s over 3.9 m"
+  },
+  {
+   "play": "e2al51-hp-low",
+   "check": "pass O1→O5: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "e2al51-hp-low",
+   "check": "pass O5→O4: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "0.61 m (X4@3.22)"
+  },
+  {
+   "play": "e2al51-hp-low",
+   "check": "pass O5→O4: speed 6–14 m/s",
+   "ok": true,
+   "value": "8.9 m/s over 4.5 m"
+  },
+  {
+   "play": "e2al51-hp-low",
+   "check": "pass O5→O4: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "e2al51-hp-low",
+   "check": "O4 lays up within 1.5 m of the rim",
+   "ok": true,
+   "value": "0.54 m"
+  },
+  {
+   "play": "e2al51-hp-low",
+   "check": "O4 is open (nearest defender ≥ 1 m)",
+   "ok": true,
+   "value": "1.09 m"
+  },
+  {
+   "play": "e2al51-hp-low",
+   "check": "claim \"a low stepped up: the block behind him\"",
+   "ok": true,
+   "value": "nearest defender 2.73 m (≥ 1.2)"
+  },
+  {
+   "play": "e2al51-hp-rev",
+   "check": "5 attackers and 5 defenders",
+   "ok": true,
+   "value": "5 O / 5 X"
+  },
+  {
+   "play": "e2al51-hp-rev",
+   "check": "every player has a track over the whole play",
+   "ok": true,
+   "value": "tracks"
+  },
+  {
+   "play": "e2al51-hp-rev",
+   "check": "zone 1-2-2: every defender owns a floor area",
+   "ok": true,
+   "value": "X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al51-hp-rev",
+   "check": "top speed ≤ 7.5 m/s (no teleports)",
+   "ok": true,
+   "value": "4.31 m/s (X2@3.72)"
+  },
+  {
+   "play": "e2al51-hp-rev",
+   "check": "acceleration ≤ 22 m/s² (no jerks)",
+   "ok": true,
+   "value": "12.3 m/s² (O5@1.10)"
+  },
+  {
+   "play": "e2al51-hp-rev",
+   "check": "no two bodies overlap (≥ 0.5 m centre to centre)",
+   "ok": true,
+   "value": "0.87 m (O5-X2@0.00)"
+  },
+  {
+   "play": "e2al51-hp-rev",
+   "check": "everyone stays in bounds",
+   "ok": true,
+   "value": "ok"
+  },
+  {
+   "play": "e2al51-hp-rev",
+   "check": "ball horizontal speed ≤ 15 m/s and continuous",
+   "ok": true,
+   "value": "11.8 m/s"
+  },
+  {
+   "play": "e2al51-hp-rev",
+   "check": "ball always held, in flight or dropping after a make",
+   "ok": true,
+   "value": "0 orphan samples"
+  },
+  {
+   "play": "e2al51-hp-rev",
+   "check": "pass O1→O5: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "0.72 m (X1@1.36)"
+  },
+  {
+   "play": "e2al51-hp-rev",
+   "check": "pass O1→O5: speed 6–14 m/s",
+   "ok": true,
+   "value": "6.4 m/s over 3.9 m"
+  },
+  {
+   "play": "e2al51-hp-rev",
+   "check": "pass O1→O5: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "e2al51-hp-rev",
+   "check": "pass O5→O2: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "1.44 m (X2@2.83)"
+  },
+  {
+   "play": "e2al51-hp-rev",
+   "check": "pass O5→O2: speed 6–14 m/s",
+   "ok": true,
+   "value": "6.6 m/s over 4.1 m"
+  },
+  {
+   "play": "e2al51-hp-rev",
+   "check": "pass O5→O2: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "e2al51-hp-rev",
+   "check": "O2 shoots from behind the FIBA 3-pt line",
+   "ok": true,
+   "value": "7.34 m from the basket"
+  },
+  {
+   "play": "e2al51-hp-rev",
+   "check": "shot flight 0.9–1.3 s",
+   "ok": true,
+   "value": "1.07 s"
+  },
+  {
+   "play": "e2al51-hp-rev",
+   "check": "O2 is open (nearest defender ≥ 1.8 m)",
+   "ok": true,
+   "value": "1.94 m"
+  },
+  {
+   "play": "e2al51-hp-rev",
+   "check": "claim \"the weak side sank: the far slot\"",
+   "ok": true,
+   "value": "nearest defender 3.29 m (≥ 2.2)"
+  },
+  {
+   "play": "e2al51-hp-shot",
+   "check": "5 attackers and 5 defenders",
+   "ok": true,
+   "value": "5 O / 5 X"
+  },
+  {
+   "play": "e2al51-hp-shot",
+   "check": "every player has a track over the whole play",
+   "ok": true,
+   "value": "tracks"
+  },
+  {
+   "play": "e2al51-hp-shot",
+   "check": "zone 1-2-2: every defender owns a floor area",
+   "ok": true,
+   "value": "X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al51-hp-shot",
+   "check": "top speed ≤ 7.5 m/s (no teleports)",
+   "ok": true,
+   "value": "3.29 m/s (O5@0.91)"
+  },
+  {
+   "play": "e2al51-hp-shot",
+   "check": "acceleration ≤ 22 m/s² (no jerks)",
+   "ok": true,
+   "value": "12.3 m/s² (O5@1.10)"
+  },
+  {
+   "play": "e2al51-hp-shot",
+   "check": "no two bodies overlap (≥ 0.5 m centre to centre)",
+   "ok": true,
+   "value": "0.87 m (O5-X2@0.00)"
+  },
+  {
+   "play": "e2al51-hp-shot",
+   "check": "everyone stays in bounds",
+   "ok": true,
+   "value": "ok"
+  },
+  {
+   "play": "e2al51-hp-shot",
+   "check": "ball horizontal speed ≤ 15 m/s and continuous",
+   "ok": true,
+   "value": "5.4 m/s"
+  },
+  {
+   "play": "e2al51-hp-shot",
+   "check": "ball always held, in flight or dropping after a make",
+   "ok": true,
+   "value": "0 orphan samples"
+  },
+  {
+   "play": "e2al51-hp-shot",
+   "check": "pass O1→O5: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "0.72 m (X1@1.36)"
+  },
+  {
+   "play": "e2al51-hp-shot",
+   "check": "pass O1→O5: speed 6–14 m/s",
+   "ok": true,
+   "value": "6.4 m/s over 3.9 m"
+  },
+  {
+   "play": "e2al51-hp-shot",
+   "check": "pass O1→O5: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "e2al51-hp-shot",
+   "check": "O5 is open (nearest defender ≥ 1.8 m)",
+   "ok": true,
+   "value": "1.92 m"
+  },
+  {
+   "play": "e2al51-hp-shot",
+   "check": "claim \"X1 stays behind: free-throw-line jumper\"",
+   "ok": true,
+   "value": "nearest defender 2.06 m (≥ 1.5)"
+  },
+  {
+   "play": "e2al51-m-base",
+   "check": "5 attackers and 5 defenders",
+   "ok": true,
+   "value": "5 O / 5 X"
+  },
+  {
+   "play": "e2al51-m-base",
+   "check": "every player has a track over the whole play",
+   "ok": true,
+   "value": "tracks"
+  },
+  {
+   "play": "e2al51-m-base",
+   "check": "zone 1-2-2: every defender owns a floor area",
+   "ok": true,
+   "value": "X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al51-m-base",
+   "check": "top speed ≤ 7.5 m/s (no teleports)",
+   "ok": true,
+   "value": "5.41 m/s (X3@2.82)"
+  },
+  {
+   "play": "e2al51-m-base",
+   "check": "acceleration ≤ 22 m/s² (no jerks)",
+   "ok": true,
+   "value": "15.3 m/s² (O1@1.22)"
+  },
+  {
+   "play": "e2al51-m-base",
+   "check": "no two bodies overlap (≥ 0.5 m centre to centre)",
+   "ok": true,
+   "value": "0.75 m (O5-X5@5.42)"
+  },
+  {
+   "play": "e2al51-m-base",
+   "check": "everyone stays in bounds",
+   "ok": true,
+   "value": "ok"
+  },
+  {
+   "play": "e2al51-m-base",
+   "check": "ball horizontal speed ≤ 15 m/s and continuous",
+   "ok": true,
+   "value": "10.3 m/s"
+  },
+  {
+   "play": "e2al51-m-base",
+   "check": "ball always held, in flight or dropping after a make",
+   "ok": true,
+   "value": "0 orphan samples"
+  },
+  {
+   "play": "e2al51-m-base",
+   "check": "pass O1→O3: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "0.85 m (X3@2.08)"
+  },
+  {
+   "play": "e2al51-m-base",
+   "check": "pass O1→O3: speed 6–14 m/s",
+   "ok": true,
+   "value": "7.7 m/s over 6.3 m"
+  },
+  {
+   "play": "e2al51-m-base",
+   "check": "pass O1→O3: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "e2al51-m-base",
+   "check": "pass O3→O1: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "0.89 m (X3@4.75)"
+  },
+  {
+   "play": "e2al51-m-base",
+   "check": "pass O3→O1: speed 6–14 m/s",
+   "ok": true,
+   "value": "11.5 m/s over 6.3 m"
+  },
+  {
+   "play": "e2al51-m-base",
+   "check": "pass O3→O1: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "e2al51-m-early",
+   "check": "5 attackers and 5 defenders",
+   "ok": true,
+   "value": "5 O / 5 X"
+  },
+  {
+   "play": "e2al51-m-early",
+   "check": "every player has a track over the whole play",
+   "ok": true,
+   "value": "tracks"
+  },
+  {
+   "play": "e2al51-m-early",
+   "check": "zone 1-2-2: every defender owns a floor area",
+   "ok": true,
+   "value": "X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al51-m-early",
+   "check": "top speed ≤ 7.5 m/s (no teleports)",
+   "ok": true,
+   "value": "4.95 m/s (X1@1.26)"
+  },
+  {
+   "play": "e2al51-m-early",
+   "check": "acceleration ≤ 22 m/s² (no jerks)",
+   "ok": true,
+   "value": "11.8 m/s² (X1@1.60)"
+  },
+  {
+   "play": "e2al51-m-early",
+   "check": "no two bodies overlap (≥ 0.5 m centre to centre)",
+   "ok": true,
+   "value": "1.25 m (O2-X1@0.00)"
+  },
+  {
+   "play": "e2al51-m-early",
+   "check": "everyone stays in bounds",
+   "ok": true,
+   "value": "ok"
+  },
+  {
+   "play": "e2al51-m-early",
+   "check": "ball horizontal speed ≤ 15 m/s and continuous",
+   "ok": true,
+   "value": "13.2 m/s"
+  },
+  {
+   "play": "e2al51-m-early",
+   "check": "ball always held, in flight or dropping after a make",
+   "ok": true,
+   "value": "0 orphan samples"
+  },
+  {
+   "play": "e2al51-m-early",
+   "check": "pass O2→O1: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "0.83 m (X1@0.70)"
+  },
+  {
+   "play": "e2al51-m-early",
+   "check": "pass O2→O1: speed 6–14 m/s",
+   "ok": true,
+   "value": "6.9 m/s over 4.6 m"
+  },
+  {
+   "play": "e2al51-m-early",
+   "check": "pass O2→O1: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "e2al51-m-early",
+   "check": "O1 shoots from behind the FIBA 3-pt line",
+   "ok": true,
+   "value": "7.34 m from the basket"
+  },
+  {
+   "play": "e2al51-m-early",
+   "check": "shot flight 0.9–1.3 s",
+   "ok": true,
+   "value": "1.05 s"
+  },
+  {
+   "play": "e2al51-m-perim",
+   "check": "5 attackers and 5 defenders",
+   "ok": true,
+   "value": "5 O / 5 X"
+  },
+  {
+   "play": "e2al51-m-perim",
+   "check": "every player has a track over the whole play",
+   "ok": true,
+   "value": "tracks"
+  },
+  {
+   "play": "e2al51-m-perim",
+   "check": "zone 1-2-2: every defender owns a floor area",
+   "ok": true,
+   "value": "X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al51-m-perim",
+   "check": "top speed ≤ 7.5 m/s (no teleports)",
+   "ok": true,
+   "value": "4.95 m/s (X1@1.16)"
+  },
+  {
+   "play": "e2al51-m-perim",
+   "check": "acceleration ≤ 22 m/s² (no jerks)",
+   "ok": true,
+   "value": "11.8 m/s² (X1@1.50)"
+  },
+  {
+   "play": "e2al51-m-perim",
+   "check": "no two bodies overlap (≥ 0.5 m centre to centre)",
+   "ok": true,
+   "value": "0.96 m (O5-X2@4.85)"
+  },
+  {
+   "play": "e2al51-m-perim",
+   "check": "everyone stays in bounds",
+   "ok": true,
+   "value": "ok"
+  },
+  {
+   "play": "e2al51-m-perim",
+   "check": "ball horizontal speed ≤ 15 m/s and continuous",
+   "ok": true,
+   "value": "13.9 m/s"
+  },
+  {
+   "play": "e2al51-m-perim",
+   "check": "ball always held, in flight or dropping after a make",
+   "ok": true,
+   "value": "0 orphan samples"
+  },
+  {
+   "play": "e2al51-m-perim",
+   "check": "pass O1→O2: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "1.25 m (X1@0.57)"
+  },
+  {
+   "play": "e2al51-m-perim",
+   "check": "pass O1→O2: speed 6–14 m/s",
+   "ok": true,
+   "value": "6.9 m/s over 4.6 m"
+  },
+  {
+   "play": "e2al51-m-perim",
+   "check": "pass O1→O2: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "e2al51-m-perim",
+   "check": "pass O2→O1: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "0.90 m (X1@2.21)"
+  },
+  {
+   "play": "e2al51-m-perim",
+   "check": "pass O2→O1: speed 6–14 m/s",
+   "ok": true,
+   "value": "6.9 m/s over 4.6 m"
+  },
+  {
+   "play": "e2al51-m-perim",
+   "check": "pass O2→O1: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "e2al51-m-perim",
+   "check": "pass O1→O3: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "0.96 m (X1@3.88)"
+  },
+  {
+   "play": "e2al51-m-perim",
+   "check": "pass O1→O3: speed 6–14 m/s",
+   "ok": true,
+   "value": "7.2 m/s over 3.3 m"
+  },
+  {
+   "play": "e2al51-m-perim",
+   "check": "pass O1→O3: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "e2al51-m-perim",
+   "check": "O3 shoots from behind the FIBA 3-pt line",
+   "ok": true,
+   "value": "7.27 m from the basket"
+  },
+  {
+   "play": "e2al51-m-perim",
+   "check": "shot flight 0.9–1.3 s",
+   "ok": true,
+   "value": "1.05 s"
+  },
+  {
+   "play": "e2al51-m-static",
+   "check": "5 attackers and 5 defenders",
+   "ok": true,
+   "value": "5 O / 5 X"
+  },
+  {
+   "play": "e2al51-m-static",
+   "check": "every player has a track over the whole play",
+   "ok": true,
+   "value": "tracks"
+  },
+  {
+   "play": "e2al51-m-static",
+   "check": "zone 1-2-2: every defender owns a floor area",
+   "ok": true,
+   "value": "X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al51-m-static",
+   "check": "top speed ≤ 7.5 m/s (no teleports)",
+   "ok": true,
+   "value": "4.95 m/s (X1@1.26)"
+  },
+  {
+   "play": "e2al51-m-static",
+   "check": "acceleration ≤ 22 m/s² (no jerks)",
+   "ok": true,
+   "value": "11.8 m/s² (X1@1.60)"
+  },
+  {
+   "play": "e2al51-m-static",
+   "check": "no two bodies overlap (≥ 0.5 m centre to centre)",
+   "ok": true,
+   "value": "1.25 m (O1-X1@0.00)"
+  },
+  {
+   "play": "e2al51-m-static",
+   "check": "everyone stays in bounds",
+   "ok": true,
+   "value": "ok"
+  },
+  {
+   "play": "e2al51-m-static",
+   "check": "ball horizontal speed ≤ 15 m/s and continuous",
+   "ok": true,
+   "value": "13.1 m/s"
+  },
+  {
+   "play": "e2al51-m-static",
+   "check": "ball always held, in flight or dropping after a make",
+   "ok": true,
+   "value": "0 orphan samples"
+  },
+  {
+   "play": "e2al51-m-static",
+   "check": "pass O1→O2: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "1.25 m (X1@0.67)"
+  },
+  {
+   "play": "e2al51-m-static",
+   "check": "pass O1→O2: speed 6–14 m/s",
+   "ok": true,
+   "value": "6.9 m/s over 4.6 m"
+  },
+  {
+   "play": "e2al51-m-static",
+   "check": "pass O1→O2: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "e2al51-m-static",
+   "check": "pass O2→O1: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "1.34 m (X1@2.32)"
+  },
+  {
+   "play": "e2al51-m-static",
+   "check": "pass O2→O1: speed 6–14 m/s",
+   "ok": true,
+   "value": "6.9 m/s over 4.6 m"
+  },
+  {
+   "play": "e2al51-m-static",
+   "check": "pass O2→O1: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "e2al51-m-static",
+   "check": "O1 shoots from behind the FIBA 3-pt line",
+   "ok": true,
+   "value": "7.34 m from the basket"
+  },
+  {
+   "play": "e2al51-m-static",
+   "check": "shot flight 0.9–1.3 s",
+   "ok": true,
+   "value": "1.05 s"
+  },
+  {
+   "play": "e2al51-ov-skip",
+   "check": "5 attackers and 5 defenders",
+   "ok": true,
+   "value": "5 O / 5 X"
+  },
+  {
+   "play": "e2al51-ov-skip",
+   "check": "every player has a track over the whole play",
+   "ok": true,
+   "value": "tracks"
+  },
+  {
+   "play": "e2al51-ov-skip",
+   "check": "zone 1-2-2: every defender owns a floor area",
+   "ok": true,
+   "value": "X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al51-ov-skip",
+   "check": "top speed ≤ 7.5 m/s (no teleports)",
+   "ok": true,
+   "value": "5.41 m/s (X2@6.90)"
+  },
+  {
+   "play": "e2al51-ov-skip",
+   "check": "acceleration ≤ 22 m/s² (no jerks)",
+   "ok": true,
+   "value": "17.6 m/s² (X1@6.81)"
+  },
+  {
+   "play": "e2al51-ov-skip",
+   "check": "no two bodies overlap (≥ 0.5 m centre to centre)",
+   "ok": true,
+   "value": "0.92 m (O3-X1@4.90)"
+  },
+  {
+   "play": "e2al51-ov-skip",
+   "check": "everyone stays in bounds",
+   "ok": true,
+   "value": "ok"
+  },
+  {
+   "play": "e2al51-ov-skip",
+   "check": "ball horizontal speed ≤ 15 m/s and continuous",
+   "ok": true,
+   "value": "6.7 m/s"
+  },
+  {
+   "play": "e2al51-ov-skip",
+   "check": "ball always held, in flight or dropping after a make",
+   "ok": true,
+   "value": "0 orphan samples"
+  },
+  {
+   "play": "e2al51-ov-skip",
+   "check": "pass O1→O3: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "0.94 m (X1@0.84)"
+  },
+  {
+   "play": "e2al51-ov-skip",
+   "check": "pass O1→O3: speed 6–14 m/s",
+   "ok": true,
+   "value": "6.1 m/s over 3.4 m"
+  },
+  {
+   "play": "e2al51-ov-skip",
+   "check": "pass O1→O3: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "e2al51-ov-skip",
+   "check": "pass O3→O4: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "0.69 m (X3@2.40)"
+  },
+  {
+   "play": "e2al51-ov-skip",
+   "check": "pass O3→O4: speed 6–14 m/s",
+   "ok": true,
+   "value": "7.4 m/s over 5.6 m"
+  },
+  {
+   "play": "e2al51-ov-skip",
+   "check": "pass O3→O4: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "e2al51-ov-skip",
+   "check": "pass O4→O3: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "0.81 m (X1@5.03)"
+  },
+  {
+   "play": "e2al51-ov-skip",
+   "check": "pass O4→O3: speed 6–14 m/s",
+   "ok": true,
+   "value": "7.4 m/s over 5.6 m"
+  },
+  {
+   "play": "e2al51-ov-skip",
+   "check": "pass O4→O3: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "e2al51-ov-skip",
+   "check": "pass O3→O2: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "0.96 m (X1@5.70)"
+  },
+  {
+   "play": "e2al51-ov-skip",
+   "check": "pass O3→O2: speed 6–14 m/s",
+   "ok": true,
+   "value": "6.9 m/s over 10.0 m"
+  },
+  {
+   "play": "e2al51-ov-skip",
+   "check": "pass O3→O2: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "e2al51-ov-skip",
+   "check": "O2 shoots from behind the FIBA 3-pt line",
+   "ok": true,
+   "value": "7.31 m from the basket"
+  },
+  {
+   "play": "e2al51-ov-skip",
+   "check": "shot flight 0.9–1.3 s",
+   "ok": true,
+   "value": "1.07 s"
+  },
+  {
+   "play": "e2al51-ov-skip",
+   "check": "O2 is open (nearest defender ≥ 1.8 m)",
+   "ok": true,
+   "value": "1.91 m"
+  },
+  {
+   "play": "e2al51-ov-skip",
+   "check": "claim \"the long closeout: the skip beat the rotation\"",
+   "ok": true,
+   "value": "nearest defender 3.17 m (≥ 2)"
+  },
+  {
+   "play": "e2al51-ov-weak",
+   "check": "5 attackers and 5 defenders",
+   "ok": true,
+   "value": "5 O / 5 X"
+  },
+  {
+   "play": "e2al51-ov-weak",
+   "check": "every player has a track over the whole play",
+   "ok": true,
+   "value": "tracks"
+  },
+  {
+   "play": "e2al51-ov-weak",
+   "check": "zone 1-2-2: every defender owns a floor area",
+   "ok": true,
+   "value": "X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al51-ov-weak",
+   "check": "top speed ≤ 7.5 m/s (no teleports)",
+   "ok": true,
+   "value": "5.41 m/s (X3@3.19)"
+  },
+  {
+   "play": "e2al51-ov-weak",
+   "check": "acceleration ≤ 22 m/s² (no jerks)",
+   "ok": true,
+   "value": "11.8 m/s² (X3@3.52)"
+  },
+  {
+   "play": "e2al51-ov-weak",
+   "check": "no two bodies overlap (≥ 0.5 m centre to centre)",
+   "ok": true,
+   "value": "0.90 m (O4-X3@3.92)"
+  },
+  {
+   "play": "e2al51-ov-weak",
+   "check": "everyone stays in bounds",
+   "ok": true,
+   "value": "ok"
+  },
+  {
+   "play": "e2al51-ov-weak",
+   "check": "ball horizontal speed ≤ 15 m/s and continuous",
+   "ok": true,
+   "value": "11.3 m/s"
+  },
+  {
+   "play": "e2al51-ov-weak",
+   "check": "ball always held, in flight or dropping after a make",
+   "ok": true,
+   "value": "0 orphan samples"
+  },
+  {
+   "play": "e2al51-ov-weak",
+   "check": "pass O1→O3: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "0.94 m (X1@0.84)"
+  },
+  {
+   "play": "e2al51-ov-weak",
+   "check": "pass O1→O3: speed 6–14 m/s",
+   "ok": true,
+   "value": "6.1 m/s over 3.4 m"
+  },
+  {
+   "play": "e2al51-ov-weak",
+   "check": "pass O1→O3: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "e2al51-ov-weak",
+   "check": "pass O3→O4: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "0.69 m (X3@2.40)"
+  },
+  {
+   "play": "e2al51-ov-weak",
+   "check": "pass O3→O4: speed 6–14 m/s",
+   "ok": true,
+   "value": "7.4 m/s over 5.6 m"
+  },
+  {
+   "play": "e2al51-ov-weak",
+   "check": "pass O3→O4: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "e2al51-ov-weak",
+   "check": "O4 shoots from behind the FIBA 3-pt line",
+   "ok": true,
+   "value": "6.86 m from the basket"
+  },
+  {
+   "play": "e2al51-ov-weak",
+   "check": "shot flight 0.9–1.3 s",
+   "ok": true,
+   "value": "1.05 s"
+  },
+  {
+   "play": "e2al51-top",
+   "check": "5 attackers and 5 defenders",
+   "ok": true,
+   "value": "5 O / 5 X"
+  },
+  {
+   "play": "e2al51-top",
+   "check": "every player has a track over the whole play",
+   "ok": true,
+   "value": "tracks"
+  },
+  {
+   "play": "e2al51-top",
+   "check": "zone 1-2-2: every defender owns a floor area",
+   "ok": true,
+   "value": "X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al51-top",
+   "check": "top speed ≤ 7.5 m/s (no teleports)",
+   "ok": true,
+   "value": "4.95 m/s (X1@1.66)"
+  },
+  {
+   "play": "e2al51-top",
+   "check": "acceleration ≤ 22 m/s² (no jerks)",
+   "ok": true,
+   "value": "12.2 m/s² (O1@4.58)"
+  },
+  {
+   "play": "e2al51-top",
+   "check": "no two bodies overlap (≥ 0.5 m centre to centre)",
+   "ok": true,
+   "value": "0.95 m (O1-X1@6.30)"
+  },
+  {
+   "play": "e2al51-top",
+   "check": "everyone stays in bounds",
+   "ok": true,
+   "value": "ok"
+  },
+  {
+   "play": "e2al51-top",
+   "check": "ball horizontal speed ≤ 15 m/s and continuous",
+   "ok": true,
+   "value": "6.0 m/s"
+  },
+  {
+   "play": "e2al51-top",
+   "check": "ball always held, in flight or dropping after a make",
+   "ok": true,
+   "value": "0 orphan samples"
+  },
+  {
+   "play": "e2al51-top",
+   "check": "pass O1→O2: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "1.25 m (X1@1.07)"
+  },
+  {
+   "play": "e2al51-top",
+   "check": "pass O1→O2: speed 6–14 m/s",
+   "ok": true,
+   "value": "6.9 m/s over 4.6 m"
+  },
+  {
+   "play": "e2al51-top",
+   "check": "pass O1→O2: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "e2al51-top",
+   "check": "pass O2→O1: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "0.90 m (X1@2.81)"
+  },
+  {
+   "play": "e2al51-top",
+   "check": "pass O2→O1: speed 6–14 m/s",
+   "ok": true,
+   "value": "6.9 m/s over 4.6 m"
+  },
+  {
+   "play": "e2al51-top",
+   "check": "pass O2→O1: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "e2al51-top",
+   "check": "pass O1→O5: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "0.66 m (X1@5.13)"
+  },
+  {
+   "play": "e2al51-top",
+   "check": "pass O1→O5: speed 6–14 m/s",
+   "ok": true,
+   "value": "6.8 m/s over 2.5 m"
+  },
+  {
+   "play": "e2al51-top",
+   "check": "pass O1→O5: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "e2al51-top",
+   "check": "claim \"two on the ball: the high post is free behind them\"",
+   "ok": true,
+   "value": "nearest defender 1.95 m (≥ 1.8)"
+  }
+ ]
+}

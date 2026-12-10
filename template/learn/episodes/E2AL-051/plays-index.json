@@ -1,0 +1,371 @@
+{
+ "e2al51-form": {
+  "title": "E2AL-051 ch1-2: two guards against one top defender (slot to slot)",
+  "duration": 6.736,
+  "marks": {
+   "start": 0.0,
+   "set": 0.0,
+   "p_l": 2.2,
+   "p_l_c": 2.868,
+   "p_r": 4.068,
+   "p_r_c": 4.736,
+   "end": 6.736
+  }
+ },
+ "e2al51-crowd": {
+  "title": "E2AL-051 ch2/ch8: overcrowded alignment, empty corners",
+  "duration": 5.64,
+  "marks": {
+   "start": 0.0,
+   "set": 0.0,
+   "p_w": 1.6,
+   "p_w_c": 2.02,
+   "two": 2.42,
+   "p_back": 3.62,
+   "p_back_c": 4.04,
+   "end": 5.64
+  }
+ },
+ "e2al51-top": {
+  "title": "E2AL-051 ch3: manipulate the top defender (slide, dribble into the gap, high post)",
+  "duration": 7.246,
+  "marks": {
+   "start": 0.0,
+   "p_l": 1.0,
+   "p_l_c": 1.668,
+   "slide": 1.668,
+   "p_r": 2.768,
+   "p_r_c": 3.436,
+   "attack": 3.886,
+   "two": 4.986,
+   "p_hp": 5.086,
+   "p_hp_c": 5.446,
+   "end": 7.246
+  }
+ },
+ "e2al51-gap-shot": {
+  "title": "E2AL-051 ch4: the far-slot gap (shot)",
+  "duration": 4.367,
+  "marks": {
+   "start": 0.0,
+   "p_gap": 0.85,
+   "p_gap_c": 1.547,
+   "gap": 1.547,
+   "shot": 2.097,
+   "shot_in": 3.167,
+   "end": 4.367
+  }
+ },
+ "e2al51-gap-corner": {
+  "title": "E2AL-051 ch4: the far-slot gap (corner)",
+  "duration": 6.673,
+  "marks": {
+   "start": 0.0,
+   "p_gap": 0.85,
+   "p_gap_c": 1.547,
+   "gap": 1.547,
+   "step": 1.747,
+   "p_corner": 2.547,
+   "p_corner_c": 3.803,
+   "shot": 4.403,
+   "shot_in": 5.473,
+   "end": 6.673
+  }
+ },
+ "e2al51-gap-drop": {
+  "title": "E2AL-051 ch4: the far-slot gap (drop)",
+  "duration": 6.65,
+  "marks": {
+   "start": 0.0,
+   "p_gap": 0.85,
+   "p_gap_c": 1.547,
+   "gap": 1.547,
+   "drive": 1.847,
+   "step": 2.447,
+   "p_drop": 3.349,
+   "p_drop_c": 3.849,
+   "layup": 5.05,
+   "layup_in": 5.45,
+   "gather": 4.452,
+   "end": 6.65
+  }
+ },
+ "e2al51-cb-sc": {
+  "title": "E2AL-051 ch5: corner and baseline (sc)",
+  "duration": 9.82,
+  "marks": {
+   "start": 0.0,
+   "to_wing": 0.5,
+   "p_corner": 1.986,
+   "p_corner_c": 2.811,
+   "trip": 2.811,
+   "choose": 3.911,
+   "p_sc": 4.469,
+   "p_sc_c": 4.829,
+   "layup": 8.22,
+   "layup_in": 8.62,
+   "gather": 7.622,
+   "end": 9.82
+  }
+ },
+ "e2al51-cb-hilo": {
+  "title": "E2AL-051 ch5: corner and baseline (hilo)",
+  "duration": 9.29,
+  "marks": {
+   "start": 0.0,
+   "to_wing": 0.5,
+   "p_corner": 1.986,
+   "p_corner_c": 2.811,
+   "trip": 2.811,
+   "p_hp": 3.952,
+   "p_hp_c": 5.142,
+   "p_hilo": 6.142,
+   "p_hilo_c": 6.642,
+   "layup": 7.69,
+   "layup_in": 8.09,
+   "gather": 7.092,
+   "end": 9.29
+  }
+ },
+ "e2al51-hp-shot": {
+  "title": "E2AL-051 ch6: high-post catch (shot)",
+  "duration": 4.759,
+  "marks": {
+   "start": 0.0,
+   "p_hp": 1.137,
+   "p_hp_c": 1.739,
+   "catch": 1.739,
+   "shot": 2.639,
+   "shot_in": 3.559,
+   "end": 4.759
+  }
+ },
+ "e2al51-hp-low": {
+  "title": "E2AL-051 ch6: high-post catch (low)",
+  "duration": 6.187,
+  "marks": {
+   "start": 0.0,
+   "p_hp": 1.137,
+   "p_hp_c": 1.739,
+   "catch": 1.739,
+   "step": 2.239,
+   "p_low": 3.02,
+   "p_low_c": 3.52,
+   "layup": 4.587,
+   "layup_in": 4.987,
+   "gather": 3.989,
+   "end": 6.187
+  }
+ },
+ "e2al51-hp-kick": {
+  "title": "E2AL-051 ch6: high-post catch (kick)",
+  "duration": 6.888,
+  "marks": {
+   "start": 0.0,
+   "p_hp": 1.137,
+   "p_hp_c": 1.739,
+   "catch": 1.739,
+   "pinch": 2.139,
+   "p_kick": 2.789,
+   "p_kick_c": 4.018,
+   "shot": 4.618,
+   "shot_in": 5.688,
+   "end": 6.888
+  }
+ },
+ "e2al51-hp-rev": {
+  "title": "E2AL-051 ch6: high-post catch (rev)",
+  "duration": 6.282,
+  "marks": {
+   "start": 0.0,
+   "p_hp": 1.137,
+   "p_hp_c": 1.739,
+   "catch": 1.739,
+   "sink": 2.139,
+   "p_rev": 2.789,
+   "p_rev_c": 3.412,
+   "shot": 4.012,
+   "shot_in": 5.082,
+   "end": 6.282
+  }
+ },
+ "e2al51-hp-force": {
+  "title": "E2AL-051 ch6: high-post catch (force)",
+  "duration": 5.37,
+  "marks": {
+   "start": 0.0,
+   "sits": 0.9,
+   "p_hp": 1.5,
+   "p_hp_c": 2.12,
+   "collapse": 2.42,
+   "p_out": 3.42,
+   "p_out_c": 3.97,
+   "end": 5.37
+  }
+ },
+ "e2al51-ov-skip": {
+  "title": "E2AL-051 ch7: overload (skip)",
+  "duration": 9.748,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.8,
+   "p_wing_c": 1.356,
+   "p_corner": 2.356,
+   "p_corner_c": 3.119,
+   "shift": 3.519,
+   "p_back": 4.319,
+   "p_back_c": 5.082,
+   "sunk": 5.082,
+   "p_skip": 5.632,
+   "p_skip_c": 7.078,
+   "shot": 7.478,
+   "shot_in": 8.548,
+   "end": 9.748
+  }
+ },
+ "e2al51-ov-weak": {
+  "title": "E2AL-051 ch7: overload (weak)",
+  "duration": 7.469,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.8,
+   "p_wing_c": 1.356,
+   "p_corner": 2.356,
+   "p_corner_c": 3.119,
+   "shift": 3.519,
+   "crowded": 3.719,
+   "shot": 4.419,
+   "rim": 5.469,
+   "reb": 6.269,
+   "secured": 6.269,
+   "end": 7.469
+  }
+ },
+ "e2al51-m-static": {
+  "title": "E2AL-051 ch8 mistake: standing still",
+  "duration": 6.986,
+  "marks": {
+   "start": 0.0,
+   "p_l": 0.6,
+   "p_l_c": 1.268,
+   "p_r": 2.268,
+   "p_r_c": 2.936,
+   "waits": 2.936,
+   "shot": 3.936,
+   "rim": 4.986,
+   "reb": 5.786,
+   "secured": 5.786,
+   "end": 6.986
+  }
+ },
+ "e2al51-m-perim": {
+  "title": "E2AL-051 ch8 mistake: passing around the outside",
+  "duration": 8.336,
+  "marks": {
+   "start": 0.0,
+   "p1": 0.5,
+   "p1_c": 1.168,
+   "p2": 2.168,
+   "p2_c": 2.836,
+   "p3": 3.836,
+   "p3_c": 4.286,
+   "arrives": 4.286,
+   "shot": 5.286,
+   "rim": 6.336,
+   "reb": 7.136,
+   "secured": 7.136,
+   "end": 8.336
+  }
+ },
+ "e2al51-m-base": {
+  "title": "E2AL-051 ch8 mistake: two players on the same baseline spot",
+  "duration": 6.978,
+  "marks": {
+   "start": 0.0,
+   "to_wing": 0.5,
+   "p_corner": 1.986,
+   "p_corner_c": 2.811,
+   "both": 4.011,
+   "p_out": 4.711,
+   "p_out_c": 5.261,
+   "end": 6.978
+  }
+ },
+ "e2al51-m-early": {
+  "title": "E2AL-051 ch8 mistake: the first contested shot",
+  "duration": 4.868,
+  "marks": {
+   "start": 0.0,
+   "p_r": 0.6,
+   "p_r_c": 1.268,
+   "shot": 1.818,
+   "rim": 2.868,
+   "hand": 1.818,
+   "reb": 3.668,
+   "secured": 3.668,
+   "end": 4.868
+  }
+ },
+ "e2al51-g1": {
+  "title": "E2AL-051 ch9 possession 1: through the intermediate gap",
+  "duration": 8.468,
+  "marks": {
+   "start": 0.0,
+   "p_l": 0.7,
+   "p_l_c": 1.368,
+   "p_gap": 2.668,
+   "p_gap_c": 3.365,
+   "gap": 3.365,
+   "drive": 3.665,
+   "step": 4.265,
+   "p_drop": 5.167,
+   "p_drop_c": 5.667,
+   "layup": 6.868,
+   "layup_in": 7.268,
+   "gather": 6.27,
+   "end": 8.468
+  }
+ },
+ "e2al51-g2": {
+  "title": "E2AL-051 ch9 possession 2: corner and baseline",
+  "duration": 11.188,
+  "marks": {
+   "start": 0.0,
+   "p_r": 0.7,
+   "p_r_c": 1.368,
+   "to_wing": 1.868,
+   "p_corner": 3.354,
+   "p_corner_c": 4.179,
+   "trip": 4.179,
+   "choose": 5.279,
+   "p_sc": 5.837,
+   "p_sc_c": 6.197,
+   "layup": 9.588,
+   "layup_in": 9.988,
+   "gather": 8.99,
+   "end": 11.188
+  }
+ },
+ "e2al51-g3": {
+  "title": "E2AL-051 ch9 possession 3: overload and weak-side reversal",
+  "duration": 11.216,
+  "marks": {
+   "start": 0.0,
+   "p_r": 0.8,
+   "p_r_c": 1.468,
+   "p_wing": 2.468,
+   "p_wing_c": 3.024,
+   "p_corner": 4.024,
+   "p_corner_c": 4.787,
+   "shift": 5.187,
+   "p_back": 5.787,
+   "p_back_c": 6.55,
+   "sunk": 6.55,
+   "p_skip": 7.1,
+   "p_skip_c": 8.546,
+   "shot": 8.946,
+   "shot_in": 10.016,
+   "end": 11.216
+  }
+ }
+}
