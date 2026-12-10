@@ -1,9 +1,9 @@
 #!/bin/bash
 # E2AL-053 final (from template/): concat the muted chunks, mux the final mix (AAC 320k), QC (loudness, black, freeze,
-# silence, contact sheet) into $O/qc.
+# silence, contact sheet) into $O/qc. The MP4 stays in /tmp (project folder is full: masters go only to e2a-learn-masters).
 set -e
 W=${W:-/tmp/e2al53/chunks}; O=${O:-/mnt/project-files/E2A_LEARN/E2AL-053_2-3_MATCHUP_ZONE}
-M=$O/E2AL-053_The-2-3-Matchup-Zone-Defense_16x9_1080p_master.mp4
+M=${M:-/tmp/e2al53/E2AL-053_The-2-3-Matchup-Zone-Defense_16x9_1080p_master.mp4}
 mkdir -p $O/qc
 ls $W/c*.mp4 | sort | sed "s#^#file '#; s#\$#'#" > $W/list.txt
 ffmpeg -v error -y -f concat -safe 0 -i $W/list.txt -c copy $W/video.mp4
