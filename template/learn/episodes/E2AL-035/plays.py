@@ -193,8 +193,232 @@ def ctrapbad():
     return reg(p, 'unsupported-corner-trap')
 
 
+# --------------------------------------------------------------------------------------------- CH6: behind the trap
+def entry(p, ball=TRAP_BALL, **kw):
+    e0 = bring_up(p)
+    e = to_sideline(p, r3(e0 + 0.05), ball=ball)
+    return e
+
+
+def behind():
+    p = new('behind', 'ch6: behind the trap: high-post flash fronted, corner cut taken, skip -> short closeout, everybody slides')
+    e = entry(p)
+    side_trap(p, e, until=e + 3.2)
+    # 1) flash to the high post: X3 steps in front (between the ball and the flash)
+    p.move('O5', r3(e - 0.4), [(-1.0, 6.2), (1.2, 8.6)], 'cut', tag='flash middle')
+    p.move('X3', r3(e + 0.15), [(2.35, 9.55)], 'shuffle', tag='step in front')
+    p.mark('flash', r3(e + 0.4))
+    # 2) corner cut along the baseline side to the ball-side short corner: X5 sinks between the ball and both cutters
+    p.move('O4', r3(e + 0.7), [(6.3, 3.0), (4.9, 4.7)], 'cut', tag='cut from the corner')
+    p.move('X5', r3(e + 0.85), [(5.3, 6.5)], 'shuffle', tag='take the cut')
+    p.mark('cut', r3(e + 0.9))
+    p.move('O3', r3(e + 0.6), [(-5.4, 9.5)], 'jog', tag='lift')
+    # 3) the skip: the weak-side wing closes out short, everybody slides (basket first: X5 to the rim)
+    ts = r3(e + 2.3)
+    p.move('O1', r3(e + 0.4), [(6.0, 12.3)], 'adjust', tag='pivot')
+    c = p.lob('O1', 'O3', ts, arc=3.9, over_trap=['X1', 'X4'], mark='skip', speed=8.6)
+    p.zone(ts, {'X2': (-4.6, 8.55), 'X1': (-2.3, 9.4), 'X3': (-1.4, 6.0), 'X5': (-0.4, 2.7), 'X4': (1.9, 5.4)}, catch=c, onball='X2',
+           react={'X2': 0.0, 'X1': 0.05, 'X3': 0.1, 'X5': 0.0, 'X4': 0.1}, kinds={'X2': 'closeout', 'X1': 'run', 'X4': 'run', 'X5': 'run', 'X3': 'run'})
+    stance(p, 'X2', 'O3', c - 0.2, c + 1.6)
+    face(p, 'O3', c + 0.05)
+    p.move('O5', r3(ts + 0.3), [(0.6, 9.6)], 'jog', tag='slide')
+    p.move('O4', r3(ts + 0.3), [(3.6, 2.6)], 'jog', tag='short corner')
+    p.move('O1', r3(ts + 0.5), [(3.6, 11.2)], 'jog', tag='spot up')
+    return reg(p, end=c + 2.0)
+
+
+# --------------------------------------------------------------------------------------------- CH7: the gamble
+def gamble():
+    p = new('gamble', 'ch7 + ch9 #6: X3 jumps the lane too early, pass to the empty high post, 4 v 3, layup')
+    e = entry(p)
+    side_trap(p, e, until=e + 1.15)
+    p.move('O5', r3(e - 0.3), [(-1.0, 6.2), (0.9, 8.2)], 'cut', tag='flash middle')
+    tg = r3(e + 0.35)
+    p.mark('gamble', tg)
+    p.move('X3', tg, [(4.7, 9.4)], 'run', tag='jumps the lane (gamble)')
+    tp = r3(e + 1.15)
+    c = p.pass_('O1', 'O5', tp, style='overhead', arc=2.9, fl=0.6, mark='p_hp')
+    p.ball[-1]['overTrap'] = ['X1', 'X4']
+    p.claim(type='open', player='O5', at='p_hp_c', min=2.5, says='the high post is empty')
+    face(p, 'O5', c + 0.02, 0.4)
+    d = drib(p, 'O5', r3(c + 0.45), r3(c + 1.6), [(0.6, 5.2)], kind='run', mark='drive')
+    p.move('X2', r3(c + 0.2), [(0.3, 3.8)], 'shuffle', tag='steps up')
+    p.move('O4', r3(c + 0.3), [(5.6, 1.0), (2.4, 1.1)], 'cut', tag='baseline cut')
+    p.move('X3', r3(c + 0.1), [(2.8, 6.4)], 'run', tag='too late')
+    tb = r3(d + 0.05)
+    c2 = p.pass_('O5', 'O4', tb, style='bounce', fl=0.45, mark='p_dump')
+    p.claim(type='open', player='O4', at='p_dump_c', min=1.3, says='four on three: nobody left for the cutter')
+    p.layup('O4', c2, finish=(0.5, 1.35), v_gather=1.8)
+    return reg(p, 'gamble')
+
+
+# --------------------------------------------------------------------------------------------- CH8: abandon the trap
+OSET_E = {'O1': (0.6, 17.4), 'O2': (6.0, 7.2), 'O3': (-5.9, 8.4), 'O4': (-2.6, 17.0), 'O5': (-2.6, 3.4)}
+
+
+def escape_base(pid, title):
+    p = new(pid, title, off=OSET_E)
+    p.move('O4', 0.5, [(-2.2, 14.6), (-1.7, 12.6)], 'jog', tag='trailer')
+    e = entry(p)
+    # the trap is coming (trigger) but the ball leaves before it closes: back to the trailer, then across
+    tg = r3(e - 0.55)
+    p.mark('trigger', tg)
+    sp = side_trap_spots(TRAP_BALL, 1)
+    p.move('X4', tg, [sp['X4']], 'closeout', tag='trap from the baseline side')
+    p.zone(tg, {k: sp[k] for k in ('X2', 'X3', 'X5')}, react={'X2': -0.75, 'X3': -0.1, 'X5': -0.5}, kinds={'X2': 'run', 'X3': 'shuffle', 'X5': 'run'})
+    tr = r3(e + 0.25)
+    c1 = p.pass_('O1', 'O4', tr, style='chest', mark='reverse')
+    p.ball[-1]['overTrap'] = ['X1', 'X4']
+    t2 = r3(c1 + 0.85)
+    c2 = p.pass_('O4', 'O3', t2, style='chest', mark='reverse2', min_hold=0.85)
+    p.move('O3', r3(t2 - 0.5), [(-5.6, 9.1)], 'jog', tag='show')
+    return p, c1, t2, c2
+
+
+def escape():
+    p, c1, t2, c2 = escape_base('escape', 'ch8 + game 3: the ball escapes before the trap closes: rim first, trappers sprint back, contested three')
+    # ABANDON: basket first (X5 sprints to the rim), X2 closes out short, trappers sprint back to their zone spots
+    p.zone(r3(c1 - 0.25), {'X5': (-0.6, 2.6), 'X1': (-2.1, 9.6), 'X4': (2.8, 7.0), 'X3': (-1.7, 6.2)}, react={'X5': 0.0, 'X1': 0.0, 'X4': 0.25, 'X3': 0.2},
+           kinds={'X5': 'run', 'X1': 'run', 'X4': 'run', 'X3': 'run'})
+    p.move('X2', r3(t2 + 0.05), [(-4.6, 8.3)], 'closeout', tag='short closeout')
+    stance(p, 'X2', 'O3', c2 - 0.1, c2 + 1.6)
+    face(p, 'O3', c2 + 0.02, 0.3)
+    p.mark('abandon', r3(c1))
+    # one hard dribble middle, X2 contains, X3 helps: kick back to the trailer, X1 closes out: contested three
+    p.move('O4', r3(c2 + 0.1), [(-2.6, 9.9)], 'jog', tag='spot up')
+    tk = r3(c2 + 1.0)
+    c3 = p.pass_('O3', 'O4', tk, style='chest', fl=0.45, mark='kick')
+    p.move('X1', r3(tk + 0.05), [(-2.5, 8.05)], 'closeout', tag='contest')
+    stance(p, 'X1', 'O4', c3 - 0.1, c3 + 1.6)
+    p.mark('contested', r3(c3 + 0.7))
+    p.miss('O4', r3(c3 + 0.75), three=True, mark='shot')
+    p.move('X5', r3(c3 + 0.6), [(-0.9, 2.3)], 'adjust', tag='box')
+    return reg(p, end=c3 + 2.9)
+
+
+def m_basket():
+    p, c1, t2, c2 = escape_base('m_basket', 'ch9 #7: everybody chases the ball, nobody protects the rim: back cut, layup')
+    # everybody runs at the ball side, nobody sprints to the rim
+    p.move('X2', r3(t2 + 0.05), [(-4.6, 8.3)], 'closeout', tag='closeout')
+    p.move('X5', r3(c1 - 0.1), [(1.4, 7.4), (-3.4, 7.2)], 'run', tag='chases the ball')
+    p.move('X1', r3(c1 + 0.3), [(-1.6, 11.0)], 'jog', tag='jogs back')
+    p.move('X4', r3(c1 + 0.6), [(3.4, 9.0)], 'jog', tag='jogs back')
+    p.move('X3', r3(c1 + 0.2), [(-2.8, 8.4)], 'run', tag='ball watching')
+    stance(p, 'X2', 'O3', c2 - 0.1, c2 + 1.6)
+    face(p, 'O3', c2 + 0.02, 0.3)
+    p.move('O2', r3(c2 - 0.4), [(4.6, 4.0), (1.4, 2.4)], 'cut', tag='back cut')
+    tp = r3(c2 + 1.0)
+    c3 = p.pass_('O3', 'O2', tp, style='overhead', arc=2.9, mark='p_cut')
+    p.ball[-1]['overTrap'] = ['X2']
+    p.claim(type='open', player='O2', at='p_cut_c', min=2.0, says='nobody is home')
+    p.layup('O2', c3, finish=(0.45, 1.35), v_gather=1.9)
+    return reg(p, 'no-rim-protection')
+
+
+# --------------------------------------------------------------------------------------------- CH9: mistakes
+def m_support():
+    p = new('m_support', 'ch9 #1: trap without support: X5 still home, the pass down the line is free, open three')
+    e = entry(p)
+    side_trap(p, e, until=e + 0.75, support=False)
+    p.move('X3', r3(e - 0.6), [(3.0, 10.0)], 'shuffle', tag='middle')
+    p.move('X5', r3(e - 0.5), [(0.9, 2.7)], 'adjust', tag='stays home')
+    tp = r3(e + 0.75)
+    c = p.pass_('O1', 'O2', tp, style='chest', mark='p_line')
+    p.ball[-1]['overTrap'] = ['X1', 'X4']
+    p.claim(type='open', player='O2', at='p_line_c', min=3.0, says='the pass down the line is free')
+    face(p, 'O2', c + 0.02, 0.4)
+    p.move('X5', r3(c + 0.1), [(4.6, 5.6)], 'closeout', tag='too late')
+    p.shot('O2', r3(c + 0.75), make=True, three=True)
+    return reg(p, 'trap-without-support')
+
+
+def m_highpost():
+    p = new('m_highpost', 'ch9 #2: X3 watches the ball: the flash catches at the high post, kick to the weak wing')
+    e = entry(p)
+    side_trap(p, e, until=e + 1.0, support=False)
+    p.move('X2', r3(e - 1.3), [(-0.6, 3.0)], 'run', tag='rim')
+    p.move('X5', r3(e - 1.05), [(5.5, 8.5)], 'run', tag='down the line')
+    p.move('X3', r3(e - 0.6), [(4.1, 11.0)], 'shuffle', tag='ball watching')
+    p.move('O5', r3(e - 0.4), [(-1.0, 5.6), (0.6, 7.0)], 'cut', tag='flash high post')
+    tp = r3(e + 1.0)
+    c = p.pass_('O1', 'O5', tp, style='overhead', arc=2.9, fl=0.62, mark='p_hp')
+    p.ball[-1]['overTrap'] = ['X1', 'X4']
+    p.claim(type='open', player='O5', at='p_hp_c', min=2.5, says='the high post is open')
+    face(p, 'O5', c + 0.02, 0.4)
+    p.move('X2', r3(c + 0.05), [(-0.1, 4.9)], 'shuffle', tag='steps up')
+    p.move('O3', r3(c - 0.6), [(-5.6, 8.9)], 'jog', tag='ready')
+    tk = r3(c + 1.05)
+    c2 = p.pass_('O5', 'O3', tk, style='chest', mark='p_kick')
+    p.claim(type='open', player='O3', at='p_kick_c', min=3.0, says='weak-side three')
+    face(p, 'O3', c2 + 0.02, 0.4)
+    p.move('X2', r3(tk + 0.15), [(-3.9, 7.6)], 'closeout', tag='late')
+    p.shot('O3', r3(c2 + 0.8), make=True, three=True)
+    return reg(p, 'high-post-open')
+
+
+def m_angle():
+    p = new('m_angle', 'ch9 #3: X4 comes from above: the dribbler turns back to the middle')
+    e0 = bring_up(p)
+    e = drib(p, 'O1', r3(e0 + 0.05), r3(e0 + 1.55), [(4.4, 12.5), (5.6, 12.2)], kind='jog', mark='sideline')
+    p.move('X1', r3(e0 + 0.15), [(3.5, 12.55), (4.6, 12.55)], 'shuffle', dur=r3(e - e0 - 0.1), tag='shadow')
+    tg = r3(e - 0.55)
+    p.mark('trigger', tg)
+    p.move('X4', 2.0, [(6.5, 11.0), (6.5, 13.6)], 'run', tag='waits high')
+    p.move('X4', r3(tg - 0.2), [(5.95, 13.1)], 'shuffle', tag='comes from above (wrong angle)')
+    p.zone(tg, {'X2': (-0.6, 3.0), 'X3': (3.0, 10.0), 'X5': (5.5, 8.5)}, react={'X2': -0.75, 'X3': -0.1, 'X5': -0.5},
+           kinds={'X2': 'run', 'X3': 'shuffle', 'X5': 'run'})
+    p.mark('angle', r3(e - 0.1))
+    # the baseline side is open: retreat-crossover, back to the middle below the trap
+    d = drib(p, 'O1', r3(e + 0.15), r3(e + 1.7), [(5.4, 10.6), (3.9, 9.2), (2.4, 8.4)], kind='run', mark='middle')
+    p.move('X4', r3(e + 0.35), [(4.4, 11.0)], 'run', tag='chases')
+    p.move('X1', r3(e + 0.3), [(3.5, 11.0)], 'run', tag='chases')
+    p.move('X3', r3(e + 0.5), [(1.7, 7.5)], 'shuffle', tag='has to step up')
+    p.move('O3', r3(e + 0.5), [(-5.5, 9.2)], 'jog', tag='ready')
+    tk = r3(d + 0.05)
+    c = p.pass_('O1', 'O3', tk, style='chest', mark='p_kick')
+    p.claim(type='open', player='O3', at='p_kick_c', min=2.5, says='the zone is stretched')
+    face(p, 'O3', c + 0.02, 0.4)
+    p.move('X2', r3(tk + 0.2), [(-3.9, 7.6)], 'closeout', tag='long closeout')
+    return reg(p, 'poor-angle', end=c + 1.6)
+
+
+def m_split():
+    p = new('m_split', 'ch9 #4: a 2 m gap between the trappers: the dribbler splits the trap, 4 v 3, layup')
+    e = entry(p, ball=(5.8, 12.1))
+    side_trap(p, e, until=e + 0.35, x4=(6.4, 10.3))
+    p.mark('gap', r3(e + 0.1))
+    d = drib(p, 'O1', r3(e + 0.15), r3(e + 1.6), [(5.6, 11.2), (4.3, 9.6), (2.4, 7.2)], kind='run', mark='split')
+    p.move('X4', r3(e + 0.35), [(6.15, 10.0)], 'adjust', tag='too late')
+    p.move('X1', r3(e + 0.3), [(4.0, 11.2)], 'run', tag='chases')
+    p.move('X3', r3(e + 0.45), [(2.2, 8.2)], 'run', tag='steps up')
+    p.move('X2', r3(e + 0.9), [(1.6, 4.4)], 'shuffle', tag='steps up')
+    p.move('O5', r3(e + 0.6), [(-1.5, 2.4)], 'jog', tag='duck in')
+    tp = r3(d + 0.3)
+    c = p.pass_('O1', 'O5', tp, style='bounce', fl=0.55, mark='p_dump')
+    p.claim(type='open', player='O5', at='p_dump_c', min=1.3, says='four on three after the split')
+    p.layup('O5', c, finish=(-0.5, 1.35), v_gather=1.5)
+    return reg(p, 'gap-split')
+
+
+def m_shooter():
+    p = new('m_shooter', 'ch9 #5: X2 sinks under the rim and loses the weak-side shooter: skip, open three')
+    e = entry(p)
+    side_trap(p, e, until=e + 1.2, support=False)
+    p.move('X3', r3(e - 0.6), [(3.0, 10.0)], 'shuffle', tag='middle')
+    p.move('X5', r3(e - 1.05), [(5.5, 8.5)], 'run', tag='down the line')
+    p.move('X2', r3(e - 1.3), [(0.1, 2.3)], 'run', tag='sinks too deep, ball only')
+    p.move('O3', r3(e), [(-6.2, 7.4)], 'jog', tag='drift')
+    ts = r3(e + 1.2)
+    c = p.lob('O1', 'O3', ts, arc=3.9, over_trap=['X1', 'X4'], mark='skip', speed=8.8)
+    p.claim(type='open', player='O3', at='skip_c', min=3.5, says='the weak-side shooter is lost')
+    face(p, 'O3', c + 0.02, 0.4)
+    p.move('X2', r3(ts + 0.75), [(-4.7, 6.5)], 'closeout', tag='too late')
+    p.shot('O3', r3(c + 0.7), make=True, three=True)
+    return reg(p, 'lost-shooter')
+
+
 if __name__ == '__main__':
-    for f in [align, strap, ctrap, ctrapbad]:
+    for f in [align, strap, ctrap, ctrapbad, behind, gamble, escape, m_basket, m_support, m_highpost, m_angle, m_split, m_shooter]:
         f()
     json.dump(ALL, open(os.path.join(HERE, 'plays-index.json'), 'w'), indent=1)
     print('\n'.join(f"{k}: {v['duration']:.2f}s" for k, v in ALL.items()))
