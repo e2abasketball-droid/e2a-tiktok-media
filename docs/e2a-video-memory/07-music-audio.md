@@ -80,3 +80,11 @@ Treat dark techno/breakbeat/shuffle as approved options for aggressive tactical 
 `scripts/audio-stems.py` (offline stem loudness, matches Remotion ±0.1 LU), `qc-video.py` (loudness/transients),
 `voice-energy-qc.py`, ffmpeg `ebur128`/`volumedetect` (never call a silent file "musical"), sample-exact checks
 (`test-audio-lock.mjs`: 0 ElevenLabs calls guard). Shared folder rewrites WAV headers (LIST chunk): compare PCM hashes.
+
+## 5. SOUND DESIGN SYSTEM v1 (owner, 2026-12-10) [CODE]
+Standard: `produccion/E2A_SOUND_DESIGN_STANDARD.md`. Library `template/public/sfx/e2a/` (30 E2A-owned synthesised SFX, 10
+categories, `library.json`), event engine `tools/audio/e2a_sound_events.py` (events anchored on words/frames → 4 SFX stems;
+the voice file is only read, SHA-256 checked), gate `tools/audio/e2a_audio_gate.py` (G1–G16 + human listening), templates for
+the 2-1-2 A/B/C reels in `produccion/sound-design/templates/`. Applies to every new reel; old masters are not re-mixed.
+This supersedes the earlier "owner dislikes loud whoosh/impact/whip" default ONLY in the controlled form of the standard
+(selected events, under the voice, gate PASS); legacy `template/public/sfx/*.mp3` stay for old episodes only.

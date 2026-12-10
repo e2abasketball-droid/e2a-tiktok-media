@@ -1,0 +1,26 @@
+{
+ "version": "TI-V2-A-sound-demo",
+ "note": "Sound Design System v1 demo on Triple Impact V2 A (published 11 Dec). Same image, voice, music, length; only SFX added. Times anchored on words of the continuous take = the edit's own cut points (_gen-tiv2-a.py cuts).",
+ "fps": 30,
+ "voice": "../../../../public/ti/v2/a/voice.proc.wav",
+ "words": "../../ti/v2/tiv2a.words.json",
+ "library": "../../../../public/sfx/e2a/library.json",
+ "events": [
+  {"id": "hook", "type": "HOOK_IMPACT", "sound": "impact_hook_sub_b", "at_word": "everything", "offset": -0.03, "priority": 1,
+   "visual": "title EVERYTHING CHANGES + live morph starts", "voice_mode": "feature"},
+  {"id": "rewind", "type": "SECOND_READ", "sound": "whoosh_deep_rewind", "at_word": "In", "offset": -0.12, "anchor": "peak", "priority": 2,
+   "visual": "cut back to the 2-3 start, REWIND label"},
+  {"id": "count2", "type": "PLAYER_HIGHLIGHT", "sound": "click_precise_a", "at_word": "two", "priority": 4,
+   "visual": "TWO highlighted, top pair counted"},
+  {"id": "drivecam", "type": "TACTICAL_TRANSITION", "sound": "whoosh_quick_a", "at_word": "especially", "offset": -0.2, "anchor": "peak", "priority": 3,
+   "visual": "camera change to the rim-attack shot + PROTECT THE BASKET title"},
+  {"id": "build", "type": "PASS_REVEAL", "sound": "riser_short_1s", "at_word": "Move", "occurrence": 2, "offset": -0.12, "anchor": "end", "priority": 2,
+   "visual": "riser over 'comes from outside?', resolves on the cut to the morph shot"},
+  {"id": "shift", "type": "DEFENSIVE_SHIFT", "sound": "whoosh_deep_a", "at_word": "up", "occurrence": 2, "anchor": "peak", "priority": 3,
+   "visual": "X5 steps up, the four others adjust (2-3 becomes 3-2)"},
+  {"id": "corners", "type": "SPACE_REVEAL", "sound": "reveal_air", "at_word": "although", "offset": -0.08, "gain_db": -2, "priority": 3,
+   "visual": "WATCH THE CORNERS: corner zone opens"},
+  {"id": "payoff", "type": "FINAL_REVEAL", "sound": "resolve_hit_a", "at_word": "Same", "offset": -0.1, "priority": 2,
+   "visual": "split comparison 2-3 vs 3-2"}
+ ]
+}
