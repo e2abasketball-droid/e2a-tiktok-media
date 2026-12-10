@@ -82,6 +82,14 @@ se renderizan exactamente igual.
 - **Etiquetas de dos bloqueadores alineados:** la segunda bajo los pies (`'z': 0, 'dy': 78`), nunca dos encima.
 - Resultado E2AL-030: man 198/198, manejo 0, contacto 0, agarre 0, motor 237/238 (el fallo es el bloqueo en
   movimiento que enseña el error #3).
+19. **Bloqueos indirectos (E2AL-022): `learn/lib/screenkit.py`.** Defensores con cuerpo físico alrededor de un
+    bloqueo legal (`route`: repulsión blanda + suelo duro 0,69 m rival / 0,84 m compañero, zona lenta en el bloqueo,
+    frenada hacia su hombre); `set_screen` deja al bloqueador quieto y mide el contacto (`finish`). Los cortes del
+    tirador (`cut`) se re-temporizan por la curvatura del camino (v ≤ √(8·r), |dv/dt| ≤ 7, perfil suavizado): un curl
+    alrededor del bloqueo se corre más lento que una salida recta y el spline del render no se pasa (test-play antes
+    47–68 m/s², después ≤ 22). Primera ruta de cada defensor: empieza EN su objetivo (sin tirón al inicio del clip).
+20. **Pases limpios del defensor del balón:** el defensor del pasador se coloca a 1,2 m, sombreado hacia el lado
+    contrario al pase del clip (`x1_spot` en E2AL-022/plays.py); carril ≥ 0,6 m en test-play.
 
 ## Cómo comprobar una jugada nueva
 
