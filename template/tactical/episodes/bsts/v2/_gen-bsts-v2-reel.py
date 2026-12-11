@@ -23,7 +23,7 @@ T = os.path.abspath(os.path.join(D, '..', '..', '..', '..'))
 TI = os.path.join(D, '..', '..', 'ti')
 sys.path.insert(0, TI); sys.path.insert(0, os.path.join(TI, 'v2'))
 import ti_lib  # noqa: E402
-from ti_lib import (GOLD, GREEN, WHITE, YEL, CYAN, DEF, ALL, Edit, area, chip, cta, key, logo, pdash, r3, title,  # noqa: E402
+from ti_lib import (GOLD, GREEN, WHITE, YEL, CYAN, DEF, ALL, Edit, area, chip, cta, key, logo, pdash, pin, r3, title,  # noqa: E402
                     yroute, glow, trail, pos, episode, inv)
 
 ti_lib.PL.clear(); ti_lib.M.clear()
@@ -64,8 +64,9 @@ def o5(fr, to):
 
 
 def role(text, fr, to):
-    """E2A SCREEN-TO-SCORE TRANSFORMATION label (one at a time, bottom chip, gold)"""
-    return chip(text, fr, to, 50, 'gold', 1460)
+    """E2A SCREEN-TO-SCORE TRANSFORMATION label: pinned ON O5 (pinV2 = head, or below the feet when the head spot covers
+    another player), gold, one at a time"""
+    return pin('O5', text, fr, to, 'gold', 40)
 
 
 def sub_groups3(W):
@@ -112,7 +113,7 @@ def build(W, voice, nosubs=False):
     SH = mcam('SECOND HOOK O5 + O2 + X5 + O1', [('sts', [7.4, 8.0, 8.55])], ['O5', 'O2', 'X5', 'O1', 'X1'], c2=(0, 44, 34), safe=HIGH)
     STS = mcam('SCREEN THE SCREENER', [('sts', [8.55, 9.0, 9.4])], ['O5', 'O2', 'X5', 'X2'], c2=(0, 42, 30), safe=HIGH)
     CUT = mcam('CUT + window', [('sts', [9.3, 9.8, 10.2])], ['O5', 'O2', 'X5', 'O1', 'X1'], c2=(0, 44, 36), safe=HIGH)
-    LOB = mcam('LOB flight + catch', [('sts', [10.2, 10.6, 11.0])], ['O1', 'O5', 'X5', 'X3'], c2=(0, 44, 36), safe=HIGH)
+    LOB = mcam('LOB flight + catch', [('sts', [10.2, 10.6, 11.0])], ['O1', 'O5', 'X5'], c2=(0, 44, 36), safe=HIGH)  # X3 (far corner) left out: mobile size
     FINC = mcam('FINISH at the rim', [('sts', [11.0, 11.5, 12.0])], ['O5', 'X5', 'X3'], c2=(0, 40, 30), safe=FIN)
     REC = mcam('ENDING finish + celebration', [('sts', [11.4, 12.4, 13.5])], ['O5', 'X5', 'X3', 'O2'], c2=(0, 42, 34), safe=(0.04, 0.10, 0.25, 0.24))
 
@@ -189,7 +190,7 @@ def build(W, voice, nosubs=False):
           [o5(0.0, d), pass_win('O1', 'O5', ['X5', 'X1', 'X2'], MK['catch5'], 0.0, lt(MK['catch5']), dst_t=MK['catch5']),
            pdash('O1', 'O5', MK['lob'], MK['catch5'], 0.0, d), trail(0.0, d), droute('X3', MK['lob'], 11.05, 0.0, d, WHITE, 0.8, 0.07)],
           [title(['BEFORE THE', 'HELP ARRIVES'], [1], 0.0, d, TY, 96, noOut=True), role('CUTTER', 0.0, d)], lo=0.3,
-          req=req(d, ['O1', 'O5', 'X3']))
+          req=req(d, ['O1', 'O5', 'X5']))
     # ---- 08 FINISH at the rim (layup: the reference resolution does not prove a dunk), defenders contest
     d = dur['s8']; rm8 = [[0, 11.05], [d, 12.25]]
     lt = lambda pt: r3(inv(rm8, pt))
@@ -215,6 +216,7 @@ def build(W, voice, nosubs=False):
           'pass', 'help', 'finishes', 'screener.']
     props = episode('e2a-box-screen-the-screener-v2', 'BOX SCREEN THE SCREENER V2', voice, W, sub_groups3(W), E.shots, t_end, hide, kw,
                     plays=['sts'])
+    props['episode']['pinV2'] = True                     # label collision avoidance (Transformation labels on O5)
     props['episode']['words'][4]['text'] = 'screener!'     # the script's punctuation (STT writes a full stop)
     if nosubs:
         props['episode']['noSubtitles'] = True
