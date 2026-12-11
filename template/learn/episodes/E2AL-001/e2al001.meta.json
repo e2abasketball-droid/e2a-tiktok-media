@@ -1,35 +1,35 @@
 {
- "duration": 308.608,
+ "duration": 308.525,
  "cuts": {
   "ch1": 14.74,
   "c1m": 36.09,
-  "c1g": 59.409,
-  "ch2": 67.219,
-  "c2b": 85.759,
-  "ch3": 94.079,
-  "c3g": 107.823,
-  "ch4": 129.334,
-  "r1": 141.303,
-  "r2": 148.698,
-  "r3": 156.845,
-  "recap4": 163.245,
-  "ch5": 170.195,
-  "c5g": 182.045,
-  "c5s": 188.845,
-  "c5o": 197.362,
-  "c5d": 207.358,
-  "ch6": 215.228,
-  "c6-a-shoot": 221.338,
-  "c6-end": 244.588,
-  "c6-b-drive": 224.378,
-  "c6-c-highpost": 228.318,
-  "c6-d-short": 231.978,
-  "c6-e-reverse": 235.798,
-  "c6-f-skip": 240.698,
-  "ch7": 250.868,
-  "replay": 262.318,
-  "summary": 287.798,
-  "outro": 301.778
+  "c1g": 59.374,
+  "ch2": 67.184,
+  "c2b": 85.724,
+  "ch3": 94.044,
+  "c3g": 107.817,
+  "ch4": 129.301,
+  "r1": 141.202,
+  "r2": 148.607,
+  "r3": 156.754,
+  "recap4": 163.154,
+  "ch5": 170.104,
+  "c5g": 181.954,
+  "c5s": 188.754,
+  "c5o": 197.279,
+  "c5d": 207.275,
+  "ch6": 215.145,
+  "c6-a-shoot": 221.255,
+  "c6-end": 244.505,
+  "c6-b-drive": 224.295,
+  "c6-c-highpost": 228.235,
+  "c6-d-short": 231.895,
+  "c6-e-reverse": 235.715,
+  "c6-f-skip": 240.615,
+  "ch7": 250.785,
+  "replay": 262.235,
+  "summary": 287.715,
+  "outro": 301.695
  },
  "chapters": [
   {
@@ -45,37 +45,37 @@
   {
    "n": 2,
    "title": "Identifying the weak spots",
-   "start": 67.219
+   "start": 67.184
   },
   {
    "n": 3,
    "title": "Offensive spacing",
-   "start": 94.079
+   "start": 94.044
   },
   {
    "n": 4,
    "title": "High post & short corner",
-   "start": 129.334
+   "start": 129.301
   },
   {
    "n": 5,
    "title": "Ball reversal & overloading",
-   "start": 170.195
+   "start": 170.104
   },
   {
    "n": 6,
    "title": "Reading the defense",
-   "start": 215.228
+   "start": 215.145
   },
   {
    "n": 7,
    "title": "A complete possession",
-   "start": 250.868
+   "start": 250.785
   },
   {
    "n": 8,
    "title": "Summary",
-   "start": 287.798
+   "start": 287.715
   }
  ],
  "speeds": {

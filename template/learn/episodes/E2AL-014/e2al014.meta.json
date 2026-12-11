@@ -1,5 +1,5 @@
 {
- "duration": 384.494,
+ "duration": 384.41,
  "cuts": {
   "ch1": 0.0,
   "c1b": 12.042,
@@ -10,39 +10,39 @@
   "ch3": 55.642,
   "c3good": 59.162,
   "c3threats": 73.952,
-  "ch4": 80.843,
-  "c4step": 89.873,
-  "c4hp": 97.173,
-  "c4move": 101.582,
-  "ch5": 108.475,
-  "c5rim": 118.192,
-  "c5wing": 128.385,
-  "ch6": 138.815,
-  "c6run": 145.005,
-  "c6sc": 153.725,
-  "c6dump": 163.845,
-  "c6kick": 167.485,
-  "ch7": 170.96,
-  "c7reads": 180.521,
-  "c7pinch": 189.091,
-  "c7shoot": 193.851,
-  "c7deny": 199.155,
-  "ch8": 206.531,
-  "c8skip": 214.801,
-  "c8run": 224.881,
-  "ch9": 234.404,
-  "c9ctrap": 237.104,
-  "c9escape": 245.974,
-  "c9closed": 253.374,
-  "c9outlets": 261.334,
-  "ch10": 273.174,
-  "c10out": 279.791,
-  "c10close": 288.284,
-  "c10short": 296.694,
-  "c10extra": 300.734,
-  "ch11": 305.014,
-  "ch12": 364.344,
-  "outro": 381.294
+  "ch4": 80.827,
+  "c4step": 89.857,
+  "c4hp": 97.157,
+  "c4move": 101.531,
+  "ch5": 108.44,
+  "c5rim": 118.137,
+  "c5wing": 128.31,
+  "ch6": 138.715,
+  "c6run": 144.905,
+  "c6sc": 153.625,
+  "c6dump": 163.745,
+  "c6kick": 167.385,
+  "ch7": 170.889,
+  "c7reads": 180.386,
+  "c7pinch": 188.956,
+  "c7shoot": 193.716,
+  "c7deny": 199.02,
+  "ch8": 206.396,
+  "c8skip": 214.666,
+  "c8run": 224.746,
+  "ch9": 234.34,
+  "c9ctrap": 237.04,
+  "c9escape": 245.89,
+  "c9closed": 253.29,
+  "c9outlets": 261.25,
+  "ch10": 273.09,
+  "c10out": 279.707,
+  "c10close": 288.2,
+  "c10short": 296.61,
+  "c10extra": 300.65,
+  "ch11": 304.93,
+  "ch12": 364.26,
+  "outro": 381.21
  },
  "chapters": [
   {
@@ -63,47 +63,47 @@
   {
    "n": 4,
    "title": "The two-guard front",
-   "start": 80.843
+   "start": 80.827
   },
   {
    "n": 5,
    "title": "Attacking the corners",
-   "start": 108.475
+   "start": 108.44
   },
   {
    "n": 6,
    "title": "Baseline movement & short corner",
-   "start": 138.815
+   "start": 138.715
   },
   {
    "n": 7,
    "title": "Using the high post",
-   "start": 170.96
+   "start": 170.889
   },
   {
    "n": 8,
    "title": "Skip passes & ball reversal",
-   "start": 206.531
+   "start": 206.396
   },
   {
    "n": 9,
    "title": "Escaping traps",
-   "start": 234.404
+   "start": 234.34
   },
   {
    "n": 10,
    "title": "Attacking numerical advantages",
-   "start": 273.174
+   "start": 273.09
   },
   {
    "n": 11,
    "title": "Common mistakes",
-   "start": 305.014
+   "start": 304.93
   },
   {
    "n": 12,
    "title": "Key takeaways",
-   "start": 364.344
+   "start": 364.26
   }
  ],
  "speeds": {

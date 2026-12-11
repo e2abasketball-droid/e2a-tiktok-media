@@ -3,7 +3,7 @@
  "reference_db": -19.09,
  "voice_in": {
   "I": -24.7,
-  "LRA": 7.2,
+  "LRA": 7.4,
   "TP": -5.5
  },
  "voice_out": {
@@ -88,7 +88,7 @@
    "text": "One chaser struggles to guard two guards. Whichever guard he takes, the other one has space.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.05,
+   "level_in_db": -19.06,
    "gain_db": 0.0,
    "level_out_rel_db": 0.01
   },
@@ -112,9 +112,9 @@
    "text": "The corner is the hardest pass for this zone to guard. In most versions, the baseline defender runs out to take it.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.07,
+   "level_in_db": -19.05,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.02
+   "level_out_rel_db": 0.03
   },
   {
    "text": "When he does, the rim is empty behind him. The middle defender has to drop, and the high post opens.",
@@ -122,7 +122,7 @@
    "target_off": 0.0,
    "level_in_db": -19.63,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.67
+   "level_out_rel_db": -0.66
   },
   {
    "text": "Other versions send the wing defender to the corner. Then the wing and the short corner open up. Read who comes, and pass behind him.",
@@ -160,9 +160,9 @@
    "text": "The high post is the middle of the zone. One catch there, and the defense has to decide: step up, pinch, or collapse.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.69,
+   "level_in_db": -19.67,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.77
+   "level_out_rel_db": -0.74
   },
   {
    "text": "Catch, pivot, face the rim. If the baseline defender steps up, pass behind him. If a wing pinches, hit the open shooter. If nobody comes, shoot or attack.",
@@ -216,9 +216,9 @@
    "text": "Before it closes, move the ball early, or use a retreat dribble to make space and change the angle. Once it closes, stop, keep the ball high, pivot away from the pressure, and find the outlet.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.79,
+   "level_in_db": -18.78,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.24
+   "level_out_rel_db": 0.25
   },
   {
    "text": "Every trap leaves space behind it: the guard behind it, the high post, or the short corner. Have all three outlets in place before the trap arrives.",
@@ -256,7 +256,7 @@
    "text": "Dribbling into traps. Pass before the trap arrives.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -21.38,
+   "level_in_db": -21.39,
    "gain_db": 0.79,
    "level_out_rel_db": -1.77
   },
@@ -272,7 +272,7 @@
    "text": "Slow ball movement. Holding the ball lets the zone recover. Catch, look, pass.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -21.82,
+   "level_in_db": -21.83,
    "gain_db": 1.23,
    "level_out_rel_db": -1.74
   },
@@ -306,12 +306,12 @@
    "target_off": 0.0,
    "level_in_db": -19.03,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.06
+   "level_out_rel_db": 0.05
   }
  ],
  "mix": {
   "I": -14.6,
-  "LRA": 7.7,
+  "LRA": 7.8,
   "TP": -1.5
  }
 }

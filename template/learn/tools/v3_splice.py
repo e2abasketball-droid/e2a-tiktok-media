@@ -39,6 +39,48 @@ def quietest(x, a, b, win=0.02):
     return (i0 + int(np.argmin(e)) + n // 2) / SR
 
 
+def silent_edge(x, a, b, before=True, thr_db=-55.0, run=0.04, win=0.01):
+    """Patch-take alignment after a [tag] can be late or early by a few hundred ms (11 Dec: 004 'Chapter seven' lost
+    'Chap'). Find the real silence next to the line: the LAST silent run (>= run s below thr_db) in [a, b] when
+    before=True (gap before the first word), the FIRST one when before=False. Returns its quietest point or None."""
+    i0, i1, n = max(0, int(a * SR)), min(len(x), int(b * SR)), int(win * SR)
+    if i1 - i0 < 2 * n:
+        return None
+    fr = x[i0:i1][:(i1 - i0) // n * n].reshape(-1, n)
+    db = 20 * np.log10(np.sqrt(np.mean(fr ** 2, axis=1)) + 1e-9)
+    sil = db < thr_db
+    k, runs, st = 0, [], None
+    for k, v in enumerate(sil):
+        if v and st is None:
+            st = k
+        if not v and st is not None:
+            runs.append((st, k)); st = None
+    if st is not None:
+        runs.append((st, len(sil)))
+    runs = [r for r in runs if (r[1] - r[0]) * win >= run]
+    if not runs:
+        return None
+    r0, r1 = runs[-1] if before else runs[0]
+    lo = max(r0, r1 - 8) if before else r0
+    hi = r1 if before else min(r1, r0 + 8)
+    j = (lo + hi - 1) // 2
+    return (i0 + j * n + n // 2) / SR
+
+
+def quiet_mid(x, a, b, win=0.02, tol_db=3.0):
+    """Like quietest(), but among the windows within tol_db of the quietest one, take the one nearest the middle of
+    [a, b], so a cut in a long silence does not sit on the attack of the next word (11 Dec: 014 'When')."""
+    i0, i1, n = max(0, int(a * SR)), min(len(x), int(b * SR)), int(win * SR)
+    if i1 - i0 <= n:
+        return (a + b) / 2
+    e = np.convolve(x[i0:i1] ** 2, np.ones(n), 'valid') + 1e-12
+    db = 10 * np.log10(e)
+    ok = np.where(db <= db.min() + tol_db)[0]
+    mid = (len(e) - 1) / 2
+    k = ok[np.argmin(np.abs(ok - mid))]
+    return (i0 + int(k) + n // 2) / SR
+
+
 def active_rms(y):
     n = int(0.05 * SR)
     if len(y) < n:
@@ -105,8 +147,20 @@ def main():
         lo = PL[j - 1][-1]['e'] if j else 0.0
         hi = PL[j + 1][0]['s'] if j + 1 < len(PL) else len(px) / SR
         s0, e0 = seg[0]['s'], seg[-1]['e']
-        pcut_a.append(quietest(px, max(lo, s0 - 0.25), max(s0 - 0.01, lo + 0.005)) if s0 - lo > 0.02 else s0 - 0.005)
-        pcut_b.append(quietest(px, min(e0 + 0.02, hi - 0.01), min(hi, e0 + 0.35)) if hi - e0 > 0.04 else e0 + 0.01)
+        ca = quiet_mid(px, max(lo, s0 - 0.25), max(s0 - 0.01, lo + 0.005)) if s0 - lo > 0.02 else s0 - 0.005
+        cb = quiet_mid(px, min(e0 + 0.02, hi - 0.01), min(hi, e0 + 0.35)) if hi - e0 > 0.04 else e0 + 0.01
+        # never cut inside speech: move the cut to the real silence when the word alignment is off
+        sa = silent_edge(px, max(lo - 0.6, 0.0), s0 + 0.05, before=True)
+        if sa is not None and sa < ca + 0.01:
+            ca = sa
+        sb = silent_edge(px, e0 - 0.05, min(hi + 0.6, len(px) / SR), before=False)
+        if sb is not None and sb > cb - 0.01:
+            cb = sb
+        pcut_a.append(ca)
+        pcut_b.append(cb)
+    for j in range(len(PL) - 1):          # neighbouring patch lines share one gap: never take audio of the next line
+        if pcut_b[j] > pcut_a[j + 1]:
+            pcut_b[j] = pcut_a[j + 1]
     pad = np.zeros(int(0.30 * SR), np.float32)
     fade = int(0.012 * SR)
     parts, words, rep, t, j = [], [], [], 0.0, 0

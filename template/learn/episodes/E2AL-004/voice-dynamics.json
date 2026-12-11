@@ -88,7 +88,7 @@
    "text": "But drop gives up space. A shooter pulls up in front of the big. Floaters live there too.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -20.1,
+   "level_in_db": -20.09,
    "gain_db": 0.0,
    "level_out_rel_db": -0.21
   },
@@ -144,7 +144,7 @@
    "text": "But if the recovery is late, one quick pass behind the hedge finds the roller. Short rolls and slips attack the same weakness.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.71,
+   "level_in_db": -18.7,
    "gain_db": 0.0,
    "level_out_rel_db": 1.17
   },
@@ -186,7 +186,7 @@
    "target_off": 0.0,
    "level_in_db": -22.74,
    "gain_db": 1.39,
-   "level_out_rel_db": -1.85
+   "level_out_rel_db": -1.84
   },
   {
    "text": "The call comes before the screen. The screener's defender steps up flat and takes the ball. The ball handler's defender stays attached to the roller.",
@@ -272,9 +272,9 @@
    "text": "Chapter six. Ice coverage.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -21.75,
-   "gain_db": 0.4,
-   "level_out_rel_db": -1.93
+   "level_in_db": -21.73,
+   "gain_db": 0.39,
+   "level_out_rel_db": -1.94
   },
   {
    "text": "Ice is for side pick and rolls. Before the screen arrives, the ball handler's defender jumps to the top side, and takes away the middle.",
@@ -352,7 +352,7 @@
    "text": "A versatile lineup: switch. Protect the weakest defender.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -21.41,
+   "level_in_db": -21.4,
    "gain_db": 0.06,
    "level_out_rel_db": -1.49
   },
@@ -376,7 +376,7 @@
    "text": "Starting points, not rules.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -22.1,
+   "level_in_db": -22.09,
    "gain_db": 0.75,
    "level_out_rel_db": -1.64
   },
@@ -424,7 +424,7 @@
    "text": "An overcommitted hedge. Show, then recover.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -21.98,
+   "level_in_db": -21.99,
    "gain_db": 0.64,
    "level_out_rel_db": -1.54
   },
@@ -464,9 +464,9 @@
    "text": "Chapter ten. Final summary.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.98,
+   "level_in_db": -19.97,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.3
+   "level_out_rel_db": -0.29
   },
   {
    "text": "Drop protects the rim. At the level and hedge disrupt, and recover. Switch keeps the pressure. Blitz forces the ball out. Ice keeps it out of the middle.",
@@ -480,13 +480,13 @@
    "text": "Communicate early. Hold your position. Defend as five. Know the personnel, and adapt. More than a game.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.97,
+   "level_in_db": -18.96,
    "gain_db": 0.0,
    "level_out_rel_db": 0.92
   }
  ],
  "mix": {
-  "I": -14.7,
+  "I": -14.6,
   "LRA": 4.7,
   "TP": -1.5
  }

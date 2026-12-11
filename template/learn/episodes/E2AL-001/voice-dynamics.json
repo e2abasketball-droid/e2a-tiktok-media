@@ -8,7 +8,7 @@
  },
  "voice_out": {
   "I": -16.3,
-  "LRA": 4.0,
+  "LRA": 3.9,
   "TP": -2.0
  },
  "lines": [
@@ -114,7 +114,7 @@
    "target_off": 0.0,
    "level_in_db": -19.23,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.41
+   "level_out_rel_db": 0.42
   },
   {
    "text": "Now, one guard splits the top, two wings sit in the gaps, one player at the high post, and one in the short corner. Each attacker stands between two defenders' areas, so the zone has to decide who takes him, and the passer has more than one option.",
@@ -144,9 +144,9 @@
    "text": "Ball to the wing. Four flashes to the free-throw line, catches with two hands, and pivots to face the basket.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.16,
+   "level_in_db": -19.36,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.59
+   "level_out_rel_db": 0.39
   },
   {
    "text": "Read one.",
@@ -176,9 +176,9 @@
    "text": "The middle defender steps up, and leaves the space behind him. Four finds five, cutting from the short corner.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.49,
+   "level_in_db": -19.48,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.22
+   "level_out_rel_db": 0.23
   },
   {
    "text": "Read three.",
@@ -202,13 +202,13 @@
    "target_off": 0.0,
    "level_in_db": -20.23,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.54
+   "level_out_rel_db": -0.53
   },
   {
    "text": "Chapter five. Ball reversal and overloading.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.32,
+   "level_in_db": -19.31,
    "gain_db": 0.0,
    "level_out_rel_db": 0.24
   },
@@ -290,7 +290,7 @@
    "target_off": 0.0,
    "level_in_db": -19.8,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.21
+   "level_out_rel_db": -0.22
   },
   {
    "text": "The zone overplays this side. Reverse the ball.",

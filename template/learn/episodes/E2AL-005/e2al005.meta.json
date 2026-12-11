@@ -1,18 +1,18 @@
 {
- "duration": 414.945,
+ "duration": 414.884,
  "cuts": {
   "ch1": 11.714,
   "ch2": 42.314,
   "ch3": 80.304,
-  "ch4": 113.141,
-  "ch5": 141.391,
-  "ch6": 170.754,
-  "ch7": 234.728,
-  "ch8": 269.695,
-  "ch9": 340.245,
-  "ch10": 360.415,
-  "summary": 397.475,
-  "outro": 407.815
+  "ch4": 112.937,
+  "ch5": 141.187,
+  "ch6": 170.698,
+  "ch7": 234.632,
+  "ch8": 269.634,
+  "ch9": 340.184,
+  "ch10": 360.354,
+  "summary": 397.414,
+  "outro": 407.754
  },
  "chapters": [
   {
@@ -38,37 +38,37 @@
   {
    "n": 4,
    "title": "The first trap",
-   "start": 113.141
+   "start": 112.937
   },
   {
    "n": 5,
    "title": "Trapping areas",
-   "start": 141.391
+   "start": 141.187
   },
   {
    "n": 6,
    "title": "Rotations",
-   "start": 170.754
+   "start": 170.698
   },
   {
    "n": 7,
    "title": "When the press is broken",
-   "start": 234.728
+   "start": 234.632
   },
   {
    "n": 8,
    "title": "Common mistakes",
-   "start": 269.695
+   "start": 269.634
   },
   {
    "n": 9,
    "title": "When to use it",
-   "start": 340.245
+   "start": 340.184
   },
   {
    "n": 10,
    "title": "Game possessions and summary",
-   "start": 360.415
+   "start": 360.354
   }
  ],
  "speeds": {
@@ -109,11 +109,11 @@
   ],
   "03-deny": [
    0.26,
-   0.88
+   0.89
   ],
   "03-wrong": [
    0.37,
-   0.35
+   0.36
   ],
   "03-why": [
    0.27
@@ -135,7 +135,7 @@
   ],
   "05-fiba": [
    0.74,
-   0.22
+   0.23
   ],
   "05-read": [
    0.4

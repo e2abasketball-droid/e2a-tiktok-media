@@ -1,19 +1,19 @@
 {
- "duration": 374.887,
+ "duration": 374.868,
  "cuts": {
   "ch1": 0.0,
-  "ch2": 48.376,
-  "ch3": 78.196,
-  "ch4": 103.403,
-  "ch5": 135.649,
-  "ch6": 167.062,
-  "ch7": 211.282,
-  "ch8": 236.622,
-  "ch9": 262.067,
-  "ch10": 304.187,
-  "ch11": 326.247,
-  "sum": 359.835,
-  "outro": 370.007
+  "ch2": 48.325,
+  "ch3": 78.145,
+  "ch4": 103.352,
+  "ch5": 135.598,
+  "ch6": 166.973,
+  "ch7": 211.193,
+  "ch8": 236.533,
+  "ch9": 262.048,
+  "ch10": 304.168,
+  "ch11": 326.228,
+  "sum": 359.816,
+  "outro": 369.988
  },
  "chapters": [
   {
@@ -29,52 +29,52 @@
   {
    "n": 2,
    "title": "Individual Defensive Responsibilities",
-   "start": 48.376
+   "start": 48.325
   },
   {
    "n": 3,
    "title": "Controlling the First Line",
-   "start": 78.196
+   "start": 78.145
   },
   {
    "n": 4,
    "title": "The Sideline Trap",
-   "start": 103.403
+   "start": 103.352
   },
   {
    "n": 5,
    "title": "Rotations Behind the Trap",
-   "start": 135.649
+   "start": 135.598
   },
   {
    "n": 6,
    "title": "Reacting to Offensive Solutions",
-   "start": 167.062
+   "start": 166.973
   },
   {
    "n": 7,
    "title": "Selective Trapping vs Constant Pressure",
-   "start": 211.282
+   "start": 211.193
   },
   {
    "n": 8,
    "title": "Transition Into Half-Court Defense",
-   "start": 236.622
+   "start": 236.533
   },
   {
    "n": 9,
    "title": "Common Mistakes",
-   "start": 262.067
+   "start": 262.048
   },
   {
    "n": 10,
    "title": "When to Use the 2-2-1 Press",
-   "start": 304.187
+   "start": 304.168
   },
   {
    "n": 11,
    "title": "Complete Game Situations",
-   "start": 326.247
+   "start": 326.228
   }
  ],
  "speeds": {
@@ -92,7 +92,7 @@
   ],
   "01-vs": [
    0.0,
-   0.32
+   0.33
   ],
   "02-front": [
    0.27,
@@ -207,7 +207,7 @@
    0.65
   ],
   "08-priority": [
-   0.38
+   0.37
   ],
   "08-zone": [
    0.26

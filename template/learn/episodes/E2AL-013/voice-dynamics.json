@@ -176,9 +176,9 @@
    "text": "Leave on the pass, so the trap closes as the ball arrives. A late trap gets split. If you cannot close it, or the outlets are open, contain instead.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.27,
+   "level_in_db": -19.25,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.12
+   "level_out_rel_db": -0.1
   },
   {
    "text": "On the wing, the chaser and the wing trap together.",

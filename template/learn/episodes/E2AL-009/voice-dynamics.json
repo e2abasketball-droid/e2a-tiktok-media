@@ -8,7 +8,7 @@
  },
  "voice_out": {
   "I": -16.3,
-  "LRA": 5.5,
+  "LRA": 5.6,
   "TP": -2.0
  },
  "lines": [
@@ -88,9 +88,9 @@
    "text": "Two passes away: help side, between your man and the middle of the floor. In this system, that means one foot in the paint; spacing and shooters can move it. The lowest one is the low man.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.0,
+   "level_in_db": -18.97,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.15
+   "level_out_rel_db": 0.18
   },
   {
    "text": "When the ball moves, all five move, while the pass is in the air.",
@@ -98,7 +98,7 @@
    "target_off": 0.0,
    "level_in_db": -18.0,
    "gain_db": 0.0,
-   "level_out_rel_db": 1.16
+   "level_out_rel_db": 1.17
   },
   {
    "text": "The ball handler beats his defender. The nearest helper sees it first.",
@@ -138,7 +138,7 @@
    "target_off": 0.0,
    "level_in_db": -18.07,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.92
+   "level_out_rel_db": 0.93
   },
   {
    "text": "The low man: the lowest weak-side defender, the last layer.",
@@ -160,7 +160,7 @@
    "text": "On a middle drive, he holds the rim, and meets the ball at the edge of the paint.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.74,
+   "level_in_db": -18.73,
    "gain_db": 0.0,
    "level_out_rel_db": 0.45
   },
@@ -256,9 +256,9 @@
    "text": "But if the drive beats the gap help and gets deep, the low man steps up and protects the rim, and the weak side rotates down behind him.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.3,
+   "level_in_db": -18.29,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.61
+   "level_out_rel_db": 0.63
   },
   {
    "text": "Now the kick-out goes to the weak side. The nearest defender closes out under control, and the next one takes the next pass.",
@@ -394,7 +394,7 @@
    "target_off": 0.0,
    "level_in_db": -19.18,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.15
+   "level_out_rel_db": -0.16
   },
   {
    "text": "An empty rim. There is always a low man.",
@@ -402,7 +402,7 @@
    "target_off": 0.0,
    "level_in_db": -19.15,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.07
+   "level_out_rel_db": 0.08
   },
   {
    "text": "Silence. Talk on every rotation.",
@@ -464,9 +464,9 @@
    "text": "Possession two.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.43,
+   "level_in_db": -19.44,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.49
+   "level_out_rel_db": -0.51
   },
   {
    "text": "A baseline drive. The low man meets it, and the defense X-outs. Both shooters covered.",
@@ -480,7 +480,7 @@
    "text": "Possession three.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.25,
+   "level_in_db": -19.28,
    "gain_db": 0.0,
    "level_out_rel_db": -0.09
   },
@@ -510,7 +510,7 @@
   }
  ],
  "mix": {
-  "I": -14.7,
+  "I": -14.6,
   "LRA": 8.1,
   "TP": -1.5
  }
