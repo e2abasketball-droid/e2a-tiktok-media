@@ -13,7 +13,7 @@ ls $W/c*.mp4 | sort | sed "s#^#file '#; s#\$#'#" > $W/list.txt
 ffmpeg -v error -y -f concat -safe 0 -i $W/list.txt -c copy $W/video.mp4
 ffmpeg -v error -y -i $W/video.mp4 -i $A -map 0:v -map 1:a -c copy -shortest -movflags +faststart $OUT
 ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height,r_frame_rate,nb_frames,duration -of json $OUT > $Q/probe.json
-ffmpeg -hide_banner -i $OUT -af ebur128=peak=true -f null - 2>&1 | grep -A12 Summary > $Q/loudness.txt
+ffmpeg -hide_banner -i $OUT -af ebur128=peak=true -f null - 2>&1 | grep -A16 Summary > $Q/loudness.txt
 ffmpeg -hide_banner -i $OUT -vf blackdetect=d=0.2:pix_th=0.08 -an -f null - 2>&1 | grep blackdetect > $Q/blackdetect.txt || true
 ffmpeg -hide_banner -i $OUT -vf freezedetect=n=0.001:d=6 -an -f null - 2>&1 | grep freeze > $Q/freezedetect.txt || true
 ffmpeg -hide_banner -i $OUT -af silencedetect=n=-45dB:d=1.5 -vn -f null - 2>&1 | grep silence_ > $Q/silencedetect.txt || true
