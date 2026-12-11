@@ -175,9 +175,10 @@ def build(words, voice, music=None):
     clip('00-intro', t0, t1, 'drop-good', [(t0, 0.0)], [key(0, CAM_INTRO), key(W(0, 'Drop') - 0.3, CAM_PANEL), key(t1, push(CAM_PANEL, 0.97), 'linear')],
          markers(W(0, 'Drop') - 0.5, t1))
     item('intro', 0, W(0, 'Drop') - 0.1, kicker='E2A LEARN  ·  DEFENSE  ·  MAN-TO-MAN DEFENSE', title=['PICK AND ROLL', 'DEFENSIVE COVERAGES'],
-         sub='A coaching masterclass: drop, hedge, switch, blitz and ICE.', code='E2AL-004')
-    item('point', W(0, 'Drop') + 0.05, t1 + 0.2, heading='Five coverages', items=[
-        {'text': 'Drop', 'at': r3(W(0, 'Drop'))}, {'text': 'Hedge', 'at': r3(W(0, 'hedge'))}, {'text': 'Switch', 'at': r3(W(0, 'switch'))},
+         sub='A coaching masterclass: drop, hedge, at the level, switch, blitz and ICE.', code='E2AL-004')
+    item('point', W(0, 'Drop') + 0.05, t1 + 0.2, heading='The coverages', items=[
+        {'text': 'Drop', 'at': r3(W(0, 'Drop'))}, {'text': 'Hedge', 'at': r3(W(0, 'hedge'))},
+        {'text': 'At the level', 'at': r3(W(0, 'at'))}, {'text': 'Switch', 'at': r3(W(0, 'switch'))},
         {'text': 'Blitz', 'at': r3(W(0, 'blitz'))}, {'text': 'ICE', 'at': r3(W(0, 'Ice'))},
         {'text': 'How · why · what it gives up', 'at': r3(W(0, 'how')), 'tone': 'white'}])
 
