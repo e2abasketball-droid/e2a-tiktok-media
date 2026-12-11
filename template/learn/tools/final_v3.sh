@@ -11,7 +11,7 @@ A=public/e2al$E/mix.final.m4a
 mkdir -p $Q
 ls $W/c*.mp4 | sort | sed "s#^#file '#; s#\$#'#" > $W/list.txt
 ffmpeg -v error -y -f concat -safe 0 -i $W/list.txt -c copy $W/video.mp4
-ffmpeg -v error -y -i $W/video.mp4 -i $A -map 0:v -map 1:a -c copy -shortest -movflags +faststart $OUT
+ffmpeg -v error -y -i $W/video.mp4 -i $A -map 0:v -map 1:a -c copy -movflags +faststart $OUT
 ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height,r_frame_rate,nb_frames,duration -of json $OUT > $Q/probe.json
 ffmpeg -hide_banner -i $OUT -af ebur128=peak=true -f null - 2>&1 | grep -A16 Summary > $Q/loudness.txt
 ffmpeg -hide_banner -i $OUT -vf blackdetect=d=0.2:pix_th=0.08 -an -f null - 2>&1 | grep blackdetect > $Q/blackdetect.txt || true
