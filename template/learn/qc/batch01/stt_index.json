@@ -1,0 +1,408 @@
+[
+ {
+  "ep": "001",
+  "id": "L5",
+  "offset": 0.0,
+  "len": 17.24,
+  "expected": "This is a common version; coaches adjust the details. Ball to the wing: the nearest top defender closes out, the other drops toward the free-throw line, the middle defender slides to the ball-side block, and the weak-side low defender protects the rim."
+ },
+ {
+  "ep": "001",
+  "id": "L13",
+  "offset": 17.24,
+  "len": 16.84,
+  "expected": "Now, one guard splits the top, two wings sit in the gaps, one player at the high post, and one in the short corner. Each attacker stands between two defenders' areas, so the zone has to decide who takes him, and the passer has more than one option."
+ },
+ {
+  "ep": "001",
+  "id": "L16",
+  "offset": 34.08,
+  "len": 8.2,
+  "expected": "Ball to the wing. Four flashes to the free-throw line, catches with two hands, and pivots to face the basket."
+ },
+ {
+  "ep": "001",
+  "id": "L18",
+  "offset": 42.28,
+  "len": 6.44,
+  "expected": "Nobody steps up. Four is already square to the rim, and shoots."
+ },
+ {
+  "ep": "001",
+  "id": "L28",
+  "offset": 48.72,
+  "len": 11.56,
+  "expected": "An overload puts three attackers against two defenders on one side. Move the ball quickly, and the two defenders struggle to cover all three."
+ },
+ {
+  "ep": "001",
+  "id": "TAIL",
+  "offset": 60.28,
+  "len": 11.2,
+  "expected": null
+ },
+ {
+  "ep": "002",
+  "id": "L26",
+  "offset": 71.48,
+  "len": 17.4,
+  "expected": "See the ball and your area. Close out under control: tight with a high hand on a shooter, a step back on a driver, balanced on a player who does both. Protect the gaps. Never collapse without a reason. Recover fast."
+ },
+ {
+  "ep": "002",
+  "id": "L29",
+  "offset": 88.88,
+  "len": 14.377,
+  "expected": "Find the nearest attacker in your area, make contact, and box out. Read the shot: a long miss from the side often comes off on the weak side, so protect it. The top defenders take the long rebounds."
+ },
+ {
+  "ep": "002",
+  "id": "L33",
+  "offset": 103.257,
+  "len": 11.64,
+  "expected": "Two defenders on the same player, by accident. Unless it is a called trap, one takes the ball, and one holds the area."
+ },
+ {
+  "ep": "002",
+  "id": "L34",
+  "offset": 114.897,
+  "len": 11.52,
+  "expected": "An empty high post. The middle defender owns it. With the ball on the wing, the weak-side top defender drops in to help."
+ },
+ {
+  "ep": "002",
+  "id": "L36",
+  "offset": 126.417,
+  "len": 8.25,
+  "expected": "Flying at a shooter. Close out under control, with a high hand."
+ },
+ {
+  "ep": "002",
+  "id": "TAIL",
+  "offset": 134.667,
+  "len": 11.2,
+  "expected": null
+ },
+ {
+  "ep": "004",
+  "id": "L0",
+  "offset": 145.867,
+  "len": 12.4,
+  "expected": "Pick and roll defensive coverages. Drop, hedge, at the level, switch, blitz and Ice: how each works, why a coach chooses it, and what it gives up."
+ },
+ {
+  "ep": "004",
+  "id": "L11",
+  "offset": 158.267,
+  "len": 15.32,
+  "expected": "Two separate decisions. The big's depth: deeper against a non-shooter, higher against a shooter. And the guard's path: over the top against a shooter, or under the screen against a player who will not shoot."
+ },
+ {
+  "ep": "004",
+  "id": "L12",
+  "offset": 173.587,
+  "len": 4.92,
+  "expected": "Chapter three. Hedge coverage, and at the level."
+ },
+ {
+  "ep": "004",
+  "id": "L13",
+  "offset": 178.507,
+  "len": 9.48,
+  "expected": "The screener's defender jumps out above the screen, and uses his body and angle to force the ball handler wide, away from the basket."
+ },
+ {
+  "ep": "004",
+  "id": "L17",
+  "offset": 187.987,
+  "len": 10.28,
+  "expected": "At the level. The big steps up to the level of the screen, not above it. He shows his body, slows the ball, and stays close to the roller."
+ },
+ {
+  "ep": "004",
+  "id": "L18",
+  "offset": 198.267,
+  "len": 9.8,
+  "expected": "The ball handler's defender fights over the top, fast. As soon as he is back, the big retreats to the roller, and the low man tags."
+ },
+ {
+  "ep": "004",
+  "id": "L19",
+  "offset": 208.067,
+  "len": 9.92,
+  "expected": "It sits between drop and hedge: more pressure than drop, less risk than a hedge. Use it against a pull-up shooter, with a mobile big."
+ },
+ {
+  "ep": "004",
+  "id": "L20",
+  "offset": 217.987,
+  "len": 7.0,
+  "expected": "The price: if the guard is slow, the pocket pass and the short roll get behind the big."
+ },
+ {
+  "ep": "004",
+  "id": "L31",
+  "offset": 224.987,
+  "len": 12.085,
+  "expected": "Hedge versus blitz. The hedge stops the ball and goes back. The blitz stays, to force the ball out of his hands, and lives with four against three behind it."
+ },
+ {
+  "ep": "004",
+  "id": "L36",
+  "offset": 237.072,
+  "len": 4.263,
+  "expected": "Chapter seven. Comparing the coverages."
+ },
+ {
+  "ep": "004",
+  "id": "L37",
+  "offset": 241.335,
+  "len": 20.56,
+  "expected": "Drop protects the rim, with low ball pressure. At the level adds pressure, and stays close to the roller. Hedge adds more, then recovers. Switch keeps constant pressure, but accepts mismatches. Blitz brings maximum pressure, and the most rotations. Ice controls the direction of the ball."
+ },
+ {
+  "ep": "004",
+  "id": "L57",
+  "offset": 261.895,
+  "len": 13.68,
+  "expected": "Drop protects the rim. At the level and hedge disrupt, and recover. Switch keeps the pressure. Blitz forces the ball out. Ice keeps it out of the middle."
+ },
+ {
+  "ep": "004",
+  "id": "TAIL",
+  "offset": 275.575,
+  "len": 11.2,
+  "expected": null
+ },
+ {
+  "ep": "005",
+  "id": "L11",
+  "offset": 286.775,
+  "len": 13.92,
+  "expected": "The wrong version: the wing plays behind, the receiver catches in the middle and sees the whole floor. Now the press is in trouble: the defense must sprint back below the ball, and recover."
+ },
+ {
+  "ep": "005",
+  "id": "L17",
+  "offset": 300.695,
+  "len": 10.6,
+  "expected": "Once the offense controls the ball in its frontcourt, it cannot send it back and be the first to touch it in the backcourt. The half-court line becomes a defender."
+ },
+ {
+  "ep": "005",
+  "id": "L21",
+  "offset": 311.295,
+  "len": 14.52,
+  "expected": "Two: the pass up the sideline. D two chases, and if D four has the angle and D one covers the middle, they trap again near half court. If not, D four contains, and the press drops back."
+ },
+ {
+  "ep": "005",
+  "id": "L25",
+  "offset": 325.815,
+  "len": 11.44,
+  "expected": "Good offense can beat a good press. If the ball is stopped, or goes back, keep pressing. Once it is past the trap and moving forward, the press is over."
+ },
+ {
+  "ep": "005",
+  "id": "TAIL",
+  "offset": 337.255,
+  "len": 11.2,
+  "expected": null
+ },
+ {
+  "ep": "009",
+  "id": "L9",
+  "offset": 348.455,
+  "len": 13.56,
+  "expected": "Two passes away: help side, between your man and the middle of the floor. In this system, that means one foot in the paint; spacing and shooters can move it. The lowest one is the low man."
+ },
+ {
+  "ep": "009",
+  "id": "L26",
+  "offset": 362.015,
+  "len": 10.84,
+  "expected": "Five. Everyone rotates one player up. The beaten defender sprints to the top. In this system, the ball-side corner stays attached to his shooter."
+ },
+ {
+  "ep": "009",
+  "id": "L29",
+  "offset": 372.855,
+  "len": 8.6,
+  "expected": "On the kick-out, the helper recovers with a short closeout. If the help stopped the ball early, nobody else has to rotate."
+ },
+ {
+  "ep": "009",
+  "id": "L30",
+  "offset": 381.455,
+  "len": 9.36,
+  "expected": "But if the drive beats the gap help and gets deep, the low man steps up and protects the rim, and the weak side rotates down behind him."
+ },
+ {
+  "ep": "009",
+  "id": "L31",
+  "offset": 390.815,
+  "len": 8.52,
+  "expected": "Now the kick-out goes to the weak side. The nearest defender closes out under control, and the next one takes the next pass."
+ },
+ {
+  "ep": "009",
+  "id": "L32",
+  "offset": 399.335,
+  "len": 10.36,
+  "expected": "Baseline drives need the low man, and a rotation. Middle drives start with gap help and a recovery, and need a rotation once they get deep."
+ },
+ {
+  "ep": "009",
+  "id": "L42",
+  "offset": 409.695,
+  "len": 7.97,
+  "expected": "Under control, he takes away the easy shot and the straight-line drive. When he passes, jump to the ball."
+ },
+ {
+  "ep": "009",
+  "id": "TAIL",
+  "offset": 417.665,
+  "len": 11.2,
+  "expected": null
+ },
+ {
+  "ep": "010",
+  "id": "L3",
+  "offset": 428.865,
+  "len": 13.0,
+  "expected": "In the versions we teach, the diamond press attacks the inbound and traps the deep corner. The two-two-one lets the first pass in, traps nearer half court, and stays deeper."
+ },
+ {
+  "ep": "010",
+  "id": "L4",
+  "offset": 441.865,
+  "len": 7.84,
+  "expected": "Neither is safer by definition, and both can trap in other spots. They ask different questions."
+ },
+ {
+  "ep": "010",
+  "id": "L23",
+  "offset": 449.705,
+  "len": 9.64,
+  "expected": "The pass back is allowed. It goes away from the basket, but it can reverse the ball to the other side, so the whole press shifts with it."
+ },
+ {
+  "ep": "010",
+  "id": "L38",
+  "offset": 459.345,
+  "len": 12.84,
+  "expected": "Talk. In this example, we recover into a two-three zone: the front line becomes the top, the second line and D five the back three. Other teams recover to man-to-man."
+ },
+ {
+  "ep": "010",
+  "id": "TAIL",
+  "offset": 472.185,
+  "len": 11.2,
+  "expected": null
+ },
+ {
+  "ep": "013",
+  "id": "L20",
+  "offset": 483.385,
+  "len": 12.76,
+  "expected": "Leave on the pass, so the trap closes as the ball arrives. A late trap gets split. If you cannot close it, or the outlets are open, contain instead."
+ },
+ {
+  "ep": "013",
+  "id": "L34",
+  "offset": 496.145,
+  "len": 8.04,
+  "expected": "Move while the ball is in the air, not after the catch. Read the passer, and leave early."
+ },
+ {
+  "ep": "013",
+  "id": "L36",
+  "offset": 504.185,
+  "len": 13.64,
+  "expected": "On the shot, find the most dangerous rebounder near you, and make contact first. In this rotation, the baseline and the middle take the inside, and the weak-side wing crashes and boxes out."
+ },
+ {
+  "ep": "013",
+  "id": "L37",
+  "offset": 517.825,
+  "len": 4.37,
+  "expected": "The chaser usually takes the long rebound."
+ },
+ {
+  "ep": "013",
+  "id": "TAIL",
+  "offset": 522.195,
+  "len": 11.2,
+  "expected": null
+ },
+ {
+  "ep": "014",
+  "id": "L9",
+  "offset": 533.395,
+  "len": 7.68,
+  "expected": "One chaser struggles to guard two guards. Whichever guard he takes, the other one has space."
+ },
+ {
+  "ep": "014",
+  "id": "L10",
+  "offset": 541.075,
+  "len": 10.44,
+  "expected": "So a wing defender often steps up to help. That opens the gap behind him, and the pass to the wing or the high post."
+ },
+ {
+  "ep": "014",
+  "id": "L12",
+  "offset": 551.515,
+  "len": 8.493,
+  "expected": "The corner is the hardest pass for this zone to guard. In most versions, the baseline defender runs out to take it."
+ },
+ {
+  "ep": "014",
+  "id": "L13",
+  "offset": 560.008,
+  "len": 8.093,
+  "expected": "When he does, the rim is empty behind him. The middle defender has to drop, and the high post opens."
+ },
+ {
+  "ep": "014",
+  "id": "L14",
+  "offset": 568.101,
+  "len": 9.6,
+  "expected": "Other versions send the wing defender to the corner. Then the wing and the short corner open up. Read who comes, and pass behind him."
+ },
+ {
+  "ep": "014",
+  "id": "L18",
+  "offset": 577.701,
+  "len": 9.36,
+  "expected": "The high post is the middle of the zone. One catch there, and the defense has to decide: step up, pinch, or collapse."
+ },
+ {
+  "ep": "014",
+  "id": "L24",
+  "offset": 587.061,
+  "len": 11.36,
+  "expected": "This zone traps at the wing and in the corner. Staying calm is essential, but escaping a good trap also takes spacing, footwork, and ready outlets."
+ },
+ {
+  "ep": "014",
+  "id": "L25",
+  "offset": 598.421,
+  "len": 14.92,
+  "expected": "Before it closes, move the ball early, or use a retreat dribble to make space and change the angle. Once it closes, stop, keep the ball high, pivot away from the pressure, and find the outlet."
+ },
+ {
+  "ep": "014",
+  "id": "L26",
+  "offset": 613.341,
+  "len": 10.696,
+  "expected": "Every trap leaves space behind it: the guard behind it, the high post, or the short corner. Have all three outlets in place before the trap arrives."
+ },
+ {
+  "ep": "014",
+  "id": "TAIL",
+  "offset": 624.037,
+  "len": 11.2,
+  "expected": null
+ }
+]
