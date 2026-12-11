@@ -53,6 +53,12 @@ for tid, what, sel, _ in SUITE:
             first = v[0] if v else None
             st = 'PASS' if first and first['body_vs_target_deg'] <= first['limit'] else 'FAIL'
             hit = [(r[0], r[1], f"{first['pass']} {first['body_vs_target_deg']} deg (limit {first['limit']})" if first else r[2], st == 'PASS', '')]
+        lb = [r for r in rows if 'PASS_LOWER_BODY' in r[2]]
+        if lb and first:
+            bad = (not lb[0][3]) and any(x.get('pass') == first['pass'] for x in (lb[0][4] if isinstance(lb[0][4], list) else []))
+            hit.append(('ball_control', 'passing', f"lower body (hips/feet) of {first['pass']} " + ('OFF the target' if bad else 'to the target'), not bad, ''))
+            if bad:
+                st = 'FAIL'
     else:
         st = 'NOT_COVERED' if not hit else ('PASS' if all(r[3] for r in hit) else 'FAIL')
     out.append((tid, what, st, [f"{'ok' if r[3] else 'FAIL'}: {r[2][:90]}" for r in hit]))

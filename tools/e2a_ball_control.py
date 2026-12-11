@@ -17,8 +17,10 @@ Checks (Basketball Action Contracts, see produccion/E2A_BASKETBALL_ACTION_CONTRA
   PASS_ORIENTATION    at release, body heading vs direction to the catch point within the style's limit
                       (chest 35, bounce 40, overhead 50 deg; handoff 110 deg = side hand-off) and the body is already
                       within limit + 15 deg 0.20 s before the release (preparation, not a last-frame snap)
+  PASS_LOWER_BODY     (not hand-offs) the hips/feet travel facing (play.ts `facing`) within limit + 10 deg at t0-0.2/-0.1/t0:
+                      V2 cause of the 'backwards pass' look (upper body to the target, legs 58-63 deg off)
   PASS_FLIGHT         a pass leaves from the passer's hands: first flight frame within 0.6 m of the passer's centre
-  STATIONARY_HOLDER   (contract) holder displacement <= 0.15 m and speed <= 0.35 m/s from catch + settle to the transfer;
+  STATIONARY_HOLDER   (contract; AUTO for every hand-off giver who caught a pass) holder displacement <= 0.15 m and speed <= 0.35 m/s from catch + settle to the transfer;
                       he starts his next move only AFTER the transfer (speed < 0.5 m/s until t_transfer + 0.05)
 """
 import argparse, json, math
@@ -103,7 +105,7 @@ check('possession', 'DRIBBLE_CONTACT: a moving dribbler touches the floor at lea
 
 # PASS_ORIENTATION / PASS_FLIGHT
 LIM = {'chest': 35, 'bounce': 40, 'overhead': 50, 'handoff': 110}
-porient, pflight, plog = [], [], []
+porient, pflight, plog, pface = [], [], [], []
 for e in ev:
     if e['type'] != 'pass':
         continue
@@ -120,16 +122,31 @@ for e in ev:
                  'at_t0_minus_0.2': round(dp, 1), 'limit': lim})
     if d0 > lim or dp > lim + 15:
         porient.append(plog[-1])
+    if st != 'handoff':           # the LOWER BODY too: play.ts travel facing (hips/feet) must agree with the upper body
+        fz = [abs(math.degrees(wrap(fr(e['t0'] - k)['P'][e['from']][5] - ang))) for k in (0.2, 0.1, 0.0)]
+        plog[-1]['travel_facing_deg'] = [round(x) for x in fz]
+        if max(fz) > lim + 10:
+            pface.append(plog[-1])
     fl = next((f for f in F if f['t'] >= e['t0'] and f['fl']), None)
     if fl is not None:
         dd = math.dist(fl['B'][:2], fl['P'][e['from']][:2])
         if dd > 0.6:
             pflight.append({'pass': f"{e['from']}->{e['to']}", 'release_dist_m': round(dd, 2)})
 check('passing', 'PASS_ORIENTATION: body squared to the target at release and 0.2 s before (style limits)', not porient, porient or plog)
+check('passing', 'PASS_LOWER_BODY: hips/feet travel facing agrees with the target at t0-0.2 / -0.1 / t0 (no "passing backwards" look)', not pface, pface or 'ok')
 check('passing', 'PASS_FLIGHT: the ball leaves from the passer (first flight frame <= 0.6 m from his centre)', not pflight, pflight or 'ok')
 
 # STATIONARY_HOLDER contracts
 specs = list(a.stationary) + [f"{c['player']}:{c['from']}:{c['transfer']}" for c in P.get('contracts', {}).get('stationaryHolder', [])]
+# E2A DEFAULT (owner BSTS V3): a hand-off giver who RECEIVED the ball by a pass is a STATIONARY_HANDOFF_HOLDER (catch, set the
+# feet, wait, hand off; never walks or dribbles the ball to the hand-off spot). Opt out per play: contracts.autoStationary = false.
+if P.get('contracts', {}).get('autoStationary', True):
+    named = {x.split(':')[0] for x in specs}
+    for e in ev:
+        if e['type'] == 'pass' and e.get('style') == 'handoff' and e['from'] not in named:
+            prev = [q for q in ev if q['type'] == 'pass' and q.get('to') == e['from'] and q['t1'] <= e['t0']]
+            if prev:
+                specs.append(f"{e['from']}:{prev[-1]['t1']}:{e['t0']}"); named.add(e['from'])
 for sp_ in specs:
     pid, tc, tt = sp_.split(':'); tc, tt = tv(tc), tv(tt)
     settle = tc + 0.25

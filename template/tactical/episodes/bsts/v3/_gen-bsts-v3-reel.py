@@ -85,8 +85,9 @@ def cams():
     C['H3'] = mcam('HOOK 3 finish', [('sts', [11.0, 11.6, 12.2])], ['O5', 'X5'], c2=(0, 40, 28), safe=HIGH)
     C['BOX'] = mcam('BOX reveal', [('sts', [0.0, 0.8])], ['O1', 'O2', 'O3', 'O4', 'O5', 'X2', 'X3', 'X4', 'X5'], c2=(0, 46, 36), safe=TIGHT)
     C['SCR'] = mcam('TWO SCREENS (tight)', [('sts', [1.4, 2.3, 3.2])], ['O2', 'X4', 'O4', 'O5', 'X3', 'O3'], c2=(0, 46, 34), safe=TIGHT)
-    C['WING'] = mcam('PASS + stationary O4 + HANDOFF', [('sts', [3.7, 4.5, 5.3, 5.95])], ['O1', 'O4', 'X1'], c2=(0, 48, 28), safe=TIGHT)
-    C['EXIT'] = mcam('EXPLOSIVE EXIT + stop', [('sts', [6.0, 6.6, 7.2])], ['O1', 'X1', 'O4'], c2=(0, 46, 30), safe=TIGHT)
+    C['WING'] = mcam('PASS to the wing (O1 squared to O4)', [('sts', [3.75, 4.1, 4.55])], ['O1', 'O4'], extra=[], c2=(0, 46, 30), safe=TIGHT)
+    C['HO'] = mcam('HANDOFF close: hands, feet, ball', [('sts', [5.55, 5.85, 6.05])], ['O1', 'O4'], extra=[], c2=(0, 52, 22), safe=TIGHT)
+    C['EXIT'] = mcam('EXPLOSIVE EXIT + stop', [('sts', [6.0, 6.6, 7.2])], ['O1', 'X1'], extra=[], c2=(0, 46, 30), safe=TIGHT)
     C['SH'] = mcam('SECOND HOOK O5 + O2', [('sts', [7.6, 8.05, 8.5])], ['O5', 'O2', 'X5', 'O1'], c2=(0, 44, 32), safe=HIGH)
     C['STS'] = mcam('SCREEN THE SCREENER (moderate oblique)', [('sts', [8.5, 9.0, 9.5])], ['O5', 'O2', 'X5', 'X2'], c2=(-28, 50, 30), safe=HIGH)
     C['CUT'] = mcam('CUT', [('sts', [9.5, 10.0, 10.45])], ['O5', 'O2', 'X5', 'O1'], c2=(0, 44, 34), safe=HIGH)
@@ -140,7 +141,8 @@ def build(W, voice, nosubs=False, nographics=False):
     d = dur['s3']; p0 = 3.7; rm3 = [[0, p0], [d, r3(p0 + d)]]; lt = lambda pt: r3(inv(rm3, pt))
     sw = lt(MK['hoT1'] + 0.15)
     E.add('s3', '03 PASS -> O4 STATIONARY -> HANDOFF (hands/feet/ball) -> EXIT, real time', cuts['s3'], 'sts', rm3,
-          [key(0, C['WING']), key(sw, C['WING']), key(r3(sw + 0.6), C['EXIT']), key(d, C['EXIT'])],
+          [key(0, C['WING']), key(lt(MK['catch1'] + 0.25), C['WING']), key(lt(MK['hoT0'] - 0.75), C['HO']), key(sw, C['HO']),
+           key(r3(sw + 0.55), C['EXIT']), key(d, C['EXIT'])],
           G(pdash('O1', 'O4', MK['pass1'], MK['catch1'], 0.0, lt(MK['catch1'] + 0.3)),
             ring('O4', lt(MK['hoT0'] - 0.5), lt(MK['hoT1'] + 0.2), WHITE, False, 1.0),
             ring('O1', lt(MK['hoT0'] - 0.5), lt(MK['hoT1'] + 0.2), YEL, False, 1.0),
