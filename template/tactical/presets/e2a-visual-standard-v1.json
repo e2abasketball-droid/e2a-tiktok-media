@@ -19,5 +19,6 @@
  "rhythm": "Calm and clear, but always moving toward a conclusion. No silence longer than ~2.9 s, and any long beat must sit over a real payoff (a shot/finish) with a short on-screen chip, never dead air. Reuse the approved voice take and only insert silences between lines (scripts/tactical-voice.py, gapFill silence); regenerate voice only if strictly necessary.",
  "audio": "One calm voice + own minimal music bed (tools/audio/horns_minimal_bed.py or equivalent), ducked under the voice. Mix offline to -14 LUFS +/-1, peak <= -1 dBTP. No ball-bounce sound, squeaks or whooshes.",
  "brand": "Palette above; 2026 logo small in the last second.",
- "qa": "test-play.mts (claims per line), test-branches.mts when there are branches, qc-realism-v33.mts (ball-body 0), frame-fit.mts (0 flagged), ffprobe + loudness, a 12-frame contact sheet from the final MP4, and a phone-size preview review."
+ "qa": "test-play.mts (claims per line), test-branches.mts when there are branches, qc-realism-v33.mts (ball-body 0), frame-fit.mts (0 flagged), ffprobe + loudness, a 12-frame contact sheet from the final MP4, and a phone-size preview review.",
+ "subtitles": {"standard": "E2A Minimal White Subtitle Standard (owner 2026-12-11)", "doc": "produccion/E2A_SUBTITLE_STANDARD.md", "episode_key": "subtitleStyle", "default": "white", "legacy_opt_out": "legacy", "color": "#FAFAF7", "weight": 600, "font": "Inter", "background": null, "keyword_colors": false, "karaoke": false, "lines": "1-2", "y": 1290}
 }

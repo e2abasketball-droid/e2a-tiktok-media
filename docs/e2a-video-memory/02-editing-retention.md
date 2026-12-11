@@ -51,7 +51,7 @@ Evolutions since: PCD opening sheet (20 Nov), HORNS V2 look (23 Nov), rewind for
 | Split screen | Comparing two outcomes (LATE vs ON TIME; NBA vs EuroLeague) | Players too small at 9:16 | `shot.split`, seam `brand` |
 | Animated typography | 2–5 word titles, kinetic block reveal, gold emphasis | Titles overlap pins/subtitles; masked half-glyph defects | KineticTitle `reveal:'block'`, `hold/noOut` |
 | World-space graphics | Routes, rings, coverage tied to real positions | Abutting overlays flicker; > 2 at once | overlays3d / coverage3d / telestration3d |
-| Screen-space captions | Word-timed, 2–4 word bursts, sentence groups, key words gold | Covering feet/action; 2-line bursts below y 1360 | `subtitleGroups`, `subtitleY`, `subtitleYAt` |
+| Screen-space captions | **E2A Minimal White Subtitles (owner 2026-12-11, default)**: white, no box, no coloured/karaoke words, phrase groups of 1–2 lines (`produccion/E2A_SUBTITLE_STANDARD.md`). Gold keywords = legacy only | Covering feet/action; 2-line bursts below y 1360 | `subtitleGroups`, `subtitleY`, `subtitleYAt`, `subtitleStyle` |
 | Countdown / decision window | Honest bar = inserted silence (IQ series) | Fake timers or fake stats (forbidden) | screen `countdown` |
 | Loop ending | Last frame flows into frame 0 (rewatch) | Lands on a different framing (2-3 Zone V1 issue) | IQ01 V3, Shuffle V2 |
 | CTA | Real question with 3 options / "which read do you see?" | Generic "follow for more" only | CTA shot over moving play |

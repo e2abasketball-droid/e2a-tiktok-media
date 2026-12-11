@@ -174,7 +174,11 @@ type W = {text: string; start: number; end: number};
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 
 /** premium subtitles: max two short lines, words appear exactly when spoken, key words in gold */
-export const PremiumSubtitles: React.FC<{words: W[]; t: number; keys: string[]; y?: number; size?: number; hideRanges?: [number, number][]; sizes?: number[]; block?: boolean; sentence?: boolean; commas?: boolean; plate?: boolean}> = ({words, t, keys, y = 1290, size = 56, hideRanges = [], sizes, block = false, sentence = false, commas = false, plate = false}) => {
+/** E2A MINIMAL WHITE SUBTITLE STANDARD (owner rule 2026-12-11, BSTS V3 brief sec. 57-62) = the DEFAULT from now on:
+ *  white text only (no gold key words, no plate/box, no word-by-word reveal), sentence case, Inter semibold, a minimal soft
+ *  shadow only for legibility, the whole phrase appears/disappears with a short fade. `look: 'legacy'` (ep.subtitleStyle)
+ *  restores the previous look (gold key words, uppercase 900, per-word reveal, optional plate) to re-render old episodes. */
+export const PremiumSubtitles: React.FC<{words: W[]; t: number; keys: string[]; y?: number; size?: number; hideRanges?: [number, number][]; sizes?: number[]; block?: boolean; sentence?: boolean; commas?: boolean; plate?: boolean; look?: 'white' | 'legacy'}> = ({words, t, keys, y = 1290, size = 56, hideRanges = [], sizes, block = false, sentence = false, commas = false, plate = false, look = 'white'}) => {
   const groups = React.useMemo(() => {
     // explicit burst sizes (2026-11-15, Ghost Screen brief: 3-7 words per burst) when the episode gives them
     if (sizes && sizes.reduce((a, b) => a + b, 0) === words.length) {
@@ -215,6 +219,17 @@ export const PremiumSubtitles: React.FC<{words: W[]; t: number; keys: string[]; 
     });
   const end = g[g.length - 1].end + 0.35;
   const outA = clamp((end - t) / 0.18);
+  if (look !== 'legacy') {
+    const inA = eo((t - g[0].start + 0.03) / 0.1);
+    return (
+      <div style={{position: 'absolute', left: 80, right: 80, top: y, display: 'flex', justifyContent: 'center', opacity: Math.min(outA, inA)}}>
+        <div data-qc="subtitle" style={{fontFamily: BODY, fontWeight: 600, fontSize: size, lineHeight: 1.22, letterSpacing: 0.2, color: '#FAFAF7',
+          textAlign: 'center', maxWidth: 860, textShadow: '0 1px 2px rgba(0,0,0,0.55), 0 2px 10px rgba(0,0,0,0.35)'}}>
+          {g.map((w) => (commas ? w.text : w.text.replace(/[,;]$/, ''))).join(' ')}
+        </div>
+      </div>
+    );
+  }
   return (
     // 2026-11-24 (NBA vs EuroLeague V3, opt-in `sentence`): sentence case, centred on the frame, slightly lighter weight
     <div style={{position: 'absolute', left: sentence ? 70 : 90, right: sentence ? 70 : 170, top: y, display: 'flex', justifyContent: 'center', opacity: outA}}>

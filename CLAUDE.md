@@ -51,6 +51,9 @@ Last full memory checkpoint: 2026-11-29 (see `docs/e2a-video-memory/AUDIT.md`).
     placed with `tools/audio/e2a_sound_events.py` (separate SFX stems; the continuous voice is never cut, padded or moved),
     5–10 purposeful events per ~35–40 s, then `tools/audio/e2a_audio_gate.py` PASS + human listening. Standard:
     `produccion/E2A_SOUND_DESIGN_STANDARD.md`. Legacy `public/sfx/*.mp3` are not for new reels.
+13. **E2A MINIMAL WHITE SUBTITLES (owner, 2026-12-11)** = default: white only, no box/plate, no coloured or karaoke words, 1–2 line
+    phrase groups synced to the real voice; editorial titles only for key moments (`produccion/E2A_SUBTITLE_STANDARD.md`).
+    Legacy look only via `episode.subtitleStyle:'legacy'` for old re-renders.
 
 ## 4. Publishing & safety (hard gates)
 - **Never publish, schedule, edit or delete Metricool posts without an explicit owner order in the current thread.**

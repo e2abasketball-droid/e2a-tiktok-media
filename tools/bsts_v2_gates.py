@@ -94,7 +94,11 @@ probe = [r for r in X if M['retreat'] <= r[0] <= M['jab0']]
 check(sc, 'during the hesitation probe / retreat dribble X1 stays attached (<= 1.6 m)', probe and max(r[1] for r in probe) <= 1.6, round(max(r[1] for r in probe), 2) if probe else None)
 check(sc, 'stabilised separation 0.7-1.3 m (O1 stopped, before the jab)', stab and all(0.7 <= r[1] <= 1.3 for r in stab),
       {'min': round(min(r[1] for r in stab), 2), 'max': round(max(r[1] for r in stab), 2)})
-t_back = next((r[0] for r in X if r[0] > mx[0] and r[1] <= 1.3), None)
+# (V3 2026-12-11) the recovery is measured on the hand-off/exit window (hand-off -> pick-up): the planned drop step on the
+# jab (the real lob window) is not a lost man; if X1 never goes over 1.3 m there, the recovery is immediate
+hx = [r for r in X if r[0] <= M['pickup']]
+mx = max(hx, key=lambda r: r[1])
+t_back = mx[0] if mx[1] <= 1.3 else next((r[0] for r in X if r[0] > mx[0] and r[1] <= 1.3), None)
 check(sc, 'recovers to <= 1.3 m within 0.9 s of the max separation', t_back is not None and t_back - mx[0] <= 0.9,
       None if t_back is None else round(t_back - mx[0], 2))
 idle, s0 = [], None

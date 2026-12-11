@@ -1,0 +1,71 @@
+{
+ "version": "BSTS-V3-MAIN",
+ "fps": 30,
+ "density": {
+  "max_events": 10,
+  "max_impacts": 2
+ },
+ "design": "Voice > music > SFX. Controlled hook impact, quiet whoosh on the first match cut, discreet click on the first screen, short riser into the decisive back screen, soft screen impact, musical resolution on the make. No bounces, no squeaks.",
+ "voice": "/home/user/e2a-tiktok-media/template/public/bsts/v3/main/voice.proc.wav",
+ "words": "/home/user/e2a-tiktok-media/template/tactical/episodes/bsts/v3/../v2/bsts-v2-main.words.json",
+ "library": "/home/user/e2a-tiktok-media/template/public/sfx/e2a/library.json",
+ "duration": 29.3,
+ "events": [
+  {
+   "id": "hook",
+   "type": "HOOK_IMPACT",
+   "sound": "impact_hook_sub_a",
+   "t": 0.14,
+   "voice_mode": "feature",
+   "priority": 1,
+   "gain_db": -3,
+   "visual": "first frame: O5 (gold) sets the screen (controlled impact)"
+  },
+  {
+   "id": "matchcut",
+   "type": "TACTICAL_TRANSITION",
+   "sound": "whoosh_quick_a",
+   "t": 0.8,
+   "anchor": "peak",
+   "priority": 3,
+   "gain_db": -8,
+   "visual": "match cut: O5 sets -> O5 cuts"
+  },
+  {
+   "id": "screens",
+   "type": "SCREEN_IMPACT",
+   "sound": "click_soft_b",
+   "t": 8.181,
+   "priority": 4,
+   "gain_db": -6,
+   "visual": "first screen contact (discreet)"
+  },
+  {
+   "id": "riser",
+   "type": "PASS_REVEAL",
+   "sound": "riser_2s",
+   "t": 15.35,
+   "anchor": "end",
+   "priority": 2,
+   "gain_db": -6,
+   "visual": "short riser into the decisive screen"
+  },
+  {
+   "id": "backscreen",
+   "type": "SCREEN_IMPACT",
+   "sound": "impact_soft_screen",
+   "t": 19.248,
+   "priority": 2,
+   "gain_db": -3,
+   "visual": "O2 back screen meets X5"
+  },
+  {
+   "id": "finish",
+   "type": "MUSICAL_RESOLUTION",
+   "sound": "resolve_hit_a",
+   "t": 22.338,
+   "priority": 1,
+   "visual": "the make"
+  }
+ ]
+}
