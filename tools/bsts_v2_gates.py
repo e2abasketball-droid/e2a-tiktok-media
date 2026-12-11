@@ -89,7 +89,9 @@ check(sc, 'X1 never behind the receiver: always on the rim side of O1 (projectio
       round(min(r[2] for r in X), 2))
 mx = max(X, key=lambda r: r[1])
 check(sc, 'advantage is temporary: max separation <= 2.5 m', mx[1] <= 2.5, {'max': round(mx[1], 2), 't': round(mx[0], 2)})
-stab = [r for r in X if M['o1stop'] + 0.1 <= r[0] <= M['jab0']]   # stop, live read, retreat dribble, pick-up
+stab = [r for r in X if M['o1stop'] + 0.1 <= r[0] <= M['retreat']]   # stop + live read (before the hesitation probe)
+probe = [r for r in X if M['retreat'] <= r[0] <= M['jab0']]
+check(sc, 'during the hesitation probe / retreat dribble X1 stays attached (<= 1.6 m)', probe and max(r[1] for r in probe) <= 1.6, round(max(r[1] for r in probe), 2) if probe else None)
 check(sc, 'stabilised separation 0.7-1.3 m (O1 stopped, before the jab)', stab and all(0.7 <= r[1] <= 1.3 for r in stab),
       {'min': round(min(r[1] for r in stab), 2), 'max': round(max(r[1] for r in stab), 2)})
 t_back = next((r[0] for r in X if r[0] > mx[0] and r[1] <= 1.3), None)

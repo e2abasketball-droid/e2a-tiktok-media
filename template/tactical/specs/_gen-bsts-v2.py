@@ -232,7 +232,7 @@ X5_SLOT = (1.55, 6.95)
 x5b, _ = run(smooth([tr['X5'][-1][1:3], (-0.25, 5.25), (0.85, 5.85), X5_SLOT], 1), r3(T['o5slide'] + 0.15), v=3.0, acc=5.0, dec=5.0)
 tr['X5'] = chain(hold(tr['X5'], r3(T['o5slide'] + 0.15)), x5b)
 
-STS_DELAY = 1.15   # V2 edit timing: the back screen comes once the clear-out is done and O1 has re-set (was 0.1)
+STS_DELAY = 1.6   # V2 edit timing: the back screen comes once the clear-out is done and O1 has re-set (was 0.1)
 # ---- PHASE 2 WING ENTRY + E2A HANDOFF SYSTEM V2 (owner brief V2 sec. 2-11)
 # V1 root cause (engine dump): hand-off spot 1.9 m from the lob spot + dec 4.0 -> O1 decelerated from the first step
 # (3.1 -> 0 m/s in 0.85 s), then stood still dribbling 1.4 s; the edit slowed that exit to 0.33x. V2: O4 brings the ball
@@ -303,7 +303,7 @@ tr['X3'] = chain(tr['X3'], x3b)
 
 # ---- PHASE 4 SCREEN THE SCREENER: O2 sprints up the right lane line and sets a BLIND back screen on X5
 # X5 helps on O4's clear-out (eyes on O4 / the ball) -> he does not see O2 arriving behind him
-X5_HELP = (1.3, 7.3)
+X5_HELP = (1.05, 7.15)   # V2: one step further toward the ball-side help (eyes on O4 / ball, back to the screen)
 x5c, T['x5help'] = run([tr['X5'][-1][1:3], X5_HELP], r3(T['o4clear'] + 0.15), v=2.2, acc=5.0, dec=5.0)
 tr['X5'] = chain(hold(tr['X5'], r3(T['o4clear'] + 0.15)), x5c)
 O2_UP = smooth([SCR1, (1.15, 3.1), (1.45, 4.4), (1.45, 5.4), BS], 1)
@@ -315,7 +315,7 @@ tr['O2'] = chain(hold(tr['O2'], o2b[0][0], SCR1), o2b)
 x2d, _ = run(smooth([tr['X2'][-1][1:3], (0.85, 3.1), (0.85, 4.4), (0.8, 5.2), (0.72, 5.5)], 1), r3(o2b[0][0] + 0.18), v=4.2, acc=6.0, dec=5.0)
 tr['X2'] = chain(hold(tr['X2'], r3(o2b[0][0] + 0.18)), x2d)
 # O5: screen for O4 done -> turns and cuts off O2's shoulder straight to the rim
-T['o5cut'] = r3(max(T['bsSet'] + 0.3, T['scr3Hit'] + 0.4))
+T['o5cut'] = r3(max(T['bsSet'] + 0.55, T['scr3Hit'] + 0.4))   # V2: cut only once the back screen is SET (>= 1 step)
 O5_CUT = smooth([SLOT_R, (2.3, 6.9), (2.1, 5.6), (1.7, 4.3), (1.2, 3.2), CATCH5], 1)
 o5c, T['o5rim'] = run(O5_CUT, T['o5cut'], v=5.6, acc=7.0, dec=5.5, v1=1.6)
 tr['O5'] = chain(hold(tr['O5'], T['o5cut'], SLOT_R), o5c)
@@ -357,10 +357,14 @@ _u = (RIM[0] - O1_WING[0], RIM[1] - O1_WING[1]); _n = math.hypot(*_u); _u = (_u[
 O1_SET = (r3(O1_WING[0] - _u[0] * 0.7), r3(O1_WING[1] - _u[1] * 0.7))
 T['jab0'] = r3(T['lob'] - 0.66); T['jabP'] = r3(T['lob'] - 0.32)
 T['pickup'] = r3(T['jab0'] - 0.12)
-_rt = dur_of([O1_WING, O1_SET], v=2.0, acc=4.0, dec=4.5)
+PROBE = (r3(O1_WING[0] + _u[0] * 0.45 + 0.12), r3(O1_WING[1] + _u[1] * 0.45 - 0.1))   # hesitation attack at X1
+_rt = dur_of([O1_WING, PROBE], v=2.4, acc=5.0, dec=5.5) + 0.08 + dur_of([PROBE, O1_SET], v=2.4, acc=5.0, dec=5.0)
 T['retreat'] = r3(T['pickup'] - 0.06 - _rt)
 assert T['retreat'] >= T['o1stop'] + 0.5, ('no time for the read', T['retreat'], T['o1stop'])
-_ret, _ = run([O1_WING, O1_SET], T['retreat'], v=2.0, acc=4.0, dec=4.5)
+_ra, _tp1 = run([O1_WING, PROBE], T['retreat'], v=2.4, acc=5.0, dec=5.5)
+_rb, _ = run([PROBE, O1_SET], r3(_tp1 + 0.08), v=2.4, acc=5.0, dec=5.0)
+_ret = _ra + [[r3(_tp1 + 0.08), *PROBE]] + _rb[1:]
+T['probe'] = _tp1
 _live = [[r3(T['o1stop'] + 0.3), O1_WING[0] - 0.04, O1_WING[1] + 0.04], [r3((T['o1stop'] + T['retreat']) / 2 + 0.15), O1_WING[0] + 0.03, O1_WING[1] - 0.02]]
 _pr = [k for k in _live if k[0] < T['retreat'] - 0.15] + [[T['retreat'], *O1_WING]] + _ret[1:] + \
       [[T['jab0'], O1_SET[0] + 0.02, O1_SET[1] - 0.01], [T['jabP'], r3(O1_SET[0] + _u[0] * 0.26), r3(O1_SET[1] + _u[1] * 0.26)],
@@ -373,7 +377,7 @@ T['x1go'] = T['x1jump']
 _others = [(tr['X4'], 0.6), (tr['O5'], 0.6), (tr['O2'], 0.6)]
 x1r, rep['X1_rec'] = DR.recover(tr['O1'], tr['O4'], at(tr['X1'], T['x1go']), T['x1go'], r3(T['lob'] + 0.7), t_set=r3(T['hoT0'] - 0.15),
                                 t_recog=r3(T['hoT0'] - 0.6), others=_others, vmax=5.6, delay=0.25,
-                                gap_fn=lambda t: 1.0 + 0.6 * max(0.0, min(1.0, (t - T['jab0'] - 0.12) / 0.3)))
+                                gap_fn=lambda t: 1.0 + 0.55 * max(0.0, min(1.0, (t - T['jab0'] - 0.12) / 0.3)))
 tr['X1'] = upto(tr['X1'], T['x1go']) + x1r[1:]
 # contact absorbed over ~0.15 s (the hard body constraint stops the velocity in one 1/120 s step; real bodies do not)
 tr['X1'] = soften(tr['X1'], r3(T['x1go'] + 0.1), r3(T['lob'] + 0.6), passes=4)
