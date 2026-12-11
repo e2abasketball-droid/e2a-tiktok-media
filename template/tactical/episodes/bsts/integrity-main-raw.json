@@ -1,0 +1,54 @@
+{
+ "script": "template/tactical/episodes/bsts/script-main.json",
+ "audio": "template/public/bsts/nathaniel-bsts-main-raw.mp3",
+ "prompt": {
+  "sent_to_elevenlabs": "[urgent, shouting coach] Screen the screener! Watch what happens. [energetic, confident coach] Start in a box formation and use two cross screens to send your players to opposite sides. Enter the ball to the wing and use a quick handoff to get it back. Then clear the space. Now the defence has to follow all that movement. But watch the original screener. His teammate sets a screen for him, and he cuts straight to the basket. Find him before the help arrives. The player who started by setting screens ends up finishing the play. That's the power of screening the screener.",
+  "spoken_text": "Screen the screener! Watch what happens. Start in a box formation and use two cross screens to send your players to opposite sides. Enter the ball to the wing and use a quick handoff to get it back. Then clear the space. Now the defence has to follow all that movement. But watch the original screener. His teammate sets a screen for him, and he cuts straight to the basket. Find him before the help arrives. The player who started by setting screens ends up finishing the play. That's the power of screening the screener.",
+  "forbidden_hits": [],
+  "verdict": "PASS"
+ },
+ "selfsim": {
+  "max": 0.63,
+  "at": [
+   1.0,
+   22.0
+  ],
+  "verdict": "PASS"
+ },
+ "words": {
+  "expected_n": 95,
+  "heard_n": 95,
+  "diffs": [
+   {
+    "op": "replace",
+    "expected": "defence",
+    "heard": "defense"
+   }
+  ],
+  "heard_text": "Screen the screener. Watch what happens. Start in a box formation and use two cross screens to send your players to opposite sides. Enter the ball to the wing and use a quick handoff to get it back. Then clear the space. Now the defense has to follow all that movement, but watch the original screener. His teammate sets a screen for him, and he cuts straight to the basket. Find him before the help arrives. The player who started by setting screens ends up finishing the play. That's the power of screening the screener",
+  "verdict": "FAIL"
+ },
+ "repeats": {
+  "extra_repeated_4grams": [],
+  "verdict": "PASS"
+ },
+ "ending": {
+  "expected_last": "that's the power of screening the screener",
+  "heard_last": "that's the power of screening the screener",
+  "last_word_end_s": 29.76,
+  "audio_end_s": 29.92,
+  "verdict": "PASS"
+ },
+ "rate": {
+  "words_per_s": 3.21,
+  "verdict": "PASS"
+ },
+ "manifest": {
+  "audio_sha256": "d3160bf7681194477a04980ea360e16d633e849131bbd2b576eadecc315ccbb7",
+  "prompt_sha256": "7b75a1d7e403aac218d628b754547ac144f5f799da4d30756ae69e0e4e18c6b6",
+  "script_title": "E2A Box Screen the Screener, 9:16 master (continuous narration)",
+  "duration_s": 29.92
+ },
+ "perceptual_listening": "PENDING (human)",
+ "verdict": "FAIL"
+}

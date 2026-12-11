@@ -1,0 +1,17 @@
+{
+ "title": "E2A Box Screen the Screener, 9:16 master (continuous narration)",
+ "flow": "continuous",
+ "narrator": "Nathaniel 9rR45HW0vcBmpCbkc4m9 eleven_v4 (E2A standard)",
+ "note": "Owner brief PROJECT SCREEN THE SCREENER 2026-12-11 15:42Z, primary VO script with the brief's handoff option (handoff confirmed by the reference diagram). Hook A (priority). Two short tags (Audio System V2).",
+ "lines": [
+  ["tag:urgent, shouting coach", "Screen the screener! Watch what happens."],
+  ["tag!energetic, confident coach", "Start in a box formation and use two cross screens to send your players to opposite sides."],
+  ["tag:same", "Enter the ball to the wing and use a quick handoff to get it back. Then clear the space."],
+  ["tag:same", "Now the defence has to follow all that movement."],
+  ["tag:same", "But watch the original screener."],
+  ["tag:same", "His teammate sets a screen for him, and he cuts straight to the basket."],
+  ["tag:same", "Find him before the help arrives."],
+  ["tag:same", "The player who started by setting screens ends up finishing the play."],
+  ["tag:same", "That's the power of screening the screener."]
+ ]
+}

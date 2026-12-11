@@ -1,0 +1,107 @@
+{
+ "id": "STS_DECISION_STATE",
+ "t": 7.88,
+ "engine_frame": "x flipped (yaw 0: +x drawn on the LEFT), y = m from the baseline",
+ "positions": {
+  "O1": [
+   -5.35,
+   6.2
+  ],
+  "O2": [
+   -1.35,
+   5.95
+  ],
+  "O3": [
+   6.75,
+   1.25
+  ],
+  "O4": [
+   3.844,
+   7.98
+  ],
+  "O5": [
+   -2.064,
+   5.553
+  ],
+  "X1": [
+   -5.85,
+   6.85
+  ],
+  "X2": [
+   -0.997,
+   5.005
+  ],
+  "X3": [
+   4.35,
+   2.55
+  ],
+  "X4": [
+   1.294,
+   8.077
+  ],
+  "X5": [
+   -1.61,
+   6.517
+  ]
+ },
+ "screens": [
+  {
+   "n": 1,
+   "screener": "O2",
+   "for": "O4",
+   "on": "X4",
+   "spot": [
+    -0.55,
+    2.25
+   ],
+   "kind": "cross screen (low line)",
+   "set": 1.459,
+   "contact": 2.618
+  },
+  {
+   "n": 2,
+   "screener": "O5",
+   "for": "O3",
+   "on": "X3",
+   "spot": [
+    0.35,
+    6.0
+   ],
+   "kind": "cross screen (FT line)",
+   "set": 2.073,
+   "contact": 3.098
+  },
+  {
+   "n": 3,
+   "screener": "O5",
+   "for": "O4",
+   "on": "X4",
+   "spot": [
+    -2.15,
+    7.75
+   ],
+   "kind": "screen for the clear-out (slot)",
+   "set": 5.401,
+   "contact": 6.683
+  },
+  {
+   "n": 4,
+   "screener": "O2",
+   "for": "O5",
+   "on": "X5",
+   "spot": [
+    -1.35,
+    5.95
+   ],
+   "kind": "BACK screen = screen the screener (blind side, >= 1 step)",
+   "set": 6.783,
+   "contact": 7.78
+  }
+ ],
+ "ball": "O1 (right wing, live dribble) - the lob window opens",
+ "lob": {
+  "t0": 7.96,
+  "t1": 8.78,
+  "apex_m": 3.9
+ }
+}

@@ -1,0 +1,477 @@
+[
+{
+"text": "Screen",
+"start": 0.12,
+"end": 0.44
+},
+{
+"text": "the",
+"start": 0.48,
+"end": 0.54
+},
+{
+"text": "screener.",
+"start": 0.62,
+"end": 1.04
+},
+{
+"text": "Watch",
+"start": 1.46,
+"end": 1.66
+},
+{
+"text": "what",
+"start": 1.68,
+"end": 1.82
+},
+{
+"text": "happens.",
+"start": 1.88,
+"end": 2.34
+},
+{
+"text": "Start",
+"start": 2.98,
+"end": 3.24
+},
+{
+"text": "in",
+"start": 3.28,
+"end": 3.34
+},
+{
+"text": "a",
+"start": 3.38,
+"end": 3.46
+},
+{
+"text": "box",
+"start": 3.5,
+"end": 3.72
+},
+{
+"text": "formation",
+"start": 3.78,
+"end": 4.32
+},
+{
+"text": "and",
+"start": 4.4,
+"end": 4.5
+},
+{
+"text": "use",
+"start": 4.58,
+"end": 4.8
+},
+{
+"text": "two",
+"start": 4.88,
+"end": 5.06
+},
+{
+"text": "cross",
+"start": 5.18,
+"end": 5.4
+},
+{
+"text": "screens",
+"start": 5.46,
+"end": 5.78
+},
+{
+"text": "to",
+"start": 5.84,
+"end": 5.94
+},
+{
+"text": "send",
+"start": 6.0,
+"end": 6.2
+},
+{
+"text": "your",
+"start": 6.24,
+"end": 6.34
+},
+{
+"text": "players",
+"start": 6.42,
+"end": 6.72
+},
+{
+"text": "to",
+"start": 6.76,
+"end": 6.88
+},
+{
+"text": "opposite",
+"start": 6.96,
+"end": 7.3
+},
+{
+"text": "sides.",
+"start": 7.4,
+"end": 7.78
+},
+{
+"text": "Enter",
+"start": 8.24,
+"end": 8.44
+},
+{
+"text": "the",
+"start": 8.48,
+"end": 8.56
+},
+{
+"text": "ball",
+"start": 8.6,
+"end": 8.76
+},
+{
+"text": "to",
+"start": 8.82,
+"end": 8.88
+},
+{
+"text": "the",
+"start": 8.92,
+"end": 8.98
+},
+{
+"text": "wing",
+"start": 9.08,
+"end": 9.28
+},
+{
+"text": "and",
+"start": 9.38,
+"end": 9.48
+},
+{
+"text": "use",
+"start": 9.54,
+"end": 9.66
+},
+{
+"text": "a",
+"start": 9.7,
+"end": 9.76
+},
+{
+"text": "quick",
+"start": 9.84,
+"end": 10.06
+},
+{
+"text": "handoff",
+"start": 10.12,
+"end": 10.52
+},
+{
+"text": "to",
+"start": 10.56,
+"end": 10.64
+},
+{
+"text": "get",
+"start": 10.68,
+"end": 10.78
+},
+{
+"text": "it",
+"start": 10.82,
+"end": 10.92
+},
+{
+"text": "back.",
+"start": 10.98,
+"end": 11.24
+},
+{
+"text": "Then",
+"start": 11.62,
+"end": 11.8
+},
+{
+"text": "clear",
+"start": 12.04,
+"end": 12.26
+},
+{
+"text": "the",
+"start": 12.32,
+"end": 12.4
+},
+{
+"text": "space.",
+"start": 12.5,
+"end": 12.84
+},
+{
+"text": "Now",
+"start": 13.3,
+"end": 13.46
+},
+{
+"text": "the",
+"start": 13.5,
+"end": 13.58
+},
+{
+"text": "defense",
+"start": 13.62,
+"end": 13.98
+},
+{
+"text": "has",
+"start": 14.02,
+"end": 14.16
+},
+{
+"text": "to",
+"start": 14.2,
+"end": 14.3
+},
+{
+"text": "follow",
+"start": 14.34,
+"end": 14.58
+},
+{
+"text": "all",
+"start": 14.82,
+"end": 15.0
+},
+{
+"text": "that",
+"start": 15.06,
+"end": 15.22
+},
+{
+"text": "movement,",
+"start": 15.28,
+"end": 15.7
+},
+{
+"text": "but",
+"start": 16.059,
+"end": 16.18
+},
+{
+"text": "watch",
+"start": 16.239,
+"end": 16.44
+},
+{
+"text": "the",
+"start": 16.5,
+"end": 16.56
+},
+{
+"text": "original",
+"start": 16.62,
+"end": 17.06
+},
+{
+"text": "screener.",
+"start": 17.14,
+"end": 17.54
+},
+{
+"text": "His",
+"start": 17.88,
+"end": 18.02
+},
+{
+"text": "teammate",
+"start": 18.08,
+"end": 18.44
+},
+{
+"text": "sets",
+"start": 18.5,
+"end": 18.68
+},
+{
+"text": "a",
+"start": 18.74,
+"end": 18.8
+},
+{
+"text": "screen",
+"start": 18.86,
+"end": 19.14
+},
+{
+"text": "for",
+"start": 19.2,
+"end": 19.28
+},
+{
+"text": "him,",
+"start": 19.32,
+"end": 19.48
+},
+{
+"text": "and",
+"start": 19.6,
+"end": 19.68
+},
+{
+"text": "he",
+"start": 19.72,
+"end": 19.82
+},
+{
+"text": "cuts",
+"start": 19.86,
+"end": 20.08
+},
+{
+"text": "straight",
+"start": 20.24,
+"end": 20.48
+},
+{
+"text": "to",
+"start": 20.54,
+"end": 20.6
+},
+{
+"text": "the",
+"start": 20.64,
+"end": 20.72
+},
+{
+"text": "basket.",
+"start": 20.76,
+"end": 21.22
+},
+{
+"text": "Find",
+"start": 21.58,
+"end": 21.84
+},
+{
+"text": "him",
+"start": 21.9,
+"end": 22.04
+},
+{
+"text": "before",
+"start": 22.08,
+"end": 22.5
+},
+{
+"text": "the",
+"start": 22.56,
+"end": 22.64
+},
+{
+"text": "help",
+"start": 22.68,
+"end": 22.9
+},
+{
+"text": "arrives.",
+"start": 22.94,
+"end": 23.36
+},
+{
+"text": "The",
+"start": 23.7,
+"end": 23.78
+},
+{
+"text": "player",
+"start": 23.82,
+"end": 24.06
+},
+{
+"text": "who",
+"start": 24.1,
+"end": 24.24
+},
+{
+"text": "started",
+"start": 24.34,
+"end": 24.74
+},
+{
+"text": "by",
+"start": 24.78,
+"end": 24.92
+},
+{
+"text": "setting",
+"start": 25.0,
+"end": 25.3
+},
+{
+"text": "screens",
+"start": 25.38,
+"end": 25.74
+},
+{
+"text": "ends",
+"start": 25.9,
+"end": 26.1
+},
+{
+"text": "up",
+"start": 26.14,
+"end": 26.3
+},
+{
+"text": "finishing",
+"start": 26.4,
+"end": 26.78
+},
+{
+"text": "the",
+"start": 26.82,
+"end": 26.9
+},
+{
+"text": "play.",
+"start": 26.96,
+"end": 27.24
+},
+{
+"text": "That's",
+"start": 27.64,
+"end": 27.88
+},
+{
+"text": "the",
+"start": 27.92,
+"end": 28.02
+},
+{
+"text": "power",
+"start": 28.08,
+"end": 28.4
+},
+{
+"text": "of",
+"start": 28.54,
+"end": 28.66
+},
+{
+"text": "screening",
+"start": 28.74,
+"end": 29.16
+},
+{
+"text": "the",
+"start": 29.2,
+"end": 29.28
+},
+{
+"text": "screener",
+"start": 29.34,
+"end": 29.76
+}
+]

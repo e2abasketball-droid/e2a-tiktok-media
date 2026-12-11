@@ -1,0 +1,7 @@
+{
+ "model_id": "eleven_v4",
+ "voice_id": "9rR45HW0vcBmpCbkc4m9",
+ "generations_count": 1,
+ "prompt": "[urgent, shouting coach] Screen the screener! Watch what happens. [energetic, confident coach] Start in a box formation and use two cross screens to send your players to opposite sides. Enter the ball to the wing and use a quick handoff to get it back. Then clear the space. Now the defence has to follow all that movement. But watch the original screener. His teammate sets a screen for him, and he cuts straight to the basket. Find him before the help arrives. The player who started by setting screens ends up finishing the play. That's the power of screening the screener.",
+ "_note": "leave voice_settings unset (the approved V3 take used the connector defaults); never re-run a call to retry"
+}
