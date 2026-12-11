@@ -3,3 +3,6 @@
 */voice.proc.wav
 */mix.final.wav
 */sfx/
+
+# hook preview mixes (rebuild with _hooks-bsts.sh)
+hooks/*.wav
