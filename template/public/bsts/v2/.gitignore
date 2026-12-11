@@ -1,0 +1,8 @@
+# large regenerable stems (rebuild with _voice/_sfx/_audio-bsts-v2)
+silence.wav
+*/voice.wav
+*/voice.proc.wav
+*/mix.final.wav
+*/sfx/
+*/*.wav
+hooks/*.wav
