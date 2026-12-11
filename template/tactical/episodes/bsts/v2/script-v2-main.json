@@ -1,0 +1,11 @@
+{
+ "title": "E2A Box Screen the Screener V2, 9:16 master (continuous narration)",
+ "flow": "continuous",
+ "narrator": "Nathaniel 9rR45HW0vcBmpCbkc4m9 eleven_v4 (E2A standard)",
+ "note": "Owner brief V2 2026-12-11 18:26Z base script. Hook B in the master (the brief's base script opens with it; E2A's own data: the 'Stop ...' imperative hook of the 2-3 zone V6 reel reached 1.78M views - one data point, no retention claim). Second hook = 'But watch the player who set the screen.' (brief sec. 42, clearer for beginners than 'the original screener'). Three short tags (hook energy, natural explanation, rising intensity on the second hook).",
+ "lines": [
+  ["tag:urgent, shouting coach", "Stop forgetting about the screener! Make him the scorer."],
+  ["tag:energetic, confident coach", "Start in a box formation and use two screens to send your players to opposite sides. Pass to the wing, take the ball back with a handoff, and clear the space."],
+  ["tag:building intensity", "But watch the player who set the screen. Now his teammate screens for him, freeing him to cut straight to the basket. Deliver the pass before the help arrives. The player who started by setting screens finishes the play. That's how you screen the screener."]
+ ]
+}
