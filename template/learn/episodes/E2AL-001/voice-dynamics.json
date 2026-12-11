@@ -1,14 +1,14 @@
 {
  "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
- "reference_db": -19.76,
+ "reference_db": -19.73,
  "voice_in": {
   "I": -25.1,
-  "LRA": 4.3,
+  "LRA": 4.5,
   "TP": -5.4
  },
  "voice_out": {
   "I": -16.3,
-  "LRA": 3.7,
+  "LRA": 4.0,
   "TP": -2.0
  },
  "lines": [
@@ -18,7 +18,7 @@
    "target_off": 0.0,
    "level_in_db": -18.52,
    "gain_db": 0.0,
-   "level_out_rel_db": 1.28
+   "level_out_rel_db": 1.2
   },
   {
    "text": "Chapter one. Understanding the two-three zone.",
@@ -26,7 +26,7 @@
    "target_off": 0.0,
    "level_in_db": -19.04,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.57
+   "level_out_rel_db": 0.49
   },
   {
    "text": "Two defenders at the top. Three closer to the basket: two low on the sides, and one in the middle.",
@@ -34,7 +34,7 @@
    "target_off": 0.0,
    "level_in_db": -18.81,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.99
+   "level_out_rel_db": 0.91
   },
   {
    "text": "The top two pressure the ball and protect the middle. The back three protect the paint, the rim and the baseline.",
@@ -42,7 +42,7 @@
    "target_off": 0.0,
    "level_in_db": -19.68,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.1
+   "level_out_rel_db": 0.03
   },
   {
    "text": "And every pass moves all five.",
@@ -50,15 +50,15 @@
    "target_off": 0.0,
    "level_in_db": -19.9,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.17
+   "level_out_rel_db": -0.24
   },
   {
-   "text": "Ball to the wing: the nearest top defender closes out, the other drops toward the free-throw line, the middle defender slides to the ball-side block, and the weak-side low defender protects the rim.",
+   "text": "This is a common version; coaches adjust the details. Ball to the wing: the nearest top defender closes out, the other drops toward the free-throw line, the middle defender slides to the ball-side block, and the weak-side low defender protects the rim.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.74,
+   "level_in_db": -18.82,
    "gain_db": 0.0,
-   "level_out_rel_db": 1.08
+   "level_out_rel_db": 0.94
   },
   {
    "text": "Ball to the corner: the low defender takes it, the middle defender fronts the post, and the top defender sinks to the elbow.",
@@ -66,7 +66,7 @@
    "target_off": 0.0,
    "level_in_db": -19.24,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.51
+   "level_out_rel_db": 0.43
   },
   {
    "text": "The goal never changes: keep the ball outside, keep the middle closed, and force contested shots.",
@@ -74,7 +74,7 @@
    "target_off": 0.0,
    "level_in_db": -19.76,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.05
+   "level_out_rel_db": -0.03
   },
   {
    "text": "Chapter two. Identifying the weak spots.",
@@ -82,7 +82,7 @@
    "target_off": 0.0,
    "level_in_db": -20.55,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.9
+   "level_out_rel_db": -0.97
   },
   {
    "text": "The high post, between the two lines. The gaps between the defenders. The weak side, when the zone shifts to the ball. The short corner, when a low defender steps out. And the baseline, behind defenders who are watching the ball.",
@@ -90,7 +90,7 @@
    "target_off": 0.0,
    "level_in_db": -19.43,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.4
+   "level_out_rel_db": 0.32
   },
   {
    "text": "These are not fixed holes. They open and close, depending on where the defenders stand, and how fast they rotate.",
@@ -98,31 +98,31 @@
    "target_off": 0.0,
    "level_in_db": -19.73,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.0
+   "level_out_rel_db": -0.08
   },
   {
    "text": "Chapter three. Offensive spacing.",
    "phase": "B",
    "target_off": 0.0,
    "level_in_db": -22.16,
-   "gain_db": 0.9,
-   "level_out_rel_db": -1.87
+   "gain_db": 0.93,
+   "level_out_rel_db": -1.92
   },
   {
    "text": "Here, every attacker stands right in front of a defender, and both bigs crowd the paint. One defender covers one player, without moving.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.62,
+   "level_in_db": -19.23,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.11
+   "level_out_rel_db": 0.41
   },
   {
-   "text": "Now, one guard splits the top, two wings sit in the gaps, one player at the high post, and one in the short corner. Every attacker forces two defenders to decide, and the ball always has more than one option.",
+   "text": "Now, one guard splits the top, two wings sit in the gaps, one player at the high post, and one in the short corner. Each attacker stands between two defenders' areas, so the zone has to decide who takes him, and the passer has more than one option.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.09,
+   "level_in_db": -18.83,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.74
+   "level_out_rel_db": 0.87
   },
   {
    "text": "And when the zone shifts, the attackers shift too, into the next gap.",
@@ -130,23 +130,23 @@
    "target_off": 0.0,
    "level_in_db": -20.91,
    "gain_db": 0.0,
-   "level_out_rel_db": -1.17
+   "level_out_rel_db": -1.25
   },
   {
    "text": "Chapter four. The high post and the short corner.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -20.56,
+   "level_in_db": -19.85,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.82
+   "level_out_rel_db": -0.19
   },
   {
-   "text": "Ball to the wing. Four flashes to the free-throw line, and catches facing the basket.",
+   "text": "Ball to the wing. Four flashes to the free-throw line, catches with two hands, and pivots to face the basket.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.37,
+   "level_in_db": -19.16,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.39
+   "level_out_rel_db": 0.59
   },
   {
    "text": "Read one.",
@@ -154,15 +154,15 @@
    "target_off": 0.0,
    "level_in_db": -18.43,
    "gain_db": 0.0,
-   "level_out_rel_db": 1.39
+   "level_out_rel_db": 1.32
   },
   {
-   "text": "Nobody steps up. Four turns, and shoots.",
+   "text": "Nobody steps up. Four is already square to the rim, and shoots.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -21.12,
+   "level_in_db": -19.95,
    "gain_db": 0.0,
-   "level_out_rel_db": -1.28
+   "level_out_rel_db": -0.06
   },
   {
    "text": "Read two.",
@@ -170,7 +170,7 @@
    "target_off": 0.0,
    "level_in_db": -21.15,
    "gain_db": 0.0,
-   "level_out_rel_db": -1.46
+   "level_out_rel_db": -1.54
   },
   {
    "text": "The middle defender steps up, and leaves the space behind him. Four finds five, cutting from the short corner.",
@@ -178,15 +178,15 @@
    "target_off": 0.0,
    "level_in_db": -19.49,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.3
+   "level_out_rel_db": 0.22
   },
   {
    "text": "Read three.",
    "phase": "B",
    "target_off": 0.0,
    "level_in_db": -21.93,
-   "gain_db": 0.67,
-   "level_out_rel_db": -1.43
+   "gain_db": 0.7,
+   "level_out_rel_db": -1.49
   },
   {
    "text": "The top defenders collapse. Four passes back out to the open shooter.",
@@ -194,7 +194,7 @@
    "target_off": 0.0,
    "level_in_db": -20.25,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.54
+   "level_out_rel_db": -0.61
   },
   {
    "text": "Same catch. Three reactions. Four reads the defense, and then decides.",
@@ -202,15 +202,15 @@
    "target_off": 0.0,
    "level_in_db": -20.23,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.46
+   "level_out_rel_db": -0.54
   },
   {
    "text": "Chapter five. Ball reversal and overloading.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.31,
+   "level_in_db": -19.32,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.31
+   "level_out_rel_db": 0.24
   },
   {
    "text": "A common mistake: the ball goes around, but nobody threatens the basket. The zone shifts easily.",
@@ -218,7 +218,7 @@
    "target_off": 0.0,
    "level_in_db": -18.65,
    "gain_db": 0.0,
-   "level_out_rel_db": 1.14
+   "level_out_rel_db": 1.06
   },
   {
    "text": "Now with intent. Every receiver catches ready to shoot, and the zone has to move further, and faster.",
@@ -226,23 +226,23 @@
    "target_off": 0.0,
    "level_in_db": -18.88,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.81
+   "level_out_rel_db": 0.73
   },
   {
    "text": "A quick reversal makes the whole zone travel. When it is late, a skip pass reaches the weak side first.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.78,
+   "level_in_db": -18.95,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.06
+   "level_out_rel_db": 0.69
   },
   {
-   "text": "An overload puts three attackers on one side. Two defenders cannot cover three.",
+   "text": "An overload puts three attackers against two defenders on one side. Move the ball quickly, and the two defenders struggle to cover all three.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -20.28,
+   "level_in_db": -19.58,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.58
+   "level_out_rel_db": 0.19
   },
   {
    "text": "And a hard closeout is a chance to drive the gap. Two defenders stop the ball, and the next pass is open.",
@@ -250,7 +250,7 @@
    "target_off": 0.0,
    "level_in_db": -19.8,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.09
+   "level_out_rel_db": -0.17
   },
   {
    "text": "Chapter six. Reading the defense. Same start, ball on the wing.",
@@ -258,15 +258,15 @@
    "target_off": 0.0,
    "level_in_db": -19.73,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.08
+   "level_out_rel_db": 0.0
   },
   {
    "text": "Late closeout. Shoot.",
    "phase": "B",
    "target_off": 0.0,
    "level_in_db": -22.9,
-   "gain_db": 1.64,
-   "level_out_rel_db": -2.03
+   "gain_db": 1.67,
+   "level_out_rel_db": -2.08
   },
   {
    "text": "Closeout out of control. Drive the gap.",
@@ -274,7 +274,7 @@
    "target_off": 0.0,
    "level_in_db": -20.54,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.79
+   "level_out_rel_db": -0.87
   },
   {
    "text": "Nobody on the high post. Hit the high post.",
@@ -282,7 +282,7 @@
    "target_off": 0.0,
    "level_in_db": -19.93,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.28
+   "level_out_rel_db": -0.36
   },
   {
    "text": "The low defender jumps out. Hit the short corner.",
@@ -290,7 +290,7 @@
    "target_off": 0.0,
    "level_in_db": -19.8,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.14
+   "level_out_rel_db": -0.21
   },
   {
    "text": "The zone overplays this side. Reverse the ball.",
@@ -298,15 +298,15 @@
    "target_off": 0.0,
    "level_in_db": -20.19,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.37
+   "level_out_rel_db": -0.44
   },
   {
    "text": "The weak side sinks. Skip it.",
    "phase": "B",
    "target_off": 0.0,
    "level_in_db": -23.77,
-   "gain_db": 2.51,
-   "level_out_rel_db": -2.07
+   "gain_db": 2.55,
+   "level_out_rel_db": -2.12
   },
   {
    "text": "Don't memorise a pattern. Recognise the reaction, and decide together.",
@@ -314,23 +314,23 @@
    "target_off": 0.0,
    "level_in_db": -20.56,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.7
+   "level_out_rel_db": -0.78
   },
   {
    "text": "Chapter seven. A complete possession, at game speed.",
    "phase": "B",
    "target_off": 0.0,
    "level_in_db": -24.81,
-   "gain_db": 3.55,
-   "level_out_rel_db": -2.44
+   "gain_db": 3.58,
+   "level_out_rel_db": -2.49
   },
   {
    "text": "Now, slowly.",
    "phase": "B",
    "target_off": 0.0,
    "level_in_db": -21.35,
-   "gain_db": 0.09,
-   "level_out_rel_db": -1.24
+   "gain_db": 0.12,
+   "level_out_rel_db": -1.29
   },
   {
    "text": "The entry moves the zone. During the reversal, five runs the baseline behind the back line.",
@@ -338,7 +338,7 @@
    "target_off": 0.0,
    "level_in_db": -18.59,
    "gain_db": 0.0,
-   "level_out_rel_db": 1.18
+   "level_out_rel_db": 1.1
   },
   {
    "text": "The top defender closes out from far away. Three attacks the closeout, and two defenders step in.",
@@ -346,7 +346,7 @@
    "target_off": 0.0,
    "level_in_db": -19.34,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.49
+   "level_out_rel_db": 0.41
   },
   {
    "text": "Four is open at the high post, so the middle defender must step up. Five is alone in the short corner, the weak-side help is late, and five finishes at the rim.",
@@ -354,7 +354,7 @@
    "target_off": 0.0,
    "level_in_db": -19.45,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.38
+   "level_out_rel_db": 0.3
   },
   {
    "text": "To attack a two-three zone: occupy the gaps. Get the ball to the high post. Use the short corner and the baseline. Reverse with purpose, make the defense close out, and read the reaction together.",
@@ -362,7 +362,7 @@
    "target_off": 0.0,
    "level_in_db": -19.41,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.37
+   "level_out_rel_db": 0.29
   },
   {
    "text": "E2A Learn. More than a game.",
@@ -370,12 +370,12 @@
    "target_off": 0.0,
    "level_in_db": -18.88,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.97
+   "level_out_rel_db": 0.9
   }
  ],
  "mix": {
   "I": -14.6,
-  "LRA": 4.0,
+  "LRA": 4.1,
   "TP": -1.5
  }
 }

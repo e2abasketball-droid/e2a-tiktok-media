@@ -46,7 +46,7 @@
    "B"
   ],
   [
-   "Two passes away: help side, one foot in the paint. The lowest one is the low man.",
+   "Two passes away: help side, between your man and the middle of the floor. In this system, that means one foot in the paint; spacing and shooters can move it. The lowest one is the low man.",
    0.0,
    "B"
   ],
@@ -131,7 +131,7 @@
    "B"
   ],
   [
-   "Five. Everyone rotates one player up. The beaten defender sprints to the top. The ball-side corner never leaves his shooter.",
+   "Five. Everyone rotates one player up. The beaten defender sprints to the top. In this system, the ball-side corner stays attached to his shooter.",
    0.0,
    "B"
   ],
@@ -146,12 +146,22 @@
    "B"
   ],
   [
-   "On the kick-out, the helper recovers with a short closeout. Nobody else rotates.",
+   "On the kick-out, the helper recovers with a short closeout. If the help stopped the ball early, nobody else has to rotate.",
    0.0,
    "B"
   ],
   [
-   "Baseline drives need the low man, and a rotation. Middle drives need gap help, and a recovery.",
+   "But if the drive beats the gap help and gets deep, the low man steps up and protects the rim, and the weak side rotates down behind him.",
+   0.0,
+   "B"
+  ],
+  [
+   "Now the kick-out goes to the weak side. The nearest defender closes out under control, and the next one takes the next pass.",
+   0.0,
+   "B"
+  ],
+  [
+   "Baseline drives need the low man, and a rotation. Middle drives start with gap help and a recovery, and need a rotation once they get deep.",
    0.0,
    "B"
   ],
@@ -201,7 +211,7 @@
    "B"
   ],
   [
-   "Under control, he cannot shoot or drive. When he passes, jump to the ball.",
+   "Under control, he takes away the easy shot and the straight-line drive. When he passes, jump to the ball.",
    0.0,
    "B"
   ],

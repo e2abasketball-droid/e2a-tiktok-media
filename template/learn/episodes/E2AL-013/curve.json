@@ -101,7 +101,7 @@
    "B"
   ],
   [
-   "Trap on the pass, not after the catch. A late trap gets split.",
+   "Leave on the pass, so the trap closes as the ball arrives. A late trap gets split. If you cannot close it, or the outlets are open, contain instead.",
    0.0,
    "B"
   ],
@@ -171,7 +171,7 @@
    "B"
   ],
   [
-   "Ball in the air, defenders in the air. Read the passer, and leave early.",
+   "Move while the ball is in the air, not after the catch. Read the passer, and leave early.",
    0.0,
    "B"
   ],
@@ -181,12 +181,12 @@
    "B"
   ],
   [
-   "On the shot, the baseline and the middle take the inside. The weak-side wing crashes and boxes out.",
+   "On the shot, find the most dangerous rebounder near you, and make contact first. In this rotation, the baseline and the middle take the inside, and the weak-side wing crashes and boxes out.",
    0.0,
    "B"
   ],
   [
-   "The chaser takes the long rebound.",
+   "The chaser usually takes the long rebound.",
    0.0,
    "B"
   ],

@@ -10,7 +10,10 @@ Audio-first: every cut, freeze, slow motion and graphic is anchored to the fitte
 """
 import argparse, json, os, re, sys
 
+
 D = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(os.path.dirname(D), '..', 'tools'))
+import v3map as _v3  # noqa: E402
 T = os.path.dirname(os.path.dirname(os.path.dirname(D)))
 sys.path.insert(0, os.path.join(T, 'scripts'))
 from tactical_framing import fit_orbit  # noqa: E402
@@ -25,8 +28,8 @@ M = {k: p['marks'] for k, p in PL.items()}
 DUR = {k: p['duration'] for k, p in PL.items()}
 E = lambda x, y: [r3(-x), r3(y)]
 OFF, DEF = ['O1', 'O2', 'O3', 'O4', 'O5'], ['X1', 'X2', 'X3', 'X4', 'X5']
-CHAPTERS = ['Understanding pick and roll defense', 'Drop coverage', 'Hedge coverage', 'Switch coverage', 'Blitz coverage',
-            'ICE coverage', 'Comparing all five coverages', 'Choosing the right coverage', 'Common defensive mistakes', 'Final summary']
+CHAPTERS = ['Understanding pick and roll defense', 'Drop coverage', 'Hedge and at the level', 'Switch coverage', 'Blitz coverage',
+            'ICE coverage', 'Comparing the coverages', 'Choosing the right coverage', 'Common defensive mistakes', 'Final summary']
 
 
 # ------------------------------------------------------------------------------------------------------------ cameras
@@ -68,6 +71,7 @@ space = lambda x, y, fr, to, r=0.9, rx=None, ang=0.0, color=GOLD: {'type': 'open
 ftext = lambda text, x, y, fr, to, size=0.55, color=WHITE: {'type': 'floorText', 'text': text, 'at': E(x, y), 'yaw': 0, 'size': size, 'color': color, 'plate': True, 'from': fr, 'to': to}
 cov = lambda a, b, fr, to, color=WHITE: {'type': 'covLink', 'a': a, 'b': b, 'color': color, 'from': fr, 'to': to}
 pin = lambda p, text, fr, to, tone='white', size=28: {'type': 'pin', 'player': p, 'text': text, 'tone': tone, 'size': size, 'from': fr, 'to': to}
+ppin = lambda p, text, pf, pt, tone='gold', size=28: {'type': 'pin', 'player': p, 'text': text, 'tone': tone, 'size': size, 'pfrom': pf, 'pto': pt}
 scr_ind = lambda fr, to, p='O5': {'type': 'screen', 'player': p, 'n': 1, 'flat': True, 'from': fr, 'to': to}
 
 
@@ -79,6 +83,7 @@ def passes(k, t_lo=0, t_hi=99, fr=None, to=None, color=WHITE):
 def build(words, voice, music=None):
     lines = json.load(open(os.path.join(D, 'script.json')))['lines']
     L = [[w for w in words if w['line'] == k] for k in range(len(lines))]
+    L = _v3.old_index(L, json.load(open(os.path.join(D, 'script.json'))))   # V3: keyed by V2 line index ('k+n' = inserted)
     S = lambda k: L[k][0]['start']
     Ee = lambda k: L[k][-1]['end']
 
@@ -276,25 +281,36 @@ def build(words, voice, music=None):
     t0 = cut['c2f']
     cut['ch3'] = r3(S(12) - 0.6)
     t1 = cut['ch3']
-    clip('02-depth', t0, t1, 'drop-good', [(t0, 1.95), (t1, 1.9501)], [key(t0, CAM_CLOSE), key(t1, push(CAM_CLOSE, 0.96), 'linear')],
-         markers(t0, t1) + [scr_ind(t0, t1), space(0.55, 5.1, W(11, 'drop'), t1, 0.75, color=WHITE), ftext('DEEP DROP', 0.55, 4.15, W(11, 'drop') + 0.1, t1, 0.5),
-                            space(0.95, 7.55, W(11, 'play'), t1, 0.75), ftext('HIGHER · AT THE LEVEL', 2.95, 7.55, W(11, 'play') + 0.1, t1, 0.5, GOLD)])
-    item('caption', S(11), W(11, 'Against', 1) - 0.1, text='NON-SHOOTER → DROP DEEPER', tone='white')
-    item('caption', W(11, 'Against', 1), t1, text='SHOOTER → PLAY HIGHER')
+    # V3 (audit 004-01): two separate decisions: the big's depth, then the guard's path (over the top / under the screen)
+    tA, tU = r3(W(11, 'And') - 0.15), r3(W(11, 'or') - 0.1)
+    clip('02-depth', t0, tA, 'drop-good', [(t0, 1.95), (tA, 1.9501)], [key(t0, CAM_CLOSE), key(tA, push(CAM_CLOSE, 0.96), 'linear')],
+         markers(t0, tA) + [scr_ind(t0, tA), space(0.55, 5.1, W(11, 'deeper'), tA, 0.75, color=WHITE), ftext('DEEP DROP', 0.55, 4.15, W(11, 'deeper') + 0.1, tA, 0.5),
+                            space(0.95, 7.55, W(11, 'higher'), tA, 0.75), ftext('HIGHER · AT THE LEVEL', 2.95, 7.55, W(11, 'higher') + 0.1, tA, 0.5, GOLD)])
+    item('point', S(11) - 0.1, tA, heading='Two separate decisions', items=[
+        {'text': "1 · The big's depth", 'at': r3(W(11, 'depth') - 0.3)}, {'text': 'Non-shooter → deeper', 'at': r3(W(11, 'deeper') - 0.1), 'tone': 'white'},
+        {'text': 'Shooter → higher', 'at': r3(W(11, 'higher') - 0.1), 'tone': 'white'}])
+    clip('02-over', tA, tU, 'drop-good', [(tA, 1.9), (W(11, 'over') + 0.2, 2.5), (tU, 3.3)], [key(tA, CAM_CLOSE), key(tU, CAM_CLOSE)],
+         std('drop-good', tA, tU) + [route('X1', 2.5, 3.6, W(11, 'over') - 0.2, tU, GOLD, True), ring('X1', W(11, 'over') - 0.1, tU, GOLD, 1.0, True)],
+         [pin('X1', 'OVER THE TOP · VS A SHOOTER', W(11, 'over'), tU, 'gold')])
+    item('caption', tA + 0.1, tU, text="2 · THE GUARD'S PATH", sub='over the top against a shooter')
+    clip('02-under', tU, t1, 'drop-under', [(tU, 2.0), (W(11, 'under') + 0.2, 2.6), (t1, 4.4)], [key(tU, CAM_CLOSE), key(t1, CAM_CLOSE)],
+         std('drop-under', tU, t1) + [route('X1', 2.25, 3.6, W(11, 'under') - 0.2, t1, WHITE, True), ring('X1', W(11, 'under') - 0.1, t1, WHITE, 1.0, True)],
+         [pin('X1', 'UNDER THE SCREEN · VS A NON-SHOOTER', W(11, 'under'), t1, 'white')])
+    item('caption', tU, t1, text="2 · THE GUARD'S PATH", sub='under the screen against a player who will not shoot')
 
     # =========================================================================================== CH3 HEDGE
     t0 = cut['ch3']
-    item('chapter', t0, Ee(12) + 0.7, n=3, total=10, title='HEDGE COVERAGE', sub='Show. Push the ball out. Recover.')
+    item('chapter', t0, Ee(12) + 0.7, n=3, total=10, title='HEDGE AND AT THE LEVEL', sub='Show. Force it wide. Recover.')
     cut['c3b'] = r3(S(14) - 0.2)
     t1 = cut['c3b']
     mh = M['hedge-good']
     g0 = Ee(12) + 0.4
-    clip('03-hedge', t0, t1, 'hedge-good', [(g0, 0.9), (W(13, 'jumps') + 0.1, 1.95), (W(13, 'pushes') + 0.2, 2.75), (t1, 3.25)],
+    clip('03-hedge', t0, t1, 'hedge-good', [(g0, 0.9), (W(13, 'jumps') + 0.1, 1.95), (W(13, 'force') + 0.2, 2.75), (t1, 3.25)],
          [key(t0, CAM_MAIN), key(W(13, 'jumps') - 0.5, CAM_CLOSE), key(t1, CAM_CLOSE)],
          std('hedge-good', t0, t1) + [route('X5', 1.9, 2.7, W(13, 'jumps') - 0.1, t1, GOLD, True), ring('X5', W(13, 'jumps'), t1, GOLD, 1.0, True),
-                                      route('O1', 2.2, 3.9, W(13, 'pushes') - 0.2, t1)],
-         [pin('X5', 'HEDGE: ABOVE THE SCREEN', W(13, 'jumps'), W(13, 'pushes') - 0.1, 'gold'), pin('O1', 'PUSHED AWAY', W(13, 'pushes'), t1, 'gold')])
-    item('name', S(13) - 0.2, W(13, 'pushes') - 0.1, text='HEDGE', sub='The big jumps out above the screen')
+                                      route('O1', 2.2, 3.9, W(13, 'force') - 0.2, t1)],
+         [pin('X5', 'HEDGE: ABOVE THE SCREEN', W(13, 'jumps'), W(13, 'force') - 0.1, 'gold'), pin('O1', 'FORCED WIDE', W(13, 'force'), t1, 'gold')])
+    item('name', S(13) - 0.2, W(13, 'force') - 0.1, text='HEDGE', sub='The big jumps out above the screen')
     t0 = cut['c3b']
     cut['c3c'] = r3(S(15) - 0.2)
     t1 = cut['c3c']
@@ -321,8 +337,8 @@ def build(words, voice, music=None):
     item('badge', gh - 0.1, t1, text='REPLAY · SLOW MOTION')
     item('caption', gh, t1, text='TWO RECOVERIES · ONE TAG')
     t0 = cut['c3d']
-    cut['ch4'] = r3(S(17) - 0.6)
-    t1 = cut['ch4']
+    cut['c3lv'] = r3(S('16+1') - 0.6)
+    t1 = cut['c3lv']
     ml = M['hedge-late']
     clip('03-late', t0, t1, 'hedge-late', [(t0, 1.7), (W(16, 'quick'), ml['p_roll'] - 0.1), (W(16, 'Short') - 0.2, ml['layup_in'] + 0.3), (t1, DUR['hedge-late'])],
          [key(t0, CAM_CLOSE), key(t1, CAM_CLOSE)],
@@ -332,6 +348,52 @@ def build(words, voice, music=None):
     item('badge', S(16), t1, text='THE COUNTER', tone='red')
     item('caption', S(16), W(16, 'Short') - 0.1, text='LATE RECOVERY → PASS BEHIND THE HEDGE', tone='red')
     item('caption', W(16, 'Short'), t1, text='SHORT ROLLS · SLIPS · QUICK PASSES', tone='red', sub='all attack the recovery time')
+
+    # ---------------------------------------------------------------- V3 (audit 004-04): AT THE LEVEL (4 new lines)
+    a1, a2, a3, a4 = '16+1', '16+2', '16+3', '16+4'
+    mv = M['level-good']
+    t0 = cut['c3lv']
+    cut['c3lv2'] = r3(S(a2) - 0.2)
+    t1 = cut['c3lv2']
+    clip('03-level', t0, t1, 'level-good', [(t0, 0.6), (W(a1, 'steps') + 0.1, 1.6), (W(a1, 'not') + 0.1, 2.0), (W(a1, 'slows') + 0.2, 2.6), (W(a1, 'close') + 0.2, 3.05), (t1, 3.2)],
+         [key(t0, CAM_MAIN), key(W(a1, 'steps') - 0.3, CAM_CLOSE), key(t1, CAM_CLOSE)],
+         std('level-good', t0, t1) + [ring('X5', W(a1, 'steps') - 0.1, t1, GOLD, 1.0, True),
+                                      ftext('HEDGE SPOT', 1.9, 10.5, W(a1, 'not') - 0.1, W(a1, 'shows'), 0.55, WHITE), ftext('DROP SPOT', 0.85, 5.6, W(a1, 'not') - 0.1, W(a1, 'shows'), 0.55, WHITE),
+                                      cov('X5', 'O5', W(a1, 'close') - 0.1, t1, GOLD)],
+         [pin('X5', 'AT THE LEVEL · NOT ABOVE', W(a1, 'steps'), W(a1, 'shows') - 0.1, 'gold'), pin('X5', 'SHOWS · SLOWS THE BALL', W(a1, 'shows'), W(a1, 'close') - 0.1, 'gold'),
+          pin('X5', 'CLOSE TO THE ROLLER', W(a1, 'close'), t1, 'gold')])
+    item('name', S(a1) - 0.2, W(a1, 'shows') - 0.1, text='AT THE LEVEL', sub='The big meets the screen at its level')
+    t0 = cut['c3lv2']
+    cut['c3lv3'] = r3(S(a3) - 0.2)
+    t1 = cut['c3lv3']
+    clip('03-level-back', t0, t1, 'level-good', [(t0, 2.4), (W(a2, 'fast') + 0.1, 3.3), (W(a2, 'retreats') + 0.3, 3.9), (W(a2, 'tags') + 0.3, 4.4), (t1, 4.6)],
+         [key(t0, CAM_CLOSE), key(t1, CAM_MAIN)],
+         std('level-good', t0, t1) + [route('X1', 2.5, 3.4, t0, W(a2, 'As')), ring('X1', S(a2), W(a2, 'As'), GOLD, 1.0, True),
+                                      route('X5', mv['back'], mv['back'] + 1.2, W(a2, 'retreats') - 0.3, t1, GOLD, True), ring('X3', W(a2, 'low') - 0.1, t1, GOLD, 1.0, True),
+                                      cov('X3', 'O5', W(a2, 'tags'), t1, GOLD)],
+         [pin('X1', 'OVER THE TOP · FAST', S(a2) + 0.1, W(a2, 'As') - 0.1, 'gold'), pin('X5', 'BACK TO THE ROLLER', W(a2, 'retreats') - 0.2, W(a2, 'low') - 0.1, 'gold'),
+          pin('X3', 'TAG', W(a2, 'tags') - 0.1, t1, 'gold')])
+    t0 = cut['c3lv3']
+    cut['c3lv4'] = r3(S(a4) - 0.2)
+    t1 = cut['c3lv4']
+    clip('03-level-why', t0, t1, 'level-good', [(t0, 4.6), (t1, DUR['level-good'])], [key(t0, CAM_MAIN), key(t0 + 0.6, CAM_PANEL), key(t1, CAM_PANEL)],
+         std('level-good', t0, t1) + passes('level-good', 0, 99, t0, t1), maxv=0.6)
+    item('point', t0 + 0.2, t1 + 0.2, heading='At the level', items=[
+        {'text': 'Between drop and hedge', 'at': r3(W(a3, 'between') - 0.1)}, {'text': 'More pressure than drop', 'at': r3(W(a3, 'more') - 0.1)},
+        {'text': 'Less risk than a hedge', 'at': r3(W(a3, 'less') - 0.1)}, {'text': 'Use it: pull-up shooter · mobile big', 'at': r3(W(a3, 'Use') - 0.1), 'tone': 'white'}])
+    t0 = cut['c3lv4']
+    cut['ch4'] = r3(S(17) - 0.6)
+    t1 = cut['ch4']
+    mk = M['level-late']
+    clip('03-level-late', t0, t1, 'level-late', [(t0, 2.0), (W(a4, 'slow') + 0.1, 2.9), (W(a4, 'pocket'), mk['p_roll'] - 0.05), (W(a4, 'behind') + 0.2, mk['p_roll_c'] + 0.3),
+                                                 (t1, DUR['level-late'] - 0.3)],
+         [key(t0, CAM_CLOSE), key(W(a4, 'behind'), CAM_CLOSE), key(t1, CAM_MAIN)],
+         std('level-late', t0, t1) + passes('level-late', 0, 99, t0, t1, GOLD) + [ring('X1', W(a4, 'guard') - 0.1, W(a4, 'pocket'), RED, 0.95),
+                                                                                 ring('O5', W(a4, 'short') - 0.1, t1, GOLD, 1.0, True)],
+         [pin('X1', 'SLOW OVER THE TOP', W(a4, 'guard'), W(a4, 'pocket') - 0.1, 'red'), pin('O5', 'SHORT ROLL · BEHIND THE BIG', W(a4, 'short') - 0.1, t1, 'gold'),
+          ppin('O3', '4 V 3', mk['p_kick_c'] - 0.2, mk['shot_in'], 'gold')])
+    item('badge', S(a4), t1, text='THE COUNTER', tone='red')
+    item('caption', S(a4), t1, text='SLOW GUARD → POCKET PASS · SHORT ROLL', tone='red', sub='they get behind the big')
 
     # =========================================================================================== CH4 SWITCH
     t0 = cut['ch4']
@@ -433,7 +495,7 @@ def build(words, voice, music=None):
     clip('05-vs', t0, t1, 'blitz-good', [(t0, 3.0), (t1, 3.0001)], [key(t0, CAM_MAIN), key(t1, CAM_MAIN)], markers(t0, t1))
     item('diagram', t0, t1 + 0.3, heading='HEDGE VERSUS BLITZ', panels=[
         {'play': 'hedge-good', 't0': 1.5, 't1': 5.3, 'label': 'HEDGE', 'sub': 'stops the ball · goes back', 'tone': 'gold', 'ring': ['X5']},
-        {'play': 'blitz-good', 't0': 1.5, 't1': 5.3, 'label': 'BLITZ', 'sub': 'stays · takes the ball away', 'tone': 'white', 'ring': ['X5', 'X1']}])
+        {'play': 'blitz-good', 't0': 1.5, 't1': 5.3, 'label': 'BLITZ', 'sub': 'stays · forces the ball out · 4 v 3 behind', 'tone': 'white', 'ring': ['X5', 'X1']}])
 
     # =========================================================================================== CH6 ICE
     t0 = cut['ch6']
@@ -481,26 +543,26 @@ def build(words, voice, music=None):
 
     # =========================================================================================== CH7 COMPARISON
     t0 = cut['ch7']
-    item('chapter', t0, Ee(32) + 0.6, n=7, total=10, title='COMPARING ALL FIVE COVERAGES')
+    item('chapter', t0, Ee(32) + 0.6, n=7, total=10, title='COMPARING THE COVERAGES')
     cut['c7b'] = r3(S(34) - 0.2)
     t1 = cut['c7b']
     clip('07-table', t0, t1, 'drop-good', [(t0, 2.1), (t1, 2.1001)], [key(t0, CAM_MAIN), key(t1, CAM_MAIN)], markers(t0, t1))
     ts = Ee(32) + 0.4
-    item('table', ts, t1 + 0.3, heading='FIVE COVERAGES · SAME ACTION', cols=[
-        {'text': 'DROP', 'at': r3(W(33, 'Drop') - 0.1)}, {'text': 'HEDGE', 'at': r3(W(33, 'Hedge') - 0.1)}, {'text': 'SWITCH', 'at': r3(W(33, 'Switch') - 0.1)},
+    item('table', ts, t1 + 0.3, heading='THE COVERAGES · SAME ACTION', cols=[
+        {'text': 'DROP', 'at': r3(W(33, 'Drop') - 0.1)}, {'text': 'AT LEVEL', 'at': r3(W(33, 'At') - 0.1)}, {'text': 'HEDGE', 'at': r3(W(33, 'Hedge') - 0.1)}, {'text': 'SWITCH', 'at': r3(W(33, 'Switch') - 0.1)},
         {'text': 'BLITZ', 'at': r3(W(33, 'Blitz') - 0.1)}, {'text': 'ICE', 'at': r3(W(33, 'Ice') - 0.1)}],
-        rows=[{'label': 'Primary objective', 'at': ts, 'cells': ['Protect the rim', 'Disrupt, then recover', 'Constant pressure', 'Take the ball away', 'Keep the ball out of the middle']},
-              {'label': 'Ball pressure', 'at': ts + 0.15, 'cells': ['Low', 'High, briefly', 'High', 'Maximum', 'Medium, directional']},
-              {'label': 'Rim protection', 'at': ts + 0.3, 'cells': ['High', 'Medium', 'Depends on matchups', 'Low: 3 v 4 behind', 'High: big on the baseline side']},
-              {'label': 'Rotations', 'at': ts + 0.45, 'cells': ['Few', 'Tag + two recoveries', 'Few (scram if needed)', 'Many', 'Few: weak side in help']},
-              {'label': 'Threat neutralised', 'at': ts + 0.6, 'cells': ['Drives, rolls to the rim', 'Rhythm, first penetration', 'The screen advantage', 'An elite creator', 'Middle penetration']},
-              {'label': 'Offensive counters', 'at': ts + 0.75, 'cells': ['Pull-up, floater, pop', 'Short roll, slip, pass behind', 'Mismatch, post-up, slip', 'Short roll 4 v 3, corner', 'Pop, re-screen, baseline']},
-              {'label': 'Personnel', 'at': ts + 0.9, 'cells': ['Rim-protecting big', 'Mobile big, quick feet', 'Interchangeable defenders', 'Long trappers, sharp rotators', 'Disciplined on-ball defender']}])
+        rows=[{'label': 'Primary objective', 'at': ts, 'cells': ['Protect the rim', 'Slow the ball, stay near the roller', 'Disrupt, then recover', 'Constant pressure', 'Take the ball away', 'Keep the ball out of the middle']},
+              {'label': 'Ball pressure', 'at': ts + 0.15, 'cells': ['Low', 'Medium', 'High, briefly', 'High', 'Maximum', 'Medium, directional']},
+              {'label': 'Rim protection', 'at': ts + 0.3, 'cells': ['High', 'Medium-high', 'Medium', 'Depends on matchups', 'Low: 3 v 4 behind', 'High: big on the baseline side']},
+              {'label': 'Rotations', 'at': ts + 0.45, 'cells': ['Few', 'Tag + one recovery', 'Tag + two recoveries', 'Few (scram if needed)', 'Many', 'Few: weak side in help']},
+              {'label': 'Threat neutralised', 'at': ts + 0.6, 'cells': ['Drives, rolls to the rim', 'The pull-up jumper', 'Rhythm, first penetration', 'The screen advantage', 'An elite creator', 'Middle penetration']},
+              {'label': 'Offensive counters', 'at': ts + 0.75, 'cells': ['Pull-up, floater, pop', 'Pocket pass, short roll', 'Short roll, slip, pass behind', 'Mismatch, post-up, slip', 'Short roll 4 v 3, corner', 'Pop, re-screen, baseline']},
+              {'label': 'Personnel', 'at': ts + 0.9, 'cells': ['Rim-protecting big', 'Mobile big', 'Mobile big, quick feet', 'Interchangeable defenders', 'Long trappers, sharp rotators', 'Disciplined on-ball defender']}])
     t0 = cut['c7b']
     cut['ch8'] = r3(S(35) - 0.6)
     t1 = cut['ch8']
     clip('07-diag', t0, t1, 'drop-good', [(t0, 2.1), (t1, 2.1001)], [key(t0, CAM_MAIN), key(t1, CAM_MAIN)], markers(t0, t1))
-    item('diagram', t0, t1 + 0.3, heading='SAME OFFENSE · FIVE ANSWERS', panels=[
+    item('diagram', t0, t1 + 0.3, heading='SAME OFFENSE · DIFFERENT ANSWERS', panels=[
         {'play': 'drop-good', 't0': 1.4, 't1': 4.4, 'label': 'DROP', 'tone': 'gold', 'ring': ['X5'], 'trail': 1.4},
         {'play': 'hedge-good', 't0': 1.4, 't1': 4.4, 'label': 'HEDGE', 'tone': 'gold', 'ring': ['X5'], 'trail': 1.4},
         {'play': 'switch-good', 't0': 1.4, 't1': 4.4, 'label': 'SWITCH', 'tone': 'gold', 'ring': ['X5'], 'trail': 1.4},
@@ -566,9 +628,9 @@ def build(words, voice, music=None):
     cut['c10b'] = r3(S(54) - 0.3)
     t1 = cut['c10b']
     clip('10-summary', t0, t1, 'drop-good', [(t0, 0.0), (t1, 6.0)], [key(t0, CAM_SUM), key(t1, push(CAM_SUM, 0.97), 'linear')], std('drop-good', t0, t1), maxv=0.55)
-    item('summary', Ee(52) + 0.3, t1 + 0.3, heading='FIVE COVERAGES', items=[
-        {'text': 'DROP · PROTECTS THE RIM', 'at': r3(W(53, 'Drop') - 0.1)}, {'text': 'HEDGE · DISRUPTS AND RECOVERS', 'at': r3(W(53, 'Hedge') - 0.1)},
-        {'text': 'SWITCH · KEEPS THE PRESSURE', 'at': r3(W(53, 'Switch') - 0.1)}, {'text': 'BLITZ · TAKES THE BALL AWAY', 'at': r3(W(53, 'Blitz') - 0.1)},
+    item('summary', Ee(52) + 0.3, t1 + 0.3, heading='THE COVERAGES', items=[
+        {'text': 'DROP · PROTECTS THE RIM', 'at': r3(W(53, 'Drop') - 0.1)}, {'text': 'AT THE LEVEL · HEDGE · DISRUPT AND RECOVER', 'at': r3(W(53, 'At') - 0.1)},
+        {'text': 'SWITCH · KEEPS THE PRESSURE', 'at': r3(W(53, 'Switch') - 0.1)}, {'text': 'BLITZ · FORCES THE BALL OUT', 'at': r3(W(53, 'Blitz') - 0.1)},
         {'text': 'ICE · KEEPS IT OUT OF THE MIDDLE', 'at': r3(W(53, 'Ice') - 0.1)}])
     cut['outro'] = r3(W(54, 'More') - 0.4)
     t0 = cut['c10b']

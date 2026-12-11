@@ -10,7 +10,10 @@ Plays: learn/episodes/E2AL-001/plays.py -> tactical/plays/e2al-*.json (validated
 """
 import argparse, json, math, os, re, sys
 
+
 D = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(os.path.dirname(D), '..', 'tools'))
+import v3map as _v3  # noqa: E402
 T = os.path.dirname(os.path.dirname(os.path.dirname(D)))
 sys.path.insert(0, os.path.join(T, 'scripts'))
 from tactical_framing import fit_orbit  # noqa: E402
@@ -88,6 +91,7 @@ def passes(k, t_lo=0, t_hi=99, fr=None, to=None):
 def build(words, voice, music=None):
     lines = json.load(open(os.path.join(D, 'script.json')))['lines']
     L = [[w for w in words if w['line'] == k] for k in range(len(lines))]
+    L = _v3.old_index(L, json.load(open(os.path.join(D, 'script.json'))))   # V3: keyed by V2 line index ('k+n' = inserted)
     S = lambda k: L[k][0]['start']
     Ee = lambda k: L[k][-1]['end']
 
@@ -162,11 +166,11 @@ def build(words, voice, music=None):
     m = M['c1-shift']
     cut['c1g'] = r3(S(7) - 0.25)
     t1 = cut['c1g']
-    g_w = t0 + 0.5                                   # wing release
+    g_w = max(t0 + 0.5, W(5, 'Ball') - 0.1)          # wing release (V3: after 'This is a common version...')
     hold_w = m['p_wing_c'] + 1.35                    # zone settled
     g_c = S(6) + 0.15                                # corner release (with "Ball to the corner")
     hold_c = m['p_corner_c'] + 1.3
-    rm = [[t0, m['p_wing'] - 0.5], [g_w + (hold_w - m['p_wing']) * 1.0 + 0.0, hold_w], [g_c - 0.45, hold_w + 0.0001],
+    rm = [[t0, m['p_wing'] - 0.5], [g_w - 0.5, m['p_wing'] - 0.4999], [g_w + (hold_w - m['p_wing']) * 1.0 + 0.0, hold_w], [g_c - 0.45, hold_w + 0.0001],
           [g_c, m['p_corner']], [g_c + (hold_c - m['p_corner']), hold_c], [t1, hold_c + 0.0002]]
     gw_c = g_w + (m['p_wing_c'] - m['p_wing'])
     gc_c = g_c + (m['p_corner_c'] - m['p_corner'])
@@ -179,7 +183,8 @@ def build(words, voice, music=None):
          pin('X5', 'BALL-SIDE BLOCK', W(5, 'middle'), W(5, 'weakside') - 0.1, 'gold'), pin('X3', 'PROTECTS THE RIM', W(5, 'weakside'), g_c - 0.5, 'gold'),
          pin('X4', 'TAKES THE CORNER', W(6, 'low'), W(6, 'middle') - 0.1, 'gold'), pin('X5', 'FRONTS THE POST', W(6, 'middle'), W(6, 'top') - 0.1, 'gold'),
          pin('X2', 'SINKS TO THE ELBOW', W(6, 'top'), t1, 'gold')])
-    item('caption', S(5), S(5) + 1.6, text='BALL TO THE WING')
+    item('caption', S(5), W(5, 'Ball') - 0.1, text='A COMMON VERSION', sub='coaches adjust the details', tone='white')
+    item('caption', W(5, 'Ball'), W(5, 'Ball') + 1.6, text='BALL TO THE WING')
     item('caption', S(6), S(6) + 1.6, text='BALL TO THE CORNER')
 
     # the goal (line 7): the rest of the passes at real speed, panel with the three goals
@@ -250,7 +255,7 @@ def build(words, voice, music=None):
     g_sh = S(14) + 0.2
     rm = [[t0, 0.0], [g_sh - mg['p1'] + 0.0, 0.0001], [t1, min(mg['end'], 0.0001 + (t1 - g_sh + mg['p1']) * 0.9)]]
     rm = [[t0, 0.0], [g_sh, 0.0001], [t1, min(mg['end'], (t1 - g_sh) * 0.95 + 0.0001)]]
-    tw = W(13, 'Every')
+    tw = W(13, 'Each')
     add('03-good', t0, 'c3-good', rm, [key(t0, CAM_TOP), key(t1, CAM_TOP)],
         markers(t0, t1) + [links(t0, g_sh)]
         + [cov(a, b, tw, g_sh - 0.2, GOLD) for a, b in (('O1', 'X1'), ('O1', 'X2'), ('O2', 'X2'), ('O2', 'X4'), ('O3', 'X1'), ('O3', 'X3'),
@@ -261,8 +266,8 @@ def build(words, voice, music=None):
         [pin('O1', 'SPLITS THE TOP', W(13, 'guard'), tw - 0.1, 'gold'), pin('O2', 'GAP', W(13, 'two'), tw - 0.1, 'gold'), pin('O3', 'GAP', W(13, 'two') + 0.15, tw - 0.1, 'gold'),
          pin('O4', 'HIGH POST', W(13, 'one', 1), tw - 0.1, 'gold'), pin('O5', 'SHORT CORNER', W(13, 'one', 2), tw - 0.1, 'gold')])
     item('badge', S(13), t1, text='CORRECT SPACING')
-    item('caption', tw, W(13, 'and', 1) - 0.1, text='EVERY ATTACKER FORCES TWO DEFENDERS TO DECIDE')
-    item('caption', W(13, 'and', 1), g_sh - 0.1, text='THE BALL ALWAYS HAS MORE THAN ONE OPTION', tone='white')
+    item('caption', tw, W(13, 'and', 1) - 0.1, text='EACH ATTACKER SITS BETWEEN TWO DEFENDERS', sub='the zone has to decide who takes him')
+    item('caption', W(13, 'and', 1), g_sh - 0.1, text='THE PASSER HAS MORE THAN ONE OPTION', tone='white')
     item('caption', g_sh, t1 + 0.1, text='THE ZONE SHIFTS → SHIFT INTO THE NEXT GAP')
 
     # ================================================================================= CH4 HIGH POST & SHORT CORNER
@@ -282,7 +287,7 @@ def build(words, voice, music=None):
     add('04-entry', t0, 'c4-r1', rm, [key(t0, CAM_CLOSE), key(t1, push(CAM_CLOSE, 0.95))],
         markers(t0, t1) + [links(t0, t1), route('O4', m1['flash'], m1['p_hp_c'], g_flash - 0.3, t1), space(0, 5.3, t0 + 0.5, g_flash + 0.6, 0.9)]
         + passes('c4-r1', 0, 99, t0, t1) + [ring('O4', g_flash + 1.0, t1, GOLD, 1.0, True)],
-        [pin('O4', 'FACES THE BASKET', W(16, 'catches'), t1, 'gold')])
+        [pin('O4', 'TWO-HAND CATCH', W(16, 'catches'), W(16, 'pivots') - 0.1, 'gold'), pin('O4', 'PIVOTS · FACES THE RIM', W(16, 'pivots'), t1, 'gold')])
     item('tag', Ee(15) + 0.6, END - 0.5, n=4, title='High post & short corner') if False else None
 
     def read(sid, k_label, k_line, play, mm, branch_from, extra_ov, title, sub, t_end_):
@@ -298,7 +303,7 @@ def build(words, voice, music=None):
     cut['r2'] = r3(S(19) - 0.25)
     read('r1', 17, 18, 'c4-r1', m1, None,
          lambda g0, te: [ring('O4', g0, te, GOLD, 1.0), ring('X5', g0, te, WHITE, 0.9)],
-         'READ 1 · NOBODY STEPS UP', 'four turns and shoots', cut['r2'])
+         'READ 1 · NOBODY STEPS UP', 'four is square to the rim · shoots', cut['r2'])
     cut['r3'] = r3(S(21) - 0.25)
     read('r2', 19, 20, 'c4-r2', m2, None,
          lambda g0, te: [ring('X5', g0, te, RED, 0.9), route('X5', m2['stepup'] - 0.1, m2['stepup'] + 0.9, g0, te, RED, True),
@@ -360,7 +365,7 @@ def build(words, voice, music=None):
     run('05-overload', 'c5-overload', cut['c5o'], cut['c5d'], cut['c5o'] + 0.05, p_st, 0.95,
         ov=[links(cut['c5o'], cut['c5d']), route('O3', 0.3, mo['p_wing'], cut['c5o'], cut['c5d']),
             band(['O2', 'O3', 'O5'], W(28, 'three'), cut['c5d'], GOLD, 0.16), ring('X2', W(28, 'Two'), cut['c5d'], RED, 0.9), ring('X4', W(28, 'Two'), cut['c5d'], RED, 0.9)])
-    item('caption', S(28) + 0.1, cut['c5d'], text='OVERLOAD · 3 v 2', sub='two defenders cannot cover three')
+    item('caption', S(28) + 0.1, cut['c5d'], text='OVERLOAD · 3 v 2', sub='move it quickly: two struggle to cover three')
     cut['ch6'] = r3(S(30) - 0.7)
     md = M['c5-drive']
     run('05-drive', 'c5-drive', cut['c5d'], cut['ch6'], S(29) + 0.1, 0.0, 0.85,

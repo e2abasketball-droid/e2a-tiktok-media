@@ -355,6 +355,40 @@ def c9_cornertrap():
     return reg(p)
 
 
+def c9_retreat():
+    """V3 (corrections batch 01, audit 014-04): BEFORE the trap closes. O2 catches on the wing, reads the trap coming
+    (X1 from the top, X4 from below) and uses a controlled retreat dribble up and out: the trap has to chase, cannot close,
+    and the new angle opens the pass down the sideline to O3, who lifts into the space X4 left. X4 recovers late."""
+    p = Play('e2al14-c9-retreat', 'E2AL-014 ch9: before the trap closes, retreat dribble, new angle, pass out')
+    p.start({'O1': 'L_SLOT', 'O2': 'R_WING', 'O3': 'R_CORNER', 'O4': 'L_CORNER', 'O5': HP}, Z('R_WING'), ball='O2')
+    c = 0.4
+    p.mark('p_wing_c', c)
+    tz = Z('R_WING_TRAP')
+    p.zone(0.25, {k: v for k, v in tz.items() if k not in ('X1', 'X4')}, react={k: 0.0 for k in tz})
+    # the trap starts: both trappers run at where the ball WAS
+    mv(p, 'X1', 0.3, [(4.15, 7.95)], 'closeout', tag='trap: comes from the top')
+    mv(p, 'X4', 0.3, [(4.6, 6.45)], 'closeout', tag='trap: comes from below')
+    p.mark('trap_comes', 0.3)
+    # O2 reads it early: controlled retreat dribble, up and out (away from both trappers)
+    p.act('O2', {'type': 'chin', 'from': r3(c + 0.05), 'to': r3(c + 0.35), 'face': 'ball'})
+    p.dribble('O2', 0.8, 1.9, [(5.35, 7.9), (5.6, 8.85)], 'jog', mark='retreat')
+    # the trappers have to chase: the trap never closes
+    mv(p, 'X1', 1.2, [(4.55, 9.15)], 'run', tag='chases, trap not closed')
+    mv(p, 'X4', 1.15, [(5.05, 7.75)], 'run', tag='chases, trap not closed')
+    # O3 lifts from the corner into the space X4 left; O1 and O5 keep the other outlets
+    mv(p, 'O3', 0.9, [(6.55, 3.2), (6.45, 5.25)], 'run', tag='lifts into the space behind X4')
+    mv(p, 'O1', 0.6, [(0.9, 9.7)], 'jog', tag='outlet behind')
+    mv(p, 'O5', 0.9, [(1.1, 4.6)], 'adjust', tag='outlet middle')
+    p.mark('angle', 2.0)
+    c2 = p.pass_('O2', 'O3', 2.15, style='chest', mark='p_out', min_hold=0.25)
+    face(p, 'O3', c2 + 0.05, c2 + 0.8)
+    # X4 has to turn and recover down to the new wing (late); X5 stays low and takes the corner side, X3 slides
+    p.zone(p.marks['p_out'] + 0.1, {'X4': (5.95, 6.15), 'X5': (5.1, 2.55), 'X3': (2.9, 4.7)}, only={'X4', 'X5', 'X3'},
+           react={'X4': 0.15, 'X5': 0.15, 'X3': 0.2})
+    p.claim(type='open', player='O3', at='p_out_c', min=1.5, says='the retreat dribble changed the angle: the trap never closed')
+    return reg(p, end=c2 + 1.5)
+
+
 def c9_reads():
     p, c = c9_wingtrap()
     face(p, 'O1', c + 0.05, c + 0.5)
@@ -362,6 +396,7 @@ def c9_reads():
     p.claim(type='open', player='O1', at='p_out_c', min=2.0, says='the guard behind the trap')
     reg(p, read='wing', end=c + 1.6)
     c9_cornertrap()
+    c9_retreat()
 
 
 # ------------------------------------------------------------------------------------------------ CH 10: advantages

@@ -103,11 +103,11 @@
   ],
   [
    "tag:calm, clear coaching tone",
-   "One chaser cannot guard two guards. Whichever guard he takes, the other one is free."
+   "One chaser struggles to guard two guards. Whichever guard he takes, the other one has space."
   ],
   [
    "tag:calm, clear coaching tone",
-   "So a wing defender must step up to help. That opens the gap behind him, and the pass to the wing or the high post."
+   "So a wing defender often steps up to help. That opens the gap behind him, and the pass to the wing or the high post."
   ],
   [
    "tag:slower, confident teaching",
@@ -115,15 +115,15 @@
   ],
   [
    "tag:calm, clear coaching tone",
-   "The corner is the hardest pass for this zone to guard. Only the baseline defender can reach it."
+   "The corner is the hardest pass for this zone to guard. In most versions, the baseline defender runs out to take it."
   ],
   [
    "tag:calm, clear coaching tone",
-   "When he runs out, the rim is empty behind him. The middle defender must drop, and the high post opens."
+   "When he does, the rim is empty behind him. The middle defender has to drop, and the high post opens."
   ],
   [
    "tag:calm, clear coaching tone",
-   "If the wing defender takes the corner instead, the wing and the short corner are free."
+   "Other versions send the wing defender to the corner. Then the wing and the short corner open up. Read who comes, and pass behind him."
   ],
   [
    "tag:calm, clear coaching tone",
@@ -139,7 +139,7 @@
   ],
   [
    "tag:calm, clear coaching tone",
-   "The high post is the middle of the zone. One catch there, and the defense must collapse."
+   "The high post is the middle of the zone. One catch there, and the defense has to decide: step up, pinch, or collapse."
   ],
   [
    "tag:calm, clear coaching tone",
@@ -163,15 +163,15 @@
   ],
   [
    "tag:calm, clear coaching tone",
-   "This zone traps at the wing and in the corner. A trap only works if you panic."
+   "This zone traps at the wing and in the corner. Staying calm is essential, but escaping a good trap also takes spacing, footwork, and ready outlets."
   ],
   [
    "tag:calm, clear coaching tone",
-   "Do not dribble away backwards. Stop, keep the ball high, pivot away from the pressure, and find the outlet."
+   "Before it closes, move the ball early, or use a retreat dribble to make space and change the angle. Once it closes, stop, keep the ball high, pivot away from the pressure, and find the outlet."
   ],
   [
    "tag:calm, clear coaching tone",
-   "Every trap leaves someone free: the guard behind it, the high post, or the short corner. Have all three outlets in place before the trap arrives."
+   "Every trap leaves space behind it: the guard behind it, the high post, or the short corner. Have all three outlets in place before the trap arrives."
   ],
   [
    "tag:calm, clear coaching tone",
@@ -212,6 +212,156 @@
   [
    "tag:slower, confident teaching",
    "That is how you attack a one-three-one zone."
+  ]
+ ],
+ "v3_map": [
+  [
+   "old",
+   0
+  ],
+  [
+   "old",
+   1
+  ],
+  [
+   "old",
+   2
+  ],
+  [
+   "old",
+   3
+  ],
+  [
+   "old",
+   4
+  ],
+  [
+   "old",
+   5
+  ],
+  [
+   "old",
+   6
+  ],
+  [
+   "old",
+   7
+  ],
+  [
+   "old",
+   8
+  ],
+  [
+   "chg",
+   9
+  ],
+  [
+   "chg",
+   10
+  ],
+  [
+   "old",
+   11
+  ],
+  [
+   "chg",
+   12
+  ],
+  [
+   "chg",
+   13
+  ],
+  [
+   "chg",
+   14
+  ],
+  [
+   "old",
+   15
+  ],
+  [
+   "old",
+   16
+  ],
+  [
+   "old",
+   17
+  ],
+  [
+   "chg",
+   18
+  ],
+  [
+   "old",
+   19
+  ],
+  [
+   "old",
+   20
+  ],
+  [
+   "old",
+   21
+  ],
+  [
+   "old",
+   22
+  ],
+  [
+   "old",
+   23
+  ],
+  [
+   "chg",
+   24
+  ],
+  [
+   "chg",
+   25
+  ],
+  [
+   "chg",
+   26
+  ],
+  [
+   "old",
+   27
+  ],
+  [
+   "old",
+   28
+  ],
+  [
+   "old",
+   29
+  ],
+  [
+   "old",
+   30
+  ],
+  [
+   "old",
+   31
+  ],
+  [
+   "old",
+   32
+  ],
+  [
+   "old",
+   33
+  ],
+  [
+   "old",
+   34
+  ],
+  [
+   "old",
+   35
+  ],
+  [
+   "old",
+   36
   ]
  ]
 }

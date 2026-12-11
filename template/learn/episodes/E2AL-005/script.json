@@ -49,7 +49,7 @@
   ],
   [
    "tag:calm, clear coaching tone",
-   "The wrong version: the wing plays behind, the receiver catches in the middle and sees the whole floor. The press is beaten."
+   "The wrong version: the wing plays behind, the receiver catches in the middle and sees the whole floor. Now the press is in trouble: the defense must sprint back below the ball, and recover."
   ],
   [
    "tag:calm, clear coaching tone",
@@ -73,7 +73,7 @@
   ],
   [
    "tag:calm, clear coaching tone",
-   "Once the offense has frontcourt status, FIBA rules do not let it return the ball to the backcourt. The half-court line becomes a defender."
+   "Once the offense controls the ball in its frontcourt, it cannot send it back and be the first to touch it in the backcourt. The half-court line becomes a defender."
   ],
   [
    "tag:calm, clear coaching tone",
@@ -89,7 +89,7 @@
   ],
   [
    "tag:calm, clear coaching tone",
-   "Two: the pass up the sideline. D two chases, D four cuts it off: a second trap near half court. D one rotates to the middle."
+   "Two: the pass up the sideline. D two chases, and if D four has the angle and D one covers the middle, they trap again near half court. If not, D four contains, and the press drops back."
   ],
   [
    "tag:calm, clear coaching tone",
@@ -105,7 +105,7 @@
   ],
   [
    "tag:calm, clear coaching tone",
-   "Good offense can beat a good press. Once the ball is past the trap and moving forward, it is over."
+   "Good offense can beat a good press. If the ball is stopped, or goes back, keep pressing. Once it is past the trap and moving forward, the press is over."
   ],
   [
    "tag:calm, clear coaching tone",
@@ -202,6 +202,208 @@
   [
    "tag:calm, clear coaching tone",
    "E2A Learn. More than a game."
+  ]
+ ],
+ "v3_map": [
+  [
+   "old",
+   0
+  ],
+  [
+   "old",
+   1
+  ],
+  [
+   "old",
+   2
+  ],
+  [
+   "old",
+   3
+  ],
+  [
+   "old",
+   4
+  ],
+  [
+   "old",
+   5
+  ],
+  [
+   "old",
+   6
+  ],
+  [
+   "old",
+   7
+  ],
+  [
+   "old",
+   8
+  ],
+  [
+   "old",
+   9
+  ],
+  [
+   "old",
+   10
+  ],
+  [
+   "chg",
+   11
+  ],
+  [
+   "old",
+   12
+  ],
+  [
+   "old",
+   13
+  ],
+  [
+   "old",
+   14
+  ],
+  [
+   "old",
+   15
+  ],
+  [
+   "old",
+   16
+  ],
+  [
+   "chg",
+   17
+  ],
+  [
+   "old",
+   18
+  ],
+  [
+   "old",
+   19
+  ],
+  [
+   "old",
+   20
+  ],
+  [
+   "chg",
+   21
+  ],
+  [
+   "old",
+   22
+  ],
+  [
+   "old",
+   23
+  ],
+  [
+   "old",
+   24
+  ],
+  [
+   "chg",
+   25
+  ],
+  [
+   "old",
+   26
+  ],
+  [
+   "old",
+   27
+  ],
+  [
+   "old",
+   28
+  ],
+  [
+   "old",
+   29
+  ],
+  [
+   "old",
+   30
+  ],
+  [
+   "old",
+   31
+  ],
+  [
+   "old",
+   32
+  ],
+  [
+   "old",
+   33
+  ],
+  [
+   "old",
+   34
+  ],
+  [
+   "old",
+   35
+  ],
+  [
+   "old",
+   36
+  ],
+  [
+   "old",
+   37
+  ],
+  [
+   "old",
+   38
+  ],
+  [
+   "old",
+   39
+  ],
+  [
+   "old",
+   40
+  ],
+  [
+   "old",
+   41
+  ],
+  [
+   "old",
+   42
+  ],
+  [
+   "old",
+   43
+  ],
+  [
+   "old",
+   44
+  ],
+  [
+   "old",
+   45
+  ],
+  [
+   "old",
+   46
+  ],
+  [
+   "old",
+   47
+  ],
+  [
+   "old",
+   48
+  ],
+  [
+   "old",
+   49
   ]
  ]
 }

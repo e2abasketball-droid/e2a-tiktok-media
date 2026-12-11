@@ -74,11 +74,11 @@
   ],
   [
    "tag:calm, clear coaching tone",
-   "The diamond press attacks the inbound and traps the deep corner. The two-two-one lets the first pass in, traps nearer half court, and stays deeper."
+   "In the versions we teach, the diamond press attacks the inbound and traps the deep corner. The two-two-one lets the first pass in, traps nearer half court, and stays deeper."
   ],
   [
    "tag:calm, clear coaching tone",
-   "Neither is safer by definition. They ask different questions."
+   "Neither is safer by definition, and both can trap in other spots. They ask different questions."
   ],
   [
    "tag:calm, clear coaching tone",
@@ -154,7 +154,7 @@
   ],
   [
    "tag:calm, clear coaching tone",
-   "The pass back is allowed: it goes away from the basket."
+   "The pass back is allowed. It goes away from the basket, but it can reverse the ball to the other side, so the whole press shifts with it."
   ],
   [
    "tag:calm, clear coaching tone",
@@ -214,7 +214,7 @@
   ],
   [
    "tag:calm, clear coaching tone",
-   "Talk. The front line becomes the top of a two-three zone. The second line and D five become the back three."
+   "Talk. In this example, we recover into a two-three zone: the front line becomes the top, the second line and D five the back three. Other teams recover to man-to-man."
   ],
   [
    "tag:calm, clear coaching tone",
@@ -303,6 +303,252 @@
   [
    "tag:calm, warm, confident close",
    "E2A Learn. More than a game."
+  ]
+ ],
+ "v3_map": [
+  [
+   "old",
+   0
+  ],
+  [
+   "old",
+   1
+  ],
+  [
+   "old",
+   2
+  ],
+  [
+   "chg",
+   3
+  ],
+  [
+   "chg",
+   4
+  ],
+  [
+   "old",
+   5
+  ],
+  [
+   "old",
+   6
+  ],
+  [
+   "old",
+   7
+  ],
+  [
+   "old",
+   8
+  ],
+  [
+   "old",
+   9
+  ],
+  [
+   "old",
+   10
+  ],
+  [
+   "old",
+   11
+  ],
+  [
+   "old",
+   12
+  ],
+  [
+   "old",
+   13
+  ],
+  [
+   "old",
+   14
+  ],
+  [
+   "old",
+   15
+  ],
+  [
+   "old",
+   16
+  ],
+  [
+   "old",
+   17
+  ],
+  [
+   "old",
+   18
+  ],
+  [
+   "old",
+   19
+  ],
+  [
+   "old",
+   20
+  ],
+  [
+   "old",
+   21
+  ],
+  [
+   "old",
+   22
+  ],
+  [
+   "chg",
+   23
+  ],
+  [
+   "old",
+   24
+  ],
+  [
+   "old",
+   25
+  ],
+  [
+   "old",
+   26
+  ],
+  [
+   "old",
+   27
+  ],
+  [
+   "old",
+   28
+  ],
+  [
+   "old",
+   29
+  ],
+  [
+   "old",
+   30
+  ],
+  [
+   "old",
+   31
+  ],
+  [
+   "old",
+   32
+  ],
+  [
+   "old",
+   33
+  ],
+  [
+   "old",
+   34
+  ],
+  [
+   "old",
+   35
+  ],
+  [
+   "old",
+   36
+  ],
+  [
+   "old",
+   37
+  ],
+  [
+   "chg",
+   38
+  ],
+  [
+   "old",
+   39
+  ],
+  [
+   "old",
+   40
+  ],
+  [
+   "old",
+   41
+  ],
+  [
+   "old",
+   42
+  ],
+  [
+   "old",
+   43
+  ],
+  [
+   "old",
+   44
+  ],
+  [
+   "old",
+   45
+  ],
+  [
+   "old",
+   46
+  ],
+  [
+   "old",
+   47
+  ],
+  [
+   "old",
+   48
+  ],
+  [
+   "old",
+   49
+  ],
+  [
+   "old",
+   50
+  ],
+  [
+   "old",
+   51
+  ],
+  [
+   "old",
+   52
+  ],
+  [
+   "old",
+   53
+  ],
+  [
+   "old",
+   54
+  ],
+  [
+   "old",
+   55
+  ],
+  [
+   "old",
+   56
+  ],
+  [
+   "old",
+   57
+  ],
+  [
+   "old",
+   58
+  ],
+  [
+   "old",
+   59
+  ],
+  [
+   "old",
+   60
   ]
  ]
 }

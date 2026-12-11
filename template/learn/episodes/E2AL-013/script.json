@@ -85,7 +85,7 @@
   ],
   [
    "tag:slower, teaching",
-   "Trap on the pass, not after the catch. A late trap gets split."
+   "Leave on the pass, so the trap closes as the ball arrives. A late trap gets split. If you cannot close it, or the outlets are open, contain instead."
   ],
   [
    "tag:calm, clear",
@@ -141,7 +141,7 @@
   ],
   [
    "tag:slower, teaching",
-   "Ball in the air, defenders in the air. Read the passer, and leave early."
+   "Move while the ball is in the air, not after the catch. Read the passer, and leave early."
   ],
   [
    "tag:calm, clear",
@@ -149,11 +149,11 @@
   ],
   [
    "tag:calm, clear",
-   "On the shot, the baseline and the middle take the inside. The weak-side wing crashes and boxes out."
+   "On the shot, find the most dangerous rebounder near you, and make contact first. In this rotation, the baseline and the middle take the inside, and the weak-side wing crashes and boxes out."
   ],
   [
    "tag:calm, clear",
-   "The chaser takes the long rebound."
+   "The chaser usually takes the long rebound."
   ],
   [
    "tag:punchy",
@@ -186,6 +186,192 @@
   [
    "tag:punchy",
    "E2A Learn. More than a game."
+  ]
+ ],
+ "v3_map": [
+  [
+   "old",
+   0
+  ],
+  [
+   "old",
+   1
+  ],
+  [
+   "old",
+   2
+  ],
+  [
+   "old",
+   3
+  ],
+  [
+   "old",
+   4
+  ],
+  [
+   "old",
+   5
+  ],
+  [
+   "old",
+   6
+  ],
+  [
+   "old",
+   7
+  ],
+  [
+   "old",
+   8
+  ],
+  [
+   "old",
+   9
+  ],
+  [
+   "old",
+   10
+  ],
+  [
+   "old",
+   11
+  ],
+  [
+   "old",
+   12
+  ],
+  [
+   "old",
+   13
+  ],
+  [
+   "old",
+   14
+  ],
+  [
+   "old",
+   15
+  ],
+  [
+   "old",
+   16
+  ],
+  [
+   "old",
+   17
+  ],
+  [
+   "old",
+   18
+  ],
+  [
+   "old",
+   19
+  ],
+  [
+   "chg",
+   20
+  ],
+  [
+   "old",
+   21
+  ],
+  [
+   "old",
+   22
+  ],
+  [
+   "old",
+   23
+  ],
+  [
+   "old",
+   24
+  ],
+  [
+   "old",
+   25
+  ],
+  [
+   "old",
+   26
+  ],
+  [
+   "old",
+   27
+  ],
+  [
+   "old",
+   28
+  ],
+  [
+   "old",
+   29
+  ],
+  [
+   "old",
+   30
+  ],
+  [
+   "old",
+   31
+  ],
+  [
+   "old",
+   32
+  ],
+  [
+   "old",
+   33
+  ],
+  [
+   "chg",
+   34
+  ],
+  [
+   "old",
+   35
+  ],
+  [
+   "chg",
+   36
+  ],
+  [
+   "chg",
+   37
+  ],
+  [
+   "old",
+   38
+  ],
+  [
+   "old",
+   39
+  ],
+  [
+   "old",
+   40
+  ],
+  [
+   "old",
+   41
+  ],
+  [
+   "old",
+   42
+  ],
+  [
+   "old",
+   43
+  ],
+  [
+   "old",
+   44
+  ],
+  [
+   "old",
+   45
   ]
  ]
 }

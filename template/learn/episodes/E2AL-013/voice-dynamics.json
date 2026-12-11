@@ -7,9 +7,9 @@
   "TP": -5.1
  },
  "voice_out": {
-  "I": -16.3,
-  "LRA": 5.9,
-  "TP": -1.9
+  "I": -16.2,
+  "LRA": 6.0,
+  "TP": -2.0
  },
  "lines": [
   {
@@ -18,7 +18,7 @@
    "target_off": 0.0,
    "level_in_db": -17.23,
    "gain_db": 0.0,
-   "level_out_rel_db": 1.89
+   "level_out_rel_db": 1.88
   },
   {
    "text": "The formation, the five roles, the rotations, the traps, and how offenses attack it.",
@@ -26,7 +26,7 @@
    "target_off": 0.0,
    "level_in_db": -18.41,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.71
+   "level_out_rel_db": 0.7
   },
   {
    "text": "One on top. Three across the free-throw line. One on the baseline.",
@@ -34,7 +34,7 @@
    "target_off": 0.0,
    "level_in_db": -19.03,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.1
+   "level_out_rel_db": 0.09
   },
   {
    "text": "It is built to pressure: push the ball to the sideline, trap it, and take away the easy pass.",
@@ -42,7 +42,7 @@
    "target_off": 0.0,
    "level_in_db": -19.24,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.06
+   "level_out_rel_db": -0.07
   },
   {
    "text": "The weak spots are the corners, the short corners and the glass. One defender guards both corners.",
@@ -50,7 +50,7 @@
    "target_off": 0.0,
    "level_in_db": -19.09,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.13
+   "level_out_rel_db": 0.12
   },
   {
    "text": "And it is never static. All five move on every pass, while the ball is in the air.",
@@ -58,7 +58,7 @@
    "target_off": 0.0,
    "level_in_db": -18.88,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.36
+   "level_out_rel_db": 0.35
   },
   {
    "text": "The chaser. Pressures the ball, turns it to one side, and cuts off the pass back to the top.",
@@ -66,7 +66,7 @@
    "target_off": 0.0,
    "level_in_db": -19.39,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.32
+   "level_out_rel_db": -0.33
   },
   {
    "text": "The wings. On the ball side, contain or trap. On the weak side, sink to the rim and read the skip.",
@@ -74,7 +74,7 @@
    "target_off": 0.0,
    "level_in_db": -19.34,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.19
+   "level_out_rel_db": -0.2
   },
   {
    "text": "The middle. Owns the high post, and stays between the ball and the middle of the floor.",
@@ -82,7 +82,7 @@
    "target_off": 0.0,
    "level_in_db": -18.57,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.58
+   "level_out_rel_db": 0.57
   },
   {
    "text": "The baseline defender. Protects the rim, and covers both corners, depending on the ball.",
@@ -98,7 +98,7 @@
    "target_off": 0.0,
    "level_in_db": -19.33,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.18
+   "level_out_rel_db": -0.19
   },
   {
    "text": "Ball at the top. The chaser pressures. The wings at the free-throw line. The middle at the high post. The baseline at the rim.",
@@ -106,7 +106,7 @@
    "target_off": 0.0,
    "level_in_db": -19.73,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.59
+   "level_out_rel_db": -0.6
   },
   {
    "text": "Pass to the right wing. The wing closes out. The chaser drops to the slot. The middle shades. The baseline slides to the block. The left wing sinks.",
@@ -114,7 +114,7 @@
    "target_off": 0.0,
    "level_in_db": -19.61,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.43
+   "level_out_rel_db": -0.44
   },
   {
    "text": "Corner. The baseline defender takes it. The wing cuts off the pass back. The middle drops to the post.",
@@ -122,7 +122,7 @@
    "target_off": 0.0,
    "level_in_db": -20.66,
    "gain_db": 0.1,
-   "level_out_rel_db": -1.56
+   "level_out_rel_db": -1.57
   },
   {
    "text": "Back to the wing, to the top, and over to the left. The whole picture flips.",
@@ -138,7 +138,7 @@
    "target_off": 0.0,
    "level_in_db": -18.55,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.62
+   "level_out_rel_db": 0.6
   },
   {
    "text": "The corner is the best place to trap. The sideline and the baseline are two extra defenders.",
@@ -146,7 +146,7 @@
    "target_off": 0.0,
    "level_in_db": -18.32,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.63
+   "level_out_rel_db": 0.61
   },
   {
    "text": "The baseline defender comes from the inside and takes the baseline. The wing comes down from the top. No gap.",
@@ -154,7 +154,7 @@
    "target_off": 0.0,
    "level_in_db": -19.23,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.08
+   "level_out_rel_db": -0.09
   },
   {
    "text": "The others take away the escape passes. The chaser denies the wing, the middle fronts the post, the left wing protects the rim.",
@@ -168,17 +168,17 @@
    "text": "Hands high, no reaching. The lob hangs in the air, and the chaser picks it off.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -17.04,
+   "level_in_db": -17.11,
    "gain_db": 0.0,
-   "level_out_rel_db": 1.91
+   "level_out_rel_db": 1.82
   },
   {
-   "text": "Trap on the pass, not after the catch. A late trap gets split.",
+   "text": "Leave on the pass, so the trap closes as the ball arrives. A late trap gets split. If you cannot close it, or the outlets are open, contain instead.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.2,
+   "level_in_db": -19.27,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.18
+   "level_out_rel_db": -0.12
   },
   {
    "text": "On the wing, the chaser and the wing trap together.",
@@ -194,7 +194,7 @@
    "target_off": 0.0,
    "level_in_db": -19.39,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.25
+   "level_out_rel_db": -0.26
   },
   {
    "text": "The middle denies the flash. The baseline defender denies the corner. The left wing becomes the interceptor.",
@@ -202,7 +202,7 @@
    "target_off": 0.0,
    "level_in_db": -19.24,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.17
+   "level_out_rel_db": -0.18
   },
   {
    "text": "A soft skip. The interceptor reads the passer's eyes, and steals it.",
@@ -210,7 +210,7 @@
    "target_off": 0.0,
    "level_in_db": -18.86,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.18
+   "level_out_rel_db": 0.17
   },
   {
    "text": "The risk is the weak side. A quick, hard skip beats a slow trap.",
@@ -218,7 +218,7 @@
    "target_off": 0.0,
    "level_in_db": -19.42,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.47
+   "level_out_rel_db": -0.49
   },
   {
    "text": "The high post is the heart of the zone. The middle defender owns it.",
@@ -226,7 +226,7 @@
    "target_off": 0.0,
    "level_in_db": -18.26,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.67
+   "level_out_rel_db": 0.65
   },
   {
    "text": "Ball on the wing. He stands between the ball and the flash. No easy pass into the middle.",
@@ -234,7 +234,7 @@
    "target_off": 0.0,
    "level_in_db": -18.2,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.88
+   "level_out_rel_db": 0.87
   },
   {
    "text": "Now he watches the ball. The flash is open, the trap is beaten with one pass, and the defense is chasing.",
@@ -242,7 +242,7 @@
    "target_off": 0.0,
    "level_in_db": -17.81,
    "gain_db": 0.0,
-   "level_out_rel_db": 1.06
+   "level_out_rel_db": 1.03
   },
   {
    "text": "If the ball gets in: the middle plays it, the chaser digs from behind, the wings pinch, the baseline holds the rim.",
@@ -250,7 +250,7 @@
    "target_off": 0.0,
    "level_in_db": -18.17,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.88
+   "level_out_rel_db": 0.87
   },
   {
    "text": "Skip passes are the natural answer to a one-three-one.",
@@ -266,7 +266,7 @@
    "target_off": 0.0,
    "level_in_db": -18.9,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.21
+   "level_out_rel_db": 0.2
   },
   {
    "text": "Skip to the far corner. The baseline defender sprints along the baseline, and arrives with high hands.",
@@ -274,47 +274,47 @@
    "target_off": 0.0,
    "level_in_db": -18.82,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.24
+   "level_out_rel_db": 0.23
   },
   {
    "text": "Late, and it is an open three. That is the weakness the offense is hunting.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.8,
+   "level_in_db": -18.89,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.07
+   "level_out_rel_db": -0.19
   },
   {
-   "text": "Ball in the air, defenders in the air. Read the passer, and leave early.",
+   "text": "Move while the ball is in the air, not after the catch. Read the passer, and leave early.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -17.88,
+   "level_in_db": -17.95,
    "gain_db": 0.0,
-   "level_out_rel_db": 1.09
+   "level_out_rel_db": 1.2
   },
   {
    "text": "Rebounding is the price of the one-three-one. After a trap, defenders are out of position.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.81,
+   "level_in_db": -19.88,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.74
+   "level_out_rel_db": -0.82
   },
   {
-   "text": "On the shot, the baseline and the middle take the inside. The weak-side wing crashes and boxes out.",
+   "text": "On the shot, find the most dangerous rebounder near you, and make contact first. In this rotation, the baseline and the middle take the inside, and the weak-side wing crashes and boxes out.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.69,
+   "level_in_db": -18.68,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.46
+   "level_out_rel_db": 0.49
   },
   {
-   "text": "The chaser takes the long rebound.",
+   "text": "The chaser usually takes the long rebound.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.54,
+   "level_in_db": -19.16,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.49
+   "level_out_rel_db": -0.02
   },
   {
    "text": "The stop ends with the ball in our hands. Secure it, outlet, run.",
@@ -322,7 +322,7 @@
    "target_off": 0.0,
    "level_in_db": -17.88,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.78
+   "level_out_rel_db": 0.76
   },
   {
    "text": "Mistake one. A static zone. The ball moves, the defense waits. Correct: move on the pass.",
@@ -330,7 +330,7 @@
    "target_off": 0.0,
    "level_in_db": -21.48,
    "gain_db": 0.93,
-   "level_out_rel_db": -1.69
+   "level_out_rel_db": -1.71
   },
   {
    "text": "Mistake two. A soft trap. A gap between the trappers, and the ball splits it. Correct: close the gap.",
@@ -338,7 +338,7 @@
    "target_off": 0.0,
    "level_in_db": -21.77,
    "gain_db": 1.21,
-   "level_out_rel_db": -1.77
+   "level_out_rel_db": -1.79
   },
   {
    "text": "Mistake three. The middle watches the ball, and the flash catches it. Correct: see ball and cutter.",
@@ -346,7 +346,7 @@
    "target_off": 0.0,
    "level_in_db": -20.72,
    "gain_db": 0.16,
-   "level_out_rel_db": -1.42
+   "level_out_rel_db": -1.43
   },
   {
    "text": "Mistake four. The baseline defender stays home, and the corner is open. Correct: leave on the pass.",
@@ -354,7 +354,7 @@
    "target_off": 0.0,
    "level_in_db": -21.22,
    "gain_db": 0.66,
-   "level_out_rel_db": -1.63
+   "level_out_rel_db": -1.64
   },
   {
    "text": "Mistake five. No box-out, and a second shot. Correct: find a body.",
@@ -362,7 +362,7 @@
    "target_off": 0.0,
    "level_in_db": -21.86,
    "gain_db": 1.3,
-   "level_out_rel_db": -2.1
+   "level_out_rel_db": -2.12
   },
   {
    "text": "Pressure the ball. Trap the corners and the wings. Deny the middle. Cover both corners from the baseline. Fly on the skip. Finish with the rebound.",
@@ -370,7 +370,7 @@
    "target_off": 0.0,
    "level_in_db": -18.99,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.04
+   "level_out_rel_db": 0.02
   },
   {
    "text": "E2A Learn. More than a game.",
@@ -378,12 +378,12 @@
    "target_off": 0.0,
    "level_in_db": -18.86,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.28
+   "level_out_rel_db": 0.26
   }
  ],
  "mix": {
   "I": -14.6,
-  "LRA": 6.0,
+  "LRA": 6.1,
   "TP": -1.5
  }
 }

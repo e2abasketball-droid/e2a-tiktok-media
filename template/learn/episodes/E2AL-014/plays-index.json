@@ -300,6 +300,20 @@
    "end": 7.672
   }
  },
+ "e2al14-c9-retreat": {
+  "title": "E2AL-014 ch9: before the trap closes, retreat dribble, new angle, pass out",
+  "duration": 4.236,
+  "marks": {
+   "start": 0.0,
+   "p_wing_c": 0.4,
+   "trap_comes": 0.3,
+   "retreat": 0.8,
+   "angle": 2.0,
+   "p_out": 2.15,
+   "p_out_c": 2.736,
+   "end": 4.236
+  }
+ },
  "e2al14-c10-short": {
   "title": "E2AL-014 ch10: out of the trap, fast pass, the long closeout stops short: shoot",
   "duration": 7.404,

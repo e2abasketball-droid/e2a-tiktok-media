@@ -1,461 +1,493 @@
 {
  "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
- "reference_db": -20.17,
+ "reference_db": -19.85,
  "voice_in": {
-  "I": -24.8,
-  "LRA": 5.1,
+  "I": -24.9,
+  "LRA": 5.3,
   "TP": -4.4
  },
  "voice_out": {
-  "I": -16.2,
-  "LRA": 4.6,
+  "I": -16.3,
+  "LRA": 4.7,
   "TP": -1.8
  },
  "lines": [
   {
-   "text": "Pick and roll defensive coverages. Drop, hedge, switch, blitz and Ice: how each works, why a coach chooses it, and what it gives up.",
+   "text": "Pick and roll defensive coverages. Drop, hedge, at the level, switch, blitz and Ice: how each works, why a coach chooses it, and what it gives up.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.87,
+   "level_in_db": -18.96,
    "gain_db": 0.0,
-   "level_out_rel_db": 1.26
+   "level_out_rel_db": 0.84
   },
   {
    "text": "Chapter one. Understanding pick and roll defense.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.86,
+   "level_in_db": -19.79,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.21
+   "level_out_rel_db": -0.02
   },
   {
    "text": "One screen puts two defenders in trouble. The ball handler's defender must get through the screen. The screener's defender must stop the ball, and still find the roller.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.65,
+   "level_in_db": -18.58,
    "gain_db": 0.0,
-   "level_out_rel_db": 1.57
+   "level_out_rel_db": 1.34
   },
   {
    "text": "Behind them, the low man protects the rim and tags the roller. The other two help, and stay ready to close out. It is a five-player job.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.14,
+   "level_in_db": -19.07,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.95
+   "level_out_rel_db": 0.72
   },
   {
    "text": "The choice depends on the ball handler, the screener, your personnel, the screen location, the spacing and the game situation.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.98,
+   "level_in_db": -18.91,
    "gain_db": 0.0,
-   "level_out_rel_db": 1.25
+   "level_out_rel_db": 1.02
   },
   {
    "text": "Chapter two. Drop coverage.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -22.38,
-   "gain_db": 0.71,
-   "level_out_rel_db": -1.97
+   "level_in_db": -22.3,
+   "gain_db": 0.96,
+   "level_out_rel_db": -2.03
   },
   {
    "text": "The screener's defender stays below the screen. The ball handler's defender fights over the top, and chases from behind.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.13,
+   "level_in_db": -19.06,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.99
+   "level_out_rel_db": 0.75
   },
   {
    "text": "The big plays two on two, between the ball and the roller, until his teammate recovers.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.31,
+   "level_in_db": -19.23,
    "gain_db": 0.0,
-   "level_out_rel_db": 1.02
+   "level_out_rel_db": 0.79
   },
   {
    "text": "The goal: protect the rim, limit the roll, keep the big near the paint. Here, the defense wins. The ball goes back out.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.77,
+   "level_in_db": -19.7,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.42
+   "level_out_rel_db": 0.18
   },
   {
    "text": "But drop gives up space. A shooter pulls up in front of the big. Floaters live there too.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -20.17,
+   "level_in_db": -20.1,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.03
+   "level_out_rel_db": -0.21
   },
   {
    "text": "And if the screener pops, the big is too deep to close out.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -21.62,
+   "level_in_db": -19.94,
    "gain_db": 0.0,
-   "level_out_rel_db": -1.38
+   "level_out_rel_db": -0.01
   },
   {
-   "text": "Against a non-shooter, drop deeper. Against a shooter, play higher.",
+   "text": "Two separate decisions. The big's depth: deeper against a non-shooter, higher against a shooter. And the guard's path: over the top against a shooter, or under the screen against a player who will not shoot.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -20.48,
+   "level_in_db": -19.21,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.23
+   "level_out_rel_db": 0.77
   },
   {
-   "text": "Chapter three. Hedge coverage.",
+   "text": "Chapter three. Hedge coverage, and at the level.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -22.58,
-   "gain_db": 0.91,
-   "level_out_rel_db": -1.74
+   "level_in_db": -20.11,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.24
   },
   {
-   "text": "The screener's defender jumps out above the screen, and pushes the ball handler away.",
+   "text": "The screener's defender jumps out above the screen, and uses his body and angle to force the ball handler wide, away from the basket.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.86,
+   "level_in_db": -18.1,
    "gain_db": 0.0,
-   "level_out_rel_db": 1.38
+   "level_out_rel_db": 1.85
   },
   {
    "text": "The ball handler's defender recovers over the top. The hedge goes back to the roller, while the low man tags him. Timing, communication and recovery speed decide it.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.14,
+   "level_in_db": -19.06,
    "gain_db": 0.0,
-   "level_out_rel_db": 1.03
+   "level_out_rel_db": 0.8
   },
   {
    "text": "The goal: break the rhythm, and stop penetration. Here, the hedge works. Two recoveries, one tag.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -20.36,
+   "level_in_db": -20.29,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.18
+   "level_out_rel_db": -0.41
   },
   {
    "text": "But if the recovery is late, one quick pass behind the hedge finds the roller. Short rolls and slips attack the same weakness.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.69,
+   "level_in_db": -18.71,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.49
+   "level_out_rel_db": 1.17
+  },
+  {
+   "text": "At the level. The big steps up to the level of the screen, not above it. He shows his body, slows the ball, and stays close to the roller.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.62,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.41
+  },
+  {
+   "text": "The ball handler's defender fights over the top, fast. As soon as he is back, the big retreats to the roller, and the low man tags.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.48,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.53
+  },
+  {
+   "text": "It sits between drop and hedge: more pressure than drop, less risk than a hedge. Use it against a pull-up shooter, with a mobile big.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.44,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.55
+  },
+  {
+   "text": "The price: if the guard is slow, the pocket pass and the short roll get behind the big.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.44,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.65
   },
   {
    "text": "Chapter four. Switch coverage.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -22.82,
-   "gain_db": 1.14,
-   "level_out_rel_db": -1.79
+   "level_in_db": -22.74,
+   "gain_db": 1.39,
+   "level_out_rel_db": -1.85
   },
   {
    "text": "The call comes before the screen. The screener's defender steps up flat and takes the ball. The ball handler's defender stays attached to the roller.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.46,
+   "level_in_db": -19.39,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.75
+   "level_out_rel_db": 0.51
   },
   {
    "text": "The goal: continuous ball pressure, no advantage from the screen, simpler rotations.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.89,
+   "level_in_db": -18.82,
    "gain_db": 0.0,
-   "level_out_rel_db": 1.3
+   "level_out_rel_db": 1.07
   },
   {
    "text": "The risk: mismatches. A big on a quick guard, a small guard on a post player.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.72,
+   "level_in_db": -19.65,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.49
+   "level_out_rel_db": 0.26
   },
   {
    "text": "A poor switch: a late call, too much separation, and the ball handler drives through the gap.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.83,
+   "level_in_db": -19.76,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.42
+   "level_out_rel_db": 0.18
   },
   {
    "text": "Against a mismatch inside, scram: a weak-side defender takes the post player, and the small guard runs out.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.92,
+   "level_in_db": -19.85,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.27
+   "level_out_rel_db": 0.04
   },
   {
    "text": "Chapter five. Blitz coverage.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -22.28,
-   "gain_db": 0.61,
-   "level_out_rel_db": -1.92
+   "level_in_db": -22.21,
+   "gain_db": 0.86,
+   "level_out_rel_db": -1.99
   },
   {
    "text": "Both defenders trap the ball above the screen, shoulder to shoulder. Three defenders now guard four attackers. The low man takes the roller.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.96,
+   "level_in_db": -18.89,
    "gain_db": 0.0,
-   "level_out_rel_db": 1.16
+   "level_out_rel_db": 0.93
   },
   {
    "text": "The goal: take the ball out of the best player's hands, and force rushed decisions. Here, the blitz wins. The ball goes back.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.71,
+   "level_in_db": -18.64,
    "gain_db": 0.0,
-   "level_out_rel_db": 1.28
+   "level_out_rel_db": 1.04
   },
   {
    "text": "But it is four against three. The short roll catches in the middle, the low man steps up, and the weak-side corner opens.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.5,
+   "level_in_db": -18.39,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.74
+   "level_out_rel_db": 1.54
   },
   {
-   "text": "Hedge versus blitz. The hedge stops the ball and goes back. The blitz stays, and takes the ball away.",
+   "text": "Hedge versus blitz. The hedge stops the ball and goes back. The blitz stays, to force the ball out of his hands, and lives with four against three behind it.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.37,
+   "level_in_db": -18.47,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.71
+   "level_out_rel_db": 1.35
   },
   {
    "text": "Chapter six. Ice coverage.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -21.81,
-   "gain_db": 0.14,
-   "level_out_rel_db": -1.85
+   "level_in_db": -21.75,
+   "gain_db": 0.4,
+   "level_out_rel_db": -1.93
   },
   {
    "text": "Ice is for side pick and rolls. Before the screen arrives, the ball handler's defender jumps to the top side, and takes away the middle.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.35,
+   "level_in_db": -19.28,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.85
+   "level_out_rel_db": 0.61
   },
   {
    "text": "The ball goes toward the baseline. The screener's defender drops on that side to contain. The weak side stays in help.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -20.09,
+   "level_in_db": -20.01,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.24
+   "level_out_rel_db": 0.0
   },
   {
    "text": "If the angle is set late, the ball handler turns the corner into the middle, and the defense collapses. Also prepare for the pop and the re-screen.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.97,
+   "level_in_db": -19.01,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.15
+   "level_out_rel_db": 0.81
   },
   {
-   "text": "Chapter seven. Comparing all five coverages.",
+   "text": "Chapter seven. Comparing the coverages.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -20.36,
+   "level_in_db": -19.84,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.24
+   "level_out_rel_db": -0.13
   },
   {
-   "text": "Drop protects the rim, with low ball pressure. Hedge adds pressure, then recovers. Switch keeps constant pressure, but accepts mismatches. Blitz brings maximum pressure, and the most rotations. Ice controls the direction of the ball.",
+   "text": "Drop protects the rim, with low ball pressure. At the level adds pressure, and stays close to the roller. Hedge adds more, then recovers. Switch keeps constant pressure, but accepts mismatches. Blitz brings maximum pressure, and the most rotations. Ice controls the direction of the ball.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.79,
+   "level_in_db": -19.31,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.4
+   "level_out_rel_db": 0.57
   },
   {
    "text": "There is no perfect coverage. It depends on the opponent, your personnel, and the situation.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -20.17,
+   "level_in_db": -20.1,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.0
+   "level_out_rel_db": -0.23
   },
   {
    "text": "Chapter eight. Choosing the right coverage.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -21.3,
+   "level_in_db": -21.22,
    "gain_db": 0.0,
-   "level_out_rel_db": -1.19
+   "level_out_rel_db": -1.42
   },
   {
    "text": "A driver with a limited pull-up: drop, and keep the paint full.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -20.34,
+   "level_in_db": -20.27,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.13
+   "level_out_rel_db": -0.36
   },
   {
    "text": "An elite pick and roll shooter: hedge, or play at the level. Watch the roller.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -20.48,
+   "level_in_db": -20.41,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.27
+   "level_out_rel_db": -0.5
   },
   {
    "text": "A versatile lineup: switch. Protect the weakest defender.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -21.48,
-   "gain_db": 0.0,
-   "level_out_rel_db": -1.3
+   "level_in_db": -21.41,
+   "gain_db": 0.06,
+   "level_out_rel_db": -1.49
   },
   {
    "text": "One dominant creator, with weaker decision-makers: blitz him. Be ready for four against three.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -20.05,
+   "level_in_db": -19.97,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.24
+   "level_out_rel_db": 0.01
   },
   {
    "text": "A side pick and roll, and no middle: Ice. Watch the pop.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -20.25,
+   "level_in_db": -20.18,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.22
+   "level_out_rel_db": -0.46
   },
   {
    "text": "Starting points, not rules.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -22.17,
-   "gain_db": 0.49,
-   "level_out_rel_db": -1.6
+   "level_in_db": -22.1,
+   "gain_db": 0.75,
+   "level_out_rel_db": -1.64
   },
   {
    "text": "Chapter nine. Common defensive mistakes.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -20.67,
+   "level_in_db": -20.6,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.47
+   "level_out_rel_db": -0.71
   },
   {
    "text": "No communication. Call it early.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -22.76,
-   "gain_db": 1.09,
-   "level_out_rel_db": -1.5
+   "level_in_db": -22.69,
+   "gain_db": 1.34,
+   "level_out_rel_db": -1.54
   },
   {
    "text": "A square Ice angle. Set it before the screen.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -22.41,
-   "gain_db": 0.74,
-   "level_out_rel_db": -1.54
+   "level_in_db": -22.34,
+   "gain_db": 0.99,
+   "level_out_rel_db": -1.6
   },
   {
    "text": "A slow hedge recovery. Get back on time.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -22.31,
-   "gain_db": 0.64,
-   "level_out_rel_db": -1.67
+   "level_in_db": -22.24,
+   "gain_db": 0.9,
+   "level_out_rel_db": -1.69
   },
   {
    "text": "Separation in the switch. Stay connected.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -22.72,
-   "gain_db": 1.05,
-   "level_out_rel_db": -1.74
+   "level_in_db": -22.65,
+   "gain_db": 1.3,
+   "level_out_rel_db": -1.78
   },
   {
    "text": "An overcommitted hedge. Show, then recover.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -22.06,
-   "gain_db": 0.39,
-   "level_out_rel_db": -1.51
+   "level_in_db": -21.98,
+   "gain_db": 0.64,
+   "level_out_rel_db": -1.54
   },
   {
    "text": "A split blitz. Close the gap.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -22.55,
-   "gain_db": 0.88,
-   "level_out_rel_db": -1.86
+   "level_in_db": -22.48,
+   "gain_db": 1.14,
+   "level_out_rel_db": -1.92
   },
   {
    "text": "Nobody tags the roller. The low man must be there.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -20.69,
+   "level_in_db": -20.62,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.53
+   "level_out_rel_db": -0.76
   },
   {
    "text": "A late weak-side rotation. Rotate with the ball.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -22.24,
-   "gain_db": 0.57,
-   "level_out_rel_db": -1.54
+   "level_in_db": -22.17,
+   "gain_db": 0.82,
+   "level_out_rel_db": -1.59
   },
   {
    "text": "Two defenders, two coverages. One call, five players.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -21.52,
-   "gain_db": 0.0,
-   "level_out_rel_db": -1.4
+   "level_in_db": -21.45,
+   "gain_db": 0.1,
+   "level_out_rel_db": -1.55
   },
   {
    "text": "Chapter ten. Final summary.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -21.39,
+   "level_in_db": -19.98,
    "gain_db": 0.0,
-   "level_out_rel_db": -1.41
+   "level_out_rel_db": -0.3
   },
   {
-   "text": "Drop protects the rim. Hedge disrupts and recovers. Switch keeps the pressure. Blitz takes the ball away. Ice keeps it out of the middle.",
+   "text": "Drop protects the rim. At the level and hedge disrupt, and recover. Switch keeps the pressure. Blitz forces the ball out. Ice keeps it out of the middle.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -20.38,
+   "level_in_db": -20.3,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.24
+   "level_out_rel_db": -0.43
   },
   {
    "text": "Communicate early. Hold your position. Defend as five. Know the personnel, and adapt. More than a game.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.04,
+   "level_in_db": -18.97,
    "gain_db": 0.0,
-   "level_out_rel_db": 1.16
+   "level_out_rel_db": 0.92
   }
  ],
  "mix": {
-  "I": -14.6,
-  "LRA": 4.6,
+  "I": -14.7,
+  "LRA": 4.7,
   "TP": -1.5
  }
 }

@@ -13,7 +13,10 @@ Plays: learn/episodes/E2AL-013/plays.py -> tactical/plays/e2al13-*.json (validat
 """
 import argparse, json, math, os, re, sys
 
+
 D = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(os.path.dirname(D), '..', 'tools'))
+import v3map as _v3  # noqa: E402
 T = os.path.dirname(os.path.dirname(os.path.dirname(D)))
 sys.path.insert(0, os.path.join(T, 'scripts'))
 from tactical_framing import fit_orbit  # noqa: E402
@@ -99,6 +102,7 @@ def passes(k, t_lo=0, t_hi=99, fr=None, to=None):
 def build(words, voice, music=None):
     lines = json.load(open(os.path.join(D, 'script.json')))['lines']
     L = [[w for w in words if w['line'] == k] for k in range(len(lines))]
+    L = _v3.old_index(L, json.load(open(os.path.join(D, 'script.json'))))   # V3: keyed by V2 line index ('k+n' = inserted)
     S = lambda k: L[k][0]['start']
     Ee = lambda k: L[k][-1]['end']
 
@@ -412,8 +416,9 @@ def build(words, voice, music=None):
     seg('05-late', t0, t1, 'trapsoft', ms['p_corner'] + 0.1, ms['layup_in'] + 0.3, CAM_CLOSE,
         [ring('X4', W(20, 'late') - 0.2, t1, RED, 0.9), space(6.15, 2.6, W(20, 'late'), ms['split'] + 2.0 - ms['p_corner'] + t0, 0.55, RED)] + passes('trapsoft', 0, 99, t0, t1),
         pins([('X4', 'LATE', W(20, 'late'), t1, 'red')]))
-    item('caption', S(20), W(20, 'late') - 0.15, text='TRAP ON THE PASS', sub='not after the catch')
-    item('caption', W(20, 'late'), t1 + 0.1, text='A LATE TRAP GETS SPLIT', tone='red')
+    item('caption', S(20), W(20, 'late') - 0.15, text='LEAVE ON THE PASS', sub='the trap closes as the ball arrives')
+    item('caption', W(20, 'late'), W(20, 'If') - 0.1, text='A LATE TRAP GETS SPLIT', tone='red')
+    item('caption', W(20, 'If'), t1 + 0.1, text='CANNOT CLOSE IT? OUTLETS OPEN?', sub='contain instead', tone='white')
 
     # ============================================================================ CH6 TRAPPING ON THE WINGS
     t0 = cut['ch6']
@@ -515,7 +520,7 @@ def build(words, voice, music=None):
     t1 = cut['ch9']
     still('08-rule', t0, t1, 'skipcgood', msg['p_skip'] + 0.7, CAM_PANEL, [ring('X5', t0, t1, GOLD, 1.0)] + passes('skipcgood', 0, msg['p_skip'] + 0.1, t0, t1))
     item('point', t0 + 0.1, t1 + 0.3, heading='Skip passes', items=[
-        {'text': 'Ball in the air, defenders in the air', 'at': r3(S(34))}, {'text': 'Read the passer', 'at': r3(W(34, 'Read') - 0.1)},
+        {'text': 'Move while the ball is in the air', 'at': r3(S(34))}, {'text': 'Read the passer', 'at': r3(W(34, 'Read') - 0.1)},
         {'text': 'Leave early', 'at': r3(W(34, 'leave') - 0.1)}])
 
     # ============================================================================ CH9 DEFENSIVE REBOUNDING
@@ -534,6 +539,8 @@ def build(words, voice, music=None):
         [cov('X5', 'O5', W(36, 'baseline'), t1, GOLD), cov('X3', 'O2', W(36, 'middle'), t1, GOLD), cov('X4', 'O4', W(36, 'weakside'), t1, GOLD), cov('X2', 'O3', W(36, 'weakside') + 0.2, t1, GOLD)],
         pins([('X5', 'INSIDE', W(36, 'baseline'), t1, 'gold'), ('X3', 'INSIDE', W(36, 'middle'), t1, 'gold'), ('X4', 'WEAK SIDE · BOX OUT', W(36, 'weakside'), t1, 'gold')]))
     item('badge', t0 + 0.05, t1, text='SLOW MOTION')
+    item('caption', S(36), W(36, 'In') - 0.1, text='FIND THE MOST DANGEROUS REBOUNDER', sub='make contact first')
+    item('caption', W(36, 'In'), t1 + 0.1, text='IN THIS ROTATION', sub='baseline + middle inside · weak-side wing crashes')
     t0 = cut['c9l']
     cut['c9o'] = c(38)
     t1 = cut['c9o']

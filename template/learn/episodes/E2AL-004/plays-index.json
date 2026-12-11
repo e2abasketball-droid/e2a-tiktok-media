@@ -52,6 +52,24 @@
   "coverage": "drop",
   "option": "pop"
  },
+ "e2al4-drop-under": {
+  "title": "E2AL-004 drop: against a non-shooter the guard goes under the screen",
+  "duration": 6.364,
+  "marks": {
+   "start": 0.0,
+   "screen": 2.05,
+   "set": 2.05,
+   "go": 2.2,
+   "drop": 0.45,
+   "drive": 2.2,
+   "under": 2.25,
+   "p_out": 4.1,
+   "p_out_c": 4.864,
+   "end": 6.364
+  },
+  "coverage": "drop",
+  "option": "under"
+ },
  "e2al4-hedge-good": {
   "title": "E2AL-004 hedge and recover, low man tags",
   "duration": 6.616,
@@ -128,6 +146,46 @@
   },
   "coverage": "hedge",
   "option": "over"
+ },
+ "e2al4-level-good": {
+  "title": "E2AL-004 at the level: big at the screen level, guard over the top fast, big back to the roller, low man tags",
+  "duration": 6.777,
+  "marks": {
+   "start": 0.0,
+   "screen": 2.05,
+   "set": 2.05,
+   "go": 2.2,
+   "level": 1.95,
+   "slowed": 2.2,
+   "back": 3.35,
+   "tag": 2.55,
+   "p_out": 4.55,
+   "p_out_c": 5.277,
+   "end": 6.777
+  },
+  "coverage": "level",
+  "option": "good"
+ },
+ "e2al4-level-late": {
+  "title": "E2AL-004 at the level: slow guard, pocket pass to the short roll behind the big, 4 v 3",
+  "duration": 8.239,
+  "marks": {
+   "start": 0.0,
+   "screen": 2.05,
+   "set": 2.05,
+   "go": 2.2,
+   "level": 1.95,
+   "slowed": 2.2,
+   "p_roll": 3.419,
+   "p_roll_c": 3.869,
+   "p_kick": 4.619,
+   "p_kick_c": 5.469,
+   "shot": 5.969,
+   "shot_in": 7.039,
+   "end": 8.239
+  },
+  "coverage": "level",
+  "option": "late"
  },
  "e2al4-switch-good": {
   "title": "E2AL-004 switch: early call, flat step-up, attached to the roller",

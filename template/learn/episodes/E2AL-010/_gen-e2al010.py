@@ -10,7 +10,10 @@ Cameras: learn/lib/fullcourt.fc_cam (side view, the offense attacks to the RIGHT
 """
 import argparse, json, os, re, sys
 
+
 D = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(os.path.dirname(D), '..', 'tools'))
+import v3map as _v3  # noqa: E402
 T = os.path.dirname(os.path.dirname(os.path.dirname(D)))
 sys.path.insert(0, os.path.join(T, 'scripts'))
 sys.path.insert(0, os.path.join(T, 'learn', 'lib'))
@@ -91,6 +94,7 @@ def lines221(fr, to, op=0.2):
 def build(words, voice, music=None):
     lines = json.load(open(os.path.join(D, 'script.json')))['lines']
     L = [[w for w in words if w['line'] == k] for k in range(len(lines))]
+    L = _v3.old_index(L, json.load(open(os.path.join(D, 'script.json'))))   # V3: keyed by V2 line index ('k+n' = inserted)
     S = lambda k: L[k][0]['start']
     Ee = lambda k: L[k][-1]['end']
 
@@ -211,12 +215,12 @@ def build(words, voice, music=None):
     t0, t1 = t1, r3(S(5) - 0.6)
     clip('01-vs', t0, t1, 'core', [(t0, TP + 0.8), (S(4), TP + 0.81), (t1, DUR['core'])], [key(t0, CAM_FULL), key(t1, CAM_FULL)], std('core', t0, t1))
     ts = t0 + 0.2
-    item('table', ts, r3(S(4) + 0.1), heading='1-2-1-1 DIAMOND  ·  2-2-1', cols=[
+    item('table', ts, r3(S(4) + 0.1), heading='1-2-1-1 DIAMOND  ·  2-2-1  ·  THE VERSIONS WE TEACH', cols=[
         {'text': '1-2-1-1 DIAMOND', 'at': r3(W(3, 'diamond'))}, {'text': '2-2-1', 'at': r3(W(3, 'two-two-one'))}],
         rows=[{'label': 'The inbound', 'at': r3(W(3, 'attacks')), 'cells': ['Pressured', 'Allowed']},
               {'label': 'First trap', 'at': r3(W(3, 'traps')), 'cells': ['Deep corner', 'Sideline, near half court']},
               {'label': 'Shape', 'at': r3(W(3, 'stays')), 'cells': ['One deep defender', 'Two lines + a safety, deeper']}])
-    item('caption', S(4), t1, text='NEITHER IS SAFER BY DEFINITION', sub='they ask the offense different questions', tone='white')
+    item('caption', S(4), t1, text='NEITHER IS SAFER BY DEFINITION', sub='both can trap in other spots · they ask different questions', tone='white')
 
     # =========================================================================================== CH2 ROLES
     cut['ch2'] = ch(2)
@@ -333,8 +337,10 @@ def build(words, voice, music=None):
     item('badge', S(19) + 0.6, t1, text='FREEZE')
     t0, t1 = t1, r3(S(24) - 0.2)
     clip('05-back', t0, t1, 'core', [(t0, TF), (t1, TF + 0.001)], [key(t0, CAM_BACK), key(t1, CAM_BACK)],
-         std('core', t0, t1) + [lane('O1', 'O4', t0 + 0.2, t1, WHITE)], [pin('O4', 'BACK PASS: ALLOWED', W(23, 'allowed:'), t1, 'white')])
-    item('caption', S(23), t1, text='THE PASS BACK GOES AWAY FROM THE BASKET', tone='white')
+         std('core', t0, t1) + [lane('O1', 'O4', t0 + 0.2, t1, WHITE), lane('O4', 'O2', W(23, 'reverse') - 0.1, t1, GOLD)],
+         [pin('O4', 'BACK PASS: ALLOWED', W(23, 'allowed:'), t1, 'white'), pin('O2', 'REVERSAL', W(23, 'reverse'), t1, 'gold')])
+    item('caption', S(23), W(23, 'but') - 0.1, text='THE PASS BACK GOES AWAY FROM THE BASKET', tone='white')
+    item('caption', W(23, 'but'), t1, text='BUT IT CAN REVERSE THE BALL', sub='the whole press shifts with it')
     t0, t1 = t1, r3(S(25) - 0.6)
     ml = M['core-left']
     clip('05-every', t0, t1, 'core-left', [(t0, ml['inbound']), (t1, ml['trap'] + 1.0)], [key(t0, CAM_FULL_P), key(t1, CAM_FULL_P)],
@@ -443,8 +449,9 @@ def build(words, voice, music=None):
     t0, t1 = t1, r3(S(39) - 0.2)
     clip('08-zone', t0, t1, 'broken', [(t0, mb['zone23'] - 0.3), (t1, DUR['broken'])], [key(t0, CAM_FRONT), key(t1, push(CAM_FRONT, 0.92))],
          std('broken', t0, t1) + [band(['X1', 'X2'], W(38, 'front'), t1, GOLD, 0.26), band(['X3', 'X5', 'X4'], W(38, 'second'), t1, WHITE, 0.24)],
-         [pin('X1', 'TOP OF THE 2-3', W(38, 'top'), t1, 'gold'), pin('X5', 'BACK THREE', W(38, 'back'), t1, 'white')], maxv=0.8)
-    item('caption', S(38), t1, text='2-2-1 → 2-3 ZONE', sub='talk: ball · help · matched up')
+         [pin('X1', 'TOP OF THE 2-3', W(38, 'top'), W(38, 'Other') - 0.1, 'gold'), pin('X5', 'BACK THREE', W(38, 'back'), W(38, 'Other') - 0.1, 'white')], maxv=0.8)
+    item('caption', S(38), W(38, 'Other') - 0.1, text='THIS EXAMPLE: 2-2-1 → 2-3 ZONE', sub='talk: ball · help · matched up')
+    item('caption', W(38, 'Other'), t1, text='OTHER TEAMS RECOVER TO MAN-TO-MAN', tone='white')
     t0, t1 = t1, r3(S(40) - 0.6)
     clip('08-stop', t0, t1, 'contain', [(t0, mn['zone_set']), (t1, DUR['contain'])], [key(t0, CAM_FRONT_P), key(t1, CAM_FRONT_P)], std('contain', t0, t1))
     item('point', t0 + 0.1, t1 + 0.1, heading='Stop pressing when', items=[

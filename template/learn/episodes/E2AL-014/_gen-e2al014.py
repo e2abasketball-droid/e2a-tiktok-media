@@ -12,7 +12,10 @@ Plays: learn/episodes/E2AL-014/plays.py -> tactical/plays/e2al14-*.json, on the 
 """
 import argparse, json, os, re, sys
 
+
 D = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(os.path.dirname(D), '..', 'tools'))
+import v3map as _v3  # noqa: E402
 T = os.path.dirname(os.path.dirname(os.path.dirname(D)))
 sys.path.insert(0, os.path.join(T, 'scripts'))
 from tactical_framing import fit_orbit  # noqa: E402
@@ -22,7 +25,7 @@ A = 16 / 9
 r3 = lambda x: round(float(x), 3)
 norm = lambda s: re.sub('[^a-z0-9]', '', s.lower())
 NEW = ('c2-shift', 'c3-bad', 'c3-good', 'c4-wing', 'c4-hp', 'c5-middle', 'c5-wing', 'c6-lay', 'c6-dump', 'c6-kick',
-       'c7-stepup', 'c7-pinch', 'c7-shoot', 'c8-reversal', 'c8-skip', 'c9-wingtrap', 'c9-cornertrap', 'c10-short', 'c10-fly',
+       'c7-stepup', 'c7-pinch', 'c7-shoot', 'c8-reversal', 'c8-skip', 'c9-wingtrap', 'c9-cornertrap', 'c9-retreat', 'c10-short', 'c10-fly',
        'c10-extra', 'm1-wrong', 'm1-right', 'm2-wrong', 'm3-wrong', 'm4-wrong', 'm5-wrong')
 PIDS = {k: f'e2al14-{k}' for k in NEW}
 PL = {k: json.load(open(os.path.join(T, 'tactical', 'plays', f'{v}.json'))) for k, v in PIDS.items()}
@@ -90,6 +93,7 @@ def passes(k, t_lo=0, t_hi=99, fr=None, to=None, color=WHITE):
 def build(words, voice, music=None):
     lines = json.load(open(os.path.join(D, 'script.json')))['lines']
     L = [[w for w in words if w['line'] == k] for k in range(len(lines))]
+    L = _v3.old_index(L, json.load(open(os.path.join(D, 'script.json'))))   # V3: keyed by V2 line index ('k+n' = inserted)
     S = lambda k: L[k][0]['start']
     Ee = lambda k: L[k][-1]['end']
 
@@ -294,20 +298,20 @@ def build(words, voice, music=None):
     seg('04-chaser', 'c4-wing', t0, t1, 0.3, w4['p_guard_c'] + 0.12, [key(t0, CAM_MAIN), key(t1, push(CAM_MAIN, 0.95))],
         [links(t0, t1), cov('X1', 'O1', W(9, 'chaser') - 0.1, W(9, 'Whichever') - 0.1, GOLD), cov('X1', 'O2', W(9, 'chaser'), W(9, 'Whichever') - 0.1, GOLD)]
         + passes('c4-wing', 0, 1.5, t0, t1, GOLD), g=W(9, 'Whichever') - 0.4,
-        pn=pins([('X1', 'ONE CHASER', W(9, 'chaser') - 0.2, W(9, 'Whichever') - 0.1, 'white'), ('O2', 'FREE', W(9, 'free') - 0.2, t1, 'gold')]), lo=0.5)
+        pn=pins([('X1', 'ONE CHASER', W(9, 'chaser') - 0.2, W(9, 'Whichever') - 0.1, 'white'), ('O2', 'SPACE', W(9, 'space') - 0.2, t1, 'gold')]), lo=0.5)
     item('caption', S(9), W(9, 'Whichever') - 0.1, text='ONE CHASER · TWO GUARDS')
-    item('caption', W(9, 'Whichever'), t1 + 0.1, text='WHICHEVER HE TAKES, THE OTHER IS FREE')
+    item('caption', W(9, 'Whichever'), t1 + 0.1, text='WHICHEVER HE TAKES, THE OTHER HAS SPACE')
     # line 10: a wing steps up -> the gap behind him -> the wing (shot), then the high post
     t0 = cut['c4step']
     cut['c4hp'] = r3(W(10, 'or') - 0.15)
     t1 = cut['c4hp']
     p0 = w4['p_guard_c'] + 0.12
-    add('04-stepup', t0, 'c4-wing', RM(t0, t1, [(t0, p0), (W(10, 'step') + 0.2, w4['stepup'] + 0.15), (W(10, 'opens') - 0.1, w4['p_wing'] - 0.05)]
+    add('04-stepup', t0, 'c4-wing', RM(t0, t1, [(t0, p0), (W(10, 'steps') + 0.2, w4['stepup'] + 0.15), (W(10, 'opens') - 0.1, w4['p_wing'] - 0.05)]
                                          + run(W(10, 'opens'), w4['p_wing'], w4['shot_in'] + 0.4, 0.9)),
         [key(t0, CAM_R), key(t1, CAM_R)],
-        markers(t0, t1) + [links(t0, W(10, 'step')), space(5.05, 7.0, W(10, 'opens') - 0.2, t1, 0.85), dash('O2', 'O3', w4['p_wing'], w4['p_wing_c'], t0, t1, GOLD)],
-        pins([('X4', 'STEPS UP', W(10, 'step') - 0.1, W(10, 'opens') - 0.2, 'white'), ('O3', 'THE GAP BEHIND HIM', W(10, 'opens') - 0.1, t1, 'gold')]))
-    item('caption', S(10), W(10, 'That') - 0.1, text='A WING MUST STEP UP TO HELP', tone='white')
+        markers(t0, t1) + [links(t0, W(10, 'steps')), space(5.05, 7.0, W(10, 'opens') - 0.2, t1, 0.85), dash('O2', 'O3', w4['p_wing'], w4['p_wing_c'], t0, t1, GOLD)],
+        pins([('X4', 'STEPS UP', W(10, 'steps') - 0.1, W(10, 'opens') - 0.2, 'white'), ('O3', 'THE GAP BEHIND HIM', W(10, 'opens') - 0.1, t1, 'gold')]))
+    item('caption', S(10), W(10, 'That') - 0.1, text='A WING OFTEN STEPS UP TO HELP', tone='white')
     item('caption', W(10, 'That'), t1 + 0.1, text='THE GAP BEHIND HIM OPENS', sub='pass to the wing')
     t0 = cut['c4hp']
     cut['c4move'] = r3(S(11) - 0.25)
@@ -334,8 +338,9 @@ def build(words, voice, music=None):
     cm = m['c5-middle']
     seg('05-corner', 'c5-middle', t0, t1, 0.2, cm['p_corner'] + 0.3, [key(t0, CAM_R), key(t1, CAM_R)],
         [links(t0, t1), ring('X5', W(12, 'baseline') - 0.1, t1, WHITE, 0.95, True)] + passes('c5-middle', 0, 1.0, t0, t1, GOLD),
-        g=W(12, 'Only') - 0.6, pn=pins([('O3', 'CORNER', W(12, 'corner') - 0.1, t1, 'gold'), ('X5', 'ONLY HE CAN REACH IT', W(12, 'Only') - 0.1, t1, 'white')]), lo=0.5)
-    item('caption', S(12), W(12, 'Only') - 0.1, text='THE CORNER', sub='the hardest pass for this zone')
+        g=W(12, 'In') - 0.6, pn=pins([('O3', 'CORNER', W(12, 'corner') - 0.1, t1, 'gold'), ('X5', 'RUNS OUT · MOST VERSIONS', W(12, 'baseline') - 0.1, t1, 'white')]), lo=0.5)
+    item('caption', S(12), W(12, 'In') - 0.1, text='THE CORNER', sub='the hardest pass for this zone')
+    item('caption', W(12, 'In'), t1 + 0.1, text='VERSION A · THE BASELINE DEFENDER RUNS OUT', tone='white')
     # line 13: he runs out, the rim is empty, the middle defender drops, the high post opens
     t0 = cut['c5rim']
     cut['c5wing'] = r3(S(14) - 0.25)
@@ -345,10 +350,10 @@ def build(words, voice, music=None):
         [key(t0, CAM_R), key(W(13, 'opens'), CAM_R), key(t1, CAM_MAIN)],
         markers(t0, t1) + [space(0, 1.7, W(13, 'rim') - 0.2, W(13, 'opens'), 0.85), ring('X3', W(13, 'drop') - 0.3, t1, WHITE, 0.95),
                            dash('O3', 'O5', cm['p_hp'], cm['p_hp_c'], W(13, 'opens') - 0.3, t1, GOLD), dash('O5', 'O4', cm['p_in'], cm['p_in_c'], W(13, 'opens') - 0.3, t1, GOLD)],
-        pins([('X5', 'RUNS OUT', S(13) + 0.1, W(13, 'rim') - 0.1, 'white'), ('X3', 'MUST DROP', W(13, 'drop') - 0.2, W(13, 'opens') - 0.1, 'white'),
+        pins([('X5', 'RUNS OUT', S(13) + 0.1, W(13, 'rim') - 0.1, 'white'), ('X3', 'DROPS', W(13, 'drop') - 0.2, W(13, 'opens') - 0.1, 'white'),
               ('O5', 'HIGH POST OPENS', W(13, 'opens') - 0.1, t1, 'gold')]))
-    item('caption', W(13, 'rim') - 0.2, W(13, 'The') - 0.1, text='THE RIM IS EMPTY')
-    item('caption', W(13, 'The'), t1 + 0.1, text='MIDDLE DEFENDER DROPS · HIGH POST OPENS')
+    item('caption', W(13, 'rim') - 0.2, W(13, 'the', 1) - 0.1, text='THE RIM IS EMPTY')
+    item('caption', W(13, 'the', 1), t1 + 0.1, text='MIDDLE DEFENDER DROPS · HIGH POST OPENS')
     # line 14: the wing defender takes the corner instead
     t0 = cut['c5wing']
     cut['ch6'] = r3(S(15) - 1.0)
@@ -357,9 +362,10 @@ def build(words, voice, music=None):
     seg('05-wing', 'c5-wing', t0, t1, 0.4, cw['shot_in'] + 0.4, [key(t0, CAM_R), key(t1, CAM_R)],
         [links(t0, W(14, 'wing', 1)), space(5.05, 7.0, W(14, 'wing', 1) - 0.1, t1, 0.85), space(4.25, 0.95, W(14, 'short') - 0.1, t1, 0.7)]
         + passes('c5-wing', 0, 99, t0, t1, GOLD), g=S(14) + 0.1,
-        pn=pins([('X4', 'TAKES THE CORNER', W(14, 'corner') - 0.2, W(14, 'wing', 1) - 0.1, 'white'), ('O2', 'WING FREE', W(14, 'wing', 1), t1, 'gold')]), lo=0.5)
-    item('caption', S(14), W(14, 'the', 1) - 0.1, text='THE WING DEFENDER TAKES THE CORNER', tone='white')
-    item('caption', W(14, 'the', 1), t1 + 0.1, text='THE WING AND THE SHORT CORNER ARE FREE')
+        pn=pins([('X4', 'TAKES THE CORNER', W(14, 'corner') - 0.2, W(14, 'wing', 1) - 0.1, 'white'), ('O2', 'WING OPEN', W(14, 'wing', 1), t1, 'gold')]), lo=0.5)
+    item('caption', S(14), W(14, 'Then') - 0.1, text='VERSION B · THE WING DEFENDER TAKES THE CORNER', tone='white')
+    item('caption', W(14, 'Then'), W(14, 'Read') - 0.1, text='THE WING AND THE SHORT CORNER OPEN UP')
+    item('caption', W(14, 'Read'), t1 + 0.1, text='READ WHO COMES · PASS BEHIND HIM')
 
     # ======================================================================= CH6 BASELINE MOVEMENT & SHORT CORNER
     t0 = cut['ch6']
@@ -416,11 +422,11 @@ def build(words, voice, music=None):
     t1 = cut['c7reads']
     cs = m['c7-stepup']
     seg('07-hp', 'c7-stepup', t0, t1, 0.0, cs['p_hp_c'] + 0.35, [key(t0, CAM_MAIN), key(t1, push(CAM_MAIN, 0.95))],
-        [links(t0, W(18, 'One')), band(DEF, W(18, 'collapse') - 0.2, t1, WHITE, 0.14), ring('O5', W(18, 'high') - 0.1, t1, GOLD, 1.0)]
+        [links(t0, W(18, 'One')), band(DEF, W(18, 'decide') - 0.2, t1, WHITE, 0.14), ring('O5', W(18, 'high') - 0.1, t1, GOLD, 1.0)]
         + passes('c7-stepup', 0, 3.0, t0, t1, GOLD), g=S(18) + 0.4,
         pn=pins([('O5', 'HIGH POST', W(18, 'high') - 0.1, t1, 'gold')]), lo=0.5)
     item('caption', S(18), W(18, 'One') - 0.1, text='THE MIDDLE OF THE ZONE')
-    item('caption', W(18, 'One'), t1 + 0.1, text='ONE CATCH · THE DEFENSE COLLAPSES', tone='white')
+    item('caption', W(18, 'One'), t1 + 0.1, text='ONE CATCH · THE DEFENSE HAS TO DECIDE', sub='step up · pinch · collapse', tone='white')
     # line 19: the three high-post reads
     t0 = cut['c7reads']
     cut['c7pinch'] = r3(W(19, 'if', 1) - 0.2)
@@ -492,7 +498,7 @@ def build(words, voice, music=None):
 
     # ===================================================================================== CH9 ESCAPING TRAPS
     t0 = cut['ch9']
-    item('chapter', t0, S(24) + 1.4, n=9, total=NCH, title='ESCAPING TRAPS', sub='a trap only works if you panic')
+    item('chapter', t0, S(24) + 1.4, n=9, total=NCH, title='ESCAPING TRAPS', sub='stay calm · spacing · footwork · outlets')
     cut['c9ctrap'] = r3(W(24, 'corner') - 0.3)
     t1 = cut['c9ctrap']
     seg('09-wingtrap', 'c9-wingtrap', t0, t1, 0.0, wt['trap'] + 0.6, [key(t0, CAM_R), key(t1, CAM_R)],
@@ -504,19 +510,32 @@ def build(words, voice, music=None):
     ct = m['c9-cornertrap']
     seg('09-cornertrap', 'c9-cornertrap', t0, t1, ct['trap'] - 0.9, ct['trap'] + 0.5, [key(t0, CAM_R), key(t1, CAM_R)],
         [band(['X4', 'X5'], t0 + 0.6, t1, WHITE, 0.22)], lo=0.5, hi=0.9)
-    item('caption', t0 + 0.1, W(24, 'panic') - 0.4, text='CORNER TRAP', tone='white')
-    item('caption', W(24, 'panic') - 0.4, t1 + 0.1, text='A TRAP ONLY WORKS IF YOU PANIC')
-    # line 25: stop, ball high, pivot away, find the outlet (slow motion)
+    item('caption', t0 + 0.1, W(24, 'Staying') - 0.2, text='CORNER TRAP', tone='white')
+    item('caption', W(24, 'Staying') - 0.2, t1 + 0.1, text='STAY CALM', sub='and escape with spacing, footwork and ready outlets')
+    # line 25 (V3, audit 014-04) part 1: BEFORE the trap closes: move it early / retreat dribble, new angle, pass out
     t0 = cut['c9escape']
+    cut['c9closed'] = r3(W(25, 'Once') - 0.25)
+    t1 = cut['c9closed']
+    rt = m['c9-retreat']
+    add('09-retreat', t0, 'c9-retreat', RM(t0, t1, [(t0, 0.2), (W(25, 'retreat') - 0.1, rt['retreat']), (W(25, 'angle') + 0.1, rt['angle']),
+                                                     (W(25, 'angle') + 0.4, rt['p_out']), (t1 - 0.05, min(rt['p_out_c'] + 0.6, rt['end']))]),
+        [key(t0, CAM_R), key(t1, CAM_R)],
+        markers(t0, t1) + [band(['X1', 'X4'], W(25, 'closes') - 0.2, W(25, 'angle'), WHITE, 0.2), route('O2', rt['retreat'], rt['angle'] - 0.1, W(25, 'retreat') - 0.2, t1, GOLD, True),
+                           space(6.45, 5.25, W(25, 'space') - 0.1, t1, 0.8), dash('O2', 'O3', rt['p_out'], rt['p_out_c'], t0, t1, GOLD)],
+        pins([('O2', 'READS THE TRAP EARLY', W(25, 'closes') - 0.1, W(25, 'retreat') - 0.1, 'gold'), ('O2', 'RETREAT DRIBBLE', W(25, 'retreat') - 0.1, W(25, 'angle') - 0.1, 'gold'),
+              ('O3', 'NEW ANGLE · OPEN', W(25, 'angle') - 0.1, t1, 'gold')]))
+    item('caption', S(25), t1 + 0.1, text='BEFORE IT CLOSES', sub='move it early · retreat dribble · change the angle')
+    # line 25 part 2: ONCE it closes: stop, ball high, pivot away, find the outlet (slow motion)
+    t0 = cut['c9closed']
     cut['c9outlets'] = r3(S(26) - 0.25)
     t1 = cut['c9outlets']
     add('09-escape', t0, 'c9-wingtrap', RM(t0, t1, [(t0, 0.55), (W(25, 'outlet') - 0.15, wt['p_out'] - 0.02)] + run(W(25, 'outlet') - 0.15, wt['p_out'] - 0.02, wt['p_out_c'] + 0.5, 0.7)),
         [key(t0, CAM_R), key(t1, push(CAM_R, 0.95))],
         markers(t0, t1) + [band(['X1', 'X4'], t0, W(25, 'outlet'), WHITE, 0.2), ring('O1', W(25, 'outlet') - 0.3, t1, GOLD, 0.95),
                            dash('O2', 'O1', wt['p_out'], wt['p_out_c'], t0, t1, GOLD)],
-        pins([('O2', 'STOP', W(25, 'Stop') - 0.1, W(25, 'keep') - 0.1, 'gold'), ('O2', 'BALL HIGH', W(25, 'keep') - 0.1, W(25, 'pivot') - 0.1, 'gold'),
+        pins([('O2', 'STOP', W(25, 'stop') - 0.1, W(25, 'keep') - 0.1, 'gold'), ('O2', 'BALL HIGH', W(25, 'keep') - 0.1, W(25, 'pivot') - 0.1, 'gold'),
               ('O2', 'PIVOT AWAY', W(25, 'pivot') - 0.1, W(25, 'find') - 0.1, 'gold'), ('O1', 'OUTLET', W(25, 'find') - 0.1, t1, 'gold')]))
-    item('caption', S(25), W(25, 'Stop') - 0.1, text='DO NOT DRIBBLE AWAY BACKWARDS', tone='red')
+    item('caption', W(25, 'Once'), W(25, 'stop') - 0.1, text='ONCE IT CLOSES', sub='protect it · pivot · see the floor · no desperate passes')
     item('badge', t0 + 0.05, t1, text='ESCAPE THE TRAP · SLOW MOTION')
     # line 26: every trap leaves someone free (corner trap, three outlets)
     t0 = cut['c9outlets']
@@ -530,7 +549,7 @@ def build(words, voice, music=None):
         + passes('c9-cornertrap', ct['p_out'] - 0.1, 99, t0, t1, GOLD),
         pins([('O2', 'GUARD BEHIND', W(26, 'guard') - 0.2, W(26, 'Have') - 0.1, 'gold'), ('O5', 'HIGH POST', W(26, 'high') - 0.2, W(26, 'Have') - 0.1, 'gold'),
               ('O4', 'SHORT CORNER', W(26, 'short') - 0.2, W(26, 'Have') - 0.1, 'gold')]))
-    item('caption', S(26), W(26, 'Have') - 0.1, text='EVERY TRAP LEAVES SOMEONE FREE')
+    item('caption', S(26), W(26, 'Have') - 0.1, text='EVERY TRAP LEAVES SPACE BEHIND IT')
     item('caption', W(26, 'Have'), t1 + 0.1, text='THREE OUTLETS IN PLACE', sub='before the trap arrives')
 
     # ============================================================================ CH10 ATTACKING NUMERICAL ADVANTAGES

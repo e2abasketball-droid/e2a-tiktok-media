@@ -11,7 +11,10 @@ Reusable edit helpers for full-court lessons (E2AL-006): learn/lib/fcedit.py (cl
 """
 import argparse, json, os, sys
 
+
 D = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(os.path.dirname(D), '..', 'tools'))
+import v3map as _v3  # noqa: E402
 T = os.path.dirname(os.path.dirname(os.path.dirname(D)))
 sys.path.insert(0, os.path.join(T, 'learn', 'lib'))
 from fcedit import (Edit, GOLD, WHITE, RED, r3, norm, key, push, markers, ring, route, line, dash, space, ftext, cov, pin, deny,
@@ -31,6 +34,7 @@ OFF, DEF = ['O1', 'O2', 'O3', 'O4', 'O5'], ['X1', 'X2', 'X3', 'X4', 'X5']
 def build(words, voice, music=None):
     lines = json.load(open(os.path.join(D, 'script.json')))['lines']
     L = [[w for w in words if w['line'] == k] for k in range(len(lines))]
+    L = _v3.old_index(L, json.load(open(os.path.join(D, 'script.json'))))   # V3: keyed by V2 line index ('k+n' = inserted)
     S = lambda k: L[k][0]['start']
     Ee = lambda k: L[k][-1]['end']
 
@@ -140,7 +144,7 @@ def build(words, voice, music=None):
          std('deny-bad', a, b, color=GOLD) + [ring('X2', W(11, 'wing'), b, RED, 1.0), space(1.0, 22.2, W(11, 'middle') - 0.1, b, 1.5, 1.2, color=RED)],
          [pin('X2', 'PLAYS BEHIND', W(11, 'wing'), W(11, 'receiver') - 0.1, 'red'), pin('O3', 'CATCH IN THE MIDDLE', W(11, 'middle'), b, 'red')])
     item('badge', S(11), b, text='INCORRECT', tone='red')
-    item('caption', S(11), b, text='CATCH IN THE MIDDLE', sub='the press is beaten', tone='red')
+    item('caption', S(11), b, text='CATCH IN THE MIDDLE', sub='the press is in trouble: sprint back below the ball', tone='red')
     a, b = b, ch_at(13)
     cut['ch4'] = b
     clip('03-why', a, b, 'trap1', [(a, 1.6), (b, 3.4)], [key(a, C['FULL']), key(b, C['FULL'])],
@@ -183,10 +187,10 @@ def build(words, voice, music=None):
             ftext('HALF COURT', 6.0, 16.4, W(16, 'half'), b, 0.8, GOLD), ftext('CROSSED', 6.0, 11.6, W(16, 'frontcourt'), b, 0.8, GOLD)])
     item('caption', S(16), b, text='TRAP WHERE THE COURT GETS SMALL')
     a, b = b, r3(S(18) - 0.15)
-    clip('05-fiba', a, b, 'sideline', [(a, 4.2), (W(17, 'FIBA'), 4.9), (b, 6.9)], [key(a, C['HALF']), key(b, C['HALF'])],
+    clip('05-fiba', a, b, 'sideline', [(a, 4.2), (W(17, 'controls'), 4.9), (b, 6.9)], [key(a, C['HALF']), key(b, C['HALF'])],
          std('sideline', a, b) + [line([(-7.5, 14.0), (7.5, 14.0)], W(17, 'half-court') - 0.1, b, RED), ring('X2', W(17, 'defender') - 0.3, b, GOLD, 1.0),
-                                  ring('X4', W(17, 'defender') - 0.3, b, GOLD, 1.0), ftext('NO RETURN', 3.4, 14.9, W(17, 'return') - 0.1, b, 1.0, RED)])
-    item('caption', S(17), W(17, 'half-court') - 0.1, text='FIBA: FRONTCOURT STATUS', sub='no return to the backcourt')
+                                  ring('X4', W(17, 'defender') - 0.3, b, GOLD, 1.0), ftext('BACKCOURT RULE', 3.4, 14.9, W(17, 'back') - 0.1, b, 1.0, RED)])
+    item('caption', S(17), W(17, 'half-court') - 0.1, text='FIBA RULES · ART. 30', sub='from the frontcourt, the offense cannot send it back and touch it first')
     item('caption', W(17, 'half-court'), b, text='THE HALF-COURT LINE BECOMES A DEFENDER')
     a, b = b, ch_at(19)
     cut['ch6'] = b
@@ -219,7 +223,11 @@ def build(words, voice, music=None):
              std(play, a, b) + [ring(x, g_fz - 1.2, b, GOLD, 0.95) for x in DEF],
              job_pins(state, side if state == 'BACK' else 1, g_fz - 1.2, b) + [{'type': 'freeze', 'label': f'SITUATION {i + 1}', 'from': g_fz, 'to': b}])
         item('badge', a + 0.05, b, text=f'SITUATION {i + 1} / 5')
-        item('caption', S(k), b, text=head.upper(), sub='ball · middle · nearest pass · basket · recovery')
+        if k == 21:      # V3 (audit 005-03): the second trap needs conditions; otherwise contain and drop back
+            item('caption', S(k), W(21, 'If') - 0.1, text=head.upper(), sub='second trap only with the angle and the middle covered')
+            item('caption', W(21, 'If'), b, text='NO ANGLE? CONTAIN', sub='D four contains · the press drops back', tone='white')
+        else:
+            item('caption', S(k), b, text=head.upper(), sub='ball · middle · nearest pass · basket · recovery')
     cut['ch7'] = b
 
     # =========================================================================================== CH7 (lines 25-28)
@@ -228,7 +236,8 @@ def build(words, voice, music=None):
     mb = M['broken-good']
     clip('07-beat', a, b, 'broken-good', [(a, 1.2), (W(25, 'past'), mb['beat_c']), (b, mb['attack'] + 0.8)], [key(a, C['FULL']), key(b, C['FULL'])],
          std('broken-good', a, b) + [line([(-7.5, 14.0), (7.5, 14.0)], W(25, 'over') - 0.3, b, RED)])
-    item('caption', S(25), b, text='PAST THE TRAP AND MOVING FORWARD', sub='the press is over', tone='red')
+    item('caption', W(25, 'If'), W(25, 'Once') - 0.1, text='STOPPED OR GOING BACK?', sub='keep pressing', tone='white')
+    item('caption', W(25, 'Once'), b, text='PAST THE TRAP AND MOVING FORWARD', sub='the press is over', tone='red')
     a, b = b, r3(S(27) - 0.15)
     clip('07-back', a, b, 'broken-good', [(a, mb['attack'] + 0.8), (b, mb['kick'])], [key(a, C['FULL']), key(b, C['FRONT_L'])],
          std('broken-good', a, b) + [{'type': 'glow', 'hoop': True, 'at': [0.0, 1.575], 'r': 2.2, 'color': GOLD, 'from': W(26, 'Basket') - 0.2, 'to': b}])
