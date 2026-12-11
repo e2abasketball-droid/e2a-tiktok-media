@@ -232,6 +232,7 @@ X5_SLOT = (1.55, 6.95)
 x5b, _ = run(smooth([tr['X5'][-1][1:3], (-0.25, 5.25), (0.85, 5.85), X5_SLOT], 1), r3(T['o5slide'] + 0.15), v=3.0, acc=5.0, dec=5.0)
 tr['X5'] = chain(hold(tr['X5'], r3(T['o5slide'] + 0.15)), x5b)
 
+STS_DELAY = 1.15   # V2 edit timing: the back screen comes once the clear-out is done and O1 has re-set (was 0.1)
 # ---- PHASE 2 WING ENTRY + E2A HANDOFF SYSTEM V2 (owner brief V2 sec. 2-11)
 # V1 root cause (engine dump): hand-off spot 1.9 m from the lob spot + dec 4.0 -> O1 decelerated from the first step
 # (3.1 -> 0 m/s in 0.85 s), then stood still dribbling 1.4 s; the edit slowed that exit to 0.33x. V2: O4 brings the ball
@@ -306,7 +307,7 @@ X5_HELP = (1.3, 7.3)
 x5c, T['x5help'] = run([tr['X5'][-1][1:3], X5_HELP], r3(T['o4clear'] + 0.15), v=2.2, acc=5.0, dec=5.0)
 tr['X5'] = chain(hold(tr['X5'], r3(T['o4clear'] + 0.15)), x5c)
 O2_UP = smooth([SCR1, (1.15, 3.1), (1.45, 4.4), (1.45, 5.4), BS], 1)
-T['bsSet'] = r3(T['scr3Hit'] + 0.1)
+T['bsSet'] = r3(T['scr3Hit'] + STS_DELAY)   # V2: O2 waits for the clear-out to finish (reads), then sprints up
 _d = dur_of(O2_UP, v=4.4, acc=6.0, dec=5.0)
 o2b, _ = run(O2_UP, r3(T['bsSet'] - _d), v=4.4, acc=6.0, dec=5.0)
 tr['O2'] = chain(hold(tr['O2'], o2b[0][0], SCR1), o2b)
@@ -351,10 +352,19 @@ assert T['o1stop'] <= T['lob'] - 0.35, ('O1 not pass-ready before the lob', T['o
 # inside shoulder at ~1 m, a lob straight over him would go through his hands. O1 rips a JAB (drive fake) at the rim,
 # X1 respects the drive with a drop step (Defensive Recovery V3 gap_fn), O1 recovers his feet and throws over the top.
 _u = (RIM[0] - O1_WING[0], RIM[1] - O1_WING[1]); _n = math.hypot(*_u); _u = (_u[0] / _n, _u[1] / _n)
+# (V2) after the stop O1 keeps his LIVE dribble (never picked up yet), reads X1 (contained), then one RETREAT dribble
+# (0.7 m out = space for the pass over the top), picks the ball up = TRIPLE THREAT, jab, lob. No re-dribble.
+O1_SET = (r3(O1_WING[0] - _u[0] * 0.7), r3(O1_WING[1] - _u[1] * 0.7))
 T['jab0'] = r3(T['lob'] - 0.66); T['jabP'] = r3(T['lob'] - 0.32)
-_pr = [[r3(T['o1stop'] + 0.3), O1_WING[0] - 0.04, O1_WING[1] + 0.04], [T['jab0'], O1_WING[0] + 0.02, O1_WING[1] - 0.01],
-       [T['jabP'], r3(O1_WING[0] + _u[0] * 0.26), r3(O1_WING[1] + _u[1] * 0.26)],
-       [r3(T['lob'] - 0.04), r3(O1_WING[0] + _u[0] * 0.12), r3(O1_WING[1] + _u[1] * 0.12)]]
+T['pickup'] = r3(T['jab0'] - 0.12)
+_rt = dur_of([O1_WING, O1_SET], v=2.0, acc=4.0, dec=4.5)
+T['retreat'] = r3(T['pickup'] - 0.06 - _rt)
+assert T['retreat'] >= T['o1stop'] + 0.5, ('no time for the read', T['retreat'], T['o1stop'])
+_ret, _ = run([O1_WING, O1_SET], T['retreat'], v=2.0, acc=4.0, dec=4.5)
+_live = [[r3(T['o1stop'] + 0.3), O1_WING[0] - 0.04, O1_WING[1] + 0.04], [r3((T['o1stop'] + T['retreat']) / 2 + 0.15), O1_WING[0] + 0.03, O1_WING[1] - 0.02]]
+_pr = [k for k in _live if k[0] < T['retreat'] - 0.15] + [[T['retreat'], *O1_WING]] + _ret[1:] + \
+      [[T['jab0'], O1_SET[0] + 0.02, O1_SET[1] - 0.01], [T['jabP'], r3(O1_SET[0] + _u[0] * 0.26), r3(O1_SET[1] + _u[1] * 0.26)],
+       [r3(T['lob'] - 0.04), r3(O1_SET[0] + _u[0] * 0.12), r3(O1_SET[1] + _u[1] * 0.12)]]
 tr['O1'] = tr['O1'] + [k for k in _pr if k[0] > T['o1stop'] + 0.1 and k[0] < T['lob']]
 tr['O1'] = hold(tr['O1'], DUR)
 # ---- (V2) X1 = E2A DEFENSIVE RECOVERY SYSTEM V3 (specs/def_recovery.py): dynamic inside-shoulder target from O1's REAL
@@ -400,8 +410,8 @@ ball = [{'type': 'hold', 'player': 'O1', 'from': 0, 'to': r3(T['pass1'] - 0.24),
          'present': {'toward': 'O1', 'from': r3(T['hoT0'] - 0.17), 'peak': r3(T['hoT0'] - 0.06), 'hold': r3(T['hoT0'] + 0.2), 'to': r3(T['hoT0'] + 0.33), 'amt': 0.05, 'dz': -0.06}},
         {'type': 'pass', 'from': 'O4', 'to': 'O1', 't0': T['hoT0'], 't1': T['hoT1'], 'style': 'handoff'},
         {'type': 'hold', 'player': 'O1', 'from': T['hoT1'], 'to': r3(T['hoT1'] + 0.16), 'pocket': True},
-        {'type': 'hold', 'player': 'O1', 'from': r3(T['hoT1'] + 0.16), 'to': r3(T['o1stop'] + 0.32), 'dribble': True, 'hand': 1},
-        {'type': 'hold', 'player': 'O1', 'from': r3(T['o1stop'] + 0.32), 'to': T['lob']},
+        {'type': 'hold', 'player': 'O1', 'from': r3(T['hoT1'] + 0.16), 'to': T['pickup'], 'dribble': True, 'hand': 1},
+        {'type': 'hold', 'player': 'O1', 'from': T['pickup'], 'to': T['lob']},
         {'type': 'pass', 'from': 'O1', 'to': 'O5', 't0': T['lob'], 't1': T['catch5'], 'style': 'overhead', 'eyes': 0.35, 'arc': LOB_ARC, 'lead': True},
         {'type': 'hold', 'player': 'O5', 'from': T['catch5'], 'to': REL},
         {'type': 'layup', 'player': 'O5', 't0': REL, 't1': MAKE, 'make': True, 'hand': 1, 'H': H, 'contested': True}]
@@ -483,7 +493,8 @@ for k in ['X2', 'X3', 'X4', 'X5', 'X1']:
     rep['alive'][k] = spans
 # off-ball attackers waiting (not screening, no ball): small live steps too
 for k, t_a, t_b in [('O2', r3(T['scr1Hit'] + 0.6), o2b[0][0]), ('O3', r3(T['o3wing'] + 0.2), r3(T['hoT0'] + 0.1)),
-                    ('O3', r3(T['o3corner'] + 0.2), MAKE), ('O1', 0.0, r3(T['pass1'] - 0.35))]:
+                    ('O3', r3(T['o3corner'] + 0.2), MAKE), ('O1', 0.0, r3(T['pass1'] - 0.35)),
+                    ('O5', r3(T['scr3Hit'] + 0.45), r3(T['o5cut'] - 0.1))]:     # O5 sets up his cut (never parked)
     tr[k].sort(key=lambda w: w[0])
     tr[k], spans = DR.alive(tr[k], t_a, t_b, face_to=lambda t: at(tr['O1'], t) if k != 'O1' else RIM, amp=0.045, period=1.2)
     rep['alive'][k + '@' + str(t_a)] = spans

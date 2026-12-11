@@ -49,11 +49,12 @@ hold_to_dribble = drib['from'] - ho['t1']
 check(sc, 'DRIBBLE_INITIATION: first dribble starts <= 0.2 s after the transfer (one rip/gather beat)', hold_to_dribble <= 0.2, round(hold_to_dribble, 3))
 # floor contacts (ball z minima < 0.3 m) while O1 holds the dribble
 dz = [(f['t'], f['B'][2]) for f in win(drib['from'], drib['to'])]
-mins = [t for (t0, z0), (t, z), (t2, z2) in zip(dz, dz[1:], dz[2:]) if z < z0 and z <= z2 and z < 0.3]
+mins_all = [t for (t0, z0), (t, z), (t2, z2) in zip(dz, dz[1:], dz[2:]) if z < z0 and z <= z2 and z < 0.3]
+mins = [t for t in mins_all if t <= M['o1stop'] + 0.05]      # the EXIT (hand-off -> stop); later = live dribble while reading
 first_floor = mins[0] - ho['t1'] if mins else 9
 check(sc, 'DRIBBLE_INITIATION: ball on the floor <= 0.45 s after the transfer (no walking with the ball)', first_floor <= 0.45, round(first_floor, 2))
-gaps = [b - a_ for a_, b in zip([ho['t1']] + mins, mins + [drib['to']])]
-check(sc, 'CONTROLLED_DRIBBLE: 2-4 floor contacts on the exit, never > 0.6 s without one while moving', 2 <= len(mins) <= 4 and max(gaps[:-1] or [0]) <= 0.6,
+gaps = [b - a_ for a_, b in zip([ho['t1']] + mins_all, mins_all + [drib['to']])]
+check(sc, 'CONTROLLED_DRIBBLE: 2-4 floor contacts on the exit, live dribble never > 0.6 s without a floor contact', 2 <= len(mins) <= 4 and max(gaps[:-1] or [0]) <= 0.6,
       {'contacts': [round(t, 2) for t in mins], 'max_gap': round(max(gaps[:-1] or [0]), 2)})
 ex = win(ho['t1'], M['o1stop'] + 0.3)
 vs = [(f['t'], spd(f, 'O1')) for f in ex]
@@ -88,7 +89,7 @@ check(sc, 'X1 never behind the receiver: always on the rim side of O1 (projectio
       round(min(r[2] for r in X), 2))
 mx = max(X, key=lambda r: r[1])
 check(sc, 'advantage is temporary: max separation <= 2.5 m', mx[1] <= 2.5, {'max': round(mx[1], 2), 't': round(mx[0], 2)})
-stab = [r for r in X if M['o1stop'] + 0.1 <= r[0] <= M['jab0']]
+stab = [r for r in X if M['o1stop'] + 0.1 <= r[0] <= M['jab0']]   # stop, live read, retreat dribble, pick-up
 check(sc, 'stabilised separation 0.7-1.3 m (O1 stopped, before the jab)', stab and all(0.7 <= r[1] <= 1.3 for r in stab),
       {'min': round(min(r[1] for r in stab), 2), 'max': round(max(r[1] for r in stab), 2)})
 t_back = next((r[0] for r in X if r[0] > mx[0] and r[1] <= 1.3), None)

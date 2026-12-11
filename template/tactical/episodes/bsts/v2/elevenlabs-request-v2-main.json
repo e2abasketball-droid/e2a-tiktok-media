@@ -1,7 +1,48 @@
 {
- "model_id": "eleven_v4",
- "voice_id": "9rR45HW0vcBmpCbkc4m9",
- "generations_count": 1,
- "prompt": "[urgent, shouting coach] Stop forgetting about the screener! Make him the scorer. [energetic, confident coach] Start in a box formation and use two screens to send your players to opposite sides. Pass to the wing, take the ball back with a handoff, and clear the space. [building intensity] But watch the player who set the screen. Now his teammate screens for him, freeing him to cut straight to the basket. Deliver the pass before the help arrives. The player who started by setting screens finishes the play. That's how you screen the screener.",
- "_note": "one continuous take; no voice_settings; never re-run to retry"
+ "script": "template/tactical/episodes/bsts/v2/script-v2-main.json",
+ "audio": "template/public/bsts/v2/nathaniel-bsts-v2-main-raw.mp3",
+ "prompt": {
+  "sent_to_elevenlabs": "[urgent, shouting coach] Stop forgetting about the screener! Make him the scorer. Start in a box formation and use two screens to send your players to opposite sides. Pass to the wing, take the ball back with a handoff, and clear the space. But watch the player who set the screen. Now his teammate screens for him, freeing him to cut straight to the basket. Deliver the pass before the help arrives. The player who started by setting screens finishes the play. That's how you screen the screener.",
+  "spoken_text": "Stop forgetting about the screener! Make him the scorer. Start in a box formation and use two screens to send your players to opposite sides. Pass to the wing, take the ball back with a handoff, and clear the space. But watch the player who set the screen. Now his teammate screens for him, freeing him to cut straight to the basket. Deliver the pass before the help arrives. The player who started by setting screens finishes the play. That's how you screen the screener.",
+  "forbidden_hits": [],
+  "verdict": "PASS"
+ },
+ "selfsim": {
+  "max": 0.52,
+  "at": [
+   10.5,
+   16.75
+  ],
+  "verdict": "PASS"
+ },
+ "words": {
+  "expected_n": 85,
+  "heard_n": 85,
+  "diffs": [],
+  "heard_text": "Stop forgetting about the screener. Make him the scorer. Start in a box formation and use two screens to send your players to opposite sides. Pass to the wing, take the ball back with a handoff, and clear the space. But watch the player who set the screen. Now his teammate screens for him, freeing him to cut straight to the basket. Deliver the pass before the help arrives. The player who started by setting screens finishes the play. That's how you screen the screener.",
+  "verdict": "PASS"
+ },
+ "repeats": {
+  "extra_repeated_4grams": [],
+  "verdict": "PASS"
+ },
+ "ending": {
+  "expected_last": "that's how you screen the screener",
+  "heard_last": "that's how you screen the screener",
+  "last_word_end_s": 27.3,
+  "audio_end_s": 27.44,
+  "verdict": "PASS"
+ },
+ "rate": {
+  "words_per_s": 3.13,
+  "verdict": "PASS"
+ },
+ "manifest": {
+  "audio_sha256": "2882a6cff5c04329ddf021cbf7e975b0a3ccce5df01ae63820044e667dd34c11",
+  "prompt_sha256": "97f793ddf4e70b5a240d68bd58d5efb37124b7b6a9e801e0a98df5ceeb3893b7",
+  "script_title": "E2A Box Screen the Screener V2, 9:16 master (continuous narration)",
+  "duration_s": 27.44
+ },
+ "perceptual_listening": "PENDING (human)",
+ "verdict": "PASS"
 }

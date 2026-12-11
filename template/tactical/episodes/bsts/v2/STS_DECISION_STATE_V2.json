@@ -1,43 +1,43 @@
 {
  "id": "STS_DECISION_STATE",
- "t": 8.369,
+ "t": 9.419,
  "engine_frame": "x flipped (yaw 0: +x drawn on the LEFT), y = m from the baseline",
  "positions": {
   "O1": [
-   -5.741,
-   6.212
+   -6.286,
+   6.652
   ],
   "O2": [
    -1.35,
    5.95
   ],
   "O3": [
-   6.748,
-   1.258
+   6.742,
+   1.236
   ],
   "O4": [
-   3.776,
-   8.005
+   4.45,
+   7.75
   ],
   "O5": [
    -2.064,
    5.553
   ],
   "X1": [
-   -4.635,
-   5.319
+   -5.21,
+   5.74
   ],
   "X2": [
    -0.997,
    5.005
   ],
   "X3": [
-   4.359,
-   2.547
+   4.351,
+   2.541
   ],
   "X4": [
-   1.294,
-   8.077
+   3.612,
+   7.092
   ],
   "X5": [
    -1.61,
@@ -94,14 +94,14 @@
     5.95
    ],
    "kind": "BACK screen = screen the screener (blind side, >= 1 step)",
-   "set": 7.272,
-   "contact": 8.269
+   "set": 8.322,
+   "contact": 9.319
   }
  ],
  "ball": "O1 (right wing, live dribble) - the lob window opens",
  "lob": {
-  "t0": 8.449,
-  "t1": 9.269,
+  "t0": 9.499,
+  "t1": 10.319,
   "apex_m": 3.9
  }
 }
