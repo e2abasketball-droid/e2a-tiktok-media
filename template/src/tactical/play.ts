@@ -42,7 +42,10 @@ export type BallEvent =
    *  and flies under gravity into `player`'s hands at t1 (V3.3 aims at the body-derived overhead catch point; the
    *  engine fallback aims at `to`). `reach` = false: nobody catches it here (loose ball to `to`). */
   | {type: 'reb'; player: string; t0: number; t1: number; to?: [number, number, number]}
-  | {type: 'layup'; player: string; t0: number; t1: number; make?: boolean};
+  /** dunk (2026-12-12, opt-in, Box Handoff into Back Screen): the layup event's ball goes from the hand ABOVE the ring
+   *  (t0 = release at the top of the jump) straight DOWN through the ring by t1 (~0.14 s), no arc; the made ball leaves
+   *  the net with the push's downward speed. V3.3: motion33 releases from the body-derived dunk hand point. */
+  | {type: 'layup'; player: string; t0: number; t1: number; make?: boolean; dunk?: boolean};
 
 export type Screen = {
   /** the screeners that close the gap */
@@ -191,6 +194,14 @@ const hand = (p: PlayerState, side = 1): V3 => {
 const release = (p: PlayerState, type: 'shot' | 'layup'): V3 => [p.pos[0] + Math.cos(p.facing) * 0.2, p.pos[1] + Math.sin(p.facing) * 0.2, type === 'shot' ? 2.6 : 2.5];
 
 const RIM: V3 = [FIBA.basket[0], FIBA.basket[1], FIBA.rimZ];
+/** dunk (opt-in): the ball ends the push this far BELOW the ring plane (inside the net) */
+export const DUNK_DZ = 0.12;
+/** engine (legacy) dunk hand point: 0.14 m in front of the ring centre on the dunker's side, 0.2 m over the ring */
+const dunkR0 = (play: Play, id: string, t: number): V3 => {
+  const q = posAt(play.tracks[id], t);
+  const dx = q[0] - RIM[0], dy = q[1] - RIM[1], n = Math.max(1e-6, Math.hypot(dx, dy));
+  return [RIM[0] + (dx / n) * 0.14, RIM[1] + (dy / n) * 0.14, RIM[2] + 0.2];
+};
 
 /** missed shot (2026-11-17): the ball meets the back of the ring, not the centre, then kicks out to the side
  *  (`side` +1/-1, seen from the shooter) and bounces on the floor. Made shots keep the original path. */
@@ -594,7 +605,7 @@ const ballAtRaw = (play: Play, t: number, ps: Record<string, PlayerState>): Ball
       if (next && t > cur.to - gw) {
         const g = Math.min(1, (t - (cur.to - gw)) / gw);
         const e = g * g * (3 - 2 * g);
-        const r = release(ps[cur.player], next.type);
+        const r = next.type === 'layup' && next.dunk ? dunkR0(play, cur.player, next.t0) : release(ps[cur.player], next.type);
         return {pos: [h[0] + (r[0] - h[0]) * e, h[1] + (r[1] - h[1]) * e, h[2] + (r[2] - h[2]) * e], holder: cur.player, event: cur};
       }
       // an overhead pass is loaded above the head during the last 0.35 s of the hold
@@ -719,6 +730,12 @@ const ballAtRaw = (play: Play, t: number, ps: Record<string, PlayerState>): Ball
       const w = tau / T;
       return {pos: [P0[0] + (P1[0] - P0[0]) * w, P0[1] + (P1[1] - P0[1]) * w, P0[2] + (P1[2] - P0[2]) * w + 0.5 * 9.81 * tau * (T - tau)], inFlight: 'shot', event: cur, progress: w};
     }
+    // (opt-in) dunk: from the hand over the ring straight down through it, no arc
+    if (cur.type === 'layup' && cur.dunk) {
+      const d0 = dunkR0(play, cur.player, cur.t0);
+      const h = 1 - (1 - u) ** 3, e = u * u;
+      return {pos: [d0[0] + (RIM[0] - d0[0]) * h, d0[1] + (RIM[1] - d0[1]) * h, d0[2] + (RIM[2] - DUNK_DZ - d0[2]) * e], inFlight: 'layup', event: cur, progress: u};
+    }
     // shot or layup: release above the head, parabola into the rim
     const r0 = release(stateOf(play, cur.player, cur.t0), cur.type);
     const apex = cur.type === 'shot' ? 4.75 : 3.45;
@@ -735,6 +752,23 @@ const ballAtRaw = (play: Play, t: number, ps: Record<string, PlayerState>): Ball
   if (done && (done.type === 'shot' || done.type === 'layup') && done.make === false) {
     const r0 = release(stateOf(play, done.player, done.t0), done.type);
     return {pos: missPos(r0, done.type === 'shot' ? done.side ?? 1 : 1, t - done.t1, (done as {hit?: number}).hit ?? 0.2), event: done};
+  }
+  if (done && done.type === 'layup' && done.dunk) {
+    // (opt-in) dunk: leaves the net with the push's downward speed (braked by the net), drops and bounces under the rim
+    // the push carries the ball AWAY from the dunker (his run direction): it drifts on under the board, never back
+    // into the landing dunker's legs
+    const dt = t - done.t1;
+    const q = posAt(play.tracks[done.player], done.t0);
+    const dx = RIM[0] - q[0], dy = RIM[1] - q[1], n = Math.max(1e-6, Math.hypot(dx, dy));
+    const ux = dx / n, uy = dy / n;
+    const z0 = RIM[2] - DUNK_DZ, v0 = -2.4, vh = 0.55;
+    const fall = z0 + v0 * dt - 0.5 * 9.8 * dt * dt;
+    const tb = (v0 + Math.sqrt(v0 * v0 + 2 * 9.8 * (z0 - 0.12))) / 9.8;
+    const h = Math.max(0, vh * 0.4 * Math.min(dt, tb) + vh * Math.max(0, dt - tb));
+    if (fall > 0.12) return {pos: [RIM[0] + ux * h, RIM[1] + uy * h, fall], event: done};
+    const after = dt - tb;
+    const bounce = 0.12 + Math.max(0, 1.9 * Math.abs(Math.sin(after * 3.0)) * Math.exp(-after * 2.0));
+    return {pos: [RIM[0] + ux * h, Math.max(0.35, RIM[1] + uy * h), bounce], event: done};
   }
   if (done && (done.type === 'shot' || done.type === 'layup')) {
     const dt = t - done.t1;

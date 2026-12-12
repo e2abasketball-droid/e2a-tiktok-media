@@ -29,7 +29,7 @@
 //               capped at 2.5 cm (V3.1 moved the shorts hem 13 cm -> the 3.75 s triangle); per-vertex clamps in the shader
 import type {V3} from '../../tactical/geometry.ts';
 import type {Play} from '../../tactical/play.ts';
-import {posAt, sample} from '../../tactical/play.ts';
+import {DUNK_DZ, posAt, sample} from '../../tactical/play.ts';
 import type {Dims, Pose} from '../rig.ts';
 import {BALL_R, PLAYER_BUILD, PLAYER_HEIGHTS, dimsFor} from '../rig.ts';
 import type {Q} from '../skelclip.ts';
@@ -518,6 +518,11 @@ const layupBall = (b: Body) => add(add(b.head, mul(fwd(b.chestYaw), 0.42)), add(
  *  point (arm extended up and toward the rim over the finishing shoulder) */
 const ripBall = (b: Body, hand: number) => add(add(b.chest, mul(fwd(b.chestYaw), 0.25)), add(mul(UP, -0.06), mul(right(b.chestYaw), 0.15 * hand)));
 const layupRel = (b: Body, hand: number) => add(add(b.head, mul(fwd(b.chestYaw), 0.3)), add(mul(UP, 0.42), mul(right(b.chestYaw), 0.15 * hand)));
+/** opt-in dunk (2026-12-12, bhbs): the hand point at the top of the jump, arm long UP and slightly forward over the
+ *  finishing shoulder (the ball is above the ring when the play puts the dunker ~0.5 m from it at the release) */
+const dunkRel = (b: Body, hand: number) => add(add(b.head, mul(fwd(b.chestYaw), DUNK_F)), add(mul(UP, DUNK_U), mul(right(b.chestYaw), 0.1 * hand)));
+const DUNK_F = 0.26, DUNK_U = 0.5;
+const isDunk = (ev: BallEvent | undefined) => !!ev && ev.type === 'layup' && !!(ev as {dunk?: boolean}).dunk;
 
 type PassEv = Extract<BallEvent, {type: 'pass'}>;
 type ShotEv = Extract<BallEvent, {type: 'shot' | 'layup'}>;
@@ -588,8 +593,9 @@ const flightOf = (play: Play, ev: BallEvent, k: number): Flight => {
   else if (ev.type === 'shot' || ev.type === 'layup') {
     const sb = bodyOf(play, ev.player, ev.t0);
     const lh = ev.type === 'layup' ? (ev as {hand?: number}).hand : undefined; // V4: one-hand layup release on the finishing side
-    const P0 = sb ? (lh ? layupRel(sb, lh) : ev.type === 'layup' && (ev as {reach?: boolean}).reach ? layupBall(sb) : releaseBall(sb)) : engineBall(play, ev.t0);
-    const aim: V3 = ev.make === false ? engineBall(play, ev.t1) : [RIM3[0], RIM3[1], RIM3[2] + 0.05];
+    const dk = isDunk(ev);
+    const P0 = sb ? (dk ? dunkRel(sb, lh ?? 1) : lh ? layupRel(sb, lh) : ev.type === 'layup' && (ev as {reach?: boolean}).reach ? layupBall(sb) : releaseBall(sb)) : engineBall(play, ev.t0);
+    const aim: V3 = ev.make === false ? engineBall(play, ev.t1) : dk ? [RIM3[0], RIM3[1], RIM3[2] - DUNK_DZ] : [RIM3[0], RIM3[1], RIM3[2] + 0.05];
     f = {t0: ev.t0, t1: ev.t1, P0, P1: aim, style: ev.type, ev};
     // V4 opt-in bank shot: the ball meets the glass at `glass` = [x, z] (front face of the board, ball centre one radius
     // off it) at 60 % of the flight and drops into the rim from there (two gravity arcs; the board reverses vy)
@@ -617,6 +623,15 @@ const flightAt = (play: Play, f: Flight, t: number): {p: V3; v: V3} => {
     const e = u * u * (3 - 2 * u);
     const a = presentSpot(play, f.ev, t), z = takeSpot(play, f.ev, t);
     return {p: lerp3(a, z, e), v: [0, 0, 0]};
+  }
+  if (isDunk(f.ev)) {
+    // the hand carries the ball OVER the front of the ring first (horizontal ease-out), then hammers it DOWN through
+    // the opening (vertical ease-in): the ball crosses the ring plane ~at the centre, never through the front iron
+    const T = Math.max(1e-3, f.t1 - f.t0), u = clamp((t - f.t0) / T);
+    const h = 1 - (1 - u) ** 3, vz = u * u;
+    const p: V3 = [f.P0[0] + (f.P1[0] - f.P0[0]) * h, f.P0[1] + (f.P1[1] - f.P0[1]) * h, f.P0[2] + (f.P1[2] - f.P0[2]) * vz];
+    const dh = (3 * (1 - u) ** 2) / T, dv = (2 * u) / T;
+    return {p, v: [(f.P1[0] - f.P0[0]) * dh, (f.P1[1] - f.P0[1]) * dh, (f.P1[2] - f.P0[2]) * dv]};
   }
   if (f.bank) {
     const tb = f.t0 + 0.6 * (f.t1 - f.t0);
@@ -754,6 +769,13 @@ const layupOut = (x: Ctx, b: Body): ArmOut => {
     return {ball, tip: [L(g2.tip[0], g1.tip[0]), L(g2.tip[1], g1.tip[1])], dir: [norm(L(g2.dir[0], g1.dir[0])), norm(L(g2.dir[1], g1.dir[1]))], pole: [norm(L(g2.pole[0], g1.pole[0])), norm(L(g2.pole[1], g1.pole[1]))],
       palm: [L(g2.palm[0]!, g1.palm[0]!), L(g2.palm[1]!, g1.palm[1]!)], pw: [lerp(1, g1.pw![0], w), lerp(1, g1.pw![1], w)]};
   }
+  if (ev && isDunk(ev) && t < ev.t1) {
+    // dunk: the finishing hand stays ON the ball while it is pushed down through the ring (palm on top-back of it), the
+    // off arm stays up (balance / shield); once the ball is through, the hand comes off it into the follow-through
+    const fl = flightOf(x.play, ev, x.play.ball.indexOf(ev));
+    const bp = flightAt(x.play, fl, Math.min(t, ev.t1)).p;
+    return gripOne(b, x.c, bp, 1, hand);
+  }
   // follow-through: the finishing hand keeps going up toward the glass, then both arms come down for the landing
   const F = fwd(b.chestYaw), R = right(b.chestYaw);
   const li = hand === 1 ? 1 : 0, oi = 1 - li;
@@ -769,9 +791,10 @@ const layupOut = (x: Ctx, b: Body): ArmOut => {
   out.tip[oi] = lerp3(armRel(b, oi, 0.22, 0.34, 0.02), armRel(b, oi, 0.2, 0.22, -0.42), down);
   out.dir[oi] = norm(lerp3(add(mul(UP, 0.7), mul(F, 0.5)), add(mul(F, 0.4), mul(UP, -0.85)), down));
   out.pole[oi] = norm(add(mul(R, -hand * 0.8), mul(UP, -0.5)));
-  const u = smooth((t - s.release) / 0.12);
+  const dk = !!ev && isDunk(ev);
+  const u = dk ? smooth((t - ev!.t1) / 0.14) : smooth((t - s.release) / 0.12);
   if (u >= 1) return out;
-  const g = gripOne(b, x.c, REL, 1, hand);
+  const g = gripOne(b, x.c, dk ? flightOf(x.play, ev!, x.play.ball.indexOf(ev!)).P1 : REL, 1, hand);
   const L = (a: V3, z: V3) => lerp3(a, z, u);
   return {tip: [L(g.tip[0], out.tip[0]), L(g.tip[1], out.tip[1])], dir: [norm(L(g.dir[0], out.dir[0])), norm(L(g.dir[1], out.dir[1]))], pole: [norm(L(g.pole[0], out.pole[0])), norm(L(g.pole[1], out.pole[1]))], palm: g.palm, pw: [(g.pw?.[0] ?? 1) * (1 - u), (g.pw?.[1] ?? 1) * (1 - u)]};
 };
