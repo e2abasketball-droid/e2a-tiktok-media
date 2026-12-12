@@ -37,6 +37,31 @@ H1 = 2.2
 P1A, P1B = 0.15, r3(MK['make'] + 0.45)                # full play 1.0x
 S1 = r3(P1B - P1A)
 B1, B2, B3, B4, B5, EN = 1.5, 2.2, 2.0, 1.9, 2.3, 2.5
+# NARRATION (owner 12 Dec 22:00Z): one Nathaniel take, voice/bhbs-main.words.json (Scribe on the uploaded file). With the voice the
+# cuts are anchored to unique words and every shot length follows the take (the take is never cut, padded or moved).
+VOICE = os.environ.get('BHBS_VOICE', '1') != '0'
+VW = json.load(open(os.path.join(D, 'voice', 'bhbs-main.words.json'))) if VOICE else None
+def _phrases(W):
+    g, n = [], 0
+    for w in W:
+        n += 1
+        if w['text'][-1] in '.!?' or (w['text'][-1] == ',' and n >= 4 and w['text'].lower().startswith('handoff')):
+            g.append(n); n = 0
+    return g + ([n] if n else [])
+
+
+PHRASES = _phrases(VW) if VOICE else None   # one spoken sentence = one subtitle block
+TAIL = 1.25
+
+
+def vcuts():
+    norm = lambda x: ''.join(c for c in x.lower() if c.isalnum())
+    def at(word, occ=0):
+        hits = [w for w in VW if norm(w['text']) == norm(word)]
+        return hits[occ]['start']
+    c = {'h1': 0.0, 's1': at('box', 0) - 0.1, 'real': at('la') - 0.1, 'b1': at('box', 1) - 0.1, 'b2': at('two', 1) - 0.1,
+         'b3': at('handoff', 2) - 0.1, 'b4': at('back', 3) - 0.1, 'b5': at('catch') - 0.1, 'e': at('follow') - 0.1}
+    return {k: r3(v) for k, v in c.items()}, r3(VW[-1]['end'] + TAIL)
 
 
 def stag(player, vs, plant, n, fr, to, size=0.5):
@@ -93,11 +118,17 @@ def captions(cuts):
 
 
 def build():
+    global H1, S1, REAL, B1, B2, B3, B4, B5, EN
     cuts = {}
     t = 0.0
     for k, d in [('h1', H1), ('s1', S1), ('real', REAL), ('b1', B1), ('b2', B2), ('b3', B3), ('b4', B4), ('b5', B5), ('e', EN)]:
         cuts[k] = r3(t); t += d
     t_end = r3(t)
+    if VOICE:
+        cuts, t_end = vcuts()
+        ks = list(cuts)
+        L = {k: r3((cuts[ks[i + 1]] if i + 1 < len(ks) else t_end) - cuts[k]) for i, k in enumerate(ks)}
+        H1, S1, REAL, B1, B2, B3, B4, B5, EN = (L[k] for k in ks)
     E = Edit(); C = cams()
     hold = lambda d, c: [key(0, c), key(d, c)]
     o5 = lambda fr, to: ring('O5', fr, to, GOLD, False, 1.2)
@@ -117,7 +148,7 @@ def build():
     tk = [k for k in tk if k] + [key(S1, C['TAC'][-1][1])]
     E.add('s1', 'FULL PLAY tactical 1.0x (keyed follow)', cuts['s1'], 'bh', rm, tk,
           [o5(0, S1), stag('O2', 'X5', MK['bsSet'], 3, lt(MK['bsSet'] - 0.1), lt(MK['bsHit'] + 0.2), 0.6),
-           pdash('O1', 'O5', MK['lob'], MK['catch5'], lt(MK['lob'] - 0.1), lt(MK['catch5'] + 0.4))], lo=1.0, hi=1.0)
+           pdash('O1', 'O5', MK['lob'], MK['catch5'], lt(MK['lob'] - 0.1), lt(MK['catch5'] + 0.4))], lo=0.9, hi=1.05)
     # REAL placeholder (frozen tactical frame; replaced in compose)
     E.add('real', 'REAL FOOTAGE placeholder', cuts['real'], 'bh', [[0, 0.0], [REAL, 0.0]], hold(REAL, C['BOX']), lo=0.0)
     # BREAKDOWN
@@ -138,17 +169,23 @@ def build():
     E.add('b4', 'BACK SCREEN', cuts['b4'], 'bh', rm, hold(B4, C['BS']),
           [o5(0, B4), stag('O2', 'X5', MK['bsSet'], 3, lt(MK['bsSet'] - 0.05), B4, 0.6), yroute('O5', MK['o5cut'], MK['catch5'], lt(MK['o5cut']), B4)],
           [label('BACK SCREEN', 0.0, B4)], lo=0.3)
-    rm = [[0, 6.85], [1.0, 7.6], [B5, 8.75]]; lt = lambda pt: r3(inv(rm, pt))
-    E.add('b5', 'OPEN DUNK cinematic', cuts['b5'], 'bh', rm, [key(0, C['DNK1']), key(1.0, C['DNK1']), key(B5, C['DNK2'])],
+    rm = [[0, 6.95], [0.9, 7.6], [B5, 8.75]] if VOICE else [[0, 6.85], [1.0, 7.6], [B5, 8.75]]; lt = lambda pt: r3(inv(rm, pt))
+    E.add('b5', 'OPEN DUNK cinematic', cuts['b5'], 'bh', rm, [key(0, C['DNK1']), key(0.9, C['DNK1']), key(B5, C['DNK2'])],
           [o5(0, B5), pdash('O1', 'O5', MK['lob'], MK['catch5'], 0.0, lt(MK['catch5'] + 0.3)), trail(0.0, B5), glow(lt(MK['make']), B5)],
           [label('OPEN DUNK', 0.0, B5)], lo=0.3)
     rm = [[0, 8.75], [EN, 10.05]]
     E.add('e', 'CTA FOLLOW FOR MORE BASKETBALL IQ', cuts['e'], 'bh', rm, [key(0, C['DNK2']), key(EN, C['END'])], [],
           [chip('FOLLOW FOR MORE', 0.15, EN, 54, 'white', 820), chip('BASKETBALL IQ', 0.15, EN, 84, 'gold', 910),
            logo(0.5, EN, 1080, 170)], lo=0.3)
-    W, G = captions(cuts)
-    hide = [[cuts['real'], cuts['b2']], [cuts['e'], t_end]]
-    props = episode('e2a-box-handoff-into-back-screen', 'BOX HANDOFF INTO BACK SCREEN', 'bhbs/silence.wav', W, G, E.shots, t_end, hide, [],
+    if VOICE:
+        W, G = VW, PHRASES
+        hide = [[0.0, cuts['s1']], [cuts['real'], cuts['b1']], [cuts['e'], t_end]]
+        voice = 'bhbs/voice/mix.final.wav'
+    else:
+        W, G = captions(cuts)
+        hide = [[cuts['real'], cuts['b2']], [cuts['e'], t_end]]
+        voice = 'bhbs/silence.wav'
+    props = episode('e2a-box-handoff-into-back-screen', 'BOX HANDOFF INTO BACK SCREEN', voice, W, G, E.shots, t_end, hide, [],
                     plays=['bh'])
     ep = props['episode']
     ep['tail'] = r3(t_end - W[-1]['end'])

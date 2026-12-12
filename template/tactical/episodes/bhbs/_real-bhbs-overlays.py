@@ -48,8 +48,11 @@ def caption(lines):
     return fn
 
 
-for name, fns in {'real-a': [header(), caption(['Tenerife, in yellow,', 'runs this exact set.'])],
-                  'real-b': [header(), caption(['Same handoff. Same back screen.', 'Same dunk.'])]}.items():
+import os
+CAP = ({'real-a': ['La Laguna Tenerife ran this exact play', 'against Galatasaray.'],            # narrated version: = the spoken words
+        'real-b': ['Same handoff, same back screen,', 'same dunk.']} if os.environ.get('BHBS_VOICE', '1') != '0' else
+       {'real-a': ['Tenerife, in yellow,', 'runs this exact set.'], 'real-b': ['Same handoff. Same back screen.', 'Same dunk.']})
+for name, fns in {k: [header(), caption(v)] for k, v in CAP.items()}.items():
     im = Image.new('RGBA', (W, H))
     for fn in fns:
         im = Image.alpha_composite(im, shadowed(fn))
