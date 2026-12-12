@@ -56,12 +56,16 @@ def label(text, fr, to):
 def cams():
     C = {}
     ts = [round(P1A + 0.25 * i, 2) for i in range(int(S1 / 0.25) + 1)]
-    C['TAC'] = cam([('bh', ts)], ALL, 0, 18, 42, HIGH, RIM3)
+    # mobile-first tactical: elevated (pitch 40) from the half-court side, keyed per phase so players stay readable on a phone
+    C['TAC'] = [(0.0, mcam('FULL 1 box + screens', [('bh', [0.2, 1.0, 1.8, 2.5])], ALL, c2=(0, 40, 38), safe=HIGH)),
+                (2.6, mcam('FULL 2 pass + handoff', [('bh', [2.9, 3.5, 4.1, 4.6])], ['O1', 'O4', 'X1', 'X4', 'O2', 'O5', 'X5', 'X2'], c2=(0, 40, 38), safe=HIGH)),
+                (5.0, mcam('FULL 3 back screen', [('bh', [5.4, 6.0, 6.6, 7.0])], ['O1', 'O2', 'O5', 'X5', 'X2', 'X1'], c2=(0, 40, 38), safe=HIGH)),
+                (7.3, mcam('FULL 4 lob + dunk', [('bh', [7.2, 7.8, 8.4, 8.8])], ['O1', 'O5', 'X5', 'O2'], c2=(0, 40, 36), safe=HIGH))]
     C['HOOK'] = mcam('HOOK dunk', [('bh', [7.5, 8.0, 8.5])], ['O5', 'X5', 'O2'], c2=(-20, 58, 30), safe=FIN)
     C['BOX'] = mcam('BOX', [('bh', [0.0, 0.4])], ['O1', 'O2', 'O3', 'O4', 'O5', 'X2', 'X3', 'X4', 'X5'], c2=(0, 40, 36), safe=HIGH)
     C['SCR'] = mcam('OFF-BALL SCREENS', [('bh', [0.8, 1.6, 2.4, 3.0])], ['O2', 'O4', 'X4', 'O5', 'O3', 'X3', 'O1'], c2=(0, 36, 36), safe=HIGH)
     C['HO'] = mcam('HANDOFF', [('bh', [3.3, 3.9, 4.3, 4.6])], ['O1', 'O4', 'X1', 'X4'], c2=(0, 46, 28), safe=HIGH)
-    C['BS'] = mcam('BACK SCREEN', [('bh', [5.4, 6.0, 6.6, 7.0])], ['O2', 'O5', 'X5', 'X2'], c2=(-24, 48, 30), safe=HIGH)
+    C['BS'] = mcam('BACK SCREEN', [('bh', [5.4, 6.0, 6.6, 7.0])], ['O2', 'O5', 'X5', 'X2', 'O1'], c2=(0, 46, 32), safe=HIGH)
     C['DNK1'] = mcam('DUNK lob', [('bh', [6.9, 7.3, 7.6])], ['O1', 'O5', 'X5'], c2=(-30, 60, 34), safe=FIN)
     C['DNK2'] = mcam('DUNK finish', [('bh', [7.9, 8.3, 8.7])], ['O5', 'X5'], c2=(-34, 66, 28), safe=FIN)
     C['END'] = mcam('POST', [('bh', [8.8, 9.4, 10.0])], ['O5', 'X5', 'O2', 'X3'], c2=(-20, 50, 32), safe=(0.06, 0.08, 0.2, 0.3))
@@ -84,10 +88,7 @@ def captions(cuts):
         ws = txt.split(); n = len(ws); dt = (b - a) / n
         for i, w in enumerate(ws):
             W.append({'text': w, 'start': r3(a + i * dt), 'end': r3(a + (i + 1) * dt - 0.02)})
-        if n <= 5:
-            G.append(n)
-        else:
-            G += [n // 2 + n % 2, n // 2]
+        G.append(n)                     # one phrase = one subtitle block (1-2 lines)
     return W, G
 
 
@@ -107,11 +108,18 @@ def build():
           [title(['THIS PLAY IS DESIGNED', 'TO FREE THE BIG MAN'], [1], 0.05, H1, TY, 84, noOut=True)], lo=0.5)
     # FULL PLAY, tactical, natural speed
     rm = [[0, P1A], [S1, P1B]]; lt = lambda pt: r3(inv(rm, pt))
-    E.add('s1', 'FULL PLAY tactical 1.0x', cuts['s1'], 'bh', rm, hold(S1, C['TAC']),
+    tk = []
+    for k, (pt, c) in enumerate(C['TAC']):
+        at = 0.0 if k == 0 else r3(inv(rm, pt))
+        if k:
+            tk.append(key(r3(at - 0.01), tk[-1]['rig']) if False else None)
+        tk.append(key(at, c))
+    tk = [k for k in tk if k] + [key(S1, C['TAC'][-1][1])]
+    E.add('s1', 'FULL PLAY tactical 1.0x (keyed follow)', cuts['s1'], 'bh', rm, tk,
           [o5(0, S1), stag('O2', 'X5', MK['bsSet'], 3, lt(MK['bsSet'] - 0.1), lt(MK['bsHit'] + 0.2), 0.6),
            pdash('O1', 'O5', MK['lob'], MK['catch5'], lt(MK['lob'] - 0.1), lt(MK['catch5'] + 0.4))], lo=1.0, hi=1.0)
     # REAL placeholder (frozen tactical frame; replaced in compose)
-    E.add('real', 'REAL FOOTAGE placeholder', cuts['real'], 'bh', [[0, 0.0], [REAL, 0.0]], hold(REAL, C['TAC']), lo=0.0)
+    E.add('real', 'REAL FOOTAGE placeholder', cuts['real'], 'bh', [[0, 0.0], [REAL, 0.0]], hold(REAL, C['BOX']), lo=0.0)
     # BREAKDOWN
     rm = [[0, 0.0], [B1, 0.55]]
     E.add('b1', 'BOX FORMATION', cuts['b1'], 'bh', rm, hold(B1, C['BOX']), [box(0.1, B1), ring('O1', 0.1, B1, YEL, False, 1.05)],
