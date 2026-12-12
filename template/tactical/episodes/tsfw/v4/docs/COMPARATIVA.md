@@ -8,7 +8,7 @@ Ningún movimiento inventado: las tres versiones usan las mismas jugadas corregi
 |---|---|---|---|
 | Uso | Reel principal IG + TikTok | Trial Reel 1 (T+0) + TikTok | Trial Reel 2 (T+4 h) + TikTok |
 | Protagonista | el ataque (la ventaja) | el espectador = el base | la defensa |
-| Primer fotograma | el corte ya en marcha, cámara baja junto al cortador, rótulo OPTION 1 | vista en primera persona detrás de O1 botando, etiqueta YOU | vista desde la esquina de fondo, áreas de la zona en el suelo, rótulo YOU'RE THE DEFENSE |
+| Primer fotograma | el corte ya en marcha, cámara baja junto al cortador, rótulo OPTION 1 | vista en primera persona detrás de O1 botando, rótulo fijo YOU = #1 | vista desde la esquina de fondo, áreas de la zona en el suelo, rótulo YOU'RE THE DEFENSE |
 | Gancho (texto) | Two screens. Three scoring options. One IMPOSSIBLE choice. | You're the point guard. Can you make the right read? | How are you supposed to defend this? |
 | Estructura | 3 finales en flash-forward → los dos bloqueos a la vez → congelado "pick its poison" → 3 lecturas con rebobinado | mapa → 3 preguntas con congelado YOUR READ? y pausa para pensar → respuesta con ✓ | bloqueos clavan a X1/X2 → la zona debe elegir → 3 elecciones con su coste (GIVES UP THE…) → 3 repeticiones lentas con ✕ |
 | Orden de lecturas | corte → triple → interior (final más espectacular: mate/bandeja junto al aro) | triple → interior → corte | interior → corte → triple |
