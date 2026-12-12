@@ -59,7 +59,7 @@ def build(W, voice, nosubs=False):
         'Q': mcam('Q all ten, sideline oblique', [('sts', [0.0, 2.0, 4.0, 6.0])], ALL, c2=(-38, 58, 42), safe=SAFE),
         'W': mcam('WATCH screens, other sideline', [('sts', [1.4, 2.6, 3.9])], ALL, c2=(36, 56, 40), safe=SAFE),
         'H': mcam('HANDOFF low oblique', [('sts', [3.8, 4.6, 5.9, 6.8])], ['O1', 'O4', 'X1'], extra=[], c2=(-42, 60, 30), safe=SAFE),
-        'L': mcam('LOOK at the big', [('sts', [7.6, 8.0, 8.4])], ['O5', 'O2', 'X5', 'O1'], c2=(30, 55, 34), safe=SAFE),
+        'L': mcam('LOOK at the big', [('sts', [7.6, 8.0, 8.4])], ['O5', 'O2', 'X5', 'X2'], c2=(30, 55, 34), safe=SAFE),
         'B': mcam('BLIND back screen', [('sts', [8.4, 9.0, 9.6])], ['O5', 'O2', 'X5', 'X2'], c2=(-30, 56, 28), safe=SAFE),
         'C': mcam('CUT + lob', [('sts', [9.6, 10.4, 11.2])], ['O5', 'O1', 'X5', 'O2'], c2=(20, 52, 34), safe=SAFE),
         'R': mcam('REVEAL score', [('sts', [11.2, 11.8, 12.4])], ['O5', 'X5', 'X3'], c2=(-25, 50, 26), safe=SAFE),
