@@ -1,0 +1,35 @@
+{
+ "version": "01",
+ "raw_duration": 24.32,
+ "duration": 25.27,
+ "inserts": [
+  {
+   "after": "choice.",
+   "occ": 0,
+   "cut_s": 4.462,
+   "gap_dbfs": -90.2,
+   "insert_s": 0.35
+  },
+  {
+   "after": "poison.",
+   "occ": 0,
+   "cut_s": 11.414,
+   "gap_dbfs": -90.3,
+   "insert_s": 0.3
+  },
+  {
+   "after": "Layup.",
+   "occ": 0,
+   "cut_s": 14.978,
+   "gap_dbfs": -90.4,
+   "insert_s": 0.15
+  },
+  {
+   "after": "three.",
+   "occ": 0,
+   "cut_s": 17.331,
+   "gap_dbfs": -89.8,
+   "insert_s": 0.15
+  }
+ ]
+}

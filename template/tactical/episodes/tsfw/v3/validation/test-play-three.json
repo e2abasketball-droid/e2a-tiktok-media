@@ -30,13 +30,13 @@
    "play": "tsfw3-three",
    "check": "acceleration ≤ 22 m/s² (no jerks)",
    "ok": true,
-   "value": "18.5 m/s² (X2@9.84)"
+   "value": "14.1 m/s² (X2@10.08)"
   },
   {
    "play": "tsfw3-three",
    "check": "no two bodies overlap (≥ 0.5 m centre to centre)",
    "ok": true,
-   "value": "0.58 m (O5-X2@9.68)"
+   "value": "0.68 m (O5-X2@9.55)"
   },
   {
    "play": "tsfw3-three",

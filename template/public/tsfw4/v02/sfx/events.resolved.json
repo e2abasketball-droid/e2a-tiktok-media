@@ -1,0 +1,252 @@
+{
+ "system": "E2A Sound Event System v1",
+ "version": "TSFW-V02",
+ "events_file": "/home/user/e2a-tiktok-media/template/public/tsfw4/v02/events.json",
+ "library": "/home/user/e2a-tiktok-media/template/public/sfx/e2a/library.json",
+ "library_version": "1.0",
+ "voice": "/home/user/e2a-tiktok-media/template/public/tsfw4/v02/voice.proc.wav",
+ "voice_sha256": "4bb67b6179925bdebb280e214004ac443c80f6c3a3ffb97fdf0d42b9a5578416",
+ "voice_offset": 0.0,
+ "words": "/home/user/e2a-tiktok-media/template/tactical/episodes/tsfw/v4/v02.words.json",
+ "duration_s": 28.2,
+ "fps": 30.0,
+ "voice_ref_k_db": -30.05,
+ "density": {
+  "max_events": 12,
+  "max_impacts": 2,
+  "merge_window_s": 1.0,
+  "max_risers": 2
+ },
+ "placed": [
+  {
+   "id": "hook",
+   "type": "HOOK_IMPACT",
+   "sound": "impact_hook_sub_b",
+   "priority": 1,
+   "voice_mode": "feature",
+   "visual": "POV, YOU tag",
+   "gain_db": -31.8,
+   "bus": "impacts",
+   "t_event": 0.0,
+   "status": "placed",
+   "anchor": "onset",
+   "start_s": 0.0,
+   "anchor_time_s": 0.0,
+   "audible_s": [
+    0.0,
+    0.603
+   ],
+   "rel_db": -3.0,
+   "overlap_words": [
+    "You're",
+    "the",
+    "point"
+   ],
+   "gap_shift_s": 0.0,
+   "file": "01_impacts/impact_hook_sub_b.flac",
+   "category": "01_impacts",
+   "intensity": 4
+  },
+  {
+   "id": "screens",
+   "type": "SCREEN_IMPACT",
+   "sound": "impact_soft_screen",
+   "priority": 3,
+   "visual": "both screens free O1",
+   "gain_db": -40.48,
+   "bus": "impacts",
+   "t_event": 3.548,
+   "status": "placed",
+   "anchor": "onset",
+   "start_s": 3.548,
+   "anchor_time_s": 3.548,
+   "audible_s": [
+    3.548,
+    3.929
+   ],
+   "rel_db": -12.0,
+   "voice_mode": "under",
+   "overlap_words": [
+    "screens"
+   ],
+   "gap_shift_s": 0.0,
+   "file": "01_impacts/impact_soft_screen.flac",
+   "category": "01_impacts",
+   "intensity": 2
+  },
+  {
+   "id": "q1",
+   "type": "DECISION_FREEZE",
+   "sound": "shutter_soft_b",
+   "priority": 2,
+   "visual": "question 1 freeze, YOUR READ?",
+   "gain_db": -36.23,
+   "bus": "clicks_fx",
+   "t_event": 8.65,
+   "status": "placed",
+   "anchor": "onset",
+   "start_s": 8.65,
+   "anchor_time_s": 8.65,
+   "audible_s": [
+    8.65,
+    8.712
+   ],
+   "rel_db": -17.0,
+   "voice_mode": "under",
+   "overlap_words": [
+    "what?"
+   ],
+   "gap_shift_s": 0.0,
+   "file": "06_shutters/shutter_soft_b.flac",
+   "category": "06_shutters",
+   "intensity": 1
+  },
+  {
+   "id": "a1",
+   "type": "OPTION_ACCENT",
+   "sound": "accent_option_1",
+   "priority": 2,
+   "visual": "answer 1, counter 1/3",
+   "gain_db": -44.85,
+   "bus": "clicks_fx",
+   "t_event": 11.464,
+   "status": "placed",
+   "anchor": "onset",
+   "start_s": 11.464,
+   "anchor_time_s": 11.464,
+   "audible_s": [
+    11.464,
+    11.864
+   ],
+   "rel_db": -16.0,
+   "voice_mode": "under",
+   "overlap_words": [
+    "wide-open",
+    "three."
+   ],
+   "gap_shift_s": 0.0,
+   "file": "09_decision_accents/accent_option_1.flac",
+   "category": "09_decision_accents",
+   "intensity": 2
+  },
+  {
+   "id": "q2",
+   "type": "DECISION_FREEZE",
+   "sound": "shutter_soft_b",
+   "priority": 2,
+   "visual": "question 2 freeze, YOUR READ?",
+   "gain_db": -36.23,
+   "bus": "clicks_fx",
+   "t_event": 14.37,
+   "status": "placed",
+   "anchor": "onset",
+   "start_s": 14.37,
+   "anchor_time_s": 14.37,
+   "audible_s": [
+    14.37,
+    14.432
+   ],
+   "rel_db": -17.0,
+   "voice_mode": "under",
+   "overlap_words": [
+    "advantage?"
+   ],
+   "gap_shift_s": 0.0,
+   "file": "06_shutters/shutter_soft_b.flac",
+   "category": "06_shutters",
+   "intensity": 1
+  },
+  {
+   "id": "a2",
+   "type": "OPTION_ACCENT",
+   "sound": "accent_option_2",
+   "priority": 2,
+   "visual": "answer 2, counter 2/3",
+   "gain_db": -45.19,
+   "bus": "clicks_fx",
+   "t_event": 17.8,
+   "status": "placed",
+   "anchor": "onset",
+   "start_s": 17.8,
+   "anchor_time_s": 17.8,
+   "audible_s": [
+    17.8,
+    18.203
+   ],
+   "rel_db": -16.0,
+   "voice_mode": "under",
+   "overlap_words": [
+    "The",
+    "low"
+   ],
+   "gap_shift_s": 0.0,
+   "file": "09_decision_accents/accent_option_2.flac",
+   "category": "09_decision_accents",
+   "intensity": 2
+  },
+  {
+   "id": "q3",
+   "type": "DECISION_FREEZE",
+   "sound": "shutter_soft_b",
+   "priority": 2,
+   "visual": "question 3 freeze, YOUR READ?",
+   "gain_db": -36.23,
+   "bus": "clicks_fx",
+   "t_event": 19.93,
+   "status": "placed",
+   "anchor": "onset",
+   "start_s": 19.93,
+   "anchor_time_s": 19.93,
+   "audible_s": [
+    19.93,
+    19.992
+   ],
+   "rel_db": -17.0,
+   "voice_mode": "under",
+   "overlap_words": [
+    "read?"
+   ],
+   "gap_shift_s": 0.0,
+   "file": "06_shutters/shutter_soft_b.flac",
+   "category": "06_shutters",
+   "intensity": 1
+  },
+  {
+   "id": "a3",
+   "type": "MUSICAL_RESOLUTION",
+   "sound": "resolve_hit_a",
+   "priority": 2,
+   "visual": "answer 3, counter 3/3",
+   "gain_db": -37.01,
+   "bus": "risers_transitions",
+   "t_event": 23.884,
+   "status": "placed",
+   "anchor": "onset",
+   "start_s": 23.884,
+   "anchor_time_s": 23.884,
+   "audible_s": [
+    23.884,
+    25.082
+   ],
+   "rel_db": -8.0,
+   "voice_mode": "under",
+   "overlap_words": [
+    "Be",
+    "honest.",
+    "How"
+   ],
+   "gap_shift_s": 0.0,
+   "file": "10_musical_resolutions/resolve_hit_a.flac",
+   "category": "10_musical_resolutions",
+   "intensity": 4
+  }
+ ],
+ "not_placed": [],
+ "stems": {
+  "impacts": "public/tsfw4/v02/sfx/stem_impacts.wav",
+  "whooshes": "public/tsfw4/v02/sfx/stem_whooshes.wav",
+  "clicks_fx": "public/tsfw4/v02/sfx/stem_clicks_fx.wav",
+  "risers_transitions": "public/tsfw4/v02/sfx/stem_risers_transitions.wav"
+ },
+ "sfx_sum": "public/tsfw4/v02/sfx/sfx_sum.wav"
+}

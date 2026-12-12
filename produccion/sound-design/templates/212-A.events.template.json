@@ -1,0 +1,87 @@
+{
+ "version": "212-A-AGGRESSIVE-ZONE-KILLER",
+ "fps": 30,
+ "voice": "SET: path to the version's processed continuous voice (voice.proc.wav)",
+ "words": "SET: Scribe/aligned words.json of that take",
+ "library": "SET: relative path to template/public/sfx/e2a/library.json",
+ "density": {
+  "max_events": 10,
+  "max_impacts": 2
+ },
+ "design": "Most forceful: sub impact on STOP, click on the screener, one whoosh on the route, soft screen impact, riser into the skip, deep rewind to the second read, musical resolution on the finish. Drop any event if the mix gets busy.",
+ "events": [
+  {
+   "id": "hook",
+   "type": "HOOK_IMPACT",
+   "sound": "impact_hook_sub_a",
+   "at_word": "STOP",
+   "offset": -0.02,
+   "voice_mode": "feature",
+   "priority": 1,
+   "visual": "STOP title / first frame"
+  },
+  {
+   "id": "screener",
+   "type": "PLAYER_HIGHLIGHT",
+   "sound": "click_precise_a",
+   "t": 0.0,
+   "enabled": false,
+   "todo": "frame the screener ring/tag appears (not on a stressed word)",
+   "priority": 4,
+   "visual": "screener highlighted"
+  },
+  {
+   "id": "route",
+   "type": "GRAPHIC_MOVE",
+   "sound": "whoosh_quick_a",
+   "t": 0.0,
+   "enabled": false,
+   "todo": "frame the trajectory arrow LANDS (anchor peak); one whoosh for arrows within 1 s",
+   "anchor": "peak",
+   "priority": 3,
+   "visual": "pin route arrow drawn"
+  },
+  {
+   "id": "pin",
+   "type": "SCREEN_IMPACT",
+   "sound": "impact_soft_screen",
+   "t": 0.0,
+   "enabled": false,
+   "todo": "frame the pin screen makes contact",
+   "priority": 3,
+   "visual": "pin screen lands on the zone defender"
+  },
+  {
+   "id": "skip",
+   "type": "PASS_REVEAL",
+   "sound": "riser_2s",
+   "t": 0.0,
+   "enabled": false,
+   "todo": "frame the skip pass reveals the open shooter (anchor end = resolution on the reveal)",
+   "anchor": "end",
+   "priority": 2,
+   "visual": "skip pass, open shooter revealed"
+  },
+  {
+   "id": "read2",
+   "type": "SECOND_READ",
+   "sound": "whoosh_deep_rewind",
+   "t": 0.0,
+   "enabled": false,
+   "todo": "match-cut back to the decision moment (anchor peak on the cut)",
+   "anchor": "peak",
+   "priority": 2,
+   "visual": "back to the screen moment for read 2"
+  },
+  {
+   "id": "finish",
+   "type": "MUSICAL_RESOLUTION",
+   "sound": "resolve_hit_a",
+   "t": 0.0,
+   "enabled": false,
+   "todo": "made shot / finish; use resolve_hit_d if the bed is in D",
+   "priority": 2,
+   "visual": "made shot"
+  }
+ ]
+}

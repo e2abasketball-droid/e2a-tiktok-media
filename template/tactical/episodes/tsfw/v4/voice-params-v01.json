@@ -1,0 +1,7 @@
+{
+ "model_id": "eleven_v4",
+ "voice_id": "9rR45HW0vcBmpCbkc4m9",
+ "generations_count": 1,
+ "prompt": "[urgent, commanding, a coach revealing a weapon] Two screens. Three scoring options. One IMPOSSIBLE choice.\n\n[fast, confident] Both screeners come up and take out the top of the zone.\n\n[building, rising tension] Now the ball-handler turns the corner... and the defense has to pick its poison.\n\n[sharp, energetic reveal] Low defender jumps out? The corner cuts BEHIND him. Layup.\n\n[punchy] Nobody moves? WIDE-open three.\n\n[rising intensity] Middle defender steps up? The screener dives into the hole...\n\n[big payoff, energetic] and finishes at the rim.\n\n[confident close, direct] Three options. Which one are you taking?",
+ "_note": "leave voice_settings unset (the approved V3 take used the connector defaults); never re-run a call to retry"
+}

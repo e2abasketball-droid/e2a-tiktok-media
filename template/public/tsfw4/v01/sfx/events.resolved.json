@@ -1,0 +1,252 @@
+{
+ "system": "E2A Sound Event System v1",
+ "version": "TSFW-V01",
+ "events_file": "/home/user/e2a-tiktok-media/template/public/tsfw4/v01/events.json",
+ "library": "/home/user/e2a-tiktok-media/template/public/sfx/e2a/library.json",
+ "library_version": "1.0",
+ "voice": "/home/user/e2a-tiktok-media/template/public/tsfw4/v01/voice.proc.wav",
+ "voice_sha256": "2ea8de900011d399318030ec5a9c655d63d81d67be71922ba35fd4e0810dfcc8",
+ "voice_offset": 0.0,
+ "words": "/home/user/e2a-tiktok-media/template/tactical/episodes/tsfw/v4/v01.words.json",
+ "duration_s": 26.657,
+ "fps": 30.0,
+ "voice_ref_k_db": -29.58,
+ "density": {
+  "max_events": 12,
+  "max_impacts": 2,
+  "merge_window_s": 1.0,
+  "max_risers": 2
+ },
+ "placed": [
+  {
+   "id": "hook",
+   "type": "HOOK_IMPACT",
+   "sound": "impact_hook_sub_a",
+   "priority": 1,
+   "voice_mode": "feature",
+   "visual": "flash-forward 1, frame 0",
+   "bus": "impacts",
+   "t_event": 0.0,
+   "status": "placed",
+   "anchor": "onset",
+   "start_s": 0.0,
+   "anchor_time_s": 0.0,
+   "audible_s": [
+    0.0,
+    0.872
+   ],
+   "gain_db": -27.47,
+   "rel_db": -2.0,
+   "overlap_words": [
+    "Two",
+    "screens."
+   ],
+   "gap_shift_s": 0.0,
+   "file": "01_impacts/impact_hook_sub_a.flac",
+   "category": "01_impacts",
+   "intensity": 5
+  },
+  {
+   "id": "flash2",
+   "type": "GRAPHIC_MOVE",
+   "sound": "whoosh_quick_a",
+   "priority": 4,
+   "visual": "cut to flash-forward 2",
+   "gain_db": -42.89,
+   "bus": "whooshes",
+   "t_event": 1.0,
+   "status": "placed",
+   "anchor": "peak",
+   "start_s": 0.835,
+   "anchor_time_s": 1.0,
+   "audible_s": [
+    0.84,
+    1.134
+   ],
+   "rel_db": -14.0,
+   "voice_mode": "under",
+   "overlap_words": [
+    "screens.",
+    "Three"
+   ],
+   "gap_shift_s": 0.0,
+   "file": "03_quick_whooshes/whoosh_quick_a.flac",
+   "category": "03_quick_whooshes",
+   "intensity": 2
+  },
+  {
+   "id": "screens",
+   "type": "SCREEN_IMPACT",
+   "sound": "impact_soft_screen",
+   "priority": 2,
+   "visual": "both screens land together",
+   "bus": "impacts",
+   "t_event": 6.937,
+   "status": "placed",
+   "anchor": "onset",
+   "start_s": 6.937,
+   "anchor_time_s": 6.937,
+   "audible_s": [
+    6.937,
+    7.318
+   ],
+   "gain_db": -38.01,
+   "rel_db": -12.0,
+   "voice_mode": "under",
+   "overlap_words": [
+    "the",
+    "zone."
+   ],
+   "gap_shift_s": 0.0,
+   "file": "01_impacts/impact_soft_screen.flac",
+   "category": "01_impacts",
+   "intensity": 2
+  },
+  {
+   "id": "poison",
+   "type": "DECISION_FREEZE",
+   "sound": "shutter_a",
+   "priority": 3,
+   "visual": "freeze + ? on X3 / X5",
+   "gain_db": -33.3,
+   "bus": "clicks_fx",
+   "t_event": 10.067,
+   "status": "placed",
+   "anchor": "onset",
+   "start_s": 10.067,
+   "anchor_time_s": 10.067,
+   "audible_s": [
+    10.067,
+    10.124
+   ],
+   "rel_db": -15.0,
+   "voice_mode": "under",
+   "overlap_words": [
+    "defense"
+   ],
+   "gap_shift_s": 0.0,
+   "file": "06_shutters/shutter_a.flac",
+   "category": "06_shutters",
+   "intensity": 2
+  },
+  {
+   "id": "x3out",
+   "type": "THREAT_TAG",
+   "sound": "click_tag_on",
+   "priority": 4,
+   "visual": "X3 jumps out (red)",
+   "gain_db": -38.01,
+   "bus": "clicks_fx",
+   "t_event": 13.057,
+   "status": "placed",
+   "anchor": "onset",
+   "start_s": 13.057,
+   "anchor_time_s": 13.057,
+   "audible_s": [
+    13.057,
+    13.078
+   ],
+   "rel_db": -21.0,
+   "voice_mode": "under",
+   "overlap_words": [
+    "out?"
+   ],
+   "gap_shift_s": 0.0,
+   "file": "02_clicks/click_tag_on.flac",
+   "category": "02_clicks",
+   "intensity": 1
+  },
+  {
+   "id": "read1",
+   "type": "OPTION_ACCENT",
+   "sound": "accent_option_1",
+   "priority": 3,
+   "visual": "layup, tab 1",
+   "gain_db": -44.38,
+   "bus": "clicks_fx",
+   "t_event": 15.834,
+   "status": "placed",
+   "anchor": "onset",
+   "start_s": 15.834,
+   "anchor_time_s": 15.834,
+   "audible_s": [
+    15.834,
+    16.234
+   ],
+   "rel_db": -16.0,
+   "voice_mode": "under",
+   "overlap_words": [
+    "Nobody"
+   ],
+   "gap_shift_s": 0.0,
+   "file": "09_decision_accents/accent_option_1.flac",
+   "category": "09_decision_accents",
+   "intensity": 2
+  },
+  {
+   "id": "read2",
+   "type": "OPTION_ACCENT",
+   "sound": "accent_option_2",
+   "priority": 3,
+   "visual": "three, tab 2",
+   "gain_db": -44.72,
+   "bus": "clicks_fx",
+   "t_event": 18.292,
+   "status": "placed",
+   "anchor": "onset",
+   "start_s": 18.292,
+   "anchor_time_s": 18.292,
+   "audible_s": [
+    18.292,
+    18.695
+   ],
+   "rel_db": -16.0,
+   "voice_mode": "under",
+   "overlap_words": [
+    "Middle",
+    "defender"
+   ],
+   "gap_shift_s": 0.0,
+   "file": "09_decision_accents/accent_option_2.flac",
+   "category": "09_decision_accents",
+   "intensity": 2
+  },
+  {
+   "id": "final",
+   "type": "FINAL_REVEAL",
+   "sound": "resolve_hit_d",
+   "priority": 2,
+   "visual": "dive finish at the rim, tab 3",
+   "bus": "risers_transitions",
+   "t_event": 22.9,
+   "status": "placed",
+   "anchor": "onset",
+   "start_s": 22.9,
+   "anchor_time_s": 22.9,
+   "audible_s": [
+    22.9,
+    24.111
+   ],
+   "gain_db": -35.29,
+   "rel_db": -8.0,
+   "voice_mode": "under",
+   "overlap_words": [
+    "rim.",
+    "Three",
+    "options."
+   ],
+   "gap_shift_s": 0.0,
+   "file": "10_musical_resolutions/resolve_hit_d.flac",
+   "category": "10_musical_resolutions",
+   "intensity": 4
+  }
+ ],
+ "not_placed": [],
+ "stems": {
+  "impacts": "public/tsfw4/v01/sfx/stem_impacts.wav",
+  "whooshes": "public/tsfw4/v01/sfx/stem_whooshes.wav",
+  "clicks_fx": "public/tsfw4/v01/sfx/stem_clicks_fx.wav",
+  "risers_transitions": "public/tsfw4/v01/sfx/stem_risers_transitions.wav"
+ },
+ "sfx_sum": "public/tsfw4/v01/sfx/sfx_sum.wav"
+}

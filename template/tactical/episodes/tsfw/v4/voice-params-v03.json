@@ -1,0 +1,7 @@
+{
+ "model_id": "eleven_v4",
+ "voice_id": "9rR45HW0vcBmpCbkc4m9",
+ "generations_count": 1,
+ "prompt": "[skeptical, provocative] How are you supposed to defend this?\n\n[analytical, clear] Two screens hit both top defenders at the same time. They can't help.\n\n[building tension] Now the back of the zone has to choose.\n\n[tense, consequence] Leave the middle... and the screener dives into the gap.\n\nStep up... and you give up the cut behind you.\n\n[resigned, punchy] Stay home... and you give up the three.\n\n[thoughtful, slower] Every answer costs you something.\n\n[challenging, coach to coach] So how would you defend this without giving up an easy bucket?",
+ "_note": "leave voice_settings unset (the approved V3 take used the connector defaults); never re-run a call to retry"
+}

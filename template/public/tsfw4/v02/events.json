@@ -1,0 +1,88 @@
+{
+ "version": "TSFW-V02",
+ "fps": 30,
+ "design": "V02 quiz: soft shutter on every question, a different accent on every answer; no riser",
+ "density": {
+  "max_events": 12,
+  "max_impacts": 2
+ },
+ "voice": "/home/user/e2a-tiktok-media/template/public/tsfw4/v02/voice.proc.wav",
+ "words": "/home/user/e2a-tiktok-media/template/tactical/episodes/tsfw/v4/v02.words.json",
+ "library": "/home/user/e2a-tiktok-media/template/public/sfx/e2a/library.json",
+ "duration": 28.2,
+ "events": [
+  {
+   "id": "hook",
+   "type": "HOOK_IMPACT",
+   "sound": "impact_hook_sub_b",
+   "t": 0.0,
+   "priority": 1,
+   "voice_mode": "feature",
+   "visual": "POV, YOU tag",
+   "gain_db": -2
+  },
+  {
+   "id": "screens",
+   "type": "SCREEN_IMPACT",
+   "sound": "impact_soft_screen",
+   "t": 3.548,
+   "priority": 3,
+   "visual": "both screens free O1",
+   "gain_db": -2
+  },
+  {
+   "id": "q1",
+   "type": "DECISION_FREEZE",
+   "sound": "shutter_soft_b",
+   "t": 8.65,
+   "priority": 2,
+   "visual": "question 1 freeze, YOUR READ?",
+   "gain_db": -1
+  },
+  {
+   "id": "a1",
+   "type": "OPTION_ACCENT",
+   "sound": "accent_option_1",
+   "t": 11.464,
+   "priority": 2,
+   "visual": "answer 1, counter 1/3",
+   "gain_db": -2
+  },
+  {
+   "id": "q2",
+   "type": "DECISION_FREEZE",
+   "sound": "shutter_soft_b",
+   "t": 14.37,
+   "priority": 2,
+   "visual": "question 2 freeze, YOUR READ?",
+   "gain_db": -1
+  },
+  {
+   "id": "a2",
+   "type": "OPTION_ACCENT",
+   "sound": "accent_option_2",
+   "t": 17.8,
+   "priority": 2,
+   "visual": "answer 2, counter 2/3",
+   "gain_db": -2
+  },
+  {
+   "id": "q3",
+   "type": "DECISION_FREEZE",
+   "sound": "shutter_soft_b",
+   "t": 19.93,
+   "priority": 2,
+   "visual": "question 3 freeze, YOUR READ?",
+   "gain_db": -1
+  },
+  {
+   "id": "a3",
+   "type": "MUSICAL_RESOLUTION",
+   "sound": "resolve_hit_a",
+   "t": 23.884,
+   "priority": 2,
+   "visual": "answer 3, counter 3/3",
+   "gain_db": -2
+  }
+ ]
+}

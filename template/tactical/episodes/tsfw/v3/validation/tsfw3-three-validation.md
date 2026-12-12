@@ -1,6 +1,6 @@
 # Tactical validation: Two screens / four ways, read three
 
-Verdict: **PASS** (38 pass, 1 warn, 0 fail).
+Verdict: **PASS** (39 pass, 0 warn, 0 fail).
 
 | Event | owner t (s) |
 |---|---|
@@ -16,8 +16,8 @@ Verdict: **PASS** (38 pass, 1 warn, 0 fail).
 | PHYSICS | 10 players tracked for the whole play | PASS | 1315 frames |
 | PHYSICS | everyone in bounds | PASS | ok |
 | PHYSICS | top speed <= 7.5 m/s | PASS | max 5.99 m/s (O1 at +3.50 s) |
-| PHYSICS | acceleration <= 20.0 m/s^2 | WARN | max 14.4 m/s^2 (X2 at +5.90 s) |
-| PHYSICS | no bodies overlap (>= 0.5 m) | PASS | min 0.58 m (O5-X2 at +5.68 s) |
+| PHYSICS | acceleration <= 20.0 m/s^2 | PASS | max 12.1 m/s^2 (X2 at +6.12 s) |
+| PHYSICS | no bodies overlap (>= 0.5 m) | PASS | min 0.68 m (O5-X2 at +5.55 s) |
 | PHYSICS | ball 3D speed <= 16 m/s frame to frame (no teleports) | PASS | max 10.2 m/s at +5.16 s |
 | PHYSICS | ball always in a hand or in flight until the finish | PASS | 0 orphan frames |
 | PHYSICS | no travelling: a player without a dribble moves <= 1.3 m (gather / two steps) | PASS | ok |
@@ -48,7 +48,7 @@ Verdict: **PASS** (38 pass, 1 warn, 0 fail).
 | READ | the zone STAYS HOME: X3 low and X5 in the middle until O1 is on his spot | PASS | ok |
 | READ | O1 is set (<= 0.3 m/s) before he shoots | PASS | 0.00 m/s |
 | DEFENSE | X1: every movement onset follows a declared cause by >= 0.15 s | PASS | +2.39s <- O1 dribbles right: X1 slides with the ba; +4.63s <- O1 is past both screens: X1 releases fro |
-| DEFENSE | X2: every movement onset follows a declared cause by >= 0.15 s | PASS | +5.43s <- O1 rises: X2 fights around O5's screen,  |
+| DEFENSE | X2: every movement onset follows a declared cause by >= 0.15 s | PASS | +5.40s <- O1 rises: X2 fights around O5's screen,  |
 | DEFENSE | X3: every movement onset follows a declared cause by >= 0.15 s | PASS | +2.75s <- O3 lifts up the sideline: X3 shades up w; +5.25s <- O1 stops behind the arc: X3 leaves the c |
 | DEFENSE | X4: every movement onset follows a declared cause by >= 0.15 s | PASS | +2.75s <- ball moving to the right and O4 lifting: |
 | DEFENSE | X5: every movement onset follows a declared cause by >= 0.15 s | PASS | +3.07s <- ball crossing to the right: X5 shades ba; +5.48s <- shot in the air: X5 finds a body to box  |

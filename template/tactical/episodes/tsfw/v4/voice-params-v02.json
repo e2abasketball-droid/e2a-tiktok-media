@@ -1,0 +1,7 @@
+{
+ "model_id": "eleven_v4",
+ "voice_id": "9rR45HW0vcBmpCbkc4m9",
+ "generations_count": 1,
+ "prompt": "[playful challenge, talking straight to the viewer] You're the point guard. Can you make the right read?\n\n[calm, focused] Two screens free you at the top. Now read the defense.\n\n[curious, testing] The defense stays home. Now what?\n\n[quick, confident reveal] Shoot it. That's a wide-open three.\n\n[intrigued, testing] The middle opens up. Where's the advantage?\n\n[quick, confident reveal] Hit the screener diving into the gap.\n\n[suspense, quieter] The low man steps up. What's your read?\n\n[satisfied reveal] The corner cuts behind him. Easy layup.\n\n[friendly, teasing] Be honest. How many reads did you get right?",
+ "_note": "leave voice_settings unset (the approved V3 take used the connector defaults); never re-run a call to retry"
+}

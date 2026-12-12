@@ -1,0 +1,223 @@
+{
+ "system": "E2A Sound Event System v1",
+ "version": "TSFW-V03",
+ "events_file": "/home/user/e2a-tiktok-media/template/public/tsfw4/v03/events.json",
+ "library": "/home/user/e2a-tiktok-media/template/public/sfx/e2a/library.json",
+ "library_version": "1.0",
+ "voice": "/home/user/e2a-tiktok-media/template/public/tsfw4/v03/voice.proc.wav",
+ "voice_sha256": "9c5cd892069abeab3cf02f942865de62ab06d1f1fc9502d1a42aab88006153c6",
+ "voice_offset": 0.0,
+ "words": "/home/user/e2a-tiktok-media/template/tactical/episodes/tsfw/v4/v03.words.json",
+ "duration_s": 27.08,
+ "fps": 30.0,
+ "voice_ref_k_db": -30.36,
+ "density": {
+  "max_events": 12,
+  "max_impacts": 2,
+  "merge_window_s": 1.0,
+  "max_risers": 2
+ },
+ "placed": [
+  {
+   "id": "hook",
+   "type": "SPACE_REVEAL",
+   "sound": "whoosh_deep_b",
+   "priority": 1,
+   "visual": "defence view, YOU'RE THE DEFENSE",
+   "gain_db": -35.94,
+   "bus": "whooshes",
+   "t_event": 0.0,
+   "status": "placed",
+   "anchor": "peak",
+   "start_s": -0.697,
+   "anchor_time_s": 0.0,
+   "audible_s": [
+    -0.617,
+    0.431
+   ],
+   "rel_db": -10.0,
+   "voice_mode": "under",
+   "overlap_words": [
+    "How",
+    "are"
+   ],
+   "gap_shift_s": 0.0,
+   "file": "04_deep_whooshes/whoosh_deep_b.flac",
+   "category": "04_deep_whooshes",
+   "intensity": 3
+  },
+  {
+   "id": "pinned",
+   "type": "SCREEN_IMPACT",
+   "sound": "impact_soft_screen",
+   "priority": 2,
+   "visual": "both top defenders pinned",
+   "gain_db": -39.79,
+   "bus": "impacts",
+   "t_event": 5.39,
+   "status": "placed",
+   "anchor": "onset",
+   "start_s": 5.39,
+   "anchor_time_s": 5.39,
+   "audible_s": [
+    5.39,
+    5.771
+   ],
+   "rel_db": -12.0,
+   "voice_mode": "under",
+   "overlap_words": [
+    "same",
+    "time."
+   ],
+   "gap_shift_s": 0.0,
+   "file": "01_impacts/impact_soft_screen.flac",
+   "category": "01_impacts",
+   "intensity": 2
+  },
+  {
+   "id": "choose",
+   "type": "DEFENSIVE_SHIFT",
+   "sound": "transition_soft_swell",
+   "priority": 3,
+   "visual": "the back of the zone has to choose",
+   "gain_db": -45.7,
+   "bus": "risers_transitions",
+   "t_event": 9.06,
+   "status": "placed",
+   "anchor": "peak",
+   "start_s": 8.595,
+   "anchor_time_s": 9.06,
+   "audible_s": [
+    8.629,
+    9.257
+   ],
+   "rel_db": -18.0,
+   "voice_mode": "under",
+   "overlap_words": [
+    "zone",
+    "has",
+    "to"
+   ],
+   "gap_shift_s": 0.0,
+   "file": "08_subtle_transitions/transition_soft_swell.flac",
+   "category": "08_subtle_transitions",
+   "intensity": 1
+  },
+  {
+   "id": "cost1",
+   "type": "OPTION_ACCENT",
+   "sound": "accent_threat",
+   "priority": 3,
+   "visual": "consequence 1: the bucket it gives up",
+   "gain_db": -41.01,
+   "bus": "clicks_fx",
+   "t_event": 13.645,
+   "status": "placed",
+   "anchor": "onset",
+   "start_s": 13.645,
+   "anchor_time_s": 13.645,
+   "audible_s": [
+    13.645,
+    13.985
+   ],
+   "rel_db": -12.0,
+   "voice_mode": "under",
+   "overlap_words": [
+    "gap."
+   ],
+   "gap_shift_s": 0.0,
+   "file": "09_decision_accents/accent_threat.flac",
+   "category": "09_decision_accents",
+   "intensity": 2
+  },
+  {
+   "id": "cost2",
+   "type": "OPTION_ACCENT",
+   "sound": "accent_threat",
+   "priority": 3,
+   "visual": "consequence 2: the bucket it gives up",
+   "gain_db": -41.01,
+   "bus": "clicks_fx",
+   "t_event": 17.0,
+   "status": "placed",
+   "anchor": "onset",
+   "start_s": 17.0,
+   "anchor_time_s": 17.0,
+   "audible_s": [
+    17.0,
+    17.34
+   ],
+   "rel_db": -12.0,
+   "voice_mode": "under",
+   "overlap_words": [
+    "Stay",
+    "home..."
+   ],
+   "gap_shift_s": 0.0,
+   "file": "09_decision_accents/accent_threat.flac",
+   "category": "09_decision_accents",
+   "intensity": 2
+  },
+  {
+   "id": "cost3",
+   "type": "OPTION_ACCENT",
+   "sound": "accent_threat",
+   "priority": 3,
+   "visual": "consequence 3: the bucket it gives up",
+   "gain_db": -38.01,
+   "bus": "clicks_fx",
+   "t_event": 19.3,
+   "status": "placed",
+   "anchor": "onset",
+   "start_s": 19.3,
+   "anchor_time_s": 19.3,
+   "audible_s": [
+    19.3,
+    19.64
+   ],
+   "rel_db": -12.0,
+   "voice_mode": "under",
+   "overlap_words": [],
+   "gap_shift_s": 0.0,
+   "file": "09_decision_accents/accent_threat.flac",
+   "category": "09_decision_accents",
+   "intensity": 2
+  },
+  {
+   "id": "every",
+   "type": "FINAL_REVEAL",
+   "sound": "reveal_bloom",
+   "priority": 3,
+   "visual": "every answer costs: replays",
+   "gain_db": -42.52,
+   "bus": "risers_transitions",
+   "t_event": 19.533,
+   "status": "placed",
+   "anchor": "onset",
+   "start_s": 19.533,
+   "anchor_time_s": 19.533,
+   "audible_s": [
+    19.533,
+    20.397
+   ],
+   "rel_db": -12.0,
+   "voice_mode": "under",
+   "overlap_words": [
+    "Every",
+    "answer"
+   ],
+   "gap_shift_s": 0.0,
+   "file": "07_reveals/reveal_bloom.flac",
+   "category": "07_reveals",
+   "intensity": 3
+  }
+ ],
+ "not_placed": [],
+ "stems": {
+  "impacts": "public/tsfw4/v03/sfx/stem_impacts.wav",
+  "whooshes": "public/tsfw4/v03/sfx/stem_whooshes.wav",
+  "clicks_fx": "public/tsfw4/v03/sfx/stem_clicks_fx.wav",
+  "risers_transitions": "public/tsfw4/v03/sfx/stem_risers_transitions.wav"
+ },
+ "sfx_sum": "public/tsfw4/v03/sfx/sfx_sum.wav"
+}

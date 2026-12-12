@@ -100,11 +100,12 @@ VARIANTS = {
     "cut": {
         "label": "1/3 BASELINE CUT", "source": "REFERENCE PLAY (owner video 0-6.6 s)",
         "title": "READ 01 - BASELINE CUT: X3 steps up, O3 cuts behind him",
-        "M": {"x3out": 4.15, "cut": 4.45, "rel": 5.55, "catch2": 6.05, "lay": 6.55, "make": 6.95, "end": 7.70},
+        "M": {"x3out": 4.15, "cut": 4.45, "rel": 5.45, "catch2": 6.05, "lay": 6.65, "make": 7.05, "end": 7.80},
         "moves": {
-            "X3": [(4.15, 5.85, "closeout", [(3.90, 2.45), (5.00, 5.95)]),
-                   (5.90, 7.40, "run", [(5.00, 5.95), (3.90, 4.10), (2.85, 2.90)])],
-            "O3": [(4.45, 6.65, "cut", [LIFT3, (4.40, 2.45), (2.10, 1.90), (1.30, 1.75)])],
+            "X3": [(4.15, 5.85, "closeout", [(3.90, 2.45), (5.25, 5.85)]),   # V00: stops on the ball side of the lane (bounce pass clears his reach)
+                   (5.90, 7.40, "run", [(5.25, 5.85), (3.90, 4.10), (2.85, 2.90)])],
+            "O3": [(4.45, 6.05, "cut", [LIFT3, (4.40, 2.45), (2.05, 1.90)]),          # V00: the cutter arrives at the catch spot as the ball does
+                   (6.10, 6.75, "jog", [(2.05, 1.90), (1.20, 1.75)])],                # two-step gather to the layup (0.9 m)
             "O5": [O5_ROLL],
             "X5": [(5.70, 6.60, "run", [(0.45, 4.20), (0.75, 3.00)])],
             "X2": [X2_BALL], "X1": [X1_REC], "O2": [O2_POP],
@@ -116,11 +117,12 @@ VARIANTS = {
                    "X5": [{"t": 5.55, "cause": "pass to the cutter: X5 turns to help, late"}],
                    "X2": [X2_BALL_C], "X1": [X1_REC_C],
                    "X4": [{"t": 6.05, "cause": "O3 catches at the rim: X4 comes over from the weak side, late"}]},
-        "ball": lambda: [{"type": "hold", "player": "O1", "from": et(C["arrive"]), "to": et(5.55)},
-                         {"type": "pass", "from": "O1", "to": "O3", "t0": et(5.55), "t1": et(6.05), "style": "bounce", "lead": True, "eyes": 0.2},
-                         {"type": "hold", "player": "O3", "from": et(6.05), "to": et(6.55)},
-                         {"type": "layup", "player": "O3", "t0": et(6.55), "t1": et(6.95), "make": True, "hand": 0, "H": 0.42}],
-        "actions": {"X3": [("closeout", 4.95, 5.85, "O1")], "O3": [("catchReady", 5.55, 6.05, "O1")], "X5": [("contest", 6.55, 6.95, "O3")]},
+        "ball": lambda: [{"type": "hold", "player": "O1", "from": et(C["arrive"]), "to": et(5.45)},
+                         {"type": "pass", "from": "O1", "to": "O3", "t0": et(5.45), "t1": et(6.05), "style": "bounce", "lead": True, "eyes": 0.2},
+                         {"type": "hold", "player": "O3", "from": et(6.05), "to": et(6.65)},
+                         {"type": "layup", "player": "O3", "t0": et(6.65), "t1": et(7.05), "make": True, "hand": 0, "H": 0.42}],
+        "actions": {"X3": [("closeout", 4.95, 5.85, "O1")], "O3": [("catchReady", 5.45, 6.08, "O1")], "X5": [("contest", 6.65, 7.05, "O3")],
+                    "O1": [("face", 4.95, 5.52, "O3")]},   # V00: O1 squares to the cutter before the bounce pass (PASS_ORIENTATION)
     },
     "three": {
         "label": "2/3 OPEN THREE", "source": "HYPOTHETICAL variation (not in the reference)",
@@ -128,7 +130,7 @@ VARIANTS = {
         "M": {"shot": 5.15, "make": 6.20, "end": 6.95},
         "moves": {
             "X3": [(5.10, 6.65, "closeout", [(3.90, 2.45), (4.75, 5.45)])],
-            "X2": [(5.25, 6.60, "run", [(1.65, 6.75), (2.30, 6.05), (3.40, 6.60)])],
+            "X2": [(5.20, 6.70, "run", [(1.65, 6.75), (1.95, 6.10), (2.85, 5.90), (3.40, 6.50)])],   # V00: rounder path (accel WARN)
             "X5": [(5.30, 6.25, "adjust", [(0.45, 4.20), (0.55, 3.40)])],
             "X1": [X1_REC], "O2": [O2_POP],
         },
@@ -144,10 +146,11 @@ VARIANTS = {
     "inside": {
         "label": "3/3 INSIDE PASS", "source": "HYPOTHETICAL variation (not in the reference)",
         "title": "READ 03 - INSIDE PASS: X5 steps out, O5 dives into the space he leaves",
-        "M": {"x5out": 4.15, "dive": 4.35, "rel": 5.55, "catch2": 6.10, "lay": 6.65, "make": 7.05, "end": 7.80},
+        "M": {"x5out": 4.15, "dive": 4.35, "rel": 5.35, "catch2": 6.10, "lay": 6.65, "make": 7.05, "end": 7.80},
         "moves": {
             "X5": [(4.15, 5.65, "closeout", [(0.45, 4.20), (2.80, 5.80)])],
-            "O5": [(4.35, 6.95, "cut", [SCR_O5, (1.20, 5.00), (0.35, 3.30), (0.05, 2.15)])],
+            "O5": [(4.35, 6.10, "cut", [SCR_O5, (1.20, 5.00), (0.35, 2.95)]),           # V00: dive ends at the catch spot, chest to the passer
+                   (6.12, 6.80, "jog", [(0.35, 2.95), (0.10, 2.25)])],                # two-step gather to the layup (0.85 m)
             "X2": [(5.00, 5.90, "run", [(1.65, 6.75), (1.65, 5.85)])],
             "X4": [(6.15, 7.10, "run", [(-2.40, 2.45), (-1.10, 2.30)])],
             "X3": [(6.15, 7.35, "run", [(3.90, 2.45), (1.75, 2.35)])],
@@ -159,11 +162,11 @@ VARIANTS = {
                    "X4": [{"t": 6.00, "cause": "O5 catches in the middle: X4 comes over, late"}],
                    "X3": [{"t": 6.00, "cause": "O5 catches in the middle: X3 leaves the corner to help, late"}],
                    "X1": [X1_REC_C]},
-        "ball": lambda: [{"type": "hold", "player": "O1", "from": et(C["arrive"]), "to": et(5.55)},
-                         {"type": "pass", "from": "O1", "to": "O5", "t0": et(5.55), "t1": et(6.10), "style": "overhead", "arc": 3.2, "eyes": 0.2},
+        "ball": lambda: [{"type": "hold", "player": "O1", "from": et(C["arrive"]), "to": et(5.35)},
+                         {"type": "pass", "from": "O1", "to": "O5", "t0": et(5.35), "t1": et(6.10), "style": "overhead", "arc": 3.6, "eyes": 0.2},
                          {"type": "hold", "player": "O5", "from": et(6.10), "to": et(6.65)},
                          {"type": "layup", "player": "O5", "t0": et(6.65), "t1": et(7.05), "make": True, "hand": 0, "H": 0.42}],
-        "actions": {"X5": [("closeout", 4.95, 5.70, "O1")], "O5": [("catchReady", 5.55, 6.10, "O1")]},
+        "actions": {"X5": [("closeout", 4.95, 5.70, "O1")], "O5": [("catchReady", 5.30, 6.14, "O1")], "O1": [("face", 4.90, 5.42, "O5")]},
     }
 }
 

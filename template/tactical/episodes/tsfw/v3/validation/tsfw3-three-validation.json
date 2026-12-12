@@ -1,7 +1,7 @@
 {
  "read": "three",
- "passed": 38,
- "warnings": 1,
+ "passed": 39,
+ "warnings": 0,
  "failed": 0,
  "verdict": "PASS",
  "rows": [
@@ -26,14 +26,14 @@
   {
    "section": "PHYSICS",
    "check": "acceleration <= 20.0 m/s^2",
-   "status": "WARN",
-   "value": "max 14.4 m/s^2 (X2 at +5.90 s)"
+   "status": "PASS",
+   "value": "max 12.1 m/s^2 (X2 at +6.12 s)"
   },
   {
    "section": "PHYSICS",
    "check": "no bodies overlap (>= 0.5 m)",
    "status": "PASS",
-   "value": "min 0.58 m (O5-X2 at +5.68 s)"
+   "value": "min 0.68 m (O5-X2 at +5.55 s)"
   },
   {
    "section": "PHYSICS",
@@ -219,7 +219,7 @@
    "section": "DEFENSE",
    "check": "X2: every movement onset follows a declared cause by >= 0.15 s",
    "status": "PASS",
-   "value": "+5.43s <- O1 rises: X2 fights around O5's screen, "
+   "value": "+5.40s <- O1 rises: X2 fights around O5's screen, "
   },
   {
    "section": "DEFENSE",
@@ -279,7 +279,7 @@
    ],
    [
     4.383,
-    5.8
+    5.883
    ]
   ],
   "x3_home": [
@@ -317,9 +317,9 @@
   ],
   "X2": [
    {
-    "onset": 5.433,
+    "onset": 5.4,
     "cause": "O1 rises: X2 fights around O5's screen, too late",
-    "reaction": 0.383
+    "reaction": 0.35
    }
   ],
   "X3": [

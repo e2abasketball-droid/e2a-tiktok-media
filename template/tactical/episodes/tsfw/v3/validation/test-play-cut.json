@@ -48,7 +48,7 @@
    "play": "tsfw3-cut",
    "check": "ball horizontal speed ≤ 15 m/s and continuous",
    "ok": true,
-   "value": "11.8 m/s"
+   "value": "8.7 m/s"
   },
   {
    "play": "tsfw3-cut",
@@ -60,31 +60,31 @@
    "play": "tsfw3-cut",
    "check": "pass O1→O3: lane open (ball ≥ 0.6 m from every defender)",
    "ok": true,
-   "value": "1.47 m (X3@9.64)"
+   "value": "1.39 m (X3@9.54)"
   },
   {
    "play": "tsfw3-cut",
    "check": "pass O1→O3: speed 6–14 m/s",
    "ok": true,
-   "value": "11.8 m/s over 5.9 m"
+   "value": "9.8 m/s over 5.9 m"
   },
   {
    "play": "tsfw3-cut",
    "check": "pass O1→O3: receiver under control at the catch (≤ 5.5 m/s, lead pass in stride)",
    "ok": true,
-   "value": "3.03 m/s"
+   "value": "0.00 m/s"
   },
   {
    "play": "tsfw3-cut",
    "check": "O3 lays up within 1.5 m of the rim",
    "ok": true,
-   "value": "1.32 m"
+   "value": "1.24 m"
   },
   {
    "play": "tsfw3-cut",
    "check": "O3 is open (nearest defender ≥ 1 m)",
    "ok": true,
-   "value": "1.37 m"
+   "value": "1.33 m"
   },
   {
    "play": "tsfw3-cut",

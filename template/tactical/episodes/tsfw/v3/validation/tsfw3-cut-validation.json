@@ -9,7 +9,7 @@
    "section": "PHYSICS",
    "check": "10 players tracked for the whole play",
    "status": "PASS",
-   "value": "1405 frames"
+   "value": "1417 frames"
   },
   {
    "section": "PHYSICS",
@@ -39,7 +39,7 @@
    "section": "PHYSICS",
    "check": "ball 3D speed <= 16 m/s frame to frame (no teleports)",
    "status": "PASS",
-   "value": "max 14.4 m/s at +5.88 s"
+   "value": "max 11.2 m/s at +5.83 s"
   },
   {
    "section": "PHYSICS",
@@ -55,21 +55,21 @@
   },
   {
    "section": "PASS",
-   "check": "pass O1->O3@5.55 (bounce) clears every reach envelope",
+   "check": "pass O1->O3@5.45 (bounce) clears every reach envelope",
    "status": "PASS",
-   "value": "OPEN: closest X3 0.56 m at +5.63 s"
+   "value": "OPEN: closest X3 0.47 m at +5.53 s"
   },
   {
    "section": "PASS",
-   "check": "pass O1->O3@5.55 never passes through a body",
+   "check": "pass O1->O3@5.45 never passes through a body",
    "status": "PASS",
    "value": "ok"
   },
   {
    "section": "PASS",
-   "check": "pass O1->O3@5.55 speed 6-14 m/s",
+   "check": "pass O1->O3@5.45 speed 6-14 m/s",
    "status": "PASS",
-   "value": "11.7 m/s over 5.87 m"
+   "value": "9.3 m/s over 5.57 m"
   },
   {
    "section": "FORMATION",
@@ -195,7 +195,7 @@
    "section": "STRUCTURE",
    "check": "X3 makes no decisive move before the decision point",
    "status": "PASS",
-   "value": "4.3"
+   "value": "4.31"
   },
   {
    "section": "STRUCTURE",
@@ -207,37 +207,37 @@
    "section": "READ",
    "check": "X3 STEPS UP after the decision point (reaction >= 0.15 s)",
    "status": "PASS",
-   "value": "+4.30 s"
+   "value": "+4.31 s"
   },
   {
    "section": "READ",
    "check": "O3 cuts only after X3 commits (>= 0.15 s, not early)",
    "status": "PASS",
-   "value": "X3 +4.30, O3 +4.67"
+   "value": "X3 +4.31, O3 +4.60"
   },
   {
    "section": "READ",
    "check": "X3 is really on O1 at the pass (<= 2.0 m): O1 stayed a scoring threat",
    "status": "PASS",
-   "value": "1.53 m"
+   "value": "1.80 m"
   },
   {
    "section": "READ",
    "check": "O3 catches BEHIND X3 (closer to the baseline) near the rim",
    "status": "PASS",
-   "value": "O3 (2.02, 1.89) 2.04 m from the hoop"
+   "value": "O3 (2.05, 1.90) 2.08 m from the hoop"
   },
   {
    "section": "READ",
    "check": "O3 catches open (nearest defender >= 1.0 m)",
    "status": "PASS",
-   "value": "X5 2.45 m"
+   "value": "X5 2.46 m"
   },
   {
    "section": "READ",
    "check": "finish: layup released <= 1.5 m from the hoop",
    "status": "PASS",
-   "value": "1.32 m"
+   "value": "1.24 m"
   },
   {
    "section": "DEFENSE",
@@ -255,7 +255,7 @@
    "section": "DEFENSE",
    "check": "X3: every movement onset follows a declared cause by >= 0.15 s",
    "status": "PASS",
-   "value": "+2.75s <- O3 lifts up the sideline: X3 shades up w; +4.30s <- O1 turns the corner on the wing and nobo; +6.06s <- pass to the cutter behind him: X3 turns "
+   "value": "+2.75s <- O3 lifts up the sideline: X3 shades up w; +4.31s <- O1 turns the corner on the wing and nobo; +6.05s <- pass to the cutter behind him: X3 turns "
   },
   {
    "section": "DEFENSE",
@@ -271,11 +271,11 @@
   }
  ],
  "lanes": {
-  "O1->O3@5.55": {
+  "O1->O3@5.45": {
    "state": "OPEN",
    "closest": "X3",
-   "clearance_m": 0.563,
-   "at_owner_s": 5.633
+   "clearance_m": 0.47,
+   "at_owner_s": 5.525
   }
  },
  "event_timeline_owner_s": {
@@ -283,11 +283,11 @@
   "O1 dribble": 2.1,
   "DECISION POINT": 4.0,
   "O1 at his spot": 4.9,
-  "X3 steps up": 4.3,
-  "O3 cuts": 4.667,
-  "pass O1->O3": 5.55,
+  "X3 steps up": 4.308,
+  "O3 cuts": 4.6,
+  "pass O1->O3": 5.45,
   "O3 catch": 6.05,
-  "layup": 6.55
+  "layup": 6.65
  },
  "truth_windows_owner_s": {
   "shape_212": [
@@ -319,7 +319,7 @@
    ],
    [
     4.383,
-    5.083
+    5.108
    ]
   ],
   "x3_home": [
@@ -329,32 +329,32 @@
    ],
    [
     7.025,
-    7.7
+    7.8
    ]
   ],
   "x5_home": [
    [
     -4.0,
-    7.7
+    7.8
    ]
   ],
   "baseline_open": [
    [
-    4.75,
+    4.742,
     6.8
    ]
   ],
   "middle_open": [],
   "x3_out": [
    [
-    4.775,
+    4.783,
     6.867
    ]
   ],
   "o3_open": [
    [
     4.458,
-    7.7
+    7.8
    ]
   ]
  },
@@ -385,14 +385,14 @@
     "reaction": 0.35
    },
    {
-    "onset": 4.3,
+    "onset": 4.308,
     "cause": "O1 turns the corner on the wing and nobody can stop him: X3 STEPS UP",
-    "reaction": 0.3
+    "reaction": 0.308
    },
    {
-    "onset": 6.058,
+    "onset": 6.05,
     "cause": "pass to the cutter behind him: X3 turns and chases, late",
-    "reaction": 0.358
+    "reaction": 0.35
    }
   ],
   "X4": [

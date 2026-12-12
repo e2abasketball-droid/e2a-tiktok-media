@@ -1,0 +1,78 @@
+{
+ "version": "TSFW-V03",
+ "fps": 30,
+ "design": "V03 cinematic, no boom: deep whoosh, soft screen hit, swell, accent_threat on each cost, bloom",
+ "density": {
+  "max_events": 12,
+  "max_impacts": 2
+ },
+ "voice": "/home/user/e2a-tiktok-media/template/public/tsfw4/v03/voice.proc.wav",
+ "words": "/home/user/e2a-tiktok-media/template/tactical/episodes/tsfw/v4/v03.words.json",
+ "library": "/home/user/e2a-tiktok-media/template/public/sfx/e2a/library.json",
+ "duration": 27.08,
+ "events": [
+  {
+   "id": "hook",
+   "type": "SPACE_REVEAL",
+   "sound": "whoosh_deep_b",
+   "t": 0.0,
+   "priority": 1,
+   "visual": "defence view, YOU'RE THE DEFENSE",
+   "gain_db": -2
+  },
+  {
+   "id": "pinned",
+   "type": "SCREEN_IMPACT",
+   "sound": "impact_soft_screen",
+   "t": 5.39,
+   "priority": 2,
+   "visual": "both top defenders pinned",
+   "gain_db": -1
+  },
+  {
+   "id": "choose",
+   "type": "DEFENSIVE_SHIFT",
+   "sound": "transition_soft_swell",
+   "t": 9.06,
+   "priority": 3,
+   "visual": "the back of the zone has to choose",
+   "gain_db": -3
+  },
+  {
+   "id": "cost1",
+   "type": "OPTION_ACCENT",
+   "sound": "accent_threat",
+   "t": 13.645,
+   "priority": 3,
+   "visual": "consequence 1: the bucket it gives up",
+   "gain_db": -3
+  },
+  {
+   "id": "cost2",
+   "type": "OPTION_ACCENT",
+   "sound": "accent_threat",
+   "t": 17.0,
+   "priority": 3,
+   "visual": "consequence 2: the bucket it gives up",
+   "gain_db": -3
+  },
+  {
+   "id": "cost3",
+   "type": "OPTION_ACCENT",
+   "sound": "accent_threat",
+   "t": 19.3,
+   "priority": 3,
+   "visual": "consequence 3: the bucket it gives up",
+   "gain_db": -3
+  },
+  {
+   "id": "every",
+   "type": "FINAL_REVEAL",
+   "sound": "reveal_bloom",
+   "t": 19.533,
+   "priority": 3,
+   "visual": "every answer costs: replays",
+   "gain_db": -4
+  }
+ ]
+}

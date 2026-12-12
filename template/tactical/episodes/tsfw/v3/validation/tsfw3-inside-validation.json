@@ -33,13 +33,13 @@
    "section": "PHYSICS",
    "check": "no bodies overlap (>= 0.5 m)",
    "status": "PASS",
-   "value": "min 0.54 m (O5-X2 at +4.95 s)"
+   "value": "min 0.54 m (O5-X2 at +4.78 s)"
   },
   {
    "section": "PHYSICS",
    "check": "ball 3D speed <= 16 m/s frame to frame (no teleports)",
    "status": "PASS",
-   "value": "max 15.2 m/s at +6.10 s"
+   "value": "max 12.0 m/s at +6.10 s"
   },
   {
    "section": "PHYSICS",
@@ -55,21 +55,21 @@
   },
   {
    "section": "PASS",
-   "check": "pass O1->O5@5.55 (overhead) clears every reach envelope",
+   "check": "pass O1->O5@5.35 (overhead) clears every reach envelope",
    "status": "PASS",
-   "value": "OPEN: closest X5 0.37 m at +5.69 s"
+   "value": "OPEN: closest X5 0.54 m at +5.47 s"
   },
   {
    "section": "PASS",
-   "check": "pass O1->O5@5.55 never passes through a body",
+   "check": "pass O1->O5@5.35 never passes through a body",
    "status": "PASS",
    "value": "ok"
   },
   {
    "section": "PASS",
-   "check": "pass O1->O5@5.55 speed 6-14 m/s",
+   "check": "pass O1->O5@5.35 speed 6-14 m/s",
    "status": "PASS",
-   "value": "10.7 m/s over 5.90 m"
+   "value": "7.5 m/s over 5.63 m"
   },
   {
    "section": "FORMATION",
@@ -213,7 +213,7 @@
    "section": "READ",
    "check": "O5 leaves the screen only after X5 commits (>= 0.15 s)",
    "status": "PASS",
-   "value": "X5 +4.30, O5 +4.64"
+   "value": "X5 +4.30, O5 +4.53"
   },
   {
    "section": "READ",
@@ -225,19 +225,19 @@
    "section": "READ",
    "check": "the middle is EMPTY at the pass (no defender within 1.8 m of the middle spot)",
    "status": "PASS",
-   "value": "X2 2.68 m"
+   "value": "X2 3.00 m"
   },
   {
    "section": "READ",
    "check": "O5 catches open in the middle (nearest defender >= 1.0 m)",
    "status": "PASS",
-   "value": "X4 2.83 m"
+   "value": "X4 2.80 m"
   },
   {
    "section": "READ",
    "check": "finish: layup released <= 1.5 m from the hoop",
    "status": "PASS",
-   "value": "0.64 m"
+   "value": "0.74 m"
   },
   {
    "section": "DEFENSE",
@@ -271,11 +271,11 @@
   }
  ],
  "lanes": {
-  "O1->O5@5.55": {
+  "O1->O5@5.35": {
    "state": "OPEN",
    "closest": "X5",
-   "clearance_m": 0.366,
-   "at_owner_s": 5.692
+   "clearance_m": 0.536,
+   "at_owner_s": 5.475
   }
  },
  "event_timeline_owner_s": {
@@ -284,8 +284,8 @@
   "DECISION POINT": 4.0,
   "O1 at his spot": 4.9,
   "X5 steps out": 4.3,
-  "O5 dives": 4.642,
-  "pass O1->O5": 5.55,
+  "O5 dives": 4.525,
+  "pass O1->O5": 5.35,
   "O5 catch": 6.1,
   "layup": 6.65
  },
@@ -305,7 +305,7 @@
   "x2_held": [
    [
     1.7,
-    4.492
+    4.425
    ]
   ],
   "o1_open": [
@@ -349,8 +349,12 @@
   ],
   "o5_open": [
    [
-    5.517,
-    6.95
+    5.167,
+    7.025
+   ],
+   [
+    7.642,
+    7.8
    ]
   ]
  },

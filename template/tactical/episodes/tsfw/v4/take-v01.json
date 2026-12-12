@@ -1,0 +1,11 @@
+{
+ "voice_id": "9rR45HW0vcBmpCbkc4m9",
+ "model_id": "eleven_v4",
+ "flow_id": "gDCfHLTxsrCSeGM7Hd3u",
+ "generation_id": "wf3VuZc8j5O4UjpTfI1R",
+ "credits": 309.5,
+ "duration_s": 24.32,
+ "sha256": "352afed59eecead75cbacc9c339a755d20ef9ffab3fb560a8dcb359fbde893b3",
+ "words_source": "TTS alignment (tags stripped)",
+ "never_regenerate": true
+}

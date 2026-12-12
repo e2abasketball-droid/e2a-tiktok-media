@@ -1,0 +1,11 @@
+{"episode": "Two screens V02 MAKE THE RIGHT READ (IG Trial Reel 1). Order: three -> inside -> cut. Quiz. One take, never regenerate.",
+ "narrator": "E2A standard (Nathaniel, eleven_v4) - tools/narrator.py",
+ "lines": [["tag:playful challenge, talking straight to the viewer", "You're the point guard. Can you make the right read?"],
+           ["tag:calm, focused", "Two screens free you at the top. Now read the defense."],
+           ["tag:curious, testing", "The defense stays home. Now what?"],
+           ["tag:quick, confident reveal", "Shoot it. That's a wide-open three."],
+           ["tag:intrigued, testing", "The middle opens up. Where's the advantage?"],
+           ["tag:quick, confident reveal", "Hit the screener diving into the gap."],
+           ["tag:suspense, quieter", "The low man steps up. What's your read?"],
+           ["tag:satisfied reveal", "The corner cuts behind him. Easy layup."],
+           ["tag:friendly, teasing", "Be honest. How many reads did you get right?"]]}

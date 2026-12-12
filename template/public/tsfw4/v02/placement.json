@@ -1,0 +1,42 @@
+{
+ "version": "02",
+ "raw_duration": 23.36,
+ "duration": 26.51,
+ "inserts": [
+  {
+   "after": "read?",
+   "occ": 0,
+   "cut_s": 2.7,
+   "gap_dbfs": -90.4,
+   "insert_s": 0.45
+  },
+  {
+   "after": "what?",
+   "occ": 0,
+   "cut_s": 8.58,
+   "gap_dbfs": -89.0,
+   "insert_s": 0.8
+  },
+  {
+   "after": "advantage?",
+   "occ": 0,
+   "cut_s": 13.5,
+   "gap_dbfs": -89.8,
+   "insert_s": 0.8
+  },
+  {
+   "after": "read?",
+   "occ": 1,
+   "cut_s": 18.26,
+   "gap_dbfs": -90.7,
+   "insert_s": 0.85
+  },
+  {
+   "after": "layup.",
+   "occ": 0,
+   "cut_s": 20.78,
+   "gap_dbfs": -88.3,
+   "insert_s": 0.25
+  }
+ ]
+}
