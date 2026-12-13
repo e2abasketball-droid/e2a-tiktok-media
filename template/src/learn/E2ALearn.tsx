@@ -25,7 +25,8 @@ export type LearnItem = Timed &
     | {type: 'chapter'; n: number; total: number; title: string; sub?: string}
     | {type: 'tag'; n: number; title: string}
     | {type: 'point'; heading: string; items: Pt[]; side?: 'right' | 'left'}
-    | {type: 'caption'; text: string; tone?: 'gold' | 'white' | 'red'; sub?: string}
+    /** pos 'top' (2026-12-13 E2AL-003 V3, opt-in): under the top-right badge, for shots whose action is in the lower band */
+    | {type: 'caption'; text: string; tone?: 'gold' | 'white' | 'red'; sub?: string; pos?: 'bottom' | 'top'}
     | {type: 'badge'; text: string; tone?: 'gold' | 'white' | 'red'}
     /** Common Mistakes verdict (9 Dec, owner review of E2AL-002): a 2-3 word stamp when a mistake or its correct version
      *  starts ("MISTAKE #3", "THE RIGHT WAY"); big at the top for `hold` s, then it settles into the top-right badge
@@ -49,8 +50,8 @@ export type LearnItem = Timed &
        /** panels per row (wraps; default all in one row) */ cols?: number;
        /** closing line under the panels, shown from `noteAge` seconds into the item */ note?: string; noteSub?: string; noteAge?: number}
     /** 2026-12-08 E2AL-004: big coverage name card over the court (lower-left), e.g. DROP / HEDGE */
-    | {type: 'name'; text: string; sub?: string; tone?: 'gold' | 'white' | 'red'; kicker?: string}
-    /** 2026-12-10 E2AL-034 (additive): temporary numerical advantage chip (top centre), e.g. "4 v 3". A gold bar drains from
+    | {type: 'name'; text: string; sub?: string; tone?: 'gold' | 'white' | 'red'; kicker?: string; /** opt-in (E2AL-020 V2): position of the title stack, default left 64 / top 150 */ left?: number; top?: number}
+    /** 2026-12-10 E2AL-034 (additive): temporary numerical advantage chip (top center), e.g. "4 v 3". A gold bar drains from
      *  `from` to `gone` (GLOBAL s); at `gone` the chip turns red and reads `goneLabel` (the advantage has disappeared).
      *  Without `gone` it stays gold for the whole item. */
     | {type: 'adv'; big: string; label: string; gone?: number; goneLabel?: string}
@@ -155,12 +156,12 @@ const Caption: React.FC<{s: Extract<LearnItem, {type: 'caption'}>; age: number; 
   const o = fade(age, dur, 0.3, 0.3);
   const c = toneCol(s.tone);
   return (
-    <div style={{position: 'absolute', left: 0, right: 0, bottom: 92, display: 'flex', justifyContent: 'center', opacity: o, transform: `translateY(${(1 - easeOut(age / 0.35)) * 16}px)`}}>
+    <div style={{position: 'absolute', left: 0, right: 0, ...(s.pos === 'top' ? {top: 150} : {bottom: 112}), display: 'flex', justifyContent: 'center', opacity: o, transform: `translateY(${(s.pos === 'top' ? -1 : 1) * (1 - easeOut(age / 0.35)) * 16}px)`}}>
       <div style={{display: 'flex', alignItems: 'stretch', boxShadow: '0 8px 30px rgba(0,0,0,0.35)'}}>
         <div style={{width: 8, background: c}} />
         <div style={{background: `rgba(${NAVY_RGB},0.9)`, padding: '16px 30px 14px'}}>
           <div style={{font: `400 46px/1 ${ANTON}`, color: WHITE, letterSpacing: 2}}>{s.text}</div>
-          {s.sub && <div style={{font: `600 22px ${INTER}`, color: c, letterSpacing: 4, marginTop: 8, textTransform: 'uppercase'}}>{s.sub}</div>}
+          {s.sub && <div style={{font: `700 22px ${INTER}`, color: c, letterSpacing: 4, marginTop: 8, textTransform: 'uppercase'}}>{s.sub}</div>}
         </div>
       </div>
     </div>
@@ -349,7 +350,7 @@ const Name: React.FC<{s: Extract<LearnItem, {type: 'name'}>; age: number; dur: n
   const u = easeOut(age / 0.5);
   const c = toneCol(s.tone);
   return (
-    <div style={{position: 'absolute', left: 64, top: 150, opacity: o, transform: `translateX(${(1 - u) * -40}px)`}}>
+    <div style={{position: 'absolute', left: s.left ?? 64, top: s.top ?? 150, opacity: o, transform: `translateX(${(1 - u) * -40}px)`}}>
       <div style={{font: `700 20px ${INTER}`, letterSpacing: 8, color: c, marginBottom: 6}}>{s.kicker ?? 'COVERAGE'}</div>
       <div style={{font: `400 112px/0.95 ${ANTON}`, color: WHITE, letterSpacing: 3, textShadow: '0 6px 26px rgba(0,0,0,0.5)'}}>{s.text}</div>
       <div style={{height: 4, width: 180 * easeOut((age - 0.2) / 0.6), background: c, margin: '14px 0 10px'}} />

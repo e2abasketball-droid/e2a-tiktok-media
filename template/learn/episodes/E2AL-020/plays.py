@@ -221,6 +221,9 @@ def middle_drive(pid, title, depth_x1, extra=False, wrong=None):
     t2 = r3(end + 0.25)
     c2 = p.pass_('O3', 'O1', t2, mark='kick2')
     p.mark('help_c', c2)
+    # V2 (audit C-020-1, 3 seconds): after the kick-out the driver steps out of the lane to the short corner
+    # (it stood on (-2.35, 5.05) until the end of the play: 3.9-5.6 s in the restricted area)
+    p.move('O3', t2 + 0.12, [(-2.7, 4.3), (-3.0, 3.6)], 'jog', tag='passes and steps out of the lane (short corner, under X3)')
     if not extra:
         p.move('X1', t2 + 0.15, [(0.45, 7.5)], 'run', tag='recovers: late')
         p.shot('O1', r3(c2 + 0.42), three=True, mark='shot')

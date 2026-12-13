@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """E2A LEARN 020 - Attacking Defensive Closeouts (E2AL-020). Premium 16:9 masterclass, composition E2ALearn (1920x1080,
 30 fps) = Tactical3D + the reusable E2A Learn graphic layer (src/learn/E2ALearn.tsx). No new components: the closeout
-route with its length in metres (coverage 'closeout'), the shot window ('shotWindow'), routes, rings, pins and the Learn
+route with its length in meters (coverage 'closeout'), the shot window ('shotWindow'), routes, rings, pins and the Learn
 items (chapter, point, name, caption, badge, verdict, table, summary).
 
 Audio-first: every cut, freeze, slow motion and graphic is anchored to narration words (one Nathaniel take,
@@ -55,6 +55,7 @@ CAM_MAIN = cam(COURT)
 CAM_PANEL = cam(COURT, safe=(0.03, 0.34, 0.12, 0.09))       # panel on the right
 CAM_LPANEL = cam(COURT, safe=(0.36, 0.03, 0.12, 0.09))      # panel on the left
 CAM_SUM = cam(COURT, safe=(0.52, 0.03, 0.14, 0.10))
+CAM_MAIN_CAP = cam(COURT, safe=(0.03, 0.03, 0.12, 0.24))   # V2 (SYS-3): the top of the key stays above the caption band
 WING = (-7.2, 0.9, 0.4, 9.4)                                 # the closeout side: wing, slot, corner, lane
 CAM_WING = cam(WING, pitch=38, yaw=-10, safe=(0.05, 0.05, 0.13, 0.12))
 CAM_WING_P = cam(WING, pitch=38, yaw=-10, safe=(0.05, 0.36, 0.13, 0.12))
@@ -87,7 +88,7 @@ ppin = lambda p, text, pf, pt, tone='gold', size=28: {'type': 'pin', 'player': p
 
 
 def co(play, fr, to, late=None, label=True, pid='X3'):
-    """the closeout: X3's real route from the kick-out release to where he stops, length in metres; LATE when the ball
+    """the closeout: X3's real route from the kick-out release to where he stops, length in meters; LATE when the ball
     leaves before he arrives"""
     mv = [m for m in PL[play]['learnMeta']['moves'][pid] if m['t0'] >= KICK - 0.05]
     t1 = mv[0]['t1'] if mv else CATCH + 1.0
@@ -219,7 +220,7 @@ def build(words, voice, music=None):
         {'text': 'Make it pay', 'at': r3(W(0, 'pay') - 0.1)}])
 
     # =========================================================================================== CH1 INTRODUCTION
-    card(1, 'Complements lesson 16: defensive closeouts')
+    card(1, 'Complements: Closeouts and Defensive Footwork')  # SYS-11: cited by title
     t0, t1 = cut['ch1'], cut['ch2']
     gE = W(2, 'Every')
     gR3 = W(3, 'Read')
@@ -228,7 +229,9 @@ def build(words, voice, music=None):
          [key(t0, CAM_MAIN), key(gE, CAM_WING_P), key(t1, CAM_WING_P)],
          markers(t0, t1) + [co('ex1', gE - 0.2, t1, late=M['ex1']['shot']), ring('O3', W(3, 'small') - 0.1, t1, GOLD, 1.0, True)],
          [pin('X3', 'RECOVERING', gE + 0.3, gR3 - 0.2, 'red'), pin('O3', 'SMALL ADVANTAGE', W(3, 'small'), W(3, 'good') - 0.1, 'gold')])
-    item('caption', S(1), gE - 0.2, text='LESSON 16: THE DEFENDER\'S SIDE', sub='Now: the offense')
+    # SYS-11 (owner 13-12): the other video is cited by its TITLE while the (cut) line plays; 'In lesson sixteen' is cut from the voice
+    item('caption', S(1) - 0.05, W(1, 'Now') - 0.1, text='CLOSEOUTS AND DEFENSIVE FOOTWORK', tone='white')
+    item('caption', W(1, 'Now'), gE - 0.2, text='NOW: THE OFFENSE')
     item('point', gR3 - 0.2, t1 + 0.2, heading='A small advantage becomes', items=[
         {'text': 'A good shot', 'at': r3(W(3, 'good') - 0.05)}, {'text': 'A drive', 'at': r3(W(3, 'drive') - 0.05)},
         {'text': 'The right pass', 'at': r3(W(3, 'right') - 0.05)}])
@@ -333,10 +336,13 @@ def build(words, voice, music=None):
          [key(t0, CAM_CLOSE), key(S(21), push(CAM_CLOSE, 0.95)), key(W(22, 'Not'), CAM_DRIVE), key(t1, CAM_DRIVE)],
          markers(t0, t1) + [route('X3', KICK, M['ex2']['catch'] + 1.0, t0, W(21, 'hip'), RED), ring('X3', t0 + 0.1, W(21, 'hip'), RED, 1.0, True),
                             route('O3', dr2, dr2 + 1.2, S(21) - 0.1, t1, GOLD), space(-4.6, 5.6, S(21), W(21, 'plant') + 0.2, 0.7)],
-         [pin('X3', 'MOMENTUM → SIDELINE', W(20, 'momentum') - 0.1, S(21) - 0.1, 'red'), pin('O3', 'THE OPPOSITE WAY', S(21) + 0.1, W(22, 'Not') - 0.2, 'gold'),
+         [pin('X3', 'MOMENTUM → SIDELINE', W(20, 'momentum') - 0.1, S(21) - 0.1, 'red'), dict(pin('O3', 'THE OPPOSITE WAY', S(21) + 0.1, W(22, 'Not') - 0.2, 'gold'), dy=185),
+          # V2 (audit C-020-2): dy=185 puts 'THE OPPOSITE WAY' under O3's feet, clear of the left point panel
           pin('O3', 'CLOSE TO HIS BODY', W(22, 'close') - 0.1, t1, 'gold')], maxv=0.9)
     item('badge', S(20) - 0.1, S(21) - 0.1, text='SLOW MOTION')
-    item('point', W(22, 'Drive') - 0.2, t1 + 0.2, side='left', heading='Attack his momentum', items=[
+    # V2 (audit C-020-2 S-READ): the panel opens with its first line (was W(22, 'Drive'): 21 words in 4.9 s, three lines
+    # already on); the lines still appear on the voice -> ~9 s of reading time
+    item('point', W(21, 'opposite') - 0.3, t1 + 0.2, side='left', heading='Attack his momentum', items=[
         {'text': 'The opposite way', 'at': r3(W(21, 'opposite') - 0.1)}, {'text': 'Past his hip', 'at': r3(W(21, 'hip') - 0.1)},
         {'text': 'Before he plants his feet', 'at': r3(W(21, 'plant') - 0.1)}, {'text': 'Not around him · not into him', 'at': r3(W(22, 'Not') - 0.05), 'tone': 'white'}])
 
@@ -354,7 +360,8 @@ def build(words, voice, music=None):
          [pin('X3', 'ARRIVES EARLY · HARD', W(23, 'early') - 0.3, W(24, 'Ball') - 0.1, 'red'), pin('O3', 'BALL UP · EYES ON THE RIM', W(24, 'Ball'), S(25) - 0.1, 'gold'),
           pin('X3', 'BITES', S(25), W(25, 'Now') - 0.1, 'red'), pin('O3', 'GO PAST HIM', W(25, 'Now'), S(26) - 0.2, 'gold')], maxv=1.0)
     item('badge', W(24, 'Ball') - 0.2, S(26) - 0.2, text='SLOW MOTION')
-    item('name', S(23) - 0.2, W(24, 'Ball') - 0.2, text='SHOT FAKE', sub='Make it look like a real shot.', kicker='TECHNIQUE')
+    item('name', S(23) - 0.2, W(24, 'Ball') - 0.2, text='SHOT FAKE', sub='Make it look like a real shot.', kicker='TECHNIQUE',
+         top=720)  # V2 (audit C-020-2 V-LABEL-COVER): the stack sat on the left-corner player; lower-left court is empty
     item('caption', S(26), t1, text='FAKE ONLY WHEN HE COMES HARD', sub='a defender in balance will not bite')
 
     # =========================================================================================== CH8 EXAMPLE 3: SIDE STEP AND PULL-UP
@@ -430,7 +437,7 @@ def build(words, voice, music=None):
     clip('11-ex5-game', t0, t1, 'ex5', [(t0, ex5['kick2'] - 0.4), (t1, DUR['ex5'])], [key(t0, CAM_MAIN), key(t1, push(CAM_MAIN, 0.96), 'linear')],
          markers(t0, t1) + passes('ex5', t0, t1, GOLD), maxv=1.0)
     item('badge', S(41) - 0.1, t1, text='GAME SPEED')
-    item('caption', S(41), t1, text='GOOD SHOT → GREAT SHOT', sub='the extra pass beats every rotation')
+    item('caption', S(41), t1, text='GOOD SHOT → GREAT SHOT', sub='the extra pass beats rotations')  # V2: SYS-3/7 fit (top, ends before the rim)
 
     # =========================================================================================== CH12 COMMON MISTAKES
     card(12, 'Mistake → better decision')
@@ -438,8 +445,8 @@ def build(words, voice, music=None):
     MI = [(42, 'Read', 'm-predet', M['m-predet']['shot'] + 0.5, 'PREDETERMINING THE DECISION', 'fake', fk - 0.6, 'BETTER DECISION', 'READ THE CLOSEOUT · THEN DECIDE', ['O3'], CAM_WING),
           (43, 'Shoot', 'm-hold', M['m-hold']['reset'] - 0.2, 'HOLDING THE BALL TOO LONG', 'ex1', CATCH - 0.4, 'BETTER DECISION', 'DECIDE IN LESS THAN A SECOND', ['O3'], CAM_WING),
           (44, 'Attack', 'm-into', M['m-into']['stuck'] + 0.2, 'DRIVING INTO THE DEFENDER', 'ex2', dr2 - 0.3, 'CORRECT EXECUTION', 'ATTACK HIS HIP · NOT HIS CHEST', ['O3'], CAM_DRIVE),
-          (45, 'See', 'm-nohelp', M['m-nohelp']['shot'] + 0.4, 'ATTACKING WITHOUT READING THE HELP', 'ex4', hp + 0.4, 'BETTER DECISION', 'SEE THE HELPER · PASS TO HIS MAN', ['O3', 'X1'], CAM_MAIN),
-          (46, 'Make', 'm-noextra', M['m-noextra']['shot'] + 0.5, 'MISSING THE EXTRA PASS', 'ex5', ex5['kick2_c'] - 0.2, 'BETTER DECISION', 'MAKE ONE MORE PASS', ['O1', 'O2'], CAM_MAIN)]
+          (45, 'See', 'm-nohelp', M['m-nohelp']['shot'] + 0.4, 'ATTACKING WITHOUT READING THE HELP', 'ex4', hp + 0.4, 'BETTER DECISION', 'SEE THE HELPER · PASS TO HIS MAN', ['O3', 'X1'], CAM_MAIN_CAP),
+          (46, 'Make', 'm-noextra', M['m-noextra']['shot'] + 0.5, 'MISSING THE EXTRA PASS', 'ex5', ex5['kick2_c'] - 0.2, 'BETTER DECISION', 'MAKE ONE MORE PASS', ['O1', 'O2'], CAM_MAIN_CAP)]
     for i, (k, cw, bad, kt, txt, good, pg, vlab, fix, rg, cm) in enumerate(MI):
         a = cut['ch12'] if i == 0 else r3(S(k) - 0.2)
         b = r3(S(k + 1) - 0.2) if k < 46 else cut['ch13']
@@ -495,7 +502,31 @@ def build(words, voice, music=None):
     chapters = [{'n': 0, 'title': 'Intro', 'start': 0.0}] + [{'n': n, 'title': CHAPTERS[n - 1], 'start': r3(chs[n - 1])} for n in range(1, NCH + 1)]
     meta = {'duration': END, 'cuts': {k: r3(v) for k, v in cut.items()}, 'chapters': chapters, 'speeds': SPEEDS, 'lag': LAG,
             'cams': {'MAIN': CAM_MAIN, 'WING': CAM_WING, 'CLOSE': CAM_CLOSE, 'DRIVE': CAM_DRIVE, 'SUM': CAM_SUM}}
+    read_time(learn)
     return {'episode': ep, 'learn': learn}, meta
+
+
+def read_time(learn, wps=3.3, base=0.6):
+    """SYS-7 (owner 2026-12-13, same as E2AL-003 V3 834cb64b): every caption / point is on screen >= words / 3.3 + 0.6 s.
+    A short one is extended (its 'to' only, never its 'from' = voice anchor) up to the next item of the same type"""
+    nw = lambda t: len(str(t).replace('·', ' ').replace('→', ' ').split())
+    short = []
+    for typ in ('caption', 'point'):
+        its = sorted([x for x in learn if x['type'] == typ], key=lambda x: x['from'])
+        for k, x in enumerate(its):
+            lim = its[k + 1]['from'] - 0.05 if k + 1 < len(its) else x['to'] + 3.0
+            if typ == 'caption':
+                need = x['from'] + nw(x['text'] + ' ' + x.get('sub', '')) / wps + base
+            else:
+                at = lambda p: p['at'] if p['at'] >= x['from'] - 1e-6 else x['from'] + p['at']
+                need = max([x['from'] + nw(x['heading']) / wps + base] + [at(p) + nw(p['text']) / wps + base for p in x['items']])
+            if need > x['to'] + 1e-6:
+                x['to'] = r3(max(x['to'], min(need, lim)))
+                if need > x['to'] + 0.05:
+                    short.append((typ, x.get('text') or x.get('heading'), r3(need - x['to'])))
+    for typ, t, miss in short:
+        print(f'SYS-7 reading time: {typ} {t!r} still {miss} s short', file=sys.stderr)
+    return short
 
 
 if __name__ == '__main__':
@@ -508,6 +539,11 @@ if __name__ == '__main__':
     ap.add_argument('--meta')
     a = ap.parse_args()
     props, meta = build(json.load(open(a.words)), a.voice, a.music)
+    # SYS-3 (owner 2026-12-13): no caption over the ball / the ball handler: moved to the top, else the build fails
+    sys.path.insert(0, os.path.join(D, '..', '..', 'tools'))
+    from caption_cover import check as caption_check
+    left = caption_check(props, fix=True)
+    assert not left, ('SYS-3: captions still cover the ball / the ball handler', left)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     json.dump(props, open(a.out, 'w'))
     if a.meta:
