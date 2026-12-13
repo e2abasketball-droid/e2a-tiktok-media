@@ -67,6 +67,7 @@ C_FIN = fc_cam((-6.8, 6.8, -0.3, 13.0), pitch=50)                # the finish at
 C_ACT = fc_cam((-2.0, 7.6, 11.0, 26.6), pitch=50)                # right side of the backcourt (run and jump side)
 C_WIDE = fc_cam((-5.6, 7.6, 10.0, 26.6), pitch=50)               # both sides of the backcourt (reversal, flashes)
 C_TRAPZ = fc_cam((2.8, 7.6, 15.8, 21.6), pitch=46, safe=(0.05, 0.05, 0.14, 0.15))   # the trap, close
+C_TRAPW = fc_cam((-5.6, 7.6, 15.6, 24.4), pitch=46)            # V2 SYS-9: the trap AND the far-side outlet O3 (06-pivot)
 C_FULL_P, C_BACK_P, C_ACT_P, C_MID_P = panel(C_FULL), panel(C_BACK), panel(C_ACT), panel(C_MID)
 C_INTRO = {**C_FULL, 'yaw': 64, 'pitch': 40, 'dist': r3(C_FULL['dist'] * 0.92)}
 C_OUT = {**C_FULL, 'yaw': 112, 'pitch': 46}
@@ -245,7 +246,7 @@ def build(words, voice, music=None):
     chapter(1, t0, 'Man-to-man that changes')
     t1 = nxt(3)
     clip('01-card', t0, t1, 'advance', [(t0, 0.0), (S(2), 0.5), (t1, 4.6)], drift(C_FULL, t0, t1, 0.96, 3), links(S(2) + 0.6, t1), [], maxv=0.6)
-    item('caption', W(2, 'Now'), t1 + 0.1, text='E2AL-018 BUILT IT · NOW WE ATTACK IT')
+    item('caption', W(2, 'Now'), t1 + 0.1, text='THE RUN AND JUMP PRESS · NOW WE ATTACK IT')   # V2 C-046-1 (SYS-11): no episode number
     t0, t1 = t1, nxt(4)
     clip('01-start', t0, t1, 'trap', [(t0, 1.0), (W(3, 'One'), mt['push']), (W(3, 'Then'), TJ - 0.6), (W(3, 'jumps'), TJ + 0.35), (t1, TJ + 0.9)],
          [key(t0, C_MID), key(W(3, 'One') - 0.2, C_ACT), key(t1, C_ACT)],
@@ -316,11 +317,11 @@ def build(words, voice, music=None):
     t0, t1 = t1, r3(g3 - 0.15)
     clip('03-t2', t0, t1, 'turn', [(t0, mu['cross'] - 0.6), (t1, mu['jump'] + 0.5)], [key(t0, C_ACT), key(t1, C_ACT)],
          [ring('O1', t0 + 0.2, t1, RED, 1.05)], [pin('O1', 'BACK TO THE COURT', t0 + 0.4, t1, 'red')], maxv=1.0)
-    item('caption', t0 + 0.1, t1, text='TRIGGER 2 · TURNING HIS BACK', tone='red')
+    item('caption', t0 + 0.1, t1, text='TRIGGER 2 · BACK TURNED', tone='red')
     t0, t1 = t1, r3(g4 - 0.15)
     clip('03-t3', t0, t1, 'switch', [(t0, TJ - 0.5), (t1, TJ + 0.8)], [key(t0, C_ACT), key(t1, C_ACT)],
          [ring('X2', t0 + 0.1, t1, RED, 1.05, True), route('X2', TJ - 0.5, TJ + 0.9, t0, t1, RED)], [pin('X2', 'SPRINTS TO THE BALL', t0 + 0.3, t1, 'red')], maxv=1.0)
-    item('caption', t0 + 0.1, t1, text='TRIGGER 3 · A HELP DEFENDER SPRINTS', tone='red')
+    item('caption', t0 + 0.1, t1, text='TRIGGER 3 · HELP SPRINTS', tone='red')
     t0, t1 = t1, nxt(13)
     clip('03-t4', t0, t1, 'cluster', [(t0, mc['push']), (t1, mc['trap'])], [key(t0, C_ACT), key(t1, C_ACT)],
          [band(['O1', 'O2', 'O3', 'O4'], t0 + 0.3, t1, RED, 0.18)], [pin('O3', 'COLLAPSING', t0 + 0.4, t1, 'red')], maxv=1.0)
@@ -391,7 +392,7 @@ def build(words, voice, music=None):
     t1 = nxt(27)
     clip('06-pivot', t0, t1, 'esc-back', [(t0, mk_['stop'] - 1.2), (W(26, 'stop.'), mk_['stop']), (W(26, 'Pivot'), mk_['pivot']), (W(26, 'high'), mk_['back'] - 0.25),
                                           (t1, mk_['back_c'] + 0.2)],
-         [key(t0, C_ACT), key(W(26, 'stop.') - 0.2, C_TRAPZ), key(W(26, 'high'), push(C_TRAPZ, 0.92), 'linear'), key(t1, C_ACT)],
+         [key(t0, C_ACT), key(W(26, 'stop.') - 0.2, C_TRAPW), key(W(26, 'high'), push(C_TRAPW, 0.97), 'linear'), key(t1, C_ACT)],
          [warn(*TRAPXY, S(26), W(26, 'away')), ring('X1', S(26), W(26, 'away'), RED, 1.0), ring('X2', S(26), W(26, 'away'), RED, 1.0), ring('O1', W(26, 'Pivot'), t1, GOLD, 1.0)],
          [pin('O1', 'STOP · NO DRIBBLE', W(26, 'stop.'), W(26, 'Pivot') - 0.1, 'gold'), pin('O1', 'PIVOT FOOT DOWN', W(26, 'Pivot'), W(26, 'high') - 0.1, 'gold'),
           pin('O1', 'BALL HIGH · AWAY FROM THE HANDS', W(26, 'high'), t1, 'gold')], maxv=1.0)
@@ -468,11 +469,11 @@ def build(words, voice, music=None):
           (41, 'Keep', 'm-ignore', M['m-ignore']['trapset'] + 0.5, 'HEAD DOWN · INTO THE TRAP', ['O1', 'X2'],
            'early', me['push'] + 0.3, 'EYES UP · SEE THE JUMP', ['O1'], C_ACT, C_ACT),
           (42, 'Move', 'm-static', M['m-static']['trapset'] + 1.0, 'NOBODY MOVES · NO OUTLET', ['O2', 'O3', 'O4'],
-           'esc-mid', mx_['pivot'] - 0.3, 'MOVE TO A NEW LANE', ['O3', 'O4'], C_WIDE, C_WIDE),
+           'esc-mid', mx_['pivot'] - 0.3, 'MOVE TO SPACE', ['O3', 'O4'], C_WIDE, C_WIDE),
           (43, None, 'm-turn', M['m-turn']['trapset'] + 0.8, 'BACK TO THE COURT · NO OPTIONS', ['O1'],
-           None, 0, 'FACE THE COURT · KEEP YOUR OPTIONS', [], C_ACT, None),
+           None, 0, 'FACE THE COURT', [], C_ACT, None),
           (44, 'Take', 'm-force', M['m-force']['steal_c'] + 0.5, 'LOB INTO TRAFFIC · STEAL', ['X5'],
-           'esc-back', mk_['back'] - 0.4, 'TAKE THE OPEN PASS', ['O4'], C_ACT, C_ACT),
+           'esc-back', mk_['back'] - 0.4, 'THE OPEN PASS', ['O4'], C_ACT, C_ACT),
           (45, 'Stay', 'cluster', mc['trapset'] + 0.6, 'TOO CLOSE · EASY TRAP', ['O2', 'O3'],
            'spacing', mp['options'], 'STAY WIDE', ['O2', 'O3', 'O5'], C_ACT, C_MID),
           (46, None, 'm-rush', M['m-rush']['rim'] + 0.3, 'QUICK · CONTESTED · ADVANTAGE WASTED', ['O2'],
@@ -485,17 +486,22 @@ def build(words, voice, music=None):
         gc = r3(W(k, cw) - 0.15) if cw else b
         p_end = min(DUR[bad], ev)
         p_start = max(0.0, p_end - 1.0 * (gc - a))
-        clip(f'09-m{i + 1}-bad', a, gc, bad, [(a, p_start), (gc, p_end)], [key(a, bc), key(gc, push(bc, 0.96), 'linear')],
+        bkeys = [key(a, bc), key(gc, push(bc, 0.96), 'linear')]
+        if bad == 'm-rush':      # V2 SYS-9: start on the backcourt (the dribbler is in frame), follow him to the front court
+            ta = a + max(0.4, M['m-rush']['attack'] - p_start)
+            bkeys = [key(a, C_MID), key(ta, C_FRONT), key(gc, push(C_FRONT, 0.96), 'linear')]
+        clip(f'09-m{i + 1}-bad', a, gc, bad, [(a, p_start), (gc, p_end)], bkeys,
              passes(bad, 0, 99, a, gc, RED) + [ring(p, a + 0.3, gc, RED, 1.05) for p in rb], maxv=1.12)
         va = max(a, S(k) - 0.2)
         item('verdict', va + 0.02, min(gc, va + 3.2), kind='mistake', label=f'MISTAKE #{i + 1}', hold=1.4)
-        split = gc if cw else r3(L[k][-3]['start'] - 0.1)      # no spoken fix: the right way is a caption over the last words
+        # no spoken fix: the right way is a caption from the 2nd sentence on (V2 SYS-7: was the last 3 words, too short to read)
+        split = gc if cw else r3(L[k][[j for j, w in enumerate(L[k]) if w['text'].endswith('.')][0] + 1]['start'] - 0.1)
         item('caption', va + 0.35, split, text=txt, tone='red')
         if cw:
             clip(f'09-m{i + 1}-good', gc, b, good, [(gc, pg), (b, min(DUR[good], pg + 1.0 * (b - gc)))], [key(gc, gcm), key(b, push(gcm, 0.97), 'linear')],
                  passes(good, pg - 0.5, 99, gc, b, GOLD) + [ring(p, gc + 0.1, b, GOLD, 1.05, True) for p in rg], maxv=1.12)
             item('verdict', gc + 0.02, b, kind='correct', label='THE RIGHT WAY', hold=1.4)
-            item('caption', gc + 0.35, b, text=fix)
+            item('caption', gc + 0.25, b, text=fix)
         else:
             item('caption', split, b, text='THE RIGHT WAY: ' + fix)
 
@@ -572,6 +578,24 @@ def build(words, voice, music=None):
     item('bug', S(0) + 1.8, cut['outro'])
     item('progress', S(0) + 1.4, cut['outro'], marks=[r3(c) for c in chs[1:]], end=r3(cut['outro']))
 
+    # SYS-7 (13 Dec 2026, owner QA, as E2AL-017 V2): reading time. A caption needs words / 3.3 + 0.6 s; a short one keeps its
+    # 'from' (voice anchor) and is held longer, up to the next caption. Whatever still cannot be read is reported.
+    caps = sorted([o for o in learn if o['type'] == 'caption'], key=lambda o: o['from'])
+    for c, nx in zip(caps, caps[1:] + [None]):
+        need = len((c['text'] + ' ' + c.get('sub', '')).split()) / 3.3 + 0.6
+        if c['to'] - c['from'] < need - 1e-3:
+            c['to'] = r3(min(c['from'] + need, nx['from'] if nx else c['from'] + need))
+            if c['to'] - c['from'] < need - 0.05:
+                print(f"SYS-7 short caption {c['from']:.2f} {c['to'] - c['from']:.2f}s < {need:.2f}s: {c['text']}", file=sys.stderr)
+    pts = sorted([o for o in learn if o['type'] == 'point'], key=lambda o: o['from'])
+    for c, nx in zip(pts, pts[1:] + [None]):
+        need = max(it['at'] + len(it['text'].split()) / 3.3 + 0.6 for it in c['items'])
+        if c['to'] < need - 1e-3:
+            nxc = min([o['from'] + 0.2 for o in learn if o['type'] in ('chapter', 'diagram', 'summary', 'outro') and o['from'] > c['from']] or [need])
+            c['to'] = r3(max(c['to'], min(need, nx['from'] if nx else need, nxc)))
+            if c['to'] < need - 0.05:
+                print(f"SYS-7 short point panel {c['from']:.2f} '{c['heading']}': last item {c['to'] - max(i['at'] for i in c['items']):.2f}s", file=sys.stderr)
+
     ep = {'id': 'e2al-046-breaking-run-and-jump', 'title': 'E2A LEARN 046 - Breaking the Run and Jump Press', 'fps': 30, 'voice': voice,
           'tail': r3(END - words[-1]['end']), 'autoSfx': False, 'pinV2': True, 'env': 'cinema', 'athleteRenderer': 'v33',
           'words': [{'text': w['text'], 'start': w['start'], 'end': w['end']} for w in words], 'noSubtitles': True,
@@ -593,6 +617,14 @@ if __name__ == '__main__':
     ap.add_argument('--meta')
     a = ap.parse_args()
     props, meta = build(json.load(open(a.words)), a.voice, a.music)
+    # SYS-3 (13 Dec 2026): a caption never covers the ball or the ball carrier (bottom strip -> top, else fail)
+    sys.path.insert(0, os.path.join(T, 'learn', 'tools'))
+    from caption_cover import place_captions  # noqa: E402
+    left = place_captions(props)
+    assert not left, ('SYS-3: captions cover the action at the bottom and at the top: reframe', left)
+    tops = [round(c['from'], 2) for c in props['learn'] if c.get('pos') == 'top']
+    if tops:
+        print('SYS-3 captions moved to the top at', tops, file=sys.stderr)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     json.dump(props, open(a.out, 'w'))
     if a.meta:

@@ -29,6 +29,11 @@ PAUSES = {0: 0.8, 1: 0.5, 3: 0.3, 4: 0.3, 5: 0.4, 6: 0.5, 8: 0.3, 9: 0.4, 10: 0.
 # extra silence INSIDE a line, after the given word: the incorrect clip plays out before the correction
 MID = {(40, 'dribbling.'): 1.5, (41, 'defender.'): 1.5, (42, 'teammates.'): 1.5, (43, 'court.'): 1.5,
        (44, 'passes.'): 1.5, (45, 'width.'): 1.5, (46, 'escape.'): 1.5}
+# V2 (13 Dec 2026, audit C-046-1 / SYS-11, no new voice): take intervals REMOVED (raw seconds, measured on the take's own
+# envelope): "In E2A Learn eighteen," (silence before 'In' at 14.50 s, -90 dB, to the dip before 'we' at 16.41 s, -62 dB).
+# Words inside are dropped; the first kept word is re-cased ('we' -> 'We').
+REMOVE = [(14.50, 16.41, 'We')]
+FADE = 0.005        # 5 ms fades at each removal edge (no click)
 norm = lambda s: re.sub('[^a-z0-9]', '', s.lower())
 
 
@@ -89,10 +94,20 @@ def main():
         cuts.append({'after_line': k, 'after_word': None if j < 0 else L[k][j]['w'], 'silence': [round(a, 3), round(b, 3)], 'cut': round(c, 4), 'pause': pause})
     # assemble: lead + take with inserted silence + tail
     parts, last = [np.zeros(int(LEAD * SR), np.float32)], 0
-    for c in cuts:
-        ci = int(round(c['cut'] * SR))
-        parts += [x[last:ci], np.zeros(int(round(c['pause'] * SR)), np.float32)]
-        last = ci
+    nf = int(FADE * SR)
+    ev = sorted([(c['cut'], 'cut', c) for c in cuts] + [(r[0], 'rm', r) for r in REMOVE], key=lambda e: e[0])
+    for t, kind, c in ev:
+        ci = int(round(t * SR))
+        if kind == 'cut':
+            parts += [x[last:ci], np.zeros(int(round(c['pause'] * SR)), np.float32)]
+            last = ci
+        else:
+            seg = x[last:ci].copy()
+            seg[-nf:] *= np.linspace(1, 0, nf, dtype=np.float32)
+            parts.append(seg)
+            last = int(round(c[1] * SR))
+            x = x.copy()
+            x[last:last + nf] *= np.linspace(0, 1, nf, dtype=np.float32)
     parts += [x[last:], np.zeros(int(TAIL * SR), np.float32)]
     y = np.concatenate(parts)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
@@ -100,12 +115,20 @@ def main():
                    input=y.tobytes(), check=True)
 
     def shift(t):
-        return LEAD + t + sum(c['pause'] for c in cuts if c['cut'] <= t)
+        return LEAD + t + sum(c['pause'] for c in cuts if c['cut'] <= t) - sum(b - a for a, b, _ in REMOVE if b <= t)
 
-    fit = []
+    fit, recase = [], None
     for k, seg in enumerate(L):
         for w in seg:
-            fit.append({'text': w['w'], 'start': round(shift(w['s']), 3), 'end': round(shift(w['e']), 3), 'line': k})
+            r = [r for r in REMOVE if r[0] <= (w['s'] + w['e']) / 2 <= r[1]]
+            if r:
+                recase = r[0][2]
+                continue
+            txt = w['w']
+            if recase:
+                txt, recase = recase + txt[len(recase):], None
+            fit.append({'text': txt, 'start': round(shift(max(w['s'], max([b for a, b, _ in REMOVE if a < w['s'] < b + 0.1] or [0]))), 3),
+                        'end': round(shift(w['e']), 3), 'line': k})
     # checks: no word straddles a cut (alignment), each cut lies inside a measured silence, words in order
     def lvl(c, w=0.04):
         seg = x[max(0, int((c - w) * SR)):int((c + w) * SR)]
@@ -116,9 +139,9 @@ def main():
     order = all(fit[j]['start'] <= fit[j + 1]['start'] + 1e-6 for j in range(len(fit) - 1))
     dur = len(y) / SR
     json.dump(fit, open(os.path.join(D, 'e2al046.fit.words.json'), 'w'))
-    rep = {'take_s': round(len(x) / SR, 3), 'voice_s': round(dur, 3), 'lead': LEAD, 'tail': TAIL, 'cuts': cuts,
+    rep = {'take_s': round(len(x) / SR, 3), 'removed': [[a, b] for a, b, _ in REMOVE], 'voice_s': round(dur, 3), 'lead': LEAD, 'tail': TAIL, 'cuts': cuts,
            'skipped_boundaries': skipped, 'cuts_not_silent(>-50dB)': bad, 'words_in_order': order,
-           'lines': [{'k': k, 'start': fit[sum(len(s) for s in L[:k])]['start'], 'end': fit[sum(len(s) for s in L[:k + 1]) - 1]['end']} for k in range(len(L))]}
+           'lines': [{'k': k, 'start': min(w['start'] for w in fit if w['line'] == k), 'end': max(w['end'] for w in fit if w['line'] == k)} for k in range(len(L))]}
     json.dump(rep, open(os.path.join(D, 'voice-fit.json'), 'w'), indent=1)
     print(f"voice {dur:.2f} s, {len(cuts)} pauses, skipped {skipped}, loud cuts {bad}, order {order}")
 

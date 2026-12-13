@@ -7,8 +7,8 @@
   "TP": -5.4
  },
  "voice_out": {
-  "I": -16.3,
-  "LRA": 3.2,
+  "I": -16.2,
+  "LRA": 3.1,
   "TP": -2.0
  },
  "lines": [
@@ -18,7 +18,7 @@
    "target_off": 0.0,
    "level_in_db": -18.42,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.88
+   "level_out_rel_db": 0.89
   },
   {
    "text": "Chapter one. Understanding the run and jump press.",
@@ -29,12 +29,12 @@
    "level_out_rel_db": -0.4
   },
   {
-   "text": "In E2A Learn eighteen, we built the run and jump. Now we attack it.",
+   "text": "We built the run and jump. Now we attack it.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.39,
+   "level_in_db": -19.13,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.9
+   "level_out_rel_db": 0.11
   },
   {
    "text": "It starts as man-to-man, full court. One defender pushes the dribbler to the sideline. Then a second defender leaves his man and jumps in front of the ball.",
@@ -58,7 +58,7 @@
    "target_off": 0.0,
    "level_in_db": -19.49,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.15
+   "level_out_rel_db": -0.14
   },
   {
    "text": "Chapter two. Initial offensive spacing.",
@@ -90,7 +90,7 @@
    "target_off": 0.0,
    "level_in_db": -19.48,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.18
+   "level_out_rel_db": -0.17
   },
   {
    "text": "Chapter three. Recognizing a run and jump trigger.",
@@ -98,7 +98,7 @@
    "target_off": 0.0,
    "level_in_db": -20.07,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.76
+   "level_out_rel_db": -0.75
   },
   {
    "text": "Defenders jump when the dribbler gives them a signal.",
@@ -106,7 +106,7 @@
    "target_off": 0.0,
    "level_in_db": -19.19,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.06
+   "level_out_rel_db": 0.07
   },
   {
    "text": "An uncontrolled dribble up the sideline. The dribbler turning his back to the court. A help defender sprinting toward the ball. Teammates collapsing, so the spacing disappears.",
@@ -122,7 +122,7 @@
    "target_off": 0.0,
    "level_in_db": -19.83,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.48
+   "level_out_rel_db": -0.47
   },
   {
    "text": "Chapter four. Passing before the trap.",
@@ -130,7 +130,7 @@
    "target_off": 0.0,
    "level_in_db": -20.29,
    "gain_db": 0.0,
-   "level_out_rel_db": -1.11
+   "level_out_rel_db": -1.1
   },
   {
    "text": "The jump creates a moment. One defender has left his man, and the trap is not closed yet.",
@@ -138,7 +138,7 @@
    "target_off": 0.0,
    "level_in_db": -18.9,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.36
+   "level_out_rel_db": 0.37
   },
   {
    "text": "Keep your head up. When the jumper leaves, his man is free. Pass now, before the second defender arrives.",
@@ -170,7 +170,7 @@
    "target_off": 0.0,
    "level_in_db": -18.55,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.77
+   "level_out_rel_db": 0.78
   },
   {
    "text": "Throw the quick diagonal pass forward, away from the running defender.",
@@ -178,7 +178,7 @@
    "target_off": 0.0,
    "level_in_db": -18.59,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.65
+   "level_out_rel_db": 0.64
   },
   {
    "text": "If the new defender overplays, cut backdoor behind him.",
@@ -210,7 +210,7 @@
    "target_off": 0.0,
    "level_in_db": -19.55,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.21
+   "level_out_rel_db": -0.2
   },
   {
    "text": "Chapter six. Escaping completed traps.",
@@ -218,7 +218,7 @@
    "target_off": 0.0,
    "level_in_db": -19.77,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.68
+   "level_out_rel_db": -0.67
   },
   {
    "text": "If the trap closes, stop. Do not dribble out. Pivot legally, keep your pivot foot down, and keep the ball high and strong, away from the hands.",
@@ -226,7 +226,7 @@
    "target_off": 0.0,
    "level_in_db": -18.34,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.82
+   "level_out_rel_db": 0.81
   },
   {
    "text": "Teammates come to help. One short outlet behind the trap. One in the middle. One up the line. One deep.",
@@ -234,7 +234,7 @@
    "target_off": 0.0,
    "level_in_db": -18.52,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.51
+   "level_out_rel_db": 0.5
   },
   {
    "text": "Read the defenders. Pass to the side that is open, not the one you planned.",
@@ -258,7 +258,7 @@
    "target_off": 0.0,
    "level_in_db": -19.15,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.07
+   "level_out_rel_db": 0.06
   },
   {
    "text": "If nobody commits to the ball, advance with the dribble. Take the space.",
@@ -274,7 +274,7 @@
    "target_off": 0.0,
    "level_in_db": -18.77,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.44
+   "level_out_rel_db": 0.43
   },
   {
    "text": "If the angle is closed, a retreat dribble creates distance and a new passing lane.",
@@ -282,7 +282,7 @@
    "target_off": 0.0,
    "level_in_db": -18.87,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.41
+   "level_out_rel_db": 0.42
   },
   {
    "text": "And when the ball is in trouble, a teammate must flash into the open space.",
@@ -322,7 +322,7 @@
    "target_off": 0.0,
    "level_in_db": -18.85,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.38
+   "level_out_rel_db": 0.37
   },
   {
    "text": "Chapter nine. Common mistakes.",
@@ -338,7 +338,7 @@
    "target_off": 0.0,
    "level_in_db": -20.91,
    "gain_db": 0.21,
-   "level_out_rel_db": -1.46
+   "level_out_rel_db": -1.45
   },
   {
    "text": "Ignoring the approaching defender. Keep your eyes up and see the jump coming.",
@@ -354,7 +354,7 @@
    "target_off": 0.0,
    "level_in_db": -20.16,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.85
+   "level_out_rel_db": -0.84
   },
   {
    "text": "Turning away from the court. You lose your passing options, and you invite the trap.",
@@ -370,7 +370,7 @@
    "target_off": 0.0,
    "level_in_db": -20.19,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.92
+   "level_out_rel_db": -0.91
   },
   {
    "text": "Poor width. Teammates near the ball make the trap easier. Stay wide.",
@@ -378,7 +378,7 @@
    "target_off": 0.0,
    "level_in_db": -20.15,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.77
+   "level_out_rel_db": -0.76
   },
   {
    "text": "Rushing after the escape. A quick, contested shot wastes the advantage.",
@@ -386,7 +386,7 @@
    "target_off": 0.0,
    "level_in_db": -21.35,
    "gain_db": 0.65,
-   "level_out_rel_db": -1.59
+   "level_out_rel_db": -1.6
   },
   {
    "text": "Chapter ten. Complete game situations.",
@@ -394,7 +394,7 @@
    "target_off": 0.0,
    "level_in_db": -21.03,
    "gain_db": 0.33,
-   "level_out_rel_db": -1.53
+   "level_out_rel_db": -1.52
   },
   {
    "text": "Watch them at game speed.",
@@ -410,7 +410,7 @@
    "target_off": 0.0,
    "level_in_db": -18.65,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.44
+   "level_out_rel_db": 0.43
   },
   {
    "text": "Possession two. The jump switch. While the first defender runs, the diagonal pass goes forward.",
@@ -418,7 +418,7 @@
    "target_off": 0.0,
    "level_in_db": -19.11,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.03
+   "level_out_rel_db": -0.04
   },
   {
    "text": "Possession three. The trap closes. Pivot, ball high. The middle flash, the pass, and three on two.",
@@ -426,7 +426,7 @@
    "target_off": 0.0,
    "level_in_db": -19.22,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.08
+   "level_out_rel_db": -0.09
   },
   {
    "text": "Recognize the trigger. Spread the floor. Pass before the trap. Attack the switch. Pivot out of the trap. Read the numbers.",
@@ -434,7 +434,7 @@
    "target_off": 0.0,
    "level_in_db": -19.99,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.78
+   "level_out_rel_db": -0.77
   },
   {
    "text": "Beat the run and jump with your eyes, not your dribble. E2A Learn. More than a game.",
@@ -442,7 +442,7 @@
    "target_off": 0.0,
    "level_in_db": -18.99,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.25
+   "level_out_rel_db": 0.24
   }
  ],
  "mix": {

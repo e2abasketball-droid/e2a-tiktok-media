@@ -1,18 +1,18 @@
 {
- "duration": 359.631,
+ "duration": 357.721,
  "cuts": {
   "ch1": 14.286,
-  "ch2": 54.606,
-  "ch3": 83.406,
-  "ch4": 107.906,
-  "ch5": 131.006,
-  "ch6": 161.506,
-  "ch7": 188.486,
-  "ch8": 212.826,
-  "ch9": 239.086,
-  "ch10": 290.266,
-  "summary": 340.398,
-  "outro": 352.511
+  "ch2": 52.696,
+  "ch3": 81.496,
+  "ch4": 105.996,
+  "ch5": 129.096,
+  "ch6": 159.596,
+  "ch7": 186.576,
+  "ch8": 210.916,
+  "ch9": 237.176,
+  "ch10": 288.356,
+  "summary": 338.488,
+  "outro": 350.601
  },
  "chapters": [
   {
@@ -28,47 +28,47 @@
   {
    "n": 2,
    "title": "Initial offensive spacing",
-   "start": 54.606
+   "start": 52.696
   },
   {
    "n": 3,
    "title": "Recognizing a run and jump trigger",
-   "start": 83.406
+   "start": 81.496
   },
   {
    "n": 4,
    "title": "Passing before the trap",
-   "start": 107.906
+   "start": 105.996
   },
   {
    "n": 5,
    "title": "Attacking defensive assignment changes",
-   "start": 131.006
+   "start": 129.096
   },
   {
    "n": 6,
    "title": "Escaping completed traps",
-   "start": 161.506
+   "start": 159.596
   },
   {
    "n": 7,
    "title": "Maintaining offensive composure",
-   "start": 188.486
+   "start": 186.576
   },
   {
    "n": 8,
    "title": "Exploiting numerical advantages",
-   "start": 212.826
+   "start": 210.916
   },
   {
    "n": 9,
    "title": "Common mistakes",
-   "start": 239.086
+   "start": 237.176
   },
   {
    "n": 10,
    "title": "Complete game situations",
-   "start": 290.266
+   "start": 288.356
   }
  ],
  "speeds": {
