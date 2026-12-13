@@ -341,7 +341,7 @@
  },
  "e2al3-g3": {
   "title": "E2AL-003 ch8 possession 3 (hedge): short roll, the weak-side defender steps up, kick to the corner three",
-  "duration": 10.344,
+  "duration": 9.92,
   "marks": {
    "start": 0.0,
    "action": 2.6,
@@ -354,11 +354,11 @@
    "p_short": 4.65,
    "p_short_c": 5.27,
    "p_corner": 6.35,
-   "p_corner_c": 7.624,
-   "shot": 8.074,
-   "shot_in": 9.144,
+   "p_corner_c": 7.2,
+   "shot": 7.65,
+   "shot_in": 8.72,
    "stepup": 5.85,
-   "end": 10.344
+   "end": 9.92
   },
   "game": 3
  }

@@ -32,7 +32,7 @@ import {T as BT} from './brandTheme';
 
 type Word = {text: string; start: number; end: number};
 type Timed = {from: Anchor; to?: Anchor};
-type ScreenItem = Timed & ({type: 'title'; lines: string[]; y?: number; size?: number; gold?: number[]; /** 2026-12-08 z131x opt-in: colour of the `gold` lines (red = pressure, green = opportunity) */ accent?: string; sub?: string; reveal?: 'mask' | 'block'; hold?: number; noOut?: boolean} | {type: 'stamp'; text: string; y?: number; tone?: 'gold' | 'white'; badge?: string; /** fully on from its first frame (hook frame 0: no fade-in) */ instant?: boolean} | {type: 'pin'; player: string; text: string; tone?: 'gold' | 'red' | 'white' | 'tag' | 'tagRed'; dy?: number; z?: number; size?: number} | {type: 'freeze'; label?: string} | {type: 'rewind'} | {type: 'logo'; big?: boolean; y?: number; width?: number} | {type: 'grade'} | {type: 'scrim'; opacity?: number} | {type: 'step'; n: number; text: string; y?: number} | {type: 'counter'; steps: Anchor[]; total?: number; y?: number; base?: number} | {type: 'stepCount'; player: string; labels: string[]; y?: number; gatherLabel?: boolean} | {type: 'advCount'; players: string[]; nA: number; nD: number; sub?: string; dx?: number; dy?: number; size?: number}
+type ScreenItem = Timed & ({type: 'title'; lines: string[]; y?: number; size?: number; gold?: number[]; /** 2026-12-08 z131x opt-in: colour of the `gold` lines (red = pressure, green = opportunity) */ accent?: string; sub?: string; reveal?: 'mask' | 'block'; hold?: number; noOut?: boolean} | {type: 'stamp'; text: string; y?: number; tone?: 'gold' | 'white'; badge?: string; /** fully on from its first frame (hook frame 0: no fade-in) */ instant?: boolean} | {type: 'pin'; player: string; text: string; tone?: 'gold' | 'red' | 'white' | 'tag' | 'tagRed'; dy?: number; z?: number; size?: number; slot?: number} | {type: 'freeze'; label?: string} | {type: 'rewind'} | {type: 'logo'; big?: boolean; y?: number; width?: number} | {type: 'grade'} | {type: 'scrim'; opacity?: number} | {type: 'step'; n: number; text: string; y?: number} | {type: 'counter'; steps: Anchor[]; total?: number; y?: number; base?: number} | {type: 'stepCount'; player: string; labels: string[]; y?: number; gatherLabel?: boolean} | {type: 'advCount'; players: string[]; nA: number; nD: number; sub?: string; dx?: number; dy?: number; size?: number}
   /** 2026-11-19 (Spain PnR 2.0): frame dims around one player; small read chip; punch-in / whip on the 3D layer; flash */
   | {type: 'focus'; player: string; r?: number; strength?: number; z?: number} | {type: 'hud'; tag: string; text: string; y?: number}
   /** 2026-11-28 (Shuffle Cut V2, opt-in): selective depth of field: a soft blur of the 3D layer above and below a focus
@@ -139,6 +139,8 @@ export type Episode3 = {
   autoSfx?: boolean | {bounce?: number; catch?: number; squeak?: number; swish?: number; land?: number; rim?: number; players?: string[]};
   /** V2 pins: anchored to the posed head, flipped below the feet when they would cover another player */
   pinV2?: boolean;
+  /** 2026-12-13 (E2AL-003 V3, opt-in): pins use the real composition width (16:9 Learn) instead of the 9:16 defaults */
+  pinWide?: boolean;
   /** arena room tone under everything (looped) */
   ambience?: {src: string; volume?: number};
   /** stylised character heads with faces (expressions keyed per play in play.expr) */
@@ -431,8 +433,11 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
                 const p2 = remapAt(rm, l);
                 return {pt: p2, proj: projector(camera3At(play, shot.camera.map((k) => ({...k, at: toLocal(k.at)})), l, p2), W, H)};
               });
-              const pick = choosePin(play, s.player, samples, s.text, s.size ?? 40, s.dy, s.z);
-              const q = placePin(play, s.player, pt, proj, s.text, s.size ?? 40, s.dy, s.z, pick);
+              // 2026-12-13 (E2AL-003 V3, opt-in): ep.pinWide = place labels in the real frame width; s.slot forces a
+              // candidate (0 above the head, 1/2 beside the chest, 3 under the feet) when the automatic pick crosses a key line
+              const fw = ep.pinWide ? W : 1080;
+              const pick = s.slot ?? choosePin(play, s.player, samples, s.text, s.size ?? 40, s.dy, s.z, fw);
+              const q = placePin(play, s.player, pt, proj, s.text, s.size ?? 40, s.dy, s.z, pick, fw);
               return <PinLabel key={i} x={q.x} y={q.y} text={s.text} age={s.age} dur={s.dur} tone={s.tone} dy={q.dy} dx={q.dx} size={s.size} />;
             }
             const p = posAt(play.tracks[s.player], Math.max(0, Math.min(play.duration, pt))) as V2;

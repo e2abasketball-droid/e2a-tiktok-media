@@ -520,7 +520,7 @@ def g3():
     c = p.pass_('O1', 'O5', T + 2.05, style='overhead', fl=0.62, arc=3.4, mark='p_short')
     T_(p, 'O5', T, [(3.0, (0.8, 5.55)), (3.55, (0.86, 4.85)), (3.75, (0.88, 4.75))])
     p.dribble_to(T + 3.55, hand=-1)  # >= 0.55 s after the secure catch (ball_rules)
-    c2 = p.pass_('O5', 'O4', T + 3.75, style='overhead', arc=3.0, mark='p_corner')
+    c2 = p.pass_('O5', 'O4', T + 3.75, style='overhead', fl=0.85, arc=3.0, mark='p_corner')  # V3 C-003-3: was ~1.15 s, peak 3.69 m
     p.hold_to(r3(c2 + 0.45))
     p.shot('O4', r3(c2 + 0.45), three=True)
     p.mark('stepup', T + 3.25)

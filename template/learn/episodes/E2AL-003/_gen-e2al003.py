@@ -84,6 +84,10 @@ glow = lambda p, fr, to, color=GOLD, r=1.1, strength=0.8: {'type': 'glow', 'play
 pin = lambda p, text, fr, to, tone='white', size=28: {'type': 'pin', 'player': p, 'text': text, 'tone': tone, 'size': size, 'from': fr, 'to': to}
 
 
+# V3 (audit C-003-4 LABEL-COVER): per-shot pin placement overrides (slot: 0 above head, 1/2 beside, 3 under the feet)
+PIN_OVR = {('07-m5', 'STOPS EARLY'): {'slot': 3}}
+
+
 def scr(k, screener, target, t_play, fr, to):
     """screen indicator (flat floor T) under a screener, facing the defender he screens at play time t_play"""
     a, b = pos(k, screener, t_play), pos(k, target, t_play)
@@ -169,6 +173,7 @@ def build(words, voice, music=None):
         scl = []
         for o in sc:
             o = dict(o)
+            o.update(PIN_OVR.get((sid, o.get('text')), {}))
             o['from'], o['to'] = loc(o['from']), loc(o['to'])
             scl.append(o)
         shots.append({'id': sid, 'name': sid, 'at': r3(at), 'play': PIDS[k], 'remap': rml,
@@ -432,7 +437,7 @@ def build(words, voice, music=None):
         [pin('X1', 'SMALL ON FIVE', W(31, 'small'), S(32) - 0.1, 'red'), pin('O2', 'BACK-SCREENS THE SMALL', S(32), W(32, 'seals') - 0.1, 'gold'),
          pin('O5', 'SEALS', W(32, 'seals') + 0.2, t1, 'gold')])
     item('badge', S(31), t1, text='VS SWITCH')
-    item('caption', S(31) + 0.1, S(32) - 0.1, text='THE DEFENDERS EXCHANGE', sub='a small defender now guards five')
+    item('caption', S(31) + 0.1, S(32) - 0.1, text='THE DEFENDERS EXCHANGE', sub='a small defender now guards five', pos='top')  # V3 C-003-4: 'SMALL ON FIVE' was under it
     item('caption', S(32), t1, text='SCREEN THE SMALL · SEAL · DELIVER INSIDE')
     # slip (33)
     t0 = t1
@@ -457,9 +462,9 @@ def build(words, voice, music=None):
                            ring('O5', W(35, 'four'), W(35, 'scores'), GOLD, 1.0), ring('O2', W(35, 'four'), W(35, 'hits'), GOLD, 0.9),
                            ring('O3', W(35, 'four'), W(35, 'hits'), GOLD, 0.9), ring('O4', W(35, 'four'), W(35, 'hits'), GOLD, 0.9),
                            space(0.8, 5.0, W(35, 'hits'), W(35, 'scores') + 0.6, 0.95)] + passes('c5-hedge', 0, 99, W(35, 'hits') - 0.4, t1),
-        [pin('X5', 'HEDGES HIGH', W(34, 'jumps'), S(35), 'red'), pin('O5', 'SHORT ROLL', W(35, 'hits'), W(35, 'scores') + 0.5, 'gold')])
+        [pin('X5', 'HEDGES HIGH', W(34, 'jumps'), S(35), 'red'), {**pin('O5', 'SHORT ROLL', W(35, 'hits'), W(35, 'scores') + 0.5, 'gold'), 'dy': -62}])
     item('badge', S(34), t1, text='VS HEDGE')
-    item('caption', S(34) + 0.1, S(35) - 0.1, text='FIVE\'S DEFENDER JUMPS OUT HIGH', sub='to stop one')
+    item('caption', S(34) + 0.1, S(35) - 0.1, text='FIVE\'S DEFENDER JUMPS OUT HIGH', sub='to stop one', pos='top')  # V3 C-003-2: O1 + ball are in the lower band
     item('caption', S(35), t1, text='BEHIND THE HEDGE: 4 v 3', sub='short roll, five scores from the middle')
 
     # ============================================================================ CH6 THE OTHER TWO
@@ -621,7 +626,7 @@ def build(words, voice, music=None):
     item('progress', W(0, 'How'), cut['outro'], marks=[r3(c) for c in chs[1:8]], end=r3(cut['outro']))
 
     ep = {'id': 'e2al-003-spain-pick-and-roll', 'title': 'E2A LEARN 003 - The Spain Pick and Roll', 'fps': 30, 'voice': voice,
-          'tail': r3(END - words[-1]['end']), 'autoSfx': False, 'pinV2': True, 'env': 'cinema', 'athleteRenderer': 'v33',
+          'tail': r3(END - words[-1]['end']), 'autoSfx': False, 'pinV2': True, 'pinWide': True, 'env': 'cinema', 'athleteRenderer': 'v33',
           'words': [{'text': w['text'], 'start': w['start'], 'end': w['end']} for w in words], 'noSubtitles': True,
           'shots': shots, 'plays': {k: PL[k] for k in sorted({s['play'].replace('e2al3-', '') for s in shots})}}
     ep['plays'] = {PIDS[k]: v for k, v in ep['plays'].items()}
