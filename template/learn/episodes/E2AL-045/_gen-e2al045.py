@@ -62,6 +62,7 @@ def lpanel(c, frac=0.5, k=1.12):
 
 C_FULL = fc_cam((-7.6, 7.6, -0.3, 29.0))
 C_PRESS = fc_cam((-7.6, 7.6, 5.0, 29.2))                         # the press zone: inbound end to the safety
+C_PRESS_IN = fc_cam((-7.6, 7.6, 5.0, 30.0))                      # V2 (SYS-9): same, with the inbounder behind the far baseline in frame
 C_BACK = fc_cam((-7.6, 7.6, 12.0, 29.2))                         # backcourt: inbound, pick-up, steer
 C_PICK = fc_cam((-1.5, 7.6, 17.5, 29.0), pitch=48, safe=(0.05, 0.05, 0.14, 0.15))   # the catch and the pick-up, close
 C_TRAP = fc_cam((0.5, 7.6, 12.0, 21.5), pitch=50, safe=(0.05, 0.05, 0.14, 0.15))    # the sideline trap before half court
@@ -144,7 +145,7 @@ def resp(fr, to, ats):
     z = [{'id': 'X1', 'player': 'X1', 'follow': True, 'w': 3.0, 'h': 2.0, 'label': 'FRONT · TURNS THE BALL', 'labelOffset': [0, 1.35]},
          {'id': 'X2', 'player': 'X2', 'follow': True, 'w': 2.8, 'h': 2.4, 'label': 'WING · TRAPS', 'labelOffset': [0, 1.45]},
          {'id': 'X4', 'player': 'X4', 'follow': True, 'w': 2.8, 'h': 2.4, 'label': 'WING · TRAPS', 'labelOffset': [0, 1.45]},
-         {'id': 'X3', 'player': 'X3', 'follow': True, 'w': 2.8, 'h': 2.0, 'label': 'MIDDLE · THE CENTRE', 'labelOffset': [0, 1.3]},
+         {'id': 'X3', 'player': 'X3', 'follow': True, 'w': 2.8, 'h': 2.0, 'label': 'MIDDLE · THE CENTER', 'labelOffset': [0, 1.3]},
          {'id': 'X5', 'player': 'X5', 'follow': True, 'w': 3.4, 'h': 3.0, 'label': 'SAFETY · BASKET + LONG PASS', 'labelOffset': [0, 1.7]}]
     for zz, a in zip(z, ats):
         zz['at'] = r3(max(0.0, a - fr))
@@ -248,7 +249,7 @@ def build(words, voice, music=None):
     clip('00-intro', 0.0, g0 - 0.1, 'align', [(0.0, 0.0), (g0 - 0.1, 0.9)], drift(C_INTRO, 0.0, g0 - 0.1, 6, 0.97), [links(0.3, g0 - 0.1)], maxv=0.5)
     gl, gth = W(0, 'Let'), W(0, 'Then')
     clip('00-press', g0 - 0.1, t1, 'trap', [(g0 - 0.1, 0.5), (gl, mt['inbound'] - 0.1), (gth, mt['steer'] + 1.4), (t1, mt['p_lob_c'] + 0.3)],
-         [key(g0 - 0.1, C_PRESS), key(gth, C_TRAPW), key(t1, push(C_TRAPW, 0.95), 'linear')],
+         [key(g0 - 0.1, C_PRESS_IN), key(gl + 0.7, C_PRESS_IN), key(gth, C_TRAPW), key(t1, push(C_TRAPW, 0.95), 'linear')],   # V2 SYS-9: hold until the inbound is caught
          [trapz('O1', TR, mt['trap'], gth, t1, fade=mt['lob'] + 0.2)] + passes('trap', 0, 99, g0, t1),
          [pin('O1', 'INBOUND ALLOWED', gl + 0.3, gth - 0.1, 'white'), pin('X3', 'PICKED OFF', W(0, 'away') + 0.2, t1, 'gold')], maxv=1.0)
     item('intro', 0, g0 + 1.6, kicker='E2A LEARN  ·  DEFENSE  ·  PRESS DEFENSE', title=['THE 1-3-1', 'THREE-QUARTER PRESS'],
@@ -265,17 +266,17 @@ def build(words, voice, music=None):
           hline(14.0, gh, t1, RED, 0.24, 0.9), ftext('HALF', 5.6, 13.0, gh, t1, 1.0, RED),
           hline(21.3, gq, t1, GOLD, 0.28, 0.95), ftext('3/4', 5.6, 20.3, gq, t1, 1.0, GOLD),
           zband(14.0, 21.3, ga, t1, GOLD, 0.14)], maxv=0.3)
-    item('caption', gf, gh - 0.1, text='FULL COURT · PRESSURE FROM THE INBOUND', tone='white')
-    item('caption', gh, gq - 0.1, text='HALF COURT · WAITS AT THE CENTRE LINE', tone='white')
+    item('caption', gf, gh - 0.1, text='FULL COURT · FROM THE INBOUND', tone='white')
+    item('caption', gh, gq - 0.1, text='HALF COURT: WAITS AT MIDCOURT', tone='white')
     item('caption', gq, t1 + 0.1, text='THREE-QUARTER · PICKS UP AT THE FREE-THROW LINE · ATTACKS BEFORE HALF COURT')
     t0, t1 = t1, nxt(4)
     gn2 = W(3, 'Not', 1)
     clip('01-not-zone', t0, gn2 - 0.1, 'broken', [(t0, mk_['zone'] - 0.5), (gn2 - 0.1, mk_['contested'] - 0.2)], drift(C_FRONT, t0, gn2 - 0.1, 6, 0.95),
          [links(t0 + 0.2, gn2 - 0.1)], maxv=0.8)
-    item('caption', t0 + 0.1, gn2 - 0.1, text='NOT THE 1-3-1 ZONE · IT CONTAINS', sub='E2AL-013', tone='white')
+    item('caption', t0 + 0.1, gn2 - 0.1, text='NOT THE ZONE', sub='The 1-3-1 Zone Defense', tone='white')
     clip('01-not-trap', gn2 - 0.1, t1, 'align', [(gn2 - 0.1, 0.2), (t1, 0.9)], drift(C_FULL, gn2 - 0.1, t1, -6, 0.95),
-         [CL(gn2, t1), zband(0.0, 14.0, gn2 + 0.3, t1, WHITE, 0.1), ftext('CENTRE LINE', 5.4, 13.0, gn2, t1, 0.9, RED)], maxv=0.3)
-    item('caption', gn2, t1 + 0.1, text='NOT THE 1-3-1 HALF-COURT TRAP · IT WAITS PAST THE CENTRE LINE', sub='E2AL-035', tone='white')
+         [CL(gn2, t1), zband(0.0, 14.0, gn2 + 0.3, t1, WHITE, 0.1), ftext('CENTER LINE', 5.4, 13.0, gn2, t1, 0.9, RED)], maxv=0.3)
+    item('caption', gn2, t1 + 0.1, text='NOT THE TRAP', sub='The 1-3-1 Half-Court Trap', tone='white')
     t0, t1 = t1, chcut(2)
     gi = W(4, 'inbound')
     clip('01-allow', t0, t1, 'align', [(t0, 0.6), (gi, 1.8), (W(4, 'gives'), DUR['align'] - 1.8), (t1, DUR['align'])], drift(C_PICK, t0, t1, 5, 0.96),
@@ -297,7 +298,7 @@ def build(words, voice, music=None):
     clip('02-jobs', t0, t1, 'trap', [(t0, 1.4), (t1, mt['trigger'] - 0.2)], drift(C_PRESS, t0, t1, -7, 0.95), [resp(t0, t1, ats)], maxv=0.5)
     item('caption', S(7), W(7, 'wings') - 0.1, text='FRONT: TURNS THE BALL')
     item('caption', W(7, 'wings'), W(7, 'middle') - 0.1, text='WINGS: WAIT ON THE SIDELINES · TRAP')
-    item('caption', W(7, 'middle'), S(8) - 0.1, text='MIDDLE: OWNS THE CENTRE')
+    item('caption', W(7, 'middle'), S(8) - 0.1, text='MIDDLE: OWNS THE CENTER')
     item('caption', S(8), t1 + 0.1, text='SAFETY: THE BASKET + EVERY LONG PASS')
     t0, t1 = t1, chcut(3)
     clip('02-philosophy', t0, t1, 'trap', [(t0, mt['trap'] - 0.9), (W(9, 'trap'), mt['trap'] + 0.1), (t1, mt['lob'] - 0.15)], hold(C_TRAPW_P, t0, t1),
@@ -319,7 +320,7 @@ def build(words, voice, music=None):
     clip('03-turn', t0, t1, 'trap', [(t0, mt['steer'] - 0.1), (gtu, mt['steer'] + 0.6), (t1, mt['steer'] + 2.0)], drift(C_BACK, t0, t1, 6, 0.95),
          [route('O1', mt['steer'], mt['trigger'], gtu, t1, WHITE, True), ring('X1', t0, t1, GOLD, 1.0)],
          [pin('X1', 'NO REACH', S(12), gtk - 0.1, 'white'), pin('X1', 'MIDDLE CLOSED', gtk, t1, 'gold'), pin('O1', 'UP THE SIDELINE', gtu, t1, 'white')], maxv=0.8)
-    item('caption', gtk, t1 + 0.1, text='TAKE AWAY THE MIDDLE · TURN HIM UP THE SIDELINE')
+    item('caption', gtk, t1 + 0.1, text='TAKE THE MIDDLE · TURN HIM UP THE SIDELINE')
     t0, t1 = t1, nxt(14)
     clip('03-control', t0, t1, 'trap', [(t0, mt['steer'] + 1.4), (t1, mt['trigger'] - 0.9)], drift(C_TRAPW, t0, t1, -6, 0.95),
          [cov('X1', 'O1', t0 + 0.2, t1, GOLD), ring('X1', t0, t1, GOLD, 1.0)], maxv=0.6)
@@ -337,7 +338,7 @@ def build(words, voice, music=None):
     clip('04-trigger', t0, t1, 'trap', [(t0, mt['trigger'] - 1.4), (gnow, mt['trigger']), (t1, mt['trigger'] + 0.35)], drift(C_TRAP, t0, t1, 5, 0.96),
          [CL(S(16), t1), ring('O1', W(16, 'dribbler') - 0.2, gnow, RED, 1.0), ring('X4', gnow, t1, GOLD, 1.0, True)],
          [pin('O1', 'TRIGGER', W(16, 'dribbler'), gnow - 0.1, 'red'), pin('X4', 'NOW THE WING COMES', gnow, t1, 'gold')], maxv=0.5)
-    item('caption', W(16, 'dribbler') - 0.1, gnow - 0.1, text='ON THE SIDELINE · HEAD DOWN · NEAR THE CENTRE LINE', sub='The trigger')
+    item('caption', W(16, 'dribbler') - 0.1, gnow - 0.1, text='ON THE SIDELINE · HEAD DOWN · NEAR THE CENTER LINE', sub='The trigger')
     t0, t1 = t1, nxt(18)
     gfr, gk = W(17, 'front', 1), W(17, 'Knee')
     clip('04-angles', t0, t1, 'trap', [(t0, mt['trigger'] + 0.35), (gk, mt['trap'] + 0.05), (t1, mt['trap'] + 0.3)], drift(C_TRAP, t0, t1, -5, 0.95),
@@ -348,16 +349,16 @@ def build(words, voice, music=None):
     t0, t1 = t1, nxt(19)
     clip('04-legal', t0, t1, 'trap', [(t0, mt['trap'] + 0.3), (t1, mt['trap'] + 0.8)], drift(C_TRAP, t0, t1, 6, 0.94),
          [trapz('O1', TR, mt['trap'], t0, t1)], [pin('X4', 'HANDS UP', S(18), t1, 'gold')], maxv=0.3)
-    item('caption', S(18), W(18, 'Reaching') - 0.1, text='HANDS UP · VERTICAL · EACH DEFENDER OWNS HIS CYLINDER', sub='FIBA Art. 33')
+    item('caption', S(18), W(18, 'Reaching') - 0.1, text='HANDS VERTICAL · OWN YOUR CYLINDER', sub='FIBA Art. 33')
     item('caption', W(18, 'Reaching'), t1 + 0.1, text='REACHING OR PUSHING = FOUL', tone='red')
     t0, t1 = t1, nxt(20)
     gfv, gsl = W(19, 'five'), W(19, 'sideline')
     clip('04-clock', t0, t1, 'trap', [(t0, mt['trap'] + 0.8), (t1, mt['trap'] + 1.25)], drift(C_TRAPW, t0, t1, -6, 0.95),
-         [trapz('O1', TR, mt['trap'], t0, t1), CL(S(19), t1), ftext('CENTRE LINE', 2.0, 13.0, gsl, t1, 0.75, RED),
+         [trapz('O1', TR, mt['trap'], t0, t1), CL(S(19), t1), ftext('CENTER LINE', 2.0, 13.0, gsl, t1, 0.75, RED),
           {'type': 'pressLine', 'a': E(7.45, 10.5), 'b': E(7.45, 21.0), 'color': RED, 'width': 0.12, 'opacity': 0.9, 'draw': 0.6, 'from': gsl, 'to': t1}], [], maxv=0.3)
-    item('caption', S(19), gfv - 0.1, text='8 SECONDS TO REACH THE FRONTCOURT', sub='FIBA Art. 28')
-    item('caption', gfv, gsl - 0.1, text='CLOSELY GUARDED + HOLDING THE BALL: 5 SECONDS', sub='FIBA Art. 27')
-    item('caption', gsl, t1 + 0.1, text='THE SIDELINE AND THE CENTRE LINE TRAP WITH US')
+    item('caption', S(19), gfv - 0.1, text='8 SECONDS TO THE FRONTCOURT', sub='FIBA Art. 28')
+    item('caption', gfv, gsl - 0.1, text='CLOSELY GUARDED, HOLDING: 5 SECONDS', sub='FIBA Art. 27')
+    item('caption', gsl, t1 + 0.1, text='SIDELINE + CENTER LINE TRAP WITH US')
     t0, t1 = t1, chcut(5)
     clip('04-talk', t0, t1, 'trap', [(t0, mt['trap'] + 1.25), (t1, mt['lob'] - 0.12)], drift(C_TRAP, t0, t1, -7, 0.95),
          [trapz('O1', TR, mt['trap'], t0, t1)],
@@ -376,7 +377,7 @@ def build(words, voice, music=None):
     gsf = W(23, 'safety')
     clip('05-middle-line', t0, t1, 'behind', [(t0, mb['flash'] - 0.1), (gsf, mb['line'] + 0.1), (t1, mb['diagonal'] - 0.05)], drift(C_TRAPW, t0, t1, -6, 0.95),
          [trapz('O1', TR, mb['trap'], t0, t1), lanes('O1', [('O3', 'X3')], S(23), t1), lanes('O1', [('O5', 'X5')], gsf, t1)],
-         [pin('X3', 'TAKES THE CENTRE', S(23) + 0.3, t1, 'gold'), pin('X5', 'UP THE LINE', gsf, t1, 'gold')], maxv=0.6)
+         [pin('X3', 'TAKES THE CENTER', S(23) + 0.3, t1, 'gold'), pin('X5', 'UP THE LINE', gsf, t1, 'gold')], maxv=0.6)
     t0, t1 = t1, nxt(25)
     clip('05-diagonal', t0, t1, 'behind', [(t0, mb['diagonal'] - 0.1), (t1, mb['diagonal'] + 1.3)], drift(C_TRAPW, t0, t1, 6, 0.95),
          [trapz('O1', TR, mb['trap'], t0, t1), protect(S(24), t1, ('X2',)), lanes('O1', [('O2', 'X2')], W(24, 'diagonal') - 0.2, t1)],
@@ -402,7 +403,7 @@ def build(words, voice, music=None):
     t0, t1 = t1, nxt(30)
     clip('06-same', t0, t1, 'reverse', [(t0, mr['contain'] + 0.1), (t1, mr['contain'] + 1.3)], drift(C_REV, t0, t1, 6, 0.95),
          [links(t0 + 0.2, t1), ring('X3', S(29), t1, WHITE, 1.0), ring('X5', S(29) + 0.15, t1, WHITE, 1.0)], maxv=0.4)
-    item('caption', S(29), W(29, 'Same') - 0.1, text='THE MIDDLE AND THE SAFETY SLIDE WITH THE BALL')
+    item('caption', S(29), W(29, 'Same') - 0.1, text='MIDDLE + SAFETY SLIDE WITH THE BALL')
     item('caption', W(29, 'Same'), t1 + 0.1, text='SAME SHAPE · OTHER SIDE')
     t0, t1 = t1, chcut(7)
     clip('06-fast', t0, t1, 'reverse', [(t0, mr['p_across'] - 0.4), (t1, mr['eight'] + 0.4)], [key(t0, C_REV), key(t1, push(C_REV, 0.95), 'linear')],
@@ -414,7 +415,8 @@ def build(words, voice, music=None):
     cut['ch7'] = t0 = chcut(7)
     chapter(7, t0, 'The last line')
     t1 = nxt(33)
-    clip('07-last', t0, t1, 'longpick', [(t0, ml['inbound']), (t1, ml['lob'] - 0.25)], drift(C_DEEP, t0, t1, 6, 0.95),
+    clip('07-last', t0, t1, 'longpick', [(t0, ml['inbound']), (t1, ml['lob'] - 0.25)],
+         [key(t0, C_PRESS_IN), key(r3(t0 + 1.6), C_PRESS_IN)] + drift(C_DEEP, r3(t0 + 3.0), t1, 6, 0.95),   # V2 SYS-9: inbounder in frame first
          [ring('X5', S(32), t1, GOLD, 1.0, True), cov('X5', 'O5', W(32, 'deeper') - 0.2, t1, GOLD), protect(W(32, 'between'), t1)],
          [pin('X5', 'THE LAST LINE', S(32) + 0.3, t1, 'gold')], maxv=0.8)
     item('caption', W(32, 'deeper') - 0.1, t1 + 0.1, text='DEEPER THAN THE DEEPEST ATTACKER · BETWEEN BALL AND BASKET')
@@ -438,7 +440,7 @@ def build(words, voice, music=None):
     t1 = nxt(38)
     clip('08-over', t0, t1, 'broken', [(t0, mk_['p_line'] - 0.5), (t1, mk_['delay'] + 0.6)], drift(C_DEEP, t0, t1, 5, 0.95),
          passes('broken', mk_['p_line'] - 0.1, mk_['p_line'] + 0.1, t0, t1) + [CL(S(37), t1, WHITE)], [pin('O5', 'UNDER CONTROL', S(37) + 0.6, t1, 'white')], maxv=0.9)
-    item('caption', W(37, 'press'), t1 + 0.1, text='THE PRESS IS OVER')
+    item('caption', W(37, 'press'), t1 + 0.1, text='PRESS OVER')
     t0, t1 = t1, nxt(39)
     clip('08-call', t0, t1, 'broken', [(t0, mk_['delay'] + 0.6), (t1, mk_['p_top'] - 0.1)], drift(C_FRONT, t0, t1, -6, 0.95),
          [protect(W(38, 'Basket'), t1)],
@@ -450,7 +452,7 @@ def build(words, voice, music=None):
          passes('broken', mk_['p_top'] - 0.2, mk_['p_top'] + 0.1, t0, t1) + [route(p, mk_['p_top'], mk_['zone'], t0, t1, GOLD) for p in DEF] + [links(W(39, 'safety') - 0.2, t1)],
          [pin('X1', 'TOP', W(39, 'top'), t1, 'gold'), pin('X4', 'WING', W(39, 'wings'), t1, 'gold'), pin('X2', 'WING', W(39, 'wings') + 0.1, t1, 'gold'),
           pin('X3', 'HIGH POST', W(39, 'high'), t1, 'gold'), pin('X5', 'BASELINE', W(39, 'baseline'), t1, 'gold')], maxv=0.5)
-    item('caption', S(39), t1 + 0.1, text='THE SAME FIVE SLIDE INTO THE 1-3-1 ZONE', sub='E2AL-013')
+    item('caption', S(39), t1 + 0.1, text='THE SAME FIVE SLIDE INTO THE 1-3-1 ZONE', sub='The 1-3-1 Zone Defense')
     t0, t1 = t1, chcut(9)
     clip('08-system', t0, t1, 'broken', [(t0, mk_['zone'] + 0.6), (t1, mk_['contested'] + 0.4)], drift(C_FRONT, t0, t1, -6, 0.95),
          passes('broken', mk_['p_wing'] - 0.1, 99, t0, t1) + [links(t0 + 0.1, t1)], [pin('X4', 'CONTEST', W(40, 'match') - 0.3, t1, 'gold')], maxv=0.9)
@@ -464,13 +466,13 @@ def build(words, voice, music=None):
     MI = [(42, ('Get', 0), 'm_early', mx('m_early')['layup_in'] + 0.3, 'PRESSING BEFORE EVERYONE IS ORGANIZED · SAFETY NOT HOME', ['X5'],
            'align', 0.2, 'GET SET FIRST', ['X5', 'X1'], C_FULL, C_PRESS),
           (43, ('The', 3), 'm_middle', mx('m_middle')['shot_in'] + 0.3, 'MIDDLE OPEN · ONE PASS BREAKS THE PRESS', ['O3'],
-           'behind', mb['flash'] - 0.4, 'THE MIDDLE DEFENDER NEVER LEAVES IT', ['X3'], C_PRESS, C_TRAPW),
+           'behind', mb['flash'] - 0.4, 'NEVER LEAVE THE MIDDLE', ['X3'], C_PRESS, C_TRAPW),
           (44, ('Trap', 0), 'm_support', mx('m_support')['attack'] + 2.6, 'UNSUPPORTED TRAP · NOBODY COVERS THE SIDELINE PASS', ['O5'],
            'behind', mb['trap'] - 0.5, 'TRAP ONLY WHEN THE THREE BEHIND ARE READY', ['X3', 'X5', 'X2'], C_DEEP, C_TRAPW),
           (45, ('Stay', 0), 'm_safety', mx('m_safety')['layup_in'] + 0.3, 'SAFETY TOO HIGH · THE LONG PASS IS FREE', ['X5'],
            'longpick', ml['lob'] - 1.0, 'STAY DEEPER THAN THE DEEPEST ATTACKER', ['X5'], C_DEEP, C_DEEP),
           (46, ('Shift', 0), 'm_reverse', mx('m_reverse')['crossed'] + 0.5, 'SLOW REACTION TO REVERSAL · WEAK SIDE OPEN', ['O2'],
-           'reverse', mr['p_across'] - 0.3, 'SHIFT ON THE PASS', ['X1', 'X2', 'X4'], C_REV, C_REV),
+           'reverse', mr['p_across'] - 0.3, 'SHIFT ON PASSES', ['X1', 'X2', 'X4'], C_REV, C_REV),
           (47, ('Hands', 0), 'm_foul', mx('m_foul')['foul'] + 0.9, 'REACHING FROM BEHIND · FOUL', ['X1'],
            'trap', mt['trap'] - 0.5, 'HANDS UP · FEET FIRST', ['X1', 'X4'], C_TRAP, C_TRAP),
           (48, ('Sprint', 0), 'm_recover', mx('m_recover')['layup_in'] + 0.3, 'PRESS BROKEN · EVERYONE JOGS · LAYUP', ['O1'],
@@ -506,7 +508,7 @@ def build(words, voice, music=None):
     chapter(10, t0, 'Game speed · then the replay')
     t1 = nxt(50)
     clip('10-card', t0, t1, 'align', [(t0, 0.0), (t1, 0.8)], drift(C_PRESS, t0, t1, -5, 0.97), [links(t0 + 0.3, t1)], maxv=0.4)
-    FOLLOW = {'trap': [(0.0, C_PRESS), (mt['steer'] + 1.0, C_TRAPW)],
+    FOLLOW = {'trap': [(0.0, C_PRESS_IN), (mt['inbound'] + 0.8, C_PRESS_IN), (mt['steer'] + 1.0, C_TRAPW)],   # V2 SYS-9
               'reverse': [(0.0, C_PRESS), (mr['p_back'], C_REV)],
               'broken': [(0.0, C_PRESS), (mk_['p_line'] + 0.2, C_DEEP), (mk_['p_top'], C_FRONT)]}
     SIT = [(50, 'trap', 0.3, mt['run'] + 0.6), (52, 'reverse', 0.3, mr['eight'] + 0.9), (54, 'broken', 1.0, mk_['rim'] + 0.3)]
@@ -542,7 +544,7 @@ def build(words, voice, music=None):
          passes('reverse', 0, 99, a, b) + [prev(['X1', 'X2', 'X4'], mr['p_across'], mr['contain'], gsh, gco)],
          [pin('X1', 'SPRINTS ACROSS', gsh, gco - 0.1, 'gold'), pin('X1', 'CONTAIN', gco, gei - 0.1, 'gold'), pin('X2', 'IN FRONT', gco + 0.2, gei - 0.1, 'gold'),
           pin('O2', '8 SECONDS', gei, b, 'red')], maxv=1.0)
-    item('caption', gei, b + 0.1, text='8-SECOND VIOLATION · DEFENSE’S BALL', sub='FIBA Art. 28')
+    item('caption', gei, b + 0.1, text='8-SECOND VIOLATION')
     item('badge', a, b, text='TACTICAL REPLAY')
     # replay 3: press broken, delay, back into the zone, contested shot
     a, b = nxt(55), nxt(56)
@@ -587,6 +589,24 @@ def build(words, voice, music=None):
     item('bug', S(0) + 1.8, cut['outro'])
     item('progress', S(0) + 1.4, cut['outro'], marks=[r3(c) for c in chs[1:]], end=r3(cut['outro']))
 
+    # SYS-7 (13 Dec 2026, owner QA; same rule as E2AL-017 V2; applied in E2AL-045 V2): reading time. A caption needs words / 3.3 + 0.6 s; a short one
+    # keeps its 'from' (voice anchor) and is held longer, up to the next caption. Whatever still cannot be read is reported.
+    caps = sorted([o for o in learn if o['type'] == 'caption'], key=lambda o: o['from'])
+    for c, nx in zip(caps, caps[1:] + [None]):
+        need = len((c['text'] + ' ' + c.get('sub', '')).split()) / 3.3 + 0.6
+        if c['to'] - c['from'] < need - 1e-3:
+            c['to'] = r3(min(c['from'] + need, nx['from'] if nx else c['from'] + need))
+            if c['to'] - c['from'] < need - 0.05:
+                print(f"SYS-7 short caption {c['from']:.2f} {c['to'] - c['from']:.2f}s < {need:.2f}s: {c['text']}", file=sys.stderr)
+    pts = sorted([o for o in learn if o['type'] == 'point'], key=lambda o: o['from'])
+    for c, nx in zip(pts, pts[1:] + [None]):
+        need = max(it['at'] + len(it['text'].split()) / 3.3 + 0.6 for it in c['items'])
+        if c['to'] < need - 1e-3:
+            nxc = min([o['from'] + 0.2 for o in learn if o['type'] in ('chapter', 'diagram', 'summary', 'outro') and o['from'] > c['from']] or [need])
+            c['to'] = r3(max(c['to'], min(need, nx['from'] if nx else need, nxc)))
+            if c['to'] < need - 0.05:
+                print(f"SYS-7 short point panel {c['from']:.2f} '{c['heading']}': last item {c['to'] - max(i['at'] for i in c['items']):.2f}s", file=sys.stderr)
+
     ep = {'id': 'e2al-045-131-three-quarter-press', 'title': 'E2A LEARN 045 - The 1-3-1 Three-Quarter Court Press', 'fps': 30, 'voice': voice,
           'tail': r3(END - words[-1]['end']), 'autoSfx': False, 'pinV2': True, 'env': 'cinema', 'athleteRenderer': 'v33',
           'words': [{'text': w['text'], 'start': w['start'], 'end': w['end']} for w in words], 'noSubtitles': True,
@@ -608,6 +628,14 @@ if __name__ == '__main__':
     ap.add_argument('--meta')
     a = ap.parse_args()
     props, meta = build(json.load(open(a.words)), a.voice, a.music)
+    # SYS-3 (13 Dec 2026): a caption never covers the ball or the ball carrier (bottom strip -> top, else fail)
+    sys.path.insert(0, os.path.join(T, 'learn', 'tools'))
+    from caption_cover import place_captions  # noqa: E402
+    left = place_captions(props)
+    assert not left, ('SYS-3: captions cover the action at the bottom and at the top: reframe', left)
+    tops = [round(c['from'], 2) for c in props['learn'] if c.get('pos') == 'top']
+    if tops:
+        print('SYS-3 captions moved to the top at', tops, file=sys.stderr)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     json.dump(props, open(a.out, 'w'))
     if a.meta:

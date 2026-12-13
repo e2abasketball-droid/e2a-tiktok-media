@@ -33,7 +33,7 @@
  },
  "e2al45-behind": {
   "title": "E2AL-045 ch5: behind the trap: flash middle (X3), up the line (X5), diagonal (X2); the pass back is free",
-  "duration": 11.854,
+  "duration": 11.626,
   "marks": {
    "start": 0.0,
    "inbound": 1.0,
@@ -47,9 +47,9 @@
    "line": 6.479,
    "diagonal": 6.779,
    "p_back": 8.879,
-   "p_back_c": 10.054,
-   "free": 10.054,
-   "end": 11.854
+   "p_back_c": 9.826,
+   "free": 9.826,
+   "end": 11.626
   }
  },
  "e2al45-reverse": {
@@ -77,7 +77,7 @@
  },
  "e2al45-longpick": {
   "title": "E2AL-045 ch7: steer, long diagonal lob to the deep man: the safety reads the eyes and picks it off",
-  "duration": 10.953,
+  "duration": 10.652,
   "marks": {
    "start": 0.0,
    "inbound": 1.0,
@@ -88,9 +88,9 @@
    "lob": 4.805,
    "steal": 4.805,
    "p_long": 4.805,
-   "p_long_c": 6.155,
-   "run": 6.555,
-   "end": 10.953
+   "p_long_c": 5.854,
+   "run": 6.254,
+   "end": 10.652
   }
  },
  "e2al45-broken": {
@@ -124,7 +124,7 @@
  },
  "e2al45-m_early": {
   "title": "E2AL-045 ch9 #1: pressing before everybody is organized: the safety is not home, long pass, layup",
-  "duration": 9.92,
+  "duration": 13.388,
   "marks": {
    "start": 0.0,
    "inbound": 1.0,
@@ -132,11 +132,11 @@
    "catch": 1.695,
    "pickup": 1.995,
    "p_long": 2.695,
-   "p_long_c": 4.824,
-   "layup": 8.32,
-   "layup_in": 8.72,
-   "gather": 7.722,
-   "end": 9.92
+   "p_long_c": 3.89,
+   "layup": 11.788,
+   "layup_in": 12.188,
+   "gather": 11.19,
+   "end": 13.388
   },
   "mistake": "press-not-organized"
  },
@@ -184,7 +184,7 @@
  },
  "e2al45-m_safety": {
   "title": "E2AL-045 ch7 + ch9 #4: the safety plays too high: one pass over his head, layup",
-  "duration": 11.479,
+  "duration": 10.874,
   "marks": {
    "start": 0.0,
    "inbound": 1.0,
@@ -193,11 +193,11 @@
    "pickup": 1.995,
    "steer": 2.245,
    "p_long": 4.805,
-   "p_long_c": 6.605,
-   "layup": 9.879,
-   "layup_in": 10.279,
-   "gather": 9.281,
-   "end": 11.479
+   "p_long_c": 6.0,
+   "layup": 9.274,
+   "layup_in": 9.674,
+   "gather": 8.676,
+   "end": 10.874
   },
   "mistake": "safety-too-high"
  },

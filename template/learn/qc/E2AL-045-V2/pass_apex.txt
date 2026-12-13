@@ -1,0 +1,8 @@
+ok   [e2al45-broken] O1→O5 overhead 6.979-7.529: apex 1.99 m at 7.19s
+ok   [e2al45-longpick] O1→X5 overhead 4.805-5.854: apex 2.96 m at 5.29s
+ok   [e2al45-m_early] O1→O5 overhead 2.695-3.89: apex 3.34 m at 3.26s
+ok   [e2al45-m_recover] O1→O5 overhead 6.979-7.529: apex 1.99 m at 7.19s
+ok   [e2al45-m_safety] O1→O5 overhead 4.805-6: apex 3.38 m at 5.37s
+ok   [e2al45-m_support] O1→O5 overhead 6.979-7.529: apex 1.99 m at 7.19s
+ok   [e2al45-trap] O1→X3 overhead 7.529-8.029: apex 1.89 m at 7.67s
+30 passes, max apex 3.38 m, 0 above 4 m

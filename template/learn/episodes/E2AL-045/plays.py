@@ -232,7 +232,7 @@ def longpick():
     p.mark('lob', tl)
     p.move('X5', r3(tl - 0.05), [(-0.4, 9.2)], 'run', tag='reads the eyes')
     p.mark('steal', tl)
-    s = p.steal('O1', 'X5', tl, style='overhead', fl=1.35, arc=4.4, mark='p_long')
+    s = p.steal('O1', 'X5', tl, style='overhead', fl=1.35, arc=3.6, mark='p_long')
     p.act('X5', {'type': 'catchReady', 'face': 'O1', 'from': r3(tl + 0.3), 'to': r3(s + 0.04)})
     drib(p, 'X5', r3(s + 0.4), r3(s + 2.2), [(-0.8, 12.8), (-1.2, 16.4)], kind='run', mark='run')
     p.move('X2', r3(s + 0.1), [(0.3, 10.2), (-0.2, 6.6)], 'run', tag='takes the basket')
@@ -287,17 +287,17 @@ def m_early():
     """the defence is still getting back when the ball is inbounded: X5 is not home, long pass, layup"""
     late = {'X5': (0.8, 21.4), 'X2': (-3.4, 21.0), 'X4': (3.0, 21.6), 'X3': (1.6, 22.6), 'X1': (0.6, 24.6)}
     p = new('m_early', 'ch9 #1: pressing before everybody is organized: the safety is not home, long pass, layup', deff=late)
-    p.move('X5', 0.6, [(0.4, 13.2)], 'run', tag='still getting back')
+    p.move('X5', 0.6, [(0.5, 14.2)], 'run', tag='still getting back')   # V2: O5 now catches at y 9.8
     p.move('X2', 0.2, [(-4.6, 17.2)], 'run')
     p.move('X4', 0.2, [(4.6, 17.4)], 'run')
     p.move('X3', 0.3, [(1.9, 16.8)], 'run')
     p.move('X1', 0.25, [(0.8, 21.6)], 'run')
-    p.move('O5', 0.2, [(-2.6, 5.0)], 'run', tag='runs deep')
+    p.move('O5', 0.2, [(-2.2, 9.8)], 'run', tag='runs deep')   # V2: catch at y 9.8 so the capped lob (apex <= 4 m) stays <= 14 m/s
     rel, c = catch(p, t0=0.2, press=False)
     tl = r3(c + 0.6)
-    c2 = p.lob('O1', 'O5', tl, arc=4.2, mark='p_long', speed=11.0)
+    c2 = p.lob('O1', 'O5', tl, arc=4.0, mark='p_long', speed=11.0)
     p.claim(type='open', player='O5', at='p_long_c', min=2.5, says='the safety is not home')
-    p.move('X5', r3(tl + 0.3), [(-0.6, 8.4)], 'run', tag='too late')
+    p.move('X5', r3(tl + 0.75), [(-0.6, 8.4)], 'run', tag='too late')   # V2: the capped lob is 0.9 s shorter: X5 turns as it arrives
     p.layup('O5', c2, finish=(-0.5, 1.4), v_gather=1.9)
     return reg(p, 'press-not-organized')
 
@@ -359,7 +359,7 @@ def m_safety():
     p.move('X5', r3(d0 + 0.3), [(1.6, 13.4)], 'adjust', tag='too high')
     p.move('O5', r3(c + 0.4), [(-2.0, 10.4), (-0.6, 5.2)], 'cut', tag='behind the safety')
     tl = r3(e + 0.1)
-    c2 = p.lob('O1', 'O5', tl, arc=4.4, mark='p_long', speed=10.0)
+    c2 = p.lob('O1', 'O5', tl, arc=4.0, mark='p_long', speed=10.0)
     p.claim(type='open', player='O5', at='p_long_c', min=3.0, says='nobody behind the safety')
     p.move('X5', r3(tl + 0.15), [(0.2, 6.2)], 'run', tag='turns and chases')
     p.layup('O5', c2, finish=(-0.4, 1.4), v_gather=1.8)
