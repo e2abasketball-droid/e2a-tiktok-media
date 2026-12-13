@@ -158,9 +158,12 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('--opening', default='B', choices=['A', 'B', 'C'])
     ap.add_argument('--until', type=float)
+    ap.add_argument('--public', action='store_true', help='owner-ordered publication copy: no internal-preview tag')
     ap.add_argument('--out', required=True)
     a = ap.parse_args()
     p = build(a.opening)
+    if a.public:
+        p.pop('previewTag', None)
     if a.until:
         p['duration'] = a.until
     json.dump(p, open(a.out, 'w'), indent=1)
