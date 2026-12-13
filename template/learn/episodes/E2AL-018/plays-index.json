@@ -209,7 +209,7 @@
  },
  "e2al18-basket-bad": {
   "title": "Mistake: forgetting the basket",
-  "duration": 11.44,
+  "duration": 11.04,
   "marks": {
    "start": 0.0,
    "inbound": 1.0,
@@ -220,11 +220,11 @@
    "trap": 4.655,
    "stop": 4.605,
    "long": 5.655,
-   "long_c": 7.186,
-   "layup": 9.423,
-   "layup_in": 9.823,
-   "gather": 8.825,
-   "end": 11.44
+   "long_c": 6.948,
+   "layup": 9.033,
+   "layup_in": 9.433,
+   "gather": 8.435,
+   "end": 11.04
   },
   "flags": {
    "mistake": "safety-jumps"

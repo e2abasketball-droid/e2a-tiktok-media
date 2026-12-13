@@ -130,7 +130,9 @@ export const PinLabel: React.FC<{x: number; y: number; text: string; age: number
 };
 
 /** freeze treatment: thin gold corner brackets and a small "PAUSE" tag, no flash */
-export const FreezeFrame: React.FC<{age: number; dur: number; label?: string}> = ({age, dur, label = 'FREEZE'}) => {
+// tone 'navy' / labelTop (2026-12-13 E2AL-005 V4 opt-in, audit S-CONTRAST): the tag on a navy 90 % plate with white text and a
+// gold edge (the gold plate read 1.4:1 against the light floor), placed at labelTop px (clear of the E2A Learn badge)
+export const FreezeFrame: React.FC<{age: number; dur: number; label?: string; tone?: 'navy'; labelTop?: number}> = ({age, dur, label = 'FREEZE', tone, labelTop}) => {
   const a = inOut(age, dur, 0.15, 0.15);
   const L = 70;
   // 2026-12-03 (FBCV V4 edu): a non-portrait frame puts the brackets in its own corners; portrait unchanged
@@ -145,7 +147,7 @@ export const FreezeFrame: React.FC<{age: number; dur: number; label?: string}> =
       {corner({left: 40, bottom: BOT, borderLeftWidth: 5, borderBottomWidth: 5})}
       {corner({right: 40, bottom: BOT, borderRightWidth: 5, borderBottomWidth: 5})}
       {/* label '' (2026-11-24 V3 opt-in): corners only, no tag */}
-      {label ? <div data-qc="freeze" style={{position: 'absolute', right: 60, top: TOP + 18, fontFamily: BODY, fontWeight: 900, fontSize: 26, letterSpacing: 5, color: NAVY, background: GOLD, padding: '4px 12px', borderRadius: 6, opacity: a}}>❚❚ {label}</div> : null}
+      {label ? <div data-qc="freeze" style={{position: 'absolute', right: 60, top: labelTop ?? TOP + 18, fontFamily: BODY, fontWeight: 900, fontSize: 26, letterSpacing: 5, color: tone === 'navy' ? '#FFFFFF' : NAVY, background: tone === 'navy' ? 'rgba(11,28,61,0.9)' : GOLD, border: tone === 'navy' ? `2px solid ${GOLD}` : undefined, padding: '4px 12px', borderRadius: 6, opacity: a}}>❚❚ {label}</div> : null}
     </>
   );
 };

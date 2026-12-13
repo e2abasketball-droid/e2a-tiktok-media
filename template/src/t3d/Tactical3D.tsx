@@ -16,7 +16,7 @@ import type {PlayWithActions} from './rig.ts';
 import {Scene3D} from './Scene';
 import type {AthleteRenderer} from './realism-v3/index.ts';
 import type {FaceCfg} from './Scene';
-import {choosePin, placePin} from './pinPlace';
+import {choosePin, pinSide, placePin} from './pinPlace';
 import {FocusVignette, FreezeFrame, KineticTitle, Logo, OfferCounter, PinLabel, PremiumSubtitles, RewindTag, Stamp, StepBadge, StepCounter, TacticalHUD, sceneFx} from './screen3d';
 import {Flash} from '../pro/fx';
 import {ClockDuel, Count3, FoulTrack, LeagueTag, VsTitle} from './leagues';
@@ -32,7 +32,7 @@ import {T as BT} from './brandTheme';
 
 type Word = {text: string; start: number; end: number};
 type Timed = {from: Anchor; to?: Anchor};
-type ScreenItem = Timed & ({type: 'title'; lines: string[]; y?: number; size?: number; gold?: number[]; /** 2026-12-08 z131x opt-in: colour of the `gold` lines (red = pressure, green = opportunity) */ accent?: string; sub?: string; reveal?: 'mask' | 'block'; hold?: number; noOut?: boolean} | {type: 'stamp'; text: string; y?: number; tone?: 'gold' | 'white'; badge?: string; /** fully on from its first frame (hook frame 0: no fade-in) */ instant?: boolean} | {type: 'pin'; player: string; text: string; tone?: 'gold' | 'red' | 'white' | 'tag' | 'tagRed'; dy?: number; z?: number; size?: number} | {type: 'freeze'; label?: string} | {type: 'rewind'} | {type: 'logo'; big?: boolean; y?: number; width?: number} | {type: 'grade'} | {type: 'scrim'; opacity?: number} | {type: 'step'; n: number; text: string; y?: number} | {type: 'counter'; steps: Anchor[]; total?: number; y?: number; base?: number} | {type: 'stepCount'; player: string; labels: string[]; y?: number; gatherLabel?: boolean} | {type: 'advCount'; players: string[]; nA: number; nD: number; sub?: string; dx?: number; dy?: number; size?: number}
+type ScreenItem = Timed & ({type: 'title'; lines: string[]; y?: number; size?: number; gold?: number[]; /** 2026-12-08 z131x opt-in: colour of the `gold` lines (red = pressure, green = opportunity) */ accent?: string; sub?: string; reveal?: 'mask' | 'block'; hold?: number; noOut?: boolean} | {type: 'stamp'; text: string; y?: number; tone?: 'gold' | 'white'; badge?: string; /** fully on from its first frame (hook frame 0: no fade-in) */ instant?: boolean} | {type: 'pin'; player: string; text: string; tone?: 'gold' | 'red' | 'white' | 'tag' | 'tagRed'; dy?: number; z?: number; size?: number; /** opt-in side lock: +1 right / -1 left of the player */ side?: number} | {type: 'freeze'; label?: string; /** 2026-12-13 opt-in (E2AL-005 V4): navy plate + white text, tag top in px */ tone?: 'navy'; labelTop?: number} | {type: 'rewind'} | {type: 'logo'; big?: boolean; y?: number; width?: number} | {type: 'grade'} | {type: 'scrim'; opacity?: number} | {type: 'step'; n: number; text: string; y?: number} | {type: 'counter'; steps: Anchor[]; total?: number; y?: number; base?: number} | {type: 'stepCount'; player: string; labels: string[]; y?: number; gatherLabel?: boolean} | {type: 'advCount'; players: string[]; nA: number; nD: number; sub?: string; dx?: number; dy?: number; size?: number}
   /** 2026-11-19 (Spain PnR 2.0): frame dims around one player; small read chip; punch-in / whip on the 3D layer; flash */
   | {type: 'focus'; player: string; r?: number; strength?: number; z?: number} | {type: 'hud'; tag: string; text: string; y?: number}
   /** 2026-11-28 (Shuffle Cut V2, opt-in): selective depth of field: a soft blur of the 3D layer above and below a focus
@@ -139,6 +139,8 @@ export type Episode3 = {
   autoSfx?: boolean | {bounce?: number; catch?: number; squeak?: number; swish?: number; land?: number; rim?: number; players?: string[]};
   /** V2 pins: anchored to the posed head, flipped below the feet when they would cover another player */
   pinV2?: boolean;
+  /** opt-in (E2AL-018 V2): a pin keeps one side of its player for its whole life (no one-frame side flip) */
+  pinSideLock?: boolean;
   /** arena room tone under everything (looped) */
   ambience?: {src: string; volume?: number};
   /** stylised character heads with faces (expressions keyed per play in play.expr) */
@@ -431,8 +433,11 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
                 const p2 = remapAt(rm, l);
                 return {pt: p2, proj: projector(camera3At(play, shot.camera.map((k) => ({...k, at: toLocal(k.at)})), l, p2), W, H)};
               });
-              const pick = choosePin(play, s.player, samples, s.text, s.size ?? 40, s.dy, s.z);
-              const q = placePin(play, s.player, pt, proj, s.text, s.size ?? 40, s.dy, s.z, pick);
+              // opt-in (E2AL-018 V2 audit V-PIN-JUMP): pin.side (+1 right / -1 left) or props pinSideLock = one side of the
+              // player for the whole pin (no one-frame flip when the player crosses the screen middle)
+              const side = s.side ?? (ep.pinSideLock ? pinSide(play, s.player, samples) : undefined);
+              const pick = choosePin(play, s.player, samples, s.text, s.size ?? 40, s.dy, s.z, side);
+              const q = placePin(play, s.player, pt, proj, s.text, s.size ?? 40, s.dy, s.z, pick, side);
               return <PinLabel key={i} x={q.x} y={q.y} text={s.text} age={s.age} dur={s.dur} tone={s.tone} dy={q.dy} dx={q.dx} size={s.size} />;
             }
             const p = posAt(play.tracks[s.player], Math.max(0, Math.min(play.duration, pt))) as V2;
@@ -462,7 +467,7 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
             );
           }
           case 'freeze':
-            return <FreezeFrame key={i} age={s.age} dur={s.dur} label={s.label} />;
+            return <FreezeFrame key={i} age={s.age} dur={s.dur} label={s.label} tone={s.tone} labelTop={s.labelTop} />;
           case 'rewind':
             return <RewindTag key={i} age={s.age} dur={s.dur} label={(s as {label?: string}).label} />;
           case 'scrim':

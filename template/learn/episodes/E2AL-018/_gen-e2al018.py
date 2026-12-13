@@ -254,7 +254,7 @@ def build(words, voice, music=None):
     t1 = r3(S(10) - 0.2)
     clip('03-pickup', t0, t1, 'trap', [(t0, 0.0), (S(9) + 1.2, 0.0001), (t1, 1.0)], [key(t0, CAM_FULL), key(t1, CAM_FULL)],
          std('trap', t0, t1) + links(W(9, 'pick'), t1), maxv=0.6)
-    item('caption', W(9, 'pick'), t1, text='ALL FIVE PICK UP THEIR MEN · FULL COURT')
+    item('caption', r3(t0 + 2.45), t1, text='FIVE PICK UP · FULL COURT')   # V2 S-READ: 5 words from the chapter card end (>= 5/3.3 + 0.6 s)
     t0, t1 = t1, r3(S(11) - 0.2)
     clip('03-catch', t0, t1, 'trap', [(t0, 0.6), (W(10, 'catch'), MT['catch']), (t1, MT['catch'] + 0.4)], [key(t0, CAM_CATCHZ), key(t1, CAM_CATCHZ)],
          std('trap', t0, t1) + passes('trap', 0, 2) + [ring('X1', t0, t1, GOLD, 1.0), space(4.0, 24.5, W(10, 'catch'), t1, 1.0, 1.2, 0, GOLD),
@@ -280,7 +280,7 @@ def build(words, voice, music=None):
     t1 = r3(S(14) - 0.2)
     clip('04-push', t0, t1, 'trap', [(t0, MT['catch'] + 0.2), (S(13) + 1.0, MT['push']), (t1, TJ - 0.2)], [key(t0, CAM_ACT), key(t1, CAM_ACT)],
          std('trap', t0, t1) + [ring('X1', S(13), t1, GOLD, 1.0, True), route('O1', MT['push'], TS, W(13, 'pushes'), t1, GOLD, True)],
-         [pin('X1', 'MIDDLE SHOULDER · PUSH', W(13, 'middle'), t1, 'gold')], maxv=0.5)
+         [pin('X1', 'MIDDLE SHOULDER · PUSH', W(13, 'middle'), t1, 'tag')], maxv=0.5)   # V2 S-CONTRAST: navy tag (the gold plate read 1.29:1 on the floor)
     t0, t1 = t1, r3(S(15) - 0.2)
     clip('04-feet', t0, t1, 'turn', [(t0, MU['push']), (t1, MU['jump'] - 0.1)], [key(t0, CAM_ACT_P), key(t1, CAM_ACT_P)],
          std('turn', t0, t1) + [ring('X1', t0, t1, GOLD, 1.0)], maxv=0.9)
@@ -292,7 +292,7 @@ def build(words, voice, music=None):
     clip('04-into', t0, t1, 'trap', [(t0, MT['push'] + 0.2), (t1, TJ + 0.1)], [key(t0, CAM_ACT), key(t1, CAM_ACT)],
          std('trap', t0, t1) + [ring('X2', t0, t1, GOLD, 1.0, True), route('O1', MT['push'], TS, t0, t1, GOLD, True)],
          [pin('X2', 'D2 WAITS', t0 + 0.3, t1, 'gold')], maxv=0.5)
-    item('caption', W(15, 'step'), t1, text='EVERY HARD DRIBBLE IS A STEP INTO THE TRAP')
+    item('caption', r3(S(15) + 0.1), t1, text='EVERY HARD DRIBBLE IS A STEP INTO THE TRAP')   # V2 S-READ: on with the line (9 words, >= 3.33 s)
     t0, t1 = t1, r3(S(17) - 0.6)
     clip('04-ready', t0, t1, 'turn', [(t0, MU['cross'] - 0.3), (t1, MU['jump'] + 0.2)], [key(t0, CAM_TRAPZ), key(t1, CAM_TRAPZ)],
          std('turn', t0, t1) + [ring('O1', t0, W(16, 'jumper'), WHITE, 1.0), ring('X2', W(16, 'jumper'), t1, GOLD, 1.0, True)],
@@ -505,7 +505,7 @@ def build(words, voice, music=None):
     item('progress', S(0) + 1.4, cut['outro'], marks=[r3(c) for c in chs[1:]], end=r3(cut['outro']))
 
     ep = {'id': 'e2al-018-run-and-jump', 'title': 'E2A LEARN 018 - The Run and Jump Press', 'fps': 30, 'voice': voice,
-          'tail': r3(END - words[-1]['end']), 'autoSfx': False, 'pinV2': True, 'env': 'cinema', 'athleteRenderer': 'v33',
+          'tail': r3(END - words[-1]['end']), 'autoSfx': False, 'pinV2': True, 'pinSideLock': True, 'env': 'cinema', 'athleteRenderer': 'v33',
           'words': [{'text': w['text'], 'start': w['start'], 'end': w['end']} for w in words], 'noSubtitles': True,
           'shots': shots, 'plays': PL}
     if music:

@@ -23,6 +23,7 @@ RIM_ATT = (0.0, 1.575)          # the basket the offense attacks (and the defens
 RIM_FAR = (0.0, 26.425)         # the basket the defense attacks (the offense just conceded there)
 FT_FAR = 22.2                   # free-throw line of the far (backcourt) half
 THROW_IN_LINE = 8.325           # FIBA throw-in line, frontcourt (from the attacked endline)
+LOB_ZCAP, LOB_ZMEAN = 4.5, 1.75 # SYS-2: highest allowed pass apex (m) / assumed mean release-catch height for the cap
 
 # full-court reference spots (coach frame). *_BC = offense backcourt, *_FC = frontcourt
 SPOTS_FC = {
@@ -102,7 +103,13 @@ class FCPlay(Play):
         import math as _m
         pa, pb = self.pos(a, t0), self.pos(b, t0 + 0.9)
         d = _m.hypot(pa[0] - pb[0], pa[1] - pb[1])
-        c = self.pass_(a, b, t0, style='overhead', arc=arc, fl=r3(max(0.6, 0.2 + d / speed)), lead=lead, mark=mark)
+        fl = max(0.6, 0.2 + d / speed)
+        # SYS-2 (2026-12-13, E2AL-005 V4 audit: 7.4 m long pass): the v33 ball flies a GRAVITY arc, apex ~ mean(z0, z1)
+        # + g fl^2 / 8, so a long slow lob went far too high. Cap the flight so the apex stays <= z_cap = min(arc, LOB_ZCAP)
+        # (z_mean 1.75 m, measured release/catch mean ~1.6 m; checked by learn/tools/pass_apex_audit.mts) -> long passes become fast baseball passes
+        z_cap = min(arc, LOB_ZCAP)
+        fl = min(fl, _m.sqrt(8 * max(0.2, z_cap - LOB_ZMEAN) / 9.81))
+        c = self.pass_(a, b, t0, style='overhead', arc=z_cap, fl=r3(max(0.6, fl)), lead=lead, mark=mark)
         if over_trap:
             self.ball[-1]['overTrap'] = list(over_trap)
         return c

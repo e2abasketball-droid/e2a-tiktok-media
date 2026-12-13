@@ -261,7 +261,7 @@ p.task('X5', tg + 0.1, (4.2, 15.6), 'run', tag='jumps too (wrong)')
 p.move('O4', d - 0.4, [(3.0, 23.4)], 'jog')
 p.move('O5', d + 0.1, [(0.6, 4.6)], 'cut', tag='behind everybody')
 p.mark('stop', d)
-cl = p.lob('O1', 'O5', d + 1.05, arc=4.6, over_trap=['X1', 'X2'], mark='long', speed=11.0)
+cl = p.lob('O1', 'O5', d + 1.05, arc=3.8, over_trap=['X1', 'X2'], mark='long', speed=11.0)  # V2 (C-018-1): arc 4.6 -> 3.8; fullcourt.lob SYS-2 flight cap
 p.task('X5', cl - 0.4, (1.6, 6.0), 'sprint', tag='too late')
 p.layup('O5', cl)
 reg(p, end=r3(p.marks['layup_in'] + 1.0))
