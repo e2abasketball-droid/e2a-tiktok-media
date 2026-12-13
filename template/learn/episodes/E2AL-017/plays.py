@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """E2A LEARN 017 - THE READ AND REACT OFFENSE: every play of the lesson (game speed; the edit remaps time).
 
-Built on the reusable spacing kit learn/lib/spacing.py (five-out alignment + rule-based man-to-man defence) on
+Built on the reusable spacing kit learn/lib/spacing.py (five-out alignment + rule-based man-to-man defense) on
 mankit / playkit; every play goes through playkit.ball_rules() on write (secure catches, dribble hands and crossovers,
-no carry, clear lanes). Coach frame: sx metres to the RIGHT of the basket line seen from half court, y from the baseline.
+no carry, clear lanes). Coach frame: sx meters to the RIGHT of the basket line seen from half court, y from the baseline.
 
 Five-out start: O1 top (ball), O2 right wing, O3 left wing, O4 right corner, O5 left corner. Xn guards On.
-Reads taught (each one is an answer to what the defence does, never a fixed move):
+Reads taught (each one is an answer to what the defense does, never a fixed move):
   bd      the wing is denied        -> one step up, backdoor cut, bounce pass, layup
   gng     the passer's defender relaxes after the pass -> cut in front (give and go), return pass, layup
   fill    the passer's defender jumps to the ball      -> cut through, fill the empty spots, reverse the ball
@@ -44,7 +44,7 @@ def M(pt, s):
 
 
 def new(pid, title, off=None, ball='O1', dset=None, roles=None):
-    """five-out (or a moved copy) with the rule defence; corner defenders a step closer; dset overrides defenders"""
+    """five-out (or a moved copy) with the rule defense; corner defenders a step closer; dset overrides defenders"""
     al = {'name': 'five-out', 'ball': ball, 'off': dict(FIVE_OUT['off'], **(off or {}))}
     p = SPlay(pid, title, al, roles=dict(ROLES, **(roles or {})))
     o = al['off']
@@ -84,7 +84,7 @@ def backdoor(pid, title, variant='good'):
         p.lmove('X2', 0.4, [(0.3, 3.4)], 'run', tag='sinks with him')
         c = p.pass_('O3', 'O1', 0.85, mark='p_rev')
         p.settle(0.85, (0.35, 8.95), only=['X1', 'X3', 'X4', 'X5'])
-        p.lmove('O2', p.m['O2'].t + 0.3, [(2.5, 1.15)], 'jog', tag='nowhere to go')
+        p.lmove('O2', p.m['O2'].t + 0.3, [(3.0, 1.2)], 'jog', tag='nowhere to go: clears to the short corner (SYS-1)')
         p.hold_to(c + 2.0)
         p.mark('late', c + 0.3)
         p.lmove('X2', p.m['X2'].t + 0.2, [(1.7, 3.1)], 'adjust', tag='between ball and cutter')

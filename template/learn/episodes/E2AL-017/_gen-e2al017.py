@@ -3,7 +3,7 @@
 30 fps) = Tactical3D + the reusable E2A Learn graphic layer (src/learn/E2ALearn.tsx). Built on the E2AL-004 / E2AL-007 edit system.
 
 Audio-first: every cut, freeze, slow motion and graphic is anchored to the fitted narration words (e2al017.fit.words.json,
-produced by _voice.py from the ONE Nathaniel take). Plays: plays.py (learn/lib/spacing.py five-out + rule-based man-to-man defence).
+produced by _voice.py from the ONE Nathaniel take). Plays: plays.py (learn/lib/spacing.py five-out + rule-based man-to-man defense).
 
   python3 learn/episodes/E2AL-017/_gen-e2al017.py --voice e2al017/mix.final.wav --out /tmp/e2al17/props.json [--meta M.json]
 """
@@ -213,7 +213,7 @@ def build(words, voice, music=None):
     item('point', S(0), t1 + 0.2, heading='This lesson', items=[
         {'text': 'No play predicts every defense', 'at': r3(W(0, 'No') - 0.05), 'tone': 'white'},
         {'text': 'Read the defense', 'at': r3(W(0, 'read', 1) - 0.05)},
-        {'text': 'React together', 'at': r3(W(0, 'react', 1) - 0.05)}])
+        {'text': 'React together', 'at': r3(W(0, 'react', 1) - 0.25)}])
 
     # =========================================================================================== CH1 INTRODUCTION
     t0 = cut['ch1']
@@ -226,7 +226,7 @@ def build(words, voice, music=None):
     t0, t1 = B(2), B(3)
     clip('01-gives', t0, t1, 'game', [(t0, g['help'] + 0.5), (W(2, 'sees') - 0.2, g['p_kick_c'] + 0.2), (t1 - 0.3, g['shot_in'])], [key(t0, CAM_L), key(t1, CAM_L)],
          markers(t0, t1) + [ring('X5', S(2), W(2, 'sees'), RED, 1.0, True), ring('O1', W(2, 'sees'), t1, GOLD, 1.0, True)] + passes('game', 8, 99, t0, t1))
-    item('caption', S(2), W(2, 'A') - 0.1, text='THE DEFENSE ALWAYS GIVES YOU SOMETHING')
+    item('caption', S(2), W(2, 'A') - 0.1, text='THE DEFENSE ALWAYS GIVES SOMETHING')
     item('caption', W(2, 'A'), t1, text='SEE IT FIRST · TAKE IT')
     t0 = B(3)
     cut['ch2'] = CH(4)
@@ -235,8 +235,7 @@ def build(words, voice, music=None):
        markers(t0, t1) + [ring(p, W(3, 'five-out') - 0.1, t1, GOLD, 0.95) for p in OFF], sid='01-plan')
     item('point', t0 + 0.1, t1 + 0.2, heading='The plan', items=[
         {'text': 'A simple five-out start', 'at': r3(W(3, 'five-out') - 0.1)},
-        {'text': 'A system of reads', 'at': r3(W(3, 'system') - 0.1)},
-        {'text': 'Every decision follows the defense', 'at': r3(W(3, 'reads') + 0.4), 'tone': 'white'}])
+        {'text': 'A system of reads', 'at': r3(W(3, 'build') - 0.1), 'tone': 'white'}])   # V2 (SYS-7): 3rd bullet (0.4 s on screen) removed
 
     # =========================================================================================== CH2 PRINCIPLES VS SET PLAYS
     t0 = cut['ch2']
@@ -250,7 +249,7 @@ def build(words, voice, music=None):
                             lane([(4.95, 6.9), (2.6, 3.6), (0.7, 2.2)], W(4, 'tells') + 0.6, W(4, 'until') + 0.3, WHITE),
                             deny('X2', (4.95, 6.9), W(4, 'until'), t1), ring('X2', W(4, 'until'), t1, RED, 1.0, True), blocked(2.7, 7.9, W(4, 'first'), t1)])
     item('badge', S(4), t1, text='SET PLAY', tone='white')
-    item('caption', W(4, 'tells'), W(4, 'until') - 0.1, text='A SET PLAY: EVERY PLAYER HAS A ROUTE')
+    item('caption', W(4, 'tells'), W(4, 'until') - 0.1, text='SET PLAY: EVERY PLAYER HAS A ROUTE')
     item('caption', W(4, 'until'), t1, text='THE DEFENSE TAKES THE FIRST OPTION AWAY', tone='red')
     t0, t1 = B(5), B(6)
     clip('02-principles', t0, t1, 'bd', [(t0, 0.0), (t1, 0.0001)], [key(t0, CAM_MAIN), key(t1, push(CAM_MAIN, 0.96), 'linear')],
@@ -305,13 +304,13 @@ def build(words, voice, music=None):
     mv('al5', 0.0, 0.0001, t0, t1, [key(t0, CAM_MAIN), key(t1, push(CAM_MAIN, 0.97), 'linear')],
        markers(t0, t1) + [ring('O2', W(11, 'wings'), t1, GOLD, 0.95), ring('O3', W(11, 'wings'), t1, GOLD, 0.95), ring('O4', W(11, 'corners'), t1, GOLD, 0.95),
                           ring('O5', W(11, 'corners'), t1, GOLD, 0.95), ring('O1', W(11, 'ball'), t1, GOLD, 0.95), glow(0, 3.4, W(11, 'paint'), t1, 2.6)], sid='03-spots')
-    item('caption', S(11), W(11, 'paint') - 0.1, text='TWO WINGS · TWO CORNERS · BALL AT THE TOP')
+    item('caption', S(11), W(11, 'paint') - 0.1, text='TWO WINGS · TWO CORNERS · BALL ON TOP')
     item('caption', W(11, 'paint'), t1, text='AN EMPTY PAINT FOR DRIVES AND CUTS')
     t0, t1 = B(12), B(13)
     ma = M['al5']
     clip('03-moves', t0, t1, 'al5', [(t0, 0.5), (t1, ma['end'])], [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
          markers(t0, t1) + passes('al5', 0, 99, t0, t1) + [plane('O2', 'O4', W(12, 'Each'), W(12, 'Each') + 2.0), plane('O2', 'O1', W(12, 'Each') + 0.1, W(12, 'Each') + 2.0)])
-    item('caption', S(12), W(12, 'Each') - 0.1, text='THE BALL MOVES · THE SPACING MOVES WITH IT')
+    item('caption', S(12), W(12, 'Each') - 0.1, text='THE BALL MOVES, THE SPACING FOLLOWS')
     item('caption', W(12, 'Each'), t1, text='KEEP A PASSING LINE')
     t0 = B(13)
     cut['ch4'] = CH(14)
@@ -342,7 +341,7 @@ def build(words, voice, music=None):
     clip('04-replay', t0, t1, 'gng', [(t0, mg['p1'] - 0.2), (t1, mg['p_ret_c'] + 0.2)], [key(t0, CAM_TOP), key(t1, CAM_TOP)],
          markers(t0, t1) + passes('gng', 0, 99, t0, t1) + [{**ring('O1', None, None, GOLD, 1.0, True), 'pfrom': mg['p1'], 'pto': mg['p_ret_c'] + 0.2}])
     item('badge', S(17) - 0.1, t1, text='REPLAY · TIMING', tone='white')
-    item('caption', S(17), W(17, 'The', 2) - 0.1, text='THE CUT STARTS WITH THE PASS, NOT BEFORE')
+    item('caption', S(17), W(17, 'The', 2) - 0.1, text='CUT ON THE PASS, NOT BEFORE')
     item('caption', W(17, 'The', 2), t1, text='TIMING CREATES THE ADVANTAGE')
 
     # =========================================================================================== CH5 FILLING EMPTY SPACES
@@ -355,21 +354,21 @@ def build(words, voice, music=None):
     clip('05-cut', t0, t1, 'fill', [(t0, 0.0), (W(19, 'jumps') - 0.1, mf['jump'] + 0.2), (t1, mf['cut'] + 2.4)], [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
          markers(t0, t1) + passes('fill', 0, 1, t0, t1) + [ring('X1', W(19, 'jumps') - 0.2, W(19, 'So'), RED, 1.0, True), proute('O1', mf['cut'], mf['cut'] + 3.0, mf['cut'] - 0.1, mf['cut'] + 3.0),
                                                        {**space(0.0, 9.05, None, None, 1.0), 'pfrom': mf['cut'] + 0.6, 'pto': mf['cut'] + 2.4}])
-    item('caption', W(19, 'the') - 0.1, W(19, 'So') - 0.1, text='HIS DEFENDER JUMPS TO THE BALL', tone='red')
+    item('caption', W(19, 'the') - 0.1, W(19, 'So') - 0.1, text='THE DEFENDER JUMPS', tone='red')
     item('caption', W(19, 'So'), t1, text='CUT THROUGH · CLEAR TO THE WEAK-SIDE CORNER')
     t0, t1 = B(20), B(21)
     clip('05-fill', t0, t1, 'fill', [(t0, mf['cut'] + 1.0), (t1, mf['p_rev'] - 0.1)], [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
          markers(t0, t1) + [proute('O5', mf['lift'], mf['lift'] + 2.4, mf['lift'] - 0.1, mf['p_rev']), proute('O3', mf['fill'], mf['fill'] + 2.2, mf['fill'], mf['p_rev']),
                             ring('O5', S(20), W(20, 'The', 2), GOLD, 1.0, True), ring('O3', W(20, 'The', 2), W(20, 'Five-out'), GOLD, 1.0, True)])
-    item('caption', S(20), W(20, 'The', 2) - 0.1, text='THE CORNER LIFTS TO THE WING')
-    item('caption', W(20, 'The', 2), W(20, 'Five-out') - 0.1, text='THE WING FILLS THE TOP')
+    item('caption', S(20), W(20, 'The', 2) - 0.1, text='CORNER → WING')
+    item('caption', W(20, 'The', 2), W(20, 'Five-out') - 0.1, text='WING → TOP')
     item('caption', W(20, 'Five-out'), t1, text='FIVE-OUT AGAIN')
     t0 = B(21)
     cut['ch6'] = CH(22)
     t1 = cut['ch6']
     clip('05-rev', t0, t1, 'fill', [(t0, mf['p_rev'] - 0.1), (t1, mf['end'])], [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
          markers(t0, t1) + passes('fill', 3, 99, t0, t1) + [plane('O3', 'O5', W(21, 'Fill'), t1), plane('O3', 'O2', W(21, 'Fill') + 0.15, t1)])
-    item('caption', S(21), W(21, 'Fill') - 0.1, text='NOW THE BALL CAN BE REVERSED')
+    item('caption', S(21), W(21, 'Fill') - 0.1, text='NOW REVERSE THE BALL')
     item('caption', W(21, 'Fill'), t1, text='FILL BEHIND THE CUTTER · NEVER WHERE HE IS GOING')
 
     # =========================================================================================== CH6 DENIAL
@@ -382,12 +381,12 @@ def build(words, voice, music=None):
     t0, t1 = B(23), B(24)
     clip('06-cut', t0, t1, 'bd', [(t0, mbd['up'] + 0.7), (W(23, 'then'), mbd['cut']), (t1, mbd['p_bd'] + 0.05)], [key(t0, CAM_R), key(t1, CAM_R)],
          markers(t0, t1) + [proute('O2', mbd['up'], mbd['cut'], mbd['up'], mbd['cut'] + 0.4, WHITE), proute('O2', mbd['cut'], mbd['p_bd_c'], mbd['cut'] - 0.05, mbd['p_bd'] + 0.1)])
-    item('caption', S(23), W(23, 'then') - 0.1, text="DON'T FIGHT FOR THE BALL · ONE STEP UP")
+    item('caption', S(23), W(23, 'then') - 0.1, text="DON'T FIGHT IT · ONE STEP UP")
     item('caption', W(23, 'then'), t1, text='THEN CUT HARD BEHIND HIM')
     t0, t1 = B(24), B(25)
     clip('06-pass', t0, t1, 'bd', [(t0, mbd['p_bd'] + 0.05), (W(24, 'bounce') - 0.1, mbd['p_bd'] + 0.25), (t1 - 0.2, mbd['layup_in'] + 0.2)], [key(t0, CAM_R), key(t1, CAM_R)],
          markers(t0, t1) + passes('bd', 0, 99, t0, t1) + [ring('O1', S(24), W(24, 'bounce'), GOLD, 1.0)])
-    item('caption', S(24), W(24, 'A') - 0.1, text='THE PASSER READS THE CUT')
+    item('caption', S(24), W(24, 'A') - 0.1, text='PASSER READS IT')
     item('caption', W(24, 'A'), t1, text='BOUNCE PASS AWAY FROM THE DEFENDER')
     t0 = B(25)
     cut['ch7'] = CH(26)
@@ -432,7 +431,7 @@ def build(words, voice, music=None):
         {'text': 'Nobody helps → finish', 'at': r3(W(30, 'Nothing') - 0.05)},
         {'text': 'The wing helps → kick-out', 'at': r3(W(30, 'every') - 0.05)},
         {'text': 'A rotation → extra pass', 'at': r3(W(30, 'depends') - 0.05)},
-        {'text': 'The defense decides', 'at': r3(W(30, 'defense') + 0.3), 'tone': 'white'}])
+        {'text': 'The defense decides', 'at': r3(W(30, 'the', 1) - 0.05), 'tone': 'white'}])
 
     # =========================================================================================== CH8 DRIVE AND KICK
     t0 = cut['ch8']
@@ -444,7 +443,7 @@ def build(words, voice, music=None):
     t0, t1 = B(32), B(33)
     clip('08-kick', t0, t1, 'drv-kick', [(t0, mk['help'] + 0.3), (W(32, 'kicks') - 0.1, mk['p_kick']), (t1, mk['p_kick_c'] - 0.1)], [key(t0, CAM_MAIN), key(t1, CAM_R)],
          markers(t0, t1) + [ring('X2', S(32), t1, RED, 1.0, True)] + passes('drv-kick', 0, 99, t0, t1))
-    item('caption', S(32), W(32, 'The', 1) - 0.1, text="THE WING'S DEFENDER HELPS", tone='red')
+    item('caption', S(32), W(32, 'The', 1) - 0.1, text='WING DEFENDER HELPS', tone='red')
     item('caption', W(32, 'The', 1), t1, text='KICK IT OUT BEFORE YOU ARE STOPPED')
     t0, t1 = B(33), B(34)
     clip('08-set', t0, t1, 'drv-kick', [(t0, mk['p_kick_c'] - 0.1), (t1, mk['p_kick_c'] + 0.15)], [key(t0, CAM_R), key(t1, push(CAM_R, 0.95), 'linear')],
@@ -472,7 +471,7 @@ def build(words, voice, music=None):
     t0, t1 = B(37), B(38)
     clip('09-extra', t0, t1, 'drv-extra', [(t0, me['p_kick_c'] + 0.3), (W(37, 'One'), me['p_extra']), (t1 - 0.2, me['shot_in'] + 0.2)], [key(t0, CAM_R), key(t1, CAM_R)],
          markers(t0, t1) + passes('drv-extra', 3, 99, t0, t1) + [ring('O4', S(37), t1, GOLD, 1.0, True)])
-    item('caption', S(37), W(37, 'One') - 0.1, text='THAT LEAVES THE CORNER')
+    item('caption', S(37), W(37, 'One') - 0.1, text='CORNER LEFT OPEN')
     item('caption', W(37, 'One'), t1, text='ONE MORE PASS · OPEN SHOT')
     t0 = B(38)
     cut['ch10'] = CH(39)
@@ -571,6 +570,25 @@ def build(words, voice, music=None):
     item('bug', S(0), cut['outro'])
     item('progress', S(0), cut['outro'], marks=[r3(c) for c in chs[1:]], end=r3(cut['outro']))
 
+    # SYS-7 (13 Dec 2026, owner QA): reading time. A caption needs words / 3.3 + 0.6 s; a short one keeps its 'from' (voice
+    # anchor) and is held longer, up to the next caption. Whatever still cannot be read is reported (shorten the text).
+    caps = sorted([o for o in learn if o['type'] == 'caption'], key=lambda o: o['from'])
+    for c, nx in zip(caps, caps[1:] + [None]):
+        need = len((c['text'] + ' ' + c.get('sub', '')).split()) / 3.3 + 0.6
+        if c['to'] - c['from'] < need - 1e-3:
+            c['to'] = r3(min(c['from'] + need, nx['from'] if nx else c['from'] + need))
+            if c['to'] - c['from'] < need - 0.05:
+                print(f"SYS-7 short caption {c['from']:.2f} {c['to'] - c['from']:.2f}s < {need:.2f}s: {c['text']}", file=sys.stderr)
+
+    pts = sorted([o for o in learn if o['type'] == 'point'], key=lambda o: o['from'])
+    for c, nx in zip(pts, pts[1:] + [None]):
+        need = max(it['at'] + len(it['text'].split()) / 3.3 + 0.6 for it in c['items'])
+        if c['to'] < need - 1e-3:
+            nxc = min([o['from'] + 0.2 for o in learn if o['type'] in ('chapter', 'diagram', 'summary', 'outro') and o['from'] > c['from']] or [need])
+            c['to'] = r3(max(c['to'], min(need, nx['from'] if nx else need, nxc)))
+            if c['to'] < need - 0.05:
+                print(f"SYS-7 short point panel {c['from']:.2f} '{c['heading']}': last item {c['to'] - max(i['at'] for i in c['items']):.2f}s", file=sys.stderr)
+
     ep = {'id': 'e2al-017-read-and-react', 'title': 'E2A LEARN 017 - The Read and React Offense', 'fps': 30, 'voice': voice,
           'tail': r3(END - words[-1]['end']), 'autoSfx': False, 'pinV2': True, 'env': 'cinema', 'athleteRenderer': 'v33',
           'words': [{'text': w['text'], 'start': w['start'], 'end': w['end']} for w in words], 'noSubtitles': True,
@@ -592,6 +610,14 @@ if __name__ == '__main__':
     ap.add_argument('--meta')
     a = ap.parse_args()
     props, meta = build(json.load(open(a.words)), a.voice, a.music)
+    # SYS-3 (13 Dec 2026): a caption never covers the ball or the ball carrier (bottom strip -> top, else fail)
+    sys.path.insert(0, os.path.join(T, 'learn', 'tools'))
+    from caption_cover import place_captions  # noqa: E402
+    left = place_captions(props)
+    assert not left, ('SYS-3: captions cover the action at the bottom and at the top: reframe', left)
+    tops = [round(c['from'], 2) for c in props['learn'] if c.get('pos') == 'top']
+    if tops:
+        print('SYS-3 captions moved to the top at', tops, file=sys.stderr)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     json.dump(props, open(a.out, 'w'))
     if a.meta:

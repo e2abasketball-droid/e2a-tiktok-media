@@ -191,6 +191,67 @@ def check_play(pl):
                 run = 0.0
         ck('2-1-2 zone: the rim is never empty for more than 0.8 s (defender <= 2.8 m)', worst[0] <= 0.8 or pl.get('rimOpenTaught'),
            f'longest gap {worst[0]:.2f} s ending {worst[1]}')
+    # SYS-1 (13 Dec 2026, owner QA): offensive three seconds (FIBA OBR 2026 art. 26). An attacker is "inside" when his centre
+    # is within 0.15 m of the restricted area (|x| <= 2.60, y <= 5.95; full court: the basket he attacks). The count runs only
+    # while the offence controls the ball (first ball event -> first shot / layup / defensive possession); it pauses while a
+    # shot or layup gesture is under way (t0 - 0.6 -> release) and while the player himself dribbles towards the rim; it resets
+    # when he leaves the zone or at a shot. FAIL above 2.8 s.
+    ctrl0 = min([e['t0'] if 't0' in e else e['from'] for e in pl['ball']] or [0.0])
+    ends = [e['t0'] for e in pl['ball'] if e['type'] in ('shot', 'layup', 'miss')]
+    ends += [e['from'] for e in pl['ball'] if e['type'] == 'hold' and e['player'] in DEF]
+    ctrl1 = min(ends) if ends else D
+    gest = [(e['t0'] - 0.6, e['t0']) for e in pl['ball'] if e['type'] in ('shot', 'layup', 'miss')]
+    full = pl.get('court') == 'full'
+
+    def in_zone(p):
+        if abs(p[0]) > 2.60:
+            return False
+        return p[1] <= 5.95 or (full and p[1] >= 28.0 - 5.95)
+
+    t3 = []
+    for k in OFF:
+        run = best = 0.0
+        b0 = start = None
+        for i, t in enumerate(ts):
+            if t < ctrl0 or t > ctrl1:
+                run, start = 0.0, None
+                continue
+            p = P[k][i]
+            if not in_zone(p):
+                run, start = 0.0, None
+                continue
+            if start is None:
+                start = t
+            paused = any(a <= t <= b for a, b in gest)
+            if not paused and holder_at(pl, t) == k and i + 1 < len(ts):
+                hold = [e for e in pl['ball'] if e['type'] == 'hold' and e['player'] == k and e['from'] - 1e-6 <= t <= e['to'] + 1e-6]
+                rim = (0.0, 1.575) if not full or p[1] < 14 else (0.0, 28.0 - 1.575)
+                paused = bool(hold and hold[0].get('dribble')) and dist(P[k][i + 1], rim) < dist(p, rim) - 1e-4
+            if not paused:
+                run += 0.02
+            if run > best:
+                best, b0 = run, start
+        if best > 2.8:
+            t3.append(f'{k} {best:.2f} s from {b0:.2f}')
+        elif best > 0:
+            t3.append(f'{k} max {best:.2f}')
+    bad3 = [x for x in t3 if ' from ' in x]
+    ck('three seconds (FIBA art. 26, <= 2.8 s in the restricted area)', not bad3, '; '.join(bad3) or ', '.join(t3) or '0')
+    # SYS-2 (13 Dec 2026): pass apex as V3.3 draws it (pure ballistic: apex = z_chord + g*T^2/8; V3.3 ignores ev.arc)
+    full = pl.get('court') == 'full'
+    hi = []
+    for e in pl['ball']:
+        if e['type'] != 'pass' or e.get('style') == 'handoff':
+            continue
+        T = e['t1'] - e['t0']
+        if e.get('style') == 'overhead' or e.get('arc'):
+            z_chord, z_cap = 2.25 if e.get('style') == 'overhead' else 1.30, min(e.get('arc') or 3.0, 4.0 if full else 3.4)
+        else:
+            z_chord, z_cap = 1.30, 2.4
+        apex = z_chord + 9.81 * T * T / 8.0
+        if apex > z_cap + 0.02:
+            hi.append(f"{e['from']}>{e['to']} {e['t0']:.2f}s apex {apex:.2f} > {z_cap:.2f} m")
+    ck('pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)', not hi, '; '.join(hi[:4]) or 'ok')
     for c in pl.get('claims', []):
         if c.get('type') == 'open':
             t = pl['marks'][c['at']]
