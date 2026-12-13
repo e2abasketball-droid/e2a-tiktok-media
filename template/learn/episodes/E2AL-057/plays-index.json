@@ -85,7 +85,7 @@
  },
  "e2al57-c5-good": {
   "title": "E2AL-057 ch5: corner coverage (good)",
-  "duration": 6.678,
+  "duration": 6.403,
   "marks": {
    "start": 0.0,
    "p_corner": 0.8,
@@ -93,8 +93,8 @@
    "closeout": 1.598,
    "front": 2.098,
    "p_out": 3.598,
-   "p_out_c": 4.878,
-   "end": 6.678
+   "p_out_c": 4.38,
+   "end": 6.403
   }
  },
  "e2al57-c5-late": {
@@ -112,7 +112,7 @@
  },
  "e2al57-c5-static": {
   "title": "E2AL-057 ch5: corner coverage (static)",
-  "duration": 6.351,
+  "duration": 6.448,
   "marks": {
    "start": 0.0,
    "p_corner": 0.8,
@@ -120,10 +120,10 @@
    "static": 1.798,
    "p_post": 2.598,
    "p_post_c": 3.098,
-   "layup": 4.751,
-   "layup_in": 5.151,
-   "gather": 4.153,
-   "end": 6.351
+   "layup": 4.848,
+   "layup_in": 5.248,
+   "gather": 4.25,
+   "end": 6.448
   }
  },
  "e2al57-c5-short": {
@@ -153,34 +153,34 @@
  },
  "e2al57-c6-hilo": {
   "title": "E2AL-057 ch6: high-post catch -> hilo",
-  "duration": 7.165,
+  "duration": 7.32,
   "marks": {
    "start": 0.0,
-   "p_hp": 1.37,
-   "p_hp_c": 1.79,
-   "catch": 1.79,
-   "p_hilo": 2.89,
-   "p_hilo_c": 3.39,
-   "meet": 3.39,
-   "p_out": 4.79,
-   "p_out_c": 5.565,
-   "end": 7.165
+   "p_hp": 1.529,
+   "p_hp_c": 1.949,
+   "catch": 1.949,
+   "p_hilo": 3.049,
+   "p_hilo_c": 3.549,
+   "meet": 3.549,
+   "p_out": 4.949,
+   "p_out_c": 5.72,
+   "end": 7.32
   }
  },
  "e2al57-c6-kick": {
   "title": "E2AL-057 ch6: high-post catch -> kick",
-  "duration": 7.558,
+  "duration": 7.71,
   "marks": {
    "start": 0.0,
-   "p_hp": 1.37,
-   "p_hp_c": 1.79,
-   "catch": 1.79,
-   "p_kick": 2.89,
-   "p_kick_c": 3.622,
-   "closeout": 3.622,
-   "p_back": 5.222,
-   "p_back_c": 5.958,
-   "end": 7.558
+   "p_hp": 1.529,
+   "p_hp_c": 1.949,
+   "catch": 1.949,
+   "p_kick": 3.049,
+   "p_kick_c": 3.774,
+   "closeout": 3.774,
+   "p_back": 5.374,
+   "p_back_c": 6.11,
+   "end": 7.71
   }
  },
  "e2al57-c6-cut": {
@@ -240,15 +240,15 @@
  },
  "e2al57-c7-skip": {
   "title": "E2AL-057 ch7: the skip pass (weak top closes out short, the middle crosses)",
-  "duration": 6.496,
+  "duration": 5.818,
   "marks": {
    "start": 0.0,
    "p_skip": 1.0,
-   "p_skip_c": 2.46,
-   "closeout": 2.46,
-   "p_back": 4.16,
-   "p_back_c": 4.896,
-   "end": 6.496
+   "p_skip_c": 1.782,
+   "closeout": 1.782,
+   "p_back": 3.482,
+   "p_back_c": 4.218,
+   "end": 5.818
   }
  },
  "e2al57-c8-reb": {
@@ -295,7 +295,7 @@
  },
  "e2al57-g1": {
   "title": "E2AL-057 ch11 possession 1: high-post protection",
-  "duration": 15.764,
+  "duration": 15.457,
   "marks": {
    "start": 0.0,
    "p_wing": 0.7,
@@ -303,21 +303,21 @@
    "front": 2.436,
    "p_back": 3.036,
    "p_back_c": 3.772,
-   "p_hp": 5.354,
-   "p_hp_c": 5.774,
-   "catch": 5.774,
-   "p_kick": 6.874,
-   "p_kick_c": 7.597,
-   "closeout": 7.597,
-   "shot": 8.397,
-   "rim": 9.447,
-   "boxout": 8.497,
-   "reb": 10.247,
-   "secured": 10.247,
-   "p_outlet": 11.663,
-   "p_outlet_c": 12.564,
-   "run": 12.714,
-   "end": 15.764
+   "p_hp": 5.054,
+   "p_hp_c": 5.474,
+   "catch": 5.474,
+   "p_kick": 6.574,
+   "p_kick_c": 7.29,
+   "closeout": 7.29,
+   "shot": 8.09,
+   "rim": 9.14,
+   "boxout": 8.19,
+   "reb": 9.94,
+   "secured": 9.94,
+   "p_outlet": 11.356,
+   "p_outlet_c": 12.257,
+   "run": 12.407,
+   "end": 15.457
   }
  },
  "e2al57-g2": {
@@ -343,7 +343,7 @@
  },
  "e2al57-g3-bad": {
   "title": "E2AL-057 ch11 possession 3: rapid reversal (the middle stays)",
-  "duration": 9.577,
+  "duration": 9.586,
   "marks": {
    "start": 0.0,
    "p_rev1": 0.6,
@@ -351,19 +351,19 @@
    "p_rev2": 2.186,
    "p_rev2_c": 2.922,
    "p_skip": 3.922,
-   "p_skip_c": 5.382,
-   "stays": 5.582,
-   "p_post": 6.382,
-   "p_post_c": 6.882,
-   "layup": 7.977,
-   "layup_in": 8.377,
-   "gather": 7.379,
-   "end": 9.577
+   "p_skip_c": 4.704,
+   "stays": 4.904,
+   "p_post": 5.704,
+   "p_post_c": 6.204,
+   "layup": 7.986,
+   "layup_in": 8.386,
+   "gather": 7.388,
+   "end": 9.586
   }
  },
  "e2al57-g3-good": {
   "title": "E2AL-057 ch11 possession 3: rapid reversal (corrected)",
-  "duration": 9.932,
+  "duration": 9.254,
   "marks": {
    "start": 0.0,
    "p_rev1": 0.6,
@@ -371,13 +371,13 @@
    "p_rev2": 2.186,
    "p_rev2_c": 2.922,
    "p_skip": 3.922,
-   "p_skip_c": 5.382,
-   "cross": 5.582,
-   "shot": 6.282,
-   "rim": 7.332,
-   "reb": 8.132,
-   "secured": 8.132,
-   "end": 9.932
+   "p_skip_c": 4.704,
+   "cross": 4.904,
+   "shot": 5.604,
+   "rim": 6.654,
+   "reb": 7.454,
+   "secured": 7.454,
+   "end": 9.254
   }
  }
 }

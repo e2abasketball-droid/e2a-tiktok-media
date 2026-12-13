@@ -243,8 +243,8 @@ def build(words, voice, music=None):
            band(['X3', 'X4'], W(2, 'lows') - 0.2, t1, WHITE, 0.16), ftext('FREE-THROW LINE', 0.0, 6.35, W(2, 'free-throw') - 0.1, t1, 0.42)],
           pins([('X1', 'TOP', W(2, 'tops') - 0.1, t1, 'gold'), ('X2', 'TOP', W(2, 'tops'), t1, 'gold'), ('X5', 'CENTRAL DEFENDER', W(2, 'central') - 0.1, t1, 'gold'),
                 ('X3', 'LOW', W(2, 'lows') - 0.1, t1, 'gold'), ('X4', 'LOW', W(2, 'lows'), t1, 'gold')]))
-    item('caption', W(2, 'tops'), W(2, 'central') - 0.1, text='2 · TOPS', sub='above the elbows')
-    item('caption', W(2, 'central'), W(2, 'lows') - 0.1, text='1 · CENTRAL DEFENDER', sub='just under the free-throw line')
+    item('caption', W(2, 'tops'), W(2, 'central') - 0.1, text='2 · TOPS')  # V2 SYS-7: 1.92 s on screen, the sub 'above the elbows' could not be read (the pins name them)
+    item('caption', W(2, 'central'), W(2, 'lows') - 0.1, text='1 · CENTRAL DEFENDER', sub='under the free-throw line')  # V2 SYS-7: shorter sub
     item('caption', W(2, 'lows'), t1 + 0.1, text='2 · LOWS', sub='on the blocks')
     t0, t1 = t1, c(4)
     still('01-goals', t0, t1, 'form', 0.0, CAM_PANEL, [ring('X5', S(3), t1, GOLD, 1.05, True), space(0.0, 5.3, W(3, 'own') - 0.1, t1, 0.8),
@@ -261,8 +261,8 @@ def build(words, voice, music=None):
     t0, t1 = t1, r3(W(5, 'Our') - 0.2)
     still('01-overlap', t0, t1, 'cmp-212', PW)
     item('diagram', t0, t1 + 0.2, heading='ON PAPER, THE TWO OVERLAP', panels=[
-        {'play': 'cmp-212', 't0': PW - 1.6, 't1': PC, 'label': '2-1-2', 'sub': 'E2AL-057', 'tone': 'gold'},
-        {'play': 'cmp-23', 't0': PW - 1.6, 't1': PC, 'label': '2-3', 'sub': 'E2AL-002', 'tone': 'white'}])
+        {'play': 'cmp-212', 't0': PW - 1.6, 't1': PC, 'label': '2-1-2', 'sub': 'THE 2-1-2 ZONE', 'tone': 'gold'},
+        {'play': 'cmp-23', 't0': PW - 1.6, 't1': PC, 'label': '2-3', 'sub': 'THE 2-3 ZONE DEFENSE', 'tone': 'white'}])
     t0, t1 = t1, chc(6)
     g = W(5, 'drops') - 0.5
     add('01-rule', t0, 'cmp-212', RM(t0, t1, [(t0, mc['p_corner'] - 0.3)] + play_at(g, mc['p_corner'] - 0.3, PC, 0.7)),
@@ -365,7 +365,7 @@ def build(words, voice, music=None):
     t0, t1 = t1, c(20)
     mov('04-back', t0, t1, 'rot', mr['p_back'] - 0.3, mr['p_lwing_c'] + 0.6, rate=0.9, lead=0.2,
         ov=[prev(DEF, mr['p_back'] - 0.05, mr['p_back_c'] + 0.6, t0 + 1.0, t1)])
-    item('caption', W(19, 'everyone'), t1 + 0.1, text='EVERYONE RETURNS', sub='the same rules on the other side')
+    item('caption', W(19, 'everyone'), t1 + 0.1, text='EVERYONE RETURNS')  # V2 SYS-7: 1.65 s on screen, the sub could not be read
     t0, t1 = t1, chc(21)
     still('04-triangle', t0, t1, 'rot', mr['p_wing_c'] + 1.3, push(CAM_MAIN, 0.93),
           [band(['X1', 'X2', 'X5'], W(20, 'triangle:') - 0.3, t1, GOLD, 0.2), space(2.6, 5.2, W(20, 'covers') - 0.1, t1, 0.7)],
@@ -585,7 +585,8 @@ def build(words, voice, music=None):
     item('caption', S(56), cut['g3g'] + 0.1, text='THE MIDDLE STAYS ON THE OLD SIDE', sub='the post scores', tone='red')
     cut['summary'] = chc(58)
     live('11-g3-good', 'g3-good', cut['g3g'], cut['summary'], 'POSSESSION 3 · CORRECTED', p0=0.3, p1=mg3g['secured'] + 0.6, lead=0.1)
-    item('caption', S(57), cut['summary'] + 0.1, text='CORRECTED: THE MIDDLE CROSSES WITH THE PASS', sub='closeout short · contested shot · rebound')
+    item('caption', S(57), min(cut['summary'] + 0.1, S(57) + 7.5), text='CORRECTED: THE MIDDLE CROSSES WITH THE PASS'  # V2 SYS-3: ends before the shot reaches the top strip
+         , sub='closeout short · contested shot · rebound')
 
     # =========================================================================================== SUMMARY + END
     t0 = cut['summary']
@@ -610,6 +611,24 @@ def build(words, voice, music=None):
     item('progress', W(0, 'One'), cut['outro'], marks=[r3(x) for x in chs[1:NCH]], end=r3(cut['outro']))
     learn[:] = [x for x in learn if x]
     learn.sort(key=lambda x: x['from'])
+
+    # SYS-7 (V2, 13 Dec 2026, owner QA; same rule as E2AL-017 / 032 V2): reading time. A caption needs words / 3.3 + 0.6 s; a short
+    # one keeps its 'from' (voice anchor) and is held longer, up to the next caption. What still cannot be read is reported.
+    caps = sorted([o for o in learn if o['type'] == 'caption'], key=lambda o: o['from'])
+    for c, nx in zip(caps, caps[1:] + [None]):
+        need = len((c['text'] + ' ' + c.get('sub', '')).split()) / 3.3 + 0.6
+        if c['to'] - c['from'] < need - 1e-3:
+            c['to'] = r3(min(c['from'] + need, nx['from'] if nx else c['from'] + need))
+            if c['to'] - c['from'] < need - 0.05:
+                print(f"SYS-7 short caption {c['from']:.2f} {c['to'] - c['from']:.2f}s < {need:.2f}s: {c['text']}", file=sys.stderr)
+    pts = sorted([o for o in learn if o['type'] == 'point'], key=lambda o: o['from'])
+    for c, nx in zip(pts, pts[1:] + [None]):
+        need = max(it['at'] + len(it['text'].split()) / 3.3 + 0.6 for it in c['items'])
+        if c['to'] < need - 1e-3:
+            nxc = min([o['from'] + 0.2 for o in learn if o['type'] in ('chapter', 'diagram', 'summary', 'outro') and o['from'] > c['from']] or [need])
+            c['to'] = r3(max(c['to'], min(need, nx['from'] if nx else need, nxc)))
+            if c['to'] < need - 0.05:
+                print(f"SYS-7 short point panel {c['from']:.2f} '{c['heading']}': last item {c['to'] - max(i['at'] for i in c['items']):.2f}s", file=sys.stderr)
     shots.sort(key=lambda s: s['at'])
     for a_, b_ in zip(shots, shots[1:]):
         assert b_['at'] > a_['at'], ('shot order', a_['id'], b_['id'])
@@ -637,6 +656,14 @@ if __name__ == '__main__':
     ap.add_argument('--meta')
     a = ap.parse_args()
     props, meta = build(json.load(open(a.words)), a.voice, a.music)
+    # SYS-3 (V2, 13 Dec 2026): a caption never covers the ball or the ball carrier (bottom strip -> top, else fail)
+    sys.path.insert(0, os.path.join(T, 'learn', 'tools'))
+    from caption_cover import place_captions  # noqa: E402
+    left = place_captions(props)
+    assert not left, ('SYS-3: captions cover the action at the bottom and at the top: reframe', left)
+    tops = [round(c['from'], 2) for c in props['learn'] if c.get('pos') == 'top']
+    if tops:
+        print('SYS-3 captions moved to the top at', tops, file=sys.stderr)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     json.dump(props, open(a.out, 'w'))
     if a.meta:
