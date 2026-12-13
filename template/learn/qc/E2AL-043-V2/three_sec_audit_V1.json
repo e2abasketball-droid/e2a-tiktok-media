@@ -1,0 +1,161 @@
+{
+ "limit": 3.0,
+ "target": 2.8,
+ "plays": {
+  "e2al43-c4-good": [],
+  "e2al43-c4-late": [],
+  "e2al43-c4-wild": [
+   {
+    "player": "O5",
+    "dwell": 1.92,
+    "from": 2.8414,
+    "to": 4.758
+   }
+  ],
+  "e2al43-c5-deny": [
+   {
+    "player": "O5",
+    "dwell": 4.74,
+    "from": 0.0,
+    "to": 4.736
+   }
+  ],
+  "e2al43-c5-hilo": [
+   {
+    "player": "O4",
+    "dwell": 4.62,
+    "from": 2.5657,
+    "to": 7.181
+   },
+   {
+    "player": "O5",
+    "dwell": 7.18,
+    "from": 0.0,
+    "to": 7.181
+   }
+  ],
+  "e2al43-c5-kick": [
+   {
+    "player": "O5",
+    "dwell": 7.58,
+    "from": 0.0,
+    "to": 7.585
+   }
+  ],
+  "e2al43-c6-fast": [],
+  "e2al43-c6-skip": [],
+  "e2al43-c6-slow": [],
+  "e2al43-c7-bad": [
+   {
+    "player": "O5",
+    "dwell": 0.95,
+    "from": 4.807,
+    "to": 5.762
+   }
+  ],
+  "e2al43-c7-good": [],
+  "e2al43-c8-nobox": [],
+  "e2al43-c8-reb": [],
+  "e2al43-cmp-122": [],
+  "e2al43-cmp-23": [],
+  "e2al43-cmp-32": [],
+  "e2al43-form": [
+   {
+    "player": "O5",
+    "dwell": 8.87,
+    "from": 0.0,
+    "to": 8.872
+   }
+  ],
+  "e2al43-g1": [
+   {
+    "player": "O5",
+    "dwell": 8.17,
+    "from": 0.0,
+    "to": 8.168
+   }
+  ],
+  "e2al43-g2": [
+   {
+    "player": "O5",
+    "dwell": 6.11,
+    "from": 4.2325,
+    "to": 10.344
+   }
+  ],
+  "e2al43-g3-bad": [
+   {
+    "player": "O5",
+    "dwell": 1.04,
+    "from": 1.058,
+    "to": 2.0953
+   }
+  ],
+  "e2al43-g3-good": [
+   {
+    "player": "O5",
+    "dwell": 1.04,
+    "from": 1.058,
+    "to": 2.0953
+   }
+  ],
+  "e2al43-m-base": [
+   {
+    "player": "O4",
+    "dwell": 1.19,
+    "from": 3.1818,
+    "to": 4.372
+   },
+   {
+    "player": "O5",
+    "dwell": 5.94,
+    "from": 0.0,
+    "to": 5.937
+   }
+  ],
+  "e2al43-m-gap": [
+   {
+    "player": "O1",
+    "dwell": 3.39,
+    "from": 1.8063,
+    "to": 5.198
+   },
+   {
+    "player": "O5",
+    "dwell": 1.59,
+    "from": 2.0471,
+    "to": 3.633
+   }
+  ],
+  "e2al43-m-top": [
+   {
+    "player": "O5",
+    "dwell": 5.95,
+    "from": 0.0,
+    "to": 5.95
+   }
+  ],
+  "e2al43-m-weak": [
+   {
+    "player": "O3",
+    "dwell": 4.3,
+    "from": 1.7555,
+    "to": 6.053
+   },
+   {
+    "player": "O5",
+    "dwell": 6.05,
+    "from": 0.0,
+    "to": 6.053
+   }
+  ],
+  "e2al43-rot": [
+   {
+    "player": "O5",
+    "dwell": 6.31,
+    "from": 0.0,
+    "to": 6.3114
+   }
+  ]
+ }
+}

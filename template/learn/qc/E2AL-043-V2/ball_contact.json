@@ -1,0 +1,149 @@
+{
+ "contact": 4,
+ "near": 9,
+ "hits": [
+  {
+   "play": "e2al43-c4-good",
+   "event": "pass O4→O1 (overhead)",
+   "t0": 3.598,
+   "t1": 4.38,
+   "level": "NEAR",
+   "player": "X1",
+   "at": 4.16,
+   "dist": 0.75,
+   "z": 2.49
+  },
+  {
+   "play": "e2al43-c5-hilo",
+   "event": "pass O1→O5 (chest)",
+   "t0": 1.44,
+   "t1": 1.86,
+   "level": "NEAR",
+   "player": "X1",
+   "at": 1.68,
+   "dist": 0.7,
+   "z": 1.36
+  },
+  {
+   "play": "e2al43-c5-hilo",
+   "event": "pass O5→O4 (overhead)",
+   "t0": 2.96,
+   "t1": 3.46,
+   "level": "INTERCEPT",
+   "player": "X5",
+   "at": 3.4,
+   "dist": 0.73,
+   "z": 1.37
+  },
+  {
+   "play": "e2al43-c5-kick",
+   "event": "pass O1→O5 (chest)",
+   "t0": 1.44,
+   "t1": 1.86,
+   "level": "NEAR",
+   "player": "X1",
+   "at": 1.68,
+   "dist": 0.7,
+   "z": 1.36
+  },
+  {
+   "play": "e2al43-c6-skip",
+   "event": "pass O3→O2 (overhead)",
+   "t0": 1,
+   "t1": 1.782,
+   "level": "NEAR",
+   "player": "X2",
+   "at": 1.07,
+   "dist": 0.65,
+   "z": 2.36
+  },
+  {
+   "play": "e2al43-c7-bad",
+   "event": "pass O4→O5 (bounce)",
+   "t0": 2.698,
+   "t1": 3.118,
+   "level": "NEAR",
+   "player": "X3",
+   "at": 2.74,
+   "dist": 0.61,
+   "z": 0.91
+  },
+  {
+   "play": "e2al43-c7-good",
+   "event": "pass O4→O2 (chest)",
+   "t0": 3.498,
+   "t1": 4.296,
+   "level": "INTERCEPT",
+   "player": "X1",
+   "at": 4.27,
+   "dist": 0.66,
+   "z": 1.26
+  },
+  {
+   "play": "e2al43-cmp-23",
+   "event": "pass O1→O2 (chest)",
+   "t0": 1.6,
+   "t1": 2.336,
+   "level": "INTERCEPT",
+   "player": "X2",
+   "at": 1.78,
+   "dist": 0.67,
+   "z": 1.64
+  },
+  {
+   "play": "e2al43-cmp-32",
+   "event": "pass O2→O4 (chest)",
+   "t0": 4.336,
+   "t1": 5.134,
+   "level": "NEAR",
+   "player": "X3",
+   "at": 4.36,
+   "dist": 0.69,
+   "z": 1.26
+  },
+  {
+   "play": "e2al43-g3-bad",
+   "event": "pass O4→O5 (bounce)",
+   "t0": 4.634,
+   "t1": 5.054,
+   "level": "NEAR",
+   "player": "X3",
+   "at": 4.69,
+   "dist": 0.61,
+   "z": 0.86
+  },
+  {
+   "play": "e2al43-g3-good",
+   "event": "pass O4→O2 (chest)",
+   "t0": 5.034,
+   "t1": 5.832,
+   "level": "INTERCEPT",
+   "player": "X1",
+   "at": 5.8,
+   "dist": 0.66,
+   "z": 1.26
+  },
+  {
+   "play": "e2al43-m-gap",
+   "event": "pass O1→O5 (bounce)",
+   "t0": 2.5,
+   "t1": 3,
+   "level": "NEAR",
+   "player": "X5",
+   "at": 2.64,
+   "dist": 0.64,
+   "z": 0.47
+  },
+  {
+   "play": "e2al43-m-weak",
+   "event": "pass O2→O3 (overhead)",
+   "t0": 2.053,
+   "t1": 2.933,
+   "level": "NEAR",
+   "player": "X1",
+   "at": 2.54,
+   "dist": 0.47,
+   "z": 2.49
+  }
+ ]
+}

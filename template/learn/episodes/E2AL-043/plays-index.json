@@ -70,15 +70,15 @@
  },
  "e2al43-c4-good": {
   "title": "E2AL-043 ch4: corner coverage (good)",
-  "duration": 6.693,
+  "duration": 6.18,
   "marks": {
    "start": 0.0,
    "p_corner": 0.8,
    "p_corner_c": 1.598,
    "closeout": 1.598,
    "p_out": 3.598,
-   "p_out_c": 4.893,
-   "end": 6.693
+   "p_out_c": 4.38,
+   "end": 6.18
   }
  },
  "e2al43-c4-wild": {
@@ -113,46 +113,46 @@
  },
  "e2al43-c5-deny": {
   "title": "E2AL-043 ch5: discourage the high-post entry",
-  "duration": 4.736,
+  "duration": 5.901,
   "marks": {
    "start": 0.0,
    "flash": 0.5,
    "drop": 1.2,
    "p_back": 2.4,
    "p_back_c": 3.136,
-   "end": 4.736
+   "end": 5.901
   }
  },
  "e2al43-c5-hilo": {
   "title": "E2AL-043 ch5: high-post catch -> hilo",
-  "duration": 7.181,
+  "duration": 7.232,
   "marks": {
    "start": 0.0,
-   "p_hp": 1.238,
-   "p_hp_c": 1.802,
-   "catch": 1.802,
-   "p_hilo": 2.902,
-   "p_hilo_c": 3.402,
-   "meet": 3.402,
-   "p_out": 4.802,
-   "p_out_c": 5.581,
-   "end": 7.181
+   "p_hp": 1.44,
+   "p_hp_c": 1.86,
+   "catch": 1.86,
+   "p_hilo": 2.96,
+   "p_hilo_c": 3.46,
+   "meet": 3.46,
+   "p_out": 4.86,
+   "p_out_c": 5.632,
+   "end": 7.232
   }
  },
  "e2al43-c5-kick": {
   "title": "E2AL-043 ch5: high-post catch -> kick",
-  "duration": 7.585,
+  "duration": 8.217,
   "marks": {
    "start": 0.0,
-   "p_hp": 1.238,
-   "p_hp_c": 1.802,
-   "catch": 1.802,
-   "p_kick": 2.902,
-   "p_kick_c": 3.649,
-   "closeout": 3.649,
-   "p_back": 5.249,
-   "p_back_c": 5.985,
-   "end": 7.585
+   "p_hp": 1.44,
+   "p_hp_c": 1.86,
+   "catch": 1.86,
+   "p_kick": 2.96,
+   "p_kick_c": 3.691,
+   "closeout": 3.691,
+   "p_back": 5.291,
+   "p_back_c": 6.027,
+   "end": 8.217
   }
  },
  "e2al43-c6-fast": {
@@ -186,15 +186,15 @@
  },
  "e2al43-c6-skip": {
   "title": "E2AL-043 ch6: the skip pass (weak-side wing closes out short)",
-  "duration": 6.496,
+  "duration": 5.818,
   "marks": {
    "start": 0.0,
    "p_skip": 1.0,
-   "p_skip_c": 2.46,
-   "closeout": 2.46,
-   "p_back": 4.16,
-   "p_back_c": 4.896,
-   "end": 6.496
+   "p_skip_c": 1.782,
+   "closeout": 1.782,
+   "p_back": 3.482,
+   "p_back_c": 4.218,
+   "end": 5.818
   }
  },
  "e2al43-c7-good": {
@@ -255,16 +255,16 @@
  },
  "e2al43-m-top": {
   "title": "E2AL-043 ch10 mistake: too much top pressure, the high post opens",
-  "duration": 5.95,
+  "duration": 5.864,
   "marks": {
    "start": 0.0,
    "retreat": 0.4,
    "chase": 1.2,
-   "p_hp": 2.061,
-   "p_hp_c": 2.73,
-   "shot": 3.83,
-   "shot_in": 4.75,
-   "end": 5.95
+   "p_hp": 2.224,
+   "p_hp_c": 2.644,
+   "shot": 3.744,
+   "shot_in": 4.664,
+   "end": 5.864
   }
  },
  "e2al43-m-gap": {
@@ -312,7 +312,7 @@
  },
  "e2al43-g1": {
   "title": "E2AL-043 ch11 possession 1: perimeter ball circulation",
-  "duration": 15.541,
+  "duration": 14.863,
   "marks": {
    "start": 0.0,
    "p_wing": 0.7,
@@ -322,17 +322,17 @@
    "p_rev2": 4.022,
    "p_rev2_c": 4.758,
    "p_skip": 5.758,
-   "p_skip_c": 7.218,
-   "closeout": 7.218,
-   "shot": 8.068,
-   "rim": 9.118,
-   "boxout": 8.188,
-   "reb": 9.918,
-   "secured": 9.918,
-   "p_outlet": 11.481,
-   "p_outlet_c": 12.341,
-   "run": 12.491,
-   "end": 15.541
+   "p_skip_c": 6.54,
+   "closeout": 6.54,
+   "shot": 7.39,
+   "rim": 8.44,
+   "boxout": 7.51,
+   "reb": 9.24,
+   "secured": 9.24,
+   "p_outlet": 10.803,
+   "p_outlet_c": 11.663,
+   "run": 11.813,
+   "end": 14.863
   }
  },
  "e2al43-g2": {

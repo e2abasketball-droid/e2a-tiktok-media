@@ -1,0 +1,129 @@
+{
+ "limit": 3.0,
+ "target": 2.8,
+ "plays": {
+  "e2al43-c4-good": [],
+  "e2al43-c4-late": [],
+  "e2al43-c4-wild": [
+   {
+    "player": "O5",
+    "dwell": 1.92,
+    "from": 2.8414,
+    "to": 4.758
+   }
+  ],
+  "e2al43-c5-deny": [
+   {
+    "player": "O5",
+    "dwell": 1.56,
+    "from": 3.4621,
+    "to": 5.0212
+   }
+  ],
+  "e2al43-c5-hilo": [
+   {
+    "player": "O5",
+    "dwell": 0.69,
+    "from": 0.6247,
+    "to": 1.3148
+   }
+  ],
+  "e2al43-c5-kick": [
+   {
+    "player": "O5",
+    "dwell": 1.36,
+    "from": 6.0123,
+    "to": 7.3757
+   }
+  ],
+  "e2al43-c6-fast": [],
+  "e2al43-c6-skip": [],
+  "e2al43-c6-slow": [],
+  "e2al43-c7-bad": [
+   {
+    "player": "O5",
+    "dwell": 0.95,
+    "from": 4.807,
+    "to": 5.762
+   }
+  ],
+  "e2al43-c7-good": [],
+  "e2al43-c8-nobox": [],
+  "e2al43-c8-reb": [],
+  "e2al43-cmp-122": [],
+  "e2al43-cmp-23": [],
+  "e2al43-cmp-32": [],
+  "e2al43-form": [],
+  "e2al43-g1": [
+   {
+    "player": "O5",
+    "dwell": 1.21,
+    "from": 6.2771,
+    "to": 7.49
+   }
+  ],
+  "e2al43-g2": [
+   {
+    "player": "O5",
+    "dwell": 6.11,
+    "from": 4.2325,
+    "to": 10.344
+   }
+  ],
+  "e2al43-g3-bad": [
+   {
+    "player": "O5",
+    "dwell": 1.04,
+    "from": 1.058,
+    "to": 2.0953
+   }
+  ],
+  "e2al43-g3-good": [
+   {
+    "player": "O5",
+    "dwell": 1.04,
+    "from": 1.058,
+    "to": 2.0953
+   }
+  ],
+  "e2al43-m-base": [
+   {
+    "player": "O4",
+    "dwell": 1.19,
+    "from": 3.1818,
+    "to": 4.372
+   }
+  ],
+  "e2al43-m-gap": [
+   {
+    "player": "O1",
+    "dwell": 3.39,
+    "from": 1.8063,
+    "to": 5.198
+   },
+   {
+    "player": "O5",
+    "dwell": 1.59,
+    "from": 2.0471,
+    "to": 3.633
+   }
+  ],
+  "e2al43-m-top": [
+   {
+    "player": "O5",
+    "dwell": 0.72,
+    "from": 1.3586,
+    "to": 2.0758
+   }
+  ],
+  "e2al43-m-weak": [
+   {
+    "player": "O3",
+    "dwell": 4.3,
+    "from": 1.7555,
+    "to": 6.053
+   }
+  ],
+  "e2al43-rot": []
+ }
+}

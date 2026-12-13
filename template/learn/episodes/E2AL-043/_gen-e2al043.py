@@ -50,6 +50,9 @@ CAM_TOP = cam(COURT, pitch=16, fov=40, safe=(0.03, 0.03, 0.11, 0.07))
 CAM_TOP_PANEL = cam(COURT, pitch=16, fov=40, safe=(0.03, 0.34, 0.11, 0.07))
 CAM_CLOSE = cam((-4.0, 7.4, 0.0, 8.6), pitch=36, safe=(0.04, 0.04, 0.13, 0.15))
 CAM_CLOSE_L = cam((-7.4, 4.0, 0.0, 8.6), pitch=36, safe=(0.04, 0.04, 0.13, 0.15))
+# V2 C-043-4 (SYS-9): the close camera cut the outlet receiver (08-secure) and the shot arc (10-m06-bad)
+CAM_CLOSE_OUT = cam((-4.0, 7.4, 0.0, 10.6), pitch=36, safe=(0.04, 0.04, 0.13, 0.15))
+CAM_CLOSE_TALL = {'type': 'orbit', **fit_orbit(box(-4.0, 7.4, 0.0, 8.6, h=5.0), 0, 36, 38, A, safe=(0.04, 0.04, 0.13, 0.15), dmax=40)}
 CAM_INTRO_A = {**CAM_MAIN, 'yaw': -24, 'pitch': 46, 'dist': round(CAM_MAIN['dist'] * 0.92, 3)}
 key = lambda at, rig, ease='inOut': {'at': r3(at), 'rig': rig, 'ease': ease}
 
@@ -241,8 +244,8 @@ def build(words, voice, music=None):
            band(['X4', 'X5'], W(2, 'lows') - 0.2, t1, WHITE, 0.16), ftext('FREE-THROW LINE', 0.0, 5.8, W(2, 'free-throw') - 0.1, t1, 0.42)],
           pins([('X1', 'TOP', W(2, 'top') - 0.1, t1, 'gold'), ('X2', 'WING', W(2, 'wings') - 0.1, t1, 'gold'), ('X3', 'WING', W(2, 'wings'), t1, 'gold'),
                 ('X4', 'LOW', W(2, 'lows') - 0.1, t1, 'gold'), ('X5', 'LOW', W(2, 'lows'), t1, 'gold')]))
-    item('caption', W(2, 'top'), W(2, 'wings') - 0.1, text='1 · TOP', sub='above the free-throw line')
-    item('caption', W(2, 'wings'), W(2, 'lows') - 0.1, text='2 · WINGS', sub='just outside the elbows')
+    item('caption', W(2, 'top'), W(2, 'wings') - 0.1, text='1 · TOP', sub='above the line')  # V2 SYS-7: shorter
+    item('caption', W(2, 'wings'), W(2, 'lows') - 0.1, text='2 · WINGS')  # V2 SYS-7: 1.56 s on screen, sub dropped (narrated)
     item('caption', W(2, 'lows'), t1 + 0.1, text='2 · LOWS', sub='on the blocks')
     t0, t1 = t1, c(4)
     still('01-goals', t0, t1, 'form', 0.0, CAM_PANEL, [protect(W(3, 'keep') - 0.1, t1), ring('X1', W(3, 'pressure') - 0.1, t1, GOLD, 1.0, True)])
@@ -259,8 +262,8 @@ def build(words, voice, music=None):
     t0, t1 = t1, r3(W(5, 'In') - 0.2)
     still('01-vs32a', t0, t1, 'cmp-122', 0.0)
     item('diagram', t0, t1 + 0.2, heading='THE 1-2-2 AND THE 3-2: THE SAME SHAPE ON PAPER', panels=[
-        {'play': 'cmp-122', 't0': 0.0, 't1': PW, 'label': '1-2-2', 'sub': 'E2AL-043', 'tone': 'gold'},
-        {'play': 'cmp-32', 't0': 0.0, 't1': PW, 'label': '3-2', 'sub': 'E2AL-012', 'tone': 'white'}])
+        {'play': 'cmp-122', 't0': 0.0, 't1': PW, 'label': '1-2-2', 'sub': 'The 1-2-2 Half-Court Zone Defense', 'tone': 'gold'},
+        {'play': 'cmp-32', 't0': 0.0, 't1': PW, 'label': '3-2', 'sub': 'The 3-2 Zone Defense', 'tone': 'white'}])  # V2 C-043-2 (SYS-11): titles, not codes
     t0, t1 = t1, r3(W(5, 'The', 2) - 0.2)
     still('01-vs32b', t0, t1, 'cmp-122', PC)
     item('diagram', t0, t1 + 0.3, heading='THE DIFFERENCE: WHO TAKES THE CORNER', panels=[
@@ -269,7 +272,7 @@ def build(words, voice, music=None):
     cut['c1p'] = t1
     t0, t1 = t1, chc(6)
     still('01-press', t0, t1, 'cmp-122', PC, CAM_MAIN, [ring('X3', t0, t1, GOLD, 1.0, True), protect(t0, t1)])
-    item('caption', t0 + 0.05, t1 + 0.1, text='THE RULES MAKE THE ZONE, NOT THE NAME', sub='half court · not our 1-2-2 full-court press (E2AL-025)')
+    item('caption', t0 + 0.05, t1 + 0.1, text='THE RULES MAKE THE ZONE, NOT THE NAME', sub='half court · not our 1-2-2 full-court press')  # V2 C-043-2
     cut['ch2'] = t1
 
     # ============================================================================ CH2 INDIVIDUAL RESPONSIBILITIES
@@ -461,7 +464,7 @@ def build(words, voice, music=None):
                ('X2', 'THE CRASHER', W(34, 'crasher,') - 0.4, t1, 'gold'), ('X1', 'LONG REBOUND', W(34, 'long') - 0.4, t1, 'gold')]))
     badge(t0, t1, 'EVERYONE HAS A BODY')
     t0, t1 = t1, chc(36)
-    mov('08-secure', t0, t1, 'c8-reb', m8['rim'] - 0.2, m8['p_outlet_c'] + 0.8, CAM_CLOSE, lead=0.1,
+    mov('08-secure', t0, t1, 'c8-reb', m8['rim'] - 0.2, m8['p_outlet_c'] + 0.8, CAM_CLOSE, lead=0.1, cm1=CAM_CLOSE_OUT,
         ov=[ring('X4', t0 + 0.2, t1, GOLD, 1.0, True)])
     item('caption', S(35), W(35, 'Secure') - 0.1, text='LEGAL CONTACT', sub='no holding · no pushing')
     item('caption', W(35, 'Secure'), t1 + 0.1, text='SECURE · OUTLET')
@@ -509,8 +512,8 @@ def build(words, voice, music=None):
         (42, 'opens.', 'm-top', mt['retreat'] - 0.2, mt['shot_in'], 'form', mf['p_wing'] - 0.3, mf['p_wing_c'] + 1.0, 'TOP DEFENDER CHASES', 'PRESSURE, DO NOT CHASE', 'X1', 'X1'),
         (43, 'middle.', 'm-gap', mg['wide'] - 0.2, mg['layup_in'], 'rot', 0.0, mr['p_wing_c'] + 0.6, 'WINGS TOO WIDE', 'STAY IN THE GAPS', 'X3', 'X3'),
         (44, 'coverage.', 'c4-late', ml['p_corner'] - 0.2, ml['shot_in'], 'c4-good', m4['p_corner'] - 0.2, m4['closeout'] + 1.0, 'THE WING WAITS', 'LEAVE ON THE PASS', 'X3', 'X3'),
-        (45, 'free.', 'm-base', mbs['p_corner'] - 0.2, mbs['layup_in'], 'c4-good', m4['p_corner'] - 0.2, m4['closeout'] + 1.0, 'THE LOW DRIFTS', 'STAY HOME ON THE BLOCK', 'X5', 'X5'),
-        (46, 'open.', 'm-weak', mwk['high'] - 0.2, mwk['shot_in'], 'rot', mr['p_wing'] - 0.3, mr['p_wing_c'] + 1.0, 'WEAK-SIDE WING STAYS HIGH', 'SINK TO THE FREE-THROW LINE', 'X2', 'X2'),
+        (45, 'free.', 'm-base', mbs['p_corner'] - 0.2, mbs['layup_in'], 'c4-good', m4['p_corner'] - 0.2, m4['closeout'] + 1.0, 'THE LOW DRIFTS', 'STAY ON THE BLOCK', 'X5', 'X5'),
+        (46, 'open.', 'm-weak', mwk['high'] - 0.2, mwk['shot_in'], 'rot', mr['p_wing'] - 0.3, mr['p_wing_c'] + 1.0, 'WEAK-SIDE WING STAYS HIGH', 'SINK INSIDE', 'X2', 'X2'),
         (47, 'shot.', 'c8-nobox', mnb['shot'] - 0.2, mnb['reb'] + 0.6, 'c8-reb', m8['shot'] - 0.2, m8['reb'] + 0.4, 'NOBODY BOXES OUT', 'FIND A BODY', 'O3', 'X2'),
     ]
     cut['m1'] = c(42, 0.3)
@@ -524,6 +527,7 @@ def build(words, voice, music=None):
         b = c(k + 1) if k < 47 else chc(48)
         cut[f'm{i + 2}' if k < 47 else 'ch11'] = b
         cm = CAM_CLOSE if pb in CLOSEPL else CAM_MAIN
+        cm = CAM_CLOSE_TALL if pb == 'c8-nobox' else cm   # V2 SYS-9: the shot arc stays in frame
         add(f'10-m{i + 1:02d}-bad', a, pb, RM(a, split, fit(a, split, b0, b1, lead=0.1)), [key(a, cm), key(split, push(cm, 0.97), 'linear')],
             markers(a, split) + passes(pb, b0 - 0.1, 99, a, split) + ([ring(rb, a + 0.4, split, RED, 0.9)] if rb else []))
         cmg = CAM_CLOSE if pg in CLOSEPL else CAM_MAIN
@@ -571,7 +575,7 @@ def build(words, voice, music=None):
     learn.append({'type': 'ring_dummy'}) if False else None
     cut['summary'] = chc(56)
     live('11-g3-good', 'g3-good', cut['g3g'], cut['summary'], 'POSSESSION 3 · CORRECTED', p0=0.3, p1=mg3g['secured'] + 0.6, lead=0.1)
-    item('caption', S(55), cut['summary'] + 0.1, text='CORRECTED: THE LOW CROSSES ON THE PASS', sub='contested shot · defensive rebound')
+    item('caption', S(55) + 0.7, cut['summary'] + 0.1, text='CORRECTED: THE LOW CROSSES ON THE PASS', sub='contested shot · defensive rebound')
 
     # =========================================================================================== SUMMARY + END
     t0 = cut['summary']
@@ -600,6 +604,25 @@ def build(words, voice, music=None):
     for a_, b_ in zip(shots, shots[1:]):
         assert b_['at'] > a_['at'], ('shot order', a_['id'], b_['id'])
 
+    # SYS-7 (13 Dec 2026, owner QA; same rule as E2AL-017 V2): reading time. A caption needs words / 3.3 + 0.6 s; a short one
+    # keeps its 'from' (voice anchor) and is held longer, up to the next caption. Whatever still cannot be read is reported.
+    caps = sorted([o for o in learn if o['type'] == 'caption'], key=lambda o: o['from'])
+    for c, nx in zip(caps, caps[1:] + [None]):
+        need = len((c['text'] + ' ' + c.get('sub', '')).split()) / 3.3 + 0.6
+        if c['to'] - c['from'] < need - 1e-3:
+            c['to'] = r3(min(c['from'] + need, nx['from'] if nx else c['from'] + need))
+            if c['to'] - c['from'] < need - 0.05:
+                print(f"SYS-7 short caption {c['from']:.2f} {c['to'] - c['from']:.2f}s < {need:.2f}s: {c['text']}", file=sys.stderr)
+
+    pts = sorted([o for o in learn if o['type'] == 'point'], key=lambda o: o['from'])
+    for c, nx in zip(pts, pts[1:] + [None]):
+        need = max(it['at'] + len(it['text'].split()) / 3.3 + 0.6 for it in c['items'])
+        if c['to'] < need - 1e-3:
+            nxc = min([o['from'] + 0.2 for o in learn if o['type'] in ('chapter', 'diagram', 'summary', 'outro') and o['from'] > c['from']] or [need])
+            c['to'] = r3(max(c['to'], min(need, nx['from'] if nx else need, nxc)))
+            if c['to'] < need - 0.05:
+                print(f"SYS-7 short point panel {c['from']:.2f} '{c['heading']}': last item {c['to'] - max(i['at'] for i in c['items']):.2f}s", file=sys.stderr)
+
     ep = {'id': 'e2al-043-1-2-2-half-court-zone', 'title': 'E2A LEARN 043 - The 1-2-2 Half-Court Zone Defense', 'fps': 30, 'voice': voice,
           'tail': r3(END - words[-1]['end']), 'autoSfx': False, 'pinV2': True, 'env': 'cinema', 'athleteRenderer': 'v33',
           'words': [{'text': w['text'], 'start': w['start'], 'end': w['end']} for w in words], 'noSubtitles': True,
@@ -622,6 +645,14 @@ if __name__ == '__main__':
     ap.add_argument('--meta')
     a = ap.parse_args()
     props, meta = build(json.load(open(a.words)), a.voice, a.music)
+    # SYS-3 (13 Dec 2026): a caption never covers the ball or the ball carrier (bottom strip -> top, else fail)
+    sys.path.insert(0, os.path.join(T, 'learn', 'tools'))
+    from caption_cover import place_captions  # noqa: E402
+    left = place_captions(props)
+    assert not left, ('SYS-3: captions cover the action at the bottom and at the top: reframe', left)
+    tops = [round(c['from'], 2) for c in props['learn'] if c.get('pos') == 'top']
+    if tops:
+        print('SYS-3 captions moved to the top at', tops, file=sys.stderr)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     json.dump(props, open(a.out, 'w'))
     if a.meta:
