@@ -18,17 +18,17 @@
  },
  "e2al28-m-deep": {
   "title": "E2AL-028 mistake 1: allowing the deep catch",
-  "duration": 6.312,
+  "duration": 6.459,
   "marks": {
    "start": 0.0,
    "entry": 2.4,
-   "entry_c": 3.095,
-   "catch": 3.095,
-   "deepcatch": 3.095,
-   "layup": 4.712,
-   "layup_in": 5.112,
-   "gather": 4.114,
-   "end": 6.312
+   "entry_c": 3.074,
+   "catch": 3.074,
+   "deepcatch": 3.074,
+   "layup": 4.859,
+   "layup_in": 5.259,
+   "gather": 4.261,
+   "end": 6.459
   },
   "calls": []
  },
@@ -206,7 +206,7 @@
  },
  "e2al28-dbl-base": {
   "title": "E2AL-028 example 5 + 8: baseline double after the first dribble, skip, closeout",
-  "duration": 8.37,
+  "duration": 7.838,
   "marks": {
    "start": 0.0,
    "entry": 0.8,
@@ -216,9 +216,9 @@
    "trap": 3.123,
    "sink": 2.073,
    "skip": 4.07,
-   "skip_c": 5.57,
-   "closeout": 4.19,
-   "end": 8.37
+   "skip_c": 5.038,
+   "closeout": 3.79,
+   "end": 7.838
   },
   "calls": [
    {

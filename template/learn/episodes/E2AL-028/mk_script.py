@@ -13,7 +13,7 @@ L=[
 [C,"He wants to seal you as close to the rim as possible."],
 [C,"Meet him early. Low hips, strong legs. Hold your ground, and move him higher, away from the block."],
 [D,"Use your body, not your hands. A light touch to feel him is legal. A push is a foul."],
-[C,"Every metre you take away from him makes his shot harder."],
+[C,"Every meter you take away from him makes his shot harder."],
 # ch3 defending behind (8-11)
 [C,"Example one. Defending behind. The post is high, outside the block."],
 [C,"The defender stays behind him. Chest close, one hand up to bother the catch."],

@@ -249,9 +249,9 @@ def build(words, voice, music=None):
         {'text': 'A push: foul', 'at': r3(W(6, 'push') - 0.1), 'tone': 'red'}])
     clip('02-higher', a7, t1, 'deep', [(a7, dp['higher'] + 0.4), (W(7, 'harder') + 0.2, dp['catch'] + 0.2), (t1, dp['out_c'] + 0.4)],
          [key(a7, CAM_POST), key(t1, CAM_POST)],
-         markers(a7, t1) + passes('deep', a7, t1) + [space(2.35, 2.0, a7, t1, 0.75, GOLD), ring('O5', W(7, 'metre') - 0.1, t1, WHITE, 1.0)],
+         markers(a7, t1) + passes('deep', a7, t1) + [space(2.35, 2.0, a7, t1, 0.75, GOLD), ring('O5', W(7, 'meter') - 0.1, t1, WHITE, 1.0)],
          [pin('O5', 'CATCHES HIGHER', W(7, 'harder') - 0.3, t1, 'white')])
-    item('caption', S(7), t1, text='EVERY METRE COUNTS', sub='a catch away from the block is a harder shot')
+    item('caption', S(7), t1, text='EVERY METER COUNTS', sub='a catch away from the block is a harder shot')
 
     # =========================================================================================== CH3 EXAMPLE 1: BEHIND
     card(3, 'Example 1 · the post is high')
@@ -436,14 +436,16 @@ def build(words, voice, music=None):
          [pin('X2', 'THE TRAPPER SPRINTS', W(42, 'sprints') - 0.2, a43, 'gold')], maxv=1.0)
     item('badge', S(42) - 0.1, a43, text='REPLAY')
     item('caption', S(42), W(42, 'sprints') - 0.2, text='DO NOT STAND AND WATCH', tone='red')
-    clip('11-ex8', a43, a44, 'dbl-base', [(a43, db['skip'] - 0.4), (W(43, 'skip') + 0.2, db['skip'] + 0.05), (W(43, 'sank'), db['skip'] + 0.5), (W(43, 'control') + 0.2, db['skip_c'] - 0.1),
-                                          (W(43, 'flyby') + 0.3, db['skip_c'] + 0.6), (a44, db['skip_c'] + 0.9)],
+    # V2 (C-028-2): the skip is capped (lands ~0.5 s sooner): 'control' / fly-by / end anchors moved +0.3 s of play time so
+    # the slow motion keeps the V1 profile (0.23-0.41x) and X3 is chopping at the catch on 'under control'
+    clip('11-ex8', a43, a44, 'dbl-base', [(a43, db['skip'] - 0.4), (W(43, 'skip') + 0.2, db['skip'] + 0.05), (W(43, 'sank'), db['skip'] + 0.5), (W(43, 'control') + 0.2, db['skip_c'] + 0.2),
+                                          (W(43, 'flyby') + 0.3, db['skip_c'] + 0.9), (a44, db['skip_c'] + 1.2)],
          [key(a43, CAM_MAIN), key(W(43, 'sank') - 0.2, CAM_MAIN), key(a44, CAM_MAIN)],
          markers(a43, a44) + passes('dbl-base', a43, a44) + calls('dbl-base', skip=('TRAP!', 'I GOT THE RIM!')) +
          [co('X3', db['skip'], db['skip_c'] + 0.4, W(43, 'sank') - 0.2, a44, True), ring('X3', W(43, 'sank') - 0.2, a44, GOLD, 1.0, True)],
          [pin('X3', 'CLOSES OUT UNDER CONTROL', W(43, 'closes') - 0.1, W(43, 'High') - 0.1, 'gold'), pin('X3', 'HIGH HAND · NO FLY-BY', W(43, 'High') - 0.1, a44, 'gold')], maxv=0.9)
     item('name', S(43) - 0.2, W(43, 'defender') - 0.1, text='EXAMPLE 8', sub='The skip pass.', kicker='RECOVERY')
-    clip('11-rim', a44, t1, 'dbl-base', [(a44, db['skip_c'] + 0.9), (t1, DUR['dbl-base'])], [key(a44, CAM_LPANEL), key(t1, CAM_LPANEL)],
+    clip('11-rim', a44, t1, 'dbl-base', [(a44, db['skip_c'] + 1.2), (t1, DUR['dbl-base'])], [key(a44, CAM_LPANEL), key(t1, CAM_LPANEL)],
          markers(a44, t1) + [space(*RIM, a44, t1, 0.95)], [], maxv=1.0)
     item('point', S(44) - 0.1, t1 + 0.1, side='left', heading='Rotation order', items=[
         {'text': '1 · Protect the rim', 'at': r3(W(44, 'Protect') - 0.05)}, {'text': '2 · Then the open shot', 'at': r3(W(44, 'then') - 0.05)},

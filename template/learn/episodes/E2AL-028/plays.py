@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """E2A LEARN 028 - POST DEFENSE AND DOUBLE TEAMS: every play of the lesson (game speed; the edit remaps time).
 
-Alignment 4-out 1-in (coach frame: sx metres right of the basket line seen from half court, y from the baseline, rim
+Alignment 4-out 1-in (coach frame: sx meters right of the basket line seen from half court, y from the baseline, rim
 (0, 1.575)): O1 top, O2 right wing (the entry passer), O3 left wing, O4 left corner, O5 the post on the right block.
 Xn guards On. Ball on the right wing: X2 on the ball, X1 in the gap (one pass away), X3 help side, X4 the LOW MAN in the
 lane (his man is in the far corner, two passes away), X5 on the post.
@@ -33,7 +33,7 @@ import json, math, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', '..', 'lib'))
-from playkit import r3, ball_rules, RIM  # noqa: E402
+from playkit import r3, ball_rules, RIM, flight  # noqa: E402
 from helpkit import HelpPlay, closeout, toward, smooth_tracks  # noqa: E402
 
 ALL = {}
@@ -45,7 +45,7 @@ D_WING = {'X1': (1.55, 7.25), 'X2': (4.6, 5.7), 'X3': (-1.6, 5.0), 'X4': (-1.1, 
 
 
 def behind_of(p, d=0.66):
-    """the spot d metres from the post toward the rim (defending behind)"""
+    """the spot d meters from the post toward the rim (defending behind)"""
     return toward(p, RIM, d)
 
 
@@ -152,7 +152,13 @@ def pressure(p, t0, t1):
 
 # ================================================================================================ ch2: deep position
 def deep(pid='e2al28-deep', title='E2AL-028 preventing deep position: meet him early, move him higher', passive=False):
-    p = setup(pid, title, post=(-0.2, 3.35), x5=(-0.12, 2.65))
+    if passive:
+        # V2 (QA C-028-1, FIBA art. 26): O5 starts OUTSIDE the lane (high side of the right block) and runs to the block
+        # later, so that he enters, seals, catches and scores in < 2.8 s in the restricted area (V1 started at (-0.2, 3.35),
+        # inside the lane from t = 0: 3.50 s). Entry, catch and layup keep their V1 times.
+        p = setup(pid, title, post=(3.25, 4.3))
+    else:
+        p = setup(pid, title, post=(-0.2, 3.35), x5=(-0.12, 2.65))
     pressure(p, 0.0, 2.6)
     if not passive:
         p.move('O5', 0.3, [(1.55, 2.78)], 'jog', tag='runs for the deep spot')
@@ -171,9 +177,9 @@ def deep(pid='e2al28-deep', title='E2AL-028 preventing deep position: meet him e
         c2 = p.pass_('O5', 'O2', c + 1.1, fl=pfl(p, 'O5', 'O2', c + 1.1), mark='out')
         return reg(p, end=c2 + 0.9)
     # m-deep: X5 late and passive, O5 seals on the block, catch, drop step, layup
-    p.move('O5', 0.3, [(1.4, 2.7), DEEP], 'jog', tag='runs to the block, seals deep')
-    p.move('X5', 0.9, [(1.75, 2.62)], 'walk', tag='late, passive (watches)')
-    seal(p, 1.6, 2.85)
+    p.move('O5', 0.55, [(3.2, 2.95), (2.72, 1.95)], 'jog', tag='runs to the block, seals deep (feet on the block)')
+    p.move('X5', 1.15, [(1.75, 2.62)], 'walk', tag='late, passive (watches)')
+    seal(p, max(1.6, p.m['O5'].t), 2.85)
     p.hold_to(2.4)
     c = entry(p, 2.4, style='bounce')
     p.mark('deepcatch', c)
@@ -250,7 +256,7 @@ def threeq(pid='e2al28-threeq', title='E2AL-028 example 2: three-quarter denial,
 # ================================================================================================ ex3: full front
 def front(pid='e2al28-front', title='E2AL-028 example 3: full-front denial, weak-side help takes the lob', help_=True):
     O2 = (5.75, 4.3)
-    post = (2.5, 2.2)
+    post = (2.75, 2.2)          # V2 (C-028-1): centre just outside the lane line (V1 2.5: inside the lane from t = 0)
     x5 = toward(post, O2, 0.66)
     deff = {'X2': (4.95, 4.85), 'X1': (1.9, 6.55), 'X3': (-1.6, 4.4), 'X4': (-0.6, 2.3) if help_ else (-5.95, 1.55)}
     p = setup(pid, title, post=post, x5=x5, off={'O2': O2}, deff=deff)
@@ -335,6 +341,8 @@ def dig(pid='e2al28-dig', title='E2AL-028 example 4: middle move, X1 digs from t
     p.hold_to(e + 0.4)
     k = r3(e + 0.4)
     if not stay:
+        # V2 (QA C-028-1): after the kick-out the post steps back out of the lane (V1 stayed at the middle spot: 3.68 s)
+        p.move('O5', k + 0.15, [(3.05, 3.0)], 'adjust', tag='steps out of the lane')
         cs = toward(O1n, RIM, 1.0)
         p.move('X1', e + 0.02, [toward(cs, dspot, 1.1)], 'run', tag='recovers')
         p.move('X1', p.m['X1'].t, [cs], 'adjust', tag='closeout: chop steps')
@@ -390,18 +398,24 @@ def dbl_base(pid='e2al28-dbl-base', title='E2AL-028 example 5 + 8: baseline doub
         return reg(p)
     p.hold_to(e + 1.4)
     k = r3(e + 1.4)
+    # V2 (QA C-028-2, SYS-2): the skip is capped at a 3.4 m apex (V1 flew 1.5 s, apex 4.42 m), so it lands ~0.5 s sooner.
+    # The rotation keeps (most of) its V1 margin at the catch: every reaction starts earlier by the flight time saved, at
+    # most 0.4 s (the defence reads the passer's pivot and look). The catch is still met by a controlled closeout.
+    pa, pb = p.pos('O5', k), p.pos('O4', k + 0.6)
+    fl_v1 = flight('overhead', math.hypot(pa[0] - pb[0], pa[1] - pb[1]))
     c2 = p.pass_('O5', 'O4', k, style='overhead', arc=3.4, mark='skip')
-    closeout(p, 'X3', k + 0.12, (-5.9, 2.1), chop=1.3)
+    q = r3(k - min(0.4, max(0.0, fl_v1 - (c2 - k))))
+    closeout(p, 'X3', q + 0.12, (-5.9, 2.1), chop=1.3)
     p.act('X3', {'type': 'contest', 'face': 'O4', 'from': r3(c2 - 0.1), 'to': r3(c2 + 1.0)})    # high hand
     p.call(k + 0.15, 'X3', 'BALL!')
-    p.move('X1', k + 0.2, [toward((-5.25, 6.55), RIM, 1.0)], 'run', tag='rotates to the wing')
-    p.move('X2', k + 0.25, [(1.9, 6.6)], 'run', tag='rotates to the middle (top and wing)')
-    p.move('X4', k + 0.15, [(1.6, 1.55), (0.75, 2.6)], 'run', tag='the trapper sprints back: rim and the open man')
-    p.move('X5', k + 0.75, [behind_of((3.62, 2.12))], 'adjust', tag='back on his man')
-    p.guard('X4', 'O2', k + 0.5)
-    p.guard('X1', 'O3', k + 1.4)
-    p.guard('X3', 'O4', k + 0.5)
-    p.mark('closeout', k + 0.12)
+    p.move('X1', q + 0.2, [toward((-5.25, 6.55), RIM, 1.0)], 'run', tag='rotates to the wing')
+    p.move('X2', q + 0.25, [(1.9, 6.6)], 'run', tag='rotates to the middle (top and wing)')
+    p.move('X4', q + 0.15, [(1.6, 1.55), (0.75, 2.6)], 'run', tag='the trapper sprints back: rim and the open man')
+    p.move('X5', q + 0.75, [behind_of((3.62, 2.12))], 'adjust', tag='back on his man')
+    p.guard('X4', 'O2', q + 0.5)
+    p.guard('X1', 'O3', q + 1.4)
+    p.guard('X3', 'O4', q + 0.5)
+    p.mark('closeout', q + 0.12)
     p.hold_to(c2 + 1.6)
     return reg(p, end=c2 + 1.9)
 
