@@ -1,0 +1,7 @@
+NEAR    [e2al57-c5-short] pass O4→O5 (chest) 2.662-3.062: X4 at 2.74s, 0.69 m from the body axis, ball 1.27 m high
+NEAR    [e2al57-c5-static] pass O4→O5 (bounce) 2.598-3.098: X4 at 2.7s, 0.71 m from the body axis, ball 0.65 m high
+NEAR    [e2al57-c6-hilo] pass O5→O4 (bounce) 3.049-3.549: X5 at 3.13s, 0.66 m from the body axis, ball 0.78 m high
+NEAR    [e2al57-c7-skip] pass O3→O2 (overhead) 1-1.782: X1 at 1.08s, 0.6 m from the body axis, ball 2.39 m high
+NEAR    [e2al57-g3-bad] pass O2→O5 (bounce) 5.704-6.204: X2 at 5.8s, 0.65 m from the body axis, ball 0.69 m high
+NEAR    [e2al57-m-cut] pass O2→O5 (bounce) 2.26-2.81: X2 at 2.34s, 0.63 m from the body axis, ball 0.81 m high
+25 plays, 61 passes/shots: 0 CONTACT/INTERCEPT, 6 NEAR
