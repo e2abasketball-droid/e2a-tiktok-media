@@ -219,7 +219,7 @@ def build(words, voice, music=None):
          [band(FRONT, S(2) - 0.1, t1), pin('X1', 'FRONT LINE', S(2), t1, 'white'), route('O1', 2.0, 4.8, W(2, 'push') - 0.2, t1, RED, True),
           ftext('SIDELINE', 6.9, 18.2, W(2, 'sideline') - 0.3, t1, 0.6, RED)] + passes('c1-shape', 0, 1, W(2, 'inbound') - 0.4, W(2, 'push')))
     item('caption', S(2), W(2, 'push') - 0.15, text='FRONT LINE: ALLOW THE INBOUND')
-    item('caption', W(2, 'push'), t1, text='…THEN PUSH THE BALL TO THE SIDELINE')
+    item('caption', W(2, 'push'), t1, text='…THEN FORCE THE SIDELINE')
     t0 = cut['c1b']
     cut['c1c'] = r3(S(4) - 0.2)
     t1 = cut['c1c']
@@ -274,7 +274,7 @@ def build(words, voice, music=None):
          lines_ov(t0, t1, 0.12) + [space(ox, oy, S(8), t1, 1.0, 1.8), ring('O3', S(8), t1, GOLD, 1.0, True),
                                    cov('X1', 'O3', W(8, 'two') - 0.1, t1, GOLD), cov('X4', 'O3', W(8, 'two') - 0.1, t1, GOLD), cov('X2', 'O3', W(8, 'two'), t1, GOLD)],
          [pin('O3', 'IN THE GAP', S(8), W(8, 'two') - 0.1, 'gold'), pin('O3', 'WHO TAKES HIM?', W(8, 'decide') - 0.2, t1, 'gold')])
-    item('caption', S(8), W(8, 'In', 1) - 0.1, text='STAND IN THE GAPS, NOT BEHIND A DEFENDER')
+    item('caption', S(8), W(8, 'In', 1) - 0.1, text='IN THE GAPS, NOT BEHIND DEFENDERS')
     item('caption', W(8, 'In', 1), t1, text='TWO DEFENDERS MUST DECIDE')
     t0 = cut['c2c']
     cut['ch3'] = r3(S(10) - 0.6)
@@ -310,7 +310,7 @@ def build(words, voice, music=None):
          passes('c3-reverse', 2, 5, t0, t1) + [route('X1', 3.3, 5.8, W(12, 'sideways') - 0.4, t1, WHITE, True), route('X2', 3.3, 5.8, W(12, 'sideways') - 0.4, t1, WHITE, True),
                                                space(gx, gy, W(12, 'gap') - 0.1, t1, 1.0, 1.8)],
          [pin('X1', 'RUNS SIDEWAYS', W(12, 'sideways') - 0.1, W(12, 'gap') - 0.1, 'white'), pin('O3', 'GAP', W(12, 'gap'), t1, 'gold')])
-    item('caption', S(12), W(12, 'The', 1) - 0.1, text='BACK TO THE INBOUNDER, THEN ACROSS')
+    item('caption', S(12), W(12, 'The', 1) - 0.1, text='INBOUNDER, THEN ACROSS')
     item('caption', W(12, 'The', 1), t1, text='THE FRONT LINE SLIDES · A GAP OPENS')
     t0 = cut['c3c']
     cut['c3d'] = r3(S(14) - 0.2)
@@ -453,7 +453,7 @@ def build(words, voice, music=None):
           ring('O1', W(29, 'closely') - 0.2, t1, RED, 1.1, True)],
          [pin('O1', 'CLOSELY GUARDED · 5 S', W(29, 'closely'), t1, 'red')])
     item('badge', t0, t1, text='INCORRECT', tone='red')
-    item('caption', S(29), W(29, 'Pick') - 0.1, text='SIDELINE DRIBBLING LEADS YOU INTO THE TRAP', tone='red')
+    item('caption', S(29), W(29, 'Pick') - 0.1, text='SIDELINE DRIBBLING INVITES THE TRAP', tone='red')
     item('caption', W(29, 'Pick'), t1, text='CLOSELY GUARDED: 5 SECONDS', tone='red', sub='FIBA Art. 27 · within 1 m, active guarding')
 
     # =========================================================================================== CH7 THE SECOND LINE
@@ -541,7 +541,7 @@ def build(words, voice, music=None):
                                                      pin('O5', '...BUYS A BETTER FORWARD PASS', W(42, 'better'), gA - 0.15, 'gold')], maxv=1.12)
     clip('09-line', gA - 0.15, t1, 'p1', [(gA - 0.15, 8.9), (t1, 9.6)], hold(C_MID, gA - 0.15, t1, 0.95),
          [ftext('HALF LINE · NO WAY BACK', 0.0, 14.0, gA, t1, 0.7, RED), ring('O1', gA, t1, GOLD, 1.0)], maxv=0.4)
-    item('caption', gA, t1, text='BALL IN THE FRONTCOURT: NO RETURN TO THE BACKCOURT', tone='red', sub='FIBA Art. 30')
+    item('caption', gA, t1, text='FRONTCOURT: NO RETURN TO THE BACKCOURT', tone='red', sub='FIBA Art. 30')
     t0 = cut['c9c']
     cut['ch10'] = r3(S(44) - 0.6)
     t1 = cut['ch10']
@@ -552,10 +552,10 @@ def build(words, voice, music=None):
     t0 = cut['ch10']
     item('chapter', t0, Ee(44) + 0.6, n=10, total=11, title='COMMON MISTAKES', sub='Incorrect → correct')
     MI = [(45, 'Get', 'c10-outside', 1.4, 'STAYING OUTSIDE THE PRESS', ['O3', 'O5'], 'c3-flash', 2.3, 'GET INSIDE IT', ['O3'], C_FULL),
-          (46, 'Fill', 'c2-behind', 1.6, 'AN EMPTY GAP BETWEEN THE LINES', ['O3'], 'c4-gap', 2.4, 'FILL IT', ['O3'], C_BACK),
+          (46, 'Fill', 'c2-behind', 1.6, 'EMPTY GAP BETWEEN THE LINES', ['O3'], 'c4-gap', 2.4, 'FILL IT', ['O3'], C_BACK),
           (47, 'Pass', 'c6-dribble', 2.0, 'DRIBBLING DOWN THE SIDELINE', ['O1'], 'c6-early', 2.5, 'PASS EARLY', ['O1'], C_TIGHT),
           (48, 'Look', 'c1-shape', 2.6, 'CATCHING WITHOUT A NEXT PASS', ['O1'], 'c3-reverse', 2.2, 'LOOK FIRST', ['O1'], C_TIGHT),
-          (49, 'Step', 'c4-behind', 1.6, 'HIDING BEHIND A DEFENDER', ['O3'], 'c4-behind', 4.2, 'STEP INTO THE GAP', ['O3'], C_BACK),
+          (49, 'Step', 'c4-behind', 1.6, 'HIDING BEHIND A DEFENDER', ['O3'], 'c4-behind', 4.2, 'INTO THE GAP', ['O3'], C_BACK),
           (50, 'Spread', 'c10-crowd', 1.6, 'TWO PLAYERS IN ONE SPACE', ['O2', 'O3'], 'c2-align', 2.0, 'SPREAD OUT', ['O2', 'O3'], C_BACK),
           (51, 'Reverse', 'c10-force', 1.8, 'FORCING THE MIDDLE', ['O1'], 'c5-reverse', 3.3, 'REVERSE IT', ['O4'], C_TIGHT),
           (52, 'Stretch', 'c10-nodeep', 1.7, 'NOBODY DEEP', ['O5'], 'c2-align', 2.0, 'STRETCH THE SAFETY', ['O5'], C_FULL),
@@ -656,6 +656,23 @@ def build(words, voice, music=None):
     item('bug', g_two + 0.4, cut['outro'])
     item('progress', g_two, cut['outro'], marks=[r3(c) for c in chs[1:]], end=r3(cut['outro']))
 
+    # SYS-7 (13 Dec): reading time. A caption / point needs words / 3.3 + 0.6 s on screen; when it is shorter, its 'to'
+    # is extended up to the next item of the same type (the 'from' is a voice anchor and never moves).
+    def nwords(it):
+        if it['type'] == 'caption':
+            return len((it['text'] + ' ' + it.get('sub', '')).split())
+        return len(it.get('heading', '').split()) + sum(len(x['text'].replace('→', ' ').split()) for x in it['items'])
+    READ_SHORT = []
+    for typ in ('caption', 'point'):
+        its = sorted([it for it in learn if it['type'] == typ], key=lambda it: it['from'])
+        for k, it in enumerate(its):
+            need = nwords(it) / 3.3 + 0.6
+            if it['to'] - it['from'] >= need:
+                continue
+            lim = its[k + 1]['from'] - 0.05 if k + 1 < len(its) else END
+            it['to'] = r3(max(it['to'], min(it['from'] + need, lim)))
+            if it['to'] - it['from'] < need - 1e-3:
+                READ_SHORT.append((typ, it['from'], round(it['to'] - it['from'], 2), round(need, 2), it.get('text') or it.get('heading')))
     ep = {'id': 'e2al-011-breaking-221-press', 'title': 'E2A LEARN 011 - Breaking a 2-2-1 Full-Court Press', 'fps': 30, 'voice': voice,
           'tail': r3(END - words[-1]['end']), 'autoSfx': False, 'pinV2': True, 'env': 'cinema', 'athleteRenderer': 'v33',
           'words': [{'text': w['text'], 'start': w['start'], 'end': w['end']} for w in words], 'noSubtitles': True,
@@ -664,7 +681,7 @@ def build(words, voice, music=None):
         ep['music'] = {'src': music, 'volume': 1}
     chapters = [{'n': 0, 'title': 'Intro', 'start': 0.0}] + [{'n': n, 'title': CHAPTERS[n - 1], 'start': r3(chs[n - 1])} for n in range(1, 12)] + \
                [{'n': 12, 'title': 'The seven principles', 'start': r3(cut['summary'])}]
-    meta = {'duration': END, 'cuts': {k: r3(v) for k, v in cut.items()}, 'chapters': chapters, 'speeds': SPEEDS,
+    meta = {'read_short': READ_SHORT, 'duration': END, 'cuts': {k: r3(v) for k, v in cut.items()}, 'chapters': chapters, 'speeds': SPEEDS,
             'cams': {'FULL': C_FULL, 'BACK': C_BACK, 'TIGHT': C_TIGHT, 'MID': C_MID, 'FRONT': C_FRONT, 'SUM': C_SUM}}
     return {'episode': ep, 'learn': learn}, meta
 

@@ -4812,13 +4812,13 @@
    "type": "hold",
    "player": "O4",
    "from": 6.413,
-   "to": 7.413
+   "to": 7.546
   },
   {
    "type": "pass",
    "from": "O4",
    "to": "O2",
-   "t0": 7.413,
+   "t0": 7.546,
    "t1": 8.44,
    "style": "chest",
    "eyes": 0.35,
@@ -4887,12 +4887,12 @@
     "type": "face",
     "face": "ball",
     "from": 0.0,
-    "to": 7.12
+    "to": 7.24
    },
    {
     "type": "catchReady",
     "face": "O4",
-    "from": 7.12,
+    "from": 7.24,
     "to": 8.5
    },
    {
@@ -4939,24 +4939,24 @@
     "type": "catchReady",
     "face": "O1",
     "from": 5.26,
-    "to": 6.46
+    "to": 6.48
    },
    {
     "type": "face",
-    "face": "ball",
-    "from": 6.46,
-    "to": 7.1
+    "face": "rim",
+    "from": 6.48,
+    "to": 7.22
    },
    {
     "type": "face",
     "face": "O2",
-    "from": 7.1,
-    "to": 7.64
+    "from": 7.22,
+    "to": 7.76
    },
    {
     "type": "face",
     "face": "ball",
-    "from": 7.64,
+    "from": 7.76,
     "to": 9.74
    }
   ],
@@ -5130,7 +5130,7 @@
   "trap": 3.858,
   "outlet": 5.558,
   "outlet_c": 6.413,
-  "weak": 7.413,
+  "weak": 7.546,
   "weak_c": 8.44,
   "end": 9.74
  },

@@ -41,7 +41,7 @@
    "eight_start": 1.758,
    "back": 2.758,
    "back_c": 3.323,
-   "across": 4.323,
+   "across": 4.355,
    "across_c": 5.249,
    "gap": 5.549,
    "end": 8.34
@@ -58,7 +58,7 @@
    "eight_start": 1.758,
    "behind": 2.758,
    "behind_c": 3.384,
-   "ahead": 4.548,
+   "ahead": 4.654,
    "ahead_c": 5.548,
    "end": 6.948
   }
@@ -73,7 +73,7 @@
    "catch": 1.758,
    "eight_start": 1.758,
    "change": 2.208,
-   "ahead": 4.508,
+   "ahead": 4.519,
    "ahead_c": 5.413,
    "end": 6.613
   }
@@ -134,7 +134,7 @@
    "one_side": 2.108,
    "back": 3.508,
    "back_c": 4.105,
-   "across": 5.105,
+   "across": 5.167,
    "across_c": 6.061,
    "attack": 6.311,
    "forward": 8.317,
@@ -155,7 +155,7 @@
    "one_side": 2.108,
    "back": 3.508,
    "back_c": 4.105,
-   "across": 5.505,
+   "across": 5.567,
    "across_c": 6.461,
    "back2": 7.961,
    "back2_c": 8.748,
@@ -176,7 +176,7 @@
    "eight_start": 1.758,
    "sideline": 2.158,
    "trap_coming": 2.958,
-   "early": 3.258,
+   "early": 3.294,
    "early_c": 4.188,
    "end": 7.136
   }
@@ -195,7 +195,7 @@
    "trap": 3.858,
    "outlet": 5.558,
    "outlet_c": 6.413,
-   "weak": 7.413,
+   "weak": 7.546,
    "weak_c": 8.44,
    "end": 9.74
   }
@@ -300,7 +300,7 @@
    "behind": 4.728,
    "behind_c": 5.6,
    "attack": 5.9,
-   "three_two": 7.732,
+   "three_two": 7.848,
    "three_two_c": 8.742,
    "commit": 8.992,
    "two_one": 10.256,
@@ -392,14 +392,14 @@
    "eight_start": 1.758,
    "back": 2.758,
    "back_c": 3.323,
-   "across": 4.323,
+   "across": 4.355,
    "across_c": 5.249,
    "gap": 6.249,
    "gap_c": 6.885,
-   "ahead": 7.885,
+   "ahead": 7.889,
    "ahead_c": 8.783,
    "attack": 9.083,
-   "three_two": 10.915,
+   "three_two": 11.031,
    "three_two_c": 11.925,
    "commit": 12.175,
    "two_one": 13.439,
@@ -421,7 +421,7 @@
    "eight_start": 1.758,
    "sideline": 2.158,
    "trap_coming": 2.958,
-   "early": 3.258,
+   "early": 3.294,
    "early_c": 4.188,
    "middle": 5.188,
    "middle_c": 6.038,

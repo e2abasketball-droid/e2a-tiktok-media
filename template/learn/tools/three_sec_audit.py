@@ -7,14 +7,14 @@ front court (the ball's position, holder or pass line, is past the half line, y 
 released (the ball is no longer controlled) and when the ball goes back over the half line.
 
   python3 learn/tools/three_sec_audit.py tactical/plays/x.json [...] [--json out.json]
-  exit 1 if any FAIL (>= 3.0 s); WARN from 2.8 s (the margin the edit asks for).
+  exit 1 if any FAIL (> 2.8 s, SYS-1); WARN from 2.5 s. Lane = |x| <= 2.60, y <= 5.95 (SYS-1 margin for the feet).
 """
 import json, math, sys
 
 HALF = 14.0
-LANE_X, LANE_Y = 2.45, 5.8
+LANE_X, LANE_Y = 2.60, 5.95   # SYS-1: FIBA lane |x| <= 2.45, y <= 5.80 (lines belong to it) + 0.15 m for the feet
 DT = 0.02
-FAIL, WARN = 3.0, 2.8
+FAIL, WARN = 2.8, 2.5          # SYS-1: FAIL above 2.8 s (margin on the 3.0 s rule)
 
 
 def pos(tr, t):
@@ -55,7 +55,7 @@ def audit(path):
         live = ctl and b is not None and b[1] < HALF
         for p in off:
             x, y = pos(play['tracks'][p], t)
-            inside = abs(x) < LANE_X and y < LANE_Y
+            inside = abs(x) <= LANE_X and y <= LANE_Y
             if live and inside:
                 if run[p] is None:
                     run[p] = [t, t]
@@ -73,7 +73,7 @@ def audit(path):
         d = b - a
         if d >= WARN:
             res.append({'play': play['id'], 'player': p, 't0': round(a, 2), 't1': round(b, 2), 'dur': round(d, 2),
-                        'level': 'FAIL' if d >= FAIL else 'WARN'})
+                        'level': 'FAIL' if d > FAIL else 'WARN'})
     return res
 
 

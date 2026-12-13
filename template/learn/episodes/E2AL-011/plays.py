@@ -20,6 +20,33 @@ from playkit import r3, catmull, arclen  # noqa: E402
 from pb221 import setup221pb, S2, press221_spots  # noqa: E402
 
 ALL = {}
+
+# ---- SYS-2 (13 Dec, Learn data only, no engine change): the v33 render flies every pass as a gravity arc, apex ~ chord
+# height + g*T^2/8, so a long flight hangs the ball high. Chest / bounce passes are capped at an apex of 2.4 m (chord ~1.40 m
+# measured on ballV33) by delaying the RELEASE and keeping the catch time (every later event, mark and edit anchor is
+# keyed to the catch, so nothing downstream moves). Overhead passes keep their explicit fl (full court cap 4.0 m).
+import math as _m  # noqa: E402
+import playkit as _pk  # noqa: E402
+_T_CHEST = round(_m.sqrt(8 * (2.38 - 1.40) / 9.81), 3)
+_pass0 = _pk.Play.pass_
+
+
+def _pass_capped(self, a, b, t0, style='chest', fl=None, *args, **kw):
+    if style in ('chest', 'bounce') and fl is None and a == self.holder:
+        if self.ball and self.ball[-1]['type'] == 'pass':
+            t0 = max(t0, self.tb + kw.get('min_hold', 1.0))
+        pa, pb = self.pos(a, t0), self.pos(b, t0 + 0.6)
+        nat = _pk.flight(style, _m.hypot(pa[0] - pb[0], pa[1] - pb[1]))
+        if nat > _T_CHEST:
+            t_new = r3(t0 + nat - _T_CHEST)
+            last = self.ball[-1] if self.ball else None
+            if last and last['type'] == 'hold' and abs(last['to'] - t0) < 1e-3:
+                last['to'] = t_new          # a hold cut at the old release (dribble pick-up) runs to the new one
+            t0, fl = t_new, _T_CHEST
+    return _pass0(self, a, b, t0, style, fl, *args, **kw)
+
+
+_pk.Play.pass_ = _pass_capped
 CATCH = (4.6, 22.9)          # first catch right: wide, high (the 2-2-1 lets it in)
 CATCH_L = (-4.6, 22.9)
 SAFE = (2.2, 25.4)
@@ -127,8 +154,8 @@ def c3_flash():
             kinds={'X1': 'run', 'X2': 'run'})
     p.act('O3', {'type': 'face', 'face': 'rim', 'from': r3(c2 + 0.05), 'to': r3(c2 + 0.55)})
     p.move('O1', t2 + 0.3, [(5.6, 17.6), (5.8, 13.4)], 'run', tag='right lane')
-    t3 = r3(c2 + 1.164)              # V3 (SYS-2): flight capped at 1.0 s (was 1.16 s = 3.01 m apex), same catch time
-    c3 = p.pass_('O3', 'O2', t3, 'chest', fl=1.0, mark='ahead')
+    t3 = r3(c2 + 0.75)               # V3 (SYS-2): the chest cap delays the release, same catch time (was 1.16 s = 3.01 m apex)
+    c3 = p.pass_('O3', 'O2', t3, 'chest', mark='ahead')
     p.move('X4', t3 + 0.1, [(-3.6, 9.6)], 'run')
     p.move('X5', t3 + 0.15, [(-1.6, 5.4)], 'shuffle')
     return reg(p, end=r3(c3 + 1.4))
@@ -525,7 +552,7 @@ def p3_no_advantage():
     p.move('O1', t2 + 0.3, [(5.6, 17.4), (5.2, 12.4)], 'run')
     d0 = r3(c2 + 0.5)
     e = drib(p, 'O3', d0, d0 + 2.4, [(1.0, 15.6), (0.6, 10.8)], 'jog', mark='cross')
-    # BROKEN: the defence is back (2-3 zone shape), no numbers -> no rush, set the half-court offence
+    # BROKEN: the defense is back (2-3 zone shape), no numbers -> no rush, set the half-court offence
     p.press(d0, 'LONG', 1, over={'X1': (1.8, 8.4), 'X2': (-1.8, 8.4), 'X3': (3.4, 3.6), 'X4': (-3.4, 3.6), 'X5': (0.0, 2.2)},
             kinds={'X1': 'sprint', 'X2': 'sprint', 'X3': 'run', 'X4': 'run'})
     p.mark('broken', d0)
