@@ -14,17 +14,17 @@
  },
  "e2al33-gaps": {
   "title": "Stand in the gaps and reverse the ball",
-  "duration": 10.857,
+  "duration": 10.115,
   "marks": {
    "start": 0.0,
    "dr": 1.2,
    "p_corner": 2.95,
-   "p_corner_c": 3.982,
-   "p_back": 5.132,
-   "p_back_c": 6.566,
-   "p_hp": 7.566,
-   "p_hp_c": 8.157,
-   "end": 10.857
+   "p_corner_c": 3.897,
+   "p_back": 5.047,
+   "p_back_c": 6.015,
+   "p_hp": 7.015,
+   "p_hp_c": 7.415,
+   "end": 10.115
   },
   "chapter": 2
  },
@@ -47,7 +47,7 @@
  },
  "e2al33-decoy-base": {
   "title": "Decoy: baseline run, corner to corner",
-  "duration": 12.12,
+  "duration": 12.08,
   "marks": {
    "start": 0.0,
    "run": 0.9,
@@ -55,10 +55,10 @@
    "p_wing": 2.2,
    "p_wing_c": 2.941,
    "p_hp": 8.226,
-   "p_hp_c": 8.946,
-   "shot": 9.446,
-   "shot_in": 10.366,
-   "end": 12.12
+   "p_hp_c": 8.916,
+   "shot": 9.416,
+   "shot_in": 10.336,
+   "end": 12.08
   },
   "chapter": 3
  },
@@ -117,15 +117,15 @@
  },
  "e2al33-hp-shot": {
   "title": "High post: nobody steps up",
-  "duration": 5.16,
+  "duration": 5.08,
   "marks": {
    "start": 0.0,
    "flash": 0.6,
    "p_hp": 1.254,
-   "p_hp_c": 1.889,
-   "shot": 2.489,
-   "shot_in": 3.409,
-   "end": 5.16
+   "p_hp_c": 1.813,
+   "shot": 2.413,
+   "shot_in": 3.333,
+   "end": 5.08
   },
   "chapter": 5
  },
@@ -136,46 +136,46 @@
    "start": 0.0,
    "flash": 0.6,
    "p_hp": 1.254,
-   "p_hp_c": 1.889,
-   "p_short": 2.889,
-   "p_short_c": 3.668,
-   "shot": 4.218,
-   "shot_in": 5.138,
+   "p_hp_c": 1.813,
+   "p_short": 2.813,
+   "p_short_c": 3.665,
+   "shot": 4.215,
+   "shot_in": 5.135,
    "end": 6.88
   },
   "chapter": 5
  },
  "e2al33-hp-highlow": {
   "title": "High post: the other low slides, high-low",
-  "duration": 5.947,
+  "duration": 5.871,
   "marks": {
    "start": 0.0,
    "flash": 0.6,
    "p_hp": 1.254,
-   "p_hp_c": 1.889,
-   "dive": 2.039,
-   "p_hl": 2.899,
-   "p_hl_c": 3.429,
-   "layup": 4.347,
-   "layup_in": 4.747,
-   "gather": 3.749,
-   "end": 5.947
+   "p_hp_c": 1.813,
+   "dive": 1.963,
+   "p_hl": 2.743,
+   "p_hl_c": 3.353,
+   "layup": 4.271,
+   "layup_in": 4.671,
+   "gather": 3.673,
+   "end": 5.871
   },
   "chapter": 5
  },
  "e2al33-hp-kick": {
   "title": "High post: top sinks, kick out",
-  "duration": 7.0,
+  "duration": 6.88,
   "marks": {
    "start": 0.0,
    "flash": 0.6,
    "p_hp": 1.254,
-   "p_hp_c": 1.889,
-   "p_kick": 2.889,
-   "p_kick_c": 3.633,
-   "shot": 4.183,
-   "shot_in": 5.253,
-   "end": 7.0
+   "p_hp_c": 1.813,
+   "p_kick": 2.813,
+   "p_kick_c": 3.53,
+   "shot": 4.08,
+   "shot_in": 5.15,
+   "end": 6.88
   },
   "chapter": 5
  },
@@ -287,27 +287,27 @@
    "start": 0.0,
    "drive": 0.9,
    "p_kick": 2.738,
-   "p_kick_c": 3.691,
-   "shot": 4.191,
-   "shot_in": 5.261,
+   "p_kick_c": 3.685,
+   "shot": 4.185,
+   "shot_in": 5.255,
    "end": 7.0
   },
   "chapter": 8
  },
  "e2al33-creator-elbow": {
   "title": "Secondary creator: elbow to baseline cutter",
-  "duration": 5.437,
+  "duration": 5.347,
   "marks": {
    "start": 0.0,
    "p_elbow": 1.003,
-   "p_elbow_c": 1.453,
-   "bcut": 1.553,
-   "p_base": 2.14,
-   "p_base_c": 2.919,
-   "layup": 3.837,
-   "layup_in": 4.237,
-   "gather": 3.239,
-   "end": 5.437
+   "p_elbow_c": 1.363,
+   "bcut": 1.463,
+   "p_base": 2.0,
+   "p_base_c": 2.829,
+   "layup": 3.747,
+   "layup_in": 4.147,
+   "gather": 3.149,
+   "end": 5.347
   },
   "chapter": 8
  },
@@ -394,11 +394,11 @@
    "start": 0.0,
    "clear": 0.7,
    "p_hp": 8.739,
-   "p_hp_c": 9.374,
-   "p_short": 10.374,
-   "p_short_c": 11.153,
-   "shot": 11.703,
-   "shot_in": 12.623,
+   "p_hp_c": 9.298,
+   "p_short": 10.298,
+   "p_short_c": 11.15,
+   "shot": 11.7,
+   "shot_in": 12.62,
    "end": 14.36
   },
   "chapter": 10

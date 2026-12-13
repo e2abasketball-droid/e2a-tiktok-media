@@ -1,0 +1,37 @@
+{
+ "e2al33-backdoor": [],
+ "e2al33-creator-drive": [],
+ "e2al33-creator-elbow": [],
+ "e2al33-decoy-base": [],
+ "e2al33-decoy-weak": [],
+ "e2al33-game1": [],
+ "e2al33-game2": [],
+ "e2al33-game3": [],
+ "e2al33-gaps": [],
+ "e2al33-hp-highlow": [],
+ "e2al33-hp-kick": [],
+ "e2al33-hp-short": [],
+ "e2al33-hp-shot": [],
+ "e2al33-m-crowd": [
+  [
+   "SNAP",
+   "O1",
+   "2.59",
+   "held ball jumps 7.3 m/s relative to the body"
+  ]
+ ],
+ "e2al33-m-dribble": [],
+ "e2al33-m-force": [],
+ "e2al33-m-nohp": [],
+ "e2al33-m-rush": [],
+ "e2al33-m-stand": [],
+ "e2al33-overload-rev": [],
+ "e2al33-overload": [],
+ "e2al33-recog": [],
+ "e2al33-relocate": [],
+ "e2al33-scr-chaser": [],
+ "e2al33-scr-help": [],
+ "e2al33-scr-stay": [],
+ "e2al33-scr-swap": [],
+ "e2al33-stagger": []
+}

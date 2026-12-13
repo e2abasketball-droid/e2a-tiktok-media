@@ -262,7 +262,7 @@ def build(words, voice, music=None):
     clip('02-test', t0, t1, 'recog', [(t0, 0.9), (t1, mr['through'] + 0.2)], same(CAM_MAIN, t0, t1),
          std('recog', t0, t1) + [proute('O2', 1.0, mr['through'], 0.9, mr['through'], GOLD), proute('X1', 1.0, mr['through'], 0.9, mr['through'], WHITE, True)],
          [pin('X1', 'FOLLOWS HIM ALL THE WAY', W(4, 'follows') - 0.2, t1, 'white')])
-    item('caption', S(4), W(4, 'If') - 0.1, text='THE TEST: SEND HIM THROUGH THE LANE')
+    item('caption', S(4), W(4, 'If') - 0.1, text='THE THROUGH-CUT TEST')   # V2 SYS-7: shorter (1.55 s on screen)
     item('caption', W(4, 'If'), t1, text='ONLY HIS MAN FOLLOWS · THE OTHER FOUR STAY = BOX-AND-ONE')
     sh(5, 'gaps', 0.0, 0.6, CAM_PANEL, [band(['X2', 'X3', 'X4', 'X5'], S(5), seg(5)[1], WHITE, 0.16)],
        [pin('X1', 'CHASER', W(5, 'chaser') - 0.2, seg(5)[1], 'white')])
@@ -270,7 +270,7 @@ def build(words, voice, music=None):
         {'text': 'Four in a box: two up, two low', 'at': r3(S(5))}, {'text': 'One chaser: denies every catch', 'at': r3(W(5, 'chaser') - 0.05), 'tone': 'white'}])
     sh(6, 'gaps', 0.6, 3.0, CAM_MAIN, [band(['O1', 'O3', 'O4', 'O5'], W(6, 'four') - 0.2, seg(6)[1], GOLD, 0.16),
                                         band(['X2', 'X3', 'X4', 'X5'], W(6, 'four') - 0.2, seg(6)[1], WHITE, 0.14)])
-    cap(6, "DON'T FORCE EVERY POSSESSION THROUGH HIM", None, S(6), W(6, 'It') - 0.1)
+    cap(6, "DON'T FORCE IT TO HIM", None, S(6), W(6, 'It') - 0.1)
     cap(6, 'IT HAS BECOME 4 V 4 · INSIDE A ZONE', None, W(6, 'It'))
 
     # =========================================================================================== 03 FOUR-PLAYER ZONE
@@ -451,6 +451,25 @@ def build(words, voice, music=None):
     item('bug', S(0), cut['outro'])
     item('progress', S(0), cut['outro'], marks=[r3(c) for c in chs[1:]], end=r3(cut['outro']))
 
+    # SYS-7 (13 Dec 2026, owner QA; same rule as E2AL-017 V2): reading time. A caption needs words / 3.3 + 0.6 s; a short one
+    # keeps its 'from' (voice anchor) and is held longer, up to the next caption. Whatever still cannot be read is reported.
+    caps = sorted([o for o in learn if o['type'] == 'caption'], key=lambda o: o['from'])
+    for c, nx in zip(caps, caps[1:] + [None]):
+        need = len((c['text'] + ' ' + c.get('sub', '')).split()) / 3.3 + 0.6
+        if c['to'] - c['from'] < need - 1e-3:
+            c['to'] = r3(min(c['from'] + need, nx['from'] if nx else c['from'] + need))
+            if c['to'] - c['from'] < need - 0.05:
+                print(f"SYS-7 short caption {c['from']:.2f} {c['to'] - c['from']:.2f}s < {need:.2f}s: {c['text']}", file=sys.stderr)
+
+    pts = sorted([o for o in learn if o['type'] == 'point'], key=lambda o: o['from'])
+    for c, nx in zip(pts, pts[1:] + [None]):
+        need = max(it['at'] + len(it['text'].split()) / 3.3 + 0.6 for it in c['items'])
+        if c['to'] < need - 1e-3:
+            nxc = min([o['from'] + 0.2 for o in learn if o['type'] in ('chapter', 'diagram', 'summary', 'outro') and o['from'] > c['from']] or [need])
+            c['to'] = r3(max(c['to'], min(need, nx['from'] if nx else need, nxc)))
+            if c['to'] < need - 0.05:
+                print(f"SYS-7 short point panel {c['from']:.2f} '{c['heading']}': last item {c['to'] - max(i['at'] for i in c['items']):.2f}s", file=sys.stderr)
+
     ep = {'id': 'e2al-033-attack-box-and-one', 'title': 'E2A LEARN 033 - How to Attack a Box-and-One Defense', 'fps': 30, 'voice': voice,
           'tail': r3(END - words[-1]['end']), 'autoSfx': False, 'pinV2': True, 'env': 'cinema', 'athleteRenderer': 'v33',
           'words': [{'text': w['text'], 'start': w['start'], 'end': w['end']} for w in words], 'noSubtitles': True,
@@ -472,6 +491,14 @@ if __name__ == '__main__':
     ap.add_argument('--meta')
     a = ap.parse_args()
     props, meta = build(json.load(open(a.words)), a.voice, a.music)
+    # SYS-3 (13 Dec 2026): a caption never covers the ball or the ball carrier (bottom strip -> top, else fail)
+    sys.path.insert(0, os.path.join(T, 'learn', 'tools'))
+    from caption_cover import place_captions  # noqa: E402
+    left = place_captions(props)
+    assert not left, ('SYS-3: captions cover the action at the bottom and at the top: reframe', left)
+    tops = [round(c['from'], 2) for c in props['learn'] if c.get('pos') == 'top']
+    if tops:
+        print('SYS-3 captions moved to the top at', tops, file=sys.stderr)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     json.dump(props, open(a.out, 'w'))
     if a.meta:

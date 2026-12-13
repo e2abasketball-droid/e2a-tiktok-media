@@ -1,0 +1,262 @@
+{
+ "limit": 3.0,
+ "target": 2.8,
+ "plays": {
+  "e2al33-backdoor": [
+   {
+    "player": "O5",
+    "dwell": 0.99,
+    "from": 3.72,
+    "to": 4.707
+   }
+  ],
+  "e2al33-creator-drive": [
+   {
+    "player": "O1",
+    "dwell": 2.24,
+    "from": 1.96,
+    "to": 4.2
+   }
+  ],
+  "e2al33-creator-elbow": [
+   {
+    "player": "O4",
+    "dwell": 3.84,
+    "from": 0.0,
+    "to": 3.84
+   },
+   {
+    "player": "O5",
+    "dwell": 1.39,
+    "from": 2.48,
+    "to": 3.872
+   }
+  ],
+  "e2al33-decoy-base": [
+   {
+    "player": "O2",
+    "dwell": 1.56,
+    "from": 3.96,
+    "to": 5.52
+   },
+   {
+    "player": "O4",
+    "dwell": 9.48,
+    "from": 0.0,
+    "to": 9.48
+   }
+  ],
+  "e2al33-decoy-weak": [
+   {
+    "player": "O2",
+    "dwell": 1.68,
+    "from": 3.28,
+    "to": 4.96
+   },
+   {
+    "player": "O4",
+    "dwell": 8.0,
+    "from": 0.0,
+    "to": 8.0
+   }
+  ],
+  "e2al33-game1": [
+   {
+    "player": "O2",
+    "dwell": 1.64,
+    "from": 3.44,
+    "to": 5.08
+   },
+   {
+    "player": "O4",
+    "dwell": 11.72,
+    "from": 0.0,
+    "to": 11.72
+   }
+  ],
+  "e2al33-game2": [
+   {
+    "player": "O4",
+    "dwell": 8.44,
+    "from": 0.0,
+    "to": 8.44
+   }
+  ],
+  "e2al33-game3": [
+   {
+    "player": "O5",
+    "dwell": 6.04,
+    "from": 0.0,
+    "to": 6.04
+   }
+  ],
+  "e2al33-gaps": [
+   {
+    "player": "O4",
+    "dwell": 10.86,
+    "from": 0.0,
+    "to": 10.857
+   }
+  ],
+  "e2al33-hp-highlow": [
+   {
+    "player": "O3",
+    "dwell": 1.02,
+    "from": 3.36,
+    "to": 4.382
+   },
+   {
+    "player": "O4",
+    "dwell": 4.36,
+    "from": 0.0,
+    "to": 4.36
+   }
+  ],
+  "e2al33-hp-kick": [
+   {
+    "player": "O4",
+    "dwell": 4.2,
+    "from": 0.0,
+    "to": 4.2
+   }
+  ],
+  "e2al33-hp-short": [
+   {
+    "player": "O4",
+    "dwell": 4.24,
+    "from": 0.0,
+    "to": 4.24
+   }
+  ],
+  "e2al33-hp-shot": [
+   {
+    "player": "O4",
+    "dwell": 2.52,
+    "from": 0.0,
+    "to": 2.52
+   }
+  ],
+  "e2al33-m-crowd": [
+   {
+    "player": "O1",
+    "dwell": 0.88,
+    "from": 2.2,
+    "to": 3.08
+   },
+   {
+    "player": "O3",
+    "dwell": 1.08,
+    "from": 2.0,
+    "to": 3.08
+   },
+   {
+    "player": "O4",
+    "dwell": 5.44,
+    "from": 0.0,
+    "to": 5.44
+   },
+   {
+    "player": "O5",
+    "dwell": 5.44,
+    "from": 0.0,
+    "to": 5.44
+   }
+  ],
+  "e2al33-m-dribble": [],
+  "e2al33-m-force": [
+   {
+    "player": "O4",
+    "dwell": 4.84,
+    "from": 0.0,
+    "to": 4.842
+   }
+  ],
+  "e2al33-m-nohp": [],
+  "e2al33-m-rush": [],
+  "e2al33-m-stand": [],
+  "e2al33-overload-rev": [
+   {
+    "player": "O4",
+    "dwell": 3.52,
+    "from": 0.0,
+    "to": 3.52
+   }
+  ],
+  "e2al33-overload": [
+   {
+    "player": "O4",
+    "dwell": 7.0,
+    "from": 0.0,
+    "to": 7.0
+   }
+  ],
+  "e2al33-recog": [
+   {
+    "player": "O2",
+    "dwell": 1.8,
+    "from": 3.84,
+    "to": 5.64
+   },
+   {
+    "player": "O4",
+    "dwell": 11.62,
+    "from": 0.0,
+    "to": 11.62
+   }
+  ],
+  "e2al33-relocate": [
+   {
+    "player": "O1",
+    "dwell": 2.2,
+    "from": 1.88,
+    "to": 4.08
+   }
+  ],
+  "e2al33-scr-chaser": [
+   {
+    "player": "O4",
+    "dwell": 1.68,
+    "from": 3.6,
+    "to": 5.28
+   }
+  ],
+  "e2al33-scr-help": [
+   {
+    "player": "O4",
+    "dwell": 8.04,
+    "from": 0.0,
+    "to": 8.04
+   }
+  ],
+  "e2al33-scr-stay": [
+   {
+    "player": "O4",
+    "dwell": 7.2,
+    "from": 0.0,
+    "to": 7.2
+   }
+  ],
+  "e2al33-scr-swap": [
+   {
+    "player": "O2",
+    "dwell": 1.4,
+    "from": 2.6,
+    "to": 4.002
+   },
+   {
+    "player": "O4",
+    "dwell": 5.57,
+    "from": 0.0,
+    "to": 5.567
+   }
+  ],
+  "e2al33-stagger": [
+   {
+    "player": "O5",
+    "dwell": 0.6,
+    "from": 0.0,
+    "to": 0.6
+   }
+  ]
+ }
+}

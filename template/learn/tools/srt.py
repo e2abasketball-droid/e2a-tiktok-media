@@ -14,15 +14,19 @@ def ts(t):
 
 
 def wrap(text, n=42):
+    """best 2-line split with both lines <= n characters (None when the text cannot fit in 2 lines)"""
     if len(text) <= n:
         return text
     words, best = text.split(), None
     for i in range(1, len(words)):
         a, b = ' '.join(words[:i]), ' '.join(words[i:])
         sc = max(len(a), len(b))
-        if best is None or sc < best[0]:
+        if sc <= n and (best is None or sc < best[0]):
             best = (sc, a + '\n' + b)
-    return best[1]
+    return best[1] if best else None
+
+
+MAXDUR, MINDUR = 7.0, 1.0      # SYS-6 (13 Dec 2026, owner QA): cue <= 7.0 s, >= 1.0 s; lines <= 42 characters, <= 2 lines
 
 
 def main(wf, out):
@@ -33,7 +37,8 @@ def main(wf, out):
         txt = ' '.join(x['text'] for x in cur)
         nxt = W[i + 1] if i + 1 < len(W) else None
         end_sent = w['text'].endswith(('.', '?', '!', ':'))
-        too_long = nxt is not None and len(txt) + 1 + len(nxt['text']) > MAXC
+        too_long = nxt is not None and (len(txt) + 1 + len(nxt['text']) > MAXC or wrap(txt + ' ' + nxt['text']) is None
+                                        or nxt['end'] - cur[0]['start'] > MAXDUR)
         new_line = nxt is not None and nxt.get('line') != w.get('line')
         if nxt is None or end_sent and len(txt) > 28 or too_long or new_line or (w['text'].endswith(',') and len(txt) > 60):
             cues.append((cur[0]['start'], w['end'], txt))
@@ -41,7 +46,9 @@ def main(wf, out):
     with open(out, 'w') as f:
         for k, (a, b, t) in enumerate(cues, 1):
             nxt = cues[k][0] - 0.04 if k < len(cues) else b + 0.6
-            f.write(f'{k}\n{ts(a)} --> {ts(max(b, min(b + 0.3, nxt)))}\n{wrap(t)}\n\n')
+            e = max(b, min(b + 0.3, nxt), min(a + MINDUR, nxt))
+            e = min(e, a + MAXDUR)
+            f.write(f'{k}\n{ts(a)} --> {ts(e)}\n{wrap(t) or t}\n\n')
     print(len(cues), 'cues')
 
 

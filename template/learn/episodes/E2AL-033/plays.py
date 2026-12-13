@@ -8,7 +8,7 @@ Coach frame: sx metres right of the basket line seen from half court, y metres f
 
   python3 learn/episodes/E2AL-033/plays.py   -> template/tactical/plays/e2al33-*.json (+ plays-index.json)
 """
-import json, math, os, sys
+import copy, json, math, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', '..', 'lib'))
@@ -17,7 +17,9 @@ from boxone import BoxPlay, box_spots, deny_spot, dist, mix  # noqa: E402
 from spacing import front  # noqa: E402
 
 ALL = {}
-S = SPOTS
+# V2 (13 Dec 2026, owner QA C-033-1 / SYS-1): the high post and the elbows sit ON / just above the free-throw line
+# (FIBA restricted area: |x| <= 2.45, y <= 5.80, lines included). Episode-local copy: playkit.SPOTS is untouched.
+S = dict(SPOTS, HIGH_POST=(0.0, 6.05), R_ELBOW=(2.75, 6.0), L_ELBOW=(-2.75, 6.0))
 TOP = (0.0, 8.9)
 
 
@@ -62,6 +64,15 @@ def contest(p, x, t_shot, at, kind='closeout'):
     return e
 
 
+def arrive(p, pid, t_end, pts, kind, tag, t_min=0.0):
+    """V2 (13 Dec 2026): a move that ARRIVES at t_end (the V1 arrival = voice / edit anchor) from a new start point: the
+    natural duration is measured on a scratch copy and the move starts that much earlier"""
+    q = copy.deepcopy(p)
+    t0 = max(t_min, q.m[pid].t + 0.02)
+    d = q.lmove(pid, t0, pts, kind, tag=tag) - t0
+    return p.lmove(pid, max(t_min, t_end - d), pts, kind, tag=tag)
+
+
 def toward(a, b, d):
     L = dist(a, b) or 1
     return (r3(a[0] + (b[0] - a[0]) / L * d), r3(a[1] + (b[1] - a[1]) / L * d))
@@ -79,14 +90,15 @@ def recog(pid, title):
     end = p.cut('O2', 1.0, [(3.6, 5.2), (1.4, 3.3), (-1.6, 2.0), (-4.6, 1.05), S['L_CORNER']], 'jog', name='through', tag='cuts through the lane')
     p.mark('through', end)
     p.hold_to(end - 0.4)
-    c = pass_box(p, 'O1', 'O3', end - 0.4, 'L_WING', onball='X2', mark='p_wing')
+    # V2: the far top (X3) drops to the FT line on his side, below the high post (O4 now stands above the line)
+    c = pass_box(p, 'O1', 'O3', end - 0.4, 'L_WING', onball='X2', mark='p_wing', over={'X3': (0.55, 5.45)})
     p.hold_to(c + 1.4)
     p.chase('X1', 'O2', 0.0, c + 1.4, [(0.0, 'deny'), (1.15, 'trail'), (end - 0.3, 'deny')], avoid=['X4', 'X5', 'X3'])
     return reg(p, chapter=1)
 
 
 # =================================================================================================== CH2 GAPS
-GAPS = {'O1': TOP, 'O2': S['R_WING'], 'O3': S['L_CORNER'], 'O4': (-0.2, 5.0), 'O5': S['R_SHORT']}
+GAPS = {'O1': TOP, 'O2': S['R_WING'], 'O3': S['L_CORNER'], 'O4': (-0.2, 6.1), 'O5': S['R_SHORT']}
 
 
 def gaps(pid, title):
@@ -98,8 +110,8 @@ def gaps(pid, title):
     c = pass_box(p, 'O1', 'O3', 2.95, 'L_CORNER', onball='X4', mark='p_corner', over={'X4': (-5.75, 0.95)})
     p.lmove('O1', c - 0.3, [(-0.6, 8.85)], 'jog', tag='relocates to the top')
     c = pass_box(p, 'O3', 'O1', c + 1.15, 'TOP', style='overhead', mark='p_back', past=['X4'], react={'X2': 0.4})
-    p.lmove('O4', c - 0.9, [(0.0, 5.15)], 'adjust', tag='holds the gap')
-    c = pass_box(p, 'O1', 'O4', c + 1.0, 'HIGH_POST', mark='p_hp')
+    p.lmove('O4', c - 0.9, [(0.0, 6.05)], 'adjust', tag='holds the gap')
+    c = pass_box(p, 'O1', 'O4', c + 1.0, 'HIGH_POST', mark='p_hp', fl=0.4)   # V2: shorter pass (high post above the line)
     triple(p, 'O4', c, 1.4)
     p.hold_to(c + 1.5)
     m = p.marks
@@ -141,8 +153,8 @@ def decoy_base(pid, title):
     p.mark('run', 0.9)
     end = p.cut('O2', 0.9, [(-4.6, 0.75), (-1.6, 0.55), (1.6, 0.55), (4.6, 0.75), S['R_CORNER']], 'jog', name='baseline', tag='runs the baseline')
     p.mark('ran', end)
-    c = pass_box(p, 'O1', 'O3', 2.2, 'L_WING', onball='X2', mark='p_wing', over={'X2': (-4.35, 6.0)})
-    p.lmove('O4', c - 0.5, [(-0.3, 4.95)], 'adjust', tag='slides into the gap')
+    c = pass_box(p, 'O1', 'O3', 2.2, 'L_WING', onball='X2', mark='p_wing', over={'X2': (-4.35, 6.0), 'X3': (0.45, 5.45)})
+    p.lmove('O4', c - 0.5, [(-0.3, 6.05)], 'adjust', tag='slides into the gap')
     c = pass_box(p, 'O3', 'O4', max(c + 1.2, end - 0.3), 'HIGH_POST', mark='p_hp', past=['X2'], react={'X2': 0.3, 'X3': 0.3})
     t = shoot(p, 'O4', c, wait=0.5, claim=1.0, says='high post: the box pinches late')
     m = p.marks
@@ -217,14 +229,15 @@ def scr_swap(pid, title):
 
 
 # =================================================================================================== CH5 HIGH POST
-HP = {'O1': S['R_SLOT'], 'O2': S['L_CORNER'], 'O3': S['L_WING'], 'O4': (-1.4, 3.4), 'O5': S['R_SHORT']}
+HP = {'O1': S['R_SLOT'], 'O2': S['L_CORNER'], 'O3': S['L_WING'], 'O4': (-2.85, 3.6), 'O5': S['R_SHORT']}
+FLASH_HP = [(-1.6, 5.1), (0.0, 6.05)]     # V2: from outside the lane (low post, |x| >= 2.6) to the high post above the FT line
 
 
 def hp_base(p):
     """O4 flashes from the low post to the high post; O1 (right slot) hits him: the tops pinch in, the lows hold"""
     p.box(0.0, 'R_SLOT')
-    fl = p.lmove('O4', 0.6, [(-0.5, 4.3), (0.0, 5.0)], 'cut', tag='flashes to the high post')
-    p.mark('flash', 0.6)
+    fl = arrive(p, 'O4', 1.704, FLASH_HP, 'cut', 'flashes to the high post')   # V1 arrival 1.704 s kept
+    p.mark('flash', 0.6)   # V1 mark kept (edit anchor); the run itself may start a little earlier
     c = pass_box(p, 'O1', 'O4', fl - 0.45, 'HIGH_POST', mark='p_hp')
     triple(p, 'O4', c, 0.9)
     return c
@@ -284,7 +297,7 @@ def hp_kick(pid, title):
 
 
 # =================================================================================================== CH6 OVERLOAD
-OV = {'O1': TOP, 'O2': S['R_CORNER'], 'O3': S['R_WING'], 'O4': (-0.95, 4.95), 'O5': S['R_SHORT']}
+OV = {'O1': TOP, 'O2': S['R_CORNER'], 'O3': S['R_WING'], 'O4': (-1.5, 6.0), 'O5': S['R_SHORT']}
 
 
 def overload(pid, title):
@@ -317,7 +330,7 @@ def overload_rev(pid, title, game=False):
 # =================================================================================================== CH7 FREEING THE SCORER
 ST_S1, ST_S2 = (-3.3, 2.55), (-4.05, 5.55)
 ST_ROUTE = [(-4.95, 1.25), (-4.4, 2.0), (-4.3, 3.0), (-4.55, 4.35), (-4.95, 5.45), (-5.1, 6.6), (-5.05, 7.45)]
-STG = {'O1': TOP, 'O2': (-5.75, 0.95), 'O3': S['R_WING'], 'O4': (-2.9, 4.6), 'O5': (-2.4, 1.5)}
+STG = {'O1': TOP, 'O2': (-5.75, 0.95), 'O3': S['R_WING'], 'O4': (-2.95, 4.6), 'O5': (-2.8, 1.4)}
 
 
 def stagger(pid, title, T=0.0, end_pass=True):
@@ -442,15 +455,15 @@ def creator_drive(pid, title):
     return reg(p, chapter=8)
 
 
-CE = {'O1': S['R_SLOT'], 'O2': S['L_WING'], 'O3': S['R_CORNER'], 'O4': (1.5, 4.8), 'O5': (-3.7, 0.7)}
+CE = {'O1': S['R_SLOT'], 'O2': S['L_WING'], 'O3': S['R_CORNER'], 'O4': (2.85, 4.75), 'O5': (-3.7, 0.7)}
 
 
 def creator_elbow(pid, title):
     """O4 flashes to the right elbow and catches; X5 steps up to him. O5 cuts along the baseline behind X5's back: the
     big hits the cutter, bounce pass, layup. X4 helps late."""
     p = BoxPlay(pid, title, CE, key='R_SLOT')
-    fl = p.lmove('O4', 0.6, [(2.15, 5.55)], 'cut', tag='flashes to the elbow')
-    c = pass_box(p, 'O1', 'O4', fl - 0.35, 'HIGH_POST', mark='p_elbow', over={'X3': (3.25, 6.6), 'X2': (0.9, 6.0)}, fl=0.45, past=['X3'])
+    fl = arrive(p, 'O4', 1.353, [(2.35, 6.05)], 'cut', 'flashes to the elbow')   # V2: above the FT line; V1 arrival kept
+    c = pass_box(p, 'O1', 'O4', fl - 0.35, 'HIGH_POST', mark='p_elbow', over={'X3': (3.25, 6.6), 'X2': (0.9, 6.0)}, fl=0.36, past=['X3'])
     triple(p, 'O4', c, 0.8)
     p.lmove('X5', c + 0.05, [(2.1, 4.35)], 'run', tag='steps up to the elbow')
     cut_ = p.cut('O5', c + 0.1, [(-2.4, 0.7), (-0.8, 0.75), (0.4, 0.95), (1.1, 1.25)], 'jog', name='baseline', tag='baseline cut')
@@ -467,7 +480,7 @@ def creator_elbow(pid, title):
 
 
 # =================================================================================================== CH9 MISTAKES
-MF = {'O1': TOP, 'O2': S['R_WING'], 'O3': S['L_CORNER'], 'O4': (-0.2, 5.0), 'O5': S['R_SHORT']}
+MF = {'O1': TOP, 'O2': S['R_WING'], 'O3': S['L_CORNER'], 'O4': (-0.2, 6.1), 'O5': S['R_SHORT']}
 
 
 def m_force(pid, title):
@@ -539,13 +552,16 @@ def m_dribble(pid, title):
     return reg(p, chapter=9, end=e + 1.8)
 
 
-MC = {'O1': TOP, 'O2': S['R_WING'], 'O3': S['L_WING'], 'O4': (-0.75, 3.0), 'O5': (1.0, 2.35)}
+MC = {'O1': TOP, 'O2': S['R_WING'], 'O3': S['L_WING'], 'O4': (-2.85, 4.1), 'O5': (2.9, 1.15)}
 
 
 def m_crowd(pid, title):
     """MISTAKE 5: three players inside: O4 and O5 in the lane, O3 cuts in too. O1 drives into a crowd: no room, a
     forced floater over two defenders"""
     p = BoxPlay(pid, title, MC, key='TOP')
+    # V2 (owner 13 Dec: taught mistakes trim the stay, no 3-second violation shown): the bigs step in from the blocks
+    p.lmove('O4', 0.6, [(-0.75, 3.0)], 'adjust', tag='steps into the lane')
+    p.lmove('O5', 0.7, [(1.0, 2.35)], 'adjust', tag='steps into the lane')
     p.lmove('O3', 0.5, [(-3.0, 5.4), (-1.7, 4.5)], 'jog', tag='cuts into the lane')
     d = p.drive('O1', 1.2, [(0.15, 7.4), (0.3, 5.0)], kind='run', mark='drive')
     p.lmove('X2', 1.5, [(-0.75, 5.6)], 'shuffle', tag='pinches')
@@ -571,7 +587,7 @@ def m_rush(pid, title):
 
 
 # =================================================================================================== CH10 GAMES
-G1 = {'O1': S['R_SLOT'], 'O2': S['R_WING'], 'O3': S['L_WING'], 'O4': (-1.4, 3.4), 'O5': S['R_SHORT']}
+G1 = {'O1': S['R_SLOT'], 'O2': S['R_WING'], 'O3': S['L_WING'], 'O4': (-2.9, 2.3), 'O5': S['R_SHORT']}   # V2: O4 waits on the block, outside the lane
 
 
 def game1(pid, title):
@@ -580,7 +596,7 @@ def game1(pid, title):
     p = BoxPlay(pid, title, G1, key='R_SLOT')
     end = p.cut('O2', 0.7, [(3.6, 5.3), (1.4, 4.7), (-1.2, 4.7), (-3.6, 3.4), (-5.5, 1.6), S['L_CORNER']], 'jog', name='clear', tag='clears to the weak side')
     p.mark('clear', 0.7)
-    fl = p.lmove('O4', end - 0.3, [(-0.5, 4.3), (0.0, 5.0)], 'cut', tag='flashes to the high post')
+    fl = arrive(p, 'O4', 9.189, FLASH_HP, 'cut', 'flashes to the high post')   # V1 arrival kept
     p.lmove('O3', 1.4, [(-5.3, 7.6)], 'adjust', tag='spaces')
     p.dribble_to(fl - 0.9)
     c = pass_box(p, 'O1', 'O4', fl - 0.45, 'HIGH_POST', mark='p_hp')
