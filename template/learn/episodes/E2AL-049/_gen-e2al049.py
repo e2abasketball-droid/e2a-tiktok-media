@@ -75,6 +75,7 @@ C_BACK = fc_cam((-7.6, 7.6, 12.0, 29.2))                         # backcourt: in
 C_PICK = fc_cam((-1.5, 7.6, 17.5, 29.0), pitch=48, safe=(0.05, 0.05, 0.14, 0.15))   # the catch and the pick-up, close
 C_TRAP = fc_cam((0.5, 7.6, 12.0, 21.5), pitch=50, safe=(0.05, 0.05, 0.14, 0.15))    # the sideline trap before half court
 C_TRAPW = fc_cam((-3.0, 7.6, 9.0, 22.0), pitch=50)               # the trap + the three behind it
+C_SEAMW = fc_cam((-6.0, 7.6, 12.0, 26.0), pitch=50)              # V2 C-049-2 (SYS-9): trapped ball handler (x -4.6, y 24.4) + the seam behind
 C_REV = fc_cam((-7.6, 7.6, 13.0, 27.4), pitch=50)                # reversal across the backcourt
 C_DEEP = fc_cam((-7.6, 7.6, 3.0, 22.0))                          # long passes, the safety
 C_MID = fc_cam((-7.6, 7.6, 6.0, 22.0), pitch=50)                 # half-court entry, the centre line
@@ -238,17 +239,17 @@ def build(words, voice, music=None):
          [pin('X1', '1', gone, gmove - 0.1, 'gold', 34), pin('X3', '3', gthree, gmove - 0.1, 'gold', 34), pin('X5', '1', gdeep, gmove - 0.1, 'gold', 34)], maxv=1.0)
     item('intro', 0, g0 + 1.6, kicker='E2A LEARN  ·  OFFENSE  ·  BREAKING THE PRESS', title=['BREAKING THE 1-3-1', 'THREE-QUARTER PRESS'],
          sub='Move the first defender. Live in the gaps.', code='E2AL-049')
-    item('caption', gone, gmove - 0.1, text='ONE IN FRONT · THREE ACROSS · ONE DEEP')
+    item('caption', gone, gmove - 0.1, text='ONE FRONT, THREE ACROSS, ONE DEEP')   # V2 SYS-7 reading time
     item('caption', gmove, t1 + 0.2, text='MOVE X1 · LIVE IN THE GAPS · AVOID THE SIDELINE')
 
     # =========================================================================================== CH1 RECOGNIZING
     t0 = cut['ch1']
-    chapter(1, t0, 'The offence view of E2AL-045')
+    chapter(1, t0, 'The offense view of the 1-3-1 three-quarter press')   # V2 C-049-3/4
     t1 = nxt(3)
     clip('01-045', t0, t1, 'c1-recog', [(t0, 0.0), (t1, m1['inbound'] - 0.1)], hold(C_PRESS, t0, t1),
-         lines131(t0 + 0.4, t1, 0.16), [pin('X1', 'WE BUILT IT IN E2AL-045', S(2) + 0.6, W(2, 'Now') - 0.1, 'white'),
+         lines131(t0 + 0.4, t1, 0.16), [pin('X1', 'THE 1-3-1 THREE-QUARTER PRESS', S(2) + 0.6, W(2, 'Now') - 0.1, 'white'),
                                          pin('O1', 'NOW WE BREAK IT', W(2, 'Now'), t1, 'gold')], maxv=0.4)
-    item('caption', S(2), t1 + 0.1, text='E2AL-045 BUILT THE 1-3-1 THREE-QUARTER PRESS')
+    item('caption', S(2), t1 + 0.1, text='THE 1-3-1 THREE-QUARTER COURT PRESS')   # V2 C-049-3: no episode number
     t0, t1 = t1, nxt(4)
     clip('01-allowed', t0, t1, 'c1-recog', [(t0, m1['inbound'] - 0.1), (W(3, 'pressure'), m1['catch'] + 0.1), (W(3, 'traps'), m1['catch'] + 1.0), (t1, m1['catch'] + 2.4)],
          [key(t0, C_PICK), key(W(3, 'pressure'), C_PICK), key(t1, C_TRAPW)], passes('c1-recog', 0, 1, t0, t1, GOLD) +
@@ -325,27 +326,27 @@ def build(words, voice, music=None):
     item('caption', W(16, 'Receivers'), t1 + 0.1, text='RECEIVERS LIVE IN THE SEAMS')
     t0, t1 = t1, nxt(18)
     gnv = W(17, 'Never')
-    clip('04-where', t0, gnv - 0.15, 'c4-seam', [(t0, m4['seam'] + 0.4), (gnv - 0.15, m4['seam_pass'] - 0.2)], hold(C_TRAPW, t0, gnv - 0.15),
+    clip('04-where', t0, gnv - 0.15, 'c4-seam', [(t0, m4['seam'] + 0.4), (gnv - 0.15, m4['seam_pass'] - 0.2)], hold(C_SEAMW, t0, gnv - 0.15),
          [route('O3', m4['seam'], m4['seam_pass'], t0, gnv, GOLD), space(2.4, 19.4, W(17, 'inside') - 0.1, gnv, 0.9)],
          [pin('X1', 'BEHIND X1', S(17), W(17, 'front') - 0.1, 'white'), pin('X3', 'IN FRONT OF THE MIDDLE LINE', W(17, 'front'), W(17, 'inside') - 0.1, 'white'),
           pin('O3', 'INSIDE A SEAM', W(17, 'inside'), gnv - 0.15, 'gold')], maxv=0.7)
     mb = M['m-behind']
-    clip('04-behind', gnv - 0.15, t1, 'm-behind', [(gnv - 0.15, mb['hidden']), (W(17, 'no'), mb['steal'] - 0.3), (t1, mb['steal_c'] + 0.2)], hold(C_TRAPW, gnv - 0.15, t1),
+    clip('04-behind', gnv - 0.15, t1, 'm-behind', [(gnv - 0.15, mb['hidden']), (W(17, 'no'), mb['steal'] - 0.3), (t1, mb['steal_c'] + 0.2)], hold(C_SEAMW, gnv - 0.15, t1),
          passes('m-behind', 0, 99, W(17, 'no'), t1, RED) + [ring('O3', gnv, t1, RED, 1.05), ring('X3', gnv, t1, WHITE, 1.0)],
          [pin('O3', 'BEHIND A DEFENDER', gnv, W(17, 'no') - 0.1, 'red'), pin('O3', 'NO PASSING LANE', W(17, 'no'), t1, 'red')], maxv=1.0)
     t0, t1 = t1, nxt(19)
     clip('04-scan', t0, t1, 'c4-seam', [(t0, m4['hidden']), (W(18, 'Scan'), m4['scan'] + 0.3), (W(18, 'show'), m4['hands']), (t1, m4['seam_pass_c'] - 0.1)],
-         hold(C_TRAPW, t0, t1), passes('c4-seam', 1, 9, W(18, 'show'), t1, GOLD) + [route('O3', m4['seam'], m4['seam_pass'], W(18, 'Arrive') - 0.1, t1, GOLD)],
+         hold(C_SEAMW, t0, t1), passes('c4-seam', 1, 9, W(18, 'show'), t1, GOLD) + [route('O3', m4['seam'], m4['seam_pass'], W(18, 'Arrive') - 0.1, t1, GOLD)],
          [pin('O3', 'ARRIVE WITH THE PASSER', S(18), W(18, 'Scan') - 0.1, 'gold'), pin('O3', 'SCAN', W(18, 'Scan'), W(18, 'show') - 0.1, 'gold'),
           pin('O3', 'SHOW THE HANDS', W(18, 'show'), t1, 'gold')], maxv=0.9)
     t0, t1 = t1, chcut(5)
-    clip('04-face', t0, t1, 'c4-seam', [(t0, m4['seam_pass_c'] - 0.1), (W(19, 'face'), m4['face']), (t1, DUR['c4-seam'] - 0.3)], [key(t0, C_TRAPW), key(t1, C_PRESS)],
+    clip('04-face', t0, t1, 'c4-seam', [(t0, m4['seam_pass_c'] - 0.1), (W(19, 'face'), m4['face']), (t1, DUR['c4-seam'] - 0.3)], [key(t0, C_SEAMW), key(t1, C_PRESS)],
          [ring('O3', S(19), t1, GOLD, 1.05, True), lane('O3', 'O2', W(19, 'Now'), t1), lane('O3', 'O1', W(19, 'Now') + 0.2, t1)],
          [pin('O3', 'CATCH · PIVOT · FACE', S(19), W(19, 'Now') - 0.1, 'gold'), pin('X3', 'NOW THEY REACT', W(19, 'Now'), t1, 'white')], maxv=0.8)
 
     # =========================================================================================== CH5 SIDELINE TRAPS
     cut['ch5'] = t0 = chcut(5)
-    chapter(5, t0, 'The sideline and the centre line help them')
+    chapter(5, t0, 'The sideline and the center line help them')   # V2 SYS-10 US spelling
     t1 = nxt(22)
     clip('05-wants', t0, t1, 'c1-recog', [(t0, m1['sideline']), (W(21, 'front'), m1['trap_coming']), (W(21, 'court'), m1['trap'] + 0.1), (t1, m1['closely'] + 0.6)],
          hold(C_TRAP, t0, t1), [route('O1', m1['sideline'], m1['trap'], W(21, 'sideline') - 0.1, t1, RED, True),
@@ -452,14 +453,14 @@ def build(words, voice, music=None):
     chapter(9, t0, 'FIBA rules')
     t1 = nxt(40)
     m9 = M['c9-entry']
-    gc9, gd9 = W(39, 'centre'), W(39, 'dribbler')
+    gc9, gd9 = W(39, 'center'), W(39, 'dribbler')
     clip('09-rules', t0, t1, 'c9-entry', [(t0, m9['across_c']), (gd9, m9['centre'] - 0.8), (t1, m9['centre'] + 0.5)], [key(t0, C_PRESS), key(gc9 - 0.3, C_MID), key(t1, C_MID)],
          [hline(14.0, gc9, t1, GOLD, 0.16, 0.95), ftext('BACKCOURT', -6.0, 16.2, gc9, t1, 0.55), ftext('FRONTCOURT', -6.0, 11.8, gc9, t1, 0.55),
           ring('O2', gd9, t1, GOLD, 1.05, True)],
          [pin('O2', '8 SECONDS', W(39, 'Eight'), gc9 - 0.1, 'gold'), pin('O2', 'BOTH FEET AND THE BALL', W(39, 'both'), t1, 'gold')], maxv=1.0)
-    item('caption', W(39, 'Eight'), gc9 - 0.1, text='EIGHT SECONDS TO REACH THE FRONTCOURT', sub='FIBA Art. 28')
-    item('caption', gc9, gd9 - 0.1, text='THE CENTRE LINE BELONGS TO THE BACKCOURT', sub='FIBA Art. 28')
-    item('caption', gd9, t1 + 0.1, text='DRIBBLER IN THE FRONTCOURT: BOTH FEET AND THE BALL', sub='FIBA Art. 28')
+    item('caption', W(39, 'Eight'), gc9 - 0.1, text='8 SECONDS TO THE FRONTCOURT')   # V2 SYS-7: rule reference kept once (last caption)
+    item('caption', gc9, gd9 - 0.1, text='THE CENTER LINE IS BACKCOURT')
+    item('caption', gd9, t1 + 0.1, text='FRONTCOURT = BOTH FEET AND THE BALL', sub='FIBA Art. 28')
     t0, t1 = t1, nxt(41)
     gso = W(40, 'So')
     clip('09-back', t0, gso - 0.15, 'c9-entry', [(t0, m9['centre'] + 0.5), (gso - 0.15, m9['halfcourt'])], hold(C_MID, t0, gso - 0.15),
@@ -602,6 +603,25 @@ def build(words, voice, music=None):
     item('bug', S(0) + 1.8, cut['outro'])
     item('progress', S(0) + 1.4, cut['outro'], marks=[r3(c) for c in chs[1:]], end=r3(cut['outro']))
 
+    # V2 SYS-7 (13 Dec 2026, owner QA; same block as E2AL-017 V2): reading time. A caption needs words / 3.3 + 0.6 s; a short one keeps its 'from' (voice
+    # anchor) and is held longer, up to the next caption. Whatever still cannot be read is reported (shorten the text).
+    caps = sorted([o for o in learn if o['type'] == 'caption'], key=lambda o: o['from'])
+    for c, nx in zip(caps, caps[1:] + [None]):
+        need = len((c['text'] + ' ' + c.get('sub', '')).split()) / 3.3 + 0.6
+        if c['to'] - c['from'] < need - 1e-3:
+            c['to'] = r3(min(c['from'] + need, nx['from'] if nx else c['from'] + need))
+            if c['to'] - c['from'] < need - 0.05:
+                print(f"SYS-7 short caption {c['from']:.2f} {c['to'] - c['from']:.2f}s < {need:.2f}s: {c['text']}", file=sys.stderr)
+
+    pts = sorted([o for o in learn if o['type'] == 'point'], key=lambda o: o['from'])
+    for c, nx in zip(pts, pts[1:] + [None]):
+        need = max(it['at'] + len(it['text'].split()) / 3.3 + 0.6 for it in c['items'])
+        if c['to'] < need - 1e-3:
+            nxc = min([o['from'] + 0.2 for o in learn if o['type'] in ('chapter', 'diagram', 'summary', 'outro') and o['from'] > c['from']] or [need])
+            c['to'] = r3(max(c['to'], min(need, nx['from'] if nx else need, nxc)))
+            if c['to'] < need - 0.05:
+                print(f"SYS-7 short point panel {c['from']:.2f} '{c['heading']}': last item {c['to'] - max(i['at'] for i in c['items']):.2f}s", file=sys.stderr)
+
     shots.sort(key=lambda x: x['at'])        # E2ALearn picks the shot by order: keep it sorted by start (E2AL-035 gotcha)
     ep = {'id': 'e2al-049-breaking-131-three-quarter-press', 'title': 'E2A LEARN 049 - Breaking the 1-3-1 Three-Quarter Court Press', 'fps': 30, 'voice': voice,
           'tail': r3(END - words[-1]['end']), 'autoSfx': False, 'pinV2': True, 'env': 'cinema', 'athleteRenderer': 'v33',
@@ -611,7 +631,7 @@ def build(words, voice, music=None):
         ep['music'] = {'src': music, 'volume': 1}
     chapters = [{'n': 0, 'title': 'Intro', 'start': 0.0}] + [{'n': n, 'title': CHAPTERS[n - 1], 'start': r3(chs[n - 1])} for n in range(1, NCH + 1)]
     meta = {'duration': END, 'cuts': {k: r3(v) for k, v in cut.items()}, 'chapters': chapters, 'speeds': SPEEDS,
-            'cams': {'FULL': C_FULL, 'PRESS': C_PRESS, 'BACK': C_BACK, 'PICK': C_PICK, 'TRAP': C_TRAP, 'TRAPW': C_TRAPW, 'REV': C_REV, 'DEEP': C_DEEP, 'MID': C_MID, 'FRONT': C_FRONT, 'FIN': C_FIN}}
+            'cams': {'FULL': C_FULL, 'PRESS': C_PRESS, 'BACK': C_BACK, 'PICK': C_PICK, 'TRAP': C_TRAP, 'TRAPW': C_TRAPW, 'SEAMW': C_SEAMW, 'REV': C_REV, 'DEEP': C_DEEP, 'MID': C_MID, 'FRONT': C_FRONT, 'FIN': C_FIN}}
     return {'episode': ep, 'learn': learn}, meta
 
 
@@ -624,6 +644,14 @@ if __name__ == '__main__':
     ap.add_argument('--meta')
     a = ap.parse_args()
     props, meta = build(json.load(open(a.words)), a.voice, a.music)
+    # SYS-3 (13 Dec 2026): a caption never covers the ball or the ball carrier (bottom strip -> top, else fail)
+    sys.path.insert(0, os.path.join(T, 'learn', 'tools'))
+    from caption_cover import place_captions  # noqa: E402
+    left = place_captions(props)
+    assert not left, ('SYS-3: captions cover the action at the bottom and at the top: reframe', left)
+    tops = [round(c['from'], 2) for c in props['learn'] if c.get('pos') == 'top']
+    if tops:
+        print('SYS-3 captions moved to the top at', tops, file=sys.stderr)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     json.dump(props, open(a.out, 'w'))
     if a.meta:

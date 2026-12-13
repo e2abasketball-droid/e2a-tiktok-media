@@ -43,7 +43,7 @@
  },
  "e2al49-c3-drive": {
   "title": "E2AL-049 attack the front defender toward the middle: he commits, the other side opens",
-  "duration": 6.065,
+  "duration": 5.82,
   "marks": {
    "start": 0.0,
    "inbound": 0.9,
@@ -52,8 +52,8 @@
    "drive": 2.094,
    "commit": 2.794,
    "other": 3.444,
-   "other_c": 4.665,
-   "end": 6.065
+   "other_c": 4.172,
+   "end": 5.82
   }
  },
  "e2al49-c4-seam": {
@@ -69,8 +69,8 @@
    "seam": 2.444,
    "hands": 3.613,
    "seam_pass": 3.913,
-   "seam_pass_c": 4.7,
-   "face": 5.1,
+   "seam_pass_c": 4.519,
+   "face": 4.919,
    "end": 7.188
   }
  },
@@ -102,7 +102,7 @@
    "early": 3.848,
    "early_c": 4.459,
    "weak": 5.459,
-   "weak_c": 6.435,
+   "weak_c": 6.406,
    "end": 7.938
   }
  },
@@ -148,7 +148,7 @@
  },
  "e2al49-c6-diag": {
   "title": "E2AL-049 diagonal pass: only when the lane is clear",
-  "duration": 9.069,
+  "duration": 8.668,
   "marks": {
    "start": 0.0,
    "inbound": 0.9,
@@ -157,10 +157,10 @@
    "up": 2.044,
    "shift": 2.844,
    "diagonal": 4.336,
-   "diagonal_c": 5.747,
-   "attack": 6.047,
-   "beat": 7.869,
-   "end": 9.069
+   "diagonal_c": 5.346,
+   "attack": 5.646,
+   "beat": 7.468,
+   "end": 8.668
   }
  },
  "e2al49-c6-onemore": {
@@ -177,8 +177,8 @@
    "onemore": 4.336,
    "onemore_c": 4.914,
    "weak": 5.914,
-   "weak_c": 6.946,
-   "beat": 6.946,
+   "weak_c": 6.861,
+   "beat": 6.861,
    "end": 9.252
   }
  },
@@ -193,14 +193,14 @@
    "up": 2.044,
    "shift": 2.844,
    "steal": 4.336,
-   "steal_c": 5.186,
+   "steal_c": 5.006,
    "end": 6.536
   },
   "mistake": "forced-diagonal"
  },
  "e2al49-c7-trapped": {
   "title": "E2AL-049 escaping a completed trap: pivot, ball high, three windows, over to the middle",
-  "duration": 10.763,
+  "duration": 10.682,
   "marks": {
    "start": 0.0,
    "inbound": 0.9,
@@ -215,9 +215,9 @@
    "over": 6.778,
    "over_c": 7.5,
    "forward": 8.5,
-   "forward_c": 9.563,
-   "beat": 9.563,
-   "end": 10.763
+   "forward_c": 9.447,
+   "beat": 9.447,
+   "end": 10.682
   }
  },
  "e2al49-m-passive": {
@@ -241,7 +241,7 @@
  },
  "e2al49-c8-numbers": {
   "title": "E2AL-049 behind the middle line: catch in the middle, face up, forward, 3 v 2, 2 v 1, layup",
-  "duration": 14.972,
+  "duration": 14.971,
   "marks": {
    "start": 0.0,
    "inbound": 0.9,
@@ -251,20 +251,20 @@
    "middle": 4.066,
    "middle_c": 4.669,
    "face": 4.969,
-   "forward": 5.739,
+   "forward": 5.959,
    "forward_c": 6.906,
    "behind": 6.906,
    "beat": 6.906,
    "attack": 7.206,
-   "three_two": 9.216,
-   "three_two_c": 10.224,
-   "commit": 10.474,
-   "two_one": 11.534,
-   "two_one_c": 12.167,
-   "layup": 13.372,
-   "layup_in": 13.772,
-   "gather": 12.774,
-   "end": 14.972
+   "three_two": 9.276,
+   "three_two_c": 10.223,
+   "commit": 10.473,
+   "two_one": 11.533,
+   "two_one_c": 12.166,
+   "layup": 13.371,
+   "layup_in": 13.771,
+   "gather": 12.773,
+   "end": 14.971
   }
  },
  "e2al49-c9-entry": {
@@ -304,15 +304,15 @@
  },
  "e2al49-m-long": {
   "title": "E2AL-049 mistake: ignoring the safety, the long pass over the top is his steal",
-  "duration": 5.244,
+  "duration": 5.144,
   "marks": {
    "start": 0.0,
    "inbound": 0.9,
    "inbound_c": 1.644,
    "catch": 1.644,
    "steal": 2.644,
-   "steal_c": 4.044,
-   "end": 5.244
+   "steal_c": 3.786,
+   "end": 5.144
   },
   "mistake": "forced-long"
  },
@@ -336,7 +336,7 @@
  },
  "e2al49-p1": {
   "title": "E2AL-049 possession 1: swing, seam catch, face up, forward, 3 v 2, layup",
-  "duration": 17.01,
+  "duration": 17.009,
   "marks": {
    "start": 0.0,
    "inbound": 0.9,
@@ -352,15 +352,15 @@
    "forward_c": 8.621,
    "beat": 8.621,
    "attack": 8.921,
-   "three_two": 11.254,
-   "three_two_c": 12.262,
-   "commit": 12.512,
-   "two_one": 13.572,
-   "two_one_c": 14.205,
-   "layup": 15.41,
-   "layup_in": 15.81,
-   "gather": 14.812,
-   "end": 17.01
+   "three_two": 11.314,
+   "three_two_c": 12.261,
+   "commit": 12.511,
+   "two_one": 13.571,
+   "two_one_c": 14.204,
+   "layup": 15.409,
+   "layup_in": 15.809,
+   "gather": 14.811,
+   "end": 17.009
   }
  },
  "e2al49-p2": {
@@ -401,12 +401,12 @@
    "over": 6.778,
    "over_c": 7.5,
    "forward": 8.5,
-   "forward_c": 9.585,
+   "forward_c": 9.447,
    "zone131": 8.7,
    "broken": 8.7,
-   "cross": 9.935,
-   "halfcourt": 12.158,
-   "setup": 12.458,
+   "cross": 9.797,
+   "halfcourt": 12.02,
+   "setup": 12.32,
    "end": 19.037
   }
  }

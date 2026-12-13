@@ -264,7 +264,7 @@ def c6_diag(pid='e2al49-c6-diag', title='E2AL-049 diagonal pass: only when the l
     p.move('O2', d0 - 0.2, [(-4.8, 20.2), (-5.4, 15.2)], 'run', tag='far lane')
     t2 = r3(e + 0.05)
     if read == 'clear':
-        c2 = p.lob('O1', 'O2', t2, arc=3.1, lead=True, mark='diagonal', speed=10.0)
+        c2 = p.lob('O1', 'O2', t2, arc=3.5, lead=True, mark='diagonal', speed=10.0)   # V2 C-049-1: arc 3.1 -> 3.5 (the SYS-2 cap made 3.1 a 14.5 m/s ball)
         p.press131(t2, 'LONG', 1, only=['X2', 'X5', 'X3', 'X1'], over={'X2': (-4.2, 12.8), 'X5': (-2.4, 7.6), 'X3': (-0.6, 13.8), 'X1': (2.6, 17.6)})
         p.safety = None
         face(p, 'O2', c2 + 0.05, 0.4)
@@ -352,7 +352,8 @@ def finish_3v2(p, b, w, cu, t_catch, s, chasers, stop, safe, cu_spot=None):
     for x, tgt in chasers.items():
         p.move(x, d0 + 0.1, [tgt], 'sprint', tag='chases back')
     p.claim(type='advantage', t=r3(e), off=3, **{'def': 2})
-    c2 = p.pass_(b, w, r3(e + 0.1), 'chest', mark='three_two')
+    # V2: the SYS-2 cap shortened this chest flight by ~0.06 s; released 0.06 s later so the catch keeps the V1 time
+    c2 = p.pass_(b, w, r3(e + 0.16), 'chest', mark='three_two')
     p.move(safe, c2 - 0.35, [(-2.6 * s, 5.8)], 'run', tag='commits')
     p.claim(type='advantage', t=r3(c2 + 0.05), off=2, **{'def': 1})
     d1 = r3(c2 + 0.25)
@@ -384,7 +385,9 @@ def c8_numbers(pid='e2al49-c8-numbers', title='E2AL-049 behind the middle line: 
     p.move('O5', t2 + 0.3, [(-5.6, 6.0)], 'jog', tag='wide: clears the lane')
     p.move('O1', t2 + 0.25, [(6.1, 16.0), (5.0, 9.6)], 'sprint', tag='right lane')
     t3 = r3(max(c2 + 0.95, arr - 0.55))
-    c3 = p.pass_('O3', 'O2', t3, 'chest', mark='forward')
+    # V2: the SYS-2 cap shortens this chest flight by 0.22 s; O3 releases 0.22 s later so the catch (and the whole 3 v 2
+    # finish, the defenders' drops) keep the V1 timing
+    c3 = p.pass_('O3', 'O2', r3(t3 + 0.22), 'chest', mark='forward')
     p.mark('behind', c3)
     p.mark('beat', c3)
     p.move('X2', t3, [(-2.6, 9.8)], 'run')
@@ -444,7 +447,7 @@ def m_long():
     p.move('O5', rel + 0.4, [(-1.4, 10.6)], 'adjust', tag='covered')
     t2 = r3(c + 0.9)
     p.move('X5', t2 + 0.1, [(-1.2, 11.8)], 'run', tag='reads it')
-    p.steal('O1', 'X5', t2, 'overhead', arc=3.6, fl=1.4)
+    p.steal('O1', 'X5', t2, 'overhead', arc=3.85, fl=1.3)   # V2 C-049-1: V1 arc 3.6 fl 1.4 peaked 4.02 m; with the SYS-2 cap arc 3.2 (audit) made a 16.9 m/s ball; 3.85 = slower ball, apex < 4.0
     p.event('turnover', t2 + 1.5)
     p.safety = None
     p.pb.update({'endsInBackcourt': True})

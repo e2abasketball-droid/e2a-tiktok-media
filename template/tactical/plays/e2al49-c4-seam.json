@@ -2705,7 +2705,7 @@
    "from": "O1",
    "to": "O3",
    "t0": 3.913,
-   "t1": 4.7,
+   "t1": 4.519,
    "style": "overhead",
    "eyes": 0.35,
    "arc": 2.7
@@ -2713,7 +2713,7 @@
   {
    "type": "hold",
    "player": "O3",
-   "from": 4.7,
+   "from": 4.519,
    "to": 7.188
   }
  ],
@@ -2787,18 +2787,18 @@
     "type": "catchReady",
     "face": "O1",
     "from": 3.62,
-    "to": 4.76
+    "to": 4.56
    },
    {
     "type": "face",
     "face": "rim",
-    "from": 4.76,
-    "to": 5.36
+    "from": 4.56,
+    "to": 5.16
    },
    {
     "type": "face",
     "face": "rim",
-    "from": 5.36,
+    "from": 5.16,
     "to": 6.84
    },
    {
@@ -2925,8 +2925,8 @@
   "seam": 2.444,
   "hands": 3.613,
   "seam_pass": 3.913,
-  "seam_pass_c": 4.7,
-  "face": 5.1,
+  "seam_pass_c": 4.519,
+  "face": 4.919,
   "end": 7.188
  },
  "coords": {

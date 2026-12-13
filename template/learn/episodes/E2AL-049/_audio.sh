@@ -5,6 +5,7 @@
 set -e
 mkdir -p /tmp/e2al49
 python3 learn/episodes/E2AL-049/_voice.py
+python3 learn/episodes/E2AL-049/_v2_voice_cut.py      # V2: C-049-3 phrase silenced, C-049-4 spelling
 python3 learn/episodes/E2AL-049/_gen-e2al049.py --voice e2al049/voice.wav --out /tmp/e2al49/props-v.json --meta /tmp/e2al49/meta.json > /dev/null
 DUR=$(python3 -c "import json;print(json.load(open('/tmp/e2al49/meta.json'))['duration'])")
 CH1=$(python3 -c "import json;print(json.load(open('/tmp/e2al49/meta.json'))['cuts']['ch1'])")

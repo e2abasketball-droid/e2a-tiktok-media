@@ -4084,7 +4084,7 @@
    "from": "O3",
    "to": "O2",
    "t0": 5.459,
-   "t1": 6.435,
+   "t1": 6.406,
    "style": "chest",
    "eyes": 0.35,
    "ballistic": true
@@ -4092,7 +4092,7 @@
   {
    "type": "hold",
    "player": "O2",
-   "from": 6.435,
+   "from": 6.406,
    "to": 7.938
   }
  ],
@@ -4146,18 +4146,18 @@
     "type": "catchReady",
     "face": "O3",
     "from": 5.16,
-    "to": 6.48
+    "to": 6.46
    },
    {
     "type": "face",
     "face": "rim",
-    "from": 6.48,
-    "to": 6.88
+    "from": 6.46,
+    "to": 6.86
    },
    {
     "type": "face",
     "face": "rim",
-    "from": 6.88,
+    "from": 6.86,
     "to": 7.6
    },
    {
@@ -4404,7 +4404,7 @@
   "early": 3.848,
   "early_c": 4.459,
   "weak": 5.459,
-  "weak_c": 6.435,
+  "weak_c": 6.406,
   "end": 7.938
  },
  "coords": {
