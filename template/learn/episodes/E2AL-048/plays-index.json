@@ -101,8 +101,8 @@
   "mirror": false
  },
  "e2al48-tl-pd": {
-  "title": "E2AL-048 top lock against a pin-down, help home on the backdoor (E2AL-022 play)",
-  "duration": 7.703,
+  "title": "E2AL-048 top lock against a pin-down, help home on the backdoor (from Defending Off-Ball Screens)",
+  "duration": 8.183,
   "marks": {
    "start": 0.0,
    "pindown": 1.603,
@@ -111,7 +111,7 @@
    "backdoor": 2.153,
    "help": 2.453,
    "recover": 3.353,
-   "end": 7.703
+   "end": 8.183
   },
   "calls": [
    {
@@ -128,7 +128,7 @@
   "reused_from": "E2AL-022"
  },
  "e2al48-tl-nohelp": {
-  "title": "E2AL-048 MISTAKE: uncontested backdoor, top lock with no help (E2AL-022 play)",
+  "title": "E2AL-048 MISTAKE: uncontested backdoor, top lock with no help (from Defending Off-Ball Screens)",
   "duration": 7.04,
   "marks": {
    "start": 0.0,
@@ -136,11 +136,11 @@
    "set": 1.603,
    "lock": 0.9,
    "backdoor": 2.153,
-   "p_bd": 2.085,
-   "p_bd_c": 3.278,
-   "layup": 4.201,
-   "layup_in": 4.601,
-   "gather": 3.603,
+   "p_bd": 2.486,
+   "p_bd_c": 3.319,
+   "layup": 4.237,
+   "layup_in": 4.637,
+   "gather": 3.639,
    "end": 7.04
   },
   "calls": [
@@ -153,8 +153,8 @@
   "reused_from": "E2AL-022"
  },
  "e2al48-nocomm": {
-  "title": "E2AL-048 MISTAKE: no call, the lock comes too late, open three (E2AL-022 play)",
-  "duration": 7.92,
+  "title": "E2AL-048 MISTAKE: no call, the lock comes too late, open three (from Defending Off-Ball Screens)",
+  "duration": 7.88,
   "marks": {
    "start": 0.0,
    "sell": 0.35,
@@ -162,36 +162,36 @@
    "set": 1.744,
    "cut": 1.944,
    "blind": 0.9,
-   "p_wing": 3.572,
-   "p_wing_c": 4.394,
-   "catch": 4.394,
-   "shot": 4.844,
-   "shot_in": 5.914,
-   "end": 7.92,
-   "pindown_hit": 3.844
+   "p_wing": 3.532,
+   "p_wing_c": 4.354,
+   "catch": 4.354,
+   "shot": 4.804,
+   "shot_in": 5.874,
+   "end": 7.88,
+   "pindown_hit": 3.744
   },
   "calls": [],
   "reused_from": "E2AL-022"
  },
  "e2al48-stag": {
   "title": "E2AL-048 top lock against the stagger: no route, curl met low, reset far out",
-  "duration": 9.878,
+  "duration": 10.038,
   "marks": {
    "start": 0.0,
-   "stagger1": 2.198,
-   "stagger2": 1.722,
+   "stagger1": 2.018,
+   "stagger2": 1.445,
    "lock": 0.6,
-   "curl": 2.418,
-   "met": 3.768,
-   "reset": 4.038,
-   "low": 2.198,
-   "ready": 1.722,
+   "curl": 2.238,
+   "met": 4.008,
+   "reset": 4.278,
+   "low": 2.018,
+   "ready": 1.445,
    "sink": 1.2,
-   "p_reset": 5.713,
-   "p_reset_c": 6.378,
-   "catch": 6.378,
-   "end": 9.878,
-   "stagger1_hit": 2.358
+   "p_reset": 5.873,
+   "p_reset_c": 6.538,
+   "catch": 6.538,
+   "end": 10.038,
+   "stagger1_hit": 2.098
   },
   "calls": [
    {
@@ -262,26 +262,26 @@
  },
  "e2al48-g2": {
   "title": "E2AL-048 game 2: top lock against the stagger: no route, curl met low, reset far out",
-  "duration": 10.72,
+  "duration": 10.88,
   "marks": {
    "start": 0.0,
-   "stagger1": 2.198,
-   "stagger2": 1.722,
+   "stagger1": 2.018,
+   "stagger2": 1.445,
    "lock": 0.6,
-   "curl": 2.418,
-   "met": 3.768,
-   "reset": 4.038,
-   "low": 2.198,
-   "ready": 1.722,
+   "curl": 2.238,
+   "met": 4.008,
+   "reset": 4.278,
+   "low": 2.018,
+   "ready": 1.445,
    "sink": 1.2,
-   "p_reset": 5.713,
-   "p_reset_c": 6.378,
-   "catch": 6.378,
-   "shot": 7.978,
-   "shot_in": 9.048,
-   "late_shot": 7.978,
-   "end": 10.72,
-   "stagger1_hit": 2.358
+   "p_reset": 5.873,
+   "p_reset_c": 6.538,
+   "catch": 6.538,
+   "shot": 8.138,
+   "shot_in": 9.208,
+   "late_shot": 8.138,
+   "end": 10.88,
+   "stagger1_hit": 2.098
   },
   "calls": [
    {

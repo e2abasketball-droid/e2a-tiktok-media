@@ -52,8 +52,8 @@ G = at(-1.05, 0.0, S)               # under gate: between the screener and the r
 TOP = (-0.45, 8.85)                 # O1 with the ball
 LW = (-5.05, 6.55)                  # O3
 LD = (-3.0, 1.1)                    # O5 left dunker spot
-BLOCK = (2.0, 2.0)                  # O2 start (pindown)
-SELL = (1.45, 1.5)                  # O2 walks his man in
+BLOCK = (2.75, 1.85)                # O2 start (pindown), on the block just OUTSIDE the lane (V2, 3 s: was (2.0, 2.0))
+SELL = (2.1, 1.45)                  # O2 walks his man in
 O4_FROM = (4.2, 6.6)                # O4 comes down from the wing
 # cutter routes (all >= 0.95 m from the screener: teammates never touch)
 UP = [at(-0.55, -1.02, S), at(0.35, -1.0, S), at(1.35, -0.55, S), W]                   # outer shoulder, pop behind
@@ -379,7 +379,7 @@ def toplock(pid, title, help_home=True):
     tb = r3(ts + 0.55)
     path = [(3.85, 1.35), (2.3, 1.0), (0.95, 1.05)]
     if help_home:
-        path += [(-0.55, 1.0)]
+        path += [(-0.55, 1.0), (-2.95, 0.95)]      # V2 (3 s): the backdoor is taken away, so he clears out of the lane
         p.lmove('O5', tb + 0.6, [(-3.35, 2.6)], 'jog', tag='clears the block')
     arr = p.cut('O2', tb, path, 'cut', name='backdoor', tag='backdoor cut')
     p.mark('backdoor', tb)
@@ -400,8 +400,8 @@ def toplock(pid, title, help_home=True):
     p.route('X4', 0.0, arr + 2.0, [(0.0, ('man', 'O4', 'onball'))], avoid=['O4', 'O2', 'X2'], name='no help behind')
     p.route('X2', ts + 0.5, arr + 2.0, [(ts + 0.5, ('pt', lock)), (tb + 0.3, ('hip', 'O2', 0.3, 0.0))],
             avoid=['O2', 'O4'], name='beaten backdoor', vmax=5.6, brake='O2', stop_at=1.2)
-    fin = (0.55, 1.6)
-    tcatch = p.catch_on_run('O2', tb + 0.3, fin, 2.4)
+    fin = (0.4, 1.5)                       # V2: with the capped (shorter) lob the catch is solved again (V1 (0.55, 1.6), 2.4)
+    tcatch = p.catch_on_run('O2', tb + 0.3, fin, 2.45)
     c = p.lead_pass('O1', 'O2', tcatch, style='overhead', mark='p_bd', arc=3.1)
     p.layup('O2', c, finish=fin)
     p.claim(type='open', player='O2', at='p_bd_c', min=1.4, says='top-lock with no help: layup')
@@ -410,11 +410,12 @@ def toplock(pid, title, help_home=True):
 
 
 # ------------------------------------------------------------------------------------------------ baseline (horizontal) screen
-BL_O4 = (2.55, 1.75)
-BL_O5 = (-2.45, 1.95)
+BL_O4 = (2.95, 1.6)                    # V2 (3 s, C-022-1): both bigs wait OUTSIDE the lane (short corners)
+BL_O5 = (-2.95, 1.6)
 BL_S = (0.25, 2.5)                     # in the lane, on X4's path (he plays the high side of his man)
 BL_TOP = (-1.9, 8.55)
-BL_CUT = [(1.5, 1.3), (0.3, 1.18), (-1.0, 1.35), (-2.2, 1.95)]
+BL_RUN = 0.55                          # V2: O5 starts his run later (he is outside until then)
+BL_CUT = [(1.5, 1.3), (0.3, 1.18), (-1.0, 1.35), (-2.2, 1.85), (-2.95, 2.05)]   # V2: the cut ends outside the lane
 
 
 def baseline(pid, title, switch=True):
@@ -428,7 +429,10 @@ def baseline(pid, title, switch=True):
     place(p, 'X3', (-4.35, 5.95))
     place(p, 'X1', man_spot(BL_TOP, LW))
     place(p, 'X2', (2.45, 5.75))
-    ts = p.set_screen('O5', BL_S, 0.25, 'X4', 3.4, kind='baseline', cutter='O4', label='baseline', run='run')
+    # V2 (3 s, C-022-1): O5 runs in from the short corner and arrives just in time (set ~1.64 s, as in V1, so the cut time
+    # tc and every later event keep their V1 timing); he leaves the screen earlier so he is never 2.8 s in the lane
+    t_off = 2.55 if switch else 2.75
+    ts = p.set_screen('O5', BL_S, BL_RUN, 'X4', t_off, kind='baseline', cutter='O4', label='baseline', run='run')
     p.mark('set', ts)
     tc = r3(ts + 0.15)
     arr = p.cut('O4', tc, BL_CUT, 'cut', name='baseline cut', tag='cuts under the basket, off the screen')
@@ -445,8 +449,8 @@ def baseline(pid, title, switch=True):
         p.guard('X4', 'O5', tc + 0.2)
         p.route('X5', tc, arr + 2.5, [(tc, ('pt', (-1.85, 2.85))), (arr - 0.4, ('man', 'O4', 'deny', 0.1))], avoid=['O4', 'O5', 'X4'],
                 name='switch: takes the cutter', brake='O4', stop_at=0.95, k=26)
-        seal = (-0.35, 2.7)
-        p.lmove('O5', 3.45, [seal], 'jog', tag='steps to the ball')
+        out = (2.95, 2.15)                 # V2: after the switch the screener steps out of the lane (V1 sealed in the paint)
+        p.lmove('O5', t_off, [out], 'run', tag='steps out of the lane')
         p.route('X4', tc, arr + 2.5, [(tc, ('pt', (1.0, 3.2))), (tc + 0.8, ('man', 'O5', 'pistol', 0.1, 0.95))], avoid=['O5', 'O4', 'X5'],
                 name='switch: takes the screener', brake='O5', stop_at=0.95, k=26)
         p.hold_to(arr + 1.3)
@@ -456,10 +460,12 @@ def baseline(pid, title, switch=True):
     p.route('X5', tc, arr + 2.6, [(tc, ('pt', (-1.85, 2.85))), (arr - 0.4, ('man', 'O4', 'deny', 0.1))], avoid=['O4', 'O5', 'X4'],
             name='takes the cutter', brake='O4', stop_at=0.95, k=26)
     p.route('X4', tc, arr + 2.6, [(tc, ('via', [(0.95, 3.35), (-0.6, 3.3)], ('man', 'O4', 'straight')))], avoid=['O4', 'O5', 'X5'],
-            name='fights over: also takes the cutter', slow=[('O5', 1.2, 3.6, ts, 3.4)], k=30)
-    slip = [(0.15, 3.75)]
-    t_s = p.lmove('O5', arr - 0.2, slip, 'run', tag='slips: nobody has him')
-    p.mark('slip', arr - 0.2)
+            name='fights over: also takes the cutter', slow=[('O5', 1.2, 3.6, ts, t_off)], k=30)
+    slip = [(1.0, 3.6)]                    # V2: slips earlier, a step right of V1 (0.15, 3.75): X4's route over the top stays clear
+    # V2: the slip starts as soon as both defenders have gone with the cutter (V1: arr - 0.2), so the screener's lane time
+    # until the shot gesture stays under 2.8 s
+    t_s = p.lmove('O5', t_off, slip, 'run', tag='slips: nobody has him')
+    p.mark('slip', t_off)
     c = p.lead_pass('O3', 'O5', t_s + 0.05, style='chest', mark='p_slip')
     p.shot('O5', r3(c + 0.5), three=False)
     p.act('O5', {'type': 'shotready', 'face': 'rim', 'from': r3(c - 0.3), 'to': r3(c + 0.5)})
@@ -468,22 +474,28 @@ def baseline(pid, title, switch=True):
 
 
 # ------------------------------------------------------------------------------------------------ stagger
-S1 = at(2.45, -0.15)
-S2 = at(4.35, 0.05)
-STAG = [at(-0.45, -1.0, S1), at(0.35, -1.0, S1), at(-0.35, -1.02, S2), at(0.4, -1.0, S2), at(1.35, -0.55, S2), W]
+# V2 (3 s, C-022-2): the low screen moves out of the lane in the same direction (V1 at(2.45, -0.15) = (1.93, 3.09), inside),
+# the high screen moves up the same line so the two screens keep ~1.9 m between them, and the shooter catches a step
+# higher (still behind the screen, beyond the arc). O2 starts on the block OUTSIDE the lane (V1 (0.75, 1.8), inside).
+S1 = at(3.45, -0.3)                    # (2.78, 3.65)
+S2 = at(5.3, 0.15)                     # (3.86, 5.22)
+ST_W = at(7.6, 0.0)
+ST_O2 = (2.75, 1.45)
+ST_SELL = (1.9, 1.3)
+STAG = [at(-0.45, -1.0, S1), at(0.35, -1.0, S1), at(-0.35, -1.02, S2), at(0.4, -1.0, S2), ST_W]
 
 
 def stagger(pid='e2al22-stagger', title='E2AL-022 stagger: chase through both screens, low defender stays low, high defender shows'):
-    off = {'O1': TOP, 'O2': (0.75, 1.8), 'O3': LW, 'O4': O4_FROM, 'O5': (1.55, 6.55)}
+    off = {'O1': TOP, 'O2': ST_O2, 'O3': LW, 'O4': O4_FROM, 'O5': (1.55, 6.55)}
     p = new(pid, title, off, roles={'O5': 'Low screener', 'O4': 'High screener'})
-    place(p, 'X2', pistol((0.75, 1.8), TOP, 1.0))
+    place(p, 'X2', pistol(ST_O2, TOP, 1.0))
     place(p, 'X4', at(-0.9, 0.35, O4_FROM))
     place(p, 'X5', at(-0.95, -0.2, (1.55, 6.55)))
     place(p, 'X1', (-0.3, 7.85))
     place(p, 'X3', man_spot(LW, TOP))
     t1 = p.set_screen('O5', S1, 0.2, 'X2', 4.6, kind='stagger low', cutter='O2', label='stagger1')
     t2 = p.set_screen('O4', S2, 0.35, 'X2', 4.8, kind='stagger high', cutter='O2', label='stagger2')
-    p.walk('O2', 0.35, [(0.35, 1.45)], tag='walks his man in')
+    p.walk('O2', 0.35, [ST_SELL], tag='walks his man in')
     tp = p.plant('O2', p.m['O2'].t)
     tc = r3(max(tp, t1 + 0.15, t2 - 0.1))
     p.mark('cut', tc)
@@ -498,7 +510,7 @@ def stagger(pid='e2al22-stagger', title='E2AL-022 stagger: chase through both sc
             avoid=['O5', 'O2', 'X2'], name='stays low: stops the curl')
     p.mark('low', t1 + 0.3)
     p.route('X4', 0.0, tc + 0.6, [(0.0, ('man', 'O4', 'straight')), (t2 - 0.2, ('pt', at(-1.0, 0.45, S2)))], avoid=['O4', 'O2', 'X2', 'X5'], name='close to the screen')
-    show = at(1.0, 0.95, S2)
+    show = at(0.9, 0.1, S2)                # V2: S2 moved up, so the show spot comes in (stays out of the O1 -> O2 passing lane)
     p.route('X4', tc + 0.6, arr + 1.8, [(tc + 0.6, ('pt', show)), (arr - 0.25, ('man', 'O4', 'straight'))], avoid=['O4', 'O2', 'X2', 'X5'],
             name='shows at the exit, recovers')
     p.mark('show', tc + 1.0)

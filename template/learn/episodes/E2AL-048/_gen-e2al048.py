@@ -295,7 +295,7 @@ def build(words, voice, music=None):
     clip('02-feet', a, b, 'deny', [(a, md['start'] + 1.2), (b, md['denied'] + 0.2)], [key(a, CAM_D), key(b, push(CAM_D, 0.95), 'linear')],
          markers(a, b) + [route('X2', 1.2, md['denied'] + 0.2, S(10), b, GOLD), route('O2', 1.2, md['denied'] + 0.2, S(10), b, WHITE, True)], maxv=0.5)
     item('badge', S(10) - 0.1, b, text='SLOW MOTION')
-    item('caption', S(10), W(10, 'React') - 0.1, text='SHORT, QUICK STEPS · NEVER CROSS YOUR FEET')
+    item('caption', S(10), W(10, 'React') - 0.1, text='QUICK STEPS · NEVER CROSS YOUR FEET')
     item('caption', W(10, 'React'), b, text='REACT TO HIS FIRST STEP, NOT HIS FAKE')
     a, b = beg(11), end(11)
     ml8 = M['bd-late']
@@ -440,7 +440,7 @@ def build(words, voice, music=None):
     a, b = beg(36), end(36)
     clip('07-first', a, b, 'deny', [(a, md['denied'] + 0.2), (b, md['reverse_c'] + 0.8)], [key(a, CAM_MAIN), key(b, push(CAM_MAIN, 0.96), 'linear')],
          markers(a, b) + passes('deny', a, b) + [paint(a, b, GOLD, 0.14)], maxv=0.7)
-    item('caption', S(36), W(36, 'Then') - 0.1, text='1 · PROTECT THE BASKET')
+    item('caption', S(36), W(36, 'Then') - 0.1, text='1 · BASKET FIRST')
     item('caption', W(36, 'Then'), b, text='2 · THEN THE DANGEROUS SCORER')
 
     # =========================================================================================== CH8 WHEN TO DENY
@@ -461,7 +461,7 @@ def build(words, voice, music=None):
     mo = M['overdeny']
     clip('08-all', a, b, 'overdeny', [(a, max(mo['drive'] - 0.4, mo['layup_in'] + 0.2 - (b - a))), (b, mo['layup_in'] + 0.2)], [key(a, CAM_MAIN), key(b, push(CAM_MAIN, 0.96), 'linear')],
          markers(a, b) + [ring('X3', a, b, RED, 1.0), ring('X2', a, W(41, 'rim') - 0.2, RED, 1.0), olane('X1', (-0.4, 1.7), W(41, 'rim') - 0.3, b)], maxv=1.0)
-    item('caption', W(41, 'rim') - 0.3, b, text='DENY EVERYBODY → THE RIM IS OPEN', tone='red')
+    item('caption', S(41) + 0.05, b, text='DENY ALL → OPEN RIM', tone='red')   # V2 SYS-7/SYS-3: shorter, from the phrase start
 
     # =========================================================================================== CH9 COMMON MISTAKES
     card(9, 'Mistake → the right way')
@@ -499,7 +499,12 @@ def build(words, voice, music=None):
             ovg += calls('bd', 1.4) + [paint(gc, b, GOLD, 0.14)]
         clip(f'09-m{i + 1}-good', gc, b, good, [(gc, pg), (b, gb)], [key(gc, cg), key(b, push(cg, 0.97), 'linear')], ovg, maxv=0.7)
         item('verdict', a + 0.02, gc, kind='mistake', label=f'MISTAKE #{i + 1}', hold=1.4)
-        item('caption', a + 0.35, gc, text=txt, tone='red')
+        # V2 SYS-3: drive mistakes. #6: the bottom strip would cover the drive for its first half-second, so it starts later.
+        # #1: the drive runs under the bottom strip, so the caption goes to the top and ends before the layup reaches it.
+        if i == 0:
+            item('caption', a + 0.35, gc - 0.8, text=txt, tone='red', pos='top')
+        else:
+            item('caption', a + (0.8 if i == 5 else 0.35), gc, text=txt, tone='red')
         item('verdict', gc + 0.02, b, kind='correct', label='THE RIGHT WAY', hold=1.4)
         item('caption', gc + 0.35, b, text=fix)
 
@@ -529,7 +534,7 @@ def build(words, voice, music=None):
          markers(ga, b) + [lock('X2', ga, W(52, 'late') - 0.3), ring('X5', W(52, 'late') - 0.4, b, GOLD, 1.0), ring('O2', W(52, 'late'), b, WHITE, 1.0)],
          [ppin('O2', 'CONTESTED', mg2['shot'] - 0.3, mg2['shot'] + 0.6, 'white')], maxv=1.0)
     item('badge', ga, b, text='REPLAY')
-    item('caption', ga + 0.1, W(52, 'late') - 0.2, text='NO ROUTE · THE STAGGER IS DEAD')
+    item('caption', ga + 0.1, W(52, 'late') - 0.2, text='NO ROUTE')   # V2 SYS-7 (was 'NO ROUTE · THE STAGGER IS DEAD', 1.3 s)
     item('caption', W(52, 'late') - 0.1, b, text='LATE CLOCK · CONTESTED SHOT')
     # possession 3: the wrong way, then the right way
     mgb, mg3 = M['g3-bad'], M['g3']
@@ -575,6 +580,24 @@ def build(words, voice, music=None):
     item('bug', gS + 0.4, cut['outro'])
     item('progress', gS, cut['outro'], marks=[r3(c) for c in chs[1:]], end=r3(cut['outro']))
 
+    # SYS-7 (13 Dec 2026, owner QA, as E2AL-017 V2): reading time. A caption needs words / 3.3 + 0.6 s; a short one keeps its
+    # 'from' (voice anchor) and is held longer, up to the next caption. Whatever still cannot be read is reported.
+    caps = sorted([o for o in learn if o['type'] == 'caption'], key=lambda o: o['from'])
+    for c, nx in zip(caps, caps[1:] + [None]):
+        need = len((c['text'] + ' ' + c.get('sub', '')).split()) / 3.3 + 0.6
+        if c['to'] - c['from'] < need - 1e-3:
+            c['to'] = r3(min(c['from'] + need, nx['from'] if nx else c['from'] + need))
+            if c['to'] - c['from'] < need - 0.05:
+                print(f"SYS-7 short caption {c['from']:.2f} {c['to'] - c['from']:.2f}s < {need:.2f}s: {c['text']}", file=sys.stderr)
+    pts = sorted([o for o in learn if o['type'] == 'point'], key=lambda o: o['from'])
+    for c, nx in zip(pts, pts[1:] + [None]):
+        need = max(it['at'] + len(it['text'].split()) / 3.3 + 0.6 for it in c['items'])
+        if c['to'] < need - 1e-3:
+            nxc = min([o['from'] + 0.2 for o in learn if o['type'] in ('chapter', 'diagram', 'summary', 'outro') and o['from'] > c['from']] or [need])
+            c['to'] = r3(max(c['to'], min(need, nx['from'] if nx else need, nxc)))
+            if c['to'] < need - 0.05:
+                print(f"SYS-7 short point panel {c['from']:.2f} '{c['heading']}': last item {c['to'] - max(i['at'] for i in c['items']):.2f}s", file=sys.stderr)
+
     shots.sort(key=lambda sh: sh['at'])
     ep = {'id': 'e2al-048-defensive-denial-top-lock', 'title': 'E2A LEARN 048 - Defensive Denial and Top Lock', 'fps': 30, 'voice': voice,
           'tail': r3(END - words[-1]['end']), 'autoSfx': False, 'pinV2': True, 'env': 'cinema', 'athleteRenderer': 'v33',
@@ -597,6 +620,14 @@ if __name__ == '__main__':
     ap.add_argument('--meta')
     a = ap.parse_args()
     props, meta = build(json.load(open(a.words)), a.voice, a.music)
+    # SYS-3 (13 Dec 2026): a caption never covers the ball or the ball carrier (bottom strip -> top, else fail)
+    sys.path.insert(0, os.path.join(T, 'learn', 'tools'))
+    from caption_cover import place_captions  # noqa: E402
+    left = place_captions(props)
+    assert not left, ('SYS-3: captions cover the action at the bottom and at the top: reframe', left)
+    tops = [round(c['from'], 2) for c in props['learn'] if c.get('pos') == 'top']
+    if tops:
+        print('SYS-3 captions moved to the top at', tops, file=sys.stderr)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     json.dump(props, open(a.out, 'w'))
     if a.meta:

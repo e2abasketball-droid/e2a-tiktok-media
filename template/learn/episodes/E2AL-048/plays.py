@@ -311,8 +311,11 @@ def stagger_lock(pid, game=False, mirror=False):
     """stagger for O2 (low screen O5, high screen O4) toward the right wing; X2 top-locks the first screen (TOP! TOP!),
     X5 stays low for the curl, X4 is ready to show; O2 curls into the paint, meets X5, and resets far out on the left.
     game: the reset ends in a late, contested shot."""
-    S1, S2 = P22.at(2.45, -0.15), P22.at(4.35, 0.05)
-    O2S = (0.75, 1.8)
+    # V2 (3 s, C-048-1): same fix as E2AL-022 V2 (C-022-2): the low screen is outside the lane (V1 at(2.45, -0.15) =
+    # (1.93, 3.09), inside), the high screen moves up the same line, and O2 starts on the block OUTSIDE the lane
+    # (V1 (0.75, 1.8), under the rim). He only enters the paint on the curl, and the reset leaves it well before 2.8 s.
+    S1, S2 = P22.S1, P22.S2
+    O2S = (2.8, 1.4)
     off = {'O1': P22.TOP, 'O2': O2S, 'O3': (-6.55, 1.6), 'O4': P22.O4_FROM, 'O5': (1.55, 6.55)}
     p = new(pid, ('E2AL-048 game 2: ' if game else 'E2AL-048 ') + 'top lock against the stagger: no route, curl met low, reset far out', off,
             roles={'O2': 'Shooter', 'O3': 'Left corner', 'O4': 'High screener', 'O5': 'Low screener'})
@@ -327,10 +330,10 @@ def stagger_lock(pid, game=False, mirror=False):
     p.call(0.55, 'X2', 'TOP! TOP!')
     p.mark('lock', 0.6)
     # O2 shows the route up, finds X2 on top, curls into the paint, meets X5 and bails out to the left wing
-    t = p.walk('O2', 0.5, [(1.05, 2.25)], tag='looks for the screen')
+    t = p.walk('O2', 0.5, [(2.75, 2.3)], tag='looks for the screen')      # V2: stays outside the lane (V1 (1.05, 2.25))
     t = p.plant('O2', max(t, t1 + 0.1))
     p.mark('curl', t)
-    curl = [(0.55, 2.75), (-0.1, 3.35)]
+    curl = [(1.75, 3.05), (0.35, 3.55), (-0.3, 3.8)]                      # V2: from outside, under the low screen, into the paint
     tc = p.cut('O2', t, curl, 'cut', name='curl', tag='curls into the paint')
     p.mark('met', tc - 0.15)
     out = (-4.5, 6.75)
@@ -343,7 +346,7 @@ def stagger_lock(pid, game=False, mirror=False):
     p.route('X2', t, tout + 0.3, [(t, ('hip', 'O2', 0.22, 0.25)), (tc + 0.2, ('man', 'O2', 'straight', 0.3))], avoid=['O2', 'O5', 'X5'],
             name='trails the curl, denies the reset', vmax=6.2, brake='O2', stop_at=1.05, k=40.0)
     low = P22.at(-0.55, 1.15, S1)
-    meet = (0.35, 3.85)
+    meet = (0.3, 4.2)                     # V2: the curl comes in a step higher (V1 (0.35, 3.85))
     p.route('X5', 0.0, t, [(0.0, ('man', 'O5', 'straight')), (t1 - 0.3, ('pt', low))], avoid=['O5', 'O2', 'X2'], name='stays low')
     p.mark('low', t1)
     p.route('X5', t, tout + 0.4, [(t, ('pt', meet)), (tc + 0.6, ('man', 'O5', 'straight'))], avoid=['O5', 'O2', 'X2'],
@@ -440,9 +443,9 @@ if __name__ == '__main__':
     backdoor('e2al48-bd', 'help')
     backdoor('e2al48-bd-late', 'late')
     backdoor('e2al48-bd-bigout', 'bigout')
-    take22(P22.toplock, 'e2al48-tl-pd', 'E2AL-048 top lock against a pin-down, help home on the backdoor (E2AL-022 play)', True)
-    take22(P22.toplock, 'e2al48-tl-nohelp', 'E2AL-048 MISTAKE: uncontested backdoor, top lock with no help (E2AL-022 play)', False)
-    take22(P22.chase_var, 'e2al48-nocomm', 'E2AL-048 MISTAKE: no call, the lock comes too late, open three (E2AL-022 play)', 'blind')
+    take22(P22.toplock, 'e2al48-tl-pd', 'E2AL-048 top lock against a pin-down, help home on the backdoor (from Defending Off-Ball Screens)', True)
+    take22(P22.toplock, 'e2al48-tl-nohelp', 'E2AL-048 MISTAKE: uncontested backdoor, top lock with no help (from Defending Off-Ball Screens)', False)
+    take22(P22.chase_var, 'e2al48-nocomm', 'E2AL-048 MISTAKE: no call, the lock comes too late, open three (from Defending Off-Ball Screens)', 'blind')
     stagger_lock('e2al48-stag')
     foul()
     drive_by('e2al48-ballwatch', 'X2')
