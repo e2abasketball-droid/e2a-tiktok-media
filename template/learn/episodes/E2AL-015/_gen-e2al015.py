@@ -261,7 +261,7 @@ def build(words, voice, music=None):
         {'play': 'bd', 't0': 0.0, 't1': mb['layup'], 'label': 'DENIES', 'sub': 'backdoor', 'tone': 'gold', 'ring': ['O2', 'X2'], 'trail': 1.2},
         {'play': 'vcut', 't0': 0.3, 't1': mv_['p_wing_c'] + 0.3, 'label': 'STRAIGHT UP', 'sub': 'V-cut', 'tone': 'gold', 'ring': ['O2', 'X2'], 'trail': 1.2},
         {'play': 'sag', 't0': 0.0, 't1': ms['shot'], 'label': 'SAGS', 'sub': 'stay wide and catch', 'tone': 'gold', 'ring': ['O2', 'X2'], 'trail': 1.2}],
-        note='Your defender tells you which one.')
+        note='Your defender tells you which one.', labelPx=19)
 
     # =========================================================================================== 03 V-CUT
     chapter(3, 8, 'THE V-CUT', 'Walk him in. Explode out.')
@@ -514,7 +514,9 @@ def build(words, voice, music=None):
     chs = [cut['ch%d' % n] for n in range(1, 13)]
     for n in range(1, 13):
         first = FIRST[n - 1]
-        item('tag', S(first) + 1.0, (chs[n] if n < 12 else cut['outro']) - 0.1, n=n, title=CHAPTERS[n - 1])
+        if n == 12:
+            continue    # V2 (C-015-2 S-CONTRAST): the chapter-12 tag sat entirely under the summary card (ghost at 1.06:1)
+        item('tag', S(first) + 1.0, chs[n] - 0.1, n=n, title=CHAPTERS[n - 1])
     item('legend2', S(0) + 0.3, cut['ch12'], off='OFFENSE 1–5', **{'def': 'DEFENSE X1–X5 · MAN-TO-MAN'})
     item('bug', S(0), cut['outro'])
     item('progress', S(0), cut['outro'], marks=[r3(c) for c in chs[1:]], end=r3(cut['outro']))

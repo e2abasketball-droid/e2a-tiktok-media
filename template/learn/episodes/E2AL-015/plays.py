@@ -262,9 +262,14 @@ def blcut(pid, title, early=False):
     p.mark('early', p.m['O5'].t)
     p.lmove('O5', p.m['O5'].t + 0.4, [(-2.6, 0.9)], 'jog', tag='stuck under the rim')
     t = r3(end + 0.05)
-    p.hold_to(t + 1.2)
+    # V2 (C-015-1, three seconds): the drive is dead, but O1 keeps his dribble and dribbles back out to the right wing
+    # (|x| >= 2.6) instead of standing in the lane; X1 goes with him
     p.mark('stuck', end)
-    return reg(p, end=t + 1.5)
+    t_out = r3(end + 0.15)
+    p.dribble_to(t_out)
+    d_end = p.dribble('O1', t_out, r3(t_out + 0.85), [(2.65, 4.95)], 'jog', mark='o1_out')
+    p.follow('X1', 'O1', r3(t_out + 0.2), r3(d_end + 0.6), stance='straight', lag=0.3)
+    return reg(p, end=4.75)          # V1 length (4.75 s): the edit's remap of 11-2a is unchanged
 
 
 # =================================================================================================== RELOCATION (ch 8)
@@ -386,8 +391,14 @@ def pen_mid(pid, title, variant='drift'):
         p.mark('drift', t_go + 0.45)
         p.lmove('X5', t_go + 0.6, [(-1.6, 2.45)], 'adjust', tag='holds the big')
         p.lmove('X3', t_go + 0.7, [(-2.6, 5.7)], 'shuffle', tag='sinks')
-        c = p.pass_('O1', 'O2', r3(max(end + 0.05, p.m['O2'].t - 0.2)), style='chest', mark='p_kick')
-        p.closeout('X2', c - 0.15, front(p.pos('O2', c), 1.6))
+        rel = r3(max(end + 0.05, p.m['O2'].t - 0.2))
+        c = p.pass_('O1', 'O2', rel, style='chest', mark='p_kick')
+        p.closeout('X2', r3(rel + 0.2), front(p.pos('O2', c), 1.6))     # V2: reacts on the release (was c - 0.15)
+        # V2 (C-015-1, three seconds): the passer does not stay in the lane after the kick-out: he steps out on the
+        # release and refills the right wing that O2 emptied (|x| >= 2.6); X1 sinks toward him
+        p.lmove('O1', r3(rel + 0.06), [(2.75, 4.9), (4.45, 6.55)], 'run', tag='steps out, refills the wing')
+        p.mark('o1_out', r3(rel + 0.06))
+        p.lmove('X1', r3(c + 0.05), [(2.15, 5.25)], 'shuffle', tag='sinks into the gap, stays in help')
         p.shot('O2', r3(c + 0.5), three=True)
         p.claim(type='open', player='O2', at='shot', min=1.4, says='drift: in the driver\'s vision, long closeout')
         return reg(p)

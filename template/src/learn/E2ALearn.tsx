@@ -47,7 +47,9 @@ export type LearnItem = Timed &
      *  each panel animates play time t0 -> t1 across the item; tone red = incorrect, gold = correct / coverage */
     | {type: 'diagram'; heading?: string; panels: DiagramPanel[]; dim?: boolean;
        /** panels per row (wraps; default all in one row) */ cols?: number;
-       /** closing line under the panels, shown from `noteAge` seconds into the item */ note?: string; noteSub?: string; noteAge?: number}
+       /** closing line under the panels, shown from `noteAge` seconds into the item */ note?: string; noteSub?: string; noteAge?: number;
+       /** 2026-12-13 E2AL-015 V2 (additive, opt-in): minimum player-number size in px on the mini courts (legibility >= 18 px);
+        *  the player dot grows with it. Without it nothing changes. */ labelPx?: number}
     /** 2026-12-08 E2AL-004: big coverage name card over the court (lower-left), e.g. DROP / HEDGE */
     | {type: 'name'; text: string; sub?: string; tone?: 'gold' | 'white' | 'red'; kicker?: string}
     /** 2026-12-10 E2AL-034 (additive): temporary numerical advantage chip (top centre), e.g. "4 v 3". A gold bar drains from
@@ -422,7 +424,7 @@ const ballAt = (pl: PlayLite, t: number): [number, number] | null => {
   return null;
 };
 
-const MiniCourt: React.FC<{pl: PlayLite; t: number; w: number; ring?: string[]; trail: number; tone: string}> = ({pl, t, w, ring = [], trail, tone}) => {
+const MiniCourt: React.FC<{pl: PlayLite; t: number; w: number; ring?: string[]; trail: number; tone: string; labelPx?: number}> = ({pl, t, w, ring = [], trail, tone, labelPx}) => {
   const S = w / 15.6;
   const h = S * 11.4;
   const X = (ex: number) => w / 2 + -ex * S;   // engine x -> coach x (right positive)
@@ -455,13 +457,14 @@ const MiniCourt: React.FC<{pl: PlayLite; t: number; w: number; ring?: string[]; 
       })}
       {ids.map((k) => {
         const p = trackAt(pl.tracks[k], t);
-        const r = 0.36 * S;
+        const r = Math.max(0.36 * S, labelPx ? labelPx * 0.82 : 0);
+        const fs = Math.max(Math.round(r * 1.15), labelPx ?? 0);
         const off = k[0] === 'O';
         return (
           <g key={k}>
             {ring.includes(k) && <circle cx={X(p[0])} cy={Y(p[1])} r={r + 8} fill="none" stroke={tone} strokeWidth={4} />}
             <circle cx={X(p[0])} cy={Y(p[1])} r={r} fill={off ? GOLD : NAVY} stroke={off ? GOLD : WHITE} strokeWidth={3} />
-            <text x={X(p[0])} y={Y(p[1]) + r * 0.42} textAnchor="middle" style={{font: `800 ${Math.round(r * 1.15)}px ${INTER}`, fill: off ? NAVY : WHITE}}>{k[1]}</text>
+            <text x={X(p[0])} y={Y(p[1]) + fs * 0.365} textAnchor="middle" style={{font: `800 ${fs}px ${INTER}`, fill: off ? NAVY : WHITE}}>{k[1]}</text>
           </g>
         );
       })}
@@ -497,7 +500,7 @@ const Diagram: React.FC<{s: Extract<LearnItem, {type: 'diagram'}>; age: number; 
                 <div style={{font: `400 ${n > 3 ? 34 : 44}px/1 ${ANTON}`, color: WHITE, letterSpacing: 2}}>{p.label}</div>
               </div>
               <div style={{border: `3px solid ${c}`}}>
-                <MiniCourt pl={pl} t={tt} w={w - 6} ring={p.ring} trail={p.trail ?? 1.6} tone={c} />
+                <MiniCourt pl={pl} t={tt} w={w - 6} ring={p.ring} trail={p.trail ?? 1.6} tone={c} labelPx={s.labelPx} />
               </div>
               {p.sub && <div style={{font: `600 ${n > 3 ? 20 : 24}px/1.3 ${INTER}`, color: c, letterSpacing: 2, marginTop: 12, textTransform: 'uppercase'}}>{p.sub}</div>}
             </div>
