@@ -41,8 +41,20 @@ def main(wf, out):
                                         or nxt['end'] - cur[0]['start'] > MAXDUR)
         new_line = nxt is not None and nxt.get('line') != w.get('line')
         if nxt is None or end_sent and len(txt) > 28 or too_long or new_line or (w['text'].endswith(',') and len(txt) > 60):
-            cues.append((cur[0]['start'], w['end'], txt))
+            cues.append(cur)
             cur = []
+    # orphan tail (E2AL-025 V2, SYS-6): a 1-2 word cue that cannot last MINDUR before the next one ('sideline.') takes the
+    # last words of the previous cue of the same narration line, so both cues are readable
+    for k in range(1, len(cues)):
+        a, b = cues[k - 1], cues[k]
+        nxt0 = cues[k + 1][0]['start'] if k + 1 < len(cues) else b[-1]['end'] + 9
+        if len(b) <= 2 and nxt0 - b[0]['start'] < MINDUR + 0.04 and a[-1].get('line') == b[0].get('line') \
+                and not a[-1]['text'].endswith(('.', '?', '!')):
+            for n in (3, 2, 4, 1):
+                if len(a) > n + 1 and wrap(' '.join(x['text'] for x in a[-n:] + b)):
+                    cues[k - 1], cues[k] = a[:-n], a[-n:] + b
+                    break
+    cues = [(c[0]['start'], c[-1]['end'], ' '.join(x['text'] for x in c)) for c in cues]
     with open(out, 'w') as f:
         for k, (a, b, t) in enumerate(cues, 1):
             nxt = cues[k][0] - 0.04 if k < len(cues) else b + 0.6
