@@ -16,13 +16,13 @@
  },
  "e2al10-core-left": {
   "title": "The same press, mirrored: trap on the left",
-  "duration": 7.42,
+  "duration": 7.33,
   "marks": {
    "start": 0.0,
    "inbound": 1.0,
-   "inbound_c": 1.97,
-   "trap": 4.42,
-   "end": 7.42
+   "inbound_c": 1.88,
+   "trap": 4.33,
+   "end": 7.33
   },
   "flags": {}
  },

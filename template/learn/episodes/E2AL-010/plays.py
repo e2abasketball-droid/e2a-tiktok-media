@@ -88,7 +88,7 @@ reg(p, end=r3(d + 3.0))
 # mirrored core (left side, same rules): X2 + X4 trap, X1 middle lane, X3 frontcourt middle
 p = setup221('e2al10-core-left', 'The same press, mirrored: trap on the left')
 p.move('O2', 0.45, [(-4.1, 23.0)], 'cut', tag='release wide')
-c = p.inbound('O4', 'O2', 1.0, style='chest', step_in=SAFE)
+c = p.inbound('O4', 'O2', 1.0, style='chest', step_in=SAFE, fl=0.88)  # V4 SYS-2: chest pass apex <= 2.4 m (0.97 s flew 2.53 m)
 p.press221(1.0, 'CATCH', -1, over={'X2': (-3.35, 22.15)})
 p.move('O1', 1.3, [(3.9, 23.4)], 'jog')
 p.move('O3', c + 0.7, [(-0.9, 17.2)], 'jog')

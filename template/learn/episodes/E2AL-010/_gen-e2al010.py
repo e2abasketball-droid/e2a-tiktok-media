@@ -324,7 +324,7 @@ def build(words, voice, music=None):
          std('early-bad', t0, t1) + [ring('X3', W(18, 'leaves') - 0.2, t1, RED, 1.0), lane('O1', 'O5', W(18, 'pass') - 0.3, W(18, 'pass') + 1.2, RED),
                                      space(5.4, 14.6, W(18, 'wide'), t1, 1.3, 1.6, 0, RED)] + passes('early-bad', 3, 99, t0, t1, GOLD))
     item('badge', S(18), t1, text='UNSUPPORTED TRAP', tone='red')
-    item('caption', W(18, 'pass'), t1, text='THE PASS UP THE LINE IS WIDE OPEN', tone='red')
+    item('caption', W(18, 'pass'), t1, text='UP THE LINE: WIDE OPEN', tone='red')
 
     # =========================================================================================== CH5 BEHIND THE TRAP
     cut['ch5'] = ch(5)
@@ -402,7 +402,7 @@ def build(words, voice, music=None):
          std('s5-long', t0, t1) + passes('s5-long', 4, 99, t0, t1, GOLD) + [ring('X5', W(29, 'D'), t1, GOLD, 1.0, True), protect(W(29, 'basket'), t1)],
          [pin('X5', 'BETWEEN BALL AND BASKET · DELAY', W(29, 'between'), t1, 'gold')])
     item('badge', t0, t1, text='SITUATION 5 / 5')
-    item('caption', W(29, 'everyone'), t1, text='EVERYONE SPRINTS BACK')
+    item('caption', W(29, 'everyone'), t1, text='SPRINT BACK')
     t0, t1 = t1, r3(S(31) - 0.6)
     clip('06-support', t0, t1, 's4-trap', [(t0, m4b['forward_c'] + 0.9), (t1, m4b['forward_c'] + 0.901)], [key(t0, CAM_MID), key(t1, push(CAM_MID, 0.96), 'linear')],
          std('s4-trap', t0, t1) + [ring('X4', t0, t1, GOLD, 1.0), protect(t0, t1)])
@@ -465,13 +465,13 @@ def build(words, voice, music=None):
     # =========================================================================================== CH9 MISTAKES
     cut['ch9'] = ch(9)
     chapter(9, cut['ch9'], sub='Incorrect → correct')
-    M9 = [(40, 'wide-bad', 0.6, 'FRONT LINE TOO WIDE', 'core', 0.0, 'STAY CONNECTED', ['X1', 'X2'], CAM_BACK, None),
+    M9 = [(40, 'wide-bad', 0.6, 'TOO WIDE', 'core', 0.0, 'STAY CONNECTED', ['X1', 'X2'], CAM_BACK, None),
           (41, 'openmid-bad', TP - 0.4, 'AN OPEN MIDDLE', 'core', TP, 'SOMEONE ALWAYS OWNS IT', ['X2'], CAM_MID, None),
           (42, 'early-bad', 2.2, 'THE SECOND LINE TRAPS TOO EARLY', 'core', 3.2, 'ARRIVE WITH THE DRIBBLE', ['X3'], CAM_TRAP, None),
-          (43, 'nocall-bad', TP - 0.2, 'SILENCE: NOBODY ROTATES', 'core', TP, 'CALL TRAP · BALL · ROTATE', ['X4'], CAM_MID, None),
+          (43, 'nocall-bad', TP - 0.2, 'NOBODY ROTATES', 'core', TP, 'CALL TRAP · BALL · ROTATE', ['X4'], CAM_MID, None),
           (44, 'safetyhigh-bad', 6.4, 'SAFETY TOO HIGH', 's5-long', M['s5-long']['long'] - 0.3, 'DEEPER THAN THE DEEPEST ATTACKER', ['X5'], CAM_FULL, None),
           (45, 'chase-bad', 1.9, 'CHASING THE BALL', 'core', 1.9, 'PROTECT SPACE FIRST', ['X1', 'X2'], CAM_BACK, None),
-          (46, 'slowrev-bad', M['slowrev-bad']['rev'] - 0.3, 'A SLOW REVERSAL', 's2-reverse', m2['rev'] - 0.3, 'MOVE ON THE PASS, NOT THE CATCH', ['X2'], CAM_BACK, None),
+          (46, 'slowrev-bad', M['slowrev-bad']['rev'] - 0.3, 'A SLOW REVERSAL', 's2-reverse', m2['rev'] - 0.3, 'ON THE PASS, NOT THE CATCH', ['X2'], CAM_BACK, None),
           (47, 'keeppress-bad', 3.6, 'PRESSING A BROKEN PRESS', 'broken', 3.6, 'SPRINT BACK', ['X1', 'X2', 'X3'], CAM_MID, None),
           (48, 'reach-bad', TP + 0.3, 'REACHING FOUL', 'core', TP + 0.3, 'MOVE YOUR FEET', ['X1'], CAM_TRAPZ, None)]
     for i, (k, bad, pb, txt, good, pg, fix, rg, cm, _) in enumerate(M9):
@@ -564,17 +564,23 @@ def build(words, voice, music=None):
     import re as _re
     full = sorted(x['from'] for x in learn if x['type'] in ('chapter', 'diagram', 'table', 'summary', 'outro', 'intro'))
     READ_LOG.clear()
+    nw = lambda x: len(_re.findall(r"[A-Za-z0-9#'’]+", str(x or '')))
     for it in learn:
-        if it['type'] not in ('caption', 'badge', 'verdict', 'name'):
+        if it['type'] in ('caption', 'badge', 'verdict', 'name'):
+            n = nw(it.get('text')) + nw(it.get('sub'))
+            need = n / 3.3 + 0.6                              # SYS-7 (owner): words / 3.3 + 0.6 s
+            end = it['from'] + need
+        elif it['type'] == 'point':                         # SYS-7: each bullet readable from its own 'at'
+            end = max([x['at'] + nw(x['text']) / 3.3 + 0.6 for x in it['items']] + [it['to']])
+            need = end - it['from']
+        else:
             continue
-        n = sum(len(_re.findall(r"[A-Za-z0-9#'’]+", str(it.get(k, '')))) for k in ('text', 'sub'))
-        need = max(1.5, 0.4 * n)
-        if it['to'] - it['from'] >= need - 1e-3:
+        if it['to'] >= end - 1e-3:
             continue
         lim = min([x['from'] for x in learn if x['type'] == it['type'] and x['from'] > it['from'] + 1e-3]
                   + [c for c in full if c > it['from'] + 1e-3] + [END - 0.5])
-        new = r3(min(it['from'] + need, max(it['to'], lim - 0.1)))
-        READ_LOG.append((it['from'], it['type'], it.get('text'), r3(it['to'] - it['from']), r3(new - it['from']), r3(need)))
+        new = r3(min(end, max(it['to'], lim - 0.1)))
+        READ_LOG.append((it['from'], it['type'], it.get('text') or it.get('heading'), r3(it['to'] - it['from']), r3(new - it['from']), r3(need), r3(lim)))
         it['to'] = new
 
     # persistent layer
