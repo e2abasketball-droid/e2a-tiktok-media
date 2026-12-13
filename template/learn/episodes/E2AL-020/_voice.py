@@ -26,6 +26,13 @@ LEAD, TAIL = _P['lead'], _P['tail']
 PAUSES = {int(k): v for k, v in _P['after_line'].items()}
 MID = {}            # no in-line pauses: the incorrect clips land on the correction word inside the line
 norm = lambda s: re.sub('[^a-z0-9]', '', s.lower())
+# SYS-11 (owner 2026-12-13: other videos are cited by TITLE, never by number): the first N words of a line are cut from
+# the take (clean cut between words, 15 ms fades) and are no longer in script.json; the title is shown on screen.
+# V2 line 1 "In lesson sixteen, we taught..." -> "We taught..." (caption 'CLOSEOUTS AND DEFENSIVE FOOTWORK'). The removed
+# time is added to the pause after that line, so every later word keeps its V1 time (anchors, cuts and music unchanged).
+# Same method as E2AL-014 V3 (14e8c111).
+DROP = {1: 3}
+DROP_REPORT = []
 
 
 def load(p):
@@ -49,6 +56,30 @@ def quietest(x, a, b, win=0.02):
     return (i0 + int(np.argmin(e)) + n // 2) / SR
 
 
+def drop_words(x, L, drops, fade=0.015):
+    """Remove dropped words from the take: from the quietest point of the gap before the first dropped word to the
+    quietest point of the gap before the first kept word. Later word times shift back; the pause after the line grows
+    by the same amount (exact in samples)."""
+    add = {}
+    for k, prev, gone, keep in sorted(drops, key=lambda d: -d[1]['e']):
+        a = quietest(x, prev['e'] + 0.05, gone[0]['s'] - 0.05)
+        b = quietest(x, gone[-1]['e'] - 0.08, keep['s'] - 0.01, win=0.01)
+        ai, bi, nf = int(round(a * SR)), int(round(b * SR)), int(fade * SR)
+        head, tail = x[:ai].copy(), x[bi:].copy()
+        head[-nf:] *= np.linspace(1, 0, nf, dtype=np.float32)
+        tail[:nf] *= np.linspace(0, 1, nf, dtype=np.float32)
+        x = np.concatenate([head, tail])
+        d = (bi - ai) / SR
+        for seg in L:
+            for w in seg:
+                if w['s'] >= b:
+                    w['s'], w['e'] = round(w['s'] - d, 4), round(w['e'] - d, 4)
+        add[k] = PAUSES.get(k, 0) + d
+        DROP_REPORT.append({'line': k, 'words': ' '.join(w['w'] for w in gone), 'take_cut': [round(a, 4), round(b, 4)],
+                            'removed_s': round(d, 4), 'pause_after_line': round(add[k], 4)})
+    return x, L, add
+
+
 def main():
     lines = json.load(open(os.path.join(D, 'script.json')))['lines']
     words = json.load(open(os.path.join(D, 'e2al020.words.json')))
@@ -57,13 +88,26 @@ def main():
     sil_short = silences(RAW, d=0.1)
     # words per line
     L, i = [], 0
+    drops = []
     for tag, text in lines:
-        n = len(text.split())
+        k, dn = len(L), DROP.get(len(L), 0)
+        n = len(text.split()) + dn
         seg = words[i:i + n]
-        assert [norm(w['w']) for w in seg] == [norm(t) for t in text.split()], (len(L), [w['w'] for w in seg])
+        assert [norm(w['w']) for w in seg[dn:]] == [norm(t) for t in text.split()], (len(L), [w['w'] for w in seg])
+        if dn:
+            drops.append((k, words[i - 1], seg[:dn], seg[dn]))
+            seg = [dict(w) for w in seg[dn:]]
+            seg[0]['w'] = text.split()[0]               # capitalized first kept word (SRT / script)
         L.append(seg)
         i += n
     assert i == len(words)
+    if drops:
+        x, L, add = drop_words(x, L, drops)
+        PAUSES.update(add)
+        tmp = '/tmp/e2al020-take-dropped.wav'
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-c:a', 'pcm_f32le', tmp],
+                       input=x.tobytes(), check=True)
+        sil, sil_short = silences(tmp), silences(tmp, d=0.1)
     cuts, skipped = [], []
     bounds = [(k, -1, p) for k, p in PAUSES.items()]
     for (k, word), p in MID.items():
@@ -114,7 +158,7 @@ def main():
     order = all(fit[j]['start'] <= fit[j + 1]['start'] + 1e-6 for j in range(len(fit) - 1))
     dur = len(y) / SR
     json.dump(fit, open(os.path.join(D, 'e2al020.fit.words.json'), 'w'))
-    rep = {'take_s': round(len(x) / SR, 3), 'voice_s': round(dur, 3), 'lead': LEAD, 'tail': TAIL, 'cuts': cuts,
+    rep = {'sys11_drops': DROP_REPORT, 'take_s': round(len(x) / SR, 3), 'voice_s': round(dur, 3), 'lead': LEAD, 'tail': TAIL, 'cuts': cuts,
            'skipped_boundaries': skipped, 'cuts_not_silent(>-50dB)': bad, 'words_in_order': order,
            'lines': [{'k': k, 'start': fit[sum(len(s) for s in L[:k])]['start'], 'end': fit[sum(len(s) for s in L[:k + 1]) - 1]['end']} for k in range(len(L))]}
     json.dump(rep, open(os.path.join(D, 'voice-fit.json'), 'w'), indent=1)
