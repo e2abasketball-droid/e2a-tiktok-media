@@ -205,7 +205,14 @@ class OBPlay(SPlay):
         """a pass from a that MEETS b at tc (release time solved from the flight law of playkit.flight). A passer who is
         dribbling picks the ball up first (>= `gather` s in two hands before the release): if that pushes the release
         later, the catch moves later too (the flight keeps its natural speed)."""
-        from playkit import flight
+        from playkit import flight, pass_tmax
+
+        def flight(style, d, _f=flight):
+            # SYS-2 (13 Dec 2026): solve the release with the SAME capped flight that Play.pass_ will use, so the ball still
+            # meets the runner at tc (before: pass_ shortened the flight after the release was solved -> early catch)
+            arc_v = (kw.get('arc') or (3.4 if d > 9 else 3.0)) if style == 'overhead' else kw.get('arc')
+            full = any(c.__name__ == 'FCPlay' for c in type(self).__mro__)
+            return min(_f(style, d), pass_tmax(style, arc_v, full))
         pb = self.pos(b, tc)
         rel = tc - 0.7
         for _ in range(3):
