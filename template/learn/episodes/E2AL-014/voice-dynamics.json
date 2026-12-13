@@ -1,6 +1,6 @@
 {
  "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
- "reference_db": -19.09,
+ "reference_db": -19.13,
  "voice_in": {
   "I": -24.7,
   "LRA": 7.4,
@@ -8,7 +8,7 @@
  },
  "voice_out": {
   "I": -16.2,
-  "LRA": 6.8,
+  "LRA": 6.9,
   "TP": -2.0
  },
  "lines": [
@@ -18,15 +18,15 @@
    "target_off": 0.0,
    "level_in_db": -18.67,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.43
+   "level_out_rel_db": 0.47
   },
   {
-   "text": "In lesson thirteen, we built the one-three-one. Now we break it.",
+   "text": "We built the one-three-one. Now we break it.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.09,
+   "level_in_db": -20.28,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.0
+   "level_out_rel_db": -1.08
   },
   {
    "text": "One defender up top: the chaser. Three across the middle: two wings and the middle defender. And one baseline defender behind them all.",
@@ -34,7 +34,7 @@
    "target_off": 0.0,
    "level_in_db": -18.73,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.33
+   "level_out_rel_db": 0.36
   },
   {
    "text": "It is built to trap, and its long arms fill the passing lanes. But it has clear weak spots.",
@@ -42,7 +42,7 @@
    "target_off": 0.0,
    "level_in_db": -19.41,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.26
+   "level_out_rel_db": -0.22
   },
   {
    "text": "One defender must cover the whole baseline and both corners. The short corners sit behind the wings. The gaps beside the chaser are wide. And every skip pass forces a long rotation.",
@@ -50,7 +50,7 @@
    "target_off": 0.0,
    "level_in_db": -19.0,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.11
+   "level_out_rel_db": 0.14
   },
   {
    "text": "Every weakness is a distance. Make the defense run, and the distance becomes an open shot.",
@@ -58,7 +58,7 @@
    "target_off": 0.0,
    "level_in_db": -19.98,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.9
+   "level_out_rel_db": -0.87
   },
   {
    "text": "Do not line up in front of the defenders. Line up in the gaps, and between the lines.",
@@ -66,7 +66,7 @@
    "target_off": 0.0,
    "level_in_db": -18.99,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.11
+   "level_out_rel_db": 0.14
   },
   {
    "text": "Two guards beside the chaser. One player in the high post, behind the middle line. And two players on the baseline, in the corners or the short corners.",
@@ -74,7 +74,7 @@
    "target_off": 0.0,
    "level_in_db": -19.07,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.06
+   "level_out_rel_db": 0.09
   },
   {
    "text": "Now every defender has two threats to watch, and the baseline defender has two corners.",
@@ -82,7 +82,7 @@
    "target_off": 0.0,
    "level_in_db": -19.3,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.25
+   "level_out_rel_db": -0.21
   },
   {
    "text": "One chaser struggles to guard two guards. Whichever guard he takes, the other one has space.",
@@ -90,7 +90,7 @@
    "target_off": 0.0,
    "level_in_db": -19.06,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.01
+   "level_out_rel_db": 0.04
   },
   {
    "text": "So a wing defender often steps up to help. That opens the gap behind him, and the pass to the wing or the high post.",
@@ -98,7 +98,7 @@
    "target_off": 0.0,
    "level_in_db": -20.02,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.97
+   "level_out_rel_db": -0.94
   },
   {
    "text": "Do not dribble at the chaser. Move the ball between the guards, and make the zone choose.",
@@ -106,7 +106,7 @@
    "target_off": 0.0,
    "level_in_db": -19.54,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.33
+   "level_out_rel_db": -0.29
   },
   {
    "text": "The corner is the hardest pass for this zone to guard. In most versions, the baseline defender runs out to take it.",
@@ -114,7 +114,7 @@
    "target_off": 0.0,
    "level_in_db": -19.05,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.03
+   "level_out_rel_db": 0.07
   },
   {
    "text": "When he does, the rim is empty behind him. The middle defender has to drop, and the high post opens.",
@@ -122,7 +122,7 @@
    "target_off": 0.0,
    "level_in_db": -19.63,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.66
+   "level_out_rel_db": -0.63
   },
   {
    "text": "Other versions send the wing defender to the corner. Then the wing and the short corner open up. Read who comes, and pass behind him.",
@@ -130,7 +130,7 @@
    "target_off": 0.0,
    "level_in_db": -19.21,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.13
+   "level_out_rel_db": -0.1
   },
   {
    "text": "The baseline defender watches the ball. So the baseline is where you move.",
@@ -138,7 +138,7 @@
    "target_off": 0.0,
    "level_in_db": -19.38,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.32
+   "level_out_rel_db": -0.29
   },
   {
    "text": "A runner travels from corner to corner, under the defense, and arrives on the ball side before he does.",
@@ -146,14 +146,14 @@
    "target_off": 0.0,
    "level_in_db": -18.42,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.67
+   "level_out_rel_db": 0.71
   },
   {
    "text": "The short corner is behind the wing and beside the baseline defender. Catch there, face the rim, and read: the layup, the dump-off, or the kick to the corner.",
    "phase": "B",
    "target_off": 0.0,
    "level_in_db": -20.98,
-   "gain_db": 0.39,
+   "gain_db": 0.35,
    "level_out_rel_db": -1.54
   },
   {
@@ -162,14 +162,14 @@
    "target_off": 0.0,
    "level_in_db": -19.67,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.74
+   "level_out_rel_db": -0.71
   },
   {
    "text": "Catch, pivot, face the rim. If the baseline defender steps up, pass behind him. If a wing pinches, hit the open shooter. If nobody comes, shoot or attack.",
    "phase": "B",
    "target_off": 0.0,
    "level_in_db": -21.48,
-   "gain_db": 0.89,
+   "gain_db": 0.85,
    "level_out_rel_db": -1.73
   },
   {
@@ -178,7 +178,7 @@
    "target_off": 0.0,
    "level_in_db": -19.13,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.03
+   "level_out_rel_db": 0.0
   },
   {
    "text": "A reversal must be fast: two quick passes, before the zone can shift.",
@@ -186,7 +186,7 @@
    "target_off": 0.0,
    "level_in_db": -17.95,
    "gain_db": 0.0,
-   "level_out_rel_db": 1.05
+   "level_out_rel_db": 1.08
   },
   {
    "text": "The skip pass goes over the top, from one side straight to the other. Lob it only when a defender blocks the lane, and only to a receiver who is ready.",
@@ -194,7 +194,7 @@
    "target_off": 0.0,
    "level_in_db": -17.95,
    "gain_db": 0.0,
-   "level_out_rel_db": 1.0
+   "level_out_rel_db": 1.04
   },
   {
    "text": "Now the baseline defender has the longest run in the zone, corner to corner. The shooter catches with feet set, eyes on the rim.",
@@ -202,7 +202,7 @@
    "target_off": 0.0,
    "level_in_db": -18.2,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.77
+   "level_out_rel_db": 0.8
   },
   {
    "text": "This zone traps at the wing and in the corner. Staying calm is essential, but escaping a good trap also takes spacing, footwork, and ready outlets.",
@@ -210,7 +210,7 @@
    "target_off": 0.0,
    "level_in_db": -18.53,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.4
+   "level_out_rel_db": 0.44
   },
   {
    "text": "Before it closes, move the ball early, or use a retreat dribble to make space and change the angle. Once it closes, stop, keep the ball high, pivot away from the pressure, and find the outlet.",
@@ -218,7 +218,7 @@
    "target_off": 0.0,
    "level_in_db": -18.78,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.25
+   "level_out_rel_db": 0.28
   },
   {
    "text": "Every trap leaves space behind it: the guard behind it, the high post, or the short corner. Have all three outlets in place before the trap arrives.",
@@ -226,7 +226,7 @@
    "target_off": 0.0,
    "level_in_db": -18.73,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.2
+   "level_out_rel_db": 0.23
   },
   {
    "text": "If two defenders trap the ball, only three defenders are left for four attackers.",
@@ -234,7 +234,7 @@
    "target_off": 0.0,
    "level_in_db": -18.36,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.68
+   "level_out_rel_db": 0.72
   },
   {
    "text": "The pass out of the trap creates the advantage. The next pass, made fast, turns it into a shot.",
@@ -242,14 +242,14 @@
    "target_off": 0.0,
    "level_in_db": -18.41,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.57
+   "level_out_rel_db": 0.6
   },
   {
    "text": "Then attack the long closeout. If he flies at you, shot fake and drive past him. If he stops short, shoot it. If help comes, make one more pass.",
    "phase": "B",
    "target_off": 0.0,
    "level_in_db": -20.8,
-   "gain_db": 0.21,
+   "gain_db": 0.17,
    "level_out_rel_db": -1.74
   },
   {
@@ -257,23 +257,23 @@
    "phase": "B",
    "target_off": 0.0,
    "level_in_db": -21.39,
-   "gain_db": 0.79,
-   "level_out_rel_db": -1.77
+   "gain_db": 0.76,
+   "level_out_rel_db": -1.76
   },
   {
    "text": "Poor spacing. Too close together, one defender guards two. Spread out and fill the gaps.",
    "phase": "B",
    "target_off": 0.0,
    "level_in_db": -21.14,
-   "gain_db": 0.55,
-   "level_out_rel_db": -1.79
+   "gain_db": 0.51,
+   "level_out_rel_db": -1.78
   },
   {
    "text": "Slow ball movement. Holding the ball lets the zone recover. Catch, look, pass.",
    "phase": "B",
    "target_off": 0.0,
    "level_in_db": -21.83,
-   "gain_db": 1.23,
+   "gain_db": 1.19,
    "level_out_rel_db": -1.74
   },
   {
@@ -282,7 +282,7 @@
    "target_off": 0.0,
    "level_in_db": -20.34,
    "gain_db": 0.0,
-   "level_out_rel_db": -1.35
+   "level_out_rel_db": -1.32
   },
   {
    "text": "Forcing passes through defenders. That lane is closed. Move the ball, or go over the top.",
@@ -290,7 +290,7 @@
    "target_off": 0.0,
    "level_in_db": -20.44,
    "gain_db": 0.0,
-   "level_out_rel_db": -1.34
+   "level_out_rel_db": -1.3
   },
   {
    "text": "Two guards up top. Fill both corners. Move along the baseline. Use the high post. Reverse and skip fast. Escape traps with your eyes up. And attack every long closeout.",
@@ -298,7 +298,7 @@
    "target_off": 0.0,
    "level_in_db": -18.89,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.04
+   "level_out_rel_db": 0.07
   },
   {
    "text": "That is how you attack a one-three-one zone.",
@@ -306,12 +306,12 @@
    "target_off": 0.0,
    "level_in_db": -19.03,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.05
+   "level_out_rel_db": 0.08
   }
  ],
  "mix": {
   "I": -14.6,
-  "LRA": 7.8,
+  "LRA": 8.0,
   "TP": -1.5
  }
 }

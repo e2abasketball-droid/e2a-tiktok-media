@@ -192,11 +192,12 @@ def build(words, voice, music=None):
         markers(W(0, 'Not') - 0.3, t1) + [links(W(0, 'Not'), t1, hull=True)] + passes('c2-shift', 0, 3.0, W(0, 'Not'), t1))
     item('intro', 0, W(0, 'Not') - 0.1, kicker='E2A LEARN  ·  OFFENSE  ·  AGAINST ZONE DEFENSE', title=['HOW TO ATTACK', 'A 1-3-1 ZONE'],
          sub='Read it, stretch it, punish its rotations.', code='E2AL-014')
-    item('point', W(0, 'Not') + 0.2, t1, heading='In this lesson', items=[
+    item('point', W(0, 'Not') + 0.2, S(1) - 0.1, heading='In this lesson', items=[
         {'text': 'Not one memorized play', 'at': r3(W(0, 'memorized') - 0.2)},
         {'text': 'The reads that beat it', 'at': r3(W(0, 'reads') - 0.1)},
-        {'text': 'Every time the defense moves', 'at': r3(W(0, 'moves') - 0.3)}])
-    # line 1: lesson 013 built it, now we break it
+        {'text': 'Every time the defense moves', 'at': r3(W(0, 'every') - 0.1)}])
+    # line 1: the 1-3-1 was built in 'The 1-3-1 Zone Defense' (SYS-11: cited by TITLE, the 'In lesson thirteen' inciso
+    # is cut from the voice), now we break it
     t0 = cut['c1b']
     cut['ch2'] = r3(S(2) - 1.0)
     t1 = cut['ch2']
@@ -204,7 +205,7 @@ def build(words, voice, music=None):
     add('01-break', t0, 'c2-shift', RM(t0, t1, [(t0, p0)] + run(t0 + 0.2, p0, min(c['p_lwing_c'] + 0.2, p0 + (t1 - t0 - 0.4)), 1.0)),
         [key(t0, CAM_MAIN), key(t1, push(CAM_MAIN, 0.96), 'linear')],
         markers(t0, t1) + [links(t0, t1, hull=True)] + passes('c2-shift', c['p_back'] - 0.1, 99, t0, t1))
-    item('caption', S(1), W(1, 'Now') - 0.1, text='LESSON 13 · WE BUILT THE 1-3-1', tone='white')
+    item('caption', S(1) - 0.05, W(1, 'Now') - 0.05, text='THE 1-3-1 ZONE DEFENSE', tone='white')
     item('caption', W(1, 'Now'), t1 + 0.1, text='NOW WE BREAK IT')
 
     # ============================================================================== CH2 WEAKNESSES OF THE 1-3-1
@@ -252,7 +253,7 @@ def build(words, voice, music=None):
     seg('02-distance', 'c2-shift', t0, t1, c['p_wing'] - 0.3, c['p_corner_c'] + 1.0, [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
         [links(t0, t1), prev(DEF, c['p_corner'] - 0.05, c['p_corner_c'] + 1.0, W(5, 'Make') - 0.2, t1), ring('X5', W(5, 'run') - 0.2, t1, WHITE, 0.95, True)]
         + passes('c2-shift', c['p_wing'] - 0.1, c['p_corner'] + 0.1, t0, t1), g=S(5) + 0.2, lo=0.4, hi=0.8)
-    item('caption', S(5), W(5, 'Make') - 0.1, text='EVERY WEAKNESS IS A DISTANCE')
+    item('caption', S(5), W(5, 'Make') - 0.1, text='WEAKNESS = DISTANCE')
     item('caption', W(5, 'Make'), t1 + 0.1, text='MAKE THE DEFENSE RUN', sub='the distance becomes an open shot')
 
     # ===================================================================================== CH3 OFFENSIVE POSITIONING
@@ -277,7 +278,7 @@ def build(words, voice, music=None):
         pins([('O1', 'GAP', W(7, 'guards') - 0.1, t1, 'gold'), ('O2', 'GAP', W(7, 'guards'), t1, 'gold'), ('O5', 'HIGH POST', W(7, 'high') - 0.1, t1, 'gold'),
               ('O3', 'CORNER', W(7, 'baseline') - 0.1, t1, 'gold'), ('O4', 'CORNER', W(7, 'baseline'), t1, 'gold')]))
     item('badge', t0 + 0.05, t1, text='BALANCED ALIGNMENT')
-    item('caption', W(7, 'Two'), W(7, 'One') - 0.1, text='TWO GUARDS BESIDE THE CHASER')
+    item('caption', W(7, 'Two'), W(7, 'One') - 0.1, text='GUARDS BESIDE THE CHASER')
     item('caption', W(7, 'One'), W(7, 'And') - 0.1, text='HIGH POST', sub='flash behind the middle line')
     item('caption', W(7, 'And'), t1 + 0.1, text='TWO ON THE BASELINE', sub='corners or short corners')
     # line 8: two threats for every defender
@@ -302,7 +303,7 @@ def build(words, voice, music=None):
         [links(t0, t1), cov('X1', 'O1', W(9, 'chaser') - 0.1, W(9, 'Whichever') - 0.1, GOLD), cov('X1', 'O2', W(9, 'chaser'), W(9, 'Whichever') - 0.1, GOLD)]
         + passes('c4-wing', 0, 1.5, t0, t1, GOLD), g=W(9, 'Whichever') - 0.4,
         pn=pins([('X1', 'ONE CHASER', W(9, 'chaser') - 0.2, W(9, 'Whichever') - 0.1, 'white'), ('O2', 'SPACE', W(9, 'space') - 0.2, t1, 'gold')]), lo=0.5)
-    item('caption', S(9), W(9, 'Whichever') - 0.1, text='ONE CHASER · TWO GUARDS')
+    item('caption', S(9), W(9, 'Whichever') - 0.1, text='TWO ON ONE')
     item('caption', W(9, 'Whichever'), t1 + 0.1, text='WHICHEVER HE TAKES, THE OTHER HAS SPACE')
     # line 10: a wing steps up -> the gap behind him -> the wing (shot), then the high post
     t0 = cut['c4step']
@@ -329,7 +330,7 @@ def build(words, voice, music=None):
     t1 = cut['ch5']
     seg('04-move', 'c4-hp', t0, t1, 0.4, h4['shot_in'] + 0.4, [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
         [links(t0, t1)] + passes('c4-hp', 0, 99, t0, t1, GOLD), g=W(11, 'Move') - 0.3, lo=0.6)
-    item('caption', S(11), W(11, 'Move') - 0.1, text='NO DRIBBLING AT THE CHASER', tone='red')
+    item('caption', S(11), W(11, 'Move') - 0.1, text="DON'T DRIBBLE AT HIM", tone='red')
     item('caption', W(11, 'Move'), W(11, 'and') - 0.1, text='BALL BETWEEN THE GUARDS')
     item('caption', W(11, 'and'), t1 + 0.1, text='MAKE THE ZONE CHOOSE')
 
@@ -513,7 +514,7 @@ def build(words, voice, music=None):
     ct = m['c9-cornertrap']
     seg('09-cornertrap', 'c9-cornertrap', t0, t1, ct['trap'] - 0.9, ct['trap'] + 0.5, [key(t0, CAM_R), key(t1, CAM_R)],
         [band(['X4', 'X5'], t0 + 0.6, t1, WHITE, 0.22)], lo=0.5, hi=0.9)
-    item('caption', S(24), W(24, 'Staying') - 0.2, text='TRAPS: WING · CORNER', tone='white')
+    item('caption', S(24), W(24, 'Staying') - 0.2, text='WING-CORNER TRAPS', tone='white')
     item('caption', W(24, 'Staying') - 0.2, t1 + 0.1, text='STAY CALM', sub='and escape with spacing, footwork and ready outlets')
     # line 25 (V3, audit 014-04) part 1: BEFORE the trap closes: move it early / retreat dribble, new angle, pass out
     t0 = cut['c9escape']
@@ -684,7 +685,7 @@ def build(words, voice, music=None):
     for s in shots:
         s.pop('_end', None)
     # V3 (C-014-3 S-CONTRAST): a caption never starts under the chapter card (the card dims the frame: 1.1-1.4:1); it
-    # starts as the card leaves. Red captions keep the red bar but write the sub line in white (red 22 px on navy < 4.5:1)
+    # starts as the card leaves. Sub lines keep their color; E2ALearn.tsx writes them in bold 700 (SYS-5, owner 13-12)
     chap = [it for it in learn if it['type'] == 'chapter']
     for it in list(learn):
         if it['type'] != 'caption':
@@ -696,8 +697,17 @@ def build(words, voice, music=None):
             print('caption dropped (under the chapter card):', it['text'], file=sys.stderr)
             learn.remove(it)
             continue
-        if it.get('tone') == 'red' and it.get('sub'):
-            it['subTone'] = 'white'
+    # SYS-7 (reading time, 3.3 words/s + 0.6 s): a short caption keeps its 'from' (voice anchor) and is extended up to
+    # the next caption / chapter card (0.1 s gap); where there is no room the text was shortened (V3 SYS pass)
+    caps = sorted([it for it in learn if it['type'] == 'caption'], key=lambda it: it['from'])
+    for j, it in enumerate(caps):
+        need = len((it['text'] + ' ' + it.get('sub', '')).replace('·', ' ').split()) / 3.3 + 0.6
+        if it['to'] - it['from'] >= need:
+            continue
+        lim = min([c['from'] - 0.1 for c in caps[j + 1:j + 2]] + [ch['from'] - 0.1 for ch in chap if ch['from'] > it['from']] + [END])
+        it['to'] = r3(max(it['to'], min(it['from'] + need, lim)))
+        if it['to'] - it['from'] < need - 0.01:
+            print('SYS-7 short caption (no room):', it['text'], round(it['to'] - it['from'], 2), file=sys.stderr)
 
     ep = {'id': 'e2al-014-attack-1-3-1-zone', 'title': 'E2A LEARN 014 - How to Attack a 1-3-1 Zone', 'fps': 30, 'voice': voice,
           'tail': r3(END - words[-1]['end']), 'autoSfx': False, 'pinV2': True, 'env': 'cinema', 'athleteRenderer': 'v33',

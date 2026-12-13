@@ -9,7 +9,7 @@ S = 'tag:slower, confident teaching'
 L = [
  # 1 introduction
  (T0, "How to attack a one-three-one zone. Not one memorized play, but the reads that beat it, every time the defense moves."),
- (T, "In lesson thirteen, we built the one-three-one. Now we break it."),
+ (T, "We built the one-three-one. Now we break it."),
  # 2 weaknesses
  (T, "One defender up top: the chaser. Three across the middle: two wings and the middle defender. And one baseline defender behind them all."),
  (T, "It is built to trap, and its long arms fill the passing lanes. But it has clear weak spots."),
