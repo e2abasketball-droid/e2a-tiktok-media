@@ -9,17 +9,17 @@
  },
  "e2al19-c2-long": {
   "title": "E2AL-019 nobody deep: the long pass beats everyone",
-  "duration": 7.73,
+  "duration": 7.747,
   "marks": {
    "start": 0.0,
-   "long": 2.15,
-   "long_c": 3.974,
-   "inbound": 2.15,
-   "inbound_c": 3.974,
-   "layup": 6.13,
-   "layup_in": 6.53,
-   "gather": 5.532,
-   "end": 7.73
+   "long": 2.2,
+   "long_c": 3.524,
+   "inbound": 2.2,
+   "inbound_c": 3.524,
+   "layup": 6.147,
+   "layup_in": 6.547,
+   "gather": 5.549,
+   "end": 7.747
   }
  },
  "e2al19-c3-vcut": {
@@ -41,10 +41,10 @@
    "start": 0.0,
    "plant": 1.348,
    "long": 1.898,
-   "long_c": 3.238,
+   "long_c": 3.058,
    "inbound": 1.898,
-   "inbound_c": 3.238,
-   "catch": 3.238,
+   "inbound_c": 3.058,
+   "catch": 3.058,
    "end": 7.895
   }
  },
@@ -135,18 +135,18 @@
  },
  "e2al19-c8-ahead": {
   "title": "E2AL-019 pass ahead: beat your man, look ahead, throw over the lane defender",
-  "duration": 13.264,
+  "duration": 13.133,
   "marks": {
    "start": 0.0,
    "inbound": 0.577,
    "inbound_c": 1.367,
    "catch": 1.367,
    "ahead": 4.672,
-   "ahead_c": 5.963,
-   "layup": 11.664,
-   "layup_in": 12.064,
-   "gather": 11.066,
-   "end": 13.264
+   "ahead_c": 5.832,
+   "layup": 11.533,
+   "layup_in": 11.933,
+   "gather": 10.935,
+   "end": 13.133
   }
  },
  "e2al19-c9-jump": {
@@ -212,7 +212,7 @@
  },
  "e2al19-c11-game": {
   "title": "E2AL-019 game speed: V-cut, change of pace, beat the jump, three on two, layup",
-  "duration": 15.222,
+  "duration": 14.093,
   "marks": {
    "start": 0.0,
    "inbound": 2.196,
@@ -224,11 +224,11 @@
    "ahead": 6.752,
    "ahead_c": 7.688,
    "extra": 10.499,
-   "extra_c": 11.062,
-   "layup": 13.622,
-   "layup_in": 14.022,
-   "gather": 13.024,
-   "end": 15.222
+   "extra_c": 11.091,
+   "layup": 12.493,
+   "layup_in": 12.893,
+   "gather": 11.895,
+   "end": 14.093
   }
  },
  "e2al19-c11-recover": {

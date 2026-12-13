@@ -77,8 +77,8 @@ def c2_long():
     p.move('O5', 0.3, [(-2.2, 18.0)], 'jog')         # one step towards the ball (D5 follows him up)
     t = p.move('O5', 1.05, [(-2.0, 11.0), (-1.5, 4.4)], 'run', tag='goes long')
     p.lag('X5', 1.0, 6.4, 1.35)                       # D5 turns late: beaten
-    rel = 2.15
-    c = ib(p, 'O5', rel, lob=dict(arc=4.6, speed=11.5, lead=True, mark='long'), step=(1.6, 25.8))
+    rel = 2.2                                         # V2: capped (faster) lob -> O5 still catches in stride (ballhandling 0, speed <= 16 m/s)
+    c = ib(p, 'O5', rel, lob=dict(arc=3.9, speed=11.5, lead=True, mark='long'), step=(1.6, 25.8))   # V2 SYS-2: arc 4.6 -> 3.9 (3.8 forces a > 16 m/s pass)
     p.ball[-1]['overTrap'] = ['X4']                    # thrown over the hands of the thrower's defender
     p.layup('O5', c)
     p.spot('X5', c + 0.9, (-0.2, 3.9), vmax=5.5)       # arrives too late: trails the layup
@@ -126,7 +126,7 @@ def c3_backdoor():
     p.guard('X1', 'O1', t1 + 0.55)
     p.lag('X1', t1 + 0.5, t2, 0.6)
     rel = r3(t1 + 0.55)
-    c = ib(p, 'O1', rel, lob=dict(arc=4.0, speed=11.0, lead=True, mark='long'))
+    c = ib(p, 'O1', rel, lob=dict(arc=3.4, speed=11.0, lead=True, mark='long'))   # V2 SYS-2: arc 4.0 -> 3.4
     p.mark('catch', c)
     p.move('O3', rel + 0.3, [(-0.6, 15.6)], 'run')
     p.move('O2', rel + 0.2, [(-4.4, 17.2)], 'run')
@@ -316,7 +316,7 @@ def c9_jump():
     p.mode('X2', 'man', ta + 0.1, man='O1', deny=0)
     d = drib(p, 'O2', c2 + 0.4, c2 + 2.2, [(1.4, 10.0), (0.8, 7.6)], 'run')
     p.move('O3', c + 0.6, [(-3.0, 15.0), (-3.6, 9.6)], 'run')
-    p.move('O5', c + 1.0, [(-2.2, 5.5)], 'jog')
+    p.move('O5', c + 1.0, [(-2.8, 6.1)], 'jog')                       # V2: short corner edge, outside the lane (3 s)
     p.claim(type='advantage', t=r3(c2 + 0.3), off=3, **{'def': 3})
     return reg(p, end=r3(d + 0.5))
 
@@ -386,7 +386,7 @@ def c10_retreat():
     p.move('O2', tj + 0.2, [(4.3, 14.0)], 'run')                                  # his man jumped: open
     p.move('O3', c + 0.6, [(-2.0, 18.4)], 'jog')
     rel = r3(t2 + 0.05)
-    c2 = p.lob('O1', 'O2', rel, arc=3.9, speed=9.0, mark='over')
+    c2 = p.lob('O1', 'O2', rel, arc=3.4, speed=9.0, mark='over')   # V2 SYS-2: arc 3.9 -> 3.4
     p.mode('X1', 'man', rel + 0.15, man='O1', deny=0)
     p.mode('X2', 'man', rel + 0.15, man='O2', deny=0)
     d = drib(p, 'O2', c2 + 0.85, c2 + 2.2, [(3.2, 10.5), (2.0, 8.0)], 'run')
@@ -422,13 +422,14 @@ def c11_game():
     c2 = p.pass_('O1', 'O2', rel, style='chest', lead=True, mark='ahead')
     p.switch('X1', 'O2', rel + 0.15)
     p.mode('X2', 'man', ta + 0.1, man='O1', deny=0)
-    p.move('O3', 0.8, [(-3.0, 16.0), (-3.4, 8.0), (-2.4, 4.6)], 'run', tag='fills the lane')
+    p.move('O3', 0.8, [(-3.0, 16.0), (-3.4, 8.0), (-3.0, 6.2)], 'run', tag='fills the lane')   # V2: waits WIDE, outside the lane (3 s)
     p.move('O5', 1.4, [(2.6, 5.4)], 'jog')
     d = drib(p, 'O2', c2 + 0.3, c2 + 1.9, [(1.0, 8.6), (0.6, 6.3)], 'run')
     p.lag('X1', rel + 0.15, d, 0.9)                                              # the switch is late: he trails
     p.claim(type='advantage', t=r3(c2 + 0.5), off=3, **{'def': 2})
     p.spot('X5', d - 1.0, (0.55, 5.0), vmax=5.5)                                 # D5 commits to the ball
     p.mode('X5', 'onball', d - 0.1, man='O2')
+    p.move('O3', r3(d - 0.55), [(-1.6, 3.2)], 'cut', tag='cuts to score')      # V2: enters the lane only to receive + score
     c3 = p.pass_('O2', 'O3', d + 0.02, style='chest', mark='extra')
     p.layup('O3', c3)
     return reg(p)
@@ -442,7 +443,7 @@ def c11_recover():
     t1 = drib(p, 'O1', c + 0.85, c + 4.6, [(3.6, 17.0), (1.2, 10.2)], 'jog')
     p.move('O2', c + 0.6, [(5.2, 7.2)], 'run')
     p.move('O3', c + 0.6, [(-5.2, 7.4)], 'run')
-    p.move('O5', c + 1.0, [(-2.3, 3.0)], 'jog')
+    p.move('O5', c + 1.0, [(-2.8, 2.6)], 'jog')                       # V2: low block OUTSIDE the lane (3 s)
     p.move('O4', c + 0.6, [(-1.2, 15.0), (-0.6, 6.4)], 'run')
     c2 = p.pass_('O1', 'O2', t1 + 0.05, style='chest', mark='set')
     p.chin('O2', c2 + 0.02, c2 + 0.6)

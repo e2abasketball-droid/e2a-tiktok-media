@@ -69,6 +69,7 @@ C_ACT = fc_cam((-2.0, 7.6, 11.0, 26.6), pitch=50)               # right side of 
 C_CATCH = fc_cam((0.0, 6.8, 17.5, 28.9), pitch=48, safe=(0.05, 0.05, 0.14, 0.15))   # the catch zone, close
 C_INB = fc_cam((-3.0, 7.0, 19.0, 29.2), pitch=48, safe=(0.05, 0.05, 0.14, 0.15))    # inbounder + receivers
 C_FULL_P, C_BACK_P, C_ACT_P, C_MID_P = panel(C_FULL), panel(C_BACK), panel(C_ACT), panel(C_MID)
+C_FULL_PW = panel(fc_cam((-7.6, 7.6, -0.3, 31.2)), k=1.16)   # V2 (C-019-3): panel shot that keeps the inbounder (y 28.75+) in frame
 C_INTRO = {**C_FULL, 'yaw': 64, 'pitch': 40, 'dist': r3(C_FULL['dist'] * 0.92)}
 C_OUT = {**C_FULL, 'yaw': 112, 'pitch': 46}
 key = lambda at, rig, ease='inOut': {'at': r3(at), 'rig': rig, 'ease': ease}
@@ -255,7 +256,7 @@ def build(words, voice, music=None):
     t0, t1 = t1, chcut(3)
     gi, gd = W(6, 'inbounder'), W(6, 'deep')
     gif = W(6, 'If')
-    clip('02-deep', t0, t1, 'c2-long', [(t0, 0.3), (gif - 0.3, 2.0), (t1, 7.2)], [key(t0, C_FULL_P), key(gif, C_FULL), key(t1 - 1.6, C_FULL), key(t1, C_FIN)],
+    clip('02-deep', t0, t1, 'c2-long', [(t0, 0.3), (gif - 0.3, 2.0), (t1, 7.2)], [key(t0, C_FULL_PW), key(gif, C_FULL), key(t1 - 1.6, C_FULL), key(t1, C_FIN)],
          [ring('X4', gi - 0.2, gd - 0.3, WHITE, 1.0), ring('X5', gd - 0.2, t1, RED, 1.05, True), ring('O5', gif, t1, GOLD, 1.0, True)] +
          passes('c2-long', 0, 3, gif, t1, GOLD),
          [pin('X4', 'INBOUNDER GUARDED?', gi - 0.1, gd - 0.3, 'white'), pin('X5', 'ANYONE DEEP?', gd - 0.2, gif - 0.1, 'white'),
