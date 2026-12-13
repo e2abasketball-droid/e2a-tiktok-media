@@ -39,7 +39,7 @@
    "shot": 1.7,
    "rim": 2.75,
    "find": 1.78,
-   "hit": 3.109,
+   "hit": 3.082,
    "reb": 4.071,
    "end": 5.671
   },
@@ -126,7 +126,7 @@
    "shot": 1.5,
    "rim": 2.55,
    "meet": 1.75,
-   "seal": 2.63,
+   "seal": 2.711,
    "dig": 2.05,
    "reb": 3.38,
    "end": 4.88
@@ -173,13 +173,13 @@
  },
  "e2al52-ws-top": {
   "title": "E2AL-052 shot from the top: short, middle",
-  "duration": 4.721,
+  "duration": 4.892,
   "marks": {
    "start": 0.0,
    "shot": 1.5,
    "rim": 2.55,
-   "reb": 3.321,
-   "end": 4.721
+   "reb": 3.492,
+   "end": 4.892
   },
   "calls": []
  },
@@ -322,37 +322,37 @@
  },
  "e2al52-secure": {
   "title": "E2AL-052 secure, land, pivot, outlet, run",
-  "duration": 10.355,
+  "duration": 10.188,
   "marks": {
    "start": 0.0,
    "shot": 1.5,
    "rim": 2.55,
-   "reb": 3.523,
-   "chin": 3.623,
-   "land": 3.973,
-   "pivot": 4.423,
-   "p_outlet": 6.125,
-   "p_outlet_c": 7.155,
-   "push": 7.355,
-   "end": 10.355
+   "reb": 3.658,
+   "chin": 3.758,
+   "land": 4.108,
+   "pivot": 4.558,
+   "p_outlet": 6.26,
+   "p_outlet_c": 6.988,
+   "push": 7.188,
+   "end": 10.188
   },
   "calls": []
  },
  "e2al52-outlet-bad": {
   "title": "E2AL-052 mistake: outlet before the ball is secure",
-  "duration": 9.925,
+  "duration": 10.06,
   "marks": {
    "start": 0.0,
    "shot": 1.5,
    "rim": 2.55,
-   "reb": 3.523,
-   "p_outlet": 3.823,
-   "p_outlet_c": 4.443,
-   "steal": 4.443,
-   "layup": 8.325,
-   "layup_in": 8.725,
-   "gather": 7.727,
-   "end": 9.925
+   "reb": 3.658,
+   "p_outlet": 3.958,
+   "p_outlet_c": 4.578,
+   "steal": 4.578,
+   "layup": 8.46,
+   "layup_in": 8.86,
+   "gather": 7.862,
+   "end": 10.06
   },
   "calls": []
  },
@@ -408,7 +408,7 @@
  },
  "e2al52-g1": {
   "title": "E2AL-052 game 1: interior box-out and defensive rebound",
-  "duration": 15.184,
+  "duration": 14.929,
   "marks": {
    "start": 0.0,
    "p1": 0.8,
@@ -419,11 +419,11 @@
    "p3_c": 5.719,
    "shot": 6.419,
    "rim": 7.469,
-   "reb": 8.656,
-   "p_outlet": 10.955,
-   "p_outlet_c": 11.984,
-   "push": 12.184,
-   "end": 15.184
+   "reb": 8.702,
+   "p_outlet": 11.001,
+   "p_outlet_c": 11.729,
+   "push": 11.929,
+   "end": 14.929
   },
   "calls": []
  },
@@ -450,18 +450,18 @@
  },
  "e2al52-g3": {
   "title": "E2AL-052 game 3: rebounding after coordinated rotations",
-  "duration": 8.364,
+  "duration": 8.114,
   "marks": {
    "start": 0.0,
    "drive": 0.8,
    "lowman": 1.15,
    "sink": 1.25,
    "p_kick": 2.674,
-   "p_kick_c": 3.871,
-   "shot": 4.421,
-   "rim": 5.471,
-   "reb": 6.764,
-   "end": 8.364
+   "p_kick_c": 3.621,
+   "shot": 4.171,
+   "rim": 5.221,
+   "reb": 6.514,
+   "end": 8.114
   },
   "calls": [
    {
@@ -502,7 +502,7 @@
  },
  "e2al52-g4": {
   "title": "E2AL-052 game 4 corrected: find, hit, hold, secure",
-  "duration": 12.405,
+  "duration": 12.174,
   "marks": {
    "start": 0.0,
    "p1": 0.8,
@@ -511,12 +511,12 @@
    "p2_c": 3.646,
    "shot": 4.346,
    "rim": 5.396,
-   "seal": 5.472,
+   "seal": 5.65,
    "reb": 6.046,
    "p_outlet": 8.246,
-   "p_outlet_c": 9.205,
-   "push": 9.405,
-   "end": 12.405
+   "p_outlet_c": 8.974,
+   "push": 9.174,
+   "end": 12.174
   },
   "calls": []
  }

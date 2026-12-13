@@ -26,7 +26,7 @@ import math
 from playkit import r3, RIM
 from helpkit import HelpPlay, OFF5
 
-FOUR_IN = {'O1': (0.0, 8.9), 'O2': (5.25, 6.55), 'O3': (-5.25, 6.55), 'O4': (-6.85, 1.3), 'O5': (2.15, 2.55)}
+FOUR_IN = {'O1': (0.0, 8.9), 'O2': (5.25, 6.55), 'O3': (-5.25, 6.55), 'O4': (-6.85, 1.3), 'O5': (2.75, 2.55)}
 FIVE_OUT = dict(OFF5)
 dist = lambda a, b: math.hypot(a[0] - b[0], a[1] - b[1])
 _d = dist

@@ -13,7 +13,7 @@
   "kind": "off",
   "note": "nobody boxed out",
   "dir_cos": 1.0,
-  "arrive": 8.254,
+  "arrive": 8.473,
   "late": false,
   "v": 1.94,
   "ok": true
@@ -146,7 +146,7 @@
   "kind": "off",
   "note": "deep position won before the shot landed",
   "dir_cos": 1.0,
-  "arrive": 2.452,
+  "arrive": 2.633,
   "late": false,
   "v": 1.78,
   "ok": true
@@ -174,19 +174,19 @@
   "play": "e2al52-ws-top",
   "player": "X5",
   "t0": 2.55,
-  "t1": 3.321,
+  "t1": 3.492,
   "at": [
    0.8,
    3.0
   ],
   "d": 1.634,
-  "T": 0.771,
+  "T": 0.942,
   "kind": "def",
   "note": "",
   "dir_cos": 0.97,
-  "arrive": 3.281,
+  "arrive": 3.452,
   "late": false,
-  "v": 2.12,
+  "v": 1.73,
   "ok": true
  },
  {
@@ -326,38 +326,38 @@
   "play": "e2al52-secure",
   "player": "X5",
   "t0": 2.55,
-  "t1": 3.523,
+  "t1": 3.658,
   "at": [
    0.75,
    2.7
   ],
   "d": 1.352,
-  "T": 0.973,
+  "T": 1.108,
   "kind": "def",
   "note": "",
   "dir_cos": 0.98,
-  "arrive": 3.483,
+  "arrive": 3.618,
   "late": false,
-  "v": 1.39,
+  "v": 1.22,
   "ok": true
  },
  {
   "play": "e2al52-outlet-bad",
   "player": "X5",
   "t0": 2.55,
-  "t1": 3.523,
+  "t1": 3.658,
   "at": [
    0.75,
    2.7
   ],
   "d": 1.352,
-  "T": 0.973,
+  "T": 1.108,
   "kind": "def",
   "note": "",
   "dir_cos": 0.98,
-  "arrive": 3.483,
+  "arrive": 3.618,
   "late": false,
-  "v": 1.39,
+  "v": 1.22,
   "ok": true
  },
  {
@@ -374,7 +374,7 @@
   "kind": "off",
   "note": "both defenders assumed",
   "dir_cos": 1.0,
-  "arrive": 2.765,
+  "arrive": 3.132,
   "late": false,
   "v": 2.15,
   "ok": true
@@ -402,19 +402,19 @@
   "play": "e2al52-g1",
   "player": "X5",
   "t0": 7.469,
-  "t1": 8.656,
+  "t1": 8.702,
   "at": [
    1.15,
    2.4
   ],
   "d": 1.415,
-  "T": 1.187,
+  "T": 1.233,
   "kind": "def",
   "note": "",
   "dir_cos": 0.99,
-  "arrive": 8.616,
+  "arrive": 8.662,
   "late": false,
-  "v": 1.19,
+  "v": 1.15,
   "ok": true
  },
  {
@@ -439,8 +439,8 @@
  {
   "play": "e2al52-g3",
   "player": "X5",
-  "t0": 5.471,
-  "t1": 6.764,
+  "t0": 5.221,
+  "t1": 6.514,
   "at": [
    2.55,
    1.75
@@ -450,7 +450,7 @@
   "kind": "def",
   "note": "",
   "dir_cos": 1.0,
-  "arrive": 6.724,
+  "arrive": 6.474,
   "late": false,
   "v": 1.98,
   "ok": true
@@ -469,7 +469,7 @@
   "kind": "off",
   "note": "X5 ball-watched",
   "dir_cos": 0.99,
-  "arrive": 5.356,
+  "arrive": 5.58,
   "late": false,
   "v": 2.64,
   "ok": true

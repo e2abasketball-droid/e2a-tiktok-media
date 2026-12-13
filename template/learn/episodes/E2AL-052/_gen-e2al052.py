@@ -185,12 +185,18 @@ def build(words, voice, music=None):
         b = CH(k + 1) if (k + 1) in FIRST else B(k + 1)
         return r3(a), r3(b)
 
-    CAM_PAINT = cam((-4.6, 4.6, -0.2, 6.2), pitch=36, h=3.6, safe=(0.05, 0.05, 0.12, 0.20))        # the paint + short wings
-    CAM_PAINTP = cam((-4.6, 4.6, -0.2, 6.2), pitch=36, h=3.6, safe=(0.05, 0.36, 0.12, 0.20))       # panel on the right
-    CAM_PAINTL = cam((-4.6, 4.6, -0.2, 6.2), pitch=36, h=3.6, safe=(0.38, 0.05, 0.12, 0.20))       # name card / panel on the left
+    CAM_PAINT = cam((-4.6, 4.6, -0.2, 9.3), pitch=36, h=3.6, safe=(0.05, 0.05, 0.12, 0.20))        # the paint + short wings
+    CAM_PAINTP = cam((-4.6, 4.6, -0.2, 9.3), pitch=36, h=3.6, safe=(0.05, 0.36, 0.12, 0.20))       # panel on the right
+    CAM_PAINTL = cam((-4.6, 4.6, -0.2, 9.3), pitch=36, h=3.6, safe=(0.38, 0.05, 0.12, 0.20))       # name card / panel on the left
     CAM_HALF = cam((-7.2, 7.2, -0.1, 9.6), pitch=58, safe=(0.03, 0.03, 0.10, 0.17))          # high, near-overhead: the shape
-    CAM_LOW = {**cam((-4.4, 4.4, -0.3, 6.6), pitch=22, safe=(0.05, 0.05, 0.12, 0.18)), 'yaw': 0}   # low, behind the play: the rim and the arc
+    CAM_LOW = {**cam((-4.4, 4.4, -0.3, 6.6), pitch=22, safe=(0.05, 0.05, 0.12, 0.22)), 'yaw': 0}   # low, behind the play: the rim and the arc
     CAM_GAME = {**CAM_MAIN, 'yaw': -16, 'pitch': 30, 'dist': round(CAM_MAIN['dist'] * 1.02, 3)}
+    # V2 (2026-12-13, audit C-052-4 / SYS-9): outlets, leak-outs and the push go up the floor (toward the bottom of the frame):
+    # these shots frame the court to y 12.4 with a taller bottom band, so the runners stay in frame and clear of the legend
+    RUN = (-7.3, 7.3, -0.1, 12.4)
+    CAM_RUN = cam(RUN, safe=(0.03, 0.03, 0.10, 0.23))
+    CAM_RUNP = cam(RUN, safe=(0.03, 0.34, 0.10, 0.23))
+    CAM_GAMER = {**CAM_RUN, 'yaw': -16, 'pitch': 30, 'dist': round(CAM_RUN['dist'] * 1.02, 3)}
     same = lambda c, t0, t1, k=0.97: [key(t0, c), key(t1, push(c, k), 'linear')]
     cut = {}
 
@@ -441,7 +447,7 @@ def build(words, voice, music=None):
     sh('06-guards', 35, 'long', lg['rim'] + 0.7, DUR['long'], CAM_MAIN, boxl('long') + rr('long', S(35), t1) + [space(0.0, 5.0, S(35), t1, 1.6, 2.8, 0.0)])
     cap(S(35) + 0.2, t1, 'GUARDS: ELBOWS + FREE-THROW LINE')
     t0, t1 = seg(36)
-    sh('06-leak', 36, 'leak', lk['shot'] - 0.3, DUR['leak'], CAM_MAIN, [ring('X3', S(36), t1, RED, 1.05, True)] + rr('leak', S(36) + 0.8, t1),
+    sh('06-leak', 36, 'leak', lk['shot'] - 0.3, DUR['leak'], CAM_RUN, [ring('X3', S(36), t1, RED, 1.05, True)] + rr('leak', S(36) + 0.8, t1),
        [{**pin('X3', 'LEAKS OUT', None, None, 'red'), 'pfrom': lk['shot'] + 0.2, 'pto': DUR['leak']}])
     item('verdict', S(36) - 0.3, t1, kind='mistake', label='RELEASING EARLY', hold=1.4)
     t0, t1 = seg(37)
@@ -486,10 +492,10 @@ def build(words, voice, music=None):
     t0, t1 = seg(48)
     sh('08-pivot', 48, 'secure', se['pivot'] + 0.5, se['pivot'] + 1.5, CAM_PAINTP, rr('secure', t0, t1), [pin('X5', 'PIVOT · LOOK UP', S(48), t1, 'gold')])
     t0, t1 = seg(49)
-    sh('08-outlet', 49, 'secure', se['pivot'] + 1.5, se['p_outlet_c'] + 0.2, CAM_PANEL, [ring('X1', W(49, 'outlet') - 0.2, t1, GOLD, 1.05, True)],
+    sh('08-outlet', 49, 'secure', se['pivot'] + 1.5, se['p_outlet_c'] + 0.2, CAM_RUNP, [ring('X1', W(49, 'outlet') - 0.2, t1, GOLD, 1.05, True)],
        [pin('X1', 'OUTLET · SIDELINE', W(49, 'guard') - 0.1, t1, 'gold')])
     t0, t1 = seg(50)
-    sh('08-attack', 50, 'secure', se['p_outlet_c'] + 0.2, DUR['secure'], CAM_MAIN)
+    sh('08-attack', 50, 'secure', se['p_outlet_c'] + 0.2, DUR['secure'], CAM_RUN)
     cap(S(50), t1, 'SECURE · OUTLET · ATTACK')
 
     # =========================================================================================== 09 MISTAKES (51-64)
@@ -516,7 +522,7 @@ def build(words, voice, music=None):
                 sc = [{**pin('X2', 'TURNS EARLY', None, None, 'red'), 'pfrom': m[bad]['shot'] + 0.6, 'pto': DUR[bad]}]
             if kind == 'mistake' and bad == 'second':
                 sc = [{**pin('O5', 'NOBODY FINDS HIM', None, None, 'red'), 'pfrom': m[bad]['shot'] + 0.5, 'pto': DUR[bad]}]
-            sh(f'09-{n + 1}{"a" if kind == "mistake" else "b"}', kk, play, max(0.0, m[play][a_] + o1), min(DUR[play], m[play][b_] + o2), CAM_MAIN, ov, sc)
+            sh(f'09-{n + 1}{"a" if kind == "mistake" else "b"}', kk, play, max(0.0, m[play][a_] + o1), min(DUR[play], m[play][b_] + o2), CAM_RUN if play in ('leak', 'long', 'outlet-bad', 'secure') else CAM_MAIN, ov, sc)
             va = max(t0 + 0.1, S(kk) - 0.3)
             if kind == 'mistake':
                 item('verdict', va, t1, kind='mistake', label=f'MISTAKE #{n + 1}', hold=1.4)
@@ -533,7 +539,7 @@ def build(words, voice, music=None):
         p0 = max(0.0, mk[mark] - (at - t0))
         g1 = min(t1 - 0.15, t0 + (DUR[play] - p0))
         an = [(t0, p0), (g1, min(DUR[play], p0 + (g1 - t0)))]
-        c = cam or CAM_GAME
+        c = cam or CAM_GAMER
         clip(sid, t0, t1, play, an, [key(t0, c), key(t1, push(c, 0.95), 'linear')], std(play, t0, t1) + boxl(play) + list(ov), list(sc))
         if badge:
             item('badge', t0 + 0.1, t1, text='GAME SPEED', tone='white')
@@ -552,7 +558,7 @@ def build(words, voice, music=None):
     w = r3(W(72, 'scores') - 0.6)
     gb = m['g4-bad']
     p0 = max(0.0, gb['reb'] - (W(72, 'rebounds') - t0))
-    clip('10-g4bad', t0, w, 'g4-bad', [(t0, p0), (w - 0.1, min(DUR['g4-bad'], p0 + (w - 0.1 - t0)))], same(CAM_GAME, t0, w),
+    clip('10-g4bad', t0, w, 'g4-bad', [(t0, p0), (w - 0.1, min(DUR['g4-bad'], p0 + (w - 0.1 - t0)))], same(CAM_GAMER, t0, w),
          std('g4-bad', t0, w) + boxl('g4-bad') + [ring('X5', S(72) - 0.2, w, RED, 1.05, True)],
          [{**pin('X5', 'BALL-WATCHES', None, None, 'red'), 'pfrom': gb['shot'] + 0.3, 'pto': DUR['g4-bad']}])
     clip('10-g4bad-pb', w, t1, 'g4-bad-pb', [(w, 0.0), (t1 - 0.15, DUR['g4-bad-pb'])], same(CAM_PAINT, w, t1), markers(w, t1) + [ring('O5', w, t1, RED, 1.05, True)],

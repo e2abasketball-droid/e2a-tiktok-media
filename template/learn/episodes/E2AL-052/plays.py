@@ -84,6 +84,10 @@ def _continuation(p):
     watch(q, [f'X{i}' for i in range(1, 6)], 0.0, 1.2)
     if p.pid.endswith('leak'):
         q.move('X3', 0.05, [(-2.2, 8.4)], 'run', tag='too late: sprints back')
+        # V2 (C-052-1, 3 s): the long putback run takes ~5.6 s; O5 clears the restricted area instead of standing in it
+        p5 = off['O5']
+        if abs(p5[0]) <= 2.6 and p5[1] <= 5.95:
+            q.move('O5', 0.9, [(r3(3.05 if p5[0] >= 0 else -3.05), r3(p5[1]))], 'jog', tag='clears the paint')
     e = q.layup(o, 0.25, finish=finish, mark='putback', v_gather=1.0)
     q.ball[-1]['contested'] = True        # a putback in traffic
     q.mark('score', e)
@@ -183,7 +187,7 @@ def box_play(pid, title, how='legal'):
 # ================================================================================ ch4: interior player
 def _post_def():
     d = man_spots(FOUR_IN, 'O3')
-    d['X5'] = (2.75, 1.95)          # late version: X5 sits behind, on the baseline side
+    d['X5'] = (2.95, 1.9)           # late version: X5 sits behind, on the baseline side
     return d
 
 
@@ -476,7 +480,7 @@ def secure(pid='e2al52-secure', title='E2AL-052 secure, land, pivot, outlet, run
     contest(p, 'X2', 'O2', 0.7, 1.0)
     rim = p.miss_toward('O2', rel, (0.45, 2.75), mag=0.12)
     t = r3(rel + 0.05)
-    p.crash('O5', r3(t + 0.45), [(1.75, 2.85)], 'adjust', until=rim + 0.6)
+    p.crash('O5', r3(t + 0.45), [(2.2, 2.85)], 'adjust', until=rim + 0.6)
     p.box('X5', 'O5', t, rim + 0.2, kind='run')
     p.crash('O4', t, [(-4.6, 2.1)], 'run', until=rim + 0.6)
     p.box('X4', 'O4', t, rim + 0.3, kind='run')
@@ -546,7 +550,7 @@ def m_weak(pid='e2al52-m-weak', title='E2AL-052 mistake: the weak-side threat le
     contest(p, 'X2', 'O2', 0.8, 1.05)
     rim = p.miss_toward('O2', rel, (-1.85, 1.95))
     t = r3(rel + 0.08)
-    p.crash('O5', r3(t + 0.45), [(1.8, 2.8)], 'adjust', until=rim + 0.6)
+    p.crash('O5', r3(t + 0.45), [(2.25, 2.8)], 'adjust', until=rim + 0.6)
     p.box('X5', 'O5', t, rim + 0.3, kind='run')
     p.crash('O3', t, [(-3.6, 4.4)], 'run', until=rim + 0.6)
     p.box('X3', 'O3', t + 0.05, rim + 0.3, kind='run')
@@ -597,7 +601,7 @@ def g2(pid='e2al52-g2', title='E2AL-052 game 2: weak-side rebound after a perime
     p.hold_to(rel)
     rim = p.miss_toward('O2', rel, (-3.2, 3.55), mag=0.2, three=True)
     t = r3(rel + 0.05)
-    p.crash('O5', r3(t + 0.35), [(1.8, 2.8)], 'adjust', until=rim + 0.6)
+    p.crash('O5', r3(t + 0.35), [(2.25, 2.8)], 'adjust', until=rim + 0.6)
     p.box('X5', 'O5', t, rim + 0.3, kind='run')
     p.crash('O4', t, [(-4.5, 2.0)], 'run', until=rim + 0.6)
     p.box('X4', 'O4', t, rim + 0.3, kind='run')
@@ -717,7 +721,7 @@ def recog(pid='e2al52-recog', title='E2AL-052 the shot goes up: find, hit, hold,
     rim = p.miss_toward('O2', rel, (-1.5, 2.6))
     t = r3(rel + 0.08)
     # crashers stop where the box-out meets them
-    p.crash('O5', t + 0.45, [(1.8, 2.8)], 'adjust', until=rim + 0.6)
+    p.crash('O5', t + 0.45, [(2.25, 2.8)], 'adjust', until=rim + 0.6)
     p.crash('O3', t, [(-3.6, 4.4)], 'run', until=rim + 0.6)
     p.crash('O4', t, [(-4.7, 1.9)], 'run', until=rim + 0.6)
     p.move('O1', t + 0.1, [(0.3, 7.6)], 'jog', tag='balance')
