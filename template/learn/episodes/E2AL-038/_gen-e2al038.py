@@ -457,7 +457,7 @@ def build(words, voice, music=None):
     t0, t1 = t1, chcut(10)
     clip('09-drag', t0, t1, 'c9-drag', [(t0, mdg['screen'] - 0.9), (W(49, 'big'), mdg['screen']), (W(49, 'normal'), mdg['use'] + 0.4), (t1, DUR['c9-drag'])],
          hold(C_HALF, t0, t1), passes('c9-drag', 0, 9, t0, t1, WHITE) + [ring('O5', S(49), W(49, 'big'), WHITE, 1.05), ring('X5', W(49, 'big'), t1, GOLD, 1.05, True)],
-         [pin('O5', 'EARLY BALL SCREEN', S(49) + 0.2, W(49, 'big') - 0.1, 'white'), pin('X5', '"SCREEN!" · DROP', W(49, 'big'), t1, 'gold'),
+         [pin('O5', 'EARLY BALL SCREEN', S(49) + 0.2, W(49, 'big') - 0.1, 'white'), pin('X5', '"SCREEN!" · DROP', W(49, 'big'), W(49, 'normal') - 0.1, 'gold'),   # V2 C-038-3 (V-LABEL-COVER): one label at a time
           pin('X1', 'OVER THE SCREEN', W(49, 'normal'), t1, 'gold')], maxv=1.0)
     item('caption', W(49, 'normal'), t1 + 0.1, text='NORMAL COVERAGE · NO MORE EMERGENCY')
 
@@ -468,14 +468,14 @@ def build(words, voice, music=None):
     MI = [(51, 'Sprint', 'm-complain', M['m-complain']['kick_c'] + 0.4, 'COMPLAINING · 5 ON 4', ['X3'],
            'c2-made', 0.0, 'SPRINT FIRST', ['X3'], C_MID, C_FAR),
           (52, 'Turn', 'm-watch', M['m-watch']['pass_c'] + 0.3, 'WATCHING THE TURNOVER', ['X1'],
-           'p1', M['p1']['steal'] + 0.1, 'TURN AND RUN · NEXT ONE STOPS THE BALL', ['X1', 'X4'], C_MID, C_MID),
+           'p1', M['p1']['steal'] + 0.1, 'TURN AND RUN TO THE PAINT', ['X1', 'X4'], C_MID, C_MID),
           (53, 'One', 'm-chase', M['m-chase']['pass_c'] + 0.3, 'TWO ON THE BALL · RUNNER OPEN', ['X1', 'X2'],
-           'c5-tandem', 0.6, 'ONE ON THE BALL · ONE ON THE BASKET', ['X1', 'X2'], C_FRONT, C_FRONT),
-          (54, 'The', 'm-norim', M['m-norim']['pass_c'] + 0.3, 'NOBODY AT THE RIM', ['O5'],
+           'c5-tandem', 0.6, 'ONE ON BALL · ONE ON RUNNER', ['X1', 'X2'], C_FRONT, C_FRONT),
+          (54, ('The', 1), 'm-norim', M['m-norim']['pass_c'] + 0.3, 'NOBODY AT THE RIM', ['O5'],
            'c1-balance', 0.3, 'FIRST BACK TAKES THE RIM', ['X2'], C_FRONT, C_MID),
           (55, 'Take', 'c6-own', M['c6-own']['skip'] + 0.3, 'SEARCHING FOR HIS OWN MAN', ['X4'],
            'c8-cross', 0.6, 'TAKE THE NEAREST ATTACKER', ['X1', 'X5'], C_FRONT, C_MID),
-          (56, 'The', 'm-trailer', M['m-trailer']['shot'] + 0.3, 'TRAILER IGNORED · OPEN THREE', ['O4'],
+          (56, ('The', 1), 'm-trailer', M['m-trailer']['shot'] + 0.3, 'TRAILER IGNORED · OPEN THREE', ['O4'],
            'p3', M['p3']['swing'] + 0.2, 'THE LAST BACK FINDS HIM', ['X5'], C_FRONT, C_FRONT),
           (57, 'Sprint', 'm-closeout', M['m-closeout']['blowby'] + 0.5, 'FLYING CLOSEOUT · BLOW-BY', ['X3'],
            'p3', M['p3']['kick'] - 0.4, 'CHOP THE FEET · HIGH HAND', ['X3'], C_HALF, C_HALF),
@@ -486,7 +486,9 @@ def build(words, voice, music=None):
         if i == 0:
             clip('10-card', cut['ch10'], a, bad, [(cut['ch10'], 0.0), (a, 0.2)], drift(bc, cut['ch10'], a, 0.97, 2), maxv=0.2)
         b = nxt(k + 1) if k < 58 else chcut(11)
-        gc = r3(W(k, cw) - 0.15)
+        # V2 (C-038-3 S-READ): 'The' matched the lowercase 'the' of the mistake sentence (norm() ignores case), so mistakes
+        # #4 and #6 lasted 1.0 / 0.65 s; ('The', 1) = the real start of the right-way sentence
+        gc = r3((W(k, *cw) if isinstance(cw, tuple) else W(k, cw)) - 0.15)
         p_end = min(DUR[bad], ev)
         p_start = max(0.0, p_end - 1.05 * (gc - a))
         clip(f'10-m{i + 1}-bad', a, gc, bad, [(a, p_start), (gc, p_end)], [key(a, bc), key(gc, push(bc, 0.97), 'linear')],
@@ -519,7 +521,8 @@ def build(words, voice, music=None):
         cams = [key(gend, follow[0][1])] + [key(g, c) for g, c in ((g, c) for g, c in rcams(anchors, follow))] + [key(b, push(fin_cam, 0.97), 'linear')]
         scr = list(pins)
         if freeze:
-            scr.append({'type': 'freeze', 'label': freeze[1], 'from': freeze[0][0], 'to': freeze[0][1]})
+            # V2 (C-038-3 S-CONTRAST, SYS-5): navy plate + white text (the gold plate read ~1.4:1 on the light floor), under the badge
+            scr.append({'type': 'freeze', 'label': freeze[1], 'tone': 'navy', 'labelTop': 128, 'from': freeze[0][0], 'to': freeze[0][1]})
         clip(f'11-p{n}-replay', gend, b, play, anchors, cams, ov, scr, maxv=1.12)
         item('badge', gend, b, text=f'POSSESSION {n} · TACTICAL REPLAY')
         return gend, b
@@ -600,7 +603,35 @@ def build(words, voice, music=None):
     chapters = [{'n': 0, 'title': 'Intro', 'start': 0.0}] + [{'n': n, 'title': CHAPTERS[n - 1], 'start': r3(chs[n - 1])} for n in range(1, NCH + 1)]
     meta = {'duration': END, 'cuts': {k: r3(v) for k, v in cut.items()}, 'chapters': chapters, 'speeds': SPEEDS,
             'cams': {'FULL': C_FULL, 'FAR': C_FAR, 'MID': C_MID, 'FRONT': C_FRONT, 'HALF': C_HALF, 'FIN': C_FIN}}
-    return {'episode': ep, 'learn': learn}, meta
+    props = {'episode': ep, 'learn': learn}
+
+    # V2 (13 Dec 2026, owner QA) SYS-7 reading time: a caption needs words / 3.3 + 0.6 s; a short one keeps its 'from' (voice
+    # anchor) and is held longer, up to the next caption. Whatever still cannot be read is reported (shorten the text).
+    caps = sorted([o for o in learn if o['type'] == 'caption'], key=lambda o: o['from'])
+    for c, nx in zip(caps, caps[1:] + [None]):
+        need = len((c['text'] + ' ' + c.get('sub', '')).split()) / 3.3 + 0.6
+        if c['to'] - c['from'] < need - 1e-3:
+            c['to'] = r3(min(c['from'] + need, nx['from'] if nx else c['from'] + need))
+            if c['to'] - c['from'] < need - 0.05:
+                print(f"SYS-7 short caption {c['from']:.2f} {c['to'] - c['from']:.2f}s < {need:.2f}s: {c['text']}", file=sys.stderr)
+    pts = sorted([o for o in learn if o['type'] == 'point'], key=lambda o: o['from'])
+    for c, nx in zip(pts, pts[1:] + [None]):
+        need = max(it['at'] + len(it['text'].split()) / 3.3 + 0.6 for it in c['items'])
+        if c['to'] < need - 1e-3:
+            nxc = min([o['from'] + 0.2 for o in learn if o['type'] in ('chapter', 'diagram', 'summary', 'outro') and o['from'] > c['from']] or [need])
+            c['to'] = r3(max(c['to'], min(need, nx['from'] if nx else need, nxc)))
+            if c['to'] < need - 0.05:
+                print(f"SYS-7 short point panel {c['from']:.2f} '{c['heading']}': last item {c['to'] - max(i['at'] for i in c['items']):.2f}s", file=sys.stderr)
+
+    # SYS-3: a caption never covers the ball or the ball carrier (bottom strip -> top, else fail)
+    sys.path.insert(0, os.path.join(T, 'learn', 'tools'))
+    from caption_cover import place_captions  # noqa: E402
+    left = place_captions(props)
+    assert not left, ('SYS-3: captions cover the action at the bottom and at the top: reframe', left)
+    tops = [round(c['from'], 2) for c in learn if c.get('pos') == 'top']
+    if tops:
+        print('SYS-3 captions moved to the top at', tops, file=sys.stderr)
+    return props, meta
 
 
 if __name__ == '__main__':

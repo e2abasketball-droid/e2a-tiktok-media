@@ -204,6 +204,21 @@ def flight(style, d):
     return r3(0.25 + d / 11.0)
 
 
+def pass_cap(style, arc=None, full=False):
+    """SYS-2 (13 Dec 2026, owner QA): authorised apex of a pass rendered by V3.3 (pure ballistic arc, apex = z_chord + g*T^2/8).
+    Author arc if any (overhead, lob, inbound), capped at 3.4 m half court / 4.0 m full court; 2.4 m for chest/bounce."""
+    top = 4.0 if full else 3.4
+    if arc:
+        return min(arc, top), 2.25 if style == 'overhead' else 1.30
+    return (min(3.0, top), 2.25) if style == 'overhead' else (2.4, 1.30)
+
+
+def pass_tmax(style, arc=None, full=False):
+    """longest flight time whose ballistic apex stays under pass_cap() (the flight is never lengthened, only capped)"""
+    z_cap, z_chord = pass_cap(style, arc, full)
+    return math.sqrt(8.0 * max(0.05, z_cap - z_chord) / 9.81)
+
+
 REACT = {'X1': 0.12, 'X2': 0.12, 'X3': 0.16, 'X4': 0.16, 'X5': 0.2}
 
 
@@ -288,10 +303,18 @@ class Play:
         pa, pb = self.pos(a, t0), self.pos(b, t0 + (fl or 0.6))
         d = math.hypot(pa[0] - pb[0], pa[1] - pb[1])
         fl = fl or flight(style, d)
+        arc_v = (arc or (3.4 if d > 9 else 3.0)) if style == 'overhead' else arc
+        fl0 = fl
+        fl = min(fl, pass_tmax(style, arc_v, any(c.__name__ == 'FCPlay' for c in type(self).__mro__)))
+        if getattr(self, 'keep_catch', False) and fl < fl0 - 1e-6:
+            # 2026-12-13 E2AL-038 V2 opt-in: the capped (faster) pass is released later so the CATCH time is unchanged
+            # (voice anchors / the defence's timing keep working); the passer holds the ball a little longer
+            t0 = t0 + (fl0 - fl)
+            self._hold_to(t0)
         t1 = r3(t0 + fl)
         ev = {'type': 'pass', 'from': a, 'to': b, 't0': r3(t0), 't1': t1, 'style': style, 'eyes': eyes}
         if style == 'overhead':
-            ev['arc'] = arc or (3.4 if d > 9 else 3.0)
+            ev['arc'] = arc_v
         if style in ('chest', 'bounce'):
             ev['ballistic'] = True
         if lead:
@@ -938,6 +961,19 @@ def clear_lanes(play, clear=0.75, onball=1.7, max_nudge=0.6):
             e['style'] = 'overhead'
             e['arc'] = max(e.get('arc', 0), 3.4)
             e['lobbed'] = True                             # marker: clear_lanes turned it into a lob
+            # SYS-2 (13 Dec 2026): a lob keeps the authorised apex, so its flight is capped (never lengthened); the catch
+            # (receiver's hold) moves with t1
+            full = play.get('court') == 'full'
+            e['arc'] = min(e['arc'], 4.0 if full else 3.4)
+            t1n = round(e['t0'] + min(e['t1'] - e['t0'], pass_tmax('overhead', e['arc'], full)), 3)
+            if t1n < e['t1'] - 1e-6:
+                for h in play['ball']:
+                    if h['type'] == 'hold' and h['player'] == e['to'] and abs(h['from'] - e['t1']) < 1e-3:
+                        h['from'] = t1n
+                for k, v in (play.get('marks') or {}).items():
+                    if k.endswith('_c') and abs(v - e['t1']) < 1e-3:
+                        play['marks'][k] = t1n
+                e['t1'] = t1n
     return play
 
 

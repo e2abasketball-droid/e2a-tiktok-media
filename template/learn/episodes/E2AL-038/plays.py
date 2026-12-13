@@ -15,8 +15,16 @@ import json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', '..', 'lib'))
-from playkit import r3  # noqa: E402
-from transition import setup_tr  # noqa: E402
+from playkit import r3, pass_tmax  # noqa: E402
+from transition import setup_tr as _setup_tr  # noqa: E402
+
+
+def setup_tr(*a, **k):
+    """V2 (13 Dec 2026, owner QA SYS-2): passes capped to the authorised apex (playkit / fullcourt), released later so every
+    catch keeps its V1 time (voice anchors and the defence's timing unchanged)"""
+    p = _setup_tr(*a, **k)
+    p.keep_catch = True
+    return p
 
 ALL = {}
 ONLY = sys.argv[1:]
@@ -79,7 +87,13 @@ def c1_crash():
     p.move('O1', 0.1, [(3.5, 22.4)], 'jog')
     p.run('O2', 0.15, [(-5.0, 18.0), (-4.2, 9.5), (-1.8, 4.6)], vmax=5.6, tag='leak out')
     c = p.pass_('O5', 'O1', 0.65, mark='outlet')
-    c2 = p.lob('O1', 'O2', c + 0.75, arc=4.2, lead=True, mark='long', speed=10.0)
+    # V2 (C-038-2, SYS-2): V1 lobbed 18.3 m from a standstill (arc 4.2, 1.69 s flight, apex 5.05 m). Now O1 pushes two dribbles
+    # up the floor and throws a 15 m baseball pass at the full-court cap (apex <= 4.0 m, ~12.5 m/s); the catch keeps its V1 time
+    e1 = p.drive('O1', c + 0.05, [(3.2, 20.4)], vmax=5.0, mark='push')
+    assert e1 < 2.7, e1
+    tc = r3(c + 2.685)                                   # V1 catch time of the long pass (voice anchor)
+    c2 = p.pass_('O1', 'O2', r3(tc - pass_tmax('overhead', 4.0, True)), style='overhead', arc=4.0, lead=True, mark='long',
+                 fl=pass_tmax('overhead', 4.0, True))
     p.layup('O2', c2)
     p.ball[-1]['contested'] = True          # the late chaser arrives behind the finish
     p.recognize(0.0, {'X1': 0.45, 'X2': 0.35, 'X3': 0.3, 'X4': 1.05, 'X5': 0.45})
@@ -187,7 +201,8 @@ def p1(pid='e2al38-p1', watch=False):
         e = p.drive('O1', c + 0.45, [(3.4, 16.5), (3.1, 14.0)], vmax=5.2, mark='push')
         e = p.drive('O1', e + 0.02, [(3.6, 11.0), (4.6, 8.6)], vmax=3.0, mark='slow')
         p.mark('stopped', e)
-        p.run('O5', c + 0.1, [(0.4, 12.0), (0.5, 3.6)], vmax=5.6, tag='rim run')
+        # V2 (C-038-1): the rim runner does not get the ball, so he finishes OUTSIDE the lane (ball-side block)
+        p.run('O5', c + 0.1, [(0.4, 12.0), (0.9, 4.6), (2.85, 3.0)], vmax=5.6, tag='rim run')
         p.run('O2', c + 0.15, [(-5.4, 14.0), (-5.4, 6.4)], vmax=5.6)
         p.run('O3', c + 0.3, [(-1.4, 15.0), (4.2, 5.2), (6.3, 1.8)], vmax=5.6, tag='corner')
         p.run('O4', c + 0.7, [(0.8, 15.0), (-0.3, 9.4)], vmax=5.0, kind='run', tag='trailer')
@@ -197,9 +212,9 @@ def p1(pid='e2al38-p1', watch=False):
         p.guard('X5', 'O4', c + 3.7)
         p.guard('X1', 'O1', e - 0.2)
         c2 = p.pass_('O1', 'O4', e + 0.55, mark='reverse')
-        p.move('O5', c2 + 0.3, [(-1.8, 3.2)], 'jog')
+        p.move('O5', c2 + 0.3, [(2.9, 3.6)], 'jog')          # V2: stays outside the lane (was (-1.8, 3.2), inside)
         p.move('O2', c2 + 0.2, [(-5.6, 7.4)], 'jog')
-        return reg(p, end=c2 + 1.6)
+        return reg(p, end=max(c2 + 1.6, 9.618))       # V2: keep the V1 duration (the summary / outro clips run to the end)
     # MISTAKE: D1 watches (1.3 s), nobody stops the ball, O1 drives, D4 must take him, the rim runner is open
     p.recognize(c, {'X1': 1.3, 'X4': 0.25, 'X2': 0.5, 'X3': 0.5, 'X5': 0.6})
     p.mode('X1', 'hold', c)
@@ -378,7 +393,7 @@ def c8_cross():
     p.sprint('X3', 0.3, (-3.4, 8.0))
     p.sprint('X4', 0.4, (0.2, 12.0))
     e = p.drive('O1', 0.3, [(1.4, 15.0), (2.0, 10.6)], vmax=4.8, mark='push')
-    p.run('O5', 0.2, [(-0.6, 12.0), (-1.6, 3.6)], vmax=5.6, tag='rim run')
+    p.run('O5', 0.2, [(-0.6, 12.0), (-1.4, 4.6), (-2.85, 3.0)], vmax=5.6, tag='rim run')   # V2: ends outside the lane
     p.run('O2', 0.25, [(5.2, 13.0), (5.2, 7.4)], vmax=5.6)
     p.run('O3', 0.3, [(-5.0, 13.0), (-5.2, 7.6)], vmax=5.6)
     p.move('O4', 0.8, [(-0.6, 13.6)], 'run')
@@ -415,7 +430,8 @@ def p3(pid='e2al38-p3', mistake=None):
     e = p.drive('O1', 0.2, [(1.4, 14.0), (3.6, 9.0)], vmax=5.0, mark='push')
     p.run('O2', 0.1, [(5.4, 12.0), (6.4, 4.0), (6.6, 1.3)], vmax=5.6, tag='corner runner')
     p.run('O3', 0.15, [(-5.0, 12.0), (-5.2, 6.8)], vmax=5.6)
-    p.run('O5', 0.25, [(-0.8, 12.0), (-1.4, 3.2)], vmax=5.6, tag='rim run')
+    # V2 (C-038-1): the rim run ends on the right block OUTSIDE the lane (was (-1.4, 3.2): 10-11 s inside)
+    p.run('O5', 0.25, [(-0.8, 12.0), (0.4, 4.6), (2.85, 3.0)], vmax=5.6, tag='rim run')
     p.run('O4', 1.0, [(0.8, 15.0), (0.2, 8.9)], vmax=5.0, kind='run', tag='trailer')
     p.mode('X2', 'spot', 2.9, at=(4.6, 3.4), vmax=4.0, tau=0.4)          # one pass away from the corner
     p.guard('X3', 'O3', 3.2)
@@ -442,6 +458,7 @@ def p3(pid='e2al38-p3', mistake=None):
     e4 = p.drive('O4', c3 + 0.45, [(-0.4, 6.6), (-0.9, 5.4)], vmax=4.0, mark='drive')
     p.mode('X4', 'spot', c3 + 0.45, at=(-0.9, 4.2), vmax=4.0, tau=0.25)
     p.mark('help', c3 + 0.6)
+    p.move('O4', e4 + 0.35, [(-0.7, 6.7)], 'jog')       # V2 (C-038-1): after the kick-out O4 steps back above the FT line
     p.act('O3', {'type': 'shotready', 'face': 'rim', 'from': r3(e4 - 0.1), 'to': r3(e4 + 1.0)})
     c4 = p.pass_('O4', 'O3', e4 + 0.1, mark='kick', style='overhead', arc=2.9, fl=0.62)
     if mistake == 'closeout':
@@ -496,6 +513,7 @@ def c9_drag():
     p.guard('X5', 'O5', e2 - 0.1)
     p.guard('X1', 'O1', ts + 1.1)
     c = p.pass_('O1', 'O2', e2 + 0.3, mark='out')
+    p.move('O5', c - 0.5, [(-2.85, 4.4)], 'jog')        # V2 (C-038-1): the roller seals toward the ball side, out of the lane
     p.flags['halfcourt'] = True
     return reg(p, end=c + 1.4)
 

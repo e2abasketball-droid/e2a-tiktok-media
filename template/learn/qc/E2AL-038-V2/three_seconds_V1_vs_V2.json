@@ -1,0 +1,89 @@
+{
+ "note": "E2AL-038 three seconds (validate.py SYS-1, full-court frontcourt window) V1 (d15e6009) vs V2",
+ "plays": {
+  "e2al38-c1-balance": {
+   "V1": "ok 0",
+   "V2": "ok 0"
+  },
+  "e2al38-c1-crash": {
+   "V1": "ok O2 max 0.64",
+   "V2": "ok O2 max 0.64"
+  },
+  "e2al38-c2-dreb": {
+   "V1": "ok 0",
+   "V2": "ok 0"
+  },
+  "e2al38-c2-long": {
+   "V1": "ok 0",
+   "V2": "ok 0"
+  },
+  "e2al38-c2-made": {
+   "V1": "ok 0",
+   "V2": "ok 0"
+  },
+  "e2al38-c4-commit": {
+   "V1": "ok O2 max 0.06",
+   "V2": "ok O2 max 0.06"
+  },
+  "e2al38-c4-hold": {
+   "V1": "ok O2 max 0.06",
+   "V2": "ok O2 max 0.06"
+  },
+  "e2al38-c4-keep": {
+   "V1": "ok O1 max 0.04",
+   "V2": "ok O1 max 0.04"
+  },
+  "e2al38-c5-tandem": {
+   "V1": "ok 0",
+   "V2": "ok 0"
+  },
+  "e2al38-c6-own": {
+   "V1": "ok 0",
+   "V2": "ok 0"
+  },
+  "e2al38-c8-cross": {
+   "V1": "FAIL O5 3.80 s from 3.44",
+   "V2": "ok O5 max 0.68"
+  },
+  "e2al38-c9-drag": {
+   "V1": "FAIL O5 2.82 s from 5.50",
+   "V2": "ok O5 max 2.42"
+  },
+  "e2al38-m-chase": {
+   "V1": "ok O2 max 0.04",
+   "V2": "ok O2 max 0.04"
+  },
+  "e2al38-m-closeout": {
+   "V1": "FAIL O4 3.64 s from 9.44; O5 10.10 s from 3.48",
+   "V2": "ok O3 max 0.06, O4 max 0.80, O5 max 0.84"
+  },
+  "e2al38-m-complain": {
+   "V1": "ok 0",
+   "V2": "ok 0"
+  },
+  "e2al38-m-norim": {
+   "V1": "ok O5 max 0.04",
+   "V2": "ok O5 max 0.04"
+  },
+  "e2al38-m-trailer": {
+   "V1": "FAIL O5 4.18 s from 3.48",
+   "V2": "ok O5 max 0.84"
+  },
+  "e2al38-m-watch": {
+   "V1": "ok O5 max 1.04",
+   "V2": "ok O5 max 1.04"
+  },
+  "e2al38-p1": {
+   "V1": "FAIL O5 4.78 s from 4.84",
+   "V2": "ok O5 max 0.76"
+  },
+  "e2al38-p2": {
+   "V1": "ok O3 max 1.06",
+   "V2": "ok O3 max 1.06"
+  },
+  "e2al38-p3": {
+   "V1": "FAIL O4 4.78 s from 9.44; O5 11.24 s from 3.48",
+   "V2": "ok O4 max 0.80, O5 max 0.84"
+  }
+ }
+}
