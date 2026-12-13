@@ -13,11 +13,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', '..', 'lib'))
 from playkit import r3, R4  # noqa: E402
 from spacing import front  # noqa: E402
-from elevator import ELPlay, DOOR_IN, DOOR_OUT, GAP, SLOT, TOP_R, UNDER, WEAK_C, GAP_Y, dist  # noqa: E402
+from elevator import ELPlay, START, DOOR_IN, DOOR_OUT, GAP, SLOT, TOP_R, UNDER, WEAK_C, GAP_Y, dist  # noqa: E402
 
 ALL = {}
 O4_0, O5_0 = (-1.45, 7.75), (-4.7, 7.45)        # the screeners walk into the doors from here
-SELL = (0.3, 1.45)                              # the set-up step: toward the other block
+# V2 (QA S-3SEC, FIBA art. 26): the shooter waits OUTSIDE the lane (elevator.START, left block) and steps in under the
+# rim only for the sell, then sprints out through the doors: total time in the restricted area < 2.8 s in every play.
+SELL = (0.0, 1.4)                               # the set-up step: under the rim, toward the other block
+SELL_DT = 0.6                                   # the sell starts this long before the doors are set (as in V1: go ~2.6 s)
 # the run: from the sell, up the left lane line, THROUGH the gap, out to the slot
 R_UP = [(-0.75, 2.05), (-1.9, 3.15), (-2.65, 4.45), (-2.95, 5.6), (-3.0, GAP_Y), (-3.02, 7.35)]
 R_SLOT = R_UP + [SLOT]
@@ -51,8 +54,11 @@ def setup(p, t_in=1.5, walk=True, sell=SELL, sell_t=None, doors=(DOOR_IN, DOOR_O
         p.lmove('O4', max(0.0, t_in - 1.25), [doors[0]], 'walk', tag='walks into the door')
         p.lmove('O5', max(0.0, t_in - 1.25), [doors[1]], 'walk', tag='walks into the door')
     p.mark('doors_open', t_in)
-    t = sell_t if sell_t is not None else t_in - 0.6
-    p.walk('O2', t, [sell], tag='sells the other side')
+    t = sell_t if sell_t is not None else t_in - SELL_DT
+    if dist(p.pos('O2', t), sell) > 0.05:
+        p.lmove('O2', t, [sell], 'jog', tag='sells the other side')
+    else:                                       # no sell (decoy already under the rim / the no-set-up mistake)
+        p.m['O2'].hold(max(p.m['O2'].t, t + SELL_DT))
     p.mark('sell', t)
     go = p.plant('O2', p.m['O2'].t, 0.14)
     p.mark('go', go)
@@ -125,6 +131,7 @@ def reset(p, c, who='O2', to='O1', dt=1.2):
 
 
 # =================================================================================================== ANTICIPATION -> BACKDOOR
+X2_SELL = (-0.85, 2.15)                         # V2: X2 follows the sell under the rim, then anticipates
 X2_OVER = [(-2.1, 1.75), (-3.45, 2.55), (-4.3, 4.45), (-4.7, 5.9), (-4.6, 7.25), (-3.6, 7.85)]
 
 
@@ -132,8 +139,9 @@ def anticip(pid, title, force=False, entry=None):
     """X2 reads the elevator: he does not follow through the gap, he runs round the OUTSIDE early to beat O2 to the exit.
     O2 reads it before the doors: plant, backdoor to the rim (the paint is empty, the screeners are high): lob lead
     pass, layup. force=True: the mistake - O2 runs through anyway and forces a contested three over X2 (miss)."""
-    p = ELPlay(pid, title, d0={'X2': (-1.55, 2.25), 'X5': (-5.4, 5.0)})
+    p = ELPlay(pid, title, d0={'X2': (-2.15, 2.0), 'X5': (-5.4, 5.0)})
     go = setup(p)
+    p.lmove('X2', p.marks['sell'], [X2_SELL], 'shuffle', tag='follows the sell')
     p.mark('cut', go)
     t_x = r3(go + 0.12)
     tx = p.lmove('X2', t_x, X2_OVER, 'run', tag='anticipates: round the outside to the exit')
@@ -321,11 +329,13 @@ def var_decoy(pid, title):
     p = ELPlay(pid, title, d0={'X2': (-5.9, 2.2)})
     p.m['O2'].wp = [[0.0, -6.55, 1.45]]
     p.m['O2'].pos = (-6.55, 1.45)
-    p.lmove('O2', 0.5, [(-4.2, 1.05), (-1.6, 1.0), (0.4, 1.3)], 'jog', tag='decoy: runs the baseline')
-    p.mark('decoy', 0.5)
-    p.chase('X2', 'O2', 0.4, p.m['O2'].t + 0.2, [(0.4, 'ihip')], screens=[], avoid=['X4', 'X5', 'O4', 'O5'], lag=0.3, vmax=5.3)
+    # V2 (S-3SEC): the decoy stops under the rim (not on the far block) and comes straight back up: < 2.8 s in the lane
+    T_DEC = 2.45                                # V2: faster decoy, started later (go stays ~5.0 s as in V1)
+    p.lmove('O2', T_DEC, [(-4.2, 1.05), (-1.6, 1.0), (-0.3, 1.25)], 'run', tag='decoy: runs the baseline')
+    p.mark('decoy', T_DEC)
+    p.chase('X2', 'O2', T_DEC - 0.1, p.m['O2'].t + 0.2, [(T_DEC - 0.1, 'ihip')], screens=[], avoid=['X4', 'X5', 'O4', 'O5'], lag=0.25, vmax=6.2)
     p.stop('X2', p.m['X2'].t)
-    go, end, tc = base(p, t_in=p.m['O2'].t + 0.2, sell=(0.55, 1.45), sell_t=p.m['O2'].t)
+    go, end, tc = base(p, t_in=p.m['O2'].t, sell=(-0.3, 1.25), sell_t=p.m['O2'].t)
     doors(p, tc)
     chase_doors(p, 'X2', 'O2', p.m['X2'].t, end + 1.6, [(0.0, 'ihip'), (end - 0.1, ('help', front(SLOT, 1.9)))], bump=0.25)
     rel, c = catch_shoot(p, 'O2', SLOT, end, says='decoy cut, doors closed: open shot')
@@ -337,7 +347,7 @@ def var_horns(pid, title, read='anticip'):
     """horns start + ball movement: O1 at the top, both screeners at the elbows; O1 dribbles to the right slot while the
     screeners slide down to the doors. Then X2 anticipates and the shooter goes backdoor (game situation 2)"""
     entry = {}
-    p = ELPlay(pid, title, d0={'X2': (-1.55, 2.25), 'X5': (-5.4, 5.0), 'X1': (0.0, 8.9), 'X4': (-1.4, 5.0)})
+    p = ELPlay(pid, title, d0={'X2': (-2.15, 2.0), 'X5': (-5.4, 5.0), 'X1': (0.0, 8.9), 'X4': (-1.4, 5.0)})
     for o, pt in (('O1', (0.0, 9.9)), ('O4', (-2.45, 5.85)), ('O5', (2.45, 5.85))):
         p.m[o].wp = [[0.0, pt[0], pt[1]]]
         p.m[o].pos = pt
@@ -352,6 +362,7 @@ def var_horns(pid, title, read='anticip'):
     p.lmove('X4', 0.6, [(-1.55, 5.75)], 'shuffle', tag='follows')
     p.lmove('X5', 0.45, [(0.6, 4.3), (-2.5, 3.9), (-4.6, 4.5), (-5.4, 5.0)], 'jog', tag='follows')
     go = setup(p, t_in=p.m['O5'].t + 0.1, walk=False)
+    p.lmove('X2', p.marks['sell'], [X2_SELL], 'shuffle', tag='follows the sell')
     p.mark('cut', go)
     t_x = r3(go + 0.12)
     tx = p.lmove('X2', t_x, X2_OVER, 'run', tag='anticipates: round the outside to the exit')
@@ -447,8 +458,8 @@ def m_speed(pid, title):
     """predictable speed: no set-up, one jogging speed all the way: X2 stays on his hip, there is no room to close the
     doors legally, so they stay open and X2 follows through: contested"""
     p = ELPlay(pid, title)
-    go = setup(p, sell=(-0.5, 1.4))
-    end = p.cut('O2', go, R_SLOT, 'jog', name='elevator', tag='one speed, no set-up')
+    go = setup(p, sell=START)                   # V2: no sell at all (the mistake), straight up from the block
+    end = p.cut('O2', go, R_SLOT[1:], 'jog', name='elevator', tag='one speed, no set-up')
     p.mark('cut', go)
     p.chase('X2', 'O2', 0.0, end + 1.6, [(0.0, 'ihip'), (end - 0.2, ('help', front(SLOT, 1.45)))], screens=[], avoid=['X4', 'X5', 'O4', 'O5'],
             lag=0.14, vmax=5.9)

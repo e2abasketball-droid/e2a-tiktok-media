@@ -17,7 +17,8 @@ FIBA Art. 33.7 (screening) is the law of the kit:
 
 Coach frame: sx metres to the right of the basket line seen from half court, y from the baseline, rim (0, 1.575).
 Left-side elevator, ball at the right slot:
-  O1 passer (right slot) . O2 shooter (starts under the rim) . O4 inside door . O5 outside door . O3 weak-side corner.
+  O1 passer (right slot) . O2 shooter (waits on the left block, outside the lane;
+  steps under the rim only for the sell: offensive three seconds, FIBA art. 26) . O4 inside door . O5 outside door . O3 weak-side corner.
 """
 import math, os, sys
 
@@ -31,14 +32,15 @@ GAP = (-3.0, GAP_Y)
 CLOSE_SPACING = 0.92                          # CLOSED: shoulder to shoulder
 SLOT = (-3.2, 8.4)                            # the shooter's catch: left slot, outside the arc (7.5 m from the rim)
 TOP_R = (1.35, 8.85)
-UNDER = (-1.0, 1.25)
+UNDER = (-1.0, 1.25)                          # under the rim: the shooter only steps in here for the sell (FIBA art. 26)
+START = (-2.85, 1.25)                         # V2 (QA S-3SEC): the shooter WAITS outside the lane, left baseline block
 WEAK_C = (6.65, 1.35)
 TD_MIN = 1.6                                  # 2 normal steps: the time-and-distance minimum against a running defender
 ELEVATOR = {'name': 'elevator (left side)', 'ball': 'O1',
-            'off': {'O1': TOP_R, 'O2': UNDER, 'O3': WEAK_C, 'O4': DOOR_IN, 'O5': DOOR_OUT}}
+            'off': {'O1': TOP_R, 'O2': START, 'O3': WEAK_C, 'O4': DOOR_IN, 'O5': DOOR_OUT}}
 ROLES = {'O1': 'Passer', 'O2': 'Shooter', 'O3': 'Spacing player (weak-side corner)', 'O4': 'Screener (inside door)',
          'O5': 'Screener (outside door)'}
-DEF0 = {'X1': (0.9, 8.0), 'X2': (-0.55, 1.85), 'X3': (4.4, 2.8), 'X4': (-1.55, 5.75), 'X5': (-4.75, 5.35)}
+DEF0 = {'X1': (0.9, 8.0), 'X2': (-2.2, 1.7), 'X3': (4.4, 2.8), 'X4': (-1.55, 5.75), 'X5': (-4.75, 5.35)}
 
 
 class ELPlay(STPlay):

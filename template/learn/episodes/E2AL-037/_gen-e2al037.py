@@ -280,14 +280,14 @@ def build(words, voice, music=None):
     item('badge', S(4) - 0.1, t1, text='SLOW MOTION', tone='white')
     item('point', W(4, 'legally') - 0.3, t1 + 0.1, heading='The doors close legally', side='left', items=[
         {'text': 'One short step', 'at': r3(W(4, 'short') - 0.05)}, {'text': 'Completely still', 'at': r3(W(4, 'completely') - 0.05)},
-        {'text': 'Before the defender arrives', 'at': r3(W(4, 'before') - 0.05)}, {'text': 'He goes all the way around', 'at': r3(W(4, 'all') - 0.05), 'tone': 'white'}])
+        {'text': 'Before the defender arrives', 'at': r3(W(4, 'before') - 0.05)}, {'text': 'All the way around', 'at': r3(W(4, 'has') - 0.05), 'tone': 'white'}])
 
     # =========================================================================================== 02 INITIAL POSITIONING
     chapter(2, 5, 'INITIAL POSITIONING', 'Ten players. Every spot has a purpose.')
     t0, t1 = seg(5)
     mv('trail', 0.0, 0.4, t0, t1, same(CAM_MAIN, t0, t1), markers(t0, t1) + [ring('O2', S(5), t1, GOLD, 1.0, True), ring('X2', W(5, 'defender'), t1, WHITE, 0.95),
                                                                        sep('O2', 'X2', W(5, 'defender'), t1)], sid='02-shooter')
-    item('caption', S(5), t1, text='THE SHOOTER STARTS UNDER THE RIM')
+    item('caption', S(5), t1, text='THE SHOOTER STARTS LOW, OUTSIDE THE LANE')   # V2 S-3SEC: he waits on the block, steps under the rim only to sell
     t0, t1 = seg(6)
     mv('trail', mt['doors_open'], mt['doors_open'] + 0.2, t0, t1, same(CAM_LT, t0, t1),
        markers(t0, t1) + [ring('O4', S(6), t1, GOLD, 0.95), ring('O5', S(6), t1, GOLD, 0.95)] + gapline(W(6, 'about') - 0.2, t1, GOLD, '≈ 1 M GAP'),
@@ -302,7 +302,7 @@ def build(words, voice, music=None):
     mv('trail', mt['doors_open'] + 0.4, mt['sell'] + 0.6, t0, t1, same(CAM_MAIN, t0, t1),
        markers(t0, t1) + [ring('O3', S(8), t1, GOLD, 1.0, True), ring('X3', W(8, 'help') - 0.2, t1, WHITE, 0.95), sep('O3', 'X3', W(8, 'help') - 0.2, t1)],
        [pin('O3', 'WEAK-SIDE CORNER', S(8), t1, 'gold')], sid='02-fifth')
-    item('caption', W(8, 'help') - 0.3, t1, text='HIS DEFENDER CANNOT HELP')
+    item('caption', W(8, 'help') - 0.3, t1, text='DEFENDER CANNOT HELP')
     t0, t1 = seg(9)
     mw = M['m-wide']
     mv('m-wide', mw['doors_open'], mw['doors_open'] + 0.3, t0, t1, same(CAM_L, t0, t1),
@@ -317,8 +317,7 @@ def build(words, voice, music=None):
          markers(t0, t1) + [proute('O4', 0.2, mt['doors_open'], 0.15, mt['doors_open'], WHITE, True), proute('O5', 0.2, mt['doors_open'], 0.15, mt['doors_open'], WHITE, True),
                             {**scr('O4'), 'pfrom': mt['doors_open'], 'pto': 30}, {**scr('O5'), 'pfrom': mt['doors_open'], 'pto': 30}, ring('O2', W(10, 'shooter'), t1, GOLD, 1.0, True)],
          [pin('O2', 'WAITS', W(10, 'shooter'), t1, 'white')])
-    item('caption', S(10), W(10, 'shooter') - 0.1, text='1 · THE SCREENERS SET FIRST')
-    item('caption', W(10, 'shooter'), t1, text='THE SHOOTER WAITS')
+    item('caption', S(10), t1, text='1 · SCREEN FIRST · SHOOTER WAITS')   # V2 SYS-7: was 2 captions, the 1st on screen 1.7 s
     t0, t1 = seg(11)
     clip('03-go', t0, t1, 'trail', [(t0, mt['sell'] - 0.1), (W(11, 'plants'), mt['go'] - 0.1), (t1, mt['through'] - 0.15)], same(CAM_LT, t0, t1),
          markers(t0, t1) + [proute('O2', mt['sell'], mt['through'], mt['sell'], mt['through'])],
@@ -353,7 +352,7 @@ def build(words, voice, music=None):
     t0, t1 = seg(16)
     clip('04-angle', t0, t1, 'trail', [(t0, mt['go'] - 0.3), (t1, mt['through'] + 0.1)], same(CAM_LT, t0, t1),
          markers(t0, t1) + [proute('O2', mt['go'], mt['p_slot_c'], mt['go'] - 0.3, mt['through'] + 0.1)] + gapline(W(16, 'tight') - 0.2, t1))
-    item('caption', S(16), t1, text='SELL THE OTHER SIDE · A TIGHT ANGLE THROUGH THE MIDDLE OF THE GAP')
+    item('caption', S(16), t1, text='SELL · TIGHT ANGLE THROUGH THE GAP')
     t0, t1 = seg(17)
     clip('04-ready', t0, t1, 'trail', [(t0, mt['p_slot'] - 0.2), (t1 - 0.2, mt['shot'] + 0.25)], [key(t0, CAM_L), key(t1, push(CAM_L, 0.86), 'linear')],
          markers(t0, t1) + passes('trail', 0, 99, t0, t1) + [ring('O2', S(17), t1, GOLD, 1.0, True)],
@@ -398,7 +397,7 @@ def build(words, voice, music=None):
     clip('06-pnr', t0, t1, 'pnr', [(t0, mp['recover'] - 0.4), (t1 - 0.15, mp['layup_in'] + 0.3)], same(CAM_L, t0, t1),
          std('pnr', t0, t1) + [ring('O5', W(27, 'screener'), t1, GOLD, 1.0, True),
                                proute('O5', mp['roll'], mp['p_roll_c'], mp['roll'], mp['layup'])])
-    item('caption', S(27), W(27, 'Pick') - 0.1, text='NO SHOT? THE SCREENER FOLLOWS THE BALL', tone='white')
+    item('caption', S(27), W(27, 'Pick') - 0.1, text='NO SHOT? SCREENER FOLLOWS THE BALL', tone='white')
     item('caption', W(27, 'Pick'), t1, text='PICK AND ROLL AGAINST A MOVING DEFENSE')
     t0, t1 = seg(28)
     mv('trail', DUR['trail'], DUR['trail'], t0, t1, same(CAM_MAIN, t0, t1), markers(t0, t1), sid='06-sum')
@@ -506,6 +505,25 @@ def build(words, voice, music=None):
     item('bug', S(0), cut['outro'])
     item('progress', S(0), cut['outro'], marks=[r3(c) for c in chs[1:]], end=r3(cut['outro']))
 
+    # SYS-7 (13 Dec 2026, owner QA): reading time. A caption needs words / 3.3 + 0.6 s; a short one keeps its 'from' (voice
+    # anchor) and is held longer, up to the next caption. Whatever still cannot be read is reported (shorten the text).
+    caps = sorted([o for o in learn if o['type'] == 'caption'], key=lambda o: o['from'])
+    for c, nx in zip(caps, caps[1:] + [None]):
+        need = len((c['text'] + ' ' + c.get('sub', '')).split()) / 3.3 + 0.6
+        if c['to'] - c['from'] < need - 1e-3:
+            c['to'] = r3(min(c['from'] + need, nx['from'] if nx else c['from'] + need))
+            if c['to'] - c['from'] < need - 0.05:
+                print(f"SYS-7 short caption {c['from']:.2f} {c['to'] - c['from']:.2f}s < {need:.2f}s: {c['text']}", file=sys.stderr)
+
+    pts = sorted([o for o in learn if o['type'] == 'point'], key=lambda o: o['from'])
+    for c, nx in zip(pts, pts[1:] + [None]):
+        need = max(it['at'] + len(it['text'].split()) / 3.3 + 0.6 for it in c['items'])
+        if c['to'] < need - 1e-3:
+            nxc = min([o['from'] + 0.2 for o in learn if o['type'] in ('chapter', 'diagram', 'summary', 'outro') and o['from'] > c['from']] or [need])
+            c['to'] = r3(max(c['to'], min(need, nx['from'] if nx else need, nxc)))
+            if c['to'] < need - 0.05:
+                print(f"SYS-7 short point panel {c['from']:.2f} '{c['heading']}': last item {c['to'] - max(i['at'] for i in c['items']):.2f}s", file=sys.stderr)
+
     ep = {'id': 'e2al-037-elevator-screen', 'title': 'E2A LEARN 037 - The Elevator Screen', 'fps': 30, 'voice': voice,
           'tail': r3(END - words[-1]['end']), 'autoSfx': False, 'pinV2': True, 'env': 'cinema', 'athleteRenderer': 'v33',
           'words': [{'text': w['text'], 'start': w['start'], 'end': w['end']} for w in words], 'noSubtitles': True,
@@ -527,6 +545,14 @@ if __name__ == '__main__':
     ap.add_argument('--meta')
     a = ap.parse_args()
     props, meta = build(json.load(open(a.words)), a.voice, a.music)
+    # SYS-3 (13 Dec 2026): a caption never covers the ball or the ball carrier (bottom strip -> top, else fail)
+    sys.path.insert(0, os.path.join(T, 'learn', 'tools'))
+    from caption_cover import place_captions  # noqa: E402
+    left = place_captions(props)
+    assert not left, ('SYS-3: captions cover the action at the bottom and at the top: reframe', left)
+    tops = [round(c['from'], 2) for c in props['learn'] if c.get('pos') == 'top']
+    if tops:
+        print('SYS-3 captions moved to the top at', tops, file=sys.stderr)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     json.dump(props, open(a.out, 'w'))
     if a.meta:
