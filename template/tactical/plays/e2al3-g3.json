@@ -1,7 +1,7 @@
 {
  "id": "e2al3-g3",
  "title": "E2AL-003 ch8 possession 3 (hedge): short roll, the weak-side defender steps up, kick to the corner three",
- "duration": 9.92,
+ "duration": 9.852,
  "concept": "e2a-learn-man",
  "source": "E2A Learn original teaching play (learn/lib/mankit.py); man-to-man, FIBA half court.",
  "turnSteps": true,
@@ -698,7 +698,7 @@
     9.85
    ],
    [
-    9.92,
+    9.852,
     -3.05,
     9.85
    ]
@@ -1640,7 +1640,7 @@
     8.4
    ],
    [
-    9.92,
+    9.852,
     1.55,
     8.4
    ]
@@ -1977,7 +1977,7 @@
     1.3
    ],
    [
-    9.92,
+    9.852,
     -6.6,
     1.3
    ]
@@ -1989,7 +1989,7 @@
     1.3
    ],
    [
-    9.92,
+    9.852,
     6.6,
     1.3
    ]
@@ -2791,7 +2791,7 @@
     4.75
    ],
    [
-    9.92,
+    9.852,
     -0.88,
     4.75
    ]
@@ -3453,7 +3453,7 @@
     10.25
    ],
    [
-    9.92,
+    9.852,
     -2.3,
     10.25
    ]
@@ -4290,7 +4290,7 @@
     7.7
    ],
    [
-    9.92,
+    9.852,
     1.2,
     7.7
    ]
@@ -5002,7 +5002,7 @@
     2.4
    ],
    [
-    9.92,
+    9.852,
     -5.2,
     2.4
    ]
@@ -6124,7 +6124,7 @@
     1.8
    ],
    [
-    9.92,
+    9.852,
     5.42,
     1.8
    ]
@@ -7011,7 +7011,7 @@
     5.5
    ],
    [
-    9.92,
+    9.852,
     -2.1,
     5.5
    ]
@@ -7067,7 +7067,7 @@
    "from": "O5",
    "to": "O4",
    "t0": 6.35,
-   "t1": 7.2,
+   "t1": 7.132,
    "style": "overhead",
    "eyes": 0.35,
    "arc": 3.0
@@ -7075,14 +7075,14 @@
   {
    "type": "hold",
    "player": "O4",
-   "from": 7.2,
-   "to": 7.65
+   "from": 7.132,
+   "to": 7.582
   },
   {
    "type": "shot",
    "player": "O4",
-   "t0": 7.65,
-   "t1": 8.72,
+   "t0": 7.582,
+   "t1": 8.652,
    "make": true,
    "three": true
   }
@@ -7105,7 +7105,7 @@
     "type": "face",
     "face": "ball",
     "from": 4.88,
-    "to": 9.92
+    "to": 9.852
    }
   ],
   "O2": [
@@ -7125,7 +7125,7 @@
     "type": "face",
     "face": "ball",
     "from": 5.4,
-    "to": 9.92
+    "to": 9.852
    }
   ],
   "O3": [
@@ -7133,7 +7133,7 @@
     "type": "face",
     "face": "ball",
     "from": 0.0,
-    "to": 9.92
+    "to": 9.852
    }
   ],
   "O4": [
@@ -7147,31 +7147,31 @@
     "type": "catchReady",
     "face": "O5",
     "from": 6.04,
-    "to": 7.24
+    "to": 7.18
    },
    {
     "type": "face",
     "face": "ball",
-    "from": 7.24,
-    "to": 7.4
+    "from": 7.18,
+    "to": 7.34
    },
    {
     "type": "face",
     "face": "rim",
-    "from": 7.4,
-    "to": 9.02
+    "from": 7.34,
+    "to": 8.96
    },
    {
     "type": "face",
     "face": "ball",
-    "from": 9.02,
-    "to": 9.92
+    "from": 8.96,
+    "to": 9.852
    },
    {
     "type": "shotready",
     "face": "rim",
-    "from": 6.9,
-    "to": 7.65
+    "from": 6.832,
+    "to": 7.582
    }
   ],
   "O5": [
@@ -7215,7 +7215,7 @@
     "type": "face",
     "face": "ball",
     "from": 6.56,
-    "to": 9.92
+    "to": 9.852
    }
   ],
   "X1": [
@@ -7234,7 +7234,7 @@
     "type": "stance",
     "face": "ball",
     "from": 4.18,
-    "to": 9.92
+    "to": 9.852
    }
   ],
   "X2": [
@@ -7242,7 +7242,7 @@
     "type": "stance",
     "face": "ball",
     "from": 0.0,
-    "to": 9.92
+    "to": 9.852
    }
   ],
   "X3": [
@@ -7250,7 +7250,7 @@
     "type": "stance",
     "face": "ball",
     "from": 0.0,
-    "to": 9.92
+    "to": 9.852
    }
   ],
   "X4": [
@@ -7270,7 +7270,7 @@
     "type": "stance",
     "face": "ball",
     "from": 7.84,
-    "to": 9.92
+    "to": 9.852
    }
   ],
   "X5": [
@@ -7301,7 +7301,7 @@
     "type": "stance",
     "face": "ball",
     "from": 5.46,
-    "to": 9.92
+    "to": 9.852
    }
   ]
  },
@@ -7327,11 +7327,11 @@
   "p_short": 4.65,
   "p_short_c": 5.27,
   "p_corner": 6.35,
-  "p_corner_c": 7.2,
-  "shot": 7.65,
-  "shot_in": 8.72,
+  "p_corner_c": 7.132,
+  "shot": 7.582,
+  "shot_in": 8.652,
   "stepup": 5.85,
-  "end": 9.92
+  "end": 9.852
  },
  "coords": {
   "coach_to_engine": "x = -sx, y = y",
@@ -7357,8 +7357,8 @@
   "shots": [
    [
     "O4",
-    7.65,
-    8.72
+    7.582,
+    8.652
    ]
   ],
   "dribbles": [

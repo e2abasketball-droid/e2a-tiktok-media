@@ -134,7 +134,7 @@
  },
  "e2al3-c5-switch": {
   "title": "E2AL-003 ch5: switch, then the back screen on the small defender, the roller seals and scores",
-  "duration": 6.898,
+  "duration": 6.73,
   "marks": {
    "start": 0.0,
    "ballscreen": 0.94,
@@ -144,11 +144,11 @@
    "switch": 1.25,
    "roll": 1.4,
    "p_in": 3.3,
-   "p_in_c": 4.25,
-   "layup": 5.298,
-   "layup_in": 5.698,
-   "gather": 4.7,
-   "end": 6.898
+   "p_in_c": 4.082,
+   "layup": 5.13,
+   "layup_in": 5.53,
+   "gather": 4.532,
+   "end": 6.73
   }
  },
  "e2al3-c5-slip": {
@@ -185,7 +185,7 @@
  },
  "e2al3-c6-help": {
   "title": "E2AL-003 ch6: weak-side X4 helps on the roller, O4 lifts, kick-out, open three",
-  "duration": 6.961,
+  "duration": 6.867,
   "marks": {
    "start": 0.0,
    "ballscreen": 0.94,
@@ -200,10 +200,10 @@
    "help": 2.25,
    "lift": 2.2,
    "p_kick": 3.15,
-   "p_kick_c": 4.191,
-   "shot": 4.691,
-   "shot_in": 5.761,
-   "end": 6.961
+   "p_kick_c": 4.097,
+   "shot": 4.597,
+   "shot_in": 5.667,
+   "end": 6.867
   }
  },
  "e2al3-m-angle": {
@@ -320,7 +320,7 @@
  },
  "e2al3-g2": {
   "title": "E2AL-003 ch8 possession 2 (switch): back screen on the small defender, seal, finish",
-  "duration": 9.498,
+  "duration": 9.33,
   "marks": {
    "start": 0.0,
    "action": 2.6,
@@ -331,17 +331,17 @@
    "switch": 3.85,
    "roll": 4.0,
    "p_in": 5.9,
-   "p_in_c": 6.85,
-   "layup": 7.898,
-   "layup_in": 8.298,
-   "gather": 7.3,
-   "end": 9.498
+   "p_in_c": 6.682,
+   "layup": 7.73,
+   "layup_in": 8.13,
+   "gather": 7.132,
+   "end": 9.33
   },
   "game": 2
  },
  "e2al3-g3": {
   "title": "E2AL-003 ch8 possession 3 (hedge): short roll, the weak-side defender steps up, kick to the corner three",
-  "duration": 9.92,
+  "duration": 9.852,
   "marks": {
    "start": 0.0,
    "action": 2.6,
@@ -354,11 +354,11 @@
    "p_short": 4.65,
    "p_short_c": 5.27,
    "p_corner": 6.35,
-   "p_corner_c": 7.2,
-   "shot": 7.65,
-   "shot_in": 8.72,
+   "p_corner_c": 7.132,
+   "shot": 7.582,
+   "shot_in": 8.652,
    "stepup": 5.85,
-   "end": 9.92
+   "end": 9.852
   },
   "game": 3
  }

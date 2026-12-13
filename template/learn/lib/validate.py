@@ -262,6 +262,20 @@ def check_play(pl):
             p = pos(pl, c['player'], t)
             dn = min(dist(p, pos(pl, x, t)) for x in DEF)
             ck(f"claim '{c['says']}' ({c['player']} open >= {c['min']} m)", dn >= c['min'], f'{dn:.2f} m')
+    # SYS-2 (2026-12-13): the V3.3 engine flies passes ballistically (apex = z_chord + g T^2 / 8, ev.arc ignored)
+    full = pl.get('court') == 'full' or bool(pl.get('fullCourt'))
+    hi = []
+    for e in pl['ball']:
+        if e['type'] != 'pass' or e.get('style') == 'handoff':
+            continue
+        T = e['t1'] - e['t0']
+        ov = e.get('style') == 'overhead' or 'arc' in e
+        zc = 2.25 if ov else 1.30
+        cap = min(e.get('arc') or 3.0, 4.0 if full else 3.4) if ov else 2.4
+        apex = zc + 9.81 * T * T / 8
+        if apex > cap + 0.005:
+            hi.append(f"{e['from']}->{e['to']} {e['t0']:.2f} s apex {apex:.2f} > {cap:.2f} m")
+    ck('pass apex (V3.3 ballistic <= arc, 3.4 m half / 4.0 m full, 2.4 m chest)', not hi, '; '.join(hi[:3]))
     if pl.get('court') != 'full' and not pl.get('fullCourt'):
         runs, _ = three_seconds(pl)
         bad = sorted([r for r in runs if r['dwell'] > TS_FAIL], key=lambda r: -r['dwell'])

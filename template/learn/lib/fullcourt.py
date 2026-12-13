@@ -55,6 +55,7 @@ def mirror(p):
 
 class FCPlay(Play):
     """playkit.Play on the whole FIBA court. Extra: throw-in from out of bounds, steal/deflection, D1-D5 roles."""
+    FULL_COURT = True   # SYS-2: 4.0 m apex cap
 
     def __init__(self, pid, title, concept='e2a-learn-fullcourt'):
         super().__init__(pid, title, concept=concept)

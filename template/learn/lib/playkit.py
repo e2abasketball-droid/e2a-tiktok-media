@@ -204,11 +204,29 @@ def flight(style, d):
     return r3(0.25 + d / 11.0)
 
 
+# SYS-2 (owner 2026-12-13, Learn-data option): the V3.3 engine flies every pass as a pure ballistic arc (apex above the
+# chord = g T^2 / 8) and ignores ev.arc, so the flight TIME sets the height. Cap the time so the apex never exceeds
+# min(arc, 3.4 m) on a half court (4.0 m full court) and 2.4 m for chest / bounce passes.
+G_PASS = 9.81
+Z_CHORD = {'overhead': 2.25, 'chest': 1.30, 'bounce': 1.30}
+
+
+def pass_cap(style, arc=None, full=False):
+    """(z_cap, T_max) of a pass: the longest flight whose V3.3 apex stays under the authorised height"""
+    zc = Z_CHORD.get(style, 1.30)
+    if arc or style == 'overhead':
+        cap = min(arc or 3.0, 4.0 if full else 3.4)
+    else:
+        cap = 2.4
+    return cap, math.sqrt(max(0.0, 8.0 * (cap - zc) / G_PASS))
+
+
 REACT = {'X1': 0.12, 'X2': 0.12, 'X3': 0.16, 'X4': 0.16, 'X5': 0.2}
 
 
 class Play:
     """one play (game speed). Everything in coach frame; write() converts to the engine frame."""
+    FULL_COURT = False
 
     def __init__(self, pid, title, concept='e2a-learn'):
         self.pid, self.title, self.concept = pid, title, concept
@@ -288,10 +306,13 @@ class Play:
         pa, pb = self.pos(a, t0), self.pos(b, t0 + (fl or 0.6))
         d = math.hypot(pa[0] - pb[0], pa[1] - pb[1])
         fl = fl or flight(style, d)
+        arc_ev = (arc or (3.4 if d > 9 else 3.0)) if style == 'overhead' else arc
+        if style != 'handoff':
+            fl = min(fl, r3(pass_cap(style, arc_ev, self.FULL_COURT)[1]))   # SYS-2: never longer than the apex cap
         t1 = r3(t0 + fl)
         ev = {'type': 'pass', 'from': a, 'to': b, 't0': r3(t0), 't1': t1, 'style': style, 'eyes': eyes}
         if style == 'overhead':
-            ev['arc'] = arc or (3.4 if d > 9 else 3.0)
+            ev['arc'] = arc_ev
         if style in ('chest', 'bounce'):
             ev['ballistic'] = True
         if lead:
@@ -938,6 +959,13 @@ def clear_lanes(play, clear=0.75, onball=1.7, max_nudge=0.6):
             e['style'] = 'overhead'
             e['arc'] = max(e.get('arc', 0), 3.4)
             e['lobbed'] = True                             # marker: clear_lanes turned it into a lob
+            # SYS-2: a lob keeps the apex cap too (shorter flight, the receiver's hold starts at the new catch)
+            tmax = pass_cap('overhead', e['arc'], play.get('court') == 'full')[1]
+            if e['t1'] - e['t0'] > tmax + 1e-6:
+                old, e['t1'] = e['t1'], r3(e['t0'] + tmax)
+                for f in play['ball']:
+                    if f['type'] == 'hold' and f.get('player') == e['to'] and abs(f['from'] - old) < 1e-6:
+                        f['from'] = e['t1']
     return play
 
 
