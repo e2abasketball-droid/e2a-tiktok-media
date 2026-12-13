@@ -332,7 +332,7 @@ export const Scene3D: React.FC<SceneProps> = ({play, pt, cam, W, H, hide = [], c
         const cloth = rv2 && !spec?.glb ? clothAt(play, p.id, pt) : undefined;
         const glb = glbs[glbSrc]?.scene ?? null;
         const skin = SKINS[i % SKINS.length];
-        const num = p.id.slice(1);
+        const num = (p as {num?: string}).num ?? p.id.slice(1);   // opt-in jersey number (elevcurry: Curry #30)
         if (spec && spec.look !== 'A') {
           const sp = skelPoseAt(playP, p.id, pt, {holder: ball.holder, pos: ball.pos, lag: ballLag}, RIM, spec.look === 'C');
           const clip = getClip(spec.clip);
