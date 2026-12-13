@@ -1,0 +1,86 @@
+{
+ "limit": 3.0,
+ "target": 2.8,
+ "plays": {
+  "e2al9-base-rot": [],
+  "e2al9-close-bad": [],
+  "e2al9-close-good": [],
+  "e2al9-deny": [],
+  "e2al9-iso": [
+   {
+    "player": "O2",
+    "dwell": 1.52,
+    "from": 2.3121,
+    "to": 3.833
+   }
+  ],
+  "e2al9-m-ballwatch-ok": [],
+  "e2al9-m-ballwatch": [
+   {
+    "player": "O4",
+    "dwell": 0.92,
+    "from": 3.363,
+    "to": 4.281
+   }
+  ],
+  "e2al9-m-cornerhelp": [],
+  "e2al9-m-drift": [],
+  "e2al9-m-norecover": [],
+  "e2al9-m-static": [
+   {
+    "player": "O3",
+    "dwell": 1.45,
+    "from": 6.2724,
+    "to": 7.719
+   }
+  ],
+  "e2al9-mid-commit": [],
+  "e2al9-mid-deep": [
+   {
+    "player": "O2",
+    "dwell": 1.56,
+    "from": 1.92,
+    "to": 3.48
+   }
+  ],
+  "e2al9-mid-deep2": [
+   {
+    "player": "O2",
+    "dwell": 2.0,
+    "from": 1.88,
+    "to": 3.88
+   }
+  ],
+  "e2al9-mid-early": [],
+  "e2al9-mid-late": [
+   {
+    "player": "O2",
+    "dwell": 0.72,
+    "from": 1.92,
+    "to": 2.64
+   }
+  ],
+  "e2al9-mid-stunt": [],
+  "e2al9-pnr-tag": [
+   {
+    "player": "O5",
+    "dwell": 2.24,
+    "from": 3.68,
+    "to": 5.92
+   }
+  ],
+  "e2al9-pos1": [],
+  "e2al9-pos2": [],
+  "e2al9-pos3": [
+   {
+    "player": "O5",
+    "dwell": 2.24,
+    "from": 3.68,
+    "to": 5.92
+   }
+  ],
+  "e2al9-shell": [],
+  "e2al9-xout-wrong": [],
+  "e2al9-xout": []
+ }
+}

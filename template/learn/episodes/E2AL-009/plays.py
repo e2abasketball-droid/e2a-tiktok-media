@@ -7,15 +7,42 @@ baseline, rim (0, 1.575)).
 
   python3 learn/episodes/E2AL-009/plays.py   -> template/tactical/plays/e2al9-*.json (+ plays-index.json)
 """
-import json, os, sys
+import json, math, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', '..', 'lib'))
-from playkit import r3, ball_rules  # noqa: E402
+from playkit import r3, ball_rules, flight  # noqa: E402
 from helpkit import (OFF5, spots, setup, drive_baseline, drive_middle, trap_box, sink_fill, closeout, toward, chase, step_back, smooth_tracks)  # noqa: E402
 import pnr  # noqa: E402
 
 ALL = {}
+
+# C-009-2 (audit 13 Dec, E2AL-009-S-HIGHPASS): a half-court kick-out does not fly to 4 m. Apex 3.2 m (half-court cap 3.4 m)
+# and a flight time consistent with that apex (release 2.2 m, catch 1.6 m): ~1.02 s instead of ~1.3 s. The defence that
+# reacts to the pass keeps the same margin at the catch: its reactions move earlier by the same amount (they read the
+# passer's eyes), see kick().
+G, APEX_HALF, APEX_CAP = 9.81, 3.2, 3.4
+
+
+def ballistic_fl(apex, rel=2.2, catch=1.6):
+    return r3(math.sqrt(2 * (apex - rel) / G) + math.sqrt(2 * (apex - catch) / G))
+
+
+def kick_saving(p, a, b, t, apex=APEX_HALF):
+    pa, pb = p.pos(a, t), p.pos(b, t + 0.6)
+    old = flight('overhead', math.hypot(pa[0] - pb[0], pa[1] - pb[1]))
+    return r3(old - min(old, ballistic_fl(min(apex, APEX_CAP))))
+
+
+def kick(p, a, b, t, apex=APEX_HALF, mark='kick', **kw):
+    """overhead kick-out with a half-court apex. Returns (catch time, td): td = the time the defence reacts from, i.e. the
+    release minus the flight time saved, so every defender arrives with the same margin as with the old 4.2 m lob."""
+    apex = min(apex, APEX_CAP)
+    pa, pb = p.pos(a, t), p.pos(b, t + 0.6)
+    old = flight('overhead', math.hypot(pa[0] - pb[0], pa[1] - pb[1]))
+    fl = min(old, ballistic_fl(apex))
+    c = p.pass_(a, b, t, style='overhead', arc=apex, fl=fl, mark=mark, **kw)
+    return c, r3(t - (old - fl))
 PLAYS = os.path.join(HERE, '..', '..', '..', 'tactical', 'plays')
 
 
@@ -90,12 +117,12 @@ def baseline_rot(pid='e2al9-base-rot', title='E2AL-009 baseline drive: low man, 
     sink_fill(p, 1.2)
     p.move('X5', 1.3, [(5.95, 2.0)], 'adjust', tag='stays home')
     t = r3(end + 0.2)
-    c = p.pass_('O2', 'O4', t, style='overhead', arc=4.2, mark='kick')
-    p.call(t, 'X3', 'GOT CORNER!')
-    closeout(p, 'X3', t + 0.05, (-5.85, 1.75), chop=1.3)
-    p.move('X1', t + 0.2, [(-4.35, 6.2)], 'run', tag='rotate up: takes the wing')
-    p.call(t + 0.25, 'X1', 'GOT WING!')
-    p.move('X2', t + 0.2, [(0.1, 7.95)], 'sprint', vmax=5.6, tag='beaten defender sprints to the top')
+    c, td = kick(p, 'O2', 'O4', t)
+    p.call(td, 'X3', 'GOT CORNER!')
+    closeout(p, 'X3', td + 0.05, (-5.85, 1.75), chop=1.3)
+    p.move('X1', td + 0.2, [(-4.35, 6.2)], 'run', tag='rotate up: takes the wing')
+    p.call(td + 0.25, 'X1', 'GOT WING!')
+    p.move('X2', td + 0.2, [(0.1, 7.95)], 'sprint', vmax=5.6, tag='beaten defender sprints to the top')
     for x, o in (('X3', 'O4'), ('X1', 'O3'), ('X2', 'O1')):
         p.guard(x, o, t + 0.3)
     t2 = r3(c + 1.1)
@@ -118,15 +145,15 @@ def xout(pid='e2al9-xout', title='E2AL-009 X-out: high defender to the corner, l
     p.move('X1', 1.25, [(0.9, 7.05)], 'adjust', tag='stays home on his shooter')
     p.move('X5', 1.3, [(5.95, 2.0)], 'adjust', tag='stays home')
     t = r3(end + 0.2)
-    c = p.pass_('O2', 'O4', t, style='overhead', arc=4.2, mark='kick')
+    c, td = kick(p, 'O2', 'O4', t)
     if not wrong:
-        p.call(t - 0.3, 'X4', 'X-OUT!')
-        closeout(p, 'X3', t + 0.05, (-5.85, 1.75), chop=1.3)
-        p.move('X2', t + 0.55, [(2.45, 3.25), (2.0, 2.6)], 'shuffle', tag='takes the driver')
-        p.move('X4', t + 0.35, [(-3.95, 5.6)], 'sprint', vmax=5.6, tag='X-out: low man to the wing')
-        p.guard('X3', 'O4', t + 0.3)
-        p.guard('X4', 'O3', t + 1.9)
-        p.guard('X2', 'O2', t + 0.4)
+        p.call(td - 0.3, 'X4', 'X-OUT!')
+        closeout(p, 'X3', td + 0.05, (-5.85, 1.75), chop=1.3)
+        p.move('X2', td + 0.55, [(2.45, 3.25), (2.0, 2.6)], 'shuffle', tag='takes the driver')
+        p.move('X4', td + 0.35, [(-3.95, 5.6)], 'sprint', vmax=5.6, tag='X-out: low man to the wing')
+        p.guard('X3', 'O4', td + 0.3)
+        p.guard('X4', 'O3', td + 1.5)
+        p.guard('X2', 'O2', td + 0.4)
         t2 = r3(c + 1.1)
         c2 = p.pass_('O4', 'O3', t2, mark='swing')
         p.move('X4', max(t2 + 0.05, p.m['X4'].t + 0.02), [(-4.55, 5.95)], 'adjust', tag='closeout: chop steps')
@@ -134,11 +161,11 @@ def xout(pid='e2al9-xout', title='E2AL-009 X-out: high defender to the corner, l
         p.mark('covered', c2)
         return reg(p, end=c2 + 1.3)
     # wrong: both run to the corner, the wing is open
-    closeout(p, 'X3', t + 0.05, (-5.85, 1.75), chop=1.3)
-    p.move('X4', t + 0.3, [(-4.4, 2.75)], 'sprint', vmax=5.6, tag='also runs to the corner')
-    p.move('X2', t + 0.55, [(2.45, 3.25), (2.0, 2.6)], 'shuffle')
-    p.guard('X4', 'O4', t + 1.5)
-    p.guard('X3', 'O4', t + 0.3)
+    closeout(p, 'X3', td + 0.05, (-5.85, 1.75), chop=1.3)
+    p.move('X4', td + 0.3, [(-4.4, 2.75)], 'sprint', vmax=5.6, tag='also runs to the corner')
+    p.move('X2', td + 0.55, [(2.45, 3.25), (2.0, 2.6)], 'shuffle')
+    p.guard('X4', 'O4', td + 1.5)
+    p.guard('X3', 'O4', td + 0.3)
     t2 = r3(c + 0.9)
     c2 = p.pass_('O4', 'O3', t2, mark='swing')
     p.shot('O3', r3(c2 + 0.5), three=True)
@@ -194,12 +221,14 @@ def middle(pid, title, mode):
         p.call(1.45, 'X3', 'GOT YOU!')
         p.mark('lowman', 1.2)
         t = r3(end + 0.2)
-        c = p.pass_('O2', 'O4', t, style='overhead', arc=4.2, mark='kick')
-        closeout(p, 'X3', t + 0.05, (-5.85, 1.75), chop=1.3)
-        p.guard('X3', 'O4', t)
-        p.move('X2', t + 0.1, [(2.65, 3.0)], 'shuffle', tag='takes his man back')
-        p.move('X4', t + 0.3, [(-2.9, 4.8)], 'run', tag='rotates to the open wing')
-        p.guard('X4', 'O3', t + 1.2)
+        c, td = kick(p, 'O2', 'O4', t, apex=APEX_CAP)  # X3 is still rotating down: he cannot leave earlier, the cap keeps the margin
+        p.move('O2', t + 0.15, [(3.15, 4.25), (4.55, 5.75)], 'jog', tag='kicks and gets out of the lane (3 s)')
+        closeout(p, 'X3', td + 0.05, (-5.85, 1.75), chop=1.3)
+        p.guard('X3', 'O4', td)
+        p.move('X2', td + 0.1, [(2.65, 3.0)], 'shuffle', tag='takes his man back')
+        p.move('X2', t + 0.45, [(3.75, 4.85)], 'shuffle', tag='stays with his man')
+        p.move('X4', td + 0.3, [(-2.9, 4.8)], 'run', tag='rotates to the open wing')
+        p.guard('X4', 'O3', td + 1.2)
         return reg(p, end=c + 1.5)
     if mode == 'deep2':
         # V3 (corrections batch 01, audit 009-03): the drive BEATS the gap help and gets deep. The low man steps up and
@@ -219,15 +248,17 @@ def middle(pid, title, mode):
         p.mark('rotate', 1.45)
         p.move('X5', 1.3, [(5.95, 2.0)], 'adjust', tag='ball-side corner stays home')
         t = r3(end + 0.2)
-        c = p.pass_('O2', 'O4', t, style='overhead', arc=4.2, mark='kick')
-        closeout(p, 'X3', t + 0.05, (-5.85, 1.75), chop=1.3)
-        p.guard('X3', 'O4', t)
-        p.move('X2', t + 0.2, [(2.35, 2.6), (1.05, 2.7)], 'shuffle', tag='takes the driver back')
-        p.guard('X2', 'O2', t + 0.1)
-        p.move('X4', t + 0.3, [(-3.6, 5.2)], 'run', tag='next one: takes the next pass')
-        p.call(t + 0.35, 'X4', 'GOT WING!')
-        p.move('X1', t + 0.25, [(0.3, 7.9)], 'shuffle', tag='back to his man')
-        p.guard('X4', 'O3', t + 1.2)
+        c, td = kick(p, 'O2', 'O4', t, apex=APEX_CAP)  # X3 still rotating down: cap apex keeps the margin
+        # C-009-1 (audit 13 Dec, 3 seconds): the driver kicks and cuts out of the lane to the wing, X2 goes with him
+        p.move('O2', t + 0.15, [(2.55, 4.65), (4.5, 5.9)], 'jog', tag='kicks and gets out of the lane (3 s)')
+        closeout(p, 'X3', td + 0.05, (-5.85, 1.75), chop=1.3)
+        p.guard('X3', 'O4', td)
+        p.move('X2', t + 0.75, [(3.75, 4.8)], 'shuffle', tag='takes the driver back: goal side')
+        p.guard('X2', 'O2', td + 0.1)
+        p.move('X4', td + 0.3, [(-3.6, 5.2)], 'run', tag='next one: takes the next pass')
+        p.call(td + 0.35, 'X4', 'GOT WING!')
+        p.move('X1', td + 0.25, [(0.3, 7.9)], 'shuffle', tag='back to his man')
+        p.guard('X4', 'O3', td + 1.2)
         t2 = r3(c + 1.15)
         c2 = p.pass_('O4', 'O3', t2, mark='swing')
         p.move('X4', max(t2 + 0.05, p.m['X4'].t + 0.02), [(-4.55, 5.95)], 'adjust', tag='closeout under control: chop steps')
@@ -270,8 +301,9 @@ def closeouts(pid, title, ctrl):
         p.m[k].pos = v
     p.man = {'X1': 'O1', 'X2': 'O2', 'X3': 'O3', 'X4': 'O2', 'X5': 'O5'}
     p.guard('X3', 'O4', 0.7); p.guard('X1', 'O3', 0.7); p.guard('X2', 'O1', 1.9)
-    p.hold_to(0.6)
-    c = p.pass_('O2', 'O4', 0.6, style='overhead', arc=4.2, mark='kick')
+    t = r3(0.6 + kick_saving(p, 'O2', 'O4', 0.6))   # C-009-2: shorter flight -> release later, same catch, same defence
+    p.hold_to(t)
+    c, td = kick(p, 'O2', 'O4', t)
     p.move('X1', 0.8, [(-4.35, 6.2)], 'run')
     p.move('X2', 0.8, [(0.1, 7.95)], 'sprint', vmax=5.6)
     if ctrl:
@@ -312,7 +344,11 @@ def ballwatch(pid, title, sees):
         p.move('O4', p.m['O4'].t + 0.2, [(-4.3, 1.2), (-6.3, 1.4)], 'jog', tag='back out')
         p.move('X4', p.m['O4'].t - 0.6, [(-1.0, 2.5)], 'shuffle')
         return reg(p, end=4.6)
-    c = p.pass_('O2', 'O4', 1.3, style='overhead', arc=3.6, fl=1.25, lead=True, mark='cutpass')
+    # C-009-2: lead pass to the cutter at the half-court cap (3.4 m, ~1.11 s instead of 1.25 s at 3.6 m; 3.0-3.2 m fly through
+    # the ball-watching X4, test-play lane < 0.6 m); released later so the
+    # cutter still meets it at the same spot and time
+    fl = ballistic_fl(3.4)
+    c = p.pass_('O2', 'O4', r3(1.3 + 1.25 - fl), style='overhead', arc=3.4, fl=fl, lead=True, mark='cutpass')
     p.act('O4', {'type': 'face', 'face': 'rim', 'from': r3(c + 0.05), 'to': r3(c + 1.2)})
     p.layup('O4', c, finish=(-0.75, 1.35))
     p.claim(type='open', player='O4', at='cutpass_c', min=1.2, says='ball-watching: the cutter is free')
@@ -390,6 +426,10 @@ def pnr_tag(pid='e2al9-pnr-tag', title='E2AL-009 pick and roll: drop, the low ma
     c = p.pass_('O1', 'O4', t, mark='p_out')
     closeout(p, 'X4', t + 0.1, (-3.05, 7.85), chop=1.1)
     p.move('X5', max(t + 0.2, p.m['X5'].t + 0.02), [(0.75, 4.05)], 'run', tag='back to the roller')
+    # C-009-1 (audit 13 Dec, 3 seconds): the roller does not park in the lane: after the kick-out he flashes to the high
+    # post (y >= 5.95) before 2.8 s in the lane; his defender goes with him. The passes do not move.
+    p.move('O5', max(t + 0.3, p.m['O5'].t + 0.05), [(-0.55, 4.6), (-0.3, 6.35)], 'jog', tag='roller flashes high: out of the lane')
+    p.move('X5', p.m['X5'].t + 0.25, [(0.3, 5.35)], 'shuffle', tag='goes with the roller')
     p.move('X3', max(t + 0.3, p.m['X3'].t + 0.02), [(-3.6, 2.7)], 'run', tag='back toward his man')
     p.move('X1', max(t + 0.1, p.m['X1'].t + 0.02), [(2.45, 7.55)], 'adjust')
     if not extra:
@@ -446,13 +486,13 @@ def pos2():
     p.move('X1', T + 0.45, [(0.9, 7.05)], 'adjust')
     p.move('X5', T + 0.5, [(5.95, 2.0)], 'adjust')
     t = r3(end + 0.2)
-    c1 = p.pass_('O2', 'O4', t, style='overhead', arc=4.2, mark='kick')
-    p.call(t - 0.3, 'X4', 'X-OUT!')
-    closeout(p, 'X3', t + 0.05, (-5.85, 1.75), chop=1.3)
-    p.move('X2', t + 0.55, [(2.45, 3.25), (2.0, 2.6)], 'shuffle')
-    p.move('X4', t + 0.35, [(-3.95, 5.6)], 'sprint', vmax=5.6)
+    c1, td = kick(p, 'O2', 'O4', t)
+    p.call(td - 0.3, 'X4', 'X-OUT!')
+    closeout(p, 'X3', td + 0.05, (-5.85, 1.75), chop=1.3)
+    p.move('X2', td + 0.55, [(2.45, 3.25), (2.0, 2.6)], 'shuffle')
+    p.move('X4', td + 0.35, [(-3.95, 5.6)], 'sprint', vmax=5.6)
     for x, o, dt in (('X3', 'O4', 0.4), ('X4', 'O3', 1.9), ('X2', 'O2', 0.4)):
-        p.guard(x, o, t + dt)
+        p.guard(x, o, td + dt)
     t2 = r3(c1 + 1.1)
     c2 = p.pass_('O4', 'O3', t2, mark='swing')
     p.move('X4', max(t2 + 0.05, p.m['X4'].t + 0.02), [(-4.55, 5.95)], 'adjust')

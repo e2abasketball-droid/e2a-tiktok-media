@@ -1,6 +1,6 @@
 {
- "pass": 217,
- "total": 217,
+ "pass": 226,
+ "total": 226,
  "checks": [
   {
    "play": "e2al9-base-rot",
@@ -40,7 +40,7 @@
   },
   {
    "play": "e2al9-base-rot",
-   "check": "nothing after the shot",
+   "check": "nothing after a made shot",
    "pass": true,
    "info": ""
   },
@@ -94,7 +94,7 @@
   },
   {
    "play": "e2al9-close-bad",
-   "check": "nothing after the shot",
+   "check": "nothing after a made shot",
    "pass": true,
    "info": ""
   },
@@ -154,7 +154,7 @@
   },
   {
    "play": "e2al9-close-good",
-   "check": "nothing after the shot",
+   "check": "nothing after a made shot",
    "pass": true,
    "info": ""
   },
@@ -208,7 +208,7 @@
   },
   {
    "play": "e2al9-deny",
-   "check": "nothing after the shot",
+   "check": "nothing after a made shot",
    "pass": true,
    "info": ""
   },
@@ -262,7 +262,7 @@
   },
   {
    "play": "e2al9-iso",
-   "check": "nothing after the shot",
+   "check": "nothing after a made shot",
    "pass": true,
    "info": ""
   },
@@ -322,7 +322,7 @@
   },
   {
    "play": "e2al9-m-ballwatch-ok",
-   "check": "nothing after the shot",
+   "check": "nothing after a made shot",
    "pass": true,
    "info": ""
   },
@@ -376,7 +376,7 @@
   },
   {
    "play": "e2al9-m-ballwatch",
-   "check": "nothing after the shot",
+   "check": "nothing after a made shot",
    "pass": true,
    "info": ""
   },
@@ -436,7 +436,7 @@
   },
   {
    "play": "e2al9-m-cornerhelp",
-   "check": "nothing after the shot",
+   "check": "nothing after a made shot",
    "pass": true,
    "info": ""
   },
@@ -496,7 +496,7 @@
   },
   {
    "play": "e2al9-m-drift",
-   "check": "nothing after the shot",
+   "check": "nothing after a made shot",
    "pass": true,
    "info": ""
   },
@@ -556,7 +556,7 @@
   },
   {
    "play": "e2al9-m-norecover",
-   "check": "nothing after the shot",
+   "check": "nothing after a made shot",
    "pass": true,
    "info": ""
   },
@@ -616,7 +616,7 @@
   },
   {
    "play": "e2al9-m-static",
-   "check": "nothing after the shot",
+   "check": "nothing after a made shot",
    "pass": true,
    "info": ""
   },
@@ -676,7 +676,7 @@
   },
   {
    "play": "e2al9-mid-commit",
-   "check": "nothing after the shot",
+   "check": "nothing after a made shot",
    "pass": true,
    "info": ""
   },
@@ -730,7 +730,7 @@
   },
   {
    "play": "e2al9-mid-deep",
-   "check": "nothing after the shot",
+   "check": "nothing after a made shot",
    "pass": true,
    "info": ""
   },
@@ -742,6 +742,60 @@
   },
   {
    "play": "e2al9-mid-deep",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al9-mid-deep2",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al9-mid-deep2",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al9-mid-deep2",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al9-mid-deep2",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al9-mid-deep2",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al9-mid-deep2",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al9-mid-deep2",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al9-mid-deep2",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al9-mid-deep2",
    "check": "defence active (near his man or in help, every second)",
    "pass": true,
    "info": "[]"
@@ -784,7 +838,7 @@
   },
   {
    "play": "e2al9-mid-early",
-   "check": "nothing after the shot",
+   "check": "nothing after a made shot",
    "pass": true,
    "info": ""
   },
@@ -844,7 +898,7 @@
   },
   {
    "play": "e2al9-mid-late",
-   "check": "nothing after the shot",
+   "check": "nothing after a made shot",
    "pass": true,
    "info": ""
   },
@@ -904,7 +958,7 @@
   },
   {
    "play": "e2al9-mid-stunt",
-   "check": "nothing after the shot",
+   "check": "nothing after a made shot",
    "pass": true,
    "info": ""
   },
@@ -958,7 +1012,7 @@
   },
   {
    "play": "e2al9-pnr-tag",
-   "check": "nothing after the shot",
+   "check": "nothing after a made shot",
    "pass": true,
    "info": ""
   },
@@ -1012,7 +1066,7 @@
   },
   {
    "play": "e2al9-pos1",
-   "check": "nothing after the shot",
+   "check": "nothing after a made shot",
    "pass": true,
    "info": ""
   },
@@ -1066,7 +1120,7 @@
   },
   {
    "play": "e2al9-pos2",
-   "check": "nothing after the shot",
+   "check": "nothing after a made shot",
    "pass": true,
    "info": ""
   },
@@ -1120,7 +1174,7 @@
   },
   {
    "play": "e2al9-pos3",
-   "check": "nothing after the shot",
+   "check": "nothing after a made shot",
    "pass": true,
    "info": ""
   },
@@ -1174,7 +1228,7 @@
   },
   {
    "play": "e2al9-shell",
-   "check": "nothing after the shot",
+   "check": "nothing after a made shot",
    "pass": true,
    "info": ""
   },
@@ -1228,7 +1282,7 @@
   },
   {
    "play": "e2al9-xout-wrong",
-   "check": "nothing after the shot",
+   "check": "nothing after a made shot",
    "pass": true,
    "info": ""
   },
@@ -1288,7 +1342,7 @@
   },
   {
    "play": "e2al9-xout",
-   "check": "nothing after the shot",
+   "check": "nothing after a made shot",
    "pass": true,
    "info": ""
   },

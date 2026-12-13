@@ -47,18 +47,18 @@
  },
  "e2al9-base-rot": {
   "title": "E2AL-009 baseline drive: low man, sink and fill, kick-out, rotate up",
-  "duration": 7.413,
+  "duration": 7.002,
   "marks": {
    "start": 0.0,
    "drive": 0.8,
    "lowman": 1.05,
    "sink": 1.2,
    "kick": 2.83,
-   "kick_c": 4.264,
-   "swing": 5.364,
-   "swing_c": 6.113,
-   "rotated": 6.113,
-   "end": 7.413
+   "kick_c": 3.853,
+   "swing": 4.953,
+   "swing_c": 5.702,
+   "rotated": 5.702,
+   "end": 7.002
   },
   "calls": [
    {
@@ -67,12 +67,12 @@
     "text": "BALL!"
    },
    {
-    "t": 2.83,
+    "t": 2.419,
     "player": "X3",
     "text": "GOT CORNER!"
    },
    {
-    "t": 3.08,
+    "t": 2.669,
     "player": "X1",
     "text": "GOT WING!"
    }
@@ -80,17 +80,17 @@
  },
  "e2al9-xout": {
   "title": "E2AL-009 X-out: high defender to the corner, low man to the wing",
-  "duration": 7.413,
+  "duration": 7.002,
   "marks": {
    "start": 0.0,
    "drive": 0.8,
    "lowman": 1.05,
    "kick": 2.83,
-   "kick_c": 4.264,
-   "swing": 5.364,
-   "swing_c": 6.113,
-   "covered": 6.113,
-   "end": 7.413
+   "kick_c": 3.853,
+   "swing": 4.953,
+   "swing_c": 5.702,
+   "covered": 5.702,
+   "end": 7.002
   },
   "calls": [
    {
@@ -99,7 +99,7 @@
     "text": "BALL!"
    },
    {
-    "t": 2.53,
+    "t": 2.119,
     "player": "X4",
     "text": "X-OUT!"
    }
@@ -107,18 +107,18 @@
  },
  "e2al9-xout-wrong": {
   "title": "E2AL-009 X-out mistake: both defenders take the corner",
-  "duration": 8.783,
+  "duration": 8.372,
   "marks": {
    "start": 0.0,
    "drive": 0.8,
    "lowman": 1.05,
    "kick": 2.83,
-   "kick_c": 4.264,
-   "swing": 5.264,
-   "swing_c": 6.013,
-   "shot": 6.513,
-   "shot_in": 7.583,
-   "end": 8.783
+   "kick_c": 3.853,
+   "swing": 4.853,
+   "swing_c": 5.602,
+   "shot": 6.102,
+   "shot_in": 7.172,
+   "end": 8.372
   },
   "calls": [
    {
@@ -189,14 +189,14 @@
  },
  "e2al9-mid-deep": {
   "title": "E2AL-009 low man meets the middle drive, rotation down",
-  "duration": 5.558,
+  "duration": 5.745,
   "marks": {
    "start": 0.0,
    "drive": 0.8,
    "lowman": 1.2,
    "kick": 2.695,
-   "kick_c": 4.058,
-   "end": 5.558
+   "kick_c": 3.795,
+   "end": 5.745
   },
   "calls": [
    {
@@ -213,7 +213,7 @@
  },
  "e2al9-mid-deep2": {
   "title": "E2AL-009 deep middle drive: beats the gap help, low man protects the rim, weak side rotates, closeout and next pass",
-  "duration": 7.393,
+  "duration": 7.166,
   "marks": {
    "start": 0.0,
    "drive": 0.8,
@@ -222,11 +222,11 @@
    "lowman": 1.3,
    "rotate": 1.45,
    "kick": 2.767,
-   "kick_c": 4.094,
-   "swing": 5.244,
-   "swing_c": 5.993,
-   "covered": 5.993,
-   "end": 7.393
+   "kick_c": 3.867,
+   "swing": 5.017,
+   "swing_c": 5.766,
+   "covered": 5.766,
+   "end": 7.166
   },
   "calls": [
    {
@@ -245,7 +245,7 @@
     "text": "GOT BOTTOM!"
    },
    {
-    "t": 3.117,
+    "t": 2.89,
     "player": "X4",
     "text": "GOT WING!"
    }
@@ -277,7 +277,7 @@
   "duration": 5.333,
   "marks": {
    "start": 0.0,
-   "kick": 0.6,
+   "kick": 1.011,
    "kick_c": 2.034,
    "fake": 2.384,
    "swing": 3.284,
@@ -291,7 +291,7 @@
   "duration": 7.531,
   "marks": {
    "start": 0.0,
-   "kick": 0.6,
+   "kick": 1.011,
    "kick_c": 2.034,
    "fake": 2.234,
    "drive": 2.384,
@@ -308,7 +308,7 @@
   "duration": 5.846,
   "marks": {
    "start": 0.0,
-   "cutpass": 1.3,
+   "cutpass": 1.45,
    "cutpass_c": 2.55,
    "layup": 4.246,
    "layup_in": 4.646,
@@ -379,7 +379,7 @@
  },
  "e2al9-pnr-tag": {
   "title": "E2AL-009 pick and roll: drop, the low man tags the roller, weak side sinks",
-  "duration": 6.802,
+  "duration": 7.175,
   "marks": {
    "start": 0.0,
    "screen": 2.05,
@@ -387,7 +387,7 @@
    "tag": 2.55,
    "p_out": 4.3,
    "p_out_c": 5.135,
-   "end": 6.802
+   "end": 7.175
   },
   "calls": []
  },
@@ -436,7 +436,7 @@
  },
  "e2al9-pos2": {
   "title": "E2AL-009 possession 2: baseline drive, low man, X-out",
-  "duration": 9.186,
+  "duration": 8.775,
   "marks": {
    "start": 0.0,
    "entry": 0.9,
@@ -444,11 +444,11 @@
    "drive": 2.473,
    "lowman": 2.723,
    "kick": 4.503,
-   "kick_c": 5.937,
-   "swing": 7.037,
-   "swing_c": 7.786,
-   "covered": 7.786,
-   "end": 9.186
+   "kick_c": 5.526,
+   "swing": 6.626,
+   "swing_c": 7.375,
+   "covered": 7.375,
+   "end": 8.775
   },
   "calls": [
    {
@@ -457,7 +457,7 @@
     "text": "BALL!"
    },
    {
-    "t": 4.203,
+    "t": 3.792,
     "player": "X4",
     "text": "X-OUT!"
    }
