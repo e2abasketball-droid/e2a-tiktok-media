@@ -1,17 +1,17 @@
 import json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../../tools'))
 C='tag:calm, clear coaching tone'; S='tag:slower, confident teaching'; D='tag:clear, decisive'; R='tag:rising energy'
-# E2AL-020 Attacking Defensive Closeouts (offence; complements E2AL-016 defensive closeouts). 13 chapters, no spoken
+# E2AL-020 Attacking Defensive Closeouts (offense; complements E2AL-016 defensive closeouts). 13 chapters, no spoken
 # chapter titles (the chapter cards carry them, silent, in the pauses before each chapter). ONE take < 5,000 characters.
 L=[
 ['tag:calm, confident, clear coaching tone',"Attacking defensive closeouts. The defense is recovering. Your job is to make it pay."],
 # ch1 introduction (1-3)
-[C,"In lesson sixteen, we taught the defender how to close out. Now, the other side of the ball."],
+[C,"We taught the defender how to close out. Now, the other side of the ball."],
 [C,"Every closeout is a defender running to catch up. For a moment, he is out of position."],
 [C,"Read him early, decide fast, and a small advantage becomes a good shot, a drive, or the right pass."],
 # ch2 the closeout advantage (4-7)
 [C,"This is the situation we will use in every example. The point guard drives the gap. The wing defender helps."],
-[C,"The kick-out goes to the wing. Now his defender must run three or four metres to recover."],
+[C,"The kick-out goes to the wing. Now his defender must run three or four meters to recover."],
 [C,"While he runs, he cannot take away the shot and the drive at the same time. That is the advantage."],
 [D,"It only lasts a moment. Wait one second, and the defense is set again."],
 # ch3 reading before receiving (8-11)

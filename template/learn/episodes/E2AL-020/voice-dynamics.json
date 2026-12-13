@@ -3,12 +3,12 @@
  "reference_db": -18.95,
  "voice_in": {
   "I": -24.8,
-  "LRA": 6.0,
+  "LRA": 6.1,
   "TP": -5.6
  },
  "voice_out": {
   "I": -16.2,
-  "LRA": 5.7,
+  "LRA": 5.9,
   "TP": -2.0
  },
  "lines": [
@@ -16,17 +16,17 @@
    "text": "Attacking defensive closeouts. The defense is recovering. Your job is to make it pay.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.37,
+   "level_in_db": -19.33,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.42
+   "level_out_rel_db": -0.39
   },
   {
-   "text": "In lesson sixteen, we taught the defender how to close out. Now, the other side of the ball.",
+   "text": "We taught the defender how to close out. Now, the other side of the ball.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.01,
+   "level_in_db": -19.44,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.08
+   "level_out_rel_db": -0.56
   },
   {
    "text": "Every closeout is a defender running to catch up. For a moment, he is out of position.",
@@ -53,7 +53,7 @@
    "level_out_rel_db": -0.16
   },
   {
-   "text": "The kick-out goes to the wing. Now his defender must run three or four metres to recover.",
+   "text": "The kick-out goes to the wing. Now his defender must run three or four meters to recover.",
    "phase": "B",
    "target_off": 0.0,
    "level_in_db": -18.7,
@@ -114,7 +114,7 @@
    "target_off": 0.0,
    "level_in_db": -18.94,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.01
+   "level_out_rel_db": 0.02
   },
   {
    "text": "The shooter is already set. Catch, rise, shoot, in one motion.",
@@ -202,7 +202,7 @@
    "target_off": 0.0,
    "level_in_db": -18.28,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.74
+   "level_out_rel_db": 0.75
   },
   {
    "text": "Ball up, eyes on the rim. Make it look like a real shot.",
@@ -415,7 +415,7 @@
  ],
  "mix": {
   "I": -14.6,
-  "LRA": 6.6,
+  "LRA": 6.8,
   "TP": -1.5
  }
 }
