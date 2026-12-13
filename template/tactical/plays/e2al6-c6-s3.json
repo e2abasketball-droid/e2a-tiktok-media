@@ -5779,15 +5779,16 @@
    "from": "O4",
    "to": "O1",
    "t0": 1.05,
-   "t1": 2.097,
+   "t1": 2.08,
    "style": "overhead",
    "eyes": 0.35,
-   "arc": 3.0
+   "arc": 3.0,
+   "apexCap": 3.0
   },
   {
    "type": "hold",
    "player": "O1",
-   "from": 2.097,
+   "from": 2.08,
    "to": 4.297
   },
   {
@@ -5795,19 +5796,20 @@
    "from": "O1",
    "to": "O2",
    "t0": 4.297,
-   "t1": 6.129,
+   "t1": 5.542,
    "style": "overhead",
    "eyes": 0.35,
    "arc": 3.6,
    "overTrap": [
     "X1",
     "X2"
-   ]
+   ],
+   "apexCap": 3.6
   },
   {
    "type": "hold",
    "player": "O2",
-   "from": 6.129,
+   "from": 5.542,
    "to": 6.429,
    "pocket": true,
    "secure": true
@@ -6125,13 +6127,13 @@
  "marks": {
   "start": 0.0,
   "inbound": 1.05,
-  "inbound_c": 2.097,
+  "inbound_c": 2.08,
   "trap": 2.847,
-  "catch": 2.097,
+  "catch": 2.08,
   "trap_set": 2.847,
   "broken": 2.697,
   "over": 4.297,
-  "over_c": 6.129,
+  "over_c": 5.542,
   "layup": 13.296,
   "layup_in": 13.696,
   "gather": 12.698,
@@ -6481,7 +6483,7 @@
   "inbound": true,
   "ballReady": 0.0,
   "notes": [
-   "keep_safety: D5 kept 1.0 m deeper than the deepest attacker until 2.70 s"
+   "keep_safety: X5 kept 1.0 m deeper than the deepest attacker until 2.70 s"
   ]
  },
  "dribbleGuard": true

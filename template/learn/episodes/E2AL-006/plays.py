@@ -16,7 +16,8 @@ import json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', '..', 'lib'))
-from playkit import r3  # noqa: E402
+from playkit import r3, PLAYS_DIR  # noqa: E402
+from flightcap import cap_flights  # noqa: E402
 from pressbreak import setup_pb, S, vcut, flash, step_in, ALIGN  # noqa: E402
 
 ALL = {}
@@ -27,7 +28,10 @@ TRAPC = (5.6, 23.3)          # sideline catch that gets trapped (not in the corn
 def reg(p, **meta):
     p.finish(**({'end': meta.pop('end')} if 'end' in meta else {}))
     ALL[p.pid] = {'title': p.title, 'duration': p.END, 'marks': p.marks, **meta}
-    p.write()
+    d = p.write()
+    # V3 (2026-12-13, owner audit S-HIGHPASS / SYS-2): no pass peaks above its authorised height in the v33 render
+    if cap_flights(d, extra_marks=p.marks):
+        json.dump(d, open(os.path.join(PLAYS_DIR, p.pid + '.json'), 'w'), indent=1)
     return p
 
 
@@ -293,6 +297,8 @@ def c7_reverse(pid='e2al6-c7-reverse', title='E2AL-006 ball reversal: back to th
     c2 = p.pass_('O1', 'O4', t2, 'chest', mark='back')
     p.press(t2, 'BACK', 1, over={'X3': (2.0, 23.9), 'X1': (-1.7, 22.6), 'X2': (5.6, 19.9), 'X4': (0.2, 19.6), 'X5': (0.0, 9.5)},
             kinds={'X3': 'run'}, react={'X1': 0.9})
+    if passive:   # V3: the earlier (apex-capped) catch moved the 1.5 s windows: D5 keeps shading while the ball is held
+        p.move('X5', r3(c2 + 0.4), [(-0.5, 9.8)], 'shuffle', tag='shade')
     t3 = r3(c2 + (1.0 if not passive else 1.3))
     c3 = p.pass_('O4', 'O2', t3, 'chest', mark='across')
     p.mark('eight_start', c)
@@ -313,6 +319,7 @@ def c7_reverse(pid='e2al6-c7-reverse', title='E2AL-006 ball reversal: back to th
         p.move('O4', c3, [(0.4, 25.4)], 'adjust')
         c4 = p.pass_('O2', 'O4', t4, 'chest', mark='back2')
         p.press(t4, 'BACK', -1, over={'X1': (-0.2, 23.0), 'X3': (-2.8, 22.6), 'X2': (2.8, 22.0), 'X4': (0.2, 19.6), 'X5': (0.0, 9.6)})
+        p.move('X3', r3(c4 + 0.45), [(-2.4, 22.9)], 'shuffle', tag='closer')   # V3: active while the ball is held
         t5 = r3(c4 + 1.5)
         c5 = p.pass_('O4', 'O1', t5, 'chest', mark='side3')
         p.press(t5, 'CORNER', 1, over={'X2': (4.4, 20.0), 'X1': (2.6, 23.2), 'X3': (1.5, 20.0), 'X4': (3.6, 17.2), 'X5': (1.8, 9.8)})
