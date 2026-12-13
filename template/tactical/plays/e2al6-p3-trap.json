@@ -1,6 +1,6 @@
 {
  "id": "e2al6-p3-trap",
- "title": "E2AL-006 possession 3: escape the completed trap, then half-court offence",
+ "title": "E2AL-006 possession 3: escape the completed trap, then half-court offense",
  "duration": 11.627,
  "concept": "e2a-learn-pressbreak",
  "source": "E2A Learn original teaching play (learn/lib/fullcourt.py on playkit.py); FIBA full court.",
@@ -9116,16 +9116,16 @@
    "from": "O3",
    "to": "O1",
    "t0": 5.697,
-   "t1": 6.839,
+   "t1": 6.577,
    "style": "chest",
    "eyes": 0.35,
    "ballistic": true,
-   "apexCap": 3.0
+   "apexCap": 2.35
   },
   {
    "type": "hold",
    "player": "O1",
-   "from": 6.839,
+   "from": 6.577,
    "to": 7.414
   },
   {
@@ -9481,7 +9481,7 @@
   "to_middle": 4.197,
   "to_middle_c": 4.697,
   "ahead": 5.697,
-  "ahead_c": 6.839,
+  "ahead_c": 6.577,
   "slow": 7.414,
   "halfcourt": 9.214,
   "end": 11.627

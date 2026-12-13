@@ -25,7 +25,7 @@ export type LearnItem = Timed &
     | {type: 'chapter'; n: number; total: number; title: string; sub?: string}
     | {type: 'tag'; n: number; title: string}
     | {type: 'point'; heading: string; items: Pt[]; side?: 'right' | 'left'}
-    | {type: 'caption'; text: string; tone?: 'gold' | 'white' | 'red'; sub?: string; /** opt-in (2026-12-13, E2AL-006 V3 contrast): sub-line text colour (the bar keeps the tone colour) */ subColor?: string}
+    | {type: 'caption'; text: string; tone?: 'gold' | 'white' | 'red'; sub?: string}
     | {type: 'badge'; text: string; tone?: 'gold' | 'white' | 'red'}
     /** Common Mistakes verdict (9 Dec, owner review of E2AL-002): a 2-3 word stamp when a mistake or its correct version
      *  starts ("MISTAKE #3", "THE RIGHT WAY"); big at the top for `hold` s, then it settles into the top-right badge
@@ -155,12 +155,12 @@ const Caption: React.FC<{s: Extract<LearnItem, {type: 'caption'}>; age: number; 
   const o = fade(age, dur, 0.3, 0.3);
   const c = toneCol(s.tone);
   return (
-    <div style={{position: 'absolute', left: 0, right: 0, bottom: 92, display: 'flex', justifyContent: 'center', opacity: o, transform: `translateY(${(1 - easeOut(age / 0.35)) * 16}px)`}}>
+    <div style={{position: 'absolute', left: 0, right: 0, bottom: 112, display: 'flex', justifyContent: 'center', opacity: o, transform: `translateY(${(1 - easeOut(age / 0.35)) * 16}px)`}}>
       <div style={{display: 'flex', alignItems: 'stretch', boxShadow: '0 8px 30px rgba(0,0,0,0.35)'}}>
         <div style={{width: 8, background: c}} />
         <div style={{background: `rgba(${NAVY_RGB},0.9)`, padding: '16px 30px 14px'}}>
           <div style={{font: `400 46px/1 ${ANTON}`, color: WHITE, letterSpacing: 2}}>{s.text}</div>
-          {s.sub && <div style={{font: `600 22px ${INTER}`, color: s.subColor ?? c, letterSpacing: 4, marginTop: 8, textTransform: 'uppercase'}}>{s.sub}</div>}
+          {s.sub && <div style={{font: `700 22px ${INTER}`, color: c, letterSpacing: 4, marginTop: 8, textTransform: 'uppercase'}}>{s.sub}</div>}
         </div>
       </div>
     </div>

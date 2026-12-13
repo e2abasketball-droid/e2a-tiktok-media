@@ -46,7 +46,10 @@ def main(wf, out, maxd=None):
     with open(out, 'w') as f:
         for k, (a, b, t) in enumerate(cues, 1):
             nxt = cues[k][0] - 0.04 if k < len(cues) else b + 0.6
-            f.write(f'{k}\n{ts(a)} --> {ts(max(b, min(b + 0.3, nxt)))}\n{wrap(t)}\n\n')
+            e = max(b, min(b + 0.3, nxt))
+            if maxd is not None:   # SYS-6: a cue lasts >= 1.0 s when the next one leaves room
+                e = max(e, min(a + 1.0, nxt))
+            f.write(f'{k}\n{ts(a)} --> {ts(e)}\n{wrap(t)}\n\n')
     print(len(cues), 'cues')
 
 

@@ -94,7 +94,7 @@
   }
  },
  "e2al6-c5-r3": {
-  "title": "E2AL-006 middle read 3: the defence collapses, reverse the ball",
+  "title": "E2AL-006 middle read 3: the defense collapses, reverse the ball",
   "duration": 10.24,
   "marks": {
    "start": 0.0,
@@ -192,7 +192,7 @@
    "back": 4.221,
    "back_c": 4.907,
    "across": 5.907,
-   "across_c": 6.942,
+   "across_c": 6.787,
    "eight_start": 2.958,
    "attack": 7.192,
    "ahead": 10.033,
@@ -212,7 +212,7 @@
    "back": 4.221,
    "back_c": 4.907,
    "across": 6.207,
-   "across_c": 7.242,
+   "across_c": 7.087,
    "eight_start": 2.958,
    "back2": 8.742,
    "back2_c": 9.512,
@@ -305,19 +305,19 @@
    "back": 4.221,
    "back_c": 4.907,
    "across": 5.907,
-   "across_c": 6.942,
+   "across_c": 6.787,
    "attack": 7.192,
    "three_two": 10.471,
    "three_two_c": 11.111,
    "extra": 12.94,
-   "extra_c": 13.969,
+   "extra_c": 13.82,
    "shot": 14.419,
    "shot_in": 15.489,
    "end": 16.689
   }
  },
  "e2al6-p3-trap": {
-  "title": "E2AL-006 possession 3: escape the completed trap, then half-court offence",
+  "title": "E2AL-006 possession 3: escape the completed trap, then half-court offense",
   "duration": 11.627,
   "marks": {
    "start": 0.0,
@@ -327,7 +327,7 @@
    "to_middle": 4.197,
    "to_middle_c": 4.697,
    "ahead": 5.697,
-   "ahead_c": 6.839,
+   "ahead_c": 6.577,
    "slow": 7.414,
    "halfcourt": 9.214,
    "end": 11.627

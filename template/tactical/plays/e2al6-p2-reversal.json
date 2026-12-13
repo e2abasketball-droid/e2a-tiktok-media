@@ -7092,15 +7092,16 @@
    "from": "O4",
    "to": "O2",
    "t0": 5.907,
-   "t1": 6.942,
+   "t1": 6.787,
    "style": "chest",
    "eyes": 0.35,
-   "ballistic": true
+   "ballistic": true,
+   "apexCap": 2.35
   },
   {
    "type": "hold",
    "player": "O2",
-   "from": 6.942,
+   "from": 6.787,
    "to": 7.192
   },
   {
@@ -7151,15 +7152,16 @@
    "from": "O3",
    "to": "O5",
    "t0": 12.94,
-   "t1": 13.969,
+   "t1": 13.82,
    "style": "chest",
    "eyes": 0.35,
-   "ballistic": true
+   "ballistic": true,
+   "apexCap": 2.35
   },
   {
    "type": "hold",
    "player": "O5",
-   "from": 13.969,
+   "from": 13.82,
    "to": 14.419
   },
   {
@@ -7563,12 +7565,12 @@
   "back": 4.221,
   "back_c": 4.907,
   "across": 5.907,
-  "across_c": 6.942,
+  "across_c": 6.787,
   "attack": 7.192,
   "three_two": 10.471,
   "three_two_c": 11.111,
   "extra": 12.94,
-  "extra_c": 13.969,
+  "extra_c": 13.82,
   "shot": 14.419,
   "shot_in": 15.489,
   "end": 16.689

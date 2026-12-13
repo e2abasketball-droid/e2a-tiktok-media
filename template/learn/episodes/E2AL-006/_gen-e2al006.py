@@ -18,8 +18,6 @@ from fcedit import (Edit, CAMS, GOLD, WHITE, RED, OFF, DEF, r3, norm, key, push,
                     space, ftext, cov, pin, lane, trap_area, job_pins)
 from pressbreak import triangle  # noqa: E402
 
-RED_TXT = '#FF7A6E'   # V3 (S-CONTRAST / SYS-5): red TEXT on navy >= 4.5:1 (6.6:1); #E5483A stays for bars, rings, areas
-
 IDX = json.load(open(os.path.join(D, 'plays-index.json')))
 PL = {k.replace('e2al6-', ''): json.load(open(os.path.join(T, 'tactical', 'plays', f'{k}.json'))) for k in IDX}
 M = {k: p['marks'] for k, p in PL.items()}
@@ -130,7 +128,7 @@ def build(words, voice, music=None):
          std(t0, t1) + [cov('O1', 'O3', S(6), t1, GOLD), cov('O2', 'O3', S(6), t1, GOLD), cov('O4', 'O1', S(6) + 0.2, t1, GOLD), cov('O4', 'O2', S(6) + 0.2, t1, GOLD),
                         cov('O3', 'O5', S(6) + 0.4, t1, GOLD), ftext('4-5 M', 2.4, 20.2, S(6) + 0.3, t1, 0.8, GOLD),
                         ring('X2', W(6, 'guard') - 0.1, t1, WHITE), ring('X3', W(6, 'guard') - 0.1, t1, WHITE)])
-    item('caption', S(6), W(6, 'press') - 0.1, text='4-5 METRES APART', sub='no defender can guard two players')
+    item('caption', S(6), W(6, 'press') - 0.1, text='4-5 METERS APART', sub='no defender can guard two players')
     item('caption', W(6, 'press'), t1, text='THE PRESS MUST STRETCH TO HALF COURT')
     t0 = cut['c2c']
     cut['c2d'] = r3(S(8) - 0.2)
@@ -160,7 +158,7 @@ def build(words, voice, music=None):
          std(t0, t1) + [route('O1', 0.15, m['catch'], W(10, 'Vcut') - 0.3, t1)] + passes('c3-vcut', 0, 99, t0, t1, GOLD),
          [pin('O1', 'V-CUT', W(10, 'Vcut'), t1, 'gold')])
     item('caption', S(10), W(10, 'direction') - 0.1, text='CHANGE SPEED · CHANGE DIRECTION')
-    item('name', W(10, 'direction') - 0.1, t1, text='V-CUT', kicker='GET OPEN')   # V3 S-READ: 0.68 s -> 1.5 s, no sub
+    item('name', W(10, 'direction') - 0.1, t1 + 0.05, text='V-CUT', kicker='GET OPEN')   # V3 S-READ: 0.68 s -> 1.5 s, no sub
     t0 = cut['c3b']
     cut['c3c'] = r3(gL - 0.3)
     t1 = cut['c3c']
@@ -168,7 +166,7 @@ def build(words, voice, music=None):
     clip('03-backdoor', t0, t1, 'c3-backdoor', [(t0, 0.6), (t1, m['catch'] + 0.3)], [key(t0, C['RIGHT']), key(t1, C['MIDLANE'])],
          std(t0, t1) + [route('O1', 0.95, m['catch'], t0, t1), ring('X2', t0, t1, RED, 1.0)] + passes('c3-backdoor', 0, 99, t0, t1, GOLD),
          [pin('X2', 'OVERPLAYS', t0 + 0.1, t1, 'red'), pin('O1', 'BACKDOOR', gB + 0.4, t1, 'gold')])
-    item('name', t0 + 0.1, t1, text='BACKDOOR', sub='Against the overplay', kicker='GET OPEN')
+    item('name', t0 + 0.1, t1, text='BACKDOOR', sub='Against the overplay')   # SYS-7: no kicker
     t0 = cut['c3c']
     cut['c3d'] = r3(S(12) - 0.2)
     t1 = cut['c3d']
@@ -192,7 +190,7 @@ def build(words, voice, music=None):
          std(t0, t1) + [trap_area('corner_r', t0, t1, RED), ring('O1', t0 + 0.2, t1, RED, 1.0, True)] + passes('c1-wants', 0, 99, t0, t1, RED),
          [pin('O1', 'CORNER CATCH', t0 + 0.3, t1, 'red')])
     item('badge', S(12), t1, text='INCORRECT', tone='red')
-    item('caption', S(12), t1, text='NO CORNER CATCH', sub='the perfect trap', tone='red', subColor=RED_TXT)
+    item('caption', S(12), t1, text='NO CORNER CATCH', sub='the perfect trap', tone='red')
     t0 = cut['c3e']
     cut['ch4'] = r3(S(13) - 0.6)
     t1 = cut['ch4']
@@ -283,7 +281,7 @@ def build(words, voice, music=None):
                                                               {'type': 'deny', 'player': 'O1', 'toward': [-7.4, 27.4], 'color': RED, 'from': W(23, 'No'), 'to': W(23, 'Pivot') - 0.1}],
          [pin('O1', 'BALANCED · BALL HIGH', W(23, 'Stay'), W(23, 'No') - 0.1, 'gold'), pin('O1', 'NO DRIBBLE TO THE CORNER', W(23, 'No'), W(23, 'Pivot') - 0.1, 'red'),
           pin('O1', 'PIVOT TO SEE', W(23, 'Pivot'), gCl - 0.1, 'gold'), pin('O1', 'CLOSELY GUARDED · 5 S', gCl, t1, 'white')], maxv=0.7)
-    item('caption', S(23), W(23, 'Stay') - 0.1, text='THE TRAP ARRIVES', tone='red')
+    item('caption', S(23), W(23, 'Stay') + 0.15, text='THE TRAP ARRIVES', tone='red')   # SYS-7
     item('point', W(23, 'Stay'), gCl - 0.1, side='left', heading='In the trap', items=[
         {'text': 'Balanced', 'at': r3(W(23, 'Stay'))}, {'text': 'Ball protected · head up', 'at': r3(W(23, 'ball'))},
         {'text': 'No dribble toward the corner', 'at': r3(W(23, 'No')), 'tone': 'red'}, {'text': 'Pivot to see', 'at': r3(W(23, 'Pivot'))},
@@ -355,7 +353,7 @@ def build(words, voice, music=None):
         g = p2g(mp['eight_start'] + s_ - 1)
         if g < t1 - 0.2:
             item('badge', g, min(t1, p2g(mp['eight_start'] + s_)), text=f'8-SECOND COUNT · {s_}', tone='red' if s_ >= 6 else 'gold')
-    item('caption', t0b + 0.05, t1, text='PASSING WITHOUT PURPOSE BURNS THE 8 SECONDS', sub='counted from the inbound touch (FIBA Art. 28)', tone='red', subColor=RED_TXT)
+    item('caption', t0b + 0.05, t1, text='PASSING WITHOUT PURPOSE BURNS THE 8 SECONDS', sub='counted from the inbound touch (FIBA Art. 28)', tone='red')
 
     # =========================================================================================== CH8 PASS OR DRIBBLE
     t0 = cut['ch8']
@@ -486,7 +484,7 @@ def build(words, voice, music=None):
             # V3 (V-BALLFRAME 06:04.9): the reversal to the inbounder left the frame for ~1 s -> 8 % wider, target 0.8 m toward it
             bk = {**push(C['BACK'], 1.08), 'target': [C['BACK']['target'][0], r3(C['BACK']['target'][1] + 0.8), C['BACK']['target'][2]]}
             # ... and the camera no longer runs ahead of the attack dribble (ball still at y 23.5 when FRONT arrived): HALF 2 m
-            # back toward it, FRONT once the ball is past the centre line (~1.6 s after 'Three')
+            # back toward it, FRONT once the ball is past the center line (~1.6 s after 'Three')
             hf = {**C['HALF'], 'target': [C['HALF']['target'][0], r3(C['HALF']['target'][1] + 2.0), C['HALF']['target'][2]]}
             cams = [key(a2, bk), key(W(kr, 'late') - 0.3, hf), key(W(kr, 'Three') + 1.6, C['FRONT']), key(b2, C['FRONT'])]
             ov = [cov('X1', 'X2', a2 + 0.2, W(kr, 'Back'), RED), ring('X3', W(kr, 'weak') - 0.2, W(kr, 'Three'), RED, 1.0, True),
@@ -506,7 +504,7 @@ def build(words, voice, music=None):
         clip(f'11-p{i + 1}-replay', a2, b2, pl, anc, cams, std(a2, b2) + ov + passes(pl, 0, 99, a2, b2, GOLD), pins, maxv=0.75)
         if pl == 'p2-reversal':
             # V3 V-BALLFRAME: the slow replay (maxv 0.75) reaches the attack dribble later than the words, so the FRONT key
-            # is placed where the REPLAY shows the ball past the centre line (play 9.0 s, y 17.5), not on a word
+            # is placed where the REPLAY shows the ball past the center line (play 9.0 s, y 17.5), not on a word
             sh = ed.shots[-1]
             rm = sh['remap']
             loc = next(a_ + (9.0 - p_) / (q_ - p_) * (b_ - a_) for (a_, p_), (b_, q_) in zip(rm, rm[1:]) if p_ <= 9.0 <= q_)
@@ -530,8 +528,8 @@ def build(words, voice, music=None):
     cut['outro'] = r3(W(59, 'E2A') - 0.4)
     t0, t1 = cut['c12b'], cut['outro']
     clip('12-read', t0, t1, 'p2-reversal', [(t0, 3.0), (t1, 8.0)], [key(t0, C['FULL']), key(t1, push(C['FULL'], 0.97), 'linear')], std(t0, t1), maxv=0.8)
-    item('caption', S(59), W(59, 'Read') - 0.1, text="DON'T MEMORISE A PRESS BREAK", tone='white')
-    item('caption', W(59, 'Read'), t1, text='READ THE PRESSURE · DECIDE')
+    item('caption', S(59), W(59, 'Read') - 0.1, text="DON'T MEMORIZE A PRESS BREAK", tone='white')
+    item('caption', W(59, 'Read'), t1 + 0.1, text='READ THE PRESSURE · DECIDE')   # SYS-7
     clip('13-end', t1, END, 'p2-reversal', [(t1, 8.0), (END, 8.0001)], [key(t1, C['FULL']), key(END, C['FULL'])])
     item('outro', t1, END, line1='E2A LEARN', line2='MORE THAN A GAME')
 

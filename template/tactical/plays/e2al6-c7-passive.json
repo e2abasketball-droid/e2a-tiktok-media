@@ -6562,15 +6562,16 @@
    "from": "O4",
    "to": "O2",
    "t0": 6.207,
-   "t1": 7.242,
+   "t1": 7.087,
    "style": "chest",
    "eyes": 0.35,
-   "ballistic": true
+   "ballistic": true,
+   "apexCap": 2.35
   },
   {
    "type": "hold",
    "player": "O2",
-   "from": 7.242,
+   "from": 7.087,
    "to": 8.742
   },
   {
@@ -7040,7 +7041,7 @@
   "back": 4.221,
   "back_c": 4.907,
   "across": 6.207,
-  "across_c": 7.242,
+  "across_c": 7.087,
   "eight_start": 2.958,
   "back2": 8.742,
   "back2_c": 9.512,
