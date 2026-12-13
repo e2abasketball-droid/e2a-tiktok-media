@@ -25,6 +25,13 @@ def wrap(text, n=42):
     return best[1]
 
 
+def fits(text, n=42):
+    return all(len(l) <= n for l in wrap(text, n).split('\n'))
+
+
+MAXD, MIND = 7.0, 1.0      # SYS-6: cue duration limits (s)
+
+
 def main(wf, out):
     W = json.load(open(wf))
     cues, cur = [], []
@@ -33,7 +40,9 @@ def main(wf, out):
         txt = ' '.join(x['text'] for x in cur)
         nxt = W[i + 1] if i + 1 < len(W) else None
         end_sent = w['text'].endswith(('.', '?', '!', ':'))
-        too_long = nxt is not None and len(txt) + 1 + len(nxt['text']) > MAXC
+        # SYS-6 (2026-12-13): a cue must still wrap into 2 lines of <= 42 characters and last <= 7.0 s with the next word
+        too_long = nxt is not None and (len(txt) + 1 + len(nxt['text']) > MAXC or not fits(txt + ' ' + nxt['text'])
+                                        or nxt['end'] - cur[0]['start'] > MAXD)
         new_line = nxt is not None and nxt.get('line') != w.get('line')
         if nxt is None or end_sent and len(txt) > 28 or too_long or new_line or (w['text'].endswith(',') and len(txt) > 60):
             cues.append((cur[0]['start'], w['end'], txt))
@@ -41,7 +50,9 @@ def main(wf, out):
     with open(out, 'w') as f:
         for k, (a, b, t) in enumerate(cues, 1):
             nxt = cues[k][0] - 0.04 if k < len(cues) else b + 0.6
-            f.write(f'{k}\n{ts(a)} --> {ts(max(b, min(b + 0.3, nxt)))}\n{wrap(t)}\n\n')
+            e = max(b, min(b + 0.3, nxt))
+            e = max(e, min(a + MIND, nxt))          # SYS-6: >= 1.0 s when the next cue leaves room
+            f.write(f'{k}\n{ts(a)} --> {ts(min(e, a + MAXD))}\n{wrap(t)}\n\n')
     print(len(cues), 'cues')
 
 

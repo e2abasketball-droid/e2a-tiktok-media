@@ -172,7 +172,7 @@ def blind(pid, title):
 
 
 # =================================================================================================== L-CUT (ch 5)
-LC_AL = A(FIVE_OUT, O2=(2.4, 1.75))
+LC_AL = A(FIVE_OUT, O2=(2.75, 1.75))     # V2 SYS-1: on the block mark, outside the lane line
 
 
 def lcut(pid, title, deny=False):
@@ -180,9 +180,11 @@ def lcut(pid, title, deny=False):
     back), then cuts sharply out to the wing (90 degrees) -> pass. deny=True: X2 jumps over the top to deny at the
     elbow -> plant, back to the rim, bounce pass, layup."""
     p = P(pid=pid, title=title, al=LC_AL, roles={'O2': 'Cutter (block)'})
-    place(p, 'X2', straight_at((2.4, 1.75), TOP))
+    # V2 (SYS-1): the lane lines belong to the restricted area: O2 starts on the block mark and walks up just OUTSIDE the
+    # lane line (|x| >= 2.75), not on it (V1 was 4.9-5.7 s inside)
+    place(p, 'X2', straight_at((2.75, 1.75), TOP))
     place(p, 'X4', (4.75, 2.45))
-    p.walk('O2', 0.5, [(2.45, 3.4), (2.5, 5.2)], tag='walks up the lane line')
+    p.walk('O2', 0.5, [(2.8, 3.4), (2.85, 5.2)], tag='walks up the lane line')
     p.mark('up', 0.5)
     te = p.m['O2'].t
     p.mark('elbow', te)
@@ -260,7 +262,7 @@ def blcut(pid, title, early=False):
     p.mark('cut', 0.25)
     p.follow('X5', 'O5', 0.0, 3.0, stances=[(0.0, 'straight'), (0.45, 'trail'), (1.45, ('help', (-1.85, 2.15))), (2.3, ('help', (-1.0, 2.65)))], lag=0.25)
     p.mark('early', p.m['O5'].t)
-    p.lmove('O5', p.m['O5'].t + 0.4, [(-2.6, 0.9)], 'jog', tag='stuck under the rim')
+    p.lmove('O5', p.m['O5'].t + 0.25, [(-3.05, 0.95)], 'jog', tag='stuck, back out to the short corner')   # V2 SYS-1: out of the lane
     t = r3(end + 0.05)
     # V2 (C-015-1, three seconds): the drive is dead, but O1 keeps his dribble and dribbles back out to the right wing
     # (|x| >= 2.6) instead of standing in the lane; X1 goes with him
@@ -392,11 +394,14 @@ def pen_mid(pid, title, variant='drift'):
         p.lmove('X5', t_go + 0.6, [(-1.6, 2.45)], 'adjust', tag='holds the big')
         p.lmove('X3', t_go + 0.7, [(-2.6, 5.7)], 'shuffle', tag='sinks')
         rel = r3(max(end + 0.05, p.m['O2'].t - 0.2))
+        # V2 (SYS-1): the help has stopped the drive: O1 keeps his dribble and slides back up toward the elbow while he waits
+        # for the kick-out window (passes off a short gather at the same release time as V1), then steps out to the wing
+        p.dribble('O1', r3(end + 0.25), r3(rel - 0.3), [(2.5, 5.8)], 'jog')
         c = p.pass_('O1', 'O2', rel, style='chest', mark='p_kick')
         p.closeout('X2', r3(rel + 0.2), front(p.pos('O2', c), 1.6))     # V2: reacts on the release (was c - 0.15)
         # V2 (C-015-1, three seconds): the passer does not stay in the lane after the kick-out: he steps out on the
         # release and refills the right wing that O2 emptied (|x| >= 2.6); X1 sinks toward him
-        p.lmove('O1', r3(rel + 0.06), [(2.75, 4.9), (4.45, 6.55)], 'run', tag='steps out, refills the wing')
+        p.lmove('O1', r3(rel + 0.06), [(2.9, 6.0), (4.45, 6.6)], 'run', tag='steps out, refills the wing')
         p.mark('o1_out', r3(rel + 0.06))
         p.lmove('X1', r3(c + 0.05), [(2.15, 5.25)], 'shuffle', tag='sinks into the gap, stays in help')
         p.shot('O2', r3(c + 0.5), three=True)

@@ -296,7 +296,7 @@ def build(words, voice, music=None):
     t0, t1 = seg(14)
     clip('04-step', t0, t1, 'bd', [(t0, 0.3), (W(14, 'step'), 0.5), (t1, mb['plant'])], same(CAM_R, t0, t1),
          markers(t0, t1) + [proute('O2', 0.5, mb['plant'], 0.4, mb['plant']), ring('X2', W(14, 'commits') - 0.2, t1, RED, 1.0, True)])
-    item('caption', S(14), W(14, 'Take') - 0.1, text='HE JUMPS INTO THE PASSING LANE', tone='white')
+    item('caption', S(14), W(14, 'Take') - 0.1, text='HE JUMPS INTO THE LANE', tone='white')
     item('caption', W(14, 'Take'), t1, text='A STEP UP · SO HE COMMITS')
     t0, t1 = seg(15)
     clip('04-cut', t0, t1, 'bd', [(t0, mb['plant'] - 0.05), (t1, mb['p_bd'] + 0.25)], [key(t0, push(CAM_R, 0.95)), key(t1, push(CAM_R, 0.92), 'linear')],
@@ -369,7 +369,7 @@ def build(words, voice, music=None):
     t0, t1 = seg(29)
     clip('07-arrive', t0, t1, 'blcut', [(t0, mc['p_cut'] - 0.1), (t1 - 0.2, DUR['blcut'])], same(CAM_BL, t0, t1),
          markers(t0, t1) + passes('blcut', 0, 99, t0, t1) + [ring('O1', S(29), W(29, 'Too'), GOLD, 0.9)])
-    item('caption', S(29), W(29, 'Too') - 0.1, text='ARRIVE WHEN THE DRIVER CAN SEE YOU')
+    item('caption', S(29), W(29, 'Too') - 0.1, text='ARRIVE IN THE DRIVER\'S VIEW')
     item('caption', W(29, 'Too'), t1, text='TOO EARLY → THE HELP IS STILL THERE', tone='white')
 
     # =========================================================================================== 08 RELOCATION
@@ -530,6 +530,16 @@ def build(words, voice, music=None):
     chapters = [{'n': 0, 'title': 'Intro', 'start': 0.0}] + [{'n': n, 'title': CHAPTERS[n - 1], 'start': r3(chs[n - 1])} for n in range(2, 13)]
     meta = {'duration': END, 'cuts': {k: r3(v) for k, v in cut.items()}, 'chapters': chapters, 'speeds': SPEEDS,
             'cams': {'MAIN': CAM_MAIN, 'PANEL': CAM_PANEL, 'R': CAM_R, 'BL': CAM_BL, 'SUM': CAM_SUM}}
+    # SYS-7 (V2, 2026-12-13): reading time. A caption / point stays up at least words / 3.3 + 0.6 s: its 'to' is extended
+    # up to the next item of the same type ('from' = voice anchor never moves); anything still short fails the build
+    for typ in ('caption', 'point'):
+        its = sorted([x for x in learn if x['type'] == typ], key=lambda x: x['from'])
+        for i, x in enumerate(its):
+            need = len((x.get('text', '') + ' ' + x.get('sub', '')).split()) / 3.3 + 0.6
+            if x['to'] - x['from'] < need:
+                nxt = its[i + 1]['from'] - 0.05 if i + 1 < len(its) else END
+                x['to'] = r3(min(x['from'] + need, max(x['to'], nxt)))
+            assert x['to'] - x['from'] >= need - 0.02, ('SYS-7 reading time', typ, x['from'], x.get('text'))
     return {'episode': ep, 'learn': learn}, meta
 
 
