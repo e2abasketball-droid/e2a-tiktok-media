@@ -1,79 +1,72 @@
 #!/usr/bin/env python3
-"""FIBA Art. 26 three-second audit for a full-court play JSON (coach frame: attacked basket at y=0).
+"""3-second rule audit (FIBA) on learn play JSONs (coach frame: x sideways, y up from the baseline, rim (0, 1.575)).
 
-Counts, per offensive player, the continuous time inside the restricted area (|x| <= 2.45, y <= 5.8) while the
-offence controls a live ball in its frontcourt (ball y < 14). The clock stops when that player gets the ball (the
-'penetrating to score' exception only covers a dwell already under 3 s), so any dwell > 3.0 s fails.
+An attacker may not stay > 3.0 s in the restricted area (the painted lane, 4.90 x 5.80 m) while his team controls the
+ball in the frontcourt. The count stops when a shot or layup starts (shot in the air / act of shooting) and resets every
+time the player leaves the lane. A foot counts as in the lane: body centre within the lane + FOOT m.
+E2A target (owner audit 13 Dec): every streak <= 2.8 s; > 3.0 s is a FAIL.
 
-  python3 learn/tools/three_sec_audit.py tactical/plays/e2al19-c11-game.json [...]   (exit 1 on any FAIL)
+  python3 learn/tools/three_sec_audit.py 'tactical/plays/e2al9-*.json' [--json out.json]
 """
-import json, sys, bisect
+import glob, json, sys
 
-HALF_W, DEPTH, CENTRE, LIMIT = 2.45, 5.8, 14.0, 3.0
+HALF_W, DEPTH, FOOT = 2.45, 5.80, 0.15
+TARGET, LIMIT = 2.8, 3.0
 
 
-def track_fn(tr):
-    ts = [p[0] for p in tr]
+def in_lane(x, y):
+    return abs(x) <= HALF_W + FOOT and y <= DEPTH + FOOT
 
-    def f(t):
-        i = bisect.bisect_right(ts, t) - 1
-        if i < 0:
-            return tr[0][1], tr[0][2]
-        if i >= len(tr) - 1:
-            return tr[-1][1], tr[-1][2]
-        a, b = tr[i], tr[i + 1]
-        u = (t - a[0]) / max(1e-9, b[0] - a[0])
-        return a[1] + u * (b[1] - a[1]), a[2] + u * (b[2] - a[2])
-    return f
+
+def control_end(d):
+    """time the offense stops 'controlling' the ball: first shot / layup"""
+    ts = [e.get('t0', e.get('from', 1e9)) for e in d['ball'] if e['type'] in ('shot', 'layup', 'dunk')]
+    return min(ts) if ts else d['duration']
 
 
 def audit(path):
     d = json.load(open(path))
-    pos = {k: track_fn(v) for k, v in d['tracks'].items()}
-    ball = d['ball']
-
-    def ball_at(t):
-        for e in ball:
-            if e['type'] == 'hold' and e['from'] <= t <= e['to']:
-                return e['player'], pos[e['player']](t)
-            if e['type'] in ('pass', 'steal') and e['t0'] <= t <= e['t1']:
-                a, b = pos[e['from']](e['t0']), pos[e['to']](e['t1'])
-                u = (t - e['t0']) / max(1e-9, e['t1'] - e['t0'])
-                return None, (a[0] + u * (b[0] - a[0]), a[1] + u * (b[1] - a[1]))
-        return None, None
-
-    dt, T = 0.02, d['duration']
-    shots = [e.get('player') for e in ball if e['type'] in ('shot', 'layup')]
+    end = control_end(d)
     out = []
-    for pid in pos:
-        if not pid.startswith('O'):
+    for p in d['players']:
+        if p['team'] != 'O':
             continue
-        run, start, worst = 0.0, None, (0.0, None, None)
-        t = 0.0
-        while t <= T + 1e-9:
-            x, y = pos[pid](t)
-            holder, bp = ball_at(t)
-            live_fc = bp is not None and bp[1] < CENTRE
-            inside = abs(x) <= HALF_W and y <= DEPTH
-            if inside and live_fc and holder != pid:
-                if run == 0.0:
-                    start = t
-                run += dt
-            else:
-                if run > 0:
-                    if run > worst[0]:
-                        worst = (run, start, t)
-                run = 0.0
-            t += dt
-        if run > worst[0]:
-            worst = (run, start, T)
-        out.append((pid, worst))
-    bad = [(p, w) for p, w in out if w[0] > LIMIT]
-    rep = ', '.join(f'{p} {w[0]:.2f}s@{(w[1] or 0):.2f}' for p, w in sorted(out, key=lambda o: -o[1][0])[:2])
-    print(f"{'FAIL' if bad else 'PASS'} {d['id']}: worst {rep}")
-    return not bad
+        tr = d['tracks'][p['id']]
+        start = None
+        best = (0.0, None, None)
+        for t, x, y in tr:
+            inside = in_lane(x, y) and t <= end
+            if inside and start is None:
+                start = t
+            if (not inside) and start is not None:
+                if t - start > best[0]:
+                    best = (round(t - start, 2), start, t)
+                start = None
+        if start is not None:
+            t = min(tr[-1][0], end)
+            if t - start > best[0]:
+                best = (round(t - start, 2), start, t)
+        if best[0] > 0:
+            out.append({'player': p['id'], 'dwell': best[0], 'from': best[1], 'to': best[2]})
+    return d['id'], out
+
+
+def main():
+    paths = sorted(glob.glob(sys.argv[1]))
+    rep, bad = {}, 0
+    for f in paths:
+        pid, rows = audit(f)
+        rep[pid] = rows
+        for r in rows:
+            flag = 'FAIL' if r['dwell'] > LIMIT else ('warn' if r['dwell'] > TARGET else '')
+            if flag:
+                print(f"{flag:4} {pid:24} {r['player']} {r['dwell']:.2f}s  {r['from']:.2f}-{r['to']:.2f}")
+            bad += r['dwell'] > LIMIT
+    print(f'{len(paths)} plays, {bad} streaks > {LIMIT} s')
+    if '--json' in sys.argv:
+        json.dump({'limit': LIMIT, 'target': TARGET, 'plays': rep}, open(sys.argv[sys.argv.index('--json') + 1], 'w'), indent=1)
+    sys.exit(1 if bad else 0)
 
 
 if __name__ == '__main__':
-    ok = all([audit(p) for p in sys.argv[1:]])
-    sys.exit(0 if ok else 1)
+    main()

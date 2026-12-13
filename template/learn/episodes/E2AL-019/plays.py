@@ -423,13 +423,14 @@ def c11_game():
     p.switch('X1', 'O2', rel + 0.15)
     p.mode('X2', 'man', ta + 0.1, man='O1', deny=0)
     p.move('O3', 0.8, [(-3.0, 16.0), (-3.4, 8.0), (-3.0, 6.2)], 'run', tag='fills the lane')   # V2: waits WIDE, outside the lane (3 s)
-    p.move('O5', 1.4, [(2.6, 5.4)], 'jog')
+    p.move('O5', 1.4, [(3.0, 5.4)], 'jog')                            # V2 SYS-1: short corner OUTSIDE the lane + foot margin
     d = drib(p, 'O2', c2 + 0.3, c2 + 1.9, [(1.0, 8.6), (0.6, 6.3)], 'run')
     p.lag('X1', rel + 0.15, d, 0.9)                                              # the switch is late: he trails
     p.claim(type='advantage', t=r3(c2 + 0.5), off=3, **{'def': 2})
     p.spot('X5', d - 1.0, (0.55, 5.0), vmax=5.5)                                 # D5 commits to the ball
     p.mode('X5', 'onball', d - 0.1, man='O2')
     p.move('O3', r3(d - 0.55), [(-1.6, 3.2)], 'cut', tag='cuts to score')      # V2: enters the lane only to receive + score
+    p.lag('X3', r3(d - 0.55), r3(d + 1.2), 0.8)                                  # V2: X3 reacts late to the cut (trails, off the pass line)
     c3 = p.pass_('O2', 'O3', d + 0.02, style='chest', mark='extra')
     p.layup('O3', c3)
     return reg(p)

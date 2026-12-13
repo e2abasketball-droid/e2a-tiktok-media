@@ -23,7 +23,7 @@ RIM_ATT = (0.0, 1.575)          # the basket the offense attacks (and the defens
 RIM_FAR = (0.0, 26.425)         # the basket the defense attacks (the offense just conceded there)
 FT_FAR = 22.2                   # free-throw line of the far (backcourt) half
 THROW_IN_LINE = 8.325           # FIBA throw-in line, frontcourt (from the attacked endline)
-LOB_ZCAP, LOB_ZMEAN = 4.5, 1.75 # SYS-2: highest allowed pass apex (m) / assumed mean release-catch height for the cap
+LOB_ZCAP, LOB_ZMEAN = 4.0, 1.75 # SYS-2: highest allowed pass apex (m) / assumed mean release-catch height for the cap
 
 # full-court reference spots (coach frame). *_BC = offense backcourt, *_FC = frontcourt
 SPOTS_FC = {

@@ -71,7 +71,7 @@ C_INB = fc_cam((-3.0, 7.0, 19.0, 29.2), pitch=48, safe=(0.05, 0.05, 0.14, 0.15))
 C_FULL_P, C_BACK_P, C_ACT_P, C_MID_P = panel(C_FULL), panel(C_BACK), panel(C_ACT), panel(C_MID)
 C_FULL_PW = panel(fc_cam((-7.6, 7.6, -0.3, 31.2)), k=1.16)   # V2 (C-019-3): panel shot that keeps the inbounder (y 28.75+) in frame
 C_ACT_PW = panel(C_ACT, frac=0.5, k=1.45)                    # V2 (S-PANEL): 01-habits players clear of the point panel
-STAMP_TOP = 784                                               # V2 (S-PANEL): ch 12 verdict stamp between the players and the caption
+STAMP_TOP = 772                                               # V2 (S-PANEL): ch 12 verdict stamp between the players and the caption
 C_INTRO = {**C_FULL, 'yaw': 64, 'pitch': 40, 'dist': r3(C_FULL['dist'] * 0.92)}
 C_OUT = {**C_FULL, 'yaw': 112, 'pitch': 46}
 key = lambda at, rig, ease='inOut': {'at': r3(at), 'rig': rig, 'ease': ease}
@@ -401,7 +401,7 @@ def build(words, voice, music=None):
 
     # =========================================================================================== CH9 JUMP SWITCHES
     cut['ch9'] = t0 = chcut(9)
-    chapter(9, t0, 'The run and jump · E2AL-018')
+    chapter(9, t0, 'The Run and Jump Press')   # SYS-11: cite by title
     t1 = nxt(31)
     j9 = M['c9-jump']
     gj = W(30, 'jumps')

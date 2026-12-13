@@ -22,7 +22,7 @@ def rects(it, t):
         if it.get('sub'):
             w = max(w, 60 + 17 * len(it['sub']))
         h = 76 + (30 if it.get('sub') else 0)
-        r.append(((W - w) / 2, H - 92 - h, (W + w) / 2, H - 92))
+        r.append(((W - w) / 2, H - 112 - h, (W + w) / 2, H - 112))   # SYS-4: caption at bottom 112
     elif ty == 'tag':
         r.append((64, 54, 64 + 120 + 17 * len(it['title']), 110))
     elif ty == 'badge':
