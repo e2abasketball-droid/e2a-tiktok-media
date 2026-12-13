@@ -18,7 +18,7 @@
    "play": "e2al2-rot",
    "check": "pressure on the ball at 6.5s (O4)",
    "pass": true,
-   "info": "0.94 m"
+   "info": "0.96 m"
   },
   {
    "play": "e2al2-rot",
@@ -42,7 +42,7 @@
    "play": "e2al2-rot",
    "check": "pressure on the ball at 13.2s (O3)",
    "pass": true,
-   "info": "1.27 m"
+   "info": "1.32 m"
   },
   {
    "play": "e2al2-rot",
@@ -52,37 +52,37 @@
   },
   {
    "play": "e2al2-rot",
-   "check": "pressure on the ball at 16.9s (O4)",
+   "check": "pressure on the ball at 16.1s (O4)",
    "pass": true,
    "info": "0.93 m"
   },
   {
    "play": "e2al2-rot",
-   "check": "someone at the rim at 16.9s",
+   "check": "someone at the rim at 16.1s",
    "pass": true,
    "info": "0.83 m"
   },
   {
    "play": "e2al2-hp",
-   "check": "pressure on the ball at 3.3s (O4)",
+   "check": "pressure on the ball at 3.6s (O4)",
    "pass": true,
-   "info": "1.00 m"
+   "info": "0.97 m"
   },
   {
    "play": "e2al2-hp",
-   "check": "someone at the rim at 3.3s",
+   "check": "someone at the rim at 3.6s",
    "pass": true,
    "info": "1.24 m"
   },
   {
    "play": "e2al2-hp",
-   "check": "pressure on the ball at 5.6s (O5)",
+   "check": "pressure on the ball at 5.9s (O5)",
    "pass": true,
    "info": "1.04 m"
   },
   {
    "play": "e2al2-hp",
-   "check": "someone at the rim at 5.6s",
+   "check": "someone at the rim at 5.9s",
    "pass": true,
    "info": "0.96 m"
   },
@@ -172,13 +172,13 @@
   },
   {
    "play": "e2al2-full",
-   "check": "pressure on the ball at 14.3s (O2)",
+   "check": "pressure on the ball at 13.4s (O2)",
    "pass": true,
    "info": "0.92 m"
   },
   {
    "play": "e2al2-full",
-   "check": "someone at the rim at 14.3s",
+   "check": "someone at the rim at 13.4s",
    "pass": true,
    "info": "0.83 m"
   },
@@ -210,7 +210,7 @@
    "play": "e2al2-rot",
    "check": "p_corner_c+1.3: low-right takes the corner",
    "pass": true,
-   "info": "X4 0.94 m"
+   "info": "X4 0.97 m"
   },
   {
    "play": "e2al2-rot",
@@ -234,7 +234,7 @@
    "play": "e2al2-rot",
    "check": "p_rev2_c+1.3: top-left closes out",
    "pass": true,
-   "info": "X1 1.27 m"
+   "info": "X1 1.34 m"
   },
   {
    "play": "e2al2-rot",
@@ -276,7 +276,7 @@
    "play": "e2al2-hp",
    "check": "p_hp_c+0.9: middle steps up",
    "pass": true,
-   "info": "X5 1.00 m"
+   "info": "X5 0.91 m"
   },
   {
    "play": "e2al2-hp",
@@ -288,7 +288,7 @@
    "play": "e2al2-hp",
    "check": "p_hp_c+0.9: low-right pinches",
    "pass": true,
-   "info": "X4 0.05 m from (1.5, 2.1)"
+   "info": "X4 0.41 m from (1.5, 2.1)"
   },
   {
    "play": "e2al2-hp",
@@ -342,7 +342,7 @@
    "play": "e2al2-full",
    "check": "p_hp_c+0.9: middle steps up",
    "pass": true,
-   "info": "X5 1.00 m"
+   "info": "X5 0.95 m"
   },
   {
    "play": "e2al2-full",
@@ -378,7 +378,7 @@
    "play": "e2al2-reb",
    "check": "box-out X5 on O4 (rim contact + 0.25 s)",
    "pass": true,
-   "info": "0.92 m apart"
+   "info": "0.95 m apart"
   },
   {
    "play": "e2al2-reb",

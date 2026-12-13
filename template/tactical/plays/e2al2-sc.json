@@ -124,13 +124,13 @@
   "O4": [
    [
     0.0,
-    2.3,
-    5.6
+    2.75,
+    6.0
    ],
    [
     4.101,
-    2.3,
-    5.6
+    2.75,
+    6.0
    ]
   ],
   "O5": [
@@ -739,9 +739,11 @@
    "to": "O5",
    "t0": 0.9,
    "t1": 1.701,
-   "style": "bounce",
+   "style": "overhead",
    "eyes": 0.35,
-   "ballistic": true
+   "ballistic": true,
+   "arc": 3.4,
+   "lobbed": true
   },
   {
    "type": "hold",

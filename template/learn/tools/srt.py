@@ -25,6 +25,14 @@ def wrap(text, n=42):
     return best[1]
 
 
+def fits(text, n=42):
+    """(13 Dec, E2AL-002 V4 audit S-SRT) the cue can really be shown as <= 2 lines of <= n characters"""
+    if len(text) <= n:
+        return True
+    w = text.split()
+    return any(len(' '.join(w[:i])) <= n and len(' '.join(w[i:])) <= n for i in range(1, len(w)))
+
+
 def main(wf, out):
     W = json.load(open(wf))
     cues, cur = [], []
@@ -33,7 +41,7 @@ def main(wf, out):
         txt = ' '.join(x['text'] for x in cur)
         nxt = W[i + 1] if i + 1 < len(W) else None
         end_sent = w['text'].endswith(('.', '?', '!', ':'))
-        too_long = nxt is not None and len(txt) + 1 + len(nxt['text']) > MAXC
+        too_long = nxt is not None and (len(txt) + 1 + len(nxt['text']) > MAXC or not fits(txt + ' ' + nxt['text']))
         new_line = nxt is not None and nxt.get('line') != w.get('line')
         if nxt is None or end_sent and len(txt) > 28 or too_long or new_line or (w['text'].endswith(',') and len(txt) > 60):
             cues.append((cur[0]['start'], w['end'], txt))

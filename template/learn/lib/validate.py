@@ -137,8 +137,11 @@ def check_play(pl):
         # interior because a SCREEN took the low defender out of the play (he has to cover the corner / wing): the
         # rotation the screen forces. Before that time the normal rule applies.
         x5_end = min(zone_end, pl.get('x5RotateAt', 1e9))
-        bad = [round(ts[i], 2) for i, p in enumerate(x5) if ts[i] < x5_end and (abs(p[0]) > 3.1 or p[1] > 4.7)]
-        ck('zone: X5 stays in the interior (high-post step-up allowed to 4.7 m)' + (' until the forced rotation' if 'x5RotateAt' in pl else ''), not bad, str(bad[:3]))
+        # (E2AL-002 V4, additive, opt-in) play['x5StepUpMax']: the high-post catch is at the free-throw line (outside the
+        # restricted area, 3-second rule), so the middle defender's step-up reaches further. Default 4.7 m.
+        y5 = pl.get('x5StepUpMax', 4.7)
+        bad = [round(ts[i], 2) for i, p in enumerate(x5) if ts[i] < x5_end and (abs(p[0]) > 3.1 or p[1] > y5)]
+        ck(f'zone: X5 stays in the interior (high-post step-up allowed to {y5} m)' + (' until the forced rotation' if 'x5RotateAt' in pl else ''), not bad, str(bad[:3]))
         top = [i for i in range(len(ts)) if ts[i] < zone_end and min(P['X1'][i][1], P['X2'][i][1]) < max(P['X3'][i][1], P['X4'][i][1]) - 0.3]
         ck('zone: top line never behind the low line', not top, str([round(ts[i], 2) for i in top[:3]]))
     if pl.get('zone') and pl['zone'].get('type') == '3-2':
