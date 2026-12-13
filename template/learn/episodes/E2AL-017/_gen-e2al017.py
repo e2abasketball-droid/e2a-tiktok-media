@@ -342,8 +342,8 @@ def build(words, voice, music=None):
     clip('04-replay', t0, t1, 'gng', [(t0, mg['p1'] - 0.2), (t1, mg['p_ret_c'] + 0.2)], [key(t0, CAM_TOP), key(t1, CAM_TOP)],
          markers(t0, t1) + passes('gng', 0, 99, t0, t1) + [{**ring('O1', None, None, GOLD, 1.0, True), 'pfrom': mg['p1'], 'pto': mg['p_ret_c'] + 0.2}])
     item('badge', S(17) - 0.1, t1, text='REPLAY · TIMING', tone='white')
-    item('caption', S(17), W(17, 'The', 1) - 0.1, text='THE CUT STARTS WITH THE PASS, NOT BEFORE')
-    item('caption', W(17, 'The', 1), t1, text='TIMING CREATES THE ADVANTAGE')
+    item('caption', S(17), W(17, 'The', 2) - 0.1, text='THE CUT STARTS WITH THE PASS, NOT BEFORE')
+    item('caption', W(17, 'The', 2), t1, text='TIMING CREATES THE ADVANTAGE')
 
     # =========================================================================================== CH5 FILLING EMPTY SPACES
     t0 = cut['ch5']
@@ -355,14 +355,14 @@ def build(words, voice, music=None):
     clip('05-cut', t0, t1, 'fill', [(t0, 0.0), (W(19, 'jumps') - 0.1, mf['jump'] + 0.2), (t1, mf['cut'] + 2.4)], [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
          markers(t0, t1) + passes('fill', 0, 1, t0, t1) + [ring('X1', W(19, 'jumps') - 0.2, W(19, 'So'), RED, 1.0, True), proute('O1', mf['cut'], mf['cut'] + 3.0, mf['cut'] - 0.1, mf['cut'] + 3.0),
                                                        {**space(0.0, 9.05, None, None, 1.0), 'pfrom': mf['cut'] + 0.6, 'pto': mf['cut'] + 2.4}])
-    item('caption', W(19, 'jumps') - 0.1, W(19, 'So') - 0.1, text='HIS DEFENDER JUMPS TO THE BALL', tone='red')
+    item('caption', W(19, 'the') - 0.1, W(19, 'So') - 0.1, text='HIS DEFENDER JUMPS TO THE BALL', tone='red')
     item('caption', W(19, 'So'), t1, text='CUT THROUGH · CLEAR TO THE WEAK-SIDE CORNER')
     t0, t1 = B(20), B(21)
     clip('05-fill', t0, t1, 'fill', [(t0, mf['cut'] + 1.0), (t1, mf['p_rev'] - 0.1)], [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
          markers(t0, t1) + [proute('O5', mf['lift'], mf['lift'] + 2.4, mf['lift'] - 0.1, mf['p_rev']), proute('O3', mf['fill'], mf['fill'] + 2.2, mf['fill'], mf['p_rev']),
-                            ring('O5', S(20), W(20, 'The', 1), GOLD, 1.0, True), ring('O3', W(20, 'The', 1), W(20, 'Five-out'), GOLD, 1.0, True)])
-    item('caption', S(20), W(20, 'The', 1) - 0.1, text='THE CORNER LIFTS TO THE WING')
-    item('caption', W(20, 'The', 1), W(20, 'Five-out') - 0.1, text='THE WING FILLS THE TOP')
+                            ring('O5', S(20), W(20, 'The', 2), GOLD, 1.0, True), ring('O3', W(20, 'The', 2), W(20, 'Five-out'), GOLD, 1.0, True)])
+    item('caption', S(20), W(20, 'The', 2) - 0.1, text='THE CORNER LIFTS TO THE WING')
+    item('caption', W(20, 'The', 2), W(20, 'Five-out') - 0.1, text='THE WING FILLS THE TOP')
     item('caption', W(20, 'Five-out'), t1, text='FIVE-OUT AGAIN')
     t0 = B(21)
     cut['ch6'] = CH(22)

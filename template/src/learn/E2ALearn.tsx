@@ -461,7 +461,7 @@ const MiniCourt: React.FC<{pl: PlayLite; t: number; w: number; ring?: string[]; 
           <g key={k}>
             {ring.includes(k) && <circle cx={X(p[0])} cy={Y(p[1])} r={r + 8} fill="none" stroke={tone} strokeWidth={4} />}
             <circle cx={X(p[0])} cy={Y(p[1])} r={r} fill={off ? GOLD : NAVY} stroke={off ? GOLD : WHITE} strokeWidth={3} />
-            <text x={X(p[0])} y={Y(p[1]) + r * 0.42} textAnchor="middle" style={{font: `800 ${Math.round(r * 1.15)}px ${INTER}`, fill: off ? NAVY : WHITE}}>{k[1]}</text>
+            <text x={X(p[0])} y={Y(p[1]) + r * 0.42} textAnchor="middle" style={{font: `800 ${Math.max(18, Math.round(r * 1.15))}px ${INTER}`, fill: off ? NAVY : WHITE}}>{k[1]}</text>
           </g>
         );
       })}

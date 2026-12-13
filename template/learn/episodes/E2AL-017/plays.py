@@ -249,6 +249,8 @@ def drive_reads(p, t_go, s, D, W, S, C, L, variant):
         p.claim(type='open', player=W, at='shot', min=1.4, says='kick-out: the helper is late')
         return end
     # extra: the corner defender closes out to the wing, the helper is caught inside -> extra pass to the corner
+    # V2 (C-017-1): the driver clears the lane right after the kick (no 3-second violation while the ball swings)
+    p.lmove(D, r3(c + 0.1), [M((-0.4, 4.0), s), M((-3.0, 4.4), s)], 'run', tag='clears the lane after the kick')
     p.lmove(X(C), c - 0.6, [front(q, 1.0)], 'closeout', tag='rotates up to the wing')
     p.guard(X(C), W, c - 0.6)
     p.lmove(X(W), c + 0.05, [M((3.6, 3.6), s)], 'run', tag='caught inside, rotates to the corner')
