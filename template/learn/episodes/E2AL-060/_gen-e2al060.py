@@ -49,6 +49,7 @@ def cam(region, pitch=36, yaw=0, fov=38, safe=(0.03, 0.03, 0.12, 0.09)):
 COURT = (-7.3, 7.3, -0.1, 11.4)
 CAM_MAIN = cam(COURT)
 CAM_SUM = cam(COURT, safe=(0.52, 0.03, 0.14, 0.10))
+CAM_MAINP = cam(COURT, pitch=38, safe=(0.33, 0.03, 0.13, 0.12))   # V2 (C-060-3): whole court right of the left key-point panel
 CAM_INTRO = {**CAM_MAIN, 'yaw': -24, 'pitch': 46, 'dist': round(CAM_MAIN['dist'] * 0.92, 3)}
 CAM_R = cam((-2.4, 7.3, -0.1, 11.2), pitch=38, safe=(0.05, 0.05, 0.13, 0.15))        # strong (right) side: the post
 CAM_RP = cam((-2.4, 7.3, -0.1, 11.2), pitch=38, safe=(0.36, 0.05, 0.13, 0.15))       # right side + a panel on the left
@@ -258,25 +259,25 @@ def build(words, voice, music=None):
 
     # =========================================================================================== 02 THE THREAT
     chapter(2, 10, 'RECOGNIZING THE THREAT', 'Not every mismatch needs an answer.')
-    shot(10, 'read', 0.0, rd['elbow'] + 1.2, CAM_RP, mism('read', 0, 99), sid='10-read')
+    shot(10, 'read', 0.0, rd['elbow'] + 1.2, CAM_MAINP, mism('read', 0, 99), sid='10-read')
     t0r = seg(10)[0]
     item('point', S(10) + 0.4, seg(16)[1] - 0.2, heading='Read the threat', side='left', items=[
         {'text': 'A real post scorer?', 'at': r3(S(11) - 0.05)}, {'text': 'Deep on the block, or at the elbow?', 'at': r3(S(12) - 0.05)},
         {'text': 'An entry angle?', 'at': r3(S(13) - 0.05)}, {'text': 'Where is the help? The spacing?', 'at': r3(S(14) - 0.05)},
         {'text': 'The shot clock', 'at': r3(S(15) - 0.05)}, {'text': 'Not every mismatch needs an answer now', 'at': r3(S(16) - 0.05), 'tone': 'white'}])
-    shot(11, 'read', rd['elbow'] + 1.2, rd['elbow'] + 2.2, CAM_RP, mism('read', 0, 99) + [ppin('O5', 'POST SCORER?', 0, 99, 'gold')])
-    shot(12, 'read', rd['elbow'] + 2.2, rd['deep'] + 0.2, CAM_RP, mism('read', 0, 99) + [fx.help_area(3.1, 5.6, 0, 99, 1.0, WHITE)[0],
-                                                                                       fx.help_area(2.3, 2.5, rd['deep'] - 0.4, 99, 1.0, RED)[0]])
-    shot(13, 'read', rd['deep'] + 0.1, rd['top'] + 0.4, CAM_RP, fx.entry_lane('O4', 'O5', rd['deep'], rd['p_top'])
+    shot(11, 'read', rd['elbow'] + 1.2, rd['elbow'] + 2.2, CAM_MAINP, mism('read', 0, 99) + [ppin('O5', 'POST SCORER?', 0, 99, 'gold')])
+    shot(12, 'read', rd['elbow'] + 2.2, rd['deep'] + 0.2, CAM_MAINP, mism('read', 0, 99) + [fx.help_area(3.1, 5.6, 0, 99, 1.0, WHITE)[0],
+                                                                                       fx.help_area(2.75, 2.5, rd['deep'] - 0.4, 99, 1.0, RED)[0]])
+    shot(13, 'read', rd['deep'] + 0.1, rd['top'] + 0.4, CAM_MAINP, fx.entry_lane('O4', 'O5', rd['deep'], rd['p_top'])
          + fx.entry_lane('O1', 'O5', rd['top'], 99, open_=False))
     item('caption', W(13, 'From'), W(13, 'From', 1) - 0.1, text='FROM THE WING: AN ENTRY ANGLE', tone='red')
     item('caption', W(13, 'From', 1), seg(13)[1], text='FROM THE TOP: HARDER')
     st = M['stay']
-    shot(14, 'scram', 0.0, 0.85, CAM_MAIN, mism('scram', 0, 99) + [pring('X3', 0, 99, WHITE, 0.95), pring('X5', 0, 99, WHITE, 0.95), pring('X4', 0, 99, WHITE, 0.95)],
+    shot(14, 'scram', 0.0, 0.85, CAM_MAINP, mism('scram', 0, 99) + [pring('X3', 0, 99, WHITE, 0.95), pring('X5', 0, 99, WHITE, 0.95), pring('X4', 0, 99, WHITE, 0.95)],
          sid='14-help')
-    shot(15, 'stay', 0.0, st['wall'], CAM_RP, sid='15-clock')
+    shot(15, 'stay', 0.0, st['wall'], CAM_MAINP, sid='15-clock')
     item('adv', S(15), seg(15)[1], big=':04', label='SHOT CLOCK', gone=r3(seg(15)[1] - 0.4), goneLabel='NO TIME TO FEED THE POST')
-    shot(16, 'read', rd['top'], DUR['read'], CAM_RP, mism('read', 0, 99), sid='16-notevery')
+    shot(16, 'read', rd['top'], DUR['read'], CAM_MAINP, mism('read', 0, 99), sid='16-notevery')
 
     # =========================================================================================== 03 THE SCRAM SWITCH
     chapter(3, 17, 'THE SCRAM SWITCH', 'An off-ball exchange of assignments.')

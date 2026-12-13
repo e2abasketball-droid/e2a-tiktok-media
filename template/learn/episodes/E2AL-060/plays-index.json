@@ -1,7 +1,7 @@
 {
  "e2al60-scram": {
   "title": "E2AL-060 the scram switch: call, front, sprint out",
-  "duration": 6.06,
+  "duration": 5.909,
   "marks": {
    "start": 0.0,
    "wing": 0.1,
@@ -10,18 +10,18 @@
    "away": 0.85,
    "call": 1.346,
    "scram": 1.446,
-   "scram_post": 3.004,
-   "scram_out": 3.598,
-   "p_reverse": 3.948,
-   "p_reverse_c": 4.66,
-   "gone": 4.66,
-   "end": 6.06
+   "scram_post": 2.97,
+   "scram_out": 3.447,
+   "p_reverse": 3.797,
+   "p_reverse_c": 4.509,
+   "gone": 4.509,
+   "end": 5.909
   },
   "mirror": false
  },
  "e2al60-scram-late": {
   "title": "E2AL-060 late scram: the post is alone",
-  "duration": 8.135,
+  "duration": 8.355,
   "marks": {
    "start": 0.0,
    "wing": 0.1,
@@ -34,18 +34,18 @@
    "between": 3.792,
    "scram": 2.796,
    "late": 2.696,
-   "p_entry": 4.699,
-   "p_entry_c": 5.395,
-   "layup": 6.535,
-   "layup_in": 6.935,
-   "gather": 5.937,
-   "end": 8.135
+   "p_entry": 4.739,
+   "p_entry_c": 5.411,
+   "layup": 6.755,
+   "layup_in": 7.155,
+   "gather": 6.157,
+   "end": 8.355
   },
   "mirror": false
  },
  "e2al60-nocall": {
   "title": "E2AL-060 mistake: no communication, two on the post",
-  "duration": 6.437,
+  "duration": 6.234,
   "marks": {
    "start": 0.0,
    "wing": 0.1,
@@ -53,18 +53,18 @@
    "p_away_c": 1.696,
    "away": 0.85,
    "scram": 1.2,
-   "both": 2.662,
-   "p_open": 2.662,
-   "p_open_c": 3.617,
-   "shot": 4.167,
-   "shot_in": 5.237,
-   "end": 6.437
+   "both": 2.632,
+   "p_open": 2.632,
+   "p_open_c": 3.414,
+   "shot": 3.964,
+   "shot_in": 5.034,
+   "end": 6.234
   },
   "mirror": false
  },
  "e2al60-early": {
   "title": "E2AL-060 mistake: he leaves before help arrives",
-  "duration": 6.082,
+  "duration": 6.028,
   "marks": {
    "start": 0.0,
    "wing": 0.1,
@@ -73,21 +73,21 @@
    "away": 0.85,
    "call": 1.346,
    "scram": 1.946,
-   "scram_post": 4.402,
-   "scram_out": 3.058,
+   "scram_post": 4.344,
+   "scram_out": 2.978,
    "alone": 1.6,
    "p_entry": 2.296,
-   "p_entry_c": 3.34,
-   "layup": 4.482,
-   "layup_in": 4.882,
-   "gather": 3.884,
-   "end": 6.082
+   "p_entry_c": 3.078,
+   "layup": 4.428,
+   "layup_in": 4.828,
+   "gather": 3.83,
+   "end": 6.028
   },
   "mirror": false
  },
  "e2al60-pnr": {
   "title": "E2AL-060 pick and roll switch: small defender on the roller",
-  "duration": 7.162,
+  "duration": 7.208,
   "marks": {
    "start": 0.0,
    "screen": 2.05,
@@ -99,9 +99,9 @@
    "contained": 2.2,
    "roll": 2.6,
    "mismatch": 3.4,
-   "seal": 4.762,
-   "mismatch_post": 5.062,
-   "end": 7.162
+   "seal": 4.808,
+   "mismatch_post": 5.108,
+   "end": 7.208
   },
   "mirror": false
  },
@@ -128,37 +128,37 @@
   "marks": {
    "start": 0.0,
    "cross": 1.2,
-   "mismatch_post": 2.705,
+   "mismatch_post": 2.724,
    "end": 4.8
   },
   "mirror": false
  },
  "e2al60-rot": {
   "title": "E2AL-060 rotation: the wrong defender on the wrong man",
-  "duration": 5.247,
+  "duration": 5.231,
   "marks": {
    "start": 0.0,
    "drive": 0.4,
    "rotate": 1.25,
    "p_kick": 2.45,
-   "p_kick_c": 3.589,
-   "mismatch_post": 3.989,
-   "end": 5.247
+   "p_kick_c": 3.375,
+   "mismatch_post": 3.775,
+   "end": 5.231
   },
   "mirror": false
  },
  "e2al60-read": {
   "title": "E2AL-060 reading the threat: elbow to block, wing to top",
-  "duration": 9.848,
+  "duration": 9.792,
   "marks": {
    "start": 0.0,
    "elbow": 0.2,
-   "deep": 5.102,
-   "angle": 5.502,
-   "p_top": 6.402,
-   "p_top_c": 7.248,
-   "top": 7.248,
-   "end": 9.848
+   "deep": 5.046,
+   "angle": 5.446,
+   "p_top": 6.346,
+   "p_top_c": 7.192,
+   "top": 7.192,
+   "end": 9.792
   },
   "mirror": false
  },
@@ -178,17 +178,17 @@
  },
  "e2al60-front-lob": {
   "title": "E2AL-060 front without help: the lob",
-  "duration": 4.683,
+  "duration": 4.58,
   "marks": {
    "start": 0.0,
    "front": 0.6,
    "nohelp": 0.9,
    "p_lob": 1.6,
-   "p_lob_c": 2.485,
-   "layup": 3.083,
-   "layup_in": 3.483,
-   "gather": 2.485,
-   "end": 4.683
+   "p_lob_c": 2.382,
+   "layup": 2.98,
+   "layup_in": 3.38,
+   "gather": 2.382,
+   "end": 4.58
   },
   "mirror": false
  },
@@ -255,7 +255,7 @@
  },
  "e2al60-stay": {
   "title": "E2AL-060 manageable mismatch: cushion, help in the gap",
-  "duration": 4.97,
+  "duration": 5.297,
   "marks": {
    "start": 0.0,
    "cushion": 0.3,
@@ -264,7 +264,7 @@
    "shot": 2.986,
    "rim": 3.906,
    "contested": 2.986,
-   "end": 4.97
+   "end": 5.297
   },
   "mirror": false
  },
@@ -285,183 +285,183 @@
  },
  "e2al60-dig": {
   "title": "E2AL-060 dig from the passer, controlled post help",
-  "duration": 5.668,
+  "duration": 5.644,
   "marks": {
    "start": 0.0,
    "p_post": 0.95,
-   "p_post_c": 1.646,
-   "dig": 1.346,
-   "help": 1.496,
-   "p_out": 2.396,
-   "p_out_c": 3.101,
-   "recover": 2.446,
-   "end": 5.668
+   "p_post_c": 1.622,
+   "dig": 1.322,
+   "help": 1.472,
+   "p_out": 2.372,
+   "p_out_c": 3.053,
+   "recover": 2.422,
+   "end": 5.644
   },
   "mirror": false
  },
  "e2al60-double": {
   "title": "E2AL-060 selective double on the first dribble, rotation",
-  "duration": 6.103,
+  "duration": 5.928,
   "marks": {
    "start": 0.0,
    "p_post": 0.95,
-   "p_post_c": 1.646,
-   "dribble": 2.196,
-   "double": 2.196,
-   "p_corner": 3.146,
-   "p_corner_c": 3.903,
-   "rotate": 2.896,
-   "matched": 4.903,
-   "end": 6.103
+   "p_post_c": 1.622,
+   "dribble": 2.172,
+   "double": 2.172,
+   "p_corner": 3.122,
+   "p_corner_c": 3.728,
+   "rotate": 2.872,
+   "matched": 4.728,
+   "end": 5.928
   },
   "mirror": false
  },
  "e2al60-wrongrot": {
   "title": "E2AL-060 mistake: two defenders on one shooter",
-  "duration": 8.304,
+  "duration": 8.08,
   "marks": {
    "start": 0.0,
    "p_post": 0.95,
-   "p_post_c": 1.646,
-   "dribble": 2.196,
-   "double": 2.196,
-   "p_corner": 3.146,
-   "p_corner_c": 3.903,
-   "twoonone": 4.203,
-   "p_wing": 4.653,
-   "p_wing_c": 5.484,
-   "shot": 6.034,
-   "shot_in": 7.104,
-   "end": 8.304
+   "p_post_c": 1.622,
+   "dribble": 2.172,
+   "double": 2.172,
+   "p_corner": 3.122,
+   "p_corner_c": 3.728,
+   "twoonone": 4.028,
+   "p_wing": 4.478,
+   "p_wing_c": 5.26,
+   "shot": 5.81,
+   "shot_in": 6.88,
+   "end": 8.08
   },
   "mirror": false
  },
  "e2al60-abandon": {
   "title": "E2AL-060 mistake: abandoning the corner shooter",
-  "duration": 5.921,
+  "duration": 5.857,
   "marks": {
    "start": 0.0,
    "p_post": 0.95,
-   "p_post_c": 1.646,
-   "abandon": 1.446,
-   "p_corner": 2.446,
-   "p_corner_c": 3.101,
-   "shot": 3.651,
-   "shot_in": 4.721,
-   "end": 5.921
+   "p_post_c": 1.622,
+   "abandon": 1.422,
+   "p_corner": 2.422,
+   "p_corner_c": 3.037,
+   "shot": 3.587,
+   "shot_in": 4.657,
+   "end": 5.857
   },
   "mirror": false
  },
  "e2al60-seal": {
   "title": "E2AL-060 counter: seal the initiator as he arrives",
-  "duration": 9.049,
+  "duration": 9.037,
   "marks": {
    "start": 0.0,
    "p_away": 0.85,
    "p_away_c": 1.696,
    "call": 1.346,
    "scram": 1.446,
-   "scram_post": 2.96,
-   "scram_out": 3.943,
-   "seal": 2.86,
-   "p_wing": 4.043,
-   "p_wing_c": 4.889,
-   "p_entry": 5.439,
-   "p_entry_c": 6.103,
-   "layup": 7.449,
-   "layup_in": 7.849,
-   "gather": 6.851,
-   "end": 9.049
+   "scram_post": 2.931,
+   "scram_out": 3.798,
+   "seal": 2.831,
+   "p_wing": 3.898,
+   "p_wing_c": 4.744,
+   "p_entry": 5.294,
+   "p_entry_c": 5.935,
+   "layup": 7.437,
+   "layup_in": 7.837,
+   "gather": 6.839,
+   "end": 9.037
   },
   "mirror": false
  },
  "e2al60-backdoor": {
   "title": "E2AL-060 counter: backdoor against the overplay",
-  "duration": 7.816,
+  "duration": 7.67,
   "marks": {
    "start": 0.0,
    "p_away": 0.85,
    "p_away_c": 1.696,
    "call": 1.346,
    "scram": 1.446,
-   "scram_post": 3.004,
-   "scram_out": 3.918,
-   "overplay": 3.918,
-   "cut": 4.068,
-   "p_back": 4.424,
-   "p_back_c": 5.298,
-   "layup": 6.216,
-   "layup_in": 6.616,
-   "gather": 5.618,
-   "end": 7.816
+   "scram_post": 2.97,
+   "scram_out": 3.772,
+   "overplay": 3.772,
+   "cut": 3.922,
+   "p_back": 4.278,
+   "p_back_c": 5.152,
+   "layup": 6.07,
+   "layup_in": 6.47,
+   "gather": 5.472,
+   "end": 7.67
   },
   "mirror": false
  },
  "e2al60-backdoor-ok": {
   "title": "E2AL-060 run out under control, low man ready",
-  "duration": 7.691,
+  "duration": 7.539,
   "marks": {
    "start": 0.0,
    "p_away": 0.85,
    "p_away_c": 1.696,
    "call": 1.346,
    "scram": 1.446,
-   "scram_post": 3.004,
-   "scram_out": 3.579,
-   "control": 3.579,
-   "cut": 3.729,
-   "covered": 4.179,
-   "p_reverse": 5.779,
-   "p_reverse_c": 6.491,
-   "end": 7.691
+   "scram_post": 2.97,
+   "scram_out": 3.427,
+   "control": 3.427,
+   "cut": 3.577,
+   "covered": 4.027,
+   "p_reverse": 5.627,
+   "p_reverse_c": 6.339,
+   "end": 7.539
   },
   "mirror": false
  },
  "e2al60-extra": {
   "title": "E2AL-060 counter: late closeout, extra pass",
-  "duration": 8.978,
+  "duration": 8.901,
   "marks": {
    "start": 0.0,
    "p_away": 0.85,
    "p_away_c": 1.696,
    "call": 1.346,
    "scram": 1.446,
-   "scram_post": 3.004,
-   "scram_out": 3.74,
-   "p_wing": 2.655,
-   "p_wing_c": 3.501,
-   "late": 2.655,
-   "drive": 3.851,
-   "help": 4.101,
-   "p_extra": 5.255,
-   "p_extra_c": 6.158,
-   "shot": 6.708,
-   "shot_in": 7.778,
-   "end": 8.978
+   "scram_post": 2.97,
+   "scram_out": 3.583,
+   "p_wing": 2.578,
+   "p_wing_c": 3.424,
+   "late": 2.578,
+   "drive": 3.774,
+   "help": 4.024,
+   "p_extra": 5.178,
+   "p_extra_c": 6.081,
+   "shot": 6.631,
+   "shot_in": 7.701,
+   "end": 8.901
   },
   "mirror": false
  },
  "e2al60-rescreen": {
   "title": "E2AL-060 counter: the re-screen recreates the mismatch",
-  "duration": 9.029,
+  "duration": 8.732,
   "marks": {
    "start": 0.0,
    "rescreen": 2.423,
    "rescreen_hit": 3.135,
    "switchback": 2.823,
-   "deep": 4.822,
-   "p_entry": 5.272,
-   "p_entry_c": 6.333,
-   "layup": 7.429,
-   "layup_in": 7.829,
-   "gather": 6.831,
-   "end": 9.029
+   "deep": 4.706,
+   "p_entry": 5.156,
+   "p_entry_c": 6.036,
+   "layup": 7.132,
+   "layup_in": 7.532,
+   "gather": 6.534,
+   "end": 8.732
   },
   "mirror": false
  },
  "e2al60-g1": {
   "title": "E2AL-060 game 1: pick and roll switch, then a clean scram",
-  "duration": 11.014,
+  "duration": 10.422,
   "marks": {
    "start": 0.0,
    "screen": 2.05,
@@ -473,23 +473,23 @@
    "contained": 2.2,
    "roll": 2.6,
    "mismatch": 3.4,
-   "seal": 4.762,
-   "call_x4": 5.112,
-   "scram": 5.212,
-   "scram_post": 6.725,
-   "scram_out": 7.298,
-   "p_corner": 7.598,
-   "p_corner_c": 8.864,
-   "shot": 9.564,
-   "rim": 10.614,
-   "contested": 9.564,
-   "end": 11.014
+   "seal": 4.808,
+   "call_x4": 5.158,
+   "scram": 5.258,
+   "scram_post": 6.734,
+   "scram_out": 7.19,
+   "p_corner": 7.49,
+   "p_corner_c": 8.272,
+   "shot": 8.972,
+   "rim": 10.022,
+   "contested": 8.972,
+   "end": 10.422
   },
   "mirror": false
  },
  "e2al60-g2": {
   "title": "E2AL-060 game 2: a pre-switch, no mismatch",
-  "duration": 8.672,
+  "duration": 8.585,
   "marks": {
    "start": 0.0,
    "call": 0.5,
@@ -502,38 +502,38 @@
    "switch": 3.81,
    "bigbig": 5.11,
    "p_kick": 5.46,
-   "p_kick_c": 6.472,
-   "shot": 7.222,
-   "rim": 8.272,
-   "contested": 7.222,
-   "end": 8.672
+   "p_kick_c": 6.385,
+   "shot": 7.135,
+   "rim": 8.185,
+   "contested": 7.135,
+   "end": 8.585
   },
   "mirror": true
  },
  "e2al60-g3": {
   "title": "E2AL-060 game 3: help without an exchange",
-  "duration": 7.006,
+  "duration": 6.785,
   "marks": {
    "start": 0.0,
    "p_post": 0.95,
-   "p_post_c": 1.646,
-   "dig": 1.346,
-   "help": 1.496,
-   "p_out": 2.396,
-   "p_out_c": 3.101,
-   "recover": 2.446,
-   "p_swing": 3.901,
-   "p_swing_c": 4.856,
-   "shot": 5.556,
-   "rim": 6.606,
-   "contested": 5.556,
-   "end": 7.006
+   "p_post_c": 1.622,
+   "dig": 1.322,
+   "help": 1.472,
+   "p_out": 2.372,
+   "p_out_c": 3.053,
+   "recover": 2.422,
+   "p_swing": 3.853,
+   "p_swing_c": 4.635,
+   "shot": 5.335,
+   "rim": 6.385,
+   "contested": 5.335,
+   "end": 6.785
   },
   "mirror": true
  },
  "e2al60-g4a": {
   "title": "E2AL-060 game 4: late scram, the post scores",
-  "duration": 8.135,
+  "duration": 8.355,
   "marks": {
    "start": 0.0,
    "wing": 0.1,
@@ -546,18 +546,18 @@
    "between": 3.792,
    "scram": 2.796,
    "late": 2.696,
-   "p_entry": 4.699,
-   "p_entry_c": 5.395,
-   "layup": 6.535,
-   "layup_in": 6.935,
-   "gather": 5.937,
-   "end": 8.135
+   "p_entry": 4.739,
+   "p_entry_c": 5.411,
+   "layup": 6.755,
+   "layup_in": 7.155,
+   "gather": 6.157,
+   "end": 8.355
   },
   "mirror": true
  },
  "e2al60-g4b": {
   "title": "E2AL-060 game 4 corrected: early call, right moment",
-  "duration": 6.06,
+  "duration": 5.909,
   "marks": {
    "start": 0.0,
    "wing": 0.1,
@@ -566,12 +566,12 @@
    "away": 0.85,
    "call": 1.346,
    "scram": 1.446,
-   "scram_post": 3.004,
-   "scram_out": 3.598,
-   "p_reverse": 3.948,
-   "p_reverse_c": 4.66,
-   "gone": 4.66,
-   "end": 6.06
+   "scram_post": 2.97,
+   "scram_out": 3.447,
+   "p_reverse": 3.797,
+   "p_reverse_c": 4.509,
+   "gone": 4.509,
+   "end": 5.909
   },
   "mirror": true
  }

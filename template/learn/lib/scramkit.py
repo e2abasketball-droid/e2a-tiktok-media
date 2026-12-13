@@ -34,7 +34,7 @@ RIM = (0.0, 1.575)
 # SC layout (4-out 1-in after a switch): O5 posts on the RIGHT block against the small X1 (three-quarter, high side);
 # the ball starts at the right wing with O4 (a stretch forward) guarded by X4 (the bigger teammate who will scram);
 # O1 at the top with X5 (the big left on the guard by the earlier switch); O2 left wing, O3 left corner.
-SC_OFF = {'O1': (-0.6, 9.35), 'O2': (-5.1, 7.0), 'O3': (-6.6, 1.35), 'O4': (5.3, 6.5), 'O5': (2.3, 2.5)}
+SC_OFF = {'O1': (-0.6, 9.35), 'O2': (-5.1, 7.0), 'O3': (-6.6, 1.35), 'O4': (5.3, 6.5), 'O5': (2.75, 2.5)}  # V2 (C-060-1): block OUTSIDE the lane (was 2.3 = 3-sec)
 SC_DEF = {'X1': (2.75, 3.3), 'X2': (-3.95, 6.35), 'X3': (-4.3, 2.65), 'X4': (4.55, 5.95), 'X5': (-1.35, 8.55)}
 SC_ROLES = {'O1': 'Guard (top)', 'O2': 'Shooter (left wing)', 'O3': 'Shooter (left corner)', 'O4': 'Stretch forward (wing)',
             'O5': 'Post player (the mismatch)'}

@@ -21,7 +21,8 @@ from switchkit import SWPlay, G  # noqa: E402
 from scramkit import SCPlay, SC_OFF, SC_DEF, front_spot, three_quarter, closeout_spot, toward, RIM  # noqa: E402
 
 ALL = {}
-BEHIND = toward((2.3, 2.5), RIM, 0.8)     # behind the post (rim side)
+POST = SC_OFF['O5']          # V2: the low block outside the lane (2.75, 2.5)
+BEHIND = toward(POST, RIM, 0.8)     # behind the post (rim side)
 PRESS = (-1.25, 8.45)                      # X5 pressuring O1 at the top (his left hip: the passes to the right stay clear)
 
 
@@ -85,7 +86,7 @@ def scram(pid, title, mode='good', mirror=False):
     p.lmove('X5', c + 0.05, [PRESS], 'adjust', tag='pressures the ball (forces him right, away from the post)')
     VI, VS = [(2.65, 4.95)], [(3.65, 4.0)]      # the initiator comes in from the top, the small defender leaves behind him
     if mode == 'good':
-        ev = p.scram('X4', 'X1', post='O5', out='O4', t_call=r3(c - 0.35), via_init=VI, via_small=VS, post_spot=(1.75, 3.45),
+        ev = p.scram('X4', 'X1', post='O5', out='O4', t_call=r3(c - 0.35), via_init=VI, via_small=VS, post_spot=(2.2, 3.45),
                      handoff=2.6, ball_at=(-0.6, 9.35))
         p.lmove('X3', 1.0, [(-1.55, 2.75)], 'shuffle', tag='low man: behind the front')
         p.lmove('X2', 1.1, [(-3.55, 6.15)], 'adjust', tag='splits the lanes')
@@ -94,7 +95,7 @@ def scram(pid, title, mode='good', mirror=False):
         c2 = p.pass_('O1', 'O2', t, style='chest', mark='p_reverse')
         p.lmove('X2', t + 0.05, [front((-5.1, 7.0), 1.1)], 'closeout', tag='on the ball')
         p.lmove('X3', t + 0.15, [(-3.6, 2.6)], 'shuffle', tag='back toward his man')
-        p.lmove('X4', ev['t_arrive'] + 0.1, [three_quarter((2.3, 2.5), (-5.1, 7.0), True, 0.8)], 'adjust', tag='reads the reversal')
+        p.lmove('X4', ev['t_arrive'] + 0.1, [three_quarter(POST, (-5.1, 7.0), True, 0.8)], 'adjust', tag='reads the reversal')
         p.mark('gone', c2)
         return reg(p, end=c2 + 1.4)
     if mode == 'late':
@@ -104,13 +105,13 @@ def scram(pid, title, mode='good', mirror=False):
         p.lmove('X3', 1.0, [(-2.4, 2.8)], 'shuffle', tag='low man')
         p.call('X4', t_call, face='X1')
         p.lmove('X4', t_call + 0.1, [(3.4, 5.9)], 'jog', tag='late scram: caught between')
-        p.lmove('X1', t_call + 0.15, [(3.6, 4.3), (4.4, 5.6), (4.55, 7.2)], 'run', tag='late scram: sprints out')
+        p.lmove('X1', t_call + 0.25, [(3.6, 4.3), (4.4, 5.6), (4.55, 7.2)], 'run', tag='late scram: sprints out')
         t = r3(t_call + 0.25)
         p.hold_to(t)
         c2 = p.pass_('O1', 'O4', t, style='chest', mark='p_wing')
         p.mark('between', c2)
         p.exchanges.append({'kind': 'scram', 'init': 'X4', 'small': 'X1', 'post': 'O5', 'out': 'O4', 't_call': t_call, 'called': True,
-                            't_go': r3(t_call + 0.1), 't_arrive': r3(c2 + 2.6), 't_small_go': r3(t_call + 0.15),
+                            't_go': r3(t_call + 0.1), 't_arrive': r3(c2 + 2.6), 't_small_go': r3(t_call + 0.25),
                             't_small_arrive': r3(p.m['X1'].t), 'expect': {'post protected': False, 'no entry during': False}})
         p.guard('X1', 'O4', p.m['X1'].t)
         p.mark('scram', t_call + 0.1)
@@ -122,13 +123,13 @@ def scram(pid, title, mode='good', mirror=False):
         p.claim(type='open', player='O5', at='p_entry_c', min=0.9, says='late scram: the post is alone')
         return reg(p)
     if mode == 'nocall':
-        p.lmove('X4', 1.2, [(2.65, 4.95), (1.8, 3.4)], 'run', tag='runs to the post, no call')
+        p.lmove('X4', 1.2, [(2.65, 4.95), (2.25, 3.4)], 'run', tag='runs to the post, no call')
         p.lmove('X3', 1.0, [(-2.4, 2.8)], 'shuffle', tag='low man')
         p.exchanges.append({'kind': 'scram', 'init': 'X4', 'small': 'X1', 'post': 'O5', 'out': 'O4', 't_call': None, 'called': False,
                             't_go': 1.2, 't_arrive': r3(p.m['X4'].t), 't_small_go': r3(p.m['X4'].t), 't_small_arrive': r3(p.m['X4'].t + 0.9),
                             'expect': {'communication': False, 'out recovered': False}})
         p.mark('scram', 1.2)
-        p.lmove('X1', 1.3, [(2.8, 3.05)], 'adjust', tag='stays: never heard a call')
+        p.lmove('X1', 1.3, [(3.25, 3.1)], 'adjust', tag='stays: never heard a call')
         t = r3(p.m['X4'].t - 0.1)
         p.mark('both', t)
         c2 = catch_shoot(p, 'O1', 'O4', t, style='overhead', arc=3.0, says='two on the post, the wing is alone', mark='p_open',
@@ -136,7 +137,7 @@ def scram(pid, title, mode='good', mirror=False):
         return reg(p)
     # early: X1 leaves on X4's first step, X4 has 3.8 m to go
     ev = p.scram('X4', 'X1', post='O5', out='O4', t_call=r3(c - 0.35), via_init=[(3.4, 6.2), (2.3, 4.6)], small_go=r3(c - 0.2), init_kind='jog',
-                 delay=0.6, post_spot=(1.75, 3.45), via_small=[(3.4, 3.4), (4.4, 4.5)], ball_at=(-0.6, 9.35),
+                 delay=0.6, post_spot=(2.2, 3.45), via_small=[(3.4, 3.4), (4.4, 4.5)], ball_at=(-0.6, 9.35),
                  expect={'post protected': False, 'no entry during': False})
     p.lmove('X3', 1.05, [(-2.6, 2.8)], 'shuffle', tag='low man: too far')
     p.mark('alone', 1.6)
@@ -157,8 +158,8 @@ def pnr(pid, title, game=False):
     off = {'O1': (-0.35, 9.55), 'O2': (6.7, 1.35), 'O3': (-6.7, 1.35), 'O4': (-5.05, 7.05), 'O5': (2.35, 5.6)}
     de = {'X1': (-0.3, 8.6), 'X2': (5.15, 2.35), 'X3': (-4.75, 2.45), 'X4': (-3.75, 6.55), 'X5': (1.75, 4.85)}
     p = SCPlay(pid, title, off=off, de=de, sc=False, ball='O1', roles={'O4': 'Stretch forward (left wing)', 'O5': 'Screener / roller (the mismatch)'})
-    end = p.pnr_switch(roll=[(0.0, 7.2), (-1.15, 4.9), (-1.95, 3.15), (-2.3, 2.55)],
-                       x1=[(0.45, 6.9), (-0.3, 5.4), (-1.3, 4.35), (-2.1, 3.95), (-2.75, 3.35)], x1_t=G + 0.75, sink=False)
+    end = p.pnr_switch(roll=[(0.0, 7.2), (-1.15, 4.9), (-2.2, 3.25), (-2.75, 2.55)],
+                       x1=[(0.45, 6.9), (-0.3, 5.4), (-1.3, 4.35), (-2.5, 4.0), (-3.15, 3.4)], x1_t=G + 0.75, sink=False)
     p.lmove('X3', G + 0.6, [(-4.3, 2.65)], 'adjust', tag='low man')
     p.lmove('X2', G + 0.5, [(4.85, 2.55)], 'adjust', tag='help')
     t_seal = r3(p.m['O5'].t + 0.02)
@@ -171,7 +172,7 @@ def pnr(pid, title, game=False):
     t_call = r3(t_seal + 0.35)
     p.dribble_to(t_call + 1.0)
     ev = p.scram('X4', 'X1', post='O5', out='O4', t_call=t_call, via_init=[(-2.65, 4.95)], via_small=[(-3.65, 4.0)],
-                 post_spot=(-1.75, 3.45), handoff=2.6, ball_at=(2.4, 10.0))
+                 post_spot=(-2.2, 3.45), handoff=2.6, ball_at=(2.4, 10.0))
     p.lmove('X3', t_call + 0.1, [(-3.0, 1.75), (-1.55, 2.0)], 'shuffle', tag='low man: behind the front')
     t = r3(max(ev['t_small_arrive'] + 0.3, p.tb + 0.05))
     p.lmove('X5', t - 0.7, [(1.85, 9.05)], 'adjust', tag='stays in front, inside hip')
@@ -226,8 +227,8 @@ def trans(pid, title):
     de = {'X1': (0.4, 10.6), 'X2': (-3.4, 10.3), 'X3': (-5.0, 9.4), 'X4': (2.8, 10.0), 'X5': (-0.9, 12.0)}
     p = SCPlay(pid, title, off=off, de=de, sc=False, ball='O1', roles={'O5': 'Rim runner (the mismatch)'})
     p.dribble('O1', 0.0, 2.6, [(-1.2, 11.2), (-0.6, 9.4)], 'jog')
-    p.lmove('O5', 0.0, [(1.6, 8.0), (2.3, 4.0), (2.3, 2.5)], 'sprint', tag='rim run')
-    p.lmove('X1', 0.1, [(2.5, 7.8), (3.5, 4.6), (3.05, 3.4)], 'sprint', tag='first back: picks up the nearest man')
+    p.lmove('O5', 0.0, [(1.6, 8.0), (2.75, 4.0), POST], 'sprint', tag='rim run')
+    p.lmove('X1', 0.1, [(2.9, 7.8), (3.95, 4.6), (3.45, 3.35)], 'sprint', tag='first back: picks up the nearest man')
     p.act('X1', {'type': 'call', 'from': 0.4, 'to': 1.0, 'face': 'X5'})
     p.lmove('X5', 0.2, [(-0.8, 10.6), (-1.35, 8.55)], 'run', tag='trails: takes the ball')
     p.lmove('O4', 0.1, [(4.9, 9.0), (5.3, 6.5)], 'run', tag='fills the right wing')
@@ -254,14 +255,14 @@ def rot(pid, title):
     end = p.drive('O4', 0.4, [(5.25, 4.6), (4.6, 2.9), (3.7, 2.15)], 2.3)
     p.follow('X4', 'O4', 0.4, end + 0.3, stance='trail', lag=0.3, vmax=4.8, amax=7.5)
     p.lmove('X5', 1.15, [(2.6, 1.55), (3.25, 1.5)], 'run', tag='helps: stops the drive')
-    p.lmove('X1', 1.25, [(1.0, 5.6), (1.6, 3.75)], 'run', tag='rotates down onto the big')
-    p.lmove('O5', 1.3, [(1.15, 3.0)], 'jog', tag='steps away from the help')
+    p.lmove('X1', 1.25, [(1.0, 5.6), (1.9, 4.65)], 'run', tag='rotates down onto the big')
+    p.lmove('O5', 0.95, [(2.8, 4.6)], 'jog', tag='steps away from the help')
     p.lmove('X3', 1.4, [(-2.2, 2.7)], 'shuffle')
     p.mark('rotate', 1.25)
     t = r3(end + 0.15)
     p.hold_to(t)
     c = p.pass_('O4', 'O1', t, style='overhead', arc=3.3, mark='p_kick')
-    p.lmove('X5', t + 0.05, [(2.45, 2.6), (2.6, 4.2), front((-0.6, 9.35), 1.5)], 'run', tag='recovers to the guard')
+    p.lmove('X5', t + 0.05, [(1.6, 2.4), (0.6, 4.2), front((-0.6, 9.35), 1.5)], 'run', tag='recovers to the guard')
     p.guard('X1', 'O5', t)
     tg = next(w[0] for w in p.m['X5'].wp if w[0] > t and ((w[1] + 0.6) ** 2 + (w[2] - 9.35) ** 2) ** 0.5 < 6.0)
     p.guard('X5', 'O1', r3(tg))
@@ -278,9 +279,9 @@ def read(pid, title):
     p = SCPlay(pid, title, off=off, de=de)
     p.hold_to(0.6)
     p.mark('elbow', 0.2)
-    p.lmove('O5', 1.3, [(2.7, 4.0), (2.3, 2.5)], 'walk', tag='walks down to the block')
+    p.lmove('O5', 1.3, [(2.7, 4.0), POST], 'walk', tag='walks down to the block')
     p.lmove('X1', 1.45, [(1.95, 4.3), (1.85, 3.45)], 'shuffle', tag='stays on his top side')
-    p.lmove('X1', p.m['O5'].t + 0.1, [three_quarter((2.3, 2.5), (5.3, 6.5), True, 0.85)], 'adjust', tag='three-quarter, high side')
+    p.lmove('X1', p.m['O5'].t + 0.1, [three_quarter(POST, (5.3, 6.5), True, 0.85)], 'adjust', tag='three-quarter, high side')
     t_deep = r3(p.m['O5'].t + 0.05)
     seal(p, t_deep, t_deep + 2.6)
     p.mark('deep', t_deep)
@@ -288,7 +289,7 @@ def read(pid, title):
     t = r3(t_deep + 1.3)
     p.hold_to(t)
     c = p.pass_('O4', 'O1', t, style='chest', mark='p_top')
-    p.lmove('X1', t + 0.1, [front_spot((2.3, 2.5), (-0.6, 9.35), 0.8)], 'adjust', tag='fronts: the angle from the top is gone')
+    p.lmove('X1', t + 0.1, [front_spot(POST, (-0.6, 9.35), 0.8)], 'adjust', tag='fronts: the angle from the top is gone')
     p.lmove('X5', c + 0.05, [PRESS], 'adjust', tag='pressures the ball')
     p.lmove('X3', t, [(-1.7, 2.75)], 'shuffle', tag='help behind')
     p.mark('top', c)
@@ -303,7 +304,7 @@ def front_post(pid, title, help_=True):
     front: layup."""
     p = SCPlay(pid, title)
     seal(p, 0.0, 2.6)
-    p.lmove('X1', 0.1, [front_spot((2.3, 2.5), (5.3, 6.5), 0.75)], 'adjust', tag='fronts the post (legal)')
+    p.lmove('X1', 0.1, [front_spot(POST, (5.3, 6.5), 0.75 if help_ else 1.4)], 'adjust', tag='fronts the post (legal)')
     p.lmove('X4', 0.15, [front((5.3, 6.5), 0.95)], 'adjust', tag='ball pressure')
     p.mark('front', 0.6)
     if help_:
@@ -313,7 +314,7 @@ def front_post(pid, title, help_=True):
         p.hold_to(t)
         c = p.pass_('O4', 'O1', t, style='chest', mark='p_swing')
         p.lmove('X5', c + 0.05, [PRESS], 'adjust', tag='pressures the ball')
-        p.lmove('X1', t + 0.1, [three_quarter((2.3, 2.5), (-0.6, 9.35), True, 0.8)], 'adjust', tag='follows the ball')
+        p.lmove('X1', t + 0.1, [three_quarter(POST, (-0.6, 9.35), True, 0.8)], 'adjust', tag='follows the ball')
         p.lmove('X3', t + 0.2, [(-2.6, 2.7)], 'shuffle')
         p.mark('lobgone', 1.3)
         return reg(p, end=c + 1.2)
@@ -322,7 +323,8 @@ def front_post(pid, title, help_=True):
     p.lmove('O5', 1.0, [(1.75, 1.85)], 'adjust', tag='pins the front and steps to the rim')
     t = 1.6
     p.hold_to(t)
-    c = p.pass_('O4', 'O5', t, style='overhead', arc=5.0, mark='p_lob')
+    c = p.pass_('O4', 'O5', t, style='overhead', arc=3.0, mark='p_lob')
+    p.lmove('X1', t + 0.35, [(2.35, 2.6)], 'run', tag='turns and chases: too late')
     p.layup('O5', c, finish=(1.0, 1.4))
     p.claim(type='open', player='O5', at='p_lob_c', min=0.7, says='front without help: the lob')
     return reg(p)
@@ -333,15 +335,15 @@ def three4(pid, title):
     over IN FRONT to the low side; O4 comes back up, X1 steps back over: the entry is never there. Legal, no contact."""
     p = SCPlay(pid, title)
     seal(p, 0.0, 4.8)
-    p.lmove('X1', 0.1, [three_quarter((2.3, 2.5), (5.3, 6.5), True, 0.8)], 'adjust', tag='three-quarter, high side')
+    p.lmove('X1', 0.1, [three_quarter(POST, (5.3, 6.5), True, 0.8)], 'adjust', tag='three-quarter, high side')
     p.mark('high', 0.5)
     p.dribble('O4', 0.6, 1.9, [(5.75, 4.6), (5.95, 3.4)], 'jog', mark='down')
     p.follow('X4', 'O4', 0.6, 2.3, stance='onball', lag=0.25, vmax=4.5)
-    p.lmove('X1', 1.05, [(2.85, 2.95), three_quarter((2.3, 2.5), (5.95, 3.4), False, 0.8)], 'shuffle', tag='steps over in front: low side')
+    p.lmove('X1', 1.05, [(3.3, 2.95), three_quarter(POST, (5.95, 3.4), False, 0.8)], 'shuffle', tag='steps over in front: low side')
     p.mark('stepover', 1.05)
     p.dribble('O4', 2.3, 3.6, [(5.7, 4.9), (5.3, 6.4)], 'jog', mark='up')
     p.follow('X4', 'O4', 2.35, 4.0, stance='onball', lag=0.25, vmax=4.5)
-    p.lmove('X1', 2.75, [(2.9, 3.0), three_quarter((2.3, 2.5), (5.3, 6.4), True, 0.8)], 'shuffle', tag='steps back over: high side')
+    p.lmove('X1', 2.75, [(3.35, 3.0), three_quarter(POST, (5.3, 6.4), True, 0.8)], 'shuffle', tag='steps back over: high side')
     p.lmove('X3', 0.3, [(-1.8, 2.7)], 'shuffle', tag='weak-side support')
     t = 4.05
     p.dribble_to(t - 0.4)
@@ -355,14 +357,14 @@ def three4(pid, title):
 def duckin(pid, title):
     """controlled denial, the risk: ball at the top, X1 denies on the HIGH side with his body in the lane; O5 seals him
     there and ducks in under him: bounce pass, layup"""
-    off = dict(SC_OFF, O5=(2.55, 4.2), O1=(-0.2, 9.2))
-    de = dict(SC_DEF, X1=(1.95, 4.95), X5=(-1.15, 8.4))
+    off = dict(SC_OFF, O5=(2.75, 4.2), O1=(-0.2, 9.2))
+    de = dict(SC_DEF, X1=(2.15, 4.95), X5=(-1.15, 8.4))
     p = SCPlay(pid, title, off=off, de=de, ball='O1')
     p.mark('deny', 0.2)
     p.dribble_to(1.1)
     p.lmove('O5', 0.9, [(2.0, 3.55), (1.45, 2.95)], 'adjust', tag='seals him high and ducks in under him')
     seal(p, 1.2, 2.9)
-    p.lmove('X1', 1.0, [(2.15, 4.55)], 'adjust', tag='stuck on the high side')
+    p.lmove('X1', 1.0, [(2.35, 4.55)], 'adjust', tag='stuck on the high side')
     p.mark('duck', 1.2)
     t = 1.75
     p.hold_to(t)
@@ -378,7 +380,7 @@ def illegal(pid, title):
     """mistake: X1 behind O5 pushes him with two hands in the back (illegal contact) as the ball comes to the wing: foul"""
     p = SCPlay(pid, title, de=dict(SC_DEF, X1=BEHIND))
     seal(p, 0.0, 2.4)
-    p.lmove('X1', 0.2, [toward((2.3, 2.5), RIM, 0.64)], 'adjust', tag='behind: two hands in the back')
+    p.lmove('X1', 0.2, [toward(POST, RIM, 0.64)], 'adjust', tag='behind: two hands in the back')
     p.act('X1', {'type': 'bump', 'from': 0.9, 'to': 1.8})
     p.mark('push', 0.9)
     p.hold_to(1.9)
@@ -462,7 +464,7 @@ def stay(pid, title, overreact=False):
     p.ball[-1]['contested'] = True
     p.act('X5', {'type': 'contest', 'from': r3(end + 0.3), 'to': r3(end + 1.1), 'face': 'O1'})
     p.mark('contested', rel)
-    p.lmove('X1', rel - 0.6, [(3.15, 2.0), (2.45, 1.55), (1.6, 2.05)], 'shuffle', tag='boxes out (around the baseline side)')
+    p.lmove('X1', rel - 0.6, [(3.55, 2.65), (3.45, 1.7), (2.7, 1.55), (1.9, 2.0)], 'shuffle', tag='boxes out (around the baseline side)')
     p.lmove('X4', rel, [(4.35, 5.4)], 'shuffle', tag='back to his man')
     return reg(p, tail=0.5)
 
@@ -521,21 +523,21 @@ def double(pid, title, mode='good'):
     p.hold_to(t)
     c = p.pass_('O4', 'O5', t, style='bounce', mark='p_post')
     if mode == 'abandon':
-        p.lmove('X2', c - 0.2, [(3.3, 3.0)], 'run', tag='leaves the corner shooter')
+        p.lmove('X2', c - 0.2, [(3.6, 3.05)], 'run', tag='leaves the corner shooter')
         p.mark('abandon', c - 0.2)
         t2 = r3(c + 0.8)
         catch_shoot(p, 'O5', 'O2', t2, style='chest', says='he left a shooter', mark='p_corner',
                     contest=('X2', closeout_spot((6.6, 1.35), 1.9), r3(t2 + 0.45)))
         return reg(p)
-    d1 = p.dribble('O5', r3(c + 0.55), r3(c + 1.05), [(2.15, 2.4)], 'walk')
+    d1 = p.dribble('O5', r3(c + 0.55), r3(c + 1.05), [(2.68, 2.25)], 'walk')
     p.mark('dribble', c + 0.55)
-    p.lmove('X2', c + 0.5, [(3.25, 2.0)], 'run', tag='doubles on the first dribble, from the baseline')
-    p.lmove('X1', c + 0.4, [(1.4, 2.65), (1.6, 3.25)], 'adjust', tag='traps the top side')
+    p.lmove('X2', c + 0.5, [(3.5, 1.8)], 'run', tag='doubles on the first dribble, from the baseline')
+    p.lmove('X1', c + 0.4, [(1.85, 2.75), (2.05, 3.3)], 'adjust', tag='traps the top side')
     p.mark('double', c + 0.55)
     p.lmove('X3', c + 0.6, [(-0.9, 2.55)], 'shuffle', tag='sinks: protects the rim')
     t2 = r3(d1 + 0.45)
     p.hold_to(t2)
-    c2 = p.pass_('O5', 'O2', t2, style='overhead', arc=3.2, mark='p_corner')
+    c2 = p.pass_('O5', 'O2', t2, style='overhead', arc=2.7, mark='p_corner')
     if mode == 'good':
         p.lmove('X4', t2 - 0.25, [(5.6, 3.6), closeout_spot((6.6, 1.35), 1.0)], 'run', tag='rotates down: nearest threat')
         p.lmove('X1', t2 + 0.05, [(3.4, 4.4), closeout_spot((5.3, 6.5), 1.1)], 'run', tag='recovers out to the shooter')
@@ -570,10 +572,10 @@ def counter_seal(pid, title):
     p.hold_to(0.85)
     c = p.pass_('O4', 'O1', 0.85, style='chest', mark='p_away')
     p.lmove('X5', c + 0.05, [PRESS], 'adjust', tag='pressures the ball')
-    ev = p.scram('X4', 'X1', post='O5', out='O4', t_call=r3(c - 0.35), via_init=[(2.65, 4.95)], post_spot=(2.05, 3.55),
+    ev = p.scram('X4', 'X1', post='O5', out='O4', t_call=r3(c - 0.35), via_init=[(2.65, 4.95)], post_spot=(2.45, 3.6),
                  via_small=[(3.65, 4.0), (4.25, 6.45)], out_spot=(4.7, 7.8), handoff=2.6, ball_at=(-0.6, 9.35), expect={'legal post': True})
     ta = ev['t_arrive']
-    p.lmove('O5', ta - 0.35, [(2.3, 2.85)], 'adjust', tag='steps up into him: seal')
+    p.lmove('O5', ta - 0.35, [(2.8, 2.95)], 'adjust', tag='steps up into him: seal')
     seal(p, ta - 0.1, ta + 2.4, face='X4')
     p.mark('seal', ta - 0.1)
     t = r3(max(c + 0.9, ev['t_small_arrive'] + 0.1))
@@ -581,9 +583,9 @@ def counter_seal(pid, title):
     c2 = p.pass_('O1', 'O4', t, style='chest', mark='p_wing')
     t3 = r3(c2 + 0.55)
     p.hold_to(t3)
-    p.lmove('O5', t3 - 0.25, [(2.6, 2.7)], 'adjust', tag='meets the pass')
+    p.lmove('O5', t3 - 0.25, [(3.05, 2.7)], 'adjust', tag='meets the pass')
     c3 = p.pass_('O4', 'O5', t3, style='bounce', mark='p_entry')
-    p.lmove('X4', c3 - 0.3, [(1.65, 3.55)], 'adjust', tag='pinned on the top side')
+    p.lmove('X4', c3 - 0.3, [(2.1, 3.6)], 'adjust', tag='pinned on the top side')
     p.layup('O5', c3, finish=(1.15, 1.3))
     p.claim(type='open', player='O5', at='p_entry_c', min=0.75, says='sealed as he arrived')
     p.lmove('X3', 1.0, [(-2.4, 2.8)], 'shuffle', tag='low man')
@@ -602,7 +604,7 @@ def backdoor(pid, title, good=False):
     p.lmove('X5', c + 0.05, [PRESS], 'adjust', tag='pressures the ball')
     out = (4.65, 7.25) if not good else closeout_spot((5.3, 6.5), 1.3)
     ev = p.scram('X4', 'X1', post='O5', out='O4', t_call=r3(c - 0.35), via_init=[(2.65, 4.95)], via_small=[(3.65, 4.0)],
-                 post_spot=(1.75, 3.45), out_spot=out, handoff=2.6, ball_at=(-0.6, 9.35), small_kind='run')
+                 post_spot=(2.2, 3.45), out_spot=out, handoff=2.6, ball_at=(-0.6, 9.35), small_kind='run')
     p.lmove('X3', 1.0, [(-2.6, 2.8)] if not good else [(-1.0, 2.55)], 'shuffle', tag='low man' + (': ready' if good else ''))
     to = ev['t_small_arrive']
     p.mark('overplay' if not good else 'control', to)
@@ -643,7 +645,7 @@ def extra(pid, title):
     c = p.pass_('O4', 'O1', 0.85, style='chest', mark='p_away')
     p.lmove('X5', c + 0.05, [PRESS], 'adjust', tag='pressures the ball')
     ev = p.scram('X4', 'X1', post='O5', out='O4', t_call=r3(c - 0.35), via_init=[(2.65, 4.95)], via_small=[(3.15, 3.35), (4.3, 4.6)],
-                 post_spot=(1.75, 3.45), handoff=2.25, ball_at=(-0.6, 9.35))
+                 post_spot=(2.2, 3.45), handoff=2.25, ball_at=(-0.6, 9.35))
     p.lmove('X3', 1.0, [(-2.4, 2.8)], 'shuffle', tag='low man')
     t = r3(ev['t_small_go'] + 0.45)
     p.hold_to(t)
