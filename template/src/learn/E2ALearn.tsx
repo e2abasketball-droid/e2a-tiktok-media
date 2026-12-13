@@ -52,7 +52,7 @@ export type LearnItem = Timed &
        /** closing line under the panels, shown from `noteAge` seconds into the item */ note?: string; noteSub?: string; noteAge?: number}
     /** 2026-12-08 E2AL-004: big coverage name card over the court (lower-left), e.g. DROP / HEDGE */
     | {type: 'name'; text: string; sub?: string; tone?: 'gold' | 'white' | 'red'; kicker?: string}
-    /** 2026-12-10 E2AL-034 (additive): temporary numerical advantage chip (top centre), e.g. "4 v 3". A gold bar drains from
+    /** 2026-12-10 E2AL-034 (additive): temporary numerical advantage chip (top center), e.g. "4 v 3". A gold bar drains from
      *  `from` to `gone` (GLOBAL s); at `gone` the chip turns red and reads `goneLabel` (the advantage has disappeared).
      *  Without `gone` it stays gold for the whole item. */
     | {type: 'adv'; big: string; label: string; gone?: number; goneLabel?: string}
@@ -162,8 +162,8 @@ const Caption: React.FC<{s: Extract<LearnItem, {type: 'caption'}>; age: number; 
         <div style={{width: 8, background: c}} />
         <div style={{background: `rgba(${NAVY_RGB},0.9)`, padding: '16px 30px 14px'}}>
           <div style={{font: `400 46px/1 ${ANTON}`, color: WHITE, letterSpacing: 2}}>{s.text}</div>
-          {/* 13 Dec 2026 (E2AL-001 V4 audit F-007): red sub-line in a lighter red on navy (#FF8A7E, >= 4.5:1; #E5483A was ~3.9:1) */}
-          {s.sub && <div style={{font: `600 22px ${INTER}`, color: s.tone === 'red' ? '#FF8A7E' : c, letterSpacing: 4, marginTop: 8, textTransform: 'uppercase'}}>{s.sub}</div>}
+          {/* 13 Dec 2026 SYS-5 (owner decision): sub-line in bold 700 (22 px bold = WCAG large text, 3:1), color unchanged */}
+          {s.sub && <div style={{font: `700 22px ${INTER}`, color: c, letterSpacing: 4, marginTop: 8, textTransform: 'uppercase'}}>{s.sub}</div>}
         </div>
       </div>
     </div>

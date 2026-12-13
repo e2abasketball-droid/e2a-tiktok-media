@@ -98,6 +98,19 @@ def main(wf, out, rep=None):
         if end - c[0] < need:
             end = min(nxt, c[0] + need)
         c[1] = max(c[1], min(end, c[0] + MAXD))      # never before the last word, <= 7 s unless the speech is longer
+    # SYS-6: a cue still shorter than MIND (blocked by the next one) is merged with its neighbor when the text fits
+    k = 0
+    while k < len(cues):
+        c = cues[k]
+        if c[1] - c[0] < MIND - 1e-6:
+            if k + 1 < len(cues) and len(c[2]) + 1 + len(cues[k + 1][2]) <= MAXC:
+                cues[k:k + 2] = [[c[0], cues[k + 1][1], c[2] + ' ' + cues[k + 1][2]]]
+                continue
+            if k > 0 and len(cues[k - 1][2]) + 1 + len(c[2]) <= MAXC:
+                cues[k - 1:k + 1] = [[cues[k - 1][0], c[1], cues[k - 1][2] + ' ' + c[2]]]
+                k -= 1
+                continue
+        k += 1
     stats = []
     with open(out, 'w') as f:
         for k, (a, b, t) in enumerate(cues, 1):

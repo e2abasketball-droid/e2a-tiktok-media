@@ -131,7 +131,7 @@ def build(words, voice, music=None):
 
     def item(type_, fr, to, **kw):
         if type_ == 'caption' and kw.get('pos') != 'top':
-            kw.setdefault('bottom', 124)               # V4 F-006: lower thirds clear the legend (bottom-left)
+            kw.setdefault('bottom', 112)               # V4 F-006 / SYS-4: lower thirds clear the legend (bottom-left)
         learn.append({'type': type_, 'from': r3(fr), 'to': r3(to), **kw})
 
     cut = {}
@@ -158,8 +158,8 @@ def build(words, voice, music=None):
         markers(t0, t1) + [band(['X1', 'X2'], ta, W(3, 'The') - 0.1, WHITE, 0.2), band(['X3', 'X5', 'X4'], tb, W(3, 'The') - 0.1, WHITE, 0.2),
                            links(W(3, 'The'), t1), protect(W(3, 'back'), t1)])
     item('caption', ta, tb - 0.15, text='2 DEFENDERS UP TOP')
-    item('caption', tb, Ee(2) + 0.05, text='3 DEFENDERS NEAR THE BASKET', sub='two low on the sides, one in the middle')
-    item('caption', S(3), W(3, 'back') - 0.15, text='TOP 2: PRESSURE THE BALL', sub='and protect the middle')
+    item('caption', tb, Ee(2) + 0.05, text='3 DEFENDERS NEAR THE BASKET', sub='two low, one in the middle')
+    item('caption', S(3), W(3, 'back') - 0.15, text='TOP 2: PRESSURE THE BALL', sub='protect the middle')
     item('caption', W(3, 'back'), Ee(3) + 0.05, text='BACK 3: PAINT · RIM · BASELINE')
     item('caption', S(4), Ee(4) + 0.3, text='EVERY PASS MOVES ALL FIVE', tone='white')
 
@@ -220,10 +220,10 @@ def build(words, voice, music=None):
                            space(4.25, 0.95, sc + 0.2, t1, 0.9), ftext('SHORT CORNER', 4.25, 2.0, sc + 0.3, bl - 0.1, 0.5),
                            space(1.0, 0.45, bl, t1, 0.55, 3.2, 0.0), ftext('BASELINE', -1.2, 0.55, bl + 0.2, t1, 0.5)]
         + [dash('O1', 'O2', m['p_wing'], m['p_wing_c'], ws - 0.8, ws + 1.6), dash('O2', 'O4', m['p_corner'], m['p_corner_c'], sc - 0.6, sc + 1.4)])
-    item('caption', hp, gp - 0.1, text='1 · THE HIGH POST', sub='between the lines')
+    item('caption', hp, gp - 0.1, text='1 · THE HIGH POST', sub='between lines')
     item('caption', gp, ws - 0.1, text='2 · THE GAPS', sub='between defenders')
     item('caption', ws, sc - 0.1, text='3 · THE WEAK SIDE', sub='after the shift')
-    item('caption', sc, bl - 0.1, text='4 · THE SHORT CORNER', sub='a low defender steps out')
+    item('caption', sc, bl - 0.1, text='4 · THE SHORT CORNER', sub='low defender steps out')
     item('caption', bl, Ee(9) + 0.1, text='5 · THE BASELINE', sub='behind ball-watchers')
     # line 10: not fixed holes: the ball keeps moving, the spaces open and close
     t0 = cut['c2b']
@@ -358,7 +358,7 @@ def build(words, voice, music=None):
     run('05-skip', 'c5-skip', cut['c5s'], cut['c5o'], g0, 0.0, 0.95, cams=[key(cut['c5s'], CAM_MAIN), key(cut['c5o'], CAM_MAIN)],
         ov=[links(cut['c5s'], cut['c5o']), route('O2', 2.0, ms['p_skip_c'], g0, cut['c5o']), route('O5', 2.2, ms['p_skip_c'], g0, cut['c5o']),
             space(6.85, 1.4, W(27, 'skip') - 0.3, cut['c5o'], 1.0)])
-    item('caption', S(27) + 0.1, W(27, 'When') - 0.1, text='QUICK REVERSAL', sub='the whole zone has to travel')
+    item('caption', S(27) + 0.1, W(27, 'When') - 0.1, text='QUICK REVERSAL', sub='the whole zone travels')
     item('caption', W(27, 'When'), cut['c5o'], text='SKIP PASS TO THE WEAK SIDE', sub='the ball arrives before the defense')
     cut['c5d'] = r3(S(29) - 0.25)
     mo = M['c5-overload']
@@ -397,7 +397,7 @@ def build(words, voice, music=None):
         b = r3(S(reads[i + 1][1]) - 0.15) if i + 1 < len(reads) else cut['c6-end']
         p_st = mm['p_wing'] - 0.15
         run(f'06-{rid}', play, a, b, a + 0.05, p_st, 1.0, cams=[key(a, CAM_PANEL), key(b, CAM_PANEL)], ov=[links(a, b)])
-        item('caption', a + 0.1, b, text=f'{what} → {do}', sub=f'read {i + 1} of 6')
+        item('caption', a + 0.1, b, text=f'{what} → {do}', sub=f'read {i + 1}/6')
         panel_items.append({'text': do.capitalize() if do != 'SKIP IT' else 'Skip it', 'at': r3(a + 0.15)})
     item('point', cut['c6-a-shoot'] + 0.05, S(38) - 0.5, heading='Read → decide', items=panel_items)
     t0 = cut['c6-end']
@@ -405,7 +405,7 @@ def build(words, voice, music=None):
     t1 = cut['ch7']
     run('06-end', 'c6-f-skip', t0, t1, t0 + 0.05, M['c6-f-skip']['end'] - 0.0001 - (t1 - t0 - 0.05) * 0.0, 0.0, cams=[key(t0, CAM_PANEL), key(t1, CAM_PANEL)],
         ov=[links(t0, t1, hull=True)])
-    item('caption', W(37, 'Recognise') - 0.1, t1 + 0.2, text='RECOGNIZE THE REACTION · DECIDE TOGETHER')
+    item('caption', W(37, 'Recognize') - 0.1, t1 + 0.2, text='RECOGNIZE THE REACTION · DECIDE TOGETHER')
 
     # ===================================================================================== CH7 COMPLETE POSSESSION
     t0 = cut['ch7']
@@ -487,6 +487,15 @@ def build(words, voice, music=None):
         + [{'n': 8, 'title': 'Summary', 'start': r3(cut['summary'])}]
     meta = {'duration': END, 'cuts': {k: r3(v) for k, v in cut.items()}, 'chapters': chapters, 'speeds': SPEEDS,
             'cams': {'MAIN': CAM_MAIN, 'PANEL': CAM_PANEL, 'TOP': CAM_TOP, 'CLOSE': CAM_CLOSE, 'SUM': CAM_SUM}}
+    # SYS-7 (00_SISTEMICOS 13 Dec 2026): reading time = words/3.3 + 0.6 s. A short caption keeps its 'from' and extends its
+    # 'to' up to the start of the next caption (and never over a chapter card or past the end).
+    caps = sorted([i for i in learn if i['type'] == 'caption'], key=lambda i: i['from'])
+    walls = sorted(i['from'] for i in learn if i['type'] == 'chapter')
+    for k, c in enumerate(caps):
+        need = len([w for w in (c['text'] + ' ' + c.get('sub', '')).split() if any(ch.isalnum() for ch in w)]) / 3.3 + 0.6
+        if c['to'] - c['from'] < need:
+            lim = min([caps[k + 1]['from'] if k + 1 < len(caps) else END] + [w for w in walls if w > c['from']])
+            c['to'] = r3(max(c['to'], min(c['from'] + need, lim - 0.05)))
     return {'episode': ep, 'learn': learn}, meta
 
 

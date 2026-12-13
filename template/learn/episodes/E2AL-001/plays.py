@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """E2A LEARN 001 - HOW TO ATTACK A 2-3 ZONE DEFENSE: every play of the lesson (game speed; the edit remaps time to the voice).
 
-Coach frame (learn/lib/playkit.py): sx = metres right of the basket line as seen from half court, y = metres from the
+Coach frame (learn/lib/playkit.py): sx = meters right of the basket line as seen from half court, y = meters from the
 baseline. Zone numbering: X1 top-left, X2 top-right, X3 low-left, X4 low-right, X5 middle. Offence: 1 point guard,
 2/3 wings, 4 forward (high post), 5 center (short corner / baseline).
 
