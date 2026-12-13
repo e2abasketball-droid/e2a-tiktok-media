@@ -237,11 +237,11 @@ def build(words, voice, music=None):
     add('00-intro', t0, 'form', RM(t0, t1, [(t0, 0.0)] + play_at(W(0, 'One') - 0.3, 0.0, m['form']['p_l_c'] + 0.8, 0.8)),
         [key(0, CAM_INTRO_A), key(t1, CAM_MAIN)],
         markers(W(0, 'How') - 0.3, t1) + [LINKS(W(0, 'zone.') - 0.2, t1, True)] + passes('form', 0, m['form']['p_l'] + 0.1, t0, t1)
-        + stars([(-2.3, 8.0, None, W(0, 'gaps')), (2.6, 7.2, None, W(0, 'gaps') + 0.15), (0.15, 5.4, None, W(0, 'gaps') + 0.3)], t0, t1),
+        + stars([(-2.3, 8.0, None, W(0, 'gaps')), (2.6, 7.2, None, W(0, 'gaps') + 0.15), (0.15, 6.05, None, W(0, 'gaps') + 0.3)], t0, t1),
         pins([('X1', 'ONE ON TOP', W(0, 'One') - 0.1, t1, 'gold')]))
     item('intro', 0, W(0, 'How') - 0.1, kicker='E2A LEARN  ·  OFFENSE  ·  AGAINST ZONE DEFENSE', title=['HOW TO ATTACK', 'A 1-2-2 ZONE'],
          sub='Recognize it, align against it, and exploit its gaps, high post and rotations.', code='E2AL-051')
-    item('caption', W(0, 'Not') - 0.05, W(0, 'One') - 0.1, text='HALF-COURT 1-2-2', sub='not the 3-2 (E2AL-008) · not the 1-2-2 full-court press (E2AL-026)')
+    item('caption', W(0, 'half-court') + 0.02, W(0, 'One') - 0.1, text='HALF-COURT 1-2-2', sub='not the 3-2 zone · not the 1-2-2 full-court press')
     item('caption', W(0, 'One'), t1 + 0.1, text='ONE DEFENDER ON TOP · THE GAPS AROUND HIM')
 
     # ================================================================================== CH1 RECOGNIZING THE 1-2-2
@@ -268,14 +268,14 @@ def build(words, voice, music=None):
     t0, t1 = t1, r3(W(4, 'So') - 0.2)
     still('01-vs32', t0, t1, 'cmp-122', PC)
     item('diagram', t0, t1 + 0.3, heading='WHO TAKES THE CORNER?', panels=[
-        {'play': 'cmp-32', 't0': 0.0, 't1': PC, 'label': 'THE 3-2 (E2AL-008)', 'sub': 'a LOW defender runs out to the corner', 'tone': 'white', 'ring': ['X5']},
+        {'play': 'cmp-32', 't0': 0.0, 't1': PC, 'label': 'THE 3-2 ZONE', 'sub': 'a LOW defender runs out to the corner', 'tone': 'white', 'ring': ['X5']},
         {'play': 'cmp-122', 't0': 0.0, 't1': PC, 'label': 'THE 1-2-2', 'sub': 'the WING takes it · both lows stay home', 'tone': 'gold', 'ring': ['X3', 'X4', 'X5']}],
         note='SO THE SPACES MOVE UP', noteAge=r3(W(4, 'Here,') - t0))
     cut['c1g'] = t1
     t0, t1 = t1, c(5)
     still('01-gaps', t0, t1, 'form', 0.0, CAM_MAIN,
           [LINKS(t0, t1)] + stars([(-2.4, 8.1, 'SLOT', W(4, 'slots') - 0.1), (2.75, 6.95, 'SEAM', W(4, 'seam') - 0.1),
-                                   (0.2, 5.35, 'HIGH POST', W(4, 'high') - 0.1)], t0, t1))
+                                   (0.15, 6.05, 'HIGH POST', W(4, 'high') - 0.1)], t0, t1))
     item('caption', W(4, 'slots') - 0.1, t1 + 0.1, text='THE SPACES MOVE UP', sub='slots · seam between top and wing · high post')
     t0, t1 = t1, chc(6)
     mf = M['form']
@@ -297,7 +297,7 @@ def build(words, voice, music=None):
     item('caption', W(7, 'two'), t1 + 0.1, text='TWO GUARDS AGAINST ONE TOP DEFENDER')
     t0, t1 = t1, c(9)
     still('02-others', t0, t1, 'form', 0.0, CAM_MAIN,
-          [space(0.15, 5.35, W(8, 'high') - 0.1, t1, 0.8), ftext('BASELINE', 0.0, 0.55, W(8, 'baseline.') - 0.4, t1, 0.42, GOLD)],
+          [space(0.15, 6.05, W(8, 'high') - 0.1, t1, 0.8), ftext('BASELINE', 0.0, 0.55, W(8, 'baseline.') - 0.4, t1, 0.42, GOLD)],
           seq([('O5', 'HIGH POST · BEHIND THE TOP', W(8, 'high') - 0.1, t1, 'gold'), ('O3', 'CORNER', W(8, 'corner') - 0.1, t1, 'gold'),
                ('O4', 'BASELINE RUNNER', W(8, 'fifth') - 0.1, t1, 'gold')], hold=3))
     item('caption', S(8), t1 + 0.1, text='HIGH POST · CORNER · BASELINE RUNNER')
@@ -388,7 +388,7 @@ def build(words, voice, music=None):
         ov=[ring('O4', S(23), t1, GOLD, 1.05, True)], scr=pins([('X5', 'STAYS WITH THE POST', S(23), t1, 'white')]))
     t0, t1 = t1, chc(25)
     mov('05-hilo', t0, t1, 'cb-hilo', mhl['p_corner'] - 0.2, mhl['layup_in'] + 0.2, CAM_MAIN, lead=0.15,
-        ov=[space(0.6, 5.5, W(24, 'empty.') - 0.3, W(24, 'Flash,') + 0.6, 0.9), route('O5', mhl['p_corner_c'], mhl['p_hp_c'], W(24, 'Flash,') - 0.4, t1, GOLD)],
+        ov=[space(0.6, 6.0, W(24, 'empty.') - 0.3, W(24, 'Flash,') + 0.6, 0.9), route('O5', mhl['p_corner_c'], mhl['p_hp_c'], W(24, 'Flash,') - 0.4, t1, GOLD)],
         scr=seq([('X1', 'OUT ON THE WING', W(24, 'top') - 0.1, t1, 'white'), ('O5', 'FLASH', W(24, 'Flash,') - 0.1, t1, 'gold'),
                  ('O4', 'HIGH-LOW', W(24, 'high-low') - 0.1, t1, 'gold')]))
     item('caption', W(24, 'high') - 0.1, t1 + 0.1, text='THE HIGH POST IS EMPTY', sub='flash · catch · high-low to the weak-side block')
@@ -451,7 +451,7 @@ def build(words, voice, music=None):
     mg1, mcw2, mpe, mhf, mbs, mow, mea = M['g1'], M['crowd'], M['m-perim'], M['hp-force'], M['m-base'], M['ov-weak'], M['m-early']
     MIS = [  # (line, last word of the WRONG part, bad play, b0, b1, good play, g0, g1, bad label, good label, red ring, gold ring)
         (37, 'waits.', 'm-static', 0.2, M['m-static']['secured'], 'g1', mg1['p_gap'] - 0.4, mg1['layup_in'], 'STANDING STILL', 'MOVE ON EVERY PASS', 'O5', 'O1'),
-        (38, 'players.', 'crowd', 0.0, mcw2['p_back'], 'cb-sc', mcs['p_corner'] - 0.2, mcs['trip'] + 0.8, 'EMPTY CORNERS · ONE WING GUARDS TWO', 'FILL THE CORNER · THE WING RUNS', 'X3', 'X3'),
+        (38, 'players.', 'crowd', 0.0, mcw2['p_back'], 'cb-sc', mcs['p_corner'] - 0.2, mcs['trip'] + 0.8, 'EMPTY CORNERS · ONE WING GUARDS TWO', 'FILL THE CORNER: THE WING RUNS', 'X3', 'X3'),
         (39, 'time.', 'm-perim', 0.2, mpe['secured'], 'gap-drop', md['p_gap'] - 0.3, md['layup_in'], 'AROUND THE OUTSIDE', 'INTO A GAP', None, 'O1'),
         (40, 'collapse.', 'hp-force', mhf['sits'] - 0.3, mhf['collapse'] + 0.6, 'top', mt['p_r'] - 0.2, mt['p_hp_c'] + 0.6, 'FORCED HIGH-POST ENTRY', 'SWING FIRST · THE LANE OPENS', 'X1', 'O5'),
         (41, 'both.', 'm-base', mbs['p_corner'] - 0.2, mbs['both'] + 0.4, 'cb-sc', mcs['trip'], mcs['layup_in'], 'SAME BASELINE SPOT', 'SHORT CORNER + POST', 'X5', 'O4'),
@@ -541,6 +541,24 @@ def build(words, voice, music=None):
     for a_, b_ in zip(shots, shots[1:]):
         assert b_['at'] > a_['at'], ('shot order', a_['id'], b_['id'])
 
+    # SYS-7 (13 Dec 2026, owner QA; same rule as E2AL-017 V2): reading time. A caption needs words / 3.3 + 0.6 s; a short one
+    # keeps its 'from' (voice anchor) and is held longer, up to the next caption. Whatever still cannot be read is reported.
+    caps = sorted([o for o in learn if o['type'] == 'caption'], key=lambda o: o['from'])
+    for c_, nx in zip(caps, caps[1:] + [None]):
+        need = len((c_['text'] + ' ' + c_.get('sub', '')).split()) / 3.3 + 0.6
+        if c_['to'] - c_['from'] < need - 1e-3:
+            c_['to'] = r3(min(c_['from'] + need, nx['from'] if nx else c_['from'] + need))
+            if c_['to'] - c_['from'] < need - 0.05:
+                print(f"SYS-7 short caption {c_['from']:.2f} {c_['to'] - c_['from']:.2f}s < {need:.2f}s: {c_['text']}", file=sys.stderr)
+    pts = sorted([o for o in learn if o['type'] == 'point'], key=lambda o: o['from'])
+    for c_, nx in zip(pts, pts[1:] + [None]):
+        need = max(it['at'] + len(it['text'].split()) / 3.3 + 0.6 for it in c_['items'])
+        if c_['to'] < need - 1e-3:
+            nxc = min([o['from'] + 0.2 for o in learn if o['type'] in ('chapter', 'diagram', 'summary', 'outro') and o['from'] > c_['from']] or [need])
+            c_['to'] = r3(max(c_['to'], min(need, nx['from'] if nx else need, nxc)))
+            if c_['to'] < need - 0.05:
+                print(f"SYS-7 short point panel {c_['from']:.2f} '{c_['heading']}': last item {c_['to'] - max(i['at'] for i in c_['items']):.2f}s", file=sys.stderr)
+
     ep = {'id': 'e2al-051-attack-1-2-2-zone', 'title': 'E2A LEARN 051 - How to Attack a 1-2-2 Zone', 'fps': 30, 'voice': voice,
           'tail': r3(END - words[-1]['end']), 'autoSfx': False, 'pinV2': True, 'env': 'cinema', 'athleteRenderer': 'v33',
           'words': [{'text': w['text'], 'start': w['start'], 'end': w['end']} for w in words], 'noSubtitles': True,
@@ -563,6 +581,14 @@ if __name__ == '__main__':
     ap.add_argument('--meta')
     a = ap.parse_args()
     props, meta = build(json.load(open(a.words)), a.voice, a.music)
+    # SYS-3 (13 Dec 2026): a caption never covers the ball or the ball carrier (bottom strip -> top, else fail)
+    sys.path.insert(0, os.path.join(T, 'learn', 'tools'))
+    from caption_cover import place_captions  # noqa: E402
+    left = place_captions(props)
+    assert not left, ('SYS-3: captions cover the action at the bottom and at the top: reframe', left)
+    tops = [round(c['from'], 2) for c in props['learn'] if c.get('pos') == 'top']
+    if tops:
+        print('SYS-3 captions moved to the top at', tops, file=sys.stderr)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     json.dump(props, open(a.out, 'w'))
     if a.meta:

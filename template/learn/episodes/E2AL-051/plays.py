@@ -54,7 +54,7 @@ def contest(p, x, o, t0, t1):
     p.act(x, {'type': 'contest', 'face': o, 'from': r3(t0), 'to': r3(t1)})
 
 
-HP = (0.15, 5.35)
+HP = (0.15, 6.05)   # V2 C-051-1: high post above the free-throw line (was 5.35, inside the lane)
 BASE = {'O1': 'R_SLOT', 'O2': 'L_SLOT', 'O5': HP, 'O3': 'R_CORNER', 'O4': 'L_SHORT'}
 GAPSET = {'O1': (2.6, 8.7), 'O2': 'L_SLOT', 'O5': (2.95, 1.15), 'O3': 'R_CORNER', 'O4': 'L_SHORT'}
 SLOT_R = Z('R_SLOT')
@@ -98,7 +98,7 @@ def top():
     """slot -> slot: X1 slides across (arrives with the catch); back; O1 dribbles into the gap between X1 and X3, both
     come, O5 slides behind them at the high post: open catch behind the first line"""
     p = Play122('e2al51-top', 'E2AL-051 ch3: manipulate the top defender (slide, dribble into the gap, high post)', concept=C)
-    p.start({**BASE, 'O5': (-0.6, 5.2)}, SLOT_R)
+    p.start({**BASE, 'O5': (-0.6, 6.05)}, SLOT_R)
     t = 1.0
     c = p.pass_('O1', 'O2', t, mark='p_l'); p.zone(t, 'L_SLOT', catch=c, onball='X1', react={'X1': 0.0})
     ready(p, 'O2', 'O1', t, c)
@@ -110,7 +110,7 @@ def top():
     p.move('X1', r3(d0 + 0.15), [(2.15, 6.95)], 'shuffle', tag='stays with the ball')
     p.move('X3', r3(d0 + 0.2), [(3.85, 5.75)], 'shuffle', tag='steps up')
     p.move('X2', r3(d0 + 0.4), [(-1.45, 5.5)], 'adjust')
-    p.move('O5', r3(d0 + 0.3), [(0.85, 5.55)], 'jog', tag='behind the first line')
+    p.move('O5', r3(d0 + 0.3), [(0.5, 6.05)], 'jog', tag='behind the first line')
     p.mark('two', d1)
     t2 = r3(d1 + 0.1)
     c2 = p.pass_('O1', 'O5', t2, fl=0.36, mark='p_hp')
@@ -161,6 +161,7 @@ def gap(read):
     tp = r3(d1 + 0.05)
     c2 = p.pass_('O1', 'O5', tp, style='bounce', fl=0.5, mark='p_drop')
     p.move('X4', r3(tp + 0.05), [(-0.35, 1.85)], 'shuffle', tag='late')
+    p.move('O1', r3(tp + 0.3), [(1.1, 6.3)], 'jog', tag='clears the lane')   # V2 C-051-1: 3 s
     p.claim(type='open', player='O5', at='p_drop_c', min=1.1, says='the low stepped up: drop-off to the block')
     p.layup('O5', c2, finish=(0.6, 1.35), v_gather=1.5)
     return reg(p)
@@ -191,7 +192,7 @@ def cbase(read):
         p.zone(t, {**CORNER, 'X5': (2.85, 1.85)}, catch=c, onball='X3', react={'X3': 0.0})
         p.mark('trip', c)
         p.move('O4', r3(t + 0.1), [(-2.6, 0.6), (0.5, 0.5), (3.6, 0.6), (4.45, 0.85)], 'run', tag='baseline run')
-        p.move('O5', r3(t + 0.3), [(1.6, 3.7), (2.45, 2.75)], 'cut', tag='seal')
+        p.move('O5', r3(t + 0.3), [(1.9, 4.95), (2.65, 3.6), (2.8, 2.6)], 'cut', tag='seal')   # V2: seal outside the lane line
         p.move('O1', r3(t + 0.5), [(1.0, 8.6)], 'jog', tag='space')
         p.move('X5', r3(c + 0.3), [(1.95, 2.1)], 'shuffle', tag='stays with the post')
         p.move('X4', r3(c + 0.3), [(-0.45, 1.95)], 'adjust')
@@ -205,8 +206,8 @@ def cbase(read):
     # hilo
     p.zone(t, CORNER, catch=c, onball='X3', react={'X3': 0.0})
     p.mark('trip', c)
-    p.move('O4', r3(t + 0.2), [(-2.6, 1.3)], 'jog', tag='weak block')
-    p.move('O5', r3(c + 0.1), [(-0.4, 6.0), (0.9, 5.65)], 'run', tag='flash')
+    p.move('O4', r3(t + 0.2), [(-2.8, 1.3)], 'jog', tag='weak block')
+    p.move('O5', r3(c + 0.1), [(-0.4, 6.15), (0.9, 6.05)], 'run', tag='flash')
     p.move('O1', r3(t + 0.4), [(1.4, 8.6)], 'jog', tag='space')
     t2 = r3(p.m['O5'].t - 0.25)
     c2 = p.pass_('O3', 'O5', t2, style='overhead', arc=3.0, mark='p_hp')
@@ -230,25 +231,25 @@ def hp(read):
     shot (X1 stays behind), low (X4 steps up -> bounce to the runner), kick (X3 pinches -> corner), rev (the weak side
     sinks -> far slot). force = mistake: X1 already sits on the high post, the entry is forced, three collapse."""
     p = Play122(f'e2al51-hp-{read}', f'E2AL-051 ch6: high-post catch ({read})', concept=C)
-    p.start({**BASE, 'O5': (-1.3, 5.0)}, SLOT_R)
+    p.start({**BASE, 'O5': (-1.6, 6.6)}, SLOT_R)
     if read == 'force':
-        p.zone(0.2, {'X1': (0.55, 6.05)}, only={'X1'})
-        p.move('O5', 0.5, [(-0.4, 5.25), (0.2, 5.3)], 'jog', tag='flash')
+        p.zone(0.2, {'X1': (0.6, 6.75)}, only={'X1'})
+        p.move('O5', 0.5, [(-0.4, 6.15), (0.2, 6.05)], 'jog', tag='flash')
         p.mark('sits', 0.9)
         t = 1.5
-        c = p.pass_('O1', 'O5', t, style='bounce', fl=0.62, mark='p_hp')
-        p.zone(t, {'X1': (0.45, 5.9), 'X3': (1.15, 5.0), 'X2': (-0.85, 5.05)}, catch=c, only={'X1', 'X2', 'X3'},
+        c = p.pass_('O1', 'O5', t, style='bounce', fl=0.5, mark='p_hp')
+        p.zone(t, {'X1': (0.5, 6.65), 'X3': (1.2, 5.6), 'X2': (-0.85, 5.6)}, catch=c, only={'X1', 'X2', 'X3'},
                react={'X1': 0.0, 'X2': 0.15, 'X3': 0.1})
         p.mark('collapse', c + 0.3)
         t2 = r3(c + 1.3)
         c2 = p.pass_('O5', 'O2', t2, fl=0.55, mark='p_out')
         p.zone(t2, 'L_SLOT', catch=c2, onball='X1')
         return reg(p, end=c2 + 1.4)
-    p.move('O5', 0.4, [(-0.4, 5.25), (0.2, 5.3)], 'cut', tag='flash')
+    p.move('O5', 0.4, [(-0.4, 6.15), (0.2, 6.05)], 'cut', tag='flash')
     t = r3(p.m['O5'].t - 0.2)
-    c = p.pass_('O1', 'O5', t, mark='p_hp')
+    c = p.pass_('O1', 'O5', t, fl=0.45, mark='p_hp')
     ready(p, 'O5', 'O1', t, c)
-    hz = {**Z('HIGH_POST'), 'X1': (0.7, 7.2)}
+    hz = {**Z('HIGH_POST'), 'X1': (1.05, 7.75)}
     p.zone(t, hz, catch=c, react={'X1': 0.05})
     p.mark('catch', c)
     face(p, 'O5', r3(c + 0.05), r3(c + 0.75))
@@ -256,10 +257,10 @@ def hp(read):
     if read == 'shot':
         p.claim(type='open', player='O5', at='p_hp_c', min=1.5, says='X1 stays behind: free-throw-line jumper')
         p.shot('O5', r3(c + 0.9), three=False)
-        p.move('X1', r3(c + 0.75), [(0.4, 6.3)], 'shuffle', tag='late')
+        p.move('X1', r3(c + 0.75), [(0.35, 7.0)], 'shuffle', tag='late')
         return reg(p)
     if read == 'low':
-        p.move('X4', r3(c + 0.15), [(-0.6, 3.75)], 'shuffle', tag='steps up')
+        p.move('X4', r3(c + 0.15), [(0.15, 3.85)], 'shuffle', tag='steps up')
         p.move('O4', r3(c + 0.3), [(-2.6, 1.3), (-1.85, 1.35)], 'cut', tag='behind him')
         p.mark('step', r3(c + 0.5))
         t2 = r3(max(c + 1.05, p.m['O4'].t - 0.2))
@@ -323,7 +324,7 @@ def overload(kind):
     p.zone(tb, {'X1': (4.3, 6.15), 'X3': (5.3, 3.4)}, catch=c, onball='X1', only={'X1', 'X3'}, react={'X1': 0.0})
     p.mark('sunk', c)
     ts = r3(c + 0.55)
-    c2 = p.pass_('O3', 'O2', ts, style='overhead', arc=3.7, min_hold=0.5, mark='p_skip')
+    c2 = p.pass_('O3', 'O2', ts, style='overhead', arc=3.3, min_hold=0.5, mark='p_skip')
     ready(p, 'O2', 'O3', ts, c2)
     p.zone(ts, {'X2': (-3.5, 5.8), 'X4': (-1.6, 2.2), 'X1': (0.6, 6.6), 'X5': (2.3, 2.1), 'X3': (5.0, 4.8)}, catch=c2,
            onball='X2', react={'X2': 0.55})
@@ -427,6 +428,7 @@ def g1():
     tp = r3(d1 + 0.05)
     c2 = p.pass_('O1', 'O5', tp, style='bounce', fl=0.5, mark='p_drop')
     p.move('X4', r3(tp + 0.05), [(-0.35, 1.85)], 'shuffle', tag='late')
+    p.move('O1', r3(tp + 0.3), [(1.1, 6.3)], 'jog', tag='clears the lane')   # V2 C-051-1: 3 s
     p.claim(type='open', player='O5', at='p_drop_c', min=1.1, says='drop-off layup')
     p.layup('O5', c2, finish=(0.6, 1.35), v_gather=1.5)
     return reg(p)
@@ -445,7 +447,7 @@ def g2():
     p.zone(t, {**CORNER, 'X5': (2.85, 1.85)}, catch=c, onball='X3', react={'X3': 0.0})
     p.mark('trip', c)
     p.move('O4', r3(t + 0.1), [(-2.6, 0.6), (0.5, 0.5), (3.6, 0.6), (4.45, 0.85)], 'run', tag='baseline run')
-    p.move('O5', r3(t + 0.3), [(1.6, 3.7), (2.45, 2.75)], 'cut', tag='seal')
+    p.move('O5', r3(t + 0.3), [(1.9, 4.95), (2.65, 3.6), (2.8, 2.6)], 'cut', tag='seal')   # V2: seal outside the lane line
     p.move('O1', r3(t + 0.5), [(1.0, 8.6)], 'jog', tag='space')
     p.move('X5', r3(c + 0.3), [(1.95, 2.1)], 'shuffle', tag='stays with the post')
     p.move('X4', r3(c + 0.3), [(-0.45, 1.95)], 'adjust')
@@ -479,7 +481,7 @@ def g3():
     p.zone(tb, {'X1': (4.3, 6.15), 'X3': (5.3, 3.4)}, catch=c, onball='X1', only={'X1', 'X3'}, react={'X1': 0.0})
     p.mark('sunk', c)
     ts = r3(c + 0.55)
-    c2 = p.pass_('O3', 'O2', ts, style='overhead', arc=3.7, min_hold=0.5, mark='p_skip')
+    c2 = p.pass_('O3', 'O2', ts, style='overhead', arc=3.3, min_hold=0.5, mark='p_skip')
     ready(p, 'O2', 'O3', ts, c2)
     p.zone(ts, {'X2': (-3.5, 5.8), 'X4': (-1.6, 2.2), 'X1': (0.6, 6.6), 'X5': (2.3, 2.1), 'X3': (5.0, 4.8)}, catch=c2,
            onball='X2', react={'X2': 0.55})

@@ -1,0 +1,176 @@
+{
+ "limit": 3.0,
+ "target": 2.8,
+ "plays": {
+  "e2al51-cb-hilo": [
+   {
+    "player": "O4",
+    "dwell": 4.44,
+    "from": 3.289,
+    "to": 7.725
+   },
+   {
+    "player": "O5",
+    "dwell": 5.65,
+    "from": 3.6374,
+    "to": 9.29
+   }
+  ],
+  "e2al51-cb-sc": [
+   {
+    "player": "O4",
+    "dwell": 1.05,
+    "from": 2.8499,
+    "to": 3.8952
+   },
+   {
+    "player": "O5",
+    "dwell": 9.82,
+    "from": 0.0,
+    "to": 9.82
+   }
+  ],
+  "e2al51-crowd": [],
+  "e2al51-form": [
+   {
+    "player": "O5",
+    "dwell": 6.74,
+    "from": 0.0,
+    "to": 6.736
+   }
+  ],
+  "e2al51-g1": [
+   {
+    "player": "O1",
+    "dwell": 3.96,
+    "from": 4.512,
+    "to": 8.468
+   },
+   {
+    "player": "O5",
+    "dwell": 2.34,
+    "from": 4.5657,
+    "to": 6.903
+   }
+  ],
+  "e2al51-g2": [
+   {
+    "player": "O4",
+    "dwell": 1.05,
+    "from": 4.2179,
+    "to": 5.2632
+   },
+   {
+    "player": "O5",
+    "dwell": 11.19,
+    "from": 0.0,
+    "to": 11.188
+   }
+  ],
+  "e2al51-g3": [],
+  "e2al51-gap-corner": [],
+  "e2al51-gap-drop": [
+   {
+    "player": "O1",
+    "dwell": 3.96,
+    "from": 2.694,
+    "to": 6.65
+   },
+   {
+    "player": "O5",
+    "dwell": 2.34,
+    "from": 2.7477,
+    "to": 5.085
+   }
+  ],
+  "e2al51-gap-shot": [],
+  "e2al51-hp-force": [
+   {
+    "player": "O5",
+    "dwell": 5.37,
+    "from": 0.0,
+    "to": 5.37
+   }
+  ],
+  "e2al51-hp-kick": [
+   {
+    "player": "O5",
+    "dwell": 6.89,
+    "from": 0.0,
+    "to": 6.888
+   }
+  ],
+  "e2al51-hp-low": [
+   {
+    "player": "O4",
+    "dwell": 1.84,
+    "from": 2.7868,
+    "to": 4.622
+   },
+   {
+    "player": "O5",
+    "dwell": 6.19,
+    "from": 0.0,
+    "to": 6.187
+   }
+  ],
+  "e2al51-hp-rev": [
+   {
+    "player": "O5",
+    "dwell": 6.28,
+    "from": 0.0,
+    "to": 6.282
+   }
+  ],
+  "e2al51-hp-shot": [
+   {
+    "player": "O5",
+    "dwell": 4.76,
+    "from": 0.0,
+    "to": 4.759
+   }
+  ],
+  "e2al51-m-base": [
+   {
+    "player": "O4",
+    "dwell": 1.05,
+    "from": 2.8499,
+    "to": 3.8953
+   }
+  ],
+  "e2al51-m-early": [
+   {
+    "player": "O5",
+    "dwell": 4.87,
+    "from": 0.0,
+    "to": 4.868
+   }
+  ],
+  "e2al51-m-perim": [
+   {
+    "player": "O5",
+    "dwell": 8.34,
+    "from": 0.0,
+    "to": 8.336
+   }
+  ],
+  "e2al51-m-static": [
+   {
+    "player": "O5",
+    "dwell": 6.99,
+    "from": 0.0,
+    "to": 6.986
+   }
+  ],
+  "e2al51-ov-skip": [],
+  "e2al51-ov-weak": [],
+  "e2al51-top": [
+   {
+    "player": "O5",
+    "dwell": 7.25,
+    "from": 0.0,
+    "to": 7.246
+   }
+  ]
+ }
+}

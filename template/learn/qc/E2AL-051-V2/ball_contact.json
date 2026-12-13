@@ -1,0 +1,94 @@
+{
+ "contact": 0,
+ "near": 8,
+ "hits": [
+  {
+   "play": "e2al51-cb-sc",
+   "event": "pass O3→O4 (bounce)",
+   "t0": 4.469,
+   "t1": 4.829,
+   "level": "NEAR",
+   "player": "X3",
+   "at": 4.5,
+   "dist": 0.67,
+   "z": 0.97
+  },
+  {
+   "play": "e2al51-g1",
+   "event": "pass O1→O5 (bounce)",
+   "t0": 5.167,
+   "t1": 5.667,
+   "level": "NEAR",
+   "player": "X5",
+   "at": 5.27,
+   "dist": 0.62,
+   "z": 0.65
+  },
+  {
+   "play": "e2al51-g2",
+   "event": "pass O3→O4 (bounce)",
+   "t0": 5.837,
+   "t1": 6.197,
+   "level": "NEAR",
+   "player": "X3",
+   "at": 5.88,
+   "dist": 0.67,
+   "z": 0.86
+  },
+  {
+   "play": "e2al51-g3",
+   "event": "pass O3→O4 (chest)",
+   "t0": 4.024,
+   "t1": 4.787,
+   "level": "NEAR",
+   "player": "X3",
+   "at": 4.04,
+   "dist": 0.65,
+   "z": 1.22
+  },
+  {
+   "play": "e2al51-gap-drop",
+   "event": "pass O1→O5 (bounce)",
+   "t0": 3.349,
+   "t1": 3.849,
+   "level": "NEAR",
+   "player": "X5",
+   "at": 3.44,
+   "dist": 0.62,
+   "z": 0.69
+  },
+  {
+   "play": "e2al51-ov-skip",
+   "event": "pass O3→O4 (chest)",
+   "t0": 2.356,
+   "t1": 3.119,
+   "level": "NEAR",
+   "player": "X3",
+   "at": 2.38,
+   "dist": 0.65,
+   "z": 1.22
+  },
+  {
+   "play": "e2al51-ov-weak",
+   "event": "pass O3→O4 (chest)",
+   "t0": 2.356,
+   "t1": 3.119,
+   "level": "NEAR",
+   "player": "X3",
+   "at": 2.38,
+   "dist": 0.65,
+   "z": 1.22
+  },
+  {
+   "play": "e2al51-top",
+   "event": "pass O1→O5 (chest)",
+   "t0": 5.086,
+   "t1": 5.446,
+   "level": "NEAR",
+   "player": "X1",
+   "at": 5.16,
+   "dist": 0.69,
+   "z": 1.25
+  }
+ ]
+}

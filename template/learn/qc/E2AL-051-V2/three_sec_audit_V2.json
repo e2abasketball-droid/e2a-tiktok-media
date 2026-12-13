@@ -1,0 +1,101 @@
+{
+ "limit": 3.0,
+ "target": 2.8,
+ "plays": {
+  "e2al51-cb-hilo": [
+   {
+    "player": "O4",
+    "dwell": 2.57,
+    "from": 4.7266,
+    "to": 7.293
+   }
+  ],
+  "e2al51-cb-sc": [
+   {
+    "player": "O4",
+    "dwell": 1.05,
+    "from": 2.8499,
+    "to": 3.8952
+   },
+   {
+    "player": "O5",
+    "dwell": 0.72,
+    "from": 2.6437,
+    "to": 3.3591
+   }
+  ],
+  "e2al51-crowd": [],
+  "e2al51-form": [],
+  "e2al51-g1": [
+   {
+    "player": "O1",
+    "dwell": 1.72,
+    "from": 4.512,
+    "to": 6.2312
+   },
+   {
+    "player": "O5",
+    "dwell": 2.34,
+    "from": 4.5657,
+    "to": 6.903
+   }
+  ],
+  "e2al51-g2": [
+   {
+    "player": "O4",
+    "dwell": 1.05,
+    "from": 4.2179,
+    "to": 5.2632
+   },
+   {
+    "player": "O5",
+    "dwell": 0.72,
+    "from": 4.0117,
+    "to": 4.7271
+   }
+  ],
+  "e2al51-g3": [],
+  "e2al51-gap-corner": [],
+  "e2al51-gap-drop": [
+   {
+    "player": "O1",
+    "dwell": 1.72,
+    "from": 2.694,
+    "to": 4.4132
+   },
+   {
+    "player": "O5",
+    "dwell": 2.34,
+    "from": 2.7477,
+    "to": 5.085
+   }
+  ],
+  "e2al51-gap-shot": [],
+  "e2al51-hp-force": [],
+  "e2al51-hp-kick": [],
+  "e2al51-hp-low": [
+   {
+    "player": "O4",
+    "dwell": 1.84,
+    "from": 2.7378,
+    "to": 4.573
+   }
+  ],
+  "e2al51-hp-rev": [],
+  "e2al51-hp-shot": [],
+  "e2al51-m-base": [
+   {
+    "player": "O4",
+    "dwell": 1.05,
+    "from": 2.8499,
+    "to": 3.8953
+   }
+  ],
+  "e2al51-m-early": [],
+  "e2al51-m-perim": [],
+  "e2al51-m-static": [],
+  "e2al51-ov-skip": [],
+  "e2al51-ov-weak": [],
+  "e2al51-top": []
+ }
+}

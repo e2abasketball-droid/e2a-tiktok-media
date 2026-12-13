@@ -1,0 +1,44 @@
+{
+ "format": {
+  "ok": false,
+  "value": "1920x1080 h264 yuvj420p 30.00 fps (avg 30.00), audio aac 48000 Hz, 337.87 s"
+ },
+ "black": {
+  "ok": true,
+  "value": "0 black stretches []"
+ },
+ "frozen_list": [
+  [
+   32.2,
+   1.96667
+  ],
+  [
+   35.6,
+   0.666667
+  ],
+  [
+   36.8,
+   0.7
+  ],
+  [
+   39.0667,
+   0.766667
+  ],
+  [
+   331.9,
+   0.633333
+  ]
+ ],
+ "frozen": {
+  "ok": true,
+  "value": "5 still stretches >= 0.6 s (planned freezes/holds are expected; listed for review): [(32.2, 1.97), (35.6, 0.67), (36.8, 0.7), (39.07, 0.77), (331.9, 0.63)]"
+ },
+ "audio": {
+  "ok": true,
+  "value": "1 audio stream(s), 2 ch; digital silences > 1.2 s before the outro: []"
+ },
+ "missing_tex": {
+  "ok": true,
+  "value": "max magenta fraction 0.000 % over 338 sampled frames"
+ }
+}

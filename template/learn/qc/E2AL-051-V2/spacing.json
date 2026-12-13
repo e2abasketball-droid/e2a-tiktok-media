@@ -1,0 +1,118 @@
+{
+ "e2al51-cb-hilo": [],
+ "e2al51-cb-sc": [
+  [
+   "CLOSE",
+   "O4-O5",
+   6.2,
+   8.0,
+   "1.56 m apart"
+  ]
+ ],
+ "e2al51-crowd": [
+  [
+   "CROWD",
+   "O2<X3",
+   2.02,
+   2.02,
+   "1.31 m from the receiver at the catch"
+  ]
+ ],
+ "e2al51-form": [],
+ "e2al51-g1": [],
+ "e2al51-g2": [
+  [
+   "CLOSE",
+   "O4-O5",
+   7.55,
+   9.35,
+   "1.56 m apart"
+  ]
+ ],
+ "e2al51-g3": [
+  [
+   "CROWD",
+   "O3<X3",
+   3.02,
+   3.02,
+   "0.97 m from the receiver at the catch"
+  ],
+  [
+   "CROWD",
+   "O3<X1",
+   6.55,
+   6.55,
+   "0.95 m from the receiver at the catch"
+  ]
+ ],
+ "e2al51-gap-corner": [
+  [
+   "CROWD",
+   "O1<X3",
+   1.55,
+   1.55,
+   "1.28 m from the receiver at the catch"
+  ]
+ ],
+ "e2al51-gap-drop": [],
+ "e2al51-gap-shot": [],
+ "e2al51-hp-force": [
+  [
+   "CROWD",
+   "O5<X1",
+   2.0,
+   2.0,
+   "0.91 m from the receiver at the catch"
+  ]
+ ],
+ "e2al51-hp-kick": [],
+ "e2al51-hp-low": [],
+ "e2al51-hp-rev": [],
+ "e2al51-hp-shot": [],
+ "e2al51-m-base": [
+  [
+   "CLOSE",
+   "O4-O5",
+   3.7,
+   6.98,
+   "1.59 m apart"
+  ]
+ ],
+ "e2al51-m-early": [],
+ "e2al51-m-perim": [
+  [
+   "CROWD",
+   "O3<X3",
+   4.29,
+   4.29,
+   "1.23 m from the receiver at the catch"
+  ]
+ ],
+ "e2al51-m-static": [],
+ "e2al51-ov-skip": [
+  [
+   "CROWD",
+   "O3<X3",
+   1.36,
+   1.36,
+   "0.99 m from the receiver at the catch"
+  ],
+  [
+   "CROWD",
+   "O3<X1",
+   5.08,
+   5.08,
+   "0.95 m from the receiver at the catch"
+  ]
+ ],
+ "e2al51-ov-weak": [
+  [
+   "CROWD",
+   "O3<X3",
+   1.36,
+   1.36,
+   "0.99 m from the receiver at the catch"
+  ]
+ ],
+ "e2al51-top": []
+}
