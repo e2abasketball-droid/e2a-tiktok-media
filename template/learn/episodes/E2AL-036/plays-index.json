@@ -103,15 +103,15 @@
  },
  "e2al36-c5-triangle": {
   "title": "E2AL-036 support triangle: middle, sideline ahead, safety behind, weak side",
-  "duration": 6.736,
+  "duration": 6.65,
   "marks": {
    "start": 0.0,
    "entry": 0.2,
    "cross": 1.11,
    "creep": 1.2,
    "trap": 2.8,
-   "triangle": 5.136,
-   "end": 6.736
+   "triangle": 5.05,
+   "end": 6.65
   }
  },
  "e2al36-c6-middle": {
@@ -165,7 +165,7 @@
  },
  "e2al36-c6-cross": {
   "title": "E2AL-036 mistake: the long cross-court pass, the interceptor steals",
-  "duration": 8.17,
+  "duration": 7.688,
   "marks": {
    "start": 0.0,
    "entry": 0.2,
@@ -173,8 +173,8 @@
    "creep": 1.2,
    "trap": 2.8,
    "steal": 4.32,
-   "steal_c": 5.77,
-   "end": 8.17
+   "steal_c": 5.288,
+   "end": 7.688
   }
  },
  "e2al36-c7-attack": {
@@ -236,7 +236,7 @@
  },
  "e2al36-c8-reverse": {
   "title": "E2AL-036 1-3-1 wing trap: middle, the baseline defender stays, reverse, swing again",
-  "duration": 8.61,
+  "duration": 8.469,
   "marks": {
    "start": 0.0,
    "to the wing": 0.3,
@@ -247,8 +247,8 @@
    "reverse_c": 4.941,
    "recover": 4.941,
    "swing": 6.141,
-   "swing_c": 7.01,
-   "end": 8.61
+   "swing_c": 6.869,
+   "end": 8.469
   }
  },
  "e2al36-m1-corner": {
@@ -258,7 +258,7 @@
    "start": 0.0,
    "m": 0.2,
    "baseline": 0.3,
-   "trap": 2.978,
+   "trap": 3.128,
    "end": 5.378
   }
  },
@@ -333,7 +333,7 @@
  },
  "e2al36-g1-avoid": {
   "title": "E2AL-036 game 1: read the second defender, pass before the trap closes",
-  "duration": 9.347,
+  "duration": 9.494,
   "marks": {
    "start": 0.0,
    "entry": 0.2,
@@ -343,11 +343,11 @@
    "early_c": 3.158,
    "drive": 3.658,
    "dump": 5.032,
-   "dump_c": 5.408,
-   "layup": 7.747,
-   "layup_in": 8.147,
-   "gather": 7.149,
-   "end": 9.347
+   "dump_c": 5.332,
+   "layup": 7.894,
+   "layup_in": 8.294,
+   "gather": 7.296,
+   "end": 9.494
   }
  },
  "e2al36-g2-sideline": {
@@ -371,22 +371,22 @@
  },
  "e2al36-g3-corner": {
   "title": "E2AL-036 game 3: corner trap, pass out, four on three, one more pass",
-  "duration": 11.883,
+  "duration": 11.849,
   "marks": {
    "start": 0.0,
    "baseline": 0.3,
    "trap": 2.619,
    "out": 3.519,
-   "out_c": 4.281,
+   "out_c": 4.247,
    "recover": 3.519,
-   "drive": 4.781,
-   "kick": 5.884,
-   "kick_c": 6.624,
-   "extra": 7.624,
-   "extra_c": 8.263,
-   "shot": 9.013,
-   "shot_in": 10.083,
-   "end": 11.883
+   "drive": 4.747,
+   "kick": 5.85,
+   "kick_c": 6.59,
+   "extra": 7.59,
+   "extra_c": 8.229,
+   "shot": 8.979,
+   "shot_in": 10.049,
+   "end": 11.849
   }
  }
 }

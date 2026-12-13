@@ -91,7 +91,7 @@ def c1_half():
     st = drib(p, 'O1', e, e + 0.6, [(5.85, 11.35)], 'adjust')        # last bounce, then he stops: trapped
     p.chin('O1', st + 0.05, st + 2.4)
     p.move('O2', e - 0.8, [(5.9, 7.2)], 'adjust')
-    p.move('O4', e - 0.6, [(2.6, 4.8)], 'adjust')
+    p.move('O4', e - 0.6, [(2.8, 4.8)], 'adjust')
     return reg(p, end=st + 2.6)
 
 
@@ -149,7 +149,7 @@ def c1_wing():
 def c1_corner():
     """deep corner: O2 drives baseline into the corner, D2 + D5 trap there (sideline + baseline)"""
     p = setup_hc('e2al36-c1-corner', 'E2AL-036 corner trap: sideline and baseline close two sides',
-                 off={'O2': (6.0, 5.6), 'O1': (1.6, 9.4), 'O4': (-0.6, 5.4), 'O5': (-2.6, 2.4)}, ball='O2')
+                 off={'O2': (6.0, 5.6), 'O1': (1.6, 9.4), 'O4': (-0.6, 6.05), 'O5': (-2.75, 2.4)}, ball='O2')
     p.pb['live'] = True
     e = drib(p, 'O2', 0.3, 1.9, [(6.55, 3.2), (6.6, 1.6)], 'run', mark='baseline')
     p.trap('X2', 'X5', 'O2', e - 1.1, until=e + 3.0, site='CORNER', arrive=1.3)
@@ -360,7 +360,7 @@ def c7_reset():
 
 
 # ============================================================================================================ chapter 8 (1-3-1)
-O131 = {'O1': (2.3, 8.55), 'O2': (-5.6, 3.6), 'O3': (-2.4, 8.7), 'O4': (-0.9, 5.4), 'O5': (4.3, 1.0)}
+O131 = {'O1': (2.3, 8.55), 'O2': (-5.6, 3.6), 'O3': (-2.4, 8.7), 'O4': (-0.9, 6.05), 'O5': (4.3, 1.0)}   # O4 above the FT line (C-036-1)
 WING_BALL = (5.1, 7.2)
 
 
@@ -433,7 +433,7 @@ def m1_corner():
     p.pb['live'] = True
     p.mark('m', 0.2)
     e = drib(p, 'O2', 0.3, 2.0, [(6.4, 4.0), (6.55, 1.5)], 'run', mark='baseline')
-    p.trap('X2', 'X5', 'O2', e - 1.1, until=e + 2.6, site='CORNER', arrive=1.3)
+    p.trap('X2', 'X5', 'O2', e - 1.1, until=e + 2.6, site='CORNER', arrive=1.45)
     p.rotate(e - 0.4, interceptor=('X1', 'O1', 'O4', 0.5), goalie=('X4', 'O5', 'O4', 0.6), middle=('X3', 'O3', 'O1', 0.6))
     p.chin('O2', e + 0.05, e + 2.4)
     p.flags['mistake'] = 'corner'
@@ -471,7 +471,7 @@ def m5_outlet():
                      rot_spec=dict(interceptor=('X4', 'O4', 'O2', 0.5), goalie=('X5', 'O5', 'O3'), middle=('X3', 'O3', 'O1', 0.45)))
     st = stopped(p, e)
     p.chin('O1', st + 0.02, st + 2.6)
-    p.move('O4', e - 0.9, [(2.0, 7.2), (3.1, 9.3)], 'cut', tag='flash')
+    p.move('O4', e - 0.9, [(2.25, 7.2), (3.1, 9.3)], 'cut', tag='flash')
     p.move('O2', e - 0.7, [(4.2, 9.0)], 'jog', tag='same spot')
     p.flags['mistake'] = 'same-outlet'
     return reg(p, end=st + 2.8)

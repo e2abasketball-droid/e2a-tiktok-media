@@ -3,7 +3,7 @@
  "reference_db": -19.2,
  "voice_in": {
   "I": -24.8,
-  "LRA": 3.2,
+  "LRA": 3.1,
   "TP": -5.0
  },
  "voice_out": {
@@ -18,7 +18,7 @@
    "target_off": 0.0,
    "level_in_db": -18.14,
    "gain_db": 0.0,
-   "level_out_rel_db": 1.06
+   "level_out_rel_db": 1.04
   },
   {
    "text": "Chapter one. Understanding half-court traps.",
@@ -26,7 +26,7 @@
    "target_off": 0.0,
    "level_in_db": -19.35,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.29
+   "level_out_rel_db": -0.31
   },
   {
    "text": "Some defenses wait until you cross half court. Then they trap where the floor is small.",
@@ -34,7 +34,7 @@
    "target_off": 0.0,
    "level_in_db": -18.8,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.42
+   "level_out_rel_db": 0.4
   },
   {
    "text": "Four common places. The sideline near half court. The wing. The deep corner. And after a ball screen, when both defenders jump the ball.",
@@ -42,7 +42,7 @@
    "target_off": 0.0,
    "level_in_db": -19.06,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.14
+   "level_out_rel_db": 0.12
   },
   {
    "text": "Why there? The sideline and the baseline are out of bounds. Touch the line with the ball, and it is the other team's ball.",
@@ -50,7 +50,7 @@
    "target_off": 0.0,
    "level_in_db": -18.37,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.91
+   "level_out_rel_db": 0.89
   },
   {
    "text": "And once your team controls the ball in the frontcourt, you cannot take it back. The center line belongs to the backcourt. Step on it with the ball, and it is a violation.",
@@ -58,7 +58,7 @@
    "target_off": 0.0,
    "level_in_db": -18.92,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.3
+   "level_out_rel_db": 0.28
   },
   {
    "text": "So near half court, the ball handler has only half the floor. The defense uses the lines as extra defenders.",
@@ -66,7 +66,7 @@
    "target_off": 0.0,
    "level_in_db": -18.54,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.77
+   "level_out_rel_db": 0.75
   },
   {
    "text": "Chapter two. Recognizing the trap before it happens.",
@@ -74,7 +74,7 @@
    "target_off": 0.0,
    "level_in_db": -19.7,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.47
+   "level_out_rel_db": -0.49
   },
   {
    "text": "A trap is visible before it arrives. Watch the second defender.",
@@ -82,7 +82,7 @@
    "target_off": 0.0,
    "level_in_db": -19.4,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.06
+   "level_out_rel_db": -0.08
   },
   {
    "text": "He leaves his man and creeps toward the ball. His stance pushes you to the sideline. You hear the call. Your space gets smaller.",
@@ -90,7 +90,7 @@
    "target_off": 0.0,
    "level_in_db": -19.88,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.53
+   "level_out_rel_db": -0.55
   },
   {
    "text": "Read it early, and pass before the trap closes. A trap you avoid is easier than a trap you escape.",
@@ -98,7 +98,7 @@
    "target_off": 0.0,
    "level_in_db": -19.06,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.24
+   "level_out_rel_db": 0.22
   },
   {
    "text": "Chapter three. Maintaining a live dribble.",
@@ -106,7 +106,7 @@
    "target_off": 0.0,
    "level_in_db": -19.28,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.01
+   "level_out_rel_db": -0.03
   },
   {
    "text": "If you still have your dribble, you still have options.",
@@ -114,7 +114,7 @@
    "target_off": 0.0,
    "level_in_db": -18.55,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.78
+   "level_out_rel_db": 0.76
   },
   {
    "text": "Retreat dribble: two or three controlled steps back, away from the trap. Stay inside the lines, and stay off the center line.",
@@ -122,7 +122,7 @@
    "target_off": 0.0,
    "level_in_db": -19.5,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.27
+   "level_out_rel_db": -0.29
   },
   {
    "text": "Change direction, stay balanced, eyes up. Every step back opens a better passing angle.",
@@ -130,7 +130,7 @@
    "target_off": 0.0,
    "level_in_db": -19.26,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.22
+   "level_out_rel_db": -0.24
   },
   {
    "text": "But dribbling is not always the answer. When the angle is open, release the ball.",
@@ -138,7 +138,7 @@
    "target_off": 0.0,
    "level_in_db": -19.02,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.28
+   "level_out_rel_db": 0.26
   },
   {
    "text": "Chapter four. Ball protection and pivoting.",
@@ -146,7 +146,7 @@
    "target_off": 0.0,
    "level_in_db": -20.32,
    "gain_db": 0.0,
-   "level_out_rel_db": -1.03
+   "level_out_rel_db": -1.05
   },
   {
    "text": "If the trap closes after you stop, protect the ball. High and tight, or low and away from their hands.",
@@ -154,7 +154,7 @@
    "target_off": 0.0,
    "level_in_db": -18.8,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.44
+   "level_out_rel_db": 0.43
   },
   {
    "text": "Keep your pivot foot down. Step through, step back, and turn to face the court. Lift the pivot foot before the release, and it is traveling.",
@@ -162,7 +162,7 @@
    "target_off": 0.0,
    "level_in_db": -19.88,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.69
+   "level_out_rel_db": -0.71
   },
   {
    "text": "Eyes up. Find the open teammate. Fake to move the hands, then pass. Holding the ball while closely guarded, you have five seconds.",
@@ -170,7 +170,7 @@
    "target_off": 0.0,
    "level_in_db": -19.0,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.22
+   "level_out_rel_db": 0.2
   },
   {
    "text": "No panic passes, and no jumping without a target. Jump and land with the ball, and it is traveling.",
@@ -178,7 +178,7 @@
    "target_off": 0.0,
    "level_in_db": -18.88,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.31
+   "level_out_rel_db": 0.29
   },
   {
    "text": "Chapter five. Creating support triangles.",
@@ -186,7 +186,7 @@
    "target_off": 0.0,
    "level_in_db": -20.3,
    "gain_db": 0.0,
-   "level_out_rel_db": -1.19
+   "level_out_rel_db": -1.21
   },
   {
    "text": "Two defenders are on the ball, so somebody is open. Teammates must get there.",
@@ -194,7 +194,7 @@
    "target_off": 0.0,
    "level_in_db": -18.89,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.33
+   "level_out_rel_db": 0.31
   },
   {
    "text": "One player flashes to the middle. One comes to the sideline, ahead of the ball. One stays behind the ball as a safety, in the frontcourt. The weak side spaces for the reversal.",
@@ -202,7 +202,7 @@
    "target_off": 0.0,
    "level_in_db": -19.48,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.22
+   "level_out_rel_db": -0.24
   },
   {
    "text": "Static teammates let three defenders guard four. Moving teammates make the trap a gamble.",
@@ -210,7 +210,7 @@
    "target_off": 0.0,
    "level_in_db": -19.09,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.2
+   "level_out_rel_db": 0.18
   },
   {
    "text": "Chapter six. Passing out of a trap.",
@@ -218,7 +218,7 @@
    "target_off": 0.0,
    "level_in_db": -19.57,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.59
+   "level_out_rel_db": -0.61
   },
   {
    "text": "The defense decides the pass. If the gap between the trappers is open, pass through the middle.",
@@ -226,7 +226,7 @@
    "target_off": 0.0,
    "level_in_db": -18.83,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.25
+   "level_out_rel_db": 0.23
   },
   {
    "text": "If the middle is closed, use the nearby safety.",
@@ -234,7 +234,7 @@
    "target_off": 0.0,
    "level_in_db": -19.03,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.26
+   "level_out_rel_db": 0.24
   },
   {
    "text": "If the rotation is late, pass beyond the trap, up the sideline. Then reverse the ball to the weak side.",
@@ -242,7 +242,7 @@
    "target_off": 0.0,
    "level_in_db": -18.37,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.84
+   "level_out_rel_db": 0.82
   },
   {
    "text": "Avoid the long cross-court pass. It floats. The interceptor is waiting.",
@@ -250,7 +250,7 @@
    "target_off": 0.0,
    "level_in_db": -19.76,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.59
+   "level_out_rel_db": -0.61
   },
   {
    "text": "Chapter seven. Exploiting the four-on-three.",
@@ -258,7 +258,7 @@
    "target_off": 0.0,
    "level_in_db": -19.56,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.31
+   "level_out_rel_db": -0.33
   },
   {
    "text": "When the ball leaves the trap, two defenders are left behind it. Four attackers against three.",
@@ -266,7 +266,7 @@
    "target_off": 0.0,
    "level_in_db": -18.87,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.43
+   "level_out_rel_db": 0.41
   },
   {
    "text": "Attack right away. Catch in the middle, turn to the rim. Drive and kick. One more pass if the help arrives.",
@@ -274,7 +274,7 @@
    "target_off": 0.0,
    "level_in_db": -18.81,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.34
+   "level_out_rel_db": 0.32
   },
   {
    "text": "Look weak side. The last defender cannot guard two players.",
@@ -282,7 +282,7 @@
    "target_off": 0.0,
    "level_in_db": -19.43,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.18
+   "level_out_rel_db": -0.2
   },
   {
    "text": "If the defense recovers, the advantage is gone. Reset, and run your offense.",
@@ -290,23 +290,23 @@
    "target_off": 0.0,
    "level_in_db": -19.28,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.1
+   "level_out_rel_db": -0.12
   },
   {
    "text": "Chapter eight. Breaking a 1-3-1 half-court trap.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.14,
+   "level_in_db": -18.98,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.01
+   "level_out_rel_db": 0.19
   },
   {
-   "text": "In E2A Learn thirty-five, the 1-3-1 traps the wing with the chaser and the wing defender.",
+   "text": "The 1-3-1 traps the wing with the chaser and the wing defender.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.48,
+   "level_in_db": -18.92,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.85
+   "level_out_rel_db": 0.4
   },
   {
    "text": "Put a player in the middle, behind the chaser. Put two more on the diagonals: the short corner and the opposite slot.",
@@ -314,7 +314,7 @@
    "target_off": 0.0,
    "level_in_db": -18.78,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.54
+   "level_out_rel_db": 0.52
   },
   {
    "text": "Wing trap. Pass to the middle, and turn. Now the baseline defender must choose. Hit the short corner, or reverse to the weak side.",
@@ -322,7 +322,7 @@
    "target_off": 0.0,
    "level_in_db": -19.17,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.05
+   "level_out_rel_db": 0.03
   },
   {
    "text": "Watch the defense recover into shape. No shot? Swing it again.",
@@ -330,15 +330,15 @@
    "target_off": 0.0,
    "level_in_db": -19.16,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.09
+   "level_out_rel_db": -0.11
   },
   {
    "text": "Chapter nine. Common mistakes.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.97,
+   "level_in_db": -19.98,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.93
+   "level_out_rel_db": -0.96
   },
   {
    "text": "Dribbling into the corner. Pass before you get there.",
@@ -346,7 +346,7 @@
    "target_off": 0.0,
    "level_in_db": -19.61,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.28
+   "level_out_rel_db": -0.3
   },
   {
    "text": "Ending the dribble too early. Keep it alive until you have an angle.",
@@ -354,7 +354,7 @@
    "target_off": 0.0,
    "level_in_db": -18.73,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.67
+   "level_out_rel_db": 0.65
   },
   {
    "text": "Jumping without a pass. Stay on the floor and pivot.",
@@ -362,7 +362,7 @@
    "target_off": 0.0,
    "level_in_db": -20.04,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.68
+   "level_out_rel_db": -0.7
   },
   {
    "text": "Static teammates. Move to the ball and give a target.",
@@ -370,15 +370,15 @@
    "target_off": 0.0,
    "level_in_db": -20.01,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.74
+   "level_out_rel_db": -0.76
   },
   {
    "text": "Two players in the same outlet. One defender guards both. Spread out.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.62,
+   "level_in_db": -19.63,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.32
+   "level_out_rel_db": -0.34
   },
   {
    "text": "Forcing the pass. A lob over the trap becomes a steal.",
@@ -386,7 +386,7 @@
    "target_off": 0.0,
    "level_in_db": -19.39,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.18
+   "level_out_rel_db": -0.2
   },
   {
    "text": "Forgetting the center line. One step back across it is a backcourt violation.",
@@ -394,7 +394,7 @@
    "target_off": 0.0,
    "level_in_db": -20.16,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.99
+   "level_out_rel_db": -1.01
   },
   {
    "text": "Rushing the shot. You escaped the pressure. Now find the best shot.",
@@ -402,7 +402,7 @@
    "target_off": 0.0,
    "level_in_db": -19.89,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.66
+   "level_out_rel_db": -0.68
   },
   {
    "text": "Chapter ten. Complete game situations.",
@@ -410,7 +410,7 @@
    "target_off": 0.0,
    "level_in_db": -20.89,
    "gain_db": 0.19,
-   "level_out_rel_db": -1.47
+   "level_out_rel_db": -1.49
   },
   {
    "text": "Three possessions at game speed.",
@@ -418,7 +418,7 @@
    "target_off": 0.0,
    "level_in_db": -18.38,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.67
+   "level_out_rel_db": 0.65
   },
   {
    "text": "Possession one. The guard reads the second defender and passes before the trap closes.",
@@ -426,7 +426,7 @@
    "target_off": 0.0,
    "level_in_db": -19.23,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.08
+   "level_out_rel_db": 0.06
   },
   {
    "text": "Possession two. A sideline trap closes. Pivot, the middle flash, and reverse.",
@@ -434,7 +434,7 @@
    "target_off": 0.0,
    "level_in_db": -23.03,
    "gain_db": 2.32,
-   "level_out_rel_db": -2.16
+   "level_out_rel_db": -2.18
   },
   {
    "text": "Possession three. A corner trap. Pass out, four on three, one more pass, open shot.",
@@ -442,7 +442,7 @@
    "target_off": 0.0,
    "level_in_db": -18.33,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.9
+   "level_out_rel_db": 0.88
   },
   {
    "text": "Key takeaways. See the trap early. Keep your dribble while it helps. Pivot and protect the ball. Give the passer a triangle. Pass, then attack the numbers. And respect the lines.",
@@ -450,7 +450,7 @@
    "target_off": 0.0,
    "level_in_db": -19.89,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.68
+   "level_out_rel_db": -0.7
   },
   {
    "text": "Break the trap with your eyes, your feet, and your teammates. E2A Learn. More than a game.",
@@ -458,11 +458,11 @@
    "target_off": 0.0,
    "level_in_db": -18.87,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.34
+   "level_out_rel_db": 0.32
   }
  ],
  "mix": {
-  "I": -14.7,
+  "I": -14.6,
   "LRA": 3.2,
   "TP": -1.5
  }

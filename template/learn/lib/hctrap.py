@@ -46,8 +46,10 @@ RIM = (0.0, 1.575)
 HALF = 14.0
 
 # half-court set (coach frame, FIBA frontcourt) and the classic start of a sideline-near-half trap
-HC_SET = {'O1': (0.0, 9.7), 'O2': (5.3, 7.3), 'O3': (-5.3, 7.3), 'O4': (2.5, 4.6), 'O5': (-2.6, 2.5)}
-HC_ENTRY = {'O1': (2.4, 16.2), 'O2': (5.6, 7.9), 'O3': (-5.4, 7.6), 'O4': (2.2, 4.4), 'O5': (-2.4, 2.6)}
+# 13 Dec 2026 (QA SYS-1 / C-036-1): the bigs start OUTSIDE the restricted area (|x| = 2.75 = playkit L/R_BLOCK; the lane lines
+# belong to the area, FIBA art. 2.5.3 / 26). V1 had them 0.05-0.25 m inside, standing still: 3-second violations.
+HC_SET = {'O1': (0.0, 9.7), 'O2': (5.3, 7.3), 'O3': (-5.3, 7.3), 'O4': (2.75, 4.6), 'O5': (-2.75, 2.5)}
+HC_ENTRY = {'O1': (2.4, 16.2), 'O2': (5.6, 7.9), 'O3': (-5.4, 7.6), 'O4': (2.75, 4.4), 'O5': (-2.75, 2.6)}
 # trap sides (unit vectors from the ball handler, RIGHT side of the floor; mirrored with side = -1)
 SITES = {
     'SIDE_HALF': {'on': (-0.45, 0.89), 'tr': (-0.5, -0.87)},     # on-ball D between him and the centre line, trapper from below
@@ -57,7 +59,7 @@ SITES = {
 }
 SPOTS_HC = {
     'R_SIDE_HALF': (5.9, 11.6), 'R_WING_HI': (5.4, 8.6), 'R_CORNER': (6.6, 1.3), 'MIDDLE': (0.4, 9.9),
-    'R_SAFETY': (2.2, 12.6), 'L_SLOT': (-2.6, 9.0), 'R_SHORT': (4.2, 1.1), 'FT': (0.0, 5.8), 'R_ELBOW': (2.3, 5.6),
+    'R_SAFETY': (2.2, 12.6), 'L_SLOT': (-2.6, 9.0), 'R_SHORT': (4.2, 1.1), 'FT': (0.0, 6.05), 'R_ELBOW': (2.75, 6.0),
 }
 
 

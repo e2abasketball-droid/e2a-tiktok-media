@@ -123,7 +123,7 @@ def build(words, voice, music=None):
         w = L[k][-1]
         return min(w['end'], w['start'] + 0.9)
 
-    def W(k, word, n=0):
+    def W(k, word, n=0):    # n counts case-INSENSITIVE hits: 'The' n=0 can be a lowercase 'the' (V2 fixed 6/9/23/29)
         hits = [w['start'] for w in L[k] if norm(w['text']) == norm(word)]
         assert len(hits) > n, (k, word, [w['text'] for w in L[k]])
         return hits[n]
@@ -264,9 +264,9 @@ def build(words, voice, music=None):
     t0, t1 = t1, chcut(2)
     clip('01-half', t0, t1, 'c1-half', [(t0, mh['trap'] - 1.0), (W(6, 'defense'), mh['trap'] + 0.3), (t1, DUR['c1-half'] - 0.2)],
          [key(t0, C_SIDE), key(t1, push(C_TOP, 0.98), 'linear')],
-         [SIDELINE(W(6, 'lines'), t1), CENTER(W(6, 'lines') + 0.15, t1), space(4.2, 10.0, W(6, 'only'), W(6, 'The'), 2.2, color=GOLD),
+         [SIDELINE(W(6, 'lines'), t1), CENTER(W(6, 'lines') + 0.15, t1), space(4.2, 10.0, W(6, 'only'), W(6, 'The', 2), 2.2, color=GOLD),
           trap_area('c1-half', mh['trap'] + 0.4, W(6, 'defense'), t1, 'X1', 'X2')],
-         [pin('O1', 'HALF THE FLOOR', W(6, 'only'), W(6, 'The') - 0.1, 'gold'), pin('X1', 'LINES = EXTRA DEFENDERS', W(6, 'lines'), t1, 'red')], maxv=1.0)
+         [pin('O1', 'HALF THE FLOOR', W(6, 'only'), W(6, 'The', 2) - 0.1, 'gold'), pin('X1', 'LINES = EXTRA DEFENDERS', W(6, 'lines'), t1, 'red')], maxv=1.0)
 
     # =========================================================================================== CH2 RECOGNIZING
     cut['ch2'] = t0 = chcut(2)
@@ -276,11 +276,11 @@ def build(words, voice, music=None):
     clip('02-visible', t0, t1, 'c2-read', [(t0, 0.0), (t1, m2['creep'] + 0.2)], [key(t0, C_HALF), key(t1, C_TOP)],
          [ring('X2', W(8, 'second') - 0.2, t1, RED, 1.05, True)], [pin('X2', 'THE SECOND DEFENDER', W(8, 'second'), t1, 'red')], maxv=0.6)
     t0, t1 = t1, nxt(10)
-    clip('02-creep', t0, t1, 'c2-read', [(t0, m2['creep'] + 0.2), (W(9, 'His'), m2['read'] - 0.7), (W(9, 'You'), m2['read'] - 0.2), (t1, m2['early'] - 0.15)],
+    clip('02-creep', t0, t1, 'c2-read', [(t0, m2['creep'] + 0.2), (W(9, 'His', 1), m2['read'] - 0.7), (W(9, 'You', 1), m2['read'] - 0.2), (t1, m2['early'] - 0.15)],
          hold(C_TOP, t0, t1), [route('X2', m2['creep'], m2['early'], S(9), t1, RED, True), ring('X2', t0, t1, RED, 1.05),
                                SIDELINE(W(9, 'sideline'), t1), space(*pos('c2-read', 'O1', m2['early']), W(9, 'Your'), t1, 1.6, color=RED)],
-         [pin('X2', 'LEAVES HIS MAN', S(9), W(9, 'creeps') - 0.1, 'red'), pin('X2', 'CREEPS TO THE BALL', W(9, 'creeps'), W(9, 'His') - 0.1, 'red'),
-          pin('X2', 'PUSHES TO THE SIDELINE', W(9, 'His'), W(9, 'You') - 0.1, 'red'), pin('X2', '"TRAP!"', W(9, 'You'), W(9, 'Your') - 0.1, 'red'),
+         [pin('X2', 'LEAVES HIS MAN', S(9), W(9, 'creeps') - 0.1, 'red'), pin('X2', 'CREEPS TO THE BALL', W(9, 'creeps'), W(9, 'His', 1) - 0.1, 'red'),
+          pin('X2', 'PUSHES TO THE SIDELINE', W(9, 'His', 1), W(9, 'You', 1) - 0.1, 'red'), pin('X2', '"TRAP!"', W(9, 'You', 1), W(9, 'Your') - 0.1, 'red'),
           pin('O1', 'LESS SPACE', W(9, 'Your'), t1, 'white')], maxv=0.5)
     t0, t1 = t1, chcut(3)
     clip('02-early', t0, t1, 'c2-read', [(t0, m2['early'] - 0.15), (W(10, 'pass'), m2['early']), (W(10, 'A'), m2['attack']), (t1, DUR['c2-read'] - 0.1)],
@@ -352,7 +352,7 @@ def build(words, voice, music=None):
          [pin('X2', 'TWO ON THE BALL', S(22) + 0.2, W(22, 'somebody') - 0.1, 'red'), pin('O4', 'SOMEBODY IS OPEN', W(22, 'somebody'), t1, 'gold')], maxv=0.6)
     t0, t1 = t1, nxt(24)
     ts = m5['trap'] + 0.2
-    clip('05-triangle', t0, t1, 'c5-triangle', [(t0, ts), (W(23, 'One', 2), ts + 1.2), (W(23, 'The'), m5['triangle'] - 0.3), (t1, m5['triangle'] + 0.8)],
+    clip('05-triangle', t0, t1, 'c5-triangle', [(t0, ts), (W(23, 'One', 2), ts + 1.2), (W(23, 'The', 5), m5['triangle'] - 0.3), (t1, m5['triangle'] + 0.8)],
          hold(C_SIDE_P, t0, t1),
          [lane('O1', 'O4', W(23, 'middle'), t1), lane('O1', 'O2', W(23, 'ahead'), t1), lane('O1', 'O3', W(23, 'safety'), t1), ring('O5', W(23, 'weak'), t1, GOLD, 1.0, True)],
          [pin('O4', 'MIDDLE', W(23, 'flashes'), t1, 'gold'), pin('O2', 'AHEAD', W(23, 'ahead') - 0.1, t1, 'gold'),
@@ -393,9 +393,9 @@ def build(words, voice, music=None):
           pin('O5', 'REVERSE · WEAK SIDE', W(28, 'reverse'), t1, 'gold')], maxv=1.12)
     t0, t1 = t1, chcut(7)
     m6c = M['c6-cross']
-    clip('06-cross', t0, t1, 'c6-cross', [(t0, m6c['trap'] + 0.3), (W(29, 'pass'), m6c['steal']), (W(29, 'The'), m6c['steal_c'] - 0.2), (t1, DUR['c6-cross'] - 0.1)],
-         [key(t0, C_SIDE), key(t1, C_HALF)], passes('c6-cross', 0, 9, t0, t1, RED) + [ring('X3', W(29, 'The') - 0.4, t1, RED, 1.05)],
-         [pin('O1', 'LONG CROSS-COURT PASS', S(29), W(29, 'It') - 0.1, 'red'), pin('X3', 'THE INTERCEPTOR', W(29, 'The'), t1, 'red')], maxv=1.0)
+    clip('06-cross', t0, t1, 'c6-cross', [(t0, m6c['trap'] + 0.3), (W(29, 'pass'), m6c['steal']), (W(29, 'The', 1), m6c['steal_c'] - 0.2), (t1, DUR['c6-cross'] - 0.1)],
+         [key(t0, C_SIDE), key(t1, C_HALF)], passes('c6-cross', 0, 9, t0, t1, RED) + [ring('X3', W(29, 'The', 1) - 0.4, t1, RED, 1.05)],
+         [pin('O1', 'LONG CROSS-COURT PASS', S(29), W(29, 'It') - 0.1, 'red'), pin('X3', 'THE INTERCEPTOR', W(29, 'The', 1), t1, 'red')], maxv=1.0)
     item('caption', S(29), t1 + 0.1, text='AVOID THE LONG CROSS-COURT PASS', tone='red')
 
     # =========================================================================================== CH7 4 ON 3
@@ -424,13 +424,13 @@ def build(words, voice, music=None):
 
     # =========================================================================================== CH8 1-3-1
     cut['ch8'] = t0 = chcut(8)
-    chapter(8, t0, 'The E2AL-035 trap, from the offense')
+    chapter(8, t0, 'The 1-3-1 Half-Court Trap, from the offense')   # V2 SYS-11: cite by title
     m8 = M['c8-short']
     t1 = nxt(37)
     clip('08-131', t0, t1, 'c8-short', [(t0, 0.0), (W(36, 'traps'), m8['trap'] - 0.3), (t1, m8['middle'] - 0.15)], [key(t0, C_HALF), key(W(36, 'traps'), C_WING), key(t1, C_WING)],
          [band(['X2', 'X3', 'X4'], S(36) + 0.4, W(36, 'traps'), WHITE, 0.16), trap_area('c8-short', m8['trap'] + 0.5, W(36, 'traps') + 0.3, t1, 'X1', 'X4')],
          [pin('X1', 'THE CHASER', W(36, 'chaser'), t1, 'red'), pin('X4', 'THE WING DEFENDER', W(36, 'wing', 1), t1, 'red')], maxv=0.9)
-    item('caption', S(36) + 0.2, W(36, 'traps') - 0.1, text='1-3-1 HALF-COURT TRAP', sub='E2AL-035')
+    item('caption', S(36) + 0.2, W(36, 'traps') - 0.1, text='1-3-1 HALF-COURT TRAP', sub='The 1-3-1 Half-Court Trap')
     t0, t1 = t1, nxt(38)
     clip('08-spots', t0, t1, 'c8-short', [(t0, m8['middle'] - 0.15), (t1, m8['middle'] - 0.05)], hold(C_WING, t0, t1),
          [ring('O4', S(37), t1, GOLD, 1.05, True), ring('O5', W(37, 'short'), t1, GOLD, 1.0, True), ring('O3', W(37, 'opposite'), t1, GOLD, 1.0, True),
@@ -460,13 +460,13 @@ def build(words, voice, music=None):
     chapter(9, cut['ch9'], 'Mistake → correct execution')
     #  line, fix word (None = no spoken fix), bad play, bad event, bad caption, red rings, good play, good start, fix caption, gold rings, camera
     MI = [(41, 'Pass', 'm1-corner', M['m1-corner']['trap'] + 0.6, 'DRIBBLING INTO THE CORNER', ['O2'],
-           'c2-read', M['c2-read']['read'] - 0.3, 'PASS BEFORE YOU GET THERE', ['O2'], C_CORNER, C_TOP),
+           'c2-read', M['c2-read']['read'] - 0.3, 'PASS BEFORE THE CORNER', ['O2'], C_CORNER, C_TOP),
           (42, 'Keep', 'm2-early', M['m2-early']['trap'] + 0.9, 'ENDING THE DRIBBLE TOO EARLY', ['O1'],
-           'c3-retreat', M['c3-retreat']['retreat'] - 0.2, 'KEEP IT ALIVE UNTIL YOU HAVE AN ANGLE', ['O1'], C_TOP, C_TOP),
-          (43, 'Stay', 'm3-jump', M['m3-jump']['steal_c'] + 0.3, 'JUMPING WITHOUT A PASS · STEAL', ['O1'],
-           'c4-pivot', M['c4-pivot']['pivot'] - 0.3, 'STAY ON THE FLOOR · PIVOT', ['O1'], C_TOP, C_TOP),
+           'c3-retreat', M['c3-retreat']['retreat'] - 0.2, 'KEEP IT ALIVE FOR AN ANGLE', ['O1'], C_TOP, C_TOP),
+          (43, 'Stay', 'm3-jump', M['m3-jump']['steal_c'] + 0.3, 'LEAVING THE FLOOR · STEAL', ['O1'],
+           'c4-pivot', M['c4-pivot']['pivot'] - 0.3, 'FEET DOWN · PIVOT', ['O1'], C_TOP, C_TOP),
           (44, 'Move', 'c5-static', M['c5-static']['trap'] + 2.0, 'STATIC TEAMMATES', ['O2', 'O3', 'O4'],
-           'c5-triangle', M['c5-triangle']['trap'] - 0.2, 'MOVE TO THE BALL · GIVE A TARGET', ['O4', 'O2', 'O3'], C_SIDE, C_SIDE),
+           'c5-triangle', M['c5-triangle']['trap'] - 0.2, 'MOVE TO GIVE A TARGET', ['O4', 'O2', 'O3'], C_SIDE, C_SIDE),
           (45, 'Spread', 'm5-outlet', M['m5-outlet']['trap'] + 2.2, 'TWO IN THE SAME OUTLET', ['O2', 'O4'],
            'c5-triangle', M['c5-triangle']['trap'] + 0.4, 'SPREAD OUT', ['O2', 'O4'], C_SIDE, C_SIDE),
           (46, None, 'c6-cross', M['c6-cross']['steal_c'] + 0.4, 'FORCING THE LOB · STEAL', ['O1', 'X3'], None, 0, '', [], C_SIDE, None),
@@ -486,12 +486,12 @@ def build(words, voice, music=None):
              passes(bad, 0, 99, a, gc, RED) + [ring(p, a + 0.3, gc, RED, 1.05) for p in rb] + extra, maxv=1.12)
         va = max(a, S(k) - 0.2)
         item('verdict', va + 0.02, gc, kind='mistake', label=f'MISTAKE #{i + 1}', hold=1.4)
-        item('caption', va + 0.35, gc, text=txt, tone='red')
+        item('caption', va + 0.25, gc, text=txt, tone='red')     # V2 SYS-7: 0.1 s earlier
         if cw:
             clip(f'09-m{i + 1}-good', gc, b, good, [(gc, pg), (b, min(DUR[good], pg + 1.0 * (b - gc)))], [key(gc, gcam), key(b, gcam)],
                  passes(good, pg - 0.5, 99, gc, b, GOLD) + [ring(p, gc + 0.1, b, GOLD, 1.05, True) for p in rg], maxv=1.12)
             item('verdict', gc + 0.02, b, kind='correct', label='CORRECT EXECUTION', hold=1.4)
-            item('caption', gc + 0.35, b, text=fix)
+            item('caption', gc + 0.15, b, text=fix)
 
     # =========================================================================================== CH10 GAME SITUATIONS
     cut['ch10'] = t0 = chcut(10)
@@ -538,7 +538,7 @@ def build(words, voice, music=None):
         g = re
     item('caption', S(51) + 0.2, Ee(51) + 0.3, text='READ THE SECOND DEFENDER · PASS BEFORE THE TRAP CLOSES')
     item('caption', S(52) + 0.2, Ee(52) + 0.4, text='PIVOT · MIDDLE FLASH · REVERSE')
-    item('caption', S(53) + 0.2, Ee(53) + 0.3, text='CORNER TRAP · PASS OUT · 4 v 3 · ONE MORE PASS')
+    item('caption', S(53) + 0.85, Ee(53) - 0.1, text='CORNER TRAP · 4 v 3 · ONE MORE PASS')   # V2 SYS-3: shorter strip clears the action
     # key takeaways
     cut['summary'] = t0 = r3(g)
     t1 = r3(W(55, 'E2A') - 0.4)
@@ -561,10 +561,33 @@ def build(words, voice, music=None):
         b = (chs[n] if n < NCH else cut['outro']) - 0.1
         item('tag', a, b, n=n, title=CHAPTERS[n - 1])
     item('legend2', cut['ch1'] + 0.3, cut['ch8'], off='OFFENSE 1–5', **{'def': 'DEFENSE D1–D5 · HALF-COURT TRAP'})
-    item('legend2', cut['ch8'] + 0.1, cut['ch9'], off='OFFENSE 1–5', **{'def': 'DEFENSE D1–D5 · 1-3-1 HALF-COURT TRAP (E2AL-035)'})
+    item('legend2', cut['ch8'] + 0.1, cut['ch9'], off='OFFENSE 1–5', **{'def': 'DEFENSE D1–D5 · 1-3-1 HALF-COURT TRAP'})
     item('legend2', cut['ch9'] + 0.1, cut['summary'], off='OFFENSE 1–5', **{'def': 'DEFENSE D1–D5 · HALF-COURT TRAP'})
     item('bug', S(0) + 1.8, cut['outro'])
     item('progress', S(0) + 1.4, cut['outro'], marks=[r3(c) for c in chs[1:]], end=r3(cut['outro']))
+
+    # SYS-7 (13 Dec 2026, owner QA, same rule as E2AL-017 V2): reading time. A caption needs words / 3.3 + 0.6 s; a short one
+    # keeps its 'from' (voice anchor) and is held longer, up to the next caption. Whatever still cannot be read is reported.
+    caps = sorted([o for o in learn if o['type'] == 'caption'], key=lambda o: o['from'])
+    for c, nx in zip(caps, caps[1:] + [None]):
+        need = len((c['text'] + ' ' + c.get('sub', '')).split()) / 3.3 + 0.6
+        if c['to'] - c['from'] < need - 1e-3:
+            c['to'] = r3(min(c['from'] + need, nx['from'] if nx else c['from'] + need))
+            if c['to'] - c['from'] < need - 0.05:
+                print(f"SYS-7 short caption {c['from']:.2f} {c['to'] - c['from']:.2f}s < {need:.2f}s: {c['text']}", file=sys.stderr)
+    pts = sorted([o for o in learn if o['type'] == 'point'], key=lambda o: o['from'])
+    for c, nx in zip(pts, pts[1:] + [None]):
+        need = max(it['at'] + len(it['text'].split()) / 3.3 + 0.6 for it in c['items'])
+        if c['to'] < need - 1e-3:
+            nxc = min([o['from'] + 0.2 for o in learn if o['type'] in ('chapter', 'diagram', 'summary', 'outro') and o['from'] > c['from']] or [need])
+            c['to'] = r3(max(c['to'], min(need, nx['from'] if nx else need, nxc)))
+            if c['to'] < need - 0.05:
+                print(f"SYS-7 short point panel {c['from']:.2f} '{c['heading']}': last item {c['to'] - max(i['at'] for i in c['items']):.2f}s", file=sys.stderr)
+    for c in [o for o in learn if o['type'] == 'summary']:
+        last = max(i['at'] for i in c['items'])
+        need = max(i['at'] + len(i['text'].split()) / 3.3 + 0.6 for i in c['items'])
+        if c['to'] < need - 0.05:
+            print(f"SYS-7 short summary: last item {c['to'] - last:.2f}s < {need - last:.2f}s", file=sys.stderr)
 
     ep = {'id': 'e2al-036-breaking-half-court-traps', 'title': 'E2A LEARN 036 - Breaking Half-Court Traps', 'fps': 30, 'voice': voice,
           'tail': r3(END - words[-1]['end']), 'autoSfx': False, 'pinV2': True, 'env': 'cinema', 'athleteRenderer': 'v33',
@@ -587,6 +610,14 @@ if __name__ == '__main__':
     ap.add_argument('--meta')
     a = ap.parse_args()
     props, meta = build(json.load(open(a.words)), a.voice, a.music)
+    # SYS-3 (13 Dec 2026): a caption never covers the ball or the ball carrier (bottom strip -> top, else fail)
+    sys.path.insert(0, os.path.join(T, 'learn', 'tools'))
+    from caption_cover import place_captions  # noqa: E402
+    left = place_captions(props)
+    assert not left, ('SYS-3: captions cover the action at the bottom and at the top: reframe', left)
+    tops = [round(c['from'], 2) for c in props['learn'] if c.get('pos') == 'top']
+    if tops:
+        print('SYS-3 captions moved to the top at', tops, file=sys.stderr)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     json.dump(props, open(a.out, 'w'))
     if a.meta:
