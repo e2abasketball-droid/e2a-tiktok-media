@@ -21,3 +21,7 @@ Shared fix: `validate.py` three-seconds check, full court: only the restricted a
 Validation: validate.py 150/150; validate_press122 103/115 (12 expected fails, all inside the 5 mistake plays, same as V1);
 test-play 264/264; ballhandling 0; ballgrip 0; ball_contact 0 CONTACT / 0 INTERCEPT (10 NEAR = lobs over the trap);
 spacing 1 accepted (forward: the stop being taught).
+
+Render QC: freezedetect flagged 11-over (259.3–263.0 s, slow ball-over-half-court shot) → added to DRIFT (slow push-in);
+only chunk 7650–8099 re-rendered. Final: 10,546 frames, audio = V1 AAC stream copy (sha of the audio stream identical),
+−14.9 LUFS, LRA 3.4, peak −2.2 dBFS; 0 black, 0 silence; freezes only the comparison table card and the outro (as V1).

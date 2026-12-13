@@ -97,7 +97,7 @@ def links(fr, to, pairs=None, color=WHITE):
 
 
 DRIFT = {'02-first': 0, '02-second': -5, '06-pair': 4, '08-close': 4, '08-help': -5, '12-m3-bad': 4, '12-m4-bad': -4,
-         '12-m5-bad': 4}
+         '12-m5-bad': 4, '11-over': 4}   # V2: 11-over read as a freeze (259.3-263.0 s)
 DRIFTED = []
 
 
