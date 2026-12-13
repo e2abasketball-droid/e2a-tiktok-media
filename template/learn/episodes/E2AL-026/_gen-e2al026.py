@@ -493,7 +493,7 @@ def build(words, voice, music=None):
            'c3-align', 0.4, 'SPREAD THE FLOOR', ['O1', 'O2', 'O3', 'O5'], C_MID),
           (43, 'Put', 'm3-outside', M['m3-outside']['trap'] + 0.3, 'NOBODY BETWEEN THE LINES', ['O3'],
            'c6-middle', M['c6-middle']['flash'] - 0.4, 'PUT A PLAYER IN THE GAP', ['O3'], C_BACK),
-          (44, 'Take', 'm4-long', M['m4-long']['steal_c'] + 0.3, 'FORCING THE LONG PASS · STEAL', ['O1'],
+          (44, 'Take', 'm4-long', M['m4-long']['steal_c'] + 0.75, 'FORCING THE LONG PASS · STEAL', ['O1'],  # V2: the steal now lands 0.38 s earlier (SYS-2), show the turnover (freezedetect)
            'c5-swing', M['c5-swing']['back'] - 0.4, 'THE SHORT PASS FIRST', ['O4'], C_BACK),
           (45, 'Look', 'm5-noscan', M['m5-noscan']['trap'] + 0.4, 'NO SCAN · THE TRAP IS THERE', ['O3'],
            'c7-gap', M['c7-gap']['scan'] - 0.2, 'LOOK BEFORE THE BALL ARRIVES', ['O3'], C_ACT),

@@ -16,3 +16,10 @@ backcourt; fullcourt.py y is measured from the attacked endline): only the attac
 
 Validators (22 plays): validate 220/220, validate_pb 0 fail, press122 0 real fails, test-play 428/428, ball_contact 0
 CONTACT/INTERCEPT, ballgrip 0, ballhandling 0, caption_cover 0. Mix −14.9 LUFS, TP −1.5 (public/e2al026/mix.final.m4a).
+
+## Render / QC (13 Dec)
+- 12-m4-bad: the steal lands 0.38 s earlier, so the slow wide shot after it read as a 3 s freeze; the clip now ends at
+  steal_c + 0.75 (shows the turnover). Chunk 9900 re-rendered.
+- Finish `_finish_v2.sh` (no -shortest; new limiter settings, see the script). Master V2: 11,515 frames, 383.83 s,
+  −14.6 LUFS, TP −2.6 dBTP, 0 black, freezes only intro card and outro logo. Rendered pass apex max 2.94 m
+  (learn/tools/pass_apex_audit.mts, cap 4.0: 0 above).
