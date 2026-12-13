@@ -92,7 +92,7 @@
  },
  "e2al34-r3": {
   "title": "E2AL-034 read 3: the weak side collapses, kick-out",
-  "duration": 9.606,
+  "duration": 9.046,
   "marks": {
    "start": 0.0,
    "set": 2.05,
@@ -110,10 +110,10 @@
    "recover": 4.194,
    "collapse": 4.094,
    "p_kick": 5.494,
-   "p_kick_c": 6.836,
-   "shot": 7.336,
-   "shot_in": 8.406,
-   "end": 9.606
+   "p_kick_c": 6.276,
+   "shot": 6.776,
+   "shot_in": 7.846,
+   "end": 9.046
   },
   "coverage": "blitz",
   "read": 3
@@ -148,7 +148,7 @@
  },
  "e2al34-hedge": {
   "title": "E2AL-034 hedge: short roll, kick-out",
-  "duration": 9.147,
+  "duration": 8.587,
   "marks": {
    "start": 0.0,
    "set": 2.05,
@@ -164,10 +164,10 @@
    "recover": 3.735,
    "collapse": 3.635,
    "p_kick": 5.035,
-   "p_kick_c": 6.377,
-   "shot": 6.877,
-   "shot_in": 7.947,
-   "end": 9.147
+   "p_kick_c": 5.817,
+   "shot": 6.317,
+   "shot_in": 7.387,
+   "end": 8.587
   },
   "coverage": "hedge",
   "read": 3
@@ -385,7 +385,7 @@
  },
  "e2al34-m1": {
   "title": "E2AL-034 mistake: rolling too deep",
-  "duration": 7.103,
+  "duration": 6.718,
   "marks": {
    "start": 0.0,
    "screen": 2.05,
@@ -395,9 +395,9 @@
    "deep": 3.5,
    "retreat": 3.172,
    "p_lob": 4.45,
-   "p_lob_c": 5.803,
-   "steal": 5.803,
-   "end": 7.103
+   "p_lob_c": 5.418,
+   "steal": 5.418,
+   "end": 6.718
   },
   "coverage": "blitz"
  },
@@ -557,7 +557,7 @@
  },
  "e2al34-g2": {
   "title": "E2AL-034 game 2: hedge, short roll, kick-out",
-  "duration": 11.547,
+  "duration": 10.987,
   "marks": {
    "start": 0.0,
    "bring": 0.0,
@@ -574,10 +574,10 @@
    "recover": 6.135,
    "collapse": 6.035,
    "p_kick": 7.435,
-   "p_kick_c": 8.777,
-   "shot": 9.277,
-   "shot_in": 10.347,
-   "end": 11.547
+   "p_kick_c": 8.217,
+   "shot": 8.717,
+   "shot_in": 9.787,
+   "end": 10.987
   },
   "coverage": "hedge",
   "read": 3

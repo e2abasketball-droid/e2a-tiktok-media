@@ -275,7 +275,7 @@ def build(words, voice, music=None):
     t0, t1 = seg(7)
     sh('07-empty', 7, 'r1', r1['trap'] - 0.3, r1['p_short'] + 0.2, CAM_TOP,
        [trap_band(W(7, 'heavy') - 0.2, t1), space(*SPOT, W(7, 'empty') - 0.4, t1, 1.05)])
-    item('caption', S(7), W(7, 'Against') - 0.1, text='WHY STOP THERE?', tone='white')
+    item('caption', S(7), W(7, 'Against') - 0.1, text='WHY THERE?', tone='white')
     item('caption', W(7, 'Against'), t1, text='AGAINST HEAVY PRESSURE · THAT SPACE IS EMPTY')
 
     # =========================================================================================== 03 WHEN
@@ -313,14 +313,14 @@ def build(words, voice, music=None):
     t0, t1 = seg(15)
     sh('04-retreat', 15, 'r2', r2['trap'] + 0.2, r2['p_short'], CAM_TOP,
        [proute('O1', r2['trap'] + 0.3, r2['p_short'], r2['trap'] + 0.2, r2['p_short']), trap_band(S(15), t1)])
-    item('caption', S(15), W(15, 'find') - 0.1, text='RETREAT A DRIBBLE · STRETCH THE TRAP')
+    item('caption', S(15), W(15, 'find') - 0.1, text='RETREAT · STRETCH THE TRAP')
     item('caption', W(15, 'find'), t1, text='FIND THE ROLLER')
     t0, t1 = seg(16)
     sh('04-pocket', 16, 'r2', r2['p_short'] - 0.7, r2['catch'] + 0.25, [key(t0, push(CAM_TOP, 0.92)), key(t1, push(CAM_TOP, 0.86), 'linear')],
        [plane('O1', 'O5', S(16), W(16, 'pocket') + 0.3)],
        anchors=[(t0, r2['p_short'] - 0.7), (W(16, 'pocket'), r2['p_short'] - 0.05), (t1 - 0.15, r2['catch'] + 0.25)])
     item('badge', S(16) - 0.1, t1, text='SLOW MOTION', tone='white')
-    item('caption', S(16), W(16, 'pocket') - 0.1, text='CREATE A PASSING ANGLE')
+    item('caption', S(16), W(16, 'pocket') - 0.1, text='CREATE AN ANGLE')
     item('caption', W(16, 'pocket'), t1, text='POCKET PASS · LOW AND QUICK, PAST THE TRAP')
     mo = m['over']
     t0, t1 = seg(17)
@@ -385,7 +385,7 @@ def build(words, voice, music=None):
         ring('X3', W(26, 'three') - 0.1, t1, WHITE, 0.9), ring('X4', W(26, 'three') - 0.1, t1, WHITE, 0.9)],
        anchors=[(t0, r2['p_short'] - 0.1), (W(26, 'Behind'), r2['catch']), (t1 - 0.15, r2['catch'] + 0.45)])
     adv(W(26, 'Behind') - 0.1, t1, label='BEHIND THE TRAP')
-    item('caption', S(26), W(26, 'Behind') - 0.1, text='THE PASS BEATS THE TRAP')
+    item('caption', S(26), W(26, 'Behind') - 0.1, text='BEAT THE TRAP')
     item('caption', W(26, 'Behind'), t1, text='BEHIND IT: 4 ATTACKERS · 3 DEFENDERS')
     t0 = seg(27)[0]
     t1 = seg(28)[1]
@@ -423,7 +423,7 @@ def build(words, voice, music=None):
     sh('07-eyes', 34, 'r2', r2['catch'] - 0.3, r2['p_dump'] + 0.3, CAM_TOP, [ring('X4', S(34), t1, RED, 1.0, True), ring('X3', W(34, 'then'), t1, WHITE, 1.0, True)],
        [pin('X4', '1 · LOW MAN', S(34), t1, 'gold'), {**pin('X3', '2 · WEAK-SIDE HELPER', W(34, 'then'), t1, 'white'), 'z': 0.0, 'dy': 78}],
        anchors=[(t0, r2['catch'] - 0.3), (W(34, 'They'), r2['p_dump'] - 0.4), (t1 - 0.15, r2['p_dump'] + 0.3)])
-    item('caption', S(34), W(34, 'They') - 0.1, text='WATCH THE LOW MAN FIRST · THEN THE WEAK-SIDE HELPER')
+    item('caption', S(34), W(34, 'They') - 0.1, text='WATCH THE LOW MAN · THEN THE WEAK-SIDE HELPER')
     item('caption', W(34, 'They'), t1, text='THEY GIVE YOU THE ANSWER')
 
     # =========================================================================================== 08 SPACING
@@ -556,6 +556,25 @@ def build(words, voice, music=None):
     item('bug', S(0), cut['outro'])
     item('progress', S(0), cut['outro'], marks=[r3(c) for c in chs[1:]], end=r3(cut['outro']))
 
+    # SYS-7 (13 Dec 2026, owner QA): reading time. A caption needs words / 3.3 + 0.6 s; a short one keeps its 'from' (voice
+    # anchor) and is held longer, up to the next caption. Whatever still cannot be read is reported (shorten the text).
+    caps = sorted([o for o in learn if o['type'] == 'caption'], key=lambda o: o['from'])
+    for c, nx in zip(caps, caps[1:] + [None]):
+        need = len((c['text'] + ' ' + c.get('sub', '')).split()) / 3.3 + 0.6
+        if c['to'] - c['from'] < need - 1e-3:
+            c['to'] = r3(min(c['from'] + need, nx['from'] if nx else c['from'] + need))
+            if c['to'] - c['from'] < need - 0.05:
+                print(f"SYS-7 short caption {c['from']:.2f} {c['to'] - c['from']:.2f}s < {need:.2f}s: {c['text']}", file=sys.stderr)
+
+    pts = sorted([o for o in learn if o['type'] == 'point'], key=lambda o: o['from'])
+    for c, nx in zip(pts, pts[1:] + [None]):
+        need = max(it['at'] + len(it['text'].split()) / 3.3 + 0.6 for it in c['items'])
+        if c['to'] < need - 1e-3:
+            nxc = min([o['from'] + 0.2 for o in learn if o['type'] in ('chapter', 'diagram', 'summary', 'outro') and o['from'] > c['from']] or [need])
+            c['to'] = r3(max(c['to'], min(need, nx['from'] if nx else need, nxc)))
+            if c['to'] < need - 0.05:
+                print(f"SYS-7 short point panel {c['from']:.2f} '{c['heading']}': last item {c['to'] - max(i['at'] for i in c['items']):.2f}s", file=sys.stderr)
+
     ep = {'id': 'e2al-034-short-roll', 'title': 'E2A LEARN 034 - The Short Roll', 'fps': 30, 'voice': voice,
           'tail': r3(END - words[-1]['end']), 'autoSfx': False, 'pinV2': True, 'env': 'cinema', 'athleteRenderer': 'v33',
           'words': [{'text': w['text'], 'start': w['start'], 'end': w['end']} for w in words], 'noSubtitles': True,
@@ -577,6 +596,14 @@ if __name__ == '__main__':
     ap.add_argument('--meta')
     a = ap.parse_args()
     props, meta = build(json.load(open(a.words)), a.voice, a.music)
+    # SYS-3 (13 Dec 2026): a caption never covers the ball or the ball carrier (bottom strip -> top, else fail)
+    sys.path.insert(0, os.path.join(T, 'learn', 'tools'))
+    from caption_cover import place_captions  # noqa: E402
+    left = place_captions(props)
+    assert not left, ('SYS-3: captions cover the action at the bottom and at the top: reframe', left)
+    tops = [round(c['from'], 2) for c in props['learn'] if c.get('pos') == 'top']
+    if tops:
+        print('SYS-3 captions moved to the top at', tops, file=sys.stderr)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     json.dump(props, open(a.out, 'w'))
     if a.meta:

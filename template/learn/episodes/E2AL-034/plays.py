@@ -202,6 +202,9 @@ def crowd():
     p.move('X2', c - 0.3, [(5.0, 2.5)], 'adjust')
     p.move('O1', c - 0.1, [(2.35, 9.05)], 'jog', tag='outlet')
     t = r3(c + 1.3)
+    # V2 (QA C-034-1, SYS-1): the crowding is shown, then the two drifters step back out before 2.8 s in the lane
+    p.move('O4', r3(c + 0.7), [(-2.95, 1.55)], 'jog', tag='clears the lane')
+    p.move('O3', r3(c + 1.0), [(-3.05, 3.7)], 'jog', tag='clears the lane')
     p.pass_('O5', 'O1', t, fl=0.45, mark='p_back')
     p.mark('stuck', c + 0.4)
     return reg(p)
@@ -286,6 +289,8 @@ def extra_pass(pid='e2al34-g3', title='E2AL-034 game 3: the defense recovers, dr
     p.mark('help', c + 0.8)
     t = r3(p.m['O5'].t + 0.05)
     c2 = p.pass_('O5', 'O4', t, mark='p_kick')
+    # V2 (QA C-034-1, SYS-1): after the kick the short roller lifts out of the lane (was 3.2 s inside until the shot)
+    p.move('O5', r3(t + 0.45), [(-1.5, 6.3)], 'jog', tag='lifts out of the lane')
     p.move('X4', c2 - 0.3, [(-4.45, 6.05)], 'closeout', tag='flies out to the wing')
     p.guard('X4', 'O4', c2 - 0.3)
     t2 = r3(c2 + 0.55)
