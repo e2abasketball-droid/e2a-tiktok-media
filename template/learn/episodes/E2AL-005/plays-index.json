@@ -73,29 +73,29 @@
  },
  "e2al5-skip": {
   "title": "Situation 4: skip pass",
-  "duration": 7.348,
+  "duration": 7.104,
   "marks": {
    "start": 0.0,
    "inbound": 1.15,
    "inbound_c": 1.899,
    "trap": 1.899,
    "skip": 3.149,
-   "skip_c": 4.748,
-   "end": 7.348
+   "skip_c": 4.504,
+   "end": 7.104
   },
   "flags": {}
  },
  "e2al5-long": {
   "title": "Situation 5: long pass over the press",
-  "duration": 8.977,
+  "duration": 8.154,
   "marks": {
    "start": 0.0,
    "inbound": 1.15,
    "inbound_c": 1.899,
    "trap": 1.899,
    "long": 2.999,
-   "long_c": 5.177,
-   "end": 8.977
+   "long_c": 4.354,
+   "end": 8.154
   },
   "flags": {}
  },
@@ -247,18 +247,18 @@
  },
  "e2al5-safety-bad": {
   "title": "MISTAKE: the safety plays too high",
-  "duration": 9.561,
+  "duration": 10.445,
   "marks": {
    "start": 0.0,
    "inbound": 1.15,
    "inbound_c": 1.899,
    "trap": 1.899,
    "long": 2.999,
-   "long_c": 5.408,
-   "layup": 7.961,
-   "layup_in": 8.361,
-   "gather": 7.363,
-   "end": 9.561
+   "long_c": 4.354,
+   "layup": 8.845,
+   "layup_in": 9.245,
+   "gather": 8.247,
+   "end": 10.445
   },
   "flags": {
    "mistake": "safety too high"
@@ -266,17 +266,17 @@
  },
  "e2al5-silent-bad": {
   "title": "MISTAKE: silent rotations",
-  "duration": 8.746,
+  "duration": 8.502,
   "marks": {
    "start": 0.0,
    "inbound": 1.15,
    "inbound_c": 1.899,
    "trap": 1.899,
    "skip": 3.149,
-   "skip_c": 4.748,
-   "middle": 5.898,
-   "middle_c": 6.946,
-   "end": 8.746
+   "skip_c": 4.504,
+   "middle": 5.654,
+   "middle_c": 6.702,
+   "end": 8.502
   },
   "flags": {
    "mistake": "silent rotation: middle empty"

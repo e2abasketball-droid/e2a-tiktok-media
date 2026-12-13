@@ -178,8 +178,10 @@ def long_pass(pid, title, high=False):
     c = first_trap(p, o5=None)
     t = r3(c + 1.1)
     if high:
-        p.move('O5', t - 1.2, [(0.8, 10.6), (2.2, 6.2), (1.9, 4.8)], 'run', vmax=4.6, tag='long run')
+        p.move('O5', t - 1.2, [(0.8, 10.6), (2.0, 7.2)], 'run', vmax=4.6, tag='long run')  # V4 SYS-2: catch at 7.2 (the 4.0 m cap makes a 20 m lob > 14 m/s)
     else:
+        # V4 (SYS-2): the pass is ~0.75 s faster; O5's run (t - 1.0) still ends ~0.8 s before the catch, so its start
+        # stays (leaving earlier makes O5 pass D5 while D5 is still setting the CORNER rotation: validator safety fail)
         p.move('O5', t - 1.0, [(0.8, 10.6), (2.6, 7.4)], 'run', vmax=4.0, tag='long run')
         p.move('X5', t - 0.95, [(1.5, 7.2)], 'sprint', tag='stay deeper than 5')
     cl = p.lob('O1', 'O5', t, arc=4.8, over_trap=['X1', 'X2'], lead=True)
