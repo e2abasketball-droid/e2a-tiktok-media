@@ -256,7 +256,7 @@ def build(words, voice, music=None):
     t1 = r3(S(10) - 0.2)
     clip('03-pickup', t0, t1, 'trap', [(t0, 0.0), (S(9) + 1.2, 0.0001), (t1, 1.0)], [key(t0, CAM_FULL), key(t1, CAM_FULL)],
          std('trap', t0, t1) + links(W(9, 'pick'), t1), maxv=0.6)
-    item('caption', r3(t0 + 2.45), t1, text='FIVE PICK UP · FULL COURT')   # V2 S-READ: 5 words from the chapter card end (>= 5/3.3 + 0.6 s)
+    item('caption', W(9, 'pick'), t1, text='ALL FIVE PICK UP THEIR MEN · FULL COURT')   # SYS-7: 'from' = voice anchor; read time via read_pass()
     t0, t1 = t1, r3(S(11) - 0.2)
     clip('03-catch', t0, t1, 'trap', [(t0, 0.6), (W(10, 'catch'), MT['catch']), (t1, MT['catch'] + 0.4)], [key(t0, CAM_CATCHZ), key(t1, CAM_CATCHZ)],
          std('trap', t0, t1) + passes('trap', 0, 2) + [ring('X1', t0, t1, GOLD, 1.0), space(4.0, 24.5, W(10, 'catch'), t1, 1.0, 1.2, 0, GOLD),
@@ -294,7 +294,7 @@ def build(words, voice, music=None):
     clip('04-into', t0, t1, 'trap', [(t0, MT['push'] + 0.2), (t1, TJ + 0.1)], [key(t0, CAM_ACT), key(t1, CAM_ACT)],
          std('trap', t0, t1) + [ring('X2', t0, t1, GOLD, 1.0, True), route('O1', MT['push'], TS, t0, t1, GOLD, True)],
          [pin('X2', 'D2 WAITS', t0 + 0.3, t1, 'gold')], maxv=0.5)
-    item('caption', r3(S(15) + 0.1), t1, text='EVERY HARD DRIBBLE IS A STEP INTO THE TRAP')   # V2 S-READ: on with the line (9 words, >= 3.33 s)
+    item('caption', W(15, 'step'), t1, text='EVERY HARD DRIBBLE IS A STEP INTO THE TRAP')   # SYS-7: read time via read_pass()
     t0, t1 = t1, r3(S(17) - 0.6)
     clip('04-ready', t0, t1, 'turn', [(t0, MU['cross'] - 0.3), (t1, MU['jump'] + 0.2)], [key(t0, CAM_TRAPZ), key(t1, CAM_TRAPZ)],
          std('turn', t0, t1) + [ring('O1', t0, W(16, 'jumper'), WHITE, 1.0), ring('X2', W(16, 'jumper'), t1, GOLD, 1.0, True)],
@@ -429,7 +429,7 @@ def build(words, voice, music=None):
     mb = M['basket-bad']
     clip('09-layup', t0, t1, 'basket-bad', [(t0, mb['long'] - 0.2), (t1, DUR['basket-bad'])], [key(t0, CAM_FRONT), key(t1, CAM_FRONT)],
          std('basket-bad', t0, t1) + passes('basket-bad', mb['long'] - 0.3, 99, t0, t1, RED) + [ring('O5', t0, t1, RED, 1.0)], maxv=1.0)
-    item('caption', S(40), W(40, 'easy'), text='A TURNOVER IS A BONUS')
+    item('caption', S(40), W(40, 'easy'), text='A TURNOVER = BONUS')   # SYS-7: shortened (next caption 2.0 s later; 'from' is the voice anchor)
     item('caption', W(40, 'easy'), t1, text='AN EASY LAYUP = THE WHOLE SYSTEM FAILED', tone='red')
 
     # =========================================================================================== CH10 RECOVER
@@ -506,6 +506,23 @@ def build(words, voice, music=None):
     item('bug', S(0) + 1.4, cut['outro'])
     item('progress', S(0) + 1.4, cut['outro'], marks=[r3(c) for c in chs[1:]], end=r3(cut['outro']))
 
+    # SYS-7 (owner 13 Dec): words/3.3 + 0.6 s of read time. Never move 'from' (voice anchor): extend 'to' up to the
+    # start of the next item of the same type; if that is not enough, report it (shorten the text by hand).
+    def nwords(it):
+        t = ' '.join([it.get('text', ''), it.get('sub', ''), it.get('heading', '')] + [str(x) for x in it.get('items', []) if isinstance(x, str)])
+        return len([w for w in t.replace('·', ' ').split() if any(ch.isalnum() for ch in w)])
+    for ty in ('caption', 'point'):
+        its = sorted([i for i in learn if i['type'] == ty], key=lambda i: i['from'])
+        for k, it in enumerate(its):
+            need = nwords(it) / 3.3 + 0.6
+            if it['to'] - it['from'] >= need:
+                continue
+            lim = its[k + 1]['from'] if k + 1 < len(its) else END
+            new = r3(min(it['from'] + need, lim))
+            print(f"SYS-7 {ty} {it['from']:.2f} '{(it.get('text') or it.get('heading'))[:34]}' {it['to'] - it['from']:.2f} -> {new - it['from']:.2f} (need {need:.2f})", file=sys.stderr)
+            it['to'] = new
+            if new - it['from'] < need - 1e-3:
+                print('   SYS-7 SHORT: next item too close, shorten text', file=sys.stderr)
     ep = {'id': 'e2al-018-run-and-jump', 'title': 'E2A LEARN 018 - The Run and Jump Press', 'fps': 30, 'voice': voice,
           'tail': r3(END - words[-1]['end']), 'autoSfx': False, 'pinV2': True, 'pinSideLock': True, 'env': 'cinema', 'athleteRenderer': 'v33',
           'words': [{'text': w['text'], 'start': w['start'], 'end': w['end']} for w in words], 'noSubtitles': True,

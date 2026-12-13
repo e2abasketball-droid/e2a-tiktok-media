@@ -10,7 +10,7 @@ import json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools'))
 import srt as S  # noqa: E402
 
-MIN_DUR, MAXL = 1.0, 42
+MIN_DUR, MAX_DUR, MAXL = 1.0, 7.0, 42
 PUNCT = ('.', ',', ':', '?', '!', ';')
 
 
@@ -75,6 +75,17 @@ def fix(W, groups):
                 break
         if changed:
             continue
+        # 1b) SYS-6: a cue shown longer than 7.0 s is split (punctuation first)
+        for n, g in enumerate(groups):
+            nxt = W[groups[n + 1][0]]['start'] if n + 1 < len(groups) else 1e9
+            if shown(W, g, nxt) > MAX_DUR and len(g) > 1:
+                b = best_split(W, g)
+                assert b, text([W[k] for k in g])
+                groups[n:n + 1] = [b[1], b[2]]
+                changed = True
+                break
+        if changed:
+            continue
         # 2) short cues: join the neighbour (previous first), re-split if needed
         for n, g in enumerate(groups):
             nxt = W[groups[n + 1][0]]['start'] if n + 1 < len(groups) else 1e9
@@ -108,7 +119,7 @@ def main(wf, out):
             nxt = W[groups[k][0]]['start'] - 0.04 if k < len(groups) else b + 0.6
             f.write(f'{k}\n{S.ts(a)} --> {S.ts(max(b, min(b + 0.3, nxt)))}\n{S.wrap(text([W[x] for x in g]), MAXL)}\n\n')
     durs = [min(W[g[-1]]['end'] + 0.3, (W[groups[k + 1][0]]['start'] - 0.04) if k + 1 < len(groups) else 1e9) - W[g[0]]['start'] for k, g in enumerate(groups)]
-    print(len(groups), 'cues, shortest', round(min(durs), 2), 's, longest line',
+    print(len(groups), 'cues, shortest', round(min(durs), 2), 's, longest', round(max(durs), 2), 's, longest line',
           max(len(x) for g in groups for x in S.wrap(text([W[k] for k in g]), MAXL).split('\n')))
 
 
