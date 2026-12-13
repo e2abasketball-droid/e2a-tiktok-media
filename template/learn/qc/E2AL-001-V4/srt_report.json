@@ -1,0 +1,810 @@
+[
+{
+"n": 1,
+"dur": 2.6,
+"chars": 31,
+"cps": 11.9,
+"lines": 1,
+"maxline": 31
+},
+{
+"n": 2,
+"dur": 3.32,
+"chars": 58,
+"cps": 17.5,
+"lines": 2,
+"maxline": 34
+},
+{
+"n": 3,
+"dur": 5.33,
+"chars": 76,
+"cps": 14.3,
+"lines": 2,
+"maxline": 38
+},
+{
+"n": 4,
+"dur": 1.16,
+"chars": 12,
+"cps": 10.3,
+"lines": 1,
+"maxline": 12
+},
+{
+"n": 5,
+"dur": 2.54,
+"chars": 33,
+"cps": 13.0,
+"lines": 1,
+"maxline": 33
+},
+{
+"n": 6,
+"dur": 1.96,
+"chars": 25,
+"cps": 12.8,
+"lines": 1,
+"maxline": 25
+},
+{
+"n": 7,
+"dur": 4.68,
+"chars": 72,
+"cps": 15.4,
+"lines": 2,
+"maxline": 36
+},
+{
+"n": 8,
+"dur": 3.0,
+"chars": 53,
+"cps": 17.7,
+"lines": 2,
+"maxline": 29
+},
+{
+"n": 9,
+"dur": 3.6,
+"chars": 59,
+"cps": 16.4,
+"lines": 2,
+"maxline": 33
+},
+{
+"n": 10,
+"dur": 2.82,
+"chars": 30,
+"cps": 10.6,
+"lines": 1,
+"maxline": 30
+},
+{
+"n": 11,
+"dur": 3.88,
+"chars": 53,
+"cps": 13.7,
+"lines": 2,
+"maxline": 27
+},
+{
+"n": 12,
+"dur": 3.56,
+"chars": 54,
+"cps": 15.2,
+"lines": 2,
+"maxline": 29
+},
+{
+"n": 13,
+"dur": 2.28,
+"chars": 43,
+"cps": 18.9,
+"lines": 2,
+"maxline": 22
+},
+{
+"n": 14,
+"dur": 2.56,
+"chars": 50,
+"cps": 19.5,
+"lines": 2,
+"maxline": 26
+},
+{
+"n": 15,
+"dur": 3.21,
+"chars": 48,
+"cps": 15.0,
+"lines": 2,
+"maxline": 26
+},
+{
+"n": 16,
+"dur": 2.92,
+"chars": 46,
+"cps": 15.8,
+"lines": 2,
+"maxline": 26
+},
+{
+"n": 17,
+"dur": 4.44,
+"chars": 77,
+"cps": 17.3,
+"lines": 2,
+"maxline": 40
+},
+{
+"n": 18,
+"dur": 3.35,
+"chars": 46,
+"cps": 13.7,
+"lines": 2,
+"maxline": 23
+},
+{
+"n": 19,
+"dur": 3.72,
+"chars": 50,
+"cps": 13.4,
+"lines": 2,
+"maxline": 26
+},
+{
+"n": 20,
+"dur": 1.2,
+"chars": 12,
+"cps": 10.0,
+"lines": 1,
+"maxline": 12
+},
+{
+"n": 21,
+"dur": 2.27,
+"chars": 27,
+"cps": 11.9,
+"lines": 1,
+"maxline": 27
+},
+{
+"n": 22,
+"dur": 2.6,
+"chars": 37,
+"cps": 14.2,
+"lines": 1,
+"maxline": 37
+},
+{
+"n": 23,
+"dur": 2.12,
+"chars": 31,
+"cps": 14.6,
+"lines": 1,
+"maxline": 31
+},
+{
+"n": 24,
+"dur": 2.84,
+"chars": 48,
+"cps": 16.9,
+"lines": 2,
+"maxline": 33
+},
+{
+"n": 25,
+"dur": 3.03,
+"chars": 48,
+"cps": 15.9,
+"lines": 2,
+"maxline": 30
+},
+{
+"n": 26,
+"dur": 3.37,
+"chars": 61,
+"cps": 18.1,
+"lines": 2,
+"maxline": 34
+},
+{
+"n": 27,
+"dur": 2.07,
+"chars": 26,
+"cps": 12.6,
+"lines": 1,
+"maxline": 26
+},
+{
+"n": 28,
+"dur": 1.49,
+"chars": 20,
+"cps": 13.4,
+"lines": 1,
+"maxline": 20
+},
+{
+"n": 29,
+"dur": 4.12,
+"chars": 65,
+"cps": 15.8,
+"lines": 2,
+"maxline": 32
+},
+{
+"n": 30,
+"dur": 1.16,
+"chars": 14,
+"cps": 12.1,
+"lines": 1,
+"maxline": 14
+},
+{
+"n": 31,
+"dur": 2.01,
+"chars": 18,
+"cps": 9.0,
+"lines": 1,
+"maxline": 18
+},
+{
+"n": 32,
+"dur": 3.4,
+"chars": 57,
+"cps": 16.8,
+"lines": 2,
+"maxline": 29
+},
+{
+"n": 33,
+"dur": 2.04,
+"chars": 30,
+"cps": 14.7,
+"lines": 1,
+"maxline": 30
+},
+{
+"n": 34,
+"dur": 3.38,
+"chars": 47,
+"cps": 13.9,
+"lines": 2,
+"maxline": 23
+},
+{
+"n": 35,
+"dur": 3.8,
+"chars": 57,
+"cps": 15.0,
+"lines": 2,
+"maxline": 30
+},
+{
+"n": 36,
+"dur": 3.24,
+"chars": 57,
+"cps": 17.6,
+"lines": 2,
+"maxline": 28
+},
+{
+"n": 37,
+"dur": 2.92,
+"chars": 50,
+"cps": 17.1,
+"lines": 2,
+"maxline": 28
+},
+{
+"n": 38,
+"dur": 5.26,
+"chars": 81,
+"cps": 15.4,
+"lines": 2,
+"maxline": 40
+},
+{
+"n": 39,
+"dur": 4.62,
+"chars": 69,
+"cps": 14.9,
+"lines": 2,
+"maxline": 39
+},
+{
+"n": 40,
+"dur": 1.0,
+"chars": 13,
+"cps": 13.0,
+"lines": 1,
+"maxline": 13
+},
+{
+"n": 41,
+"dur": 2.66,
+"chars": 35,
+"cps": 13.2,
+"lines": 1,
+"maxline": 35
+},
+{
+"n": 42,
+"dur": 1.32,
+"chars": 17,
+"cps": 12.9,
+"lines": 1,
+"maxline": 17
+},
+{
+"n": 43,
+"dur": 1.92,
+"chars": 36,
+"cps": 18.7,
+"lines": 1,
+"maxline": 36
+},
+{
+"n": 44,
+"dur": 3.56,
+"chars": 54,
+"cps": 15.2,
+"lines": 2,
+"maxline": 30
+},
+{
+"n": 45,
+"dur": 1.27,
+"chars": 9,
+"cps": 7.1,
+"lines": 1,
+"maxline": 9
+},
+{
+"n": 46,
+"dur": 1.4,
+"chars": 16,
+"cps": 11.4,
+"lines": 1,
+"maxline": 16
+},
+{
+"n": 47,
+"dur": 3.5,
+"chars": 46,
+"cps": 13.1,
+"lines": 2,
+"maxline": 23
+},
+{
+"n": 48,
+"dur": 0.87,
+"chars": 9,
+"cps": 10.4,
+"lines": 1,
+"maxline": 9
+},
+{
+"n": 49,
+"dur": 3.56,
+"chars": 62,
+"cps": 17.4,
+"lines": 2,
+"maxline": 32
+},
+{
+"n": 50,
+"dur": 3.44,
+"chars": 47,
+"cps": 13.7,
+"lines": 2,
+"maxline": 30
+},
+{
+"n": 51,
+"dur": 1.07,
+"chars": 11,
+"cps": 10.3,
+"lines": 1,
+"maxline": 11
+},
+{
+"n": 52,
+"dur": 1.86,
+"chars": 27,
+"cps": 14.5,
+"lines": 1,
+"maxline": 27
+},
+{
+"n": 53,
+"dur": 3.08,
+"chars": 41,
+"cps": 13.3,
+"lines": 1,
+"maxline": 41
+},
+{
+"n": 54,
+"dur": 1.0,
+"chars": 11,
+"cps": 11.0,
+"lines": 1,
+"maxline": 11
+},
+{
+"n": 55,
+"dur": 1.4,
+"chars": 16,
+"cps": 11.4,
+"lines": 1,
+"maxline": 16
+},
+{
+"n": 56,
+"dur": 3.61,
+"chars": 41,
+"cps": 11.4,
+"lines": 1,
+"maxline": 41
+},
+{
+"n": 57,
+"dur": 1.24,
+"chars": 13,
+"cps": 10.5,
+"lines": 1,
+"maxline": 13
+},
+{
+"n": 58,
+"dur": 2.84,
+"chars": 30,
+"cps": 10.6,
+"lines": 1,
+"maxline": 30
+},
+{
+"n": 59,
+"dur": 4.92,
+"chars": 72,
+"cps": 14.6,
+"lines": 2,
+"maxline": 39
+},
+{
+"n": 60,
+"dur": 2.24,
+"chars": 23,
+"cps": 10.3,
+"lines": 1,
+"maxline": 23
+},
+{
+"n": 61,
+"dur": 1.48,
+"chars": 16,
+"cps": 10.8,
+"lines": 1,
+"maxline": 16
+},
+{
+"n": 62,
+"dur": 5.24,
+"chars": 84,
+"cps": 16.0,
+"lines": 2,
+"maxline": 42
+},
+{
+"n": 63,
+"dur": 2.84,
+"chars": 45,
+"cps": 15.8,
+"lines": 2,
+"maxline": 22
+},
+{
+"n": 64,
+"dur": 4.06,
+"chars": 57,
+"cps": 14.0,
+"lines": 2,
+"maxline": 28
+},
+{
+"n": 65,
+"dur": 4.32,
+"chars": 67,
+"cps": 15.5,
+"lines": 2,
+"maxline": 34
+},
+{
+"n": 66,
+"dur": 4.35,
+"chars": 73,
+"cps": 16.8,
+"lines": 2,
+"maxline": 38
+},
+{
+"n": 67,
+"dur": 3.12,
+"chars": 49,
+"cps": 15.7,
+"lines": 2,
+"maxline": 29
+},
+{
+"n": 68,
+"dur": 3.98,
+"chars": 55,
+"cps": 13.8,
+"lines": 2,
+"maxline": 28
+},
+{
+"n": 69,
+"dur": 1.24,
+"chars": 12,
+"cps": 9.7,
+"lines": 1,
+"maxline": 12
+},
+{
+"n": 70,
+"dur": 1.6,
+"chars": 20,
+"cps": 12.5,
+"lines": 1,
+"maxline": 20
+},
+{
+"n": 71,
+"dur": 2.42,
+"chars": 29,
+"cps": 12.0,
+"lines": 1,
+"maxline": 29
+},
+{
+"n": 72,
+"dur": 1.12,
+"chars": 14,
+"cps": 12.5,
+"lines": 1,
+"maxline": 14
+},
+{
+"n": 73,
+"dur": 1.19,
+"chars": 6,
+"cps": 5.0,
+"lines": 1,
+"maxline": 6
+},
+{
+"n": 74,
+"dur": 1.84,
+"chars": 24,
+"cps": 13.0,
+"lines": 1,
+"maxline": 24
+},
+{
+"n": 75,
+"dur": 1.37,
+"chars": 14,
+"cps": 10.2,
+"lines": 1,
+"maxline": 14
+},
+{
+"n": 76,
+"dur": 1.76,
+"chars": 24,
+"cps": 13.6,
+"lines": 1,
+"maxline": 24
+},
+{
+"n": 77,
+"dur": 1.7,
+"chars": 18,
+"cps": 10.6,
+"lines": 1,
+"maxline": 18
+},
+{
+"n": 78,
+"dur": 1.84,
+"chars": 27,
+"cps": 14.7,
+"lines": 1,
+"maxline": 27
+},
+{
+"n": 79,
+"dur": 1.9,
+"chars": 21,
+"cps": 11.1,
+"lines": 1,
+"maxline": 21
+},
+{
+"n": 80,
+"dur": 2.28,
+"chars": 29,
+"cps": 12.7,
+"lines": 1,
+"maxline": 29
+},
+{
+"n": 81,
+"dur": 1.82,
+"chars": 17,
+"cps": 9.3,
+"lines": 1,
+"maxline": 17
+},
+{
+"n": 82,
+"dur": 1.72,
+"chars": 20,
+"cps": 11.6,
+"lines": 1,
+"maxline": 20
+},
+{
+"n": 83,
+"dur": 1.24,
+"chars": 8,
+"cps": 6.5,
+"lines": 1,
+"maxline": 8
+},
+{
+"n": 84,
+"dur": 2.08,
+"chars": 25,
+"cps": 12.0,
+"lines": 1,
+"maxline": 25
+},
+{
+"n": 85,
+"dur": 3.58,
+"chars": 44,
+"cps": 12.3,
+"lines": 2,
+"maxline": 23
+},
+{
+"n": 86,
+"dur": 1.16,
+"chars": 14,
+"cps": 12.1,
+"lines": 1,
+"maxline": 14
+},
+{
+"n": 87,
+"dur": 3.11,
+"chars": 37,
+"cps": 11.9,
+"lines": 1,
+"maxline": 37
+},
+{
+"n": 88,
+"dur": 1.78,
+"chars": 12,
+"cps": 6.7,
+"lines": 1,
+"maxline": 12
+},
+{
+"n": 89,
+"dur": 1.96,
+"chars": 25,
+"cps": 12.8,
+"lines": 1,
+"maxline": 25
+},
+{
+"n": 90,
+"dur": 4.04,
+"chars": 65,
+"cps": 16.1,
+"lines": 2,
+"maxline": 34
+},
+{
+"n": 91,
+"dur": 2.92,
+"chars": 42,
+"cps": 14.4,
+"lines": 1,
+"maxline": 42
+},
+{
+"n": 92,
+"dur": 3.64,
+"chars": 54,
+"cps": 14.8,
+"lines": 2,
+"maxline": 27
+},
+{
+"n": 93,
+"dur": 4.48,
+"chars": 67,
+"cps": 15.0,
+"lines": 2,
+"maxline": 36
+},
+{
+"n": 94,
+"dur": 1.92,
+"chars": 34,
+"cps": 17.7,
+"lines": 1,
+"maxline": 34
+},
+{
+"n": 95,
+"dur": 4.72,
+"chars": 57,
+"cps": 12.1,
+"lines": 2,
+"maxline": 29
+},
+{
+"n": 96,
+"dur": 3.51,
+"chars": 44,
+"cps": 12.5,
+"lines": 2,
+"maxline": 27
+},
+{
+"n": 97,
+"dur": 1.93,
+"chars": 30,
+"cps": 15.5,
+"lines": 1,
+"maxline": 30
+},
+{
+"n": 98,
+"dur": 2.44,
+"chars": 38,
+"cps": 15.6,
+"lines": 1,
+"maxline": 38
+},
+{
+"n": 99,
+"dur": 5.84,
+"chars": 81,
+"cps": 13.9,
+"lines": 2,
+"maxline": 42
+},
+{
+"n": 100,
+"dur": 1.68,
+"chars": 10,
+"cps": 6.0,
+"lines": 1,
+"maxline": 10
+},
+{
+"n": 101,
+"dur": 1.46,
+"chars": 17,
+"cps": 11.6,
+"lines": 1,
+"maxline": 17
+}
+]
