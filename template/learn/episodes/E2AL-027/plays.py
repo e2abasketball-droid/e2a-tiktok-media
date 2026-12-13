@@ -49,12 +49,21 @@ def sell(p, toward, t0=0.4):
     return tp
 
 
+def capped(style, d, arc=None):
+    """V2 (13 Dec 2026, QA C-027-1 / SYS-2): natural flight, shortened so the V3.3 ballistic apex stays under the authorised
+    arc (overhead default 3.4 m over 9 m, else 3.0 m). The caller keeps the CATCH time and releases later instead (the
+    shared Play.pass_ cap would move the catch earlier and break the shooter's feet-set timing / voice anchors)."""
+    from playkit import flight, pass_tmax
+    if style == 'overhead' and not arc:
+        arc = 3.4 if d > 9 else 3.0
+    return min(flight(style, d), pass_tmax(style, arc))
+
+
 def pass_to_spot(p, spot, arrive, style='chest', passer='O1', lead_s=0.08):
     """pass that arrives when the shooter has just set his feet on `spot` (catch ready, chest to the rim)"""
-    from playkit import flight
     a = p.pos(passer, arrive)
     d = math.dist(a, spot)
-    fl = flight(style, d)
+    fl = r3(capped(style, d))
     rel = r3(arrive + lead_s - fl)
     p.hold_to(rel)
     return p.pass_(passer, 'O2', rel, style=style, fl=fl, mark='p_catch')
@@ -110,8 +119,10 @@ def double(pid, title, early=False):
         p.mark('covered', end)
         p.hold_to(end + 1.6)
         return reg(p, end=end + 1.9)
-    tp = sell(p, (-0.4, 1.15), t0=0.6)
-    tp = max(tp, t_set + 0.35)
+    # V2 (C-027-2, 3 s): O2 starts under the rim and must be out of the lane in < 2.8 s: a shorter sell (to x -0.25, was
+    # -0.4; still 0.55 m away from his start) and he goes as the wall is set (+0.05 s, was +0.35 s). Screens unchanged.
+    tp = sell(p, (-0.25, 1.15), t0=0.6)
+    tp = max(tp, t_set + 0.05)
     end = p.paced('O2', tp, route, at=S5, a_dn=7.5, name='straight cut (double)', tag='slow into the wall, fast out to the wing')
     p.mark('cut', tp)
     ct = p.chase('X2', 'O2', 0.0, end + 1.2, stances=[(0.0, 'deny'), (tp + 0.1, 'chase')], lag=0.2, screens={'O4': 0.9, 'O5': 0.65}, vmax=5.6)
@@ -249,7 +260,11 @@ def backdoor(pid, title):
     p.mark('back', tpl)
     fin = (-0.5, 1.4)
     tc = p.catch_on_run('O2', tpl, fin, 2.3)
-    c = p.lead_pass('O1', 'O2', tc, style='overhead', mark='p_bd', arc=3.9)
+    # V2 (C-027-1): over the top of the lock, not a lob: arc 3.4 m (was 3.9 -> rendered 4.26 m; 3.0-3.2 m drop through X3's hands at 2.07 m, audited INTERCEPT); same catch time, later release
+    fl = r3(capped('overhead', math.dist(p.pos('O1', tc - 0.8), fin), arc=3.4))
+    rel = r3(tc - fl)
+    p.hold_to(rel)
+    c = p.pass_('O1', 'O2', rel, style='overhead', fl=fl, lead=True, mark='p_bd', arc=3.4)
     p.chase('X2', 'O2', 0.0, c + 0.8, stances=[(0.0, 'deny'), (tp + 0.2, ('help', lock)), (tpl + 0.45, 'chase')],
             lag=0.5, vmax=4.8, r_opp=0.8)
     p.screen('O3', 'X2', tp, tpl, None, kind='offball', hit=False, label='single')
@@ -395,7 +410,7 @@ def build():
     curl('e2al27-curl', 'E2AL-027 curl: the defender chases, curl tight to the rim')
     fade('e2al27-fade', 'E2AL-027 fade: the defender cheats the curl, fade to the corner')
     backdoor('e2al27-bd', 'E2AL-027 backdoor: the defender locks the top, back to the rim')
-    switch('e2al27-switch', 'E2AL-027 secondary: the defence switches, attack the big off the dribble')
+    switch('e2al27-switch', 'E2AL-027 secondary: the defense switches, attack the big off the dribble')
     curl('e2al27-pop', 'E2AL-027 secondary: the screener\'s defender stops the curl, the screener pops', help5=True)
     double('e2al27-m-early', 'E2AL-027 mistake: leaving before the screen is set', early=True)
     angle('e2al27-m-angle', 'E2AL-027 mistake: poor screen angle, the defender slides through')

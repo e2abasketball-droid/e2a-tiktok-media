@@ -469,7 +469,7 @@ def build(words, voice, music=None):
     clip('10-gives', t0, t1, 'bd', [(t0, bd['plant'] - 0.15), (t1, bd['plant'] - 0.05)], [key(t0, CAM_LS), key(t1, push(CAM_LS, 0.94), 'linear')],
          markers(t0, t1) + screens('bd', t0, t1, double=False) + [space(-4.9, 5.4, S(35), W(35, 'But') - 0.1, 0.9, RED), space(-0.9, 1.4, W(35, 'basket') - 0.2, t1, 1.0)])
     item('badge', S(35) - 0.1, t1, text='FREEZE')
-    item('caption', S(35), W(35, 'But') - 0.1, text='THE WING IS GONE', tone='red')
+    item('caption', S(35), W(35, 'But') - 0.1, text='WING DENIED', tone='red')   # V2 SYS-7: was 'THE WING IS GONE' (1.48 s < 1.81 s)
     item('caption', W(35, 'But'), t1, text='…BUT THE BASKET IS OPEN')
     t0, t1 = B(36), B(37)
     clip('10-plant', t0, t1, 'bd', [(t0, bd['plant'] - 0.05), (W(36, 'cuts') - 0.1, bd['back'] + 0.1), (t1, bd['p_bd_c'] - 0.35)],
@@ -522,7 +522,10 @@ def build(words, voice, music=None):
     for i, (k, cw, bad, kt, txt, good, pg, fix, rg, cm) in enumerate(MI):
         a = cut['ch12'] if i == 0 else B(k)
         b = B(k + 1) if k < 48 else cut['ch13']
-        gc = r3(W(k, cw) - 0.2)
+        # V2 (QA, same bug class as E2AL-017 C-017-2): norm() is case-insensitive, so W(44, 'Screen') matched "Poor screen
+        # angles" (293.46) instead of "Screen his body" (299.40): mistake #2 showed its bad clip 0.3 s and the correction
+        # 6 s early. The correction word is the sentence start: take its capitalized occurrence.
+        gc = r3(W(k, cw, [w['text'][:1] for w in L[k] if norm(w['text']) == norm(cw)].index(cw[0])) - 0.2)
         pb = max(0.0, kt - (gc - max(a, S(k) - 0.3)) * 0.95)
         clip(f'12-m{i + 1}-bad', a, gc, bad, [(a, pb), (max(a + 0.1, S(k) - 0.3), pb + 0.001), (gc, kt)], [key(a, cm), key(gc, cm)],
              std(a, gc) + screens(bad, a, gc, single=cm is CAM_L, double=cm is CAM_R) + passes(bad, a, gc, GOLD) + [ring(p, S(k), gc, RED, 1.0) for p in rg[:1]])
@@ -564,6 +567,24 @@ def build(words, voice, music=None):
     item('bug', W(0, 'shooter') + 0.4, cut['outro'])
     item('progress', W(0, 'shooter'), cut['outro'], marks=[r3(c_) for c_ in chs[1:]], end=r3(cut['outro']))
 
+    # SYS-7 (13 Dec 2026, owner QA; same rule as E2AL-017 V2): reading time. A caption needs words / 3.3 + 0.6 s; a short one
+    # keeps its 'from' (voice anchor) and is held longer, up to the next caption. Whatever still cannot be read is reported.
+    caps = sorted([o for o in learn if o['type'] == 'caption'], key=lambda o: o['from'])
+    for c_, nx in zip(caps, caps[1:] + [None]):
+        need = len((c_['text'] + ' ' + c_.get('sub', '')).split()) / 3.3 + 0.6
+        if c_['to'] - c_['from'] < need - 1e-3:
+            c_['to'] = r3(min(c_['from'] + need, nx['from'] if nx else c_['from'] + need))
+            if c_['to'] - c_['from'] < need - 0.05:
+                print(f"SYS-7 short caption {c_['from']:.2f} {c_['to'] - c_['from']:.2f}s < {need:.2f}s: {c_['text']}", file=sys.stderr)
+    pts = sorted([o for o in learn if o['type'] == 'point'], key=lambda o: o['from'])
+    for c_, nx in zip(pts, pts[1:] + [None]):
+        need = max(it['at'] + len(it['text'].split()) / 3.3 + 0.6 for it in c_['items'])
+        if c_['to'] < need - 1e-3:
+            nxc = min([o['from'] + 0.2 for o in learn if o['type'] in ('chapter', 'diagram', 'summary', 'outro', 'table') and o['from'] > c_['from']] or [need])
+            c_['to'] = r3(max(c_['to'], min(need, nx['from'] if nx else need, nxc)))
+            if c_['to'] < need - 0.05:
+                print(f"SYS-7 short point panel {c_['from']:.2f} '{c_['heading']}': last item {c_['to'] - max(i['at'] for i in c_['items']):.2f}s", file=sys.stderr)
+
     shots.sort(key=lambda sh: sh['at'])
     ep = {'id': 'e2al-027-floppy-action', 'title': 'E2A LEARN 027 - The Floppy Action', 'fps': 30, 'voice': voice,
           'tail': r3(END - words[-1]['end']), 'autoSfx': False, 'pinV2': True, 'env': 'cinema', 'athleteRenderer': 'v33',
@@ -586,6 +607,14 @@ if __name__ == '__main__':
     ap.add_argument('--meta')
     a = ap.parse_args()
     props, meta = build(json.load(open(a.words)), a.voice, a.music)
+    # SYS-3 (13 Dec 2026): a caption never covers the ball or the ball carrier (bottom strip -> top, else fail)
+    sys.path.insert(0, os.path.join(T, 'learn', 'tools'))
+    from caption_cover import place_captions  # noqa: E402
+    left = place_captions(props)
+    assert not left, ('SYS-3: captions cover the action at the bottom and at the top: reframe', left)
+    tops = [round(c['from'], 2) for c in props['learn'] if c.get('pos') == 'top']
+    if tops:
+        print('SYS-3 captions moved to the top at', tops, file=sys.stderr)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     json.dump(props, open(a.out, 'w'))
     if a.meta:

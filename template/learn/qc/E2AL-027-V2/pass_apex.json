@@ -1,0 +1,93 @@
+{
+ "cap": 3.4,
+ "rows": [
+  {
+   "play": "e2al27-bd",
+   "pass": "O1→O2 overhead",
+   "t0": 3.217,
+   "t1": 4.185,
+   "apex": 2.7,
+   "at": 3.65
+  },
+  {
+   "play": "e2al27-curl",
+   "pass": "O1→O2 chest",
+   "t0": 3.498,
+   "t1": 4.238,
+   "apex": 1.98,
+   "at": 3.87
+  },
+  {
+   "play": "e2al27-double",
+   "pass": "O1→O2 chest",
+   "t0": 3.801,
+   "t1": 4.586,
+   "apex": 2.07,
+   "at": 4.2
+  },
+  {
+   "play": "e2al27-extra",
+   "pass": "O1→O2 chest",
+   "t0": 3.441,
+   "t1": 4.226,
+   "apex": 2.1,
+   "at": 3.85
+  },
+  {
+   "play": "e2al27-extra",
+   "pass": "O2→O5 overhead",
+   "t0": 4.926,
+   "t1": 5.446,
+   "apex": 2.01,
+   "at": 5.11
+  },
+  {
+   "play": "e2al27-fade",
+   "pass": "O1→O2 overhead",
+   "t0": 2.827,
+   "t1": 3.795,
+   "apex": 2.71,
+   "at": 3.26
+  },
+  {
+   "play": "e2al27-m-force",
+   "pass": "O1→O2 chest",
+   "t0": 3.441,
+   "t1": 4.226,
+   "apex": 2.08,
+   "at": 3.84
+  },
+  {
+   "play": "e2al27-m-orient",
+   "pass": "O1→O2 chest",
+   "t0": 2.885,
+   "t1": 3.718,
+   "apex": 2.16,
+   "at": 3.3
+  },
+  {
+   "play": "e2al27-pop",
+   "pass": "O1→O5 chest",
+   "t0": 4.985,
+   "t1": 5.671,
+   "apex": 1.95,
+   "at": 5.35
+  },
+  {
+   "play": "e2al27-single",
+   "pass": "O1→O2 chest",
+   "t0": 3.401,
+   "t1": 4.186,
+   "apex": 2.07,
+   "at": 3.8
+  },
+  {
+   "play": "e2al27-switch",
+   "pass": "O1→O2 chest",
+   "t0": 3.441,
+   "t1": 4.226,
+   "apex": 2.1,
+   "at": 3.85
+  }
+ ]
+}

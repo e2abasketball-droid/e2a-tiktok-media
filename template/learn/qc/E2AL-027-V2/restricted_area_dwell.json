@@ -1,0 +1,148 @@
+{
+ "limit": 3.0,
+ "target": 2.8,
+ "plays": {
+  "e2al27-bd": [
+   {
+    "player": "O2",
+    "dwell": 2.41,
+    "from": 0.0,
+    "to": 2.4064
+   }
+  ],
+  "e2al27-curl": [
+   {
+    "player": "O2",
+    "dwell": 2.36,
+    "from": 0.0,
+    "to": 2.3579
+   }
+  ],
+  "e2al27-double": [
+   {
+    "player": "O2",
+    "dwell": 2.77,
+    "from": 0.0,
+    "to": 2.7697
+   },
+   {
+    "player": "O4",
+    "dwell": 1.11,
+    "from": 0.0,
+    "to": 1.1123
+   },
+   {
+    "player": "O5",
+    "dwell": 0.78,
+    "from": 0.0,
+    "to": 0.7824
+   }
+  ],
+  "e2al27-extra": [
+   {
+    "player": "O2",
+    "dwell": 2.4,
+    "from": 0.0,
+    "to": 2.3979
+   },
+   {
+    "player": "O5",
+    "dwell": 1.78,
+    "from": 4.1196,
+    "to": 5.896
+   }
+  ],
+  "e2al27-fade": [
+   {
+    "player": "O2",
+    "dwell": 2.46,
+    "from": 0.0,
+    "to": 2.4551
+   }
+  ],
+  "e2al27-m-angle": [
+   {
+    "player": "O2",
+    "dwell": 2.46,
+    "from": 0.0,
+    "to": 2.4551
+   }
+  ],
+  "e2al27-m-early": [
+   {
+    "player": "O2",
+    "dwell": 1.29,
+    "from": 0.0,
+    "to": 1.29
+   },
+   {
+    "player": "O4",
+    "dwell": 1.11,
+    "from": 0.0,
+    "to": 1.1123
+   },
+   {
+    "player": "O5",
+    "dwell": 0.78,
+    "from": 0.0,
+    "to": 0.7824
+   }
+  ],
+  "e2al27-m-far": [
+   {
+    "player": "O2",
+    "dwell": 2.46,
+    "from": 0.0,
+    "to": 2.4551
+   }
+  ],
+  "e2al27-m-force": [
+   {
+    "player": "O2",
+    "dwell": 2.4,
+    "from": 0.0,
+    "to": 2.3979
+   }
+  ],
+  "e2al27-m-orient": [
+   {
+    "player": "O2",
+    "dwell": 2.4,
+    "from": 0.0,
+    "to": 2.3979
+   }
+  ],
+  "e2al27-m-predet": [
+   {
+    "player": "O2",
+    "dwell": 2.46,
+    "from": 0.0,
+    "to": 2.4551
+   }
+  ],
+  "e2al27-pop": [
+   {
+    "player": "O2",
+    "dwell": 2.36,
+    "from": 0.0,
+    "to": 2.3579
+   }
+  ],
+  "e2al27-single": [
+   {
+    "player": "O2",
+    "dwell": 2.61,
+    "from": 0.0,
+    "to": 2.6107
+   }
+  ],
+  "e2al27-switch": [
+   {
+    "player": "O2",
+    "dwell": 2.4,
+    "from": 0.0,
+    "to": 2.3979
+   }
+  ]
+ }
+}

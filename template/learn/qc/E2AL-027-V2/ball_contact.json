@@ -1,0 +1,116 @@
+{
+ "contact": 0,
+ "near": 10,
+ "hits": [
+  {
+   "play": "e2al27-bd",
+   "event": "pass O1→O2 (overhead)",
+   "t0": 3.217,
+   "t1": 4.185,
+   "level": "NEAR",
+   "player": "X1",
+   "at": 3.3,
+   "dist": 0.48,
+   "z": 2.43
+  },
+  {
+   "play": "e2al27-bd",
+   "event": "pass O1→O2 (overhead)",
+   "t0": 3.217,
+   "t1": 4.185,
+   "level": "NEAR",
+   "player": "X3",
+   "at": 3.97,
+   "dist": 0.34,
+   "z": 2.49
+  },
+  {
+   "play": "e2al27-curl",
+   "event": "pass O1→O2 (chest)",
+   "t0": 3.498,
+   "t1": 4.238,
+   "level": "NEAR",
+   "player": "X1",
+   "at": 3.57,
+   "dist": 0.69,
+   "z": 1.38
+  },
+  {
+   "play": "e2al27-double",
+   "event": "pass O1→O2 (chest)",
+   "t0": 3.801,
+   "t1": 4.586,
+   "level": "NEAR",
+   "player": "X1",
+   "at": 3.82,
+   "dist": 0.72,
+   "z": 1.23
+  },
+  {
+   "play": "e2al27-extra",
+   "event": "pass O1→O2 (chest)",
+   "t0": 3.441,
+   "t1": 4.226,
+   "level": "NEAR",
+   "player": "X1",
+   "at": 3.46,
+   "dist": 0.72,
+   "z": 1.23
+  },
+  {
+   "play": "e2al27-extra",
+   "event": "pass O2→O5 (overhead)",
+   "t0": 4.926,
+   "t1": 5.446,
+   "level": "NEAR",
+   "player": "X5",
+   "at": 5,
+   "dist": 0.56,
+   "z": 2.46
+  },
+  {
+   "play": "e2al27-m-force",
+   "event": "pass O1→O2 (chest)",
+   "t0": 3.441,
+   "t1": 4.226,
+   "level": "NEAR",
+   "player": "X1",
+   "at": 3.46,
+   "dist": 0.72,
+   "z": 1.23
+  },
+  {
+   "play": "e2al27-m-orient",
+   "event": "pass O1→O2 (chest)",
+   "t0": 2.885,
+   "t1": 3.718,
+   "level": "NEAR",
+   "player": "X1",
+   "at": 2.9,
+   "dist": 0.66,
+   "z": 1.23
+  },
+  {
+   "play": "e2al27-pop",
+   "event": "pass O1→O5 (chest)",
+   "t0": 4.985,
+   "t1": 5.671,
+   "level": "NEAR",
+   "player": "X1",
+   "at": 5,
+   "dist": 0.7,
+   "z": 1.22
+  },
+  {
+   "play": "e2al27-switch",
+   "event": "pass O1→O2 (chest)",
+   "t0": 3.441,
+   "t1": 4.226,
+   "level": "NEAR",
+   "player": "X1",
+   "at": 3.46,
+   "dist": 0.72,
+   "z": 1.23
+  }
+ ]
+}

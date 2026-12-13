@@ -18,21 +18,21 @@
  },
  "e2al27-double": {
   "title": "E2AL-027 double-screen side: screeners set, straight cut, catch and shoot",
-  "duration": 7.599,
+  "duration": 7.256,
   "marks": {
    "start": 0.0,
    "screeners": 0.3,
    "set": 1.6,
    "sell": 0.6,
-   "plant": 1.429,
-   "cut": 1.95,
+   "plant": 1.255,
+   "cut": 1.65,
    "double": 1.65,
-   "double_hit": 3.6,
-   "p_catch": 4.144,
-   "p_catch_c": 4.929,
-   "shot": 5.329,
-   "shot_in": 6.399,
-   "end": 7.599
+   "double_hit": 3.28,
+   "p_catch": 3.801,
+   "p_catch_c": 4.586,
+   "shot": 4.986,
+   "shot_in": 6.056,
+   "end": 7.256
   }
  },
  "e2al27-curl": {
@@ -64,7 +64,7 @@
    "cheat": 1.525,
    "cut": 1.175,
    "fade": 2.615,
-   "p_catch": 2.311,
+   "p_catch": 2.827,
    "p_catch_c": 3.795,
    "single": 1.175,
    "single_hit": 3.4,
@@ -82,7 +82,7 @@
    "plant": 3.205,
    "cut": 1.126,
    "back": 3.305,
-   "p_bd": 2.885,
+   "p_bd": 3.217,
    "p_bd_c": 4.185,
    "single": 1.126,
    "layup": 5.103,
@@ -92,7 +92,7 @@
   }
  },
  "e2al27-switch": {
-  "title": "E2AL-027 secondary: the defence switches, attack the big off the dribble",
+  "title": "E2AL-027 secondary: the defense switches, attack the big off the dribble",
   "duration": 9.324,
   "marks": {
    "start": 0.0,
