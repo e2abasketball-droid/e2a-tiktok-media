@@ -13,13 +13,16 @@ import json, math, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', '..', 'lib'))
-from playkit import r3, R4  # noqa: E402
+from playkit import r3, R4, pass_tmax  # noqa: E402
 from spacing import man_spot, front  # noqa: E402
 from stagger import STPlay, S1, S2, SHOOTER0, WING, CORNER, TOP, WEAK_C, dist  # noqa: E402
 
 ALL = {}
 BASE = (-4.8, 0.95)                     # the set-up step toward the baseline
-O4_0, O5_0 = (-1.75, 3.55), (-3.05, 7.95)   # screeners walk into their screens from here
+O4_0, O5_0 = (-2.75, 3.3), (-3.05, 7.95)   # screeners walk into their screens from here
+# V2 (13 Dec 2026, owner QA SYS-1 / C-030-1, FIBA art. 26): the first screen is set 0.15 m outside the lane line and O4
+# starts outside it (V1: S1 (-2.6, 2.45) on the line, O4_0 (-1.75, 3.55) in the lane = O4 in the restricted area all play)
+S1 = (-2.7, 2.45)
 # the shooter's route: shoulder to shoulder past the OUTSIDE (sideline side) of both screeners
 R_UP = [(-3.92, 1.72), (-3.48, 2.58), (-3.72, 4.25), (-4.32, 5.82)]
 R_WING = R_UP + [(-4.5, 7.05), WING]
@@ -36,15 +39,15 @@ def triple(p, pid, c, dur=1.3):
     p.act(pid, {'type': 'shotready', 'face': 'rim', 'from': r3(c - 0.3), 'to': r3(c + dur)})
 
 
-def setup(p, t1=1.9, t2=2.5, spot1=S1, spot2=S2, walk=True, off1=None, off2=None, x4=None, x5=None, step=None):
+def setup(p, t1=1.9, t2=2.5, spot1=S1, spot2=S2, walk=True, off1=None, off2=None, x4=None, x5=None, step=None, kind1='walk', o4_0=None):
     """the screeners walk into their screens (set at t1 / t2) and stay set until off1 / off2; the shooter waits, takes a
     step to the baseline, plants: returns the go time. x4 / x5 = where the screeners' defenders end (their side of the
     screener)."""
     if walk:
-        for o, pt in (('O4', O4_0), ('O5', O5_0), ('X4', (-1.0, 4.1)), ('X5', (-1.75, 7.7))):
+        for o, pt in (('O4', o4_0 or O4_0), ('O5', O5_0), ('X4', (-1.0, 4.1)), ('X5', (-1.75, 7.7))):
             p.m[o].wp = [[0.0, R4(pt[0]), R4(pt[1])]]
             p.m[o].pos = pt
-    p.set_at('O4', t1, off1 or 30.0, spot1, 'walk', label='screen1')
+    p.set_at('O4', t1, off1 or 30.0, spot1, kind1, label='screen1')
     p.set_at('O5', t2, off2 or 30.0, spot2, 'walk', label='screen2')
     if walk:
         # their defenders end on the inside of the screeners, out of the shooter's lane
@@ -193,9 +196,11 @@ def fade(pid, title, blind=False):
     p.chase('X2', 'O2', 0.0, end + 1.8,
             [(0.0, 'ihip'), (go + 0.15, ('help', (-3.75, 4.75))), (tp + 0.35, 'hip'), (end - 0.1, ('help', front(CORNER, 1.4)))],
             screens=['O4', 'O5'], side={'O4': 'under', 'O5': 'under'}, avoid=['X4', 'X5'], lag=0.16)
-    rel = r3(end - 1.35)
+    # V2 (SYS-2): the skip pass keeps the authorised 3.4 m apex, so its flight is ~0.97 s (V1 1.35 s = 4.2 m apex); the
+    # release moves later so the ball still meets O2 when he arrives in the corner
+    rel = r3(end - min(1.35, pass_tmax('overhead', 3.4)))
     p.hold_to(rel)
-    c = p.pass_('O1', 'O2', rel, style='overhead', mark='p_fade')
+    c = p.pass_('O1', 'O2', rel, style='overhead', arc=3.4, mark='p_fade')
     triple(p, 'O2', c)
     p.shot('O2', r3(c + 0.55), three=True)
     p.claim(type='open', player='O2', at='shot', min=1.5, says='fade: long closeout')
@@ -396,13 +401,16 @@ def m_close(pid, title):
 def m_angle(pid, title):
     """wrong screening angle: O4 stands off the defender's path (parallel to the cut); X2 slides past with no contact"""
     p = STPlay(pid, title)
-    go = setup(p, spot1=(-1.6, 3.35), x4=(-0.8, 4.05))
+    # V2 C-030-1: O4 jogs into the badly angled spot late (set 0.6 s before the go, V1 stood there 5.9 s) and steps out of
+    # the lane once X2 has slid past: < 2.8 s in the restricted area. What is taught (no contact) does not change.
+    go = setup(p, t1=2.4, step=2.05, spot1=(-1.85, 3.35), x4=(-1.05, 4.05), off1=3.8, kind1='jog', o4_0=(-3.05, 3.5))
     end = p.cut('O2', go, R_WING, 'cut', name='straight', tag='off the screens')
     p.mark('cut', go)
     p._screen_body('O4')['hit'] = False
+    p.lmove('O4', 3.8, [(-2.85, 3.1)], 'run', tag='steps out of the lane')
     p.chase('X2', 'O2', 0.0, end + 1.6, [(0.0, 'ihip'), (end - 0.2, ('help', CONTEST))], screens=['O4', 'O5'], side='over',
             avoid=['X4', 'X5'], lag=0.16, see=1.2)
-    p.mark('slide', tclose(p, 'O2', (-1.6, 3.35)))
+    p.mark('slide', tclose(p, 'O2', (-1.85, 3.35)))
     rel, c = catch_shoot(p, 'O2', WING, end, shoot=False)
     p.hold_to(c + 1.2)
     p.pass_('O2', 'O1', r3(c + 1.2), style='chest', mark='p_reset')
@@ -443,7 +451,7 @@ def m_early(pid, title):
     """poor timing: O2 leaves before the first screen is set (O4 still walking in): the screen is set after he has gone
     past, X2 is never hit and stays attached: contested catch, no shot"""
     p = STPlay(pid, title)
-    go = setup(p, t1=3.2, t2=3.9, step=0.6)
+    go = setup(p, t1=3.2, t2=3.9, step=0.6, o4_0=(-2.7, 4.3))   # V2: starts above the route (V1 started in the lane)
     end = p.cut('O2', go, R_WING, 'cut', name='straight', tag='leaves too early')
     p.mark('cut', go)
     p._screen_body('O4')['hit'] = False
