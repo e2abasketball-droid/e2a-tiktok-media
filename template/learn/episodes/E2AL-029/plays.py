@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """E2A LEARN 029 - SCREENING AGAINST ZONE DEFENSE: every play of the lesson (game speed; the edit remaps time to the voice).
 
-Coach frame (learn/lib/playkit.py): sx = metres right of the basket line as seen from half court, y = metres from the
+Coach frame (learn/lib/playkit.py): sx = meters right of the basket line as seen from half court, y = metres from the
 baseline. Zone rules UNCHANGED from the shared kits: 2-3 = playkit.zone_spots (X1 top-left, X2 top-right, X3 low-left,
 X4 low-right, X5 middle), 3-2 = zone32 (X1 top, X2 left wing, X3 right wing, X4 left low, X5 right low), 1-3-1 = zone131
 (X1 chaser, X2 left wing, X3 middle, X4 right wing, X5 baseline). Screens = learn/lib/zscreen.py. The reaction of a
@@ -201,8 +201,10 @@ def inner23(variant='good'):
         p.set_screen('O5', 'X4', at, r3(tp + 0.75), None, r3(tp + 2.8), contact=None, hit=False, purpose='late: X4 already gone')
     elif variant == 'wrong':
         at = (1.05, 1.75)                        # on X5 (middle) - on the side he is NOT going to; not the corner defender
-        p.move('O5', 0.1, [(2.0, 1.05)], 'run', tag='along the baseline')
-        p.set_screen('O5', 'X5', at, 0.35, None, r3(tp + 1.4), contact=None, hit=False, purpose='wrong defender')
+        # V2 C-029-2: O5 starts later and steps out of the lane after the screen (lane time < 2.8 s; was 5.98 s)
+        p.move('O5', 1.2, [(2.0, 1.05)], 'run', tag='along the baseline')
+        p.set_screen('O5', 'X5', at, 0.35, None, r3(tp + 1.2), contact=None, hit=False, purpose='wrong defender', kind='run')
+        p.move('O5', r3(tp + 1.22), [(3.1, 0.95)], 'jog', tag='steps out of the lane')
     else:
         at = (5.85, 1.05)                        # next to the shooter's spot
         p.set_screen('O5', 'X4', at, 0.35, None, r3(tp + 1.4), contact=None, hit=False, purpose='in the receiver space')
@@ -263,7 +265,7 @@ def base131():
     at = (2.85, 1.75)                         # in X5's baseline lane, between him and the far corner
     ev = p.set_screen('O5', 'X5', at, 0.2, None, 3.6, purpose='hold the baseline defender on the ball side')
     tp = 2.2
-    c = p.pass_('O2', 'O3', tp, style='overhead', arc=3.6, mark='p_skip')
+    c = p.pass_('O2', 'O3', tp, style='overhead', arc=3.35, mark='p_skip')   # V2 C-029-1: was 3.6 (5.46 m); 3.2 = 15 m/s over 13.2 m (test-play max 14), 3.35 = 13.9 m/s
     shooter(p, 'O3', c, r3(c + 0.42))
     zl = dict(Z131('L_CORNER'))
     zl['X4'] = (1.1, 3.85)
@@ -280,14 +282,14 @@ def base131():
 # ================================================================================================ 3-2: screen the rotation
 def delay32():
     p = P32('e2al29-delay32', 'E2AL-029 screen the 3-2 rotation (low defender sliding across), passer cuts', concept=C)
-    off = {'O1': 'TOP', 'O2': 'R_WING', 'O3': 'L_WING', 'O4': 'R_CORNER', 'O5': (0.9, 0.75)}
+    off = {'O1': 'TOP', 'O2': 'R_WING', 'O3': 'L_WING', 'O4': 'R_CORNER', 'O5': (2.9, 0.75)}   # V2 SYS-1: short corner outside the lane (was (0.9, 0.75))
     p.start(off, Z32('R_WING'), ball='O2')
     x4 = Z32('R_WING')['X4']
     zc = dict(Z32('R_CORNER'))
     zc['X5'] = (5.9, 2.35)                    # closes out from the inside (high hands)
     at = on_path(x4, zc['X4'], 0.85)
     tp = 1.7
-    ev = p.set_screen('O5', 'X4', at, 0.25, None, r3(tp + 1.7), purpose='delay the slide across to the ball-side post')
+    ev = p.set_screen('O5', 'X4', at, 1.15, None, r3(tp + 1.45), purpose='delay the slide across to the ball-side post', kind='run')   # V2 SYS-1: was t_go 0.25, off tp+1.7
     c = p.pass_('O2', 'O4', tp, mark='p_corner')
     zc['X2'] = (-1.4, 2.8)
     p.zone(tp, {k: v for k, v in zc.items() if k != 'X4'}, catch=c, onball='X5', only={'X1', 'X2', 'X3', 'X5'})
@@ -297,7 +299,7 @@ def delay32():
     p.move('O2', r3(tp + 0.05), [(3.05, 5.05), (2.55, 2.7), (1.6, 1.75)], 'cut', tag='basket cut')
     tpass = r3(c + 0.7)
     c2 = p.pass_('O4', 'O2', tpass, style='bounce', lead=True, mark='p_cut')
-    p.move('O5', r3(p.marks['screen_off'] + 0.05), [(-2.3, 0.95)], 'jog', tag='clears the lane')
+    p.move('O5', r3(p.marks['screen_off'] + 0.02), [(-3.0, 0.9)], 'run', tag='clears the lane')   # V2 SYS-1: out of the lane (was (-2.3, 0.95) jog)
     p.layup('O2', c2, finish=(0.6, 1.35))
     p.claim(type='open', player='O2', at='p_cut_c', min=1.3, says='the layup is open')
     return reg(p)
@@ -306,7 +308,7 @@ def delay32():
 # ================================================================================================ 2-3: overload + screen + skip
 def ovl23():
     p = P23('e2al29-ovl23', 'E2AL-029 overload, screen the closeout, skip (2-3)', concept=C)
-    off = {'O1': 'R_SLOT', 'O2': 'R_WING', 'O3': 'L_WING', 'O4': 'R_CORNER', 'O5': (1.6, 4.9)}
+    off = {'O1': 'R_SLOT', 'O2': 'R_WING', 'O3': 'L_WING', 'O4': 'R_CORNER', 'O5': (2.75, 6.05)}   # V2 C-029-3: elbow above the FT line (was (1.6, 4.9))
     p.start(off, Z23('R_SLOT'))
     t = 0.8
     c = p.pass_('O1', 'O2', t, fl=0.42, mark='p_wing'); p.zone(t, 'R_WING', catch=c, onball='X2')
@@ -320,7 +322,7 @@ def ovl23():
     p.move('O5', r3(c - 0.9), [(0.7, 4.35), (-0.6, 4.95)], 'jog', tag='across under X1')
     ev = p.set_screen('O5', 'X1', at, r3(p.m['O5'].t + 0.01), None, r3(c + 3.2), purpose='screen the long closeout')
     ts = r3(max(c + 1.05, ev['t_set'] + 0.4))
-    c2 = p.pass_('O2', 'O3', ts, style='overhead', arc=3.5, mark='p_skip')
+    c2 = p.pass_('O2', 'O3', ts, style='overhead', arc=3.2, mark='p_skip')   # V2 C-029-1: was 3.5 (4.23 m)
     shooter(p, 'O3', c2, r3(c2 + 0.42))
     p.meet(ev, r3(ts + 0.12), on_path(x1, x1_to, 0.25))
     p.screened('X1', r3(p.marks['screen_hit'] + 0.36), around(p.m['X1'].pos, at, (-3.5, 6.2), -1), 'run', vmax=3.6)

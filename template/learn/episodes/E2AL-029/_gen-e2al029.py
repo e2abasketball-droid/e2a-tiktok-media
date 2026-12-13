@@ -408,7 +408,7 @@ def build(words, voice, music=None):
     still('06-line', t0, t1, 'inner23', 0.3, CAM_MAIN,
           [links('23', t0, t1), band(['X3', 'X5', 'X4'], S(19), t1, WHITE, 0.2), space(-6.8, 1.2, W(19, 'corners'), t1, 0.8, WHITE),
            space(6.8, 1.2, W(19, 'corners'), t1, 0.8, WHITE)])
-    item('caption', S(19), W(19, 'also') - 0.1, text='THE BOTTOM LINE PROTECTS THE PAINT')
+    item('caption', S(19), W(19, 'also') - 0.1, text='BOTTOM LINE PROTECTS THE PAINT')
     item('caption', W(19, 'also'), t1 + 0.1, text='AND GUARDS THE CORNERS')
     t0 = cut['c6s']
     cut['c6o'] = c(21)
@@ -603,6 +603,25 @@ def build(words, voice, music=None):
     for a_, b_ in zip(shots, shots[1:]):
         assert b_['at'] > a_['at'], ('shot order', a_['id'], b_['id'])
 
+    # SYS-7 (13 Dec 2026, owner QA): reading time. A caption needs words / 3.3 + 0.6 s; a short one keeps its 'from' (voice
+    # anchor) and is held longer, up to the next caption. Whatever still cannot be read is reported (shorten the text).
+    caps = sorted([o for o in learn if o['type'] == 'caption'], key=lambda o: o['from'])
+    for c, nx in zip(caps, caps[1:] + [None]):
+        need = len((c['text'] + ' ' + c.get('sub', '')).split()) / 3.3 + 0.6
+        if c['to'] - c['from'] < need - 1e-3:
+            c['to'] = r3(min(c['from'] + need, nx['from'] if nx else c['from'] + need))
+            if c['to'] - c['from'] < need - 0.05:
+                print(f"SYS-7 short caption {c['from']:.2f} {c['to'] - c['from']:.2f}s < {need:.2f}s: {c['text']}", file=sys.stderr)
+
+    pts = sorted([o for o in learn if o['type'] == 'point'], key=lambda o: o['from'])
+    for c, nx in zip(pts, pts[1:] + [None]):
+        need = max(it['at'] + len(it['text'].split()) / 3.3 + 0.6 for it in c['items'])
+        if c['to'] < need - 1e-3:
+            nxc = min([o['from'] + 0.2 for o in learn if o['type'] in ('chapter', 'diagram', 'summary', 'outro') and o['from'] > c['from']] or [need])
+            c['to'] = r3(max(c['to'], min(need, nx['from'] if nx else need, nxc)))
+            if c['to'] < need - 0.05:
+                print(f"SYS-7 short point panel {c['from']:.2f} '{c['heading']}': last item {c['to'] - max(i['at'] for i in c['items']):.2f}s", file=sys.stderr)
+
     ep = {'id': 'e2al-029-screening-against-zone-defense', 'title': 'E2A LEARN 029 - Screening Against Zone Defense', 'fps': 30, 'voice': voice,
           'tail': r3(END - words[-1]['end']), 'autoSfx': False, 'pinV2': True, 'env': 'cinema', 'athleteRenderer': 'v33',
           'words': [{'text': w['text'], 'start': w['start'], 'end': w['end']} for w in words], 'noSubtitles': True,
@@ -624,6 +643,24 @@ if __name__ == '__main__':
     ap.add_argument('--meta')
     a = ap.parse_args()
     props, meta = build(json.load(open(a.words)), a.voice, a.music)
+    # SYS-3 (13 Dec 2026): a caption never covers the ball or the ball carrier (bottom strip -> top, else fail)
+    sys.path.insert(0, os.path.join(T, 'learn', 'tools'))
+    from caption_cover import place_captions  # noqa: E402
+    left = place_captions(props)
+    assert not left, ('SYS-3: captions cover the action at the bottom and at the top: reframe', left)
+    # V2: a top caption must not sit under the big MISTAKE / CORRECT EXECUTION stamp (E2ALearn Verdict, top 118, gone at
+    # hold + 0.35 s): such a caption starts when the stamp has shrunk to the corner badge (its 'to' stays).
+    for c in props['learn']:
+        if c['type'] != 'caption' or c.get('pos') != 'top':
+            continue
+        for v in props['learn']:
+            if v['type'] == 'verdict' and v['from'] - 0.05 <= c['from'] < v['from'] + v.get('hold', 1.5) + 0.35:
+                c['from'] = r3(v['from'] + v.get('hold', 1.5) + 0.4)
+                need = len((c['text'] + ' ' + c.get('sub', '')).split()) / 3.3 + 0.6
+                assert c['to'] - c['from'] >= need - 0.05, ('verdict shift leaves too little reading time', c)
+    tops = [round(c['from'], 2) for c in props['learn'] if c.get('pos') == 'top']
+    if tops:
+        print('SYS-3 captions moved to the top at', tops, file=sys.stderr)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     json.dump(props, open(a.out, 'w'))
     if a.meta:
