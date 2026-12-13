@@ -206,7 +206,7 @@ def build(words, voice, music=None):
          [pin('X1', 'FRONT LINE', gl - 0.6, gs - 0.1, 'white'), pin('X3', 'SECOND LINE', gl - 0.3, gs - 0.1, 'white'), pin('X5', 'SAFETY', gs, t1, 'white')], maxv=0.9)
     item('intro', 0, g_two - 0.15, kicker='E2A LEARN  ·  OFFENSE  ·  BREAKING THE PRESS', title=['BREAKING A 2-2-1', 'FULL-COURT PRESS'],
          sub='Two lines and a safety. Play in the spaces between them.', code='E2AL-011')
-    item('caption', gp - 0.1, t1 + 0.2, text='PLAY IN THE GAPS', sub='between the front line, the second line and the safety')
+    item('caption', gp - 0.1, t1 + 0.2, text='PLAY IN THE GAPS')   # V3 (S-READ): sub dropped (14 words in 1.96 s)
 
     # =========================================================================================== CH1 THE STRUCTURE
     t0 = cut['ch1']
@@ -246,7 +246,7 @@ def build(words, voice, music=None):
     cut['ch2'] = r3(S(6) - 0.6)
     t1 = cut['ch2']
     gg = W(5, 'gaps')
-    clip('01-adapt', t0, t1, 'c1-shape', [(t0, 1.76), (t1, 2.6)], hold(C_FULL_P, t0, t1),
+    clip('01-adapt', t0, t1, 'c1-shape', [(t0, 1.2), (t1, 2.6)], hold(C_FULL_P, t0, t1),   # V3 (V-FROZEN): faster remap
          lines_ov(t0, t1, 0.16) + [space(0.4, 19.4, gg, t1, 1.0, 2.2), space(4.3, 19.6, gg + 0.15, t1, 0.9, 1.5), space(-4.0, 19.6, gg + 0.3, t1, 0.9, 1.5)],
          [pin('O1', 'FIRST CATCH: NO TRAP', S(5) + 0.4, gg - 0.1, 'gold')], maxv=0.4)
     item('point', t0 + 0.1, t1 + 0.2, heading='2-2-1 vs diamond', items=[
@@ -274,8 +274,8 @@ def build(words, voice, music=None):
          lines_ov(t0, t1, 0.12) + [space(ox, oy, S(8), t1, 1.0, 1.8), ring('O3', S(8), t1, GOLD, 1.0, True),
                                    cov('X1', 'O3', W(8, 'two') - 0.1, t1, GOLD), cov('X4', 'O3', W(8, 'two') - 0.1, t1, GOLD), cov('X2', 'O3', W(8, 'two'), t1, GOLD)],
          [pin('O3', 'IN THE GAP', S(8), W(8, 'two') - 0.1, 'gold'), pin('O3', 'WHO TAKES HIM?', W(8, 'decide') - 0.2, t1, 'gold')])
-    item('caption', S(8), W(8, 'In') - 0.1, text='STAND IN THE GAPS, NOT BEHIND A DEFENDER')
-    item('caption', W(8, 'In'), t1, text='TWO DEFENDERS MUST DECIDE')
+    item('caption', S(8), W(8, 'In', 1) - 0.1, text='STAND IN THE GAPS, NOT BEHIND A DEFENDER')
+    item('caption', W(8, 'In', 1), t1, text='TWO DEFENDERS MUST DECIDE')
     t0 = cut['c2c']
     cut['ch3'] = r3(S(10) - 0.6)
     t1 = cut['ch3']
@@ -310,8 +310,8 @@ def build(words, voice, music=None):
          passes('c3-reverse', 2, 5, t0, t1) + [route('X1', 3.3, 5.8, W(12, 'sideways') - 0.4, t1, WHITE, True), route('X2', 3.3, 5.8, W(12, 'sideways') - 0.4, t1, WHITE, True),
                                                space(gx, gy, W(12, 'gap') - 0.1, t1, 1.0, 1.8)],
          [pin('X1', 'RUNS SIDEWAYS', W(12, 'sideways') - 0.1, W(12, 'gap') - 0.1, 'white'), pin('O3', 'GAP', W(12, 'gap'), t1, 'gold')])
-    item('caption', S(12), W(12, 'The') - 0.1, text='BACK TO THE INBOUNDER, THEN ACROSS')
-    item('caption', W(12, 'The'), t1, text='THE FRONT LINE SLIDES · A GAP OPENS')
+    item('caption', S(12), W(12, 'The', 1) - 0.1, text='BACK TO THE INBOUNDER, THEN ACROSS')
+    item('caption', W(12, 'The', 1), t1, text='THE FRONT LINE SLIDES · A GAP OPENS')
     t0 = cut['c3c']
     cut['c3d'] = r3(S(14) - 0.2)
     t1 = cut['c3d']
@@ -482,10 +482,11 @@ def build(words, voice, music=None):
     t0 = r3(S(35) - 0.2)
     cut['ch8'] = r3(S(36) - 0.6)
     t1 = cut['ch8']
-    clip('07-open', t0, t1, 'c7-r3', [(t0, DUR['c7-r3'] - 1.2), (t1, DUR['c7-r3'])], hold(C_FULL_P, t0, t1))
-    item('point', t0 + 0.1, t1 + 0.2, heading='Every reaction leaves something open', items=[
-        {'text': 'Steps up → behind him', 'at': r3(t0 + 0.3)}, {'text': 'Stays deep → turn, face, advance', 'at': r3(t0 + 0.7)},
-        {'text': 'Collapses → the weak side', 'at': r3(t0 + 1.1)}, {'text': 'See which one', 'at': r3(W(35, 'See') - 0.05), 'tone': 'white'}])
+    clip('07-open', t0, t1, 'c7-r3', [(t0, DUR['c7-r3'] - 2.6), (t1, DUR['c7-r3'] - 0.2)], hold(C_FULL_P, t0, t1))   # V3 (V-FROZEN): faster remap, no identical frames
+    # V3 (S-READ): 24 -> 16 words, items spread out (was 24 words in 4.04 s)
+    item('point', t0 + 0.1, t1 + 0.2, heading='Read the reaction', items=[
+        {'text': 'Steps up → behind him', 'at': r3(t0 + 0.3)}, {'text': 'Stays deep → face, advance', 'at': r3(t0 + 1.0)},
+        {'text': 'Collapses → weak side', 'at': r3(t0 + 1.7)}, {'text': 'See which one', 'at': r3(max(t0 + 2.3, W(35, 'See') - 0.05)), 'tone': 'white'}])
 
     # =========================================================================================== CH8 ATTACKING THE SAFETY
     t0 = cut['ch8']

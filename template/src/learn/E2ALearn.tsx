@@ -13,6 +13,8 @@ const NAVY = '#0B1C3D';
 const NAVY_RGB = '11,28,61';
 const GOLD = '#C9A24D';
 const RED = '#E5483A';
+/** 2026-12-13 (E2AL audit S-CONTRAST): small red TEXT on the navy panels needs >= 4.5:1; #E5483A measured 3.99-4.29:1. Bars and borders keep RED */
+const RED_TXT = '#FF6B5E';
 const WHITE = '#FFFFFF';
 const ANTON = 'Anton, Impact, sans-serif';
 const INTER = 'Inter, sans-serif';
@@ -65,6 +67,7 @@ const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const easeOut = (u: number) => 1 - Math.pow(1 - clamp(u), 3);
 const fade = (age: number, dur: number, i = 0.35, o = 0.35) => clamp(Math.min(age / i, (dur - age) / o));
 const toneCol = (t?: string) => (t === 'red' ? RED : t === 'white' ? WHITE : GOLD);
+const toneTxt = (t?: string) => (t === 'red' ? RED_TXT : toneCol(t));
 
 const Logo: React.FC<{h: number; style?: React.CSSProperties}> = ({h, style}) => (
   <Img src={staticFile(LOGO)} style={{height: h, width: h * LOGO_ASPECT, ...style}} />
@@ -160,7 +163,7 @@ const Caption: React.FC<{s: Extract<LearnItem, {type: 'caption'}>; age: number; 
         <div style={{width: 8, background: c}} />
         <div style={{background: `rgba(${NAVY_RGB},0.9)`, padding: '16px 30px 14px'}}>
           <div style={{font: `400 46px/1 ${ANTON}`, color: WHITE, letterSpacing: 2}}>{s.text}</div>
-          {s.sub && <div style={{font: `600 22px ${INTER}`, color: c, letterSpacing: 4, marginTop: 8, textTransform: 'uppercase'}}>{s.sub}</div>}
+          {s.sub && <div style={{font: `600 22px ${INTER}`, color: toneTxt(s.tone), letterSpacing: 4, marginTop: 8, textTransform: 'uppercase'}}>{s.sub}</div>}
         </div>
       </div>
     </div>
@@ -499,7 +502,7 @@ const Diagram: React.FC<{s: Extract<LearnItem, {type: 'diagram'}>; age: number; 
               <div style={{border: `3px solid ${c}`}}>
                 <MiniCourt pl={pl} t={tt} w={w - 6} ring={p.ring} trail={p.trail ?? 1.6} tone={c} />
               </div>
-              {p.sub && <div style={{font: `600 ${n > 3 ? 20 : 24}px/1.3 ${INTER}`, color: c, letterSpacing: 2, marginTop: 12, textTransform: 'uppercase'}}>{p.sub}</div>}
+              {p.sub && <div style={{font: `600 ${n > 3 ? 20 : 24}px/1.3 ${INTER}`, color: toneTxt(p.tone), letterSpacing: 2, marginTop: 12, textTransform: 'uppercase'}}>{p.sub}</div>}
             </div>
           );
         })}
