@@ -13,4 +13,5 @@ Base: claude/project-thread-mgxks2 ea4fd0a2 (= malgd2 d15e600 + the shared SYS p
 
 Audits (template/learn/qc/E2AL-039-V2/): validate 228/228, test-play 267/267, validate_zscreen 15/15, ballhandling 0,
 ball_contact 0 CONTACT/INTERCEPT (9 NEAR), ballgrip 0, pass_apex max 2.73 m, restricted_area_dwell 0 > 3.0 s.
+Master V2 sha256 92472274bb6a…, 10,860 frames, -14.3 LUFS, TP -1.6 (audio MD5 identical to V1).
 Not changed: playkit HIGH_POST / ELBOW spots (039 does not use them).
