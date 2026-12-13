@@ -1,0 +1,1008 @@
+{
+ "plays": {
+  "e2al14-c10-extra": {
+   "player": "O5",
+   "secs": 1.72,
+   "run": [
+    0.82,
+    2.54,
+    1.72
+   ],
+   "flash_catches": [],
+   "apex": [
+    [
+     "O2",
+     "O1",
+     1.75,
+     0.8,
+     3.08
+    ],
+    [
+     "O1",
+     "O4",
+     2.95,
+     0.9,
+     3.29
+    ]
+   ],
+   "ok": true
+  },
+  "e2al14-c10-fly": {
+   "player": "O5",
+   "secs": 1.72,
+   "run": [
+    0.82,
+    2.54,
+    1.72
+   ],
+   "flash_catches": [],
+   "apex": [
+    [
+     "O2",
+     "O1",
+     1.75,
+     0.8,
+     3.08
+    ],
+    [
+     "O1",
+     "O4",
+     2.95,
+     0.9,
+     3.29
+    ]
+   ],
+   "ok": true
+  },
+  "e2al14-c10-short": {
+   "player": "O5",
+   "secs": 1.72,
+   "run": [
+    0.82,
+    2.54,
+    1.72
+   ],
+   "flash_catches": [],
+   "apex": [
+    [
+     "O2",
+     "O1",
+     1.75,
+     0.8,
+     3.08
+    ],
+    [
+     "O1",
+     "O4",
+     2.95,
+     0.9,
+     3.29
+    ]
+   ],
+   "ok": true
+  },
+  "e2al14-c2-shift": {
+   "player": null,
+   "secs": 0.0,
+   "run": null,
+   "flash_catches": [],
+   "apex": [],
+   "ok": true
+  },
+  "e2al14-c3-bad": {
+   "player": null,
+   "secs": 0.0,
+   "run": null,
+   "flash_catches": [],
+   "apex": [],
+   "ok": true
+  },
+  "e2al14-c3-good": {
+   "player": "O5",
+   "secs": 2.08,
+   "run": [
+    0.32,
+    2.4,
+    2.08
+   ],
+   "flash_catches": [],
+   "apex": [
+    [
+     "O2",
+     "O3",
+     3.068,
+     0.9,
+     3.29
+    ]
+   ],
+   "ok": true
+  },
+  "e2al14-c4-hp": {
+   "player": "O5",
+   "secs": 0.32,
+   "run": [
+    1.56,
+    1.88,
+    0.32
+   ],
+   "flash_catches": [],
+   "apex": [],
+   "ok": true
+  },
+  "e2al14-c4-wing": {
+   "player": null,
+   "secs": 0.0,
+   "run": null,
+   "flash_catches": [],
+   "apex": [],
+   "ok": true
+  },
+  "e2al14-c5-middle": {
+   "player": "O5",
+   "secs": 2.62,
+   "run": [
+    2.1,
+    4.72,
+    2.62
+   ],
+   "flash_catches": [
+    [
+     "O5",
+     3.211,
+     1.11
+    ],
+    [
+     "O4",
+     4.557,
+     0.82
+    ]
+   ],
+   "apex": [],
+   "ok": true
+  },
+  "e2al14-c5-wing": {
+   "player": null,
+   "secs": 0.0,
+   "run": null,
+   "flash_catches": [],
+   "apex": [],
+   "ok": true
+  },
+  "e2al14-c6-dump": {
+   "player": "O5",
+   "secs": 1.39,
+   "run": [
+    5.22,
+    6.61,
+    1.39
+   ],
+   "flash_catches": [
+    [
+     "O5",
+     6.205,
+     0.99
+    ]
+   ],
+   "apex": [],
+   "ok": true
+  },
+  "e2al14-c6-kick": {
+   "player": "O4",
+   "secs": 0.94,
+   "run": [
+    2.42,
+    3.36,
+    0.94
+   ],
+   "flash_catches": [],
+   "apex": [],
+   "ok": true
+  },
+  "e2al14-c6-lay": {
+   "player": "O4",
+   "secs": 0.94,
+   "run": [
+    2.42,
+    3.36,
+    0.94
+   ],
+   "flash_catches": [],
+   "apex": [],
+   "ok": true
+  },
+  "e2al14-c7-pinch": {
+   "player": "O5",
+   "secs": 2.54,
+   "run": [
+    1.58,
+    4.12,
+    2.54
+   ],
+   "flash_catches": [
+    [
+     "O5",
+     2.792,
+     1.21
+    ]
+   ],
+   "apex": [],
+   "ok": true
+  },
+  "e2al14-c7-shoot": {
+   "player": "O5",
+   "secs": 2.16,
+   "run": [
+    1.58,
+    3.74,
+    2.16
+   ],
+   "flash_catches": [
+    [
+     "O5",
+     2.792,
+     1.21
+    ]
+   ],
+   "apex": [],
+   "ok": true
+  },
+  "e2al14-c7-stepup": {
+   "player": "O5",
+   "secs": 2.54,
+   "run": [
+    1.58,
+    4.12,
+    2.54
+   ],
+   "flash_catches": [
+    [
+     "O5",
+     2.792,
+     1.21
+    ],
+    [
+     "O4",
+     4.397,
+     0.22
+    ]
+   ],
+   "apex": [
+    [
+     "O5",
+     "O4",
+     3.692,
+     0.705,
+     2.91
+    ]
+   ],
+   "ok": true
+  },
+  "e2al14-c8-reversal": {
+   "player": null,
+   "secs": 0.0,
+   "run": null,
+   "flash_catches": [],
+   "apex": [
+    [
+     "O2",
+     "O3",
+     2.705,
+     0.9,
+     3.29
+    ]
+   ],
+   "ok": true
+  },
+  "e2al14-c8-skip": {
+   "player": null,
+   "secs": 0.0,
+   "run": null,
+   "flash_catches": [],
+   "apex": [
+    [
+     "O2",
+     "O4",
+     1.1,
+     0.9,
+     3.29
+    ]
+   ],
+   "ok": true
+  },
+  "e2al14-c9-cornertrap": {
+   "player": "O5",
+   "secs": 2.58,
+   "run": [
+    2.62,
+    5.2,
+    2.58
+   ],
+   "flash_catches": [
+    [
+     "O5",
+     3.744,
+     1.12
+    ],
+    [
+     "O4",
+     5.194,
+     0.91
+    ]
+   ],
+   "apex": [
+    [
+     "O3",
+     "O5",
+     2.944,
+     0.8,
+     3.08
+    ]
+   ],
+   "ok": true
+  },
+  "e2al14-c9-retreat": {
+   "player": null,
+   "secs": 0.0,
+   "run": null,
+   "flash_catches": [],
+   "apex": [],
+   "ok": true
+  },
+  "e2al14-c9-wingtrap": {
+   "player": "O5",
+   "secs": 1.72,
+   "run": [
+    0.82,
+    2.54,
+    1.72
+   ],
+   "flash_catches": [],
+   "apex": [
+    [
+     "O2",
+     "O1",
+     1.75,
+     0.8,
+     3.08
+    ]
+   ],
+   "ok": true
+  },
+  "e2al14-m1-right": {
+   "player": null,
+   "secs": 0.0,
+   "run": null,
+   "flash_catches": [],
+   "apex": [],
+   "ok": true
+  },
+  "e2al14-m1-wrong": {
+   "player": null,
+   "secs": 0.0,
+   "run": null,
+   "flash_catches": [],
+   "apex": [
+    [
+     "O2",
+     "X2",
+     4.316,
+     0.9,
+     3.29
+    ]
+   ],
+   "ok": true
+  },
+  "e2al14-m2-wrong": {
+   "player": null,
+   "secs": 0.0,
+   "run": null,
+   "flash_catches": [],
+   "apex": [],
+   "ok": true
+  },
+  "e2al14-m3-wrong": {
+   "player": null,
+   "secs": 0.0,
+   "run": null,
+   "flash_catches": [],
+   "apex": [
+    [
+     "O2",
+     "O3",
+     6.005,
+     0.9,
+     3.29
+    ]
+   ],
+   "ok": true
+  },
+  "e2al14-m4-wrong": {
+   "player": "O5",
+   "secs": 2.11,
+   "run": [
+    1.56,
+    3.67,
+    2.11
+   ],
+   "flash_catches": [],
+   "apex": [],
+   "ok": true
+  },
+  "e2al14-m5-wrong": {
+   "player": "O5",
+   "secs": 1.2,
+   "run": [
+    0.0,
+    1.2,
+    1.2
+   ],
+   "flash_catches": [],
+   "apex": [],
+   "ok": true
+  }
+ },
+ "shots": {
+  "01-intro": {
+   "play": "e2al14-c2-shift",
+   "at": 0.0,
+   "shown": [
+    0.0,
+    4.53
+   ],
+   "player": null,
+   "secs": 0.0,
+   "ok": true
+  },
+  "01-break": {
+   "play": "e2al14-c2-shift",
+   "at": 12.042,
+   "shown": [
+    4.53,
+    9.4
+   ],
+   "player": null,
+   "secs": 0.0,
+   "ok": true
+  },
+  "02-structure": {
+   "play": "e2al14-c2-shift",
+   "at": 18.002,
+   "shown": [
+    0.0,
+    0.0
+   ],
+   "player": null,
+   "secs": 0.0,
+   "ok": true
+  },
+  "02-trap": {
+   "play": "e2al14-c9-wingtrap",
+   "at": 28.152,
+   "shown": [
+    0.0,
+    2.95
+   ],
+   "player": "O5",
+   "secs": 1.72,
+   "ok": true
+  },
+  "02-spots": {
+   "play": "e2al14-c2-shift",
+   "at": 35.232,
+   "shown": [
+    0.0,
+    0.0
+   ],
+   "player": null,
+   "secs": 0.0,
+   "ok": true
+  },
+  "02-distance": {
+   "play": "e2al14-c2-shift",
+   "at": 48.805,
+   "shown": [
+    0.7,
+    4.63
+   ],
+   "player": null,
+   "secs": 0.0,
+   "ok": true
+  },
+  "03-bad": {
+   "play": "e2al14-c3-bad",
+   "at": 55.642,
+   "shown": [
+    0.6,
+    3.82
+   ],
+   "player": null,
+   "secs": 0.0,
+   "ok": true
+  },
+  "03-good": {
+   "play": "e2al14-c3-good",
+   "at": 59.162,
+   "shown": [
+    0.0,
+    1.1
+   ],
+   "player": "O5",
+   "secs": 0.78,
+   "ok": true
+  },
+  "03-threats": {
+   "play": "e2al14-c3-good",
+   "at": 73.952,
+   "shown": [
+    1.1,
+    5.07
+   ],
+   "player": "O5",
+   "secs": 1.3,
+   "ok": true
+  },
+  "04-chaser": {
+   "play": "e2al14-c4-wing",
+   "at": 80.827,
+   "shown": [
+    0.3,
+    1.79
+   ],
+   "player": null,
+   "secs": 0.0,
+   "ok": true
+  },
+  "04-stepup": {
+   "play": "e2al14-c4-wing",
+   "at": 89.857,
+   "shown": [
+    1.79,
+    4.53
+   ],
+   "player": null,
+   "secs": 0.0,
+   "ok": true
+  },
+  "04-hp": {
+   "play": "e2al14-c4-hp",
+   "at": 97.157,
+   "shown": [
+    1.82,
+    3.15
+   ],
+   "player": "O5",
+   "secs": 0.06,
+   "ok": true
+  },
+  "04-move": {
+   "play": "e2al14-c4-hp",
+   "at": 101.531,
+   "shown": [
+    0.4,
+    5.27
+   ],
+   "player": "O5",
+   "secs": 0.32,
+   "ok": true
+  },
+  "05-corner": {
+   "play": "e2al14-c5-middle",
+   "at": 108.44,
+   "shown": [
+    0.2,
+    1.1
+   ],
+   "player": null,
+   "secs": 0.0,
+   "ok": true
+  },
+  "05-middle": {
+   "play": "e2al14-c5-middle",
+   "at": 118.137,
+   "shown": [
+    1.1,
+    5.96
+   ],
+   "player": "O5",
+   "secs": 2.62,
+   "ok": true
+  },
+  "05-wing": {
+   "play": "e2al14-c5-wing",
+   "at": 128.31,
+   "shown": [
+    0.4,
+    4.91
+   ],
+   "player": null,
+   "secs": 0.0,
+   "ok": true
+  },
+  "06-eyes": {
+   "play": "e2al14-c6-lay",
+   "at": 138.715,
+   "shown": [
+    0.2,
+    2.6
+   ],
+   "player": "O4",
+   "secs": 0.18,
+   "ok": true
+  },
+  "06-runner": {
+   "play": "e2al14-c6-lay",
+   "at": 144.905,
+   "shown": [
+    2.6,
+    5.15
+   ],
+   "player": "O4",
+   "secs": 0.74,
+   "ok": true
+  },
+  "06-sc-layup": {
+   "play": "e2al14-c6-lay",
+   "at": 153.625,
+   "shown": [
+    5.15,
+    8.11
+   ],
+   "player": "O4",
+   "secs": 0.86,
+   "ok": true
+  },
+  "06-sc-dump": {
+   "play": "e2al14-c6-dump",
+   "at": 163.745,
+   "shown": [
+    5.1,
+    7.83
+   ],
+   "player": "O5",
+   "secs": 1.39,
+   "ok": true
+  },
+  "06-sc-kick": {
+   "play": "e2al14-c6-kick",
+   "at": 167.385,
+   "shown": [
+    7.38,
+    10.41
+   ],
+   "player": null,
+   "secs": 0.0,
+   "ok": true
+  },
+  "07-hp": {
+   "play": "e2al14-c7-stepup",
+   "at": 170.889,
+   "shown": [
+    0.0,
+    3.14
+   ],
+   "player": "O5",
+   "secs": 1.56,
+   "ok": true
+  },
+  "07-read-stepup": {
+   "play": "e2al14-c7-stepup",
+   "at": 180.386,
+   "shown": [
+    2.49,
+    6.29
+   ],
+   "player": "O5",
+   "secs": 1.62,
+   "ok": true
+  },
+  "07-read-pinch": {
+   "play": "e2al14-c7-pinch",
+   "at": 188.956,
+   "shown": [
+    2.59,
+    6.2
+   ],
+   "player": "O5",
+   "secs": 1.52,
+   "ok": true
+  },
+  "07-read-shoot": {
+   "play": "e2al14-c7-shoot",
+   "at": 193.716,
+   "shown": [
+    2.59,
+    5.06
+   ],
+   "player": "O5",
+   "secs": 1.15,
+   "ok": true
+  },
+  "07-flash": {
+   "play": "e2al14-c7-stepup",
+   "at": 199.02,
+   "shown": [
+    0.2,
+    2.85
+   ],
+   "player": "O5",
+   "secs": 1.27,
+   "ok": true
+  },
+  "08-reversal": {
+   "play": "e2al14-c8-reversal",
+   "at": 206.396,
+   "shown": [
+    0.3,
+    5.53
+   ],
+   "player": null,
+   "secs": 0.0,
+   "ok": true
+  },
+  "08-skip": {
+   "play": "e2al14-c8-skip",
+   "at": 214.666,
+   "shown": [
+    0.0,
+    2.4
+   ],
+   "player": null,
+   "secs": 0.0,
+   "ok": true
+  },
+  "08-longrun": {
+   "play": "e2al14-c8-skip",
+   "at": 224.746,
+   "shown": [
+    0.9,
+    3.92
+   ],
+   "player": null,
+   "secs": 0.0,
+   "ok": true
+  },
+  "09-wingtrap": {
+   "play": "e2al14-c9-wingtrap",
+   "at": 234.34,
+   "shown": [
+    0.0,
+    1.53
+   ],
+   "player": "O5",
+   "secs": 0.71,
+   "ok": true
+  },
+  "09-cornertrap": {
+   "play": "e2al14-c9-cornertrap",
+   "at": 237.04,
+   "shown": [
+    1.4,
+    2.8
+   ],
+   "player": "O5",
+   "secs": 0.18,
+   "ok": true
+  },
+  "09-retreat": {
+   "play": "e2al14-c9-retreat",
+   "at": 245.89,
+   "shown": [
+    0.2,
+    3.34
+   ],
+   "player": null,
+   "secs": 0.0,
+   "ok": true
+  },
+  "09-escape": {
+   "play": "e2al14-c9-wingtrap",
+   "at": 253.29,
+   "shown": [
+    0.55,
+    3.05
+   ],
+   "player": "O5",
+   "secs": 1.72,
+   "ok": true
+  },
+  "09-outlets": {
+   "play": "e2al14-c9-cornertrap",
+   "at": 261.25,
+   "shown": [
+    1.59,
+    5.12
+   ],
+   "player": "O5",
+   "secs": 2.5,
+   "ok": true
+  },
+  "10-4v3": {
+   "play": "e2al14-c10-short",
+   "at": 273.09,
+   "shown": [
+    0.0,
+    1.49
+   ],
+   "player": "O5",
+   "secs": 0.66,
+   "ok": true
+  },
+  "10-pass-out": {
+   "play": "e2al14-c10-short",
+   "at": 279.707,
+   "shown": [
+    1.49,
+    4.15
+   ],
+   "player": "O5",
+   "secs": 1.06,
+   "ok": true
+  },
+  "10-fly": {
+   "play": "e2al14-c10-fly",
+   "at": 288.2,
+   "shown": [
+    2.75,
+    7.08
+   ],
+   "player": "O5",
+   "secs": 0.79,
+   "ok": true
+  },
+  "10-short": {
+   "play": "e2al14-c10-short",
+   "at": 296.61,
+   "shown": [
+    3.55,
+    5.77
+   ],
+   "player": null,
+   "secs": 0.0,
+   "ok": true
+  },
+  "10-extra": {
+   "play": "e2al14-c10-extra",
+   "at": 300.65,
+   "shown": [
+    3.55,
+    7.43
+   ],
+   "player": null,
+   "secs": 0.0,
+   "ok": true
+  },
+  "11-m1-wrong": {
+   "play": "e2al14-m1-wrong",
+   "at": 304.93,
+   "shown": [
+    0.4,
+    6.12
+   ],
+   "player": null,
+   "secs": 0.0,
+   "ok": true
+  },
+  "11-m1-right": {
+   "play": "e2al14-m1-right",
+   "at": 310.74,
+   "shown": [
+    0.4,
+    5.29
+   ],
+   "player": null,
+   "secs": 0.0,
+   "ok": true
+  },
+  "11-m2-wrong": {
+   "play": "e2al14-m2-wrong",
+   "at": 315.65,
+   "shown": [
+    0.1,
+    4.45
+   ],
+   "player": null,
+   "secs": 0.0,
+   "ok": true
+  },
+  "11-m2-right": {
+   "play": "e2al14-c3-good",
+   "at": 322.98,
+   "shown": [
+    0.6,
+    5.17
+   ],
+   "player": "O5",
+   "secs": 1.8,
+   "ok": true
+  },
+  "11-m3-wrong": {
+   "play": "e2al14-m3-wrong",
+   "at": 327.81,
+   "shown": [
+    0.5,
+    7.71
+   ],
+   "player": null,
+   "secs": 0.0,
+   "ok": true
+  },
+  "11-m3-right": {
+   "play": "e2al14-c8-reversal",
+   "at": 334.98,
+   "shown": [
+    0.5,
+    5.3
+   ],
+   "player": null,
+   "secs": 0.0,
+   "ok": true
+  },
+  "11-m4-wrong": {
+   "play": "e2al14-m4-wrong",
+   "at": 339.65,
+   "shown": [
+    0.4,
+    3.27
+   ],
+   "player": "O5",
+   "secs": 1.71,
+   "ok": true
+  },
+  "11-m4-right": {
+   "play": "e2al14-c6-dump",
+   "at": 347.38,
+   "shown": [
+    3.55,
+    7.72
+   ],
+   "player": "O5",
+   "secs": 1.4,
+   "ok": true
+  },
+  "11-m5-wrong": {
+   "play": "e2al14-m5-wrong",
+   "at": 352.57,
+   "shown": [
+    0.2,
+    2.74
+   ],
+   "player": "O5",
+   "secs": 1.0,
+   "ok": true
+  },
+  "11-m5-right": {
+   "play": "e2al14-c8-skip",
+   "at": 359.5,
+   "shown": [
+    0.3,
+    2.6
+   ],
+   "player": null,
+   "secs": 0.0,
+   "ok": true
+  },
+  "12-summary": {
+   "play": "e2al14-c3-good",
+   "at": 364.26,
+   "shown": [
+    0.6,
+    6.44
+   ],
+   "player": "O5",
+   "secs": 1.8,
+   "ok": true
+  },
+  "13-end": {
+   "play": "e2al14-c3-good",
+   "at": 381.21,
+   "shown": [
+    0.0,
+    0.0
+   ],
+   "player": null,
+   "secs": 0.0,
+   "ok": true
+  }
+ },
+ "fails": 0
+}

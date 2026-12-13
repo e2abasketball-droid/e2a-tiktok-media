@@ -29,6 +29,11 @@ WORD_PAUSES_W = {(10, 'help.', 0): 1.6, (10, 'wing', 1): 0.9, (17, 'layup,', 0):
                  (29, 'him.', 0): 2.8, (29, 'it.', 0): 2.2,
                  (30, 'traps.', 0): 3.2, (31, 'two.', 0): 3.2, (32, 'recover.', 0): 3.6, (33, 'it.', 0): 3.2, (34, 'closed.', 0): 3.2}
 norm = lambda s: re.sub('[^a-z0-9]', '', s.lower())
+# SYS-11 (owner 2026-12-13: other videos are cited by TITLE, never by number): the first N words of a line are cut from
+# the take (clean cut between words, 15 ms fades) and are no longer in script.json; the title is shown on screen.
+# V3 line 1 "In lesson thirteen, we built..." -> "We built..." (caption 'THE 1-3-1 ZONE DEFENSE'). The removed time is
+# added to the pause after that line, so every later word keeps its V3 time (anchors, cuts and music unchanged).
+DROP = {1: 3}
 
 
 # ---- V3 (corrections batch 01, 2026-12-11): patched take (learn/tools/v3_splice.py) + V3 script.json; PAUSES / MID
@@ -71,6 +76,35 @@ def quietest(x, a, b, win=0.02):
     return (i0 + int(np.argmin(e)) + n // 2) / SR
 
 
+def drop_words(x, L, drops, fade=0.015):
+    """Remove dropped words from the take: from the quietest point of the gap before the first dropped word to the
+    quietest point of the gap before the first kept word. Later word times shift back; the pause after the line grows
+    by the same amount."""
+    global DROP_REPORT
+    DROP_REPORT = []
+    add = {}
+    for k, prev, gone, keep in sorted(drops, key=lambda d: -d[1]['e']):
+        a = quietest(x, prev['e'] + 0.05, gone[0]['s'] - 0.05)
+        b = quietest(x, gone[-1]['e'] - 0.08, keep['s'] - 0.01, win=0.01)
+        ai, bi, nf = int(round(a * SR)), int(round(b * SR)), int(fade * SR)
+        head, tail = x[:ai].copy(), x[bi:].copy()
+        head[-nf:] *= np.linspace(1, 0, nf, dtype=np.float32)
+        tail[:nf] *= np.linspace(0, 1, nf, dtype=np.float32)
+        x = np.concatenate([head, tail])
+        d = (bi - ai) / SR
+        for seg in L:
+            for w in seg:
+                if w['s'] >= b:
+                    w['s'], w['e'] = round(w['s'] - d, 4), round(w['e'] - d, 4)
+        add[k] = PAUSES.get(k, 0) + d                 # exact (samples): later audio keeps its V3 sample position
+        DROP_REPORT.append({'line': k, 'words': ' '.join(w['w'] for w in gone), 'take_cut': [round(a, 4), round(b, 4)],
+                            'removed_s': round(d, 4), 'pause_after_line': round(add[k], 4)})
+    return x, L, add
+
+
+DROP_REPORT = []
+
+
 def main():
     lines = json.load(open(os.path.join(D, 'script.json')))['lines']
     words = json.load(open(os.path.join(D, WORDS)))
@@ -79,13 +113,27 @@ def main():
     sil2 = silences(RAW, db=-45, d=0.1)          # fallback (E2AL-012): short breaths between fast phrases
     # words per line
     L, i = [], 0
+    drops = []
     for tag, text in lines:
-        n = len(text.split())
+        k, dn = len(L), DROP.get(len(L), 0)
+        n = len(text.split()) + dn
         seg = words[i:i + n]
-        assert [norm(w['w']) for w in seg] == [norm(t) for t in text.split()], (len(L), [w['w'] for w in seg])
+        assert [norm(w['w']) for w in seg[dn:]] == [norm(t) for t in text.split()], (len(L), [w['w'] for w in seg])
+        if dn:
+            prev = words[i - 1]
+            drops.append((k, prev, seg[:dn], seg[dn]))
+            seg = [dict(w) for w in seg[dn:]]
+            seg[0]['w'] = text.split()[0]               # capitalised first kept word (SRT / script)
         L.append(seg)
         i += n
     assert i == len(words)
+    if drops:
+        x, L, PAUSES_ = drop_words(x, L, drops)
+        PAUSES.update(PAUSES_)
+        tmp = '/tmp/e2al014-take-dropped.wav'
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-c:a', 'pcm_f32le', tmp],
+                       input=x.tobytes(), check=True)
+        sil, sil2 = silences(tmp), silences(tmp, db=-45, d=0.1)
     WORD_PAUSES = {}
     for (k, wd, n), p in WORD_PAUSES_W.items():
         idx = [j for j, w in enumerate(L[k]) if norm(w['w']) == norm(wd)]
@@ -138,7 +186,7 @@ def main():
     order = all(fit[j]['start'] <= fit[j + 1]['start'] + 1e-6 for j in range(len(fit) - 1))
     dur = len(y) / SR
     json.dump(fit, open(os.path.join(D, 'e2al014.fit.words.json'), 'w'))
-    rep = {'take_s': round(len(x) / SR, 3), 'voice_s': round(dur, 3), 'lead': LEAD, 'tail': TAIL, 'cuts': cuts,
+    rep = {'sys11_drops': DROP_REPORT, 'take_s': round(len(x) / SR, 3), 'voice_s': round(dur, 3), 'lead': LEAD, 'tail': TAIL, 'cuts': cuts,
            'skipped_boundaries': skipped, 'cuts_not_silent(>-50dB)': bad, 'words_in_order': order,
            'lines': [{'k': k, 'start': fit[sum(len(s) for s in L[:k])]['start'], 'end': fit[sum(len(s) for s in L[:k + 1]) - 1]['end']} for k in range(len(L))]}
     json.dump(rep, open(os.path.join(D, 'voice-fit.json'), 'w'), indent=1)
