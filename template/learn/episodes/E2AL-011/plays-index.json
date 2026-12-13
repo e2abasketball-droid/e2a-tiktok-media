@@ -58,7 +58,7 @@
    "eight_start": 1.758,
    "behind": 2.758,
    "behind_c": 3.384,
-   "ahead": 4.384,
+   "ahead": 4.548,
    "ahead_c": 5.548,
    "end": 6.948
   }
@@ -412,7 +412,7 @@
  },
  "e2al11-p2": {
   "title": "E2AL-011 possession 2: see the trap coming, pass early up the line, 2 v 1, score",
-  "duration": 12.731,
+  "duration": 12.482,
   "marks": {
    "start": 0.0,
    "inbound": 0.9,
@@ -424,14 +424,14 @@
    "early": 3.258,
    "early_c": 4.188,
    "middle": 5.188,
-   "middle_c": 6.815,
-   "commit": 7.115,
-   "two_one": 8.674,
-   "two_one_c": 9.418,
-   "layup": 11.131,
-   "layup_in": 11.531,
-   "gather": 10.533,
-   "end": 12.731
+   "middle_c": 6.038,
+   "commit": 6.338,
+   "two_one": 7.904,
+   "two_one_c": 8.731,
+   "layup": 10.882,
+   "layup_in": 11.282,
+   "gather": 10.284,
+   "end": 12.482
   }
  },
  "e2al11-p3": {
