@@ -84,7 +84,7 @@ protect = lambda fr, to, ids=('X5',): {'type': 'protect', 'ids': list(ids), 'rim
 pin = lambda p, text, fr, to, tone='white', size=28: {'type': 'pin', 'player': p, 'text': text, 'tone': tone, 'size': size, 'from': fr, 'to': to}
 trapz = lambda ball, ds, on, fr, to, fade=None: {'type': 'trapZone', 'ball': ball, 'defenders': list(ds), 'on': r3(on), **({'fadeAt': r3(fade)} if fade else {}), 'from': fr, 'to': to}
 lanes = lambda src, ls, fr, to: {'type': 'laneDeny', 'src': src, 'lanes': [{'to': a, 'by': b, 'reach': 1.3} for a, b in ls], 'stagger': 0.25, 'from': fr, 'to': to}
-# responsibility map (engine metres): one area per role, the BASELINE band across both corners
+# responsibility map (engine meters): one area per role, the BASELINE band across both corners
 RESP = {'type': 'respMap', 'zones': [
     {'id': 'X1', 'player': 'X1', 'follow': True, 'w': 3.4, 'h': 1.9, 'label': 'CHASER', 'labelOffset': [0, 1.3], 'at': 0.2},
     {'id': 'X2', 'player': 'X2', 'follow': True, 'w': 2.8, 'h': 2.4, 'label': 'LEFT WING', 'labelOffset': [0, 1.45], 'at': 0.5},
@@ -242,7 +242,7 @@ def build(words, voice, music=None):
     item('intro', 0, W(0, 'Pressure') - 0.1, kicker='E2A LEARN  ·  DEFENSE  ·  ZONE DEFENSE', title=['THE 1-3-1', 'ZONE DEFENSE'],
          sub='A coaching masterclass: roles, rotations, traps, the high post, skip passes and rebounding.', code='E2AL-013')
     # V3 (audit S-READ / SYS-7): no caption shorter than its reading time; 'pressure' + 'close the lanes' read as one
-    item('caption', W(0, 'Pressure'), W(0, 'turn') - 0.1, text='PRESSURE THE BALL', sub='close the passing lanes')
+    item('caption', W(0, 'Pressure'), W(0, 'turn') - 0.1, text='PRESSURE · CLOSE THE LANES')
     item('caption', W(0, 'turn'), t1 + 0.1, text='TURN THE OFFENSE OVER')
     t0 = t1
     cut['ch2'] = chc(2)
@@ -269,7 +269,7 @@ def build(words, voice, music=None):
     seg('02-pressure', t0, t1, 'wtrap', mw['p_wing'] - 0.4, mw['skip'] - 0.2, CAM_MAIN,
         [trapz('O2', ['X1', 'X4'], mw['trap'] - 0.2, W(3, 'trap'), t1), lanes('O2', [('O1', 'X1'), ('O5', 'X3'), ('O4', 'X5')], W(3, 'take'), t1)]
         + passes('wtrap', 0, mw['p_wing'] + 0.1, t0, t1))
-    item('caption', W(3, 'push'), W(3, 'take') - 0.1, text='PUSH IT TO THE SIDELINE', sub='then trap it')   # V3 S-READ
+    item('caption', W(3, 'push'), W(3, 'take') - 0.1, text='PUSH IT WIDE, THEN TRAP')   # V3 S-READ
     item('caption', W(3, 'take'), t1 + 0.1, text='TAKE AWAY THE EASY PASS')
     t0 = cut['c2w']
     cut['c2s'] = c(5)
@@ -482,7 +482,7 @@ def build(words, voice, music=None):
     seg('07-beaten', t0, t1, 'hpbad', mhb['p_wing'] - 0.2, mhb['shot_in'] + 0.3, CAM_MAIN,
         [ring('X3', W(28, 'watches') - 0.3, t1, RED, 0.9), trapz('O2', ['X1', 'X4'], mhb['p_wing_c'] + 0.6, t0, t1, fade=mhb['p_flash'] + 0.1)] + passes('hpbad', 0, 99, t0, t1),
         pins([('X3', 'WATCHES THE BALL', W(28, 'watches') - 0.1, W(28, 'trap') - 0.1, 'red'), ('O5', 'OPEN', W(28, 'flash') - 0.1, W(28, 'trap'), 'white')]))
-    item('caption', W(28, 'trap'), t1 + 0.1, text='ONE PASS BEATS THE TRAP', tone='red')    # V3 S-CONTRAST: no small red sub-line
+    item('caption', W(28, 'trap'), t1 + 0.1, text='ONE PASS BEATS THE TRAP', sub='the defense is chasing', tone='red')
     t0 = cut['c7i']
     cut['ch8'] = chc(30)
     t1 = cut['ch8']
@@ -517,7 +517,7 @@ def build(words, voice, music=None):
     t1 = cut['c8r']
     seg('08-late', t0, t1, 'skipclate', msl['p_skip'] - 0.3, msl['shot_in'] + 0.3, CAM_MAIN,
         [ring('X5', S(33), t1, RED, 0.9)] + passes('skipclate', 0, 99, t0, t1), pins([('X5', 'LATE', S(33), t1, 'red')]))
-    item('caption', W(33, 'open'), t1 + 0.1, text='AN OPEN THREE', tone='red')    # V3 S-CONTRAST: no small red sub-line
+    item('caption', W(33, 'open'), t1 + 0.1, text='AN OPEN THREE', sub='the weakness the offense is hunting', tone='red')
     t0 = cut['c8r']
     cut['ch9'] = chc(35)
     t1 = cut['ch9']
@@ -604,6 +604,23 @@ def build(words, voice, music=None):
     item('legend', W(0, 'Pressure') + 0.3, cut['outro'])
     item('bug', W(0, 'Pressure') + 0.4, cut['outro'])
     item('progress', W(0, 'Pressure'), cut['outro'], marks=[r3(x) for x in chs[1:NCH]], end=r3(cut['outro']))
+    # (V3, audit SYS-7) reading time: words / 3.3 + 0.6 s for every caption / point list; a short one is extended up to
+    # the next item of the same type ('from' never moves: it is anchored to the voice); still short -> reported
+    def _words(it):
+        t = ' '.join([it.get('text', ''), it.get('sub', ''), it.get('heading', '')] + [x['text'] for x in it.get('items', [])])
+        return len(t.split())
+    READ_SHORT = []
+    for typ in ('caption', 'point'):
+        its = sorted([it for it in learn if it['type'] == typ], key=lambda it: it['from'])
+        for k, it in enumerate(its):
+            start = max([it['from']] + [x['at'] for x in it.get('items', [])][-1:])
+            nw = _words(it) if typ == 'caption' else len(it['items'][-1]['text'].split()) + (len(it['heading'].split()) if len(it['items']) == 1 else 0)
+            need = r3(nw / 3.3 + 0.6)
+            lim = its[k + 1]['from'] - 0.1 if k + 1 < len(its) else END
+            if it['to'] - start < need:
+                it['to'] = r3(min(lim, start + need))
+            if it['to'] - start < need - 1e-3:
+                READ_SHORT.append((typ, r3(it['from']), r3(it['to'] - start), need, it.get('text') or it.get('heading')))
     shots.sort(key=lambda s: s['at'])
     for a_, b_ in zip(shots, shots[1:]):
         assert b_['at'] > a_['at'], ('shot order', a_['id'], b_['id'])
@@ -615,7 +632,7 @@ def build(words, voice, music=None):
     if music:
         ep['music'] = {'src': music, 'volume': 1}
     chapters = [{'n': n, 'title': CHAPTERS[n - 1], 'start': r3(chs[n - 1])} for n in range(1, NCH + 1)]
-    meta = {'duration': END, 'cuts': {k: r3(v) for k, v in cut.items()}, 'chapters': chapters, 'speeds': SPEEDS, 'lag': LAG,
+    meta = {'read_short': READ_SHORT, 'duration': END, 'cuts': {k: r3(v) for k, v in cut.items()}, 'chapters': chapters, 'speeds': SPEEDS, 'lag': LAG,
             'cams': {'MAIN': CAM_MAIN, 'PANEL': CAM_PANEL, 'CLOSE': CAM_CLOSE, 'CLOSE_L': CAM_CLOSE_L, 'HIGH': CAM_HIGH, 'SUM': CAM_SUM, 'OUTLET': CAM_OUTLET}}
     return {'episode': ep, 'learn': learn}, meta
 

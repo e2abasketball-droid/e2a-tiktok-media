@@ -3,12 +3,13 @@
 {text,start,end,line}); stricter output for YouTube / web players:
   - every cue = whole words of ONE sentence (or script line), <= 2 lines, EVERY line <= 42 characters (srt.py could
     leave a 43-45 character line when a cue had no balanced split);
+  - every cue 1.0-7.0 s (SYS-6);
   - no orphan tails: a sentence is split into the fewest cues that fit, breaking after commas when possible, and a cue
     shorter than MIN_DUR is avoided (merged / extended into the following pause, never over the next cue).
   python3 learn/tools/srt_v2.py words.json out.srt      -> prints cues, longest line, shortest cue"""
 import json, sys
 
-MAXL, MIN_DUR, GAP = 42, 1.0, 0.04
+MAXL, MIN_DUR, MAX_DUR, GAP = 42, 1.0, 7.0, 0.04
 
 
 def ts(t):
@@ -62,6 +63,8 @@ def split(S):
                 pen += 2
             if S[j - 1]['end'] - S[i]['start'] < MIN_DUR:
                 pen += 5
+            if S[j - 1]['end'] - S[i]['start'] > MAX_DUR:
+                continue                           # SYS-6: no cue longer than 7.0 s
             if len(' '.join(w['text'] for w in S[i:j])) < 20:
                 pen += 1
             c = (best[i][0] + 1, best[i][1] + pen)
@@ -93,12 +96,13 @@ def main(wf, out):
     # extend into the following pause: >= MIN_DUR when the pause allows, +0.3 s reading tail otherwise
     for k, c in enumerate(cues):
         nxt = cues[k + 1][0] - GAP if k + 1 < len(cues) else c[1] + 0.6
-        c[1] = max(c[1], min(max(c[0] + MIN_DUR, c[1] + 0.3), nxt))
+        c[1] = min(max(c[1], min(max(c[0] + MIN_DUR, c[1] + 0.3), nxt)), max(c[1], c[0] + MAX_DUR))
     with open(out, 'w') as f:
         for k, (a, b, t) in enumerate(cues, 1):
             f.write(f'{k}\n{ts(a)} --> {ts(b)}\n{t}\n\n')
     longest = max(len(l) for c in cues for l in c[2].split('\n'))
     short = min(cues, key=lambda c: c[1] - c[0])
+    print('longest cue', round(max(c[1] - c[0] for c in cues), 2), 's')
     print(len(cues), 'cues; longest line', longest, 'chars; shortest cue', round(short[1] - short[0], 2), 's at', round(short[0], 2), repr(short[2]))
 
 
