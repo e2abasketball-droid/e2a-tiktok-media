@@ -126,7 +126,7 @@ def tag():
     p.mark('tag', G + 0.75)
     p.lmove('X2', G + 0.6, [(5.05, 2.5)], 'adjust')
     t = r3(G + 1.45)
-    c = p.pass_('O1', 'O3', t, style='overhead', arc=3.2, mark='p_skip')
+    c = p.pass_('O1', 'O3', t, style='overhead', arc=3.4, mark='p_skip')   # V2 (C-050-1): SYS-2 cap 3.4 m; V1 arc 3.2 flew 1.71 s (apex 5.17 m)
     p.lmove('X3', c - 0.45, [(-5.55, 2.25)], 'closeout', tag='long closeout')
     p.guard('X3', 'O3', c - 0.45)
     face_rim(p, 'O3', c, 0.6)
@@ -249,6 +249,9 @@ def dho_extra(pid='e2al50-dho', lead=0.0, title='E2AL-050 elbow entry into the h
     p.lmove('X5', th + 0.6, [(1.2, 2.6)], 'adjust', tag='holds the rim')
     t = r3(e + 0.35)
     c3 = p.pass_('O3', 'O1', t, style='chest', mark='p_kick')
+    # V2 (C-050-2, three seconds): after the kick the driver clears the lane to the weak-side short corner (V1 stood at
+    # (0.3, 4.65) until the shot: 3.4 s in the restricted area)
+    p.lmove('O3', r3(t + 0.1), [(-1.6, 4.3), (-3.25, 3.6)], 'jog', tag='clears the lane')
     p.lmove('X2', t - 0.1, [(4.1, 6.45)], 'closeout', tag='rotates up')
     p.guard('X2', 'O1', t - 0.1)
     p.lmove('X1', c3, [(3.1, 6.3)], 'run', tag='recovers')
@@ -549,7 +552,7 @@ def hedge_early():
     p.mark('roll', G + 0.5)
     corners_hold(p, G + 0.6)
     t = r3(max(G + 1.2, p.tb + 0.1))
-    c = p.pass_('O1', 'O5', t, style='overhead', arc=2.6, mark='p_roll')
+    c = p.pass_('O1', 'O5', t, style='overhead', arc=3.0, mark='p_roll')   # V2 (C-050-1): capped flight; arc 3.0 so the roller catches under control
     p.lmove('X5', G + 1.6, [(1.45, 8.3), (0.9, 6.2)], 'run', tag='recovers, too late')
     p.lmove('X3', c - 0.4, [(-2.4, 2.7)], 'run', tag='late tag')
     p.layup('O5', c, finish=(0.1, 1.45))
@@ -613,6 +616,9 @@ def c_bs_dho():
     p.lmove('X3', th + 1.25, [(-1.9, 8.0)], 'jog', tag='stuck behind the handoff')
     p.mark('dho', th)
     p.lmove('X5', c, [(0.6, 3.9)], 'shuffle', tag='with the roller')
+    # V2 (three seconds): once the ball is reversed the roller clears the lane to the right short corner (V1 stayed at
+    # (0.15, 3.4): 4.1 s in the restricted area, about 3.0 s of it on screen in 11-7b)
+    p.lmove('O5', r3(c + 0.5), [(1.9, 3.0), (3.15, 2.6)], 'jog', tag='clears the lane')
     p.dribble_to(th + 1.6, 'O3')
     face_rim(p, 'O3', th + 1.6, 0.6)
     p.shot('O3', r3(th + 2.0), three=False)

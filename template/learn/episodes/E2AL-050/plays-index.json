@@ -69,7 +69,7 @@
  },
  "e2al50-tag": {
   "title": "E2AL-050 Horns pick and roll: the weak corner tags, skip pass",
-  "duration": 8.131,
+  "duration": 7.388,
   "marks": {
    "start": 0.0,
    "set": 2.05,
@@ -83,10 +83,10 @@
    "roll": 2.65,
    "tag": 2.95,
    "p_skip": 3.65,
-   "p_skip_c": 5.361,
-   "shot": 5.861,
-   "shot_in": 6.931,
-   "end": 8.131
+   "p_skip_c": 4.618,
+   "shot": 5.118,
+   "shot_in": 6.188,
+   "end": 7.388
   }
  },
  "e2al50-drop": {
@@ -109,7 +109,7 @@
  },
  "e2al50-rollpop": {
   "title": "E2AL-050 roll and pop: the pop defender helps, the shooter is open",
-  "duration": 7.638,
+  "duration": 7.09,
   "marks": {
    "start": 0.0,
    "set": 2.05,
@@ -123,10 +123,10 @@
    "pop": 2.55,
    "help": 2.75,
    "p_pop": 3.65,
-   "p_pop_c": 4.868,
-   "shot": 5.368,
-   "shot_in": 6.438,
-   "end": 7.638
+   "p_pop_c": 4.32,
+   "shot": 4.82,
+   "shot_in": 5.89,
+   "end": 7.09
   }
  },
  "e2al50-rollpop2": {
@@ -214,7 +214,7 @@
  },
  "e2al50-hilo": {
   "title": "E2AL-050 elbow entry: high to low",
-  "duration": 7.074,
+  "duration": 6.956,
   "marks": {
    "start": 0.0,
    "p_entry": 1.4,
@@ -222,11 +222,11 @@
    "elbow_entry": 1.4,
    "seal": 2.62,
    "p_hilo": 3.22,
-   "p_hilo_c": 4.1,
-   "layup": 5.474,
-   "layup_in": 5.874,
-   "gather": 4.876,
-   "end": 7.074
+   "p_hilo_c": 3.948,
+   "layup": 5.356,
+   "layup_in": 5.756,
+   "gather": 4.758,
+   "end": 6.956
   }
  },
  "e2al50-spain": {
@@ -363,7 +363,7 @@
  },
  "e2al50-flare": {
   "title": "E2AL-050 Horns flare: skip pass, open three",
-  "duration": 7.306,
+  "duration": 6.869,
   "marks": {
    "start": 0.0,
    "p_entry": 1.4,
@@ -372,10 +372,10 @@
    "flare": 2.486,
    "flare_hit": 2.986,
    "p_skip": 3.317,
-   "p_skip_c": 4.536,
-   "shot": 5.036,
-   "shot_in": 6.106,
-   "end": 7.306
+   "p_skip_c": 4.099,
+   "shot": 4.599,
+   "shot_in": 5.669,
+   "end": 6.869
   }
  },
  "e2al50-flareslip": {
@@ -400,7 +400,7 @@
  },
  "e2al50-switch": {
   "title": "E2AL-050 against the switch: seal the smaller defender",
-  "duration": 8.913,
+  "duration": 8.597,
   "marks": {
    "start": 0.0,
    "set": 2.05,
@@ -413,16 +413,16 @@
    "o4top": 2.5,
    "seal": 3.9,
    "p_post": 4.45,
-   "p_post_c": 5.3,
-   "layup": 7.313,
-   "layup_in": 7.713,
-   "gather": 6.715,
-   "end": 8.913
+   "p_post_c": 4.984,
+   "layup": 6.997,
+   "layup_in": 7.397,
+   "gather": 6.399,
+   "end": 8.597
   }
  },
  "e2al50-hedge": {
   "title": "E2AL-050 against the hedge: hit the roller early",
-  "duration": 7.571,
+  "duration": 6.948,
   "marks": {
    "start": 0.0,
    "set": 2.05,
@@ -435,11 +435,11 @@
    "o4top": 2.5,
    "roll": 2.7,
    "p_roll": 3.45,
-   "p_roll_c": 4.56,
-   "layup": 5.971,
-   "layup_in": 6.371,
-   "gather": 5.373,
-   "end": 7.571
+   "p_roll_c": 4.232,
+   "layup": 5.348,
+   "layup_in": 5.748,
+   "gather": 4.75,
+   "end": 6.948
   }
  },
  "e2al50-blitz": {
@@ -522,7 +522,7 @@
  },
  "e2al50-deny2": {
   "title": "E2AL-050 consecutive actions: the entry is denied, second screen",
-  "duration": 9.143,
+  "duration": 8.59,
   "marks": {
    "start": 0.0,
    "denied": 0.65,
@@ -537,10 +537,10 @@
    "pop": 4.0,
    "help": 4.2,
    "p_pop": 5.15,
-   "p_pop_c": 6.373,
-   "shot": 6.873,
-   "shot_in": 7.943,
-   "end": 9.143
+   "p_pop_c": 5.82,
+   "shot": 6.32,
+   "shot_in": 7.39,
+   "end": 8.59
   }
  },
  "e2al50-m-static": {
@@ -725,7 +725,7 @@
  },
  "e2al50-g4": {
   "title": "E2AL-050 game 4: the entry is denied, second screen, open three",
-  "duration": 11.743,
+  "duration": 11.19,
   "marks": {
    "start": 0.0,
    "bring": 0.0,
@@ -742,10 +742,10 @@
    "pop": 6.6,
    "help": 6.8,
    "p_pop": 7.75,
-   "p_pop_c": 8.973,
-   "shot": 9.473,
-   "shot_in": 10.543,
-   "end": 11.743
+   "p_pop_c": 8.42,
+   "shot": 8.92,
+   "shot_in": 9.99,
+   "end": 11.19
   }
  }
 }

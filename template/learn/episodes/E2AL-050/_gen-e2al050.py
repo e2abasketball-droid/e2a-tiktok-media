@@ -373,14 +373,14 @@ def build(words, voice, music=None):
     sh('04-threats', 25, 'rollpop2', rp2['roll'], rp2['p_roll'] - 0.1, CAM_MAIN,
        [ring('O4', S(25), t1, GOLD, 1.0, True), ring('O5', S(25), t1, GOLD, 1.0, True), ring('X4', W(25, 'defenders') - 0.2, t1, WHITE, 0.95),
         ring('X5', W(25, 'defenders') - 0.2, t1, WHITE, 0.95)])
-    cap(S(25), W(25, 'defenders') - 0.25, 'TWO THREATS')
+    cap(S(25) - 0.2, W(25, 'defenders') - 0.25, 'TWO THREATS')   # V2 SYS-7: 0.2 s earlier (reading time)
     cap(W(25, 'defenders') - 0.2, t1, 'TWO DEFENDERS · DIFFERENT JOBS')
     t0, t1 = seg(26)
     sh('04-help', 26, 'rollpop', rp['help'] - 0.3, rp['shot_in'] + 0.3, CAM_MAIN, [ring('X4', S(26), t1, RED, 1.0, True), ring('O4', W(26, 'shooter') - 0.2, t1, GOLD, 1.0, True)])
     cap(S(26), t1, 'THE POP DEFENDER HELPS → THE SHOOTER IS OPEN')
     t0, t1 = seg(27)
     sh('04-home', 27, 'rollpop2', rp2['roll'], rp2['layup_in'] + 0.3, CAM_MAIN, [ring('X4', S(27), t1, WHITE, 1.0), ring('O5', W(27, 'roller') - 0.2, t1, GOLD, 1.0, True)])
-    cap(S(27), W(27, 'Spacing') - 0.1, 'HE STAYS HOME → THE ROLLER IS OPEN')
+    cap(S(27), W(27, 'Spacing') - 0.1, 'HE STAYS HOME → ROLLER OPEN')
     cap(W(27, 'Spacing'), t1, 'SPACING MAKES BOTH WORK')
 
     # =========================================================================================== 05 ELBOW ENTRY (28-34)
@@ -425,7 +425,7 @@ def build(words, voice, music=None):
     item('badge', S(37) - 0.1, t1, text='SLOW MOTION', tone='white')
     t0, t1 = seg(38)
     sh('06-three', 38, 'spain', sp['spain_hit'], sp['p_roll'], CAM_MAIN, [band(['O1', 'O5', 'O4'], S(38), t1, GOLD, 0.16)])
-    cap(S(38), W(38, 'The') - 0.1, 'THREE PLAYERS · ONE ACTION')
+    cap(S(38), W(38, 'The') - 0.1, 'THREE PLAYERS, ONE ACTION')
     cap(W(38, 'The'), t1, 'THE DEFENSE MUST CHOOSE')
     t0, t1 = seg(39)
     sh('06-roller', 39, 'spain', sp['spain_hit'] - 0.2, sp['layup_in'] + 0.3, CAM_MAIN, [ring('X5', S(39), t1, RED, 1.0, True), ring('O5', W(39, 'roller') - 0.2, t1, GOLD, 1.0, True)])
@@ -472,7 +472,7 @@ def build(words, voice, music=None):
     t0, t1 = seg(51)
     sh('08-skip', 51, 'flare', fl['flare_hit'] - 0.4, fl['shot_in'] + 0.3, CAM_MAIN, [ring('O1', W(51, 'skip') - 0.2, t1, GOLD, 1.0, True)],
        anchors=[(t0, fl['flare_hit'] - 0.4), (W(51, 'skip'), fl['p_skip']), (t1 - 0.15, fl['shot_in'] + 0.3)])
-    cap(S(51), W(51, 'skip') - 0.1, 'SCREEN AS THE BALL ARRIVES')
+    cap(S(51), W(51, 'skip') - 0.1, 'SCREEN ON THE PASS')
     cap(W(51, 'skip'), t1, 'THE SKIP PASS LEADS HIM INTO THE SHOT')
     t0, t1 = seg(52)
     sh('08-low', 52, 'flare', fl['p_skip'] - 0.2, fl['p_skip_c'] + 0.2, CAM_MAIN, [ring('X3', S(52), t1, WHITE, 1.0), ring('X2', S(52), t1, WHITE, 1.0),
@@ -572,9 +572,10 @@ def build(words, voice, music=None):
 
     # =========================================================================================== 12 GAMES + SUMMARY (83-92)
     chapter(12, 83, 'GAME POSSESSIONS', 'Four possessions, 5 on 5.')
-    GAMES = [(83, 84, 'g1', 'go', W(84, 'Screen'), 'layup_in', 'roll', 'HORNS PICK AND ROLL → THE LOW MAN IS LATE', ['X3', 'X5']),
-             (85, 86, 'g2', 'help', W(86, 'help'), 'shot_in', 'p_kick', 'ELBOW ENTRY → HANDOFF → KICK → EXTRA PASS', ['X1', 'X2']),
-             (87, 88, 'g3', 'spain', W(88, 'back'), 'layup_in', 'spain', 'HORNS INTO SPAIN → THE ROLLER FINISHES', ['X5']),
+    # V2 (C-050-4, SYS-7): shorter titles, the replays are not narrated (the caption is read in silence)
+    GAMES = [(83, 84, 'g1', 'go', W(84, 'Screen'), 'layup_in', 'roll', 'PICK AND ROLL → LOW MAN LATE', ['X3', 'X5']),
+             (85, 86, 'g2', 'help', W(86, 'help'), 'shot_in', 'p_kick', 'HANDOFF → KICK → EXTRA PASS', ['X1', 'X2']),
+             (87, 88, 'g3', 'spain', W(88, 'back'), 'layup_in', 'spain', 'SPAIN → THE ROLLER FINISHES', ['X5']),
              (89, 90, 'g4', 'denied', W(89, 'denies'), 'shot_in', 'help', 'DENIED → SECOND SCREEN → OPEN THREE', ['X4'])]
     END_GAMES = r3(S(91) - 1.2)
     for n, (ka, kb, play, amark, aword, emark, rmark, title, rr) in enumerate(GAMES):
@@ -582,15 +583,16 @@ def build(words, voice, music=None):
         t0 = seg(ka)[0]
         t1 = seg(kb)[1] if n < 3 else END_GAMES
         pstart = max(0.0, mg[amark] - (aword - t0))
+        # V2 (C-050-4, SYS-9): the game shot ends on a slow pull-out (V1 pushed in to 0.96: the corner three left the top)
         g_end = r3(aword + (mg[emark] + 0.4 - mg[amark]))
-        clip(f'12-g{n + 1}', t0, g_end, play, [(t0, pstart), (g_end, mg[emark] + 0.4)], [key(t0, CAM_GAME), key(g_end, push(CAM_GAME, 0.96), 'linear')],
+        clip(f'12-g{n + 1}', t0, g_end, play, [(t0, pstart), (g_end, mg[emark] + 0.4)], [key(t0, CAM_GAME), key(g_end, push(CAM_GAME, 1.03), 'linear')],
              std(play, t0, g_end))
         item('badge', max(t0 + 0.1, S(ka) - 0.1), g_end, text='GAME SPEED', tone='white')
         item('caption', S(kb), g_end, text=title)
         r0 = g_end
         rp1 = mg[emark] + 0.3
         rp0 = max(mg[rmark] - 0.6, rp1 - 0.9 * (t1 - 0.15 - r0))
-        rc = CAM_TOP if n in (0, 2) else CAM_MAIN
+        rc = CAM_MAIN          # V2 (C-050-4, SYS-9): V1 used CAM_TOP for g1/g3, whose region stops above the rim (layup arc out the top)
         clip(f'12-g{n + 1}-replay', r0, t1, play, [(r0, rp0), (t1 - 0.15, rp1)], [key(r0, push(rc, 0.98)), key(t1, push(rc, 0.92), 'linear')],
              std(play, r0, t1) + [ring(x, r0, t1, RED, 1.0, True) for x in rr], maxv=0.9)
         item('badge', r0 + 0.05, t1, text='TACTICAL REPLAY', tone='gold')
@@ -614,6 +616,25 @@ def build(words, voice, music=None):
     item('bug', S(0), cut['outro'])
     item('progress', S(0), cut['outro'], marks=[r3(c) for c in chs], end=r3(cut['outro']))
 
+    # V2 (C-050-4) SYS-7 (13 Dec 2026, owner QA): reading time. A caption needs words / 3.3 + 0.6 s; a short one keeps its 'from' (voice
+    # anchor) and is held longer, up to the next caption. Whatever still cannot be read is reported (shorten the text).
+    caps = sorted([o for o in learn if o['type'] == 'caption'], key=lambda o: o['from'])
+    for c, nx in zip(caps, caps[1:] + [None]):
+        need = len((c['text'] + ' ' + c.get('sub', '')).split()) / 3.3 + 0.6
+        if c['to'] - c['from'] < need - 1e-3:
+            c['to'] = r3(min(c['from'] + need, nx['from'] if nx else c['from'] + need))
+            if c['to'] - c['from'] < need - 0.05:
+                print(f"SYS-7 short caption {c['from']:.2f} {c['to'] - c['from']:.2f}s < {need:.2f}s: {c['text']}", file=sys.stderr)
+
+    pts = sorted([o for o in learn if o['type'] == 'point'], key=lambda o: o['from'])
+    for c, nx in zip(pts, pts[1:] + [None]):
+        need = max(it['at'] + len(it['text'].split()) / 3.3 + 0.6 for it in c['items'])
+        if c['to'] < need - 1e-3:
+            nxc = min([o['from'] + 0.2 for o in learn if o['type'] in ('chapter', 'diagram', 'summary', 'outro') and o['from'] > c['from']] or [need])
+            c['to'] = r3(max(c['to'], min(need, nx['from'] if nx else need, nxc)))
+            if c['to'] < need - 0.05:
+                print(f"SYS-7 short point panel {c['from']:.2f} '{c['heading']}': last item {c['to'] - max(i['at'] for i in c['items']):.2f}s", file=sys.stderr)
+
     ep = {'id': 'e2al-050-horns-offense', 'title': 'E2A LEARN 050 - The Horns Offense', 'fps': 30, 'voice': voice,
           'tail': r3(END - words[-1]['end']), 'autoSfx': False, 'pinV2': True, 'env': 'cinema', 'athleteRenderer': 'v33',
           'words': [{'text': w['text'], 'start': w['start'], 'end': w['end']} for w in words], 'noSubtitles': True,
@@ -635,6 +656,14 @@ if __name__ == '__main__':
     ap.add_argument('--meta')
     a = ap.parse_args()
     props, meta = build(json.load(open(a.words)), a.voice, a.music)
+    # SYS-3 (13 Dec 2026): a caption never covers the ball or the ball carrier (bottom strip -> top, else fail)
+    sys.path.insert(0, os.path.join(T, 'learn', 'tools'))
+    from caption_cover import place_captions  # noqa: E402
+    left = place_captions(props)
+    assert not left, ('SYS-3: captions cover the action at the bottom and at the top: reframe', left)
+    tops = [round(c['from'], 2) for c in props['learn'] if c.get('pos') == 'top']
+    if tops:
+        print('SYS-3 captions moved to the top at', tops, file=sys.stderr)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     json.dump(props, open(a.out, 'w'))
     if a.meta:
