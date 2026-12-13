@@ -49,7 +49,7 @@ export type LearnItem = Timed &
        /** panels per row (wraps; default all in one row) */ cols?: number;
        /** closing line under the panels, shown from `noteAge` seconds into the item */ note?: string; noteSub?: string; noteAge?: number}
     /** 2026-12-08 E2AL-004: big coverage name card over the court (lower-left), e.g. DROP / HEDGE */
-    | {type: 'name'; text: string; sub?: string; tone?: 'gold' | 'white' | 'red'; kicker?: string}
+    | {type: 'name'; text: string; sub?: string; tone?: 'gold' | 'white' | 'red'; kicker?: string; /** opt-in (E2AL-020 V2): position of the title stack, default left 64 / top 150 */ left?: number; top?: number}
     /** 2026-12-10 E2AL-034 (additive): temporary numerical advantage chip (top centre), e.g. "4 v 3". A gold bar drains from
      *  `from` to `gone` (GLOBAL s); at `gone` the chip turns red and reads `goneLabel` (the advantage has disappeared).
      *  Without `gone` it stays gold for the whole item. */
@@ -349,7 +349,7 @@ const Name: React.FC<{s: Extract<LearnItem, {type: 'name'}>; age: number; dur: n
   const u = easeOut(age / 0.5);
   const c = toneCol(s.tone);
   return (
-    <div style={{position: 'absolute', left: 64, top: 150, opacity: o, transform: `translateX(${(1 - u) * -40}px)`}}>
+    <div style={{position: 'absolute', left: s.left ?? 64, top: s.top ?? 150, opacity: o, transform: `translateX(${(1 - u) * -40}px)`}}>
       <div style={{font: `700 20px ${INTER}`, letterSpacing: 8, color: c, marginBottom: 6}}>{s.kicker ?? 'COVERAGE'}</div>
       <div style={{font: `400 112px/0.95 ${ANTON}`, color: WHITE, letterSpacing: 3, textShadow: '0 6px 26px rgba(0,0,0,0.5)'}}>{s.text}</div>
       <div style={{height: 4, width: 180 * easeOut((age - 0.2) / 0.6), background: c, margin: '14px 0 10px'}} />

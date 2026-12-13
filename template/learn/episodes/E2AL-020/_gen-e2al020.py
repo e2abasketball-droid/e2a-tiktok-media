@@ -333,10 +333,13 @@ def build(words, voice, music=None):
          [key(t0, CAM_CLOSE), key(S(21), push(CAM_CLOSE, 0.95)), key(W(22, 'Not'), CAM_DRIVE), key(t1, CAM_DRIVE)],
          markers(t0, t1) + [route('X3', KICK, M['ex2']['catch'] + 1.0, t0, W(21, 'hip'), RED), ring('X3', t0 + 0.1, W(21, 'hip'), RED, 1.0, True),
                             route('O3', dr2, dr2 + 1.2, S(21) - 0.1, t1, GOLD), space(-4.6, 5.6, S(21), W(21, 'plant') + 0.2, 0.7)],
-         [pin('X3', 'MOMENTUM → SIDELINE', W(20, 'momentum') - 0.1, S(21) - 0.1, 'red'), pin('O3', 'THE OPPOSITE WAY', S(21) + 0.1, W(22, 'Not') - 0.2, 'gold'),
+         [pin('X3', 'MOMENTUM → SIDELINE', W(20, 'momentum') - 0.1, S(21) - 0.1, 'red'), dict(pin('O3', 'THE OPPOSITE WAY', S(21) + 0.1, W(22, 'Not') - 0.2, 'gold'), dy=185),
+          # V2 (audit C-020-2): dy=185 puts 'THE OPPOSITE WAY' under O3's feet, clear of the left point panel
           pin('O3', 'CLOSE TO HIS BODY', W(22, 'close') - 0.1, t1, 'gold')], maxv=0.9)
     item('badge', S(20) - 0.1, S(21) - 0.1, text='SLOW MOTION')
-    item('point', W(22, 'Drive') - 0.2, t1 + 0.2, side='left', heading='Attack his momentum', items=[
+    # V2 (audit C-020-2 S-READ): the panel opens with its first line (was W(22, 'Drive'): 21 words in 4.9 s, three lines
+    # already on); the lines still appear on the voice -> ~9 s of reading time
+    item('point', W(21, 'opposite') - 0.3, t1 + 0.2, side='left', heading='Attack his momentum', items=[
         {'text': 'The opposite way', 'at': r3(W(21, 'opposite') - 0.1)}, {'text': 'Past his hip', 'at': r3(W(21, 'hip') - 0.1)},
         {'text': 'Before he plants his feet', 'at': r3(W(21, 'plant') - 0.1)}, {'text': 'Not around him · not into him', 'at': r3(W(22, 'Not') - 0.05), 'tone': 'white'}])
 
@@ -354,7 +357,8 @@ def build(words, voice, music=None):
          [pin('X3', 'ARRIVES EARLY · HARD', W(23, 'early') - 0.3, W(24, 'Ball') - 0.1, 'red'), pin('O3', 'BALL UP · EYES ON THE RIM', W(24, 'Ball'), S(25) - 0.1, 'gold'),
           pin('X3', 'BITES', S(25), W(25, 'Now') - 0.1, 'red'), pin('O3', 'GO PAST HIM', W(25, 'Now'), S(26) - 0.2, 'gold')], maxv=1.0)
     item('badge', W(24, 'Ball') - 0.2, S(26) - 0.2, text='SLOW MOTION')
-    item('name', S(23) - 0.2, W(24, 'Ball') - 0.2, text='SHOT FAKE', sub='Make it look like a real shot.', kicker='TECHNIQUE')
+    item('name', S(23) - 0.2, W(24, 'Ball') - 0.2, text='SHOT FAKE', sub='Make it look like a real shot.', kicker='TECHNIQUE',
+         top=720)  # V2 (audit C-020-2 V-LABEL-COVER): the stack sat on the left-corner player; lower-left court is empty
     item('caption', S(26), t1, text='FAKE ONLY WHEN HE COMES HARD', sub='a defender in balance will not bite')
 
     # =========================================================================================== CH8 EXAMPLE 3: SIDE STEP AND PULL-UP
