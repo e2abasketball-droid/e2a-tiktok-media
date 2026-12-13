@@ -3,7 +3,7 @@
 
 An attacker may not stay > 3.0 s in the restricted area (the painted lane, 4.90 x 5.80 m) while his team controls the
 ball in the frontcourt. The count stops when a shot or layup starts (shot in the air / act of shooting) and resets every
-time the player leaves the lane. A foot counts as in the lane: body centre within the lane + FOOT m.
+time the player leaves the lane. A foot counts as in the lane: body center within the lane + FOOT m.
 E2A target (owner audit 13 Dec): every streak <= 2.8 s; > 3.0 s is a FAIL.
 
   python3 learn/tools/three_sec_audit.py 'tactical/plays/e2al9-*.json' [--json out.json]
