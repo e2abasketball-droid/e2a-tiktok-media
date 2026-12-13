@@ -209,7 +209,7 @@ def build(words, voice, music=None):
          [pin('X2', 'BEATEN', gO + 0.4, t1, 'red'), pin('X4', 'NO HELP', W(1, 'nobody'), t1, 'red')])
     item('caption', S(1), gO - 0.1, text='FIVE DEFENDERS · FIVE SEPARATE GAMES', tone='white')
     item('badge', gO, t1, text='NO HELP', tone='red')
-    item('caption', W(1, 'nobody'), t1, text='AN EMPTY RIM', tone='red')
+    item('caption', W(1, 'nobody'), t1, text='NOBODY HELPS', tone='red')   # V4 C-009-5 S-READ: the narrated words
 
     t0, t1 = r3(S(2) - 0.2), cut['ch2']
     gL = W(3, 'low')
@@ -223,7 +223,7 @@ def build(words, voice, music=None):
           pin('X5', 'GAP', W(2, 'One') + 0.25, gL - 0.3, 'gold'), pin('X3', 'HELP SIDE', W(2, 'help'), gL - 0.3, 'white'),
           pin('X4', 'LOW MAN', gL, W(3, 'others') - 0.1, 'gold')])
     item('badge', S(2) - 0.1, gL - 0.3, text='FREEZE')
-    item('caption', S(2), gL - 0.3, text='ONE UNIT · EVERY DEFENDER HAS A JOB')
+    item('caption', S(2), gL - 0.3, text='NOW · A UNIT', sub='every defender has a job')   # V4 C-009-5 S-READ: headline = narrated words
     item('caption', W(3, 'others'), W(3, 'Five') - 0.1, text='ROTATE · AND TALK')
     item('caption', W(3, 'Five'), t1, text='FIVE PLAYERS · ONE DEFENSE', tone='white')
 
@@ -231,12 +231,12 @@ def build(words, voice, music=None):
     card(2, 'See your man. See the ball.')
     t0, t1 = cut['ch2'], r3(W(6, 'Watch') - 0.2)
     clip('02-triangle', t0, t1, 'shell', [(t0, 1.95), (t1, 1.9501)], [key(t0, CAM_PANEL), key(t1, push(CAM_PANEL, 0.95), 'linear')],
-         markers(t0, t1) + [ring('X3', S(4), t1, GOLD, 1.0, True), ring('O3', W(4, 'man') - 0.1, t1, WHITE, 0.9), ring('O2', W(4, 'ball') - 0.1, t1, WHITE, 0.9),
+         markers(t0, t1) + [ring('X3', S(4), t1, GOLD, 1.0, True), ring('O3', W(4, 'man') - 0.1, t1, WHITE, 0.9), ring('O2', W(4, 'ball', 1) - 0.1, t1, WHITE, 0.9),
                             space(0.0, 1.575, W(4, 'basket') - 0.1, t1, 1.0), cov('X3', 'O2', S(5), t1, GOLD), cov('X3', 'O3', W(5, 'man') - 0.1, t1, GOLD),
                             ftext('BETWEEN MAN AND BASKET', -2.6, 3.75, W(5, 'between'), W(6, 'One') - 0.1, 0.42, GOLD)],
          [pin('X3', 'BALL · YOU · MAN', S(5), W(6, 'One') - 0.1, 'gold'), pin('X3', 'PISTOLS: BALL + MAN', W(6, 'One'), t1, 'gold')])
     item('point', S(4) - 0.1, t1 + 0.2, heading='Off the ball: see three things', items=[
-        {'text': 'Your man', 'at': r3(W(4, 'Your'))}, {'text': 'The ball', 'at': r3(W(4, 'ball') - 0.1)}, {'text': 'The basket', 'at': r3(W(4, 'basket') - 0.1)},
+        {'text': 'Your man', 'at': r3(W(4, 'Your'))}, {'text': 'The ball', 'at': r3(W(4, 'ball', 1) - 0.1)}, {'text': 'The basket', 'at': r3(W(4, 'basket') - 0.1)},
         {'text': 'Closer to the ball than your man', 'at': r3(W(5, 'Closer')), 'tone': 'white'},
         {'text': 'One hand to the ball, one to your man', 'at': r3(W(6, 'One')), 'tone': 'white'}])
     t0, t1 = r3(W(6, 'Watch') - 0.2), cut['ch3']
@@ -335,7 +335,7 @@ def build(words, voice, music=None):
     clip('05-tag', t0, t1, 'pnr-tag', [(t0, 1.5), (W(19, 'tags') + 0.2, 2.75), (W(19, 'recover') + 0.3, 4.4), (t1, 5.0)], [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
          std('pnr-tag', t0, t1) + [route('O5', 2.7, 4.2, W(19, 'tags') - 0.4, t1), ring('X3', W(19, 'he') - 0.1, t1, GOLD, 1.0, True), cov('X3', 'O5', W(19, 'tags'), W(19, 'recover') + 0.3, GOLD)],
          [pin('X3', 'LOW MAN: TAG', W(19, 'tags') - 0.1, t1, 'gold'), pin('X5', 'RECOVERS', W(19, 'big'), t1, 'white')])
-    item('caption', S(19), t1, text='PICK AND ROLL: TAG THE ROLLER', sub='so the big can recover')
+    item('caption', S(19), t1, text='PICK AND ROLL: TAG THE ROLLER', sub='so the big can recover', pos='top')  # V4 C-009-3: ball handler in the lower band
     t0, t1 = r3(S(20) - 0.2), cut['ch6']
     clip('05-rotate', t0, t1, 'mid-deep', [(t0, 1.2), (W(20, 'open'), 1.3), (W(20, 'rotates') + 0.3, 1.75), (W(20, 'early') + 0.3, 2.6), (t1, 2.9)],
          [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
@@ -485,18 +485,21 @@ def build(words, voice, music=None):
     for i, (k, cw, bad, kt, txt, good, pg, fix, rg, cm) in enumerate(MI):
         a = cut['ch10'] if i == 0 else r3(S(k) - 0.2)
         b = r3(S(k + 1) - 0.2) if k < 50 else cut['ch11']
-        gc = r3(W(k, cw) - 0.2)
-        pb = max(0.0, kt - (gc - 0.25 - max(a, S(k) - 0.3)))
-        clip(f'10-m{i + 1}-bad', a, gc, bad, [(a, pb), (max(a + 0.1, S(k) - 0.3), pb + 0.001), (gc - 0.25, kt), (gc, min(DUR[bad], kt + 0.25))], [key(a, cm), key(gc, cm)],
+        gv = r3(W(k, cw) - 0.2)                 # the correction word
+        va = max(a, S(k) - 0.2)
+        # V4 C-009-5 (S-READ): the red mistake card is readable for >= 1.5 s: it appears with the MISTAKE stamp and, when the
+        # narration is quicker, the mistake clip runs on up to 0.85 s into the correction phrase
+        gc = r3(max(gv, va + 0.02 + 1.5))
+        pb = max(0.0, kt - (gv - 0.25 - max(a, S(k) - 0.3)))
+        clip(f'10-m{i + 1}-bad', a, gc, bad, [(a, pb), (max(a + 0.1, S(k) - 0.3), pb + 0.001), (gv - 0.25, kt), (gc, min(DUR[bad], kt + 0.25 + (gc - gv)))], [key(a, cm), key(gc, cm)],
              std(bad, a, gc) + passes(bad, a, gc, GOLD) + [ring(p, S(k), gc, RED, 1.0) for p in rg])
         gb = min(DUR[good], pg + (b - gc))
         good_ov = std(good, gc, b) + passes(good, gc, b) + [ring(p, gc + 0.1, b, GOLD, 1.0) for p in rg] + calls(good)
         if good == 'shell':
             good_ov += [band(DEF, gc + 0.1, b, GOLD, 0.14)] + [route(x, 3.67, 4.9, gc, b, WHITE, True) for x in DEF]
         clip(f'10-m{i + 1}-good', gc, b, good, [(gc, pg), (b, gb)], [key(gc, cm), key(b, cm)], good_ov)
-        va = max(a, S(k) - 0.2)
         item('verdict', va + 0.02, gc, kind='mistake', label=f'MISTAKE #{i + 1}', hold=1.4)
-        item('caption', va + 0.35, gc, text=txt, tone='red')
+        item('caption', va + 0.02, gc, text=txt, tone='red')
         item('verdict', gc + 0.02, b, kind='correct', label='THE RIGHT WAY', hold=1.4)
         item('caption', gc + 0.35, b, text=fix)
 
