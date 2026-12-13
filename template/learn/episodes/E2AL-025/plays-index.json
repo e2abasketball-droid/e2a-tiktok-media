@@ -43,7 +43,7 @@
  },
  "e2al25-back": {
   "title": "The pass back: contain, reset",
-  "duration": 9.025,
+  "duration": 8.984,
   "marks": {
    "start": 0.0,
    "inbound": 1.0,
@@ -53,8 +53,8 @@
    "trap": 4.535,
    "trap2": 4.535,
    "back": 5.735,
-   "back_c": 6.825,
-   "end": 9.025
+   "back_c": 6.784,
+   "end": 8.984
   },
   "flags": {}
  },
@@ -80,17 +80,17 @@
  },
  "e2al25-middle": {
   "title": "A catch in the middle: stop it in front",
-  "duration": 8.522,
+  "duration": 8.047,
   "marks": {
    "start": 0.0,
    "inbound": 1.0,
    "inbound_c": 1.735,
    "catch": 1.735,
    "middle": 2.985,
-   "middle_c": 4.062,
-   "out": 5.462,
-   "out_c": 6.522,
-   "end": 8.522
+   "middle_c": 3.865,
+   "out": 5.265,
+   "out_c": 6.047,
+   "end": 8.047
   },
   "flags": {}
  },
@@ -133,7 +133,7 @@
  },
  "e2al25-long": {
   "title": "The long pass: the safety stays home and delays",
-  "duration": 10.658,
+  "duration": 10.414,
   "marks": {
    "start": 0.0,
    "inbound": 1.0,
@@ -143,24 +143,24 @@
    "trap": 4.535,
    "trap2": 4.535,
    "long": 6.49,
-   "long_c": 7.858,
-   "delay": 8.158,
-   "end": 10.658
+   "long_c": 7.614,
+   "delay": 7.914,
+   "end": 10.414
   },
   "flags": {}
  },
  "e2al25-middle-bad": {
   "title": "Mistake: an easy middle pass",
-  "duration": 8.544,
+  "duration": 8.513,
   "marks": {
    "start": 0.0,
    "inbound": 1.0,
    "inbound_c": 1.735,
    "catch": 1.735,
    "middle": 2.885,
-   "middle_c": 3.644,
-   "attack": 3.994,
-   "end": 8.544
+   "middle_c": 3.613,
+   "attack": 3.963,
+   "end": 8.513
   },
   "flags": {
    "mistake": "middle-open"
@@ -188,18 +188,18 @@
  },
  "e2al25-flat-bad": {
   "title": "Mistake: a flat back line",
-  "duration": 10.052,
+  "duration": 9.28,
   "marks": {
    "start": 0.0,
    "inbound": 1.0,
    "inbound_c": 1.735,
    "catch": 1.735,
    "long": 3.135,
-   "long_c": 4.879,
-   "layup": 8.452,
-   "layup_in": 8.852,
-   "gather": 7.854,
-   "end": 10.052
+   "long_c": 4.33,
+   "layup": 7.68,
+   "layup_in": 8.08,
+   "gather": 7.082,
+   "end": 9.28
   },
   "flags": {
    "mistake": "flat-back"
@@ -207,7 +207,7 @@
  },
  "e2al25-overcommit-bad": {
   "title": "Mistake: overcommitting to one side",
-  "duration": 18.935,
+  "duration": 18.7,
   "marks": {
    "start": 0.0,
    "inbound": 1.0,
@@ -217,13 +217,13 @@
    "trap": 4.535,
    "trap2": 4.535,
    "rev": 5.435,
-   "rev_c": 6.606,
-   "ahead": 7.156,
-   "ahead_c": 8.135,
-   "layup": 17.335,
-   "layup_in": 17.735,
-   "gather": 16.737,
-   "end": 18.935
+   "rev_c": 6.403,
+   "ahead": 6.953,
+   "ahead_c": 7.9,
+   "layup": 17.1,
+   "layup_in": 17.5,
+   "gather": 16.502,
+   "end": 18.7
   },
   "flags": {
    "mistake": "overcommit"

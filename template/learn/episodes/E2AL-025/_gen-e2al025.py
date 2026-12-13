@@ -176,7 +176,7 @@ def build(words, voice, music=None):
         if sid in DRIFT and cams[-1]['rig'].get('type') == 'orbit':
             # QC freezedetect (master v1): static wide/held shots read as a frozen frame -> slow push-in + small orbit
             r = dict(cams[-1]['rig'])
-            r['dist'] = round(r['dist'] * (1.06 if sid == '02-first' else 0.93), 3)
+            r['dist'] = round(r['dist'] * (1.06 if sid in ('02-first', '02-second') else 0.93), 3)   # V2 (V-OUTLET-OFFSCREEN): 02-second pulls out, the inbounder stays in frame
             r['yaw'] = r['yaw'] + DRIFT[sid]
             cams = cams[:-1] + [{**cams[-1], 'rig': r}]
             DRIFTED.append(sid)
@@ -211,19 +211,19 @@ def build(words, voice, music=None):
          [pin('X1', 'ONE ON THE BALL', W(0, 'One'), W(0, 'two'), 'gold'), pin('X4', 'TWO DEEP', W(0, 'deep.') - 0.4, W(0, 'control.'), 'gold')], maxv=0.8)
     item('intro', 0, S(0) + 1.3, kicker='E2A LEARN  ·  DEFENSE  ·  PRESS DEFENSE', title=['THE 1-2-2', 'FULL-COURT PRESS'],
          sub='Control the tempo, push the ball to the sideline, trap with support.', code='E2AL-025')
-    item('caption', W(0, 'goal'), t1, text='THE GOAL IS NOT A STEAL · IT IS CONTROL')
+    item('caption', W(0, 'goal'), t1, text='THE GOAL: CONTROL, NOT A STEAL')
     chapter(1, t1 - 0.1)
     t0 = t1
     tm = r3(W(1, 'Unlike', 1) - 0.15)
     clip('01-1211', t0, tm, 'cmp-1211', [(t0, 0.0), (tm, 2.0)], [key(t0, CAM_FORM), key(tm, CAM_FORM)],
          std('cmp-1211', t0, tm) + [ring('X4', W(1, 'middle'), tm, WHITE, 1.0), ring('X5', W(1, 'middle'), tm, WHITE, 1.0)],
          [pin('X4', 'MIDDLE INTERCEPTOR', W(1, 'middle'), tm, 'white'), pin('X5', 'ONE SAFETY', W(1, 'middle') + 0.3, tm, 'white')], maxv=0.5)
-    item('caption', t0 + 0.4, tm, text='THE 1-2-1-1 DIAMOND · E2AL-005')
+    item('caption', t0 + 0.4, tm, text='THE 1-2-1-1 DIAMOND PRESS')
     t1 = r3(S(2) - 0.15)
     clip('01-221', tm, t1, 'cmp-221', [(tm, 0.0), (t1, 2.0)], [key(tm, CAM_FORM), key(t1, CAM_FORM)],
          std('cmp-221', tm, t1) + [ring('X1', W(1, 'only'), t1, WHITE, 1.0), ring('X2', W(1, 'only'), t1, WHITE, 1.0)],
          [pin('X1', 'TWO IN FRONT', W(1, 'only'), t1, 'white')], maxv=0.5)
-    item('caption', tm + 0.2, t1, text='THE 2-2-1 · E2AL-010')
+    item('caption', tm + 0.2, t1, text='THE 2-2-1 FULL-COURT PRESS')
     t2 = r3(S(4) - 0.6)
     clip('01-122', t1, t2, 'set', [(t1, 0.0), (t2, 3.0)], [key(t1, CAM_FORM), key(t2, CAM_FORM)],
          std('set', t1, t2) + [ring('X4', t1, t2, GOLD, 1.0, True), ring('X5', t1, t2, GOLD, 1.0, True), protect(W(2, 'basket'), t2)],
@@ -263,7 +263,7 @@ def build(words, voice, music=None):
          [pin('X2', 'THE MIDDLE', W(7, 'middle,'), t4, 'gold'), pin('X4', 'THE BASKET', W(7, 'basket?'), t4, 'gold')], maxv=0.7)
     item('point', t3 + 0.1, t4 + 0.1, heading='Every pass, three questions', items=[
         {'text': 'Who has the ball?', 'at': r3(W(7, 'ball,'))}, {'text': 'Who has the middle?', 'at': r3(W(7, 'middle,'))},
-        {'text': 'Who has the basket?', 'at': r3(W(7, 'basket?'))}])
+        {'text': 'Who has the basket?', 'at': r3(W(7, 'who', 2))}])
 
     # =========================================================================================== CH3 INITIAL POSITIONING
     cut['ch3'] = ch(3)
@@ -510,6 +510,24 @@ def build(words, voice, music=None):
     item('bug', S(0) + 1.4, cut['outro'])
     item('progress', S(0) + 1.4, cut['outro'], marks=[r3(c) for c in chs[1:]], end=r3(cut['outro']))
 
+    # SYS-7 (13 Dec 2026, owner QA; same rule as E2AL-017 V2): reading time. A caption needs words / 3.3 + 0.6 s; a short one
+    # keeps its 'from' (voice anchor) and is held longer, up to the next caption. Whatever still cannot be read is reported.
+    caps = sorted([o for o in learn if o['type'] == 'caption'], key=lambda o: o['from'])
+    for c, nx in zip(caps, caps[1:] + [None]):
+        need = len((c['text'] + ' ' + c.get('sub', '')).split()) / 3.3 + 0.6
+        if c['to'] - c['from'] < need - 1e-3:
+            c['to'] = r3(min(c['from'] + need, nx['from'] if nx else c['from'] + need))
+            if c['to'] - c['from'] < need - 0.05:
+                print(f"SYS-7 short caption {c['from']:.2f} {c['to'] - c['from']:.2f}s < {need:.2f}s: {c['text']}", file=sys.stderr)
+    pts = sorted([o for o in learn if o['type'] == 'point'], key=lambda o: o['from'])
+    for c, nx in zip(pts, pts[1:] + [None]):
+        need = max(it['at'] + len(it['text'].split()) / 3.3 + 0.6 for it in c['items'])
+        if c['to'] < need - 1e-3:
+            nxc = min([o['from'] + 0.2 for o in learn if o['type'] in ('chapter', 'diagram', 'summary', 'outro') and o['from'] > c['from']] or [need])
+            c['to'] = r3(max(c['to'], min(need, nx['from'] if nx else need, nxc)))
+            if c['to'] < need - 0.05:
+                print(f"SYS-7 short point panel {c['from']:.2f} '{c['heading']}': last item {c['to'] - max(i['at'] for i in c['items']):.2f}s", file=sys.stderr)
+
     ep = {'id': 'e2al-025-122-press', 'title': 'E2A LEARN 025 - The 1-2-2 Full-Court Press', 'fps': 30, 'voice': voice,
           'tail': r3(END - words[-1]['end']), 'autoSfx': False, 'pinV2': True, 'env': 'cinema', 'athleteRenderer': 'v33',
           'words': [{'text': w['text'], 'start': w['start'], 'end': w['end']} for w in words], 'noSubtitles': True,
@@ -531,6 +549,14 @@ if __name__ == '__main__':
     ap.add_argument('--meta')
     a = ap.parse_args()
     props, meta = build(json.load(open(a.words)), a.voice, a.music)
+    # SYS-3 (13 Dec 2026): a caption never covers the ball or the ball carrier (bottom strip -> top, else fail)
+    sys.path.insert(0, os.path.join(T, 'learn', 'tools'))
+    from caption_cover import place_captions  # noqa: E402
+    left = place_captions(props)
+    assert not left, ('SYS-3: captions cover the action at the bottom and at the top: reframe', left)
+    tops = [round(c['from'], 2) for c in props['learn'] if c.get('pos') == 'top']
+    if tops:
+        print('SYS-3 captions moved to the top at', tops, file=sys.stderr)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     json.dump(props, open(a.out, 'w'))
     if a.meta:

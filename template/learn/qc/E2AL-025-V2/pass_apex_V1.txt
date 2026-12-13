@@ -1,0 +1,12 @@
+ok   [e2al25-back] O1→O4 overhead 5.735-6.825: apex 3.03 m at 6.24s
+ok   [e2al25-basket-bad] O1→O3 overhead 5.535-6.311: apex 2.3 m at 5.86s
+FAIL [e2al25-flat-bad] O1→O5 overhead 3.135-4.879: apex 5.34 m at 3.98s
+ok   [e2al25-forward] O1→O5 overhead 5.535-6.405: apex 2.54 m at 5.94s
+ok   [e2al25-long] O1→O5 overhead 6.49-7.858: apex 3.89 m at 7.15s
+ok   [e2al25-middle-bad] O1→O3 overhead 2.885-3.644: apex 2.27 m at 3.2s
+ok   [e2al25-middle] O1→O3 overhead 2.985-4.062: apex 2.97 m at 3.48s
+ok   [e2al25-middle] O3→O4 overhead 5.462-6.522: apex 3 m at 5.95s
+ok   [e2al25-nosupport-bad] O1→O3 overhead 5.435-6.094: apex 2.1 m at 5.69s
+ok   [e2al25-overcommit-bad] O1→O2 overhead 5.435-6.606: apex 3.24 m at 5.99s
+ok   [e2al25-steal] O1→X2 overhead 5.535-6.035: apex 1.86 m at 5.67s
+27 passes, max apex 5.34 m, 1 above 4 m
