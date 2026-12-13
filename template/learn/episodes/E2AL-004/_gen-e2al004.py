@@ -47,6 +47,7 @@ CAM_PANEL = cam(COURT, safe=(0.03, 0.34, 0.12, 0.09))
 CAM_LEFT = cam(COURT, safe=(0.36, 0.03, 0.12, 0.09))            # name card / panel on the left
 CAM_SUM = cam(COURT, safe=(0.52, 0.03, 0.14, 0.10))
 CAM_CLOSE = cam((-3.6, 4.4, 2.6, 11.6), pitch=40, safe=(0.05, 0.05, 0.13, 0.15))
+CAM_CLOSE_UP = {**CAM_CLOSE, 'dist': r3(CAM_CLOSE['dist'] * 1.03), 'target': [CAM_CLOSE['target'][0], CAM_CLOSE['target'][1], r3(CAM_CLOSE['target'][2] + 0.3)]}   # V4: pull-up arc stays in frame
 CAM_ICE = cam((-3.2, 7.3, 0.2, 10.2), pitch=38, safe=(0.04, 0.04, 0.12, 0.12))
 CAM_ICE_PANEL = cam((-3.2, 7.3, 0.2, 10.2), pitch=38, safe=(0.36, 0.03, 0.12, 0.12))
 CAM_INTRO = {**CAM_MAIN, 'yaw': -24, 'pitch': 46, 'dist': round(CAM_MAIN['dist'] * 0.92, 3)}
@@ -70,7 +71,7 @@ band = lambda ids, fr, to, color=WHITE, op=0.18: {'type': 'groupBand', 'ids': id
 space = lambda x, y, fr, to, r=0.9, rx=None, ang=0.0, color=GOLD: {'type': 'openSpace', 'at': E(x, y), 'r': r, **({'rx': rx, 'angle': ang} if rx else {}), 'color': color, 'from': fr, 'to': to}
 ftext = lambda text, x, y, fr, to, size=0.55, color=WHITE: {'type': 'floorText', 'text': text, 'at': E(x, y), 'yaw': 0, 'size': size, 'color': color, 'plate': True, 'from': fr, 'to': to}
 cov = lambda a, b, fr, to, color=WHITE: {'type': 'covLink', 'a': a, 'b': b, 'color': color, 'from': fr, 'to': to}
-pin = lambda p, text, fr, to, tone='white', size=28: {'type': 'pin', 'player': p, 'text': text, 'tone': tone, 'size': size, 'from': fr, 'to': to}
+pin = lambda p, text, fr, to, tone='white', size=28, **kw: {'type': 'pin', 'player': p, 'text': text, 'tone': tone, 'size': size, 'from': fr, 'to': to, **kw}
 ppin = lambda p, text, pf, pt, tone='gold', size=28: {'type': 'pin', 'player': p, 'text': text, 'tone': tone, 'size': size, 'pfrom': pf, 'pto': pt}
 scr_ind = lambda fr, to, p='O5': {'type': 'screen', 'player': p, 'n': 1, 'flat': True, 'from': fr, 'to': to}
 
@@ -261,10 +262,11 @@ def build(words, voice, music=None):
     t1 = cut['c2e']
     mp = M['drop-pullup']
     clip('02-pullup', t0, t1, 'drop-pullup', [(t0, 1.2), (W(9, 'pulls') + 0.1, mp['shot'] - 0.05), (t1, DUR['drop-pullup'])],
-         [key(t0, CAM_CLOSE), key(t1, push(CAM_CLOSE, 0.95), 'linear')],
+         [key(t0, CAM_CLOSE_UP), key(t1, CAM_CLOSE_UP)],  # V4 V-BALLFRAME: no push-in, raised + 3 % wider
          std('drop-pullup', t0, t1) + [space(1.9, 6.6, W(9, 'space') - 0.2, t1, 1.25, color=RED), ring('X5', W(9, 'front') - 0.2, t1, RED, 0.9),
                                        ring('O1', W(9, 'shooter') - 0.1, t1, GOLD, 1.0, True)],
-         [pin('O1', 'PULL-UP', W(9, 'pulls'), W(9, 'Floaters') - 0.1, 'red'), pin('X5', 'TOO DEEP', W(9, 'front'), t1, 'red')])
+         [pin('O1', 'PULL-UP', W(9, 'pulls'), W(9, 'front') - 0.1, 'red'),  # V4: no stacking with TOO DEEP
+           pin('X5', 'TOO DEEP', W(9, 'front'), t1, 'red')])
     item('badge', S(9), t1, text='THE COUNTER', tone='red')
     item('caption', S(9), W(9, 'Floaters') - 0.1, text='SPACE IN FRONT OF THE BIG', tone='red', sub='the pull-up jumper')
     item('caption', W(9, 'Floaters'), t1, text='FLOATERS LIVE THERE TOO', tone='red')
@@ -345,7 +347,7 @@ def build(words, voice, music=None):
          [key(t0, CAM_CLOSE), key(t1, CAM_CLOSE)],
          std('hedge-late', t0, t1) + [ring('X5', W(16, 'recovery') - 0.2, W(16, 'quick'), RED, 0.95), space(0.5, 6.4, W(16, 'recovery'), W(16, 'Short') - 0.3, 1.0, color=RED),
                                       route('O5', 2.65, ml['p_roll_c'], W(16, 'recovery') - 0.4, t1)] + passes('hedge-late', 0, 99, t0, t1, GOLD),
-         [pin('X5', 'LATE', W(16, 'recovery'), W(16, 'Short') - 0.2, 'red'), pin('O5', 'BEHIND THE HEDGE', W(16, 'finds') - 0.2, t1, 'gold')])
+         [pin('X5', 'LATE', W(16, 'recovery'), W(16, 'finds') - 0.3, 'red'), pin('O5', 'BEHIND THE HEDGE', W(16, 'finds') - 0.2, t1, 'gold')])  # V4 C-004-2
     item('badge', S(16), t1, text='THE COUNTER', tone='red')
     item('caption', S(16), W(16, 'Short') - 0.1, text='LATE RECOVERY → PASS BEHIND THE HEDGE', tone='red')
     item('caption', W(16, 'Short'), t1, text='SHORT ROLLS · SLIPS · QUICK PASSES', tone='red', sub='all attack the recovery time')
@@ -423,7 +425,7 @@ def build(words, voice, music=None):
     t1 = cut['c4d']
     clip('04-mismatch', t0, t1, 'switch-good', [(t0, 3.3), (t1, 3.3001)], [key(t0, CAM_CLOSE), key(t1, push(CAM_CLOSE, 0.95), 'linear')],
          markers(t0, t1) + [ring('X5', W(20, 'big') - 0.1, t1, RED, 1.0, True), ring('X1', W(20, 'small') - 0.1, t1, RED, 1.0, True)],
-         [pin('X5', 'BIG ON A QUICK GUARD', W(20, 'big'), t1, 'red'), pin('X1', 'SMALL ON A POST PLAYER', W(20, 'small'), t1, 'red')])
+         [pin('X5', 'BIG ON A QUICK GUARD', W(20, 'big'), t1, 'red', place=3), pin('X1', 'SMALL ON A POST PLAYER', W(20, 'small'), t1, 'red', place=0)])  # V4 C-004-2
     item('badge', S(20), t1, text='THE RISK', tone='red')
     item('caption', S(20), t1, text='MISMATCHES', tone='red', sub='isolations · post-ups · early slips')
     t0 = cut['c4d']
@@ -481,7 +483,7 @@ def build(words, voice, music=None):
     cut['c5d'] = r3(S(27) - 0.2)
     t1 = cut['c5d']
     mk = M['blitz-short']
-    clip('05-short', t0, t1, 'blitz-short', [(t0, 2.3), (W(26, 'short') + 0.2, mk['p_short_c']), (W(26, 'steps') + 0.1, mk['p_corner'] - 0.15), (W(26, 'corner') + 0.4, mk['p_corner_c']), (t1, DUR['blitz-short'])],
+    clip('05-short', t0, t1, 'blitz-short', [(t0, 2.3), (W(26, 'short') + 0.2, mk['p_short_c']), (W(26, 'steps') + 0.1, mk['p_corner'] - 0.15), (r3(W(26, 'steps') + 0.1 + (mk['p_corner_c'] - mk['p_corner'] + 0.15) / 0.95), mk['p_corner_c']), (t1, DUR['blitz-short'])],
          [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
          std('blitz-short', t0, t1) + passes('blitz-short', 0, 99, t0, t1, GOLD) + [band(['O2', 'O3', 'O4', 'O5'], W(26, 'four') - 0.1, W(26, 'short') - 0.1, GOLD, 0.16),
                                                                                     ring('O5', W(26, 'short') - 0.1, W(26, 'steps'), GOLD, 1.0, True), ring('X3', W(26, 'steps') - 0.1, W(26, 'corner'), RED, 0.95),
@@ -530,7 +532,7 @@ def build(words, voice, music=None):
     clip('06-bad', t0, t1, 'ice-bad', [(t0, 1.1), (W(31, 'late') + 0.2, 2.15), (W(31, 'middle') + 0.2, 3.5), (t1, DUR['ice-bad'])],
          [key(t0, CAM_ICE), key(t1, CAM_ICE)],
          std('ice-bad', t0, t1) + [ring('X1', W(31, 'angle') - 0.2, W(31, 'turns'), RED, 1.0), route('O1', 2.2, 4.3, W(31, 'turns') - 0.3, t1, GOLD), space(1.6, 6.4, W(31, 'middle') - 0.1, t1, 1.1, color=RED)],
-         [pin('X1', 'SQUARE · ANGLE TOO LATE', W(31, 'angle') - 0.1, W(31, 'turns') - 0.1, 'red'), pin('O1', 'INTO THE MIDDLE', W(31, 'turns'), t1, 'red')])
+         [pin('X1', 'SQUARE · ANGLE TOO LATE', W(31, 'angle') - 0.1, W(31, 'turns') - 0.1, 'red'), pin('O1', 'INTO THE MIDDLE', W(31, 'turns'), t1, 'red', dy=-150)])  # V4 V-LABEL-COVER
     item('badge', S(31), t1, text='MISTAKE', tone='red')
     item('caption', S(31), t1, text='ANGLE SET LATE → MIDDLE DRIVE', tone='red', sub='the defense collapses')
     t0 = cut['c6d']
@@ -550,7 +552,7 @@ def build(words, voice, music=None):
     clip('07-table', t0, t1, 'drop-good', [(t0, 2.1), (t1, 2.1001)], [key(t0, CAM_MAIN), key(t1, CAM_MAIN)], markers(t0, t1))
     ts = Ee(32) + 0.4
     item('table', ts, t1 + 0.3, heading='THE COVERAGES · SAME ACTION', cols=[
-        {'text': 'DROP', 'at': r3(W(33, 'Drop') - 0.1)}, {'text': 'AT LEVEL', 'at': r3(W(33, 'At') - 0.1)}, {'text': 'HEDGE', 'at': r3(W(33, 'Hedge') - 0.1)}, {'text': 'SWITCH', 'at': r3(W(33, 'Switch') - 0.1)},
+        {'text': 'DROP', 'at': r3(W(33, 'Drop') - 0.1)}, {'text': 'AT THE LEVEL', 'at': r3(W(33, 'At') - 0.1)}, {'text': 'HEDGE', 'at': r3(W(33, 'Hedge') - 0.1)}, {'text': 'SWITCH', 'at': r3(W(33, 'Switch') - 0.1)},
         {'text': 'BLITZ', 'at': r3(W(33, 'Blitz') - 0.1)}, {'text': 'ICE', 'at': r3(W(33, 'Ice') - 0.1)}],
         rows=[{'label': 'Primary objective', 'at': ts, 'cells': ['Protect the rim', 'Slow the ball, stay near the roller', 'Disrupt, then recover', 'Constant pressure', 'Take the ball away', 'Keep the ball out of the middle']},
               {'label': 'Ball pressure', 'at': ts + 0.15, 'cells': ['Low', 'Medium', 'High, briefly', 'High', 'Maximum', 'Medium, directional']},
@@ -566,6 +568,7 @@ def build(words, voice, music=None):
     item('diagram', t0, t1 + 0.3, heading='SAME OFFENSE · DIFFERENT ANSWERS', panels=[
         {'play': 'drop-good', 't0': 1.4, 't1': 4.4, 'label': 'DROP', 'tone': 'gold', 'ring': ['X5'], 'trail': 1.4},
         {'play': 'hedge-good', 't0': 1.4, 't1': 4.4, 'label': 'HEDGE', 'tone': 'gold', 'ring': ['X5'], 'trail': 1.4},
+        {'play': 'level-good', 't0': 1.4, 't1': 4.4, 'label': 'AT THE LEVEL', 'tone': 'gold', 'ring': ['X5'], 'trail': 1.4},
         {'play': 'switch-good', 't0': 1.4, 't1': 4.4, 'label': 'SWITCH', 'tone': 'gold', 'ring': ['X5'], 'trail': 1.4},
         {'play': 'blitz-good', 't0': 1.4, 't1': 4.4, 'label': 'BLITZ', 'tone': 'gold', 'ring': ['X5'], 'trail': 1.4},
         {'play': 'ice-good', 't0': 0.4, 't1': 3.6, 'label': 'ICE · SIDE', 'tone': 'white', 'ring': ['X1'], 'trail': 1.4}],
@@ -643,6 +646,14 @@ def build(words, voice, music=None):
         {'text': 'ADAPT', 'at': r3(W(54, 'adapt') - 0.1)}])
     clip('11-end', t1, END, 'switch-good', [(t1, 5.0), (END, 5.0001)], [key(t1, CAM_MAIN), key(END, CAM_MAIN)])
     item('outro', t1, END, line1='E2A LEARN', line2='MORE THAN A GAME')
+
+    # V4 (audit S-CONTRAST 04-switch 03:06.7): a coverage name card never shares the screen with the chapter card
+    # that is still fading out (both were on for 0.4-0.9 s): it starts when the chapter card ends
+    for it in learn:
+        if it['type'] == 'name':
+            for ch in learn:
+                if ch['type'] == 'chapter' and ch['from'] < it['from'] < ch['to']:
+                    it['from'] = r3(ch['to'] - 0.05)
 
     # persistent layer
     chs = [cut['ch1'], cut['ch2'], cut['ch3'], cut['ch4'], cut['ch5'], cut['ch6'], cut['ch7'], cut['ch8'], cut['ch9'], cut['ch10']]

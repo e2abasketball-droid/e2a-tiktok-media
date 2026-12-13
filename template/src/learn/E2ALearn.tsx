@@ -64,6 +64,8 @@ export type LearnEpisode = {episode: Record<string, unknown>; learn: LearnItem[]
 const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const easeOut = (u: number) => 1 - Math.pow(1 - clamp(u), 3);
 const fade = (age: number, dur: number, i = 0.35, o = 0.35) => clamp(Math.min(age / i, (dur - age) / o));
+// 2026-12-13 audit S-CONTRAST: small red text on navy (RED = 4.3:1 < 4.5) uses this tint (8.3:1); the red bar keeps the meaning
+const RED_SOFT = '#FF9C90';
 const toneCol = (t?: string) => (t === 'red' ? RED : t === 'white' ? WHITE : GOLD);
 
 const Logo: React.FC<{h: number; style?: React.CSSProperties}> = ({h, style}) => (
@@ -160,7 +162,7 @@ const Caption: React.FC<{s: Extract<LearnItem, {type: 'caption'}>; age: number; 
         <div style={{width: 8, background: c}} />
         <div style={{background: `rgba(${NAVY_RGB},0.9)`, padding: '16px 30px 14px'}}>
           <div style={{font: `400 46px/1 ${ANTON}`, color: WHITE, letterSpacing: 2}}>{s.text}</div>
-          {s.sub && <div style={{font: `600 22px ${INTER}`, color: c, letterSpacing: 4, marginTop: 8, textTransform: 'uppercase'}}>{s.sub}</div>}
+          {s.sub && <div style={{font: `600 24px ${INTER}`, color: s.tone === 'red' ? RED_SOFT : c, letterSpacing: 4, marginTop: 8, textTransform: 'uppercase'}}>{s.sub}</div>}
         </div>
       </div>
     </div>
@@ -455,13 +457,14 @@ const MiniCourt: React.FC<{pl: PlayLite; t: number; w: number; ring?: string[]; 
       })}
       {ids.map((k) => {
         const p = trackAt(pl.tracks[k], t);
-        const r = 0.36 * S;
+        // 2026-12-13 audit S-READ: discs/numbers never below 18 px at 1080p (multi-row diagrams drew 12 px numbers)
+        const r = Math.max(0.36 * S, 16);
         const off = k[0] === 'O';
         return (
           <g key={k}>
             {ring.includes(k) && <circle cx={X(p[0])} cy={Y(p[1])} r={r + 8} fill="none" stroke={tone} strokeWidth={4} />}
             <circle cx={X(p[0])} cy={Y(p[1])} r={r} fill={off ? GOLD : NAVY} stroke={off ? GOLD : WHITE} strokeWidth={3} />
-            <text x={X(p[0])} y={Y(p[1]) + r * 0.42} textAnchor="middle" style={{font: `800 ${Math.round(r * 1.15)}px ${INTER}`, fill: off ? NAVY : WHITE}}>{k[1]}</text>
+            <text x={X(p[0])} y={Y(p[1]) + r * 0.42} textAnchor="middle" style={{font: `800 ${Math.max(18, Math.round(r * 1.15))}px ${INTER}`, fill: off ? NAVY : WHITE}}>{k[1]}</text>
           </g>
         );
       })}
