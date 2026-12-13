@@ -25,6 +25,10 @@ def wrap(text, n=42):
     return best[1]
 
 
+def fits(text, n=42):
+    return all(len(l) <= n for l in wrap(text, n).split('\n'))
+
+
 def main(wf, out):
     W = json.load(open(wf))
     cues, cur = [], []
@@ -33,9 +37,18 @@ def main(wf, out):
         txt = ' '.join(x['text'] for x in cur)
         nxt = W[i + 1] if i + 1 < len(W) else None
         end_sent = w['text'].endswith(('.', '?', '!', ':'))
-        too_long = nxt is not None and len(txt) + 1 + len(nxt['text']) > MAXC
+        # 2026-12-13 (E2AL-003 V3, audit S-SRT): the cue must still WRAP into 2 x 42, not only be <= 84 characters
+        too_long = nxt is not None and not fits(txt + ' ' + nxt['text'])
         new_line = nxt is not None and nxt.get('line') != w.get('line')
         if nxt is None or end_sent and len(txt) > 28 or too_long or new_line or (w['text'].endswith(',') and len(txt) > 60):
+            # a cue cut only by length ends at its last comma (>= 20 characters in), the rest opens the next cue
+            # (no orphan "play." cue of one word)
+            ci = [j for j, x in enumerate(cur[:-1]) if x['text'].endswith(',') and len(' '.join(y['text'] for y in cur[:j + 1])) >= 20]
+            if too_long and not (end_sent or new_line) and ci:
+                j = ci[-1]
+                head, cur = cur[:j + 1], cur[j + 1:]
+                cues.append((head[0]['start'], head[-1]['end'], ' '.join(x['text'] for x in head)))
+                continue
             cues.append((cur[0]['start'], w['end'], txt))
             cur = []
     with open(out, 'w') as f:

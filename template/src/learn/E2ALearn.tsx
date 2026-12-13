@@ -26,7 +26,8 @@ export type LearnItem = Timed &
     | {type: 'tag'; n: number; title: string}
     | {type: 'point'; heading: string; items: Pt[]; side?: 'right' | 'left'}
     /** pos 'top' (2026-12-13 E2AL-003 V3, opt-in): under the top-right badge, for shots whose action is in the lower band */
-    | {type: 'caption'; text: string; tone?: 'gold' | 'white' | 'red'; sub?: string; pos?: 'bottom' | 'top'}
+    | {type: 'caption'; text: string; tone?: 'gold' | 'white' | 'red'; sub?: string; pos?: 'bottom' | 'top';
+       /** 2026-12-13 E2AL-003 V3 (opt-in, audit S-CONTRAST): red sub line in a lighter red (6.8:1 on navy; RED is 4.3:1) */ subLight?: boolean}
     | {type: 'badge'; text: string; tone?: 'gold' | 'white' | 'red'}
     /** Common Mistakes verdict (9 Dec, owner review of E2AL-002): a 2-3 word stamp when a mistake or its correct version
      *  starts ("MISTAKE #3", "THE RIGHT WAY"); big at the top for `hold` s, then it settles into the top-right badge
@@ -161,7 +162,7 @@ const Caption: React.FC<{s: Extract<LearnItem, {type: 'caption'}>; age: number; 
         <div style={{width: 8, background: c}} />
         <div style={{background: `rgba(${NAVY_RGB},0.9)`, padding: '16px 30px 14px'}}>
           <div style={{font: `400 46px/1 ${ANTON}`, color: WHITE, letterSpacing: 2}}>{s.text}</div>
-          {s.sub && <div style={{font: `600 22px ${INTER}`, color: c, letterSpacing: 4, marginTop: 8, textTransform: 'uppercase'}}>{s.sub}</div>}
+          {s.sub && <div style={{font: `600 22px ${INTER}`, color: s.subLight && s.tone === 'red' ? '#FF7F73' : c, letterSpacing: 4, marginTop: 8, textTransform: 'uppercase'}}>{s.sub}</div>}
         </div>
       </div>
     </div>

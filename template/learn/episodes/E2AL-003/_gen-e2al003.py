@@ -180,6 +180,8 @@ def build(words, voice, music=None):
                       'camera': [{**c, 'at': loc(c['at'])} for c in cams], 'ov3': conv, 'screen': scl, 'sfx': []})
 
     def item(type_, fr, to, **kw):
+        if type_ == 'caption' and kw.get('tone') == 'red' and kw.get('sub'):
+            kw['subLight'] = True  # V3 S-CONTRAST
         learn.append({'type': type_, 'from': r3(fr), 'to': r3(to), **kw})
 
     still = lambda c, t0, t1: [key(t0, c), key(t1, c)]
@@ -265,7 +267,7 @@ def build(words, voice, music=None):
         markers(t0, t1) + [ring('O2', W(9, 'Two') - 0.1, t1, GOLD, 1.0, True), ftext('WEAK SIDE', -2.6, 1.0, W(9, 'weak'), t1, 0.5),
                            ring('O3', W(9, 'Three'), t1, GOLD, 1.0), ring('O4', W(9, 'four'), t1, GOLD, 1.0),
                            space(0, 3.4, W(9, 'paint'), t1, 1.25, 2.6, 1.5708), ftext('EMPTY FOR THE ROLL', 0, 4.3, W(9, 'paint') + 0.2, t1, 0.45)],
-        [pin('O2', 'LOW, WEAK SIDE', W(9, 'Two'), W(9, 'Three') - 0.1, 'gold'), pin('O3', 'CORNER', W(9, 'corners'), t1, 'gold'), pin('O4', 'CORNER', W(9, 'corners') + 0.1, t1, 'gold')])
+        [pin('O3', 'CORNER', W(9, 'corners'), t1, 'gold'), pin('O4', 'CORNER', W(9, 'corners') + 0.1, t1, 'gold')])
     item('badge', S(8), t1, text='CORRECT SPACING')
     item('caption', S(9), W(9, 'Three') - 0.1, text='2 LOW ON THE WEAK SIDE', sub='behind the play')
     item('caption', W(9, 'Three'), t1 + 0.05, text='3 AND 4 IN THE CORNERS', sub='the paint stays empty for the roll')
@@ -316,7 +318,7 @@ def build(words, voice, music=None):
     add('03-pop', t0, 'r1', rm, still(push(CAM_CLOSE, 0.93), t0, S(17)),
         markers(t0, S(17)) + [route('O2', 2.0, 3.65, t0, S(17)), ring('O1', W(16, 'one'), S(17), GOLD, 1.0, True)],
         [pin('O2', 'RELOCATES', S(16) + 0.2, W(16, 'one'), 'gold'), pin('O1', 'READS', W(16, 'reads'), S(17), 'gold')])
-    item('caption', S(16), S(17) - 0.1, text='STEP 4 · RELOCATE AND READ')
+    item('caption', S(16), S(17) - 0.1, text='STEP 4 · TWO RELOCATES, ONE READS')  # V3 S-READ: the caption says what the voice says
     t0b = r3(S(17))
     rm = RM('r1', t0b, m['roll']).reach(W(17, 'hit') + 0.1, m['contact2'] - 0.2, 0.16).reach(W(17, 'moves') + 0.3, m['contact2'] + 0.05, 0.1).hold(t1)
     add('03-rule', t0b, 'r1', rm, still(push(CAM_CLOSE, 0.9), t0b, t1),
@@ -354,8 +356,8 @@ def build(words, voice, music=None):
     cut['r1'] = r3(S(21) - 0.15)
     t1 = cut['r1']
     add('04-start', t0, 'r1', RM('r1', t0, m['contact2']).hold(t1), drift(CAM_PANEL, t0, t1, 0.97), markers(t0, t1))
-    item('point', S(20) + 2.7, t1 + 0.2, heading='Three main reads', items=[
-        {'text': 'Nobody takes the roll', 'at': r3(S(20) + 2.8)}, {'text': 'Two\'s defender helps', 'at': r3(S(20) + 3.1)},
+    item('point', S(20) + 2.7, t1 + 0.2, heading='Three reads', items=[  # V3 S-READ: 13 -> 10 words in 3.3 s
+        {'text': 'Open roll', 'at': r3(S(20) + 2.8)}, {'text': 'Two\'s defender helps', 'at': r3(S(20) + 3.1)},
         {'text': 'Five\'s defender escapes', 'at': r3(S(20) + 3.4)}])
 
     def read(sid, k, kl, kt, rm, ov, sc, title, sub, t_end):
@@ -396,10 +398,10 @@ def build(words, voice, music=None):
     t1 = cut['ch5']
     add('04-recap', t0, 'r1', RM('r1', t0, m['contact2'] + 0.1).play(t1, 0.1), drift(CAM_PANEL, t0, t1, 0.96),
         markers(t0, t1) + [ring('O1', t0, t1, GOLD, 1.0, True), ring('O5', t0 + 0.3, t1, GOLD, 0.95), ring('O2', t0 + 0.6, t1, GOLD, 0.95)])
-    item('point', t0 + 0.1, t1 + 0.3, heading='Same action · three reactions', items=[
-        {'text': 'Nobody takes the roll → hit five', 'at': r3(t0 + 0.2)},
-        {'text': 'Two\'s defender leaves → two pops', 'at': r3(t0 + 0.6)},
-        {'text': 'Five\'s defender escapes → one attacks', 'at': r3(t0 + 1.0)},
+    item('point', t0 + 0.1, t1 + 0.3, heading='Three reactions', items=[  # V3 S-READ: 28 -> 15 words in 5.35 s
+        {'text': 'No help → hit five', 'at': r3(t0 + 0.2)},
+        {'text': 'Two\'s man leaves → pop', 'at': r3(t0 + 0.8)},
+        {'text': 'Five\'s man escapes → attack', 'at': r3(t0 + 1.4)},
         {'text': 'Read first, then decide', 'at': r3(W(27, 'reads') - 0.1), 'tone': 'white'}])
 
     # ============================================================================ CH5 COVERAGES
@@ -478,7 +480,7 @@ def build(words, voice, music=None):
                            cov('O3', 'X3', W(37, 'keep'), t1, WHITE), cov('O4', 'X4', W(37, 'keep'), t1, WHITE),
                            space(0, 3.4, W(37, 'keep') + 0.3, t1, 1.25, 2.6, 1.5708)],
         [pin('O3', 'WIDE', S(37) + 0.2, W(37, 'keep'), 'gold'), pin('O4', 'WIDE', S(37) + 0.3, W(37, 'keep'), 'gold')])
-    item('caption', S(37), t1, text='3 AND 4 STAY WIDE', sub='their defenders stay out of the paint · move when the ball moves')
+    item('caption', S(37), t1, text='3 AND 4 STAY WIDE', sub='defenders out of the paint · move with the ball')  # V3 S-READ
     t0 = t1
     cut['c6-five'] = r3(S(39) - 0.15)
     t1 = cut['c6-five']
