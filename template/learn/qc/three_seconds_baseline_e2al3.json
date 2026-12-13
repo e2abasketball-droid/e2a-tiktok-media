@@ -1,0 +1,298 @@
+{
+ "source": "d15e6009 (V2 plays)",
+ "rule": "SYS-1 margin 0.15 fail>2.8",
+ "episode": "E2AL-003",
+ "plays": {
+  "e2al3-c2-bad": {
+   "t_end": 5.8,
+   "runs": [
+    {
+     "player": "O5",
+     "t0": 2.38,
+     "t1": 5.8,
+     "dwell": 3.42
+    }
+   ]
+  },
+  "e2al3-c3-early": {
+   "t_end": 5.4,
+   "runs": [
+    {
+     "player": "O2",
+     "t0": 0.0,
+     "t1": 2.64,
+     "dwell": 2.64
+    },
+    {
+     "player": "O5",
+     "t0": 2.32,
+     "t1": 5.4,
+     "dwell": 3.08
+    }
+   ]
+  },
+  "e2al3-c3-late": {
+   "t_end": 5.4,
+   "runs": [
+    {
+     "player": "O2",
+     "t0": 0.0,
+     "t1": 2.92,
+     "dwell": 2.92
+    },
+    {
+     "player": "O5",
+     "t0": 2.32,
+     "t1": 5.4,
+     "dwell": 3.08
+    }
+   ]
+  },
+  "e2al3-c5-drop": {
+   "t_end": 3.33,
+   "runs": [
+    {
+     "player": "O2",
+     "t0": 0.0,
+     "t1": 3.32,
+     "dwell": 3.32
+    }
+   ]
+  },
+  "e2al3-c5-hedge": {
+   "t_end": 3.55,
+   "runs": [
+    {
+     "player": "O2",
+     "t0": 0.0,
+     "t1": 1.52,
+     "dwell": 1.52
+    },
+    {
+     "player": "O5",
+     "t0": 2.5,
+     "t1": 3.54,
+     "dwell": 1.04
+    }
+   ]
+  },
+  "e2al3-c5-slip": {
+   "t_end": 2.17,
+   "runs": []
+  },
+  "e2al3-c5-switch": {
+   "t_end": 4.3,
+   "runs": [
+    {
+     "player": "O2",
+     "t0": 0.0,
+     "t1": 1.64,
+     "dwell": 1.64
+    },
+    {
+     "player": "O5",
+     "t0": 2.3,
+     "t1": 4.28,
+     "dwell": 1.98
+    }
+   ]
+  },
+  "e2al3-c6-help": {
+   "t_end": 4.19,
+   "runs": [
+    {
+     "player": "O2",
+     "t0": 0.0,
+     "t1": 2.4,
+     "dwell": 2.4
+    },
+    {
+     "player": "O5",
+     "t0": 2.38,
+     "t1": 4.18,
+     "dwell": 1.8
+    }
+   ]
+  },
+  "e2al3-g1": {
+   "t_end": 6.4,
+   "runs": [
+    {
+     "player": "O2",
+     "t0": 1.88,
+     "t1": 5.0,
+     "dwell": 3.12
+    },
+    {
+     "player": "O5",
+     "t0": 4.9,
+     "t1": 6.4,
+     "dwell": 1.5
+    }
+   ]
+  },
+  "e2al3-g2": {
+   "t_end": 6.9,
+   "runs": [
+    {
+     "player": "O2",
+     "t0": 1.92,
+     "t1": 4.24,
+     "dwell": 2.32
+    },
+    {
+     "player": "O5",
+     "t0": 4.9,
+     "t1": 6.88,
+     "dwell": 1.98
+    }
+   ]
+  },
+  "e2al3-g3": {
+   "t_end": 7.57,
+   "runs": [
+    {
+     "player": "O2",
+     "t0": 1.9,
+     "t1": 4.12,
+     "dwell": 2.22
+    },
+    {
+     "player": "O5",
+     "t0": 5.1,
+     "t1": 7.56,
+     "dwell": 2.46
+    }
+   ]
+  },
+  "e2al3-m-angle": {
+   "t_end": 4.6,
+   "runs": [
+    {
+     "player": "O2",
+     "t0": 0.0,
+     "t1": 4.6,
+     "dwell": 4.6
+    },
+    {
+     "player": "O5",
+     "t0": 2.22,
+     "t1": 4.6,
+     "dwell": 2.38
+    }
+   ]
+  },
+  "e2al3-m-moving": {
+   "t_end": 3.6,
+   "runs": [
+    {
+     "player": "O2",
+     "t0": 0.0,
+     "t1": 3.6,
+     "dwell": 3.6
+    }
+   ]
+  },
+  "e2al3-m-norelocate": {
+   "t_end": 5.4,
+   "runs": [
+    {
+     "player": "O2",
+     "t0": 0.0,
+     "t1": 5.4,
+     "dwell": 5.4
+    },
+    {
+     "player": "O5",
+     "t0": 2.3,
+     "t1": 5.4,
+     "dwell": 3.1
+    }
+   ]
+  },
+  "e2al3-m-predetermine": {
+   "t_end": 5.4,
+   "runs": [
+    {
+     "player": "O2",
+     "t0": 0.0,
+     "t1": 2.4,
+     "dwell": 2.4
+    },
+    {
+     "player": "O5",
+     "t0": 2.3,
+     "t1": 5.4,
+     "dwell": 3.1
+    }
+   ]
+  },
+  "e2al3-m-rollstop": {
+   "t_end": 4.6,
+   "runs": [
+    {
+     "player": "O2",
+     "t0": 0.0,
+     "t1": 4.6,
+     "dwell": 4.6
+    }
+   ]
+  },
+  "e2al3-m-static": {
+   "t_end": 5.2,
+   "runs": [
+    {
+     "player": "O2",
+     "t0": 0.0,
+     "t1": 5.2,
+     "dwell": 5.2
+    },
+    {
+     "player": "O5",
+     "t0": 2.38,
+     "t1": 5.2,
+     "dwell": 2.82
+    }
+   ]
+  },
+  "e2al3-r1": {
+   "t_end": 3.27,
+   "runs": [
+    {
+     "player": "O2",
+     "t0": 0.0,
+     "t1": 2.4,
+     "dwell": 2.4
+    }
+   ]
+  },
+  "e2al3-r2": {
+   "t_end": 3.8,
+   "runs": [
+    {
+     "player": "O2",
+     "t0": 0.0,
+     "t1": 2.4,
+     "dwell": 2.4
+    },
+    {
+     "player": "O5",
+     "t0": 2.3,
+     "t1": 3.8,
+     "dwell": 1.5
+    }
+   ]
+  },
+  "e2al3-r3": {
+   "t_end": 2.88,
+   "runs": [
+    {
+     "player": "O2",
+     "t0": 0.0,
+     "t1": 2.4,
+     "dwell": 2.4
+    }
+   ]
+  }
+ }
+}

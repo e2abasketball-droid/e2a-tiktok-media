@@ -40,6 +40,71 @@ def holder_at(pl, t):
     return None
 
 
+# ---------------------------------------------------------------------------------------- 3 seconds (SYS-1, 2026-12-13)
+TS_HALF_W, TS_DEPTH, TS_MARGIN, TS_FAIL = 2.45, 5.80, 0.15, 2.8
+
+
+def shooting_windows(pl):
+    """[(t_from, shooter)] start of each shooting action (FIBA Art. 26 exception): a jump shot from its gather (t0 - 0.5);
+    a layup from the catch / pick-up that leads straight into it (at most 1.0 s before the take-off)"""
+    out, ev = [], pl['ball']
+    for i, e in enumerate(ev):
+        if e['type'] == 'shot':
+            out.append((e['t0'] - 0.5, e['player']))
+        elif e['type'] == 'layup':
+            prev = ev[i - 1] if i else None
+            t = e['t0'] - 0.6
+            if prev and prev['type'] == 'hold' and prev.get('player') == e['player']:
+                t = max(prev['from'], e['t0'] - 1.0) if not prev.get('dribble') else e['t0'] - 0.6
+            out.append((t, e['player']))
+    return out
+
+
+def three_seconds(pl, dt=0.02, margin=TS_MARGIN):
+    """offensive 3-second runs (FIBA OBR Art. 26): inside = player centre within `margin` of the restricted area
+    (|x| <= 2.45 + m, y <= 5.80 + m, lines included). The count runs while the offense controls the ball (from t=0 to the
+    first shooting action or a turnover), resets when the player is out. Exceptions: a shooting action (his or a teammate's) and the
+    shooter's own drive (the dribble that ends in his shot). Returns (runs, t_end); run = {player, t0, t1, dwell}."""
+    if pl.get('court') == 'full' or pl.get('fullCourt'):
+        return [], 0.0
+    win = shooting_windows(pl)
+    t_end = min([w[0] for w in win] + [pl['duration']])
+    team = {q['id']: q['team'] for q in pl['players']}
+    for e in pl['ball']:                       # team control ends at a turnover (a defender catches / holds the ball)
+        if e['type'] == 'pass' and team.get(e.get('to')) == 'X':
+            t_end = min(t_end, e['t0']); break
+        if e['type'] == 'hold' and team.get(e.get('player')) == 'X':
+            t_end = min(t_end, e['from']); break
+    drive = {}
+    for i, e in enumerate(pl['ball']):
+        if e['type'] in ('shot', 'layup') and i and pl['ball'][i - 1]['type'] == 'hold' and pl['ball'][i - 1].get('dribble') \
+                and pl['ball'][i - 1]['player'] == e['player']:
+            drive[e['player']] = pl['ball'][i - 1]['from']
+    runs = []
+    for p in pl['players']:
+        if p['team'] != 'O':
+            continue
+        cur, n = None, int(t_end / dt + 1e-9)
+        stop = min(t_end, drive.get(p['id'], 1e9))
+        for k in range(n + 1):
+            t = min(k * dt, stop)
+            x, y = pos(pl, p['id'], t)
+            ins = abs(x) <= TS_HALF_W + margin and y <= TS_DEPTH + margin
+            if ins:
+                cur = cur or {'player': p['id'], 't0': t}
+                cur['t1'] = t
+            elif cur:
+                runs.append(cur); cur = None
+            if t >= stop:
+                break
+        if cur:
+            runs.append(cur)
+    for r in runs:
+        r['dwell'] = round(r['t1'] - r['t0'], 3)
+        r['t0'], r['t1'] = round(r['t0'], 3), round(r['t1'], 3)
+    return runs, t_end
+
+
 def check_play(pl):
     R = []
     ck = lambda name, ok, info='': R.append({'play': pl['id'], 'check': name, 'pass': bool(ok), 'info': info})
@@ -197,6 +262,12 @@ def check_play(pl):
             p = pos(pl, c['player'], t)
             dn = min(dist(p, pos(pl, x, t)) for x in DEF)
             ck(f"claim '{c['says']}' ({c['player']} open >= {c['min']} m)", dn >= c['min'], f'{dn:.2f} m')
+    if pl.get('court') != 'full' and not pl.get('fullCourt'):
+        runs, _ = three_seconds(pl)
+        bad = sorted([r for r in runs if r['dwell'] > TS_FAIL], key=lambda r: -r['dwell'])
+        worst = max([r['dwell'] for r in runs] or [0.0])
+        ck(f'three seconds (FIBA art. 26, <= {TS_FAIL} s, area + {TS_MARGIN} m)', not bad,
+           ', '.join(f"{r['player']} {r['dwell']:.2f} s [{r['t0']:.2f}-{r['t1']:.2f}]" for r in bad[:3]) or f'max {worst:.2f} s')
     return R
 
 

@@ -61,12 +61,23 @@ def drop_x5(p, T=0.0):
     T_(p, 'X5', T, [(0.55, (1.48, 5.75)), (1.40, (1.66, 6.08)), (1.62, (1.5, 5.95)), (1.85, (1.35, 5.88))])
 
 
-def backscreen(p, T=0.0, hold_to=2.05):
-    """O2 from the weak-side block up the lane, decelerates and is stationary behind X5 (blind side) from 1.55"""
-    T_(p, 'O2', T, [(0.20, (-1.58, 2.66)), (0.62, (-0.9, 3.5)), (1.05, (0.3, 4.62)), (1.40, (0.88, 5.2)), (1.55, (0.98, 5.3)),
-                    (hold_to, (0.98, 5.3))])
+O2_WIDE = (-2.75, 2.6)   # V3 (SYS-1, FIBA art. 26): weak-side block spot OUTSIDE the restricted area (+0.15 m margin)
+
+
+def backscreen(p, T=0.0, hold_to=2.05, wide=False):
+    """O2 from the weak-side block up the lane, decelerates and is stationary behind X5 (blind side) from 1.55.
+    wide=True (V3): he starts at O2_WIDE (outside the lane) and enters it only when he goes to screen"""
+    if wide:
+        T_(p, 'O2', T, [(0.25, (-2.4, 2.78)), (0.55, (-1.45, 3.05)), (1.05, (0.3, 4.62)), (1.40, (0.88, 5.2)), (1.55, (0.98, 5.3)),
+                        (hold_to, (0.98, 5.3))])
+    else:
+        T_(p, 'O2', T, [(0.20, (-1.58, 2.66)), (0.62, (-0.9, 3.5)), (1.05, (0.3, 4.62)), (1.40, (0.88, 5.2)), (1.55, (0.98, 5.3)),
+                        (hold_to, (0.98, 5.3))])
     p.screen('O2', 'X5', T + 1.55, T + hold_to, contact=T + 1.82, kind='back')
-    T_(p, 'X2', T, [(0.30, (-1.95, 3.66)), (0.75, (-1.35, 3.95)), (1.15, (-0.55, 4.3)), (1.5, (0.2, 4.65)), (1.75, (0.4, 4.75))])
+    if wide:   # V3: X2 helps one step higher so the screener runs under him
+        T_(p, 'X2', T, [(0.30, (-1.85, 3.85)), (0.75, (-1.2, 4.15)), (1.15, (-0.5, 4.4)), (1.5, (0.2, 4.65)), (1.75, (0.4, 4.75))])
+    else:
+        T_(p, 'X2', T, [(0.30, (-1.95, 3.66)), (0.75, (-1.35, 3.95)), (1.15, (-0.55, 4.3)), (1.5, (0.2, 4.65)), (1.75, (0.4, 4.75))])
     p.mark('backscreen', T + 1.55)
     p.mark('contact2', T + 1.82)
 
@@ -167,9 +178,9 @@ def c2_bad():
     T_(p, 'X2', 0, [(1.9, (-1.55, 5.5)), (2.6, (-1.25, 5.25))])
     T_(p, 'O2', 0, [(1.6, (-1.95, 6.4)), (2.4, (-2.3, 6.9))])
     p.dribble_to(2.7)
-    p.hold_to(4.6)
+    p.hold_to(3.9)          # V3 (SYS-1): unshown tail shortened, the roller is not left 3+ s in the lane
     p.mark('dead', 2.7)
-    return reg(p, end=4.8)
+    return reg(p, end=4.1)
 
 
 # ------------------------------------------------------------------------------------------------ CHAPTER 3: timing
@@ -182,7 +193,8 @@ def c3_early():
     T_(p, 'X2', 0, [(0.3, (-1.5, 4.25)), (0.6, (-0.95, 4.5)), (0.95, (-0.2, 4.6)), (1.3, (0.4, 4.75))])
     T_(p, 'X5', 0, [(0.55, (1.6, 5.85)), (1.4, (2.0, 6.3)), (1.85, (1.95, 5.5)), (2.25, (1.5, 4.45)), (2.6, (0.95, 3.85)), (3.0, (0.35, 3.45)), (3.4, (0.15, 3.15))])
     roll_start(p)
-    T_(p, 'O5', 0, [(2.45, (-0.42, 5.5)), (2.8, (-0.5, 4.6)), (3.3, (-0.55, 3.6)), (3.7, (-0.55, 3.3))])
+    T_(p, 'O5', 0, [(2.45, (-0.42, 5.5)), (2.8, (-0.5, 4.6)), (3.3, (-0.55, 3.6)), (3.7, (-0.55, 3.3)),
+                    (4.05, (-0.85, 3.2)), (4.4, (-1.6, 3.0)), (4.75, (-2.4, 2.8)), (5.0, (-2.75, 2.75))])   # V3 (SYS-1): clears the lane
     T_(p, 'O1', 0, [(1.95, (2.85, 7.3)), (2.3, (3.1, 6.62)), (2.6, (3.18, 6.42)), (2.95, (3.2, 6.38))])
     T_(p, 'X1', 0, [(1.95, (2.05, 8.45)), (2.3, (2.72, 7.95)), (2.7, (3.0, 7.4)), (3.0, (3.1, 7.25))])
     pop(p, 0, t0=2.3); x2_home(p, 0, t0=2.7)
@@ -193,15 +205,17 @@ def c3_early():
 
 
 def c3_late():
-    p = new('e2al3-c3-late', 'E2AL-003 ch3: back screen too late: X5 is already with the roller, the screen hits nobody')
+    p = new('e2al3-c3-late', 'E2AL-003 ch3: back screen too late: X5 is already with the roller, the screen hits nobody',
+            start_off=dict(START_OFF, O2=O2_WIDE))
     ballscreen(p)
     T_(p, 'X5', 0, [(0.55, (1.48, 5.75)), (1.40, (1.66, 6.08)), (1.62, (1.45, 5.85)), (2.1, (0.95, 5.05)), (2.45, (0.4, 4.4)), (2.8, (0.15, 3.9)),
                     (3.3, (0.12, 3.45)), (3.7, (0.15, 3.1))])
     roll_start(p)
-    T_(p, 'O5', 0, [(2.45, (-0.42, 5.5)), (2.8, (-0.5, 4.6)), (3.3, (-0.55, 3.5)), (3.7, (-0.55, 3.15))])
-    T_(p, 'O2', 0, [(1.2, (-1.6, 2.6)), (1.7, (-1.75, 3.1)), (2.1, (-1.95, 3.95)), (2.5, (-1.5, 5.0)), (2.9, (-0.5, 5.9)), (3.3, (0.3, 6.2)), (3.6, (0.45, 6.25)), (4.2, (0.45, 6.25))])
+    T_(p, 'O5', 0, [(2.45, (-0.42, 5.5)), (2.8, (-0.5, 4.6)), (3.3, (-0.55, 3.5)), (3.7, (-0.55, 3.15)),
+                    (4.05, (-0.85, 3.05)), (4.4, (-1.6, 2.9)), (4.75, (-2.4, 2.78)), (5.0, (-2.75, 2.75))])     # V3 (SYS-1): clears the lane
+    T_(p, 'O2', 0, [(1.2, (-2.75, 2.6)), (1.7, (-2.5, 3.1)), (2.1, (-1.85, 3.9)), (2.5, (-1.5, 5.0)), (2.9, (-0.5, 5.9)), (3.3, (0.3, 6.2)), (3.6, (0.45, 6.25)), (4.2, (0.45, 6.25))])
     p.screen('O2', 'X5', 3.6, 4.2, contact=None, kind='back', hit=False)
-    T_(p, 'X2', 0, [(1.4, (-2.0, 3.6)), (2.0, (-2.4, 4.2)), (2.5, (-2.0, 5.4)), (2.9, (-1.0, 6.4)), (3.3, (-0.3, 6.85))])
+    T_(p, 'X2', 0, [(1.4, (-2.0, 3.6)), (2.0, (-2.6, 4.4)), (2.5, (-2.15, 5.55)), (2.9, (-1.0, 6.4)), (3.3, (-0.3, 6.85))])
     T_(p, 'O1', 0, [(1.95, (2.85, 7.3)), (2.3, (3.1, 6.62)), (2.6, (3.18, 6.42)), (2.95, (3.2, 6.38))])
     T_(p, 'X1', 0, [(1.95, (2.05, 8.45)), (2.3, (2.72, 7.95)), (2.7, (3.0, 7.4)), (3.0, (3.1, 7.25))])
     corners(p)
@@ -360,7 +374,7 @@ def c6_help():
 
 # ------------------------------------------------------------------------------------------------ CHAPTER 7: mistakes
 def m_angle():
-    p = new('e2al3-m-angle', 'E2AL-003 ch7 mistake: flat screen angle, no contact, X1 goes over and stays in front')
+    p = new('e2al3-m-angle', 'E2AL-003 ch7 mistake: flat screen angle, no contact, X1 goes over and stays in front', start_off=dict(START_OFF, O2=O2_WIDE))
     T_(p, 'O5', 0, [(0.30, (1.8, 6.8)), (0.60, (1.35, 7.35)), (0.94, (1.05, 7.75)), (1.40, (1.05, 7.75))])
     p.screen('O5', 'X1', 0.94, 1.40, contact=None, kind='ball', hit=False)
     T_(p, 'O1', 0, [(0.35, (-0.28, 9.1)), (0.72, (-0.22, 9.12)), (1.02, (0.55, 9.3)), (1.3, (1.45, 9.2)), (1.62, (2.3, 8.75)), (1.95, (2.85, 8.2)),
@@ -375,8 +389,11 @@ def m_angle():
 
 
 def m_norelocate():
-    p = new('e2al3-m-norelocate', 'E2AL-003 ch7 mistake: the back screener stays in the paint, X2 guards two players')
-    ballscreen(p); drop_x5(p); backscreen(p, hold_to=4.2); roll_start(p)
+    p = new('e2al3-m-norelocate', 'E2AL-003 ch7 mistake: the back screener stays in the paint, X2 guards two players',
+            start_off=dict(START_OFF, O2=O2_WIDE))
+    ballscreen(p); drop_x5(p); backscreen(p, hold_to=2.05, wide=True); roll_start(p)
+    # V3 (SYS-1): he stays in the paint, then only drifts up to the free-throw line (never back to the arc): <= 2.8 s inside
+    T_(p, 'O2', 0, [(2.35, (0.98, 5.3)), (2.55, (0.97, 5.5)), (2.75, (0.93, 5.85)), (2.95, (0.9, 6.08)), (3.4, (0.88, 6.15))])
     T_(p, 'O1', 0, [(1.95, (2.85, 7.3)), (2.3, (3.1, 6.62)), (2.6, (3.18, 6.42)), (2.95, (3.2, 6.38))])
     T_(p, 'X1', 0, [(1.95, (2.05, 8.45)), (2.3, (2.72, 7.95)), (2.7, (3.05, 7.58)), (3.0, (3.2, 7.35))])
     T_(p, 'O5', 0, [(2.45, (-0.72, 5.45)), (2.8, (-0.86, 4.98)), (3.1, (-0.95, 4.95))])
@@ -384,14 +401,17 @@ def m_norelocate():
     T_(p, 'X5', 0, [(2.1, (1.5, 5.85)), (2.45, (1.7, 5.5)), (2.9, (1.75, 5.05)), (3.3, (1.6, 4.7))])
     corners(p)
     p.dribble_to(3.4)
-    p.hold_to(4.2)
+    p.hold_to(3.8)          # V3 (SYS-1): unshown tail shortened
     p.mark('stuck', 2.9)
-    return reg(p, end=4.4)
+    return reg(p, end=4.0)
 
 
 def m_rollstop():
-    p = new('e2al3-m-rollstop', 'E2AL-003 ch7 mistake: the roller stops too early, X5 recovers in front')
-    ballscreen(p); drop_x5(p); backscreen(p, hold_to=3.6)
+    p = new('e2al3-m-rollstop', 'E2AL-003 ch7 mistake: the roller stops too early, X5 recovers in front',
+            start_off=dict(START_OFF, O2=O2_WIDE))
+    ballscreen(p); drop_x5(p); backscreen(p, hold_to=2.05, wide=True)
+    T_(p, 'O2', 0, [(2.35, (0.55, 5.45)), (2.6, (-0.3, 5.7)), (2.85, (-1.2, 6.0)), (3.15, (-1.9, 6.6)),
+                    (3.5, (-2.3, 7.3)), (3.8, (-2.4, 7.5))])   # V3 (SYS-1): relocates to the weak-side slot
     T_(p, 'O5', 0, [(1.62, (0.64, 7.88)), (1.85, (0.38, 7.38)), (2.1, (0.18, 6.98)), (2.3, (0.15, 6.9))])
     p.roll('O5', 1.42, 2.0)
     T_(p, 'X5', 0, [(2.2, (1.4, 6.05)), (2.5, (1.1, 6.35)), (2.8, (0.8, 6.45))])
@@ -423,7 +443,7 @@ def m_predetermine():
 
 
 def m_moving():
-    p = new('e2al3-m-moving', 'E2AL-003 ch7 mistake: moving screen (contact while the screener is still moving) = offensive foul')
+    p = new('e2al3-m-moving', 'E2AL-003 ch7 mistake: moving screen (contact while the screener is still moving) = offensive foul', start_off=dict(START_OFF, O2=O2_WIDE))
     T_(p, 'O5', 0, [(0.30, (1.8, 6.8)), (0.60, (1.3, 7.45)), (0.9, (1.0, 7.9)), (1.1, (0.9, 8.2)), (1.3, (0.85, 8.5)), (1.5, (0.95, 8.6))])
     p.screen('O5', 'X1', 0.94, 1.5, contact=1.1, kind='ball', legal=False)
     T_(p, 'O1', 0, [(0.35, (-0.28, 9.1)), (0.72, (-0.22, 9.12)), (1.02, (0.4, 9.35)), (1.35, (1.2, 9.45)), (1.7, (1.9, 9.2)), (2.0, (2.05, 9.1))])
@@ -436,19 +456,19 @@ def m_moving():
 
 
 def m_static():
-    p = new('e2al3-m-static', 'E2AL-003 ch7 mistake: everybody else stands still, the help is free')
+    p = new('e2al3-m-static', 'E2AL-003 ch7 mistake: everybody else stands still, the help is free', start_off=dict(START_OFF, O2=O2_WIDE))
     ballscreen(p); drop_x5(p); roll_start(p)
     T_(p, 'O5', 0, [(2.37, (-0.34, 5.95)), (2.7, (-0.4, 5.0)), (3.1, (-0.45, 4.2))])
     T_(p, 'X5', 0, [(2.1, (1.0, 5.4)), (2.5, (0.55, 4.7)), (2.9, (0.35, 4.1)), (3.2, (0.25, 3.7))])
     T_(p, 'X2', 0, [(1.9, (-1.75, 3.75)), (2.5, (-1.35, 4.1)), (3.0, (-1.2, 4.0))])
-    T_(p, 'X4', 0, [(2.0, (-4.4, 2.7)), (2.6, (-3.2, 3.0)), (3.0, (-2.8, 3.1))])
+    T_(p, 'X4', 0, [(2.0, (-4.4, 2.7)), (2.6, (-3.3, 3.25)), (3.0, (-3.0, 3.55))])
     T_(p, 'X3', 0, [(2.2, (4.9, 2.6)), (2.8, (4.5, 3.0))])
     T_(p, 'O1', 0, [(1.95, (2.85, 7.3)), (2.3, (3.1, 6.62)), (2.6, (3.18, 6.42)), (2.95, (3.2, 6.38))])
     T_(p, 'X1', 0, [(1.95, (2.05, 8.45)), (2.3, (2.72, 7.95)), (2.7, (3.05, 7.58)), (3.0, (3.2, 7.35))])
     p.dribble_to(3.2)
-    p.hold_to(4.0)
+    p.hold_to(3.8)          # V3 (SYS-1): unshown tail shortened
     p.mark('free', 2.6)
-    return reg(p, end=4.2)
+    return reg(p, end=4.0)
 
 
 # ------------------------------------------------------------------------------------------------ CHAPTER 8: game possessions
@@ -457,7 +477,7 @@ PRE_DEF = {'X1': (-1.1, 11.6), 'X2': (-3.9, 5.9), 'X3': (4.6, 5.6), 'X4': (-4.6,
 TP = 2.6
 
 
-def pre(pid, title):
+def pre(pid, title, o2=(-1.6, 2.6)):
     """2.6 s of game flow before the action: O1 brings the ball up, O3 fills the corner, O2 cuts to the weak block,
     O5 comes up from the block to his screening spot. Every defender stays with his man."""
     p = MPlay(pid, title)
@@ -468,7 +488,7 @@ def pre(pid, title):
     T_(p, 'X1', 0, [(0.8, (-0.85, 10.5)), (1.7, (-0.35, 9.1)), (2.6, (0.0, 8.15))])
     T_(p, 'O3', 0, [(0.9, (5.6, 5.0)), (1.8, (6.4, 2.6)), (2.6, (6.6, 1.3))])
     T_(p, 'X3', 0, [(1.0, (5.0, 4.4)), (1.9, (5.45, 2.9)), (2.6, (5.5, 2.2))])
-    T_(p, 'O2', 0, [(0.7, (-4.7, 5.2)), (1.6, (-3.2, 3.2)), (2.6, (-1.6, 2.6))])
+    T_(p, 'O2', 0, [(0.7, (-4.7, 5.2)), (1.6, (-3.2, 3.2) if o2[0] > -2 else (-3.4, 3.1)), (2.6, o2)])   # V3: o2 = O2_WIDE in g1
     T_(p, 'X2', 0, [(0.8, (-3.85, 5.0)), (1.7, (-2.6, 3.9)), (2.6, (-2.0, 3.6))])
     T_(p, 'O5', 0, [(0.8, (2.75, 3.6)), (1.8, (2.45, 5.3)), (2.6, (2.0, 6.4))])
     T_(p, 'X5', 0, [(0.9, (1.95, 3.75)), (1.9, (1.6, 4.9)), (2.6, (1.4, 5.6))])
@@ -478,9 +498,9 @@ def pre(pid, title):
 
 
 def g1():
-    p = pre('e2al3-g1', 'E2AL-003 ch8 possession 1 (drop): X2 leaves to stop the roll, O2 pops, three')
+    p = pre('e2al3-g1', 'E2AL-003 ch8 possession 1 (drop): X2 leaves to stop the roll, O2 pops, three', o2=O2_WIDE)
     T = TP
-    ballscreen(p, T); drop_x5(p, T); backscreen(p, T); roll_start(p, T)
+    ballscreen(p, T); drop_x5(p, T); backscreen(p, T, wide=True); roll_start(p, T)
     T_(p, 'O1', T, [(1.95, (2.85, 7.3)), (2.3, (3.1, 6.62)), (2.6, (3.18, 6.42)), (2.95, (3.2, 6.38))])
     T_(p, 'X1', T, [(1.95, (2.05, 8.45)), (2.3, (2.72, 7.95)), (2.7, (3.05, 7.58)), (3.0, (3.25, 7.42))])
     T_(p, 'O5', T, [(2.45, (-0.72, 5.45)), (2.8, (-0.86, 4.98)), (3.1, (-0.95, 4.95))])

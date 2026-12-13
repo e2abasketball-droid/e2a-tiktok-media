@@ -68,7 +68,7 @@
  },
  "e2al3-c2-bad": {
   "title": "E2AL-003 ch2: poor spacing (corners up, back screener too high, paint crowded)",
-  "duration": 5.8,
+  "duration": 5.1,
   "marks": {
    "start": 0.0,
    "ballscreen": 0.94,
@@ -77,7 +77,7 @@
    "attack": 1.02,
    "roll": 1.4,
    "dead": 2.7,
-   "end": 5.8
+   "end": 5.1
   }
  },
  "e2al3-c3-early": {
@@ -218,7 +218,7 @@
  },
  "e2al3-m-norelocate": {
   "title": "E2AL-003 ch7 mistake: the back screener stays in the paint, X2 guards two players",
-  "duration": 5.4,
+  "duration": 5.0,
   "marks": {
    "start": 0.0,
    "ballscreen": 0.94,
@@ -230,7 +230,7 @@
    "contact2": 1.82,
    "roll": 1.4,
    "stuck": 2.9,
-   "end": 5.4
+   "end": 5.0
   }
  },
  "e2al3-m-rollstop": {
@@ -282,7 +282,7 @@
  },
  "e2al3-m-static": {
   "title": "E2AL-003 ch7 mistake: everybody else stands still, the help is free",
-  "duration": 5.2,
+  "duration": 5.0,
   "marks": {
    "start": 0.0,
    "ballscreen": 0.94,
@@ -291,7 +291,7 @@
    "attack": 1.02,
    "roll": 1.4,
    "free": 2.6,
-   "end": 5.2
+   "end": 5.0
   }
  },
  "e2al3-g1": {
