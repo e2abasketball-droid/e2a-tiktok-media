@@ -17,6 +17,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(D), '..', 'tools'))
 import v3map as _v3  # noqa: E402
 T = os.path.dirname(os.path.dirname(os.path.dirname(D)))
 sys.path.insert(0, os.path.join(T, 'learn', 'lib'))
+from fullcourt import fc_cam  # noqa: E402
 from fcedit import (Edit, GOLD, WHITE, RED, r3, norm, key, push, markers, ring, route, line, dash, space, ftext, cov, pin, deny,
                     lane, trap_area, CAMS, cam_of, job_pins)  # noqa: E402
 
@@ -28,6 +29,7 @@ CHAPTERS = ['Understanding the press', 'Individual responsibilities', 'Forcing t
             'Trapping areas', 'Rotations', 'When the press is broken', 'Common mistakes', 'When to use it',
             'Game possessions and summary']
 C = CAMS
+PRICE_CAM = fc_cam((-7.6, 7.6, -0.3, 21.0), safe=(0.36, 0.03, 0.12, 0.09), fov=42)  # V4 09-price follow camera (frontcourt, left panel clear; wider lens, fog > 38 m)
 OFF, DEF = ['O1', 'O2', 'O3', 'O4', 'O5'], ['X1', 'X2', 'X3', 'X4', 'X5']
 
 
@@ -144,7 +146,7 @@ def build(words, voice, music=None):
          std('deny-bad', a, b, color=GOLD) + [ring('X2', W(11, 'wing'), b, RED, 1.0), space(1.0, 22.2, W(11, 'middle') - 0.1, b, 1.5, 1.2, color=RED)],
          [pin('X2', 'PLAYS BEHIND', W(11, 'wing'), W(11, 'receiver') - 0.1, 'red'), pin('O3', 'CATCH IN THE MIDDLE', W(11, 'middle'), b, 'red')])
     item('badge', S(11), b, text='INCORRECT', tone='red')
-    item('caption', S(11), b, text='CATCH IN THE MIDDLE', sub='the press is in trouble: sprint back below the ball', tone='red')
+    item('caption', S(11), b, text='CATCH IN THE MIDDLE', sub='the press is in trouble: sprint back below the ball', tone='red', subWhite=True)  # V4 S-CONTRAST
     a, b = b, ch_at(13)
     cut['ch4'] = b
     clip('03-why', a, b, 'trap1', [(a, 1.6), (b, 3.4)], [key(a, C['FULL']), key(b, C['FULL'])],
@@ -219,12 +221,15 @@ def build(words, voice, music=None):
         g_pass = S(k) + 0.9
         g_fz = r3(b - 1.6)                                       # freeze on the settled rotation, annotated
         pf = min(p1, DUR[play] - 0.05)
-        clip(f'06-s{i + 1}', a, b, play, [(a, p0), (g_pass, m[m0]), (g_fz, pf), (b, pf + 0.0001)], [key(a, C[cm]), key(b, push(C[cm], 0.97), 'linear')],
+        cams = [key(a, C[cm]), key(b, push(C[cm], 0.97), 'linear')]
+        if k == 21:      # V4 (audit V-BALLFRAME): open on the corner trap (ball + inbounder in shot), follow the lob up the line
+            cams = [key(a, C['BACK']), key(g_pass + 0.25, C['BACK']), key(g_pass + 2.0, C[cm]), key(b, push(C[cm], 0.97), 'linear')]
+        clip(f'06-s{i + 1}', a, b, play, [(a, p0), (g_pass, m[m0]), (g_fz, pf), (b, pf + 0.0001)], cams,
              std(play, a, b) + [ring(x, g_fz - 1.2, b, GOLD, 0.95) for x in DEF],
-             job_pins(state, side if state == 'BACK' else 1, g_fz - 1.2, b) + [{'type': 'freeze', 'label': f'SITUATION {i + 1}', 'from': g_fz, 'to': b}])
+             job_pins(state, side if state == 'BACK' else 1, g_fz - 1.2, b) + [{'type': 'freeze', 'label': f'SITUATION {i + 1}', 'tone': 'navy', 'labelTop': 128, 'from': g_fz, 'to': b}])  # V4 S-CONTRAST
         item('badge', a + 0.05, b, text=f'SITUATION {i + 1} / 5')
         if k == 21:      # V3 (audit 005-03): the second trap needs conditions; otherwise contain and drop back
-            item('caption', S(k), W(21, 'If') - 0.1, text=head.upper(), sub='second trap only with the angle and the middle covered')
+            item('caption', S(k), W(21, 'If') - 0.1, text=head.upper(), sub='second trap: angle + middle covered')  # V4 S-READ (was 9 words)
             item('caption', W(21, 'If'), b, text='NO ANGLE? CONTAIN', sub='D four contains · the press drops back', tone='white')
         else:
             item('caption', S(k), b, text=head.upper(), sub='ball · middle · nearest pass · basket · recovery')
@@ -237,7 +242,7 @@ def build(words, voice, music=None):
     clip('07-beat', a, b, 'broken-good', [(a, 1.2), (W(25, 'past'), mb['beat_c']), (b, mb['attack'] + 0.8)], [key(a, C['FULL']), key(b, C['FULL'])],
          std('broken-good', a, b) + [line([(-7.5, 14.0), (7.5, 14.0)], W(25, 'over') - 0.3, b, RED)])
     item('caption', W(25, 'If'), W(25, 'Once') - 0.1, text='STOPPED OR GOING BACK?', sub='keep pressing', tone='white')
-    item('caption', W(25, 'Once'), b, text='PAST THE TRAP AND MOVING FORWARD', sub='the press is over', tone='red')
+    item('caption', W(25, 'Once'), b, text='PAST THE TRAP AND MOVING FORWARD', sub='the press is over', tone='red', subWhite=True)  # V4 S-CONTRAST
     a, b = b, r3(S(27) - 0.15)
     clip('07-back', a, b, 'broken-good', [(a, mb['attack'] + 0.8), (b, mb['kick'])], [key(a, C['FULL']), key(b, C['FRONT_L'])],
          std('broken-good', a, b) + [{'type': 'glow', 'hoop': True, 'at': [0.0, 1.575], 'r': 2.2, 'color': GOLD, 'from': W(26, 'Basket') - 0.2, 'to': b}])
@@ -268,8 +273,8 @@ def build(words, voice, music=None):
         (33, 'split-bad', 4.9, 'A GAP IN THE TRAP', 'trap1', 3.2, 'KNEE TO KNEE', ['X1', 'X2'], 'CORNER'),
         (34, 'emptymid-bad', 5.4, 'AN EMPTY MIDDLE', 'trap1', 4.0, 'SOMEONE ALWAYS OWNS IT', ['X3'], 'BACK'),
         (35, 'gamble-bad', 6.8, 'GAMBLING FOR STEALS', 'pos1', 4.8, 'ONLY WHAT YOU CAN REACH', ['X4'], 'BACK'),
-        (36, 'safety-bad', 8.9, 'A SAFETY TOO HIGH', 'long', 6.4, 'DEEPER THAN THE DEEPEST ATTACKER', ['X5'], 'FULL'),
-        (37, 'silent-bad', 7.6, 'SILENT ROTATIONS', 'skip', 6.2, 'CALL THE TRAP, THE BALL, THE ROTATION', ['X1', 'X4'], 'BACK'),
+        (36, 'safety-bad', 8.0, 'A SAFETY TOO HIGH', 'long', 6.4, 'DEEPER THAN THE DEEPEST ATTACKER', ['X5'], 'FULL'),
+        (37, 'silent-bad', 7.45, 'SILENT ROTATIONS', 'skip', 6.2, 'CALL THE TRAP, THE BALL, THE ROTATION', ['X1', 'X4'], 'BACK'),
         (38, 'broken-bad', 9.3, 'PRESSING A BROKEN PRESS', 'broken-good', 7.6, 'SPRINT BACK', ['X1', 'X2'], 'FULL'),
         (39, 'foul-bad', 4.4, 'UNNECESSARY FOULS', 'trap1', 3.6, 'MOVE YOUR FEET, NO REACHING', ['X1'], 'CORNER')]
     XB = {  # extra floor graphics on the incorrect clip
@@ -313,7 +318,14 @@ def build(words, voice, music=None):
         {'text': 'Raise the tempo', 'at': r3(W(40, 'raise'))}, {'text': 'Break a rhythm', 'at': r3(W(40, 'break'))}, {'text': 'Come back', 'at': r3(W(40, 'come'))}])
     a, b = b, ch_at(42)
     cut['ch10'] = b
-    clip('09-price', a, b, 'broken-good', [(a, 1.6), (b, 1.6 + (b - a) * 0.6)], [key(a, C['BACK_L']), key(b, C['BACK_L'])], std('broken-good', a, b))
+    # V4 (audit E2AL-005-V-OUTLET-OFFSCREEN): the consequence of the broken press happened off screen (fixed BACK_L on the
+    # empty backcourt). Hold BACK_L until the ball passes y ~ 20 (the lob O1 -> O3 up the line), then pan in 1.0 s
+    # (inOut) to the frontcourt rig, still clear of the left panel, and follow the play to the end of the shot
+    mbg = M['broken-good']
+    pt20 = mbg['beat'] + (25.3 - 20.0) / (25.3 - 17.0) * (mbg['beat_c'] - mbg['beat'])   # ball at y = 20 inside the lob
+    e20 = r3(a + (pt20 - 1.6) / 0.6)
+    clip('09-price', a, b, 'broken-good', [(a, 1.6), (b, 1.6 + (b - a) * 0.6)],
+         [key(a, C['BACK_L']), key(e20, C['BACK_L']), key(e20 + 1.0, PRICE_CAM), key(b, PRICE_CAM)], std('broken-good', a, b))
     item('point', S(41) - 0.1, b + 0.1, side='left', heading='The price', items=[
         {'text': 'Physically demanding', 'at': r3(W(41, 'demanding'))}, {'text': 'Risk of easy baskets', 'at': r3(W(41, 'easy')), 'tone': 'red'},
         {'text': 'Risk of fouls', 'at': r3(W(41, 'fouls')), 'tone': 'red'}, {'text': 'Quick passing through the middle', 'at': r3(W(41, 'quick')), 'tone': 'red'},
