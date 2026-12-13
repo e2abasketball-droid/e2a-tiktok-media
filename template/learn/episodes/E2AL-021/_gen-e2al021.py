@@ -308,7 +308,7 @@ def build(words, voice, music=None):
     t0, t1 = cut['ch5'], r3(S(19) - 0.2)
     clip('05-screen', t0, t1, 'base', [(t0, 1.0), (S(18), 1.3), (W(18, 'sinks') + 0.3, 2.3), (W(18, 'Then') - 0.1, 2.35), (W(18, 'back') + 0.1, st - 0.02),
                                        (t1, st + 0.05)],
-         [key(t0, CAM_WEAK), key(S(18), CAM_SCREEN), key(t1, CAM_SCREEN)],
+         [key(t0, CAM_LOW), key(S(18) - 0.1, CAM_LOW), key(S(18) + 1.1, CAM_SCREEN), key(t1, CAM_SCREEN)],   # V2 (C-021-3): drive + shooter in frame during 'THE KEY: TIMING'
          markers(t0, t1) + [ring('X2', W(18, 'helper') - 0.15, t1, RED, 1.0, True), route('X2', 1.5, 2.4, W(18, 'helper') - 0.1, t1, RED),
                             route('O4', 1.6, st, W(18, 'Then') - 0.2, t1, GOLD), scr('base', W(18, 'sets') - 0.05, t1),
                             ghost('X2', [(-1.25, 3.85), (-4.5, 2.3), (-6.6, 1.3)], W(18, 'corner') - 0.2, t1, RED)],
@@ -340,7 +340,7 @@ def build(words, voice, music=None):
     t0, t1 = cut['ch6'], r3(S(23) - 0.2)
     clip('06-fade', t0, t1, 'base', [(t0, 1.2), (W(22, 'waits'), 1.7), (W(22, 'helps') + 0.2, 2.45), (W(22, 'set') + 0.1, fd + 0.05), (W(22, 'fades'), fd + 0.15),
                                      (W(22, 'corner') + 0.3, fe - 0.15), (t1, fe)],
-         [key(t0, CAM_WEAK), key(t1, CAM_WEAK)],
+         [key(t0, CAM_LOW), key(t1, CAM_LOW)],   # V2 (C-021-3): the baseline drive and the fading shooter in one frame
          markers(t0, t1) + [ring('O2', W(22, 'waits') - 0.1, W(22, 'fades'), GOLD, 1.0), ring('X2', W(22, 'defender') - 0.1, W(22, 'When'), RED, 1.0),
                             scr('base', W(22, 'screen') - 0.1, t1), route('O2', fd, fe, W(22, 'fades') - 0.15, t1, GOLD)],
          [pin('O2', 'WAITS', W(22, 'waits') - 0.1, W(22, 'When') - 0.1, 'white'), pin('O2', 'FADES BEHIND THE SCREEN', W(22, 'fades') - 0.1, t1, 'gold')], maxv=0.9)
@@ -520,6 +520,25 @@ def build(words, voice, music=None):
     item('bug', g1, cut['outro'])
     item('progress', g1, cut['outro'], marks=[r3(c) for c in chs[1:]], end=r3(cut['outro']))
 
+    # SYS-7 (13 Dec 2026, owner QA): reading time. A caption needs words / 3.3 + 0.6 s; a short one keeps its 'from' (voice
+    # anchor) and is held longer, up to the next caption. Whatever still cannot be read is reported (shorten the text).
+    caps = sorted([o for o in learn if o['type'] == 'caption'], key=lambda o: o['from'])
+    for c, nx in zip(caps, caps[1:] + [None]):
+        need = len((c['text'] + ' ' + c.get('sub', '')).split()) / 3.3 + 0.6
+        if c['to'] - c['from'] < need - 1e-3:
+            c['to'] = r3(min(c['from'] + need, nx['from'] if nx else c['from'] + need))
+            if c['to'] - c['from'] < need - 0.05:
+                print(f"SYS-7 short caption {c['from']:.2f} {c['to'] - c['from']:.2f}s < {need:.2f}s: {c['text']}", file=sys.stderr)
+
+    pts = sorted([o for o in learn if o['type'] == 'point'], key=lambda o: o['from'])
+    for c, nx in zip(pts, pts[1:] + [None]):
+        need = max(it['at'] + len(it['text'].split()) / 3.3 + 0.6 for it in c['items'])
+        if c['to'] < need - 1e-3:
+            nxc = min([o['from'] + 0.2 for o in learn if o['type'] in ('chapter', 'diagram', 'summary', 'outro') and o['from'] > c['from']] or [need])
+            c['to'] = r3(max(c['to'], min(need, nx['from'] if nx else need, nxc)))
+            if c['to'] < need - 0.05:
+                print(f"SYS-7 short point panel {c['from']:.2f} '{c['heading']}': last item {c['to'] - max(i['at'] for i in c['items']):.2f}s", file=sys.stderr)
+
     shots.sort(key=lambda sh: sh['at'])
     ep = {'id': 'e2al-021-hammer-action', 'title': 'E2A LEARN 021 - The Hammer Action', 'fps': 30, 'voice': voice,
           'tail': r3(END - words[-1]['end']), 'autoSfx': False, 'pinV2': True, 'env': 'cinema', 'athleteRenderer': 'v33',
@@ -542,6 +561,14 @@ if __name__ == '__main__':
     ap.add_argument('--meta')
     a = ap.parse_args()
     props, meta = build(json.load(open(a.words)), a.voice, a.music)
+    # SYS-3 (13 Dec 2026): a caption never covers the ball or the ball carrier (bottom strip -> top, else fail)
+    sys.path.insert(0, os.path.join(T, 'learn', 'tools'))
+    from caption_cover import place_captions  # noqa: E402
+    left = place_captions(props)
+    assert not left, ('SYS-3: captions cover the action at the bottom and at the top: reframe', left)
+    tops = [round(c['from'], 2) for c in props['learn'] if c.get('pos') == 'top']
+    if tops:
+        print('SYS-3 captions moved to the top at', tops, file=sys.stderr)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     json.dump(props, open(a.out, 'w'))
     if a.meta:

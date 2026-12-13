@@ -4,7 +4,7 @@
 set -e
 HS=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell
 P=learn/episodes/E2AL-021/e2al021.props.json
-W=${W:-/tmp/e2al21/chunks}; CH=${CH:-450}
+W=${W:-/tmp/e2al21v2/chunks}; CH=${CH:-450}
 mkdir -p $W
 N=$(python3 -c "import json,math;m=json.load(open('learn/episodes/E2AL-021/e2al021.meta.json'));print(math.ceil(m['duration']*30))")
 for ((a=0; a<N; a+=CH)); do

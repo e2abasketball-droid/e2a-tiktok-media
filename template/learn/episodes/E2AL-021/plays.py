@@ -112,7 +112,7 @@ def rebound(p, x, at, delay=0.6):
     return p.rebound(x, r3(max(p.tb + delay, e + 0.1)))
 
 
-def hammer_pass(p, t, arc=2.7, fl=0.95):
+def hammer_pass(p, t, arc=3.2, fl=0.95):
     c = p.pass_('O1', 'O2', t, style='overhead', arc=arc, fl=fl, mark='hammer')
     return c
 
@@ -174,7 +174,7 @@ def switch(pid='e2al21-switch', title='E2AL-021 the defense switches the back sc
     bump = toward(p.m['X2'].pos, p.m['O4'].pos, 0.05)
     p.move('X2', 2.85, [bump], 'adjust', tag='takes the screener')
     if force:
-        c = p.steal('O1', 'X4', r3(end + 0.5), style='overhead', arc=2.7, fl=1.0, mark='hammer')
+        c = p.steal('O1', 'X4', r3(end + 0.5), style='overhead', arc=3.2, fl=1.0, mark='hammer')
         p.move('O4', ts + 0.85, [(-1.55, 2.75)], 'jog', tag='seals')
         p.move('X2', 3.3, [(-1.2, 3.45)], 'shuffle', tag='on his back')
         return reg(p, end=c + 1.4)
@@ -182,7 +182,7 @@ def switch(pid='e2al21-switch', title='E2AL-021 the defense switches the back sc
     sd = p.move('O4', ts + 0.85, [(-1.5, 2.75), (-0.85, 2.25)], 'run', tag='seals and dives')
     p.move('X2', 3.3, [(-1.2, 3.5), (-0.95, 3.25)], 'shuffle', tag='on his back: trails')
     p.mark('seal', ts + 0.85)
-    c = p.pass_('O1', 'O4', r3(max(end + 0.3, sd - 0.3)), style='bounce', mark='drop')
+    c = p.pass_('O1', 'O4', r3(max(end + 0.3, sd - 0.7)), style='bounce', mark='drop')
     p.layup('O4', c, finish=(-0.7, 1.4))
     p.claim(type='open', player='O4', at='gather', min=0.9, says='switch: the screener seals, layup')
     return reg(p)
@@ -265,7 +265,7 @@ def m_short():
     p.mark('fade_end', e)
     p.move('X2', 2.85, [toward(p.m['X2'].pos, p.m['O4'].pos, 0.05)], 'adjust', tag='turns')
     p.move('X4', 3.0, [(-4.0, 2.7)], 'shuffle', tag='guards two: O4 and O2')
-    c = p.pass_('O1', 'O2', r3(end + 0.5), style='overhead', arc=2.7, fl=0.85, mark='hammer')
+    c = p.pass_('O1', 'O2', r3(end + 0.5), style='overhead', arc=3.2, fl=0.85, mark='hammer')
     p.act('X4', {'type': 'contest', 'face': 'O2', 'from': r3(c + 0.1), 'to': r3(c + 1.2)})
     p.miss('O2', r3(c + 0.45), three=False, hit=0.2)
     p.mark('screen_set', ts)
@@ -298,7 +298,7 @@ def m_telegraph():
     fade(p, 2.7)
     p.move('X2', 2.3, [(-2.25, 4.45), (-4.0, 3.3), (-5.0, 1.8)], 'run', tag='reads the eyes: over the screen early, into the lane')
     p.call(2.35, 'X2', 'HE\'S LOOKING!')
-    c = p.steal('O1', 'X2', r3(end + 0.25), style='overhead', arc=2.5, fl=0.8, mark='hammer')
+    c = p.steal('O1', 'X2', r3(end + 0.25), style='overhead', arc=3.0, fl=0.8, mark='hammer')
     p.mark('screen_set', ts)
     return reg(p, end=c + 1.4)
 
