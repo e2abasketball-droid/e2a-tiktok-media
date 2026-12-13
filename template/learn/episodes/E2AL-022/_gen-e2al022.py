@@ -61,7 +61,7 @@ CAM_RP = cam(RIGHT, pitch=38, yaw=8, safe=(0.38, 0.04, 0.13, 0.12))
 CLOSE = (0.9, 6.4, 1.2, 7.4)                                  # the pindown screen itself
 CAM_C = cam(CLOSE, pitch=32, yaw=14, safe=(0.06, 0.06, 0.14, 0.12))
 CAM_CP = cam(CLOSE, pitch=32, yaw=14, safe=(0.38, 0.05, 0.14, 0.12))
-BASE = (-4.8, 4.8, -0.1, 6.2)                                 # baseline screen
+BASE = (-4.8, 4.8, -0.1, 7.6)                                 # baseline screen (V2, SYS-9: up to 7.6 so the top O1 stays in frame)
 CAM_B = cam(BASE, pitch=40, yaw=0, safe=(0.05, 0.05, 0.13, 0.12))
 CAM_BP = cam(BASE, pitch=40, yaw=0, safe=(0.38, 0.04, 0.13, 0.12))
 TOPL = (-0.4, 7.0, 0.4, 9.2)                                  # top-lock / back screen side
@@ -495,6 +495,24 @@ def build(words, voice, music=None):
     item('bug', gS + 0.4, cut['outro'])
     item('progress', gS, cut['outro'], marks=[r3(c) for c in chs[1:]], end=r3(cut['outro']))
 
+    # SYS-7 (13 Dec 2026, owner QA; same rule as E2AL-017 V2): reading time. A caption needs words / 3.3 + 0.6 s; a short
+    # one keeps its 'from' (voice anchor) and is held longer, up to the next caption. Whatever still cannot be read is reported.
+    caps = sorted([o for o in learn if o['type'] == 'caption'], key=lambda o: o['from'])
+    for c, nx in zip(caps, caps[1:] + [None]):
+        need = len((c['text'] + ' ' + c.get('sub', '')).split()) / 3.3 + 0.6
+        if c['to'] - c['from'] < need - 1e-3:
+            c['to'] = r3(min(c['from'] + need, nx['from'] if nx else c['from'] + need))
+            if c['to'] - c['from'] < need - 0.05:
+                print(f"SYS-7 short caption {c['from']:.2f} {c['to'] - c['from']:.2f}s < {need:.2f}s: {c['text']}", file=sys.stderr)
+    pts = sorted([o for o in learn if o['type'] == 'point'], key=lambda o: o['from'])
+    for c, nx in zip(pts, pts[1:] + [None]):
+        need = max(it['at'] + len(it['text'].split()) / 3.3 + 0.6 for it in c['items'])
+        if c['to'] < need - 1e-3:
+            nxc = min([o['from'] + 0.2 for o in learn if o['type'] in ('chapter', 'diagram', 'summary', 'outro') and o['from'] > c['from']] or [need])
+            c['to'] = r3(max(c['to'], min(need, nx['from'] if nx else need, nxc)))
+            if c['to'] < need - 0.05:
+                print(f"SYS-7 short point panel {c['from']:.2f} '{c['heading']}': last item {c['to'] - max(i['at'] for i in c['items']):.2f}s", file=sys.stderr)
+
     shots.sort(key=lambda sh: sh['at'])
     ep = {'id': 'e2al-022-defending-off-ball-screens', 'title': 'E2A LEARN 022 - Defending Off-Ball Screens', 'fps': 30, 'voice': voice,
           'tail': r3(END - words[-1]['end']), 'autoSfx': False, 'pinV2': True, 'env': 'cinema', 'athleteRenderer': 'v33',
@@ -518,6 +536,14 @@ if __name__ == '__main__':
     a = ap.parse_args()
     props, meta = build(json.load(open(a.words)), a.voice, a.music)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
+    # SYS-3 (13 Dec 2026): a caption never covers the ball or the ball carrier (bottom strip -> top, else fail)
+    sys.path.insert(0, os.path.join(T, 'learn', 'tools'))
+    from caption_cover import place_captions  # noqa: E402
+    left = place_captions(props)
+    assert not left, ('SYS-3: captions cover the action at the bottom and at the top: reframe', left)
+    tops = [round(c['from'], 2) for c in props['learn'] if c.get('pos') == 'top']
+    if tops:
+        print('SYS-3 captions moved to the top at', tops, file=sys.stderr)
     json.dump(props, open(a.out, 'w'))
     if a.meta:
         json.dump(meta, open(a.meta, 'w'), indent=1)

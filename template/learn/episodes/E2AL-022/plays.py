@@ -3,7 +3,7 @@
 
 Built with the reusable off-ball screen defense kit learn/lib/screenkit.py (route(): defenders as physical bodies that run
 a schedule of targets AROUND screeners and bodies, slowed by the screen, never through it) on offball / spacing / mankit /
-playkit. Coach frame: sx metres to the right of the basket line seen from half court, y metres from the baseline,
+playkit. Coach frame: sx meters to the right of the basket line seen from half court, y meters from the baseline,
 rim (0, 1.575).
 
 THE PINDOWN (chapters 2-5, 7-9, mistakes). One geometry for every pindown play, so the viewer always sees the same
