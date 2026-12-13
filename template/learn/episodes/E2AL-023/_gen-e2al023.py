@@ -59,6 +59,7 @@ CAM_LEFT = cam(LEFT, pitch=40, yaw=-10, safe=(0.05, 0.05, 0.13, 0.12))
 CAM_LEFT_P = cam(LEFT, pitch=40, yaw=-10, safe=(0.05, 0.36, 0.13, 0.12))
 BASE = (-7.3, 7.3, 0.0, 5.6)                                 # the baseline: runner, screen, corners
 CAM_BASE = cam(BASE, pitch=44, yaw=0, safe=(0.05, 0.05, 0.14, 0.12))
+CAM_BASE_OUT = cam((-7.3, 7.3, 0.0, 9.4), pitch=44, yaw=0, safe=(0.05, 0.05, 0.14, 0.12))   # V2 (SYS-9): the outlet O1 at the top stays in frame
 RIGHT = (-1.5, 7.3, 0.3, 9.4)
 CAM_RIGHT = cam(RIGHT, pitch=40, yaw=10, safe=(0.05, 0.05, 0.13, 0.12))
 POST = (-5.6, 3.2, 0.2, 7.2)                                 # high post + short corner
@@ -286,7 +287,7 @@ def build(words, voice, music=None):
                             space(4.6, 7.0, W(9, 'wings') - 0.1, t1, 1.0), space(-4.6, 7.0, W(9, 'wings') - 0.1, t1, 1.0)],
          [pin('X1', 'SPLIT THE POINT', gS, t1, 'white')])
     item('caption', S(8), gS - 0.2, text='TRADITIONAL 2-3 ZONE', sub='two up · three down')
-    item('caption', W(9, 'wings') - 0.2, t1, text='VS ONE GUARD: OPEN GAPS ON THE WINGS', tone='red')
+    item('caption', W(9, 'wings') - 0.2, t1, text='OPEN GAPS ON THE WINGS', tone='red')   # V2 SYS-7: shorter (2.4 s on screen)
     t0, t1 = r3(S(10) - 0.2), r3(S(11) - 0.2)
     clip('03-mu', t0, t1, 'base', [(t0, 0.0), (t1, 0.6)], [key(t0, CAM_HIGH), key(t1, CAM_HIGH)],
          markers(t0, t1) + [ring('X1', W(10, 'point') - 0.2, t1, GOLD, 1.0), ring('X2', W(10, 'each') - 0.1, t1, GOLD, 1.0), ring('X3', W(10, 'each') - 0.1, t1, GOLD, 1.0)] +
@@ -302,8 +303,8 @@ def build(words, voice, music=None):
     clip('03-c-mu', gU - 0.2, t1, 'id-mu', [(gU - 0.2, CUT0 - 0.1), (W(11, 'space') + 0.4, H + 0.6), (t1, H + 1.8)], [key(gU - 0.2, CAM_LEFT), key(t1, CAM_LEFT)],
          markers(gU - 0.2, t1) + [route('O1', CUT0, H + 1.4, gU - 0.2, t1, GOLD), ring('X1', gU, t1, GOLD, 1.0, True)] + areas(W(11, 'space') - 0.2, t1, ('X1', 'X4')) +
          calls('id-mu', skip=('SWITCH!',)), maxv=1.0)
-    item('caption', t0 + 0.1, gM - 0.25, text='ZONE: GUARDS SPACE', sub='nobody follows the cutter')
-    item('caption', gM - 0.15, gU - 0.25, text='MAN-TO-MAN: GUARDS PLAYERS', sub='he follows all the way')
+    item('caption', t0 + 0.1, gM - 0.25, text='ZONE: GUARDS SPACE')   # V2 SYS-7: sub-line dropped (1.8 s on screen)
+    item('caption', gM - 0.15, gU - 0.25, text='MAN-TO-MAN: GUARDS PLAYERS', sub='he follows')   # V2 SYS-7
     item('caption', gU - 0.15, t1, text='MATCHUP: PLAYERS, INSIDE A SPACE', sub='he follows, then lets go', tone='gold')
 
     # =========================================================================================== CH4 RESPONSIBILITIES
@@ -342,7 +343,7 @@ def build(words, voice, music=None):
          markers(gN - 0.15, gFo - 0.15) + [route('O1', CUT0, H + 1.0, gN - 0.15, gFo - 0.15, GOLD), ring('X1', gN, gFo - 0.15, WHITE, 1.0)], maxv=1.1)
     clip('04-test-mu', gFo - 0.15, t1, 'id-mu', [(gFo - 0.15, CUT0 + 0.2), (W(16, 'go') + 0.3, H + 0.5), (t1, H + 1.6)], [key(gFo - 0.15, CAM_LEFT), key(t1, CAM_LEFT)],
          markers(gFo - 0.15, t1) + [route('O1', CUT0, H + 1.2, gFo - 0.15, t1, GOLD), ring('X1', gFo, t1, GOLD, 1.0, True)] + calls('id-mu', skip=('SWITCH!',)), maxv=1.0)
-    item('caption', S(16), gN - 0.2, text='FOLLOWS ALL THE WAY', sub='man-to-man')
+    item('caption', S(16), gN - 0.2, text='ALWAYS FOLLOWS', sub='man-to-man')   # V2 SYS-7: shorter (pairs with NEVER FOLLOWS)
     item('caption', gN - 0.1, gFo - 0.2, text='NEVER FOLLOWS', sub='a zone')
     item('caption', gFo - 0.1, t1, text='FOLLOWS, THEN LETS GO', sub='a matchup', tone='gold')
 
@@ -353,11 +354,11 @@ def build(words, voice, music=None):
          markers(t0, t1) + [space(*SPOTS[o], W(17, 'each') - 0.1 + 0.08 * i, t1, 0.85, GOLD) for i, o in enumerate(OFF)] +
          [ftext('4–5 M', 2.6, 8.55, W(17, 'four') - 0.1, S(18) - 0.1, 0.42, GOLD), ftext('4–5 M', -2.6, 8.55, W(17, 'four') - 0.1, S(18) - 0.1, 0.42, GOLD)] +
          covs(W(18, 'one') - 0.1, S(19) - 0.2) + [ring('X4', W(18, 'handoff') - 0.1, S(19) - 0.2, WHITE, 1.0, True)])
-    item('caption', S(17), S(18) - 0.2, text='SPACING FIRST', sub='4–5 metres apart')
+    item('caption', S(17), S(18) - 0.2, text='SPACING FIRST', sub='4–5 meters apart')
     item('caption', S(18), S(19) - 0.2, text='ONE DEFENDER CANNOT GUARD TWO', sub='every handoff is a long way')
     item('point', S(19) - 0.1, t1 + 0.2, side='left', heading='Fill the spots', items=[
         {'text': 'The top', 'at': r3(W(19, 'top') - 0.05)}, {'text': 'Both wings', 'at': r3(W(19, 'wings') - 0.05)},
-        {'text': 'The corner', 'at': r3(W(19, 'corner') - 0.05)}, {'text': 'One on the block', 'at': r3(W(19, 'block') - 0.1)}])
+        {'text': 'The corner', 'at': r3(W(19, 'corner') - 0.05)}, {'text': 'One on the block', 'at': r3(W(19, 'block') - 0.2)}])
 
     # =========================================================================================== CH6 CUTTERS
     card(6, 'Every cut forces a decision')
@@ -386,7 +387,7 @@ def build(words, voice, music=None):
     clip('07-screen', t0, t1, 'screen', [(t0, 0.3), (S(25), s['run'] - 0.2), (W(25, 'follows') + 0.2, s['run'] + 1.3), (gSc - 0.1, s['contact'] - 0.5),
                                          (gSc + 0.4, s['contact'] + 0.05), (W(26, 'leave') + 0.1, s['contact'] + 0.2), (S(27) - 0.2, s['contact'] + 0.4),
                                          (W(27, 'corner') + 0.2, s['corner_c'] + 0.05), (W(27, 'shot') + 0.3, s['shot'] + 0.2), (t1, DUR['screen'])],
-         [key(t0, CAM_MAIN), key(S(25) - 0.2, CAM_BASE), key(t1, CAM_BASE)],
+         [key(t0, CAM_MAIN), key(S(25) - 0.2, CAM_BASE_OUT), key(t1, CAM_BASE_OUT)],
          markers(t0, t1) + [route('O4', s['run'], s['corner'], S(25) - 0.1, t1, GOLD), route('X4', s['run'], s['contact'], W(25, 'follows') - 0.1, gSt, WHITE, True),
                             ring('O5', gSc - 0.2, gSt, GOLD, 1.0), ring('X5', W(26, 'next') - 0.1, t1, WHITE, 1.05, True)] + passes('screen', S(27), t1, GOLD) + calls('screen'),
          [pin('X4', 'FOLLOWS', W(25, 'follows') - 0.1, gSc - 0.1, 'white'), pin('O5', 'SCREENS THE FOLLOWER', gSc, W(26, 'next') - 0.1, 'gold'),
@@ -447,7 +448,7 @@ def build(words, voice, music=None):
                                          (S(39) - 0.2, hp['slide'] + 0.75), (W(39, 'open') + 0.1, hp['low'] - 0.05), (W(39, 'corner', 1) + 0.2, hp['low_c'] + 0.1),
                                          (W(39, 'finish') + 0.4, hp['gather']), (t1, DUR['hipost'])],
          [key(t0, CAM_POST_P), key(S(39) - 0.3, CAM_POST_P), key(t1, CAM_POST)],
-         markers(t0, t1) + [space(0.2, 5.35, W(36, 'soft') - 0.2, W(37, 'line') + 0.3, 1.1, GOLD), route('O5', hp['flash'], hp['hp_c'], S(37) - 0.1, t1, GOLD),
+         markers(t0, t1) + [space(0.2, 6.05, W(36, 'soft') - 0.2, W(37, 'line') + 0.3, 1.1, GOLD), route('O5', hp['flash'], hp['hp_c'], S(37) - 0.1, t1, GOLD),
                             ring('X4', gSl - 0.15, t1, RED, 1.0), space(-4.35, 0.95, W(39, 'short') - 0.2, W(39, 'corner', 1) + 0.4, 0.9, GOLD)] +
          passes('hipost', t0, t1, GOLD, hp['hp'] - 0.1) + calls('hipost'),
          [pin('O5', 'FACES THE RIM', W(37, 'facing') - 0.1, W(38, 'steps') - 0.1, 'gold'), pin('X5', 'STEPS UP', W(38, 'steps') - 0.1, gSl - 0.1, 'white'),
@@ -473,7 +474,7 @@ def build(words, voice, music=None):
     MI = [(43, 'Cut', 'm-static', ms['contested'] + 0.3, 'TREATING IT LIKE A STATIC ZONE', 'cut', c['cut'] - 0.4, 'CUT · MAKE THEM EXCHANGE', ['O2', 'O1'], CAM_MAIN),
           (44, 'Pass', 'm-stand', mt['back'] - 0.2, 'STANDING STILL AFTER PASSING', 'id-mu', CUT0 - 0.5, 'PASS · CUT · MAKE HIM DECIDE', ['O1'], CAM_LEFT),
           (45, 'Cut', 'm-purpose', mp['stuck'] + 0.2, 'CUTTING WITHOUT PURPOSE', 'overload', 0.4, 'CUT TO EMPTY SPACE · FILL BEHIND', ['O3'], CAM_MAIN),
-          (46, 'Keep', 'm-spacing', mg['stuck'] + 0.3, 'POOR SPACING', 'base', 0.2, 'KEEP 4–5 METRES APART', ['O3', 'O1'], CAM_HIGH),
+          (46, 'Keep', 'm-spacing', mg['stuck'] + 0.3, 'POOR SPACING', 'base', 0.2, 'KEEP 4–5 METERS APART', ['O3', 'O1'], CAM_HIGH),
           (47, 'Move', 'm-ignore', mi['stuck'] + 0.2, 'IGNORING DEFENSIVE EXCHANGES', 'cut', c['handoff'] + 0.6, 'MOVE THE BALL DURING THE EXCHANGE', ['O4'], CAM_MAIN)]
     for i, (k, cw, bad, kt, txt, good, pg, fix, rg, cm) in enumerate(MI):
         a = cut['ch12'] if i == 0 else r3(S(k) - 0.2)
@@ -520,6 +521,24 @@ def build(words, voice, music=None):
     item('bug', gI + 0.4, cut['outro'])
     item('progress', gI, cut['outro'], marks=[r3(c_) for c_ in chs[1:]], end=r3(cut['outro']))
 
+    # SYS-7 (13 Dec 2026, owner QA; same rule as E2AL-017 V2): reading time. A caption needs words / 3.3 + 0.6 s; a short one
+    # keeps its 'from' (voice anchor) and is held longer, up to the next caption. Whatever still cannot be read is reported.
+    caps = sorted([o for o in learn if o['type'] == 'caption'], key=lambda o: o['from'])
+    for c_, nx in zip(caps, caps[1:] + [None]):
+        need = len((c_['text'] + ' ' + c_.get('sub', '')).replace('·', ' ').split()) / 3.3 + 0.6
+        if c_['to'] - c_['from'] < need - 1e-3:
+            c_['to'] = r3(min(c_['from'] + need, nx['from'] if nx else c_['from'] + need))
+            if c_['to'] - c_['from'] < need - 0.05:
+                print(f"SYS-7 short caption {c_['from']:.2f} {c_['to'] - c_['from']:.2f}s < {need:.2f}s: {c_['text']}", file=sys.stderr)
+    pts = sorted([o for o in learn if o['type'] == 'point'], key=lambda o: o['from'])
+    for c_, nx in zip(pts, pts[1:] + [None]):
+        need = max(it['at'] + len(it['text'].replace('·', ' ').split()) / 3.3 + 0.6 for it in c_['items'])
+        if c_['to'] < need - 1e-3:
+            nxc = min([o['from'] + 0.2 for o in learn if o['type'] in ('chapter', 'card', 'diagram', 'summary', 'outro') and o['from'] > c_['from']] or [need])
+            c_['to'] = r3(max(c_['to'], min(need, nx['from'] if nx else need, nxc)))
+            if c_['to'] < need - 0.05:
+                print(f"SYS-7 short point panel {c_['from']:.2f} '{c_['heading']}': last item {c_['to'] - max(i['at'] for i in c_['items']):.2f}s", file=sys.stderr)
+
     shots.sort(key=lambda sh: sh['at'])
     ep = {'id': 'e2al-023-attack-matchup-zone', 'title': 'E2A LEARN 023 - How to Attack a Matchup Zone', 'fps': 30, 'voice': voice,
           'tail': r3(END - words[-1]['end']), 'autoSfx': False, 'pinV2': True, 'env': 'cinema', 'athleteRenderer': 'v33',
@@ -536,12 +555,20 @@ def build(words, voice, music=None):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('--words', default=os.path.join(D, 'e2al023.fit.words.json'))
-    ap.add_argument('--voice', default='e2al023/voice.wav')
+    ap.add_argument('--voice', default='e2al023/mix.final.wav')
     ap.add_argument('--music')
     ap.add_argument('--out', required=True)
     ap.add_argument('--meta')
     a = ap.parse_args()
     props, meta = build(json.load(open(a.words)), a.voice, a.music)
+    # SYS-3 (13 Dec 2026): a caption never covers the ball or the ball carrier (bottom strip -> top, else fail)
+    sys.path.insert(0, os.path.join(T, 'learn', 'tools'))
+    from caption_cover import place_captions  # noqa: E402
+    left = place_captions(props)
+    assert not left, ('SYS-3: captions cover the action at the bottom and at the top: reframe', left)
+    tops = [round(c['from'], 2) for c in props['learn'] if c.get('pos') == 'top']
+    if tops:
+        print('SYS-3 captions moved to the top at', tops, file=sys.stderr)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     json.dump(props, open(a.out, 'w'))
     if a.meta:

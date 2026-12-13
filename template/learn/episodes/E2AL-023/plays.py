@@ -197,7 +197,7 @@ def screen():
     p.hold_to(0.6)
     c = p.pass_('O1', 'O2', 0.6, mark='entry')
     T = r3(c + 0.4)
-    spot = (1.9, 1.32)
+    spot = (2.75, 1.3)                                          # V2 (SYS-1, 3 s): screen set outside the lane line
     t5 = p.move('O5', T, [spot], 'adjust', tag='steps down to screen')
     end = p.move('O4', T + 0.3, [(-4.6, 0.6), (-1.5, 0.45), (1.4, 0.4), (3.6, 0.55), (5.3, 0.95), (6.85, 1.3)], 'cut', tag='runs the baseline, rubs off the screen')
     def trail(t):                                               # X4 follows the runner: on his hip, high side, a step behind
@@ -263,6 +263,7 @@ def overload():
     c1 = p.pass_('O2', 'O3', r3(e3 + 0.3), mark='corner')
     c2 = p.pass_('O3', 'O2', c1 + 1.0, mark='back')
     c3 = p.pass_('O2', 'O4', c2 + 1.0, style='overhead', arc=3.2, fl=1.15, mark='skip')
+    c3 = r3(p.marks['skip'] + 1.15)                             # V2 (SYS-2): the flight is capped (apex <= 3.2 m); the shot keeps V1 time
     p.shot('O4', r3(c3 + 0.4), three=True)
     p.claim(type='open', player='O4', at='shot', min=1.3, says='long closeout from the lane')
     return reg(p, end=p.tb + 2.0)
@@ -275,9 +276,11 @@ def hipost():
     p.hold_to(0.6)
     p.move('O4', 0.3, [(-4.35, 0.95)], 'jog', tag='to the short corner')
     c = p.pass_('O1', 'O3', 0.6, mark='entry')
-    f = p.move('O5', c - 0.2, [(1.6, 3.6), (0.2, 5.35)], 'cut', tag='flashes to the free-throw line')
+    # V2 (SYS-1, 3 s): the flash goes up the lane line and ends ON the free-throw line (y 6.05), not inside the lane
+    f = p.move('O5', c - 0.2, [(2.75, 3.7), (0.2, 6.05)], 'cut', tag='flashes to the free-throw line')
     p.mark('flash', c - 0.2)
     c2 = p.pass_('O3', 'O5', r3(max(c + 1.0, f - 0.55)), style='overhead', arc=2.9, fl=0.8, mark='hp')
+    c2 = r3(p.marks['hp'] + 0.8)                                # V2 (SYS-2): flight capped; the reads keep V1 times
     p.act('O5', {'type': 'face', 'face': 'rim', 'from': r3(c2 - 0.1), 'to': r3(c2 + 1.1)})
     p.force('X4', r3(c2 + 0.15), r3(c2 + 3.0), (-1.0, 2.25))
     p.call(c2 + 0.2, 'X4', 'RIM!')
@@ -321,7 +324,8 @@ def m_purpose():
     p.hold_to(0.6)
     c = p.pass_('O1', 'O2', 0.6, mark='entry')
     T = r3(c + 0.3)
-    e = p.move('O3', T, [(-3.2, 5.3), (-0.6, 3.6), (1.9, 2.95)], 'cut', tag='cuts into the crowd')
+    # V2 (SYS-1, 3 s): the purposeless cut ends next to the post, just outside the lane (the mistake is the crowd, not 3 s)
+    e = p.move('O3', T, [(-3.2, 5.3), (-0.6, 3.6), (2.75, 2.95)], 'cut', tag='cuts into the crowd')
     p.mark('crowd', e)
     p.handoff(r3(T + 1.6), 'O3', 'X3', 'X5', back_to=AREA['X3'])
     p.hold_to(e + 1.6)

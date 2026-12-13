@@ -6579,7 +6579,7 @@
    "from": "O1",
    "to": "O2",
    "t0": 0.8,
-   "t1": 1.62,
+   "t1": 1.582,
    "style": "overhead",
    "eyes": 0.35,
    "arc": 3.0
@@ -6587,7 +6587,7 @@
   {
    "type": "hold",
    "player": "O2",
-   "from": 1.62,
+   "from": 1.582,
    "to": 5.173
   },
   {
@@ -6629,12 +6629,12 @@
     "type": "catchReady",
     "face": "O1",
     "from": 0.5,
-    "to": 1.68
+    "to": 1.64
    },
    {
     "type": "face",
     "face": "rim",
-    "from": 1.68,
+    "from": 1.64,
     "to": 4.84
    },
    {
@@ -6774,7 +6774,7 @@
  "marks": {
   "start": 0.0,
   "entry": 0.8,
-  "entry_c": 1.62,
+  "entry_c": 1.582,
   "cut": 0.84,
   "release": 2.34,
   "end": 6.373
