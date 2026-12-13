@@ -64,13 +64,13 @@
   },
   {
    "play": "e2al12-rot",
-   "check": "pressure on the ball at 17.9s (O2)",
+   "check": "pressure on the ball at 17.4s (O2)",
    "pass": true,
    "info": "1.06 m"
   },
   {
    "play": "e2al12-rot",
-   "check": "someone at the rim at 17.9s",
+   "check": "someone at the rim at 17.4s",
    "pass": true,
    "info": "0.59 m"
   },
@@ -450,7 +450,7 @@
    "play": "e2al12-c6-deny",
    "check": "drop+0.3: X1 dropped between the ball and the high post",
    "pass": true,
-   "info": "1.02 m"
+   "info": "1.22 m"
   },
   {
    "play": "e2al12-c6-shot",

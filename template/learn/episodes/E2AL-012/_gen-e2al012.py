@@ -48,6 +48,9 @@ CAM_TOP = cam(COURT, pitch=16, fov=40, safe=(0.03, 0.03, 0.11, 0.07))
 CAM_TOP_PANEL = cam(COURT, pitch=16, fov=40, safe=(0.03, 0.34, 0.11, 0.07))
 CAM_CLOSE = cam((-4.6, 6.4, 0.2, 8.6), pitch=36, safe=(0.04, 0.04, 0.13, 0.15))
 CAM_CLOSE_L = cam((-6.4, 4.6, 0.2, 8.6), pitch=36, safe=(0.04, 0.04, 0.13, 0.15))
+CAM_OUTLET = cam((-7.3, 7.3, 1.0, 13.0), safe=(0.03, 0.03, 0.12, 0.12))   # 13 Dec C-012-3: rim -> half court, legend clear
+# 13 Dec C-012-3: rebound clips: target 0.3 m higher + 5 % wider, the high ball (shot arc / rim bounce) stays in frame
+CAM_CLOSE_SHOT = {**CAM_CLOSE, 'target': [CAM_CLOSE['target'][0], CAM_CLOSE['target'][1], round(CAM_CLOSE['target'][2] + 0.3, 3)], 'dist': round(CAM_CLOSE['dist'] * 1.05, 3)}
 CAM_INTRO_A = {**CAM_MAIN, 'yaw': -24, 'pitch': 46, 'dist': round(CAM_MAIN['dist'] * 0.92, 3)}
 key = lambda at, rig, ease='inOut': {'at': r3(at), 'rig': rig, 'ease': ease}
 
@@ -196,7 +199,8 @@ def build(words, voice, music=None):
             11: 'wrong, then right', 12: 'game speed, then slow motion'}
 
     def chapter(n, t0, until=None):
-        item('chapter', t0, until if until is not None else S(FIRST[n]) + 0.3, n=n, total=12, title=CHAPTERS[n - 1].upper(), sub=SUBS[n])
+        # 13 Dec S-READ: chapter 1 is on screen only ~1.7 s before the voice: title only (the sub made 8 words in 1.7 s)
+        item('chapter', t0, until if until is not None else S(FIRST[n]) + 0.3, n=n, total=12, title=CHAPTERS[n - 1].upper(), **({} if n == 1 else {'sub': SUBS[n]}))
 
     def still(sid, t0, t1, play, p, cm=None, ov=(), scr=(), drift=True):
         cm = cm or CAM_MAIN
@@ -565,14 +569,22 @@ def build(words, voice, music=None):
     t0 = cut['c9c']
     cut['c9o'] = c(40)
     t1 = cut['c9o']
-    add('09-crash', t0, 'c9-reb', RM(t0, t1, fit(t0, t1, mr['shot'] - 0.1, mr['reb'] + 0.4, rate=0.55)), [key(t0, CAM_CLOSE), key(t1, CAM_CLOSE)],
+    # (13 Dec, audit C-012-3) 3 % wider: the ball's shot arc no longer touches the top edge
+    add('09-crash', t0, 'c9-reb', RM(t0, t1, fit(t0, t1, mr['shot'] - 0.1, mr['reb'] + 0.4, rate=0.55)), [key(t0, CAM_CLOSE_SHOT), key(t1, CAM_CLOSE_SHOT)],
         markers(t0, t1) + [ring('X5', S(39) + 0.2, W(39, 'weakside') - 0.1, WHITE, 0.95), ring('X2', W(39, 'weakside') - 0.1, t1, GOLD, 1.0, True)],
         pins([('X5', 'IN THE CORNER', S(39) + 0.3, W(39, 'weakside') - 0.1, 'gold'), ('X2', 'CRASHES THE GLASS', W(39, 'crashes') - 0.1, t1, 'gold')]))
     item('badge', t0 + 0.05, t1, text='SLOW MOTION')
     t0 = cut['c9o']
     cut['ch10'] = chc(41)
     t1 = cut['ch10']
-    add('09-outlet', t0, 'c9-reb', RM(t0, t1, fit(t0, t1, mr['reb'] + 0.2, mr['end'], rate=1.0, lead=0.3)), [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
+    # (13 Dec 2026, audit E2AL-012-V-OUTLET-OFFSCREEN, same pattern as E2AL-002 C-002-3) the outlet is released on the
+    # word 'outlet' (was ~1.5 s before it) and the camera eases out from that word toward half court (0.9 s inOut), so the
+    # pass, the receiver X1 and his first dribbles stay in frame; the pins sit above the heads, clear of the legend
+    to_ = W(40, 'outlet') - 0.15                                   # release on the word
+    p0o = mr['reb'] - 0.63                                         # X2 lands with the rebound (overlaps the crash shot)
+    pts_o = [(t0, p0o), (t0 + 0.3, p0o), (to_, mr['p_outlet'])] + play_at(to_, mr['p_outlet'], mr['end'], 1.0)[1:]
+    pts_o = [(g, min(p, mr['p_outlet'] + (t1 - 0.15 - to_))) for g, p in pts_o if g <= t1 - 0.1] + [(t1 - 0.15, mr['p_outlet'] + (t1 - 0.15 - to_))]
+    add('09-outlet', t0, 'c9-reb', RM(t0, t1, pts_o), [key(t0, CAM_MAIN), key(to_, CAM_MAIN), key(to_ + 0.9, CAM_OUTLET)],
         markers(t0, t1) + passes('c9-reb', mr['reb'], 99, t0, t1),
         pins([('X2', 'SECURE IT', W(40, 'Secure') - 0.1, W(40, 'outlet') - 0.1, 'gold'), ('X1', 'OUTLET · RUN', W(40, 'outlet') - 0.1, t1, 'gold')]))
     item('caption', S(40), W(40, 'Secure') - 0.1, text='THE POSSESSION ENDS WHEN WE HAVE THE BALL')
@@ -607,7 +619,7 @@ def build(words, voice, music=None):
                {'label': 'Defensive glass', 'at': r3(W(43, 'glass') - 0.1), 'cells': ['Gives it up', 'Stronger']},
                {'label': 'Use the 3-2', 'at': r3(W(44, 'Use') - 0.1), 'cells': ['Shooters · pressure the wings · hard rotators · change the rhythm', '']},
                {'label': 'Use the 2-3', 'at': r3(W(45, 'Use') - 0.1), 'cells': ['', 'Size · when rebounding decides the game']}], hi=[0])
-    item('caption', tn, t1 + 0.1, text='NEITHER IS BETTER', sub='choose for the opponent and your players')
+    item('caption', tn, t1 + 0.1, text='NEITHER IS BETTER')   # 13 Dec S-READ: the unspoken sub (7 words in 1.5 s) removed
 
     # ========================================================================================= CH11 COMMON MISTAKES
     t0 = cut['ch11']
@@ -637,6 +649,8 @@ def build(words, voice, music=None):
         add(f'11-m{i + 1:02d}-bad', a, pb, RM(a, split, fit(a, split, b0, b1, lead=0.1)), [key(a, cm), key(split, cm)],
             markers(a, split) + passes(pb, b0 - 0.1, 99, a, split) + ([ring(rb, a + 0.4, split, RED, 0.9)] if rb else []))
         cmg = CAM_MAIN if pg in ('m-static', 'rot', 'c8-fast') else CAM_CLOSE
+        if pg == 'c9-reb':
+            cmg = CAM_CLOSE_SHOT                             # 13 Dec C-012-3: the shot arc clears the top edge
         add(f'11-m{i + 1:02d}-good', split, pg, RM(split, b, fit(split, b, g0, g1, lead=0.1)), [key(split, cmg), key(b, cmg)],
             markers(split, b) + passes(pg, g0 - 0.1, 99, split, b) + ([ring(rg, split + 0.3, b, GOLD, 1.0, True)] if rg else [])
             + ([prev(DEF, g0 + 0.25, g1, split + 0.9, b)] if pg == 'rot' else []))
@@ -679,7 +693,7 @@ def build(words, voice, music=None):
     cut['g3g'] = r3(WE(59, 'scores') + 0.5)
     replay('12-g3-replay', 'g3-bad', cut['g3r'], cut['g3g'], mg3b['p_corner'] - 0.3, mg3b['layup_in'] + 0.2, 'POSSESSION 3',
            ov=[ring('X4', W(59, 'X4'), cut['g3g'], RED, 0.9)], pn=pins([('X4', 'LATE', W(59, 'X4'), cut['g3g'], 'red')]))
-    item('caption', S(59), cut['g3g'] + 0.1, text='OVERLOAD · X4 IS LATE', sub='the short corner scores', tone='red')
+    item('caption', S(59), cut['g3g'] + 0.1, text='OVERLOAD · X4 IS LATE', sub='the short corner scores', tone='red', subTone='white')  # 13 Dec S-CONTRAST
     cut['g3c'] = r3(W(59, 'Corrected') - 0.3)
     live('12-g3-good-live', 'g3-good', cut['g3g'], cut['g3c'], 'CORRECTED')
     cut['summary'] = chc(60)

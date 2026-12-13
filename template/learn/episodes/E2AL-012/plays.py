@@ -60,6 +60,21 @@ def outlet(p, reb, to, catch, lane=-1):
     return c
 
 
+# (13 Dec 2026, audit E2AL-012-S-HIGHPASS / SYS-2) half-court skip / kick-out passes: flight capped at 0.98 s and drawn as
+# a real gravity parabola (ballistic): apex = chord + g*T^2/8 ~ 2.9 m, not the 3.4-4.2 m 'moon ball' of a 1.2-1.5 s flight.
+SKIP_FL = 0.98
+# with the faster pass the zone still arrives as narrated: the defenders read the passer's overhead load (0.35 s before
+# the release, visible on screen) instead of waiting for the release -> negative reaction = they leave on the load
+SKIP_REACT = {'X3': -0.20, 'X1': -0.15, 'X2': -0.15, 'X4': -0.10, 'X5': -0.10}
+
+
+def skip_pass(p, a, b, t, mark, fl=SKIP_FL):
+    c = p.pass_(a, b, t, style='overhead', fl=fl, mark=mark)
+    p.ball[-1]['ballistic'] = True
+    p.ball[-1].pop('arc', None)        # ignored by the engine for a ballistic pass: do not leave a misleading number
+    return c
+
+
 LINE5 = {'O1': 'TOP', 'O2': 'R_WING', 'O3': 'L_WING', 'O4': 'R_CORNER', 'O5': 'L_CORNER'}
 WING = Z('R_WING')
 CORNER = Z('R_CORNER')
@@ -79,8 +94,8 @@ def rot():
     c = p.pass_('O2', 'O1', r3(c + 1.4), mark='p_rev1'); p.zone(p.marks['p_rev1'], 'TOP', catch=c, onball='X1')
     c = p.pass_('O1', 'O3', r3(c + 1.2), mark='p_rev2'); p.zone(p.marks['p_rev2'], 'L_WING', catch=c, onball='X2')
     t = r3(c + 2.2)
-    c2 = p.pass_('O3', 'O2', t, style='overhead', arc=3.6, mark='p_skip')
-    p.zone(t, {**WING, 'X3': (4.25, 6.3)}, catch=c2, onball='X3', react={'X3': 0.08})
+    c2 = skip_pass(p, 'O3', 'O2', t, mark='p_skip')
+    p.zone(t, {**WING, 'X3': (4.25, 6.3)}, catch=c2, onball='X3', react=SKIP_REACT)
     return reg(p, end=c2 + 2.2)
 
 
@@ -165,8 +180,9 @@ def collapse():
            react={'X3': 0.05, 'X1': 0.1, 'X5': 0.1, 'X4': 0.15, 'X2': 0.15}, kinds={'X2': 'run'})
     p.mark('sink', d0 + 0.6)
     t = r3(d1 + 0.05)
-    c = p.pass_('O2', 'O3', t, style='overhead', arc=3.4, mark='p_kick')
-    p.zone(t, {'X2': (-3.7, 5.6)}, catch=c, only={'X2'}, react={'X2': 0.3}, kinds={'X2': 'run'})
+    c = skip_pass(p, 'O2', 'O3', t, mark='p_kick', fl=0.95)
+    # (mistake clip) X2 still arrives ~0.5 s after the catch, as in V2: the shooter is open because all five sank
+    p.zone(t, {'X2': (-3.7, 5.6)}, catch=c, only={'X2'}, react={'X2': 0.05}, kinds={'X2': 'run'})
     p.claim(type='open', player='O3', at='p_kick_c', min=2.4, says='all five sank: open shooter')
     p.shot('O3', r3(c + 0.6), three=True)
     return reg(p)
@@ -181,7 +197,9 @@ def hp_deny():
     """ball on the wing, the big flashes to the high post: X1 drops into the lane, the weak wing pinches, the lows stay
     home -> no entry, the ball goes back to the top"""
     p = Play32('e2al12-c6-deny', 'E2AL-012 ch6: discourage the high-post entry', concept=C)
-    p.start(HPSET, WING, ball='O2')
+    # (13 Dec 2026, audit E2AL-012-S-3SEC / SYS-1) O5 waits outside the lane line (|x| >= 2.6) and leaves the high post
+    # 0.5 s earlier, back out of the lane: no 3-second violation (was 3.2 s in the paint)
+    p.start({**HPSET, 'O5': (-2.75, 3.9)}, WING, ball='O2')
     p.move('O5', 0.5, [(-0.9, 5.0), (0.3, 5.15)], 'cut', tag='flash')
     p.mark('flash', 0.5)
     p.zone(0.55, {'X1': (0.95, 5.55), 'X2': (-1.35, 5.55)}, only={'X1', 'X2'}, react={'X1': 0.05, 'X2': 0.1})
@@ -189,7 +207,7 @@ def hp_deny():
     t = 2.3
     c = p.pass_('O2', 'O1', t, mark='p_back')
     p.zone(t, 'TOP', catch=c, onball='X1')
-    p.move('O5', r3(t + 0.3), [(-1.4, 4.4)], 'adjust')
+    p.move('O5', r3(t - 0.2), [(-1.6, 4.75), (-2.75, 4.5)], 'jog', tag='out of the lane')
     return reg(p, end=c + 1.6)
 
 
@@ -483,8 +501,8 @@ def g1():
     c = p.pass_('O2', 'O1', r3(c + 0.9), mark='p_rev1'); p.zone(p.marks['p_rev1'], 'TOP', catch=c, onball='X1')
     c = p.pass_('O1', 'O3', r3(c + 0.5), min_hold=0.85, mark='p_rev2'); p.zone(p.marks['p_rev2'], 'L_WING', catch=c, onball='X2')
     t = r3(c + 1.0)
-    c = p.pass_('O3', 'O2', t, style='overhead', arc=3.6, mark='p_skip')
-    p.zone(t, {**WING, 'X3': (4.25, 6.3)}, catch=c, onball='X3', react={'X3': 0.05})
+    c = skip_pass(p, 'O3', 'O2', t, mark='p_skip')
+    p.zone(t, {**WING, 'X3': (4.25, 6.3)}, catch=c, onball='X3', react={**SKIP_REACT, 'X3': -0.23})
     p.move('O5', r3(t + 0.2), [(-1.7, 3.0)], 'adjust')
     p.mark('closeout', c)
     rel = r3(c + 0.85)
@@ -508,7 +526,9 @@ def g2():
     """possession 2: wing -> corner -> short corner. X5 corner, X4 post, then X5 meets the short-corner catch, X4 inside;
     turnaround jumper contested, X4 rebounds"""
     p = Play32('e2al12-g2', 'E2AL-012 ch12 possession 2: corner and short corner', concept=C)
-    p.start({'O1': 'TOP', 'O2': 'R_WING', 'O3': 'L_WING', 'O4': 'R_CORNER', 'O5': (-2.4, 1.0)}, Z('TOP'))
+    # (13 Dec 2026, audit E2AL-012-S-3SEC / SYS-1) O5 starts on the weak-side block OUTSIDE the lane line: the baseline
+    # cut is his only time in the paint (was 3.2 s in the lane)
+    p.start({'O1': 'TOP', 'O2': 'R_WING', 'O3': 'L_WING', 'O4': 'R_CORNER', 'O5': (-2.75, 1.0)}, Z('TOP'))
     c = p.pass_('O1', 'O2', 0.6, mark='p_wing'); p.zone(0.6, 'R_WING', catch=c, onball='X3')
     t = r3(c + 0.8)
     c = p.pass_('O2', 'O4', t, mark='p_corner')
