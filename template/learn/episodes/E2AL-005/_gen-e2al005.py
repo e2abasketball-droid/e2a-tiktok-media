@@ -146,7 +146,7 @@ def build(words, voice, music=None):
          std('deny-bad', a, b, color=GOLD) + [ring('X2', W(11, 'wing'), b, RED, 1.0), space(1.0, 22.2, W(11, 'middle') - 0.1, b, 1.5, 1.2, color=RED)],
          [pin('X2', 'PLAYS BEHIND', W(11, 'wing'), W(11, 'receiver') - 0.1, 'red'), pin('O3', 'CATCH IN THE MIDDLE', W(11, 'middle'), b, 'red')])
     item('badge', S(11), b, text='INCORRECT', tone='red')
-    item('caption', S(11), b, text='CATCH IN THE MIDDLE', sub='the press is in trouble: sprint back below the ball', tone='red', subWhite=True)  # V4 S-CONTRAST
+    item('caption', S(11), b, text='CATCH IN THE MIDDLE', sub='the press is in trouble: sprint back below the ball', tone='red')
     a, b = b, ch_at(13)
     cut['ch4'] = b
     clip('03-why', a, b, 'trap1', [(a, 1.6), (b, 3.4)], [key(a, C['FULL']), key(b, C['FULL'])],
@@ -242,7 +242,7 @@ def build(words, voice, music=None):
     clip('07-beat', a, b, 'broken-good', [(a, 1.2), (W(25, 'past'), mb['beat_c']), (b, mb['attack'] + 0.8)], [key(a, C['FULL']), key(b, C['FULL'])],
          std('broken-good', a, b) + [line([(-7.5, 14.0), (7.5, 14.0)], W(25, 'over') - 0.3, b, RED)])
     item('caption', W(25, 'If'), W(25, 'Once') - 0.1, text='STOPPED OR GOING BACK?', sub='keep pressing', tone='white')
-    item('caption', W(25, 'Once'), b, text='PAST THE TRAP AND MOVING FORWARD', sub='the press is over', tone='red', subWhite=True)  # V4 S-CONTRAST
+    item('caption', W(25, 'Once'), b, text='PAST THE TRAP AND MOVING FORWARD', sub='the press is over', tone='red')
     a, b = b, r3(S(27) - 0.15)
     clip('07-back', a, b, 'broken-good', [(a, mb['attack'] + 0.8), (b, mb['kick'])], [key(a, C['FULL']), key(b, C['FRONT_L'])],
          std('broken-good', a, b) + [{'type': 'glow', 'hoop': True, 'at': [0.0, 1.575], 'r': 2.2, 'color': GOLD, 'from': W(26, 'Basket') - 0.2, 'to': b}])
@@ -273,7 +273,7 @@ def build(words, voice, music=None):
         (33, 'split-bad', 4.9, 'A GAP IN THE TRAP', 'trap1', 3.2, 'KNEE TO KNEE', ['X1', 'X2'], 'CORNER'),
         (34, 'emptymid-bad', 5.4, 'AN EMPTY MIDDLE', 'trap1', 4.0, 'SOMEONE ALWAYS OWNS IT', ['X3'], 'BACK'),
         (35, 'gamble-bad', 6.8, 'GAMBLING FOR STEALS', 'pos1', 4.8, 'ONLY WHAT YOU CAN REACH', ['X4'], 'BACK'),
-        (36, 'safety-bad', 8.0, 'A SAFETY TOO HIGH', 'long', 6.4, 'DEEPER THAN THE DEEPEST ATTACKER', ['X5'], 'FULL'),
+        (36, 'safety-bad', 9.8, 'A SAFETY TOO HIGH', 'long', 6.4, 'DEEPER THAN THE DEEPEST ATTACKER', ['X5'], 'FULL'),
         (37, 'silent-bad', 7.45, 'SILENT ROTATIONS', 'skip', 6.2, 'CALL THE TRAP, THE BALL, THE ROTATION', ['X1', 'X4'], 'BACK'),
         (38, 'broken-bad', 9.3, 'PRESSING A BROKEN PRESS', 'broken-good', 7.6, 'SPRINT BACK', ['X1', 'X2'], 'FULL'),
         (39, 'foul-bad', 4.4, 'UNNECESSARY FOULS', 'trap1', 3.6, 'MOVE YOUR FEET, NO REACHING', ['X1'], 'CORNER')]

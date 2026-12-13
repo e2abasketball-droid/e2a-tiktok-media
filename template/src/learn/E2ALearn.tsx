@@ -25,7 +25,7 @@ export type LearnItem = Timed &
     | {type: 'chapter'; n: number; total: number; title: string; sub?: string}
     | {type: 'tag'; n: number; title: string}
     | {type: 'point'; heading: string; items: Pt[]; side?: 'right' | 'left'}
-    | {type: 'caption'; text: string; tone?: 'gold' | 'white' | 'red'; sub?: string; /** 2026-12-13 opt-in (E2AL-005 V4, S-CONTRAST): sub line in white (the tone stays on the bar) */ subWhite?: boolean}
+    | {type: 'caption'; text: string; tone?: 'gold' | 'white' | 'red'; sub?: string}
     | {type: 'badge'; text: string; tone?: 'gold' | 'white' | 'red'}
     /** Common Mistakes verdict (9 Dec, owner review of E2AL-002): a 2-3 word stamp when a mistake or its correct version
      *  starts ("MISTAKE #3", "THE RIGHT WAY"); big at the top for `hold` s, then it settles into the top-right badge
@@ -155,12 +155,14 @@ const Caption: React.FC<{s: Extract<LearnItem, {type: 'caption'}>; age: number; 
   const o = fade(age, dur, 0.3, 0.3);
   const c = toneCol(s.tone);
   return (
-    <div style={{position: 'absolute', left: 0, right: 0, bottom: 92, display: 'flex', justifyContent: 'center', opacity: o, transform: `translateY(${(1 - easeOut(age / 0.35)) * 16}px)`}}>
+    // SYS-4 (13 Dec 2026, project-wide): bottom 112 (was 92) so the caption never overlaps the legend (left 64, bottom 56)
+    <div style={{position: 'absolute', left: 0, right: 0, bottom: 112, display: 'flex', justifyContent: 'center', opacity: o, transform: `translateY(${(1 - easeOut(age / 0.35)) * 16}px)`}}>
       <div style={{display: 'flex', alignItems: 'stretch', boxShadow: '0 8px 30px rgba(0,0,0,0.35)'}}>
         <div style={{width: 8, background: c}} />
         <div style={{background: `rgba(${NAVY_RGB},0.9)`, padding: '16px 30px 14px'}}>
           <div style={{font: `400 46px/1 ${ANTON}`, color: WHITE, letterSpacing: 2}}>{s.text}</div>
-          {s.sub && <div style={{font: `600 22px ${INTER}`, color: s.subWhite ? WHITE : c, letterSpacing: 4, marginTop: 8, textTransform: 'uppercase'}}>{s.sub}</div>}
+          {/* SYS-5 (owner 13 Dec 2026): sub line bold 700 (22 px bold = WCAG large text), color unchanged */}
+          {s.sub && <div style={{font: `700 22px ${INTER}`, color: c, letterSpacing: 4, marginTop: 8, textTransform: 'uppercase'}}>{s.sub}</div>}
         </div>
       </div>
     </div>
