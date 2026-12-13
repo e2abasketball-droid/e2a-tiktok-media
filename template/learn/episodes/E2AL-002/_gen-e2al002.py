@@ -160,6 +160,13 @@ def build(words, voice, music=None):
             assert -1e-6 <= v <= 1.12, (sid, 'playback speed', round(v, 3), a, b)
             sp.append(round(v, 2))
         assert rml[-1][1] <= PL[play]['duration'] + 1e-3, (sid, 'remap past the play end', rml[-1][1], PL[play]['duration'])
+        # V4 (audit V-CATCHSNAP): at exactly t = duration no hold is active (holds end at `to`, exclusive), so the v33
+        # ball fell back to the engine ball, 0.7 m away from the hands, for the frozen tail of a clip. Play time is kept
+        # 4 ms short of the end (strictly increasing, as the engine needs).
+        cap = PL[play]['duration'] - 0.004
+        for i in range(len(rml) - 1, -1, -1):
+            lim = cap if i == len(rml) - 1 else rml[i + 1][1] - 0.0001
+            rml[i][1] = r3(min(rml[i][1], lim)) if rml[i][1] > lim else rml[i][1]
         SPEEDS[sid] = sp
         conv = []
         for o in ov:
