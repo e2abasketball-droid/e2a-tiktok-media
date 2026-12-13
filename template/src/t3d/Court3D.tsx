@@ -530,7 +530,12 @@ function ceilingNearFade(this: THREE.Object3D, _r: THREE.WebGLRenderer, _s: THRE
   this.getWorldPosition(_ceilP);
   cam.getWorldPosition(_camP);
   const d = _ceilP.distanceTo(_camP);
-  const o = Math.max(0, Math.min(1, (d - 3) / 3));
+  // 2026-12-13 (Elevator Curry V1 audit, white half-disc at the left edge 35-36.6 s): a crane that starts ABOVE the
+  // 17 m light plane (orbit dist 24, pitch 16 -> ~23 m) saw the discs from above, between the lens and the floor, far
+  // enough (> 6 m) to skip the near fade. A real ceiling light can never be seen from the roof side: fade to 0 as the
+  // camera rises from 2 m below the plane to 0.5 m below it. Cameras under ~15 m (every normal shot) are unchanged.
+  const above = Math.max(0, Math.min(1, (_ceilP.y - 0.5 - _camP.y) / 1.5));
+  const o = Math.max(0, Math.min(1, (d - 3) / 3)) * above;
   mat.opacity = o;
   mat.depthWrite = o >= 1;
 }

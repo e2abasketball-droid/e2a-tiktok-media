@@ -7,6 +7,8 @@ import {Pro, proDuration} from './pro/Pro';
 import type {Episode} from './pro/types';
 import pilot from '../episodes/pilot.json';
 import {Probe} from './t3d/Probe';
+import {E2ACinematic, cinematicDuration} from './cinematic/E2ACinematic';
+import type {Cinematic} from './cinematic/E2ACinematic';
 import {AnimLab, animLabFrames} from './t3d/AnimLab';
 import {ChoreoLab} from './t3d/ChoreoLab';
 import euroA from '../tactical/plays/euro-a.json';
@@ -32,6 +34,17 @@ const Daily: React.FC<DailyProps> = ({n, words}) => {
 
 export const Root: React.FC = () => (
   <>
+    {/* E2A Premium Sports Motion Graphics Library v1 (2026-12-13, Elevator V2): render with --props=<cinematic>.json */}
+    <Composition
+      id="E2ACinematic"
+      component={E2ACinematic}
+      durationInFrames={300}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={{fps: 30, duration: 10, segs: []} as Cinematic}
+      calculateMetadata={({props}) => ({fps: props.fps ?? 30, durationInFrames: cinematicDuration(props)})}
+    />
     {/* legacy v1 template (40-58 s videos): kept so older instructions still render */}
     <Composition id="Main" component={Main} durationInFrames={1660} fps={FPS} width={1080} height={1920} />
     <Composition

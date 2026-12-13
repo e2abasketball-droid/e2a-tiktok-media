@@ -406,12 +406,17 @@ if __name__ == '__main__':
     ap.add_argument('--nographics', action='store_true')
     ap.add_argument('--nosubs', action='store_true')
     ap.add_argument('--clean', action='store_true', help='clean 3D reconstruction: no graphics, no subtitles, no stand-in label')
+    ap.add_argument('--noscreen', action='store_true', help='V2 plates: keep the 3D world graphics (doors, rings, trails), drop every screen item (titles, chips, freeze labels, stand-in label) and the subtitles; typography is added by the E2ACinematic layer')
     ap.add_argument('--meta-out')
     a = ap.parse_args()
     props, meta = build(a.audio, stand_in_label=not a.clean)
     ep = props['episode']
     if a.nosubs or a.clean:
         ep['noSubtitles'] = True
+    if a.noscreen:
+        ep['noSubtitles'] = True
+        for s in ep['shots']:
+            s['screen'] = []
     if a.nographics or a.clean:
         for s in ep['shots']:
             s['ov3'], s['screen'] = [], [x for x in s['screen'] if x['type'] == 'freeze'] if not a.clean else []
