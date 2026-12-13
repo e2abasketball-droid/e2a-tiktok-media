@@ -61,6 +61,10 @@ def switch(pid, title):
     resets the ball to O4. Result: X5 (big) on O1, X1 (guard) on O5 = the two mismatches."""
     p = SWPlay(pid, title)
     p.pnr_switch()
+    # V2 (SYS-1 margin): after the roll O5 steps out to the outside block, X1 stays attached (lane time 2.70 s -> < 2 s)
+    tr = r3(p.m['O5'].t + 0.1)
+    p.lmove('O5', tr, [(1.6, 2.9), (2.75, 2.4)], 'jog', tag='steps out to the block')
+    p.lmove('X1', r3(max(p.m['X1'].t, tr) + 0.1), [(1.4, 3.6), (2.3, 3.15)], 'shuffle', tag='stays attached')
     t = r3(p.m['O1'].t + 0.25)
     p.lmove('O4', t - 0.9, [(-4.6, 8.0)], 'jog', tag='lifts: the outlet')
     p.lmove('X4', t - 0.75, [(-3.85, 7.15)], 'shuffle', tag='follows')
@@ -75,13 +79,13 @@ def iso(pid, title):
     """after the switch the other four stand. The help is loaded (X2 and X3 sag into the lane), O1 drives at X5, meets two
     defenders and forces a contested pull-up: miss, X1 rebounds"""
     p = SWPlay(pid, title)
-    p.post_switch(o5=(0.35, 3.3), x1=(0.95, 3.85))
+    p.post_switch(o5=(-2.8, 2.3), x1=(-2.25, 3.0))   # V2 (C-031-1): O5 outside the lane (was (0.35, 3.3))
     t0 = 0.4
     p.dribble('O1', 0.0, 1.0, [(2.35, 9.85)], 'walk')
     p.mark('iso', 0.2)
     # the helpers load up: the paint is full before the drive starts
     p.lmove('X2', t0, [(3.6, 3.55)], 'shuffle', tag='sags: help loaded')
-    p.lmove('X3', t0 + 0.1, [(-1.7, 2.9)], 'shuffle', tag='sags: help loaded')
+    p.lmove('X3', t0 + 0.1, [(-3.25, 1.4), (-1.4, 2.05)], 'shuffle', tag='sags: help loaded (under the post)')
     p.lmove('X4', t0 + 0.2, [(-2.45, 6.1)], 'shuffle', tag='sags')
     p.mark('loaded', 1.0)
     end = p.drive('O1', 1.05, [(2.95, 8.7), (2.85, 7.2), (2.45, 6.25)], 2.6)
@@ -92,7 +96,7 @@ def iso(pid, title):
     p.ball[-1]['contested'] = True
     p.act('X5', {'type': 'contest', 'from': r3(end + 0.3), 'to': r3(end + 1.1), 'face': 'O1'})
     p.mark('contested', end + 0.45)
-    p.lmove('X1', end + 0.2, [(1.15, 2.95), (0.4, 2.45)], 'shuffle', tag='boxes out')
+    p.lmove('X1', end + 0.2, [(-2.3, 2.45), (-2.15, 1.95)], 'shuffle', tag='boxes out')
     p.mark('rim', rim)
     return reg(p, tail=0.35)
 
@@ -102,7 +106,7 @@ def drive(pid, title):
     """after the switch the four others space and stay alive: O5 clears to the weak-side short corner (X1 goes with him),
     O2 stays in the strong corner so X2 must stay home. O1 attacks X5 in space: by him, layup; the low man is late."""
     p = SWPlay(pid, title)
-    p.post_switch(o5=(-2.6, 1.6), x1=(-1.9, 2.3), o4=(-5.2, 7.4), x4=(-3.9, 6.75), x3=(-4.7, 2.55))
+    p.post_switch(o5=(-2.9, 1.45), x1=(-2.2, 2.05), o4=(-5.2, 7.4), x4=(-3.9, 6.75), x3=(-4.7, 2.55))
     p.dribble('O1', 0.0, 0.9, [(2.4, 9.95)], 'walk')
     p.mark('space', 0.2)
     end = p.drive('O1', 0.95, [(3.25, 8.75), (3.1, 6.4), (2.1, 4.1)], 2.55)
@@ -140,7 +144,14 @@ def slip(pid, title, bad=False, mirror=False):
         p.lmove('X1', 1.55, [(-1.0, 7.45), (-0.2, 5.6)], 'run', tag='switch: late to the roller')
         fin = (0.35, 1.45)
         tc = p.catch_on_run('O5', t_s + 0.6, fin, 2.4)
-        c = p.lead_pass('O1', 'O5', tc, style='overhead', mark='p_slip')
+        # V2 (SYS-2): the lead pass is solved with the CAPPED flight (apex <= 3.2 m), so the catch stays where the runner
+        # can gather and finish in two steps (the cap alone moved the catch 0.13 s earlier = 2.7 m to the take-off)
+        import playkit as _pk
+        from playkit import pass_tmax
+        _f0 = _pk.flight
+        _pk.flight = lambda st, d: min(_f0(st, d), pass_tmax(st, 3.2))
+        c = p.lead_pass('O1', 'O5', tc, style='overhead', arc=3.2, mark='p_slip')
+        _pk.flight = _f0
         p.layup('O5', c, finish=fin)
         p.lmove('X1', p.m['X1'].t + 0.02, [(0.8, 3.2)], 'run', tag='trails')
         p.lmove('X3', c - 0.35, [(-2.2, 2.55), (-1.3, 2.2)], 'run', tag='low man: too far')
@@ -213,11 +224,12 @@ def seal(pid, title, bad=False, mirror=False):
     The corner O2 lifts to the wing (better angle), O1 swings to him, entry from the side, drop step, layup.
     bad=True (mistake): nobody lifts; O1 forces the entry from the top straight into X1's hands (interception)."""
     p = SWPlay(pid, title, mirror=mirror)
-    p.pnr_switch(roll=[(0.95, 7.0), (1.6, 4.8), (2.05, 3.0), (2.25, 2.55)], x1=[(0.3, 7.45), (1.0, 5.65), (1.75, 4.45), (2.35, 3.6)], x1_t=G + 0.6)
+    # V2 (C-031-1): the roll goes down the lane line to the OUTSIDE block (2.75, 2.3): no three seconds while he seals
+    p.pnr_switch(roll=[(1.3, 7.0), (2.75, 5.0), (2.9, 3.2), (2.75, 2.3)], x1=[(0.4, 7.45), (1.6, 5.75), (2.2, 4.5), (2.5, 3.45)], x1_t=G + 0.6)
     t_seal = r3(p.m['O5'].t + 0.02)
     p.mark('seal', t_seal)
-    p.act('O5', {'type': 'seal', 'from': t_seal, 'to': r3(t_seal + 3.2), 'face': 'X1'})
-    p.lmove('X1', t_seal + 0.05, [(1.6, 3.45)], 'adjust', tag='three-quarter, top side')
+    p.act('O5', {'type': 'seal', 'from': t_seal, 'to': r3(t_seal + 2.2), 'face': 'X1'})   # V2: 3.2 -> 2.2 s
+    p.lmove('X1', t_seal + 0.05, [(2.15, 3.25)], 'adjust', tag='three-quarter, top side')
     p.lmove('X3', t_seal - 0.6, [(-1.9, 2.75)], 'shuffle', tag='low man')
     p.lmove('X4', t_seal - 0.5, [(-2.85, 6.1)], 'shuffle', tag='help line')
     if bad:
@@ -225,7 +237,7 @@ def seal(pid, title, bad=False, mirror=False):
         p.dribble_to(t)
         p.mark('force', t)
         p.lmove('X5', t - 0.9, [(3.0, 8.75)], 'adjust', tag='gives him room')
-        p.lmove('X1', t - 0.1, [(1.95, 3.8)], 'adjust', tag='reads the lane')
+        p.lmove('X1', t - 0.1, [(2.3, 3.55)], 'adjust', tag='reads the lane')
         c = p.steal('O1', 'X1', t, style='overhead', arc=2.9)
         p.mark('stolen', c)
         return reg(p, end=c + 1.4)
@@ -244,7 +256,7 @@ def seal(pid, title, bad=False, mirror=False):
     c2 = p.pass_('O2', 'O5', t2, style='bounce', mark='p_post')
     p.mark('entry', t2)
     p.layup('O5', c2, finish=(0.85, 1.15))
-    p.lmove('X1', c2 + 0.1, [(1.45, 2.6)], 'shuffle', tag='on the wrong side')
+    p.lmove('X1', c2 + 0.1, [(1.9, 2.75)], 'shuffle', tag='on the wrong side')
     p.lmove('X3', c2 + 0.1, [(-0.6, 2.2)], 'run', tag='late help')
     p.claim(type='open', player='O5', at='p_post_c', min=0.8, says='legal seal, deep catch')
     return reg(p)
@@ -254,7 +266,7 @@ def seal(pid, title, bad=False, mirror=False):
 def front_post(pid, title):
     """after the switch X1 fronts O5 on the right block; X3 (low man) sits behind: the lob is gone. O2 swings to O1 at
     the top; O5 steps into X1 and pins him on the wing side: high-low pass, layup. X3 recovers late."""
-    p = SWPlay(pid, title, post_switch=dict(o1=(1.6, 9.2), x5=(1.45, 8.2), o5=(2.25, 2.55), x1=(3.0, 3.1),
+    p = SWPlay(pid, title, post_switch=dict(o1=(1.6, 9.2), x5=(1.45, 8.2), o5=(2.8, 2.3), x1=(3.3, 2.95),   # V2: O5 outside block
                                              o2=(5.6, 6.1), x2=(4.85, 5.6), x3=(-0.4, 2.05), o3=(-6.1, 1.5), x4=(-2.6, 6.2), ball='O2'))
     p.hold_to(0.9)
     p.mark('front', 0.1)
@@ -262,11 +274,11 @@ def front_post(pid, title):
     p.act('X1', {'type': 'face', 'face': 'O2', 'from': 0.0, 'to': 1.4})
     c = p.pass_('O2', 'O1', 0.95, style='chest', mark='p_swing')
     p.lmove('X2', 1.05, [(4.8, 6.6)], 'shuffle', tag='jumps to the ball')
-    p.lmove('X5', 1.0, [(0.95, 8.6)], 'adjust', tag='on the ball')
+    p.lmove('X5', 1.0, [(0.75, 8.6)], 'adjust', tag='on the ball')
     # O5 steps into X1 and pins him on the wing side (ball now at the top)
-    p.lmove('O5', 1.0, [(2.05, 2.85)], 'adjust', tag='pins him: wrong side')
+    p.lmove('O5', 1.0, [(2.72, 2.7)], 'adjust', tag='pins him: wrong side')
     p.act('O5', {'type': 'seal', 'from': 1.25, 'to': 2.9, 'face': 'X1'})
-    p.lmove('X1', 1.1, [(2.95, 3.65)], 'adjust', tag='caught on the wrong side')
+    p.lmove('X1', 1.1, [(3.6, 3.5)], 'adjust', tag='caught on the wrong side')
     p.lmove('X3', 1.1, [(-1.4, 2.35)], 'shuffle', tag='back toward his man')
     p.mark('pin', 1.3)
     t = r3(c + 1.0)
@@ -316,8 +328,8 @@ def rescreen(pid, title):
 def screen_mm(pid, title):
     """X5 (big) is on O1 at the left slot after a switch. The shooter O4 sets a ball screen on X5; X4 switches onto the
     ball, X5 has to switch out onto O4 popping to the left wing: slow closeout, open three"""
-    off = {'O1': (-2.35, 9.7), 'O2': (6.55, 1.35), 'O3': (-6.55, 1.35), 'O4': (2.6, 8.7), 'O5': (2.35, 2.5)}
-    de = {'X1': (2.55, 3.4), 'X2': (5.15, 2.35), 'X3': (-4.75, 2.45), 'X4': (1.95, 7.85), 'X5': (-2.05, 8.7)}
+    off = {'O1': (-2.35, 9.7), 'O2': (6.55, 1.35), 'O3': (-6.55, 1.35), 'O4': (2.6, 8.7), 'O5': (2.75, 2.3)}   # V2: O5 outside block
+    de = {'X1': (2.4, 3.1), 'X2': (5.15, 2.35), 'X3': (-4.75, 2.45), 'X4': (1.95, 7.85), 'X5': (-2.05, 8.7)}
     p = SWPlay(pid, title, off=off, de=de, roles={'O4': 'Shooter (screener)', 'O5': 'Post (mismatch)'})
     p.guard('X5', 'O1', 0.0)
     p.guard('X1', 'O5', 0.0)
@@ -348,8 +360,8 @@ def kick(pid, title, mirror=False):
     """O5 seals X1 (switch) on the right block, O2 enters from the wing. X5 digs from the top on the catch: O5 passes
     out early to O1 who relocated into the lane; X5 closes out hard; X3 had sunk to the lane on the post -> one more pass,
     skip to O3 in the left corner: open three"""
-    p = SWPlay(pid, title, mirror=mirror, post_switch=dict(o1=(1.2, 9.3), x5=(1.15, 8.3), o5=(2.25, 2.5),
-                                                           o2=(5.65, 6.05), x2=(5.1, 6.95), ball='O2', x3=(-3.0, 2.6), x4=(-2.9, 6.2), x1=(1.8, 3.35)))
+    p = SWPlay(pid, title, mirror=mirror, post_switch=dict(o1=(1.2, 9.3), x5=(1.15, 8.3), o5=(2.75, 2.3),   # V2: outside block
+                                                           o2=(5.65, 6.05), x2=(5.1, 6.95), ball='O2', x3=(-3.0, 2.6), x4=(-2.9, 6.2), x1=(2.15, 3.3)))
     p.hold_to(0.9)
     p.act('O5', {'type': 'seal', 'from': 0.0, 'to': 1.0, 'face': 'X1'})
     c = p.pass_('O2', 'O5', 0.9, style='bounce', mark='p_post')
@@ -370,7 +382,7 @@ def kick(pid, title, mirror=False):
     t2 = r3(c2 + (0.6 if mirror else 0.75))
     c3 = catch_shoot(p, 'O1', 'O3', t2, style='overhead', arc=3.4, says='one more pass: open corner three', mark='p_extra',
                      contest=('X3', front((-6.7, 1.35), 1.6), r3(t2 + 1.35)))
-    p.lmove('X1', c + 0.3, [(1.45, 3.05)], 'adjust')
+    p.lmove('X1', c + 0.3, [(2.05, 2.95)], 'adjust')
     return reg(p, squareUp=False if mirror else None)
 
 
@@ -402,15 +414,15 @@ def scram(pid, title, late=False):
     """after a switch X1 (guard) is behind O5 on the right block, X5 on O1 at the right wing. Scram: X4 runs to front O5,
     X1 runs out to O4. Answer: O1 passes to O4 at once (before X1 gets there): catch and shoot.
     late=True (mistake): O1 dribbles, the scram is complete, the mismatch is gone, O1 resets the ball."""
-    p = SWPlay(pid, title, off={'O1': (5.2, 7.3), 'O2': (6.55, 1.35), 'O3': (-6.55, 1.35), 'O4': (-3.4, 8.3), 'O5': (2.55, 2.55)},
-               de={'X1': (2.15, 1.75), 'X2': (5.4, 2.35), 'X3': (-3.6, 2.5), 'X4': (-2.75, 7.2), 'X5': (4.5, 6.55)})
+    p = SWPlay(pid, title, off={'O1': (5.2, 7.3), 'O2': (6.55, 1.35), 'O3': (-6.55, 1.35), 'O4': (-3.4, 8.3), 'O5': (2.8, 2.3)},   # V2: outside block
+               de={'X1': (2.4, 1.5), 'X2': (5.4, 2.35), 'X3': (-3.6, 2.5), 'X4': (-2.75, 7.2), 'X5': (4.5, 6.55)})
     p.guard('X5', 'O1', 0.0)
     p.guard('X1', 'O5', 0.0)
     p.act('O5', {'type': 'seal', 'from': 0.2, 'to': 1.6, 'face': 'X1'})
     p.mark('mismatch', 0.2)
-    p.lmove('X4', 0.7, [(0.2, 5.4), (2.65, 3.45)], 'run', tag='scram: fronts the post')
+    p.lmove('X4', 0.7, [(0.6, 5.4), (3.05, 3.05)], 'run', tag='scram: fronts the post')
     p.mark('scram', 0.7)
-    p.lmove('X1', 1.0, [(0.3, 3.4), (-1.7, 6.4), (-2.6, 7.45)], 'run', tag='runs out to the open man')
+    p.lmove('X1', 1.0, [(1.3, 2.4), (-1.0, 5.2), (-2.6, 7.45)], 'run', tag='runs out to the open man')
     p.guard('X4', 'O5', 1.6)
     p.guard('X1', 'O4', 1.6)
     p.lmove('X3', 0.8, [(-2.3, 3.0)], 'shuffle')
@@ -432,14 +444,14 @@ def double(pid, title, force=False):
     """O5 (mismatch on X1) catches on the right block from O1 at the wing; X2 leaves the corner to double on the catch.
     Answer: pass out on the catch, before the trap closes, to O2 in the corner: X2 late, open three.
     force=True (mistake): O5 holds, the double closes, he forces a hook over two: miss, X1 rebounds."""
-    p = SWPlay(pid, title, post_switch=dict(o1=(5.55, 6.15), x5=(4.75, 6.95), o5=(2.25, 2.5), x1=(2.6, 3.3), o2=(6.55, 1.35),
+    p = SWPlay(pid, title, post_switch=dict(o1=(5.55, 6.15), x5=(4.75, 6.95), o5=(2.75, 2.3), x1=(3.1, 3.1), o2=(6.55, 1.35),
                                              x2=(5.35, 2.15), ball='O1', x3=(-2.1, 2.7), x4=(-2.8, 6.1), o4=(-4.9, 7.3)))
     p.hold_to(0.9)
     p.act('O5', {'type': 'seal', 'from': 0.0, 'to': 1.0, 'face': 'X1'})
     c = p.pass_('O1', 'O5', 0.9, style='bounce', mark='p_post')
-    p.lmove('X2', c - 0.3, [(3.45, 2.05)], 'run', tag='doubles on the catch')
+    p.lmove('X2', c - 0.3, [(3.6, 1.95)], 'run', tag='doubles on the catch')
     p.mark('double', c - 0.3)
-    p.lmove('X1', c, [(2.35, 3.25)], 'adjust', tag='traps')
+    p.lmove('X1', c, [(2.85, 3.1)], 'adjust', tag='traps')
     p.lmove('X3', c, [(-1.0, 2.4)], 'shuffle')
     if not force:
         t = r3(c + 0.85)
@@ -462,17 +474,17 @@ def double(pid, title, force=False):
 def stand(pid, title):
     """post mismatch, but the other four stand and watch: the helpers sit in the lane (X3 behind O5, X4 in the middle);
     O2 forces a lob entry from the wing: X3 steals it"""
-    p = SWPlay(pid, title, post_switch=dict(o1=(1.2, 9.3), x5=(1.1, 8.2), o5=(2.25, 2.5), x1=(2.75, 3.3), o2=(5.65, 6.05),
-                                             x2=(5.1, 6.95), ball='O2', o3=(-5.3, 3.0), x3=(-1.6, 2.6), x4=(-1.9, 5.5)))
+    p = SWPlay(pid, title, post_switch=dict(o1=(1.2, 9.3), x5=(1.1, 8.2), o5=(2.75, 2.3), x1=(3.3, 2.9), o2=(5.65, 6.05),
+                                             x2=(5.1, 6.95), ball='O2', o3=(-4.4, 2.9), x3=(-1.6, 2.6), x4=(-1.9, 5.5)))
     p.hold_to(0.6)
-    p.lmove('X3', 0.3, [(0.75, 2.0)], 'shuffle', tag='sits behind the post')
+    p.lmove('X3', 0.3, [(1.25, 2.4)], 'shuffle', tag='sits behind the post')
     p.lmove('X4', 0.35, [(-0.6, 4.3)], 'shuffle', tag='sits in the lane')
     p.lmove('X5', 0.4, [(1.45, 7.0)], 'shuffle', tag='sags')
     p.mark('watch', 0.3)
     t = 1.6
     p.hold_to(t)
-    p.lmove('X3', t + 0.2, [(1.1, 2.3)], 'adjust', tag='reads the lob')
-    c = p.steal('O2', 'X3', t, style='overhead', arc=4.3)
+    p.lmove('X3', t + 0.2, [(1.45, 2.55)], 'adjust', tag='reads the lob')
+    c = p.steal('O2', 'X3', t, style='overhead', arc=3.0)   # V2 (C-031-2): 4.3 -> 3.0
     p.mark('stolen', c)
     return reg(p, end=c + 1.4)
 

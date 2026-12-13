@@ -4689,17 +4689,17 @@
    "type": "hold",
    "player": "O1",
    "from": 1.3,
-   "to": 1.93
+   "to": 1.958
   },
   {
    "type": "pass",
    "from": "O1",
    "to": "O5",
-   "t0": 1.93,
+   "t0": 1.958,
    "t1": 2.838,
    "style": "overhead",
    "eyes": 0.35,
-   "arc": 3.0,
+   "arc": 3.2,
    "lead": true
   },
   {
@@ -4722,18 +4722,18 @@
     "type": "face",
     "face": "ball",
     "from": 0.0,
-    "to": 1.6
+    "to": 1.64
    },
    {
     "type": "face",
     "face": "O5",
-    "from": 1.6,
-    "to": 2.16
+    "from": 1.64,
+    "to": 2.18
    },
    {
     "type": "face",
     "face": "ball",
-    "from": 2.16,
+    "from": 2.18,
     "to": 5.423
    }
   ],
@@ -4766,12 +4766,12 @@
     "type": "face",
     "face": "ball",
     "from": 0.0,
-    "to": 1.64
+    "to": 1.66
    },
    {
     "type": "catchReady",
     "face": "O1",
-    "from": 1.64,
+    "from": 1.66,
     "to": 2.88
    },
    {
@@ -4920,7 +4920,7 @@
   "start": 0.0,
   "jump": 0.6,
   "slip": 1.42,
-  "p_slip": 1.93,
+  "p_slip": 1.958,
   "p_slip_c": 2.838,
   "layup": 3.823,
   "layup_in": 4.223,

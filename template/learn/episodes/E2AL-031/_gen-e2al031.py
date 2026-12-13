@@ -196,6 +196,7 @@ def build(words, voice, music=None):
     CAM_RP = cam((-2.4, 7.3, -0.1, 11.2), pitch=38, safe=(0.36, 0.05, 0.13, 0.15))       # right side + panel on the left
     CAM_TOP = cam((-3.2, 4.6, 5.0, 11.4), pitch=42, safe=(0.06, 0.06, 0.14, 0.16))       # the ball screen at the top
     CAM_BLK = cam((-0.8, 5.2, -0.1, 6.2), pitch=40, safe=(0.36, 0.06, 0.14, 0.16))       # right block, panel left
+    CAM_BLKR = cam((-0.8, 7.3, -0.1, 6.4), pitch=40, safe=(0.05, 0.36, 0.14, 0.16))      # V2: right block + corner, panel RIGHT
     CAM_GAME = {**CAM_MAIN, 'yaw': -14, 'pitch': 32, 'dist': round(CAM_MAIN['dist'] * 1.02, 3)}
     CAM_GAMEM = {**CAM_MAIN, 'yaw': 14, 'pitch': 32, 'dist': round(CAM_MAIN['dist'] * 1.02, 3)}
     same = lambda c, t0, t1, k=0.97: [key(t0, c), key(t1, push(c, k), 'linear')]
@@ -229,10 +230,10 @@ def build(words, voice, music=None):
     clip('00-switch', t0, t1, 'switch', [(0.0, 0.0), (S(0) - 0.3, 0.0001), (W(0, 'switches'), sw['switch'] - 0.2), (t1 - 0.2, sw['mismatch'] + 0.6)],
          [key(0, CAM_INTRO), key(S(0) - 0.3, CAM_INTRO), key(t1, CAM_TOP)],
          markers(S(0) - 0.4, t1) + screens('switch', t0, t1) + [ring('X5', W(0, 'switches') - 0.2, t1, WHITE, 0.95), ring('X1', W(0, 'switches') - 0.2, t1, WHITE, 0.95)])
-    item('caption', W(0, 'switches'), W(0, 'advantage') - 0.1, text='THE DEFENSE SWITCHES')
+    item('caption', W(0, 'The') - 0.15, W(0, 'advantage') - 0.1, text='THE DEFENSE SWITCHES')   # V2 (SYS-7): starts on 'The'
     item('caption', W(0, 'advantage'), t1, text='THE ADVANTAGE IS GONE?', tone='white')
     t0, t1 = seg(1)
-    mv('drive', dr['space'], dr['layup_in'] + 0.3, t0, t1, same(CAM_R, t0, t1), std('drive', t0, t1) + [ring('O1', S(1), t1, GOLD, 1.0, True), ring('X5', S(1), t1, RED, 0.95)],
+    mv('drive', dr['space'], dr['layup_in'] + 0.3, t0, t1, same(CAM_LEFT, t0, t1), std('drive', t0, t1) + [ring('O1', S(1), t1, GOLD, 1.0, True), ring('X5', S(1), t1, RED, 0.95)],   # V2 (SYS-3): panel left, nobody under it
        sid='00-drive')
     item('point', W(1, 'recognize') - 0.3, t1 + 0.1, heading='Attacking the switch', side='left', items=[
         {'text': 'Recognize', 'at': r3(W(1, 'recognize') - 0.05)}, {'text': 'Manipulate', 'at': r3(W(1, 'manipulate') - 0.05)},
@@ -257,12 +258,13 @@ def build(words, voice, music=None):
     mv('switch', sw['mismatch'], sw['mismatch'] + 0.5, t0, t1, same(CAM_MAIN, t0, t1, 0.95), std('switch', t0, t1) + mism(S(5), t1), sid='01-price')
     item('caption', S(5), t1, text='EVERY SWITCH HAS A PRICE')
     t0, t1 = seg(6)
-    mv('seal', se['roll'], se['p_wing'] + 0.3, t0, t1, same(CAM_RP, t0, t1), std('seal', t0, t1) + mism(S(6), W(6, 'small') - 0.2)
+    mv('seal', se['roll'], se['p_wing'] + 0.3, t0, t1, same(CAM_LEFT, t0, t1),   # V2 (SYS-3)
+       std('seal', t0, t1) + mism(S(6), W(6, 'small') - 0.2)
        + [ring('X1', W(6, 'small') - 0.2, t1, RED, 1.0, True)], sid='01-opps')
     item('point', W(6, 'Size') - 0.3, t1 + 0.1, heading='What a switch gives you', side='left', items=[
         {'text': 'Size and speed mismatches', 'at': r3(W(6, 'Size') - 0.05)}, {'text': 'A missed call', 'at': r3(W(6, 'missed') - 0.05)},
         {'text': 'A moment of separation', 'at': r3(W(6, 'moment') - 0.05)},
-        {'text': 'A small defender on the wrong side of the post', 'at': r3(W(6, 'small') - 0.05), 'tone': 'white'}])
+        {'text': 'Small defender on the wrong side', 'at': r3(W(6, 'small') - 0.05), 'tone': 'white'}])
 
     # =========================================================================================== 02 MISMATCHES
     chapter(2, 7, 'RECOGNIZING MISMATCHES', 'Is it a real advantage?')
@@ -310,7 +312,7 @@ def build(words, voice, music=None):
                                                             glow(1.1, 4.4, W(15, 'space') - 0.3, t1, 1.3)],
          [pin('O5', 'SLIPS', W(15, 'slips') - 0.2, t1, 'gold')])
     item('badge', S(15) - 0.1, t1, text='SLOW MOTION', tone='white')
-    item('caption', S(15), W(15, 'slips') - 0.1, text='HE NEVER SETS THE SCREEN')
+    item('caption', S(15), W(15, 'slips') - 0.1, text='HE NEVER SETS IT')
     item('caption', W(15, 'slips'), t1, text='HE SLIPS INTO THE SPACE THE SWITCH LEFT')
     t0, t1 = seg(16)
     clip('03-timing', t0, t1, 'slip', [(t0, sl['jump'] + 0.3), (W(16, 'pass'), sl['p_slip'] - 0.05), (t1 - 0.2, sl['layup_in'] + 0.3)], same(CAM_R, t0, t1),
@@ -359,10 +361,11 @@ def build(words, voice, music=None):
        [pin('O5', 'BIG', W(25, 'small') - 0.2, t1, 'gold'), {**pin('X1', 'SMALL', W(25, 'small') - 0.2, t1, 'red'), 'z': 0.0, 'dy': 78}], sid='05-roll')
     item('caption', S(25), t1, text='THE SWITCH IS MADE · A SMALL DEFENDER ON THE ROLLER')
     t0, t1 = seg(26)
-    clip('05-seal', t0, t1, 'seal', [(t0, se['seal'] - 0.6), (t1, se['seal'] + 0.7)], [key(t0, CAM_BLK), key(t1, push(CAM_BLK, 0.93), 'linear')],
+    clip('05-seal', t0, t1, 'seal', [(t0, se['seal'] - 0.6), (t1, se['seal'] + 0.7)], [key(t0, CAM_BLKR), key(t1, push(CAM_BLKR, 0.96), 'linear')],
          markers(t0, t1) + [ring('O5', S(26), t1, GOLD, 1.0, True), ring('X1', S(26), t1, RED, 0.9)])
     item('badge', S(26) - 0.1, t1, text='SLOW MOTION', tone='white')
-    item('point', W(26, 'Seal') - 0.3, t1 + 0.1, heading='Seal him early', side='left', items=[
+    item('point', W(26, 'Seal') - 0.3, t1 + 0.1, heading='Seal him early', side='right', items=[   # V2 (C-031-3): panel right, block left of it (was over O3/O4)
+       
         {'text': 'Wide base', 'at': r3(W(26, 'Wide') - 0.05)}, {'text': 'Low hips', 'at': r3(W(26, 'Low') - 0.05)},
         {'text': 'Legal arms', 'at': r3(W(26, 'legal') - 0.05)}, {'text': 'No pushing', 'at': r3(W(26, 'No') - 0.05), 'tone': 'white'}])
     t0, t1 = seg(27)
@@ -374,19 +377,19 @@ def build(words, voice, music=None):
     clip('05-angle', t0, t1, 'seal', [(t0, se['lift'] - 0.2), (W(28, 'entry'), se['p_post'] - 0.1), (t1 - 0.2, se['p_post_c'] + 0.3)], same(CAM_R, t0, t1),
          std('seal', t0, t1) + [proute('O2', se['lift'], se['p_wing_c'], se['lift'] - 0.2, se['p_wing_c']), ring('O2', S(28), t1, GOLD, 0.95),
                                 plane('O2', 'O5', W(28, 'entry') - 0.3, t1)])
-    item('caption', S(28), W(28, 'entry') - 0.1, text='IMPROVE THE ANGLE · THE CORNER LIFTS TO THE WING')
+    item('caption', S(28), W(28, 'entry') - 0.1, text='BETTER ANGLE · CORNER LIFTS TO THE WING')
     item('caption', W(28, 'entry'), t1, text='THE ENTRY COMES FROM THE SIDE')
     t0, t1 = seg(29)
     mv('front', 0.0, fr_['p_swing'] + 0.1, t0, t1, same(CAM_R, t0, t1),
        std('front', t0, t1) + [ring('X1', S(29), t1, RED, 1.0, True), ring('X3', W(29, 'low') - 0.2, t1, WHITE, 1.0, True)],
        [{**pin('X1', 'FRONTS', S(29), t1, 'red'), 'z': 0.0, 'dy': 78}, pin('X3', 'LOW MAN BEHIND', W(29, 'low') - 0.2, t1, 'white')], sid='05-front')
-    item('caption', S(29), W(29, 'low') - 0.1, text='HE FRONTS THE POST · CHECK THE WEAK SIDE', tone='white')
-    item('caption', W(29, 'low'), t1, text='THE LOW MAN IS BEHIND HIM · THE LOB IS GONE', tone='red')
+    item('caption', S(29), W(29, 'low') - 0.1, text='HE FRONTS · CHECK THE WEAK SIDE', tone='white')
+    item('caption', W(29, 'low'), t1, text='LOW MAN BEHIND HIM · THE LOB IS GONE', tone='red')
     t0, t1 = seg(30)
     clip('05-hilo', t0, t1, 'front', [(t0, fr_['p_swing']), (W(30, 'High'), fr_['p_hilo'] - 0.1), (t1 - 0.2, fr_['layup_in'] + 0.4)], same(CAM_R, t0, t1),
          std('front', t0, t1) + [ring('X1', S(30), W(30, 'High'), RED, 1.0, True), ring('O5', W(30, 'High'), t1, GOLD, 1.0, True)],
          [{**pin('X1', 'WRONG SIDE', W(30, 'wrong') - 0.3, W(30, 'High') + 0.6, 'red'), 'z': 0.0, 'dy': 78}])
-    item('caption', S(30), W(30, 'High') - 0.1, text='SWING THE BALL · NOW HE IS ON THE WRONG SIDE')
+    item('caption', S(30), W(30, 'High') - 0.1, text="SWING THE BALL · HE'S ON THE WRONG SIDE")
     item('caption', W(30, 'High'), t1, text='HIGH TO LOW · FINISH')
 
     # =========================================================================================== 06 RE-SCREEN
@@ -411,7 +414,7 @@ def build(words, voice, music=None):
          std('screenmm', t0, t1) + [cov('X5', 'O1', S(34), W(34, 'shooter'), RED), ring('O4', W(34, 'shooter') - 0.2, t1, GOLD, 1.0, True)],
          [{**pin('X5', 'SLOW BIG', S(34), W(34, 'shooter') - 0.2, 'red'), 'z': 0.0, 'dy': 78}, pin('O4', 'SHOOTER', W(34, 'shooter'), t1, 'gold')])
     item('caption', S(34), W(34, 'shooter') - 0.1, text='OR SCREEN THE MISMATCH ITSELF')
-    item('caption', W(34, 'shooter'), t1, text='A SHOOTER SETS A BALL SCREEN ON THE SLOW BIG')
+    item('caption', W(34, 'shooter'), t1, text='A SHOOTER SCREENS THE SLOW BIG')
     t0, t1 = seg(35)
     mv('screenmm', smm['switch'], smm['shot_in'] + 0.3, t0, t1, same(CAM_MAIN, t0, t1),
        std('screenmm', t0, t1) + [ring('X5', S(35), t1, RED, 1.0, True), ring('O4', S(35), t1, GOLD, 0.95)], sid='06-pop')
@@ -425,7 +428,7 @@ def build(words, voice, music=None):
     t0, t1 = seg(37)
     clip('07-dig', t0, t1, 'kick', [(t0, kk['p_post_c'] - 0.4), (W(37, 'post', 1), kk['p_out'] - 0.1), (t1, kk['p_out_c'] + 0.2)], same(CAM_R, t0, t1, 0.94),
          std('kick', t0, t1) + [ring('X5', S(37), t1, RED, 1.0, True)], [pin('X5', 'DIGS', S(37), W(37, 'post', 1), 'red')])
-    item('caption', S(37), W(37, 'post', 1) - 0.1, text='A HELPER DIGS ON THE POST', tone='white')
+    item('caption', S(37), W(37, 'post', 1) - 0.1, text='HELP DIGS ON THE POST', tone='white')
     item('caption', W(37, 'post', 1), t1, text='THE POST PASSES OUT · EARLY')
     t0, t1 = seg(38)
     clip('07-extra', t0, t1, 'kick', [(t0, kk['p_out'] - 0.2), (W(38, 'more'), kk['p_extra']), (t1 - 0.2, kk['shot_in'] + 0.3)], same(CAM_MAIN, t0, t1),
@@ -437,10 +440,11 @@ def build(words, voice, music=None):
     clip('07-baseline', t0, t1, 'baseline', [(t0, bl['attack'] - 0.4), (W(39, 'baseline'), bl['cut']), (t1 - 0.2, bl['layup_in'] + 0.4)], same(CAM_R, t0, t1),
          std('baseline', t0, t1) + [ring('X3', W(39, 'low') - 0.2, t1, RED, 1.0, True),
                                     proute('O3', bl['cut'], bl['gather'], bl['cut'], bl['layup'])])
-    item('caption', S(39), W(39, 'baseline') - 0.1, text='THE BIG IS ATTACKED · THE LOW MAN HELPS AT THE RIM', tone='white')
+    item('caption', S(39), W(39, 'baseline') - 0.1, text='BIG ATTACKED · LOW MAN HELPS AT THE RIM', tone='white')
     item('caption', W(39, 'baseline'), t1, text='BASELINE CUT BEHIND HIM')
     t0, t1 = seg(40)
-    mv('kick', 0.3, kk['shot_in'] + 0.2, t0, t1, same(CAM_MAIN, t0, t1, 0.96),
+    mv('kick', 0.3, kk['shot_in'] + 0.2, t0, t1, same(CAM_PANEL, t0, t1, 0.96),   # V2 (SYS-3)
+      
        std('kick', t0, t1) + [ring('O5', S(40), t1, GOLD, 1.0, True)] + [ring(p, W(40, 'four') - 0.2, t1, GOLD, 0.9) for p in ('O1', 'O2', 'O3', 'O4')], sid='07-five')
     item('point', W(40, 'All') - 0.3, t1 + 0.1, heading='All five exploit the mismatch', items=[
         {'text': 'The one with the ball', 'at': r3(W(40, 'one') - 0.05)}, {'text': 'The four who make help costly', 'at': r3(W(40, 'four') - 0.05), 'tone': 'white'}])
@@ -509,7 +513,7 @@ def build(words, voice, music=None):
               lambda fr, to: [ring('X5', fr, to, RED, 1.0, True), proute('O5', g1['slip'], g1['gather'], g1['slip'] - 0.1, g1['layup'])],
               lambda fr, to: [{**pin('X5', 'EARLY SWITCH', None, None, 'red'), 'pfrom': g1['jump'], 'pto': g1['slip'] + 0.3, 'z': 0.0, 'dy': 78},
                               {**pin('O5', 'SLIP', None, None, 'gold'), 'pfrom': g1['slip'], 'pto': g1['layup']}],
-              'THE SWITCH COMES EARLY · THE SCREENER SLIPS'),
+              'EARLY SWITCH · THE SCREENER SLIPS'),
              (60, 'g2', 'LEGAL SEAL → DEEP CATCH', g2['seal'] - 0.3, g2['p_post_c'] + 0.6, CAM_GAMEM,
               lambda fr, to: [ring('O5', fr, to, GOLD, 1.0, True), ring('X1', fr, to, RED, 0.9),
                               proute('O2', g2['lift'], g2['p_wing_c'], g2['seal'] - 0.4, g2['p_wing_c'])],
@@ -531,7 +535,7 @@ def build(words, voice, music=None):
         clip(f'10-g{n + 1}r', tg, t1, play, [(tg, r0), (t1 - 0.4, r1)], [key(tg, push(camg, 0.9)), key(t1, push(camg, 0.84), 'linear')],
              std(play, tg, t1) + ovf(tg + 0.2, t1), scf(tg, t1))
         item('badge', tg + 0.1, t1, text='REPLAY · SLOW MOTION', tone='white')
-        item('caption', tg + 0.4, t1, text=cap)
+        item('caption', tg + 0.4, min(t1 - 0.5, tg + 6.7), text=cap)   # V2 (SYS-3): ends before the finish (g1: the layup rises under the top strip)
 
     # summary + outro
     t0 = seg(62)[0]
@@ -551,6 +555,24 @@ def build(words, voice, music=None):
     item('legend2', S(0) + 0.3, cut['ch10'], off='OFFENSE 1–5', **{'def': 'DEFENSE X1–X5 · MAN-TO-MAN, SWITCHING'})
     item('bug', S(0), cut['outro'])
     item('progress', S(0), cut['outro'], marks=[r3(c) for c in chs], end=r3(cut['outro']))
+
+    # SYS-7 (13 Dec 2026, owner QA; same rule as E2AL-017 V2): reading time. A caption needs words / 3.3 + 0.6 s; a short
+    # one keeps its 'from' (voice anchor) and is held longer, up to the next caption. Whatever still cannot be read is reported.
+    caps = sorted([o for o in learn if o['type'] == 'caption'], key=lambda o: o['from'])
+    for c, nx in zip(caps, caps[1:] + [None]):
+        need = len((c['text'] + ' ' + c.get('sub', '')).split()) / 3.3 + 0.6
+        if c['to'] - c['from'] < need - 1e-3:
+            c['to'] = r3(min(c['from'] + need, nx['from'] if nx else c['from'] + need))
+            if c['to'] - c['from'] < need - 0.05:
+                print(f"SYS-7 short caption {c['from']:.2f} {c['to'] - c['from']:.2f}s < {need:.2f}s: {c['text']}", file=sys.stderr)
+    pts = sorted([o for o in learn if o['type'] == 'point'], key=lambda o: o['from'])
+    for c, nx in zip(pts, pts[1:] + [None]):
+        need = max(it['at'] + len(it['text'].split()) / 3.3 + 0.6 for it in c['items'])
+        if c['to'] < need - 1e-3:
+            nxc = min([o['from'] + 0.2 for o in learn if o['type'] in ('chapter', 'diagram', 'summary', 'outro') and o['from'] > c['from']] or [need])
+            c['to'] = r3(max(c['to'], min(need, nx['from'] if nx else need, nxc)))
+            if c['to'] < need - 0.05:
+                print(f"SYS-7 short point panel {c['from']:.2f} '{c['heading']}': last item {c['to'] - max(i['at'] for i in c['items']):.2f}s", file=sys.stderr)
 
     ep = {'id': 'e2al-031-attacking-switching-defense', 'title': 'E2A LEARN 031 - Attacking a Switching Defense', 'fps': 30, 'voice': voice,
           'tail': r3(END - words[-1]['end']), 'autoSfx': False, 'pinV2': True, 'env': 'cinema', 'athleteRenderer': 'v33',
@@ -572,6 +594,14 @@ if __name__ == '__main__':
     ap.add_argument('--meta')
     a = ap.parse_args()
     props, meta = build(json.load(open(a.words)), a.voice, a.music)
+    # SYS-3 (13 Dec 2026): a caption never covers the ball or the ball carrier (bottom strip -> top, else fail)
+    sys.path.insert(0, os.path.join(T, 'learn', 'tools'))
+    from caption_cover import place_captions  # noqa: E402
+    left = place_captions(props)
+    assert not left, ('SYS-3: captions cover the action at the bottom and at the top: reframe', left)
+    tops = [round(c['from'], 2) for c in props['learn'] if c.get('pos') == 'top']
+    if tops:
+        print('SYS-3 captions moved to the top at', tops, file=sys.stderr)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     json.dump(props, open(a.out, 'w'))
     if a.meta:

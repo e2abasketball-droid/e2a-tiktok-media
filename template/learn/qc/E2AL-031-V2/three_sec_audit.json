@@ -1,0 +1,118 @@
+{
+ "limit": 3.0,
+ "target": 2.8,
+ "plays": {
+  "e2al31-baseline": [
+   {
+    "player": "O1",
+    "dwell": 2.28,
+    "from": 1.96,
+    "to": 4.24
+   },
+   {
+    "player": "O3",
+    "dwell": 1.09,
+    "from": 3.16,
+    "to": 4.252
+   }
+  ],
+  "e2al31-double": [],
+  "e2al31-drive": [
+   {
+    "player": "O1",
+    "dwell": 2.63,
+    "from": 2.28,
+    "to": 4.909
+   }
+  ],
+  "e2al31-entry-bad": [
+   {
+    "player": "O5",
+    "dwell": 0.72,
+    "from": 0.0,
+    "to": 0.72
+   }
+  ],
+  "e2al31-force": [],
+  "e2al31-front": [
+   {
+    "player": "O5",
+    "dwell": 1.21,
+    "from": 3.76,
+    "to": 4.968
+   }
+  ],
+  "e2al31-g1": [
+   {
+    "player": "O5",
+    "dwell": 1.5,
+    "from": 2.36,
+    "to": 3.858
+   }
+  ],
+  "e2al31-g2": [
+   {
+    "player": "O5",
+    "dwell": 1.12,
+    "from": 8.12,
+    "to": 9.237
+   }
+  ],
+  "e2al31-g3": [],
+  "e2al31-ghost-stay": [
+   {
+    "player": "O1",
+    "dwell": 1.92,
+    "from": 2.88,
+    "to": 4.8
+   }
+  ],
+  "e2al31-ghost": [],
+  "e2al31-iso": [],
+  "e2al31-kick": [],
+  "e2al31-rescreen": [
+   {
+    "player": "O5",
+    "dwell": 1.24,
+    "from": 4.04,
+    "to": 5.28
+   }
+  ],
+  "e2al31-scram-late": [],
+  "e2al31-scram": [],
+  "e2al31-screenmm": [],
+  "e2al31-seal": [
+   {
+    "player": "O5",
+    "dwell": 1.12,
+    "from": 8.12,
+    "to": 9.237
+   }
+  ],
+  "e2al31-slip-bad": [
+   {
+    "player": "O5",
+    "dwell": 2.1,
+    "from": 2.6,
+    "to": 4.705
+   }
+  ],
+  "e2al31-slip": [
+   {
+    "player": "O5",
+    "dwell": 1.5,
+    "from": 2.36,
+    "to": 3.858
+   }
+  ],
+  "e2al31-stand": [],
+  "e2al31-switch": [
+   {
+    "player": "O5",
+    "dwell": 2.28,
+    "from": 3.6,
+    "to": 5.88
+   }
+  ]
+ }
+}

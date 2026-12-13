@@ -29,8 +29,10 @@ T_SET = 2.05                     # screen set
 G = 2.2                          # the ball handler comes off it
 ROLES = {'O1': 'Ball handler', 'O2': 'Spacer (strong corner)', 'O3': 'Spacer (weak corner)', 'O4': 'Spacer (wing)',
          'O5': 'Screener / roller'}
-# the post-switch picture: X5 (big) on O1 at the right slot, X1 (guard) on O5 in the lane
-POST = {'o1': (2.4, 9.9), 'x5': (2.3, 8.9), 'o5': (0.3, 3.4), 'x1': (0.9, 3.95), 'o2': (6.7, 1.35), 'x2': (5.15, 2.35),
+# the post-switch picture: X5 (big) on O1 at the right slot, X1 (guard) on O5 sealed on the right block.
+# V2 (13 Dec 2026, owner QA C-031-1 / SYS-1): O5 seals on the OUTSIDE block (|x| >= 2.75, the FIBA restricted area ends at
+# |x| = 2.45 and its lines belong to it) instead of the middle of the lane (0.3, 3.4) = offensive three seconds.
+POST = {'o1': (2.4, 9.9), 'x5': (2.3, 8.9), 'o5': (2.75, 2.3), 'x1': (2.3, 3.15), 'o2': (6.7, 1.35), 'x2': (5.15, 2.35),
         'o3': (-6.7, 1.35), 'x3': (-4.75, 2.45), 'o4': (-5.05, 7.05), 'x4': (-3.75, 6.55)}
 
 
