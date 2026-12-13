@@ -277,10 +277,10 @@ def build(words, voice, music=None):
                            ring('X4', W(8, 'low') - 0.1, t1, WHITE, 0.95, True), ring('X5', W(8, 'low'), t1, WHITE, 0.95, True)])
     item('caption', T_['deep'], T_['short'] - 0.1, text='DEEP CORNERS')
     item('caption', T_['short'], T_['base'] - 0.1, text='SHORT CORNERS')
-    item('caption', T_['base'], T_['gaps'] - 0.1, text='THE BASELINE')
+    item('caption', T_['base'], T_['gaps'] - 0.1, text='BASELINE')
     item('caption', T_['gaps'], T_['in'] - 0.1, text='GAPS BEHIND THE TOP THREE')
     item('caption', T_['in'], t1 + 0.1, text='INSIDE', sub='when a low defender steps out')
-    # line 9: they open only when the defence rotates: the wing -> corner shift, spaces appear / disappear
+    # line 9: they open only when the defense rotates: the wing -> corner shift, spaces appear / disappear
     t0 = cut['c2b']
     cut['ch3'] = r3(S(10) - 1.0)
     t1 = cut['ch3']
@@ -511,7 +511,7 @@ def build(words, voice, music=None):
         markers(gc, t1) + [space(0.25, 4.0, gc + 0.2, W(26, 'space') + 0.8, 0.8), route('O5', h3['attack'], h3['shot'], gc + 0.3, t1)],
         pins([('O5', 'ATTACK THE SPACE', W(26, 'nobody') - 0.1, t1, 'gold'), ('X4', 'STAYS HOME', gc + 0.1, W(26, 'attack') - 0.1, 'white')]))
     item('caption', ga, gb_ - 0.05, text='LOW DEFENDER STEPS UP', sub='baseline behind him')
-    item('caption', gb_, gc - 0.05, text='THE WEAK SIDE SINKS', sub='find the shooter')
+    item('caption', gb_, gc - 0.05, text='WEAK SIDE SINKS', sub='find the shooter')
     item('caption', gc, t1 + 0.1, text='NOBODY COMES', sub='attack the space')
     t0 = cut['c7deny']
     cut['ch8'] = r3(S(28) - 1.0)
@@ -607,12 +607,12 @@ def build(words, voice, music=None):
         add(f'09-m{k}', a, mp, RM(a, gf, [(a, m0)] + run(a + 0.1, m0, m1, rt)), [key(a, CAM_MAIN), key(gf, CAM_MAIN)],
             markers(a, gf) + MIS_OV[k](a, gf))
         item('verdict', a + 0.05, gf, kind='mistake', label=f'MISTAKE #{k - 29}', hold=1.4)
-        item('caption', a + 0.35, gf, text=mlabel, tone='red')   # V3 (S-CONTRAST): red sub line removed, MISTAKE #N stamp says it
+        item('caption', a + 0.35, gf, text=mlabel, sub='incorrect', tone='red')   # V3: sub line kept (SYS-5: bold 700, same red)
         rt = fit_rate(gf + 0.1, t1 - 0.05, f0, f1, 0.5, 1.05)
         add(f'09-f{k}', gf, fp, RM(gf, t1, [(gf, f0)] + run(gf + 0.1, f0, f1, rt)), [key(gf, CAM_MAIN), key(t1, CAM_MAIN)],
             markers(gf, t1) + FIX_OV[k](gf, t1))
         item('verdict', gf + 0.05, t1, kind='correct', label='THE RIGHT WAY', hold=1.4)
-        item('caption', gf + 0.35, t1 + (0.1 if k < 37 else -0.1), text=flabel, tone='gold')
+        item('caption', gf + 0.35, t1 + (0.1 if k < 37 else -0.1), text=flabel, sub='correct', tone='gold')
         ct = t1
     cut['ch10'] = r3(ct)
 
@@ -698,6 +698,23 @@ def build(words, voice, music=None):
                 learn.append({**tg, 'to': r3(dg['from'])})
             if tg['to'] - dg['to'] >= 1.0:
                 learn.append({**tg, 'from': r3(dg['to'])})
+
+    # SYS-7 (owner audit 13 Dec): a caption stays up at least words / 3.3 + 0.6 s. Only the 'to' moves (the 'from' is the
+    # voice anchor), never past the next caption or a chapter card.
+    def nwords(x):
+        return len([w for w in re.split(r'[\s·/]+', ' '.join(str(x.get(k) or '') for k in ('text', 'sub'))) if re.search(r'[A-Za-z0-9]', w)])
+    caps = sorted([x for x in learn if x['type'] == 'caption'], key=lambda x: x['from'])
+    walls = sorted(x['from'] for x in learn if x['type'] in ('caption', 'chapter', 'outro'))
+    for c in caps:
+        need = nwords(c) / 3.3 + 0.6
+        if c['to'] - c['from'] < need:
+            nxt = min([w for w in walls if w > c['from'] + 1e-3] or [END])
+            c['to'] = r3(max(c['to'], min(c['from'] + need, nxt - 0.05)))
+            if c['to'] - c['from'] < need - 1e-3 and c.get('sub') in ('correct', 'incorrect'):
+                c.pop('sub')   # same meaning as the verdict stamp on screen
+                need = nwords(c) / 3.3 + 0.6
+            if c['to'] - c['from'] < need - 1e-3:
+                print(f"SYS-7 short caption {c['from']:.2f} {c['to'] - c['from']:.2f}/{need:.2f} s: {c.get('text')}", file=sys.stderr)
 
     ep = {'id': 'e2al-008-attack-3-2-zone', 'title': 'E2A LEARN 008 - How to Attack a 3-2 Zone Defense', 'fps': 30, 'voice': voice,
           'tail': r3(END - words[-1]['end']), 'autoSfx': False, 'pinV2': True, 'env': 'cinema', 'athleteRenderer': 'v33',

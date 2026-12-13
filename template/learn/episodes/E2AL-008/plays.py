@@ -9,9 +9,9 @@ X3 RIGHT wing, X4 LEFT low, X5 RIGHT low (coach view).
            ball-side wing sinks (short corner / wing gap), X1 ball-side elbow.
   high p.: X1 drops onto the high post from behind, wings pinch, lows stay home (a low stepping up = explicit variation).
 Variations (wing defender rotating down, late closeout, low defender stepping up, weak side sinking) are explicit
-`over=` overrides in each read; they are the situations the offence must read, the base rule never changes.
+`over=` overrides in each read; they are the situations the offense must read, the base rule never changes.
 
-Offence: O1/O2 guards, O3 wing/corner, O4 forward (short corner / baseline), O5 post (middle / high post).
+Offense: O1/O2 guards, O3 wing/corner, O4 forward (short corner / baseline), O5 post (middle / high post).
   python3 learn/episodes/E2AL-008/plays.py   (from template/) -> tactical/plays/e2al8-*.json + plays-index.json
 """
 import json, os, sys
@@ -99,7 +99,7 @@ def c4_prefix(pid, title, corner_over=None, react=None, kinds=None, onball='X5')
 
 def c4_reads():
     # READ 1: the low defender closes out hard -> baseline drive -> X4 must help -> pass inside, layup.
-    # the others move on the corner catch: passer spaces, post seals, weak side fills behind the defence.
+    # the others move on the corner catch: passer spaces, post seals, weak side fills behind the defense.
     p, c = c4_prefix('e2al8-c4-r1', 'E2AL-008 ch4 read 1: low defender closes out, baseline drive, inside pass',
                      corner_over={'X5': (6.2, 1.95), 'X4': (2.0, 2.15)}, kinds={'X5': 'sprint'})
     p.move('O2', 0.95, [(4.4, 8.15)], 'drift', tag='space')
@@ -208,8 +208,8 @@ def c6_reads():
     p.shot('O2', r3(c3 + 0.5), three=True)
     p.claim(type='open', player='O2', at='shot', min=1.6, says='wing open after the help')
     reg(p, read='wing')
-    # C: the defence adjusts well (every threat covered) -> the weak side is empty -> reverse the ball
-    p, c = c6('e2al8-c6-c-reverse', 'E2AL-008 ch6 C: the defence adjusts well, reverse the ball')
+    # C: the defense adjusts well (every threat covered) -> the weak side is empty -> reverse the ball
+    p, c = c6('e2al8-c6-c-reverse', 'E2AL-008 ch6 C: the defense adjusts well, reverse the ball')
     c2 = p.pass_('O2', 'O3', r3(c + 0.9), style='bounce', mark='p_corner')
     good = {'X5': (6.05, 1.7), 'X4': (3.55, 1.3), 'X3': (4.55, 5.0), 'X1': (2.1, 6.4), 'X2': (-0.4, 2.2)}
     p.zone(p.marks['p_corner'], good, catch=c2, onball='X5')
