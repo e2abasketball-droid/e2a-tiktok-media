@@ -3,7 +3,8 @@
 <= 2 lines of <= 42 characters (YouTube / web player captions; the master itself has no burned-in subtitles).
   python3 learn/tools/srt.py words.json out.srt [max_seconds]
 max_seconds (2026-12-13 opt-in, E2AL-005 V4 audit S-SRT: a 7.2 s cue): a cue longer than that is split in two at the
-punctuation (else the word gap) nearest its middle; default off = previous output byte-identical."""
+punctuation (else the word gap) nearest its middle, and every cue lasts >= 1.0 s (SYS-6); default off = previous
+output byte-identical."""
 import json, sys
 
 MAXC = 84
@@ -66,7 +67,10 @@ def main(wf, out, maxdur=None):
     with open(out, 'w') as f:
         for k, (a, b, t) in enumerate(cues, 1):
             nxt = cues[k][0] - 0.04 if k < len(cues) else b + 0.6
-            f.write(f'{k}\n{ts(a)} --> {ts(max(b, min(b + 0.3, nxt)))}\n{wrap(t)}\n\n')
+            e = max(b, min(b + 0.3, nxt))
+            if maxdur:   # SYS-6: a cue lasts at least 1.0 s (extended into the gap, never over the next cue)
+                e = max(e, min(a + 1.0, nxt))
+            f.write(f'{k}\n{ts(a)} --> {ts(e)}\n{wrap(t)}\n\n')
     print(len(cues), 'cues')
 
 
