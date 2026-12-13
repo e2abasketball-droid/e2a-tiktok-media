@@ -1,0 +1,438 @@
+{
+ "limit_s": 2.8,
+ "margin_m": 0.1,
+ "plays": {
+  "e2al-c1-shift": {
+   "pass": true,
+   "worst": "O1",
+   "O1": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O2": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O3": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O4": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O5": {
+    "max_s": 0.0,
+    "from": null
+   }
+  },
+  "e2al-c3-bad": {
+   "pass": true,
+   "worst": "O1",
+   "O1": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O2": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O3": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O4": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O5": {
+    "max_s": 0.0,
+    "from": null
+   }
+  },
+  "e2al-c3-good": {
+   "pass": true,
+   "worst": "O1",
+   "O1": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O2": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O3": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O4": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O5": {
+    "max_s": 0.0,
+    "from": null
+   }
+  },
+  "e2al-c4-r1": {
+   "pass": true,
+   "worst": "O4",
+   "O1": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O2": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O3": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O4": {
+    "max_s": 0.9,
+    "from": 1.42
+   },
+   "O5": {
+    "max_s": 0.0,
+    "from": null
+   }
+  },
+  "e2al-c4-r2": {
+   "pass": true,
+   "worst": "O5",
+   "O1": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O2": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O3": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O4": {
+    "max_s": 0.9,
+    "from": 1.42
+   },
+   "O5": {
+    "max_s": 1.82,
+    "from": 3.8
+   }
+  },
+  "e2al-c4-r3": {
+   "pass": true,
+   "worst": "O4",
+   "O1": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O2": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O3": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O4": {
+    "max_s": 0.9,
+    "from": 1.42
+   },
+   "O5": {
+    "max_s": 0.0,
+    "from": null
+   }
+  },
+  "e2al-c5-bad": {
+   "pass": true,
+   "worst": "O1",
+   "O1": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O2": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O3": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O4": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O5": {
+    "max_s": 0.0,
+    "from": null
+   }
+  },
+  "e2al-c5-drive": {
+   "pass": true,
+   "worst": "O1",
+   "O1": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O2": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O3": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O4": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O5": {
+    "max_s": 0.0,
+    "from": null
+   }
+  },
+  "e2al-c5-good": {
+   "pass": true,
+   "worst": "O1",
+   "O1": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O2": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O3": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O4": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O5": {
+    "max_s": 0.0,
+    "from": null
+   }
+  },
+  "e2al-c5-overload": {
+   "pass": true,
+   "worst": "O3",
+   "O1": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O2": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O3": {
+    "max_s": 1.02,
+    "from": 2.24
+   },
+   "O4": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O5": {
+    "max_s": 0.0,
+    "from": null
+   }
+  },
+  "e2al-c5-skip": {
+   "pass": true,
+   "worst": "O5",
+   "O1": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O2": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O3": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O4": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O5": {
+    "max_s": 1.02,
+    "from": 3.72
+   }
+  },
+  "e2al-c6-a-shoot": {
+   "pass": true,
+   "worst": "O1",
+   "O1": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O2": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O3": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O4": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O5": {
+    "max_s": 0.0,
+    "from": null
+   }
+  },
+  "e2al-c6-b-drive": {
+   "pass": true,
+   "worst": "O1",
+   "O1": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O2": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O3": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O4": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O5": {
+    "max_s": 0.0,
+    "from": null
+   }
+  },
+  "e2al-c6-c-highpost": {
+   "pass": true,
+   "worst": "O4",
+   "O1": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O2": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O3": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O4": {
+    "max_s": 0.58,
+    "from": 1.36
+   },
+   "O5": {
+    "max_s": 0.0,
+    "from": null
+   }
+  },
+  "e2al-c6-d-short": {
+   "pass": true,
+   "worst": "O1",
+   "O1": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O2": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O3": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O4": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O5": {
+    "max_s": 0.0,
+    "from": null
+   }
+  },
+  "e2al-c6-e-reverse": {
+   "pass": true,
+   "worst": "O1",
+   "O1": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O2": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O3": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O4": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O5": {
+    "max_s": 0.0,
+    "from": null
+   }
+  },
+  "e2al-c6-f-skip": {
+   "pass": true,
+   "worst": "O1",
+   "O1": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O2": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O3": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O4": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O5": {
+    "max_s": 0.0,
+    "from": null
+   }
+  },
+  "e2al-c7-full": {
+   "pass": true,
+   "worst": "O5",
+   "O1": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O2": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O3": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O4": {
+    "max_s": 0.0,
+    "from": null
+   },
+   "O5": {
+    "max_s": 1.46,
+    "from": 7.94
+   }
+  }
+ }
+}

@@ -211,18 +211,18 @@ def build(words, voice, music=None):
     rm += [[sc - 0.9 + 0.7, m['p_corner']], [sc - 0.9 + 0.7 + 1.9, m['p_corner'] + 1.9], [t1, m['p_corner'] + 1.9001]]
     add('02-spots', t0, 'c1-shift', rm, [key(t0, CAM_TOP), key(t1, CAM_TOP)],
         markers(t0, t1) + [links(t0 + 0.6, t1),
-                           space(0, 5.3, hp, ws - 0.6, 0.95), ftext('HIGH POST', 0, 5.3, hp + 0.2, ws - 0.6),
+                           space(0, 6.0, hp, ws - 0.6, 0.95), ftext('HIGH POST', 0, 6.0, hp + 0.2, ws - 0.6),   # V4: high post on the FT line (3 s)
                            space(0, 8.6, gp, ws - 0.6, 0.8), space(3.85, 5.9, gp + 0.25, ws - 0.6, 0.8), space(-3.85, 5.9, gp + 0.4, ws - 0.6, 0.8),
                            ftext('GAP', 0, 8.6, gp + 0.3, ws - 0.6, 0.5), ftext('GAP', 3.85, 5.9, gp + 0.45, ws - 0.6, 0.5), ftext('GAP', -3.85, 5.9, gp + 0.6, ws - 0.6, 0.5),
                            space(-4.9, 3.4, ws + 0.4, sc - 0.9, 1.6, 2.4, 1.2), ftext('WEAK SIDE', -4.9, 3.4, ws + 0.6, sc - 0.9),
                            space(4.25, 0.95, sc + 0.2, t1, 0.9), ftext('SHORT CORNER', 4.25, 2.0, sc + 0.3, bl - 0.1, 0.5),
                            space(1.0, 0.45, bl, t1, 0.55, 3.2, 0.0), ftext('BASELINE', -1.2, 0.55, bl + 0.2, t1, 0.5)]
         + [dash('O1', 'O2', m['p_wing'], m['p_wing_c'], ws - 0.8, ws + 1.6), dash('O2', 'O4', m['p_corner'], m['p_corner_c'], sc - 0.6, sc + 1.4)])
-    item('caption', hp, gp - 0.1, text='1 · THE HIGH POST', sub='between the two lines')
-    item('caption', gp, ws - 0.1, text='2 · THE GAPS', sub='between the defenders')
-    item('caption', ws, sc - 0.1, text='3 · THE WEAK SIDE', sub='when the zone shifts to the ball')
-    item('caption', sc, bl - 0.1, text='4 · THE SHORT CORNER', sub='when a low defender steps out')
-    item('caption', bl, Ee(9) + 0.1, text='5 · THE BASELINE', sub='behind defenders watching the ball')
+    item('caption', hp, gp - 0.1, text='1 · THE HIGH POST', sub='between the lines')
+    item('caption', gp, ws - 0.1, text='2 · THE GAPS', sub='between defenders')
+    item('caption', ws, sc - 0.1, text='3 · THE WEAK SIDE', sub='after the shift')
+    item('caption', sc, bl - 0.1, text='4 · THE SHORT CORNER', sub='a low defender steps out')
+    item('caption', bl, Ee(9) + 0.1, text='5 · THE BASELINE', sub='behind ball-watchers')
     # line 10: not fixed holes: the ball keeps moving, the spaces open and close
     t0 = cut['c2b']
     cut['ch3'] = r3(S(11) - 0.7)
@@ -256,7 +256,7 @@ def build(words, voice, music=None):
     rm = [[t0, 0.0], [g_sh - mg['p1'] + 0.0, 0.0001], [t1, min(mg['end'], 0.0001 + (t1 - g_sh + mg['p1']) * 0.9)]]
     rm = [[t0, 0.0], [g_sh, 0.0001], [t1, min(mg['end'], (t1 - g_sh) * 0.95 + 0.0001)]]
     tw = W(13, 'Each')
-    add('03-good', t0, 'c3-good', rm, [key(t0, CAM_TOP), key(t1, CAM_TOP)],
+    add('03-good', t0, 'c3-good', rm, [key(t0, CAM_TOP), key(g_sh, push(CAM_TOP, 0.95), 'linear'), key(t1, push(CAM_TOP, 0.95))],   # V4 F-015
         markers(t0, t1) + [links(t0, g_sh)]
         + [cov(a, b, tw, g_sh - 0.2, GOLD) for a, b in (('O1', 'X1'), ('O1', 'X2'), ('O2', 'X2'), ('O2', 'X4'), ('O3', 'X1'), ('O3', 'X3'),
                                                           ('O4', 'X5'), ('O4', 'X1'), ('O5', 'X4'), ('O5', 'X5'))]
@@ -265,7 +265,7 @@ def build(words, voice, music=None):
            ring('O4', W(13, 'one', 1), W(13, 'one', 2), GOLD), ring('O5', W(13, 'one', 2), tw, GOLD)],
         [pin('O1', 'SPLITS THE TOP', W(13, 'guard'), tw - 0.1, 'gold'), pin('O2', 'GAP', W(13, 'two'), tw - 0.1, 'gold'), pin('O3', 'GAP', W(13, 'two') + 0.15, tw - 0.1, 'gold'),
          pin('O4', 'HIGH POST', W(13, 'one', 1), tw - 0.1, 'gold'), pin('O5', 'SHORT CORNER', W(13, 'one', 2), tw - 0.1, 'gold')])
-    item('badge', S(13), t1, text='CORRECT SPACING')
+    item('badge', t0, t1, text='CORRECT SPACING')                    # V4 F-012: on the cut frame (was S(13), +0.3 s)
     item('caption', tw, W(13, 'and', 1) - 0.1, text='EACH ATTACKER SITS BETWEEN TWO DEFENDERS', sub='the zone has to decide who takes him')
     item('caption', W(13, 'and', 1), g_sh - 0.1, text='THE PASSER HAS MORE THAN ONE OPTION', tone='white')
     item('caption', g_sh, t1 + 0.1, text='THE ZONE SHIFTS → SHIFT INTO THE NEXT GAP')
@@ -285,7 +285,7 @@ def build(words, voice, music=None):
     if not rm[2][1] > rm[1][1]:
         rm.pop(2)
     add('04-entry', t0, 'c4-r1', rm, [key(t0, CAM_CLOSE), key(t1, push(CAM_CLOSE, 0.95))],
-        markers(t0, t1) + [links(t0, t1), route('O4', m1['flash'], m1['p_hp_c'], g_flash - 0.3, t1), space(0, 5.3, t0 + 0.5, g_flash + 0.6, 0.9)]
+        markers(t0, t1) + [links(t0, t1), route('O4', m1['flash'], m1['p_hp_c'], g_flash - 0.3, t1), space(0, 6.0, t0 + 0.5, g_flash + 0.6, 0.9)]
         + passes('c4-r1', 0, 99, t0, t1) + [ring('O4', g_flash + 1.0, t1, GOLD, 1.0, True)],
         [pin('O4', 'TWO-HAND CATCH', W(16, 'catches'), W(16, 'pivots') - 0.1, 'gold'), pin('O4', 'PIVOTS · FACES THE RIM', W(16, 'pivots'), t1, 'gold')])
     item('tag', Ee(15) + 0.6, END - 0.5, n=4, title='High post & short corner') if False else None
@@ -343,7 +343,7 @@ def build(words, voice, music=None):
     cut['c5g'] = r3(S(26) - 0.25)
     run('05-bad', 'c5-bad', t0, cut['c5g'], S(25) + 0.2, 0.0, 0.95, ov=[links(t0, cut['c5g'], hull=True)])
     item('badge', S(25), cut['c5g'], text='MISTAKE', tone='red')
-    item('caption', S(25) + 0.2, cut['c5g'], text='THE BALL MOVES, NOBODY THREATENS', tone='red', sub='moving without threatening is not enough')
+    item('caption', S(25) + 0.2, cut['c5g'], text='THE BALL MOVES, NOBODY THREATENS', tone='red', sub='moving without threatening is not enough', pos='top', top=150)   # V4 F-002: off the ball
     cut['c5s'] = r3(S(27) - 0.25)
     mg5 = M['c5-good']
     run('05-good', 'c5-good', cut['c5g'], cut['c5s'], S(26) + 0.6, 0.0, 0.95,
@@ -377,7 +377,7 @@ def build(words, voice, music=None):
     t0 = cut['ch6']
     item('chapter', t0, W(30, 'Same') - 0.2, n=6, total=7, title='READING THE DEFENSE')
     reads = [('a-shoot', 31, 'LATE CLOSEOUT', 'SHOOT'), ('b-drive', 32, 'CLOSEOUT OUT OF CONTROL', 'DRIVE THE GAP'),
-             ('c-highpost', 33, 'NOBODY ON THE HIGH POST', 'HIT THE HIGH POST'), ('d-short', 34, 'LOW DEFENDER JUMPS OUT', 'HIT THE SHORT CORNER'),
+             ('c-highpost', 33, 'EMPTY HIGH POST', 'HIT THE HIGH POST'), ('d-short', 34, 'LOW DEFENDER JUMPS OUT', 'HIT THE SHORT CORNER'),
              ('e-reverse', 35, 'ZONE OVERPLAYS THIS SIDE', 'REVERSE THE BALL'), ('f-skip', 36, 'WEAK SIDE SINKS', 'SKIP IT')]
     cut['c6-a-shoot'] = r3(S(31) - 0.15)
     mA = M['c6-a-shoot']
@@ -403,7 +403,7 @@ def build(words, voice, music=None):
     t1 = cut['ch7']
     run('06-end', 'c6-f-skip', t0, t1, t0 + 0.05, M['c6-f-skip']['end'] - 0.0001 - (t1 - t0 - 0.05) * 0.0, 0.0, cams=[key(t0, CAM_PANEL), key(t1, CAM_PANEL)],
         ov=[links(t0, t1, hull=True)])
-    item('caption', W(37, 'Recognise') - 0.1, t1 + 0.2, text='RECOGNISE THE REACTION · DECIDE TOGETHER')
+    item('caption', W(37, 'Recognise') - 0.1, t1 + 0.2, text='RECOGNIZE THE REACTION · DECIDE TOGETHER')
 
     # ===================================================================================== CH7 COMPLETE POSSESSION
     t0 = cut['ch7']

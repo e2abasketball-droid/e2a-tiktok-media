@@ -29,7 +29,9 @@ def mix(a, b, w):
 
 
 LINEUP_5OUT = {'O1': 'TOP', 'O2': 'R_WING', 'O3': 'L_WING', 'O4': 'R_CORNER', 'O5': 'L_CORNER'}
-LINEUP_131 = {'O1': 'TOP', 'O2': 'R_WING', 'O3': 'L_WING', 'O4': 'HIGH_POST', 'O5': 'R_SHORT'}
+# V4 (13 Dec 2026, audit F-016, FIBA 3 s): every high-post spot is ON or above the free-throw line (y >= 5.95)
+HP = (0.0, 6.05)
+LINEUP_131 = {'O1': 'TOP', 'O2': 'R_WING', 'O3': 'L_WING', 'O4': HP, 'O5': 'R_SHORT'}
 
 
 # ------------------------------------------------------------------------------------------------ CHAPTER 1 (+2)
@@ -42,7 +44,9 @@ def c1_shift():
     c = p.pass_('O4', 'O2', 5.8, mark='p_back'); p.zone(5.8, 'R_WING', catch=c, onball='X2')
     c = p.pass_('O2', 'O1', 7.4, mark='p_top'); p.zone(7.4, 'TOP', catch=c)
     c = p.pass_('O1', 'O3', 8.8, mark='p_lwing'); p.zone(8.8, 'L_WING', catch=c, onball='X1')
-    c = p.pass_('O3', 'O5', 10.6, mark='p_lcorner'); p.zone(10.6, 'L_CORNER', catch=c, onball='X3')
+    c = p.pass_('O3', 'O5', 10.6, mark='p_lcorner')
+    # V4 F-004: X3 closes out 0.1 s later and stops 1.25 m short of the catcher, on the baseline side (the corner pass no longer brushes his hands)
+    p.zone(10.6, {**zone_spots('L_CORNER'), 'X3': (-5.6, 1.35)}, catch=c, onball='X3', react={'X3': 0.26})
     return reg(p)
 
 
@@ -50,7 +54,7 @@ def c1_shift():
 def c3_bad():
     """poor spacing: every attacker in front of a defender, two bigs in the paint; the zone barely moves"""
     p = Play('e2al-c3-bad', 'E2AL-001 ch3: ineffective spacing (attackers in front of defenders, crowded paint)')
-    off = {'O1': (-1.9, 8.35), 'O2': (1.9, 8.35), 'O3': (4.75, 3.45), 'O4': (-2.15, 3.85), 'O5': (1.05, 3.95)}
+    off = {'O1': (-1.9, 8.35), 'O2': (1.9, 8.35), 'O3': (4.75, 3.45), 'O4': (-2.75, 4.2), 'O5': (2.7, 3.2)}   # V4: crowded but outside the lane (3 s)
     p.start(off, zone_spots('TOP'))
     base = zone_spots('TOP')
     c = p.pass_('O1', 'O2', 1.4, mark='p1')
@@ -58,7 +62,7 @@ def c3_bad():
     c = p.pass_('O2', 'O3', 3.4, mark='p2', style='bounce')
     p.zone(3.4, {**base, 'X2': (1.6, 7.25), 'X1': (-1.2, 6.9), 'X4': (3.9, 2.95), 'X5': (0.5, 2.85)}, catch=c)
     c = p.pass_('O3', 'O2', 5.3, mark='p3', style='bounce')
-    p.zone(5.3, {**base, 'X2': (1.6, 7.25), 'X1': (-1.2, 7.0), 'X4': (3.5, 2.75)}, catch=c)
+    p.zone(5.3, {**base, 'X2': (1.25, 7.3), 'X1': (-1.2, 7.0), 'X4': (3.5, 2.75)}, catch=c)   # V4 F-005: X2 0.3 m off the bounce-pass lane
     return reg(p, end=7.2)
 
 
@@ -69,7 +73,7 @@ def c3_good():
     c = p.pass_('O1', 'O2', 2.0, mark='p1')
     p.zone(2.0, 'R_WING', catch=c, onball='X2')
     # the attackers re-space into the next gaps while the zone shifts
-    p.move('O4', 2.35, [(1.35, 4.85)], 'jog')           # ball-side high post, behind the dropping top defender
+    p.move('O4', 2.35, [(1.35, 6.0)], 'jog')           # ball-side high post, behind the dropping top defender
     p.move('O1', 2.4, [(-2.6, 8.4)], 'jog')            # opposite slot: the reversal pass
     p.move('O3', 2.5, [(-5.9, 4.4)], 'jog')            # weak-side gap, behind the weak-side low defender's view
     p.mark('respace', 2.35)
@@ -77,7 +81,7 @@ def c3_good():
 
 
 # ------------------------------------------------------------------------------------------------ CHAPTER 4
-C4_START = {'O1': 'TOP', 'O2': 'R_WING', 'O3': 'L_WING', 'O4': (-2.45, 5.35), 'O5': 'R_SHORT'}
+C4_START = {'O1': 'TOP', 'O2': 'R_WING', 'O3': 'L_WING', 'O4': (-2.8, 5.9), 'O5': 'R_SHORT'}
 C4_WING = {**zone_spots('R_WING'), 'X1': (-0.4, 6.2), 'X4': (4.45, 3.3)}
 
 
@@ -86,26 +90,26 @@ def c4_prefix(pid, title):
     p.start(C4_START, zone_spots('TOP'))
     c = p.pass_('O1', 'O2', 0.6, mark='p_wing')
     p.zone(0.6, C4_WING, catch=c, onball='X2')
-    p.move('O4', 1.05, [(-0.9, 5.5), (1.0, 5.4)], 'cut', tag='flash')    # flash to the free-throw line
+    p.move('O4', 1.05, [(-1.0, 5.4), (0.4, 5.55), (1.0, 6.0)], 'cut', tag='flash')   # V4: flash under X1, catch on the line    # flash to the free-throw line
     p.mark('flash', 1.05)
-    c = p.pass_('O2', 'O4', r3(p.m['O4'].t - 0.32), mark='p_hp')
+    c = p.pass_('O2', 'O4', r3(p.m['O4'].t - 0.32), mark='p_hp', fl=0.646)   # V4: V3 flight kept (voice anchors)
     return p, c
 
 
 def c4_reads():
     # READ 1: nobody steps up -> catch, square up, shoot
     p, c = c4_prefix('e2al-c4-r1', 'E2AL-001 ch4 read 1: high post catch, nobody steps up, shot')
-    p.zone(c - 0.2, {'X1': (-0.75, 6.45), 'X5': (1.75, 2.45)}, only={'X1', 'X5'})
+    p.zone(c - 0.2, {'X1': (-0.95, 6.55), 'X5': (1.75, 2.45)}, only={'X1', 'X5'})
     p.shot('O4', r3(c + 0.62), three=False)
     p.claim(type='open', player='O4', at='shot', min=1.8, says='nobody steps up: open shot at the free-throw line')
     reg(p, read=1)
     # READ 2: the middle defender steps up -> five cuts behind him from the short corner -> layup
     p, c = c4_prefix('e2al-c4-r2', 'E2AL-001 ch4 read 2: middle defender steps up, five cuts behind him')
-    p.zone(c - 0.25, {'X5': (0.2, 4.45)}, only={'X5'}, kinds={'X5': 'closeout'}, react={'X5': 0.0})
+    p.zone(c - 0.25, {'X5': (0.65, 4.7)}, only={'X5'}, kinds={'X5': 'closeout'}, react={'X5': 0.0})
     p.mark('stepup', c - 0.25)
     p.move('O5', r3(c + 0.05), [(3.0, 1.15), (2.0, 1.7)], 'cut', tag='dive')
     t_hit = r3(c + 0.42)
-    c2 = p.pass_('O4', 'O5', t_hit, style='bounce', lead=True, mark='p_sc')
+    c2 = p.pass_('O4', 'O5', t_hit, style='bounce', lead=True, mark='p_sc', fl=0.585)
     p.zone(t_hit + 0.15, {'X3': (-0.6, 2.05), 'X4': (3.55, 2.4)}, only={'X3', 'X4'})
     p.layup('O5', c2, finish=(0.6, 1.4))
     p.claim(type='open', player='O5', at='p_sc_c', min=1.5, says='the space behind the middle defender')
@@ -115,7 +119,7 @@ def c4_reads():
     p.zone(c - 0.2, {'X1': (0.2, 6.05), 'X2': (1.95, 4.7)}, only={'X1', 'X2'}, kinds={'X2': 'run'})
     p.mark('collapse', c - 0.2)
     t_out = r3(c + 0.55)
-    c2 = p.pass_('O4', 'O2', t_out, mark='p_out')
+    c2 = p.pass_('O4', 'O2', t_out, mark='p_out', fl=0.646)
     p.zone(t_out + 0.12, {'X2': (3.7, 5.7)}, only={'X2'}, kinds={'X2': 'closeout'}, react={'X2': 0.2})
     p.shot('O2', r3(c2 + 0.55), three=True)
     p.claim(type='open', player='O2', at='p_out_c', min=2.0, says='the open shooter on the perimeter')
@@ -150,16 +154,17 @@ def c5_good():
 def c5_skip():
     """quick reversal, then a skip pass over the top to the weak-side corner"""
     p = Play('e2al-c5-skip', 'E2AL-001 ch5: quick reversal + skip pass')
-    p.start({'O1': 'TOP', 'O2': 'R_WING', 'O3': 'L_WING', 'O4': (-1.1, 4.85), 'O5': 'R_SHORT'}, zone_spots('R_WING'), ball='O2')
+    p.start({'O1': 'TOP', 'O2': 'R_WING', 'O3': 'L_WING', 'O4': (-1.1, 6.0), 'O5': 'R_SHORT'}, zone_spots('R_WING'), ball='O2')
     c = p.pass_('O2', 'O1', 0.6, mark='p_rev1'); p.zone(0.6, 'TOP', catch=c)
     c = p.pass_('O1', 'O3', r3(c + 0.35), mark='p_rev2'); p.zone(p.marks['p_rev2'], {**zone_spots('L_WING'), 'X1': (-4.4, 5.7)}, catch=c, onball='X1')
     p.move('O2', r3(c - 0.2), [(6.0, 3.9), (6.85, 1.4)], 'jog', tag='drift')   # weak-side drift to the corner
     p.move('O5', r3(c - 0.1), [(2.6, 0.85), (-4.25, 0.95)], 'run', tag='baseline')
     t_skip = r3(max(c + 1.3, p.m['O2'].t - 0.2))
-    c2 = p.pass_('O3', 'O2', t_skip, style='overhead', mark='p_skip', arc=3.6)
+    c2 = p.pass_('O3', 'O2', t_skip, style='overhead', mark='p_skip', arc=3.4, z_cap=3.4)   # V4 F-001: apex <= 3.4 m
+    end_skip = t_skip + 1.765 + 1.8                    # V3 play length kept (the edit's time remaps)
     p.zone(t_skip + 0.1, {'X4': (6.0, 1.8), 'X5': (1.5, 2.3), 'X3': (-3.6, 1.5)}, only={'X4', 'X5', 'X3'}, react={'X4': 0.5}, onball='X4')
     p.claim(type='open', player='O2', at='p_skip_c', min=1.4, says='the skip pass reaches the weak side first (late closeout)')
-    return reg(p, end=c2 + 1.8)
+    return reg(p, end=end_skip)
 
 
 def c5_overload():
@@ -171,7 +176,7 @@ def c5_overload():
     p.move('O5', 2.6, [(3.2, 1.55)], 'jog')
     t = r3(p.m['O3'].t - 0.4)
     c = p.pass_('O1', 'O2', t, mark='p_wing')
-    p.zone(t, {**zone_spots('R_WING'), 'X2': (3.9, 6.6), 'X4': (5.75, 2.05), 'X5': (1.15, 2.45)}, catch=c, onball='X2')
+    p.zone(t, {**zone_spots('R_WING'), 'X1': (-0.75, 6.4), 'X2': (3.9, 6.6), 'X4': (5.75, 2.05), 'X5': (1.15, 2.45)}, catch=c, onball='X2')
     p.mark('overload', c)
     t2 = r3(c + 0.75)
     c2 = p.pass_('O2', 'O5', t2, style='bounce', mark='p_sc')
@@ -183,9 +188,9 @@ def c5_overload():
 def c5_drive():
     """attacking a hard closeout: fake, drive the gap, two defenders stop the ball, the next pass is open"""
     p = Play('e2al-c5-drive', 'E2AL-001 ch5: attack the closeout, drive the gap, next pass')
-    p.start({'O1': 'TOP', 'O2': 'R_WING', 'O3': 'L_WING', 'O4': 'HIGH_POST', 'O5': 'L_SHORT'}, zone_spots('TOP'))
+    p.start({'O1': 'TOP', 'O2': 'R_WING', 'O3': 'L_WING', 'O4': HP, 'O5': 'L_SHORT'}, zone_spots('TOP'))
     c = p.pass_('O1', 'O3', 0.6, mark='p_wing')
-    p.zone(0.6, {**zone_spots('L_WING'), 'X1': (-4.15, 6.3)}, catch=c, onball='X1', kinds={'X1': 'sprint'})
+    p.zone(0.6, {**zone_spots('L_WING'), 'X1': (-4.15, 6.3), 'X2': (0.4, 5.2)}, catch=c, onball='X1', kinds={'X1': 'sprint'})   # V4: X2 sits under the high post
     p.act('O3', {'type': 'face', 'from': c + 0.04, 'to': c + 0.42, 'face': 'rim'})
     p.mark('fake', c + 0.05)
     d0 = r3(c + 0.45)
@@ -201,7 +206,7 @@ def c5_drive():
 
 
 # ------------------------------------------------------------------------------------------------ CHAPTER 6
-C6_START = {'O1': 'TOP', 'O2': 'R_WING', 'O3': 'L_WING', 'O4': 'L_ELBOW', 'O5': 'R_SHORT'}
+C6_START = {'O1': 'TOP', 'O2': 'R_WING', 'O3': 'L_WING', 'O4': (-2.3, 6.0), 'O5': 'R_SHORT'}   # V4: elbow on the line
 
 
 def c6(pid, title):
@@ -233,8 +238,8 @@ def c6_reads():
     # C nobody on the high post -> hit the high post
     p, c = c6('e2al-c6-c-highpost', 'E2AL-001 ch6 C: top defender stays high, high post open')
     p.zone(0.5, {**W, 'X1': (-0.75, 7.25)}, catch=c, onball='X2')
-    p.move('O4', 0.95, [(-0.8, 5.35), (0.75, 5.2)], 'cut', tag='flash')
-    c2 = p.pass_('O2', 'O4', r3(p.m['O4'].t - 0.3), mark='p_hp')
+    p.move('O4', 0.95, [(-0.8, 5.7), (0.75, 6.0)], 'cut', tag='flash')
+    c2 = p.pass_('O2', 'O4', r3(p.m['O4'].t - 0.3), mark='p_hp', fl=0.674)
     p.claim(type='open', player='O4', at='p_hp_c', min=1.7, says='nobody on the high post')
     reg(p, read='highpost', end=c2 + 1.6)
     # D the low defender jumps out -> short corner
@@ -256,43 +261,44 @@ def c6_reads():
     # F the weak side sinks -> skip
     p, c = c6('e2al-c6-f-skip', 'E2AL-001 ch6 F: weak side sinks into the paint -> skip pass')
     p.zone(0.5, {**W, 'X1': (-0.25, 7.95), 'X3': (-0.6, 2.75)}, catch=c, onball='X2')
-    c2 = p.pass_('O2', 'O3', r3(c + 0.55), style='overhead', arc=3.6, mark='p_skip')
+    c2 = p.pass_('O2', 'O3', r3(c + 0.55), style='overhead', arc=3.4, mark='p_skip', z_cap=3.4)   # V4 F-001
+    end_f = p.marks['p_skip'] + 1.46 + 1.6             # V3 play length kept
     p.zone(p.marks['p_skip'] + 0.1, {'X3': (-4.0, 4.5), 'X1': (-2.2, 7.2)}, only={'X3', 'X1'}, onball='X3')
     p.claim(type='open', player='O3', at='p_skip_c', min=2.0, says='skip to the open weak side')
-    reg(p, read='skip', end=c2 + 1.6)
+    reg(p, read='skip', end=end_f)
 
 
 # ------------------------------------------------------------------------------------------------ CHAPTER 7
 def c7_full():
     """complete possession: entry, reversal (five runs the baseline), closeout attacked, high post, short corner finish"""
     p = Play('e2al-c7-full', 'E2AL-001 ch7: complete possession vs the 2-3 zone')
-    p.start({'O1': 'TOP', 'O2': 'R_WING', 'O3': 'L_WING', 'O4': (0.35, 5.3), 'O5': 'R_SHORT'}, zone_spots('TOP'))
-    c = p.pass_('O1', 'O2', 0.7, mark='p_entry'); p.zone(0.7, 'R_WING', catch=c, onball='X2')
-    p.move('O4', 1.0, [(0.9, 5.05)], 'adjust')
+    p.start({'O1': 'TOP', 'O2': 'R_WING', 'O3': 'L_WING', 'O4': (0.35, 6.0), 'O5': 'R_SHORT'}, zone_spots('TOP'))
+    c = p.pass_('O1', 'O2', 0.7, mark='p_entry'); p.zone(0.7, {**zone_spots('R_WING'), 'X1': (-0.2, 6.5)}, catch=c, onball='X2')   # V4: X1 beside the high post
+    p.move('O4', 1.0, [(0.9, 6.0)], 'adjust')
     c = p.pass_('O2', 'O1', r3(c + 0.85), mark='p_rev1')
     p.zone(p.marks['p_rev1'], 'TOP', catch=c)
     p.move('O5', r3(p.marks['p_rev1'] - 0.1), [(2.2, 0.62), (-2.2, 0.62), (-4.25, 0.95)], 'run', tag='baseline')
     p.mark('baseline', p.marks['p_rev1'] - 0.1)
-    p.move('O4', r3(p.marks['p_rev1'] + 0.2), [(-0.2, 5.4)], 'adjust')
+    p.move('O4', r3(p.marks['p_rev1'] + 0.2), [(-0.2, 6.05)], 'adjust')
     c = p.pass_('O1', 'O3', r3(c + 0.4), mark='p_rev2')
-    p.zone(p.marks['p_rev2'], {**zone_spots('L_WING'), 'X1': (-4.15, 6.3)}, catch=c, onball='X1')
+    p.zone(p.marks['p_rev2'], {**zone_spots('L_WING'), 'X1': (-4.15, 6.3), 'X2': (0.0, 5.1)}, catch=c, onball='X1')   # V4: X2 under the high post
     p.move('O1', r3(c + 0.1), [(-1.4, 8.7)], 'drift')
     # three attacks the closeout: fake, drive the gap between X1 and X3
     p.act('O3', {'type': 'face', 'from': c + 0.04, 'to': c + 0.36, 'face': 'rim'})
     p.mark('fake', c + 0.05)
     d0 = r3(c + 0.4)
     d1 = p.dribble('O3', d0, d0 + 1.0, [(-4.75, 5.75), (-3.75, 4.6)], mark='drive')
-    p.zone(d0 + 0.1, {'X3': (-3.45, 3.6), 'X2': (-2.6, 5.75)}, only={'X3', 'X2'}, kinds={'X3': 'shuffle'})
+    p.zone(d0 + 0.1, {'X3': (-3.45, 3.6), 'X2': (-2.95, 6.15)}, only={'X3', 'X2'}, kinds={'X3': 'shuffle'})
     p.zone(d0 + 0.45, {'X1': (-4.75, 6.1)}, only={'X1'})
     p.mark('two', d0 + 0.55)
-    p.move('O4', r3(d0 + 0.2), [(-0.6, 5.05)], 'adjust')
+    p.move('O4', r3(d0 + 0.2), [(-0.6, 6.0)], 'adjust')
     c = p.pass_('O3', 'O4', r3(d1 + 0.05), fl=0.45, mark='p_hp')
-    p.zone(p.marks['p_hp'] - 0.05, {'X5': (-0.2, 4.3)}, only={'X5'}, kinds={'X5': 'closeout'}, react={'X5': 0.0})
+    p.zone(p.marks['p_hp'] - 0.05, {'X5': (-0.45, 4.7)}, only={'X5'}, kinds={'X5': 'closeout'}, react={'X5': 0.0})
     p.mark('stepup', p.marks['p_hp'])
     # five reads the step-up and cuts from the short corner into the space behind X5
     p.move('O5', r3(c + 0.05), [(-3.3, 1.2), (-2.35, 1.6)], 'cut', tag='dive')
     t5 = r3(c + 0.6)
-    c5 = p.pass_('O4', 'O5', t5, style='bounce', lead=True, mark='p_sc', min_hold=0.6)
+    c5 = p.pass_('O4', 'O5', t5, style='bounce', lead=True, mark='p_sc', min_hold=0.6, fl=0.588)
     p.zone(t5 + 0.1, {'X4': (-0.15, 2.3), 'X3': (-3.6, 2.9)}, only={'X4', 'X3'}, react={'X4': 0.15})
     p.mark('late', t5 + 0.1)
     p.layup('O5', c5, finish=(-0.75, 1.35))

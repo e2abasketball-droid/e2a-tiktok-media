@@ -280,7 +280,10 @@ class Play:
             self.ball.append({'type': 'hold', 'player': self.holder, 'from': r3(self.tb), 'to': r3(t), **kw})
             self.tb = t
 
-    def pass_(self, a, b, t0, style='chest', fl=None, lead=False, arc=None, mark=None, eyes=0.35, min_hold=1.0):
+    def pass_(self, a, b, t0, style='chest', fl=None, lead=False, arc=None, mark=None, eyes=0.35, min_hold=1.0, z_cap=None):
+        """z_cap (opt-in, 13 Dec 2026, E2AL-001 V4 audit F-001): the V3.3 engine flies every pass as a gravity parabola
+        between the body release / catch points, so its apex grows with the flight time (rise = g*T^2/8): a 1.77 s skip
+        peaked at 5.4 m and left the frame. With z_cap the flight is shortened (t0 kept) so the apex stays <= z_cap m."""
         assert a == self.holder, ('pass from a player without the ball', a, self.holder, t0)
         if self.ball and self.ball[-1]['type'] == 'pass':
             t0 = max(t0, self.tb + min_hold)  # catch -> re-direct: 1.0 s default (no ball whip when the pass turns ~180 deg)
@@ -288,6 +291,9 @@ class Play:
         pa, pb = self.pos(a, t0), self.pos(b, t0 + (fl or 0.6))
         d = math.hypot(pa[0] - pb[0], pa[1] - pb[1])
         fl = fl or flight(style, d)
+        if z_cap:
+            zmid = 1.75 if style == 'overhead' else 1.35     # mean of release and catch heights (V3.3 bodies: ~1.6 m)
+            fl = min(fl, math.sqrt(8 * max(0.2, z_cap - zmid) / 9.81))
         t1 = r3(t0 + fl)
         ev = {'type': 'pass', 'from': a, 'to': b, 't0': r3(t0), 't1': t1, 'style': style, 'eyes': eyes}
         if style == 'overhead':

@@ -25,7 +25,9 @@ export type LearnItem = Timed &
     | {type: 'chapter'; n: number; total: number; title: string; sub?: string}
     | {type: 'tag'; n: number; title: string}
     | {type: 'point'; heading: string; items: Pt[]; side?: 'right' | 'left'}
-    | {type: 'caption'; text: string; tone?: 'gold' | 'white' | 'red'; sub?: string}
+    /** pos / top (13 Dec 2026, E2AL-001 V4 audit F-002, opt-in): 'top' puts the lower third at the top of the frame
+     *  (`top` px, default 150 = under the top-right MISTAKE badge) when the action is in the lower half */
+    | {type: 'caption'; text: string; tone?: 'gold' | 'white' | 'red'; sub?: string; pos?: 'bottom' | 'top'; top?: number}
     | {type: 'badge'; text: string; tone?: 'gold' | 'white' | 'red'}
     /** Common Mistakes verdict (9 Dec, owner review of E2AL-002): a 2-3 word stamp when a mistake or its correct version
      *  starts ("MISTAKE #3", "THE RIGHT WAY"); big at the top for `hold` s, then it settles into the top-right badge
@@ -155,12 +157,14 @@ const Caption: React.FC<{s: Extract<LearnItem, {type: 'caption'}>; age: number; 
   const o = fade(age, dur, 0.3, 0.3);
   const c = toneCol(s.tone);
   return (
-    <div style={{position: 'absolute', left: 0, right: 0, bottom: 92, display: 'flex', justifyContent: 'center', opacity: o, transform: `translateY(${(1 - easeOut(age / 0.35)) * 16}px)`}}>
+    // 13 Dec 2026 (E2AL-001 V4 audit F-006): bottom 92 -> 124 px so a wide caption clears the legend (bottom-left,
+    // 976-1024 px); F-007: the red sub-line is a lighter red on navy (#FF8A7E, contrast >= 4.5:1; was #E5483A ~3.9:1)
+    <div style={{position: 'absolute', left: 0, right: 0, ...(s.pos === 'top' ? {top: s.top ?? 150} : {bottom: 124}), display: 'flex', justifyContent: 'center', opacity: o, transform: `translateY(${(1 - easeOut(age / 0.35)) * (s.pos === 'top' ? -16 : 16)}px)`}}>
       <div style={{display: 'flex', alignItems: 'stretch', boxShadow: '0 8px 30px rgba(0,0,0,0.35)'}}>
         <div style={{width: 8, background: c}} />
         <div style={{background: `rgba(${NAVY_RGB},0.9)`, padding: '16px 30px 14px'}}>
           <div style={{font: `400 46px/1 ${ANTON}`, color: WHITE, letterSpacing: 2}}>{s.text}</div>
-          {s.sub && <div style={{font: `600 22px ${INTER}`, color: c, letterSpacing: 4, marginTop: 8, textTransform: 'uppercase'}}>{s.sub}</div>}
+          {s.sub && <div style={{font: `600 22px ${INTER}`, color: s.tone === 'red' ? '#FF8A7E' : c, letterSpacing: 4, marginTop: 8, textTransform: 'uppercase'}}>{s.sub}</div>}
         </div>
       </div>
     </div>

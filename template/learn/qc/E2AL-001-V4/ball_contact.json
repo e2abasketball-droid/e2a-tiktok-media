@@ -1,0 +1,50 @@
+{
+ "contact": 0,
+ "near": 4,
+ "hits": [
+  {
+   "play": "e2al-c3-bad",
+   "event": "pass O2→O3 (bounce)",
+   "t0": 3.4,
+   "t1": 4.16,
+   "level": "NEAR",
+   "player": "X2",
+   "at": 3.47,
+   "dist": 0.63,
+   "z": 0.86
+  },
+  {
+   "play": "e2al-c4-r2",
+   "event": "pass O4→O5 (bounce)",
+   "t0": 3.982,
+   "t1": 4.567,
+   "level": "NEAR",
+   "player": "X5",
+   "at": 4.13,
+   "dist": 0.63,
+   "z": 0.5
+  },
+  {
+   "play": "e2al-c5-skip",
+   "event": "pass O3→O2 (overhead)",
+   "t0": 5.916,
+   "t1": 7.076,
+   "level": "NEAR",
+   "player": "X1",
+   "at": 5.99,
+   "dist": 0.73,
+   "z": 2.37
+  },
+  {
+   "play": "e2al-c6-d-short",
+   "event": "pass O2→O5 (bounce)",
+   "t0": 2.236,
+   "t1": 3.037,
+   "level": "NEAR",
+   "player": "X4",
+   "at": 2.32,
+   "dist": 0.63,
+   "z": 0.77
+  }
+ ]
+}
