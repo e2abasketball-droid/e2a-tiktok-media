@@ -35,7 +35,7 @@ from trap131 import Trap131Play, trap131_spots as Z, side_trap_spots  # noqa: E4
 
 ALL = {}
 C = 'e2a-learn-trap131'
-OSET = {'O1': (0.6, 17.4), 'O2': (6.0, 7.2), 'O3': (-5.9, 8.4), 'O4': (6.75, 1.45), 'O5': (-2.6, 3.4)}
+OSET = {'O1': (0.6, 17.4), 'O2': (6.0, 7.2), 'O3': (-5.9, 8.4), 'O4': (6.75, 1.45), 'O5': (-2.9, 3.4)}   # V2 C-035-1: weak-side block outside the lane (|x| > 2.60 incl. feet margin)
 TRAP_BALL = (5.9, 12.1)
 
 
@@ -153,11 +153,11 @@ def ctrap_base(pid, title, front=True):
     # slow, high pass into the corner: trap on the catch
     t2 = r3(c + 1.5)
     c2 = p.pass_('O2', 'O4', t2, style='overhead', arc=3.2, fl=1.05, mark='p_corner')
-    p.move('O5', r3(c + 0.2), [(-1.0, 5.0), (1.2, 3.7), (2.3, 2.3)], 'jog', tag='post up')
+    p.move('O5', r3(c - 0.6), [(-1.0, 5.0), (1.2, 3.7), (2.8, 2.2)], 'jog', tag='post up')   # V2 C-035-1: crosses without stopping, posts on the outer block
     p.move('O2', r3(t2 + 0.3), [(5.6, 7.9)], 'jog', tag='lift')
     tr = dict(Z('R_CORNER_TRAP'))
     if front:
-        tr['X3'] = (3.15, 2.0)
+        tr['X3'] = (3.7, 1.75)                   # V2: fronts O5 on the outer block (2.8, 2.2)
     else:
         tr['X3'] = (1.9, 4.6)                    # stays high: the post is open
     p.zone(t2, {k: v for k, v in tr.items() if k != 'X3'}, catch=c2, onball='X5', kinds={'X4': 'run', 'X5': 'closeout'})
@@ -216,7 +216,7 @@ def behind():
     # 3) the skip: the weak-side wing closes out short, everybody slides (basket first: X5 to the rim)
     ts = r3(e + 2.3)
     p.move('O1', r3(e + 0.4), [(6.0, 12.3)], 'adjust', tag='pivot')
-    c = p.lob('O1', 'O3', ts, arc=3.9, over_trap=['X1', 'X4'], mark='skip', speed=8.6)
+    c = p.lob('O1', 'O3', ts, arc=3.2, over_trap=['X1', 'X4'], mark='skip', speed=8.6)   # V2 C-035-2: 3.9 -> 3.2 (flight capped)
     p.zone(ts, {'X2': (-4.6, 8.55), 'X1': (-2.3, 9.4), 'X3': (-1.4, 6.0), 'X5': (-0.4, 2.7), 'X4': (1.9, 5.4)}, catch=c, onball='X2',
            react={'X2': 0.0, 'X1': 0.05, 'X3': 0.1, 'X5': 0.0, 'X4': 0.1}, kinds={'X2': 'closeout', 'X1': 'run', 'X4': 'run', 'X5': 'run', 'X3': 'run'})
     stance(p, 'X2', 'O3', c - 0.2, c + 1.6)
@@ -248,12 +248,13 @@ def gamble():
     tb = r3(d + 0.05)
     c2 = p.pass_('O5', 'O4', tb, style='bounce', fl=0.45, mark='p_dump')
     p.claim(type='open', player='O4', at='p_dump_c', min=1.3, says='four on three: nobody left for the cutter')
+    p.move('O5', r3(tb + 0.35), [(-0.9, 6.6)], 'jog', tag='clear the lane')   # V2 C-035-1: out of the lane after the dump pass
     p.layup('O4', c2, finish=(0.5, 1.35), v_gather=1.8)
     return reg(p, 'gamble')
 
 
 # --------------------------------------------------------------------------------------------- CH8: abandon the trap
-OSET_E = {'O1': (0.6, 17.4), 'O2': (6.0, 7.2), 'O3': (-5.9, 8.4), 'O4': (-2.6, 17.0), 'O5': (-2.6, 3.4)}
+OSET_E = {'O1': (0.6, 17.4), 'O2': (6.0, 7.2), 'O3': (-5.9, 8.4), 'O4': (-2.6, 17.0), 'O5': (-2.9, 3.4)}
 
 
 def escape_base(pid, title):
@@ -392,7 +393,7 @@ def m_split():
     p.move('X1', r3(e + 0.3), [(4.0, 11.2)], 'run', tag='chases')
     p.move('X3', r3(e + 0.45), [(2.2, 8.2)], 'run', tag='steps up')
     p.move('X2', r3(e + 0.9), [(1.6, 4.4)], 'shuffle', tag='steps up')
-    p.move('O5', r3(e + 0.6), [(-1.5, 2.4)], 'jog', tag='duck in')
+    p.move('O5', r3(e + 1.7), [(-1.5, 2.4)], 'cut', tag='duck in')   # V2 C-035-1: later duck-in (3-sec)
     tp = r3(d + 0.3)
     c = p.pass_('O1', 'O5', tp, style='bounce', fl=0.55, mark='p_dump')
     p.claim(type='open', player='O5', at='p_dump_c', min=1.3, says='four on three after the split')
@@ -409,7 +410,7 @@ def m_shooter():
     p.move('X2', r3(e - 1.3), [(0.1, 2.3)], 'run', tag='sinks too deep, ball only')
     p.move('O3', r3(e), [(-6.2, 7.4)], 'jog', tag='drift')
     ts = r3(e + 1.2)
-    c = p.lob('O1', 'O3', ts, arc=3.9, over_trap=['X1', 'X4'], mark='skip', speed=8.8)
+    c = p.lob('O1', 'O3', ts, arc=3.4, over_trap=['X1', 'X4'], mark='skip', speed=8.8)   # V2 C-035-2: 3.9 -> 3.4 (13 m skip: <= 14 m/s needs T >= 0.93 s)
     p.claim(type='open', player='O3', at='skip_c', min=3.5, says='the weak-side shooter is lost')
     face(p, 'O3', c + 0.02, 0.4)
     p.move('X2', r3(ts + 0.75), [(-4.7, 6.5)], 'closeout', tag='too late')

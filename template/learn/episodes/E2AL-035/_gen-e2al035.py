@@ -61,7 +61,7 @@ C_HALF_P = cam(R_HALF, pitch=38, safe=(0.03, 0.34, 0.12, 0.2))
 C_TRAP = cam((0.5, 7.8, 6.0, 15.6), pitch=44, safe=CLOSE)      # the sideline trap near the centre line
 C_UP = cam((-3.0, 7.8, 8.0, 17.6), pitch=44, safe=CLOSE)
 C_LINES = cam((0.6, 8.8, 9.0, 16.4), pitch=50, safe=CLOSE)     # the trap + centre line + sideline       # bring-up and steer
-C_CORNER = cam((-1.0, 7.6, -0.4, 7.8), pitch=44, safe=CLOSE)   # corner trap
+C_CORNER = cam((-1.0, 7.6, -0.4, 11.4), pitch=44, safe=CLOSE)  # corner trap; V2 (SYS-9): up to y 11.4 so the outlets (wing, pass back) stay in frame
 C_INTRO = {**C_MAIN, 'yaw': -26, 'pitch': 46, 'dist': r3(C_MAIN['dist'] * 0.9)}
 C_OUT = {**C_MAIN, 'yaw': 18, 'pitch': 48}
 key = lambda at, rig, ease='inOut': {'at': r3(at), 'rig': rig, 'ease': ease}
@@ -240,7 +240,7 @@ def build(words, voice, music=None):
          [links(t0 + 0.3, gt - 0.1), protect(gc, gt - 0.1, ('X5',))] +
          [route(p, 1.2, DUR['align'], gt, t1, GOLD) for p in DEF], maxv=1.0)
     item('caption', S(2), gc - 0.1, text='SAME FIVE SPOTS · A DIFFERENT MISSION')
-    item('caption', gc, gt - 0.1, text='CONSERVATIVE 1-3-1 ZONE · PROTECT THE PAINT · CONTAIN', sub='E2AL-013', tone='white')
+    item('caption', gc, gt - 0.1, text='CONSERVATIVE ZONE · CONTAIN', sub='The 1-3-1 Zone Defense', tone='white')   # V2 C-035-3 (SYS-11): cite by title
     item('caption', gt, t1 + 0.1, text='1-3-1 HALF-COURT TRAP · PICK UP NEAR HALF COURT · ATTACK')
     t0, t1 = t1, nxt(4)
     clip('01-goals', t0, t1, 'strap', [(t0, 0.4), (W(3, 'trap'), ms['trap'] - 0.1), (t1, ms['lob'] - 0.15)], hold(C_MAIN_P, t0, t1),
@@ -271,7 +271,7 @@ def build(words, voice, music=None):
     ats = [gw - 2.0, gw, gw + 0.2, W(7, 'middle'), W(7, 'baseline')]
     clip('02-roles', gw - 0.15, t1, 'align', [(gw - 0.15, DUR['align'] - 1.2), (t1, DUR['align'])], drift(C_MAIN, gw - 0.15, t1, 9, 0.95),
          [resp(gw - 0.15, t1, ats)], maxv=0.2)
-    item('caption', gw, S(7) - 0.1, text='WINGS: TRAP ON THE SIDELINE · GUARD THE PASS DOWN THE LINE')
+    item('caption', gw, S(7) - 0.1, text='WINGS: TRAP THE SIDELINE · GUARD DOWN THE LINE')   # V2 SYS-7: shorter
     item('caption', W(7, 'middle'), W(7, 'baseline') - 0.1, text='MIDDLE: HIGH POST + CENTRAL LANE')
     item('caption', W(7, 'baseline'), t1 + 0.1, text='BASELINE: THE BASKET + BOTH CORNERS')
     t0, t1 = t1, chcut(3)
@@ -322,7 +322,7 @@ def build(words, voice, music=None):
     clip('04-lines', t0, t1, 'strap', [(t0, ms['trap'] + 0.6), (t1, ms['trap'] + 1.2)], drift(C_LINES, t0, t1, 6, 0.96),
          [trapz('O1', TR, ms['trap'], t0, t1), ftext('CENTRE LINE', 2.2, 14.5, S(16), t1, 0.62, RED), ftext('BACKCOURT', 2.2, 15.7, W(16, 'cannot') - 0.2, t1, 0.55, RED),
           ftext('SIDELINE', 8.35, 11.6, W(16, 'sideline') - 0.2, t1, 0.55, RED)], [], maxv=0.3)
-    item('caption', W(16, 'Once'), gce - 0.1, text='BOTH FEET + BALL IN THE FRONTCOURT: IT CANNOT GO BACK', sub='FIBA Art. 28 · Art. 30')
+    item('caption', W(16, 'Once'), gce - 0.1, text='BALL + BOTH FEET OVER: NO WAY BACK', sub='FIBA Art. 28 · 30')   # V2 SYS-7: shorter
     item('caption', gce, t1 + 0.1, text='CENTRE LINE = THIRD DEFENDER · SIDELINE = FOURTH')
     t0, t1 = t1, nxt(18)
     clip('04-five', t0, t1, 'strap', [(t0, ms['trap'] + 1.2), (t1, ms['lob'] - 0.15)], drift(C_TRAP, t0, t1, -6, 0.95),
@@ -392,8 +392,8 @@ def build(words, voice, music=None):
     clip('07-deflect', t0, t1, 'ctrap', [(t0, mc['lob'] - 0.5), (W(29, 'catch'), mc['lob'] + 0.2), (t1, mc['run'] + 0.6)], drift(C_CORNER, t0, t1, -6, 0.95),
          passes('ctrap', mc['lob'] - 0.1, 99, t0, t1) + [trapz('O4', CT, mc['trap'], t0, t1, fade=mc['lob'] + 0.2)],
          [pin('X1', 'CATCH IT', W(29, 'catch'), t1, 'gold')], maxv=0.7)
-    item('caption', S(29), W(29, 'If') - 0.1, text='DEFLECT IT OR CATCH IT')
-    item('caption', W(29, 'If'), t1 + 0.1, text='IF IT BEATS YOU · RECOVER TO YOUR AREA', tone='white')
+    item('caption', S(29), W(29, 'If') - 0.1, text='DEFLECT OR CATCH')   # V2 SYS-7: shorter
+    item('caption', W(29, 'If'), t1 + 0.1, text='BEATEN? RECOVER TO YOUR AREA', tone='white')   # V2 SYS-7: shorter
     t0, t1 = t1, nxt(31)
     gj = W(30, 'jumps')
     clip('07-gamble', t0, t1, 'gamble', [(t0, mg['gamble'] - 1.0), (gj, mg['gamble'] - 0.1), (W(30, 'passer'), mg['p_hp'] - 0.2), (W(30, 'layup'), mg['layup'] - 0.1),
@@ -560,6 +560,24 @@ def build(words, voice, music=None):
     item('bug', S(0) + 1.8, cut['outro'])
     item('progress', S(0) + 1.4, cut['outro'], marks=[r3(c) for c in chs[1:]], end=r3(cut['outro']))
 
+    # SYS-7 (13 Dec 2026, owner QA; same pass as E2AL-017 V2): reading time. A caption needs words / 3.3 + 0.6 s; a short
+    # one keeps its 'from' (voice anchor) and is held longer, up to the next caption. Whatever still cannot be read is reported.
+    caps = sorted([o for o in learn if o['type'] == 'caption'], key=lambda o: o['from'])
+    for c, nx in zip(caps, caps[1:] + [None]):
+        need = len((c['text'] + ' ' + c.get('sub', '')).split()) / 3.3 + 0.6
+        if c['to'] - c['from'] < need - 1e-3:
+            c['to'] = r3(min(c['from'] + need, nx['from'] if nx else c['from'] + need))
+            if c['to'] - c['from'] < need - 0.05:
+                print(f"SYS-7 short caption {c['from']:.2f} {c['to'] - c['from']:.2f}s < {need:.2f}s: {c['text']}", file=sys.stderr)
+    pts = sorted([o for o in learn if o['type'] == 'point'], key=lambda o: o['from'])
+    for c, nx in zip(pts, pts[1:] + [None]):
+        need = max(it['at'] + len(it['text'].split()) / 3.3 + 0.6 for it in c['items'])
+        if c['to'] < need - 1e-3:
+            nxc = min([o['from'] + 0.2 for o in learn if o['type'] in ('chapter', 'diagram', 'summary', 'outro') and o['from'] > c['from']] or [need])
+            c['to'] = r3(max(c['to'], min(need, nx['from'] if nx else need, nxc)))
+            if c['to'] < need - 0.05:
+                print(f"SYS-7 short point panel {c['from']:.2f} '{c['heading']}': last item {c['to'] - max(i['at'] for i in c['items']):.2f}s", file=sys.stderr)
+
     ep = {'id': 'e2al-035-131-half-court-trap', 'title': 'E2A LEARN 035 - The 1-3-1 Half-Court Trap', 'fps': 30, 'voice': voice,
           'tail': r3(END - words[-1]['end']), 'autoSfx': False, 'pinV2': True, 'env': 'cinema', 'athleteRenderer': 'v33',
           'words': [{'text': w['text'], 'start': w['start'], 'end': w['end']} for w in words], 'noSubtitles': True,
@@ -581,6 +599,14 @@ if __name__ == '__main__':
     ap.add_argument('--meta')
     a = ap.parse_args()
     props, meta = build(json.load(open(a.words)), a.voice, a.music)
+    # SYS-3 (13 Dec 2026): a caption never covers the ball or the ball carrier (bottom strip -> top, else fail)
+    sys.path.insert(0, os.path.join(T, 'learn', 'tools'))
+    from caption_cover import place_captions  # noqa: E402
+    left = place_captions(props)
+    assert not left, ('SYS-3: captions cover the action at the bottom and at the top: reframe', left)
+    tops = [round(c['from'], 2) for c in props['learn'] if c.get('pos') == 'top']
+    if tops:
+        print('SYS-3 captions moved to the top at', tops, file=sys.stderr)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     json.dump(props, open(a.out, 'w'))
     if a.meta:

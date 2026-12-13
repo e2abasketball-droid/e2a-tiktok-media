@@ -30,7 +30,7 @@
  },
  "e2al35-ctrap": {
   "title": "E2AL-035 ch5 + game 2: corner trap on the catch, post fronted, pass back denied, lob picked off",
-  "duration": 13.318,
+  "duration": 13.148,
   "marks": {
    "start": 0.0,
    "bringup": 0.3,
@@ -39,18 +39,18 @@
    "p_wing": 2.974,
    "p_wing_c": 3.746,
    "p_corner": 5.246,
-   "p_corner_c": 6.296,
-   "trap": 6.296,
-   "lob": 7.996,
-   "p_lob": 7.996,
-   "p_lob_c": 8.736,
-   "run": 9.136,
-   "end": 13.318
+   "p_corner_c": 6.126,
+   "trap": 6.126,
+   "lob": 7.826,
+   "p_lob": 7.826,
+   "p_lob_c": 8.566,
+   "run": 8.966,
+   "end": 13.148
   }
  },
  "e2al35-ctrapbad": {
   "title": "E2AL-035 ch5: an unsupported corner trap, the post is open: bounce pass, layup",
-  "duration": 11.052,
+  "duration": 11.455,
   "marks": {
    "start": 0.0,
    "bringup": 0.3,
@@ -59,20 +59,20 @@
    "p_wing": 2.974,
    "p_wing_c": 3.746,
    "p_corner": 5.246,
-   "p_corner_c": 6.296,
-   "trap": 6.296,
-   "p_post": 7.296,
-   "p_post_c": 7.846,
-   "layup": 9.452,
-   "layup_in": 9.852,
-   "gather": 8.854,
-   "end": 11.052
+   "p_corner_c": 6.126,
+   "trap": 6.126,
+   "p_post": 7.126,
+   "p_post_c": 7.676,
+   "layup": 9.855,
+   "layup_in": 10.255,
+   "gather": 9.257,
+   "end": 11.455
   },
   "mistake": "unsupported-corner-trap"
  },
  "e2al35-behind": {
   "title": "E2AL-035 ch6: behind the trap: high-post flash fronted, corner cut taken, skip -> short closeout, everybody slides",
-  "duration": 10.148,
+  "duration": 9.463,
   "marks": {
    "start": 0.0,
    "bringup": 0.3,
@@ -84,8 +84,8 @@
    "flash": 4.683,
    "cut": 5.183,
    "skip": 6.583,
-   "skip_c": 8.148,
-   "end": 10.148
+   "skip_c": 7.463,
+   "end": 9.463
   }
  },
  "e2al35-gamble": {
@@ -137,7 +137,7 @@
  },
  "e2al35-m_basket": {
   "title": "E2AL-035 ch9 #7: everybody chases the ball, nobody protects the rim: back cut, layup",
-  "duration": 12.182,
+  "duration": 11.491,
   "marks": {
    "start": 0.0,
    "bringup": 0.3,
@@ -150,11 +150,11 @@
    "reverse2": 6.325,
    "reverse2_c": 7.115,
    "p_cut": 8.115,
-   "p_cut_c": 9.534,
-   "layup": 10.582,
-   "layup_in": 10.982,
-   "gather": 9.984,
-   "end": 12.182
+   "p_cut_c": 8.843,
+   "layup": 9.891,
+   "layup_in": 10.291,
+   "gather": 9.293,
+   "end": 11.491
   },
   "mistake": "no-rim-protection"
  },
@@ -200,7 +200,7 @@
  },
  "e2al35-m_angle": {
   "title": "E2AL-035 ch9 #3: X4 comes from above: the dribbler turns back to the middle",
-  "duration": 9.387,
+  "duration": 9.362,
   "marks": {
    "start": 0.0,
    "bringup": 0.3,
@@ -211,8 +211,8 @@
    "angle": 4.056,
    "middle": 4.306,
    "p_kick": 6.815,
-   "p_kick_c": 7.787,
-   "end": 9.387
+   "p_kick_c": 7.762,
+   "end": 9.362
   },
   "mistake": "poor-angle"
  },
@@ -240,7 +240,7 @@
  },
  "e2al35-m_shooter": {
   "title": "E2AL-035 ch9 #5: X2 sinks under the rim and loses the weak-side shooter: skip, open three",
-  "duration": 10.128,
+  "duration": 9.421,
   "marks": {
    "start": 0.0,
    "bringup": 0.3,
@@ -250,10 +250,10 @@
    "trigger": 3.733,
    "trap": 4.283,
    "skip": 5.483,
-   "skip_c": 7.158,
-   "shot": 7.858,
-   "shot_in": 8.928,
-   "end": 10.128
+   "skip_c": 6.451,
+   "shot": 7.151,
+   "shot_in": 8.221,
+   "end": 9.421
   },
   "mistake": "lost-shooter"
  }
