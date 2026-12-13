@@ -242,7 +242,7 @@ def c7_diag():
     p.move('O3', rel + 0.3, [(0.6, 21.6)], 'adjust')
     p.move('O2', d0 - 0.3, [(-4.8, 18.6), (-5.2, 12.8)], 'sprint', tag='far lane')
     t2 = r3(e + 0.05)
-    c2 = p.lob('O1', 'O2', t2, arc=3.1, lead=True, mark='diagonal', speed=10.0)
+    c2 = p.lob('O1', 'O2', t2, arc=3.6, lead=True, mark='diagonal', speed=10.0)  # V2 SYS-2: capped flight (apex 3.6 <= 4.0 m), 3.1 gave a 15 m/s pass
     p.mark('far', t2 - 0.5)
     p.press(t2, 'FORWARD', -1, over={'X2': (-1.6, 15.4), 'X4': (-2.8, 7.8), 'X5': (2.8, 9.4), 'X3': (3.0, 14.0), 'X1': (3.2, 18.0)},
             kinds={'X4': 'run'})

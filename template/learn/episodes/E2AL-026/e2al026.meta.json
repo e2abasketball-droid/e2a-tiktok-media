@@ -1,22 +1,22 @@
 {
- "duration": 385.849,
+ "duration": 383.809,
  "cuts": {
   "ch1": 12.937,
-  "ch2": 34.22,
-  "ch3": 61.46,
-  "ch4": 85.96,
-  "ch5": 112.12,
-  "ch6": 131.16,
-  "ch7": 148.48,
-  "ch8": 176.94,
-  "ch9": 195.74,
-  "ch10": 215.82,
-  "ch11": 235.7,
-  "replay": 281.092,
-  "ch12": 305.442,
-  "ch13": 359.702,
-  "summary": 363.002,
-  "outro": 379.449
+  "ch2": 32.18,
+  "ch3": 59.42,
+  "ch4": 83.92,
+  "ch5": 110.08,
+  "ch6": 129.12,
+  "ch7": 146.44,
+  "ch8": 174.9,
+  "ch9": 193.7,
+  "ch10": 213.78,
+  "ch11": 233.66,
+  "replay": 279.052,
+  "ch12": 303.402,
+  "ch13": 357.662,
+  "summary": 360.962,
+  "outro": 377.409
  },
  "chapters": [
   {
@@ -32,62 +32,62 @@
   {
    "n": 2,
    "title": "Recognizing the 1-2-2 press",
-   "start": 34.22
+   "start": 32.18
   },
   {
    "n": 3,
    "title": "Initial offensive alignment",
-   "start": 61.46
+   "start": 59.42
   },
   {
    "n": 4,
    "title": "Creating multiple inbound options",
-   "start": 85.96
+   "start": 83.92
   },
   {
    "n": 5,
    "title": "Attacking the first defensive line",
-   "start": 112.12
+   "start": 110.08
   },
   {
    "n": 6,
    "title": "Using the middle of the court",
-   "start": 131.16
+   "start": 129.12
   },
   {
    "n": 7,
    "title": "Passing between defensive lines",
-   "start": 148.48
+   "start": 146.44
   },
   {
    "n": 8,
    "title": "Ball reversal",
-   "start": 176.94
+   "start": 174.9
   },
   {
    "n": 9,
    "title": "Avoiding sideline traps",
-   "start": 195.74
+   "start": 193.7
   },
   {
    "n": 10,
    "title": "Attacking the back line",
-   "start": 215.82
+   "start": 213.78
   },
   {
    "n": 11,
    "title": "Creating numerical advantages",
-   "start": 235.7
+   "start": 233.66
   },
   {
    "n": 12,
    "title": "Common mistakes",
-   "start": 305.442
+   "start": 303.402
   },
   {
    "n": 13,
    "title": "Key takeaways",
-   "start": 359.702
+   "start": 357.662
   }
  ],
  "speeds": {
@@ -99,11 +99,11 @@
    0.5
   ],
   "01-025": [
-   0.24,
+   0.34,
    0.9
   ],
   "01-principles": [
-   0.83
+   0.8
   ],
   "02-shape": [
    0.32
@@ -164,13 +164,13 @@
   "07-diag": [
    0.61,
    0.26,
-   0.63,
+   0.45,
    1.0
   ],
   "08-shift": [
    0.2,
    0.69,
-   0.49
+   0.48
   ],
   "08-attack": [
    1.12,
@@ -188,7 +188,7 @@
   "09-trapped": [
    0.46,
    0.36,
-   0.99
+   0.93
   ],
   "10-decide": [
    0.2,
@@ -211,7 +211,7 @@
   ],
   "11-3v2": [
    0.2,
-   0.98,
+   0.94,
    1.12,
    0.61
   ],
@@ -223,10 +223,10 @@
    1.12
   ],
   "11-live": [
-   1.01
+   0.99
   ],
   "11-replay1": [
-   0.6,
+   0.56,
    1.12,
    1.12,
    1.12,
@@ -272,7 +272,7 @@
    1.0
   ],
   "12-m4-bad": [
-   0.67
+   0.61
   ],
   "12-m4-good": [
    1.0

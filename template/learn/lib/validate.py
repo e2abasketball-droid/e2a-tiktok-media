@@ -206,7 +206,9 @@ def check_play(pl):
     def in_zone(p):
         if abs(p[0]) > 2.60:
             return False
-        return p[1] <= 5.95 or (full and p[1] >= 28.0 - 5.95)
+        # full court (learn/lib/fullcourt.py): y is measured from the endline of the basket the offence ATTACKS, so only that
+        # restricted area counts (art. 26 applies in the frontcourt only; the far lane is the offence's own backcourt)
+        return p[1] <= 5.95
 
     t3 = []
     for k in OFF:

@@ -23,6 +23,11 @@ TAIL = 3.6          # end card after "More than a game."
 PAUSES = {0: 1.0, 1: 0.5, 2: 1.1, 3: 1.1, 4: 0.5, 5: 1.1, 6: 1.1, 7: 1.1, 8: 0.5, 9: 1.1, 10: 1.1, 11: 0.5, 12: 1.8, 13: 1.1, 14: 0.5, 15: 1.1, 16: 2.0, 17: 0.5, 18: 1.1, 19: 1.8, 20: 0.5, 21: 1.1, 22: 1.1, 23: 2.0, 24: 0.5, 25: 1.1, 26: 2.0, 27: 0.5, 28: 1.1, 29: 2.0, 30: 0.5, 31: 1.1, 32: 2.2, 33: 0.5, 34: 1.1, 35: 2.4, 36: 1.5, 37: 14.0, 38: 1.2, 39: 1.5, 40: 0.5, 41: 1.0, 42: 1.0, 43: 1.0, 44: 1.0, 45: 1.0, 46: 1.0, 47: 0.5, 48: 0.8}
 # extra silence INSIDE a line, after the given word: the incorrect clip plays out before the correction
 MID = {(41, 'trap.'): 1.6, (42, 'spacing.'): 1.6, (43, 'middle.'): 1.6, (44, 'passes.'): 1.6, (45, 'scanning.'): 1.6, (46, 'press.'): 1.6}
+# V2 (13 Dec 2026, owner QA C-026-2 / SYS-11): words REMOVED from the take, (line, number of leading words). Line 2 starts
+# "In E2A Learn twenty-five, we built the 1-2-2 press": the episode number is not quoted any more, the narrator says
+# "We built the 1-2-2 press. Now we attack it." Cut from the quietest point of the silence before "In" to the quietest
+# point of the breath before "we" (5 ms fades); the same take, no new voice.
+DROP = {2: 4}
 norm = lambda s: re.sub('[^a-z0-9]', '', s.lower())
 
 
@@ -51,8 +56,6 @@ def main():
     lines = json.load(open(os.path.join(D, 'script.json')))['lines']
     words = json.load(open(os.path.join(D, 'e2al026.words.json')))
     x = load(RAW)
-    sil = silences(RAW)
-    sil_short = silences(RAW, d=0.1)
     # words per line
     L, i = [], 0
     for tag, text in lines:
@@ -62,6 +65,33 @@ def main():
         L.append(seg)
         i += n
     assert i == len(words)
+    # V2 drop: cut the take, shift the later words, keep script.json as the record of what the take says
+    for k, n in DROP.items():
+        prev_end = L[k - 1][-1]['e']
+        gap = [(a, b) for a, b in silences(RAW, d=0.15) if b > prev_end - 0.6 and a < L[k][0]['s'] + 0.2]
+        a0, b0 = max(gap, key=lambda ab: ab[1] - ab[0])
+        A = quietest(x, a0 + (b0 - a0) / 4, b0 - (b0 - a0) / 4)
+        # alignment runs ~0.1-0.3 s late here: search the breath between the last dropped word and the first kept one
+        # in the measured envelope (lowest 20 ms window), 0.25 s either side of the aligned boundary
+        B = quietest(x, L[k][n - 1]['e'] - 0.25, L[k][n]['s'] + 0.1)
+        f = int(0.005 * SR)
+        ia, ib = int(round(A * SR)), int(round(B * SR))
+        x[ia - f:ia] *= np.linspace(1, 0, f, dtype=np.float32)
+        x[ib:ib + f] *= np.linspace(0, 1, f, dtype=np.float32)
+        x = np.concatenate([x[:ia], x[ib:]])
+        cutlen = (ib - ia) / SR
+        for seg in L:
+            for w in seg:
+                for key in ('s', 'e'):
+                    if w[key] >= B - 1e-6:
+                        w[key] = round(w[key] - cutlen, 3)
+        L[k] = L[k][n:]
+        print(f'drop line {k}: {n} words, take {A:.3f}-{B:.3f} s removed ({cutlen:.3f} s)')
+    edited = '/tmp/e2al26-take-edited.wav'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-c:a', 'pcm_s24le', edited],
+                   input=x.tobytes(), check=True)
+    sil = silences(edited)
+    sil_short = silences(edited, d=0.1)
     cuts, skipped = [], []
     bounds = [(k, -1, p) for k, p in PAUSES.items()]
     for (k, word), p in MID.items():

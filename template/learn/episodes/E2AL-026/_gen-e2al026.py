@@ -222,17 +222,17 @@ def build(words, voice, music=None):
           pin('X5', '2', W(0, 'two', 1), W(0, 'Beat') - 0.1, 'gold', 34)], maxv=1.0)
     item('intro', 0, g0 + 1.6, kicker='E2A LEARN  ·  OFFENSE  ·  BREAKING THE PRESS', title=['BREAKING A 1-2-2', 'FULL-COURT PRESS'],
          sub='Beat the lines, not the players.', code='E2AL-026')
-    item('caption', W(0, 'One'), W(0, 'Beat') - 0.1, text='ONE IN FRONT · TWO IN THE MIDDLE · TWO DEEP')
+    item('caption', W(0, 'One'), W(0, 'Beat') - 0.1, text='ONE FRONT, TWO MIDDLE, TWO DEEP')  # V2 SYS-7 reading time (was 8 words in 3.2 s)
     item('caption', W(0, 'Beat'), t1 + 0.2, text='BEAT THE LINES, NOT THE PLAYERS')
 
     # =========================================================================================== CH1 INTRODUCTION
     t0 = cut['ch1']
-    chapter(1, t0, 'The offence view of E2AL-025')
+    chapter(1, t0, 'The offense view')  # V2 C-026-2: no episode number, US spelling
     t1 = nxt(3)
     clip('01-025', t0, t1, 'c2-shape', [(t0, 0.0), (W(2, 'Now'), m2['catch']), (t1, m2['trap'] + 0.6)], hold(C_BACK, t0, t1),
          lines3(t0 + 0.4, W(2, 'Now')) + [trap_area('c2-shape', m2['trap'] + 0.2, W(2, 'Now'), t1, 'X1', 'X3')],
          [pin('O1', 'NOW WE ATTACK IT', W(2, 'Now') + 0.2, t1, 'gold')], maxv=0.9)
-    item('caption', S(2), W(2, 'Now') - 0.1, text='E2AL-025 BUILT THE 1-2-2 PRESS')
+    item('caption', S(2), W(2, 'Now') - 0.1, text='THE 1-2-2 FULL-COURT PRESS')  # V2 C-026-2 (SYS-11): title, not the episode number
     t0, t1 = t1, chcut(2)
     pp = M['p1']
     clip('01-principles', t0, t1, 'p1', [(t0, 1.0), (t1, pp['diagonal_c'] + 0.4)], hold(C_MID_P, t0, t1),
@@ -289,7 +289,7 @@ def build(words, voice, music=None):
     clip('04-two', t0, t1, 'c4-two', [(t0, 0.0), (W(12, 'Two'), m4['read'] - 0.3), (W(12, 'He'), m4['inbound'] - 0.1), (t1, DUR['c4-two'] - 0.2)],
          hold(C_INB, t0, t1), passes('c4-two', 0, 9, W(12, 'He'), t1, GOLD) + [ring('X1', S(12), W(12, 'Two'), WHITE, 1.0)],
          [pin('X1', 'ONE SIDE ONLY', S(12) + 0.3, W(12, 'He') - 0.1, 'white'), pin('O1', 'OPTION 1', W(12, 'Two'), W(12, 'He') - 0.1, 'gold'),
-          pin('O2', 'OPTION 2', W(12, 'two', 1), t1, 'gold'), pin('O2', 'OPEN', W(12, 'open') - 0.2, t1, 'gold')], maxv=0.8)
+          pin('O2', 'OPTION 2', W(12, 'two', 1), W(12, 'open') - 0.25, 'gold'), pin('O2', 'OPTION 2 · OPEN', W(12, 'open') - 0.2, t1, 'gold')], maxv=0.8)  # V2 C-026-3: one after the other (two pins on O2 read 'C OPEN 2')
     t0, t1 = t1, chcut(5)
     m4o = M['c4-options']
     gf = W(13, 'Five')
@@ -299,7 +299,7 @@ def build(words, voice, music=None):
                                                                route('O4', 0.4, m4o['inbound'] - 0.3, W(13, 'After'), t1, GOLD)],
          [pin('O3', 'MIDDLE FLASH', W(13, 'middle'), W(13, 'long') - 0.1, 'gold'), pin('O5', 'LONG OPTION', W(13, 'long'), W(13, 'inbounder') - 0.1, 'gold'),
           pin('O4', 'FAKE · AWAY FROM THE HANDS', W(13, 'fakes'), gf - 0.1, 'gold'), pin('O4', 'RUN THE BASELINE', W(13, 'After'), t1, 'white')], maxv=0.6)
-    item('caption', gf, W(13, 'After') - 0.1, text='FIVE SECONDS TO THROW IN', sub='FIBA Art. 17')
+    item('caption', gf - 0.15, W(13, 'After') - 0.1, text='FIVE SECONDS')  # V2 SYS-7: 1.1 s on screen, now 2 words (Art. 17 stays on the next caption)
     item('caption', W(13, 'After'), t1 + 0.1, text='AFTER A MADE BASKET HE MAY RUN THE BASELINE', sub='FIBA Art. 17')
 
     # =========================================================================================== CH5 FIRST LINE
@@ -490,7 +490,7 @@ def build(words, voice, music=None):
     MI = [(41, 'Pass', 'c9-dribble', M['c9-dribble']['trap'] + 0.3, 'DRIBBLING INTO THE TRAP', ['O1'],
            'c9-early', M['c9-early']['sideline'] + 0.5, 'PASS BEFORE IT CLOSES · OR REVERSE', ['O3'], C_ACT),
           (42, 'Spread', 'm2-crowd', DUR['m2-crowd'] - 0.6, 'POOR SPACING · ONE DEFENDER GUARDS TWO', ['O2', 'O3'],
-           'c3-align', 0.4, 'SPREAD OUT · FIVE SPACES', ['O1', 'O2', 'O3', 'O5'], C_MID),
+           'c3-align', 0.4, 'SPREAD THE FLOOR', ['O1', 'O2', 'O3', 'O5'], C_MID),
           (43, 'Put', 'm3-outside', M['m3-outside']['trap'] + 0.3, 'NOBODY BETWEEN THE LINES', ['O3'],
            'c6-middle', M['c6-middle']['flash'] - 0.4, 'PUT A PLAYER IN THE GAP', ['O3'], C_BACK),
           (44, 'Take', 'm4-long', M['m4-long']['steal_c'] + 0.3, 'FORCING THE LONG PASS · STEAL', ['O1'],
