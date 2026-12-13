@@ -80,11 +80,11 @@ def sub(d, keys):
 
 
 # the overload, ball on the right wing
-HP = (1.2, 4.9)                       # O3 high post (ball-side of the lane line)
+HP = (1.45, 6.05)                     # O3 high post: ball-side, just above the free-throw line (V2, SYS-1: was (1.2, 4.9), inside the lane)
 OVL = {'O1': 'L_WING', 'O2': 'R_WING', 'O3': HP, 'O4': 'R_CORNER', 'O5': 'R_SHORT'}
 W23 = Z23('R_WING')
 W23_UP = {**W23, 'X5': (1.45, 3.75)}                  # X5 respects the high-post threat
-W23_SHIFT = {'X1': (1.55, 6.05), 'X2': (4.15, 6.1), 'X3': (0.25, 2.2), 'X4': (4.55, 2.4), 'X5': (2.05, 3.0)}   # over-shift
+W23_SHIFT = {'X1': (1.0, 6.85), 'X2': (4.15, 6.1), 'X3': (0.25, 2.2), 'X4': (4.55, 2.4), 'X5': (2.05, 3.0)}   # over-shift
 
 
 # ================================================================================================ 2-3 POSSESSION 1
@@ -150,7 +150,7 @@ def pen():
     p.move('X1', 0.85, [(2.25, 6.55)], 'shuffle', tag='commits to the ball')
     p.move('X5', 1.0, [(1.95, 3.9)], 'shuffle', tag='steps up')
     p.move('X2', 1.3, [(3.85, 6.8)], 'run', tag='beaten')
-    p.move('O3', 0.65, [(-0.95, 5.35)], 'jog', tag='relocates to the far elbow')
+    p.move('O3', 0.15, [(1.25, 6.95), (0.6, 7.5), (-0.35, 7.2), (-1.0, 6.2)], 'jog', tag='relocates to the far elbow')
     c = p.pass_('O2', 'O3', r3(end + 0.1), mark='p_kick')
     shooter(p, 'O3', c, r3(c + 0.42))
     p.move('X1', r3(c + 0.05), [(0.1, 6.0)], 'closeout', tag='late')
@@ -167,7 +167,7 @@ def rev(variant='shot'):
     p.mark('shifted', 1.6)
     tp = 2.0
     c = p.pass_('O2', 'O1', tp, style='overhead', arc=3.6, mark='p_skip')
-    zl = {'X3': (-3.55, 5.2), 'X1': (-1.3, 6.45), 'X2': (0.7, 6.35), 'X4': (1.1, 2.3), 'X5': (-1.55, 2.4)}
+    zl = {'X3': (-3.55, 5.2), 'X1': (-1.3, 6.45), 'X2': (0.6, 7.1), 'X4': (1.1, 2.3), 'X5': (-1.55, 2.4)}
     p.zone(tp, zl, catch=c, onball='X3', react={'X1': 0.15, 'X2': 0.2, 'X3': 0.2, 'X4': 0.2, 'X5': 0.15})
     if variant == 'shot':
         shooter(p, 'O1', c, r3(c + 0.42))
@@ -187,7 +187,7 @@ def rev(variant='shot'):
 # ================================================================================================ 3-2 POSSESSION 2
 def o32():
     p = P32('e2al39-o32', 'E2AL-039 baseline overload vs 3-2: corner + short corner pull the bottom line, high post dives', concept=C)
-    p.start({'O1': 'TOP', 'O2': 'R_WING', 'O3': (0.0, 5.3), 'O4': 'R_CORNER', 'O5': 'R_SHORT'}, Z32('TOP'))
+    p.start({'O1': 'TOP', 'O2': 'R_WING', 'O3': (0.0, 6.05), 'O4': 'R_CORNER', 'O5': 'R_SHORT'}, Z32('TOP'))
     c = p.pass_('O1', 'O2', 0.9, mark='p_wing')
     p.zone(0.9, 'R_WING', catch=c, onball='X3')
     p.move('O1', 0.95, [(-2.6, 8.55), (-5.05, 7.0)], 'jog', tag='relocates to the weak side')
@@ -197,7 +197,7 @@ def o32():
     zc = Z32('R_CORNER')
     zc['X2'] = (-1.15, 4.0)           # the weak wing is still on his way down to the rim
     p.zone(t2, zc, catch=c2, onball='X5')
-    p.move('O3', r3(t2 + 0.25), [(0.9, 3.3)], 'cut', tag='dives behind the slide')
+    p.move('O3', r3(t2 + 0.95), [(0.9, 3.3)], 'cut', tag='dives behind the slide')   # V2: waits outside the lane first
     t3 = r3(c2 + 1.0)
     c3 = p.pass_('O4', 'O3', t3, style='overhead', arc=2.9, fl=0.95, mark='p_dive')
     p.move('X2', r3(t3 + 0.55), [(-0.75, 2.45)], 'run', tag='late to the rim')
@@ -209,7 +209,7 @@ def o32():
 # ================================================================================================ 1-3-1
 def o131():
     p = P131('e2al39-o131', 'E2AL-039 1-3-1: corner takes the baseline defender, short corner behind him', concept=C)
-    p.start({'O1': 'L_WING', 'O2': 'R_WING', 'O3': (0.0, 4.55), 'O4': 'R_CORNER', 'O5': 'R_SHORT'}, Z131('R_WING'), ball='O2')
+    p.start({'O1': 'L_WING', 'O2': 'R_WING', 'O3': (0.0, 6.05), 'O4': 'R_CORNER', 'O5': 'R_SHORT'}, Z131('R_WING'), ball='O2')
     tp = 1.0
     c = p.pass_('O2', 'O4', tp, mark='p_corner')
     zc = Z131('R_CORNER')
@@ -256,16 +256,16 @@ def trap():
 # ================================================================================================ DYNAMIC OVERLOAD (2-3)
 def dyn():
     p = P23('e2al39-dyn', 'E2AL-039 dynamic overload vs 2-3: baseline cut, flash, relocation, screen the low man', concept=C)
-    p.start({'O1': 'TOP', 'O2': 'R_WING', 'O3': 'L_WING', 'O4': 'L_CORNER', 'O5': (2.45, 1.15)}, Z23('TOP'))
+    p.start({'O1': 'TOP', 'O2': 'R_WING', 'O3': 'L_WING', 'O4': 'L_CORNER', 'O5': (2.85, 1.15)}, Z23('TOP'))
     c = p.pass_('O1', 'O2', 0.9, mark='p_wing')
     p.zone(0.9, 'R_WING', catch=c, onball='X2')
     # baseline cut: weak corner -> ball-side corner, under the zone
     p.move('O4', 1.15, [(-4.6, 0.75), (-1.6, 0.6), (1.4, 0.55), (4.7, 0.75), (6.85, 1.25)], 'run', tag='baseline cut')
     p.mark('cut', 1.15)
     # high-post flash from the weak wing; X1 sinks to it
-    p.move('O3', 1.5, [(-2.6, 5.9), (-0.65, 5.05)], 'cut', tag='high-post flash')
+    p.move('O3', 1.5, [(-2.6, 6.3), (-0.65, 6.05)], 'cut', tag='high-post flash')
     p.mark('flash', 1.5)
-    p.move('X1', 1.75, [(-0.35, 5.95)], 'shuffle', tag='helps on the flash')
+    p.move('X1', 1.75, [(-0.45, 5.15)], 'shuffle', tag='helps on the flash')
     p.move('X5', 1.8, [(1.2, 2.8)], 'adjust')
     # relocation: O1 slides into the gap X1 left
     p.move('O1', 1.9, [(-2.7, 8.35)], 'jog', tag='relocates into the gap')
@@ -293,7 +293,7 @@ def dyn():
 # ================================================================================================ MISTAKES (2-3)
 def lane():
     p = P23('e2al39-lane', 'E2AL-039 MISTAKE: two attackers in the same passing lane', concept=C)
-    p.start({'O1': 'L_WING', 'O2': 'R_WING', 'O3': (3.75, 4.6), 'O4': 'R_CORNER', 'O5': (2.6, 2.5)},
+    p.start({'O1': 'L_WING', 'O2': 'R_WING', 'O3': (3.75, 4.6), 'O4': 'R_CORNER', 'O5': (2.85, 2.45)},
             {**W23, 'X5': (2.85, 3.75), 'X4': (4.75, 2.05)}, ball='O2')
     p.move('X5', 0.5, [(3.05, 3.6)], 'adjust', tag='sits in the lane')
     p.mark('stuck', 1.6)
@@ -302,7 +302,7 @@ def lane():
 
 def tight():
     p = P23('e2al39-tight', 'E2AL-039 MISTAKE: wing and corner too close, one closeout covers both', concept=C)
-    p.start({'O1': 'TOP', 'O2': (6.25, 4.35), 'O3': HP, 'O4': 'R_CORNER', 'O5': (-1.7, 1.35)}, Z23('TOP'))
+    p.start({'O1': 'TOP', 'O2': (6.25, 4.35), 'O3': HP, 'O4': 'R_CORNER', 'O5': (-2.85, 1.35)}, Z23('TOP'))
     c = p.pass_('O1', 'O2', 0.9, mark='p_wing')
     zw = dict(Z23('R_WING'))
     zw['X4'] = (5.45, 3.55)            # one closeout from the low man: between the wing and the corner
@@ -339,7 +339,7 @@ def dead():
 def static():
     p = P23('e2al39-static', 'E2AL-039 MISTAKE: nobody moves after the zone adjusts', concept=C)
     p.start(OVL, W23, ball='O2')
-    adj = {'X1': (1.0, 5.75), 'X2': (4.2, 6.15), 'X3': (-1.6, 2.7), 'X4': (4.95, 1.9), 'X5': (2.95, 1.75)}
+    adj = {'X1': (0.85, 6.8), 'X2': (4.2, 6.15), 'X3': (-1.6, 2.7), 'X4': (4.95, 1.9), 'X5': (2.95, 1.75)}
     p.zone(0.4, adj, react={x: 0.0 for x in adj})
     p.mark('adjusted', 1.6)
     p.mark('stuck', 2.6)

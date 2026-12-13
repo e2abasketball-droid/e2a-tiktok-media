@@ -1,0 +1,1 @@
+0 shots with a screen-time dwell > 2.8 s (stills frozen in time count too)

@@ -221,7 +221,10 @@ def build(words, voice, music=None):
         out = []
         for i, (p, txt, a, b, tone) in enumerate(specs):
             if i + 1 < len(specs):
-                b = min(b, specs[i + 1][2] + hold)
+                nb = min(b, specs[i + 1][2] + hold)
+                if hold < 0:     # V2: end before the next pin, but keep each pin readable for >= 1.2 s (or to its own end)
+                    nb = max(nb, min(b, a + 1.2))
+                b = nb
             out.append((p, txt, a, b, tone))
         return pins(out)
     c = lambda k, lead=0.25: r3(S(k) - lead)                  # cut inside a chapter: just before line k
@@ -253,7 +256,7 @@ def build(words, voice, music=None):
     mp1, mco, mhl, mpe, mrv, mdr = M['p1'], M['corner'], M['hilo'], M['pen'], M['rev'], M['drive']
     m32, m131, mtr, mdy = M['o32'], M['o131'], M['trap'], M['dyn']
     SET = mp1['set']
-    ps = lambda specs, hold=0.3: seq(specs, hold)
+    ps = lambda specs, hold=-0.15: seq(specs, hold)        # V2 (C-039-3, V-LABEL-COVER): a pin ends before the next one starts (was +0.3 s overlap)
 
     # ===================================================================================== CH1 UNDERSTANDING OVERLOADS
     t0 = 0.0
@@ -325,7 +328,7 @@ def build(words, voice, music=None):
     t1 = cut['c2d']
     still('02-jobs', t0, t1, 'p1', SET, CAM_CLOSE,
           [links('23', t0, t1), space(6.85, 1.25, W(7, 'corner'), W(7, 'middle'), 0.75, GOLD), space(4.0, 0.9, W(7, 'short'), t1, 0.75, GOLD),
-           space(1.2, 4.9, W(7, 'high'), t1, 0.75, GOLD), ring('X4', S(7), W(7, 'middle'), GOLD, 1.0, True), ring('X5', W(7, 'middle'), t1, GOLD, 1.0, True)],
+           space(1.45, 6.05, W(7, 'high'), t1, 0.75, GOLD), ring('X4', S(7), W(7, 'middle'), GOLD, 1.0, True), ring('X5', W(7, 'middle'), t1, GOLD, 1.0, True)],
           ps([('X4', 'CORNER OR SHORT CORNER?', S(7) + 0.1, W(7, 'middle') - 0.1, 'gold'), ('X5', 'SHORT CORNER OR HIGH POST?', W(7, 'middle'), t1, 'gold')]))
     t0 = cut['c2d']
     cut['ch3'] = chc(9)
@@ -413,7 +416,7 @@ def build(words, voice, music=None):
     t0 = cut['c4d']
     cut['ch5'] = chc(20)
     t1 = cut['ch5']
-    still('04-rule', t0, t1, 'o32', m32['p_dive_c'], CAM_PANEL, [links('32', t0, t1)])
+    still('04-rule', t0, t1, 'o32', m32['gather'], CAM_PANEL, [links('32', t0, t1)])
     item('point', t0 + 0.1, t1 + 0.3, heading='Adapt to the rotation', items=[
         {'text': 'Overload where the rotation is longest', 'at': r3(S(19))},
         {'text': 'Not where the defender already is', 'at': r3(W(19, 'not') - 0.1), 'tone': 'white'}])
@@ -451,7 +454,7 @@ def build(words, voice, music=None):
         passes('trap', mtr['p_out'] - 0.1, mtr['p_out'] + 0.1, t0, t1),
         ps([('O2', 'KEEP IT ALIVE · NO LOB', S(23), W(23, 'safe') - 0.1, 'white'), ('O3', 'HIGH POST', W(23, 'high') - 0.1, t1, 'gold'),
             ('O5', 'SHORT CORNER', W(23, 'short', 1) - 0.1, t1, 'gold')]), g=g, rate=0.5)
-    item('caption', S(23), W(23, 'safe') - 0.1, text="DON'T PICK UP THE DRIBBLE · DON'T LOB IT", tone='red')
+    item('caption', S(23), W(23, 'safe') - 0.1, text='KEEP THE DRIBBLE · NO LOB', tone='red')
     item('caption', W(23, 'safe'), t1 + 0.1, text='THE SAFE PASS IS SHORT')
     t0 = cut['c5e']
     cut['ch6'] = chc(25)
@@ -608,7 +611,7 @@ def build(words, voice, music=None):
     chapter(10, t0, S(47) + 0.3)
     POS = [
         (47, 'p1', 0.0, mp1['layup_in'] + 0.1, '23', 'POSSESSION 1 · STRONG-SIDE OVERLOAD VS 2-3', mp1['p_corner'] - 0.3, mp1['layup_in'] + 0.1, CAM_CLOSE,
-         [('X4', 'RUNS TO THE CORNER', 'runs', 'white'), ('O5', 'BEHIND HIM', 'behind', 'gold'), ('O5', 'LAYUP', 'Layup', 'gold')]),
+         [('X4', 'RUNS TO THE CORNER', 'runs', 'white'), ('O5', 'BEHIND HIM', 'behind', 'gold')]),   # V2: no 'LAYUP' pin over the rim (covered the finish)
         (49, 'o32', 0.0, m32['layup_in'] + 0.1, '32', 'POSSESSION 2 · BASELINE OVERLOAD VS 3-2', m32['p_corner'] - 0.3, m32['layup_in'] + 0.1, CAM_CLOSE,
          [('X5', 'PULLED TO THE CORNER', 'pull', 'white'), ('X4', 'THE SLIDE', 'bottom', 'white'), ('O3', 'DIVES BEHIND THE SLIDE', 'dives', 'gold')]),
         (51, 'trap', 0.0, mtr['shot_in'] + 0.1, '131', 'POSSESSION 3 · OVERLOAD AND REVERSAL VS 1-3-1', mtr['trap'] - 0.6, mtr['shot_in'] + 0.05, CAM_MAIN,
@@ -656,6 +659,24 @@ def build(words, voice, music=None):
     shots.sort(key=lambda s: s['at'])
     for a_, b_ in zip(shots, shots[1:]):
         assert b_['at'] > a_['at'], ('shot order', a_['id'], b_['id'])
+    # SYS-7 (13 Dec 2026, owner QA; same rule as E2AL-017 V2): reading time. A caption needs words / 3.3 + 0.6 s; a short one
+    # keeps its 'from' (voice anchor) and is held longer, up to the next caption. Whatever still cannot be read is reported.
+    caps = sorted([o for o in learn if o['type'] == 'caption'], key=lambda o: o['from'])
+    for c_, nx in zip(caps, caps[1:] + [None]):
+        need = len((c_['text'] + ' ' + c_.get('sub', '')).split()) / 3.3 + 0.6
+        if c_['to'] - c_['from'] < need - 1e-3:
+            c_['to'] = r3(min(c_['from'] + need, nx['from'] if nx else c_['from'] + need))
+            if c_['to'] - c_['from'] < need - 0.05:
+                print(f"SYS-7 short caption {c_['from']:.2f} {c_['to'] - c_['from']:.2f}s < {need:.2f}s: {c_['text']}", file=sys.stderr)
+    pts = sorted([o for o in learn if o['type'] == 'point'], key=lambda o: o['from'])
+    for c_, nx in zip(pts, pts[1:] + [None]):
+        need = max(it['at'] + len(it['text'].split()) / 3.3 + 0.6 for it in c_['items'])
+        if c_['to'] < need - 1e-3:
+            nxc = min([o['from'] + 0.2 for o in learn if o['type'] in ('chapter', 'diagram', 'summary', 'outro') and o['from'] > c_['from']] or [need])
+            c_['to'] = r3(max(c_['to'], min(need, nx['from'] if nx else need, nxc)))
+            if c_['to'] < need - 0.05:
+                print(f"SYS-7 short point panel {c_['from']:.2f} '{c_['heading']}': last item {c_['to'] - max(i['at'] for i in c_['items']):.2f}s", file=sys.stderr)
+
     ep = {'id': 'e2al-039-zone-overload-offense', 'title': 'E2A LEARN 039 - Zone Overload Offense', 'fps': 30, 'voice': voice,
           'tail': r3(END - words[-1]['end']), 'autoSfx': False, 'pinV2': True, 'env': 'cinema', 'athleteRenderer': 'v33',
           'words': [{'text': w['text'], 'start': w['start'], 'end': w['end']} for w in words], 'noSubtitles': True,
@@ -677,6 +698,14 @@ if __name__ == '__main__':
     ap.add_argument('--meta')
     a = ap.parse_args()
     props, meta = build(json.load(open(a.words)), a.voice, a.music)
+    # SYS-3 (13 Dec 2026): a caption never covers the ball or the ball carrier (bottom strip -> top, else fail)
+    sys.path.insert(0, os.path.join(T, 'learn', 'tools'))
+    from caption_cover import place_captions  # noqa: E402
+    left = place_captions(props)
+    assert not left, ('SYS-3: captions cover the action at the bottom and at the top: reframe', left)
+    tops = [round(c['from'], 2) for c in props['learn'] if c.get('pos') == 'top']
+    if tops:
+        print('SYS-3 captions moved to the top at', tops, file=sys.stderr)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     json.dump(props, open(a.out, 'w'))
     if a.meta:

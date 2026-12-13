@@ -1,0 +1,197 @@
+{
+ "cap": 3.4,
+ "rows": [
+  {
+   "play": "e2al39-cong",
+   "pass": "O2→O4 chest",
+   "t0": 1.2,
+   "t1": 1.998,
+   "apex": 2.16,
+   "at": 1.6
+  },
+  {
+   "play": "e2al39-corner",
+   "pass": "O2→O4 chest",
+   "t0": 1,
+   "t1": 1.798,
+   "apex": 2.17,
+   "at": 1.4
+  },
+  {
+   "play": "e2al39-drive",
+   "pass": "O2→O1 overhead",
+   "t0": 2,
+   "t1": 2.968,
+   "apex": 2.72,
+   "at": 2.42
+  },
+  {
+   "play": "e2al39-dyn",
+   "pass": "O1→O2 chest",
+   "t0": 0.9,
+   "t1": 1.636,
+   "apex": 1.98,
+   "at": 1.27
+  },
+  {
+   "play": "e2al39-dyn",
+   "pass": "O2→O4 chest",
+   "t0": 4.837,
+   "t1": 5.635,
+   "apex": 2.17,
+   "at": 5.24
+  },
+  {
+   "play": "e2al39-force",
+   "pass": "O2→X5 bounce",
+   "t0": 1.2,
+   "t1": 1.82,
+   "apex": 1.38,
+   "at": 1.2
+  },
+  {
+   "play": "e2al39-hilo",
+   "pass": "O2→O3 chest",
+   "t0": 1.4,
+   "t1": 1.988,
+   "apex": 1.77,
+   "at": 1.68
+  },
+  {
+   "play": "e2al39-hilo",
+   "pass": "O3→O5 bounce",
+   "t0": 2.988,
+   "t1": 3.646,
+   "apex": 1.35,
+   "at": 2.99
+  },
+  {
+   "play": "e2al39-norev",
+   "pass": "O2→O4 chest",
+   "t0": 2,
+   "t1": 2.798,
+   "apex": 2.16,
+   "at": 2.4
+  },
+  {
+   "play": "e2al39-o131",
+   "pass": "O2→O4 chest",
+   "t0": 1,
+   "t1": 1.798,
+   "apex": 2.16,
+   "at": 1.4
+  },
+  {
+   "play": "e2al39-o131",
+   "pass": "O4→O5 bounce",
+   "t0": 2.798,
+   "t1": 3.248,
+   "apex": 1.43,
+   "at": 2.8
+  },
+  {
+   "play": "e2al39-o32",
+   "pass": "O1→O2 chest",
+   "t0": 0.9,
+   "t1": 1.636,
+   "apex": 1.98,
+   "at": 1.27
+  },
+  {
+   "play": "e2al39-o32",
+   "pass": "O2→O4 chest",
+   "t0": 3.336,
+   "t1": 4.134,
+   "apex": 2.16,
+   "at": 3.74
+  },
+  {
+   "play": "e2al39-o32",
+   "pass": "O4→O3 overhead",
+   "t0": 5.134,
+   "t1": 5.862,
+   "apex": 2.31,
+   "at": 5.42
+  },
+  {
+   "play": "e2al39-p1",
+   "pass": "O1→O2 chest",
+   "t0": 0.9,
+   "t1": 1.636,
+   "apex": 1.98,
+   "at": 1.27
+  },
+  {
+   "play": "e2al39-p1",
+   "pass": "O2→O4 chest",
+   "t0": 3.536,
+   "t1": 4.334,
+   "apex": 2.16,
+   "at": 3.94
+  },
+  {
+   "play": "e2al39-p1",
+   "pass": "O4→O5 bounce",
+   "t0": 5.334,
+   "t1": 5.784,
+   "apex": 1.43,
+   "at": 5.33
+  },
+  {
+   "play": "e2al39-pen",
+   "pass": "O2→O3 chest",
+   "t0": 1.892,
+   "t1": 2.503,
+   "apex": 1.85,
+   "at": 2.18
+  },
+  {
+   "play": "e2al39-rev",
+   "pass": "O2→O1 overhead",
+   "t0": 2,
+   "t1": 2.968,
+   "apex": 2.73,
+   "at": 2.42
+  },
+  {
+   "play": "e2al39-tight",
+   "pass": "O1→O2 overhead",
+   "t0": 0.9,
+   "t1": 1.845,
+   "apex": 2.66,
+   "at": 1.32
+  },
+  {
+   "play": "e2al39-tight",
+   "pass": "O2→O4 chest",
+   "t0": 3.145,
+   "t1": 3.645,
+   "apex": 1.69,
+   "at": 3.39
+  },
+  {
+   "play": "e2al39-trap",
+   "pass": "O3→O2 chest",
+   "t0": 0.9,
+   "t1": 1.636,
+   "apex": 2,
+   "at": 1.27
+  },
+  {
+   "play": "e2al39-trap",
+   "pass": "O2→O3 chest",
+   "t0": 2.986,
+   "t1": 3.689,
+   "apex": 1.95,
+   "at": 3.33
+  },
+  {
+   "play": "e2al39-trap",
+   "pass": "O3→O1 overhead",
+   "t0": 4.689,
+   "t1": 5.657,
+   "apex": 2.71,
+   "at": 5.11
+  }
+ ]
+}
