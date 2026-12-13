@@ -130,6 +130,8 @@ def build(words, voice, music=None):
                       'camera': [{**c, 'at': loc(c['at'])} for c in cams], 'ov3': conv, 'screen': sc, 'sfx': []})
 
     def item(type_, fr, to, **kw):
+        if type_ == 'caption' and kw.get('pos') != 'top':
+            kw.setdefault('bottom', 124)               # V4 F-006: lower thirds clear the legend (bottom-left)
         learn.append({'type': type_, 'from': r3(fr), 'to': r3(to), **kw})
 
     cut = {}

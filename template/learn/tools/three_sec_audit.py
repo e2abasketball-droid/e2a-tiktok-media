@@ -1,74 +1,70 @@
 #!/usr/bin/env python3
-"""E2A Learn - FIBA 3-second audit (added 13 Dec 2026, E2AL-001 V4, audit finding F-016).
+"""3-second rule audit (FIBA) on learn play JSONs (coach frame: x sideways, y up from the baseline, rim (0, 1.575)).
 
-For every attacker: the longest continuous stay in the restricted area (lane |x| <= 2.45 m, baseline to the
-free-throw line y <= 5.8 m) while the offence controls a live ball (a hold or a pass by an attacker). A foot on the
-line counts as inside, so the body centre is tested with a margin (default 0.10 m). The count stops at the release of
-a shot / layup (shooting exception) and restarts only after the player leaves the area.
+An attacker may not stay > 3.0 s in the restricted area (the painted lane, 4.90 x 5.80 m) while his team controls the
+ball in the frontcourt. The count stops when a shot or layup starts (shot in the air / act of shooting) and resets every
+time the player leaves the lane. A foot counts as in the lane: body centre within the lane + FOOT m.
+E2A target (owner audit 13 Dec): every streak <= 2.8 s; > 3.0 s is a FAIL.
 
-  python3 learn/tools/three_sec_audit.py tactical/plays/e2al-*.json [--limit 2.8] [--margin 0.10] [--json out.json]
-Exit code 1 when any streak is above --limit (default 2.8 s: FIBA allows < 3 s, keep a safety margin).
+  python3 learn/tools/three_sec_audit.py 'tactical/plays/e2al9-*.json' [--json out.json]
 """
-import json, sys, os
+import glob, json, sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'lib'))
-from validate import pos, OFF  # noqa: E402
-
-
-def control_windows(pl):
-    """[(t0, t1)] with the offence controlling the ball (holds and passes by attackers, until a shot / layup release)"""
-    W = []
-    for e in pl['ball']:
-        if e['type'] == 'hold' and e.get('player', '').startswith('O'):
-            W.append((e['from'], e['to']))
-        elif e['type'] == 'pass' and e['from'].startswith('O') and not e.get('intercept'):
-            W.append((e['t0'], e['t1']))
-    return W
+HALF_W, DEPTH, FOOT = 2.45, 5.80, 0.15
+TARGET, LIMIT = 2.8, 3.0
 
 
-def audit(pl, margin=0.10, dt=0.02):
-    W = control_windows(pl)
-    ctl = lambda t: any(a - 1e-6 <= t <= b + 1e-6 for a, b in W)
-    D = pl['duration']
-    n = int(D / dt) + 1
-    out = {}
-    for o in OFF:
-        best, cur, start, bstart = 0.0, 0.0, None, None
-        for i in range(n):
-            t = i * dt
-            x, y = pos(pl, o, t)
-            inside = abs(x) <= 2.45 + margin and y <= 5.8 + margin
-            if not inside:
-                cur, start = 0.0, None
-                continue
-            if ctl(t):
-                if start is None:
-                    start = t
-                cur += dt
-                if cur > best:
-                    best, bstart = cur, start
-        out[o] = {'max_s': round(best, 2), 'from': None if bstart is None else round(bstart, 2)}
-    return out
+def in_lane(x, y):
+    return abs(x) <= HALF_W + FOOT and y <= DEPTH + FOOT
+
+
+def control_end(d):
+    """time the offense stops 'controlling' the ball: first shot / layup"""
+    ts = [e.get('t0', e.get('from', 1e9)) for e in d['ball'] if e['type'] in ('shot', 'layup', 'dunk')]
+    return min(ts) if ts else d['duration']
+
+
+def audit(path):
+    d = json.load(open(path))
+    end = control_end(d)
+    out = []
+    for p in d['players']:
+        if p['team'] != 'O':
+            continue
+        tr = d['tracks'][p['id']]
+        start = None
+        best = (0.0, None, None)
+        for t, x, y in tr:
+            inside = in_lane(x, y) and t <= end
+            if inside and start is None:
+                start = t
+            if (not inside) and start is not None:
+                if t - start > best[0]:
+                    best = (round(t - start, 2), start, t)
+                start = None
+        if start is not None:
+            t = min(tr[-1][0], end)
+            if t - start > best[0]:
+                best = (round(t - start, 2), start, t)
+        if best[0] > 0:
+            out.append({'player': p['id'], 'dwell': best[0], 'from': best[1], 'to': best[2]})
+    return d['id'], out
 
 
 def main():
-    a = sys.argv[1:]
-    lim = float(a[a.index('--limit') + 1]) if '--limit' in a else 2.8
-    mg = float(a[a.index('--margin') + 1]) if '--margin' in a else 0.10
-    js = a[a.index('--json') + 1] if '--json' in a else None
-    files = [f for i, f in enumerate(a) if f.endswith('.json') and (i == 0 or a[i - 1] != '--json')]
+    paths = sorted(glob.glob(sys.argv[1]))
     rep, bad = {}, 0
-    for f in sorted(files):
-        pl = json.load(open(f))
-        r = audit(pl, mg)
-        worst = max(r.items(), key=lambda kv: kv[1]['max_s'])
-        ok = worst[1]['max_s'] <= lim
-        bad += not ok
-        rep[pl['id']] = {'pass': ok, 'worst': worst[0], **{k: v for k, v in r.items()}}
-        print(f"{'PASS' if ok else 'FAIL'} {pl['id']:22s} worst {worst[0]} {worst[1]['max_s']:5.2f} s (from t={worst[1]['from']})")
-    if js:
-        json.dump({'limit_s': lim, 'margin_m': mg, 'plays': rep}, open(js, 'w'), indent=1)
-    print(f"{len(files) - bad}/{len(files)} PASS (limit {lim} s)")
+    for f in paths:
+        pid, rows = audit(f)
+        rep[pid] = rows
+        for r in rows:
+            flag = 'FAIL' if r['dwell'] > LIMIT else ('warn' if r['dwell'] > TARGET else '')
+            if flag:
+                print(f"{flag:4} {pid:24} {r['player']} {r['dwell']:.2f}s  {r['from']:.2f}-{r['to']:.2f}")
+            bad += r['dwell'] > LIMIT
+    print(f'{len(paths)} plays, {bad} streaks > {LIMIT} s')
+    if '--json' in sys.argv:
+        json.dump({'limit': LIMIT, 'target': TARGET, 'plays': rep}, open(sys.argv[sys.argv.index('--json') + 1], 'w'), indent=1)
     sys.exit(1 if bad else 0)
 
 
