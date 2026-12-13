@@ -1,0 +1,320 @@
+PASS  [e2al44-badswitch] 5 attackers and 5 defenders — 5 O / 5 X
+PASS  [e2al44-badswitch] every player has a track over the whole play — tracks
+PASS  [e2al44-badswitch] every defender guards an existing attacker — O1,O2,O3,O4,O5
+PASS  [e2al44-badswitch] top speed ≤ 7.5 m/s (no teleports) — 4.15 m/s (O2@2.70)
+PASS  [e2al44-badswitch] acceleration ≤ 22 m/s² (no jerks) — 21.2 m/s² (O5@1.41)
+PASS  [e2al44-badswitch] no two bodies overlap (≥ 0.5 m centre to centre) — 0.65 m (O5-X1@1.12)
+PASS  [e2al44-badswitch] everyone stays in bounds — ok
+PASS  [e2al44-badswitch] ball horizontal speed ≤ 15 m/s and continuous — 9.6 m/s
+PASS  [e2al44-badswitch] ball always held, in flight or dropping after a make — 0 orphan samples
+PASS  [e2al44-badswitch] pass O1→O5: lane open (ball ≥ 0.6 m from every defender) — 1.49 m (X1@2.59)
+PASS  [e2al44-badswitch] pass O1→O5: speed 6–14 m/s — 6.1 m/s over 4.4 m
+PASS  [e2al44-badswitch] pass O1→O5: receiver under control at the catch (≤ 5.5 m/s, lead pass in stride) — 3.33 m/s
+PASS  [e2al44-badswitch] O5 lays up within 1.5 m of the rim — 0.61 m
+PASS  [e2al44-badswitch] O5 is open (nearest defender ≥ 1 m) — 3.91 m
+PASS  [e2al44-badswitch] O2 screen 1.48–2.04s is legal (stationary ≤ 0.15 m/s) — 0.000 m/s
+PASS  [e2al44-badswitch] O5 screen 0.88–1.42s is legal (stationary ≤ 0.15 m/s) — 0.000 m/s
+PASS  [e2al44-badswitch] claim "the roller is alone" — nearest defender 3.23 m (≥ 1.3)
+PASS  [e2al44-blitz-sr] 5 attackers and 5 defenders — 5 O / 5 X
+PASS  [e2al44-blitz-sr] every player has a track over the whole play — tracks
+PASS  [e2al44-blitz-sr] every defender guards an existing attacker — O1,O2,O3,O4,O5
+PASS  [e2al44-blitz-sr] top speed ≤ 7.5 m/s (no teleports) — 4.93 m/s (X4@3.23)
+PASS  [e2al44-blitz-sr] acceleration ≤ 22 m/s² (no jerks) — 18.9 m/s² (O5@0.93)
+PASS  [e2al44-blitz-sr] no two bodies overlap (≥ 0.5 m centre to centre) — 0.64 m (O5-X1@1.17)
+PASS  [e2al44-blitz-sr] everyone stays in bounds — ok
+PASS  [e2al44-blitz-sr] ball horizontal speed ≤ 15 m/s and continuous — 14.3 m/s
+PASS  [e2al44-blitz-sr] ball always held, in flight or dropping after a make — 0 orphan samples
+PASS  [e2al44-blitz-sr] pass O1→O5: lane open (ball ≥ 0.6 m from every defender) — 0.67 m (X5@2.16)
+PASS  [e2al44-blitz-sr] pass O1→O5: speed 6–14 m/s — 7.6 m/s over 4.7 m
+PASS  [e2al44-blitz-sr] pass O1→O5: receiver under control at the catch (≤ 3.5 m/s) — 0.68 m/s
+PASS  [e2al44-blitz-sr] pass O5→O4: lane open (ball ≥ 0.6 m from every defender) — 2.03 m (X4@3.57)
+PASS  [e2al44-blitz-sr] pass O5→O4: speed 6–14 m/s — 11.0 m/s over 8.6 m
+PASS  [e2al44-blitz-sr] pass O5→O4: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al44-blitz-sr] O4 shoots from behind the FIBA 3-pt line — 6.61 m from the basket
+PASS  [e2al44-blitz-sr] shot flight 0.9–1.3 s — 1.07 s
+PASS  [e2al44-blitz-sr] O4 is open (nearest defender ≥ 1.8 m) — 4.35 m
+PASS  [e2al44-blitz-sr] O2 screen 2.04–2.8s is legal (stationary ≤ 0.15 m/s) — 0.000 m/s
+PASS  [e2al44-blitz-sr] O5 screen 0.88–1.42s is legal (stationary ≤ 0.15 m/s) — 0.000 m/s
+PASS  [e2al44-blitz-sr] claim "corner three after the low man steps up" — nearest defender 5.98 m (≥ 1.8)
+PASS  [e2al44-blitz] 5 attackers and 5 defenders — 5 O / 5 X
+PASS  [e2al44-blitz] every player has a track over the whole play — tracks
+PASS  [e2al44-blitz] every defender guards an existing attacker — O1,O2,O3,O4,O5
+PASS  [e2al44-blitz] top speed ≤ 7.5 m/s (no teleports) — 4.34 m/s (O2@2.45)
+PASS  [e2al44-blitz] acceleration ≤ 22 m/s² (no jerks) — 19.2 m/s² (X5@3.59)
+PASS  [e2al44-blitz] no two bodies overlap (≥ 0.5 m centre to centre) — 0.64 m (O5-X1@1.17)
+PASS  [e2al44-blitz] everyone stays in bounds — ok
+PASS  [e2al44-blitz] ball horizontal speed ≤ 15 m/s and continuous — 6.1 m/s
+PASS  [e2al44-blitz] ball always held, in flight or dropping after a make — 0 orphan samples
+PASS  [e2al44-blitz] pass O1→O2: lane open (ball ≥ 0.6 m from every defender) — 2.25 m (X2@3.26)
+PASS  [e2al44-blitz] pass O1→O2: speed 6–14 m/s — 6.9 m/s over 4.8 m
+PASS  [e2al44-blitz] pass O1→O2: receiver under control at the catch (≤ 3.5 m/s) — 0.90 m/s
+PASS  [e2al44-blitz] O2 screen 1.64–1.84s is legal (stationary ≤ 0.15 m/s) — 0.000 m/s
+PASS  [e2al44-blitz] O5 screen 0.88–1.42s is legal (stationary ≤ 0.15 m/s) — 0.000 m/s
+PASS  [e2al44-delay] 5 attackers and 5 defenders — 5 O / 5 X
+PASS  [e2al44-delay] every player has a track over the whole play — tracks
+PASS  [e2al44-delay] every defender guards an existing attacker — O1,O2,O3,O4,O5
+PASS  [e2al44-delay] top speed ≤ 7.5 m/s (no teleports) — 3.65 m/s (X2@2.69)
+PASS  [e2al44-delay] acceleration ≤ 22 m/s² (no jerks) — 20.9 m/s² (O5@1.41)
+PASS  [e2al44-delay] no two bodies overlap (≥ 0.5 m centre to centre) — 0.62 m (O2-X2@2.28)
+PASS  [e2al44-delay] everyone stays in bounds — ok
+PASS  [e2al44-delay] ball horizontal speed ≤ 15 m/s and continuous — 6.2 m/s
+PASS  [e2al44-delay] ball always held, in flight or dropping after a make — 0 orphan samples
+PASS  [e2al44-delay] O2 screen 3.54–4.2s is legal (stationary ≤ 0.15 m/s) — 0.000 m/s
+PASS  [e2al44-delay] O5 screen 0.88–1.42s is legal (stationary ≤ 0.15 m/s) — 0.000 m/s
+PASS  [e2al44-drop] 5 attackers and 5 defenders — 5 O / 5 X
+PASS  [e2al44-drop] every player has a track over the whole play — tracks
+PASS  [e2al44-drop] every defender guards an existing attacker — O1,O2,O3,O4,O5
+PASS  [e2al44-drop] top speed ≤ 7.5 m/s (no teleports) — 4.15 m/s (O2@2.70)
+PASS  [e2al44-drop] acceleration ≤ 22 m/s² (no jerks) — 21.0 m/s² (O5@1.41)
+PASS  [e2al44-drop] no two bodies overlap (≥ 0.5 m centre to centre) — 0.65 m (O5-X1@1.12)
+PASS  [e2al44-drop] everyone stays in bounds — ok
+PASS  [e2al44-drop] ball horizontal speed ≤ 15 m/s and continuous — 6.3 m/s
+PASS  [e2al44-drop] ball always held, in flight or dropping after a make — 0 orphan samples
+PASS  [e2al44-drop] O2 screen 1.48–2.04s is legal (stationary ≤ 0.15 m/s) — 0.000 m/s
+PASS  [e2al44-drop] O5 screen 0.88–1.42s is legal (stationary ≤ 0.15 m/s) — 0.000 m/s
+PASS  [e2al44-drop] claim "the pull-up is the shot the drop gives up" — nearest defender 0.70 m (≥ 0.5)
+PASS  [e2al44-fly] 5 attackers and 5 defenders — 5 O / 5 X
+PASS  [e2al44-fly] every player has a track over the whole play — tracks
+PASS  [e2al44-fly] every defender guards an existing attacker — O1,O2,O3,O4,O5
+PASS  [e2al44-fly] top speed ≤ 7.5 m/s (no teleports) — 4.92 m/s (X4@4.03)
+PASS  [e2al44-fly] acceleration ≤ 22 m/s² (no jerks) — 21.1 m/s² (O5@1.41)
+PASS  [e2al44-fly] no two bodies overlap (≥ 0.5 m centre to centre) — 0.63 m (O2-X5@2.33)
+PASS  [e2al44-fly] everyone stays in bounds — ok
+PASS  [e2al44-fly] ball horizontal speed ≤ 15 m/s and continuous — 10.6 m/s
+PASS  [e2al44-fly] ball always held, in flight or dropping after a make — 0 orphan samples
+PASS  [e2al44-fly] pass O1→O4: lane open (ball ≥ 0.6 m from every defender) — 0.98 m (X4@4.67)
+PASS  [e2al44-fly] pass O1→O4: speed 6–14 m/s — 11.2 m/s over 10.9 m
+PASS  [e2al44-fly] pass O1→O4: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al44-fly] O4 is open (nearest defender ≥ 1.8 m) — 3.50 m
+PASS  [e2al44-fly] O2 screen 1.48–2.04s is legal (stationary ≤ 0.15 m/s) — 0.000 m/s
+PASS  [e2al44-fly] O5 screen 0.88–1.42s is legal (stationary ≤ 0.15 m/s) — 0.000 m/s
+PASS  [e2al44-fly] claim "the closeout flies past" — nearest defender 1.21 m (≥ 1)
+PASS  [e2al44-forget] 5 attackers and 5 defenders — 5 O / 5 X
+PASS  [e2al44-forget] every player has a track over the whole play — tracks
+PASS  [e2al44-forget] every defender guards an existing attacker — O1,O2,O3,O4,O5
+PASS  [e2al44-forget] top speed ≤ 7.5 m/s (no teleports) — 4.15 m/s (O2@2.70)
+PASS  [e2al44-forget] acceleration ≤ 22 m/s² (no jerks) — 21.0 m/s² (O5@1.41)
+PASS  [e2al44-forget] no two bodies overlap (≥ 0.5 m centre to centre) — 0.65 m (O5-X1@1.12)
+PASS  [e2al44-forget] everyone stays in bounds — ok
+PASS  [e2al44-forget] ball horizontal speed ≤ 15 m/s and continuous — 6.7 m/s
+PASS  [e2al44-forget] ball always held, in flight or dropping after a make — 0 orphan samples
+PASS  [e2al44-forget] pass O1→O3: lane open (ball ≥ 0.6 m from every defender) — 0.66 m (X3@3.30)
+PASS  [e2al44-forget] pass O1→O3: speed 6–14 m/s — 6.7 m/s over 5.0 m
+PASS  [e2al44-forget] pass O1→O3: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al44-forget] O3 shoots from behind the FIBA 3-pt line — 6.61 m from the basket
+PASS  [e2al44-forget] shot flight 0.9–1.3 s — 1.07 s
+PASS  [e2al44-forget] O3 is open (nearest defender ≥ 1.8 m) — 2.28 m
+PASS  [e2al44-forget] O2 screen 1.48–2.04s is legal (stationary ≤ 0.15 m/s) — 0.000 m/s
+PASS  [e2al44-forget] O5 screen 0.88–1.42s is legal (stationary ≤ 0.15 m/s) — 0.000 m/s
+PASS  [e2al44-forget] claim "the corner is left alone" — nearest defender 3.04 m (≥ 1.6)
+PASS  [e2al44-front] 5 attackers and 5 defenders — 5 O / 5 X
+PASS  [e2al44-front] every player has a track over the whole play — tracks
+PASS  [e2al44-front] every defender guards an existing attacker — O1,O2,O3,O4,O5
+PASS  [e2al44-front] top speed ≤ 7.5 m/s (no teleports) — 4.23 m/s (O5@2.83)
+PASS  [e2al44-front] acceleration ≤ 22 m/s² (no jerks) — 20.9 m/s² (O5@1.41)
+PASS  [e2al44-front] no two bodies overlap (≥ 0.5 m centre to centre) — 0.65 m (O5-X1@1.12)
+PASS  [e2al44-front] everyone stays in bounds — ok
+PASS  [e2al44-front] ball horizontal speed ≤ 15 m/s and continuous — 4.8 m/s
+PASS  [e2al44-front] ball always held, in flight or dropping after a make — 0 orphan samples
+PASS  [e2al44-front] O2 screen 1.48–2.04s is legal (stationary ≤ 0.15 m/s) — 0.000 m/s
+PASS  [e2al44-front] O5 screen 0.88–1.42s is legal (stationary ≤ 0.15 m/s) — 0.000 m/s
+PASS  [e2al44-g1] 5 attackers and 5 defenders — 5 O / 5 X
+PASS  [e2al44-g1] every player has a track over the whole play — tracks
+PASS  [e2al44-g1] every defender guards an existing attacker — O1,O2,O3,O4,O5
+PASS  [e2al44-g1] top speed ≤ 7.5 m/s (no teleports) — 4.15 m/s (O2@2.70)
+PASS  [e2al44-g1] acceleration ≤ 22 m/s² (no jerks) — 21.0 m/s² (O5@1.41)
+PASS  [e2al44-g1] no two bodies overlap (≥ 0.5 m centre to centre) — 0.65 m (O5-X1@1.12)
+PASS  [e2al44-g1] everyone stays in bounds — ok
+PASS  [e2al44-g1] ball horizontal speed ≤ 15 m/s and continuous — 8.9 m/s
+PASS  [e2al44-g1] ball always held, in flight or dropping after a make — 0 orphan samples
+PASS  [e2al44-g1] O2 screen 1.48–2.04s is legal (stationary ≤ 0.15 m/s) — 0.000 m/s
+PASS  [e2al44-g1] O5 screen 0.88–1.42s is legal (stationary ≤ 0.15 m/s) — 0.000 m/s
+PASS  [e2al44-g1] claim "the pull-up is the shot the drop gives up" — nearest defender 0.70 m (≥ 0.5)
+PASS  [e2al44-g2] 5 attackers and 5 defenders — 5 O / 5 X
+PASS  [e2al44-g2] every player has a track over the whole play — tracks
+PASS  [e2al44-g2] every defender guards an existing attacker — O1,O2,O3,O4,O5
+PASS  [e2al44-g2] top speed ≤ 7.5 m/s (no teleports) — 3.73 m/s (X1@1.81)
+PASS  [e2al44-g2] acceleration ≤ 22 m/s² (no jerks) — 21.2 m/s² (O5@1.41)
+PASS  [e2al44-g2] no two bodies overlap (≥ 0.5 m centre to centre) — 0.65 m (O5-X1@1.12)
+PASS  [e2al44-g2] everyone stays in bounds — ok
+PASS  [e2al44-g2] ball horizontal speed ≤ 15 m/s and continuous — 6.8 m/s
+PASS  [e2al44-g2] ball always held, in flight or dropping after a make — 0 orphan samples
+PASS  [e2al44-g2] pass O1→O2: lane open (ball ≥ 0.6 m from every defender) — 1.20 m (X5@4.43)
+PASS  [e2al44-g2] pass O1→O2: speed 6–14 m/s — 7.0 m/s over 4.8 m
+PASS  [e2al44-g2] pass O1→O2: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al44-g2] O2 screen 1.68–2.6s is legal (stationary ≤ 0.15 m/s) — 0.000 m/s
+PASS  [e2al44-g2] O5 screen 0.88–1.42s is legal (stationary ≤ 0.15 m/s) — 0.000 m/s
+PASS  [e2al44-g3] 5 attackers and 5 defenders — 5 O / 5 X
+PASS  [e2al44-g3] every player has a track over the whole play — tracks
+PASS  [e2al44-g3] every defender guards an existing attacker — O1,O2,O3,O4,O5
+PASS  [e2al44-g3] top speed ≤ 7.5 m/s (no teleports) — 4.93 m/s (X4@3.23)
+PASS  [e2al44-g3] acceleration ≤ 22 m/s² (no jerks) — 18.9 m/s² (O5@0.93)
+PASS  [e2al44-g3] no two bodies overlap (≥ 0.5 m centre to centre) — 0.64 m (O5-X1@1.17)
+PASS  [e2al44-g3] everyone stays in bounds — ok
+PASS  [e2al44-g3] ball horizontal speed ≤ 15 m/s and continuous — 10.5 m/s
+PASS  [e2al44-g3] ball always held, in flight or dropping after a make — 0 orphan samples
+PASS  [e2al44-g3] pass O1→O5: lane open (ball ≥ 0.6 m from every defender) — 0.85 m (X5@2.16)
+PASS  [e2al44-g3] pass O1→O5: speed 6–14 m/s — 7.6 m/s over 4.7 m
+PASS  [e2al44-g3] pass O1→O5: receiver under control at the catch (≤ 3.5 m/s) — 0.68 m/s
+PASS  [e2al44-g3] pass O5→O4: lane open (ball ≥ 0.6 m from every defender) — 1.97 m (X4@3.57)
+PASS  [e2al44-g3] pass O5→O4: speed 6–14 m/s — 11.0 m/s over 8.6 m
+PASS  [e2al44-g3] pass O5→O4: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al44-g3] O4 shoots from behind the FIBA 3-pt line — 6.61 m from the basket
+PASS  [e2al44-g3] shot flight 0.9–1.3 s — 1.07 s
+PASS  [e2al44-g3] O4 is open (nearest defender ≥ 1.8 m) — 4.35 m
+PASS  [e2al44-g3] O2 screen 2.04–2.8s is legal (stationary ≤ 0.15 m/s) — 0.000 m/s
+PASS  [e2al44-g3] O5 screen 0.88–1.42s is legal (stationary ≤ 0.15 m/s) — 0.000 m/s
+PASS  [e2al44-g3] claim "corner three after the low man steps up" — nearest defender 5.98 m (≥ 1.8)
+PASS  [e2al44-g4] 5 attackers and 5 defenders — 5 O / 5 X
+PASS  [e2al44-g4] every player has a track over the whole play — tracks
+PASS  [e2al44-g4] every defender guards an existing attacker — O1,O2,O3,O4,O5
+PASS  [e2al44-g4] top speed ≤ 7.5 m/s (no teleports) — 4.15 m/s (O2@2.70)
+PASS  [e2al44-g4] acceleration ≤ 22 m/s² (no jerks) — 21.0 m/s² (O5@1.41)
+PASS  [e2al44-g4] no two bodies overlap (≥ 0.5 m centre to centre) — 0.65 m (O5-X1@1.12)
+PASS  [e2al44-g4] everyone stays in bounds — ok
+PASS  [e2al44-g4] ball horizontal speed ≤ 15 m/s and continuous — 6.2 m/s
+PASS  [e2al44-g4] ball always held, in flight or dropping after a make — 0 orphan samples
+PASS  [e2al44-g4] pass O1→O5: lane open (ball ≥ 0.6 m from every defender) — 0.94 m (X2@4.11)
+PASS  [e2al44-g4] pass O1→O5: speed 6–14 m/s — 6.7 m/s over 4.7 m
+PASS  [e2al44-g4] pass O1→O5: receiver under control at the catch (≤ 3.5 m/s) — 0.01 m/s
+PASS  [e2al44-g4] O5 lays up within 1.5 m of the rim — 0.42 m
+PASS  [e2al44-g4] O5 is open (nearest defender ≥ 1 m) — 2.05 m
+PASS  [e2al44-g4] O2 screen 1.48–2.04s is legal (stationary ≤ 0.15 m/s) — 0.000 m/s
+PASS  [e2al44-g4] O5 screen 0.88–1.42s is legal (stationary ≤ 0.15 m/s) — 0.000 m/s
+PASS  [e2al44-g4] claim "sealed under the basket, help late" — nearest defender 0.99 m (≥ 0.6)
+PASS  [e2al44-late] 5 attackers and 5 defenders — 5 O / 5 X
+PASS  [e2al44-late] every player has a track over the whole play — tracks
+PASS  [e2al44-late] every defender guards an existing attacker — O1,O2,O3,O4,O5
+PASS  [e2al44-late] top speed ≤ 7.5 m/s (no teleports) — 4.15 m/s (O2@2.70)
+PASS  [e2al44-late] acceleration ≤ 22 m/s² (no jerks) — 21.2 m/s² (O5@1.41)
+PASS  [e2al44-late] no two bodies overlap (≥ 0.5 m centre to centre) — 0.65 m (O5-X1@1.12)
+PASS  [e2al44-late] everyone stays in bounds — ok
+PASS  [e2al44-late] ball horizontal speed ≤ 15 m/s and continuous — 9.6 m/s
+PASS  [e2al44-late] ball always held, in flight or dropping after a make — 0 orphan samples
+PASS  [e2al44-late] pass O1→O5: lane open (ball ≥ 0.6 m from every defender) — 1.15 m (X5@2.71)
+PASS  [e2al44-late] pass O1→O5: speed 6–14 m/s — 6.1 m/s over 4.4 m
+PASS  [e2al44-late] pass O1→O5: receiver under control at the catch (≤ 5.5 m/s, lead pass in stride) — 3.33 m/s
+PASS  [e2al44-late] O5 lays up within 1.5 m of the rim — 0.61 m
+PASS  [e2al44-late] O5 is open (nearest defender ≥ 1 m) — 1.25 m
+PASS  [e2al44-late] O2 screen 1.48–2.04s is legal (stationary ≤ 0.15 m/s) — 0.000 m/s
+PASS  [e2al44-late] O5 screen 0.88–1.42s is legal (stationary ≤ 0.15 m/s) — 0.000 m/s
+PASS  [e2al44-late] claim "the help arrives late" — nearest defender 2.36 m (≥ 1.3)
+PASS  [e2al44-lowman] 5 attackers and 5 defenders — 5 O / 5 X
+PASS  [e2al44-lowman] every player has a track over the whole play — tracks
+PASS  [e2al44-lowman] every defender guards an existing attacker — O1,O2,O3,O4,O5
+PASS  [e2al44-lowman] top speed ≤ 7.5 m/s (no teleports) — 4.15 m/s (O2@2.70)
+PASS  [e2al44-lowman] acceleration ≤ 22 m/s² (no jerks) — 21.1 m/s² (O5@1.41)
+PASS  [e2al44-lowman] no two bodies overlap (≥ 0.5 m centre to centre) — 0.63 m (O2-X5@2.33)
+PASS  [e2al44-lowman] everyone stays in bounds — ok
+PASS  [e2al44-lowman] ball horizontal speed ≤ 15 m/s and continuous — 10.6 m/s
+PASS  [e2al44-lowman] ball always held, in flight or dropping after a make — 0 orphan samples
+PASS  [e2al44-lowman] pass O1→O4: lane open (ball ≥ 0.6 m from every defender) — 0.89 m (X4@4.65)
+PASS  [e2al44-lowman] pass O1→O4: speed 6–14 m/s — 11.2 m/s over 10.9 m
+PASS  [e2al44-lowman] pass O1→O4: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al44-lowman] O2 screen 1.48–2.04s is legal (stationary ≤ 0.15 m/s) — 0.000 m/s
+PASS  [e2al44-lowman] O5 screen 0.88–1.42s is legal (stationary ≤ 0.15 m/s) — 0.000 m/s
+PASS  [e2al44-notag] 5 attackers and 5 defenders — 5 O / 5 X
+PASS  [e2al44-notag] every player has a track over the whole play — tracks
+PASS  [e2al44-notag] every defender guards an existing attacker — O1,O2,O3,O4,O5
+PASS  [e2al44-notag] top speed ≤ 7.5 m/s (no teleports) — 4.34 m/s (O2@2.45)
+PASS  [e2al44-notag] acceleration ≤ 22 m/s² (no jerks) — 18.9 m/s² (O5@0.93)
+PASS  [e2al44-notag] no two bodies overlap (≥ 0.5 m centre to centre) — 0.64 m (O5-X1@1.17)
+PASS  [e2al44-notag] everyone stays in bounds — ok
+PASS  [e2al44-notag] ball horizontal speed ≤ 15 m/s and continuous — 13.7 m/s
+PASS  [e2al44-notag] ball always held, in flight or dropping after a make — 0 orphan samples
+PASS  [e2al44-notag] pass O1→O5: lane open (ball ≥ 0.6 m from every defender) — 0.65 m (X1@2.79)
+PASS  [e2al44-notag] pass O1→O5: speed 6–14 m/s — 9.8 m/s over 7.0 m
+PASS  [e2al44-notag] pass O1→O5: receiver under control at the catch (≤ 5.5 m/s, lead pass in stride) — 2.57 m/s
+PASS  [e2al44-notag] O5 lays up within 1.5 m of the rim — 0.46 m
+PASS  [e2al44-notag] O5 is open (nearest defender ≥ 1 m) — 1.90 m
+PASS  [e2al44-notag] O2 screen 1.64–1.84s is legal (stationary ≤ 0.15 m/s) — 0.000 m/s
+PASS  [e2al44-notag] O5 screen 0.88–1.42s is legal (stationary ≤ 0.15 m/s) — 0.000 m/s
+PASS  [e2al44-notag] claim "nobody tags the roller" — nearest defender 1.73 m (≥ 1.2)
+PASS  [e2al44-problem] 5 attackers and 5 defenders — 5 O / 5 X
+PASS  [e2al44-problem] every player has a track over the whole play — tracks
+PASS  [e2al44-problem] every defender guards an existing attacker — O1,O2,O3,O4,O5
+PASS  [e2al44-problem] top speed ≤ 7.5 m/s (no teleports) — 4.15 m/s (O2@2.70)
+PASS  [e2al44-problem] acceleration ≤ 22 m/s² (no jerks) — 21.2 m/s² (O5@1.41)
+PASS  [e2al44-problem] no two bodies overlap (≥ 0.5 m centre to centre) — 0.65 m (O5-X1@1.12)
+PASS  [e2al44-problem] everyone stays in bounds — ok
+PASS  [e2al44-problem] ball horizontal speed ≤ 15 m/s and continuous — 9.6 m/s
+PASS  [e2al44-problem] ball always held, in flight or dropping after a make — 0 orphan samples
+PASS  [e2al44-problem] pass O1→O5: lane open (ball ≥ 0.6 m from every defender) — 1.15 m (X5@2.71)
+PASS  [e2al44-problem] pass O1→O5: speed 6–14 m/s — 6.1 m/s over 4.4 m
+PASS  [e2al44-problem] pass O1→O5: receiver under control at the catch (≤ 5.5 m/s, lead pass in stride) — 3.33 m/s
+PASS  [e2al44-problem] O5 lays up within 1.5 m of the rim — 0.61 m
+PASS  [e2al44-problem] O5 is open (nearest defender ≥ 1 m) — 2.00 m
+PASS  [e2al44-problem] O2 screen 1.48–2.04s is legal (stationary ≤ 0.15 m/s) — 0.000 m/s
+PASS  [e2al44-problem] O5 screen 0.88–1.42s is legal (stationary ≤ 0.15 m/s) — 0.000 m/s
+PASS  [e2al44-problem] claim "nobody takes the roll" — nearest defender 2.36 m (≥ 1.3)
+PASS  [e2al44-slip] 5 attackers and 5 defenders — 5 O / 5 X
+PASS  [e2al44-slip] every player has a track over the whole play — tracks
+PASS  [e2al44-slip] every defender guards an existing attacker — O1,O2,O3,O4,O5
+PASS  [e2al44-slip] top speed ≤ 7.5 m/s (no teleports) — 3.65 m/s (O5@1.42)
+PASS  [e2al44-slip] acceleration ≤ 22 m/s² (no jerks) — 17.9 m/s² (O2@0.31)
+PASS  [e2al44-slip] no two bodies overlap (≥ 0.5 m centre to centre) — 0.67 m (O5-X5@2.68)
+PASS  [e2al44-slip] everyone stays in bounds — ok
+PASS  [e2al44-slip] ball horizontal speed ≤ 15 m/s and continuous — 6.6 m/s
+PASS  [e2al44-slip] ball always held, in flight or dropping after a make — 0 orphan samples
+PASS  [e2al44-swall] 5 attackers and 5 defenders — 5 O / 5 X
+PASS  [e2al44-swall] every player has a track over the whole play — tracks
+PASS  [e2al44-swall] every defender guards an existing attacker — O1,O2,O3,O4,O5
+PASS  [e2al44-swall] top speed ≤ 7.5 m/s (no teleports) — 3.73 m/s (X1@1.81)
+PASS  [e2al44-swall] acceleration ≤ 22 m/s² (no jerks) — 21.2 m/s² (O5@1.41)
+PASS  [e2al44-swall] no two bodies overlap (≥ 0.5 m centre to centre) — 0.65 m (O5-X1@1.12)
+PASS  [e2al44-swall] everyone stays in bounds — ok
+PASS  [e2al44-swall] ball horizontal speed ≤ 15 m/s and continuous — 9.0 m/s
+PASS  [e2al44-swall] ball always held, in flight or dropping after a make — 0 orphan samples
+PASS  [e2al44-swall] pass O1→O2: lane open (ball ≥ 0.6 m from every defender) — 0.88 m (X1@4.99)
+PASS  [e2al44-swall] pass O1→O2: speed 6–14 m/s — 7.0 m/s over 4.8 m
+PASS  [e2al44-swall] pass O1→O2: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al44-swall] O2 screen 1.68–2.6s is legal (stationary ≤ 0.15 m/s) — 0.000 m/s
+PASS  [e2al44-swall] O5 screen 0.88–1.42s is legal (stationary ≤ 0.15 m/s) — 0.000 m/s
+PASS  [e2al44-swback-mm] 5 attackers and 5 defenders — 5 O / 5 X
+PASS  [e2al44-swback-mm] every player has a track over the whole play — tracks
+PASS  [e2al44-swback-mm] every defender guards an existing attacker — O1,O2,O3,O4,O5
+PASS  [e2al44-swback-mm] top speed ≤ 7.5 m/s (no teleports) — 4.15 m/s (O2@2.70)
+PASS  [e2al44-swback-mm] acceleration ≤ 22 m/s² (no jerks) — 21.0 m/s² (O5@1.41)
+PASS  [e2al44-swback-mm] no two bodies overlap (≥ 0.5 m centre to centre) — 0.65 m (O5-X1@1.12)
+PASS  [e2al44-swback-mm] everyone stays in bounds — ok
+PASS  [e2al44-swback-mm] ball horizontal speed ≤ 15 m/s and continuous — 5.7 m/s
+PASS  [e2al44-swback-mm] ball always held, in flight or dropping after a make — 0 orphan samples
+PASS  [e2al44-swback-mm] pass O1→O5: lane open (ball ≥ 0.6 m from every defender) — 1.03 m (X1@3.53)
+PASS  [e2al44-swback-mm] pass O1→O5: speed 6–14 m/s — 6.7 m/s over 4.7 m
+PASS  [e2al44-swback-mm] pass O1→O5: receiver under control at the catch (≤ 3.5 m/s) — 0.01 m/s
+PASS  [e2al44-swback-mm] O5 lays up within 1.5 m of the rim — 0.42 m
+PASS  [e2al44-swback-mm] O5 is open (nearest defender ≥ 1 m) — 2.05 m
+PASS  [e2al44-swback-mm] O2 screen 1.48–2.04s is legal (stationary ≤ 0.15 m/s) — 0.000 m/s
+PASS  [e2al44-swback-mm] O5 screen 0.88–1.42s is legal (stationary ≤ 0.15 m/s) — 0.000 m/s
+PASS  [e2al44-swback-mm] claim "sealed under the basket, help late" — nearest defender 0.99 m (≥ 0.6)
+PASS  [e2al44-swback] 5 attackers and 5 defenders — 5 O / 5 X
+PASS  [e2al44-swback] every player has a track over the whole play — tracks
+PASS  [e2al44-swback] every defender guards an existing attacker — O1,O2,O3,O4,O5
+PASS  [e2al44-swback] top speed ≤ 7.5 m/s (no teleports) — 4.15 m/s (O2@2.70)
+PASS  [e2al44-swback] acceleration ≤ 22 m/s² (no jerks) — 21.0 m/s² (O5@1.41)
+PASS  [e2al44-swback] no two bodies overlap (≥ 0.5 m centre to centre) — 0.65 m (O5-X1@1.12)
+PASS  [e2al44-swback] everyone stays in bounds — ok
+PASS  [e2al44-swback] ball horizontal speed ≤ 15 m/s and continuous — 4.8 m/s
+PASS  [e2al44-swback] ball always held, in flight or dropping after a make — 0 orphan samples
+PASS  [e2al44-swback] O2 screen 1.48–2.04s is legal (stationary ≤ 0.15 m/s) — 0.000 m/s
+PASS  [e2al44-swback] O5 screen 0.88–1.42s is legal (stationary ≤ 0.15 m/s) — 0.000 m/s
+PASS  [e2al44-tworoll] 5 attackers and 5 defenders — 5 O / 5 X
+PASS  [e2al44-tworoll] every player has a track over the whole play — tracks
+PASS  [e2al44-tworoll] every defender guards an existing attacker — O1,O2,O3,O4,O5
+PASS  [e2al44-tworoll] top speed ≤ 7.5 m/s (no teleports) — 4.15 m/s (O2@2.70)
+PASS  [e2al44-tworoll] acceleration ≤ 22 m/s² (no jerks) — 20.8 m/s² (O5@1.41)
+PASS  [e2al44-tworoll] no two bodies overlap (≥ 0.5 m centre to centre) — 0.65 m (O5-X1@1.13)
+PASS  [e2al44-tworoll] everyone stays in bounds — ok
+PASS  [e2al44-tworoll] ball horizontal speed ≤ 15 m/s and continuous — 8.9 m/s
+PASS  [e2al44-tworoll] ball always held, in flight or dropping after a make — 0 orphan samples
+PASS  [e2al44-tworoll] pass O1→O2: lane open (ball ≥ 0.6 m from every defender) — 1.37 m (X1@3.39)
+PASS  [e2al44-tworoll] pass O1→O2: speed 6–14 m/s — 10.2 m/s over 5.1 m
+PASS  [e2al44-tworoll] pass O1→O2: receiver under control at the catch (≤ 3.5 m/s) — 0.00 m/s
+PASS  [e2al44-tworoll] O2 shoots from behind the FIBA 3-pt line — 6.97 m from the basket
+PASS  [e2al44-tworoll] shot flight 0.9–1.3 s — 1.07 s
+PASS  [e2al44-tworoll] O2 is open (nearest defender ≥ 1.8 m) — 3.85 m
+PASS  [e2al44-tworoll] O2 screen 1.48–2.04s is legal (stationary ≤ 0.15 m/s) — 0.000 m/s
+PASS  [e2al44-tworoll] O5 screen 0.88–1.42s is legal (stationary ≤ 0.15 m/s) — 0.000 m/s
+PASS  [e2al44-tworoll] claim "the back screener is alone on the pop" — nearest defender 3.85 m (≥ 2)
+
+318/318 generic tactical checks passed

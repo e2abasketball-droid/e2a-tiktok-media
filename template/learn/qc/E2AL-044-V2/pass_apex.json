@@ -1,0 +1,141 @@
+{
+ "cap": 3.4,
+ "rows": [
+  {
+   "play": "e2al44-badswitch",
+   "pass": "O1→O5 overhead",
+   "t0": 2.55,
+   "t1": 3.27,
+   "apex": 2.3,
+   "at": 2.85
+  },
+  {
+   "play": "e2al44-blitz-sr",
+   "pass": "O1→O5 overhead",
+   "t0": 2.05,
+   "t1": 2.67,
+   "apex": 2.16,
+   "at": 2.3
+  },
+  {
+   "play": "e2al44-blitz-sr",
+   "pass": "O5→O4 overhead",
+   "t0": 3.5,
+   "t1": 4.282,
+   "apex": 2.45,
+   "at": 3.82
+  },
+  {
+   "play": "e2al44-blitz",
+   "pass": "O1→O2 overhead",
+   "t0": 2.6,
+   "t1": 3.3,
+   "apex": 2.19,
+   "at": 2.89
+  },
+  {
+   "play": "e2al44-fly",
+   "pass": "O1→O4 overhead",
+   "t0": 3.85,
+   "t1": 4.818,
+   "apex": 2.73,
+   "at": 4.29
+  },
+  {
+   "play": "e2al44-forget",
+   "pass": "O1→O3 overhead",
+   "t0": 3.25,
+   "t1": 4,
+   "apex": 2.32,
+   "at": 3.56
+  },
+  {
+   "play": "e2al44-g2",
+   "pass": "O1→O2 chest",
+   "t0": 4.35,
+   "t1": 5.038,
+   "apex": 1.91,
+   "at": 4.69
+  },
+  {
+   "play": "e2al44-g3",
+   "pass": "O1→O5 overhead",
+   "t0": 2.05,
+   "t1": 2.67,
+   "apex": 2.16,
+   "at": 2.3
+  },
+  {
+   "play": "e2al44-g3",
+   "pass": "O5→O4 overhead",
+   "t0": 3.5,
+   "t1": 4.282,
+   "apex": 2.45,
+   "at": 3.82
+  },
+  {
+   "play": "e2al44-g4",
+   "pass": "O1→O5 overhead",
+   "t0": 3.45,
+   "t1": 4.15,
+   "apex": 2.23,
+   "at": 3.74
+  },
+  {
+   "play": "e2al44-late",
+   "pass": "O1→O5 overhead",
+   "t0": 2.55,
+   "t1": 3.27,
+   "apex": 2.3,
+   "at": 2.85
+  },
+  {
+   "play": "e2al44-lowman",
+   "pass": "O1→O4 overhead",
+   "t0": 3.85,
+   "t1": 4.818,
+   "apex": 2.73,
+   "at": 4.29
+  },
+  {
+   "play": "e2al44-notag",
+   "pass": "O1→O5 overhead",
+   "t0": 2.75,
+   "t1": 3.47,
+   "apex": 2.25,
+   "at": 3.07
+  },
+  {
+   "play": "e2al44-problem",
+   "pass": "O1→O5 overhead",
+   "t0": 2.55,
+   "t1": 3.27,
+   "apex": 2.3,
+   "at": 2.85
+  },
+  {
+   "play": "e2al44-swall",
+   "pass": "O1→O2 chest",
+   "t0": 4.35,
+   "t1": 5.038,
+   "apex": 1.91,
+   "at": 4.69
+  },
+  {
+   "play": "e2al44-swback-mm",
+   "pass": "O1→O5 overhead",
+   "t0": 3.45,
+   "t1": 4.15,
+   "apex": 2.23,
+   "at": 3.74
+  },
+  {
+   "play": "e2al44-tworoll",
+   "pass": "O1→O2 chest",
+   "t0": 3.35,
+   "t1": 3.85,
+   "apex": 1.65,
+   "at": 3.6
+  }
+ ]
+}

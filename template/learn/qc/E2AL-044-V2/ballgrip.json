@@ -1,0 +1,44 @@
+{
+ "e2al44-badswitch": [],
+ "e2al44-blitz-sr": [
+  [
+   "SNAP",
+   "O5",
+   "3.42",
+   "held ball jumps 7.5 m/s relative to the body"
+  ]
+ ],
+ "e2al44-blitz": [],
+ "e2al44-delay": [],
+ "e2al44-drop": [],
+ "e2al44-fly": [
+  [
+   "SNAP",
+   "O4",
+   "6.65",
+   "held ball jumps 7.6 m/s relative to the body"
+  ]
+ ],
+ "e2al44-forget": [],
+ "e2al44-front": [],
+ "e2al44-g1": [
+  [
+   "SNAP",
+   "O1",
+   "2.92",
+   "held ball jumps 7.7 m/s relative to the body"
+  ]
+ ],
+ "e2al44-g2": [],
+ "e2al44-g3": [],
+ "e2al44-g4": [],
+ "e2al44-late": [],
+ "e2al44-lowman": [],
+ "e2al44-notag": [],
+ "e2al44-problem": [],
+ "e2al44-slip": [],
+ "e2al44-swall": [],
+ "e2al44-swback-mm": [],
+ "e2al44-swback": [],
+ "e2al44-tworoll": []
+}

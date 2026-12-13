@@ -1,0 +1,72 @@
+{
+ "contact": 0,
+ "near": 6,
+ "hits": [
+  {
+   "play": "e2al44-blitz-sr",
+   "event": "pass O1→O5 (overhead)",
+   "t0": 2.05,
+   "t1": 2.67,
+   "level": "NEAR",
+   "player": "X5",
+   "at": 2.17,
+   "dist": 0.65,
+   "z": 2.44
+  },
+  {
+   "play": "e2al44-blitz-sr",
+   "event": "pass O1→O5 (overhead)",
+   "t0": 2.05,
+   "t1": 2.67,
+   "level": "NEAR",
+   "player": "O2",
+   "at": 2.54,
+   "dist": 0.44,
+   "z": 2.48
+  },
+  {
+   "play": "e2al44-forget",
+   "event": "pass O1→O3 (overhead)",
+   "t0": 3.25,
+   "t1": 4,
+   "level": "NEAR",
+   "player": "X3",
+   "at": 3.32,
+   "dist": 0.56,
+   "z": 2.49
+  },
+  {
+   "play": "e2al44-g3",
+   "event": "pass O1→O5 (overhead)",
+   "t0": 2.05,
+   "t1": 2.67,
+   "level": "NEAR",
+   "player": "O2",
+   "at": 2.54,
+   "dist": 0.53,
+   "z": 2.48
+  },
+  {
+   "play": "e2al44-notag",
+   "event": "pass O1→O5 (overhead)",
+   "t0": 2.75,
+   "t1": 3.47,
+   "level": "NEAR",
+   "player": "X1",
+   "at": 2.77,
+   "dist": 0.6,
+   "z": 2.17
+  },
+  {
+   "play": "e2al44-notag",
+   "event": "pass O1→O5 (overhead)",
+   "t0": 2.75,
+   "t1": 3.47,
+   "level": "NEAR",
+   "player": "X5",
+   "at": 3.3,
+   "dist": 0.7,
+   "z": 2.48
+  }
+ ]
+}

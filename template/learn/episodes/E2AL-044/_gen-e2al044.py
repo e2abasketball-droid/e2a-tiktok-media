@@ -41,8 +41,8 @@ def box(x0, x1, y0, y1, h=2.0):
     return [(-x, y, z) for x in (x0, x1) for y in (y0, y1) for z in (0.0, h)]
 
 
-def cam(region, pitch=36, yaw=0, fov=38, safe=(0.03, 0.03, 0.12, 0.09)):
-    return {'type': 'orbit', **fit_orbit(box(*region), yaw, pitch, fov, A, safe=safe, dmax=40)}
+def cam(region, pitch=36, yaw=0, fov=38, safe=(0.03, 0.03, 0.12, 0.09), h=2.0):
+    return {'type': 'orbit', **fit_orbit(box(*region, h=h), yaw, pitch, fov, A, safe=safe, dmax=40)}
 
 
 COURT = (-7.3, 7.3, -0.1, 11.4)
@@ -212,6 +212,12 @@ def build(words, voice, music=None):
     CAM_LP = cam((-7.3, 2.4, -0.1, 11.2), pitch=38, safe=(0.05, 0.36, 0.13, 0.15))       # weak side + panel on the right
     CAM_TOP = cam((-3.2, 4.6, 5.0, 11.4), pitch=42, safe=(0.06, 0.06, 0.14, 0.16))       # the ball screen at the top
     CAM_PAINT = cam((-4.2, 4.2, -0.1, 9.4), pitch=40, safe=(0.05, 0.05, 0.13, 0.15))     # back screen, roll, low man
+    # V2 (C-044-4, SYS-9): after the back-screen switch X2 stands right under O5 in the straight view: a few degrees of yaw
+    # separate the two so the taught defender is seen
+    CAM_MAIN_Y = cam(COURT, yaw=14)
+    CAM_PAINT_Y = cam((-4.2, 4.2, -0.1, 9.4), pitch=40, yaw=14, safe=(0.05, 0.05, 0.13, 0.15))
+    # V2 (C-044-4): 03-limit pull-up: the frame includes the rim and the shot arc (box 4.8 m high, lower pitch)
+    CAM_SHOT = cam((-2.8, 4.4, 0.6, 10.6), pitch=34, safe=(0.30, 0.05, 0.20, 0.12), h=4.8)   # left: name card
     CAM_GAME = {**CAM_MAIN, 'yaw': -14, 'pitch': 32, 'dist': round(CAM_MAIN['dist'] * 1.02, 3)}
     CAM_GAMEM = {**CAM_MAIN, 'yaw': 14, 'pitch': 32, 'dist': round(CAM_MAIN['dist'] * 1.02, 3)}
     same = lambda c, t0, t1, k=0.97: [key(t0, c), key(t1, push(c, k), 'linear')]
@@ -254,8 +260,8 @@ def build(words, voice, music=None):
          markers(S(0) - 0.4, t1) + screens('problem', t0, t1)
          + [ring('O1', W(0, 'Three') - 0.2, t1, RED, 1.0, True), ring('O5', W(0, 'Three') - 0.2, t1, RED, 1.0, True),
             ring('O2', W(0, 'Three') - 0.2, t1, RED, 1.0, True)])
-    item('caption', W(0, 'ball'), W(0, 'back') - 0.1, text='A BALL SCREEN AT THE TOP')
-    item('caption', W(0, 'back'), W(0, 'Three') - 0.1, text='A BACK SCREEN BEHIND IT')
+    item('caption', W(0, 'ball') - 0.15, W(0, 'back') - 0.1, text='BALL SCREEN ON TOP')  # V2 SYS-7
+    item('caption', W(0, 'back'), W(0, 'Three') - 0.1, text='BACK SCREEN BEHIND')  # V2 SYS-7
     item('caption', W(0, 'Three'), t1, text='THREE THREATS AT ONCE', tone='red')
     t0, t1 = seg(1)
     mv('drop', 0.0, dp['pop'] + 0.4, t0, t1, same(CAM_LEFT, t0, t1), std('drop', t0, t1), calls=False, sid='00-defside')
@@ -305,8 +311,8 @@ def build(words, voice, music=None):
     t0, t1 = seg(9)
     mv('drop', 0.15, 1.2, t0, t1, same(CAM_PAINT, t0, t1, 0.95), markers(t0, t1) + [ring('O2', S(9), t1, GOLD, 1.0, True),
        proute('O2', 0.2, 1.55, 0.15, 1.2)], calls=False, sid='02-lift')
-    item('caption', S(9), W(9, 'back') - 0.1, text='HE LIFTS TOWARD THE LANE')
-    item('caption', W(9, 'back'), t1, text='THE BACK SCREEN IS COMING', tone='red')
+    item('caption', S(9) - 0.4, W(9, 'back') - 0.1, text='HE LIFTS TOWARD THE LANE')  # V2 SYS-7: 0.4 s earlier
+    item('caption', W(9, 'back'), t1, text='BACK SCREEN COMING', tone='red')  # V2 SYS-7
     t0, t1 = seg(10)
     clip('02-talk', t0, t1, 'drop', [(t0, 0.25), (W(10, 'ball'), 0.5), (W(10, 'coverage') + 0.4, 0.95), (t1, 1.05)], same(CAM_TOP, t0, t1, 0.93),
          markers(t0, t1) + [ring('X1', W(10, 'ball') - 0.2, t1, GOLD, 1.0, True), ring('X5', W(10, "big's") - 0.2, t1, GOLD, 1.0, True)], calls=False,
@@ -333,7 +339,7 @@ def build(words, voice, music=None):
     t0, t1 = seg(14)
     mv('drop', 0.7, 2.2, t0, t1, same(CAM_PAINT, t0, t1, 0.94), std('drop', t0, t1) + [ring('X5', S(14), t1, GOLD, 1.0, True),
        proute('X5', 0.6, 2.2, 0.7, 2.2)], [{**pin('X5', 'BELOW THE SCREEN', W(14, 'below') - 0.2, t1, 'gold', 26), 'z': 0.0, 'dy': 78}], sid='03-x5')
-    item('caption', S(14), W(14, 'below') - 0.1, text="THE BIG'S DEFENDER DROPS EARLY")
+    item('caption', S(14), W(14, 'below') - 0.1, text="BIG'S DEFENDER DROPS EARLY")  # V2 SYS-7
     item('caption', W(14, 'below'), t1, text='BELOW THE BACK SCREEN · IT HITS NOTHING')
     t0, t1 = seg(15)
     mv('drop', 0.9, 2.5, t0, t1, same(CAM_TOP, t0, t1, 0.94), std('drop', t0, t1) + [ring('X1', S(15), t1, GOLD, 1.0, True),
@@ -349,7 +355,7 @@ def build(words, voice, music=None):
        [pin('O5', 'ROLL COVERED', S(17), t1, 'gold', 26), pin('O2', 'POP COVERED', W(17, 'pop') - 0.2, t1, 'gold', 26)], sid='03-covered')
     item('caption', S(17), t1, text='THE ROLL IS COVERED · THE POP IS COVERED')
     t0, t1 = seg(18)
-    mv('drop', 2.9, dp['shot_in'] + 0.3, t0, t1, same(CAM_TOP, t0, t1, 0.95), std('drop', t0, t1) + [ring('O1', S(18), t1, RED, 1.0, True),
+    mv('drop', 2.9, dp['shot_in'] + 0.3, t0, t1, same(CAM_SHOT, t0, t1, 0.97), std('drop', t0, t1) + [ring('O1', S(18), t1, RED, 1.0, True),
        sep('O1', 'X1', W(18, 'pull-up') - 0.2, t1, RED)], [pin('O1', 'PULL-UP', W(18, 'pull-up') - 0.2, t1, 'red', 26)], sid='03-limit')
     item('name', S(18), t1, text='THE PULL-UP JUMPER', sub='the price of the drop', kicker='LIMITATION', tone='red')
 
@@ -362,7 +368,7 @@ def build(words, voice, music=None):
     mv('swback', 1.1, 3.0, t0, t1, same(CAM_PAINT, t0, t1, 0.94), std('swback', t0, t1) + [cov('X2', 'O5', W(20, 'takes') - 0.2, t1, GOLD),
        cov('X5', 'O2', W(20, 'steps') - 0.2, t1, GOLD), ring('X2', S(20), t1, GOLD, 1.0, True), ring('X5', W(20, 'big') - 0.2, t1, GOLD, 1.0, True)],
        sid='04-switch')
-    item('caption', S(20), W(20, 'big') - 0.1, text="THE BACK SCREENER'S DEFENDER TAKES THE ROLLER")
+    item('caption', S(20), W(20, 'big') - 0.1, text="BACK SCREENER'S DEFENDER TAKES THE ROLLER")  # V2 SYS-7
     item('caption', W(20, 'big'), t1, text='THE BIG STEPS OUT TO THE SHOOTER')
     t0, t1 = seg(21)
     mv('swback', 1.5, 3.2, t0, t1, same(CAM_PAINT, t0, t1, 0.92), std('swback', t0, t1) + [ring('X2', S(21), t1, GOLD, 1.0, True),
@@ -375,7 +381,7 @@ def build(words, voice, music=None):
     t0, t1 = seg(23)
     mv('swback-mm', 2.6, sm['seal'] + 0.7, t0, t1, same(CAM_PAINT, t0, t1, 0.93), std('swback-mm', t0, t1) + [cov('X2', 'O5', S(23), t1, RED),
        ring('X2', S(23), t1, RED, 1.0, True)], sizes('O5', 'X2', W(23, 'smaller') - 0.2, t1), sid='04-price')
-    item('caption', S(23), W(23, 'Help') - 0.1, text='THE PRICE: A SMALLER DEFENDER ON THE ROLLER', tone='red')
+    item('caption', S(23) - 0.2, W(23, 'Help') - 0.1, text='PRICE: A SMALLER DEFENDER ON THE ROLLER', tone='red')  # V2 SYS-7
     item('caption', W(23, 'Help'), t1, text='HELP MUST COME EARLY')
 
     # =========================================================================================== 05 SWITCH EVERYTHING
@@ -387,10 +393,10 @@ def build(words, voice, music=None):
     tn = r3(W(25, 'Three') - 0.1)
     clip('05-switch', t0, t1, 'swall', [(t0, 0.45), (W(25, 'back'), 1.6), (tn, sa['switch2'] + 0.3), (t1, sa['switch2'] + 0.9)], same(CAM_PAINT, t0, t1, 0.95),
          std('swall', t0, t1) + [cov('X5', 'O1', tn, t1, GOLD), cov('X2', 'O5', tn, t1, GOLD), cov('X1', 'O2', tn, t1, GOLD)])
-    item('caption', S(25), tn - 0.1, text='SWITCH THE BALL SCREEN · THEN THE BACK SCREEN')
+    item('caption', S(25) - 0.4, tn - 0.1, text='SWITCH BALL SCREEN · THEN BACK SCREEN')  # V2 SYS-7
     item('caption', tn, t1, text='THREE DEFENDERS · THREE NEW ASSIGNMENTS')
     t0, t1 = seg(26)
-    mv('swall', sa['switch2'] + 0.6, sa['p_pop'] - 0.1, t0, t1, same(CAM_MAIN, t0, t1, 0.95), std('swall', t0, t1)
+    mv('swall', sa['switch2'] + 0.6, sa['p_pop'] - 0.1, t0, t1, same(CAM_MAIN_Y, t0, t1, 0.95), std('swall', t0, t1)
        + [cov('X5', 'O1', t0, t1, GOLD), cov('X2', 'O5', t0, t1, GOLD), cov('X1', 'O2', t0, t1, GOLD)], sid='05-front')
     item('caption', S(26), t1, text='EVERY SWITCH IS CALLED · STAY IN FRONT OF YOUR NEW MAN')
     t0, t1 = seg(27)
@@ -414,7 +420,7 @@ def build(words, voice, music=None):
     mv('blitz', 0.6, 2.0, t0, t1, same(CAM_TOP, t0, t1, 0.93), std('blitz', t0, t1) + [ring('X1', W(30, 'trap') - 0.2, t1, GOLD, 1.0, True),
        ring('X5', W(30, 'trap') - 0.2, t1, GOLD, 1.0, True)],
        [{**pin('O2', 'HITS NOBODY', W(30, 'nobody') - 0.3, t1, 'white', 26), 'z': 0.0, 'dy': 78}], sid='06-trap')
-    item('caption', S(30), W(30, 'back') - 0.1, text='TWO DEFENDERS TRAP THE BALL')
+    item('caption', S(30) - 0.3, W(30, 'back') - 0.1, text='TWO DEFENDERS TRAP THE BALL')  # V2 SYS-7: 0.3 s earlier
     item('caption', W(30, 'back'), t1, text='THE BACK SCREEN HITS NOBODY')
     t0, t1 = seg(31)
     mv('blitz', 1.2, 2.55, t0, t1, same(CAM_MAIN, t0, t1, 0.95), std('blitz', t0, t1) + [band(['X2', 'X3', 'X4'], S(31), t1, WHITE, 0.16),
@@ -425,14 +431,14 @@ def build(words, voice, music=None):
     t0, t1 = seg(32)
     mv('blitz', 2.4, 4.6, t0, t1, same(CAM_MAIN, t0, t1, 0.96), std('blitz', t0, t1) + [ring('X2', W(32, 'recovers') - 0.2, t1, GOLD, 1.0, True),
        ring('X5', W(32, 'recovers') - 0.2, t1, GOLD, 1.0, True)], sid='06-recover')
-    item('caption', S(32), W(32, 'and') - 0.1, text='THE PASS OUT GOES OVER THE TOP')
+    item('caption', S(32) - 0.2, W(32, 'and') - 0.1, text='PASS OVER THE TOP')  # V2 SYS-7
     item('caption', W(32, 'and'), t1, text='THE DEFENSE RECOVERS')
     t0, t1 = seg(33)
     tl = r3(W(33, 'low') - 0.2)
     clip('06-beaten', t0, t1, 'blitz-sr', [(t0, 1.5), (tl, bs['p_short_c'] + 0.4), (t1 - 0.2, bs['shot_in'] + 0.2)], same(CAM_MAIN, t0, t1, 0.96),
          std('blitz-sr', t0, t1) + [ring('O5', S(33), tl, RED, 1.0, True), ring('X4', tl, t1, RED, 1.0, True), ring('O4', W(33, 'corner') - 0.2, t1, RED, 1.0, True)],
          [pin('O5', 'SHORT ROLL', S(33), tl + 0.5, 'red', 26), {**pin('X4', 'STEPS UP', tl, t1, 'red', 26), 'z': 0.0, 'dy': 78}])
-    item('caption', S(33), tl - 0.1, text='BUT A QUICK PASS TO THE SHORT ROLL BEATS IT', tone='red')
+    item('caption', S(33) - 0.15, tl - 0.1, text='A QUICK SHORT-ROLL PASS BEATS IT', tone='red')  # V2 SYS-7
     item('caption', tl, t1, text='THE LOW MAN STEPS UP · THE CORNER OPENS', tone='red')
 
     # =========================================================================================== 07 LOW MAN
@@ -440,13 +446,13 @@ def build(words, voice, music=None):
     t0, t1 = seg(34)
     mv('lowman', 0.7, 1.9, t0, t1, same(CAM_MAIN, t0, t1, 0.95), std('lowman', t0, t1) + [ring('X1', S(34), t1, WHITE, 0.95), ring('X5', S(34), t1, WHITE, 0.95),
        ring('X4', W(34, 'low') - 0.2, t1, GOLD, 1.05, True)], calls=False, sid='07-in')
-    item('caption', S(34), W(34, 'low') - 0.1, text='THE FIRST DEFENDERS ARE OCCUPIED', tone='white')
-    item('caption', W(34, 'low'), t1, text='THE LOW MAN PROTECTS THE BASKET')
+    item('caption', S(34), W(34, 'low') - 0.1, text='FIRST DEFENDERS ARE OCCUPIED', tone='white')  # V2 SYS-7
+    item('caption', W(34, 'low'), t1, text='LOW MAN PROTECTS THE BASKET')  # V2 SYS-7
     t0, t1 = seg(35)
     clip('07-leave', t0, t1, 'lowman', [(t0, 1.55), (t1, 2.35)], same(CAM_PAINT, t0, t1, 0.93),
          std('lowman', t0, t1) + [ring('X4', S(35), t1, GOLD, 1.05, True), proute('X4', 1.7, 3.0, 1.55, 2.35), ring('O5', S(35), t1, WHITE, 0.95)])
     item('badge', t0 + 0.1, t1, text='SLOW MOTION', tone='white')
-    item('caption', S(35), W(35, 'not') - 0.1, text='HE LEAVES THE CORNER AS THE ROLLER TURNS')
+    item('caption', S(35), W(35, 'not') - 0.1, text='HE LEAVES AS THE ROLLER TURNS')  # V2 SYS-7
     item('caption', W(35, 'not'), t1, text='NOT AFTER THE CATCH', tone='white')
     t0, t1 = seg(36)
     mv('lowman', 2.1, 3.3, t0, t1, same(CAM_PAINT, t0, t1, 0.9), std('lowman', t0, t1) + [ring('X4', S(36), t1, GOLD, 1.05, True),
@@ -469,7 +475,7 @@ def build(words, voice, music=None):
                             path([x4, ((x4[0] + o2[0]) / 2 - 0.5, (x4[1] + o2[1]) / 2), (o2[0] + 0.3, o2[1] - 0.7)], tn, t1, GOLD, 'X4', True)], calls=False)
     item('badge', t0 + 0.1, t1, text='FREEZE', tone='white')
     item('point', W(38, 'X-out') - 0.3, t1 + 0.1, heading='X-out', items=[
-        {'text': 'The high helper takes the corner', 'at': r3(tc)}, {'text': 'The low man takes the next pass', 'at': r3(tn), 'tone': 'white'}])
+        {'text': 'The high helper takes the corner', 'at': r3(tc)}, {'text': 'The low man: next pass', 'at': r3(W(38, 'low') - 0.3), 'tone': 'white'}])  # V2 SYS-7
 
     # =========================================================================================== 08 SECONDARY ACTIONS
     chapter(8, 39, 'SECONDARY ACTIONS', 'The offense adjusts.')
@@ -508,7 +514,7 @@ def build(words, voice, music=None):
             (49, 'notag', 1.0, 'blitz', 1.0, 'AFTER THE HEDGE, NOBODY TAGS THE ROLLER', 'TAG UNTIL THE BIG RECOVERS', ['X2'], ['X2'], CAM_MAIN),
             (51, 'forget', 1.3, 'drop', 1.6, 'THE CORNER DEFENDER HELPS TOO FAR', 'ONE STEP TO HELP · THEN BACK TO THE CORNER', ['X3'], ['X3'], CAM_R),
             (53, 'badswitch', 0.6, 'swback', 0.8, 'BOTH DEFENDERS JUMP TO THE SHOOTER', 'THE CALL DECIDES · ONE OUT, ONE IN', ['X2', 'X5'], ['X2', 'X5'], CAM_PAINT),
-            (55, 'late', 0.4, 'lowman', 1.2, 'LATE WEAK-SIDE HELP · THE ROLLER IS AT THE RIM', 'THE LOW MAN LEAVES EARLY', ['X4'], ['X4'], CAM_PAINT),
+            (55, 'late', 0.4, 'lowman', 1.2, 'LATE WEAK-SIDE HELP · THE ROLLER IS AT THE RIM', 'THE LOW MAN LEAVES EARLY', ['X4'], ['X4'], CAM_MAIN),  # V2 SYS-3: wider frame (caption cover)
             (57, 'fly', 3.3, 'lowman', 3.3, 'UNCONTROLLED CLOSEOUT · ONE FAKE, HE DRIVES PAST', 'SHORT STEPS · HIGH HANDS · STAY IN FRONT', ['X4'], ['X4'], CAM_L)]
     for n, (k, bad, pb, good, pg, tbad, tgood, rb, rg, camm) in enumerate(MIST):
         for kk_, play, p0, kind in [(k, bad, pb, 'mistake'), (k + 1, good, pg, 'correct')]:
@@ -516,7 +522,8 @@ def build(words, voice, music=None):
             DG = DUR[play]
             red = kind == 'mistake'
             ov = std(play, t0, t1) + [ring(p, S(kk_), t1, RED if red else GOLD, 1.0, True) for p in (rb if red else rg)]
-            clip(f'09-{n + 1}{"a" if red else "b"}', t0, t1, play, [(t0, p0), (t1 - 0.15, DG)], same(camm, t0, t1), ov)
+            cm = camm if red or play != 'swback' else {id(CAM_MAIN): CAM_MAIN_Y, id(CAM_PAINT): CAM_PAINT_Y}.get(id(camm), camm)  # V2 SYS-9
+            clip(f'09-{n + 1}{"a" if red else "b"}', t0, t1, play, [(t0, p0), (t1 - 0.15, DG)], same(cm, t0, t1), ov)
             va = max(t0 + 0.1, S(kk_) - 0.3)
             if red:
                 item('verdict', va, t1, kind='mistake', label=f'MISTAKE #{n + 1}', hold=1.4)
@@ -600,6 +607,24 @@ def build(words, voice, music=None):
     item('bug', S(0), cut['outro'])
     item('progress', S(0), cut['outro'], marks=[r3(c) for c in chs], end=r3(cut['outro']))
 
+    # SYS-7 (V2, 13 Dec 2026, owner QA; same rule as E2AL-017 V2): reading time. A caption needs words / 3.3 + 0.6 s; a short
+    # one keeps its 'from' (voice anchor) and is held longer, up to the next caption. What still cannot be read is reported.
+    caps = sorted([o for o in learn if o['type'] == 'caption'], key=lambda o: o['from'])
+    for c, nx in zip(caps, caps[1:] + [None]):
+        need = len((c['text'] + ' ' + c.get('sub', '')).split()) / 3.3 + 0.6
+        if c['to'] - c['from'] < need - 1e-3:
+            c['to'] = r3(min(c['from'] + need, nx['from'] if nx else c['from'] + need))
+            if c['to'] - c['from'] < need - 0.05:
+                print(f"SYS-7 short caption {c['from']:.2f} {c['to'] - c['from']:.2f}s < {need:.2f}s: {c['text']}", file=sys.stderr)
+    pts = sorted([o for o in learn if o['type'] == 'point'], key=lambda o: o['from'])
+    for c, nx in zip(pts, pts[1:] + [None]):
+        need = max(it['at'] + len(it['text'].split()) / 3.3 + 0.6 for it in c['items'])
+        if c['to'] < need - 1e-3:
+            nxc = min([o['from'] + 0.2 for o in learn if o['type'] in ('chapter', 'diagram', 'summary', 'outro', 'table') and o['from'] > c['from']] or [need])
+            c['to'] = r3(max(c['to'], min(need, nx['from'] if nx else need, nxc)))
+            if c['to'] < need - 0.05:
+                print(f"SYS-7 short point panel {c['from']:.2f} '{c['heading']}': last item {c['to'] - max(i['at'] for i in c['items']):.2f}s", file=sys.stderr)
+
     ep = {'id': 'e2al-044-defending-spain-pick-and-roll', 'title': 'E2A LEARN 044 - Defending the Spain Pick and Roll', 'fps': 30, 'voice': voice,
           'tail': r3(END - words[-1]['end']), 'autoSfx': False, 'pinV2': True, 'env': 'cinema', 'athleteRenderer': 'v33',
           'words': [{'text': w['text'], 'start': w['start'], 'end': w['end']} for w in words], 'noSubtitles': True,
@@ -621,6 +646,14 @@ if __name__ == '__main__':
     ap.add_argument('--meta')
     a = ap.parse_args()
     props, meta = build(json.load(open(a.words)), a.voice, a.music)
+    # SYS-3 (V2, 13 Dec 2026): a caption never covers the ball or the ball carrier (bottom strip -> top, else fail)
+    sys.path.insert(0, os.path.join(T, 'learn', 'tools'))
+    from caption_cover import place_captions  # noqa: E402
+    left = place_captions(props)
+    assert not left, ('SYS-3: captions cover the action at the bottom and at the top: reframe', left)
+    tops = [round(c['from'], 2) for c in props['learn'] if c.get('pos') == 'top']
+    if tops:
+        print('SYS-3 captions moved to the top at', tops, file=sys.stderr)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     json.dump(props, open(a.out, 'w'))
     if a.meta:

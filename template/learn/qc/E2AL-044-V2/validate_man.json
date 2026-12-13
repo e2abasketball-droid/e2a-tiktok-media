@@ -1,0 +1,1950 @@
+{
+ "pass": 322,
+ "total": 324,
+ "checks": [
+  {
+   "play": "e2al44-badswitch",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al44-badswitch",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-badswitch",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al44-badswitch",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al44-badswitch",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al44-badswitch",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al44-badswitch",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al44-badswitch",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-badswitch",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "O2 max 2.42, O5 max 1.24"
+  },
+  {
+   "play": "e2al44-badswitch",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al44-badswitch",
+   "check": "claim 'the roller is alone' (O5 open >= 1.3 m)",
+   "pass": true,
+   "info": "3.23 m"
+  },
+  {
+   "play": "e2al44-badswitch",
+   "check": "ball screen O5 on X1 @0.94: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al44-badswitch",
+   "check": "ball screen O5 on X1 @0.94: contact at 1.22",
+   "pass": true,
+   "info": "0.66 m"
+  },
+  {
+   "play": "e2al44-badswitch",
+   "check": "back screen O2 on X5 @1.55: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al44-badswitch",
+   "check": "back screen O2 on X5 @1.55: contact at 1.82",
+   "pass": true,
+   "info": "0.68 m"
+  },
+  {
+   "play": "e2al44-badswitch",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": false,
+   "info": "[('X5', 'O5', 4.0, 6.3), ('X5', 'O5', 5.0, 7.0)]"
+  },
+  {
+   "play": "e2al44-blitz-sr",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al44-blitz-sr",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-blitz-sr",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al44-blitz-sr",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al44-blitz-sr",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al44-blitz-sr",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al44-blitz-sr",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al44-blitz-sr",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-blitz-sr",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "O2 max 1.54, O5 max 1.62"
+  },
+  {
+   "play": "e2al44-blitz-sr",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al44-blitz-sr",
+   "check": "claim 'corner three after the low man steps up' (O4 open >= 1.8 m)",
+   "pass": true,
+   "info": "5.98 m"
+  },
+  {
+   "play": "e2al44-blitz-sr",
+   "check": "ball screen O5 on X1 @0.94: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al44-blitz-sr",
+   "check": "ball screen O5 on X1 @0.94: contact at 1.22",
+   "pass": true,
+   "info": "0.65 m"
+  },
+  {
+   "play": "e2al44-blitz-sr",
+   "check": "back screen O2 on X5 @2.1: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al44-blitz-sr",
+   "check": "back screen O2 on X5 @2.1: contact at 2.5",
+   "pass": true,
+   "info": "0.76 m"
+  },
+  {
+   "play": "e2al44-blitz-sr",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-blitz",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al44-blitz",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-blitz",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al44-blitz",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al44-blitz",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al44-blitz",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al44-blitz",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al44-blitz",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-blitz",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "O2 max 2.36, O5 max 1.20"
+  },
+  {
+   "play": "e2al44-blitz",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al44-blitz",
+   "check": "ball screen O5 on X1 @0.94: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al44-blitz",
+   "check": "ball screen O5 on X1 @0.94: contact at 1.22",
+   "pass": true,
+   "info": "0.65 m"
+  },
+  {
+   "play": "e2al44-blitz",
+   "check": "back screen O2 on X5 @1.7: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al44-blitz",
+   "check": "back screen O2 on X5 @1.7: hits nobody (shown as a miss)",
+   "pass": true,
+   "info": "closest 3.67 m"
+  },
+  {
+   "play": "e2al44-blitz",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-delay",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al44-delay",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-delay",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al44-delay",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al44-delay",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al44-delay",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al44-delay",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al44-delay",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-delay",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "O2 max 1.64, O5 max 2.30"
+  },
+  {
+   "play": "e2al44-delay",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al44-delay",
+   "check": "ball screen O5 on X1 @0.94: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al44-delay",
+   "check": "ball screen O5 on X1 @0.94: contact at 1.22",
+   "pass": true,
+   "info": "0.66 m"
+  },
+  {
+   "play": "e2al44-delay",
+   "check": "back screen O2 on X5 @3.6: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al44-delay",
+   "check": "back screen O2 on X5 @3.6: hits nobody (shown as a miss)",
+   "pass": true,
+   "info": "closest 3.08 m"
+  },
+  {
+   "play": "e2al44-delay",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-drop",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al44-drop",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-drop",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al44-drop",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al44-drop",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al44-drop",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al44-drop",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al44-drop",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-drop",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "O2 max 2.42, O5 max 0.42"
+  },
+  {
+   "play": "e2al44-drop",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al44-drop",
+   "check": "claim 'the pull-up is the shot the drop gives up' (O1 open >= 0.5 m)",
+   "pass": true,
+   "info": "0.70 m"
+  },
+  {
+   "play": "e2al44-drop",
+   "check": "ball screen O5 on X1 @0.94: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al44-drop",
+   "check": "ball screen O5 on X1 @0.94: contact at 1.22",
+   "pass": true,
+   "info": "0.66 m"
+  },
+  {
+   "play": "e2al44-drop",
+   "check": "back screen O2 on X5 @1.55: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al44-drop",
+   "check": "back screen O2 on X5 @1.55: hits nobody (shown as a miss)",
+   "pass": true,
+   "info": "closest 1.06 m"
+  },
+  {
+   "play": "e2al44-drop",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-fly",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al44-fly",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-fly",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al44-fly",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al44-fly",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al44-fly",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al44-fly",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al44-fly",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-fly",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "O2 max 2.42, O5 max 2.30"
+  },
+  {
+   "play": "e2al44-fly",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al44-fly",
+   "check": "claim 'the closeout flies past' (O4 open >= 1.0 m)",
+   "pass": true,
+   "info": "1.21 m"
+  },
+  {
+   "play": "e2al44-fly",
+   "check": "ball screen O5 on X1 @0.94: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al44-fly",
+   "check": "ball screen O5 on X1 @0.94: contact at 1.22",
+   "pass": true,
+   "info": "0.66 m"
+  },
+  {
+   "play": "e2al44-fly",
+   "check": "back screen O2 on X5 @1.55: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al44-fly",
+   "check": "back screen O2 on X5 @1.55: contact at 1.82",
+   "pass": true,
+   "info": "0.69 m"
+  },
+  {
+   "play": "e2al44-fly",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": false,
+   "info": "[('X4', 'O4', 7.0, 3.5), ('X4', 'O4', 8.0, 3.5), ('X4', 'O4', 9.0, 3.5)]"
+  },
+  {
+   "play": "e2al44-forget",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al44-forget",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-forget",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al44-forget",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al44-forget",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al44-forget",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al44-forget",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al44-forget",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-forget",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "O2 max 2.42, O5 max 1.50"
+  },
+  {
+   "play": "e2al44-forget",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al44-forget",
+   "check": "claim 'the corner is left alone' (O3 open >= 1.6 m)",
+   "pass": true,
+   "info": "3.04 m"
+  },
+  {
+   "play": "e2al44-forget",
+   "check": "ball screen O5 on X1 @0.94: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al44-forget",
+   "check": "ball screen O5 on X1 @0.94: contact at 1.22",
+   "pass": true,
+   "info": "0.66 m"
+  },
+  {
+   "play": "e2al44-forget",
+   "check": "back screen O2 on X5 @1.55: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al44-forget",
+   "check": "back screen O2 on X5 @1.55: hits nobody (shown as a miss)",
+   "pass": true,
+   "info": "closest 1.06 m"
+  },
+  {
+   "play": "e2al44-forget",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-front",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al44-front",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-front",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al44-front",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al44-front",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al44-front",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al44-front",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al44-front",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-front",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "O2 max 2.42, O5 max 1.10"
+  },
+  {
+   "play": "e2al44-front",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al44-front",
+   "check": "ball screen O5 on X1 @0.94: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al44-front",
+   "check": "ball screen O5 on X1 @0.94: contact at 1.22",
+   "pass": true,
+   "info": "0.66 m"
+  },
+  {
+   "play": "e2al44-front",
+   "check": "back screen O2 on X5 @1.55: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al44-front",
+   "check": "back screen O2 on X5 @1.55: contact at 1.82",
+   "pass": true,
+   "info": "0.68 m"
+  },
+  {
+   "play": "e2al44-front",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-g1",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al44-g1",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-g1",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al44-g1",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al44-g1",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al44-g1",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al44-g1",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al44-g1",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-g1",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "O2 max 2.42, O5 max 0.42"
+  },
+  {
+   "play": "e2al44-g1",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al44-g1",
+   "check": "claim 'the pull-up is the shot the drop gives up' (O1 open >= 0.5 m)",
+   "pass": true,
+   "info": "0.70 m"
+  },
+  {
+   "play": "e2al44-g1",
+   "check": "ball screen O5 on X1 @0.94: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al44-g1",
+   "check": "ball screen O5 on X1 @0.94: contact at 1.22",
+   "pass": true,
+   "info": "0.66 m"
+  },
+  {
+   "play": "e2al44-g1",
+   "check": "back screen O2 on X5 @1.55: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al44-g1",
+   "check": "back screen O2 on X5 @1.55: hits nobody (shown as a miss)",
+   "pass": true,
+   "info": "closest 1.06 m"
+  },
+  {
+   "play": "e2al44-g1",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-g2",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al44-g2",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-g2",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al44-g2",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al44-g2",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al44-g2",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al44-g2",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al44-g2",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-g2",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "O2 max 1.66, O5 max 2.12"
+  },
+  {
+   "play": "e2al44-g2",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al44-g2",
+   "check": "ball screen O5 on X1 @0.94: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al44-g2",
+   "check": "ball screen O5 on X1 @0.94: contact at 1.22",
+   "pass": true,
+   "info": "0.68 m"
+  },
+  {
+   "play": "e2al44-g2",
+   "check": "back screen O2 on X1 @1.75: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al44-g2",
+   "check": "back screen O2 on X1 @1.75: contact at 2.2",
+   "pass": true,
+   "info": "0.89 m"
+  },
+  {
+   "play": "e2al44-g2",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-g3",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al44-g3",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-g3",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al44-g3",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al44-g3",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al44-g3",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al44-g3",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al44-g3",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-g3",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "O2 max 1.54, O5 max 1.62"
+  },
+  {
+   "play": "e2al44-g3",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al44-g3",
+   "check": "claim 'corner three after the low man steps up' (O4 open >= 1.8 m)",
+   "pass": true,
+   "info": "5.98 m"
+  },
+  {
+   "play": "e2al44-g3",
+   "check": "ball screen O5 on X1 @0.94: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al44-g3",
+   "check": "ball screen O5 on X1 @0.94: contact at 1.22",
+   "pass": true,
+   "info": "0.65 m"
+  },
+  {
+   "play": "e2al44-g3",
+   "check": "back screen O2 on X5 @2.1: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al44-g3",
+   "check": "back screen O2 on X5 @2.1: contact at 2.5",
+   "pass": true,
+   "info": "0.76 m"
+  },
+  {
+   "play": "e2al44-g3",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-g4",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al44-g4",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-g4",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al44-g4",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al44-g4",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al44-g4",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al44-g4",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al44-g4",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-g4",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "O2 max 2.42, O5 max 2.28"
+  },
+  {
+   "play": "e2al44-g4",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al44-g4",
+   "check": "claim 'sealed under the basket, help late' (O5 open >= 0.6 m)",
+   "pass": true,
+   "info": "0.99 m"
+  },
+  {
+   "play": "e2al44-g4",
+   "check": "ball screen O5 on X1 @0.94: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al44-g4",
+   "check": "ball screen O5 on X1 @0.94: contact at 1.22",
+   "pass": true,
+   "info": "0.66 m"
+  },
+  {
+   "play": "e2al44-g4",
+   "check": "back screen O2 on X5 @1.55: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al44-g4",
+   "check": "back screen O2 on X5 @1.55: contact at 1.82",
+   "pass": true,
+   "info": "0.68 m"
+  },
+  {
+   "play": "e2al44-g4",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-late",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al44-late",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-late",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al44-late",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al44-late",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al44-late",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al44-late",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al44-late",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-late",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "O2 max 2.42, O5 max 1.24"
+  },
+  {
+   "play": "e2al44-late",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al44-late",
+   "check": "claim 'the help arrives late' (O5 open >= 1.3 m)",
+   "pass": true,
+   "info": "2.36 m"
+  },
+  {
+   "play": "e2al44-late",
+   "check": "ball screen O5 on X1 @0.94: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al44-late",
+   "check": "ball screen O5 on X1 @0.94: contact at 1.22",
+   "pass": true,
+   "info": "0.66 m"
+  },
+  {
+   "play": "e2al44-late",
+   "check": "back screen O2 on X5 @1.55: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al44-late",
+   "check": "back screen O2 on X5 @1.55: contact at 1.82",
+   "pass": true,
+   "info": "0.72 m"
+  },
+  {
+   "play": "e2al44-late",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-lowman",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al44-lowman",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-lowman",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al44-lowman",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al44-lowman",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al44-lowman",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al44-lowman",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al44-lowman",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-lowman",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "O2 max 2.42, O5 max 2.30"
+  },
+  {
+   "play": "e2al44-lowman",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al44-lowman",
+   "check": "ball screen O5 on X1 @0.94: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al44-lowman",
+   "check": "ball screen O5 on X1 @0.94: contact at 1.22",
+   "pass": true,
+   "info": "0.66 m"
+  },
+  {
+   "play": "e2al44-lowman",
+   "check": "back screen O2 on X5 @1.55: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al44-lowman",
+   "check": "back screen O2 on X5 @1.55: contact at 1.82",
+   "pass": true,
+   "info": "0.69 m"
+  },
+  {
+   "play": "e2al44-lowman",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-notag",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al44-notag",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-notag",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al44-notag",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al44-notag",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al44-notag",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al44-notag",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al44-notag",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-notag",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "O2 max 2.36, O5 max 1.44"
+  },
+  {
+   "play": "e2al44-notag",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al44-notag",
+   "check": "claim 'nobody tags the roller' (O5 open >= 1.2 m)",
+   "pass": true,
+   "info": "1.73 m"
+  },
+  {
+   "play": "e2al44-notag",
+   "check": "ball screen O5 on X1 @0.94: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al44-notag",
+   "check": "ball screen O5 on X1 @0.94: contact at 1.22",
+   "pass": true,
+   "info": "0.65 m"
+  },
+  {
+   "play": "e2al44-notag",
+   "check": "back screen O2 on X5 @1.7: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al44-notag",
+   "check": "back screen O2 on X5 @1.7: hits nobody (shown as a miss)",
+   "pass": true,
+   "info": "closest 3.67 m"
+  },
+  {
+   "play": "e2al44-notag",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-problem",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al44-problem",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-problem",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al44-problem",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al44-problem",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al44-problem",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al44-problem",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al44-problem",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-problem",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "O2 max 2.42, O5 max 1.24"
+  },
+  {
+   "play": "e2al44-problem",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al44-problem",
+   "check": "claim 'nobody takes the roll' (O5 open >= 1.3 m)",
+   "pass": true,
+   "info": "2.36 m"
+  },
+  {
+   "play": "e2al44-problem",
+   "check": "ball screen O5 on X1 @0.94: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al44-problem",
+   "check": "ball screen O5 on X1 @0.94: contact at 1.22",
+   "pass": true,
+   "info": "0.66 m"
+  },
+  {
+   "play": "e2al44-problem",
+   "check": "back screen O2 on X5 @1.55: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al44-problem",
+   "check": "back screen O2 on X5 @1.55: contact at 1.82",
+   "pass": true,
+   "info": "0.72 m"
+  },
+  {
+   "play": "e2al44-problem",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-slip",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al44-slip",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-slip",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al44-slip",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al44-slip",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al44-slip",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al44-slip",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al44-slip",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-slip",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "O2 max 0.80, O5 max 2.14"
+  },
+  {
+   "play": "e2al44-slip",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al44-slip",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-swall",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al44-swall",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-swall",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al44-swall",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al44-swall",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al44-swall",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al44-swall",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al44-swall",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-swall",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "O2 max 1.66, O5 max 2.12"
+  },
+  {
+   "play": "e2al44-swall",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al44-swall",
+   "check": "ball screen O5 on X1 @0.94: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al44-swall",
+   "check": "ball screen O5 on X1 @0.94: contact at 1.22",
+   "pass": true,
+   "info": "0.68 m"
+  },
+  {
+   "play": "e2al44-swall",
+   "check": "back screen O2 on X1 @1.75: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al44-swall",
+   "check": "back screen O2 on X1 @1.75: contact at 2.2",
+   "pass": true,
+   "info": "0.89 m"
+  },
+  {
+   "play": "e2al44-swall",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-swback-mm",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al44-swback-mm",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-swback-mm",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al44-swback-mm",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al44-swback-mm",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al44-swback-mm",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al44-swback-mm",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al44-swback-mm",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-swback-mm",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "O2 max 2.42, O5 max 2.28"
+  },
+  {
+   "play": "e2al44-swback-mm",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al44-swback-mm",
+   "check": "claim 'sealed under the basket, help late' (O5 open >= 0.6 m)",
+   "pass": true,
+   "info": "0.99 m"
+  },
+  {
+   "play": "e2al44-swback-mm",
+   "check": "ball screen O5 on X1 @0.94: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al44-swback-mm",
+   "check": "ball screen O5 on X1 @0.94: contact at 1.22",
+   "pass": true,
+   "info": "0.66 m"
+  },
+  {
+   "play": "e2al44-swback-mm",
+   "check": "back screen O2 on X5 @1.55: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al44-swback-mm",
+   "check": "back screen O2 on X5 @1.55: contact at 1.82",
+   "pass": true,
+   "info": "0.68 m"
+  },
+  {
+   "play": "e2al44-swback-mm",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-swback",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al44-swback",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-swback",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al44-swback",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al44-swback",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al44-swback",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al44-swback",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al44-swback",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-swback",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "O2 max 2.42, O5 max 2.22"
+  },
+  {
+   "play": "e2al44-swback",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al44-swback",
+   "check": "ball screen O5 on X1 @0.94: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al44-swback",
+   "check": "ball screen O5 on X1 @0.94: contact at 1.22",
+   "pass": true,
+   "info": "0.66 m"
+  },
+  {
+   "play": "e2al44-swback",
+   "check": "back screen O2 on X5 @1.55: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al44-swback",
+   "check": "back screen O2 on X5 @1.55: contact at 1.82",
+   "pass": true,
+   "info": "0.68 m"
+  },
+  {
+   "play": "e2al44-swback",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-tworoll",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al44-tworoll",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-tworoll",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al44-tworoll",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al44-tworoll",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al44-tworoll",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al44-tworoll",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al44-tworoll",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al44-tworoll",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "O2 max 2.42, O5 max 1.40"
+  },
+  {
+   "play": "e2al44-tworoll",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al44-tworoll",
+   "check": "claim 'the back screener is alone on the pop' (O2 open >= 2.0 m)",
+   "pass": true,
+   "info": "3.85 m"
+  },
+  {
+   "play": "e2al44-tworoll",
+   "check": "ball screen O5 on X1 @0.94: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al44-tworoll",
+   "check": "ball screen O5 on X1 @0.94: contact at 1.22",
+   "pass": true,
+   "info": "0.66 m"
+  },
+  {
+   "play": "e2al44-tworoll",
+   "check": "back screen O2 on X5 @1.55: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al44-tworoll",
+   "check": "back screen O2 on X5 @1.55: contact at 1.82",
+   "pass": true,
+   "info": "0.69 m"
+  },
+  {
+   "play": "e2al44-tworoll",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  }
+ ]
+}

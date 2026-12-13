@@ -132,7 +132,7 @@
  },
  "e2al44-blitz-sr": {
   "title": "E2AL-044 ch6/game 3: blitz beaten by the short roll, the low man steps up, corner three",
-  "duration": 7.53,
+  "duration": 7.002,
   "marks": {
    "start": 0.0,
    "ballscreen": 0.94,
@@ -146,11 +146,11 @@
    "p_short": 2.05,
    "p_short_c": 2.67,
    "p_corner": 3.5,
-   "p_corner_c": 4.81,
-   "shot": 5.26,
-   "shot_in": 6.33,
+   "p_corner_c": 4.282,
+   "shot": 4.732,
+   "shot_in": 5.802,
    "stepup": 3.25,
-   "end": 7.53
+   "end": 7.002
   }
  },
  "e2al44-notag": {
@@ -174,7 +174,7 @@
  },
  "e2al44-lowman": {
   "title": "E2AL-044 ch7: the low man leaves early, meets the roller outside the restricted area, controlled closeout",
-  "duration": 7.488,
+  "duration": 7.418,
   "marks": {
    "start": 0.0,
    "ballscreen": 0.94,
@@ -189,15 +189,15 @@
    "pop": 2.05,
    "call_X4": 1.9,
    "tag": 2.2,
-   "p_skip": 3.35,
-   "p_skip_c": 4.888,
+   "p_skip": 3.85,
+   "p_skip_c": 4.818,
    "closeout": 4.55,
-   "end": 7.488
+   "end": 7.418
   }
  },
  "e2al44-fly": {
   "title": "E2AL-044 mistake: uncontrolled closeout by the low man, shot fake, baseline drive",
-  "duration": 9.308,
+  "duration": 9.238,
   "marks": {
    "start": 0.0,
    "ballscreen": 0.94,
@@ -212,13 +212,13 @@
    "pop": 2.05,
    "call_X4": 1.9,
    "tag": 2.2,
-   "p_skip": 3.35,
-   "p_skip_c": 4.888,
-   "shot": 7.188,
-   "shot_in": 8.108,
-   "fake": 4.938,
-   "drive": 5.338,
-   "end": 9.308
+   "p_skip": 3.85,
+   "p_skip_c": 4.818,
+   "shot": 7.118,
+   "shot_in": 8.038,
+   "fake": 4.868,
+   "drive": 5.268,
+   "end": 9.238
   }
  },
  "e2al44-late": {
@@ -403,7 +403,7 @@
  },
  "e2al44-g3": {
   "title": "E2AL-044 ch6/game 3: blitz beaten by the short roll, the low man steps up, corner three",
-  "duration": 7.53,
+  "duration": 7.002,
   "marks": {
    "start": 0.0,
    "ballscreen": 0.94,
@@ -417,11 +417,11 @@
    "p_short": 2.05,
    "p_short_c": 2.67,
    "p_corner": 3.5,
-   "p_corner_c": 4.81,
-   "shot": 5.26,
-   "shot_in": 6.33,
+   "p_corner_c": 4.282,
+   "shot": 4.732,
+   "shot_in": 5.802,
    "stepup": 3.25,
-   "end": 7.53
+   "end": 7.002
   }
  },
  "e2al44-g4": {
