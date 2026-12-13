@@ -197,6 +197,9 @@ def build(words, voice, music=None):
     CAM_LP = cam((-7.3, 1.6, -0.1, 10.0), pitch=40, safe=(0.05, 0.36, 0.13, 0.15))       # stagger side + right panel
     CAM_TOP = cam((-6.9, 6.9, 3.2, 10.8), pitch=42, safe=(0.05, 0.05, 0.13, 0.15))       # the top of the floor: both screens, the lane, both wings
     CAM_GAME = {**CAM_MAIN, 'yaw': -16, 'pitch': 30, 'dist': round(CAM_MAIN['dist'] * 1.02, 3)}
+    # V2 (C-041-1, SYS-9): O1 brings the ball up from y 12.6, so the possession opens slightly higher and wider (O1's feet
+    # 125 px above the bottom edge instead of 33 px, the whole backboard still in frame) and eases into CAM_GAME by 1.5 s.
+    CAM_GAME0 = {**CAM_GAME, 'target': [CAM_GAME['target'][0], r3(CAM_GAME['target'][1] + 0.4), CAM_GAME['target'][2]], 'dist': r3(CAM_GAME['dist'] * 1.12)}
     same = lambda c, t0, t1, k=0.97: [key(t0, c), key(t1, push(c, k), 'linear')]
     cut = {}
 
@@ -359,7 +362,8 @@ def build(words, voice, music=None):
         item('name', S(k), t1, text=txt, sub=sub, kicker=f'READ {n + 1}', tone='gold')
     t0, t1 = seg(23)
     mv('trail', DUR['trail'], DUR['trail'], t0, t1, same(CAM_MAIN, t0, t1), markers(t0, t1), sid='04-sum')
-    item('diagram', t0, t1 + 0.3, heading='THE DEFENSE CHOOSES · THE OFFENSE READS', cols=5, panels=[
+    # V2 (C-041-2, SYS-7): 3 + 2 panels instead of one row of 5 -> mini courts 506 px wide (were 328), player numbers 18 px
+    item('diagram', t0, t1 + 0.3, heading='THE DEFENSE CHOOSES · THE OFFENSE READS', cols=3, panels=[
         {'play': 'trail', 't0': mt['p_wing_c'] - 0.3, 't1': mt['layup'], 'label': 'TRAIL', 'sub': 'drive', 'tone': 'gold', 'ring': ['O2'], 'trail': 1.2},
         {'play': 'under', 't0': mu['past2'], 't1': mu['shot'], 'label': 'UNDER', 'sub': 'shoot', 'tone': 'gold', 'ring': ['O2'], 'trail': 1.2},
         {'play': 'anticip', 't0': ma['plant'], 't1': ma['layup'], 'label': 'ANTICIPATE', 'sub': 'backdoor', 'tone': 'gold', 'ring': ['O2'], 'trail': 1.2},
@@ -489,14 +493,14 @@ def build(words, voice, music=None):
     # =========================================================================================== 09 GAME SITUATIONS + SUMMARY
     chapter(9, 51, 'COMPLETE GAME SITUATIONS', 'Three possessions, five on five.')
     t0, t1 = seg(51)
-    mv('game1', 0.0, 0.0001, t0, t1, same(CAM_GAME, t0, t1), markers(t0, t1), sid='09-in')
+    mv('game1', 0.0, 0.0001, t0, t1, same(CAM_GAME0, t0, t1, 0.99), markers(t0, t1), sid='09-in')
     mg1, mg2, mg3 = M['game1'], M['game2'], M['game3']
     games = [(52, 53, 'game1', mg1, mg1['go'] - 0.4, 'shot_in', 'POSSESSION 1', 'OPEN PERIMETER SHOT'),
              (54, 55, 'game2', mg2, mg2['p_wing_c'] - 0.6, 'layup_in', 'POSSESSION 2', 'IVERSON → PICK AND ROLL'),
              (56, 57, 'game3', mg3, mg3['go'] - 0.2, 'layup_in', 'POSSESSION 3', 'ANTICIPATION → SECONDARY SCORE')]
     for n, (ka, kb, play, mm_, a0, endk, kick_, title_) in enumerate(games):
         t0, t1 = seg(ka)
-        clip(f'09-g{n + 1}', t0, t1, play, [(t0, 0.0), (t1 - 0.15, min(DUR[play], mm_[endk] + 0.5))], [key(t0, CAM_GAME), key(t1, push(CAM_GAME, 0.96), 'linear')],
+        clip(f'09-g{n + 1}', t0, t1, play, [(t0, 0.0), (t1 - 0.15, min(DUR[play], mm_[endk] + 0.5))], [key(t0, CAM_GAME0), key(t0 + 1.5, CAM_GAME), key(t1, push(CAM_GAME, 0.96), 'linear')],
              markers(t0, t1) + passes(play, 0, 99, t0, t1))
         item('badge', t0 + 0.1, t1, text='GAME SPEED', tone='white')
         item('name', S(ka), S(ka) + 2.6, text=title_, sub='five on five · game speed', kicker=kick_, tone='gold')
