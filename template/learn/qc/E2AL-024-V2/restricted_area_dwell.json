@@ -1,0 +1,138 @@
+{
+ "limit": 3.0,
+ "target": 2.8,
+ "plays": {
+  "e2al24-bscreen": [
+   {
+    "player": "O5",
+    "dwell": 2.11,
+    "from": 4.2805,
+    "to": 6.393
+   }
+  ],
+  "e2al24-cut-double": [
+   {
+    "player": "O3",
+    "dwell": 1.52,
+    "from": 2.2361,
+    "to": 3.7516
+   },
+   {
+    "player": "O5",
+    "dwell": 2.58,
+    "from": 2.5559,
+    "to": 5.1393
+   }
+  ],
+  "e2al24-cut-good": [
+   {
+    "player": "O3",
+    "dwell": 1.52,
+    "from": 2.2361,
+    "to": 3.7516
+   },
+   {
+    "player": "O5",
+    "dwell": 2.58,
+    "from": 2.5559,
+    "to": 5.1393
+   }
+  ],
+  "e2al24-cut-late": [
+   {
+    "player": "O3",
+    "dwell": 1.67,
+    "from": 2.4348,
+    "to": 4.108
+   },
+   {
+    "player": "O5",
+    "dwell": 2.66,
+    "from": 2.5559,
+    "to": 5.214
+   }
+  ],
+  "e2al24-cut-man": [
+   {
+    "player": "O3",
+    "dwell": 1.52,
+    "from": 2.2361,
+    "to": 3.7516
+   },
+   {
+    "player": "O5",
+    "dwell": 2.58,
+    "from": 2.5559,
+    "to": 5.1393
+   }
+  ],
+  "e2al24-cut-nocall": [
+   {
+    "player": "O3",
+    "dwell": 1.68,
+    "from": 2.4348,
+    "to": 4.11
+   },
+   {
+    "player": "O5",
+    "dwell": 2.66,
+    "from": 2.5559,
+    "to": 5.214
+   }
+  ],
+  "e2al24-cut-zone": [
+   {
+    "player": "O3",
+    "dwell": 1.52,
+    "from": 2.2361,
+    "to": 3.7516
+   },
+   {
+    "player": "O5",
+    "dwell": 2.58,
+    "from": 2.5559,
+    "to": 5.1393
+   }
+  ],
+  "e2al24-form": [],
+  "e2al24-hp-empty": [
+   {
+    "player": "O5",
+    "dwell": 0.93,
+    "from": 2.7676,
+    "to": 3.6972
+   }
+  ],
+  "e2al24-hp-good": [
+   {
+    "player": "O5",
+    "dwell": 0.93,
+    "from": 2.7676,
+    "to": 3.6972
+   }
+  ],
+  "e2al24-reb-good": [],
+  "e2al24-reb-nobox": [],
+  "e2al24-rev": [],
+  "e2al24-rules": [],
+  "e2al24-screen-good": [],
+  "e2al24-screen-late": [],
+  "e2al24-twog": [],
+  "e2al24-weak-bad": [
+   {
+    "player": "O3",
+    "dwell": 1.49,
+    "from": 3.055,
+    "to": 4.544
+   }
+  ],
+  "e2al24-weak-good": [
+   {
+    "player": "O3",
+    "dwell": 1.04,
+    "from": 3.0932,
+    "to": 4.1312
+   }
+  ]
+ }
+}
