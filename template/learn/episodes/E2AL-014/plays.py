@@ -40,8 +40,16 @@ def face(p, pid, t0, t1, what='rim'):
     p.act(pid, {'type': 'face', 'from': r3(t0), 'to': r3(t1), 'face': what})
 
 
-HP = (0.95, 4.3)                       # middle man waiting behind the middle line (ball side gap)
-BASE = {'O1': 'L_SLOT', 'O2': 'R_SLOT', 'O3': 'R_CORNER', 'O4': 'L_CORNER', 'O5': HP}
+HP = (0.95, 4.3)                       # the gap behind the middle line (ball side): O5 FLASHES here, never waits here
+# V3 (audit C-014-1, offensive 3 seconds): the middle man WAITS outside the restricted area, on the free-throw line
+# extended (y >= 5.95) or in the short corner (|x| >= 2.6), flashes into the gap <= 1.5 s before the catch and leaves
+# (or plays) before 2.8 s in the lane. Gate: learn/tools/three_sec.py e2al14- (whole play + every shot of the edit).
+O5W = (1.25, 6.15)                     # waiting spot: right elbow, on the free-throw line (outside the lane)
+O5WL = (-1.0, 6.15)                    # waiting spot: left elbow
+BASE = {'O1': 'L_SLOT', 'O2': 'R_SLOT', 'O3': 'R_CORNER', 'O4': 'L_CORNER', 'O5': O5W}
+# V3 (audit C-014-2, pass apex): an overhead pass is a flat pass over the top, apex <= 3.4 m in the half court
+# (outlets out of a trap <= 3.2 m). The v33 ball flies a gravity arc set by the flight time: apex ~ 2.3 m + g T^2 / 8.
+FL_SKIP, FL_OUT = 0.9, 0.8
 
 
 # ------------------------------------------------------------------------------------------------ CH 2: the shape
@@ -63,7 +71,7 @@ def c2_shift():
 def c3_bad():
     """lined up IN FRONT of the defenders (1-3-1 against the 1-3-1): every pass meets a defender, nobody is stretched"""
     p = Play('e2al14-c3-bad', 'E2AL-014 ch3: attackers in front of the defenders')
-    off = {'O1': (0.0, 9.1), 'O2': (4.6, 7.0), 'O4': (-4.6, 7.0), 'O5': (0.0, 6.45), 'O3': (1.6, 2.6)}
+    off = {'O1': (0.0, 9.1), 'O2': (4.6, 7.0), 'O4': (-4.6, 7.0), 'O5': (0.0, 6.45), 'O3': (2.75, 2.6)}
     p.start(off, Z('TOP'))
     c = p.pass_('O1', 'O2', 1.0, mark='p1')
     p.zone(1.0, {'X1': (1.0, 7.6), 'X4': (3.95, 6.2), 'X3': (0.5, 5.6), 'X5': (1.0, 2.3)}, catch=c, only={'X1', 'X4', 'X3', 'X5'})
@@ -81,12 +89,13 @@ def c3_good():
     """2-1-2: guards in the gaps beside the chaser, the middle behind the middle line, both baseline spots filled"""
     p = Play('e2al14-c3-good', 'E2AL-014 ch3: two guards in the gaps, middle, two on the baseline')
     p.start(BASE, Z('L_SLOT'))
+    mv(p, 'O5', 0.0, [HP], 'cut', tag='flash behind the middle line')
     p.mark('threats', 0.6)
     c = p.pass_('O1', 'O2', 1.3, mark='p1'); p.zone(1.3, 'R_SLOT', catch=c, onball='X1')
-    c = p.pass_('O2', 'O3', r3(c + 1.1), mark='p_corner', style='bounce')
+    c = p.pass_('O2', 'O3', r3(c + 1.1), mark='p_corner', style='bounce', fl=FL_SKIP)   # V3: lobbed by clear_lanes -> apex cap
     p.zone(p.marks['p_corner'], 'R_CORNER', catch=c, onball='X5')
     mv(p, 'O2', c + 0.1, [(4.3, 7.6)], 'drift', tag='space')
-    mv(p, 'O5', p.marks['p_corner'] - 0.55, [(-0.6, 5.1)], 'jog', tag='high post')
+    mv(p, 'O5', 1.5, [(2.75, 4.45)], 'jog', tag='out of the lane: right lane line')
     p.mark('two_corners', r3(c + 0.6))
     return reg(p, end=c + 2.2)
 
@@ -132,7 +141,7 @@ def c4_reads():
 
 
 # ------------------------------------------------------------------------------------------------ CH 5: corners
-C5 = {'O1': 'L_SLOT', 'O2': 'R_WING', 'O3': 'R_CORNER', 'O4': 'L_SHORT', 'O5': (0.6, 4.35)}
+C5 = {'O1': 'L_SLOT', 'O2': 'R_WING', 'O3': 'R_CORNER', 'O4': 'L_SHORT', 'O5': (0.3, 6.2)}     # V3: O5 waits on the FT line
 
 
 def c5_reads():
@@ -142,13 +151,14 @@ def c5_reads():
     c = p.pass_('O2', 'O3', 0.8, style='bounce', mark='p_corner')
     p.zone(0.8, 'R_CORNER', catch=c, onball='X5')
     p.mark('empty', r3(c + 0.3))
-    mv(p, 'O5', c - 0.3, [(0.55, 5.0)], 'adjust', tag='high post')
+    mv(p, 'O5', c + 0.2, [(0.55, 5.0)], 'cut', tag='flash: high post')
     mv(p, 'O2', c + 0.1, [(4.9, 7.9)], 'drift', tag='space')
     c2 = p.pass_('O3', 'O5', r3(c + 0.7), mark='p_hp', min_hold=0.7)
     face(p, 'O5', c2 + 0.05, c2 + 0.6)
-    p.zone(p.marks['p_hp'] + 0.05, {'X2': (-0.25, 3.45), 'X3': (1.5, 3.6)}, only={'X2', 'X3'}, react={'X2': 0.15, 'X3': 0.2})
+    p.zone(p.marks['p_hp'] + 0.05, {'X2': (-0.25, 3.45), 'X3': (1.5, 3.6)}, only={'X2', 'X3'}, react={'X2': 0.05, 'X3': 0.2})
     mv(p, 'O4', c2 - 0.2, [(-3.2, 0.75), (-1.35, 0.95)], 'cut', tag='baseline')
     c3 = p.pass_('O5', 'O4', r3(c2 + 0.7), style='bounce', mark='p_in', min_hold=0.6)
+    mv(p, 'O5', p.marks['p_in'] + 0.15, [(0.6, 6.1)], 'jog', tag='pass and step out')
     p.layup('O4', c3, finish=(-0.7, 1.35))
     p.claim(type='open', player='O5', at='p_hp_c', min=1.5, says='the middle defender dropped: high post open')
     p.claim(type='open', player='O4', at='p_in_c', min=1.0, says='the rim defender stepped up: the baseline is empty')
@@ -169,7 +179,7 @@ def c5_reads():
 
 
 # ------------------------------------------------------------------------------------------------ CH 6: baseline runner
-C6 = {'O1': 'L_SLOT', 'O2': 'R_SLOT', 'O3': 'R_WING', 'O4': 'L_CORNER', 'O5': HP}
+C6 = {'O1': 'L_SLOT', 'O2': 'R_SLOT', 'O3': 'R_WING', 'O4': 'L_CORNER', 'O5': (0.9, 6.15)}   # V3: O5 waits on the FT line
 
 
 def c6_prefix(pid, title):
@@ -199,7 +209,7 @@ def c6_reads():
     t = r3(max(c + 0.6, p.m['O4'].t + 0.05))
     c2 = p.pass_('O3', 'O4', t, style='bounce', mark='p_sc', min_hold=0.6)
     face(p, 'O4', c2 + 0.05, c2 + 0.6)
-    p.zone(p.marks['p_sc'] + 0.05, {**Z('R_SHORT'), 'X3': (2.75, 2.2)}, catch=c2, onball='X5')
+    p.zone(p.marks['p_sc'] - 0.1, {**Z('R_SHORT'), 'X3': (2.75, 2.2)}, catch=c2, onball='X5')
     mv(p, 'O5', c2 + 0.05, [(1.0, 3.35)], 'cut', tag='dive')
     face(p, 'O5', c2 + 1.0, c2 + 1.5)
     c3 = p.pass_('O4', 'O5', r3(c2 + 0.75), style='bounce', mark='p_dump', min_hold=0.7)
@@ -231,7 +241,7 @@ def c7_prefix(pid, title):
     p.start(C7, Z('R_WING'), ball='O3')
     c = p.pass_('O3', 'O2', 0.7, mark='p_rev'); p.zone(0.7, 'R_SLOT', catch=c, onball='X1', react={'X3': 0.4})
     p.mark('head', 0.75)
-    mv(p, 'O5', 0.8, [(-2.2, 3.9), (-0.75, 5.45)], 'cut', tag='flash')
+    mv(p, 'O5', 0.8, [(-2.8, 3.4), (-2.3, 4.6), (-0.75, 5.6)], 'cut', tag='flash')
     p.mark('flash', 0.8)
     t = r3(max(c + 0.5, p.m['O5'].t - 0.2))
     c2 = p.pass_('O2', 'O5', t, mark='p_hp', min_hold=0.5)
@@ -249,22 +259,24 @@ def c7_reads():
            only={'X5', 'X3', 'X1', 'X2'}, react={'X5': 0.05})
     mv(p, 'O4', c + 0.1, [(-5.4, 0.8), (-2.2, 0.75)], 'cut', tag='baseline')
     c2 = p.pass_('O5', 'O4', r3(c + 0.9), style='bounce', lead=True, mark='p_base', min_hold=0.85)
+    mv(p, 'O5', p.marks['p_base'] + 0.05, [(-0.75, 6.15)], 'jog', tag='pass and step out')
     p.layup('O4', c2, finish=(-0.75, 1.35))
     p.claim(type='open', player='O4', at='p_base_c', min=1.1, says='the baseline behind the step-up')
     reg(p, read='baseline')
     # 2: a wing pinches (X2 digs) -> the guard behind him is open
     p, c = c7_prefix('e2al14-c7-pinch', 'E2AL-014 ch7: high post catch, the wing pinches, hit the open shooter')
-    p.zone(p.marks['p_hp'] + 0.1, {'X2': (-1.8, 4.85), 'X3': (0.35, 4.55), 'X1': (0.6, 7.2)}, only={'X2', 'X3', 'X1'})
+    p.zone(p.marks['p_hp'] - 0.05, {'X2': (-1.8, 4.85), 'X3': (0.35, 4.55), 'X1': (0.6, 7.2)}, only={'X2', 'X3', 'X1'})
     mv(p, 'O1', c - 0.4, [(-4.6, 7.6)], 'drift', tag='space')
     face(p, 'O1', c + 0.6, c + 1.3)
     c2 = p.pass_('O5', 'O1', r3(c + 0.9), mark='p_kick', min_hold=0.85)
+    mv(p, 'O5', p.marks['p_kick'] + 0.05, [(-0.75, 6.15)], 'jog', tag='pass and step out')
     p.zone(p.marks['p_kick'] + 0.1, {'X2': (-3.25, 6.3)}, only={'X2'}, kinds={'X2': 'closeout'})
     p.shot('O1', r3(c2 + 0.5), three=True)
     p.claim(type='open', player='O1', at='p_kick_c', min=1.5, says='the wing pinched: open shooter')
     reg(p, read='shooter')
     # 3: nobody comes -> shoot from the high post
     p, c = c7_prefix('e2al14-c7-shoot', 'E2AL-014 ch7: high post catch, nobody comes, shoot')
-    p.zone(p.marks['p_hp'] + 0.1, {'X3': (0.95, 4.6)}, only={'X3'}, react={'X3': 0.35})
+    p.zone(p.marks['p_hp'] - 0.05, {'X3': (0.95, 4.6)}, only={'X3'}, react={'X3': 0.35})
     p.shot('O5', r3(c + 0.95), three=False)
     p.claim(type='open', player='O5', at='shot', min=1.4, says='nobody comes: shoot')
     reg(p, read='shoot')
@@ -279,8 +291,8 @@ def c8_reversal():
     c = p.pass_('O1', 'O2', r3(c + 0.35), mark='p2', min_hold=0.35)
     p.zone(p.marks['p2'], 'R_SLOT', catch=c, onball='X1')
     face(p, 'O3', c - 0.3, c + 1.4)
-    mv(p, 'O5', c - 0.2, [(-0.6, 5.1)], 'jog', tag='high post')
-    c = p.pass_('O2', 'O3', r3(c + 0.35), mark='p3', min_hold=0.35, style='bounce')
+    mv(p, 'O5', c - 0.2, [O5WL], 'jog', tag='left elbow')
+    c = p.pass_('O2', 'O3', r3(c + 0.35), mark='p3', min_hold=0.35, style='bounce', fl=FL_SKIP)
     p.zone(p.marks['p3'], 'R_CORNER', catch=c, onball='X5')
     p.shot('O3', r3(c + 0.45), three=True)
     p.claim(type='open', player='O3', at='shot', min=1.5, says='the ball beats the shift')
@@ -296,7 +308,7 @@ def c8_skip():
     p.mark('shift', r3(c + 0.5))
     face(p, 'O4', c + 0.3, c + 3.6)
     t = r3(c + 0.6)
-    c2 = p.pass_('O2', 'O4', t, style='overhead', arc=3.6, mark='p_skip', min_hold=0.6)
+    c2 = p.pass_('O2', 'O4', t, style='overhead', fl=FL_SKIP, mark='p_skip', min_hold=0.6)
     p.zone(t + 0.05, {**Z('L_CORNER'), 'X5': (-6.0, 1.7)}, catch=c2, onball='X5', kinds={'X5': 'run'},
            react={'X5': 0.1})
     p.shot('O4', r3(c2 + 0.45), three=True)
@@ -307,7 +319,7 @@ def c8_skip():
 # ------------------------------------------------------------------------------------------------ CH 9: traps
 def c9_wingtrap(pid='e2al14-c9-wingtrap', title='E2AL-014 ch9: wing trap, pivot away, pass out to the guard behind it', tail=None):
     p = Play(pid, title)
-    p.start({'O1': 'L_SLOT', 'O2': 'R_WING', 'O3': 'R_CORNER', 'O4': 'L_CORNER', 'O5': HP}, Z('R_WING'), ball='O2')
+    p.start({'O1': 'L_SLOT', 'O2': 'R_WING', 'O3': 'R_CORNER', 'O4': 'L_CORNER', 'O5': O5W}, Z('R_WING'), ball='O2')
     c = 0.4                                   # O2 has just caught the ball on the wing (contain picture)
     p.mark('p_wing_c', c)
     tz = Z('R_WING_TRAP')
@@ -321,16 +333,17 @@ def c9_wingtrap(pid='e2al14-c9-wingtrap', title='E2AL-014 ch9: wing trap, pivot 
     p.mark('pivot', r3(c + 0.5))
     # outlets in place before the trap arrives: the guard behind it, the high post, the short corner
     mv(p, 'O1', c - 0.2, [(1.35, 9.6)], 'jog', tag='outlet behind')
-    mv(p, 'O5', c + 0.1, [(0.3, 4.3)], 'adjust', tag='outlet middle')
+    mv(p, 'O5', c + 0.1, [(0.5, 5.15)], 'cut', tag='outlet middle (flash)')
     mv(p, 'O3', c + 0.15, [(4.3, 1.0)], 'jog', tag='outlet short corner')
     p.mark('outlets', r3(c + 0.9))
-    c2 = p.pass_('O2', 'O1', r3(c + 1.35), style='overhead', arc=3.2, mark='p_out', min_hold=1.3)
+    c2 = p.pass_('O2', 'O1', r3(c + 1.35), style='overhead', fl=FL_OUT, mark='p_out', min_hold=1.3)
+    mv(p, 'O5', p.marks['p_out'] + 0.2, [(0.35, 6.15)], 'adjust', tag='out of the lane')
     return p, c2
 
 
 def c9_cornertrap():
     p = Play('e2al14-c9-cornertrap', 'E2AL-014 ch9: corner trap, pivot, pass to the middle')
-    p.start({'O1': 'L_SLOT', 'O2': 'R_WING', 'O3': 'R_CORNER', 'O4': 'L_SHORT', 'O5': (-0.6, 4.4)}, Z('R_WING'), ball='O2')
+    p.start({'O1': 'L_SLOT', 'O2': 'R_WING', 'O3': 'R_CORNER', 'O4': 'L_SHORT', 'O5': O5WL}, Z('R_WING'), ball='O2')
     c = p.pass_('O2', 'O3', 0.8, style='bounce', mark='p_corner')
     tz = Z('R_CORNER_TRAP')
     p.zone(0.8, {k: v for k, v in tz.items() if k not in ('X5', 'X4')}, catch=c)
@@ -340,15 +353,16 @@ def c9_cornertrap():
     p.act('O3', {'type': 'chin', 'from': r3(c + 0.05), 'to': r3(c + 1.3), 'face': 'ball'})
     mv(p, 'O3', c + 0.5, [(6.85, 1.7)], 'adjust', tag='pivot', dur=0.45)
     p.mark('pivot', r3(c + 0.5))
-    mv(p, 'O5', c - 0.1, [(1.1, 4.85)], 'cut', tag='outlet middle')
+    mv(p, 'O5', c + 0.6, [(1.1, 5.2)], 'cut', tag='outlet middle (flash)')
     mv(p, 'O2', c + 0.1, [(5.4, 7.6)], 'drift', tag='outlet behind')
     p.mark('outlets', r3(c + 0.9))
-    c2 = p.pass_('O3', 'O5', r3(c + 1.35), style='overhead', arc=3.2, mark='p_out', min_hold=1.3)
+    c2 = p.pass_('O3', 'O5', r3(c + 1.35), style='overhead', fl=FL_OUT, mark='p_out', min_hold=1.3)
     face(p, 'O5', c2 + 0.05, c2 + 0.6)
     # the zone scrambles back; 4 against 3 behind the trap: O5 -> O4 on the weak side, layup before X2 recovers
-    p.zone(p.marks['p_out'] + 0.1, {'X2': (-0.4, 3.4), 'X3': (1.8, 3.6), 'X1': (2.3, 6.0)}, only={'X2', 'X3', 'X1'})
+    p.zone(p.marks['p_out'] + 0.1, {'X2': (-1.45, 3.55), 'X3': (1.8, 3.6), 'X1': (2.3, 6.0)}, only={'X2', 'X3', 'X1'})
     mv(p, 'O4', c2 - 0.2, [(-3.0, 1.0), (-1.9, 1.15)], 'cut', tag='baseline')
     c3 = p.pass_('O5', 'O4', r3(c2 + 0.75), style='bounce', mark='p_in', min_hold=0.7)
+    mv(p, 'O5', p.marks['p_in'] + 0.15, [(1.15, 6.15)], 'adjust', tag='pass and step out')
     p.layup('O4', c3, finish=(-0.75, 1.35))
     p.claim(type='open', player='O5', at='p_out_c', min=1.5, says='the corner trap leaves the middle')
     p.claim(type='open', player='O4', at='p_in_c', min=1.0, says='three defenders for four attackers')
@@ -360,7 +374,7 @@ def c9_retreat():
     (X1 from the top, X4 from below) and uses a controlled retreat dribble up and out: the trap has to chase, cannot close,
     and the new angle opens the pass down the sideline to O3, who lifts into the space X4 left. X4 recovers late."""
     p = Play('e2al14-c9-retreat', 'E2AL-014 ch9: before the trap closes, retreat dribble, new angle, pass out')
-    p.start({'O1': 'L_SLOT', 'O2': 'R_WING', 'O3': 'R_CORNER', 'O4': 'L_CORNER', 'O5': HP}, Z('R_WING'), ball='O2')
+    p.start({'O1': 'L_SLOT', 'O2': 'R_WING', 'O3': 'R_CORNER', 'O4': 'L_CORNER', 'O5': O5W}, Z('R_WING'), ball='O2')
     c = 0.4
     p.mark('p_wing_c', c)
     tz = Z('R_WING_TRAP')
@@ -378,7 +392,7 @@ def c9_retreat():
     # O3 lifts from the corner into the space X4 left; O1 and O5 keep the other outlets
     mv(p, 'O3', 0.9, [(6.55, 3.2), (6.45, 5.25)], 'run', tag='lifts into the space behind X4')
     mv(p, 'O1', 0.6, [(0.9, 9.7)], 'jog', tag='outlet behind')
-    mv(p, 'O5', 0.9, [(1.1, 4.6)], 'adjust', tag='outlet middle')
+    mv(p, 'O5', 0.9, [(0.9, 6.05)], 'adjust', tag='outlet middle (free-throw line)')
     p.mark('angle', 2.0)
     c2 = p.pass_('O2', 'O3', 2.15, style='chest', mark='p_out', min_hold=0.25)
     face(p, 'O3', c2 + 0.05, c2 + 0.8)
@@ -406,7 +420,7 @@ def c10_prefix(pid, title):
     face(p, 'O1', c + 0.05, c + 0.3)
     p.zone(p.marks['p_out'] + 0.1, {'X1': (1.9, 8.2), 'X4': (4.3, 6.4), 'X3': (0.4, 5.3)}, only={'X1', 'X4', 'X3'})
     face(p, 'O4', c, c + 0.9)
-    c2 = p.pass_('O1', 'O4', r3(c + 0.4), mark='p_corner', min_hold=0.4, style='overhead', arc=3.2)
+    c2 = p.pass_('O1', 'O4', r3(c + 0.4), mark='p_corner', min_hold=0.4, style='overhead', fl=FL_SKIP)
     p.mark('four_v_three', r3(c - 0.4))
     return p, c2
 
@@ -429,7 +443,7 @@ def c10_reads():
     mv(p, 'X2', d0 - 0.25, [(-6.6, 2.35)], 'adjust', tag='flies by')
     d1 = p.dribble('O4', d0, d0 + 1.15, [(-5.75, 0.8), (-3.5, 1.05)], mark='drive')
     p.zone(d0 + 0.3, {'X5': (-1.75, 2.45), 'X3': (-0.6, 4.6)}, only={'X5', 'X3'})
-    mv(p, 'O5', d0 + 0.2, [(1.0, 3.2)], 'jog', tag='dunker')
+    mv(p, 'O5', d0 + 0.2, [(2.75, 1.25)], 'jog', tag='dunker spot (outside the lane)')
     p.shot('O4', r3(d1 + 0.1), three=False)
     p.claim(type='open', player='O4', at='drive', min=1.2, says='shot fake: the closeout flies by')
     reg(p, read='fly')
@@ -461,7 +475,7 @@ def m1():
     p.mark('trap', r3(e1))
     p.act('O2', {'type': 'chin', 'from': r3(d1), 'to': r3(d1 + 0.9), 'face': 'ball'})
     mv(p, 'X2', d1 + 0.3, [(-2.2, 4.3)], 'run', tag='jump the lane')
-    c2 = p.steal('O2', 'X2', r3(d1 + 0.95), mark='p_force', min_hold=0.5)
+    c2 = p.steal('O2', 'X2', r3(d1 + 0.95), mark='p_force', min_hold=0.5, fl=FL_SKIP)
     p.mark('steal', c2)
     reg(p, verdict='mistake', end=c2 + 1.5)
     # RIGHT: O2 passes before the trap arrives: the chaser committed, the ball goes back, open shot
@@ -485,13 +499,15 @@ def m1():
 def m2():
     # WRONG: guards side by side, the middle and the baseline men together in the lane: one defender guards two
     p = Play('e2al14-m2-wrong', 'E2AL-014 mistake 2: poor spacing')
-    p.start({'O1': (-0.75, 8.9), 'O2': (0.95, 8.95), 'O3': (4.6, 6.6), 'O4': (-1.35, 2.85), 'O5': (0.25, 3.4)},
-            {**Z('TOP'), 'X1': (0.1, 8.0), 'X5': (-0.5, 2.6), 'X3': (0.1, 5.0)})
+    # V3 (C-014-1): the crowd stays OUTSIDE the lane (no 3 seconds even in the wrong example): O4 and O5 stacked on the
+    # right lane line, next to each other; the left side is empty
+    p.start({'O1': (-0.75, 8.9), 'O2': (0.95, 8.95), 'O3': (4.6, 6.6), 'O4': (2.75, 2.35), 'O5': (2.8, 4.05)},
+            {**Z('TOP'), 'X1': (0.1, 8.0), 'X5': (0.9, 2.5), 'X3': (0.6, 5.0)})
     p.mark('crowd', 0.4)
     c = p.pass_('O1', 'O2', 1.0, mark='p1')
     p.zone(1.0, {'X1': (0.75, 8.1)}, only={'X1'})
     c = p.pass_('O2', 'O3', r3(c + 0.8), mark='p2')
-    p.zone(p.marks['p2'], {'X4': (4.1, 5.95), 'X1': (2.0, 7.6), 'X3': (1.0, 4.6), 'X5': (-0.1, 2.5), 'X2': (-2.4, 4.6)},
+    p.zone(p.marks['p2'], {'X4': (4.1, 5.95), 'X1': (2.0, 7.6), 'X3': (1.6, 4.4), 'X5': (1.6, 2.4), 'X2': (-1.6, 4.6)},
            catch=c, onball='X4')
     p.mark('covered', r3(c + 0.5))
     reg(p, verdict='mistake', end=c + 1.8)
@@ -506,8 +522,8 @@ def m3():
     c = p.pass_('O1', 'O2', r3(c + 2.0), mark='p2', min_hold=2.0)
     p.zone(p.marks['p2'], 'R_SLOT', catch=c, onball='X1')
     p.mark('hold', r3(c + 0.3))
-    mv(p, 'O5', c + 2.0, [(-0.7, 5.3)], 'jog', tag='high post')
-    c = p.pass_('O2', 'O3', r3(c + 2.0), mark='p3', min_hold=2.0, style='bounce')
+    mv(p, 'O5', c + 2.0, [O5WL], 'jog', tag='left elbow')
+    c = p.pass_('O2', 'O3', r3(c + 2.0), mark='p3', min_hold=2.0, style='bounce', fl=FL_SKIP)
     p.zone(p.marks['p2'] + 1.0, {'X5': (5.0, 1.75), 'X4': (4.6, 4.6), 'X2': (-0.45, 2.45)}, only={'X5', 'X4', 'X2'})
     p.zone(p.marks['p3'], {**Z('R_CORNER'), 'X5': (5.75, 1.85)}, catch=c, onball='X5', react={'X5': 0.25})
     p.mark('set', r3(c))
@@ -517,10 +533,10 @@ def m3():
 def m4():
     # WRONG: nobody below the free-throw line: the baseline defender steps up and smothers the high post
     p = Play('e2al14-m4-wrong', 'E2AL-014 mistake 4: ignoring the baseline')
-    p.start({'O1': 'L_SLOT', 'O2': 'R_SLOT', 'O3': (5.4, 6.1), 'O4': (-5.4, 6.1), 'O5': (1.6, 4.0)}, Z('L_SLOT'))
+    p.start({'O1': 'L_SLOT', 'O2': 'R_SLOT', 'O3': (5.4, 6.1), 'O4': (-5.4, 6.1), 'O5': (1.6, 6.15)}, Z('L_SLOT'))
     c = p.pass_('O1', 'O2', 0.8, mark='p1'); p.zone(0.8, {**Z('R_SLOT'), 'X5': (0.9, 3.35)}, catch=c, onball='X1')
     p.mark('nobody', r3(c + 0.2))
-    mv(p, 'O5', c + 0.1, [(1.45, 4.55)], 'adjust', tag='high post')
+    mv(p, 'O5', c - 0.2, [(1.45, 4.55)], 'cut', tag='flash: high post')
     p.x5_stepup = True
     mv(p, 'X5', c + 0.3, [(1.2, 3.8)], 'adjust', tag='sandwich')
     p.mark('sandwich', r3(c + 0.9))
