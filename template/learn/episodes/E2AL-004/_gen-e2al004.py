@@ -558,7 +558,7 @@ def build(words, voice, music=None):
               {'label': 'Ball pressure', 'at': ts + 0.15, 'cells': ['Low', 'Medium', 'High, briefly', 'High', 'Maximum', 'Medium, directional']},
               {'label': 'Rim protection', 'at': ts + 0.3, 'cells': ['High', 'Medium-high', 'Medium', 'Depends on matchups', 'Low: 3 v 4 behind', 'High: big on the baseline side']},
               {'label': 'Rotations', 'at': ts + 0.45, 'cells': ['Few', 'Tag + one recovery', 'Tag + two recoveries', 'Few (scram if needed)', 'Many', 'Few: weak side in help']},
-              {'label': 'Threat neutralised', 'at': ts + 0.6, 'cells': ['Drives, rolls to the rim', 'The pull-up jumper', 'Rhythm, first penetration', 'The screen advantage', 'An elite creator', 'Middle penetration']},
+              {'label': 'Threat neutralized', 'at': ts + 0.6, 'cells': ['Drives, rolls to the rim', 'The pull-up jumper', 'Rhythm, first penetration', 'The screen advantage', 'An elite creator', 'Middle penetration']},
               {'label': 'Offensive counters', 'at': ts + 0.75, 'cells': ['Pull-up, floater, pop', 'Pocket pass, short roll', 'Short roll, slip, pass behind', 'Mismatch, post-up, slip', 'Short roll 4 v 3, corner', 'Pop, re-screen, baseline']},
               {'label': 'Personnel', 'at': ts + 0.9, 'cells': ['Rim-protecting big', 'Mobile big', 'Mobile big, quick feet', 'Interchangeable defenders', 'Long trappers, sharp rotators', 'Disciplined on-ball defender']}])
     t0 = cut['c7b']
@@ -654,6 +654,23 @@ def build(words, voice, music=None):
             for ch in learn:
                 if ch['type'] == 'chapter' and ch['from'] < it['from'] < ch['to']:
                     it['from'] = r3(ch['to'] - 0.05)
+
+    # V4 SYS-7 (reading time, 3.3 words/s + 0.6 s): a caption or point list that is too short keeps its 'from' (voice
+    # anchor) and is extended up to the start of the next item of the same type or the next cut (never past them)
+    nw = lambda t: len(re.findall(r"[A-Za-z0-9'’]+", t or ''))
+    for it in learn:
+        if it['type'] == 'caption':
+            need = (nw(it['text']) + nw(it.get('sub'))) / 3.3 + 0.6
+            start = it['from']
+        elif it['type'] == 'point':
+            last = it['items'][-1]
+            need, start = nw(last['text']) / 3.3 + 0.6, last['at']
+        else:
+            continue
+        if start + need > it['to'] + 1e-3:
+            nxt = min([o['from'] for o in learn if o['type'] == it['type'] and o['from'] >= it['to'] - 1e-3 and o is not it] + [9999])
+            nxt = min([nxt] + [c for c in cut.values() if c > it['to'] - 1e-3])   # and never across a cut (new shot)
+            it['to'] = r3(max(it['to'], min(start + need, nxt - 0.05)))
 
     # persistent layer
     chs = [cut['ch1'], cut['ch2'], cut['ch3'], cut['ch4'], cut['ch5'], cut['ch6'], cut['ch7'], cut['ch8'], cut['ch9'], cut['ch10']]

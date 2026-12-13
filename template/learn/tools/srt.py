@@ -3,7 +3,7 @@
 <= 2 lines of <= 42 characters (YouTube / web player captions; the master itself has no burned-in subtitles).
   python3 learn/tools/srt.py words.json out.srt [--strict]
 --strict (2026-12-13, E2A Learn audit S-SRT): every line <= 42 characters (no 43-47 character lines from the balanced
-wrap) and no cue shorter than 1.0 s (no one-word orphan cues); each sentence is re-chunked with a small DP that prefers
+wrap) and no cue shorter than 1.0 s or longer than 7.0 s (no one-word orphan cues); each sentence is re-chunked with a small DP that prefers
 breaks after punctuation."""
 import json, sys
 
@@ -33,7 +33,7 @@ def fits(text, n=42):
     return all(len(x) <= n for x in w.split('\n')) and w.count('\n') <= 1
 
 
-def strict_cues(W, min_dur=1.0):
+def strict_cues(W, min_dur=1.0, max_dur=7.0):
     """sentences (end punctuation or narration line change) re-chunked: lines <= 42, cues >= min_dur, fewest cues,
     breaks after , ; : preferred, balanced lengths"""
     groups, cur = [], []
@@ -55,6 +55,7 @@ def strict_cues(W, min_dur=1.0):
                 dur = g[j - 1]['end'] - g[i]['start']
                 c = 10.0 + (0 if j == n or g[j - 1]['text'].endswith((',', ';', ':')) else 3.0)
                 c += 0 if dur >= min_dur else 200.0
+                c += 0 if dur <= max_dur else 200.0   # SYS-6: cues <= 7.0 s
                 c += abs(len(txt) - 72) / 40.0
                 if best[i][0] + c < best[j][0]:
                     best[j] = (best[i][0] + c, i)

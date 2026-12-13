@@ -64,8 +64,6 @@ export type LearnEpisode = {episode: Record<string, unknown>; learn: LearnItem[]
 const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const easeOut = (u: number) => 1 - Math.pow(1 - clamp(u), 3);
 const fade = (age: number, dur: number, i = 0.35, o = 0.35) => clamp(Math.min(age / i, (dur - age) / o));
-// 2026-12-13 audit S-CONTRAST: small red text on navy (RED = 4.3:1 < 4.5) uses this tint (8.3:1); the red bar keeps the meaning
-const RED_SOFT = '#FF9C90';
 const toneCol = (t?: string) => (t === 'red' ? RED : t === 'white' ? WHITE : GOLD);
 
 const Logo: React.FC<{h: number; style?: React.CSSProperties}> = ({h, style}) => (
@@ -101,7 +99,7 @@ const Chapter: React.FC<{s: Extract<LearnItem, {type: 'chapter'}>; age: number; 
     <AbsoluteFill style={{background: `linear-gradient(90deg, rgba(${NAVY_RGB},0.97) 0%, rgba(${NAVY_RGB},0.9) 55%, rgba(${NAVY_RGB},0.55) 100%)`, opacity: o}}>
       <div style={{position: 'absolute', left: 150, top: 330}}>
         <div style={{display: 'flex', alignItems: 'baseline', gap: 28}}>
-          <div style={{font: `400 210px/0.9 ${ANTON}`, color: GOLD, opacity: u, transform: `translateX(${(1 - u) * -40}px)`}}>{String(s.n).padStart(2, '0')}</div>
+          <div aria-hidden data-decorative="chapter-number" style={{font: `400 210px/0.9 ${ANTON}`, color: GOLD, opacity: u, transform: `translateX(${(1 - u) * -40}px)`}}>{String(s.n).padStart(2, '0')}</div>
           <div style={{font: `700 28px ${INTER}`, letterSpacing: 9, color: 'rgba(255,255,255,0.7)'}}>CHAPTER {s.n} / {s.total}</div>
         </div>
         <div style={{height: 4, width: 640 * easeOut((age - 0.3) / 0.7), background: GOLD, margin: '30px 0 34px'}} />
@@ -156,13 +154,15 @@ const Point: React.FC<{s: Extract<LearnItem, {type: 'point'}>; t: number; age: n
 const Caption: React.FC<{s: Extract<LearnItem, {type: 'caption'}>; age: number; dur: number}> = ({s, age, dur}) => {
   const o = fade(age, dur, 0.3, 0.3);
   const c = toneCol(s.tone);
+  // 2026-12-13 SYS-4: caption at bottom 112 (was 92) so it never intersects the legend (left 64, bottom 56, ~46 px high)
   return (
-    <div style={{position: 'absolute', left: 0, right: 0, bottom: 92, display: 'flex', justifyContent: 'center', opacity: o, transform: `translateY(${(1 - easeOut(age / 0.35)) * 16}px)`}}>
+    <div style={{position: 'absolute', left: 0, right: 0, bottom: 112, display: 'flex', justifyContent: 'center', opacity: o, transform: `translateY(${(1 - easeOut(age / 0.35)) * 16}px)`}}>
       <div style={{display: 'flex', alignItems: 'stretch', boxShadow: '0 8px 30px rgba(0,0,0,0.35)'}}>
         <div style={{width: 8, background: c}} />
         <div style={{background: `rgba(${NAVY_RGB},0.9)`, padding: '16px 30px 14px'}}>
           <div style={{font: `400 46px/1 ${ANTON}`, color: WHITE, letterSpacing: 2}}>{s.text}</div>
-          {s.sub && <div style={{font: `600 24px ${INTER}`, color: s.tone === 'red' ? RED_SOFT : c, letterSpacing: 4, marginTop: 8, textTransform: 'uppercase'}}>{s.sub}</div>}
+          {/* 2026-12-13 SYS-5 (owner): bold 700, same colour (22 px bold = WCAG large text, 3:1) */}
+          {s.sub && <div style={{font: `700 22px ${INTER}`, color: c, letterSpacing: 4, marginTop: 8, textTransform: 'uppercase'}}>{s.sub}</div>}
         </div>
       </div>
     </div>
