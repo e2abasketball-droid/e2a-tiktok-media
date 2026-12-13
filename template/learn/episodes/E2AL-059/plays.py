@@ -4,7 +4,7 @@ time). Built with learn/lib/recover.py (on transition.py + the E2AL-005 press ru
 diamond states, then from the recovery trigger the defence is computed (reaction lag, 6.0 m/s, 7 m/s2). Both teams share
 the same speed ceilings: the defence recovers by position, reaction and angles, never by running faster.
 
-Reused unchanged from E2AL-038 (edit only): e2al38-c9-drag (early ball screen), e2al38-p3 (trailer, drive and kick),
+Reused from E2AL-038 (V2 versions: rim runs out of the lane; edit only): e2al38-c9-drag (early ball screen), e2al38-p3 (trailer, drive and kick),
 e2al38-m-trailer (mistake: trailer ignored).
 
   python3 learn/episodes/E2AL-059/plays.py [ids...]   -> template/tactical/plays/e2al59-*.json (+ plays-index.json)
@@ -14,7 +14,14 @@ import json, math, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', '..', 'lib'))
 from playkit import r3  # noqa: E402
-from recover import setup_rec  # noqa: E402
+from recover import setup_rec as _setup_rec  # noqa: E402
+
+
+def setup_rec(*a, **k):
+    """V2 (13 Dec, SYS-2): keep_catch opt-in (as E2AL-038 V2): a capped pass is released later, the catch time is kept"""
+    p = _setup_rec(*a, **k)
+    p.keep_catch = True
+    return p
 
 ALL = {}
 ONLY = sys.argv[1:]
@@ -133,7 +140,7 @@ def mid(pid='e2al59-mid', mode='good'):
         p.move('O2', c2 + 0.3, [(-1.6, 9.2)], 'jog')
         p.mark('organized', c2 + 0.6)
         return reg(p, end=c2 + 1.8)
-    p.move('O5', t + 0.3, [(1.8, 7.0), (0.9, 3.6) if mode != 'trap2' else (-0.6, 3.4)], 'run', vmax=4.6, tag='rim run')
+    p.move('O5', t + 0.3, [(1.8, 7.0), (2.75, 2.4) if mode != 'trap2' else (-2.75, 3.2)], 'run', vmax=4.6, tag='rim run')   # V2 C-059-1: ends outside the lane (dunker spot)
     if mode == 'bad':
         p.recognize(cm, {'X4': 0.15, 'X5': 0.3, 'X3': 0.3, 'X1': 0.35, 'X2': 0.35})
         p.stop('X4', cm + 0.15, 'O2', front=1.6)
@@ -168,7 +175,7 @@ def mid(pid='e2al59-mid', mode='good'):
         p.stop('X5', cl - 0.3, 'O3', front=1.4, up=3)
         e2 = p.drive('O3', cl + 0.2, [(4.0, 5.0)], vmax=4.4, mark='attack')
         c3 = p.pass_('O3', 'O5', e2 + 0.05, style='chest', lead=True, mark='kick')
-        p.layup('O5', c3)
+        p.layup('O5', c3, v_gather=3.0)   # V2: O5 now starts the finish from the short corner (smooth gather)
         p.claim_n(cl + 0.2, '2 v 1', 2, 1)
         return reg(p)
     c3 = p.pass_('O2', 'O5', e + 0.05, style='bounce', lead=True, mark='kick')
@@ -234,10 +241,10 @@ def long_pass(pid='e2al59-long', bad=False):
     c = p.first_trap(o5=None, hold=1.4)
     t = r3(c + 1.1)
     if bad:
-        p.move('O5', t - 0.9, [(0.8, 10.6), (2.0, 6.6), (1.4, 3.6)], 'run', vmax=4.6, tag='long run')
+        p.move('O5', t - 0.9, [(0.8, 10.6), (2.5, 9.1)], 'run', vmax=4.6, tag='long run')   # V2 C-059-1/2: catches above the lane (tense 16 m pass), then attacks
     else:
-        p.move('O5', t - 1.0, [(0.8, 10.6), (2.6, 7.6)], 'run', vmax=4.0, tag='long run')
-    cl = p.lob('O1', 'O5', t, arc=4.8, over_trap=['X1', 'X2'], lead=True, mark='long')
+        p.move('O5', t - 1.0, [(0.8, 10.6), (2.6, 10.2)], 'run', vmax=4.0, tag='long run')   # V2 C-059-2: catch a little higher (tense pass <= 14 m/s)
+    cl = p.lob('O1', 'O5', t, arc=4.0, over_trap=['X1', 'X2'], lead=True, mark='long')
     p.trigger(t + 0.1, 'beyond', by='O1')
     p.move('O3', t + 0.2, [(5.8, 15.0), (6.2, 10.4)], 'run', vmax=5.6)
     p.move('O2', t + 0.3, [(-1.4, 16.0), (-4.6, 8.0)], 'run', vmax=5.6)
@@ -341,7 +348,7 @@ def three_on_two(pid='e2al59-3v2'):
 
 # ======================================================================================= early offense against the recovered zone
 ZA = {'TL': 'X3', 'TR': 'X1', 'LL': 'X4', 'LR': 'X2', 'M': 'X5'}
-ZOFF = {'O1': (0.0, 9.2), 'O2': (-5.0, 7.2), 'O3': (5.05, 7.4), 'O4': (-6.2, 1.4), 'O5': (-0.6, 5.6)}
+ZOFF = {'O1': (0.0, 9.2), 'O2': (-5.0, 7.2), 'O3': (5.05, 7.4), 'O4': (-6.2, 1.4), 'O5': (-0.6, 6.1)}   # V2 C-059-1 / SYS-1: high post outside the restricted area (y >= 5.95)
 
 
 def _zone_start(pid, title, off=None):
@@ -385,13 +392,13 @@ def zone_seal():
     p = _zone_start('e2al59-seal', 'E2AL-059 early offense: interior seal (front, weak-side help)')
     c = p.pass_('O1', 'O3', 0.9, mark='wing')
     p.zone23(0.9, 'R_WING', ZA, over={'X5': (2.9, 2.9), 'X4': (1.0, 1.8)})
-    p.move('O5', 1.0, [(1.6, 3.6), (2.5, 2.3)], 'cut', tag='seal')
+    p.move('O5', 1.0, [(2.5, 4.4), (2.8, 2.5)], 'cut', vmax=3.2, tag='seal')   # V2: seals just outside the lane
     p.mark('seal', 1.9)
     p.call(1.6, 'X4', '"HELP BEHIND!"')
     p.act('O3', {'type': 'face', 'face': 'rim', 'from': r3(c + 0.1), 'to': r3(c + 2.4)})
     c2 = p.pass_('O3', 'O1', c + 2.6, mark='back')
     p.zone23(c + 2.6, 'TOP', ZA)
-    p.move('O5', c2, [(0.8, 4.6)], 'jog')
+    p.move('O5', c2, [(1.2, 6.2)], 'jog')
     return reg(p, end=c2 + 1.2)
 
 
@@ -413,7 +420,7 @@ def talk(pid='e2al59-talk', bad=False):
     p.guard('X1', 'O4', 0.3)
     p.move('O3', 0.1, [(6.3, 8.0), (6.6, 1.4)], 'run', vmax=5.4, tag='corner')
     p.move('O2', 0.2, [(-5.0, 8.0)], 'run', vmax=4.6)
-    p.move('O5', 0.3, [(-1.4, 4.4)], 'run', vmax=4.0)
+    p.move('O5', 0.3, [(-2.8, 4.6)], 'run', vmax=4.0)   # V2: outside the lane
     p.move('O4', 0.4, [(0.2, 10.4)], 'run', vmax=4.2)
     e = p.drive('O1', 0.3, [(3.4, 11.0), (3.4, 6.4)], vmax=4.6, mark='drive')
     if bad:

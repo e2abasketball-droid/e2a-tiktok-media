@@ -228,7 +228,7 @@ def build(words, voice, music=None):
          passes('mid-bad', 2.5, 5, g0 - 0.2, t1, WHITE) + [ring('X1', g0, W(0, 'broken.'), GOLD, 1.0), ring('X2', g0, W(0, 'broken.'), GOLD, 1.0),
                                                          space(*pos('mid-bad', 'O2', mb['middle_c']), W(0, 'broken.') + 0.2, W(0, 'decide'), 1.1, color=RED)],
          [pin('O1', 'THE TRAP', g0 + 0.1, W(0, 'broken.') - 0.1, 'white'), pin('O2', 'THE PRESS IS BROKEN', W(0, 'broken.'), W(0, 'decide') - 0.1, 'red')], maxv=1.0)
-    item('intro', 0, g0 + 1.6, kicker='E2A LEARN  ·  DEFENSE  ·  PRESS DEFENSE', title=['THE 1-2-1-1 PRESS', 'INTO HALF-COURT DEFENSE'],
+    item('intro', 0, g0 + 0.7, kicker='E2A LEARN  ·  DEFENSE  ·  PRESS DEFENSE', title=['THE 1-2-1-1 PRESS', 'INTO HALF-COURT DEFENSE'],
          sub='Two systems, one defense.', code='E2AL-059')
     item('caption', W(0, 'next'), t1 + 0.2, text='THE NEXT FOUR SECONDS')
 
@@ -268,7 +268,7 @@ def build(words, voice, music=None):
     t0, t1 = t1, nxt(8)
     clip('02-beyond', t0, t1, 'long', [(t0, ml['long'] - 0.3), (t1, ml['long_c'] + 0.2)], [key(t0, C_FAR), key(t1, C_MID)],
          passes('long', 2.5, 6, t0, t1, WHITE) + [ftext('LAST LINE', 0.0, 14.6, W(7, 'beyond'), t1, 0.5, GOLD)], [pin('O5', 'BEYOND THE PRESS', W(7, 'last'), t1, 'gold')], maxv=1.12)
-    item('caption', S(7), t1, text='2 · A PASS BEYOND THE LAST LINE')
+    item('caption', S(7), t1, text='2 · PASS BEYOND THE LAST LINE')
     t0, t1 = t1, nxt(9)
     clip('02-spot', t0, t1, 'zone', [(t0, mz['change'] - 2.6), (W(8, 'half'), mz['change'] - 0.2), (t1, mz['change'] + 0.4)], [key(t0, C_MID), key(t1, C_MID)],
          [ftext('HALF COURT', 3.4, 14.0, W(8, 'set'), t1, 0.55, GOLD)], [pin('O4', 'THE SPOT WE CHOSE', W(8, 'half'), t1, 'gold')], maxv=1.12)
@@ -281,7 +281,7 @@ def build(words, voice, music=None):
     t0, t1 = t1, nxt(11)
     clip('02-call', t0, t1, 'zone', [(t0, mz['change'] - 0.3), (t1, mz['fill'] + 0.6)], [key(t0, C_MID), key(t1, push(C_MID, 0.97), 'linear')],
          [], [call('X5', 'BENCH: "ZONE!"', S(10), t1)], maxv=1.12)
-    item('caption', S(10), t1, text='5 · THE COACH CALLS IT')
+    item('caption', S(10), t1, text='5 · COACH\'S CALL')
     t0, t1 = t1, W(11, 'An')
     t1 = r3(t1 - 0.15)
     clip('02-planned', t0, t1, 'zone', [(t0, mz['change'] - 1.2), (t1, mz['set'] + 0.2)], [key(t0, C_MID), key(t1, C_FRONT)],
@@ -379,12 +379,12 @@ def build(words, voice, music=None):
     item('caption', S(27), t1, text='CROSS-MATCHES')
     t0, t1 = t1, nxt(29)
     clip('05-keep', t0, t1, 'man', [(t0, mn['middle_c'] - 0.6 + (t0 - nxt(27))), (t1, mn['wing'] - 0.05)], hold(C_FRONT, t0, t1),
-         [ring('X2', t0, t1, GOLD, 1.05), ring('O2', t0, t1, WHITE, 1.0)], [pin('O2', 'BALL STILL ATTACKING', S(28), t1, 'white'), pin('X2', 'KEEP IT', S(28) + 0.3, t1, 'gold')], maxv=1.0)
+         [ring('X2', t0, t1, GOLD, 1.05), ring('O2', t0, t1, WHITE, 1.0)], [pin('O2', 'BALL STILL ATTACKING', S(28), W(28, 'ball') - 0.1, 'white'), pin('X2', 'KEEP THE CROSS-MATCH', W(28, 'ball'), t1, 'gold')], maxv=1.0)
     t0, t1 = t1, chcut(6)
     clip('05-switch', t0, t1, 'man', [(t0, mn['wing'] - 0.05), (W(29, 'call'), mn['wing_c'] + 0.2), (W(29, 'trade'), mn['switch'] + 0.3), (W(29, 'Both'), mn['home'] - 0.4),
                                       (t1, DUR['man'])],
          [key(t0, C_FRONT), key(t1, C_HALF)], passes('man', 8, 99, t0, t1, WHITE) + [ring('X4', W(29, 'call'), t1, GOLD, 1.05, True), ring('X2', W(29, 'call'), t1, GOLD, 1.05, True)],
-         [pin('O2', 'THE BALL STOPS', S(29), W(29, 'call') - 0.1, 'white'), call('X4', '"SWITCH!"', W(29, 'call'), t1), pin('X2', 'TRADE BACK', W(29, 'trade'), t1, 'gold')], maxv=1.12)
+         [pin('O2', 'THE BALL STOPS', S(29), W(29, 'call') - 0.1, 'white'), call('X4', '"SWITCH!"', W(29, 'call'), W(29, 'trade') - 0.1), pin('X2', 'TRADE BACK', W(29, 'trade'), t1, 'gold')], maxv=1.12)
     item('caption', W(29, 'Both'), t1 + 0.1, text='BOTH TALK BEFORE EITHER LEAVES')
 
     # =========================================================================================== CH6 NUMBERS
@@ -474,10 +474,10 @@ def build(words, voice, music=None):
     chapter(9, cut['ch9'], 'Mistake → the fix')
     #  line, bad play, bad event, bad caption, red rings, good play, good start, fix caption, gold rings, bad cam, good cam
     MI = [(45, 'mid-bad', mb['kick_c'] + 0.4, 'CHASING THE BROKEN PRESS', ['X1', 'X2'], 'mid', mm['push'] + 0.2, 'SPRINT TO THE PAINT', ['X5', 'X3'], C_MID, C_MID),
-          (46, 'mid-slow', ms['kick_c'] + 0.4, 'TOO SLOW · THE RUNNER BEATS YOU', ['X3', 'X5'], 'mid', mm['middle_c'], 'RUN FIRST, LOOK SECOND', ['X5', 'X1'], C_FRONT, C_MID),
+          (46, 'mid-slow', ms['kick_c'] + 0.4, 'TOO SLOW · RUNNER BEATS YOU', ['X3', 'X5'], 'mid', mm['middle_c'], 'RUN FIRST, LOOK SECOND', ['X5', 'X1'], C_FRONT, C_MID),
           (47, 'long-bad', mlb['layup_in'], 'NOBODY AT THE RIM', ['O5'], 'long', ml['long_c'] - 0.6, 'THE DEEPEST TAKES THE RIM', ['X4'], C_FRONT, C_FRONT),
           (48, 'man-own', mo['shot'] + 0.4, 'RUNNING TO HIS OWN MAN', ['X2'], 'man', mn['cross'] - 0.6, 'NEAREST OPEN MAN FIRST', ['X2'], C_FRONT, C_MID),
-          (49, 'm-trailer', mtr['shot'] + 0.4, 'TRAILER IGNORED · OPEN THREE', ['O4'], 'p3', m3['swing'] + 0.4, 'LOOK OVER THE SHOULDER · CALL HIM', ['X5'], C_FRONT, C_FRONT),
+          (49, 'm-trailer', mtr['shot'] + 0.4, 'TRAILER IGNORED: OPEN THREE', ['O4'], 'p3', m3['swing'] + 0.4, 'LOOK OVER THE SHOULDER · CALL HIM', ['X5'], C_FRONT, C_FRONT),
           (50, 'mid-trap2', mt2['over_c'] + 0.2, 'SECOND TRAP, NO SUPPORT', ['X4', 'X3'], 'mid', mm['push'] + 0.6, 'NO SUPPORT, NO TRAP · CONTAIN', ['X4'], C_MID, C_MID),
           (51, 'talk-bad', mtb['shot'] + 0.4, 'SILENT · TWO ON ONE THREAT', ['X4', 'X2'], 'talk', 0.3, 'TALK ON EVERY CHANGE', ['X4', 'X2'], C_HALF, C_HALF)]
     for i, (k, bad, ev, txt, rb, good, pg, fix, rg, bc, gcm) in enumerate(MI):
@@ -545,7 +545,7 @@ def build(words, voice, music=None):
     FOL2 = [(mn['middle'] - 0.5, C_FAR), (mn['push'] + 0.4, C_MID), (mn['slow'], C_FRONT)]
     A2 = [(None, mn['push']), (W(56, 'One'), mn['cross']), (W(56, 'stops.'), mn['stopped']), (W(56, 'switch'), mn['switch']), (W(56, 'home.'), mn['home'])]
     pins2 = [pin('X5', 'INSIDE OUT', S(56), W(56, 'One') - 0.1, 'gold'), pin('X2', 'CROSS-MATCH · HELD', W(56, 'One'), W(56, 'switch') - 0.1, 'gold'),
-             call('X4', '"SWITCH!"', W(56, 'switch'), 999), pin('X2', 'HOME', W(56, 'home.'), 999, 'gold')]
+             call('X4', '"SWITCH!"', W(56, 'switch'), W(56, 'home.') - 0.1), pin('X2', 'HOME', W(56, 'home.'), 999, 'gold')]
     game(2, 55, 'man', mn['middle'] - 0.5, 0, FOL2, C_HALF, 56, A2, pins2, passes('man', 2.5, 99, None, None, WHITE) + [ring('X2', W(56, 'One'), 999, GOLD, 1.05, True)])
     # possession 3: emergency recovery against 3 on 2
     FOL3 = [(m32['middle'] - 0.3, C_FAR), (m32['push'] + 0.6, C_MID), (m32['push'] + 2.4, C_FRONT)]
@@ -598,6 +598,24 @@ def build(words, voice, music=None):
     item('bug', S(0) + 1.8, cut['outro'])
     item('progress', S(0) + 1.4, cut['outro'], marks=[r3(c) for c in chs[1:]], end=r3(cut['outro']))
 
+    # SYS-7 (V2, as E2AL-017 V2): reading time. A caption needs words / 3.3 + 0.6 s; a short one keeps its 'from' (voice
+    # anchor) and is held longer, up to the next caption. Whatever still cannot be read is reported (shorten the text).
+    caps = sorted([o for o in learn if o['type'] == 'caption'], key=lambda o: o['from'])
+    for c, nx in zip(caps, caps[1:] + [None]):
+        need = len((c['text'] + ' ' + c.get('sub', '')).split()) / 3.3 + 0.6
+        if c['to'] - c['from'] < need - 1e-3:
+            c['to'] = r3(min(c['from'] + need, nx['from'] if nx else c['from'] + need))
+            if c['to'] - c['from'] < need - 0.05:
+                print(f"SYS-7 short caption {c['from']:.2f} {c['to'] - c['from']:.2f}s < {need:.2f}s: {c['text']}", file=sys.stderr)
+    pts = sorted([o for o in learn if o['type'] == 'point'], key=lambda o: o['from'])
+    for c, nx in zip(pts, pts[1:] + [None]):
+        need = max(it['at'] + len(it['text'].split()) / 3.3 + 0.6 for it in c['items'])
+        if c['to'] < need - 1e-3:
+            nxc = min([o['from'] + 0.2 for o in learn if o['type'] in ('chapter', 'diagram', 'summary', 'outro') and o['from'] > c['from']] or [need])
+            c['to'] = r3(max(c['to'], min(need, nx['from'] if nx else need, nxc)))
+            if c['to'] < need - 0.05:
+                print(f"SYS-7 short point panel {c['from']:.2f} '{c['heading']}': last item {c['to'] - max(i['at'] for i in c['items']):.2f}s", file=sys.stderr)
+
     ep = {'id': 'e2al-059-press-into-halfcourt', 'title': 'E2A LEARN 059 - The 1-2-1-1 Press Into Half-Court Defense', 'fps': 30, 'voice': voice,
           'tail': r3(END - words[-1]['end']), 'autoSfx': False, 'pinV2': True, 'env': 'cinema', 'athleteRenderer': 'v33',
           'words': [{'text': w['text'], 'start': w['start'], 'end': w['end']} for w in words], 'noSubtitles': True,
@@ -619,6 +637,14 @@ if __name__ == '__main__':
     ap.add_argument('--meta')
     a = ap.parse_args()
     props, meta = build(json.load(open(a.words)), a.voice, a.music)
+    # SYS-3 (V2, as E2AL-017 V2): a caption never covers the ball or the ball carrier (bottom strip -> top, else fail)
+    sys.path.insert(0, os.path.join(T, 'learn', 'tools'))
+    from caption_cover import place_captions  # noqa: E402
+    left = place_captions(props)
+    assert not left, ('SYS-3: captions cover the action at the bottom and at the top: reframe', left)
+    tops = [round(c['from'], 2) for c in props['learn'] if c.get('pos') == 'top']
+    if tops:
+        print('SYS-3 captions moved to the top at', tops, file=sys.stderr)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     json.dump(props, open(a.out, 'w'))
     if a.meta:

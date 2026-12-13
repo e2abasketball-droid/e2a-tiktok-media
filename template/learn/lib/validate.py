@@ -196,17 +196,32 @@ def check_play(pl):
     # while the offence controls the ball (first ball event -> first shot / layup / defensive possession); it pauses while a
     # shot or layup gesture is under way (t0 - 0.6 -> release) and while the player himself dribbles towards the rim; it resets
     # when he leaves the zone or at a shot. FAIL above 2.8 s.
-    ctrl0 = min([e['t0'] if 't0' in e else e['from'] for e in pl['ball']] or [0.0])
-    ends = [e['t0'] for e in pl['ball'] if e['type'] in ('shot', 'layup', 'miss')]
-    ends += [e['from'] for e in pl['ball'] if e['type'] == 'hold' and e['player'] in DEF]
+    full = pl.get('court') == 'full'
+    # 2026-12-13 E2AL-038 V2 (transition plays): control starts at the offense's FIRST hold (a steal play opens with the
+    # ball in a defender's hands) and ends at the first shot or the next defensive hold after it
+    ohold = [e['from'] for e in pl['ball'] if e['type'] == 'hold' and e['player'] in OFF]
+    ctrl0 = min(ohold or [min([e['t0'] if 't0' in e else e['from'] for e in pl['ball']] or [0.0])])
+    ends = [e['t0'] for e in pl['ball'] if e['type'] in ('shot', 'layup', 'miss') and e['t0'] >= ctrl0]
+    ends += [e['from'] for e in pl['ball'] if e['type'] == 'hold' and e['player'] in DEF and e['from'] > ctrl0]
     ctrl1 = min(ends) if ends else D
     gest = [(e['t0'] - 0.6, e['t0']) for e in pl['ball'] if e['type'] in ('shot', 'layup', 'miss')]
-    full = pl.get('court') == 'full'
+    # full court (FCPlay coach frame): the offense attacks the y = 0 basket; art. 26 needs the ball in the FRONTCOURT
+    # (y < 14), so the far (backcourt) zone and the ball still in the backcourt do not count
+    def ball_y(t):
+        for e in pl['ball']:
+            if e['type'] == 'hold' and e['from'] - 1e-6 <= t <= e['to'] + 1e-6:
+                return pos(pl, e['player'], t)[1]
+            if e['type'] == 'pass' and e['t0'] <= t <= e['t1']:
+                f = (t - e['t0']) / max(1e-6, e['t1'] - e['t0'])
+                return (1 - f) * pos(pl, e['from'], e['t0'])[1] + f * pos(pl, e['to'], e['t1'])[1]
+        return 0.0
 
-    def in_zone(p):
+    def in_zone(p, t=None):
         if abs(p[0]) > 2.60:
             return False
-        return p[1] <= 5.95 or (full and p[1] >= 28.0 - 5.95)
+        if full:
+            return p[1] <= 5.95 and (t is None or ball_y(t) < 14.0)
+        return p[1] <= 5.95
 
     t3 = []
     for k in OFF:
@@ -217,7 +232,7 @@ def check_play(pl):
                 run, start = 0.0, None
                 continue
             p = P[k][i]
-            if not in_zone(p):
+            if not in_zone(p, t):
                 run, start = 0.0, None
                 continue
             if start is None:

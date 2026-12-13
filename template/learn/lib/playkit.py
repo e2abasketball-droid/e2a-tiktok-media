@@ -304,7 +304,13 @@ class Play:
         d = math.hypot(pa[0] - pb[0], pa[1] - pb[1])
         fl = fl or flight(style, d)
         arc_v = (arc or (3.4 if d > 9 else 3.0)) if style == 'overhead' else arc
+        fl0 = fl
         fl = min(fl, pass_tmax(style, arc_v, any(c.__name__ == 'FCPlay' for c in type(self).__mro__)))
+        if getattr(self, 'keep_catch', False) and fl < fl0 - 1e-6:
+            # 2026-12-13 E2AL-038 V2 opt-in: the capped (faster) pass is released later so the CATCH time is unchanged
+            # (voice anchors / the defence's timing keep working); the passer holds the ball a little longer
+            t0 = t0 + (fl0 - fl)
+            self._hold_to(t0)
         t1 = r3(t0 + fl)
         ev = {'type': 'pass', 'from': a, 'to': b, 't0': r3(t0), 't1': t1, 'style': style, 'eyes': eyes}
         if style == 'overhead':
