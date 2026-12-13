@@ -220,7 +220,7 @@ def build(words, voice, music=None):
                             ring('X3', W(2, 'both') + 0.3, t1, RED, 0.9)],
          [pin('X2', 'GUARDS TWO', W(2, 'guards'), t1, 'red')])
     item('badge', S(2), t1, text='CROWDED', tone='red')
-    item('caption', wt, t1, text='TWO ATTACKERS · ONE DEFENDER', tone='red', sub='the help is free to stop the drive')
+    item('caption', wt, t1, text='TWO PLAYERS · ONE DEFENDER', tone='red', sub='one defender guards both')  # V3 S-READ: as narrated
     # spaced
     t0, t1 = B(3), B(4)
     mx = M['mid-x2']
@@ -249,22 +249,22 @@ def build(words, voice, music=None):
     mv('al5', 0.0, M['al5']['end'], t0, t1, [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
        markers(t0, t1) + [glow(0, 3.2, W(5, 'paint'), W(5, 'limit') - 0.1, 2.6), ring('O5', W(5, 'limit'), t1, WHITE, 0.9), ring('O4', W(5, 'limit'), t1, WHITE, 0.9)], sid='02-5out')
     item('name', S(5) + 1.0, t1, text='FIVE-OUT', sub='Everyone on the perimeter', kicker='ALIGNMENT')
-    item('caption', W(5, 'paint'), W(5, 'limit') - 0.1, text='+ AN EMPTY PAINT FOR DRIVES AND CUTS')
-    item('caption', W(5, 'limit'), t1, text='− NO INSIDE PRESENCE', tone='white', sub='fewer post touches and offensive rebounds')
+    item('caption', W(5, 'paint') - 0.3, W(5, 'limit') - 0.1, text='+ EMPTY PAINT · DRIVES AND CUTS')  # V3 SYS-7
+    item('caption', W(5, 'limit'), t1, text='− NO INSIDE PRESENCE', tone='white')  # V3: unspoken sub removed
     t0, t1 = B(6), B(7)
     mv('al41', 0.0, M['al41']['end'], t0, t1, [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
        markers(t0, t1) + [ring('O5', W(6, 'big'), t1, GOLD, 1.0, True), cov('O5', 'X5', W(6, 'occupies'), W(6, 'must') - 0.1, GOLD),
                           lane([(2.45, 8.45), (1.2, 6.0), (0.6, 3.4)], W(6, 'driving') - 0.2, t1, WHITE)], sid='02-41')
     item('name', S(6) + 0.2, t1, text='FOUR-OUT, ONE-IN', sub='One big at the dunker spot', kicker='ALIGNMENT')
-    item('caption', W(6, 'occupies'), W(6, 'must') - 0.1, text='+ OCCUPIES THE RIM PROTECTOR · INSIDE TARGET')
+    item('caption', W(6, 'occupies'), W(6, 'must') - 0.1, text='+ OCCUPIES THE RIM PROTECTOR')  # V3 SYS-7
     item('caption', W(6, 'must'), t1, text='STAY OUT OF THE DRIVING LANE', tone='white')
     t0, t1 = B(7), B(8)
     mv('al32', 0.0, M['al32']['end'], t0, t1, [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
        markers(t0, t1) + [ring('O4', W(7, 'high'), t1, GOLD, 1.0), ring('O5', W(7, 'low'), t1, GOLD, 1.0),
                           glow(0.5, 3.6, W(7, 'paint'), t1, 2.4, RED)], sid='02-32')
     item('name', S(7) + 0.2, t1, text='THREE-OUT, TWO-IN', sub='A high post and a low post', kicker='ALIGNMENT')
-    item('caption', W(7, 'Strong'), W(7, 'paint') - 0.25, text='+ STRONG INSIDE · ON THE GLASS')
-    item('caption', W(7, 'paint') - 0.2, t1, text='− A BUSIER PAINT: DRIVES NEED TIMING', tone='white')
+    item('caption', W(7, 'Strong') - 0.35, W(7, 'paint') - 0.25, text='+ STRONG INSIDE')  # V3 SYS-7 (was 7 words in 1.19 s)
+    item('caption', W(7, 'paint') - 0.2, t1, text='− A BUSIER PAINT', tone='white')  # V3: as narrated
     t0 = B(8)
     cut['ch3'] = CH(9)
     t1 = cut['ch3']
@@ -287,7 +287,7 @@ def build(words, voice, music=None):
     t0, t1 = B(10), B(11)
     clip('03-ball', t0, t1, 'dyn', [(t0, 0.7), (W(10, 'spots') , 1.55), (t1, 2.4)], [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
          markers(t0, t1) + passes('dyn', 0, 1, t0, t1) + [plane('O2', 'O1', W(10, 'Each'), t1), plane('O2', 'O4', W(10, 'Each') + 0.15, t1)])
-    item('caption', S(10), W(10, 'Each') - 0.1, text='THE BALL MOVES · EVERY SPOT MOVES WITH IT')
+    item('caption', S(10), W(10, 'Each') - 0.1, text='THE BALL MOVES · THE SPOTS MOVE')  # V3 SYS-7
     item('caption', W(10, 'Each'), t1, text='KEEP A PASSING LINE')
     t0, t1 = B(11), B(12)
     clip('03-cut', t0, t1, 'dyn', [(t0, 2.4), (W(11, 'screen') - 0.3, 6.2), (t1, md['bscreen'] + 0.3)], [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
@@ -350,7 +350,7 @@ def build(words, voice, music=None):
     clip('04-bad', t0, t1, 'mid-bad', [(t0, 0.3), (W(20, 'That') , mb['stuck']), (t1, mb['end'])], [key(t0, CAM_MAIN), key(t1, CAM_CLOSE)],
          markers(t0, t1) + [proute('O2', 0.8, 2.0, 0.6, 2.2, RED), ring('X2', W(20, 'brings'), t1, RED, 1.0, True), blocked(0.75, 5.0, W(20, 'brings') + 0.3, t1)])
     item('badge', S(20) - 0.1, t1, text='MISTAKE', tone='red')
-    item('caption', S(20), t1, text='DON\'T RUN TO THE BALL', tone='red', sub='you bring another defender into the lane')
+    item('caption', S(20), t1, text='NOBODY RUNS TO THE BALL', tone='red', sub='it only brings another defender')  # V3: as narrated
 
     # =========================================================================================== CH5 BASELINE PENETRATION
     t0 = cut['ch5']
@@ -372,8 +372,8 @@ def build(words, voice, music=None):
     clip('05-drop', t0, t1, 'bl-drop', [(t0, 0.5), (W(23, 'If') - 0.1, 1.9), (W(23, 'drop-off') - 0.1, md_['p_drop']), (t1 - 0.2, md_['layup_in'] + 0.2)],
          [key(t0, CAM_BL), key(t1, CAM_BL)],
          markers(t0, t1) + [proute('O5', 0.8, 2.4, 0.5, 2.4), ring('X5', W(23, 'If'), W(23, 'drop-off'), RED, 1.0, True)] + passes('bl-drop', 0, 99, W(23, 'drop-off') - 0.2, t1))
-    item('caption', S(23), W(23, 'If') - 0.1, text='THE BIG CLEARS TO THE FAR SIDE OF THE RIM')
-    item('caption', W(23, 'If'), t1, text='HIS DEFENDER HELPS → DROP-OFF')
+    item('caption', S(23), W(23, 'If') - 0.1, text='BIG: FAR SIDE OF THE RIM')  # V3 SYS-7
+    item('caption', W(23, 'If'), t1, text='HIS DEFENDER STEPS UP → DROP-OFF')  # V3: as narrated
     t0, t1 = B(24), B(25)
     clip('05-corner', t0, t1, 'bl-corner', [(t0, 0.9), (W(24, 'rotates'), 1.6), (W(24, 'pass') - 0.1, mc_['p_corner']), (t1 - 0.2, mc_['shot_in'] + 0.2)],
          [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
@@ -477,7 +477,7 @@ def build(words, voice, music=None):
     clip('08-intro', t0, t1, 'pr-good', [(t0, 0.3), (t1, 2.7)], [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
          std('pr-good', t0, t1) + [band(['O2', 'O3', 'O4'], W(37, 'five') - 0.1, t1, GOLD, 0.18)])
     item('caption', S(37), W(37, 'five') - 0.1, text='TWO PLAYERS RUN IT')
-    item('caption', W(37, 'five'), t1, text='THE OTHER THREE DECIDE IF IT WORKS')
+    item('caption', W(37, 'five'), t1, text='TWO RUN IT · FIVE DECIDE IT')  # V3: as narrated
     t0, t1 = B(38), B(39)
     mp = M['pr-poor']
     clip('08-poor', t0, t1, 'pr-poor', [(t0, 1.8), (W(38, 'low') , mp['tag'] + 0.3), (t1 - 0.2, mp['end'])], [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
@@ -493,7 +493,7 @@ def build(words, voice, music=None):
     item('caption', S(39), t1, text='WIDE AND DEEP · THE HELP IS TOO FAR · ROLLER FREE')
     t0, t1 = B(40), B(41)
     mcl = M['pr-clog']
-    clip('08-clog', t0, t1, 'pr-clog', [(t0, 1.6), (W(40, 'Here'), 2.6), (t1 - 0.2, mcl['end'])], [key(t0, CAM_MAIN), key(t1, CAM_CLOSE)],
+    clip('08-clog', t0, t1, 'pr-clog', [(t0, 1.9), (W(40, 'Here'), 3.3), (t1 - 0.2, mcl['end'])], [key(t0, CAM_MAIN), key(t1, CAM_CLOSE)],  # V3: O4 steps into the lane at 2.5
          std('pr-clog', t0, t1) + [ring('O4', W(40, 'Here') - 0.1, t1, RED, 1.0, True), blocked(0.0, 4.6, W(40, 'blocks'), t1)])
     item('badge', S(40) - 0.1, t1, text='MISTAKE', tone='red')
     item('caption', S(40), t1, text='INTERIOR PLAYER IN THE ROLL LANE', tone='red')
@@ -521,20 +521,23 @@ def build(words, voice, music=None):
     # =========================================================================================== CH9 COMMON MISTAKES
     t0 = cut['ch9']
     item('chapter', t0, S(44) + 0.9, n=9, total=10, title='COMMON MISTAKES', sub='Incorrect → correct.')
-    MIST = [(44, 'crowd', 0.3, None, 'TWO PLAYERS IN ONE SPACE', 'SEPARATE: MAKE HIM GUARD ONE', ['X2']),
+    MIST = [(44, 'crowd', 0.3, None, 'TWO PLAYERS IN ONE SPACE', 'MAKE HIM GUARD ONE', ['X2']),
             (45, 'm-close', 0.2, None, 'TOO CLOSE TO THE BALL HANDLER', 'GIVE THE DRIVER ROOM', ['X2']),
-            (46, 'm-cutlane', 0.3, None, 'CUTTING INTO THE DRIVING LANE', 'CUT AWAY · OR WAIT', ['O2']),
+            (46, 'm-cutlane', 0.3, 'Clear', 'CUTTING INTO THE DRIVING LANE', 'CLEAR THE LANE', ['O2']),
             (47, 'mid-bad', 0.3, None, 'MOVING TO THE BALL WITHOUT PURPOSE', 'MOVE AWAY TO CREATE SPACE', ['X2']),
-            (48, 'mid-static', 0.4, None, 'STANDING STILL AFTER A ROTATION', 'READ THE HELP · RELOCATE', ['O2']),
-            (49, 'ws-close', 0.4, None, 'WEAK SIDE TOO CLOSE', 'STAY WIDE', ['X3', 'X4']),
-            (50, 'pr-clog', 1.7, None, 'TOO MANY BODIES IN THE PAINT', 'CLEAR THE PAINT', ['O4']),
-            (51, 'm-swing', 0.3, None, 'PASSING WITHOUT PURPOSE', 'PASS TO CREATE OR KEEP AN ADVANTAGE', [])]
-    for n, (k, play, p0, _, bad, fix, rr) in enumerate(MIST):
+            (48, 'mid-static', 0.4, 'Relocate', 'STANDING STILL AFTER A ROTATION', 'RELOCATE', ['O2']),
+            (49, 'ws-close', 0.4, 'Stay', 'WEAK SIDE TOO CLOSE', 'STAY WIDE', ['X3', 'X4']),
+            (50, 'pr-clog', 2.4, 'Clear', 'TOO MANY IN THE PAINT', 'CLEAR IT', ['O4']),
+            (51, 'm-swing', 0.3, 'Pass', 'PASSING WITHOUT PURPOSE', 'PASS TO CREATE AN ADVANTAGE', [])]
+    # V3 (audit S-READ 2): the 'FIX' card appears when the voice says the fix (4th field = its first word) or as the
+    # sentence ends, and stays to the next mistake (>= 2.4 s; was 1.6 s, unspoken)
+    for n, (k, play, p0, fw, bad, fix, rr) in enumerate(MIST):
         t0 = cut['ch9'] if n == 0 else B(k)
         t1 = B(k + 1) if k < 51 else CH(52)
         if k == 51:
             cut['ch10'] = t1
-        fx = r3(t1 - 1.6)
+        bs = max(S(k), max(t0 + 0.1, S(k) - 0.3) + 0.35)
+        fx = r3(min(t1 - 2.0, max(bs + 1.9, W(k, fw) - 0.15 if fw else Ee(k) - 0.35)))
         ov = (std(play, t0, t1) if play.startswith('pr') else markers(t0, t1)) + [ring(p, S(k), t1, RED, 1.0, True) for p in rr]
         if play == 'm-swing':
             ov += passes('m-swing', 0, 99, t0, t1)
@@ -601,6 +604,29 @@ def build(words, voice, music=None):
     item('legend2', cut['ch1'] + 0.3, cut['sum'], off='OFFENSE 1–5', **{'def': 'DEFENSE X1–X5 · MAN-TO-MAN'})
     item('bug', S(0), cut['outro'])
     item('progress', S(0), cut['outro'], marks=[r3(c) for c in chs[1:]], end=r3(cut['outro']))
+
+    # V3 (audit S-CONTRAST, 2026-12-13): the full-screen comparison diagrams dim the court to 94 %, and the chapter tag,
+    # legend, logo bug and progress bar showed through as ghost text (1.1-1.3:1). They are hidden under every diagram.
+    dwin = [(i['from'], i['to']) for i in learn if i['type'] == 'diagram']
+    keep = []
+    for i in learn:
+        if i['type'] not in ('tag', 'legend2', 'bug', 'progress'):
+            keep.append(i)
+            continue
+        segs = [(i['from'], i['to'])]
+        for a0, a1 in dwin:
+            nxt = []
+            for b0, b1 in segs:
+                if a1 <= b0 or a0 >= b1:
+                    nxt.append((b0, b1))
+                    continue
+                if a0 - b0 > 0.5:
+                    nxt.append((b0, a0 + 0.35))      # fades out while the diagram fades in
+                if b1 - a1 > 0.5:
+                    nxt.append((a1 - 0.35, b1))
+            segs = nxt
+        keep += [{**i, 'from': r3(b0), 'to': r3(b1)} for b0, b1 in segs]
+    learn[:] = keep
 
     ep = {'id': 'e2al-007-european-spacing', 'title': 'E2A LEARN 007 - European Spacing Principles', 'fps': 30, 'voice': voice,
           'tail': r3(END - words[-1]['end']), 'autoSfx': False, 'pinV2': True, 'env': 'cinema', 'athleteRenderer': 'v33',

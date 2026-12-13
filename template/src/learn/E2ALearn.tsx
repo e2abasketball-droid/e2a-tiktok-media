@@ -65,6 +65,10 @@ const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const easeOut = (u: number) => 1 - Math.pow(1 - clamp(u), 3);
 const fade = (age: number, dur: number, i = 0.35, o = 0.35) => clamp(Math.min(age / i, (dur - age) / o));
 const toneCol = (t?: string) => (t === 'red' ? RED : t === 'white' ? WHITE : GOLD);
+// (2026-12-13, audit S-CONTRAST / SYS-5) small RED TEXT on navy measured 4.3:1 (< 4.5:1 for text under 24 px):
+// red stays the accent colour (bars, borders, rings), red WORDS use this lighter red (~5.2:1 on the navy plates)
+const RED_TEXT = '#FF7B6E';
+const toneText = (t?: string) => (t === 'red' ? RED_TEXT : toneCol(t));
 
 const Logo: React.FC<{h: number; style?: React.CSSProperties}> = ({h, style}) => (
   <Img src={staticFile(LOGO)} style={{height: h, width: h * LOGO_ASPECT, ...style}} />
@@ -160,7 +164,7 @@ const Caption: React.FC<{s: Extract<LearnItem, {type: 'caption'}>; age: number; 
         <div style={{width: 8, background: c}} />
         <div style={{background: `rgba(${NAVY_RGB},0.9)`, padding: '16px 30px 14px'}}>
           <div style={{font: `400 46px/1 ${ANTON}`, color: WHITE, letterSpacing: 2}}>{s.text}</div>
-          {s.sub && <div style={{font: `600 22px ${INTER}`, color: c, letterSpacing: 4, marginTop: 8, textTransform: 'uppercase'}}>{s.sub}</div>}
+          {s.sub && <div style={{font: `600 22px ${INTER}`, color: toneText(s.tone), letterSpacing: 4, marginTop: 8, textTransform: 'uppercase'}}>{s.sub}</div>}
         </div>
       </div>
     </div>
@@ -350,7 +354,7 @@ const Name: React.FC<{s: Extract<LearnItem, {type: 'name'}>; age: number; dur: n
   const c = toneCol(s.tone);
   return (
     <div style={{position: 'absolute', left: 64, top: 150, opacity: o, transform: `translateX(${(1 - u) * -40}px)`}}>
-      <div style={{font: `700 20px ${INTER}`, letterSpacing: 8, color: c, marginBottom: 6}}>{s.kicker ?? 'COVERAGE'}</div>
+      <div style={{font: `700 20px ${INTER}`, letterSpacing: 8, color: toneText(s.tone), marginBottom: 6}}>{s.kicker ?? 'COVERAGE'}</div>
       <div style={{font: `400 112px/0.95 ${ANTON}`, color: WHITE, letterSpacing: 3, textShadow: '0 6px 26px rgba(0,0,0,0.5)'}}>{s.text}</div>
       <div style={{height: 4, width: 180 * easeOut((age - 0.2) / 0.6), background: c, margin: '14px 0 10px'}} />
       {s.sub && <div style={{font: `600 26px ${INTER}`, color: 'rgba(255,255,255,0.9)', letterSpacing: 1, maxWidth: 640, textShadow: '0 2px 10px rgba(0,0,0,0.6)'}}>{s.sub}</div>}
@@ -455,13 +459,13 @@ const MiniCourt: React.FC<{pl: PlayLite; t: number; w: number; ring?: string[]; 
       })}
       {ids.map((k) => {
         const p = trackAt(pl.tracks[k], t);
-        const r = 0.36 * S;
+        const r = Math.max(0.36 * S, 15);   // (2026-12-13, audit S-READ) labels >= 18 px in 3-panel diagrams (were 15 px)
         const off = k[0] === 'O';
         return (
           <g key={k}>
             {ring.includes(k) && <circle cx={X(p[0])} cy={Y(p[1])} r={r + 8} fill="none" stroke={tone} strokeWidth={4} />}
             <circle cx={X(p[0])} cy={Y(p[1])} r={r} fill={off ? GOLD : NAVY} stroke={off ? GOLD : WHITE} strokeWidth={3} />
-            <text x={X(p[0])} y={Y(p[1]) + r * 0.42} textAnchor="middle" style={{font: `800 ${Math.round(r * 1.15)}px ${INTER}`, fill: off ? NAVY : WHITE}}>{k[1]}</text>
+            <text x={X(p[0])} y={Y(p[1]) + r * 0.42} textAnchor="middle" style={{font: `800 ${Math.max(18, Math.round(r * 1.15))}px ${INTER}`, fill: off ? NAVY : WHITE}}>{k[1]}</text>
           </g>
         );
       })}
@@ -499,7 +503,7 @@ const Diagram: React.FC<{s: Extract<LearnItem, {type: 'diagram'}>; age: number; 
               <div style={{border: `3px solid ${c}`}}>
                 <MiniCourt pl={pl} t={tt} w={w - 6} ring={p.ring} trail={p.trail ?? 1.6} tone={c} />
               </div>
-              {p.sub && <div style={{font: `600 ${n > 3 ? 20 : 24}px/1.3 ${INTER}`, color: c, letterSpacing: 2, marginTop: 12, textTransform: 'uppercase'}}>{p.sub}</div>}
+              {p.sub && <div style={{font: `600 ${n > 3 ? 20 : 24}px/1.3 ${INTER}`, color: toneText(p.tone), letterSpacing: 2, marginTop: 12, textTransform: 'uppercase'}}>{p.sub}</div>}
             </div>
           );
         })}
