@@ -99,7 +99,7 @@ const Chapter: React.FC<{s: Extract<LearnItem, {type: 'chapter'}>; age: number; 
     <AbsoluteFill style={{background: `linear-gradient(90deg, rgba(${NAVY_RGB},0.97) 0%, rgba(${NAVY_RGB},0.9) 55%, rgba(${NAVY_RGB},0.55) 100%)`, opacity: o}}>
       <div style={{position: 'absolute', left: 150, top: 330}}>
         <div style={{display: 'flex', alignItems: 'baseline', gap: 28}}>
-          <div style={{font: `400 210px/0.9 ${ANTON}`, color: GOLD, opacity: u, transform: `translateX(${(1 - u) * -40}px)`}}>{String(s.n).padStart(2, '0')}</div>
+          <div aria-hidden data-decorative="chapter-number" style={{font: `400 210px/0.9 ${ANTON}`, color: GOLD, opacity: u, transform: `translateX(${(1 - u) * -40}px)`}}>{String(s.n).padStart(2, '0')}</div>
           <div style={{font: `700 28px ${INTER}`, letterSpacing: 9, color: 'rgba(255,255,255,0.7)'}}>CHAPTER {s.n} / {s.total}</div>
         </div>
         <div style={{height: 4, width: 640 * easeOut((age - 0.3) / 0.7), background: GOLD, margin: '30px 0 34px'}} />
@@ -154,13 +154,15 @@ const Point: React.FC<{s: Extract<LearnItem, {type: 'point'}>; t: number; age: n
 const Caption: React.FC<{s: Extract<LearnItem, {type: 'caption'}>; age: number; dur: number}> = ({s, age, dur}) => {
   const o = fade(age, dur, 0.3, 0.3);
   const c = toneCol(s.tone);
+  // 2026-12-13 SYS-4: caption at bottom 112 (was 92) so it never intersects the legend (left 64, bottom 56, ~46 px high)
   return (
-    <div style={{position: 'absolute', left: 0, right: 0, bottom: 92, display: 'flex', justifyContent: 'center', opacity: o, transform: `translateY(${(1 - easeOut(age / 0.35)) * 16}px)`}}>
+    <div style={{position: 'absolute', left: 0, right: 0, bottom: 112, display: 'flex', justifyContent: 'center', opacity: o, transform: `translateY(${(1 - easeOut(age / 0.35)) * 16}px)`}}>
       <div style={{display: 'flex', alignItems: 'stretch', boxShadow: '0 8px 30px rgba(0,0,0,0.35)'}}>
         <div style={{width: 8, background: c}} />
         <div style={{background: `rgba(${NAVY_RGB},0.9)`, padding: '16px 30px 14px'}}>
           <div style={{font: `400 46px/1 ${ANTON}`, color: WHITE, letterSpacing: 2}}>{s.text}</div>
-          {s.sub && <div style={{font: `600 22px ${INTER}`, color: c, letterSpacing: 4, marginTop: 8, textTransform: 'uppercase'}}>{s.sub}</div>}
+          {/* 2026-12-13 SYS-5 (owner): bold 700, same colour (22 px bold = WCAG large text, 3:1) */}
+          {s.sub && <div style={{font: `700 22px ${INTER}`, color: c, letterSpacing: 4, marginTop: 8, textTransform: 'uppercase'}}>{s.sub}</div>}
         </div>
       </div>
     </div>
@@ -455,13 +457,14 @@ const MiniCourt: React.FC<{pl: PlayLite; t: number; w: number; ring?: string[]; 
       })}
       {ids.map((k) => {
         const p = trackAt(pl.tracks[k], t);
-        const r = 0.36 * S;
+        // 2026-12-13 audit S-READ: discs/numbers never below 18 px at 1080p (multi-row diagrams drew 12 px numbers)
+        const r = Math.max(0.36 * S, 16);
         const off = k[0] === 'O';
         return (
           <g key={k}>
             {ring.includes(k) && <circle cx={X(p[0])} cy={Y(p[1])} r={r + 8} fill="none" stroke={tone} strokeWidth={4} />}
             <circle cx={X(p[0])} cy={Y(p[1])} r={r} fill={off ? GOLD : NAVY} stroke={off ? GOLD : WHITE} strokeWidth={3} />
-            <text x={X(p[0])} y={Y(p[1]) + r * 0.42} textAnchor="middle" style={{font: `800 ${Math.round(r * 1.15)}px ${INTER}`, fill: off ? NAVY : WHITE}}>{k[1]}</text>
+            <text x={X(p[0])} y={Y(p[1]) + r * 0.42} textAnchor="middle" style={{font: `800 ${Math.max(18, Math.round(r * 1.15))}px ${INTER}`, fill: off ? NAVY : WHITE}}>{k[1]}</text>
           </g>
         );
       })}
