@@ -52,6 +52,10 @@ CAM_SUM = cam(COURT, safe=(0.52, 0.03, 0.14, 0.10))              # summary list 
 CAM_CLOSE = cam((-4.0, 7.3, 0.0, 9.0), pitch=36, safe=(0.04, 0.04, 0.13, 0.15))      # right side (traps)
 CAM_CLOSE_L = cam((-7.3, 4.0, 0.0, 9.0), pitch=36, safe=(0.04, 0.04, 0.13, 0.15))
 CAM_HIGH = cam((-5.0, 5.0, 1.0, 9.6), pitch=40, safe=(0.04, 0.04, 0.13, 0.15))       # high post
+# V3 (audit C-013-3, same fix as C-012-3 / C-002-3): the outlet runs to half court on the LEFT; the main camera (court
+# box y <= 10.4) lost X1, X2 and the ball through the bottom-left corner and the pin sat on the legend. This framing
+# holds the rebound, the outlet and the run (y up to 12.6) with a deep bottom margin (legend + caption)
+CAM_OUTLET = cam((-7.3, 3.0, 1.0, 12.6), pitch=36, safe=(0.06, 0.04, 0.12, 0.22))
 CAM_INTRO_A = {**CAM_MAIN, 'yaw': -24, 'pitch': 46, 'dist': round(CAM_MAIN['dist'] * 0.92, 3)}
 key = lambda at, rig, ease='inOut': {'at': r3(at), 'rig': rig, 'ease': ease}
 
@@ -237,8 +241,8 @@ def build(words, voice, music=None):
         markers(W(0, 'Pressure') - 0.4, t1) + [links(W(0, 'Pressure') - 0.2, t1, hull=True)])
     item('intro', 0, W(0, 'Pressure') - 0.1, kicker='E2A LEARN  ·  DEFENSE  ·  ZONE DEFENSE', title=['THE 1-3-1', 'ZONE DEFENSE'],
          sub='A coaching masterclass: roles, rotations, traps, the high post, skip passes and rebounding.', code='E2AL-013')
-    item('caption', W(0, 'Pressure'), W(0, 'close') - 0.1, text='PRESSURE THE BALL')
-    item('caption', W(0, 'close'), W(0, 'turn') - 0.1, text='CLOSE THE PASSING LANES')
+    # V3 (audit S-READ / SYS-7): no caption shorter than its reading time; 'pressure' + 'close the lanes' read as one
+    item('caption', W(0, 'Pressure'), W(0, 'turn') - 0.1, text='PRESSURE THE BALL', sub='close the passing lanes')
     item('caption', W(0, 'turn'), t1 + 0.1, text='TURN THE OFFENSE OVER')
     t0 = t1
     cut['ch2'] = chc(2)
@@ -265,8 +269,7 @@ def build(words, voice, music=None):
     seg('02-pressure', t0, t1, 'wtrap', mw['p_wing'] - 0.4, mw['skip'] - 0.2, CAM_MAIN,
         [trapz('O2', ['X1', 'X4'], mw['trap'] - 0.2, W(3, 'trap'), t1), lanes('O2', [('O1', 'X1'), ('O5', 'X3'), ('O4', 'X5')], W(3, 'take'), t1)]
         + passes('wtrap', 0, mw['p_wing'] + 0.1, t0, t1))
-    item('caption', W(3, 'push'), W(3, 'trap') - 0.1, text='PUSH IT TO THE SIDELINE')
-    item('caption', W(3, 'trap'), W(3, 'take') - 0.1, text='TRAP IT')
+    item('caption', W(3, 'push'), W(3, 'take') - 0.1, text='PUSH IT TO THE SIDELINE', sub='then trap it')   # V3 S-READ
     item('caption', W(3, 'take'), t1 + 0.1, text='TAKE AWAY THE EASY PASS')
     t0 = cut['c2w']
     cut['c2s'] = c(5)
@@ -417,8 +420,8 @@ def build(words, voice, music=None):
         [ring('X4', W(20, 'late') - 0.2, t1, RED, 0.9), space(6.15, 2.6, W(20, 'late'), ms['split'] + 2.0 - ms['p_corner'] + t0, 0.55, RED)] + passes('trapsoft', 0, 99, t0, t1),
         pins([('X4', 'LATE', W(20, 'late'), t1, 'red')]))
     item('caption', S(20), W(20, 'late') - 0.15, text='LEAVE ON THE PASS', sub='the trap closes as the ball arrives')
-    item('caption', W(20, 'late'), W(20, 'If') - 0.1, text='A LATE TRAP GETS SPLIT', tone='red')
-    item('caption', W(20, 'If'), t1 + 0.1, text='CANNOT CLOSE IT? OUTLETS OPEN?', sub='contain instead', tone='white')
+    item('caption', W(20, 'late'), W(20, 'If') + 0.9, text='A LATE TRAP GETS SPLIT', tone='red')          # V3 S-READ: held longer
+    item('caption', W(20, 'If') + 1.0, t1 + 0.1, text='CANNOT CLOSE IT? OUTLETS OPEN?', sub='contain instead', tone='white')
 
     # ============================================================================ CH6 TRAPPING ON THE WINGS
     t0 = cut['ch6']
@@ -479,7 +482,7 @@ def build(words, voice, music=None):
     seg('07-beaten', t0, t1, 'hpbad', mhb['p_wing'] - 0.2, mhb['shot_in'] + 0.3, CAM_MAIN,
         [ring('X3', W(28, 'watches') - 0.3, t1, RED, 0.9), trapz('O2', ['X1', 'X4'], mhb['p_wing_c'] + 0.6, t0, t1, fade=mhb['p_flash'] + 0.1)] + passes('hpbad', 0, 99, t0, t1),
         pins([('X3', 'WATCHES THE BALL', W(28, 'watches') - 0.1, W(28, 'trap') - 0.1, 'red'), ('O5', 'OPEN', W(28, 'flash') - 0.1, W(28, 'trap'), 'white')]))
-    item('caption', W(28, 'trap'), t1 + 0.1, text='ONE PASS BEATS THE TRAP', sub='the defense is chasing', tone='red')
+    item('caption', W(28, 'trap'), t1 + 0.1, text='ONE PASS BEATS THE TRAP', tone='red')    # V3 S-CONTRAST: no small red sub-line
     t0 = cut['c7i']
     cut['ch8'] = chc(30)
     t1 = cut['ch8']
@@ -514,7 +517,7 @@ def build(words, voice, music=None):
     t1 = cut['c8r']
     seg('08-late', t0, t1, 'skipclate', msl['p_skip'] - 0.3, msl['shot_in'] + 0.3, CAM_MAIN,
         [ring('X5', S(33), t1, RED, 0.9)] + passes('skipclate', 0, 99, t0, t1), pins([('X5', 'LATE', S(33), t1, 'red')]))
-    item('caption', W(33, 'open'), t1 + 0.1, text='AN OPEN THREE', sub='the weakness the offense is hunting', tone='red')
+    item('caption', W(33, 'open'), t1 + 0.1, text='AN OPEN THREE', tone='red')    # V3 S-CONTRAST: no small red sub-line
     t0 = cut['c8r']
     cut['ch9'] = chc(35)
     t1 = cut['ch9']
@@ -550,7 +553,8 @@ def build(words, voice, music=None):
     cut['ch10'] = chc(39)
     t1 = cut['ch10']
     seg('09-outlet', t0, t1, 'reb', mr['reb'] + 0.2, PL['reb']['duration'] - 1.0, CAM_MAIN, passes('reb', mr['reb'], 99, t0, t1),
-        pins([('X1', 'SECURE IT', W(38, 'Secure') - 0.1, W(38, 'outlet') - 0.1, 'gold'), ('X2', 'OUTLET · RUN', W(38, 'outlet') - 0.1, t1, 'gold')]), rate=1.0, lead=0.3)
+        pins([('X1', 'SECURE IT', W(38, 'Secure') - 0.1, W(38, 'outlet') - 0.1, 'gold'), ('X2', 'OUTLET · RUN', W(38, 'outlet') - 0.1, t1, 'gold')]), rate=1.0, lead=0.3,
+        cm1=CAM_OUTLET)      # V3 C-013-3: eases from the main framing to the outlet framing as the ball goes up the floor
     item('caption', S(38), W(38, 'Secure') - 0.1, text='THE STOP ENDS WITH THE BALL')
     item('caption', W(38, 'Secure'), t1 + 0.1, text='SECURE · OUTLET · RUN')
 
@@ -612,7 +616,7 @@ def build(words, voice, music=None):
         ep['music'] = {'src': music, 'volume': 1}
     chapters = [{'n': n, 'title': CHAPTERS[n - 1], 'start': r3(chs[n - 1])} for n in range(1, NCH + 1)]
     meta = {'duration': END, 'cuts': {k: r3(v) for k, v in cut.items()}, 'chapters': chapters, 'speeds': SPEEDS, 'lag': LAG,
-            'cams': {'MAIN': CAM_MAIN, 'PANEL': CAM_PANEL, 'CLOSE': CAM_CLOSE, 'CLOSE_L': CAM_CLOSE_L, 'HIGH': CAM_HIGH, 'SUM': CAM_SUM}}
+            'cams': {'MAIN': CAM_MAIN, 'PANEL': CAM_PANEL, 'CLOSE': CAM_CLOSE, 'CLOSE_L': CAM_CLOSE_L, 'HIGH': CAM_HIGH, 'SUM': CAM_SUM, 'OUTLET': CAM_OUTLET}}
     return {'episode': ep, 'learn': learn}, meta
 
 

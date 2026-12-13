@@ -28,21 +28,37 @@ X4 RIGHT WING, X5 BASELINE. Variations (traps, late rotations, mistakes) are wri
 
   python3 learn/episodes/E2AL-013/plays.py        -> template/tactical/plays/e2al13-*.json  (+ plays-index.json)
 """
-import json, os, sys
+import json, math, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', '..', 'lib'))
-from playkit import SPOTS, r3  # noqa: E402
+from playkit import SPOTS, r3, flight  # noqa: E402
 from zone131 import Play131, zone131_spots as Z  # noqa: E402
 
 ALL = {}
 C = 'e2a-learn-defense'
 
 
+# (2026-12-13, V3 audit C-013-2 / SYS-2) the v33 ball is purely ballistic: apex = mid-height + g*T^2/8, the `arc`
+# value is not used by the render. A lob over the zone stays <= 3.4 m: the flight of an overhead pass is capped at
+# 1.1 s (v33 mid-height ~1.65 m + 1.48 m = ~3.1 m). A longer, slower skip is not a 'floating' lob: the defence beats it by moving early.
+FL_OVERHEAD_MAX = 1.1
+TP_HPBAD, TP_HPIN = 3.428, 1.719          # V2 pass times kept by the V3 high-post fix (C-013-1: 'do not move the passes')
+
+
 class P131(Play131):
     """episode-local: a move asked to start before the player's previous move ended starts right after it"""
     def move(self, pid, t0, pts, kind='run', dur=None, vmax=None, tag=None):
         return Play131.move(self, pid, max(t0, self.m[pid].t + 0.01), pts, kind, dur, vmax, tag)
+
+    def pass_(self, a, b, t0, style='chest', fl=None, lead=False, arc=None, mark=None, eyes=0.35, min_hold=1.0):
+        if style == 'overhead':
+            if fl is None:
+                pa, pb = self.pos(a, t0), self.pos(b, t0 + 0.6)
+                fl = flight(style, math.hypot(pa[0] - pb[0], pa[1] - pb[1]))
+            fl = min(fl, FL_OVERHEAD_MAX)
+            arc = min(arc or 3.4, 3.4)
+        return Play131.pass_(self, a, b, t0, style=style, fl=fl, lead=lead, arc=arc, mark=mark, eyes=eyes, min_hold=min_hold)
 
 
 def reg(p, **meta):
@@ -79,7 +95,8 @@ def rot():
 
 
 # ------------------------------------------------------------------------------------ CH5: corner traps
-TSET = {'O1': (0.6, 8.7), 'O2': 'R_WING', 'O3': 'L_WING', 'O4': 'R_CORNER', 'O5': (1.7, 3.5)}
+# (V3, C-013-1) O5 = the baseline attacker behind the zone: outside the lane (|x| >= 2.6), in the lane only to cut
+TSET = {'O1': (0.6, 8.7), 'O2': 'R_WING', 'O3': 'L_WING', 'O4': 'R_CORNER', 'O5': (2.95, 3.35)}
 
 
 def ctrap():
@@ -88,12 +105,12 @@ def ctrap():
     t = 0.9
     c = p.pass_('O2', 'O4', t, mark='p_corner')
     # the weak-side big ducks in to the ball-side post on the pass; the wing lifts to give the corner an outlet
-    p.move('O5', r3(t + 0.15), [(2.45, 2.55)], 'jog', tag='duck in')
+    p.move('O5', r3(t + 0.15), [(2.85, 2.4)], 'jog', tag='short corner')
     p.move('O2', r3(t + 0.3), [(5.5, 7.75)], 'jog', tag='lift')
     tr = dict(Z('R_CORNER_TRAP'))
     tr['X3'] = (3.4, 2.05)                     # fronts the post (between the corner and O5)
     p.zone(t, {k: v for k, v in tr.items() if k != 'X3'}, catch=c, onball='X5', kinds={'X4': 'run'}, only={'X1', 'X2', 'X4', 'X5'})
-    p.move('X3', r3(t + 0.12), [(3.15, 3.35), tr['X3']], 'run', vmax=3.8, tag='front the post')       # around the post, not through him
+    p.move('X3', r3(t + 0.12), [(3.6, 3.25), tr['X3']], 'run', vmax=3.8, tag='front the post')       # around the post, not through him
     p.mark('trap', r3(max(p.m['X4'].t, p.m['X5'].t)))
     p.act('X5', {'type': 'closeout', 'face': 'O4', 'from': r3(c - 0.05), 'to': r3(c + 2.4)})
     p.act('X4', {'type': 'closeout', 'face': 'O4', 'from': r3(p.m['X4'].t - 0.2), 'to': r3(c + 2.4)})
@@ -112,13 +129,13 @@ def trapsoft():
     p.start(TSET, Z('R_WING'), ball='O2')
     t = 0.9
     c = p.pass_('O2', 'O4', t, mark='p_corner')
-    p.move('O5', r3(t + 0.15), [(2.45, 2.55)], 'jog', tag='duck in')
+    p.move('O5', r3(t + 0.15), [(2.85, 2.4)], 'jog', tag='short corner')
     p.move('O2', r3(t + 0.3), [(5.5, 7.75)], 'jog', tag='lift')
     tr = dict(Z('R_CORNER_TRAP'))
-    tr['X3'] = (3.4, 2.05)
+    tr['X3'] = (3.5, 1.95)                     # V3: O5 posts at the short corner (2.85, 2.4), outside the lane
     # X4 waits for the catch, then jogs down and stops high: a 2 m gap between the trappers
     p.zone(t, {k: v for k, v in tr.items() if k not in ('X4', 'X3', 'X1')}, catch=c, onball='X5', only={'X2', 'X5'})
-    p.move('X3', r3(t + 0.12), [(3.15, 3.35), tr['X3']], 'run', vmax=3.8, tag='front the post')
+    p.move('X3', r3(t + 0.12), [(3.45, 3.2), tr['X3']], 'run', vmax=3.8, tag='front the post')
     p.move('X1', r3(t + 0.1), [(3.0, 6.3), tr['X1']], 'run', tag='deny the wing')
     p.move('X4', r3(c + 0.25), [(5.45, 5.85), (6.35, 3.45)], 'jog', tag='late trap')
     p.mark('gap', r3(c + 0.9))
@@ -129,8 +146,8 @@ def trapsoft():
     d1 = p.dribble('O4', d0, r3(d0 + 1.1), [(6.0, 2.45), (4.85, 3.25)], kind='jog', mark='drive')
     p.move('X5', r3(d0 + 0.25), [(5.55, 1.75), (4.95, 2.35)], 'run', vmax=3.6, tag='chase')
     p.move('X4', r3(d0 + 0.3), [(5.9, 3.7)], 'shuffle', tag='late')
-    p.move('X3', r3(d0 + 0.45), [(3.6, 3.2)], 'run', tag='steps up')
-    p.move('O5', r3(d0 + 0.55), [(1.55, 1.85)], 'cut', tag='dive')
+    p.move('X3', r3(d0 + 0.45), [(3.55, 3.55)], 'run', tag='steps up')
+    p.move('O5', r3(d0 + 0.55), [(1.25, 1.1)], 'cut', tag='dive')       # V3: from the short corner, under X3's step-up
     tp = r3(d1 + 0.05)
     c2 = p.pass_('O4', 'O5', tp, style='bounce', fl=0.5, mark='p_dump')
     p.move('X2', r3(tp - 0.2), [(0.45, 2.55)], 'shuffle', tag='late help')
@@ -160,9 +177,10 @@ def wtrap():
     p.move('O2', r3(c + 1.0), [(5.25, 7.25)], 'adjust', tag='pivot')
     ts = r3(c + 2.0)
     p.mark('skip', ts)
-    p.move('X2', r3(ts - 0.1), [(-3.9, 6.55)], 'run', tag='interceptor')
-    s = p.steal('O2', 'X2', ts, style='overhead', fl=1.5, arc=3.8, mark='p_skip')
-    p.dribble('X2', r3(s + 0.45), r3(s + 2.6), [(-3.4, 10.0)], kind='jog', mark='run')
+    # V3 (C-013-2): realistic 1.1 s skip (was a 1.5 s floater, apex 4.3 m): X2 reads the pivot and leaves earlier
+    p.move('X2', r3(ts - 0.6), [(-3.9, 6.55)], 'run', tag='interceptor')
+    s = p.steal('O2', 'X2', ts, style='overhead', fl=1.1, arc=3.4, mark='p_skip')
+    p.dribble('X2', r3(max(s + 0.45, p.m['X2'].t + 0.02)), r3(s + 2.6), [(-3.4, 10.0)], kind='jog', mark='run')
     return reg(p, end=s + 3.0)
 
 
@@ -176,12 +194,12 @@ def hpgood():
     w['X1'] = (2.2, 7.95)
     p.start(HSET, w, ball='O2')
     t = 0.8
-    p.move('O5', t, [(-2.75, 3.9), (-2.0, 4.85), (-0.35, 5.35)], 'cut', vmax=4.5, tag='flash')
+    p.move('O5', t, [(-2.75, 3.9), (-1.9, 5.3), (-0.35, 6.05)], 'cut', vmax=4.5, tag='flash')
     p.mark('flash', t)
-    p.move('X3', r3(t + 0.15), [(1.1, 5.75)], 'shuffle', tag='deny flash')
+    p.move('X3', r3(t + 0.15), [(1.1, 5.85)], 'shuffle', tag='deny flash')
     p.mark('deny', r3(p.m['X3'].t))
     # no lane: the wing holds, the cutter goes back out, the wing dribbles out to the top
-    p.move('O5', r3(p.m['O5'].t + 0.6), [(-2.3, 3.0)], 'jog', tag='clear')
+    p.move('O5', r3(p.m['O5'].t + 0.6), [(-2.2, 5.0), (-3.0, 2.9)], 'jog', tag='clear')
     d0 = r3(p.m['X3'].t + 1.0)
     p.dribble('O2', d0, r3(d0 + 1.2), [(3.9, 8.3)], kind='jog', mark='out')
     p.zone(d0, 'R_SLOT', only={'X1', 'X3', 'X4', 'X5', 'X2'}, kinds={'X4': 'shuffle'})
@@ -200,13 +218,13 @@ def hpbad():
     p.act('X1', {'type': 'closeout', 'face': 'O2', 'from': r3(p.m['X1'].t - 0.2), 'to': r3(c + 2.4)})
     p.act('X3', {'type': 'face', 'face': 'O2', 'from': r3(c), 'to': r3(c + 2.2)})
     p.move('O1', r3(c + 0.2), [(-1.6, 8.9)], 'jog', tag='relocate')
-    p.move('O5', r3(c + 0.2), [(-2.75, 3.9), (-2.0, 4.85), (-0.1, 5.35)], 'cut', vmax=4.5, tag='flash')
-    tp = r3(max(c + 1.4, p.m['O5'].t - 0.25))
+    p.move('O5', r3(c + 0.2), [(-2.75, 3.9), (-1.9, 5.3), (-0.1, 6.05)], 'cut', vmax=4.5, tag='flash')
+    tp = TP_HPBAD                              # V3: pass time of V2 kept (the flash ends 0.7 m higher)
     p.move('O2', r3(c + 0.7), [(5.3, 7.2)], 'adjust', tag='pivot')
-    c2 = p.pass_('O2', 'O5', tp, mark='p_flash')
+    c2 = p.pass_('O2', 'O5', tp, fl=0.769, mark='p_flash')     # V2 flight kept
     p.claim(type='open', player='O5', at='p_flash_c', min=1.6, says='the flash catches it: nobody in the lane')
     # the defense chases: X2 steps up from the weak side, X5 back to the rim, the weak wing is open
-    p.zone(tp, {'X2': (-0.75, 4.35), 'X5': (0.4, 2.4), 'X3': (1.6, 5.0)}, only={'X2', 'X5', 'X3'}, react={'X2': 0.3, 'X5': 0.25, 'X3': 0.2})
+    p.zone(tp, {'X2': (-0.7, 5.0), 'X5': (0.4, 2.4), 'X3': (1.6, 5.15)}, only={'X2', 'X5', 'X3'}, react={'X2': 0.3, 'X5': 0.25, 'X3': 0.2})
     tk = r3(c2 + 1.0)
     c3 = p.pass_('O5', 'O3', tk, mark='p_kick')
     p.move('X2', r3(tk + 0.45), [(-3.9, 6.4)], 'closeout', tag='chasing')
@@ -219,10 +237,10 @@ def hpin():
     p = P131('e2al13-hpin', 'E2AL-013 ch7: the ball gets into the high post - middle plays it, chaser digs, wings pinch', concept=C)
     p.start({'O1': 'L_SLOT', 'O2': 'R_WING', 'O3': 'L_WING', 'O4': 'R_CORNER', 'O5': (2.75, 2.35)}, Z('L_SLOT'))
     t = 0.6
-    p.move('O5', t, [(1.6, 3.9), (0.55, 5.1)], 'cut', tag='flash')
-    tp = r3(p.m['O5'].t - 0.3)
+    p.move('O5', t, [(1.6, 3.9), (0.55, 6.05)], 'cut', tag='flash')
+    tp = TP_HPIN                               # V3: pass time of V2 kept
     c = p.pass_('O1', 'O5', tp, style='bounce', mark='p_in')
-    hp = {'X3': (0.4, 4.1), 'X1': (0.7, 6.15), 'X2': (-2.6, 5.45), 'X4': (2.85, 5.35), 'X5': (0.0, 2.35)}
+    hp = {'X3': (0.4, 5.05), 'X1': (0.85, 7.05), 'X2': (-2.6, 5.75), 'X4': (2.85, 5.65), 'X5': (0.0, 2.35)}
     p.zone(tp, hp, catch=c, onball='X3', react={'X3': 0.05})
     p.mark('dig', r3(p.m['X1'].t))
     p.act('X3', {'type': 'closeout', 'face': 'O5', 'from': r3(c), 'to': r3(c + 1.6)})
@@ -252,7 +270,6 @@ def skipw():
     return reg(p, end=c2 + 1.6)
 
 
-BASE_RUN = [(1.6, 1.25), (-1.6, 1.2)]           # along the baseline, under the basket (X4 sinks to the rim above him)
 
 
 def skipc(mode):
@@ -260,24 +277,31 @@ def skipc(mode):
     p = P131(f'e2al13-skipc{mode}', f'E2AL-013 ch8: skip to the far corner, baseline defender {"leaves early" if good else "leaves late"}', concept=C)
     w = dict(Z('R_WING'))
     w['X1'] = (2.2, 7.95)
+    w['X5'] = (1.6, 1.5)        # V3: both corners filled -> the baseline defender splits them from the ball-side rim
     p.start(SSET, w, ball='O2')
     t = 1.0
-    p.mark('windup', r3(t - 0.3))
-    c = p.pass_('O2', 'O5', t, style='overhead', arc=3.8, fl=2.0, mark='p_skip')
+    p.mark('windup', r3(t - 0.5))
+    # V3 (C-013-2): no author flight time (fl=2.0 floated the ball to 6.55 m); the flight cap gives ~1.0 s, apex <= 3.4 m.
+    # The defence makes the difference: good = X5 leaves on the wind-up and arrives to CONTEST, late = leaves on the catch
+    c = p.pass_('O2', 'O5', t, style='overhead', arc=3.4, mark='p_skip')
     lc = dict(Z('L_CORNER'))
     if good:
         # X5 reads the passer's wind-up and sprints the baseline; everybody else slides to the left-corner picture
         p.zone(t, {k: v for k, v in lc.items() if k != 'X5'}, catch=c, only={'X1', 'X2', 'X3', 'X4'})
-        p.move('X5', r3(t - 0.45), BASE_RUN + [(-5.95, 0.62)], 'run', tag='baseline sprint')   # closes out from the baseline side, out of the lane
+        # V3: leaves on the wind-up (0.5 s before the release), sprints the baseline and arrives short, hands high, as the
+        # catch turns into a shot: the shot is CONTESTED (not a deflection), the corner swings it
+        p.move('X5', r3(t - 0.5), [(-5.45, 0.95)], 'closeout', vmax=5.5, tag='baseline sprint')
         p.act('X5', {'type': 'closeout', 'face': 'O5', 'from': r3(p.m['X5'].t - 0.35), 'to': r3(c + 1.6)})
         p.mark('arrive', r3(p.m['X5'].t))
+        p.mark('contest', r3(c + 0.45))         # when a catch-and-shoot would leave the hands
+        p.claim(type='near', a='O5', b='X5', at='contest', max=1.7, says='X5 left on the wind-up: the corner three is contested')
         tb = r3(c + 1.3)
         c2 = p.pass_('O5', 'O3', tb, mark='p_swing')
         p.zone(tb, 'L_WING', catch=c2, onball='X2')
         return reg(p, end=c2 + 1.6)
     # late: X5 watches the ball until the catch; the others slide, the corner shoots
     p.zone(t, {k: v for k, v in lc.items() if k != 'X5'}, catch=c, only={'X1', 'X2', 'X3', 'X4'})
-    p.move('X5', r3(c + 0.1), BASE_RUN + [(-5.6, 0.95)], 'run', tag='late')
+    p.move('X5', r3(c + 0.1), [(-1.6, 1.15), (-5.3, 1.0)], 'run', tag='late')
     p.act('X5', {'type': 'face', 'face': 'ball', 'from': r3(t), 'to': r3(c)})
     p.mark('late', c)
     p.claim(type='open', player='O5', at='p_skip_c', min=2.5, says='the baseline defender left late: open corner three')

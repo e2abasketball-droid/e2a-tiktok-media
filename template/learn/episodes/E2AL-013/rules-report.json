@@ -112,49 +112,49 @@
   },
   {
    "play": "e2al13-skipw",
-   "check": "pressure on the ball at 3.7s (O3)",
+   "check": "pressure on the ball at 3.2s (O3)",
    "pass": true,
    "info": "1.49 m"
   },
   {
    "play": "e2al13-skipw",
-   "check": "someone within 3.0 m of the rim at 3.7s",
+   "check": "someone within 3.0 m of the rim at 3.2s",
    "pass": true,
    "info": "2.43 m"
   },
   {
    "play": "e2al13-skipw",
-   "check": "pressure on the ball at 5.9s (O1)",
+   "check": "pressure on the ball at 5.4s (O1)",
    "pass": true,
    "info": "1.31 m"
   },
   {
    "play": "e2al13-skipw",
-   "check": "someone within 3.0 m of the rim at 5.9s",
+   "check": "someone within 3.0 m of the rim at 5.4s",
    "pass": true,
    "info": "1.19 m"
   },
   {
    "play": "e2al13-skipcgood",
-   "check": "pressure on the ball at 4.2s (O5)",
+   "check": "pressure on the ball at 3.2s (O5)",
    "pass": true,
-   "info": "1.09 m"
+   "info": "1.30 m"
   },
   {
    "play": "e2al13-skipcgood",
-   "check": "someone within 3.0 m of the rim at 4.2s",
+   "check": "someone within 3.0 m of the rim at 3.2s",
    "pass": true,
    "info": "0.98 m"
   },
   {
    "play": "e2al13-skipcgood",
-   "check": "pressure on the ball at 6.3s (O3)",
+   "check": "pressure on the ball at 5.3s (O3)",
    "pass": true,
    "info": "1.06 m"
   },
   {
    "play": "e2al13-skipcgood",
-   "check": "someone within 3.0 m of the rim at 6.3s",
+   "check": "someone within 3.0 m of the rim at 5.3s",
    "pass": true,
    "info": "2.43 m"
   },
@@ -288,7 +288,7 @@
    "play": "e2al13-ctrap",
    "check": "trap+0.2: X3 fronts the post",
    "pass": true,
-   "info": "1.07 m"
+   "info": "0.65 m"
   },
   {
    "play": "e2al13-ctrap",
@@ -342,13 +342,13 @@
    "play": "e2al13-hpgood",
    "check": "out+0.0: X3 denies the flash: inside the passing lane",
    "pass": true,
-   "info": "X3 along 4.14/5.65 off 0.04"
+   "info": "X3 along 4.09/5.48 off 0.45"
   },
   {
    "play": "e2al13-hpgood",
    "check": "out+0.0: X3 close to the flash",
    "pass": true,
-   "info": "1.50 m"
+   "info": "1.46 m"
   },
   {
    "play": "e2al13-hpgood",
@@ -366,7 +366,7 @@
    "play": "e2al13-hpin",
    "check": "p_in_c+0.8: X1 digs from behind",
    "pass": true,
-   "info": "1.06 m"
+   "info": "1.04 m"
   },
   {
    "play": "e2al13-hpin",
@@ -384,7 +384,7 @@
    "play": "e2al13-skipcgood",
    "check": "p_skip_c+0.3: X5 arrives with the catch in the corner",
    "pass": true,
-   "info": "X5 1.09 m"
+   "info": "X5 1.32 m"
   },
   {
    "play": "e2al13-reb",
@@ -468,13 +468,13 @@
    "play": "e2al13-hpbad",
    "check": "MISTAKE shown: X3 > 2.0 m from the flash at the catch",
    "pass": true,
-   "info": "2.17 m"
+   "info": "2.33 m"
   },
   {
    "play": "e2al13-skipclate",
    "check": "MISTAKE shown: X5 > 2.0 m from the corner shooter at the release",
    "pass": true,
-   "info": "10.19 m"
+   "info": "8.00 m"
   }
  ]
 }
