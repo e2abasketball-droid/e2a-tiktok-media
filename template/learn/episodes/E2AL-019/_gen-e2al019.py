@@ -70,6 +70,8 @@ C_CATCH = fc_cam((0.0, 6.8, 17.5, 28.9), pitch=48, safe=(0.05, 0.05, 0.14, 0.15)
 C_INB = fc_cam((-3.0, 7.0, 19.0, 29.2), pitch=48, safe=(0.05, 0.05, 0.14, 0.15))    # inbounder + receivers
 C_FULL_P, C_BACK_P, C_ACT_P, C_MID_P = panel(C_FULL), panel(C_BACK), panel(C_ACT), panel(C_MID)
 C_FULL_PW = panel(fc_cam((-7.6, 7.6, -0.3, 31.2)), k=1.16)   # V2 (C-019-3): panel shot that keeps the inbounder (y 28.75+) in frame
+C_ACT_PW = panel(C_ACT, frac=0.5, k=1.45)                    # V2 (S-PANEL): 01-habits players clear of the point panel
+STAMP_TOP = 784                                               # V2 (S-PANEL): ch 12 verdict stamp between the players and the caption
 C_INTRO = {**C_FULL, 'yaw': 64, 'pitch': 40, 'dist': r3(C_FULL['dist'] * 0.92)}
 C_OUT = {**C_FULL, 'yaw': 112, 'pitch': 46}
 key = lambda at, rig, ease='inOut': {'at': r3(at), 'rig': rig, 'ease': ease}
@@ -230,9 +232,9 @@ def build(words, voice, music=None):
          links(ge - 0.1, t1) + [band(DEF, W(2, 'They'), t1, RED, 0.12)],
          [pin('X1', 'D1', ge, t1, 'white'), pin('X2', 'D2', ge + 0.1, t1, 'white'), pin('X3', 'D3', ge + 0.2, t1, 'white')], maxv=0.4)
     item('caption', ge - 0.1, W(2, 'They') - 0.1, text='EVERY ATTACKER HAS A DEFENDER · ALL OVER THE FLOOR')
-    item('caption', W(2, 'They'), t1 + 0.1, text='THEY WANT YOU TO HURRY', tone='red')
+    item('caption', W(2, 'They'), t1 + 0.1, text='DON\'T BE RUSHED', tone='red')
     t0, t1 = t1, chcut(2)
-    clip('01-habits', t0, t1, 'c7-pace', [(t0, 1.0), (W(3, 'dribble') , 2.4), (W(3, 'decide'), 4.5), (t1, 7.6)], hold(C_ACT_P, t0, t1),
+    clip('01-habits', t0, t1, 'c7-pace', [(t0, 1.0), (W(3, 'dribble') , 2.4), (W(3, 'decide'), 4.5), (t1, 7.6)], hold(C_ACT_PW, t0, t1),
          [ring('O1', W(3, 'calm') - 0.1, t1, GOLD, 1.0)], [pin('O1', 'CALM', W(3, 'calm'), W(3, 'dribble') - 0.1, 'gold'),
                                                           pin('O1', 'DRIBBLE ALIVE', W(3, 'dribble'), W(3, 'read') - 0.1, 'gold'),
                                                           pin('O1', 'READ THE SPACE', W(3, 'read'), W(3, 'decide') - 0.1, 'gold'),
@@ -251,8 +253,8 @@ def build(words, voice, music=None):
          [pin('X1', 'DENIES', W(5, 'denying') - 0.1, t1, 'white'), pin('X2', 'DENIES', W(5, 'denying'), t1, 'white'),
           pin('X5', 'D5 · HIS MAN, NOT AN AREA', W(5, 'Nobody'), t1, 'white')], maxv=0.6)
     item('caption', S(5), gt - 0.1, text='READ THE DEFENSE BEFORE THE THROW-IN')
-    item('caption', gt, W(5, 'Nobody') - 0.1, text='TOUCHING HIS MAN · DENYING THE PASS')
-    item('caption', W(5, 'Nobody'), t1 + 0.1, text='MAN-TO-MAN: NOBODY GUARDS AN AREA')
+    item('caption', gt, W(5, 'Nobody') - 0.1, text='ON HIS MAN · DENYING')
+    item('caption', W(5, 'Nobody'), t1 + 0.1, text='NOBODY GUARDS AN AREA')
     t0, t1 = t1, chcut(3)
     gi, gd = W(6, 'inbounder'), W(6, 'deep')
     gif = W(6, 'If')
@@ -262,7 +264,7 @@ def build(words, voice, music=None):
          [pin('X4', 'INBOUNDER GUARDED?', gi - 0.1, gd - 0.3, 'white'), pin('X5', 'ANYONE DEEP?', gd - 0.2, gif - 0.1, 'white'),
           pin('X5', 'NOBODY DEEP', gif, t1, 'red'), pin('O5', 'ONE PASS', W(6, 'pass') - 0.1, t1, 'gold')], maxv=1.08)
     item('point', t0 + 0.1, gif - 0.05, heading='Two questions', items=[
-        {'text': 'Is the inbounder guarded?', 'at': r3(gi - 0.4)}, {'text': 'Is anyone deep behind the play?', 'at': r3(gd - 0.6)}])
+        {'text': 'Is the inbounder guarded?', 'at': r3(gi - 0.4)}, {'text': 'Anyone deep behind?', 'at': r3(gd - 0.6)}])
     item('caption', gif + 0.1, t1 + 0.1, text='NOBODY DEEP: ONE GOOD PASS BEATS EVERYONE')
 
     # =========================================================================================== CH3 SEPARATION
@@ -303,7 +305,7 @@ def build(words, voice, music=None):
          [ring('O4', S(12), t1, GOLD, 1.0), ftext('BASELINE', 0.0, 28.6, S(12), ga, 0.55, WHITE)],
          [pin('O4', 'A STEP BEHIND THE LINE', S(12) + 0.3, W(12, 'beside') - 0.1, 'gold'), pin('O4', 'BESIDE THE BACKBOARD · NOT BEHIND IT', W(12, 'beside'), ga - 0.1, 'gold'),
           pin('O4', 'AFTER A MADE BASKET: MAY RUN THE BASELINE', ga, t1, 'white')], maxv=0.5)
-    item('caption', ga, t1 + 0.1, text='AFTER A MADE BASKET THE THROWER MAY MOVE ALONG THE ENDLINE', sub='FIBA Art. 17')
+    item('caption', ga, t1 + 0.1, text='THROWER MAY RUN THE ENDLINE', sub='FIBA Art. 17')
     t0, t1 = t1, nxt(14)
     ib4 = M['c4-inbound']
     gp2 = W(13, 'pass', 1)
@@ -311,7 +313,7 @@ def build(words, voice, music=None):
          passes('c4-inbound', 0, 9, gp2 - 0.2, t1, GOLD) + [ftext('5 SECONDS', 0.0, 26.2, S(13), W(13, 'Ball') - 0.1, 0.7, GOLD)],
          [pin('O4', 'BALL HIGH', W(13, 'Ball'), W(13, 'fake') - 0.1, 'gold'), pin('O4', 'PASS FAKE', W(13, 'fake'), gp2 - 0.1, 'gold'),
           pin('X4', 'HANDS MOVE', W(13, 'hands') - 0.1, gp2 - 0.1, 'white'), pin('O4', 'AWAY FROM THE HANDS', gp2, t1, 'gold')], maxv=0.9)
-    item('caption', S(13), W(13, 'Ball') - 0.1, text='FIVE SECONDS TO THROW IN', sub='FIBA Art. 17')
+    item('caption', S(13), W(13, 'Ball') - 0.1, text='FIVE-SECOND THROW-IN')
     t0, t1 = t1, chcut(5)
     gn = W(14, 'Never')
     clip('04-high', t0, gn - 0.15, 'c3-vcut', [(t0, 0.0), (gn - 0.15, 1.2)], hold(C_INB, t0, gn - 0.15),
@@ -357,13 +359,13 @@ def build(words, voice, music=None):
          [ring('O1', t0, t1, GOLD, 1.0)], [pin('X1', 'PRESSURE FROM THE SIDE', S(21) + 0.3, W(21, 'Dribble') - 0.1, 'white'),
                                           pin('O1', 'FAR HAND', W(21, 'Dribble'), W(21, 'body') - 0.1, 'gold'),
                                           pin('O1', 'BODY BETWEEN · ARM AS A SHIELD', W(21, 'body'), t1, 'gold')], maxv=0.9)
-    item('caption', W(21, 'off'), t1 + 0.1, text='THE OFF ARM SHIELDS · IT DOES NOT PUSH')
+    item('caption', W(21, 'off'), t1 + 0.1, text='THE OFF ARM SHIELDS · NEVER PUSHES')
     t0, t1 = t1, chcut(7)
     p7 = M['c7-pace']
     clip('06-change', t0, t1, 'c7-pace', [(t0, p7['catch'] + 0.6), (W(22, 'Change'), p7['burst'] + 0.6), (t1, p7['burst'] + 2.4)], hold(C_ACT, t0, t1),
          [ring('O1', t0, t1, GOLD, 1.0)], [pin('O1', 'LOW · MOVING', S(22) + 0.2, W(22, 'Change') - 0.1, 'gold'),
                                           pin('O1', 'CHANGE HANDS WHEN HE CHANGES SIDES', W(22, 'Change'), t1, 'gold')], maxv=0.9)
-    item('caption', W(22, 'in'), t1 + 0.1, text='IN FRONT OF YOUR BODY · NEVER ACROSS HIS REACH')
+    item('caption', W(22, 'in'), t1 + 0.1, text='IN FRONT OF YOUR BODY · AWAY FROM HIM')
 
     # =========================================================================================== CH7 PACE AND DIRECTION
     cut['ch7'] = t0 = chcut(7)
@@ -407,7 +409,7 @@ def build(words, voice, music=None):
          hold(C_ACT, t0, t1), [jring(W(30, 'second') - 0.1, t1)],
          [pin('X1', 'RUN · LETS YOU BEAT HIM', W(30, 'beat') - 0.1, W(30, 'second') - 0.1, 'white'), pin('X2', 'D2 LEAVES HIS MAN', W(30, 'second'), gj - 0.1, 'gold'),
           pin('X2', 'JUMP', gj, t1, 'gold')], maxv=0.9)
-    item('caption', S(30), W(30, 'Then') - 0.1, text='RUN AND JUMP: THEY LET YOU BEAT YOUR MAN ON PURPOSE')
+    item('caption', S(30), W(30, 'Then') - 0.1, text='RUN AND JUMP LETS YOU BEAT HIM')
     t0, t1 = t1, nxt(32)
     clip('09-see', t0, t1, 'c9-jump', [(t0, j9['jump'] - 0.6), (t1, j9['ahead'] - 0.02)], hold(C_MID, t0, t1),
          [jring(t0, t1), ring('O2', W(31, 'open') - 0.3, t1, GOLD, 1.0, True), space(*pos('c9-jump', 'O2', j9['ahead']), W(31, 'open') - 0.2, t1, 0.9)],
@@ -437,7 +439,7 @@ def build(words, voice, music=None):
                                                (W(35, 'Holding'), rr['over_c'] + 0.2), (t1, rr['over_c'] + 2.0)], hold(C_ACT, t0, t1),
          passes('c10-retreat', 4, 9, W(35, 'over') - 0.2, t1, GOLD) + [trap_area('c10-retreat', rr['trap'] + 0.3, W(35, 'retreat') - 0.1, W(35, 'over'), 'X1', 'X2')],
          [pin('O1', 'RETREAT · STRETCH IT', W(35, 'retreat'), W(35, 'over') - 0.1, 'gold'), pin('O1', 'OVER IT', W(35, 'over'), W(35, 'Holding') - 0.1, 'gold')], maxv=1.0)
-    item('caption', W(35, 'Holding'), t1 + 0.1, text='CLOSELY GUARDED WITH THE BALL: FIVE SECONDS', sub='FIBA Art. 27')
+    item('caption', W(35, 'Holding'), t1 + 0.1, text='CLOSELY GUARDED: FIVE SECONDS', sub='FIBA Art. 27')
     t0, t1 = t1, chcut(11)
     clip('10-help', t0, t1, 'c10-pivot', [(t0, pv['trap'] + 0.2), (t1, pv['outlet'] + 0.1)], hold(C_BACK, t0, t1),
          [ring('O3', W(36, 'flash') - 0.2, t1, GOLD, 1.0, True), ring('O4', W(36, 'outlet') - 0.2, t1, GOLD, 1.0, True)],
@@ -453,8 +455,8 @@ def build(words, voice, music=None):
          [key(t0, C_ACT), key(g32 - 0.6, C_MID), key(t1, C_MID)], passes('c11-game', 6, 8, t0, t1, GOLD) + [jring(t0, W(38, 'open'))] +
          [band(['O2', 'O3', 'O5'], g32 - 0.1, t1, GOLD, 0.16), band(['X3', 'X5'], g32 - 0.1, t1, WHITE, 0.2)],
          [pin('O2', 'FIND HIM', W(38, 'Find'), g32 - 0.1, 'gold'), pin('O2', '3 v 2', g32, t1, 'gold')], maxv=1.0)
-    item('caption', W(38, 'Find'), g32 - 0.1, text='EVERY JUMP, EVERY DOUBLE TEAM LEAVES SOMEONE OPEN')
-    item('caption', g32, t1 + 0.1, text='THE PRESS BECOMES 4 v 3 · OR 3 v 2')
+    item('caption', W(38, 'Find'), g32 - 0.1, text='EVERY JUMP LEAVES SOMEONE OPEN')
+    item('caption', g32, t1 + 0.1, text='NOW IT\'S 4 v 3')
     t0, t1 = t1, r3(Ee(39) + 0.25)
     clip('11-attack', t0, t1, 'c11-game', [(t0, g['ahead_c'] + 1.6), (W(39, 'pass'), g['extra'] + 0.05), (t1, g['layup_in'] + 0.4)],
          [key(t0, C_MID), key(W(39, 'pass') - 0.6, C_FIN), key(t1, push(C_FIN, 0.95), 'linear')], passes('c11-game', 9, 12, t0, t1, GOLD) + [ring('X5', W(39, 'commit') - 0.2, W(39, 'pass') + 0.3, WHITE, 1.0, True)],
@@ -490,19 +492,19 @@ def build(words, voice, music=None):
     clip('11-recover', t0, t1, 'c11-recover', [(t0, rc['catch'] + 1.0), (W(42, 'Breaking'), rc['set'] - 0.6), (t1, DUR['c11-recover'])],
          [key(t0, C_MID), key(t1, C_FIN)], passes('c11-recover', 5, 12, t0, t1, GOLD) + [band(DEF, W(42, 'recovers') - 0.2, t1, WHITE, 0.14)],
          [pin('X5', 'THE DEFENSE RECOVERED', W(42, 'recovers'), W(42, 'set') - 0.1, 'white'), pin('O1', 'SET UP · HALF-COURT OFFENSE', W(42, 'set'), t1, 'gold')], maxv=1.12)
-    item('caption', W(42, 'Breaking'), t1 + 0.1, text='BREAKING THE PRESS DOES NOT MEAN FORCING A SHOT')
+    item('caption', W(42, 'Breaking'), t1 + 0.1, text='BEATING THE PRESS IS NOT FORCING A SHOT')
 
     # =========================================================================================== CH12 COMMON MISTAKES
     cut['ch12'] = chcut(12)
     chapter(12, cut['ch12'], 'Incorrect → correct')
     MI = [(44, 'Keep', 'm1-pickup', M['m1-pickup']['trap'], 'PICKING UP THE DRIBBLE TOO EARLY', ['O1'],
-           'c10-retreat', M['c10-retreat']['retreat'] - 0.3, 'KEEP IT ALIVE UNTIL THE PASS IS THERE', ['O1'], C_ACT),
+           'c10-retreat', M['c10-retreat']['retreat'] - 0.3, 'KEEP THE DRIBBLE UNTIL THE PASS', ['O1'], C_ACT),
           (45, 'Retreat', 'm2-sideline', M['m2-sideline']['trap'], 'DRIBBLING TO THE SIDELINE · NO ESCAPE', ['O1'],
            'c7-retreat', M['c7-retreat']['retreat'] - 0.2, 'RETREAT · BACK TO THE MIDDLE', ['O1'], C_ACT),
           (46, 'Eyes', 'c9-ignore', M['c9-ignore']['trap'], 'IGNORING THE APPROACHING DEFENDER', ['O1'],
            'c9-jump', M['c9-jump']['jump'] + 0.1, 'EYES UP · PASS BEFORE HE ARRIVES', ['O1'], C_ACT),
           (47, 'Come', 'm4-angle', M['m4-angle']['steal'], 'POOR RECEIVING ANGLE', ['O1'],
-           'c3-vcut', M['c3-vcut']['inbound'] - 0.2, 'COME BACK TO THE BALL · OPEN TO THE COURT', ['O1'], C_INB),
+           'c3-vcut', M['c3-vcut']['inbound'] - 0.2, 'COME BACK · OPEN TO THE COURT', ['O1'], C_INB),
           (48, 'Pivot', 'm5-force', M['m5-force']['steal'], 'FORCING A PASS UNDER PRESSURE', ['O1'],
            'c10-pivot', M['c10-pivot']['outlet'] - 0.6, 'PIVOT · PROTECT · FIND THE OUTLET', ['O1'], C_CATCH)]
     for i, (k, cw, bad, ev, txt, rb, good, pg, fix, rg, cm) in enumerate(MI):
@@ -519,9 +521,9 @@ def build(words, voice, music=None):
         clip(f'12-m{i + 1}-good', gc, b, good, [(gc, pg), (b, min(DUR[good], pg + 1.05 * (b - gc)))], [key(gc, cm), key(b, cm)],
              passes(good, pg - 0.5, 99, gc, b, GOLD) + [ring(p, gc + 0.1, b, GOLD, 1.05, True) for p in rg], maxv=1.12)
         va = max(a, S(k) - 0.2)
-        item('verdict', va + 0.02, gc, kind='mistake', label=f'MISTAKE #{i + 1}', hold=1.4)
+        item('verdict', va + 0.02, gc, kind='mistake', label=f'MISTAKE #{i + 1}', hold=1.4, stampTop=STAMP_TOP)
         item('caption', va + 0.35, gc, text=txt, tone='red')
-        item('verdict', gc + 0.02, b, kind='correct', label='CORRECT EXECUTION', hold=1.4)
+        item('verdict', gc + 0.02, b, kind='correct', label='CORRECT EXECUTION', hold=1.4, stampTop=STAMP_TOP)
         item('caption', gc + 0.35, b, text=fix)
 
     # =========================================================================================== CH13 KEY TAKEAWAYS
@@ -540,8 +542,8 @@ def build(words, voice, music=None):
     t1 = cut['outro']
     clip('13-decide', t0, t1, 'c7-pace', [(t0, p7['hesitate'] - 0.4), (t1, p7['burst'] + 1.6)], [key(t0, C_ACT), key(t1, push(C_ACT, 0.95), 'linear')],
          [ring('O1', t0, t1, GOLD, 1.0, True)], [pin('O1', 'READ IT · DECIDE', W(51, 'Read') - 0.1, t1, 'gold')], maxv=0.9)
-    item('caption', S(51), W(51, 'Read') - 0.1, text='PRESSURE ONLY WORKS IF YOU HURRY', tone='white')
-    item('caption', W(51, 'Read'), t1 + 0.2, text='READ IT · AND DECIDE')
+    item('caption', S(51), W(51, 'Read') - 0.1, text='PRESSURE NEEDS YOU TO HURRY', tone='white')
+    item('caption', W(51, 'Read'), t1 + 0.2, text='READ IT · DECIDE')
     clip('13-end', t1, END, 'c11-game', [(t1, DUR['c11-game'] - 0.01), (END, DUR['c11-game'])], [key(t1, C_OUT), key(END, C_OUT)], mk=False)
     item('outro', t1, END, line1='E2A LEARN', line2='MORE THAN A GAME')
 

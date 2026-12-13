@@ -30,7 +30,7 @@ export type LearnItem = Timed &
     /** Common Mistakes verdict (9 Dec, owner review of E2AL-002): a 2-3 word stamp when a mistake or its correct version
      *  starts ("MISTAKE #3", "THE RIGHT WAY"); big at the top for `hold` s, then it settles into the top-right badge
      *  for the rest of the clip. Red = mistake, gold = correct. Reusable in any Learn "wrong, then right" section. */
-    | {type: 'verdict'; kind: 'mistake' | 'correct'; label: string; hold?: number}
+    | {type: 'verdict'; kind: 'mistake' | 'correct'; label: string; hold?: number; /** 2026-12-13 opt-in (E2AL-019 V2, S-PANEL): top (px) of the big stamp, default 118 */ stampTop?: number}
     | {type: 'summary'; heading: string; items: Pt[]}
     | {type: 'outro'; line1: string; line2: string}
     /** labels (2026-12-08 E2AL-003, opt-in): [offense, defense]; default = the E2AL-001 zone labels */
@@ -197,7 +197,7 @@ const Verdict: React.FC<{s: Extract<LearnItem, {type: 'verdict'}>; age: number; 
   return (
     <>
       {bigO > 0.001 && (
-        <div style={{position: 'absolute', left: 0, right: 0, top: 118, display: 'flex', justifyContent: 'center', opacity: bigO,
+        <div style={{position: 'absolute', left: 0, right: 0, top: s.stampTop ?? 118, display: 'flex', justifyContent: 'center', opacity: bigO,
           transform: `translateY(${-leave * 40}px) scale(${(1.1 - 0.1 * inU) * (1 - 0.25 * leave)})`}}>
           <div style={{display: 'flex', alignItems: 'stretch', boxShadow: '0 10px 40px rgba(0,0,0,0.45)',
             clipPath: `inset(0 ${(1 - inU) * 100}% 0 0)`}}>
