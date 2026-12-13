@@ -53,12 +53,13 @@ def panel(c, frac=0.31, k=1.1):
     return {**c, 'dist': r3(d), 'target': tg}
 
 
-CAM_FULL_P = panel(fc_cam((-7.6, 7.6, 3.0, 29.0)))
+CAM_FULL_P = panel(fc_cam((-7.6, 7.6, 1.0, 29.0)), frac=0.36, k=1.15)   # V2 S-PANEL: the deep players stay clear of the panel
+CAM_REC_P = panel(fc_cam((-7.6, 7.6, -0.3, 23.0)), frac=0.42, k=1.12)   # V2 S-PANEL: 02-recover (the action ends at the attacked basket, screen right)
 CAM_BACK_P = panel(CAM_BACK)
 CAM_MID_P = panel(CAM_MID)
 CAM_FRONT_P = panel(CAM_FRONT)
 CAM_ACT = fc_cam((-2.0, 7.6, 11.0, 26.6), pitch=50)
-CAM_ACT_P = panel(CAM_ACT)
+CAM_ACT_P = panel(fc_cam((-2.0, 7.6, 8.0, 28.8), pitch=50), frac=0.34)   # V2 S-PANEL: safety D5 and the inbounder clear of the panel (framing_fc 10/10)
 CAM_ALLOW = fc_cam((-4.4, 7.6, 11.0, 26.6), pitch=50, safe=(0.03, 0.03, 0.17, 0.09))   # both conceded passes + room under the header
 CAM_TRAPZ = fc_cam((2.8, 7.6, 15.8, 21.6), pitch=46, safe=(0.05, 0.05, 0.14, 0.15))
 CAM_CATCHZ = fc_cam((0.0, 6.8, 20.0, 28.9), pitch=48, safe=(0.05, 0.05, 0.14, 0.15))
@@ -210,7 +211,7 @@ def build(words, voice, music=None):
     t0, t1 = t1, r3(S(2) - 0.2)
     clip('01-man', t0, t1, 'switch', [(t0, 0.9), (t1, 1.9)], [key(t0, CAM_FULL_P), key(t1, CAM_FULL_P)],
          std('switch', t0, t1) + links(W(1, 'Here,'), t1), maxv=0.5)
-    item('table', t0 + 2.2, r3(S(2) + 0.1), heading='ZONE PRESSES  ·  RUN AND JUMP', cols=[
+    item('table', t0 + 2.2, t1, heading='ZONE PRESSES  ·  RUN AND JUMP', cols=[
         {'text': '1-2-1-1 · 2-2-1', 'at': r3(W(1, 'one-two-one-one'))}, {'text': 'RUN AND JUMP', 'at': r3(W(1, 'Here,'))}],
         rows=[{'label': 'Each defender guards', 'at': r3(W(1, 'guards')), 'cells': ['An area', 'A man']},
               {'label': 'The trap', 'at': r3(W(1, 'Here,') + 0.4), 'cells': ['Set trap zones', 'Wherever the dribbler cannot see it']},
@@ -222,7 +223,7 @@ def build(words, voice, music=None):
     item('caption', W(2, 'creates'), t1, text='THE TRAP COMES FROM WHERE THE DRIBBLER CANNOT SEE')
     t0, t1 = t1, r3(S(4) - 0.6)
     clip('01-goal', t0, t1, 'trap', [(t0, TS + 0.6), (t1, DUR['trap'])], [key(t0, CAM_ACT_P), key(t1, CAM_ACT_P)], std('trap', t0, t1), maxv=0.6)
-    item('point', t0 + 0.1, t1 + 0.1, heading='The goal', items=[
+    item('point', t0 + 0.1, t1, heading='The goal', items=[
         {'text': 'Not a steal every time', 'at': r3(W(3, 'not'))}, {'text': 'A rushed decision', 'at': r3(W(3, 'rushed'))},
         {'text': 'A lost second', 'at': r3(W(3, 'lost'))}, {'text': 'A defense that never breaks', 'at': r3(W(3, 'defense'))}])
 
@@ -238,11 +239,12 @@ def build(words, voice, music=None):
                (8, 'recover', 'RECOVERY', M['recover']['quick'] - 0.6, M['recover']['settle'], [('X5', 'STOP THE BALL', 'sprints'), ('X3', 'BASKET FIRST', 'finds')])]
     for k, play, name, p0, p1, pins in actions:
         a, b = r3(S(k) - 0.15), r3(S(k + 1) - (0.6 if k == 8 else 0.15))
-        cam = CAM_FULL_P if play == 'recover' else CAM_ACT_P
-        clip(f'02-{play}', a, b, play, [(a, p0), (b, p1)], [key(a, cam), key(b, cam)],
+        cam = CAM_ACT_P
+        cams = [key(a, CAM_FULL_P), key(b, CAM_REC_P)] if play == 'recover' else [key(a, cam), key(b, cam)]   # V2: recover follows the sprint back
+        clip(f'02-{play}', a, b, play, [(a, p0), (b, p1)], cams,
              std(play, a, b) + passes(play, p0, 99, a, b, GOLD) + [ring(pins[0][0], a + 0.3, b, GOLD, 1.0, True)],
-             [pin(p, txt, W(k, w), b, 'gold') for p, txt, w in pins], maxv=0.85)
-    item('point', S(4) + 0.3, r3(S(9) - 0.5), heading='Four actions', items=[
+             [{**pin(p, txt, W(k, w), b, 'gold'), **({'side': -1} if play == 'recover' else {})} for p, txt, w in pins], maxv=0.85)   # V2 S-PANEL: recover pins left of the players (clear of the panel)
+    item('point', S(4) + 0.3, r3(S(9) - 0.6), heading='Four actions', items=[
         {'text': 'Jump switch: exchange men', 'at': r3(W(5, 'jump'))}, {'text': 'Double-team trap: two on the ball', 'at': r3(W(6, 'double-team'))},
         {'text': 'Rotation: up one man each', 'at': r3(W(7, 'rotation:'))}, {'text': 'Recovery: sprint back, find a man', 'at': r3(W(8, 'recovery:'))}])
     item('caption', W(8, 'Not'), r3(S(9) - 0.6), text='NOT EVERY SWITCH ENDS IN A TRAP', tone='white')
@@ -284,7 +286,7 @@ def build(words, voice, music=None):
     t0, t1 = t1, r3(S(15) - 0.2)
     clip('04-feet', t0, t1, 'turn', [(t0, MU['push']), (t1, MU['jump'] - 0.1)], [key(t0, CAM_ACT_P), key(t1, CAM_ACT_P)],
          std('turn', t0, t1) + [ring('X1', t0, t1, GOLD, 1.0)], maxv=0.9)
-    item('point', t0 + 0.1, t1 + 0.1, heading='On the ball · D1', items=[
+    item('point', t0 + 0.1, t1, heading='On the ball · D1', items=[
         {'text': 'No reaching', 'at': r3(W(14, 'reaching.')), 'tone': 'red'}, {'text': 'No gambling', 'at': r3(W(14, 'gambling.')), 'tone': 'red'},
         {'text': 'Move your feet', 'at': r3(W(14, 'Move'))}, {'text': 'Turn him', 'at': r3(W(14, 'turn'))},
         {'text': 'Fast, in one direction', 'at': r3(W(14, 'fast'))}])
@@ -353,7 +355,7 @@ def build(words, voice, music=None):
          [pin('O1', 'DEAD BALL · NEEDS A PASS', W(27, 'must'), t1, 'white')], maxv=0.6)
     t0, t1 = t1, r3(S(29) - 0.6)
     clip('06-when', t0, t1, 'trap', [(t0, TJ - 0.6), (t1, TS + 1.0)], [key(t0, CAM_ACT_P), key(t1, CAM_ACT_P)], std('trap', t0, t1) + [ring('X2', t0, t1, GOLD, 1.0, True)], maxv=0.6)
-    item('point', t0 + 0.1, t1 + 0.1, heading='Trap when', items=[
+    item('point', t0 + 0.1, t1, heading='Trap when', items=[
         {'text': 'The dribbler is turned', 'at': r3(W(28, 'turned,'))}, {'text': 'Near the line', 'at': r3(W(28, 'near'))},
         {'text': 'The help behind is ready', 'at': r3(W(28, 'help'))}, {'text': 'If not: switch', 'at': r3(W(28, 'switch.') - 0.3)}])
 
