@@ -327,7 +327,7 @@ def c8_half():
     p.move('O2', 0.3, [(-4.8, 13.0), (-5.4, 7.2)], 'run')
     p.move('O3', 0.4, [(0.8, 15.0), (1.6, 10.0), (5.2, 6.6)], 'run')
     p.move('O4', 0.5, [(-0.8, 16.2), (-2.2, 9.8)], 'run')
-    p.move('O5', 0.8, [(-2.4, 3.6)], 'jog')
+    p.move('O5', 0.8, [(-2.8, 3.6)], 'jog')                              # V2 SYS-1: post outside the lane (V1 x 2.4: 4.6 s in it)
     c2 = p.pass_('O1', 'O3', b + 0.05, style='chest', mark='wing')
     p.chin('O3', c2 + 0.02, c2 + 0.6)
     face(p, 'O3', 'rim', c2 + 0.3, c2 + 0.9)
@@ -391,7 +391,7 @@ def m4_lost():
     t2 = p.move('O2', t1 + 0.05, [(-3.6, 15.0), (-2.6, 8.2), (-1.4, 4.4)], 'run', tag='backdoor')
     p.mark('backdoor', t1)
     rel2 = r3(t1 + 1.75)
-    c2 = p.lob('O1', 'O2', rel2, arc=4.2, speed=11.5, lead=True, mark='long')
+    c2 = p.lob('O1', 'O2', rel2, arc=3.6, speed=11.5, lead=True, mark='long')   # V2 C-054-1: arc 4.2 -> 3.6
     p.mode('X2', 'man', rel2, man='O2', deny=0, vmax=4.4)                # reacts late: never catches up
     p.lag('X2', t1 - 0.1, rel2 + 3.0, 1.5)                              # never sees the cut
     p.layup('O2', c2)
@@ -427,7 +427,7 @@ def m6_nodeep():
     p.move('O5', 0.3, [(-2.2, 18.0)], 'jog')
     p.move('O5', 1.05, [(-2.0, 11.0), (-1.5, 4.4)], 'run', tag='goes long')
     p.lag('X5', 1.0, 6.4, 1.35)
-    c = ib(p, 'O5', 2.15, lob=dict(arc=4.6, speed=11.5, lead=True, mark='long'), step=(1.6, 25.8))
+    c = ib(p, 'O5', 1.8, lob=dict(arc=4.0, speed=11.5, lead=True, mark='long'), step=(1.6, 25.8))   # V2 C-054-1: arc 4.6 -> 4.0 (SYS-2 full-court cap; rendered apex 3.41 m), release 2.15 -> 1.8 (shorter throw: arc 3.8 at 2.15 flew 17.6 m/s)
     p.ball[-1]['overTrap'] = ['X4']
     p.layup('O5', c)
     p.spot('X5', c + 0.9, (-0.2, 3.9), vmax=5.5)
@@ -523,7 +523,7 @@ def g3(pid, title, help_=True):
         p.move('O5', b, [(-0.6, 9.2)], 'jog')
         p.pb.update({'endsInBackcourt': True})
         return reg(p, end=r3(min(d + 0.6, c + 7.7)))
-    d = drib(p, 'O1', b + 0.02, b + 1.6, [(1.5, 10.6), (1.0, 4.4)], 'run', vavg=2.7)
+    d = drib(p, 'O1', b + 0.02, b + 1.6, [(1.5, 10.6), (1.1, 6.3)], 'run', vavg=2.7)   # V2 SYS-1: drive ends above the lane, layup approach from there (V1 3.31 s in the lane)
     p.move('O4', c + 0.6, [(0.8, 21.4)], 'jog')
     p.layup('O1', d)
     p.pb.update({'mistake': 'no help, no talk'})

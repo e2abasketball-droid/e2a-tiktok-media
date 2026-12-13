@@ -241,7 +241,7 @@ def build(words, voice, music=None):
          [pin('X1', 'NO GAMBLING', gn, gf - 0.1, 'white'), pin('X1', 'CONTROL', W(0, 'total'), t1, 'gold')], maxv=1.0)
     item('intro', 0, gn - 0.25, kicker='E2A LEARN  ·  DEFENSE  ·  PRESS DEFENSE', title=['THE FULL-COURT', 'MAN-TO-MAN PRESS'],
          sub='Controlled pressure. Not a gamble.', code='E2AL-054')
-    item('caption', gn, gf - 0.1, text='NOT A GAMBLE FOR STEALS')
+    item('caption', gn, gf - 0.1, text='NOT GAMBLING FOR STEALS')
     item('caption', gf, t1 + 0.2, text='FIVE MATCHUPS · 28 METRES · TOTAL DISCIPLINE')
 
     # =========================================================================================== CH1 UNDERSTANDING
@@ -330,7 +330,7 @@ def build(words, voice, music=None):
     clip('03-reach', gr - 0.15, t1, 'm3-reach', [(gr - 0.15, m3['foul'] - 1.0), (t1, m3['foul'] + 1.2)], hold(C_ACT, gr - 0.15, t1),
          [ring('X1', gr, t1, RED, 1.05)], [pin('X1', 'FOUL', W(14, 'free') - 0.2, t1, 'red')], maxv=0.9)
     item('caption', S(14), W(14, 'No') - 0.1, text='HANDS ACTIVE, BUT LEGAL')
-    item('caption', W(14, 'No'), gr - 0.1, text='NO HAND ON HIS BODY · FIBA ART. 33 (HAND-CHECKING)')
+    item('caption', W(14, 'No'), gr - 0.1, text='NO HAND-CHECKING')
     item('caption', gr, t1 + 0.1, text='A REACH-IN = FREE THROWS OR A FREE LANE', tone='red')
 
     # =========================================================================================== CH4 TURNING
@@ -368,7 +368,7 @@ def build(words, voice, music=None):
          passes('c5-shift', 4, 9, gev, t1, WHITE) + teth('c5-shift', gev, t1, ['X1', 'X2', 'X3', 'X4']),
          roles('c5-shift', sh['catch'] + 0.9, S(21) + 0.1, gev - 0.05, ['X2', 'X3']) + roles('c5-shift', sh['reverse_c'] + 0.5, gev + 0.6, t1), maxv=1.0)
     item('caption', S(21), gt - 0.1, text='ONE PASS AWAY: DENY')
-    item('caption', gt, gev - 0.1, text='TWO PASSES AWAY: SINK TO THE BALL AND THE MIDDLE')
+    item('caption', gt, gev - 0.1, text='TWO PASSES AWAY: SINK TO THE MIDDLE')
     item('caption', gev, t1 + 0.1, text='EVERY PASS MOVES ALL FOUR DEFENDERS')
     t0, t1 = t1, nxt(23)
     clip('05-deep', t0, t1, 'c5-backdoor', [(t0, 4.6), (t1, 7.4)], hold(C_FULL, t0, t1),
@@ -468,12 +468,12 @@ def build(words, voice, music=None):
     # =========================================================================================== CH9 COMMON MISTAKES
     cut['ch9'] = chcut(9)
     chapter(9, cut['ch9'], 'Incorrect → correct')
-    MI = [(39, 'Give', 'm1-close', M['m1-close']['blowby'] + 0.6, 'PRESSURE WITHOUT CONTAINMENT', ['X1'], 'c3-contain', c3m['burst'] - 0.6, 'GIVE A STEP · STAY IN FRONT', ['X1'], C_ACT),
+    MI = [(39, 'Give', 'm1-close', M['m1-close']['blowby'] + 0.6, 'PRESSURE WITHOUT CONTAINMENT', ['X1'], 'c3-contain', c3m['burst'] - 0.6, 'GIVE A STEP, STAY IN FRONT', ['X1'], C_ACT),
           (40, 'Shade', 'm2-lane', M['m2-lane']['middle'] + 1.6, 'OPENING THE DRIVING LANE', ['X1'], 'c4-turn', tb['try_mid'] + 0.2, 'SHADE THE INSIDE SHOULDER', ['X1'], C_ACT),
           (41, 'Move', 'm3-reach', M['m3-reach']['foul'] + 0.3, 'REACH-IN FOUL FROM BEHIND', ['X1'], 'c3-contain', c3m['slow'], 'MOVE YOUR FEET', ['X1'], C_ACT),
           (42, 'See', 'm4-lost', M['m4-lost']['long'] + 0.4, 'LOSING YOUR MAN · BALL WATCHING', ['X2'], 'c5-backdoor', bd['backdoor'] - 0.2, 'SEE MAN AND BALL', ['X2'], C_BACK),
-          (43, None, 'm5-gamble', M['m5-gamble']['4v3'] + 0.4, 'GAMBLING FOR THE INTERCEPTION · 4 v 3', ['X2'], 'c5-shift', sh['catch'] + 0.6, 'DENY THE LANE · NO BLIND JUMPS', ['X2'], C_BACK),
-          (44, None, 'm6-nodeep', M['m6-nodeep']['long_c'] + 0.3, 'NO DEEP PROTECTION', ['X5'], 'c2-align', 2.2, 'SOMEBODY STAYS BEHIND THE BALL', ['X5'], C_FULL),
+          (43, None, 'm5-gamble', M['m5-gamble']['4v3'] + 0.4, 'GAMBLING FOR THE INTERCEPTION · 4 v 3', ['X2'], 'c5-shift', sh['catch'] + 0.6, 'NO BLIND JUMPS', ['X2'], C_BACK),
+          (44, None, 'm6-nodeep', M['m6-nodeep']['long_c'] + 0.3, 'NO DEEP PROTECTION', ['X5'], 'c2-align', 2.2, 'STAY BEHIND THE BALL', ['X5'], C_FULL),
           (45, 'Talk', 'm7-silent', M['m7-silent']['open_c'] + 0.3, 'SILENCE AFTER A SCREEN', ['X1', 'X3'], 'c6-switch', sw['switch'] - 0.5, 'TALK EARLY · AND LOUD', ['X1', 'X3'], C_CATCH)]
     for i, (k, cw, bad, ev, txt, rb, good, pg, fix, rg, cm) in enumerate(MI):
         a = r3(cut['ch9'] + 2.2) if i == 0 else nxt(k)
@@ -576,6 +576,24 @@ def build(words, voice, music=None):
     item('bug', gn + 0.4, cut['outro'])
     item('progress', gn, cut['outro'], marks=[r3(c) for c in chs[1:]], end=r3(cut['outro']))
 
+    # SYS-7 (13 Dec 2026, owner QA; as E2AL-017 V2): reading time. A caption needs words / 3.3 + 0.6 s; a short one keeps its
+    # 'from' (voice anchor) and is held longer, up to the next caption. Whatever still cannot be read is reported.
+    caps = sorted([o for o in learn if o['type'] == 'caption'], key=lambda o: o['from'])
+    for c, nx in zip(caps, caps[1:] + [None]):
+        need = len((c['text'] + ' ' + c.get('sub', '')).split()) / 3.3 + 0.6
+        if c['to'] - c['from'] < need - 1e-3:
+            c['to'] = r3(min(c['from'] + need, nx['from'] if nx else c['from'] + need))
+            if c['to'] - c['from'] < need - 0.05:
+                print(f"SYS-7 short caption {c['from']:.2f} {c['to'] - c['from']:.2f}s < {need:.2f}s: {c['text']}", file=sys.stderr)
+    pts = sorted([o for o in learn if o['type'] == 'point'], key=lambda o: o['from'])
+    for c, nx in zip(pts, pts[1:] + [None]):
+        need = max(it['at'] + len(it['text'].split()) / 3.3 + 0.6 for it in c['items'])
+        if c['to'] < need - 1e-3:
+            nxc = min([o['from'] + 0.2 for o in learn if o['type'] in ('chapter', 'diagram', 'summary', 'outro') and o['from'] > c['from']] or [need])
+            c['to'] = r3(max(c['to'], min(need, nx['from'] if nx else need, nxc)))
+            if c['to'] < need - 0.05:
+                print(f"SYS-7 short point panel {c['from']:.2f} '{c.get('heading')}': last item {c['to'] - max(i['at'] for i in c['items']):.2f}s", file=sys.stderr)
+
     ep = {'id': 'e2al-054-full-court-man-press', 'title': 'E2A LEARN 054 - The Full-Court Man-to-Man Press', 'fps': 30, 'voice': voice,
           'tail': r3(END - words[-1]['end']), 'autoSfx': False, 'pinV2': True, 'env': 'cinema', 'athleteRenderer': 'v33',
           'words': [{'text': w['text'], 'start': w['start'], 'end': w['end']} for w in words], 'noSubtitles': True,
@@ -597,6 +615,14 @@ if __name__ == '__main__':
     ap.add_argument('--meta')
     a = ap.parse_args()
     props, meta = build(json.load(open(a.words)), a.voice, a.music)
+    # SYS-3 (13 Dec 2026): a caption never covers the ball or the ball carrier (bottom strip -> top, else fail)
+    sys.path.insert(0, os.path.join(T, 'learn', 'tools'))
+    from caption_cover import place_captions  # noqa: E402
+    left = place_captions(props)
+    assert not left, ('SYS-3: captions cover the action at the bottom and at the top: reframe', left)
+    tops = [round(c['from'], 2) for c in props['learn'] if c.get('pos') == 'top']
+    if tops:
+        print('SYS-3 captions moved to the top at', tops, file=sys.stderr)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     json.dump(props, open(a.out, 'w'))
     if a.meta:

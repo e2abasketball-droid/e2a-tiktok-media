@@ -194,7 +194,7 @@
  },
  "e2al54-m4-lost": {
   "title": "E2AL-054 mistake: losing your man (ball watching), backdoor behind him",
-  "duration": 13.107,
+  "duration": 13.1,
   "marks": {
    "start": 0.0,
    "plant": 1.825,
@@ -203,16 +203,16 @@
    "catch": 3.551,
    "backdoor": 6.02,
    "long": 7.77,
-   "long_c": 9.162,
-   "layup": 11.507,
-   "layup_in": 11.907,
-   "gather": 10.909,
-   "end": 13.107
+   "long_c": 8.819,
+   "layup": 11.5,
+   "layup_in": 11.9,
+   "gather": 10.902,
+   "end": 13.1
   }
  },
  "e2al54-m5-gamble": {
   "title": "E2AL-054 mistake: gambling for the interception, four on three",
-  "duration": 12.137,
+  "duration": 12.071,
   "marks": {
    "start": 0.0,
    "plant": 1.825,
@@ -221,24 +221,24 @@
    "catch": 3.551,
    "gamble": 5.372,
    "miss": 5.522,
-   "miss_c": 6.637,
-   "4v3": 7.237,
-   "end": 12.137
+   "miss_c": 6.571,
+   "4v3": 7.171,
+   "end": 12.071
   }
  },
  "e2al54-m6-nodeep": {
   "title": "E2AL-054 mistake: no deep protection, one long pass beats the press",
-  "duration": 7.73,
+  "duration": 7.659,
   "marks": {
    "start": 0.0,
-   "long": 2.15,
-   "long_c": 3.974,
-   "inbound": 2.15,
-   "inbound_c": 3.974,
-   "layup": 6.13,
-   "layup_in": 6.53,
-   "gather": 5.532,
-   "end": 7.73
+   "long": 1.8,
+   "long_c": 2.995,
+   "inbound": 1.8,
+   "inbound_c": 2.995,
+   "layup": 6.059,
+   "layup_in": 6.459,
+   "gather": 5.461,
+   "end": 7.659
   }
  },
  "e2al54-m7-silent": {
@@ -312,7 +312,7 @@
  },
  "e2al54-g3-wrong": {
   "title": "E2AL-054 possession 3 done wrong: nobody helps, nobody talks, layup",
-  "duration": 15.833,
+  "duration": 16.7,
   "marks": {
    "start": 0.0,
    "plant": 1.825,
@@ -320,10 +320,10 @@
    "inbound_c": 3.551,
    "catch": 3.551,
    "cross": 5.471,
-   "layup": 14.233,
-   "layup_in": 14.633,
-   "gather": 13.635,
-   "end": 15.833
+   "layup": 15.1,
+   "layup_in": 15.5,
+   "gather": 14.502,
+   "end": 16.7
   }
  }
 }

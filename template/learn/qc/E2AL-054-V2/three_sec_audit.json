@@ -1,0 +1,55 @@
+{
+ "limit": 3.0,
+ "target": 2.8,
+ "plays": {
+  "e2al54-c2-align": [],
+  "e2al54-c3-contain": [],
+  "e2al54-c4-turn": [],
+  "e2al54-c5-backdoor": [],
+  "e2al54-c5-shift": [],
+  "e2al54-c6-over": [],
+  "e2al54-c6-switch": [],
+  "e2al54-c7-escape": [],
+  "e2al54-c7-trap": [],
+  "e2al54-c8-half": [
+   {
+    "player": "O5",
+    "dwell": 0.52,
+    "from": 2.5191,
+    "to": 3.0388
+   }
+  ],
+  "e2al54-g1-control": [],
+  "e2al54-g2-screen": [],
+  "e2al54-g3-help": [],
+  "e2al54-g3-wrong": [
+   {
+    "player": "O1",
+    "dwell": 2.76,
+    "from": 12.375,
+    "to": 15.135
+   }
+  ],
+  "e2al54-m1-close": [],
+  "e2al54-m2-lane": [],
+  "e2al54-m3-reach": [],
+  "e2al54-m4-lost": [
+   {
+    "player": "O2",
+    "dwell": 2.12,
+    "from": 9.42,
+    "to": 11.535
+   }
+  ],
+  "e2al54-m5-gamble": [],
+  "e2al54-m6-nodeep": [
+   {
+    "player": "O5",
+    "dwell": 1.91,
+    "from": 4.188,
+    "to": 6.094
+   }
+  ],
+  "e2al54-m7-silent": []
+ }
+}
