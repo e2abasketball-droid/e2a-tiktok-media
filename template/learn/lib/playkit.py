@@ -41,7 +41,7 @@ SPOTS = {
     'R_WING_DEEP': (6.0, 8.3), 'L_WING_DEEP': (-6.0, 8.3),
     'R_CORNER': (6.85, 1.25), 'L_CORNER': (-6.85, 1.25),
     'R_SHORT': (4.25, 0.95), 'L_SHORT': (-4.25, 0.95),
-    'HIGH_POST': (0.0, 5.25), 'R_ELBOW': (2.3, 5.6), 'L_ELBOW': (-2.3, 5.6),
+    'HIGH_POST': (0.0, 6.05), 'R_ELBOW': (2.75, 6.0), 'L_ELBOW': (-2.75, 6.0),   # SYS-1 (owner 13 Dec): on/above the FT line, outside the lane (was (0,5.25) / (+-2.3,5.6))
     'R_BLOCK': (2.75, 2.25), 'L_BLOCK': (-2.75, 2.25),
 }
 # a defender standing "in front of" an attacker: 1 m towards the rim
@@ -204,6 +204,19 @@ def flight(style, d):
     return r3(0.25 + d / 11.0)
 
 
+def pass_apex_cap(style, arc=None, full=False):
+    """SYS-2: highest apex allowed for a pass (m)"""
+    if style == 'overhead':
+        return min(arc or 3.4, 4.0 if full else 3.4)
+    return 2.4
+
+
+def pass_t_max(style, z_cap):
+    """SYS-2: longest flight (s) whose ballistic apex (z_chord + g*T^2/8) stays <= z_cap"""
+    z_chord = 2.25 if style == 'overhead' else 1.30
+    return math.sqrt(8 * max(0.05, z_cap - z_chord) / 9.81)
+
+
 REACT = {'X1': 0.12, 'X2': 0.12, 'X3': 0.16, 'X4': 0.16, 'X5': 0.2}
 
 
@@ -288,6 +301,12 @@ class Play:
         pa, pb = self.pos(a, t0), self.pos(b, t0 + (fl or 0.6))
         d = math.hypot(pa[0] - pb[0], pa[1] - pb[1])
         fl = fl or flight(style, d)
+        # SYS-2 (owner 13 Dec, Learn data only, no engine change): V3.3 flies every pass as a pure ballistic arc (height over
+        # the chord = g*T^2/8, ev.arc is ignored), so the flight time sets the apex. Cap it - never lengthen - so the apex
+        # stays <= min(arc, 3.4 m) half court / 4.0 m full court, 2.4 m for chest / bounce. Also caps an explicit fl
+        # (fullcourt lob() / inbound()).
+        z_cap = pass_apex_cap(style, arc, hasattr(self, 'oob'))   # FCPlay = full court
+        fl = min(fl, pass_t_max(style, z_cap))
         t1 = r3(t0 + fl)
         ev = {'type': 'pass', 'from': a, 'to': b, 't0': r3(t0), 't1': t1, 'style': style, 'eyes': eyes}
         if style == 'overhead':
@@ -946,6 +965,14 @@ def clear_lanes(play, clear=0.75, onball=1.7, max_nudge=0.6):
             e['style'] = 'overhead'
             e['arc'] = max(e.get('arc', 0), 3.4)
             e['lobbed'] = True                             # marker: clear_lanes turned it into a lob
+            # SYS-2: the lob keeps a real-gravity apex <= 3.4 m (4.0 full court): shorten the flight, never lengthen it
+            tmax = pass_t_max('overhead', pass_apex_cap('overhead', e['arc'], play.get('court') == 'full'))
+            if e['t1'] - e['t0'] > tmax + 1e-3:
+                nt1 = round(e['t0'] + tmax, 3)
+                for h in play['ball']:
+                    if h['type'] == 'hold' and abs(h['from'] - e['t1']) < 1e-3 and h['player'] == e['to']:
+                        h['from'] = nt1
+                e['t1'] = nt1
     return play
 
 

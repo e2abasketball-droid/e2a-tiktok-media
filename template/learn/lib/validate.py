@@ -10,6 +10,8 @@ Checks (sampled at 50 Hz):
                 by its receiver, nobody passes or shoots without the ball, nothing after a shot
   pass geometry a pass starts within 1.2 m of the passer and ends within 1.3 m of the receiver (catch point = body)
   zone shape    (zone plays; 3-2 and 1-3-1 variants below) X5 stays in the interior (|x| <= 3.1, y <= 4.6) except when it steps up to the high post
+  3 seconds     SYS-1: no attacker > 2.8 s in the restricted area (|x| <= 2.60, y <= 5.95) while the offence controls the ball
+  pass apex     SYS-2: ballistic apex z_chord + g*T^2/8 <= min(arc, 3.4) (4.0 full court), chest/bounce 2.4
   claims        'open' claims: nearest defender >= min metres at the mark
   python3 learn/lib/validate.py tactical/plays/e2al-*.json [--json report.json]
 """
@@ -194,6 +196,50 @@ def check_play(pl):
                 run = 0.0
         ck('2-1-2 zone: the rim is never empty for more than 0.8 s (defender <= 2.8 m)', worst[0] <= 0.8 or pl.get('rimOpenTaught'),
            f'longest gap {worst[0]:.2f} s ending {worst[1]}')
+    # SYS-1 (owner 13 Dec, FIBA OBR art. 26): no attacker more than 3 s in the restricted area while his team controls a
+    # live ball. "inside" = centre within 0.15 m of the lane (|x| <= 2.60, y <= 5.95, half court). The count runs only
+    # while the offence controls the ball (hold by an attacker, pass attacker -> attacker, offensive rebound), it pauses
+    # during the shooter's gather (1.0 s before a shot / layup) and stops at the shot, a steal or a defensive rebound.
+    # FAIL above 2.8 s (margin on the 3.0 s rule).
+    ctrl = []
+    for e in ev:
+        if e['type'] == 'hold' and e['player'] in OFF:
+            ctrl.append((e['from'], e['to']))
+        elif e['type'] == 'pass' and e['from'] in OFF and e['to'] in OFF and not e.get('intercept'):
+            ctrl.append((e['t0'], e['t1']))
+    gather = {}
+    for e in shots:
+        gather.setdefault(e['player'], []).append((e['t0'] - 1.0, e['t0']))
+    inside = lambda p: abs(p[0]) <= 2.60 and p[1] <= 5.95
+    worst3 = (0.0, None)
+    for k in OFF:
+        run, start = 0.0, None
+        for i, t in enumerate(ts):
+            if not inside(P[k][i]):
+                run, start = 0.0, None
+                continue
+            if any(a - 1e-6 <= t <= b + 1e-6 for a, b in ctrl) and not any(a <= t <= b for a, b in gather.get(k, [])):
+                if start is None:
+                    start = t
+                run += 0.02
+                if run > worst3[0]:
+                    worst3 = (run, (k, round(start, 2), round(t, 2)))
+            elif not any(a - 1e-6 <= t <= b + 1e-6 for a, b in ctrl):
+                run, start = 0.0, None     # no team control (shot in the air, defensive possession): count resets
+    ck('three seconds (FIBA art. 26, <= 2.8 s)', worst3[0] <= 2.8,
+       f"max {round(worst3[0], 2)} s {worst3[1] or ''}")
+    # SYS-2 (owner 13 Dec): pass apex as the V3.3 renderer flies it (pure ballistic: z_chord + g*T^2/8, ev.arc ignored):
+    # <= min(arc, 3.4 m) half court / 4.0 m full court for overhead passes, 2.4 m for chest / bounce
+    high = []
+    for e in ev:
+        if e['type'] == 'pass' and e.get('style') != 'handoff':
+            T = e['t1'] - e['t0']
+            ov = e.get('style') == 'overhead'
+            apex = (2.25 if ov else 1.30) + 9.81 * T * T / 8
+            cap = min(e.get('arc') or 3.4, 4.0 if pl.get('court') == 'full' else 3.4) if ov else 2.4
+            if apex > cap + 0.005:
+                high.append((e['from'], e['to'], e['t0'], round(apex, 2), round(cap, 2)))
+    ck('pass apex (V3.3 ballistic) <= cap', not high, str(high[:4]))
     for c in pl.get('claims', []):
         if c.get('type') == 'open':
             t = pl['marks'][c['at']]

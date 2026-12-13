@@ -90,6 +90,22 @@ def passes(k, t_lo=0, t_hi=99, fr=None, to=None):
 
 
 # ---------------------------------------------------------------------------------------------------------- V4 no-flicker
+def read_time(learn, wps=3.3, base=0.6):
+    """SYS-7 (owner 13 Dec): a caption / point stays on screen at least words/3.3 + 0.6 s. The 'from' (voice anchor)
+    never moves: the 'to' is extended, up to the start of the next item of the same type."""
+    for i, it in enumerate(learn):
+        if it['type'] not in ('caption', 'point') or it['to'] <= 0:
+            continue
+        txt = ' '.join([it.get('text', ''), it.get('sub', ''), it.get('heading', '')] + [x.get('text', '') for x in it.get('items', [])])
+        need = len(txt.split()) / wps + base
+        if it['to'] - it['from'] >= need:
+            continue
+        nxt = min([o['from'] for o in learn if o is not it and o['type'] == it['type'] and o['from'] >= it['from']] + [1e9])
+        it['to'] = r3(min(it['from'] + need, nxt))
+        if it['to'] - it['from'] < need - 1e-3:
+            print('SYS-7 WARNING: still short', it['type'], it['from'], txt)
+
+
 def bridge_cuts(shots, learn, eps=0.06):
     """V4 (13 Dec audit E2AL-002-V-FLICKER): an overlay that is the same on both sides of a cut (player markers, zone
     links, the same floor label...) used to fade out at the end of one shot and fade in at the start of the next: 2-3
@@ -236,7 +252,7 @@ def build(words, voice, music=None):
         pins([('X1', 'TOP', ta + 0.2, t1, 'gold'), ('X2', 'TOP', ta + 0.35, t1, 'gold'), ('X3', 'LOW', tb + 0.3, t1, 'gold'),
               ('X4', 'LOW', tb + 0.45, t1, 'gold'), ('X5', 'MIDDLE', tc + 0.2, t1, 'gold')]))
     item('caption', ta, tb - 0.15, text='2 AT THE TOP')   # V4 S-READ: 4 words in 1.8 s
-    item('caption', tb, tc - 0.15, text='2 LOW DEFENDERS', sub='one on each side of the lane')
+    item('caption', tb, tc - 0.15, text='2 LOW DEFENDERS', sub='each side of the lane')   # SYS-7 read time
     item('caption', tc, Ee(2) + 0.1, text='1 IN THE MIDDLE', sub='in front of the rim')
     # objectives (line 3): frozen picture, panel; the paint / rim protection and the coverage shape
     t0 = cut['c1o']
@@ -388,7 +404,7 @@ def build(words, voice, music=None):
         {'text': 'PRESSURE ON THE BALL', 'at': r3(W(16, 'Pressure') - 0.1)}, {'text': 'HELP BEHIND IT', 'at': r3(W(16, 'Help') - 0.1)},
         {'text': 'SOMEONE AT THE RIM · ALWAYS', 'at': r3(W(16, 'Someone') - 0.1)}]) if False else None
     item('caption', W(16, 'Pressure') - 0.1, W(16, 'Help') - 0.1, text='BALL PRESSURE')   # V4 S-READ
-    item('caption', W(16, 'Help'), W(16, 'Someone') - 0.1, text='HELP BEHIND IT')
+    item('caption', W(16, 'Help'), W(16, 'Someone') - 0.1, text='HELP BEHIND')   # SYS-7 read time (next caption anchored to 'Someone')
     item('caption', W(16, 'Someone'), t1 + 0.2, text='SOMEONE AT THE RIM · ALWAYS')
 
     # ================================================================================ CH4 HIGH POST & SHORT CORNER
@@ -430,7 +446,7 @@ def build(words, voice, music=None):
         pins([('O5', 'DANGER', t0 + 0.4, W(20, 'The') - 0.2, 'red'), ('X4', 'MEETS THE CATCH', W(20, 'meets') - 0.2, W(20, 'recovers') - 0.2, 'gold'),
               ('X5', 'RECOVERS TO THE RIM', W(20, 'recovers') - 0.1, t1, 'gold')]))
     # V4 S-READ: held to the end of the shot (was 1.6 s for 9 words); S-CONTRAST: the red sub line in a lighter red (>= 4.5:1 on navy)
-    item('caption', S(20), t1 + 0.1, text='HIGH POST → SHORT CORNER', sub='the most dangerous pass', tone='red', subColor='#FF8A80')
+    item('caption', S(20), t1 + 0.1, text='HIGH POST → SHORT CORNER', sub='the most dangerous pass', tone='red')
     # overload (line 21)
     t0 = cut['c4ov']
     mo = M['overload']
@@ -670,6 +686,7 @@ def build(words, voice, music=None):
     item('progress', W(0, 'You'), cut['outro'], marks=[r3(c) for c in chs[1:8]], end=r3(cut['outro']))
     learn = [x for x in learn if x]
     bridge_cuts(shots, learn)
+    read_time(learn)
 
     ep = {'id': 'e2al-002-2-3-zone-defense', 'title': 'E2A LEARN 002 - The 2-3 Zone Defense', 'fps': 30, 'voice': voice,
           'tail': r3(END - words[-1]['end']), 'autoSfx': False, 'pinV2': True, 'env': 'cinema', 'athleteRenderer': 'v33',

@@ -58,8 +58,9 @@ for (const f of files) {
   for (const id of offIds) close(id, end);
   for (const e of p.ball) {
     if (e.type !== 'pass') continue;
-    let apex = 0, at = e.t0;
-    for (let t = e.t0; t <= e.t1; t += 1 / 120) { const z = sample(p, t).ball.pos[2] ?? 0; if (z > apex) { apex = z; at = t; } }
+    // SYS-2: the V3.3 renderer flies every pass as a pure ballistic arc (ev.arc ignored): apex = z_chord + g*T^2/8
+    // (z_chord: overhead 2.25 m, chest/bounce 1.30 m). play.ts sample() honours ev.arc, so it is NOT what is rendered.
+    const T = e.t1 - e.t0, apex = (e.style === 'overhead' ? 2.25 : 1.30) + 9.81 * T * T / 8, at = e.t0 + T / 2;
     flights.push({play: p.id, event: `pass ${e.from}→${e.to} (${e.style})`, t0: e.t0, t1: e.t1, apex: +apex.toFixed(2), at: +at.toFixed(2)});
     if (apex > APEX) { bad++; console.log(`FAIL [${p.id}] pass ${e.from}→${e.to} ${e.style} apex ${apex.toFixed(2)} m (${e.t0}-${e.t1}, flight ${(e.t1 - e.t0).toFixed(2)} s)`); }
   }

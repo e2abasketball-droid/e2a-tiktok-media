@@ -1,0 +1,6246 @@
+{
+ "rule": "SYS-1 three seconds, |x|<=2.60 y<=5.95, fail > 2.8 s",
+ "generated": "2026-12-13, branch claude/project-thread-gg9yqq (other episodes = d15e600 plays; e2al2 listed both V4 and V3@d15e600)",
+ "plays": [
+  {
+   "file": "e2al-c1-shift.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al-c3-bad.json",
+   "pass": false,
+   "info": "max 7.28 s ('O4', 0.0, 7.26)"
+  },
+  {
+   "file": "e2al-c3-good.json",
+   "pass": false,
+   "info": "max 6.02 s ('O4', 0.0, 6.0)"
+  },
+  {
+   "file": "e2al-c4-r1.json",
+   "pass": true,
+   "info": "max 2.62 s ('O4', 0.0, 2.6)"
+  },
+  {
+   "file": "e2al-c4-r2.json",
+   "pass": false,
+   "info": "max 5.62 s ('O4', 0.0, 5.6)"
+  },
+  {
+   "file": "e2al-c4-r3.json",
+   "pass": false,
+   "info": "max 5.18 s ('O4', 0.0, 5.16)"
+  },
+  {
+   "file": "e2al-c5-bad.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al-c5-drive.json",
+   "pass": false,
+   "info": "max 5.32 s ('O4', 0.0, 5.3)"
+  },
+  {
+   "file": "e2al-c5-good.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al-c5-overload.json",
+   "pass": false,
+   "info": "max 8.22 s ('O4', 0.0, 8.2)"
+  },
+  {
+   "file": "e2al-c5-skip.json",
+   "pass": false,
+   "info": "max 9.5 s ('O4', 0.0, 9.48)"
+  },
+  {
+   "file": "e2al-c6-a-shoot.json",
+   "pass": true,
+   "info": "max 1.74 s ('O4', 0.0, 1.72)"
+  },
+  {
+   "file": "e2al-c6-b-drive.json",
+   "pass": false,
+   "info": "max 4.94 s ('O4', 0.0, 4.92)"
+  },
+  {
+   "file": "e2al-c6-c-highpost.json",
+   "pass": false,
+   "info": "max 4.52 s ('O4', 0.0, 4.5)"
+  },
+  {
+   "file": "e2al-c6-d-short.json",
+   "pass": false,
+   "info": "max 4.64 s ('O4', 0.0, 4.62)"
+  },
+  {
+   "file": "e2al-c6-e-reverse.json",
+   "pass": false,
+   "info": "max 6.32 s ('O4', 0.0, 6.3)"
+  },
+  {
+   "file": "e2al-c6-f-skip.json",
+   "pass": false,
+   "info": "max 5.3 s ('O4', 0.0, 5.28)"
+  },
+  {
+   "file": "e2al-c7-full.json",
+   "pass": false,
+   "info": "max 9.4 s ('O4', 0.0, 9.38)"
+  },
+  {
+   "file": "e2al10-broken.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al10-chase-bad.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al10-contain.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al10-core-left.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al10-core.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al10-early-bad.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al10-keeppress-bad.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al10-nocall-bad.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al10-openmid-bad.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al10-p1.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al10-reach-bad.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al10-reverse.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al10-s1-back.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al10-s2-reverse.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al10-s3-middle.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al10-s4-forward.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al10-s4-trap.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al10-s5-long.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al10-safetyhigh-bad.json",
+   "pass": true,
+   "info": "max 1.62 s ('O5', 9.62, 11.22)"
+  },
+  {
+   "file": "e2al10-slowrev-bad.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al10-wide-bad.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al11-c1-shape.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al11-c10-crowd.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al11-c10-force.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al11-c10-nodeep.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al11-c10-outside.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al11-c10-rush.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al11-c2-align.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al11-c2-behind.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al11-c3-dribble.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al11-c3-flash.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al11-c3-reverse.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al11-c4-behind.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al11-c4-early.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al11-c4-gap.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al11-c5-passive.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al11-c5-reverse.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al11-c6-dribble.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al11-c6-early.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al11-c6-gap.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al11-c6-outlet.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al11-c7-r1.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al11-c7-r2.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al11-c7-r3.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al11-c8-safety.json",
+   "pass": true,
+   "info": "max 1.24 s ('O1', 9.86, 11.08)"
+  },
+  {
+   "file": "e2al11-p1.json",
+   "pass": true,
+   "info": "max 1.24 s ('O2', 13.04, 14.26)"
+  },
+  {
+   "file": "e2al11-p2.json",
+   "pass": true,
+   "info": "max 2.62 s ('O5', 7.52, 10.12)"
+  },
+  {
+   "file": "e2al11-p3.json",
+   "pass": false,
+   "info": "max 5.28 s ('O5', 6.58, 11.84)"
+  },
+  {
+   "file": "e2al12-c10-23.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al12-c10-32.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al12-c4-good.json",
+   "pass": true,
+   "info": "max 1.88 s ('O5', 4.22, 6.08)"
+  },
+  {
+   "file": "e2al12-c4-late.json",
+   "pass": true,
+   "info": "max 1.82 s ('O5', 0.0, 1.8)"
+  },
+  {
+   "file": "e2al12-c4-wild.json",
+   "pass": true,
+   "info": "max 1.82 s ('O5', 0.0, 1.8)"
+  },
+  {
+   "file": "e2al12-c5-base.json",
+   "pass": true,
+   "info": "max 1.04 s ('O5', 1.14, 2.16)"
+  },
+  {
+   "file": "e2al12-c5-collapse.json",
+   "pass": true,
+   "info": "max 2.18 s ('O2', 1.64, 3.8)"
+  },
+  {
+   "file": "e2al12-c6-base.json",
+   "pass": false,
+   "info": "max 6.8 s ('O5', 0.0, 6.78)"
+  },
+  {
+   "file": "e2al12-c6-deny.json",
+   "pass": false,
+   "info": "max 4.64 s ('O5', 0.0, 4.62)"
+  },
+  {
+   "file": "e2al12-c6-drive.json",
+   "pass": false,
+   "info": "max 7.62 s ('O5', 0.0, 7.6)"
+  },
+  {
+   "file": "e2al12-c6-rev.json",
+   "pass": false,
+   "info": "max 6.7 s ('O5', 0.0, 6.68)"
+  },
+  {
+   "file": "e2al12-c6-shot.json",
+   "pass": false,
+   "info": "max 2.9 s ('O5', 0.0, 2.88)"
+  },
+  {
+   "file": "e2al12-c6-step.json",
+   "pass": false,
+   "info": "max 5.1 s ('O5', 0.0, 5.08)"
+  },
+  {
+   "file": "e2al12-c7-bad.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al12-c7-good.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al12-c8-fast.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al12-c8-slow.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al12-c9-nobox.json",
+   "pass": true,
+   "info": "max 1.8 s ('O3', 3.1, 4.88)"
+  },
+  {
+   "file": "e2al12-c9-reb.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al12-g1.json",
+   "pass": false,
+   "info": "max 8.08 s ('O5', 0.0, 8.06)"
+  },
+  {
+   "file": "e2al12-g2.json",
+   "pass": false,
+   "info": "max 3.26 s ('O5', 0.0, 3.24)"
+  },
+  {
+   "file": "e2al12-g3-bad.json",
+   "pass": true,
+   "info": "max 1.04 s ('O5', 1.04, 2.06)"
+  },
+  {
+   "file": "e2al12-g3-good.json",
+   "pass": true,
+   "info": "max 1.04 s ('O5', 1.04, 2.06)"
+  },
+  {
+   "file": "e2al12-m-base.json",
+   "pass": true,
+   "info": "max 0.1 s ('O2', 4.6, 4.68)"
+  },
+  {
+   "file": "e2al12-m-double.json",
+   "pass": false,
+   "info": "max 2.96 s ('O4', 0.0, 2.94)"
+  },
+  {
+   "file": "e2al12-m-hp.json",
+   "pass": true,
+   "info": "max 2.46 s ('O5', 0.0, 2.44)"
+  },
+  {
+   "file": "e2al12-m-over.json",
+   "pass": true,
+   "info": "max 0.56 s ('O5', 1.66, 2.2)"
+  },
+  {
+   "file": "e2al12-m-post.json",
+   "pass": true,
+   "info": "max 0.68 s ('O5', 1.22, 1.88)"
+  },
+  {
+   "file": "e2al12-m-static.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al12-rot.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al13-ctrap.json",
+   "pass": false,
+   "info": "max 3.6 s ('O5', 0.0, 3.58)"
+  },
+  {
+   "file": "e2al13-hpbad.json",
+   "pass": false,
+   "info": "max 3.86 s ('O5', 2.68, 6.52)"
+  },
+  {
+   "file": "e2al13-hpgood.json",
+   "pass": false,
+   "info": "max 3.78 s ('O5', 1.54, 5.3)"
+  },
+  {
+   "file": "e2al13-hpin.json",
+   "pass": false,
+   "info": "max 5.58 s ('O5', 0.96, 6.52)"
+  },
+  {
+   "file": "e2al13-reb.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al13-rebbad.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al13-rot.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al13-skipcgood.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al13-skipclate.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al13-skipw.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al13-static.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al13-trapsoft.json",
+   "pass": false,
+   "info": "max 3.9 s ('O5', 0.0, 3.88)"
+  },
+  {
+   "file": "e2al13-wtrap.json",
+   "pass": true,
+   "info": "max 1.2 s ('O5', 2.74, 3.92)"
+  },
+  {
+   "file": "e2al14-c10-extra.json",
+   "pass": false,
+   "info": "max 6.88 s ('O5', 0.0, 6.86)"
+  },
+  {
+   "file": "e2al14-c10-fly.json",
+   "pass": false,
+   "info": "max 6.7 s ('O5', 0.0, 6.68)"
+  },
+  {
+   "file": "e2al14-c10-short.json",
+   "pass": false,
+   "info": "max 5.14 s ('O5', 0.0, 5.12)"
+  },
+  {
+   "file": "e2al14-c2-shift.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al14-c3-bad.json",
+   "pass": false,
+   "info": "max 7.14 s ('O3', 0.0, 7.12)"
+  },
+  {
+   "file": "e2al14-c3-good.json",
+   "pass": false,
+   "info": "max 6.7 s ('O5', 0.0, 6.68)"
+  },
+  {
+   "file": "e2al14-c4-hp.json",
+   "pass": true,
+   "info": "max 1.96 s ('O5', 0.0, 1.94)"
+  },
+  {
+   "file": "e2al14-c4-wing.json",
+   "pass": false,
+   "info": "max 3.34 s ('O5', 0.0, 3.32)"
+  },
+  {
+   "file": "e2al14-c5-middle.json",
+   "pass": false,
+   "info": "max 5.16 s ('O5', 0.0, 5.14)"
+  },
+  {
+   "file": "e2al14-c5-wing.json",
+   "pass": false,
+   "info": "max 3.46 s ('O5', 0.0, 3.44)"
+  },
+  {
+   "file": "e2al14-c6-dump.json",
+   "pass": false,
+   "info": "max 5.62 s ('O5', 0.0, 5.6)"
+  },
+  {
+   "file": "e2al14-c6-kick.json",
+   "pass": false,
+   "info": "max 8.96 s ('O5', 0.0, 8.94)"
+  },
+  {
+   "file": "e2al14-c6-lay.json",
+   "pass": false,
+   "info": "max 7.32 s ('O5', 0.0, 7.3)"
+  },
+  {
+   "file": "e2al14-c7-pinch.json",
+   "pass": false,
+   "info": "max 3.6 s ('O5', 1.16, 4.74)"
+  },
+  {
+   "file": "e2al14-c7-shoot.json",
+   "pass": true,
+   "info": "max 1.5 s ('O5', 1.16, 2.64)"
+  },
+  {
+   "file": "e2al14-c7-stepup.json",
+   "pass": false,
+   "info": "max 4.24 s ('O5', 1.16, 5.38)"
+  },
+  {
+   "file": "e2al14-c8-reversal.json",
+   "pass": false,
+   "info": "max 4.2 s ('O5', 0.0, 4.18)"
+  },
+  {
+   "file": "e2al14-c8-skip.json",
+   "pass": false,
+   "info": "max 3.34 s ('O5', 0.0, 3.32)"
+  },
+  {
+   "file": "e2al14-c9-cornertrap.json",
+   "pass": false,
+   "info": "max 6.08 s ('O5', 0.0, 6.06)"
+  },
+  {
+   "file": "e2al14-c9-retreat.json",
+   "pass": false,
+   "info": "max 4.24 s ('O5', 0.0, 4.22)"
+  },
+  {
+   "file": "e2al14-c9-wingtrap.json",
+   "pass": false,
+   "info": "max 4.28 s ('O5', 0.0, 4.26)"
+  },
+  {
+   "file": "e2al14-m1-right.json",
+   "pass": false,
+   "info": "max 4.04 s ('O5', 0.0, 4.02)"
+  },
+  {
+   "file": "e2al14-m1-wrong.json",
+   "pass": false,
+   "info": "max 4.32 s ('O5', 0.0, 4.3)"
+  },
+  {
+   "file": "e2al14-m2-wrong.json",
+   "pass": false,
+   "info": "max 4.86 s ('O4', 0.0, 4.84)"
+  },
+  {
+   "file": "e2al14-m3-wrong.json",
+   "pass": false,
+   "info": "max 8.66 s ('O5', 0.0, 8.64)"
+  },
+  {
+   "file": "e2al14-m4-wrong.json",
+   "pass": false,
+   "info": "max 3.68 s ('O5', 0.0, 3.66)"
+  },
+  {
+   "file": "e2al14-m5-wrong.json",
+   "pass": true,
+   "info": "max 1.22 s ('O5', 0.0, 1.2)"
+  },
+  {
+   "file": "e2al15-bd.json",
+   "pass": true,
+   "info": "max 0.1 s ('O2', 2.62, 2.7)"
+  },
+  {
+   "file": "e2al15-blcut.json",
+   "pass": true,
+   "info": "max 2.14 s ('O1', 1.7, 3.82)"
+  },
+  {
+   "file": "e2al15-blearly.json",
+   "pass": false,
+   "info": "max 3.32 s ('O5', 1.44, 4.74)"
+  },
+  {
+   "file": "e2al15-blind.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al15-cut45.json",
+   "pass": true,
+   "info": "max 0.32 s ('O2', 2.34, 2.64)"
+  },
+  {
+   "file": "e2al15-drift.json",
+   "pass": false,
+   "info": "max 3.68 s ('O1', 1.68, 5.34)"
+  },
+  {
+   "file": "e2al15-g1.json",
+   "pass": true,
+   "info": "max 1.92 s ('O5', 8.0, 9.9)"
+  },
+  {
+   "file": "e2al15-g2.json",
+   "pass": true,
+   "info": "max 0.46 s ('O5', 4.28, 4.72)"
+  },
+  {
+   "file": "e2al15-lane.json",
+   "pass": true,
+   "info": "max 2.76 s ('O2', 1.7, 4.44)"
+  },
+  {
+   "file": "e2al15-lcut-bd.json",
+   "pass": false,
+   "info": "max 5.66 s ('O2', 0.0, 5.64)"
+  },
+  {
+   "file": "e2al15-lcut.json",
+   "pass": false,
+   "info": "max 4.94 s ('O2', 0.0, 4.92)"
+  },
+  {
+   "file": "e2al15-penbl.json",
+   "pass": true,
+   "info": "max 0.46 s ('O5', 2.64, 3.08)"
+  },
+  {
+   "file": "e2al15-rel-gng.json",
+   "pass": true,
+   "info": "max 0.54 s ('O1', 2.56, 3.08)"
+  },
+  {
+   "file": "e2al15-rel-occ.json",
+   "pass": true,
+   "info": "max 0.94 s ('O1', 2.64, 3.56)"
+  },
+  {
+   "file": "e2al15-rel-stand.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al15-rel-thru.json",
+   "pass": true,
+   "info": "max 1.12 s ('O1', 2.62, 3.72)"
+  },
+  {
+   "file": "e2al15-sag.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al15-vcut.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al16-ctrl.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al16-driver.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al16-footwork.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al16-help.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al16-influence.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al16-late.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al16-long.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al16-m-angle.json",
+   "pass": true,
+   "info": "max 0.1 s ('O2', 4.04, 4.12)"
+  },
+  {
+   "file": "e2al16-m-nobal.json",
+   "pass": true,
+   "info": "max 0.56 s ('O3', 5.6, 6.14)"
+  },
+  {
+   "file": "e2al16-m-overrun.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al16-m-straight.json",
+   "pass": true,
+   "info": "max 0.82 s ('O2', 4.7, 5.5)"
+  },
+  {
+   "file": "e2al16-m-upright.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al16-nonshooter.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al16-pos.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al16-shooter.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al16-stance.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al16-triple.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al17-al5.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al17-bd.json",
+   "pass": true,
+   "info": "max 0.1 s ('O2', 2.5, 2.58)"
+  },
+  {
+   "file": "e2al17-drv-extra.json",
+   "pass": false,
+   "info": "max 3.14 s ('O1', 1.62, 4.74)"
+  },
+  {
+   "file": "e2al17-drv-force.json",
+   "pass": true,
+   "info": "max 0.34 s ('O1', 1.62, 1.94)"
+  },
+  {
+   "file": "e2al17-drv-kick.json",
+   "pass": true,
+   "info": "max 1.98 s ('O1', 1.62, 3.58)"
+  },
+  {
+   "file": "e2al17-drv-none.json",
+   "pass": true,
+   "info": "max 1.56 s ('O1', 1.62, 3.16)"
+  },
+  {
+   "file": "e2al17-drv-purpose.json",
+   "pass": false,
+   "info": "max 3.24 s ('O1', 1.62, 4.84)"
+  },
+  {
+   "file": "e2al17-fill.json",
+   "pass": true,
+   "info": "max 1.1 s ('O1', 2.5, 3.58)"
+  },
+  {
+   "file": "e2al17-game.json",
+   "pass": false,
+   "info": "max 3.12 s ('O3', 7.6, 10.7)"
+  },
+  {
+   "file": "e2al17-gng.json",
+   "pass": true,
+   "info": "max 1.28 s ('O1', 2.68, 3.94)"
+  },
+  {
+   "file": "e2al17-m-early.json",
+   "pass": false,
+   "info": "max 3.48 s ('O2', 1.34, 4.8)"
+  },
+  {
+   "file": "e2al17-m-ignore.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al17-m-occupied.json",
+   "pass": true,
+   "info": "max 0.64 s ('O1', 2.54, 3.16)"
+  },
+  {
+   "file": "e2al18-basket-bad.json",
+   "pass": true,
+   "info": "max 2.02 s ('O5', 6.42, 8.42)"
+  },
+  {
+   "file": "e2al18-early-bad.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al18-easypass-bad.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al18-long.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al18-norotate-bad.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al18-recover.json",
+   "pass": false,
+   "info": "max 2.84 s ('O5', 8.02, 10.84)"
+  },
+  {
+   "file": "e2al18-rotate.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al18-steal.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al18-switch.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al18-talk-bad.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al18-trap.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al18-turn.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al19-c10-pivot.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al19-c10-retreat.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al19-c11-game.json",
+   "pass": false,
+   "info": "max 10.6 s ('O5', 3.04, 13.62)"
+  },
+  {
+   "file": "e2al19-c11-recover.json",
+   "pass": false,
+   "info": "max 5.34 s ('O5', 4.48, 9.8)"
+  },
+  {
+   "file": "e2al19-c2-align.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al19-c2-long.json",
+   "pass": true,
+   "info": "max 1.2 s ('O5', 3.94, 5.12)"
+  },
+  {
+   "file": "e2al19-c3-backdoor.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al19-c3-vcut.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al19-c4-corner.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al19-c4-inbound.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al19-c5-screen.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al19-c5-switch.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al19-c6-protect.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al19-c7-pace.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al19-c7-retreat.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al19-c8-ahead.json",
+   "pass": true,
+   "info": "max 0.62 s ('O2', 10.06, 10.66)"
+  },
+  {
+   "file": "e2al19-c9-ignore.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al19-c9-jump.json",
+   "pass": false,
+   "info": "max 4.36 s ('O5', 4.26, 8.6)"
+  },
+  {
+   "file": "e2al19-m1-pickup.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al19-m2-sideline.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al19-m4-angle.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al19-m5-force.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al2-c5-bad.json",
+   "pass": true,
+   "info": "max 1.64 s ('O4', 0.0, 1.62)"
+  },
+  {
+   "file": "e2al2-c5-good.json",
+   "pass": true,
+   "info": "max 2.24 s ('O4', 4.28, 6.5)"
+  },
+  {
+   "file": "e2al2-full.json",
+   "pass": true,
+   "info": "max 1.04 s ('O5', 3.08, 4.1)"
+  },
+  {
+   "file": "e2al2-hp.json",
+   "pass": true,
+   "info": "max 1.08 s ('O4', 0.82, 1.88)"
+  },
+  {
+   "file": "e2al2-m-double.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al2-m-hp-good.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al2-m-nobox.json",
+   "pass": true,
+   "info": "max 1.8 s ('O3', 3.6, 5.38)"
+  },
+  {
+   "file": "e2al2-m-static.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al2-overload.json",
+   "pass": true,
+   "info": "max 1.04 s ('O3', 2.26, 3.28)"
+  },
+  {
+   "file": "e2al2-reb.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al2-rot.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al2-sc.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al20-base.json",
+   "pass": true,
+   "info": "max 0.72 s ('O1', 1.92, 2.62)"
+  },
+  {
+   "file": "e2al20-ex1.json",
+   "pass": true,
+   "info": "max 0.72 s ('O1', 1.92, 2.62)"
+  },
+  {
+   "file": "e2al20-ex2.json",
+   "pass": true,
+   "info": "max 0.72 s ('O1', 1.92, 2.62)"
+  },
+  {
+   "file": "e2al20-ex3.json",
+   "pass": true,
+   "info": "max 0.72 s ('O1', 1.92, 2.62)"
+  },
+  {
+   "file": "e2al20-ex4.json",
+   "pass": true,
+   "info": "max 1.68 s ('O3', 5.2, 6.86)"
+  },
+  {
+   "file": "e2al20-ex5.json",
+   "pass": false,
+   "info": "max 3.38 s ('O3', 5.2, 8.56)"
+  },
+  {
+   "file": "e2al20-fake.json",
+   "pass": true,
+   "info": "max 0.72 s ('O1', 1.92, 2.62)"
+  },
+  {
+   "file": "e2al20-m-hold.json",
+   "pass": true,
+   "info": "max 0.72 s ('O1', 1.92, 2.62)"
+  },
+  {
+   "file": "e2al20-m-into.json",
+   "pass": true,
+   "info": "max 0.72 s ('O1', 1.92, 2.62)"
+  },
+  {
+   "file": "e2al20-m-noextra.json",
+   "pass": true,
+   "info": "max 2.02 s ('O3', 5.2, 7.2)"
+  },
+  {
+   "file": "e2al20-m-nohelp.json",
+   "pass": true,
+   "info": "max 0.72 s ('O1', 1.92, 2.62)"
+  },
+  {
+   "file": "e2al20-m-predet.json",
+   "pass": true,
+   "info": "max 0.72 s ('O1', 1.92, 2.62)"
+  },
+  {
+   "file": "e2al21-base.json",
+   "pass": true,
+   "info": "max 2.72 s ('O4', 2.2, 4.9)"
+  },
+  {
+   "file": "e2al21-deep.json",
+   "pass": true,
+   "info": "max 2.72 s ('O4', 2.2, 4.9)"
+  },
+  {
+   "file": "e2al21-finish.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al21-flash.json",
+   "pass": true,
+   "info": "max 1.46 s ('O1', 3.16, 4.6)"
+  },
+  {
+   "file": "e2al21-m-early.json",
+   "pass": true,
+   "info": "max 1.56 s ('O1', 3.16, 4.7)"
+  },
+  {
+   "file": "e2al21-m-force.json",
+   "pass": true,
+   "info": "max 1.36 s ('O4', 2.2, 3.54)"
+  },
+  {
+   "file": "e2al21-m-nohelp.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al21-m-short.json",
+   "pass": true,
+   "info": "max 2.66 s ('O4', 2.2, 4.84)"
+  },
+  {
+   "file": "e2al21-m-telegraph.json",
+   "pass": true,
+   "info": "max 1.12 s ('O4', 2.2, 3.3)"
+  },
+  {
+   "file": "e2al21-m-timing.json",
+   "pass": true,
+   "info": "max 1.56 s ('O1', 3.16, 4.7)"
+  },
+  {
+   "file": "e2al21-pnr.json",
+   "pass": true,
+   "info": "max 2.72 s ('O4', 5.62, 8.32)"
+  },
+  {
+   "file": "e2al21-switch.json",
+   "pass": true,
+   "info": "max 2.34 s ('O1', 3.16, 5.48)"
+  },
+  {
+   "file": "e2al22-back-bad.json",
+   "pass": true,
+   "info": "max 0.04 s ('O2', 3.64, 3.66)"
+  },
+  {
+   "file": "e2al22-back.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al22-blind.json",
+   "pass": false,
+   "info": "max 2.86 s ('O2', 0.0, 2.84)"
+  },
+  {
+   "file": "e2al22-chase.json",
+   "pass": false,
+   "info": "max 2.86 s ('O2', 0.0, 2.84)"
+  },
+  {
+   "file": "e2al22-curl-bad.json",
+   "pass": false,
+   "info": "max 2.88 s ('O2', 0.0, 2.86)"
+  },
+  {
+   "file": "e2al22-curl.json",
+   "pass": false,
+   "info": "max 2.88 s ('O2', 0.0, 2.86)"
+  },
+  {
+   "file": "e2al22-fade.json",
+   "pass": false,
+   "info": "max 2.88 s ('O2', 0.0, 2.86)"
+  },
+  {
+   "file": "e2al22-noswitch.json",
+   "pass": false,
+   "info": "max 5.22 s ('O4', 0.0, 5.2)"
+  },
+  {
+   "file": "e2al22-overhelp.json",
+   "pass": false,
+   "info": "max 2.86 s ('O2', 0.0, 2.84)"
+  },
+  {
+   "file": "e2al22-stagger.json",
+   "pass": false,
+   "info": "max 7.98 s ('O5', 0.8, 8.76)"
+  },
+  {
+   "file": "e2al22-switch.json",
+   "pass": false,
+   "info": "max 7.34 s ('O4', 0.0, 7.32)"
+  },
+  {
+   "file": "e2al22-toplock-bad.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al22-toplock.json",
+   "pass": false,
+   "info": "max 4.38 s ('O2', 3.34, 7.7)"
+  },
+  {
+   "file": "e2al22-under-bad.json",
+   "pass": false,
+   "info": "max 2.86 s ('O2', 0.0, 2.84)"
+  },
+  {
+   "file": "e2al22-under.json",
+   "pass": false,
+   "info": "max 2.86 s ('O2', 0.0, 2.84)"
+  },
+  {
+   "file": "e2al23-base.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al23-cut-drive.json",
+   "pass": true,
+   "info": "max 1.02 s ('O1', 1.84, 2.84)"
+  },
+  {
+   "file": "e2al23-cut.json",
+   "pass": true,
+   "info": "max 1.02 s ('O1', 1.84, 2.84)"
+  },
+  {
+   "file": "e2al23-hipost.json",
+   "pass": false,
+   "info": "max 5.96 s ('O5', 1.66, 7.6)"
+  },
+  {
+   "file": "e2al23-id-man.json",
+   "pass": true,
+   "info": "max 1.02 s ('O1', 1.84, 2.84)"
+  },
+  {
+   "file": "e2al23-id-mu.json",
+   "pass": true,
+   "info": "max 1.02 s ('O1', 1.84, 2.84)"
+  },
+  {
+   "file": "e2al23-id-zone.json",
+   "pass": true,
+   "info": "max 1.02 s ('O1', 1.84, 2.84)"
+  },
+  {
+   "file": "e2al23-m-ignore.json",
+   "pass": true,
+   "info": "max 1.02 s ('O1', 1.84, 2.84)"
+  },
+  {
+   "file": "e2al23-m-purpose.json",
+   "pass": false,
+   "info": "max 4.04 s ('O3', 2.66, 6.68)"
+  },
+  {
+   "file": "e2al23-m-spacing.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al23-m-stand.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al23-m-static.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al23-overload.json",
+   "pass": true,
+   "info": "max 1.0 s ('O3', 2.56, 3.54)"
+  },
+  {
+   "file": "e2al23-screen.json",
+   "pass": false,
+   "info": "max 4.42 s ('O5', 2.2, 6.6)"
+  },
+  {
+   "file": "e2al23-trad.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al24-bscreen.json",
+   "pass": true,
+   "info": "max 2.12 s ('O5', 4.28, 6.38)"
+  },
+  {
+   "file": "e2al24-cut-double.json",
+   "pass": true,
+   "info": "max 2.56 s ('O5', 2.56, 5.1)"
+  },
+  {
+   "file": "e2al24-cut-good.json",
+   "pass": true,
+   "info": "max 2.56 s ('O5', 2.56, 5.1)"
+  },
+  {
+   "file": "e2al24-cut-late.json",
+   "pass": true,
+   "info": "max 1.52 s ('O5', 2.56, 4.06)"
+  },
+  {
+   "file": "e2al24-cut-man.json",
+   "pass": true,
+   "info": "max 2.56 s ('O5', 2.56, 5.1)"
+  },
+  {
+   "file": "e2al24-cut-nocall.json",
+   "pass": true,
+   "info": "max 1.52 s ('O5', 2.56, 4.06)"
+  },
+  {
+   "file": "e2al24-cut-zone.json",
+   "pass": true,
+   "info": "max 2.56 s ('O5', 2.56, 5.1)"
+  },
+  {
+   "file": "e2al24-form.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al24-hp-empty.json",
+   "pass": false,
+   "info": "max 4.16 s ('O5', 2.72, 6.86)"
+  },
+  {
+   "file": "e2al24-hp-good.json",
+   "pass": false,
+   "info": "max 5.06 s ('O5', 2.72, 7.76)"
+  },
+  {
+   "file": "e2al24-reb-good.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al24-reb-nobox.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al24-rev.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al24-rules.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al24-screen-good.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al24-screen-late.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al24-twog.json",
+   "pass": false,
+   "info": "max 7.88 s ('O5', 0.0, 7.86)"
+  },
+  {
+   "file": "e2al24-weak-bad.json",
+   "pass": true,
+   "info": "max 0.48 s ('O3', 3.04, 3.5)"
+  },
+  {
+   "file": "e2al24-weak-good.json",
+   "pass": true,
+   "info": "max 1.04 s ('O3', 3.1, 4.12)"
+  },
+  {
+   "file": "e2al25-back.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al25-basket-bad.json",
+   "pass": true,
+   "info": "max 1.02 s ('O5', 8.42, 9.42)"
+  },
+  {
+   "file": "e2al25-cmp-1211.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al25-cmp-221.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al25-core.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al25-flat-bad.json",
+   "pass": true,
+   "info": "max 1.82 s ('O5', 5.64, 7.44)"
+  },
+  {
+   "file": "e2al25-forward.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al25-long.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al25-middle-bad.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al25-middle.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al25-nosupport-bad.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al25-overcommit-bad.json",
+   "pass": true,
+   "info": "max 1.26 s ('O5', 15.08, 16.32)"
+  },
+  {
+   "file": "e2al25-reverse.json",
+   "pass": false,
+   "info": "max 4.4 s ('O5', 11.56, 15.94)"
+  },
+  {
+   "file": "e2al25-set.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al25-steal.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al26-c10-stay.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al26-c10-step.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al26-c11-3v2.json",
+   "pass": true,
+   "info": "max 0.94 s ('O1', 10.5, 11.42)"
+  },
+  {
+   "file": "e2al26-c11-slow.json",
+   "pass": true,
+   "info": "max 0.98 s ('O5', 6.76, 7.72)"
+  },
+  {
+   "file": "e2al26-c2-shape.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al26-c3-align.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al26-c4-options.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al26-c4-two.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al26-c5-swing.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al26-c6-middle.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al26-c7-diag.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al26-c7-gap.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al26-c8-reverse.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al26-c9-dribble.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al26-c9-early.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al26-c9-trapped.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al26-m2-crowd.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al26-m3-outside.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al26-m4-long.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al26-m5-noscan.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al26-m6-rush.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al26-p1.json",
+   "pass": true,
+   "info": "max 0.96 s ('O2', 14.74, 15.68)"
+  },
+  {
+   "file": "e2al27-bd.json",
+   "pass": true,
+   "info": "max 2.38 s ('O2', 0.0, 2.36)"
+  },
+  {
+   "file": "e2al27-curl.json",
+   "pass": true,
+   "info": "max 2.36 s ('O2', 0.0, 2.34)"
+  },
+  {
+   "file": "e2al27-double.json",
+   "pass": false,
+   "info": "max 3.1 s ('O2', 0.0, 3.08)"
+  },
+  {
+   "file": "e2al27-extra.json",
+   "pass": true,
+   "info": "max 2.4 s ('O2', 0.0, 2.38)"
+  },
+  {
+   "file": "e2al27-fade.json",
+   "pass": true,
+   "info": "max 2.46 s ('O2', 0.0, 2.44)"
+  },
+  {
+   "file": "e2al27-m-angle.json",
+   "pass": true,
+   "info": "max 2.46 s ('O2', 0.0, 2.44)"
+  },
+  {
+   "file": "e2al27-m-early.json",
+   "pass": true,
+   "info": "max 1.3 s ('O2', 0.0, 1.28)"
+  },
+  {
+   "file": "e2al27-m-far.json",
+   "pass": true,
+   "info": "max 2.46 s ('O2', 0.0, 2.44)"
+  },
+  {
+   "file": "e2al27-m-force.json",
+   "pass": true,
+   "info": "max 2.4 s ('O2', 0.0, 2.38)"
+  },
+  {
+   "file": "e2al27-m-orient.json",
+   "pass": true,
+   "info": "max 2.4 s ('O2', 0.0, 2.38)"
+  },
+  {
+   "file": "e2al27-m-predet.json",
+   "pass": true,
+   "info": "max 2.46 s ('O2', 0.0, 2.44)"
+  },
+  {
+   "file": "e2al27-pop.json",
+   "pass": true,
+   "info": "max 2.36 s ('O2', 0.0, 2.34)"
+  },
+  {
+   "file": "e2al27-single.json",
+   "pass": true,
+   "info": "max 2.6 s ('O2', 0.0, 2.58)"
+  },
+  {
+   "file": "e2al27-switch.json",
+   "pass": true,
+   "info": "max 2.4 s ('O2', 0.0, 2.38)"
+  },
+  {
+   "file": "e2al28-behind.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al28-bmove.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al28-dbl-base.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al28-dbl-perim.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al28-deep.json",
+   "pass": true,
+   "info": "max 2.32 s ('O5', 0.0, 2.3)"
+  },
+  {
+   "file": "e2al28-dig.json",
+   "pass": false,
+   "info": "max 4.22 s ('O5', 2.22, 6.42)"
+  },
+  {
+   "file": "e2al28-front.json",
+   "pass": true,
+   "info": "max 1.42 s ('O5', 0.0, 1.4)"
+  },
+  {
+   "file": "e2al28-m-contact.json",
+   "pass": true,
+   "info": "max 0.12 s ('O5', 3.86, 3.96)"
+  },
+  {
+   "file": "e2al28-m-deep.json",
+   "pass": false,
+   "info": "max 3.72 s ('O5', 0.0, 3.7)"
+  },
+  {
+   "file": "e2al28-m-early.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al28-m-front.json",
+   "pass": true,
+   "info": "max 2.66 s ('O5', 0.0, 2.64)"
+  },
+  {
+   "file": "e2al28-m-open3.json",
+   "pass": true,
+   "info": "max 2.18 s ('O5', 2.22, 4.38)"
+  },
+  {
+   "file": "e2al28-m-rot.json",
+   "pass": true,
+   "info": "max 1.1 s ('O4', 3.44, 4.52)"
+  },
+  {
+   "file": "e2al28-steal.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al28-threeq.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al29-area.json",
+   "pass": true,
+   "info": "max 1.58 s ('O5', 3.66, 5.22)"
+  },
+  {
+   "file": "e2al29-areabad.json",
+   "pass": true,
+   "info": "max 1.98 s ('O5', 0.0, 1.96)"
+  },
+  {
+   "file": "e2al29-base131.json",
+   "pass": true,
+   "info": "max 1.28 s ('O5', 0.0, 1.26)"
+  },
+  {
+   "file": "e2al29-crowd.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al29-delay32.json",
+   "pass": false,
+   "info": "max 4.82 s ('O5', 0.0, 4.8)"
+  },
+  {
+   "file": "e2al29-inner23.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al29-inner23b.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al29-late.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al29-moving.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al29-ovl23.json",
+   "pass": false,
+   "info": "max 6.1 s ('O5', 0.0, 6.08)"
+  },
+  {
+   "file": "e2al29-pnr23.json",
+   "pass": true,
+   "info": "max 1.44 s ('O5', 3.14, 4.56)"
+  },
+  {
+   "file": "e2al29-stand.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al29-top32.json",
+   "pass": true,
+   "info": "max 0.78 s ('O5', 0.0, 0.76)"
+  },
+  {
+   "file": "e2al29-wrong.json",
+   "pass": false,
+   "info": "max 5.98 s ('O5', 0.8, 6.76)"
+  },
+  {
+   "file": "e2al3-c2-bad.json",
+   "pass": false,
+   "info": "max 3.44 s ('O5', 2.38, 5.8)"
+  },
+  {
+   "file": "e2al3-c3-early.json",
+   "pass": false,
+   "info": "max 3.1 s ('O5', 2.32, 5.4)"
+  },
+  {
+   "file": "e2al3-c3-late.json",
+   "pass": false,
+   "info": "max 3.1 s ('O5', 2.32, 5.4)"
+  },
+  {
+   "file": "e2al3-c5-drop.json",
+   "pass": false,
+   "info": "max 4.26 s ('O2', 0.0, 4.24)"
+  },
+  {
+   "file": "e2al3-c5-hedge.json",
+   "pass": true,
+   "info": "max 1.54 s ('O2', 0.0, 1.52)"
+  },
+  {
+   "file": "e2al3-c5-slip.json",
+   "pass": true,
+   "info": "max 0.58 s ('O5', 1.52, 2.08)"
+  },
+  {
+   "file": "e2al3-c5-switch.json",
+   "pass": true,
+   "info": "max 2.0 s ('O5', 2.3, 4.28)"
+  },
+  {
+   "file": "e2al3-c6-help.json",
+   "pass": true,
+   "info": "max 2.42 s ('O2', 0.0, 2.4)"
+  },
+  {
+   "file": "e2al3-g1.json",
+   "pass": false,
+   "info": "max 3.14 s ('O2', 1.88, 5.0)"
+  },
+  {
+   "file": "e2al3-g2.json",
+   "pass": true,
+   "info": "max 2.34 s ('O2', 1.92, 4.24)"
+  },
+  {
+   "file": "e2al3-g3.json",
+   "pass": false,
+   "info": "max 2.98 s ('O5', 5.1, 8.06)"
+  },
+  {
+   "file": "e2al3-m-angle.json",
+   "pass": false,
+   "info": "max 4.6 s ('O2', 0.0, 4.58)"
+  },
+  {
+   "file": "e2al3-m-moving.json",
+   "pass": false,
+   "info": "max 3.62 s ('O2', 0.0, 3.6)"
+  },
+  {
+   "file": "e2al3-m-norelocate.json",
+   "pass": false,
+   "info": "max 5.42 s ('O2', 0.0, 5.4)"
+  },
+  {
+   "file": "e2al3-m-predetermine.json",
+   "pass": true,
+   "info": "max 2.42 s ('O2', 0.0, 2.4)"
+  },
+  {
+   "file": "e2al3-m-rollstop.json",
+   "pass": false,
+   "info": "max 4.6 s ('O2', 0.0, 4.58)"
+  },
+  {
+   "file": "e2al3-m-static.json",
+   "pass": false,
+   "info": "max 5.22 s ('O2', 0.0, 5.2)"
+  },
+  {
+   "file": "e2al3-r1.json",
+   "pass": true,
+   "info": "max 2.42 s ('O2', 0.0, 2.4)"
+  },
+  {
+   "file": "e2al3-r2.json",
+   "pass": true,
+   "info": "max 2.42 s ('O2', 0.0, 2.4)"
+  },
+  {
+   "file": "e2al3-r3.json",
+   "pass": true,
+   "info": "max 2.42 s ('O2', 0.0, 2.4)"
+  },
+  {
+   "file": "e2al30-curl1.json",
+   "pass": false,
+   "info": "max 5.18 s ('O4', 0.0, 5.16)"
+  },
+  {
+   "file": "e2al30-curl2.json",
+   "pass": false,
+   "info": "max 6.78 s ('O4', 0.0, 6.76)"
+  },
+  {
+   "file": "e2al30-fade.json",
+   "pass": false,
+   "info": "max 4.1 s ('O4', 0.0, 4.08)"
+  },
+  {
+   "file": "e2al30-m-angle.json",
+   "pass": false,
+   "info": "max 8.2 s ('O4', 0.0, 8.18)"
+  },
+  {
+   "file": "e2al30-m-blind.json",
+   "pass": false,
+   "info": "max 8.1 s ('O4', 0.0, 8.08)"
+  },
+  {
+   "file": "e2al30-m-close.json",
+   "pass": false,
+   "info": "max 8.18 s ('O4', 0.0, 8.16)"
+  },
+  {
+   "file": "e2al30-m-early.json",
+   "pass": false,
+   "info": "max 6.76 s ('O4', 0.0, 6.74)"
+  },
+  {
+   "file": "e2al30-m-force.json",
+   "pass": false,
+   "info": "max 5.62 s ('O4', 0.0, 5.6)"
+  },
+  {
+   "file": "e2al30-m-moving.json",
+   "pass": false,
+   "info": "max 8.36 s ('O4', 0.0, 8.34)"
+  },
+  {
+   "file": "e2al30-mismatch.json",
+   "pass": false,
+   "info": "max 4.7 s ('O4', 0.0, 4.68)"
+  },
+  {
+   "file": "e2al30-pnr.json",
+   "pass": false,
+   "info": "max 5.02 s ('O4', 0.0, 5.0)"
+  },
+  {
+   "file": "e2al30-slip.json",
+   "pass": false,
+   "info": "max 4.18 s ('O4', 0.0, 4.16)"
+  },
+  {
+   "file": "e2al30-straight.json",
+   "pass": false,
+   "info": "max 5.68 s ('O4', 0.0, 5.66)"
+  },
+  {
+   "file": "e2al30-toplock.json",
+   "pass": true,
+   "info": "max 1.42 s ('O4', 0.0, 1.4)"
+  },
+  {
+   "file": "e2al31-baseline.json",
+   "pass": true,
+   "info": "max 2.28 s ('O1', 1.94, 4.2)"
+  },
+  {
+   "file": "e2al31-double.json",
+   "pass": false,
+   "info": "max 3.66 s ('O5', 0.0, 3.64)"
+  },
+  {
+   "file": "e2al31-drive.json",
+   "pass": false,
+   "info": "max 4.88 s ('O5', 0.0, 4.86)"
+  },
+  {
+   "file": "e2al31-entry-bad.json",
+   "pass": true,
+   "info": "max 2.0 s ('O5', 3.6, 5.58)"
+  },
+  {
+   "file": "e2al31-force.json",
+   "pass": true,
+   "info": "max 2.1 s ('O5', 0.0, 2.08)"
+  },
+  {
+   "file": "e2al31-front.json",
+   "pass": false,
+   "info": "max 3.9 s ('O5', 0.0, 3.88)"
+  },
+  {
+   "file": "e2al31-g1.json",
+   "pass": true,
+   "info": "max 0.62 s ('O5', 0.0, 0.6)"
+  },
+  {
+   "file": "e2al31-g2.json",
+   "pass": false,
+   "info": "max 4.38 s ('O5', 3.6, 7.96)"
+  },
+  {
+   "file": "e2al31-g3.json",
+   "pass": false,
+   "info": "max 5.98 s ('O5', 0.0, 5.96)"
+  },
+  {
+   "file": "e2al31-ghost-stay.json",
+   "pass": true,
+   "info": "max 1.9 s ('O1', 2.88, 4.76)"
+  },
+  {
+   "file": "e2al31-ghost.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al31-iso.json",
+   "pass": false,
+   "info": "max 3.06 s ('O5', 0.0, 3.04)"
+  },
+  {
+   "file": "e2al31-kick.json",
+   "pass": false,
+   "info": "max 6.04 s ('O5', 0.0, 6.02)"
+  },
+  {
+   "file": "e2al31-rescreen.json",
+   "pass": true,
+   "info": "max 1.52 s ('O5', 4.02, 5.52)"
+  },
+  {
+   "file": "e2al31-scram-late.json",
+   "pass": false,
+   "info": "max 5.7 s ('O5', 0.0, 5.68)"
+  },
+  {
+   "file": "e2al31-scram.json",
+   "pass": true,
+   "info": "max 2.66 s ('O5', 0.0, 2.64)"
+  },
+  {
+   "file": "e2al31-screenmm.json",
+   "pass": false,
+   "info": "max 5.5 s ('O5', 0.0, 5.48)"
+  },
+  {
+   "file": "e2al31-seal.json",
+   "pass": false,
+   "info": "max 4.38 s ('O5', 3.6, 7.96)"
+  },
+  {
+   "file": "e2al31-slip-bad.json",
+   "pass": true,
+   "info": "max 2.12 s ('O5', 2.6, 4.7)"
+  },
+  {
+   "file": "e2al31-slip.json",
+   "pass": true,
+   "info": "max 0.62 s ('O5', 0.0, 0.6)"
+  },
+  {
+   "file": "e2al31-stand.json",
+   "pass": true,
+   "info": "max 1.62 s ('O5', 0.0, 1.6)"
+  },
+  {
+   "file": "e2al31-switch.json",
+   "pass": true,
+   "info": "max 2.7 s ('O5', 3.58, 6.26)"
+  },
+  {
+   "file": "e2al32-attach.json",
+   "pass": true,
+   "info": "max 1.16 s ('O2', 3.44, 4.58)"
+  },
+  {
+   "file": "e2al32-ballscreen.json",
+   "pass": true,
+   "info": "max 2.74 s ('O5', 4.18, 6.9)"
+  },
+  {
+   "file": "e2al32-baseline.json",
+   "pass": true,
+   "info": "max 1.12 s ('O4', 1.64, 2.74)"
+  },
+  {
+   "file": "e2al32-contest.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al32-crash.json",
+   "pass": true,
+   "info": "max 0.02 s ('O4', 3.3, 3.3)"
+  },
+  {
+   "file": "e2al32-creator.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al32-deny.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al32-drive.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al32-g1.json",
+   "pass": true,
+   "info": "max 1.16 s ('O2', 6.64, 7.78)"
+  },
+  {
+   "file": "e2al32-g2.json",
+   "pass": true,
+   "info": "max 1.0 s ('O5', 0.0, 0.98)"
+  },
+  {
+   "file": "e2al32-g3.json",
+   "pass": false,
+   "info": "max 4.34 s ('O5', 5.5, 9.82)"
+  },
+  {
+   "file": "e2al32-gamble.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al32-offscreen.json",
+   "pass": true,
+   "info": "max 1.0 s ('O5', 0.0, 0.98)"
+  },
+  {
+   "file": "e2al32-overload.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al32-post.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al32-rot.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al32-rothp.json",
+   "pass": false,
+   "info": "max 5.12 s ('O4', 1.5, 6.6)"
+  },
+  {
+   "file": "e2al32-switch.json",
+   "pass": true,
+   "info": "max 1.0 s ('O5', 0.0, 0.98)"
+  },
+  {
+   "file": "e2al33-backdoor.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al33-creator-drive.json",
+   "pass": true,
+   "info": "max 2.24 s ('O1', 1.96, 4.18)"
+  },
+  {
+   "file": "e2al33-creator-elbow.json",
+   "pass": false,
+   "info": "max 3.84 s ('O4', 0.0, 3.82)"
+  },
+  {
+   "file": "e2al33-decoy-base.json",
+   "pass": false,
+   "info": "max 8.46 s ('O4', 0.0, 8.44)"
+  },
+  {
+   "file": "e2al33-decoy-weak.json",
+   "pass": false,
+   "info": "max 8.0 s ('O4', 0.0, 7.98)"
+  },
+  {
+   "file": "e2al33-game1.json",
+   "pass": false,
+   "info": "max 11.72 s ('O4', 0.0, 11.7)"
+  },
+  {
+   "file": "e2al33-game2.json",
+   "pass": false,
+   "info": "max 5.66 s ('O4', 0.0, 5.64)"
+  },
+  {
+   "file": "e2al33-game3.json",
+   "pass": false,
+   "info": "max 6.02 s ('O5', 0.0, 6.0)"
+  },
+  {
+   "file": "e2al33-gaps.json",
+   "pass": false,
+   "info": "max 10.86 s ('O4', 0.0, 10.84)"
+  },
+  {
+   "file": "e2al33-hp-highlow.json",
+   "pass": false,
+   "info": "max 4.36 s ('O4', 0.0, 4.34)"
+  },
+  {
+   "file": "e2al33-hp-kick.json",
+   "pass": false,
+   "info": "max 4.2 s ('O4', 0.0, 4.18)"
+  },
+  {
+   "file": "e2al33-hp-short.json",
+   "pass": false,
+   "info": "max 4.22 s ('O4', 0.0, 4.2)"
+  },
+  {
+   "file": "e2al33-hp-shot.json",
+   "pass": true,
+   "info": "max 1.5 s ('O4', 0.0, 1.48)"
+  },
+  {
+   "file": "e2al33-m-crowd.json",
+   "pass": false,
+   "info": "max 3.06 s ('O4', 0.0, 3.04)"
+  },
+  {
+   "file": "e2al33-m-dribble.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al33-m-force.json",
+   "pass": true,
+   "info": "max 1.56 s ('O4', 0.0, 1.54)"
+  },
+  {
+   "file": "e2al33-m-nohp.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al33-m-rush.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al33-m-stand.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al33-overload-rev.json",
+   "pass": false,
+   "info": "max 3.5 s ('O4', 0.0, 3.48)"
+  },
+  {
+   "file": "e2al33-overload.json",
+   "pass": false,
+   "info": "max 4.36 s ('O4', 0.0, 4.34)"
+  },
+  {
+   "file": "e2al33-recog.json",
+   "pass": false,
+   "info": "max 11.64 s ('O4', 0.0, 11.62)"
+  },
+  {
+   "file": "e2al33-relocate.json",
+   "pass": true,
+   "info": "max 2.22 s ('O1', 1.86, 4.06)"
+  },
+  {
+   "file": "e2al33-scr-chaser.json",
+   "pass": true,
+   "info": "max 0.68 s ('O4', 3.58, 4.24)"
+  },
+  {
+   "file": "e2al33-scr-help.json",
+   "pass": false,
+   "info": "max 5.22 s ('O4', 0.0, 5.2)"
+  },
+  {
+   "file": "e2al33-scr-stay.json",
+   "pass": false,
+   "info": "max 4.4 s ('O4', 0.0, 4.38)"
+  },
+  {
+   "file": "e2al33-scr-swap.json",
+   "pass": false,
+   "info": "max 3.98 s ('O4', 0.0, 3.96)"
+  },
+  {
+   "file": "e2al33-stagger.json",
+   "pass": true,
+   "info": "max 0.58 s ('O5', 0.0, 0.56)"
+  },
+  {
+   "file": "e2al34-acl.json",
+   "pass": true,
+   "info": "max 1.36 s ('O5', 5.34, 6.68)"
+  },
+  {
+   "file": "e2al34-crowd.json",
+   "pass": false,
+   "info": "max 4.06 s ('O4', 3.4, 7.44)"
+  },
+  {
+   "file": "e2al34-dho.json",
+   "pass": true,
+   "info": "max 0.9 s ('O2', 7.42, 8.3)"
+  },
+  {
+   "file": "e2al34-dk.json",
+   "pass": true,
+   "info": "max 2.2 s ('O5', 5.22, 7.4)"
+  },
+  {
+   "file": "e2al34-full.json",
+   "pass": true,
+   "info": "max 1.2 s ('O5', 3.64, 4.82)"
+  },
+  {
+   "file": "e2al34-g1.json",
+   "pass": true,
+   "info": "max 1.88 s ('O5', 1.24, 3.1)"
+  },
+  {
+   "file": "e2al34-g2.json",
+   "pass": true,
+   "info": "max 1.88 s ('O5', 1.24, 3.1)"
+  },
+  {
+   "file": "e2al34-g3.json",
+   "pass": false,
+   "info": "max 3.34 s ('O5', 8.0, 11.32)"
+  },
+  {
+   "file": "e2al34-hedge.json",
+   "pass": true,
+   "info": "max 0.72 s ('O5', 0.0, 0.7)"
+  },
+  {
+   "file": "e2al34-level.json",
+   "pass": true,
+   "info": "max 0.72 s ('O5', 0.0, 0.7)"
+  },
+  {
+   "file": "e2al34-low.json",
+   "pass": true,
+   "info": "max 1.52 s ('O5', 4.2, 5.7)"
+  },
+  {
+   "file": "e2al34-m1.json",
+   "pass": true,
+   "info": "max 0.84 s ('O5', 3.62, 4.44)"
+  },
+  {
+   "file": "e2al34-m2.json",
+   "pass": true,
+   "info": "max 0.72 s ('O5', 0.0, 0.7)"
+  },
+  {
+   "file": "e2al34-m3.json",
+   "pass": true,
+   "info": "max 0.72 s ('O5', 0.0, 0.7)"
+  },
+  {
+   "file": "e2al34-m4.json",
+   "pass": true,
+   "info": "max 0.72 s ('O5', 0.0, 0.7)"
+  },
+  {
+   "file": "e2al34-m5.json",
+   "pass": true,
+   "info": "max 0.72 s ('O5', 0.0, 0.7)"
+  },
+  {
+   "file": "e2al34-m6.json",
+   "pass": true,
+   "info": "max 0.72 s ('O5', 0.0, 0.7)"
+  },
+  {
+   "file": "e2al34-over.json",
+   "pass": true,
+   "info": "max 0.72 s ('O5', 0.0, 0.7)"
+  },
+  {
+   "file": "e2al34-pop.json",
+   "pass": true,
+   "info": "max 0.72 s ('O5', 0.0, 0.7)"
+  },
+  {
+   "file": "e2al34-r1.json",
+   "pass": true,
+   "info": "max 0.72 s ('O5', 0.0, 0.7)"
+  },
+  {
+   "file": "e2al34-r2.json",
+   "pass": true,
+   "info": "max 0.72 s ('O5', 0.0, 0.7)"
+  },
+  {
+   "file": "e2al34-r3.json",
+   "pass": true,
+   "info": "max 0.72 s ('O5', 0.0, 0.7)"
+  },
+  {
+   "file": "e2al34-r4.json",
+   "pass": true,
+   "info": "max 0.72 s ('O5', 0.0, 0.7)"
+  },
+  {
+   "file": "e2al34-reloc.json",
+   "pass": true,
+   "info": "max 1.36 s ('O4', 4.9, 6.24)"
+  },
+  {
+   "file": "e2al35-align.json",
+   "pass": false,
+   "info": "max 6.22 s ('O5', 0.0, 6.2)"
+  },
+  {
+   "file": "e2al35-behind.json",
+   "pass": false,
+   "info": "max 4.86 s ('O5', 0.0, 4.84)"
+  },
+  {
+   "file": "e2al35-ctrap.json",
+   "pass": false,
+   "info": "max 8.0 s ('O5', 0.0, 7.98)"
+  },
+  {
+   "file": "e2al35-ctrapbad.json",
+   "pass": false,
+   "info": "max 8.46 s ('O5', 0.0, 8.44)"
+  },
+  {
+   "file": "e2al35-escape.json",
+   "pass": false,
+   "info": "max 9.32 s ('O5', 0.0, 9.3)"
+  },
+  {
+   "file": "e2al35-gamble.json",
+   "pass": false,
+   "info": "max 4.96 s ('O5', 0.0, 4.94)"
+  },
+  {
+   "file": "e2al35-m_angle.json",
+   "pass": false,
+   "info": "max 9.4 s ('O5', 0.0, 9.38)"
+  },
+  {
+   "file": "e2al35-m_basket.json",
+   "pass": false,
+   "info": "max 10.6 s ('O5', 0.0, 10.58)"
+  },
+  {
+   "file": "e2al35-m_highpost.json",
+   "pass": false,
+   "info": "max 4.9 s ('O5', 0.0, 4.88)"
+  },
+  {
+   "file": "e2al35-m_shooter.json",
+   "pass": false,
+   "info": "max 7.86 s ('O5', 0.0, 7.84)"
+  },
+  {
+   "file": "e2al35-m_split.json",
+   "pass": false,
+   "info": "max 8.02 s ('O5', 0.0, 8.0)"
+  },
+  {
+   "file": "e2al35-m_support.json",
+   "pass": false,
+   "info": "max 6.48 s ('O5', 0.0, 6.46)"
+  },
+  {
+   "file": "e2al35-strap.json",
+   "pass": false,
+   "info": "max 4.86 s ('O5', 0.0, 4.84)"
+  },
+  {
+   "file": "e2al36-c1-corner.json",
+   "pass": false,
+   "info": "max 4.74 s ('O4', 0.0, 4.72)"
+  },
+  {
+   "file": "e2al36-c1-half.json",
+   "pass": false,
+   "info": "max 6.04 s ('O4', 0.0, 6.02)"
+  },
+  {
+   "file": "e2al36-c1-pnr.json",
+   "pass": false,
+   "info": "max 4.76 s ('O5', 0.0, 4.74)"
+  },
+  {
+   "file": "e2al36-c1-wing.json",
+   "pass": false,
+   "info": "max 4.2 s ('O4', 0.0, 4.18)"
+  },
+  {
+   "file": "e2al36-c2-read.json",
+   "pass": false,
+   "info": "max 6.56 s ('O4', 0.0, 6.54)"
+  },
+  {
+   "file": "e2al36-c3-retreat.json",
+   "pass": false,
+   "info": "max 3.08 s ('O5', 0.0, 3.06)"
+  },
+  {
+   "file": "e2al36-c4-pivot.json",
+   "pass": false,
+   "info": "max 2.98 s ('O5', 0.0, 2.96)"
+  },
+  {
+   "file": "e2al36-c5-static.json",
+   "pass": false,
+   "info": "max 6.64 s ('O4', 0.0, 6.62)"
+  },
+  {
+   "file": "e2al36-c5-triangle.json",
+   "pass": false,
+   "info": "max 2.88 s ('O5', 0.0, 2.86)"
+  },
+  {
+   "file": "e2al36-c6-beyond.json",
+   "pass": false,
+   "info": "max 2.88 s ('O5', 0.0, 2.86)"
+  },
+  {
+   "file": "e2al36-c6-cross.json",
+   "pass": false,
+   "info": "max 4.34 s ('O4', 0.0, 4.32)"
+  },
+  {
+   "file": "e2al36-c6-middle.json",
+   "pass": true,
+   "info": "max 2.18 s ('O5', 0.0, 2.16)"
+  },
+  {
+   "file": "e2al36-c6-safety.json",
+   "pass": false,
+   "info": "max 2.88 s ('O5', 0.0, 2.86)"
+  },
+  {
+   "file": "e2al36-c7-attack.json",
+   "pass": false,
+   "info": "max 3.1 s ('O4', 6.9, 9.98)"
+  },
+  {
+   "file": "e2al36-c7-reset.json",
+   "pass": true,
+   "info": "max 2.78 s ('O5', 0.0, 2.76)"
+  },
+  {
+   "file": "e2al36-c8-reverse.json",
+   "pass": true,
+   "info": "max 1.8 s ('O4', 0.0, 1.78)"
+  },
+  {
+   "file": "e2al36-c8-short.json",
+   "pass": true,
+   "info": "max 1.8 s ('O4', 0.0, 1.78)"
+  },
+  {
+   "file": "e2al36-g1-avoid.json",
+   "pass": false,
+   "info": "max 7.76 s ('O5', 0.0, 7.74)"
+  },
+  {
+   "file": "e2al36-g2-sideline.json",
+   "pass": false,
+   "info": "max 2.88 s ('O5', 0.0, 2.86)"
+  },
+  {
+   "file": "e2al36-g3-corner.json",
+   "pass": true,
+   "info": "max 2.42 s ('O5', 0.0, 2.4)"
+  },
+  {
+   "file": "e2al36-m1-corner.json",
+   "pass": false,
+   "info": "max 5.38 s ('O4', 0.0, 5.36)"
+  },
+  {
+   "file": "e2al36-m2-early.json",
+   "pass": false,
+   "info": "max 5.42 s ('O4', 0.0, 5.4)"
+  },
+  {
+   "file": "e2al36-m3-jump.json",
+   "pass": false,
+   "info": "max 4.34 s ('O4', 0.0, 4.32)"
+  },
+  {
+   "file": "e2al36-m5-outlet.json",
+   "pass": false,
+   "info": "max 6.24 s ('O5', 0.0, 6.22)"
+  },
+  {
+   "file": "e2al36-m7-center.json",
+   "pass": false,
+   "info": "max 5.18 s ('O4', 0.0, 5.16)"
+  },
+  {
+   "file": "e2al36-m8-rush.json",
+   "pass": true,
+   "info": "max 2.78 s ('O5', 0.0, 2.76)"
+  },
+  {
+   "file": "e2al37-anticip.json",
+   "pass": false,
+   "info": "max 3.96 s ('O2', 0.0, 3.94)"
+  },
+  {
+   "file": "e2al37-decoy.json",
+   "pass": false,
+   "info": "max 3.74 s ('O2', 2.58, 6.3)"
+  },
+  {
+   "file": "e2al37-game3.json",
+   "pass": false,
+   "info": "max 4.88 s ('O2', 0.0, 4.86)"
+  },
+  {
+   "file": "e2al37-help.json",
+   "pass": false,
+   "info": "max 3.78 s ('O2', 0.0, 3.76)"
+  },
+  {
+   "file": "e2al37-horns.json",
+   "pass": false,
+   "info": "max 6.96 s ('O2', 0.0, 6.94)"
+  },
+  {
+   "file": "e2al37-kick.json",
+   "pass": false,
+   "info": "max 3.78 s ('O2', 0.0, 3.76)"
+  },
+  {
+   "file": "e2al37-m-crowd.json",
+   "pass": false,
+   "info": "max 3.78 s ('O2', 0.0, 3.76)"
+  },
+  {
+   "file": "e2al37-m-early.json",
+   "pass": false,
+   "info": "max 3.38 s ('O2', 0.0, 3.36)"
+  },
+  {
+   "file": "e2al37-m-force.json",
+   "pass": false,
+   "info": "max 3.78 s ('O2', 0.0, 3.76)"
+  },
+  {
+   "file": "e2al37-m-late.json",
+   "pass": false,
+   "info": "max 3.78 s ('O2', 0.0, 3.76)"
+  },
+  {
+   "file": "e2al37-m-moving.json",
+   "pass": false,
+   "info": "max 3.78 s ('O2', 0.0, 3.76)"
+  },
+  {
+   "file": "e2al37-m-speed.json",
+   "pass": false,
+   "info": "max 3.78 s ('O2', 0.0, 3.76)"
+  },
+  {
+   "file": "e2al37-m-wide.json",
+   "pass": false,
+   "info": "max 3.78 s ('O2', 0.0, 3.76)"
+  },
+  {
+   "file": "e2al37-pnr.json",
+   "pass": false,
+   "info": "max 3.78 s ('O2', 0.0, 3.76)"
+  },
+  {
+   "file": "e2al37-switch.json",
+   "pass": false,
+   "info": "max 3.78 s ('O2', 0.0, 3.76)"
+  },
+  {
+   "file": "e2al37-trail.json",
+   "pass": false,
+   "info": "max 3.78 s ('O2', 0.0, 3.76)"
+  },
+  {
+   "file": "e2al38-c1-balance.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al38-c1-crash.json",
+   "pass": true,
+   "info": "max 0.84 s ('O2', 3.76, 4.58)"
+  },
+  {
+   "file": "e2al38-c2-dreb.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al38-c2-long.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al38-c2-made.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al38-c4-commit.json",
+   "pass": true,
+   "info": "max 0.28 s ('O2', 4.5, 4.76)"
+  },
+  {
+   "file": "e2al38-c4-hold.json",
+   "pass": true,
+   "info": "max 0.28 s ('O2', 5.9, 6.16)"
+  },
+  {
+   "file": "e2al38-c4-keep.json",
+   "pass": true,
+   "info": "max 1.56 s ('O1', 3.58, 5.12)"
+  },
+  {
+   "file": "e2al38-c5-tandem.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al38-c6-own.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al38-c8-cross.json",
+   "pass": false,
+   "info": "max 3.8 s ('O5', 3.44, 7.22)"
+  },
+  {
+   "file": "e2al38-c9-drag.json",
+   "pass": false,
+   "info": "max 2.82 s ('O5', 5.5, 8.3)"
+  },
+  {
+   "file": "e2al38-m-chase.json",
+   "pass": true,
+   "info": "max 0.7 s ('O2', 4.62, 5.3)"
+  },
+  {
+   "file": "e2al38-m-closeout.json",
+   "pass": false,
+   "info": "max 10.7 s ('O5', 3.48, 14.16)"
+  },
+  {
+   "file": "e2al38-m-complain.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al38-m-norim.json",
+   "pass": true,
+   "info": "max 0.74 s ('O5', 4.48, 5.2)"
+  },
+  {
+   "file": "e2al38-m-trailer.json",
+   "pass": false,
+   "info": "max 4.78 s ('O5', 3.48, 8.24)"
+  },
+  {
+   "file": "e2al38-m-watch.json",
+   "pass": true,
+   "info": "max 1.9 s ('O5', 4.86, 6.74)"
+  },
+  {
+   "file": "e2al38-p1.json",
+   "pass": false,
+   "info": "max 4.78 s ('O5', 4.84, 9.6)"
+  },
+  {
+   "file": "e2al38-p2.json",
+   "pass": true,
+   "info": "max 0.66 s ('O3', 4.88, 5.52)"
+  },
+  {
+   "file": "e2al38-p3.json",
+   "pass": false,
+   "info": "max 11.24 s ('O5', 3.48, 14.7)"
+  },
+  {
+   "file": "e2al39-cong.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al39-corner.json",
+   "pass": true,
+   "info": "max 2.22 s ('O3', 0.0, 2.2)"
+  },
+  {
+   "file": "e2al39-dead.json",
+   "pass": false,
+   "info": "max 3.62 s ('O3', 0.0, 3.6)"
+  },
+  {
+   "file": "e2al39-drive.json",
+   "pass": false,
+   "info": "max 6.08 s ('O3', 0.0, 6.06)"
+  },
+  {
+   "file": "e2al39-dyn.json",
+   "pass": false,
+   "info": "max 3.64 s ('O3', 2.42, 6.04)"
+  },
+  {
+   "file": "e2al39-force.json",
+   "pass": true,
+   "info": "max 1.22 s ('O3', 0.0, 1.2)"
+  },
+  {
+   "file": "e2al39-hilo.json",
+   "pass": false,
+   "info": "max 4.2 s ('O3', 0.0, 4.18)"
+  },
+  {
+   "file": "e2al39-lane.json",
+   "pass": false,
+   "info": "max 3.42 s ('O5', 0.0, 3.4)"
+  },
+  {
+   "file": "e2al39-norev.json",
+   "pass": false,
+   "info": "max 4.6 s ('O3', 0.0, 4.58)"
+  },
+  {
+   "file": "e2al39-nothreat.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al39-o131.json",
+   "pass": false,
+   "info": "max 5.44 s ('O3', 0.0, 5.42)"
+  },
+  {
+   "file": "e2al39-o32.json",
+   "pass": false,
+   "info": "max 6.46 s ('O3', 0.0, 6.44)"
+  },
+  {
+   "file": "e2al39-p1.json",
+   "pass": false,
+   "info": "max 7.98 s ('O3', 0.0, 7.96)"
+  },
+  {
+   "file": "e2al39-pen.json",
+   "pass": true,
+   "info": "max 1.92 s ('O3', 0.0, 1.9)"
+  },
+  {
+   "file": "e2al39-rev.json",
+   "pass": false,
+   "info": "max 3.9 s ('O3', 0.0, 3.88)"
+  },
+  {
+   "file": "e2al39-static.json",
+   "pass": false,
+   "info": "max 4.02 s ('O3', 0.0, 4.0)"
+  },
+  {
+   "file": "e2al39-tight.json",
+   "pass": false,
+   "info": "max 5.26 s ('O3', 0.0, 5.24)"
+  },
+  {
+   "file": "e2al39-trap.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al4-blitz-good.json",
+   "pass": true,
+   "info": "max 0.72 s ('O5', 0.0, 0.7)"
+  },
+  {
+   "file": "e2al4-blitz-short.json",
+   "pass": true,
+   "info": "max 0.72 s ('O5', 0.0, 0.7)"
+  },
+  {
+   "file": "e2al4-blitz-split.json",
+   "pass": true,
+   "info": "max 1.8 s ('O1', 4.32, 6.1)"
+  },
+  {
+   "file": "e2al4-drop-good.json",
+   "pass": false,
+   "info": "max 3.04 s ('O5', 3.7, 6.72)"
+  },
+  {
+   "file": "e2al4-drop-pop.json",
+   "pass": true,
+   "info": "max 0.72 s ('O5', 0.0, 0.7)"
+  },
+  {
+   "file": "e2al4-drop-pullup.json",
+   "pass": true,
+   "info": "max 0.72 s ('O5', 0.0, 0.7)"
+  },
+  {
+   "file": "e2al4-drop-under.json",
+   "pass": true,
+   "info": "max 2.68 s ('O5', 3.7, 6.36)"
+  },
+  {
+   "file": "e2al4-hedge-good.json",
+   "pass": false,
+   "info": "max 3.0 s ('O5', 3.62, 6.6)"
+  },
+  {
+   "file": "e2al4-hedge-late.json",
+   "pass": true,
+   "info": "max 1.16 s ('O5', 3.62, 4.76)"
+  },
+  {
+   "file": "e2al4-hedge-notag.json",
+   "pass": true,
+   "info": "max 1.16 s ('O5', 3.62, 4.76)"
+  },
+  {
+   "file": "e2al4-hedge-over.json",
+   "pass": true,
+   "info": "max 1.58 s ('O1', 3.5, 5.06)"
+  },
+  {
+   "file": "e2al4-ice-bad.json",
+   "pass": true,
+   "info": "max 1.84 s ('O1', 3.52, 5.34)"
+  },
+  {
+   "file": "e2al4-ice-good.json",
+   "pass": true,
+   "info": "max 2.7 s ('O5', 3.9, 6.58)"
+  },
+  {
+   "file": "e2al4-ice-pop.json",
+   "pass": true,
+   "info": "max 0.88 s ('O5', 0.0, 0.86)"
+  },
+  {
+   "file": "e2al4-level-good.json",
+   "pass": false,
+   "info": "max 3.16 s ('O5', 3.62, 6.76)"
+  },
+  {
+   "file": "e2al4-level-late.json",
+   "pass": true,
+   "info": "max 0.72 s ('O5', 0.0, 0.7)"
+  },
+  {
+   "file": "e2al4-mixed.json",
+   "pass": true,
+   "info": "max 2.5 s ('O5', 3.5, 5.98)"
+  },
+  {
+   "file": "e2al4-nocall.json",
+   "pass": true,
+   "info": "max 2.54 s ('O5', 3.64, 6.16)"
+  },
+  {
+   "file": "e2al4-scram.json",
+   "pass": false,
+   "info": "max 4.6 s ('O5', 0.0, 4.58)"
+  },
+  {
+   "file": "e2al4-switch-bad.json",
+   "pass": true,
+   "info": "max 2.18 s ('O5', 4.12, 6.28)"
+  },
+  {
+   "file": "e2al4-switch-good.json",
+   "pass": true,
+   "info": "max 2.7 s ('O5', 3.58, 6.26)"
+  },
+  {
+   "file": "e2al40-bscreen.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al40-creator.json",
+   "pass": true,
+   "info": "max 1.98 s ('O3', 3.94, 5.9)"
+  },
+  {
+   "file": "e2al40-deny.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al40-dho.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al40-g1.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al40-g2.json",
+   "pass": false,
+   "info": "max 8.0 s ('O5', 0.0, 7.98)"
+  },
+  {
+   "file": "e2al40-g3.json",
+   "pass": false,
+   "info": "max 6.86 s ('O5', 2.44, 9.28)"
+  },
+  {
+   "file": "e2al40-hp.json",
+   "pass": false,
+   "info": "max 3.86 s ('O5', 2.44, 6.28)"
+  },
+  {
+   "file": "e2al40-inv.json",
+   "pass": true,
+   "info": "max 0.96 s ('O5', 4.52, 5.46)"
+  },
+  {
+   "file": "e2al40-m-balance.json",
+   "pass": true,
+   "info": "max 2.08 s ('O5', 4.1, 6.16)"
+  },
+  {
+   "file": "e2al40-m-comm.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al40-m-gamble.json",
+   "pass": true,
+   "info": "max 0.26 s ('O2', 2.74, 2.98)"
+  },
+  {
+   "file": "e2al40-m-help.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al40-m-post.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al40-m-screen.json",
+   "pass": true,
+   "info": "max 0.9 s ('O5', 0.0, 0.88)"
+  },
+  {
+   "file": "e2al40-m-weak.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al40-offscreen.json",
+   "pass": true,
+   "info": "max 0.9 s ('O5', 0.0, 0.88)"
+  },
+  {
+   "file": "e2al40-offswitch.json",
+   "pass": false,
+   "info": "max 9.6 s ('O5', 0.0, 9.58)"
+  },
+  {
+   "file": "e2al40-oreb.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al40-overhelp.json",
+   "pass": true,
+   "info": "max 1.18 s ('O5', 5.46, 6.62)"
+  },
+  {
+   "file": "e2al40-overload.json",
+   "pass": true,
+   "info": "max 1.7 s ('O5', 3.8, 5.48)"
+  },
+  {
+   "file": "e2al40-reb.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al40-rot.json",
+   "pass": false,
+   "info": "max 6.76 s ('O5', 6.42, 13.16)"
+  },
+  {
+   "file": "e2al40-skip.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al40-tcatch.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al41-anticip.json",
+   "pass": true,
+   "info": "max 0.5 s ('O2', 4.58, 5.06)"
+  },
+  {
+   "file": "e2al41-decoy.json",
+   "pass": true,
+   "info": "max 0.7 s ('O4', 3.22, 3.9)"
+  },
+  {
+   "file": "e2al41-decoy2.json",
+   "pass": true,
+   "info": "max 0.68 s ('O5', 4.02, 4.68)"
+  },
+  {
+   "file": "e2al41-dho.json",
+   "pass": true,
+   "info": "max 2.32 s ('O2', 5.74, 8.04)"
+  },
+  {
+   "file": "e2al41-flow.json",
+   "pass": true,
+   "info": "max 1.72 s ('O5', 5.98, 7.68)"
+  },
+  {
+   "file": "e2al41-game1.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al41-game2.json",
+   "pass": true,
+   "info": "max 1.32 s ('O5', 8.72, 10.02)"
+  },
+  {
+   "file": "e2al41-game3.json",
+   "pass": false,
+   "info": "max 2.8 s ('O2', 5.74, 8.52)"
+  },
+  {
+   "file": "e2al41-m-angle.json",
+   "pass": false,
+   "info": "max 7.8 s ('O4', 0.0, 7.78)"
+  },
+  {
+   "file": "e2al41-m-crowd.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al41-m-far.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al41-m-force.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al41-m-late.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al41-m-moving.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al41-m-speed.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al41-pnr-drop.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al41-pnr-show.json",
+   "pass": true,
+   "info": "max 1.32 s ('O5', 7.72, 9.02)"
+  },
+  {
+   "file": "e2al41-switch.json",
+   "pass": true,
+   "info": "max 0.94 s ('O4', 4.32, 5.24)"
+  },
+  {
+   "file": "e2al41-trail.json",
+   "pass": true,
+   "info": "max 0.92 s ('O2', 6.3, 7.2)"
+  },
+  {
+   "file": "e2al41-under.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al42-backdoor.json",
+   "pass": true,
+   "info": "max 2.02 s ('O2', 3.52, 5.52)"
+  },
+  {
+   "file": "e2al42-backdoor2.json",
+   "pass": true,
+   "info": "max 0.76 s ('O2', 3.38, 4.12)"
+  },
+  {
+   "file": "e2al42-bscreen.json",
+   "pass": true,
+   "info": "max 1.32 s ('O2', 3.88, 5.18)"
+  },
+  {
+   "file": "e2al42-creator.json",
+   "pass": true,
+   "info": "max 1.98 s ('O3', 3.94, 5.9)"
+  },
+  {
+   "file": "e2al42-cross.json",
+   "pass": false,
+   "info": "max 4.64 s ('O5', 0.0, 4.62)"
+  },
+  {
+   "file": "e2al42-crowd.json",
+   "pass": true,
+   "info": "max 0.24 s ('O3', 3.62, 3.84)"
+  },
+  {
+   "file": "e2al42-decoy.json",
+   "pass": true,
+   "info": "max 0.72 s ('O1', 3.94, 4.64)"
+  },
+  {
+   "file": "e2al42-extra.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al42-force.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al42-g1.json",
+   "pass": false,
+   "info": "max 4.86 s ('O5', 5.96, 10.8)"
+  },
+  {
+   "file": "e2al42-g2.json",
+   "pass": false,
+   "info": "max 8.18 s ('O5', 0.0, 8.16)"
+  },
+  {
+   "file": "e2al42-g3.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al42-gaps.json",
+   "pass": false,
+   "info": "max 4.46 s ('O5', 5.72, 10.16)"
+  },
+  {
+   "file": "e2al42-hp-base.json",
+   "pass": false,
+   "info": "max 4.86 s ('O5', 0.92, 5.76)"
+  },
+  {
+   "file": "e2al42-hp-drive.json",
+   "pass": false,
+   "info": "max 3.12 s ('O5', 0.92, 5.02)"
+  },
+  {
+   "file": "e2al42-hp-kick.json",
+   "pass": false,
+   "info": "max 3.9 s ('O5', 0.92, 4.8)"
+  },
+  {
+   "file": "e2al42-hp-shot.json",
+   "pass": true,
+   "info": "max 1.36 s ('O5', 0.92, 2.26)"
+  },
+  {
+   "file": "e2al42-inv.json",
+   "pass": true,
+   "info": "max 0.96 s ('O5', 4.52, 5.46)"
+  },
+  {
+   "file": "e2al42-overload-rev.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al42-overload.json",
+   "pass": true,
+   "info": "max 1.62 s ('O5', 3.94, 5.54)"
+  },
+  {
+   "file": "e2al42-passive.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al42-pnr.json",
+   "pass": true,
+   "info": "max 0.94 s ('O5', 3.66, 4.58)"
+  },
+  {
+   "file": "e2al42-recog.json",
+   "pass": true,
+   "info": "max 2.02 s ('O2', 5.14, 7.14)"
+  },
+  {
+   "file": "e2al42-reloc.json",
+   "pass": true,
+   "info": "max 2.24 s ('O3', 1.9, 4.12)"
+  },
+  {
+   "file": "e2al42-rush.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al42-scr-chaser.json",
+   "pass": true,
+   "info": "max 0.36 s ('O5', 3.64, 3.98)"
+  },
+  {
+   "file": "e2al42-scr-target.json",
+   "pass": true,
+   "info": "max 0.9 s ('O5', 0.0, 0.88)"
+  },
+  {
+   "file": "e2al42-static.json",
+   "pass": false,
+   "info": "max 6.4 s ('O5', 0.0, 6.38)"
+  },
+  {
+   "file": "e2al42-swclean.json",
+   "pass": false,
+   "info": "max 9.6 s ('O5', 0.0, 9.58)"
+  },
+  {
+   "file": "e2al42-tslip.json",
+   "pass": false,
+   "info": "max 4.74 s ('O5', 0.0, 4.72)"
+  },
+  {
+   "file": "e2al43-c4-good.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al43-c4-late.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al43-c4-wild.json",
+   "pass": true,
+   "info": "max 0.9 s ('O5', 2.84, 3.72)"
+  },
+  {
+   "file": "e2al43-c5-deny.json",
+   "pass": false,
+   "info": "max 4.74 s ('O5', 0.0, 4.72)"
+  },
+  {
+   "file": "e2al43-c5-hilo.json",
+   "pass": false,
+   "info": "max 7.2 s ('O5', 0.0, 7.18)"
+  },
+  {
+   "file": "e2al43-c5-kick.json",
+   "pass": false,
+   "info": "max 7.6 s ('O5', 0.0, 7.58)"
+  },
+  {
+   "file": "e2al43-c6-fast.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al43-c6-skip.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al43-c6-slow.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al43-c7-bad.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al43-c7-good.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al43-c8-nobox.json",
+   "pass": true,
+   "info": "max 1.8 s ('O3', 3.36, 5.14)"
+  },
+  {
+   "file": "e2al43-c8-reb.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al43-cmp-122.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al43-cmp-23.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al43-cmp-32.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al43-form.json",
+   "pass": false,
+   "info": "max 8.88 s ('O5', 0.0, 8.86)"
+  },
+  {
+   "file": "e2al43-g1.json",
+   "pass": false,
+   "info": "max 8.08 s ('O5', 0.0, 8.06)"
+  },
+  {
+   "file": "e2al43-g2.json",
+   "pass": true,
+   "info": "max 2.5 s ('O5', 4.2, 6.68)"
+  },
+  {
+   "file": "e2al43-g3-bad.json",
+   "pass": true,
+   "info": "max 1.04 s ('O5', 1.04, 2.06)"
+  },
+  {
+   "file": "e2al43-g3-good.json",
+   "pass": true,
+   "info": "max 1.04 s ('O5', 1.04, 2.06)"
+  },
+  {
+   "file": "e2al43-m-base.json",
+   "pass": false,
+   "info": "max 4.34 s ('O5', 0.0, 4.32)"
+  },
+  {
+   "file": "e2al43-m-gap.json",
+   "pass": true,
+   "info": "max 1.82 s ('O1', 1.78, 3.58)"
+  },
+  {
+   "file": "e2al43-m-top.json",
+   "pass": false,
+   "info": "max 2.84 s ('O5', 0.0, 2.82)"
+  },
+  {
+   "file": "e2al43-m-weak.json",
+   "pass": false,
+   "info": "max 3.94 s ('O5', 0.0, 3.92)"
+  },
+  {
+   "file": "e2al43-rot.json",
+   "pass": false,
+   "info": "max 6.28 s ('O5', 0.0, 6.26)"
+  },
+  {
+   "file": "e2al44-badswitch.json",
+   "pass": true,
+   "info": "max 2.42 s ('O2', 0.0, 2.4)"
+  },
+  {
+   "file": "e2al44-blitz-sr.json",
+   "pass": true,
+   "info": "max 2.76 s ('O5', 2.52, 5.26)"
+  },
+  {
+   "file": "e2al44-blitz.json",
+   "pass": false,
+   "info": "max 3.3 s ('O5', 2.52, 5.8)"
+  },
+  {
+   "file": "e2al44-delay.json",
+   "pass": false,
+   "info": "max 3.1 s ('O5', 2.32, 5.4)"
+  },
+  {
+   "file": "e2al44-drop.json",
+   "pass": true,
+   "info": "max 2.42 s ('O2', 0.0, 2.4)"
+  },
+  {
+   "file": "e2al44-fly.json",
+   "pass": false,
+   "info": "max 4.82 s ('O5', 2.38, 7.18)"
+  },
+  {
+   "file": "e2al44-forget.json",
+   "pass": true,
+   "info": "max 2.42 s ('O2', 0.0, 2.4)"
+  },
+  {
+   "file": "e2al44-front.json",
+   "pass": false,
+   "info": "max 3.52 s ('O5', 2.3, 5.8)"
+  },
+  {
+   "file": "e2al44-g1.json",
+   "pass": true,
+   "info": "max 2.42 s ('O2', 0.0, 2.4)"
+  },
+  {
+   "file": "e2al44-g2.json",
+   "pass": false,
+   "info": "max 4.94 s ('O5', 2.3, 7.22)"
+  },
+  {
+   "file": "e2al44-g3.json",
+   "pass": true,
+   "info": "max 2.76 s ('O5', 2.52, 5.26)"
+  },
+  {
+   "file": "e2al44-g4.json",
+   "pass": true,
+   "info": "max 2.42 s ('O2', 0.0, 2.4)"
+  },
+  {
+   "file": "e2al44-late.json",
+   "pass": true,
+   "info": "max 2.42 s ('O2', 0.0, 2.4)"
+  },
+  {
+   "file": "e2al44-lowman.json",
+   "pass": false,
+   "info": "max 5.12 s ('O5', 2.38, 7.48)"
+  },
+  {
+   "file": "e2al44-notag.json",
+   "pass": true,
+   "info": "max 2.36 s ('O2', 0.0, 2.34)"
+  },
+  {
+   "file": "e2al44-problem.json",
+   "pass": true,
+   "info": "max 2.42 s ('O2', 0.0, 2.4)"
+  },
+  {
+   "file": "e2al44-slip.json",
+   "pass": false,
+   "info": "max 2.9 s ('O5', 1.52, 4.4)"
+  },
+  {
+   "file": "e2al44-swall.json",
+   "pass": false,
+   "info": "max 4.94 s ('O5', 2.3, 7.22)"
+  },
+  {
+   "file": "e2al44-swback-mm.json",
+   "pass": true,
+   "info": "max 2.42 s ('O2', 0.0, 2.4)"
+  },
+  {
+   "file": "e2al44-swback.json",
+   "pass": false,
+   "info": "max 3.52 s ('O5', 2.3, 5.8)"
+  },
+  {
+   "file": "e2al44-tworoll.json",
+   "pass": true,
+   "info": "max 2.42 s ('O2', 0.0, 2.4)"
+  },
+  {
+   "file": "e2al45-align.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al45-behind.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al45-broken.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al45-longpick.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al45-m_early.json",
+   "pass": false,
+   "info": "max 5.6 s ('O5', 1.72, 7.3)"
+  },
+  {
+   "file": "e2al45-m_foul.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al45-m_middle.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al45-m_recover.json",
+   "pass": true,
+   "info": "max 2.7 s ('O5', 10.94, 13.62)"
+  },
+  {
+   "file": "e2al45-m_reverse.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al45-m_safety.json",
+   "pass": false,
+   "info": "max 5.3 s ('O5', 3.58, 8.86)"
+  },
+  {
+   "file": "e2al45-m_support.json",
+   "pass": true,
+   "info": "max 1.88 s ('O5', 11.16, 13.02)"
+  },
+  {
+   "file": "e2al45-reverse.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al45-trap.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al46-advance.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al46-cluster.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al46-early.json",
+   "pass": true,
+   "info": "max 2.06 s ('O5', 7.96, 10.0)"
+  },
+  {
+   "file": "e2al46-esc-back.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al46-esc-mid.json",
+   "pass": true,
+   "info": "max 1.84 s ('O5', 12.1, 13.92)"
+  },
+  {
+   "file": "e2al46-m-dribble.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al46-m-force.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al46-m-ignore.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al46-m-rush.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al46-m-static.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al46-m-turn.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al46-organize.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al46-retreat.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al46-spacing.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al46-sw-back.json",
+   "pass": true,
+   "info": "max 1.64 s ('O5', 7.02, 8.64)"
+  },
+  {
+   "file": "e2al46-sw-diag.json",
+   "pass": false,
+   "info": "max 2.82 s ('O5', 8.28, 11.08)"
+  },
+  {
+   "file": "e2al46-sw-mid.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al46-sw-rev.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al46-switch.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al46-trap.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al46-turn.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al47-backdoor.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al47-base.json",
+   "pass": true,
+   "info": "max 2.02 s ('O5', 3.54, 5.54)"
+  },
+  {
+   "file": "e2al47-double.json",
+   "pass": true,
+   "info": "max 1.72 s ('O1', 6.68, 8.38)"
+  },
+  {
+   "file": "e2al47-early.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al47-fake.json",
+   "pass": true,
+   "info": "max 0.74 s ('O5', 3.08, 3.8)"
+  },
+  {
+   "file": "e2al47-g1.json",
+   "pass": true,
+   "info": "max 2.02 s ('O5', 3.54, 5.54)"
+  },
+  {
+   "file": "e2al47-g2.json",
+   "pass": true,
+   "info": "max 1.64 s ('O5', 4.66, 6.28)"
+  },
+  {
+   "file": "e2al47-g3.json",
+   "pass": true,
+   "info": "max 0.74 s ('O5', 3.08, 3.8)"
+  },
+  {
+   "file": "e2al47-g4.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al47-iverson.json",
+   "pass": false,
+   "info": "max 5.36 s ('O4', 0.0, 5.34)"
+  },
+  {
+   "file": "e2al47-kick.json",
+   "pass": true,
+   "info": "max 2.46 s ('O2', 3.92, 6.36)"
+  },
+  {
+   "file": "e2al47-mangle.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al47-mball.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al47-mforce.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al47-mmoving.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al47-mpredet.json",
+   "pass": true,
+   "info": "max 2.3 s ('O5', 3.26, 5.54)"
+  },
+  {
+   "file": "e2al47-mspacing.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al47-pin.json",
+   "pass": true,
+   "info": "max 2.0 s ('O5', 4.3, 6.28)"
+  },
+  {
+   "file": "e2al47-pullup.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al47-rescreen.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al47-roll.json",
+   "pass": true,
+   "info": "max 1.46 s ('O5', 3.26, 4.7)"
+  },
+  {
+   "file": "e2al47-sdrive.json",
+   "pass": true,
+   "info": "max 2.14 s ('O2', 3.92, 6.04)"
+  },
+  {
+   "file": "e2al47-seal.json",
+   "pass": true,
+   "info": "max 1.64 s ('O5', 4.66, 6.28)"
+  },
+  {
+   "file": "e2al47-second.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al47-slip.json",
+   "pass": true,
+   "info": "max 0.56 s ('O5', 3.04, 3.58)"
+  },
+  {
+   "file": "e2al47-under.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al48-ballwatch.json",
+   "pass": true,
+   "info": "max 1.74 s ('O1', 1.96, 3.68)"
+  },
+  {
+   "file": "e2al48-bd-bigout.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al48-bd-late.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al48-bd.json",
+   "pass": true,
+   "info": "max 1.54 s ('O2', 3.2, 4.72)"
+  },
+  {
+   "file": "e2al48-deny.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al48-foul.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al48-g1.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al48-g2.json",
+   "pass": false,
+   "info": "max 5.28 s ('O2', 0.0, 5.26)"
+  },
+  {
+   "file": "e2al48-g3-bad.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al48-g3.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al48-gap.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al48-nocomm.json",
+   "pass": false,
+   "info": "max 2.86 s ('O2', 0.0, 2.84)"
+  },
+  {
+   "file": "e2al48-overdeny.json",
+   "pass": true,
+   "info": "max 1.72 s ('O1', 1.88, 3.58)"
+  },
+  {
+   "file": "e2al48-stag.json",
+   "pass": false,
+   "info": "max 5.28 s ('O2', 0.0, 5.26)"
+  },
+  {
+   "file": "e2al48-stances.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al48-tl-nohelp.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al48-tl-pd.json",
+   "pass": false,
+   "info": "max 4.38 s ('O2', 3.34, 7.7)"
+  },
+  {
+   "file": "e2al49-c1-recog.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al49-c2-align.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al49-c3-drive.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al49-c3-swing.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al49-c4-seam.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al49-c5-back.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al49-c5-early.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al49-c6-diag.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al49-c6-onemore.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al49-c6-weak.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al49-c7-trapped.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al49-c8-numbers.json",
+   "pass": true,
+   "info": "max 0.98 s ('O2', 11.4, 12.36)"
+  },
+  {
+   "file": "e2al49-c9-entry.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al49-m-behind.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al49-m-diag.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al49-m-long.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al49-m-outside.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al49-m-passive.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al49-m-rush.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al49-p1.json",
+   "pass": true,
+   "info": "max 0.98 s ('O5', 13.44, 14.4)"
+  },
+  {
+   "file": "e2al49-p2.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al49-p3.json",
+   "pass": true,
+   "info": "max 0.52 s ('O4', 18.52, 19.02)"
+  },
+  {
+   "file": "e2al5-angle-bad.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al5-back.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al5-broken-bad.json",
+   "pass": true,
+   "info": "max 1.6 s ('O2', 6.14, 7.72)"
+  },
+  {
+   "file": "e2al5-broken-good.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al5-deny-bad.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al5-deny-good.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al5-early-bad.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al5-emptymid-bad.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al5-foul-bad.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al5-gamble-bad.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al5-long.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al5-middle.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al5-nosupport-bad.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al5-pos1.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al5-safety-bad.json",
+   "pass": false,
+   "info": "max 3.12 s ('O5', 3.86, 6.96)"
+  },
+  {
+   "file": "e2al5-sideline.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al5-silent-bad.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al5-skip.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al5-split-bad.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al5-trap1.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al50-align.json",
+   "pass": false,
+   "info": "max 8.82 s ('O4', 0.0, 8.8)"
+  },
+  {
+   "file": "e2al50-badspace.json",
+   "pass": true,
+   "info": "max 2.62 s ('O4', 0.0, 2.6)"
+  },
+  {
+   "file": "e2al50-bd.json",
+   "pass": false,
+   "info": "max 6.04 s ('O5', 0.0, 6.02)"
+  },
+  {
+   "file": "e2al50-blitz.json",
+   "pass": false,
+   "info": "max 3.22 s ('O4', 0.0, 3.2)"
+  },
+  {
+   "file": "e2al50-bsdho.json",
+   "pass": false,
+   "info": "max 4.66 s ('O5', 3.62, 8.26)"
+  },
+  {
+   "file": "e2al50-deny2.json",
+   "pass": true,
+   "info": "max 1.76 s ('O5', 5.12, 6.86)"
+  },
+  {
+   "file": "e2al50-dho.json",
+   "pass": false,
+   "info": "max 3.64 s ('O5', 0.0, 3.62)"
+  },
+  {
+   "file": "e2al50-dhobd.json",
+   "pass": false,
+   "info": "max 3.64 s ('O5', 0.0, 3.62)"
+  },
+  {
+   "file": "e2al50-dhopnr.json",
+   "pass": false,
+   "info": "max 3.06 s ('O5', 0.0, 3.04)"
+  },
+  {
+   "file": "e2al50-drop.json",
+   "pass": true,
+   "info": "max 2.38 s ('O4', 0.0, 2.36)"
+  },
+  {
+   "file": "e2al50-flare.json",
+   "pass": true,
+   "info": "max 0.66 s ('O4', 0.0, 0.64)"
+  },
+  {
+   "file": "e2al50-flareslip.json",
+   "pass": true,
+   "info": "max 1.64 s ('O4', 4.64, 6.26)"
+  },
+  {
+   "file": "e2al50-g1.json",
+   "pass": false,
+   "info": "max 4.98 s ('O4', 0.0, 4.96)"
+  },
+  {
+   "file": "e2al50-g2.json",
+   "pass": false,
+   "info": "max 6.24 s ('O5', 0.0, 6.22)"
+  },
+  {
+   "file": "e2al50-g3.json",
+   "pass": false,
+   "info": "max 3.54 s ('O4', 0.0, 3.52)"
+  },
+  {
+   "file": "e2al50-g4.json",
+   "pass": false,
+   "info": "max 4.26 s ('O5', 0.0, 4.24)"
+  },
+  {
+   "file": "e2al50-hedge.json",
+   "pass": true,
+   "info": "max 2.38 s ('O4', 0.0, 2.36)"
+  },
+  {
+   "file": "e2al50-hilo.json",
+   "pass": true,
+   "info": "max 2.54 s ('O5', 0.0, 2.52)"
+  },
+  {
+   "file": "e2al50-keep.json",
+   "pass": false,
+   "info": "max 3.64 s ('O5', 0.0, 3.62)"
+  },
+  {
+   "file": "e2al50-m-angle.json",
+   "pass": false,
+   "info": "max 5.52 s ('O4', 0.0, 5.5)"
+  },
+  {
+   "file": "e2al50-m-bigs.json",
+   "pass": false,
+   "info": "max 6.42 s ('O4', 0.0, 6.4)"
+  },
+  {
+   "file": "e2al50-m-force.json",
+   "pass": true,
+   "info": "max 1.46 s ('O5', 0.0, 1.44)"
+  },
+  {
+   "file": "e2al50-m-moving.json",
+   "pass": false,
+   "info": "max 5.02 s ('O4', 0.0, 5.0)"
+  },
+  {
+   "file": "e2al50-m-predet.json",
+   "pass": true,
+   "info": "max 2.38 s ('O4', 0.0, 2.36)"
+  },
+  {
+   "file": "e2al50-m-static.json",
+   "pass": false,
+   "info": "max 5.22 s ('O4', 0.0, 5.2)"
+  },
+  {
+   "file": "e2al50-m-stop.json",
+   "pass": false,
+   "info": "max 7.02 s ('O4', 0.0, 7.0)"
+  },
+  {
+   "file": "e2al50-pnr-l.json",
+   "pass": true,
+   "info": "max 2.38 s ('O4', 0.0, 2.36)"
+  },
+  {
+   "file": "e2al50-pnr.json",
+   "pass": true,
+   "info": "max 2.38 s ('O4', 0.0, 2.36)"
+  },
+  {
+   "file": "e2al50-rev.json",
+   "pass": true,
+   "info": "max 2.48 s ('O5', 3.62, 6.08)"
+  },
+  {
+   "file": "e2al50-rollpop.json",
+   "pass": true,
+   "info": "max 2.46 s ('O4', 0.0, 2.44)"
+  },
+  {
+   "file": "e2al50-rollpop2.json",
+   "pass": true,
+   "info": "max 2.46 s ('O4', 0.0, 2.44)"
+  },
+  {
+   "file": "e2al50-slip.json",
+   "pass": false,
+   "info": "max 3.64 s ('O5', 0.0, 3.62)"
+  },
+  {
+   "file": "e2al50-spain.json",
+   "pass": true,
+   "info": "max 2.66 s ('O4', 2.12, 4.76)"
+  },
+  {
+   "file": "e2al50-spainpop.json",
+   "pass": false,
+   "info": "max 2.96 s ('O5', 3.62, 6.56)"
+  },
+  {
+   "file": "e2al50-split.json",
+   "pass": false,
+   "info": "max 3.86 s ('O4', 0.0, 3.84)"
+  },
+  {
+   "file": "e2al50-switch.json",
+   "pass": true,
+   "info": "max 2.68 s ('O5', 3.64, 6.3)"
+  },
+  {
+   "file": "e2al50-tag.json",
+   "pass": true,
+   "info": "max 2.38 s ('O4', 0.0, 2.36)"
+  },
+  {
+   "file": "e2al51-cb-hilo.json",
+   "pass": false,
+   "info": "max 4.08 s ('O5', 3.62, 7.68)"
+  },
+  {
+   "file": "e2al51-cb-sc.json",
+   "pass": false,
+   "info": "max 8.24 s ('O5', 0.0, 8.22)"
+  },
+  {
+   "file": "e2al51-crowd.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al51-form.json",
+   "pass": false,
+   "info": "max 6.74 s ('O5', 0.0, 6.72)"
+  },
+  {
+   "file": "e2al51-g1.json",
+   "pass": true,
+   "info": "max 2.4 s ('O1', 4.48, 6.86)"
+  },
+  {
+   "file": "e2al51-g2.json",
+   "pass": false,
+   "info": "max 9.6 s ('O5', 0.0, 9.58)"
+  },
+  {
+   "file": "e2al51-g3.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al51-gap-corner.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al51-gap-drop.json",
+   "pass": true,
+   "info": "max 2.38 s ('O1', 2.68, 5.04)"
+  },
+  {
+   "file": "e2al51-gap-shot.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al51-hp-force.json",
+   "pass": false,
+   "info": "max 5.38 s ('O5', 0.0, 5.36)"
+  },
+  {
+   "file": "e2al51-hp-kick.json",
+   "pass": false,
+   "info": "max 4.62 s ('O5', 0.0, 4.6)"
+  },
+  {
+   "file": "e2al51-hp-low.json",
+   "pass": false,
+   "info": "max 4.6 s ('O5', 0.0, 4.58)"
+  },
+  {
+   "file": "e2al51-hp-rev.json",
+   "pass": false,
+   "info": "max 4.02 s ('O5', 0.0, 4.0)"
+  },
+  {
+   "file": "e2al51-hp-shot.json",
+   "pass": true,
+   "info": "max 1.64 s ('O5', 0.0, 1.62)"
+  },
+  {
+   "file": "e2al51-m-base.json",
+   "pass": true,
+   "info": "max 1.04 s ('O4', 2.84, 3.86)"
+  },
+  {
+   "file": "e2al51-m-early.json",
+   "pass": true,
+   "info": "max 1.82 s ('O5', 0.0, 1.8)"
+  },
+  {
+   "file": "e2al51-m-perim.json",
+   "pass": false,
+   "info": "max 5.3 s ('O5', 0.0, 5.28)"
+  },
+  {
+   "file": "e2al51-m-static.json",
+   "pass": false,
+   "info": "max 3.94 s ('O5', 0.0, 3.92)"
+  },
+  {
+   "file": "e2al51-ov-skip.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al51-ov-weak.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al51-top.json",
+   "pass": false,
+   "info": "max 7.26 s ('O5', 0.0, 7.24)"
+  },
+  {
+   "file": "e2al52-box-hold.json",
+   "pass": true,
+   "info": "max 1.62 s ('O5', 0.0, 1.6)"
+  },
+  {
+   "file": "e2al52-box-push.json",
+   "pass": true,
+   "info": "max 1.62 s ('O5', 0.0, 1.6)"
+  },
+  {
+   "file": "e2al52-box.json",
+   "pass": true,
+   "info": "max 1.62 s ('O5', 0.0, 1.6)"
+  },
+  {
+   "file": "e2al52-g1.json",
+   "pass": false,
+   "info": "max 6.42 s ('O5', 0.0, 6.4)"
+  },
+  {
+   "file": "e2al52-g2.json",
+   "pass": false,
+   "info": "max 6.38 s ('O5', 0.0, 6.36)"
+  },
+  {
+   "file": "e2al52-g3.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al52-g4-bad-pb.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al52-g4-bad.json",
+   "pass": false,
+   "info": "max 4.36 s ('O5', 0.0, 4.34)"
+  },
+  {
+   "file": "e2al52-g4.json",
+   "pass": false,
+   "info": "max 4.36 s ('O5', 0.0, 4.34)"
+  },
+  {
+   "file": "e2al52-leak-pb.json",
+   "pass": false,
+   "info": "max 5.88 s ('O5', 0.0, 5.86)"
+  },
+  {
+   "file": "e2al52-leak.json",
+   "pass": true,
+   "info": "max 1.52 s ('O5', 0.0, 1.5)"
+  },
+  {
+   "file": "e2al52-long.json",
+   "pass": true,
+   "info": "max 1.52 s ('O5', 0.0, 1.5)"
+  },
+  {
+   "file": "e2al52-m-assume-pb.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al52-m-assume.json",
+   "pass": true,
+   "info": "max 1.52 s ('O5', 0.0, 1.5)"
+  },
+  {
+   "file": "e2al52-m-turn-pb.json",
+   "pass": true,
+   "info": "max 2.08 s ('O5', 0.0, 2.06)"
+  },
+  {
+   "file": "e2al52-m-turn.json",
+   "pass": true,
+   "info": "max 1.62 s ('O5', 0.0, 1.6)"
+  },
+  {
+   "file": "e2al52-m-weak-pb.json",
+   "pass": true,
+   "info": "max 1.86 s ('O5', 0.0, 1.84)"
+  },
+  {
+   "file": "e2al52-m-weak.json",
+   "pass": true,
+   "info": "max 1.62 s ('O5', 0.0, 1.6)"
+  },
+  {
+   "file": "e2al52-outlet-bad.json",
+   "pass": false,
+   "info": "max 3.88 s ('O5', 4.46, 8.32)"
+  },
+  {
+   "file": "e2al52-post-late-pb.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al52-post-late.json",
+   "pass": true,
+   "info": "max 1.52 s ('O5', 0.0, 1.5)"
+  },
+  {
+   "file": "e2al52-post.json",
+   "pass": true,
+   "info": "max 1.52 s ('O5', 0.0, 1.5)"
+  },
+  {
+   "file": "e2al52-recog.json",
+   "pass": true,
+   "info": "max 1.72 s ('O5', 0.0, 1.7)"
+  },
+  {
+   "file": "e2al52-rot-close.json",
+   "pass": true,
+   "info": "max 2.14 s ('O5', 0.0, 2.12)"
+  },
+  {
+   "file": "e2al52-rot-help.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al52-rot-pnr.json",
+   "pass": true,
+   "info": "max 2.34 s ('O5', 0.0, 2.32)"
+  },
+  {
+   "file": "e2al52-rot-switch.json",
+   "pass": true,
+   "info": "max 1.52 s ('O5', 0.0, 1.5)"
+  },
+  {
+   "file": "e2al52-rot-xout.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al52-second-pb.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al52-second.json",
+   "pass": false,
+   "info": "max 6.98 s ('O5', 0.0, 6.96)"
+  },
+  {
+   "file": "e2al52-secure.json",
+   "pass": true,
+   "info": "max 1.52 s ('O5', 0.0, 1.5)"
+  },
+  {
+   "file": "e2al52-ws-corner.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al52-ws-top.json",
+   "pass": true,
+   "info": "max 1.52 s ('O5', 0.0, 1.5)"
+  },
+  {
+   "file": "e2al53-basecut.json",
+   "pass": true,
+   "info": "max 1.24 s ('O4', 3.32, 4.54)"
+  },
+  {
+   "file": "e2al53-bline.json",
+   "pass": false,
+   "info": "max 9.04 s ('O5', 2.06, 11.08)"
+  },
+  {
+   "file": "e2al53-bscreen.json",
+   "pass": true,
+   "info": "max 2.12 s ('O5', 4.28, 6.38)"
+  },
+  {
+   "file": "e2al53-chase.json",
+   "pass": true,
+   "info": "max 2.56 s ('O5', 2.56, 5.1)"
+  },
+  {
+   "file": "e2al53-cut-double.json",
+   "pass": true,
+   "info": "max 2.56 s ('O5', 2.56, 5.1)"
+  },
+  {
+   "file": "e2al53-cut-good.json",
+   "pass": true,
+   "info": "max 2.56 s ('O5', 2.56, 5.1)"
+  },
+  {
+   "file": "e2al53-cut-zone.json",
+   "pass": true,
+   "info": "max 2.56 s ('O5', 2.56, 5.1)"
+  },
+  {
+   "file": "e2al53-flash.json",
+   "pass": false,
+   "info": "max 4.76 s ('O3', 3.5, 8.24)"
+  },
+  {
+   "file": "e2al53-form.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al53-formbad.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al53-g1.json",
+   "pass": true,
+   "info": "max 1.64 s ('O2', 7.6, 9.22)"
+  },
+  {
+   "file": "e2al53-g2.json",
+   "pass": false,
+   "info": "max 4.08 s ('O5', 11.0, 15.06)"
+  },
+  {
+   "file": "e2al53-g3.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al53-hilo-bad.json",
+   "pass": false,
+   "info": "max 6.84 s ('O5', 0.0, 6.82)"
+  },
+  {
+   "file": "e2al53-hilo-good.json",
+   "pass": false,
+   "info": "max 8.74 s ('O4', 0.0, 8.72)"
+  },
+  {
+   "file": "e2al53-hp-good.json",
+   "pass": false,
+   "info": "max 5.06 s ('O5', 2.72, 7.76)"
+  },
+  {
+   "file": "e2al53-m3o2i.json",
+   "pass": false,
+   "info": "max 7.46 s ('O4', 0.0, 7.44)"
+  },
+  {
+   "file": "e2al53-m4o1i.json",
+   "pass": false,
+   "info": "max 9.0 s ('O5', 0.0, 8.98)"
+  },
+  {
+   "file": "e2al53-m5out.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al53-ovl.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al53-pen-bad.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al53-pen-good.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al53-pin-good.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al53-pin-nocall.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al53-quick.json",
+   "pass": true,
+   "info": "max 1.56 s ('O1', 2.56, 4.1)"
+  },
+  {
+   "file": "e2al53-reb-good.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al53-rebwrong.json",
+   "pass": true,
+   "info": "max 0.9 s ('O5', 4.66, 5.54)"
+  },
+  {
+   "file": "e2al53-rules.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al53-screen-good.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al53-stag-bad.json",
+   "pass": true,
+   "info": "max 0.02 s ('O1', 3.4, 3.4)"
+  },
+  {
+   "file": "e2al53-stag-good.json",
+   "pass": true,
+   "info": "max 0.02 s ('O1', 3.4, 3.4)"
+  },
+  {
+   "file": "e2al53-twog.json",
+   "pass": false,
+   "info": "max 7.88 s ('O5', 0.0, 7.86)"
+  },
+  {
+   "file": "e2al54-c2-align.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al54-c3-contain.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al54-c4-turn.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al54-c5-backdoor.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al54-c5-shift.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al54-c6-over.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al54-c6-switch.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al54-c7-escape.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al54-c7-trap.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al54-c8-half.json",
+   "pass": false,
+   "info": "max 4.6 s ('O5', 2.5, 7.08)"
+  },
+  {
+   "file": "e2al54-g1-control.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al54-g2-screen.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al54-g3-help.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al54-g3-wrong.json",
+   "pass": true,
+   "info": "max 2.3 s ('O1', 10.94, 13.22)"
+  },
+  {
+   "file": "e2al54-m1-close.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al54-m2-lane.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al54-m3-reach.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al54-m4-lost.json",
+   "pass": true,
+   "info": "max 1.22 s ('O2', 9.3, 10.5)"
+  },
+  {
+   "file": "e2al54-m5-gamble.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al54-m6-nodeep.json",
+   "pass": true,
+   "info": "max 1.2 s ('O5', 3.94, 5.12)"
+  },
+  {
+   "file": "e2al54-m7-silent.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al55-c1-active.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al55-c1-static.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al55-c2-designated.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al55-c2-run.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al55-c3-return.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al55-c4-denied.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al55-c4-rev-221.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al55-c4-rev-dia.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al55-c5-middle.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al55-c6-denied.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al55-c6-gng.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al55-c7-screen-ball.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al55-c7-screen-rec.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al55-m-follow.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al55-m-force.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al55-m-illegal.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al55-m-lane.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al55-m-nosafety.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al55-m-noscan.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al55-p1.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al55-p2.json",
+   "pass": true,
+   "info": "max 0.84 s ('O5', 8.86, 9.68)"
+  },
+  {
+   "file": "e2al55-p3.json",
+   "pass": false,
+   "info": "max 10.96 s ('O5', 9.7, 20.64)"
+  },
+  {
+   "file": "e2al56-cbackdoor.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al56-cdouble.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al56-crescreen.json",
+   "pass": true,
+   "info": "max 1.54 s ('O5', 5.78, 7.3)"
+  },
+  {
+   "file": "e2al56-deny.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al56-fakebad.json",
+   "pass": true,
+   "info": "max 0.74 s ('O5', 3.08, 3.8)"
+  },
+  {
+   "file": "e2al56-fakegood.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al56-g1.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al56-g2.json",
+   "pass": true,
+   "info": "max 0.58 s ('O5', 4.28, 4.84)"
+  },
+  {
+   "file": "e2al56-g3.json",
+   "pass": true,
+   "info": "max 1.46 s ('O5', 3.08, 4.52)"
+  },
+  {
+   "file": "e2al56-g4.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al56-hedge.json",
+   "pass": false,
+   "info": "max 2.96 s ('O5', 3.46, 6.4)"
+  },
+  {
+   "file": "e2al56-mearly.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al56-mhold.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al56-mnocall.json",
+   "pass": true,
+   "info": "max 1.32 s ('O5', 3.2, 4.5)"
+  },
+  {
+   "file": "e2al56-mnorecover.json",
+   "pass": true,
+   "info": "max 1.48 s ('O5', 3.46, 4.92)"
+  },
+  {
+   "file": "e2al56-mweak.json",
+   "pass": true,
+   "info": "max 0.28 s ('O3', 4.04, 4.3)"
+  },
+  {
+   "file": "e2al56-over.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al56-problem.json",
+   "pass": true,
+   "info": "max 2.02 s ('O5', 3.54, 5.54)"
+  },
+  {
+   "file": "e2al56-spost.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al56-switch.json",
+   "pass": true,
+   "info": "max 2.04 s ('O5', 4.28, 6.3)"
+  },
+  {
+   "file": "e2al56-under.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al56-ushoot.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al57-c5-good.json",
+   "pass": false,
+   "info": "max 6.68 s ('O5', 0.0, 6.66)"
+  },
+  {
+   "file": "e2al57-c5-late.json",
+   "pass": true,
+   "info": "max 2.2 s ('O5', 0.0, 2.18)"
+  },
+  {
+   "file": "e2al57-c5-short.json",
+   "pass": true,
+   "info": "max 1.9 s ('O5', 0.0, 1.88)"
+  },
+  {
+   "file": "e2al57-c5-static.json",
+   "pass": false,
+   "info": "max 3.76 s ('O5', 0.0, 3.74)"
+  },
+  {
+   "file": "e2al57-c6-cut.json",
+   "pass": false,
+   "info": "max 3.42 s ('O5', 1.82, 5.22)"
+  },
+  {
+   "file": "e2al57-c6-deny.json",
+   "pass": false,
+   "info": "max 4.74 s ('O5', 0.0, 4.72)"
+  },
+  {
+   "file": "e2al57-c6-hilo.json",
+   "pass": false,
+   "info": "max 7.18 s ('O5', 0.0, 7.16)"
+  },
+  {
+   "file": "e2al57-c6-kick.json",
+   "pass": false,
+   "info": "max 7.56 s ('O5', 0.0, 7.54)"
+  },
+  {
+   "file": "e2al57-c7-fast.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al57-c7-skip.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al57-c7-slow.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al57-c8-bad.json",
+   "pass": true,
+   "info": "max 1.8 s ('O4', 2.78, 4.56)"
+  },
+  {
+   "file": "e2al57-c8-reb.json",
+   "pass": true,
+   "info": "max 0.92 s ('O5', 0.0, 0.9)"
+  },
+  {
+   "file": "e2al57-cmp-212.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al57-cmp-23.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al57-form.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al57-g1.json",
+   "pass": false,
+   "info": "max 8.4 s ('O5', 0.0, 8.38)"
+  },
+  {
+   "file": "e2al57-g2.json",
+   "pass": false,
+   "info": "max 6.62 s ('O5', 0.0, 6.6)"
+  },
+  {
+   "file": "e2al57-g3-bad.json",
+   "pass": false,
+   "info": "max 6.98 s ('O5', 0.0, 6.96)"
+  },
+  {
+   "file": "e2al57-g3-good.json",
+   "pass": false,
+   "info": "max 6.3 s ('O5', 0.0, 6.28)"
+  },
+  {
+   "file": "e2al57-m-collapse.json",
+   "pass": true,
+   "info": "max 1.5 s ('O1', 2.14, 3.62)"
+  },
+  {
+   "file": "e2al57-m-cut.json",
+   "pass": true,
+   "info": "max 0.6 s ('O5', 1.82, 2.4)"
+  },
+  {
+   "file": "e2al57-mid.json",
+   "pass": false,
+   "info": "max 7.54 s ('O5', 0.0, 7.52)"
+  },
+  {
+   "file": "e2al57-pen.json",
+   "pass": true,
+   "info": "max 1.0 s ('O1', 2.14, 3.12)"
+  },
+  {
+   "file": "e2al57-rot.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al58-align.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al58-behind.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al58-intercept.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al58-m_depth.json",
+   "pass": false,
+   "info": "max 5.18 s ('O5', 3.72, 8.88)"
+  },
+  {
+   "file": "e2al58-m_gamble.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al58-m_gap.json",
+   "pass": true,
+   "info": "max 1.86 s ('O5', 7.98, 9.82)"
+  },
+  {
+   "file": "e2al58-m_lane.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al58-m_recover.json",
+   "pass": true,
+   "info": "max 1.98 s ('O3', 9.4, 11.36)"
+  },
+  {
+   "file": "e2al58-m_support.json",
+   "pass": true,
+   "info": "max 1.24 s ('O5', 11.68, 12.9)"
+  },
+  {
+   "file": "e2al58-middle.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al58-reverse.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al58-trap.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al59-2v1.json",
+   "pass": true,
+   "info": "max 0.46 s ('O3', 7.6, 8.04)"
+  },
+  {
+   "file": "e2al59-3v2.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al59-cut.json",
+   "pass": false,
+   "info": "max 6.48 s ('O5', 0.0, 6.46)"
+  },
+  {
+   "file": "e2al59-long-bad.json",
+   "pass": true,
+   "info": "max 1.64 s ('O5', 4.14, 5.76)"
+  },
+  {
+   "file": "e2al59-long.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al59-man-own.json",
+   "pass": true,
+   "info": "max 0.76 s ('O5', 5.64, 6.38)"
+  },
+  {
+   "file": "e2al59-man.json",
+   "pass": true,
+   "info": "max 0.76 s ('O5', 5.64, 6.38)"
+  },
+  {
+   "file": "e2al59-mid-bad.json",
+   "pass": false,
+   "info": "max 2.8 s ('O5', 5.76, 8.54)"
+  },
+  {
+   "file": "e2al59-mid-slow.json",
+   "pass": false,
+   "info": "max 2.8 s ('O5', 5.76, 8.54)"
+  },
+  {
+   "file": "e2al59-mid-trap2.json",
+   "pass": false,
+   "info": "max 4.74 s ('O5', 5.78, 10.5)"
+  },
+  {
+   "file": "e2al59-mid.json",
+   "pass": true,
+   "info": "max 0.76 s ('O5', 5.64, 6.38)"
+  },
+  {
+   "file": "e2al59-seal.json",
+   "pass": false,
+   "info": "max 6.96 s ('O5', 0.0, 6.94)"
+  },
+  {
+   "file": "e2al59-talk-bad.json",
+   "pass": true,
+   "info": "max 2.12 s ('O5', 2.62, 4.72)"
+  },
+  {
+   "file": "e2al59-talk.json",
+   "pass": false,
+   "info": "max 3.38 s ('O5', 2.62, 5.98)"
+  },
+  {
+   "file": "e2al59-zone.json",
+   "pass": true,
+   "info": "max 0.8 s ('O5', 6.42, 7.2)"
+  },
+  {
+   "file": "e2al6-c1-wants.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al6-c10-dribble.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al6-c10-rush.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al6-c10-static.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al6-c2-balanced.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al6-c2-bunched.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al6-c3-backdoor.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al6-c3-screen.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al6-c3-vcut.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al6-c5-closed.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al6-c5-r1.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al6-c5-r2.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al6-c5-r3.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al6-c6-s1.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al6-c6-s2.json",
+   "pass": true,
+   "info": "max 1.3 s ('O2', 11.62, 12.9)"
+  },
+  {
+   "file": "e2al6-c6-s3.json",
+   "pass": true,
+   "info": "max 1.18 s ('O2', 11.12, 12.28)"
+  },
+  {
+   "file": "e2al6-c7-passive.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al6-c7-reverse.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al6-c8-beat.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al6-p1-middle.json",
+   "pass": true,
+   "info": "max 1.34 s ('O5', 8.5, 9.82)"
+  },
+  {
+   "file": "e2al6-p2-reversal.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al6-p3-trap.json",
+   "pass": false,
+   "info": "max 3.22 s ('O5', 8.42, 11.62)"
+  },
+  {
+   "file": "e2al60-abandon.json",
+   "pass": false,
+   "info": "max 3.66 s ('O5', 0.0, 3.64)"
+  },
+  {
+   "file": "e2al60-backdoor-ok.json",
+   "pass": false,
+   "info": "max 7.7 s ('O5', 0.0, 7.68)"
+  },
+  {
+   "file": "e2al60-backdoor.json",
+   "pass": false,
+   "info": "max 3.6 s ('O5', 0.0, 3.58)"
+  },
+  {
+   "file": "e2al60-dig.json",
+   "pass": false,
+   "info": "max 5.68 s ('O5', 0.0, 5.66)"
+  },
+  {
+   "file": "e2al60-double.json",
+   "pass": false,
+   "info": "max 6.12 s ('O5', 0.0, 6.1)"
+  },
+  {
+   "file": "e2al60-duckin.json",
+   "pass": true,
+   "info": "max 2.64 s ('O5', 0.0, 2.62)"
+  },
+  {
+   "file": "e2al60-early.json",
+   "pass": false,
+   "info": "max 3.5 s ('O5', 0.0, 3.48)"
+  },
+  {
+   "file": "e2al60-extra.json",
+   "pass": false,
+   "info": "max 6.72 s ('O5', 0.0, 6.7)"
+  },
+  {
+   "file": "e2al60-front-lob.json",
+   "pass": true,
+   "info": "max 2.1 s ('O5', 0.0, 2.08)"
+  },
+  {
+   "file": "e2al60-front.json",
+   "pass": false,
+   "info": "max 5.06 s ('O5', 0.0, 5.04)"
+  },
+  {
+   "file": "e2al60-g1.json",
+   "pass": false,
+   "info": "max 5.96 s ('O5', 3.62, 9.56)"
+  },
+  {
+   "file": "e2al60-g2.json",
+   "pass": true,
+   "info": "max 2.0 s ('O5', 5.24, 7.22)"
+  },
+  {
+   "file": "e2al60-g3.json",
+   "pass": false,
+   "info": "max 5.56 s ('O5', 0.0, 5.54)"
+  },
+  {
+   "file": "e2al60-g4a.json",
+   "pass": false,
+   "info": "max 5.54 s ('O5', 0.0, 5.52)"
+  },
+  {
+   "file": "e2al60-g4b.json",
+   "pass": false,
+   "info": "max 6.08 s ('O5', 0.0, 6.06)"
+  },
+  {
+   "file": "e2al60-illegal.json",
+   "pass": false,
+   "info": "max 3.12 s ('O5', 0.0, 3.1)"
+  },
+  {
+   "file": "e2al60-nocall.json",
+   "pass": false,
+   "info": "max 4.18 s ('O5', 0.0, 4.16)"
+  },
+  {
+   "file": "e2al60-offball.json",
+   "pass": true,
+   "info": "max 2.62 s ('O5', 2.88, 5.48)"
+  },
+  {
+   "file": "e2al60-overreact.json",
+   "pass": false,
+   "info": "max 2.92 s ('O5', 0.0, 2.9)"
+  },
+  {
+   "file": "e2al60-pnr.json",
+   "pass": false,
+   "info": "max 3.56 s ('O5', 3.62, 7.16)"
+  },
+  {
+   "file": "e2al60-pre.json",
+   "pass": true,
+   "info": "max 1.92 s ('O5', 0.0, 1.9)"
+  },
+  {
+   "file": "e2al60-read.json",
+   "pass": false,
+   "info": "max 6.4 s ('O5', 3.46, 9.84)"
+  },
+  {
+   "file": "e2al60-rescreen.json",
+   "pass": false,
+   "info": "max 2.86 s ('O5', 0.0, 2.84)"
+  },
+  {
+   "file": "e2al60-rot.json",
+   "pass": false,
+   "info": "max 5.26 s ('O5', 0.0, 5.24)"
+  },
+  {
+   "file": "e2al60-scram-late.json",
+   "pass": false,
+   "info": "max 5.54 s ('O5', 0.0, 5.52)"
+  },
+  {
+   "file": "e2al60-scram.json",
+   "pass": false,
+   "info": "max 6.08 s ('O5', 0.0, 6.06)"
+  },
+  {
+   "file": "e2al60-seal.json",
+   "pass": false,
+   "info": "max 6.46 s ('O5', 0.0, 6.44)"
+  },
+  {
+   "file": "e2al60-stay.json",
+   "pass": false,
+   "info": "max 3.0 s ('O5', 0.0, 2.98)"
+  },
+  {
+   "file": "e2al60-three4.json",
+   "pass": false,
+   "info": "max 6.12 s ('O5', 0.0, 6.1)"
+  },
+  {
+   "file": "e2al60-trans.json",
+   "pass": false,
+   "info": "max 3.16 s ('O5', 1.66, 4.8)"
+  },
+  {
+   "file": "e2al60-wrongrot.json",
+   "pass": false,
+   "info": "max 6.04 s ('O5', 0.0, 6.02)"
+  },
+  {
+   "file": "e2al7-al32.json",
+   "pass": false,
+   "info": "max 4.86 s ('O4', 0.0, 4.84)"
+  },
+  {
+   "file": "e2al7-al41.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al7-al5.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al7-bl-bad.json",
+   "pass": false,
+   "info": "max 3.64 s ('O5', 1.4, 5.02)"
+  },
+  {
+   "file": "e2al7-bl-corner.json",
+   "pass": false,
+   "info": "max 2.98 s ('O5', 1.4, 4.36)"
+  },
+  {
+   "file": "e2al7-bl-drop.json",
+   "pass": true,
+   "info": "max 1.38 s ('O5', 1.4, 2.76)"
+  },
+  {
+   "file": "e2al7-crowd.json",
+   "pass": false,
+   "info": "max 4.68 s ('O5', 0.0, 4.66)"
+  },
+  {
+   "file": "e2al7-dyn.json",
+   "pass": true,
+   "info": "max 1.64 s ('O2', 9.74, 11.36)"
+  },
+  {
+   "file": "e2al7-g1.json",
+   "pass": false,
+   "info": "max 3.62 s ('O1', 3.12, 6.72)"
+  },
+  {
+   "file": "e2al7-g2.json",
+   "pass": false,
+   "info": "max 3.0 s ('O5', 3.2, 6.18)"
+  },
+  {
+   "file": "e2al7-g3.json",
+   "pass": false,
+   "info": "max 3.84 s ('O5', 3.7, 7.52)"
+  },
+  {
+   "file": "e2al7-m-close.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al7-m-cutlane.json",
+   "pass": true,
+   "info": "max 2.1 s ('O2', 2.06, 4.14)"
+  },
+  {
+   "file": "e2al7-m-swing.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al7-mid-bad.json",
+   "pass": false,
+   "info": "max 3.34 s ('O1', 1.52, 4.84)"
+  },
+  {
+   "file": "e2al7-mid-extra.json",
+   "pass": false,
+   "info": "max 3.62 s ('O1', 1.52, 5.12)"
+  },
+  {
+   "file": "e2al7-mid-fly.json",
+   "pass": false,
+   "info": "max 4.56 s ('O1', 1.52, 6.06)"
+  },
+  {
+   "file": "e2al7-mid-none.json",
+   "pass": true,
+   "info": "max 1.28 s ('O1', 1.52, 2.78)"
+  },
+  {
+   "file": "e2al7-mid-reloc.json",
+   "pass": true,
+   "info": "max 2.14 s ('O1', 1.52, 3.64)"
+  },
+  {
+   "file": "e2al7-mid-short.json",
+   "pass": true,
+   "info": "max 2.1 s ('O1', 1.52, 3.6)"
+  },
+  {
+   "file": "e2al7-mid-static.json",
+   "pass": false,
+   "info": "max 3.44 s ('O1', 1.52, 4.94)"
+  },
+  {
+   "file": "e2al7-mid-x2.json",
+   "pass": true,
+   "info": "max 2.04 s ('O1', 1.52, 3.54)"
+  },
+  {
+   "file": "e2al7-mid-x5.json",
+   "pass": true,
+   "info": "max 2.44 s ('O1', 1.52, 3.94)"
+  },
+  {
+   "file": "e2al7-pr-clog.json",
+   "pass": false,
+   "info": "max 5.86 s ('O4', 0.0, 5.84)"
+  },
+  {
+   "file": "e2al7-pr-dunker.json",
+   "pass": true,
+   "info": "max 1.52 s ('O5', 3.62, 5.12)"
+  },
+  {
+   "file": "e2al7-pr-good.json",
+   "pass": true,
+   "info": "max 1.54 s ('O5', 3.62, 5.14)"
+  },
+  {
+   "file": "e2al7-pr-poor.json",
+   "pass": true,
+   "info": "max 2.24 s ('O5', 3.62, 5.84)"
+  },
+  {
+   "file": "e2al7-pr-reloc.json",
+   "pass": true,
+   "info": "max 1.3 s ('O5', 3.62, 4.9)"
+  },
+  {
+   "file": "e2al7-ws-close.json",
+   "pass": false,
+   "info": "max 3.64 s ('O5', 1.4, 5.02)"
+  },
+  {
+   "file": "e2al7-ws-cut.json",
+   "pass": true,
+   "info": "max 2.48 s ('O1', 1.72, 4.18)"
+  },
+  {
+   "file": "e2al8-c1-shift.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al8-c3-bad.json",
+   "pass": false,
+   "info": "max 9.24 s ('O5', 0.0, 9.22)"
+  },
+  {
+   "file": "e2al8-c3-good.json",
+   "pass": false,
+   "info": "max 6.82 s ('O5', 0.0, 6.8)"
+  },
+  {
+   "file": "e2al8-c4-r1.json",
+   "pass": false,
+   "info": "max 3.24 s ('O5', 0.0, 3.22)"
+  },
+  {
+   "file": "e2al8-c4-r2.json",
+   "pass": false,
+   "info": "max 6.38 s ('O5', 0.0, 6.36)"
+  },
+  {
+   "file": "e2al8-c4-r3.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al8-c5-baseline.json",
+   "pass": false,
+   "info": "max 5.52 s ('O5', 0.0, 5.5)"
+  },
+  {
+   "file": "e2al8-c6-a-short.json",
+   "pass": true,
+   "info": "max 1.76 s ('O5', 0.0, 1.74)"
+  },
+  {
+   "file": "e2al8-c6-b-wing.json",
+   "pass": true,
+   "info": "max 1.76 s ('O5', 0.0, 1.74)"
+  },
+  {
+   "file": "e2al8-c6-c-reverse.json",
+   "pass": true,
+   "info": "max 1.76 s ('O5', 0.0, 1.74)"
+  },
+  {
+   "file": "e2al8-c7-deny.json",
+   "pass": true,
+   "info": "max 1.92 s ('O5', 0.0, 1.9)"
+  },
+  {
+   "file": "e2al8-c7-r1.json",
+   "pass": false,
+   "info": "max 4.8 s ('O5', 0.0, 4.78)"
+  },
+  {
+   "file": "e2al8-c7-r2.json",
+   "pass": false,
+   "info": "max 3.84 s ('O5', 0.0, 3.82)"
+  },
+  {
+   "file": "e2al8-c7-r3.json",
+   "pass": true,
+   "info": "max 2.54 s ('O5', 0.0, 2.52)"
+  },
+  {
+   "file": "e2al8-c8-late.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al8-c8-skip.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al8-c9-congest.json",
+   "pass": true,
+   "info": "max 0.92 s ('O4', 1.7, 2.6)"
+  },
+  {
+   "file": "e2al8-c9-early.json",
+   "pass": true,
+   "info": "max 1.7 s ('O5', 0.0, 1.68)"
+  },
+  {
+   "file": "e2al8-c9-forced.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al8-c9-nothreat.json",
+   "pass": true,
+   "info": "max 1.38 s ('O5', 0.0, 1.36)"
+  },
+  {
+   "file": "e2al8-g1.json",
+   "pass": true,
+   "info": "max 0.18 s ('O5', 7.26, 7.42)"
+  },
+  {
+   "file": "e2al8-g2.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al8-g3.json",
+   "pass": false,
+   "info": "max 4.96 s ('O5', 0.0, 4.94)"
+  },
+  {
+   "file": "e2al9-base-rot.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al9-close-bad.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al9-close-good.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al9-deny.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al9-iso.json",
+   "pass": true,
+   "info": "max 0.48 s ('O2', 2.32, 2.78)"
+  },
+  {
+   "file": "e2al9-m-ballwatch-ok.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al9-m-ballwatch.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al9-m-cornerhelp.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al9-m-drift.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al9-m-norecover.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al9-m-static.json",
+   "pass": true,
+   "info": "max 0.46 s ('O3', 6.24, 6.68)"
+  },
+  {
+   "file": "e2al9-mid-commit.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al9-mid-deep.json",
+   "pass": false,
+   "info": "max 3.64 s ('O2', 1.92, 5.54)"
+  },
+  {
+   "file": "e2al9-mid-deep2.json",
+   "pass": false,
+   "info": "max 5.52 s ('O2', 1.88, 7.38)"
+  },
+  {
+   "file": "e2al9-mid-early.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al9-mid-late.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al9-mid-stunt.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al9-pnr-tag.json",
+   "pass": false,
+   "info": "max 3.14 s ('O5', 3.68, 6.8)"
+  },
+  {
+   "file": "e2al9-pos1.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al9-pos2.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al9-pos3.json",
+   "pass": false,
+   "info": "max 5.4 s ('O5', 3.68, 9.06)"
+  },
+  {
+   "file": "e2al9-shell.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al9-xout-wrong.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al9-xout.json",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al2-c5-bad.json@d15e600 (V3)",
+   "pass": true,
+   "info": "max 1.64 s ('O4', 0.0, 1.62)"
+  },
+  {
+   "file": "e2al2-c5-good.json@d15e600 (V3)",
+   "pass": true,
+   "info": "max 2.24 s ('O4', 4.28, 6.5)"
+  },
+  {
+   "file": "e2al2-full.json@d15e600 (V3)",
+   "pass": false,
+   "info": "max 9.14 s ('O4', 0.0, 9.12)"
+  },
+  {
+   "file": "e2al2-hp.json@d15e600 (V3)",
+   "pass": false,
+   "info": "max 6.62 s ('O4', 0.0, 6.6)"
+  },
+  {
+   "file": "e2al2-m-double.json@d15e600 (V3)",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al2-m-hp-good.json@d15e600 (V3)",
+   "pass": false,
+   "info": "max 4.98 s ('O4', 0.0, 4.96)"
+  },
+  {
+   "file": "e2al2-m-nobox.json@d15e600 (V3)",
+   "pass": true,
+   "info": "max 1.8 s ('O3', 3.6, 5.38)"
+  },
+  {
+   "file": "e2al2-m-static.json@d15e600 (V3)",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al2-overload.json@d15e600 (V3)",
+   "pass": false,
+   "info": "max 8.94 s ('O4', 0.0, 8.92)"
+  },
+  {
+   "file": "e2al2-reb.json@d15e600 (V3)",
+   "pass": true,
+   "info": "max 0.92 s ('O4', 0.0, 0.9)"
+  },
+  {
+   "file": "e2al2-rot.json@d15e600 (V3)",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "file": "e2al2-sc.json@d15e600 (V3)",
+   "pass": false,
+   "info": "max 4.12 s ('O4', 0.0, 4.1)"
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 {
- "pass": 125,
- "total": 125,
+ "pass": 149,
+ "total": 149,
  "checks": [
   {
    "play": "e2al2-c5-bad",
@@ -59,6 +59,18 @@
   {
    "play": "e2al2-c5-bad",
    "check": "zone: top line never behind the low line",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al2-c5-bad",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s)",
+   "pass": true,
+   "info": "max 1.64 s ('O4', 0.0, 1.62)"
+  },
+  {
+   "play": "e2al2-c5-bad",
+   "check": "pass apex (V3.3 ballistic) <= cap",
    "pass": true,
    "info": "[]"
   },
@@ -129,6 +141,18 @@
    "info": "[]"
   },
   {
+   "play": "e2al2-c5-good",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s)",
+   "pass": true,
+   "info": "max 2.24 s ('O4', 4.28, 6.5)"
+  },
+  {
+   "play": "e2al2-c5-good",
+   "check": "pass apex (V3.3 ballistic) <= cap",
+   "pass": true,
+   "info": "[]"
+  },
+  {
    "play": "e2al2-full",
    "check": "roster 5 v 5",
    "pass": true,
@@ -189,6 +213,18 @@
    "info": "[]"
   },
   {
+   "play": "e2al2-full",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s)",
+   "pass": true,
+   "info": "max 1.04 s ('O5', 3.08, 4.1)"
+  },
+  {
+   "play": "e2al2-full",
+   "check": "pass apex (V3.3 ballistic) <= cap",
+   "pass": true,
+   "info": "[]"
+  },
+  {
    "play": "e2al2-hp",
    "check": "roster 5 v 5",
    "pass": true,
@@ -245,6 +281,18 @@
   {
    "play": "e2al2-hp",
    "check": "zone: top line never behind the low line",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al2-hp",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s)",
+   "pass": true,
+   "info": "max 1.06 s ('O4', 0.82, 1.86)"
+  },
+  {
+   "play": "e2al2-hp",
+   "check": "pass apex (V3.3 ballistic) <= cap",
    "pass": true,
    "info": "[]"
   },
@@ -305,6 +353,18 @@
   {
    "play": "e2al2-m-double",
    "check": "zone: top line never behind the low line",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al2-m-double",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s)",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "play": "e2al2-m-double",
+   "check": "pass apex (V3.3 ballistic) <= cap",
    "pass": true,
    "info": "[]"
   },
@@ -375,6 +435,18 @@
    "info": "[]"
   },
   {
+   "play": "e2al2-m-hp-good",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s)",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "play": "e2al2-m-hp-good",
+   "check": "pass apex (V3.3 ballistic) <= cap",
+   "pass": true,
+   "info": "[]"
+  },
+  {
    "play": "e2al2-m-nobox",
    "check": "roster 5 v 5",
    "pass": true,
@@ -431,6 +503,18 @@
   {
    "play": "e2al2-m-nobox",
    "check": "zone: top line never behind the low line",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al2-m-nobox",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s)",
+   "pass": true,
+   "info": "max 1.8 s ('O3', 3.6, 5.38)"
+  },
+  {
+   "play": "e2al2-m-nobox",
+   "check": "pass apex (V3.3 ballistic) <= cap",
    "pass": true,
    "info": "[]"
   },
@@ -502,6 +586,18 @@
   },
   {
    "play": "e2al2-m-static",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s)",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "play": "e2al2-m-static",
+   "check": "pass apex (V3.3 ballistic) <= cap",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al2-m-static",
    "check": "claim 'nobody moved on the pass' (O2 open >= 2.5 m)",
    "pass": true,
    "info": "3.93 m"
@@ -563,6 +659,18 @@
   {
    "play": "e2al2-overload",
    "check": "zone: top line never behind the low line",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al2-overload",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s)",
+   "pass": true,
+   "info": "max 1.04 s ('O3', 2.26, 3.28)"
+  },
+  {
+   "play": "e2al2-overload",
+   "check": "pass apex (V3.3 ballistic) <= cap",
    "pass": true,
    "info": "[]"
   },
@@ -633,6 +741,18 @@
    "info": "[]"
   },
   {
+   "play": "e2al2-reb",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s)",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "play": "e2al2-reb",
+   "check": "pass apex (V3.3 ballistic) <= cap",
+   "pass": true,
+   "info": "[]"
+  },
+  {
    "play": "e2al2-rot",
    "check": "roster 5 v 5",
    "pass": true,
@@ -693,6 +813,18 @@
    "info": "[]"
   },
   {
+   "play": "e2al2-rot",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s)",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "play": "e2al2-rot",
+   "check": "pass apex (V3.3 ballistic) <= cap",
+   "pass": true,
+   "info": "[]"
+  },
+  {
    "play": "e2al2-sc",
    "check": "roster 5 v 5",
    "pass": true,
@@ -749,6 +881,18 @@
   {
    "play": "e2al2-sc",
    "check": "zone: top line never behind the low line",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al2-sc",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s)",
+   "pass": true,
+   "info": "max 0.0 s "
+  },
+  {
+   "play": "e2al2-sc",
+   "check": "pass apex (V3.3 ballistic) <= cap",
    "pass": true,
    "info": "[]"
   }

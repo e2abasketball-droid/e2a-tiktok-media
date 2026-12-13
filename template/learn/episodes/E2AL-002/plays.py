@@ -68,7 +68,7 @@ def rot():
     c = p.pass_('O1', 'O3', r3(c + 1.0), mark='p_rev2'); p.zone(p.marks['p_rev2'], 'L_WING', catch=c, onball='X1')
     # skip over the top to the far (right) corner: the weak-side low defender (X4, at the rim) closes out short
     t_skip = r3(c + 1.9)
-    c2 = p.pass_('O3', 'O4', t_skip, style='overhead', fl=1.0, arc=3.0, mark='p_skip')   # V4 SYS-2: apex <= 3.4 m, ~1.0 s flight
+    c2 = p.pass_('O3', 'O4', t_skip, style='overhead', fl=1.0, arc=3.4, mark='p_skip')   # V4 SYS-2: apex <= 3.4 m, ~1.0 s flight
     p.zone(t_skip, {**zone_spots('R_CORNER'), 'X4': (5.95, 1.0)}, catch=c2, onball='X4',
            react={'X4': -0.3, 'X5': 0.16, 'X3': 0.2, 'X1': 0.18, 'X2': 0.14})   # V4: 1.0 s skip -> X4 leaves as the passer loads (still a short, late closeout)
     return reg(p, end=c2 + 2.0)
@@ -80,12 +80,12 @@ def hp_sc():
     short corner: X4 meets the catch, X5 recovers to the post/rim, X3 to the rim."""
     p = Play('e2al2-hp', 'E2AL-002 ch4: high post catch, then high post -> short corner', concept='e2a-learn-defense')
     p.start(WING_SET, zone_spots('R_WING'), ball='O2')
-    p.move('O4', 0.5, [(-1.0, 5.3), (0.6, 5.4), (1.3, 6.0)], 'cut', tag='flash')   # V4: under X1, catch at the FT line (y >= 5.95) on the ball side
+    p.move('O4', 0.5, [(-1.0, 5.3), (0.5, 5.5), (1.3, 6.0)], 'cut', tag='flash')   # V4: under X1, catch at the FT line (y >= 5.95) on the ball side
     p.mark('flash', 0.5)
     c = p.pass_('O2', 'O4', r3(p.m['O4'].t - 0.3), mark='p_hp')
     t = p.marks['p_hp']
     p.zone(t, {'X5': (1.2, 5.15), 'X3': (-1.15, 2.05), 'X4': (1.85, 2.1), 'X1': (0.3, 6.55), 'X2': (2.6, 6.65)},   # V4: catch at the FT line
-           catch=c, onball='X5', kinds={'X5': 'closeout'}, react={'X5': 0.08, 'X3': 0.14, 'X4': 0.14})
+           catch=c, onball='X5', kinds={'X5': 'closeout'}, react={'X5': 0.14, 'X3': 0.14, 'X4': 0.14})
     p.mark('stepup', t)
     # short corner: O5 slides into the space the pinch left (the price of pinching)
     p.move('O5', r3(c + 0.2), [(4.45, 1.05)], 'adjust')
@@ -200,7 +200,7 @@ def rebound(pid, title, good):
         p.move('X1', r3(catch + 0.1), [(-4.4, 7.6)], 'run', tag='outlet')
         t_out = r3(max(catch + 1.0, p.m['X1'].t - 0.2))
         # 9 Dec (ball-contact audit): chin, pivot to the outside, two-hand OVERHEAD outlet over the crashers' heads
-        c = p.pass_('X3', 'X1', t_out, style='overhead', arc=2.9, mark='p_outlet')
+        c = p.pass_('X3', 'X1', t_out, style='overhead', arc=3.4, mark='p_outlet')   # V4 SYS-2: author arc 3.4 -> flight capped at 0.968 s (apex <= 3.4 m)
         catch_x(p, 'X1', 'X3', t_out, c)
         p.dribble('X1', r3(c + 0.15), r3(c + 2.1), [(-3.6, 10.2), (-2.6, 12.9)], kind='jog', mark='run')
         # the crashers sprint back through the middle (the weak-side wing runs inside the outlet lane, not across it)
@@ -293,7 +293,7 @@ def full():
     p.zone(t, {**zone_spots('L_WING'), 'X3': (-3.7, 2.75), 'X2': (0.45, 6.0)}, catch=c, onball='X1')
     # skip to the far corner: the weak-side low defender (X4) closes out short, everybody slides
     t = r3(c + 0.95)
-    c = p.pass_('O3', 'O2', t, style='overhead', fl=1.0, arc=3.0, mark='p_skip')   # V4 SYS-2: apex <= 3.4 m, ~1.0 s flight
+    c = p.pass_('O3', 'O2', t, style='overhead', fl=1.0, arc=3.4, mark='p_skip')   # V4 SYS-2: apex <= 3.4 m, ~1.0 s flight
     p.zone(t, {**zone_spots('R_CORNER'), 'X4': (5.95, 1.05), 'X2': (3.25, 4.75), 'X1': (0.0, 5.4)}, catch=c, onball='X4',
            react={'X4': -0.3, 'X5': 0.14, 'X3': 0.18, 'X1': 0.18, 'X2': 0.14})   # V4: 1.0 s skip
     # the corner drives middle: X4 stays in front, X5 slides over (the wall), pull-up jumper contested -> miss

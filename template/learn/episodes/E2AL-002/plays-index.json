@@ -1,7 +1,7 @@
 {
  "e2al2-rot": {
   "title": "E2AL-002 ch3: 2-3 rotations (top, wing, corner, reversal, skip)",
-  "duration": 16.904,
+  "duration": 16.872,
   "marks": {
    "start": 0.0,
    "top": 0.0,
@@ -16,22 +16,22 @@
    "p_rev2": 11.268,
    "p_rev2_c": 12.004,
    "p_skip": 13.904,
-   "p_skip_c": 14.904,
-   "end": 16.904
+   "p_skip_c": 14.872,
+   "end": 16.872
   }
  },
  "e2al2-hp": {
   "title": "E2AL-002 ch4: high post catch, then high post -> short corner",
-  "duration": 6.875,
+  "duration": 6.861,
   "marks": {
    "start": 0.0,
    "flash": 0.5,
-   "p_hp": 1.793,
-   "p_hp_c": 2.396,
-   "stepup": 1.793,
-   "p_sc": 3.896,
-   "p_sc_c": 4.675,
-   "end": 6.875
+   "p_hp": 1.779,
+   "p_hp_c": 2.382,
+   "stepup": 1.779,
+   "p_sc": 3.882,
+   "p_sc_c": 4.661,
+   "end": 6.861
   }
  },
  "e2al2-sc": {
@@ -97,7 +97,7 @@
  },
  "e2al2-reb": {
   "title": "E2AL-002 ch6: find a body, box out, rebound, outlet",
-  "duration": 9.444,
+  "duration": 9.338,
   "marks": {
    "start": 0.0,
    "shot": 0.9,
@@ -105,9 +105,9 @@
    "find": 1.02,
    "reb": 3.24,
    "p_outlet": 4.758,
-   "p_outlet_c": 5.832,
-   "run": 5.982,
-   "end": 9.444
+   "p_outlet_c": 5.726,
+   "run": 5.876,
+   "end": 9.338
   }
  },
  "e2al2-m-nobox": {
@@ -163,7 +163,7 @@
  },
  "e2al2-full": {
   "title": "E2AL-002 ch8: complete possession vs the 2-3 zone (contested shot, defensive rebound)",
-  "duration": 18.468,
+  "duration": 18.436,
   "marks": {
    "start": 0.0,
    "p_entry": 0.6,
@@ -181,15 +181,15 @@
    "p_kick": 9.438,
    "p_kick_c": 10.243,
    "p_skip": 11.243,
-   "p_skip_c": 12.243,
-   "drive": 12.793,
-   "wall": 13.393,
-   "shot": 14.255,
-   "rim": 15.175,
-   "boxout": 14.375,
-   "reb": 16.468,
-   "secured": 16.468,
-   "end": 18.468
+   "p_skip_c": 12.211,
+   "drive": 12.761,
+   "wall": 13.361,
+   "shot": 14.223,
+   "rim": 15.143,
+   "boxout": 14.343,
+   "reb": 16.436,
+   "secured": 16.436,
+   "end": 18.436
   }
  }
 }

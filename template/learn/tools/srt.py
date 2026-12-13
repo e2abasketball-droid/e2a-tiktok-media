@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """E2A Learn: SRT captions from fitted narration words ({text,start,end,line}). Cues break at sentence ends and keep
-<= 2 lines of <= 42 characters (YouTube / web player captions; the master itself has no burned-in subtitles).
+<= 2 lines of <= 42 characters, 1.0-7.0 s per cue (SYS-6) (YouTube / web player captions; the master itself has no burned-in subtitles).
   python3 learn/tools/srt.py words.json out.srt"""
 import json, sys
 
 MAXC = 84
+MAXD, MIND = 7.0, 1.0      # SYS-6: cue duration 1.0-7.0 s
 
 
 def ts(t):
@@ -43,14 +44,21 @@ def main(wf, out):
         end_sent = w['text'].endswith(('.', '?', '!', ':'))
         too_long = nxt is not None and (len(txt) + 1 + len(nxt['text']) > MAXC or not fits(txt + ' ' + nxt['text']))
         new_line = nxt is not None and nxt.get('line') != w.get('line')
-        if nxt is None or end_sent and len(txt) > 28 or too_long or new_line or (w['text'].endswith(',') and len(txt) > 60):
+        # SYS-6 (owner 13 Dec): a cue never lasts more than 7.0 s
+        too_slow = nxt is not None and nxt['end'] - cur[0]['start'] > MAXD
+        if nxt is None or end_sent and len(txt) > 28 or too_long or too_slow or new_line or (w['text'].endswith(',') and len(txt) > 60):
             cues.append((cur[0]['start'], w['end'], txt))
             cur = []
+    stats = []
     with open(out, 'w') as f:
         for k, (a, b, t) in enumerate(cues, 1):
             nxt = cues[k][0] - 0.04 if k < len(cues) else b + 0.6
-            f.write(f'{k}\n{ts(a)} --> {ts(max(b, min(b + 0.3, nxt)))}\n{wrap(t)}\n\n')
-    print(len(cues), 'cues')
+            e = max(b, min(b + 0.3, nxt))
+            e = max(e, min(a + MIND, nxt))            # SYS-6: at least 1.0 s on screen when the next cue allows it
+            f.write(f'{k}\n{ts(a)} --> {ts(e)}\n{wrap(t)}\n\n')
+            stats.append((e - a, max(len(x) for x in wrap(t).split('\n')), wrap(t).count('\n') + 1))
+    print(len(cues), 'cues; longest line', max(s[1] for s in stats), 'chars; max lines', max(s[2] for s in stats),
+          '; duration', round(min(s[0] for s in stats), 2), '-', round(max(s[0] for s in stats), 2), 's')
 
 
 if __name__ == '__main__':
