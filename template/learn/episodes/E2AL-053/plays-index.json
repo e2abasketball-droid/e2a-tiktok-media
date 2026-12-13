@@ -176,7 +176,7 @@
  },
  "e2al53-screen-good": {
   "title": "E2AL-053 screen away, switch by area (good)",
-  "duration": 9.208,
+  "duration": 8.715,
   "marks": {
    "start": 0.0,
    "p_left": 0.7,
@@ -186,8 +186,8 @@
    "p_back": 4.207,
    "p_back_c": 4.947,
    "p_corner": 5.947,
-   "p_corner_c": 7.408,
-   "end": 9.208
+   "p_corner_c": 6.915,
+   "end": 8.715
   },
   "calls": [
    {
@@ -206,16 +206,16 @@
  },
  "e2al53-hp-good": {
   "title": "E2AL-053 high post flash (good)",
-  "duration": 7.766,
+  "duration": 7.907,
   "marks": {
    "start": 0.0,
    "p_wing": 0.7,
    "p_wing_c": 1.44,
    "flash": 2.04,
-   "arrive": 3.826,
-   "p_back": 5.226,
-   "p_back_c": 5.966,
-   "end": 7.766
+   "arrive": 3.967,
+   "p_back": 5.367,
+   "p_back_c": 6.107,
+   "end": 7.907
   },
   "calls": [
    {
@@ -251,17 +251,17 @@
  },
  "e2al53-m5out": {
   "title": "E2AL-053 five-out: the corners belong to the back line",
-  "duration": 9.787,
+  "duration": 8.994,
   "marks": {
    "start": 0.0,
    "p_wing": 0.9,
    "p_wing_c": 1.64,
    "sink": 2.94,
    "p_skip": 4.24,
-   "p_skip_c": 6.001,
-   "p_up": 7.401,
-   "p_up_c": 8.187,
-   "end": 9.787
+   "p_skip_c": 5.208,
+   "p_up": 6.608,
+   "p_up_c": 7.394,
+   "end": 8.994
   },
   "calls": [
    {
@@ -350,16 +350,16 @@
  },
  "e2al53-flash": {
   "title": "E2AL-053 high-post flash: his defender goes with him",
-  "duration": 10.645,
+  "duration": 10.641,
   "marks": {
    "start": 0.0,
    "p_wing": 0.8,
    "p_wing_c": 1.54,
    "flash": 2.44,
-   "arrive": 4.632,
-   "p_back": 6.032,
-   "p_back_c": 6.772,
-   "end": 10.645
+   "arrive": 4.693,
+   "p_back": 6.093,
+   "p_back_c": 6.833,
+   "end": 10.641
   },
   "calls": [
    {
@@ -428,28 +428,28 @@
  },
  "e2al53-bline": {
   "title": "E2AL-053 baseline screen: X5 switches, X4 stays home",
-  "duration": 11.097,
+  "duration": 10.944,
   "marks": {
    "start": 0.0,
    "p_wing": 0.8,
    "p_wing_c": 1.54,
-   "screen": 2.878,
-   "bscr": 2.878,
-   "switch": 4.623,
-   "p_corner": 6.739,
-   "p_corner_c": 7.518,
-   "p_back": 8.818,
-   "p_back_c": 9.597,
-   "end": 11.097
+   "screen": 2.725,
+   "bscr": 2.725,
+   "switch": 4.47,
+   "p_corner": 6.586,
+   "p_corner_c": 7.365,
+   "p_back": 8.665,
+   "p_back_c": 9.444,
+   "end": 10.944
   },
   "calls": [
    {
-    "t": 2.278,
+    "t": 2.125,
     "player": "X5",
     "text": "SWITCH!"
    },
    {
-    "t": 2.478,
+    "t": 2.325,
     "player": "X4",
     "text": "SWITCH!"
    }
@@ -459,20 +459,20 @@
  },
  "e2al53-hilo-good": {
   "title": "E2AL-053 high post catch, high-low (good)",
-  "duration": 8.727,
+  "duration": 8.922,
   "marks": {
    "start": 0.0,
    "p_left": 0.8,
    "p_left_c": 1.55,
    "flash": 1.9,
-   "p_hp": 3.799,
-   "p_hp_c": 4.553,
-   "catch": 4.553,
-   "drop": 5.053,
-   "sink": 5.553,
-   "p_out": 6.453,
-   "p_out_c": 7.127,
-   "end": 8.727
+   "p_hp": 4.011,
+   "p_hp_c": 4.757,
+   "catch": 4.757,
+   "drop": 5.257,
+   "sink": 5.757,
+   "p_out": 6.657,
+   "p_out_c": 7.322,
+   "end": 8.922
   },
   "calls": [
    {
@@ -481,17 +481,17 @@
     "text": "FLASH!"
    },
    {
-    "t": 4.653,
+    "t": 4.857,
     "player": "X4",
     "text": "HIGH SIDE!"
    },
    {
-    "t": 4.853,
+    "t": 5.057,
     "player": "X2",
     "text": "I GOT THE LOB!"
    },
    {
-    "t": 6.553,
+    "t": 6.757,
     "player": "X2",
     "text": "BALL!"
    }
@@ -501,22 +501,22 @@
  },
  "e2al53-hilo-bad": {
   "title": "E2AL-053 high post catch, high-low (bad)",
-  "duration": 8.421,
+  "duration": 8.625,
   "marks": {
    "start": 0.0,
    "p_left": 0.8,
    "p_left_c": 1.55,
    "flash": 1.9,
-   "p_hp": 3.799,
-   "p_hp_c": 4.553,
-   "catch": 4.553,
-   "drop": 5.053,
-   "p_lob": 5.603,
-   "p_lob_c": 6.223,
-   "layup": 6.821,
-   "layup_in": 7.221,
-   "gather": 6.223,
-   "end": 8.421
+   "p_hp": 4.011,
+   "p_hp_c": 4.757,
+   "catch": 4.757,
+   "drop": 5.257,
+   "p_lob": 5.807,
+   "p_lob_c": 6.427,
+   "layup": 7.025,
+   "layup_in": 7.425,
+   "gather": 6.427,
+   "end": 8.625
   },
   "calls": [
    {
@@ -525,7 +525,7 @@
     "text": "FLASH!"
    },
    {
-    "t": 4.653,
+    "t": 4.857,
     "player": "X4",
     "text": "HIGH SIDE!"
    }
@@ -579,7 +579,7 @@
  },
  "e2al53-pen-bad": {
   "title": "E2AL-053 penetration and recovery (bad)",
-  "duration": 10.41,
+  "duration": 10.013,
   "marks": {
    "start": 0.0,
    "p_wing": 0.8,
@@ -591,10 +591,10 @@
    "p_kick_c": 5.175,
    "kick": 4.43,
    "p_skip": 6.275,
-   "p_skip_c": 7.64,
-   "shot": 8.14,
-   "shot_in": 9.21,
-   "end": 10.41
+   "p_skip_c": 7.243,
+   "shot": 7.743,
+   "shot_in": 8.813,
+   "end": 10.013
   },
   "calls": [
    {
@@ -665,7 +665,7 @@
  },
  "e2al53-ovl": {
   "title": "E2AL-053 overload and the skip pass",
-  "duration": 9.893,
+  "duration": 9.283,
   "marks": {
    "start": 0.0,
    "p_wing": 0.9,
@@ -676,8 +676,8 @@
    "p_back": 4.743,
    "p_back_c": 5.365,
    "p_skip": 6.415,
-   "p_skip_c": 7.993,
-   "end": 9.893
+   "p_skip_c": 7.383,
+   "end": 9.283
   },
   "calls": [
    {
@@ -743,7 +743,7 @@
  },
  "e2al53-stag-good": {
   "title": "E2AL-053 consecutive screens (good)",
-  "duration": 11.532,
+  "duration": 11.106,
   "marks": {
    "start": 0.0,
    "p_wing": 0.7,
@@ -754,10 +754,10 @@
    "s1": 3.484,
    "s2": 4.239,
    "p_top": 6.485,
-   "p_top_c": 7.693,
-   "p_back": 9.093,
-   "p_back_c": 10.032,
-   "end": 11.532
+   "p_top_c": 7.267,
+   "p_back": 8.667,
+   "p_back_c": 9.606,
+   "end": 11.106
   },
   "calls": [
    {

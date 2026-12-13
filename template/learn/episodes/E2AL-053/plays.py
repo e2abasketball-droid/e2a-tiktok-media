@@ -112,7 +112,8 @@ def m5out():
     return reg(p, end=c3 + 1.6)
 
 
-FOUR_ONE = {'O1': (-2.45, 8.4), 'O2': (2.45, 8.4), 'O3': (-5.8, 4.8), 'O4': (5.8, 4.8), 'O5': (0.45, 2.75)}
+# V2 (C-053-1, three seconds): the post sits on the block, outside the restricted area
+FOUR_ONE = {'O1': (-2.45, 8.4), 'O2': (2.45, 8.4), 'O3': (-5.8, 4.8), 'O4': (5.8, 4.8), 'O5': (-2.75, 2.6)}
 
 
 def m4o1i():
@@ -128,7 +129,8 @@ def m4o1i():
     return reg(p, end=c4 + 1.6)
 
 
-THREE_TWO = {'O1': (0.0, 8.9), 'O2': (5.0, 6.6), 'O3': (-5.0, 6.6), 'O4': (-2.15, 2.0), 'O5': (2.15, 2.0)}
+# V2 (C-053-1): one post on each outside block (V1 +-2.15 = inside the lane for the whole play)
+THREE_TWO = {'O1': (0.0, 8.9), 'O2': (5.0, 6.6), 'O3': (-5.0, 6.6), 'O4': (-2.75, 2.0), 'O5': (2.75, 2.0)}
 
 
 def m3o2i():
@@ -169,11 +171,18 @@ def flash():
     p.match(0.0)
     c = p.pass_('O1', 'O2', 0.8, mark='p_wing')
     tf = r3(c + 0.9)
-    p.move('O3', tf, [(-3.2, 6.1), (-0.6, 5.55), (0.75, 5.45)], 'cut', vmax=4.3, tag='flash')
+    p.move('O3', tf, [(-2.7, 6.45), (0.75, 6.1)], 'cut', vmax=4.0, tag='flash')   # V2: high post on the line (3 s)
     tar = p.m['O3'].t
     p.mark('flash', tf)
     p.mark('arrive', tar)
-    p.force('X3', r3(tf - 0.05), r3(tar + 1.8), lambda t: tw(p.m['O3'].at(min(t + 0.18, tar)), p.m['O2'].at(t), 0.8))
+    a3, t03 = p.rule_pos('X3', tf - 0.05), tf - 0.05
+
+    def f3(t):   # V2: eased in from his spot (the shorter flash path made the V1 snap 12.7 m/s2)
+        u = min(1.0, max(0.0, (t - t03) / 0.5))
+        u = u * u * (3 - 2 * u)
+        h = tw(p.m['O3'].at(min(t + 0.18, tar)), p.m['O2'].at(t), 0.8)
+        return (a3[0] + (h[0] - a3[0]) * u, a3[1] + (h[1] - a3[1]) * u)
+    p.force('X3', r3(tf - 0.05), r3(tar + 1.8), f3)
     p.call(r3(tf + 0.15), 'X3', 'FLASH!')
     p.call(r3(tf + 0.45), 'X4', 'RIM!')
     p.hold_to(r3(tar + 1.4))
@@ -229,10 +238,10 @@ def bline():
     p = new('bline', 'baseline screen: X5 switches, X4 stays home')
     p.match(0.0)
     c = p.pass_('O1', 'O2', 0.8, mark='p_wing')
-    scr = (0.95, 1.65)
-    p.move('O5', r3(c + 0.1), [(2.0, 1.75), scr], 'jog', tag='baseline screen')
+    scr = (1.45, 1.65)   # V2 (C-053-1): screen nearer the lane line, less time in the restricted area
+    p.move('O5', r3(c + 0.1), [(2.3, 1.75), scr], 'jog', tag='baseline screen')
     tset = p.m['O5'].t
-    p.hold_until('O5', r3(tset + 1.5))
+    p.hold_until('O5', r3(tset + 1.4))
     tg = r3(tset - 0.25)
     p.move('O4', tg, [(-5.0, 0.95), (-2.0, 0.85), (0.6, 0.72), (2.6, 0.8), (5.0, 1.0), (6.75, 1.35)], 'cut', vmax=4.4, tag='baseline run')
     p.mark('screen', tset)
@@ -241,9 +250,9 @@ def bline():
     p.call(r3(tset - 0.4), 'X4', 'SWITCH!')
     p.assign(r3(tx), 'X5', 'O4')
     p.assign(r3(tx), 'X4', 'O5')
-    p.screen('O5', 'X4', tset, r3(tset + 1.5), contact=None, kind='away', hit=False, label='bscr')
+    p.screen('O5', 'X4', tset, r3(tset + 1.4), contact=None, kind='away', hit=False, label='bscr')
     p.mark('switch', r3(tx))
-    p.move('O5', r3(tset + 1.55), [(2.4, 2.4)], 'jog', tag='post re-posts')
+    p.move('O5', r3(tset + 1.45), [(2.95, 2.4)], 'run', tag='post re-posts')   # V2: on the block, outside (3 s)
     c2 = p.pass_('O2', 'O4', r3(max(c + 1.2, p.m['O4'].t + 0.2)), mark='p_corner')
     c3 = p.pass_('O4', 'O2', r3(c2 + 1.3), mark='p_back')
     return reg(p, end=c3 + 1.5)
@@ -258,7 +267,7 @@ def hilo(mode='good'):
     p.match(0.0)
     c = p.pass_('O1', 'O3', 0.8, mark='p_left')
     tf = r3(c + 0.35)
-    p.move('O5', tf, [(1.6, 3.4), (0.45, 5.6)], 'cut', vmax=4.2, tag='flash')
+    p.move('O5', tf, [(1.9, 3.6), (0.45, 6.3)], 'cut', vmax=4.2, tag='flash')   # V2: high post on the line (3 s)
     tar = p.m['O5'].t
     p.mark('flash', tf)
     p.force('X5', r3(tf - 0.05), r3(tar + 0.3), lambda t: tw(p.m['O5'].at(min(t + 0.2, tar)), p.m['O3'].at(t), 0.75))
@@ -268,7 +277,7 @@ def hilo(mode='good'):
     p.mark('catch', c2)
     p.act('O5', {'type': 'face', 'face': 'rim', 'from': r3(c2 + 0.25), 'to': r3(c2 + 1.0)})
     # O4 seals: steps up the lane line to the mid block, his defender on the high side (between him and the high post)
-    p.move('O4', r3(c2 - 0.2), [(-1.55, 2.55)], 'jog', tag='seal')
+    p.move('O4', r3(c2 - 0.2), [(-2.72, 2.7)], 'jog', tag='seal')   # V2: seals on the block, outside (3 s)
     p.no_avoid = {'X4': (c2 - 0.3, 99)}
     hs = lambda t: tw(p.m['O4'].at(t), p.m['O5'].at(t), 0.78)
     a4, t04 = p.rule_pos('X4', c2 - 0.3), c2 - 0.3
@@ -604,6 +613,47 @@ def rebwrong():
     return reg(p, mistake=True)
 
 
+# ============================================================================== V2 local copies of two E2AL-024 plays
+# (C-053-1, three seconds). E2AL-024's file stays read-only; these are its twog() / hp('good') with the post outside the
+# restricted area. Same rules, same assignments, same calls.
+def twog():
+    """two guards: X1 / X2 take the guards, the back line stays a two-three (X3 left, X4 middle post, X5 right)."""
+    # V2: the post on the left block outside the lane (V1 (-0.9, 4.3): 7.9 s in the restricted area)
+    off = {'O1': (-2.45, 8.4), 'O2': (2.45, 8.4), 'O3': (-5.9, 3.0), 'O4': (5.9, 3.0), 'O5': (-2.8, 3.5)}
+    st = {'X1': (-1.9, 7.1), 'X2': (1.9, 7.1), 'X3': (-3.9, 2.4), 'X4': (-1.7, 2.9), 'X5': (3.6, 2.7)}
+    p = new('twog', 'two guards: the 2-3 stays a 2-3', off=off, start=st)
+    p.paint_sink = False
+    p.tune['X4'] = {'min_off': 1.0}
+    p.match(0.0, {'X1': 'O1', 'X2': 'O2', 'X3': 'O3', 'X4': 'O5', 'X5': 'O4'})
+    c = p.pass_('O1', 'O2', 1.4, mark='p_guard')
+    c2 = p.pass_('O2', 'O4', r3(c + 1.3), mark='p_wing')
+    c3 = p.pass_('O4', 'O2', r3(c2 + 1.4), mark='p_back')
+    return reg(p, end=c3 + 1.4)
+
+
+def hp_good():
+    """ball to the right wing; O5 flashes from the block to the high post: X5 goes with him (ball side, hand in the
+    lane), X4 steps into the paint (rim); O2 has nothing and swings it back."""
+    p = new('hp-good', 'high post flash (good)', ball='O1')
+    p.match(0.0)
+    c = p.pass_('O1', 'O2', 0.7, mark='p_wing')
+    tf = r3(c + 0.6)
+    # V2: the flash ends on the free-throw line (V1 (0.55, 5.45): 5.1 s in the restricted area)
+    p.move('O5', tf, [(2.5, 3.8), (0.55, 6.1)], 'cut', vmax=4.4, tag='flash')
+    tar = p.m['O5'].t
+    p.mark('flash', tf)
+    p.mark('arrive', tar)
+    rim = (-0.55, 2.5)
+    p.tune['X5'] = {'a1': 0.32, 'b1': 0.45}
+    p.force('X5', r3(tf - 0.1), r3(tar + 0.4), lambda t: tw(p.m['O5'].at(min(t + 0.2, tar)), p.m['O2'].at(t), 0.75))
+    p.force('X4', r3(tf + 0.15), 99, lerp_path([(tf + 0.15, p.rule_pos('X4', tf + 0.15)), (tar + 0.3, rim)]))
+    p.call(r3(tf + 0.2), 'X5', 'FLASH!')
+    p.call(r3(tf + 0.4), 'X4', 'I GOT THE RIM!')
+    p.hold_to(r3(tar + 1.4)) if p.holder == 'O2' else None
+    c2 = p.pass_('O2', 'O1', r3(tar + 1.4), mark='p_back')
+    return reg(p, end=c2 + 1.8)
+
+
 # ============================================================================== CH10 game 2: pin-down, then a ball screen
 def g2():
     """pin-down on the left switched by area (X3 takes O4, X4 the screener O3); O1 -> O4 -> O1; ball screen by O5 for
@@ -638,6 +688,7 @@ def g2():
     end = p.dribble('O1', r3(ts - 0.35), r3(ts + 1.55), [(0.5, 9.3), (1.7, 9.15), (3.1, 7.7)], kind='jog', mark='use')
     p.screen('O5', 'X1', ts, r3(ts + 0.95), contact=hit, kind='ball', label='bscreen')
     p.move('O5', r3(ts + 1.0), [(1.9, 5.6), (2.35, 3.4)], 'run', tag='roll')
+    p.move('O5', r3(p.m['O5'].t + 0.7), [(3.05, 2.9)], 'jog', tag='clears the lane')   # V2 (C-053-1): three seconds
     x1a = p.rule_pos('X1', ts - 0.1)
     p.force('X1', r3(ts - 0.05), r3(end + 0.2), lerp_path([(ts - 0.05, x1a), (hit + 0.2, (0.7, 9.0)), (end - 0.2, (2.55, 8.65)), (end + 0.2, (2.8, 8.4))]))
     show = (1.95, 7.35)
@@ -653,10 +704,10 @@ def g2():
 
 if __name__ == '__main__':
     # reused 024 functions (identical rules), as e2al53-*
-    p24.form(); p24.twog(); p24.rules(); p24.bscreen()
+    p24.form(); twog(); p24.rules(); p24.bscreen()   # V2: local twog (3 s)
     for m in ('good', 'double', 'zone'):
         p24.cut(m)
-    p24.screen('good'); p24.hp('good'); p24.reb('good')
+    p24.screen('good'); hp_good(); p24.reb('good')   # V2: local hp good (3 s)
     # new
     m5out(); m4o1i(); m3o2i()
     basecut(); flash()

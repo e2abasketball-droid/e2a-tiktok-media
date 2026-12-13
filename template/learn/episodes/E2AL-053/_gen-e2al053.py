@@ -65,7 +65,8 @@ CAM_HIGH_P = cam(COURT, pitch=58, safe=(0.04, 0.34, 0.12, 0.09))
 CAM_CUT = cam((-7.0, 7.0, 0.2, 8.0), pitch=40, yaw=-8, safe=(0.05, 0.05, 0.13, 0.12))  # the cut through the lane
 CAM_CUT_P = cam((-7.0, 7.0, 0.2, 8.0), pitch=40, yaw=-8, safe=(0.05, 0.34, 0.13, 0.12))
 CAM_LANE = cam((-5.2, 1.6, 0.6, 7.2), pitch=34, yaw=-14, safe=(0.06, 0.06, 0.14, 0.12))  # the hand-off at the lane line
-CAM_PAINT = cam((-3.6, 3.6, 0.0, 6.6), pitch=36, yaw=8, safe=(0.06, 0.06, 0.14, 0.12))   # high post / rim / rebounds
+# V2 (C-053-4 / SYS-9): the region reaches the top (O1 at y 8.9 was cut at the bottom of the frame); bottom safe clears the legend
+CAM_PAINT = cam((-3.6, 3.6, 0.0, 9.3), pitch=40, yaw=8, safe=(0.06, 0.06, 0.16, 0.12))   # high post / rim / rebounds
 CAM_RIGHT = cam((-1.5, 7.3, 0.0, 9.4), pitch=38, yaw=10, safe=(0.05, 0.05, 0.13, 0.12))   # screen away / right corner
 CAM_INTRO = {**CAM_MAIN, 'yaw': -24, 'pitch': 46, 'dist': round(CAM_MAIN['dist'] * 0.92, 3)}
 key = lambda at, rig, ease='inOut': {'at': r3(at), 'rig': rig, 'ease': ease}
@@ -228,7 +229,7 @@ def build(words, voice, music=None):
     cg = M['cut-good']
     CAM_LEFT = cam((-7.3, 1.5, 0.0, 9.4), pitch=38, yaw=-10, safe=(0.05, 0.05, 0.13, 0.12))
     CAM_LEFT_P = cam((-7.3, 1.5, 0.0, 9.4), pitch=38, yaw=-10, safe=(0.05, 0.34, 0.13, 0.12))
-    CAM_BASE = cam((-7.2, 7.2, 0.0, 5.0), pitch=40, yaw=0, safe=(0.05, 0.05, 0.13, 0.12))
+    CAM_BASE = cam((-7.2, 7.2, 0.0, 9.3), pitch=44, yaw=0, safe=(0.05, 0.05, 0.16, 0.12))   # V2 (C-053-4): O1 / X1 in frame, nobody under the legend
 
     def lin(sid, t0, t1, play, p0, rate=0.9, cams=None, ov=(), scr=(), p1=None):
         """linear time map from play time p0 (rate <= 1, or ending at p1); clamps to the play's end (freeze)"""
@@ -255,10 +256,10 @@ def build(words, voice, music=None):
         {'text': 'Every screen', 'at': r3(W(0, 'screen') - 0.1), 'tone': 'white'}])
 
     # =========================================================================================== CH1 STRUCTURE
-    card(1, 'The advanced continuation of lesson 24')
+    card(1, 'One 2-3 matchup, exact rules')   # V2 (SYS-11): no cross-reference
     t0, t1 = cut['ch1'], end_of(1)
     lin('01-playbook', t0, t1, 'cut-good', 0.3, 0.8, [key(t0, CAM_MAIN), key(t1, CAM_CUT)], std(t0, t1) + mlinks('cut-good', t0, t1) + calls('cut-good'))
-    item('name', S(1), t1, text='THE E2A 2-3 MATCHUP', sub='Lesson 24: the idea. Lesson 53: the playbook.', kicker='ADVANCED')
+    item('name', S(1), t1, text='THE MATCHUP ZONE DEFENSE', sub='The playbook: one 2-3 matchup, exact rules', kicker='ADVANCED')   # V2 (C-053-3)
     t0, t1 = end_of(1), end_of(2)
     lin('01-base', t0, t1, 'form', 0.0, p1=1.4, cams=[key(t0, CAM_HIGH), key(t1, push(CAM_HIGH, 0.96), 'linear')],
         ov=std(t0, t1) + [band(['X1', 'X2'], W(2, 'Two') - 0.1, t1), band(['X3', 'X4', 'X5'], W(2, 'three') - 0.1, t1)])
@@ -335,7 +336,7 @@ def build(words, voice, music=None):
     frz('03-balance', t0, t1, 'm3o2i', M['m3o2i']['p_left_c'] + 0.8, CAM_PANEL, std(t0, t1) + mlinks('m3o2i', t0, t1) + [rim(W(16, 'rim') - 0.2, t1)])
     item('point', S(16) - 0.1, t1 + 0.2, heading='One balance', items=[
         {'text': 'Five matched', 'at': r3(W(16, 'five') - 0.1)}, {'text': 'The rim protected', 'at': r3(W(16, 'rim') - 0.2)},
-        {'text': 'The weak side in the paint', 'at': r3(W(16, 'weak') - 0.1), 'tone': 'white'}])
+        {'text': 'Weak side in the paint', 'at': r3(W(16, 'weak') - 0.1), 'tone': 'white'}])
 
     # =========================================================================================== CH4 CUTTERS
     card(4, 'Follow, or transfer?')
@@ -451,7 +452,7 @@ def build(words, voice, music=None):
     clip('08-quick', t0, t1, 'quick', [(t0, 0.4), (W(37, 'jumps') - 0.1, qk['p1'] + 0.3), (t1, qk['lane1'] + 1.2)], [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
          std(t0, t1) + calls('quick') + allp('quick', t0, t1) + mlinks('quick', t0, t1, ids=['X1', 'X4']) + [route('O1', qk['p1'], qk['lane1'] + 0.8, t0, t1, WHITE, True), ring('X1', S(37), t1, GOLD, 1.0, True)],
          [pin('X1', 'JUMP TO THE BALL', W(37, 'jumps') - 0.1, t1, 'gold')], maxv=0.7)
-    item('caption', W(37, 'behind') - 0.3, t1, text='THE CUT GOES BEHIND HIM')
+    item('caption', W(37, 'behind') - 0.3, t1, text='CUT BEHIND HIM')   # V2 (SYS-7): readable in 1.5 s
     st_ = M['stag-good']
     t0, t1 = end_of(37), end_of(38)
     clip('08-stag', t0, t1, 'stag-good', [(t0, st_['s1'] - 0.5), (t1, st_['p_top_c'] + 0.2)], [key(t0, CAM_LEFT), key(t1, CAM_LEFT)],
@@ -546,6 +547,24 @@ def build(words, voice, music=None):
     item('bug', W(0, 'Now'), cut['outro'])
     item('progress', W(0, 'Now'), cut['outro'], marks=[r3(c) for c in chs[1:]], end=r3(cut['outro']))
 
+    # SYS-7 (13 Dec 2026, owner QA, as E2AL-017 V2): reading time. A caption needs words / 3.3 + 0.6 s; a short one keeps its
+    # 'from' (voice anchor) and is held longer, up to the next caption. Whatever still cannot be read is reported.
+    caps = sorted([o for o in learn if o['type'] == 'caption'], key=lambda o: o['from'])
+    for c, nx in zip(caps, caps[1:] + [None]):
+        need = len((c['text'] + ' ' + c.get('sub', '')).split()) / 3.3 + 0.6
+        if c['to'] - c['from'] < need - 1e-3:
+            c['to'] = r3(min(c['from'] + need, nx['from'] if nx else c['from'] + need))
+            if c['to'] - c['from'] < need - 0.05:
+                print(f"SYS-7 short caption {c['from']:.2f} {c['to'] - c['from']:.2f}s < {need:.2f}s: {c['text']}", file=sys.stderr)
+    pts = sorted([o for o in learn if o['type'] == 'point'], key=lambda o: o['from'])
+    for c, nx in zip(pts, pts[1:] + [None]):
+        need = max(it['at'] + len(it['text'].split()) / 3.3 + 0.6 for it in c['items'])
+        if c['to'] < need - 1e-3:
+            nxc = min([o['from'] + 0.2 for o in learn if o['type'] in ('chapter', 'diagram', 'summary', 'outro') and o['from'] > c['from']] or [need])
+            c['to'] = r3(max(c['to'], min(need, nx['from'] if nx else need, nxc)))
+            if c['to'] < need - 0.05:
+                print(f"SYS-7 short point panel {c['from']:.2f} '{c['heading']}': last item {c['to'] - max(i['at'] for i in c['items']):.2f}s", file=sys.stderr)
+
     shots.sort(key=lambda sh: sh['at'])
     ep = {'id': 'e2al-053-2-3-matchup-zone-defense', 'title': 'E2A LEARN 053 - The 2-3 Matchup Zone Defense', 'fps': 30, 'voice': voice,
           'tail': r3(END - words[-1]['end']), 'autoSfx': False, 'pinV2': True, 'env': 'cinema', 'athleteRenderer': 'v33',
@@ -569,6 +588,14 @@ if __name__ == '__main__':
     ap.add_argument('--meta')
     a = ap.parse_args()
     props, meta = build(json.load(open(a.words)), a.voice, a.music)
+    # SYS-3 (13 Dec 2026): a caption never covers the ball or the ball carrier (bottom strip -> top, else fail)
+    sys.path.insert(0, os.path.join(T, 'learn', 'tools'))
+    from caption_cover import place_captions  # noqa: E402
+    left = place_captions(props)
+    assert not left, ('SYS-3: captions cover the action at the bottom and at the top: reframe', left)
+    tops = [round(c['from'], 2) for c in props['learn'] if c.get('pos') == 'top']
+    if tops:
+        print('SYS-3 captions moved to the top at', tops, file=sys.stderr)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     json.dump(props, open(a.out, 'w'))
     if a.meta:

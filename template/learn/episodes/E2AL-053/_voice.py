@@ -25,6 +25,10 @@ LEAD, TAIL = _P['lead'], _P['tail']
 # extra silence (s) AFTER script line index k (see script.json): the picture keeps playing while the narrator waits
 PAUSES = {int(k): v for k, v in _P['after_line'].items()}
 MID = {}            # no in-line pauses: the incorrect clips land on the correction word inside the line
+# V2 (audit C-053-3 / SYS-11, no new voice): words REMOVED from the take, (line, first word, first word kept). The cut
+# runs from the pause cut before the first word (or the quietest point of the measured silence before it) to the
+# quietest point of the measured silence before the kept word; the dropped words leave fit.words entirely.
+DROP = [(1, 'Lesson', 'This')]   # "Lesson twenty-four built the idea." -> the line starts at "This is the playbook"
 norm = lambda s: re.sub('[^a-z0-9]', '', s.lower())
 
 
@@ -83,12 +87,35 @@ def main():
         q = (b - a) / 4
         c = quietest(x, a + q, b - q)          # middle half of the measured silence: farthest from both words
         cuts.append({'after_line': k, 'after_word': None if j < 0 else L[k][j]['w'], 'silence': [round(a, 3), round(b, 3)], 'cut': round(c, 4), 'pause': pause})
-    # assemble: lead + take with inserted silence + tail
+    drops = []
+    for k, w0, w1 in DROP:
+        nl = [norm(w['w']) for w in L[k]]
+        i0, i1 = nl.index(norm(w0)), nl.index(norm(w1))
+        prev_e = L[k][i0 - 1]['e'] if i0 > 0 else L[k - 1][-1]['e']
+        before = [c['cut'] for c in cuts if prev_e - 0.05 <= c['cut'] <= L[k][i0]['s'] + 0.05]
+        if before:
+            a = before[0]
+        else:
+            ss = [(p, q) for p, q in sil_short if q > prev_e - 0.3 and p < L[k][i0]['s'] + 0.3]
+            assert ss, ('no silence before', w0)
+            a = quietest(x, max(ss[0][0], prev_e), min(ss[0][1], L[k][i0]['s']))
+        e, s_ = L[k][i1 - 1]['e'], L[k][i1]['s']
+        ss = [(p, q) for p, q in sil_short if q > e - 0.3 and p < s_ + 0.3 and q - p >= 0.1]
+        assert ss, ('no silence before', w1)
+        p, q = min(ss, key=lambda pq: abs((pq[0] + pq[1]) / 2 - (e + s_) / 2))
+        b = quietest(x, p + (q - p) / 4, q - (q - p) / 4)
+        drops.append({'line': k, 'words': [w['w'] for w in L[k][i0:i1]], 'take': [round(a, 4), round(b, 4)], 'silence_after': [round(p, 3), round(q, 3)]})
+    # assemble: lead + take with inserted silence (and V2 drops) + tail
+    ev = sorted([(c['cut'], 0, c) for c in cuts] + [(d['take'][0], 1, d) for d in drops], key=lambda e: (e[0], e[1]))
     parts, last = [np.zeros(int(LEAD * SR), np.float32)], 0
-    for c in cuts:
-        ci = int(round(c['cut'] * SR))
-        parts += [x[last:ci], np.zeros(int(round(c['pause'] * SR)), np.float32)]
-        last = ci
+    for t, kind, o in ev:
+        ci = int(round(t * SR))
+        parts.append(x[last:ci])
+        if kind == 0:
+            parts.append(np.zeros(int(round(o['pause'] * SR)), np.float32))
+            last = ci
+        else:
+            last = int(round(o['take'][1] * SR))
     parts += [x[last:], np.zeros(int(TAIL * SR), np.float32)]
     y = np.concatenate(parts)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
@@ -96,11 +123,14 @@ def main():
                    input=y.tobytes(), check=True)
 
     def shift(t):
-        return LEAD + t + sum(c['pause'] for c in cuts if c['cut'] <= t)
+        return LEAD + t + sum(c['pause'] for c in cuts if c['cut'] <= t) - sum(d['take'][1] - d['take'][0] for d in drops if d['take'][1] <= t)
 
+    dropped = lambda w: any(d['take'][0] <= w['s'] < d['take'][1] for d in drops)
     fit = []
     for k, seg in enumerate(L):
         for w in seg:
+            if dropped(w):
+                continue
             # Scribe pads a word's end up to the next word: a word must not swallow an inserted pause (end <= the cut)
             e = min([w['e']] + [c['cut'] for c in cuts if w['s'] < c['cut'] < w['e']])
             fit.append({'text': w['w'], 'start': round(shift(w['s']), 3), 'end': round(shift(e - 1e-4), 3), 'line': k})
@@ -114,9 +144,9 @@ def main():
     order = all(fit[j]['start'] <= fit[j + 1]['start'] + 1e-6 for j in range(len(fit) - 1))
     dur = len(y) / SR
     json.dump(fit, open(os.path.join(D, 'e2al053.fit.words.json'), 'w'))
-    rep = {'take_s': round(len(x) / SR, 3), 'voice_s': round(dur, 3), 'lead': LEAD, 'tail': TAIL, 'cuts': cuts,
+    rep = {'drops': drops, 'take_s': round(len(x) / SR, 3), 'voice_s': round(dur, 3), 'lead': LEAD, 'tail': TAIL, 'cuts': cuts,
            'skipped_boundaries': skipped, 'cuts_not_silent(>-50dB)': bad, 'words_in_order': order,
-           'lines': [{'k': k, 'start': fit[sum(len(s) for s in L[:k])]['start'], 'end': fit[sum(len(s) for s in L[:k + 1]) - 1]['end']} for k in range(len(L))]}
+           'lines': [{'k': k, 'start': min(f['start'] for f in fit if f['line'] == k), 'end': max(f['end'] for f in fit if f['line'] == k)} for k in range(len(L))]}
     json.dump(rep, open(os.path.join(D, 'voice-fit.json'), 'w'), indent=1)
     print(f"voice {dur:.2f} s, {len(cuts)} pauses, skipped {skipped}, loud cuts {bad}, order {order}")
 

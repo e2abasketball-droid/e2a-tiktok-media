@@ -1,18 +1,18 @@
 {
- "duration": 416.441,
+ "duration": 414.218,
  "cuts": {
-  "ch1": 11.53,
-  "ch2": 35.82,
-  "ch3": 90.44,
-  "ch4": 125.58,
-  "ch5": 160.6,
-  "ch6": 195.41,
-  "ch7": 220.91,
-  "ch8": 246.693,
-  "ch9": 275.53,
-  "ch10": 336.875,
-  "summary": 394.916,
-  "outro": 409.661
+  "ch1": 11.627,
+  "ch2": 33.597,
+  "ch3": 88.217,
+  "ch4": 123.357,
+  "ch5": 158.377,
+  "ch6": 193.187,
+  "ch7": 218.687,
+  "ch8": 244.47,
+  "ch9": 273.307,
+  "ch10": 334.652,
+  "summary": 392.693,
+  "outro": 407.438
  },
  "chapters": [
   {
@@ -23,52 +23,52 @@
   {
    "n": 1,
    "title": "Understanding the 2-3 matchup structure",
-   "start": 11.53
+   "start": 11.627
   },
   {
    "n": 2,
    "title": "Establishing the defensive rules",
-   "start": 35.82
+   "start": 33.597
   },
   {
    "n": 3,
    "title": "Matching the offensive alignment",
-   "start": 90.44
+   "start": 88.217
   },
   {
    "n": 4,
    "title": "Defending cutters",
-   "start": 125.58
+   "start": 123.357
   },
   {
    "n": 5,
    "title": "Defending screening actions",
-   "start": 160.6
+   "start": 158.377
   },
   {
    "n": 6,
    "title": "High-post and interior protection",
-   "start": 195.41
+   "start": 193.187
   },
   {
    "n": 7,
    "title": "Recovering the defensive structure",
-   "start": 220.91
+   "start": 218.687
   },
   {
    "n": 8,
    "title": "Defending offensive counters",
-   "start": 246.693
+   "start": 244.47
   },
   {
    "n": 9,
    "title": "Common mistakes",
-   "start": 275.53
+   "start": 273.307
   },
   {
    "n": 10,
    "title": "Complete game situations",
-   "start": 336.875
+   "start": 334.652
   }
  ],
  "speeds": {
@@ -110,7 +110,7 @@
    0.52
   ],
   "02-r6": [
-   0.57
+   0.6
   ],
   "02-r7": [
    0.0
@@ -146,7 +146,7 @@
    0.9
   ],
   "04-flash": [
-   0.7,
+   0.71,
    0.57
   ],
   "04-rule": [
@@ -174,7 +174,7 @@
   ],
   "06-catch": [
    0.9,
-   0.35
+   0.4
   ],
   "06-drop": [
    0.16
@@ -205,14 +205,14 @@
   ],
   "08-skip": [
    0.9,
-   0.64
+   0.53
   ],
   "08-quick": [
    0.31,
    0.7
   ],
   "08-stag": [
-   0.95
+   0.87
   ],
   "08-stag-bad": [
    1.0
@@ -313,11 +313,11 @@
    ]
   ],
   "03-5out-skip": [
-   1.25,
+   0.46,
    4.51,
    [
     4.51,
-    6.9,
+    6.11,
     5.65
    ]
   ],
@@ -354,12 +354,12 @@
    ]
   ],
   "06-catch": [
-   1.03,
+   1.23,
    7.17,
    [
     3.25,
-    4.55,
-    3.53
+    4.76,
+    3.52
    ]
   ],
   "07-rotate": [
@@ -486,12 +486,12 @@
   "PAINT": {
    "type": "orbit",
    "target": [
-    0.363,
-    3.376,
+    0.542,
+    4.88,
     0.6
    ],
-   "dist": 14.638,
-   "pitch": 36,
+   "dist": 18.738,
+   "pitch": 40,
    "yaw": 8,
    "fov": 38
   },
