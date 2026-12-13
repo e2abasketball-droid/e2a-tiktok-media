@@ -4,7 +4,7 @@
   "duration": 6.263,
   "marks": {
    "start": 0.0,
-   "skip": 0.9,
+   "skip": 1.4,
    "skip_c": 2.4,
    "catch": 2.4,
    "arrive": 2.94,
@@ -42,7 +42,7 @@
   "duration": 5.02,
   "marks": {
    "start": 0.0,
-   "skip": 0.9,
+   "skip": 1.4,
    "skip_c": 2.4,
    "catch": 2.4,
    "arrive": 3.89,
@@ -80,7 +80,7 @@
   "duration": 7.611,
   "marks": {
    "start": 0.0,
-   "skip": 0.9,
+   "skip": 1.4,
    "skip_c": 2.4,
    "catch": 2.4,
    "arrive": 2.96,
@@ -120,7 +120,7 @@
   "duration": 6.77,
   "marks": {
    "start": 0.0,
-   "skip": 0.9,
+   "skip": 1.4,
    "skip_c": 2.4,
    "catch": 2.4,
    "arrive": 2.72,
@@ -160,7 +160,7 @@
   "duration": 9.676,
   "marks": {
    "start": 0.0,
-   "skip": 0.9,
+   "skip": 1.4,
    "skip_c": 2.4,
    "catch": 2.4,
    "arrive": 2.94,
@@ -285,7 +285,7 @@
   "duration": 8.655,
   "marks": {
    "start": 0.0,
-   "skip": 0.9,
+   "skip": 1.4,
    "skip_c": 2.4,
    "catch": 2.4,
    "arrive": 2.96,
@@ -397,18 +397,18 @@
  },
  "e2al16-long": {
   "title": "E2AL-016 long rotation: baseline drive, low man, kick to the far corner, long closeout",
-  "duration": 8.409,
+  "duration": 8.289,
   "marks": {
    "start": 0.0,
    "drive": 0.8,
    "lowman": 1.35,
    "sink": 1.5,
    "kick": 3.3,
-   "kick_c": 4.734,
-   "arrive": 5.36,
-   "swing": 6.36,
-   "swing_c": 7.109,
-   "end": 8.409
+   "kick_c": 4.35,
+   "arrive": 5.24,
+   "swing": 6.24,
+   "swing_c": 6.989,
+   "end": 8.289
   },
   "calls": [
    {
@@ -432,10 +432,10 @@
     "x": "X3",
     "o": "O4",
     "style": "long",
-    "t0": 3.32,
-    "t_chop": 4.4,
-    "t_spot": 5.24,
-    "arrive": 5.36,
+    "t0": 3.2,
+    "t_chop": 4.28,
+    "t_spot": 5.12,
+    "arrive": 5.24,
     "spot": [
      -5.542,
      1.633
@@ -456,7 +456,7 @@
   "duration": 6.848,
   "marks": {
    "start": 0.0,
-   "skip": 0.9,
+   "skip": 1.4,
    "skip_c": 2.4,
    "catch": 2.4,
    "arrive": 3.31,
@@ -496,7 +496,7 @@
   "duration": 8.748,
   "marks": {
    "start": 0.0,
-   "skip": 0.9,
+   "skip": 1.4,
    "skip_c": 2.4,
    "catch": 2.4,
    "arrive": 2.95,
@@ -538,7 +538,7 @@
   "duration": 8.118,
   "marks": {
    "start": 0.0,
-   "skip": 0.9,
+   "skip": 1.4,
    "skip_c": 2.4,
    "catch": 2.4,
    "arrive": 2.97,
@@ -579,7 +579,7 @@
   "duration": 7.255,
   "marks": {
    "start": 0.0,
-   "skip": 0.9,
+   "skip": 1.4,
    "skip_c": 2.4,
    "catch": 2.4,
    "arrive": 2.78,
@@ -616,7 +616,7 @@
  },
  "e2al16-pos": {
   "title": "E2AL-016 full possession: closeout, help and recover, closeout, baseline drive, long rotation",
-  "duration": 16.154,
+  "duration": 16.034,
   "marks": {
    "start": 0.0,
    "p1": 0.9,
@@ -632,11 +632,11 @@
    "d2": 8.445,
    "lowman": 8.695,
    "kick2": 10.945,
-   "kick2_c": 12.379,
-   "p5": 14.005,
-   "p5_c": 14.754,
-   "end_pos": 15.754,
-   "end": 16.154
+   "kick2_c": 11.995,
+   "p5": 13.885,
+   "p5_c": 14.634,
+   "end_pos": 15.634,
+   "end": 16.034
   },
   "calls": [
    {
@@ -728,10 +728,10 @@
     "x": "X2",
     "o": "O5",
     "style": "long",
-    "t0": 10.965,
-    "t_chop": 12.045,
-    "t_spot": 12.885,
-    "arrive": 13.005,
+    "t0": 10.845,
+    "t_chop": 11.925,
+    "t_spot": 12.765,
+    "arrive": 12.885,
     "spot": [
      5.542,
      1.633
@@ -749,10 +749,10 @@
     "x": "X1",
     "o": "O2",
     "style": "ctrl",
-    "t0": 14.055,
-    "t_chop": 14.095,
-    "t_spot": 14.175,
-    "arrive": 14.315,
+    "t0": 13.935,
+    "t_chop": 13.975,
+    "t_spot": 14.055,
+    "arrive": 14.195,
     "spot": [
      4.333,
      6.152

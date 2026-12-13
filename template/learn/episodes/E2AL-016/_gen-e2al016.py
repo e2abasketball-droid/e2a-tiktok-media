@@ -205,7 +205,7 @@ def build(words, voice, music=None):
     card(1, 'One second to get there.')
     t0, t1 = cut['ch1'], r3(S(2) - 0.2)
     clip('01-second', t0, t1, 'ctrl', [(t0, 0.3), (S(1), 0.75), (W(1, 'one') - 0.1, 2.35), (t1, 3.1)], [key(t0, CAM_LW), key(t1, push(CAM_LW, 0.95), 'linear')],
-         markers(t0, t1) + passes('ctrl', S(1) - 0.3, t1, t_hi=1.0) + [ring('X3', W(1, 'defender') - 0.1, t1, GOLD, 1.0, True), co_route('ctrl', 0, W(1, 'defender'), t1)],
+         markers(t0, t1) + passes('ctrl', S(1) - 0.3, t1, t_hi=1.6) + [ring('X3', W(1, 'defender') - 0.1, t1, GOLD, 1.0, True), co_route('ctrl', 0, W(1, 'defender'), t1)],
          [pin('X3', 'ONE SECOND', W(1, 'one'), t1, 'gold')], maxv=0.9)
     item('caption', S(1), t1, text='THE KICK-OUT · ONE SECOND TO GET THERE')
     gA = W(2, 'Arrive', 1)
@@ -293,7 +293,7 @@ def build(words, voice, music=None):
     clip('04-chop', t0, t1, 'ctrl', [(t0, c['t0'] - 0.05), (W(14, 'Then') - 0.1, c['t_chop']), (W(14, 'hips') + 0.3, c['arrive']), (W(15, 'balanced'), c['arrive'] + 0.15),
                                      (t1, c['arrive'] + 0.75)],
          [key(t0, CAM_LW_PANEL), key(t1, push(CAM_LW_PANEL, 0.9), 'linear')],
-         markers(t0, t1) + passes('ctrl', t0, t1, t_hi=1.0) + [ring('X3', t0, t1, GOLD, 1.0, True), co_route('ctrl', 0, t0, t1), ring('O3', S(15), t1, WHITE, 0.9)],
+         markers(t0, t1) + passes('ctrl', t0, t1, t_hi=1.6) + [ring('X3', t0, t1, GOLD, 1.0, True), co_route('ctrl', 0, t0, t1), ring('O3', S(15), t1, WHITE, 0.9)],
          [pin('X3', 'SPRINT', S(14), W(14, 'Then') - 0.1, 'gold'), pin('X3', 'CHOP · HIPS DOWN', W(14, 'Then'), S(15) - 0.1, 'gold'),
           pin('X3', "AN ARM'S LENGTH", S(15), t1, 'gold')], maxv=0.6)
     sl(S(14) - 0.1, t1)
@@ -319,12 +319,12 @@ def build(words, voice, music=None):
     t0, t1 = cut['ch5'], r3(S(20) - 0.2)
     clip('05-tight', t0, t1, 'shooter', [(t0, 0.5), (S(18), 1.0), (S(19), c['t_chop']), (W(19, 'pocket'), c['arrive'] + 0.1), (t1, c['arrive'] + 0.6)],
          [key(t0, CAM_LW_PANEL), key(t1, push(CAM_LW_PANEL, 0.88), 'linear')],
-         markers(t0, t1) + passes('shooter', t0, t1, t_hi=1.0) + [ring('X3', S(19), t1, GOLD, 1.0, True), co_route('shooter', 0, S(18), t1), ring('O3', S(18), t1, WHITE, 0.95)],
+         markers(t0, t1) + passes('shooter', t0, t1, t_hi=1.6) + [ring('X3', S(19), t1, GOLD, 1.0, True), co_route('shooter', 0, S(18), t1), ring('O3', S(18), t1, WHITE, 0.95)],
          [pin('X3', 'TIGHT', S(19), W(19, 'high') - 0.1, 'gold'), pin('X3', 'HIGH HAND', W(19, 'high'), t1, 'gold')], maxv=0.6)
-    item('name', S(18) - 0.1, S(19) + 1.2, text='EXCELLENT SHOOTER', sub='The shot is the danger', kicker='ATTACKER PROFILE')
+    item('name', S(18) - 0.1, S(19) + 1.2, text='EXCELLENT SHOOTER', sub='The shot is the danger', kicker='ATTACKER PROFILE', kickerPill=True)
     item('point', S(19) - 0.1, t1 + 0.1, heading='Excellent shooter', items=[
-        {'text': 'Close out tight', 'at': r3(S(19))}, {'text': 'High hand at his shooting pocket', 'at': r3(W(19, 'high') - 0.1)},
-        {'text': 'Take away his view of the rim', 'at': r3(W(19, 'Take'))}])
+        {'text': 'Close out tight', 'at': r3(S(19))}, {'text': 'High hand at the pocket', 'at': r3(W(19, 'high') - 0.1)},
+        {'text': 'Take away his view', 'at': r3(W(19, 'Take'))}])
     sl(S(19) - 0.1, t1)
     t0, t1 = r3(S(20) - 0.2), r3(S(21) - 0.2)
     clip('05-drive', t0, t1, 'shooter', [(t0, 3.3), (t1, 5.6)], [key(t0, CAM_LW), key(t1, CAM_LW)],
@@ -341,27 +341,27 @@ def build(words, voice, music=None):
     gS2 = W(22, 'Give')
     clip('06-nonshooter', t0, t1, 'nonshooter', [(t0, 0.4), (W(22, 'Against') - 0.2, 1.3), (gS2, 2.75), (W(22, 'lane') + 0.3, 3.3), (S(23) + 0.3, 3.7), (t1, 6.7)],
          [key(t0, CAM_LW), key(t1, CAM_LW)],
-         markers(t0, t1) + passes('nonshooter', t0, t1, t_hi=1.0) + [ring('X3', W(22, 'short') - 0.1, S(23), GOLD, 1.0, True), co_route('nonshooter', 0, W(22, 'Against'), gS2 + 1.5),
+         markers(t0, t1) + passes('nonshooter', t0, t1, t_hi=1.6) + [ring('X3', W(22, 'short') - 0.1, S(23), GOLD, 1.0, True), co_route('nonshooter', 0, W(22, 'Against'), gS2 + 1.5),
                                                                       space(-3.2, 3.9, gS2, S(23), 0.95, GOLD), ring('O3', S(23), t1, WHITE, 0.95)],
          [pin('X3', 'SHORT CLOSEOUT', W(22, 'short') - 0.1, W(22, 'protect') - 0.1, 'gold'), pin('X3', 'PROTECTS THE LANE', W(22, 'protect'), S(23), 'gold'),
           pin('O3', 'THE SHOT YOU WANT', S(23) + 0.2, t1, 'white')], maxv=0.8)
-    item('name', S(22) - 0.1, gS2 + 0.4, text='NON-SHOOTER', sub='Close out short', kicker='ATTACKER PROFILE')
+    item('name', S(22) - 0.1, gS2 + 0.4, text='NON-SHOOTER', sub='Close out short', kicker='ATTACKER PROFILE', kickerPill=True)
     item('caption', gS2, t1, text='GIVE HIM SPACE · PROTECT THE LANE')
     t0, t1 = r3(S(24) - 0.2), r3(S(26) - 0.2)
     c = CO['driver'][0]
     clip('06-driver', t0, t1, 'driver', [(t0, 1.0), (W(24, 'stop') - 0.1, c['t_chop']), (W(24, 'strong') + 0.2, c['arrive'] + 0.2), (S(25) - 0.1, 3.4), (W(25, 'pick') + 0.3, 6.0), (t1, 6.9)],
          [key(t0, CAM_RW), key(t1, CAM_RW)],
-         markers(t0, t1) + passes('driver', t0, t1, t_hi=1.0) + [ring('X2', S(24), t1, GOLD, 1.0, True), co_route('driver', 0, S(24), S(25)), route('O2', 3.39, 5.99, S(25), t1, WHITE)],
+         markers(t0, t1) + passes('driver', t0, t1, t_hi=1.6) + [ring('X2', S(24), t1, GOLD, 1.0, True), co_route('driver', 0, S(24), S(25)), route('O2', 3.39, 5.99, S(25), t1, WHITE)],
          [pin('X2', 'STOPS EARLIER', W(24, 'stop') - 0.1, W(24, 'take') - 0.1, 'gold'), pin('X2', 'TAKES AWAY THE STRONG HAND', W(24, 'take'), S(25), 'gold'),
           pin('X2', 'SLIDES', W(25, 'slide') - 0.2, W(25, 'pick') - 0.2, 'gold'), pin('O2', 'PICKS UP THE BALL', W(25, 'pick'), t1, 'white')], maxv=0.85)
-    item('name', S(24) - 0.1, W(24, 'take'), text='QUICK DRIVER', sub='Stop earlier, a step further away', kicker='ATTACKER PROFILE')
+    item('name', S(24) - 0.1, W(24, 'take'), text='QUICK DRIVER', sub='Stop earlier, a step further away', kicker='ATTACKER PROFILE', kickerPill=True)
     t0, t1 = r3(S(26) - 0.2), cut['ch7']
     clip('06-triple', t0, t1, 'triple', [(t0, 0.3), (W(26, 'balanced') + 0.2, 2.1), (W(26, 'jab') - 0.5, 2.55), (W(26, 'jab') + 0.6, 3.3), (t1, 4.5)],
          [key(t0, CAM_TOP), key(t1, CAM_TOP)],
          markers(t0, t1) + passes('triple', t0, t1) + [ring('X1', t0, t1, GOLD, 1.0, True), ring('O1', W(26, 'jab') - 0.6, W(26, 'jab') + 0.8, WHITE, 0.95)],
          [pin('X1', "BALANCED · ARM'S LENGTH", W(26, 'balanced') - 0.2, W(26, 'Respect') - 0.1, 'gold'), pin('X1', 'SHOT AND DRIVE', W(26, 'Respect'), W(26, 'Dont') - 0.1, 'gold'),
           pin('X1', 'NO BITE ON THE JAB', W(26, 'Dont'), t1, 'gold')], maxv=0.8)
-    item('name', S(26) - 0.1, W(26, 'Respect'), text='TRIPLE THREAT', sub='Shot, drive or pass', kicker='ATTACKER PROFILE')
+    item('name', S(26) - 0.1, W(26, 'Respect'), text='TRIPLE THREAT', sub='Shot, drive or pass', kicker='ATTACKER PROFILE', kickerPill=True)
 
     # =========================================================================================== CH7 INFLUENCING DIRECTION
     card(7, 'Choose where the drive goes.')
@@ -380,8 +380,8 @@ def build(words, voice, music=None):
     clip('07-rule', t0, t1, 'influence', [(t0, c['arrive'] + 0.1), (t1, c['arrive'] + 0.1001)], [key(t0, CAM_RW_PANEL), key(t1, push(CAM_RW_PANEL, 0.95), 'linear')],
          markers(t0, t1) + [ring('X2', t0, t1, GOLD, 1.0, True)])
     item('point', S(30) - 0.1, t1 + 0.1, side='left', heading="Your team's rule", items=[
-        {'text': 'Force baseline: into the low man', 'at': r3(S(30))}, {'text': 'Force middle: into the help', 'at': r3(W(30, 'others'))},
-        {'text': 'Know the rule, close out to it', 'at': r3(W(30, 'Know')), 'tone': 'white'}])
+        {'text': 'Force baseline: low man', 'at': r3(S(30))}, {'text': 'Force middle: the help', 'at': r3(W(30, 'others'))},
+        {'text': 'Close out to your rule', 'at': r3(W(30, 'Know')), 'tone': 'white'}])
 
     # =========================================================================================== CH8 RECOVERING AFTER HELPING
     card(8, 'Help with your feet. Then recover.')
@@ -419,7 +419,7 @@ def build(words, voice, music=None):
          [pin('X3', 'CHOP EARLIER', S(37), W(37, 'arrive') - 0.1, 'gold'), pin('X3', 'A LITTLE SHORT · HIGH HAND', W(37, 'arrive'), t1, 'gold')], maxv=0.45)
     sl(S(37) - 0.1, t1)
     t0, t1 = r3(S(38) - 0.2), cut['ch10']
-    clip('09-three', t0, t1, 'long', [(t0, c['arrive'] + 0.35), (t1, 8.4)], [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
+    clip('09-three', t0, t1, 'long', [(t0, c['arrive'] + 0.35), (t1, r3(DUR['long'] - 0.009))], [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
          markers(t0, t1) + calls('long', 1.5, skip=('BALL!', 'GOT CORNER!')) + passes('long', t0, t1) + [ring('X3', S(38), W(38, 'If') - 0.1, GOLD, 1.0, True),
                                                                                                          ring('X4', W(38, 'help'), t1, GOLD, 1.0, True)],
          [pin('X3', 'NO THREE', S(38), W(38, 'If') - 0.1, 'gold'), pin('X4', 'HELP BEHIND', W(38, 'help'), t1, 'gold')])
@@ -458,11 +458,11 @@ def build(words, voice, music=None):
     a, b = cut['ch11'], r3(S(45) - 0.2)
     clip('11-game', a, b, 'pos', [(a, 0.0), (S(44) - 0.3, 0.0), (b, DUR['pos'])], [key(a, CAM_MAIN), key(b, CAM_MAIN)],
          markers(a, b) + calls('pos'), maxv=1.18)
-    item('name', S(44) - 0.1, Ee(44) + 0.3, text='ONE FULL POSSESSION', sub='Help · recover · close out · rotate', kicker='5 ON 5')
+    item('name', S(44) - 0.1, Ee(44) + 0.3, text='ONE FULL POSSESSION', sub='Help · recover · close out · rotate', kicker='5 ON 5', kickerPill=True)
     item('badge', Ee(44) + 0.3, b, text='GAME SPEED')
     t0, t1 = r3(S(45) - 0.2), r3(S(46) - 0.2)
-    clip('11-replay', t0, t1, 'pos', [(t0, 10.2), (W(45, 'No') - 0.1, 12.4), (W(45, 'No', 1), 13.4), (t1, 15.3)], [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
-         markers(t0, t1) + calls('pos') + passes('pos', t0, t1) + [pring('X2', 10.9, 13.4, GOLD, 1.0, True), pring('X1', 13.9, 15.3, GOLD, 1.0, True)],
+    clip('11-replay', t0, t1, 'pos', [(t0, 10.2), (W(45, 'No') - 0.1, 12.28), (W(45, 'No', 1), 13.28), (t1, 15.18)], [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
+         markers(t0, t1) + calls('pos') + passes('pos', t0, t1) + [pring('X2', 10.9, 13.28, GOLD, 1.0, True), pring('X1', 13.78, 15.18, GOLD, 1.0, True)],
          [ppin('X2', 'LONG CLOSEOUT', 11.0, 13.4), ppin('X1', 'CONTROLLED', 14.0, 15.3)], maxv=0.9)
     item('badge', S(45) - 0.1, t1, text='REPLAY')
     item('caption', S(45), W(45, 'No') - 0.1, text='EVERY CLOSEOUT UNDER CONTROL')

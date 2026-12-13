@@ -14,7 +14,7 @@ import json, math, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', '..', 'lib'))
-from playkit import r3, ball_rules  # noqa: E402
+from playkit import r3, ball_rules, flight  # noqa: E402
 from helpkit import OFF5, spots, setup, drive_baseline, drive_middle, trap_box, sink_fill, toward, chase, smooth_tracks  # noqa: E402
 import closeout as co  # noqa: E402
 
@@ -57,6 +57,10 @@ def place(p, pos):
 
 
 # ================================================================================================ the skip-pass closeout
+FL_SKIP = 1.0      # s, wing-to-wing skip (~10 m): apex <= 3.4 m (SYS-2)
+FL_KICK = 1.05     # s, baseline kick-out to the far corner (apex ~3.0 m); the long closeout starts on the wind-up
+
+
 def skip(pid, title, side='L', style='ctrl', dist=1.0, shade=15.0, late=0.0, via=None, overrun=0.0, teach=None):
     """ball on one wing, skip pass to the other wing; the help-side defender of the receiver closes out.
     side 'L': O2 -> O3, X3 closes out (shooter side). side 'R': O3 -> O2, X2 closes out (driver side)."""
@@ -67,9 +71,16 @@ def skip(pid, title, side='L', style='ctrl', dist=1.0, shade=15.0, late=0.0, via
     s0[xa] = (s0[xa][0], s0[xa][1] - (0.25 if side == 'L' else 0.5))      # the passer's defender a step lower: the skip leaves over his top hand
     place(p, s0)
     p.ball_key = key1
-    p.hold_to(0.9)
-    c = p.pass_(a, b, 0.9, style='overhead', arc=3.6, mark='skip')
-    p.shift(0.9, key1, skip=(x,))
+    # V2 (audit C-016-1 / SYS-2): the v33 ball is ballistic, so the apex comes from the flight time, not from `arc`.
+    # The V1 skip flew 1.50 s (apex 4.35 m). Now it flies FL_SKIP (apex ~2.9 m) and leaves LATER, so the catch, the
+    # defender's run (still starting at 1.28 + late = on the passer's wind-up, as taught) and everything after the catch
+    # keep their V1 times: same closeout, same validator windows, same edit anchors.
+    pa, pb = p.m[a].pos, p.m[b].pos
+    t_catch = r3(0.9 + flight('overhead', math.hypot(pa[0] - pb[0], pa[1] - pb[1])))
+    t_rel = r3(t_catch - FL_SKIP)
+    p.hold_to(t_rel)
+    c = p.pass_(a, b, t_rel, style='overhead', fl=r3(t_catch - t_rel), mark='skip')
+    p.shift(r3(t_rel - 0.15), key1, skip=(x,))
     if via is None and overrun == 0 and dist < 1.9:
         # approach under the skip pass (baseline side of its line) until the ball has passed, then up to the spot
         ox = OFF5[b][0]
@@ -287,9 +298,9 @@ def long_rot(pid='e2al16-long', title='E2AL-016 long rotation: baseline drive, l
     sink_fill(p, 1.5, sink=('X3', (-1.25, 2.7)))
     p.move('X5', 1.3, [(5.95, 2.0)], 'adjust', tag='stays home')
     t = r3(end + 0.2)
-    c = p.pass_('O2', 'O4', t, style='overhead', arc=4.2, mark='kick')
+    c = p.pass_('O2', 'O4', t, style='overhead', fl=FL_KICK, mark='kick')
     p.call(t, 'X3', 'GOT CORNER!')
-    arr = co.closeout(p, 'X3', 'O4', t + 0.02, dist=1.35, shade=12, style='long', hold=1.2)
+    arr = co.closeout(p, 'X3', 'O4', t - 0.1, dist=1.35, shade=12, style='long', hold=1.2)   # V2: leaves on the wind-up
     p.mark('arrive', arr)
     p.move('X1', t + 0.2, [(-4.35, 6.2)], 'run', tag='rotate up: takes the wing')
     p.call(t + 0.25, 'X1', 'GOT WING!')
@@ -400,9 +411,9 @@ def possession(pid='e2al16-pos', title='E2AL-016 full possession: closeout, help
     p.move('X1', d + 0.45, [(-0.35, 5.5)], 'run', tag='fills')
     p.move('X4', d + 0.5, [(-5.95, 2.0)], 'adjust', tag='stays home')
     k2 = r3(end2 + 0.2)
-    c4 = p.pass_('O3', 'O5', k2, style='overhead', arc=4.2, mark='kick2')
+    c4 = p.pass_('O3', 'O5', k2, style='overhead', fl=FL_KICK, mark='kick2')
     p.call(k2, 'X2', 'GOT CORNER!')
-    a4 = co.closeout(p, 'X2', 'O5', k2 + 0.02, dist=1.35, shade=12, style='long', hold=1.0)
+    a4 = co.closeout(p, 'X2', 'O5', k2 - 0.1, dist=1.35, shade=12, style='long', hold=1.0)   # V2: leaves on the wind-up
     p.move('X1', k2 + 0.2, [(4.35, 6.2)], 'run', tag='rotate up: takes the wing')
     p.call(k2 + 0.25, 'X1', 'GOT WING!')
     p.move('X3', k2 + 0.2, [(-0.1, 7.95)], 'sprint', vmax=5.6, tag='beaten defender sprints to the top')
