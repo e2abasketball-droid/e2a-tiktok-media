@@ -144,8 +144,11 @@ def check_play(pl):
     if pl.get('zone') and pl['zone'].get('type') == '3-2':
         # (E2AL-008) 3-2 zone: the two low defenders stay low (y <= 4.3, high-post step-up allowed) and somebody always
         # protects the rim (a defender within 2.6 m of it) while the ball is outside
-        bad = [round(ts[i], 2) for i in range(len(ts)) if ts[i] < zone_end and max(P['X4'][i][1], P['X5'][i][1]) > 4.4]
-        ck('3-2 zone: both low defenders stay low (step-up to 4.4 m)', not bad, str(bad[:3]))
+        # opt-in (13 Dec 2026, E2AL-012 SYS-1): play['lowStepUp'] raises the limit for a high-post catch ON the free-throw
+        # line (y >= 6.0, outside the lane): the stepping low defender has to reach ~4.9 m. Default unchanged (4.4).
+        lim_low = pl.get('lowStepUp', 4.4)
+        bad = [round(ts[i], 2) for i in range(len(ts)) if ts[i] < zone_end and max(P['X4'][i][1], P['X5'][i][1]) > lim_low]
+        ck(f'3-2 zone: both low defenders stay low (step-up to {lim_low} m)', not bad, str(bad[:3]))
         rim = (0.0, 1.575)
         bad = [round(ts[i], 2) for i in range(len(ts)) if ts[i] < zone_end and min(dist(P[x][i], rim) for x in DEF) > 2.6]
         ck('3-2 zone: a defender always near the rim (<= 2.6 m)', not bad, str(bad[:3]))

@@ -214,8 +214,8 @@ def build(words, voice, music=None):
         markers(W(0, 'Pressure') - 0.4, t1) + [links(W(0, 'Pressure') - 0.2, t1, hull=True), coverage(W(0, 'without'), t1, dim=0.55)])
     item('intro', 0, W(0, 'Pressure') - 0.1, kicker='E2A LEARN  ·  DEFENSE  ·  ZONE DEFENSE', title=['THE 3-2', 'ZONE DEFENSE'],
          sub='A coaching masterclass: responsibilities, rotations, corners, the high post and rebounding.', code='E2AL-012')
-    item('caption', W(0, 'Pressure'), W(0, 'without') - 0.1, text='PRESSURE THE PERIMETER')
-    item('caption', W(0, 'without'), t1 + 0.1, text='WITHOUT GIVING UP THE BASKET', tone='white')
+    # SYS-7 (13 Dec 2026): one caption with a sub-line instead of two short ones (each was under words/3.3 + 0.6 s)
+    item('caption', W(0, 'Pressure'), t1 + 0.1, text='PRESSURE THE PERIMETER', sub='without giving up the basket')
 
     # ================================================================================== CH1 UNDERSTANDING THE 3-2
     t0 = cut['ch1']
@@ -227,7 +227,7 @@ def build(words, voice, music=None):
           [band(['X2', 'X1', 'X3'], ta, t1, WHITE, 0.2), band(['X4', 'X5'], tb, t1, WHITE, 0.16), coverage(tb + 1.2, t1, dim=0.55)],
           pins([('X1', 'MIDDLE', W(1, 'middle') - 0.1, t1, 'gold'), ('X2', 'WING', W(1, 'wings') - 0.1, t1, 'gold'), ('X3', 'WING', W(1, 'wings'), t1, 'gold'),
                 ('X4', 'LOW', tb + 0.2, t1, 'gold'), ('X5', 'LOW', tb + 0.35, t1, 'gold')]))
-    item('caption', ta, tb - 0.15, text='3 UP TOP', sub='a middle and two wings')
+    item('caption', ta, tb - 0.15, text='3 UP TOP')   # SYS-7: sub-line spoken, no time to read it
     item('caption', tb, t1 + 0.1, text='2 LOW', sub='one each side of the lane')
     t0 = cut['c1g']
     cut['c1v'] = c(3)
@@ -479,7 +479,7 @@ def build(words, voice, music=None):
         + passes('c6-step', ms6['p_hp'] - 0.1, ms6['p_hp'] + 0.1, t0, t1),
         pins([('X4', 'A LOW STEPS UP', W(28, 'low') - 0.1, t1, 'gold'), ('X2', 'COVERS THE RIM', W(28, 'rim') - 0.2, t1, 'gold')]))
     item('badge', t0 + 0.05, t1, text='VARIATION', tone='white')
-    item('caption', W(28, 'Fine'), t1 + 0.1, text='NOT ONE ONLY-CORRECT ROTATION', sub='if the rim stays covered')
+    item('caption', W(28, 'Fine'), t1 + 0.1, text='NOT ONE ONLY-CORRECT ROTATION')   # SYS-7: sub-line spoken, no time to read it
 
     # ========================================================================================= CH7 DEFENDING OVERLOADS
     t0 = cut['ch7']
@@ -587,7 +587,7 @@ def build(words, voice, music=None):
     add('09-outlet', t0, 'c9-reb', RM(t0, t1, pts_o), [key(t0, CAM_MAIN), key(to_, CAM_MAIN), key(to_ + 0.9, CAM_OUTLET)],
         markers(t0, t1) + passes('c9-reb', mr['reb'], 99, t0, t1),
         pins([('X2', 'SECURE IT', W(40, 'Secure') - 0.1, W(40, 'outlet') - 0.1, 'gold'), ('X1', 'OUTLET · RUN', W(40, 'outlet') - 0.1, t1, 'gold')]))
-    item('caption', S(40), W(40, 'Secure') - 0.1, text='THE POSSESSION ENDS WHEN WE HAVE THE BALL')
+    item('caption', S(40), W(40, 'Secure') - 0.1, text='POSSESSION ENDS WITH OUR BALL')   # SYS-7: shorter (was 8 words in 2.35 s)
     item('caption', W(40, 'Secure'), t1 + 0.1, text='SECURE · OUTLET · RUN')
 
     # ============================================================================================= CH10 3-2 vs 2-3
@@ -693,7 +693,7 @@ def build(words, voice, music=None):
     cut['g3g'] = r3(WE(59, 'scores') + 0.5)
     replay('12-g3-replay', 'g3-bad', cut['g3r'], cut['g3g'], mg3b['p_corner'] - 0.3, mg3b['layup_in'] + 0.2, 'POSSESSION 3',
            ov=[ring('X4', W(59, 'X4'), cut['g3g'], RED, 0.9)], pn=pins([('X4', 'LATE', W(59, 'X4'), cut['g3g'], 'red')]))
-    item('caption', S(59), cut['g3g'] + 0.1, text='OVERLOAD · X4 IS LATE', sub='the short corner scores', tone='red', subTone='white')  # 13 Dec S-CONTRAST
+    item('caption', S(59), cut['g3g'] + 0.1, text='OVERLOAD · X4 IS LATE', sub='the short corner scores', tone='red')
     cut['g3c'] = r3(W(59, 'Corrected') - 0.3)
     live('12-g3-good-live', 'g3-good', cut['g3g'], cut['g3c'], 'CORRECTED')
     cut['summary'] = chc(60)
