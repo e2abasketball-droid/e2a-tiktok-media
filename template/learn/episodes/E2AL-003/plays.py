@@ -216,13 +216,16 @@ def c5_drop():
     sets the back screen on X5's RIM side, so X5 is trapped above the screen. O5 rolls down the LEFT half of the lane
     (>= 1.4 m from the screen), and O1 lobs the ball over the pinned pair into the space behind the screener's back.
     O2 / X2 stay on the right of the lane, the left of the paint is empty for the finish."""
+    # V3 (audit E2AL-003-S-3SEC, FIBA Art. 26): O2 waits on the weak block OUTSIDE the lane line, enters the restricted
+    # area only from t ~0.55, screens 1.70-3.2 and is out by ~3.7; 3-second counter <= 2.8 s before O5's catch/layup.
     dfn = dict(START_DEF, X5=(0.6, 5.2), X2=(-1.95, 1.95))
-    p = new('e2al3-c5-drop', 'E2AL-003 ch5: deep drop, the back screen traps X5 above it, lob behind the screener, roller finishes', start_def=dfn)
+    off = dict(START_OFF, O2=(-2.62, 2.6))
+    p = new('e2al3-c5-drop', 'E2AL-003 ch5: deep drop, the back screen traps X5 above it, lob behind the screener, roller finishes', start_off=off, start_def=dfn)
     ballscreen(p)
-    T_(p, 'O2', 0, [(0.25, (-1.45, 2.75)), (0.7, (-0.75, 3.25)), (1.15, (0.1, 3.85)), (1.45, (0.5, 4.2)), (1.70, (0.62, 4.3)), (3.5, (0.62, 4.3)),
-                    (3.9, (1.3, 4.0)), (4.4, (2.4, 3.5)), (4.8, (2.9, 3.3))])
-    p.screen('O2', 'X5', 1.70, 3.5, contact=1.95, kind='back')
-    T_(p, 'X2', 0, [(0.3, (-1.55, 2.15)), (0.8, (-0.55, 2.6)), (1.3, (0.55, 3.2)), (1.75, (1.25, 3.8)), (3.6, (1.3, 3.75)), (4.1, (1.3, 3.2)), (4.6, (1.6, 2.9))])
+    T_(p, 'O2', 0, [(0.25, (-2.75, 2.6)), (0.6, (-2.55, 2.85)), (0.95, (-1.3, 3.4)), (1.25, (-0.1, 3.9)), (1.5, (0.45, 4.2)), (1.70, (0.62, 4.3)),
+                    (3.2, (0.62, 4.3)), (3.45, (0.9, 4.3)), (3.7, (1.6, 4.15)), (3.95, (2.45, 3.8)), (4.35, (3.0, 3.6))])
+    p.screen('O2', 'X5', 1.70, 3.2, contact=1.95, kind='back')
+    T_(p, 'X2', 0, [(0.3, (-2.2, 2.0)), (0.8, (-1.2, 2.55)), (1.3, (0.55, 3.2)), (1.75, (1.25, 3.8)), (3.3, (1.3, 3.72)), (3.6, (1.7, 3.4)), (3.95, (2.3, 3.05)), (4.3, (2.55, 2.85))])
     T_(p, 'X5', 0, [(0.6, (0.6, 5.25)), (1.4, (0.6, 5.2)), (1.95, (0.62, 5.05)), (2.4, (0.7, 5.15)), (2.9, (0.6, 5.35)), (3.3, (0.0, 4.95)),
                     (3.7, (-0.3, 4.05)), (4.1, (-0.4, 3.25))])
     p.act('X5', {'type': 'bump', 'from': 1.91, 'to': 2.3})
