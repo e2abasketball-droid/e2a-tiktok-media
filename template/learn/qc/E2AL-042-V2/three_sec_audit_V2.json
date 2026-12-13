@@ -1,0 +1,239 @@
+{
+ "limit": 3.0,
+ "target": 2.8,
+ "plays": {
+  "e2al42-backdoor": [
+   {
+    "player": "O2",
+    "dwell": 2.04,
+    "from": 3.52,
+    "to": 5.56
+   },
+   {
+    "player": "O5",
+    "dwell": 0.77,
+    "from": 4.8,
+    "to": 5.568
+   }
+  ],
+  "e2al42-backdoor2": [
+   {
+    "player": "O2",
+    "dwell": 1.77,
+    "from": 3.4,
+    "to": 5.174
+   }
+  ],
+  "e2al42-bscreen": [
+   {
+    "player": "O2",
+    "dwell": 1.32,
+    "from": 3.88,
+    "to": 5.2
+   },
+   {
+    "player": "O3",
+    "dwell": 1.08,
+    "from": 4.12,
+    "to": 5.2
+   },
+   {
+    "player": "O5",
+    "dwell": 1.19,
+    "from": 4.04,
+    "to": 5.233
+   }
+  ],
+  "e2al42-creator": [
+   {
+    "player": "O3",
+    "dwell": 1.96,
+    "from": 3.96,
+    "to": 5.92
+   }
+  ],
+  "e2al42-cross": [
+   {
+    "player": "O1",
+    "dwell": 0.52,
+    "from": 0.6,
+    "to": 1.12
+   }
+  ],
+  "e2al42-crowd": [
+   {
+    "player": "O3",
+    "dwell": 1.24,
+    "from": 3.64,
+    "to": 4.88
+   }
+  ],
+  "e2al42-decoy": [
+   {
+    "player": "O1",
+    "dwell": 0.72,
+    "from": 3.96,
+    "to": 4.68
+   },
+   {
+    "player": "O5",
+    "dwell": 1.4,
+    "from": 7.72,
+    "to": 9.12
+   }
+  ],
+  "e2al42-extra": [],
+  "e2al42-force": [],
+  "e2al42-g1": [
+   {
+    "player": "O4",
+    "dwell": 0.97,
+    "from": 9.96,
+    "to": 10.934
+   },
+   {
+    "player": "O5",
+    "dwell": 1.12,
+    "from": 5.96,
+    "to": 7.08
+   }
+  ],
+  "e2al42-g2": [
+   {
+    "player": "O1",
+    "dwell": 1.25,
+    "from": 6.96,
+    "to": 8.211
+   }
+  ],
+  "e2al42-g3": [],
+  "e2al42-gaps": [
+   {
+    "player": "O5",
+    "dwell": 0.88,
+    "from": 5.72,
+    "to": 6.6
+   }
+  ],
+  "e2al42-hp-base": [
+   {
+    "player": "O4",
+    "dwell": 0.98,
+    "from": 4.92,
+    "to": 5.897
+   },
+   {
+    "player": "O5",
+    "dwell": 1.08,
+    "from": 0.96,
+    "to": 2.04
+   }
+  ],
+  "e2al42-hp-drive": [
+   {
+    "player": "O5",
+    "dwell": 1.82,
+    "from": 3.48,
+    "to": 5.304
+   }
+  ],
+  "e2al42-hp-kick": [
+   {
+    "player": "O5",
+    "dwell": 1.08,
+    "from": 0.96,
+    "to": 2.04
+   }
+  ],
+  "e2al42-hp-shot": [
+   {
+    "player": "O5",
+    "dwell": 1.08,
+    "from": 0.96,
+    "to": 2.04
+   }
+  ],
+  "e2al42-inv": [
+   {
+    "player": "O5",
+    "dwell": 1.99,
+    "from": 4.52,
+    "to": 6.507
+   }
+  ],
+  "e2al42-overload-rev": [],
+  "e2al42-overload": [
+   {
+    "player": "O5",
+    "dwell": 2.63,
+    "from": 3.96,
+    "to": 6.59
+   }
+  ],
+  "e2al42-passive": [],
+  "e2al42-pnr": [
+   {
+    "player": "O5",
+    "dwell": 1.94,
+    "from": 3.68,
+    "to": 5.618
+   }
+  ],
+  "e2al42-recog": [
+   {
+    "player": "O1",
+    "dwell": 1.24,
+    "from": 3.92,
+    "to": 5.16
+   },
+   {
+    "player": "O2",
+    "dwell": 2.0,
+    "from": 5.16,
+    "to": 7.16
+   }
+  ],
+  "e2al42-reloc": [
+   {
+    "player": "O3",
+    "dwell": 2.24,
+    "from": 1.92,
+    "to": 4.16
+   }
+  ],
+  "e2al42-rush": [],
+  "e2al42-scr-chaser": [
+   {
+    "player": "O5",
+    "dwell": 1.36,
+    "from": 3.64,
+    "to": 5.0
+   }
+  ],
+  "e2al42-scr-target": [
+   {
+    "player": "O5",
+    "dwell": 0.52,
+    "from": 0.6,
+    "to": 1.12
+   }
+  ],
+  "e2al42-static": [],
+  "e2al42-swclean": [
+   {
+    "player": "O1",
+    "dwell": 0.52,
+    "from": 0.6,
+    "to": 1.12
+   }
+  ],
+  "e2al42-tslip": [
+   {
+    "player": "O1",
+    "dwell": 1.24,
+    "from": 3.52,
+    "to": 4.757
+   }
+  ]
+ }
+}

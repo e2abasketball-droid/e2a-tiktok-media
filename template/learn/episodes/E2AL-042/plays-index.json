@@ -29,7 +29,7 @@
  },
  "e2al42-gaps": {
   "title": "Three on three: high post, corners, short corner, reversal",
-  "duration": 10.171,
+  "duration": 10.154,
   "marks": {
    "start": 0.0,
    "p_wing": 1.0,
@@ -40,14 +40,14 @@
    "p_back_c": 5.537,
    "flash": 4.837,
    "p_hp": 6.537,
-   "p_hp_c": 7.271,
-   "end": 10.171
+   "p_hp_c": 7.254,
+   "end": 10.154
   },
   "chapter": 2
  },
  "e2al42-inv": {
   "title": "Two high, one low: attack the baseline",
-  "duration": 8.24,
+  "duration": 8.2,
   "marks": {
    "start": 0.0,
    "p_wing": 1.2,
@@ -55,11 +55,11 @@
    "p_corner": 3.136,
    "p_corner_c": 3.927,
    "p_dive": 4.927,
-   "p_dive_c": 5.882,
-   "layup": 6.48,
-   "layup_in": 6.88,
-   "gather": 5.882,
-   "end": 8.24
+   "p_dive_c": 5.874,
+   "layup": 6.472,
+   "layup_in": 6.872,
+   "gather": 5.874,
+   "end": 8.2
   },
   "chapter": 2
  },
@@ -187,65 +187,65 @@
  },
  "e2al42-hp-shot": {
   "title": "High post: nobody steps up, shot",
-  "duration": 5.388,
+  "duration": 5.478,
   "marks": {
    "start": 0.0,
    "flash": 0.5,
-   "p_hp": 1.834,
-   "p_hp_c": 2.568,
-   "shot": 3.268,
-   "shot_in": 4.188,
-   "end": 5.388
+   "p_hp": 1.941,
+   "p_hp_c": 2.658,
+   "shot": 3.358,
+   "shot_in": 4.278,
+   "end": 5.478
   },
   "chapter": 5
  },
  "e2al42-hp-base": {
   "title": "High post: low steps up, baseline cutter",
-  "duration": 7.372,
+  "duration": 7.462,
   "marks": {
    "start": 0.0,
    "flash": 0.5,
-   "p_hp": 1.834,
-   "p_hp_c": 2.568,
-   "step": 2.868,
-   "p_base": 3.127,
-   "p_base_c": 3.88,
-   "layup": 5.772,
-   "layup_in": 6.172,
-   "gather": 5.174,
-   "end": 7.372
+   "p_hp": 1.941,
+   "p_hp_c": 2.658,
+   "step": 2.958,
+   "p_base": 3.158,
+   "p_base_c": 3.97,
+   "layup": 5.862,
+   "layup_in": 6.262,
+   "gather": 5.264,
+   "end": 7.462
   },
   "chapter": 5
  },
  "e2al42-hp-kick": {
   "title": "High post: the weak side helps, kick out",
-  "duration": 7.072,
+  "duration": 7.145,
   "marks": {
    "start": 0.0,
    "flash": 0.5,
-   "p_hp": 1.834,
-   "p_hp_c": 2.568,
-   "p_kick": 3.518,
-   "p_kick_c": 4.252,
-   "shot": 4.802,
-   "shot_in": 5.872,
-   "end": 7.072
+   "p_hp": 1.941,
+   "p_hp_c": 2.658,
+   "p_kick": 3.608,
+   "p_kick_c": 4.325,
+   "shot": 4.875,
+   "shot_in": 5.945,
+   "end": 7.145
   },
   "chapter": 5
  },
  "e2al42-hp-drive": {
   "title": "High post: attack the gap",
-  "duration": 6.76,
+  "duration": 7.0,
   "marks": {
    "start": 0.0,
    "flash": 0.5,
-   "p_hp": 1.834,
-   "p_hp_c": 2.568,
-   "drive": 3.168,
-   "layup": 5.02,
-   "layup_in": 5.42,
-   "gather": 4.422,
-   "end": 6.76
+   "p_hp": 1.941,
+   "p_hp_c": 2.658,
+   "drive": 3.258,
+   "layup": 5.269,
+   "layup_in": 5.669,
+   "gather": 4.671,
+   "end": 7.0
   },
   "chapter": 5
  },
@@ -446,7 +446,7 @@
  },
  "e2al42-g1": {
   "title": "Possession 1: secondary creators, high post, baseline cut",
-  "duration": 12.409,
+  "duration": 12.499,
   "marks": {
    "start": 0.0,
    "p_wing": 0.8,
@@ -456,15 +456,15 @@
    "p_back": 4.539,
    "p_back_c": 5.337,
    "flash": 5.537,
-   "p_hp": 6.871,
-   "p_hp_c": 7.605,
-   "step": 7.905,
-   "p_base": 8.164,
-   "p_base_c": 8.917,
-   "layup": 10.809,
-   "layup_in": 11.209,
-   "gather": 10.211,
-   "end": 12.409
+   "p_hp": 6.978,
+   "p_hp_c": 7.695,
+   "step": 7.995,
+   "p_base": 8.195,
+   "p_base_c": 9.007,
+   "layup": 10.899,
+   "layup_in": 11.299,
+   "gather": 10.301,
+   "end": 12.499
   },
   "chapter": 10
  },

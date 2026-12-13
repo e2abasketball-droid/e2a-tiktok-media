@@ -255,8 +255,7 @@ def build(words, voice, music=None):
     mg1 = M['g1']
     clip('00-five', t0, t1, 'g1', [(t0, mg1['p_hp'] - 0.6), (t1, mg1['layup_in'] + 0.2)], same(CAM_MAIN, t0, t1),
          std('g1', t0, t1) + [ring(p, W(2, 'five') - 0.2, t1, GOLD, 0.9) for p in OFF])
-    item('caption', S(2), W(2, 'Beat') - 0.1, text="DON'T BEAT IT WITH TWO PLAYERS", tone='white')
-    item('caption', W(2, 'Beat'), t1, text='BEAT IT WITH FIVE')
+    item('caption', S(2), t1, text='NOT WITH TWO · BEAT IT WITH FIVE')   # V2 SYS-7: one caption (the first one was 0.56 s)
 
     item('chapter', B(3), S(3) + 1.3, n=1, total=NCH, title='RECOGNIZING THE DEFENSE', sub='Who follows, who stays.')
     mrc = M['recog']
@@ -292,12 +291,11 @@ def build(words, voice, music=None):
     t0, t1 = seg(9)
     clip('02-hp', t0, t1, 'gaps', [(t0, mg['flash'] - 0.8), (t1, mg['p_hp_c'] + 0.3)], same(CAM_MAIN, t0, t1),
          std('gaps', t0, t1) + [glow(0.0, 5.6, S(9), t1, 1.3)], [pin('O5', 'HIGH POST', W(9, 'high') - 0.2, t1, 'gold')])
-    item('caption', S(9), t1, text='A PASSER IN THE HIGH POST · THE MIDDLE OF THE TRIANGLE')
+    item('caption', S(9), t1, text='A PASSER AT THE HIGH POST · MIDDLE OF THE TRIANGLE')
     t0, t1 = seg(10)
     clip('02-corner', t0, t1, 'gaps', [(t0, mg['p_wing'] - 0.2), (t1, mg['p_corner'] + 0.9)], same(CAM_L, t0, t1),
          std('gaps', t0, t1) + [ring('O4', S(10), t1, GOLD, 0.95), ring('X3', W(10, 'low') - 0.2, t1, WHITE, 1.0, True), protect(W(10, 'rim') - 0.2, t1)])
-    item('caption', S(10), W(10, 'The') - 0.1, text='FILL THE CORNERS')
-    item('caption', W(10, 'The'), t1, text='THE LOW DEFENDERS: THE RIM AND THE BASELINE', tone='white')
+    item('caption', S(10), t1, text='FILL THE CORNERS · THE LOWS GUARD RIM AND BASELINE')   # V2 SYS-7: one caption (0.24 s)
     mo = M['overload']
     t0, t1 = seg(11)
     clip('02-short', t0, t1, 'overload', [(t0, mo['p_corner'] + 0.2), (t1, mo['p_post'] + 0.5)], same(CAM_R, t0, t1),
@@ -305,7 +303,7 @@ def build(words, voice, music=None):
     item('caption', S(11), t1, text='THE SHORT CORNER: BEHIND THE LOW DEFENDER')
     t0, t1 = seg(12)
     clip('02-gaps', t0, t1, 'gaps', [(t0, mg['p_corner'] - 0.2), (t1, mg['p_back'] + 1.0)], same(CAM_MAIN, t0, t1), std('gaps', t0, t1))
-    item('caption', S(12), W(12, 'Every') - 0.1, text='CUT THROUGH THE GAPS · REVERSE THE BALL')
+    item('caption', S(12), W(12, 'Every') - 0.1, text='CUT AND REVERSE')
     item('caption', W(12, 'Every'), t1, text='EVERY PASS STRETCHES THE TRIANGLE')
     t0, t1 = seg(13)
     clip('02-up', t0, t1, 'gaps', [(t0, mg['p_hp'] - 0.4), (t1, DUR['gaps'])], same(CAM_LEFT, t0, t1),
@@ -323,14 +321,14 @@ def build(words, voice, music=None):
     t0, t1 = seg(15)
     mv('decoy', 0.0, mdc['clear'], t0, t1, same(CAM_MAIN, t0, t1), std('decoy', t0, t1)
        + [ring('O1', S(15), t1, GOLD, 0.95), ring('O2', S(15), t1, GOLD, 0.95)], sid='03-in')
-    item('caption', S(15), t1, text="THE TARGETS DON'T NEED THE BALL TO HURT THE DEFENSE")
+    item('caption', S(15), t1, text='THE TARGETS HURT YOU WITHOUT THE BALL')
     t0, t1 = seg(16)
     mv('decoy', mdc['clear'], 4.4, t0, t1, same(CAM_MAIN, t0, t1), std('decoy', t0, t1) + [ring('O1', S(16), t1, GOLD, 1.0, True)], sid='03-weak')
     item('caption', S(16), t1, text='ONE TARGET TO THE WEAK SIDE · HIS CHASER GOES WITH HIM')
     t0, t1 = seg(17)
     mv('decoy', 4.4, mdc['flash'] - 0.3, t0, t1, same(CAM_MAIN, t0, t1), std('decoy', t0, t1)
        + [ring('O2', S(17), t1, GOLD, 1.0, True), ring('X1', W(17, 'Two') - 0.2, t1, WHITE, 1.0), ring('X2', W(17, 'Two') - 0.2, t1, WHITE, 1.0)], sid='03-clear')
-    item('caption', S(17), W(17, 'Two') - 0.1, text='THE OTHER ONE STAYS FAR AWAY')
+    item('caption', S(17), W(17, 'Two') - 0.1, text='THE OTHER STAYS FAR AWAY')
     item('caption', W(17, 'Two'), t1, text='TWO DEFENDERS OUT OF THE ACTION', tone='white')
     t0, t1 = seg(18)
     mv('decoy', mdc['flash'] - 0.3, mdc['shot'] + 0.3, t0, t1, same(CAM_L, t0, t1), std('decoy', t0, t1)
@@ -356,12 +354,12 @@ def build(words, voice, music=None):
     clip('04-chaser', t0, t1, 'scr-chaser', [(t0, msc['set'] + 0.2), (t1, msc['shot'] + 0.6)], same(CAM_R, t0, t1),
          std('scr-chaser', t0, t1) + [ring('O5', W(22, 'screener') - 0.2, t1, GOLD, 1.0, True)],
          [pin('X5', 'HELP', W(22, 'help') - 0.2, W(22, 'screener'), 'white')])
-    item('caption', S(22), W(22, 'and') - 0.1, text='SCREEN A CHASER · THE ZONE HAS TO HELP')
+    item('caption', S(22), W(22, 'and') - 0.1, text='SCREEN A CHASER · THE ZONE HELPS')
     item('caption', W(22, 'and'), t1, text='THE SCREENER IS OPEN')
     t0, t1 = seg(23)
     clip('04-ball', t0, t1, 'bscreen', [(t0, mbs['set'] - 0.7), (t1, mbs['layup_in'] + 0.3)], same(CAM_MAIN, t0, t1),
          std('bscreen', t0, t1) + [ring('O2', S(23), t1, GOLD, 0.95)])
-    item('caption', S(23), W(23, 'so') - 0.1, text='A TARGET SETS THE BALL SCREEN · HIS CHASER STAYS WITH HIM')
+    item('caption', S(23), W(23, 'so') - 0.1, text='TARGET BALL SCREEN · HIS CHASER STAYS')
     item('caption', W(23, 'so'), t1, text='THE BALL HANDLER TURNS THE CORNER')
     t0, t1 = seg(24)
     clip('04-slip', t0, t1, 'tslip', [(t0, mts['set'] - 1.0), (t1, mts['layup_in'] + 0.4)], same(CAM_MAIN, t0, t1), std('tslip', t0, t1),
@@ -379,11 +377,11 @@ def build(words, voice, music=None):
     mh = M['hp-shot']
     t0, t1 = seg(26)
     mv('hp-shot', 0.0, mh['p_hp'] - 0.1, t0, t1, same(CAM_MAIN, t0, t1), std('hp-shot', t0, t1) + [glow(0.0, 5.6, S(26), t1, 1.4)], sid='05-heart')
-    item('caption', S(26), t1, text='THE HIGH POST IS THE HEART OF THE TRIANGLE')
+    item('caption', S(26), t1, text='THE HIGH POST: HEART OF THE TRIANGLE')
     t0, t1 = seg(27)
     mv('hp-shot', mh['p_hp'] - 0.1, mh['p_hp'] + 0.9, t0, t1, same(push(CAM_MAIN, 0.92), t0, t1), std('hp-shot', t0, t1), sid='05-catch',
        scr_=[pin('O5', 'FACE THE RIM', W(27, 'face') - 0.2, t1, 'gold')])
-    item('caption', S(27), t1, text='CATCH AT THE FREE-THROW LINE · FACE THE RIM')
+    item('caption', S(27), t1, text='CATCH ON THE FREE-THROW LINE · FACE UP')
     t0, t1 = seg(28)
     clip('05-shoot', t0, t1, 'hp-shot', [(t0, mh['p_hp'] + 0.9), (t1, DUR['hp-shot'])], same(CAM_MAIN, t0, t1), std('hp-shot', t0, t1))
     item('caption', S(28), t1, text='NOBODY STEPS UP: SHOOT IT')
@@ -401,7 +399,7 @@ def build(words, voice, music=None):
     t0, t1 = seg(31)
     clip('05-drive', t0, t1, 'hp-drive', [(t0, m4['drive'] - 0.6), (t1, m4['layup_in'] + 0.3)], same(CAM_MAIN, t0, t1),
          std('hp-drive', t0, t1) + [ring('O5', S(31), t1, GOLD, 0.95)])
-    item('caption', S(31), t1, text='OR PUT IT ON THE FLOOR · ATTACK THE GAP')
+    item('caption', S(31), t1, text='OR ATTACK THE GAP OFF THE DRIBBLE')
 
     # =========================================================================================== 06 OVERLOADS
     chapter(6, 32, 'CREATING DYNAMIC OVERLOADS', 'Make one defender choose.')
@@ -413,7 +411,7 @@ def build(words, voice, music=None):
     t0, t1 = seg(33)
     clip('06-choose', t0, t1, 'overload', [(t0, mo['p_corner'] + 0.5), (t1, mo['layup_in'] + 0.3)], same(CAM_R, t0, t1),
          std('overload', t0, t1) + [ring('X4', S(33), t1, RED, 1.0, True)], [pin('X4', '?', W(33, 'choose') - 0.3, t1, 'white')], maxv=0.8)
-    item('caption', S(33), W(33, 'Someone') - 0.1, text='ONE LOW DEFENDER · THE CORNER AND THE SHORT CORNER', tone='white')
+    item('caption', S(33), W(33, 'Someone') - 0.1, text='ONE LOW DEFENDER · CORNER AND SHORT CORNER', tone='white')
     item('caption', W(33, 'Someone'), t1, text='SOMEONE HAS TO CHOOSE')
     mr = M['overload-rev']
     t0, t1 = seg(34)
@@ -539,14 +537,14 @@ def build(words, voice, music=None):
          [{**pin('O1', 'SLIP', None, None, 'gold'), 'pfrom': mg2['slip'], 'pto': mg2['layup_in']},
           {**pin('X1', 'LATE', None, None, 'white'), 'pfrom': mg2['switch'] - 0.2, 'pto': mg2['switch'] + 1.3}], maxv=0.9)
     item('badge', t0 + 0.1, t1, text='THE READ', tone='white')
-    item('caption', S(62), W(62, 'The', 1) - 0.1, text='THE TARGETS SCREEN FOR EACH OTHER')
+    item('caption', S(62), W(62, 'The', 1) - 0.1, text='TARGET SCREENS TARGET')
     item('caption', W(62, 'The', 1), t1, text='LATE SWITCH · THE SCREENER SLIPS TO THE RIM')
     mg3 = M['g3']
     t0, t1 = seg(64)
     clip('10-r3', t0, t1, 'g3', [(t0, mg3['p_rev'] - 0.5), (t1, mg3['shot'] + 0.7)], same(CAM_MAIN, t0, t1, 0.94),
          std('g3', t0, t1) + [{**ring('O2', None, None, GOLD, 1.0, True), 'pfrom': mg3['p_extra'] - 0.3, 'pto': DUR['g3']}])
     item('badge', t0 + 0.1, t1, text='THE READ', tone='white')
-    item('caption', S(64), W(64, 'The') - 0.1, text='REVERSAL · DRIVE · KICK · EXTRA PASS')
+    item('caption', S(64), W(64, 'The') - 0.1, text='DRIVE · KICK · EXTRA PASS')
     item('caption', W(64, 'The'), t1, text='THE TRIANGLE SHIFTS EVERY TIME · UNTIL A TARGET IS OPEN')
 
     cut['summary'] = seg(65)[0]
@@ -566,6 +564,25 @@ def build(words, voice, music=None):
     item('legend2', S(0) + 0.3, cut['summary'], off='OFFENSE 1–5 · TARGETS 1 & 2', **{'def': 'TRIANGLE X3 X4 X5 · CHASERS X1 X2'})
     item('bug', S(0), cut['outro'])
     item('progress', S(0), cut['outro'], marks=[r3(c) for c in chs[1:]], end=r3(cut['outro']))
+
+    # SYS-7 (13 Dec 2026, owner QA; same rule as E2AL-017 V2): reading time. A caption needs words / 3.3 + 0.6 s; a short one
+    # keeps its 'from' (voice anchor) and is held longer, up to the next caption. Whatever still cannot be read is reported.
+    caps = sorted([o for o in learn if o['type'] == 'caption'], key=lambda o: o['from'])
+    for c, nx in zip(caps, caps[1:] + [None]):
+        need = len((c['text'] + ' ' + c.get('sub', '')).split()) / 3.3 + 0.6
+        if c['to'] - c['from'] < need - 1e-3:
+            c['to'] = r3(min(c['from'] + need, nx['from'] if nx else c['from'] + need))
+            if c['to'] - c['from'] < need - 0.05:
+                print(f"SYS-7 short caption {c['from']:.2f} {c['to'] - c['from']:.2f}s < {need:.2f}s: {c['text']}", file=sys.stderr)
+
+    pts = sorted([o for o in learn if o['type'] == 'point'], key=lambda o: o['from'])
+    for c, nx in zip(pts, pts[1:] + [None]):
+        need = max(it['at'] + len(it['text'].split()) / 3.3 + 0.6 for it in c['items'])
+        if c['to'] < need - 1e-3:
+            nxc = min([o['from'] + 0.2 for o in learn if o['type'] in ('chapter', 'diagram', 'summary', 'outro') and o['from'] > c['from']] or [need])
+            c['to'] = r3(max(c['to'], min(need, nx['from'] if nx else need, nxc)))
+            if c['to'] < need - 0.05:
+                print(f"SYS-7 short point panel {c['from']:.2f} '{c['heading']}': last item {c['to'] - max(i['at'] for i in c['items']):.2f}s", file=sys.stderr)
 
     ep = {'id': 'e2al-042-attack-triangle-and-two', 'title': 'E2A LEARN 042 - How to Attack a Triangle-and-Two Defense', 'fps': 30, 'voice': voice,
           'tail': r3(END - words[-1]['end']), 'autoSfx': False, 'pinV2': True, 'env': 'cinema', 'athleteRenderer': 'v33',
@@ -588,6 +605,14 @@ if __name__ == '__main__':
     ap.add_argument('--meta')
     a = ap.parse_args()
     props, meta = build(json.load(open(a.words)), a.voice, a.music)
+    # SYS-3 (13 Dec 2026): a caption never covers the ball or the ball carrier (bottom strip -> top, else fail)
+    sys.path.insert(0, os.path.join(T, 'learn', 'tools'))
+    from caption_cover import place_captions  # noqa: E402
+    left = place_captions(props)
+    assert not left, ('SYS-3: captions cover the action at the bottom and at the top: reframe', left)
+    tops = [round(c['from'], 2) for c in props['learn'] if c.get('pos') == 'top']
+    if tops:
+        print('SYS-3 captions moved to the top at', tops, file=sys.stderr)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     json.dump(props, open(a.out, 'w'))
     if a.meta:

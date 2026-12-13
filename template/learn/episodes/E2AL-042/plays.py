@@ -21,7 +21,8 @@ from tri2 import TriPlay, TriInvPlay, dist  # noqa: E402
 from spacing import front, man_spot  # noqa: E402
 
 ALL = {}
-S = SPOTS
+S = dict(SPOTS, HIGH_POST=(0.0, 6.05))   # V2 SYS-1 (13 Dec): high post ABOVE the lane (FT line), 3-second rule; playkit.SPOTS untouched
+HP_Y = 6.05
 ALIGN = {'O1': (0.0, 8.9), 'O2': (5.0, 7.0), 'O3': (-5.0, 7.0), 'O4': (-6.7, 1.3), 'O5': (3.1, 1.15)}
 ROLES = {'O1': 'Target 1 (point guard)', 'O2': 'Target 2 (scorer)', 'O3': 'Secondary creator (wing)',
          'O4': 'Secondary creator (corner)', 'O5': 'Secondary creator (big)'}
@@ -167,7 +168,7 @@ def gaps(pid, title):
     p.lmove('O1', c - 0.1, [(1.8, 8.6)], 'jog', tag='spaces to the slot')
     c = pass_tri(p, 'O3', 'O4', c + 1.1, 'L_CORNER', onball='X3', mark='p_corner')
     c = pass_tri(p, 'O4', 'O3', c + 1.1, 'L_WING', onball='X5', mark='p_back', past=['X3'])
-    fl = p.lmove('O5', c - 0.7, [(2.6, 3.2), (0.6, 4.7), (0.0, 5.3)], 'cut', tag='flashes to the high post')
+    fl = p.lmove('O5', c - 0.7, [(2.6, 3.2), (0.6, 4.9), (0.0, HP_Y)], 'cut', tag='flashes to the high post')
     p.mark('flash', c - 0.7)
     c = pass_tri(p, 'O3', 'O5', fl - 0.3, 'HIGH_POST', onball='X5', mark='p_hp', past=['X5'])
     triple(p, 'O5', c, 1.6)
@@ -273,13 +274,16 @@ def bscreen(pid, title):
     return reg(p, chapter=4)
 
 
-SW = {'O3': (-0.2, 8.7), 'O1': (2.1, 5.3), 'O2': (3.55, 1.9), 'O4': (-5.0, 7.0), 'O5': (-2.6, 1.2)}
+SW = {'O3': (-0.2, 8.7), 'O1': (2.1, HP_Y), 'O2': (3.55, 1.9), 'O4': (-5.0, 7.0), 'O5': (-2.9, 1.2)}   # V2: O1 above the lane, O5 off the lane line
 
 
 def tslip(pid, title, game=False):
     """target screens target: O1 down-screens for O2. The chasers start the switch, but the call is LATE: before it is
     complete O1 slips to the rim - bounce pass from O3, layup; X4 (home on the block) helps late."""
-    p = new(pid, title, off=SW, ball='O3', key='TOP_ON', d0={'X1': (1.55, 5.95), 'X2': (2.75, 2.5)})
+    if game:     # V2: O1 waits above the lane (3-second rule: he stands there through the swing)
+        p = new(pid, title, off=SW, ball='O3', key='TOP_ON', d0={'X1': (1.5, 6.75), 'X2': (2.75, 2.5)})
+    else:        # V2: the drill version keeps the V1 start (O1 leaves the lane after 1.6 s; same timing as the voice)
+        p = new(pid, title, off={**SW, 'O1': (2.1, 5.3)}, ball='O3', key='TOP_ON', d0={'X1': (1.55, 5.95), 'X2': (2.75, 2.5)})
     if game:
         c0 = pass_tri(p, 'O3', 'O4', 0.8, 'L_WING', onball='X5', mark='p_swing')
         c0 = pass_tri(p, 'O4', 'O3', c0 + 1.0, 'TOP_ON', onball='X5', mark='p_back')
@@ -318,7 +322,7 @@ def tslip(pid, title, game=False):
 def swclean(pid, title):
     """MISTAKE: the same screen every time - O1 down-screens O2 again; the chasers call it early and switch cleanly: O2
     catches with X1 on him, nothing there, the ball goes back out (E2AL-040 offswitch, seen from the offence)"""
-    p = new(pid, title, off=SW, ball='O3', key='TOP_ON', d0={'X1': (1.55, 5.95), 'X2': (2.75, 2.5)})
+    p = new(pid, title, off=SW, ball='O3', key='TOP_ON', d0={'X1': (1.5, 6.75), 'X2': (2.75, 2.5)})
     spot = (3.75, 4.35)
     p.set_at('O1', 2.2, 30.0, spot, 'walk', target='X2', label='screen', hit=False)
     p.mark('set', 2.2)
@@ -392,7 +396,7 @@ HP = {'O1': (5.0, 7.0), 'O2': (6.7, 1.3), 'O3': S['L_WING'], 'O4': S['L_CORNER']
 def hp_base(p, pre=0.0, spots=None):
     """O3 holds it on the left wing (X5 closed out on him); O5 flashes from the right block to the free-throw line: X5 is
     above the play, the triangle's middle is empty - catch, face up"""
-    fl = p.lmove('O5', pre + 0.5, [(1.6, 3.6), (0.0, 5.3)], 'cut', tag='flashes to the high post')
+    fl = p.lmove('O5', pre + 0.5, [(1.6, 3.8), (0.0, HP_Y)], 'cut', tag='flashes to the high post')
     p.mark('flash', pre + 0.5)
     c = pass_tri(p, 'O3', 'O5', fl - 0.3, {'X5': (-1.6, 5.8), 'X3': (-1.6, 2.45), 'X4': (1.4, 2.4), **(spots or {})}, mark='p_hp', past=['X5'],
                  react={'X5': 0.3})
@@ -417,7 +421,7 @@ def hp_shot(pid, title):
     """read 1: nobody steps up (X5 trails from behind, the lows stay home): face up, jumper over a late contest"""
     p, pre = hp_new(pid, title)
     c = hp_base(p, pre)
-    p.lmove('X5', c + 0.1, [(-0.5, 4.75)], 'run', tag='recovers from behind: late')
+    p.lmove('X5', c + 0.1, [(-0.5, 5.35)], 'run', tag='recovers from behind: late')
     shoot(p, 'O5', c, wait=0.7, claim=1.0, says='nobody steps up: high-post jumper')
     chasers(p, c + 2.0)
     return reg(p, chapter=5)
@@ -427,7 +431,7 @@ def hp_baseline(pid, title, game=False):
     """read 2: the low defender on the ball side (X3) steps up to the high post - O4 cuts along the baseline behind him,
     bounce pass, layup; X4 (rim) helps late"""
     p, pre = hp_new(pid, title, game)
-    c = hp_base(p, pre, {'X3': (-1.25, 4.5)})     # X3 reads the entry pass and steps up to the high post
+    c = hp_base(p, pre, {'X3': (-1.55, 5.2), 'X5': (-2.15, 5.95)})     # X3 reads the entry pass and steps up to the high post
     p.lmove('O4', c - 0.1, [(-5.2, 0.9), (-3.4, 0.85)], 'cut', tag='baseline cut')
     p.mark('step', c + 0.3)
     fin = (-0.6, 1.3)
@@ -444,7 +448,7 @@ def hp_kick(pid, title):
     """read 3: the weak side helps - X5 sinks back onto the high post from the wing: O5 kicks it back out to O3, three
     over a late closeout"""
     p, pre = hp_new(pid, title)
-    c = hp_base(p, pre, {'X5': (-0.95, 4.55)})     # X5 sinks back onto the high post from the wing
+    c = hp_base(p, pre, {'X5': (-0.95, 5.2)})     # X5 sinks back onto the high post from the wing
     rel = r3(c + 0.95)
     p.hold_to(rel)
     c2 = p.pass_('O5', 'O3', rel, style='chest', mark='p_kick')
@@ -459,10 +463,10 @@ def hp_drive(pid, title):
     the rim side - O5 finishes off one foot over the late contest"""
     p, pre = hp_new(pid, title)
     c = hp_base(p, pre)
-    p.lmove('X3', c + 0.05, [(-0.5, 4.25)], 'run', tag='steps up hard')
+    p.lmove('X3', c + 0.05, [(-0.5, 5.0)], 'run', tag='steps up hard')
     d0 = r3(c + 0.6)
     p.hold_to(d0)
-    e = p.dribble('O5', d0, d0 + 1.1, [(0.5, 4.3), (0.55, 2.7)], 'run', mark='drive')
+    e = p.dribble('O5', d0, d0 + 1.25, [(0.55, 4.6), (0.55, 2.7)], 'run', mark='drive')
     p.lmove('X4', d0 + 0.35, [(1.8, 2.9)], 'run', tag='steps across')
     p.layup('O5', e, finish=(0.35, 1.95))
     p.claim(type='open', player='O5', at='drive', min=0.8, says='attack the gap the step-up left')
@@ -507,7 +511,7 @@ def overload(pid, title, rev=False):
 
 
 # =================================================================================================== CH7 SECONDARY PLAYMAKING
-PR = {'O1': S['L_WING'], 'O2': S['R_CORNER'], 'O3': (0.0, 8.9), 'O4': S['L_CORNER'], 'O5': (1.0, 5.6)}
+PR = {'O1': S['L_WING'], 'O2': S['R_CORNER'], 'O3': (0.0, 8.9), 'O4': S['L_CORNER'], 'O5': (1.0, HP_Y)}
 
 
 def pnr(pid, title):
@@ -581,7 +585,7 @@ def reloc(pid, title):
     return reg(p, chapter=8)
 
 
-ST = {'O1': S['L_WING'], 'O2': (3.55, 1.9), 'O3': (-0.2, 8.7), 'O4': S['L_CORNER'], 'O5': (2.1, 5.3)}
+ST = {'O1': S['L_WING'], 'O2': (3.55, 1.9), 'O3': (-0.2, 8.7), 'O4': S['L_CORNER'], 'O5': (2.1, HP_Y)}
 
 
 def scr_target(pid, title):
@@ -610,7 +614,7 @@ def scr_target(pid, title):
 def cross(pid, title):
     """confusion: the targets cross - O1 down-screens O2, nobody calls it: X1 stays with the screener, X2 is caught on the
     screen. O2 catches on the wing alone, three (the defensive mistake the offence creates)"""
-    p = new(pid, title, off=SW, ball='O3', key='TOP_ON', d0={'X1': (1.55, 5.95), 'X2': (2.75, 2.5)})
+    p = new(pid, title, off=SW, ball='O3', key='TOP_ON', d0={'X1': (1.5, 6.75), 'X2': (2.75, 2.5)})
     spot = (3.75, 4.35)
     p.set_at('O1', 1.4, 30.0, spot, 'walk', target='X2', label='screen')
     p.mark('set', 1.4)
@@ -698,16 +702,16 @@ def crowd(pid, title):
     return reg(p, chapter=9)
 
 
-ST2 = {'O1': (0.0, 8.9), 'O2': S['R_WING'], 'O3': S['L_WING'], 'O4': S['L_CORNER'], 'O5': (0.0, 5.0)}
+ST2 = {'O1': (0.0, 8.9), 'O2': S['R_WING'], 'O3': S['L_WING'], 'O4': S['L_CORNER'], 'O5': (0.0, HP_Y)}   # V2 C-042-2: static on the FT line, no lane stay
 
 
 def static(pid, title):
     """MISTAKE: a static high post - O5 stands at the free-throw line while X5 sits in front of him; the ball goes
     O1 -> O3 -> O1 around him, he never gets it"""
-    p = new(pid, title, off=ST2, d0={'X5': (0.0, 5.85)})
-    c = pass_tri(p, 'O1', 'O3', 0.9, {'X5': (-0.9, 5.7), 'X3': (-2.6, 2.5), 'X4': (0.6, 2.3)}, mark='p_wing')
+    p = new(pid, title, off=ST2, d0={'X5': (0.0, 5.25)})
+    c = pass_tri(p, 'O1', 'O3', 0.9, {'X5': (-0.75, 5.25), 'X3': (-2.6, 2.5), 'X4': (0.6, 2.3)}, mark='p_wing')
     p.mark('static', c + 0.3)
-    c = pass_tri(p, 'O3', 'O1', c + 1.4, {'X5': (0.0, 5.85), 'X3': (-1.95, 2.6), 'X4': (1.95, 2.6)}, mark='p_back')
+    c = pass_tri(p, 'O3', 'O1', c + 1.4, {'X5': (0.0, 5.25), 'X3': (-1.95, 2.6), 'X4': (1.95, 2.6)}, mark='p_back')
     p.hold_to(c + 1.4)
     chasers(p, c + 1.4)
     return reg(p, chapter=9)
