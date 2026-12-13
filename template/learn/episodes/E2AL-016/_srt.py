@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""E2AL-016 V2 captions (audit S-SRT): every cue <= 2 lines of <= 42 characters and >= 1.0 s on screen.
+"""E2AL-016 V2 captions (audit S-SRT): every cue <= 2 lines of <= 42 characters, >= 1.0 s and <= 7.0 s on screen (SYS-6).
 learn/tools/srt.py (shared) allowed 84-character cues whose balanced wrap still gave a 43-44 character line, and a
 one-word cue ("hand.", 0.50 s). This builds the cues with the same sentence rules, checks the real wrapped lines, and
 rebalances any short cue with its neighbour (split point that maximises the shorter cue, both cues must fit).
@@ -9,7 +9,7 @@ import json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools'))
 from srt import ts, wrap  # noqa: E402
 
-N, MIN = 42, 1.0
+N, MIN, MAXD = 42, 1.0, 7.0
 
 
 def fits(txt):
@@ -27,7 +27,7 @@ def build(W):
         txt = text(cur)
         nxt = W[i + 1] if i + 1 < len(W) else None
         end_sent = w['text'].endswith(('.', '?', '!', ':'))
-        too_long = nxt is not None and not fits(txt + ' ' + nxt['text'])
+        too_long = nxt is not None and (not fits(txt + ' ' + nxt['text']) or nxt['end'] - cur[0]['start'] > MAXD)
         new_line = nxt is not None and nxt.get('line') != w.get('line')
         if nxt is None or end_sent and len(txt) > 28 or too_long or new_line or (w['text'].endswith(',') and len(txt) > 60):
             cues.append(cur)
@@ -51,13 +51,13 @@ def rebalance(cues):
                     continue
                 a, b = (cues[j], c) if j < k else (c, cues[j])
                 ws = a + b
-                if fits(text(ws)):
+                if fits(text(ws)) and dur(ws) <= MAXD:
                     best = (99, None)
                 else:
                     best = (-1, None)
                     for s in range(1, len(ws)):
                         x, y = ws[:s], ws[s:]
-                        if fits(text(x)) and fits(text(y)):
+                        if fits(text(x)) and fits(text(y)) and dur(x) <= MAXD and dur(y) <= MAXD:
                             sc = min(dur(x), dur(y)) + (0.4 if x[-1]['text'].endswith((',', '.')) else 0)
                             if sc > best[0]:
                                 best = (sc, s)
@@ -83,7 +83,7 @@ def main(wf, out):
             t = wrap(text(c), N)
             rows.append((e - a, max(len(l) for l in t.split('\n')), t.count('\n') + 1))
             f.write(f'{k}\n{ts(a)} --> {ts(e)}\n{t}\n\n')
-    print(len(cues), 'cues; shortest %.2f s, longest line %d chars, max lines %d' % (min(r[0] for r in rows), max(r[1] for r in rows), max(r[2] for r in rows)))
+    print(len(cues), 'cues; shortest %.2f s, longest %.2f s, longest line %d chars, max lines %d' % (min(r[0] for r in rows), max(r[0] for r in rows), max(r[1] for r in rows), max(r[2] for r in rows)))
 
 
 if __name__ == '__main__':

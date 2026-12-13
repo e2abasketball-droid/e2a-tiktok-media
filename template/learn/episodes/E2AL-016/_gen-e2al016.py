@@ -178,6 +178,8 @@ def build(words, voice, music=None):
         return p2g
 
     def item(type_, fr, to, **kw):
+        if type_ == 'caption':
+            kw.setdefault('bottom', 112)     # V2 (SYS-4): the caption clears the legend (bottom 56, ~46 px high): 0 px overlap
         learn.append({'type': type_, 'from': r3(fr), 'to': r3(to), **kw})
 
     cut = {}
@@ -375,7 +377,7 @@ def build(words, voice, music=None):
          [pin('X2', 'FROM THE MIDDLE SIDE', W(28, 'middle') - 0.2, W(28, 'pushed') - 0.1, 'gold'), pin('X2', 'BASELINE', W(28, 'pushed'), S(29), 'white'),
           pin('X4', 'LOW MAN', S(29), t1, 'gold')], maxv=0.9)
     item('caption', S(27), W(28, 'pushed') - 0.1, text='A GOOD CLOSEOUT CHOOSES THE DRIVE')
-    item('caption', W(29, 'drive'), t1, text='THE DRIVE ENDS IN THE HELP')
+    item('caption', W(29, 'drive'), t1 + 0.5, text='THE DRIVE ENDS IN THE HELP')   # V2 (SYS-7): 6 words need 2.42 s
     t0, t1 = r3(S(30) - 0.2), cut['ch8']
     clip('07-rule', t0, t1, 'influence', [(t0, c['arrive'] + 0.1), (t1, c['arrive'] + 0.1001)], [key(t0, CAM_RW_PANEL), key(t1, push(CAM_RW_PANEL, 0.95), 'linear')],
          markers(t0, t1) + [ring('X2', t0, t1, GOLD, 1.0, True)])
@@ -432,7 +434,7 @@ def build(words, voice, music=None):
           (40, 'Arrive', 'm-nobal', 4.6, 'CLOSING OUT WITHOUT BALANCE', 'ctrl', 1.6, 'ARRIVE LOW · WEIGHT BACK', 'X3', None),
           (41, 'Close', 'm-straight', 5.2, 'A STRAIGHT-LINE DRIVE', 'driver', 1.5, 'ON AN ANGLE · TAKE A SIDE', 'X2', CAM_RW),
           (42, 'Feet', 'm-upright', 5.6, 'AN UPRIGHT STANCE', 'stance', 2.4, 'FEET WIDE · HIPS LOW', 'X1', CAM_TOP),
-          (43, 'Close', 'm-angle', 4.6, 'A POOR CLOSEOUT ANGLE', 'influence', 1.3, 'FROM THE MIDDLE · PUSH HIM TO THE HELP', 'X2', CAM_RW)]
+          (43, 'Close', 'm-angle', 4.6, 'A POOR CLOSEOUT ANGLE', 'influence', 1.3, 'FROM THE MIDDLE · PUSH HIM TO HELP', 'X2', CAM_RW)]
     GOOD_CAM = {'triple': CAM_TOP}
     for i, (k, cw, bad, kt, txt, good, pg, fix, dx, cm) in enumerate(MI):
         a = cut['ch10'] if i == 0 else r3(S(k) - 0.2)
