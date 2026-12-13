@@ -491,7 +491,7 @@ def build(words, voice, music=None):
             (53, 'm-post', 'layup_in', 'tcatch', mt['drive'] + 0.1, 'THE POST SEALS BEHIND HIM', 'RIM FIRST', ['X4'], ['X4']),
             (55, 'm-weak', 'shot_in', 'skip', ms['p_skip'] - 0.2, 'WEAK-SIDE SHOOTER LEFT OPEN', 'CLOSE OUT ON THE FLIGHT', ['O4'], ['X4']),
             (57, 'm-screen', 'layup_in', 'offscreen', mo['go'] - 0.4, 'A ZONE DEFENDER SWITCHES ONTO A TARGET', 'CHASER OVER · ZONE BUMP AND RECOVER', ['X4'], ['X2', 'X4']),
-            (59, 'm-comm', 'shot_in', 'bscreen', mb['switch'] - 0.6, 'NO CALL · BOTH CHASERS FOLLOW THE BALL', 'CALL THE SWITCH EARLY', ['O2'], ['X1', 'X2']),
+            (59, 'm-comm', 'shot_in', 'bscreen', mb['switch'] - 0.6, 'NO SWITCH CALL', 'CALL THE SWITCH EARLY', ['O2'], ['X1', 'X2']),
             (61, 'oreb', 'putback_in', 'reb', mrb['shot'] + 0.2, 'NO BOX OUT · THE CRASHER SCORES', 'FIND A BODY · SECURE THE BALL', ['O5'], ['X4'])]
     camf = {'m-gamble': CAM_R, 'deny': CAM_R, 'm-help': CAM_MAIN, 'tcatch': CAM_R, 'm-post': CAM_R, 'm-screen': CAM_R, 'offscreen': CAM_R,
             'm-balance': CAM_L, 'rot': CAM_L, 'm-weak': CAM_MAIN, 'skip': CAM_MAIN}
@@ -602,6 +602,15 @@ if __name__ == '__main__':
     from caption_cover import place_captions  # noqa: E402
     left = place_captions(props)
     assert not left, ('SYS-3: captions cover the action at the bottom and at the top: reframe', left)
+    # V2: a caption moved to the top (top 150) must not sit under the big verdict stamp (top 118, hold + 0.35 s lift)
+    for c in [o for o in props['learn'] if o['type'] == 'caption' and o.get('pos') == 'top']:
+        for v in [o for o in props['learn'] if o['type'] == 'verdict']:
+            free = v['from'] + min(v.get('hold', 1.5), max(0.6, v['to'] - v['from'] - 0.8)) + 0.4
+            if v['from'] - 0.3 <= c['from'] < free:
+                c['from'] = round(free, 3)
+                need = len(c['text'].split()) / 3.3 + 0.6
+                if c['to'] - c['from'] < need - 0.05:
+                    print(f"SYS-7 short top caption after verdict {c['from']:.2f}: {c['text']}", file=sys.stderr)
     tops = [round(c['from'], 2) for c in props['learn'] if c.get('pos') == 'top']
     if tops:
         print('SYS-3 captions moved to the top at', tops, file=sys.stderr)
