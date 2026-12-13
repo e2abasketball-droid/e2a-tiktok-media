@@ -393,7 +393,7 @@
  },
  "e2al9-pos3": {
   "title": "E2AL-009 possession 3: pick and roll, tag, extra pass, controlled closeout",
-  "duration": 9.07,
+  "duration": 8.985,
   "marks": {
    "start": 0.0,
    "screen": 2.05,
@@ -402,9 +402,9 @@
    "p_out": 4.3,
    "p_out_c": 5.135,
    "extra": 6.285,
-   "extra_c": 7.27,
-   "contest": 8.02,
-   "end": 9.07
+   "extra_c": 7.185,
+   "contest": 7.935,
+   "end": 8.985
   },
   "calls": []
  },

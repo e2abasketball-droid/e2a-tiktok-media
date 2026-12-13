@@ -24,6 +24,9 @@ ALL = {}
 G, APEX_HALF, APEX_CAP = 9.81, 3.2, 3.4
 
 
+CHEST_FL = 0.90                                        # SYS-2: 0.90 s: rendered chest apex <= 2.4 m (0.93 gave 2.44 m)
+
+
 def ballistic_fl(apex, rel=2.2, catch=1.6):
     return r3(math.sqrt(2 * (apex - rel) / G) + math.sqrt(2 * (apex - catch) / G))
 
@@ -435,7 +438,7 @@ def pnr_tag(pid='e2al9-pnr-tag', title='E2AL-009 pick and roll: drop, the low ma
     if not extra:
         return reg(p, end=c + 1.6)
     t2 = r3(c + 1.15)
-    c2 = p.pass_('O4', 'O3', t2, mark='extra')
+    c2 = p.pass_('O4', 'O3', t2, mark='extra', fl=CHEST_FL)  # SYS-2: chest pass apex <= 2.4 m in V3.3 (was 2.57 m)
     closeout(p, 'X3', t2 + 0.05, (-5.85, 2.0), chop=1.1)
     p.move('X4', t2 + 0.15, [(-2.9, 6.5)], 'shuffle', tag='jump to the ball')
     p.mark('contest', c2 + 0.75)

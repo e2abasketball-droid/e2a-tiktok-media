@@ -91,6 +91,11 @@ def calls(k, hold=1.25, skip=()):
     return [ppin(c['player'], c['text'], c['t'], c['t'] + hold) for c in CALLS[k] if c['text'] not in skip]
 
 
+def read_need(txt):
+    """SYS-7 reading time: 3.3 words/s + 0.6 s"""
+    return len(txt.replace('·', ' ').replace('→', ' ').split()) / 3.3 + 0.6
+
+
 # ---------------------------------------------------------------------------------------------------------- the edit
 def build(words, voice, music=None):
     lines = json.load(open(os.path.join(D, 'script.json')))['lines']
@@ -489,7 +494,7 @@ def build(words, voice, music=None):
         va = max(a, S(k) - 0.2)
         # V4 C-009-5 (S-READ): the red mistake card is readable for >= 1.5 s: it appears with the MISTAKE stamp and, when the
         # narration is quicker, the mistake clip runs on up to 0.85 s into the correction phrase
-        gc = r3(max(gv, va + 0.02 + 1.5))
+        gc = r3(max(gv, va + 0.02 + max(1.5, read_need(txt))))
         pb = max(0.0, kt - (gv - 0.25 - max(a, S(k) - 0.3)))
         clip(f'10-m{i + 1}-bad', a, gc, bad, [(a, pb), (max(a + 0.1, S(k) - 0.3), pb + 0.001), (gv - 0.25, kt), (gc, min(DUR[bad], kt + 0.25 + (gc - gv)))], [key(a, cm), key(gc, cm)],
              std(bad, a, gc) + passes(bad, a, gc, GOLD) + [ring(p, S(k), gc, RED, 1.0) for p in rg])
@@ -569,6 +574,17 @@ def build(words, voice, music=None):
     item('bug', gH + 0.4, cut['outro'])
     item('progress', gH, cut['outro'], marks=[r3(c) for c in chs[1:]], end=r3(cut['outro']))
 
+    # V4 SYS-7 (13 Dec): captions / key-point panels stay up words/3.3 + 0.6 s; 'from' (voice anchor) never moves, 'to' grows
+    # up to the next item of the same type. SYS-4 (project-wide choice): bottom captions sit at bottom 112 (legend box ends at ~102 px).
+    for it in learn:
+        if it['type'] not in ('caption', 'point'):
+            continue
+        txt = (it.get('text', '') + ' ' + it.get('sub', '')) if it['type'] == 'caption' else it['heading'] + ' ' + ' '.join(x['text'] for x in it['items'])
+        nxt = min([o['from'] for o in learn if o['type'] == it['type'] and o['from'] > it['from'] + 1e-6] + [END])
+        if it['to'] - it['from'] < read_need(txt):
+            it['to'] = r3(min(it['from'] + read_need(txt), max(it['to'], nxt - 0.02)))
+        if it['type'] == 'caption' and it.get('pos') != 'top':
+            it['bottom'] = 112
     shots.sort(key=lambda sh: sh['at'])        # the engine expects shots in time order (possession loop adds game clips first)
     ep = {'id': 'e2al-009-help-defense-rotations', 'title': 'E2A LEARN 009 - Help Defense & Defensive Rotations', 'fps': 30, 'voice': voice,
           'tail': r3(END - words[-1]['end']), 'autoSfx': False, 'pinV2': True, 'env': 'cinema', 'athleteRenderer': 'v33',
