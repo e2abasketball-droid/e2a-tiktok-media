@@ -1,0 +1,208 @@
+{
+ "limit": 2.8,
+ "lane": {
+  "x": 2.45,
+  "y": 5.8,
+  "foot": 0.15
+ },
+ "plays": 23,
+ "fail": 0,
+ "max_counted": 2.76,
+ "stays": [
+  {
+   "play": "e2al8-c3-good",
+   "player": "O5",
+   "from": 0.0,
+   "to": 2.27,
+   "dwell": 2.27,
+   "counted": 2.27,
+   "exempt_shooting": false,
+   "y": [
+    4.55,
+    5.94
+   ],
+   "absx_max": 0.87,
+   "fail": false
+  },
+  {
+   "play": "e2al8-c3-good",
+   "player": "O5",
+   "from": 3.91,
+   "to": 6.04,
+   "dwell": 2.13,
+   "counted": 2.13,
+   "exempt_shooting": false,
+   "y": [
+    2.98,
+    5.95
+   ],
+   "absx_max": 2.59,
+   "fail": false
+  },
+  {
+   "play": "e2al8-c4-r1",
+   "player": "O5",
+   "from": 0.0,
+   "to": 1.6,
+   "dwell": 1.6,
+   "counted": 1.6,
+   "exempt_shooting": false,
+   "y": [
+    3.04,
+    3.6
+   ],
+   "absx_max": 2.6,
+   "fail": false
+  },
+  {
+   "play": "e2al8-c4-r2",
+   "player": "O5",
+   "from": 0.0,
+   "to": 1.59,
+   "dwell": 1.59,
+   "counted": 1.59,
+   "exempt_shooting": false,
+   "y": [
+    3.35,
+    3.6
+   ],
+   "absx_max": 2.59,
+   "fail": false
+  },
+  {
+   "play": "e2al8-c5-baseline",
+   "player": "O5",
+   "from": 3.09,
+   "to": 6.52,
+   "dwell": 3.43,
+   "counted": 2.37,
+   "exempt_shooting": true,
+   "y": [
+    1.5,
+    5.94
+   ],
+   "absx_max": 1.85,
+   "fail": false
+  },
+  {
+   "play": "e2al8-c6-a-short",
+   "player": "O5",
+   "from": 0.0,
+   "to": 1.75,
+   "dwell": 1.75,
+   "counted": 1.75,
+   "exempt_shooting": false,
+   "y": [
+    5.6,
+    5.8
+   ],
+   "absx_max": 2.6,
+   "fail": false
+  },
+  {
+   "play": "e2al8-c6-b-wing",
+   "player": "O5",
+   "from": 0.0,
+   "to": 1.75,
+   "dwell": 1.75,
+   "counted": 1.75,
+   "exempt_shooting": false,
+   "y": [
+    5.6,
+    5.8
+   ],
+   "absx_max": 2.6,
+   "fail": false
+  },
+  {
+   "play": "e2al8-c6-c-reverse",
+   "player": "O5",
+   "from": 0.0,
+   "to": 1.75,
+   "dwell": 1.75,
+   "counted": 1.75,
+   "exempt_shooting": false,
+   "y": [
+    5.6,
+    5.8
+   ],
+   "absx_max": 2.6,
+   "fail": false
+  },
+  {
+   "play": "e2al8-c7-r1",
+   "player": "O5",
+   "from": 0.52,
+   "to": 3.26,
+   "dwell": 2.74,
+   "counted": 2.74,
+   "exempt_shooting": false,
+   "y": [
+    3.91,
+    5.95
+   ],
+   "absx_max": 2.6,
+   "fail": false
+  },
+  {
+   "play": "e2al8-c7-r2",
+   "player": "O5",
+   "from": 0.52,
+   "to": 3.28,
+   "dwell": 2.76,
+   "counted": 2.76,
+   "exempt_shooting": false,
+   "y": [
+    3.91,
+    5.95
+   ],
+   "absx_max": 2.6,
+   "fail": false
+  },
+  {
+   "play": "e2al8-c7-r3",
+   "player": "O5",
+   "from": 0.52,
+   "to": 3.53,
+   "dwell": 3.01,
+   "counted": 1.49,
+   "exempt_shooting": true,
+   "y": [
+    3.91,
+    5.2
+   ],
+   "absx_max": 2.6,
+   "fail": false
+  },
+  {
+   "play": "e2al8-c9-early",
+   "player": "O5",
+   "from": 0.0,
+   "to": 1.69,
+   "dwell": 1.69,
+   "counted": 1.69,
+   "exempt_shooting": false,
+   "y": [
+    5.6,
+    5.6
+   ],
+   "absx_max": 2.3,
+   "fail": false
+  },
+  {
+   "play": "e2al8-g3",
+   "player": "O5",
+   "from": 0.62,
+   "to": 3.38,
+   "dwell": 2.76,
+   "counted": 2.76,
+   "exempt_shooting": false,
+   "y": [
+    3.91,
+    5.95
+   ],
+   "absx_max": 2.6,
+   "fail": false
+  }
+ ]
+}

@@ -174,7 +174,7 @@
  },
  "e2al8-c7-r1": {
   "title": "E2AL-008 ch7 read 1: low defender steps up, baseline behind him",
-  "duration": 6.39,
+  "duration": 6.333,
   "marks": {
    "start": 0.0,
    "flash": 0.4,
@@ -182,12 +182,12 @@
    "p_hp_c": 2.011,
    "face": 2.211,
    "stepup": 1.384,
-   "p_base": 2.761,
-   "p_base_c": 3.471,
-   "layup": 4.79,
-   "layup_in": 5.19,
-   "gather": 4.192,
-   "end": 6.39
+   "p_base": 2.691,
+   "p_base_c": 3.405,
+   "layup": 4.733,
+   "layup_in": 5.133,
+   "gather": 4.135,
+   "end": 6.333
   },
   "read": "baseline"
  },
@@ -240,7 +240,7 @@
  },
  "e2al8-c8-skip": {
   "title": "E2AL-008 ch8: overload, shift, skip, attack the long closeout",
-  "duration": 11.706,
+  "duration": 11.346,
   "marks": {
    "start": 0.0,
    "p_wing": 0.6,
@@ -251,19 +251,19 @@
    "p_back": 3.68,
    "p_back_c": 4.478,
    "p_skip": 4.828,
-   "p_skip_c": 6.288,
-   "fake": 6.338,
-   "drive": 6.768,
-   "p_kick": 8.167,
-   "p_kick_c": 8.886,
-   "shot": 9.436,
-   "shot_in": 10.506,
-   "end": 11.706
+   "p_skip_c": 5.928,
+   "fake": 5.978,
+   "drive": 6.408,
+   "p_kick": 7.807,
+   "p_kick_c": 8.526,
+   "shot": 9.076,
+   "shot_in": 10.146,
+   "end": 11.346
   }
  },
  "e2al8-c8-late": {
   "title": "E2AL-008 ch8: late skip, the lane is closed, turnover",
-  "duration": 10.209,
+  "duration": 9.949,
   "marks": {
    "start": 0.0,
    "p_wing": 0.6,
@@ -275,9 +275,9 @@
    "p_back_c": 4.478,
    "late": 7.099,
    "p_skip": 7.099,
-   "p_skip_c": 8.409,
-   "steal": 8.409,
-   "end": 10.209
+   "p_skip_c": 8.149,
+   "steal": 8.149,
+   "end": 9.949
   }
  },
  "e2al8-c9-congest": {
@@ -329,7 +329,7 @@
  },
  "e2al8-g1": {
   "title": "E2AL-008 possession 1: corner catch, interior finish",
-  "duration": 10.026,
+  "duration": 9.723,
   "marks": {
    "start": 0.0,
    "p1": 0.7,
@@ -337,14 +337,14 @@
    "p2": 2.436,
    "p2_c": 3.308,
    "p_corner": 4.308,
-   "p_corner_c": 5.661,
-   "seal": 5.861,
-   "p_in": 6.261,
-   "p_in_c": 6.894,
-   "layup": 8.426,
-   "layup_in": 8.826,
-   "gather": 7.828,
-   "end": 10.026
+   "p_corner_c": 5.358,
+   "seal": 5.558,
+   "p_in": 5.958,
+   "p_in_c": 6.591,
+   "layup": 8.123,
+   "layup_in": 8.523,
+   "gather": 7.525,
+   "end": 9.723
   }
  },
  "e2al8-g2": {

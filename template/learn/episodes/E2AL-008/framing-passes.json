@@ -1,0 +1,453 @@
+{
+ "00-intro#1": {
+  "frames": 35,
+  "issues": {}
+ },
+ "00-intro#2": {
+  "frames": 16,
+  "issues": {}
+ },
+ "01-every#1": {
+  "frames": 32,
+  "issues": {}
+ },
+ "01-every#2": {
+  "frames": 33,
+  "issues": {}
+ },
+ "01-wing#1": {
+  "frames": 104,
+  "issues": {}
+ },
+ "01-corner#1": {
+  "frames": 95,
+  "issues": {}
+ },
+ "02-rotate#1": {
+  "frames": 38,
+  "issues": {}
+ },
+ "02-rotate#2": {
+  "frames": 44,
+  "issues": {}
+ },
+ "03-bad#1": {
+  "frames": 29,
+  "issues": {}
+ },
+ "03-bad#2": {
+  "frames": 26,
+  "issues": {}
+ },
+ "03-bad#3": {
+  "frames": 26,
+  "issues": {}
+ },
+ "03-bad#4": {
+  "frames": 29,
+  "issues": {}
+ },
+ "03-threats#1": {
+  "frames": 35,
+  "issues": {
+   "O1": {
+    "SUBS": {
+     "frames": 19,
+     "from": 110.89,
+     "to": 111.49
+    }
+   },
+   "O2": {
+    "SUBS": {
+     "frames": 19,
+     "from": 110.89,
+     "to": 111.49
+    }
+   }
+  }
+ },
+ "03-threats#2": {
+  "frames": 48,
+  "issues": {
+   "O2": {
+    "SUBS": {
+     "frames": 48,
+     "from": 112.44,
+     "to": 114.01
+    }
+   }
+  }
+ },
+ "04-catch#1": {
+  "frames": 55,
+  "issues": {}
+ },
+ "04-r1#1": {
+  "frames": 75,
+  "issues": {}
+ },
+ "04-r1#2": {
+  "frames": 52,
+  "issues": {}
+ },
+ "04-r2#1": {
+  "frames": 58,
+  "issues": {}
+ },
+ "04-r2#2": {
+  "frames": 61,
+  "issues": {}
+ },
+ "04-r2#3": {
+  "frames": 65,
+  "issues": {}
+ },
+ "04-r3#1": {
+  "frames": 69,
+  "issues": {}
+ },
+ "04-others#1": {
+  "frames": 94,
+  "issues": {}
+ },
+ "05-eyes#1": {
+  "frames": 34,
+  "issues": {
+   "O1": {
+    "SUBS": {
+     "frames": 34,
+     "from": 160.59,
+     "to": 161.69
+    }
+   }
+  }
+ },
+ "05-cut#1": {
+  "frames": 22,
+  "issues": {
+   "O1": {
+    "SUBS": {
+     "frames": 22,
+     "from": 165.74,
+     "to": 166.44
+    }
+   }
+  }
+ },
+ "05-seal#1": {
+  "frames": 62,
+  "issues": {}
+ },
+ "05-timing#1": {
+  "frames": 34,
+  "issues": {
+   "O1": {
+    "SUBS": {
+     "frames": 34,
+     "from": 182.48,
+     "to": 183.58
+    }
+   }
+  }
+ },
+ "06-overload#1": {
+  "frames": 35,
+  "issues": {
+   "O1": {
+    "SUBS": {
+     "frames": 35,
+     "from": 190.91,
+     "to": 192.05
+    }
+   }
+  }
+ },
+ "06-overload#2": {
+  "frames": 4,
+  "issues": {}
+ },
+ "06-short#1": {
+  "frames": 32,
+  "issues": {}
+ },
+ "06-short#2": {
+  "frames": 26,
+  "issues": {}
+ },
+ "06-wing#1": {
+  "frames": 30,
+  "issues": {}
+ },
+ "06-wing#2": {
+  "frames": 33,
+  "issues": {}
+ },
+ "06-reverse#1": {
+  "frames": 37,
+  "issues": {}
+ },
+ "06-reverse#2": {
+  "frames": 41,
+  "issues": {}
+ },
+ "06-reverse#3": {
+  "frames": 42,
+  "issues": {
+   "O1": {
+    "SUBS": {
+     "frames": 15,
+     "from": 210.56,
+     "to": 211.02
+    }
+   }
+  }
+ },
+ "06-reverse#4": {
+  "frames": 34,
+  "issues": {}
+ },
+ "07-flash#1": {
+  "frames": 46,
+  "issues": {}
+ },
+ "07-r1#1": {
+  "frames": 20,
+  "issues": {}
+ },
+ "07-r1#2": {
+  "frames": 28,
+  "issues": {}
+ },
+ "07-r2#1": {
+  "frames": 6,
+  "issues": {}
+ },
+ "07-r2#2": {
+  "frames": 25,
+  "issues": {}
+ },
+ "07-r3#1": {
+  "frames": 4,
+  "issues": {}
+ },
+ "08-skip#1": {
+  "frames": 43,
+  "issues": {}
+ },
+ "08-skip#2": {
+  "frames": 45,
+  "issues": {}
+ },
+ "08-skip#3": {
+  "frames": 45,
+  "issues": {}
+ },
+ "08-skip#4": {
+  "frames": 58,
+  "issues": {}
+ },
+ "08-skip#5": {
+  "frames": 42,
+  "issues": {}
+ },
+ "08-late#1": {
+  "frames": 62,
+  "issues": {}
+ },
+ "09-m30#1": {
+  "frames": 24,
+  "issues": {}
+ },
+ "09-m30#2": {
+  "frames": 25,
+  "issues": {}
+ },
+ "09-m30#3": {
+  "frames": 11,
+  "issues": {}
+ },
+ "09-f30#1": {
+  "frames": 27,
+  "issues": {}
+ },
+ "09-m31#1": {
+  "frames": 22,
+  "issues": {}
+ },
+ "09-m31#2": {
+  "frames": 16,
+  "issues": {}
+ },
+ "09-f31#1": {
+  "frames": 43,
+  "issues": {}
+ },
+ "09-m32#1": {
+  "frames": 26,
+  "issues": {}
+ },
+ "09-m32#2": {
+  "frames": 9,
+  "issues": {}
+ },
+ "09-f32#1": {
+  "frames": 32,
+  "issues": {}
+ },
+ "09-m33#1": {
+  "frames": 14,
+  "issues": {}
+ },
+ "09-f33#1": {
+  "frames": 16,
+  "issues": {}
+ },
+ "09-m34#1": {
+  "frames": 43,
+  "issues": {}
+ },
+ "09-f34#1": {
+  "frames": 29,
+  "issues": {}
+ },
+ "09-f34#2": {
+  "frames": 33,
+  "issues": {}
+ },
+ "09-f34#3": {
+  "frames": 19,
+  "issues": {}
+ },
+ "09-m35#1": {
+  "frames": 28,
+  "issues": {}
+ },
+ "09-f35#1": {
+  "frames": 42,
+  "issues": {}
+ },
+ "09-m36#1": {
+  "frames": 7,
+  "issues": {}
+ },
+ "09-f36#1": {
+  "frames": 13,
+  "issues": {}
+ },
+ "09-f36#2": {
+  "frames": 44,
+  "issues": {}
+ },
+ "09-m37#1": {
+  "frames": 36,
+  "issues": {}
+ },
+ "09-f37#1": {
+  "frames": 26,
+  "issues": {}
+ },
+ "09-f37#2": {
+  "frames": 24,
+  "issues": {}
+ },
+ "10-g1-live#1": {
+  "frames": 36,
+  "issues": {}
+ },
+ "10-g1-live#2": {
+  "frames": 41,
+  "issues": {}
+ },
+ "10-g1-live#3": {
+  "frames": 28,
+  "issues": {}
+ },
+ "10-g1-replay#1": {
+  "frames": 49,
+  "issues": {
+   "O1": {
+    "SUBS": {
+     "frames": 49,
+     "from": 318.78,
+     "to": 320.38
+    }
+   }
+  }
+ },
+ "10-g1-replay#2": {
+  "frames": 34,
+  "issues": {}
+ },
+ "10-g2-live#1": {
+  "frames": 11,
+  "issues": {}
+ },
+ "10-g2-live#2": {
+  "frames": 33,
+  "issues": {}
+ },
+ "10-g2-live#3": {
+  "frames": 33,
+  "issues": {}
+ },
+ "10-g2-live#4": {
+  "frames": 36,
+  "issues": {}
+ },
+ "10-g2-live#5": {
+  "frames": 27,
+  "issues": {}
+ },
+ "10-g2-replay#1": {
+  "frames": 38,
+  "issues": {}
+ },
+ "10-g2-replay#2": {
+  "frames": 46,
+  "issues": {}
+ },
+ "10-g2-replay#3": {
+  "frames": 33,
+  "issues": {}
+ },
+ "10-g3-live#1": {
+  "frames": 28,
+  "issues": {}
+ },
+ "10-g3-live#2": {
+  "frames": 31,
+  "issues": {}
+ },
+ "10-g3-replay#1": {
+  "frames": 43,
+  "issues": {
+   "O1": {
+    "SUBS": {
+     "frames": 43,
+     "from": 345.82,
+     "to": 347.22
+    }
+   }
+  }
+ },
+ "10-g3-replay#2": {
+  "frames": 47,
+  "issues": {}
+ },
+ "11-summary#1": {
+  "frames": 57,
+  "issues": {}
+ },
+ "11-summary#2": {
+  "frames": 60,
+  "issues": {}
+ },
+ "11-summary#3": {
+  "frames": 60,
+  "issues": {}
+ },
+ "11-summary#4": {
+  "frames": 57,
+  "issues": {}
+ }
+}

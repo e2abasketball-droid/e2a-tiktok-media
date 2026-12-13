@@ -11,7 +11,7 @@ three.js lookAt/perspective (vertical fov), so a player's projected screen posit
      The Tactical Master Camera V3 = fit_orbit over the scene's PRIMARY + SECONDARY players (feet and head), yaw/pitch
      fixed per scene (moderate diagonal, elevated), then smoothed in time (see master_keys) so it never breathes.
 2) CLI validator (warnings, not hard rules):
-     python3 scripts/tactical_framing.py check props.json --req req.json [--fps 30] [--json out.json]
+     python3 scripts/tactical_framing.py check props.json --req req.json [--fps 30] [--json out.json] [--aspect 1.7778]
      req.json = {"<shot id>": {"ids": ["O2", "X2"], "from": 0.0, "to": 2.5, "ball": true, "rim": false}, ...}
      (from/to in shot-local seconds; the split view of a shot is "<shot id>/split";
      a list of such dicts checks successive phases of one shot, reported as "<id>#1", "<id>#2"...).
@@ -210,7 +210,7 @@ def ball_at(play, pt):
     return None
 
 
-def check(props_path, req_path, fps=30, out=None):
+def check(props_path, req_path, fps=30, out=None, aspect=1080 / 1920):
     ep = json.load(open(props_path))['episode']
     req = json.load(open(req_path))
     plays = ep['plays']
@@ -228,16 +228,16 @@ def check(props_path, req_path, fps=30, out=None):
             if not rqs:
                 continue
             for ph, rq in enumerate(rqs if isinstance(rqs, list) else [rqs]):
-                _check_view(report, vid + (f'#{ph + 1}' if isinstance(rqs, list) else ''), s, v, rq, plays, frac, end, fps)
+                _check_view(report, vid + (f'#{ph + 1}' if isinstance(rqs, list) else ''), s, v, rq, plays, frac, end, fps, aspect)
     if out:
         json.dump(report, open(out, 'w'), indent=1)
     return report
 
 
-def _check_view(report, vid, s, v, rq, plays, frac, end, fps):
+def _check_view(report, vid, s, v, rq, plays, frac, end, fps, aspect0=1080 / 1920):
     base = vid.split('#')[0]
     play = plays[v['play'] if base.endswith('/split') else s['play']]
-    aspect = 1080 / (1920 * frac)
+    aspect = aspect0 / frac      # 9:16 reels by default; --aspect 1.7778 for 16:9 (E2A Learn)
     issues = {}
     n = 0
     f0, f1 = s['at'] + rq.get('from', 0), s['at'] + min(rq.get('to', 1e9), end - s['at'])
@@ -282,5 +282,6 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('cmd', choices=['check'])
     ap.add_argument('props'); ap.add_argument('--req', required=True); ap.add_argument('--fps', type=int, default=30); ap.add_argument('--json')
+    ap.add_argument('--aspect', type=float, default=1080 / 1920, help='width / height (default 9:16; 1.7778 = 16:9)')
     a = ap.parse_args()
-    check(a.props, a.req, a.fps, a.json)
+    check(a.props, a.req, a.fps, a.json, a.aspect)

@@ -19,10 +19,19 @@ def wrap(text, n=42):
     words, best = text.split(), None
     for i in range(1, len(words)):
         a, b = ' '.join(words[:i]), ' '.join(words[i:])
-        sc = max(len(a), len(b))
+        sc = max(len(a), len(b)) + (1000 if max(len(a), len(b)) > n else 0)
         if best is None or sc < best[0]:
             best = (sc, a + '\n' + b)
     return best[1]
+
+
+def fits(text, n=42):
+    """the cue can be shown as <= 2 lines of <= n characters (2026-12-13, E2AL-008 V3: a balanced split of an
+    84-character cue could still give a 43-character line)"""
+    if len(text) <= n:
+        return True
+    w = text.split()
+    return any(len(' '.join(w[:i])) <= n and len(' '.join(w[i:])) <= n for i in range(1, len(w)))
 
 
 def main(wf, out):
@@ -33,7 +42,7 @@ def main(wf, out):
         txt = ' '.join(x['text'] for x in cur)
         nxt = W[i + 1] if i + 1 < len(W) else None
         end_sent = w['text'].endswith(('.', '?', '!', ':'))
-        too_long = nxt is not None and len(txt) + 1 + len(nxt['text']) > MAXC
+        too_long = nxt is not None and (len(txt) + 1 + len(nxt['text']) > MAXC or not fits(txt + ' ' + nxt['text']))
         new_line = nxt is not None and nxt.get('line') != w.get('line')
         if nxt is None or end_sent and len(txt) > 28 or too_long or new_line or (w['text'].endswith(',') and len(txt) > 60):
             cues.append((cur[0]['start'], w['end'], txt))
