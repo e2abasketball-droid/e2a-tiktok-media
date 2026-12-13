@@ -249,7 +249,7 @@ def build(words, voice, music=None):
     mv('al5', 0.0, M['al5']['end'], t0, t1, [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
        markers(t0, t1) + [glow(0, 3.2, W(5, 'paint'), W(5, 'limit') - 0.1, 2.6), ring('O5', W(5, 'limit'), t1, WHITE, 0.9), ring('O4', W(5, 'limit'), t1, WHITE, 0.9)], sid='02-5out')
     item('name', S(5) + 1.0, t1, text='FIVE-OUT', sub='Everyone on the perimeter', kicker='ALIGNMENT')
-    item('caption', W(5, 'paint') - 0.3, W(5, 'limit') - 0.1, text='+ EMPTY PAINT · DRIVES AND CUTS')  # V3 SYS-7
+    item('caption', W(5, 'paint'), W(5, 'limit') - 0.1, text='+ EMPTY PAINT · DRIVES AND CUTS')  # V3 SYS-7
     item('caption', W(5, 'limit'), t1, text='− NO INSIDE PRESENCE', tone='white')  # V3: unspoken sub removed
     t0, t1 = B(6), B(7)
     mv('al41', 0.0, M['al41']['end'], t0, t1, [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
@@ -263,7 +263,7 @@ def build(words, voice, music=None):
        markers(t0, t1) + [ring('O4', W(7, 'high'), t1, GOLD, 1.0), ring('O5', W(7, 'low'), t1, GOLD, 1.0),
                           glow(0.5, 3.6, W(7, 'paint'), t1, 2.4, RED)], sid='02-32')
     item('name', S(7) + 0.2, t1, text='THREE-OUT, TWO-IN', sub='A high post and a low post', kicker='ALIGNMENT')
-    item('caption', W(7, 'Strong') - 0.35, W(7, 'paint') - 0.25, text='+ STRONG INSIDE')  # V3 SYS-7 (was 7 words in 1.19 s)
+    item('caption', W(7, 'Strong'), W(7, 'paint') - 0.22, text='+ STRONG INSIDE')  # V3 SYS-7 (was 7 words in 1.19 s)
     item('caption', W(7, 'paint') - 0.2, t1, text='− A BUSIER PAINT', tone='white')  # V3: as narrated
     t0 = B(8)
     cut['ch3'] = CH(9)
@@ -372,14 +372,14 @@ def build(words, voice, music=None):
     clip('05-drop', t0, t1, 'bl-drop', [(t0, 0.5), (W(23, 'If') - 0.1, 1.9), (W(23, 'drop-off') - 0.1, md_['p_drop']), (t1 - 0.2, md_['layup_in'] + 0.2)],
          [key(t0, CAM_BL), key(t1, CAM_BL)],
          markers(t0, t1) + [proute('O5', 0.8, 2.4, 0.5, 2.4), ring('X5', W(23, 'If'), W(23, 'drop-off'), RED, 1.0, True)] + passes('bl-drop', 0, 99, W(23, 'drop-off') - 0.2, t1))
-    item('caption', S(23), W(23, 'If') - 0.1, text='BIG: FAR SIDE OF THE RIM')  # V3 SYS-7
+    item('caption', S(23), W(23, 'If') - 0.1, text='BIG: FAR SIDE')  # V3 SYS-7
     item('caption', W(23, 'If'), t1, text='HIS DEFENDER STEPS UP → DROP-OFF')  # V3: as narrated
     t0, t1 = B(24), B(25)
     clip('05-corner', t0, t1, 'bl-corner', [(t0, 0.9), (W(24, 'rotates'), 1.6), (W(24, 'pass') - 0.1, mc_['p_corner']), (t1 - 0.2, mc_['shot_in'] + 0.2)],
          [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
          markers(t0, t1) + [ring('O4', S(24), t1, GOLD, 1.0, True), ring('X4', W(24, 'rotates') - 0.2, W(24, 'pass'), RED, 1.0),
                             plane('O1', 'O4', W(24, 'pass') - 0.2, W(24, 'open') + 0.6)] + passes('bl-corner', 0, 99, W(24, 'pass'), t1))
-    item('caption', S(24), W(24, 'His') - 0.1, text='WEAK-SIDE CORNER: STAY DEEP')
+    item('caption', S(24), W(24, 'His') - 0.1, text='CORNER STAYS DEEP')
     item('caption', W(24, 'His'), t1, text='THE HELP ROTATES → THE PASS ACROSS IS OPEN')
     t0, t1 = B(25), B(26)
     mbb = M['bl-bad']
@@ -524,10 +524,10 @@ def build(words, voice, music=None):
     MIST = [(44, 'crowd', 0.3, None, 'TWO PLAYERS IN ONE SPACE', 'MAKE HIM GUARD ONE', ['X2']),
             (45, 'm-close', 0.2, None, 'TOO CLOSE TO THE BALL HANDLER', 'GIVE THE DRIVER ROOM', ['X2']),
             (46, 'm-cutlane', 0.3, 'Clear', 'CUTTING INTO THE DRIVING LANE', 'CLEAR THE LANE', ['O2']),
-            (47, 'mid-bad', 0.3, None, 'MOVING TO THE BALL WITHOUT PURPOSE', 'MOVE AWAY TO CREATE SPACE', ['X2']),
+            (47, 'mid-bad', 0.3, None, 'MOVING TO THE BALL WITHOUT PURPOSE', 'CREATE SPACE', ['X2']),
             (48, 'mid-static', 0.4, 'Relocate', 'STANDING STILL AFTER A ROTATION', 'RELOCATE', ['O2']),
             (49, 'ws-close', 0.4, 'Stay', 'WEAK SIDE TOO CLOSE', 'STAY WIDE', ['X3', 'X4']),
-            (50, 'pr-clog', 2.4, 'Clear', 'TOO MANY IN THE PAINT', 'CLEAR IT', ['O4']),
+            (50, 'pr-clog', 2.4, 'Clear', 'TOO MANY INSIDE', 'CLEAR IT', ['O4']),
             (51, 'm-swing', 0.3, 'Pass', 'PASSING WITHOUT PURPOSE', 'PASS TO CREATE AN ADVANTAGE', [])]
     # V3 (audit S-READ 2): the 'FIX' card appears when the voice says the fix (4th field = its first word) or as the
     # sentence ends, and stays to the next mistake (>= 2.4 s; was 1.6 s, unspoken)
@@ -627,6 +627,14 @@ def build(words, voice, music=None):
             segs = nxt
         keep += [{**i, 'from': r3(b0), 'to': r3(b1)} for b0, b1 in segs]
     learn[:] = keep
+    # SYS-7 (13-12): a caption needs words / 3.3 + 0.6 s; if short, its 'to' is extended up to the next caption ('from' =
+    # voice anchor, never moved)
+    caps = sorted([i for i in learn if i['type'] == 'caption'], key=lambda i: i['from'])
+    for a_, b_ in zip(caps, caps[1:] + [None]):
+        need = len([w for w in re.split(r'[\s·:+\-–—→]+', a_['text'] + ' ' + a_.get('sub', '')) if norm(w)]) / 3.3 + 0.6
+        if a_['to'] - a_['from'] < need:
+            lim = b_['from'] - 0.05 if b_ else a_['to'] + need
+            a_['to'] = r3(max(a_['to'], min(a_['from'] + need, lim)))
 
     ep = {'id': 'e2al-007-european-spacing', 'title': 'E2A LEARN 007 - European Spacing Principles', 'fps': 30, 'voice': voice,
           'tail': r3(END - words[-1]['end']), 'autoSfx': False, 'pinV2': True, 'env': 'cinema', 'athleteRenderer': 'v33',
