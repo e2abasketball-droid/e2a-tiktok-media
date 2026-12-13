@@ -66,7 +66,8 @@ CAM_HIGH_P = cam(COURT, pitch=58, safe=(0.04, 0.34, 0.12, 0.09))
 CAM_CUT = cam((-7.0, 7.0, 0.2, 8.0), pitch=40, yaw=-8, safe=(0.05, 0.05, 0.13, 0.12))  # the cut through the lane
 CAM_CUT_P = cam((-7.0, 7.0, 0.2, 8.0), pitch=40, yaw=-8, safe=(0.05, 0.34, 0.13, 0.12))
 CAM_LANE = cam((-5.2, 1.6, 0.6, 7.2), pitch=34, yaw=-14, safe=(0.06, 0.06, 0.14, 0.12))  # the hand-off at the lane line
-CAM_PAINT = cam((-3.6, 3.6, 0.0, 6.6), pitch=36, yaw=8, safe=(0.06, 0.06, 0.14, 0.12))   # high post / rim / rebounds
+# V2 (QA V-OUTLET-OFFSCREEN): the paint camera also keeps the point guard O1 (y 8.9) in frame (was y <= 6.6: O1 cut at the bottom)
+CAM_PAINT = cam((-3.6, 3.6, 0.0, 9.4), pitch=36, yaw=8, safe=(0.06, 0.06, 0.14, 0.12))   # high post / rim / rebounds
 CAM_RIGHT = cam((-1.5, 7.3, 0.0, 9.4), pitch=38, yaw=10, safe=(0.05, 0.05, 0.13, 0.12))   # screen away / right corner
 CAM_INTRO = {**CAM_MAIN, 'yaw': -24, 'pitch': 46, 'dist': round(CAM_MAIN['dist'] * 0.92, 3)}
 key = lambda at, rig, ease='inOut': {'at': r3(at), 'rig': rig, 'ease': ease}
@@ -239,11 +240,13 @@ def build(words, voice, music=None):
         {'text': 'Hard to read', 'at': r3(W(0, 'hard') - 0.2), 'tone': 'white'}])
 
     # =========================================================================================== CH1 INTRODUCTION
-    card(1, 'Complements lesson 23: attacking the matchup zone')
+    card(1, 'Complements: How to Attack a Matchup Zone')      # V2 (SYS-11): cite the other video by its title
     t0, t1 = cut['ch1'], r3(S(2) - 0.2)
     clip('01-attack', t0, t1, 'cut-nocall', [(t0, 0.2), (t1, 0.2 + (t1 - t0) * 0.85)], [key(t0, CAM_MAIN), key(t1, CAM_CUT)],
          std(t0, t1) + passes('cut-nocall', t0, t1), maxv=0.9)
-    item('caption', S(1), W(1, 'Now') - 0.1, text="LESSON 23: THE OFFENSE'S SIDE", sub='Now: we build the defense')
+    # V2 (SYS-11): the voice line is now "We attacked it." (the "In lesson twenty-three," opening was cut from the take):
+    # the cited video's title is on screen while it plays (from "it.": the ball crosses the bottom strip just before)
+    item('caption', W(1, 'it.') - 0.05, W(1, 'Now') - 0.1, text='HOW TO ATTACK A MATCHUP ZONE', sub='Now: we build the defense')
     t0, t1 = r3(S(2) - 0.2), r3(S(3) - 0.2)
     clip('01-system', t0, t1, 'form', [(t0, 0.0), (t1, 1.4)], [key(t0, CAM_HIGH), key(t1, push(CAM_HIGH, 0.96), 'linear')],
          std(t0, t1) + [band(['X1', 'X2'], W(2, 'E2A') - 0.2, t1), band(['X3', 'X4', 'X5'], W(2, 'E2A'), t1)])
@@ -511,6 +514,24 @@ def build(words, voice, music=None):
     item('bug', W(0, 'looks'), cut['outro'])
     item('progress', W(0, 'looks'), cut['outro'], marks=[r3(c) for c in chs[1:]], end=r3(cut['outro']))
 
+    # SYS-7 (13 Dec 2026, owner QA; same rule as E2AL-017 V2): reading time. A caption needs words / 3.3 + 0.6 s; a short one
+    # keeps its 'from' (voice anchor) and is held longer, up to the next caption. Whatever still cannot be read is reported.
+    caps = sorted([o for o in learn if o['type'] == 'caption'], key=lambda o: o['from'])
+    for c, nx in zip(caps, caps[1:] + [None]):
+        need = len((c['text'] + ' ' + c.get('sub', '')).split()) / 3.3 + 0.6
+        if c['to'] - c['from'] < need - 1e-3:
+            c['to'] = r3(min(c['from'] + need, nx['from'] if nx else c['from'] + need))
+            if c['to'] - c['from'] < need - 0.05:
+                print(f"SYS-7 short caption {c['from']:.2f} {c['to'] - c['from']:.2f}s < {need:.2f}s: {c['text']}", file=sys.stderr)
+    pts = sorted([o for o in learn if o['type'] == 'point'], key=lambda o: o['from'])
+    for c, nx in zip(pts, pts[1:] + [None]):
+        need = max(it['at'] + len(it['text'].split()) / 3.3 + 0.6 for it in c['items'])
+        if c['to'] < need - 1e-3:
+            nxc = min([o['from'] + 0.2 for o in learn if o['type'] in ('chapter', 'diagram', 'summary', 'outro') and o['from'] > c['from']] or [need])
+            c['to'] = r3(max(c['to'], min(need, nx['from'] if nx else need, nxc)))
+            if c['to'] < need - 0.05:
+                print(f"SYS-7 short point panel {c['from']:.2f} '{c['heading']}': last item {c['to'] - max(i['at'] for i in c['items']):.2f}s", file=sys.stderr)
+
     shots.sort(key=lambda sh: sh['at'])
     ep = {'id': 'e2al-024-matchup-zone-defense', 'title': 'E2A LEARN 024 - The Matchup Zone Defense', 'fps': 30, 'voice': voice,
           'tail': r3(END - words[-1]['end']), 'autoSfx': False, 'pinV2': True, 'env': 'cinema', 'athleteRenderer': 'v33',
@@ -526,7 +547,7 @@ def build(words, voice, music=None):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
-    _fit = os.path.join(D, 'e2al024.fit.words.json')
+    _fit = os.path.join(D, 'e2al024.v2.words.json')        # V2: the SYS-11 cut (_v2_cut.py); V1 = e2al024.fit.words.json
     ap.add_argument('--words', default=_fit if os.path.exists(_fit) else os.path.join(D, 'e2al024.est.words.json'))
     ap.add_argument('--voice', default='e2al024/voice.wav')
     ap.add_argument('--music')
@@ -534,6 +555,27 @@ if __name__ == '__main__':
     ap.add_argument('--meta')
     a = ap.parse_args()
     props, meta = build(json.load(open(a.words)), a.voice, a.music)
+    # SYS-3 (13 Dec 2026): a caption never covers the ball or the ball carrier (bottom strip -> top, else fail)
+    sys.path.insert(0, os.path.join(T, 'learn', 'tools'))
+    from caption_cover import place_captions  # noqa: E402
+    left = place_captions(props)
+    # V2: a caption that covers at the bottom early and at the top only near its end goes to the top and ends before the
+    # first top hit, when it still keeps its reading time (SYS-7)
+    from caption_cover import covers  # noqa: E402
+    for fr, txt, _, _ in list(left):
+        c = next(o for o in props['learn'] if o['type'] == 'caption' and o['from'] == fr and o['text'] == txt)
+        h = covers(props, c)
+        need = len((c['text'] + ' ' + c.get('sub', '')).split()) / 3.3 + 0.6
+        end = r3(min(h['top']) - 0.25)                    # gone (incl. its fade) before the first top hit
+        if end - c['from'] >= need:
+            c['pos'], c['to'] = 'top', end
+            if not covers(props, c)['top']:
+                left = [x for x in left if x[0] != fr]
+                print(f'SYS-3 caption {fr:.2f} {txt!r}: top, ends at {end:.2f}', file=sys.stderr)
+    assert not left, ('SYS-3: captions cover the action at the bottom and at the top: reframe', left)
+    tops = [round(c['from'], 2) for c in props['learn'] if c.get('pos') == 'top']
+    if tops:
+        print('SYS-3 captions moved to the top at', tops, file=sys.stderr)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     json.dump(props, open(a.out, 'w'))
     if a.meta:

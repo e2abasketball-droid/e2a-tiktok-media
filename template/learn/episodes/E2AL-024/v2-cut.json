@@ -1,0 +1,16 @@
+{
+ "cut_from": 14.211,
+ "cut_to": 15.5324,
+ "cut_s": 1.3214,
+ "silence_back_at": 19.909,
+ "rms_db_at_cut_from": -82.3,
+ "rms_db_at_cut_to": -67.6,
+ "rms_db_at_insert": -180.0,
+ "removed_words": [
+  "In",
+  "lesson",
+  "twenty-three,"
+ ],
+ "line_v2": "We attacked it. Now, we build it, one rule at a time.",
+ "duration_s": 362.45
+}

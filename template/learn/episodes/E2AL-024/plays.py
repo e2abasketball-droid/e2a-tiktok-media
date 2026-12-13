@@ -268,11 +268,13 @@ def form():
 
 def twog():
     """two guards: X1 / X2 take the guards, the back line stays a two-three (X3 left, X4 middle post, X5 right)."""
-    off = {'O1': (-2.45, 8.4), 'O2': (2.45, 8.4), 'O3': (-5.9, 3.0), 'O4': (5.9, 3.0), 'O5': (-0.9, 4.3)}
+    off = {'O1': (-2.45, 8.4), 'O2': (2.45, 8.4), 'O3': (-5.9, 3.0), 'O4': (5.9, 3.0), 'O5': (0.0, 6.05)}   # V2 (SYS-1): high post on the FT line, outside the lane (was (-0.9, 4.3): 7.9 s inside)
     st = {'X1': (-1.9, 7.1), 'X2': (1.9, 7.1), 'X3': (-3.6, 2.7), 'X4': (-0.3, 3.2), 'X5': (3.6, 2.7)}
     p = new('twog', 'two guards: the 2-3 stays a 2-3', off=off, start=st)
     p.paint_sink = False
-    p.tune['X4'] = {'min_off': 1.0}
+    # V2: O5 now stands on the FT line, so X4 (middle of the back line) sags 1.6 m under him toward the rim: he still
+    # takes the high post, and the rim stays protected (<= 3.4 m)
+    p.tune['X4'] = {'min_off': 1.0, 'b1': 1.6}
     p.match(0.0, {'X1': 'O1', 'X2': 'O2', 'X3': 'O3', 'X4': 'O5', 'X5': 'O4'})
     c = p.pass_('O1', 'O2', 1.4, mark='p_guard')
     c2 = p.pass_('O2', 'O4', r3(c + 1.3), mark='p_wing')
@@ -388,7 +390,8 @@ def hp(mode='good'):
     p.match(0.0)
     c = p.pass_('O1', 'O2', 0.7, mark='p_wing')
     tf = r3(c + 0.6)
-    p.move('O5', tf, [(2.2, 3.6), (0.55, 5.45)], 'cut', vmax=4.4, tag='flash')
+    # V2 (SYS-1): the flash ends ON the free-throw line, outside the lane (was (0.55, 5.45): 4.6 s / 3.6 s inside)
+    p.move('O5', tf, [(2.3, 3.7), (0.55, 6.05)], 'cut', vmax=4.4, tag='flash')
     tar = p.m['O5'].t
     p.mark('flash', tf)
     p.mark('arrive', tar)
@@ -404,6 +407,9 @@ def hp(mode='good'):
         c2 = p.pass_('O2', 'O1', r3(tar + 1.4), mark='p_back')
         return reg(p, end=c2 + 1.8)
     low = (1.65, 2.75)
+    # V2: with the flash ending on the FT line (y 6.05), X1's normal sag (0.85 m to the rim) left him 1.5 m above it;
+    # in this mistake X1 stays a little closer to his man (0.4 m), so the free-throw line is really empty
+    p.tune['X1'] = {'b1': 0.4, 't0': r3(tf - 0.3)}
     p.force('X5', r3(tf + 0.15), 99, lerp_path([(tf + 0.15, p.rule_pos('X5', tf + 0.15)), (tf + 1.0, low)]))
     tp = r3(tar - 0.05)
     c2 = p.pass_('O2', 'O5', tp, mark='p_hp')

@@ -262,7 +262,7 @@
  },
  "e2al24-screen-good": {
   "title": "E2AL-024 screen away, switch by area (good)",
-  "duration": 9.208,
+  "duration": 8.715,
   "marks": {
    "start": 0.0,
    "p_left": 0.7,
@@ -272,8 +272,8 @@
    "p_back": 4.207,
    "p_back_c": 4.947,
    "p_corner": 5.947,
-   "p_corner_c": 7.408,
-   "end": 9.208
+   "p_corner_c": 6.915,
+   "end": 8.715
   },
   "calls": [
    {
@@ -292,7 +292,7 @@
  },
  "e2al24-screen-late": {
   "title": "E2AL-024 screen away, switch by area (late)",
-  "duration": 10.178,
+  "duration": 9.685,
   "marks": {
    "start": 0.0,
    "p_left": 0.7,
@@ -303,10 +303,10 @@
    "p_back": 4.207,
    "p_back_c": 4.947,
    "p_corner": 5.947,
-   "p_corner_c": 7.408,
-   "shot": 7.908,
-   "shot_in": 8.978,
-   "end": 10.178
+   "p_corner_c": 6.915,
+   "shot": 7.415,
+   "shot_in": 8.485,
+   "end": 9.685
   },
   "calls": [],
   "mistake": true,
@@ -314,16 +314,16 @@
  },
  "e2al24-hp-good": {
   "title": "E2AL-024 high post flash (good)",
-  "duration": 7.766,
+  "duration": 7.88,
   "marks": {
    "start": 0.0,
    "p_wing": 0.7,
    "p_wing_c": 1.44,
    "flash": 2.04,
-   "arrive": 3.826,
-   "p_back": 5.226,
-   "p_back_c": 5.966,
-   "end": 7.766
+   "arrive": 3.94,
+   "p_back": 5.34,
+   "p_back_c": 6.08,
+   "end": 7.88
   },
   "calls": [
    {
@@ -342,21 +342,21 @@
  },
  "e2al24-hp-empty": {
   "title": "E2AL-024 high post flash (empty)",
-  "duration": 9.142,
+  "duration": 9.232,
   "marks": {
    "start": 0.0,
    "p_wing": 0.7,
    "p_wing_c": 1.44,
    "flash": 2.04,
-   "arrive": 3.826,
-   "p_hp": 3.776,
-   "p_hp_c": 4.451,
-   "collapse": 4.951,
-   "p_kick": 5.601,
-   "p_kick_c": 6.372,
-   "shot": 6.872,
-   "shot_in": 7.942,
-   "end": 9.142
+   "arrive": 3.94,
+   "p_hp": 3.89,
+   "p_hp_c": 4.552,
+   "collapse": 5.052,
+   "p_kick": 5.702,
+   "p_kick_c": 6.462,
+   "shot": 6.962,
+   "shot_in": 8.032,
+   "end": 9.232
   },
   "calls": [],
   "mistake": true,

@@ -150,7 +150,7 @@
    "play": "e2al24-twog",
    "check": "rim protected @3.0",
    "pass": true,
-   "info": "3.21 m"
+   "info": "3.38 m"
   },
   {
    "play": "e2al24-twog",
@@ -162,7 +162,7 @@
    "play": "e2al24-twog",
    "check": "rim protected @5.1",
    "pass": true,
-   "info": "2.21 m"
+   "info": "2.55 m"
   },
   {
    "play": "e2al24-twog",
@@ -174,7 +174,7 @@
    "play": "e2al24-twog",
    "check": "rim protected @7.4",
    "pass": true,
-   "info": "3.23 m"
+   "info": "3.38 m"
   },
   {
    "play": "e2al24-twog",
@@ -358,15 +358,15 @@
   },
   {
    "play": "e2al24-screen-good",
-   "check": "pressure on O2 @8.3",
+   "check": "pressure on O2 @7.8",
    "pass": true,
-   "info": "1.19 m"
+   "info": "0.94 m"
   },
   {
    "play": "e2al24-screen-good",
-   "check": "rim protected @8.3",
+   "check": "rim protected @7.8",
    "pass": true,
-   "info": "2.00 m"
+   "info": "2.03 m"
   },
   {
    "play": "e2al24-screen-good",
@@ -412,13 +412,13 @@
   },
   {
    "play": "e2al24-hp-good",
-   "check": "pressure on O1 @6.9",
+   "check": "pressure on O1 @7.0",
    "pass": true,
    "info": "1.17 m"
   },
   {
    "play": "e2al24-hp-good",
-   "check": "rim protected @6.9",
+   "check": "rim protected @7.0",
    "pass": true,
    "info": "1.08 m"
   },
