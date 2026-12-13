@@ -24,6 +24,24 @@ CATCH_PT = (4.1, 23.0)          # first catch: wide, just above the backcourt fr
 TRAP_PT = (6.1, 17.7)           # sideline trap point near half court (2.3 m before the centre line)
 
 
+LOB_BASE = 1.6   # v33: mean of the body-derived release (chest + 0.42) and catch heights, measured (pass_apex_audit)
+
+
+def lob_cap(p, a, b, t, arc, apex=None, **kw):
+    """V4 (audit C-010-1 / SYS-2): a lob whose RENDERED apex stays under its arc. The v33 ball is ballistic between
+    the body-derived release and catch points, so its apex follows from the flight time (base + g T^2 / 8), not from
+    `arc`: cap the flight time so the apex is <= apex (default arc - 0.1). Same distance formula as fullcourt.lob."""
+    import math
+    top = apex if apex is not None else arc - 0.1
+    tmax = math.sqrt(8 * max(0.1, top - LOB_BASE) / 9.81)
+    speed = kw.pop('speed', 9.0)
+    pa, pb = p.pos(a, t), p.pos(b, t + 0.9)
+    dist = math.hypot(pa[0] - pb[0], pa[1] - pb[1])
+    if max(0.6, 0.2 + dist / speed) > tmax:
+        speed = dist / (tmax - 0.2)
+    return p.lob(a, b, t, arc=arc, speed=speed, **kw)
+
+
 def reg(p, **meta):
     p.finish(**({'end': meta.pop('end')} if 'end' in meta else {}))
     ALL[p.pid] = {'title': p.title, 'duration': p.END, 'marks': p.marks, 'flags': p.flags, **meta}
@@ -220,7 +238,7 @@ reg(p, end=r3(cf + 2.8))
 p, c, d = core_play('e2al10-s5-long', 'Situation 5: the long pass')
 t = r3(d + 1.0)
 p.move('O5', d - 0.3, [(5.3, 6.2)], 'cut', tag='deep, behind the second line')
-cl = p.lob('O1', 'O5', t, arc=4.6, over_trap=['X1', 'X3'], mark='long', speed=11.0)
+cl = lob_cap(p, 'O1', 'O5', t, arc=3.8, over_trap=['X1', 'X3'], mark='long', speed=11.0)  # V4: arc 4.6 -> 3.8, apex <= 3.7
 p.press221(t, 'LONG', 1, over={'X5': (3.75, 4.75), 'X4': (-0.5, 4.0), 'X3': (2.6, 8.8), 'X1': (1.6, 12.4), 'X2': (-1.6, 11.0)},
            kinds={'X5': 'shuffle', 'X1': 'sprint', 'X2': 'sprint', 'X3': 'sprint', 'X4': 'sprint'})
 p.move('O1', t + 0.4, [(4.6, 13.6)], 'run')
@@ -354,7 +372,7 @@ p, c, d = core_play('e2al10-safetyhigh-bad', 'Mistake: safety too high', extra={
 p.flags['mistake'] = 'safety-high'
 p.move('O5', d - 0.5, [(-1.4, 6.6)], 'cut', tag='behind the safety')
 t = r3(max(d + 0.9, p.m['O5'].t - 0.9))
-cl = p.lob('O1', 'O5', t, arc=4.6, over_trap=['X1', 'X3'], mark='long', speed=11.0)
+cl = lob_cap(p, 'O1', 'O5', t, arc=3.8, over_trap=['X1', 'X3'], mark='long', speed=11.0)  # V4: arc 4.6 -> 3.8, apex <= 3.7
 p.move('X5', t + 0.25, [(0.4, 6.8)], 'sprint', tag='too high, too late')
 p.layup('O5', cl)
 reg(p, end=r3(p.marks['layup_in'] + 1.0))
