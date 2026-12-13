@@ -23,3 +23,15 @@ No action (per brief): S-FACING, S-ACCEL, S-AUDIO-PERC (listen at 02:44.1).
 
 Shared code (all opt-in / backward compatible): `learn/tools/three_sec_audit.py` (new), `learn/tools/srt.py`,
 `src/t3d/pinPlace.ts` (frameW), `src/t3d/Tactical3D.tsx` (ep.pinWide, pin.slot), `src/learn/E2ALearn.tsx` (caption pos, subLight).
+
+## Re-cut 13 Dec (owner's 00_SISTEMICOS.md, coordinator: caption bottom 112, sub 700 in original red)
+Master sha256 ba4664d16ee6984078aa8fe01d425e1ecc353bb60aadf05789bbb8ccc360536c (masters PR #53, 12dc493), 10452 frames,
+-14.8 LUFS, TP -1.5, same voice take/mix. Supersedes the first V3 file (11fa4cf1...).
+| SYS | Before | After |
+|---|---|---|
+| SYS-1 three seconds | 11 plays > 2.8 s (max m-norelocate 5.4 s) | 20/20 <= 2.8 s (max 2.74 s); validate.py check + baseline learn/qc/three_seconds_baseline_e2al3.json. m-predetermine passes via the turnover rule (count stops at the interception), no play change |
+| SYS-2 pass apex | c5-switch / g2 3.36 m, g3 3.14 m (arc 3.0), c6-help chest 2.63 m | all <= cap (3.0 / 2.4 m); playkit pass_cap + 'pass apex' check |
+| SYS-3 caption over ball/handler | 13 captions | 0 (learn/tools/caption_cover.py, build fails if unresolved) |
+| SYS-4/5 | caption bottom 92, sub 600 / subLight | bottom 112, sub 700 22px original red |
+| SYS-6/7/10/11 | - | SRT 1-7 s (96 cues), reading-time pass, US spelling grep 0, no citations by number |
+Not done: playkit HIGH_POST / ELBOW data change (003 does not use them; zone episodes). Known: top captions sit over the backboard.
