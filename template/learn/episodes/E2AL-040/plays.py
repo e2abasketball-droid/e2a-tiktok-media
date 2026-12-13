@@ -98,7 +98,7 @@ def rotations(pid, title):
     c = pass_tri(p, 'O3', 'O4', c + 1.3, 'L_CORNER', onball='X3', mark='p_corner')
     c = pass_tri(p, 'O4', 'O3', c + 1.3, 'L_WING', onball='X5', mark='p_back')
     # O5 flashes to the high post, O4 relocates along the baseline to the weak-side corner
-    p.lmove('O5', c - 0.4, [(1.6, 3.6), (0.0, 5.35)], 'cut', tag='flashes to the high post')
+    p.lmove('O5', c - 0.4, [(1.6, 3.6), (0.0, 6.05)], 'cut', tag='flashes to the high post')
     p.lmove('O4', c + 0.1, [(-4.5, 0.75), (0.0, 0.7), (4.5, 0.75), (6.7, 1.3)], 'run', tag='baseline relocation')
     c = pass_tri(p, 'O3', 'O5', p.m['O5'].t - 0.25, 'HIGH_POST', onball='X5', mark='p_hp')
     c = pass_tri(p, 'O5', 'O4', max(c + 1.1, p.m['O4'].t - 0.4), 'R_CORNER', onball='X4', mark='p_weak')
@@ -301,7 +301,7 @@ def offswitch(pid, title, game=False):
     takes the cutter O2, X2 takes the screener O1, who fades to the corner. The zone stays home (no bump needed).
     game=True (game 2): X4, whose area the cutter runs through, bumps him and recovers; the ball goes back to O3, who
     settles for a contested three over X5; every defender finds a body, X4 rebounds"""
-    p = new(pid, title, off={'O3': (-0.2, 8.7), 'O1': (2.1, 5.3), 'O2': (3.55, 1.9), 'O5': (-2.6, 1.2)}, ball='O3', key='TOP_ON',
+    p = new(pid, title, off={'O3': (-0.2, 8.7), 'O1': (2.1, 5.3), 'O2': (3.55, 1.9), 'O5': (-2.75, 1.2)}, ball='O3', key='TOP_ON',
             d0={'X1': (1.55, 5.95), 'X2': (2.75, 2.5)})
     spot = (3.75, 4.35)
     p.set_at('O1', 2.2, 30.0, spot, 'walk', target='X2', label='screen', hit=False)
@@ -384,7 +384,7 @@ def hp(pid, title, baseline=False):
     steps up to the shooter instead - the pass goes to the baseline cutter, layup"""
     p = new(pid, title)
     c = pass_tri(p, 'O1', 'O3', 1.2, 'L_WING', onball='X5', mark='p_wing')
-    p.lmove('O5', c - 0.1, [(1.6, 3.6), (0.0, 5.35)], 'cut', tag='flashes to the high post')
+    p.lmove('O5', c - 0.1, [(1.6, 3.6), (0.0, 6.05)], 'cut', tag='flashes to the high post')
     c = pass_tri(p, 'O3', 'O5', p.m['O5'].t - 0.25, 'HIGH_POST', onball='X5', mark='p_hp')
     if baseline:
         p.lmove('X3', c + 0.1, [(-3.6, 5.0)], 'run', tag='steps up to the shooter')

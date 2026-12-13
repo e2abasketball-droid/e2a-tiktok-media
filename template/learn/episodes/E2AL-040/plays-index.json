@@ -1,7 +1,7 @@
 {
  "e2al40-rot": {
   "title": "Triangle rotations: top, wing, corner, high post, weak side",
-  "duration": 13.165,
+  "duration": 13.151,
   "marks": {
    "start": 0.0,
    "p_wing": 1.3,
@@ -10,17 +10,17 @@
    "p_corner_c": 4.127,
    "p_back": 5.427,
    "p_back_c": 6.218,
-   "p_hp": 7.305,
-   "p_hp_c": 8.034,
+   "p_hp": 7.404,
+   "p_hp_c": 8.117,
    "p_weak": 9.403,
-   "p_weak_c": 10.365,
-   "end": 13.165
+   "p_weak_c": 10.351,
+   "end": 13.151
   },
   "chapter": 5
  },
  "e2al40-inv": {
   "title": "Two high, one low: the baseline is open",
-  "duration": 8.24,
+  "duration": 8.2,
   "marks": {
    "start": 0.0,
    "p_wing": 1.2,
@@ -28,24 +28,24 @@
    "p_corner": 3.136,
    "p_corner_c": 3.927,
    "p_dive": 4.927,
-   "p_dive_c": 5.882,
-   "layup": 6.48,
-   "layup_in": 6.88,
-   "gather": 5.882,
-   "end": 8.24
+   "p_dive_c": 5.874,
+   "layup": 6.472,
+   "layup_in": 6.872,
+   "gather": 5.874,
+   "end": 8.2
   },
   "chapter": 2
  },
  "e2al40-deny": {
   "title": "Chaser denies one pass away, sags two passes away",
-  "duration": 8.292,
+  "duration": 8.124,
   "marks": {
    "start": 0.0,
    "dribble": 0.4,
    "vcut": 2.683,
    "p_swing": 4.142,
-   "p_swing_c": 5.092,
-   "end": 8.292
+   "p_swing_c": 4.924,
+   "end": 8.124
   },
   "chapter": 3
  },
@@ -86,16 +86,16 @@
  },
  "e2al40-tcatch": {
   "title": "A target catches: controlled closeout, gap stunt, recover",
-  "duration": 10.798,
+  "duration": 10.31,
   "marks": {
    "start": 0.0,
    "p_target": 2.789,
    "p_target_c": 3.528,
    "drive": 4.428,
    "p_kick": 6.728,
-   "p_kick_c": 7.998,
-   "recovered": 8.998,
-   "end": 10.798
+   "p_kick_c": 7.51,
+   "recovered": 8.51,
+   "end": 10.31
   },
   "chapter": 6
  },
@@ -164,51 +164,51 @@
  },
  "e2al40-hp": {
   "title": "Weak spot: the high post, the low defender must choose",
-  "duration": 8.551,
+  "duration": 8.618,
   "marks": {
    "start": 0.0,
    "p_wing": 1.2,
    "p_wing_c": 1.936,
-   "p_hp": 3.323,
-   "p_hp_c": 4.052,
-   "choose": 4.352,
-   "p_out": 5.002,
-   "p_out_c": 5.731,
-   "shot": 6.281,
-   "shot_in": 7.351,
-   "end": 8.551
+   "p_hp": 3.422,
+   "p_hp_c": 4.135,
+   "choose": 4.435,
+   "p_out": 5.085,
+   "p_out_c": 5.798,
+   "shot": 6.348,
+   "shot_in": 7.418,
+   "end": 8.618
   },
   "chapter": 8
  },
  "e2al40-skip": {
   "title": "Corner spacing and quick reversal: close out on the flight",
-  "duration": 7.537,
+  "duration": 6.754,
   "marks": {
    "start": 0.0,
    "p_wing": 1.2,
    "p_wing_c": 1.936,
    "p_skip": 2.936,
-   "p_skip_c": 4.687,
+   "p_skip_c": 3.904,
    "flight": 3.236,
-   "shot": 5.287,
-   "rim": 6.337,
-   "contest": 5.237,
-   "end": 7.537
+   "shot": 4.504,
+   "rim": 5.554,
+   "contest": 4.454,
+   "end": 6.754
   },
   "chapter": 8
  },
  "e2al40-m-weak": {
   "title": "MISTAKE: weak-side shooter left open",
-  "duration": 7.457,
+  "duration": 6.674,
   "marks": {
    "start": 0.0,
    "p_wing": 1.2,
    "p_wing_c": 1.936,
    "p_skip": 2.936,
-   "p_skip_c": 4.687,
-   "shot": 5.187,
-   "shot_in": 6.257,
-   "end": 7.457
+   "p_skip_c": 3.904,
+   "shot": 4.404,
+   "shot_in": 5.474,
+   "end": 6.674
   },
   "chapter": 11
  },
@@ -281,7 +281,7 @@
  },
  "e2al40-m-balance": {
   "title": "MISTAKE: losing balance, the rim is empty",
-  "duration": 8.769,
+  "duration": 8.21,
   "marks": {
    "start": 0.0,
    "p_wing": 1.2,
@@ -289,11 +289,11 @@
    "p_corner": 2.936,
    "p_corner_c": 3.727,
    "p_lob": 4.727,
-   "p_lob_c": 6.068,
-   "layup": 7.169,
-   "layup_in": 7.569,
-   "gather": 6.571,
-   "end": 8.769
+   "p_lob_c": 5.509,
+   "layup": 6.61,
+   "layup_in": 7.01,
+   "gather": 6.012,
+   "end": 8.21
   },
   "chapter": 11
  },
@@ -313,17 +313,17 @@
  },
  "e2al40-m-help": {
   "title": "MISTAKE: too much help, the double leaves a shooter",
-  "duration": 10.181,
+  "duration": 9.83,
   "marks": {
    "start": 0.0,
    "p_target": 2.789,
    "p_target_c": 3.528,
    "drive": 4.428,
    "p_skip": 6.228,
-   "p_skip_c": 7.361,
-   "shot": 7.911,
-   "shot_in": 8.981,
-   "end": 10.181
+   "p_skip_c": 7.01,
+   "shot": 7.56,
+   "shot_in": 8.63,
+   "end": 9.83
   },
   "chapter": 11
  },
@@ -345,20 +345,20 @@
  },
  "e2al40-g1": {
   "title": "Game 1: both targets denied, contested shot, rebound",
-  "duration": 13.274,
+  "duration": 13.106,
   "marks": {
    "start": 0.0,
    "dribble": 0.4,
    "p_wing": 4.142,
-   "p_wing_c": 5.092,
-   "p_corner": 6.192,
-   "p_corner_c": 6.983,
-   "p_back": 8.183,
-   "p_back_c": 8.974,
-   "shot": 9.874,
-   "rim": 10.924,
-   "reb": 11.674,
-   "end": 13.274
+   "p_wing_c": 4.924,
+   "p_corner": 6.024,
+   "p_corner_c": 6.815,
+   "p_back": 8.015,
+   "p_back_c": 8.806,
+   "shot": 9.706,
+   "rim": 10.756,
+   "reb": 11.506,
+   "end": 13.106
   },
   "chapter": 12
  },
@@ -384,20 +384,20 @@
  },
  "e2al40-g3": {
   "title": "Game 3: high-post flash, pass to the baseline",
-  "duration": 10.887,
+  "duration": 11.015,
   "marks": {
    "start": 0.0,
    "p_wing": 1.2,
    "p_wing_c": 1.936,
-   "p_hp": 3.323,
-   "p_hp_c": 4.052,
-   "choose": 4.352,
-   "p_base": 5.052,
-   "p_base_c": 5.924,
-   "layup": 9.287,
-   "layup_in": 9.687,
-   "gather": 8.689,
-   "end": 10.887
+   "p_hp": 3.422,
+   "p_hp_c": 4.135,
+   "choose": 4.435,
+   "p_base": 5.135,
+   "p_base_c": 6.052,
+   "layup": 9.415,
+   "layup_in": 9.815,
+   "gather": 8.817,
+   "end": 11.015
   },
   "chapter": 12
  },

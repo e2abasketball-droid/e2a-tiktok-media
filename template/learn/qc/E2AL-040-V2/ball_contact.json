@@ -1,0 +1,182 @@
+{
+ "contact": 0,
+ "near": 16,
+ "hits": [
+  {
+   "play": "e2al40-g3",
+   "event": "pass O3→O5 (chest)",
+   "t0": 3.422,
+   "t1": 4.135,
+   "level": "NEAR",
+   "player": "X5",
+   "at": 3.52,
+   "dist": 0.63,
+   "z": 1.44
+  },
+  {
+   "play": "e2al40-hp",
+   "event": "pass O3→O5 (chest)",
+   "t0": 3.422,
+   "t1": 4.135,
+   "level": "NEAR",
+   "player": "X5",
+   "at": 3.52,
+   "dist": 0.63,
+   "z": 1.44
+  },
+  {
+   "play": "e2al40-m-help",
+   "event": "pass O1→O2 (chest)",
+   "t0": 2.789,
+   "t1": 3.528,
+   "level": "NEAR",
+   "player": "X1",
+   "at": 2.81,
+   "dist": 0.67,
+   "z": 1.22
+  },
+  {
+   "play": "e2al40-m-help",
+   "event": "pass O2→O3 (overhead)",
+   "t0": 6.228,
+   "t1": 7.01,
+   "level": "NEAR",
+   "player": "X5",
+   "at": 6.28,
+   "dist": 0.67,
+   "z": 2.29
+  },
+  {
+   "play": "e2al40-m-post",
+   "event": "pass O1→O2 (chest)",
+   "t0": 2.789,
+   "t1": 3.528,
+   "level": "NEAR",
+   "player": "X1",
+   "at": 2.81,
+   "dist": 0.67,
+   "z": 1.22
+  },
+  {
+   "play": "e2al40-m-post",
+   "event": "pass O2→O5 (bounce)",
+   "t0": 4.284,
+   "t1": 5.029,
+   "level": "NEAR",
+   "player": "X2",
+   "at": 4.38,
+   "dist": 0.61,
+   "z": 0.75
+  },
+  {
+   "play": "e2al40-m-screen",
+   "event": "pass O3→O5 (bounce)",
+   "t0": 2.796,
+   "t1": 3.615,
+   "level": "NEAR",
+   "player": "X5",
+   "at": 2.9,
+   "dist": 0.66,
+   "z": 0.7
+  },
+  {
+   "play": "e2al40-m-weak",
+   "event": "pass O3→O4 (overhead)",
+   "t0": 2.936,
+   "t1": 3.904,
+   "level": "NEAR",
+   "player": "X5",
+   "at": 3.02,
+   "dist": 0.56,
+   "z": 2.47
+  },
+  {
+   "play": "e2al40-offscreen",
+   "event": "pass O3→O2 (chest)",
+   "t0": 3.032,
+   "t1": 3.784,
+   "level": "NEAR",
+   "player": "X5",
+   "at": 3.07,
+   "dist": 0.73,
+   "z": 1.28
+  },
+  {
+   "play": "e2al40-overhelp",
+   "event": "pass O1→O2 (chest)",
+   "t0": 2.789,
+   "t1": 3.528,
+   "level": "NEAR",
+   "player": "X1",
+   "at": 2.81,
+   "dist": 0.67,
+   "z": 1.22
+  },
+  {
+   "play": "e2al40-overhelp",
+   "event": "pass O2→O5 (bounce)",
+   "t0": 6.478,
+   "t1": 7.031,
+   "level": "NEAR",
+   "player": "X4",
+   "at": 6.61,
+   "dist": 0.67,
+   "z": 0.56
+  },
+  {
+   "play": "e2al40-rot",
+   "event": "pass O4→O3 (chest)",
+   "t0": 5.427,
+   "t1": 6.218,
+   "level": "NEAR",
+   "player": "X3",
+   "at": 5.5,
+   "dist": 0.61,
+   "z": 1.4
+  },
+  {
+   "play": "e2al40-rot",
+   "event": "pass O3→O5 (chest)",
+   "t0": 7.404,
+   "t1": 8.117,
+   "level": "NEAR",
+   "player": "X5",
+   "at": 7.49,
+   "dist": 0.63,
+   "z": 1.42
+  },
+  {
+   "play": "e2al40-skip",
+   "event": "pass O3→O4 (overhead)",
+   "t0": 2.936,
+   "t1": 3.904,
+   "level": "NEAR",
+   "player": "X5",
+   "at": 3.02,
+   "dist": 0.56,
+   "z": 2.47
+  },
+  {
+   "play": "e2al40-tcatch",
+   "event": "pass O1→O2 (chest)",
+   "t0": 2.789,
+   "t1": 3.528,
+   "level": "NEAR",
+   "player": "X1",
+   "at": 2.81,
+   "dist": 0.67,
+   "z": 1.22
+  },
+  {
+   "play": "e2al40-tcatch",
+   "event": "pass O2→O3 (overhead)",
+   "t0": 6.728,
+   "t1": 7.51,
+   "level": "NEAR",
+   "player": "X5",
+   "at": 6.83,
+   "dist": 0.69,
+   "z": 2.5
+  }
+ ]
+}

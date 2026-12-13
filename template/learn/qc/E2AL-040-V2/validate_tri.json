@@ -1,0 +1,2886 @@
+{
+ "pass": 477,
+ "total": 480,
+ "checks": [
+  {
+   "play": "e2al40-bscreen",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al40-bscreen",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-bscreen",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al40-bscreen",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al40-bscreen",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al40-bscreen",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al40-bscreen",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al40-bscreen",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-bscreen",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "0"
+  },
+  {
+   "play": "e2al40-bscreen",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al40-bscreen",
+   "check": "off-ball screen O2 on X1 @2.1: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al40-bscreen",
+   "check": "off-ball screen O2 on X1 @2.1: hits nobody (shown as a miss)",
+   "pass": true,
+   "info": "closest 0.87 m"
+  },
+  {
+   "play": "e2al40-bscreen",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-bscreen",
+   "check": "box: a zone defender always near the rim (<= 2.9 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-bscreen",
+   "check": "box: X3 stays in his area (-7.2..3.0 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-bscreen",
+   "check": "box: X4 stays in his area (-3.0..7.2 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-bscreen",
+   "check": "box: X5 stays in his area (-5.6..5.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-bscreen",
+   "check": "chasers switch only with each other (never a zone defender)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-bscreen",
+   "check": "both targets always guarded by one chaser",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-bscreen",
+   "check": "chasers attached to their current man (<= 3.6 m or help line)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-creator",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al40-creator",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-creator",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al40-creator",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al40-creator",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al40-creator",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al40-creator",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al40-creator",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-creator",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "O3 max 0.78"
+  },
+  {
+   "play": "e2al40-creator",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al40-creator",
+   "check": "claim 'a third creator: three on three' (O4 open >= 1.8 m)",
+   "pass": true,
+   "info": "4.93 m"
+  },
+  {
+   "play": "e2al40-creator",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-creator",
+   "check": "box: a zone defender always near the rim (<= 2.9 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-creator",
+   "check": "box: X3 stays in his area (-7.2..3.0 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-creator",
+   "check": "box: X4 stays in his area (-3.0..7.2 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-creator",
+   "check": "box: X5 stays in his area (-5.6..5.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-creator",
+   "check": "chasers switch only with each other (never a zone defender)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-creator",
+   "check": "both targets always guarded by one chaser",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-creator",
+   "check": "chasers attached to their current man (<= 3.6 m or help line)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-deny",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al40-deny",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-deny",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al40-deny",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al40-deny",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al40-deny",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al40-deny",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al40-deny",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-deny",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "0"
+  },
+  {
+   "play": "e2al40-deny",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al40-deny",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-deny",
+   "check": "box: a zone defender always near the rim (<= 2.9 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-deny",
+   "check": "box: X3 stays in his area (-7.2..3.0 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-deny",
+   "check": "box: X4 stays in his area (-3.0..7.2 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-deny",
+   "check": "box: X5 stays in his area (-5.6..5.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-deny",
+   "check": "chasers switch only with each other (never a zone defender)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-deny",
+   "check": "both targets always guarded by one chaser",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-deny",
+   "check": "chasers attached to their current man (<= 3.6 m or help line)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-dho",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al40-dho",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-dho",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al40-dho",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al40-dho",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al40-dho",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al40-dho",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al40-dho",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-dho",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "0"
+  },
+  {
+   "play": "e2al40-dho",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al40-dho",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-dho",
+   "check": "box: a zone defender always near the rim (<= 2.9 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-dho",
+   "check": "box: X3 stays in his area (-7.2..3.0 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-dho",
+   "check": "box: X4 stays in his area (-3.0..7.2 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-dho",
+   "check": "box: X5 stays in his area (-5.6..5.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-dho",
+   "check": "chasers switch only with each other (never a zone defender)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-dho",
+   "check": "both targets always guarded by one chaser",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-dho",
+   "check": "chasers attached to their current man (<= 3.6 m or help line)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-g1",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al40-g1",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-g1",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al40-g1",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al40-g1",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al40-g1",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al40-g1",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al40-g1",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-g1",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "0"
+  },
+  {
+   "play": "e2al40-g1",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al40-g1",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-g1",
+   "check": "box: a zone defender always near the rim (<= 2.9 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-g1",
+   "check": "box: X3 stays in his area (-7.2..3.0 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-g1",
+   "check": "box: X4 stays in his area (-3.0..7.2 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-g1",
+   "check": "box: X5 stays in his area (-5.6..5.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-g1",
+   "check": "chasers switch only with each other (never a zone defender)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-g1",
+   "check": "both targets always guarded by one chaser",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-g1",
+   "check": "chasers attached to their current man (<= 3.6 m or help line)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-g2",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al40-g2",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-g2",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al40-g2",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al40-g2",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al40-g2",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al40-g2",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al40-g2",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-g2",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "O1 max 0.90"
+  },
+  {
+   "play": "e2al40-g2",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al40-g2",
+   "check": "off-ball screen O1 on X2 @2.2: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.02 m/s"
+  },
+  {
+   "play": "e2al40-g2",
+   "check": "off-ball screen O1 on X2 @2.2: hits nobody (shown as a miss)",
+   "pass": true,
+   "info": "closest 0.81 m"
+  },
+  {
+   "play": "e2al40-g2",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-g2",
+   "check": "box: a zone defender always near the rim (<= 2.9 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-g2",
+   "check": "box: X3 stays in his area (-7.2..3.0 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-g2",
+   "check": "box: X4 stays in his area (-3.0..7.2 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-g2",
+   "check": "box: X5 stays in his area (-5.6..5.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-g2",
+   "check": "temporary help bump X4 @2.72: back on his spot <= 2.6 s",
+   "pass": true,
+   "info": "2.08 s, 0.01 m"
+  },
+  {
+   "play": "e2al40-g2",
+   "check": "chasers switch only with each other (never a zone defender)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-g2",
+   "check": "both targets always guarded by one chaser",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-g2",
+   "check": "chasers attached to their current man (<= 3.6 m or help line)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-g3",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al40-g3",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-g3",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al40-g3",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al40-g3",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al40-g3",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al40-g3",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al40-g3",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-g3",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "O4 max 0.04, O5 max 1.04"
+  },
+  {
+   "play": "e2al40-g3",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al40-g3",
+   "check": "claim 'not enough defenders for the space' (O4 open >= 1.0 m)",
+   "pass": true,
+   "info": "4.40 m"
+  },
+  {
+   "play": "e2al40-g3",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-g3",
+   "check": "box: a zone defender always near the rim (<= 2.9 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-g3",
+   "check": "box: X3 stays in his area (-7.2..3.0 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-g3",
+   "check": "box: X4 stays in his area (-3.0..7.2 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-g3",
+   "check": "box: X5 stays in his area (-5.6..5.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-g3",
+   "check": "chasers switch only with each other (never a zone defender)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-g3",
+   "check": "both targets always guarded by one chaser",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-g3",
+   "check": "chasers attached to their current man (<= 3.6 m or help line)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-hp",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al40-hp",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-hp",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al40-hp",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al40-hp",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al40-hp",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al40-hp",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al40-hp",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-hp",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "O4 max 0.50, O5 max 1.04"
+  },
+  {
+   "play": "e2al40-hp",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al40-hp",
+   "check": "claim 'the low defender had to choose: the wing is open' (O3 open >= 1.8 m)",
+   "pass": true,
+   "info": "4.81 m"
+  },
+  {
+   "play": "e2al40-hp",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-hp",
+   "check": "box: a zone defender always near the rim (<= 2.9 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-hp",
+   "check": "box: X3 stays in his area (-7.2..3.0 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-hp",
+   "check": "box: X4 stays in his area (-3.0..7.2 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-hp",
+   "check": "box: X5 stays in his area (-5.6..5.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-hp",
+   "check": "chasers switch only with each other (never a zone defender)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-hp",
+   "check": "both targets always guarded by one chaser",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-hp",
+   "check": "chasers attached to their current man (<= 3.6 m or help line)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-inv",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al40-inv",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-inv",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al40-inv",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al40-inv",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al40-inv",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al40-inv",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al40-inv",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-inv",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "O5 max 1.36"
+  },
+  {
+   "play": "e2al40-inv",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al40-inv",
+   "check": "claim 'two high one low: the baseline is open' (O5 open >= 1.0 m)",
+   "pass": true,
+   "info": "3.81 m"
+  },
+  {
+   "play": "e2al40-inv",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-inv",
+   "check": "box: a zone defender always near the rim (<= 2.9 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-inv",
+   "check": "box: X3 stays in his area (-7.2..3.0 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-inv",
+   "check": "box: X4 stays in his area (-3.0..7.2 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-inv",
+   "check": "box: X5 stays in his area (-7.2..7.2 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-inv",
+   "check": "chasers switch only with each other (never a zone defender)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-inv",
+   "check": "both targets always guarded by one chaser",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-inv",
+   "check": "chasers attached to their current man (<= 3.6 m or help line)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-balance",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al40-m-balance",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-balance",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al40-m-balance",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al40-m-balance",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al40-m-balance",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al40-m-balance",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al40-m-balance",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-balance",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "O5 max 1.92"
+  },
+  {
+   "play": "e2al40-m-balance",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al40-m-balance",
+   "check": "claim 'two went to the ball: the rim is empty' (O5 open >= 1.5 m)",
+   "pass": true,
+   "info": "4.80 m"
+  },
+  {
+   "play": "e2al40-m-balance",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-balance",
+   "check": "box: a zone defender always near the rim (<= 2.9 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-balance",
+   "check": "box: X3 stays in his area (-7.2..3.0 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-balance",
+   "check": "box: X4 stays in his area (-3.0..7.2 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-balance",
+   "check": "box: X5 stays in his area (-5.6..5.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-balance",
+   "check": "chasers switch only with each other (never a zone defender)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-balance",
+   "check": "both targets always guarded by one chaser",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-balance",
+   "check": "chasers attached to their current man (<= 3.6 m or help line)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-comm",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al40-m-comm",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-comm",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al40-m-comm",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al40-m-comm",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al40-m-comm",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al40-m-comm",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al40-m-comm",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-comm",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "0"
+  },
+  {
+   "play": "e2al40-m-comm",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al40-m-comm",
+   "check": "claim 'nobody called the switch' (O2 open >= 2.0 m)",
+   "pass": true,
+   "info": "3.08 m"
+  },
+  {
+   "play": "e2al40-m-comm",
+   "check": "off-ball screen O2 on X1 @2.1: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al40-m-comm",
+   "check": "off-ball screen O2 on X1 @2.1: hits nobody (shown as a miss)",
+   "pass": true,
+   "info": "closest 0.94 m"
+  },
+  {
+   "play": "e2al40-m-comm",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-comm",
+   "check": "box: a zone defender always near the rim (<= 2.9 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-comm",
+   "check": "box: X3 stays in his area (-7.2..3.0 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-comm",
+   "check": "box: X4 stays in his area (-3.0..7.2 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-comm",
+   "check": "box: X5 stays in his area (-5.6..5.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-comm",
+   "check": "chasers switch only with each other (never a zone defender)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-comm",
+   "check": "both targets always guarded by one chaser",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-comm",
+   "check": "chasers attached to their current man (<= 3.6 m or help line)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-gamble",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al40-m-gamble",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-gamble",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al40-m-gamble",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al40-m-gamble",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al40-m-gamble",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al40-m-gamble",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al40-m-gamble",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-gamble",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "O2 max 0.66"
+  },
+  {
+   "play": "e2al40-m-gamble",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al40-m-gamble",
+   "check": "claim 'the chaser gambled: back cut' (O2 open >= 1.2 m)",
+   "pass": true,
+   "info": "2.51 m"
+  },
+  {
+   "play": "e2al40-m-gamble",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": false,
+   "info": "[('X2', 'O2', 3.0, 4.1)]"
+  },
+  {
+   "play": "e2al40-m-gamble",
+   "check": "box: a zone defender always near the rim (<= 2.9 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-gamble",
+   "check": "box: X3 stays in his area (-7.2..3.0 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-gamble",
+   "check": "box: X4 stays in his area (-3.0..7.2 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-gamble",
+   "check": "box: X5 stays in his area (-5.6..5.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-gamble",
+   "check": "chasers switch only with each other (never a zone defender)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-gamble",
+   "check": "both targets always guarded by one chaser",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-gamble",
+   "check": "chasers attached to their current man (<= 3.6 m or help line)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-help",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al40-m-help",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-help",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al40-m-help",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al40-m-help",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al40-m-help",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al40-m-help",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al40-m-help",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-help",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "0"
+  },
+  {
+   "play": "e2al40-m-help",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al40-m-help",
+   "check": "claim 'the double team left a shooter' (O3 open >= 2.0 m)",
+   "pass": true,
+   "info": "3.75 m"
+  },
+  {
+   "play": "e2al40-m-help",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-help",
+   "check": "box: a zone defender always near the rim (<= 2.9 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-help",
+   "check": "box: X3 stays in his area (-7.2..3.0 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-help",
+   "check": "box: X4 stays in his area (-3.0..7.2 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-help",
+   "check": "box: X5 stays in his area (-5.6..5.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-help",
+   "check": "chasers switch only with each other (never a zone defender)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-help",
+   "check": "both targets always guarded by one chaser",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-help",
+   "check": "chasers attached to their current man (<= 3.6 m or help line)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-post",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al40-m-post",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-post",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al40-m-post",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al40-m-post",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al40-m-post",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al40-m-post",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al40-m-post",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-post",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "O5 max 0.30"
+  },
+  {
+   "play": "e2al40-m-post",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al40-m-post",
+   "check": "claim 'the post sealed behind him' (O5 open >= 0.8 m)",
+   "pass": true,
+   "info": "1.30 m"
+  },
+  {
+   "play": "e2al40-m-post",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-post",
+   "check": "box: a zone defender always near the rim (<= 2.9 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-post",
+   "check": "box: X3 stays in his area (-7.2..3.0 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-post",
+   "check": "box: X4 stays in his area (-3.0..7.2 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-post",
+   "check": "box: X5 stays in his area (-5.6..5.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-post",
+   "check": "chasers switch only with each other (never a zone defender)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-post",
+   "check": "both targets always guarded by one chaser",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-post",
+   "check": "chasers attached to their current man (<= 3.6 m or help line)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-screen",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al40-m-screen",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-screen",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al40-m-screen",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al40-m-screen",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al40-m-screen",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al40-m-screen",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al40-m-screen",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-screen",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "O5 max 0.90"
+  },
+  {
+   "play": "e2al40-m-screen",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al40-m-screen",
+   "check": "claim 'the zone defender left his area' (O5 open >= 0.6 m)",
+   "pass": true,
+   "info": "0.76 m"
+  },
+  {
+   "play": "e2al40-m-screen",
+   "check": "off-ball screen O5 on X2 @1.0: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al40-m-screen",
+   "check": "off-ball screen O5 on X2 @1.0: hits nobody (shown as a miss)",
+   "pass": true,
+   "info": "closest 3.20 m"
+  },
+  {
+   "play": "e2al40-m-screen",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-screen",
+   "check": "box: a zone defender always near the rim (<= 2.9 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-screen",
+   "check": "box: X3 stays in his area (-7.2..3.0 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-screen",
+   "check": "box: X4 stays in his area (-3.0..7.2 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-screen",
+   "check": "box: X5 stays in his area (-5.6..5.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-screen",
+   "check": "chasers switch only with each other (never a zone defender)",
+   "pass": false,
+   "info": "[{'t': 1.47, 'x': 'X4', 'o': 'O2'}, {'t': 1.47, 'x': 'X2', 'o': 'O5'}]"
+  },
+  {
+   "play": "e2al40-m-screen",
+   "check": "both targets always guarded by one chaser",
+   "pass": false,
+   "info": "[1.5, 2.0, 2.5, 3.0]"
+  },
+  {
+   "play": "e2al40-m-screen",
+   "check": "chasers attached to their current man (<= 3.6 m or help line)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-weak",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al40-m-weak",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-weak",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al40-m-weak",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al40-m-weak",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al40-m-weak",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al40-m-weak",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al40-m-weak",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-weak",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "0"
+  },
+  {
+   "play": "e2al40-m-weak",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al40-m-weak",
+   "check": "claim 'weak-side shooter left open' (O4 open >= 2.5 m)",
+   "pass": true,
+   "info": "5.82 m"
+  },
+  {
+   "play": "e2al40-m-weak",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-weak",
+   "check": "box: a zone defender always near the rim (<= 2.9 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-weak",
+   "check": "box: X3 stays in his area (-7.2..3.0 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-weak",
+   "check": "box: X4 stays in his area (-3.0..7.2 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-weak",
+   "check": "box: X5 stays in his area (-5.6..5.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-weak",
+   "check": "chasers switch only with each other (never a zone defender)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-weak",
+   "check": "both targets always guarded by one chaser",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-m-weak",
+   "check": "chasers attached to their current man (<= 3.6 m or help line)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-offscreen",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al40-offscreen",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-offscreen",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al40-offscreen",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al40-offscreen",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al40-offscreen",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al40-offscreen",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al40-offscreen",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-offscreen",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "O5 max 0.90"
+  },
+  {
+   "play": "e2al40-offscreen",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al40-offscreen",
+   "check": "off-ball screen O5 on X2 @1.0: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al40-offscreen",
+   "check": "off-ball screen O5 on X2 @1.0: hits nobody (shown as a miss)",
+   "pass": true,
+   "info": "closest 3.20 m"
+  },
+  {
+   "play": "e2al40-offscreen",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-offscreen",
+   "check": "box: a zone defender always near the rim (<= 2.9 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-offscreen",
+   "check": "box: X3 stays in his area (-7.2..3.0 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-offscreen",
+   "check": "box: X4 stays in his area (-3.0..7.2 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-offscreen",
+   "check": "box: X5 stays in his area (-5.6..5.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-offscreen",
+   "check": "temporary help bump X4 @1.52: back on his spot <= 2.6 s",
+   "pass": true,
+   "info": "2.08 s, 0.00 m"
+  },
+  {
+   "play": "e2al40-offscreen",
+   "check": "chasers switch only with each other (never a zone defender)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-offscreen",
+   "check": "both targets always guarded by one chaser",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-offscreen",
+   "check": "chasers attached to their current man (<= 3.6 m or help line)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-offswitch",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al40-offswitch",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-offswitch",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al40-offswitch",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al40-offswitch",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al40-offswitch",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al40-offswitch",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al40-offswitch",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-offswitch",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "O1 max 0.90"
+  },
+  {
+   "play": "e2al40-offswitch",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al40-offswitch",
+   "check": "off-ball screen O1 on X2 @2.2: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.02 m/s"
+  },
+  {
+   "play": "e2al40-offswitch",
+   "check": "off-ball screen O1 on X2 @2.2: hits nobody (shown as a miss)",
+   "pass": true,
+   "info": "closest 0.92 m"
+  },
+  {
+   "play": "e2al40-offswitch",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-offswitch",
+   "check": "box: a zone defender always near the rim (<= 2.9 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-offswitch",
+   "check": "box: X3 stays in his area (-7.2..3.0 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-offswitch",
+   "check": "box: X4 stays in his area (-3.0..7.2 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-offswitch",
+   "check": "box: X5 stays in his area (-5.6..5.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-offswitch",
+   "check": "chasers switch only with each other (never a zone defender)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-offswitch",
+   "check": "both targets always guarded by one chaser",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-offswitch",
+   "check": "chasers attached to their current man (<= 3.6 m or help line)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-oreb",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al40-oreb",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-oreb",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al40-oreb",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al40-oreb",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al40-oreb",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al40-oreb",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al40-oreb",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-oreb",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "0"
+  },
+  {
+   "play": "e2al40-oreb",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al40-oreb",
+   "check": "claim 'nobody boxed out the crasher' (O5 open >= 0.75 m)",
+   "pass": true,
+   "info": "1.36 m"
+  },
+  {
+   "play": "e2al40-oreb",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-oreb",
+   "check": "box: a zone defender always near the rim (<= 2.9 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-oreb",
+   "check": "box: X3 stays in his area (-7.2..3.0 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-oreb",
+   "check": "box: X4 stays in his area (-3.0..7.2 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-oreb",
+   "check": "box: X5 stays in his area (-5.6..5.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-oreb",
+   "check": "chasers switch only with each other (never a zone defender)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-oreb",
+   "check": "both targets always guarded by one chaser",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-oreb",
+   "check": "chasers attached to their current man (<= 3.6 m or help line)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-overhelp",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al40-overhelp",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-overhelp",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al40-overhelp",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al40-overhelp",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al40-overhelp",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al40-overhelp",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al40-overhelp",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-overhelp",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "O5 max 1.58"
+  },
+  {
+   "play": "e2al40-overhelp",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al40-overhelp",
+   "check": "claim 'the double team left the rim' (O5 open >= 1.0 m)",
+   "pass": true,
+   "info": "2.06 m"
+  },
+  {
+   "play": "e2al40-overhelp",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-overhelp",
+   "check": "box: a zone defender always near the rim (<= 2.9 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-overhelp",
+   "check": "box: X3 stays in his area (-7.2..3.0 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-overhelp",
+   "check": "box: X4 stays in his area (-3.0..7.2 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-overhelp",
+   "check": "box: X5 stays in his area (-5.6..5.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-overhelp",
+   "check": "chasers switch only with each other (never a zone defender)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-overhelp",
+   "check": "both targets always guarded by one chaser",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-overhelp",
+   "check": "chasers attached to their current man (<= 3.6 m or help line)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-overload",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al40-overload",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-overload",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al40-overload",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al40-overload",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al40-overload",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al40-overload",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al40-overload",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-overload",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "O5 max 2.10"
+  },
+  {
+   "play": "e2al40-overload",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al40-overload",
+   "check": "claim 'two against one low defender' (O5 open >= 0.8 m)",
+   "pass": true,
+   "info": "1.05 m"
+  },
+  {
+   "play": "e2al40-overload",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-overload",
+   "check": "box: a zone defender always near the rim (<= 2.9 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-overload",
+   "check": "box: X3 stays in his area (-7.2..3.0 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-overload",
+   "check": "box: X4 stays in his area (-3.0..7.2 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-overload",
+   "check": "box: X5 stays in his area (-5.6..5.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-overload",
+   "check": "chasers switch only with each other (never a zone defender)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-overload",
+   "check": "both targets always guarded by one chaser",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-overload",
+   "check": "chasers attached to their current man (<= 3.6 m or help line)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-reb",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al40-reb",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-reb",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al40-reb",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al40-reb",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al40-reb",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al40-reb",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al40-reb",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-reb",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "0"
+  },
+  {
+   "play": "e2al40-reb",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al40-reb",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-reb",
+   "check": "box: a zone defender always near the rim (<= 2.9 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-reb",
+   "check": "box: X3 stays in his area (-7.2..3.0 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-reb",
+   "check": "box: X4 stays in his area (-3.0..7.2 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-reb",
+   "check": "box: X5 stays in his area (-5.6..5.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-reb",
+   "check": "chasers switch only with each other (never a zone defender)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-reb",
+   "check": "both targets always guarded by one chaser",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-reb",
+   "check": "chasers attached to their current man (<= 3.6 m or help line)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-rot",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al40-rot",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-rot",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al40-rot",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al40-rot",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al40-rot",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al40-rot",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al40-rot",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-rot",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "O4 max 1.04, O5 max 1.04"
+  },
+  {
+   "play": "e2al40-rot",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al40-rot",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-rot",
+   "check": "box: a zone defender always near the rim (<= 2.9 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-rot",
+   "check": "box: X3 stays in his area (-7.2..3.0 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-rot",
+   "check": "box: X4 stays in his area (-3.0..7.2 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-rot",
+   "check": "box: X5 stays in his area (-5.6..5.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-rot",
+   "check": "chasers switch only with each other (never a zone defender)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-rot",
+   "check": "both targets always guarded by one chaser",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-rot",
+   "check": "chasers attached to their current man (<= 3.6 m or help line)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-skip",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al40-skip",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-skip",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al40-skip",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al40-skip",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al40-skip",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al40-skip",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al40-skip",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-skip",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "0"
+  },
+  {
+   "play": "e2al40-skip",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al40-skip",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-skip",
+   "check": "box: a zone defender always near the rim (<= 2.9 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-skip",
+   "check": "box: X3 stays in his area (-7.2..3.0 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-skip",
+   "check": "box: X4 stays in his area (-3.0..7.2 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-skip",
+   "check": "box: X5 stays in his area (-5.6..5.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-skip",
+   "check": "chasers switch only with each other (never a zone defender)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-skip",
+   "check": "both targets always guarded by one chaser",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-skip",
+   "check": "chasers attached to their current man (<= 3.6 m or help line)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-tcatch",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al40-tcatch",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-tcatch",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al40-tcatch",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al40-tcatch",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al40-tcatch",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al40-tcatch",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al40-tcatch",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-tcatch",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "0"
+  },
+  {
+   "play": "e2al40-tcatch",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al40-tcatch",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-tcatch",
+   "check": "box: a zone defender always near the rim (<= 2.9 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-tcatch",
+   "check": "box: X3 stays in his area (-7.2..3.0 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-tcatch",
+   "check": "box: X4 stays in his area (-3.0..7.2 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-tcatch",
+   "check": "box: X5 stays in his area (-5.6..5.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-tcatch",
+   "check": "temporary help stunt X5 @4.628: back on his spot <= 2.6 s",
+   "pass": true,
+   "info": "2.11 s, 0.06 m"
+  },
+  {
+   "play": "e2al40-tcatch",
+   "check": "temporary help rim X4 @4.728: back on his spot <= 2.6 s",
+   "pass": true,
+   "info": "2.04 s, 0.01 m"
+  },
+  {
+   "play": "e2al40-tcatch",
+   "check": "chasers switch only with each other (never a zone defender)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-tcatch",
+   "check": "both targets always guarded by one chaser",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al40-tcatch",
+   "check": "chasers attached to their current man (<= 3.6 m or help line)",
+   "pass": true,
+   "info": "[]"
+  }
+ ]
+}
