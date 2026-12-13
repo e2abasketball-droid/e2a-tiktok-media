@@ -18,7 +18,7 @@ import pnr  # noqa: E402
 ALL = {}
 
 # C-009-2 (audit 13 Dec, E2AL-009-S-HIGHPASS): a half-court kick-out does not fly to 4 m. Apex 3.2 m (half-court cap 3.4 m)
-# and a flight time consistent with that apex (release 2.2 m, catch 1.6 m): ~1.02 s instead of ~1.3 s. The defence that
+# and a flight time consistent with that apex (release 2.2 m, catch 1.6 m): ~1.02 s instead of ~1.3 s. The defense that
 # reacts to the pass keeps the same margin at the catch: its reactions move earlier by the same amount (they read the
 # passer's eyes), see kick().
 G, APEX_HALF, APEX_CAP = 9.81, 3.2, 3.4
@@ -38,7 +38,7 @@ def kick_saving(p, a, b, t, apex=APEX_HALF):
 
 
 def kick(p, a, b, t, apex=APEX_HALF, mark='kick', **kw):
-    """overhead kick-out with a half-court apex. Returns (catch time, td): td = the time the defence reacts from, i.e. the
+    """overhead kick-out with a half-court apex. Returns (catch time, td): td = the time the defense reacts from, i.e. the
     release minus the flight time saved, so every defender arrives with the same margin as with the old 4.2 m lob."""
     apex = min(apex, APEX_CAP)
     pa, pb = p.pos(a, t), p.pos(b, t + 0.6)
@@ -304,7 +304,7 @@ def closeouts(pid, title, ctrl):
         p.m[k].pos = v
     p.man = {'X1': 'O1', 'X2': 'O2', 'X3': 'O3', 'X4': 'O2', 'X5': 'O5'}
     p.guard('X3', 'O4', 0.7); p.guard('X1', 'O3', 0.7); p.guard('X2', 'O1', 1.9)
-    t = r3(0.6 + kick_saving(p, 'O2', 'O4', 0.6))   # C-009-2: shorter flight -> release later, same catch, same defence
+    t = r3(0.6 + kick_saving(p, 'O2', 'O4', 0.6))   # C-009-2: shorter flight -> release later, same catch, same defense
     p.hold_to(t)
     c, td = kick(p, 'O2', 'O4', t)
     p.move('X1', 0.8, [(-4.35, 6.2)], 'run')
