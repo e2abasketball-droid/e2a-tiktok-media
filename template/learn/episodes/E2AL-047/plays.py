@@ -226,7 +226,9 @@ def switch_seal(pid='e2al47-seal', title='E2AL-047 switch: small on the big, sea
 
 def switch_drive():
     th = TH
-    after = [(0.45, (-2.2, 9.5)), (0.95, (-1.05, 9.3)), (1.6, (0.15, 7.75)), (2.35, (0.45, 5.2))]
+    # V2 (C-047-1): V1 stopped at (0.45, 5.2) INSIDE the lane and restarted from rest (O2 3.04 s in the restricted area).
+    # Now the route stops just above the lane and the drive goes straight to the rim with running speed (v_gather 4.0).
+    after = [(0.45, (-2.2, 9.5)), (0.95, (-1.05, 9.3)), (1.6, (0.15, 7.75)), (2.25, (0.4, 6.3))]
     p, c = switch_core('e2al47-sdrive', 'E2AL-047 switch: big on the guard, attack right away', after, (-2.05, 8.55), t_sw=th - 0.3)
     p.lmove('X5', th + 0.85, [p.M((-0.85, 7.6)), p.M((-0.55, 5.6)), p.M((-0.4, 3.1))], 'run', vmax=4.6, tag='heavy feet')
     p.m['O5'].hold(th + 0.6)
@@ -234,7 +236,8 @@ def switch_drive():
     p.lmove('X2', th + 0.9, [p.M((-2.85, 6.75))], 'shuffle', tag='on the big')
     p.lmove('X3', th + 1.7, [p.M((1.8, 2.75))], 'run', tag='late help')
     p.lmove('X4', th + 1.9, [p.M((-1.9, 2.4))], 'run', tag='late help')
-    lay(p, 'O2', th + 2.75, (0.35, 1.45))
+    p.dribble_to(r3(th + 2.3), 'O2')
+    p.layup('O2', r3(th + 2.3), finish=p.M((0.35, 1.45)), v_gather=4.0)
     p.claim(type='open', player='O2', at='layup', min=1.0, says='attack the big before he is set')
     return reg(p, read='sdrive')
 
@@ -334,7 +337,7 @@ def combo_iverson():
     lead = 1.5
     th = lead + TH
     tp = (-3.29, 8.91)
-    off = {'O2': (4.6, 6.4), 'O1': (-6.7, 1.4), 'O4': (1.9, 5.85)}
+    off = {'O2': (4.6, 6.4), 'O1': (-6.7, 1.4), 'O4': (1.95, 6.15)}   # V2 (SYS-1): elbow screener just above the lane (V1 (1.9, 5.85) = in the restricted area 4.8 s)
     d0 = {'X2': (3.95, 5.85), 'X1': (-5.15, 2.45), 'X4': (1.55, 4.95)}
     keys = [(0.35, (4.6, 6.4)), (1.0, (2.65, 6.95)), (1.6, (0.25, 7.0)), (2.3, (-2.45, 6.95)), (3.0, (-4.3, 7.6)), (th - 0.15, lerp((-4.3, 7.6), tp, 0.66)),
             (th + TAKE / 2, tp)]

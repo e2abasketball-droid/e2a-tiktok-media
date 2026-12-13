@@ -267,7 +267,7 @@ def build(words, voice, music=None):
     sh('00-g1', 2, 'g1', 1.0, m['g1']['layup_in'], same(CAM_GAMEM, t0, t1), [])
     item('point', W(2, 'How') - 0.2, t1 + 0.1, heading='The dribble handoff', items=[
         {'text': 'How to run it', 'at': r3(W(2, 'How') - 0.05)}, {'text': 'How to read it', 'at': r3(W(2, 'read') - 0.1), 'tone': 'white'},
-        {'text': 'How to keep it legal', 'at': r3(W(2, 'legal') - 0.25)}])
+        {'text': 'How to stay legal', 'at': r3(W(2, 'and') + 0.1)}])
 
     # =========================================================================================== 01 UNDERSTANDING
     chapter(1, 3, 'UNDERSTANDING THE HANDOFF', 'One action. Two defenders.')
@@ -318,7 +318,7 @@ def build(words, voice, music=None):
     t0, t1 = seg(11)
     sh('02-close', 11, 'base', b_['ho'] - 0.5, b_['ho_c'] + 0.2, same(CAM_CLOSE, t0, t1, 0.95), [sep('O2', 'O5', S(11), t1)])
     item('badge', S(11) - 0.1, t1, text='SLOW MOTION', tone='white')
-    item('caption', S(11), t1, text='CLOSE ENOUGH TO TAKE IT · NEVER ON TOP OF EACH OTHER')
+    item('caption', S(11), t1, text='CLOSE ENOUGH TO TAKE IT · NEVER ON TOP')
     t0, t1 = seg(12)
     sh('02-protect', 12, 'base', b_['ho'] - 0.9, b_['ho_c'], same(CAM_CLOSE, t0, t1, 0.95), [ring('X5', S(12), t1, RED, 0.95), ring('O5', S(12), t1, GOLD, 1.0)])
     item('badge', S(12) - 0.1, t1, text='SLOW MOTION', tone='white')
@@ -354,7 +354,7 @@ def build(words, voice, music=None):
     sh('03-hand', 19, 'base', b_['ho'] + 0.04, b_['ho_c'] + 0.25, same(push(CAM_CLOSE, 0.9), t0, t1, 0.94), [],
        [pin('O2', 'HAND TO HAND', hh - 0.2, t1, 'gold')], anchors=[(t0, b_['ho'] + 0.04), (hh, b_['ho'] + 0.11), (t1 - 0.15, b_['ho_c'] + 0.25)], pins=False)
     item('badge', hh, t1, text='FREEZE FRAME', tone='white')
-    item('caption', S(19), hh - 0.1, text='BOTH HANDS ON IT · THEN THE GIVER LETS GO', tone='white')
+    item('caption', S(19), hh - 0.1, text='BOTH HANDS ON IT · THEN LET GO', tone='white')
     item('caption', hh, t1, text='HAND TO HAND · NEVER THROWN')
     t0, t1 = seg(20)
     sh('03-base', 20, 'base', b_['ho_c'], b_['dhoscreen_hit'] + 0.5, same(CAM_CLOSE, t0, t1, 0.95), [ring('O5', S(20), t1, GOLD, 1.05, True)], pins=False)
@@ -563,6 +563,25 @@ def build(words, voice, music=None):
     item('bug', S(0), cut['outro'])
     item('progress', S(0), cut['outro'], marks=[r3(c) for c in chs[1:]] + [r3(cut['ch12'])], end=r3(cut['outro']))
 
+    # SYS-7 (13 Dec 2026, owner QA; as E2AL-017 V2): reading time. A caption needs words / 3.3 + 0.6 s; a short one keeps its
+    # 'from' (voice anchor) and is held longer, up to the next caption. Whatever still cannot be read is reported.
+    caps = sorted([o for o in learn if o['type'] == 'caption'], key=lambda o: o['from'])
+    for c, nx in zip(caps, caps[1:] + [None]):
+        need = len((c['text'] + ' ' + c.get('sub', '')).split()) / 3.3 + 0.6
+        if c['to'] - c['from'] < need - 1e-3:
+            c['to'] = r3(min(c['from'] + need, nx['from'] if nx else c['from'] + need))
+            if c['to'] - c['from'] < need - 0.05:
+                print(f"SYS-7 short caption {c['from']:.2f} {c['to'] - c['from']:.2f}s < {need:.2f}s: {c['text']}", file=sys.stderr)
+
+    pts = sorted([o for o in learn if o['type'] == 'point'], key=lambda o: o['from'])
+    for c, nx in zip(pts, pts[1:] + [None]):
+        need = max(it['at'] + len(it['text'].split()) / 3.3 + 0.6 for it in c['items'])
+        if c['to'] < need - 1e-3:
+            nxc = min([o['from'] + 0.2 for o in learn if o['type'] in ('chapter', 'diagram', 'summary', 'outro') and o['from'] > c['from']] or [need])
+            c['to'] = r3(max(c['to'], min(need, nx['from'] if nx else need, nxc)))
+            if c['to'] < need - 0.05:
+                print(f"SYS-7 short point panel {c['from']:.2f} '{c['heading']}': last item {c['to'] - max(i['at'] for i in c['items']):.2f}s", file=sys.stderr)
+
     ep = {'id': 'e2al-047-dribble-handoff', 'title': 'E2A LEARN 047 - The Dribble Handoff', 'fps': 30, 'voice': voice,
           'tail': r3(END - words[-1]['end']), 'autoSfx': False, 'pinV2': True, 'env': 'cinema', 'athleteRenderer': 'v33',
           'words': [{'text': w['text'], 'start': w['start'], 'end': w['end']} for w in words], 'noSubtitles': True,
@@ -585,6 +604,14 @@ if __name__ == '__main__':
     ap.add_argument('--meta')
     a = ap.parse_args()
     props, meta = build(json.load(open(a.words)), a.voice, a.music)
+    # SYS-3 (13 Dec 2026): a caption never covers the ball or the ball carrier (bottom strip -> top, else fail)
+    sys.path.insert(0, os.path.join(T, 'learn', 'tools'))
+    from caption_cover import place_captions  # noqa: E402
+    left = place_captions(props)
+    assert not left, ('SYS-3: captions cover the action at the bottom and at the top: reframe', left)
+    tops = [round(c['from'], 2) for c in props['learn'] if c.get('pos') == 'top']
+    if tops:
+        print('SYS-3 captions moved to the top at', tops, file=sys.stderr)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     json.dump(props, open(a.out, 'w'))
     if a.meta:

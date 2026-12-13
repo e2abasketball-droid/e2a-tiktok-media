@@ -78,7 +78,7 @@
  },
  "e2al47-kick": {
   "title": "E2AL-047 read: the weak-side helper comes, kick-out",
-  "duration": 8.633,
+  "duration": 8.252,
   "marks": {
    "start": 0.0,
    "bring": 0.3,
@@ -88,12 +88,12 @@
    "up": 0.72,
    "help": 3.65,
    "p_kick": 4.65,
-   "p_kick_c": 5.813,
-   "shot": 6.363,
-   "shot_in": 7.433,
+   "p_kick_c": 5.432,
+   "shot": 5.982,
+   "shot_in": 7.052,
    "dhoscreen": 1.92,
    "dhoscreen_hit": 2.32,
-   "end": 8.633
+   "end": 8.252
   },
   "read": "kick"
  },
@@ -181,7 +181,7 @@
  },
  "e2al47-sdrive": {
   "title": "E2AL-047 switch: big on the guard, attack right away",
-  "duration": 8.648,
+  "duration": 8.099,
   "marks": {
    "start": 0.0,
    "bring": 0.3,
@@ -190,12 +190,12 @@
    "sell": 0.15,
    "up": 0.72,
    "switch": 1.95,
-   "layup": 7.048,
-   "layup_in": 7.448,
-   "gather": 6.45,
+   "layup": 6.499,
+   "layup_in": 6.899,
+   "gather": 5.901,
    "dhoscreen": 1.92,
    "dhoscreen_hit": 2.32,
-   "end": 8.648
+   "end": 8.099
   },
   "read": "sdrive"
  },
