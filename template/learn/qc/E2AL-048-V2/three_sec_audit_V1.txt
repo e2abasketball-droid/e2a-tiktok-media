@@ -1,0 +1,7 @@
+FAIL e2al48-g2                O2 5.28s  0.00-5.28
+FAIL e2al48-g2                O5 3.69s  0.80-4.49
+warn e2al48-nocomm            O2 2.87s  0.00-2.87
+FAIL e2al48-stag              O2 5.28s  0.00-5.28
+FAIL e2al48-stag              O5 3.69s  0.80-4.49
+FAIL e2al48-tl-pd             O2 4.36s  3.35-7.70
+17 plays, 5 streaks > 3.0 s

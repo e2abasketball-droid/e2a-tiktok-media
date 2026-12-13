@@ -1,0 +1,119 @@
+{
+ "limit": 3.0,
+ "target": 2.8,
+ "plays": {
+  "e2al48-ballwatch": [
+   {
+    "player": "O1",
+    "dwell": 2.74,
+    "from": 1.9865,
+    "to": 4.722
+   }
+  ],
+  "e2al48-bd-bigout": [
+   {
+    "player": "O2",
+    "dwell": 0.95,
+    "from": 3.068,
+    "to": 4.021
+   }
+  ],
+  "e2al48-bd-late": [
+   {
+    "player": "O2",
+    "dwell": 0.95,
+    "from": 3.068,
+    "to": 4.021
+   }
+  ],
+  "e2al48-bd": [
+   {
+    "player": "O2",
+    "dwell": 1.51,
+    "from": 3.222,
+    "to": 4.7332
+   }
+  ],
+  "e2al48-deny": [],
+  "e2al48-foul": [],
+  "e2al48-g1": [],
+  "e2al48-g2": [
+   {
+    "player": "O2",
+    "dwell": 2.71,
+    "from": 2.733,
+    "to": 5.4433
+   },
+   {
+    "player": "O5",
+    "dwell": 0.65,
+    "from": 0.8061,
+    "to": 1.4527
+   }
+  ],
+  "e2al48-g3-bad": [
+   {
+    "player": "O2",
+    "dwell": 0.95,
+    "from": 4.468,
+    "to": 5.421
+   }
+  ],
+  "e2al48-g3": [
+   {
+    "player": "O2",
+    "dwell": 0.9,
+    "from": 4.622,
+    "to": 5.5205
+   }
+  ],
+  "e2al48-gap": [],
+  "e2al48-nocomm": [
+   {
+    "player": "O2",
+    "dwell": 2.02,
+    "from": 0.6752,
+    "to": 2.6979
+   }
+  ],
+  "e2al48-overdeny": [
+   {
+    "player": "O1",
+    "dwell": 2.73,
+    "from": 1.901,
+    "to": 4.633
+   }
+  ],
+  "e2al48-stag": [
+   {
+    "player": "O2",
+    "dwell": 2.71,
+    "from": 2.733,
+    "to": 5.4433
+   },
+   {
+    "player": "O5",
+    "dwell": 0.65,
+    "from": 0.8061,
+    "to": 1.4527
+   }
+  ],
+  "e2al48-stances": [],
+  "e2al48-tl-nohelp": [
+   {
+    "player": "O2",
+    "dwell": 0.91,
+    "from": 3.359,
+    "to": 4.272
+   }
+  ],
+  "e2al48-tl-pd": [
+   {
+    "player": "O2",
+    "dwell": 1.12,
+    "from": 3.3488,
+    "to": 4.4648
+   }
+  ]
+ }
+}
