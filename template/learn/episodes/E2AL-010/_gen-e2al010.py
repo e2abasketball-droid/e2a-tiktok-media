@@ -39,6 +39,9 @@ CAM_MID = fc_cam((-7.6, 7.6, 5.0, 26.0))
 CAM_FRONT = fc_cam((-7.6, 7.6, -0.3, 19.0))
 
 
+READ_LOG = []   # V4: S-READ extensions (from, type, text, old dur, new dur, need)
+
+
 def panel(c, frac=0.31, k=1.1):
     """same shot with room for the point panel on the right: a little wider, the court slid to the LEFT of the frame
     (side camera: screen right = towards the attacked basket, y decreasing)"""
@@ -197,12 +200,13 @@ def build(words, voice, music=None):
     # line 1: the formation
     t0, t1 = t1, r3(S(2) - 0.2)
     chapter(1, t0 - 0.3)
+    c1 = t0 - 0.3 + 2.4   # V4 (S-CONTRAST): no pin under the chapter card (it was dimmed to 1.14:1)
     clip('01-set', t0, t1, 'core', [(t0, 0.0), (t1, 0.0001)], [key(t0, CAM_MID), key(t1, push(CAM_MID, 0.96), 'linear')],
          std('core', t0, t1) + [band(['X1', 'X2'], W(1, 'front-line'), t1, GOLD, 0.24), band(['X3', 'X4'], W(1, 'second-line'), t1, WHITE, 0.22),
                                 ring('X5', W(1, 'safety,'), t1, GOLD, 1.0, True)],
-         [pin('X1', 'D1 · FRONT', W(1, 'front-line'), t1, 'gold'), pin('X2', 'D2 · FRONT', W(1, 'front-line') + 0.2, t1, 'gold'),
-          pin('X3', 'D3 · SECOND', W(1, 'second-line'), t1, 'white'), pin('X4', 'D4 · SECOND', W(1, 'second-line') + 0.2, t1, 'white'),
-          pin('X5', 'D5 · SAFETY', W(1, 'safety,'), t1, 'gold')])
+         [pin('X1', 'D1 · FRONT', max(c1, W(1, 'front-line')), t1, 'gold'), pin('X2', 'D2 · FRONT', max(c1, W(1, 'front-line')) + 0.2, t1, 'gold'),
+          pin('X3', 'D3 · SECOND', max(c1, W(1, 'second-line')), t1, 'white'), pin('X4', 'D4 · SECOND', max(c1, W(1, 'second-line')) + 0.2, t1, 'white'),
+          pin('X5', 'D5 · SAFETY', max(c1, W(1, 'safety,')), t1, 'gold')])
     # line 2: the goals
     t0, t1 = t1, r3(S(3) - 0.2)
     clip('01-goals', t0, t1, 'core', [(t0, 0.3), (t1, TP + 0.8)], [key(t0, CAM_FULL_P), key(t1, CAM_FULL_P)],
@@ -262,7 +266,7 @@ def build(words, voice, music=None):
          [key(t0, CAM_BACK), key(t1, CAM_BACK)],
          std('core', t0, t1) + [band(['X1', 'X2'], S(9) + 1.2, t1, GOLD, 0.24), space(0.3, 21.2, W(9, 'middle'), t1, 1.1, 1.5, 0, RED),
                                 space(4.6, 23.6, W(9, 'catch'), W(9, 'middle'), 1.0, 1.2, 0, GOLD)] + passes('core', 0, 2, None, None),
-         [pin('O1', 'CATCH ALLOWED', W(9, 'catch'), W(9, 'middle') - 0.1, 'gold')])
+         [pin('O1', 'CATCH ALLOWED', W(9, 'catch'), W(9, 'middle') + 0.3, 'gold')])
     item('caption', W(9, 'catch'), t1, text='THE CATCH IS ALLOWED · THE MIDDLE IS NOT')
     t0, t1 = t1, r3(S(11) - 0.2)
     clip('03-stance', t0, t1, 'core', [(t0, mc['catch'] + 0.5), (t1, mc['dribble'] + 0.9)], [key(t0, CAM_CATCHZ), key(t1, CAM_CATCHZ)],
@@ -274,7 +278,7 @@ def build(words, voice, music=None):
     clip('03-reverse', t0, t1, 'reverse', [(t0, mr['back'] - 0.4), (W(11, 'One'), mr['rev'] + 0.1), (t1, mr['rev_c'] + 1.2)],
          [key(t0, CAM_BACK), key(t1, CAM_BACK)],
          std('reverse', t0, t1) + passes('reverse', 2, 99, t0, t1) + [band(['X1', 'X2'], t0, t1, GOLD, 0.26)],
-         [pin('X2', 'TAKES THE BALL', W(11, 'takes'), t1, 'gold'), pin('X1', 'DROPS TO THE MIDDLE', W(11, 'drops'), t1, 'gold')])
+         [pin('X2', 'TAKES THE BALL', W(11, 'takes'), t1, 'gold'), pin('X1', 'DROPS TO THE MIDDLE', min(W(11, 'drops'), W(11, 'takes') + 0.5), t1, 'gold')])
     item('caption', S(11), t1, text='THE FRONT LINE MOVES TOGETHER')
     t0, t1 = t1, r3(S(13) - 0.6)
     mx = M['chase-bad']
@@ -292,7 +296,7 @@ def build(words, voice, music=None):
     t1 = r3(S(14) - 0.2)
     clip('04-hip', t0, t1, 'core', [(t0, mc['catch']), (S(13) + 1.4, mc['dribble']), (t1, 3.5)], [key(t0, CAM_TRAP), key(t1, CAM_TRAP)],
          std('core', t0, t1) + [ring('X1', S(13), t1, GOLD, 1.0), route('O1', mc['dribble'], TP, S(13) + 1.2, t1, GOLD, True)],
-         [pin('X1', 'INSIDE HIP', W(13, 'inside'), t1, 'gold')])
+         [pin('X1', 'INSIDE HIP', min(W(13, 'inside'), max(W(13, 'D'), t1 - 1.6)), t1, 'gold')])
     t0, t1 = t1, r3(S(15) - 0.2)
     clip('04-trap', t0, t1, 'core', [(t0, 3.5), (W(14, 'steps'), 3.7), (W(14, 'behind.'), TP), (t1, TP + 0.5)], [key(t0, CAM_TRAP), key(t1, push(CAM_TRAP, 0.9))],
          std('core', t0, t1) + [ring('X3', S(14), t1, GOLD, 1.0, True), route('X3', 3.0, TP + 0.3, W(14, 'steps') - 0.3, t1, GOLD), ring('X1', W(14, 'closes'), t1, GOLD, 1.0),
@@ -303,12 +307,12 @@ def build(words, voice, music=None):
          std('core', t0, t1) + [ring('X3', t0, t1, GOLD, 1.0), ring('X1', t0, t1, GOLD, 1.0), {'type': 'deny', 'player': 'X1', 'toward': E(3.0, 18.4), 'color': GOLD, 'from': W(15, 'middle'), 'to': t1}],
          [pin('X3', 'IN FRONT · SIDELINE', W(15, 'front,'), t1, 'gold'), pin('X1', 'MIDDLE SIDE', W(15, 'middle'), t1, 'gold')])
     item('badge', t0, t1, text='FREEZE')
-    item('caption', W(15, 'knees'), t1, text='KNEES CLOSE · NO SPLIT · NO WAY BACK TO THE MIDDLE')
+    item('caption', W(15, 'knees'), t1, text='KNEES CLOSE · NO SPLIT · NO MIDDLE')
     t0, t1 = t1, r3(S(17) - 0.2)
     clip('04-legal', t0, t1, 'core', [(t0, TP + 0.8), (t1, DUR['core'])], [key(t0, CAM_TRAPZ), key(t1, CAM_TRAP)],
          std('core', t0, t1) + [ring('X3', t0, t1, GOLD, 1.0), ring('X1', t0, t1, GOLD, 1.0)], maxv=0.6)
     item('caption', S(16), W(16, 'sideline') - 0.1, text='HANDS UP · NO REACHING · NO CONTACT')
-    item('caption', W(16, 'sideline'), t1, text='8 SECONDS TO REACH THE FRONTCOURT', sub='FIBA Official Basketball Rules 2026 · Art. 28')
+    item('caption', W(16, 'sideline'), W(17, 'Trap.') - 0.1, text='8 SECONDS TO REACH THE FRONTCOURT', sub='Source: FIBA OBR 2026 · Art. 28')
     t0, t1 = t1, r3(S(18) - 0.2)
     clip('04-talk', t0, t1, 'core', [(t0, TP + 0.8), (t1, TP + 0.8001)], [key(t0, CAM_TRAP), key(t1, CAM_TRAP)],
          std('core', t0, t1) + [ring('X3', W(17, 'Trap.'), t1, GOLD, 1.0), ring('X1', W(17, 'Ball.'), t1, GOLD, 1.0), ring('X2', W(17, 'Rotate.'), t1, WHITE, 1.0)],
@@ -367,7 +371,7 @@ def build(words, voice, music=None):
          std('s2-reverse', t0, t1) + passes('s2-reverse', 7, 99, t0, t1) + [ring('X2', W(26, 'takes'), t1, GOLD, 1.0), ring('X1', W(26, 'drops'), t1, GOLD, 1.0),
                                                                            ring('X4', W(26, 'steps'), t1, GOLD, 1.0), ring('X3', W(26, 'slides'), t1, WHITE, 1.0)])
     item('badge', t0, t1, text='SITUATION 2 / 5')
-    item('caption', S(26), t1, text='REVERSAL → THE SAME PRESS, MIRRORED')
+    item('caption', S(26), t1, text='THE REVERSAL · D2 TAKES THE BALL')
     t0, t1 = t1, r3(S(28) - 0.2)
     m3 = M['s3-middle']
     clip('06-s3', t0, t1, 's3-middle', [(t0, m3['catch']), (W(27, 'middle.'), m3['middle']), (W(27, 'stops'), m3['middle_c'] + 0.3), (t1, DUR['s3-middle'])],
@@ -383,7 +387,7 @@ def build(words, voice, music=None):
     m4 = M['s4-forward']
     clip('06-s4', t0, gt, 's4-forward', [(t0, m4['forward'] - 0.6), (W(28, 'D', 0), m4['forward_c'] + 0.1), (gt, m4['forward_c'] + 1.2)], [key(t0, CAM_MID), key(gt, CAM_MID)],
          std('s4-forward', t0, gt) + passes('s4-forward', 5, 99, t0, gt, GOLD) + [ring('X5', W(28, 'D', 0), gt, GOLD, 1.0, True)],
-         [pin('X5', 'STOPS THE BALL', W(28, 'stops'), gt, 'gold')])
+         [pin('X5', 'STOPS THE BALL', W(28, 'D', 0), gt, 'gold')])
     t1 = r3(S(29) - 0.2)
     m4b = M['s4-trap']
     clip('06-s4b', gt, t1, 's4-trap', [(gt, m4b['forward'] - 0.3), (W(28, 'trap'), m4b['forward_c'] + 0.6), (t1, DUR['s4-trap'])], [key(gt, CAM_MID), key(t1, CAM_MID)],
@@ -449,7 +453,7 @@ def build(words, voice, music=None):
     t0, t1 = t1, r3(S(39) - 0.2)
     clip('08-zone', t0, t1, 'broken', [(t0, mb['zone23'] - 0.3), (t1, DUR['broken'])], [key(t0, CAM_FRONT), key(t1, push(CAM_FRONT, 0.92))],
          std('broken', t0, t1) + [band(['X1', 'X2'], W(38, 'front'), t1, GOLD, 0.26), band(['X3', 'X5', 'X4'], W(38, 'second'), t1, WHITE, 0.24)],
-         [pin('X1', 'TOP OF THE 2-3', W(38, 'top'), W(38, 'Other') - 0.1, 'gold'), pin('X5', 'BACK THREE', W(38, 'back'), W(38, 'Other') - 0.1, 'white')], maxv=0.8)
+         [pin('X1', 'TOP OF THE 2-3', W(38, 'top'), W(38, 'Other') - 0.1, 'gold'), pin('X5', 'BACK THREE', W(38, 'back'), min(t1, W(38, 'Other') + 0.5), 'white')], maxv=0.8)
     item('caption', S(38), W(38, 'Other') - 0.1, text='THIS EXAMPLE: 2-2-1 → 2-3 ZONE', sub='talk: ball · help · matched up')
     item('caption', W(38, 'Other'), t1, text='OTHER TEAMS RECOVER TO MAN-TO-MAN', tone='white')
     t0, t1 = t1, r3(S(40) - 0.6)
@@ -553,11 +557,31 @@ def build(words, voice, music=None):
     clip('13-end', t1, END, 'core', [(t1, TP + 1.0), (END, TP + 1.0001)], [key(t1, CAM_FULL), key(END, CAM_FULL)])
     item('outro', t1, END, line1='E2A LEARN', line2='MORE THAN A GAME')
 
+    # V4 pins (S-READ): CATCH ALLOWED / DROPS TO THE MIDDLE / INSIDE HIP (from 'D one stays') / STOPS THE BALL / BACK THREE held >= 1.5 s
+    # V4 (audit S-READ / SYS-7): every caption / badge / verdict / name stays on screen long enough to read it
+    # (>= 0.4 s per word incl. its sub line, >= 1.5 s): extend its end, never over the next item of the same type nor
+    # into a full-screen card (chapter / diagram / table / summary / outro) or past the end of the edit
+    import re as _re
+    full = sorted(x['from'] for x in learn if x['type'] in ('chapter', 'diagram', 'table', 'summary', 'outro', 'intro'))
+    READ_LOG.clear()
+    for it in learn:
+        if it['type'] not in ('caption', 'badge', 'verdict', 'name'):
+            continue
+        n = sum(len(_re.findall(r"[A-Za-z0-9#'’]+", str(it.get(k, '')))) for k in ('text', 'sub'))
+        need = max(1.5, 0.4 * n)
+        if it['to'] - it['from'] >= need - 1e-3:
+            continue
+        lim = min([x['from'] for x in learn if x['type'] == it['type'] and x['from'] > it['from'] + 1e-3]
+                  + [c for c in full if c > it['from'] + 1e-3] + [END - 0.5])
+        new = r3(min(it['from'] + need, max(it['to'], lim - 0.1)))
+        READ_LOG.append((it['from'], it['type'], it.get('text'), r3(it['to'] - it['from']), r3(new - it['from']), r3(need)))
+        it['to'] = new
+
     # persistent layer
     chs = [cut['ch1']] + [cut[f'ch{n}'] for n in range(2, NCH + 1)]
     for n in range(1, NCH + 1):
         a = chs[n - 1] + 2.3 if n > 1 else S(1) + 2.0
-        b = (chs[n] if n < NCH else cut['outro']) - 0.1
+        b = (chs[n] if n < NCH else cut['sum']) - 0.1   # V4: ch11 tag ends before the summary card (S-CONTRAST)
         item('tag', a, b, n=n, title=CHAPTERS[n - 1]['title'])
     item('legend2', S(1) + 2.2, cut['ch11'], off='OFFENSE 1–5', **{'def': 'DEFENSE D1–D5 · 2-2-1 PRESS'})
     item('bug', S(0) + 1.4, cut['outro'])

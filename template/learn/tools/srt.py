@@ -53,7 +53,10 @@ def main(wf, out, maxdur=None):
         txt = ' '.join(x['text'] for x in cur)
         nxt = W[i + 1] if i + 1 < len(W) else None
         end_sent = w['text'].endswith(('.', '?', '!', ':'))
-        too_long = nxt is not None and len(txt) + 1 + len(nxt['text']) > MAXC
+        # too long = the cue with the next word would not wrap into 2 lines of <= 42 (a balanced split of <= 84
+        # characters can still leave a 43-character line: E2AL-010 audit S-SRT)
+        too_long = nxt is not None and (len(txt) + 1 + len(nxt['text']) > MAXC
+                                        or max(len(x) for x in wrap(txt + ' ' + nxt['text']).split('\n')) > 42)
         new_line = nxt is not None and nxt.get('line') != w.get('line')
         if nxt is None or end_sent and len(txt) > 28 or too_long or new_line or (w['text'].endswith(',') and len(txt) > 60):
             cues.append((cur[0]['start'], w['end'], txt))
