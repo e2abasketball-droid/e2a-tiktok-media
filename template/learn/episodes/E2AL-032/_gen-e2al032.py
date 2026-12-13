@@ -301,7 +301,7 @@ def build(words, voice, music=None):
     clip('02-chaser', t0, t1, 'attach', [(t0, ma['cut'] - 0.5), (t1, ma['p_left'] + 0.3)], same(CAM_R, t0, t1),
          std('attach', t0, t1, box=False) + [proute('O2', ma['cut'], ma['under'] + 0.8, ma['cut'] - 0.5, ma['p_left'] + 0.3, WHITE, True)],
          [pin('X1', 'CHASER', S(7), t1, 'gold')])
-    item('caption', S(7), W(7, 'He', 1) - 0.1, text='THE CHASER GUARDS THE TARGET WHEREVER HE GOES')
+    item('caption', S(7), W(7, 'He', 1) - 0.1, text='THE CHASER GUARDS THE TARGET EVERYWHERE')  # V2 SYS-7: shorter
     item('caption', W(7, 'He', 1), t1, text='HE NEVER JOINS THE ZONE', tone='white')
     t0, t1 = seg(8)
     mv('rot', mr['p_back_c'], mr['p_top'] + 0.2, t0, t1, same(CAM_MAIN, t0, t1),
@@ -338,7 +338,7 @@ def build(words, voice, music=None):
          std('gamble', t0, t1, box=True, teth=False) + [ring('X1', S(13), t1, RED, 1.0, True), tether(t0, t1),
                                                          proute('O2', mg['bd'], mg['p_bd_c'], mg['bd'] - 0.1, mg['p_bd_c'] + 0.3, RED)])
     item('verdict', t0 + 0.1, t1, kind='mistake', label='MISTAKE', hold=1.4)
-    item('caption', S(13) + 0.3, W(13, 'A', 0) - 0.1, text='NO GAMBLING · NO REACHING · NO JUMPING THE LANE', tone='red')
+    item('caption', S(13) + 0.3, W(13, 'A', 0) - 0.1, text='NO GAMBLING · NO JUMPING THE LANE', tone='red')  # V2 SYS-7
     item('caption', W(13, 'A', 0), t1, text='A FOUL OR A BACK CUT: EXACTLY WHAT HE WANTS', tone='red')
 
     # =========================================================================================== 04 ROTATIONS
@@ -391,7 +391,7 @@ def build(words, voice, music=None):
     t0, t1 = seg(22)
     clip('05-drive', t0, t1, 'drive', [(t0, mdr['drive'] - 0.1), (W(22, 'Then'), mdr['p_kick'] - 0.1), (t1, mdr['p_kick_c'] + 1.0)], same(CAM_R, t0, t1),
          std('drive', t0, t1) + help_routes('drive') + [ring('X5', W(22, 'low') - 0.2, t1, WHITE, 1.0, True), protect(W(22, 'rim') - 0.3, W(22, 'Then'))])
-    item('caption', S(22), W(22, 'Then') - 0.1, text='HELP FROM THE GAP · THE LOW DEFENDER STEPS UP AT THE RIM')
+    item('caption', S(22), W(22, 'Then') - 0.1, text='HELP FROM THE GAP · LOW MAN STEPS UP')  # V2 SYS-7
     item('caption', W(22, 'Then'), t1, text='THEN EVERYONE RECOVERS', tone='white')
     t0, t1 = seg(23)
     clip('05-post', t0, t1, 'post', [(t0, mpo['seal'] - 0.9), (t1, mpo['p_out'] - 0.1)], same(CAM_R, t0, t1, 0.92),
@@ -484,7 +484,7 @@ def build(words, voice, music=None):
     item('point', W(40, 'risky') - 0.4, t1 + 0.1, heading='Risky against', items=[
         {'text': 'A balanced team', 'at': r3(W(40, 'balanced') - 0.05), 'tone': 'white'},
         {'text': 'Three or four creators', 'at': r3(W(40, 'three') - 0.05), 'tone': 'white'},
-        {'text': 'The box must stop the rest', 'at': r3(W(40, 'rest') - 0.05)}])
+        {'text': 'The box stops the rest', 'at': r3(W(40, 'and') - 0.05)}])  # V2 SYS-7: on 'and the box', not the last word
 
     # =========================================================================================== 10 GAME POSSESSIONS
     chapter(10, 41, 'COMPLETE GAME SITUATIONS', 'Three possessions.')
@@ -527,6 +527,24 @@ def build(words, voice, music=None):
     item('bug', S(0), cut['outro'])
     item('progress', S(0), cut['outro'], marks=[r3(c) for c in chs[1:]], end=r3(cut['outro']))
 
+    # SYS-7 (V2, 13 Dec 2026, owner QA; same rule as E2AL-017 V2): reading time. A caption needs words / 3.3 + 0.6 s; a short
+    # one keeps its 'from' (voice anchor) and is held longer, up to the next caption. What still cannot be read is reported.
+    caps = sorted([o for o in learn if o['type'] == 'caption'], key=lambda o: o['from'])
+    for c, nx in zip(caps, caps[1:] + [None]):
+        need = len((c['text'] + ' ' + c.get('sub', '')).split()) / 3.3 + 0.6
+        if c['to'] - c['from'] < need - 1e-3:
+            c['to'] = r3(min(c['from'] + need, nx['from'] if nx else c['from'] + need))
+            if c['to'] - c['from'] < need - 0.05:
+                print(f"SYS-7 short caption {c['from']:.2f} {c['to'] - c['from']:.2f}s < {need:.2f}s: {c['text']}", file=sys.stderr)
+    pts = sorted([o for o in learn if o['type'] == 'point'], key=lambda o: o['from'])
+    for c, nx in zip(pts, pts[1:] + [None]):
+        need = max(it['at'] + len(it['text'].split()) / 3.3 + 0.6 for it in c['items'])
+        if c['to'] < need - 1e-3:
+            nxc = min([o['from'] + 0.2 for o in learn if o['type'] in ('chapter', 'diagram', 'summary', 'outro') and o['from'] > c['from']] or [need])
+            c['to'] = r3(max(c['to'], min(need, nx['from'] if nx else need, nxc)))
+            if c['to'] < need - 0.05:
+                print(f"SYS-7 short point panel {c['from']:.2f} '{c['heading']}': last item {c['to'] - max(i['at'] for i in c['items']):.2f}s", file=sys.stderr)
+
     ep = {'id': 'e2al-032-box-and-one-defense', 'title': 'E2A LEARN 032 - The Box-and-One Defense', 'fps': 30, 'voice': voice,
           'tail': r3(END - words[-1]['end']), 'autoSfx': False, 'pinV2': True, 'env': 'cinema', 'athleteRenderer': 'v33',
           'words': [{'text': w['text'], 'start': w['start'], 'end': w['end']} for w in words], 'noSubtitles': True,
@@ -548,6 +566,14 @@ if __name__ == '__main__':
     ap.add_argument('--meta')
     a = ap.parse_args()
     props, meta = build(json.load(open(a.words)), a.voice, a.music)
+    # SYS-3 (V2, 13 Dec 2026): a caption never covers the ball or the ball carrier (bottom strip -> top, else fail)
+    sys.path.insert(0, os.path.join(T, 'learn', 'tools'))
+    from caption_cover import place_captions  # noqa: E402
+    left = place_captions(props)
+    assert not left, ('SYS-3: captions cover the action at the bottom and at the top: reframe', left)
+    tops = [round(c['from'], 2) for c in props['learn'] if c.get('pos') == 'top']
+    if tops:
+        print('SYS-3 captions moved to the top at', tops, file=sys.stderr)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     json.dump(props, open(a.out, 'w'))
     if a.meta:

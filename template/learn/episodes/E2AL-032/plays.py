@@ -183,11 +183,11 @@ def rot_hp(pid, title):
     the ball goes back out to the top and the box resets"""
     off = {'O1': S['TOP'], 'O3': S['R_WING'], 'O4': S['R_SHORT'], 'O5': S['L_WING'], 'O2': S['L_CORNER']}
     p = BoxPlay(pid, title, off, key='TOP')
-    p.lmove('O4', 0.5, [(2.6, 3.6), (0.0, 5.35)], 'cut', tag='flash')
-    c = pass_box(p, 'O1', 'O4', r3(p.m['O4'].t - 0.55), 'HIGH_POST', mark='p_hp')
+    p.lmove('O4', 0.5, [(2.85, 4.2), (1.5, 5.8), (0.0, 6.05)], 'cut', tag='flash')  # V2 (SYS-1): catch above the FT line
+    c = pass_box(p, 'O1', 'O4', r3(p.m['O4'].t - 0.55), 'HIGH_POST', mark='p_hp', fl=0.4)  # V2: shorter pass (high post on the FT line)
     p.lmove('O1', c + 0.2, [(-0.6, 9.1)], 'adjust', tag='relocates')
-    c2 = pass_box(p, 'O4', 'O1', c + 1.6, 'TOP', mark='p_out')
-    p.lmove('O4', c2 + 0.3, [(2.6, 4.4), (4.25, 1.0)], 'jog', tag='back to the short corner')
+    c2 = pass_box(p, 'O4', 'O1', c + 1.6, 'TOP', mark='p_out', fl=0.45)
+    p.lmove('O4', c2 + 0.3, [(3.0, 5.0), (4.25, 1.0)], 'jog', tag='back to the short corner')  # V2: around the lane
     p.hold_to(c2 + 1.6)
     p.chase('X1', 'O2', 0.0, p.tb, [(0.0, 'deny'), (0.6, 'straight'), (c2 - 0.1, 'deny')], lag=0.2)
     return reg(p, chapter=4)
@@ -432,8 +432,8 @@ def game3(pid, title):
         p.lmove(x, go + 0.5, [q], 'adjust', tag='watches the target')
         p.act(x, {'type': 'face', 'face': 'O2', 'from': r3(go + 0.4), 'to': r3(end + 0.4)})
     t_fl = r3(go + 2.75)
-    fend = p.lmove('O5', t_fl, [(-1.9, 4.75), (-0.2, 5.4)], 'cut', tag='flashes to the high post')
-    c = pass_box(p, 'O1', 'O5', r3(fend - 0.45), 'HIGH_POST', only=['X2', 'X3'], mark='p_hp')
+    fend = p.lmove('O5', t_fl, [(-2.0, 5.15), (-0.2, 6.05)], 'cut', tag='flashes to the high post')  # V2 (SYS-1): above the FT line
+    c = pass_box(p, 'O1', 'O5', r3(fend - 0.45), 'HIGH_POST', only=['X2', 'X3'], mark='p_hp', fl=0.4)  # V2: shorter pass
     p.lmove('O4', c - 0.2, [(3.2, 1.0)], 'jog', tag='slides along the baseline')
     tc = r3(c + 1.05)
     c2 = p.pass_('O5', 'O4', r3(tc - 0.6), style='bounce', mark='p_low')

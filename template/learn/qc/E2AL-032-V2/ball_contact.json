@@ -1,0 +1,61 @@
+{
+ "contact": 0,
+ "near": 5,
+ "hits": [
+  {
+   "play": "e2al32-baseline",
+   "event": "pass O1→O3 (chest)",
+   "t0": 0.8,
+   "t1": 1.16,
+   "level": "NEAR",
+   "player": "X3",
+   "at": 0.82,
+   "dist": 0.71,
+   "z": 1.18
+  },
+  {
+   "play": "e2al32-overload",
+   "event": "pass O1→O3 (chest)",
+   "t0": 0.8,
+   "t1": 1.16,
+   "level": "NEAR",
+   "player": "X3",
+   "at": 0.82,
+   "dist": 0.71,
+   "z": 1.18
+  },
+  {
+   "play": "e2al32-overload",
+   "event": "pass O3→O4 (chest)",
+   "t0": 2.31,
+   "t1": 3.108,
+   "level": "NEAR",
+   "player": "X3",
+   "at": 2.35,
+   "dist": 0.72,
+   "z": 1.29
+  },
+  {
+   "play": "e2al32-post",
+   "event": "pass O4→O2 (bounce)",
+   "t0": 3.894,
+   "t1": 4.606,
+   "level": "NEAR",
+   "player": "X3",
+   "at": 4.01,
+   "dist": 0.66,
+   "z": 0.68
+  },
+  {
+   "play": "e2al32-rot",
+   "event": "pass O3→O4 (chest)",
+   "t0": 3.236,
+   "t1": 4.034,
+   "level": "NEAR",
+   "player": "X3",
+   "at": 3.26,
+   "dist": 0.74,
+   "z": 1.23
+  }
+ ]
+}

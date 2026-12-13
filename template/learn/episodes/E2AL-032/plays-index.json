@@ -45,16 +45,16 @@
  },
  "e2al32-gamble": {
   "title": "MISTAKE: the chaser gambles, back cut",
-  "duration": 5.803,
+  "duration": 5.316,
   "marks": {
    "start": 0.0,
    "jump": 0.9,
    "bd": 1.37,
    "p_bd": 1.914,
-   "p_bd_c": 3.183,
-   "shot": 3.683,
-   "shot_in": 4.603,
-   "end": 5.803
+   "p_bd_c": 2.696,
+   "shot": 3.196,
+   "shot_in": 4.116,
+   "end": 5.316
   },
   "chapter": 3,
   "mistake": true
@@ -80,14 +80,14 @@
  },
  "e2al32-rothp": {
   "title": "Box rotation: the high post",
-  "duration": 8.966,
+  "duration": 9.297,
   "marks": {
    "start": 0.0,
-   "p_hp": 1.87,
-   "p_hp_c": 2.429,
-   "p_out": 4.029,
-   "p_out_c": 4.624,
-   "end": 8.966
+   "p_hp": 2.035,
+   "p_hp_c": 2.435,
+   "p_out": 4.035,
+   "p_out_c": 4.485,
+   "end": 9.297
   },
   "chapter": 4
  },
@@ -265,18 +265,18 @@
  },
  "e2al32-g3": {
   "title": "Possession 3: high post, short corner, layup",
-  "duration": 11.426,
+  "duration": 11.401,
   "marks": {
    "start": 0.0,
    "cut": 2.132,
-   "p_hp": 5.928,
-   "p_hp_c": 6.483,
-   "p_low": 7.483,
-   "p_low_c": 8.233,
-   "layup": 9.826,
-   "layup_in": 10.226,
-   "gather": 9.228,
-   "end": 11.426
+   "p_hp": 6.008,
+   "p_hp_c": 6.408,
+   "p_low": 7.408,
+   "p_low_c": 8.208,
+   "layup": 9.801,
+   "layup_in": 10.201,
+   "gather": 9.203,
+   "end": 11.401
   },
   "chapter": 10,
   "mistake": true
