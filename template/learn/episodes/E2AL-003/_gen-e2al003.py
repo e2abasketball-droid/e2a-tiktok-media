@@ -180,8 +180,6 @@ def build(words, voice, music=None):
                       'camera': [{**c, 'at': loc(c['at'])} for c in cams], 'ov3': conv, 'screen': scl, 'sfx': []})
 
     def item(type_, fr, to, **kw):
-        if type_ == 'caption' and kw.get('tone') == 'red' and kw.get('sub'):
-            kw['subLight'] = True  # V3 S-CONTRAST
         learn.append({'type': type_, 'from': r3(fr), 'to': r3(to), **kw})
 
     still = lambda c, t0, t1: [key(t0, c), key(t1, c)]
@@ -269,7 +267,7 @@ def build(words, voice, music=None):
                            space(0, 3.4, W(9, 'paint'), t1, 1.25, 2.6, 1.5708), ftext('EMPTY FOR THE ROLL', 0, 4.3, W(9, 'paint') + 0.2, t1, 0.45)],
         [pin('O3', 'CORNER', W(9, 'corners'), t1, 'gold'), pin('O4', 'CORNER', W(9, 'corners') + 0.1, t1, 'gold')])
     item('badge', S(8), t1, text='CORRECT SPACING')
-    item('caption', S(9), W(9, 'Three') - 0.1, text='2 LOW ON THE WEAK SIDE', sub='behind the play')
+    item('caption', S(9), W(9, 'Three') - 0.1, text='2 LOW, WEAK SIDE', sub='behind the play')
     item('caption', W(9, 'Three'), t1 + 0.05, text='3 AND 4 IN THE CORNERS', sub='the paint stays empty for the roll')
     # poor spacing (lines 10-11)
     t0 = t1
@@ -643,7 +641,32 @@ def build(words, voice, music=None):
     for x, y in zip(sh, sh[1:]):
         xe = x['at'] + x['remap'][-1][0]
         assert abs(xe - y['at']) < 0.011, ('gap/overlap between shots', x['id'], r3(xe), y['id'], y['at'])
+    read_time(learn)
     return {'episode': ep, 'learn': learn}, meta
+
+
+def read_time(learn, wps=3.3, base=0.6):
+    """SYS-7 (owner 2026-12-13): every caption / point is on screen >= words / 3.3 + 0.6 s. A short one is extended
+    (its 'to' only, never its 'from' = voice anchor) up to the next item of the same type; what still does not fit is
+    reported for a text cut"""
+    nw = lambda t: len(str(t).replace('·', ' ').replace('→', ' ').split())
+    short = []
+    for typ in ('caption', 'point'):
+        its = sorted([x for x in learn if x['type'] == typ], key=lambda x: x['from'])
+        for k, x in enumerate(its):
+            lim = its[k + 1]['from'] - 0.05 if k + 1 < len(its) else x['to'] + 3.0
+            if typ == 'caption':
+                need = x['from'] + nw(x['text'] + ' ' + x.get('sub', '')) / wps + base
+            else:
+                at = lambda p: p['at'] if p['at'] >= x['from'] - 1e-6 else x['from'] + p['at']
+                need = max([x['from'] + nw(x['heading']) / wps + base] + [at(p) + nw(p['text']) / wps + base for p in x['items']])
+            if need > x['to'] + 1e-6:
+                x['to'] = r3(max(x['to'], min(need, lim)))
+                if need > x['to'] + 0.05:
+                    short.append((typ, x.get('text') or x.get('heading'), r3(need - x['to'])))
+    for typ, t, miss in short:
+        print(f'SYS-7 reading time: {typ} {t!r} still {miss} s short', file=sys.stderr)
+    return short
 
 
 if __name__ == '__main__':
@@ -655,6 +678,11 @@ if __name__ == '__main__':
     ap.add_argument('--meta')
     a = ap.parse_args()
     props, meta = build(json.load(open(a.words)), a.voice, a.music)
+    # SYS-3 (owner 2026-12-13): no caption over the ball / the ball handler: moved to the top, else the build fails
+    sys.path.insert(0, os.path.join(D, '..', '..', 'tools'))
+    from caption_cover import check as caption_check
+    left = caption_check(props, fix=True)
+    assert not left, ('SYS-3: captions still cover the ball / the ball handler', left)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     json.dump(props, open(a.out, 'w'))
     if a.meta:
