@@ -14,6 +14,10 @@ import '../theme';
 const DISPLAY = 'Anton, Impact, sans-serif';
 const BODY = 'Inter, Helvetica, Arial, sans-serif';
 export const PAL = {navy: '#0B1C3D', gold: '#C9A24D', gsw: '#1D428A', gswYellow: '#FFC72C', white: '#FFFFFF', cyan: '#3FE0FF'};
+/** Episode theme (EP02 Iverson, 2026-12-14): every team colour of the layer comes from here; the default = EP01 (Warriors). */
+export type Theme = {accent: string; bg0: string; bg1: string; bg2: string; stroke: string; rule: string};
+const DEFAULT_THEME: Theme = {accent: PAL.gswYellow, bg0: PAL.gsw, bg1: '#12295A', bg2: PAL.navy, stroke: '255,199,44', rule: PAL.gswYellow};
+let TH: Theme = DEFAULT_THEME;
 
 type K = [number, number]; // [edit seconds, value]
 const kv = (keys: K[] | number | undefined, t: number, dflt: number) => {
@@ -30,9 +34,16 @@ export type Seg =
      /** vertical reframe: source centre x / y and zoom (1 = full source height) keyed in edit seconds */ cx?: K[] | number; cy?: K[] | number; zoom?: K[] | number;
      /** editorial frame: the whole 16:9 picture inside a navy frame (keeps every broadcast mark visible) */ frame?: {y: number; kicker?: string; label?: string};
      grade?: number; tag?: string}
-  | {type: 'plate'; from: number; to: number; src: string; srcFrom: number; grade?: number}
-  | {type: 'hero'; from: number; to: number; variant: 'intro' | 'outro'; cutout: string; logo: string; num: string; at: Record<string, number>;
-     title?: string[]; name?: string; lines?: string[]; cta?: string; brand?: string; credit?: string};
+  | {type: 'plate'; from: number; to: number; src: string; srcFrom: number; grade?: number; tag?: string}
+  | {type: 'hero'; from: number; to: number; variant: 'intro' | 'outro'; cutout: string; logo?: string; num: string; at: Record<string, number>;
+     title?: string[]; name?: string; lines?: string[]; cta?: string; brand?: string; credit?: string;
+     /** cut-out width / height (default EP01 Curry 1889/4621); kicker = small line above the name */ cutAspect?: number; kicker?: string; cutH?: number}
+  | {type: 'photo'; from: number; to: number; src: string; srcW: number; srcH: number;
+     /** Ken Burns: source centre + zoom (1 = cover the 9:16 frame) keyed in edit seconds */ cx?: K[] | number; cy?: K[] | number; zoom?: K[] | number;
+     /** 'press' = the photo printed on an editorial sports page (history books); 'frame' = full photo inside a dark frame */
+     style?: 'cover' | 'press' | 'frame'; kicker?: string; headline?: string[]; date?: string; mono?: number; grain?: number;
+     /** E2APlayerIsolation on a photo: the cut-out of the same photo laid exactly over it, background dimmed + desaturated after `at` */
+     isolate?: {cutout: string; x: number; y: number; w: number; h: number; at: number; dim?: number}; credit?: string; tag?: string}
 export type Sub = {from: number; to: number; text: string};
 export type Emph = {from: number; to: number; text: string; y?: number; size?: number; tone?: 'white' | 'yellow'; mode?: 'mask' | 'track' | 'split'};
 export type Title = {from: number; to: number; lines: string[]; accent?: number[]; y?: number; size?: number; kicker?: string};
@@ -44,7 +55,7 @@ export type Mark =
   | {type: 'spot'; from: number; to: number; seg: number; x: K[]; y: K[]; r?: number; dark?: number};
 export type Iris = {from: number; peak: number; to: number; logo: string};
 export type Cinematic = {fps: number; duration: number; segs: Seg[]; subs?: Sub[]; emph?: Emph[]; titles?: Title[]; chips?: Chip[]; marks?: Mark[]; iris?: Iris[];
-  previewTag?: string; subY?: number};
+  previewTag?: string; subY?: number; theme?: Partial<Theme>; trails?: Trail[]; previewAll?: boolean; subSize?: number};
 
 // ---------------------------------------------------------------- source -> screen mapping for a reframed video segment
 type Map = {s: number; left: number; top: number; framed: boolean};
@@ -63,7 +74,7 @@ const segMap = (sg: Extract<Seg, {type: 'video'}>, t: number, W: number, H: numb
 };
 
 const Backdrop: React.FC<{t: number}> = ({t}) => (
-  <AbsoluteFill style={{background: `radial-gradient(ellipse at 50% 42%, ${PAL.gsw} 0%, #12295A 38%, ${PAL.navy} 78%)`}}>
+  <AbsoluteFill style={{background: `radial-gradient(ellipse at 50% 42%, ${TH.bg0} 0%, ${TH.bg1} 38%, ${TH.bg2} 78%)`}}>
     <AbsoluteFill style={{opacity: 0.09, backgroundImage: 'repeating-linear-gradient(115deg, rgba(255,255,255,0.9) 0px, rgba(255,255,255,0.9) 1px, transparent 1px, transparent 46px)', backgroundPosition: `${t * 18}px 0px`}} />
     <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(0,0,0,0.55) 100%)'}} />
   </AbsoluteFill>
@@ -84,9 +95,9 @@ const VideoSeg: React.FC<{sg: Extract<Seg, {type: 'video'}>; fps: number}> = ({s
       {sg.freeze ? <Freeze frame={0}>{vid}</Freeze> : vid}
       {sg.frame ? (
         <>
-          <div style={{position: 'absolute', left: 0, top: m.top - 3, width: W, height: 3, background: PAL.gswYellow, opacity: 0.85}} />
-          <div style={{position: 'absolute', left: 0, top: m.top + sg.srcH * m.s, width: W, height: 3, background: PAL.gswYellow, opacity: 0.85}} />
-          {sg.frame.kicker ? <div style={{position: 'absolute', top: m.top - 120, width: W, textAlign: 'center', fontFamily: BODY, fontWeight: 700, letterSpacing: 10, fontSize: 30, color: PAL.gswYellow}}>{sg.frame.kicker}</div> : null}
+          <div style={{position: 'absolute', left: 0, top: m.top - 3, width: W, height: 3, background: TH.accent, opacity: 0.85}} />
+          <div style={{position: 'absolute', left: 0, top: m.top + sg.srcH * m.s, width: W, height: 3, background: TH.accent, opacity: 0.85}} />
+          {sg.frame.kicker ? <div style={{position: 'absolute', top: m.top - 120, width: W, textAlign: 'center', fontFamily: BODY, fontWeight: 700, letterSpacing: 10, fontSize: 30, color: TH.accent}}>{sg.frame.kicker}</div> : null}
           {sg.frame.label ? <div style={{position: 'absolute', top: m.top - 78, width: W, textAlign: 'center', fontFamily: DISPLAY, fontSize: 56, color: PAL.white, letterSpacing: 2}}>{sg.frame.label}</div> : null}
         </>
       ) : (
@@ -100,6 +111,7 @@ const VideoSeg: React.FC<{sg: Extract<Seg, {type: 'video'}>; fps: number}> = ({s
 const PlateSeg: React.FC<{sg: Extract<Seg, {type: 'plate'}>; fps: number}> = ({sg, fps}) => (
   <AbsoluteFill>
     <OffthreadVideo muted src={staticFile(sg.src)} startFrom={Math.round(sg.srcFrom * fps)} style={{width: '100%', height: '100%', filter: `contrast(${1 + (sg.grade ?? 0.04)})`}} />
+    {sg.tag ? <div style={{position: 'absolute', top: 1270, width: '100%', textAlign: 'center'}}><span style={{fontFamily: BODY, fontWeight: 700, fontSize: 24, letterSpacing: 4, color: '#fff', background: 'rgba(0,0,0,0.55)', padding: '8px 18px', border: '2px dashed rgba(255,255,255,0.7)'}}>{sg.tag}</span></div> : null}
   </AbsoluteFill>
 );
 
@@ -111,12 +123,12 @@ const HeroSeg: React.FC<{sg: Extract<Seg, {type: 'hero'}>; fps: number}> = ({sg,
   const a = sg.at;
   const ease = (x: number, x0: number, x1: number) => interpolate(x, [x0, x1], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
   const outro = sg.variant === 'outro';
-  const logoK = ease(t, a.logo, a.logo + 0.45);
+  const logoK = a.logo !== undefined ? ease(t, a.logo, a.logo + 0.45) : 0;
   const cutK = ease(t, a.cut, a.cut + 0.55);
-  const numK = ease(t, a.num ?? a.logo, (a.num ?? a.logo) + 0.7);
+  const numK = ease(t, a.num ?? a.logo ?? sg.from, (a.num ?? a.logo ?? sg.from) + 0.7);
   const drift = (t - sg.from) * 6;
-  const cutH = outro ? 1560 : 1720;
-  const cutW = cutH * (1889 / 4621);
+  const cutH = sg.cutH ?? (outro ? 1560 : 1720);
+  const cutW = cutH * (sg.cutAspect ?? 1889 / 4621);
   const cutX = outro ? W * 0.62 - cutW / 2 : W / 2 - cutW / 2;
   const cutY = outro ? 330 : 520;
   const sweep = interpolate(t, [a.sweep ?? a.cut + 0.5, (a.sweep ?? a.cut + 0.5) + 0.9], [-0.6, 1.6], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
@@ -131,14 +143,14 @@ const HeroSeg: React.FC<{sg: Extract<Seg, {type: 'hero'}>; fps: number}> = ({sg,
       <Backdrop t={t} />
       {/* depth typography: the number behind everything */}
       <div style={{position: 'absolute', width: W, top: outro ? 120 : 210, textAlign: outro ? 'left' : 'center', left: outro ? -40 : 0, fontFamily: DISPLAY, fontSize: outro ? 1050 : 1180, lineHeight: 1,
-        color: 'transparent', WebkitTextStroke: `4px rgba(255,199,44,${0.42 * numK})`, transform: `translateY(${(1 - numK) * 80 - drift}px) scale(${0.94 + 0.06 * numK})`}}>{sg.num}</div>
+        color: 'transparent', WebkitTextStroke: `4px rgba(${TH.stroke},${0.42 * numK})`, transform: `translateY(${(1 - numK) * 80 - drift}px) scale(${0.94 + 0.06 * numK})`}}>{sg.num}</div>
       {/* team identity (official mark, uniform scale only) */}
-      <Img src={staticFile(sg.logo)} style={{position: 'absolute', width: outro ? 230 : 880, height: outro ? 230 : 880, left: outro ? 70 : W / 2 - 440, top: outro ? 150 : 470 + drift * 0.5,
-        opacity: logoK * (outro ? 1 : interpolate(cutK, [0, 1], [1, 0.9])), transform: `scale(${0.82 + 0.18 * logoK})`, filter: `drop-shadow(0 12px 40px rgba(0,0,0,0.45))`}} />
+      {sg.logo ? <Img src={staticFile(sg.logo)} style={{position: 'absolute', width: outro ? 230 : 880, height: outro ? 230 : 880, left: outro ? 70 : W / 2 - 440, top: outro ? 150 : 470 + drift * 0.5,
+        opacity: logoK * (outro ? 1 : interpolate(cutK, [0, 1], [1, 0.9])), transform: `scale(${0.82 + 0.18 * logoK})`, filter: `drop-shadow(0 12px 40px rgba(0,0,0,0.45))`}} /> : null}
       {/* foreground cut-out: mask reveal (bottom -> top) + parallax + light sweep clipped to the silhouette */}
       <div style={{position: 'absolute', left: cutX, top: cutY + (1 - cutK) * 90 - drift * 1.6, width: cutW, height: cutH, clipPath: `inset(${(1 - cutK) * 100}% 0 0 0)`}}>
         <Img src={staticFile(sg.cutout)} style={{width: '100%', height: '100%', filter: 'drop-shadow(0 30px 60px rgba(0,0,0,0.55)) contrast(1.05)'}} />
-        {cutK > 0.02 && cutK < 0.98 ? <div style={{position: 'absolute', left: -60, right: -60, top: `${(1 - cutK) * 100}%`, height: 4, background: PAL.gswYellow, boxShadow: `0 0 24px 6px ${PAL.gswYellow}`, opacity: 0.9}} /> : null}
+        {cutK > 0.02 && cutK < 0.98 ? <div style={{position: 'absolute', left: -60, right: -60, top: `${(1 - cutK) * 100}%`, height: 4, background: TH.accent, boxShadow: `0 0 24px 6px ${TH.accent}`, opacity: 0.9}} /> : null}
         <div style={{position: 'absolute', inset: 0, WebkitMaskImage: maskUrl, WebkitMaskSize: '100% 100%', maskImage: maskUrl, maskSize: '100% 100%',
           background: `linear-gradient(105deg, transparent ${sweep * 100 - 14}%, rgba(255,255,255,0.55) ${sweep * 100}%, transparent ${sweep * 100 + 14}%)`}} />
       </div>
@@ -147,7 +159,7 @@ const HeroSeg: React.FC<{sg: Extract<Seg, {type: 'hero'}>; fps: number}> = ({sg,
         <div style={{position: 'absolute', top: 96, width: W, textAlign: 'center'}}>
           {sg.title.map((l, i) => (
             <div key={i} style={{overflow: 'hidden', height: 168}}>
-              <div style={{fontFamily: DISPLAY, fontSize: 156, lineHeight: 1.08, letterSpacing: 2, color: i === sg.title!.length - 1 ? PAL.gswYellow : PAL.white,
+              <div style={{fontFamily: DISPLAY, fontSize: 156, lineHeight: 1.08, letterSpacing: 2, color: i === sg.title!.length - 1 ? TH.accent : PAL.white,
                 transform: `translateY(${(1 - ease(t, (a.title ?? 0) + i * 0.12, (a.title ?? 0) + i * 0.12 + 0.35)) * 170}px)`, textShadow: '0 8px 30px rgba(0,0,0,0.5)'}}>{l}</div>
             </div>
           ))}
@@ -155,6 +167,7 @@ const HeroSeg: React.FC<{sg: Extract<Seg, {type: 'hero'}>; fps: number}> = ({sg,
       ) : null}
       {sg.name ? (
         <div style={{position: 'absolute', top: outro ? 410 : 1600, width: W, textAlign: outro ? 'left' : 'center', left: outro ? 74 : 0, opacity: nameK, transform: `translateY(${(1 - nameK) * 24}px)`}}>
+          {sg.kicker ? <div style={{fontFamily: BODY, fontWeight: 800, fontSize: 26, letterSpacing: 10, color: TH.accent, marginBottom: 10}}>{sg.kicker}</div> : null}
           <div style={{fontFamily: BODY, fontWeight: 800, fontSize: outro ? 34 : 40, letterSpacing: 16 - 6 * nameK + 6, color: PAL.white}}>{sg.name}</div>
         </div>
       ) : null}
@@ -162,7 +175,7 @@ const HeroSeg: React.FC<{sg: Extract<Seg, {type: 'hero'}>; fps: number}> = ({sg,
         <div style={{position: 'absolute', top: 1150, left: 0, width: W, textAlign: 'center'}}>
           {sg.lines.map((l, i) => (
             <div key={i} style={{overflow: 'hidden', height: 146}}>
-              <div style={{fontFamily: DISPLAY, fontSize: 128, lineHeight: 1.12, color: i === sg.lines!.length - 1 ? PAL.gswYellow : PAL.white, transform: `translateY(${(1 - linesK(i)) * 150}px)`, textShadow: '0 8px 30px rgba(0,0,0,0.55)'}}>{l}</div>
+              <div style={{fontFamily: DISPLAY, fontSize: 128, lineHeight: 1.12, color: i === sg.lines!.length - 1 ? TH.accent : PAL.white, transform: `translateY(${(1 - linesK(i)) * 150}px)`, textShadow: '0 8px 30px rgba(0,0,0,0.55)'}}>{l}</div>
             </div>
           ))}
         </div>
@@ -179,13 +192,104 @@ const HeroSeg: React.FC<{sg: Extract<Seg, {type: 'hero'}>; fps: number}> = ({sg,
   );
 };
 
+
+// ---------------------------------------------------------------- photographs (EP02): Ken Burns cover, editorial press page, isolation
+const Grain: React.FC<{o: number; seed: number}> = ({o, seed}) => (
+  <svg width="100%" height="100%" style={{position: 'absolute', inset: 0, opacity: o, mixBlendMode: 'overlay', pointerEvents: 'none'}}>
+    <filter id={`gr${seed}`}><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={2} seed={seed} stitchTiles="stitch" /><feColorMatrix type="saturate" values="0" /></filter>
+    <rect width="100%" height="100%" filter={`url(#gr${seed})`} />
+  </svg>
+);
+
+const PhotoSeg: React.FC<{sg: Extract<Seg, {type: 'photo'}>; fps: number}> = ({sg, fps}) => {
+  const f = useCurrentFrame();
+  const {width: W, height: H} = useVideoConfig();
+  const t = sg.from + f / fps;
+  const st = sg.style ?? 'cover';
+  // picture box: cover = whole frame; press = printed block on the page; frame = whole photo, centred
+  const box = st === 'cover' ? {x: 0, y: 0, w: W, h: H} : st === 'press' ? {x: 64, y: 520, w: W - 128, h: 860} : {x: 0, y: (H - W * sg.srcH / sg.srcW) / 2, w: W, h: W * sg.srcH / sg.srcW};
+  const z = kv(sg.zoom, t, 1);
+  const base = Math.max(box.w / sg.srcW, box.h / sg.srcH);
+  const s = base * z;
+  const halfW = box.w / 2 / s, halfH = box.h / 2 / s;
+  const cx = Math.max(halfW, Math.min(sg.srcW - halfW, kv(sg.cx, t, sg.srcW / 2)));
+  const cy = Math.max(halfH, Math.min(sg.srcH - halfH, kv(sg.cy, t, sg.srcH / 2)));
+  const left = box.w / 2 - cx * s, top = box.h / 2 - cy * s;
+  const iso = sg.isolate;
+  const isoK = iso ? interpolate(t, [iso.at, iso.at + 0.45], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)}) : 0;
+  const mono = (sg.mono ?? 0) + isoK * 0.75;
+  const img = (
+    <div style={{position: 'absolute', left: box.x, top: box.y, width: box.w, height: box.h, overflow: 'hidden'}}>
+      <Img src={staticFile(sg.src)} style={{position: 'absolute', left, top, width: sg.srcW * s, height: sg.srcH * s,
+        filter: `grayscale(${Math.min(1, mono)}) contrast(1.06) brightness(${1 - isoK * (iso?.dim ?? 0.45)})`}} />
+      {iso ? (
+        <Img src={staticFile(iso.cutout)} style={{position: 'absolute', left: left + iso.x * s, top: top + iso.y * s, width: iso.w * s, height: iso.h * s, opacity: isoK,
+          filter: `drop-shadow(0 0 ${18 * isoK}px rgba(255,255,255,${0.35 * isoK})) contrast(1.06)`}} />
+      ) : null}
+      {sg.grain ? <Grain o={sg.grain} seed={(f % 6) + 1} /> : null}
+    </div>
+  );
+  if (st === 'press') {
+    const hk = interpolate(t, [sg.from + 0.15, sg.from + 0.55], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
+    return (
+      <AbsoluteFill style={{background: '#ECE6D8', overflow: 'hidden'}}>
+        <Grain o={0.16} seed={3} />
+        <div style={{position: 'absolute', top: 150, left: 64, right: 64, borderTop: '6px solid #111', borderBottom: '2px solid #111', padding: '14px 0', display: 'flex', justifyContent: 'space-between',
+          fontFamily: BODY, fontWeight: 800, fontSize: 26, letterSpacing: 6, color: '#111'}}><span>{sg.kicker ?? ''}</span><span>{sg.date ?? ''}</span></div>
+        <div style={{position: 'absolute', top: 236, left: 64, right: 64}}>
+          {(sg.headline ?? []).map((l, i) => (
+            <div key={i} style={{overflow: 'hidden', height: 128}}>
+              <div style={{fontFamily: DISPLAY, fontSize: 120, lineHeight: 1.06, color: i === 0 ? '#111' : TH.accent, transform: `translateY(${(1 - hk) * 130}px)`}}>{l}</div>
+            </div>
+          ))}
+        </div>
+        {img}
+        <div style={{position: 'absolute', top: 1400, left: 64, right: 64, height: 2, background: '#111'}} />
+        {[0, 1, 2].map((c) => (
+          <div key={c} style={{position: 'absolute', top: 1426, left: 64 + c * ((W - 128) / 3), width: (W - 128) / 3 - 24}}>
+            {[0, 1, 2, 3, 4, 5].map((r) => <div key={r} style={{height: 10, margin: '12px 0', background: 'rgba(17,17,17,0.16)', width: r === 5 ? '60%' : '100%'}} />)}
+          </div>
+        ))}
+        {sg.credit ? <div style={{position: 'absolute', top: box.y + box.h + 8, left: 64, fontFamily: BODY, fontSize: 17, color: 'rgba(17,17,17,0.6)'}}>{sg.credit}</div> : null}
+      </AbsoluteFill>
+    );
+  }
+  return (
+    <AbsoluteFill style={{overflow: 'hidden', background: '#050507'}}>
+      {st === 'frame' ? <Backdrop t={t} /> : null}
+      {img}
+      <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.5) 0%, transparent 20%, transparent 62%, rgba(0,0,0,0.7) 100%)'}} />
+      {sg.credit ? <div style={{position: 'absolute', bottom: 16, right: 24, fontFamily: BODY, fontSize: 16, color: 'rgba(255,255,255,0.5)'}}>{sg.credit}</div> : null}
+      {sg.tag ? <div style={{position: 'absolute', top: 54, width: W, textAlign: 'center', fontFamily: BODY, fontWeight: 600, fontSize: 21, letterSpacing: 3, color: 'rgba(255,255,255,0.72)'}}>{sg.tag}</div> : null}
+    </AbsoluteFill>
+  );
+};
+
+// ---------------------------------------------------------------- E2AOffBallMovementTrail (screen space): a court-line path drawn
+// progressively across the composition (hook: the trajectory that becomes the title); dots = screeners
+export type Trail = {from: number; to: number; draw: [number, number]; pts: [number, number][]; color?: string; width?: number; dots?: [number, number][]};
+const TrailL: React.FC<{tr: Trail; t: number; W: number; H: number}> = ({tr, t, W, H}) => {
+  const k = interpolate(t, tr.draw, [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic)});
+  const o = ramp(t, tr.from, tr.to, 0.12, 0.25);
+  const d = tr.pts.map((p, i) => (i === 0 ? `M${p[0]},${p[1]}` : `L${p[0]},${p[1]}`)).join(' ');
+  let L = 0;
+  for (let i = 1; i < tr.pts.length; i++) L += Math.hypot(tr.pts[i][0] - tr.pts[i - 1][0], tr.pts[i][1] - tr.pts[i - 1][1]);
+  const col = tr.color ?? TH.accent;
+  return (
+    <svg width={W} height={H} style={{position: 'absolute', inset: 0, opacity: o}}>
+      {(tr.dots ?? []).map((p, i) => <circle key={i} cx={p[0]} cy={p[1]} r={26} fill="none" stroke="rgba(255,255,255,0.85)" strokeWidth={5} opacity={interpolate(t, [tr.draw[0] - 0.2 + i * 0.12, tr.draw[0] + i * 0.12], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} />)}
+      <path d={d} fill="none" stroke={col} strokeWidth={tr.width ?? 14} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={L} strokeDashoffset={L * (1 - k)} style={{filter: `drop-shadow(0 0 14px ${col})`}} />
+    </svg>
+  );
+};
+
 // ---------------------------------------------------------------- overlays
-const Subs: React.FC<{subs: Sub[]; t: number; y: number}> = ({subs, t, y}) => {
+const Subs: React.FC<{subs: Sub[]; t: number; y: number; size?: number}> = ({subs, t, y, size}) => {
   const s = subs.find((x) => t >= x.from && t < x.to);
   if (!s) return null;
   const o = ramp(t, s.from, s.to, 0.1, 0.1);
   return (
-    <div style={{position: 'absolute', top: y, left: 90, right: 90, textAlign: 'center', fontFamily: BODY, fontWeight: 600, fontSize: 50, lineHeight: 1.25, color: PAL.white, opacity: o,
+    <div style={{position: 'absolute', top: y, left: 90, right: 90, textAlign: 'center', fontFamily: BODY, fontWeight: 600, fontSize: size ?? 50, lineHeight: 1.25, color: PAL.white, opacity: o,
       textShadow: '0 2px 10px rgba(0,0,0,0.55), 0 0 2px rgba(0,0,0,0.6)'}}>{s.text}</div>
   );
 };
@@ -196,7 +300,7 @@ const EmphL: React.FC<{e: Emph; t: number}> = ({e, t}) => {
   const mode = e.mode ?? 'mask';
   return (
     <div style={{position: 'absolute', top: e.y ?? 1360, width: '100%', textAlign: 'center', opacity: o, overflow: mode === 'mask' ? 'hidden' : undefined, height: (e.size ?? 120) * 1.25}}>
-      <div style={{fontFamily: DISPLAY, fontSize: e.size ?? 120, lineHeight: 1.18, color: e.tone === 'yellow' ? PAL.gswYellow : PAL.white,
+      <div style={{fontFamily: DISPLAY, fontSize: e.size ?? 120, lineHeight: 1.18, color: e.tone === 'yellow' ? TH.accent : PAL.white,
         letterSpacing: mode === 'track' ? 30 - 26 * k : 2, transform: mode === 'mask' ? `translateY(${(1 - k) * (e.size ?? 120) * 1.2}px)` : `scale(${1.08 - 0.08 * k})`,
         textShadow: '0 6px 26px rgba(0,0,0,0.55)'}}>{e.text}</div>
     </div>
@@ -207,16 +311,16 @@ const TitleL: React.FC<{ti: Title; t: number}> = ({ti, t}) => {
   const o = ramp(t, ti.from, ti.to, 0.05, 0.2);
   return (
     <div style={{position: 'absolute', top: ti.y ?? 210, left: 70, right: 70, opacity: o}}>
-      {ti.kicker ? <div style={{fontFamily: BODY, fontWeight: 800, fontSize: 28, letterSpacing: 9, color: PAL.gswYellow, marginBottom: 10}}>{ti.kicker}</div> : null}
+      {ti.kicker ? <div style={{fontFamily: BODY, fontWeight: 800, fontSize: 28, letterSpacing: 9, color: TH.accent, marginBottom: 10}}>{ti.kicker}</div> : null}
       {ti.lines.map((l, i) => {
         const k = interpolate(t, [ti.from + i * 0.1, ti.from + i * 0.1 + 0.32], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
         return (
           <div key={i} style={{overflow: 'hidden', height: (ti.size ?? 110) * 1.1}}>
-            <div style={{fontFamily: DISPLAY, fontSize: ti.size ?? 110, lineHeight: 1.1, color: ti.accent?.includes(i) ? PAL.gswYellow : PAL.white, transform: `translateY(${(1 - k) * 120}px)`, textShadow: '0 6px 26px rgba(0,0,0,0.5)'}}>{l}</div>
+            <div style={{fontFamily: DISPLAY, fontSize: ti.size ?? 110, lineHeight: 1.1, color: ti.accent?.includes(i) ? TH.accent : PAL.white, transform: `translateY(${(1 - k) * 120}px)`, textShadow: '0 6px 26px rgba(0,0,0,0.5)'}}>{l}</div>
           </div>
         );
       })}
-      <div style={{height: 4, width: 150 * interpolate(t, [ti.from + 0.2, ti.from + 0.6], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}), background: PAL.gswYellow, marginTop: 12}} />
+      <div style={{height: 4, width: 150 * interpolate(t, [ti.from + 0.2, ti.from + 0.6], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}), background: TH.accent, marginTop: 12}} />
     </div>
   );
 };
@@ -227,7 +331,7 @@ const ChipL: React.FC<{c: Chip; t: number}> = ({c, t}) => {
   return (
     <div style={{position: 'absolute', top: c.y ?? 250, width: '100%', textAlign: 'center', opacity: o, transform: `translateY(${(1 - k) * 14}px)`}}>
       <span style={{fontFamily: BODY, fontWeight: 800, fontSize: c.size ?? 34, letterSpacing: 7, color: PAL.white, textShadow: '0 2px 12px rgba(0,0,0,0.6)'}}>
-        {c.index ? <span style={{color: PAL.gswYellow, marginRight: 18}}>{c.index}</span> : null}{c.text}
+        {c.index ? <span style={{color: TH.accent, marginRight: 18}}>{c.index}</span> : null}{c.text}
       </span>
     </div>
   );
@@ -260,7 +364,7 @@ const MarksL: React.FC<{marks: Mark[]; segs: Seg[]; t: number; W: number; H: num
         if (m.type === 'ring' || m.type === 'window') {
           const [x, y] = P(m.x, m.y);
           const r = (m.r ?? (m.type === 'window' ? 120 : 34)) * mp.s * k;
-          const col = m.type === 'window' ? '#43F06A' : m.color ?? PAL.gswYellow;
+          const col = m.type === 'window' ? '#43F06A' : m.color ?? TH.accent;
           return (
             <g key={i} opacity={o}>
               {m.type === 'window' ? <ellipse cx={x} cy={y} rx={r} ry={r * 0.42} fill="url(#win)" stroke="#7CFFB0" strokeOpacity={0.75} strokeWidth={3} strokeDasharray="14 10" /> : null}
@@ -272,7 +376,7 @@ const MarksL: React.FC<{marks: Mark[]; segs: Seg[]; t: number; W: number; H: num
         if (m.type === 'bar') {
           const [x1, y1] = P(m.x1, m.y1);
           const [x2, y2] = P(m.x2, m.y2);
-          const col = m.color ?? PAL.gswYellow;
+          const col = m.color ?? TH.accent;
           const xm = x1 + (x2 - x1) * k, ym = y1 + (y2 - y1) * k;
           return (
             <g key={i} opacity={o}>
@@ -307,22 +411,24 @@ export const E2ACinematic: React.FC<Cinematic> = (p) => {
   const f = useCurrentFrame();
   const {width: W, height: H, fps} = useVideoConfig();
   const t = f / fps;
-  const real = p.segs.find((s) => s.type === 'video' && t >= s.from && t < s.to) as Extract<Seg, {type: 'video'}> | undefined;
+  TH = {...DEFAULT_THEME, ...(p.theme ?? {})};
+  const real = p.previewAll || p.segs.find((s) => s.type === 'video' && t >= s.from && t < s.to);
   return (
     <AbsoluteFill style={{background: PAL.navy}}>
       {p.segs.map((sg, i) => {
         const a = Math.round(sg.from * fps), n = Math.max(1, Math.round(sg.to * fps) - a);
         return (
           <Sequence key={i} from={a} durationInFrames={n} premountFor={fps}>
-            {sg.type === 'video' ? <VideoSeg sg={sg} fps={fps} /> : sg.type === 'plate' ? <PlateSeg sg={sg} fps={fps} /> : <HeroSeg sg={sg} fps={fps} />}
+            {sg.type === 'video' ? <VideoSeg sg={sg} fps={fps} /> : sg.type === 'plate' ? <PlateSeg sg={sg} fps={fps} /> : sg.type === 'photo' ? <PhotoSeg sg={sg} fps={fps} /> : <HeroSeg sg={sg} fps={fps} />}
           </Sequence>
         );
       })}
       <MarksL marks={p.marks ?? []} segs={p.segs} t={t} W={W} H={H} />
+      {(p.trails ?? []).map((tr, i) => (t >= tr.from && t < tr.to ? <TrailL key={i} tr={tr} t={t} W={W} H={H} /> : null))}
       {(p.chips ?? []).map((c, i) => (t >= c.from && t < c.to ? <ChipL key={i} c={c} t={t} /> : null))}
       {(p.titles ?? []).map((ti, i) => (t >= ti.from && t < ti.to ? <TitleL key={i} ti={ti} t={t} /> : null))}
       {(p.emph ?? []).map((e, i) => (t >= e.from && t < e.to ? <EmphL key={i} e={e} t={t} /> : null))}
-      <Subs subs={p.subs ?? []} t={t} y={p.subY ?? 1420} />
+      <Subs subs={p.subs ?? []} t={t} y={p.subY ?? 1420} size={p.subSize} />
       <IrisL iris={p.iris ?? []} t={t} W={W} />
       {p.previewTag && real ? <div style={{position: 'absolute', top: 18, width: W, textAlign: 'center', fontFamily: BODY, fontWeight: 600, fontSize: 19, letterSpacing: 2, color: 'rgba(255,255,255,0.6)'}}>{p.previewTag}</div> : null}
     </AbsoluteFill>
