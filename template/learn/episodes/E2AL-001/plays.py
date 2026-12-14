@@ -281,14 +281,14 @@ def c7_full():
     p.mark('baseline', p.marks['p_rev1'] - 0.1)
     p.move('O4', r3(p.marks['p_rev1'] + 0.2), [(-0.2, 6.05)], 'adjust')
     c = p.pass_('O1', 'O3', r3(c + 0.4), mark='p_rev2')
-    p.zone(p.marks['p_rev2'], {**zone_spots('L_WING'), 'X1': (-4.15, 6.3), 'X2': (0.0, 5.1)}, catch=c, onball='X1')   # V4: X2 under the high post
+    p.zone(p.marks['p_rev2'], {**zone_spots('L_WING'), 'X1': (-4.15, 6.3), 'X2': (-0.85, 7.45)}, catch=c, onball='X1')   # V5 (owner 14 Dec): X2 stays on O1, the high post stays open
     p.move('O1', r3(c + 0.1), [(-1.4, 8.7)], 'drift')
     # three attacks the closeout: fake, drive the gap between X1 and X3
     p.act('O3', {'type': 'face', 'from': c + 0.04, 'to': c + 0.36, 'face': 'rim'})
     p.mark('fake', c + 0.05)
     d0 = r3(c + 0.4)
     d1 = p.dribble('O3', d0, d0 + 1.0, [(-4.75, 5.75), (-3.75, 4.6)], mark='drive')
-    p.zone(d0 + 0.1, {'X3': (-3.45, 3.6), 'X2': (-2.95, 6.15)}, only={'X3', 'X2'}, kinds={'X3': 'shuffle'})
+    p.zone(d0 + 0.1, {'X3': (-3.45, 3.6), 'X2': (-1.45, 7.4)}, only={'X3', 'X2'}, kinds={'X3': 'shuffle'})   # V5: X2 shades but stays with O1
     p.zone(d0 + 0.45, {'X1': (-4.75, 6.1)}, only={'X1'})
     p.mark('two', d0 + 0.55)
     p.move('O4', r3(d0 + 0.2), [(-0.6, 6.0)], 'adjust')
