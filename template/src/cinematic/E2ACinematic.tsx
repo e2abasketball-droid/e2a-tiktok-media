@@ -10,9 +10,13 @@
 import React from 'react';
 import {AbsoluteFill, Freeze, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig, Easing} from 'remotion';
 import '../theme';
+import {TYPO, Typo, SubsV4, SubV4, StillSeg, Still, PanelsSeg, Panels, PosterSeg, Poster, LegacySeg, Legacy, EnterWrap, Enter} from './e2aElite';
 
-const DISPLAY = 'Anton, Impact, sans-serif';
-const BODY = 'Inter, Helvetica, Arial, sans-serif';
+const DISPLAY0 = 'Anton, Impact, sans-serif';
+const BODY0 = 'Inter, Helvetica, Arial, sans-serif';
+let DISPLAY = DISPLAY0;
+let BODY = BODY0;
+let TY: Typo | null = null;
 export const PAL = {navy: '#0B1C3D', gold: '#C9A24D', gsw: '#1D428A', gswYellow: '#FFC72C', white: '#FFFFFF', cyan: '#3FE0FF'};
 /** Episode theme (EP02 Iverson, 2026-12-14): every team colour of the layer comes from here; the default = EP01 (Warriors). */
 export type Theme = {accent: string; bg0: string; bg1: string; bg2: string; stroke: string; rule: string};
@@ -30,28 +34,29 @@ const ramp = (t: number, a: number, b: number, fi = 0.12, fo = 0.12) =>
   Math.min(interpolate(t, [a, a + fi], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}), interpolate(t, [b - fo, b], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
 
 export type Seg =
+  | Still | Panels | Poster | Legacy
   | {type: 'video'; from: number; to: number; src: string; srcW: number; srcH: number; srcT: number; rate?: number; freeze?: boolean;
      /** vertical reframe: source centre x / y and zoom (1 = full source height) keyed in edit seconds */ cx?: K[] | number; cy?: K[] | number; zoom?: K[] | number;
-     /** editorial frame: the whole 16:9 picture inside a navy frame (keeps every broadcast mark visible) */ frame?: {y: number; kicker?: string; label?: string; zoom?: number; cx?: number; source?: string};
+     /** editorial frame: the whole 16:9 picture inside a navy frame (keeps every broadcast mark visible) */ frame?: {y: number; kicker?: string; label?: string; zoom?: number; cx?: number; source?: string; minimal?: boolean}; enter?: Enter;
      grade?: number; tag?: string}
   | {type: 'plate'; from: number; to: number; src: string; srcFrom: number; grade?: number; tag?: string;
      /** V2 (opt-in): hold the first frame (editorial freeze); zoom / centre (px of the 1080x1920 plate) keyed in edit seconds */
-     freeze?: boolean; zoom?: K[] | number; cx?: K[] | number; cy?: K[] | number; mono?: number}
+     freeze?: boolean; zoom?: K[] | number; cx?: K[] | number; cy?: K[] | number; mono?: number; tone?: {b?: number; s?: number}; enter?: Enter}
   | {type: 'hero'; from: number; to: number; variant: 'intro' | 'outro'; cutout: string; logo?: string; num: string; at: Record<string, number>;
-     title?: string[]; name?: string; lines?: string[]; cta?: string; brand?: string; credit?: string;
+     title?: string[]; name?: string; lines?: string[]; cta?: string; brand?: string; credit?: string; enter?: Enter;
      /** cut-out width / height (default EP01 Curry 1889/4621); kicker = small line above the name */ cutAspect?: number; kicker?: string; cutH?: number}
   | {type: 'photo'; from: number; to: number; src: string; srcW: number; srcH: number;
      /** Ken Burns: source centre + zoom (1 = cover the 9:16 frame) keyed in edit seconds */ cx?: K[] | number; cy?: K[] | number; zoom?: K[] | number;
      /** 'press' = the photo printed on an editorial sports page (history books); 'frame' = full photo inside a dark frame */
      style?: 'cover' | 'press' | 'frame'; book?: {page: string; chapter?: string}; kicker?: string; headline?: string[]; date?: string; mono?: number; grain?: number;
      /** E2APlayerIsolation on a photo: the cut-out of the same photo laid exactly over it, background dimmed + desaturated after `at` */
-     isolate?: {cutout: string; x: number; y: number; w: number; h: number; at: number; dim?: number}; credit?: string; tag?: string}
+     isolate?: {cutout: string; x: number; y: number; w: number; h: number; at: number; dim?: number}; credit?: string; tag?: string; enter?: Enter}
 export type Sub = {from: number; to: number; text: string};
 export type Emph = {from: number; to: number; text: string; y?: number; size?: number; tone?: 'white' | 'yellow'; mode?: 'mask' | 'track' | 'split'};
 export type Title = {from: number; to: number; lines: string[]; accent?: number[]; y?: number; size?: number; kicker?: string};
 export type Chip = {from: number; to: number; index?: string; text: string; y?: number; size?: number};
 export type Mark =
-  | {type: 'ring'; from: number; to: number; seg: number; x: number; y: number; r?: number; color?: string; label?: string; labelDy?: number; labelDx?: number}
+  | {type: 'ring'; from: number; to: number; seg: number; x: number; y: number; r?: number; color?: string; label?: string; labelDy?: number; labelDx?: number; thin?: boolean}
   | {type: 'bar'; from: number; to: number; seg: number; x1: number; y1: number; x2: number; y2: number; color?: string; label?: string}
   | {type: 'window'; from: number; to: number; seg: number; x: number; y: number; r?: number; label?: string; labelDy?: number}
   | {type: 'spot'; from: number; to: number; seg: number; x: K[]; y: K[]; r?: number; dark?: number};
@@ -59,7 +64,7 @@ export type Iris = {from: number; peak: number; to: number; logo: string};
 export type Cinematic = {fps: number; duration: number; segs: Seg[]; subs?: Sub[]; emph?: Emph[]; titles?: Title[]; chips?: Chip[]; marks?: Mark[]; iris?: Iris[];
   previewTag?: string; subY?: number; theme?: Partial<Theme>; trails?: Trail[]; previewAll?: boolean; subSize?: number;
   /** V2 (opt-in): subtitle weight + gentle rise entrance; white flashes (freeze punch); cinematic letterbox bars */
-  subWeight?: number; subRise?: boolean; stamps?: {from: number; to: number; src: string; x: number; y: number; w: number}[]; flashes?: {t: number; dur?: number; o?: number}[]; bars?: {from: number; to: number; h?: number}[]};
+  subWeight?: number; subRise?: boolean; typo?: 'A' | 'B' | 'C'; subsV4?: SubV4[]; stamps?: {from: number; to: number; src: string; x: number; y: number; w: number}[]; flashes?: {t: number; dur?: number; o?: number}[]; bars?: {from: number; to: number; h?: number}[]};
 
 // ---------------------------------------------------------------- source -> screen mapping for a reframed video segment
 type Map = {s: number; left: number; top: number; framed: boolean};
@@ -94,16 +99,21 @@ const VideoSeg: React.FC<{sg: Extract<Seg, {type: 'video'}>; fps: number}> = ({s
       style={{position: 'absolute', left: m.left, top: m.top, width: sg.srcW * m.s, height: sg.srcH * m.s, filter: `contrast(${1 + (sg.grade ?? 0.06)}) saturate(${1 + (sg.grade ?? 0.06)})`}} />
   );
   return (
-    <AbsoluteFill style={{overflow: 'hidden', background: PAL.navy}}>
-      {sg.frame ? <Backdrop t={t} /> : null}
+    <AbsoluteFill style={{overflow: 'hidden', background: sg.frame && sg.frame.minimal ? '#070608' : PAL.navy}}>
+      {sg.frame && !sg.frame.minimal ? <Backdrop t={t} /> : null}
       {sg.freeze ? <Freeze frame={0}>{vid}</Freeze> : vid}
-      {sg.frame ? (
+      {sg.frame && sg.frame.minimal ? (
+        <>
+          {sg.frame.kicker ? <div style={{position: 'absolute', top: m.top - 58, left: 80, fontFamily: BODY, fontWeight: 700, letterSpacing: 4, fontSize: 26, color: 'rgba(255,255,255,0.82)'}}>{sg.frame.kicker}</div> : null}
+          {sg.frame.source ? <div style={{position: 'absolute', top: m.top + sg.srcH * m.s + 14, left: 80, fontFamily: BODY, fontWeight: 500, fontSize: 17, color: 'rgba(255,255,255,0.45)'}}>{sg.frame.source}</div> : null}
+        </>
+      ) : sg.frame ? (
         <>
           <div style={{position: 'absolute', left: 0, top: m.top - 3, width: W, height: 3, background: TH.accent, opacity: 0.85}} />
           <div style={{position: 'absolute', left: 0, top: m.top + sg.srcH * m.s, width: W, height: 3, background: TH.accent, opacity: 0.85}} />
           {sg.frame.kicker ? <div style={{position: 'absolute', top: m.top - 120, width: W, textAlign: 'center', fontFamily: BODY, fontWeight: 700, letterSpacing: 10, fontSize: 30, color: TH.accent}}>{sg.frame.kicker}</div> : null}
           {sg.frame.source ? <div style={{position: 'absolute', top: m.top + sg.srcH * m.s + 14, width: W, textAlign: 'center', fontFamily: BODY, fontWeight: 500, fontSize: 18, letterSpacing: 1, color: 'rgba(255,255,255,0.55)'}}>{sg.frame.source}</div> : null}
-          {sg.frame.label ? <div style={{position: 'absolute', top: m.top - 78, width: W, textAlign: 'center', fontFamily: DISPLAY, fontSize: 56, color: PAL.white, letterSpacing: 2}}>{sg.frame.label}</div> : null}
+          {sg.frame.label ? <div style={{position: 'absolute', top: m.top - 78, width: W, textAlign: 'center', fontFamily: DISPLAY, fontWeight: TY ? TY.displayW : undefined, fontSize: 56, color: PAL.white, letterSpacing: 2}}>{sg.frame.label}</div> : null}
         </>
       ) : (
         <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(5,12,30,0.55) 0%, transparent 18%, transparent 66%, rgba(5,12,30,0.62) 100%)'}} />
@@ -119,7 +129,7 @@ const PlateSeg: React.FC<{sg: Extract<Seg, {type: 'plate'}>; fps: number}> = ({s
   const z = kv(sg.zoom, t, 1), cx = kv(sg.cx, t, 540), cy = kv(sg.cy, t, 960);
   const vid = (
     <OffthreadVideo muted src={staticFile(sg.src)} startFrom={Math.round(sg.srcFrom * fps)} style={{width: '100%', height: '100%',
-      filter: `contrast(${1 + (sg.grade ?? 0.04)})${sg.mono ? ` grayscale(${sg.mono})` : ''}`}} />
+      filter: `contrast(${1 + (sg.grade ?? 0.04)})${sg.mono ? ` grayscale(${sg.mono})` : ''}${sg.tone ? ` brightness(${sg.tone.b ?? 1}) saturate(${sg.tone.s ?? 1})` : ''}`}} />
   );
   return (
     <AbsoluteFill style={{overflow: 'hidden'}}>
@@ -158,7 +168,7 @@ const HeroSeg: React.FC<{sg: Extract<Seg, {type: 'hero'}>; fps: number}> = ({sg,
     <AbsoluteFill style={{overflow: 'hidden', opacity: outro ? 1 : fadeOut}}>
       <Backdrop t={t} />
       {/* depth typography: the number behind everything */}
-      <div style={{position: 'absolute', width: W, top: outro ? 120 : 210, textAlign: outro ? 'left' : 'center', left: outro ? -40 : 0, fontFamily: DISPLAY, fontSize: outro ? 1050 : 1180, lineHeight: 1,
+      <div style={{position: 'absolute', width: W, top: outro ? 120 : 210, textAlign: outro ? 'left' : 'center', left: outro ? -40 : 0, fontFamily: DISPLAY, fontWeight: TY ? TY.displayW : undefined, fontSize: outro ? 1050 : 1180, lineHeight: 1,
         color: 'transparent', WebkitTextStroke: `4px rgba(${TH.stroke},${0.42 * numK})`, transform: `translateY(${(1 - numK) * 80 - drift}px) scale(${0.94 + 0.06 * numK})`}}>{sg.num}</div>
       {/* team identity (official mark, uniform scale only) */}
       {sg.logo ? <Img src={staticFile(sg.logo)} style={{position: 'absolute', width: outro ? 230 : 880, height: outro ? 230 : 880, left: outro ? 70 : W / 2 - 440, top: outro ? 150 : 470 + drift * 0.5,
@@ -175,7 +185,7 @@ const HeroSeg: React.FC<{sg: Extract<Seg, {type: 'hero'}>; fps: number}> = ({sg,
         <div style={{position: 'absolute', top: 96, width: W, textAlign: 'center'}}>
           {sg.title.map((l, i) => (
             <div key={i} style={{overflow: 'hidden', height: 168}}>
-              <div style={{fontFamily: DISPLAY, fontSize: 156, lineHeight: 1.08, letterSpacing: 2, color: i === sg.title!.length - 1 ? TH.accent : PAL.white,
+              <div style={{fontFamily: DISPLAY, fontWeight: TY ? TY.displayW : undefined, fontSize: 156, lineHeight: 1.08, letterSpacing: 2, color: i === sg.title!.length - 1 ? TH.accent : PAL.white,
                 transform: `translateY(${(1 - ease(t, (a.title ?? 0) + i * 0.12, (a.title ?? 0) + i * 0.12 + 0.35)) * 170}px)`, textShadow: '0 8px 30px rgba(0,0,0,0.5)'}}>{l}</div>
             </div>
           ))}
@@ -191,7 +201,7 @@ const HeroSeg: React.FC<{sg: Extract<Seg, {type: 'hero'}>; fps: number}> = ({sg,
         <div style={{position: 'absolute', top: 1150, left: 0, width: W, textAlign: 'center'}}>
           {sg.lines.map((l, i) => (
             <div key={i} style={{overflow: 'hidden', height: 146}}>
-              <div style={{fontFamily: DISPLAY, fontSize: 128, lineHeight: 1.12, color: i === sg.lines!.length - 1 ? TH.accent : PAL.white, transform: `translateY(${(1 - linesK(i)) * 150}px)`, textShadow: '0 8px 30px rgba(0,0,0,0.55)'}}>{l}</div>
+              <div style={{fontFamily: DISPLAY, fontWeight: TY ? TY.displayW : undefined, fontSize: 128, lineHeight: 1.12, color: i === sg.lines!.length - 1 ? TH.accent : PAL.white, transform: `translateY(${(1 - linesK(i)) * 150}px)`, textShadow: '0 8px 30px rgba(0,0,0,0.55)'}}>{l}</div>
             </div>
           ))}
         </div>
@@ -223,7 +233,7 @@ const PhotoSeg: React.FC<{sg: Extract<Seg, {type: 'photo'}>; fps: number}> = ({s
   const t = sg.from + f / fps;
   const st = sg.style ?? 'cover';
   // picture box: cover = whole frame; press = printed block on the page; frame = whole photo, centred
-  const box = st === 'cover' ? {x: 0, y: 0, w: W, h: H} : st === 'press' ? {x: 64, y: 520, w: W - 128, h: 860} : {x: 0, y: (H - W * sg.srcH / sg.srcW) / 2, w: W, h: W * sg.srcH / sg.srcW};
+  const box = st === 'cover' ? {x: 0, y: 0, w: W, h: H} : st === 'press' ? (sg.book ? {x: 64, y: 560, w: W - 128, h: 1000} : {x: 64, y: 520, w: W - 128, h: 860}) : {x: 0, y: (H - W * sg.srcH / sg.srcW) / 2, w: W, h: W * sg.srcH / sg.srcW};
   const z = kv(sg.zoom, t, 1);
   const base = Math.max(box.w / sg.srcW, box.h / sg.srcH);
   const s = base * z;
@@ -249,21 +259,21 @@ const PhotoSeg: React.FC<{sg: Extract<Seg, {type: 'photo'}>; fps: number}> = ({s
     const hk = interpolate(t, [sg.from + 0.15, sg.from + 0.55], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
     return (
       <AbsoluteFill style={{background: '#ECE6D8', overflow: 'hidden'}}>
-        <Grain o={0.16} seed={3} />
+        <Grain o={sg.book ? 0.05 : 0.16} seed={3} />
         <div style={{position: 'absolute', top: 150, left: 64, right: 64, borderTop: '6px solid #111', borderBottom: '2px solid #111', padding: '14px 0', display: 'flex', justifyContent: 'space-between',
           fontFamily: BODY, fontWeight: 800, fontSize: 26, letterSpacing: 6, color: '#111'}}><span>{sg.kicker ?? ''}</span><span>{sg.date ?? ''}</span></div>
         <div style={{position: 'absolute', top: 236, left: 64, right: 64}}>
           {(sg.headline ?? []).map((l, i) => (
             <div key={i} style={{overflow: 'hidden', height: 128}}>
-              <div style={{fontFamily: DISPLAY, fontSize: 120, lineHeight: 1.06, color: i === 0 ? '#111' : TH.accent, transform: `translateY(${(1 - hk) * 130}px)`}}>{l}</div>
+              <div style={{fontFamily: DISPLAY, fontWeight: TY ? TY.displayW : undefined, fontSize: 120, lineHeight: 1.06, color: i === 0 ? '#111' : TH.accent, transform: `translateY(${(1 - hk) * 130}px)`}}>{l}</div>
             </div>
           ))}
         </div>
         {img}
-        <div style={{position: 'absolute', top: 1400, left: 64, right: 64, height: 2, background: '#111'}} />
+        <div style={{position: 'absolute', top: sg.book ? 1590 : 1400, left: 64, right: 64, height: 2, background: '#111'}} />
         {[0, 1, 2].map((c) => (
-          <div key={c} style={{position: 'absolute', top: 1426, left: 64 + c * ((W - 128) / 3), width: (W - 128) / 3 - 24}}>
-            {[0, 1, 2, 3, 4, 5].map((r) => <div key={r} style={{height: 10, margin: '12px 0', background: 'rgba(17,17,17,0.16)', width: r === 5 ? '60%' : '100%'}} />)}
+          <div key={c} style={{position: 'absolute', top: sg.book ? 1612 : 1426, left: 64 + c * ((W - 128) / 3), width: (W - 128) / 3 - 24}}>
+            {(sg.book ? [0, 1, 2, 3] : [0, 1, 2, 3, 4, 5]).map((r) => <div key={r} style={{height: 10, margin: '12px 0', background: 'rgba(17,17,17,0.16)', width: r === 5 ? '60%' : '100%'}} />)}
           </div>
         ))}
         {sg.credit ? <div style={{position: 'absolute', top: box.y + box.h + 8, left: 64, fontFamily: BODY, fontSize: 17, color: 'rgba(17,17,17,0.6)'}}>{sg.credit}</div> : null}
@@ -324,7 +334,7 @@ const EmphL: React.FC<{e: Emph; t: number}> = ({e, t}) => {
   const mode = e.mode ?? 'mask';
   return (
     <div style={{position: 'absolute', top: e.y ?? 1360, width: '100%', textAlign: 'center', opacity: o, overflow: mode === 'mask' ? 'hidden' : undefined, height: (e.size ?? 120) * 1.25}}>
-      <div style={{fontFamily: DISPLAY, fontSize: e.size ?? 120, lineHeight: 1.18, color: e.tone === 'yellow' ? TH.accent : PAL.white,
+      <div style={{fontFamily: DISPLAY, fontWeight: TY ? TY.displayW : undefined, fontSize: e.size ?? 120, lineHeight: 1.18, color: e.tone === 'yellow' ? TH.accent : PAL.white,
         letterSpacing: mode === 'track' ? 30 - 26 * k : 2, transform: mode === 'mask' ? `translateY(${(1 - k) * (e.size ?? 120) * 1.2}px)` : `scale(${1.08 - 0.08 * k})`,
         textShadow: '0 6px 26px rgba(0,0,0,0.55)'}}>{e.text}</div>
     </div>
@@ -340,7 +350,7 @@ const TitleL: React.FC<{ti: Title; t: number}> = ({ti, t}) => {
         const k = interpolate(t, [ti.from + i * 0.1, ti.from + i * 0.1 + 0.32], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
         return (
           <div key={i} style={{overflow: 'hidden', height: (ti.size ?? 110) * 1.1}}>
-            <div style={{fontFamily: DISPLAY, fontSize: ti.size ?? 110, lineHeight: 1.1, color: ti.accent?.includes(i) ? TH.accent : PAL.white, transform: `translateY(${(1 - k) * 120}px)`, textShadow: '0 6px 26px rgba(0,0,0,0.5)'}}>{l}</div>
+            <div style={{fontFamily: DISPLAY, fontWeight: TY ? TY.displayW : undefined, fontSize: ti.size ?? 110, lineHeight: 1.1, color: ti.accent?.includes(i) ? TH.accent : PAL.white, transform: `translateY(${(1 - k) * 120}px)`, textShadow: '0 6px 26px rgba(0,0,0,0.5)'}}>{l}</div>
           </div>
         );
       })}
@@ -392,8 +402,8 @@ const MarksL: React.FC<{marks: Mark[]; segs: Seg[]; t: number; W: number; H: num
           return (
             <g key={i} opacity={o}>
               {m.type === 'window' ? <ellipse cx={x} cy={y} rx={r} ry={r * 0.42} fill="url(#win)" stroke="#7CFFB0" strokeOpacity={0.75} strokeWidth={3} strokeDasharray="14 10" /> : null}
-              {m.type === 'ring' ? <ellipse cx={x} cy={y} rx={r} ry={r * 0.4} fill="none" stroke={col} strokeWidth={6} style={{filter: `drop-shadow(0 0 8px ${col})`}} /> : null}
-              {m.label ? <text x={x + ((m as {labelDx?: number}).labelDx ?? 0)} y={y + (m.labelDy ?? (m.type === 'window' ? r * 0.42 + 56 : 62))} textAnchor="middle" fontFamily={BODY} fontWeight={800} fontSize={30} letterSpacing={4} fill={PAL.white} style={{paintOrder: 'stroke'}} stroke="rgba(0,0,0,0.55)" strokeWidth={5}>{m.label}</text> : null}
+              {m.type === 'ring' ? <ellipse cx={x} cy={y} rx={r} ry={r * 0.4} fill="none" stroke={col} strokeWidth={m.thin ? 3 : 6} style={m.thin ? undefined : {filter: `drop-shadow(0 0 8px ${col})`}} /> : null}
+              {m.label ? <text x={x + ((m as {labelDx?: number}).labelDx ?? 0)} y={y + (m.labelDy ?? (m.type === 'window' ? r * 0.42 + 56 : 62))} textAnchor="middle" fontFamily={BODY} fontWeight={m.type === 'ring' && m.thin ? 700 : 800} fontSize={m.type === 'ring' && m.thin ? 28 : 30} letterSpacing={m.type === 'ring' && m.thin ? 3 : 4} fill={PAL.white} style={{paintOrder: 'stroke'}} stroke={m.type === 'ring' && m.thin ? 'rgba(0,0,0,0.35)' : 'rgba(0,0,0,0.55)'} strokeWidth={m.type === 'ring' && m.thin ? 3 : 5}>{m.label}</text> : null}
             </g>
           );
         }
@@ -436,6 +446,9 @@ export const E2ACinematic: React.FC<Cinematic> = (p) => {
   const {width: W, height: H, fps} = useVideoConfig();
   const t = f / fps;
   TH = {...DEFAULT_THEME, ...(p.theme ?? {})};
+  TY = p.typo ? TYPO[p.typo] : null;
+  DISPLAY = TY ? TY.display : DISPLAY0;
+  BODY = TY ? TY.label : BODY0;
   const real = p.previewAll || p.segs.find((s) => s.type === 'video' && t >= s.from && t < s.to);
   return (
     <AbsoluteFill style={{background: PAL.navy}}>
@@ -443,7 +456,11 @@ export const E2ACinematic: React.FC<Cinematic> = (p) => {
         const a = Math.round(sg.from * fps), n = Math.max(1, Math.round(sg.to * fps) - a);
         return (
           <Sequence key={i} from={a} durationInFrames={n} premountFor={fps}>
-            {sg.type === 'video' ? <VideoSeg sg={sg} fps={fps} /> : sg.type === 'plate' ? <PlateSeg sg={sg} fps={fps} /> : sg.type === 'photo' ? <PhotoSeg sg={sg} fps={fps} /> : <HeroSeg sg={sg} fps={fps} />}
+            <EnterWrap enter={(sg as {enter?: Enter}).enter} t={t} from={sg.from}>
+            {sg.type === 'video' ? <VideoSeg sg={sg} fps={fps} /> : sg.type === 'plate' ? <PlateSeg sg={sg} fps={fps} /> : sg.type === 'photo' ? <PhotoSeg sg={sg} fps={fps} />
+              : sg.type === 'still' ? <StillSeg sg={sg} fps={fps} ty={TY ?? TYPO.B} /> : sg.type === 'panels' ? <PanelsSeg sg={sg} fps={fps} />
+              : sg.type === 'poster' ? <PosterSeg sg={sg} fps={fps} ty={TY ?? TYPO.B} accent={TH.accent} /> : sg.type === 'legacy' ? <LegacySeg sg={sg} fps={fps} ty={TY ?? TYPO.B} accent={TH.accent} /> : <HeroSeg sg={sg} fps={fps} />}
+            </EnterWrap>
           </Sequence>
         );
       })}
@@ -457,7 +474,7 @@ export const E2ACinematic: React.FC<Cinematic> = (p) => {
         const k = ramp(t, b.from, b.to, 0.2, 0.2) * (b.h ?? 150);
         return <React.Fragment key={i}><div style={{position: 'absolute', top: 0, left: 0, width: W, height: k, background: '#000'}} /><div style={{position: 'absolute', bottom: 0, left: 0, width: W, height: k, background: '#000'}} /></React.Fragment>;
       })}
-      <Subs subs={p.subs ?? []} t={t} y={p.subY ?? 1420} size={p.subSize} weight={p.subWeight} rise={p.subRise} />
+      {p.subsV4 ? <SubsV4 subs={p.subsV4} t={t} y={p.subY ?? 1400} ty={TY ?? TYPO.B} size={p.subSize} /> : <Subs subs={p.subs ?? []} t={t} y={p.subY ?? 1420} size={p.subSize} weight={p.subWeight} rise={p.subRise} />}
       {(p.stamps ?? []).map((st, i) => (t >= st.from && t < st.to ? <Img key={i} src={staticFile(st.src)} style={{position: 'absolute', left: st.x, top: st.y, width: st.w, opacity: ramp(t, st.from, st.to, 0.3, 0.2)}} /> : null))}
       <IrisL iris={p.iris ?? []} t={t} W={W} />
       {(p.flashes ?? []).map((fl, i) => {

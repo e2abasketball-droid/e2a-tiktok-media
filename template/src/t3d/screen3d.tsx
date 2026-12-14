@@ -5,6 +5,7 @@ import React from 'react';
 import {Img, staticFile, useVideoConfig} from 'remotion';
 import {BODY, DISPLAY, GOLD, NAVY, WHITE} from '../pro/brand';
 import {T} from './brandTheme';
+import '../cinematic/e2aElite'; // E2A Elite fonts (Barlow) for the opt-in 'mark' pins
 
 const clamp = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const eo = (x: number) => 1 - Math.pow(1 - clamp(x), 3);
@@ -84,7 +85,7 @@ export const SAFE = {left: 40, right: 1080 - 40, top: 220, bottom: 1920 - 420, r
 /** label pinned to a player (projected from 3D), with a short leader line. The label box is kept inside
  *  the safe area (it slides sideways / down when the player is near an edge); the leader line keeps
  *  pointing at the player. Script, play and edit timing are untouched. */
-export const PinLabel: React.FC<{x: number; y: number; text: string; age: number; dur: number; tone?: 'gold' | 'red' | 'white' | 'tag' | 'tagRed'; dy?: number; dx?: number; size?: number}> = ({x, y, text, age, dur, tone = 'gold', dy = -70, dx = 0, size = 40}) => {
+export const PinLabel: React.FC<{x: number; y: number; text: string; age: number; dur: number; tone?: 'gold' | 'red' | 'white' | 'tag' | 'tagRed' | 'mark' | 'markCyan'; dy?: number; dx?: number; size?: number}> = ({x, y, text, age, dur, tone = 'gold', dy = -70, dx = 0, size = 40}) => {
   // 2026-12-03 (FBCV V4 edu): frame-size aware. Portrait 1080x1920 keeps the exact previous SAFE box; any other
   // frame (16:9) uses its own size, so pins on the right half of a landscape frame are no longer dropped.
   const {width: FW, height: FH} = useVideoConfig();
@@ -93,6 +94,28 @@ export const PinLabel: React.FC<{x: number; y: number; text: string; age: number
   // the player itself is out of shot: no label (it was never visible before either)
   if (x < 0 || x > FW || y < 0 || y > FH) return null;
   const a = inOut(age, dur, 0.25, 0.2);
+  // 2026-12-14 (Iverson V3, opt-in): 'mark' / 'markCyan' = E2A Premium Player Identification: no box. A hairline leader from the
+  // player, white condensed label, a short role-coloured underline (gold offence / cyan defence) drawn after the text.
+  if (tone === 'mark' || tone === 'markCyan') {
+    const col = tone === 'markCyan' ? '#5CC8FF' : GOLD;
+    const ty2 = Math.max(SF.top + size * 1.4, y + dy);
+    const tw = textWidth(text, `700 ${size}px ${BODY}`, 2) * 0.86;
+    const cx2 = Math.min(Math.max(x + dx, SF.left + tw / 2), SF.right - tw / 2);
+    const g = eo(age / 0.3), u = eo((age - 0.15) / 0.3);
+    return (
+      <>
+        <svg width={FW} height={FH} style={{position: 'absolute', left: 0, top: 0, opacity: a}}>
+          <line x1={x} y1={y} x2={x + (cx2 - x) * g} y2={y + (ty2 + 8 - y) * g} stroke="rgba(255,255,255,0.75)" strokeWidth={2} />
+          <circle cx={x} cy={y} r={4} fill="#FFFFFF" />
+        </svg>
+        <div style={{position: 'absolute', left: cx2, top: ty2, transform: 'translate(-50%, -100%)', opacity: a, textAlign: 'center'}}>
+          <div data-qc="pin" style={{fontFamily: '"Barlow Semi Condensed", Inter, sans-serif', fontWeight: 700, fontSize: size, letterSpacing: 2, color: WHITE, whiteSpace: 'nowrap',
+            textShadow: '0 2px 10px rgba(0,0,0,0.55)', clipPath: `inset(0 ${(1 - g) * 100}% 0 0)`}}>{text}</div>
+          <div style={{height: 3, width: `${u * 100}%`, background: col, margin: '2px auto 0'}} />
+        </div>
+      </>
+    );
+  }
   // 2026-12-09 (Stack PnR V2, opt-in): 'tag' / 'tagRed' = discreet broadcast tag (translucent navy, white text, thin coloured edge)
   const tag = tone === 'tag' || tone === 'tagRed';
   const edge = tone === 'tagRed' ? '#E5483A' : GOLD;
