@@ -12,6 +12,8 @@ Update this file at the end of every task (date + evidence). Describe reality on
 | 446315010 IG TRIAL_REEL | 2-3 Zone Breaker V6 trial (hook C caption) | 30 Nov 06:40 / 29 Nov 20:40 | 5436df |
 | 463201250 TikTok (public) | E2A Stories EP01 "One Pair of Shoes" (Giannis) FULL V002 — owner test publication, owner order 11 Dec 00:13 Madrid | 11 Dec 13:15 / 11 Dec 03:15 | branch `claude/e2a-stories-ep01-giannis-v002` 74b1309 `media/manual/e2a-stories-giannis-ep01-v002-20261211.mp4` (sha256 5b38d09e…, Metricool copy verified) |
 | 463201398 IG TRIAL_REEL | same, modified trial variant (3 % zoom, grade/sharpen, voice EQ; SSIM 0.85; −14.1 LUFS) | 11 Dec 13:15 / 11 Dec 03:15 | same commit, `-trial.mp4` (sha256 d85a09f9…, verified) |
+| 468472578 TikTok (public) | E2A Stories EP02 Kobe Bryant FULL V02 (with music) — owner order 14 Dec 22:18 Madrid | 15 Dec 08:50 Sydney / 14 Dec 22:50 Madrid | branch `claude/e2a-stories-ep02-kobe-full-v02` 0d74660 `media/manual/e2a-stories-kobe-ep02-full-v02-20261215.mp4` (sha256 7fce054e…, Metricool copy verified) |
+| 468472916 IG TRIAL_REEL | same file, NOT modified (owner order 14 Dec 22:20 Madrid: "que el reel de prueba sea igual, no modifiques nada") | 15 Dec 08:50 Sydney / 14 Dec 22:50 Madrid | same commit and file (Metricool copy verified) |
 Note: E2A Stories is a separate production line (its own project folder, not this repo's pipeline); music rights for public use were still pending at scheduling time.
 After these times: re-read Metricool and record PUBLISHED + URLs (do not assume).
 
