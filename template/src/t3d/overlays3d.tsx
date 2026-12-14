@@ -38,6 +38,8 @@ import {Rules3D} from './rules3d';
 import type {CueOv} from './cues3d';
 import {Cues3D} from './cues3d';
 import {T} from './brandTheme';
+import type {PassNetOv, TriGeomOv} from './triangle3d';
+import {PassNet3D, TriGeom3D} from './triangle3d';
 
 // 2026-12-03: live binding (brand theme); default unchanged
 export let GOLD3 = T.gold3;
@@ -123,6 +125,8 @@ const cut = (pts: V2[], u: number): V2[] => {
 };
 
 export type Ov3 =
+  | TriGeomOv
+  | PassNetOv
   | {type: 'ring'; player: string; color?: string; pulse?: boolean; size?: number;
      /** 2026-12-06 Box Elevator V3 (opt-in): thin, small, low-opacity ring (no fill), soft fade in */ lite?: boolean}
   /** 2026-11-23 E2A Basketball Visual Standard v1: player marker. Attack = solid gold ring + soft floor glow;
@@ -935,6 +939,10 @@ export const Overlays3D: React.FC<{play: Play; pt: number; items: LiveOv3[]}> = 
           case 'lane':
           case 'measure':
             return <Rules3D key={i} play={play} pt={pt} o={o} a={a} />;
+          case 'triGeom':
+            return <TriGeom3D key={i} play={play} pt={pt} o={o} a={a} />;
+          case 'passNet':
+            return <PassNet3D key={i} play={play} pt={pt} o={o} a={a} />;
           case 'legLoad':
           case 'pivotArc':
             return <Cues3D key={i} play={play} pt={pt} o={o} a={a} />;

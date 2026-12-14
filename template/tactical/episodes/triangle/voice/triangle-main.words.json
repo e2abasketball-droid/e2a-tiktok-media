@@ -1,0 +1,977 @@
+{
+"note": "Scribe on the TTS node (flow RlkmOEcTFoKsnqXEUODl, gen 2QuPlHFWNoYEcTU9nrs4, 0 cr); direction-tag tokens removed (0.01 s, not spoken: silencedetect confirms pauses there)",
+"words": [
+{
+"text": "One",
+"type": "word",
+"start": 0.16,
+"end": 0.24
+},
+{
+"text": "of",
+"type": "word",
+"start": 0.28,
+"end": 0.32
+},
+{
+"text": "the",
+"type": "word",
+"start": 0.4,
+"end": 0.56
+},
+{
+"text": "deadliest",
+"type": "word",
+"start": 0.64,
+"end": 1.04
+},
+{
+"text": "offensive",
+"type": "word",
+"start": 1.12,
+"end": 1.52
+},
+{
+"text": "systems",
+"type": "word",
+"start": 1.68,
+"end": 2.08
+},
+{
+"text": "in",
+"type": "word",
+"start": 2.16,
+"end": 2.24
+},
+{
+"text": "basketball",
+"type": "word",
+"start": 2.44,
+"end": 2.8
+},
+{
+"text": "history?",
+"type": "word",
+"start": 2.88,
+"end": 3.6
+},
+{
+"text": "The",
+"type": "word",
+"start": 3.84,
+"end": 3.92
+},
+{
+"text": "triangle",
+"type": "word",
+"start": 4.0,
+"end": 4.48
+},
+{
+"text": "offense",
+"type": "word",
+"start": 4.56,
+"end": 4.96
+},
+{
+"text": "that",
+"type": "word",
+"start": 5.04,
+"end": 5.12
+},
+{
+"text": "helped",
+"type": "word",
+"start": 5.2,
+"end": 5.44
+},
+{
+"text": "Michael",
+"type": "word",
+"start": 5.52,
+"end": 5.76
+},
+{
+"text": "Jordan",
+"type": "word",
+"start": 5.84,
+"end": 6.16
+},
+{
+"text": "win",
+"type": "word",
+"start": 6.24,
+"end": 6.56
+},
+{
+"text": "six",
+"type": "word",
+"start": 6.64,
+"end": 6.88
+},
+{
+"text": "championships.",
+"type": "word",
+"start": 6.96,
+"end": 8.053
+},
+{
+"text": "Phil",
+"type": "word",
+"start": 8.24,
+"end": 8.4
+},
+{
+"text": "Jackson",
+"type": "word",
+"start": 8.48,
+"end": 8.88
+},
+{
+"text": "and",
+"type": "word",
+"start": 8.96,
+"end": 9.04
+},
+{
+"text": "Tex",
+"type": "word",
+"start": 9.16,
+"end": 9.28
+},
+{
+"text": "Winter",
+"type": "word",
+"start": 9.36,
+"end": 9.76
+},
+{
+"text": "understood",
+"type": "word",
+"start": 9.84,
+"end": 10.32
+},
+{
+"text": "something",
+"type": "word",
+"start": 10.4,
+"end": 10.8
+},
+{
+"text": "fundamental",
+"type": "word",
+"start": 10.88,
+"end": 11.52
+},
+{
+"text": "about",
+"type": "word",
+"start": 11.6,
+"end": 11.84
+},
+{
+"text": "basketball.",
+"type": "word",
+"start": 11.92,
+"end": 12.88
+},
+{
+"text": "Even",
+"type": "word",
+"start": 12.96,
+"end": 13.2
+},
+{
+"text": "the",
+"type": "word",
+"start": 13.28,
+"end": 13.36
+},
+{
+"text": "greatest",
+"type": "word",
+"start": 13.44,
+"end": 13.84
+},
+{
+"text": "player",
+"type": "word",
+"start": 13.92,
+"end": 14.16
+},
+{
+"text": "in",
+"type": "word",
+"start": 14.2,
+"end": 14.24
+},
+{
+"text": "the",
+"type": "word",
+"start": 14.32,
+"end": 14.48
+},
+{
+"text": "world",
+"type": "word",
+"start": 14.64,
+"end": 14.8
+},
+{
+"text": "becomes",
+"type": "word",
+"start": 14.88,
+"end": 15.28
+},
+{
+"text": "more",
+"type": "word",
+"start": 15.36,
+"end": 15.6
+},
+{
+"text": "dangerous",
+"type": "word",
+"start": 15.76,
+"end": 16.16
+},
+{
+"text": "when",
+"type": "word",
+"start": 16.24,
+"end": 16.32
+},
+{
+"text": "the",
+"type": "word",
+"start": 16.36,
+"end": 16.4
+},
+{
+"text": "entire",
+"type": "word",
+"start": 16.6,
+"end": 17.12
+},
+{
+"text": "team",
+"type": "word",
+"start": 17.28,
+"end": 17.44
+},
+{
+"text": "is",
+"type": "word",
+"start": 17.52,
+"end": 17.6
+},
+{
+"text": "a",
+"type": "word",
+"start": 17.68,
+"end": 17.76
+},
+{
+"text": "threat.",
+"type": "word",
+"start": 17.96,
+"end": 18.36
+},
+{
+"text": "Watch",
+"type": "word",
+"start": 18.647,
+"end": 18.807
+},
+{
+"text": "closely.",
+"type": "word",
+"start": 18.887,
+"end": 19.767
+},
+{
+"text": "Three",
+"type": "word",
+"start": 19.847,
+"end": 19.927
+},
+{
+"text": "players",
+"type": "word",
+"start": 20.007,
+"end": 20.407
+},
+{
+"text": "form",
+"type": "word",
+"start": 20.487,
+"end": 20.647
+},
+{
+"text": "a",
+"type": "word",
+"start": 20.687,
+"end": 20.727
+},
+{
+"text": "triangle.",
+"type": "word",
+"start": 20.807,
+"end": 21.567
+},
+{
+"text": "One",
+"type": "word",
+"start": 21.607,
+"end": 21.687
+},
+{
+"text": "in",
+"type": "word",
+"start": 21.727,
+"end": 21.767
+},
+{
+"text": "the",
+"type": "word",
+"start": 21.847,
+"end": 21.927
+},
+{
+"text": "corner.",
+"type": "word",
+"start": 22.247,
+"end": 22.607
+},
+{
+"text": "One",
+"type": "word",
+"start": 22.647,
+"end": 22.727
+},
+{
+"text": "on",
+"type": "word",
+"start": 22.767,
+"end": 22.807
+},
+{
+"text": "the",
+"type": "word",
+"start": 22.887,
+"end": 22.967
+},
+{
+"text": "wing.",
+"type": "word",
+"start": 23.207,
+"end": 23.527
+},
+{
+"text": "One",
+"type": "word",
+"start": 23.607,
+"end": 23.687
+},
+{
+"text": "in",
+"type": "word",
+"start": 23.727,
+"end": 23.767
+},
+{
+"text": "the",
+"type": "word",
+"start": 23.847,
+"end": 23.927
+},
+{
+"text": "low",
+"type": "word",
+"start": 24.047,
+"end": 24.167
+},
+{
+"text": "post.",
+"type": "word",
+"start": 24.487,
+"end": 24.847
+},
+{
+"text": "The",
+"type": "word",
+"start": 24.887,
+"end": 24.967
+},
+{
+"text": "other",
+"type": "word",
+"start": 25.047,
+"end": 25.207
+},
+{
+"text": "two",
+"type": "word",
+"start": 25.287,
+"end": 25.447
+},
+{
+"text": "keep",
+"type": "word",
+"start": 25.527,
+"end": 25.687
+},
+{
+"text": "the",
+"type": "word",
+"start": 25.727,
+"end": 25.767
+},
+{
+"text": "defense",
+"type": "word",
+"start": 25.967,
+"end": 26.167
+},
+{
+"text": "occupied",
+"type": "word",
+"start": 26.247,
+"end": 26.647
+},
+{
+"text": "on",
+"type": "word",
+"start": 26.727,
+"end": 26.807
+},
+{
+"text": "the",
+"type": "word",
+"start": 26.887,
+"end": 26.967
+},
+{
+"text": "opposite",
+"type": "word",
+"start": 27.047,
+"end": 27.447
+},
+{
+"text": "side.",
+"type": "word",
+"start": 27.527,
+"end": 28.207
+},
+{
+"text": "Once",
+"type": "word",
+"start": 28.247,
+"end": 28.407
+},
+{
+"text": "the",
+"type": "word",
+"start": 28.447,
+"end": 28.487
+},
+{
+"text": "ball",
+"type": "word",
+"start": 28.567,
+"end": 28.727
+},
+{
+"text": "enters",
+"type": "word",
+"start": 28.807,
+"end": 29.047
+},
+{
+"text": "the",
+"type": "word",
+"start": 29.127,
+"end": 29.207
+},
+{
+"text": "post,",
+"type": "word",
+"start": 29.487,
+"end": 29.82
+},
+{
+"text": "the",
+"type": "word",
+"start": 29.874,
+"end": 29.927
+},
+{
+"text": "movement",
+"type": "word",
+"start": 30.127,
+"end": 30.327
+},
+{
+"text": "begins.",
+"type": "word",
+"start": 30.447,
+"end": 31.18
+},
+{
+"text": "But",
+"type": "word",
+"start": 31.234,
+"end": 31.287
+},
+{
+"text": "here's",
+"type": "word",
+"start": 31.367,
+"end": 31.607
+},
+{
+"text": "what",
+"type": "word",
+"start": 31.687,
+"end": 31.767
+},
+{
+"text": "made",
+"type": "word",
+"start": 31.847,
+"end": 31.927
+},
+{
+"text": "it",
+"type": "word",
+"start": 32.047,
+"end": 32.167
+},
+{
+"text": "so",
+"type": "word",
+"start": 32.247,
+"end": 32.487
+},
+{
+"text": "difficult",
+"type": "word",
+"start": 32.567,
+"end": 32.967
+},
+{
+"text": "to",
+"type": "word",
+"start": 33.047,
+"end": 33.127
+},
+{
+"text": "defend.",
+"type": "word",
+"start": 33.207,
+"end": 33.967
+},
+{
+"text": "Stay",
+"type": "word",
+"start": 34.007,
+"end": 34.247
+},
+{
+"text": "home,",
+"type": "word",
+"start": 34.327,
+"end": 34.78
+},
+{
+"text": "and",
+"type": "word",
+"start": 34.834,
+"end": 34.887
+},
+{
+"text": "Jordan",
+"type": "word",
+"start": 34.967,
+"end": 35.207
+},
+{
+"text": "can",
+"type": "word",
+"start": 35.287,
+"end": 35.367
+},
+{
+"text": "attack",
+"type": "word",
+"start": 35.447,
+"end": 35.847
+},
+{
+"text": "one-on-one.",
+"type": "word",
+"start": 35.927,
+"end": 36.847
+},
+{
+"text": "Send",
+"type": "word",
+"start": 36.887,
+"end": 37.047
+},
+{
+"text": "help,",
+"type": "word",
+"start": 37.127,
+"end": 37.634
+},
+{
+"text": "and",
+"type": "word",
+"start": 37.66,
+"end": 37.687
+},
+{
+"text": "he",
+"type": "word",
+"start": 37.727,
+"end": 37.767
+},
+{
+"text": "can",
+"type": "word",
+"start": 37.847,
+"end": 38.007
+},
+{
+"text": "find",
+"type": "word",
+"start": 38.127,
+"end": 38.247
+},
+{
+"text": "the",
+"type": "word",
+"start": 38.287,
+"end": 38.327
+},
+{
+"text": "open",
+"type": "word",
+"start": 38.407,
+"end": 38.647
+},
+{
+"text": "man.",
+"type": "word",
+"start": 38.967,
+"end": 39.327
+},
+{
+"text": "Overplay",
+"type": "word",
+"start": 39.367,
+"end": 39.767
+},
+{
+"text": "the",
+"type": "word",
+"start": 39.847,
+"end": 39.927
+},
+{
+"text": "cutter,",
+"type": "word",
+"start": 39.967,
+"end": 40.514
+},
+{
+"text": "and",
+"type": "word",
+"start": 40.54,
+"end": 40.567
+},
+{
+"text": "a",
+"type": "word",
+"start": 40.727,
+"end": 40.834
+},
+{
+"text": "backdoor",
+"type": "word",
+"start": 40.94,
+"end": 41.207
+},
+{
+"text": "cut",
+"type": "word",
+"start": 41.287,
+"end": 41.447
+},
+{
+"text": "can",
+"type": "word",
+"start": 41.527,
+"end": 41.687
+},
+{
+"text": "open",
+"type": "word",
+"start": 41.767,
+"end": 42.007
+},
+{
+"text": "up",
+"type": "word",
+"start": 42.087,
+"end": 42.167
+},
+{
+"text": "the",
+"type": "word",
+"start": 42.207,
+"end": 42.247
+},
+{
+"text": "lane.",
+"type": "word",
+"start": 42.567,
+"end": 42.927
+},
+{
+"text": "Same",
+"type": "word",
+"start": 42.967,
+"end": 43.207
+},
+{
+"text": "formation.",
+"type": "word",
+"start": 43.647,
+"end": 44.194
+},
+{
+"text": "Different",
+"type": "word",
+"start": 44.3,
+"end": 44.407
+},
+{
+"text": "answers.",
+"type": "word",
+"start": 44.487,
+"end": 45.26
+},
+{
+"text": "It",
+"type": "word",
+"start": 45.314,
+"end": 45.367
+},
+{
+"text": "wasn't",
+"type": "word",
+"start": 45.447,
+"end": 45.607
+},
+{
+"text": "about",
+"type": "word",
+"start": 45.687,
+"end": 45.927
+},
+{
+"text": "memorizing",
+"type": "word",
+"start": 46.007,
+"end": 46.567
+},
+{
+"text": "a",
+"type": "word",
+"start": 46.727,
+"end": 46.94
+},
+{
+"text": "play.",
+"type": "word",
+"start": 47.154,
+"end": 47.394
+},
+{
+"text": "It",
+"type": "word",
+"start": 47.42,
+"end": 47.447
+},
+{
+"text": "was",
+"type": "word",
+"start": 47.487,
+"end": 47.527
+},
+{
+"text": "about",
+"type": "word",
+"start": 47.687,
+"end": 48.007
+},
+{
+"text": "reading",
+"type": "word",
+"start": 48.087,
+"end": 48.407
+},
+{
+"text": "the",
+"type": "word",
+"start": 48.487,
+"end": 48.567
+},
+{
+"text": "game.",
+"type": "word",
+"start": 48.927,
+"end": 49.327
+},
+{
+"text": "Now",
+"type": "word",
+"start": 49.367,
+"end": 49.527
+},
+{
+"text": "watch",
+"type": "word",
+"start": 49.647,
+"end": 49.767
+},
+{
+"text": "the",
+"type": "word",
+"start": 49.847,
+"end": 49.927
+},
+{
+"text": "Bulls",
+"type": "word",
+"start": 49.967,
+"end": 50.327
+},
+{
+"text": "bring",
+"type": "word",
+"start": 50.407,
+"end": 50.487
+},
+{
+"text": "it",
+"type": "word",
+"start": 50.567,
+"end": 50.647
+},
+{
+"text": "to",
+"type": "word",
+"start": 50.727,
+"end": 50.807
+},
+{
+"text": "life.",
+"type": "word",
+"start": 51.127,
+"end": 51.487
+},
+{
+"text": "Jordan",
+"type": "word",
+"start": 51.527,
+"end": 51.927
+},
+{
+"text": "brought",
+"type": "word",
+"start": 51.967,
+"end": 52.167
+},
+{
+"text": "the",
+"type": "word",
+"start": 52.207,
+"end": 52.247
+},
+{
+"text": "greatness.",
+"type": "word",
+"start": 52.327,
+"end": 53.087
+},
+{
+"text": "The",
+"type": "word",
+"start": 53.127,
+"end": 53.207
+},
+{
+"text": "triangle",
+"type": "word",
+"start": 53.287,
+"end": 53.927
+},
+{
+"text": "brought",
+"type": "word",
+"start": 53.967,
+"end": 54.087
+},
+{
+"text": "it",
+"type": "word",
+"start": 54.167,
+"end": 54.327
+},
+{
+"text": "all",
+"type": "word",
+"start": 54.407,
+"end": 54.567
+},
+{
+"text": "together.",
+"type": "word",
+"start": 54.647,
+"end": 55.407
+},
+{
+"text": "Six",
+"type": "word",
+"start": 55.447,
+"end": 55.687
+},
+{
+"text": "championships.",
+"type": "word",
+"start": 55.767,
+"end": 56.807
+},
+{
+"text": "One",
+"type": "word",
+"start": 56.887,
+"end": 57.207
+},
+{
+"text": "legendary",
+"type": "word",
+"start": 57.407,
+"end": 57.767
+},
+{
+"text": "offense.",
+"type": "word",
+"start": 57.887,
+"end": 58.487
+}
+]
+}

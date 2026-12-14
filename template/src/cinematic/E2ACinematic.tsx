@@ -37,7 +37,11 @@ export type Seg =
   | Still | Panels | Poster | Legacy
   | {type: 'video'; from: number; to: number; src: string; srcW: number; srcH: number; srcT: number; rate?: number; freeze?: boolean;
      /** vertical reframe: source centre x / y and zoom (1 = full source height) keyed in edit seconds */ cx?: K[] | number; cy?: K[] | number; zoom?: K[] | number;
-     /** editorial frame: the whole 16:9 picture inside a navy frame (keeps every broadcast mark visible) */ frame?: {y: number; kicker?: string; label?: string; zoom?: number; cx?: number; source?: string; minimal?: boolean}; enter?: Enter;
+     /** editorial frame: the whole 16:9 picture inside a navy frame (keeps every broadcast mark visible) */ frame?: {y: number; kicker?: string; label?: string; zoom?: number; cx?: number; source?: string; minimal?: boolean;
+       /** 2026-12-14 EP04 VERTICAL BROADCAST COMPOSITION (opt-in): keyed zoom / source centre x / top y (edit seconds) so the picture
+        *  can be larger than the full-width band and follow the action; bg 'blur' = the same footage, blurred + darkened, fills
+        *  the 9:16 frame behind the picture (no empty black bands) */
+       zoomK?: K[]; cxK?: K[]; yK?: K[]; bg?: 'blur'}; enter?: Enter;
      grade?: number; tag?: string}
   | {type: 'plate'; from: number; to: number; src: string; srcFrom: number; grade?: number; tag?: string;
      /** V2 (opt-in): hold the first frame (editorial freeze); zoom / centre (px of the 1080x1920 plate) keyed in edit seconds */
@@ -59,7 +63,10 @@ export type Mark =
   | {type: 'ring'; from: number; to: number; seg: number; x: number; y: number; r?: number; color?: string; label?: string; labelDy?: number; labelDx?: number; thin?: boolean}
   | {type: 'bar'; from: number; to: number; seg: number; x1: number; y1: number; x2: number; y2: number; color?: string; label?: string}
   | {type: 'window'; from: number; to: number; seg: number; x: number; y: number; r?: number; label?: string; labelDy?: number}
-  | {type: 'spot'; from: number; to: number; seg: number; x: K[]; y: K[]; r?: number; dark?: number};
+  | {type: 'spot'; from: number; to: number; seg: number; x: K[]; y: K[]; r?: number; dark?: number}
+  /** 2026-12-14 EP04 REAL FOOTAGE FORMATION TRACKING (opt-in): a polygon whose vertices are SOURCE px keyed in edit seconds
+   *  (keys = [[t, [[x,y],...]], ...], linear), drawn edge by edge (draw s), nodes on the vertices, very light fill; labels per vertex */
+  | {type: 'poly'; from: number; to: number; seg: number; keys: [number, [number, number][]][]; color?: string; draw?: number; fill?: number; labels?: string[]; width?: number};
 export type Iris = {from: number; peak: number; to: number; logo: string};
 export type Cinematic = {fps: number; duration: number; segs: Seg[]; subs?: Sub[]; emph?: Emph[]; titles?: Title[]; chips?: Chip[]; marks?: Mark[]; iris?: Iris[];
   previewTag?: string; subY?: number; theme?: Partial<Theme>; trails?: Trail[]; previewAll?: boolean; subSize?: number;
@@ -70,8 +77,10 @@ export type Cinematic = {fps: number; duration: number; segs: Seg[]; subs?: Sub[
 type Map = {s: number; left: number; top: number; framed: boolean};
 const segMap = (sg: Extract<Seg, {type: 'video'}>, t: number, W: number, H: number): Map => {
   if (sg.frame) {
-    const s = (W / sg.srcW) * (sg.frame.zoom ?? 1);
-    return {s, left: W / 2 - (sg.frame.cx ?? sg.srcW / 2) * s, top: sg.frame.y, framed: true};
+    const s = (W / sg.srcW) * kv(sg.frame.zoomK, t, sg.frame.zoom ?? 1);
+    const half = W / 2 / s;
+    const cx = sg.frame.cxK ? Math.max(half, Math.min(sg.srcW - half, kv(sg.frame.cxK, t, sg.srcW / 2))) : sg.frame.cx ?? sg.srcW / 2;
+    return {s, left: W / 2 - cx * s, top: kv(sg.frame.yK, t, sg.frame.y), framed: true};
   }
   const z = kv(sg.zoom, t, 1);
   const s = (H / sg.srcH) * z;
@@ -101,6 +110,13 @@ const VideoSeg: React.FC<{sg: Extract<Seg, {type: 'video'}>; fps: number}> = ({s
   return (
     <AbsoluteFill style={{overflow: 'hidden', background: sg.frame && sg.frame.minimal ? '#070608' : PAL.navy}}>
       {sg.frame && !sg.frame.minimal ? <Backdrop t={t} /> : null}
+      {sg.frame && sg.frame.bg === 'blur' ? (() => {
+        const bs = H / sg.srcH;
+        const bgv = <OffthreadVideo muted src={staticFile(sg.src)} startFrom={Math.round(sg.srcT * fps)} playbackRate={sg.rate ?? 1}
+          style={{position: 'absolute', left: W / 2 - ((W / 2 - m.left) / m.s) * bs, top: 0, width: sg.srcW * bs, height: H,
+            filter: 'blur(38px) brightness(0.34) saturate(0.7)', transform: 'scale(1.08)'}} />;
+        return sg.freeze ? <Freeze frame={0}>{bgv}</Freeze> : bgv;
+      })() : null}
       {sg.freeze ? <Freeze frame={0}>{vid}</Freeze> : vid}
       {sg.frame && sg.frame.minimal ? (
         <>
@@ -385,6 +401,40 @@ const MarksL: React.FC<{marks: Mark[]; segs: Seg[]; t: number; W: number; H: num
         const P = (x: number, y: number) => [mp.left + x * mp.s, mp.top + y * mp.s];
         const o = ramp(t, m.from, m.to, 0.18, 0.18);
         const k = interpolate(t, [m.from, m.from + 0.35], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.back(1.6))});
+        if (m.type === 'poly') {
+          const ks = m.keys;
+          let V = ks[0][1];
+          if (t >= ks[ks.length - 1][0]) V = ks[ks.length - 1][1];
+          else for (let q = 0; q < ks.length - 1; q++) if (t >= ks[q][0] && t < ks[q + 1][0]) {
+            const u = (t - ks[q][0]) / (ks[q + 1][0] - ks[q][0]);
+            V = ks[q][1].map((p, j) => [p[0] + (ks[q + 1][1][j][0] - p[0]) * u, p[1] + (ks[q + 1][1][j][1] - p[1]) * u] as [number, number]);
+          }
+          const S = V.map(([x, y]) => P(x, y));
+          const n = S.length, dr = m.draw ?? 0.9, col = m.color ?? PAL.white;
+          const els: React.ReactNode[] = [];
+          for (let e = 0; e < n; e++) {
+            const u = interpolate(t, [m.from + (dr / n) * e, m.from + (dr / n) * (e + 1)], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
+            if (u <= 0) continue;
+            const [x1, y1] = S[e], [x2, y2] = S[(e + 1) % n];
+            els.push(<line key={`e${e}`} x1={x1} y1={y1} x2={x1 + (x2 - x1) * u} y2={y1 + (y2 - y1) * u} stroke={col} strokeWidth={m.width ?? 4} strokeLinecap="round" />);
+          }
+          const fu = interpolate(t, [m.from + dr, m.from + dr + 0.35], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+          return (
+            <g key={i} opacity={o}>
+              {fu > 0 ? <polygon points={S.map((p) => p.join(',')).join(' ')} fill={col} fillOpacity={(m.fill ?? 0.1) * fu} /> : null}
+              {els}
+              {S.map(([x, y], j) => {
+                const u = interpolate(t, [m.from + (dr / n) * j, m.from + (dr / n) * j + 0.25], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+                return u > 0 ? (
+                  <g key={`n${j}`} opacity={u}>
+                    <ellipse cx={x} cy={y} rx={22} ry={9} fill="none" stroke={col} strokeWidth={3} />
+                    {m.labels && m.labels[j] ? <text x={x} y={y + 44} textAnchor="middle" fontFamily={BODY} fontWeight={700} fontSize={24} letterSpacing={3} fill={PAL.white} style={{paintOrder: 'stroke'}} stroke="rgba(0,0,0,0.5)" strokeWidth={4}>{m.labels[j]}</text> : null}
+                  </g>
+                ) : null;
+              })}
+            </g>
+          );
+        }
         if (m.type === 'spot') {
           const [x, y] = P(kv(m.x, t, 0), kv(m.y, t, 0));
           const r = (m.r ?? 170) * mp.s;

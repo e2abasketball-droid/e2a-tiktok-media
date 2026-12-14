@@ -46,7 +46,15 @@ export const KITS_SAS: Record<'O' | 'X', Kit & {full?: string; numOutline?: stri
   O: {jersey: '#F2F2F0', trim: '#1A1A1C', number: '#151517', numOutline: '#9EA3A8', shorts: '#F2F2F0', shoe: '#1A1A1C', sole: '#F2F2F2', sock: '#F4F4F4', full: '1'},
   X: {jersey: '#1F68B5', trim: '#F2F2F0', number: '#F2F2F0', shorts: '#1F68B5', shoe: '#F2F2F0', sole: '#1A1A1A', sock: '#F4F4F4', full: '1'},
 };
-export const kitOf = (play: {kitSet?: string} | undefined, team: 'O' | 'X'): Kit => (play?.kitSet === 'sas' ? KITS_SAS : play?.kitSet === 'fbcv' ? KITS_FBCV : play?.kitSet === 'iqfull' ? KITS_IQF : play?.kitSet === 'iq' ? KITS_IQ : KITS)[team];
+/** 2026-12-14 (E2A Originals EP04 Triangle Offense, opt-in play.kitSet = 'chi'): concept kits for the didactic 1990s
+ *  reconstruction, no team marks: attack in a plain white home kit with red numbers and black trim (reads like the real
+ *  footage, where Chicago wears white at home), defence in a plain charcoal kit with silver numbers (no real team; red stays
+ *  free for the defensive-reaction graphics). Every part recoloured (full). Default kits unchanged. */
+export const KITS_CHI: Record<'O' | 'X', Kit & {full?: string; numOutline?: string}> = {
+  O: {jersey: '#F4F3F0', trim: '#111113', number: '#C8102E', numOutline: '#111113', shorts: '#F4F3F0', shoe: '#111113', sole: '#F2F2F2', sock: '#F4F4F4', full: '1'},
+  X: {jersey: '#2A2D33', trim: '#BFC0C2', number: '#D9DADC', shorts: '#2A2D33', shoe: '#F2F2F0', sole: '#1A1A1A', sock: '#2A2D33', full: '1'},
+};
+export const kitOf = (play: {kitSet?: string} | undefined, team: 'O' | 'X'): Kit => (play?.kitSet === 'chi' ? KITS_CHI : play?.kitSet === 'sas' ? KITS_SAS : play?.kitSet === 'fbcv' ? KITS_FBCV : play?.kitSet === 'iqfull' ? KITS_IQF : play?.kitSet === 'iq' ? KITS_IQ : KITS)[team];
 
 export const SKINS = ['#6B4630', '#C68E63', '#8D5A3B', '#E0B08A', '#4E3122', '#B57A52', '#9C6847', '#D9A27A', '#5C3B28', '#A87250'];
 
