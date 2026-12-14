@@ -10,6 +10,7 @@
 import React from 'react';
 import {AbsoluteFill, Freeze, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig, Easing} from 'remotion';
 import '../theme';
+import {ComposeSeg, Compose, BroadcastSeg, Broadcast, SplitSeg, Split} from './e2aEditorial';
 import {TYPO, Typo, SubsV4, SubV4, StillSeg, Still, PanelsSeg, Panels, PosterSeg, Poster, LegacySeg, Legacy, EnterWrap, Enter} from './e2aElite';
 
 const DISPLAY0 = 'Anton, Impact, sans-serif';
@@ -34,7 +35,7 @@ const ramp = (t: number, a: number, b: number, fi = 0.12, fo = 0.12) =>
   Math.min(interpolate(t, [a, a + fi], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}), interpolate(t, [b - fo, b], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
 
 export type Seg =
-  | Still | Panels | Poster | Legacy
+  | Still | Panels | Poster | Legacy | Compose | Broadcast | Split
   | {type: 'video'; from: number; to: number; src: string; srcW: number; srcH: number; srcT: number; rate?: number; freeze?: boolean;
      /** vertical reframe: source centre x / y and zoom (1 = full source height) keyed in edit seconds */ cx?: K[] | number; cy?: K[] | number; zoom?: K[] | number;
      /** editorial frame: the whole 16:9 picture inside a navy frame (keeps every broadcast mark visible) */ frame?: {y: number; kicker?: string; label?: string; zoom?: number; cx?: number; source?: string; minimal?: boolean}; enter?: Enter;
@@ -64,6 +65,8 @@ export type Iris = {from: number; peak: number; to: number; logo: string};
 export type Cinematic = {fps: number; duration: number; segs: Seg[]; subs?: Sub[]; emph?: Emph[]; titles?: Title[]; chips?: Chip[]; marks?: Mark[]; iris?: Iris[];
   previewTag?: string; subY?: number; theme?: Partial<Theme>; trails?: Trail[]; previewAll?: boolean; subSize?: number;
   /** V2 (opt-in): subtitle weight + gentle rise entrance; white flashes (freeze punch); cinematic letterbox bars */
+  /** V3 (EP03 V2, opt-in): subtitle top per edit window (layouts with their own subtitle zone, e.g. the Dual Sync seam) */
+  subYAt?: {from: number; to: number; y: number}[];
   subWeight?: number; subRise?: boolean; typo?: 'A' | 'B' | 'C'; subsV4?: SubV4[]; stamps?: {from: number; to: number; src: string; x: number; y: number; w: number}[]; flashes?: {t: number; dur?: number; o?: number}[]; bars?: {from: number; to: number; h?: number}[]};
 
 // ---------------------------------------------------------------- source -> screen mapping for a reframed video segment
@@ -459,7 +462,9 @@ export const E2ACinematic: React.FC<Cinematic> = (p) => {
             <EnterWrap enter={(sg as {enter?: Enter}).enter} t={t} from={sg.from}>
             {sg.type === 'video' ? <VideoSeg sg={sg} fps={fps} /> : sg.type === 'plate' ? <PlateSeg sg={sg} fps={fps} /> : sg.type === 'photo' ? <PhotoSeg sg={sg} fps={fps} />
               : sg.type === 'still' ? <StillSeg sg={sg} fps={fps} ty={TY ?? TYPO.B} /> : sg.type === 'panels' ? <PanelsSeg sg={sg} fps={fps} />
-              : sg.type === 'poster' ? <PosterSeg sg={sg} fps={fps} ty={TY ?? TYPO.B} accent={TH.accent} /> : sg.type === 'legacy' ? <LegacySeg sg={sg} fps={fps} ty={TY ?? TYPO.B} accent={TH.accent} /> : <HeroSeg sg={sg} fps={fps} />}
+              : sg.type === 'poster' ? <PosterSeg sg={sg} fps={fps} ty={TY ?? TYPO.B} accent={TH.accent} /> : sg.type === 'legacy' ? <LegacySeg sg={sg} fps={fps} ty={TY ?? TYPO.B} accent={TH.accent} />
+              : sg.type === 'compose' ? <ComposeSeg sg={sg} fps={fps} ty={TY ?? TYPO.B} /> : sg.type === 'broadcast' ? <BroadcastSeg sg={sg} fps={fps} ty={TY ?? TYPO.B} />
+              : sg.type === 'split' ? <SplitSeg sg={sg} fps={fps} ty={TY ?? TYPO.B} /> : <HeroSeg sg={sg} fps={fps} />}
             </EnterWrap>
           </Sequence>
         );
@@ -474,7 +479,7 @@ export const E2ACinematic: React.FC<Cinematic> = (p) => {
         const k = ramp(t, b.from, b.to, 0.2, 0.2) * (b.h ?? 150);
         return <React.Fragment key={i}><div style={{position: 'absolute', top: 0, left: 0, width: W, height: k, background: '#000'}} /><div style={{position: 'absolute', bottom: 0, left: 0, width: W, height: k, background: '#000'}} /></React.Fragment>;
       })}
-      {p.subsV4 ? <SubsV4 subs={p.subsV4} t={t} y={p.subY ?? 1400} ty={TY ?? TYPO.B} size={p.subSize} /> : <Subs subs={p.subs ?? []} t={t} y={p.subY ?? 1420} size={p.subSize} weight={p.subWeight} rise={p.subRise} />}
+      {p.subsV4 ? <SubsV4 subs={p.subsV4} t={t} y={(p.subYAt ?? []).find((z) => t >= z.from && t < z.to)?.y ?? p.subY ?? 1400} ty={TY ?? TYPO.B} size={p.subSize} /> : <Subs subs={p.subs ?? []} t={t} y={p.subY ?? 1420} size={p.subSize} weight={p.subWeight} rise={p.subRise} />}
       {(p.stamps ?? []).map((st, i) => (t >= st.from && t < st.to ? <Img key={i} src={staticFile(st.src)} style={{position: 'absolute', left: st.x, top: st.y, width: st.w, opacity: ramp(t, st.from, st.to, 0.3, 0.2)}} /> : null))}
       <IrisL iris={p.iris ?? []} t={t} W={W} />
       {(p.flashes ?? []).map((fl, i) => {

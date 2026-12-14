@@ -1,0 +1,629 @@
+{
+ "id": "e2a-originals-ep03-hammer-action-v2",
+ "note": "V2: same voice placement, same music + edit; music-only breaths flattened to <= +1 dB so the music lifts only at the Spurs reveal, the switch to the real game, the made shot and the final resolution (owner V2 brief sec. 29).",
+ "duration": 64.0,
+ "music": {
+  "src": "public/hammer/music_edit.wav",
+  "edit_offset": 0.0,
+  "source_offset_vs_owner_wav": 1.2,
+  "refGainDb": -10.0,
+  "fadeOut": 1.8,
+  "sha256_owner_wav": "9f509418acfaf554829b4c9447d29dd872584318dab38280f09f36eb90feea8b"
+ },
+ "voice": {
+  "raw": "public/hammer/nathaniel-hammer-raw.mp3",
+  "take": "ElevenLabs flow YxSwZVEkANT5WU1PnSGj, TTS node BlcaqYI9lt6OZeEf7QEV, generation aG0bURf45Fdw3DbhchHd (47.65 s, 430 cr). NEVER regenerate.",
+  "stt": "Scribe v1 real STT on the take (generation 5VKek3OLr1wqJSSyBmSG, 262 cr): 129 words, text = script, no tag spoken",
+  "chunks_note": "[take_start, take_end, offset]: edges in measured pauses; each chunk moved whole, nothing stretched or cut inside a phrase",
+  "chunks": [
+   [
+    0,
+    7.15,
+    0.3
+   ],
+   [
+    7.15,
+    13.0,
+    1.7
+   ],
+   [
+    13.0,
+    15.9,
+    2.6
+   ],
+   [
+    15.9,
+    18.4,
+    3.4
+   ],
+   [
+    18.4,
+    20.65,
+    3.6
+   ],
+   [
+    20.65,
+    24.48,
+    4.0
+   ],
+   [
+    24.48,
+    28.92,
+    4.6
+   ],
+   [
+    28.92,
+    31.58,
+    5.0
+   ],
+   [
+    31.58,
+    34.6,
+    8.15
+   ],
+   [
+    34.6,
+    35.9,
+    10.4
+   ],
+   [
+    35.9,
+    39.54,
+    10.7
+   ],
+   [
+    39.54,
+    42.81,
+    11.0
+   ],
+   [
+    42.81,
+    45.03,
+    11.6
+   ],
+   [
+    45.03,
+    46.2,
+    12.2
+   ],
+   [
+    46.2,
+    47.647,
+    12.5
+   ]
+  ]
+ },
+ "automation": [
+  {
+   "t": 0.0,
+   "source_t": 1.2,
+   "gainDb": -9.0,
+   "interp": "cosine",
+   "event": "HOOK: \"While the entire defense was watching the ball\"",
+   "musical": "intro texture (music starts 0.04)",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "owner hook range -10..-8",
+   "scene": "HOOK"
+  },
+  {
+   "t": 2.9,
+   "source_t": 4.1,
+   "gainDb": -9.0,
+   "interp": "cosine",
+   "event": "pre-reveal",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "hold under the hook line",
+   "scene": "HOOK"
+  },
+  {
+   "t": 3.3,
+   "source_t": 4.5,
+   "gainDb": -6.0,
+   "interp": "cosine",
+   "event": "SPURS REVEAL: \"San Antonio Spurs\" + title",
+   "musical": "big section change edit 3.45 (novelty 0.93)",
+   "voicePriority": "medium",
+   "duckingEnabled": false,
+   "reason": "owner reveal range -7..-5: the first swell, voice keeps talking",
+   "scene": "SPURS REVEAL"
+  },
+  {
+   "t": 4.4,
+   "source_t": 5.6,
+   "gainDb": -7.0,
+   "interp": "cosine",
+   "event": "\"were already creating their next three-pointer\"",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "settle 1 dB so the payoff words stay clear",
+   "scene": "SPURS REVEAL"
+  },
+  {
+   "t": 7.15,
+   "source_t": 8.35,
+   "gainDb": -7.0,
+   "interp": "cosine",
+   "event": "end of the hook sentence",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "hold until the phrase ends",
+   "scene": "SPURS REVEAL"
+  },
+  {
+   "t": 7.8,
+   "source_t": 9.0,
+   "gainDb": -7.0,
+   "interp": "cosine",
+   "event": "music-only breath: 2014 champions photo",
+   "musical": "accents 6.1 / 6.5 tail",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": "V2 (owner 20:15Z 'no swell after every phrase'): breath flattened from -5.5 to -7.0 dB",
+   "scene": "HISTORY"
+  },
+  {
+   "t": 8.75,
+   "source_t": 9.95,
+   "gainDb": -9.0,
+   "interp": "cosine",
+   "event": "HISTORY: \"In 2014, Gregg Popovich's Spurs...\"",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "owner history range -10..-8, level reached 250 ms before \"In\"",
+   "scene": "HISTORY"
+  },
+  {
+   "t": 14.6,
+   "source_t": 15.8,
+   "gainDb": -9.0,
+   "interp": "cosine",
+   "event": "end \"collective basketball\"",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "hold",
+   "scene": "HISTORY"
+  },
+  {
+   "t": 15.2,
+   "source_t": 16.4,
+   "gainDb": -8.5,
+   "interp": "cosine",
+   "event": "breath before THE HAMMER ACTION",
+   "musical": "",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": "V2 (owner 20:15Z 'no swell after every phrase'): breath flattened from -7.5 to -8.5 dB",
+   "scene": "HISTORY"
+  },
+  {
+   "t": 15.7,
+   "source_t": 16.9,
+   "gainDb": -9.5,
+   "interp": "cosine",
+   "event": "\"and the hammer action was a perfect example\"",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "title line, voice first",
+   "scene": "TITLE + FORMATION"
+  },
+  {
+   "t": 18.4,
+   "source_t": 19.6,
+   "gainDb": -9.5,
+   "interp": "cosine",
+   "event": "end of the history block",
+   "musical": "section edit 18.45 (novelty 0.22)",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "hold",
+   "scene": "TITLE + FORMATION"
+  },
+  {
+   "t": 18.9,
+   "source_t": 20.1,
+   "gainDb": -11.5,
+   "interp": "cosine",
+   "event": "formation pins, music-only",
+   "musical": "",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": "V2 (owner 20:15Z 'no swell after every phrase'): breath flattened from -8.0 to -11.5 dB",
+   "scene": "TITLE + FORMATION"
+  },
+  {
+   "t": 19.36,
+   "source_t": 20.56,
+   "gainDb": -12.5,
+   "interp": "cosine",
+   "event": "TACTICAL: \"Watch Manu Ginobili attack the baseline\"",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "owner tactical range -14..-11",
+   "scene": "TITLE + FORMATION"
+  },
+  {
+   "t": 24.1,
+   "source_t": 25.3,
+   "gainDb": -12.5,
+   "interp": "cosine",
+   "event": "end \"toward the ball\"",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "hold",
+   "scene": "TACTICAL 3D"
+  },
+  {
+   "t": 24.4,
+   "source_t": 25.6,
+   "gainDb": -12.0,
+   "interp": "cosine",
+   "event": "rewind to the weak side",
+   "musical": "",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": "V2 (owner 20:15Z 'no swell after every phrase'): breath flattened from -11.0 to -12.0 dB",
+   "scene": "TACTICAL 3D"
+  },
+  {
+   "t": 24.66,
+   "source_t": 25.86,
+   "gainDb": -11.5,
+   "interp": "cosine",
+   "event": "WEAK SIDE: \"But the most important action...\"",
+   "musical": "section edit 26.7 (novelty 0.24)",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "owner weak-side range -13..-10",
+   "scene": "WEAK SIDE 3D"
+  },
+  {
+   "t": 28.3,
+   "source_t": 29.5,
+   "gainDb": -11.5,
+   "interp": "cosine",
+   "event": "end \"other side of the court\"",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "hold",
+   "scene": "WEAK SIDE 3D"
+  },
+  {
+   "t": 28.75,
+   "source_t": 29.95,
+   "gainDb": -11.0,
+   "interp": "cosine",
+   "event": "breath before the screen",
+   "musical": "",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": "V2 (owner 20:15Z 'no swell after every phrase'): breath flattened from -10.0 to -11.0 dB",
+   "scene": "WEAK SIDE 3D"
+  },
+  {
+   "t": 29.1,
+   "source_t": 30.3,
+   "gainDb": -11.5,
+   "interp": "cosine",
+   "event": "\"Tim Duncan sets a back screen\" (screen on the 30.7 section)",
+   "musical": "big section change edit 30.7 (novelty 0.77)",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "the section lands under \"screen\": held at -11.5, no swell under speech",
+   "scene": "WEAK SIDE 3D"
+  },
+  {
+   "t": 33.4,
+   "source_t": 34.6,
+   "gainDb": -11.5,
+   "interp": "cosine",
+   "event": "end \"opposite corner\"",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "hold",
+   "scene": "WEAK SIDE 3D"
+  },
+  {
+   "t": 33.7,
+   "source_t": 34.9,
+   "gainDb": -11.5,
+   "interp": "cosine",
+   "event": "breath",
+   "musical": "",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": "V2 (owner 20:15Z 'no swell after every phrase'): breath flattened from -10.5 to -11.5 dB",
+   "scene": "WEAK SIDE 3D"
+  },
+  {
+   "t": 33.95,
+   "source_t": 35.15,
+   "gainDb": -12.5,
+   "interp": "cosine",
+   "event": "\"Ginobili delivers the pass along the baseline\"",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "tactical range",
+   "scene": "PASS + SHOT 3D"
+  },
+  {
+   "t": 36.45,
+   "source_t": 37.65,
+   "gainDb": -12.5,
+   "interp": "cosine",
+   "event": "end of the 3D explanation",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "hold",
+   "scene": "PASS + SHOT 3D"
+  },
+  {
+   "t": 37.4,
+   "source_t": 38.6,
+   "gainDb": -5.0,
+   "interp": "cosine",
+   "event": "THEORY -> REALITY: 3D release -> real broadcast",
+   "musical": "sparse texture (src ~31.5-44)",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": "owner real-game transition -6..-4: second swell, 0.95 s ramp",
+   "scene": "PASS + SHOT 3D"
+  },
+  {
+   "t": 39.6,
+   "source_t": 40.8,
+   "gainDb": -5.0,
+   "interp": "cosine",
+   "event": "real possession: trap, the pass",
+   "musical": "",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": "hold the swell over the real pass",
+   "scene": "REAL GAME"
+  },
+  {
+   "t": 39.82,
+   "source_t": 41.02,
+   "gainDb": -9.0,
+   "interp": "cosine",
+   "event": "\"One catch, one shot, three points\"",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "voice first over the real make",
+   "scene": "REAL GAME"
+  },
+  {
+   "t": 42.55,
+   "source_t": 43.75,
+   "gainDb": -9.0,
+   "interp": "cosine",
+   "event": "the ball goes in (src ~19.7 = edit ~42.5)",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "hold until \"points\" ends",
+   "scene": "REAL GAME"
+  },
+  {
+   "t": 43.2,
+   "source_t": 44.4,
+   "gainDb": -3.5,
+   "interp": "cosine",
+   "event": "MADE SHOT: music only",
+   "musical": "section edit 43.2 (novelty 0.25)",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": "owner made-shot range -4..-2 (no voice)",
+   "scene": "REAL GAME"
+  },
+  {
+   "t": 44.6,
+   "source_t": 45.8,
+   "gainDb": -3.5,
+   "interp": "cosine",
+   "event": "freeze",
+   "musical": "",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": "hold",
+   "scene": "SECOND HOOK"
+  },
+  {
+   "t": 45.05,
+   "source_t": 46.25,
+   "gainDb": -12.0,
+   "interp": "cosine",
+   "event": "SECOND HOOK: \"But watch it again.\" (letterbox, mono)",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "deliberate dip: quieter, reflective",
+   "scene": "SECOND HOOK"
+  },
+  {
+   "t": 46.3,
+   "source_t": 47.5,
+   "gainDb": -11.0,
+   "interp": "cosine",
+   "event": "after \"again\"",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "hold",
+   "scene": "SECOND HOOK"
+  },
+  {
+   "t": 46.65,
+   "source_t": 47.85,
+   "gainDb": -10.5,
+   "interp": "cosine",
+   "event": "DUNCAN REPLAY: \"The real genius isn't the pass...\"",
+   "musical": "section edit 47.95",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "owner Duncan-replay range -12..-9",
+   "scene": "DUNCAN REPLAY"
+  },
+  {
+   "t": 53.7,
+   "source_t": 54.9,
+   "gainDb": -10.5,
+   "interp": "cosine",
+   "event": "end \"never touches the ball\"",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "hold",
+   "scene": "DUNCAN REPLAY"
+  },
+  {
+   "t": 54.2,
+   "source_t": 55.4,
+   "gainDb": -9.8,
+   "interp": "cosine",
+   "event": "breath",
+   "musical": "",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": "V2 (owner 20:15Z 'no swell after every phrase'): breath flattened from -9.0 to -9.8 dB",
+   "scene": "CLOSE"
+  },
+  {
+   "t": 54.45,
+   "source_t": 55.65,
+   "gainDb": -10.5,
+   "interp": "cosine",
+   "event": "FINAL NARRATION: \"That's what made the Spurs so special\"",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "owner final narration -12..-9",
+   "scene": "CLOSE"
+  },
+  {
+   "t": 56.5,
+   "source_t": 57.7,
+   "gainDb": -10.5,
+   "interp": "cosine",
+   "event": "end",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "hold",
+   "scene": "CLOSE"
+  },
+  {
+   "t": 57.0,
+   "source_t": 58.2,
+   "gainDb": -9.8,
+   "interp": "cosine",
+   "event": "breath",
+   "musical": "",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": "V2 (owner 20:15Z 'no swell after every phrase'): breath flattened from -9.5 to -9.8 dB",
+   "scene": "CLOSE"
+  },
+  {
+   "t": 57.35,
+   "source_t": 58.55,
+   "gainDb": -10.0,
+   "interp": "cosine",
+   "event": "\"Five players. Thinking as one.\"",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "payoff line, voice first",
+   "scene": "CLOSE"
+  },
+  {
+   "t": 60.0,
+   "source_t": 61.2,
+   "gainDb": -10.0,
+   "interp": "cosine",
+   "event": "end of the narration",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "hold to the last syllable",
+   "scene": "RESOLUTION + CTA"
+  },
+  {
+   "t": 61.2,
+   "source_t": 62.4,
+   "gainDb": -4.0,
+   "interp": "cosine",
+   "event": "FINAL RESOLUTION: FIVE PLAYERS / CTA / logo",
+   "musical": "section edit 61.2",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": "owner resolution -5..-3: last swell, 1.2 s ramp",
+   "scene": "RESOLUTION + CTA"
+  },
+  {
+   "t": 64.0,
+   "source_t": 65.2,
+   "gainDb": -4.0,
+   "interp": "cosine",
+   "event": "end (music fade 1.8 s)",
+   "musical": "track continues; fade",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": "natural fade out, no cut",
+   "scene": "RESOLUTION + CTA"
+  }
+ ],
+ "duck": {
+  "depthDb": 2.0,
+  "attackMs": 90,
+  "releaseMs": 700,
+  "lookaheadMs": 150,
+  "thresholdDb": -42,
+  "maxTotalCutDb": 24
+ },
+ "eq": {
+  "midHz": 2600,
+  "midQ": 1.0,
+  "midCutDb": -4.0,
+  "lowMidHz": 900,
+  "lowMidCutDb": -1.5
+ },
+ "master": {
+  "lufs": -14.0,
+  "limiterDb": -1.6
+ },
+ "mixes": {
+  "A": {
+   "label": "VOICE PRIORITY",
+   "musicOffsetDb": -2.5,
+   "duckDepthDb": 2.5,
+   "gapLiftDb": 0.0
+  },
+  "B": {
+   "label": "PREMIUM DOCUMENTARY",
+   "musicOffsetDb": 0.0,
+   "duckDepthDb": 2.0,
+   "gapLiftDb": 0.0
+  },
+  "C": {
+   "label": "CONTROLLED CINEMATIC",
+   "musicOffsetDb": 1.0,
+   "duckDepthDb": 2.0,
+   "gapLiftDb": 1.0
+  }
+ }
+}

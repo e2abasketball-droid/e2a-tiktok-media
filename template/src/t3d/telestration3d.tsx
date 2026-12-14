@@ -39,7 +39,10 @@ export type TeleOv =
   /** 2026-11-21 (BLOB V2, brief VFX 02 + 08): ONE screen annotation = floor stencil under the screener's feet with a
    *  facing arrow toward the defender he screens, a circled screen number and a plated floor label ("O2 SCREENS X5").
    *  Nothing is drawn before `plantAt` (play time of the two-foot plant); the stencil pops and pulses once from there. */
-  | {type: 'screenTag'; player: string; vs: string; n: number; label: string; plantAt: number; yaw?: number; labelOffset?: V2; size?: number}
+  | {type: 'screenTag'; player: string; vs: string; n: number; label: string; plantAt: number; yaw?: number; labelOffset?: V2; size?: number
+      /** EP03 Hammer V2 (opt-in): minimal mark = one thin wall bar at the screen spot + a hairline leader to a short label placed AWAY
+       *  from the feet (labelOffset); no pad, no arrow, no number, no pulse */
+      ; minimal?: boolean}
   /** 2026-12-05 (2-1-2 rotations V2, E2A_ZoneFormationReveal): the defence's lines read as groups on the floor. Each group
    *  (two players = a soft stadium band between them, one player = a disc) follows the REAL player positions every frame
    *  (posAt, so it stretches and travels with the rotation) and carries a plated floor number (2 / 1 / 2) on the camera-left
@@ -377,6 +380,22 @@ export const Telestration3D: React.FC<{play: Play; pt: number; o: TeleOv & {age:
       const off = o.labelOffset ?? [0, 0];
       const lc: V2 = [me[0] + off[0], me[1] + off[1]];
       const nc: V2 = [me[0] - side[0] * 0.95, me[1] - side[1] * 0.95];
+      if (o.minimal) {
+        const wall = floorQuad(c, side, n, 0.95 * pop, 0.07, 0.016);
+        const dx = lc[0] - c[0], dy = lc[1] - c[1];
+        const dl = Math.hypot(dx, dy) || 1;
+        const ld: V2 = [dx / dl, dy / dl];
+        const lead0 = 0.25, lead1 = Math.max(lead0 + 0.05, dl - hs * 0.9);
+        const lk = eo(clamp((since - 0.15) / 0.35));
+        const lm: V2 = [c[0] + ld[0] * (lead0 + (lead1 - lead0) * lk / 2), c[1] + ld[1] * (lead0 + (lead1 - lead0) * lk / 2)];
+        return (
+          <group>
+            <mesh geometry={wall} material={flat(gold, 0.95 * a)} />
+            {lk > 0.01 && <mesh geometry={floorQuad(lm, ld, [-ld[1], ld[0]], Math.max(0.01, (lead1 - lead0) * lk), 0.025, 0.017)} material={flat('#FFFFFF', 0.75 * a)} />}
+            {o.label && lk > 0.6 && <mesh geometry={floorQuad(lc, right, up, Math.max(0.01, hs * lab.aspect), Math.max(0.01, hs), 0.02)} material={flat('#FFFFFF', 0.97 * a * (lk - 0.6) / 0.4, lab.tex)} />}
+          </group>
+        );
+      }
       return (
         <group>
           <mesh geometry={pad} material={add(gold, 0.38 * a, radial())} />

@@ -33,10 +33,11 @@ const WHITE = '#FFFFFF';
 export type TeleOvBP =
   | {type: 'arrow3d'; player: string; t0: number; t1: number; color?: string; width?: number; draw?: number; consume?: boolean; h?: number}
   | {type: 'lockRing'; player: string; color?: string; size?: number}
-  | {type: 'vision'; player: string; man: string; split?: number; color?: string; len?: number}
+  | {type: 'vision'; player: string; man: string; split?: number; color?: string; len?: number;
+     /** EP03 Hammer V2 (opt-in): broadcast-lite attention line: one thin floor line defender -> ball + a small arc, no wedges, no man line */ lite?: boolean}
   | {type: 'tether'; a: string; b: string; rest?: number; snap?: number}
   | {type: 'ghost'; player?: string; t?: number; at?: V2; color?: string; link?: boolean}
-  | {type: 'ballPath'; src: string; dst: string; color?: string; draw?: number}
+  | {type: 'ballPath'; src: string; dst: string; color?: string; draw?: number; /** EP03 V2 (opt-in): the path is drawn BEHIND the ball, tied to its real flight (no preview ahead of the release) */ follow?: boolean}
   | {type: 'motionTrail'; player: string; len?: number; color?: string; width?: number}
   /** 2026-11-26 (Zero Cut): OpenLane — translucent corridor that opens BEHIND a beaten defender toward a target (the
    *  rim by default). Anchored to the defender's REAL position every frame (live), so it only exists where the space
@@ -269,6 +270,21 @@ export const TelestrationBP: React.FC<{play: Play; pt: number; o: TeleOvBP & {ag
         return g;
       };
       const dB = Math.min(L, Math.hypot(b[0] - d[0], b[1] - d[1]));
+      if (o.lite) {
+        // thin dashed sight line towards the ball (starts outside the body), a small arc in front of the defender
+        const s0 = 0.45, s1 = Math.max(s0 + 0.1, dB * grow - 0.35);
+        const P0: V2 = [d[0] + Math.cos(toB) * s0, d[1] + Math.sin(toB) * s0];
+        const P1: V2 = [d[0] + Math.cos(toB) * s1, d[1] + Math.sin(toB) * s1];
+        const col = o.color ?? WHITE;
+        return (
+          <group>
+            <mesh geometry={ribbon([P0, P1], 0.045, 0.02, 0.16)} material={mat(col, 0.85 * a)} />
+            <mesh position={W3([d[0], d[1], 0.021])} rotation={[-Math.PI / 2, 0, 0]} material={mat(col, 0.7 * a * grow)}>
+              <ringGeometry args={[0.5, 0.56, 40, 1, toB - 0.5, 1.0]} />
+            </mesh>
+          </group>
+        );
+      }
       const dM = Math.min(L, Math.hypot(m[0] - d[0], m[1] - d[1]));
       const arcCol = conflict > 0.5 ? RED : GOLD;
       const pulse = conflict > 0.5 ? 0.75 + 0.25 * Math.sin(o.age * 9) : 1;
@@ -349,7 +365,6 @@ export const TelestrationBP: React.FC<{play: Play; pt: number; o: TeleOvBP & {ag
       if (!e || e.type !== 'pass') return null;
       const N = 26;
       const pts: V3[] = Array.from({length: N}, (_, k) => sample(play, e.t0 + ((e.t1 - e.t0) * (k + 0.5)) / N).ball.pos as V3);
-      const show = o.draw ? eo(o.age / o.draw) : 1;
       const col = o.color ?? '#FFE3A3';
       let lo = 0;
       pts.forEach((q, k) => {
@@ -359,12 +374,13 @@ export const TelestrationBP: React.FC<{play: Play; pt: number; o: TeleOvBP & {ag
       const bounce = e.style === 'bounce' ? ((e as {ballistic?: boolean}).ballistic ? pts[lo] : sample(play, e.t0 + ((e.t1 - e.t0) * 0.62)).ball.pos) : undefined;
       // dots already passed by the ball fade out (the path is consumed by the flight)
       const flown = clamp((pt - e.t0) / (e.t1 - e.t0));
+      const show = o.follow ? flown : o.draw ? eo(o.age / o.draw) : 1;
       return (
         <group>
           {pts.map((q, k) => {
             const u = (k + 0.5) / N;
             if (u > show) return null;
-            const op = u < flown ? 0.15 : 0.9;
+            const op = o.follow ? 0.9 : u < flown ? 0.15 : 0.9;
             return (
               <mesh key={k} position={W3(q)} material={mat(col, op * a, true)}>
                 <sphereGeometry args={[0.055, 10, 8]} />
