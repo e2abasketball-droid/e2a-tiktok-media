@@ -113,7 +113,8 @@ export const buildFloor = (logo?: HTMLImageElement, full = false, rules: CourtRu
   const L2 = 2 * FIBA.halfL;
   if (full) g.fillRect(0, 0, PX, toPx(0, L2)[1]);
   paint(-C.keyHalfW, B0, C.keyHalfW, C.ftY, paintCol);
-  if (full) paint(-C.keyHalfW, L2 - C.ftY, C.keyHalfW, L2, `rgba(${T.navyRgb},0.9)`);
+  // 2026-12-08 E2AL-005: the far key uses the play's courtLook paint when one is given (both keys alike); default as before
+  if (full) paint(-C.keyHalfW, L2 - C.ftY, C.keyHalfW, L2, look?.paint ?? `rgba(${T.navyRgb},0.9)`);
   // lines
   g.strokeStyle = 'rgba(250,248,240,0.96)';
   g.lineWidth = m2px(0.05);
@@ -175,6 +176,11 @@ export const buildFloor = (logo?: HTMLImageElement, full = false, rules: CourtRu
       M([[C.keyHalfW, y], [C.keyHalfW + 0.1, y]]);
     }
     arc(0, FIBA.halfL, C.centreR, 0, Math.PI);
+    // 2026-12-08 E2AL-005: FIBA throw-in lines (0.15 m outside each sideline, 8.325 m from the inside edge of each endline)
+    for (const y of [8.325, L2 - 8.325]) {
+      line([[-C.halfW - 0.15, y], [-C.halfW, y]]);
+      line([[C.halfW, y], [C.halfW + 0.15, y]]);
+    }
   }
   if (logo) {
     const [cx, cy] = toPx(0, full ? FIBA.halfL : C.halfY - 0.9);

@@ -1,0 +1,365 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -19.16,
+ "voice_in": {
+  "I": -25.1,
+  "LRA": 4.6,
+  "TP": -4.9
+ },
+ "voice_out": {
+  "I": -16.3,
+  "LRA": 4.2,
+  "TP": -1.9
+ },
+ "lines": [
+  {
+   "text": "How to attack a three-two zone. Not one set play, but how to read it, stretch it, and punish its rotations.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.08,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.01
+  },
+  {
+   "text": "Three defenders up high: one at the top, two on the wings. Two defenders low, protecting the paint and the baseline.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.32,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.23
+  },
+  {
+   "text": "The top three pressure the ball and guard the perimeter. The low two protect the rim, the post and both corners.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.16,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.0
+  },
+  {
+   "text": "Against a two-three, you attack the middle. Against a three-two, two defenders must guard the whole baseline.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.36,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.09
+  },
+  {
+   "text": "Every pass moves all five. Here is the rotation we use in every example.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.36,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.13
+  },
+  {
+   "text": "Ball to the wing: the wing defender closes out, the top defender sinks to the ball-side elbow, the weak-side wing drops to the free-throw line, the ball-side low defender takes the block, and the other low defender protects the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.04,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.17
+  },
+  {
+   "text": "Ball to the corner: the low defender closes out, the other low defender slides across to front the post, and the weak-side wing drops to the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.18,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.03
+  },
+  {
+   "text": "The goal: keep the ball outside, deny the post, and contest every shot.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.51,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.35
+  },
+  {
+   "text": "The deep corners. The short corners. The baseline. The gaps behind the three high defenders. And the space inside, when a low defender steps out.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.98,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.74
+  },
+  {
+   "text": "None of these spaces is automatically open. They open only when the defense has to rotate, and only for a moment.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.22,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.01
+  },
+  {
+   "text": "Here, four players stand on the perimeter, right in front of the defenders, and one stands still in the middle. Nobody makes the low two work.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.76,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.5
+  },
+  {
+   "text": "Two guards sit in the gaps at the top. One player fills the corner, one works the short corner, and one sits in the middle, behind the top line.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.03,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.17
+  },
+  {
+   "text": "Now the two low defenders must cover a corner, a short corner and the middle. Two defenders, three threats.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.97,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.29
+  },
+  {
+   "text": "The corner catch forces a decision. Three answers.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.89,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.67
+  },
+  {
+   "text": "One: the low defender closes out. The post is now alone with one defender. Shoot if the closeout is late, drive the baseline if it is too hard, or hit the inside player.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.96,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.29
+  },
+  {
+   "text": "Two: the wing defender rotates down instead. The low line stays home, so the wing is open for the extra pass, and the ball reverses.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.9,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.31
+  },
+  {
+   "text": "Three: nobody arrives in time. The corner is open, only for a moment. Catch ready and shoot.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.86,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.4
+  },
+  {
+   "text": "On every corner catch, the others move: the passer spaces, the post seals, the weak side fills behind the defense.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.66,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.45
+  },
+  {
+   "text": "The low defenders watch the ball, so the baseline is the space they cannot see.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.64,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.41
+  },
+  {
+   "text": "A weak-side baseline cut, timed with the pass, lands in the short corner. Now one low defender must choose: the short corner, or the post.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.27,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.8
+  },
+  {
+   "text": "The post seals his defender, shows a target, and catches between the two low defenders.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.21,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.1
+  },
+  {
+   "text": "Cut when the ball is moving and the defender's head turns. And keep one player on the baseline at a time, or the space disappears.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.2,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.91
+  },
+  {
+   "text": "Wing, corner and short corner, all on one side. Three threats, and only two defenders close enough to guard them.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.82,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.38
+  },
+  {
+   "text": "If the low defender takes the corner, the short corner is open. If the wing defender helps down, the wing is open.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.07,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.96
+  },
+  {
+   "text": "And when the defense adjusts well, the overload has still done its job: the weak side is empty. Reverse the ball.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.78,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.28
+  },
+  {
+   "text": "A flash behind the top three catches the ball between the lines. Catch, turn, and face the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.82,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.13
+  },
+  {
+   "text": "Now read the low defenders. If one steps up, hit the baseline behind him. If the weak side sinks, find the shooter. If nobody comes, attack the space.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.31,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.23
+  },
+  {
+   "text": "But watch the top defender. If he drops into the high post, the flash is gone, and the perimeter is open instead.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.2,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.08
+  },
+  {
+   "text": "Overload the strong side, let the zone shift, then move the ball fast. A reversal or a skip makes the weak-side wing close out a long way. Attack that closeout: shoot, drive, or move it again.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.55,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.59
+  },
+  {
+   "text": "But a skip pass is only good when the lane is clear and the receiver is ready. A late skip is a turnover.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.78,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.45
+  },
+  {
+   "text": "Passing only around the outside. Get the ball inside, or behind the zone.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.97,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.17
+  },
+  {
+   "text": "Empty corners. Fill them, so the low defenders must stretch.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.59,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.48
+  },
+  {
+   "text": "Standing still inside. Seal, flash, and duck in.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.23,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.12
+  },
+  {
+   "text": "Two players on the same baseline spot. One at a time.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.39,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.23
+  },
+  {
+   "text": "Forcing passes through closed lanes. Move the ball, and the lane opens.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.88,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.74
+  },
+  {
+   "text": "Moving without a threat. Every cut must make a defender decide.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.01,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.88
+  },
+  {
+   "text": "Ignoring the weak side. Look there after every shift.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.16,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.91
+  },
+  {
+   "text": "Taking the first contested shot. Make one more pass.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.16,
+   "gain_db": 0.49,
+   "level_out_rel_db": -1.53
+  },
+  {
+   "text": "Possession one. The corner catch pulls the low defender out, and the ball goes inside for the layup.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.99,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.1
+  },
+  {
+   "text": "Possession two. The overload shifts the zone, and the reversal finds the open shooter on the weak side.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.48,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.68
+  },
+  {
+   "text": "Possession three. A baseline cut and a high-post flash. The low defender steps up, and the cutter scores behind him.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.78,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.09
+  },
+  {
+   "text": "Stretch the low defenders. Occupy the corners and the baseline. Create more than one threat. Move behind the defense. Read every rotation, and attack the advantage it gives you.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.71,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.49
+  },
+  {
+   "text": "That is how you attack a three-two zone.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.82,
+   "gain_db": 0.16,
+   "level_out_rel_db": -1.49
+  }
+ ],
+ "mix": {
+  "I": -14.6,
+  "LRA": 4.7,
+  "TP": -1.5
+ }
+}

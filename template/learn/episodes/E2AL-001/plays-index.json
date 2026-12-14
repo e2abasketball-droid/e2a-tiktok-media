@@ -1,0 +1,280 @@
+{
+ "e2al-c1-shift": {
+  "title": "E2AL-001 ch1: the 2-3 zone shifts with every pass",
+  "duration": 13.068,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 1.0,
+   "p_wing_c": 1.736,
+   "p_corner": 3.4,
+   "p_corner_c": 4.198,
+   "p_back": 5.8,
+   "p_back_c": 6.598,
+   "p_top": 7.598,
+   "p_top_c": 8.334,
+   "p_lwing": 9.334,
+   "p_lwing_c": 10.07,
+   "p_lcorner": 11.07,
+   "p_lcorner_c": 11.868,
+   "end": 13.068
+  }
+ },
+ "e2al-c3-bad": {
+  "title": "E2AL-001 ch3: ineffective spacing (attackers in front of defenders, crowded paint)",
+  "duration": 7.26,
+  "marks": {
+   "start": 0.0,
+   "p1": 1.4,
+   "p1_c": 1.995,
+   "p2": 3.4,
+   "p2_c": 4.16,
+   "p3": 5.3,
+   "p3_c": 6.06,
+   "end": 7.26
+  }
+ },
+ "e2al-c3-good": {
+  "title": "E2AL-001 ch3: effective spacing (1-3-1 in the gaps) and re-spacing on the shift",
+  "duration": 6.0,
+  "marks": {
+   "start": 0.0,
+   "p1": 2.0,
+   "p1_c": 2.736,
+   "respace": 2.35,
+   "end": 6.0
+  }
+ },
+ "e2al-c4-r1": {
+  "title": "E2AL-001 ch4 read 1: high post catch, nobody steps up, shot",
+  "duration": 5.722,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.6,
+   "p_wing_c": 1.336,
+   "flash": 1.05,
+   "p_hp": 2.336,
+   "p_hp_c": 2.982,
+   "shot": 3.602,
+   "shot_in": 4.522,
+   "end": 5.722
+  },
+  "read": 1
+ },
+ "e2al-c4-r2": {
+  "title": "E2AL-001 ch4 read 2: middle defender steps up, five cuts behind him",
+  "duration": 7.215,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.6,
+   "p_wing_c": 1.336,
+   "flash": 1.05,
+   "p_hp": 2.336,
+   "p_hp_c": 2.982,
+   "stepup": 2.732,
+   "p_sc": 3.982,
+   "p_sc_c": 4.567,
+   "layup": 5.615,
+   "layup_in": 6.015,
+   "gather": 5.017,
+   "end": 7.215
+  },
+  "read": 2
+ },
+ "e2al-c4-r3": {
+  "title": "E2AL-001 ch4 read 3: top defenders collapse, kick out for the open three",
+  "duration": 7.448,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.6,
+   "p_wing_c": 1.336,
+   "flash": 1.05,
+   "p_hp": 2.336,
+   "p_hp_c": 2.982,
+   "collapse": 2.782,
+   "p_out": 3.982,
+   "p_out_c": 4.628,
+   "shot": 5.178,
+   "shot_in": 6.248,
+   "end": 7.448
+  },
+  "read": 3
+ },
+ "e2al-c5-bad": {
+  "title": "E2AL-001 ch5: ball movement without a threat",
+  "duration": 7.5,
+  "marks": {
+   "start": 0.0,
+   "p1": 0.8,
+   "p1_c": 1.624,
+   "p2": 3.0,
+   "p2_c": 3.824,
+   "p3": 5.0,
+   "p3_c": 5.824,
+   "end": 7.5
+  }
+ },
+ "e2al-c5-good": {
+  "title": "E2AL-001 ch5: ball movement with intent (catch ready, closeouts)",
+  "duration": 7.008,
+  "marks": {
+   "start": 0.0,
+   "p1": 0.6,
+   "p1_c": 1.336,
+   "p2": 2.336,
+   "p2_c": 3.072,
+   "p3": 4.072,
+   "p3_c": 4.808,
+   "end": 7.008
+  }
+ },
+ "e2al-c5-skip": {
+  "title": "E2AL-001 ch5: quick reversal + skip pass",
+  "duration": 9.481,
+  "marks": {
+   "start": 0.0,
+   "p_rev1": 0.6,
+   "p_rev1_c": 1.336,
+   "p_rev2": 2.336,
+   "p_rev2_c": 3.072,
+   "p_skip": 5.916,
+   "p_skip_c": 7.681,
+   "end": 9.481
+  }
+ },
+ "e2al-c5-overload": {
+  "title": "E2AL-001 ch5: strong-side overload (3 v 2)",
+  "duration": 8.217,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 4.113,
+   "p_wing_c": 4.849,
+   "overload": 4.849,
+   "p_sc": 5.849,
+   "p_sc_c": 6.617,
+   "end": 8.217
+  }
+ },
+ "e2al-c5-drive": {
+  "title": "E2AL-001 ch5: attack the closeout, drive the gap, next pass",
+  "duration": 5.3,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.6,
+   "p_wing_c": 1.336,
+   "fake": 1.386,
+   "drive": 1.786,
+   "two": 2.386,
+   "p_next": 3.111,
+   "p_next_c": 3.7,
+   "end": 5.3
+  }
+ },
+ "e2al-c6-a-shoot": {
+  "title": "E2AL-001 ch6 A: late closeout -> shoot",
+  "duration": 4.006,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.5,
+   "p_wing_c": 1.236,
+   "shot": 1.736,
+   "shot_in": 2.806,
+   "end": 4.006
+  },
+  "read": "shoot"
+ },
+ "e2al-c6-b-drive": {
+  "title": "E2AL-001 ch6 B: closeout out of control -> drive the gap",
+  "duration": 4.934,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.5,
+   "p_wing_c": 1.236,
+   "drive": 1.636,
+   "p_kick": 2.994,
+   "p_kick_c": 3.734,
+   "end": 4.934
+  },
+  "read": "drive"
+ },
+ "e2al-c6-c-highpost": {
+  "title": "E2AL-001 ch6 C: top defender stays high, high post open",
+  "duration": 4.51,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.5,
+   "p_wing_c": 1.236,
+   "p_hp": 2.236,
+   "p_hp_c": 2.91,
+   "end": 4.51
+  },
+  "read": "highpost"
+ },
+ "e2al-c6-d-short": {
+  "title": "E2AL-001 ch6 D: low defender jumps out to the wing, short corner open",
+  "duration": 4.637,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.5,
+   "p_wing_c": 1.236,
+   "p_sc": 2.236,
+   "p_sc_c": 3.037,
+   "end": 4.637
+  },
+  "read": "short"
+ },
+ "e2al-c6-e-reverse": {
+  "title": "E2AL-001 ch6 E: zone overplays the ball side -> reverse",
+  "duration": 6.308,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.5,
+   "p_wing_c": 1.236,
+   "p_rev1": 2.236,
+   "p_rev1_c": 2.972,
+   "p_rev2": 3.972,
+   "p_rev2_c": 4.708,
+   "end": 6.308
+  },
+  "read": "reverse"
+ },
+ "e2al-c6-f-skip": {
+  "title": "E2AL-001 ch6 F: weak side sinks into the paint -> skip pass",
+  "duration": 5.296,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.5,
+   "p_wing_c": 1.236,
+   "p_skip": 2.236,
+   "p_skip_c": 3.696,
+   "end": 5.296
+  },
+  "read": "skip"
+ },
+ "e2al-c7-full": {
+  "title": "E2AL-001 ch7: complete possession vs the 2-3 zone",
+  "duration": 10.981,
+  "marks": {
+   "start": 0.0,
+   "p_entry": 0.7,
+   "p_entry_c": 1.436,
+   "p_rev1": 2.436,
+   "p_rev1_c": 3.172,
+   "baseline": 2.336,
+   "p_rev2": 4.172,
+   "p_rev2_c": 4.908,
+   "fake": 4.958,
+   "drive": 5.308,
+   "two": 5.858,
+   "p_hp": 6.633,
+   "p_hp_c": 7.083,
+   "stepup": 6.633,
+   "p_sc": 7.683,
+   "p_sc_c": 8.271,
+   "late": 7.783,
+   "layup": 9.381,
+   "layup_in": 9.781,
+   "gather": 8.783,
+   "end": 10.981
+  }
+ }
+}

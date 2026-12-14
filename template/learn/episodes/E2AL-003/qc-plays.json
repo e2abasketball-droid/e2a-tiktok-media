@@ -1,0 +1,1560 @@
+{
+ "pass": 259,
+ "total": 259,
+ "checks": [
+  {
+   "play": "e2al3-c2-bad",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al3-c2-bad",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-c2-bad",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al3-c2-bad",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al3-c2-bad",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al3-c2-bad",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al3-c2-bad",
+   "check": "nothing after the shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al3-c2-bad",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-c2-bad",
+   "check": "ball screen O5 on X1 @0.94: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al3-c2-bad",
+   "check": "ball screen O5 on X1 @0.94: contact at 1.22",
+   "pass": true,
+   "info": "0.66 m"
+  },
+  {
+   "play": "e2al3-c2-bad",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-c3-early",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al3-c3-early",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-c3-early",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al3-c3-early",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al3-c3-early",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al3-c3-early",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al3-c3-early",
+   "check": "nothing after the shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al3-c3-early",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-c3-early",
+   "check": "ball screen O5 on X1 @0.94: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al3-c3-early",
+   "check": "ball screen O5 on X1 @0.94: contact at 1.22",
+   "pass": true,
+   "info": "0.66 m"
+  },
+  {
+   "play": "e2al3-c3-early",
+   "check": "back screen O2 on X5 @1.3: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al3-c3-early",
+   "check": "back screen O2 on X5 @1.3: hits nobody (shown as a miss)",
+   "pass": true,
+   "info": "closest 0.85 m"
+  },
+  {
+   "play": "e2al3-c3-early",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-c3-late",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al3-c3-late",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-c3-late",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al3-c3-late",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al3-c3-late",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al3-c3-late",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al3-c3-late",
+   "check": "nothing after the shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al3-c3-late",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-c3-late",
+   "check": "ball screen O5 on X1 @0.94: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al3-c3-late",
+   "check": "ball screen O5 on X1 @0.94: contact at 1.22",
+   "pass": true,
+   "info": "0.66 m"
+  },
+  {
+   "play": "e2al3-c3-late",
+   "check": "back screen O2 on X5 @3.6: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al3-c3-late",
+   "check": "back screen O2 on X5 @3.6: hits nobody (shown as a miss)",
+   "pass": true,
+   "info": "closest 3.13 m"
+  },
+  {
+   "play": "e2al3-c3-late",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-c5-drop",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al3-c5-drop",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-c5-drop",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al3-c5-drop",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al3-c5-drop",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al3-c5-drop",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al3-c5-drop",
+   "check": "nothing after the shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al3-c5-drop",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-c5-drop",
+   "check": "claim 'roller catches in front of the rim' (O5 open >= 0.85 m)",
+   "pass": true,
+   "info": "0.97 m"
+  },
+  {
+   "play": "e2al3-c5-drop",
+   "check": "ball screen O5 on X1 @0.94: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al3-c5-drop",
+   "check": "ball screen O5 on X1 @0.94: contact at 1.22",
+   "pass": true,
+   "info": "0.66 m"
+  },
+  {
+   "play": "e2al3-c5-drop",
+   "check": "back screen O2 on X5 @1.7: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al3-c5-drop",
+   "check": "back screen O2 on X5 @1.7: contact at 1.95",
+   "pass": true,
+   "info": "0.69 m"
+  },
+  {
+   "play": "e2al3-c5-drop",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-c5-hedge",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al3-c5-hedge",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-c5-hedge",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al3-c5-hedge",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al3-c5-hedge",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al3-c5-hedge",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al3-c5-hedge",
+   "check": "nothing after the shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al3-c5-hedge",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-c5-hedge",
+   "check": "claim 'short-roll catch in the middle, 4 v 3' (O5 open >= 1.2 m)",
+   "pass": true,
+   "info": "1.38 m"
+  },
+  {
+   "play": "e2al3-c5-hedge",
+   "check": "ball screen O5 on X1 @0.94: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al3-c5-hedge",
+   "check": "ball screen O5 on X1 @0.94: contact at 1.22",
+   "pass": true,
+   "info": "0.65 m"
+  },
+  {
+   "play": "e2al3-c5-hedge",
+   "check": "back screen O2 on X5 @2.0: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al3-c5-hedge",
+   "check": "back screen O2 on X5 @2.0: contact at 2.4",
+   "pass": true,
+   "info": "0.92 m"
+  },
+  {
+   "play": "e2al3-c5-hedge",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-c5-slip",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al3-c5-slip",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-c5-slip",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al3-c5-slip",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al3-c5-slip",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al3-c5-slip",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al3-c5-slip",
+   "check": "nothing after the shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al3-c5-slip",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-c5-slip",
+   "check": "claim 'the slip beats the switch' (O5 open >= 0.9 m)",
+   "pass": true,
+   "info": "1.80 m"
+  },
+  {
+   "play": "e2al3-c5-slip",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-c5-switch",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al3-c5-switch",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-c5-switch",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al3-c5-switch",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al3-c5-switch",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al3-c5-switch",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al3-c5-switch",
+   "check": "nothing after the shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al3-c5-switch",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-c5-switch",
+   "check": "claim 'sealed under the basket (small defender on his back)' (O5 open >= 0.7 m)",
+   "pass": true,
+   "info": "0.85 m"
+  },
+  {
+   "play": "e2al3-c5-switch",
+   "check": "ball screen O5 on X1 @0.94: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al3-c5-switch",
+   "check": "ball screen O5 on X1 @0.94: contact at 1.22",
+   "pass": true,
+   "info": "0.68 m"
+  },
+  {
+   "play": "e2al3-c5-switch",
+   "check": "back screen O2 on X1 @1.75: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al3-c5-switch",
+   "check": "back screen O2 on X1 @1.75: contact at 2.2",
+   "pass": true,
+   "info": "0.89 m"
+  },
+  {
+   "play": "e2al3-c5-switch",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-c6-help",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al3-c6-help",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-c6-help",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al3-c6-help",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al3-c6-help",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al3-c6-help",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al3-c6-help",
+   "check": "nothing after the shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al3-c6-help",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-c6-help",
+   "check": "claim 'the help is punished: open three' (O4 open >= 1.6 m)",
+   "pass": true,
+   "info": "2.91 m"
+  },
+  {
+   "play": "e2al3-c6-help",
+   "check": "ball screen O5 on X1 @0.94: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al3-c6-help",
+   "check": "ball screen O5 on X1 @0.94: contact at 1.22",
+   "pass": true,
+   "info": "0.66 m"
+  },
+  {
+   "play": "e2al3-c6-help",
+   "check": "back screen O2 on X5 @1.55: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al3-c6-help",
+   "check": "back screen O2 on X5 @1.55: contact at 1.82",
+   "pass": true,
+   "info": "0.69 m"
+  },
+  {
+   "play": "e2al3-c6-help",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-g1",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al3-g1",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-g1",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al3-g1",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al3-g1",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al3-g1",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al3-g1",
+   "check": "nothing after the shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al3-g1",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-g1",
+   "check": "claim 'O2 open on the pop' (O2 open >= 2.0 m)",
+   "pass": true,
+   "info": "3.27 m"
+  },
+  {
+   "play": "e2al3-g1",
+   "check": "ball screen O5 on X1 @3.54: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al3-g1",
+   "check": "ball screen O5 on X1 @3.54: contact at 3.82",
+   "pass": true,
+   "info": "0.66 m"
+  },
+  {
+   "play": "e2al3-g1",
+   "check": "back screen O2 on X5 @4.15: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al3-g1",
+   "check": "back screen O2 on X5 @4.15: contact at 4.42",
+   "pass": true,
+   "info": "0.69 m"
+  },
+  {
+   "play": "e2al3-g1",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-g2",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al3-g2",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-g2",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al3-g2",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al3-g2",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al3-g2",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al3-g2",
+   "check": "nothing after the shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al3-g2",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-g2",
+   "check": "claim 'sealed under the basket (small defender on his back)' (O5 open >= 0.7 m)",
+   "pass": true,
+   "info": "0.85 m"
+  },
+  {
+   "play": "e2al3-g2",
+   "check": "ball screen O5 on X1 @3.54: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al3-g2",
+   "check": "ball screen O5 on X1 @3.54: contact at 3.82",
+   "pass": true,
+   "info": "0.68 m"
+  },
+  {
+   "play": "e2al3-g2",
+   "check": "back screen O2 on X1 @4.35: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al3-g2",
+   "check": "back screen O2 on X1 @4.35: contact at 4.8",
+   "pass": true,
+   "info": "0.89 m"
+  },
+  {
+   "play": "e2al3-g2",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-g3",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al3-g3",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-g3",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al3-g3",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al3-g3",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al3-g3",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al3-g3",
+   "check": "nothing after the shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al3-g3",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-g3",
+   "check": "claim 'corner three after the weak-side step-up' (O4 open >= 1.8 m)",
+   "pass": true,
+   "info": "5.93 m"
+  },
+  {
+   "play": "e2al3-g3",
+   "check": "ball screen O5 on X1 @3.54: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al3-g3",
+   "check": "ball screen O5 on X1 @3.54: contact at 3.82",
+   "pass": true,
+   "info": "0.65 m"
+  },
+  {
+   "play": "e2al3-g3",
+   "check": "back screen O2 on X5 @4.6: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al3-g3",
+   "check": "back screen O2 on X5 @4.6: contact at 5.0",
+   "pass": true,
+   "info": "0.92 m"
+  },
+  {
+   "play": "e2al3-g3",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-m-angle",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al3-m-angle",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-m-angle",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al3-m-angle",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al3-m-angle",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al3-m-angle",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al3-m-angle",
+   "check": "nothing after the shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al3-m-angle",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-m-angle",
+   "check": "ball screen O5 on X1 @0.94: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al3-m-angle",
+   "check": "ball screen O5 on X1 @0.94: hits nobody (shown as a miss)",
+   "pass": true,
+   "info": "closest 0.83 m"
+  },
+  {
+   "play": "e2al3-m-angle",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-m-moving",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al3-m-moving",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-m-moving",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al3-m-moving",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al3-m-moving",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al3-m-moving",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al3-m-moving",
+   "check": "nothing after the shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al3-m-moving",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-m-moving",
+   "check": "ball screen O5 on X1 @0.94: illegal moving screen shown as moving",
+   "pass": true,
+   "info": "1.69 m/s at contact"
+  },
+  {
+   "play": "e2al3-m-moving",
+   "check": "ball screen O5 on X1 @0.94: contact at 1.1",
+   "pass": true,
+   "info": "0.74 m"
+  },
+  {
+   "play": "e2al3-m-moving",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-m-norelocate",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al3-m-norelocate",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-m-norelocate",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al3-m-norelocate",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al3-m-norelocate",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al3-m-norelocate",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al3-m-norelocate",
+   "check": "nothing after the shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al3-m-norelocate",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-m-norelocate",
+   "check": "ball screen O5 on X1 @0.94: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al3-m-norelocate",
+   "check": "ball screen O5 on X1 @0.94: contact at 1.22",
+   "pass": true,
+   "info": "0.66 m"
+  },
+  {
+   "play": "e2al3-m-norelocate",
+   "check": "back screen O2 on X5 @1.55: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al3-m-norelocate",
+   "check": "back screen O2 on X5 @1.55: contact at 1.82",
+   "pass": true,
+   "info": "0.69 m"
+  },
+  {
+   "play": "e2al3-m-norelocate",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-m-predetermine",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al3-m-predetermine",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-m-predetermine",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al3-m-predetermine",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al3-m-predetermine",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al3-m-predetermine",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al3-m-predetermine",
+   "check": "nothing after the shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al3-m-predetermine",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-m-predetermine",
+   "check": "ball screen O5 on X1 @0.94: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al3-m-predetermine",
+   "check": "ball screen O5 on X1 @0.94: contact at 1.22",
+   "pass": true,
+   "info": "0.66 m"
+  },
+  {
+   "play": "e2al3-m-predetermine",
+   "check": "back screen O2 on X5 @1.55: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al3-m-predetermine",
+   "check": "back screen O2 on X5 @1.55: contact at 1.82",
+   "pass": true,
+   "info": "0.69 m"
+  },
+  {
+   "play": "e2al3-m-predetermine",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-m-rollstop",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al3-m-rollstop",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-m-rollstop",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al3-m-rollstop",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al3-m-rollstop",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al3-m-rollstop",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al3-m-rollstop",
+   "check": "nothing after the shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al3-m-rollstop",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-m-rollstop",
+   "check": "ball screen O5 on X1 @0.94: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al3-m-rollstop",
+   "check": "ball screen O5 on X1 @0.94: contact at 1.22",
+   "pass": true,
+   "info": "0.66 m"
+  },
+  {
+   "play": "e2al3-m-rollstop",
+   "check": "back screen O2 on X5 @1.55: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al3-m-rollstop",
+   "check": "back screen O2 on X5 @1.55: contact at 1.82",
+   "pass": true,
+   "info": "0.69 m"
+  },
+  {
+   "play": "e2al3-m-rollstop",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-m-static",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al3-m-static",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-m-static",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al3-m-static",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al3-m-static",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al3-m-static",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al3-m-static",
+   "check": "nothing after the shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al3-m-static",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-m-static",
+   "check": "ball screen O5 on X1 @0.94: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al3-m-static",
+   "check": "ball screen O5 on X1 @0.94: contact at 1.22",
+   "pass": true,
+   "info": "0.66 m"
+  },
+  {
+   "play": "e2al3-m-static",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-r1",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al3-r1",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-r1",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al3-r1",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al3-r1",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al3-r1",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al3-r1",
+   "check": "nothing after the shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al3-r1",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-r1",
+   "check": "claim 'nobody takes the roll' (O5 open >= 1.3 m)",
+   "pass": true,
+   "info": "2.29 m"
+  },
+  {
+   "play": "e2al3-r1",
+   "check": "ball screen O5 on X1 @0.94: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al3-r1",
+   "check": "ball screen O5 on X1 @0.94: contact at 1.22",
+   "pass": true,
+   "info": "0.66 m"
+  },
+  {
+   "play": "e2al3-r1",
+   "check": "back screen O2 on X5 @1.55: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al3-r1",
+   "check": "back screen O2 on X5 @1.55: contact at 1.82",
+   "pass": true,
+   "info": "0.69 m"
+  },
+  {
+   "play": "e2al3-r1",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-r2",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al3-r2",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-r2",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al3-r2",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al3-r2",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al3-r2",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al3-r2",
+   "check": "nothing after the shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al3-r2",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-r2",
+   "check": "claim 'the back screener is open on the pop' (O2 open >= 2.0 m)",
+   "pass": true,
+   "info": "3.27 m"
+  },
+  {
+   "play": "e2al3-r2",
+   "check": "ball screen O5 on X1 @0.94: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al3-r2",
+   "check": "ball screen O5 on X1 @0.94: contact at 1.22",
+   "pass": true,
+   "info": "0.66 m"
+  },
+  {
+   "play": "e2al3-r2",
+   "check": "back screen O2 on X5 @1.55: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al3-r2",
+   "check": "back screen O2 on X5 @1.55: contact at 1.82",
+   "pass": true,
+   "info": "0.69 m"
+  },
+  {
+   "play": "e2al3-r2",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-r3",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al3-r3",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-r3",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al3-r3",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al3-r3",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al3-r3",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al3-r3",
+   "check": "nothing after the shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al3-r3",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al3-r3",
+   "check": "claim 'nobody in front of the ball' (O1 open >= 1.2 m)",
+   "pass": true,
+   "info": "1.37 m"
+  },
+  {
+   "play": "e2al3-r3",
+   "check": "ball screen O5 on X1 @0.94: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al3-r3",
+   "check": "ball screen O5 on X1 @0.94: contact at 1.22",
+   "pass": true,
+   "info": "0.66 m"
+  },
+  {
+   "play": "e2al3-r3",
+   "check": "back screen O2 on X5 @1.55: legal (screener stationary)",
+   "pass": true,
+   "info": "max 0.00 m/s"
+  },
+  {
+   "play": "e2al3-r3",
+   "check": "back screen O2 on X5 @1.55: contact at 1.82",
+   "pass": true,
+   "info": "0.72 m"
+  },
+  {
+   "play": "e2al3-r3",
+   "check": "defence active (near his man or in help, every second)",
+   "pass": true,
+   "info": "[]"
+  }
+ ]
+}

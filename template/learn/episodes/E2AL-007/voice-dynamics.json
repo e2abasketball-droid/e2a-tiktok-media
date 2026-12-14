@@ -1,0 +1,501 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -20.38,
+ "voice_in": {
+  "I": -24.9,
+  "LRA": 6.7,
+  "TP": -5.6
+ },
+ "voice_out": {
+  "I": -16.3,
+  "LRA": 6.2,
+  "TP": -2.0
+ },
+ "lines": [
+  {
+   "text": "European spacing. Not where to stand, but why players move, and how five players share the floor.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.24,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.19
+  },
+  {
+   "text": "Five defenders cannot cover the whole court. Spacing makes them choose.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.94,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.35
+  },
+  {
+   "text": "Here, the offense is crowded. Two players stand close together, and one defender guards both.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.12,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.31
+  },
+  {
+   "text": "Same defense, spaced floor. The driving lane opens, the passing angles are clean, and every helper must travel further.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.84,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.45
+  },
+  {
+   "text": "Spacing does not create the shot. It creates time to decide.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.71,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.15
+  },
+  {
+   "text": "Five-out. Everyone on the perimeter, the paint empty for drives and cuts. The limit: no inside presence.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.06,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.22
+  },
+  {
+   "text": "Four-out, one-in. One big at the dunker spot occupies the rim protector, but he must stay out of the driving lane.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.79,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.5
+  },
+  {
+   "text": "Three-out, two-in. A high post and a low post. Strong inside, but the paint is busier.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.32,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.1
+  },
+  {
+   "text": "No alignment is better. It depends on your players, and what you want to create.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.34,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.88
+  },
+  {
+   "text": "Static spacing is a picture. Dynamic spacing is a reaction.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.73,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.38
+  },
+  {
+   "text": "When the ball moves, the spots move with it. Each player keeps a passing line.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.78,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.35
+  },
+  {
+   "text": "A teammate cuts, someone fills his space. A screen comes, the others make room.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.22,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.81
+  },
+  {
+   "text": "The defense helps, find the open window. Move with purpose, and stay balanced.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.39,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.99
+  },
+  {
+   "text": "Middle penetration. The ball handler attacks the gap.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.36,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.03
+  },
+  {
+   "text": "The corners stay wide and deep, keeping their defenders out of the paint.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.49,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.05
+  },
+  {
+   "text": "The far wing slides behind the drive, as an outlet.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.9,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.52
+  },
+  {
+   "text": "The big moves into the space his defender leaves.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.55,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.01
+  },
+  {
+   "text": "If the big's defender steps up, the drop-off is open.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.28,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.03
+  },
+  {
+   "text": "If the wing's defender helps, the kick-out is open.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -22.08,
+   "gain_db": 0.2,
+   "level_out_rel_db": -1.55
+  },
+  {
+   "text": "If nobody helps, the driver finishes.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.93,
+   "gain_db": 0.05,
+   "level_out_rel_db": -1.56
+  },
+  {
+   "text": "Nobody runs toward the ball. That only brings another defender.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.35,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.01
+  },
+  {
+   "text": "Baseline penetration. The driver beats his man along the baseline.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.21,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.27
+  },
+  {
+   "text": "The corner in his path lifts to the wing, and gives a pass back behind the drive.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.79,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.62
+  },
+  {
+   "text": "The big moves to the far side of the rim. If his defender steps up, the drop-off is open.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.31,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.14
+  },
+  {
+   "text": "The weak-side corner stays deep. His defender rotates onto the big, and the pass across the baseline is open.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.41,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.03
+  },
+  {
+   "text": "The mistake. The weak-side corner comes up toward the ball. One defender is close to both. The pass is gone.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.48,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.09
+  },
+  {
+   "text": "Stay deep, and the same help leaves a shooter open.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.98,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.56
+  },
+  {
+   "text": "Drive, kick, and extra pass. Penetration forces help. The help leaves a shooter.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.51,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.17
+  },
+  {
+   "text": "The closeout arrives. If it is late or short, shoot.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.25,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.13
+  },
+  {
+   "text": "If the defender flies at him, attack the closeout.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.45,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.3
+  },
+  {
+   "text": "If another defender rotates, make the extra pass.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.57,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.58
+  },
+  {
+   "text": "Each pass keeps the advantage, or makes it bigger.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.13,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.37
+  },
+  {
+   "text": "The weak side is not resting. It keeps the help defenders busy.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.25,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.17
+  },
+  {
+   "text": "Stay at a useful distance: close enough for a pass, far enough that one defender cannot guard two.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.99,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.38
+  },
+  {
+   "text": "When your defender turns to the ball, relocate into his blind side. Punish too much help.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.85,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.54
+  },
+  {
+   "text": "Cut along the baseline when your defender turns his head, and arrive when the driver sees you.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.66,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.77
+  },
+  {
+   "text": "If the advantage is already there, do not move. Unnecessary movement brings your defender back.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.07,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.35
+  },
+  {
+   "text": "The pick and roll. Two players run it, but five players decide it.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.1,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.18
+  },
+  {
+   "text": "Poor corner spacing. The corner stands too close, so the low defender helps on the roller and still guards him.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.92,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.55
+  },
+  {
+   "text": "Wide and deep, the corner pulls the help away, and the roller is free.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.26,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.26
+  },
+  {
+   "text": "The interior player must stay out of the roll lane. Here, he stands in the middle, and blocks the roller.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.54,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.95
+  },
+  {
+   "text": "At the dunker spot, he pins his defender, and the lane stays open.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.56,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.18
+  },
+  {
+   "text": "When the wing's defender helps, the wing relocates, and the kick-out is open.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.47,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.06
+  },
+  {
+   "text": "A pick and roll is a five-player action.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.44,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.03
+  },
+  {
+   "text": "Two players in one space: one defender guards both.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.86,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.45
+  },
+  {
+   "text": "Too close to the ball handler. Your defender is already helping.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.66,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.19
+  },
+  {
+   "text": "Cutting into the driving lane blocks your own teammate. Clear the lane.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.03,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.48
+  },
+  {
+   "text": "Moving toward the ball without purpose brings a defender with you.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.05,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.47
+  },
+  {
+   "text": "Standing still after a rotation. Relocate.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.46,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.04
+  },
+  {
+   "text": "The weak side too close. One helper guards two. Stay wide.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.16,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.69
+  },
+  {
+   "text": "Too many bodies in the paint. Clear it.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.08,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.58
+  },
+  {
+   "text": "Passing without purpose. The defense stays set. Pass to create an advantage.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.4,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.06
+  },
+  {
+   "text": "Possession one, at game speed.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -24.49,
+   "gain_db": 2.6,
+   "level_out_rel_db": -2.27
+  },
+  {
+   "text": "Middle drive, the help comes, kick-out, and the extra pass finds the open shooter.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.59,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.19
+  },
+  {
+   "text": "Possession two.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -26.35,
+   "gain_db": 4.46,
+   "level_out_rel_db": -2.88
+  },
+  {
+   "text": "Baseline drive. The corner lifts, the big moves away, and the weak-side corner stays deep for the open three.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.22,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.2
+  },
+  {
+   "text": "Possession three.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -27.44,
+   "gain_db": 4.5,
+   "level_out_rel_db": -3.95
+  },
+  {
+   "text": "Pick and roll. The low man tags the roller, the kick goes to the corner, and one more pass finds the shot.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.58,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.82
+  },
+  {
+   "text": "Occupy useful spaces. Keep your passing angles. React to penetration. Read the help. Stay balanced. Create the advantage, and keep it.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.45,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.01
+  },
+  {
+   "text": "E2A Learn. More than a game.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.36,
+   "gain_db": 0.0,
+   "level_out_rel_db": 2.17
+  }
+ ],
+ "mix": {
+  "I": -14.6,
+  "LRA": 6.8,
+  "TP": -1.5
+ }
+}

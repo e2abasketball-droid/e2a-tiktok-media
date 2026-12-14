@@ -20,3 +20,12 @@ template/public/tsz2/*.wav
 # Triple Impact rendered audio (regenerate with ti/_voice-ti.py + _audio-ti.sh)
 template/public/ti/*.wav
 template/public/ti/*/*.wav
+template/public/e2al001/*.wav
+template/public/e2al004/*.wav
+template/public/e2al002/*.wav
+template/public/e2al008/*.wav
+template/public/e2al009/*.wav
+template/public/e2al006/*.wav
+template/public/e2al005/*.wav
+template/public/e2al011/*.wav
+template/public/e2al020/*.wav

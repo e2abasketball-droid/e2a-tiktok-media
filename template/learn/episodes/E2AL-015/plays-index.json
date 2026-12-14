@@ -1,0 +1,268 @@
+{
+ "e2al15-vcut": {
+  "title": "E2AL-015 V-cut: walk him in, explode out",
+  "duration": 7.565,
+  "marks": {
+   "start": 0.0,
+   "walk": 0.5,
+   "plant": 3.439,
+   "out": 3.559,
+   "p_wing": 4.003,
+   "p_wing_c": 4.765,
+   "end": 7.565
+  }
+ },
+ "e2al15-bd": {
+  "title": "E2AL-015 backdoor against denial",
+  "duration": 5.304,
+  "marks": {
+   "start": 0.0,
+   "stepup": 0.5,
+   "plant": 1.319,
+   "cut": 1.419,
+   "p_bd": 1.978,
+   "p_bd_c": 2.786,
+   "layup": 3.704,
+   "layup_in": 4.104,
+   "gather": 3.106,
+   "end": 5.304
+  }
+ },
+ "e2al15-sag": {
+  "title": "E2AL-015 the defender sags: stay wide and catch",
+  "duration": 4.42,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.9,
+   "p_wing_c": 1.65,
+   "shot": 2.15,
+   "shot_in": 3.22,
+   "end": 4.42
+  }
+ },
+ "e2al15-blind": {
+  "title": "E2AL-015 mistake: cutting without reading the defender",
+  "duration": 5.035,
+  "marks": {
+   "start": 0.0,
+   "cut": 0.6,
+   "stuck": 1.835,
+   "end": 5.035
+  }
+ },
+ "e2al15-lcut": {
+  "title": "E2AL-015 L-cut: up the lane line, out to the wing",
+  "duration": 8.66,
+  "marks": {
+   "start": 0.0,
+   "up": 0.5,
+   "elbow": 4.545,
+   "out": 4.665,
+   "p_wing": 5.191,
+   "p_wing_c": 5.96,
+   "end": 8.66
+  }
+ },
+ "e2al15-lcut-bd": {
+  "title": "E2AL-015 L-cut, he jumps over the top: back to the rim",
+  "duration": 8.244,
+  "marks": {
+   "start": 0.0,
+   "up": 0.5,
+   "elbow": 4.545,
+   "cut": 4.915,
+   "p_bd": 4.927,
+   "p_bd_c": 5.726,
+   "layup": 6.644,
+   "layup_in": 7.044,
+   "gather": 6.046,
+   "end": 8.244
+  }
+ },
+ "e2al15-cut45": {
+  "title": "E2AL-015 45-degree cut in front of the defender",
+  "duration": 5.245,
+  "marks": {
+   "start": 0.0,
+   "out": 0.4,
+   "cut": 1.2,
+   "p_45": 1.92,
+   "p_45_c": 2.692,
+   "layup": 3.645,
+   "layup_in": 4.045,
+   "gather": 3.047,
+   "end": 5.245
+  }
+ },
+ "e2al15-blcut": {
+  "title": "E2AL-015 weak-side baseline cut behind the helper",
+  "duration": 5.437,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.6,
+   "help": 1.2,
+   "headturn": 1.2,
+   "cut": 1.55,
+   "p_cut": 2.6,
+   "p_cut_c": 3.239,
+   "layup": 3.837,
+   "layup_in": 4.237,
+   "gather": 3.239,
+   "end": 5.437
+  }
+ },
+ "e2al15-blearly": {
+  "title": "E2AL-015 mistake: the baseline cut comes too early",
+  "duration": 4.75,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.6,
+   "cut": 0.25,
+   "early": 2.045,
+   "stuck": 2.3,
+   "end": 4.75
+  }
+ },
+ "e2al15-rel-gng": {
+  "title": "E2AL-015 relocation after a pass: give and go",
+  "duration": 5.686,
+  "marks": {
+   "start": 0.0,
+   "p1": 0.7,
+   "p1_c": 1.441,
+   "headturn": 0.82,
+   "cut": 1.541,
+   "p_back": 2.328,
+   "p_back_c": 3.041,
+   "layup": 4.086,
+   "layup_in": 4.486,
+   "gather": 3.488,
+   "end": 5.686
+  }
+ },
+ "e2al15-rel-thru": {
+  "title": "E2AL-015 relocation after a pass: cut through, fill the empty corner",
+  "duration": 7.025,
+  "marks": {
+   "start": 0.0,
+   "p1": 0.7,
+   "p1_c": 1.441,
+   "cut": 1.591,
+   "fill": 2.141,
+   "end": 7.025
+  }
+ },
+ "e2al15-rel-occ": {
+  "title": "E2AL-015 relocation after a pass: mistake: cutting into occupied space",
+  "duration": 7.155,
+  "marks": {
+   "start": 0.0,
+   "p1": 0.7,
+   "p1_c": 1.441,
+   "cut": 1.591,
+   "crowd": 4.555,
+   "end": 7.155
+  }
+ },
+ "e2al15-rel-stand": {
+  "title": "E2AL-015 relocation after a pass: mistake: standing still after passing",
+  "duration": 5.684,
+  "marks": {
+   "start": 0.0,
+   "p1": 0.7,
+   "p1_c": 1.441,
+   "stand": 1.441,
+   "drive": 2.041,
+   "stuck": 3.284,
+   "end": 5.684
+  }
+ },
+ "e2al15-penbl": {
+  "title": "E2AL-015 baseline drive: lift, slide behind, weak-side cut",
+  "duration": 5.685,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.55,
+   "lift": 0.6,
+   "slide": 0.8,
+   "help": 1.2,
+   "cut": 1.45,
+   "p_cut": 2.85,
+   "p_cut_c": 3.487,
+   "layup": 4.085,
+   "layup_in": 4.485,
+   "gather": 3.487,
+   "end": 5.685
+  }
+ },
+ "e2al15-drift": {
+  "title": "E2AL-015 middle drive: the wing drifts away",
+  "duration": 7.619,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.6,
+   "help": 1.1,
+   "drift": 1.05,
+   "p_kick": 4.076,
+   "p_kick_c": 4.849,
+   "shot": 5.349,
+   "shot_in": 6.419,
+   "end": 7.619
+  }
+ },
+ "e2al15-lane": {
+  "title": "E2AL-015 mistake: moving into the driving lane",
+  "duration": 4.449,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.6,
+   "cut": 0.75,
+   "stuck": 1.949,
+   "end": 4.449
+  }
+ },
+ "e2al15-g1": {
+  "title": "E2AL-015 possession 1: pass and cut, refill, swing, backdoor, help, kick-out",
+  "duration": 12.181,
+  "marks": {
+   "start": 0.0,
+   "p1": 0.7,
+   "p1_c": 1.441,
+   "cut": 1.591,
+   "fill": 2.141,
+   "p_swing": 4.715,
+   "p_swing_c": 5.472,
+   "deny": 5.472,
+   "stepup": 5.722,
+   "bd": 6.743,
+   "p_bd": 7.504,
+   "p_bd_c": 8.286,
+   "help": 7.354,
+   "p_kick": 8.724,
+   "p_kick_c": 9.411,
+   "shot": 9.911,
+   "shot_in": 10.981,
+   "end": 12.181
+  }
+ },
+ "e2al15-g2": {
+  "title": "E2AL-015 possession 2: entry, baseline drive, lift, slide, weak-side cut",
+  "duration": 7.326,
+  "marks": {
+   "start": 0.0,
+   "p_entry": 0.6,
+   "p_entry_c": 1.341,
+   "drive": 2.191,
+   "lift": 2.241,
+   "slide": 2.441,
+   "help": 2.841,
+   "cut": 3.091,
+   "p_cut": 4.491,
+   "p_cut_c": 5.128,
+   "layup": 5.726,
+   "layup_in": 6.126,
+   "gather": 5.128,
+   "end": 7.326
+  }
+ }
+}
