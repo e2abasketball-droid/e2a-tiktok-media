@@ -176,11 +176,11 @@ def build(clean=False):
     add('d2', 'THE SHIFT: defensive attention map, every defender looks at the ball', e0, e1, rm, [key(0, cam), key(e1 - e0, cam)],
         [route('O1', M['drive'], 2.4, 0.0, e1 - e0, width=0.15)] + [vision(d, m, 0.15 + 0.2 * i, e1 - e0) for i, (d, m) in enumerate(DEFS[:4])], lo=0.3)
     # ---- w1 24.60-29.10 "But the most important action is happening on the other side of the court.": REWIND + camera change
-    #      (from the ball side, looking at the weak side), weak side lit, Durant's attention split (ball vs Green)
+    #      (camera crosses to the weak side; yaw convention: +90 = camera on the weak-side / Green's corner side), weak side lit, Durant's attention split (ball vs Green)
     e0, e1 = 24.6, 29.1
     rm = [[0, 1.3], [e1 - e0, 2.45]]
     cam = tmc(rm, 0, e1 - e0, ['O2', 'O5', 'X2', 'X5'], 90, 42, fov=48, dmin=7.0, safe=(0.08, 0.08, 0.22, 0.24))
-    add('w1', 'WEAK SIDE REVEAL: rewind, view from the ball side, weak side lit, Durant split', e0, e1, rm, cam,
+    add('w1', 'WEAK SIDE REVEAL: rewind, camera change to the weak side, weak side lit, Durant split', e0, e1, rm, cam,
         [{'type': 'sideTint', 'side': 1, 'tint': 0.08, 'dim': 0.22, 'axis': False, 'color': GOLD, 'from': 0.2, 'to': e1 - e0},
          vision('X2', 'O2', 0.9, e1 - e0, 2.8), ring('O5', 1.4, e1 - e0, GOLD), ring('O2', 1.7, e1 - e0, GOLD)], lo=0.2)
     # ---- s1 29.10-33.90 "Tim Duncan sets a back screen, freeing Danny Green in the opposite corner.": low camera, the screen
@@ -204,7 +204,7 @@ def build(clean=False):
     # ---- k1 36.40-38.00 catch and rise, graphics OFF, low cinematic behind the shooter (cut on the release -> real game)
     e0, e1 = 36.4, 38.0
     rm = [[0, M['hammer_c'] + 0.05], [e1 - e0, M['shot'] + 0.12]]
-    cam = fixed(['O2', 'X2'], [M['hammer_c'], M['shot']], -90, 72, fov=40, dmin=4.2, extra=RIM3, safe=(0.1, 0.1, 0.18, 0.24))
+    cam = fixed(['O2', 'X2'], [M['hammer_c'], M['shot']], 90, 70, fov=40, dmin=4.2, extra=RIM3, safe=(0.1, 0.1, 0.18, 0.24))
     add('k1', 'CATCH AND SHOOT: graphics off, low behind Green, cut on the release', e0, e1, rm, [key(0, cam), key(e1 - e0, cam)], [], lo=0.25)
     # ---- r3 50.10-54.00 "It's the movement of a player who never touches the ball.": INVISIBLE PLAYER SPOTLIGHT on Duncan
     e0, e1 = 50.1, 54.0
