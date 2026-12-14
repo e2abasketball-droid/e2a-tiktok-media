@@ -17,3 +17,5 @@ edit follows the marks, so cuts and duration are identical to V1 (359.61 s).
 Validation: validate.py 129/129; validate_press212 77/83 (6 expected fails inside the mistake plays, 0 real, same as V1);
 test-play 260/260; ballhandling 0; ballgrip 0; ball_contact 0 CONTACT / 0 INTERCEPT (6 NEAR); spacing 1 (m_recover O3-O5,
 already in V1).
+
+Delivered 14 Dec 2026 ~04:30Z: masters PR #107 (replaces V1), V2 sha256 53f36f11…a725a1 (fresh-clone verified), 10,788 frames, audio bit-identical to V1. Base check: mgxks2 holds every E2AL-058 V1 commit of e35o4e (only QC.md differs) and regenerating the V1 props there reproduces the committed V1 props exactly. Freeze at 5:34 (2-2-1 vs 2-1-2 comparison card, 3.3 s) is in V1 too.
