@@ -92,14 +92,20 @@ pt = lambda e: e - 18.15           # edit -> plate time (contiguous body 20.6-54
 ISO_COMMONS = {'cutout': CUT_COMMONS, 'x': 520, 'y': 80, 'w': 630, 'h': 1020}
 
 
-def build(frame_opt='A'):
+def build(frame_opt='A', trial=False):
     segs, titles, trails, marks, bars, stamps = [], [], [], [], [], []
     # ------------------------------------------------------------ HOOK 0-6.0: the archive page (static; the headline and the photo are revealed by masks)
-    segs.append({'type': 'photo', 'from': 0.0, 'to': 3.45, 'src': MVP[0], 'srcW': MVP[1], 'srcH': MVP[2], 'style': 'press', 'cx': 640, 'zoom': 1.0,
-                 'kicker': 'E2A ORIGINALS · ARCHIVE', 'date': '2000-01', 'headline': ['THE HISTORY', 'BOOKS.'], 'book': {'page': '76', 'chapter': 'THE ANSWER'}, 'mono': 1.0})
-    # poster: static cut-out, number and title revealed by masks (no zoom); the cut line is drawn across it -> the 3D trail (HISTORY -> PLAYBOOK)
-    segs.append({'type': 'poster', 'from': 3.45, 'to': 6.0, 'cutout': CUT_FINALS, 'cutAspect': 869 / 1908, 'cutH': 1480, 'cutCX': 650, 'cutY': 250, 'num': '3',
-                 'at': {'num': 3.45, 'cut': 3.5, 'title': 3.95, 'name': 3.7}, 'title': ['THE', 'ANSWER.'], 'name': 'ALLEN IVERSON'})
+    if not trial:
+        segs.append({'type': 'photo', 'from': 0.0, 'to': 3.45, 'src': MVP[0], 'srcW': MVP[1], 'srcH': MVP[2], 'style': 'press', 'cx': 640, 'zoom': 1.0,
+                     'kicker': 'E2A ORIGINALS · ARCHIVE', 'date': '2000-01', 'headline': ['THE HISTORY', 'BOOKS.'], 'book': {'page': '76', 'chapter': 'THE ANSWER'}, 'mono': 1.0})
+        # poster: static cut-out, number and title revealed by masks (no zoom); the cut line is drawn across it -> the 3D trail (HISTORY -> PLAYBOOK)
+        segs.append({'type': 'poster', 'from': 3.45, 'to': 6.0, 'cutout': CUT_FINALS, 'cutAspect': 869 / 1908, 'cutH': 1480, 'cutCX': 650, 'cutY': 250, 'num': '3',
+                     'at': {'num': 3.45, 'cut': 3.5, 'title': 3.95, 'name': 3.7}, 'title': ['THE', 'ANSWER.'], 'name': 'ALLEN IVERSON'})
+    else:   # TRIAL opening (very different): hero poster FIRST (who), then the archive page turns into THE PLAYBOOK (what)
+        segs.append({'type': 'poster', 'from': 0.0, 'to': 3.45, 'cutout': CUT_FINALS, 'cutAspect': 869 / 1908, 'cutH': 1480, 'cutCX': 650, 'cutY': 250, 'num': '3',
+                     'at': {'num': 0.0, 'cut': 0.05, 'title': 0.5, 'name': 0.25}, 'title': ['THE', 'ANSWER.'], 'name': 'ALLEN IVERSON'})
+        segs.append({'type': 'photo', 'from': 3.45, 'to': 6.0, 'src': MVP[0], 'srcW': MVP[1], 'srcH': MVP[2], 'style': 'press', 'cx': 640, 'zoom': 1.0,
+                     'kicker': 'E2A ORIGINALS · ARCHIVE', 'date': '2000-01', 'headline': ['THE', 'PLAYBOOK.'], 'book': {'page': '76', 'chapter': 'THE ANSWER'}, 'mono': 1.0})
     trails.append({'from': 5.05, 'to': 6.02, 'draw': [5.1, 5.95], 'pts': [[60, 900], [330, 870], [540, 835], [760, 785], [1020, 720]], 'width': 10, 'color': GOLD,
                    'dots': [[430, 855], [650, 810]]})
     segs.append(plate(6.0, 8.45, 0.0))
@@ -155,7 +161,8 @@ def build(frame_opt='A'):
                  'path': [[80, 1100], [330, 1060], [540, 1010], [760, 940], [1000, 860]], 'dots': [[430, 1040], [650, 975]],
                  'at': {'cut': 58.35, 'path': [58.5, 60.1], 'lines': 58.45, 'cta': 61.0}, 'lines': ['HE LEFT US', 'A PLAY.'],
                  'cta': 'FOLLOW FOR MORE EUROPEAN BASKETBALL', 'brand': BRAND, 'credit': 'Photos: rights pending · ' + CREDIT_CC})
-    skip = [(1.7, 1.8), (22.6, 24.0), (30.4, 30.6), (34.7, 34.8), (58.3, 58.5)]
+    skip = [(1.7, 1.8)] if not trial else []
+    skip += [(22.6, 24.0), (30.4, 30.6), (34.7, 34.8), (58.3, 58.5)]
     return {'fps': 30, 'duration': DUR, 'segs': segs, 'subsV4': subs(skip), 'titles': titles, 'trails': trails, 'marks': marks, 'bars': bars, 'stamps': stamps,
             'theme': THEME, 'previewTag': TAG, 'previewAll': True, 'subY': 1330, 'typo': 'B'}
 
@@ -165,9 +172,16 @@ if __name__ == '__main__':
     ap.add_argument('--typo', default='B', choices=['A', 'B', 'C'])
     ap.add_argument('--frame', default='A', choices=['A', 'B'])
     ap.add_argument('--until', type=float)
+    ap.add_argument('--public', action='store_true', help='no preview tag; credit only the CC photo (owner order to publish)')
+    ap.add_argument('--trial', action='store_true', help='very different trial-reel opening (poster first, playbook page)')
     ap.add_argument('--out', required=True)
     a = ap.parse_args()
-    p = build(a.frame)
+    p = build(a.frame, trial=a.trial)
+    if a.public:
+        p['previewTag'] = None; p['previewAll'] = False
+        for sg in p['segs']:
+            if sg.get('type') == 'legacy':
+                sg['credit'] = CREDIT_CC
     p['typo'] = a.typo
     if a.until:
         p['duration'] = a.until
