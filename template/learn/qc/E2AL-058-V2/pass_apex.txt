@@ -1,0 +1,8 @@
+ok   [e2al58-intercept] O1→X3 overhead 4.305-5.055: apex 2.28 m at 4.62s
+ok   [e2al58-m_depth] O1→O5 overhead 4.809-6.004: apex 3.37 m at 5.38s
+ok   [e2al58-m_gamble] O1→O3 overhead 4.355-5.235: apex 2.51 m at 4.74s
+ok   [e2al58-m_recover] O1→O3 overhead 2.845-3.627: apex 2.31 m at 3.18s
+ok   [e2al58-m_support] O1→O5 overhead 6.979-7.529: apex 1.99 m at 7.19s
+ok   [e2al58-middle] O1→O3 overhead 2.845-3.627: apex 2.31 m at 3.18s
+ok   [e2al58-trap] O1→X2 overhead 7.529-8.029: apex 1.92 m at 7.7s
+32 passes, max apex 3.37 m, 0 above 4 m

@@ -388,7 +388,7 @@ def m_depth():
     p.move('X5', r3(d0 + 0.3), [(-1.6, 13.4)], 'adjust', tag='too high')
     p.move('O5', r3(c + 0.4), [(-2.0, 11.0), (-0.6, 5.2)], 'cut', tag='behind the deep pair')
     tl = r3(e + 0.1)
-    c2 = p.lob('O1', 'O5', tl, arc=4.4, mark='p_long', speed=10.0)
+    c2 = p.lob('O1', 'O5', tl, arc=4.0, mark='p_long', speed=10.0)   # V2 (C-058-1): apex <= 4 m (SYS-2); 3.6 made the 16 m pass 15.3 m/s > 14 (as 045 m_safety)
     p.claim(type='open', player='O5', at='p_long_c', min=2.0, says='nobody home')
     p.move('X5', r3(tl + 0.15), [(-0.2, 6.4)], 'run', tag='turns and chases')
     p.move('X4', r3(tl + 0.2), [(1.4, 6.8)], 'run', tag='turns and chases')

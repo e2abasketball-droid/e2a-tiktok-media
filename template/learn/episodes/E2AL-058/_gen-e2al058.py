@@ -73,6 +73,11 @@ C_TRAPW = fc_cam((-3.0, 7.6, 9.0, 22.0), pitch=50)               # the trap + th
 C_REV = fc_cam((-7.6, 7.6, 13.0, 27.4), pitch=50)                # reversal across the backcourt
 C_DEEP = fc_cam((-7.6, 7.6, 3.0, 22.0))                          # long passes, the safety
 C_FRONT = fc_cam((-7.6, 7.6, -0.3, 17.0))                        # transition into the half-court zone
+# V2 (audit C-058-4 / SYS-9): the same shots widened to the ball handler at the far end (O1 near y 25 after the inbound),
+# held for the first beat so the ball and O1 do not walk in from the left edge; then the shot moves on to its own framing
+C_TRAPW_IN = fc_cam((-5.2, 7.6, 9.0, 26.4), pitch=50)
+C_TRAP_IN = fc_cam((-5.2, 7.6, 12.0, 26.4), pitch=50)
+C_DEEP_IN = fc_cam((-7.6, 7.6, 3.0, 26.4))
 C_FULL_P, C_PRESS_P, C_TRAPW_P, C_BACK_P = panel(C_FULL), panel(C_PRESS), panel(C_TRAPW), panel(C_BACK)
 C_SUM = lpanel(C_PRESS)
 C_INTRO = {**C_FULL, 'yaw': 64, 'pitch': 40, 'dist': r3(C_FULL['dist'] * 0.92)}
@@ -90,6 +95,12 @@ def orbit(c, d=8):
 
 def hold(c, t0, t1, k=0.96):
     return [key(t0, c), key(t1, push(c, k), 'linear')]
+
+
+def entry(cin, keys, h):
+    """V2 SYS-9: open on the widened camera cin, hold it h s, then continue to the shot's own keys"""
+    t0 = keys[0]['at']
+    return [key(t0, cin), key(t0 + h, cin)] + keys[1:]
 
 
 def drift(c, t0, t1, d=6, k=0.95):
@@ -281,7 +292,7 @@ def build(words, voice, music=None):
     gn2 = W(4, 'Not', 1)
     clip('01-not-221', t0, gn2 - 0.1, 'cmp221', [(t0, 3.4), (gn2 - 0.1, 4.6)], drift(C_PRESS, t0, gn2 - 0.1, 6, 0.95),
          [ring('X5', t0 + 0.2, gn2 - 0.1, WHITE, 1.05), protect(t0 + 0.3, gn2 - 0.1, ('X5',))], [pin('X5', 'ONE SAFETY', W(4, 'safety') - 0.4, gn2 - 0.1, 'white')], maxv=0.6)
-    item('caption', t0 + 0.1, gn2 - 0.1, text='NOT THE 2-2-1 PRESS · IT KEEPS ONE SAFETY', sub='E2AL-010', tone='white')
+    item('caption', t0 + 0.1, gn2 - 0.1, text='NOT THE 2-2-1 PRESS · IT KEEPS ONE SAFETY', sub='The 2-2-1 Full-Court Press', tone='white')
     clip('01-not-zone', gn2 - 0.1, t1, 'reverse', [(gn2 - 0.1, mr['zone'] - 0.6), (t1, DUR['reverse'])], drift(C_FRONT, gn2 - 0.1, t1, -6, 0.95),
          [links(gn2, t1), CL(gn2, t1, WHITE)], maxv=0.5)
     item('caption', gn2, t1 + 0.1, text='NOT THE 2-1-2 ZONE · IT WAITS IN THE HALF COURT', tone='white')
@@ -304,7 +315,7 @@ def build(words, voice, music=None):
          [pin('X1', 'INSIDE SHOULDER', gin, W(8, 'length') - 0.1, 'gold'), pin('X1', 'ARM’S LENGTH · NO REACH', W(8, 'length'), gtu - 0.1, 'gold'),
           pin('O1', 'TO THE SIDELINE', gtu, t1, 'white')], maxv=0.7)
     t0, t1 = t1, nxt(10)
-    clip('02-sink', t0, t1, 'trap', [(t0, mt['steer'] + 0.6), (t1, mt['trigger'] - 0.3)], drift(C_TRAPW, t0, t1, -6, 0.95),
+    clip('02-sink', t0, t1, 'trap', [(t0, mt['steer'] + 0.6), (t1, mt['trigger'] - 0.3)], entry(C_TRAPW_IN, drift(C_TRAPW, t0, t1, -6, 0.95), 1.1),
          [ring('X2', S(9), t1, GOLD, 1.0, True), space(1.6, 19.4, W(9, 'closes'), t1, 1.1)], [pin('X2', 'SINKS · CLOSES THE MIDDLE', S(9) + 0.3, t1, 'gold')], maxv=0.6)
     item('caption', W(9, 'closes'), t1 + 0.1, text='THE PARTNER CLOSES THE CENTRAL DRIVING LANE')
     t0, t1 = t1, chcut(3)
@@ -322,11 +333,11 @@ def build(words, voice, music=None):
     item('caption', W(12, 'Every'), t1 + 0.1, text='EVERY FORWARD PASS MUST GET PAST HIM')
     t0, t1 = t1, nxt(14)
     gfl, gju = W(13, 'floats'), W(13, 'jumps')
-    clip('03-jump', t0, t1, 'intercept', [(t0, mi['steer'] + 0.3), (gfl, mi['lob']), (gju, mi['p_float_c'] - 0.2), (t1, mi['run'] + 0.6)], drift(C_TRAPW, t0, t1, 5, 0.95),
+    clip('03-jump', t0, t1, 'intercept', [(t0, mi['steer'] + 0.3), (gfl, mi['lob']), (gju, mi['p_float_c'] - 0.2), (t1, mi['run'] + 0.6)], entry(C_TRAPW_IN, drift(C_TRAPW, t0, t1, 5, 0.95), 0.9),
          passes('intercept', 2, 99, t0, t1) + [ring('X3', S(13), t1, GOLD, 1.0, True), lane('O1', 'O3', S(13) + 0.2, gfl, WHITE)],
          [pin('X3', 'READS THE EYES', S(13) + 0.2, gju - 0.1, 'gold'), pin('X3', 'INTERCEPTED', W(13, 'it') + 0.1, t1, 'gold')], maxv=0.9)
     t0, t1 = t1, nxt(15)
-    clip('03-control', t0, t1, 'middle', [(t0, mm['p_mid'] - 0.4), (W(14, 'stops'), mm['p_mid_c'] + 0.05), (t1, mm['dig'] + 0.7)], drift(C_TRAPW, t0, t1, -6, 0.95),
+    clip('03-control', t0, t1, 'middle', [(t0, mm['p_mid'] - 0.4), (W(14, 'stops'), mm['p_mid_c'] + 0.05), (t1, mm['dig'] + 0.7)], entry(C_TRAPW_IN, drift(C_TRAPW, t0, t1, -6, 0.95), 1.2),
          passes('middle', 0, mm['p_mid'] + 0.1, t0, t1) + [ring('X3', t0 + 0.2, t1, GOLD, 1.0)],
          [pin('X3', 'ONLY WHEN SURE', S(14) + 0.3, W(14, 'If') - 0.1, 'gold'), pin('X3', 'STOPS IT IN FRONT', W(14, 'stops'), t1, 'gold')], maxv=0.7)
     item('caption', S(14), W(14, 'If') - 0.1, text='CONTROLLED INTERCEPTIONS · ONLY WHEN HE IS SURE')
@@ -340,7 +351,7 @@ def build(words, voice, music=None):
     cut['ch4'] = t0 = chcut(4)
     chapter(4, t0, 'Two at home')
     t1 = nxt(18)
-    clip('04-home', t0, t1, 'trap', [(t0, mt['catch']), (t1, mt['steer'] + 1.4)], drift(C_DEEP, t0, t1, 6, 0.95),
+    clip('04-home', t0, t1, 'trap', [(t0, mt['catch']), (t1, mt['steer'] + 1.4)], entry(C_DEEP_IN, drift(C_DEEP, t0, t1, 6, 0.95), 1.8),
          [DEEP(S(17), t1), protect(S(17), t1, ('X4', 'X5')), cov('X5', 'O5', W(17, 'deeper') - 0.2, t1, GOLD)],
          [pin('X4', 'DEEP PAIR', S(17) + 0.3, t1, 'gold')], maxv=0.8)
     item('caption', W(17, 'Always'), t1 + 0.1, text='ALWAYS DEEPER THAN THE DEEPEST ATTACKER')
@@ -433,7 +444,7 @@ def build(words, voice, music=None):
     clip('07-flash', t0, t1, 'middle', [(t0, mm['catch']), (t1, mm['p_mid'] + 0.1)], drift(C_BACK, t0, t1, 6, 0.95),
          [ring('O3', S(34), t1, WHITE, 1.0), space(1.4, 20.0, S(34) + 0.3, t1, 1.0, WHITE)], [pin('O3', 'BEHIND THE FRONT LINE', S(34) + 0.3, t1, 'white')], maxv=0.8)
     t0, t1 = t1, nxt(36)
-    clip('07-stop', t0, t1, 'middle', [(t0, mm['p_mid'] + 0.1), (W(35, 'stops'), mm['p_mid_c']), (t1, mm['dig'] + 0.5)], drift(C_TRAP, t0, t1, -5, 0.95),
+    clip('07-stop', t0, t1, 'middle', [(t0, mm['p_mid'] + 0.1), (W(35, 'stops'), mm['p_mid_c']), (t1, mm['dig'] + 0.5)], entry(C_TRAP_IN, drift(C_TRAP, t0, t1, -5, 0.95), 0.9),
          passes('middle', 0, mm['p_mid'] + 0.1, t0, t1) + [ring('X3', S(35), t1, GOLD, 1.0, True)],
          [pin('X3', 'STOPS IT IN FRONT · NO LUNGE', W(35, 'stops'), t1, 'gold')], maxv=0.7)
     t0, t1 = t1, nxt(37)
@@ -496,6 +507,7 @@ def build(words, voice, music=None):
         ps = [e['t0'] for e in PL[k]['ball'] if e['type'] == 'pass' and e['t0'] > M[k]['trap']]
         fade = ps[0] if ps else None
         return [trapz('O1', TR, M[k]['trap'], fr, to, fade=(fade + 0.2) if fade else None)]
+    GOOD_IN = {1: C_TRAPW_IN, 3: C_DEEP_IN, 4: C_TRAPW_IN}   # V2 SYS-9: fixes #2, #4, #5 open with O1 + the ball in frame
     for i, (k, (cw, cn), bad, ev, txt, rb, good, pg, fix, rg, bc, cm) in enumerate(MI):
         a = r3(cut['ch9'] + 2.6) if i == 0 else nxt(k)
         if i == 0:
@@ -506,7 +518,7 @@ def build(words, voice, music=None):
         p_start = max(0.0, p_end - 1.0 * (gc - a))
         clip(f'09-m{i + 1}-bad', a, gc, bad, [(a, p_start), (gc, p_end)], [key(a, bc), key(gc, push(bc, 0.96), 'linear')],
              passes(bad, 0, 99, a, gc, RED) + tzone(bad, a, gc) + [ring(p, a + 0.3, gc, RED, 1.05) for p in rb], maxv=1.12)
-        clip(f'09-m{i + 1}-good', gc, b, good, [(gc, pg), (b, min(DUR[good], pg + 1.0 * (b - gc)))], [key(gc, cm), key(b, push(cm, 0.96), 'linear')],
+        clip(f'09-m{i + 1}-good', gc, b, good, [(gc, pg), (b, min(DUR[good], pg + 1.0 * (b - gc)))], entry(GOOD_IN[i], [key(gc, cm), key(b, push(cm, 0.96), 'linear')], 1.0) if i in GOOD_IN else [key(gc, cm), key(b, push(cm, 0.96), 'linear')],
              passes(good, pg - 0.5, 99, gc, b, GOLD) + tzone(good, gc, b) + [ring(p, gc + 0.1, b, GOLD, 1.05, True) for p in rg], maxv=1.12)
         va = max(a, S(k) - 0.2)
         item('verdict', va + 0.02, gc, kind='mistake', label=f'MISTAKE #{i + 1}', hold=1.4)
@@ -548,7 +560,7 @@ def build(words, voice, music=None):
     a, b = nxt(54), nxt(55)
     gtr, gpm, gpk = W(54, 'trapped'), W(54, 'pass'), W(54, 'picked')
     clip('10-replay2', a, b, 'trap', [(a, mt['steer'] + 0.2), (gtr, mt['trap'] - 0.5), (gpm, mt['lob'] - 0.4), (gpk, mt['p_lob_c'] - 0.1), (b, mt['run'] + 0.9)],
-         [key(a, C_TRAPW), key(b, push(C_TRAPW, 0.95), 'linear')],
+         entry(C_TRAPW_IN, [key(a, C_TRAPW), key(b, push(C_TRAPW, 0.95), 'linear')], 1.0),   # V2 SYS-9
          passes('trap', 0, 99, a, b) + [{**trapz('O1', TR, mt['trap'], None, None, fade=mt['lob'] + 0.2), 'pfrom': mt['trap'] - 0.3}],
          [{**pin('X1', 'TURNS IT', None, None, 'gold'), 'pfrom': mt['steer'] + 0.2, 'pto': mt['trigger']},
           {**pin('X3', 'TRAP FROM THE FRONT', None, None, 'gold'), 'pfrom': mt['trigger'] + 0.1, 'pto': mt['lob'] - 0.2},

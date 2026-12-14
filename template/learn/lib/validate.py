@@ -192,7 +192,7 @@ def check_play(pl):
         ck('2-1-2 zone: the rim is never empty for more than 0.8 s (defender <= 2.8 m)', worst[0] <= 0.8 or pl.get('rimOpenTaught'),
            f'longest gap {worst[0]:.2f} s ending {worst[1]}')
     # SYS-1 (13 Dec 2026, owner QA): offensive three seconds (FIBA OBR 2026 art. 26). An attacker is "inside" when his centre
-    # is within 0.15 m of the restricted area (|x| <= 2.60, y <= 5.95; full court: the basket he attacks). The count runs only
+    # is within 0.15 m of the restricted area (|x| <= 2.60, y <= 5.95; full court: only the basket he attacks, y = 0 end). The count runs only
     # while the offence controls the ball (first ball event -> first shot / layup / defensive possession); it pauses while a
     # shot or layup gesture is under way (t0 - 0.6 -> release) and while the player himself dribbles towards the rim; it resets
     # when he leaves the zone or at a shot. FAIL above 2.8 s.
@@ -204,9 +204,11 @@ def check_play(pl):
     full = pl.get('court') == 'full'
 
     def in_zone(p):
+        # full court (E2AL-025 V2 fix): only the restricted area of the basket the offense ATTACKS (y = 0 end); art. 26 does not
+        # apply in the backcourt (the inbounder and the press break near the own basket were false positives)
         if abs(p[0]) > 2.60:
             return False
-        return p[1] <= 5.95 or (full and p[1] >= 28.0 - 5.95)
+        return p[1] <= 5.95
 
     t3 = []
     for k in OFF:
