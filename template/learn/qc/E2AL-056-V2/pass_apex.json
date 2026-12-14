@@ -1,0 +1,205 @@
+{
+ "cap": 3.4,
+ "rows": [
+  {
+   "play": "e2al56-cbackdoor",
+   "pass": "O5→O2 handoff",
+   "t0": 1.9,
+   "t1": 2.12,
+   "apex": 1.1,
+   "at": 1.97
+  },
+  {
+   "play": "e2al56-cdouble",
+   "pass": "O5→O2 handoff",
+   "t0": 1.9,
+   "t1": 2.12,
+   "apex": 1.1,
+   "at": 1.97
+  },
+  {
+   "play": "e2al56-cdouble",
+   "pass": "O2→O1 handoff",
+   "t0": 4.8,
+   "t1": 5.02,
+   "apex": 1.05,
+   "at": 4.88
+  },
+  {
+   "play": "e2al56-crescreen",
+   "pass": "O5→O2 handoff",
+   "t0": 1.9,
+   "t1": 2.12,
+   "apex": 1.1,
+   "at": 1.98
+  },
+  {
+   "play": "e2al56-fakegood",
+   "pass": "O5→O2 chest",
+   "t0": 4.35,
+   "t1": 4.875,
+   "apex": 1.74,
+   "at": 4.59
+  },
+  {
+   "play": "e2al56-g1",
+   "pass": "O5→O2 handoff",
+   "t0": 1.9,
+   "t1": 2.12,
+   "apex": 1.1,
+   "at": 1.98
+  },
+  {
+   "play": "e2al56-g2",
+   "pass": "O5→O2 handoff",
+   "t0": 1.9,
+   "t1": 2.12,
+   "apex": 1.1,
+   "at": 2.06
+  },
+  {
+   "play": "e2al56-g3",
+   "pass": "O5→O2 handoff",
+   "t0": 1.9,
+   "t1": 2.12,
+   "apex": 1.11,
+   "at": 2.08
+  },
+  {
+   "play": "e2al56-g3",
+   "pass": "O2→O5 overhead",
+   "t0": 3.15,
+   "t1": 3.932,
+   "apex": 2.48,
+   "at": 3.48
+  },
+  {
+   "play": "e2al56-hedge",
+   "pass": "O5→O2 handoff",
+   "t0": 1.9,
+   "t1": 2.12,
+   "apex": 1.11,
+   "at": 2.07
+  },
+  {
+   "play": "e2al56-mearly",
+   "pass": "O5→O2 bounce",
+   "t0": 2.295,
+   "t1": 3,
+   "apex": 1.46,
+   "at": 2.29
+  },
+  {
+   "play": "e2al56-mhold",
+   "pass": "O5→O2 handoff",
+   "t0": 1.9,
+   "t1": 2.12,
+   "apex": 1.11,
+   "at": 1.99
+  },
+  {
+   "play": "e2al56-mnocall",
+   "pass": "O5→O2 handoff",
+   "t0": 1.9,
+   "t1": 2.12,
+   "apex": 1.1,
+   "at": 1.97
+  },
+  {
+   "play": "e2al56-mnocall",
+   "pass": "O2→O5 bounce",
+   "t0": 3.35,
+   "t1": 4.107,
+   "apex": 1.45,
+   "at": 3.35
+  },
+  {
+   "play": "e2al56-mnorecover",
+   "pass": "O5→O2 handoff",
+   "t0": 1.9,
+   "t1": 2.12,
+   "apex": 1.11,
+   "at": 2.07
+  },
+  {
+   "play": "e2al56-mnorecover",
+   "pass": "O2→O5 overhead",
+   "t0": 3.5,
+   "t1": 4.282,
+   "apex": 2.45,
+   "at": 3.84
+  },
+  {
+   "play": "e2al56-mweak",
+   "pass": "O5→O2 handoff",
+   "t0": 1.9,
+   "t1": 2.12,
+   "apex": 1.1,
+   "at": 2.07
+  },
+  {
+   "play": "e2al56-mweak",
+   "pass": "O2→O3 bounce",
+   "t0": 3.95,
+   "t1": 4.704,
+   "apex": 1.45,
+   "at": 3.95
+  },
+  {
+   "play": "e2al56-over",
+   "pass": "O5→O2 handoff",
+   "t0": 1.9,
+   "t1": 2.12,
+   "apex": 1.1,
+   "at": 1.97
+  },
+  {
+   "play": "e2al56-over",
+   "pass": "O2→O5 chest",
+   "t0": 4.5,
+   "t1": 5.014,
+   "apex": 1.72,
+   "at": 4.76
+  },
+  {
+   "play": "e2al56-problem",
+   "pass": "O5→O2 handoff",
+   "t0": 1.9,
+   "t1": 2.12,
+   "apex": 1.1,
+   "at": 2.07
+  },
+  {
+   "play": "e2al56-spost",
+   "pass": "O5→O2 handoff",
+   "t0": 1.9,
+   "t1": 2.12,
+   "apex": 1.1,
+   "at": 1.97
+  },
+  {
+   "play": "e2al56-switch",
+   "pass": "O5→O2 handoff",
+   "t0": 1.9,
+   "t1": 2.12,
+   "apex": 1.1,
+   "at": 1.97
+  },
+  {
+   "play": "e2al56-under",
+   "pass": "O5→O2 handoff",
+   "t0": 1.9,
+   "t1": 2.12,
+   "apex": 1.1,
+   "at": 1.97
+  },
+  {
+   "play": "e2al56-ushoot",
+   "pass": "O5→O2 handoff",
+   "t0": 1.9,
+   "t1": 2.12,
+   "apex": 1.11,
+   "at": 2
+  }
+ ]
+}

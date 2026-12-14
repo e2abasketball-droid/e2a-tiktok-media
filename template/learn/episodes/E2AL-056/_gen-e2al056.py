@@ -454,7 +454,10 @@ def build(words, voice, music=None):
     item('caption', S(34) + 0.1, t1, text='THE BACKDOOR CUT', tone='red')
     t0, t1 = seg(35)
     sh('07-lowman', 35, 'deny', dn['backdoor'] - 0.3, dn['stepin'] + 0.4, same(CAM_DHO, t0, t1, 0.96), [ring('X4', S(35), t1, GOLD, 1.0, True)],
-       [{**pin('X4', 'STEPS IN FRONT', None, None, 'gold'), 'pfrom': dn['stepin'] - 0.3, 'pto': dn['stepin'] + 0.4}])
+       # C-056-1 (V2, SYS-3): the X4 call and the X4 pin share one anchor, so they play one after the other: 'BACKDOOR!' from the
+       # call until just before the step-in, then 'STEPS IN FRONT' (calls=False here: the call is drawn by hand)
+       [{**pin('X4', 'BACKDOOR!', None, None, 'white', 26), 'pfrom': dn['call_x4'], 'pto': dn['stepin'] - 0.35},
+        {**pin('X4', 'STEPS IN FRONT', None, None, 'gold'), 'pfrom': dn['stepin'] - 0.3, 'pto': dn['stepin'] + 0.4}], calls=False)
     item('caption', S(35), t1, text='THE LOW MAN WAITS IN THE LANE · STEPS IN FRONT OF THE CUTTER')
     t0, t1 = seg(36)
     sh('07-pressure', 36, 'deny', dn['stepin'] - 0.6, DUR['deny'] - 0.3, same(CAM_DHO, t0, t1), [ring('X5', S(36), t1, GOLD, 1.0, True), plane('O5', 'O2', S(36), t1, RED)],

@@ -1,0 +1,111 @@
+{
+ "limit": 3.0,
+ "target": 2.8,
+ "plays": {
+  "e2al56-cbackdoor": [],
+  "e2al56-cdouble": [],
+  "e2al56-crescreen": [
+   {
+    "player": "O5",
+    "dwell": 1.5,
+    "from": 5.8,
+    "to": 7.3
+   }
+  ],
+  "e2al56-deny": [],
+  "e2al56-fakebad": [
+   {
+    "player": "O5",
+    "dwell": 1.78,
+    "from": 3.08,
+    "to": 4.855
+   }
+  ],
+  "e2al56-fakegood": [],
+  "e2al56-g1": [],
+  "e2al56-g2": [
+   {
+    "player": "O5",
+    "dwell": 0.6,
+    "from": 4.28,
+    "to": 4.88
+   }
+  ],
+  "e2al56-g3": [
+   {
+    "player": "O5",
+    "dwell": 2.09,
+    "from": 3.08,
+    "to": 5.168
+   }
+  ],
+  "e2al56-g4": [],
+  "e2al56-hedge": [
+   {
+    "player": "O5",
+    "dwell": 2.92,
+    "from": 3.48,
+    "to": 6.4
+   }
+  ],
+  "e2al56-mearly": [
+   {
+    "player": "O2",
+    "dwell": 0.95,
+    "from": 3.0,
+    "to": 3.953
+   }
+  ],
+  "e2al56-mhold": [],
+  "e2al56-mnocall": [
+   {
+    "player": "O5",
+    "dwell": 2.34,
+    "from": 3.2,
+    "to": 5.541
+   }
+  ],
+  "e2al56-mnorecover": [
+   {
+    "player": "O5",
+    "dwell": 2.08,
+    "from": 3.48,
+    "to": 5.557
+   }
+  ],
+  "e2al56-mweak": [
+   {
+    "player": "O3",
+    "dwell": 1.3,
+    "from": 4.04,
+    "to": 5.337
+   }
+  ],
+  "e2al56-over": [],
+  "e2al56-problem": [
+   {
+    "player": "O2",
+    "dwell": 1.78,
+    "from": 3.8,
+    "to": 5.579
+   },
+   {
+    "player": "O5",
+    "dwell": 2.0,
+    "from": 3.56,
+    "to": 5.56
+   }
+  ],
+  "e2al56-spost": [],
+  "e2al56-switch": [
+   {
+    "player": "O5",
+    "dwell": 2.02,
+    "from": 4.28,
+    "to": 6.3
+   }
+  ],
+  "e2al56-under": [],
+  "e2al56-ushoot": []
+ }
+}

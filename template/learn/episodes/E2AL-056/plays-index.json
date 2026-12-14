@@ -350,7 +350,7 @@
  },
  "e2al56-mnorecover": {
   "title": "E2AL-056 mistake: no recovery after the hedge",
-  "duration": 7.54,
+  "duration": 7.122,
   "marks": {
    "start": 0.0,
    "bring": 0.3,
@@ -366,13 +366,13 @@
    "roll": 2.5,
    "error": 3.1,
    "p_roll": 3.5,
-   "p_roll_c": 4.705,
-   "layup": 5.94,
-   "layup_in": 6.34,
-   "gather": 5.342,
+   "p_roll_c": 4.282,
+   "layup": 5.522,
+   "layup_in": 5.922,
+   "gather": 4.924,
    "dhoscreen": 1.92,
    "dhoscreen_hit": 2.32,
-   "end": 7.54
+   "end": 7.122
   },
   "cov": "hedge-norecover"
  },
@@ -426,7 +426,7 @@
  },
  "e2al56-g3": {
   "title": "E2AL-056 game 3: hedge, the giver slips behind it, the low man is late",
-  "duration": 7.121,
+  "duration": 6.733,
   "marks": {
    "start": 0.0,
    "bring": 0.3,
@@ -440,13 +440,13 @@
    "slip": 2.23,
    "late": 3.05,
    "p_slip": 3.15,
-   "p_slip_c": 4.339,
-   "layup": 5.521,
-   "layup_in": 5.921,
-   "gather": 4.923,
+   "p_slip_c": 3.932,
+   "layup": 5.133,
+   "layup_in": 5.533,
+   "gather": 4.535,
    "dhoscreen": 1.92,
    "dhoscreen_hit": 2.32,
-   "end": 7.121
+   "end": 6.733
   },
   "cov": "g-hedge"
  },
