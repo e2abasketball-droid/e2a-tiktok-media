@@ -1,0 +1,389 @@
+{
+ "cap": 3.4,
+ "rows": [
+  {
+   "play": "e2al55-c1-active",
+   "pass": "O4→O1 overhead",
+   "t0": 1.928,
+   "t1": 2.71,
+   "apex": 2.36,
+   "at": 2.23
+  },
+  {
+   "play": "e2al55-c1-active",
+   "pass": "O1→O4 chest",
+   "t0": 3.71,
+   "t1": 4.366,
+   "apex": 1.88,
+   "at": 4.06
+  },
+  {
+   "play": "e2al55-c1-static",
+   "pass": "O4→O1 overhead",
+   "t0": 1.928,
+   "t1": 2.71,
+   "apex": 2.36,
+   "at": 2.23
+  },
+  {
+   "play": "e2al55-c2-designated",
+   "pass": "O4→O1 chest",
+   "t0": 2.704,
+   "t1": 3.627,
+   "apex": 2.38,
+   "at": 3.15
+  },
+  {
+   "play": "e2al55-c2-run",
+   "pass": "O4→O2 overhead",
+   "t0": 2.128,
+   "t1": 2.91,
+   "apex": 2.39,
+   "at": 2.44
+  },
+  {
+   "play": "e2al55-c3-return",
+   "pass": "O4→O1 chest",
+   "t0": 0.9,
+   "t1": 1.758,
+   "apex": 2.24,
+   "at": 1.31
+  },
+  {
+   "play": "e2al55-c3-return",
+   "pass": "O1→O4 chest",
+   "t0": 3.608,
+   "t1": 4.221,
+   "apex": 1.84,
+   "at": 3.92
+  },
+  {
+   "play": "e2al55-c4-denied",
+   "pass": "O4→O1 chest",
+   "t0": 0.9,
+   "t1": 1.758,
+   "apex": 2.24,
+   "at": 1.31
+  },
+  {
+   "play": "e2al55-c4-denied",
+   "pass": "O1→O4 chest",
+   "t0": 3.508,
+   "t1": 4.105,
+   "apex": 1.82,
+   "at": 3.82
+  },
+  {
+   "play": "e2al55-c4-denied",
+   "pass": "O4→O3 chest",
+   "t0": 5.305,
+   "t1": 6.004,
+   "apex": 1.96,
+   "at": 5.64
+  },
+  {
+   "play": "e2al55-c4-rev-221",
+   "pass": "O4→O1 chest",
+   "t0": 0.9,
+   "t1": 1.758,
+   "apex": 2.24,
+   "at": 1.31
+  },
+  {
+   "play": "e2al55-c4-rev-221",
+   "pass": "O1→O4 chest",
+   "t0": 3.508,
+   "t1": 4.105,
+   "apex": 1.82,
+   "at": 3.82
+  },
+  {
+   "play": "e2al55-c4-rev-221",
+   "pass": "O4→O2 chest",
+   "t0": 5.105,
+   "t1": 6.052,
+   "apex": 2.48,
+   "at": 5.57
+  },
+  {
+   "play": "e2al55-c4-rev-221",
+   "pass": "O2→O5 chest",
+   "t0": 8.839,
+   "t1": 9.513,
+   "apex": 1.97,
+   "at": 9.17
+  },
+  {
+   "play": "e2al55-c4-rev-dia",
+   "pass": "O4→O1 overhead",
+   "t0": 1.928,
+   "t1": 2.71,
+   "apex": 2.36,
+   "at": 2.23
+  },
+  {
+   "play": "e2al55-c4-rev-dia",
+   "pass": "O1→O4 chest",
+   "t0": 3.71,
+   "t1": 4.421,
+   "apex": 1.95,
+   "at": 4.08
+  },
+  {
+   "play": "e2al55-c4-rev-dia",
+   "pass": "O4→O2 chest",
+   "t0": 5.421,
+   "t1": 6.368,
+   "apex": 2.48,
+   "at": 5.89
+  },
+  {
+   "play": "e2al55-c4-rev-dia",
+   "pass": "O2→O3 chest",
+   "t0": 9.513,
+   "t1": 10.249,
+   "apex": 2.03,
+   "at": 9.86
+  },
+  {
+   "play": "e2al55-c5-middle",
+   "pass": "O4→O1 chest",
+   "t0": 0.9,
+   "t1": 1.758,
+   "apex": 2.24,
+   "at": 1.31
+  },
+  {
+   "play": "e2al55-c5-middle",
+   "pass": "O1→O4 overhead",
+   "t0": 4.799,
+   "t1": 5.573,
+   "apex": 2.32,
+   "at": 5.13
+  },
+  {
+   "play": "e2al55-c6-denied",
+   "pass": "O4→O1 chest",
+   "t0": 2.604,
+   "t1": 3.486,
+   "apex": 2.29,
+   "at": 3.02
+  },
+  {
+   "play": "e2al55-c6-denied",
+   "pass": "O1→O3 chest",
+   "t0": 7.742,
+   "t1": 8.468,
+   "apex": 1.95,
+   "at": 8.11
+  },
+  {
+   "play": "e2al55-c6-gng",
+   "pass": "O4→O1 chest",
+   "t0": 2.604,
+   "t1": 3.486,
+   "apex": 2.29,
+   "at": 3.02
+  },
+  {
+   "play": "e2al55-c6-gng",
+   "pass": "O1→O4 chest",
+   "t0": 5.961,
+   "t1": 6.561,
+   "apex": 1.8,
+   "at": 6.28
+  },
+  {
+   "play": "e2al55-c7-screen-ball",
+   "pass": "O4→O1 chest",
+   "t0": 2.604,
+   "t1": 3.486,
+   "apex": 2.29,
+   "at": 3.02
+  },
+  {
+   "play": "e2al55-c7-screen-rec",
+   "pass": "O4→O1 chest",
+   "t0": 2.283,
+   "t1": 3.165,
+   "apex": 2.29,
+   "at": 2.7
+  },
+  {
+   "play": "e2al55-c7-screen-rec",
+   "pass": "O1→O3 overhead",
+   "t0": 8.946,
+   "t1": 9.65,
+   "apex": 2.17,
+   "at": 9.23
+  },
+  {
+   "play": "e2al55-m-follow",
+   "pass": "O4→O1 overhead",
+   "t0": 1.928,
+   "t1": 2.71,
+   "apex": 2.36,
+   "at": 2.23
+  },
+  {
+   "play": "e2al55-m-force",
+   "pass": "O4→O1 overhead",
+   "t0": 1.928,
+   "t1": 2.71,
+   "apex": 2.36,
+   "at": 2.23
+  },
+  {
+   "play": "e2al55-m-force",
+   "pass": "O1→X1 chest",
+   "t0": 3.81,
+   "t1": 3.96,
+   "apex": 1.35,
+   "at": 3.91
+  },
+  {
+   "play": "e2al55-m-illegal",
+   "pass": "O4→O2 chest",
+   "t0": 2.15,
+   "t1": 2.996,
+   "apex": 2.26,
+   "at": 2.56
+  },
+  {
+   "play": "e2al55-m-lane",
+   "pass": "O4→O1 chest",
+   "t0": 0.9,
+   "t1": 1.758,
+   "apex": 2.24,
+   "at": 1.31
+  },
+  {
+   "play": "e2al55-m-lane",
+   "pass": "O1→O3 chest",
+   "t0": 9.093,
+   "t1": 9.88,
+   "apex": 2.06,
+   "at": 9.49
+  },
+  {
+   "play": "e2al55-m-nosafety",
+   "pass": "O4→O1 chest",
+   "t0": 0.9,
+   "t1": 1.758,
+   "apex": 2.24,
+   "at": 1.31
+  },
+  {
+   "play": "e2al55-m-noscan",
+   "pass": "O4→O1 chest",
+   "t0": 0.9,
+   "t1": 1.758,
+   "apex": 2.24,
+   "at": 1.31
+  },
+  {
+   "play": "e2al55-m-noscan",
+   "pass": "O1→O4 chest",
+   "t0": 3.508,
+   "t1": 4.105,
+   "apex": 1.82,
+   "at": 3.82
+  },
+  {
+   "play": "e2al55-m-noscan",
+   "pass": "O4→X2 chest",
+   "t0": 5.405,
+   "t1": 6.14,
+   "apex": 1.98,
+   "at": 5.74
+  },
+  {
+   "play": "e2al55-p1",
+   "pass": "O4→O1 overhead",
+   "t0": 1.928,
+   "t1": 2.71,
+   "apex": 2.36,
+   "at": 2.23
+  },
+  {
+   "play": "e2al55-p1",
+   "pass": "O1→O4 chest",
+   "t0": 3.71,
+   "t1": 4.421,
+   "apex": 1.95,
+   "at": 4.08
+  },
+  {
+   "play": "e2al55-p1",
+   "pass": "O4→O2 chest",
+   "t0": 5.421,
+   "t1": 6.368,
+   "apex": 2.48,
+   "at": 5.89
+  },
+  {
+   "play": "e2al55-p1",
+   "pass": "O2→O3 chest",
+   "t0": 10.774,
+   "t1": 11.414,
+   "apex": 1.87,
+   "at": 11.07
+  },
+  {
+   "play": "e2al55-p1",
+   "pass": "O3→O5 chest",
+   "t0": 13.272,
+   "t1": 14.219,
+   "apex": 2.53,
+   "at": 13.75
+  },
+  {
+   "play": "e2al55-p2",
+   "pass": "O4→O1 chest",
+   "t0": 0.9,
+   "t1": 1.758,
+   "apex": 2.24,
+   "at": 1.31
+  },
+  {
+   "play": "e2al55-p2",
+   "pass": "O1→O4 overhead",
+   "t0": 4.799,
+   "t1": 5.573,
+   "apex": 2.32,
+   "at": 5.13
+  },
+  {
+   "play": "e2al55-p2",
+   "pass": "O4→O3 overhead",
+   "t0": 6.573,
+   "t1": 7.541,
+   "apex": 2.77,
+   "at": 7
+  },
+  {
+   "play": "e2al55-p2",
+   "pass": "O3→O5 bounce",
+   "t0": 8.541,
+   "t1": 9.488,
+   "apex": 1.38,
+   "at": 8.58
+  },
+  {
+   "play": "e2al55-p3",
+   "pass": "O4→O1 chest",
+   "t0": 2.604,
+   "t1": 3.486,
+   "apex": 2.29,
+   "at": 3.02
+  },
+  {
+   "play": "e2al55-p3",
+   "pass": "O1→O3 overhead",
+   "t0": 10.339,
+   "t1": 11.307,
+   "apex": 2.7,
+   "at": 10.77
+  }
+ ]
+}

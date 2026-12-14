@@ -1,0 +1,1326 @@
+{
+ "pass": 219,
+ "total": 220,
+ "checks": [
+  {
+   "play": "e2al55-c1-active",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al55-c1-active",
+   "check": "bounds (inside the full court; throw-in from behind the endline)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al55-c1-active",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al55-c1-active",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al55-c1-active",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al55-c1-active",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al55-c1-active",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al55-c1-active",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al55-c1-active",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "0"
+  },
+  {
+   "play": "e2al55-c1-active",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al55-c1-static",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al55-c1-static",
+   "check": "bounds (inside the full court; throw-in from behind the endline)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al55-c1-static",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al55-c1-static",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al55-c1-static",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al55-c1-static",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al55-c1-static",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al55-c1-static",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al55-c1-static",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "0"
+  },
+  {
+   "play": "e2al55-c1-static",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al55-c2-designated",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al55-c2-designated",
+   "check": "bounds (inside the full court; throw-in from behind the endline)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al55-c2-designated",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al55-c2-designated",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al55-c2-designated",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al55-c2-designated",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al55-c2-designated",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al55-c2-designated",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al55-c2-designated",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "0"
+  },
+  {
+   "play": "e2al55-c2-designated",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al55-c2-run",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al55-c2-run",
+   "check": "bounds (inside the full court; throw-in from behind the endline)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al55-c2-run",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al55-c2-run",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al55-c2-run",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al55-c2-run",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al55-c2-run",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al55-c2-run",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al55-c2-run",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "0"
+  },
+  {
+   "play": "e2al55-c2-run",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al55-c3-return",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al55-c3-return",
+   "check": "bounds (inside the full court; throw-in from behind the endline)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al55-c3-return",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al55-c3-return",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al55-c3-return",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al55-c3-return",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al55-c3-return",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al55-c3-return",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al55-c3-return",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "0"
+  },
+  {
+   "play": "e2al55-c3-return",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al55-c4-denied",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al55-c4-denied",
+   "check": "bounds (inside the full court; throw-in from behind the endline)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al55-c4-denied",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al55-c4-denied",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al55-c4-denied",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al55-c4-denied",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al55-c4-denied",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al55-c4-denied",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al55-c4-denied",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "0"
+  },
+  {
+   "play": "e2al55-c4-denied",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al55-c4-rev-221",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al55-c4-rev-221",
+   "check": "bounds (inside the full court; throw-in from behind the endline)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al55-c4-rev-221",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al55-c4-rev-221",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al55-c4-rev-221",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al55-c4-rev-221",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al55-c4-rev-221",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al55-c4-rev-221",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al55-c4-rev-221",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "0"
+  },
+  {
+   "play": "e2al55-c4-rev-221",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al55-c4-rev-dia",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al55-c4-rev-dia",
+   "check": "bounds (inside the full court; throw-in from behind the endline)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al55-c4-rev-dia",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al55-c4-rev-dia",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al55-c4-rev-dia",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al55-c4-rev-dia",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al55-c4-rev-dia",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al55-c4-rev-dia",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al55-c4-rev-dia",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "0"
+  },
+  {
+   "play": "e2al55-c4-rev-dia",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al55-c5-middle",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al55-c5-middle",
+   "check": "bounds (inside the full court; throw-in from behind the endline)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al55-c5-middle",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al55-c5-middle",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al55-c5-middle",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al55-c5-middle",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al55-c5-middle",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al55-c5-middle",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al55-c5-middle",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "0"
+  },
+  {
+   "play": "e2al55-c5-middle",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al55-c6-denied",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al55-c6-denied",
+   "check": "bounds (inside the full court; throw-in from behind the endline)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al55-c6-denied",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al55-c6-denied",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al55-c6-denied",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al55-c6-denied",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al55-c6-denied",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al55-c6-denied",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al55-c6-denied",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "0"
+  },
+  {
+   "play": "e2al55-c6-denied",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al55-c6-gng",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al55-c6-gng",
+   "check": "bounds (inside the full court; throw-in from behind the endline)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al55-c6-gng",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al55-c6-gng",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al55-c6-gng",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al55-c6-gng",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al55-c6-gng",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al55-c6-gng",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al55-c6-gng",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "0"
+  },
+  {
+   "play": "e2al55-c6-gng",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al55-c7-screen-ball",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al55-c7-screen-ball",
+   "check": "bounds (inside the full court; throw-in from behind the endline)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al55-c7-screen-ball",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al55-c7-screen-ball",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al55-c7-screen-ball",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al55-c7-screen-ball",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al55-c7-screen-ball",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al55-c7-screen-ball",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al55-c7-screen-ball",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "0"
+  },
+  {
+   "play": "e2al55-c7-screen-ball",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al55-c7-screen-rec",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al55-c7-screen-rec",
+   "check": "bounds (inside the full court; throw-in from behind the endline)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al55-c7-screen-rec",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al55-c7-screen-rec",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al55-c7-screen-rec",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al55-c7-screen-rec",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al55-c7-screen-rec",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al55-c7-screen-rec",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al55-c7-screen-rec",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "0"
+  },
+  {
+   "play": "e2al55-c7-screen-rec",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al55-m-follow",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al55-m-follow",
+   "check": "bounds (inside the full court; throw-in from behind the endline)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al55-m-follow",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al55-m-follow",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al55-m-follow",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al55-m-follow",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al55-m-follow",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al55-m-follow",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al55-m-follow",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "0"
+  },
+  {
+   "play": "e2al55-m-follow",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al55-m-force",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al55-m-force",
+   "check": "bounds (inside the full court; throw-in from behind the endline)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al55-m-force",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al55-m-force",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al55-m-force",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al55-m-force",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al55-m-force",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al55-m-force",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al55-m-force",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "0"
+  },
+  {
+   "play": "e2al55-m-force",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al55-m-illegal",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al55-m-illegal",
+   "check": "bounds (inside the full court; throw-in from behind the endline)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al55-m-illegal",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al55-m-illegal",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al55-m-illegal",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al55-m-illegal",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al55-m-illegal",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al55-m-illegal",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al55-m-illegal",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "0"
+  },
+  {
+   "play": "e2al55-m-illegal",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al55-m-lane",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al55-m-lane",
+   "check": "bounds (inside the full court; throw-in from behind the endline)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al55-m-lane",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al55-m-lane",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al55-m-lane",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al55-m-lane",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al55-m-lane",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al55-m-lane",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al55-m-lane",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "0"
+  },
+  {
+   "play": "e2al55-m-lane",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al55-m-nosafety",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al55-m-nosafety",
+   "check": "bounds (inside the full court; throw-in from behind the endline)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al55-m-nosafety",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al55-m-nosafety",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al55-m-nosafety",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al55-m-nosafety",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al55-m-nosafety",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al55-m-nosafety",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al55-m-nosafety",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "0"
+  },
+  {
+   "play": "e2al55-m-nosafety",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al55-m-noscan",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al55-m-noscan",
+   "check": "bounds (inside the full court; throw-in from behind the endline)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al55-m-noscan",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al55-m-noscan",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al55-m-noscan",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al55-m-noscan",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al55-m-noscan",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al55-m-noscan",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al55-m-noscan",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "0"
+  },
+  {
+   "play": "e2al55-m-noscan",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al55-p1",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al55-p1",
+   "check": "bounds (inside the full court; throw-in from behind the endline)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al55-p1",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al55-p1",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al55-p1",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al55-p1",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al55-p1",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al55-p1",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al55-p1",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "0"
+  },
+  {
+   "play": "e2al55-p1",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al55-p2",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al55-p2",
+   "check": "bounds (inside the full court; throw-in from behind the endline)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al55-p2",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al55-p2",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al55-p2",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al55-p2",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al55-p2",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al55-p2",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al55-p2",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": true,
+   "info": "O5 max 1.20"
+  },
+  {
+   "play": "e2al55-p2",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  },
+  {
+   "play": "e2al55-p3",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al55-p3",
+   "check": "bounds (inside the full court; throw-in from behind the endline)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al55-p3",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al55-p3",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al55-p3",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al55-p3",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al55-p3",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al55-p3",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al55-p3",
+   "check": "three seconds (FIBA art. 26, <= 2.8 s in the restricted area)",
+   "pass": false,
+   "info": "O5 10.18 s from 9.70"
+  },
+  {
+   "play": "e2al55-p3",
+   "check": "pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)",
+   "pass": true,
+   "info": "ok"
+  }
+ ]
+}

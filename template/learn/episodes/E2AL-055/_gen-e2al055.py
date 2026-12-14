@@ -318,7 +318,13 @@ def build(words, voice, music=None):
     gtoday = W(2, 'Today')
     clip('01-series', t0, t1, 'c1-active', [(t0, 0.0), (t1, m1['inbound'] - 0.2)], hold(C_PB, t0, t1), dia(gtoday, t1, WHITE, 0.12),
          [pin(INB, 'TODAY: ONE PLAYER', gtoday, t1, 'gold', 30)], maxv=0.6)
-    item('caption', S(2) + 0.2, gtoday - 0.1, text='E2AL-006 DIAMOND · E2AL-011 2-2-1 · E2AL-019 MAN-TO-MAN')
+    # V2 (audit C-055-2 / SYS-11): the episode numbers left the voice and the screen; the three lessons are named by their
+    # titles. Three titles (31-38 characters each) do not fit one caption (<= 42 characters a line), so they stand in the
+    # key-point panel, one per line, revealed on "We broke three presses" and kept until the clip ends.
+    item('point', S(2) + 0.1, t1, heading='We broke three presses', items=[
+        {'text': 'Breaking a 1-2-1-1 Diamond Press', 'at': r3(S(2) + 0.2)},
+        {'text': 'Breaking a 2-2-1 Full-Court Press', 'at': r3(W(2, 'three') - 0.05)},
+        {'text': 'Breaking Man-to-Man Full-Court Pressure', 'at': r3(W(2, 'presses') + 0.1)}])
     item('caption', gtoday, t1 + 0.1, text='TODAY: THE INBOUNDER')
     t0, t1 = t1, nxt(4)
     gfive = W(3, 'Five')

@@ -131,7 +131,7 @@ def c1_active():
     t2 = r3(c + 0.8)
     c2 = p.pass_('O1', 'O4', t2, 'chest', mark='back')
     p.press(t2, 'BACK', 1, over={'X3': (2.0, 23.9), 'X1': (-1.7, 22.6), 'X2': (5.2, 20.1), 'X4': (0.2, 19.6), 'X5': (0.0, 9.5)},
-            kinds={'X3': 'run'}, react={'X1': 0.9})
+            kinds={'X3': 'run'}, react={'X1': 1.2})   # V2: 0.9 -> 1.2, X1/X3 crossed (0.29 m) once the SYS-2 throw-in landed 0.5 s earlier
     face(p, 'O4', 'rim', c2 + 0.05, c2 + 0.6)
     p.mark('sees', c2 + 0.4)
     p.pb.update({'endsInBackcourt': True})
@@ -203,7 +203,7 @@ def c4_rev_dia():
     t2 = r3(c + 0.55)
     c2 = p.pass_('O1', 'O4', t2, 'chest', mark='back')
     p.press(t2, 'BACK', 1, over={'X3': (2.0, 23.9), 'X1': (-1.7, 22.6), 'X2': (5.6, 19.9), 'X4': (0.2, 19.6), 'X5': (0.0, 9.5)},
-            kinds={'X3': 'run'}, react={'X1': 0.9})
+            kinds={'X3': 'run'}, react={'X1': 0.6})   # V2: 0.9 -> 0.6, X1/X3 0.6 m apart (validate 0.8 m) after the SYS-2 throw-in
     t3 = r3(c2 + 1.0)
     face(p, 'O4', 'O2', c2 + 0.05, t3)                 # eyes already on the weak side
     c3 = p.pass_('O4', 'O2', t3, 'chest', mark='across')
@@ -501,7 +501,7 @@ def m_force():
     p.move('X1', c + 0.15, [(4.05, 22.55)], 'run', tag='sits in the return lane')
     p.mark('covered', c + 0.7)
     t2 = r3(c + 1.1)
-    c3 = p.steal('O1', 'X1', t2, 'chest', fl=0.27, mark='steal')
+    c3 = p.steal('O1', 'X1', t2, 'chest', fl=0.15, mark='steal')   # V2: X1 is 1.2 m away (SYS-2 throw-in), 8 m/s
     p.move('X1', c3 + 0.2, [(3.0, 24.4)], 'jog', tag='takes it the other way')
     p.pb.update({'endsInBackcourt': True})
     return reg(p, mistake='force', system='diamond', end=r3(t2 + 1.6))
@@ -537,7 +537,7 @@ def p1_diamond():
     t2 = r3(c + 0.5)
     c2 = p.pass_('O1', 'O4', t2, 'chest', mark='back')
     p.press(t2, 'BACK', 1, over={'X3': (2.0, 23.9), 'X1': (-1.7, 22.6), 'X2': (5.6, 19.9), 'X4': (0.2, 19.6), 'X5': (0.0, 9.5)},
-            kinds={'X3': 'run'}, react={'X1': 0.9})
+            kinds={'X3': 'run'}, react={'X1': 0.6})   # V2: 0.9 -> 0.6, X1/X3 0.6 m apart (validate 0.8 m) after the SYS-2 throw-in
     t3 = r3(c2 + 1.0)
     face(p, 'O4', 'O2', c2 + 0.05, t3)
     c3 = p.pass_('O4', 'O2', t3, 'chest', mark='across')
@@ -581,7 +581,7 @@ def p2_221():
     p.move('O3', t2 + 0.1, [(-5.4, 7.6)], 'run', tag='left lane')
     p.move('O1', t2 + 0.3, [(5.4, 17.4)], 'run')
     t3 = r3(c2 + 0.75)
-    c3 = p.lob('O4', 'O3', t3, arc=3.2, speed=9.5, mark='ahead')
+    c3 = p.lob('O4', 'O3', t3, arc=3.4, speed=9.5, mark='ahead')   # V2 (C-055-1): SYS-2 caps the flight at the authorised apex; 3.4 keeps it <= 14 m/s
     p.move('X5', t3 + 0.25, [(-3.0, 4.4)], 'run', tag='stops the ball')
     p.move('X4', t3 + 0.2, [(-0.8, 8.0)], 'sprint')
     p.move('O5', c3 - 0.3, [(2.4, 3.6), (1.0, 2.6)], 'cut', tag='cuts to the rim')
