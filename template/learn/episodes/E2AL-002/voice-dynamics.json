@@ -1,6 +1,6 @@
 {
  "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
- "reference_db": -19.17,
+ "reference_db": -19.16,
  "voice_in": {
   "I": -25.3,
   "LRA": 5.7,
@@ -216,9 +216,9 @@
    "text": "Same action. The cutter is called and bumped. The screen is called. The closeout arrives under control, and the gaps stay protected.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.24,
+   "level_in_db": -19.18,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.16
+   "level_out_rel_db": -0.1
   },
   {
    "text": "See the ball and your area. Close out under control: tight with a high hand on a shooter, a step back on a driver, balanced on a player who does both. Protect the gaps. Never collapse without a reason. Recover fast.",
@@ -233,16 +233,16 @@
    "phase": "B",
    "target_off": 0.0,
    "level_in_db": -21.12,
-   "gain_db": 0.45,
-   "level_out_rel_db": -1.65
+   "gain_db": 0.46,
+   "level_out_rel_db": -1.64
   },
   {
    "text": "In a zone, nobody starts on one player. So when the shot goes up, every defender must find a body first.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.76,
+   "level_in_db": -18.68,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.33
+   "level_out_rel_db": 0.41
   },
   {
    "text": "Find the nearest attacker in your area, make contact, and box out. Read the shot: a long miss from the side often comes off on the weak side, so protect it. The top defenders take the long rebounds.",
@@ -265,16 +265,16 @@
    "phase": "B",
    "target_off": 0.0,
    "level_in_db": -20.96,
-   "gain_db": 0.29,
-   "level_out_rel_db": -1.7
+   "gain_db": 0.3,
+   "level_out_rel_db": -1.69
   },
   {
    "text": "Standing still when the ball moves. Move on the pass.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -20.9,
-   "gain_db": 0.23,
-   "level_out_rel_db": -1.45
+   "level_in_db": -21.0,
+   "gain_db": 0.34,
+   "level_out_rel_db": -1.46
   },
   {
    "text": "Two defenders on the same player, by accident. Unless it is a called trap, one takes the ball, and one holds the area.",
@@ -296,9 +296,9 @@
    "text": "Losing the baseline cutter. Call the cut, and bump the cutter.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -21.8,
-   "gain_db": 1.13,
-   "level_out_rel_db": -1.78
+   "level_in_db": -21.7,
+   "gain_db": 1.05,
+   "level_out_rel_db": -1.75
   },
   {
    "text": "Flying at a shooter. Close out under control, with a high hand.",
@@ -313,32 +313,32 @@
    "phase": "B",
    "target_off": 0.0,
    "level_in_db": -21.46,
-   "gain_db": 0.79,
-   "level_out_rel_db": -1.5
+   "gain_db": 0.8,
+   "level_out_rel_db": -1.49
   },
   {
    "text": "No box-out. Find a body before you find the ball.",
    "phase": "B",
    "target_off": 0.0,
    "level_in_db": -21.97,
-   "gain_db": 1.3,
-   "level_out_rel_db": -1.92
+   "gain_db": 1.31,
+   "level_out_rel_db": -1.91
   },
   {
    "text": "Chapter eight. A complete possession, at game speed.",
    "phase": "B",
    "target_off": 0.0,
    "level_in_db": -20.7,
-   "gain_db": 0.03,
-   "level_out_rel_db": -1.66
+   "gain_db": 0.04,
+   "level_out_rel_db": -1.65
   },
   {
    "text": "Now, slowly.",
    "phase": "B",
    "target_off": 0.0,
    "level_in_db": -21.18,
-   "gain_db": 0.51,
-   "level_out_rel_db": -1.32
+   "gain_db": 0.53,
+   "level_out_rel_db": -1.31
   },
   {
    "text": "The reversal moves the zone, and the low defenders swap jobs on the pass.",
@@ -398,7 +398,7 @@
   }
  ],
  "mix": {
-  "I": -14.6,
+  "I": -14.5,
   "LRA": 5.8,
   "TP": -1.5
  }
