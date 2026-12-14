@@ -198,7 +198,7 @@ export const PosterSeg: React.FC<{sg: Poster; fps: number; ty: Typo; accent: str
 };
 
 // ---------------------------------------------------------------- E2A Legacy Outro ('legacy')
-export type Legacy = {type: 'legacy'; from: number; to: number; cutout: string; cutAspect: number; cutH: number; cutCX: number; cutY: number; num: string;
+export type Legacy = {type: 'legacy'; from: number; to: number; /** EP03 (opt-in): may be '' = no athlete cut-out (type-only close) */ cutout: string; cutAspect: number; cutH: number; cutCX: number; cutY: number; num: string;
   path: [number, number][]; dots?: [number, number][]; at: {cut: number; path: [number, number]; lines: number; cta?: number}; lines: string[]; cta?: string; brand?: string; credit?: string; enter?: Enter};
 export const LegacySeg: React.FC<{sg: Legacy; fps: number; ty: Typo; accent: string}> = ({sg, fps, ty, accent}) => {
   const f = useCurrentFrame();
@@ -215,9 +215,11 @@ export const LegacySeg: React.FC<{sg: Legacy; fps: number; ty: Typo; accent: str
   return (
     <AbsoluteFill style={{background: '#050506', overflow: 'hidden'}}>
       <div style={{position: 'absolute', right: -40, top: 120, fontFamily: ty.display, fontWeight: ty.displayW, fontSize: 900, lineHeight: 0.86, color: 'rgba(255,255,255,0.05)'}}>{sg.num}</div>
-      <div style={{position: 'absolute', left: sg.cutCX - cutW / 2, top: sg.cutY, width: cutW, height: sg.cutH, opacity: ck, filter: 'grayscale(0.35) contrast(1.05) brightness(0.92)'}}>
-        <Img src={staticFile(sg.cutout)} style={{width: '100%', height: '100%'}} />
-      </div>
+      {sg.cutout ? (
+        <div style={{position: 'absolute', left: sg.cutCX - cutW / 2, top: sg.cutY, width: cutW, height: sg.cutH, opacity: ck, filter: 'grayscale(0.35) contrast(1.05) brightness(0.92)'}}>
+          <Img src={staticFile(sg.cutout)} style={{width: '100%', height: '100%'}} />
+        </div>
+      ) : null}
       <AbsoluteFill style={{background: 'linear-gradient(180deg, transparent 45%, rgba(5,5,6,0.95) 80%)'}} />
       <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
         {(sg.dots ?? []).map((p, i) => <circle key={i} cx={p[0]} cy={p[1]} r={16} fill="none" stroke="rgba(255,255,255,0.7)" strokeWidth={3} opacity={pk > 0.02 ? 1 : 0} />)}

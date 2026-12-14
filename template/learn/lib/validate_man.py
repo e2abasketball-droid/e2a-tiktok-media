@@ -49,6 +49,12 @@ def check_man(pl):
     log = sorted(meta.get('guardLog', []), key=lambda g: g['t'])
     bad = []
     D = pl['duration']
+    # (2026-12-10, E2AL-052, additive) the defence stops "defending" when it wins the ball: a rebound caught by a defender
+    # or an intercepted pass ends the possession (outlet / transition afterwards is not man-to-man defence)
+    won = [e['t1'] for e in pl['ball'] if (e['type'] == 'reb' and e['player'].startswith('X'))
+           or (e['type'] == 'pass' and (e.get('intercept') or e['to'].startswith('X') and e['from'].startswith('O')))]
+    if won:
+        D = min(D, min(won))
     for k in range(int(D) + 1):
         t = min(D, float(k))
         cur = dict(man)
@@ -56,6 +62,13 @@ def check_man(pl):
             if g['t'] <= t:
                 cur[g['x']] = g['o']
         for x, o in cur.items():
+            # (E2AL-023, additive) a match-up defender returning to his AREA (learnMeta.areaSpots): no man to check; he must
+            # be on his way (within 5 m of the spot, or getting closer)
+            sp = [a for a in meta.get('areaSpots', []) if a['x'] == x and a['t0'] <= t < a['t1']]
+            if sp:
+                if dist(pos(pl, x, t), sp[0]['at']) > 5.0 and dist(pos(pl, x, t), sp[0]['at']) >= dist(pos(pl, x, max(0, t - 0.3)), sp[0]['at']):
+                    bad.append((x, 'area', t))
+                continue
             px, po = pos(pl, x, t), pos(pl, o, t)
             d = dist(px, po)
             helpful = dist(px, RIM) < dist(po, RIM) + 0.3 and d < 6.5
@@ -65,7 +78,10 @@ def check_man(pl):
             # 2026-12-10 E2AL-037 (additive, opt-in): a defender the lesson SHOWS beaten or helping off his man (the read the
             # offense punishes), declared in learnMeta.taught = [{x, t0, t1, why}]
             taught = any(tw['x'] == x and tw['t0'] <= t <= tw['t1'] for tw in meta.get('taught', []))
-            if d > 3.2 and not helpful and not (screened and d < 6.0) and not taught:
+            # E2AL-060 (additive): two defenders exchanging assignments (learn/lib/scramkit.py log) are in transit
+            moving = any(x in (e['init'], e['small']) and e['t_go'] - 0.1 <= t <= max(e['t_arrive'], e['t_small_arrive']) + 0.4
+                         for e in meta.get('exchange', {}).get('exchanges', []))
+            if d > 3.2 and not helpful and not (screened and d < 6.0) and not moving and not taught:
                 bad.append((x, o, t, round(d, 1)))
     ck('defence active (near his man or in help, every second)', not bad, str(bad[:4]))
     return R

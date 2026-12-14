@@ -1,0 +1,415 @@
+{
+ "note": "E2A Hammer Music Automation (owner format). timestamp = edit seconds; source_timestamp = owner WAV seconds; gain_dB relative to the reference music level (0 dB ~ narration loudness); interpolation cosine between points; soft voice ducking (2 dB, 90/700 ms) only where voice priority is high; mixes A/B/C add an overall offset (A -2.5, B 0, C +1 / +1 in voice-free gaps).",
+ "points": [
+  {
+   "timestamp": 0.0,
+   "source_timestamp": 1.2,
+   "gain_dB": -9.0,
+   "interpolation": "cosine",
+   "narrative_event": "HOOK: \"While the entire defense was watching the ball\"",
+   "musical_event": "intro texture (music starts 0.04)",
+   "voice_priority": "high",
+   "reason": "owner hook range -10..-8"
+  },
+  {
+   "timestamp": 2.9,
+   "source_timestamp": 4.1,
+   "gain_dB": -9.0,
+   "interpolation": "cosine",
+   "narrative_event": "pre-reveal",
+   "musical_event": "",
+   "voice_priority": "high",
+   "reason": "hold under the hook line"
+  },
+  {
+   "timestamp": 3.3,
+   "source_timestamp": 4.5,
+   "gain_dB": -6.0,
+   "interpolation": "cosine",
+   "narrative_event": "SPURS REVEAL: \"San Antonio Spurs\" + title",
+   "musical_event": "big section change edit 3.45 (novelty 0.93)",
+   "voice_priority": "medium",
+   "reason": "owner reveal range -7..-5: the first swell, voice keeps talking"
+  },
+  {
+   "timestamp": 4.4,
+   "source_timestamp": 5.6,
+   "gain_dB": -7.0,
+   "interpolation": "cosine",
+   "narrative_event": "\"were already creating their next three-pointer\"",
+   "musical_event": "",
+   "voice_priority": "high",
+   "reason": "settle 1 dB so the payoff words stay clear"
+  },
+  {
+   "timestamp": 7.15,
+   "source_timestamp": 8.35,
+   "gain_dB": -7.0,
+   "interpolation": "cosine",
+   "narrative_event": "end of the hook sentence",
+   "musical_event": "",
+   "voice_priority": "high",
+   "reason": "hold until the phrase ends"
+  },
+  {
+   "timestamp": 7.8,
+   "source_timestamp": 9.0,
+   "gain_dB": -5.5,
+   "interpolation": "cosine",
+   "narrative_event": "music-only breath: 2014 champions photo",
+   "musical_event": "accents 6.1 / 6.5 tail",
+   "voice_priority": "none",
+   "reason": "short breath, no epic lift"
+  },
+  {
+   "timestamp": 8.75,
+   "source_timestamp": 9.95,
+   "gain_dB": -9.0,
+   "interpolation": "cosine",
+   "narrative_event": "HISTORY: \"In 2014, Gregg Popovich's Spurs...\"",
+   "musical_event": "",
+   "voice_priority": "high",
+   "reason": "owner history range -10..-8, level reached 250 ms before \"In\""
+  },
+  {
+   "timestamp": 14.6,
+   "source_timestamp": 15.8,
+   "gain_dB": -9.0,
+   "interpolation": "cosine",
+   "narrative_event": "end \"collective basketball\"",
+   "musical_event": "",
+   "voice_priority": "high",
+   "reason": "hold"
+  },
+  {
+   "timestamp": 15.2,
+   "source_timestamp": 16.4,
+   "gain_dB": -7.5,
+   "interpolation": "cosine",
+   "narrative_event": "breath before THE HAMMER ACTION",
+   "musical_event": "",
+   "voice_priority": "none",
+   "reason": "small +1.5 dB breath"
+  },
+  {
+   "timestamp": 15.7,
+   "source_timestamp": 16.9,
+   "gain_dB": -9.5,
+   "interpolation": "cosine",
+   "narrative_event": "\"and the hammer action was a perfect example\"",
+   "musical_event": "",
+   "voice_priority": "high",
+   "reason": "title line, voice first"
+  },
+  {
+   "timestamp": 18.4,
+   "source_timestamp": 19.6,
+   "gain_dB": -9.5,
+   "interpolation": "cosine",
+   "narrative_event": "end of the history block",
+   "musical_event": "section edit 18.45 (novelty 0.22)",
+   "voice_priority": "high",
+   "reason": "hold"
+  },
+  {
+   "timestamp": 18.9,
+   "source_timestamp": 20.1,
+   "gain_dB": -8.0,
+   "interpolation": "cosine",
+   "narrative_event": "formation pins, music-only",
+   "musical_event": "",
+   "voice_priority": "none",
+   "reason": "breath"
+  },
+  {
+   "timestamp": 19.36,
+   "source_timestamp": 20.56,
+   "gain_dB": -12.5,
+   "interpolation": "cosine",
+   "narrative_event": "TACTICAL: \"Watch Manu Ginobili attack the baseline\"",
+   "musical_event": "",
+   "voice_priority": "high",
+   "reason": "owner tactical range -14..-11"
+  },
+  {
+   "timestamp": 24.1,
+   "source_timestamp": 25.3,
+   "gain_dB": -12.5,
+   "interpolation": "cosine",
+   "narrative_event": "end \"toward the ball\"",
+   "musical_event": "",
+   "voice_priority": "high",
+   "reason": "hold"
+  },
+  {
+   "timestamp": 24.4,
+   "source_timestamp": 25.6,
+   "gain_dB": -11.0,
+   "interpolation": "cosine",
+   "narrative_event": "rewind to the weak side",
+   "musical_event": "",
+   "voice_priority": "none",
+   "reason": "tiny lift on the camera change"
+  },
+  {
+   "timestamp": 24.66,
+   "source_timestamp": 25.86,
+   "gain_dB": -11.5,
+   "interpolation": "cosine",
+   "narrative_event": "WEAK SIDE: \"But the most important action...\"",
+   "musical_event": "section edit 26.7 (novelty 0.24)",
+   "voice_priority": "high",
+   "reason": "owner weak-side range -13..-10"
+  },
+  {
+   "timestamp": 28.3,
+   "source_timestamp": 29.5,
+   "gain_dB": -11.5,
+   "interpolation": "cosine",
+   "narrative_event": "end \"other side of the court\"",
+   "musical_event": "",
+   "voice_priority": "high",
+   "reason": "hold"
+  },
+  {
+   "timestamp": 28.75,
+   "source_timestamp": 29.95,
+   "gain_dB": -10.0,
+   "interpolation": "cosine",
+   "narrative_event": "breath before the screen",
+   "musical_event": "",
+   "voice_priority": "none",
+   "reason": "breath"
+  },
+  {
+   "timestamp": 29.1,
+   "source_timestamp": 30.3,
+   "gain_dB": -11.5,
+   "interpolation": "cosine",
+   "narrative_event": "\"Tim Duncan sets a back screen\" (screen on the 30.7 section)",
+   "musical_event": "big section change edit 30.7 (novelty 0.77)",
+   "voice_priority": "high",
+   "reason": "the section lands under \"screen\": held at -11.5, no swell under speech"
+  },
+  {
+   "timestamp": 33.4,
+   "source_timestamp": 34.6,
+   "gain_dB": -11.5,
+   "interpolation": "cosine",
+   "narrative_event": "end \"opposite corner\"",
+   "musical_event": "",
+   "voice_priority": "high",
+   "reason": "hold"
+  },
+  {
+   "timestamp": 33.7,
+   "source_timestamp": 34.9,
+   "gain_dB": -10.5,
+   "interpolation": "cosine",
+   "narrative_event": "breath",
+   "musical_event": "",
+   "voice_priority": "none",
+   "reason": "breath"
+  },
+  {
+   "timestamp": 33.95,
+   "source_timestamp": 35.15,
+   "gain_dB": -12.5,
+   "interpolation": "cosine",
+   "narrative_event": "\"Ginobili delivers the pass along the baseline\"",
+   "musical_event": "",
+   "voice_priority": "high",
+   "reason": "tactical range"
+  },
+  {
+   "timestamp": 36.45,
+   "source_timestamp": 37.65,
+   "gain_dB": -12.5,
+   "interpolation": "cosine",
+   "narrative_event": "end of the 3D explanation",
+   "musical_event": "",
+   "voice_priority": "high",
+   "reason": "hold"
+  },
+  {
+   "timestamp": 37.4,
+   "source_timestamp": 38.6,
+   "gain_dB": -5.0,
+   "interpolation": "cosine",
+   "narrative_event": "THEORY -> REALITY: 3D release -> real broadcast",
+   "musical_event": "sparse texture (src ~31.5-44)",
+   "voice_priority": "none",
+   "reason": "owner real-game transition -6..-4: second swell, 0.95 s ramp"
+  },
+  {
+   "timestamp": 39.6,
+   "source_timestamp": 40.8,
+   "gain_dB": -5.0,
+   "interpolation": "cosine",
+   "narrative_event": "real possession: trap, the pass",
+   "musical_event": "",
+   "voice_priority": "none",
+   "reason": "hold the swell over the real pass"
+  },
+  {
+   "timestamp": 39.82,
+   "source_timestamp": 41.02,
+   "gain_dB": -9.0,
+   "interpolation": "cosine",
+   "narrative_event": "\"One catch, one shot, three points\"",
+   "musical_event": "",
+   "voice_priority": "high",
+   "reason": "voice first over the real make"
+  },
+  {
+   "timestamp": 42.55,
+   "source_timestamp": 43.75,
+   "gain_dB": -9.0,
+   "interpolation": "cosine",
+   "narrative_event": "the ball goes in (src ~19.7 = edit ~42.5)",
+   "musical_event": "",
+   "voice_priority": "high",
+   "reason": "hold until \"points\" ends"
+  },
+  {
+   "timestamp": 43.2,
+   "source_timestamp": 44.4,
+   "gain_dB": -3.5,
+   "interpolation": "cosine",
+   "narrative_event": "MADE SHOT: music only",
+   "musical_event": "section edit 43.2 (novelty 0.25)",
+   "voice_priority": "none",
+   "reason": "owner made-shot range -4..-2 (no voice)"
+  },
+  {
+   "timestamp": 44.6,
+   "source_timestamp": 45.8,
+   "gain_dB": -3.5,
+   "interpolation": "cosine",
+   "narrative_event": "freeze",
+   "musical_event": "",
+   "voice_priority": "none",
+   "reason": "hold"
+  },
+  {
+   "timestamp": 45.05,
+   "source_timestamp": 46.25,
+   "gain_dB": -12.0,
+   "interpolation": "cosine",
+   "narrative_event": "SECOND HOOK: \"But watch it again.\" (letterbox, mono)",
+   "musical_event": "",
+   "voice_priority": "high",
+   "reason": "deliberate dip: quieter, reflective"
+  },
+  {
+   "timestamp": 46.3,
+   "source_timestamp": 47.5,
+   "gain_dB": -11.0,
+   "interpolation": "cosine",
+   "narrative_event": "after \"again\"",
+   "musical_event": "",
+   "voice_priority": "high",
+   "reason": "hold"
+  },
+  {
+   "timestamp": 46.65,
+   "source_timestamp": 47.85,
+   "gain_dB": -10.5,
+   "interpolation": "cosine",
+   "narrative_event": "DUNCAN REPLAY: \"The real genius isn't the pass...\"",
+   "musical_event": "section edit 47.95",
+   "voice_priority": "high",
+   "reason": "owner Duncan-replay range -12..-9"
+  },
+  {
+   "timestamp": 53.7,
+   "source_timestamp": 54.9,
+   "gain_dB": -10.5,
+   "interpolation": "cosine",
+   "narrative_event": "end \"never touches the ball\"",
+   "musical_event": "",
+   "voice_priority": "high",
+   "reason": "hold"
+  },
+  {
+   "timestamp": 54.2,
+   "source_timestamp": 55.4,
+   "gain_dB": -9.0,
+   "interpolation": "cosine",
+   "narrative_event": "breath",
+   "musical_event": "",
+   "voice_priority": "none",
+   "reason": "breath"
+  },
+  {
+   "timestamp": 54.45,
+   "source_timestamp": 55.65,
+   "gain_dB": -10.5,
+   "interpolation": "cosine",
+   "narrative_event": "FINAL NARRATION: \"That's what made the Spurs so special\"",
+   "musical_event": "",
+   "voice_priority": "high",
+   "reason": "owner final narration -12..-9"
+  },
+  {
+   "timestamp": 56.5,
+   "source_timestamp": 57.7,
+   "gain_dB": -10.5,
+   "interpolation": "cosine",
+   "narrative_event": "end",
+   "musical_event": "",
+   "voice_priority": "high",
+   "reason": "hold"
+  },
+  {
+   "timestamp": 57.0,
+   "source_timestamp": 58.2,
+   "gain_dB": -9.5,
+   "interpolation": "cosine",
+   "narrative_event": "breath",
+   "musical_event": "",
+   "voice_priority": "none",
+   "reason": "breath"
+  },
+  {
+   "timestamp": 57.35,
+   "source_timestamp": 58.55,
+   "gain_dB": -10.0,
+   "interpolation": "cosine",
+   "narrative_event": "\"Five players. Thinking as one.\"",
+   "musical_event": "",
+   "voice_priority": "high",
+   "reason": "payoff line, voice first"
+  },
+  {
+   "timestamp": 60.0,
+   "source_timestamp": 61.2,
+   "gain_dB": -10.0,
+   "interpolation": "cosine",
+   "narrative_event": "end of the narration",
+   "musical_event": "",
+   "voice_priority": "high",
+   "reason": "hold to the last syllable"
+  },
+  {
+   "timestamp": 61.2,
+   "source_timestamp": 62.4,
+   "gain_dB": -4.0,
+   "interpolation": "cosine",
+   "narrative_event": "FINAL RESOLUTION: FIVE PLAYERS / CTA / logo",
+   "musical_event": "section edit 61.2",
+   "voice_priority": "none",
+   "reason": "owner resolution -5..-3: last swell, 1.2 s ramp"
+  },
+  {
+   "timestamp": 64.0,
+   "source_timestamp": 65.2,
+   "gain_dB": -4.0,
+   "interpolation": "cosine",
+   "narrative_event": "end (music fade 1.8 s)",
+   "musical_event": "track continues; fade",
+   "voice_priority": "none",
+   "reason": "natural fade out, no cut"
+  }
+ ]
+}

@@ -39,7 +39,14 @@ export const KITS_IQF: Record<'O' | 'X', Kit & {full?: string}> = {
   O: {...KITS_IQ.O, shorts: '#F3F1EC', shoe: '#F2F2F0', sock: '#F4F4F4', full: '1'},
   X: {...KITS_IQ.X, shorts: '#0E2147', shoe: '#1D1F24', sock: '#1D1F24', full: '1'},
 };
-export const kitOf = (play: {kitSet?: string} | undefined, team: 'O' | 'X'): Kit => (play?.kitSet === 'fbcv' ? KITS_FBCV : play?.kitSet === 'iqfull' ? KITS_IQF : play?.kitSet === 'iq' ? KITS_IQ : KITS)[team];
+/** 2026-12-14 (E2A Originals EP03 Hammer Action, opt-in play.kitSet = 'sas'): concept kits for the 2014 reconstruction,
+ *  no team marks: attack in a plain white home kit with black numbers and silver trim, defence in a plain blue kit with
+ *  orange-free white numbers. Every part recoloured (full). Default kits unchanged. */
+export const KITS_SAS: Record<'O' | 'X', Kit & {full?: string; numOutline?: string}> = {
+  O: {jersey: '#F2F2F0', trim: '#1A1A1C', number: '#151517', numOutline: '#9EA3A8', shorts: '#F2F2F0', shoe: '#1A1A1C', sole: '#F2F2F2', sock: '#F4F4F4', full: '1'},
+  X: {jersey: '#1F68B5', trim: '#F2F2F0', number: '#F2F2F0', shorts: '#1F68B5', shoe: '#F2F2F0', sole: '#1A1A1A', sock: '#F4F4F4', full: '1'},
+};
+export const kitOf = (play: {kitSet?: string} | undefined, team: 'O' | 'X'): Kit => (play?.kitSet === 'sas' ? KITS_SAS : play?.kitSet === 'fbcv' ? KITS_FBCV : play?.kitSet === 'iqfull' ? KITS_IQF : play?.kitSet === 'iq' ? KITS_IQ : KITS)[team];
 
 export const SKINS = ['#6B4630', '#C68E63', '#8D5A3B', '#E0B08A', '#4E3122', '#B57A52', '#9C6847', '#D9A27A', '#5C3B28', '#A87250'];
 
