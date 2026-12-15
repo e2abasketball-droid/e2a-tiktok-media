@@ -18,7 +18,7 @@ import {poseAt} from '../src/t3d/rig.ts';
 
 const args = process.argv.slice(2);
 const jsonOut = args.includes('--json') ? args[args.indexOf('--json') + 1] : undefined;
-const files = args.filter((a, i) => !a.startsWith('--') && args[i - 1] !== '--json');
+const files = args.filter((a, i) => !a.startsWith('--') && args[i - 1] !== '--json' && args[i - 1] !== '--settle');
 const RIM: [number, number, number] = [0, 1.575, 3.05];
 const R = 0.121;
 type V3 = [number, number, number];
