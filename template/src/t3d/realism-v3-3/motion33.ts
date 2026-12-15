@@ -31,7 +31,7 @@ import type {V3} from '../../tactical/geometry.ts';
 import type {Play} from '../../tactical/play.ts';
 import {DUNK_DZ, posAt, sample} from '../../tactical/play.ts';
 import type {Dims, Pose} from '../rig.ts';
-import {BALL_R, PLAYER_BUILD, PLAYER_HEIGHTS, dimsFor} from '../rig.ts';
+import {BALL_R, buildOf, dimsFor, heightOf} from '../rig.ts';
 import type {Q} from '../skelclip.ts';
 import {bonesFromPose, qconj, qmul, qrot} from '../skelclip.ts';
 import type {Cloth} from '../cloth2.ts';
@@ -83,9 +83,11 @@ const rigCache = new WeakMap<RigV3, Map<string, RigC>>();
 export const rigConsts = (rig: RigV3, id: string): RigC => {
   let m = rigCache.get(rig);
   if (!m) rigCache.set(rig, (m = new Map()));
-  const hit = m.get(id);
+  const H = heightOf(id), B = buildOf(id);
+  const ck = `${id}|${H}|${B}`;
+  const hit = m.get(ck);
   if (hit) return hit;
-  const dims = dimsFor(PLAYER_HEIGHTS[id] ?? 2.0, PLAYER_BUILD[id] ?? 1);
+  const dims = dimsFor(H, B);
   const R = rig.restJoints;
   const legRest = len(sub(R.kneeL, R.hipL)) + len(sub(R.ankleL, R.kneeL));
   const scale = (dims.thigh + dims.shin) / legRest;
@@ -103,7 +105,7 @@ export const rigConsts = (rig: RigV3, id: string): RigC => {
     arm: len(sub(S('elbowL'), S('shoulderL'))) + len(sub(S('wristL'), S('elbowL'))),
     handLen: len(sub(S('handL'), S('wristL'))),
   };
-  m.set(id, c);
+  m.set(ck, c);
   return c;
 };
 

@@ -142,10 +142,38 @@ const compilePlayer = (play: Play, id: string): Compiled33 => {
     script.push({k: 'stand', t0: r3(t0), t1: r3(b), pose: cur.pose, face: cur.face});
   };
   // ---------------------------------------------------------------- moves (+ defender footwork + plants)
+  // opt-in (2026-12-15, EP04 Triangle V3, Movement Intelligence): play.v33offFace = true | [ids] -> an OFFENSIVE player
+  // whose move is covered by an explicit face action ({type:'face', face: playerId | 'ball' | 'rim'}) no longer always
+  // turns his body to the path: slow lateral travel = shuffle, slow travel away from the target = backpedal (a post
+  // player sealing, a wing sliding down while he watches the ball, a cutter's jab step). Direction of movement and body
+  // orientation are separate; without the flag every offensive move stays 'run' (face 'path') as before.
+  // Forms: true | [ids] (every face action of those players) or {id: [[from, to], ...]} (only inside those windows).
+  const offFaceOpt = (play as Play & {v33offFace?: boolean | string[] | Record<string, [number, number][]>}).v33offFace;
+  const offWin = offFaceOpt && typeof offFaceOpt === 'object' && !Array.isArray(offFaceOpt) ? offFaceOpt[id] ?? null : null;
+  const offFace = !def && (offFaceOpt === true || (Array.isArray(offFaceOpt) && offFaceOpt.includes(id)) || !!offWin?.length);
+  const explicitFace = (t: number) => (offWin ? offWin.some(([a, b]) => t >= a - 1e-6 && t <= b + 1e-6) : true)
+    && acts.some((x) => x.face !== undefined && t >= x.from - 1e-6 && t <= x.to + 1e-6);
   const modeAt = (t: number): 'run' | 'shuffle' | 'backpedal' => {
-    if (!def) return 'run';
+    if (!def && !(offFace && explicitFace(t))) return 'run';
     const v = vel(t);
     const sp = Math.hypot(v[0], v[1]);
+    if (!def) {
+      if (sp > 2.2 || sp < 0.02) return 'run';   // the slow start / end samples keep the piece's mode (no 0.1 s 'run' tail swallowing it)
+      const f = faceAt(t);
+      let tgt: [number, number] | null = null;
+      if (f === 'rim') tgt = [0, 1.575];
+      else if (typeof f === 'string' && play.tracks[f]) { const q = posAt(play.tracks[f], clamp(t, 0, dur)); tgt = [q[0], q[1]]; }
+      else if (f === 'ball') {
+        const h = ev.find((e): e is Extract<BallEvent, {type: 'hold'}> => e.type === 'hold' && t >= e.from && t < e.to);
+        if (h && h.player !== id && play.tracks[h.player]) { const q = posAt(play.tracks[h.player], clamp(t, 0, dur)); tgt = [q[0], q[1]]; }
+      }
+      if (!tgt) return 'run';
+      const r = pos(t);
+      const a = Math.abs(wrap(Math.atan2(v[1], v[0]) - Math.atan2(tgt[1] - r[1], tgt[0] - r[0])));
+      if (a > 0.96 && a < 2.18) return sp <= 1.8 ? 'shuffle' : 'run';
+      if (a >= 2.18) return sp <= 2.0 ? 'backpedal' : 'run';
+      return 'run';
+    }
     // a defender shuffles only at shuffle speeds (<= 1.8 m/s) and backpedals only up to 2.6 m/s; faster he turns and
     // runs (first 5v5 compile: X4 shuffled 7 m at 2.8 m/s, long flight phases, pelvis pops 150-350 m/s^2)
     if (sp > 2.6) return 'run';

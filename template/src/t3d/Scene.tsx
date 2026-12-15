@@ -13,7 +13,7 @@ import type {FaceState} from './Athlete';
 import {ArenaLights, Court3D, type SceneEnv} from './Court3D';
 import {AOComposer, look2Of, SportLights2, toneOf} from './look2';
 import type {PlayWithActions} from './rig.ts';
-import {poseAt} from './rig.ts';
+import {poseAt, setBodies} from './rig.ts';
 import type {Cam3} from './camera3d.ts';
 import {CLIP_GLB} from './clips/index.ts';
 import './players/index.ts'; // side effect: registers the player rigs
@@ -234,6 +234,7 @@ export const Scene3D: React.FC<SceneProps> = ({play, pt, cam, W, H, hide = [], c
   // E2A Graphics Engine 2.0 (opt-in per play: play.look2, look2.tsx); plays without it render exactly as before
   const L2 = look2Of(play);
   const lookA = L2?.athletes === 'premium' || env === 'academy' || env === 'cinema' ? 'academy' : undefined;
+  setBodies((play as {bodies?: Record<string, [number, number]>}).bodies);   // opt-in per-player height / build (rig.ts)
   const f = sample(play, pt);
   const ball = f.ball;
   // eyes first, head after (2026-11-17 V2): heads turn toward where the ball was 0.2 s ago, the eyes (faceOf) to where it is

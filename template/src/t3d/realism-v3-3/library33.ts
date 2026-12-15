@@ -222,7 +222,13 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
     // V4 (2026-12-07, 2-3 Zone V2, opt-in play.turnStepsAccel = m/s): the same capped turn rate also while the player is
     // still slower than this (first steps of a move): the hips no longer whip round over the planted feet at a start
     const ACC = (play as Play & {turnStepsAccel?: number}).turnStepsAccel ?? 0;
-    const Wk = hs.map((k) => (TURN && (standAt(k[0]) || (ACC > 0 && c.speed(k[0]) < ACC)) ? 3.2 : 6) * 0.05);
+    // opt-in (2026-12-15, EP04 Triangle V3): play.v33pivotRate -> inside an explicit 'pivot' primitive the turn rate is
+    // the pivot's own (|dyaw| / duration, x1.4 headroom) instead of the 3.2 rad/s standing cap (a post turnaround is
+    // ~200 deg in 0.8 s on the ball of the pivot foot; the cap stretched it past the release)
+    const PR = !!(play as Play & {v33pivotRate?: boolean}).v33pivotRate;
+    const pvs = of('pivot');
+    const pvRate = (t: number) => { if (!PR) return 0; const q = pvs.find((x) => t >= x.t0 - 0.05 && t <= x.t1 + 0.05); return q ? Math.abs(q.dyaw) / Math.max(0.2, q.t1 - q.t0) * 1.4 : 0; };
+    const Wk = hs.map((k) => Math.max(pvRate(k[0]), (TURN && (standAt(k[0]) || (ACC > 0 && c.speed(k[0]) < ACC)) ? 3.2 : 6)) * 0.05);
     const fw = hs.map((k) => k[1]), bw = hs.map((k) => k[1]);
     for (let i = 1; i < fw.length; i++) fw[i] = fw[i - 1] + clamp(fw[i] - fw[i - 1], -Wk[i], Wk[i]);
     for (let i = bw.length - 2; i >= 0; i--) bw[i] = bw[i + 1] + clamp(bw[i] - bw[i + 1], -Wk[i], Wk[i]);

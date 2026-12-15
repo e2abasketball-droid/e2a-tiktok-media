@@ -157,7 +157,8 @@ def build(spec, out, mix_name, base=None):
     g = 10 ** (ctrl_to_samples(tot, n) / 20)
     # 3) dynamic mid EQ on the music while the voice speaks (crossfade by smoothed activity, no static EQ in the gaps)
     wv = ctrl_to_samples(one_pole(act, 0.06, 0.35), n)[:, None]
-    mu_dyn = mu * (1 - wv) + base['mu_eq'] * wv
+    # 2026-12-15 EP04 V2 (opt-in): a mix may disable the dynamic EQ (mix test A/B vs C); default unchanged (on)
+    mu_dyn = mu * (1 - wv) + base['mu_eq'] * wv if mix.get('dynEq', True) else mu
     mus = mu_dyn * g[:, None]
     write(os.path.join(out, f'02_USER_MUSIC_{mix_name}.wav'), mus)
     json.dump({'rate_hz': 100, 'mix': mix_name, 'gain_db': [round(float(x), 2) for x in tot[::10]]}, open(os.path.join(out, f'gain_curve_{mix_name}.json'), 'w'))
