@@ -73,7 +73,17 @@ for (const f of files) {
     const handD = palm.map((h: number[]) => Math.hypot(h[0] - b[0], h[1] - b[1], h[2] - b[2]) - R);
     const sep = Math.hypot(palm[0][0] - palm[1][0], palm[0][1] - palm[1][1], palm[0][2] - palm[1][2]);
     const front = Math.min(...handF) >= -0.02 && tr.fwd >= 0.15;
-    const two = Math.max(...handD) <= 0.06 && sep >= 0.14;
+    // --settle S (opt-in, 2026-12-15): the second hand may close on the ball up to S seconds after the contact (a
+    // soft catch: lead hand meets the ball, the other closes 1-2 frames later). Default 0 = the old strict instant.
+    const SETTLE = process.argv.includes('--settle') ? +process.argv[process.argv.indexOf('--settle') + 1] : 0;
+    let two = Math.max(...handD) <= 0.06 && sep >= 0.14;
+    for (let ts = t1 + 1 / 60; !two && ts <= t1 + SETTLE + 1e-6; ts += 1 / 60) {
+      const q = pose(e.to, ts), bb = sample(p, ts).ball.pos as V3;
+      const pm = [0, 1].map((i) => q.wrist[i].map((w: number, k: number) => (w + q.hand[i][k]) / 2));
+      const dd = pm.map((h: number[]) => Math.hypot(h[0] - bb[0], h[1] - bb[1], h[2] - bb[2]) - R);
+      const sp2 = Math.hypot(pm[0][0] - pm[1][0], pm[0][1] - pm[1][1], pm[0][2] - pm[1][2]);
+      if (Math.max(...dd) <= 0.06 && sp2 >= 0.14) { two = true; console.log(`  (two hands on the ball ${((ts - t1) * 1000).toFixed(0)} ms after the contact)`); }
+    }
     // continuity around the contact
     const dt = 1 / 120;
     let jump = 0;
