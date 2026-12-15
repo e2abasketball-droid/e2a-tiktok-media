@@ -12,7 +12,7 @@ import {Athlete, SKINS, W3} from './Athlete';
 import type {FaceState} from './Athlete';
 import {ArenaLights, Court3D, type SceneEnv} from './Court3D';
 import type {PlayWithActions} from './rig.ts';
-import {poseAt} from './rig.ts';
+import {poseAt, setBodies} from './rig.ts';
 import type {Cam3} from './camera3d.ts';
 import {CLIP_GLB} from './clips/index.ts';
 import './players/index.ts'; // side effect: registers the player rigs
@@ -230,6 +230,7 @@ export const Scene3D: React.FC<SceneProps> = ({play, pt, cam, W, H, hide = [], c
   // V4 'arena' look (2026-11-28): fixed overhead arena lighting; everything else as 'cinema'
   const arena = envIn === 'arena';
   const env = arena ? 'cinema' : envIn;
+  setBodies((play as {bodies?: Record<string, [number, number]>}).bodies);   // opt-in per-player height / build (rig.ts)
   const f = sample(play, pt);
   const ball = f.ball;
   // eyes first, head after (2026-11-17 V2): heads turn toward where the ball was 0.2 s ago, the eyes (faceOf) to where it is

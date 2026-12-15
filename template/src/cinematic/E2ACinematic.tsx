@@ -41,7 +41,8 @@ export type Seg =
        /** 2026-12-14 EP04 VERTICAL BROADCAST COMPOSITION (opt-in): keyed zoom / source centre x / top y (edit seconds) so the picture
         *  can be larger than the full-width band and follow the action; bg 'blur' = the same footage, blurred + darkened, fills
         *  the 9:16 frame behind the picture (no empty black bands) */
-       zoomK?: K[]; cxK?: K[]; yK?: K[]; bg?: 'blur'}; enter?: Enter;
+       zoomK?: K[]; cxK?: K[]; yK?: K[]; bg?: 'blur' | 'image';
+       /** 2026-12-15 EP04 V2 (opt-in): bg 'image' = a designed still (1080x1920) behind the picture instead of the blurred footage */ bgSrc?: string}; enter?: Enter;
      grade?: number; tag?: string}
   | {type: 'plate'; from: number; to: number; src: string; srcFrom: number; grade?: number; tag?: string;
      /** V2 (opt-in): hold the first frame (editorial freeze); zoom / centre (px of the 1080x1920 plate) keyed in edit seconds */
@@ -110,6 +111,7 @@ const VideoSeg: React.FC<{sg: Extract<Seg, {type: 'video'}>; fps: number}> = ({s
   return (
     <AbsoluteFill style={{overflow: 'hidden', background: sg.frame && sg.frame.minimal ? '#070608' : PAL.navy}}>
       {sg.frame && !sg.frame.minimal ? <Backdrop t={t} /> : null}
+      {sg.frame && sg.frame.bg === 'image' && sg.frame.bgSrc ? <Img src={staticFile(sg.frame.bgSrc)} style={{position: 'absolute', left: 0, top: 0, width: W, height: H}} /> : null}
       {sg.frame && sg.frame.bg === 'blur' ? (() => {
         const bs = H / sg.srcH;
         const bgv = <OffthreadVideo muted src={staticFile(sg.src)} startFrom={Math.round(sg.srcT * fps)} playbackRate={sg.rate ?? 1}

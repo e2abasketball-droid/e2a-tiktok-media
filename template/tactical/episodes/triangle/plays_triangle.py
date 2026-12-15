@@ -51,6 +51,10 @@ BLOCK = (2.85, 2.15)
 TOP = (0.4, 8.35)
 ELBX = (-4.55, 5.35)
 INDEX = {}
+V2 = '--v2' in sys.argv
+# V2 (owner brief 15 Dec §16): distinct heights / builds per player (didactic approximations, not likeness claims)
+BODIES = {'O1': [1.98, 0.95], 'O2': [2.03, 0.95], 'O3': [1.90, 0.88], 'O4': [2.01, 1.06], 'O5': [1.98, 1.0],
+          'X1': [1.88, 0.92], 'X2': [2.03, 0.97], 'X3': [1.85, 0.9], 'X4': [2.08, 1.12], 'X5': [2.01, 1.03]}
 
 
 def make(pid, title):
@@ -172,11 +176,13 @@ def post(d):
     for pl in d['players']:
         pl['num'] = NUMS[pl['id']]
     d['kitSet'] = 'chi'
+    if V2:
+        d['bodies'] = BODIES
     d['triangleSource'] = 'didactic reconstruction (Coach\'s Clipboard Triangle Offense parts 1-2); not a historical possession'
 
 
 def build():
-    D = Decision('tri', stem, 'post_c', make, title='E2A Originals EP04 The Triangle Offense')
+    D = Decision('tri2' if V2 else 'tri', stem, 'post_c', make, title='E2A Originals EP04 The Triangle Offense' + (' V2' if V2 else ''))
     D.branch('stay', '01 SINGLE COVERAGE', b_stay, result='jumper', defence='nobody leaves his man; X5 alone on the post', answer='Jordan 1v1',
              advantage='space on the block side: both cutters took their defenders away', opportunity='pull-up jumper over one defender')
     D.branch('help', '02 HELP DEFENSE', b_help, result='three_point_shot', defence='X3 leaves the top to double the post', answer='skip out to the wing',
@@ -187,7 +193,7 @@ def build():
     for pid, d in plays.items():
         INDEX[pid] = {'title': d['title'], 'duration': d['duration'], 'marks': d['marks'], 'calls': d['learnMeta'].get('calls', []),
                       'decision': d['decision'], 'branch': d['branch']}
-    json.dump(INDEX, open(os.path.join(HERE, 'plays-index.json'), 'w'), indent=1)
+    json.dump(INDEX, open(os.path.join(HERE, 'plays-index-v2.json' if V2 else 'plays-index.json'), 'w'), indent=1)
     return INDEX
 
 

@@ -463,7 +463,14 @@ export const PLAYER_HEIGHTS: Record<string, number> = {O1: 1.88, O2: 1.98, O3: 2
   X7: 2.01, O9: 2.13};
 /** silhouettes (2026-11-13): the point guard lighter and compact, the bigs stronger — readable in close shots */
 export const PLAYER_BUILD: Record<string, number> = {O1: 0.92, O2: 0.97, O3: 1.0, O4: 1.07, O5: 1.14, X1: 0.95, X2: 0.98, X3: 1.0, X4: 1.06, X5: 1.12, X7: 1.06, O9: 1.12};
-const dimsOf = (id: string) => dimsFor(PLAYER_HEIGHTS[id] ?? 2.0, PLAYER_BUILD[id] ?? 1);
+/** opt-in per play (2026-12-15, EP04 Triangle V2 "Jordan, Pippen, Rodman must not look like the same character"):
+ *  `play.bodies = {O5: [1.98, 1.02], ...}` = [height m, build] per player id. Scene3D sets it before posing a frame
+ *  (setBodies); without it the tables above apply unchanged. */
+let BODY_OVR: Record<string, [number, number]> = {};
+export const setBodies = (b?: Record<string, [number, number]>) => { BODY_OVR = b ?? {}; };
+export const heightOf = (id: string) => BODY_OVR[id]?.[0] ?? PLAYER_HEIGHTS[id] ?? 2.0;
+export const buildOf = (id: string) => BODY_OVR[id]?.[1] ?? PLAYER_BUILD[id] ?? 1;
+const dimsOf = (id: string) => dimsFor(heightOf(id), buildOf(id));
 // authored footwork (choreo.ts): the ball of a choreo play comes from the holder's authored path
 setBallHook((play, t) => {
   const b = choreoBall(play as unknown as ChoreoPlay, t, dimsOf);
