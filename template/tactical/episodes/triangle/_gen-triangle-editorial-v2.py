@@ -227,6 +227,8 @@ def shade_bottom(canvas, y0=1340, a=0.6):
 
 
 def credit(canvas, text, y=1872):
+    if os.environ.get('E2A_PUBLIC'):   # owner order to publish: keep the credit, drop the internal status note
+        text = text.replace(' · rights pending', '')
     ctext(canvas, text, 'BarlowSemiCondensed-600', 19, (255, 255, 255, 120), y, track=1)
 
 

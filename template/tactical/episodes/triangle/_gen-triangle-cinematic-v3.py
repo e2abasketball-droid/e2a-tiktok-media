@@ -22,7 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SPEC = json.load(open(os.path.join(HERE, 'E2A_Triangle_V2_Audio_Spec.json')))
 PM = json.load(open(os.environ.get('TRI3_PLATES_META', '/tmp/tri3/plates/plates-meta.json')))
 EM = json.load(open(os.environ.get('TRI2_EDITORIAL_META', '/tmp/tri2/editorial-meta.json')))
-PLATES, EDIT, REAL, RBG = 'triangle/v3/plates.mp4', 'triangle/v2/editorial.mp4', 'triangle/v2/real_v2.mp4', 'triangle/v2/real_bg.png'
+PLATES, EDIT, REAL, RBG = 'triangle/v3/plates.mp4', os.environ.get('TRI3_EDIT', 'triangle/v2/editorial.mp4'), 'triangle/v2/real_v2.mp4', 'triangle/v2/real_bg.png'
 RW, RH = 1568, 950
 TAG = 'INTERNAL PREVIEW · UNLICENSED NBA FOOTAGE · PHOTO + MUSIC RIGHTS PENDING'
 RED, WHITE, SILVER = '#CE1141', '#FFFFFF', '#BFC0C2'
@@ -126,6 +126,8 @@ def build(opening='V'):
         titles.append(T(4.0, 8.25, ['THE TRIANGLE', 'OFFENSE'], 'MICHAEL JORDAN · CHICAGO BULLS', size=112))
     elif opening == 'B':    # Jordan hero composition first, then straight to the action
         segs += [ed(0.0, 3.6, 'hero', 0.3), plate(3.6, 8.4, 'oB2')]
+    elif opening == 'T':    # TRIAL (very different): Jordan hero + title FIRST, then the post seal / entry at 1x, then the court
+        segs += [ed(0.0, 3.6, 'hero', 0.3), plate(3.6, 7.2, 'oV1'), plate(7.2, 8.4, 'oC3', 0.3)]
     elif opening == 'V':    # V3: post seal + entry + catch at 1x (camera A) -> Jordan + title -> back to the court (organising)
         segs += [plate(0.0, 3.6, 'oV1'), ed(3.6, 6.9, 'hero'), plate(6.9, 8.4, 'oC3')]
     else:                   # C: action -> brief triangle -> Jordan + title -> back to the court
@@ -177,11 +179,19 @@ def build(opening='V'):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
-    ap.add_argument('--opening', default='V', choices=['A', 'B', 'C', 'V'])
+    ap.add_argument('--opening', default='V', choices=['A', 'B', 'C', 'V', 'T'])
+    ap.add_argument('--public', action='store_true', help='owner order to publish: no internal-preview tag; credits kept')
+    ap.add_argument('--typo', default='B', choices=['A', 'B', 'C'])
     ap.add_argument('--until', type=float)
     ap.add_argument('--out', required=True)
     a = ap.parse_args()
     p = build(a.opening)
+    p['typo'] = a.typo
+    if a.public:
+        p['previewTag'] = None; p['previewAll'] = False
+        for sg in p['segs']:
+            if isinstance(sg.get('frame'), dict) and sg['frame'].get('source'):
+                sg['frame']['source'] = 'Broadcast footage · Chicago Bulls (white) vs Utah Jazz'
     if a.until:
         p['duration'] = a.until
     json.dump(p, open(a.out, 'w'), indent=1)
