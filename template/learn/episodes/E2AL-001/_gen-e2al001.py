@@ -71,6 +71,19 @@ links = lambda fr, to, hull=False: {'type': 'zoneLinks', 'chains': [['X1', 'X2']
                                     'opacity': 0.55, 'width': 0.07, 'gap': 0.55, 'hull': hull, 'hullOpacity': 0.07, 'from': fr, 'to': to}
 band = lambda ids, fr, to, color=WHITE, op=0.18: {'type': 'groupBand', 'ids': ids, 'color': color, 'w': 1.25, 'opacity': op, 'from': fr, 'to': to}
 space = lambda x, y, fr, to, r=0.9, rx=None, ang=0.0, color=GOLD: {'type': 'openSpace', 'at': E(x, y), 'r': r, **({'rx': rx, 'angle': ang} if rx else {}), 'color': color, 'from': fr, 'to': to}
+def P(k, pid, t):
+    """V6: coach-frame (x, y) of player pid in play k at play time t, read from the validated play track (engine frame x = -coach x).
+    Use it for every floor spot that shows where a PLAYER goes: never type those coordinates by hand (V5 bug: two mirrored spots)."""
+    tr = PL[k]['tracks'][pid]
+    for a, b in zip(tr, tr[1:]):
+        if a[0] <= t <= b[0]:
+            f = (t - a[0]) / (b[0] - a[0]) if b[0] > a[0] else 0.0
+            return r3(-(a[1] + (b[1] - a[1]) * f)), r3(a[2] + (b[2] - a[2]) * f)
+    a = tr[-1] if t > tr[-1][0] else tr[0]
+    return r3(-a[1]), r3(a[2])
+
+
+spot = lambda k, pid, t, fr, to, r=0.9: space(*P(k, pid, t), fr, to, r)     # V6: destination spot derived from the play
 ftext = lambda text, x, y, fr, to, size=0.62, color=WHITE: {'type': 'floorText', 'text': text, 'at': E(x, y), 'yaw': 0, 'size': size, 'color': color, 'plate': True, 'from': fr, 'to': to}
 cov = lambda a, b, fr, to, color=WHITE: {'type': 'covLink', 'a': a, 'b': b, 'color': color, 'from': fr, 'to': to}
 prev = lambda ids, at, t1, fr, to: {'type': 'prevMarks', 'ids': ids, 'at': r3(at), 't1': r3(t1), 'arrows': True, 'color': WHITE, 'from': fr, 'to': to}
@@ -287,7 +300,7 @@ def build(words, voice, music=None):
     if not rm[2][1] > rm[1][1]:
         rm.pop(2)
     add('04-entry', t0, 'c4-r1', rm, [key(t0, CAM_CLOSE), key(t1, push(CAM_CLOSE, 0.95))],
-        markers(t0, t1) + [links(t0, t1), route('O4', m1['flash'], m1['p_hp_c'], g_flash - 0.3, t1), space(0, 6.0, t0 + 0.5, g_flash + 0.6, 0.9)]
+        markers(t0, t1) + [links(t0, t1), route('O4', m1['flash'], m1['p_hp_c'], g_flash - 0.3, t1), spot('c4-r1', 'O4', m1['p_hp_c'], t0 + 0.5, g_flash + 0.6, 0.9)]
         + passes('c4-r1', 0, 99, t0, t1) + [ring('O4', g_flash + 1.0, t1, GOLD, 1.0, True)],
         [pin('O4', 'TWO-HAND CATCH', W(16, 'catches'), W(16, 'pivots') - 0.1, 'gold'), pin('O4', 'PIVOTS · FACES THE RIM', W(16, 'pivots'), t1, 'gold')])
     item('tag', Ee(15) + 0.6, END - 0.5, n=4, title='High post & short corner') if False else None
@@ -307,9 +320,11 @@ def build(words, voice, music=None):
          lambda g0, te: [ring('O4', g0, te, GOLD, 1.0), ring('X5', g0, te, WHITE, 0.9)],
          'READ 1 · NOBODY STEPS UP', 'four is square to the rim · shoots', cut['r2'])
     cut['r3'] = r3(S(21) - 0.25)
+    # V6: O5's spot = his real short-corner catch (from the play), shown on 'the space behind him' once X5 has left it
     read('r2', 19, 20, 'c4-r2', m2, None,
          lambda g0, te: [ring('X5', g0, te, RED, 0.9), route('X5', m2['stepup'] - 0.1, m2['stepup'] + 0.9, g0, te, RED, True),
-                         route('O5', m2['p_hp_c'] + 0.05, m2['p_sc_c'], g0, te), space(-1.6, 1.6, g0 + 0.3, te, 0.9)],
+                         route('O5', m2['p_hp_c'] + 0.05, m2['p_sc_c'], g0, te),
+                         spot('c4-r2', 'O5', m2['p_sc_c'], W(20, 'space') - 0.2, te, 0.9)],
          'READ 2 · THE MIDDLE STEPS UP', 'four finds five behind him', cut['r3'])
     cut['recap4'] = r3(S(23) - 0.25)
     read('r3', 21, 22, 'c4-r3', m3, None,
@@ -321,7 +336,7 @@ def build(words, voice, music=None):
     cut['ch5'] = r3(S(24) - 0.7)
     t1 = cut['ch5']
     add('04-recap', t0, 'c4-r1', [[t0, m1['p_hp_c'] + 0.05], [t1, m1['p_hp_c'] + 0.0501]], [key(t0, CAM_PANEL), key(t1, push(CAM_PANEL, 0.96), 'linear')],
-        markers(t0, t1) + [links(t0, t1), ring('O4', t0, t1, GOLD, 1.0, True), space(1.6, 1.6, t0 + 0.4, t1, 0.8), space(5.05, 7.0, t0 + 0.6, t1, 0.8)])
+        markers(t0, t1) + [links(t0, t1), ring('O4', t0, t1, GOLD, 1.0, True), spot('c4-r1', 'O5', m1['p_hp_c'] + 0.05, t0 + 0.4, t1, 0.8), spot('c4-r1', 'O2', m1['p_hp_c'] + 0.05, t0 + 0.6, t1, 0.8)])
     item('point', t0 + 0.1, t1 + 0.3, heading='Same catch · three reads', items=[
         {'text': 'Nobody steps up → shoot', 'at': r3(W(23, 'Three') - 0.05)},
         {'text': 'Middle steps up → five', 'at': r3(W(23, 'Three') + 0.45)},
@@ -439,9 +454,9 @@ def build(words, voice, music=None):
            route('X1', m7['p_rev2'] - 0.05, m7['p_rev2_c'] + 0.6, gB, W(41, 'Three'), RED, True),
            route('O3', m7['drive'] - 0.05, m7['two'] + 0.4, W(41, 'Three'), gC + 0.4),
            ring('X1', W(41, 'two') - 0.1, gC, RED, 0.85), ring('X3', W(41, 'two') - 0.1, gC, RED, 0.85),
-           ring('O4', gC, gD, GOLD, 1.0, True), space(0.6, 5.05, gC - 0.2, gC + 1.0, 0.85),
+           ring('O4', gC, gD, GOLD, 1.0, True), spot('c7-full', 'O4', m7['p_hp_c'], gC - 0.2, gC + 1.0, 0.85),
            ring('X5', W(42, 'middle') - 0.1, gD + 0.4, RED, 0.85),
-           space(2.35, 1.6, gD - 0.2, t1, 0.95), ring('O5', gD, t1, GOLD, 1.0, True),
+           spot('c7-full', 'O5', m7['p_sc_c'], gD - 0.2, t1, 0.95), ring('O5', gD, t1, GOLD, 1.0, True),
            route('X4', m7['late'] - 0.05, m7['late'] + 1.3, W(42, 'weakside') - 0.1, t1, RED, True)],
         [pin('X1', 'FAR CLOSEOUT', gB + 0.3, W(41, 'Three') + 0.2, 'red'), pin('O4', 'OPEN', gC + 0.3, gD - 0.3, 'gold'),
          pin('X5', 'MUST STEP UP', W(42, 'must') - 0.1, gD - 0.2, 'red'), pin('O5', 'ALONE', gD + 0.3, W(42, 'weakside') - 0.2, 'gold'),

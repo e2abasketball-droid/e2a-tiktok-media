@@ -1,0 +1,234 @@
+{
+ "spots": [
+  {
+   "shot": "02-spots",
+   "play": "c1-shift",
+   "from": 71.92,
+   "to": 76.16,
+   "coach": [
+    -0.0,
+    6.0
+   ],
+   "kind": "concept",
+   "attacker": "O1",
+   "attacker_dist": 2.75,
+   "defender_on_spot": null,
+   "pass": true
+  },
+  {
+   "shot": "02-spots",
+   "play": "c1-shift",
+   "from": 74.56,
+   "to": 76.16,
+   "coach": [
+    -0.0,
+    8.6
+   ],
+   "kind": "concept",
+   "attacker": "O1",
+   "attacker_dist": 0.15,
+   "defender_on_spot": null,
+   "pass": true
+  },
+  {
+   "shot": "02-spots",
+   "play": "c1-shift",
+   "from": 74.81,
+   "to": 76.16,
+   "coach": [
+    3.85,
+    5.9
+   ],
+   "kind": "concept",
+   "attacker": "O2",
+   "attacker_dist": 1.63,
+   "defender_on_spot": null,
+   "pass": true
+  },
+  {
+   "shot": "02-spots",
+   "play": "c1-shift",
+   "from": 74.96,
+   "to": 76.16,
+   "coach": [
+    -3.85,
+    5.9
+   ],
+   "kind": "concept",
+   "attacker": "O3",
+   "attacker_dist": 1.63,
+   "defender_on_spot": null,
+   "pass": true
+  },
+  {
+   "shot": "02-spots",
+   "play": "c1-shift",
+   "from": 77.16,
+   "to": 78.82,
+   "coach": [
+    -4.9,
+    3.4
+   ],
+   "kind": "concept",
+   "attacker": "O5",
+   "attacker_dist": 2.9,
+   "defender_on_spot": null,
+   "pass": true
+  },
+  {
+   "shot": "02-spots",
+   "play": "c1-shift",
+   "from": 79.92,
+   "to": 85.72,
+   "coach": [
+    4.25,
+    0.95
+   ],
+   "kind": "concept",
+   "attacker": "O4",
+   "attacker_dist": 2.62,
+   "defender_on_spot": null,
+   "pass": true
+  },
+  {
+   "shot": "02-spots",
+   "play": "c1-shift",
+   "from": 83.08,
+   "to": 85.72,
+   "coach": [
+    1.0,
+    0.45
+   ],
+   "kind": "concept",
+   "attacker": "O4",
+   "attacker_dist": 5.9,
+   "defender_on_spot": null,
+   "pass": true
+  },
+  {
+   "shot": "03-bad",
+   "play": "c3-bad",
+   "from": 102.14,
+   "to": 104.02,
+   "coach": [
+    -0.0,
+    3.2
+   ],
+   "kind": "red",
+   "attacker": "O5",
+   "attacker_dist": 2.7,
+   "defender_on_spot": [
+    0.4500000000000002,
+    "X5",
+    102.14
+   ],
+   "pass": true
+  },
+  {
+   "shot": "04-entry",
+   "play": "c4-r1",
+   "from": 129.8,
+   "to": 136.22,
+   "coach": [
+    1.0,
+    6.0
+   ],
+   "kind": "player",
+   "attacker": "O4",
+   "attacker_dist": 0.0,
+   "defender_on_spot": null,
+   "pass": true
+  },
+  {
+   "shot": "r2",
+   "play": "c4-r2",
+   "from": 151.8,
+   "to": 156.75,
+   "coach": [
+    2.0,
+    1.7
+   ],
+   "kind": "player",
+   "attacker": "O5",
+   "attacker_dist": 0.0,
+   "defender_on_spot": null,
+   "pass": true
+  },
+  {
+   "shot": "04-recap",
+   "play": "c4-r1",
+   "from": 163.55,
+   "to": 170.1,
+   "coach": [
+    4.25,
+    0.95
+   ],
+   "kind": "player",
+   "attacker": "O5",
+   "attacker_dist": 0.0,
+   "defender_on_spot": null,
+   "pass": true
+  },
+  {
+   "shot": "04-recap",
+   "play": "c4-r1",
+   "from": 163.75,
+   "to": 170.1,
+   "coach": [
+    5.05,
+    7.0
+   ],
+   "kind": "player",
+   "attacker": "O2",
+   "attacker_dist": 0.0,
+   "defender_on_spot": null,
+   "pass": true
+  },
+  {
+   "shot": "05-skip",
+   "play": "c5-skip",
+   "from": 192.86,
+   "to": 197.28,
+   "coach": [
+    6.85,
+    1.4
+   ],
+   "kind": "player",
+   "attacker": "O2",
+   "attacker_dist": 0.0,
+   "defender_on_spot": null,
+   "pass": true
+  },
+  {
+   "shot": "07-replay",
+   "play": "c7-full",
+   "from": 276.73,
+   "to": 277.93,
+   "coach": [
+    -0.6,
+    6.0
+   ],
+   "kind": "player",
+   "attacker": "O4",
+   "attacker_dist": 0.0,
+   "defender_on_spot": null,
+   "pass": true
+  },
+  {
+   "shot": "07-replay",
+   "play": "c7-full",
+   "from": 281.25,
+   "to": 287.72,
+   "coach": [
+    -2.35,
+    1.6
+   ],
+   "kind": "player",
+   "attacker": "O5",
+   "attacker_dist": 0.0,
+   "defender_on_spot": null,
+   "pass": true
+  }
+ ],
+ "fail": 0
+}
