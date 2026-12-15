@@ -1,0 +1,6 @@
+V5 vs V6, 9256 frames, max 8x8-block mean abs diff (480x272 gray), threshold 6 (encoder noise p99 < 6 elsewhere)
+ 133.83- 136.20 s  max block diff 15.3
+ 150.43- 156.73 s  max block diff 15.0
+ 163.77- 170.07 s  max block diff 9.0
+ 276.90- 277.87 s  max block diff 13.1
+ 281.33- 287.70 s  max block diff 15.4
