@@ -1,0 +1,320 @@
+{
+ "switch": {
+  "t": 1.66,
+  "frame": "coach (x right of the basket line seen from half court, y from the baseline, rim (0, 1.575))",
+  "players": {
+   "O1": {
+    "pos": [
+     -0.276,
+     8.725
+    ],
+    "vel": [
+     3.945,
+     -1.273
+    ],
+    "speed": 4.145,
+    "travel_deg": -17.88
+   },
+   "O2": {
+    "pos": [
+     -6.8,
+     1.55
+    ],
+    "vel": [
+     0.0,
+     0.0
+    ],
+    "speed": 0.0,
+    "travel_deg": null
+   },
+   "O3": {
+    "pos": [
+     6.82,
+     1.5
+    ],
+    "vel": [
+     0.0,
+     0.0
+    ],
+    "speed": 0.0,
+    "travel_deg": null
+   },
+   "O4": {
+    "pos": [
+     6.25,
+     6.15
+    ],
+    "vel": [
+     0.0,
+     0.0
+    ],
+    "speed": 0.0,
+    "travel_deg": null
+   },
+   "O5": {
+    "pos": [
+     -0.95,
+     7.85
+    ],
+    "vel": [
+     0.0,
+     0.0
+    ],
+    "speed": 0.0,
+    "travel_deg": null
+   },
+   "X1": {
+    "pos": [
+     -1.697,
+     8.088
+    ],
+    "vel": [
+     0.407,
+     0.678
+    ],
+    "speed": 0.791,
+    "travel_deg": 59.021,
+    "guards": "O1",
+    "state": "SCREEN_NAVIGATION"
+   },
+   "X2": {
+    "pos": [
+     -5.75,
+     2.45
+    ],
+    "vel": [
+     0.0,
+     0.0
+    ],
+    "speed": 0.0,
+    "travel_deg": null,
+    "guards": "O2",
+    "state": "OFF_BALL"
+   },
+   "X3": {
+    "pos": [
+     5.75,
+     2.45
+    ],
+    "vel": [
+     0.0,
+     0.0
+    ],
+    "speed": 0.0,
+    "travel_deg": null,
+    "guards": "O3",
+    "state": "OFF_BALL"
+   },
+   "X4": {
+    "pos": [
+     5.05,
+     5.65
+    ],
+    "vel": [
+     0.0,
+     0.0
+    ],
+    "speed": 0.0,
+    "travel_deg": null,
+    "guards": "O4",
+    "state": "OFF_BALL"
+   },
+   "X5": {
+    "pos": [
+     -0.5,
+     6.85
+    ],
+    "vel": [
+     0.0,
+     0.0
+    ],
+    "speed": 0.0,
+    "travel_deg": null,
+    "guards": "O5",
+    "state": "OFF_BALL"
+   }
+  },
+  "ball": {
+   "holder": "O1",
+   "dribble": true
+  },
+  "name": "VEER_SHARED_DECISION_STATE",
+  "exit": {
+   "handler": [
+    -0.276,
+    8.725
+   ],
+   "screener": [
+    -0.95,
+    7.85
+   ],
+   "defender": [
+    -1.697,
+    8.088
+   ],
+   "speed": 4.145,
+   "ahead_m": 0.372,
+   "defender_behind_m": 0.784,
+   "sep_handler_defender_m": 1.557
+  }
+ },
+ "stay": {
+  "t": 1.66,
+  "frame": "coach (x right of the basket line seen from half court, y from the baseline, rim (0, 1.575))",
+  "players": {
+   "O1": {
+    "pos": [
+     -0.276,
+     8.725
+    ],
+    "vel": [
+     3.945,
+     -1.273
+    ],
+    "speed": 4.145,
+    "travel_deg": -17.88
+   },
+   "O2": {
+    "pos": [
+     -6.8,
+     1.55
+    ],
+    "vel": [
+     0.0,
+     0.0
+    ],
+    "speed": 0.0,
+    "travel_deg": null
+   },
+   "O3": {
+    "pos": [
+     6.82,
+     1.5
+    ],
+    "vel": [
+     0.0,
+     0.0
+    ],
+    "speed": 0.0,
+    "travel_deg": null
+   },
+   "O4": {
+    "pos": [
+     6.25,
+     6.15
+    ],
+    "vel": [
+     0.0,
+     0.0
+    ],
+    "speed": 0.0,
+    "travel_deg": null
+   },
+   "O5": {
+    "pos": [
+     -0.95,
+     7.85
+    ],
+    "vel": [
+     0.0,
+     0.0
+    ],
+    "speed": 0.0,
+    "travel_deg": null
+   },
+   "X1": {
+    "pos": [
+     -1.697,
+     8.088
+    ],
+    "vel": [
+     0.407,
+     0.678
+    ],
+    "speed": 0.791,
+    "travel_deg": 59.021,
+    "guards": "O1",
+    "state": "SCREEN_NAVIGATION"
+   },
+   "X2": {
+    "pos": [
+     -5.75,
+     2.45
+    ],
+    "vel": [
+     0.0,
+     0.0
+    ],
+    "speed": 0.0,
+    "travel_deg": null,
+    "guards": "O2",
+    "state": "OFF_BALL"
+   },
+   "X3": {
+    "pos": [
+     5.75,
+     2.45
+    ],
+    "vel": [
+     0.0,
+     0.0
+    ],
+    "speed": 0.0,
+    "travel_deg": null,
+    "guards": "O3",
+    "state": "OFF_BALL"
+   },
+   "X4": {
+    "pos": [
+     5.05,
+     5.65
+    ],
+    "vel": [
+     0.0,
+     0.0
+    ],
+    "speed": 0.0,
+    "travel_deg": null,
+    "guards": "O4",
+    "state": "OFF_BALL"
+   },
+   "X5": {
+    "pos": [
+     -0.5,
+     6.85
+    ],
+    "vel": [
+     0.0,
+     0.0
+    ],
+    "speed": 0.0,
+    "travel_deg": null,
+    "guards": "O5",
+    "state": "OFF_BALL"
+   }
+  },
+  "ball": {
+   "holder": "O1",
+   "dribble": true
+  },
+  "name": "VEER_SHARED_DECISION_STATE",
+  "exit": {
+   "handler": [
+    -0.276,
+    8.725
+   ],
+   "screener": [
+    -0.95,
+    7.85
+   ],
+   "defender": [
+    -1.697,
+    8.088
+   ],
+   "speed": 4.145,
+   "ahead_m": 0.372,
+   "defender_behind_m": 0.784,
+   "sep_handler_defender_m": 1.557
+  }
+ }
+}
