@@ -11,7 +11,7 @@ import json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', '..', 'lib'))
-from playkit import r3  # noqa: E402
+from playkit import r3, PLAYS_DIR  # noqa: E402
 from pnr import HIGH, SIDE, T_SET, T_GO, setup  # noqa: E402
 
 ALL = {}
@@ -22,6 +22,13 @@ def reg(p, **meta):
     p.finish(**({'end': meta.pop('end')} if 'end' in meta else {}))
     ALL[p.pid] = {'title': p.title, 'duration': p.END, 'marks': p.marks, 'coverage': p.cov, 'option': p.option, **meta}
     p.write()
+    # V5 (owner review 15 Dec, Error 01): opt-in E2A Facing Fix of the V3.3 engine (src/t3d/realism-v3-3/compile33.ts,
+    # shared with E2AL-003 V4): the ball handler keeps his chest to the rim on his slow sell / set-up steps instead of
+    # turning his back to the basket at the start of every play
+    f = os.path.join(PLAYS_DIR, p.pid + '.json')
+    d = json.load(open(f))
+    d['v33faceUp'] = {'maxSpeed': 3.2}   # 3.2 m/s: also the retreat dribble against hedge / blitz
+    json.dump(d, open(f, 'w'), indent=1)
     return p
 
 

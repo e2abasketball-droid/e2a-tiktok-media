@@ -144,6 +144,9 @@ const ctxOf = (play: Play, id: string): Ctx => {
   return {play, id, dur: play.duration, root, vel, speed: (t) => Math.hypot(...vel(t))};
 };
 
+const dribblerAt = (c: Ctx, t: number): boolean =>
+  (c.play.ball as {type: string; player?: string; from?: number; to?: number; dribble?: boolean}[]).some((e) => e.type === 'hold' && !!e.dribble && e.player === c.id && t >= (e.from ?? 0) - 1e-6 && t < (e.to ?? 0));
+
 const faceAngle = (c: Ctx, f: Face | undefined, t: number, fallback: number): number => {
   if (f === undefined || f === 'path') return fallback;
   if (typeof f === 'number') return f;
@@ -153,7 +156,13 @@ const faceAngle = (c: Ctx, f: Face | undefined, t: number, fallback: number): nu
   else if (f === 'ball') {
     const b = sample(c.play, clamp(t, 0, c.dur)).ball.pos;
     p = [b[0], b[1]];
-    if (Math.hypot(p[0] - r[0], p[1] - r[1]) < 0.4) return fallback; // the holder does not "face" the ball in his hands
+    // 2026-12-15 (E2AL-004 V5, opt-in play.v33faceUp): the player who DRIBBLES the ball (live dribble) > 4.5 m from the rim (same
+    // perimeter rule as compile33 faceUpMode; catches / finishes near the basket keep their old facing) faces the rim when his
+    // facing target is 'ball'. Without it the holder fell back to the previous heading (0 rad = the sideline at t = 0),
+    // and as soon as his own dribble bounced > 0.4 m from his pelvis he turned toward it: 004 owner review, O1 starts
+    // every play dribbling with his back to the basket (chest 139 deg off the rim). Plays without the key unchanged.
+    if ((c.play as Play & {v33faceUp?: unknown}).v33faceUp && dribblerAt(c, t) && Math.hypot(RIM[0] - r[0], RIM[1] - r[1]) > 4.5) p = RIM;
+    else if (Math.hypot(p[0] - r[0], p[1] - r[1]) < 0.4) return fallback; // the holder does not "face" the ball in his hands
   } else {
     const q = posAt(c.play.tracks[f], clamp(t, 0, c.dur));
     p = [q[0], q[1]];
@@ -520,7 +529,10 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
   const timeline: {t: number; m: ArmKey32['m']; b: number}[] = [];
   for (const s of segs) {
     if (s.k === 'stand') timeline.push({t: s.t0, m: s.pose === 'boxout' ? 'boxout' : s.pose === 'crash' ? 'hands' : s.pose === 'chin' ? 'chin' : s.pose === 'trap' ? 'trap' : s.pose === 'help' ? 'wall' : s.pose === 'defense' ? 'defense' : s.pose === 'screen' ? 'screen' : s.pose === 'triple' ? 'triple' : s.pose === 'closeout' ? 'closeout' : s.pose === 'relaxed' ? 'relaxed' : 'ready', b: 0.35});
-    if (s.k === 'move') timeline.push({t: s.t0 + jt(timeline.length), m: s.arms ? s.arms : s.mode === 'shuffle' ? 'defense' : s.mode === 'closeout' ? 'closeout' : 'run', b: 0.25});
+    // 2026-12-15 (opt-in play.v33faceUp): an ATTACKER's shuffle (ball handler's sell step facing the rim) keeps the run
+    // arms (the dribble owns the ball arm); without the flag every shuffle is a defender's and keeps the defense arms
+    const offShuffle = s.k === 'move' && s.mode === 'shuffle' && !!(play as Play & {v33faceUp?: boolean}).v33faceUp && play.players.find((q) => q.id === id)?.team !== 'X';
+    if (s.k === 'move') timeline.push({t: s.t0 + jt(timeline.length), m: s.arms ? s.arms : s.mode === 'shuffle' && !offShuffle ? 'defense' : s.mode === 'closeout' ? 'closeout' : 'run', b: 0.25});
     if (s.k === 'plant') timeline.push({t: s.t - 0.3, m: 'brake', b: 0.18}, {t: s.t + 0.14, m: 'run', b: 0.22});
     if (s.k === 'catch' && s.style === 'handoff') timeline.push({t: s.t - 0.42, m: 'take', b: 0.3}, {t: s.t, m: 'give', b: 0}, {t: s.t + 0.3, m: 'pocket', b: 0.2});
     else if (s.k === 'catch') timeline.push({t: s.t - 0.45, m: 'reach', b: 0.3}, {t: s.t, m: 'give', b: 0}, {t: s.t + 0.42, m: 'pocket', b: 0.2});
@@ -599,7 +611,11 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
   // ---------------------------------------------------------------- look
   const look: Clip31['look'] = [{t: 0, at: 'path'}];
   for (const s of segs) {
-    if (s.k === 'stand') look.push({t: s.t0, at: typeof s.face === 'string' && s.face !== 'path' ? s.face : 'path', b: 0.3});
+    // 2026-12-15 (E2AL-004 V5, opt-in play.v33faceUp): a perimeter dribbler whose facing target is 'ball' looks at the
+    // rim (head up, reading the defence), not down at his own dribble
+    const upHead = s.k === 'stand' && s.face === 'ball' && !!(play as Play & {v33faceUp?: unknown}).v33faceUp && dribblerAt(c, s.t0 + 1e-3) &&
+      Math.hypot(RIM[0] - c.root(s.t0)[0], RIM[1] - c.root(s.t0)[1]) > 4.5;
+    if (s.k === 'stand') look.push({t: s.t0, at: upHead ? 'rim' : typeof s.face === 'string' && s.face !== 'path' ? s.face : 'path', b: 0.3});
     if (s.k === 'move') look.push({t: s.t0, at: s.mode === 'shuffle' || s.mode === 'backpedal' || s.mode === 'closeout' ? (typeof s.face === 'string' ? s.face : 'rim') : 'path', b: 0.3});
     if (s.k === 'plant' && s.cut) look.push({t: s.t - 0.25, at: 'ahead', b: 0.2});
     if (s.k === 'catch') look.push({t: s.t - 1.2, at: s.from ?? 'ball', b: 0.3}, {t: s.t - 0.35, at: 'ball', b: 0.2}, {t: s.t + 0.25, at: 'rim', b: 0.4});
