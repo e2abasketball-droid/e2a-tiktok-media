@@ -55,9 +55,9 @@ def span(pk, a, b, n=6):
 
 # ---------------------------------------------------------------- the cameras of V3
 CORE = ['O5', 'X5', 'O2', 'X2', 'O1', 'X1']
-CAM_A = cam([('S', ['O5', 'X5', 'O2'], span('S', 0.0, F3 + 0.6))], 58, 58, dmin=3.4, safe=(0.1, 0.1, 0.18, 0.22))
-CAM_B = cam([('S', ['O1', 'O2', 'O3', 'O4', 'O5', 'X1', 'X2', 'X3', 'X4', 'X5'], [0.0, F3])], 90, 44)
-CAM_D = cam([(k, CORE, span(k, F3, PL[k]['marks']['end'] - 0.6)) for k in ('S', 'H', 'B')], 82, 52)
+CAM_A = cam([('S', ['O5', 'X5', 'O2'], span('S', F3 - 3.3, F3 + 0.6))], 58, 58, dmin=3.4, safe=(0.1, 0.1, 0.18, 0.22))
+CAM_B = cam([('S', ['O1', 'O2', 'O3', 'O4', 'O5', 'X1', 'X2', 'X3', 'X4', 'X5'], span('S', 0.0, F3, 8))], 90, 44)
+CAM_D = cam([(k, CORE, span(k, F3, PL[k]['marks']['end'] - 0.6)) for k in ('S', 'H', 'B')], 84, 62, safe=(0.05, 0.05, 0.12, 0.14))
 QC_CAMS = {'side': lambda ids, k, ts: cam([(k, ids, ts)], 90, 30, dmin=3.0), 'base': lambda ids, k, ts: cam([(k, ids, ts)], 180, 28, dmin=3.0),
            'top': lambda ids, k, ts: cam([(k, ids, ts)], 90, 80, dmin=3.0)}
 
@@ -80,13 +80,14 @@ def build(which):
 
     if which == 'bench':
         add('A2', 'TEST A V2: post entry + catch (camera A)', 'S2', max(0.0, F2 - 3.3), F2 + 0.6, CAM_A)
-        add('A3', 'TEST A V3: post establishment + entry + catch (camera A)', 'S', 0.0, F3 + 0.6, CAM_A)
+        add('A3', 'TEST A V3: post establishment + entry + catch (camera A)', 'S', F3 - 3.3, F3 + 0.6, CAM_A)
         add('B2', 'TEST B V2: help + pass (camera D)', 'H2', F2 - 0.3, PL['H2']['marks']['end'] - 0.4, CAM_D)
         add('B3', 'TEST B V3: help + pass (camera D)', 'H', F3 - 0.3, PL['H']['marks']['end'] - 0.4, CAM_D)
         add('C2', 'TEST C V2: backdoor (camera D)', 'B2', F2 - 0.3, PL['B2']['marks']['end'] - 0.4, CAM_D)
         add('C3', 'TEST C V3: backdoor (camera D)', 'B', F3 - 0.3, PL['B']['marks']['end'] - 0.4, CAM_D)
     elif which == 'v3':
-        add('S3', 'V3 STAY HOME clean (camera B then D)', 'S', 0.0, PL['S']['marks']['end'] - 0.3, CAM_D)
+        add('P3', 'V3 POSSESSION clean: organise + post entry + catch (camera B, tactical master)', 'S', 0.0, F3 + 0.4, CAM_B)
+        add('S3', 'V3 STAY HOME clean (camera D)', 'S', F3 - 0.3, PL['S']['marks']['end'] - 0.3, CAM_D)
         add('H3', 'V3 SEND HELP clean (camera D)', 'H', F3 - 0.3, PL['H']['marks']['end'] - 0.3, CAM_D)
         add('B3', 'V3 BACKDOOR clean (camera D)', 'B', F3 - 0.3, PL['B']['marks']['end'] - 0.3, CAM_D)
     elif which == 'qc':

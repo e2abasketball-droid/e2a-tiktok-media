@@ -1,29 +1,29 @@
 {
  "tri3-stay": {
   "title": "E2A Originals EP04 The Triangle Offense V3 | 01 STAY HOME",
-  "duration": 7.651,
+  "duration": 13.501,
   "marks": {
    "start": 0.0,
-   "triangle": 1.2,
-   "post": 2.15,
-   "post_c": 2.781,
-   "fake": 3.881,
-   "pivot": 4.331,
-   "shot": 5.531,
-   "shot_in": 6.451,
-   "end": 7.651
+   "triangle": 5.4,
+   "post": 8.0,
+   "post_c": 8.631,
+   "fake": 9.731,
+   "pivot": 10.181,
+   "shot": 11.381,
+   "shot_in": 12.301,
+   "end": 13.501
   },
   "calls": [],
   "decision": {
    "engine": "E2A Basketball Decision Engine v1 (learn/lib/decisionkit.py)",
    "group": "tri3",
-   "fork": 2.781,
-   "stem": "established triangle (O1 corner, O2 wing with the ball, O5 low post), O5 seals the block watching the ball, X5 three-quarters high side, bounce entry low side, fork = the legal post catch",
+   "fork": 8.631,
+   "stem": "organised half court (O2 dribbles to the wing, O1 corner, O3 / O4 weak side), O5 works from the high post to the low post watching the ball, X5 three-quarters high side, bounce entry low side, fork = the legal post catch",
    "events": {
-    "defence_t": 2.981,
-    "reaction_t": 4.001,
-    "advantage_t": 4.331,
-    "opportunity_t": 5.531
+    "defence_t": 8.831,
+    "reaction_t": 9.851,
+    "advantage_t": 10.181,
+    "opportunity_t": 11.381
    },
    "lanes": [],
    "corridors": [],
@@ -42,29 +42,29 @@
    "index": 0,
    "label": "01 STAY HOME",
    "result": "jumper",
-   "fork": 2.781,
-   "offenceSharedUntil": 3.231,
+   "fork": 8.631,
+   "offenceSharedUntil": 9.081,
    "defence": "nobody leaves his man; X5 alone on the post",
    "answer": "Jordan 1v1"
   }
  },
  "tri3-help": {
   "title": "E2A Originals EP04 The Triangle Offense V3 | 02 SEND HELP",
-  "duration": 8.498,
+  "duration": 14.348,
   "marks": {
    "start": 0.0,
-   "triangle": 1.2,
-   "post": 2.15,
-   "post_c": 2.781,
-   "kick": 5.131,
-   "kick_c": 5.778,
-   "shot": 6.228,
-   "shot_in": 7.298,
-   "end": 8.498
+   "triangle": 5.4,
+   "post": 8.0,
+   "post_c": 8.631,
+   "kick": 10.981,
+   "kick_c": 11.628,
+   "shot": 12.078,
+   "shot_in": 13.148,
+   "end": 14.348
   },
   "calls": [
    {
-    "t": 3.081,
+    "t": 8.931,
     "player": "X2",
     "text": "DOUBLE!"
    }
@@ -72,19 +72,19 @@
   "decision": {
    "engine": "E2A Basketball Decision Engine v1 (learn/lib/decisionkit.py)",
    "group": "tri3",
-   "fork": 2.781,
-   "stem": "established triangle (O1 corner, O2 wing with the ball, O5 low post), O5 seals the block watching the ball, X5 three-quarters high side, bounce entry low side, fork = the legal post catch",
+   "fork": 8.631,
+   "stem": "organised half court (O2 dribbles to the wing, O1 corner, O3 / O4 weak side), O5 works from the high post to the low post watching the ball, X5 three-quarters high side, bounce entry low side, fork = the legal post catch",
    "events": {
-    "defence_t": 2.981,
-    "reaction_t": 3.331,
-    "advantage_t": 3.781,
-    "opportunity_t": 5.131
+    "defence_t": 8.831,
+    "reaction_t": 9.181,
+    "advantage_t": 9.631,
+    "opportunity_t": 10.981
    },
    "lanes": [
     {
      "src": "O5",
      "dst": "O2",
-     "t": 5.131,
+     "t": 10.981,
      "clear": 0.8
     }
    ],
@@ -104,31 +104,31 @@
    "index": 1,
    "label": "02 SEND HELP",
    "result": "three_point_shot",
-   "fork": 2.781,
-   "offenceSharedUntil": 3.231,
+   "fork": 8.631,
+   "offenceSharedUntil": 9.081,
    "defence": "X2 leaves O2 to double the post",
    "answer": "pass out to O2"
   }
  },
  "tri3-back": {
   "title": "E2A Originals EP04 The Triangle Offense V3 | 03 BACKDOOR",
-  "duration": 7.839,
+  "duration": 14.17,
   "marks": {
    "start": 0.0,
-   "triangle": 1.2,
-   "post": 2.15,
-   "post_c": 2.781,
-   "plant": 3.915,
-   "backdoor": 4.889,
-   "backdoor_c": 5.249,
-   "layup": 6.239,
-   "layup_in": 6.639,
-   "gather": 5.641,
-   "end": 7.839
+   "triangle": 5.4,
+   "post": 8.0,
+   "post_c": 8.631,
+   "plant": 10.181,
+   "backdoor": 11.292,
+   "backdoor_c": 11.652,
+   "layup": 12.57,
+   "layup_in": 12.97,
+   "gather": 11.972,
+   "end": 14.17
   },
   "calls": [
    {
-    "t": 3.281,
+    "t": 9.131,
     "player": "X2",
     "text": "DENY!"
    }
@@ -136,27 +136,27 @@
   "decision": {
    "engine": "E2A Basketball Decision Engine v1 (learn/lib/decisionkit.py)",
    "group": "tri3",
-   "fork": 2.781,
-   "stem": "established triangle (O1 corner, O2 wing with the ball, O5 low post), O5 seals the block watching the ball, X5 three-quarters high side, bounce entry low side, fork = the legal post catch",
+   "fork": 8.631,
+   "stem": "organised half court (O2 dribbles to the wing, O1 corner, O3 / O4 weak side), O5 works from the high post to the low post watching the ball, X5 three-quarters high side, bounce entry low side, fork = the legal post catch",
    "events": {
-    "defence_t": 3.081,
-    "reaction_t": 3.915,
-    "advantage_t": 4.265,
-    "opportunity_t": 4.889
+    "defence_t": 8.931,
+    "reaction_t": 10.181,
+    "advantage_t": 10.531,
+    "opportunity_t": 11.292
    },
    "lanes": [
     {
      "src": "O5",
      "dst": "O2",
-     "t": 4.889,
+     "t": 11.292,
      "clear": 0.8
     }
    ],
    "corridors": [
     {
      "player": "O2",
-     "t0": 3.915,
-     "t1": 5.249,
+     "t0": 10.181,
+     "t1": 11.652,
      "clear": 0.75,
      "ignore": [
       "X2"
@@ -178,8 +178,8 @@
    "index": 2,
    "label": "03 BACKDOOR",
    "result": "drive_finish",
-   "fork": 2.781,
-   "offenceSharedUntil": 2.881,
+   "fork": 8.631,
+   "offenceSharedUntil": 8.731,
    "defence": "X2 denies the return pass high",
    "answer": "backdoor cut + lead bounce pass"
   }
