@@ -158,8 +158,8 @@ def build(clean=False, look=None):
     e0, e1 = 24.6, 25.9
     d = e1 - e0
     rm = [[0, 1.0], [d, 1.9]]
-    camR = fixed('A', ['O1', 'O2', 'O4', 'O5', 'X2', 'X4'], [1.0, 1.9], yaw=90, pitch=62, fov=40, safe=(0.05, 0.05, 0.3, 0.26), dmin=8.0, extra=[RIM])
-    add('pr', 'PLAYBOOK TO REALITY: broadcast-like sideline angle, O2 curls, O4 is the first screener (gold)', e0, e1, 'A', rm, still(camR, d),
+    camR = fixed('A', ['O1', 'O2', 'O4', 'O5', 'X2', 'X4'], [1.0, 1.9], yaw=270, pitch=62, fov=40, safe=(0.05, 0.05, 0.3, 0.26), dmin=8.0, extra=[RIM])
+    add('pr', 'PLAYBOOK TO REALITY: broadcast-like sideline angle (basket on the left, as in the real camera), O2 curls, O4 is the first screener (gold)', e0, e1, 'A', rm, still(camR, d),
         [ring('O4', 0.0, d, GOLD, 1.05), route('O2', 0.9, 1.9, 0.1, d, WHITE, False, 0.12, 1.4)])
     # ------------------------------------------------ r1 RECAP 32.00-34.20 "Two screens. Two threats." (both threats on the same frame)
     e0, e1 = 32.0, 34.2

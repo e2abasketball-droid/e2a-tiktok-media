@@ -32,9 +32,9 @@ SW, SH = 1782, 912
 
 # edit time -> clip time of the real fragment (piecewise constant rate; each piece = one video seg of the SAME picture)
 RMAP = [(25.9, 0.5), (27.5, 1.9), (29.6, 3.0), (32.0, 5.4)]
-ZK = [[25.9, 1.85], [27.5, 1.9], [29.6, 1.95], [32.0, 2.0]]
-CK = [[25.9, 1150], [27.5, 1120], [28.8, 1180], [29.8, 1300], [32.0, 1330]]
-YK = [[t, r3(930 - SH * (1080 / SW) * z / 2)] for t, z in ZK]
+ZK = [[25.9, 1.6], [27.5, 1.6], [29.6, 1.62], [32.0, 1.65]]   # the whole right side stays in: the broadcaster's mark (top right) is never cropped
+CK = [[25.9, SW], [32.0, SW]]          # clamped to the right edge by the engine
+YK = [[t, r3(880 - SH * (1080 / SW) * z / 2)] for t, z in ZK]
 
 GROUPS = [('Everyone watches the shooter.', 2), ("That's the mistake.", 2), ('This is the twirl action.', 2),
           ('It starts like a regular stagger screen,', 1), ('but instead of using both screens,', 1), ('the shooter curls toward the basket.', 2),
@@ -150,14 +150,14 @@ def build(meta, plates, mode='preview'):
 
     # ------------------------------------------------ IX telestration on the real footage (hand-annotated keys only)
     if mode == 'preview':
-        t_one, t_other = wt('one', 2), wt('other')
+        t_one, t_other = wt('one', 1), wt('other')
         marks += [
             {'type': 'track', 'from': r3(t_one - 0.25), 'to': e_of(3.4), 'seg': RS, 'keys': keys('C'), 'color': WHITE, 'label': 'CUTS INSIDE', 'r': 40},
             {'type': 'ptrail', 'from': r3(t_one - 0.1), 'to': e_of(3.5), 'seg': RS, 'keys': keys('C'), 'color': WHITE, 'tail': 1.2, 'width': 7},
-            {'type': 'track', 'from': e_of(1.75), 'to': r3(t_other - 0.05), 'seg': RS, 'keys': keys('S'), 'color': GOLD, 'label': 'FIRST SCREENER', 'r': 42},
-            {'type': 'track', 'from': r3(t_other - 0.05), 'to': e_of(3.5), 'seg': RS, 'keys': keys('SC'), 'color': WHITE, 'label': 'SECOND SCREEN', 'r': 38},
+            {'type': 'track', 'from': e_of(2.25), 'to': r3(t_other - 0.05), 'seg': RS, 'keys': keys('S'), 'color': GOLD, 'label': 'FIRST SCREENER', 'r': 42},
+            {'type': 'track', 'from': r3(t_other - 0.05), 'to': e_of(3.05), 'seg': RS, 'keys': keys('SC'), 'color': WHITE, 'label': 'SECOND SCREEN', 'r': 38},
             {'type': 'ptrail', 'from': r3(t_other - 0.05), 'to': e_of(3.6), 'seg': RS, 'keys': keys('S', 1.7, 3.6), 'color': GOLD, 'width': 9},
-            {'type': 'track', 'from': r3(t_other - 0.05), 'to': e_of(4.2), 'seg': RS, 'keys': keys('S'), 'color': GOLD, 'label': 'SEPARATION', 'r': 44},
+            {'type': 'track', 'from': e_of(3.05), 'to': e_of(4.2), 'seg': RS, 'keys': keys('S'), 'color': GOLD, 'label': 'SEPARATION', 'r': 44},
             {'type': 'ballArc', 'from': e_of(2.7), 'to': r3(e_of(3.1) + 0.12), 'seg': RS, 'keys': keys('ball'), 'color': GOLD, 'width': 6},
         ]
     pv = TAG if mode == 'preview' else None
