@@ -9,7 +9,10 @@ T = os.path.dirname(os.path.dirname(os.path.dirname(D)))   # template/
 sys.path.insert(0, os.path.join(T, 'scripts'))
 from tactical_framing import fit_orbit, master_keys, body_pts  # noqa: E402
 
-PL = {k: json.load(open(os.path.join(T, 'tactical', 'plays', f'veer-{n}.json'))) for k, n in (('A', 'help'), ('B', 'stay'))}
+# VEER_SET=v2 -> Veer V2 plays (A = X5 switch, B = X5 stays). Default = V1 (A = help, B = stay).
+SET = os.environ.get('VEER_SET', 'v1')
+_NAMES = (('A', 'veer2-switch'), ('B', 'veer2-stay')) if SET == 'v2' else (('A', 'veer-help'), ('B', 'veer-stay'))
+PL = {k: json.load(open(os.path.join(T, 'tactical', 'plays', f'{n}.json'))) for k, n in _NAMES}
 M = {k: v['marks'] for k, v in PL.items()}
 FORK = PL['A']['branch']['fork']
 GOLD, WHITE, RED, SILVER = '#C9A24D', '#FFFFFF', '#E5483A', '#C9CED4'

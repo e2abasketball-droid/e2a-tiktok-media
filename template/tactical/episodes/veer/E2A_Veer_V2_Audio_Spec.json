@@ -1,0 +1,348 @@
+{
+ "id": "e2a-veer-action-fable-v2",
+ "note": "Voice first. Gains relative to the reference level (V1 calibration). Audio is MEASURED (loudness, true peak, voice/music separation), not listened by a human. Broadcast audio of the real footage is NOT used (the owner fragment is already muted).",
+ "duration": 39.4,
+ "music": {
+  "src": "template/public/veer/v2/music-b-v2.wav",
+  "edit_offset": 0.0,
+  "refGainDb": 0.0,
+  "fadeOut": 0.8,
+  "licence": "ElevenLabs Music (paid plan, commercial use), generated 15 Dec 2026 for the Veer video (V1), flow aLoLCjoxktvmT83Dr2ar gen I1klprde3QXqJjITKind; V2 edit = one 2-bar repeat spliced at 16.80 s (no new generation)"
+ },
+ "voice": {
+  "raw": "template/public/veer/nathaniel-v2-raw.mp3",
+  "take": "ElevenLabs flow 3AAdkRGKV5gYDcGE1P0a, TTS node 1sUxI9Iujv9k4usRmozk, generation veKto95zFIlJ3XkYOYZV (33.23 s, 365 cr, sha256 06b19c2f...). NEVER regenerate.",
+  "words": "REAL Scribe STT of the take uploaded as an asset (183 cr): 103 words = script; \"Veer\" transcribed as veer",
+  "chunks_note": "[take_start, take_end, offset]: edges at RMS minima (<= -84 dBFS) in the take's pauses; each chunk moved whole",
+  "chunks": [
+   [
+    0.0,
+    4.065,
+    0.3
+   ],
+   [
+    4.065,
+    11.425,
+    0.45
+   ],
+   [
+    11.425,
+    16.254,
+    0.8
+   ],
+   [
+    16.254,
+    20.535,
+    3.2
+   ],
+   [
+    20.535,
+    27.38,
+    3.25
+   ],
+   [
+    27.38,
+    28.95,
+    3.55
+   ],
+   [
+    28.95,
+    33.23,
+    3.95
+   ]
+  ]
+ },
+ "automation": [
+  {
+   "t": 0.0,
+   "source_t": 0.0,
+   "gainDb": -6.0,
+   "interp": "cosine",
+   "event": "HOOK: \"One of the deadliest actions in basketball?\" over the close 3D action",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "voice on top, music present",
+   "scene": "HOOK"
+  },
+  {
+   "t": 2.55,
+   "source_t": 2.55,
+   "gainDb": -6.0,
+   "interp": "cosine",
+   "event": "end of the question",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "hold",
+   "scene": "TITLE"
+  },
+  {
+   "t": 2.85,
+   "source_t": 2.85,
+   "gainDb": -9.0,
+   "interp": "cosine",
+   "event": "TITLE: \"The Veer Action.\"",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "title under the voice",
+   "scene": "TITLE"
+  },
+  {
+   "t": 4.45,
+   "source_t": 4.45,
+   "gainDb": -12.5,
+   "interp": "cosine",
+   "event": "BALL SCREEN: \"It starts like a pick and roll, but watch the screener's defender.\"",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "explanation: music ~12 dB under the voice",
+   "scene": "TITLE"
+  },
+  {
+   "t": 9.9,
+   "source_t": 9.9,
+   "gainDb": -12.5,
+   "interp": "cosine",
+   "event": "SCREEN EXIT",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "hold",
+   "scene": "SCREEN EXIT"
+  },
+  {
+   "t": 11.7,
+   "source_t": 11.7,
+   "gainDb": -9.5,
+   "interp": "cosine",
+   "event": "X5 DECISION: the shared frame is held (0.7 s without voice before \"Switch onto the ball?\")",
+   "musical": "",
+   "voicePriority": "medium",
+   "duckingEnabled": true,
+   "reason": "accent: +3 dB tension on the decision",
+   "scene": "DECISION"
+  },
+  {
+   "t": 12.3,
+   "source_t": 12.3,
+   "gainDb": -12.5,
+   "interp": "cosine",
+   "event": "OPTION A SWITCH",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "back under before the question",
+   "scene": "A SWITCH"
+  },
+  {
+   "t": 14.3,
+   "source_t": 14.3,
+   "gainDb": -11.5,
+   "interp": "cosine",
+   "event": "O5 DIRECTION CHANGE (\"changes direction\")",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "small accent (+1 dB)",
+   "scene": "A SWITCH"
+  },
+  {
+   "t": 15.2,
+   "source_t": 15.2,
+   "gainDb": -12.5,
+   "interp": "cosine",
+   "event": "\"sets another screen to free the shooter\"",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "back under",
+   "scene": "A SWITCH"
+  },
+  {
+   "t": 16.95,
+   "source_t": 12.147,
+   "gainDb": -7.5,
+   "interp": "cosine",
+   "event": "THE THREE (music only, 2.7 s)",
+   "musical": "",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": "swell on the pass, catch and three",
+   "scene": "A SWITCH"
+  },
+  {
+   "t": 19.4,
+   "source_t": 14.597,
+   "gainDb": -12.5,
+   "interp": "cosine",
+   "event": "OPTION B STAY (match cut)",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "back under before \"Stay with the screener?\"",
+   "scene": "B STAY"
+  },
+  {
+   "t": 22.2,
+   "source_t": 17.398,
+   "gainDb": -11.0,
+   "interp": "cosine",
+   "event": "THE DRIVE: O1 turns the corner, layup",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "accent on the drive",
+   "scene": "B STAY"
+  },
+  {
+   "t": 23.55,
+   "source_t": 18.748,
+   "gainDb": -9.0,
+   "interp": "cosine",
+   "event": "PLAYBOOK TO REALITY: \"Now watch it happen in a real game.\"",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "small musical recovery into the real game, voice still on top",
+   "scene": "B STAY"
+  },
+  {
+   "t": 25.4,
+   "source_t": 20.597,
+   "gainDb": -12.5,
+   "interp": "cosine",
+   "event": "REAL GAME: telestration (\"One screen for the ball handler...\")",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "music under the analysis, NOT louder for the real footage",
+   "scene": "REAL GAME"
+  },
+  {
+   "t": 30.5,
+   "source_t": 25.697,
+   "gainDb": -12.5,
+   "interp": "cosine",
+   "event": "\"Another screen.\"",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "hold",
+   "scene": "REAL GAME"
+  },
+  {
+   "t": 30.7,
+   "source_t": 25.898,
+   "gainDb": -10.0,
+   "interp": "cosine",
+   "event": "REAL PASS + \"And a shooting opportunity.\"",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "slight lift into the real shot",
+   "scene": "REAL GAME"
+  },
+  {
+   "t": 32.45,
+   "source_t": 27.648,
+   "gainDb": -8.0,
+   "interp": "cosine",
+   "event": "REAL SHOT RESOLUTION (music only 0.6 s)",
+   "musical": "",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": "let the real shot breathe",
+   "scene": "REAL GAME"
+  },
+  {
+   "t": 33.05,
+   "source_t": 28.247,
+   "gainDb": -11.0,
+   "interp": "cosine",
+   "event": "PAYOFF: \"Two screens. Two threats.\"",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "payoff, slightly fuller than the explanation",
+   "scene": "REAL GAME"
+  },
+  {
+   "t": 34.9,
+   "source_t": 30.097,
+   "gainDb": -11.0,
+   "interp": "cosine",
+   "event": "CLOSE: \"That's the genius of the Veer Action.\"",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "voice first on the closing line",
+   "scene": "CLOSE"
+  },
+  {
+   "t": 37.05,
+   "source_t": 32.247,
+   "gainDb": -6.0,
+   "interp": "cosine",
+   "event": "END COMPOSITION: title + CTA (not spoken)",
+   "musical": "",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": "the track's own ring-out",
+   "scene": "CLOSE"
+  },
+  {
+   "t": 39.4,
+   "source_t": 34.597,
+   "gainDb": -6.0,
+   "interp": "cosine",
+   "event": "end (fade 0.8 s)",
+   "musical": "",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": "natural end",
+   "scene": "CLOSE"
+  }
+ ],
+ "duck": {
+  "depthDb": 2.0,
+  "attackMs": 90,
+  "releaseMs": 700,
+  "lookaheadMs": 150,
+  "thresholdDb": -42,
+  "maxTotalCutDb": 24
+ },
+ "eq": {
+  "midHz": 2600,
+  "midQ": 1.0,
+  "midCutDb": -4.0,
+  "lowMidHz": 900,
+  "lowMidCutDb": -1.5
+ },
+ "master": {
+  "lufs": -14.0,
+  "limiterDb": -1.6
+ },
+ "mixes": {
+  "A": {
+   "label": "VOICE PRIORITY",
+   "musicOffsetDb": -2.5,
+   "duckDepthDb": 2.5,
+   "gapLiftDb": 0.0
+  },
+  "B": {
+   "label": "PREMIUM",
+   "musicOffsetDb": 0.0,
+   "duckDepthDb": 2.0,
+   "gapLiftDb": 0.0
+  },
+  "C": {
+   "label": "CONTROLLED CINEMATIC",
+   "musicOffsetDb": 1.0,
+   "duckDepthDb": 2.0,
+   "gapLiftDb": 1.0
+  }
+ }
+}

@@ -67,7 +67,13 @@ export type Mark =
   | {type: 'spot'; from: number; to: number; seg: number; x: K[]; y: K[]; r?: number; dark?: number}
   /** 2026-12-14 EP04 REAL FOOTAGE FORMATION TRACKING (opt-in): a polygon whose vertices are SOURCE px keyed in edit seconds
    *  (keys = [[t, [[x,y],...]], ...], linear), drawn edge by edge (draw s), nodes on the vertices, very light fill; labels per vertex */
-  | {type: 'poly'; from: number; to: number; seg: number; keys: [number, [number, number][]][]; color?: string; draw?: number; fill?: number; labels?: string[]; width?: number};
+  | {type: 'poly'; from: number; to: number; seg: number; keys: [number, [number, number][]][]; color?: string; draw?: number; fill?: number; labels?: string[]; width?: number}
+  /** 2026-12-15 Veer V2 (opt-in) E2A ELITE GAME TELESTRATION on real footage. keys = [[edit t, source x, source y], ...] (feet point
+   *  of a manually verified track; the camera pans, so keys are per-frame source px). 'track' = floor marker under the player
+   *  (perspective-flattened ellipse, optional label and screen-angle bar of `bar` deg); 'ptrail' = PROGRESSIVE floor trail: only the
+   *  path already run (keys <= t), fading tail, small head; 'ballArc' = the real ball positions up to t (vanishes at `to`). */
+  | {type: 'track' | 'ptrail' | 'ballArc'; from: number; to: number; seg: number; keys: [number, number, number][]; color?: string; label?: string;
+     r?: number; bar?: number; tail?: number; width?: number; labelDy?: number};
 export type Iris = {from: number; peak: number; to: number; logo: string};
 export type Cinematic = {fps: number; duration: number; segs: Seg[]; subs?: Sub[]; emph?: Emph[]; titles?: Title[]; chips?: Chip[]; marks?: Mark[]; iris?: Iris[];
   previewTag?: string; subY?: number; theme?: Partial<Theme>; trails?: Trail[]; previewAll?: boolean; subSize?: number;
@@ -456,6 +462,46 @@ const MarksL: React.FC<{marks: Mark[]; segs: Seg[]; t: number; W: number; H: num
               {m.type === 'window' ? <ellipse cx={x} cy={y} rx={r} ry={r * 0.42} fill="url(#win)" stroke="#7CFFB0" strokeOpacity={0.75} strokeWidth={3} strokeDasharray="14 10" /> : null}
               {m.type === 'ring' ? <ellipse cx={x} cy={y} rx={r} ry={r * 0.4} fill="none" stroke={col} strokeWidth={m.thin ? 3 : 6} style={m.thin ? undefined : {filter: `drop-shadow(0 0 8px ${col})`}} /> : null}
               {m.label ? <text x={x + ((m as {labelDx?: number}).labelDx ?? 0)} y={y + (m.labelDy ?? (m.type === 'window' ? r * 0.42 + 56 : 62))} textAnchor="middle" fontFamily={BODY} fontWeight={m.type === 'ring' && m.thin ? 700 : 800} fontSize={m.type === 'ring' && m.thin ? 28 : 30} letterSpacing={m.type === 'ring' && m.thin ? 3 : 4} fill={PAL.white} style={{paintOrder: 'stroke'}} stroke={m.type === 'ring' && m.thin ? 'rgba(0,0,0,0.35)' : 'rgba(0,0,0,0.55)'} strokeWidth={m.type === 'ring' && m.thin ? 3 : 5}>{m.label}</text> : null}
+            </g>
+          );
+        }
+        if (m.type === 'track' || m.type === 'ptrail' || m.type === 'ballArc') {
+          const ks = m.keys;
+          const at = (tt: number): [number, number] => {
+            if (tt <= ks[0][0]) return [ks[0][1], ks[0][2]];
+            for (let q = 0; q < ks.length - 1; q++) if (tt >= ks[q][0] && tt <= ks[q + 1][0]) {
+              const u = (tt - ks[q][0]) / Math.max(1e-6, ks[q + 1][0] - ks[q][0]);
+              return [ks[q][1] + (ks[q + 1][1] - ks[q][1]) * u, ks[q][2] + (ks[q + 1][2] - ks[q][2]) * u];
+            }
+            return [ks[ks.length - 1][1], ks[ks.length - 1][2]];
+          };
+          const col = m.color ?? PAL.white;
+          if (m.type === 'track') {
+            const [x, y] = P(...at(t));
+            const r = (m.r ?? 46) * Math.min(1.25, mp.s) * (0.6 + 0.4 * k);
+            const br = ((m.bar ?? 0) * Math.PI) / 180;
+            return (
+              <g key={i} opacity={o}>
+                <ellipse cx={x} cy={y} rx={r} ry={r * 0.36} fill={col} fillOpacity={0.14} stroke={col} strokeWidth={4} style={{filter: `drop-shadow(0 0 6px ${col})`}} />
+                {m.bar !== undefined ? <line x1={x - Math.cos(br) * r * 1.3} y1={y - Math.sin(br) * r * 0.5} x2={x + Math.cos(br) * r * 1.3} y2={y + Math.sin(br) * r * 0.5} stroke={col} strokeWidth={8} strokeLinecap="round" /> : null}
+                {m.label ? <text x={x} y={y + (m.labelDy ?? 52)} textAnchor="middle" fontFamily={BODY} fontWeight={800} fontSize={28} letterSpacing={3} fill={PAL.white} style={{paintOrder: 'stroke'}} stroke="rgba(0,0,0,0.6)" strokeWidth={5}>{m.label}</text> : null}
+              </g>
+            );
+          }
+          // trail: samples from max(from, t - tail) to t (only what already happened)
+          const t0 = Math.max(ks[0][0], m.tail ? t - m.tail : ks[0][0]);
+          const t1 = Math.min(t, ks[ks.length - 1][0]);
+          if (t1 <= t0) return null;
+          const N = 24, pts: number[][] = [];
+          for (let q = 0; q <= N; q++) pts.push(P(...at(t0 + ((t1 - t0) * q) / N)));
+          const w = m.width ?? (m.type === 'ballArc' ? 5 : 9);
+          return (
+            <g key={i} opacity={o}>
+              {pts.slice(1).map((p2, q) => (
+                <line key={q} x1={pts[q][0]} y1={pts[q][1]} x2={p2[0]} y2={p2[1]} stroke={col} strokeWidth={w} strokeLinecap="round"
+                  strokeOpacity={0.25 + 0.75 * (q / N)} strokeDasharray={m.type === 'ballArc' ? '2 12' : undefined} />
+              ))}
+              {m.type === 'ptrail' ? <circle cx={pts[N][0]} cy={pts[N][1]} r={w * 0.9} fill={col} /> : null}
             </g>
           );
         }

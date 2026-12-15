@@ -1,0 +1,215 @@
+{
+ "note": "E2A Veer V2 Music Automation. timestamp = edit seconds; source_t = music source seconds (2-bar repeat at 16.80); gain_dB relative to the reference level; cosine interpolation; soft voice ducking (2 dB, 90/700 ms) where voice priority is high/medium.",
+ "points": [
+  {
+   "timestamp": 0.0,
+   "source_t": 0.0,
+   "gain_dB": -6.0,
+   "interpolation": "cosine",
+   "narrative_event": "HOOK: \"One of the deadliest actions in basketball?\" over the close 3D action",
+   "voice_priority": "high",
+   "reason": "voice on top, music present",
+   "scene": "HOOK"
+  },
+  {
+   "timestamp": 2.55,
+   "source_t": 2.55,
+   "gain_dB": -6.0,
+   "interpolation": "cosine",
+   "narrative_event": "end of the question",
+   "voice_priority": "high",
+   "reason": "hold",
+   "scene": "TITLE"
+  },
+  {
+   "timestamp": 2.85,
+   "source_t": 2.85,
+   "gain_dB": -9.0,
+   "interpolation": "cosine",
+   "narrative_event": "TITLE: \"The Veer Action.\"",
+   "voice_priority": "high",
+   "reason": "title under the voice",
+   "scene": "TITLE"
+  },
+  {
+   "timestamp": 4.45,
+   "source_t": 4.45,
+   "gain_dB": -12.5,
+   "interpolation": "cosine",
+   "narrative_event": "BALL SCREEN: \"It starts like a pick and roll, but watch the screener's defender.\"",
+   "voice_priority": "high",
+   "reason": "explanation: music ~12 dB under the voice",
+   "scene": "TITLE"
+  },
+  {
+   "timestamp": 9.9,
+   "source_t": 9.9,
+   "gain_dB": -12.5,
+   "interpolation": "cosine",
+   "narrative_event": "SCREEN EXIT",
+   "voice_priority": "high",
+   "reason": "hold",
+   "scene": "SCREEN EXIT"
+  },
+  {
+   "timestamp": 11.7,
+   "source_t": 11.7,
+   "gain_dB": -9.5,
+   "interpolation": "cosine",
+   "narrative_event": "X5 DECISION: the shared frame is held (0.7 s without voice before \"Switch onto the ball?\")",
+   "voice_priority": "medium",
+   "reason": "accent: +3 dB tension on the decision",
+   "scene": "DECISION"
+  },
+  {
+   "timestamp": 12.3,
+   "source_t": 12.3,
+   "gain_dB": -12.5,
+   "interpolation": "cosine",
+   "narrative_event": "OPTION A SWITCH",
+   "voice_priority": "high",
+   "reason": "back under before the question",
+   "scene": "A SWITCH"
+  },
+  {
+   "timestamp": 14.3,
+   "source_t": 14.3,
+   "gain_dB": -11.5,
+   "interpolation": "cosine",
+   "narrative_event": "O5 DIRECTION CHANGE (\"changes direction\")",
+   "voice_priority": "high",
+   "reason": "small accent (+1 dB)",
+   "scene": "A SWITCH"
+  },
+  {
+   "timestamp": 15.2,
+   "source_t": 15.2,
+   "gain_dB": -12.5,
+   "interpolation": "cosine",
+   "narrative_event": "\"sets another screen to free the shooter\"",
+   "voice_priority": "high",
+   "reason": "back under",
+   "scene": "A SWITCH"
+  },
+  {
+   "timestamp": 16.95,
+   "source_t": 12.147,
+   "gain_dB": -7.5,
+   "interpolation": "cosine",
+   "narrative_event": "THE THREE (music only, 2.7 s)",
+   "voice_priority": "none",
+   "reason": "swell on the pass, catch and three",
+   "scene": "A SWITCH"
+  },
+  {
+   "timestamp": 19.4,
+   "source_t": 14.597,
+   "gain_dB": -12.5,
+   "interpolation": "cosine",
+   "narrative_event": "OPTION B STAY (match cut)",
+   "voice_priority": "high",
+   "reason": "back under before \"Stay with the screener?\"",
+   "scene": "B STAY"
+  },
+  {
+   "timestamp": 22.2,
+   "source_t": 17.398,
+   "gain_dB": -11.0,
+   "interpolation": "cosine",
+   "narrative_event": "THE DRIVE: O1 turns the corner, layup",
+   "voice_priority": "high",
+   "reason": "accent on the drive",
+   "scene": "B STAY"
+  },
+  {
+   "timestamp": 23.55,
+   "source_t": 18.748,
+   "gain_dB": -9.0,
+   "interpolation": "cosine",
+   "narrative_event": "PLAYBOOK TO REALITY: \"Now watch it happen in a real game.\"",
+   "voice_priority": "high",
+   "reason": "small musical recovery into the real game, voice still on top",
+   "scene": "B STAY"
+  },
+  {
+   "timestamp": 25.4,
+   "source_t": 20.597,
+   "gain_dB": -12.5,
+   "interpolation": "cosine",
+   "narrative_event": "REAL GAME: telestration (\"One screen for the ball handler...\")",
+   "voice_priority": "high",
+   "reason": "music under the analysis, NOT louder for the real footage",
+   "scene": "REAL GAME"
+  },
+  {
+   "timestamp": 30.5,
+   "source_t": 25.697,
+   "gain_dB": -12.5,
+   "interpolation": "cosine",
+   "narrative_event": "\"Another screen.\"",
+   "voice_priority": "high",
+   "reason": "hold",
+   "scene": "REAL GAME"
+  },
+  {
+   "timestamp": 30.7,
+   "source_t": 25.898,
+   "gain_dB": -10.0,
+   "interpolation": "cosine",
+   "narrative_event": "REAL PASS + \"And a shooting opportunity.\"",
+   "voice_priority": "high",
+   "reason": "slight lift into the real shot",
+   "scene": "REAL GAME"
+  },
+  {
+   "timestamp": 32.45,
+   "source_t": 27.648,
+   "gain_dB": -8.0,
+   "interpolation": "cosine",
+   "narrative_event": "REAL SHOT RESOLUTION (music only 0.6 s)",
+   "voice_priority": "none",
+   "reason": "let the real shot breathe",
+   "scene": "REAL GAME"
+  },
+  {
+   "timestamp": 33.05,
+   "source_t": 28.247,
+   "gain_dB": -11.0,
+   "interpolation": "cosine",
+   "narrative_event": "PAYOFF: \"Two screens. Two threats.\"",
+   "voice_priority": "high",
+   "reason": "payoff, slightly fuller than the explanation",
+   "scene": "REAL GAME"
+  },
+  {
+   "timestamp": 34.9,
+   "source_t": 30.097,
+   "gain_dB": -11.0,
+   "interpolation": "cosine",
+   "narrative_event": "CLOSE: \"That's the genius of the Veer Action.\"",
+   "voice_priority": "high",
+   "reason": "voice first on the closing line",
+   "scene": "CLOSE"
+  },
+  {
+   "timestamp": 37.05,
+   "source_t": 32.247,
+   "gain_dB": -6.0,
+   "interpolation": "cosine",
+   "narrative_event": "END COMPOSITION: title + CTA (not spoken)",
+   "voice_priority": "none",
+   "reason": "the track's own ring-out",
+   "scene": "CLOSE"
+  },
+  {
+   "timestamp": 39.4,
+   "source_t": 34.597,
+   "gain_dB": -6.0,
+   "interpolation": "cosine",
+   "narrative_event": "end (fade 0.8 s)",
+   "voice_priority": "none",
+   "reason": "natural end",
+   "scene": "CLOSE"
+  }
+ ]
+}

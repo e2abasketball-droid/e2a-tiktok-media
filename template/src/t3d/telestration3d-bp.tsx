@@ -34,7 +34,9 @@ export type TeleOvBP =
   | {type: 'arrow3d'; player: string; t0: number; t1: number; color?: string; width?: number; draw?: number; consume?: boolean; h?: number}
   | {type: 'lockRing'; player: string; color?: string; size?: number}
   | {type: 'vision'; player: string; man: string; split?: number; color?: string; len?: number}
-  | {type: 'tether'; a: string; b: string; rest?: number; snap?: number}
+  | {type: 'tether'; a: string; b: string; rest?: number; snap?: number;
+     /** 2026-12-15 Veer V2 (opt-in) DEFENSIVE ASSIGNMENT CONNECTION: fixed colour, thin, straight (no elastic sag / snap) */
+     color?: string; w?: number; assign?: boolean}
   | {type: 'ghost'; player?: string; t?: number; at?: V2; color?: string; link?: boolean}
   | {type: 'ballPath'; src: string; dst: string; color?: string; draw?: number}
   | {type: 'motionTrail'; player: string; len?: number; color?: string; width?: number}
@@ -295,9 +297,9 @@ export const TelestrationBP: React.FC<{play: Play; pt: number; o: TeleOvBP & {ag
       const L = Math.hypot(B[0] - A[0], B[1] - A[1]);
       const rest = o.rest ?? 1.5;
       const snapAt = o.snap ?? 3.2;
-      const s = clamp((L - rest) / (snapAt - rest));
-      const col = s > 0.5 ? CORAL : WHITE;
-      const w = 0.12 * (1 - 0.6 * s);
+      const s = o.assign ? 0 : clamp((L - rest) / (snapAt - rest));
+      const col = o.color ?? (s > 0.5 ? CORAL : WHITE);
+      const w = o.w ?? 0.12 * (1 - 0.6 * s);
       const grow = eo(o.age / 0.35);
       const N = 28;
       // a slight sag sideways (elastic), shrinking as it stretches
@@ -305,10 +307,10 @@ export const TelestrationBP: React.FC<{play: Play; pt: number; o: TeleOvBP & {ag
       const ny = (B[0] - A[0]) / (L || 1);
       const pts: V2[] = Array.from({length: N}, (_, k) => {
         const u = (k / (N - 1)) * grow;
-        const sag = Math.sin(Math.PI * u) * 0.18 * (1 - s);
+        const sag = o.assign ? 0 : Math.sin(Math.PI * u) * 0.18 * (1 - s);
         return [A[0] + (B[0] - A[0]) * u + nx * sag, A[1] + (B[1] - A[1]) * u + ny * sag];
       });
-      const broken = L > snapAt;
+      const broken = !o.assign && L > snapAt;
       const gapU = broken ? clamp((L - snapAt) / 1.5, 0.12, 0.4) : 0;
       const left = broken ? pts.filter((_, k) => k / (N - 1) < 0.5 - gapU / 2) : pts;
       const right = broken ? pts.filter((_, k) => k / (N - 1) > 0.5 + gapU / 2) : [];
