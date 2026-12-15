@@ -73,7 +73,8 @@ def keys(name, c0=None, c1=None):
     return [[e_of(t), x, y] for t, x, y in src if (c0 is None or t >= c0 - 1e-6) and (c1 is None or t <= c1 + 1e-6)]
 
 
-def build(meta, plates):
+def build(meta, plates, mode='preview'):
+    """mode: preview (INTERNAL PREVIEW tag) | public (no tag) | trial (public + very different opening: the real ball screen as the hook)"""
     AT = {m['id']: (m['edit'][0], m['plate']) for m in meta['map']}
 
     def plate(fr, to, shot, **kw):
@@ -88,11 +89,20 @@ def build(meta, plates):
         kw = {}
         if m['id'] == 'b1':     # MATCH CUT to the same decision frame and camera: a short clean wipe, no rewind, no blue / black screen
             kw['enter'] = {'mode': 'left', 'dur': 0.22, 'line': WHITE}
+        if mode == 'trial' and m['id'] == 'h0':
+            # TRIAL opening: the real ball screen (clip 0.3-1.6 s, slowed) under the hook line, then the 3D explains it
+            yk = YK[0][1]
+            segs.append({'type': 'video', 'from': 0.0, 'to': m['edit'][1], 'src': REAL, 'srcW': 1822, 'srcH': 824, 'srcT': 0.3,
+                         'rate': r3(1.3 / m['edit'][1]), 'grade': 0.08,
+                         'frame': {'y': yk, 'zoomK': [[0, 2.15], [m['edit'][1], 2.0]], 'cxK': [[0, 900], [m['edit'][1], 760]],
+                                   'yK': [[0, 930 - 824 * (1080 / 1822) * 2.15 / 2], [m['edit'][1], yk]], 'kicker': 'REAL GAME',
+                                   'source': 'Broadcast footage · analysis use'}})
+            continue
         segs.append(plate(m['edit'][0], m['edit'][1], m['id'], **kw))
         if m['id'] == 'pr':
             # IX the real possession: ONE picture, consecutive pieces of the same footage at the rates of RMAP
             first = len(segs)
-            fr = {'y': YK[0][1], 'zoomK': ZK, 'cxK': CK, 'yK': YK, 'kicker': 'REAL GAME', 'source': 'Broadcast footage · analysis use · rights pending'}
+            fr = {'y': YK[0][1], 'zoomK': ZK, 'cxK': CK, 'yK': YK, 'kicker': 'REAL GAME', 'source': 'Broadcast footage · analysis use' + (' · rights pending' if mode == 'preview' else '')}
             for i, ((a, ca), (b, cb)) in enumerate(zip(RMAP, RMAP[1:])):
                 sg = {'type': 'video', 'from': a, 'to': b, 'src': REAL, 'srcW': 1822, 'srcH': 824, 'srcT': ca, 'rate': r3((cb - ca) / (b - a)),
                       'frame': fr, 'grade': 0.08}
@@ -151,7 +161,7 @@ def build(meta, plates):
     ]
     assert t_two > e_of(5.0), 'the real shot resolution must play before the payoff'
     return {'fps': 30, 'duration': DUR, 'segs': segs, 'subsV4': subs(skip), 'titles': titles, 'trails': [], 'marks': marks, 'chips': chips,
-            'bars': [], 'stamps': stamps, 'theme': THEME, 'previewTag': TAG, 'previewAll': True, 'subY': 1480, 'typo': 'B'}
+            'bars': [], 'stamps': stamps, 'theme': THEME, 'previewTag': TAG if mode == 'preview' else None, 'previewAll': True, 'subY': 1480, 'typo': 'B'}
 
 
 if __name__ == '__main__':
@@ -159,7 +169,8 @@ if __name__ == '__main__':
     ap.add_argument('--out', required=True)
     ap.add_argument('--meta', default='/tmp/veer2/plates-meta.json')
     ap.add_argument('--plates', default='veer/v2/plates.mp4')
+    ap.add_argument('--mode', default='preview', choices=['preview', 'public', 'trial'])
     a = ap.parse_args()
-    p = build(json.load(open(a.meta)), a.plates)
+    p = build(json.load(open(a.meta)), a.plates, a.mode)
     json.dump(p, open(a.out, 'w'), indent=1)
     print(a.out, len(p['segs']), 'segs', len(p['subsV4']), 'subs', len(p['marks']), 'marks')
