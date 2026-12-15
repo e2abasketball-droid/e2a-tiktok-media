@@ -153,7 +153,23 @@ const compilePlayer = (play: Play, id: string): Compiled33 => {
   const offFace = !def && (offFaceOpt === true || (Array.isArray(offFaceOpt) && offFaceOpt.includes(id)) || !!offWin?.length);
   const explicitFace = (t: number) => (offWin ? offWin.some(([a, b]) => t >= a - 1e-6 && t <= b + 1e-6) : true)
     && acts.some((x) => x.face !== undefined && t >= x.from - 1e-6 && t <= x.to + 1e-6);
+  // E2A Facing Fix (2026-12-15, E2AL-003 V4, opt-in play.v33faceUp): an attacker WITH THE BALL (hold or live dribble)
+  // more than 4.5 m from the rim who moves slowly (< 2.0 m/s: a sell / jab / hesitation step) in a direction more than
+  // 70 deg off the rim keeps his chest to the rim and moves with shuffle (side) or backpedal steps, instead of turning
+  // his back to the basket to "run" the 0.3 m sell step (owner review 003 0:06 / 0:20: the ball handler starts with his
+  // back to the basket). Fast moves, off-ball players and defenders are unchanged.
+  const FACEUP = !!(play as Play & {v33faceUp?: boolean}).v33faceUp;
+  const RIMXY = [0, 1.575] as const;
+  const faceUpMode = (t: number): 'run' | 'shuffle' | 'backpedal' => {
+    if (!(holding(t) || dribbling(t))) return 'run';
+    const v = vel(t), sp = Math.hypot(v[0], v[1]);
+    const r = pos(t);
+    if (sp >= 2.0 || sp < 1e-3 || Math.hypot(RIMXY[0] - r[0], RIMXY[1] - r[1]) < 4.5) return 'run';
+    const a = Math.abs(wrap(Math.atan2(v[1], v[0]) - Math.atan2(RIMXY[1] - r[1], RIMXY[0] - r[0])));
+    return a >= 2.18 ? 'backpedal' : a > 1.22 ? 'shuffle' : 'run';
+  };
   const modeAt = (t: number): 'run' | 'shuffle' | 'backpedal' => {
+    if (!def && FACEUP) { const fu = faceUpMode(t); if (fu !== 'run') return fu; }
     if (!def && !(offFace && explicitFace(t))) return 'run';
     const v = vel(t);
     const sp = Math.hypot(v[0], v[1]);
@@ -257,7 +273,7 @@ const compilePlayer = (play: Play, id: string): Compiled33 => {
       }
     }
     for (const pc of pieces) {
-      const f = faceAt((pc.a + pc.b) / 2);
+      const f = !def && FACEUP && pc.m !== 'run' ? 'rim' : faceAt((pc.a + pc.b) / 2);
       const mid = (pc.a + pc.b) / 2;
       const armsV4 = actAt(mid, 'boxout') ? 'boxout' as const : actAt(mid, 'crash') ? 'hands' as const
         : V4 && def && pc.m !== 'run' ? (actAt(mid, 'trap') ? 'trap' as const : actAt(mid, 'help') ? 'wall' as const : undefined) : undefined;

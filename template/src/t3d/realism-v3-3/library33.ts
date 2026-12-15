@@ -526,7 +526,10 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
   const timeline: {t: number; m: ArmKey32['m']; b: number}[] = [];
   for (const s of segs) {
     if (s.k === 'stand') timeline.push({t: s.t0, m: s.pose === 'boxout' ? 'boxout' : s.pose === 'crash' ? 'hands' : s.pose === 'chin' ? 'chin' : s.pose === 'trap' ? 'trap' : s.pose === 'help' ? 'wall' : s.pose === 'defense' ? 'defense' : s.pose === 'screen' ? 'screen' : s.pose === 'triple' ? 'triple' : s.pose === 'closeout' ? 'closeout' : s.pose === 'relaxed' ? 'relaxed' : 'ready', b: 0.35});
-    if (s.k === 'move') timeline.push({t: s.t0 + jt(timeline.length), m: s.arms ? s.arms : s.mode === 'shuffle' ? 'defense' : s.mode === 'closeout' ? 'closeout' : 'run', b: 0.25});
+    // 2026-12-15 (opt-in play.v33faceUp): an ATTACKER's shuffle (ball handler's sell step facing the rim) keeps the run
+    // arms (the dribble owns the ball arm); without the flag every shuffle is a defender's and keeps the defense arms
+    const offShuffle = s.k === 'move' && s.mode === 'shuffle' && !!(play as Play & {v33faceUp?: boolean}).v33faceUp && play.players.find((q) => q.id === id)?.team !== 'X';
+    if (s.k === 'move') timeline.push({t: s.t0 + jt(timeline.length), m: s.arms ? s.arms : s.mode === 'shuffle' && !offShuffle ? 'defense' : s.mode === 'closeout' ? 'closeout' : 'run', b: 0.25});
     if (s.k === 'plant') timeline.push({t: s.t - 0.3, m: 'brake', b: 0.18}, {t: s.t + 0.14, m: 'run', b: 0.22});
     if (s.k === 'catch' && s.style === 'handoff') timeline.push({t: s.t - 0.42, m: 'take', b: 0.3}, {t: s.t, m: 'give', b: 0}, {t: s.t + 0.3, m: 'pocket', b: 0.2});
     else if (s.k === 'catch') timeline.push({t: s.t - 0.45, m: 'reach', b: 0.3}, {t: s.t, m: 'give', b: 0}, {t: s.t + 0.42, m: 'pocket', b: 0.2});
