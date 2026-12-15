@@ -29,8 +29,18 @@ def reg(p, end=None, **meta):
     h0 = getattr(p, 'ball_hand0', None)
     if h0:  # V2: protecting hand of the first dribble set by hand (ballhandling_audit HAND)
         d['ball'][0]['hand'] = h0
-        json.dump(d, open(os.path.join(PLAYS, p.pid + '.json'), 'w'), indent=1)
+    v4flags(d)
+    json.dump(d, open(os.path.join(PLAYS, p.pid + '.json'), 'w'), indent=1)
     return p
+
+
+def v4flags(d):
+    """V4 (owner review 15 Dec): engine opt-ins of every 003 play (also applied by _v4flags.py to the unchanged JSONs)
+    v33faceUp: the ball handler keeps his chest to the rim on his slow sell / retreat steps (0:06, 0:20 back to the basket)
+    v33autoClip=False: O5 is drawn by his V3.3 body, never the legacy screen-roll take (0:48 catch, 4:21 'stops early')"""
+    d['v33faceUp'] = True
+    d['v33autoClip'] = False
+    return d
 
 
 def T_(p, pid, T, pts):
@@ -119,7 +129,7 @@ def read1(pid='e2al3-r1', T=0.0, title='E2AL-003 read 1: X2 stays home, nobody t
     corners(p, T)
     p.dribble_to(T + 2.55)
     c = p.pass_('O1', 'O5', T + 2.55, style='overhead', lead=True, fl=0.72, arc=3.0, mark='p_roll')
-    p.layup('O5', c, finish=(-0.6, 1.4))
+    p.layup('O5', c, finish=(-0.4, 1.85))   # V4: release in front of the rim (was (-0.6, 1.4), behind it)
     p.claim(type='open', player='O5', at='p_roll_c', min=1.3, says='nobody takes the roll')
     return reg(p, read=1)
 
@@ -253,7 +263,7 @@ def c5_drop():
     p.mark('open', 2.3)
     p.dribble_to(2.55)
     c = p.pass_('O1', 'O5', 2.55, style='overhead', lead=True, fl=0.78, arc=3.3, mark='p_roll')
-    p.layup('O5', c, finish=(-0.5, 1.45))
+    p.layup('O5', c, finish=(-0.45, 2.15))   # V4: in front of the rim (was (-0.5, 1.45))
     p.claim(type='open', player='O5', at='p_roll_c', min=1.3, says='lob behind the screener, X5 trapped above the screen')
     return reg(p)
 
@@ -281,7 +291,7 @@ def c5_switch(pid='e2al3-c5-switch', T=0.0, pre=None):
     p.mark('roll', T + 1.40)
     p.dribble_to(T + 3.3)
     c = p.pass_('O1', 'O5', T + 3.3, style='overhead', fl=0.95, mark='p_in')
-    p.layup('O5', c, finish=(0.5, 1.4))
+    p.layup('O5', c, finish=(0.35, 2.05))   # V4: power finish in front of the rim (was (0.5, 1.4), under it)
     p.claim(type='open', player='O5', at='p_in_c', min=0.7, says='sealed under the basket (small defender on his back)')
     if pre is None:
         return reg(p)
@@ -306,7 +316,7 @@ def c5_slip():
     p.hold_to(1.45)  # pick-up and load overhead
     # V2 (owner review 3:17): lob over the switch into the diver's run, caught above the head in front of the rim
     c = p.pass_('O1', 'O5', 1.45, style='overhead', lead=True, fl=0.72, arc=3.3, mark='p_slip')
-    p.layup('O5', c, finish=(-0.55, 1.45))
+    p.layup('O5', c, finish=(-0.3, 1.85))   # V4: in front of the rim (was (-0.55, 1.45))
     p.claim(type='open', player='O5', at='p_slip_c', min=0.9, says='the slip beats the switch')
     return reg(p)
 

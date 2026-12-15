@@ -197,7 +197,9 @@ const compilePlayer = (play: Play, id: string): Compiled33 => {
     for (let changed = true; changed; ) {
       changed = false;
       for (let i = 0; i < pieces.length; i++) {
-        if (pieces.length > 1 && pieces[i].b - pieces[i].a < 0.6) {
+        // FACEUP: a ball handler's sell / retreat piece is kept from 0.3 s (a 0.4 s sell inside a long run was swallowed)
+        const minP = FACEUP && !def && (pieces[i].m !== 'run' || pieces[i + 1]?.m !== 'run' || pieces[i - 1]?.m !== 'run') ? 0.3 : 0.6;
+        if (pieces.length > 1 && pieces[i].b - pieces[i].a < minP) {
           const j = i === 0 ? 1 : i - 1;
           pieces[j].a = Math.min(pieces[j].a, pieces[i].a);
           pieces[j].b = Math.max(pieces[j].b, pieces[i].b);
@@ -250,6 +252,28 @@ const compilePlayer = (play: Play, id: string): Compiled33 => {
         : V4 && def && pc.m !== 'run' ? (actAt(mid, 'trap') ? 'trap' as const : actAt(mid, 'help') ? 'wall' as const : undefined) : undefined;
       script.push({k: 'move', t0: r3(pc.a), t1: r3(pc.b), mode: pc.m, face: pc.m === 'run' ? 'path' : f, ...(armsV4 ? {arms: armsV4} : {})});
       if (pc.m !== 'run') summary.push(`${pc.m} ${r3(pc.a)}-${r3(pc.b)} s`);
+    }
+    // FACEUP: a ball handler who RUNS (>= 2.0 m/s) more than 80 deg away from the rim (retreat dribble vs a hedge, the
+    // drift around the screen) opens his chest toward the rim by up to 0.65 rad while the strides stay on the travel line
+    if (FACEUP && !def) {
+      let o0 = -1;
+      const offRim = (t: number) => {
+        if (!(holding(t) || dribbling(t)) || modeAt(t) !== 'run') return false;
+        const v = vel(t), r = pos(t);
+        if (Math.hypot(v[0], v[1]) < 2.0 || Math.hypot(RIMXY[0] - r[0], RIMXY[1] - r[1]) < 4.5) return false;
+        return Math.abs(wrap(Math.atan2(v[1], v[0]) - Math.atan2(RIMXY[1] - r[1], RIMXY[0] - r[0]))) > 1.4;
+      };
+      for (let t = a; t <= b + 1e-6; t += 0.05) {
+        const on = t < b - 1e-6 && offRim(t);
+        if (on && o0 < 0) o0 = t;
+        if (!on && o0 >= 0) {
+          if (t - o0 >= 0.2) {
+            script.push({k: 'open', t0: r3(Math.max(a, o0 - 0.1)), t1: r3(Math.min(b, t + 0.1)), at: 'rim', max: 0.65});
+            summary.push(`open to the rim ${r3(o0)}-${r3(t)} s (v33faceUp)`);
+          }
+          o0 = -1;
+        }
+      }
     }
     // plants: sharp heading changes at speed inside run pieces (outside foot, cut = signed turn)
     let lastPlant = -9;

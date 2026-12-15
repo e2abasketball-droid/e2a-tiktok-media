@@ -5,10 +5,12 @@
 //             away from the rim (back to the basket at the start of an action)
 //   DRIFT     the body's pelvis more than 0.45 m off the play track (the body runs past a stop and is pulled back)
 //   JUMP      the pelvis moves more than 0.30 m in one 30 fps frame (9 m/s: a teleport)
-//   OVERSHOOT during a pass the ball travels more than 0.30 m PAST the receiver's chest (passer -> receiver axis)
+//   OVERSHOOT during a pass the ball travels more than 0.15 m PAST the receiver's leading palm (passer -> receiver axis)
 //   PALM      the ball held (not in flight, not dribbled) more than 8 cm from the nearest palm
 //   SPIN      the holder's chest turns faster than 7 rad/s, or more than 100 deg in total, from the catch to the release
-//             of a shot / layup (turning around under the basket)
+//             of a shot (layup: to 0.25 s after the release: turning around under the basket)
+//   CATCH     the ball more than 6 cm from the receiver's nearest palm at the catch
+//   PLAN      a player of a V3.3 play drawn by a legacy skeletal take instead of his V3.3 body
 //   npx tsx learn/tools/motion_audit33.mts tactical/plays/a.json [b.json ...] [--from t0 --to t1] [--json out.json]
 //        [--fps 30] [--trace O5:t0:t1]
 import fs from 'node:fs';
@@ -21,6 +23,7 @@ import {fkHeads, palmWorld} from '../../src/t3d/realism-v3/athleteV3.ts';
 import {PLAYER3D_V32} from '../../src/t3d/realism-v3-2/index.ts';
 import {athleteV33} from '../../src/t3d/realism-v3-3/scene33.ts';
 import {ballV33, resetV33Caches} from '../../src/t3d/realism-v3-3/motion33.ts';
+import {planPlayers3d} from '../../src/t3d/player3d.ts';
 
 const args = process.argv.slice(2);
 const opt = (k: string, d: string) => (args.includes(k) ? args[args.indexOf(k) + 1] : d);
@@ -59,6 +62,9 @@ for (const f of files) {
     });
   }
   const rows: {t: number; id: string; kind: string; v: number; note?: string}[] = [];
+  // PLAN: in a V3.3 play a player drawn by a legacy skeletal take (Scene draws play.skel / auto clips before V3.3)
+  const plan = planPlayers3d(play);
+  for (const [id, pl] of Object.entries(plan)) if (pl.clip) rows.push({t: 0, id, kind: 'PLAN', v: 1, note: `legacy clip ${pl.clip} instead of the V3.3 body (set play.v33autoClip = false)`});
   const holdAt = (t: number) => ev.find((e) => e.type === 'hold' && t >= (e.from as number) && t < (e.to as number));
   const flightAt = (t: number) => ev.find((e) => e.type === 'pass' && t > (e.t0 as number) && t < (e.t1 as number));
   for (const p of play.players as {id: string; team: string}[]) {
@@ -82,7 +88,7 @@ for (const f of files) {
         if (!h.dribble) {
           const b = balls[i];
           const g = Math.min(...fr.palm.map((pm) => Math.hypot(pm[0] - b[0], pm[1] - b[1], pm[2] - b[2]))) - BALL_R;
-          if (g > 0.08 && fr.t > (h.from as number) + 0.1) rows.push({t: r3(fr.t), id: p.id, kind: 'PALM', v: r3(g)});
+          if (g > 0.08 && fr.t > (h.from as number) + 0.1 && fr.t < (h.to as number) - 0.06) rows.push({t: r3(fr.t), id: p.id, kind: 'PALM', v: r3(g)});
         }
       }
       if (trace) {
@@ -99,22 +105,31 @@ for (const f of files) {
     for (let i = 0; i < ts.length; i++) {
       const t = ts[i];
       if (t < (e.t0 as number) || t > (e.t1 as number) + 0.25) continue;
+      // measured against the receiver's LEADING palm (a catch is made with the hands out in front of the body)
       const pa = frames[from][i].pel, pr = frames[to][i].pel, b = balls[i];
       const ax = [pr[0] - pa[0], pr[1] - pa[1]];
-      const L = Math.hypot(ax[0], ax[1]) || 1;
-      const along = ((b[0] - pa[0]) * ax[0] + (b[1] - pa[1]) * ax[1]) / L;
-      const lat = Math.abs((b[0] - pa[0]) * ax[1] - (b[1] - pa[1]) * ax[0]) / L;
-      const past = along - L;
+      const L0 = Math.hypot(ax[0], ax[1]) || 1;
+      const proj = (q: V3) => ((q[0] - pa[0]) * ax[0] + (q[1] - pa[1]) * ax[1]) / L0;
+      const L = Math.max(L0, ...frames[to][i].palm.map(proj));
+      const along = proj(b);
+      const lat = Math.abs((b[0] - pa[0]) * ax[1] - (b[1] - pa[1]) * ax[0]) / L0;
+      const past = along - L - BALL_R;
       if (lat < 1.2 && past > worst) [worst, wt] = [past, t];
     }
-    if (worst > 0.3) rows.push({t: r3(wt), id: to, kind: 'OVERSHOOT', v: r3(worst), note: `${from}->${to} ${e.t0}-${e.t1}`});
+    if (worst > 0.15) rows.push({t: r3(wt), id: to, kind: 'OVERSHOOT', v: r3(worst), note: `${from}->${to} ${e.t0}-${e.t1}`});
+    // CATCH: the ball reaches a palm at the catch (gap <= 6 cm within 2 frames of t1)
+    const ic = ts.findIndex((t) => t >= (e.t1 as number) - 1e-6);
+    if (ic >= 0 && to.startsWith('O')) {
+      const g = Math.min(...[0, 1, 2].filter((k) => ic + k < ts.length).map((k) => Math.min(...frames[to][ic + k].palm.map((pm) => Math.hypot(pm[0] - balls[ic + k][0], pm[1] - balls[ic + k][1], pm[2] - balls[ic + k][2]))) - BALL_R));
+      if (g > 0.06) rows.push({t: r3(ts[ic]), id: to, kind: 'CATCH', v: r3(g), note: `${from}->${to}`});
+    }
   }
   // SPIN: catch -> release of a shot / layup
   for (const e of ev.filter((x) => x.type === 'shot' || x.type === 'layup')) {
     const id = e.player as string;
     const lastIn = Math.max(-1, ...ev.filter((x) => x.type === 'pass' && (x as {to: string}).to === id && (x.t1 as number) <= (e.t0 as number)).map((x) => x.t1 as number));
     if (lastIn < 0) continue;
-    const F = frames[id].filter((fr) => fr.t >= lastIn && fr.t <= (e.t0 as number));
+    const F = frames[id].filter((fr) => fr.t >= lastIn && fr.t <= (e.t0 as number) + (e.type === 'layup' ? 0.25 : 0));
     let tot = 0, rate = 0, rt = 0;
     for (let i = 1; i < F.length; i++) {
       const d = wrap(F[i].head - F[i - 1].head);

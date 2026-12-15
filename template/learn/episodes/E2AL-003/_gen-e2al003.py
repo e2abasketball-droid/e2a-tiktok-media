@@ -411,7 +411,9 @@ def build(words, voice, music=None):
     rm = RM('c5-drop', t0, 0.0).hold(W(29, 'sits') - 0.3).reach(W(29, 'hits') + 0.1, md['backscreen_hit'], 0.75).reach(W(29, 'catches') + 0.3, md['p_roll_c'], 0.8) \
         .reach(S(30) - 0.1, md['layup_in'] + 0.15, 0.85).hold(t1)  # V2: the finish is shown (lob -> catch -> two steps -> layup)
     add('05-drop', t0, 'c5-drop', rm, still(CAM_MAIN, t0, t1),
-        markers(t0, t1) + [ring('X5', W(29, 'sits') - 0.2, W(29, 'hits') + 0.6, WHITE, 0.95), space(-0.6, 2.9, W(29, 'sits'), W(29, 'hits'), 1.0, None, 0, WHITE),
+        markers(t0, t1) + [ring('X5', W(29, 'defender') - 0.1, W(29, 'hits') + 0.6, WHITE, 0.95),   # V4 (owner 2:50): the ONLY white circle of the
+                           # deep drop is X5's ring under his feet from 'Five's defender'; the white open-space disc at (-0.6, 2.9) (the lob
+                           # target) sat under X2 while he crossed the lane and read as 'his' circle: removed
                            scr('c5-drop', 'O2', 'X5', md['backscreen_hit'], W(29, 'back') - 0.2, S(30)), route('O5', 1.4, 3.3, W(29, 'hits'), S(30))]
         + passes('c5-drop', 0, 99, W(29, 'hits'), S(30))
         + [space(2.6, 6.7, W(30, 'pulls') - 0.2, t1, 0.9), ghost('O2', [(0.62, 4.3), (0.3, 5.8), (-0.9, 7.4), (-1.6, 8.3)], W(30, 'pops') - 0.2, t1, GOLD)],
