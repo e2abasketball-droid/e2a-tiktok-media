@@ -37,7 +37,13 @@ export type TeleOvBP =
      /** EP03 Hammer V2 (opt-in): broadcast-lite attention line: one thin floor line defender -> ball + a small arc, no wedges, no man line */ lite?: boolean}
   | {type: 'tether'; a: string; b: string; rest?: number; snap?: number}
   | {type: 'ghost'; player?: string; t?: number; at?: V2; color?: string; link?: boolean}
-  | {type: 'ballPath'; src: string; dst: string; color?: string; draw?: number; /** EP03 V2 (opt-in): the path is drawn BEHIND the ball, tied to its real flight (no preview ahead of the release) */ follow?: boolean}
+  | {type: 'ballPath'; src: string; dst: string; color?: string; draw?: number; /** EP03 V2 (opt-in): the path is drawn BEHIND the ball, tied to its real flight (no preview ahead of the release) */ follow?: boolean;
+     /** EP03 V3 (opt-in): 'tube' = a thin 3D light tube built behind the real ball (with a soft halo and its floor
+      *  projection for depth), never ahead of it; the part older than `tail` s dims */ style?: 'tube'; tail?: number}
+  /** EP03 V3 (opt-in): PathCut = the route a defender WANTED (dashed, from `at` toward `target`) stopped by a screen:
+   *  the line is solid up to `cut` (a short wall bar across it = the screen angle), faint beyond it. Floor-anchored,
+   *  fixed points (from the play coordinates), drawn progressively over `draw` s. */
+  | {type: 'pathCut'; at: V2; cut: V2; target: V2; color?: string; draw?: number; bar?: number}
   | {type: 'motionTrail'; player: string; len?: number; color?: string; width?: number}
   /** 2026-11-26 (Zero Cut): OpenLane — translucent corridor that opens BEHIND a beaten defender toward a target (the
    *  rim by default). Anchored to the defender's REAL position every frame (live), so it only exists where the space
@@ -360,9 +366,55 @@ export const TelestrationBP: React.FC<{play: Play; pt: number; o: TeleOvBP & {ag
         </group>
       );
     }
+    case 'pathCut': {
+      const col = o.color ?? '#E9ECEF';
+      const k = o.draw ? eo(o.age / o.draw) : 1;
+      const [ax, ay] = o.at, [cx, cy] = o.cut, [tx, ty] = o.target;
+      const pre: V2[] = [];
+      const N = 16;
+      for (let i = 0; i <= N; i++) pre.push([ax + ((cx - ax) * i * k) / N, ay + ((cy - ay) * i * k) / N]);
+      const post: V2[] = [[cx, cy], [tx, ty]];
+      const dl = Math.hypot(cx - ax, cy - ay) || 1;
+      const nx = -(cy - ay) / dl, ny = (cx - ax) / dl;
+      const bw = o.bar ?? 0.9;
+      const kb = clamp((k - 0.85) / 0.15);
+      return (
+        <group>
+          <mesh geometry={ribbon(pre, 0.06, 0.014, 0.22)} material={mat(col, 0.85 * a)} />
+          {kb > 0 && <mesh geometry={ribbon(post, 0.05, 0.013, 0.22)} material={mat(col, 0.22 * a * kb)} />}
+          {kb > 0 && <mesh geometry={ribbon([[cx - nx * bw * 0.5 * kb, cy - ny * bw * 0.5 * kb], [cx + nx * bw * 0.5 * kb, cy + ny * bw * 0.5 * kb]], 0.09, 0.016)} material={mat(col, 0.95 * a)} />}
+        </group>
+      );
+    }
     case 'ballPath': {
       const e = play.ball.find((x) => x.type === 'pass' && x.from === o.src && x.to === o.dst);
       if (!e || e.type !== 'pass') return null;
+      if (o.style === 'tube') {
+        const col = o.color ?? '#F2D492';
+        const now = clamp(pt, e.t0, e.t1);
+        if (now <= e.t0 + 0.02) return null;
+        const M = 40;
+        const ts = Array.from({length: M + 1}, (_, k) => e.t0 + ((now - e.t0) * k) / M);
+        const P3 = ts.map((tt) => sample(play, tt).ball.pos as V3);
+        const tail = o.tail ?? 0.7;
+        const split = ts.findIndex((tt) => tt >= now - tail);
+        const mk = (pts: V3[], r: number) => {
+          if (pts.length < 2) return null;
+          const curve = new THREE.CatmullRomCurve3(pts.map((q) => new THREE.Vector3(...W3(q))));
+          return new THREE.TubeGeometry(curve, Math.max(8, pts.length * 2), r, 8, false);
+        };
+        const old = split > 1 ? P3.slice(0, split + 1) : [];
+        const fresh = P3.slice(Math.max(0, split));
+        const g1 = mk(old, 0.028), g2 = mk(fresh, 0.034), h2 = mk(fresh, 0.085), fl = P3.map((q) => [q[0], q[1]] as V2);
+        return (
+          <group>
+            {g1 && <mesh geometry={g1} material={mat(col, 0.45 * a, true)} />}
+            {g2 && <mesh geometry={g2} material={mat(col, 0.95 * a, true)} />}
+            {h2 && <mesh geometry={h2} material={mat(col, 0.16 * a, true)} />}
+            <mesh geometry={ribbon(fl, 0.04, 0.012, 0.18)} material={mat('#FFFFFF', 0.28 * a)} />
+          </group>
+        );
+      }
       const N = 26;
       const pts: V3[] = Array.from({length: N}, (_, k) => sample(play, e.t0 + ((e.t1 - e.t0) * (k + 0.5)) / N).ball.pos as V3);
       const col = o.color ?? '#FFE3A3';

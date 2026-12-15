@@ -318,7 +318,7 @@ export const Scene3D: React.FC<SceneProps> = ({play, pt, cam, W, H, hide = [], c
       <color attach="background" args={[env === 'practice' ? '#1B140E' : env === 'academy' ? '#04070F' : env === 'cinema' ? '#071022' : '#050A15']} />
       <fog attach="fog" args={[env === 'practice' ? '#1B140E' : env === 'academy' ? '#04070F' : env === 'cinema' ? '#071022' : '#050A15', env === 'academy' ? 12 : env === 'cinema' ? 22 : 14, env === 'academy' ? 34 : env === 'cinema' ? 58 : 40]} />
       <ArenaLights focus={arena ? W3([0, 5.5, 0]) : W3([cam.target[0] * 0.5, Math.max(2, cam.target[1] * 0.7 + 1.5), 0])} env={arena ? 'arena' : env} />
-      <Court3D logo={logo} swish={swish} env={arena ? 'arena' : env} netSnap={realismV3(play)} full={(play as {court?: string}).court === 'full'} farBasket={!!(play as {farBasket?: boolean}).farBasket /* 2026-12-08 E2AL-005 opt-in */} noCeiling={!!(play as {noCeiling?: boolean}).noCeiling}
+      <Court3D logo={logo} swish={swish} env={arena ? 'arena' : env} arenaLook={(play as {arenaLook?: 'spurs'}).arenaLook} netSnap={realismV3(play)} full={(play as {court?: string}).court === 'full'} farBasket={!!(play as {farBasket?: boolean}).farBasket /* 2026-12-08 E2AL-005 opt-in */} noCeiling={!!(play as {noCeiling?: boolean}).noCeiling}
         rules={(play as {courtRules?: 'fiba' | 'nba'}).courtRules} look={(play as {courtLook?: {paint?: string; word?: string; ink?: string; matte?: number; logoFlip?: boolean}}).courtLook} />
       {play.players.map((p, i) => {
         if (hide.includes(p.id)) return null;
@@ -331,7 +331,7 @@ export const Scene3D: React.FC<SceneProps> = ({play, pt, cam, W, H, hide = [], c
         const glbSrc = spec?.glb ?? pkgGlb;
         const cloth = rv2 && !spec?.glb ? clothAt(play, p.id, pt) : undefined;
         const glb = glbs[glbSrc]?.scene ?? null;
-        const skin = SKINS[i % SKINS.length];
+        const skin = (p as {skin?: string}).skin ?? SKINS[i % SKINS.length]; // EP03 V3 opt-in: per-player skin tone
         const num = (p as {num?: string}).num ?? p.id.slice(1);   // opt-in jersey number (elevcurry: Curry #30)
         if (spec && spec.look !== 'A') {
           const sp = skelPoseAt(playP, p.id, pt, {holder: ball.holder, pos: ball.pos, lag: ballLag}, RIM, spec.look === 'C');
@@ -356,7 +356,7 @@ export const Scene3D: React.FC<SceneProps> = ({play, pt, cam, W, H, hide = [], c
           return (
             <React.Fragment key={p.id}>
               <SkinnedAthlete scene={glb} clipBones={rig.bones} bones={a.fr.bones} hips={a.fr.hips} inst={`${instNs ?? ''}v33:${neutral ? 'n' : 'c'}:${p.id}`} scale={a.sc} skin={skin} num={num} kit={kitOf(play as {kitSet?: string}, p.team)}
-                look={env === 'academy' || env === 'cinema' ? 'academy' : undefined} cloth32={a.cloth} v3 morph={a.fr.morph} neutral={neutral} />
+                look={(play as {athleteLook?: 'premium'}).athleteLook === 'premium' ? 'premium' : env === 'academy' || env === 'cinema' ? 'academy' : undefined} cloth32={a.cloth} v3 morph={a.fr.morph} neutral={neutral} />
               {(() => {
                 // opt-in (2026-12-04, Rebounding IQ V2): head-anchored face cutout on one player (faceDecal3d.tsx)
                 const fd = (play as {faceDecal?: FaceDecal}).faceDecal;

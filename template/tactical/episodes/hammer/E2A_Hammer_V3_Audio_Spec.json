@@ -1,0 +1,457 @@
+{
+ "id": "e2a-originals-ep03-hammer-action-v3",
+ "note": "V3 (owner brief 15 Dec 00:13Z sec. 37): new script + new single take; same owner music (patched edit, src = edit + 1.20). Voice first; the music lifts only at the hook reveal, the weak-side reveal, the made three, the second hook breath and the close.",
+ "duration": 58.5,
+ "music": {
+  "src": "public/hammer/music_edit.wav",
+  "edit_offset": 0.0,
+  "source_offset_vs_owner_wav": 1.2,
+  "refGainDb": -10.0,
+  "fadeOut": 1.8,
+  "sha256_owner_wav": "9f509418acfaf554829b4c9447d29dd872584318dab38280f09f36eb90feea8b"
+ },
+ "voice": {
+  "raw": "public/hammer/v3/nathaniel-v3-raw.mp3",
+  "take": "ElevenLabs flow 4RUZ5726y5p90WTC9pY9, TTS node rUVeeSMZW307FHVP6Won, generation B6JknN9LFte4QYqw7d7E (51.33 s, 443 cr). NEVER regenerate.",
+  "stt": "Scribe real STT on the uploaded take (282 cr): 138 words, transcript = V3 script, no tag spoken (voice/hammer-v3.stt.words.json)",
+  "chunks_note": "[take_start, take_end, offset]: edges in measured pauses; each chunk moved whole, nothing stretched or cut inside a phrase",
+  "chunks": [
+   [
+    0,
+    8.45,
+    0.3
+   ],
+   [
+    8.45,
+    19.3,
+    0.9
+   ],
+   [
+    19.3,
+    36.75,
+    1.3
+   ],
+   [
+    36.75,
+    39.6,
+    1.6
+   ],
+   [
+    39.6,
+    46.5,
+    2.6
+   ],
+   [
+    46.5,
+    48.9,
+    2.9
+   ],
+   [
+    48.9,
+    51.33,
+    3.6
+   ]
+  ]
+ },
+ "automation": [
+  {
+   "t": 0.0,
+   "source_t": 1.2,
+   "gainDb": -9,
+   "interp": "cosine",
+   "event": "HOOK: \"One of the smartest ways to create a wide-open three?\"",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "owner V3 sec. 37",
+   "scene": "HOOK"
+  },
+  {
+   "t": 3.1,
+   "source_t": 4.3,
+   "gainDb": -9,
+   "interp": "cosine",
+   "event": "pre-reveal",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "owner V3 sec. 37",
+   "scene": "pre-reveal"
+  },
+  {
+   "t": 3.45,
+   "source_t": 4.65,
+   "gainDb": -6,
+   "interp": "cosine",
+   "event": "HOOK LIFT: \"The San Antonio Spurs' Hammer Action\" (music section change 3.45)",
+   "musical": "",
+   "voicePriority": "medium",
+   "duckingEnabled": false,
+   "reason": "owner V3 sec. 37",
+   "scene": "HOOK LIFT"
+  },
+  {
+   "t": 5.9,
+   "source_t": 7.1,
+   "gainDb": -7,
+   "interp": "cosine",
+   "event": "end of the title line",
+   "musical": "",
+   "voicePriority": "medium",
+   "duckingEnabled": true,
+   "reason": "owner V3 sec. 37",
+   "scene": "end of the title line"
+  },
+  {
+   "t": 6.25,
+   "source_t": 7.45,
+   "gainDb": -9.5,
+   "interp": "cosine",
+   "event": "\"But the secret isn't the player with the ball.\" (freeze, the ball handler dims)",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "owner V3 sec. 37",
+   "scene": "\"But the secret isn't th"
+  },
+  {
+   "t": 8.6,
+   "source_t": 9.8,
+   "gainDb": -8,
+   "interp": "cosine",
+   "event": "breath -> Popovich",
+   "musical": "",
+   "voicePriority": "medium",
+   "duckingEnabled": true,
+   "reason": "owner V3 sec. 37",
+   "scene": "breath -> Popovich"
+  },
+  {
+   "t": 9.3,
+   "source_t": 10.5,
+   "gainDb": -10,
+   "interp": "cosine",
+   "event": "HISTORY: \"In 2014, Gregg Popovich's Spurs...\"",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "owner V3 sec. 37",
+   "scene": "HISTORY"
+  },
+  {
+   "t": 15.0,
+   "source_t": 16.2,
+   "gainDb": -10,
+   "interp": "cosine",
+   "event": "end \"collective basketball\"",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "owner V3 sec. 37",
+   "scene": "end \"collective basketba"
+  },
+  {
+   "t": 15.3,
+   "source_t": 16.5,
+   "gainDb": -11,
+   "interp": "cosine",
+   "event": "\"Watch closely.\" court-line transition to 3D",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "owner V3 sec. 37",
+   "scene": "\"Watch closely.\" court-l"
+  },
+  {
+   "t": 16.4,
+   "source_t": 17.6,
+   "gainDb": -12,
+   "interp": "cosine",
+   "event": "TACTICAL: the drive, the defense reacts",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "owner V3 sec. 37",
+   "scene": "TACTICAL"
+  },
+  {
+   "t": 20.2,
+   "source_t": 21.4,
+   "gainDb": -12,
+   "interp": "cosine",
+   "event": "end \"forcing the defense to react\"",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "owner V3 sec. 37",
+   "scene": "end \"forcing the defense"
+  },
+  {
+   "t": 20.6,
+   "source_t": 21.8,
+   "gainDb": -10.5,
+   "interp": "cosine",
+   "event": "WEAK-SIDE REVEAL lift: \"something happens on the opposite side\"",
+   "musical": "",
+   "voicePriority": "medium",
+   "duckingEnabled": true,
+   "reason": "owner V3 sec. 37",
+   "scene": "WEAK-SIDE REVEAL lift"
+  },
+  {
+   "t": 25.0,
+   "source_t": 26.2,
+   "gainDb": -10.5,
+   "interp": "cosine",
+   "event": "end of the reveal",
+   "musical": "",
+   "voicePriority": "medium",
+   "duckingEnabled": true,
+   "reason": "owner V3 sec. 37",
+   "scene": "end of the reveal"
+  },
+  {
+   "t": 25.35,
+   "source_t": 26.55,
+   "gainDb": -12,
+   "interp": "cosine",
+   "event": "SCREEN: \"Tim Duncan sets a back screen...\"",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "owner V3 sec. 37",
+   "scene": "SCREEN"
+  },
+  {
+   "t": 30.6,
+   "source_t": 31.8,
+   "gainDb": -12,
+   "interp": "cosine",
+   "event": "end \"into the corner\"",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "owner V3 sec. 37",
+   "scene": "end \"into the corner\""
+  },
+  {
+   "t": 30.75,
+   "source_t": 31.95,
+   "gainDb": -11.5,
+   "interp": "cosine",
+   "event": "ADVANTAGE REVEAL: cinematic pause (time stopped)",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "owner V3 sec. 37",
+   "scene": "ADVANTAGE REVEAL"
+  },
+  {
+   "t": 35.4,
+   "source_t": 36.6,
+   "gainDb": -12,
+   "interp": "cosine",
+   "event": "THE PASS",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "owner V3 sec. 37",
+   "scene": "THE PASS"
+  },
+  {
+   "t": 38.0,
+   "source_t": 39.2,
+   "gainDb": -12,
+   "interp": "cosine",
+   "event": "match cut 3D ball -> real ball",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "owner V3 sec. 37",
+   "scene": "match cut 3D ball -> rea"
+  },
+  {
+   "t": 38.25,
+   "source_t": 39.45,
+   "gainDb": -9.5,
+   "interp": "cosine",
+   "event": "REAL GAME: \"One catch. One shot.\"",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "owner V3 sec. 37",
+   "scene": "REAL GAME"
+  },
+  {
+   "t": 40.35,
+   "source_t": 41.55,
+   "gainDb": -9.5,
+   "interp": "cosine",
+   "event": "release -> the ball in the air",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "owner V3 sec. 37",
+   "scene": "release -> the ball in t"
+  },
+  {
+   "t": 40.65,
+   "source_t": 41.85,
+   "gainDb": -5,
+   "interp": "cosine",
+   "event": "THE THREE lift: the make (rec 19.7 = edit 40.5), \"three points\"",
+   "musical": "",
+   "voicePriority": "low",
+   "duckingEnabled": false,
+   "reason": "owner V3 sec. 37",
+   "scene": "THE THREE lift"
+  },
+  {
+   "t": 41.9,
+   "source_t": 43.1,
+   "gainDb": -5,
+   "interp": "cosine",
+   "event": "held after the make",
+   "musical": "",
+   "voicePriority": "low",
+   "duckingEnabled": false,
+   "reason": "owner V3 sec. 37",
+   "scene": "held after the make"
+  },
+  {
+   "t": 42.3,
+   "source_t": 43.5,
+   "gainDb": -11,
+   "interp": "cosine",
+   "event": "SECOND HOOK: \"But watch it again. Forget the ball. Watch Duncan.\"",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "owner V3 sec. 37",
+   "scene": "SECOND HOOK"
+  },
+  {
+   "t": 49.1,
+   "source_t": 50.3,
+   "gainDb": -11,
+   "interp": "cosine",
+   "event": "end \"without ever touching the ball\"",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "owner V3 sec. 37",
+   "scene": "end \"without ever touchi"
+  },
+  {
+   "t": 49.45,
+   "source_t": 50.65,
+   "gainDb": -10.5,
+   "interp": "cosine",
+   "event": "RESOLUTION: \"That's the genius of the Hammer Action.\"",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "owner V3 sec. 37",
+   "scene": "RESOLUTION"
+  },
+  {
+   "t": 52.5,
+   "source_t": 53.7,
+   "gainDb": -10,
+   "interp": "cosine",
+   "event": "breath",
+   "musical": "",
+   "voicePriority": "medium",
+   "duckingEnabled": true,
+   "reason": "owner V3 sec. 37",
+   "scene": "breath"
+  },
+  {
+   "t": 52.7,
+   "source_t": 53.9,
+   "gainDb": -10,
+   "interp": "cosine",
+   "event": "\"Five players. Thinking as one.\"",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "owner V3 sec. 37",
+   "scene": "\"Five players. Thinking "
+  },
+  {
+   "t": 54.75,
+   "source_t": 55.95,
+   "gainDb": -10,
+   "interp": "cosine",
+   "event": "end of the narration",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "owner V3 sec. 37",
+   "scene": "end of the narration"
+  },
+  {
+   "t": 55.25,
+   "source_t": 56.45,
+   "gainDb": -4,
+   "interp": "cosine",
+   "event": "CLOSE lift: poster FIVE PLAYERS. THINKING AS ONE. + visual CTA",
+   "musical": "",
+   "voicePriority": "low",
+   "duckingEnabled": false,
+   "reason": "owner V3 sec. 37",
+   "scene": "CLOSE lift"
+  },
+  {
+   "t": 58.5,
+   "source_t": 59.7,
+   "gainDb": -4,
+   "interp": "cosine",
+   "event": "end (music fade 1.8 s)",
+   "musical": "",
+   "voicePriority": "low",
+   "duckingEnabled": false,
+   "reason": "owner V3 sec. 37",
+   "scene": "end (music fade 1.8 s)"
+  }
+ ],
+ "duck": {
+  "depthDb": 2.0,
+  "attackMs": 90,
+  "releaseMs": 700,
+  "lookaheadMs": 150,
+  "thresholdDb": -42,
+  "maxTotalCutDb": 24
+ },
+ "eq": {
+  "midHz": 2600,
+  "midQ": 1.0,
+  "midCutDb": -4.0,
+  "lowMidHz": 900,
+  "lowMidCutDb": -1.5
+ },
+ "master": {
+  "lufs": -14.0,
+  "limiterDb": -1.6
+ },
+ "mixes": {
+  "A": {
+   "label": "VOICE PRIORITY",
+   "musicOffsetDb": -2.5,
+   "duckDepthDb": 2.5,
+   "gapLiftDb": 0.0
+  },
+  "B": {
+   "label": "PREMIUM DOCUMENTARY",
+   "musicOffsetDb": 0.0,
+   "duckDepthDb": 2.0,
+   "gapLiftDb": 0.0
+  },
+  "C": {
+   "label": "CONTROLLED CINEMATIC",
+   "musicOffsetDb": 1.0,
+   "duckDepthDb": 2.0,
+   "gapLiftDb": 1.0
+  }
+ }
+}

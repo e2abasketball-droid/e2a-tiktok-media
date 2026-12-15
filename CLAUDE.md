@@ -54,6 +54,10 @@ Last full memory checkpoint: 2026-11-29 (see `docs/e2a-video-memory/AUDIT.md`).
 13. **E2A MINIMAL WHITE SUBTITLES (owner, 2026-12-11)** = default: white only, no box/plate, no coloured or karaoke words, 1–2 line
     phrase groups synced to the real voice; editorial titles only for key moments (`produccion/E2A_SUBTITLE_STANDARD.md`).
     Legacy look only via `episode.subtitleStyle:'legacy'` for old re-renders.
+14. **ONE SCREEN. ONE FOCUS (owner, 2026-12-15)**: during any tactical explanation or gameplay NO split-screen, stacked videos, PiP,
+    two simultaneous cameras, duplicated real footage or simultaneous 3D + real. Use one wide camera, focus shifts, floor graphics, a
+    later replay or a cut. Applies to every line (Originals, reels, E2A Learn). `split`/`broadcast` segs stay OFF by default
+    (`produccion/E2A_ONE_SCREEN_ONE_FOCUS.md`; real footage = `reel` seg, one view).
 
 ## 4. Publishing & safety (hard gates)
 - **Never publish, schedule, edit or delete Metricool posts without an explicit owner order in the current thread.**

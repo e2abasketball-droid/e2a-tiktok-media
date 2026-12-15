@@ -204,6 +204,8 @@ export const ComposeSeg: React.FC<{sg: Compose; fps: number; ty: Typo}> = ({sg, 
 // ================================================================= 'broadcast'
 /** a tracked player: keys [sourceSeconds, x, y] = FEET point in source px; visible between edit seconds from/to */
 export type BTrack = {keys: [number, number, number][]; from: number; to: number; label?: string; color?: string; r?: number; win?: 'full' | 'detail' | 'both'; labelSide?: 'up' | 'down'};
+/** LEGACY (EP03 V2). OFF by default since the ONE SCREEN. ONE FOCUS rule (owner 2026-12-15): whole picture + detail window of the same
+ *  possession = duplicated footage. Kept only to re-render old versions; new work uses the single-view `reel` seg. */
 export type Broadcast = {type: 'broadcast'; from: number; to: number; src: string; srcW: number; srcH: number; srcT: number; rate?: number; freeze?: boolean;
   /** key time = file seconds + keyOffset (e.g. the file is a cut of a longer recording whose seconds the tracks use) */ keyOffset?: number;
   /** whole broadcast picture (full width) */ fullY: number;
@@ -301,7 +303,86 @@ export const BroadcastSeg: React.FC<{sg: Broadcast; fps: number; ty: Typo}> = ({
   );
 };
 
+// ================================================================= 'reel' (EP03 V3, ONE SCREEN ONE FOCUS)
+// ONE view of the real broadcast, never two: the picture is placed by a camera keyed in EDIT time [t, cx, cy, s]
+// (source px at the screen centre, s = screen px per source px; s = W/srcW shows the whole frame, uniformly scaled,
+// never deformed). Tracks / spotlight are keyed in KEY seconds (file seconds + keyOffset) and follow the same
+// transform. `spot.desat` greys the picture outside the spotlight (selective desaturation, same frame drawn twice and
+// masked: one image on screen). Whatever the picture does not cover is a quiet charcoal field (no second broadcast).
+export type Reel = {type: 'reel'; from: number; to: number; src: string; srcW: number; srcH: number; srcT: number; rate?: number; freeze?: boolean; keyOffset?: number;
+  cam: [number, number, number, number][]; screenCy?: number;
+  tracks?: BTrack[]; spot?: {keys: [number, number, number][]; from: number; to: number; r: number; dark?: number; desat?: number};
+  kicker?: string; source?: string; grade?: Grade; enter?: {mode: 'up' | 'down' | 'left' | 'right'; dur?: number; line?: string}};
+
+const camAt = (keys: [number, number, number, number][], t: number) => {
+  if (t <= keys[0][0]) return keys[0].slice(1);
+  for (let i = 1; i < keys.length; i++) {
+    if (t <= keys[i][0]) {
+      const a = keys[i - 1], b = keys[i];
+      const u = Easing.inOut(Easing.cubic)((t - a[0]) / Math.max(1e-6, b[0] - a[0]));
+      return [a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u, a[3] + (b[3] - a[3]) * u];
+    }
+  }
+  return keys[keys.length - 1].slice(1);
+};
+
+export const ReelSeg: React.FC<{sg: Reel; fps: number; ty: Typo}> = ({sg, fps, ty}) => {
+  const f = useCurrentFrame();
+  const {width: W, height: H} = useVideoConfig();
+  const t = sg.from + f / fps;
+  const rate = sg.rate ?? 1;
+  const st = (sg.freeze ? sg.srcT : sg.srcT + (t - sg.from) * rate) + (sg.keyOffset ?? 0);
+  const [cx, cy, sc] = camAt(sg.cam, t);
+  const scy = sg.screenCy ?? H / 2;
+  const left = W / 2 - cx * sc, top = scy - cy * sc, pw = sg.srcW * sc, ph = sg.srcH * sc;
+  const map = (x: number, y: number) => [left + x * sc, top + y * sc];
+  const start = Math.round(sg.srcT * fps);
+  const vid = (g?: Grade) => {
+    const el = <OffthreadVideo muted src={staticFile(sg.src)} startFrom={start} playbackRate={rate} style={{position: 'absolute', left, top, width: pw, height: ph, filter: filt(g)}} />;
+    return sg.freeze ? <Freeze frame={0}>{el}</Freeze> : el;
+  };
+  const sp = sg.spot && t >= sg.spot.from && t < sg.spot.to ? sg.spot : null;
+  const so = sp ? Math.min(eo(t, sp.from, sp.from + 0.45), interpolate(t, [sp.to - 0.35, sp.to], [1, 0], clamp)) : 0;
+  const [spx, spy] = sp ? map(...(keyAt(sp.keys, st) as [number, number])) : [0, 0];
+  const sr = sp ? sp.r * sc : 0;
+  const ring = (tr: BTrack, i: number) => {
+    if (t < tr.from || t >= tr.to) return null;
+    const o = Math.min(eo(t, tr.from, tr.from + 0.3), interpolate(t, [tr.to - 0.25, tr.to], [1, 0], clamp));
+    const [x, y] = keyAt(tr.keys, st);
+    const [px, py] = map(x, y);
+    const r = (tr.r ?? 30) * sc;
+    const col = tr.color ?? GOLD;
+    const up = (tr.labelSide ?? 'up') === 'up';
+    const lh = Math.max(70, Math.min(150, 70 * sc));
+    return (
+      <g key={i} opacity={o}>
+        <ellipse cx={px} cy={py} rx={r} ry={r * 0.36} fill="none" stroke={col} strokeWidth={3.5} />
+        {tr.label ? (
+          <>
+            <line x1={px} y1={py + (up ? -r * 0.36 - 4 : r * 0.36 + 4)} x2={px} y2={py + (up ? -lh : lh * 0.55)} stroke={col} strokeWidth={2} opacity={0.85} />
+            <text x={px + 10} y={py + (up ? -lh + 6 : lh * 0.55 + 22)} fontFamily={ty.label} fontWeight={700} fontSize={28} letterSpacing={3} fill="#FFFFFF"
+              style={{paintOrder: 'stroke'}} stroke="rgba(0,0,0,0.6)" strokeWidth={4}>{tr.label}</text>
+          </>
+        ) : null}
+      </g>
+    );
+  };
+  const mask = sp && sp.desat ? `radial-gradient(circle ${sr * 1.25}px at ${spx}px ${spy}px, #000 55%, transparent 100%)` : undefined;
+  return (
+    <AbsoluteFill style={{background: 'radial-gradient(ellipse 90% 60% at 50% 45%, #17181B 0%, #070708 100%)', overflow: 'hidden'}}>
+      {vid(sp && sp.desat ? {...(sg.grade ?? {}), mono: Math.min(1, (sg.grade?.mono ?? 0) + sp.desat * so), b: (sg.grade?.b ?? 1) * (1 - 0.25 * so)} : sg.grade)}
+      {mask ? <AbsoluteFill style={{WebkitMaskImage: mask, maskImage: mask, opacity: so}}>{vid(sg.grade)}</AbsoluteFill> : null}
+      {sp && !sp.desat ? <AbsoluteFill style={{opacity: so, background: `radial-gradient(circle ${sr * 2.4}px at ${spx}px ${spy}px, transparent 30%, rgba(0,0,0,${sp.dark ?? 0.4}) 100%)`}} /> : null}
+      <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>{(sg.tracks ?? []).map(ring)}</svg>
+      {sg.kicker && top > 160 ? <div style={{position: 'absolute', left: 72, top: top - 52, fontFamily: ty.label, fontWeight: 700, fontSize: 24, letterSpacing: 6, color: 'rgba(255,255,255,0.82)'}}>{sg.kicker}</div> : null}
+      {sg.kicker && top <= 160 ? <div style={{position: 'absolute', left: 72, top: 150, fontFamily: ty.label, fontWeight: 700, fontSize: 24, letterSpacing: 6, color: 'rgba(255,255,255,0.85)', textShadow: '0 2px 10px rgba(0,0,0,0.8)'}}>{sg.kicker}</div> : null}
+      {sg.source ? <div style={{position: 'absolute', left: 72, top: Math.min(H - 150, top + ph + 12), fontFamily: ty.label, fontWeight: 500, fontSize: 16, letterSpacing: 1, color: 'rgba(255,255,255,0.5)', textShadow: '0 1px 6px rgba(0,0,0,0.8)'}}>{sg.source}</div> : null}
+    </AbsoluteFill>
+  );
+};
+
 // ================================================================= 'split'
+/** LEGACY Dual Action Sync (EP03 V2). FORBIDDEN for gameplay by the ONE SCREEN. ONE FOCUS rule (owner 2026-12-15); old re-renders only. */
 export type SplitWin = {srcFrom: number; cy?: number; label: string; sub?: string};
 export type Split = {type: 'split'; from: number; to: number; src: string; a: SplitWin; b: SplitWin; seamY?: number; seamH?: number; chip?: string;
   /** play-time clock shown in both windows (same value = same instant): play seconds at `from` and play speed */ clock?: [number, number];

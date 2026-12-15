@@ -249,7 +249,8 @@ const NetGeo = (() => {
   return new THREE.BufferGeometry().setFromPoints(pts);
 })();
 
-export const Basket: React.FC<{swish?: number; snap?: boolean}> = ({swish = 0, snap = false}) => {
+export const Basket: React.FC<{swish?: number; snap?: boolean; look?: 'spurs'}> = ({swish = 0, snap = false, look}) => {
+  const sp = look === 'spurs'; // EP03 V3 opt-in: graphite steel + black padding, silver edge (no navy/gold unit)
   const [bx, by, bz] = W3([FIBA.basket[0], FIBA.basket[1], FIBA.rimZ]);
   const boardZ = W3([0, FIBA.boardY, 0])[2];
   const boardW = FIBA.boardHalfW * 2;
@@ -286,19 +287,19 @@ export const Basket: React.FC<{swish?: number; snap?: boolean}> = ({swish = 0, s
       {/* support arm + stanchion */}
       <mesh position={[0, FIBA.boardZ0 + 0.2, boardZ + 0.75]} castShadow>
         <boxGeometry args={[0.16, 0.16, 1.5]} />
-        <meshStandardMaterial color="#1B2A4A" roughness={0.5} metalness={0.3} />
+        <meshStandardMaterial color={sp ? '#2A2C31' : '#1B2A4A'} roughness={0.5} metalness={0.3} />
       </mesh>
       <mesh position={[0, 1.6, boardZ + 1.5]} castShadow>
         <boxGeometry args={[0.28, 3.2, 0.28]} />
-        <meshStandardMaterial color="#1B2A4A" roughness={0.5} metalness={0.3} />
+        <meshStandardMaterial color={sp ? '#2A2C31' : '#1B2A4A'} roughness={0.5} metalness={0.3} />
       </mesh>
       <mesh position={[0, 0.45, boardZ + 1.9]} castShadow receiveShadow>
         <boxGeometry args={[1.4, 0.9, 1.4]} />
-        <meshStandardMaterial color={T.navy} roughness={0.6} />
+        <meshStandardMaterial color={sp ? '#0E0F11' : T.navy} roughness={sp ? 0.85 : 0.6} />
       </mesh>
       <mesh position={[0, 0.91, boardZ + 1.9]}>
         <boxGeometry args={[1.42, 0.03, 1.42]} />
-        <meshStandardMaterial color={T.gold} roughness={0.35} metalness={0.6} />
+        <meshStandardMaterial color={sp ? '#9AA0A8' : T.gold} roughness={0.35} metalness={0.6} />
       </mesh>
       {/* rim */}
       <mesh position={[bx, by, bz]} rotation={[Math.PI / 2, 0, 0]} castShadow>
@@ -324,7 +325,7 @@ export const Basket: React.FC<{swish?: number; snap?: boolean}> = ({swish = 0, s
  *  dark stands from ANY orbit direction, a slightly lifted navy background and a warmer key on faces. */
 export type SceneEnv = 'practice' | 'game' | 'academy' | 'cinema' | 'arena';
 
-export const Court3D: React.FC<{logo?: HTMLImageElement; swish?: number; env?: SceneEnv; netSnap?: boolean; full?: boolean; farBasket?: boolean; rules?: CourtRules; look?: CourtLook; noCeiling?: boolean}> = ({logo, swish, env, netSnap, full = false, farBasket = false, rules = 'fiba', look, noCeiling = false}) => {
+export const Court3D: React.FC<{logo?: HTMLImageElement; swish?: number; env?: SceneEnv; netSnap?: boolean; full?: boolean; farBasket?: boolean; rules?: CourtRules; look?: CourtLook; noCeiling?: boolean; arenaLook?: 'spurs'}> = ({logo, swish, env, netSnap, full = false, farBasket = false, rules = 'fiba', look, noCeiling = false, arenaLook}) => {
   const lk = look ? JSON.stringify(look) : '';
   const tex = React.useMemo(() => buildFloor(logo, full, rules, look), [logo, full, rules, lk]); // eslint-disable-line react-hooks/exhaustive-deps
   const spanY = full ? 31 : SPAN;
@@ -352,10 +353,10 @@ export const Court3D: React.FC<{logo?: HTMLImageElement; swish?: number; env?: S
           single frames under swangle (near top-down cameras) -> both planes subdivided (small triangles) + polygon offset; no visual change otherwise */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.005, -7]} receiveShadow>
         <planeGeometry args={[80, 80, 16, 16]} />
-        <meshStandardMaterial color="#070D1A" roughness={0.9} polygonOffset polygonOffsetFactor={4} polygonOffsetUnits={64} />
+        <meshStandardMaterial color={arenaLook === 'spurs' ? '#0B0C0E' : '#070D1A'} roughness={0.9} polygonOffset polygonOffsetFactor={4} polygonOffsetUnits={64} />
       </mesh>
-      <Arena env={env === 'arena' ? 'cinema' : env} full={full} noCeiling={noCeiling} />
-      <Basket swish={swish} snap={netSnap} />
+      <Arena env={env === 'arena' ? 'cinema' : env} full={full} noCeiling={noCeiling} look={arenaLook} />
+      <Basket swish={swish} snap={netSnap} look={arenaLook} />
       {/* full court: NO far basket unit by default - from the tactical camera behind the offence its stanchion stands
           between the lens and the press (it hid the ball handler); only the floor marks of the far half are drawn */}
       {full && farBasket && (
@@ -438,7 +439,8 @@ const ArenaLightsV4: React.FC<{focus: [number, number, number]}> = ({focus}) => 
 const crowdGeo = new THREE.CapsuleGeometry(0.15, 0.3, 3, 6);
 const rowGeo = new THREE.BoxGeometry(1, 1, 1);
 
-const Stand: React.FC<{origin: [number, number, number]; along: [number, number, number]; out: [number, number, number]; length: number; rows: number; seed: number; fill?: number; warm?: boolean}> = ({origin, along, out, length, rows, seed, fill = 0.78, warm = false}) => {
+const Stand: React.FC<{origin: [number, number, number]; along: [number, number, number]; out: [number, number, number]; length: number; rows: number; seed: number; fill?: number; warm?: boolean; tone?: 'spurs'}> = ({origin, along, out, length, rows, seed, fill: fill0 = 0.78, warm = false, tone}) => {
+  const fill = tone === 'spurs' ? 0 : fill0;
   const crowd = React.useMemo(() => {
     const m = new THREE.InstancedMesh(crowdGeo, new THREE.MeshStandardMaterial({roughness: 0.9}), Math.ceil((length / 0.62) * rows));
     const o = new THREE.Object3D();
@@ -472,18 +474,18 @@ const Stand: React.FC<{origin: [number, number, number]; along: [number, number,
     <group>
       {steps.map((r) => (
         <mesh key={r} geometry={rowGeo} position={[origin[0] + out[0] * (r * 0.85 + 0.4), origin[1] + r * 0.42 + 0.2, origin[2] + out[2] * (r * 0.85 + 0.4)]} rotation={[0, rotY, 0]} scale={[0.85, 0.42 + r * 0.0 + 0.4, length]}>
-          <meshStandardMaterial color={warm ? (r % 2 ? '#6B4A2E' : '#7A5535') : r % 2 ? '#0B1424' : '#0D182B'} roughness={0.95} />
+          <meshStandardMaterial color={warm ? (r % 2 ? '#6B4A2E' : '#7A5535') : tone === 'spurs' ? (r % 2 ? '#101114' : '#131417') : r % 2 ? '#0B1424' : '#0D182B'} roughness={0.95} />
         </mesh>
       ))}
       <primitive object={crowd} />
       {/* LED ribbon on the front wall of the stand */}
       <mesh position={[origin[0] - out[0] * 0.05, origin[1] + 0.55, origin[2] - out[2] * 0.05]} rotation={[0, rotY, 0]}>
         <boxGeometry args={[0.02, 0.12, length]} />
-        <meshBasicMaterial color={T.gold} toneMapped={false} />
+        <meshBasicMaterial color={tone === 'spurs' ? '#8E949C' : T.gold} toneMapped={false} />
       </mesh>
       <mesh position={[origin[0] - out[0] * 0.03, origin[1] + 0.3, origin[2] - out[2] * 0.03]} rotation={[0, rotY, 0]}>
         <boxGeometry args={[0.03, 0.6, length]} />
-        <meshStandardMaterial color={T.navy} roughness={0.6} />
+        <meshStandardMaterial color={tone === 'spurs' ? '#16171A' : T.navy} roughness={0.6} />
       </mesh>
     </group>
   );
@@ -547,16 +549,18 @@ function ceilingNearFade(this: THREE.Object3D, _r: THREE.WebGLRenderer, _s: THRE
 }
 
 // 2026-12-07 (2-3 zone reel, opt-in play.noCeiling): no ceiling light discs (near-overhead cameras above 17 m)
-export const Arena: React.FC<{env?: SceneEnv; full?: boolean; noCeiling?: boolean}> = ({env, full = false, noCeiling = false}) => env === 'practice' ? <PracticeGym /> : (
+// EP03 Hammer V3 opt-in look 'spurs' (play.arenaLook): no generic capsule crowd (it read as rows of objects), graphite
+// tiered stands that fall into darkness, a thin silver ribbon instead of the gold one, charcoal apron. Default unchanged.
+export const Arena: React.FC<{env?: SceneEnv; full?: boolean; noCeiling?: boolean; look?: 'spurs'}> = ({env, full = false, noCeiling = false, look}) => env === 'practice' ? <PracticeGym /> : (
   <group>
     <EnvMap />
     {/* behind the baseline (world y < 0 -> three z > 0) */}
-    <Stand origin={[0, 0, 4.2]} along={[1, 0, 0]} out={[0, 0, 1]} length={30} rows={14} seed={1} fill={env === 'game' ? 0.95 : 0.78} />
+    <Stand origin={[0, 0, 4.2]} along={[1, 0, 0]} out={[0, 0, 1]} length={30} rows={14} seed={1} fill={env === 'game' ? 0.95 : 0.78} tone={look} />
     {/* both sidelines */}
-    <Stand origin={[-10.2, 0, full ? -12 : -8]} along={[0, 0, 1]} out={[-1, 0, 0]} length={full ? 38 : 30} rows={14} seed={2} fill={env === 'game' ? 0.95 : 0.78} />
-    <Stand origin={[10.2, 0, full ? -12 : -8]} along={[0, 0, 1]} out={[1, 0, 0]} length={full ? 38 : 30} rows={14} seed={3} fill={env === 'game' ? 0.95 : 0.78} />
+    <Stand origin={[-10.2, 0, full ? -12 : -8]} along={[0, 0, 1]} out={[-1, 0, 0]} length={full ? 38 : 30} rows={14} seed={2} fill={env === 'game' ? 0.95 : 0.78} tone={look} />
+    <Stand origin={[10.2, 0, full ? -12 : -8]} along={[0, 0, 1]} out={[1, 0, 0]} length={full ? 38 : 30} rows={14} seed={3} fill={env === 'game' ? 0.95 : 0.78} tone={look} />
     {/* far end */}
-    <Stand origin={[0, 0, full ? -32.2 : -30]} along={[1, 0, 0]} out={[0, 0, -1]} length={30} rows={14} seed={4} />
+    <Stand origin={[0, 0, full ? -32.2 : -30]} along={[1, 0, 0]} out={[0, 0, -1]} length={30} rows={14} seed={4} tone={look} />
     {/* ceiling light banks */}
     {!noCeiling && Array.from({length: 18}, (_, i) => {
       const x = ((i % 6) - 2.5) * 4.2;

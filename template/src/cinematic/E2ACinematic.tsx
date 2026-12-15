@@ -10,7 +10,7 @@
 import React from 'react';
 import {AbsoluteFill, Freeze, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig, Easing} from 'remotion';
 import '../theme';
-import {ComposeSeg, Compose, BroadcastSeg, Broadcast, SplitSeg, Split} from './e2aEditorial';
+import {ComposeSeg, Compose, BroadcastSeg, Broadcast, SplitSeg, Split, ReelSeg, Reel} from './e2aEditorial';
 import {TYPO, Typo, SubsV4, SubV4, StillSeg, Still, PanelsSeg, Panels, PosterSeg, Poster, LegacySeg, Legacy, EnterWrap, Enter} from './e2aElite';
 
 const DISPLAY0 = 'Anton, Impact, sans-serif';
@@ -35,7 +35,7 @@ const ramp = (t: number, a: number, b: number, fi = 0.12, fo = 0.12) =>
   Math.min(interpolate(t, [a, a + fi], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}), interpolate(t, [b - fo, b], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
 
 export type Seg =
-  | Still | Panels | Poster | Legacy | Compose | Broadcast | Split
+  | Still | Panels | Poster | Legacy | Compose | Broadcast | Split | Reel
   | {type: 'video'; from: number; to: number; src: string; srcW: number; srcH: number; srcT: number; rate?: number; freeze?: boolean;
      /** vertical reframe: source centre x / y and zoom (1 = full source height) keyed in edit seconds */ cx?: K[] | number; cy?: K[] | number; zoom?: K[] | number;
      /** editorial frame: the whole 16:9 picture inside a navy frame (keeps every broadcast mark visible) */ frame?: {y: number; kicker?: string; label?: string; zoom?: number; cx?: number; source?: string; minimal?: boolean}; enter?: Enter;
@@ -464,7 +464,7 @@ export const E2ACinematic: React.FC<Cinematic> = (p) => {
               : sg.type === 'still' ? <StillSeg sg={sg} fps={fps} ty={TY ?? TYPO.B} /> : sg.type === 'panels' ? <PanelsSeg sg={sg} fps={fps} />
               : sg.type === 'poster' ? <PosterSeg sg={sg} fps={fps} ty={TY ?? TYPO.B} accent={TH.accent} /> : sg.type === 'legacy' ? <LegacySeg sg={sg} fps={fps} ty={TY ?? TYPO.B} accent={TH.accent} />
               : sg.type === 'compose' ? <ComposeSeg sg={sg} fps={fps} ty={TY ?? TYPO.B} /> : sg.type === 'broadcast' ? <BroadcastSeg sg={sg} fps={fps} ty={TY ?? TYPO.B} />
-              : sg.type === 'split' ? <SplitSeg sg={sg} fps={fps} ty={TY ?? TYPO.B} /> : <HeroSeg sg={sg} fps={fps} />}
+              : sg.type === 'split' ? <SplitSeg sg={sg} fps={fps} ty={TY ?? TYPO.B} /> : sg.type === 'reel' ? <ReelSeg sg={sg} fps={fps} ty={TY ?? TYPO.B} /> : <HeroSeg sg={sg} fps={fps} />}
             </EnterWrap>
           </Sequence>
         );

@@ -376,7 +376,7 @@ const g3Geometry = (src: THREE.BufferGeometry, out: {P: Float32Array; J: Uint16A
 /** one independent instance of a player mesh: own skeleton (pose state), own skin and jersey materials */
 type Inst = {obj: THREE.Object3D; rig: Rig; cloth?: ClothU; clothS?: ClothU; morphs?: THREE.Mesh[]};
 const instances = new Map<string, Inst>();
-const instanceOf = (template: THREE.Group, key: string, bonesDesc: ClipBone[], look: {skin?: string; num?: string; kit?: Record<string, string>; profile?: 'academy'; cloth2?: boolean; g3?: boolean; v3?: boolean; v32?: boolean; neutral?: boolean}) => {
+const instanceOf = (template: THREE.Group, key: string, bonesDesc: ClipBone[], look: {skin?: string; num?: string; kit?: Record<string, string>; profile?: 'academy' | 'premium'; cloth2?: boolean; g3?: boolean; v3?: boolean; v32?: boolean; neutral?: boolean}) => {
   const k = `${template.uuid}|${key}|${look.skin}|${look.num}|${look.profile ?? ''}|${look.cloth2 ? 2 : 1}${look.g3 ? '|g3' : ''}${look.v3 ? '|v3' : ''}${look.v32 ? '|v32' : ''}${look.neutral ? '|neutral' : ''}`;
   let it = instances.get(k);
   if (it) return it;
@@ -388,8 +388,23 @@ const instanceOf = (template: THREE.Group, key: string, bonesDesc: ClipBone[], l
       const mm = mt as THREE.MeshStandardMaterial;
       // 'academy' look (2026-11-20): matte cloth with a soft sheen, satin skin, shoes and soles with their own response
       const matte = (c: THREE.MeshStandardMaterial) => {
-        if (look.profile !== 'academy') return c;
+        if (look.profile !== 'academy' && look.profile !== 'premium') return c;
         const n = c.name;
+        if (look.profile === 'premium') {
+          // EP03 Hammer V3 (opt-in play.athleteLook 'premium'): broadcast-arena materials. Skin satin, never glossy
+          // (roughness 0.58, low env), fabric matte with a soft cloth sheen, shoes semi-matte, soles dark matte.
+          const ph = c as THREE.MeshPhysicalMaterial;
+          if (n.startsWith('E2A_jersey') || n.startsWith('E2A_shorts')) {
+            c.roughness = 0.9;
+            if (ph.isMeshPhysicalMaterial) { ph.sheen = 0.6; ph.sheenRoughness = 0.8; }
+          } else if (n.startsWith('E2A_skin')) { c.roughness = 0.58; c.metalness = 0; }
+          else if (n.startsWith('E2A_shoe')) c.roughness = 0.5;
+          else if (n.startsWith('E2A_sole')) c.roughness = 0.8;
+          else if (n.startsWith('E2A_hair')) c.roughness = 0.95;
+          else if (n.startsWith('E2A_trim')) c.roughness = 0.75;
+          c.envMapIntensity = n.startsWith('E2A_skin') ? 0.35 : 0.45;
+          return c;
+        }
         const set = (r: number) => (c.roughness = r);
         if (n.startsWith('E2A_jersey') || n.startsWith('E2A_shorts')) {
           set(0.93);
@@ -434,7 +449,7 @@ const instanceOf = (template: THREE.Group, key: string, bonesDesc: ClipBone[], l
         c.color = new THREE.Color('#ffffff');
         return matte(c);
       }
-      return look.profile === 'academy' ? matte(mm.clone()) : mm;
+      return look.profile === 'academy' || look.profile === 'premium' ? matte(mm.clone()) : mm;
     });
     m.material = Array.isArray(m.material) ? mats : mats[0];
   });
@@ -583,7 +598,7 @@ export const SkinnedAthlete: React.FC<{
   num?: string;
   kit?: Record<string, string>;
   /** 2026-11-20 look profile ('academy': matte cloth, satin skin) */
-  look?: 'academy';
+  look?: 'academy' | 'premium';
   /** Realism V2 (cloth2.ts): the cloth state of this player at this frame (play space); needs a --garment v2 mesh */
   cloth?: Cloth;
   /** Chicago V3 (garment3.ts, play.realism >= 3): shorts tuck + loose leg openings + jersey panel swing */
