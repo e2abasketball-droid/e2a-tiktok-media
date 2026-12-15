@@ -34,7 +34,7 @@ FIX = {'in basketball:': 'in basketball?', 'the veer action.': 'The Veer Action.
        'one intelligent action.': 'One intelligent action.', 'of European basketball': 'of European basketball.'}
 
 
-def subs(skip):
+def subs(skip, holds=()):
     out, i = [], 0
     for g, lvl in GROUPS:
         n = len(g.split())
@@ -47,6 +47,10 @@ def subs(skip):
     assert i == len(WORDS), (i, len(WORDS))
     for a, b in zip(out, out[1:]):
         a['to'] = min(a['to'], b['from'])
+    for s in out:      # never show a subtitle while a wipe still covers part of the frame (owner rule: no half-hidden subtitles)
+        for a, b in holds:
+            if a - 0.06 <= s['from'] < b:
+                s['from'] = r3(b + 0.02)
     return [s for s in out if not any(a <= s['from'] < b for a, b in skip)]
 
 
@@ -60,11 +64,12 @@ def build(meta, plates):
         return d
 
     segs, titles, chips = [], [], []
-    skip = []
+    skip, holds = [], []
     for m in meta['map']:
         kw = {}
         if m['id'] == 'b1':
             kw['enter'] = {'mode': 'left', 'dur': 0.25, 'line': WHITE}       # the match cut back to the decision frame (a short wipe, no rewind)
+            holds.append((m['edit'][0], m['edit'][0] + 0.25))
         if m['id'] == 'c1':
             segs.append(plate(m['edit'][0], 31.35, 'c1'))
             continue
@@ -84,7 +89,7 @@ def build(meta, plates):
                  'path': [[700, 1080], [600, 930], [430, 900], [330, 760]], 'dots': [[600, 930], [330, 760]],
                  'at': {'cut': 31.35, 'path': [31.4, 32.2], 'lines': 31.45, 'cta': 32.3}, 'lines': ['THE VEER', 'ACTION.'],
                  'cta': 'FOLLOW FOR MORE EUROPEAN BASKETBALL', 'brand': BRAND, 'credit': '3D = E2A didactic reconstruction'})
-    return {'fps': 30, 'duration': DUR, 'segs': segs, 'subsV4': subs(skip), 'titles': titles, 'trails': [], 'marks': [], 'chips': chips, 'bars': [],
+    return {'fps': 30, 'duration': DUR, 'segs': segs, 'subsV4': subs(skip, holds), 'titles': titles, 'trails': [], 'marks': [], 'chips': chips, 'bars': [],
             'stamps': [], 'theme': THEME, 'previewTag': TAG, 'previewAll': True, 'subY': 1480, 'typo': 'B'}
 
 
