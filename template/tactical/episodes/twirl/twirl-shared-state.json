@@ -1,0 +1,300 @@
+{
+ "help": {
+  "t": 1.79,
+  "frame": "coach (x right of the basket line seen from half court, y from the baseline, rim (0, 1.575))",
+  "players": {
+   "O1": {
+    "pos": [
+     0.25,
+     8.45
+    ],
+    "vel": [
+     0.0,
+     0.0
+    ],
+    "speed": 0.0,
+    "travel_deg": null
+   },
+   "O2": {
+    "pos": [
+     2.15,
+     4.816
+    ],
+    "vel": [
+     -5.073,
+     -0.267
+    ],
+    "speed": 5.08,
+    "travel_deg": -176.987
+   },
+   "O3": {
+    "pos": [
+     -6.72,
+     1.45
+    ],
+    "vel": [
+     0.0,
+     0.0
+    ],
+    "speed": 0.0,
+    "travel_deg": null
+   },
+   "O4": {
+    "pos": [
+     2.55,
+     3.45
+    ],
+    "vel": [
+     0.0,
+     0.0
+    ],
+    "speed": 0.0,
+    "travel_deg": null
+   },
+   "O5": {
+    "pos": [
+     4.05,
+     6.0
+    ],
+    "vel": [
+     0.0,
+     0.0
+    ],
+    "speed": 0.0,
+    "travel_deg": null
+   },
+   "X1": {
+    "pos": [
+     -0.6,
+     7.7
+    ],
+    "vel": [
+     0.0,
+     0.0
+    ],
+    "speed": 0.0,
+    "travel_deg": null,
+    "guards": "O1",
+    "state": "ON_BALL"
+   },
+   "X2": {
+    "pos": [
+     3.5,
+     2.7
+    ],
+    "vel": [
+     0.0,
+     0.0
+    ],
+    "speed": 0.0,
+    "travel_deg": null,
+    "guards": "O2",
+    "state": "SCREEN_NAVIGATION"
+   },
+   "X3": {
+    "pos": [
+     -4.5,
+     2.85
+    ],
+    "vel": [
+     0.0,
+     0.0
+    ],
+    "speed": 0.0,
+    "travel_deg": null,
+    "guards": "O3",
+    "state": "OFF_BALL"
+   },
+   "X4": {
+    "pos": [
+     1.7,
+     3.6
+    ],
+    "vel": [
+     0.0,
+     0.0
+    ],
+    "speed": 0.0,
+    "travel_deg": null,
+    "guards": "O4",
+    "state": "OFF_BALL"
+   },
+   "X5": {
+    "pos": [
+     3.4,
+     5.25
+    ],
+    "vel": [
+     0.0,
+     0.0
+    ],
+    "speed": 0.0,
+    "travel_deg": null,
+    "guards": "O5",
+    "state": "OFF_BALL"
+   }
+  },
+  "ball": {
+   "holder": null
+  },
+  "name": "TWIRL_SHARED_DECISION_STATE",
+  "curl": {
+   "o2_o4_closest_m": 0.848,
+   "closest_t": 1.41,
+   "o2_speed": 5.11,
+   "o2_pos": [
+    2.15,
+    4.816
+   ]
+  }
+ },
+ "stay": {
+  "t": 1.79,
+  "frame": "coach (x right of the basket line seen from half court, y from the baseline, rim (0, 1.575))",
+  "players": {
+   "O1": {
+    "pos": [
+     0.25,
+     8.45
+    ],
+    "vel": [
+     0.0,
+     0.0
+    ],
+    "speed": 0.0,
+    "travel_deg": null
+   },
+   "O2": {
+    "pos": [
+     2.15,
+     4.816
+    ],
+    "vel": [
+     -5.073,
+     -0.267
+    ],
+    "speed": 5.08,
+    "travel_deg": -176.987
+   },
+   "O3": {
+    "pos": [
+     -6.72,
+     1.45
+    ],
+    "vel": [
+     0.0,
+     0.0
+    ],
+    "speed": 0.0,
+    "travel_deg": null
+   },
+   "O4": {
+    "pos": [
+     2.55,
+     3.45
+    ],
+    "vel": [
+     0.0,
+     0.0
+    ],
+    "speed": 0.0,
+    "travel_deg": null
+   },
+   "O5": {
+    "pos": [
+     4.05,
+     6.0
+    ],
+    "vel": [
+     0.0,
+     0.0
+    ],
+    "speed": 0.0,
+    "travel_deg": null
+   },
+   "X1": {
+    "pos": [
+     -0.6,
+     7.7
+    ],
+    "vel": [
+     0.0,
+     0.0
+    ],
+    "speed": 0.0,
+    "travel_deg": null,
+    "guards": "O1",
+    "state": "ON_BALL"
+   },
+   "X2": {
+    "pos": [
+     3.5,
+     2.7
+    ],
+    "vel": [
+     0.0,
+     0.0
+    ],
+    "speed": 0.0,
+    "travel_deg": null,
+    "guards": "O2",
+    "state": "SCREEN_NAVIGATION"
+   },
+   "X3": {
+    "pos": [
+     -4.5,
+     2.85
+    ],
+    "vel": [
+     0.0,
+     0.0
+    ],
+    "speed": 0.0,
+    "travel_deg": null,
+    "guards": "O3",
+    "state": "OFF_BALL"
+   },
+   "X4": {
+    "pos": [
+     1.7,
+     3.6
+    ],
+    "vel": [
+     0.0,
+     0.0
+    ],
+    "speed": 0.0,
+    "travel_deg": null,
+    "guards": "O4",
+    "state": "OFF_BALL"
+   },
+   "X5": {
+    "pos": [
+     3.4,
+     5.25
+    ],
+    "vel": [
+     0.0,
+     0.0
+    ],
+    "speed": 0.0,
+    "travel_deg": null,
+    "guards": "O5",
+    "state": "OFF_BALL"
+   }
+  },
+  "ball": {
+   "holder": null
+  },
+  "name": "TWIRL_SHARED_DECISION_STATE",
+  "curl": {
+   "o2_o4_closest_m": 0.848,
+   "closest_t": 1.41,
+   "o2_speed": 5.11,
+   "o2_pos": [
+    2.15,
+    4.816
+   ]
+  }
+ }
+}

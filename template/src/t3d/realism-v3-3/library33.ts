@@ -144,6 +144,9 @@ const ctxOf = (play: Play, id: string): Ctx => {
   return {play, id, dur: play.duration, root, vel, speed: (t) => Math.hypot(...vel(t))};
 };
 
+const dribblerAt = (c: Ctx, t: number): boolean =>
+  (c.play.ball as {type: string; player?: string; from?: number; to?: number; dribble?: boolean}[]).some((e) => e.type === 'hold' && !!e.dribble && e.player === c.id && t >= (e.from ?? 0) - 1e-6 && t < (e.to ?? 0));
+
 const faceAngle = (c: Ctx, f: Face | undefined, t: number, fallback: number): number => {
   if (f === undefined || f === 'path') return fallback;
   if (typeof f === 'number') return f;
@@ -153,7 +156,10 @@ const faceAngle = (c: Ctx, f: Face | undefined, t: number, fallback: number): nu
   else if (f === 'ball') {
     const b = sample(c.play, clamp(t, 0, c.dur)).ball.pos;
     p = [b[0], b[1]];
-    if (Math.hypot(p[0] - r[0], p[1] - r[1]) < 0.4) return fallback; // the holder does not "face" the ball in his hands
+    // 2026-12-15 (E2AL-004 V5 0ce72935, opt-in play.v33faceUp): a live DRIBBLER > 4.5 m from the rim whose facing target
+    // is 'ball' faces the rim (before: fell back to heading 0 then turned toward his own bounce = back to the basket)
+    if ((c.play as Play & {v33faceUp?: unknown}).v33faceUp && dribblerAt(c, t) && Math.hypot(RIM[0] - r[0], RIM[1] - r[1]) > 4.5) p = RIM;
+    else if (Math.hypot(p[0] - r[0], p[1] - r[1]) < 0.4) return fallback; // the holder does not "face" the ball in his hands
   } else {
     const q = posAt(c.play.tracks[f], clamp(t, 0, c.dur));
     p = [q[0], q[1]];

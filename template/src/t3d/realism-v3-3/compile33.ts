@@ -158,13 +158,16 @@ const compilePlayer = (play: Play, id: string): Compiled33 => {
   // 70 deg off the rim keeps his chest to the rim and moves with shuffle (side) or backpedal steps, instead of turning
   // his back to the basket to "run" the 0.3 m sell step (owner review 003 0:06 / 0:20: the ball handler starts with his
   // back to the basket). Fast moves, off-ball players and defenders are unchanged.
-  const FACEUP = !!(play as Play & {v33faceUp?: boolean}).v33faceUp;
+  const FACEUP_RAW = (play as Play & {v33faceUp?: boolean | {maxSpeed?: number}}).v33faceUp;
+  const FACEUP = !!FACEUP_RAW;
+  // 2026-12-15 (E2AL-004 V5, 0ce72935): v33faceUp may be {maxSpeed} to also cover a fast RETREAT dribble; true = 2.0 m/s
+  const FACEUP_MAX = typeof FACEUP_RAW === 'object' && FACEUP_RAW ? FACEUP_RAW.maxSpeed ?? 2.0 : 2.0;
   const RIMXY = [0, 1.575] as const;
   const faceUpMode = (t: number): 'run' | 'shuffle' | 'backpedal' => {
     if (!(holding(t) || dribbling(t))) return 'run';
     const v = vel(t), sp = Math.hypot(v[0], v[1]);
     const r = pos(t);
-    if (sp >= 2.0 || sp < 1e-3 || Math.hypot(RIMXY[0] - r[0], RIMXY[1] - r[1]) < 4.5) return 'run';
+    if (sp >= FACEUP_MAX || sp < 1e-3 || Math.hypot(RIMXY[0] - r[0], RIMXY[1] - r[1]) < 4.5) return 'run';
     const a = Math.abs(wrap(Math.atan2(v[1], v[0]) - Math.atan2(RIMXY[1] - r[1], RIMXY[0] - r[0])));
     return a >= 2.18 ? 'backpedal' : a > 1.22 ? 'shuffle' : 'run';
   };

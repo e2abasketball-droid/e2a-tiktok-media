@@ -109,6 +109,8 @@ def check(d, maker=None):
     if maker and fork is not None:
         e = asg(A[maker], fork + 0.01)
         tgt = e['guards']
+        if e['state'] == 'HELP' and e.get('partner'):
+            tgt = e['partner']      # (Twirl 2026-12-15) a HELP decision commits toward the attacker he helps on, keeps responsibility for his man
         cand = [o for o in ('O1', 'O5') if o != tgt] if tgt in ('O1', 'O5') else []
         t_ok = None
         t = fork
