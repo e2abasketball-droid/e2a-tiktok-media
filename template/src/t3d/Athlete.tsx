@@ -54,7 +54,15 @@ export const KITS_CHI: Record<'O' | 'X', Kit & {full?: string; numOutline?: stri
   O: {jersey: '#F4F3F0', trim: '#111113', number: '#C8102E', numOutline: '#111113', shorts: '#F4F3F0', shoe: '#111113', sole: '#F2F2F2', sock: '#F4F4F4', full: '1'},
   X: {jersey: '#2A2D33', trim: '#BFC0C2', number: '#D9DADC', shorts: '#2A2D33', shoe: '#F2F2F0', sole: '#1A1A1A', sock: '#2A2D33', full: '1'},
 };
-export const kitOf = (play: {kitSet?: string} | undefined, team: 'O' | 'X'): Kit => (play?.kitSet === 'chi' ? KITS_CHI : play?.kitSet === 'sas' ? KITS_SAS : play?.kitSet === 'fbcv' ? KITS_FBCV : play?.kitSet === 'iqfull' ? KITS_IQF : play?.kitSet === 'iq' ? KITS_IQ : KITS)[team];
+/** 2026-12-15 (The Veer Action, Graphics Engine 2.0, opt-in play.kitSet = 'veer'): E2A identity kits. Attack in deep E2A
+ *  navy with gold trim and gold numbers outlined in white (dark kit, reads against the bright maple); defence in a warm
+ *  off-white kit with graphite trim and numbers (light kit, high contrast with the attack; no red, which stays reserved
+ *  for the defensive-commitment graphics). Every part recoloured (full). Default kits unchanged. */
+export const KITS_VEER: Record<'O' | 'X', Kit & {full?: string; numOutline?: string}> = {
+  O: {jersey: '#0D1E42', trim: '#C9A24D', number: '#D8B25A', numOutline: '#F4F1E8', shorts: '#0D1E42', shoe: '#F2F2F0', sole: '#1A1A1A', sock: '#F4F4F4', full: '1'},
+  X: {jersey: '#EEECE6', trim: '#2B3038', number: '#262A31', numOutline: '#B9BDC4', shorts: '#EEECE6', shoe: '#2B3038', sole: '#F2F2F2', sock: '#2B3038', full: '1'},
+};
+export const kitOf = (play: {kitSet?: string} | undefined, team: 'O' | 'X'): Kit => (play?.kitSet === 'veer' ? KITS_VEER : play?.kitSet === 'chi' ? KITS_CHI : play?.kitSet === 'sas' ? KITS_SAS : play?.kitSet === 'fbcv' ? KITS_FBCV : play?.kitSet === 'iqfull' ? KITS_IQF : play?.kitSet === 'iq' ? KITS_IQ : KITS)[team];
 
 export const SKINS = ['#6B4630', '#C68E63', '#8D5A3B', '#E0B08A', '#4E3122', '#B57A52', '#9C6847', '#D9A27A', '#5C3B28', '#A87250'];
 

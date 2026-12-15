@@ -1,0 +1,185 @@
+{
+ "note": "E2A Veer Music Automation. timestamp = edit seconds = music source seconds; gain_dB relative to the reference level; cosine interpolation; soft voice ducking (2 dB, 90/700 ms) where voice priority is high.",
+ "points": [
+  {
+   "timestamp": 0.0,
+   "gain_dB": -6.0,
+   "interpolation": "cosine",
+   "narrative_event": "HOOK: \"One of the deadliest actions in basketball?\" over the close 3D action",
+   "voice_priority": "high",
+   "reason": "quiet intro of the track: voice on top, music present",
+   "scene": "HOOK"
+  },
+  {
+   "timestamp": 2.55,
+   "gain_dB": -6.0,
+   "interpolation": "cosine",
+   "narrative_event": "end of the question",
+   "voice_priority": "high",
+   "reason": "hold",
+   "scene": "HOOK"
+  },
+  {
+   "timestamp": 2.85,
+   "gain_dB": -9.0,
+   "interpolation": "cosine",
+   "narrative_event": "TITLE: \"The Veer Action.\"",
+   "voice_priority": "high",
+   "reason": "title under the voice",
+   "scene": "TITLE"
+  },
+  {
+   "timestamp": 4.45,
+   "gain_dB": -12.5,
+   "interpolation": "cosine",
+   "narrative_event": "BALL SCREEN: \"It starts like a pick and roll...\"",
+   "voice_priority": "high",
+   "reason": "explanation: music 12-13 dB under the voice",
+   "scene": "TITLE"
+  },
+  {
+   "timestamp": 9.9,
+   "gain_dB": -12.5,
+   "interpolation": "cosine",
+   "narrative_event": "before \"he changes direction\"",
+   "voice_priority": "high",
+   "reason": "hold",
+   "scene": "THE VEER"
+  },
+  {
+   "timestamp": 10.2,
+   "gain_dB": -10.5,
+   "interpolation": "cosine",
+   "narrative_event": "VEER REVEAL: the expected roll is erased, the real path draws",
+   "voice_priority": "high",
+   "reason": "small lift (+2 dB) on the reveal",
+   "scene": "THE VEER"
+  },
+  {
+   "timestamp": 11.4,
+   "gain_dB": -12.5,
+   "interpolation": "cosine",
+   "narrative_event": "\"and sets another screen for the shooter\"",
+   "voice_priority": "high",
+   "reason": "back under",
+   "scene": "THE VEER"
+  },
+  {
+   "timestamp": 13.55,
+   "gain_dB": -11.0,
+   "interpolation": "cosine",
+   "narrative_event": "DECISION POINT: \"Now the defense has a problem.\"",
+   "voice_priority": "high",
+   "reason": "+1.5 dB tension on the held frame (music accent ~14 s)",
+   "scene": "DECISION POINT"
+  },
+  {
+   "timestamp": 15.7,
+   "gain_dB": -12.5,
+   "interpolation": "cosine",
+   "narrative_event": "01 HELP: \"Help on the drive...\"",
+   "voice_priority": "high",
+   "reason": "scenario explanation",
+   "scene": "01 HELP"
+  },
+  {
+   "timestamp": 19.3,
+   "gain_dB": -12.5,
+   "interpolation": "cosine",
+   "narrative_event": "end \"open three\"",
+   "voice_priority": "high",
+   "reason": "hold to the last syllable",
+   "scene": "01 HELP"
+  },
+  {
+   "timestamp": 19.6,
+   "gain_dB": -7.5,
+   "interpolation": "cosine",
+   "narrative_event": "FINISH 1: the three goes in (music only)",
+   "voice_priority": "none",
+   "reason": "breath swell in the 1.8 s gap (accent ~19 s)",
+   "scene": "01 HELP"
+  },
+  {
+   "timestamp": 20.85,
+   "gain_dB": -12.5,
+   "interpolation": "cosine",
+   "narrative_event": "02 STAY HOME (match cut): \"Stay with the shooter...\"",
+   "voice_priority": "high",
+   "reason": "back under before the phrase",
+   "scene": "01 HELP"
+  },
+  {
+   "timestamp": 24.1,
+   "gain_dB": -12.5,
+   "interpolation": "cosine",
+   "narrative_event": "end \"attack the basket\"",
+   "voice_priority": "high",
+   "reason": "hold",
+   "scene": "02 STAY HOME"
+  },
+  {
+   "timestamp": 24.35,
+   "gain_dB": -8.0,
+   "interpolation": "cosine",
+   "narrative_event": "FINISH 2: the layup (music only)",
+   "voice_priority": "none",
+   "reason": "breath swell in the 1.2 s gap (accent ~24 s)",
+   "scene": "02 STAY HOME"
+  },
+  {
+   "timestamp": 25.25,
+   "gain_dB": -11.0,
+   "interpolation": "cosine",
+   "narrative_event": "RECAP: \"Two screens. Two threats. One intelligent action.\"",
+   "voice_priority": "high",
+   "reason": "payoff, slightly fuller than the explanation",
+   "scene": "02 STAY HOME"
+  },
+  {
+   "timestamp": 28.7,
+   "gain_dB": -11.0,
+   "interpolation": "cosine",
+   "narrative_event": "end \"intelligent action\"",
+   "voice_priority": "high",
+   "reason": "hold",
+   "scene": "RECAP"
+  },
+  {
+   "timestamp": 28.85,
+   "gain_dB": -12.0,
+   "interpolation": "cosine",
+   "narrative_event": "CLOSE: \"That's the beauty of European basketball.\"",
+   "voice_priority": "high",
+   "reason": "voice first on the closing line",
+   "scene": "RECAP"
+  },
+  {
+   "timestamp": 31.15,
+   "gain_dB": -12.0,
+   "interpolation": "cosine",
+   "narrative_event": "end of the narration",
+   "voice_priority": "high",
+   "reason": "hold to the last syllable",
+   "scene": "CLOSE"
+  },
+  {
+   "timestamp": 31.45,
+   "gain_dB": -5.0,
+   "interpolation": "cosine",
+   "narrative_event": "END CARD: type + visual CTA (not spoken)",
+   "voice_priority": "none",
+   "reason": "final resolution swell into the track's own ring-out",
+   "scene": "END CARD"
+  },
+  {
+   "timestamp": 33.6,
+   "gain_dB": -5.0,
+   "interpolation": "cosine",
+   "narrative_event": "end (fade 0.8 s)",
+   "voice_priority": "none",
+   "reason": "natural end",
+   "scene": "END CARD"
+  }
+ ]
+}
