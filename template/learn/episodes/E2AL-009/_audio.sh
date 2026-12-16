@@ -5,6 +5,14 @@
 set -e
 mkdir -p /tmp/e2al9
 python3 learn/episodes/E2AL-009/_voice.py
+# V5 AUDIO FIX (owner 16 Dec, word remnants / clipped onsets at V3 splice joins, same root cause as E2AL-004 V5/V6):
+# splice_edge_fix removes isolated bursts left at the end of original pieces (1:14.3 'T', 2:50.1 'F', 4:41.4 'U') and
+# restores clipped onsets from the original take (1:27.5 'When', 3:03.6 'A middle'); --faded-remnants (E2AL-010) also checks
+# soft-faded tails against the take. splice_edge_audit is a GATE (exit 1 on any remnant). Same take, no time change.
+python3 learn/tools/splice_edge_fix.py --faded-remnants --voice public/e2al009/voice.wav --take public/e2al009/take-raw.mp3 \
+  --splice learn/episodes/E2AL-009/v3-splice.json --out /tmp/e2al9/voice.fixed.wav --report /tmp/e2al9/edge_fix.json
+cp /tmp/e2al9/voice.fixed.wav public/e2al009/voice.wav
+python3 learn/tools/splice_edge_audit.py public/e2al009/voice.wav --words learn/episodes/E2AL-009/e2al009.fit.words.json
 python3 learn/episodes/E2AL-009/_gen-e2al009.py --voice e2al009/voice.wav --out /tmp/e2al9/props-v.json --meta /tmp/e2al9/meta.json > /dev/null
 DUR=$(python3 -c "import json;print(json.load(open('/tmp/e2al9/meta.json'))['duration'])")
 CH1=$(python3 -c "import json;print(json.load(open('/tmp/e2al9/meta.json'))['cuts']['ch1'])")

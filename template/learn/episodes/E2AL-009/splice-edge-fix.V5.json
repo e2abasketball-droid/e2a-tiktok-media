@@ -1,0 +1,38 @@
+[
+ {
+  "kind": "remnant_removed",
+  "t0": 74.255,
+  "t1": 74.275,
+  "ms": 20
+ },
+ {
+  "kind": "onset_restored",
+  "t": 87.475,
+  "take_cut": 66.132,
+  "take_match": 66.132,
+  "match_err_db": -121.7,
+  "restored_ms": 20,
+  "new_start": 87.455
+ },
+ {
+  "kind": "remnant_removed",
+  "t0": 170.001,
+  "t1": 170.101,
+  "ms": 100
+ },
+ {
+  "kind": "onset_restored",
+  "t": 183.621,
+  "take_cut": 141.189,
+  "take_match": 141.1891,
+  "match_err_db": -123.4,
+  "restored_ms": 60,
+  "new_start": 183.561
+ },
+ {
+  "kind": "remnant_removed",
+  "t0": 281.314,
+  "t1": 281.399,
+  "ms": 85
+ }
+]
