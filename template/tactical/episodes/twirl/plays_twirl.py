@@ -159,12 +159,15 @@ def b_help(p, T, _):
     ev(p, 'X4_HELP_COMMIT', T, 'X4')
     A.set(T, 'X4', 'O4', 'HELP', cover='help', partner='O2', note='steps down into the lane and walls the curl')
     p.call(r3(T + 0.05), 'X4', 'HELP!')
-    flow(p, 'X4', r3(T + 0.02), [(1.45, 3.75), (1.25, 3.72)], v0=0.2, vmax=2.8, v_end=0.0, acc=6.0, dec=6.0, hold_ball=False)
+    flow(p, 'X4', r3(T + 0.02), [(1.45, 3.75), (1.25, 3.72)], v0=0.2, vmax=2.8, v_end=0.0, acc=6.0, dec=6.0, hold_ball=False)   # (owner 16 Dec) bigger help step
     p.m['X4'].moves[-1]['tag'] = 'HELP: steps into the lane, chest to the curl, hands wide'
+    # (owner 16 Dec) OVER-HELP: once the curl has gone by, X4 keeps sinking with the ball-side traffic (eyes on O2), a bigger move
+    flow(p, 'X4', r3(p.m['X4'].t + 0.08), [(0.95, 3.85), (0.6, 3.95)], v0=0.0, vmax=2.4, v_end=0.0, acc=5.0, dec=5.0, hold_ball=False)
+    p.m['X4'].moves[-1]['tag'] = 'OVER-HELPS: keeps sinking into the lane, eyes on the cutter'
     # O2 meets the wall: continues through the lane and clears to the weak side (still a threat, no pass)
     e2, _v = flow(p, 'O2', p.t_cut_end, [(0.2, 2.75), (-1.6, 1.8), (-2.9, 1.6)], v0=p.v_curl, vmax=4.6, v_end=0.0, dec=4.0, hold_ball=False, lead=0.4)
     p.m['O2'].moves[-1]['tag'] = 'walled by X4: keeps running through the lane, clears to the weak-side short corner'
-    flow(p, 'X2', p.x2_end, [(0.2, 2.55), (-1.2, 2.0), (-2.3, 1.95)], v0=p.x2_v, vmax=4.4, v_end=0.0, dec=4.0, hold_ball=False, lead=0.3)
+    flow(p, 'X2', p.x2_end, [(0.35, 2.3), (-1.2, 1.85), (-2.3, 1.9)], v0=p.x2_v, vmax=4.4, v_end=0.0, dec=4.0, hold_ball=False, lead=0.3)
     p.m['X2'].moves[-1]['tag'] = 'trails the curl through the lane'
     A.set(r3(T + 0.4), 'X2', 'O2', 'RECOVER', cover='chase', note='trails the curl through the lane')
     # O4 reads the help: releases and twirls
@@ -172,12 +175,13 @@ def b_help(p, T, _):
     p.screen('O5', 'X4', p.marks['second_screen_feet_planted'], r3(e4 + 0.2), contact=None, kind='stagger', label='screen2')
     scr2 = p.screens[-1]
     # X4: sees O4 leave, recovers: his line runs into O5 (contact), goes around the bottom, late closeout
-    x4a, x4v = flow(p, 'X4', r3(max(p.m['X4'].t + 0.05, t_rel + 0.15)), [(2.1, 4.25), (3.25, 5.05)], v0=0.25, vmax=4.8, v_end=1.0, acc=6.0, dec=6.5, hold_ball=False)
+    t_rec = r3(max(p.m['X4'].t + 0.12, t_rel + 0.5))   # (owner 16 Dec) X4 reacts later to O4's release
+    x4a, x4v = flow(p, 'X4', t_rec, [(1.6, 4.1), (2.6, 4.75), (3.35, 5.15)], v0=0.25, vmax=4.8, v_end=1.0, acc=6.0, dec=6.5, hold_ball=False)
     p.m['X4'].moves[-1]['tag'] = 'recovers to O4: his line runs into the second screen'
     t_hit = r3(x4a)
     p.screens[-1]['contact'] = t_hit
     p.act('X4', {'type': 'bump', 'from': r3(t_hit - 0.04), 'to': r3(t_hit + 0.32)})
-    A.set(r3(t_rel + 0.15), 'X4', 'O4', 'RECOVER', cover='help')
+    A.set(t_rec, 'X4', 'O4', 'RECOVER', cover='help')
     A.set(t_hit, 'X4', 'O4', 'SCREEN_NAVIGATION', cover='help', note='hits the second screen')
     ev(p, 'SECOND_SCREEN_CONTACT', t_hit, 'X4', screener='O5')
     # X5: stays with the screener (no switch): a half step up as O4 comes off (sees him), then he must stay on O5's dive
@@ -191,15 +195,15 @@ def b_help(p, T, _):
     ev(p, 'PASS_CATCH', c, 'O4')
     p.act('O4', {'type': 'shotready', 'face': 'rim', 'from': r3(c - 0.35), 'to': r3(c + 0.5)})   # hands ready + squares up before the ball
     ev(p, 'O4_HANDS_READY', r3(c - 0.35), 'O4')
-    flow(p, 'X4', r3(t_hit + 0.3), [(4.45, 5.25), (4.75, 6.7)], v0=0.6, vmax=4.6, v_end=0.3, acc=6.0, dec=6.5, hold_ball=False)
+    flow(p, 'X4', r3(t_hit + 0.25), [(4.45, 5.25), (4.75, 6.7)], v0=0.6, vmax=4.6, v_end=0.3, acc=6.0, dec=6.5, hold_ball=False)
     p.m['X4'].moves[-1]['tag'] = 'around O5: late closeout, high hand'
     A.set(r3(max(c - 0.1, t_hit + 0.05)), 'X4', 'O4', 'CONTEST', cover='help')
-    p.act('X4', {'type': 'contest', 'face': 'O4', 'from': r3(c + 0.15), 'to': r3(c + 1.0)})
+    p.act('X4', {'type': 'contest', 'face': 'O4', 'from': r3(max(c + 0.15, t_hit + 0.75)), 'to': r3(max(c + 1.0, t_hit + 1.5))})   # (owner 16 Dec) hand goes up late
     s_rel = r3(c + 0.45)
     s_in = p.shot('O4', s_rel, three=True)
     ev(p, 'SHOT_RELEASE', s_rel, 'O4')
     ev(p, 'SHOT_FINISH', s_in, 'O4')
-    p.move('O5', r3(scr2['t_off'] + 0.02), [(3.2, 4.7)], 'adjust', tag='releases the screen, dives into the lane (rebound / seal)')
+    p.move('O5', r3(max(scr2['t_off'] + 0.02, t_hit + 0.35)), [(3.2, 4.7)], 'adjust', tag='releases the screen, dives into the lane (rebound / seal)')
     p.move('X5', r3(max(p.m['X5'].t + 0.02, scr2['t_off'])), [(2.6, 4.2)], 'adjust', tag='goes with the dive')
     p.move('X1', r3(rel + 0.1), [(-0.2, 7.35)], 'adjust', tag='drops after the pass')
     p.move('X3', r3(T + 0.3), [(-3.4, 2.4)], 'adjust', tag='low man: sinks to the lane as the curl comes')

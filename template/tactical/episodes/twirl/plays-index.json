@@ -21,7 +21,7 @@
    "o4_plant_and_turn": 2.21,
    "second_screen_used": 2.64,
    "screen2": 0.62,
-   "second_screen_contact": 3.398,
+   "second_screen_contact": 4.364,
    "pass": 3.251,
    "pass_c": 3.971,
    "pass_release": 3.251,
@@ -170,7 +170,7 @@
    },
    {
     "type": "SECOND_SCREEN_CONTACT",
-    "t": 3.398,
+    "t": 4.364,
     "player": "X4",
     "screener": "O5"
    },
@@ -217,7 +217,7 @@
     "target": "X4",
     "t_set": 0.62,
     "t_off": 4.051,
-    "contact": 3.398,
+    "contact": 4.364,
     "kind": "stagger",
     "legal": true,
     "hit": true
