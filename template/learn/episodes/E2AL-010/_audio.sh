@@ -5,6 +5,13 @@
 set -e
 mkdir -p /tmp/e2al10
 python3 learn/episodes/E2AL-010/_voice.py
+# V5 AUDIO FIX (owner 16 Dec, audit of clipped words): repair every splice edge and AUDIT it before the mix (same root fix
+# as E2AL-004 V6). splice_edge_fix removes the 'Th..' remnant at 2:32.8 (its tail was faded by _voice.py, so it needs
+# --faded-remnants, confirmed against the take) and restores the clipped onset of 'Every' at 2:41.6 from take-raw.mp3.
+python3 learn/tools/splice_edge_fix.py --voice public/e2al010/voice.wav --take public/e2al010/take-raw.mp3 \
+  --splice learn/episodes/E2AL-010/v3-splice.json --out /tmp/e2al10/voice.fixed.wav --report /tmp/e2al10/edge_fix.json --faded-remnants
+cp /tmp/e2al10/voice.fixed.wav public/e2al010/voice.wav
+python3 learn/tools/splice_edge_audit.py public/e2al010/voice.wav --words learn/episodes/E2AL-010/e2al010.fit.words.json
 python3 learn/episodes/E2AL-010/_gen-e2al010.py --voice e2al010/voice.wav --out /tmp/e2al10/props-v.json --meta /tmp/e2al10/meta.json > /dev/null
 cp /tmp/e2al10/meta.json learn/episodes/E2AL-010/e2al010.meta.json
 DUR=$(python3 -c "import json;print(json.load(open('/tmp/e2al10/meta.json'))['duration'])")
