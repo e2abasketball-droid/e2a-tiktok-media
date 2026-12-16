@@ -1,0 +1,70 @@
+{
+ "xout-fault": {
+  "title": "X-out hook: the low man helps, nobody rotates, open corner three",
+  "duration": 6.618,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.8,
+   "lowman": 1.05,
+   "kick": 2.83,
+   "kick_c": 3.798,
+   "shot": 4.348,
+   "shot_in": 5.418,
+   "end": 6.618
+  },
+  "calls": [
+   {
+    "t": 1.05,
+    "player": "X4",
+    "text": "BALL!"
+   }
+  ]
+ },
+ "xout": {
+  "title": "X-out: the wing defender takes the corner, the low man runs out to the wing",
+  "duration": 7.047,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.8,
+   "lowman": 1.05,
+   "sink": 1.2,
+   "kick": 2.83,
+   "kick_c": 3.798,
+   "xleave": 2.83,
+   "swing": 4.898,
+   "swing_c": 5.647,
+   "covered": 5.647,
+   "end": 7.047
+  },
+  "calls": [
+   {
+    "t": 1.05,
+    "player": "X4",
+    "text": "BALL!"
+   },
+   {
+    "t": 2.53,
+    "player": "X4",
+    "text": "X-OUT!"
+   }
+  ]
+ },
+ "xout-read": {
+  "title": "X-out quiz: the driver picks up, what is the read?",
+  "duration": 4.23,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.8,
+   "lowman": 1.05,
+   "sink": 1.2,
+   "end": 4.23
+  },
+  "calls": [
+   {
+    "t": 1.05,
+    "player": "X4",
+    "text": "BALL!"
+   }
+  ]
+ }
+}
