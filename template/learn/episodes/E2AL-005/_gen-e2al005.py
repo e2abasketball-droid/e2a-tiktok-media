@@ -178,8 +178,12 @@ def build(words, voice, music=None):
     a, b = b, ch_at(16)
     cut['ch5'] = b
     clip('04-three', a, b, 'trap1', [(a, 2.9), (b, 5.0)], [key(a, C['FULL']), key(b, C['FULL'])],
-         std('trap1', a, b) + [ring('X4', W(15, 'D', 0), b, GOLD, 1.0, True), ring('X3', W(15, 'D', 1), b, GOLD, 1.0, True), ring('X5', W(15, 'D', 2), b, GOLD, 1.0, True)],
-         [pin('X4', 'UP THE LINE', W(15, 'D', 0), b, 'gold'), pin('X3', 'MIDDLE', W(15, 'D', 1), b, 'gold'), pin('X5', 'DEEP', W(15, 'D', 2), b, 'gold'),
+         std('trap1', a, b) + [ring('X4', W(15, 'D', 0), b, GOLD, 1.0, True), ring('X3', W(15, 'D', 1), b, GOLD, 1.0, True), ring('X5', W(15, 'D', 2), b, GOLD, 1.0, True),
+                               # V5 (owner reference reel 16 Dec, "steal the panic pass"): the two escape passes out of the trap,
+                               # red, each ending on the attacker D4 / D3 now deny from ~1 m (Error 01)
+                               {'type': 'passLane', 'src': 'O1', 'dst': 'O3', 'color': RED, 'from': W(15, 'D', 0), 'to': b},
+                               {'type': 'passLane', 'src': 'O1', 'dst': 'O2', 'color': RED, 'from': W(15, 'D', 1), 'to': b}],
+         [pin('X4', 'UP THE LINE · LANE CLOSED', W(15, 'D', 0), b, 'gold'), pin('X3', 'MIDDLE · READS THE PASSER', W(15, 'D', 1), b, 'gold'), pin('X5', 'DEEP', W(15, 'D', 2), b, 'gold'),
           pin('X1', 'D1', W(15, 'D', 0), b, 'white', 22), pin('X2', 'D2', W(15, 'D', 0), b, 'white', 22)])
     item('caption', S(15), b, text='THE OTHER THREE NEVER STAND STILL')
 
