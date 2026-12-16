@@ -87,7 +87,9 @@ def measured_gap_cut(x, e, s, early=0.45, late=0.15, thr_db=-50.0, win=0.01):
             st = None
     if best is None or (best[1] - best[0]) * win < 0.06:
         return quietest(x, e, max(s, e + 0.03))
-    return quietest(x, a0 + best[0] * win, a0 + best[1] * win)
+    # E2AL-005 V5 (16 Dec): the quietest frame of a long pause can sit 10 ms before the next onset (005 orig 300.37 s,
+    # the 12 ms fade then eats the attack): take the quiet frame nearest the MIDDLE of the pause instead
+    return quiet_mid(x, a0 + best[0] * win, a0 + best[1] * win)
 
 
 def quiet_mid(x, a, b, win=0.02, tol_db=3.0):

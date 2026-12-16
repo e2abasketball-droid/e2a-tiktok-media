@@ -1,18 +1,18 @@
 {
- "duration": 480.864,
+ "duration": 480.581,
  "cuts": {
   "ch1": 11.714,
-  "ch2": 44.908,
-  "ch3": 87.186,
-  "ch4": 124.057,
-  "ch5": 155.857,
-  "ch6": 188.814,
-  "ch7": 267.378,
-  "ch8": 305.094,
-  "ch9": 396.808,
-  "ch10": 420.906,
-  "summary": 463.213,
-  "outro": 473.734
+  "ch2": 44.877,
+  "ch3": 86.924,
+  "ch4": 123.774,
+  "ch5": 155.678,
+  "ch6": 188.546,
+  "ch7": 267.148,
+  "ch8": 304.788,
+  "ch9": 396.527,
+  "ch10": 420.455,
+  "summary": 462.935,
+  "outro": 473.451
  },
  "chapters": [
   {
@@ -28,47 +28,47 @@
   {
    "n": 2,
    "title": "Individual responsibilities",
-   "start": 44.908
+   "start": 44.877
   },
   {
    "n": 3,
    "title": "Forcing the first pass",
-   "start": 87.186
+   "start": 86.924
   },
   {
    "n": 4,
    "title": "The first trap",
-   "start": 124.057
+   "start": 123.774
   },
   {
    "n": 5,
    "title": "Trapping areas",
-   "start": 155.857
+   "start": 155.678
   },
   {
    "n": 6,
    "title": "Rotations",
-   "start": 188.814
+   "start": 188.546
   },
   {
    "n": 7,
    "title": "When the press is broken",
-   "start": 267.378
+   "start": 267.148
   },
   {
    "n": 8,
    "title": "Common mistakes",
-   "start": 305.094
+   "start": 304.788
   },
   {
    "n": 9,
    "title": "When to use it",
-   "start": 396.808
+   "start": 396.527
   },
   {
    "n": 10,
    "title": "Game possessions and summary",
-   "start": 420.906
+   "start": 420.455
   }
  ],
  "speeds": {
@@ -89,7 +89,7 @@
    0.62
   ],
   "02-d1": [
-   0.25
+   0.26
   ],
   "02-d2": [
    0.45
@@ -109,11 +109,11 @@
   ],
   "03-deny": [
    0.26,
-   0.93
+   1.0
   ],
   "03-wrong": [
    0.37,
-   0.36
+   0.35
   ],
   "03-why": [
    0.33
@@ -174,7 +174,7 @@
   ],
   "07-beat": [
    0.25,
-   0.25
+   0.26
   ],
   "07-back": [
    0.19
@@ -258,7 +258,7 @@
    0.6
   ],
   "10-p1-game": [
-   0.58
+   0.57
   ],
   "10-p1-replay": [
    0.57
