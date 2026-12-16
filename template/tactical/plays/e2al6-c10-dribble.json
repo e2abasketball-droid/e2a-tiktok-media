@@ -4122,5 +4122,6 @@
   "ballReady": 0.0,
   "endsInBackcourt": true
  },
- "dribbleGuard": true
+ "dribbleGuard": true,
+ "v33legs": true
 }
