@@ -558,12 +558,12 @@
    "after_line": 48,
    "after_word": "numbers.",
    "silence": [
-    246.645,
-    246.754
+    246.256,
+    246.45
    ],
-   "cut": 246.7047,
+   "cut": 246.3824,
    "pause": 1.0,
-   "rms_db_pm40ms": -70.1
+   "rms_db_pm40ms": -87.8
   },
   {
    "after_line": 48,

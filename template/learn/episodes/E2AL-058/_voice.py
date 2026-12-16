@@ -25,6 +25,12 @@ TAIL = 3.6          # end card after "More than a game."
 PAUSES = {0: 0.45, 1: 0.2, 2: 0.25, 3: 0.25, 4: 0.25, 5: 0.45, 6: 0.2, 7: 0.25, 8: 0.25, 9: 0.25, 10: 0.45, 11: 0.2, 12: 0.25, 13: 0.25, 14: 0.25, 15: 0.45, 16: 0.2, 17: 0.25, 18: 0.25, 19: 0.25, 20: 0.45, 21: 0.2, 22: 0.25, 23: 0.25, 24: 0.25, 25: 0.25, 26: 0.25, 27: 0.45, 28: 0.2, 29: 0.25, 30: 0.25, 31: 0.25, 32: 0.45, 33: 0.2, 34: 0.25, 35: 0.25, 36: 0.25, 37: 0.45, 38: 0.2, 39: 0.25, 40: 0.25, 41: 0.25, 42: 0.45, 43: 0.2, 44: 0.25, 45: 0.25, 46: 0.25, 47: 0.25, 48: 0.25, 49: 0.45, 50: 0.2, 51: 6.0, 52: 0.45, 53: 7.0, 54: 0.45, 55: 9.6, 56: 0.55, 57: 0.45, 58: 0.5}
 # extra silence INSIDE a line, after the given word: the mistake clip plays out before the correction
 MID = {(44, 'them.'): 1.0, (45, 'press.'): 1.0, (46, 'line.'): 1.0, (47, 'layup.'): 1.0, (48, 'numbers.'): 1.0, (49, 'jogs.'): 1.0}
+# V3 (16 Dec 2026, owner audio audit): Scribe word times run ~0.2-0.3 s late, so for (48, 'numbers.') the nearest
+# measured silence to the aligned boundary was the 0.11 s gap AFTER "Go" (take 246.65-246.75) and the 1.0 s pause fell
+# in "...numbers. Go -- only when sure.". Measured in the take itself (10 ms RMS): "numbers." ends 246.28, silence
+# 246.30-246.43 at -84..-90 dB, "Go" 246.45-246.65. For these boundaries the cut is searched ONLY inside the given take
+# window (measured, not aligned). All other cuts are unchanged (checked: 62/63 cut times identical to V2).
+GAP_WINDOW = {(48, 'numbers.'): (246.25, 246.45)}
 norm = lambda s: re.sub('[^a-z0-9]', '', s.lower())
 
 
@@ -71,7 +77,12 @@ def main():
         bounds.append((k, j, p))
     for k, j, pause in sorted(bounds, key=lambda b: (b[0], b[1] if b[1] >= 0 else 999)):
         e, s = (L[k][-1]['e'], L[k + 1][0]['s']) if j < 0 else (L[k][j]['e'], L[k][j + 1]['s'])
-        cand = [(a, b) for a, b in sil if b > e - 0.45 and a < s + 0.45 and b - a >= 0.22]
+        gw = GAP_WINDOW.get((k, L[k][j]['w'] if j >= 0 else None))
+        if gw:
+            cand = [(max(a, gw[0]), min(b, gw[1])) for a, b in sil_short if b > gw[0] and a < gw[1]]
+            assert cand, ('no measured silence in', k, gw)
+        else:
+            cand = [(a, b) for a, b in sil if b > e - 0.45 and a < s + 0.45 and b - a >= 0.22]
         if not cand and j >= 0:
             # inside a line the narrator sometimes breathes shorter: accept a measured silence >= 0.1 s (cut level is
             # still checked below, -50 dB max)
