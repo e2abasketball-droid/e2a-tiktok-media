@@ -1,7 +1,7 @@
 {
  "id": "E2AL-005",
  "title": "The 1-2-1-1 Diamond Press",
- "note": "E2A Learn 005. ONE continuous Nathaniel take (eleven_v4, no voice settings, prompt limit 5,000 characters). The edit generator finds each line by its index. | V5 (owner review 16 Dec, errors 01-10): spoken chapter intros (10 new lines, the card titles), situation 3 rewritten (D3 jumps the middle catch, D4 recovers and takes over, D3 back to his side), mistake corrections without the repeated \"Fix\", full close \"E two A Learn. More than a game.\" ONE Nathaniel patch take (831 cr, flow Sr4SYbeahZvCpOyolcRv node qU4MKcBJPybAXrE315xQ gen v7fvB2FR4zkpVIQXuDTn) -> public/e2al005/patch-v5.mp3. Never regenerate. v5_src: orig = take-raw.mp3, p3 = V3 patch line inside take-raw.v3.flac, p5 = patch-v5.mp3.",
+ "note": "E2A Learn 005. ONE continuous Nathaniel take (eleven_v4, no voice settings, prompt limit 5,000 characters). The edit generator finds each line by its index. | V5 (owner review 16 Dec, errors 01-10): spoken chapter intros (10 new lines, the card titles), situation 3 rewritten (D3 jumps the middle catch, D4 recovers and takes over, D3 back to his side), mistake corrections without the repeated \"Fix\", full close \"E two A Learn. More than a game.\" ONE Nathaniel patch take (831 cr, flow Sr4SYbeahZvCpOyolcRv node qU4MKcBJPybAXrE315xQ gen v7fvB2FR4zkpVIQXuDTn) -> public/e2al005/patch-v5.mp3. Never regenerate. v5_src: orig = take-raw.mp3, p3 = V3 patch line inside take-raw.v3.flac, p5 = patch-v5.mp3. | V5 delayed trap (owner chose it 16 Dec 11:31Z after the reference reel): lines 'd1'/'d2' after V2 line 15, ONE Nathaniel patch (168 cr, same flow, gen lGHI3oa7qqKOcOnEFDOt) -> public/e2al005/patch-v5b.mp3. Never regenerate.",
  "lines": [
   [
    "tag:calm, confident, authoritative coaching tone",
@@ -82,6 +82,14 @@
   [
    "tag:calm, clear coaching tone",
    "The other three never stand still. D four takes the pass up the line, D three rotates to the middle, D five stays deep."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "There is a second option: the delayed trap. D one does not jump the catch. He takes away the pass back, while D two keeps the ball in front, up the sideline."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "The moment the dribble dies, D one snaps the trap from behind. The ball is dead on the sideline, and D three and D four already own the next passes."
   ],
   [
    "tag:calm, clear coaching tone",
@@ -326,6 +334,14 @@
    15
   ],
   [
+   "add",
+   "d1"
+  ],
+  [
+   "add",
+   "d2"
+  ],
+  [
    "new",
    null
   ],
@@ -566,6 +582,14 @@
   [
    "orig",
    15
+  ],
+  [
+   "p6",
+   null
+  ],
+  [
+   "p6",
+   null
   ],
   [
    "p5",

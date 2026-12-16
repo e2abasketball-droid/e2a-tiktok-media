@@ -23,6 +23,21 @@
   },
   "flags": {}
  },
+ "e2al5-delay": {
+  "title": "Option 2: the delayed trap",
+  "duration": 7.149,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.15,
+   "inbound_c": 1.899,
+   "dribble": 2.499,
+   "dead": 4.199,
+   "trap": 4.799,
+   "snap": 4.049,
+   "end": 7.149
+  },
+  "flags": {}
+ },
  "e2al5-back": {
   "title": "Situation 1: pass back to the inbounder",
   "duration": 8.378,

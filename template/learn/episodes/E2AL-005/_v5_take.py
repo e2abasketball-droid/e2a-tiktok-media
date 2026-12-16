@@ -110,6 +110,14 @@ def main():
     ptexts = [lines[i][1] for i, s in enumerate(src) if s[0] == 'p5']
     PW = match_patch(stt_words(os.path.join(D, 'patch-v5.stt.json')), ptexts)
     pc = [0.0] + [measured_gap_cut(px, PW[j - 1][-1]['e'], PW[j][0]['s']) for j in range(1, len(PW))] + [len(px) / SR]
+    # ---- p6: the delayed-trap patch (owner choice 16 Dec 11:31Z, ONE generation 168 cr), same method as p5
+    PX = {'p5': (px, PW, pc)}
+    if any(s_[0] == 'p6' for s_ in src):
+        px6 = load(os.path.join(T, 'public/e2al005/patch-v5b.mp3'))
+        PW6 = match_patch(stt_words(os.path.join(D, 'patch-v5b.stt.json')), [lines[i][1] for i, s_ in enumerate(src) if s_[0] == 'p6'])
+        pc6 = [0.0] + [measured_gap_cut(px6, PW6[j - 1][-1]['e'], PW6[j][0]['s']) for j in range(1, len(PW6))] + [len(px6) / SR]
+        PX['p6'] = (px6, PW6, pc6)
+    JJ = {'p5': 0, 'p6': 0}
     # reference level for patch lines: active RMS of the original take's lines
     ref_all = np.median([active_rms(x[int(l[0]['s'] * SR):int(l[-1]['e'] * SR)]) for l in OL])
     parts, words, rep, t, j = [], [], [], 0.0, 0
@@ -137,13 +145,15 @@ def main():
             rep.append({'lines': [k, k], 'src': 'p3', 'v2': old, 'cut_v3': [round(a0, 4), round(b0, 4)]})
             k += 1
         else:
-            a0, b0 = pc[j], pc[j + 1]
-            g = ref_all / active_rms(px[int(PW[j][0]['s'] * SR):int(PW[j][-1]['e'] * SR)])
-            y = np.concatenate([np.zeros(int(PAD * SR), np.float32), piece(px, a0, b0, g), np.zeros(int(PAD * SR), np.float32)])
-            for w in PW[j]:
+            qx, QW, qc = PX[kind]
+            j = JJ[kind]
+            a0, b0 = qc[j], qc[j + 1]
+            g = ref_all / active_rms(qx[int(QW[j][0]['s'] * SR):int(QW[j][-1]['e'] * SR)])
+            y = np.concatenate([np.zeros(int(PAD * SR), np.float32), piece(qx, a0, b0, g), np.zeros(int(PAD * SR), np.float32)])
+            for w in QW[j]:
                 words.append({'w': w['w'], 's': round(w['s'] - a0 + PAD + t, 3), 'e': round(w['e'] - a0 + PAD + t, 3), 'line': k})
-            rep.append({'lines': [k, k], 'src': 'p5', 'v2': old, 'cut': [round(a0, 4), round(b0, 4)], 'gain_db': round(20 * np.log10(g), 2)})
-            j += 1
+            rep.append({'lines': [k, k], 'src': kind, 'v2': old, 'cut': [round(a0, 4), round(b0, 4)], 'gain_db': round(20 * np.log10(g), 2)})
+            JJ[kind] += 1
             k += 1
         rep[-1]['out'] = [round(t, 4), round(t + len(y) / SR, 4)]
         parts.append(y)
@@ -158,7 +168,7 @@ def main():
     # cut levels (each cut must sit in silence: -50 dB or lower within +-15 ms)
     lv = lambda z, c: round(float(20 * np.log10(np.sqrt(np.mean(z[max(0, int((c - 0.015) * SR)):int((c + 0.015) * SR)] ** 2)) + 1e-9)), 1)
     loud = [(r['lines'], r.get('cut')) for r in rep if r['src'] == 'orig' and (lv(x, r['cut'][0]) > -50 or lv(x, r['cut'][1]) > -50)]
-    loud += [(r['lines'], r['cut']) for r in rep if r['src'] == 'p5' and (lv(px, r['cut'][0]) > -50 or lv(px, r['cut'][1]) > -50)]
+    loud += [(r['lines'], r['cut']) for r in rep if r['src'] in PX and (lv(PX[r['src']][0], r['cut'][0]) > -50 or lv(PX[r['src']][0], r['cut'][1]) > -50)]
     json.dump({'v5_take_s': round(len(out) / SR, 3), 'peak': round(peak, 4), 'loud_cuts': loud, 'pieces': rep},
               open(os.path.join(D, 'v5-take.json'), 'w'), indent=1)
     print('V5 take', round(len(out) / SR, 2), 's,', len(rep), 'pieces, loud cuts:', loud)

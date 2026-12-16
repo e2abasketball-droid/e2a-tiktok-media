@@ -1,18 +1,18 @@
 {
- "duration": 480.581,
+ "duration": 503.121,
  "cuts": {
   "ch1": 11.714,
   "ch2": 44.877,
   "ch3": 86.924,
   "ch4": 123.774,
-  "ch5": 155.678,
-  "ch6": 188.546,
-  "ch7": 267.148,
-  "ch8": 304.788,
-  "ch9": 396.527,
-  "ch10": 420.455,
-  "summary": 462.935,
-  "outro": 473.451
+  "ch5": 177.982,
+  "ch6": 211.086,
+  "ch7": 289.688,
+  "ch8": 327.328,
+  "ch9": 419.067,
+  "ch10": 442.995,
+  "summary": 485.475,
+  "outro": 495.991
  },
  "chapters": [
   {
@@ -43,32 +43,32 @@
   {
    "n": 5,
    "title": "Trapping areas",
-   "start": 155.678
+   "start": 177.982
   },
   {
    "n": 6,
    "title": "Rotations",
-   "start": 188.546
+   "start": 211.086
   },
   {
    "n": 7,
    "title": "When the press is broken",
-   "start": 267.148
+   "start": 289.688
   },
   {
    "n": 8,
    "title": "Common mistakes",
-   "start": 304.788
+   "start": 327.328
   },
   {
    "n": 9,
    "title": "When to use it",
-   "start": 396.527
+   "start": 419.067
   },
   {
    "n": 10,
    "title": "Game possessions and summary",
-   "start": 420.455
+   "start": 442.995
   }
  ],
  "speeds": {
@@ -128,7 +128,17 @@
    0.0
   ],
   "04-three": [
-   0.26
+   0.24
+  ],
+  "04-delay": [
+   0.26,
+   0.3,
+   0.15,
+   0.25,
+   0.24,
+   0.15,
+   0.27,
+   0.33
   ],
   "05-areas": [
    0.0

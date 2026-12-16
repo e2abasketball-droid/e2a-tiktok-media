@@ -88,6 +88,38 @@ c = first_trap(p, cut0=1.35, t_in=2.05)
 reg(p, end=r3(c + 3.0))
 
 
+# V5 (owner 16 Dec, chosen after the reference reel): OPTION 2, THE DELAYED TRAP. D1 does not jump the catch: he takes
+# away the pass back to the inbounder, D2 contains the ball up the sideline (stays in front, inside shoulder), and the
+# moment the dribble dies D1 snaps the trap from behind with D2 already there. D3 / D4 deny like in the first trap.
+DL_BALL0, DL_PICK = BALL_CORNER, (6.35, 22.2)
+p = setup('e2al5-delay', 'Option 2: the delayed trap')
+p.move('O1', 0.5, [(4.4, 24.6), DL_BALL0], 'cut', tag='to the corner')
+p.move('X2', 0.62, [(4.75, 23.65)], 'run', tag='contain: in front, inside shoulder')
+c = p.inbound('O4', 'O1', 1.15, style='bounce', step_in=(0.9, 26.9))
+DL_BACK = (2.75, 26.15)                               # on the pass-back lane O1 -> O4, 2 m in front of the inbounder
+p.move('O3', 1.25, [(5.4, 18.3)], 'run', tag='up the line')
+p.move('O2', 1.4, [(0.1, 20.3)], 'cut', tag='flash middle')
+p.move('O5', 1.55, [(2.6, 12.4)], 'jog', tag='ball side')
+p.press(1.15, 'CORNER', 1, kinds={'X1': 'run'}, over={'X1': DL_BACK, 'X2': (4.75, 23.65), **tight_corner((5.4, 18.3), (0.1, 20.3))})
+p.act('O1', {'type': 'face', 'face': 'rim', 'from': r3(c + 0.1), 'to': r3(c + 0.55)})
+d0 = r3(c + 0.6)
+d = p.dribble('O1', d0, r3(d0 + 1.7), [(6.3, 23.9), DL_PICK], 'jog', mark='dribble')
+mv(p, 'X2', d0 + 0.1, [(5.45, 21.05)], 'shuffle', tag='stays in front, turns him to the line')
+mv(p, 'O4', c + 0.5, [(1.5, 25.7)], 'jog', tag='pass-back option')
+mv(p, 'X1', c + 0.55, [(3.05, 25.5)], 'adjust', tag='denies the pass back')
+mv(p, 'O3', d0 + 0.4, [(5.55, 17.6)], 'jog')
+mv(p, 'X4', d0 + 0.5, [deny_at((5.55, 17.6), DL_PICK, 0.95, 0.2)], 'shuffle', tag='denies up the line')
+mv(p, 'X3', d0 + 0.5, [deny_at((0.1, 20.3), DL_PICK, 1.1)], 'shuffle', tag='denies the middle')
+p.mark('dead', d)
+ts = r3(d - 0.15)                                   # D1 leaves as the ball is picked up: the snap
+mv(p, 'X1', ts, [(5.95, 22.95)], 'sprint', tag='SNAP the trap from behind')
+mv(p, 'X2', d + 0.05, [(6.05, 21.45)], 'adjust', tag='closes the gap, knee to knee')
+p.trap(r3(ts + 0.75), 'O1', 'X1', 'X2', until=r3(ts + 3.0), settle=0.55)
+p.act('O1', {'type': 'face', 'face': 'rim', 'from': r3(d + 0.05), 'to': r3(ts + 3.1)})
+p.mark('snap', ts)
+reg(p, end=r3(ts + 3.1))
+
+
 # =========================================================================== CHAPTER 6 SITUATIONS (from the first trap)
 def trapped(pid, title, hold=1.25):
     p = setup(pid, title)

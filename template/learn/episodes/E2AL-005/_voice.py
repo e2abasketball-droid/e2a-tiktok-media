@@ -59,6 +59,9 @@ if _S3.get('v5_src'):
         if _k == 'new':
             PAUSES[_i - 1] = 0.8      # previous content -> chapter card + intro
             PAUSES[_i] = 0.7          # intro -> chapter content
+        elif _k == 'add':
+            PAUSES[_i - 1] = 0.75     # V5 delayed trap: content -> option 2 (new picture), and between its two lines
+            PAUSES.setdefault(_i, 0.6)
 
 
 def load(p):

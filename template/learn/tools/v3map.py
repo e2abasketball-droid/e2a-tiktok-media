@@ -24,6 +24,9 @@ def _keys(script):
         return list(range(len(script['lines'])))
     keys, prev, n = [], -1, 0
     for kind, j in vm:
+        if kind == 'add':          # E2AL-005 V5: a named inserted line (key = its name), the 'k+n' numbering is untouched
+            keys.append(j)
+            continue
         if kind == 'new':
             n += 1
             keys.append(f'{prev}+{n}')
@@ -51,14 +54,14 @@ def remap_pauses(P, MID, script, new_pause=0.35):
     n3 = len(vm)
     P3 = {}
     for i, (kind, j) in enumerate(vm):
-        nxt_new = i + 1 < n3 and vm[i + 1][0] == 'new'
+        nxt_new = i + 1 < n3 and vm[i + 1][0] in ('new', 'add')
         if kind == 'new':
             # last line of an inserted block inherits the pause of the V2 line it follows
             if nxt_new:
                 P3[i] = new_pause
             else:
                 q = i
-                while vm[q][0] == 'new':
+                while vm[q][0] in ('new', 'add'):
                     q -= 1
                 if vm[q][1] in P:
                     P3[i] = P[vm[q][1]]
@@ -69,7 +72,7 @@ def remap_pauses(P, MID, script, new_pause=0.35):
                 P3[i] = P[j]
     MID3, dropped = {}, []
     texts = script['lines']
-    pos = {j: i for i, (kind, j) in enumerate(vm) if kind != 'new'}
+    pos = {j: i for i, (kind, j) in enumerate(vm) if kind not in ('new', 'add')}
     for (k, word), s in MID.items():
         i = pos.get(k)
         if i is None or norm(word) not in [norm(w) for w in texts[i][1].split()]:

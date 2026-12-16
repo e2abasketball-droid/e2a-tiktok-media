@@ -29,6 +29,7 @@ CHAPTERS = ['Understanding the press', 'Individual responsibilities', 'Forcing t
             'Trapping areas', 'Rotations', 'When the press is broken', 'Common mistakes', 'When to use it',
             'Game possessions and summary']
 C = CAMS
+DELAY_CAM = fc_cam((-0.8, 7.6, 16.4, 28.9), safe=(0.03, 0.03, 0.12, 0.25))   # V5 delayed trap: right half of the backcourt, caption-safe bottom
 PRICE_CAM = fc_cam((-7.6, 7.6, -0.3, 21.0), safe=(0.36, 0.03, 0.12, 0.09), fov=42)  # V4 09-price follow camera (frontcourt, left panel clear; wider lens, fog > 38 m)
 OFF, DEF = ['O1', 'O2', 'O3', 'O4', 'O5'], ['X1', 'X2', 'X3', 'X4', 'X5']
 
@@ -50,7 +51,8 @@ def build(words, voice, music=None):
     clip, item = ed.clip, ed.item
     std = lambda play, fr, to, **kw: markers(fr, to) + ed.passes(play, fr=fr, to=to, **kw)
     cut = {}
-    ch_at = lambda k: r3(Ee(k - 1) + 0.35)          # chapter card starts in the pause before line k
+    PREV = {16: 'd2'} if 'd2' in L else {}         # V5 delayed trap: chapter 5 follows the two named lines d1 / d2
+    ch_at = lambda k: r3(Ee(PREV.get(k, k - 1)) + 0.35)          # chapter card starts in the pause before line k
     # V5 (owner Errors 07-09): every chapter has a spoken intro ("Chapter N. Title.", inserted line '<k-1>+1'); the card
     # comes in during the pause before it, carries the spoken title and leaves 0.5 s after it (content starts under the fade)
     intro = lambda k: f'{k - 1}+1' if f'{k - 1}+1' in L else None
@@ -175,8 +177,8 @@ def build(words, voice, music=None):
         {'text': 'Short steps, low hips', 'at': r3(W(14, 'Short'))}, {'text': 'Knees together: no split', 'at': r3(W(14, 'knees'))},
         {'text': 'Hands up, mirror the ball', 'at': r3(W(14, 'Hands'))}, {'text': 'Use the sideline', 'at': r3(W(14, 'use'))},
         {'text': 'No reaching: legal contact only', 'at': r3(W(14, 'No')), 'tone': 'red'}])
-    a, b = b, ch_at(16)
-    cut['ch5'] = b
+    a, b = b, (r3(S('d1') - 0.15) if 'd1' in L else ch_at(16))
+    cut['ch5'] = ch_at(16)
     clip('04-three', a, b, 'trap1', [(a, 2.9), (b, 5.0)], [key(a, C['FULL']), key(b, C['FULL'])],
          std('trap1', a, b) + [ring('X4', W(15, 'D', 0), b, GOLD, 1.0, True), ring('X3', W(15, 'D', 1), b, GOLD, 1.0, True), ring('X5', W(15, 'D', 2), b, GOLD, 1.0, True),
                                # V5 (owner reference reel 16 Dec, "steal the panic pass"): the two escape passes out of the trap,
@@ -186,6 +188,32 @@ def build(words, voice, music=None):
          [pin('X4', 'UP THE LINE · LANE CLOSED', W(15, 'D', 0), b, 'gold'), pin('X3', 'MIDDLE · READS THE PASSER', W(15, 'D', 1), b, 'gold'), pin('X5', 'DEEP', W(15, 'D', 2), b, 'gold'),
           pin('X1', 'D1', W(15, 'D', 0), b, 'white', 22), pin('X2', 'D2', W(15, 'D', 0), b, 'white', 22)])
     item('caption', S(15), b, text='THE OTHER THREE NEVER STAND STILL')
+    if 'd1' in L:
+        # V5 (owner choice 16 Dec, from the reference reel): OPTION 2, THE DELAYED TRAP (play e2al5-delay)
+        a, b = b, cut['ch5']
+        m = M['delay']
+        wc, wb, wd = W('d1', 'catch.'), W('d1', 'back,'), W('d1', 'D', 1)
+        wdie, wsnap, wdead, wnext = W('d2', 'dies,'), W('d2', 'snaps'), W('d2', 'dead'), W('d2', 'D', 1)
+        clip('04-delay', a, b, 'delay',
+             [(a, 0.6), (wc - 0.3, m['inbound_c'] - 0.05), (wb, m['dribble']), (wd + 0.2, m['dribble'] + 0.15),
+              (Ee('d1') + 0.2, m['dead'] - 0.75), (wdie, m['dead'] - 0.2), (wsnap + 0.2, m['snap'] + 0.15),
+              (wdead, m['trap']), (b, m['trap'] + 1.6)],
+             [key(a, DELAY_CAM), key(b, push(DELAY_CAM, 0.96), 'linear')],
+             markers(a, b) + [
+                 ring('X1', W('d1', 'one') - 0.1, b, GOLD, 1.0, True),
+                 deny('X1', (-1.5, 25.7), wb - 0.2, wsnap - 0.1),
+                 ring('X2', wd - 0.1, b, GOLD, 1.0, True),
+                 route('X1', m['snap'], m['trap'], wsnap - 0.3, b, GOLD),
+                 trap_area('sideline_r', wdead - 0.1, b),
+                 ring('X3', wnext - 0.2, b, GOLD, 0.95), ring('X4', wnext - 0.2, b, GOLD, 0.95),
+                 {'type': 'passLane', 'src': 'O1', 'dst': 'O3', 'color': RED, 'from': wnext - 0.1, 'to': b},
+                 {'type': 'passLane', 'src': 'O1', 'dst': 'O2', 'color': RED, 'from': wnext + 0.1, 'to': b}],
+             [pin('X1', 'DENIES THE PASS BACK', wb - 0.2, wsnap - 0.35, 'gold'),
+              pin('X2', 'BALL IN FRONT · UP THE LINE', wd - 0.1, wdie - 0.1, 'gold'),
+              pin('O1', 'DEAD DRIBBLE', wdie - 0.05, wsnap - 0.35, 'white'),
+              pin('X1', 'SNAP THE TRAP', wsnap - 0.3, wnext - 0.2, 'gold'),
+              pin('X4', 'NEXT PASS: DENIED', wnext - 0.1, b, 'gold'), pin('X3', 'NEXT PASS: DENIED', wnext + 0.1, b, 'gold')])
+        item('caption', S('d1'), b, text='OPTION 2 · THE DELAYED TRAP', sub='deny the pass back · contain · snap on the dead dribble')
 
     # =========================================================================================== CH5 (lines 16-18)
     card(5, 16, CHAPTERS[4], 'Where the court gets small')
