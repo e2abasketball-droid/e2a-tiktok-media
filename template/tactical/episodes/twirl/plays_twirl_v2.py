@@ -229,14 +229,14 @@ def b_help(p, T, _):
     p.screen('O5', 'X4', p.marks['second_screen_feet_planted'], r3(e4 + 0.25), contact=None, kind='stagger', label='screen2')
     scr2 = p.screens[-1]
     # X4 RECOVERY: recognises O4 at the wing route, reverses, sprints into O5's body line, goes around the baseline side
-    t_recog = r3(t_est + 0.05)
+    t_recog = r3(t_est + 0.25)
     look(p, 'X4', r3(t_recog - 0.1), 'O4', 0.18)
     A.set(t_recog, 'X4', 'O4', 'RECOVERY', cover='help', note='sees O4 gone: reverses his momentum')
     q5 = p.m['O5'].at(t_recog)
     around = [(q5[0] - 0.35, q5[1] - 0.76), (q5[0] + 0.55, q5[1] - 0.66)]
     wing = WING
     close_to = (wing[0] - 0.2, wing[1] - 0.8)
-    rr = recover(p, 'X4', t_recog, 'O5', around, close_to, brake=0.04, plant=0.12, v_close=0.4)
+    rr = recover(p, 'X4', t_recog, 'O5', around, close_to, brake=0.12, plant=0.2, v_close=0.4)
     t_hit = r3(rr['go'] + 0.0)
     # contact = when X4 reaches the first navigation point (his line meets the screener's body)
     for k in p.m['X4'].keys if hasattr(p.m['X4'], 'keys') else []:

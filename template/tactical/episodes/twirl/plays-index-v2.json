@@ -24,10 +24,10 @@
    "o4_plant_and_turn": 2.32,
    "second_screen_used": 2.82,
    "screen2": 0.62,
-   "x4_recognises_o4": 2.946,
-   "x4_plant_reverse": 2.986,
-   "second_screen_contact": 4.246,
-   "x4_closeout": 4.628,
+   "x4_recognises_o4": 3.146,
+   "x4_plant_reverse": 3.266,
+   "second_screen_contact": 4.606,
+   "x4_closeout": 4.988,
    "pass": 3.424,
    "pass_c": 4.144,
    "pass_release": 3.424,
@@ -213,23 +213,23 @@
    },
    {
     "type": "X4_RECOGNISES_O4",
-    "t": 2.946,
+    "t": 3.146,
     "player": "X4"
    },
    {
     "type": "X4_PLANT_REVERSE",
-    "t": 2.986,
+    "t": 3.266,
     "player": "X4"
    },
    {
     "type": "SECOND_SCREEN_CONTACT",
-    "t": 4.246,
+    "t": 4.606,
     "player": "X4",
     "screener": "O5"
    },
    {
     "type": "X4_CLOSEOUT",
-    "t": 4.628,
+    "t": 4.988,
     "player": "X4"
    },
    {
@@ -275,7 +275,7 @@
     "target": "X4",
     "t_set": 0.62,
     "t_off": 4.294,
-    "contact": 4.246,
+    "contact": 4.606,
     "kind": "stagger",
     "legal": true,
     "hit": true
