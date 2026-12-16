@@ -3,12 +3,12 @@
  "reference_db": -19.73,
  "voice_in": {
   "I": -25.1,
-  "LRA": 4.5,
+  "LRA": 4.6,
   "TP": -5.4
  },
  "voice_out": {
   "I": -16.3,
-  "LRA": 3.9,
+  "LRA": 4.0,
   "TP": -2.0
  },
  "lines": [
@@ -112,9 +112,9 @@
    "text": "Here, every attacker stands right in front of a defender, and both bigs crowd the paint. One defender covers one player, without moving.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.23,
+   "level_in_db": -19.29,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.42
+   "level_out_rel_db": 0.36
   },
   {
    "text": "Now, one guard splits the top, two wings sit in the gaps, one player at the high post, and one in the short corner. Each attacker stands between two defenders' areas, so the zone has to decide who takes him, and the passer has more than one option.",
@@ -232,7 +232,7 @@
    "text": "A quick reversal makes the whole zone travel. When it is late, a skip pass reaches the weak side first.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.95,
+   "level_in_db": -18.96,
    "gain_db": 0.0,
    "level_out_rel_db": 0.69
   },

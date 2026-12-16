@@ -1,0 +1,7 @@
+END    106.932  (1:46.932)  {'burst_from': np.float64(106.842), 'burst_ms': 90, 'kind': 'REMNANT', 'words': ['moving.']}
+START  124.082  (2:04.082)  {'first10ms_db': np.float64(-36.1), 'kind': 'clipped-onset?', 'words': ['And', 'when', 'the']}
+START  141.342  (2:21.342)  {'first10ms_db': np.float64(-29.1), 'kind': 'clipped-onset?', 'words': ['basket.', 'Read']}
+START  148.583  (2:28.583)  {'first10ms_db': np.float64(-32.9), 'kind': 'clipped-onset?', 'words': ['Read', 'two.']}
+END    195.754  (3:15.754)  {'burst_from': np.float64(195.619), 'burst_ms': 135, 'kind': 'REMNANT', 'words': ['first.']}
+START  207.509  (3:27.509)  {'first10ms_db': np.float64(-24.7), 'kind': 'clipped-onset?', 'words': ['three.', 'And', 'a']}
+remnants: 2

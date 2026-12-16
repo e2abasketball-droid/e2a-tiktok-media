@@ -1,0 +1,50 @@
+[
+ {
+  "kind": "remnant_removed",
+  "t0": 106.842,
+  "t1": 106.932,
+  "ms": 90
+ },
+ {
+  "kind": "onset_restored",
+  "t": 124.082,
+  "take_cut": 106.741,
+  "take_match": 106.741,
+  "match_err_db": -120.8,
+  "restored_ms": 25,
+  "new_start": 124.057
+ },
+ {
+  "kind": "onset_restored",
+  "t": 141.342,
+  "take_cut": 120.05,
+  "take_match": 120.0503,
+  "match_err_db": -122.8,
+  "restored_ms": 45,
+  "new_start": 141.297
+ },
+ {
+  "kind": "onset_restored",
+  "t": 148.583,
+  "take_cut": 124.579,
+  "take_match": 124.579,
+  "match_err_db": -120.1,
+  "restored_ms": 15,
+  "new_start": 148.568
+ },
+ {
+  "kind": "remnant_removed",
+  "t0": 195.619,
+  "t1": 195.754,
+  "ms": 135
+ },
+ {
+  "kind": "onset_restored",
+  "t": 207.509,
+  "take_cut": 173.944,
+  "take_match": 173.9444,
+  "match_err_db": -120.9,
+  "restored_ms": 95,
+  "new_start": 207.414
+ }
+]
