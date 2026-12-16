@@ -1,0 +1,85 @@
+{
+ "xout2-fail": {
+  "title": "X-out V2: correct help, late weak side, open corner three",
+  "duration": 6.384,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.66,
+   "BASELINE_DRIVE_COMMITMENT": 0.86,
+   "LOW_MAN_HELP_START": 0.92,
+   "LOW_MAN_HELP_ESTABLISHED": 2.285,
+   "kick": 2.689,
+   "kick_c": 3.614,
+   "SKIP_PASS_RELEASE": 2.689,
+   "CORNER_CATCH": 3.614,
+   "shot": 4.114,
+   "shot_in": 5.184,
+   "end": 6.384
+  },
+  "calls": [
+   {
+    "t": 1.02,
+    "player": "X4",
+    "text": "BALL!"
+   }
+  ]
+ },
+ "xout2": {
+  "title": "X-out V2: sink early, both rotations on the pass",
+  "duration": 6.283,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.66,
+   "BASELINE_DRIVE_COMMITMENT": 0.86,
+   "LOW_MAN_HELP_START": 0.92,
+   "LOW_MAN_HELP_ESTABLISHED": 2.285,
+   "WEAK_WING_SINK_START": 1.1,
+   "WEAK_WING_SINK_ESTABLISHED": 2.112,
+   "kick": 2.689,
+   "kick_c": 3.614,
+   "SKIP_PASS_RELEASE": 2.689,
+   "CORNER_CATCH": 3.614,
+   "CORNER_ROTATION_START": 2.749,
+   "CORNER_CLOSEOUT": 4.574,
+   "WING_ROTATION_START": 2.809,
+   "swing": 4.334,
+   "swing_c": 5.083,
+   "WING_RECOVERY_COMPLETE": 5.134,
+   "covered": 5.083,
+   "end": 6.283
+  },
+  "calls": [
+   {
+    "t": 1.02,
+    "player": "X4",
+    "text": "BALL!"
+   },
+   {
+    "t": 2.439,
+    "player": "X3",
+    "text": "X-OUT!"
+   }
+  ]
+ },
+ "xout2-read": {
+  "title": "X-out V2 quiz: the driver picks up, the low man steps up",
+  "duration": 3.589,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.66,
+   "BASELINE_DRIVE_COMMITMENT": 0.86,
+   "LOW_MAN_HELP_START": 0.92,
+   "LOW_MAN_HELP_ESTABLISHED": 2.285,
+   "WEAK_WING_SINK_START": 1.1,
+   "WEAK_WING_SINK_ESTABLISHED": 2.112,
+   "end": 3.589
+  },
+  "calls": [
+   {
+    "t": 1.02,
+    "player": "X4",
+    "text": "BALL!"
+   }
+  ]
+ }
+}
