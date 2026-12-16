@@ -360,7 +360,14 @@ const compilePlayer = (play: Play, id: string): Compiled33 => {
     const t0 = h.from, t1 = h.to;
     const start = t0 < 0.05 ? 0.12 : t0 + 0.15;
     const endF = t1 - 0.22;
-    const rate = (t: number) => 1.75 + 0.6 * Math.min(1, speed(t) / 5);
+    // 2026-12-16 E2A NATURAL DRIBBLING V2 (Twirl V2, opt-in play.v33dribbleVar): a live dribble is not a metronome. The
+    // cadence breathes (+-12 % slow wave, +-5 % fast wave, phase seeded by the player id) so a waiting ball handler does not
+    // repeat identical bounces; bounce timing (and so the rebound height the motion layer derives from each interval)
+    // varies naturally. Off = the engine's unchanged cadence.
+    const DVAR = !!(play as Play & {v33dribbleVar?: boolean}).v33dribbleVar;
+    const seed = [...id].reduce((s0, ch) => s0 + ch.charCodeAt(0), 0) * 0.37;
+    const vary = (t: number) => DVAR ? 1 + 0.12 * Math.sin(2 * Math.PI * t / 1.9 + seed) + 0.05 * Math.sin(2 * Math.PI * t / 0.83 + 2.1 * seed) : 1;
+    const rate = (t: number) => (1.75 + 0.6 * Math.min(1, speed(t) / 5)) * vary(t);
     let ph = 0;
     for (let t = start; t < endF; t += 0.01) ph += rate(t) * 0.01;
     const n = Math.max(1, Math.round(ph));
@@ -426,6 +433,13 @@ const compilePlayer = (play: Play, id: string): Compiled33 => {
     summary.push(`${extra.length} explicit primitives (v33extra)`);
   }
   script.sort((a, b) => tOf(a) - tOf(b));
+  // 2026-12-16 E2A BODY ORIENTATION CONTROLLER (Twirl V2): timed gaze actions {type:'look', at: player|'rim'|'ball', from, b}
+  // become 'look' segments of the clip (head and eyes lead, hips and feet keep the movement direction). Plays without
+  // look actions are unchanged.
+  for (const a of acts.filter((x) => x.type === 'look')) {
+    const la = a as Act & {at?: string; b?: number};
+    if (la.at) script.push({k: 'look', t: r3(a.from), at: la.at, b: la.b ?? 0.2});
+  }
   return {script, profile, role, unsupported, summary};
 };
 const tOf = (s: Seg) => (s.k === 'rebound' ? s.catch - 0.6 : 't0' in s ? s.t0 : 't' in s ? s.t : 'release' in s ? s.release : 'land' in s ? s.land : 'push' in s ? s.push : 0);

@@ -1,0 +1,526 @@
+{
+ "twirl2-help": {
+  "title": "E2A The Twirl Action | HELP",
+  "duration": 6.864,
+  "marks": {
+   "start": 0.0,
+   "first_screen_feet_planted": 0.87,
+   "second_screen_feet_planted": 0.62,
+   "cutter_setup": 0.15,
+   "cutter_acceleration": 0.47,
+   "screen1": 0.87,
+   "screen1_hit": 1.72,
+   "first_screen_contact": 1.72,
+   "curl_commit": 1.99,
+   "twirl_curl_commitment_frame": 1.99,
+   "twirl_curl_decision_frame": 1.99,
+   "decision": 1.99,
+   "defensive_decision": 1.99,
+   "x4_help_commit": 1.99,
+   "x4_help_start": 2.14,
+   "x4_help_established": 2.896,
+   "first_screen_release": 2.22,
+   "o4_head_turn": 2.08,
+   "o4_plant_and_turn": 2.32,
+   "second_screen_used": 2.82,
+   "screen2": 0.62,
+   "x4_recognises_o4": 2.946,
+   "x4_plant_reverse": 2.986,
+   "second_screen_contact": 4.246,
+   "x4_closeout": 4.628,
+   "pass": 3.424,
+   "pass_c": 4.144,
+   "pass_release": 3.424,
+   "pass_catch": 4.144,
+   "o4_hands_ready": 3.764,
+   "shot": 4.594,
+   "shot_in": 5.664,
+   "shot_release": 4.594,
+   "shot_finish": 5.664,
+   "end": 6.864
+  },
+  "decision": {
+   "engine": "E2A Tactical Branching System (decisionkit) + Defensive Assignment Controller (defassign.py)",
+   "group": "twirl2",
+   "fork": 1.99,
+   "forkEvent": "TWIRL_CURL_COMMITMENT_FRAME",
+   "stem": "Diagonal stagger: O4 low (first), O5 high (second). O2 curls round O4 (athletic aflow) -> FORK at TWIRL_CURL_COMMITMENT_FRAME (data-detected): X4 commits to the cutter (help) or stays attached to O4",
+   "events": {
+    "defence_t": 1.99,
+    "reaction_t": 2.14,
+    "advantage_t": 2.896,
+    "opportunity_t": 3.424
+   },
+   "lanes": [
+    {
+     "src": "O1",
+     "dst": "O4",
+     "t": 3.424,
+     "clear": 0.9,
+     "ignore": [
+      "X1"
+     ]
+    }
+   ],
+   "corridors": [],
+   "frozenOk": [],
+   "advantage": "X4 is in the lane and his recovery runs into the second screen",
+   "opportunity": "catch-and-shoot three on the right wing (late contest)",
+   "branches": [
+    "help",
+    "stay"
+   ],
+   "decisionMaker": "X4"
+  },
+  "branch": {
+   "group": "twirl2",
+   "read": "help",
+   "index": 0,
+   "label": "HELP",
+   "result": "three_point_shot",
+   "fork": 1.99,
+   "offenceSharedUntil": 1.99,
+   "defence": "X4 helps inside on the curl",
+   "answer": "O4 releases, twirls off the second screen (O5) and catches for a three"
+  },
+  "events": [
+   {
+    "type": "FIRST_SCREEN_FEET_PLANTED",
+    "t": 0.87,
+    "player": "O4",
+    "pos": [
+     2.55,
+     3.45
+    ]
+   },
+   {
+    "type": "SECOND_SCREEN_FEET_PLANTED",
+    "t": 0.62,
+    "player": "O5",
+    "pos": [
+     4.05,
+     6.0
+    ]
+   },
+   {
+    "type": "CUTTER_SETUP",
+    "t": 0.15,
+    "player": "O2"
+   },
+   {
+    "type": "CUTTER_ACCELERATION",
+    "t": 0.47,
+    "player": "O2"
+   },
+   {
+    "type": "FIRST_SCREEN_CONTACT",
+    "t": 1.72,
+    "player": "X2",
+    "screener": "O4"
+   },
+   {
+    "type": "CURL_COMMIT",
+    "t": 1.99,
+    "player": "O2",
+    "o2_o4_closest_m": 0.867,
+    "closest_t": 1.39,
+    "o2_speed": 2.892,
+    "o2_pos": [
+     2.046,
+     4.862
+    ]
+   },
+   {
+    "type": "TWIRL_CURL_COMMITMENT_FRAME",
+    "t": 1.99,
+    "player": "O2",
+    "o2_o4_closest_m": 0.867,
+    "closest_t": 1.39,
+    "o2_speed": 2.892,
+    "o2_pos": [
+     2.046,
+     4.862
+    ]
+   },
+   {
+    "type": "TWIRL_CURL_DECISION_FRAME",
+    "t": 1.99,
+    "player": "O2",
+    "o2_o4_closest_m": 0.867,
+    "closest_t": 1.39,
+    "o2_speed": 2.892,
+    "o2_pos": [
+     2.046,
+     4.862
+    ]
+   },
+   {
+    "type": "DEFENSIVE_DECISION",
+    "t": 1.99,
+    "player": "X4",
+    "question": "help on the curl or stay home with the first screener"
+   },
+   {
+    "type": "X4_HELP_COMMIT",
+    "t": 1.99,
+    "player": "X4",
+    "variant": "B"
+   },
+   {
+    "type": "X4_HELP_START",
+    "t": 2.14,
+    "player": "X4",
+    "helper_start": [
+     1.6,
+     3.57
+    ],
+    "cutter_projected": [
+     1.3,
+     4.5
+    ],
+    "look_s": 0.55,
+    "target": [
+     0.448,
+     3.233
+    ],
+    "displacement_m": 1.2
+   },
+   {
+    "type": "X4_HELP_ESTABLISHED",
+    "t": 2.896,
+    "player": "X4"
+   },
+   {
+    "type": "FIRST_SCREEN_RELEASE",
+    "t": 2.22,
+    "player": "O4"
+   },
+   {
+    "type": "O4_HEAD_TURN",
+    "t": 2.08,
+    "player": "O4"
+   },
+   {
+    "type": "O4_PLANT_AND_TURN",
+    "t": 2.32,
+    "player": "O4"
+   },
+   {
+    "type": "SECOND_SCREEN_USED",
+    "t": 2.82,
+    "player": "O4",
+    "screener": "O5"
+   },
+   {
+    "type": "X4_RECOGNISES_O4",
+    "t": 2.946,
+    "player": "X4"
+   },
+   {
+    "type": "X4_PLANT_REVERSE",
+    "t": 2.986,
+    "player": "X4"
+   },
+   {
+    "type": "SECOND_SCREEN_CONTACT",
+    "t": 4.246,
+    "player": "X4",
+    "screener": "O5"
+   },
+   {
+    "type": "X4_CLOSEOUT",
+    "t": 4.628,
+    "player": "X4"
+   },
+   {
+    "type": "PASS_RELEASE",
+    "t": 3.424,
+    "player": "O1",
+    "to": "O4"
+   },
+   {
+    "type": "PASS_CATCH",
+    "t": 4.144,
+    "player": "O4"
+   },
+   {
+    "type": "O4_HANDS_READY",
+    "t": 3.764,
+    "player": "O4"
+   },
+   {
+    "type": "SHOT_RELEASE",
+    "t": 4.594,
+    "player": "O4"
+   },
+   {
+    "type": "SHOT_FINISH",
+    "t": 5.664,
+    "player": "O4"
+   }
+  ],
+  "screens": [
+   {
+    "screener": "O4",
+    "target": "X2",
+    "t_set": 0.87,
+    "t_off": 2.31,
+    "contact": 1.72,
+    "kind": "stagger",
+    "legal": true,
+    "hit": true
+   },
+   {
+    "screener": "O5",
+    "target": "X4",
+    "t_set": 0.62,
+    "t_off": 4.294,
+    "contact": 4.246,
+    "kind": "stagger",
+    "legal": true,
+    "hit": true
+   }
+  ]
+ },
+ "twirl2-stay": {
+  "title": "E2A The Twirl Action | STAY HOME",
+  "duration": 5.148,
+  "marks": {
+   "start": 0.0,
+   "first_screen_feet_planted": 0.87,
+   "second_screen_feet_planted": 0.62,
+   "cutter_setup": 0.15,
+   "cutter_acceleration": 0.47,
+   "screen1": 0.87,
+   "screen1_hit": 1.72,
+   "first_screen_contact": 1.72,
+   "curl_commit": 1.99,
+   "twirl_curl_commitment_frame": 1.99,
+   "twirl_curl_decision_frame": 1.99,
+   "decision": 1.99,
+   "defensive_decision": 1.99,
+   "x4_stay_commit": 1.99,
+   "o1_reads_stay": 2.23,
+   "pass": 2.35,
+   "pass_c": 2.95,
+   "pass_release": 2.35,
+   "pass_catch": 2.95,
+   "layup": 3.548,
+   "layup_in": 3.948,
+   "gather": 2.95,
+   "layup_release": 3.548,
+   "shot_finish": 3.948,
+   "first_screen_release": 2.31,
+   "o4_head_turn": 2.17,
+   "o4_plant_and_turn": 2.41,
+   "second_screen_used": 2.91,
+   "screen2": 0.62,
+   "screen2_hit": 3.41,
+   "second_screen_contact": 3.41,
+   "end": 5.148
+  },
+  "decision": {
+   "engine": "E2A Tactical Branching System (decisionkit) + Defensive Assignment Controller (defassign.py)",
+   "group": "twirl2",
+   "fork": 1.99,
+   "forkEvent": "TWIRL_CURL_COMMITMENT_FRAME",
+   "stem": "Diagonal stagger: O4 low (first), O5 high (second). O2 curls round O4 (athletic aflow) -> FORK at TWIRL_CURL_COMMITMENT_FRAME (data-detected): X4 commits to the cutter (help) or stays attached to O4",
+   "events": {
+    "defence_t": 1.99,
+    "reaction_t": 2.09,
+    "advantage_t": 2.14,
+    "opportunity_t": 2.35
+   },
+   "lanes": [
+    {
+     "src": "O1",
+     "dst": "O2",
+     "t": 2.35,
+     "clear": 0.9,
+     "ignore": [
+      "X1"
+     ]
+    }
+   ],
+   "corridors": [],
+   "frozenOk": [],
+   "advantage": "nobody walls the curl: X2 one step behind after the first screen",
+   "opportunity": "layup, contested late by the weak-side low man",
+   "branches": [
+    "help",
+    "stay"
+   ],
+   "decisionMaker": "X4"
+  },
+  "branch": {
+   "group": "twirl2",
+   "read": "stay",
+   "index": 1,
+   "label": "STAY HOME",
+   "result": "drive_finish",
+   "fork": 1.99,
+   "offenceSharedUntil": 1.99,
+   "defence": "X4 stays attached to O4",
+   "answer": "O1 hits the curl on the move, O2 attacks the rim"
+  },
+  "events": [
+   {
+    "type": "FIRST_SCREEN_FEET_PLANTED",
+    "t": 0.87,
+    "player": "O4",
+    "pos": [
+     2.55,
+     3.45
+    ]
+   },
+   {
+    "type": "SECOND_SCREEN_FEET_PLANTED",
+    "t": 0.62,
+    "player": "O5",
+    "pos": [
+     4.05,
+     6.0
+    ]
+   },
+   {
+    "type": "CUTTER_SETUP",
+    "t": 0.15,
+    "player": "O2"
+   },
+   {
+    "type": "CUTTER_ACCELERATION",
+    "t": 0.47,
+    "player": "O2"
+   },
+   {
+    "type": "FIRST_SCREEN_CONTACT",
+    "t": 1.72,
+    "player": "X2",
+    "screener": "O4"
+   },
+   {
+    "type": "CURL_COMMIT",
+    "t": 1.99,
+    "player": "O2",
+    "o2_o4_closest_m": 0.867,
+    "closest_t": 1.39,
+    "o2_speed": 2.892,
+    "o2_pos": [
+     2.046,
+     4.862
+    ]
+   },
+   {
+    "type": "TWIRL_CURL_COMMITMENT_FRAME",
+    "t": 1.99,
+    "player": "O2",
+    "o2_o4_closest_m": 0.867,
+    "closest_t": 1.39,
+    "o2_speed": 2.892,
+    "o2_pos": [
+     2.046,
+     4.862
+    ]
+   },
+   {
+    "type": "TWIRL_CURL_DECISION_FRAME",
+    "t": 1.99,
+    "player": "O2",
+    "o2_o4_closest_m": 0.867,
+    "closest_t": 1.39,
+    "o2_speed": 2.892,
+    "o2_pos": [
+     2.046,
+     4.862
+    ]
+   },
+   {
+    "type": "DEFENSIVE_DECISION",
+    "t": 1.99,
+    "player": "X4",
+    "question": "help on the curl or stay home with the first screener"
+   },
+   {
+    "type": "X4_STAY_COMMIT",
+    "t": 1.99,
+    "player": "X4"
+   },
+   {
+    "type": "O1_READS_STAY",
+    "t": 2.23,
+    "player": "O1"
+   },
+   {
+    "type": "PASS_RELEASE",
+    "t": 2.35,
+    "player": "O1",
+    "to": "O2"
+   },
+   {
+    "type": "PASS_CATCH",
+    "t": 2.95,
+    "player": "O2"
+   },
+   {
+    "type": "LAYUP_RELEASE",
+    "t": 3.548,
+    "player": "O2"
+   },
+   {
+    "type": "SHOT_FINISH",
+    "t": 3.948,
+    "player": "O2"
+   },
+   {
+    "type": "FIRST_SCREEN_RELEASE",
+    "t": 2.31,
+    "player": "O4"
+   },
+   {
+    "type": "O4_HEAD_TURN",
+    "t": 2.17,
+    "player": "O4"
+   },
+   {
+    "type": "O4_PLANT_AND_TURN",
+    "t": 2.41,
+    "player": "O4"
+   },
+   {
+    "type": "SECOND_SCREEN_USED",
+    "t": 2.91,
+    "player": "O4",
+    "screener": "O5"
+   },
+   {
+    "type": "SECOND_SCREEN_CONTACT",
+    "t": 3.41,
+    "player": "X4",
+    "screener": "O5",
+    "note": "brushed, stays attached"
+   }
+  ],
+  "screens": [
+   {
+    "screener": "O4",
+    "target": "X2",
+    "t_set": 0.87,
+    "t_off": 2.31,
+    "contact": 1.72,
+    "kind": "stagger",
+    "legal": true,
+    "hit": true
+   },
+   {
+    "screener": "O5",
+    "target": "X4",
+    "t_set": 0.62,
+    "t_off": 4.234,
+    "contact": 3.41,
+    "kind": "stagger",
+    "legal": true,
+    "hit": true
+   }
+  ]
+ }
+}

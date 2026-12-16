@@ -23,7 +23,10 @@ import math
 from playkit import OFF, DEF, RIM, r3
 
 STATES = ('ON_BALL', 'OFF_BALL', 'SCREEN_NAVIGATION', 'SWITCH_COMMIT', 'SWITCH_RECOVERY', 'STAY_ATTACHED', 'HELP', 'RECOVER',
-          'CONTEST', 'REBOUND')
+          'CONTEST', 'REBOUND',
+          # 2026-12-16 Twirl V2 defensive state machine (additive): DENY, TRACK_CUTTER, HELP_PREPARATION, COMMITTED_HELP
+          # (= a HELP with a partner attacker), RECOVERY (= RECOVER after a committed help), CLOSEOUT, BOX_OUT
+          'DENY', 'TRACK_CUTTER', 'HELP_PREPARATION', 'COMMITTED_HELP', 'RECOVERY', 'CLOSEOUT', 'BOX_OUT')
 
 
 class Assign:

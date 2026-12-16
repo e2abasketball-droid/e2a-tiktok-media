@@ -11,7 +11,9 @@ from tactical_framing import fit_orbit, master_keys, body_pts  # noqa: E402
 
 # THE TWIRL ACTION: A = twirl-help (X4 helps inside -> O4 twirls off O5, three), B = twirl-stay (X4 stays -> curl to the rim)
 
-_NAMES = (('A', 'twirl-help'), ('B', 'twirl-stay'))
+# TWIRL_SET=v2 (Twirl V2 brief 16 Dec 2026): the rebuilt plays twirl2-help / twirl2-stay (plays_twirl_v2.py). V1 plays untouched.
+_SET = os.environ.get('TWIRL_SET', 'v1')
+_NAMES = (('A', 'twirl2-help'), ('B', 'twirl2-stay')) if _SET == 'v2' else (('A', 'twirl-help'), ('B', 'twirl-stay'))
 PL = {k: json.load(open(os.path.join(T, 'tactical', 'plays', f'{n}.json'))) for k, n in _NAMES}
 M = {k: v['marks'] for k, v in PL.items()}
 FORK = PL['A']['branch']['fork']

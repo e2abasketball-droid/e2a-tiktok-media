@@ -21,7 +21,7 @@ The body heading itself (hips / chest) is checked by scripts/qc-movement-intel33
 """
 import argparse, json, math, sys
 
-ST_FREE = ('HELP', 'CONTEST', 'REBOUND')
+ST_FREE = ('HELP', 'CONTEST', 'REBOUND', 'COMMITTED_HELP', 'CLOSEOUT', 'BOX_OUT')
 
 
 def track_at(tr, t):
@@ -109,7 +109,7 @@ def check(d, maker=None):
     if maker and fork is not None:
         e = asg(A[maker], fork + 0.01)
         tgt = e['guards']
-        if e['state'] == 'HELP' and e.get('partner'):
+        if e['state'] in ('HELP', 'COMMITTED_HELP') and e.get('partner'):
             tgt = e['partner']      # (Twirl 2026-12-15) a HELP decision commits toward the attacker he helps on, keeps responsibility for his man
         cand = [o for o in ('O1', 'O5') if o != tgt] if tgt in ('O1', 'O5') else []
         t_ok = None
@@ -162,7 +162,7 @@ def check(d, maker=None):
                 if run_w > 0.25:
                     ww.append((x, round(t, 2), e['guards'], other))
                     run_w = -99
-            if e['state'] in ('OFF_BALL', 'ON_BALL', 'STAY_ATTACHED') and dn > 4.0 and (dprev is None or dn >= dprev - 0.01):
+            if e['state'] in ('OFF_BALL', 'ON_BALL', 'STAY_ATTACHED', 'TRACK_CUTTER') and dn > 4.0 and (dprev is None or dn >= dprev - 0.01):
                 run_f += 0.05
                 if run_f > 0.6:
                     far.append((x, round(t, 2), e['guards'], round(dn, 2)))
