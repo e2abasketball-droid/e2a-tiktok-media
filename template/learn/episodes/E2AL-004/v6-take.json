@@ -1,0 +1,25 @@
+{
+ "take_cut_after_middle": 358.6325,
+ "take_silence_after_middle": [
+  358.384,
+  358.923
+ ],
+ "take_cut_after_adapt": 365.1777,
+ "take_silence_after_adapt": [
+  365.001,
+  365.266
+ ],
+ "patch_cut": 3.1301,
+ "patch_silence": [
+  2.88215,
+  3.48855
+ ],
+ "patch_onsets": [
+  0.08,
+  3.485
+ ],
+ "dropped_take_tail_s": 1.221,
+ "v3_take_s": 366.398,
+ "v6_take_s": 371.818,
+ "words": 973
+}

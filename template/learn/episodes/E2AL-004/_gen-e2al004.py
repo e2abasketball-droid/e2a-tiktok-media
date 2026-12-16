@@ -435,7 +435,9 @@ def build(words, voice, music=None):
     clip('04-bad', t0, t1, 'switch-bad', [(t0, 1.4), (W(21, 'late') + 0.1, 2.55), (W(21, 'drives') + 0.1, 3.9), (t1, DUR['switch-bad'])],
          [key(t0, CAM_CLOSE), key(W(21, 'drives') - 0.3, CAM_CLOSE), key(t1, CAM_MAIN)],
          std('switch-bad', t0, t1) + [cov('X1', 'X5', W(21, 'separation') - 0.2, W(21, 'gap') + 0.8, RED), route('O1', 2.2, 4.0, W(21, 'drives') - 0.4, t1, GOLD),
-                                      space(0.95, 7.6, W(21, 'separation'), W(21, 'gap') + 1.0, 0.8, color=RED)],
+                                      # V6 (owner 16 Dec, Error 03): the gap disc sits on the REAL opening between X1 and X5
+                                      # (midpoint of the new, wider separation; was (0.95, 7.6)) and lands with the link
+                                      space(0.85, 7.95, W(21, 'separation') - 0.2, W(21, 'gap') + 1.0, 0.85, color=RED)],
          [pin('X5', 'LATE CALL', W(21, 'late') - 0.1, W(21, 'separation') - 0.1, 'red'), pin('X1', 'GAP', W(21, 'separation'), W(21, 'gap') + 0.5, 'red')])
     item('badge', S(21), t1, text='MISTAKE', tone='red')
     item('caption', S(21), t1, text='A POOR SWITCH', tone='red', sub='late call · separation · drive through the gap')
@@ -608,13 +610,16 @@ def build(words, voice, music=None):
           (49, 'The', 'hedge-notag', 2.3, 'NOBODY TAGS THE ROLLER', 'hedge-good', 2.2, 'THE LOW MAN TAGS', ['X3'], CAM_MAIN),
           (50, 'Rotate', 'blitz-short', 3.2, 'LATE WEAK-SIDE ROTATION', 'blitz-good', 2.4, 'ROTATE WITH THE BALL', ['X4'], CAM_MAIN),
           (51, 'One', 'mixed', 1.8, 'TWO DEFENDERS, TWO COVERAGES', 'switch-good', 1.0, 'ONE CALL, FIVE PLAYERS', ['X1', 'X5'], CAM_CLOSE)]
+    # V6 (owner 16 Dec, Errors 03/04): the gap between the two defenders is marked where it really opens, while it is open
+    GAPS = {'switch-bad': [{**space(0.85, 7.95, None, None, 0.85, color=RED), 'pfrom': 2.7, 'pto': 3.75}],
+            'blitz-split': [{**space(1.2, 9.65, None, None, 0.75, color=RED), 'pfrom': 2.8, 'pto': 3.75}]}
     for i, (k, cw, bad, pb, txt, good, pg, fix, rg, cm) in enumerate(MI):
         a = cut['ch9'] if i == 0 else r3(S(k) - 0.2)
         b = r3(S(k + 1) - 0.2) if k < 51 else r3(S(52) - 0.6)
         gc = r3(W(k, cw, 1 if (k == 49) else 0) - 0.2)
         cm2 = CAM_ICE if good == 'ice-good' else cm
         clip(f'09-m{i + 1}-bad', a, gc, bad, [(a, pb), (max(a + 0.1, S(k) - 0.1), pb + 0.001), (gc, DUR[bad])], [key(a, cm), key(gc, cm)],
-             std(bad, a, gc) + passes(bad, 0, 99, a, gc, GOLD) + [ring(p, S(k), gc, RED, 1.0) for p in rg], maxv=1.0)
+             std(bad, a, gc) + passes(bad, 0, 99, a, gc, GOLD) + [ring(p, S(k), gc, RED, 1.0) for p in rg] + GAPS.get(bad, []), maxv=1.0)
         clip(f'09-m{i + 1}-good', gc, b, good, [(gc, pg), (b, DUR[good])], [key(gc, cm2), key(b, cm2)],
              std(good, gc, b) + passes(good, 0, 99, gc, b) + [ring(p, gc + 0.1, b, GOLD, 1.0) for p in rg])
         # 9 Dec owner review (E2AL-002/003 rule): a 2-3 word verdict stamp opens every wrong and every right clip
@@ -629,14 +634,19 @@ def build(words, voice, music=None):
     t0 = r3(S(52) - 0.6)
     cut['ch10'] = t0
     item('chapter', t0, Ee(52) + 0.6, n=10, total=10, title='FINAL SUMMARY')
-    cut['c10b'] = r3(S(54) - 0.3)
+    # V6 (owner 16 Dec, Error 09): the principles card now has a spoken intro ("Five principles make every coverage
+    # work.", inserted V3 line '53+1'): the principles shot and THE PRINCIPLES heading start with it
+    cut['c10b'] = r3(S('53+1') - 0.3) if '53+1' in L else r3(S(54) - 0.3)
     t1 = cut['c10b']
     clip('10-summary', t0, t1, 'drop-good', [(t0, 0.0), (t1, 6.0)], [key(t0, CAM_SUM), key(t1, push(CAM_SUM, 0.97), 'linear')], std('drop-good', t0, t1), maxv=0.55)
     item('summary', Ee(52) + 0.3, t1 + 0.3, heading='THE COVERAGES', items=[
         {'text': 'DROP · PROTECTS THE RIM', 'at': r3(W(53, 'Drop') - 0.1)}, {'text': 'AT THE LEVEL · HEDGE · DISRUPT AND RECOVER', 'at': r3(W(53, 'At') - 0.1)},
         {'text': 'SWITCH · KEEPS THE PRESSURE', 'at': r3(W(53, 'Switch') - 0.1)}, {'text': 'BLITZ · FORCES THE BALL OUT', 'at': r3(W(53, 'Blitz') - 0.1)},
         {'text': 'ICE · KEEPS IT OUT OF THE MIDDLE', 'at': r3(W(53, 'Ice') - 0.1)}])
-    cut['outro'] = r3(W(54, 'More') - 0.4)
+    # V6 (owner 16 Dec, Error 10): the close says "E two A Learn. More than a game.": the logo end card lands on "E2A"
+    # (E2A LEARN fades in at age 0.6 s) and MORE THAN A GAME waits for "More" (opt-in line2At)
+    V6_CLOSE = any(norm(w['text']) == 'learn' for w in L[54])
+    cut['outro'] = r3(W(54, 'E') - 0.75) if V6_CLOSE else r3(W(54, 'More') - 0.4)
     t0 = cut['c10b']
     t1 = cut['outro']
     clip('10-principles', t0, t1, 'switch-good', [(t0, 0.0), (t1, 5.0)], [key(t0, CAM_SUM), key(t1, push(CAM_SUM, 0.97), 'linear')], std('switch-good', t0, t1), maxv=0.6)
@@ -645,7 +655,7 @@ def build(words, voice, music=None):
         {'text': 'DEFEND AS FIVE', 'at': r3(W(54, 'Defend') - 0.1)}, {'text': 'KNOW THE PERSONNEL', 'at': r3(W(54, 'Know') - 0.1)},
         {'text': 'ADAPT', 'at': r3(W(54, 'adapt') - 0.1)}])
     clip('11-end', t1, END, 'switch-good', [(t1, 5.0), (END, 5.0001)], [key(t1, CAM_MAIN), key(END, CAM_MAIN)])
-    item('outro', t1, END, line1='E2A LEARN', line2='MORE THAN A GAME')
+    item('outro', t1, END, line1='E2A LEARN', line2='MORE THAN A GAME', **({'line2At': r3(W(54, 'More') - 0.25 - t1)} if V6_CLOSE else {}))
 
     # V4 (audit S-CONTRAST 04-switch 03:06.7): a coverage name card never shares the screen with the chapter card
     # that is still fading out (both were on for 0.4-0.9 s): it starts when the chapter card ends

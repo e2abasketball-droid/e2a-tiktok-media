@@ -207,7 +207,7 @@
  },
  "e2al4-switch-bad": {
   "title": "E2AL-004 switch: late call, separation, drive through the gap",
-  "duration": 7.894,
+  "duration": 7.878,
   "marks": {
    "start": 0.0,
    "screen": 2.05,
@@ -215,10 +215,10 @@
    "go": 2.2,
    "late": 2.55,
    "drive": 2.2,
-   "layup": 6.294,
-   "layup_in": 6.694,
-   "gather": 5.696,
-   "end": 7.894
+   "layup": 6.278,
+   "layup_in": 6.678,
+   "gather": 5.68,
+   "end": 7.878
   },
   "coverage": "switch",
   "option": "bad"
@@ -297,7 +297,7 @@
  },
  "e2al4-blitz-split": {
   "title": "E2AL-004 mistake: split blitz",
-  "duration": 8.708,
+  "duration": 8.699,
   "marks": {
    "start": 0.0,
    "screen": 2.05,
@@ -306,10 +306,10 @@
    "trap": 2.2,
    "gap": 2.8,
    "split": 3.2,
-   "layup": 7.108,
-   "layup_in": 7.508,
-   "gather": 6.51,
-   "end": 8.708
+   "layup": 7.099,
+   "layup_in": 7.499,
+   "gather": 6.501,
+   "end": 8.699
   },
   "coverage": "blitz",
   "option": "split"
