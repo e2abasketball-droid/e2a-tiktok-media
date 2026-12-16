@@ -3,12 +3,12 @@
  "reference_db": -19.16,
  "voice_in": {
   "I": -25.3,
-  "LRA": 5.7,
+  "LRA": 5.6,
   "TP": -4.9
  },
  "voice_out": {
   "I": -16.2,
-  "LRA": 5.3,
+  "LRA": 5.2,
   "TP": -2.0
  },
  "lines": [
