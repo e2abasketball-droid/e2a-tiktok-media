@@ -4,7 +4,11 @@
 # under the voice, voice-dynamics --preserve, mix at -14 LUFS integrated, true peak <= -1 dBTP.
 set -e
 mkdir -p /tmp/e2al5
+python3 learn/episodes/E2AL-005/_v5_take.py
 python3 learn/episodes/E2AL-005/_voice.py
+# V5 GATE (owner 16 Dec, residual words): the take is rebuilt from its sources with measured-pause cuts (_v5_take.py);
+# splice_edge_audit exits 1 on any word remnant next to an inserted silence, so a bad splice can never reach the mix
+python3 learn/tools/splice_edge_audit.py public/e2al005/voice.wav --words learn/episodes/E2AL-005/e2al005.fit.words.json
 python3 learn/episodes/E2AL-005/_gen-e2al005.py --voice e2al005/voice.wav --out /tmp/e2al5/props-v.json --meta /tmp/e2al5/meta.json > /dev/null
 DUR=$(python3 -c "import json;print(json.load(open('/tmp/e2al5/meta.json'))['duration'])")
 CH1=$(python3 -c "import json;print(json.load(open('/tmp/e2al5/meta.json'))['cuts']['ch1'])")

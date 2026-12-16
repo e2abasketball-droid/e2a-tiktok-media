@@ -32,7 +32,7 @@ export type LearnItem = Timed &
      *  for the rest of the clip. Red = mistake, gold = correct. Reusable in any Learn "wrong, then right" section. */
     | {type: 'verdict'; kind: 'mistake' | 'correct'; label: string; hold?: number}
     | {type: 'summary'; heading: string; items: Pt[]}
-    | {type: 'outro'; line1: string; line2: string}
+    | {type: 'outro'; line1: string; line2: string; line2At?: number}
     /** labels (2026-12-08 E2AL-003, opt-in): [offense, defense]; default = the E2AL-001 zone labels */
     | {type: 'legend'; labels?: [string, string]}
     | {type: 'progress'; marks: number[]; end: number}
@@ -250,8 +250,9 @@ const Outro: React.FC<{s: Extract<LearnItem, {type: 'outro'}>; age: number}> = (
     <AbsoluteFill style={{background: `radial-gradient(ellipse at 50% 45%, #13295A 0%, ${NAVY} 60%, #060F22 100%)`, opacity: o, alignItems: 'center', justifyContent: 'center'}}>
       <Logo h={300} style={{opacity: u, transform: `scale(${0.92 + 0.08 * u})`}} />
       <div style={{font: `400 92px/1 ${ANTON}`, color: WHITE, letterSpacing: 8, marginTop: 40, opacity: easeOut((age - 0.6) / 0.6)}}>{s.line1}</div>
-      <div style={{height: 3, width: 160 * easeOut((age - 0.9) / 0.6), background: GOLD, margin: '26px 0'}} />
-      <div style={{font: `500 36px ${INTER}`, color: GOLD, letterSpacing: 6, opacity: easeOut((age - 1.1) / 0.6)}}>{s.line2}</div>
+      <div style={{height: 3, width: 160 * easeOut((age - (s.line2At ?? 1.1) + 0.2) / 0.6), background: GOLD, margin: '26px 0'}} />
+      {/* opt-in line2At (E2AL-004 V6 / E2AL-005 V5) = the age at which line 2 appears (synced with the spoken words) */}
+      <div style={{font: `500 36px ${INTER}`, color: GOLD, letterSpacing: 6, opacity: easeOut((age - (s.line2At ?? 1.1)) / 0.6)}}>{s.line2}</div>
     </AbsoluteFill>
   );
 };

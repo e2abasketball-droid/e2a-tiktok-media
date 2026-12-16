@@ -41,7 +41,7 @@
  },
  "e2al5-sideline": {
   "title": "Situation 2: pass up the sideline, second trap after crossing, deflection",
-  "duration": 10.882,
+  "duration": 11.004,
   "marks": {
    "start": 0.0,
    "inbound": 1.15,
@@ -52,14 +52,14 @@
    "side": 3.149,
    "side_c": 4.327,
    "deflect": 7.458,
-   "deflect_c": 8.082,
-   "end": 10.882
+   "deflect_c": 8.204,
+   "end": 11.004
   },
   "flags": {}
  },
  "e2al5-middle": {
-  "title": "Situation 3: pass to the middle",
-  "duration": 7.069,
+  "title": "Situation 3: pass to the middle (D3 jumps, D4 recovers and takes over, D3 back)",
+  "duration": 8.371,
   "marks": {
    "start": 0.0,
    "inbound": 1.15,
@@ -67,7 +67,10 @@
    "trap": 1.899,
    "middle": 3.149,
    "middle_c": 4.269,
-   "end": 7.069
+   "d4_in": 5.034,
+   "d4_ball": 6.371,
+   "d3_back": 5.134,
+   "end": 8.371
   },
   "flags": {}
  },
@@ -214,7 +217,7 @@
  },
  "e2al5-emptymid-bad": {
   "title": "MISTAKE: an empty middle",
-  "duration": 7.478,
+  "duration": 5.59,
   "marks": {
    "start": 0.0,
    "inbound": 1.15,
@@ -222,7 +225,7 @@
    "trap": 1.899,
    "middle": 3.049,
    "middle_c": 3.99,
-   "end": 7.478
+   "end": 5.59
   },
   "flags": {
    "mistake": "empty middle"

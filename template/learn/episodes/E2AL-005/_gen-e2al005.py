@@ -51,7 +51,11 @@ def build(words, voice, music=None):
     std = lambda play, fr, to, **kw: markers(fr, to) + ed.passes(play, fr=fr, to=to, **kw)
     cut = {}
     ch_at = lambda k: r3(Ee(k - 1) + 0.35)          # chapter card starts in the pause before line k
-    card = lambda n, k, title, sub=None: item('chapter', ch_at(k), S(k) + 0.55, n=n, total=10, title=title.upper(), **({'sub': sub} if sub else {}))
+    # V5 (owner Errors 07-09): every chapter has a spoken intro ("Chapter N. Title.", inserted line '<k-1>+1'); the card
+    # comes in during the pause before it, carries the spoken title and leaves 0.5 s after it (content starts under the fade)
+    intro = lambda k: f'{k - 1}+1' if f'{k - 1}+1' in L else None
+    card = lambda n, k, title, sub=None: item('chapter', ch_at(k), (Ee(intro(k)) + 0.5) if intro(k) else S(k) + 0.55, n=n, total=10,
+                                              title=title.upper(), **({'sub': sub} if sub else {}))
 
     # =========================================================================================== 00 INTRO (line 0)
     cut['ch1'] = ch_at(1)
@@ -224,13 +228,34 @@ def build(words, voice, music=None):
         cams = [key(a, C[cm]), key(b, push(C[cm], 0.97), 'linear')]
         if k == 21:      # V4 (audit V-BALLFRAME): open on the corner trap (ball + inbounder in shot), follow the lob up the line
             cams = [key(a, C['BACK']), key(g_pass + 0.25, C['BACK']), key(g_pass + 2.0, C[cm]), key(b, push(C[cm], 0.97), 'linear')]
-        clip(f'06-s{i + 1}', a, b, play, [(a, p0), (g_pass, m[m0]), (g_fz, pf), (b, pf + 0.0001)], cams,
-             std(play, a, b) + [ring(x, g_fz - 1.2, b, GOLD, 0.95) for x in DEF],
-             job_pins(state, side if state == 'BACK' else 1, g_fz - 1.2, b) + [{'type': 'freeze', 'label': f'SITUATION {i + 1}', 'tone': 'navy', 'labelTop': 128, 'from': g_fz, 'to': b}])  # V4 S-CONTRAST
+        if k == 22:
+            # V5 (owner Errors 02 / 03): the responsibilities in ORDER, each shown when the narrator says it.
+            # 1 D3 (closest) jumps the catch and stops the ball - 2 D4 recovers to the middle and takes over -
+            # 3 only then D3 goes back to his side - trappers sprint back below the ball - D5 basket
+            pf = DUR[play] - 0.05
+            wj, wr, wo, wt = W(22, 'jumps'), W(22, 'recovers'), W(22, 'Only'), W(22, 'trappers')
+            anchors = [(a, 2.4), (W(22, 'pass'), m['middle']), (wj, m['middle_c']), (wr, m['middle_c'] + 0.35), (wo, m['d3_back']),
+                       (W(22, 'side.') + 0.4, m['d4_ball']), (g_fz, pf), (b, pf + 0.0001)]
+            ov = std(play, a, b) + [
+                ring('X3', wj - 0.2, wr - 0.1, GOLD, 1.0, True), route('X3', m['middle'], m['middle_c'] + 0.3, wj - 0.3, wo, GOLD),
+                ring('X4', wr - 0.1, b, GOLD, 1.0, True), route('X4', m['middle'] + 0.2, m['d4_ball'], wr - 0.2, b, GOLD),
+                route('X3', m['d3_back'], m['d4_ball'] + 0.6, wo - 0.1, b, WHITE, True),
+                ring('X5', W(22, 'protects') - 0.1, b, GOLD, 0.95), ring('X1', wt - 0.1, b, WHITE, 0.95), ring('X2', wt - 0.1, b, WHITE, 0.95)]
+            sc = [pin('X3', '1 · JUMPS THE CATCH', wj - 0.2, wr - 0.1, 'gold'), pin('X4', '2 · RECOVERS · TAKES THE BALL', wr - 0.1, b, 'gold'),
+                  pin('X3', '3 · BACK TO HIS SIDE', wo - 0.1, b, 'white'), pin('X1', 'SPRINT BACK', wt, b, 'white', 22),
+                  pin('X2', 'SPRINT BACK', wt, b, 'white', 22), pin('X5', 'BASKET', W(22, 'protects') - 0.1, b, 'white', 22)]
+            clip(f'06-s{i + 1}', a, b, play, anchors, cams, ov,
+                 sc + [{'type': 'freeze', 'label': f'SITUATION {i + 1}', 'tone': 'navy', 'labelTop': 128, 'from': g_fz, 'to': b}])
+        else:
+            clip(f'06-s{i + 1}', a, b, play, [(a, p0), (g_pass, m[m0]), (g_fz, pf), (b, pf + 0.0001)], cams,
+                 std(play, a, b) + [ring(x, g_fz - 1.2, b, GOLD, 0.95) for x in DEF],
+                 job_pins(state, side if state == 'BACK' else 1, g_fz - 1.2, b) + [{'type': 'freeze', 'label': f'SITUATION {i + 1}', 'tone': 'navy', 'labelTop': 128, 'from': g_fz, 'to': b}])  # V4 S-CONTRAST
         item('badge', a + 0.05, b, text=f'SITUATION {i + 1} / 5')
         if k == 21:      # V3 (audit 005-03): the second trap needs conditions; otherwise contain and drop back
             item('caption', S(k), W(21, 'If') - 0.1, text=head.upper(), sub='second trap: angle + middle covered')  # V4 S-READ (was 9 words)
             item('caption', W(21, 'If'), b, text='NO ANGLE? CONTAIN', sub='D four contains · the press drops back', tone='white')
+        elif k == 22:   # V5: the new rotation, in order
+            item('caption', S(k), b, text=head.upper(), sub='D3 jumps · D4 recovers and takes over · D3 back')
         else:
             item('caption', S(k), b, text=head.upper(), sub='ball · middle · nearest pass · basket · recovery')
     cut['ch7'] = b
@@ -294,7 +319,11 @@ def build(words, voice, music=None):
     for i, (k, bad, be, txt, good, ge, fix, rg, cm) in enumerate(MI):
         a = cut['ch8'] if i == 0 else b
         b = r3(S(k + 1) - 0.15) if k < 39 else ch_at(40)
-        gc = r3(W(k, 'Fix') - 0.2)
+        # V5 (owner Error 10): the corrections no longer all start with "Fix": the good clip starts on the first word of
+        # the correction sentence (the word after the mistake's name, where _voice.py puts the in-line pause)
+        ws_ = [w['text'] for w in L[k]]
+        jf = next(j for j in range(1, len(ws_)) if ws_[j - 1].endswith('.') and j >= 2)
+        gc = r3(L[k][jf]['start'] - 0.2)
         bs = max(0.0, be - (gc - a))
         gs = max(0.0, ge - (b - gc))
         clip(f'08-m{i + 1}-bad', a, gc, bad, [(a, bs), (gc, be)], [key(a, C[cm]), key(gc, C[cm])],
@@ -364,7 +393,7 @@ def build(words, voice, music=None):
         {'text': 'PROTECT THE BASKET', 'at': r3(W(48, 'Protect', 1) - 0.1)}])
     cut['outro'] = b
     clip('11-end', b, END, 'trap1', [(b, 5.0), (END, 5.0001)], [key(b, C['FULL']), key(END, C['FULL'])])
-    item('outro', b, END, line1='E2A LEARN', line2='MORE THAN A GAME')
+    item('outro', b, END, line1='E2A LEARN', line2='MORE THAN A GAME', line2At=r3(W(49, 'More') - b - 0.1))   # V5: lands on the spoken words
 
     # persistent layer
     chs = [cut[f'ch{n}'] for n in range(1, 11)]
