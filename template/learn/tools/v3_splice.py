@@ -67,6 +67,29 @@ def silent_edge(x, a, b, before=True, thr_db=-55.0, run=0.04, win=0.01):
     return (i0 + j * n + n // 2) / SR
 
 
+def measured_gap_cut(x, e, s, early=0.45, late=0.15, thr_db=-50.0, win=0.01):
+    """E2AL-004 V6 ROOT FIX (owner 16 Dec, residual audio at 1:28 / 2:27 / 5:02 / 7:14). The ElevenLabs word alignment
+    of the ORIGINAL take is ~0.3 s LATE, so the old cut quietest(x, e, s) searched a window that already contained the
+    first phonemes of the next line: the previous piece ended with 'Ch..', 'Dro..' (remnant) and the next piece lost its
+    onset. Here the window is widened backwards (alignment late) and the cut is the middle of the LONGEST run of frames
+    measured below thr_db in it, i.e. the real pause between the two lines. Falls back to quietest() without such run."""
+    a0, b0 = max(0.0, e - early), max(s + late, e + 0.05)
+    i0, i1, n = int(a0 * SR), min(len(x), int(b0 * SR)), int(win * SR)
+    fr = x[i0:i1][:(i1 - i0) // n * n].reshape(-1, n)
+    db = 20 * np.log10(np.sqrt(np.mean(fr ** 2, axis=1)) + 1e-9)
+    best, st = None, None
+    for k, v in enumerate(list(db < thr_db) + [False]):
+        if v and st is None:
+            st = k
+        if not v and st is not None:
+            if best is None or k - st > best[1] - best[0]:
+                best = (st, k)
+            st = None
+    if best is None or (best[1] - best[0]) * win < 0.06:
+        return quietest(x, e, max(s, e + 0.03))
+    return quietest(x, a0 + best[0] * win, a0 + best[1] * win)
+
+
 def quiet_mid(x, a, b, win=0.02, tol_db=3.0):
     """Like quietest(), but among the windows within tol_db of the quietest one, take the one nearest the middle of
     [a, b], so a cut in a long silence does not sit on the attack of the next word (11 Dec: 014 'When')."""
@@ -110,6 +133,7 @@ def main():
     ap.add_argument('--patch-mp3', required=True)
     ap.add_argument('--patch-words', required=True)
     ap.add_argument('--v3', required=True)
+    ap.add_argument('--measured-gaps', action='store_true', help='V6 root fix: cut original lines in the measured pause (recommended for every new splice)')
     a = ap.parse_args()
     D = os.path.join(T, 'learn', 'episodes', f'E2AL-{a.v}')
     raw = os.path.join(T, f'public/e2al{a.v}/take-raw.mp3')
@@ -140,7 +164,10 @@ def main():
     ocut = [0.0]
     for k in range(1, len(OL)):
         e, s = OL[k - 1][-1]['e'], OL[k][0]['s']
-        ocut.append(quietest(x, e, max(s, e + 0.03)))
+        if a.measured_gaps:
+            ocut.append(measured_gap_cut(x, e, s))
+        else:
+            ocut.append(quietest(x, e, max(s, e + 0.03)))
     ocut.append(len(x) / SR)
     pcut_a, pcut_b = [], []
     for j, seg in enumerate(PL):

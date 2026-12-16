@@ -5,6 +5,14 @@
 set -e
 mkdir -p /tmp/e2al13
 python3 learn/episodes/E2AL-013/_voice.py
+# V4 (16 Dec, audit "palabras cortadas"): repair the v3_splice edges BEFORE the mix and gate on the audit. Removes the
+# remnants at 4:09.9 ("B.." of the dropped "Ball") and 4:26.3 ("O.." of "On", 15 ms -> --min-burst 0.01, verified in the
+# take) and restores the clipped onset of "Rebounding" at 4:20.9 (155 ms from the original take). 0 credits, no time change.
+python3 learn/tools/splice_edge_fix.py --voice public/e2al013/voice.wav --take public/e2al013/take-raw.mp3 \
+  --splice learn/episodes/E2AL-013/v3-splice.json --out /tmp/e2al13/voice.fixed.wav --report /tmp/e2al13/edge_fix.json \
+  --min-burst 0.01 --tail-floor -75 --faded-remnants
+cp /tmp/e2al13/voice.fixed.wav public/e2al013/voice.wav
+python3 learn/tools/splice_edge_audit.py public/e2al013/voice.wav --words learn/episodes/E2AL-013/e2al013.fit.words.json --min-burst 0.01
 python3 learn/episodes/E2AL-013/_gen-e2al013.py --voice e2al013/voice.wav --out /tmp/e2al13/props-v.json --meta /tmp/e2al13/meta.json > /dev/null
 DUR=$(python3 -c "import json;print(json.load(open('/tmp/e2al13/meta.json'))['duration'])")
 CH1=$(python3 -c "import json;print(json.load(open('/tmp/e2al13/meta.json'))['cuts']['ch2'])")
