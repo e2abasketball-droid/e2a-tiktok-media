@@ -80,9 +80,9 @@
    "text": "Now every defender has two threats to watch, and the baseline defender has two corners.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.3,
+   "level_in_db": -19.32,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.21
+   "level_out_rel_db": -0.23
   },
   {
    "text": "One chaser struggles to guard two guards. Whichever guard he takes, the other one has space.",
@@ -200,9 +200,9 @@
    "text": "Now the baseline defender has the longest run in the zone, corner to corner. The shooter catches with feet set, eyes on the rim.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.2,
+   "level_in_db": -18.31,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.8
+   "level_out_rel_db": 0.69
   },
   {
    "text": "This zone traps at the wing and in the corner. Staying calm is essential, but escaping a good trap also takes spacing, footwork, and ready outlets.",

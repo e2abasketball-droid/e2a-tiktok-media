@@ -5,6 +5,14 @@
 set -e
 mkdir -p /tmp/e2al14
 python3 learn/episodes/E2AL-014/_voice.py
+# V4 (owner 16 Dec, audit of clipped words): every splice edge is repaired and AUDITED before the mix (same root fix as
+# E2AL-004 V5/V6). splice_edge_fix removes the isolated bursts left at the end of original pieces (1:19.8 'On..',
+# 3:52.3 'This') and restores clipped onsets from the original take; splice_edge_audit is a GATE (exit 1 on any remnant).
+# Word times do not move, so picture, captions and music stay as in V3.
+python3 learn/tools/splice_edge_fix.py --voice public/e2al014/voice.wav --take public/e2al014/take-raw.mp3 \
+  --splice learn/episodes/E2AL-014/v3-splice.json --out /tmp/e2al14/voice.fixed.wav --report /tmp/e2al14/edge_fix.json
+cp /tmp/e2al14/voice.fixed.wav public/e2al014/voice.wav
+python3 learn/tools/splice_edge_audit.py public/e2al014/voice.wav --words learn/episodes/E2AL-014/e2al014.fit.words.json
 python3 learn/episodes/E2AL-014/_gen-e2al014.py --voice e2al014/voice.wav --out /tmp/e2al14/props-v.json --meta /tmp/e2al14/meta.json > /dev/null
 DUR=$(python3 -c "import json;print(json.load(open('/tmp/e2al14/meta.json'))['duration'])")
 CH2=$(python3 -c "import json;print(json.load(open('/tmp/e2al14/meta.json'))['cuts']['ch2'])")
