@@ -82,7 +82,7 @@ def build(meta, plates, mode='public'):
     tr = wt('read')
     titles.append({'from': r3(tr - 0.2), 'to': r3(wt('comment') - 0.05), 'kicker': 'NOW FLIP IT', 'lines': ["WHAT'S YOUR", 'READ?'], 'accent': [1], 'y': 170, 'size': 104})
     for k, (idx, txt) in enumerate((('A', 'FINISH AT THE RIM'), ('B', 'SKIP TO THE CORNER'), ('C', 'HIT THE WING'))):
-        chips.append({'from': r3(tr - 0.4 + 0.35 * k), 'to': DUR, 'index': idx, 'text': txt, 'y': 1120 + 78 * k, 'size': 34})
+        chips.append({'from': r3(tr - 0.4 + 0.35 * k), 'to': DUR, 'index': idx, 'text': txt, 'y': 1110 + 92 * k, 'size': 36, 'plate': True})
     tc = wt('comment')
     titles.append({'from': r3(tc - 0.05), 'to': DUR, 'kicker': 'E2A BASKETBALL', 'lines': ['COMMENT', 'A, B OR C'], 'accent': [1], 'y': 170, 'size': 110})
     skip.append((tc - 0.2, DUR))
