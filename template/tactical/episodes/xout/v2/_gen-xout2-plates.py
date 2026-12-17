@@ -77,7 +77,7 @@ def build(clean=False, look=None):
     rm = [[0, 3.5], [d, 4.3]]
     cB2 = fixed('F', ['X3', 'O3', 'O4', 'X4'], [3.5, 4.3], yaw=-24, pitch=54, fov=36, safe=SAFE, dmin=5.5)
     add('s2', 'NOT FINISHED (camera B, slow): the wing defender X3 is still on the wing and only leaves on the catch', e0, e1, 'F', rm,
-        [key(0, cA2), key(0.6, cB2, 'inOut'), key(d, dict(cB2, dist=r3(cB2['dist'] * 0.96)))],
+        [key(0, cB2), key(d, dict(cB2, dist=r3(cB2['dist'] * 0.96)))],
         [ring('X3', 0.3, d, BLUE, 1.15), open_corner(0.0, d)],
         scr=[pin('X3', 'LATE', r3(L(rm, F['kick_c']) + 0.1), d, tone='tagRed')])
     # ---------------------------------------------------------------- S3 7.0-9.0 "This is the X-Out." (overhead: the X from the real routes)
