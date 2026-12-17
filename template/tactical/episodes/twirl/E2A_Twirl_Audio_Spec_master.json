@@ -1,0 +1,315 @@
+{
+ "id": "e2a-twirl-action-master",
+ "note": "Voice first. Audio is MEASURED (loudness, true peak, voice/music separation); a human listening pass is still required. Broadcast audio of the real footage is NOT used (the fragment is muted).",
+ "duration": 42.6,
+ "music": {
+  "src": "template/public/twirl/music-a.wav",
+  "edit_offset": 0.0,
+  "refGainDb": 0.0,
+  "fadeOut": 0.8,
+  "licence": "ElevenLabs Music (paid plan, commercial use), generated 15 Dec 2026 for this video, flow GwIcEyhgOOWxk3y1aShc gen aMBr9vSkf83tC4EUMQvX"
+ },
+ "voice": {
+  "raw": "template/public/twirl/nathaniel-twirl-raw.mp3",
+  "take": "ElevenLabs flow GwIcEyhgOOWxk3y1aShc, TTS node BNEsqsLY195V6LlISeqq, generation B9FXIw5GbOq5T263jWdw (34.96 s, 328.5 cr). NEVER regenerate.",
+  "words": "REAL Scribe STT of the take uploaded as an asset (192 cr): 100 words = script",
+  "chunks_note": "[take_start, take_end, offset]: edges at RMS minima in the take's pauses; each chunk moved whole",
+  "chunks": [
+   [
+    0.0,
+    1.93,
+    0.25
+   ],
+   [
+    1.93,
+    3.42,
+    0.45
+   ],
+   [
+    3.42,
+    11.54,
+    0.65
+   ],
+   [
+    11.54,
+    13.38,
+    0.85
+   ],
+   [
+    13.38,
+    19.02,
+    1.25
+   ],
+   [
+    19.02,
+    21.82,
+    2.45
+   ],
+   [
+    21.82,
+    24.3,
+    2.85
+   ],
+   [
+    24.3,
+    28.9,
+    2.95
+   ],
+   [
+    28.9,
+    32.94,
+    3.35
+   ],
+   [
+    32.94,
+    35.0,
+    3.55
+   ]
+  ]
+ },
+ "automation": [
+  {
+   "t": 0.0,
+   "gainDb": -7.0,
+   "interp": "cosine",
+   "event": "HOOK: \"Everyone watches the shooter.\" low camera, the dashed expected route",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "voice on top, music present",
+   "source_t": 0.0
+  },
+  {
+   "t": 2.3,
+   "gainDb": -6.0,
+   "interp": "cosine",
+   "event": "THE CURL (gap before \"That's the mistake.\")",
+   "voicePriority": "medium",
+   "duckingEnabled": true,
+   "reason": "small lift on the reveal",
+   "source_t": 2.3
+  },
+  {
+   "t": 2.6,
+   "gainDb": -8.0,
+   "interp": "cosine",
+   "event": "\"That's the mistake.\"",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "back under",
+   "source_t": 2.6
+  },
+  {
+   "t": 3.65,
+   "gainDb": -9.5,
+   "interp": "cosine",
+   "event": "TITLE: \"This is the Twirl Action.\"",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "title under the voice",
+   "source_t": 3.65
+  },
+  {
+   "t": 5.9,
+   "gainDb": -12.5,
+   "interp": "cosine",
+   "event": "STAGGER: \"It starts like a regular stagger screen...\"",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "explanation: music ~12 dB under the voice",
+   "source_t": 5.9
+  },
+  {
+   "t": 10.4,
+   "gainDb": -11.0,
+   "interp": "cosine",
+   "event": "\"the shooter curls toward the basket\" (expected route dissolves)",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "accent +1.5 dB",
+   "source_t": 10.4
+  },
+  {
+   "t": 11.95,
+   "gainDb": -9.5,
+   "interp": "cosine",
+   "event": "DECISION FRAME (0.55 s without voice)",
+   "voicePriority": "medium",
+   "duckingEnabled": true,
+   "reason": "tension on the held frame",
+   "source_t": 11.95
+  },
+  {
+   "t": 12.45,
+   "gainDb": -12.5,
+   "interp": "cosine",
+   "event": "\"Watch the first screener's defender.\"",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "back under",
+   "source_t": 12.45
+  },
+  {
+   "t": 16.0,
+   "gainDb": -11.5,
+   "interp": "cosine",
+   "event": "THE TWIRL (\"the screener turns\")",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "small accent",
+   "source_t": 16.0
+  },
+  {
+   "t": 17.2,
+   "gainDb": -12.5,
+   "interp": "cosine",
+   "event": "\"uses the second screen\"",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "back under",
+   "source_t": 17.2
+  },
+  {
+   "t": 20.05,
+   "gainDb": -7.5,
+   "interp": "cosine",
+   "event": "THE THREE (music only, 1.5 s)",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": "swell on the shot",
+   "source_t": 20.05
+  },
+  {
+   "t": 21.45,
+   "gainDb": -12.5,
+   "interp": "cosine",
+   "event": "B STAY (match cut): \"If he stays home...\"",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "back under",
+   "source_t": 21.45
+  },
+  {
+   "t": 23.95,
+   "gainDb": -10.0,
+   "interp": "cosine",
+   "event": "finish at the rim",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "accent",
+   "source_t": 23.95
+  },
+  {
+   "t": 24.7,
+   "gainDb": -9.5,
+   "interp": "cosine",
+   "event": "PLAYBOOK TO REALITY: \"Now watch it happen in a real NBA game.\"",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "small recovery, voice on top",
+   "source_t": 24.7
+  },
+  {
+   "t": 26.1,
+   "gainDb": -12.5,
+   "interp": "cosine",
+   "event": "REAL GAME telestration",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "music under the analysis, NOT louder for the real footage",
+   "source_t": 26.1
+  },
+  {
+   "t": 31.7,
+   "gainDb": -10.0,
+   "interp": "cosine",
+   "event": "REAL SHOT (no claim on the result)",
+   "voicePriority": "medium",
+   "duckingEnabled": true,
+   "reason": "let the shot breathe",
+   "source_t": 31.7
+  },
+  {
+   "t": 32.3,
+   "gainDb": -11.0,
+   "interp": "cosine",
+   "event": "PAYOFF: \"Two screens. Two threats.\"",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "payoff",
+   "source_t": 32.3
+  },
+  {
+   "t": 34.3,
+   "gainDb": -10.5,
+   "interp": "cosine",
+   "event": "\"The real weapon is deception.\"",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "slightly fuller",
+   "source_t": 34.3
+  },
+  {
+   "t": 36.55,
+   "gainDb": -11.0,
+   "interp": "cosine",
+   "event": "\"Watch it one more time from above.\"",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "voice first",
+   "source_t": 36.55
+  },
+  {
+   "t": 38.45,
+   "gainDb": -6.0,
+   "interp": "cosine",
+   "event": "TOP-VIEW REPLAY + end composition (music only)",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": "the track carries the replay to its natural end",
+   "source_t": 38.45
+  },
+  {
+   "t": 42.6,
+   "gainDb": -6.0,
+   "interp": "cosine",
+   "event": "end (fade 0.8 s)",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": "natural end",
+   "source_t": 42.6
+  }
+ ],
+ "duck": {
+  "depthDb": 2.0,
+  "attackMs": 90,
+  "releaseMs": 700,
+  "lookaheadMs": 150,
+  "thresholdDb": -42,
+  "maxTotalCutDb": 24
+ },
+ "eq": {
+  "midHz": 2600,
+  "midQ": 1.0,
+  "midCutDb": -4.0,
+  "lowMidHz": 900,
+  "lowMidCutDb": -1.5
+ },
+ "master": {
+  "lufs": -14.0,
+  "limiterDb": -1.6
+ },
+ "mixes": {
+  "A": {
+   "label": "VOICE PRIORITY",
+   "musicOffsetDb": -2.5,
+   "duckDepthDb": 2.5,
+   "gapLiftDb": 0.0
+  },
+  "B": {
+   "label": "PREMIUM",
+   "musicOffsetDb": 0.0,
+   "duckDepthDb": 2.0,
+   "gapLiftDb": 0.0
+  }
+ }
+}

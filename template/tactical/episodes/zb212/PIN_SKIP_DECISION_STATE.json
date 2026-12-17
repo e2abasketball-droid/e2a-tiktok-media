@@ -1,0 +1,134 @@
+{
+ "id": "PIN_SKIP_DECISION_STATE",
+ "t": 5.978,
+ "engine_frame": "x flipped (yaw 0: +x drawn on the LEFT), y = m from the baseline",
+ "positions": {
+  "O1": [
+   -1.35,
+   8.95
+  ],
+  "O2": [
+   -5.4,
+   6.75
+  ],
+  "O3": [
+   6.85,
+   1.05
+  ],
+  "O4": [
+   -1.95,
+   5.55
+  ],
+  "O5": [
+   2.403,
+   2.061
+  ],
+  "X1": [
+   0.35,
+   6.45
+  ],
+  "X2": [
+   -4.5,
+   7.65
+  ],
+  "X3": [
+   -2.95,
+   2.3
+  ],
+  "X4": [
+   1.35,
+   2.3
+  ],
+  "X5": [
+   -1.6,
+   4.0
+  ]
+ },
+ "velocities": {
+  "O1": [
+   0.0,
+   0.0
+  ],
+  "O2": [
+   0.0,
+   0.0
+  ],
+  "O3": [
+   0.0,
+   0.0
+  ],
+  "O4": [
+   0.0,
+   0.0
+  ],
+  "O5": [
+   0.0,
+   0.0
+  ],
+  "X1": [
+   0.0,
+   0.0
+  ],
+  "X2": [
+   0.0,
+   0.0
+  ],
+  "X3": [
+   0.0,
+   0.0
+  ],
+  "X4": [
+   0.0,
+   0.0
+  ],
+  "X5": [
+   0.0,
+   0.0
+  ]
+ },
+ "ball": "O2 releases the overhead skip to O3 (left corner)",
+ "skip": {
+  "t0": 5.978,
+  "t1": 6.998,
+  "apex_m": 3.45
+ },
+ "screens": [
+  {
+   "n": 1,
+   "screener": "O5",
+   "on": "X4",
+   "spot": [
+    2.403,
+    2.061
+   ],
+   "kind": "pin (blind) screen",
+   "side": "X4's corner side, on his recovery line to O3 (outside his field of vision, >= 1 normal step)"
+  }
+ ],
+ "pinSet": 4.65,
+ "help": {
+  "X5": "post -> paint on the skip",
+  "X3": "right low -> rim on the skip",
+  "X1": "middle -> left elbow"
+ },
+ "windows": {
+  "readA_shot": "X4 late (pin contact ~0.3 s)",
+  "readB_inside": "O5 seal vs X3/X5 late rotation"
+ },
+ "orientations": {
+  "O1": "ball",
+  "O2": "ball",
+  "O3": "ball",
+  "O4": "ball",
+  "O5": "ball",
+  "X1": "ball",
+  "X2": "ball",
+  "X3": "ball",
+  "X4": "ball",
+  "X5": "ball"
+ },
+ "shared_by": [
+  "zb212-three",
+  "zb212-inside"
+ ]
+}

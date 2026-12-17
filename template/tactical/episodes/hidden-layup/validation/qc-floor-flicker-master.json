@@ -1,0 +1,97 @@
+{
+ "master": {
+  "file": "/tmp/claude-0/-home-user/a77daa7d-940a-5b9f-85e7-f8e07814e231/scratchpad/hl/e2a-hidden-layup-blob-v2-master.mp4",
+  "frames": 837,
+  "bad_frames": 0,
+  "bad_list": [],
+  "frozen": [
+   {
+    "span": [
+     1.5,
+     2.85
+    ],
+    "n": 40,
+    "diff_mean": 3.403,
+    "diff_p99": 11.803,
+    "diff_max": 14.627,
+    "blinks": 0,
+    "blink_frames": [],
+    "dips": [
+     {
+      "series": "luma",
+      "frame": 57,
+      "t": 1.9,
+      "depth": 2.9,
+      "frames": 6
+     }
+    ]
+   },
+   {
+    "span": [
+     26.9,
+     28.0
+    ],
+    "n": 28,
+    "diff_mean": 9.179,
+    "diff_p99": 34.537,
+    "diff_max": 35.06,
+    "blinks": 0,
+    "blink_frames": [],
+    "dips": [
+     {
+      "series": "luma",
+      "frame": 810,
+      "t": 27.0,
+      "depth": 27.19,
+      "frames": 9
+     },
+     {
+      "series": "gold",
+      "frame": 814,
+      "t": 27.13,
+      "depth": 4486.67,
+      "frames": 1
+     }
+    ]
+   }
+  ],
+  "shots": [],
+  "cuts": [
+   {
+    "t": 2.842,
+    "frame": 85,
+    "diff": 1.555
+   },
+   {
+    "t": 6.46,
+    "frame": 194,
+    "diff": 3.313
+   },
+   {
+    "t": 10.867,
+    "frame": 326,
+    "diff": 2.652
+   },
+   {
+    "t": 12.42,
+    "frame": 373,
+    "diff": 23.513
+   },
+   {
+    "t": 14.087,
+    "frame": 423,
+    "diff": 10.704
+   },
+   {
+    "t": 18.59,
+    "frame": 558,
+    "diff": 55.288
+   },
+   {
+    "t": 21.66,
+    "frame": 650,
+    "diff": 7.278
+   }
+  ]
+ }
+}

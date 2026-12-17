@@ -1,0 +1,551 @@
+{
+ "id": "TI_STATES",
+ "engine_frame": "x flipped (yaw 0: +x drawn on the LEFT), y = m from the baseline, rim (0, 1.575)",
+ "velocities": "derivable from the play tracks (tactical/plays/ti-*.json) at the given t; every formation state is set (zero velocity)",
+ "orientation": "defenders face the ball (stance) unless the play action says closeout/contest; attackers face the ball or the rim",
+ "states": {
+  "A": {
+   "name": "Neutral offensive formation (1-2-2, five out)",
+   "positions": {
+    "O1": [
+     -0.0,
+     8.9
+    ],
+    "O2": [
+     -4.9,
+     7.0
+    ],
+    "O3": [
+     4.9,
+     7.0
+    ],
+    "O4": [
+     -6.95,
+     1.3
+    ],
+    "O5": [
+     6.95,
+     1.3
+    ]
+   },
+   "ball": "O1 (top)"
+  },
+  "B": {
+   "name": "2-3 defensive formation",
+   "play": "ti-form23",
+   "t": 0.0,
+   "positions": {
+    "O1": [
+     -0.0,
+     8.9
+    ],
+    "O2": [
+     -4.9,
+     7.0
+    ],
+    "O3": [
+     4.9,
+     7.0
+    ],
+    "O4": [
+     -6.95,
+     1.3
+    ],
+    "O5": [
+     6.95,
+     1.3
+    ],
+    "X1": [
+     1.7,
+     6.4
+    ],
+    "X2": [
+     -1.7,
+     6.4
+    ],
+    "X3": [
+     3.1,
+     2.3
+    ],
+    "X4": [
+     -3.1,
+     2.3
+    ],
+    "X5": [
+     -0.0,
+     2.9
+    ]
+   },
+   "lines": {
+    "top": [
+     "X1",
+     "X2"
+    ],
+    "bottom": [
+     "X3",
+     "X5",
+     "X4"
+    ]
+   },
+   "responsibilities": {
+    "X1": "top left + left wing until the forward bumps",
+    "X2": "top right + right wing",
+    "X3": "left block, left short corner / corner",
+    "X4": "right block, right short corner / corner",
+    "X5": "middle of the key, rim, low post"
+   },
+   "ball": "O1 (top)",
+   "camera": "see episodes/ti/docs/CAMERAS.md"
+  },
+  "C": {
+   "name": "3-2 defensive formation",
+   "play": "ti-form32",
+   "t": 0.0,
+   "positions": {
+    "O1": [
+     -0.0,
+     8.9
+    ],
+    "O2": [
+     -4.9,
+     7.0
+    ],
+    "O3": [
+     4.9,
+     7.0
+    ],
+    "O4": [
+     -6.95,
+     1.3
+    ],
+    "O5": [
+     6.95,
+     1.3
+    ],
+    "X1": [
+     3.7,
+     6.55
+    ],
+    "X2": [
+     -3.7,
+     6.55
+    ],
+    "X3": [
+     2.2,
+     2.1
+    ],
+    "X4": [
+     -2.2,
+     2.1
+    ],
+    "X5": [
+     -0.0,
+     5.8
+    ]
+   },
+   "lines": {
+    "top": [
+     "X1",
+     "X5",
+     "X2"
+    ],
+    "bottom": [
+     "X3",
+     "X4"
+    ]
+   },
+   "responsibilities": {
+    "X1": "left wing (deny), help inside on the weak side",
+    "X2": "right wing (deny)",
+    "X3": "left block AND left corner",
+    "X4": "right block AND right corner",
+    "X5": "high post / free-throw line (top of the key NOT pressured)"
+   },
+   "ball": "O1 (top, not pressured: 3-2, not 1-2-2)"
+  },
+  "D": {
+   "name": "Rim attack vs 2-3",
+   "play": "ti-drive23",
+   "t": 3.628,
+   "positions": {
+    "O1": [
+     -0.0,
+     8.9
+    ],
+    "O2": [
+     -2.05,
+     4.45
+    ],
+    "O3": [
+     4.9,
+     7.0
+    ],
+    "O4": [
+     -6.95,
+     1.3
+    ],
+    "O5": [
+     6.95,
+     1.3
+    ],
+    "X1": [
+     -0.6,
+     5.35
+    ],
+    "X2": [
+     -2.124,
+     5.18
+    ],
+    "X3": [
+     0.35,
+     2.35
+    ],
+    "X4": [
+     -4.6,
+     1.7
+    ],
+    "X5": [
+     -1.55,
+     3.45
+    ]
+   },
+   "ball": "O2 (jump stop after the middle drive)",
+   "outcome": "X5 steps up in front of the drive, X4 stays home -> kick-out to the corner meets a short closeout"
+  },
+  "E": {
+   "name": "Rim attack vs 3-2",
+   "play": "ti-drive32",
+   "t": 3.628,
+   "positions": {
+    "O1": [
+     -0.0,
+     8.9
+    ],
+    "O2": [
+     -2.05,
+     4.45
+    ],
+    "O3": [
+     4.9,
+     7.0
+    ],
+    "O4": [
+     -6.95,
+     1.3
+    ],
+    "O5": [
+     6.95,
+     1.3
+    ],
+    "X1": [
+     0.45,
+     4.1
+    ],
+    "X2": [
+     -2.124,
+     5.18
+    ],
+    "X3": [
+     -0.75,
+     2.2
+    ],
+    "X4": [
+     -2.0,
+     3.2
+    ],
+    "X5": [
+     -1.15,
+     5.2
+    ]
+   },
+   "ball": "O2 (jump stop)",
+   "outcome": "the ball-side post helps -> kick-out to the right corner, late closeout"
+  },
+  "F": {
+   "name": "Wing shooting threat vs 2-3",
+   "play": "ti-wing23",
+   "t": 1.6,
+   "positions": {
+    "O1": [
+     -0.0,
+     8.9
+    ],
+    "O2": [
+     -4.9,
+     7.0
+    ],
+    "O3": [
+     4.95,
+     7.05
+    ],
+    "O4": [
+     -6.95,
+     1.3
+    ],
+    "O5": [
+     6.95,
+     1.3
+    ],
+    "X1": [
+     2.992,
+     6.609
+    ],
+    "X2": [
+     -0.786,
+     6.123
+    ],
+    "X3": [
+     3.615,
+     2.498
+    ],
+    "X4": [
+     -2.572,
+     2.376
+    ],
+    "X5": [
+     0.496,
+     2.821
+    ]
+   },
+   "ball": "O3 (catch on the left wing)",
+   "outcome": "top guard closes out from the elbow: late contest, shot"
+  },
+  "G": {
+   "name": "Wing shooting threat vs 3-2",
+   "play": "ti-wing32",
+   "t": 1.6,
+   "positions": {
+    "O1": [
+     -0.0,
+     8.9
+    ],
+    "O2": [
+     -4.9,
+     7.0
+    ],
+    "O3": [
+     4.95,
+     7.05
+    ],
+    "O4": [
+     -6.95,
+     1.3
+    ],
+    "O5": [
+     6.95,
+     1.3
+    ],
+    "X1": [
+     4.15,
+     6.4
+    ],
+    "X2": [
+     -3.007,
+     6.123
+    ],
+    "X3": [
+     2.79,
+     2.065
+    ],
+    "X4": [
+     -1.319,
+     2.204
+    ],
+    "X5": [
+     0.72,
+     5.68
+    ]
+   },
+   "ball": "O3 (catch on the left wing)",
+   "outcome": "wing defender meets the catch: no clean shot"
+  },
+  "H": {
+   "name": "Corner threat vs 3-2",
+   "play": "ti-wing32",
+   "t": 2.97,
+   "positions": {
+    "O1": [
+     -0.0,
+     8.9
+    ],
+    "O2": [
+     -4.9,
+     7.0
+    ],
+    "O3": [
+     4.95,
+     7.05
+    ],
+    "O4": [
+     -6.95,
+     1.3
+    ],
+    "O5": [
+     6.95,
+     1.35
+    ],
+    "X1": [
+     4.052,
+     5.878
+    ],
+    "X2": [
+     -1.1,
+     4.95
+    ],
+    "X3": [
+     4.055,
+     1.855
+    ],
+    "X4": [
+     0.747,
+     2.334
+    ],
+    "X5": [
+     1.664,
+     5.327
+    ]
+   },
+   "ball": "O5 (catch in the left corner)",
+   "outcome": "the left post runs out from the block (long closeout)"
+  },
+  "I": {
+   "name": "2-3 -> 3-2 transformation",
+   "play": "ti-morph",
+   "t0": 0.8,
+   "t1": 2.192,
+   "from": {
+    "O1": [
+     -0.0,
+     8.9
+    ],
+    "O2": [
+     -4.9,
+     7.0
+    ],
+    "O3": [
+     4.9,
+     7.0
+    ],
+    "O4": [
+     -6.95,
+     1.3
+    ],
+    "O5": [
+     6.95,
+     1.3
+    ],
+    "X1": [
+     1.7,
+     6.4
+    ],
+    "X2": [
+     -1.7,
+     6.4
+    ],
+    "X3": [
+     3.1,
+     2.3
+    ],
+    "X4": [
+     -3.1,
+     2.3
+    ],
+    "X5": [
+     -0.0,
+     2.9
+    ]
+   },
+   "to": {
+    "O1": [
+     -0.0,
+     8.9
+    ],
+    "O2": [
+     -4.9,
+     7.0
+    ],
+    "O3": [
+     4.9,
+     7.0
+    ],
+    "O4": [
+     -6.95,
+     1.3
+    ],
+    "O5": [
+     6.95,
+     1.3
+    ],
+    "X1": [
+     3.7,
+     6.55
+    ],
+    "X2": [
+     -3.7,
+     6.55
+    ],
+    "X3": [
+     2.2,
+     2.1
+    ],
+    "X4": [
+     -2.2,
+     2.1
+    ],
+    "X5": [
+     -0.0,
+     5.8
+    ]
+   },
+   "protagonist": "X5 (middle of the key -> free-throw line)"
+  },
+  "M": {
+   "name": "Man-to-man problem (version B)",
+   "play": "ti-m2m",
+   "t": 0.0,
+   "positions": {
+    "O1": [
+     -0.3,
+     8.6
+    ],
+    "O2": [
+     -4.85,
+     5.75
+    ],
+    "O3": [
+     4.9,
+     7.0
+    ],
+    "O4": [
+     -6.95,
+     1.3
+    ],
+    "O5": [
+     6.95,
+     1.3
+    ],
+    "X1": [
+     -0.4,
+     7.4
+    ],
+    "X2": [
+     -4.3,
+     6.1
+    ],
+    "X3": [
+     3.4,
+     5.6
+    ],
+    "X4": [
+     -5.6,
+     2.05
+    ],
+    "X5": [
+     3.2,
+     2.5
+    ]
+   },
+   "ball": "O2 (already past X2)"
+  }
+ }
+}

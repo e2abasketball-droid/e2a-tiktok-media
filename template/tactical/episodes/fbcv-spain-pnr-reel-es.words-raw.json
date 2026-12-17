@@ -1,0 +1,452 @@
+[
+{
+"text": "Un",
+"start": 0.08,
+"end": 0.16
+},
+{
+"text": "bloqueo",
+"start": 0.28,
+"end": 0.56
+},
+{
+"text": "directo.",
+"start": 0.64,
+"end": 1.28
+},
+{
+"text": "Dos",
+"start": 1.52,
+"end": 1.68
+},
+{
+"text": "bloqueos.",
+"start": 1.76,
+"end": 2.48
+},
+{
+"text": "El",
+"start": 2.72,
+"end": 2.8
+},
+{
+"text": "Spain",
+"start": 2.88,
+"end": 3.2
+},
+{
+"text": "Pick",
+"start": 3.28,
+"end": 3.44
+},
+{
+"text": "and",
+"start": 3.52,
+"end": 3.6
+},
+{
+"text": "Roll.",
+"start": 3.76,
+"end": 4.12
+},
+{
+"text": "Bloqueo",
+"start": 4.32,
+"end": 4.68
+},
+{
+"text": "directo",
+"start": 4.72,
+"end": 5.0
+},
+{
+"text": "arriba",
+"start": 5.04,
+"end": 5.52
+},
+{
+"text": "y,",
+"start": 5.6,
+"end": 5.653
+},
+{
+"text": "después,",
+"start": 5.68,
+"end": 6.36
+},
+{
+"text": "un",
+"start": 6.4,
+"end": 6.48
+},
+{
+"text": "bloqueo",
+"start": 6.56,
+"end": 6.88
+},
+{
+"text": "ciego",
+"start": 6.96,
+"end": 7.12
+},
+{
+"text": "al",
+"start": 7.2,
+"end": 7.28
+},
+{
+"text": "pívot",
+"start": 7.333,
+"end": 7.6
+},
+{
+"text": "que",
+"start": 7.68,
+"end": 7.76
+},
+{
+"text": "se",
+"start": 7.8,
+"end": 7.84
+},
+{
+"text": "hunde",
+"start": 7.92,
+"end": 8.16
+},
+{
+"text": "para",
+"start": 8.28,
+"end": 8.4
+},
+{
+"text": "frenar",
+"start": 8.453,
+"end": 8.72
+},
+{
+"text": "la",
+"start": 8.76,
+"end": 8.8
+},
+{
+"text": "continuación.",
+"start": 8.96,
+"end": 9.64
+},
+{
+"text": "Si",
+"start": 9.984,
+"end": 10.0
+},
+{
+"text": "el",
+"start": 10.04,
+"end": 10.08
+},
+{
+"text": "defensor",
+"start": 10.16,
+"end": 10.64
+},
+{
+"text": "del",
+"start": 10.68,
+"end": 10.72
+},
+{
+"text": "bloqueador",
+"start": 10.8,
+"end": 11.2
+},
+{
+"text": "ciego",
+"start": 11.28,
+"end": 11.52
+},
+{
+"text": "se",
+"start": 11.6,
+"end": 11.68
+},
+{
+"text": "queda",
+"start": 11.8,
+"end": 11.92
+},
+{
+"text": "con",
+"start": 12.0,
+"end": 12.08
+},
+{
+"text": "él,",
+"start": 12.16,
+"end": 12.48
+},
+{
+"text": "nadie",
+"start": 12.72,
+"end": 13.04
+},
+{
+"text": "recoge",
+"start": 13.12,
+"end": 13.44
+},
+{
+"text": "al",
+"start": 13.48,
+"end": 13.52
+},
+{
+"text": "que",
+"start": 13.56,
+"end": 13.6
+},
+{
+"text": "continúa.",
+"start": 13.68,
+"end": 14.491
+},
+{
+"text": "Pase",
+"start": 14.56,
+"end": 14.8
+},
+{
+"text": "picado.",
+"start": 14.92,
+"end": 15.48
+},
+{
+"text": "Dos",
+"start": 15.52,
+"end": 15.68
+},
+{
+"text": "puntos",
+"start": 15.76,
+"end": 16.08
+},
+{
+"text": "fáciles",
+"start": 16.12,
+"end": 16.48
+},
+{
+"text": "bajo",
+"start": 16.52,
+"end": 16.64
+},
+{
+"text": "el",
+"start": 16.72,
+"end": 16.8
+},
+{
+"text": "aro.",
+"start": 17.04,
+"end": 17.32
+},
+{
+"text": "Si",
+"start": 17.5,
+"end": 17.52
+},
+{
+"text": "salta",
+"start": 17.6,
+"end": 17.76
+},
+{
+"text": "a",
+"start": 17.84,
+"end": 17.867
+},
+{
+"text": "por",
+"start": 17.893,
+"end": 17.92
+},
+{
+"text": "el",
+"start": 17.96,
+"end": 18.0
+},
+{
+"text": "que",
+"start": 18.08,
+"end": 18.16
+},
+{
+"text": "continúa,",
+"start": 18.32,
+"end": 18.84
+},
+{
+"text": "el",
+"start": 18.88,
+"end": 18.96
+},
+{
+"text": "bloqueador",
+"start": 19.04,
+"end": 19.44
+},
+{
+"text": "se",
+"start": 19.52,
+"end": 19.6
+},
+{
+"text": "queda",
+"start": 19.72,
+"end": 19.84
+},
+{
+"text": "solo.",
+"start": 19.92,
+"end": 20.44
+},
+{
+"text": "Se",
+"start": 20.48,
+"end": 20.56
+},
+{
+"text": "abre",
+"start": 20.64,
+"end": 20.8
+},
+{
+"text": "a",
+"start": 20.84,
+"end": 20.88
+},
+{
+"text": "la",
+"start": 20.92,
+"end": 20.96
+},
+{
+"text": "línea",
+"start": 21.04,
+"end": 21.2
+},
+{
+"text": "de",
+"start": 21.28,
+"end": 21.36
+},
+{
+"text": "tres.",
+"start": 21.64,
+"end": 21.93
+},
+{
+"text": "Tiro",
+"start": 21.99,
+"end": 22.16
+},
+{
+"text": "liberado.",
+"start": 22.24,
+"end": 23.08
+},
+{
+"text": "Dos",
+"start": 23.253,
+"end": 23.28
+},
+{
+"text": "bloqueos,",
+"start": 23.36,
+"end": 24.12
+},
+{
+"text": "y",
+"start": 24.16,
+"end": 24.2
+},
+{
+"text": "un",
+"start": 24.24,
+"end": 24.32
+},
+{
+"text": "defensor",
+"start": 24.4,
+"end": 24.8
+},
+{
+"text": "de",
+"start": 24.84,
+"end": 24.88
+},
+{
+"text": "más",
+"start": 24.96,
+"end": 25.12
+},
+{
+"text": "para",
+"start": 25.2,
+"end": 25.28
+},
+{
+"text": "cubrir.",
+"start": 25.32,
+"end": 26.08
+},
+{
+"text": "La",
+"start": 26.16,
+"end": 26.2
+},
+{
+"text": "defensa",
+"start": 26.24,
+"end": 26.72
+},
+{
+"text": "tiene",
+"start": 26.76,
+"end": 26.96
+},
+{
+"text": "que",
+"start": 27.04,
+"end": 27.12
+},
+{
+"text": "conceder",
+"start": 27.2,
+"end": 27.52
+},
+{
+"text": "algo.",
+"start": 27.84,
+"end": 28.167
+},
+{
+"text": "¿Tú",
+"start": 28.233,
+"end": 28.48
+},
+{
+"text": "cómo",
+"start": 28.56,
+"end": 28.72
+},
+{
+"text": "lo",
+"start": 28.76,
+"end": 28.8
+},
+{
+"text": "defenderías?",
+"start": 28.88,
+"end": 29.76
+}
+]

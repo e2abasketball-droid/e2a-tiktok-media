@@ -1,10 +1,19 @@
 import '../theme'; // loads Anton + Inter from public/
 
-export const NAVY = '#0B1C3D';
-export const NAVY_DEEP = '#060F22';
-export const GOLD = '#C9A24D';
-export const GOLD_LIGHT = '#E6C374';
-export const GOLD_DEEP = '#A9842F';
+// 2026-12-03 (FBCV pilot): live bindings so an episode brand theme (src/t3d/brandTheme.ts) can swap the palette;
+// defaults unchanged.
+export let NAVY = '#0B1C3D';
+export let NAVY_DEEP = '#060F22';
+export let GOLD = '#C9A24D';
+export let GOLD_LIGHT = '#E6C374';
+export let GOLD_DEEP = '#A9842F';
+export const setProPalette = (p: {NAVY: string; NAVY_DEEP: string; GOLD: string; GOLD_LIGHT: string; GOLD_DEEP: string}) => {
+  NAVY = p.NAVY;
+  NAVY_DEEP = p.NAVY_DEEP;
+  GOLD = p.GOLD;
+  GOLD_LIGHT = p.GOLD_LIGHT;
+  GOLD_DEEP = p.GOLD_DEEP;
+};
 export const WHITE = '#FFFFFF';
 export const MUTED = 'rgba(255,255,255,0.66)';
 export const RED = '#E4572E';

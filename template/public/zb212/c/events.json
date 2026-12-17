@@ -1,0 +1,65 @@
+{
+ "version": "212-C-HIDDEN-WEAKNESS",
+ "fps": 30,
+ "voice": "/home/user/e2a-tiktok-media/template/public/zb212/c/voice.proc.wav",
+ "words": "/home/user/e2a-tiktok-media/template/tactical/episodes/zb212/zb212c.words.json",
+ "library": "/home/user/e2a-tiktok-media/template/public/sfx/e2a/library.json",
+ "density": {
+  "max_events": 10,
+  "max_impacts": 2
+ },
+ "design": "Technological and cinematic, never sci-fi: deep whoosh revealing the blind spot, discreet clicks on the defensive maps, progressive subtle riser into the advantage, soft swells on coverage transitions, clean accent on the inside alternative. No boom.",
+ "duration": 28.68,
+ "events": [
+  {
+   "id": "space",
+   "type": "SPACE_REVEAL",
+   "sound": "whoosh_deep_b",
+   "anchor": "peak",
+   "priority": 1,
+   "visual": "blind spot area revealed",
+   "t": 1.48
+  },
+  {
+   "id": "map1",
+   "type": "FORMATION_REVEAL",
+   "sound": "click_soft_b",
+   "t": 5.98,
+   "priority": 4,
+   "visual": "2-1-2 map on"
+  },
+  {
+   "id": "map2",
+   "type": "PLAYER_HIGHLIGHT",
+   "sound": "click_soft_b",
+   "t": 11.28,
+   "priority": 5,
+   "visual": "middle defender cell"
+  },
+  {
+   "id": "build",
+   "type": "PASS_REVEAL",
+   "sound": "riser_3s_subtle",
+   "t": 17.463,
+   "anchor": "end",
+   "priority": 2,
+   "visual": "advantage revealed"
+  },
+  {
+   "id": "inside",
+   "type": "OPTION_ACCENT",
+   "sound": "accent_inside_clean",
+   "t": 20.169,
+   "priority": 3,
+   "visual": "inside option revealed"
+  },
+  {
+   "id": "final",
+   "type": "FINAL_REVEAL",
+   "sound": "reveal_bloom",
+   "t": 26.05,
+   "priority": 2,
+   "visual": "final answer"
+  }
+ ]
+}

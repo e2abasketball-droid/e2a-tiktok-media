@@ -1,0 +1,253 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -18.74,
+ "voice_in": {
+  "I": -24.8,
+  "LRA": 3.9,
+  "TP": -6.3
+ },
+ "voice_out": {
+  "I": -16.3,
+  "LRA": 3.6,
+  "TP": -2.0
+ },
+ "lines": [
+  {
+   "text": "One off-ball screen. Two defensive reactions. And two ways to create an advantage at the rim.",
+   "phase": "A",
+   "target_off": 1.0,
+   "level_in_db": -18.31,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.35
+  },
+  {
+   "text": "This is the off-ball screen to seal.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.96,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.16
+  },
+  {
+   "text": "The action begins with five players spaced around the perimeter. Every movement has a purpose: clearing space, moving the defence, and preparing the off-ball screen.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.78,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.06
+  },
+  {
+   "text": "Player two cuts towards the basket, taking his defender with him and opening the side for player one.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.42,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.29
+  },
+  {
+   "text": "One advances into that space, passes to four in the corner, and continues towards the baseline.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.55,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.22
+  },
+  {
+   "text": "Meanwhile, three fills the top and five lifts on the opposite side to maintain spacing.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.51,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.22
+  },
+  {
+   "text": "Four returns the ball to one and immediately moves away to set an off-ball screen for three.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.96,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.87
+  },
+  {
+   "text": "As two clears towards the opposite corner, the paint opens up.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.95,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.19
+  },
+  {
+   "text": "Three must use the screen tightly, forcing the defence to make a decision.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.91,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.12
+  },
+  {
+   "text": "Option one: the switch.",
+   "phase": "A",
+   "target_off": 1.0,
+   "level_in_db": -19.45,
+   "gain_db": 0.2,
+   "level_out_rel_db": -0.54
+  },
+  {
+   "text": "If the defence switches, four's defender follows three towards the basket.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.26,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.47
+  },
+  {
+   "text": "Three's original defender is now responsible for four.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.52,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.3
+  },
+  {
+   "text": "Instead of remaining on the perimeter, four establishes inside position and presents a target in the paint.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.19,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.57
+  },
+  {
+   "text": "One recognises the advantage and delivers the pass.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.7,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.02
+  },
+  {
+   "text": "The cut from three is essential, because it moves the other defender away from the receiving space.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.68,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.08
+  },
+  {
+   "text": "Watch it again. Four keeps his defender on his back, protects the passing window, and finishes at the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.81,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.2
+  },
+  {
+   "text": "Option two: no switch.",
+   "phase": "A",
+   "target_off": 1.0,
+   "level_in_db": -19.39,
+   "gain_db": 0.15,
+   "level_out_rel_db": -0.44
+  },
+  {
+   "text": "But what happens if the defence stays with its original assignments?",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.93,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.17
+  },
+  {
+   "text": "If three's defender gets caught behind the screen, and four's defender stays attached to four, the cutting lane can open.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.99,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.21
+  },
+  {
+   "text": "This time, one looks directly for three, moving towards the basket.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.64,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.19
+  },
+  {
+   "text": "The same action creates a different advantage.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.13,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.37
+  },
+  {
+   "text": "And if a help defender rotates in time, that pass disappears, and the read changes again.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.59,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.04
+  },
+  {
+   "text": "Notice that the offence does not need to change the initial action.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.67,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.05
+  },
+  {
+   "text": "The difference is the defensive reaction.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.34,
+   "gain_db": 0.1,
+   "level_out_rel_db": -1.54
+  },
+  {
+   "text": "If the switch creates inside position for four, find four.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.85,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.02
+  },
+  {
+   "text": "If three gains an advantage on the cut, find three.",
+   "phase": "A",
+   "target_off": 0.5,
+   "level_in_db": -18.67,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.05
+  },
+  {
+   "text": "The passer must identify which player has the better scoring opportunity.",
+   "phase": "A",
+   "target_off": 0.5,
+   "level_in_db": -18.83,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.04
+  },
+  {
+   "text": "Clear the space. Maintain your spacing. Set the screen at the right angle. And most importantly, read the defence.",
+   "phase": "A",
+   "target_off": 0.5,
+   "level_in_db": -19.26,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.58
+  },
+  {
+   "text": "The goal is not to memorise the play. It is to understand where the advantage appears.",
+   "phase": "A",
+   "target_off": 0.5,
+   "level_in_db": -18.51,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.26
+  }
+ ],
+ "mix": {
+  "I": -14.5,
+  "LRA": 3.6,
+  "TP": -1.5
+ }
+}

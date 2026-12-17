@@ -1,0 +1,470 @@
+{
+"source": "ElevenLabs TTS word timings, flow CTaURiiv8W3IAI522lX7, generation f6ohWvgeHJuXvxglSGlM (tags removed)",
+"words": [
+{
+"text": "TRAP",
+"start": 0.092,
+"end": 0.332
+},
+{
+"text": "the",
+"start": 0.412,
+"end": 0.492
+},
+{
+"text": "defender.",
+"start": 0.612,
+"end": 1.252
+},
+{
+"text": "FREE",
+"start": 1.532,
+"end": 1.772
+},
+{
+"text": "the",
+"start": 1.852,
+"end": 1.932
+},
+{
+"text": "shooter.",
+"start": 2.012,
+"end": 2.612
+},
+{
+"text": "But",
+"start": 2.892,
+"end": 3.132
+},
+{
+"text": "what",
+"start": 3.212,
+"end": 3.292
+},
+{
+"text": "if",
+"start": 3.372,
+"end": 3.452
+},
+{
+"text": "they",
+"start": 3.532,
+"end": 3.772
+},
+{
+"text": "switch?",
+"start": 4.012,
+"end": 4.292
+},
+{
+"text": "Start",
+"start": 4.813,
+"end": 5.053
+},
+{
+"text": "in",
+"start": 5.133,
+"end": 5.173
+},
+{
+"text": "a",
+"start": 5.213,
+"end": 5.293
+},
+{
+"text": "box.",
+"start": 5.373,
+"end": 5.893
+},
+{
+"text": "Three",
+"start": 6.013,
+"end": 6.253
+},
+{
+"text": "uses",
+"start": 6.333,
+"end": 6.573
+},
+{
+"text": "a",
+"start": 6.653,
+"end": 6.733
+},
+{
+"text": "stagger",
+"start": 6.813,
+"end": 7.053
+},
+{
+"text": "screen",
+"start": 7.133,
+"end": 7.453
+},
+{
+"text": "from",
+"start": 7.533,
+"end": 7.693
+},
+{
+"text": "four",
+"start": 7.773,
+"end": 7.853
+},
+{
+"text": "and",
+"start": 7.933,
+"end": 8.093
+},
+{
+"text": "five,",
+"start": 8.173,
+"end": 8.573
+},
+{
+"text": "clearing",
+"start": 8.653,
+"end": 8.973
+},
+{
+"text": "out",
+"start": 9.053,
+"end": 9.213
+},
+{
+"text": "to",
+"start": 9.253,
+"end": 9.293
+},
+{
+"text": "the",
+"start": 9.373,
+"end": 9.453
+},
+{
+"text": "opposite",
+"start": 9.533,
+"end": 9.853
+},
+{
+"text": "wing.",
+"start": 9.933,
+"end": 10.293
+},
+{
+"text": "Now",
+"start": 10.553,
+"end": 10.573
+},
+{
+"text": "watch",
+"start": 10.653,
+"end": 10.893
+},
+{
+"text": "the",
+"start": 10.933,
+"end": 10.973
+},
+{
+"text": "screeners.",
+"start": 11.053,
+"end": 11.826
+},
+{
+"text": "They",
+"start": 11.88,
+"end": 11.933
+},
+{
+"text": "reposition,",
+"start": 12.013,
+"end": 12.733
+},
+{
+"text": "opening",
+"start": 12.813,
+"end": 13.053
+},
+{
+"text": "a",
+"start": 13.133,
+"end": 13.213
+},
+{
+"text": "gap",
+"start": 13.333,
+"end": 13.453
+},
+{
+"text": "for",
+"start": 13.533,
+"end": 13.693
+},
+{
+"text": "two",
+"start": 13.773,
+"end": 14.013
+},
+{
+"text": "to",
+"start": 14.093,
+"end": 14.173
+},
+{
+"text": "cut",
+"start": 14.293,
+"end": 14.413
+},
+{
+"text": "straight",
+"start": 14.573,
+"end": 14.813
+},
+{
+"text": "through.",
+"start": 14.893,
+"end": 15.253
+},
+{
+"text": "If",
+"start": 15.453,
+"end": 15.533
+},
+{
+"text": "the",
+"start": 15.573,
+"end": 15.613
+},
+{
+"text": "defender",
+"start": 15.733,
+"end": 16.093
+},
+{
+"text": "trails,",
+"start": 16.173,
+"end": 16.693
+},
+{
+"text": "the",
+"start": 16.733,
+"end": 16.893
+},
+{
+"text": "doors",
+"start": 17.053,
+"end": 17.213
+},
+{
+"text": "close",
+"start": 17.293,
+"end": 17.613
+},
+{
+"text": "behind",
+"start": 17.733,
+"end": 18.013
+},
+{
+"text": "him.",
+"start": 18.173,
+"end": 18.373
+},
+{
+"text": "One",
+"start": 18.413,
+"end": 18.653
+},
+{
+"text": "finds",
+"start": 18.813,
+"end": 19.053
+},
+{
+"text": "two",
+"start": 19.213,
+"end": 19.373
+},
+{
+"text": "for",
+"start": 19.413,
+"end": 19.453
+},
+{
+"text": "the",
+"start": 19.533,
+"end": 19.693
+},
+{
+"text": "open",
+"start": 19.773,
+"end": 20.093
+},
+{
+"text": "three.",
+"start": 20.253,
+"end": 20.573
+},
+{
+"text": "But",
+"start": 20.807,
+"end": 20.813
+},
+{
+"text": "if",
+"start": 20.853,
+"end": 20.893
+},
+{
+"text": "the",
+"start": 20.973,
+"end": 21.053
+},
+{
+"text": "defence",
+"start": 21.173,
+"end": 21.453
+},
+{
+"text": "switches",
+"start": 21.533,
+"end": 21.853
+},
+{
+"text": "out",
+"start": 21.933,
+"end": 22.013
+},
+{
+"text": "to",
+"start": 22.053,
+"end": 22.093
+},
+{
+"text": "the",
+"start": 22.173,
+"end": 22.253
+},
+{
+"text": "shooter,",
+"start": 22.333,
+"end": 22.933
+},
+{
+"text": "four",
+"start": 22.973,
+"end": 23.213
+},
+{
+"text": "slips",
+"start": 23.253,
+"end": 23.453
+},
+{
+"text": "inside.",
+"start": 23.533,
+"end": 24.293
+},
+{
+"text": "Read",
+"start": 24.333,
+"end": 24.493
+},
+{
+"text": "the",
+"start": 24.533,
+"end": 24.573
+},
+{
+"text": "rotation",
+"start": 24.893,
+"end": 25.213
+},
+{
+"text": "and",
+"start": 25.293,
+"end": 25.373
+},
+{
+"text": "attack",
+"start": 25.533,
+"end": 25.773
+},
+{
+"text": "the",
+"start": 25.853,
+"end": 25.933
+},
+{
+"text": "rim.",
+"start": 26.053,
+"end": 26.333
+},
+{
+"text": "Same",
+"start": 26.733,
+"end": 26.813
+},
+{
+"text": "setup.",
+"start": 27.133,
+"end": 27.506
+},
+{
+"text": "Two",
+"start": 27.56,
+"end": 27.613
+},
+{
+"text": "threats.",
+"start": 27.773,
+"end": 28.373
+},
+{
+"text": "Make",
+"start": 28.413,
+"end": 28.573
+},
+{
+"text": "the",
+"start": 28.613,
+"end": 28.653
+},
+{
+"text": "defence",
+"start": 28.773,
+"end": 29.213
+},
+{
+"text": "choose.",
+"start": 29.293,
+"end": 30.022
+},
+{
+"text": "Follow",
+"start": 30.093,
+"end": 30.413
+},
+{
+"text": "for",
+"start": 30.493,
+"end": 30.653
+},
+{
+"text": "more",
+"start": 30.773,
+"end": 30.893
+},
+{
+"text": "European",
+"start": 30.973,
+"end": 31.453
+},
+{
+"text": "basketball.",
+"start": 31.653,
+"end": 32.333
+}
+]
+}

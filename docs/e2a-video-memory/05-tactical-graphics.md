@@ -50,3 +50,10 @@ are anchors — never reuse them for players (passLane uses `src/dst`).
 Make `legLoad`/`pivotArc` data-driven from pose (which leg is loaded), standardise them for technique videos;
 coverage schemes for box-and-one/1-3-1 half court beyond arrow; floor compass; avoid labels behind legs (BLOB V2 SWITCH?);
 `area2` greyish tone fix.
+
+## 6. VISUAL SYSTEM V2 (Triple Impact V2, 2026-12-10) [CODE]
+Opt-in `ov3` types in `src/t3d/zonev2.tsx`: `respCells` (Individual Responsibility Map V2 + `merge` = Defensive Coverage Merge V2)
+and `driveWindow` (Dynamic Space Compression V2, wedge length = real free distance). Python helpers in
+`tactical/episodes/ti/v2/v2_lib.py`: `count_ov` (Formation Counting V2: chain + rings on exactly the 2, then the 3; numbers placed
+off players), `mcam` (Mobile-First camera), `droute` (rotation trail), `threat`, `corner_zone`. Rules: surfaces are illustrative
+(never % or probability); max 2 overlays at once still applies; old numbers removed when the new count appears.

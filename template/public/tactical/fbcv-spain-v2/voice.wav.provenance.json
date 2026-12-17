@@ -1,0 +1,5 @@
+{
+ "licence_key": "voice/elevenlabs/fbcv-reel-es",
+ "source": "voice-raw.mp3 + room-tone pauses (scripts/tactical-voice.py, episode fbcv-spain-pnr-reel-es-v2)",
+ "sha256": "55f48a84e0ee06c43ae6084207f008d486b234fae873e0eea0add95072529618"
+}

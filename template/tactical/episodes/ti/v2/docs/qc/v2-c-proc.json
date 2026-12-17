@@ -1,0 +1,680 @@
+{
+ "stage": "processed",
+ "file": "public/ti/v2/c/voice.proc.wav",
+ "duration": 34.5,
+ "speech_db": -27.2,
+ "first_word": 0.45,
+ "last_word_end": 31.74,
+ "gaps": [
+  {
+   "t0": 0.453,
+   "t1": 0.573,
+   "align_gap": 0.12,
+   "dur": 0.01,
+   "after": "Why",
+   "before": "doesn't",
+   "class": "MICRO",
+   "min_db": -29.3
+  },
+  {
+   "t0": 0.853,
+   "t1": 0.933,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "doesn't",
+   "before": "every",
+   "class": "MICRO",
+   "min_db": -31.2
+  },
+  {
+   "t0": 1.253,
+   "t1": 1.333,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "every",
+   "before": "team",
+   "class": "MICRO",
+   "min_db": -31.1
+  },
+  {
+   "t0": 1.893,
+   "t1": 1.973,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "defend",
+   "before": "like",
+   "class": "MICRO",
+   "min_db": -39.4
+  },
+  {
+   "t0": 2.053,
+   "t1": 2.133,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "like",
+   "before": "this?",
+   "class": "MICRO",
+   "min_db": -36.9
+  },
+  {
+   "t0": 2.573,
+   "t1": 3.0,
+   "align_gap": 0.427,
+   "dur": 0.3,
+   "after": "this?",
+   "before": "Because",
+   "class": "NATURAL",
+   "min_db": -109.3
+  },
+  {
+   "t0": 3.32,
+   "t1": 3.4,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "Because",
+   "before": "no",
+   "class": "MICRO",
+   "min_db": -25.5
+  },
+  {
+   "t0": 3.56,
+   "t1": 3.64,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "no",
+   "before": "zone",
+   "class": "MICRO",
+   "min_db": -31.8
+  },
+  {
+   "t0": 3.96,
+   "t1": 4.16,
+   "align_gap": 0.2,
+   "dur": 0.0,
+   "after": "zone",
+   "before": "protects",
+   "class": "MICRO",
+   "min_db": -42.0
+  },
+  {
+   "t0": 4.76,
+   "t1": 4.84,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "every",
+   "before": "space",
+   "class": "MICRO",
+   "min_db": -34.8
+  },
+  {
+   "t0": 5.24,
+   "t1": 5.4,
+   "align_gap": 0.16,
+   "dur": 0.02,
+   "after": "space",
+   "before": "equally.",
+   "class": "MICRO",
+   "min_db": -56.4
+  },
+  {
+   "t0": 6.26,
+   "t1": 6.34,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "All",
+   "before": "five",
+   "class": "MICRO",
+   "min_db": -39.8
+  },
+  {
+   "t0": 6.5,
+   "t1": 6.62,
+   "align_gap": 0.12,
+   "dur": 0.0,
+   "after": "five",
+   "before": "defenders",
+   "class": "MICRO",
+   "min_db": -43.1
+  },
+  {
+   "t0": 7.06,
+   "t1": 7.14,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "defenders",
+   "before": "work",
+   "class": "MICRO",
+   "min_db": -38.4
+  },
+  {
+   "t0": 7.3,
+   "t1": 7.42,
+   "align_gap": 0.12,
+   "dur": 0.0,
+   "after": "work",
+   "before": "together,",
+   "class": "MICRO",
+   "min_db": -55.0
+  },
+  {
+   "t0": 8.273,
+   "t1": 8.353,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "but",
+   "before": "their",
+   "class": "MICRO",
+   "min_db": -39.3
+  },
+  {
+   "t0": 8.433,
+   "t1": 8.513,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "their",
+   "before": "starting",
+   "class": "MICRO",
+   "min_db": -35.0
+  },
+  {
+   "t0": 8.833,
+   "t1": 8.913,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "starting",
+   "before": "positions",
+   "class": "MICRO",
+   "min_db": -28.2
+  },
+  {
+   "t0": 9.473,
+   "t1": 9.553,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "positions",
+   "before": "change",
+   "class": "MICRO",
+   "min_db": -57.1
+  },
+  {
+   "t0": 9.873,
+   "t1": 9.953,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "change",
+   "before": "what",
+   "class": "MICRO",
+   "min_db": -33.7
+  },
+  {
+   "t0": 10.033,
+   "t1": 10.113,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "what",
+   "before": "they",
+   "class": "MICRO",
+   "min_db": -43.8
+  },
+  {
+   "t0": 10.193,
+   "t1": 10.353,
+   "align_gap": 0.16,
+   "dur": 0.0,
+   "after": "they",
+   "before": "prioritise.",
+   "class": "MICRO",
+   "min_db": -50.1
+  },
+  {
+   "t0": 11.443,
+   "t1": 11.563,
+   "align_gap": 0.12,
+   "dur": 0.0,
+   "after": "A",
+   "before": "two-three",
+   "class": "MICRO",
+   "min_db": -53.9
+  },
+  {
+   "t0": 12.003,
+   "t1": 12.083,
+   "align_gap": 0.08,
+   "dur": 0.01,
+   "after": "two-three",
+   "before": "puts",
+   "class": "MICRO",
+   "min_db": -32.6
+  },
+  {
+   "t0": 12.323,
+   "t1": 12.403,
+   "align_gap": 0.08,
+   "dur": 0.03,
+   "after": "puts",
+   "before": "two",
+   "class": "MICRO",
+   "min_db": -62.5
+  },
+  {
+   "t0": 12.563,
+   "t1": 12.643,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "two",
+   "before": "players",
+   "class": "MICRO",
+   "min_db": -26.7
+  },
+  {
+   "t0": 12.963,
+   "t1": 13.043,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "players",
+   "before": "high",
+   "class": "MICRO",
+   "min_db": -37.2
+  },
+  {
+   "t0": 13.363,
+   "t1": 13.483,
+   "align_gap": 0.12,
+   "dur": 0.0,
+   "after": "high",
+   "before": "and",
+   "class": "MICRO",
+   "min_db": -49.9
+  },
+  {
+   "t0": 13.603,
+   "t1": 13.683,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "and",
+   "before": "three",
+   "class": "MICRO",
+   "min_db": -43.8
+  },
+  {
+   "t0": 13.923,
+   "t1": 14.003,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "three",
+   "before": "near",
+   "class": "MICRO",
+   "min_db": -28.4
+  },
+  {
+   "t0": 14.083,
+   "t1": 14.163,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "near",
+   "before": "the",
+   "class": "MICRO",
+   "min_db": -26.6
+  },
+  {
+   "t0": 14.243,
+   "t1": 14.523,
+   "align_gap": 0.28,
+   "dur": 0.0,
+   "after": "the",
+   "before": "basket,",
+   "class": "MICRO",
+   "min_db": -56.5
+  },
+  {
+   "t0": 14.843,
+   "t1": 14.98,
+   "align_gap": 0.137,
+   "dur": 0.15,
+   "after": "basket,",
+   "before": "giving",
+   "class": "NATURAL",
+   "min_db": -105.0
+  },
+  {
+   "t0": 15.22,
+   "t1": 15.3,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "giving",
+   "before": "you",
+   "class": "MICRO",
+   "min_db": -27.0
+  },
+  {
+   "t0": 15.38,
+   "t1": 15.5,
+   "align_gap": 0.12,
+   "dur": 0.0,
+   "after": "you",
+   "before": "more",
+   "class": "MICRO",
+   "min_db": -24.9
+  },
+  {
+   "t0": 15.62,
+   "t1": 15.74,
+   "align_gap": 0.12,
+   "dur": 0.0,
+   "after": "more",
+   "before": "help",
+   "class": "MICRO",
+   "min_db": -26.8
+  },
+  {
+   "t0": 15.86,
+   "t1": 16.1,
+   "align_gap": 0.24,
+   "dur": 0.0,
+   "after": "help",
+   "before": "inside",
+   "class": "MICRO",
+   "min_db": -34.7
+  },
+  {
+   "t0": 16.34,
+   "t1": 16.42,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "inside",
+   "before": "against",
+   "class": "MICRO",
+   "min_db": -37.1
+  },
+  {
+   "t0": 16.74,
+   "t1": 16.86,
+   "align_gap": 0.12,
+   "dur": 0.01,
+   "after": "against",
+   "before": "teams",
+   "class": "MICRO",
+   "min_db": -36.4
+  },
+  {
+   "t0": 18.58,
+   "t1": 18.66,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "move",
+   "before": "the",
+   "class": "MICRO",
+   "min_db": -34.6
+  },
+  {
+   "t0": 18.74,
+   "t1": 18.9,
+   "align_gap": 0.16,
+   "dur": 0.0,
+   "after": "the",
+   "before": "ball",
+   "class": "MICRO",
+   "min_db": -44.6
+  },
+  {
+   "t0": 19.06,
+   "t1": 19.14,
+   "align_gap": 0.08,
+   "dur": 0.05,
+   "after": "ball",
+   "before": "outside.",
+   "class": "MICRO",
+   "min_db": -75.5
+  },
+  {
+   "t0": 20.163,
+   "t1": 20.323,
+   "align_gap": 0.16,
+   "dur": 0.0,
+   "after": "A",
+   "before": "three-two",
+   "class": "MICRO",
+   "min_db": -43.2
+  },
+  {
+   "t0": 21.363,
+   "t1": 21.443,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "three",
+   "before": "defenders",
+   "class": "MICRO",
+   "min_db": -26.9
+  },
+  {
+   "t0": 21.923,
+   "t1": 22.003,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "defenders",
+   "before": "higher",
+   "class": "MICRO",
+   "min_db": -36.5
+  },
+  {
+   "t0": 22.563,
+   "t1": 22.643,
+   "align_gap": 0.08,
+   "dur": 0.02,
+   "after": "and",
+   "before": "two",
+   "class": "MICRO",
+   "min_db": -67.8
+  },
+  {
+   "t0": 23.123,
+   "t1": 23.363,
+   "align_gap": 0.24,
+   "dur": 0.0,
+   "after": "the",
+   "before": "basket,",
+   "class": "MICRO",
+   "min_db": -46.8
+  },
+  {
+   "t0": 23.763,
+   "t1": 23.87,
+   "align_gap": 0.107,
+   "dur": 0.13,
+   "after": "basket,",
+   "before": "helping",
+   "class": "NATURAL",
+   "min_db": -103.6
+  },
+  {
+   "t0": 24.11,
+   "t1": 24.19,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "helping",
+   "before": "you",
+   "class": "MICRO",
+   "min_db": -24.9
+  },
+  {
+   "t0": 24.27,
+   "t1": 24.47,
+   "align_gap": 0.2,
+   "dur": 0.0,
+   "after": "you",
+   "before": "pressure",
+   "class": "MICRO",
+   "min_db": -55.2
+  },
+  {
+   "t0": 24.83,
+   "t1": 24.91,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "wing",
+   "before": "shooters,",
+   "class": "MICRO",
+   "min_db": -26.8
+  },
+  {
+   "t0": 25.75,
+   "t1": 25.857,
+   "align_gap": 0.107,
+   "dur": 0.0,
+   "after": "while",
+   "before": "leaving",
+   "class": "MICRO",
+   "min_db": -27.6
+  },
+  {
+   "t0": 26.23,
+   "t1": 26.43,
+   "align_gap": 0.2,
+   "dur": 0.0,
+   "after": "more",
+   "before": "responsibility",
+   "class": "MICRO",
+   "min_db": -56.5
+  },
+  {
+   "t0": 27.11,
+   "t1": 27.19,
+   "align_gap": 0.08,
+   "dur": 0.01,
+   "after": "in",
+   "before": "the",
+   "class": "MICRO",
+   "min_db": -28.8
+  },
+  {
+   "t0": 27.27,
+   "t1": 27.39,
+   "align_gap": 0.12,
+   "dur": 0.01,
+   "after": "the",
+   "before": "corners.",
+   "class": "MICRO",
+   "min_db": -33.4
+  },
+  {
+   "t0": 28.38,
+   "t1": 28.46,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "five",
+   "before": "defenders,",
+   "class": "MICRO",
+   "min_db": -40.7
+  },
+  {
+   "t0": 29.287,
+   "t1": 29.39,
+   "align_gap": 0.103,
+   "dur": 0.14,
+   "after": "defenders,",
+   "before": "different",
+   "class": "NATURAL",
+   "min_db": -103.9
+  },
+  {
+   "t0": 29.497,
+   "t1": 29.577,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "different",
+   "before": "spaces.",
+   "class": "MICRO",
+   "min_db": -41.9
+  },
+  {
+   "t0": 30.337,
+   "t1": 30.54,
+   "align_gap": 0.203,
+   "dur": 0.24,
+   "after": "spaces.",
+   "before": "Which",
+   "class": "NATURAL",
+   "min_db": -108.8
+  },
+  {
+   "t0": 31.02,
+   "t1": 31.1,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "would",
+   "before": "you",
+   "class": "MICRO",
+   "min_db": -25.0
+  },
+  {
+   "t0": 31.18,
+   "t1": 31.26,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "you",
+   "before": "use?",
+   "class": "MICRO",
+   "min_db": -29.4
+  }
+ ],
+ "clipped_samples": 0,
+ "in_word_jumps": [
+  {
+   "word": "every",
+   "t": 0.93,
+   "jump_db": 18.0
+  },
+  {
+   "word": "equally.",
+   "t": 5.4,
+   "jump_db": 43.3
+  },
+  {
+   "word": "together,",
+   "t": 7.42,
+   "jump_db": 19.5
+  },
+  {
+   "word": "puts",
+   "t": 12.08,
+   "jump_db": 18.1
+  },
+  {
+   "word": "rim.",
+   "t": 17.7,
+   "jump_db": 24.6
+  },
+  {
+   "word": "and",
+   "t": 22.4,
+   "jump_db": 20.6
+  },
+  {
+   "word": "basket,",
+   "t": 23.36,
+   "jump_db": 19.7
+  },
+  {
+   "word": "shooters,",
+   "t": 24.91,
+   "jump_db": 18.7
+  },
+  {
+   "word": "corners.",
+   "t": 27.39,
+   "jump_db": 19.5
+  },
+  {
+   "word": "use?",
+   "t": 31.26,
+   "jump_db": 18.1
+  }
+ ],
+ "summary": {
+  "MICRO": 56,
+  "NATURAL": 5
+ },
+ "sum_pause_s": 0.54,
+ "verdict": "PASS",
+ "perceptual_listening": "PENDING (human)"
+}

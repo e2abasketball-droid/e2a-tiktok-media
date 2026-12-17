@@ -1,0 +1,493 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -18.96,
+ "voice_in": {
+  "I": -25.1,
+  "LRA": 6.8,
+  "TP": -4.7
+ },
+ "voice_out": {
+  "I": -16.3,
+  "LRA": 6.6,
+  "TP": -2.0
+ },
+ "lines": [
+  {
+   "text": "You don't need the ball to create an advantage. Most of the game, you play without it.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.87,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.08
+  },
+  {
+   "text": "In European basketball, moving without the ball is a skill: timing, spacing, and reading your defender.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.34,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.63
+  },
+  {
+   "text": "Moving all the time is not the same as moving well. Sometimes the best move is to stay still.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.96,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.0
+  },
+  {
+   "text": "Before you move, read three things: your defender, the pressure, and the ball.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.23,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.33
+  },
+  {
+   "text": "He denies, with a hand in the passing lane. Go behind him: backdoor.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.14,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.39
+  },
+  {
+   "text": "He plays you straight up. Walk him in, and come back out: a V-cut.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.86,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.02
+  },
+  {
+   "text": "He sags off toward the paint. Stay wide. The catch is already there.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.27,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.47
+  },
+  {
+   "text": "Same player, same spot, three decisions. Your defender tells you which one.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.8,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.97
+  },
+  {
+   "text": "The V-cut. Use it when your defender is close, and the passer needs a target.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.63,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.24
+  },
+  {
+   "text": "Walk him toward the basket. Slow, so he follows.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.6,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.67
+  },
+  {
+   "text": "Plant the inside foot, and explode back out. Change of speed, change of direction.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.02,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.17
+  },
+  {
+   "text": "The pass leaves as you push off, and meets you at the spot.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.18,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.71
+  },
+  {
+   "text": "Catch with your feet set and your chest to the rim. Now you are a threat.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.13,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.23
+  },
+  {
+   "text": "The backdoor cut. The answer to denial.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.96,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.13
+  },
+  {
+   "text": "Your defender jumps into the passing lane. Take a step up, so he commits.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.75,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.03
+  },
+  {
+   "text": "Then plant, and cut hard behind him, to the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.65,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.15
+  },
+  {
+   "text": "The passer reads the same denial: a bounce pass, away from the defender.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.87,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.01
+  },
+  {
+   "text": "It only works if the paint is empty. Spacing keeps the lane open for the cut.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.19,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.35
+  },
+  {
+   "text": "The L-cut. You start near the block.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.26,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.38
+  },
+  {
+   "text": "Walk up the lane line to the elbow. Your defender follows, on your back.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.51,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.34
+  },
+  {
+   "text": "At the elbow, cut sharply out to the wing. The right angle creates the space.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.67,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.27
+  },
+  {
+   "text": "If he jumps over the top to deny, plant, and go back to the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.6,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.25
+  },
+  {
+   "text": "The forty-five degree cut. From the wing, at an angle to the rim, in front of your defender.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.92,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.04
+  },
+  {
+   "text": "Use it when he plays behind you, or relaxes off the ball.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.22,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.85
+  },
+  {
+   "text": "Step out, then cut at forty-five degrees. Now you are between him and the ball.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.97,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.13
+  },
+  {
+   "text": "Show a target hand. The pass leads you to the rim, and you finish with two steps.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.26,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.31
+  },
+  {
+   "text": "Baseline cuts. The weak-side corner is the hardest player to guard.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.75,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.88
+  },
+  {
+   "text": "When the ball goes middle, his defender turns his head to help.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.83,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.12
+  },
+  {
+   "text": "That is the moment. Cut along the baseline, behind his back.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.12,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.38
+  },
+  {
+   "text": "Arrive when the driver can see you. Too early, and the help is still there.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.31,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.63
+  },
+  {
+   "text": "Relocating after a pass. The pass is not the end of your job.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.8,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.16
+  },
+  {
+   "text": "If your defender turns to the ball, cut in front of him. Give and go.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.99,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.77
+  },
+  {
+   "text": "If he stays between you and the ball, cut through, and fill the empty corner.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.1,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.92
+  },
+  {
+   "text": "Pass, read, move. Never pass and watch.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.37,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.48
+  },
+  {
+   "text": "Moving during penetration. The drive changes every spot.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.46,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.58
+  },
+  {
+   "text": "Baseline drive. The corner lifts to the wing, behind the ball.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.78,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.11
+  },
+  {
+   "text": "The top player slides behind the drive, as a safety outlet.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.86,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.03
+  },
+  {
+   "text": "The weak-side corner reads his man. He helps, so the baseline cut is open.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.15,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.24
+  },
+  {
+   "text": "Middle drive. The wing in front of the driver drifts away, and stays in his vision.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.58,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.42
+  },
+  {
+   "text": "Never move into the driving lane. Clear it.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.3,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.7
+  },
+  {
+   "text": "Combining cuts and spacing. A full possession, five against five, at game speed.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.22,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.47
+  },
+  {
+   "text": "Pass and cut. The defender stays between, so the cutter keeps going, and the floor refills behind him.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.74,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.2
+  },
+  {
+   "text": "The ball swings. The wing is denied, so he goes backdoor.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.66,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.26
+  },
+  {
+   "text": "The corner defender helps. The corner stayed deep, and the kick-out is open.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.11,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.16
+  },
+  {
+   "text": "Possession two.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.23,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.43
+  },
+  {
+   "text": "The drive goes baseline. The corner lifts, the top slides behind, and the weak-side corner cuts behind his helper.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.99,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.09
+  },
+  {
+   "text": "Watch the left wing. His defender is not helping, so he holds his spot. That is a decision too.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.91,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.04
+  },
+  {
+   "text": "Cutting without reading the defender. He is already in help, and the cut runs into him.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.36,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.6
+  },
+  {
+   "text": "The right way: he sags, so stay wide and catch.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.76,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.87
+  },
+  {
+   "text": "Poor timing. The cutter arrives before the passer is ready. The window closes.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.97,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.02
+  },
+  {
+   "text": "The right way: cut when the passer can deliver.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.79,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.93
+  },
+  {
+   "text": "Cutting into occupied space. Two attackers in one spot, and one defender guards both.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.1,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.21
+  },
+  {
+   "text": "The right way: fill the empty space.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.01,
+   "gain_db": 0.55,
+   "level_out_rel_db": -1.5
+  },
+  {
+   "text": "Standing still after passing. Your defender is free to help.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.77,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.01
+  },
+  {
+   "text": "The right way: pass, then cut or relocate.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.38,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.56
+  },
+  {
+   "text": "Moving into a teammate's driving lane. You bring your defender with you.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.02,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.03
+  },
+  {
+   "text": "The right way: clear the lane, and stay ready for the kick-out.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.45,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.52
+  },
+  {
+   "text": "Read your defender. Time your cut with the pass. Fill empty spaces. Move after every pass. Stay out of the driving lane. And when the advantage is already there, hold your spot.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.08,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.11
+  },
+  {
+   "text": "E2A Learn. More than a game.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.82,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.26
+  }
+ ],
+ "mix": {
+  "I": -14.6,
+  "LRA": 8.7,
+  "TP": -1.5
+ }
+}

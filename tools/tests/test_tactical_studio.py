@@ -28,7 +28,7 @@ UTC = dt.timezone.utc
 CID = "E2A-TACTICAL-2026-11-20-V01"
 CID2 = "E2A-TACTICAL-2026-11-20-V02"
 REAL_RB = os.path.join(HERE, "fixtures", "metricool_readback_2026-11-13_20.json")
-OK_LIC = {k: {"commercial_use": True} for k in ("voice/*", "music/*", "sfx/*", "3d/procedural", "anton.woff2", "inter.woff2", "e2a_logo_white.png")}
+OK_LIC = {k: {"commercial_use": True} for k in ("voice/*", "music/*", "sfx/*", "3d/procedural", "anton.woff2", "inter.woff2", "e2a_logo_2026")}
 SCRIPT = """HOOK: Stop guarding the ball. Watch the corner.
 SETUP: The pin-down starts with the shooter buried in the corner and his defender on his hip.
 CASE A: If the defender trails the screen, the shooter curls to the rim before the help arrives.
@@ -296,6 +296,24 @@ class TestSelectionAndScript(Base):
         with self.assertRaises(ts.StudioError):
             ts.freeze_script(self.st, CID, "s2", long)
         self.assertTrue(ts.script_check(SCRIPT)["ok"], ts.script_check(SCRIPT))
+
+    def test_script_pcd_sheet_gate(self):
+        """2026-11-20 PCD method: a script that points to its PCD sheet is refused until the sheet is complete;
+        the Double Drag V2 sheet (the worked example) passes; a script without the line keeps working."""
+        self.assertEqual(ts.script_check(SCRIPT)["pcd"]["status"], "absent")
+        sys.path.insert(0, os.path.join(ts.ROOT, "tools"))
+        import pcd
+        blank = os.path.join(self.tmp, "blank-pcd.md")
+        pcd.new("test-cid", blank)
+        r = ts.script_check(f"PCD: {blank}\n" + SCRIPT)
+        self.assertFalse(r["ok"]); self.assertEqual(r["pcd"]["status"], "incomplete")
+        example = "produccion/tactical/pcd/double-drag-transicion-V2.md"
+        r = ts.script_check(f"PCD: {example}\n" + SCRIPT)
+        self.assertTrue(r["ok"], r); self.assertEqual(r["pcd"]["status"], "ok")
+        self.assertTrue(pcd.check(os.path.join(ts.ROOT, example), "render")["ok"])
+        self.assertNotIn("PCD", ts.spoken_text(f"PCD: {example}\n" + SCRIPT))
+        r = ts.script_check("PCD: produccion/tactical/pcd/does-not-exist.md\n" + SCRIPT)
+        self.assertFalse(r["ok"])
 
     def test_script_changed_after_freeze_is_refused(self):
         self.drive(CID, "scripted")

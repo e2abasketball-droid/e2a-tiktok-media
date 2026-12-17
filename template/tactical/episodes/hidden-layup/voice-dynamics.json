@@ -1,0 +1,54 @@
+{
+ "lines": [
+  [
+   "The first screen? That's not even the real play.",
+   1.0,
+   "A"
+  ],
+  [
+   "This is a screen-the-screener inbound.",
+   0.5,
+   "A"
+  ],
+  [
+   "Four sets the first screen, and the corner cut pulls two defenders.",
+   0.0,
+   "B"
+  ],
+  [
+   "But watch the screener...",
+   0.0,
+   "C"
+  ],
+  [
+   "Five steps across...",
+   0.5,
+   "C"
+  ],
+  [
+   "and now FOUR is the cutter!",
+   1.0,
+   "D"
+  ],
+  [
+   "His defender runs straight into the second screen...",
+   0.5,
+   "D"
+  ],
+  [
+   "and the inbounder finds him at the rim!",
+   1.0,
+   "D"
+  ],
+  [
+   "That's screen-the-screener.",
+   0.0,
+   "E"
+  ],
+  [
+   "The first screen sets up the second.",
+   0.5,
+   "E"
+  ]
+ ]
+}

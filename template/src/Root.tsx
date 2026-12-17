@@ -7,7 +7,13 @@ import {Pro, proDuration} from './pro/Pro';
 import type {Episode} from './pro/types';
 import pilot from '../episodes/pilot.json';
 import {Probe} from './t3d/Probe';
+import {E2ACinematic, cinematicDuration} from './cinematic/E2ACinematic';
+import type {Cinematic} from './cinematic/E2ACinematic';
+import {AnimLab, animLabFrames} from './t3d/AnimLab';
+import {ChoreoLab} from './t3d/ChoreoLab';
+import euroA from '../tactical/plays/euro-a.json';
 import {Tactical3D, tactical3dDuration} from './t3d/Tactical3D';
+import {E2ALearn} from './learn/E2ALearn';
 import {staggerEpisode, staggerEpisodeV2} from './t3d/episode';
 import {Tactical, tacticalDuration} from './tactical/Tactical';
 import type {TacticalEpisode} from './tactical/edit';
@@ -29,6 +35,17 @@ const Daily: React.FC<DailyProps> = ({n, words}) => {
 
 export const Root: React.FC = () => (
   <>
+    {/* E2A Premium Sports Motion Graphics Library v1 (2026-12-13, Elevator V2): render with --props=<cinematic>.json */}
+    <Composition
+      id="E2ACinematic"
+      component={E2ACinematic}
+      durationInFrames={300}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={{fps: 30, duration: 10, segs: []} as Cinematic}
+      calculateMetadata={({props}) => ({fps: props.fps ?? 30, durationInFrames: cinematicDuration(props)})}
+    />
     {/* legacy v1 template (40-58 s videos): kept so older instructions still render */}
     <Composition id="Main" component={Main} durationInFrames={1660} fps={FPS} width={1080} height={1920} />
     <Composition
@@ -96,6 +113,50 @@ export const Root: React.FC = () => (
         return {fps, durationInFrames: Math.ceil(tactical3dDuration(props.episode) * fps)};
       }}
     />
+    {/* 2026-12-03 (FBCV pilot): the same engine in 16:9 for long-form educational videos (opt-in composition) */}
+    <Composition
+      id="Tactical3DLandscape"
+      component={Tactical3D}
+      durationInFrames={30 * 34}
+      fps={30}
+      width={1920}
+      height={1080}
+      defaultProps={{episode: staggerEpisodeV2}}
+      calculateMetadata={({props}) => {
+        const fps = props.episode.fps ?? 30;
+        return {fps, durationInFrames: Math.ceil(tactical3dDuration(props.episode) * fps)};
+      }}
+    />
+    {/* 2026-12-08 E2A LEARN (premium 16:9 library, pilot E2AL-001): Tactical3D + the reusable Learn graphic layer. Additive. */}
+    <Composition
+      id="E2ALearn"
+      component={E2ALearn}
+      durationInFrames={30 * 10}
+      fps={30}
+      width={1920}
+      height={1080}
+      defaultProps={{episode: staggerEpisodeV2 as unknown as Record<string, unknown>, learn: []}}
+      calculateMetadata={({props}) => {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const ep = props.episode as any;
+        return {fps: ep.fps ?? 30, durationInFrames: Math.ceil(tactical3dDuration(ep) * (ep.fps ?? 30))};
+      }}
+    />
+    <Composition
+      id="ChoreoLab"
+      component={ChoreoLab}
+      durationInFrames={300}
+      fps={30}
+      width={1080}
+      height={1080}
+      defaultProps={{play: euroA as never, view: 'side', t0: 1.0, t1: 3.4, rate: 0.5}}
+      calculateMetadata={({props}) => ({durationInFrames: Math.ceil(((props.t1 - props.t0) / props.rate) * 30) + 1})}
+    />
+    <Composition id="ChoreoLabV" component={ChoreoLab} durationInFrames={30} fps={30} width={1080} height={1920} defaultProps={{play: euroA as never, view: 'side', t0: 1.0, t1: 3.4, rate: 0.5}} />
+    <Composition id="AnimLab" component={AnimLab} durationInFrames={30} fps={30} width={1080} height={1920} defaultProps={{play: euroA as never, t0: 0, t1: 1, rate: 1, cams: []}}
+      calculateMetadata={({props}) => ({durationInFrames: animLabFrames(props)})} />
+    <Composition id="AnimLabSq" component={AnimLab} durationInFrames={30} fps={30} width={1080} height={1080} defaultProps={{play: euroA as never, t0: 0, t1: 1, rate: 1, cams: []}}
+      calculateMetadata={({props}) => ({durationInFrames: animLabFrames(props)})} />
     <Composition id="Probe3D" component={Probe} durationInFrames={300} fps={60} width={1080} height={1920} defaultProps={{cam: 'broadcast'}} />
   </>
 );

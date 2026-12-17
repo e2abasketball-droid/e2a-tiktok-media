@@ -1,0 +1,54 @@
+{
+ "script": "template/tactical/episodes/zb212/script-c.json",
+ "audio": "template/public/zb212/nathaniel-zb212-c-take-raw.mp3",
+ "prompt": {
+  "sent_to_elevenlabs": "[intriguing, urgent coach] The two-one-two zone has a blind spot. Attack it! [fast, energetic, confident coach] When the ball moves to the wing, the defence shifts and the opposite low defender has to protect the inside. Send your shooter to the far corner and use your big man to screen that defender's recovery. Now skip the ball across. If the screen buys enough time, take the corner three. But watch what happens if he recovers. The screener can open inside. Find him before the help closes the gap. Shift the zone. Screen the recovery. Attack the space.",
+  "spoken_text": "The two-one-two zone has a blind spot. Attack it! When the ball moves to the wing, the defence shifts and the opposite low defender has to protect the inside. Send your shooter to the far corner and use your big man to screen that defender's recovery. Now skip the ball across. If the screen buys enough time, take the corner three. But watch what happens if he recovers. The screener can open inside. Find him before the help closes the gap. Shift the zone. Screen the recovery. Attack the space.",
+  "forbidden_hits": [],
+  "verdict": "PASS"
+ },
+ "selfsim": {
+  "max": 0.59,
+  "at": [
+   11.0,
+   24.25
+  ],
+  "verdict": "PASS"
+ },
+ "words": {
+  "expected_n": 92,
+  "heard_n": 92,
+  "diffs": [
+   {
+    "op": "replace",
+    "expected": "defence",
+    "heard": "defense"
+   }
+  ],
+  "heard_text": "The two-one-two zone has a blind spot. Attack it! When the ball moves to the wing, the defense shifts and the opposite low defender has to protect the inside. Send your shooter to the far corner and use your big man to screen that defender's recovery. Now skip the ball across. If the screen buys enough time, take the corner three. But watch what happens if he recovers. The screener can open inside. Find him before the help closes the gap. Shift the zone, screen the recovery, attack the space.",
+  "verdict": "FAIL"
+ },
+ "repeats": {
+  "extra_repeated_4grams": [],
+  "verdict": "PASS"
+ },
+ "ending": {
+  "expected_last": "attack the space",
+  "heard_last": "attack the space",
+  "last_word_end_s": 27.08,
+  "audio_end_s": 27.28,
+  "verdict": "PASS"
+ },
+ "rate": {
+  "words_per_s": 3.41,
+  "verdict": "FAIL"
+ },
+ "manifest": {
+  "audio_sha256": "1b8c7886e8a1a9f086944da86249b041a2557cc4d70aacbd4e72d11988909016",
+  "prompt_sha256": "61b98293d223472722cb3681e5543abba57ae201570fb865c056b99b06ba9181",
+  "script_title": "E2A 2-1-2 Zone Breaker C Hidden Weakness (TRIAL 2) (continuous narration)",
+  "duration_s": 27.28
+ },
+ "perceptual_listening": "PENDING (human)",
+ "verdict": "FAIL"
+}

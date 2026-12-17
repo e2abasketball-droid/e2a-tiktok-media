@@ -1,0 +1,5 @@
+{
+ "licence_key": "voice/elevenlabs/fbcv-reel-es",
+ "source": "voice.wav + EQ/compression/loudnorm on the voice stem only (render-tactical.sh chain)",
+ "sha256": "ebc1cfe6024460fa24263d8321e0567a1f4f0f3cc32656c1744cb01f7c49a86c"
+}

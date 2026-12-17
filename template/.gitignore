@@ -4,3 +4,16 @@ public/music.mp3
 out/
 public/music/
 public/tactical/**/*.wav
+public/leagues/
+public/zone32d/
+# 2026-12-03 FBCV pilot: third-party (FBCV) logo files are private demo material, never committed.
+# Copy them with scripts/fbcv-brand-assets.sh from the private project folder.
+public/brand/fbcv/
+# FBCV pilot Video B take (18 MB flac): copy kept in /mnt/project-files/fbcv-pilot/internal/voz/B_voice_raw_concat.flac
+public/tactical/fbcv-spain-b/voice-raw.flac
+
+# elevcurry: owner-supplied music (rights unverified) and rendered audio never committed
+public/elevcurry/*.wav
+public/elevcurry/*.mp3
+# elevcurry V2: unlicensed broadcast compilation, third-party photo cut-out, team mark and 3D plates never committed
+public/elevcurry/v2/

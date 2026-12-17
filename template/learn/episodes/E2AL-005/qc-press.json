@@ -1,0 +1,624 @@
+{
+ "pass": 84,
+ "expected": 4,
+ "fail": 0,
+ "total": 88,
+ "checks": [
+  {
+   "play": "e2al5-angle-bad",
+   "check": "safety: D5 deepest defender and deeper than the deepest attacker",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-angle-bad",
+   "check": "basket: a defender is always nearer the basket than every attacker",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-back",
+   "check": "safety: D5 deepest defender and deeper than the deepest attacker",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-back",
+   "check": "trap X1+X2 on O1 @ 1.899: pressure without contact (0.75-1.6 m)",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-back",
+   "check": "trap X1+X2 on O1 @ 1.899: no gap to split (<= 1.7 m)",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-back",
+   "check": "trap X1+X2 on O1 @ 1.899: the middle lane is owned",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-back",
+   "check": "trap X1+X3 on O2 @ 5.778: pressure without contact (0.75-1.6 m)",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-back",
+   "check": "trap X1+X3 on O2 @ 5.778: no gap to split (<= 1.7 m)",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-back",
+   "check": "trap X1+X3 on O2 @ 5.778: the middle lane is owned",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-back",
+   "check": "basket: a defender is always nearer the basket than every attacker",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-broken-bad",
+   "check": "safety: D5 deepest defender and deeper than the deepest attacker",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-broken-bad",
+   "check": "basket: a defender is always nearer the basket than every attacker",
+   "pass": false,
+   "expected_fail": true,
+   "info": "[2.98, 3.0, 3.02]"
+  },
+  {
+   "play": "e2al5-broken-good",
+   "check": "safety: D5 deepest defender and deeper than the deepest attacker",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-broken-good",
+   "check": "basket: a defender is always nearer the basket than every attacker",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-deny-bad",
+   "check": "safety: D5 deepest defender and deeper than the deepest attacker",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-deny-bad",
+   "check": "basket: a defender is always nearer the basket than every attacker",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-deny-good",
+   "check": "safety: D5 deepest defender and deeper than the deepest attacker",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-deny-good",
+   "check": "trap X1+X2 on O1 @ 2.794: pressure without contact (0.75-1.6 m)",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-deny-good",
+   "check": "trap X1+X2 on O1 @ 2.794: no gap to split (<= 1.7 m)",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-deny-good",
+   "check": "trap X1+X2 on O1 @ 2.794: the middle lane is owned",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-deny-good",
+   "check": "basket: a defender is always nearer the basket than every attacker",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-early-bad",
+   "check": "safety: D5 deepest defender and deeper than the deepest attacker",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-early-bad",
+   "check": "basket: a defender is always nearer the basket than every attacker",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-emptymid-bad",
+   "check": "safety: D5 deepest defender and deeper than the deepest attacker",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-emptymid-bad",
+   "check": "trap X1+X2 on O1 @ 1.899: pressure without contact (0.75-1.6 m)",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-emptymid-bad",
+   "check": "trap X1+X2 on O1 @ 1.899: no gap to split (<= 1.7 m)",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-emptymid-bad",
+   "check": "trap X1+X2 on O1 @ 1.899: the middle lane is owned",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-emptymid-bad",
+   "check": "basket: a defender is always nearer the basket than every attacker",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-foul-bad",
+   "check": "safety: D5 deepest defender and deeper than the deepest attacker",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-foul-bad",
+   "check": "trap X1+X2 on O1 @ 1.899: pressure without contact (0.75-1.6 m)",
+   "pass": false,
+   "expected_fail": true,
+   "info": "[(3.6, 0.74), (3.62, 0.73)]"
+  },
+  {
+   "play": "e2al5-foul-bad",
+   "check": "trap X1+X2 on O1 @ 1.899: no gap to split (<= 1.7 m)",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-foul-bad",
+   "check": "trap X1+X2 on O1 @ 1.899: the middle lane is owned",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-foul-bad",
+   "check": "basket: a defender is always nearer the basket than every attacker",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-gamble-bad",
+   "check": "safety: D5 deepest defender and deeper than the deepest attacker",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-gamble-bad",
+   "check": "trap X1+X2 on O1 @ 1.899: pressure without contact (0.75-1.6 m)",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-gamble-bad",
+   "check": "trap X1+X2 on O1 @ 1.899: no gap to split (<= 1.7 m)",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-gamble-bad",
+   "check": "trap X1+X2 on O1 @ 1.899: the middle lane is owned",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-gamble-bad",
+   "check": "basket: a defender is always nearer the basket than every attacker",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-long",
+   "check": "safety: D5 deepest defender and deeper than the deepest attacker",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-long",
+   "check": "trap X1+X2 on O1 @ 1.899: pressure without contact (0.75-1.6 m)",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-long",
+   "check": "trap X1+X2 on O1 @ 1.899: no gap to split (<= 1.7 m)",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-long",
+   "check": "trap X1+X2 on O1 @ 1.899: the middle lane is owned",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-long",
+   "check": "basket: a defender is always nearer the basket than every attacker",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-middle",
+   "check": "safety: D5 deepest defender and deeper than the deepest attacker",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-middle",
+   "check": "trap X1+X2 on O1 @ 1.899: pressure without contact (0.75-1.6 m)",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-middle",
+   "check": "trap X1+X2 on O1 @ 1.899: no gap to split (<= 1.7 m)",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-middle",
+   "check": "trap X1+X2 on O1 @ 1.899: the middle lane is owned",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-middle",
+   "check": "basket: a defender is always nearer the basket than every attacker",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-nosupport-bad",
+   "check": "safety: D5 deepest defender and deeper than the deepest attacker",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-nosupport-bad",
+   "check": "trap X1+X2 on O1 @ 1.899: pressure without contact (0.75-1.6 m)",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-nosupport-bad",
+   "check": "trap X1+X2 on O1 @ 1.899: no gap to split (<= 1.7 m)",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-nosupport-bad",
+   "check": "trap X1+X2 on O1 @ 1.899: the middle lane is owned",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-nosupport-bad",
+   "check": "basket: a defender is always nearer the basket than every attacker",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-pos1",
+   "check": "safety: D5 deepest defender and deeper than the deepest attacker",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-pos1",
+   "check": "trap X1+X2 on O1 @ 1.899: pressure without contact (0.75-1.6 m)",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-pos1",
+   "check": "trap X1+X2 on O1 @ 1.899: no gap to split (<= 1.7 m)",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-pos1",
+   "check": "trap X1+X2 on O1 @ 1.899: the middle lane is owned",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-pos1",
+   "check": "basket: a defender is always nearer the basket than every attacker",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-safety-bad",
+   "check": "safety: D5 deepest defender and deeper than the deepest attacker",
+   "pass": false,
+   "expected_fail": true,
+   "info": "[0.0, 0.02, 0.04]"
+  },
+  {
+   "play": "e2al5-safety-bad",
+   "check": "trap X1+X2 on O1 @ 1.899: pressure without contact (0.75-1.6 m)",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-safety-bad",
+   "check": "trap X1+X2 on O1 @ 1.899: no gap to split (<= 1.7 m)",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-safety-bad",
+   "check": "trap X1+X2 on O1 @ 1.899: the middle lane is owned",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-safety-bad",
+   "check": "basket: a defender is always nearer the basket than every attacker",
+   "pass": false,
+   "expected_fail": true,
+   "info": "[0.0, 0.02, 0.04]"
+  },
+  {
+   "play": "e2al5-sideline",
+   "check": "safety: D5 deepest defender and deeper than the deepest attacker",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-sideline",
+   "check": "trap X1+X2 on O1 @ 1.899: pressure without contact (0.75-1.6 m)",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-sideline",
+   "check": "trap X1+X2 on O1 @ 1.899: no gap to split (<= 1.7 m)",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-sideline",
+   "check": "trap X1+X2 on O1 @ 1.899: the middle lane is owned",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-sideline",
+   "check": "trap X2+X4 on O3 @ 5.958: pressure without contact (0.75-1.6 m)",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-sideline",
+   "check": "trap X2+X4 on O3 @ 5.958: no gap to split (<= 1.7 m)",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-sideline",
+   "check": "trap X2+X4 on O3 @ 5.958: the middle lane is owned",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-sideline",
+   "check": "basket: a defender is always nearer the basket than every attacker",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-silent-bad",
+   "check": "safety: D5 deepest defender and deeper than the deepest attacker",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-silent-bad",
+   "check": "trap X1+X2 on O1 @ 1.899: pressure without contact (0.75-1.6 m)",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-silent-bad",
+   "check": "trap X1+X2 on O1 @ 1.899: no gap to split (<= 1.7 m)",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-silent-bad",
+   "check": "trap X1+X2 on O1 @ 1.899: the middle lane is owned",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-silent-bad",
+   "check": "basket: a defender is always nearer the basket than every attacker",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-skip",
+   "check": "safety: D5 deepest defender and deeper than the deepest attacker",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-skip",
+   "check": "trap X1+X2 on O1 @ 1.899: pressure without contact (0.75-1.6 m)",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-skip",
+   "check": "trap X1+X2 on O1 @ 1.899: no gap to split (<= 1.7 m)",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-skip",
+   "check": "trap X1+X2 on O1 @ 1.899: the middle lane is owned",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-skip",
+   "check": "basket: a defender is always nearer the basket than every attacker",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-split-bad",
+   "check": "safety: D5 deepest defender and deeper than the deepest attacker",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-split-bad",
+   "check": "basket: a defender is always nearer the basket than every attacker",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-trap1",
+   "check": "safety: D5 deepest defender and deeper than the deepest attacker",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-trap1",
+   "check": "trap X1+X2 on O1 @ 1.899: pressure without contact (0.75-1.6 m)",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-trap1",
+   "check": "trap X1+X2 on O1 @ 1.899: no gap to split (<= 1.7 m)",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-trap1",
+   "check": "trap X1+X2 on O1 @ 1.899: the middle lane is owned",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  },
+  {
+   "play": "e2al5-trap1",
+   "check": "basket: a defender is always nearer the basket than every attacker",
+   "pass": true,
+   "expected_fail": false,
+   "info": "[]"
+  }
+ ]
+}

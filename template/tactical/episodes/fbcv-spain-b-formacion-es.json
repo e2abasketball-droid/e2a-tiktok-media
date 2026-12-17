@@ -1,0 +1,3307 @@
+{
+ "id": "fbcv-spain-b-formacion-es",
+ "title": "FBCV x E2A pilot: Spain Pick & Roll, ejecución, lecturas y respuestas defensivas (formación 16:9, private demo)",
+ "brand": "fbcv",
+ "fps": 30,
+ "narrator_override": true,
+ "override_owner_message": "Owner MASTER PROMPT E2A BASKETBALL x FBCV (2026-12-03): Spanish narration with a voice from Spain; owner approved the voice spend on the decision card (Alfonso ojQay683Djgv4wTV7JZW, eleven_v4, one take per chapter, 3,959 cr). Exception to the Nathaniel standard for this FBCV pilot only.",
+ "voiceRaw": "tactical/fbcv-spain-b/voice-raw.flac",
+ "wordsRaw": "fbcv-spain-b-formacion-es.words-raw.json",
+ "voice": "tactical/fbcv-spain-b/voice.wav",
+ "voiceMix": "tactical/fbcv-spain-b/voice.mix.wav",
+ "preroll": 0.12,
+ "tail": 2.5,
+ "gaps": [
+  {
+   "after": "cómo entrenarlo.",
+   "sec": 2.4,
+   "why": "visual room"
+  },
+  {
+   "after": "utiliza el bloqueo.",
+   "sec": 0.6,
+   "why": "visual room"
+  },
+  {
+   "after": "continúa hacia canasta.",
+   "sec": 0.6,
+   "why": "visual room"
+  },
+  {
+   "after": "se abre al perímetro.",
+   "sec": 0.9,
+   "why": "visual room"
+  },
+  {
+   "after": "y la apertura exterior.",
+   "sec": 2.4,
+   "why": "visual room"
+  },
+  {
+   "after": "es la sincronización.",
+   "sec": 1.6,
+   "why": "visual room"
+  },
+  {
+   "after": "pegado al bloqueo.",
+   "sec": 0.6,
+   "why": "visual room"
+  },
+  {
+   "after": "atacando el aro.",
+   "sec": 0.8,
+   "why": "visual room"
+  },
+  {
+   "after": "de distancia.",
+   "sec": 0.8,
+   "why": "visual room"
+  },
+  {
+   "after": "la defensa se anticipa.",
+   "sec": 0.6,
+   "why": "visual room"
+  },
+  {
+   "after": "ya ha recuperado.",
+   "sec": 2.4,
+   "why": "visual room"
+  },
+  {
+   "after": "tres lecturas.",
+   "sec": 1.2,
+   "why": "visual room"
+  },
+  {
+   "after": "penetrar o lanzar.",
+   "sec": 2.0,
+   "why": "visual room"
+  },
+  {
+   "after": "pase hacia el aro.",
+   "sec": 2.0,
+   "why": "visual room"
+  },
+  {
+   "after": "recibe para lanzar.",
+   "sec": 2.0,
+   "why": "visual room"
+  },
+  {
+   "after": "concede la defensa.",
+   "sec": 2.4,
+   "why": "visual room"
+  },
+  {
+   "after": "ayuda dentro.",
+   "sec": 1.4,
+   "why": "visual room"
+  },
+  {
+   "after": "lo comunican.",
+   "sec": 0.5,
+   "why": "visual room"
+  },
+  {
+   "after": "cerca del aro.",
+   "sec": 1.2,
+   "why": "visual room"
+  },
+  {
+   "after": "cambiarlo todo.",
+   "sec": 1.4,
+   "why": "visual room"
+  },
+  {
+   "after": "rotar al lado débil.",
+   "sec": 2.0,
+   "why": "visual room"
+  },
+  {
+   "after": "de los defensores",
+   "sec": 2.4,
+   "why": "visual room"
+  },
+  {
+   "after": "gana la ventaja.",
+   "sec": 1.6,
+   "why": "visual room"
+  },
+  {
+   "after": "X5 queda retrasado.",
+   "sec": 1.6,
+   "why": "visual room"
+  },
+  {
+   "after": "ya no llega.",
+   "sec": 2.4,
+   "why": "visual room"
+  },
+  {
+   "after": "técnica de pase.",
+   "sec": 1.0,
+   "why": "visual room"
+  },
+  {
+   "after": "predeterminado.",
+   "sec": 0.8,
+   "why": "visual room"
+  },
+  {
+   "after": "el ataque decide.",
+   "sec": 0.8,
+   "why": "visual room"
+  },
+  {
+   "after": "espaciado del lado débil.",
+   "sec": 1.0,
+   "why": "visual room"
+  },
+  {
+   "after": "una secuencia.",
+   "sec": 2.4,
+   "why": "visual room"
+  },
+  {
+   "after": "concediendo la defensa?",
+   "sec": 3.6,
+   "why": "visual room"
+  },
+  {
+   "after": "exterior del dos.",
+   "sec": 1.4,
+   "why": "visual room"
+  }
+ ],
+ "plays": {
+  "A": "spain-a-roll-fbcv",
+  "B": "spain-b-pop-fbcv",
+  "C": "spain-c-drive",
+  "D": "spain-d-drop",
+  "E": "spain-e-switch",
+  "F": "spain-f-trap",
+  "G": "spain-g-badangle",
+  "H": "spain-h-early",
+  "I": "spain-i-latepop"
+ },
+ "shots": [
+  {
+   "id": "c1_action",
+   "name": "Cap 1 - action at real speed",
+   "at": 0,
+   "play": "A",
+   "remap": [
+    [
+     0,
+     0.0
+    ],
+    [
+     5.0,
+     5.0
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.4,
+       5.2,
+       0.8
+      ],
+      "dist": 15.5,
+      "pitch": 58,
+      "yaw": 20,
+      "fov": 34
+     }
+    },
+    {
+     "at": "@end",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.6,
+       5.4,
+       0.6
+      ],
+      "dist": 13.5,
+      "pitch": 50,
+      "yaw": 8,
+      "fov": 36
+     },
+     "ease": "inOut"
+    }
+   ],
+   "ov3": [],
+   "screen": [
+    {
+     "type": "title",
+     "lines": [
+      "SPAIN PICK & ROLL"
+     ],
+     "gold": [
+      0
+     ],
+     "from": 0.2,
+     "to": "Veremos-0.2",
+     "y": 70,
+     "size": 96,
+     "sub": "Ejecución, lecturas y respuestas defensivas"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "id": "c1_menu",
+   "name": "Cap 1 - what we will see",
+   "at": "Veremos-0.1",
+   "play": "B",
+   "remap": [
+    [
+     0,
+     0.0
+    ],
+    [
+     5.0,
+     5.0
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.6,
+       5.8,
+       0
+      ],
+      "dist": 15.0,
+      "pitch": 38,
+      "yaw": 0,
+      "fov": 38
+     }
+    },
+    {
+     "at": "@end",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.6,
+       6.0,
+       0
+      ],
+      "dist": 14.0,
+      "pitch": 40,
+      "yaw": -8,
+      "fov": 38
+     },
+     "ease": "linear"
+    }
+   ],
+   "ov3": [],
+   "screen": [
+    {
+     "type": "chip",
+     "text": "EJECUCIÓN → LECTURAS → DEFENSA → ENTRENAMIENTO",
+     "from": "ejecución",
+     "to": "@end",
+     "align": "left",
+     "y": 70,
+     "size": 40
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "id": "c2",
+   "name": "Cap 2 - structure",
+   "at": "La acción-0.2",
+   "play": "B",
+   "remap": [
+    [
+     0,
+     0.0
+    ],
+    [
+     "con un bloqueo directo",
+     0.0
+    ],
+    [
+     "utiliza el bloqueo",
+     0.85,
+     "inOut"
+    ],
+    [
+     "Tras bloquear",
+     1.4
+    ],
+    [
+     "continúa hacia canasta.>",
+     1.75
+    ],
+    [
+     "Entonces",
+     1.75
+    ],
+    [
+     "sobre X5",
+     1.95,
+     "inOut"
+    ],
+    [
+     "se abre",
+     2.05
+    ],
+    [
+     "al perímetro.>",
+     2.5,
+     "out"
+    ],
+    [
+     "@end",
+     2.5
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.4,
+       5.6,
+       0
+      ],
+      "dist": 16.5,
+      "pitch": 10,
+      "yaw": 0,
+      "fov": 40
+     }
+    },
+    {
+     "at": "El tres",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.4,
+       5.0,
+       0
+      ],
+      "dist": 17.0,
+      "pitch": 14,
+      "yaw": 0,
+      "fov": 40
+     },
+     "ease": "inOut"
+    },
+    {
+     "at": "@end",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.4,
+       5.0,
+       0
+      ],
+      "dist": 16.5,
+      "pitch": 18,
+      "yaw": 0,
+      "fov": 40
+     },
+     "ease": "linear"
+    }
+   ],
+   "ov3": [
+    {
+     "type": "screen",
+     "player": "O5",
+     "n": 1,
+     "facing": 0.0,
+     "from": "utiliza el bloqueo-0.2",
+     "to": "@end"
+    },
+    {
+     "type": "route",
+     "player": "O5",
+     "t0": 1.4,
+     "t1": 2.5,
+     "from": "Tras bloquear",
+     "to": "@end",
+     "trail": true
+    },
+    {
+     "type": "screen",
+     "at": [
+      -1.0,
+      5.2
+     ],
+     "n": 2,
+     "facing": 2.214,
+     "from": "sobre X5",
+     "to": "@end"
+    },
+    {
+     "type": "route",
+     "player": "O2",
+     "t0": 2.05,
+     "t1": 3.2,
+     "from": "se abre",
+     "to": "@end",
+     "trail": true
+    },
+    {
+     "type": "ring",
+     "player": "X5",
+     "from": "sobre X5",
+     "to": "y después"
+    },
+    {
+     "type": "ring",
+     "player": "O3",
+     "from": "El tres",
+     "to": "Así"
+    },
+    {
+     "type": "ring",
+     "player": "O4",
+     "from": "El tres",
+     "to": "Así"
+    },
+    {
+     "type": "ring",
+     "player": "O1",
+     "from": "el jugador con balón",
+     "to": "@end",
+     "pulse": true
+    },
+    {
+     "type": "ring",
+     "player": "O5",
+     "from": "continuación interior",
+     "to": "@end",
+     "pulse": true
+    },
+    {
+     "type": "ring",
+     "player": "O2",
+     "from": "apertura exterior",
+     "to": "@end",
+     "pulse": true
+    }
+   ],
+   "screen": [
+    {
+     "type": "title",
+     "lines": [
+      "2 · ESTRUCTURA DE LA ACCIÓN"
+     ],
+     "gold": [
+      0
+     ],
+     "from": 0.1,
+     "to": "Así aparecen-0.1",
+     "y": 60,
+     "size": 64
+    },
+    {
+     "type": "pin",
+     "player": "O1",
+     "text": "O1",
+     "from": "La acción",
+     "to": "Tras bloquear",
+     "dy": -90,
+     "size": 30
+    },
+    {
+     "type": "pin",
+     "player": "O5",
+     "text": "O5",
+     "from": "La acción",
+     "to": "Tras bloquear",
+     "dy": -90,
+     "size": 30
+    },
+    {
+     "type": "pin",
+     "player": "O2",
+     "text": "O2",
+     "from": "La acción",
+     "to": "Entonces",
+     "dy": -90,
+     "size": 30
+    },
+    {
+     "type": "pin",
+     "player": "X5",
+     "text": "X5",
+     "from": "Entonces",
+     "to": "y después",
+     "dy": -90,
+     "size": 30,
+     "tone": "red"
+    },
+    {
+     "type": "pin",
+     "player": "O3",
+     "text": "ESPACIADO",
+     "from": "El tres",
+     "to": "Así",
+     "dy": -90,
+     "size": 28,
+     "tone": "white"
+    },
+    {
+     "type": "pin",
+     "player": "O4",
+     "text": "ESPACIADO",
+     "from": "El tres",
+     "to": "Así",
+     "dy": -90,
+     "size": 28,
+     "tone": "white"
+    },
+    {
+     "type": "freeze",
+     "label": "PAUSA",
+     "from": "Así aparecen-0.1",
+     "to": "@end"
+    },
+    {
+     "type": "title",
+     "lines": [
+      "TRES AMENAZAS"
+     ],
+     "gold": [
+      0
+     ],
+     "from": "Así",
+     "to": "@end",
+     "y": 60,
+     "size": 70
+    },
+    {
+     "type": "pin",
+     "player": "O1",
+     "text": "BALÓN",
+     "from": "el jugador con balón",
+     "to": "@end",
+     "dy": -90,
+     "size": 30
+    },
+    {
+     "type": "pin",
+     "player": "O5",
+     "text": "CONTINUACIÓN",
+     "from": "continuación interior",
+     "to": "@end",
+     "dy": -90,
+     "size": 30
+    },
+    {
+     "type": "pin",
+     "player": "O2",
+     "text": "APERTURA",
+     "from": "apertura exterior",
+     "to": "@end",
+     "dy": -90,
+     "size": 30
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "id": "c3_real",
+   "name": "Cap 3 - real speed",
+   "at": "Colocar-0.2",
+   "play": "A",
+   "remap": [
+    [
+     0,
+     0.0
+    ],
+    [
+     "Momento A-0.3",
+     4.0
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.6,
+       5.8,
+       0
+      ],
+      "dist": 15.0,
+      "pitch": 38,
+      "yaw": 0,
+      "fov": 38
+     }
+    },
+    {
+     "at": "@end",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.6,
+       6.0,
+       0.3
+      ],
+      "dist": 14.0,
+      "pitch": 42,
+      "yaw": 6,
+      "fov": 38
+     },
+     "ease": "linear"
+    }
+   ],
+   "ov3": [],
+   "screen": [
+    {
+     "type": "title",
+     "lines": [
+      "3 · EJECUCIÓN Y SINCRONIZACIÓN"
+     ],
+     "gold": [
+      0
+     ],
+     "from": 0.1,
+     "to": "@end",
+     "y": 60,
+     "size": 64
+    },
+    {
+     "type": "chip",
+     "text": "VELOCIDAD REAL",
+     "from": 0.3,
+     "to": "@end",
+     "align": "right",
+     "y": 70,
+     "size": 36
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "id": "c3_slow",
+   "name": "Cap 3 - moments A B C (slow, freezes)",
+   "at": "Momento A-0.25",
+   "play": "A",
+   "remap": [
+    [
+     0,
+     0.3
+    ],
+    [
+     "fija a su defensor",
+     0.6
+    ],
+    [
+     "sale pegado",
+     0.85,
+     "inOut"
+    ],
+    [
+     "al bloqueo.>",
+     1.3
+    ],
+    [
+     "El ángulo",
+     1.3
+    ],
+    [
+     "Momento B",
+     1.3
+    ],
+    [
+     "supera el bloqueo",
+     1.4
+    ],
+    [
+     "atacando el aro.>",
+     1.65,
+     "inOut"
+    ],
+    [
+     "Momento C",
+     1.65
+    ],
+    [
+     "cuando este se gira",
+     1.75
+    ],
+    [
+     "para recuperar.>",
+     1.95,
+     "out"
+    ],
+    [
+     "@end",
+     1.95
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -1.0,
+       7.4,
+       1.0
+      ],
+      "dist": 8.0,
+      "pitch": 50,
+      "yaw": 15,
+      "fov": 40
+     }
+    },
+    {
+     "at": "Momento B",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.8,
+       6.8,
+       0.8
+      ],
+      "dist": 9.0,
+      "pitch": 46,
+      "yaw": 10,
+      "fov": 40
+     },
+     "ease": "inOut"
+    },
+    {
+     "at": "Momento C",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -1.0,
+       5.6,
+       0.8
+      ],
+      "dist": 8.2,
+      "pitch": 44,
+      "yaw": -20,
+      "fov": 40
+     },
+     "ease": "inOut"
+    },
+    {
+     "at": "Debe estar",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -1.0,
+       5.4,
+       0.8
+      ],
+      "dist": 7.0,
+      "pitch": 40,
+      "yaw": -35,
+      "fov": 40
+     },
+     "ease": "inOut"
+    },
+    {
+     "at": "@end",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -1.0,
+       5.4,
+       0.8
+      ],
+      "dist": 6.8,
+      "pitch": 40,
+      "yaw": -40,
+      "fov": 40
+     },
+     "ease": "linear"
+    }
+   ],
+   "ov3": [
+    {
+     "type": "ring",
+     "player": "O1",
+     "from": "Momento A",
+     "to": "Momento B"
+    },
+    {
+     "type": "ring",
+     "player": "X1",
+     "from": "fija a su defensor",
+     "to": "Momento B"
+    },
+    {
+     "type": "screen",
+     "player": "O5",
+     "n": 1,
+     "facing": 0.0,
+     "from": "El ángulo",
+     "to": "@end"
+    },
+    {
+     "type": "ring",
+     "player": "O5",
+     "from": "Momento B",
+     "to": "Momento C",
+     "pulse": true
+    },
+    {
+     "type": "route",
+     "player": "O5",
+     "t0": 1.4,
+     "t1": 2.95,
+     "from": "Momento B",
+     "to": "Momento C",
+     "trail": true
+    },
+    {
+     "type": "ring",
+     "player": "O2",
+     "from": "Momento C",
+     "to": "@end",
+     "pulse": true
+    },
+    {
+     "type": "ring",
+     "player": "X5",
+     "from": "Momento C",
+     "to": "@end"
+    },
+    {
+     "type": "screen",
+     "at": [
+      -1.0,
+      5.2
+     ],
+     "n": 2,
+     "facing": 2.214,
+     "from": "cuando este se gira",
+     "to": "@end"
+    }
+   ],
+   "screen": [
+    {
+     "type": "freeze",
+     "label": "MOMENTO A",
+     "from": "al bloqueo.>",
+     "to": "Momento B-0.05"
+    },
+    {
+     "type": "chip",
+     "text": "A · EL 1 FIJA, CAMBIA DE RITMO Y SALE PEGADO",
+     "from": "Momento A",
+     "to": "Momento B-0.05",
+     "align": "left",
+     "y": 70,
+     "size": 38
+    },
+    {
+     "type": "chip",
+     "text": "B · EL 5 CONTINÚA AL SUPERAR EL BLOQUEO",
+     "from": "Momento B",
+     "to": "Momento C-0.05",
+     "align": "left",
+     "y": 70,
+     "size": 38
+    },
+    {
+     "type": "freeze",
+     "label": "MOMENTO B",
+     "from": "atacando el aro.>",
+     "to": "Momento C-0.05"
+    },
+    {
+     "type": "chip",
+     "text": "C · EL 2 BLOQUEA A X5 CUANDO SE GIRA",
+     "from": "Momento C",
+     "to": "Si llega-0.2",
+     "align": "left",
+     "y": 70,
+     "size": 38
+    },
+    {
+     "type": "freeze",
+     "label": "MOMENTO C",
+     "from": "para recuperar.>",
+     "to": "@end"
+    },
+    {
+     "type": "pin",
+     "player": "O2",
+     "text": "PARADO · EN SU CILINDRO",
+     "from": "Debe estar",
+     "to": "como el bloqueo",
+     "dy": -90,
+     "size": 30
+    },
+    {
+     "type": "pin",
+     "player": "O2",
+     "text": "CIEGO: ≥ 1 PASO NORMAL",
+     "from": "como el bloqueo",
+     "to": "@end",
+     "dy": -90,
+     "size": 30
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "id": "c3_early",
+   "name": "Cap 3 - too early / too late",
+   "at": "Si llega-0.15",
+   "play": "H",
+   "remap": [
+    [
+     0,
+     0.0
+    ],
+    [
+     "@end",
+     4.4
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.6,
+       5.8,
+       0
+      ],
+      "dist": 15.0,
+      "pitch": 38,
+      "yaw": 0,
+      "fov": 38
+     }
+    },
+    {
+     "at": "@end",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.4,
+       5.4,
+       0.3
+      ],
+      "dist": 13.5,
+      "pitch": 44,
+      "yaw": 4,
+      "fov": 38
+     },
+     "ease": "linear"
+    }
+   ],
+   "ov3": [
+    {
+     "type": "ring",
+     "player": "O2",
+     "from": 0.1,
+     "to": "Si llega tarde"
+    },
+    {
+     "type": "ring",
+     "player": "X5",
+     "from": "se anticipa",
+     "to": "@end",
+     "pulse": true
+    }
+   ],
+   "screen": [
+    {
+     "type": "chip",
+     "text": "DEMASIADO PRONTO: LA DEFENSA SE ANTICIPA",
+     "from": 0.1,
+     "to": "Si llega tarde-0.05",
+     "align": "left",
+     "y": 70,
+     "size": 38,
+     "tone": "red"
+    },
+    {
+     "type": "chip",
+     "text": "TARDE: X5 YA HA RECUPERADO",
+     "from": "Si llega tarde",
+     "to": "@end",
+     "align": "left",
+     "y": 70,
+     "size": 38,
+     "tone": "red"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "id": "c4_fork",
+   "name": "Cap 4 - common decision point",
+   "at": "Desde-0.2",
+   "play": "A",
+   "remap": [
+    [
+     0,
+     1.0
+    ],
+    [
+     "surgen",
+     1.45,
+     "out"
+    ],
+    [
+     "@end",
+     1.45
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.6,
+       5.8,
+       0
+      ],
+      "dist": 15.0,
+      "pitch": 38,
+      "yaw": 0,
+      "fov": 38
+     }
+    },
+    {
+     "at": "@end",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.8,
+       6.2,
+       0.3
+      ],
+      "dist": 13.0,
+      "pitch": 40,
+      "yaw": 0,
+      "fov": 38
+     },
+     "ease": "linear"
+    }
+   ],
+   "ov3": [
+    {
+     "type": "ring",
+     "player": "O1",
+     "from": "tres lecturas",
+     "to": "@end",
+     "pulse": true
+    },
+    {
+     "type": "ring",
+     "player": "O5",
+     "from": "tres lecturas",
+     "to": "@end",
+     "pulse": true
+    },
+    {
+     "type": "ring",
+     "player": "O2",
+     "from": "tres lecturas",
+     "to": "@end",
+     "pulse": true
+    }
+   ],
+   "screen": [
+    {
+     "type": "title",
+     "lines": [
+      "4 · TRES LECTURAS OFENSIVAS"
+     ],
+     "gold": [
+      0
+     ],
+     "from": 0.1,
+     "to": "@end",
+     "y": 60,
+     "size": 64
+    },
+    {
+     "type": "freeze",
+     "label": "PUNTO DE DECISIÓN",
+     "from": "surgen",
+     "to": "@end"
+    },
+    {
+     "type": "pin",
+     "player": "O1",
+     "text": "1",
+     "from": "tres lecturas",
+     "to": "@end",
+     "dy": -90,
+     "size": 34
+    },
+    {
+     "type": "pin",
+     "player": "O5",
+     "text": "2",
+     "from": "tres lecturas",
+     "to": "@end",
+     "dy": -90,
+     "size": 34
+    },
+    {
+     "type": "pin",
+     "player": "O2",
+     "text": "3",
+     "from": "tres lecturas",
+     "to": "@end",
+     "dy": -90,
+     "size": 34
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "id": "c4_r1",
+   "name": "Cap 4 - read 1: the ball handler",
+   "at": "Primera-0.15",
+   "play": "C",
+   "remap": [
+    [
+     0,
+     1.45
+    ],
+    [
+     "Si nadie",
+     1.55
+    ],
+    [
+     "penetrar o lanzar.>",
+     3.4,
+     "inOut"
+    ],
+    [
+     "@end",
+     4.4
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.6,
+       5.8,
+       0
+      ],
+      "dist": 15.0,
+      "pitch": 38,
+      "yaw": 0,
+      "fov": 38
+     }
+    },
+    {
+     "at": "Si nadie",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -1.6,
+       5.0,
+       0.6
+      ],
+      "dist": 11.5,
+      "pitch": 46,
+      "yaw": 10,
+      "fov": 38
+     },
+     "ease": "inOut"
+    },
+    {
+     "at": "@end",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.8,
+       3.4,
+       0.8
+      ],
+      "dist": 9.5,
+      "pitch": 50,
+      "yaw": 14,
+      "fov": 40
+     },
+     "ease": "linear"
+    }
+   ],
+   "ov3": [
+    {
+     "type": "ring",
+     "player": "O1",
+     "from": "Primera",
+     "to": "@end",
+     "pulse": true
+    },
+    {
+     "type": "route",
+     "player": "O1",
+     "t0": 1.5,
+     "t1": 3.3,
+     "from": "Si nadie",
+     "to": "@end",
+     "trail": true
+    },
+    {
+     "type": "ring",
+     "player": "X1",
+     "from": "contiene",
+     "to": "penetrar"
+    }
+   ],
+   "screen": [
+    {
+     "type": "rewind",
+     "from": 0,
+     "to": 0.35
+    },
+    {
+     "type": "chip",
+     "text": "1 · EL JUGADOR CON BALÓN",
+     "from": 0.1,
+     "to": "@end",
+     "align": "left",
+     "y": 70,
+     "size": 46
+    },
+    {
+     "type": "pin",
+     "player": "X1",
+     "text": "LLEGA TARDE",
+     "from": "contiene",
+     "to": "penetrar o lanzar.>",
+     "dy": -90,
+     "size": 30,
+     "tone": "red"
+    },
+    {
+     "type": "stamp",
+     "text": "PENETRA",
+     "badge": "+2",
+     "from": "penetrar o lanzar.>",
+     "to": "@end",
+     "y": 760
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "id": "c4_r2",
+   "name": "Cap 4 - read 2: the roll",
+   "at": "Segunda-0.15",
+   "play": "A",
+   "remap": [
+    [
+     0,
+     1.45
+    ],
+    [
+     "El bloqueo ciego",
+     1.7
+    ],
+    [
+     "retrasa a X5.>",
+     1.95
+    ],
+    [
+     "Si X2",
+     1.95
+    ],
+    [
+     "nadie cierra",
+     2.25
+    ],
+    [
+     "ventana de pase",
+     2.35
+    ],
+    [
+     "hacia el aro.>",
+     3.65,
+     "inOut"
+    ],
+    [
+     "@end",
+     4.4
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.6,
+       5.8,
+       0
+      ],
+      "dist": 15.0,
+      "pitch": 38,
+      "yaw": 0,
+      "fov": 38
+     }
+    },
+    {
+     "at": "Si X2",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.4,
+       5.0,
+       0.4
+      ],
+      "dist": 12.0,
+      "pitch": 46,
+      "yaw": 10,
+      "fov": 38
+     },
+     "ease": "inOut"
+    },
+    {
+     "at": "ventana de pase",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       0.2,
+       3.2,
+       0.9
+      ],
+      "dist": 9.0,
+      "pitch": 56,
+      "yaw": 18,
+      "fov": 40
+     },
+     "ease": "inOut"
+    },
+    {
+     "at": "@end",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       0.3,
+       2.6,
+       1.0
+      ],
+      "dist": 8.0,
+      "pitch": 60,
+      "yaw": 20,
+      "fov": 40
+     },
+     "ease": "linear"
+    }
+   ],
+   "ov3": [
+    {
+     "type": "ring",
+     "player": "X5",
+     "from": "El bloqueo ciego",
+     "to": "ventana de pase"
+    },
+    {
+     "type": "ring",
+     "player": "X2",
+     "from": "Si X2",
+     "to": "ventana de pase"
+    },
+    {
+     "type": "route",
+     "player": "O5",
+     "t0": 1.4,
+     "t1": 2.95,
+     "from": "nadie cierra",
+     "to": "@end",
+     "trail": true
+    },
+    {
+     "type": "passLane",
+     "src": "O1",
+     "dst": "O5",
+     "from": "ventana de pase",
+     "to": "hacia el aro.>"
+    },
+    {
+     "type": "ring",
+     "player": "O5",
+     "from": "nadie cierra",
+     "to": "@end",
+     "pulse": true
+    }
+   ],
+   "screen": [
+    {
+     "type": "rewind",
+     "from": 0,
+     "to": 0.35
+    },
+    {
+     "type": "chip",
+     "text": "2 · LA CONTINUACIÓN",
+     "from": 0.1,
+     "to": "@end",
+     "align": "left",
+     "y": 70,
+     "size": 46
+    },
+    {
+     "type": "pin",
+     "player": "X5",
+     "text": "RETRASADO",
+     "from": "El bloqueo ciego",
+     "to": "Si X2",
+     "dy": -90,
+     "size": 30,
+     "tone": "red"
+    },
+    {
+     "type": "pin",
+     "player": "X2",
+     "text": "SE QUEDA CON O2",
+     "from": "Si X2",
+     "to": "ventana de pase",
+     "dy": -90,
+     "size": 30,
+     "tone": "red"
+    },
+    {
+     "type": "stamp",
+     "text": "CANASTA FÁCIL",
+     "badge": "+2",
+     "from": "hacia el aro.>-0.2",
+     "to": "@end",
+     "y": 760
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "id": "c4_r3",
+   "name": "Cap 4 - read 3: the pop",
+   "at": "Tercera-0.15",
+   "play": "B",
+   "remap": [
+    [
+     0,
+     1.45
+    ],
+    [
+     "Si X2 ayuda",
+     1.9
+    ],
+    [
+     "sobre la continuación.>",
+     2.25
+    ],
+    [
+     "el dos se abre",
+     2.3
+    ],
+    [
+     "y recibe",
+     3.2,
+     "inOut"
+    ],
+    [
+     "para lanzar.>",
+     4.65
+    ],
+    [
+     "@end",
+     5.0
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.6,
+       5.8,
+       0
+      ],
+      "dist": 15.0,
+      "pitch": 38,
+      "yaw": 0,
+      "fov": 38
+     }
+    },
+    {
+     "at": "el dos se abre",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.4,
+       6.8,
+       0.8
+      ],
+      "dist": 11.0,
+      "pitch": 48,
+      "yaw": -10,
+      "fov": 38
+     },
+     "ease": "inOut"
+    },
+    {
+     "at": "@end",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       0.2,
+       8.2,
+       1.2
+      ],
+      "dist": 8.0,
+      "pitch": 58,
+      "yaw": -5,
+      "fov": 40
+     },
+     "ease": "linear"
+    }
+   ],
+   "ov3": [
+    {
+     "type": "ring",
+     "player": "X2",
+     "from": "Si X2 ayuda",
+     "to": "y recibe"
+    },
+    {
+     "type": "route",
+     "player": "X2",
+     "t0": 1.9,
+     "t1": 2.9,
+     "from": "Si X2 ayuda",
+     "to": "y recibe",
+     "trail": true,
+     "width": 0.14
+    },
+    {
+     "type": "route",
+     "player": "O2",
+     "t0": 2.05,
+     "t1": 3.2,
+     "from": "el dos se abre",
+     "to": "@end",
+     "trail": true
+    },
+    {
+     "type": "passLane",
+     "src": "O1",
+     "dst": "O2",
+     "from": "y recibe-0.3",
+     "to": "para lanzar"
+    },
+    {
+     "type": "ring",
+     "player": "O2",
+     "from": "y recibe",
+     "to": "@end",
+     "pulse": true
+    }
+   ],
+   "screen": [
+    {
+     "type": "rewind",
+     "from": 0,
+     "to": 0.35
+    },
+    {
+     "type": "chip",
+     "text": "3 · LA APERTURA EXTERIOR",
+     "from": 0.1,
+     "to": "@end",
+     "align": "left",
+     "y": 70,
+     "size": 46
+    },
+    {
+     "type": "pin",
+     "player": "X2",
+     "text": "SALTA A LA CONTINUACIÓN",
+     "from": "Si X2 ayuda",
+     "to": "y recibe",
+     "dy": -90,
+     "size": 30,
+     "tone": "red"
+    },
+    {
+     "type": "stamp",
+     "text": "TIRO LIBERADO",
+     "badge": "+3",
+     "from": "para lanzar.>",
+     "to": "@end",
+     "y": 760
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "id": "c4_rule",
+   "name": "Cap 4 - read the advantage",
+   "at": "No se trata de elegir-0.15",
+   "play": "B",
+   "remap": [
+    [
+     0,
+     2.0
+    ],
+    [
+     "@end",
+     2.0
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.4,
+       5.6,
+       0
+      ],
+      "dist": 16.5,
+      "pitch": 10,
+      "yaw": 0,
+      "fov": 40
+     }
+    },
+    {
+     "at": "@end",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.4,
+       5.4,
+       0
+      ],
+      "dist": 16.0,
+      "pitch": 14,
+      "yaw": 0,
+      "fov": 40
+     },
+     "ease": "linear"
+    }
+   ],
+   "ov3": [
+    {
+     "type": "ring",
+     "player": "O1",
+     "from": 0.1,
+     "to": "@end"
+    },
+    {
+     "type": "ring",
+     "player": "O5",
+     "from": 0.1,
+     "to": "@end"
+    },
+    {
+     "type": "ring",
+     "player": "O2",
+     "from": 0.1,
+     "to": "@end"
+    }
+   ],
+   "screen": [
+    {
+     "type": "scrim",
+     "opacity": 0.45,
+     "from": 0,
+     "to": "@end"
+    },
+    {
+     "type": "title",
+     "lines": [
+      "NO ELEGIR ANTES.",
+      "IDENTIFICAR LA VENTAJA."
+     ],
+     "gold": [
+      1
+     ],
+     "from": 0.1,
+     "to": "@end",
+     "y": 380,
+     "size": 92
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "id": "c5_drop",
+   "name": "Cap 5 - scenario A drop",
+   "at": "Escenario A-0.2",
+   "play": "D",
+   "remap": [
+    [
+     0,
+     0.0
+    ],
+    [
+     "X5 se queda",
+     0.4
+    ],
+    [
+     "penetración y la continuación.>",
+     1.4,
+     "inOut"
+    ],
+    [
+     "Al estar hundido",
+     1.6
+    ],
+    [
+     "el uno gana",
+     2.0
+    ],
+    [
+     "tras bote.>",
+     2.45
+    ],
+    [
+     "ayuda dentro.>",
+     3.6,
+     "inOut"
+    ],
+    [
+     "@end",
+     4.2
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.6,
+       5.8,
+       0
+      ],
+      "dist": 15.0,
+      "pitch": 38,
+      "yaw": 0,
+      "fov": 38
+     }
+    },
+    {
+     "at": "Al estar hundido",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -1.2,
+       6.2,
+       0.6
+      ],
+      "dist": 11.0,
+      "pitch": 44,
+      "yaw": 8,
+      "fov": 38
+     },
+     "ease": "inOut"
+    },
+    {
+     "at": "@end",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -1.8,
+       7.0,
+       1.0
+      ],
+      "dist": 9.0,
+      "pitch": 48,
+      "yaw": 10,
+      "fov": 40
+     },
+     "ease": "linear"
+    }
+   ],
+   "ov3": [
+    {
+     "type": "ring",
+     "player": "X5",
+     "from": "X5 se queda",
+     "to": "pero el uno",
+     "pulse": true
+    },
+    {
+     "type": "screen",
+     "at": [
+      -1.0,
+      5.2
+     ],
+     "n": 2,
+     "facing": 2.214,
+     "from": "Al estar hundido",
+     "to": "pero el uno"
+    },
+    {
+     "type": "ring",
+     "player": "O1",
+     "from": "el uno gana",
+     "to": "@end",
+     "pulse": true
+    },
+    {
+     "type": "separation",
+     "a": "O1",
+     "b": "X5",
+     "from": "el uno gana",
+     "to": "@end"
+    },
+    {
+     "type": "ring",
+     "player": "O2",
+     "from": "el dos puede",
+     "to": "@end"
+    }
+   ],
+   "screen": [
+    {
+     "type": "title",
+     "lines": [
+      "5 · RESPUESTAS DEFENSIVAS"
+     ],
+     "gold": [
+      0
+     ],
+     "from": 0.1,
+     "to": "X5 se queda",
+     "y": 60,
+     "size": 64
+    },
+    {
+     "type": "chip",
+     "text": "ESCENARIO A · DROP",
+     "from": "X5 se queda",
+     "to": "@end",
+     "align": "left",
+     "y": 70,
+     "size": 46
+    },
+    {
+     "type": "pin",
+     "player": "X5",
+     "text": "HUNDIDO",
+     "from": "X5 se queda",
+     "to": "pero el uno",
+     "dy": -90,
+     "size": 30,
+     "tone": "red"
+    },
+    {
+     "type": "stamp",
+     "text": "TIRO TRAS BOTE",
+     "from": "tras bote.>",
+     "to": "@end",
+     "y": 760
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "id": "c5_switch",
+   "name": "Cap 5 - scenario B switch",
+   "at": "Escenario B-0.2",
+   "play": "E",
+   "remap": [
+    [
+     0,
+     0.0
+    ],
+    [
+     "X1 y X5",
+     0.85
+    ],
+    [
+     "intercambian",
+     1.3,
+     "inOut"
+    ],
+    [
+     "lo comunican.>",
+     1.9
+    ],
+    [
+     "Si X2 también",
+     1.9
+    ],
+    [
+     "desajustes.>",
+     2.6,
+     "inOut"
+    ],
+    [
+     "El cinco puede sellar",
+     2.6
+    ],
+    [
+     "cerca del aro.>",
+     3.95,
+     "inOut"
+    ],
+    [
+     "No es lo mismo",
+     4.2
+    ],
+    [
+     "@end",
+     4.4
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.6,
+       5.8,
+       0
+      ],
+      "dist": 15.0,
+      "pitch": 38,
+      "yaw": 0,
+      "fov": 38
+     }
+    },
+    {
+     "at": "El cinco puede sellar",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.6,
+       3.6,
+       0.8
+      ],
+      "dist": 10.0,
+      "pitch": 50,
+      "yaw": 15,
+      "fov": 40
+     },
+     "ease": "inOut"
+    },
+    {
+     "at": "@end",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.4,
+       3.0,
+       0.9
+      ],
+      "dist": 9.0,
+      "pitch": 54,
+      "yaw": 18,
+      "fov": 40
+     },
+     "ease": "linear"
+    }
+   ],
+   "ov3": [
+    {
+     "type": "ring",
+     "player": "X1",
+     "from": "X1 y X5",
+     "to": "@end"
+    },
+    {
+     "type": "ring",
+     "player": "X5",
+     "from": "X1 y X5",
+     "to": "El cinco puede sellar"
+    },
+    {
+     "type": "ring",
+     "player": "O5",
+     "from": "El cinco puede sellar",
+     "to": "@end",
+     "pulse": true
+    },
+    {
+     "type": "passLane",
+     "src": "O1",
+     "dst": "O5",
+     "from": "cerca del aro-0.4",
+     "to": "cerca del aro.>"
+    }
+   ],
+   "screen": [
+    {
+     "type": "chip",
+     "text": "ESCENARIO B · CAMBIOS",
+     "from": 0.1,
+     "to": "No es lo mismo-0.1",
+     "align": "left",
+     "y": 70,
+     "size": 46
+    },
+    {
+     "type": "pin",
+     "player": "X5",
+     "text": "CAMBIO",
+     "from": "intercambian",
+     "to": "Si X2 también",
+     "dy": -90,
+     "size": 30
+    },
+    {
+     "type": "pin",
+     "player": "X1",
+     "text": "CAMBIO",
+     "from": "intercambian",
+     "to": "Si X2 también",
+     "dy": -90,
+     "size": 30
+    },
+    {
+     "type": "pin",
+     "player": "X1",
+     "text": "DESAJUSTE: X1 SOBRE O5",
+     "from": "desajustes",
+     "to": "@end",
+     "dy": -90,
+     "size": 30,
+     "tone": "red"
+    },
+    {
+     "type": "title",
+     "lines": [
+      "CAMBIAR EL DIRECTO",
+      "≠ CAMBIARLO TODO"
+     ],
+     "gold": [
+      1
+     ],
+     "from": "No es lo mismo",
+     "to": "@end",
+     "y": 60,
+     "size": 70
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "id": "c5_trap",
+   "name": "Cap 5 - scenario C sustained 2v1",
+   "at": "Escenario C-0.2",
+   "play": "F",
+   "remap": [
+    [
+     0,
+     0.0
+    ],
+    [
+     "defensa agresiva",
+     0.6
+    ],
+    [
+     "sobre el balón.>",
+     1.9,
+     "inOut"
+    ],
+    [
+     "El uno debe soltar",
+     1.9
+    ],
+    [
+     "a tiempo",
+     2.25
+    ],
+    [
+     "continuación corta.>",
+     2.8
+    ],
+    [
+     "El cinco recibe",
+     2.8
+    ],
+    [
+     "un cuatro contra tres",
+     3.35
+    ],
+    [
+     "rotar al lado débil.>",
+     4.3,
+     "inOut"
+    ],
+    [
+     "@end",
+     5.7
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.6,
+       5.8,
+       0
+      ],
+      "dist": 15.0,
+      "pitch": 38,
+      "yaw": 0,
+      "fov": 38
+     }
+    },
+    {
+     "at": "El cinco recibe",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -2.0,
+       5.6,
+       0.6
+      ],
+      "dist": 13.0,
+      "pitch": 34,
+      "yaw": -12,
+      "fov": 38
+     },
+     "ease": "inOut"
+    },
+    {
+     "at": "@end",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -3.4,
+       4.0,
+       0.8
+      ],
+      "dist": 11.0,
+      "pitch": 44,
+      "yaw": -25,
+      "fov": 40
+     },
+     "ease": "linear"
+    }
+   ],
+   "ov3": [
+    {
+     "type": "ring",
+     "player": "X1",
+     "from": "dos contra uno",
+     "to": "El uno debe soltar"
+    },
+    {
+     "type": "ring",
+     "player": "X5",
+     "from": "dos contra uno",
+     "to": "El uno debe soltar"
+    },
+    {
+     "type": "ring",
+     "player": "O5",
+     "from": "continuación corta",
+     "to": "@end",
+     "pulse": true
+    },
+    {
+     "type": "passLane",
+     "src": "O1",
+     "dst": "O5",
+     "from": "a tiempo",
+     "to": "continuación corta.>"
+    },
+    {
+     "type": "ring",
+     "player": "X4",
+     "from": "obliga a rotar",
+     "to": "@end"
+    },
+    {
+     "type": "passLane",
+     "src": "O5",
+     "dst": "O4",
+     "from": "rotar al lado débil-0.2",
+     "to": "rotar al lado débil.>+0.6"
+    },
+    {
+     "type": "ring",
+     "player": "O4",
+     "from": "rotar al lado débil.>",
+     "to": "@end",
+     "pulse": true
+    }
+   ],
+   "screen": [
+    {
+     "type": "chip",
+     "text": "ESCENARIO C · 2c1 SOSTENIDO",
+     "from": 0.1,
+     "to": "@end",
+     "align": "left",
+     "y": 70,
+     "size": 46
+    },
+    {
+     "type": "pin",
+     "player": "X5",
+     "text": "2c1",
+     "from": "dos contra uno",
+     "to": "El uno debe soltar",
+     "dy": -90,
+     "size": 30,
+     "tone": "red"
+    },
+    {
+     "type": "pin",
+     "player": "O5",
+     "text": "CONTINUACIÓN CORTA",
+     "from": "continuación corta",
+     "to": "un cuatro contra tres",
+     "dy": -90,
+     "size": 30
+    },
+    {
+     "type": "pin",
+     "player": "X4",
+     "text": "ROTA",
+     "from": "obliga a rotar",
+     "to": "rotar al lado débil.>",
+     "dy": -90,
+     "size": 30,
+     "tone": "red"
+    },
+    {
+     "type": "chip",
+     "text": "4c3",
+     "from": "un cuatro contra tres",
+     "to": "@end",
+     "align": "right",
+     "y": 70,
+     "size": 46
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "id": "c5_sum",
+   "name": "Cap 5 - what the answer depends on",
+   "at": "En todos-0.15",
+   "play": "A",
+   "remap": [
+    [
+     0,
+     1.7
+    ],
+    [
+     "@end",
+     1.7
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.4,
+       5.6,
+       0
+      ],
+      "dist": 16.5,
+      "pitch": 10,
+      "yaw": 0,
+      "fov": 40
+     }
+    },
+    {
+     "at": "@end",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.4,
+       5.4,
+       0
+      ],
+      "dist": 16.0,
+      "pitch": 14,
+      "yaw": 0,
+      "fov": 40
+     },
+     "ease": "linear"
+    }
+   ],
+   "ov3": [],
+   "screen": [
+    {
+     "type": "scrim",
+     "opacity": 0.5,
+     "from": 0,
+     "to": "@end"
+    },
+    {
+     "type": "title",
+     "lines": [
+      "POSICIÓN"
+     ],
+     "gold": [
+      0
+     ],
+     "from": "posición",
+     "to": "@end",
+     "y": 300,
+     "size": 80
+    },
+    {
+     "type": "title",
+     "lines": [
+      "TIEMPO DE RECUPERACIÓN"
+     ],
+     "gold": [
+      0
+     ],
+     "from": "tiempo de recuperación",
+     "to": "@end",
+     "y": 420,
+     "size": 80
+    },
+    {
+     "type": "title",
+     "lines": [
+      "COORDINACIÓN"
+     ],
+     "gold": [],
+     "from": "la coordinación de",
+     "to": "@end",
+     "y": 540,
+     "size": 80
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "id": "c6_angle",
+   "name": "Cap 6 - mistake 1",
+   "at": "Uno: mal ángulo-0.2",
+   "play": "G",
+   "remap": [
+    [
+     0,
+     0.3
+    ],
+    [
+     "@end",
+     4.2
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.8,
+       6.4,
+       0.4
+      ],
+      "dist": 12.5,
+      "pitch": 40,
+      "yaw": 0,
+      "fov": 44
+     }
+    }
+   ],
+   "ov3": [],
+   "screen": [
+    {
+     "type": "title",
+     "lines": [
+      "6 · ERRORES FRECUENTES"
+     ],
+     "gold": [
+      0
+     ],
+     "from": 0.1,
+     "to": 2.0,
+     "y": 60,
+     "size": 64
+    },
+    {
+     "type": "title",
+     "lines": [
+      "1 · MAL ÁNGULO DEL BLOQUEO DIRECTO"
+     ],
+     "gold": [
+      0
+     ],
+     "from": 2.0,
+     "to": "@end",
+     "y": 40,
+     "size": 56
+    },
+    {
+     "type": "chip",
+     "text": "ERROR",
+     "from": 0.2,
+     "to": "@end",
+     "align": "left",
+     "y": 140,
+     "size": 44,
+     "tone": "red"
+    },
+    {
+     "type": "chip",
+     "text": "CORRECCIÓN",
+     "from": 0.2,
+     "to": "@end",
+     "align": "right",
+     "y": 140,
+     "size": 44
+    }
+   ],
+   "sfx": [],
+   "split": {
+    "play": "A",
+    "remap": [
+     [
+      0,
+      0.3
+     ],
+     [
+      "@end",
+      2.3
+     ]
+    ],
+    "camera": [
+     {
+      "at": 0,
+      "rig": {
+       "type": "orbit",
+       "target": [
+        -0.8,
+        6.4,
+        0.4
+       ],
+       "dist": 12.5,
+       "pitch": 40,
+       "yaw": 0,
+       "fov": 44
+      }
+     }
+    ],
+    "dir": "h",
+    "ratio": 0.5
+   }
+  },
+  {
+   "id": "c6_early",
+   "name": "Cap 6 - mistake 2",
+   "at": "Dos: bloqueo ciego adelantado-0.2",
+   "play": "H",
+   "remap": [
+    [
+     0,
+     0.0
+    ],
+    [
+     "@end",
+     4.4
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.8,
+       6.4,
+       0.4
+      ],
+      "dist": 12.5,
+      "pitch": 40,
+      "yaw": 0,
+      "fov": 44
+     }
+    }
+   ],
+   "ov3": [],
+   "screen": [
+    {
+     "type": "title",
+     "lines": [
+      "2 · BLOQUEO CIEGO ADELANTADO"
+     ],
+     "gold": [
+      0
+     ],
+     "from": 0.1,
+     "to": "@end",
+     "y": 40,
+     "size": 56
+    },
+    {
+     "type": "chip",
+     "text": "ERROR",
+     "from": 0.2,
+     "to": "@end",
+     "align": "left",
+     "y": 140,
+     "size": 44,
+     "tone": "red"
+    },
+    {
+     "type": "chip",
+     "text": "CORRECCIÓN",
+     "from": 0.2,
+     "to": "@end",
+     "align": "right",
+     "y": 140,
+     "size": 44
+    }
+   ],
+   "sfx": [],
+   "split": {
+    "play": "A",
+    "remap": [
+     [
+      0,
+      0.3
+     ],
+     [
+      "@end",
+      3.0
+     ]
+    ],
+    "camera": [
+     {
+      "at": 0,
+      "rig": {
+       "type": "orbit",
+       "target": [
+        -0.8,
+        6.4,
+        0.4
+       ],
+       "dist": 12.5,
+       "pitch": 40,
+       "yaw": 0,
+       "fov": 44
+      }
+     }
+    ],
+    "dir": "h",
+    "ratio": 0.5
+   }
+  },
+  {
+   "id": "c6_late",
+   "name": "Cap 6 - mistake 3",
+   "at": "Tres: apertura tardía-0.2",
+   "play": "I",
+   "remap": [
+    [
+     0,
+     0.8
+    ],
+    [
+     "@end",
+     4.4
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.8,
+       6.4,
+       0.4
+      ],
+      "dist": 12.5,
+      "pitch": 40,
+      "yaw": 0,
+      "fov": 44
+     }
+    }
+   ],
+   "ov3": [],
+   "screen": [
+    {
+     "type": "title",
+     "lines": [
+      "3 · APERTURA TARDÍA"
+     ],
+     "gold": [
+      0
+     ],
+     "from": 0.1,
+     "to": "@end",
+     "y": 40,
+     "size": 56
+    },
+    {
+     "type": "chip",
+     "text": "ERROR",
+     "from": 0.2,
+     "to": "@end",
+     "align": "left",
+     "y": 140,
+     "size": 44,
+     "tone": "red"
+    },
+    {
+     "type": "chip",
+     "text": "CORRECCIÓN",
+     "from": 0.2,
+     "to": "@end",
+     "align": "right",
+     "y": 140,
+     "size": 44
+    }
+   ],
+   "sfx": [],
+   "split": {
+    "play": "B",
+    "remap": [
+     [
+      0,
+      0.8
+     ],
+     [
+      "@end",
+      4.65
+     ]
+    ],
+    "camera": [
+     {
+      "at": 0,
+      "rig": {
+       "type": "orbit",
+       "target": [
+        -0.8,
+        6.4,
+        0.4
+       ],
+       "dist": 12.5,
+       "pitch": 40,
+       "yaw": 0,
+       "fov": 44
+      }
+     }
+    ],
+    "dir": "h",
+    "ratio": 0.5
+   }
+  },
+  {
+   "id": "c7_3c0",
+   "name": "Cap 7 - 3c0",
+   "at": "Empezamos-0.2",
+   "play": "A",
+   "remap": [
+    [
+     0,
+     0.0
+    ],
+    [
+     "@end",
+     3.65
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.8,
+       6.2,
+       0.3
+      ],
+      "dist": 13.5,
+      "pitch": 38,
+      "yaw": 0,
+      "fov": 38
+     }
+    }
+   ],
+   "ov3": [],
+   "screen": [
+    {
+     "type": "title",
+     "lines": [
+      "7 · METODOLOGÍA DE ENTRENAMIENTO"
+     ],
+     "gold": [
+      0
+     ],
+     "from": 0.1,
+     "to": "orientación-0.1",
+     "y": 60,
+     "size": 64
+    },
+    {
+     "type": "chip",
+     "text": "3c0 · SIN DEFENSA",
+     "from": "orientación",
+     "to": "@end",
+     "align": "left",
+     "y": 70,
+     "size": 46
+    },
+    {
+     "type": "chip",
+     "text": "ÁNGULO · SINCRONIZACIÓN · PASE",
+     "from": "orientación",
+     "to": "@end",
+     "align": "right",
+     "y": 70,
+     "size": 38
+    }
+   ],
+   "sfx": [],
+   "hide": [
+    "X1",
+    "X2",
+    "X3",
+    "X4",
+    "X5",
+    "O3",
+    "O4"
+   ]
+  },
+  {
+   "id": "c7_guided",
+   "name": "Cap 7 - 3c3 guided",
+   "at": "Después, tres contra tres guiado-0.2",
+   "play": "B",
+   "remap": [
+    [
+     0,
+     0.0
+    ],
+    [
+     "@end",
+     4.65
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.8,
+       6.2,
+       0.3
+      ],
+      "dist": 13.5,
+      "pitch": 38,
+      "yaw": 0,
+      "fov": 38
+     }
+    }
+   ],
+   "ov3": [],
+   "screen": [
+    {
+     "type": "chip",
+     "text": "3c3 GUIADO",
+     "from": 0.1,
+     "to": "@end",
+     "align": "left",
+     "y": 70,
+     "size": 46
+    },
+    {
+     "type": "chip",
+     "text": "EL ENTRENADOR INDICA LA REACCIÓN DEFENSIVA",
+     "from": "el entrenador",
+     "to": "@end",
+     "align": "right",
+     "y": 70,
+     "size": 36
+    }
+   ],
+   "sfx": [],
+   "hide": [
+    "O3",
+    "O4",
+    "X3",
+    "X4",
+    "X1"
+   ]
+  },
+  {
+   "id": "c7_live",
+   "name": "Cap 7 - 3c3 live",
+   "at": "Luego-0.2",
+   "play": "A",
+   "remap": [
+    [
+     0,
+     0.0
+    ],
+    [
+     "@end",
+     3.65
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.8,
+       6.2,
+       0.3
+      ],
+      "dist": 13.5,
+      "pitch": 38,
+      "yaw": 0,
+      "fov": 38
+     }
+    }
+   ],
+   "ov3": [],
+   "screen": [
+    {
+     "type": "chip",
+     "text": "3c3 LIBRE",
+     "from": 0.1,
+     "to": "@end",
+     "align": "left",
+     "y": 70,
+     "size": 46
+    },
+    {
+     "type": "chip",
+     "text": "LA DEFENSA ELIGE · EL ATAQUE DECIDE",
+     "from": "la defensa elige",
+     "to": "@end",
+     "align": "right",
+     "y": 70,
+     "size": 36
+    }
+   ],
+   "sfx": [],
+   "hide": [
+    "O3",
+    "O4",
+    "X3",
+    "X4",
+    "X1"
+   ]
+  },
+  {
+   "id": "c7_5c5",
+   "name": "Cap 7 - 5c5",
+   "at": "Y finalmente-0.2",
+   "play": "F",
+   "remap": [
+    [
+     0,
+     0.0
+    ],
+    [
+     "@end",
+     5.7
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.6,
+       5.8,
+       0
+      ],
+      "dist": 15.0,
+      "pitch": 38,
+      "yaw": 0,
+      "fov": 38
+     }
+    },
+    {
+     "at": "@end",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -1.6,
+       5.6,
+       0.3
+      ],
+      "dist": 14.5,
+      "pitch": 40,
+      "yaw": -10,
+      "fov": 38
+     },
+     "ease": "linear"
+    }
+   ],
+   "ov3": [],
+   "screen": [
+    {
+     "type": "chip",
+     "text": "5c5 · AYUDAS, ROTACIONES, LADO DÉBIL",
+     "from": 0.1,
+     "to": "El objetivo-0.1",
+     "align": "left",
+     "y": 70,
+     "size": 46
+    },
+    {
+     "type": "title",
+     "lines": [
+      "DECIDIR,",
+      "NO MEMORIZAR."
+     ],
+     "gold": [
+      1
+     ],
+     "from": "El objetivo",
+     "to": "@end",
+     "y": 60,
+     "size": 80
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "id": "c8_check",
+   "name": "Cap 8 - check your read",
+   "at": "una secuencia.>+1.9",
+   "play": "B",
+   "remap": [
+    [
+     0,
+     0.6
+    ],
+    [
+     "Qué ventaja está",
+     1.6
+    ],
+    [
+     "concediendo la defensa?>",
+     2.3,
+     "out"
+    ],
+    [
+     "X2 ha saltado",
+     2.3
+    ],
+    [
+     "el pase correcto",
+     2.6
+    ],
+    [
+     "apertura exterior del dos.>",
+     4.65,
+     "inOut"
+    ],
+    [
+     "@end",
+     5.0
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.6,
+       5.8,
+       0
+      ],
+      "dist": 15.0,
+      "pitch": 38,
+      "yaw": 0,
+      "fov": 38
+     }
+    },
+    {
+     "at": "X2 ha saltado",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.4,
+       6.6,
+       0.8
+      ],
+      "dist": 11.5,
+      "pitch": 46,
+      "yaw": -8,
+      "fov": 38
+     },
+     "ease": "inOut"
+    },
+    {
+     "at": "@end",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       0.2,
+       8.2,
+       1.2
+      ],
+      "dist": 8.5,
+      "pitch": 56,
+      "yaw": -5,
+      "fov": 40
+     },
+     "ease": "linear"
+    }
+   ],
+   "ov3": [
+    {
+     "type": "ring",
+     "player": "X2",
+     "from": "X2 ha saltado",
+     "to": "el pase correcto"
+    },
+    {
+     "type": "passLane",
+     "src": "O1",
+     "dst": "O2",
+     "from": "el pase correcto",
+     "to": "apertura exterior del dos"
+    },
+    {
+     "type": "ring",
+     "player": "O2",
+     "from": "el pase correcto",
+     "to": "@end",
+     "pulse": true
+    }
+   ],
+   "screen": [
+    {
+     "type": "title",
+     "lines": [
+      "8 · COMPRUEBA TU LECTURA"
+     ],
+     "gold": [
+      0
+     ],
+     "from": 0.1,
+     "to": "concediendo la defensa?>",
+     "y": 60,
+     "size": 64
+    },
+    {
+     "type": "freeze",
+     "label": "PIENSA",
+     "from": "concediendo la defensa?>",
+     "to": "X2 ha saltado-0.05"
+    },
+    {
+     "type": "title",
+     "lines": [
+      "¿QUÉ VENTAJA ESTÁ",
+      "CONCEDIENDO LA DEFENSA?"
+     ],
+     "gold": [
+      1
+     ],
+     "from": "Qué ventaja está",
+     "to": "X2 ha saltado-0.05",
+     "y": 60,
+     "size": 70
+    },
+    {
+     "type": "countdown",
+     "label": "3 S",
+     "from": "concediendo la defensa?>+0.15",
+     "to": "X2 ha saltado-0.1",
+     "y": 860
+    },
+    {
+     "type": "chip",
+     "text": "RESPUESTA: APERTURA EXTERIOR DEL 2",
+     "from": "X2 ha saltado",
+     "to": "@end",
+     "align": "left",
+     "y": 70,
+     "size": 46
+    },
+    {
+     "type": "pin",
+     "player": "X2",
+     "text": "SALTA A LA CONTINUACIÓN",
+     "from": "X2 ha saltado",
+     "to": "el pase correcto",
+     "dy": -90,
+     "size": 30,
+     "tone": "red"
+    },
+    {
+     "type": "stamp",
+     "text": "TIRO LIBERADO",
+     "badge": "+3",
+     "from": "apertura exterior del dos.>",
+     "to": "@end",
+     "y": 760
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "id": "c8_close",
+   "name": "Cap 8 - conclusion",
+   "at": "No se trata de memorizar-0.15",
+   "play": "A",
+   "remap": [
+    [
+     0,
+     1.7
+    ],
+    [
+     "@end",
+     1.95
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.4,
+       5.6,
+       0
+      ],
+      "dist": 16.5,
+      "pitch": 10,
+      "yaw": 0,
+      "fov": 40
+     }
+    },
+    {
+     "at": "@end",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.4,
+       5.4,
+       0
+      ],
+      "dist": 15.5,
+      "pitch": 16,
+      "yaw": 0,
+      "fov": 40
+     },
+     "ease": "linear"
+    }
+   ],
+   "ov3": [],
+   "screen": [
+    {
+     "type": "scrim",
+     "opacity": 0.55,
+     "from": 0,
+     "to": "@end"
+    },
+    {
+     "type": "title",
+     "lines": [
+      "GENERAR Y RECONOCER",
+      "VENTAJAS."
+     ],
+     "gold": [
+      1
+     ],
+     "from": 0.1,
+     "to": "Ángulo, sincronización-0.1",
+     "y": 330,
+     "size": 96
+    },
+    {
+     "type": "title",
+     "lines": [
+      "ÁNGULO"
+     ],
+     "gold": [
+      0
+     ],
+     "from": "Ángulo, sincronización",
+     "to": "@end",
+     "y": 250,
+     "size": 100
+    },
+    {
+     "type": "title",
+     "lines": [
+      "SINCRONIZACIÓN"
+     ],
+     "gold": [
+      0
+     ],
+     "from": "sincronización y lectura",
+     "to": "@end",
+     "y": 380,
+     "size": 100
+    },
+    {
+     "type": "title",
+     "lines": [
+      "LECTURA"
+     ],
+     "gold": [],
+     "from": "y lectura",
+     "to": "@end",
+     "y": 510,
+     "size": 100
+    },
+    {
+     "type": "logo",
+     "big": true,
+     "width": 150,
+     "y": 820,
+     "from": "y lectura.>+0.5",
+     "to": "@end"
+    }
+   ],
+   "sfx": []
+  }
+ ],
+ "keywords": [
+  "spain pick and roll",
+  "bloqueo directo",
+  "bloqueo ciego",
+  "continuación",
+  "apertura exterior",
+  "sincronización",
+  "drop",
+  "cambios",
+  "dos contra uno",
+  "lado débil",
+  "ángulo",
+  "lectura",
+  "ventaja"
+ ],
+ "subtitleY": 935,
+ "subtitleSize": 44,
+ "subtitleCase": "sentence",
+ "subtitleHide": [],
+ "music": {
+  "src": "tactical/fbcv-spain-b/music.mp3",
+  "volume": 1
+ }
+}

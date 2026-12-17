@@ -1,0 +1,85 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -19.02,
+ "voice_in": {
+  "I": -22.6,
+  "LRA": 3.1,
+  "TP": -5.7
+ },
+ "voice_out": {
+  "I": -16.2,
+  "LRA": 2.8,
+  "TP": -2.0
+ },
+ "lines": [
+  {
+   "text": "STOP attacking the zone from the outside.",
+   "phase": "A",
+   "target_off": 1.0,
+   "level_in_db": -17.2,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.76
+  },
+  {
+   "text": "Break it from within.",
+   "phase": "A",
+   "target_off": 1.0,
+   "level_in_db": -19.58,
+   "gain_db": 0.06,
+   "level_out_rel_db": -0.42
+  },
+  {
+   "text": "One passes to the wing, while two screens the first defender.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.4,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.33
+  },
+  {
+   "text": "Then he changes the screening angle, targets the next defender, and opens a path into the middle.",
+   "phase": "B",
+   "target_off": 0.5,
+   "level_in_db": -18.64,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.33
+  },
+  {
+   "text": "The ball goes inside, forcing the defence to react.",
+   "phase": "A",
+   "target_off": 1.0,
+   "level_in_db": -18.56,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.31
+  },
+  {
+   "text": "As the low defender steps up, four cuts behind him. One more pass, and the offence has an advantage at the rim.",
+   "phase": "A",
+   "target_off": 1.0,
+   "level_in_db": -18.27,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.7
+  },
+  {
+   "text": "Two screens. Three passes. Break the structure, attack the space.",
+   "phase": "A",
+   "target_off": 1.0,
+   "level_in_db": -19.71,
+   "gain_db": 0.19,
+   "level_out_rel_db": -0.62
+  },
+  {
+   "text": "Follow for more European basketball.",
+   "phase": "A",
+   "target_off": 0.5,
+   "level_in_db": -18.42,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.67
+  }
+ ],
+ "mix": {
+  "I": -14.5,
+  "LRA": 2.8,
+  "TP": -1.5
+ }
+}

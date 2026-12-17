@@ -1,0 +1,120 @@
+{
+ "source": "public/tactical/fbcv-edu-v1/voice-raw.mp3",
+ "source_sec": 124.72,
+ "preroll": 0.4,
+ "output": "public/tactical/fbcv-edu-v1/voice.wav",
+ "output_sec": 129.39,
+ "inserted_total_sec": 4.27,
+ "last_word_end": 129.47,
+ "gaps": [
+  {
+   "after": "opciones de finalizaci\u00f3n.",
+   "natural_silence": [
+    9.36,
+    9.96
+   ],
+   "natural_sec": 0.6,
+   "target_sec": 1.2,
+   "inserted_sec": 0.6,
+   "cut_at_source": 9.525,
+   "why": "calm educational pacing"
+  },
+  {
+   "after": "defensores de la zona.",
+   "natural_silence": [
+    26.25,
+    26.89
+   ],
+   "natural_sec": 0.64,
+   "target_sec": 1.0,
+   "inserted_sec": 0.36,
+   "cut_at_source": 26.725,
+   "why": "calm educational pacing"
+  },
+  {
+   "after": "a la espera de la continuaci\u00f3n.",
+   "natural_silence": [
+    39.41,
+    40.12
+   ],
+   "natural_sec": 0.71,
+   "target_sec": 0.8,
+   "inserted_sec": 0.09,
+   "cut_at_source": 39.695,
+   "why": "calm educational pacing"
+  },
+  {
+   "after": "camino libre hacia el aro.",
+   "natural_silence": [
+    54.46,
+    55.19
+   ],
+   "natural_sec": 0.73,
+   "target_sec": 1.0,
+   "inserted_sec": 0.27,
+   "cut_at_source": 54.645,
+   "why": "calm educational pacing"
+  },
+  {
+   "after": "supera el bloqueo.",
+   "natural_silence": [
+    64.95,
+    65.4
+   ],
+   "natural_sec": 0.45,
+   "target_sec": 0.6,
+   "inserted_sec": 0.15,
+   "cut_at_source": 65.235,
+   "why": "calm educational pacing"
+  },
+  {
+   "after": "con la mano derecha.",
+   "natural_silence": [
+    70.36,
+    70.81
+   ],
+   "natural_sec": 0.45,
+   "target_sec": 1.5,
+   "inserted_sec": 1.05,
+   "cut_at_source": 70.635,
+   "why": "calm educational pacing"
+  },
+  {
+   "after": "nadie protege el aro.",
+   "natural_silence": [
+    85.06,
+    85.73
+   ],
+   "natural_sec": 0.67,
+   "target_sec": 1.0,
+   "inserted_sec": 0.33,
+   "cut_at_source": 85.295,
+   "why": "calm educational pacing"
+  },
+  {
+   "after": "lanza sin oposici\u00f3n.",
+   "natural_silence": [
+    103.34,
+    103.76
+   ],
+   "natural_sec": 0.42,
+   "target_sec": 1.5,
+   "inserted_sec": 1.08,
+   "cut_at_source": 103.585,
+   "why": "calm educational pacing"
+  },
+  {
+   "after": "ambas cosas a la vez.",
+   "natural_silence": [
+    111.39,
+    112.05
+   ],
+   "natural_sec": 0.66,
+   "target_sec": 1.0,
+   "inserted_sec": 0.34,
+   "cut_at_source": 111.575,
+   "why": "calm educational pacing"
+  }
+ ],
+ "note": "one approved take, never re-synthesised or time-stretched; only room tone inserted at acoustic silences"
+}

@@ -1,0 +1,35 @@
+{
+ "track": "../music/cinematic/cine-03.mp3",
+ "offset_s": 0.99,
+ "duck_db": 4.0,
+ "reference_lufs": -38.7,
+ "bed_lufs": -38.7,
+ "event_hits": [
+  {
+   "event_s": 7.54,
+   "hit_s": 7.55,
+   "strength": 0.51
+  },
+  {
+   "event_s": 14.58,
+   "hit_s": 14.64,
+   "strength": 0.32
+  },
+  {
+   "event_s": 17.86,
+   "hit_s": 17.9,
+   "strength": 1.83
+  },
+  {
+   "event_s": 20.99,
+   "hit_s": 20.96,
+   "strength": 0.66
+  }
+ ],
+ "onset_strength_percentile_of_hits": [
+  89.5,
+  77.4,
+  100.0,
+  95.0
+ ]
+}

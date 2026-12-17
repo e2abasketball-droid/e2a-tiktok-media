@@ -1,0 +1,130 @@
+{
+ "id": "ZONE_OVERLOAD_DECISION_STATE",
+ "t": 7.476,
+ "engine_frame": "x flipped (yaw 0: +x drawn on the LEFT), y = m from the baseline",
+ "positions": {
+  "O1": [
+   3.22,
+   7.2
+  ],
+  "O2": [
+   -6.75,
+   1.45
+  ],
+  "O3": [
+   -4.363,
+   5.687
+  ],
+  "O4": [
+   -0.57,
+   6.56
+  ],
+  "O5": [
+   0.27,
+   3.78
+  ],
+  "X1": [
+   -1.578,
+   7.256
+  ],
+  "X2": [
+   -1.577,
+   5.825
+  ],
+  "X3": [
+   -3.85,
+   3.25
+  ],
+  "X4": [
+   2.062,
+   2.252
+  ],
+  "X5": [
+   -0.139,
+   4.541
+  ]
+ },
+ "velocities": {
+  "O1": [
+   0.0,
+   0.0
+  ],
+  "O2": [
+   0.0,
+   0.0
+  ],
+  "O3": [
+   -0.599,
+   -0.599
+  ],
+  "O4": [
+   0.0,
+   0.0
+  ],
+  "O5": [
+   0.0,
+   0.0
+  ],
+  "X1": [
+   -0.697,
+   -0.172
+  ],
+  "X2": [
+   -1.512,
+   0.173
+  ],
+  "X3": [
+   -0.328,
+   -0.024
+  ],
+  "X4": [
+   -0.881,
+   -0.024
+  ],
+  "X5": [
+   -2.991,
+   -0.812
+  ]
+ },
+ "ball": "O3 (live dribble)",
+ "screens": [
+  {
+   "n": 1,
+   "screener": "O1",
+   "on": "X1",
+   "spot": [
+    3.22,
+    7.2
+   ],
+   "kind": "ball screen",
+   "side": "X1's middle side (between X1 and the ball's path)"
+  },
+  {
+   "n": 2,
+   "screener": "O4",
+   "on": "X2",
+   "spot": [
+    -0.57,
+    6.56
+   ],
+   "kind": "ball screen",
+   "side": "X2's right side"
+  },
+  {
+   "n": 3,
+   "screener": "O5",
+   "on": "X5",
+   "spot": [
+    0.27,
+    3.78
+   ],
+   "kind": "blind screen",
+   "side": "behind / right of X5 (outside his field of vision)"
+  }
+ ],
+ "shared_by": [
+  "tsz-shoot",
+  "tsz-kick",
+  "tsz-cut"
+ ]
+}

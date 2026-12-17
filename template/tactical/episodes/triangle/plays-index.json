@@ -1,0 +1,203 @@
+{
+ "tri-stay": {
+  "title": "E2A Originals EP04 The Triangle Offense | 01 SINGLE COVERAGE",
+  "duration": 9.766,
+  "marks": {
+   "start": 0.0,
+   "entry": 0.45,
+   "entry_c": 1.087,
+   "triangle": 3.187,
+   "post": 4.629,
+   "post_c": 5.313,
+   "attack": 6.563,
+   "shot": 7.466,
+   "shot_in": 8.386,
+   "end": 9.766
+  },
+  "calls": [],
+  "decision": {
+   "engine": "E2A Basketball Decision Engine v1 (learn/lib/decisionkit.py)",
+   "group": "tri",
+   "fork": 5.313,
+   "stem": "O1->O2 entry, O1 outside cut to the corner, O5 seals the block, O3 top, O4 elbow extended, O2 bounce pass into the post (fork = post catch)",
+   "events": {
+    "defence_t": 5.613,
+    "reaction_t": 6.563,
+    "advantage_t": 6.313,
+    "opportunity_t": 7.466
+   },
+   "lanes": [],
+   "corridors": [
+    {
+     "player": "O5",
+     "t0": 6.563,
+     "t1": 7.116,
+     "clear": 0.9,
+     "ignore": [
+      "X5"
+     ]
+    }
+   ],
+   "frozenOk": [],
+   "advantage": "space on the block side: both cutters took their defenders away",
+   "opportunity": "pull-up jumper over one defender",
+   "branches": [
+    "stay",
+    "help",
+    "back"
+   ]
+  },
+  "branch": {
+   "group": "tri",
+   "read": "stay",
+   "index": 0,
+   "label": "01 SINGLE COVERAGE",
+   "result": "jumper",
+   "fork": 5.313,
+   "offenceSharedUntil": 5.863,
+   "defence": "nobody leaves his man; X5 alone on the post",
+   "answer": "Jordan 1v1"
+  }
+ },
+ "tri-help": {
+  "title": "E2A Originals EP04 The Triangle Offense | 02 HELP DEFENSE",
+  "duration": 10.706,
+  "marks": {
+   "start": 0.0,
+   "entry": 0.45,
+   "entry_c": 1.087,
+   "triangle": 3.187,
+   "post": 4.629,
+   "post_c": 5.313,
+   "skip": 7.41,
+   "skip_c": 8.016,
+   "shot": 8.436,
+   "shot_in": 9.506,
+   "end": 10.706
+  },
+  "calls": [
+   {
+    "t": 5.763,
+    "player": "X3",
+    "text": "HELP!"
+   }
+  ],
+  "decision": {
+   "engine": "E2A Basketball Decision Engine v1 (learn/lib/decisionkit.py)",
+   "group": "tri",
+   "fork": 5.313,
+   "stem": "O1->O2 entry, O1 outside cut to the corner, O5 seals the block, O3 top, O4 elbow extended, O2 bounce pass into the post (fork = post catch)",
+   "events": {
+    "defence_t": 5.663,
+    "reaction_t": 5.913,
+    "advantage_t": 6.413,
+    "opportunity_t": 7.41
+   },
+   "lanes": [
+    {
+     "src": "O5",
+     "dst": "O3",
+     "t": 7.41,
+     "clear": 0.9
+    }
+   ],
+   "corridors": [],
+   "frozenOk": [],
+   "advantage": "X3 protects the post and leaves O3",
+   "opportunity": "catch-and-shoot three, late closeout",
+   "branches": [
+    "stay",
+    "help",
+    "back"
+   ]
+  },
+  "branch": {
+   "group": "tri",
+   "read": "help",
+   "index": 1,
+   "label": "02 HELP DEFENSE",
+   "result": "three_point_shot",
+   "fork": 5.313,
+   "offenceSharedUntil": 5.863,
+   "defence": "X3 leaves the top to double the post",
+   "answer": "skip out to the wing"
+  }
+ },
+ "tri-back": {
+  "title": "E2A Originals EP04 The Triangle Offense | 03 BACKDOOR",
+  "duration": 10.313,
+  "marks": {
+   "start": 0.0,
+   "entry": 0.45,
+   "entry_c": 1.087,
+   "triangle": 3.187,
+   "post": 4.629,
+   "post_c": 5.313,
+   "plant": 6.581,
+   "backdoor": 7.58,
+   "backdoor_c": 7.79,
+   "layup": 8.713,
+   "layup_in": 9.113,
+   "gather": 8.115,
+   "end": 10.313
+  },
+  "calls": [
+   {
+    "t": 5.663,
+    "player": "X2",
+    "text": "TOP!"
+   }
+  ],
+  "decision": {
+   "engine": "E2A Basketball Decision Engine v1 (learn/lib/decisionkit.py)",
+   "group": "tri",
+   "fork": 5.313,
+   "stem": "O1->O2 entry, O1 outside cut to the corner, O5 seals the block, O3 top, O4 elbow extended, O2 bounce pass into the post (fork = post catch)",
+   "events": {
+    "defence_t": 5.513,
+    "reaction_t": 6.581,
+    "advantage_t": 6.931,
+    "opportunity_t": 7.58
+   },
+   "lanes": [
+    {
+     "src": "O5",
+     "dst": "O2",
+     "t": 7.58,
+     "clear": 0.9
+    }
+   ],
+   "corridors": [
+    {
+     "player": "O2",
+     "t0": 6.581,
+     "t1": 7.79,
+     "clear": 0.9,
+     "ignore": [
+      "X2",
+      "O5"
+     ]
+    }
+   ],
+   "frozenOk": [],
+   "advantage": "empty baseline corridor behind X2 (X5 high side, X1 home on the corner)",
+   "opportunity": "layup",
+   "branches": [
+    "stay",
+    "help",
+    "back"
+   ]
+  },
+  "branch": {
+   "group": "tri",
+   "read": "back",
+   "index": 2,
+   "label": "03 BACKDOOR",
+   "result": "drive_finish",
+   "fork": 5.313,
+   "offenceSharedUntil": 5.413,
+   "defence": "X2 overplays the high route of the cutter",
+   "answer": "backdoor cut + bounce pass"
+  }
+ }
+}

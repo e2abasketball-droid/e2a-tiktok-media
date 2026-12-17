@@ -1,0 +1,6 @@
+{"source": "Third-party Instagram 2D diagram reel (WhatsApp copy 2026-12-06 11.44.54, 384x848, 60 fps, 8.96 s). Analysed only; never committed or published.",
+ "fps": 60, "o_rule": "blue", "init_time": 0.05, "t0": 0.05, "t1": 8.95, "step": 0.1, "edge_x": 384, "court_rows": [100, 640],
+ "init": {"O1": [74, 365], "O2": [166, 233], "O3": [170, 496], "O4": [357, 124], "O5": [366, 600],
+          "X1": [157, 360], "X2": [214, 284], "X3": [214, 445], "X4": [335, 258], "X5": [337, 471]},
+ "calibration": {"px_per_m": 30.3, "basket_px": [343.5, 367.9], "basket_u": 1.575,
+   "method": "least-squares circle fit of the 3-pt arc (95 inlier px, r = 204.4 px = 6.75 m FIBA, centre = basket). Lane width reads 4.79 m (FIBA 4.90), FT line 4.41 m from the basket centre (FIBA 4.225). The diagram draws the arc as a full circle and the sidelines ~9.2 m out: corner markers read 8.2 m lateral and are clamped inside the court in the spec. Uncertainty about +/-0.4 m."}}

@@ -1,0 +1,96 @@
+{
+ "version": "212-B-IMPOSSIBLE-DECISION",
+ "fps": 30,
+ "voice": "SET: path to the version's processed continuous voice (voice.proc.wav)",
+ "words": "SET: Scribe/aligned words.json of that take",
+ "library": "SET: relative path to template/public/sfx/e2a/library.json",
+ "density": {
+  "max_events": 10,
+  "max_impacts": 2
+ },
+ "design": "Discovery and decisions: controlled impact, two DIFFERENT option accents, click on the key defender, shutter on the decision freeze, one comparison whoosh, a resolution on each possibility (max 2). Not a copy of A: no riser, no rewind whoosh.",
+ "events": [
+  {
+   "id": "hook",
+   "type": "HOOK_IMPACT",
+   "sound": "impact_hook_sub_b",
+   "at_phrase": "ONE SCREEN",
+   "offset": -0.02,
+   "rel_db": -5,
+   "voice_mode": "feature",
+   "priority": 1,
+   "visual": "ONE SCREEN title"
+  },
+  {
+   "id": "way1",
+   "type": "OPTION_ACCENT",
+   "sound": "accent_option_1",
+   "t": 0.0,
+   "enabled": false,
+   "todo": "label/arrow of way 1 appears",
+   "priority": 3,
+   "visual": "option 1 shown"
+  },
+  {
+   "id": "way2",
+   "type": "OPTION_ACCENT",
+   "sound": "accent_option_2",
+   "t": 0.0,
+   "enabled": false,
+   "todo": "label/arrow of way 2 appears",
+   "priority": 3,
+   "visual": "option 2 shown"
+  },
+  {
+   "id": "defender",
+   "type": "PLAYER_HIGHLIGHT",
+   "sound": "click_precise_a",
+   "t": 0.0,
+   "enabled": false,
+   "todo": "the protagonist defender is ringed",
+   "priority": 4,
+   "visual": "key defender highlighted"
+  },
+  {
+   "id": "freeze",
+   "type": "DECISION_FREEZE",
+   "sound": "shutter_a",
+   "t": 0.0,
+   "enabled": false,
+   "todo": "first frame of the decision freeze (no white flash)",
+   "priority": 2,
+   "visual": "freeze on the decision"
+  },
+  {
+   "id": "compare",
+   "type": "GRAPHIC_MOVE",
+   "sound": "whoosh_quick_b",
+   "t": 0.0,
+   "enabled": false,
+   "todo": "comparison panel slides in (anchor peak where it lands)",
+   "anchor": "peak",
+   "priority": 3,
+   "visual": "side-by-side comparison"
+  },
+  {
+   "id": "res1",
+   "type": "MUSICAL_RESOLUTION",
+   "sound": "resolve_hit_a",
+   "t": 0.0,
+   "enabled": false,
+   "todo": "possibility 1 scores",
+   "priority": 2,
+   "visual": "score option 1"
+  },
+  {
+   "id": "res2",
+   "type": "MUSICAL_RESOLUTION",
+   "sound": "resolve_hit_d",
+   "t": 0.0,
+   "enabled": false,
+   "todo": "possibility 2 scores (or reveal_bloom if softer)",
+   "priority": 2,
+   "visual": "score option 2"
+  }
+ ]
+}

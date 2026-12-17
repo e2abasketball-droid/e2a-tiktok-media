@@ -1,0 +1,54 @@
+{
+ "script": "template/tactical/episodes/zb212/script-b.json",
+ "audio": "template/public/zb212/nathaniel-zb212-b-take-raw.mp3",
+ "prompt": {
+  "sent_to_elevenlabs": "[excited, punchy coach] ONE screen! TWO ways to score! [fast, energetic, confident coach] Here's how to create a problem for the two-one-two zone. Send the ball to the wing while your opposite shooter drops to the corner. Now your big screens the low defender, and the ball skips across the court. Watch that defender. If he gets caught on the screen, you've got a chance for the corner three. If he fights through and closes out, look for the screener opening inside. Read the defence. Don't force the shot. One screen. Two ways to score.",
+  "spoken_text": "ONE screen! TWO ways to score! Here's how to create a problem for the two-one-two zone. Send the ball to the wing while your opposite shooter drops to the corner. Now your big screens the low defender, and the ball skips across the court. Watch that defender. If he gets caught on the screen, you've got a chance for the corner three. If he fights through and closes out, look for the screener opening inside. Read the defence. Don't force the shot. One screen. Two ways to score.",
+  "forbidden_hits": [],
+  "verdict": "PASS"
+ },
+ "selfsim": {
+  "max": 0.58,
+  "at": [
+   6.0,
+   20.0
+  ],
+  "verdict": "PASS"
+ },
+ "words": {
+  "expected_n": 90,
+  "heard_n": 90,
+  "diffs": [
+   {
+    "op": "replace",
+    "expected": "defence",
+    "heard": "defense"
+   }
+  ],
+  "heard_text": "One screen, two ways to score. Here's how to create a problem for the two-one-two zone. Send the ball to the wing while your opposite shooter drops to the corner. Now, your big screens the low defender and the ball skips across the court. Watch that defender. If he gets caught on the screen, you've got a chance for the corner three. If he fights through and closes out, look for the screener opening inside. Read the defense. Don't force the shot. One screen, two ways to score.",
+  "verdict": "FAIL"
+ },
+ "repeats": {
+  "extra_repeated_4grams": [],
+  "verdict": "PASS"
+ },
+ "ending": {
+  "expected_last": "two ways to score",
+  "heard_last": "two ways to score",
+  "last_word_end_s": 26.92,
+  "audio_end_s": 27.12,
+  "verdict": "PASS"
+ },
+ "rate": {
+  "words_per_s": 3.36,
+  "verdict": "PASS"
+ },
+ "manifest": {
+  "audio_sha256": "aaa165b9f652ad49346b67d11b11519c6aab290ca9abb1ca7716ef741b2de052",
+  "prompt_sha256": "ae707da5022231c58884bcfc6093dfb2f57c28427d8fd59a773b5f808f8f131b",
+  "script_title": "E2A 2-1-2 Zone Breaker B Impossible Decision (TRIAL 1) (continuous narration)",
+  "duration_s": 27.12
+ },
+ "perceptual_listening": "PENDING (human)",
+ "verdict": "FAIL"
+}

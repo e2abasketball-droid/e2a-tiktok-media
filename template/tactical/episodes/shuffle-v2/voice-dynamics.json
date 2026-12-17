@@ -1,0 +1,54 @@
+{
+ "lines": [
+  [
+   "One screen. One cut. And the defense is already late!",
+   1.0,
+   "A"
+  ],
+  [
+   "This is the Shuffle Cut.",
+   0.5,
+   "A"
+  ],
+  [
+   "The ball swings to the wing...",
+   0.0,
+   "B"
+  ],
+  [
+   "and the big sets the back screen, right behind the defender.",
+   0.0,
+   "B"
+  ],
+  [
+   "Now watch the cutter!",
+   0.5,
+   "C"
+  ],
+  [
+   "He changes pace... plants... and explodes off the screener's shoulder!",
+   1.0,
+   "C"
+  ],
+  [
+   "His defender is stuck chasing, a full step behind.",
+   0.5,
+   "D"
+  ],
+  [
+   "The pass hits him in stride, and he's straight to the rim!",
+   1.0,
+   "D"
+  ],
+  [
+   "Great offense isn't just about speed.",
+   0.0,
+   "E"
+  ],
+  [
+   "It's about perfect timing.",
+   0.5,
+   "E"
+  ]
+ ]
+}

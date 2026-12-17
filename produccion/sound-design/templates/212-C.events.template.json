@@ -1,0 +1,85 @@
+{
+ "version": "212-C-HIDDEN-WEAKNESS",
+ "fps": 30,
+ "voice": "SET: path to the version's processed continuous voice (voice.proc.wav)",
+ "words": "SET: Scribe/aligned words.json of that take",
+ "library": "SET: relative path to template/public/sfx/e2a/library.json",
+ "density": {
+  "max_events": 10,
+  "max_impacts": 2
+ },
+ "design": "Technological and cinematic, never sci-fi: deep whoosh revealing the blind spot, discreet clicks on the defensive maps, progressive subtle riser into the advantage, soft swells on coverage transitions, clean accent on the inside alternative. No boom.",
+ "events": [
+  {
+   "id": "space",
+   "type": "SPACE_REVEAL",
+   "sound": "whoosh_deep_b",
+   "at_phrase": "BLIND SPOT",
+   "anchor": "peak",
+   "priority": 1,
+   "visual": "blind spot area revealed"
+  },
+  {
+   "id": "map1",
+   "type": "FORMATION_REVEAL",
+   "sound": "click_soft_b",
+   "t": 0.0,
+   "enabled": false,
+   "todo": "defensive map / cells switch on",
+   "priority": 4,
+   "visual": "2-1-2 map on"
+  },
+  {
+   "id": "map2",
+   "type": "PLAYER_HIGHLIGHT",
+   "sound": "click_soft_b",
+   "t": 0.0,
+   "enabled": false,
+   "todo": "middle defender cell highlighted (skip if crowded)",
+   "priority": 5,
+   "visual": "middle defender cell"
+  },
+  {
+   "id": "cover",
+   "type": "DEFENSIVE_SHIFT",
+   "sound": "transition_soft_swell",
+   "t": 0.0,
+   "enabled": false,
+   "todo": "coverage transition peak (anchor peak)",
+   "anchor": "peak",
+   "priority": 4,
+   "visual": "coverage shifts"
+  },
+  {
+   "id": "build",
+   "type": "PASS_REVEAL",
+   "sound": "riser_3s_subtle",
+   "t": 0.0,
+   "enabled": false,
+   "todo": "advantage reveal frame (anchor end); lower gain_db if it covers words",
+   "anchor": "end",
+   "priority": 2,
+   "visual": "advantage revealed"
+  },
+  {
+   "id": "inside",
+   "type": "OPTION_ACCENT",
+   "sound": "accent_inside_clean",
+   "t": 0.0,
+   "enabled": false,
+   "todo": "inside alternative discovered",
+   "priority": 3,
+   "visual": "inside option revealed"
+  },
+  {
+   "id": "final",
+   "type": "FINAL_REVEAL",
+   "sound": "reveal_bloom",
+   "t": 0.0,
+   "enabled": false,
+   "todo": "final reveal / summary",
+   "priority": 2,
+   "visual": "final answer"
+  }
+ ]
+}

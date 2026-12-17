@@ -1,0 +1,921 @@
+{
+ "id": "fbcv-edu-web-es-v1",
+ "title": "FBCV x E2A pilot: Spain Pick and Roll, vídeo de formación web ES v1 (16:9, private demo, not for publication)",
+ "fps": 30,
+ "narrator_override": true,
+ "override_owner_message": "Owner MASTER PROMPT E2A BASKETBALL x FBCV (2026-12-03): Spanish narration with a voice from Spain (Alfonso). Owner V4 brief 3 Dec 21:18Z asked for the educational edition; one take, 2,162 cr. Exception to the Nathaniel standard for this FBCV pilot only.",
+ "voiceRaw": "tactical/fbcv-edu-v1/voice-raw.mp3",
+ "wordsRaw": "fbcv-edu-web-es-v1.words-raw.json",
+ "voice": "tactical/fbcv-edu-v1/voice.wav",
+ "preroll": 0.4,
+ "tail": 2.5,
+ "gaps": [
+  {
+   "after": "opciones de finalización.",
+   "sec": 1.2,
+   "why": "calm educational pacing"
+  },
+  {
+   "after": "defensores de la zona.",
+   "sec": 1.0,
+   "why": "calm educational pacing"
+  },
+  {
+   "after": "a la espera de la continuación.",
+   "sec": 0.8,
+   "why": "calm educational pacing"
+  },
+  {
+   "after": "camino libre hacia el aro.",
+   "sec": 1.0,
+   "why": "calm educational pacing"
+  },
+  {
+   "after": "supera el bloqueo.",
+   "sec": 0.6,
+   "why": "calm educational pacing"
+  },
+  {
+   "after": "con la mano derecha.",
+   "sec": 1.5,
+   "why": "calm educational pacing"
+  },
+  {
+   "after": "nadie protege el aro.",
+   "sec": 1.0,
+   "why": "calm educational pacing"
+  },
+  {
+   "after": "lanza sin oposición.",
+   "sec": 1.5,
+   "why": "calm educational pacing"
+  },
+  {
+   "after": "ambas cosas a la vez.",
+   "sec": 1.0,
+   "why": "calm educational pacing"
+  }
+ ],
+ "plays": {
+  "A": "fbcv-v4-a-roll",
+  "B": "fbcv-v4-b-pop"
+ },
+ "shots": [
+  {
+   "id": "s1_intro",
+   "name": "1 Introduccion",
+   "at": 0,
+   "play": "A",
+   "remap": [
+    [
+     0,
+     0.0
+    ],
+    [
+     2.0,
+     0.0
+    ],
+    [
+     7.6,
+     5.6
+    ],
+    [
+     "@end",
+     5.6
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.6,
+       5.8,
+       0
+      ],
+      "dist": 15.0,
+      "pitch": 38,
+      "yaw": 0,
+      "fov": 38
+     }
+    },
+    {
+     "at": "@end",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.6,
+       5.8,
+       0
+      ],
+      "dist": 13.8,
+      "pitch": 38,
+      "yaw": 4,
+      "fov": 38
+     },
+     "ease": "linear"
+    }
+   ],
+   "ov3": [],
+   "screen": [
+    {
+     "type": "title",
+     "lines": [
+      "SPAIN PICK AND ROLL"
+     ],
+     "gold": [
+      0
+     ],
+     "from": 0.3,
+     "to": "Partimos-0.4",
+     "y": 70,
+     "size": 84,
+     "sub": "Concepto, ejecución y lecturas defensivas"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "id": "s2_set",
+   "name": "2 Colocacion inicial",
+   "at": "Partimos-0.3",
+   "play": "A",
+   "remap": [
+    [
+     0,
+     0.0
+    ],
+    [
+     "@end",
+     0.0
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.4,
+       5.4,
+       0
+      ],
+      "dist": 16.5,
+      "pitch": 12,
+      "yaw": 0,
+      "fov": 40
+     }
+    },
+    {
+     "at": "@end",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.4,
+       5.4,
+       0
+      ],
+      "dist": 15.5,
+      "pitch": 12,
+      "yaw": 0,
+      "fov": 40
+     },
+     "ease": "linear"
+    }
+   ],
+   "ov3": [],
+   "screen": [
+    {
+     "type": "pin",
+     "player": "O1",
+     "text": "BASE (1)",
+     "from": "El base tiene",
+     "to": "@end",
+     "dy": -90,
+     "size": 30
+    },
+    {
+     "type": "pin",
+     "player": "O5",
+     "text": "BLOQUEO DIRECTO (5)",
+     "from": "El pívot",
+     "to": "@end",
+     "dy": -90,
+     "size": 30
+    },
+    {
+     "type": "pin",
+     "player": "O2",
+     "text": "BLOQUEO CIEGO (2)",
+     "from": "Un tercer jugador",
+     "to": "@end",
+     "dy": -90,
+     "size": 30
+    },
+    {
+     "type": "pin",
+     "player": "O3",
+     "text": "ESQUINA (3)",
+     "from": "Los otros dos atacantes",
+     "to": "@end",
+     "dy": -90,
+     "size": 30,
+     "tone": "white"
+    },
+    {
+     "type": "pin",
+     "player": "O4",
+     "text": "ESQUINA (4)",
+     "from": "Los otros dos atacantes",
+     "to": "@end",
+     "dy": -90,
+     "size": 30,
+     "tone": "white"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "id": "s3_pick",
+   "name": "3 Primer bloqueo",
+   "at": "Primera acción-0.3",
+   "play": "A",
+   "remap": [
+    [
+     0,
+     0.0
+    ],
+    [
+     "El pívot sube",
+     0.0
+    ],
+    [
+     "El pívot sube+1.22",
+     1.22
+    ],
+    [
+     "El base lo utiliza",
+     1.22
+    ],
+    [
+     "El base lo utiliza+0.33",
+     1.55
+    ],
+    [
+     "@end",
+     1.55
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.6,
+       5.8,
+       0
+      ],
+      "dist": 15.0,
+      "pitch": 38,
+      "yaw": 0,
+      "fov": 38
+     }
+    },
+    {
+     "at": "@end",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.6,
+       5.8,
+       0
+      ],
+      "dist": 14.2,
+      "pitch": 38,
+      "yaw": 3,
+      "fov": 38
+     },
+     "ease": "linear"
+    }
+   ],
+   "ov3": [
+    {
+     "type": "screen",
+     "player": "O5",
+     "n": 1,
+     "facing": 0.0,
+     "from": "El pívot sube+1.1",
+     "to": "El defensor del pívot se hunde"
+    },
+    {
+     "type": "ring",
+     "player": "X5",
+     "from": "El defensor del pívot se hunde",
+     "to": "@end"
+    }
+   ],
+   "screen": [
+    {
+     "type": "freeze",
+     "label": "PAUSA",
+     "from": "El pívot sube+1.22",
+     "to": "El base lo utiliza"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "id": "s4_blind",
+   "name": "4 Segundo bloqueo",
+   "at": "Segunda acción-0.3",
+   "play": "A",
+   "remap": [
+    [
+     0,
+     1.55
+    ],
+    [
+     "bloquea por la espalda-0.54",
+     1.55
+    ],
+    [
+     "bloquea por la espalda",
+     1.82
+    ],
+    [
+     "El pívot queda",
+     1.82
+    ],
+    [
+     "El pívot queda+0.65",
+     2.47
+    ],
+    [
+     "@end",
+     2.47
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.6,
+       5.6,
+       0.6
+      ],
+      "dist": 13.5,
+      "pitch": 52,
+      "yaw": 70,
+      "fov": 38
+     }
+    },
+    {
+     "at": "@end",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.6,
+       5.6,
+       0.6
+      ],
+      "dist": 12.7,
+      "pitch": 52,
+      "yaw": 67,
+      "fov": 38
+     },
+     "ease": "linear"
+    }
+   ],
+   "ov3": [
+    {
+     "type": "screen",
+     "at": [
+      -0.98,
+      5.3
+     ],
+     "n": 2,
+     "facing": 2.214,
+     "from": "bloquea por la espalda-0.1",
+     "to": "El pívot queda"
+    },
+    {
+     "type": "ring",
+     "player": "X5",
+     "from": "bloquea por la espalda",
+     "to": "El pívot queda"
+    },
+    {
+     "type": "route",
+     "player": "O5",
+     "t0": 1.82,
+     "t1": 3.05,
+     "from": "El pívot queda",
+     "to": "@end",
+     "trail": true
+    }
+   ],
+   "screen": [
+    {
+     "type": "freeze",
+     "label": "PAUSA",
+     "from": "bloquea por la espalda",
+     "to": "El pívot queda"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "id": "s5_read1",
+   "name": "5 Primera lectura: continuacion",
+   "at": "Primera lectura.-0.3",
+   "play": "A",
+   "remap": [
+    [
+     0,
+     2.47
+    ],
+    [
+     "recibe en carrera-0.58",
+     2.47
+    ],
+    [
+     "recibe en carrera+1.55",
+     4.6
+    ],
+    [
+     "@end",
+     4.6
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.4,
+       4.4,
+       1.0
+      ],
+      "dist": 12.5,
+      "pitch": 50,
+      "yaw": 8,
+      "fov": 38
+     }
+    },
+    {
+     "at": "@end",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.4,
+       4.4,
+       1.0
+      ],
+      "dist": 11.9,
+      "pitch": 50,
+      "yaw": 10,
+      "fov": 38
+     },
+     "ease": "linear"
+    }
+   ],
+   "ov3": [
+    {
+     "type": "ring",
+     "player": "X2",
+     "from": "se queda con su jugador",
+     "to": "Nadie tiene"
+    },
+    {
+     "type": "ring",
+     "player": "O5",
+     "from": "Nadie tiene asignada",
+     "to": "recibe en carrera-0.6",
+     "pulse": true
+    },
+    {
+     "type": "passLane",
+     "src": "O1",
+     "dst": "O5",
+     "from": "recibe en carrera-0.6",
+     "to": "recibe en carrera"
+    }
+   ],
+   "screen": [
+    {
+     "type": "chip",
+     "text": "LECTURA 1 · LA CONTINUACIÓN",
+     "from": 0.2,
+     "to": "se queda con su jugador",
+     "align": "left",
+     "y": 60,
+     "size": 36
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "id": "s5b_replay",
+   "name": "5b Repeticion",
+   "at": "Volvemos a verlo-0.3",
+   "play": "A",
+   "remap": [
+    [
+     0,
+     1.6
+    ],
+    [
+     "El pase sale-0.4",
+     1.6
+    ],
+    [
+     "El pase sale+1.18",
+     2.55
+    ],
+    [
+     "Esa es la responsabilidad",
+     2.55
+    ],
+    [
+     "Esa es la responsabilidad+3.42",
+     4.6
+    ],
+    [
+     "@end",
+     4.6
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.6,
+       5.8,
+       0
+      ],
+      "dist": 15.0,
+      "pitch": 38,
+      "yaw": 0,
+      "fov": 38
+     }
+    },
+    {
+     "at": "Esa es la responsabilidad",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.4,
+       4.4,
+       1.0
+      ],
+      "dist": 12.5,
+      "pitch": 50,
+      "yaw": 8,
+      "fov": 38
+     },
+     "ease": "inOut"
+    },
+    {
+     "at": "@end",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.4,
+       4.4,
+       1.0
+      ],
+      "dist": 11.9,
+      "pitch": 50,
+      "yaw": 10,
+      "fov": 38
+     },
+     "ease": "linear"
+    }
+   ],
+   "ov3": [
+    {
+     "type": "passLane",
+     "src": "O1",
+     "dst": "O5",
+     "from": "El pase sale+1.0",
+     "to": "Esa es la responsabilidad"
+    },
+    {
+     "type": "ring",
+     "player": "X5",
+     "from": "ha quedado detrás",
+     "to": "el defensor que podría"
+    },
+    {
+     "type": "ring",
+     "player": "X2",
+     "from": "el defensor que podría",
+     "to": "Esa es la responsabilidad"
+    }
+   ],
+   "screen": [
+    {
+     "type": "rewind",
+     "label": "REPETICIÓN · 0.6×",
+     "from": 0,
+     "to": "El pase sale-0.4"
+    },
+    {
+     "type": "freeze",
+     "label": "PAUSA",
+     "from": "El pase sale+1.18",
+     "to": "Esa es la responsabilidad"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "id": "s6_read2",
+   "name": "6 Segunda lectura: apertura exterior",
+   "at": "Segunda lectura,-0.3",
+   "play": "B",
+   "remap": [
+    [
+     0,
+     1.5
+    ],
+    [
+     "salta a la continuación-0.45",
+     1.5
+    ],
+    [
+     "salta a la continuación+0.1",
+     2.05
+    ],
+    [
+     "Se abre",
+     2.05
+    ],
+    [
+     "Se abre+4.05",
+     6.1
+    ],
+    [
+     "@end",
+     6.1
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.6,
+       5.8,
+       0
+      ],
+      "dist": 15.0,
+      "pitch": 38,
+      "yaw": 0,
+      "fov": 38
+     }
+    },
+    {
+     "at": "@end",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.6,
+       5.8,
+       0
+      ],
+      "dist": 14.2,
+      "pitch": 38,
+      "yaw": 3,
+      "fov": 38
+     },
+     "ease": "linear"
+    }
+   ],
+   "ov3": [
+    {
+     "type": "ring",
+     "player": "X2",
+     "from": "deja a su jugador",
+     "to": "Se abre"
+    },
+    {
+     "type": "route",
+     "player": "O2",
+     "t0": 2.05,
+     "t1": 3.25,
+     "from": "Se abre",
+     "to": "@end",
+     "trail": true
+    },
+    {
+     "type": "passLane",
+     "src": "O1",
+     "dst": "O2",
+     "from": "Se abre+0.95",
+     "to": "Se abre+1.55"
+    }
+   ],
+   "screen": [
+    {
+     "type": "chip",
+     "text": "LECTURA 2 · LA APERTURA EXTERIOR",
+     "from": 0.2,
+     "to": "Ahora el defensor",
+     "align": "left",
+     "y": 60,
+     "size": 36
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "id": "s6b_dilemma",
+   "name": "6b La disyuntiva",
+   "at": "La defensa tiene que elegir-0.3",
+   "play": "B",
+   "remap": [
+    [
+     0,
+     3.05
+    ],
+    [
+     "@end",
+     3.05
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.4,
+       5.4,
+       0
+      ],
+      "dist": 16.5,
+      "pitch": 12,
+      "yaw": 0,
+      "fov": 40
+     }
+    },
+    {
+     "at": "@end",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.4,
+       5.4,
+       0
+      ],
+      "dist": 15.7,
+      "pitch": 12,
+      "yaw": 0,
+      "fov": 40
+     },
+     "ease": "linear"
+    }
+   ],
+   "ov3": [
+    {
+     "type": "ring",
+     "player": "O5",
+     "from": "proteger el aro o",
+     "to": "@end",
+     "pulse": true
+    },
+    {
+     "type": "ring",
+     "player": "O2",
+     "from": "defender el tiro",
+     "to": "@end",
+     "pulse": true
+    }
+   ],
+   "screen": [
+    {
+     "type": "freeze",
+     "label": "PAUSA",
+     "from": 0,
+     "to": "@end"
+    },
+    {
+     "type": "pin",
+     "player": "O5",
+     "text": "PROTEGER EL ARO",
+     "from": "proteger el aro o",
+     "to": "@end",
+     "dy": -90,
+     "size": 30
+    },
+    {
+     "type": "pin",
+     "player": "O2",
+     "text": "DEFENDER EL TIRO",
+     "from": "defender el tiro",
+     "to": "@end",
+     "dy": -90,
+     "size": 30
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "id": "s7_recap",
+   "name": "7 Resumen",
+   "at": "En resumen-0.3",
+   "play": "A",
+   "remap": [
+    [
+     0,
+     0.0
+    ],
+    [
+     "@end",
+     0.0
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.4,
+       5.4,
+       0
+      ],
+      "dist": 16.5,
+      "pitch": 12,
+      "yaw": 0,
+      "fov": 40
+     }
+    },
+    {
+     "at": "@end",
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.4,
+       5.4,
+       0
+      ],
+      "dist": 15.3,
+      "pitch": 12,
+      "yaw": 0,
+      "fov": 40
+     },
+     "ease": "linear"
+    }
+   ],
+   "ov3": [],
+   "screen": [
+    {
+     "type": "scrim",
+     "opacity": 0.45,
+     "from": 0,
+     "to": "@end"
+    },
+    {
+     "type": "step",
+     "n": 1,
+     "text": "BLOQUEO DIRECTO",
+     "from": "resumen bloqueo directo+0.4",
+     "to": "@end",
+     "y": 330
+    },
+    {
+     "type": "step",
+     "n": 2,
+     "text": "BLOQUEO CIEGO",
+     "from": "bloqueo ciego y lectura",
+     "to": "@end",
+     "y": 450
+    },
+    {
+     "type": "step",
+     "n": 3,
+     "text": "LECTURA DE LA DEFENSA",
+     "from": "lectura de la defensa",
+     "to": "@end",
+     "y": 570
+    }
+   ],
+   "sfx": []
+  }
+ ],
+ "keywords": [],
+ "noSubtitles": true,
+ "noCourtLogo": true,
+ "athleteRenderer": "v33",
+ "pinV2": true
+}

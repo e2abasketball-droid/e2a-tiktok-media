@@ -1,0 +1,6 @@
+{"source": "Third-party Instagram diagram reel (WhatsApp copy 2026-12-05 21.08.41, 384x848, 60 fps). Analysed only; never committed or published.",
+ "fps": 60, "init_time": 1.5, "t0": 1.0, "t1": 11.9, "step": 0.1, "edge_x": 384, "court_rows": [110, 690],
+ "init": {"O4": [370, 165], "O2": [205, 273], "O1": [75, 391], "O3": [181, 588], "O5": [363, 649],
+          "X4": [340, 242], "X2": [237, 304], "X1": [171, 406], "X3": [216, 545], "X5": [331, 551]},
+ "calibration": {"px_per_m": 32.7, "basket_px": [359.0, 407.2], "basket_u": 1.575,
+   "method": "least-squares circle fit of the 3-pt arc (159 inlier px, r = 220.6 px = 6.75 m FIBA, centre = basket). Diagram is not strictly to scale: lane width reads 4.47 m (FIBA 4.90) and the free-throw line 4.56 m from the basket (FIBA 4.225): positional uncertainty about +/-0.4 m."}}

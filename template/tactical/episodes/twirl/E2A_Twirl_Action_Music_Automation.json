@@ -1,0 +1,194 @@
+{
+ "note": "E2A Twirl Action Music Automation (master edit). timestamp = edit seconds; gain_dB relative to the reference level; cosine interpolation; soft voice ducking (2 dB, 90/700 ms) where voice priority is high/medium. The 3D-only version uses the same points, -2.0 s after 24.6 s.",
+ "points": [
+  {
+   "timestamp": 0.0,
+   "source_t": 0.0,
+   "gain_dB": -7.0,
+   "interpolation": "cosine",
+   "narrative_event": "HOOK: \"Everyone watches the shooter.\" low camera, the dashed expected route",
+   "voice_priority": "high",
+   "reason": "voice on top, music present"
+  },
+  {
+   "timestamp": 2.3,
+   "source_t": 2.3,
+   "gain_dB": -6.0,
+   "interpolation": "cosine",
+   "narrative_event": "THE CURL (gap before \"That's the mistake.\")",
+   "voice_priority": "medium",
+   "reason": "small lift on the reveal"
+  },
+  {
+   "timestamp": 2.6,
+   "source_t": 2.6,
+   "gain_dB": -8.0,
+   "interpolation": "cosine",
+   "narrative_event": "\"That's the mistake.\"",
+   "voice_priority": "high",
+   "reason": "back under"
+  },
+  {
+   "timestamp": 3.65,
+   "source_t": 3.65,
+   "gain_dB": -9.5,
+   "interpolation": "cosine",
+   "narrative_event": "TITLE: \"This is the Twirl Action.\"",
+   "voice_priority": "high",
+   "reason": "title under the voice"
+  },
+  {
+   "timestamp": 5.9,
+   "source_t": 5.9,
+   "gain_dB": -12.5,
+   "interpolation": "cosine",
+   "narrative_event": "STAGGER: \"It starts like a regular stagger screen...\"",
+   "voice_priority": "high",
+   "reason": "explanation: music ~12 dB under the voice"
+  },
+  {
+   "timestamp": 10.4,
+   "source_t": 10.4,
+   "gain_dB": -11.0,
+   "interpolation": "cosine",
+   "narrative_event": "\"the shooter curls toward the basket\" (expected route dissolves)",
+   "voice_priority": "high",
+   "reason": "accent +1.5 dB"
+  },
+  {
+   "timestamp": 11.95,
+   "source_t": 11.95,
+   "gain_dB": -9.5,
+   "interpolation": "cosine",
+   "narrative_event": "DECISION FRAME (0.55 s without voice)",
+   "voice_priority": "medium",
+   "reason": "tension on the held frame"
+  },
+  {
+   "timestamp": 12.45,
+   "source_t": 12.45,
+   "gain_dB": -12.5,
+   "interpolation": "cosine",
+   "narrative_event": "\"Watch the first screener's defender.\"",
+   "voice_priority": "high",
+   "reason": "back under"
+  },
+  {
+   "timestamp": 16.0,
+   "source_t": 16.0,
+   "gain_dB": -11.5,
+   "interpolation": "cosine",
+   "narrative_event": "THE TWIRL (\"the screener turns\")",
+   "voice_priority": "high",
+   "reason": "small accent"
+  },
+  {
+   "timestamp": 17.2,
+   "source_t": 17.2,
+   "gain_dB": -12.5,
+   "interpolation": "cosine",
+   "narrative_event": "\"uses the second screen\"",
+   "voice_priority": "high",
+   "reason": "back under"
+  },
+  {
+   "timestamp": 20.05,
+   "source_t": 20.05,
+   "gain_dB": -7.5,
+   "interpolation": "cosine",
+   "narrative_event": "THE THREE (music only, 1.5 s)",
+   "voice_priority": "none",
+   "reason": "swell on the shot"
+  },
+  {
+   "timestamp": 21.45,
+   "source_t": 21.45,
+   "gain_dB": -12.5,
+   "interpolation": "cosine",
+   "narrative_event": "B STAY (match cut): \"If he stays home...\"",
+   "voice_priority": "high",
+   "reason": "back under"
+  },
+  {
+   "timestamp": 23.95,
+   "source_t": 23.95,
+   "gain_dB": -10.0,
+   "interpolation": "cosine",
+   "narrative_event": "finish at the rim",
+   "voice_priority": "high",
+   "reason": "accent"
+  },
+  {
+   "timestamp": 24.7,
+   "source_t": 24.7,
+   "gain_dB": -9.5,
+   "interpolation": "cosine",
+   "narrative_event": "PLAYBOOK TO REALITY: \"Now watch it happen in a real NBA game.\"",
+   "voice_priority": "high",
+   "reason": "small recovery, voice on top"
+  },
+  {
+   "timestamp": 26.1,
+   "source_t": 26.1,
+   "gain_dB": -12.5,
+   "interpolation": "cosine",
+   "narrative_event": "REAL GAME telestration",
+   "voice_priority": "high",
+   "reason": "music under the analysis, NOT louder for the real footage"
+  },
+  {
+   "timestamp": 31.7,
+   "source_t": 31.7,
+   "gain_dB": -10.0,
+   "interpolation": "cosine",
+   "narrative_event": "REAL SHOT (no claim on the result)",
+   "voice_priority": "medium",
+   "reason": "let the shot breathe"
+  },
+  {
+   "timestamp": 32.3,
+   "source_t": 32.3,
+   "gain_dB": -11.0,
+   "interpolation": "cosine",
+   "narrative_event": "PAYOFF: \"Two screens. Two threats.\"",
+   "voice_priority": "high",
+   "reason": "payoff"
+  },
+  {
+   "timestamp": 34.3,
+   "source_t": 34.3,
+   "gain_dB": -10.5,
+   "interpolation": "cosine",
+   "narrative_event": "\"The real weapon is deception.\"",
+   "voice_priority": "high",
+   "reason": "slightly fuller"
+  },
+  {
+   "timestamp": 36.55,
+   "source_t": 36.55,
+   "gain_dB": -11.0,
+   "interpolation": "cosine",
+   "narrative_event": "\"Watch it one more time from above.\"",
+   "voice_priority": "high",
+   "reason": "voice first"
+  },
+  {
+   "timestamp": 38.45,
+   "source_t": 38.45,
+   "gain_dB": -6.0,
+   "interpolation": "cosine",
+   "narrative_event": "TOP-VIEW REPLAY + end composition (music only)",
+   "voice_priority": "none",
+   "reason": "the track carries the replay to its natural end"
+  },
+  {
+   "timestamp": 42.6,
+   "source_t": 42.6,
+   "gain_dB": -6.0,
+   "interpolation": "cosine",
+   "narrative_event": "end (fade 0.8 s)",
+   "voice_priority": "none",
+   "reason": "natural end"
+  }
+ ]
+}

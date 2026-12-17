@@ -1,0 +1,12 @@
+{
+  "name": "E2A_HighMidcourt_TacticalCam",
+  "version": 1,
+  "created": "2026-12-05 (Ram Spain PnR Skip V2)",
+  "doc": "produccion/E2A_HIGHMIDCOURT_TACTICALCAM.md",
+  "rig": {"target": [0.0, 4.6, 0.6], "dist": 18.0, "pitch": 44, "yaw": 0, "fov": 70},
+  "derived": {"cameraPos_m": [0.0, 17.1, 13.5], "elevation_deg": 46, "behind_halfcourt_m": 3.1,
+              "note": "pitch is measured from the vertical (0 = straight down); yaw 0 = basket at the top of the frame"},
+  "safeFrame_px": {"top": 300, "bottom": 1500, "side": 24, "titles": [120, 360], "subtitles": [1600, 1760]},
+  "validatedOn": ["rs-a-help", "rs-b-stay"],
+  "eval": {"tool": "scripts/hmc-camera-eval.mts", "flaggedFrames": 0, "playerHeightPx_median": 109, "occludedPairFrames": 152}
+}

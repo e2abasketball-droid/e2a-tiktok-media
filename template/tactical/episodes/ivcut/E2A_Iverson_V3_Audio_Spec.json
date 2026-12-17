@@ -1,0 +1,535 @@
+{
+ "id": "e2a-originals-ep02-iverson-cut-v2",
+ "note": "V2 (owner 14 Dec 12:26Z): music as a second narrator. V1 audit: music in voice-free moments sat ~1-2 dB BELOW the voiced sections in the mix (gaps -17..-21 vs voice parts -15/-16), i.e. the song never took over. V2 raises the music reference +6 dB (refGainDb +3) and writes deeper manual dips under key information, so the voice/music gap under speech stays 8-12 dB while voice-free moments reach the level of the narration or above. Voice placement identical to V1 (same take, same chunks).",
+ "duration": 64.0,
+ "music": {
+  "src": "public/ivcut/E2A_Iverson_Cut_Music.wav",
+  "edit_offset": 2.38,
+  "refGainDb": 3.0,
+  "fadeOut": 1.6,
+  "sha256": "aa6a320012a846fe5cbaf54ad43656e5e933a84894c61cbe6be75a4e29cc0fe2"
+ },
+ "voice": {
+  "raw": "public/ivcut/nathaniel-ivcut-raw.mp3",
+  "take": "ElevenLabs flow JZRu7QSyhPR2M728lGJH node VlQK5VQ9u2RXl5Oim4nV gen VEDhjwPQr8wLktQkUhYH (47.65 s, 557 cr), never regenerate",
+  "chunks_note": "[take_start, take_end, offset]: every boundary sits in true silence (< -87 dBFS, measured), each chunk moved as a whole; nothing inside a phrase is cut, stretched or shifted.",
+  "chunks": [
+   [
+    0.0,
+    3.02,
+    0.25
+   ],
+   [
+    3.02,
+    6.525,
+    0.5
+   ],
+   [
+    6.525,
+    9.435,
+    1.75
+   ],
+   [
+    9.435,
+    11.53,
+    2.7
+   ],
+   [
+    11.53,
+    18.71,
+    3.6
+   ],
+   [
+    18.71,
+    25.98,
+    3.75
+   ],
+   [
+    25.98,
+    27.75,
+    4.3
+   ],
+   [
+    27.75,
+    30.17,
+    6.9
+   ],
+   [
+    30.17,
+    33.73,
+    7.5
+   ],
+   [
+    33.73,
+    38.61,
+    7.6
+   ],
+   [
+    38.61,
+    41.425,
+    9.6
+   ],
+   [
+    41.425,
+    43.675,
+    9.9
+   ],
+   [
+    43.675,
+    46.02,
+    10.9
+   ],
+   [
+    46.02,
+    47.647,
+    12.3
+   ]
+  ]
+ },
+ "duck": {
+  "depthDb": 2.0,
+  "attackMs": 90,
+  "releaseMs": 650,
+  "lookaheadMs": 150,
+  "thresholdDb": -42,
+  "maxTotalCutDb": 26
+ },
+ "eq": {
+  "midHz": 2600,
+  "midQ": 1.0,
+  "midCutDb": -5.0,
+  "lowMidHz": 900,
+  "lowMidCutDb": -1.5
+ },
+ "master": {
+  "lufs": -14.0,
+  "limiterDb": -1.6
+ },
+ "mixes": {
+  "A": {
+   "label": "VOICE PRIORITY (~5.5 dB under V2)",
+   "musicOffsetDb": -2.0,
+   "duckDepthDb": 2.5,
+   "gapLiftDb": 0.0
+  },
+  "B": {
+   "label": "PREMIUM DOCUMENTARY (~3.5 dB under V2)",
+   "musicOffsetDb": 0.0,
+   "duckDepthDb": 2.0,
+   "gapLiftDb": 0.0
+  },
+  "C": {
+   "label": "CONTROLLED CINEMATIC (~2.5 dB under V2, lifts on the main events)",
+   "musicOffsetDb": 1.0,
+   "duckDepthDb": 2.0,
+   "gapLiftDb": 1.0
+  }
+ },
+ "automation": [
+  {
+   "t": 0.0,
+   "gainDb": -17.5,
+   "event": "HOOK_VOICE",
+   "reason": "music already under the voice when the hook starts",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "scene": "HISTORY"
+  },
+  {
+   "t": 0.1,
+   "gainDb": -17.5,
+   "event": "PHRASE",
+   "reason": "level reached 150-200 ms before the phrase",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "scene": "HISTORY"
+  },
+  {
+   "t": 3.37,
+   "gainDb": -17.5,
+   "event": "PHRASE_END",
+   "reason": "hold: no instant lift after a phrase",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "scene": "HISTORY"
+  },
+  {
+   "t": 3.37,
+   "gainDb": -17.5,
+   "event": "PHRASE",
+   "reason": "level reached 150-200 ms before the phrase",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "scene": "HISTORY"
+  },
+  {
+   "t": 7.125,
+   "gainDb": -17.5,
+   "event": "PHRASE_END",
+   "reason": "hold: no instant lift after a phrase",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "scene": "HISTORY"
+  },
+  {
+   "t": 7.688,
+   "gainDb": -5.0,
+   "event": "SWELL",
+   "reason": "TITLE: THE IVERSON CUT (hero -> playbook)",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "scene": "HISTORY"
+  },
+  {
+   "t": 7.7,
+   "gainDb": -5.0,
+   "event": "SWELL_HOLD",
+   "reason": "hold, then a smooth ramp down before the next phrase",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "scene": "HISTORY"
+  },
+  {
+   "t": 8.075,
+   "gainDb": -17.5,
+   "event": "PHRASE",
+   "reason": "level reached 150-200 ms before the phrase",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "scene": "HISTORY"
+  },
+  {
+   "t": 11.285,
+   "gainDb": -17.5,
+   "event": "PHRASE_END",
+   "reason": "hold: no instant lift after a phrase",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "scene": "HISTORY"
+  },
+  {
+   "t": 11.685,
+   "gainDb": -14.5,
+   "event": "BREATH",
+   "reason": "music-only breath: modest +3 dB, no epic lift",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "scene": "HISTORY"
+  },
+  {
+   "t": 11.685,
+   "gainDb": -14.5,
+   "event": "BREATH_HOLD",
+   "reason": "hold",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "scene": "HISTORY"
+  },
+  {
+   "t": 11.985,
+   "gainDb": -17.5,
+   "event": "PHRASE",
+   "reason": "level reached 150-200 ms before the phrase",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "scene": "HISTORY"
+  },
+  {
+   "t": 14.33,
+   "gainDb": -17.5,
+   "event": "PHRASE_END",
+   "reason": "hold: no instant lift after a phrase",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "scene": "HISTORY"
+  },
+  {
+   "t": 14.68,
+   "gainDb": -14.5,
+   "event": "BREATH",
+   "reason": "music-only breath: modest +3 dB, no epic lift",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "scene": "HISTORY"
+  },
+  {
+   "t": 14.68,
+   "gainDb": -14.5,
+   "event": "BREATH_HOLD",
+   "reason": "hold",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "scene": "HISTORY"
+  },
+  {
+   "t": 14.98,
+   "gainDb": -17.5,
+   "event": "PHRASE",
+   "reason": "level reached 150-200 ms before the phrase",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "scene": "HISTORY"
+  },
+  {
+   "t": 22.31,
+   "gainDb": -20.5,
+   "event": "PHRASE",
+   "reason": "level reached 150-200 ms before the phrase",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "scene": "THE CLASSIC (3D)"
+  },
+  {
+   "t": 22.41,
+   "gainDb": -17.5,
+   "event": "PHRASE_END",
+   "reason": "hold: no instant lift after a phrase",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "scene": "THE CLASSIC (3D)"
+  },
+  {
+   "t": 29.83,
+   "gainDb": -20.5,
+   "event": "PHRASE_END",
+   "reason": "hold: no instant lift after a phrase",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "scene": "THE CLASSIC (3D)"
+  },
+  {
+   "t": 30.13,
+   "gainDb": -20.5,
+   "event": "PHRASE",
+   "reason": "level reached 150-200 ms before the phrase",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "scene": "THE CLASSIC (3D)"
+  },
+  {
+   "t": 32.15,
+   "gainDb": -20.5,
+   "event": "PHRASE_END",
+   "reason": "hold: no instant lift after a phrase",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "scene": "REAL GAME NBA"
+  },
+  {
+   "t": 33.15,
+   "gainDb": -4.0,
+   "event": "SWELL",
+   "reason": "REAL GAME PROOF (theory -> reality)",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "scene": "REAL GAME NBA"
+  },
+  {
+   "t": 33.67,
+   "gainDb": -4.0,
+   "event": "SWELL_HOLD",
+   "reason": "hold, then a smooth ramp down before the next phrase",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "scene": "REAL GAME NBA"
+  },
+  {
+   "t": 34.45,
+   "gainDb": -20.5,
+   "event": "PHRASE",
+   "reason": "level reached 150-200 ms before the phrase",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "scene": "REAL GAME NBA"
+  },
+  {
+   "t": 37.17,
+   "gainDb": -20.5,
+   "event": "PHRASE_END",
+   "reason": "hold: no instant lift after a phrase",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "scene": "THE VARIATION (3D)"
+  },
+  {
+   "t": 37.52,
+   "gainDb": -20.5,
+   "event": "PHRASE",
+   "reason": "level reached 150-200 ms before the phrase",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "scene": "THE VARIATION (3D)"
+  },
+  {
+   "t": 41.18,
+   "gainDb": -20.5,
+   "event": "PHRASE",
+   "reason": "level reached 150-200 ms before the phrase",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "scene": "THE VARIATION (3D)"
+  },
+  {
+   "t": 41.33,
+   "gainDb": -20.5,
+   "event": "PHRASE_END",
+   "reason": "hold: no instant lift after a phrase",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "scene": "THE VARIATION (3D)"
+  },
+  {
+   "t": 46.31,
+   "gainDb": -20.5,
+   "event": "PHRASE_END",
+   "reason": "hold: no instant lift after a phrase",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "scene": "THE VARIATION (3D)"
+  },
+  {
+   "t": 47.11,
+   "gainDb": -9.0,
+   "event": "SWELL",
+   "reason": "THE FINISH (brief controlled lift, graphics off)",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "scene": "THE VARIATION (3D)"
+  },
+  {
+   "t": 47.41,
+   "gainDb": -9.0,
+   "event": "SWELL_HOLD",
+   "reason": "hold, then a smooth ramp down before the next phrase",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "scene": "THE VARIATION (3D)"
+  },
+  {
+   "t": 48.01,
+   "gainDb": -20.5,
+   "event": "PHRASE",
+   "reason": "level reached 150-200 ms before the phrase",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "scene": "THE VARIATION (3D)"
+  },
+  {
+   "t": 51.125,
+   "gainDb": -20.5,
+   "event": "PHRASE_END",
+   "reason": "hold: no instant lift after a phrase",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "scene": "REAL GAME EUROLEAGUE"
+  },
+  {
+   "t": 51.175,
+   "gainDb": -18.5,
+   "event": "PHRASE",
+   "reason": "level reached 150-200 ms before the phrase",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "scene": "REAL GAME EUROLEAGUE"
+  },
+  {
+   "t": 53.675,
+   "gainDb": -18.5,
+   "event": "PHRASE_END",
+   "reason": "hold: no instant lift after a phrase",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "scene": "REAL GAME EUROLEAGUE"
+  },
+  {
+   "t": 54.125,
+   "gainDb": -15.5,
+   "event": "BREATH",
+   "reason": "music-only breath: modest +3 dB, no epic lift",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "scene": "REAL GAME EUROLEAGUE"
+  },
+  {
+   "t": 54.125,
+   "gainDb": -15.5,
+   "event": "BREATH_HOLD",
+   "reason": "hold",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "scene": "REAL GAME EUROLEAGUE"
+  },
+  {
+   "t": 54.425,
+   "gainDb": -18.5,
+   "event": "PHRASE",
+   "reason": "level reached 150-200 ms before the phrase",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "scene": "REAL GAME EUROLEAGUE"
+  },
+  {
+   "t": 57.02,
+   "gainDb": -18.5,
+   "event": "PHRASE_END",
+   "reason": "hold: no instant lift after a phrase",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "scene": "LEGACY CLOSE"
+  },
+  {
+   "t": 57.72,
+   "gainDb": -15.5,
+   "event": "BREATH",
+   "reason": "music-only breath: modest +3 dB, no epic lift",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "scene": "LEGACY CLOSE"
+  },
+  {
+   "t": 57.87,
+   "gainDb": -15.5,
+   "event": "BREATH_HOLD",
+   "reason": "hold",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "scene": "LEGACY CLOSE"
+  },
+  {
+   "t": 58.17,
+   "gainDb": -19.0,
+   "event": "PHRASE",
+   "reason": "level reached 150-200 ms before the phrase",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "scene": "LEGACY CLOSE"
+  },
+  {
+   "t": 60.047,
+   "gainDb": -19.0,
+   "event": "PHRASE_END",
+   "reason": "hold: no instant lift after a phrase",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "scene": "LEGACY CLOSE"
+  },
+  {
+   "t": 61.447,
+   "gainDb": -4.0,
+   "event": "SWELL",
+   "reason": "RESOLUTION after the last line",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "scene": "LEGACY CLOSE"
+  },
+  {
+   "t": 62.6,
+   "gainDb": -3.0,
+   "event": "END",
+   "reason": "gentle final rise, natural tail + 1.6 s fade",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "scene": "LEGACY CLOSE"
+  }
+ ]
+}

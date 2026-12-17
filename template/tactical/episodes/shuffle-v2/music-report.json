@@ -1,0 +1,29 @@
+{
+ "track": "../music/cinematic/cine-10.mp3",
+ "offset_s": 12.29,
+ "duck_db": 4.0,
+ "reference_lufs": -27.3,
+ "bed_lufs": -27.3,
+ "event_hits": [
+  {
+   "event_s": 14.89,
+   "hit_s": 14.95,
+   "strength": 1.01
+  },
+  {
+   "event_s": 18.17,
+   "hit_s": 18.16,
+   "strength": 1.13
+  },
+  {
+   "event_s": 22.49,
+   "hit_s": 22.45,
+   "strength": 1.16
+  }
+ ],
+ "onset_strength_percentile_of_hits": [
+  99.1,
+  99.7,
+  99.8
+ ]
+}

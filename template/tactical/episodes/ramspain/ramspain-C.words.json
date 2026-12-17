@@ -1,0 +1,437 @@
+[
+{
+"text": "Stop",
+"start": 0.271,
+"end": 0.511
+},
+{
+"text": "watching",
+"start": 0.591,
+"end": 0.831
+},
+{
+"text": "the",
+"start": 0.911,
+"end": 0.991
+},
+{
+"text": "ball",
+"start": 1.111,
+"end": 1.231
+},
+{
+"text": "screen.",
+"start": 1.311,
+"end": 1.831
+},
+{
+"text": "Watch",
+"start": 1.871,
+"end": 2.111
+},
+{
+"text": "the",
+"start": 2.191,
+"end": 2.351
+},
+{
+"text": "weak",
+"start": 2.471,
+"end": 2.591
+},
+{
+"text": "side.",
+"start": 2.671,
+"end": 3.15
+},
+{
+"text": "This",
+"start": 3.73,
+"end": 3.75
+},
+{
+"text": "is",
+"start": 3.83,
+"end": 3.91
+},
+{
+"text": "Ram",
+"start": 3.99,
+"end": 4.23
+},
+{
+"text": "Spain",
+"start": 4.31,
+"end": 4.63
+},
+{
+"text": "pick",
+"start": 4.71,
+"end": 4.87
+},
+{
+"text": "and",
+"start": 4.91,
+"end": 4.95
+},
+{
+"text": "roll.",
+"start": 5.03,
+"end": 5.51
+},
+{
+"text": "First,",
+"start": 5.75,
+"end": 6.27
+},
+{
+"text": "the",
+"start": 6.39,
+"end": 6.47
+},
+{
+"text": "RAM",
+"start": 6.55,
+"end": 6.79
+},
+{
+"text": "screen",
+"start": 6.87,
+"end": 7.27
+},
+{
+"text": "frees",
+"start": 7.35,
+"end": 7.59
+},
+{
+"text": "the",
+"start": 7.67,
+"end": 7.75
+},
+{
+"text": "big",
+"start": 7.83,
+"end": 8.07
+},
+{
+"text": "to",
+"start": 8.15,
+"end": 8.23
+},
+{
+"text": "set",
+"start": 8.31,
+"end": 8.39
+},
+{
+"text": "the",
+"start": 8.47,
+"end": 8.55
+},
+{
+"text": "pick.",
+"start": 8.63,
+"end": 9.07
+},
+{
+"text": "As",
+"start": 9.52,
+"end": 9.6
+},
+{
+"text": "the",
+"start": 9.68,
+"end": 9.76
+},
+{
+"text": "ball",
+"start": 9.84,
+"end": 9.92
+},
+{
+"text": "handler",
+"start": 10.0,
+"end": 10.32
+},
+{
+"text": "attacks,",
+"start": 10.4,
+"end": 11.0
+},
+{
+"text": "a",
+"start": 11.12,
+"end": 11.2
+},
+{
+"text": "second",
+"start": 11.28,
+"end": 11.52
+},
+{
+"text": "player",
+"start": 11.6,
+"end": 11.92
+},
+{
+"text": "BACK-SCREENS",
+"start": 12.0,
+"end": 12.68
+},
+{
+"text": "the",
+"start": 12.72,
+"end": 12.8
+},
+{
+"text": "roller's",
+"start": 12.88,
+"end": 13.2
+},
+{
+"text": "defender.",
+"start": 13.32,
+"end": 13.88
+},
+{
+"text": "Now",
+"start": 14.511,
+"end": 14.671
+},
+{
+"text": "watch",
+"start": 14.751,
+"end": 14.991
+},
+{
+"text": "the",
+"start": 15.071,
+"end": 15.151
+},
+{
+"text": "WEAK",
+"start": 15.231,
+"end": 15.471
+},
+{
+"text": "SIDE.",
+"start": 15.551,
+"end": 16.06
+},
+{
+"text": "If",
+"start": 16.785,
+"end": 16.801
+},
+{
+"text": "the",
+"start": 16.841,
+"end": 16.881
+},
+{
+"text": "corner",
+"start": 16.961,
+"end": 17.201
+},
+{
+"text": "defender",
+"start": 17.281,
+"end": 17.761
+},
+{
+"text": "HELPS",
+"start": 17.881,
+"end": 18.081
+},
+{
+"text": "on",
+"start": 18.161,
+"end": 18.241
+},
+{
+"text": "the",
+"start": 18.281,
+"end": 18.321
+},
+{
+"text": "roll,",
+"start": 18.401,
+"end": 18.854
+},
+{
+"text": "the",
+"start": 18.908,
+"end": 18.961
+},
+{
+"text": "SKIP",
+"start": 19.041,
+"end": 19.281
+},
+{
+"text": "PASS",
+"start": 19.361,
+"end": 19.681
+},
+{
+"text": "finds",
+"start": 19.761,
+"end": 20.041
+},
+{
+"text": "the",
+"start": 20.081,
+"end": 20.161
+},
+{
+"text": "open",
+"start": 20.241,
+"end": 20.481
+},
+{
+"text": "shooter.",
+"start": 20.561,
+"end": 21.281
+},
+{
+"text": "Catch.",
+"start": 21.681,
+"end": 21.801
+},
+{
+"text": "Shoot.",
+"start": 21.841,
+"end": 22.321
+},
+{
+"text": "Three.",
+"start": 22.401,
+"end": 22.82
+},
+{
+"text": "But",
+"start": 23.633,
+"end": 23.641
+},
+{
+"text": "if",
+"start": 23.721,
+"end": 23.801
+},
+{
+"text": "that",
+"start": 23.881,
+"end": 23.961
+},
+{
+"text": "defender",
+"start": 24.041,
+"end": 24.441
+},
+{
+"text": "STAYS",
+"start": 24.521,
+"end": 24.841
+},
+{
+"text": "HOME,",
+"start": 24.921,
+"end": 25.454
+},
+{
+"text": "the",
+"start": 25.508,
+"end": 25.561
+},
+{
+"text": "big",
+"start": 25.681,
+"end": 25.801
+},
+{
+"text": "rolls",
+"start": 25.881,
+"end": 26.121
+},
+{
+"text": "behind",
+"start": 26.201,
+"end": 26.601
+},
+{
+"text": "the",
+"start": 26.681,
+"end": 26.761
+},
+{
+"text": "defense.",
+"start": 27.041,
+"end": 27.401
+},
+{
+"text": "Pass",
+"start": 27.561,
+"end": 27.721
+},
+{
+"text": "inside.",
+"start": 27.801,
+"end": 28.481
+},
+{
+"text": "Finish",
+"start": 28.521,
+"end": 28.761
+},
+{
+"text": "at",
+"start": 28.841,
+"end": 28.881
+},
+{
+"text": "the",
+"start": 28.921,
+"end": 29.001
+},
+{
+"text": "rim.",
+"start": 29.081,
+"end": 29.42
+},
+{
+"text": "Same",
+"start": 30.381,
+"end": 30.461
+},
+{
+"text": "action.",
+"start": 30.541,
+"end": 31.221
+},
+{
+"text": "TWO",
+"start": 31.261,
+"end": 31.501
+},
+{
+"text": "reads.",
+"start": 31.581,
+"end": 32.1
+},
+{
+"text": "That's",
+"start": 32.581,
+"end": 32.981
+},
+{
+"text": "Basketball",
+"start": 33.061,
+"end": 33.621
+},
+{
+"text": "IQ.",
+"start": 33.861,
+"end": 34.37
+}
+]

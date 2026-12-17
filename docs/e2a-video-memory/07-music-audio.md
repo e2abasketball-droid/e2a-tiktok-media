@@ -11,6 +11,19 @@ sound libraries. Since 18 Nov `music/e2a_music.py` has no dribble bounces (`--no
 Check every new music bed or library track for bounces; listen to the final master before delivery. Other SFX only when
 they solve a real edit need; owner dislikes loud whoosh/impact/whip — light contact sounds at most. [OWNER]
 
+## E2A AUDIO SYSTEM V2 — CONTINUOUS NARRATION (owner brief Triple Impact V2, 2026-12-10) [CODE] [OUTPUT]
+Root cause of the E2A narration "cuts" (measured on Triple Impact V1): the fit step inserted silence at sentence ends to stretch the
+take to the target length (A +5.35 s, B +8.9 s, C +6.2 s; same practice in z131x and others) and the music ducking rose 8 dB inside
+every pause ≥ 0.45 s. Remotion and concatenation were cleared (master = mix, residual SNR > 34 dB). Rules from now on:
+1. ONE continuous take per video, one paragraph (`tools/narrator.py` default `flow: continuous`, max 2 tags, ≤ 12 words per tag).
+2. **Never insert silence to reach a length.** Audio first: the edit is cut on the take. A short take means a longer script, not padding.
+3. One global voice track (root `<Audio>`), never per-shot audio.
+4. Ducking: `audio-mix.json` duckDb 4 / duckBassDb 3 / pauseMinSec 1.0 (no pumping in natural pauses).
+5. Before delivery run `tools/e2a_narration_validator.py` on raw, processed and render (master vs mix); natural sentence pauses are
+   kept, LONG / INTERRUPT / DIGITAL_SILENCE are fixed or listed for human listening. Never claim perceptual listening.
+6. Before/after evidence: `tools/e2a_waveform_compare.py`.
+Reference: `template/tactical/episodes/ti/v2/docs/` (AUDIO_ROOT_CAUSE, FIXES_V2, COMPONENTS_V2).
+
 ## 1. Music sources [CODE]
 | Source | What | Licence |
 |---|---|---|
@@ -67,3 +80,11 @@ Treat dark techno/breakbeat/shuffle as approved options for aggressive tactical 
 `scripts/audio-stems.py` (offline stem loudness, matches Remotion ±0.1 LU), `qc-video.py` (loudness/transients),
 `voice-energy-qc.py`, ffmpeg `ebur128`/`volumedetect` (never call a silent file "musical"), sample-exact checks
 (`test-audio-lock.mjs`: 0 ElevenLabs calls guard). Shared folder rewrites WAV headers (LIST chunk): compare PCM hashes.
+
+## 5. SOUND DESIGN SYSTEM v1 (owner, 2026-12-10) [CODE]
+Standard: `produccion/E2A_SOUND_DESIGN_STANDARD.md`. Library `template/public/sfx/e2a/` (30 E2A-owned synthesised SFX, 10
+categories, `library.json`), event engine `tools/audio/e2a_sound_events.py` (events anchored on words/frames → 4 SFX stems;
+the voice file is only read, SHA-256 checked), gate `tools/audio/e2a_audio_gate.py` (G1–G16 + human listening), templates for
+the 2-1-2 A/B/C reels in `produccion/sound-design/templates/`. Applies to every new reel; old masters are not re-mixed.
+This supersedes the earlier "owner dislikes loud whoosh/impact/whip" default ONLY in the controlled form of the standard
+(selected events, under the voice, gate PASS); legacy `template/public/sfx/*.mp3` stay for old episodes only.

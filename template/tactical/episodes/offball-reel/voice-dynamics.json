@@ -1,0 +1,77 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -18.96,
+ "voice_in": {
+  "I": -23.4,
+  "LRA": 5.0,
+  "TP": -5.9
+ },
+ "voice_out": {
+  "I": -16.1,
+  "LRA": 4.7,
+  "TP": -2.0
+ },
+ "lines": [
+  {
+   "text": "One screen. Two ways to punish the defence.",
+   "phase": "A",
+   "target_off": 1.0,
+   "level_in_db": -19.08,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.07
+  },
+  {
+   "text": "First, two cuts to the basket, clearing the side. One passes to four and relocates towards the baseline.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.25,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.28
+  },
+  {
+   "text": "Four passes it back and immediately sets an off-ball screen for three. Now, the defence has a decision to make.",
+   "phase": "B",
+   "target_off": 0.5,
+   "level_in_db": -18.68,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.28
+  },
+  {
+   "text": "If they switch, three takes the defender away.",
+   "phase": "A",
+   "target_off": 0.5,
+   "level_in_db": -18.74,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.22
+  },
+  {
+   "text": "Four seals inside, creating an easy passing window to the rim.",
+   "phase": "A",
+   "target_off": 1.0,
+   "level_in_db": -17.87,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.1
+  },
+  {
+   "text": "If they stay with their players and three's defender gets caught behind, hit the cutter instead.",
+   "phase": "A",
+   "target_off": 1.0,
+   "level_in_db": -18.68,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.18
+  },
+  {
+   "text": "Same action. Different read. Follow for more European basketball.",
+   "phase": "A",
+   "target_off": 0.5,
+   "level_in_db": -18.46,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.45
+  }
+ ],
+ "mix": {
+  "I": -14.3,
+  "LRA": 4.7,
+  "TP": -1.5
+ }
+}

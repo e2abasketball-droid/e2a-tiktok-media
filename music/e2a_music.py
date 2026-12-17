@@ -48,6 +48,9 @@ def mix_cfg():
             d.update({k: v for k, v in json.load(f).get('music', {}).items() if not k.startswith('_')})
     except (OSError, ValueError):
         pass
+    # 2026-12-07 (2-3 Zone V2, opt-in): per-video overrides, e.g. E2A_MIX_OVERRIDE='{"silenceBeforePayoff": 0}' for a continuous bed
+    if os.environ.get('E2A_MIX_OVERRIDE'):
+        d.update(json.loads(os.environ['E2A_MIX_OVERRIDE']))
     return d
 
 # ---------------------------------------------------------------------------------------------
@@ -678,7 +681,8 @@ class Song:
                     if cfg['lead'] in ('string', 'stab') or self.style in ('cinematic', 'suspense'):
                         place('music', i_braam(mtof(self.degree(root, 2)), bar * 1.0, rng), t0, 0.45)
                     if cfg['crowd'] and name == 'drop2':
-                        place('fx', kit.crowd(bar * 2), t0, 0.35)
+                        if not NO_SFX:
+                            place('fx', kit.crowd(bar * 2), t0, 0.35)
                 if last and name in ('build', 'break'):
                     r = kit.riser(bar)
                     place('fx', r, t0, 0.35)
@@ -686,9 +690,9 @@ class Song:
                     place('fx', rc, t0 + bar / 2, 0.45)
         # basketball sound design woven into the bed
         first_bar = plan['sections'][0][1] * bar
-        if self.style in ('drive', 'trap', 'hype'):
-            for k, s in enumerate((0, 4, 8, 12, 16, 20, 24, 28)):
-                place('fx', kit.bounce, off + 0.05 + s * step, 0.55 - 0.03 * k, 0.45)
+        # owner rule 2026-11-18: NO ball-bounce sound in any E2A video, including bounces baked into the bed.
+        # The dribble one-shots are gone for good; the other basketball one-shots can be dropped with --no-sfx.
+        if self.style in ('drive', 'trap', 'hype') and not NO_SFX:
             place('fx', kit.squeak, off + 0.05 + 22 * step, 0.35, 0.65)
         for name, b0, b1 in plan['sections']:
             if name in ('drop', 'drop2'):
@@ -697,6 +701,18 @@ class Song:
         end_t = plan['vend'] + 0.12
         ci = int((end_t + off) * SR)
         fade = int(0.03 * SR)
+        if SOFT_EDGES:
+            # --soft-edges (2026-11-20, Pistol Fake Handoff brief: no hit at the open or at the close, the loop back to
+            # the first frame must not restart the music with a hit): the groove fades out over 2 s from the voice end
+            # drums, bass and fx (the pulses) leave over 0.35 s; only the chords ring out (no repeated transients
+            # in the last seconds)
+            for k, fl in (('drums', 0.35), ('bass', 0.35), ('fx', 0.35), ('music', 2.0)):
+                c0 = int((end_t + off) * SR)
+                c1 = min(n, c0 + int(fl * SR))
+                seg = B[k][:, c0:c1]
+                seg *= np.linspace(1, 0, seg.shape[1]) ** 1.5
+                B[k][:, c1:] = 0
+            return B, kicks, min(n, int((end_t + off + 2.0) * SR))
         for k in ('drums', 'bass', 'music', 'fx'):
             if ci < n:
                 B[k][:, ci - fade : ci] *= np.linspace(1, 0, fade)
@@ -710,7 +726,8 @@ class Song:
             place('music', i_braam(mtof(self.degree(self.prog[0], 2)), 2.2, rng), end_t + off, 0.5)
         place('drums', kit.taiko if self.style == 'cinematic' else kit.kick, end_t + off, 0.9)
         place('fx', kit.bass_hit, end_t + off, 0.8)
-        place('fx', kit.swish, end_t + off - 0.28, 0.6, 0.55)
+        if not NO_SFX:
+            place('fx', kit.swish, end_t + off - 0.28, 0.6, 0.55)
         if self.style in ('hype', 'trap', 'cinematic', 'suspense'):
             place('fx', kit.crowd(2.2, swell=True), end_t + off + 0.05, 0.45)
         cut = ci
@@ -892,6 +909,10 @@ def make(words, story, out, duration=None, track=None, history=None, no_duck=Fal
     return info
 
 
+NO_SFX = False  # set by --no-sfx
+SOFT_EDGES = False  # set by --soft-edges
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--words', required=True, help='ElevenLabs word timings JSON: [{text,start,end}]')
@@ -904,8 +925,13 @@ def main():
     ap.add_argument('--history', default=os.path.join(HERE, 'history.json'), help='rotation log ("" to disable)')
     ap.add_argument('--voice', help='the narration file (vo.mp3): sets the music level so the voice stays clear')
     ap.add_argument('--no-duck', action='store_true')
+    ap.add_argument('--no-sfx', action='store_true', help='no basketball one-shots (squeak, net swish, crowd) in the bed: music only')
+    ap.add_argument('--soft-edges', action='store_true', help='no impact on the first frame and no final hit stack: the groove fades out over 2 s after the voice')
     ap.add_argument('--mix-json', help='template/src/music-mix.json: set premixed=true so the template plays the bed at volume 1')
     a = ap.parse_args()
+    global NO_SFX, SOFT_EDGES
+    NO_SFX = a.no_sfx
+    SOFT_EDGES = a.soft_edges
     with open(a.words) as f:
         words = json.load(f)
     info = make(words, a.story, a.out, a.duration, a.track, a.history or None, a.no_duck, a.voice, a.drop_at, a.payoff_at)

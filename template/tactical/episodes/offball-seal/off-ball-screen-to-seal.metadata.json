@@ -1,0 +1,27 @@
+{
+  "slug": "off-ball-screen-to-seal",
+  "title": "Off-Ball Screen to Seal: Reading and Punishing the Defensive Switch",
+  "library": "E2A Basketball Library",
+  "category": "Offence",
+  "subcategory": "Man-to-Man Offence",
+  "topic": "Off-Ball Screens",
+  "language": "en",
+  "narrator": "Nathaniel (ElevenLabs eleven_v4, voice 9rR45HW0vcBmpCbkc4m9), one take",
+  "format": "16:9, 1920x1080, 30 fps, H.264 + AAC",
+  "duration_sec": 168.3,
+  "loudness": "-14.7 LUFS integrated, true peak -1.7 dBTP",
+  "music": "original E2A bed (music/e2a_music.py hiphop_b, synthesised, no samples, no SFX, no ball bounces)",
+  "options": [
+    {"id": "option-1-switch", "label": "OPTION 1 — SWITCH", "source": "reconstructed from the reference diagram", "result": "O4 seals X3, O1 passes over the top, close-range finish"},
+    {"id": "option-2-no-switch", "label": "OPTION 2 — NO SWITCH", "source": "E2A addition (same pre-screen state)", "result": "X3 caught on the screen, X4 stays with O4, O1 hits O3 on the cut, layup"}
+  ],
+  "chapters": [
+    {"t": 0.0, "title": "Hook"}, {"t": 8.2, "title": "Setup: five-out spacing"}, {"t": 22.1, "title": "Clear the side / pass & relocate"},
+    {"t": 42.9, "title": "Off-ball screen preparation"}, {"t": 60.4, "title": "Option 1: switch"}, {"t": 90.7, "title": "Replay"},
+    {"t": 98.4, "title": "Option 2: no switch"}, {"t": 128.7, "title": "Side-by-side comparison"}, {"t": 150.4, "title": "Key takeaways"}
+  ],
+  "tags": ["basketball", "off-ball screen", "screen to seal", "defensive switch", "seal", "post position", "man-to-man offence",
+           "basketball tactics", "basketball IQ", "European basketball", "E2A Basketball", "coaching"],
+  "status": "Draft",
+  "published": false
+}

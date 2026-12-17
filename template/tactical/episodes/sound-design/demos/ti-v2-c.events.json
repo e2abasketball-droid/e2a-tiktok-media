@@ -1,0 +1,26 @@
+{
+ "version": "TI-V2-C-sound-demo",
+ "note": "Sound Design System v1 demo on Triple Impact V2 C (E2A LAB look). 'Technological + cinematic' palette: deep whoosh, soft clicks on maps, subtle long riser, air transitions, threat accent, bloom reveal. No boom.",
+ "fps": 30,
+ "voice": "../../../../public/ti/v2/c/voice.proc.wav",
+ "words": "../../ti/v2/tiv2c.words.json",
+ "library": "../../../../public/sfx/e2a/library.json",
+ "events": [
+  {"id": "tradeoff", "type": "TACTICAL_TRANSITION", "sound": "whoosh_deep_b", "at_word": "Because", "offset": -0.05, "anchor": "peak", "priority": 1,
+   "visual": "cut from the hook play to EVERY DEFENCE HAS A TRADE-OFF (space revealed)"},
+  {"id": "cells", "type": "FORMATION_REVEAL", "sound": "click_soft_b", "at_word": "All", "priority": 3,
+   "visual": "five responsibility cells switch on"},
+  {"id": "label23", "type": "PLAYER_HIGHLIGHT", "sound": "click_soft_b", "at_word": "two-three", "priority": 4,
+   "visual": "2-3 label + top pair highlighted"},
+  {"id": "inside", "type": "SPACE_REVEAL", "sound": "reveal_air", "at_word": "basket,", "occurrence": 1, "offset": -0.1, "gain_db": -2, "priority": 3,
+   "visual": "TEST 01 INSIDE: the protected paint area lights up"},
+  {"id": "build", "type": "PASS_REVEAL", "sound": "riser_3s_subtle", "at_word": "outside.", "anchor": "end", "gain_db": -5, "priority": 2,
+   "visual": "ball moves to the wing, pass line resolves on OUTSIDE"},
+  {"id": "to32", "type": "DEFENSIVE_SHIFT", "sound": "transition_air_pass", "at_phrase": "A three-two", "offset": -0.05, "anchor": "peak", "priority": 3,
+   "visual": "cut to the 3-2 test, 3-2 label"},
+  {"id": "threat", "type": "THREAT_TAG", "sound": "accent_threat", "at_word": "while", "priority": 3,
+   "visual": "CORNERS NEED HELP red title, corner shooter ring"},
+  {"id": "compare", "type": "FINAL_REVEAL", "sound": "reveal_bloom", "at_word": "Same", "offset": -0.1, "priority": 2,
+   "visual": "stacked comparison 2-3 PROTECT THE BASKET / 3-2 PRESSURE THE WINGS"}
+ ]
+}

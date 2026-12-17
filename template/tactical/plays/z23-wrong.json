@@ -1,0 +1,497 @@
+{
+ "id": "z23-wrong",
+ "title": "E2A 2-3 zone HOOK - WRONG: only one defender moves (E2A teaching example, not in the reference)",
+ "duration": 5.17,
+ "concept": "zone-defense-23",
+ "source": "Choreography recreated from the owner's reference (third-party overhead diagram 'DEFENSE 2-3 ZONE', 11.8 s, analysed frame by frame); no frame, graphic, logo, font, audio or styling of it is used.",
+ "turnSteps": true,
+ "turnStepsThr": 0.42,
+ "noCeiling": true,
+ "calmArms": true,
+ "courtLook": {
+  "matte": 1.0,
+  "logoFlip": true
+ },
+ "squareUp": true,
+ "catchV2": 2,
+ "handBallClear": true,
+ "v33": "compile",
+ "realism": 3,
+ "v4": true,
+ "motionTune": {
+  "capLeg": 0.93
+ },
+ "kitSet": "iqfull",
+ "garment": "straps",
+ "v33look": 2,
+ "v33arms2": true,
+ "zone": {
+  "type": "2-3",
+  "side": "defence"
+ },
+ "players": [
+  {
+   "id": "O1",
+   "team": "O",
+   "role": "Top"
+  },
+  {
+   "id": "O2",
+   "team": "O",
+   "role": "Right wing"
+  },
+  {
+   "id": "O3",
+   "team": "O",
+   "role": "Left wing"
+  },
+  {
+   "id": "O4",
+   "team": "O",
+   "role": "Right corner"
+  },
+  {
+   "id": "O5",
+   "team": "O",
+   "role": "Left corner"
+  },
+  {
+   "id": "X1",
+   "team": "X",
+   "role": "Top left"
+  },
+  {
+   "id": "X2",
+   "team": "X",
+   "role": "Top right"
+  },
+  {
+   "id": "X3",
+   "team": "X",
+   "role": "Back left"
+  },
+  {
+   "id": "X4",
+   "team": "X",
+   "role": "Back right"
+  },
+  {
+   "id": "X5",
+   "team": "X",
+   "role": "Back middle"
+  }
+ ],
+ "tracks": {
+  "O1": [
+   [
+    0.0,
+    0.0,
+    9.45
+   ],
+   [
+    5.17,
+    0.0,
+    9.45
+   ]
+  ],
+  "O2": [
+   [
+    0.0,
+    -4.149,
+    7.626
+   ],
+   [
+    5.17,
+    -4.149,
+    7.626
+   ]
+  ],
+  "O3": [
+   [
+    0.0,
+    4.689,
+    7.034
+   ],
+   [
+    5.17,
+    4.689,
+    7.034
+   ]
+  ],
+  "O4": [
+   [
+    0.0,
+    -6.85,
+    2.119
+   ],
+   [
+    5.17,
+    -6.85,
+    2.119
+   ]
+  ],
+  "O5": [
+   [
+    0.0,
+    6.85,
+    1.753
+   ],
+   [
+    5.17,
+    6.85,
+    1.753
+   ]
+  ],
+  "X1": [
+   [
+    0.0,
+    2.07,
+    6.469
+   ],
+   [
+    0.4,
+    2.07,
+    6.469
+   ],
+   [
+    0.4401,
+    2.0706,
+    6.4687
+   ],
+   [
+    0.4802,
+    2.0748,
+    6.4667
+   ],
+   [
+    0.5203,
+    2.0853,
+    6.4616
+   ],
+   [
+    0.5605,
+    2.1042,
+    6.4525
+   ],
+   [
+    0.6006,
+    2.133,
+    6.4385
+   ],
+   [
+    0.6407,
+    2.1726,
+    6.4194
+   ],
+   [
+    0.6808,
+    2.2233,
+    6.3949
+   ],
+   [
+    0.7209,
+    2.2849,
+    6.3651
+   ],
+   [
+    0.761,
+    2.3568,
+    6.3304
+   ],
+   [
+    0.8012,
+    2.4381,
+    6.2911
+   ],
+   [
+    0.8413,
+    2.5274,
+    6.2479
+   ],
+   [
+    0.8814,
+    2.6233,
+    6.2016
+   ],
+   [
+    0.9215,
+    2.724,
+    6.1529
+   ],
+   [
+    0.9616,
+    2.8277,
+    6.1028
+   ],
+   [
+    1.0017,
+    2.9323,
+    6.0522
+   ],
+   [
+    1.0418,
+    3.036,
+    6.0021
+   ],
+   [
+    1.082,
+    3.1367,
+    5.9534
+   ],
+   [
+    1.1221,
+    3.2326,
+    5.9071
+   ],
+   [
+    1.1622,
+    3.3219,
+    5.8639
+   ],
+   [
+    1.2023,
+    3.4032,
+    5.8246
+   ],
+   [
+    1.2424,
+    3.4751,
+    5.7899
+   ],
+   [
+    1.2825,
+    3.5367,
+    5.7601
+   ],
+   [
+    1.3227,
+    3.5874,
+    5.7356
+   ],
+   [
+    1.3628,
+    3.627,
+    5.7165
+   ],
+   [
+    1.4029,
+    3.6558,
+    5.7025
+   ],
+   [
+    1.443,
+    3.6747,
+    5.6934
+   ],
+   [
+    1.4831,
+    3.6852,
+    5.6883
+   ],
+   [
+    1.5232,
+    3.6894,
+    5.6863
+   ],
+   [
+    1.5633,
+    3.69,
+    5.686
+   ],
+   [
+    5.17,
+    3.69,
+    5.686
+   ]
+  ],
+  "X2": [
+   [
+    0.0,
+    -1.62,
+    6.469
+   ],
+   [
+    5.17,
+    -1.62,
+    6.469
+   ]
+  ],
+  "X3": [
+   [
+    0.0,
+    4.14,
+    2.641
+   ],
+   [
+    5.17,
+    4.14,
+    2.641
+   ]
+  ],
+  "X4": [
+   [
+    0.0,
+    -3.87,
+    2.641
+   ],
+   [
+    5.17,
+    -3.87,
+    2.641
+   ]
+  ],
+  "X5": [
+   [
+    0.0,
+    0.09,
+    3.25
+   ],
+   [
+    5.17,
+    0.09,
+    3.25
+   ]
+  ]
+ },
+ "ball": [
+  {
+   "type": "hold",
+   "player": "O1",
+   "from": 0.0,
+   "to": 0.35
+  },
+  {
+   "type": "pass",
+   "from": "O1",
+   "to": "O3",
+   "t0": 0.35,
+   "t1": 0.97,
+   "style": "chest",
+   "eyes": 0.3
+  },
+  {
+   "type": "hold",
+   "player": "O3",
+   "from": 0.97,
+   "to": 5.17
+  }
+ ],
+ "actions": {
+  "O1": [
+   {
+    "type": "face",
+    "from": 0.0,
+    "to": 0.03,
+    "face": "ball"
+   },
+   {
+    "type": "face",
+    "face": "O3",
+    "from": 0.05,
+    "to": 0.65
+   },
+   {
+    "type": "face",
+    "from": 0.67,
+    "to": 5.17,
+    "face": "ball"
+   }
+  ],
+  "O2": [
+   {
+    "type": "face",
+    "from": 0.0,
+    "to": 5.17,
+    "face": "ball"
+   }
+  ],
+  "O3": [
+   {
+    "type": "catchReady",
+    "face": "O1",
+    "from": 0.0,
+    "to": 1.02
+   },
+   {
+    "type": "face",
+    "from": 1.04,
+    "to": 5.17,
+    "face": "ball"
+   }
+  ],
+  "O4": [
+   {
+    "type": "face",
+    "from": 0.0,
+    "to": 5.17,
+    "face": "ball"
+   }
+  ],
+  "O5": [
+   {
+    "type": "face",
+    "from": 0.0,
+    "to": 5.17,
+    "face": "ball"
+   }
+  ],
+  "X1": [
+   {
+    "type": "stance",
+    "from": 0.0,
+    "to": 5.17,
+    "face": "ball"
+   }
+  ],
+  "X2": [
+   {
+    "type": "stance",
+    "from": 0.0,
+    "to": 5.17,
+    "face": "ball"
+   }
+  ],
+  "X3": [
+   {
+    "type": "stance",
+    "from": 0.0,
+    "to": 5.17,
+    "face": "ball"
+   }
+  ],
+  "X4": [
+   {
+    "type": "stance",
+    "from": 0.0,
+    "to": 5.17,
+    "face": "ball"
+   }
+  ],
+  "X5": [
+   {
+    "type": "stance",
+    "from": 0.0,
+    "to": 5.17,
+    "face": "ball"
+   }
+  ]
+ },
+ "claims": [],
+ "screens": [],
+ "marks": {
+  "start": 0.0,
+  "end": 5.17,
+  "p01": 0.35,
+  "c01": 0.97
+ },
+ "coords": {
+  "source_to_engine": "x = 0.90 v, y = 1.575 + 0.87 (u - 1.575)",
+  "basket": [
+   0,
+   1.575
+  ]
+ },
+ "notes": [
+  "Generated by tactical/specs/_gen-z23.py."
+ ]
+}

@@ -1,0 +1,418 @@
+{
+ "id": "e2a-originals-ep02-iverson-cut-v2",
+ "note": "V2 (owner 14 Dec 12:26Z): music as a second narrator. V1 audit: music in voice-free moments sat ~1-2 dB BELOW the voiced sections in the mix (gaps -17..-21 vs voice parts -15/-16), i.e. the song never took over. V2 raises the music reference +6 dB (refGainDb +3) and writes deeper manual dips under key information, so the voice/music gap under speech stays 8-12 dB while voice-free moments reach the level of the narration or above. Voice placement identical to V1 (same take, same chunks).",
+ "duration": 64.0,
+ "music": {
+  "src": "public/ivcut/E2A_Iverson_Cut_Music.wav",
+  "edit_offset": 2.38,
+  "refGainDb": 3.0,
+  "fadeOut": 1.6,
+  "sha256": "aa6a320012a846fe5cbaf54ad43656e5e933a84894c61cbe6be75a4e29cc0fe2"
+ },
+ "voice": {
+  "raw": "public/ivcut/nathaniel-ivcut-raw.mp3",
+  "take": "ElevenLabs flow JZRu7QSyhPR2M728lGJH node VlQK5VQ9u2RXl5Oim4nV gen VEDhjwPQr8wLktQkUhYH (47.65 s, 557 cr), never regenerate",
+  "chunks_note": "[take_start, take_end, offset]: every boundary sits in true silence (< -87 dBFS, measured), each chunk moved as a whole; nothing inside a phrase is cut, stretched or shifted.",
+  "chunks": [
+   [
+    0.0,
+    3.02,
+    0.25
+   ],
+   [
+    3.02,
+    6.525,
+    0.5
+   ],
+   [
+    6.525,
+    9.435,
+    1.75
+   ],
+   [
+    9.435,
+    11.53,
+    2.7
+   ],
+   [
+    11.53,
+    18.71,
+    3.6
+   ],
+   [
+    18.71,
+    25.98,
+    3.75
+   ],
+   [
+    25.98,
+    27.75,
+    4.3
+   ],
+   [
+    27.75,
+    30.17,
+    6.9
+   ],
+   [
+    30.17,
+    33.73,
+    7.5
+   ],
+   [
+    33.73,
+    38.61,
+    7.6
+   ],
+   [
+    38.61,
+    41.425,
+    9.6
+   ],
+   [
+    41.425,
+    43.675,
+    9.9
+   ],
+   [
+    43.675,
+    46.02,
+    10.9
+   ],
+   [
+    46.02,
+    47.647,
+    12.3
+   ]
+  ]
+ },
+ "duck": {
+  "depthDb": 3.0,
+  "attackMs": 70,
+  "releaseMs": 480,
+  "lookaheadMs": 120,
+  "thresholdDb": -42,
+  "maxTotalCutDb": 26
+ },
+ "eq": {
+  "midHz": 2600,
+  "midQ": 0.8,
+  "midCutDb": -9.0,
+  "lowMidHz": 900,
+  "lowMidCutDb": -2.5
+ },
+ "master": {
+  "lufs": -14.0,
+  "limiterDb": -1.6
+ },
+ "mixes": {
+  "A": {
+   "label": "VOICE FORWARD",
+   "musicOffsetDb": -3.0,
+   "duckDepthDb": 4.0,
+   "gapLiftDb": 0.0
+  },
+  "B": {
+   "label": "CINEMATIC DYNAMIC",
+   "musicOffsetDb": 0.0,
+   "duckDepthDb": 3.0,
+   "gapLiftDb": 0.0
+  },
+  "C": {
+   "label": "EPIC MUSIC FORWARD",
+   "musicOffsetDb": 0.5,
+   "duckDepthDb": 2.5,
+   "gapLiftDb": 2.5
+  }
+ },
+ "automation": [
+  {
+   "t": 0.0,
+   "gainDb": -13,
+   "event": "HOOK_VOICE",
+   "reason": "\"Most players leave their name in the history books.\" contained, tension",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "scene": "HISTORY BOOKS"
+  },
+  {
+   "t": 3.05,
+   "gainDb": -5,
+   "event": "HOOK_BREATH",
+   "reason": "0.57 s between the two hook lines: short lift",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "scene": "#3 appears"
+  },
+  {
+   "t": 3.6,
+   "gainDb": -13,
+   "event": "HOOK_REVEAL_VOICE",
+   "reason": "\"Allen Iverson left his in the playbook.\" vocal clarity first",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "scene": "hero reveal"
+  },
+  {
+   "t": 6.85,
+   "gainDb": -1,
+   "event": "MUSIC_ONLY_TITLE",
+   "reason": "after PLAYBOOK: music takes over, cinematic reveal THE IVERSON CUT (music lift 6.9)",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "scene": "title"
+  },
+  {
+   "t": 7.7,
+   "gainDb": 0,
+   "event": "TITLE_PEAK",
+   "reason": "reference level on the title",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "scene": "title"
+  },
+  {
+   "t": 8.35,
+   "gainDb": -12,
+   "event": "STORY_VOICE",
+   "reason": "\"Six feet tall. League MVP.\" two statements",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "scene": "Finals photo / MVP"
+  },
+  {
+   "t": 11.0,
+   "gainDb": -2,
+   "event": "MUSIC_ONLY_MVP",
+   "reason": "1.3 s after LEAGUE MVP: music recovers",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "scene": "MVP title"
+  },
+  {
+   "t": 12.2,
+   "gainDb": -12,
+   "event": "STORY_VOICE",
+   "reason": "\"And the heart of Philadelphia.\"",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "scene": "Philadelphia"
+  },
+  {
+   "t": 13.95,
+   "gainDb": -3,
+   "event": "MUSIC_ONLY_PHILLY",
+   "reason": "1.2 s gap on the 13.79 accent",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "scene": "#3 detail"
+  },
+  {
+   "t": 15.1,
+   "gainDb": -14,
+   "event": "STORY_VOICE",
+   "reason": "\"But his impact on basketball went far beyond what he could do with the ball.\"",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "scene": "photo variety"
+  },
+  {
+   "t": 20.4,
+   "gainDb": -17,
+   "event": "BEFORE_THE_BALL",
+   "reason": "\"Watch what happens before he even touches it.\" music steps down before the explanation",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "scene": "transition to 3D"
+  },
+  {
+   "t": 22.6,
+   "gainDb": -15,
+   "event": "DOUBLE_SCREEN_REVEAL",
+   "reason": "\"Two screens. One explosive cut.\" each concept = a visual reveal; music supports",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "scene": "SCREEN 1 / SCREEN 2"
+  },
+  {
+   "t": 25.0,
+   "gainDb": -18,
+   "event": "TACTICAL_EXPLANATION",
+   "reason": "\"The guard moves across the top of the key...\" explanation must read without effort",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "scene": "3D oblique"
+  },
+  {
+   "t": 29.65,
+   "gainDb": -6,
+   "event": "MUSIC_ONLY_REVEAL",
+   "reason": "0.95 s gap: the full cut drawn, music recovers",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "scene": "reception window"
+  },
+  {
+   "t": 30.5,
+   "gainDb": -14,
+   "event": "IVERSON_CUT_LINE",
+   "reason": "\"That's the Iverson Cut.\" small musical resolution after it",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "scene": "title"
+  },
+  {
+   "t": 31.95,
+   "gainDb": -1,
+   "event": "REAL_GAME_PROOF",
+   "reason": "voice-free 2.9 s: real classic cut (Jazz) + freeze telestration, one of the big music moments",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "scene": "REAL GAME"
+  },
+  {
+   "t": 33.0,
+   "gainDb": 0,
+   "event": "REAL_GAME_PEAK",
+   "reason": "reference level while the real possession plays",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "scene": "REAL GAME"
+  },
+  {
+   "t": 34.6,
+   "gainDb": -17,
+   "event": "SECOND_HOOK",
+   "reason": "\"But here's what makes it even smarter.\" controlled dip + change of energy (music is already in its quietest stretch)",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "scene": "freeze + camera change"
+  },
+  {
+   "t": 36.95,
+   "gainDb": -7,
+   "event": "SECOND_HOOK_BREATH",
+   "reason": "0.9 s gap: new start",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "scene": "focus on the cutter"
+  },
+  {
+   "t": 37.75,
+   "gainDb": -17,
+   "event": "EXPLAIN_VOICE",
+   "reason": "\"The player making the cut doesn't always need to receive the ball.\"",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "scene": "focus shift"
+  },
+  {
+   "t": 41.3,
+   "gainDb": -15,
+   "event": "SECOND_ACTION_BUILD",
+   "reason": "\"As the defense shifts, one screener opens up...\" progressive build (music recovery 41.3)",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "scene": "OPENS UP"
+  },
+  {
+   "t": 44.2,
+   "gainDb": -13,
+   "event": "SECOND_ACTION_BUILD",
+   "reason": "\"...while the other cuts to the basket.\" build continues on the interior cut",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "scene": "CUTS TO THE RIM"
+  },
+  {
+   "t": 46.35,
+   "gainDb": -2,
+   "event": "FINISH_MUSIC_ONLY",
+   "reason": "2.1 s voice-free: the finish, graphics off",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "scene": "layup"
+  },
+  {
+   "t": 47.3,
+   "gainDb": 0,
+   "event": "FINISH_PEAK",
+   "reason": "ball through the rim on the 47.32 accent",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "scene": "layup"
+  },
+  {
+   "t": 48.35,
+   "gainDb": -12,
+   "event": "RECOVERY_VOICE",
+   "reason": "\"One movement creates another opportunity.\" music recovers with the advantage",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "scene": "recap"
+  },
+  {
+   "t": 51.1,
+   "gainDb": -11,
+   "event": "REAL_GAME_EUROLEAGUE",
+   "reason": "\"That's the beauty of basketball.\" over the EuroLeague possession",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "scene": "REAL GAME 2"
+  },
+  {
+   "t": 53.65,
+   "gainDb": -1,
+   "event": "REAL_GAME_MUSIC_ONLY",
+   "reason": "1.1 s voice-free on the real possession",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "scene": "REAL GAME 2"
+  },
+  {
+   "t": 54.55,
+   "gainDb": -14,
+   "event": "FINAL_VOICE_1",
+   "reason": "\"Iverson didn't just leave us highlights.\" contained, preparing the close",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "scene": "legacy"
+  },
+  {
+   "t": 57.05,
+   "gainDb": -5,
+   "event": "FINAL_BREATH",
+   "reason": "1.5 s gap on the 57.05 lift",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "scene": "legacy"
+  },
+  {
+   "t": 58.3,
+   "gainDb": -15,
+   "event": "FINAL_LINE",
+   "reason": "\"He left us a play.\" must be heard perfectly",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "scene": "HE LEFT US A PLAY"
+  },
+  {
+   "t": 60.05,
+   "gainDb": -2,
+   "event": "RESOLUTION",
+   "reason": "music takes over and finishes the story",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "scene": "THE IVERSON CUT + CTA"
+  },
+  {
+   "t": 61.0,
+   "gainDb": 1,
+   "event": "RESOLUTION_PEAK",
+   "reason": "reference +1 until the fade",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "scene": "end"
+  }
+ ]
+}

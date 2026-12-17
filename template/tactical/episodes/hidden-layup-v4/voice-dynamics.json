@@ -1,0 +1,44 @@
+{
+ "lines": [
+  [
+   "This action gives you two finishes.",
+   1.0,
+   "A"
+  ],
+  [
+   "Box set. Four screens for one... then five screens for four.",
+   0.5,
+   "A"
+  ],
+  [
+   "Now the defense has to choose.",
+   0.0,
+   "B"
+  ],
+  [
+   "If X5 stays home... four is open at the rim.",
+   0.5,
+   "C"
+  ],
+  [
+   "But if X5 jumps to help on the cut...",
+   0.0,
+   "C"
+  ],
+  [
+   "five rolls, and now HE's the one wide open!",
+   1.0,
+   "D"
+  ],
+  [
+   "Same action. Two finishes.",
+   0.0,
+   "E"
+  ],
+  [
+   "Read the help.",
+   0.5,
+   "E"
+  ]
+ ]
+}

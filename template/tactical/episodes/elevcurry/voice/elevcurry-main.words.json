@@ -1,0 +1,592 @@
+[
+{
+"text": "One",
+"start": 0.16,
+"end": 0.26
+},
+{
+"text": "of",
+"start": 0.3,
+"end": 0.38
+},
+{
+"text": "the",
+"start": 0.42,
+"end": 0.5
+},
+{
+"text": "deadliest",
+"start": 0.66,
+"end": 1.08
+},
+{
+"text": "plays",
+"start": 1.16,
+"end": 1.4
+},
+{
+"text": "in",
+"start": 1.44,
+"end": 1.52
+},
+{
+"text": "basketball?",
+"start": 1.62,
+"end": 2.2
+},
+{
+"text": "The",
+"start": 2.76,
+"end": 2.84
+},
+{
+"text": "Warriors\u2019",
+"start": 2.92,
+"end": 3.32
+},
+{
+"text": "Elevator",
+"start": 3.5,
+"end": 3.96
+},
+{
+"text": "Screen",
+"start": 4.04,
+"end": 4.34
+},
+{
+"text": "for",
+"start": 4.42,
+"end": 4.5
+},
+{
+"text": "Curry.",
+"start": 4.6,
+"end": 4.96
+},
+{
+"text": "Golden",
+"start": 5.5,
+"end": 5.8
+},
+{
+"text": "State",
+"start": 5.94,
+"end": 6.18
+},
+{
+"text": "understood",
+"start": 6.26,
+"end": 6.72
+},
+{
+"text": "something",
+"start": 6.8,
+"end": 7.14
+},
+{
+"text": "that",
+"start": 7.18,
+"end": 7.26
+},
+{
+"text": "made",
+"start": 7.32,
+"end": 7.5
+},
+{
+"text": "Stephen",
+"start": 7.62,
+"end": 7.92
+},
+{
+"text": "Curry",
+"start": 8.02,
+"end": 8.3
+},
+{
+"text": "so",
+"start": 8.54,
+"end": 8.72
+},
+{
+"text": "dangerous.",
+"start": 8.82,
+"end": 9.38
+},
+{
+"text": "He",
+"start": 9.86,
+"end": 9.94
+},
+{
+"text": "didn\u2019t",
+"start": 9.96,
+"end": 10.18
+},
+{
+"text": "need",
+"start": 10.22,
+"end": 10.42
+},
+{
+"text": "much",
+"start": 10.48,
+"end": 10.66
+},
+{
+"text": "space.",
+"start": 10.78,
+"end": 11.14
+},
+{
+"text": "He",
+"start": 11.6,
+"end": 11.74
+},
+{
+"text": "just",
+"start": 11.82,
+"end": 12.06
+},
+{
+"text": "needed",
+"start": 12.12,
+"end": 12.5
+},
+{
+"text": "a",
+"start": 12.56,
+"end": 12.62
+},
+{
+"text": "moment.",
+"start": 12.72,
+"end": 13.12
+},
+{
+"text": "And",
+"start": 13.54,
+"end": 13.66
+},
+{
+"text": "sometimes,",
+"start": 13.74,
+"end": 14.3
+},
+{
+"text": "the",
+"start": 14.56,
+"end": 14.62
+},
+{
+"text": "most",
+"start": 14.66,
+"end": 14.84
+},
+{
+"text": "important",
+"start": 14.9,
+"end": 15.4
+},
+{
+"text": "part",
+"start": 15.5,
+"end": 15.68
+},
+{
+"text": "of",
+"start": 15.74,
+"end": 15.8
+},
+{
+"text": "his",
+"start": 15.84,
+"end": 16.0
+},
+{
+"text": "shot",
+"start": 16.04,
+"end": 16.28
+},
+{
+"text": "happened",
+"start": 16.36,
+"end": 16.62
+},
+{
+"text": "before",
+"start": 16.68,
+"end": 17.06
+},
+{
+"text": "he",
+"start": 17.12,
+"end": 17.34
+},
+{
+"text": "even",
+"start": 17.44,
+"end": 17.72
+},
+{
+"text": "touched",
+"start": 17.8,
+"end": 18.06
+},
+{
+"text": "the",
+"start": 18.1,
+"end": 18.2
+},
+{
+"text": "ball.",
+"start": 18.24,
+"end": 18.52
+},
+{
+"text": "Watch",
+"start": 19.04,
+"end": 19.22
+},
+{
+"text": "closely.",
+"start": 19.3,
+"end": 19.76
+},
+{
+"text": "Two",
+"start": 20.18,
+"end": 20.3
+},
+{
+"text": "teammates,",
+"start": 20.4,
+"end": 20.88
+},
+{
+"text": "one",
+"start": 21.3,
+"end": 21.5
+},
+{
+"text": "narrow",
+"start": 21.76,
+"end": 22.02
+},
+{
+"text": "gap.",
+"start": 22.12,
+"end": 22.4
+},
+{
+"text": "Curry",
+"start": 22.8,
+"end": 23.04
+},
+{
+"text": "cuts",
+"start": 23.16,
+"end": 23.38
+},
+{
+"text": "between",
+"start": 23.42,
+"end": 23.78
+},
+{
+"text": "them.",
+"start": 23.8,
+"end": 23.94
+},
+{
+"text": "The",
+"start": 24.26,
+"end": 24.34
+},
+{
+"text": "screens",
+"start": 24.4,
+"end": 24.74
+},
+{
+"text": "close",
+"start": 24.86,
+"end": 25.14
+},
+{
+"text": "the",
+"start": 25.18,
+"end": 25.26
+},
+{
+"text": "gap",
+"start": 25.3,
+"end": 25.46
+},
+{
+"text": "behind",
+"start": 25.5,
+"end": 25.86
+},
+{
+"text": "him,",
+"start": 25.9,
+"end": 26.02
+},
+{
+"text": "forcing",
+"start": 26.28,
+"end": 26.62
+},
+{
+"text": "his",
+"start": 26.66,
+"end": 26.8
+},
+{
+"text": "defender",
+"start": 26.84,
+"end": 27.26
+},
+{
+"text": "to",
+"start": 27.3,
+"end": 27.38
+},
+{
+"text": "go",
+"start": 27.44,
+"end": 27.54
+},
+{
+"text": "around.",
+"start": 27.62,
+"end": 28.04
+},
+{
+"text": "That\u2019s",
+"start": 28.48,
+"end": 28.78
+},
+{
+"text": "the",
+"start": 28.84,
+"end": 28.92
+},
+{
+"text": "Elevator",
+"start": 28.96,
+"end": 29.4
+},
+{
+"text": "Screen.",
+"start": 29.48,
+"end": 29.84
+},
+{
+"text": "Now",
+"start": 30.24,
+"end": 30.38
+},
+{
+"text": "watch",
+"start": 30.44,
+"end": 30.66
+},
+{
+"text": "the",
+"start": 30.7,
+"end": 30.78
+},
+{
+"text": "Warriors",
+"start": 30.84,
+"end": 31.2
+},
+{
+"text": "bring",
+"start": 31.3,
+"end": 31.44
+},
+{
+"text": "it",
+"start": 31.48,
+"end": 31.54
+},
+{
+"text": "to",
+"start": 31.6,
+"end": 31.68
+},
+{
+"text": "life.",
+"start": 31.74,
+"end": 32.06
+},
+{
+"text": "The",
+"start": 32.42,
+"end": 32.52
+},
+{
+"text": "movement,",
+"start": 32.6,
+"end": 33.02
+},
+{
+"text": "the",
+"start": 33.26,
+"end": 33.36
+},
+{
+"text": "timing,",
+"start": 33.44,
+"end": 33.88
+},
+{
+"text": "the",
+"start": 34.1,
+"end": 34.18
+},
+{
+"text": "precision.",
+"start": 34.22,
+"end": 34.84
+},
+{
+"text": "The",
+"start": 35.12,
+"end": 35.2
+},
+{
+"text": "defender",
+"start": 35.24,
+"end": 35.66
+},
+{
+"text": "is",
+"start": 35.7,
+"end": 35.78
+},
+{
+"text": "still",
+"start": 35.86,
+"end": 36.04
+},
+{
+"text": "recovering,",
+"start": 36.08,
+"end": 36.62
+},
+{
+"text": "and",
+"start": 36.86,
+"end": 36.96
+},
+{
+"text": "Curry",
+"start": 37.08,
+"end": 37.36
+},
+{
+"text": "already",
+"start": 37.56,
+"end": 37.96
+},
+{
+"text": "has",
+"start": 38.04,
+"end": 38.32
+},
+{
+"text": "everything",
+"start": 38.4,
+"end": 38.8
+},
+{
+"text": "he",
+"start": 38.84,
+"end": 38.94
+},
+{
+"text": "needs.",
+"start": 39.0,
+"end": 39.34
+},
+{
+"text": "Two",
+"start": 39.76,
+"end": 39.92
+},
+{
+"text": "screens,",
+"start": 40.02,
+"end": 40.52
+},
+{
+"text": "a",
+"start": 40.8,
+"end": 40.88
+},
+{
+"text": "split",
+"start": 40.96,
+"end": 41.3
+},
+{
+"text": "second",
+"start": 41.44,
+"end": 41.76
+},
+{
+"text": "of",
+"start": 41.8,
+"end": 41.9
+},
+{
+"text": "space.",
+"start": 42.0,
+"end": 42.36
+},
+{
+"text": "That\u2019s",
+"start": 42.7,
+"end": 42.98
+},
+{
+"text": "all",
+"start": 43.06,
+"end": 43.18
+},
+{
+"text": "it",
+"start": 43.22,
+"end": 43.32
+},
+{
+"text": "takes",
+"start": 43.4,
+"end": 43.7
+},
+{
+"text": "when",
+"start": 43.74,
+"end": 43.84
+},
+{
+"text": "you\u2019re",
+"start": 43.88,
+"end": 44.0
+},
+{
+"text": "Stephen",
+"start": 44.1,
+"end": 44.42
+},
+{
+"text": "Curry.",
+"start": 44.5,
+"end": 44.86
+}
+]

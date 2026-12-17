@@ -1,0 +1,49 @@
+{
+ "lines": [
+  [
+   "STOP trying to outjump everyone.",
+   1.0,
+   "A"
+  ],
+  [
+   "Dennis Rodman was six-foot-seven... and he led the NBA in rebounding seven seasons in a row.",
+   0.5,
+   "B"
+  ],
+  [
+   "His edge? He reacted before everyone else.",
+   0.5,
+   "B"
+  ],
+  [
+   "First: READ. Watch the release, the angle, the flight. They hint where the ball might go.",
+   0.0,
+   "B"
+  ],
+  [
+   "Next: SEAL. Find your man, turn, and hold your spot. No pushing. No grabbing.",
+   0.0,
+   "B"
+  ],
+  [
+   "Then: ATTACK. As the ball comes off the rim, move into its path, jump with balance... and secure it with two hands.",
+   1.0,
+   "C"
+  ],
+  [
+   "Watch the difference. One player reacts late. The other wins the space first.",
+   0.5,
+   "D"
+  ],
+  [
+   "Height helps. But anticipation and positioning change the battle.",
+   0.0,
+   "E"
+  ],
+  [
+   "That's Basketball IQ.",
+   1.0,
+   "E"
+  ]
+ ]
+}

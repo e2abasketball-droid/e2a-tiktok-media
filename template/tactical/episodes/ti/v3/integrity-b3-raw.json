@@ -1,0 +1,48 @@
+{
+ "script": "template/tactical/episodes/ti/v3/script-b3.json",
+ "audio": "template/public/ti/v3/nathaniel-tiv3-b-take-raw.mp3",
+ "prompt": {
+  "sent_to_elevenlabs": "[a coach challenging the viewer, punchy and energetic] They keep scoring inside. How do you stop them? In a zone, all five defenders work together to protect space. With two players up top and three near the basket, a two-three gives you more help inside and makes it harder to drive. But what if they start scoring from outside? Try a three-two. Three defenders higher, two near the basket. You can pressure wing shooters earlier, but watch the corners. Protect the basket with a two-three. Pressure wing shooters with a three-two. Which one would you use?",
+  "spoken_text": "They keep scoring inside. How do you stop them? In a zone, all five defenders work together to protect space. With two players up top and three near the basket, a two-three gives you more help inside and makes it harder to drive. But what if they start scoring from outside? Try a three-two. Three defenders higher, two near the basket. You can pressure wing shooters earlier, but watch the corners. Protect the basket with a two-three. Pressure wing shooters with a three-two. Which one would you use?",
+  "forbidden_hits": [],
+  "verdict": "PASS"
+ },
+ "selfsim": {
+  "max": 0.56,
+  "at": [
+   2.5,
+   22.5
+  ],
+  "verdict": "PASS"
+ },
+ "words": {
+  "expected_n": 92,
+  "heard_n": 92,
+  "diffs": [],
+  "heard_text": "They keep scoring inside. How do you stop them? In a zone, all five defenders work together to protect space. With two players up top and three near the basket, a two-three gives you more help inside and makes it harder to drive. But what if they start scoring from outside? Try a three-two: three defenders higher, two near the basket. You can pressure wing shooters earlier, but watch the corners. Protect the basket with a two-three. Pressure wing shooters with a three-two. Which one would you use?",
+  "verdict": "PASS"
+ },
+ "repeats": {
+  "extra_repeated_4grams": [],
+  "verdict": "PASS"
+ },
+ "ending": {
+  "expected_last": "which one would you use",
+  "heard_last": "which one would you use",
+  "last_word_end_s": 30.3,
+  "audio_end_s": 30.56,
+  "verdict": "PASS"
+ },
+ "rate": {
+  "words_per_s": 3.04,
+  "verdict": "PASS"
+ },
+ "manifest": {
+  "audio_sha256": "595837f307fc30e164728c0307f7c1d42ac2cb391e19ed09a9926f38a5827cdb",
+  "prompt_sha256": "b549202c22577991f087c0a37c103e6ace307f8f878bf795c2ca7b56bff9f2f0",
+  "script_title": "E2A Triple Impact B V3 - The Coaching Challenge (continuous narration)",
+  "duration_s": 30.56
+ },
+ "perceptual_listening": "PENDING (human)",
+ "verdict": "PASS"
+}

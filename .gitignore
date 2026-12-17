@@ -5,3 +5,35 @@ produccion/tactical/*/out/
 produccion/tactical/*/out-render-*.log
 produccion/tactical/prueba-*/render-*.log
 produccion/tactical/prueba-*/qc-*/frames/
+template/public/rebound-iq-v2/private/
+template/public/rebound-iq-v2/*.wav
+
+# Box Elevator V2 rendered audio (regenerate with _audio-bxe2.sh)
+template/public/box-elevator-v2/*.wav
+template/public/box-elevator-v3/*.wav
+template/public/z23/*.wav
+template/public/z23v2/*.wav
+template/public/z23v2/trial/*.wav
+template/public/tsz/*.wav
+template/public/tsz2/*.wav
+
+# Triple Impact rendered audio (regenerate with ti/_voice-ti.py + _audio-ti.sh)
+template/public/ti/*.wav
+template/public/ti/*/*.wav
+template/public/e2al001/*.wav
+template/public/e2al004/*.wav
+template/public/e2al002/*.wav
+template/public/e2al008/*.wav
+template/public/e2al009/*.wav
+template/public/e2al006/*.wav
+template/public/e2al005/*.wav
+template/public/e2al011/*.wav
+template/public/e2al020/*.wav
+
+# E2A Originals EP02 Iverson Cut: owner music, voice take, third-party photos/cutouts and renders never in the public repo
+template/public/ivcut/
+template/public/hammer/
+template/public/triangle/
+template/public/veer/
+template/public/twirl/
+template/public/xout/

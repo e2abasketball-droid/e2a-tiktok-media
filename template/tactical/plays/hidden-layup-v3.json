@@ -1,0 +1,1014 @@
+{
+ "id": "hidden-layup-v3",
+ "title": "E2A The Hidden Layup V3 (BLOB box, screen the screener, layup)",
+ "duration": 6.6,
+ "concept": "blob-box-screen-the-screener",
+ "kitSet": "iq",
+ "source": "Original E2A 5v5 possession (owner briefs 2026-11-28 22:47Z and 23:55Z), concept from the owner's reference diagram.",
+ "squareUp": true,
+ "catchV2": 2,
+ "handBallClear": true,
+ "v33": "compile",
+ "realism": 3,
+ "v4": true,
+ "motionTune": {
+  "capLeg": 0.93
+ },
+ "inbound": {
+  "player": "O3",
+  "release": 4.6,
+  "limit": 5.0,
+  "margin": 0.5
+ },
+ "canonical": "tactical/hidden-layup/e2a_hidden_layup_v3.json",
+ "players": [
+  {
+   "id": "O1",
+   "team": "O",
+   "role": "Right elbow: first-screen beneficiary; jab, exits over O4 to the right perimeter (the apparent first option)"
+  },
+  {
+   "id": "O2",
+   "team": "O",
+   "role": "Left elbow: clears to the top / right of the key (spacing, keeps X2 away)"
+  },
+  {
+   "id": "O3",
+   "team": "O",
+   "role": "Inbounder out of bounds right of the basket; reads both screens, passes to O4"
+  },
+  {
+   "id": "O4",
+   "team": "O",
+   "role": "Right block: FIRST screener (for O1), then uses O5's screen and scores (the hidden layup)"
+  },
+  {
+   "id": "O5",
+   "team": "O",
+   "role": "Left block: SECOND screener (screens O4's defender X4)"
+  },
+  {
+   "id": "X1",
+   "team": "X",
+   "guards": "O1",
+   "role": "Follows O1, runs into the first screen, trails to the wing"
+  },
+  {
+   "id": "X2",
+   "team": "X",
+   "guards": "O2",
+   "role": "Follows O2's clear, help side"
+  },
+  {
+   "id": "X3",
+   "team": "X",
+   "guards": "O3",
+   "role": "On the court facing the thrower, shades the right outlet"
+  },
+  {
+   "id": "X4",
+   "team": "X",
+   "guards": "O4",
+   "role": "Stays home on O4 (no help on O1); runs into O5's screen, has to go over the top, the long way"
+  },
+  {
+   "id": "X5",
+   "team": "X",
+   "guards": "O5",
+   "role": "Stays with O5 on his basket side (closes the low route), no switch"
+  }
+ ],
+ "tracks": {
+  "O1": [
+   [
+    0.0,
+    -2.3,
+    5.72,
+    "fly"
+   ],
+   [
+    0.6,
+    -2.25,
+    5.65
+   ],
+   [
+    0.83,
+    -2.25,
+    5.65
+   ],
+   [
+    1.75,
+    -1.7,
+    6.3
+   ],
+   [
+    2.02,
+    -1.7,
+    6.3
+   ],
+   [
+    2.22,
+    -1.98,
+    6.37
+   ],
+   [
+    2.47,
+    -2.8,
+    6.3
+   ],
+   [
+    2.72,
+    -3.68,
+    5.66
+   ],
+   [
+    2.99,
+    -4.75,
+    4.95
+   ],
+   [
+    3.32,
+    -5.85,
+    3.75
+   ],
+   [
+    3.87,
+    -6.9,
+    2.4
+   ],
+   [
+    6.6,
+    -6.9,
+    2.4
+   ]
+  ],
+  "O2": [
+   [
+    0.0,
+    2.3,
+    5.7,
+    "fly"
+   ],
+   [
+    0.6,
+    2.25,
+    5.65
+   ],
+   [
+    1.87,
+    2.25,
+    5.65
+   ],
+   [
+    2.79,
+    0.6,
+    7.1
+   ],
+   [
+    3.76,
+    -2.6,
+    9.0
+   ],
+   [
+    6.6,
+    -2.6,
+    9.0
+   ]
+  ],
+  "O3": [
+   [
+    0.0,
+    -3.05,
+    -1.15,
+    "fly"
+   ],
+   [
+    0.6,
+    -3.0,
+    -1.1
+   ],
+   [
+    4.73,
+    -3.0,
+    -1.1
+   ],
+   [
+    5.4,
+    -2.9,
+    0.4
+   ],
+   [
+    6.6,
+    -2.85,
+    0.55
+   ]
+  ],
+  "O4": [
+   [
+    0.0,
+    -2.0,
+    2.5,
+    "fly"
+   ],
+   [
+    0.6,
+    -2.15,
+    2.8
+   ],
+   [
+    1.1,
+    -3.0,
+    3.22
+   ],
+   [
+    1.85,
+    -3.2,
+    5.12
+   ],
+   [
+    2.85,
+    -3.2,
+    5.12
+   ],
+   [
+    3.22,
+    -3.36,
+    5.33
+   ],
+   [
+    3.45,
+    -3.36,
+    5.33
+   ],
+   [
+    3.68,
+    -3.1,
+    5.4
+   ],
+   [
+    3.9,
+    -2.3,
+    5.43
+   ],
+   [
+    4.1,
+    -1.3,
+    5.25
+   ],
+   [
+    4.31,
+    -0.3,
+    4.85
+   ],
+   [
+    4.54,
+    0.48,
+    4.05
+   ],
+   [
+    4.77,
+    1.0,
+    3.25
+   ],
+   [
+    5.05,
+    1.35,
+    2.7
+   ],
+   [
+    5.55,
+    0.85,
+    2.05
+   ],
+   [
+    5.82,
+    0.62,
+    1.72
+   ],
+   [
+    6.3,
+    0.45,
+    1.3
+   ],
+   [
+    6.6,
+    0.45,
+    1.3
+   ]
+  ],
+  "O5": [
+   [
+    0.0,
+    2.18,
+    2.75,
+    "fly"
+   ],
+   [
+    0.6,
+    2.15,
+    2.8
+   ],
+   [
+    1.7,
+    2.15,
+    2.8
+   ],
+   [
+    2.2,
+    1.4,
+    3.75
+   ],
+   [
+    2.65,
+    0.1,
+    4.35
+   ],
+   [
+    2.95,
+    -0.95,
+    4.55
+   ],
+   [
+    3.22,
+    -1.22,
+    4.55
+   ],
+   [
+    4.35,
+    -1.22,
+    4.55
+   ],
+   [
+    4.9,
+    -2.35,
+    5.1
+   ],
+   [
+    6.6,
+    -2.4,
+    5.12
+   ]
+  ],
+  "X1": [
+   [
+    0.0,
+    -2.85,
+    5.05,
+    "fly"
+   ],
+   [
+    0.6,
+    -2.8,
+    5.1
+   ],
+   [
+    0.96,
+    -2.8,
+    5.1
+   ],
+   [
+    1.62,
+    -2.15,
+    5.75
+   ],
+   [
+    2.22,
+    -2.15,
+    5.75
+   ],
+   [
+    2.62,
+    -2.7,
+    5.45
+   ],
+   [
+    2.92,
+    -3.15,
+    5.85
+   ],
+   [
+    3.2,
+    -3.85,
+    5.7
+   ],
+   [
+    3.5,
+    -4.75,
+    4.9
+   ],
+   [
+    3.82,
+    -5.55,
+    3.75
+   ],
+   [
+    4.14,
+    -6.1,
+    2.98
+   ],
+   [
+    4.34,
+    -6.25,
+    2.75
+   ],
+   [
+    6.6,
+    -6.25,
+    2.75
+   ]
+  ],
+  "X2": [
+   [
+    0.0,
+    2.75,
+    5.05,
+    "fly"
+   ],
+   [
+    0.6,
+    2.7,
+    5.1
+   ],
+   [
+    2.07,
+    2.7,
+    5.1
+   ],
+   [
+    2.95,
+    0.8,
+    6.55
+   ],
+   [
+    3.94,
+    -2.25,
+    8.35
+   ],
+   [
+    5.2,
+    -2.25,
+    8.35
+   ],
+   [
+    5.75,
+    -1.8,
+    7.8
+   ],
+   [
+    6.6,
+    -1.8,
+    7.8
+   ]
+  ],
+  "X3": [
+   [
+    0.0,
+    -4.32,
+    1.15,
+    "fly"
+   ],
+   [
+    0.6,
+    -4.3,
+    1.1
+   ],
+   [
+    1.16,
+    -4.3,
+    1.1
+   ],
+   [
+    2.39,
+    -3.6,
+    0.55
+   ],
+   [
+    4.78,
+    -3.6,
+    0.55
+   ],
+   [
+    5.43,
+    -2.5,
+    1.6
+   ],
+   [
+    6.6,
+    -2.45,
+    1.65
+   ]
+  ],
+  "X4": [
+   [
+    0.0,
+    -2.78,
+    3.35,
+    "fly"
+   ],
+   [
+    0.6,
+    -2.75,
+    3.4
+   ],
+   [
+    0.75,
+    -2.75,
+    3.4
+   ],
+   [
+    1.2,
+    -2.5,
+    3.8
+   ],
+   [
+    1.85,
+    -2.35,
+    4.4
+   ],
+   [
+    2.9,
+    -2.35,
+    4.4
+   ],
+   [
+    3.05,
+    -2.45,
+    4.52
+   ],
+   [
+    3.65,
+    -2.45,
+    4.52
+   ],
+   [
+    3.83,
+    -2.22,
+    4.56
+   ],
+   [
+    4.0,
+    -1.88,
+    4.62
+   ],
+   [
+    4.15,
+    -1.81,
+    4.73
+   ],
+   [
+    4.35,
+    -1.66,
+    5.05
+   ],
+   [
+    4.57,
+    -1.1,
+    5.28
+   ],
+   [
+    4.77,
+    -0.4,
+    5.08
+   ],
+   [
+    5.0,
+    -0.05,
+    4.7
+   ],
+   [
+    5.26,
+    0.35,
+    4.18
+   ],
+   [
+    5.53,
+    0.68,
+    3.62
+   ],
+   [
+    6.6,
+    0.72,
+    3.55
+   ]
+  ],
+  "X5": [
+   [
+    0.0,
+    1.28,
+    3.2,
+    "fly"
+   ],
+   [
+    0.6,
+    1.25,
+    3.25
+   ],
+   [
+    1.85,
+    1.25,
+    3.25
+   ],
+   [
+    2.3,
+    0.55,
+    3.35
+   ],
+   [
+    2.85,
+    -0.45,
+    3.8
+   ],
+   [
+    3.22,
+    -1.0,
+    3.82
+   ],
+   [
+    4.57,
+    -1.0,
+    3.82
+   ],
+   [
+    5.05,
+    -1.85,
+    4.5
+   ],
+   [
+    6.6,
+    -1.9,
+    4.55
+   ]
+  ]
+ },
+ "ball": [
+  {
+   "type": "hold",
+   "player": "O3",
+   "from": 0,
+   "to": 4.6,
+   "pocket": true
+  },
+  {
+   "type": "pass",
+   "from": "O3",
+   "to": "O4",
+   "t0": 4.6,
+   "t1": 5.05,
+   "style": "chest",
+   "lead": true,
+   "eyes": 0.25
+  },
+  {
+   "type": "hold",
+   "player": "O4",
+   "from": 5.05,
+   "to": 5.55,
+   "pocket": true
+  },
+  {
+   "type": "layup",
+   "player": "O4",
+   "t0": 5.55,
+   "t1": 6.01,
+   "make": true,
+   "hand": -1,
+   "H": 0.45,
+   "glass": [
+    0.27,
+    3.42
+   ]
+  }
+ ],
+ "marks": {
+  "k0": 0.6,
+  "o4_go": 0.0,
+  "o1_jab": 0.83,
+  "k1": 1.85,
+  "screen1_set": 1.85,
+  "o1_plant": 2.02,
+  "x1_contact": 2.62,
+  "o1_brush": 2.72,
+  "o2_go": 1.87,
+  "o5_go": 1.7,
+  "screen1_release": 2.85,
+  "k2": 2.85,
+  "screen2_set": 3.22,
+  "k3": 3.22,
+  "o4_sell": 3.22,
+  "o4_plant": 3.45,
+  "x4_react": 3.65,
+  "brush2": 4.1,
+  "x4_contact": 4.0,
+  "k4": 4.1,
+  "x4_over": 4.25,
+  "screen2_release": 4.35,
+  "rel": 4.6,
+  "k5": 4.6,
+  "catch": 5.05,
+  "k6": 5.05,
+  "lay": 5.55,
+  "k7": 5.55,
+  "make": 6.01,
+  "start": 0.0,
+  "end": 6.6
+ },
+ "actions": {
+  "O1": [
+   {
+    "type": "face",
+    "from": 0.0,
+    "to": 6.6,
+    "face": "ball"
+   }
+  ],
+  "O2": [
+   {
+    "type": "face",
+    "from": 0.0,
+    "to": 6.6,
+    "face": "ball"
+   }
+  ],
+  "O3": [
+   {
+    "type": "face",
+    "from": 0.0,
+    "to": 1.2,
+    "face": "O4"
+   },
+   {
+    "type": "face",
+    "from": 1.25,
+    "to": 2.9,
+    "face": "O1"
+   },
+   {
+    "type": "face",
+    "from": 2.95,
+    "to": 4.9,
+    "face": "O4"
+   },
+   {
+    "type": "face",
+    "from": 4.95,
+    "to": 6.6,
+    "face": "ball"
+   }
+  ],
+  "O4": [
+   {
+    "type": "face",
+    "from": 0.0,
+    "to": 0.75,
+    "face": "ball"
+   },
+   {
+    "type": "screen",
+    "from": 1.87,
+    "to": 2.85,
+    "face": "X1"
+   },
+   {
+    "type": "face",
+    "from": 2.9,
+    "to": 3.17,
+    "face": "O5"
+   },
+   {
+    "type": "face",
+    "from": 3.22,
+    "to": 3.45,
+    "face": "O3"
+   },
+   {
+    "type": "catchReady",
+    "from": 4.5,
+    "to": 5.1,
+    "face": "O3"
+   }
+  ],
+  "O5": [
+   {
+    "type": "face",
+    "from": 0.0,
+    "to": 1.85,
+    "face": "ball"
+   },
+   {
+    "type": "screen",
+    "from": 3.24,
+    "to": 4.35,
+    "face": "X4"
+   },
+   {
+    "type": "face",
+    "from": 4.4,
+    "to": 6.6,
+    "face": "ball"
+   }
+  ],
+  "X1": [
+   {
+    "type": "stance",
+    "from": 0.0,
+    "to": 6.6,
+    "face": "O1"
+   }
+  ],
+  "X2": [
+   {
+    "type": "stance",
+    "from": 0.0,
+    "to": 5.05,
+    "face": "O2"
+   },
+   {
+    "type": "stance",
+    "from": 5.1,
+    "to": 6.6,
+    "face": "ball"
+   }
+  ],
+  "X3": [
+   {
+    "type": "stance",
+    "from": 0.0,
+    "to": 6.6,
+    "face": "ball"
+   }
+  ],
+  "X4": [
+   {
+    "type": "stance",
+    "from": 0.0,
+    "to": 5.35,
+    "face": "O4"
+   },
+   {
+    "type": "contest",
+    "from": 5.4,
+    "to": 6.01,
+    "face": "O4"
+   }
+  ],
+  "X5": [
+   {
+    "type": "stance",
+    "from": 0.0,
+    "to": 3.8,
+    "face": "O5"
+   },
+   {
+    "type": "stance",
+    "from": 3.85,
+    "to": 4.15,
+    "face": "O4"
+   },
+   {
+    "type": "stance",
+    "from": 4.2,
+    "to": 6.6,
+    "face": "O5"
+   }
+  ]
+ },
+ "claims": [],
+ "screens": [],
+ "coords": {
+  "system": "repo (engine)",
+  "owner_to_engine": "x = -owner x, y = owner y, t = owner t + 0.6",
+  "basket": [
+   0,
+   1.575
+  ]
+ },
+ "v33extra": {
+  "O1": [
+   {
+    "k": "look",
+    "t": 0.95,
+    "at": "O3",
+    "b": 0.25
+   },
+   {
+    "k": "burst",
+    "t": 2.04,
+    "side": 1,
+    "wide": 0.3
+   },
+   {
+    "k": "look",
+    "t": 2.5,
+    "at": "O3",
+    "b": 0.2
+   }
+  ],
+  "O3": [
+   {
+    "k": "look",
+    "t": 1.3,
+    "at": "O1",
+    "b": 0.2
+   },
+   {
+    "k": "look",
+    "t": 3.0,
+    "at": "O4",
+    "b": 0.18
+   }
+  ],
+  "O4": [
+   {
+    "k": "look",
+    "t": 1.05,
+    "at": "X1",
+    "b": 0.2
+   },
+   {
+    "k": "look",
+    "t": 2.45,
+    "at": "O5",
+    "b": 0.2
+   },
+   {
+    "k": "burst",
+    "t": 3.47,
+    "side": 0,
+    "wide": 0.3
+   },
+   {
+    "k": "look",
+    "t": 3.22,
+    "at": "O3",
+    "b": 0.15
+   },
+   {
+    "k": "look",
+    "t": 5.17,
+    "at": "rim",
+    "b": 0.15
+   }
+  ],
+  "O5": [
+   {
+    "k": "look",
+    "t": 2.0,
+    "at": "X4",
+    "b": 0.2
+   },
+   {
+    "k": "look",
+    "t": 3.9,
+    "at": "ball",
+    "b": 0.2
+   }
+  ],
+  "X1": [
+   {
+    "k": "look",
+    "t": 1.8,
+    "at": "O1",
+    "b": 0.12
+   }
+  ],
+  "X4": [
+   {
+    "k": "look",
+    "t": 2.2,
+    "at": "O1",
+    "b": 0.1
+   },
+   {
+    "k": "burst",
+    "t": 4.25,
+    "side": 1,
+    "wide": 0.25
+   }
+  ],
+  "X5": [
+   {
+    "k": "look",
+    "t": 2.8,
+    "at": "ball",
+    "b": 0.2
+   },
+   {
+    "k": "look",
+    "t": 3.85,
+    "at": "O4",
+    "b": 0.15
+   }
+  ]
+ },
+ "v33still": {
+  "O3": [
+   [
+    0.0,
+    4.35
+   ]
+  ]
+ },
+ "notes": [
+  "Generated by tactical/specs/_gen-hidden-layup.py from the canonical possession."
+ ]
+}

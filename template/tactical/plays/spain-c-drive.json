@@ -1,0 +1,386 @@
+{
+ "id": "spain-c-drive",
+ "title": "Spain PnR (FBCV) - read 1: nobody contains the ball, the handler scores",
+ "duration": 5,
+ "notes": [
+  "X1 trails over the screen, X5 is held by the blind screen: O1 turns the corner and finishes."
+ ],
+ "players": [
+  {
+   "id": "O1",
+   "team": "O",
+   "role": "Ball handler"
+  },
+  {
+   "id": "O2",
+   "team": "O",
+   "role": "Back-screener (shooter)"
+  },
+  {
+   "id": "O3",
+   "team": "O",
+   "role": "Spacer, right corner"
+  },
+  {
+   "id": "O4",
+   "team": "O",
+   "role": "Spacer, left corner"
+  },
+  {
+   "id": "O5",
+   "team": "O",
+   "role": "Ball screener / roller"
+  },
+  {
+   "id": "X1",
+   "team": "X",
+   "role": "On the ball",
+   "guards": "O1"
+  },
+  {
+   "id": "X2",
+   "team": "X",
+   "role": "On the back-screener",
+   "guards": "O2"
+  },
+  {
+   "id": "X3",
+   "team": "X",
+   "role": "Right corner",
+   "guards": "O3"
+  },
+  {
+   "id": "X4",
+   "team": "X",
+   "role": "Left corner",
+   "guards": "O4"
+  },
+  {
+   "id": "X5",
+   "team": "X",
+   "role": "On the roller (drop)",
+   "guards": "O5"
+  }
+ ],
+ "ball": [
+  {
+   "type": "hold",
+   "player": "O1",
+   "from": 0,
+   "to": 3.3,
+   "dribble": true
+  },
+  {
+   "type": "layup",
+   "player": "O1",
+   "t0": 3.3,
+   "t1": 3.7,
+   "make": true
+  }
+ ],
+ "screens": [],
+ "marks": {
+  "start": 0,
+  "ballscreen": 0.85,
+  "backscreen": 1.7,
+  "turn": 1.6,
+  "release": 3.3,
+  "make": 3.7,
+  "end": 5
+ },
+ "actions": {
+  "X3": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 5,
+    "face": "O1"
+   }
+  ],
+  "X4": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 5,
+    "face": "O1"
+   }
+  ],
+  "X5": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 5,
+    "face": "O1"
+   }
+  ],
+  "X1": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 1.2,
+    "face": "O1"
+   }
+  ],
+  "O5": [
+   {
+    "type": "screen",
+    "from": 0.85,
+    "to": 1.4,
+    "face": "X1"
+   }
+  ],
+  "O2": [
+   {
+    "type": "screen",
+    "from": 1.7,
+    "to": 5,
+    "face": "X5"
+   }
+  ],
+  "X2": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 5,
+    "face": "O2"
+   }
+  ]
+ },
+ "claims": [
+  {
+   "type": "near_rim",
+   "player": "O1",
+   "at": "release",
+   "max": 1.9,
+   "says": "the handler gets to the rim"
+  },
+  {
+   "type": "open",
+   "player": "O1",
+   "at": "release",
+   "min": 1,
+   "says": "nobody contains the ball"
+  }
+ ],
+ "kitSet": "fbcv",
+ "courtLook": {
+  "paint": "rgba(0,56,130,0.88)"
+ },
+ "tracks": {
+  "O1": [
+   [
+    0,
+    0,
+    9
+   ],
+   [
+    0.75,
+    0,
+    9
+   ],
+   [
+    1.443,
+    -1.6,
+    9
+   ],
+   [
+    1.813,
+    -2.6,
+    7.6
+   ],
+   [
+    2.327,
+    -2.2,
+    5
+   ],
+   [
+    3.311,
+    -0.6,
+    2.55
+   ],
+   [
+    5,
+    -0.6,
+    2.55
+   ]
+  ],
+  "O2": [
+   [
+    0,
+    1.6,
+    2.6
+   ],
+   [
+    0.2,
+    1.6,
+    2.6
+   ],
+   [
+    1.579,
+    -1,
+    5.2
+   ],
+   [
+    5,
+    -1,
+    5.2
+   ]
+  ],
+  "O3": [
+   [
+    0,
+    6.6,
+    1.3
+   ],
+   [
+    5,
+    6.6,
+    1.3
+   ]
+  ],
+  "O4": [
+   [
+    0,
+    -6.6,
+    1.3
+   ],
+   [
+    5,
+    -6.6,
+    1.3
+   ]
+  ],
+  "O5": [
+   [
+    0,
+    -2,
+    6.4
+   ],
+   [
+    0.951,
+    -0.75,
+    8.1
+   ],
+   [
+    1.4,
+    -0.75,
+    8.1
+   ],
+   [
+    2.007,
+    0.4,
+    6.8
+   ],
+   [
+    2.639,
+    1.6,
+    5.4
+   ],
+   [
+    5,
+    1.6,
+    5.4
+   ]
+  ],
+  "X1": [
+   [
+    0,
+    0,
+    8.1
+   ],
+   [
+    1.55,
+    0,
+    8.1
+   ],
+   [
+    2.127,
+    -0.9,
+    8.9
+   ],
+   [
+    2.495,
+    -2.2,
+    8.3
+   ],
+   [
+    3.267,
+    -2.6,
+    6.4
+   ],
+   [
+    5,
+    -2.6,
+    6.4
+   ]
+  ],
+  "X2": [
+   [
+    0,
+    2,
+    3.6
+   ],
+   [
+    0.2,
+    2,
+    3.6
+   ],
+   [
+    1.585,
+    -0.4,
+    5.9
+   ],
+   [
+    5,
+    -0.4,
+    5.9
+   ]
+  ],
+  "X3": [
+   [
+    0,
+    5.6,
+    2.1
+   ],
+   [
+    5,
+    5.6,
+    2.1
+   ]
+  ],
+  "X4": [
+   [
+    0,
+    -5.6,
+    2.1
+   ],
+   [
+    5,
+    -5.6,
+    2.1
+   ]
+  ],
+  "X5": [
+   [
+    0,
+    -1.4,
+    5.6
+   ],
+   [
+    0.5,
+    -1.4,
+    5.6
+   ],
+   [
+    1.059,
+    -1.6,
+    6
+   ],
+   [
+    5,
+    -1.6,
+    6
+   ]
+  ]
+ }
+}

@@ -1,0 +1,452 @@
+[
+{
+"text": "The",
+"start": 0.1,
+"end": 0.18
+},
+{
+"text": "two-one-two",
+"start": 0.24,
+"end": 0.82
+},
+{
+"text": "zone",
+"start": 0.92,
+"end": 1.14
+},
+{
+"text": "has",
+"start": 1.18,
+"end": 1.3
+},
+{
+"text": "a",
+"start": 1.34,
+"end": 1.44
+},
+{
+"text": "blind",
+"start": 1.48,
+"end": 1.76
+},
+{
+"text": "spot.",
+"start": 1.84,
+"end": 2.16
+},
+{
+"text": "Attack",
+"start": 2.4,
+"end": 2.76
+},
+{
+"text": "it!",
+"start": 2.82,
+"end": 3.0
+},
+{
+"text": "When",
+"start": 3.48,
+"end": 3.56
+},
+{
+"text": "the",
+"start": 3.6,
+"end": 3.68
+},
+{
+"text": "ball",
+"start": 3.72,
+"end": 3.88
+},
+{
+"text": "moves",
+"start": 3.94,
+"end": 4.14
+},
+{
+"text": "to",
+"start": 4.18,
+"end": 4.26
+},
+{
+"text": "the",
+"start": 4.3,
+"end": 4.38
+},
+{
+"text": "wing,",
+"start": 4.44,
+"end": 4.66
+},
+{
+"text": "the",
+"start": 4.82,
+"end": 4.88
+},
+{
+"text": "defense",
+"start": 4.92,
+"end": 5.3
+},
+{
+"text": "shifts",
+"start": 5.34,
+"end": 5.68
+},
+{
+"text": "and",
+"start": 5.74,
+"end": 5.82
+},
+{
+"text": "the",
+"start": 5.84,
+"end": 6.0
+},
+{
+"text": "opposite",
+"start": 6.08,
+"end": 6.44
+},
+{
+"text": "low",
+"start": 6.5,
+"end": 6.62
+},
+{
+"text": "defender",
+"start": 6.66,
+"end": 7.06
+},
+{
+"text": "has",
+"start": 7.12,
+"end": 7.26
+},
+{
+"text": "to",
+"start": 7.3,
+"end": 7.38
+},
+{
+"text": "protect",
+"start": 7.4,
+"end": 7.74
+},
+{
+"text": "the",
+"start": 7.8,
+"end": 7.88
+},
+{
+"text": "inside.",
+"start": 7.92,
+"end": 8.46
+},
+{
+"text": "Send",
+"start": 8.88,
+"end": 9.06
+},
+{
+"text": "your",
+"start": 9.08,
+"end": 9.18
+},
+{
+"text": "shooter",
+"start": 9.24,
+"end": 9.52
+},
+{
+"text": "to",
+"start": 9.56,
+"end": 9.62
+},
+{
+"text": "the",
+"start": 9.66,
+"end": 9.76
+},
+{
+"text": "far",
+"start": 9.84,
+"end": 10.0
+},
+{
+"text": "corner",
+"start": 10.1,
+"end": 10.38
+},
+{
+"text": "and",
+"start": 10.58,
+"end": 10.66
+},
+{
+"text": "use",
+"start": 10.72,
+"end": 10.82
+},
+{
+"text": "your",
+"start": 10.86,
+"end": 10.94
+},
+{
+"text": "big",
+"start": 11.06,
+"end": 11.22
+},
+{
+"text": "man",
+"start": 11.28,
+"end": 11.44
+},
+{
+"text": "to",
+"start": 11.5,
+"end": 11.62
+},
+{
+"text": "screen",
+"start": 11.68,
+"end": 11.96
+},
+{
+"text": "that",
+"start": 12.0,
+"end": 12.1
+},
+{
+"text": "defender's",
+"start": 12.14,
+"end": 12.58
+},
+{
+"text": "recovery.",
+"start": 12.62,
+"end": 13.08
+},
+{
+"text": "Now",
+"start": 13.4,
+"end": 13.52
+},
+{
+"text": "skip",
+"start": 13.6,
+"end": 13.8
+},
+{
+"text": "the",
+"start": 13.84,
+"end": 13.9
+},
+{
+"text": "ball",
+"start": 13.94,
+"end": 14.08
+},
+{
+"text": "across.",
+"start": 14.12,
+"end": 14.54
+},
+{
+"text": "If",
+"start": 14.86,
+"end": 14.92
+},
+{
+"text": "the",
+"start": 14.96,
+"end": 15.04
+},
+{
+"text": "screen",
+"start": 15.08,
+"end": 15.34
+},
+{
+"text": "buys",
+"start": 15.4,
+"end": 15.58
+},
+{
+"text": "enough",
+"start": 15.62,
+"end": 15.82
+},
+{
+"text": "time,",
+"start": 15.88,
+"end": 16.16
+},
+{
+"text": "take",
+"start": 16.42,
+"end": 16.58
+},
+{
+"text": "the",
+"start": 16.62,
+"end": 16.7
+},
+{
+"text": "corner",
+"start": 16.76,
+"end": 17.02
+},
+{
+"text": "three.",
+"start": 17.06,
+"end": 17.36
+},
+{
+"text": "But",
+"start": 17.74,
+"end": 17.86
+},
+{
+"text": "watch",
+"start": 17.92,
+"end": 18.1
+},
+{
+"text": "what",
+"start": 18.14,
+"end": 18.26
+},
+{
+"text": "happens",
+"start": 18.32,
+"end": 18.62
+},
+{
+"text": "if",
+"start": 18.66,
+"end": 18.74
+},
+{
+"text": "he",
+"start": 18.78,
+"end": 18.84
+},
+{
+"text": "recovers.",
+"start": 18.9,
+"end": 19.42
+},
+{
+"text": "The",
+"start": 19.72,
+"end": 19.8
+},
+{
+"text": "screener",
+"start": 19.86,
+"end": 20.24
+},
+{
+"text": "can",
+"start": 20.3,
+"end": 20.44
+},
+{
+"text": "open",
+"start": 20.5,
+"end": 20.7
+},
+{
+"text": "inside.",
+"start": 20.76,
+"end": 21.28
+},
+{
+"text": "Find",
+"start": 21.68,
+"end": 21.88
+},
+{
+"text": "him",
+"start": 21.92,
+"end": 22.04
+},
+{
+"text": "before",
+"start": 22.08,
+"end": 22.42
+},
+{
+"text": "the",
+"start": 22.46,
+"end": 22.54
+},
+{
+"text": "help",
+"start": 22.58,
+"end": 22.78
+},
+{
+"text": "closes",
+"start": 22.84,
+"end": 23.18
+},
+{
+"text": "the",
+"start": 23.22,
+"end": 23.3
+},
+{
+"text": "gap.",
+"start": 23.36,
+"end": 23.62
+},
+{
+"text": "Shift",
+"start": 24.02,
+"end": 24.22
+},
+{
+"text": "the",
+"start": 24.26,
+"end": 24.34
+},
+{
+"text": "zone,",
+"start": 24.42,
+"end": 24.66
+},
+{
+"text": "screen",
+"start": 24.96,
+"end": 25.24
+},
+{
+"text": "the",
+"start": 25.28,
+"end": 25.34
+},
+{
+"text": "recovery,",
+"start": 25.36,
+"end": 25.86
+},
+{
+"text": "attack",
+"start": 26.1,
+"end": 26.46
+},
+{
+"text": "the",
+"start": 26.48,
+"end": 26.6
+},
+{
+"text": "space.",
+"start": 26.64,
+"end": 27.08
+}
+]

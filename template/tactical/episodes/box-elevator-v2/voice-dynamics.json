@@ -1,0 +1,93 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -19.29,
+ "voice_in": {
+  "I": -23.3,
+  "LRA": 3.9,
+  "TP": -5.5
+ },
+ "voice_out": {
+  "I": -16.2,
+  "LRA": 3.4,
+  "TP": -2.0
+ },
+ "lines": [
+  {
+   "text": "Two screens. One defender. No easy way through.",
+   "phase": "A",
+   "target_off": 1.0,
+   "level_in_db": -17.79,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.49
+  },
+  {
+   "text": "But what if they switch?",
+   "phase": "A",
+   "target_off": 0.5,
+   "level_in_db": -23.04,
+   "gain_db": 2.75,
+   "level_out_rel_db": -0.93
+  },
+  {
+   "text": "Start in a box. Three uses a stagger screen from four and five, clearing out to the opposite wing.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.67,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.7
+  },
+  {
+   "text": "Now watch the screeners. They open a gap for two.",
+   "phase": "B",
+   "target_off": 0.5,
+   "level_in_db": -19.92,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.7
+  },
+  {
+   "text": "Two cuts through, and the screeners close the gap behind him, forcing the defender to go around.",
+   "phase": "A",
+   "target_off": 1.0,
+   "level_in_db": -18.01,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.39
+  },
+  {
+   "text": "If the defender trails, find the shooter before the defence recovers.",
+   "phase": "A",
+   "target_off": 1.0,
+   "level_in_db": -18.28,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.02
+  },
+  {
+   "text": "But if a defender switches out to the shooter, four slips inside and attacks the space.",
+   "phase": "A",
+   "target_off": 1.0,
+   "level_in_db": -18.94,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.4
+  },
+  {
+   "text": "Same setup. Two threats. Make the defence choose.",
+   "phase": "B",
+   "target_off": 0.5,
+   "level_in_db": -20.32,
+   "gain_db": 0.03,
+   "level_out_rel_db": -1.05
+  },
+  {
+   "text": "Follow for more European basketball.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.52,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.97
+  }
+ ],
+ "mix": {
+  "I": -14.5,
+  "LRA": 3.4,
+  "TP": -1.5
+ }
+}

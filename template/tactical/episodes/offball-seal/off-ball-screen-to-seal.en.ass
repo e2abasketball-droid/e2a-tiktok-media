@@ -1,0 +1,74 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: E2A,Inter,34,&H00FFFFFF,&H00FFFFFF,&H603D1C0B,&H603D1C0B,0,0,0,0,100,100,0.5,0,3,10,0,2,80,80,40,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,00:00:00.54,00:00:02.33,E2A,,0,0,0,,One off-ball screen.
+Dialogue: 0,00:00:02.38,00:00:04.10,E2A,,0,0,0,,Two defensive reactions.
+Dialogue: 0,00:00:04.14,00:00:07.22,E2A,,0,0,0,,And two ways to create an advantage at the rim.
+Dialogue: 0,00:00:08.56,00:00:11.27,E2A,,0,0,0,,This is the off-ball screen to seal.
+Dialogue: 0,00:00:11.76,00:00:14.08,E2A,,0,0,0,,The action begins with five players spaced
+Dialogue: 0,00:00:14.12,00:00:15.44,E2A,,0,0,0,,around the perimeter.
+Dialogue: 0,00:00:15.48,00:00:17.32,E2A,,0,0,0,,Every movement has a purpose:
+Dialogue: 0,00:00:17.36,00:00:19.54,E2A,,0,0,0,,clearing space, moving the defence,
+Dialogue: 0,00:00:19.58,00:00:21.87,E2A,,0,0,0,,and preparing the off-ball screen.
+Dialogue: 0,00:00:22.38,00:00:24.42,E2A,,0,0,0,,Player two cuts towards the basket,
+Dialogue: 0,00:00:24.46,00:00:26.58,E2A,,0,0,0,,taking his defender with him and opening the
+Dialogue: 0,00:00:26.62,00:00:28.05,E2A,,0,0,0,,side for player one.
+Dialogue: 0,00:00:29.38,00:00:31.34,E2A,,0,0,0,,One advances into that space,
+Dialogue: 0,00:00:31.38,00:00:32.90,E2A,,0,0,0,,passes to four in the corner,
+Dialogue: 0,00:00:32.94,00:00:35.13,E2A,,0,0,0,,and continues towards the baseline.
+Dialogue: 0,00:00:36.36,00:00:39.36,E2A,,0,0,0,,Meanwhile, three fills the top and five lifts
+Dialogue: 0,00:00:39.40,00:00:42.03,E2A,,0,0,0,,on the opposite side to maintain spacing.
+Dialogue: 0,00:00:43.24,00:00:45.56,E2A,,0,0,0,,Four returns the ball to one and immediately
+Dialogue: 0,00:00:45.60,00:00:48.59,E2A,,0,0,0,,moves away to set an off-ball screen for three.
+Dialogue: 0,00:00:50.12,00:00:52.24,E2A,,0,0,0,,As two clears towards the opposite corner,
+Dialogue: 0,00:00:52.28,00:00:53.91,E2A,,0,0,0,,the paint opens up.
+Dialogue: 0,00:00:54.60,00:00:56.64,E2A,,0,0,0,,Three must use the screen tightly,
+Dialogue: 0,00:00:56.68,00:00:58.99,E2A,,0,0,0,,forcing the defence to make a decision.
+Dialogue: 0,00:01:00.72,00:01:02.83,E2A,,0,0,0,,Option one: the switch.
+Dialogue: 0,00:01:03.26,00:01:05.54,E2A,,0,0,0,,If the defence switches, four's defender
+Dialogue: 0,00:01:05.58,00:01:07.77,E2A,,0,0,0,,follows three towards the basket.
+Dialogue: 0,00:01:08.86,00:01:12.31,E2A,,0,0,0,,Three's original defender is now responsible for four.
+Dialogue: 0,00:01:12.87,00:01:14.54,E2A,,0,0,0,,Instead of remaining on the perimeter,
+Dialogue: 0,00:01:14.58,00:01:17.18,E2A,,0,0,0,,four establishes inside position and presents
+Dialogue: 0,00:01:17.22,00:01:18.81,E2A,,0,0,0,,a target in the paint.
+Dialogue: 0,00:01:19.74,00:01:23.06,E2A,,0,0,0,,One recognises the advantage and delivers the pass.
+Dialogue: 0,00:01:24.56,00:01:26.26,E2A,,0,0,0,,The cut from three is essential,
+Dialogue: 0,00:01:26.30,00:01:28.54,E2A,,0,0,0,,because it moves the other defender away from
+Dialogue: 0,00:01:28.58,00:01:30.09,E2A,,0,0,0,,the receiving space.
+Dialogue: 0,00:01:30.98,00:01:31.98,E2A,,0,0,0,,Watch it again.
+Dialogue: 0,00:01:32.02,00:01:34.08,E2A,,0,0,0,,Four keeps his defender on his back,
+Dialogue: 0,00:01:34.12,00:01:35.42,E2A,,0,0,0,,protects the passing window,
+Dialogue: 0,00:01:35.46,00:01:37.05,E2A,,0,0,0,,and finishes at the rim.
+Dialogue: 0,00:01:38.78,00:01:41.17,E2A,,0,0,0,,Option two: no switch.
+Dialogue: 0,00:01:41.60,00:01:43.72,E2A,,0,0,0,,But what happens if the defence stays with its
+Dialogue: 0,00:01:43.76,00:01:45.40,E2A,,0,0,0,,original assignments?
+Dialogue: 0,00:01:45.90,00:01:47.87,E2A,,0,0,0,,If three's defender gets caught behind the
+Dialogue: 0,00:01:47.96,00:01:50.16,E2A,,0,0,0,,screen, and four's defender stays attached to
+Dialogue: 0,00:01:50.20,00:01:52.39,E2A,,0,0,0,,four, the cutting lane can open.
+Dialogue: 0,00:01:53.28,00:01:55.88,E2A,,0,0,0,,This time, one looks directly for three,
+Dialogue: 0,00:01:55.92,00:01:57.56,E2A,,0,0,0,,moving towards the basket.
+Dialogue: 0,00:01:59.06,00:02:01.85,E2A,,0,0,0,,The same action creates a different advantage.
+Dialogue: 0,00:02:02.33,00:02:04.64,E2A,,0,0,0,,And if a help defender rotates in time,
+Dialogue: 0,00:02:04.68,00:02:07.91,E2A,,0,0,0,,that pass disappears, and the read changes again.
+Dialogue: 0,00:02:09.00,00:02:10.96,E2A,,0,0,0,,Notice that the offence does not need to
+Dialogue: 0,00:02:11.00,00:02:12.72,E2A,,0,0,0,,change the initial action.
+Dialogue: 0,00:02:13.02,00:02:15.59,E2A,,0,0,0,,The difference is the defensive reaction.
+Dialogue: 0,00:02:16.38,00:02:18.50,E2A,,0,0,0,,If the switch creates inside position for
+Dialogue: 0,00:02:18.54,00:02:20.25,E2A,,0,0,0,,four, find four.
+Dialogue: 0,00:02:20.94,00:02:24.33,E2A,,0,0,0,,If three gains an advantage on the cut, find three.
+Dialogue: 0,00:02:25.02,00:02:27.86,E2A,,0,0,0,,The passer must identify which player has the
+Dialogue: 0,00:02:27.90,00:02:29.57,E2A,,0,0,0,,better scoring opportunity.
+Dialogue: 0,00:02:30.78,00:02:32.02,E2A,,0,0,0,,Clear the space.
+Dialogue: 0,00:02:32.06,00:02:33.70,E2A,,0,0,0,,Maintain your spacing.
+Dialogue: 0,00:02:33.74,00:02:35.88,E2A,,0,0,0,,Set the screen at the right angle.
+Dialogue: 0,00:02:35.92,00:02:38.70,E2A,,0,0,0,,And most importantly, read the defence.
+Dialogue: 0,00:02:39.58,00:02:41.77,E2A,,0,0,0,,The goal is not to memorise the play.
+Dialogue: 0,00:02:41.81,00:02:44.87,E2A,,0,0,0,,It is to understand where the advantage appears.

@@ -1,0 +1,51 @@
+{
+ "ivcut-classic": {
+  "title": "E2A Originals EP02 Layer A: the classic Iverson cut (two screens, catch on the wing)",
+  "duration": 6.408,
+  "marks": {
+   "start": 0.0,
+   "sell": 0.5,
+   "go": 1.709,
+   "cut": 1.709,
+   "past1": 2.853,
+   "past2": 3.655,
+   "arrive": 4.538,
+   "p_wing": 3.792,
+   "p_wing_c": 4.638,
+   "window": 4.638,
+   "screen1": 0.3,
+   "screen1_hit": 3.007,
+   "screen2": 0.3,
+   "screen2_hit": 4.365,
+   "end": 6.408
+  }
+ },
+ "ivcut-variant": {
+  "title": "E2A Originals EP02 Layer B: the cutter as space creator (screener opens, the other cuts)",
+  "duration": 8.87,
+  "marks": {
+   "start": 0.0,
+   "sell": 0.5,
+   "go": 1.709,
+   "cut": 1.709,
+   "past1": 2.853,
+   "past2": 3.655,
+   "arrive": 4.538,
+   "shift": 2.905,
+   "pop": 3.403,
+   "p_pop": 4.438,
+   "p_pop_c": 5.088,
+   "cut5": 5.468,
+   "p_cut": 5.432,
+   "p_cut_c": 6.352,
+   "layup": 7.27,
+   "layup_in": 7.67,
+   "gather": 6.672,
+   "screen1": 0.3,
+   "screen1_hit": 3.007,
+   "screen2": 0.3,
+   "screen2_hit": 4.365,
+   "end": 8.87
+  }
+ }
+}

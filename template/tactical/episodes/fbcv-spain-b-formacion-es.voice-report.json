@@ -1,0 +1,396 @@
+{
+ "source": "public/tactical/fbcv-spain-b/voice-raw.flac",
+ "source_sec": 236.96,
+ "preroll": 0.12,
+ "output": "public/tactical/fbcv-spain-b/voice.wav",
+ "output_sec": 272.07,
+ "inserted_total_sec": 34.99,
+ "last_word_end": 272.15,
+ "gaps": [
+  {
+   "after": "c\u00f3mo entrenarlo.",
+   "natural_silence": [
+    13.35,
+    13.74
+   ],
+   "natural_sec": 0.39,
+   "target_sec": 2.4,
+   "inserted_sec": 2.01,
+   "cut_at_source": 13.465,
+   "why": "visual room"
+  },
+  {
+   "after": "utiliza el bloqueo.",
+   "natural_silence": [
+    20.19,
+    20.69
+   ],
+   "natural_sec": 0.5,
+   "target_sec": 0.6,
+   "inserted_sec": 0.1,
+   "cut_at_source": 20.555,
+   "why": "visual room"
+  },
+  {
+   "after": "contin\u00faa hacia canasta.",
+   "natural_silence": [
+    23.41,
+    23.85
+   ],
+   "natural_sec": 0.44,
+   "target_sec": 0.6,
+   "inserted_sec": 0.16,
+   "cut_at_source": 23.555,
+   "why": "visual room"
+  },
+  {
+   "after": "se abre al per\u00edmetro.",
+   "natural_silence": [
+    31.44,
+    31.89
+   ],
+   "natural_sec": 0.45,
+   "target_sec": 0.9,
+   "inserted_sec": 0.45,
+   "cut_at_source": 31.675,
+   "why": "visual room"
+  },
+  {
+   "after": "y la apertura exterior.",
+   "natural_silence": [
+    42.74,
+    42.96
+   ],
+   "natural_sec": 0.22,
+   "target_sec": 2.4,
+   "inserted_sec": 2.18,
+   "cut_at_source": 42.895,
+   "why": "visual room"
+  },
+  {
+   "after": "es la sincronizaci\u00f3n.",
+   "natural_silence": [
+    47.1,
+    47.65
+   ],
+   "natural_sec": 0.55,
+   "target_sec": 1.6,
+   "inserted_sec": 1.05,
+   "cut_at_source": 47.485,
+   "why": "visual room"
+  },
+  {
+   "after": "pegado al bloqueo.",
+   "natural_silence": [
+    52.79,
+    53.2
+   ],
+   "natural_sec": 0.41,
+   "target_sec": 0.6,
+   "inserted_sec": 0.19,
+   "cut_at_source": 53.085,
+   "why": "visual room"
+  },
+  {
+   "after": "atacando el aro.",
+   "natural_silence": [
+    62.03,
+    62.62
+   ],
+   "natural_sec": 0.59,
+   "target_sec": 0.8,
+   "inserted_sec": 0.21,
+   "cut_at_source": 62.175,
+   "why": "visual room"
+  },
+  {
+   "after": "de distancia.",
+   "natural_silence": [
+    73.99,
+    74.36
+   ],
+   "natural_sec": 0.37,
+   "target_sec": 0.8,
+   "inserted_sec": 0.43,
+   "cut_at_source": 74.195,
+   "why": "visual room"
+  },
+  {
+   "after": "la defensa se anticipa.",
+   "natural_silence": [
+    76.96,
+    77.29
+   ],
+   "natural_sec": 0.33,
+   "target_sec": 0.6,
+   "inserted_sec": 0.27,
+   "cut_at_source": 77.155,
+   "why": "visual room"
+  },
+  {
+   "after": "ya ha recuperado.",
+   "natural_silence": [
+    79.88,
+    80.12
+   ],
+   "natural_sec": 0.24,
+   "target_sec": 2.4,
+   "inserted_sec": 2.16,
+   "cut_at_source": 80.015,
+   "why": "visual room"
+  },
+  {
+   "after": "tres lecturas.",
+   "natural_silence": [
+    82.76,
+    83.09
+   ],
+   "natural_sec": 0.33,
+   "target_sec": 1.2,
+   "inserted_sec": 0.87,
+   "cut_at_source": 82.975,
+   "why": "visual room"
+  },
+  {
+   "after": "penetrar o lanzar.",
+   "natural_silence": [
+    88.68,
+    89.26
+   ],
+   "natural_sec": 0.58,
+   "target_sec": 2.0,
+   "inserted_sec": 1.42,
+   "cut_at_source": 88.875,
+   "why": "visual room"
+  },
+  {
+   "after": "pase hacia el aro.",
+   "natural_silence": [
+    99.18,
+    99.77
+   ],
+   "natural_sec": 0.59,
+   "target_sec": 2.0,
+   "inserted_sec": 1.41,
+   "cut_at_source": 99.335,
+   "why": "visual room"
+  },
+  {
+   "after": "recibe para lanzar.",
+   "natural_silence": [
+    106.99,
+    107.43
+   ],
+   "natural_sec": 0.44,
+   "target_sec": 2.0,
+   "inserted_sec": 1.56,
+   "cut_at_source": 107.275,
+   "why": "visual room"
+  },
+  {
+   "after": "concede la defensa.",
+   "natural_silence": [
+    112.56,
+    112.88
+   ],
+   "natural_sec": 0.32,
+   "target_sec": 2.4,
+   "inserted_sec": 2.08,
+   "cut_at_source": 112.765,
+   "why": "visual room"
+  },
+  {
+   "after": "ayuda dentro.",
+   "natural_silence": [
+    127.07,
+    127.67
+   ],
+   "natural_sec": 0.6,
+   "target_sec": 1.4,
+   "inserted_sec": 0.8,
+   "cut_at_source": 127.295,
+   "why": "visual room"
+  },
+  {
+   "after": "lo comunican.",
+   "natural_silence": [
+    133.33,
+    133.62
+   ],
+   "natural_sec": 0.29,
+   "target_sec": 0.5,
+   "inserted_sec": 0.21,
+   "cut_at_source": 133.535,
+   "why": "visual room"
+  },
+  {
+   "after": "cerca del aro.",
+   "natural_silence": [
+    142.2,
+    142.46
+   ],
+   "natural_sec": 0.26,
+   "target_sec": 1.2,
+   "inserted_sec": 0.94,
+   "cut_at_source": 142.385,
+   "why": "visual room"
+  },
+  {
+   "after": "cambiarlo todo.",
+   "natural_silence": [
+    145.76,
+    146.31
+   ],
+   "natural_sec": 0.55,
+   "target_sec": 1.4,
+   "inserted_sec": 0.85,
+   "cut_at_source": 145.895,
+   "why": "visual room"
+  },
+  {
+   "after": "rotar al lado d\u00e9bil.",
+   "natural_silence": [
+    159.37,
+    159.81
+   ],
+   "natural_sec": 0.44,
+   "target_sec": 2.0,
+   "inserted_sec": 1.56,
+   "cut_at_source": 159.625,
+   "why": "visual room"
+  },
+  {
+   "after": "de los defensores",
+   "natural_silence": [
+    166.53,
+    166.93
+   ],
+   "natural_sec": 0.4,
+   "target_sec": 2.4,
+   "inserted_sec": 2.0,
+   "cut_at_source": 166.735,
+   "why": "visual room"
+  },
+  {
+   "after": "gana la ventaja.",
+   "natural_silence": [
+    174.26,
+    174.86
+   ],
+   "natural_sec": 0.6,
+   "target_sec": 1.6,
+   "inserted_sec": 1.0,
+   "cut_at_source": 174.495,
+   "why": "visual room"
+  },
+  {
+   "after": "X5 queda retrasado.",
+   "natural_silence": [
+    182.95,
+    183.56
+   ],
+   "natural_sec": 0.61,
+   "target_sec": 1.6,
+   "inserted_sec": 0.99,
+   "cut_at_source": 183.395,
+   "why": "visual room"
+  },
+  {
+   "after": "ya no llega.",
+   "natural_silence": [
+    192.36,
+    192.67
+   ],
+   "natural_sec": 0.31,
+   "target_sec": 2.4,
+   "inserted_sec": 2.09,
+   "cut_at_source": 192.495,
+   "why": "visual room"
+  },
+  {
+   "after": "t\u00e9cnica de pase.",
+   "natural_silence": [
+    198.93,
+    198.99
+   ],
+   "natural_sec": 0.06,
+   "target_sec": 1.0,
+   "inserted_sec": 0.94,
+   "cut_at_source": 198.965,
+   "why": "visual room"
+  },
+  {
+   "after": "predeterminado.",
+   "natural_silence": [
+    207.28,
+    207.75
+   ],
+   "natural_sec": 0.47,
+   "target_sec": 0.8,
+   "inserted_sec": 0.33,
+   "cut_at_source": 207.625,
+   "why": "visual room"
+  },
+  {
+   "after": "el ataque decide.",
+   "natural_silence": [
+    211.98,
+    212.4
+   ],
+   "natural_sec": 0.42,
+   "target_sec": 0.8,
+   "inserted_sec": 0.38,
+   "cut_at_source": 212.195,
+   "why": "visual room"
+  },
+  {
+   "after": "espaciado del lado d\u00e9bil.",
+   "natural_silence": [
+    217.6,
+    217.97
+   ],
+   "natural_sec": 0.37,
+   "target_sec": 1.0,
+   "inserted_sec": 0.63,
+   "cut_at_source": 217.725,
+   "why": "visual room"
+  },
+  {
+   "after": "una secuencia.",
+   "natural_silence": [
+    220.84,
+    221.19
+   ],
+   "natural_sec": 0.35,
+   "target_sec": 2.4,
+   "inserted_sec": 2.05,
+   "cut_at_source": 221.015,
+   "why": "visual room"
+  },
+  {
+   "after": "concediendo la defensa?",
+   "natural_silence": [
+    223.5,
+    224.44
+   ],
+   "natural_sec": 0.94,
+   "target_sec": 3.6,
+   "inserted_sec": 2.66,
+   "cut_at_source": 224.035,
+   "why": "visual room"
+  },
+  {
+   "after": "exterior del dos.",
+   "natural_silence": [
+    229.61,
+    230.0
+   ],
+   "natural_sec": 0.39,
+   "target_sec": 1.4,
+   "inserted_sec": 1.01,
+   "cut_at_source": 229.795,
+   "why": "visual room"
+  }
+ ],
+ "note": "one approved take, never re-synthesised or time-stretched; only room tone inserted at acoustic silences"
+}

@@ -19,6 +19,10 @@ import numpy as np
 SR = 44100
 ep_file = sys.argv[1]
 ep = json.load(open(ep_file))
+# 2026-11-22 (Chicago V3 audio guard): an episode that declares audioReuseOnly / disallowTTS reuses locked stems and must
+# never enter the voice pipeline (this script rewrites voice.wav from a take). See scripts/test-audio-lock.mjs.
+if ep.get('audioReuseOnly') or ep.get('disallowTTS'):
+    sys.exit(f"REFUSED: {ep_file} declares audioReuseOnly/disallowTTS: the voice is locked (audioLock), nothing is generated or rebuilt")
 words = json.load(open(os.path.join(os.path.dirname(ep_file), ep['wordsRaw'])))
 norm = lambda s: re.sub(r'[^a-z0-9]', '', s.lower())
 keys = [norm(w['text']) for w in words]
@@ -103,10 +107,14 @@ def fade(seg, fin=True, fout=True):
 
 
 def room_tone(sec, around):
-    """loop a slice of the take's own silence (crossfaded) to fill `sec` seconds"""
+    """loop a slice of the take's own silence (crossfaded) to fill `sec` seconds
+    (2026-11-20, owner rule 'never pad audio with loops'): episode.gapFill = "silence" -> digital silence instead; the
+    take's own end of phrase is already faded (8 ms) at the cut, made in the quietest 20 ms of its natural silence"""
     n = int(round(sec * SR))
     if n <= 0:
         return np.zeros(0, np.float32)
+    if ep.get('gapFill') == 'silence':
+        return np.zeros(n, np.float32)
     s0, s1 = around
     a, b = int((s0 + 0.05) * SR), int((s1 - 0.05) * SR)
     base = x[a:b] if b - a > 0.05 * SR else np.zeros(int(0.1 * SR), np.float32)

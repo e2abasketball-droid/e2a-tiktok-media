@@ -50,7 +50,10 @@ from zoneinfo import ZoneInfo
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 TEMPLATE = os.path.join(ROOT, "template")
-CONFIG = os.path.join(ROOT, "config", "tactical_studio.json")
+OFFICIAL_CONFIG = os.path.join(ROOT, "config", "tactical_studio.json")
+# E2A_STUDIO_CONFIG selects another profile (V4 shadow: config/tactical_studio.v4-shadow.json). The publisher
+# still checks every scope field against the pinned delegation, so a profile that differs from it can never publish.
+CONFIG = os.environ.get("E2A_STUDIO_CONFIG", OFFICIAL_CONFIG)
 OFFICIAL_LICENCES = os.path.join(ROOT, "config", "asset_licences.json")
 # A TEST override (E2A_LICENCES) can let a shadow render through, but an MP4 rendered under it can never
 # become asset_ready: the asset gate requires the official licence file.
@@ -140,11 +143,22 @@ def slot_instant(date, n, c=None):
     return dt.datetime(d.year, d.month, d.day, hh, mm, tzinfo=sydney(c))
 
 
-def parse_cid(cid):
-    m = re.fullmatch(r"E2A-TACTICAL-(\d{4}-\d{2}-\d{2})-V(\d{2})", cid)
-    if not m:
+def slot_numbers(c=None):
+    """The configured slots, in order. V3 config: (1, 2). The V4 shadow profile: (1, 2, 3, 4). Every loop over
+    the day's videos goes through here, so the number of videos per day comes from ONE place (config)."""
+    return tuple(sorted(int(k) for k in (c or cfg())["slots"]))
+
+
+def parse_cid(cid, c=None):
+    """E2A-TACTICAL-<date>-V<nn> (live) or E2A-TACTICAL-<date>-S<nn> (V4 shadow production, never publishable).
+    With `c`, the id must also be exactly the one that config would produce for a configured slot."""
+    m = re.fullmatch(r"E2A-TACTICAL-(\d{4}-\d{2}-\d{2})-([VS])(\d{2})", str(cid))
+    if not m or int(m.group(3)) < 1:
         raise StudioError(f"bad content id {cid!r}")
-    return dt.date.fromisoformat(m.group(1)), int(m.group(2))
+    d, n = dt.date.fromisoformat(m.group(1)), int(m.group(3))
+    if c is not None and (n not in slot_numbers(c) or content_id(d, n, c) != cid):
+        raise StudioError(f"{cid}: not a slot of this config ({c['content_id']}, slots {list(slot_numbers(c))})")
+    return d, n
 
 
 # ------------------------------------------------------------------ append-only, hash-chained log
@@ -478,8 +492,28 @@ def script_check(text, c=None):
         missing.append("CASE B or COUNTER")
     words = len(spoken_text(text).split())
     est = words / c["speech"]["words_per_s"] + c["speech"]["designed_pauses_s"] + c["speech"]["tail_s"]
+    pcd = pcd_check(text, c)
+    if pcd.get("missing"):
+        missing.append("PCD: " + ", ".join(pcd["missing"]))
     ok = not missing and c["duration_s"]["min"] <= est <= c["duration_s"]["max"]
-    return {"ok": ok, "missing": missing, "words": words, "estimated_s": round(est, 1)}
+    return {"ok": ok, "missing": missing, "words": words, "estimated_s": round(est, 1), "pcd": pcd}
+
+
+def pcd_check(text, c=None):
+    """PCD hook sheet (2026-11-20, produccion/tactical/pcd/PLANTILLA-PCD.md): the script's line
+    'PCD: produccion/tactical/pcd/<id>.md' points to the episode's sheet, which must pass tools/pcd.py check
+    (stage script). Without the line the script is still accepted (status 'absent') unless cfg pcd.required."""
+    c = c or cfg()
+    m = re.search(r"^\s*PCD\s*:\s*(\S+)\s*$", text, re.M)
+    if not m:
+        return {"status": "absent", "missing": ["no 'PCD: <sheet>' line"] if c.get("pcd", {}).get("required") else []}
+    path = _abs(m.group(1))
+    if not os.path.exists(path):
+        return {"status": "missing_file", "sheet": m.group(1), "missing": [f"sheet not found: {m.group(1)}"]}
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import pcd as _pcd
+    r = _pcd.check(path, "script")
+    return {"status": "ok" if r["ok"] else "incomplete", "sheet": m.group(1), "sha256": sha256(path), "missing": r["missing"]}
 
 
 def freeze_script(st, cid, op, script_path):
@@ -596,7 +630,7 @@ def bundle_manifest(bundle):
     ep = bundle["episode"]
     assets = [{"src": "3d/procedural", "licence_key": "3d/procedural"},
               {"src": "anton.woff2", "licence_key": "anton.woff2"}, {"src": "inter.woff2", "licence_key": "inter.woff2"},
-              {"src": "e2a_logo_white.png", "licence_key": "e2a_logo_white.png"}]
+              {"src": "brand/e2a-logo-2026.png", "licence_key": "e2a_logo_2026"}]
     media = [ep.get("voice"), ep.get("voiceMix"), (ep.get("music") or {}).get("src")]
     for m in [x for x in media if x]:
         p = os.path.join(TEMPLATE, "public", m)
@@ -958,7 +992,7 @@ def collisions(readback, date, c=None, ignore_ids=()):
             out.append({"slot": "?", "metricool_id": p.get("id"), "why": "post without a readable date: blocks (uncertain)", "blocks": True})
             continue
         nets = sorted(x.get("network") for x in p.get("providers", []))
-        for n in (1, 2):
+        for n in slot_numbers(c):
             s = slot_instant(d, n, c)
             if abs((t - s).total_seconds()) <= win and set(nets) & set(NETWORKS):
                 kind = (p.get("instagramData") or {}).get("type") or ("VIDEO" if {"tiktok", "youtube"} & set(nets) else "POST")
@@ -1169,7 +1203,7 @@ def main(argv=None):
     if a.cmd == "plan":
         d = dt.date.fromisoformat(a.date) if a.date else target_date(parse_ts(a.now) if a.now else None, c)
         vids = []
-        for n in (1, 2):
+        for n in slot_numbers(c):
             cid = content_id(d, n, c)
             vids.append({"cid": cid, "slot_sydney": c["slots"][str(n)]["time"], "slot_utc": slot_instant(d, n, c).astimezone(dt.timezone.utc).isoformat(),
                          "label": c["slots"][str(n)]["label"], "state": s.state(cid), "next": s.next_phase(cid, c),
@@ -1222,7 +1256,7 @@ def main(argv=None):
         out = s.verify_chain()
     elif a.cmd == "report":
         out = {"date": a.date, "log": s.verify_chain(), "videos": []}
-        for n in (1, 2):
+        for n in slot_numbers(c):
             cid = content_id(a.date, n, c)
             out["videos"].append({"cid": cid, "slot": c["slots"][str(n)]["time"], "state": s.state(cid),
                                   "confirmations": [{k: e.get(k) for k in ("network", "metricool_id", "status", "public_url")} for e in s.events(cid, "confirmation")],

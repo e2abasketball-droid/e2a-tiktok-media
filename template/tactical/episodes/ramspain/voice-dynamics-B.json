@@ -1,0 +1,109 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -18.73,
+ "voice_in": {
+  "I": -23.7,
+  "LRA": 3.7,
+  "TP": -6.0
+ },
+ "voice_out": {
+  "I": -16.2,
+  "LRA": 2.7,
+  "TP": -2.0
+ },
+ "lines": [
+  {
+   "text": "Help on the roll? Watch the corner.",
+   "phase": "A",
+   "target_off": 1.0,
+   "level_in_db": -18.46,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.32
+  },
+  {
+   "text": "This is Ram Spain pick and roll.",
+   "phase": "B",
+   "target_off": 0.5,
+   "level_in_db": -18.16,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.61
+  },
+  {
+   "text": "First, the RAM screen frees the big to set the pick.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.86,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.02
+  },
+  {
+   "text": "As the ball handler attacks, a second player BACK-SCREENS the roller's defender.",
+   "phase": "B",
+   "target_off": 0.5,
+   "level_in_db": -18.73,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.0
+  },
+  {
+   "text": "Now watch the WEAK SIDE.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -23.73,
+   "gain_db": 3.5,
+   "level_out_rel_db": -1.41
+  },
+  {
+   "text": "If the corner defender HELPS on the roll, the SKIP PASS finds the open shooter.",
+   "phase": "B",
+   "target_off": 1.0,
+   "level_in_db": -18.42,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.33
+  },
+  {
+   "text": "Catch. Shoot. Three.",
+   "phase": "A",
+   "target_off": 1.0,
+   "level_in_db": -20.62,
+   "gain_db": 1.39,
+   "level_out_rel_db": -0.6
+  },
+  {
+   "text": "But if that defender STAYS HOME, the big rolls behind the defense.",
+   "phase": "B",
+   "target_off": 0.5,
+   "level_in_db": -18.1,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.62
+  },
+  {
+   "text": "Pass inside. Finish at the rim.",
+   "phase": "A",
+   "target_off": 1.0,
+   "level_in_db": -17.85,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.84
+  },
+  {
+   "text": "Same action. TWO reads.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.51,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.62
+  },
+  {
+   "text": "That's Basketball IQ.",
+   "phase": "A",
+   "target_off": 1.0,
+   "level_in_db": -19.14,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.4
+  }
+ ],
+ "mix": {
+  "I": -14.6,
+  "LRA": 2.5,
+  "TP": -1.5
+ }
+}

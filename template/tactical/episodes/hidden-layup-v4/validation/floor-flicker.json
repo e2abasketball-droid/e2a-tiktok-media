@@ -1,0 +1,160 @@
+{
+ "master": {
+  "file": "/tmp/claude-0/-home-user/a77daa7d-940a-5b9f-85e7-f8e07814e231/scratchpad/hl4/r1.mp4",
+  "frames": 850,
+  "bad_frames": 2,
+  "bad_list": [
+   663,
+   664
+  ],
+  "frozen": [
+   {
+    "span": [
+     1.3,
+     2.84
+    ],
+    "n": 45,
+    "diff_mean": 0.05,
+    "diff_p99": 0.461,
+    "diff_max": 0.572,
+    "blinks": 0,
+    "blink_frames": [],
+    "dips": []
+   },
+   {
+    "span": [
+     9.25,
+     10.23
+    ],
+    "n": 28,
+    "diff_mean": 0.234,
+    "diff_p99": 0.957,
+    "diff_max": 0.993,
+    "blinks": 0,
+    "blink_frames": [],
+    "dips": []
+   },
+   {
+    "span": [
+     17.33,
+     18.55
+    ],
+    "n": 35,
+    "diff_mean": 0.056,
+    "diff_p99": 0.415,
+    "diff_max": 0.421,
+    "blinks": 0,
+    "blink_frames": [],
+    "dips": []
+   },
+   {
+    "span": [
+     26.1,
+     28.28
+    ],
+    "n": 64,
+    "diff_mean": 0.127,
+    "diff_p99": 1.141,
+    "diff_max": 1.15,
+    "blinks": 0,
+    "blink_frames": [],
+    "dips": []
+   }
+  ],
+  "shots": [
+   {
+    "shot": "hook",
+    "gold_mean": 10832.2,
+    "gold_jitter_mean": 0.0084,
+    "gold_jitter_p99": 0.2194,
+    "gold_jitter_max": 0.2643
+   },
+   {
+    "shot": "setup",
+    "gold_mean": 16221.1,
+    "gold_jitter_mean": 0.0142,
+    "gold_jitter_p99": 0.1753,
+    "gold_jitter_max": 0.2119
+   },
+   {
+    "shot": "choose",
+    "gold_mean": 10192.2,
+    "gold_jitter_mean": 0.0153,
+    "gold_jitter_p99": 0.2285,
+    "gold_jitter_max": 0.2699
+   },
+   {
+    "shot": "read1",
+    "gold_mean": 7542.6,
+    "gold_jitter_mean": 0.0141,
+    "gold_jitter_p99": 0.1215,
+    "gold_jitter_max": 0.1745
+   },
+   {
+    "shot": "read2",
+    "gold_mean": 5329.4,
+    "gold_jitter_mean": 0.1719,
+    "gold_jitter_p99": 2.0999,
+    "gold_jitter_max": 21.8776
+   },
+   {
+    "shot": "recapA",
+    "gold_mean": 18308.1,
+    "gold_jitter_mean": 0.0141,
+    "gold_jitter_p99": 0.1875,
+    "gold_jitter_max": 0.2182
+   },
+   {
+    "shot": "recapB",
+    "gold_mean": 18653.7,
+    "gold_jitter_mean": 0.0027,
+    "gold_jitter_p99": 0.0149,
+    "gold_jitter_max": 0.015
+   },
+   {
+    "shot": "end",
+    "gold_mean": 9235.6,
+    "gold_jitter_mean": 0.003,
+    "gold_jitter_p99": 0.0255,
+    "gold_jitter_max": 0.0317
+   }
+  ],
+  "cuts": [
+   {
+    "t": 2.88,
+    "frame": 86,
+    "diff": 1.319
+   },
+   {
+    "t": 7.551,
+    "frame": 227,
+    "diff": 12.658
+   },
+   {
+    "t": 10.273,
+    "frame": 308,
+    "diff": 0.603
+   },
+   {
+    "t": 15.425,
+    "frame": 463,
+    "diff": 21.081
+   },
+   {
+    "t": 22.152,
+    "frame": 665,
+    "diff": 84.276
+   },
+   {
+    "t": 23.971999999999998,
+    "frame": 719,
+    "diff": 4.105
+   },
+   {
+    "t": 26.042,
+    "frame": 781,
+    "diff": 3.348
+   }
+  ]
+ }
+}

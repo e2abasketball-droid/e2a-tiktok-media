@@ -18,6 +18,12 @@ Full standard: `produccion/E2A_NARRATION_STANDARD.md` (+ `config/e2a-narrator-de
 - Override only with `narrator_override: true` + `override_owner_message` in that episode's config; `narrator.py check`
   fails without both.
 
+## 1b. Continuous prompt — AUDIO SYSTEM V2 (2026-12-10) [CODE]
+The legacy prompt (one paragraph + one direction tag per sentence) restarts the delivery at every line. `tools/narrator.py` now builds
+ONE paragraph with only the first tag (`"flow": "lines"` keeps legacy). Guards: ≤ 2 tags, ≤ 12 words per tag (a 23–30-word tag was
+partly READ ALOUD in Triple Impact V2 take B and had to be trimmed), no `[pause]`, no `...`, no line breaks. Never insert pauses
+afterwards (see 07 §AUDIO SYSTEM V2). Validator: `tools/e2a_narration_validator.py`.
+
 ## 2. History [HISTORIC]
 - **Deuce** (`DaueUomjhh8LFuAV8aGj`): narrator from 11 Nov to 26 Nov; eleven_v4 with tone tags, later eleven_v3 tagged
   takes ("much more animated" for Arrow Press V3), one 2-take run for the Chicago pilot. Many delivered reels and their
@@ -49,3 +55,11 @@ Full standard: `produccion/E2A_NARRATION_STANDARD.md` (+ `config/e2a-narrator-de
   572–841 cr; comedy episode ~530–1,065 cr; ElevenLabs Music ~450 cr / 30 s.
 - Downloads from `elevenlabsusercontent.com` work in the env; `elevenlabs.io` API host is blocked (connector only).
   `account_get_usage` needed re-auth several times: balance is often unverifiable — say so.
+
+## Script Integrity Validator (2026-12-10, Triple Impact B V3) [CODE][OUTPUT]
+- The alignment returned with a TTS generation describes the INPUT text spread over the file, not what was spoken. B V2 take
+  repeated the hook 3x, dropped words and restarted the script after the last line; nothing caught it until Scribe.
+- Required for every new take: upload (commit + raw URL -> `creative_attach_reference_file`) -> `creative_transcribe_audio`
+  (audio node only; a video node fails) -> `tools/e2a_script_integrity.py --script --audio --stt [--srt]` (prompt, words,
+  repeats, ending, rate 2.2-3.4 w/s, self-similarity < 0.70). Final master: STT of the last 10 s, last phrase must match.
+- Scribe real cost is ~10-15x the estimate (237 cr vs 16 for 43 s; 55 cr vs 3.7 for 10 s). Keep direction tags short (<= 12 words).

@@ -1,0 +1,93 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -19.24,
+ "voice_in": {
+  "I": -23.9,
+  "LRA": 3.6,
+  "TP": -5.5
+ },
+ "voice_out": {
+  "I": -16.2,
+  "LRA": 3.3,
+  "TP": -2.0
+ },
+ "lines": [
+  {
+   "text": "The rebound isn't won when you jump. It starts earlier.",
+   "phase": "A",
+   "target_off": 1.0,
+   "level_in_db": -17.7,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.43
+  },
+  {
+   "text": "Dennis Rodman was six-foot-seven... and he led the NBA in rebounding seven seasons in a row.",
+   "phase": "B",
+   "target_off": 0.5,
+   "level_in_db": -18.28,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.96
+  },
+  {
+   "text": "His edge? He reacted before everyone else.",
+   "phase": "B",
+   "target_off": 0.5,
+   "level_in_db": -19.33,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.07
+  },
+  {
+   "text": "First: READ. Watch the release, the angle, the flight. They hint where the ball might go.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.15,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.83
+  },
+  {
+   "text": "Next: SEAL. Find your man, turn, and hold your spot. No pushing. No grabbing.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.15,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.07
+  },
+  {
+   "text": "Then: ATTACK. As the ball comes off the rim, move into its path, jump with balance... and secure it with two hands.",
+   "phase": "C",
+   "target_off": 1.0,
+   "level_in_db": -18.19,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.93
+  },
+  {
+   "text": "Watch the difference. One player reacts late. The other wins the space first.",
+   "phase": "D",
+   "target_off": 0.5,
+   "level_in_db": -19.51,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.26
+  },
+  {
+   "text": "Height helps. But anticipation and positioning change the battle.",
+   "phase": "E",
+   "target_off": 0.0,
+   "level_in_db": -19.49,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.23
+  },
+  {
+   "text": "That's Basketball IQ.",
+   "phase": "E",
+   "target_off": 1.0,
+   "level_in_db": -18.73,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.37
+  }
+ ],
+ "mix": {
+  "I": -14.6,
+  "LRA": 3.3,
+  "TP": -1.5
+ }
+}

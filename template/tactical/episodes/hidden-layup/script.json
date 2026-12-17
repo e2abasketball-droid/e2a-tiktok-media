@@ -1,0 +1,16 @@
+{"episode": "E2A Sports: The Hidden Layup (BLOB box, screen the screener)", "narrator": "E2A standard (Nathaniel, eleven_v4) - tools/narrator.py",
+ "hooks_considered": {
+   "A": "The first screen is just a distraction.",
+   "B": "Watch the player who sets the screen.",
+   "C": "He sets the screen... and somehow ends up wide open!",
+   "chosen": "the brief's preferred line 'The first screen? That's not even the real play.' (Hook A idea, stronger as a question). B gives the answer away in second one; C is true but reveals the payoff before the formation. No performance data exists to say which gets more views."},
+ "lines": [["tag:urgent, intriguing", "The first screen? That's not even the real play."],
+           ["tag:quick, confident", "This is a screen-the-screener inbound."],
+           ["tag:measured, confident", "Four sets the first screen, and the corner cut pulls two defenders."],
+           ["tag:low, building suspense", "But watch the screener..."],
+           ["tag:building intensity", "Five steps across..."],
+           ["tag:excited, energetic reveal", "and now FOUR is the cutter!"],
+           ["tag:fast", "His defender runs straight into the second screen..."],
+           ["tag:fast payoff", "and the inbounder finds him at the rim!"],
+           ["tag:calm, authoritative", "That's screen-the-screener."],
+           ["tag:punchy", "The first screen sets up the second."]]}
