@@ -23,7 +23,8 @@ GROUPS = ['Make the defense fight', 'through two screens', 'before they can even
           'How would you guard it?', 'Follow for more', 'European basketball.']
 WIPES = (14.65, 18.75, 22.75, 27.3)       # into read 1 / read 2 / read 3 / recap
 ALT_GROUPS = ['One handoff.', 'One ball screen.', 'Three ways to score.']
-TRIAL_SHIFT = 3.75                          # trial: alt hook line first (raw 26.90-30.43 placed at 0.12), then the master +3.75 s
+TRIAL_SHIFT = 3.75
+TONE = {k: {'b': 1.2, 's': 1.06} for k in ('s2', 's3', 's9')}   # full-court overheads: look2 is dim there (mean luma < 60)
 
 
 def groups(words, gs, tf):
@@ -50,7 +51,7 @@ def alt_subs():
 
 def build(meta, plates, trial=False):
     DUR, wt = ME.DUR, ME.wt
-    segs = [{'type': 'plate', 'from': m['edit'][0], 'to': m['edit'][1], 'src': plates, 'srcFrom': m['plate'], 'tone': {'b': 1.0, 's': 1.0}, 'grade': 0.02}
+    segs = [{'type': 'plate', 'from': m['edit'][0], 'to': m['edit'][1], 'src': plates, 'srcFrom': m['plate'], 'tone': TONE.get(m['id'], {'b': 1.0, 's': 1.0}), 'grade': 0.02}
             for m in meta['map']]
     for s in segs:
         if s['from'] in WIPES:
@@ -65,9 +66,9 @@ def build(meta, plates, trial=False):
     segs = sorted(segs + under, key=lambda s: (s['from'], 0 if s.get('freeze') else 1))
     titles, chips, stamps = [], [], []
     titles.append({'from': r3(wt('miami') - 0.2), 'to': 8.6, 'kicker': 'E2A BASKETBALL · OFFENSE', 'lines': ['MIAMI', 'ACTION'], 'accent': [1], 'y': 150, 'size': 118})
-    titles.append({'from': r3(wt('attack') - 0.1), 'to': 18.7, 'kicker': 'READ 1 · DEFENSE TRAILING', 'lines': ['ATTACK', 'THE RIM'], 'accent': [1], 'y': 150, 'size': 100})
-    titles.append({'from': r3(wt('hit') - 0.1), 'to': 22.7, 'kicker': 'READ 2 · THE BIG STEPS UP', 'lines': ['HIT', 'THE ROLLER'], 'accent': [1], 'y': 150, 'size': 100})
-    titles.append({'from': r3(wt('help') - 0.05), 'to': 27.25, 'kicker': 'READ 3 · HELP FROM THE CORNER', 'lines': ['PUNISH', 'THE HELP'], 'accent': [1], 'y': 150, 'size': 100})
+    titles.append({'from': r3(wt('attack') - 0.1), 'to': 18.7, 'kicker': 'READ 1 · DEFENSE TRAILING', 'lines': ['ATTACK THE RIM'], 'accent': [0], 'y': 56, 'size': 84})
+    titles.append({'from': r3(wt('hit') - 0.1), 'to': 22.7, 'kicker': 'READ 2 · THE BIG STEPS UP', 'lines': ['HIT THE ROLLER'], 'accent': [0], 'y': 56, 'size': 84})
+    titles.append({'from': r3(wt('help') - 0.05), 'to': 27.25, 'kicker': 'READ 3 · HELP FROM THE CORNER', 'lines': ['PUNISH THE HELP'], 'accent': [0], 'y': 56, 'size': 84})
     titles.append({'from': r3(wt('two', 2) - 0.1), 'to': r3(wt('how') - 0.1), 'kicker': 'HANDOFF + BALL SCREEN', 'lines': ['TWO ACTIONS.', 'THREE READS.'], 'accent': [1], 'y': 150, 'size': 92})
     titles.append({'from': r3(wt('how') - 0.1), 'to': DUR, 'kicker': 'YOU ARE THE DEFENSE', 'lines': ['HOW WOULD', 'YOU GUARD IT?'], 'accent': [1], 'y': 150, 'size': 96})
     for k, (idx, txt, w) in enumerate((('A', 'ATTACK THE RIM', ('three', 1)), ('B', 'HIT THE ROLLER', ('ways', 1)), ('C', 'PUNISH THE HELP', ('punish', 1)))):
