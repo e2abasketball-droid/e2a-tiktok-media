@@ -27,6 +27,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OFF = 0.03
 RAW_IN, RAW_OUT = 0.03, 33.40
 DUR = round(round((RAW_OUT - RAW_IN) * 30) / 30, 3)          # 1001 frames
+# FULL END (owner 17 Dec 20:35Z, decision card "Frase completa al final"): the FINAL ends on the complete sentence
+# "...and that's what makes it one of the deadliest plays in basketball." (same take, raw up to 36.10, the silence before the alt
+# hook line), then the music's own natural ending (~0.9 s). Env E2A_SPH_END=full. The loop master stays the default.
+FULL_END = os.environ.get('E2A_SPH_END') == 'full'
+if FULL_END:
+    RAW_OUT = 36.10
+    DUR = 37.0                                                 # 1110 frames: voice ends 36.07, music tail decays to silence
 ALT = (36.12, 38.16)
 RAW = 'spainhybrid/v2/nathaniel-v2-raw.mp3'
 T = {'hook': (0.0, 2.47), 'rewind': (2.47, 2.87), 'ballscr': (2.87, 4.71), 'third': (4.71, 6.10), 'to3d': (6.10, 7.35),
@@ -38,7 +45,7 @@ HOOK_SRC = 0.90
 REAL_OPEN = [[0.0, 0.90], [2.47, 3.37], [2.87, 1.00], [4.71, 1.55], [5.45, 1.833], [6.10, 1.833]]
 REVEAL_DUR = 0.75                         # court reveal + dissolve on the freeze, from T['third'][1]
 PAY = [[0.0, 1.0], [1.0, 1.9], [2.6, 2.5], [3.6, 3.25], [4.32, 3.70]]
-END = [[0.0, 0.0], [0.45, 0.0], [2.3, 0.42], [DUR - 30.25, 0.90]]
+END = [[0.0, 0.0], [0.45, 0.0], [2.3, 0.42], [33.367 - 30.25, 0.90]] + ([[DUR - 30.25, 1.60]] if FULL_END else [])
 _ALL = [w for w in json.load(open(os.path.join(HERE, 'voice', 'words-raw.json')))['words'] if w.get('type', 'word') == 'word']
 WORDS_RAW = [w for w in _ALL if not w['text'].startswith('[')]
 WORDS = [dict(w, start=round(w['start'] - OFF, 3), end=round(w['end'] - OFF, 3)) for w in WORDS_RAW if w['start'] < RAW_OUT - 0.01]

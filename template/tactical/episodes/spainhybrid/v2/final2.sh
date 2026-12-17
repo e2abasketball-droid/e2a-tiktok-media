@@ -3,7 +3,7 @@
 # /tmp/sp2/mix_master.wav (voice-first mix C + SFX), the owner clip /tmp/sp/src/real.mp4 (NEVER in git), bundle /tmp/sp/bundle.
 #   bash tactical/episodes/spainhybrid/v2/final2.sh
 set -euo pipefail
-R=/home/user/e2a-tiktok-media/template; X=/tmp/sp2; cd $R
+R=/home/user/e2a-tiktok-media/template; X=${X:-/tmp/sp2}; cd $R
 EP=tactical/episodes/spainhybrid; B=/tmp/sp/bundle/public/spainhybrid/v2
 [[ -s $X/plates.mp4 ]] || ffmpeg -v error -y -f concat -safe 0 -i $X/pl/list.txt -c copy $X/plates.mp4
 mkdir -p $B/real $X/out

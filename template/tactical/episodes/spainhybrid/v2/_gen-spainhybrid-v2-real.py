@@ -133,10 +133,13 @@ def build(clip, plates, meta, d, bc, alt=False):
                  'type': [{'from': 0.0, 'to': r3(SE.wt('and', 3) - e0 - 0.05), 'fade': 0.15,
                            'lines': [{'text': 'THIS IS THE', 'size': 84, 'y': 70, 'color': WHITE},
                                      {'text': 'SPAIN PICK & ROLL', 'size': 150, 'y': 160, 'color': GOLD, 'pop': r3(SE.wt('spain') - e0)}]},
-                          {'from': r3(SE.wt('and', 3) - e0 - 0.05), 'to': r3(ed - 0.2), 'fade': 0.15,
+                          {'from': r3(SE.wt('and', 3) - e0 - 0.05), 'to': r3((SE.wt('one', 3) - e0 - 0.05) if SE.FULL_END else (ed - 0.2)), 'fade': 0.15,
                            'lines': [{'text': 'HOW WOULD YOU', 'size': 104, 'y': 60, 'color': WHITE},
                                      {'text': 'GUARD IT?', 'size': 150, 'y': 170, 'color': GOLD},
-                                     {'text': 'SWITCH?   DROP?   BLITZ?', 'size': 66, 'y': 1655, 'color': WHITE}]}]})
+                                     {'text': 'SWITCH?   DROP?   BLITZ?', 'size': 66, 'y': 1655, 'color': WHITE}]}]
+                 + ([dict(hook_type(until=ed)[0], **{'from': r3(SE.wt('one', 3) - e0 - 0.05), 'fade': 0.15,
+                                                     'lines': [dict(l, pop=r3(SE.wt({0: 'one', 1: 'deadliest', 2: 'plays'}[i], {0: 3, 1: 2, 2: 2}[i]) - e0))
+                                                               for i, l in enumerate(hook_type()[0]['lines'])]})] if SE.FULL_END else [])})
     return segs, (M, T)
 
 
