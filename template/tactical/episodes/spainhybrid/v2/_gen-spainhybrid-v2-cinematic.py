@@ -43,14 +43,14 @@ def subs():
     return out
 
 
-def build(meta, plates, realdir='spainhybrid/v2/real', alt=False):
+def build(meta, plates, realdir='spainhybrid/v2/real', alt=False, public=False, trial=False):
     T, wt, DUR = SE.T, SE.wt, SE.DUR
     P = {m['id']: m for m in meta['map']}
     plate = lambda sid, a, b, off=0.0, **kw: {'type': 'plate', 'from': r3(a), 'to': r3(b), 'src': plates, 'srcFrom': r3(P[sid]['plate'] + off),
                                               'tone': TONE3D, 'grade': 0.02, **kw}
     real = lambda name, a, b, **kw: {'type': 'plate', 'from': r3(a), 'to': r3(b), 'src': f'{realdir}/{name}.mp4', 'srcFrom': 0.0, 'grade': 0.0, **kw}
     t3 = T['third'][1]
-    segs = [real('open_alt' if alt else 'open', 0.0, t3), real('reveal', t3, r3(t3 + SE.REVEAL_DUR)),
+    segs = [real('open_alt' if (alt or trial) else 'open', 0.0, t3), real('reveal', t3, r3(t3 + SE.REVEAL_DUR)),
             plate('to3d', r3(t3 + SE.REVEAL_DUR), T['to3d'][1], 0.3)]
     if alt:     # alternative hook preview = the opening only
         dur = T['to3d'][1]
@@ -72,7 +72,7 @@ def build(meta, plates, realdir='spainhybrid/v2/real', alt=False):
     stamps = [{'from': r3(T['end'][0] + 0.2), 'to': r3(DUR - 0.25), 'src': BRAND, 'x': 485, 'y': 1770, 'w': 110}]
     flashes = [{'t': T['pay'][0], 'dur': 0.12, 'o': 0.25}]
     return {'fps': 30, 'duration': DUR, 'segs': segs, 'subsV4': subs(), 'titles': titles, 'trails': [], 'marks': [], 'chips': [],
-            'bars': [], 'stamps': stamps, 'flashes': flashes, 'theme': THEME, 'previewTag': PREVIEW_A, 'previewAll': True,
+            'bars': [], 'stamps': stamps, 'flashes': flashes, 'theme': THEME, 'previewTag': None if public else PREVIEW_A, 'previewAll': not public,
             'subY': 1690, 'typo': 'B'}
 
 
@@ -82,7 +82,9 @@ if __name__ == '__main__':
     ap.add_argument('--meta', default='/tmp/sp2/plates-meta.json')
     ap.add_argument('--plates', default='spainhybrid/v2/plates.mp4')
     ap.add_argument('--alt', action='store_true')
+    ap.add_argument('--public', action='store_true', help='owner publication order 17 Dec 20:48Z: no INTERNAL REVIEW tag')
+    ap.add_argument('--trial', action='store_true', help='IG trial: alt hook opening (THE DEADLIEST PLAY IN BASKETBALL?)')
     a = ap.parse_args()
-    p = build(json.load(open(a.meta)), a.plates, alt=a.alt)
+    p = build(json.load(open(a.meta)), a.plates, alt=a.alt, public=a.public, trial=a.trial)
     json.dump(p, open(a.out, 'w'), indent=1)
     print(a.out, p['duration'], len(p['segs']), 'segs', len(p['subsV4']), 'subs', len(p['titles']), 'titles')
