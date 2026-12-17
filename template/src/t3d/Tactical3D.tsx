@@ -226,12 +226,12 @@ const layout = (ep: Episode3) => {
   return ep.shots.map((shot, i) => ({shot, start: starts[i], end: i + 1 < starts.length ? starts[i + 1] : total}));
 };
 
-const useLogo = () => {
+const useLogo = (src?: string) => {
   const [logo, setLogo] = React.useState<HTMLImageElement | undefined>();
   const [h] = React.useState(() => delayRender('logo + fonts'));
   React.useEffect(() => {
     const img = new Image();
-    img.src = staticFile(BT.courtLogo);
+    img.src = staticFile(src ?? BT.courtLogo);
     Promise.all([new Promise((r) => (img.onload = r)), document.fonts.load('150px Anton'), document.fonts.load('900 40px Inter')]).then(() => {
       setLogo(img);
       continueRender(h);
@@ -274,7 +274,8 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
   setGold3(BT.gold3);
   const frame = useCurrentFrame();
   const {fps, width: W, height: H} = useVideoConfig();
-  const logo = useLogo();
+  // 2026-12-17 (Studio V2, opt-in): ep.courtLogoSrc paints another logo (a fictional concept club) on the court
+  const logo = useLogo((ep as {courtLogoSrc?: string}).courtLogoSrc);
   const t = frame / fps;
   const laid = React.useMemo(() => layout(ep), [ep]);
   const T = React.useMemo(() => makeTacticalResolver(ep.words), [ep]);

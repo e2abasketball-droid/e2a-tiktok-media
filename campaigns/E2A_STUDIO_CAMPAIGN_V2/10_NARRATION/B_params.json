@@ -1,0 +1,7 @@
+{
+ "model_id": "eleven_v4",
+ "voice_id": "9rR45HW0vcBmpCbkc4m9",
+ "generations_count": 1,
+ "prompt": "[confident, intriguing] Seventy thousand people didn't follow us by accident. [storytelling, measured] They came for the stories. A game played in Barcelona, a hundred and four years ago. The work that builds real athletes. The game, explained the way coaches see it. And worlds we build in 3D, frame by frame. [rising intensity] Every format has one job. Make the game impossible to ignore. [slower, inviting] Now picture that for your club. Your colours. Your identity. Your story. Because when you make the game impossible to ignore, you understand why seventy thousand people didn't follow us by accident.",
+ "_note": "leave voice_settings unset (the approved V3 take used the connector defaults); never re-run a call to retry"
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480" width="400" height="480">
+ <!-- MERIDIAN BASKETBALL (fictional, concept by E2A). Burgundy #5E1A2B, warm ivory #F1E6D2, charcoal #2B2B2E -->
+ <circle cx="200" cy="220" r="185" fill="#5E1A2B" stroke="#F1E6D2" stroke-width="8"/>
+ <circle cx="200" cy="220" r="150" fill="none" stroke="#F1E6D2" stroke-width="3" stroke-dasharray="4 10"/>
+ <ellipse cx="200" cy="220" rx="62" ry="150" fill="none" stroke="#F1E6D2" stroke-width="6"/>
+ <line x1="200" y1="70" x2="200" y2="370" stroke="#F1E6D2" stroke-width="6"/>
+ <line x1="50" y1="220" x2="350" y2="220" stroke="#2B2B2E" stroke-width="10"/>
+ <text x="200" y="168" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="88" fill="#F1E6D2">M</text>
+ <text x="200" y="455" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="40" letter-spacing="10" fill="#5E1A2B">MERIDIAN</text>
+</svg>

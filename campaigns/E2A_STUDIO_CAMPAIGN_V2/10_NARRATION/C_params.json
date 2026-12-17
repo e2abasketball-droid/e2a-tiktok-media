@@ -1,0 +1,7 @@
+{
+ "model_id": "eleven_v4",
+ "voice_id": "9rR45HW0vcBmpCbkc4m9",
+ "generations_count": 1,
+ "prompt": "[curious, playful] What if your sports content could look like this? Or this? Or even this? [confident, punchy] Real stories. Real athletes. Real-game analysis. Digital worlds. One creative studio. [slower, inviting] Built around your club. Your colours. Your identity. Your story. Your sport. Your identity. Our creativity. So, one question. What if your sports content could look like this?",
+ "_note": "leave voice_settings unset (the approved V3 take used the connector defaults); never re-run a call to retry"
+}

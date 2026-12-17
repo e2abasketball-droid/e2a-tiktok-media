@@ -1,0 +1,51 @@
+{
+ "duration": 6.0,
+ "segs": [
+  {
+   "kind": "profile",
+   "from": 0,
+   "to": 6.0,
+   "cards": [
+    {
+     "src": "studio2/clips/laieta.mp4",
+     "at": 0.5
+    },
+    {
+     "src": "studio2/clips/pf1.mp4",
+     "at": 2.0
+    },
+    {
+     "src": "studio2/clips/elev_clean.mp4",
+     "at": 14.0
+    },
+    {
+     "src": "studio2/clips/gym.mp4",
+     "at": 22.0
+    },
+    {
+     "src": "studio2/clips/miami.mp4",
+     "at": 10.0
+    },
+    {
+     "src": "studio2/clips/euroway.mp4",
+     "at": 14.0
+    }
+   ]
+  }
+ ],
+ "titles": [
+  {
+   "from": 2.2,
+   "to": 6.0,
+   "lines": [
+    "MAKING THE",
+    "GAME VISUAL."
+   ],
+   "accent": [
+    1
+   ],
+   "pos": "lower",
+   "size": 118
+  }
+ ]
+}

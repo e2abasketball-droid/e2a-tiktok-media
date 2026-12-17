@@ -1,0 +1,41 @@
+{
+ "duration": 6.0,
+ "segs": [
+  {
+   "kind": "full",
+   "from": 0,
+   "to": 3.2,
+   "src": "studio2/clips/hammer.mp4",
+   "at": 3.0,
+   "label": "3D"
+  },
+  {
+   "kind": "full",
+   "from": 3.2,
+   "to": 6.0,
+   "src": "studio2/clips/hammer.mp4",
+   "at": 13.4,
+   "label": "3D",
+   "trans": "mask",
+   "under": {
+    "src": "studio2/clips/hammer.mp4",
+    "at": 6.2
+   }
+  }
+ ],
+ "titles": [
+  {
+   "from": 0.4,
+   "to": 6.0,
+   "lines": [
+    "DIGITAL",
+    "WORLDS."
+   ],
+   "accent": [
+    1
+   ],
+   "pos": "lower",
+   "size": 118
+  }
+ ]
+}

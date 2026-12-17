@@ -1,0 +1,41 @@
+{
+ "duration": 6.0,
+ "segs": [
+  {
+   "kind": "full",
+   "from": 0,
+   "to": 3.0,
+   "src": "studio2/clips/elev_clean.mp4",
+   "at": 7.4,
+   "label": "REAL-GAME ANALYSIS"
+  },
+  {
+   "kind": "full",
+   "from": 3.0,
+   "to": 6.0,
+   "src": "studio2/clips/miami.mp4",
+   "at": 4.4,
+   "label": "TACTICAL ANIMATION",
+   "trans": "line",
+   "under": {
+    "src": "studio2/clips/elev_clean.mp4",
+    "at": 10.4
+   }
+  }
+ ],
+ "titles": [
+  {
+   "from": 0.4,
+   "to": 6.0,
+   "lines": [
+    "THE GAME,",
+    "EXPLAINED."
+   ],
+   "accent": [
+    1
+   ],
+   "pos": "lower",
+   "size": 118
+  }
+ ]
+}

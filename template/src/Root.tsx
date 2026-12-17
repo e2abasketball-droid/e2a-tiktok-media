@@ -14,6 +14,7 @@ import {ChoreoLab} from './t3d/ChoreoLab';
 import euroA from '../tactical/plays/euro-a.json';
 import {Tactical3D, tactical3dDuration} from './t3d/Tactical3D';
 import {E2ALearn} from './learn/E2ALearn';
+import {StudioV2, studioV2Duration, V2Props} from './studio/v2/StudioV2';
 import {StudioReel, studioDuration} from './studio/StudioReel';
 import type {StudioProps} from './studio/StudioReel';
 import {staggerEpisode, staggerEpisodeV2} from './t3d/episode';
@@ -38,6 +39,9 @@ const Daily: React.FC<DailyProps> = ({n, words}) => {
 export const Root: React.FC = () => (
   <>
     {/* E2A Studio launch campaign (17 Dec 2026): reels A/B/C, stories, teaser; render with --props=<studio>.json */}
+    <Composition id="StudioV2" component={StudioV2 as unknown as React.FC<Record<string, unknown>>} durationInFrames={300} fps={FPS} width={1080} height={1920}
+      defaultProps={{duration: 10, segs: []} as unknown as Record<string, unknown>}
+      calculateMetadata={({props}) => ({durationInFrames: studioV2Duration(props as unknown as V2Props)})} />
     <Composition id="StudioReel" component={StudioReel as unknown as React.FC<Record<string, unknown>>} durationInFrames={300} fps={FPS} width={1080} height={1920}
       defaultProps={{duration: 10, shots: []} as unknown as Record<string, unknown>}
       calculateMetadata={({props}) => ({durationInFrames: studioDuration(props as unknown as StudioProps)})} />

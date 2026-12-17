@@ -1,0 +1,193 @@
+{
+ "laieta.mp4": {
+  "what": "Europa vs Laietà \"1922\" reel (E2A original, published IG)",
+  "source": "Owner WhatsApp copy 17 Dec (576x1024, upscaled). Higher-res export NOT recovered",
+  "rights_note": "E2A own production. Founders on camera (E2A). Archive 1922 photo: rights/attribution unverified. Burned captions from source.",
+  "status": "OK with caveats",
+  "used_in": [
+   "A_V2_COMMERCIAL",
+   "A_V2_INTERNAL",
+   "B_V2_COMMERCIAL",
+   "B_V2_INTERNAL",
+   "C_V2_COMMERCIAL",
+   "C_V2_INTERNAL",
+   "Story_01_Your_Content",
+   "Story_02_Real_Stories",
+   "Story_07_Community"
+  ]
+ },
+ "gym.mp4": {
+  "what": "Three strength exercises reel (two players)",
+  "source": "Drive 1mNTDVz1lEEj2zKE8vib2Gcs52lrZoJbP (gym.mov 1440x2560)",
+  "rights_note": "E2A own footage. PLAYER CONSENT for commercial ad use pending (two named players).",
+  "status": "PENDING consent",
+  "used_in": [
+   "A_V2_COMMERCIAL",
+   "A_V2_INTERNAL",
+   "B_V2_COMMERCIAL",
+   "B_V2_INTERNAL",
+   "C_V2_COMMERCIAL",
+   "C_V2_INTERNAL",
+   "Story_03_Real_Athletes",
+   "Story_07_Community",
+   "Story_08_Work_With_E2A"
+  ]
+ },
+ "elev_clean.mp4": {
+  "what": "Curry Elevator Screen - clean 3D reconstruction plate (V2)",
+  "source": "/mnt/project-files/tactical-studio/E2A_WARRIORS_ELEVATOR_SCREEN/V2/clean_3d/",
+  "rights_note": "E2A original 3D; no NBA footage. Subject is a real NBA play (Warriors) - no team marks shown in the clip used.",
+  "status": "OK",
+  "used_in": [
+   "A_V2_COMMERCIAL",
+   "A_V2_INTERNAL",
+   "B_V2_COMMERCIAL",
+   "C_V2_COMMERCIAL",
+   "C_V2_INTERNAL",
+   "Story_04_The_Game_Explained",
+   "Story_07_Community"
+  ]
+ },
+ "elev_v2_INTERNAL.mp4": {
+  "what": "Curry Elevator V2 with real NBA broadcast footage",
+  "source": "/mnt/project-files/tactical-studio/E2A_WARRIORS_ELEVATOR_SCREEN/V2/ (INTERNAL_PREVIEW)",
+  "rights_note": "Unlicensed NBA broadcast compilation + team marks. INTERNAL REFERENCE ONLY.",
+  "status": "NOT CLEARED",
+  "used_in": [
+   "A_V2_INTERNAL",
+   "B_V2_INTERNAL",
+   "C_V2_INTERNAL"
+  ]
+ },
+ "hammer.mp4": {
+  "what": "Spurs Hammer Action V3 clean 3D reconstruction",
+  "source": "/mnt/project-files/tactical-studio/E2A_SPURS_HAMMER_ACTION/V3/",
+  "rights_note": "E2A original 3D, no graphics, no NBA footage (720p source upscaled).",
+  "status": "OK",
+  "used_in": [
+   "A_V2_COMMERCIAL",
+   "A_V2_INTERNAL",
+   "B_V2_COMMERCIAL",
+   "B_V2_INTERNAL",
+   "C_V2_COMMERCIAL",
+   "C_V2_INTERNAL",
+   "Story_05_Digital_Worlds",
+   "Story_09_Poll_Qualification"
+  ]
+ },
+ "miami.mp4": {
+  "what": "Miami Action master (3D tactical)",
+  "source": "/mnt/project-files/tactical-studio/E2A_MIAMI_ACTION/",
+  "rights_note": "E2A original 3D.",
+  "status": "OK",
+  "used_in": [
+   "A_V2_COMMERCIAL",
+   "A_V2_INTERNAL",
+   "B_V2_COMMERCIAL",
+   "B_V2_INTERNAL",
+   "C_V2_COMMERCIAL",
+   "C_V2_INTERNAL",
+   "Story_04_The_Game_Explained",
+   "Story_07_Community"
+  ]
+ },
+ "euroway.mp4": {
+  "what": "The European Way - NBA documentary V02",
+  "source": "/mnt/project-files/E2A_THE_EUROPEAN_WAY_NBA_DOCUMENTARY/V02/",
+  "rights_note": "E2A edit; some segments show athlete photos (Commons CC, credited) and the NBA mark. Used only in gallery cards; frames used are mostly map/typography, but athlete likeness and NBA logo appear in some cards: review before publishing.",
+  "status": "REVIEW",
+  "used_in": [
+   "A_V2_COMMERCIAL",
+   "A_V2_INTERNAL",
+   "B_V2_COMMERCIAL",
+   "B_V2_INTERNAL",
+   "C_V2_COMMERCIAL",
+   "C_V2_INTERNAL",
+   "Story_02_Real_Stories",
+   "Story_07_Community"
+  ]
+ },
+ "pf1.mp4": {
+  "what": "Twirl Action V2 3D",
+  "source": "E2A_TWIRL_ACTION",
+  "rights_note": "E2A original 3D.",
+  "status": "OK",
+  "used_in": [
+   "A_V2_COMMERCIAL",
+   "A_V2_INTERNAL",
+   "C_V2_COMMERCIAL",
+   "C_V2_INTERNAL",
+   "Story_07_Community"
+  ]
+ },
+ "pf3.mp4": {
+  "what": "1-3-1 Zone Explained",
+  "source": "E2A_THE_1_3_1_ZONE_EXPLAINED",
+  "rights_note": "E2A original animation.",
+  "status": "OK",
+  "used_in": [
+   "B_V2_COMMERCIAL",
+   "B_V2_INTERNAL",
+   "C_V2_COMMERCIAL",
+   "C_V2_INTERNAL"
+  ]
+ },
+ "pf6.mp4": {
+  "what": "Hide in Games V4 (character story)",
+  "source": "hide-in-games-v4",
+  "rights_note": "E2A original animation.",
+  "status": "OK",
+  "used_in": [
+   "B_V2_COMMERCIAL",
+   "B_V2_INTERNAL"
+  ]
+ },
+ "p_h0.mp4": {
+  "what": "Twirl V2 clean 3D plate, E2A kit",
+  "source": "rendered 17 Dec (Twirl V2 plates)",
+  "rights_note": "E2A original 3D.",
+  "status": "OK",
+  "used_in": [
+   "A_V2_COMMERCIAL",
+   "A_V2_INTERNAL",
+   "Story_06_Your_Identity"
+  ]
+ },
+ "v_h0.mp4": {
+  "what": "Same plate, VALLENCOURT concept kit + court crest",
+  "source": "rendered 17 Dec (kitSet vallencourt)",
+  "rights_note": "E2A original 3D, fictional club.",
+  "status": "OK",
+  "used_in": [
+   "A_V2_COMMERCIAL",
+   "A_V2_INTERNAL",
+   "C_V2_COMMERCIAL",
+   "C_V2_INTERNAL",
+   "Story_06_Your_Identity"
+  ]
+ },
+ "m_ov.mp4": {
+  "what": "Top view plate, MERIDIAN concept kit + court crest",
+  "source": "rendered 17 Dec (kitSet meridian)",
+  "rights_note": "E2A original 3D, fictional club.",
+  "status": "OK",
+  "used_in": [
+   "A_V2_COMMERCIAL",
+   "A_V2_INTERNAL",
+   "B_V2_COMMERCIAL",
+   "B_V2_INTERNAL",
+   "C_V2_COMMERCIAL",
+   "C_V2_INTERNAL"
+  ]
+ },
+ "e_ov.mp4": {
+  "what": "Top view plate, E2A kit",
+  "source": "rendered 17 Dec",
+  "rights_note": "E2A original 3D.",
+  "status": "OK",
+  "used_in": [
+   "C_V2_COMMERCIAL",
+   "C_V2_INTERNAL"
+  ]
+ }
+}

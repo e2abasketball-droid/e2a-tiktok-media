@@ -1,0 +1,28 @@
+{
+ "duration": 6.0,
+ "segs": [
+  {
+   "kind": "full",
+   "from": 0,
+   "to": 6.0,
+   "src": "studio2/clips/gym.mp4",
+   "at": 19.4,
+   "label": "TRAINING"
+  }
+ ],
+ "titles": [
+  {
+   "from": 0.4,
+   "to": 6.0,
+   "lines": [
+    "REAL",
+    "ATHLETES."
+   ],
+   "accent": [
+    1
+   ],
+   "pos": "lower",
+   "size": 118
+  }
+ ]
+}

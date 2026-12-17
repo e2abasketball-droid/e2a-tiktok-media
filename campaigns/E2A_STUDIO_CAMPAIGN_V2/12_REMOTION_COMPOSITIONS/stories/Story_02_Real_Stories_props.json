@@ -1,0 +1,41 @@
+{
+ "duration": 6.0,
+ "segs": [
+  {
+   "kind": "full",
+   "from": 0,
+   "to": 3.0,
+   "src": "studio2/clips/laieta.mp4",
+   "at": 25.5,
+   "label": "DOCUMENTARY"
+  },
+  {
+   "kind": "full",
+   "from": 3.0,
+   "to": 6.0,
+   "src": "studio2/clips/euroway.mp4",
+   "at": 14.0,
+   "label": "STORYTELLING",
+   "trans": "line",
+   "under": {
+    "src": "studio2/clips/laieta.mp4",
+    "at": 28.5
+   }
+  }
+ ],
+ "titles": [
+  {
+   "from": 0.4,
+   "to": 6.0,
+   "lines": [
+    "REAL",
+    "STORIES."
+   ],
+   "accent": [
+    1
+   ],
+   "pos": "lower",
+   "size": 118
+  }
+ ]
+}

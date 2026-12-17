@@ -1,0 +1,61 @@
+{
+ "duration": 7.0,
+ "segs": [
+  {
+   "kind": "crest",
+   "from": 0,
+   "to": 2.6,
+   "brand": {
+    "id": "vallencourt",
+    "name": "VALLENCOURT",
+    "handle": "vallencourt.bc",
+    "bg": "#13213F",
+    "fg": "#F2EBDD",
+    "accent": "#B8995A",
+    "kicker": "MATCHDAY",
+    "crest": "studio2/brands/vallencourt_crest.png",
+    "mono": "studio2/brands/vallencourt_monogram.png",
+    "word": "studio2/brands/vallencourt_wordmark_light.png"
+   },
+   "src": "studio2/clips/p_h0.mp4",
+   "at": 0.2
+  },
+  {
+   "kind": "brandwipe",
+   "from": 2.6,
+   "to": 7.0,
+   "brand": {
+    "id": "vallencourt",
+    "name": "VALLENCOURT",
+    "handle": "vallencourt.bc",
+    "bg": "#13213F",
+    "fg": "#F2EBDD",
+    "accent": "#B8995A",
+    "kicker": "MATCHDAY",
+    "crest": "studio2/brands/vallencourt_crest.png",
+    "mono": "studio2/brands/vallencourt_monogram.png",
+    "word": "studio2/brands/vallencourt_wordmark_light.png"
+   },
+   "src": "studio2/clips/p_h0.mp4",
+   "src2": "studio2/clips/v_h0.mp4",
+   "at": 0.3,
+   "wipeAt": 0.6
+  }
+ ],
+ "titles": [
+  {
+   "from": 3.6,
+   "to": 7.0,
+   "lines": [
+    "YOUR CLUB.",
+    "YOUR COLOURS."
+   ],
+   "accent": [
+    1
+   ],
+   "pos": "lower",
+   "size": 118,
+   "color": "#F2EBDD"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "A_Reference_UNLICENSED": {
+  "integrated_lufs": -14.1,
+  "true_peak_dbfs_approx": -1.7
+ },
+ "A_Clean": {
+  "integrated_lufs": -14.2,
+  "true_peak_dbfs_approx": -1.7
+ },
+ "A_MusicFree": {
+  "integrated_lufs": -14.2,
+  "true_peak_dbfs_approx": -1.7
+ },
+ "B_Reference_UNLICENSED": {
+  "integrated_lufs": -14.2,
+  "true_peak_dbfs_approx": -1.7
+ },
+ "B_Clean": {
+  "integrated_lufs": -14.2,
+  "true_peak_dbfs_approx": -1.7
+ },
+ "B_MusicFree": {
+  "integrated_lufs": -14.1,
+  "true_peak_dbfs_approx": -1.7
+ },
+ "C_Reference_UNLICENSED": {
+  "integrated_lufs": -14.1,
+  "true_peak_dbfs_approx": -1.6
+ },
+ "C_Clean": {
+  "integrated_lufs": -14.1,
+  "true_peak_dbfs_approx": -1.7
+ },
+ "C_MusicFree": {
+  "integrated_lufs": -14.1,
+  "true_peak_dbfs_approx": -1.7
+ }
+}

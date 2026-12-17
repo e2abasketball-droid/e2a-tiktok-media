@@ -1,0 +1,30 @@
+{
+ "duration": 7.0,
+ "segs": [
+  {
+   "kind": "mock",
+   "from": 0,
+   "to": 7.0,
+   "brand": {
+    "id": "vertex",
+    "name": "VERTEX",
+    "handle": "vertex.hoops",
+    "bg": "#0C0C0D",
+    "fg": "#FFFFFF",
+    "accent": "#C6FF3D",
+    "kicker": "TRAINING",
+    "crest": "studio2/brands/vertex_crest.png",
+    "mono": "studio2/brands/vertex_monogram.png",
+    "word": "studio2/brands/vertex_wordmark_light.png"
+   },
+   "src": "studio2/clips/gym.mp4",
+   "at": 17.0,
+   "overlay": "training"
+  }
+ ],
+ "cta": {
+  "from": 1.0,
+  "to": 7.0,
+  "top": 560
+ }
+}

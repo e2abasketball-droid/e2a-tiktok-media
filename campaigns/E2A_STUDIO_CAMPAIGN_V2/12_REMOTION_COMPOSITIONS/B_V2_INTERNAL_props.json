@@ -1,0 +1,334 @@
+{
+ "duration": 34.5,
+ "segs": [
+  {
+   "kind": "ig",
+   "src": "studio2/clips/laieta.mp4",
+   "at": 0.0,
+   "likes": [
+    176,
+    213
+   ],
+   "comments": 27,
+   "shares": 47,
+   "caption": "It all started right here.",
+   "user": "e2a_basketball",
+   "from": 0.0,
+   "to": 4.4,
+   "pushAt": 3.25,
+   "pushDur": 1.1
+  },
+  {
+   "kind": "full",
+   "from": 4.4,
+   "to": 7.29,
+   "src": "studio2/clips/laieta.mp4",
+   "at": 4.4,
+   "label": "DOCUMENTARY"
+  },
+  {
+   "kind": "full",
+   "from": 7.29,
+   "to": 9.24,
+   "src": "studio2/clips/laieta.mp4",
+   "at": 25.5,
+   "label": "1922 \u00b7 ARCHIVE"
+  },
+  {
+   "kind": "full",
+   "from": 9.24,
+   "to": 11.61,
+   "src": "studio2/clips/gym.mp4",
+   "at": 21.4,
+   "label": "TRAINING"
+  },
+  {
+   "kind": "full",
+   "src": "studio2/clips/elev_v2_INTERNAL.mp4",
+   "at": 43.0,
+   "label": "REAL-GAME ANALYSIS",
+   "trans": "line",
+   "from": 11.61,
+   "to": 14.09,
+   "under": {
+    "src": "studio2/clips/gym.mp4",
+    "at": 23.77
+   }
+  },
+  {
+   "kind": "full",
+   "from": 14.09,
+   "to": 15.9,
+   "src": "studio2/clips/hammer.mp4",
+   "at": 3.0,
+   "label": "3D",
+   "trans": "mask",
+   "under": {
+    "src": "studio2/clips/elev_v2_INTERNAL.mp4",
+    "at": 45.48
+   }
+  },
+  {
+   "kind": "full",
+   "from": 15.9,
+   "to": 17.6,
+   "src": "studio2/clips/hammer.mp4",
+   "at": 13.4,
+   "label": "3D"
+  },
+  {
+   "kind": "gallery",
+   "from": 17.6,
+   "to": 23.55,
+   "cards": [
+    {
+     "src": "studio2/clips/euroway.mp4",
+     "at": 14.0,
+     "label": "DOCUMENTARY"
+    },
+    {
+     "src": "studio2/clips/gym.mp4",
+     "at": 1.0,
+     "label": "TRAINING"
+    },
+    {
+     "src": "studio2/clips/miami.mp4",
+     "at": 16.0,
+     "label": "TACTICAL ANALYSIS"
+    },
+    {
+     "src": "studio2/clips/pf3.mp4",
+     "at": 6.0,
+     "label": "ANIMATION"
+    },
+    {
+     "src": "studio2/clips/pf6.mp4",
+     "at": 4.0,
+     "label": "STORYTELLING"
+    },
+    {
+     "src": "studio2/clips/hammer.mp4",
+     "at": 20.0,
+     "label": "3D"
+    }
+   ]
+  },
+  {
+   "kind": "crest",
+   "from": 23.55,
+   "to": 26.75,
+   "brand": {
+    "id": "vertex",
+    "name": "VERTEX",
+    "handle": "vertex.hoops",
+    "bg": "#0C0C0D",
+    "fg": "#FFFFFF",
+    "accent": "#C6FF3D",
+    "kicker": "TRAINING",
+    "crest": "studio2/brands/vertex_crest.png",
+    "mono": "studio2/brands/vertex_monogram.png",
+    "word": "studio2/brands/vertex_wordmark_light.png"
+   },
+   "src": "studio2/clips/gym.mp4",
+   "at": 17.0
+  },
+  {
+   "kind": "mock",
+   "from": 26.75,
+   "to": 28.97,
+   "brand": {
+    "id": "vertex",
+    "name": "VERTEX",
+    "handle": "vertex.hoops",
+    "bg": "#0C0C0D",
+    "fg": "#FFFFFF",
+    "accent": "#C6FF3D",
+    "kicker": "TRAINING",
+    "crest": "studio2/brands/vertex_crest.png",
+    "mono": "studio2/brands/vertex_monogram.png",
+    "word": "studio2/brands/vertex_wordmark_light.png"
+   },
+   "src": "studio2/clips/gym.mp4",
+   "at": 21.4,
+   "overlay": "training",
+   "trans": "cut"
+  },
+  {
+   "kind": "mock",
+   "from": 28.97,
+   "to": 33.3,
+   "brand": {
+    "id": "meridian",
+    "name": "MERIDIAN",
+    "handle": "meridian.basketball",
+    "bg": "#5E1A2B",
+    "fg": "#F1E6D2",
+    "accent": "#F1E6D2",
+    "kicker": "BREAKDOWN",
+    "crest": "studio2/brands/meridian_crest.png",
+    "mono": "studio2/brands/meridian_monogram.png",
+    "word": "studio2/brands/meridian_wordmark_light.png"
+   },
+   "src": "studio2/clips/m_ov.mp4",
+   "at": 0.0,
+   "overlay": "breakdown",
+   "trans": "cut"
+  },
+  {
+   "kind": "return",
+   "from": 33.3,
+   "to": 34.5,
+   "brand": {
+    "id": "meridian",
+    "name": "MERIDIAN",
+    "handle": "meridian.basketball",
+    "bg": "#5E1A2B",
+    "fg": "#F1E6D2",
+    "accent": "#F1E6D2",
+    "kicker": "BREAKDOWN",
+    "crest": "studio2/brands/meridian_crest.png",
+    "mono": "studio2/brands/meridian_monogram.png",
+    "word": "studio2/brands/meridian_wordmark_light.png"
+   },
+   "src": "studio2/clips/m_ov.mp4",
+   "at": 3.5,
+   "overlay": "breakdown",
+   "next": {
+    "src": "studio2/clips/laieta.mp4",
+    "at": 0.0
+   }
+  }
+ ],
+ "titles": [
+  {
+   "from": 26.84,
+   "to": 27.78,
+   "lines": [
+    "YOUR",
+    "COLOURS."
+   ],
+   "accent": [
+    1
+   ],
+   "pos": "lower",
+   "color": "#C6FF3D"
+  },
+  {
+   "from": 27.8,
+   "to": 29.1,
+   "lines": [
+    "YOUR",
+    "IDENTITY."
+   ],
+   "accent": [
+    1
+   ],
+   "pos": "lower",
+   "color": "#C6FF3D"
+  },
+  {
+   "from": 29.2,
+   "to": 30.26,
+   "lines": [
+    "YOUR",
+    "STORY."
+   ],
+   "accent": [
+    1
+   ],
+   "pos": "lower",
+   "color": "#F1E6D2"
+  }
+ ],
+ "cta": {
+  "from": 30.25,
+  "to": 33.3,
+  "top": 560
+ },
+ "subs": [
+  {
+   "from": 0.16,
+   "to": 1.68,
+   "text": "Seventy thousand people"
+  },
+  {
+   "from": 1.68,
+   "to": 3.48,
+   "text": "didn't follow us by accident."
+  },
+  {
+   "from": 3.82,
+   "to": 5.6,
+   "text": "They came for the stories."
+  },
+  {
+   "from": 5.6,
+   "to": 7.44,
+   "text": "A game played in Barcelona,"
+  },
+  {
+   "from": 7.44,
+   "to": 9.39,
+   "text": "a hundred and four years ago."
+  },
+  {
+   "from": 9.39,
+   "to": 11.76,
+   "text": "The work that builds real athletes."
+  },
+  {
+   "from": 11.76,
+   "to": 12.84,
+   "text": "The game, explained"
+  },
+  {
+   "from": 12.84,
+   "to": 14.24,
+   "text": "the way coaches see it."
+  },
+  {
+   "from": 14.24,
+   "to": 16.4,
+   "text": "And worlds we build in 3D,"
+  },
+  {
+   "from": 16.4,
+   "to": 18.7,
+   "text": "frame by frame."
+  },
+  {
+   "from": 18.7,
+   "to": 20.98,
+   "text": "Every format has one job."
+  },
+  {
+   "from": 20.98,
+   "to": 24.84,
+   "text": "Make the game impossible to ignore."
+  },
+  {
+   "from": 24.84,
+   "to": 26.92,
+   "text": "Now picture that for your club."
+  },
+  {
+   "from": 30.28,
+   "to": 31.52,
+   "text": "Because when you make the game",
+   "low": true
+  },
+  {
+   "from": 31.52,
+   "to": 33.0,
+   "text": "impossible to ignore,",
+   "low": true
+  },
+  {
+   "from": 33.0,
+   "to": 34.05,
+   "text": "you understand why",
+   "low": true
+  }
+ ],
+ "internal": "INTERNAL REFERENCE \u00b7 NBA FOOTAGE + REFERENCE MUSIC NOT CLEARED \u00b7 DO NOT PUBLISH"
+}

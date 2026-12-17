@@ -43,3 +43,5 @@ campaigns/**/*.mp3
 campaigns/**/*.wav
 campaigns/**/*.mp4
 campaigns/**/*.flac
+# E2A Studio V2 media (17 Dec 2026): source clips are third-party/player footage or large renders, never in the public repo
+template/public/studio2/clips/

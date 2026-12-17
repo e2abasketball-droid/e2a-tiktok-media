@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480" width="400" height="480">
+ <!-- VERTEX HOOPS ACADEMY (fictional, concept by E2A). Black #0C0C0D, electric lime #C6FF3D, white -->
+ <path d="M200 20 L380 140 L330 440 H70 L20 140 Z" fill="#0C0C0D" stroke="#C6FF3D" stroke-width="10" stroke-linejoin="miter"/>
+ <path d="M110 150 L200 330 L290 150" fill="none" stroke="#FFFFFF" stroke-width="30" stroke-linejoin="miter"/>
+ <path d="M200 60 L250 150 H150 Z" fill="#C6FF3D"/>
+ <path d="M80 360 H320" stroke="#C6FF3D" stroke-width="6"/>
+ <text x="200" y="412" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="40" letter-spacing="8" fill="#FFFFFF">VERTEX</text>
+</svg>

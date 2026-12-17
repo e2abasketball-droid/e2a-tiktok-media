@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480" width="400" height="480">
+ <!-- VALLENCOURT BASKETBALL CLUB (fictional, concept by E2A). Navy #13213F, ivory #F2EBDD, muted gold #B8995A -->
+ <defs><clipPath id="sh"><path d="M200 20 L370 70 L370 250 C370 360 290 420 200 460 C110 420 30 360 30 250 L30 70 Z"/></clipPath></defs>
+ <path d="M200 20 L370 70 L370 250 C370 360 290 420 200 460 C110 420 30 360 30 250 L30 70 Z" fill="#13213F" stroke="#B8995A" stroke-width="10"/>
+ <g clip-path="url(#sh)">
+  <!-- architectural arches: heritage colonnade -->
+  <g fill="none" stroke="#F2EBDD" stroke-width="7">
+   <path d="M95 330 V230 A35 35 0 0 1 165 230 V330"/>
+   <path d="M165 330 V215 A35 35 0 0 1 235 215 V330"/>
+   <path d="M235 330 V230 A35 35 0 0 1 305 230 V330"/>
+  </g>
+  <rect x="70" y="330" width="260" height="12" fill="#F2EBDD"/>
+  <circle cx="200" cy="140" r="46" fill="none" stroke="#B8995A" stroke-width="7"/>
+  <path d="M154 140 H246 M200 94 V186 M168 108 C188 128 188 152 168 172 M232 108 C212 128 212 152 232 172" stroke="#B8995A" stroke-width="5" fill="none"/>
+ </g>
+ <text x="200" y="398" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="46" letter-spacing="6" fill="#F2EBDD">VBC</text>
+ <text x="200" y="420" text-anchor="middle" font-family="Barlow Semi Condensed, Arial, sans-serif" font-weight="600" font-size="13" letter-spacing="2" fill="#B8995A">BASKETBALL CLUB</text>
+</svg>

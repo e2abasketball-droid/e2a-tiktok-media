@@ -1,0 +1,37 @@
+{
+ "duration": 6.0,
+ "segs": [
+  {
+   "kind": "ig",
+   "src": "studio2/clips/laieta.mp4",
+   "at": 0.0,
+   "likes": [
+    176,
+    213
+   ],
+   "comments": 27,
+   "shares": 47,
+   "caption": "It all started right here.",
+   "user": "e2a_basketball",
+   "from": 0,
+   "to": 6.0,
+   "pushAt": 9,
+   "pushDur": 1
+  }
+ ],
+ "titles": [
+  {
+   "from": 1.2,
+   "to": 6.0,
+   "lines": [
+    "WHAT IF THIS WAS",
+    "YOUR CONTENT?"
+   ],
+   "accent": [
+    1
+   ],
+   "pos": "lower",
+   "size": 118
+  }
+ ]
+}

@@ -1,0 +1,394 @@
+{
+ "duration": 39.0,
+ "segs": [
+  {
+   "kind": "ig",
+   "src": "studio2/clips/laieta.mp4",
+   "at": 0.0,
+   "likes": [
+    176,
+    213
+   ],
+   "comments": 27,
+   "shares": 47,
+   "caption": "It all started right here.",
+   "user": "e2a_basketball",
+   "from": 0.0,
+   "to": 2.9,
+   "pushAt": 1.85,
+   "pushDur": 1.0
+  },
+  {
+   "kind": "full",
+   "from": 2.9,
+   "to": 3.72,
+   "src": "studio2/clips/laieta.mp4",
+   "at": 2.9,
+   "label": "DOCUMENTARY"
+  },
+  {
+   "kind": "full",
+   "from": 3.72,
+   "to": 5.08,
+   "src": "studio2/clips/gym.mp4",
+   "at": 21.4,
+   "label": "TRAINING"
+  },
+  {
+   "kind": "full",
+   "from": 5.08,
+   "to": 6.76,
+   "src": "studio2/clips/laieta.mp4",
+   "at": 25.5,
+   "label": "STORYTELLING",
+   "grade": "natural"
+  },
+  {
+   "kind": "full",
+   "from": 6.76,
+   "to": 10.52,
+   "src": "studio2/clips/laieta.mp4",
+   "at": 15.2,
+   "grade": "mono"
+  },
+  {
+   "kind": "full",
+   "from": 10.52,
+   "to": 11.96,
+   "src": "studio2/clips/hammer.mp4",
+   "at": 3.0,
+   "label": "3D",
+   "trans": "line",
+   "under": {
+    "src": "studio2/clips/laieta.mp4",
+    "at": 18.96
+   }
+  },
+  {
+   "kind": "full",
+   "src": "studio2/clips/elev_clean.mp4",
+   "at": 7.4,
+   "label": "REAL-GAME ANALYSIS",
+   "trans": "line",
+   "from": 11.96,
+   "to": 16.6,
+   "under": {
+    "src": "studio2/clips/hammer.mp4",
+    "at": 4.44
+   }
+  },
+  {
+   "kind": "gallery",
+   "from": 16.6,
+   "to": 23.7,
+   "cards": [
+    {
+     "src": "studio2/clips/euroway.mp4",
+     "at": 14.0,
+     "label": "DOCUMENTARY"
+    },
+    {
+     "src": "studio2/clips/gym.mp4",
+     "at": 9.0,
+     "label": "EDUCATION"
+    },
+    {
+     "src": "studio2/clips/elev_clean.mp4",
+     "at": 10.5,
+     "label": "ANALYSIS"
+    },
+    {
+     "src": "studio2/clips/miami.mp4",
+     "at": 16.0,
+     "label": "TACTICAL ANIMATION"
+    },
+    {
+     "src": "studio2/clips/hammer.mp4",
+     "at": 13.0,
+     "label": "3D"
+    }
+   ]
+  },
+  {
+   "kind": "profile",
+   "from": 23.7,
+   "to": 28.85,
+   "cards": [
+    {
+     "src": "studio2/clips/laieta.mp4",
+     "at": 0.5
+    },
+    {
+     "src": "studio2/clips/pf1.mp4",
+     "at": 2.0
+    },
+    {
+     "src": "studio2/clips/elev_clean.mp4",
+     "at": 14.0
+    },
+    {
+     "src": "studio2/clips/gym.mp4",
+     "at": 22.0
+    },
+    {
+     "src": "studio2/clips/miami.mp4",
+     "at": 10.0
+    },
+    {
+     "src": "studio2/clips/euroway.mp4",
+     "at": 14.0
+    }
+   ]
+  },
+  {
+   "kind": "crest",
+   "from": 28.85,
+   "to": 31.05,
+   "brand": {
+    "id": "vallencourt",
+    "name": "VALLENCOURT",
+    "handle": "vallencourt.bc",
+    "bg": "#13213F",
+    "fg": "#F2EBDD",
+    "accent": "#B8995A",
+    "kicker": "MATCHDAY",
+    "crest": "studio2/brands/vallencourt_crest.png",
+    "mono": "studio2/brands/vallencourt_monogram.png",
+    "word": "studio2/brands/vallencourt_wordmark_light.png"
+   },
+   "src": "studio2/clips/p_h0.mp4",
+   "at": 0.2
+  },
+  {
+   "kind": "brandwipe",
+   "from": 31.05,
+   "to": 33.1,
+   "brand": {
+    "id": "vallencourt",
+    "name": "VALLENCOURT",
+    "handle": "vallencourt.bc",
+    "bg": "#13213F",
+    "fg": "#F2EBDD",
+    "accent": "#B8995A",
+    "kicker": "MATCHDAY",
+    "crest": "studio2/brands/vallencourt_crest.png",
+    "mono": "studio2/brands/vallencourt_monogram.png",
+    "word": "studio2/brands/vallencourt_wordmark_light.png"
+   },
+   "src": "studio2/clips/p_h0.mp4",
+   "src2": "studio2/clips/v_h0.mp4",
+   "at": 1.2,
+   "wipeAt": 0.9
+  },
+  {
+   "kind": "mock",
+   "from": 33.1,
+   "to": 34.3,
+   "brand": {
+    "id": "vertex",
+    "name": "VERTEX",
+    "handle": "vertex.hoops",
+    "bg": "#0C0C0D",
+    "fg": "#FFFFFF",
+    "accent": "#C6FF3D",
+    "kicker": "TRAINING",
+    "crest": "studio2/brands/vertex_crest.png",
+    "mono": "studio2/brands/vertex_monogram.png",
+    "word": "studio2/brands/vertex_wordmark_light.png"
+   },
+   "src": "studio2/clips/gym.mp4",
+   "at": 17.0,
+   "overlay": "training",
+   "trans": "cut"
+  },
+  {
+   "kind": "mock",
+   "from": 34.3,
+   "to": 38.0,
+   "brand": {
+    "id": "meridian",
+    "name": "MERIDIAN",
+    "handle": "meridian.basketball",
+    "bg": "#5E1A2B",
+    "fg": "#F1E6D2",
+    "accent": "#F1E6D2",
+    "kicker": "BREAKDOWN",
+    "crest": "studio2/brands/meridian_crest.png",
+    "mono": "studio2/brands/meridian_monogram.png",
+    "word": "studio2/brands/meridian_wordmark_light.png"
+   },
+   "src": "studio2/clips/m_ov.mp4",
+   "at": 0.0,
+   "overlay": "breakdown",
+   "trans": "cut"
+  },
+  {
+   "kind": "return",
+   "from": 38.0,
+   "to": 39.0,
+   "brand": {
+    "id": "meridian",
+    "name": "MERIDIAN",
+    "handle": "meridian.basketball",
+    "bg": "#5E1A2B",
+    "fg": "#F1E6D2",
+    "accent": "#F1E6D2",
+    "kicker": "BREAKDOWN",
+    "crest": "studio2/brands/meridian_crest.png",
+    "mono": "studio2/brands/meridian_monogram.png",
+    "word": "studio2/brands/meridian_wordmark_light.png"
+   },
+   "src": "studio2/clips/m_ov.mp4",
+   "at": 3.7,
+   "overlay": "breakdown",
+   "next": {
+    "src": "studio2/clips/laieta.mp4",
+    "at": 0.0
+   }
+  }
+ ],
+ "titles": [
+  {
+   "from": 32.09,
+   "to": 33.11,
+   "lines": [
+    "YOUR",
+    "COLOURS."
+   ],
+   "accent": [
+    1
+   ],
+   "pos": "lower"
+  },
+  {
+   "from": 33.13,
+   "to": 34.31,
+   "lines": [
+    "YOUR",
+    "IDENTITY."
+   ],
+   "accent": [
+    1
+   ],
+   "pos": "lower",
+   "color": "#C6FF3D"
+  },
+  {
+   "from": 34.33,
+   "to": 35.43,
+   "lines": [
+    "YOUR",
+    "STORY."
+   ],
+   "accent": [
+    1
+   ],
+   "pos": "lower",
+   "color": "#F1E6D2"
+  }
+ ],
+ "cta": {
+  "from": 35.35,
+  "to": 38.0,
+  "top": 560
+ },
+ "subs": [
+  {
+   "from": 0.09,
+   "to": 1.8900000000000001,
+   "text": "What if this was your content?"
+  },
+  {
+   "from": 2.49,
+   "to": 3.77,
+   "text": "Real stories."
+  },
+  {
+   "from": 3.77,
+   "to": 5.13,
+   "text": "Real athletes."
+  },
+  {
+   "from": 5.13,
+   "to": 6.81,
+   "text": "Knowledge worth sharing."
+  },
+  {
+   "from": 6.81,
+   "to": 8.89,
+   "text": "But great sport doesn't automatically"
+  },
+  {
+   "from": 8.89,
+   "to": 10.57,
+   "text": "become great content."
+  },
+  {
+   "from": 10.57,
+   "to": 12.01,
+   "text": "That's where we come in."
+  },
+  {
+   "from": 12.01,
+   "to": 14.25,
+   "text": "At E2A, we turn sporting knowledge"
+  },
+  {
+   "from": 14.25,
+   "to": 16.65,
+   "text": "into something people can actually see."
+  },
+  {
+   "from": 16.65,
+   "to": 18.17,
+   "text": "From cinematic storytelling"
+  },
+  {
+   "from": 18.17,
+   "to": 19.61,
+   "text": "and athlete education,"
+  },
+  {
+   "from": 19.61,
+   "to": 21.13,
+   "text": "to real-game analysis,"
+  },
+  {
+   "from": 21.13,
+   "to": 23.85,
+   "text": "tactical animation and advanced 3D."
+  },
+  {
+   "from": 23.85,
+   "to": 24.97,
+   "text": "We've built a community"
+  },
+  {
+   "from": 24.97,
+   "to": 27.05,
+   "text": "of over seventy thousand people"
+  },
+  {
+   "from": 27.05,
+   "to": 30.23,
+   "text": "by making the game visual."
+  },
+  {
+   "from": 30.23,
+   "to": 32.169999999999995,
+   "text": "Now imagine that for your club."
+  },
+  {
+   "from": 35.45,
+   "to": 37.85,
+   "text": "So before you create your next sports video,",
+   "low": true
+  },
+  {
+   "from": 37.85,
+   "to": 38.769999999999996,
+   "text": "ask yourself,",
+   "low": true
+  }
+ ]
+}

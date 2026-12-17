@@ -1,0 +1,29 @@
+{
+ "duration": 7.0,
+ "segs": [
+  {
+   "kind": "full",
+   "from": 0,
+   "to": 7.0,
+   "src": "studio2/clips/hammer.mp4",
+   "at": 8.0,
+   "grade": "cine"
+  }
+ ],
+ "titles": [
+  {
+   "from": 0.3,
+   "to": 7.0,
+   "lines": [
+    "DO YOU WORK FOR",
+    "A CLUB, ACADEMY",
+    "OR ORGANISATION?"
+   ],
+   "accent": [
+    2
+   ],
+   "pos": "top",
+   "size": 118
+  }
+ ]
+}
