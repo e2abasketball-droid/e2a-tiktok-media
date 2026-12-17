@@ -1,0 +1,196 @@
+{
+ "id": "e2a-xout-v2",
+ "note": "Voice first. Measured + simulated; a human listening pass is still required.",
+ "duration": 43.7,
+ "music": {
+  "src": "template/public/xout/music-xout.mp3",
+  "edit_offset": 0.0,
+  "refGainDb": 0.0,
+  "fadeOut": 0.8,
+  "licence": "ElevenLabs Music (paid plan), generated 16 Dec 2026 for THE X-OUT, gen v1zXtnO1Mvyzsuj6OD8p (reused in V2)"
+ },
+ "voice": {
+  "raw": "template/public/xout/nathaniel-xout-v2-raw.mp3",
+  "take": "ElevenLabs flow Fc8R6ifbiOiGtJ2JYq4r, TTS node tf2FCa3nuCHSCo8AuRYm, gen hBKWYnUNwmBob4TojugT (43.96 s, 422 cr). NEVER regenerate.",
+  "chunks": [
+   [
+    0.0,
+    4.08,
+    0.13
+   ],
+   [
+    4.08,
+    6.48,
+    0.4
+   ],
+   [
+    6.48,
+    8.12,
+    0.45
+   ],
+   [
+    8.12,
+    11.91,
+    0.8
+   ],
+   [
+    11.91,
+    14.53,
+    0.95
+   ],
+   [
+    14.53,
+    15.54,
+    1.0
+   ],
+   [
+    15.54,
+    16.82,
+    1.1
+   ],
+   [
+    16.82,
+    20.55,
+    1.3
+   ],
+   [
+    20.55,
+    22.35,
+    1.45
+   ],
+   [
+    22.35,
+    25.0,
+    1.75
+   ],
+   [
+    25.0,
+    28.26,
+    2.15
+   ],
+   [
+    28.26,
+    29.91,
+    2.5
+   ],
+   [
+    29.91,
+    32.27,
+    3.82
+   ],
+   [
+    32.27,
+    34.85,
+    4.15
+   ],
+   [
+    34.85,
+    37.51,
+    4.3
+   ]
+  ]
+ },
+ "automation": [
+  {
+   "t": 0.0,
+   "gainDb": -12.5,
+   "interp": "cosine",
+   "event": "HOOK dialogue",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 4.26,
+   "gainDb": -9.5,
+   "interp": "cosine",
+   "event": "the three goes in (short beat)",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": ""
+  },
+  {
+   "t": 4.584,
+   "gainDb": -12.5,
+   "interp": "cosine",
+   "event": "coach: rotation not finished / THE X-OUT",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 8.62,
+   "gainDb": -8.5,
+   "interp": "cosine",
+   "event": "title beat THE X-OUT (music only, 0.4 s)",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": ""
+  },
+  {
+   "t": 8.984,
+   "gainDb": -12.5,
+   "interp": "cosine",
+   "event": "teaching: low man, two shooters, sink, rotations",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 32.46,
+   "gainDb": -8.5,
+   "interp": "cosine",
+   "event": "GAME SPEED: drive before \"Corner\" (music only, 1.6 s)",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": ""
+  },
+  {
+   "t": 33.964,
+   "gainDb": -12.5,
+   "interp": "cosine",
+   "event": "Corner. Wing. Already there. + quiz",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 41.86,
+   "gainDb": -9.0,
+   "interp": "cosine",
+   "event": "final question hold (music only)",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": ""
+  },
+  {
+   "t": 43.7,
+   "gainDb": -10.0,
+   "interp": "cosine",
+   "event": "end (fade 0.8 s)",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": ""
+  }
+ ],
+ "duck": {
+  "depthDb": 3.0,
+  "attackMs": 90,
+  "releaseMs": 650,
+  "lookaheadMs": 150,
+  "thresholdDb": -42,
+  "maxTotalCutDb": 26
+ },
+ "eq": {
+  "midHz": 2700,
+  "midQ": 0.9,
+  "midCutDb": -7.0,
+  "lowMidHz": 900,
+  "lowMidCutDb": -2.0
+ },
+ "master": {
+  "lufs": -14.0,
+  "limiterDb": -2.3
+ },
+ "mixes": {}
+}

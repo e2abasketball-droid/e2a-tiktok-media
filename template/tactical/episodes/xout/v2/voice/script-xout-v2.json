@@ -1,0 +1,16 @@
+{
+ "title": "E2A Basketball - THE X-OUT V2 (owner brief 16 Dec 2026 23:03Z, revised dialogue script, verbatim)",
+ "flow": "continuous",
+ "narrator": "Nathaniel 9rR45HW0vcBmpCbkc4m9 eleven_v4 (E2A standard)",
+ "note": "Owner V2 script (section 9) performed by ONE Nathaniel take, both roles (player curious and direct, coach calm and authoritative), natural, no exaggerated acting. The two alternative hook lines (section 8, hooks B and C) are appended at the end of the SAME take for the internal hook comparison only. V1 lines could not be reused: every V2 sentence is new wording except three short phrases, and splicing a different take into a new continuous dialogue would not be seamless.",
+ "lines": [
+  ["tag:natural dialogue, curious young player, then calm authoritative coach", "You stopped the layup. So why did they get a wide-open three?"],
+  ["tag:natural basketball dialogue", "Because the rotation wasn't finished. This is the X-Out."],
+  ["tag:natural basketball dialogue", "Watch the low man. He leaves the corner to stop the baseline drive. Now the wing defender has two shooters to cover."],
+  ["tag:natural basketball dialogue", "So what does he do?"],
+  ["tag!confident coach, clear teaching, rising energy", "Sink early. As soon as the pass leaves the driver's hands, he sprints to the corner. The low man recovers to the wing. Two defenders. Two crossing rotations."],
+  ["tag:confident coach", "Don't wait for the catch. Move while the ball is in the air. Now watch it at game speed. Corner. Wing. Already there."],
+  ["tag:confident coach", "Now you're the driver. The low man steps up. What's your read? Finish, corner or wing?"],
+  ["tag:confident coach", "You saved two points. But you just gave up three. One of the smartest defensive rotations in basketball?"]
+ ]
+}

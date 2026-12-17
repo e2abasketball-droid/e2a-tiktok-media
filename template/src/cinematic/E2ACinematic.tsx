@@ -59,7 +59,7 @@ export type Seg =
 export type Sub = {from: number; to: number; text: string};
 export type Emph = {from: number; to: number; text: string; y?: number; size?: number; tone?: 'white' | 'yellow'; mode?: 'mask' | 'track' | 'split'};
 export type Title = {from: number; to: number; lines: string[]; accent?: number[]; y?: number; size?: number; kicker?: string};
-export type Chip = {from: number; to: number; index?: string; text: string; y?: number; size?: number};
+export type Chip = {from: number; to: number; index?: string; text: string; y?: number; size?: number; plate?: boolean};
 export type Mark =
   | {type: 'ring'; from: number; to: number; seg: number; x: number; y: number; r?: number; color?: string; label?: string; labelDy?: number; labelDx?: number; thin?: boolean}
   | {type: 'bar'; from: number; to: number; seg: number; x1: number; y1: number; x2: number; y2: number; color?: string; label?: string}
@@ -388,7 +388,8 @@ const ChipL: React.FC<{c: Chip; t: number}> = ({c, t}) => {
   const k = interpolate(t, [c.from, c.from + 0.3], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
   return (
     <div style={{position: 'absolute', top: c.y ?? 250, width: '100%', textAlign: 'center', opacity: o, transform: `translateY(${(1 - k) * 14}px)`}}>
-      <span style={{fontFamily: BODY, fontWeight: 800, fontSize: c.size ?? 34, letterSpacing: 7, color: PAL.white, textShadow: '0 2px 12px rgba(0,0,0,0.6)'}}>
+      <span style={{fontFamily: BODY, fontWeight: 800, fontSize: c.size ?? 34, letterSpacing: 7, color: PAL.white, textShadow: '0 2px 12px rgba(0,0,0,0.6)',
+        ...(c.plate ? {display: 'inline-block', background: 'rgba(11,28,61,0.82)', padding: '12px 30px 12px 24px', borderRadius: 8, borderLeft: `5px solid ${TH.accent}`} : {})}}>
         {c.index ? <span style={{color: TH.accent, marginRight: 18}}>{c.index}</span> : null}{c.text}
       </span>
     </div>
