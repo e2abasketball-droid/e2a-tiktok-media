@@ -325,9 +325,25 @@ def reframe_centres(spec, clip_times, M, T):
     return np.clip(cx, W / 2, sw - W / 2)
 
 
-def compose(src, cx, W, ycen=900, bg_dim=0.34):
-    """9:16 frame: blurred darkened full frame behind, the crop window full width in the middle band (no warp)"""
+_NAVY_BG = {}
+
+
+def navy_bg():
+    """V002 editorial background: clean navy vertical gradient (#12264D -> #0B1C3D -> #060E20), no blurred copy of the frame"""
+    if 'bg' not in _NAVY_BG:
+        y = np.linspace(0, 1, OH)[:, None]
+        top, mid, bot = np.array([77, 38, 18.]), np.array([61, 28, 11.]), np.array([32, 14, 6.])     # BGR
+        col = np.where(y[..., None] < 0.5, top + (mid - top) * (y[..., None] / 0.5), mid + (bot - mid) * ((y[..., None] - 0.5) / 0.5))
+        _NAVY_BG['bg'] = np.repeat(col, OW, axis=1).astype(np.uint8)
+    return _NAVY_BG['bg']
+
+
+def compose(src, cx, W, ycen=900, bg_dim=0.34, bg='blur', hairline=True, feather=0):
+    """9:16 frame: the crop window full width in the middle band (no warp). bg 'blur' (V001: blurred darkened full frame behind)
+    or 'navy' (V002 editorial layout: clean navy gradient, titles above / subtitles below); feather = px of soft band edge"""
     h, w = src.shape[:2]
+    if bg == 'navy':
+        return _compose_navy(src, cx, W, ycen, hairline, feather)
     small = cv2.resize(src, (w // 4, h // 4), interpolation=cv2.INTER_AREA)
     s = OH / small.shape[0]
     bg = cv2.resize(small, (int(small.shape[1] * s), OH), interpolation=cv2.INTER_LINEAR)
@@ -352,6 +368,86 @@ def compose(src, cx, W, ycen=900, bg_dim=0.34):
     for y in (y0, y1 - 1):
         cv2.line(out, (0, y), (OW, y), COL['gold'], 2, cv2.LINE_AA)
     return out, (a, top, sc)
+
+
+def _compose_navy(src, cx, W, ycen, hairline, feather):
+    h, w = src.shape[:2]
+    a = int(max(0, min(w - int(round(W)), int(round(cx - W / 2)))))
+    W = int(round(W))
+    crop = src[:, a:a + W]
+    sc = OW / W
+    ch = int(round(h * sc))
+    crop = cv2.resize(crop, (OW, ch), interpolation=cv2.INTER_AREA if sc < 1 else cv2.INTER_CUBIC)
+    top = int(round(ycen - ch / 2))
+    out = navy_bg().copy()
+    y0, y1 = max(0, top), min(OH, top + ch)
+    band = crop[y0 - top:y1 - top]
+    if feather > 0:
+        m = np.ones((y1 - y0, 1, 1), np.float32)
+        f = min(feather, (y1 - y0) // 4)
+        ramp = np.linspace(0, 1, f, dtype=np.float32)[:, None, None]
+        if y0 > 0:
+            m[:f] = ramp
+        if y1 < OH:
+            m[-f:] = ramp[::-1]
+        out[y0:y1] = (band * m + out[y0:y1] * (1 - m)).astype(np.uint8)
+    else:
+        out[y0:y1] = band
+    if hairline:
+        for y in (y0, y1 - 1):
+            if 0 < y < OH - 1:
+                cv2.line(out, (0, y), (OW, y), COL['gold'], 2, cv2.LINE_AA)
+    return out, (a, top, sc)
+
+
+_DISPLAY = {}
+
+
+def display_font(size, path=None):
+    """Anton (E2A display face) if available, else Inter Black/Bold"""
+    k = (size, path)
+    if k not in _DISPLAY:
+        for p in [path, os.environ.get('E2A_ANTON'), '/tmp/sp/fonts/Anton.ttf', '/usr/share/fonts/truetype/anton/Anton-Regular.ttf']:
+            if p and os.path.exists(p):
+                _DISPLAY[k] = ImageFont.truetype(p, size)
+                break
+        else:
+            _DISPLAY[k] = font(size, 'Black')
+    return _DISPLAY[k]
+
+
+def draw_type(out, blocks, lt):
+    """E2A kinetic typography in output space (V002 hook / CTA): blocks = [{'from','to','lines':[{'text','size','color','y','pop'}],
+    'fade'}]; a line is fully visible from its block's start (first frame works muted); at 'pop' (local s) it punches in
+    (scale 1.14 -> 1.0 over 0.18 s) - the emphasis on the word the voice says."""
+    live = [b for b in blocks if b.get('from', 0) <= lt <= b.get('to', 1e9)]
+    if not live:
+        return out
+    im = Image.fromarray(cv2.cvtColor(out, cv2.COLOR_BGR2RGB)).convert('RGBA')
+    for b in live:
+        a = env(lt, b.get('from', 0), b.get('to', 1e9), b.get('fade', 0.0) or 0.0) if b.get('fade') else 1.0
+        lay = Image.new('RGBA', im.size, (0, 0, 0, 0))
+        sh = Image.new('RGBA', im.size, (0, 0, 0, 0))
+        d, ds = ImageDraw.Draw(lay), ImageDraw.Draw(sh)
+        for ln in b['lines']:
+            if lt < ln.get('show', -1e9):
+                continue
+            k = 1.0
+            if 'pop' in ln and ln['pop'] <= lt < ln['pop'] + 0.18:
+                k = 1.14 - 0.14 * ease((lt - ln['pop']) / 0.18)
+            size = int(ln['size'] * k)
+            f = display_font(size, ln.get('font'))
+            tw = d.textlength(ln['text'], font=f)
+            x = OW / 2 - tw / 2
+            y = ln['y'] - size * (k - 1) * 0.5
+            col = {'gold': (201, 162, 77), 'white': (255, 255, 255), 'red': (229, 72, 58)}.get(ln.get('color', 'white'), (255, 255, 255))
+            al = int(255 * a)
+            ds.text((x, y + 5), ln['text'], font=f, fill=(0, 0, 0, int(al * 0.6)))
+            d.text((x, y), ln['text'], font=f, fill=col + (al,))
+        from PIL import ImageFilter
+        im = Image.alpha_composite(im, sh.filter(ImageFilter.GaussianBlur(10)))
+        im = Image.alpha_composite(im, lay)
+    return cv2.cvtColor(np.array(im.convert('RGB')), cv2.COLOR_RGB2BGR)
 
 
 def draw_tags(out, tags, xf, fontcache={}):
@@ -415,7 +511,13 @@ def render(spec):
             lt = i / fps
             ct = times[i]
             fi = ct * clip.fps
-            src = clip.frame(round(fi)).copy()
+            if seg.get('blend'):            # V002: fractional clip times (slow motion) blend the two neighbour frames (no stutter)
+                f0 = int(np.floor(fi + 1e-6)); fr = fi - f0
+                src = clip.frame(f0).copy() if fr < 0.08 or fr > 0.92 else cv2.addWeighted(clip.frame(f0), 1 - fr, clip.frame(f0 + 1), fr, 0)
+                if fr > 0.92:
+                    src = clip.frame(f0 + 1).copy()
+            else:
+                src = clip.frame(round(fi)).copy()
             img = src
             tags = []
             for g in seg.get('ov', []):
@@ -446,11 +548,14 @@ def render(spec):
                     c = M.img(fi, [xy])[0]
                     tags.append((c, ov.body_h(fi, xy), g['text'], g.get('tone', 'white'), a, g.get('size', 30)))
             # punch-in (narrower crop) keyed in local time: reframe 'W' keys [[t, W], ...]
-            W = W0
+            W = seg.get('reframe', {}).get('W', W0)
             if seg.get('wkeys'):
                 ks = seg['wkeys']
                 W = float(np.interp(lt, [k[0] for k in ks], [k[1] for k in ks]))
             cx = cxs[i]
+            if seg.get('cxk'):                  # V002: explicit crop-centre keys [[local s, source px], ...] (precomputed, smoothed)
+                ks = seg['cxk']
+                cx = float(np.interp(lt, [k[0] for k in ks], [k[1] for k in ks]))
 
             def _cx(t):          # a player's image x (source px) or a fixed px
                 return float(M.img(fi, [T.at(t['p'], ct)])[0][0]) if 'p' in t else float(t['px'])
@@ -461,7 +566,12 @@ def render(spec):
                 u = ease(float(np.interp(lt, [k[0] for k in ks], [k[1] for k in ks])))
                 cx = cx + (_cx(seg['cx_to']) - cx) * u
             cx = min(max(cx, W / 2), src.shape[1] - W / 2)
-            out, (ax, top, sc) = compose(img, cx, W, ycen)
+            yc = seg.get('ycen', ycen)
+            if seg.get('ykeys'):                # V002: band centre keys [[local s, y], ...] (eased), e.g. to the 3D match position
+                ks = seg['ykeys']
+                yc = float(np.interp(lt, [k[0] for k in ks], [k[1] for k in ks]))
+            out, (ax, top, sc) = compose(img, cx, W, yc, bg=seg.get('bg', spec.get('bg', 'blur')),
+                                         hairline=seg.get('hairline', spec.get('hairline', True)), feather=seg.get('feather', spec.get('feather', 0)))
             if tags:
                 out = draw_tags(out, [((c[0] - ax) * sc, top + (c[1] - bh * 1.12) * sc, text, tone, a, size) for c, bh, text, tone, a, size in tags], None)
             if diss is not None:
@@ -472,6 +582,10 @@ def render(spec):
                     if ok:
                         al = ease((lt - t0) / dz.get('dur', 0.3))
                         out = cv2.addWeighted(out, 1 - al, cv2.resize(f3, (OW, OH)), al, 0)
+            if seg.get('type'):
+                out = draw_type(out, seg['type'], lt)
+            if seg.get('scale', 1) != 1:          # low-res preview
+                pass
             ff.stdin.write(out.tobytes())
         ff.stdin.close()
         ff.wait()

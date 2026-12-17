@@ -1,0 +1,61 @@
+{
+ "version": "master",
+ "fps": 30,
+ "voice": "/tmp/sp2/audio/01_VOICEOVER.wav",
+ "duration": 33.367,
+ "words": "/tmp/sp2/edit-words.json",
+ "events": [
+  {
+   "t": 2.47,
+   "type": "TACTICAL_TRANSITION",
+   "rel_db": -17,
+   "visual": "fast rewind of the real footage",
+   "voice_mode": "under",
+   "anchor": "peak"
+  },
+  {
+   "t": 5.17,
+   "type": "PLAYER_HIGHLIGHT",
+   "rel_db": -18,
+   "visual": "spotlight + gold ring on #10",
+   "voice_mode": "under"
+  },
+  {
+   "t": 6.55,
+   "type": "TACTICAL_TRANSITION",
+   "rel_db": -16,
+   "visual": "dissolve from broadcast into the 3D court",
+   "voice_mode": "under",
+   "anchor": "peak"
+  },
+  {
+   "t": 8.78,
+   "type": "SCREEN_IMPACT",
+   "rel_db": -15,
+   "visual": "BALL SCREEN: #17 runs into #42",
+   "voice_mode": "under"
+  },
+  {
+   "t": 11.13,
+   "type": "SCREEN_IMPACT",
+   "rel_db": -15,
+   "visual": "BACK SCREEN: #10 hits #21",
+   "voice_mode": "under"
+  },
+  {
+   "t": 13.0,
+   "type": "DECISION_FREEZE",
+   "rel_db": -16,
+   "visual": "the dilemma: frozen overhead",
+   "voice_mode": "under"
+  },
+  {
+   "t": 25.93,
+   "type": "TACTICAL_TRANSITION",
+   "rel_db": -16,
+   "visual": "back to the real possession",
+   "voice_mode": "under",
+   "anchor": "peak"
+  }
+ ]
+}
