@@ -1,0 +1,116 @@
+{
+ "spr-real": {
+  "title": "Spain PnR (real possession): #11 stays home -> the ball finds the roller (OPTION A)",
+  "duration": 5.819,
+  "marks": {
+   "start": 0.0,
+   "ATTACK": 1.0,
+   "ballscreen": 1.454,
+   "ballscreen_hit": 1.6,
+   "BALL_SCREEN": 1.454,
+   "backscreen": 2.088,
+   "backscreen_hit": 2.32,
+   "BACK_SCREEN": 2.088,
+   "ROLL": 1.8,
+   "ROLL_END": 3.54,
+   "DRIVE_END": 2.941,
+   "pass": 2.941,
+   "pass_c": 3.301,
+   "PASS": 2.941,
+   "CATCH": 3.301,
+   "layup": 4.219,
+   "layup_in": 4.619,
+   "gather": 3.621,
+   "RIM": 4.219,
+   "end": 5.819
+  },
+  "screens": [
+   {
+    "screener": "O5",
+    "target": "X1",
+    "t_set": 1.454,
+    "t_off": 1.8,
+    "contact": 1.6,
+    "kind": "ball",
+    "legal": true,
+    "hit": true
+   },
+   {
+    "screener": "O2",
+    "target": "X5",
+    "t_set": 2.088,
+    "t_off": 2.62,
+    "contact": 2.32,
+    "kind": "back",
+    "legal": true,
+    "hit": true
+   }
+  ],
+  "claims": [
+   {
+    "type": "open",
+    "player": "O5",
+    "at": "CATCH",
+    "min": 1.2,
+    "says": "#21 caught by the back screen, #11 stays home: the roller catches in space"
+   }
+  ]
+ },
+ "spr-shooter": {
+  "title": "Spain PnR (read from the same start, NOT in the clip): #11 sinks to the roll -> pop for three (OPTION B)",
+  "duration": 6.369,
+  "marks": {
+   "start": 0.0,
+   "ATTACK": 1.0,
+   "ballscreen": 1.454,
+   "ballscreen_hit": 1.6,
+   "BALL_SCREEN": 1.454,
+   "backscreen": 2.088,
+   "backscreen_hit": 2.32,
+   "BACK_SCREEN": 2.088,
+   "ROLL": 1.8,
+   "ROLL_END": 3.917,
+   "X2_SINKS": 2.552,
+   "POP": 2.5,
+   "kick": 3.379,
+   "kick_c": 3.679,
+   "KICK": 3.379,
+   "CATCH": 3.679,
+   "shot": 4.099,
+   "shot_in": 5.169,
+   "SHOT": 4.099,
+   "end": 6.369
+  },
+  "screens": [
+   {
+    "screener": "O5",
+    "target": "X1",
+    "t_set": 1.454,
+    "t_off": 1.8,
+    "contact": 1.6,
+    "kind": "ball",
+    "legal": true,
+    "hit": true
+   },
+   {
+    "screener": "O2",
+    "target": "X5",
+    "t_set": 2.088,
+    "t_off": 2.5,
+    "contact": 2.32,
+    "kind": "back",
+    "legal": true,
+    "hit": true
+   }
+  ],
+  "claims": [
+   {
+    "type": "open",
+    "player": "O2",
+    "at": "shot",
+    "min": 1.5,
+    "says": "#11 sinks to the roll: the back-screener pops open behind the arc"
+   }
+  ]
+ }
+}

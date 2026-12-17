@@ -1,0 +1,74 @@
+{
+ "version": "master",
+ "fps": 30,
+ "voice": "/tmp/sp/audio/01_VOICEOVER.wav",
+ "duration": 37.0,
+ "events": [
+  {
+   "t": 1.833,
+   "type": "DECISION_FREEZE",
+   "rel_db": -15,
+   "visual": "hook: broadcast freezes on the ball screen",
+   "voice_mode": "under"
+  },
+  {
+   "t": 2.4,
+   "type": "PLAYER_HIGHLIGHT",
+   "rel_db": -18,
+   "visual": "spotlight + gold ring on #10, the third player",
+   "voice_mode": "under"
+  },
+  {
+   "t": 6.25,
+   "type": "TACTICAL_TRANSITION",
+   "rel_db": -16,
+   "visual": "dissolve from broadcast into the 3D court",
+   "voice_mode": "under",
+   "anchor": "peak"
+  },
+  {
+   "t": 9.75,
+   "type": "SCREEN_IMPACT",
+   "rel_db": -14,
+   "visual": "SCREEN 01: X1 runs into the ball screen",
+   "voice_mode": "under"
+  },
+  {
+   "t": 12.07,
+   "type": "SCREEN_IMPACT",
+   "rel_db": -14,
+   "visual": "SCREEN 02: back screen hits the roller's defender",
+   "voice_mode": "under"
+  },
+  {
+   "t": 13.62,
+   "type": "DECISION_FREEZE",
+   "rel_db": -16,
+   "visual": "freeze: THE DILEMMA, two arrows appear",
+   "voice_mode": "under"
+  },
+  {
+   "t": 23.0,
+   "type": "TACTICAL_TRANSITION",
+   "rel_db": -16,
+   "visual": "back to the real broadcast",
+   "voice_mode": "under",
+   "anchor": "peak"
+  },
+  {
+   "t": 27.35,
+   "type": "FINAL_REVEAL",
+   "rel_db": -15,
+   "visual": "recap: TWO SCREENS / THREE THREATS / ONE DILEMMA",
+   "voice_mode": "under"
+  },
+  {
+   "t": 34.16,
+   "type": "THREAT_TAG",
+   "rel_db": -18,
+   "visual": "SWITCH? DROP? BLITZ? chips appear",
+   "voice_mode": "under"
+  }
+ ],
+ "words": "/tmp/sp/edit-words.json"
+}
