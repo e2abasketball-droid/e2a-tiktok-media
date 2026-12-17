@@ -22,10 +22,10 @@ CHUNKS = [(0.00, 4.08, 0.13),     # P "You stopped the layup. So why did they ge
           (32.27, 34.85, 4.15),   # P "Now you're the driver. The low man steps up."
           (34.85, 37.51, 4.30)]   # P "What's your read? Finish, corner or wing?"
 DUR = 43.7
-# Trial reel (owner 17 Dec): XOUT2_HOOK=B swaps the opening line for hook B of the SAME take (raw 37.51-41.15), same slot.
+# Trial reel (owner 17 Dec): XOUT2_HOOK=B swaps the opening line for hook B of the SAME take (raw 37.51-41.0, cut before the onset of 'One' at 41.07), same slot.
 HOOK = os.environ.get('XOUT2_HOOK', 'A')
 if HOOK == 'B':
-    CHUNKS = [(37.51, 41.15, 0.13 - 37.51)] + CHUNKS[1:]
+    CHUNKS = [(37.51, 41.0, 0.13 - 37.51)] + CHUNKS[1:]
 RAW = 'xout/nathaniel-xout-v2-raw.mp3'
 HOOK_ALT = {'B': (37.51, 41.13), 'C': (41.13, 44.0)}    # "You saved two points. But you just gave up three." / "One of the smartest ...?"
 _ALL = [w for w in json.load(open(os.path.join(HERE, 'voice', 'words-raw.json')))['words'] if w.get('type', 'word') == 'word']
