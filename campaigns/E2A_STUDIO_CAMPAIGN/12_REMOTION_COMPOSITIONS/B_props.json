@@ -1,0 +1,311 @@
+{
+ "duration": 36.9,
+ "shots": [
+  {
+   "to": 3.56,
+   "src": "studio/p_h0.mp4",
+   "at": 0.2,
+   "grade": "dark",
+   "from": 0.0
+  },
+  {
+   "to": 5.64,
+   "src": "studio/p_h0.mp4",
+   "at": 0.4,
+   "from": 3.56
+  },
+  {
+   "to": 8.76,
+   "src": "studio/pf3.mp4",
+   "at": 13.0,
+   "mode": "phone",
+   "from": 5.64
+  },
+  {
+   "to": 12.28,
+   "src": "studio/p_m.mp4",
+   "at": 2.5,
+   "tag": "COMPLEX TACTICS",
+   "from": 8.76
+  },
+  {
+   "to": 14.65,
+   "src": "studio/ose.mp4",
+   "at": 6.0,
+   "mode": "wipe",
+   "src2": "studio/p_m.mp4",
+   "at2": 0.0,
+   "wipeAt": 13.2,
+   "wipeDur": 1.0,
+   "from": 12.28
+  },
+  {
+   "to": 18.12,
+   "src": "studio/pf6.mp4",
+   "at": 12.5,
+   "mode": "phone",
+   "from": 14.65
+  },
+  {
+   "to": 19.56,
+   "src": "studio/pf4.mp4",
+   "at": 8.5,
+   "mode": "phone",
+   "from": 18.12
+  },
+  {
+   "to": 21.12,
+   "src": "studio/gym.mp4",
+   "at": 25.0,
+   "rate": 0.9,
+   "tag": "HUMAN CREATIVITY",
+   "from": 19.56
+  },
+  {
+   "to": 22.52,
+   "src": "studio/p_a.mp4",
+   "at": 0.6,
+   "tag": "ADVANCED PRODUCTION",
+   "from": 21.12
+  },
+  {
+   "to": 24.44,
+   "src": "studio/p_m.mp4",
+   "at": 0.4,
+   "grade": "dim",
+   "from": 22.52
+  },
+  {
+   "to": 25.16,
+   "src": "studio/p_a.mp4",
+   "at": 3.4,
+   "grade": "dim",
+   "from": 24.44
+  },
+  {
+   "to": 25.92,
+   "src": "studio/p_b.mp4",
+   "at": 0.8,
+   "grade": "dim",
+   "from": 25.16
+  },
+  {
+   "to": 27.04,
+   "src": "studio/p_h0.mp4",
+   "at": 1.2,
+   "grade": "dim",
+   "from": 25.92
+  },
+  {
+   "to": 28.24,
+   "src": "studio/p_m.mp4",
+   "at": 4.2,
+   "grade": "dim",
+   "from": 27.04
+  },
+  {
+   "to": 29.24,
+   "src": "studio/pf2.mp4",
+   "at": 10.5,
+   "mode": "phone",
+   "from": 28.24
+  },
+  {
+   "to": 30.44,
+   "mode": "navy",
+   "from": 29.24
+  },
+  {
+   "to": 31.56,
+   "src": "studio/gym.mp4",
+   "at": 34.95,
+   "rate": 0.7,
+   "from": 30.44
+  },
+  {
+   "to": 34.28,
+   "src": "studio/ose.mp4",
+   "at": 8.0,
+   "grade": "mono",
+   "from": 31.56
+  },
+  {
+   "to": 35.88,
+   "src": "studio/p_a.mp4",
+   "at": 4.6,
+   "from": 34.28
+  },
+  {
+   "to": 36.9,
+   "src": "studio/p_h0.mp4",
+   "at": 0.2,
+   "grade": "dark",
+   "from": 35.88
+  }
+ ],
+ "titles": [
+  {
+   "to": 25.16,
+   "lines": [
+    "Clubs."
+   ],
+   "pos": "center",
+   "size": 150,
+   "from": 24.44
+  },
+  {
+   "to": 25.92,
+   "lines": [
+    "Academies."
+   ],
+   "pos": "center",
+   "size": 150,
+   "from": 25.16
+  },
+  {
+   "to": 27.04,
+   "lines": [
+    "Federations."
+   ],
+   "pos": "center",
+   "size": 150,
+   "from": 25.92
+  },
+  {
+   "to": 28.24,
+   "lines": [
+    "Sports brands."
+   ],
+   "gold": [
+    0
+   ],
+   "pos": "center",
+   "size": 150,
+   "from": 27.04
+  },
+  {
+   "to": 34.24,
+   "lines": [
+    "Attention",
+    "is earned."
+   ],
+   "gold": [
+    1
+   ],
+   "pos": "top",
+   "size": 124,
+   "from": 31.6
+  }
+ ],
+ "subs": [
+  {
+   "from": 3.6,
+   "to": 5.59,
+   "text": "We started with one idea."
+  },
+  {
+   "from": 5.68,
+   "to": 8.8,
+   "text": "Make basketball knowledge impossible to ignore."
+  },
+  {
+   "from": 8.8,
+   "to": 12.31,
+   "text": "We turned complex tactics into visual experiences."
+  },
+  {
+   "from": 12.32,
+   "to": 14.667,
+   "text": "Real courts into digital worlds."
+  },
+  {
+   "from": 14.667,
+   "to": 18.16,
+   "text": "And sporting stories into something people want to watch."
+  },
+  {
+   "from": 18.16,
+   "to": 19.59,
+   "text": "Real expertise."
+  },
+  {
+   "from": 19.6,
+   "to": 21.03,
+   "text": "Human creativity."
+  },
+  {
+   "from": 21.16,
+   "to": 22.56,
+   "text": "Advanced production."
+  },
+  {
+   "from": 22.56,
+   "to": 25.19,
+   "text": "Now we're bringing that same approach to clubs,"
+  },
+  {
+   "from": 25.2,
+   "to": 28.28,
+   "text": "academies, federations and sports brands."
+  },
+  {
+   "from": 28.28,
+   "to": 29.28,
+   "text": "Your knowledge."
+  },
+  {
+   "from": 29.28,
+   "to": 30.48,
+   "text": "Your identity."
+  },
+  {
+   "from": 30.48,
+   "to": 31.6,
+   "text": "Your story."
+  },
+  {
+   "from": 31.6,
+   "to": 34.32,
+   "text": "Because attention isn't something you can ask for."
+  },
+  {
+   "from": 34.32,
+   "to": 35.92,
+   "text": "It's something you earn."
+  },
+  {
+   "from": 35.92,
+   "to": 36.68,
+   "text": "And that's why"
+  }
+ ],
+ "logo": [],
+ "cta": [
+  {
+   "to": 36.9,
+   "big": false,
+   "from": 35.88
+  }
+ ],
+ "identity": [
+  {
+   "to": 30.44,
+   "from": 29.24
+  }
+ ],
+ "concept": [
+  {
+   "to": 30.44,
+   "text": "CONCEPT \u00b7 FICTIONAL CLUB",
+   "from": 29.24
+  }
+ ],
+ "counter": {
+  "to": 3.56,
+  "value": 70000,
+  "label": "PEOPLE FOLLOW E2A",
+  "plus": true,
+  "countDur": 2.2,
+  "from": 0.0
+ }
+}

@@ -1,0 +1,329 @@
+{
+ "duration": 36.0,
+ "shots": [
+  {
+   "to": 2.92,
+   "src": "studio/p_h0.mp4",
+   "at": 0.0,
+   "from": 0.0
+  },
+  {
+   "to": 3.88,
+   "src": "studio/gym.mp4",
+   "at": 25.2,
+   "from": 2.92
+  },
+  {
+   "to": 5.44,
+   "src": "studio/p_a.mp4",
+   "at": 1.4,
+   "from": 3.88
+  },
+  {
+   "to": 8.52,
+   "src": "studio/ose.mp4",
+   "at": 1.0,
+   "mode": "wipe",
+   "src2": "studio/p_m.mp4",
+   "at2": 0.3,
+   "wipeAt": 7.0,
+   "wipeDur": 1.0,
+   "from": 5.44
+  },
+  {
+   "to": 10.48,
+   "src": "studio/p_m.mp4",
+   "at": 3.2,
+   "tag": "VISUAL EXPLANATION",
+   "from": 8.52
+  },
+  {
+   "to": 11.1,
+   "src": "studio/p_a.mp4",
+   "at": 3.5,
+   "tag": "EXPERIENCE",
+   "from": 10.48
+  },
+  {
+   "to": 14.7,
+   "src": "studio/pf6.mp4",
+   "at": 20.0,
+   "mode": "phone",
+   "from": 11.1
+  },
+  {
+   "to": 16.3,
+   "mode": "navy",
+   "from": 14.7
+  },
+  {
+   "to": 17.66,
+   "src": "studio/pf3.mp4",
+   "at": 20.0,
+   "mode": "phone",
+   "from": 16.3
+  },
+  {
+   "to": 18.94,
+   "src": "studio/gym.mp4",
+   "at": 0.8,
+   "from": 17.66
+  },
+  {
+   "to": 20.42,
+   "src": "studio/p_a.mp4",
+   "at": 4.2,
+   "from": 18.94
+  },
+  {
+   "to": 21.18,
+   "src": "studio/ose.mp4",
+   "at": 9.0,
+   "from": 20.42
+  },
+  {
+   "to": 22.06,
+   "src": "studio/pf1.mp4",
+   "at": 12.0,
+   "mode": "phone",
+   "from": 21.18
+  },
+  {
+   "to": 24.34,
+   "src": "studio/p_h0.mp4",
+   "at": 1.0,
+   "from": 22.06
+  },
+  {
+   "to": 27.16,
+   "src": "studio/pf4.mp4",
+   "at": 14.0,
+   "mode": "phone",
+   "from": 24.34
+  },
+  {
+   "to": 28.12,
+   "src": "studio/p_m.mp4",
+   "at": 5.6,
+   "grade": "dim",
+   "from": 27.16
+  },
+  {
+   "to": 29.1,
+   "src": "studio/p_b.mp4",
+   "at": 1.6,
+   "grade": "dim",
+   "from": 28.12
+  },
+  {
+   "to": 29.82,
+   "src": "studio/p_a.mp4",
+   "at": 5.6,
+   "grade": "dim",
+   "from": 29.1
+  },
+  {
+   "to": 30.78,
+   "src": "studio/gym.mp4",
+   "at": 35.0,
+   "from": 29.82
+  },
+  {
+   "to": 31.9,
+   "mode": "navy",
+   "from": 30.78
+  },
+  {
+   "to": 33.36,
+   "src": "studio/p_b.mp4",
+   "at": 2.0,
+   "from": 31.9
+  },
+  {
+   "to": 35.4,
+   "src": "studio/p_m.mp4",
+   "at": 1.0,
+   "grade": "dark",
+   "from": 33.36
+  },
+  {
+   "to": 36.0,
+   "src": "studio/p_h0.mp4",
+   "at": 0.0,
+   "grade": "normal",
+   "from": 35.4
+  }
+ ],
+ "titles": [
+  {
+   "to": 2.9,
+   "lines": [
+    "What if",
+    "your content",
+    "looked like this?"
+   ],
+   "gold": [
+    2
+   ],
+   "pos": "top",
+   "size": 112,
+   "from": 0.12
+  },
+  {
+   "to": 5.44,
+   "lines": [
+    "Or even",
+    "THIS?"
+   ],
+   "gold": [
+    1
+   ],
+   "pos": "top",
+   "size": 150,
+   "from": 3.88
+  },
+  {
+   "to": 28.12,
+   "lines": [
+    "Understood."
+   ],
+   "pos": "center",
+   "size": 150,
+   "from": 27.16
+  },
+  {
+   "to": 29.1,
+   "lines": [
+    "Remembered."
+   ],
+   "pos": "center",
+   "size": 150,
+   "from": 28.12
+  },
+  {
+   "to": 29.82,
+   "lines": [
+    "Seen."
+   ],
+   "gold": [
+    0
+   ],
+   "pos": "center",
+   "size": 170,
+   "from": 29.1
+  }
+ ],
+ "subs": [
+  {
+   "from": 2.96,
+   "to": 3.91,
+   "text": "Or this?"
+  },
+  {
+   "from": 5.52,
+   "to": 8.533,
+   "text": "A real moment becomes a visual explanation."
+  },
+  {
+   "from": 8.533,
+   "to": 11.12,
+   "text": "An explanation becomes an experience."
+  },
+  {
+   "from": 11.12,
+   "to": 14.72,
+   "text": "And a simple story becomes something people remember."
+  },
+  {
+   "from": 14.72,
+   "to": 18.08,
+   "text": "At E2A, we combine real sporting knowledge with human"
+  },
+  {
+   "from": 18.08,
+   "to": 20.427,
+   "text": "creativity and advanced production."
+  },
+  {
+   "from": 20.427,
+   "to": 21.2,
+   "text": "From the court,"
+  },
+  {
+   "from": 21.2,
+   "to": 22.08,
+   "text": "to the screen,"
+  },
+  {
+   "from": 22.08,
+   "to": 24.347,
+   "text": "to entirely new worlds."
+  },
+  {
+   "from": 24.347,
+   "to": 25.6,
+   "text": "Custom sports content,"
+  },
+  {
+   "from": 25.6,
+   "to": 28.07,
+   "text": "for organisations that want to be understood,"
+  },
+  {
+   "from": 28.16,
+   "to": 29.84,
+   "text": "remembered, and seen."
+  },
+  {
+   "from": 29.84,
+   "to": 30.8,
+   "text": "Your sport."
+  },
+  {
+   "from": 30.8,
+   "to": 31.92,
+   "text": "Your identity."
+  },
+  {
+   "from": 31.92,
+   "to": 33.387,
+   "text": "Your imagination."
+  },
+  {
+   "from": 33.387,
+   "to": 34.72,
+   "text": "So before your next video,"
+  },
+  {
+   "from": 34.72,
+   "to": 35.8,
+   "text": "ask yourself:"
+  }
+ ],
+ "logo": [
+  {
+   "to": 16.3,
+   "from": 14.7
+  }
+ ],
+ "cta": [
+  {
+   "to": 35.4,
+   "big": true,
+   "from": 33.36
+  }
+ ],
+ "identity": [
+  {
+   "to": 31.9,
+   "from": 30.78
+  }
+ ],
+ "concept": [
+  {
+   "to": 31.9,
+   "text": "CONCEPT \u00b7 FICTIONAL CLUB",
+   "from": 30.78
+  }
+ ]
+}

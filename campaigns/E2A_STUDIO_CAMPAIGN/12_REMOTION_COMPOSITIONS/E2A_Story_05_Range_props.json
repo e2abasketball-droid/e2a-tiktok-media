@@ -1,0 +1,32 @@
+{
+ "shots": [
+  {
+   "from": 0,
+   "to": 7.0,
+   "src": "studio/ose.mp4",
+   "at": 2.0,
+   "mode": "wipe",
+   "src2": "studio/p_m.mp4",
+   "at2": 0.0,
+   "wipeAt": 2.6,
+   "wipeDur": 1.4
+  }
+ ],
+ "titles": [
+  {
+   "from": 0.3,
+   "to": 7.0,
+   "lines": [
+    "From real courts",
+    "to digital worlds."
+   ],
+   "gold": [
+    1
+   ],
+   "pos": "top",
+   "size": 120
+  }
+ ],
+ "duration": 7.0,
+ "subs": []
+}

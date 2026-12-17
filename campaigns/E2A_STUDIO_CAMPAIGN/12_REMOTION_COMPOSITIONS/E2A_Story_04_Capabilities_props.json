@@ -1,0 +1,43 @@
+{
+ "shots": [
+  {
+   "from": 0,
+   "to": 2.4,
+   "src": "studio/p_m.mp4",
+   "at": 2.6,
+   "tag": "TACTICAL ANIMATION"
+  },
+  {
+   "from": 2.4,
+   "to": 4.8,
+   "src": "studio/p_a.mp4",
+   "at": 0.8,
+   "tag": "CINEMATIC STORYTELLING"
+  },
+  {
+   "from": 4.8,
+   "to": 7.0,
+   "src": "studio/pf6.mp4",
+   "at": 20.0,
+   "mode": "phone"
+  }
+ ],
+ "titles": [
+  {
+   "from": 0.3,
+   "to": 4.75,
+   "lines": [
+    "We make",
+    "the game",
+    "visual."
+   ],
+   "gold": [
+    2
+   ],
+   "pos": "lower",
+   "size": 140
+  }
+ ],
+ "duration": 7.0,
+ "subs": []
+}

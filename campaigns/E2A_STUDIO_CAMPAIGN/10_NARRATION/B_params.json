@@ -1,0 +1,7 @@
+{
+ "model_id": "eleven_v4",
+ "voice_id": "9rR45HW0vcBmpCbkc4m9",
+ "generations_count": 1,
+ "prompt": "[calm confidence, controlled pride] Seventy thousand people didn't follow us by accident. We started with one idea. Make basketball knowledge impossible to ignore. We turned complex tactics into visual experiences. Real courts into digital worlds. And sporting stories into something people want to watch. Real expertise. Human creativity. Advanced production. Now we're bringing that same approach to clubs, academies, federations and sports brands. Your knowledge. Your identity. Your story. Because attention isn't something you can ask for. It's something you earn. And that's why seventy thousand people didn't follow us by accident.",
+ "_note": "leave voice_settings unset (the approved V3 take used the connector defaults); never re-run a call to retry"
+}

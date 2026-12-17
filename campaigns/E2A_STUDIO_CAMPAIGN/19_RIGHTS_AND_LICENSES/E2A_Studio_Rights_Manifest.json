@@ -1,0 +1,24 @@
+{
+  "campaign": "E2A Studio launch - Make Your Game Seen",
+  "version": "V1 2026-12-17",
+  "summary": "Reference versions use an UNCLEARED song and must not be published. Clean versions use E2A-made assets + an ElevenLabs Music instrumental; real footage of people needs consent confirmation before any commercial use.",
+  "assets": [
+    {"id": "music_reference", "file": "E2A_music_reference (1).wav + WhatsApp video", "what": "Who's Lovin' You (neverbadagain Hoodtrap Remix) - The Jackson 5 / neverbadagain (identified from the Spotify UI in the owner's screen recording)",
+     "rights_holders": "Composition: Smokey Robinson (Jobete / Sony Music Publishing); master: Motown / Universal Music Group; remix: apparently unofficial", "status": "NOT CLEARED",
+     "allowed_use": "internal reference edits only (files tagged REFERENCE_UNLICENSED)", "note": "Instagram's in-app music library may offer a licensed version for personal accounts only; business accounts usually get the Sound Collection only. Do not upload the WAV. No licence was bought (owner instruction)."},
+    {"id": "music_original", "file": "11_MUSIC/E2A_Studio_Original_Instrumental_ElevenMusic.mp3", "what": "Original instrumental generated with ElevenLabs Music (eleven_music_v2_5), 60 s, 450 credits", "status": "E2A-generated",
+     "allowed_use": "clean versions", "note": "Commercial use depends on the ElevenLabs plan terms in force for the account; verify the plan allows commercial use before paid promotion."},
+    {"id": "narration", "files": "10_NARRATION/{A,B,C}_take.mp3", "what": "Nathaniel (ElevenLabs voice 9rR45HW0vcBmpCbkc4m9, eleven_v4), E2A permanent narrator", "status": "E2A standard", "allowed_use": "all versions", "note": "Synthetic narrator, not a founder; no founder voice cloning."},
+    {"id": "3d_plates", "what": "Twirl Action V2 3D plates re-rendered clean (no titles) from the E2A engine", "status": "E2A-owned", "allowed_use": "all"},
+    {"id": "portfolio_reels", "what": "E2A's own published/produced 3D reels shown inside a phone frame: Twirl Action V2, The X-Out V2, The 1-3-1 Zone Explained, Stack Pick-and-Roll V2, Hide in Games V4, Eurostep, Break the Zone From Within, Zone Comparison V2",
+     "status": "E2A-owned", "allowed_use": "all", "excluded_on_purpose": ["Veer Action (contains third-party NCAA clip)", "Box Handoff (contains Tenerife vs Galatasaray broadcast clip)", "NBA vs EuroLeague / rim rule reels (league marks)", "Hammer (team name in title)"]},
+    {"id": "gym_reel", "what": "Gym training reel (two players), clean windows 0.3-5.5 s, 25.0-26.5 s, 34.9-36.2 s", "status": "CONSENT TO CONFIRM", "allowed_use": "internal V1; publish only after written promotional consent of the people shown", "note": "Not used in the teaser."},
+    {"id": "ose_court", "what": "OSE indoor court clips (empty court wide shots)", "status": "LOW RISK / CONFIRM VENUE", "note": "People only tiny in the background; confirm venue permission for commercial promotion."},
+    {"id": "logo", "file": "template/public/brand/e2a-logo-2026.png", "status": "E2A-owned"},
+    {"id": "fonts", "what": "Barlow Condensed / Barlow Semi Condensed", "status": "SIL OFL 1.1 (free for commercial use)"},
+    {"id": "concept_crest", "what": "Generic shield crest with placeholder colours, labelled CONCEPT - FICTIONAL CLUB", "status": "E2A-made, fictional, no real club"},
+    {"id": "followers_claim", "what": "'over 70,000' / '70,000 people'", "status": "VERIFIED", "source": "Metricool brand 7681319, Instagram followers 70,212 on 2026-12-16"}
+  ],
+  "not_found": ["Club Laieta / Badalona footage", "founder recordings"],
+  "not_done": ["no publishing", "no licence purchase", "no messages to clients", "no founder impersonation / voice cloning / lip-sync"]
+}

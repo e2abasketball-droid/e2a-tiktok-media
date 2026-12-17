@@ -1,0 +1,26 @@
+{
+ "shots": [
+  {
+   "from": 0,
+   "to": 1,
+   "mode": "navy"
+  }
+ ],
+ "titles": [
+  {
+   "from": 0,
+   "to": 1,
+   "lines": [
+    "Work",
+    "with us"
+   ],
+   "gold": [
+    1
+   ],
+   "pos": "center",
+   "size": 150
+  }
+ ],
+ "duration": 1.0,
+ "subs": []
+}

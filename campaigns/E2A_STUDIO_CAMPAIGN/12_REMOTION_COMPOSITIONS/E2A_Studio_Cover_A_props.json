@@ -1,0 +1,30 @@
+{
+ "shots": [
+  {
+   "from": 0,
+   "to": 1,
+   "src": "studio/ose.mp4",
+   "at": 1.0,
+   "grade": "mono"
+  }
+ ],
+ "titles": [
+  {
+   "from": 0,
+   "to": 1,
+   "lines": [
+    "Make",
+    "them",
+    "stop."
+   ],
+   "gold": [
+    2
+   ],
+   "pos": "center",
+   "size": 230,
+   "kicker": "E2A STUDIO"
+  }
+ ],
+ "duration": 1.0,
+ "subs": []
+}

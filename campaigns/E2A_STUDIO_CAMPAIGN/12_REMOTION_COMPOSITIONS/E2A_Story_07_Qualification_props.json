@@ -1,0 +1,26 @@
+{
+ "shots": [
+  {
+   "from": 0,
+   "to": 7.0,
+   "mode": "navy"
+  }
+ ],
+ "titles": [
+  {
+   "from": 0.3,
+   "to": 7.0,
+   "lines": [
+    "Do you work",
+    "in sport?"
+   ],
+   "gold": [
+    1
+   ],
+   "pos": "top",
+   "size": 150
+  }
+ ],
+ "duration": 7.0,
+ "subs": []
+}

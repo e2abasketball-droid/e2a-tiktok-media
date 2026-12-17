@@ -14,6 +14,8 @@ import {ChoreoLab} from './t3d/ChoreoLab';
 import euroA from '../tactical/plays/euro-a.json';
 import {Tactical3D, tactical3dDuration} from './t3d/Tactical3D';
 import {E2ALearn} from './learn/E2ALearn';
+import {StudioReel, studioDuration} from './studio/StudioReel';
+import type {StudioProps} from './studio/StudioReel';
 import {staggerEpisode, staggerEpisodeV2} from './t3d/episode';
 import {Tactical, tacticalDuration} from './tactical/Tactical';
 import type {TacticalEpisode} from './tactical/edit';
@@ -35,6 +37,10 @@ const Daily: React.FC<DailyProps> = ({n, words}) => {
 
 export const Root: React.FC = () => (
   <>
+    {/* E2A Studio launch campaign (17 Dec 2026): reels A/B/C, stories, teaser; render with --props=<studio>.json */}
+    <Composition id="StudioReel" component={StudioReel as unknown as React.FC<Record<string, unknown>>} durationInFrames={300} fps={FPS} width={1080} height={1920}
+      defaultProps={{duration: 10, shots: []} as unknown as Record<string, unknown>}
+      calculateMetadata={({props}) => ({durationInFrames: studioDuration(props as unknown as StudioProps)})} />
     {/* E2A Premium Sports Motion Graphics Library v1 (2026-12-13, Elevator V2): render with --props=<cinematic>.json */}
     <Composition
       id="E2ACinematic"

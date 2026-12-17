@@ -1,0 +1,118 @@
+{
+ "duration": 16.0,
+ "subs": [],
+ "shots": [
+  {
+   "from": 0,
+   "to": 2.27,
+   "src": "studio/p_h0.mp4",
+   "at": 0.0
+  },
+  {
+   "from": 2.27,
+   "to": 3.41,
+   "src": "studio/p_m.mp4",
+   "at": 2.4,
+   "tag": "TACTICAL ANIMATION"
+  },
+  {
+   "from": 3.41,
+   "to": 4.54,
+   "src": "studio/p_a.mp4",
+   "at": 1.2,
+   "tag": "CINEMATIC 3D"
+  },
+  {
+   "from": 4.54,
+   "to": 5.68,
+   "src": "studio/pf1.mp4",
+   "at": 6.0,
+   "mode": "phone"
+  },
+  {
+   "from": 5.68,
+   "to": 6.82,
+   "src": "studio/pf6.mp4",
+   "at": 20.0,
+   "mode": "phone"
+  },
+  {
+   "from": 6.82,
+   "to": 7.95,
+   "src": "studio/pf2.mp4",
+   "at": 11.0,
+   "mode": "phone"
+  },
+  {
+   "from": 7.95,
+   "to": 9.09,
+   "src": "studio/pf7.mp4",
+   "at": 6.0,
+   "mode": "phone"
+  },
+  {
+   "from": 9.09,
+   "to": 11.36,
+   "src": "studio/ose.mp4",
+   "at": 2.0,
+   "mode": "wipe",
+   "src2": "studio/p_m.mp4",
+   "at2": 0.0,
+   "wipeAt": 9.6,
+   "wipeDur": 1.0
+  },
+  {
+   "from": 11.36,
+   "to": 12.5,
+   "src": "studio/p_a.mp4",
+   "at": 3.6
+  },
+  {
+   "from": 12.5,
+   "to": 16.0,
+   "mode": "navy"
+  }
+ ],
+ "titles": [
+  {
+   "from": 0.2,
+   "to": 2.25,
+   "lines": [
+    "Make your",
+    "game seen."
+   ],
+   "gold": [
+    1
+   ],
+   "pos": "top",
+   "size": 140,
+   "kicker": "E2A STUDIO"
+  },
+  {
+   "from": 9.2,
+   "to": 11.3,
+   "lines": [
+    "Real courts.",
+    "Digital worlds."
+   ],
+   "gold": [
+    1
+   ],
+   "pos": "top",
+   "size": 120
+  }
+ ],
+ "logo": [
+  {
+   "from": 12.5,
+   "to": 13.9
+  }
+ ],
+ "cta": [
+  {
+   "from": 13.9,
+   "to": 16.0,
+   "big": true
+  }
+ ]
+}

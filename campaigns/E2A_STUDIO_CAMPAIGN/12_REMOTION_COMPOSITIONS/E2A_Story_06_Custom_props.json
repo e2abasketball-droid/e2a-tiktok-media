@@ -1,0 +1,39 @@
+{
+ "shots": [
+  {
+   "from": 0,
+   "to": 7.0,
+   "mode": "navy"
+  }
+ ],
+ "identity": [
+  {
+   "from": 0.0,
+   "to": 7.0
+  }
+ ],
+ "concept": [
+  {
+   "from": 0.0,
+   "to": 7.0,
+   "text": "CONCEPT \u00b7 FICTIONAL CLUB"
+  }
+ ],
+ "titles": [
+  {
+   "from": 0.4,
+   "to": 7.0,
+   "lines": [
+    "Built for",
+    "your organisation."
+   ],
+   "gold": [
+    1
+   ],
+   "pos": "top",
+   "size": 116
+  }
+ ],
+ "duration": 7.0,
+ "subs": []
+}

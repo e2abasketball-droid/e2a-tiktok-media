@@ -1,0 +1,29 @@
+{
+ "shots": [
+  {
+   "from": 0,
+   "to": 1,
+   "src": "studio/p_a.mp4",
+   "at": 1.4,
+   "grade": "dim"
+  }
+ ],
+ "titles": [
+  {
+   "from": 0,
+   "to": 1,
+   "lines": [
+    "Built",
+    "different."
+   ],
+   "gold": [
+    1
+   ],
+   "pos": "center",
+   "size": 230,
+   "kicker": "E2A STUDIO"
+  }
+ ],
+ "duration": 1.0,
+ "subs": []
+}

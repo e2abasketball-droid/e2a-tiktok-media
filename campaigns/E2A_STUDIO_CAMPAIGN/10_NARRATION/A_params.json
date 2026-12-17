@@ -1,0 +1,7 @@
+{
+ "model_id": "eleven_v4",
+ "voice_id": "9rR45HW0vcBmpCbkc4m9",
+ "generations_count": 1,
+ "prompt": "[confident, intriguing, close to the listener] Your best content might not exist yet. Not because you lack great players. Or great coaches. Or incredible stories. But because nobody has turned what you know into something people can actually see. That's what we do at E2A. We bring sport to life. Tactical animation. Cinematic storytelling. Custom content, built around your game. Real people. Real sporting knowledge. And a community of over seventy thousand people. Now imagine what we could create for your club, your academy, or your brand. Because even if you already have everything that makes your organisation special, your best content might not exist yet.",
+ "_note": "leave voice_settings unset (the approved V3 take used the connector defaults); never re-run a call to retry"
+}

@@ -1,0 +1,202 @@
+{
+ "generated": "2026-12-17",
+ "note": "Signal-based checks only. Claude cannot listen: no listening test was done; an owner listening pass is still required.",
+ "files": {
+  "E2A_Studio_A_Make_Them_Stop_V1_Clean_Master.mp4": {
+   "duration": 36.4,
+   "video": "h264 1080x1920 30/1",
+   "audio": "aac 48000",
+   "integrated_lufs": -14.2,
+   "true_peak_dbfs": -1.6,
+   "loudness_pass": true,
+   "black_segments_over_0_25s": 0,
+   "stt_first_6s": "Your best content might not exist yet. Not because you lack great players or great coaches or",
+   "stt_last_10s": "Now imagine what we could create for your club, your academy or your brand. Because even if you already have everything that makes your organization special...",
+   "format_pass": true
+  },
+  "E2A_Studio_A_Make_Them_Stop_V1_Clean_TRIAL_VARIANT.mp4": {
+   "duration": 36.42,
+   "video": "h264 1080x1920 30/1",
+   "audio": "aac 48000",
+   "integrated_lufs": -14.7,
+   "true_peak_dbfs": -1.5,
+   "loudness_pass": true,
+   "black_segments_over_0_25s": 0,
+   "format_pass": true
+  },
+  "E2A_Studio_A_Make_Them_Stop_V1_INTERNAL_REFERENCE_MUSIC_NOT_CLEARED.mp4": {
+   "duration": 36.4,
+   "video": "h264 1080x1920 30/1",
+   "audio": "aac 48000",
+   "integrated_lufs": -14.1,
+   "true_peak_dbfs": -1.6,
+   "loudness_pass": true,
+   "black_segments_over_0_25s": 0,
+   "format_pass": true
+  },
+  "E2A_Studio_A_Make_Them_Stop_V1_No_Reference_Music_Voice_Only.mp4": {
+   "duration": 36.4,
+   "video": "h264 1080x1920 30/1",
+   "audio": "aac 48000",
+   "integrated_lufs": -14.1,
+   "true_peak_dbfs": -1.7,
+   "loudness_pass": true,
+   "black_segments_over_0_25s": 0,
+   "format_pass": true
+  },
+  "E2A_Studio_B_70000_Reasons_V1_Clean_Master.mp4": {
+   "duration": 36.9,
+   "video": "h264 1080x1920 30/1",
+   "audio": "aac 48000",
+   "integrated_lufs": -14.2,
+   "true_peak_dbfs": -1.7,
+   "loudness_pass": true,
+   "black_segments_over_0_25s": 0,
+   "stt_first_6s": "70,000 people didn't follow us by accident. We started with one idea. Make by...",
+   "stt_last_10s": "sports brands. Your knowledge, your identity, your story. Because attention isn't something you can ask for, it's something you earn. And that's why",
+   "format_pass": true
+  },
+  "E2A_Studio_B_70000_Reasons_V1_INTERNAL_REFERENCE_MUSIC_NOT_CLEARED.mp4": {
+   "duration": 36.9,
+   "video": "h264 1080x1920 30/1",
+   "audio": "aac 48000",
+   "integrated_lufs": -14.2,
+   "true_peak_dbfs": -1.7,
+   "loudness_pass": true,
+   "black_segments_over_0_25s": 0,
+   "format_pass": true
+  },
+  "E2A_Studio_B_70000_Reasons_V1_No_Reference_Music_Voice_Only.mp4": {
+   "duration": 36.9,
+   "video": "h264 1080x1920 30/1",
+   "audio": "aac 48000",
+   "integrated_lufs": -14.2,
+   "true_peak_dbfs": -1.7,
+   "loudness_pass": true,
+   "black_segments_over_0_25s": 0,
+   "format_pass": true
+  },
+  "E2A_Studio_C_Built_Different_V1_Clean_Master.mp4": {
+   "duration": 36.0,
+   "video": "h264 1080x1920 30/1",
+   "audio": "aac 48000",
+   "integrated_lufs": -14.2,
+   "true_peak_dbfs": -1.6,
+   "loudness_pass": true,
+   "black_segments_over_0_25s": 0,
+   "stt_first_6s": "What if your sports content could look like this or this or even this a real",
+   "stt_last_10s": "that want to be understood, remembered and seen. Your sport, your identity, your imagination. So before your next video, ask yourself.",
+   "format_pass": true
+  },
+  "E2A_Studio_C_Built_Different_V1_INTERNAL_REFERENCE_MUSIC_NOT_CLEARED.mp4": {
+   "duration": 36.0,
+   "video": "h264 1080x1920 30/1",
+   "audio": "aac 48000",
+   "integrated_lufs": -14.2,
+   "true_peak_dbfs": -1.7,
+   "loudness_pass": true,
+   "black_segments_over_0_25s": 0,
+   "format_pass": true
+  },
+  "E2A_Studio_C_Built_Different_V1_No_Reference_Music_Voice_Only.mp4": {
+   "duration": 36.0,
+   "video": "h264 1080x1920 30/1",
+   "audio": "aac 48000",
+   "integrated_lufs": -14.1,
+   "true_peak_dbfs": -1.6,
+   "loudness_pass": true,
+   "black_segments_over_0_25s": 0,
+   "format_pass": true
+  },
+  "E2A_Story_01_Attention.mp4": {
+   "duration": 7.0,
+   "video": "h264 1080x1920 30/1",
+   "audio": "aac 48000",
+   "integrated_lufs": -14.2,
+   "true_peak_dbfs": -1.3,
+   "loudness_pass": true,
+   "black_segments_over_0_25s": 0,
+   "format_pass": true
+  },
+  "E2A_Story_02_Social_Proof.mp4": {
+   "duration": 7.0,
+   "video": "h264 1080x1920 30/1",
+   "audio": "aac 48000",
+   "integrated_lufs": -14.2,
+   "true_peak_dbfs": -1.8,
+   "loudness_pass": true,
+   "black_segments_over_0_25s": 0,
+   "format_pass": true
+  },
+  "E2A_Story_03_Problem.mp4": {
+   "duration": 7.0,
+   "video": "h264 1080x1920 30/1",
+   "audio": "aac 48000",
+   "integrated_lufs": -14.1,
+   "true_peak_dbfs": -1.4,
+   "loudness_pass": true,
+   "black_segments_over_0_25s": 0,
+   "format_pass": true
+  },
+  "E2A_Story_04_Capabilities.mp4": {
+   "duration": 7.0,
+   "video": "h264 1080x1920 30/1",
+   "audio": "aac 48000",
+   "integrated_lufs": -14.2,
+   "true_peak_dbfs": -1.8,
+   "loudness_pass": true,
+   "black_segments_over_0_25s": 0,
+   "format_pass": true
+  },
+  "E2A_Story_05_Range.mp4": {
+   "duration": 7.0,
+   "video": "h264 1080x1920 30/1",
+   "audio": "aac 48000",
+   "integrated_lufs": -14.3,
+   "true_peak_dbfs": -1.7,
+   "loudness_pass": true,
+   "black_segments_over_0_25s": 0,
+   "format_pass": true
+  },
+  "E2A_Story_06_Custom.mp4": {
+   "duration": 7.0,
+   "video": "h264 1080x1920 30/1",
+   "audio": "aac 48000",
+   "integrated_lufs": -14.0,
+   "true_peak_dbfs": -1.9,
+   "loudness_pass": true,
+   "black_segments_over_0_25s": 0,
+   "format_pass": true
+  },
+  "E2A_Story_07_Qualification.mp4": {
+   "duration": 7.0,
+   "video": "h264 1080x1920 30/1",
+   "audio": "aac 48000",
+   "integrated_lufs": -14.0,
+   "true_peak_dbfs": -1.6,
+   "loudness_pass": true,
+   "black_segments_over_0_25s": 0,
+   "format_pass": true
+  },
+  "E2A_Story_08_Contact.mp4": {
+   "duration": 7.0,
+   "video": "h264 1080x1920 30/1",
+   "audio": "aac 48000",
+   "integrated_lufs": -14.3,
+   "true_peak_dbfs": -1.7,
+   "loudness_pass": true,
+   "black_segments_over_0_25s": 0,
+   "format_pass": true
+  },
+  "E2A_Studio_Portfolio_Teaser.mp4": {
+   "duration": 16.0,
+   "video": "h264 1080x1920 30/1",
+   "audio": "aac 48000",
+   "integrated_lufs": -14.2,
+   "true_peak_dbfs": -1.6,
+   "loudness_pass": true,
+   "black_segments_over_0_25s": 0,
+   "format_pass": true
+  }
+ }
+}

@@ -1,0 +1,7 @@
+{
+ "model_id": "eleven_v4",
+ "voice_id": "9rR45HW0vcBmpCbkc4m9",
+ "generations_count": 1,
+ "prompt": "[curious, energetic, building] What if your sports content could look like this? Or this? Or even THIS? A real moment becomes a visual explanation. An explanation becomes an experience. And a simple story becomes something people remember. At E2A, we combine real sporting knowledge with human creativity and advanced production. From the court, to the screen, to entirely new worlds. Custom sports content, for organisations that want to be understood, remembered, and seen. Your sport. Your identity. Your imagination. So before your next video, ask yourself: what if your sports content could look like this?",
+ "_note": "leave voice_settings unset (the approved V3 take used the connector defaults); never re-run a call to retry"
+}

@@ -1,0 +1,21 @@
+{
+ "shots": [
+  {
+   "from": 0,
+   "to": 7.0,
+   "src": "studio/p_m.mp4",
+   "at": 2.4,
+   "grade": "dark"
+  }
+ ],
+ "counter": {
+  "from": 0.2,
+  "to": 7.0,
+  "value": 70000,
+  "label": "PEOPLE. ONE CREATIVE VISION.",
+  "plus": true,
+  "countDur": 2.0
+ },
+ "duration": 7.0,
+ "subs": []
+}

@@ -37,3 +37,9 @@ template/public/triangle/
 template/public/veer/
 template/public/twirl/
 template/public/xout/
+# E2A Studio campaign media (kept in the project folder, never in the public repo)
+template/public/studio/
+campaigns/**/*.mp3
+campaigns/**/*.wav
+campaigns/**/*.mp4
+campaigns/**/*.flac
