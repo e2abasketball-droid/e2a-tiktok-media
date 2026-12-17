@@ -14,7 +14,7 @@ import argparse, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from spainhybrid_lib import (M, GOLD, WHITE, RED, ALL, r3, key, pos, fixed, inv, ring, route, bpath, pin, episode)  # noqa: E402
+from spainhybrid_lib import (M, GOLD, WHITE, RED, ALL, r3, key, pos, fixed, inv, ring, route, bpath, pin, focus, episode)  # noqa: E402
 import spainhybrid_edit as SE  # noqa: E402
 
 LOOK2 = {'lights': 'sport2', 'athletes': 'premium', 'ao': True, 'ss': 1.5, 'tone': 'aces', 'exposure': 0.92}
@@ -75,7 +75,8 @@ def build(bc, clean=False, look=None):
     # ------------------------------------------------ B only: HOOK in 3D (real possession, broadcast side), held on the last frame by the edit
     rm = [[0, 0.0], [1.9, 1.833], [1.967, 1.833]]
     add('b_hook', 'B HOOK (3D broadcast side): ball screen at real speed, frozen on the instant before the back screen', 1.967, 'R', rm,
-        [key(0, cBB), key(1.967, dict(cBB, dist=r3(cBB['dist'] * 0.97)), 'inOut')], [], use='B')
+        [key(0, cBB), key(1.967, dict(cBB, dist=r3(cBB['dist'] * 0.97)), 'inOut')],
+        [ring('O2', 1.6, 1.967, GOLD, 1.05), focus('O2', 1.6, 1.967, 430, 0.38)], scr=[pin('O2', '#10', 1.6, 1.967, tone='mark')], use='B')   # frozen into the B freeze
     # ------------------------------------------------ TO3D: frozen at the hook frame, broadcast camera -> rises to the overhead
     for sid, cam0, use in (('to3d_a', BC, 'A'), ('to3d_b', cBB, 'B')):
         rm = [[0, SE.FREEZE_SRC], [1.0, SE.FREEZE_SRC]]
