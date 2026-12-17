@@ -1,0 +1,61 @@
+{
+ "version": "master",
+ "fps": 30,
+ "voice": "/tmp/mia/audio/01_VOICEOVER.wav",
+ "duration": 35.2,
+ "events": [
+  {
+   "t": 2.0,
+   "type": "SCREEN_IMPACT",
+   "rel_db": -14,
+   "visual": "hook: X2 runs into O5 ball screen",
+   "voice_mode": "under"
+  },
+  {
+   "t": 14.34,
+   "type": "SCREEN_IMPACT",
+   "rel_db": -14,
+   "visual": "slow: X2 hits the ball screen, separation grows",
+   "voice_mode": "under"
+  },
+  {
+   "t": 14.65,
+   "type": "TACTICAL_TRANSITION",
+   "anchor": "peak",
+   "rel_db": -16,
+   "visual": "wipe into READ 1",
+   "voice_mode": "under"
+  },
+  {
+   "t": 18.75,
+   "type": "TACTICAL_TRANSITION",
+   "anchor": "peak",
+   "rel_db": -16,
+   "visual": "wipe into READ 2",
+   "voice_mode": "under"
+  },
+  {
+   "t": 22.75,
+   "type": "TACTICAL_TRANSITION",
+   "anchor": "peak",
+   "rel_db": -16,
+   "visual": "wipe into READ 3",
+   "voice_mode": "under"
+  },
+  {
+   "t": 27.3,
+   "type": "FINAL_REVEAL",
+   "rel_db": -15,
+   "visual": "recap: A/B/C paths reveal",
+   "voice_mode": "under"
+  },
+  {
+   "t": 31.18,
+   "type": "THREAT_TAG",
+   "rel_db": -18,
+   "visual": "red rings on X2/X5/X4 at \"guard\"",
+   "voice_mode": "under"
+  }
+ ],
+ "words": "/tmp/mia/edit-words.json"
+}
