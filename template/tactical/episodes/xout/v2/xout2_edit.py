@@ -22,11 +22,17 @@ CHUNKS = [(0.00, 4.08, 0.13),     # P "You stopped the layup. So why did they ge
           (32.27, 34.85, 4.15),   # P "Now you're the driver. The low man steps up."
           (34.85, 37.51, 4.30)]   # P "What's your read? Finish, corner or wing?"
 DUR = 43.7
+# Trial reel (owner 17 Dec): XOUT2_HOOK=B swaps the opening line for hook B of the SAME take (raw 37.51-41.15), same slot.
+HOOK = os.environ.get('XOUT2_HOOK', 'A')
+if HOOK == 'B':
+    CHUNKS = [(37.51, 41.15, 0.13 - 37.51)] + CHUNKS[1:]
 RAW = 'xout/nathaniel-xout-v2-raw.mp3'
 HOOK_ALT = {'B': (37.51, 41.13), 'C': (41.13, 44.0)}    # "You saved two points. But you just gave up three." / "One of the smartest ...?"
 _ALL = [w for w in json.load(open(os.path.join(HERE, 'voice', 'words-raw.json')))['words'] if w.get('type', 'word') == 'word']
 TAGS = ((0.0, 0.172), (15.69, 15.9))
-WORDS = [w for w in _ALL if not any(a - 1e-6 <= w['start'] and w['end'] <= b + 1e-6 for a, b in TAGS) and w['start'] < 37.51]
+WORDS = [w for w in _ALL if not any(a - 1e-6 <= w['start'] and w['end'] <= b + 1e-6 for a, b in TAGS) and (w['start'] < 37.51 if HOOK == 'A' else (4.08 <= w['start'] < 37.51 or 37.51 <= w['start'] < 41.15))]
+if HOOK == 'B':
+    WORDS = [w for w in WORDS if w['start'] >= 37.51] + [w for w in WORDS if w['start'] < 37.51]
 r3 = lambda x: round(x, 3)
 
 

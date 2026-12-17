@@ -23,6 +23,8 @@ GROUPS = ['You stopped the layup.', 'So why did they get', 'a wide-open three?',
           'The low man recovers to the wing.', 'Two defenders.', 'Two crossing rotations.', "Don't wait for the catch.",
           'Move while the ball is in the air.', 'Now watch it at game speed.', 'Corner.', 'Wing.', 'Already there.',
           "Now you're the driver.", 'The low man steps up.', "What's your read?", 'Finish, corner or wing?']
+if XE.HOOK == 'B':
+    GROUPS = ['You saved two points.', 'But you just', 'gave up three.'] + GROUPS[3:]
 WIPES = (15.6, 27.2, 30.9, 36.4)          # rewind to the successful branch, the replay, game speed, the quiz
 
 
@@ -57,6 +59,8 @@ def build(meta, plates):
     segs = sorted(segs + under, key=lambda s: (s['from'], 0 if s.get('freeze') else 1))
     titles, chips, stamps = [], [], []
     tx = wt('x-out')
+    if XE.HOOK == 'B':      # trial reel: a different opening card over the hook
+        titles.append({'from': 0.25, 'to': 4.45, 'kicker': 'BASKETBALL IQ · DEFENSE', 'lines': ['+2 SAVED.', '+3 ALLOWED.'], 'accent': [1], 'y': 150, 'size': 104})
     titles.append({'from': r3(tx - 0.2), 'to': 9.0, 'kicker': 'E2A BASKETBALL · DEFENSE', 'lines': ['THE', 'X-OUT'], 'accent': [1], 'y': 150, 'size': 118})
     titles.append({'from': 15.65, 'to': r3(wt('sink') - 0.05), 'lines': ['REWIND.'], 'accent': [0], 'y': 150, 'size': 92})
     titles.append({'from': 27.25, 'to': 30.9, 'kicker': 'REPLAY', 'lines': ['BALL IN THE AIR.'], 'accent': [0], 'y': 150, 'size': 92})
