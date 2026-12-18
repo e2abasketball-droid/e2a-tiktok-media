@@ -1,0 +1,329 @@
+{
+ "duration": 33.0,
+ "segs": [
+  {
+   "kind": "ig",
+   "from": 0.0,
+   "to": 3.27,
+   "src": "studio3/clips/laieta4k.mp4",
+   "at": 0.0,
+   "variant": "A",
+   "pushAt": 2.5,
+   "pushDur": 0.77,
+   "countDur": 2.5,
+   "caption": "It all started right here. 1922."
+  },
+  {
+   "kind": "full",
+   "from": 3.27,
+   "to": 4.86,
+   "src": "studio3/clips/laieta4k.mp4",
+   "at": 3.27,
+   "label": "DOCUMENTARY",
+   "sub": "Europa vs Laiet\u00e0 \u00b7 1922"
+  },
+  {
+   "kind": "full",
+   "from": 4.86,
+   "to": 6.51,
+   "src": "studio3/clips/laieta4k.mp4",
+   "at": 25.7,
+   "grade": "natural"
+  },
+  {
+   "kind": "full",
+   "from": 6.51,
+   "to": 8.13,
+   "src": "studio2/clips/gym.mp4",
+   "at": 22.2
+  },
+  {
+   "kind": "full",
+   "from": 8.13,
+   "to": 9.75,
+   "src": "studio3/clips/laieta4k.mp4",
+   "at": 8.2
+  },
+  {
+   "kind": "full",
+   "from": 9.75,
+   "to": 11.25,
+   "src": "studio3/clips/laieta4k.mp4",
+   "at": 18.1
+  },
+  {
+   "kind": "full",
+   "from": 11.25,
+   "to": 12.46,
+   "src": "studio2/clips/gym.mp4",
+   "at": 12.0,
+   "label": "ATHLETE CONTENT"
+  },
+  {
+   "kind": "full",
+   "from": 12.46,
+   "to": 14.3,
+   "src": "studio3/clips/curry_INTERNAL.mp4",
+   "at": 1.6,
+   "label": "GAME ANALYSIS",
+   "sub": "Real game \u00b7 internal reference",
+   "internalTag": "NBA FOOTAGE \u00b7 NOT LICENSED \u00b7 INTERNAL ONLY"
+  },
+  {
+   "kind": "full",
+   "from": 14.3,
+   "to": 15.2,
+   "src": "studio2/clips/hammer.mp4",
+   "at": 2.0,
+   "label": "3D ANIMATION",
+   "trans": "zoom"
+  },
+  {
+   "kind": "full",
+   "from": 15.2,
+   "to": 16.23,
+   "src": "studio2/clips/miami.mp4",
+   "at": 14.95,
+   "label": "TACTICS",
+   "blur": [
+    [
+     140,
+     1455,
+     800,
+     140
+    ]
+   ]
+  },
+  {
+   "kind": "wall",
+   "from": 16.23,
+   "to": 19.47,
+   "statAt": 1.35,
+   "tiles": [
+    {
+     "src": "studio3/clips/laieta4k.mp4",
+     "at": 11.0
+    },
+    {
+     "src": "studio2/clips/pf7.mp4",
+     "at": 22.0
+    },
+    {
+     "src": "studio2/clips/gym.mp4",
+     "at": 33.0
+    },
+    {
+     "src": "studio2/clips/pf3.mp4",
+     "at": 27.0
+    },
+    {
+     "src": "studio2/clips/hammer.mp4",
+     "at": 20.5
+    },
+    {
+     "src": "studio2/clips/pf4.mp4",
+     "at": 13.8
+    }
+   ]
+  },
+  {
+   "kind": "reveal",
+   "from": 19.47,
+   "to": 20.62,
+   "brand": {
+    "id": "vallencourt",
+    "name": "VALLENCOURT",
+    "sub": "BASKETBALL CLUB",
+    "handle": "vallencourt.bc",
+    "bg": "#13213F",
+    "fg": "#F2EBDD",
+    "accent": "#C8A15A",
+    "crest": "studio3/brands/vallencourt_crest.png",
+    "icon": "studio3/brands/vallencourt_icon.png",
+    "lockup": "studio3/brands/vallencourt_lockup.png",
+    "word": "studio3/brands/vallencourt_wordmark_light.png"
+   },
+   "src": "studio3/clips/val_hero.mp4",
+   "at": 0.2
+  },
+  {
+   "kind": "full",
+   "from": 20.62,
+   "to": 23.92,
+   "src": "studio3/clips/val_hero.mp4",
+   "at": 0.3,
+   "brand": {
+    "id": "vallencourt",
+    "name": "VALLENCOURT",
+    "sub": "BASKETBALL CLUB",
+    "handle": "vallencourt.bc",
+    "bg": "#13213F",
+    "fg": "#F2EBDD",
+    "accent": "#C8A15A",
+    "crest": "studio3/brands/vallencourt_crest.png",
+    "icon": "studio3/brands/vallencourt_icon.png",
+    "lockup": "studio3/brands/vallencourt_lockup.png",
+    "word": "studio3/brands/vallencourt_wordmark_light.png"
+   },
+   "overlay": "matchday"
+  },
+  {
+   "kind": "full",
+   "from": 23.92,
+   "to": 24.86,
+   "src": "studio2/clips/gym.mp4",
+   "at": 19.2,
+   "brand": {
+    "id": "vertex",
+    "name": "VERTEX",
+    "sub": "TRAINING",
+    "handle": "vertex.training",
+    "bg": "#1B1D20",
+    "fg": "#FFFFFF",
+    "accent": "#C6FF3D",
+    "crest": "studio3/brands/vertex_icon.png",
+    "icon": "studio3/brands/vertex_icon.png",
+    "lockup": "studio3/brands/vertex_lockup.png",
+    "word": "studio3/brands/vertex_wordmark_light.png"
+   },
+   "overlay": "training",
+   "trans": "push",
+   "blur": [
+    [
+     20,
+     1395,
+     1040,
+     230
+    ]
+   ]
+  },
+  {
+   "kind": "full",
+   "from": 24.86,
+   "to": 25.95,
+   "src": "studio3/clips/val_hero.mp4",
+   "at": 2.6,
+   "brand": {
+    "id": "vallencourt",
+    "name": "VALLENCOURT",
+    "sub": "BASKETBALL CLUB",
+    "handle": "vallencourt.bc",
+    "bg": "#13213F",
+    "fg": "#F2EBDD",
+    "accent": "#C8A15A",
+    "crest": "studio3/brands/vallencourt_crest.png",
+    "icon": "studio3/brands/vallencourt_icon.png",
+    "lockup": "studio3/brands/vallencourt_lockup.png",
+    "word": "studio3/brands/vallencourt_wordmark_light.png"
+   },
+   "overlay": "breakdown"
+  },
+  {
+   "kind": "full",
+   "from": 25.95,
+   "to": 26.76,
+   "src": "studio2/clips/gym.mp4",
+   "at": 24.0
+  },
+  {
+   "kind": "full",
+   "from": 26.76,
+   "to": 27.57,
+   "src": "studio3/clips/laieta4k.mp4",
+   "at": 34.3
+  },
+  {
+   "kind": "full",
+   "from": 27.57,
+   "to": 28.45,
+   "src": "studio2/clips/hammer.mp4",
+   "at": 11.4
+  }
+ ],
+ "cta": {
+  "from": 28.45,
+  "to": 33.0,
+  "lineAt": [
+   0.12,
+   0.32,
+   0.52
+  ],
+  "dmAt": 0.74
+ },
+ "subs": [
+  {
+   "from": 0.21,
+   "to": 2.0,
+   "text": "What makes you stop scrolling?"
+  },
+  {
+   "from": 2.51,
+   "to": 3.79,
+   "text": "Not just a great play."
+  },
+  {
+   "from": 4.08,
+   "to": 5.43,
+   "text": "The way it's told.",
+   "em": "told."
+  },
+  {
+   "from": 6.7,
+   "to": 8.3,
+   "text": "We turn real sport"
+  },
+  {
+   "from": 8.3,
+   "to": 10.12,
+   "text": "into stories people want to watch."
+  },
+  {
+   "from": 10.31,
+   "to": 12.46,
+   "text": "From documentaries and athlete training"
+  },
+  {
+   "from": 12.46,
+   "to": 15.26,
+   "text": "to real-game analysis and 3D animation."
+  },
+  {
+   "from": 15.52,
+   "to": 18.1,
+   "text": "We built a community of over"
+  },
+  {
+   "from": 18.1,
+   "to": 18.767,
+   "text": "70,000 people",
+   "em": "70,000"
+  },
+  {
+   "from": 18.767,
+   "to": 20.200000000000003,
+   "text": "by making the game visual."
+  },
+  {
+   "from": 21.3,
+   "to": 22.534,
+   "text": "Now imagine what that could"
+  },
+  {
+   "from": 22.534,
+   "to": 23.73,
+   "text": "look like for your club,"
+  },
+  {
+   "from": 23.95,
+   "to": 25.73,
+   "text": "your academy, or your brand."
+  },
+  {
+   "from": 25.97,
+   "to": 28.53,
+   "text": "Make your sport impossible to ignore.",
+   "em": "impossible"
+  }
+ ],
+ "internal": "INTERNAL REFERENCE \u00b7 NBA FOOTAGE NOT LICENSED \u00b7 DO NOT PUBLISH"
+}

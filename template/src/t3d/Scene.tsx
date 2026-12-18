@@ -326,7 +326,7 @@ export const Scene3D: React.FC<SceneProps> = ({play, pt, cam, W, H, hide = [], c
       {L2?.lights === 'sport2' ? <SportLights2 focus={W3([cam.target[0] * 0.5, 5.5, 0])} /> : <ArenaLights focus={arena ? W3([0, 5.5, 0]) : W3([cam.target[0] * 0.5, Math.max(2, cam.target[1] * 0.7 + 1.5), 0])} env={arena ? 'arena' : env} />}
       {L2?.ao ? <AOComposer cfg={L2.ao} /> : null}
       <Court3D logo={logo} swish={swish} env={arena || L2?.floor === 'maple2' ? 'arena' : env} netSnap={realismV3(play)} full={(play as {court?: string}).court === 'full'} farBasket={!!(play as {farBasket?: boolean}).farBasket /* 2026-12-08 E2AL-005 opt-in */} noCeiling={!!(play as {noCeiling?: boolean}).noCeiling}
-        rules={(play as {courtRules?: 'fiba' | 'nba'}).courtRules} look={(play as {courtLook?: {paint?: string; word?: string; ink?: string; matte?: number; logoFlip?: boolean}}).courtLook} />
+        rules={(play as {courtRules?: 'fiba' | 'nba'}).courtRules} look={(play as {courtLook?: {paint?: string; word?: string; ink?: string; matte?: number; logoFlip?: boolean; logoY?: number; logoW?: number}}).courtLook} />
       {play.players.map((p, i) => {
         if (hide.includes(p.id)) return null;
         const pp = plan[p.id];

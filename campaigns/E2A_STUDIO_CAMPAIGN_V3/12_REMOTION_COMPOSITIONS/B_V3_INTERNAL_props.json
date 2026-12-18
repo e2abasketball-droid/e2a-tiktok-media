@@ -1,0 +1,323 @@
+{
+ "duration": 31.2,
+ "segs": [
+  {
+   "kind": "ig",
+   "from": 0.0,
+   "to": 3.6,
+   "src": "studio3/clips/laieta4k.mp4",
+   "at": 1.0,
+   "variant": "B",
+   "pushAt": 2.95,
+   "pushDur": 0.65,
+   "countDur": 2.45,
+   "caption": "The first official game in Spain."
+  },
+  {
+   "kind": "full",
+   "from": 3.6,
+   "to": 4.95,
+   "src": "studio3/clips/laieta4k.mp4",
+   "at": 9.6,
+   "label": "DOCUMENTARY",
+   "sub": "Europa vs Laiet\u00e0 \u00b7 1922"
+  },
+  {
+   "kind": "full",
+   "from": 4.95,
+   "to": 6.51,
+   "src": "studio2/clips/gym.mp4",
+   "at": 28.4,
+   "label": "TRAINING",
+   "blur": [
+    [
+     20,
+     1395,
+     1040,
+     230
+    ]
+   ]
+  },
+  {
+   "kind": "full",
+   "from": 6.51,
+   "to": 9.75,
+   "src": "studio3/clips/curry_INTERNAL.mp4",
+   "at": 0.4,
+   "label": "GAME ANALYSIS",
+   "sub": "Real game \u00b7 internal reference",
+   "internalTag": "NBA FOOTAGE \u00b7 NOT LICENSED \u00b7 INTERNAL ONLY"
+  },
+  {
+   "kind": "full",
+   "from": 9.75,
+   "to": 10.95,
+   "src": "studio3/clips/laieta4k.mp4",
+   "at": 26.6,
+   "grade": "natural"
+  },
+  {
+   "kind": "full",
+   "from": 10.95,
+   "to": 12.2,
+   "src": "studio2/clips/miami.mp4",
+   "at": 14.85,
+   "label": "TACTICS",
+   "blur": [
+    [
+     140,
+     1455,
+     800,
+     140
+    ]
+   ]
+  },
+  {
+   "kind": "full",
+   "from": 12.2,
+   "to": 13.56,
+   "src": "studio2/clips/hammer.mp4",
+   "at": 11.0,
+   "label": "3D",
+   "trans": "zoom"
+  },
+  {
+   "kind": "wall",
+   "from": 13.56,
+   "to": 16.23,
+   "statAt": 99,
+   "tiles": [
+    {
+     "src": "studio2/clips/pf1.mp4",
+     "at": 8.0
+    },
+    {
+     "src": "studio3/clips/laieta4k.mp4",
+     "at": 20.0
+    },
+    {
+     "src": "studio2/clips/hammer.mp4",
+     "at": 20.0
+    },
+    {
+     "src": "studio2/clips/gym.mp4",
+     "at": 15.6
+    },
+    {
+     "src": "studio2/clips/pf6.mp4",
+     "at": 20.5
+    },
+    {
+     "src": "studio2/clips/pf7.mp4",
+     "at": 10.0
+    }
+   ]
+  },
+  {
+   "kind": "reveal",
+   "from": 16.23,
+   "to": 17.55,
+   "brand": {
+    "id": "vertex",
+    "name": "VERTEX",
+    "sub": "TRAINING",
+    "handle": "vertex.training",
+    "bg": "#1B1D20",
+    "fg": "#FFFFFF",
+    "accent": "#C6FF3D",
+    "crest": "studio3/brands/vertex_icon.png",
+    "icon": "studio3/brands/vertex_icon.png",
+    "lockup": "studio3/brands/vertex_lockup.png",
+    "word": "studio3/brands/vertex_wordmark_light.png"
+   },
+   "src": "studio2/clips/gym.mp4",
+   "at": 19.0
+  },
+  {
+   "kind": "full",
+   "from": 17.55,
+   "to": 19.47,
+   "src": "studio2/clips/gym.mp4",
+   "at": 19.3,
+   "brand": {
+    "id": "vertex",
+    "name": "VERTEX",
+    "sub": "TRAINING",
+    "handle": "vertex.training",
+    "bg": "#1B1D20",
+    "fg": "#FFFFFF",
+    "accent": "#C6FF3D",
+    "crest": "studio3/brands/vertex_icon.png",
+    "icon": "studio3/brands/vertex_icon.png",
+    "lockup": "studio3/brands/vertex_lockup.png",
+    "word": "studio3/brands/vertex_wordmark_light.png"
+   },
+   "overlay": "training",
+   "blur": [
+    [
+     20,
+     1395,
+     1040,
+     230
+    ]
+   ]
+  },
+  {
+   "kind": "full",
+   "from": 19.47,
+   "to": 21.3,
+   "src": "studio2/clips/gym.mp4",
+   "at": 12.0,
+   "brand": {
+    "id": "vertex",
+    "name": "VERTEX",
+    "sub": "TRAINING",
+    "handle": "vertex.training",
+    "bg": "#1B1D20",
+    "fg": "#FFFFFF",
+    "accent": "#C6FF3D",
+    "crest": "studio3/brands/vertex_icon.png",
+    "icon": "studio3/brands/vertex_icon.png",
+    "lockup": "studio3/brands/vertex_lockup.png",
+    "word": "studio3/brands/vertex_wordmark_light.png"
+   },
+   "overlay": "program"
+  },
+  {
+   "kind": "full",
+   "from": 21.3,
+   "to": 22.71,
+   "src": "studio2/clips/gym.mp4",
+   "at": 22.3
+  },
+  {
+   "kind": "full",
+   "from": 22.71,
+   "to": 23.95,
+   "src": "studio3/clips/laieta4k.mp4",
+   "at": 34.2
+  },
+  {
+   "kind": "full",
+   "from": 23.95,
+   "to": 25.42,
+   "src": "studio3/clips/val_hero.mp4",
+   "at": 1.6,
+   "brand": {
+    "id": "vallencourt",
+    "name": "VALLENCOURT",
+    "sub": "BASKETBALL CLUB",
+    "handle": "vallencourt.bc",
+    "bg": "#13213F",
+    "fg": "#F2EBDD",
+    "accent": "#C8A15A",
+    "crest": "studio3/brands/vallencourt_crest.png",
+    "icon": "studio3/brands/vallencourt_icon.png",
+    "lockup": "studio3/brands/vallencourt_lockup.png",
+    "word": "studio3/brands/vallencourt_wordmark_light.png"
+   },
+   "overlay": "matchday",
+   "trans": "line",
+   "under": {
+    "src": "studio3/clips/laieta4k.mp4",
+    "at": 35.4
+   }
+  }
+ ],
+ "cta": {
+  "from": 25.42,
+  "to": 31.2,
+  "lines": [
+   "BUILT AROUND",
+   "YOUR IDENTITY.",
+   ""
+  ],
+  "lineAt": [
+   0.12,
+   0.32,
+   9
+  ],
+  "dmAt": 2.35
+ },
+ "subs": [
+  {
+   "from": 0.04,
+   "to": 1.04,
+   "text": "70,000 people",
+   "em": "70,000"
+  },
+  {
+   "from": 1.04,
+   "to": 3.37,
+   "text": "didn't follow us by accident."
+  },
+  {
+   "from": 3.64,
+   "to": 5.167,
+   "text": "They came for the stories,"
+  },
+  {
+   "from": 5.167,
+   "to": 6.09,
+   "text": "the training,"
+  },
+  {
+   "from": 6.09,
+   "to": 7.643,
+   "text": "and the details of the game"
+  },
+  {
+   "from": 7.643,
+   "to": 8.719999999999999,
+   "text": "most people miss.",
+   "em": "miss."
+  },
+  {
+   "from": 8.94,
+   "to": 10.3,
+   "text": "Real moments."
+  },
+  {
+   "from": 10.3,
+   "to": 11.6,
+   "text": "Real analysis."
+  },
+  {
+   "from": 11.6,
+   "to": 13.27,
+   "text": "New worlds built in 3D."
+  },
+  {
+   "from": 13.56,
+   "to": 14.093,
+   "text": "At E2A,"
+  },
+  {
+   "from": 14.093,
+   "to": 16.400000000000002,
+   "text": "we make sport worth watching."
+  },
+  {
+   "from": 18.0,
+   "to": 20.38,
+   "text": "Your club already has the stories."
+  },
+  {
+   "from": 20.38,
+   "to": 22.630000000000003,
+   "text": "Your athletes already have the talent."
+  },
+  {
+   "from": 22.79,
+   "to": 24.022,
+   "text": "Let us show the world"
+  },
+  {
+   "from": 24.022,
+   "to": 25.060000000000002,
+   "text": "why they matter.",
+   "em": "matter."
+  }
+ ],
+ "internal": "INTERNAL REFERENCE \u00b7 NBA FOOTAGE NOT LICENSED \u00b7 DO NOT PUBLISH"
+}

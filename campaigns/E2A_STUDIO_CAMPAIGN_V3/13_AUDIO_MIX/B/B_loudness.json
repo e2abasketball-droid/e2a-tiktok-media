@@ -1,0 +1,18 @@
+{
+ "Full_Mix": {
+  "lufs": -14.5,
+  "tp": -2.0
+ },
+ "Music_Free": {
+  "lufs": -15.0,
+  "tp": -2.1
+ },
+ "Stem_Voice": {
+  "lufs": -15.0,
+  "tp": -2.1
+ },
+ "Stem_Music_Ducked": {
+  "lufs": -23.0,
+  "tp": -6.7
+ }
+}

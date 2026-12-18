@@ -1,0 +1,7 @@
+{
+ "model_id": "eleven_v4",
+ "voice_id": "9rR45HW0vcBmpCbkc4m9",
+ "generations_count": 2,
+ "prompt": "[curious, direct, close to the listener] What makes you stop scrolling? [confident, measured] Not just a great play. The way it's told. [warm, energetic] We turn real sport into stories people want to watch. From documentaries and athlete training, to real-game analysis and 3D animation. [proud, grounded] We built a community of over seventy thousand people by making the game visual. [inviting, a little slower] Now imagine what that could look like for your club, your academy, or your brand. [punchy, rising] Make your sport impossible to ignore. [warm, settled, falling cadence] DM us the word content.",
+ "_note": "owner V3 brief 18 Dec asks for at least two interpretations per narrative: one call, 2 variations; no voice settings; never re-run"
+}

@@ -1,0 +1,369 @@
+{
+ "duration": 30.0,
+ "segs": [
+  {
+   "kind": "ig",
+   "from": 0.0,
+   "to": 3.0,
+   "src": "studio3/clips/laieta4k.mp4",
+   "at": 3.6,
+   "variant": "C",
+   "pushAt": 2.25,
+   "pushDur": 0.75,
+   "countDur": 2.5
+  },
+  {
+   "kind": "full",
+   "from": 3.0,
+   "to": 4.1,
+   "src": "studio3/clips/laieta4k.mp4",
+   "at": 26.2,
+   "grade": "natural",
+   "label": "DOCUMENTARY"
+  },
+  {
+   "kind": "full",
+   "from": 4.1,
+   "to": 5.2,
+   "src": "studio2/clips/gym.mp4",
+   "at": 16.0
+  },
+  {
+   "kind": "full",
+   "from": 5.2,
+   "to": 6.51,
+   "src": "studio2/clips/pf3.mp4",
+   "at": 17.0,
+   "label": "YOUR SYSTEM",
+   "blur": [
+    [
+     140,
+     1580,
+     800,
+     150
+    ]
+   ]
+  },
+  {
+   "kind": "full",
+   "from": 6.51,
+   "to": 8.0,
+   "src": "studio3/clips/laieta4k.mp4",
+   "at": 18.2
+  },
+  {
+   "kind": "full",
+   "from": 8.0,
+   "to": 9.75,
+   "src": "studio2/clips/gym.mp4",
+   "at": 12.0,
+   "trans": "push",
+   "under": {
+    "src": "studio3/clips/laieta4k.mp4",
+    "at": 19.7
+   }
+  },
+  {
+   "kind": "full",
+   "from": 9.75,
+   "to": 10.25,
+   "src": "studio3/clips/laieta4k.mp4",
+   "at": 27.0,
+   "grade": "natural"
+  },
+  {
+   "kind": "full",
+   "from": 10.25,
+   "to": 12.0,
+   "src": "studio2/clips/elev_clean.mp4",
+   "at": 11.6,
+   "label": "GAME ANALYSIS",
+   "sub": "3D recreation",
+   "freezeAt": 0.9,
+   "freezeDur": 0.4,
+   "ann": {
+    "circle": [
+     480,
+     862,
+     78
+    ],
+    "arrow": [
+     [
+      486,
+      950
+     ],
+     [
+      500,
+      1180
+     ],
+     [
+      560,
+      1330
+     ]
+    ]
+   }
+  },
+  {
+   "kind": "full",
+   "from": 12.0,
+   "to": 12.99,
+   "src": "studio2/clips/hammer.mp4",
+   "at": 7.0,
+   "label": "3D",
+   "trans": "zoom"
+  },
+  {
+   "kind": "reveal",
+   "from": 12.99,
+   "to": 14.3,
+   "brand": {
+    "id": "vallencourt",
+    "name": "VALLENCOURT",
+    "sub": "BASKETBALL CLUB",
+    "handle": "vallencourt.bc",
+    "bg": "#13213F",
+    "fg": "#F2EBDD",
+    "accent": "#C8A15A",
+    "crest": "studio3/brands/vallencourt_crest.png",
+    "icon": "studio3/brands/vallencourt_icon.png",
+    "lockup": "studio3/brands/vallencourt_lockup.png",
+    "word": "studio3/brands/vallencourt_wordmark_light.png"
+   },
+   "src": "studio3/clips/val_hero.mp4",
+   "at": 0.4
+  },
+  {
+   "kind": "full",
+   "from": 14.3,
+   "to": 16.23,
+   "src": "studio3/clips/val_hero.mp4",
+   "at": 0.5,
+   "brand": {
+    "id": "vallencourt",
+    "name": "VALLENCOURT",
+    "sub": "BASKETBALL CLUB",
+    "handle": "vallencourt.bc",
+    "bg": "#13213F",
+    "fg": "#F2EBDD",
+    "accent": "#C8A15A",
+    "crest": "studio3/brands/vallencourt_crest.png",
+    "icon": "studio3/brands/vallencourt_icon.png",
+    "lockup": "studio3/brands/vallencourt_lockup.png",
+    "word": "studio3/brands/vallencourt_wordmark_light.png"
+   },
+   "overlay": "matchday"
+  },
+  {
+   "kind": "full",
+   "from": 16.23,
+   "to": 19.47,
+   "src": "studio2/clips/gym.mp4",
+   "at": 19.0,
+   "brand": {
+    "id": "vertex",
+    "name": "VERTEX",
+    "sub": "TRAINING",
+    "handle": "vertex.training",
+    "bg": "#1B1D20",
+    "fg": "#FFFFFF",
+    "accent": "#C6FF3D",
+    "crest": "studio3/brands/vertex_icon.png",
+    "icon": "studio3/brands/vertex_icon.png",
+    "lockup": "studio3/brands/vertex_lockup.png",
+    "word": "studio3/brands/vertex_wordmark_light.png"
+   },
+   "overlay": "training",
+   "trans": "line",
+   "under": {
+    "src": "studio3/clips/val_hero.mp4",
+    "at": 2.43
+   },
+   "blur": [
+    [
+     20,
+     1395,
+     1040,
+     230
+    ]
+   ]
+  },
+  {
+   "kind": "full",
+   "from": 19.47,
+   "to": 21.3,
+   "src": "studio3/clips/val_hero.mp4",
+   "at": 2.2,
+   "brand": {
+    "id": "vallencourt",
+    "name": "VALLENCOURT",
+    "sub": "BASKETBALL CLUB",
+    "handle": "vallencourt.bc",
+    "bg": "#13213F",
+    "fg": "#F2EBDD",
+    "accent": "#C8A15A",
+    "crest": "studio3/brands/vallencourt_crest.png",
+    "icon": "studio3/brands/vallencourt_icon.png",
+    "lockup": "studio3/brands/vallencourt_lockup.png",
+    "word": "studio3/brands/vallencourt_wordmark_light.png"
+   },
+   "overlay": "breakdown"
+  },
+  {
+   "kind": "full",
+   "from": 21.3,
+   "to": 22.71,
+   "src": "studio2/clips/hammer.mp4",
+   "at": 16.0,
+   "label": "READ THE GAME"
+  },
+  {
+   "kind": "full",
+   "from": 22.71,
+   "to": 24.06,
+   "src": "studio3/clips/val_hero.mp4",
+   "at": 1.2,
+   "brand": {
+    "id": "vallencourt",
+    "name": "VALLENCOURT",
+    "sub": "BASKETBALL CLUB",
+    "handle": "vallencourt.bc",
+    "bg": "#13213F",
+    "fg": "#F2EBDD",
+    "accent": "#C8A15A",
+    "crest": "studio3/brands/vallencourt_crest.png",
+    "icon": "studio3/brands/vallencourt_icon.png",
+    "lockup": "studio3/brands/vallencourt_lockup.png",
+    "word": "studio3/brands/vallencourt_wordmark_light.png"
+   }
+  }
+ ],
+ "titles": [
+  {
+   "from": 16.67,
+   "to": 17.55,
+   "lines": [
+    "YOUR",
+    "COLOURS."
+   ],
+   "accent": [
+    1
+   ],
+   "color": "#C8A15A",
+   "pos": "center"
+  },
+  {
+   "from": 17.55,
+   "to": 18.55,
+   "lines": [
+    "YOUR",
+    "CULTURE."
+   ],
+   "accent": [
+    1
+   ],
+   "color": "#C6FF3D",
+   "pos": "center"
+  },
+  {
+   "from": 18.55,
+   "to": 19.45,
+   "lines": [
+    "YOUR",
+    "SPORT."
+   ],
+   "accent": [
+    1
+   ],
+   "color": "#C6FF3D",
+   "pos": "center"
+  },
+  {
+   "from": 22.71,
+   "to": 24.06,
+   "lines": [
+    "YOUR GAME.",
+    "YOUR IDENTITY."
+   ],
+   "accent": [
+    1
+   ],
+   "color": "#C8A15A",
+   "pos": "upper",
+   "size": 120
+  }
+ ],
+ "cta": {
+  "from": 24.06,
+  "to": 30.0,
+  "lineAt": [
+   0.15,
+   0.4,
+   0.65
+  ],
+  "dmAt": 2.21
+ },
+ "subs": [
+  {
+   "from": 0.04,
+   "to": 1.475,
+   "text": "Your club shouldn't look"
+  },
+  {
+   "from": 1.475,
+   "to": 2.89,
+   "text": "like every other club.",
+   "em": "every other club."
+  },
+  {
+   "from": 3.14,
+   "to": 4.19,
+   "text": "Your story."
+  },
+  {
+   "from": 4.19,
+   "to": 5.31,
+   "text": "Your athletes."
+  },
+  {
+   "from": 5.31,
+   "to": 6.4799999999999995,
+   "text": "Your way of playing."
+  },
+  {
+   "from": 6.73,
+   "to": 7.869999999999999,
+   "text": "That's where we start."
+  },
+  {
+   "from": 9.0,
+   "to": 11.3,
+   "text": "At E2A, we turn real footage,"
+  },
+  {
+   "from": 11.3,
+   "to": 13.0,
+   "text": "game analysis and 3D"
+  },
+  {
+   "from": 13.0,
+   "to": 15.27,
+   "text": "into content built around your identity.",
+   "em": "your identity."
+  },
+  {
+   "from": 19.67,
+   "to": 21.24,
+   "text": "Not just another template,"
+  },
+  {
+   "from": 21.24,
+   "to": 22.262,
+   "text": "but a creative team"
+  },
+  {
+   "from": 22.262,
+   "to": 23.76,
+   "text": "that understands the game."
+  }
+ ]
+}

@@ -44,7 +44,7 @@ const rnd = (i: number) => {
   return x - Math.floor(x);
 };
 
-export type CourtLook = {paint?: string; word?: string; ink?: string; /** 2026-12-06 Box Elevator V3 (opt-in, cinema env): 0..1 softer parquet sheen (fewer hot reflections under arrows/markers) */ matte?: number; /** 2026-12-07 2-3 Zone reel (opt-in): rotate the centre logo 180 deg so it reads upright from basket-at-top cameras */ logoFlip?: boolean};
+export type CourtLook = {paint?: string; word?: string; ink?: string; /** 2026-12-06 Box Elevator V3 (opt-in, cinema env): 0..1 softer parquet sheen (fewer hot reflections under arrows/markers) */ matte?: number; /** 2026-12-07 2-3 Zone reel (opt-in): rotate the centre logo 180 deg so it reads upright from basket-at-top cameras */ logoFlip?: boolean; /** 2026-12-18 Studio V3 (opt-in): centre-logo position along the court (m from baseline) and width (m) */ logoY?: number; logoW?: number};
 export const buildFloor = (logo?: HTMLImageElement, full = false, rules: CourtRules = 'fiba', look?: CourtLook) => {
   const fk = (full ? 'full' : 'half') + (rules === 'fiba' ? '' : rules) + (look ? JSON.stringify(look) : '') + (T.name === 'e2a' ? '' : T.name);
   const paintCol = look?.paint ?? KEY_PAINT[rules](), apronWord = look?.word ?? APRON_WORD[rules], apronInk = look?.ink ?? APRON_INK[rules];
@@ -183,8 +183,8 @@ export const buildFloor = (logo?: HTMLImageElement, full = false, rules: CourtRu
     }
   }
   if (logo) {
-    const [cx, cy] = toPx(0, full ? FIBA.halfL : C.halfY - 0.9);
-    const w = m2px(1.6);
+    const [cx, cy] = toPx(0, look?.logoY ?? (full ? FIBA.halfL : C.halfY - 0.9));
+    const w = m2px(look?.logoW ?? 1.6);
     const h = (w * logo.height) / logo.width;
     g.globalAlpha = T.courtLogoAlpha;
     if (look?.logoFlip) {
