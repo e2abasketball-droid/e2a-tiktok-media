@@ -1,0 +1,917 @@
+{
+"source": "ElevenLabs flow oV485RhTuz45J3sctrxS, TTS node N9UCrcc8FzOYUCKemHkK, gen p6ZbNZCevEg3MMHrL3pO (451 cr, 51.23 s), alignment via Scribe node cDZfDi3SJHwofpiccyz9 (0 cr)",
+"words": [
+{
+"text": "[confident,",
+"type": "word",
+"start": 0.0,
+"end": 0.036
+},
+{
+"text": "intriguing]",
+"type": "word",
+"start": 0.044,
+"end": 0.073
+},
+{
+"text": "The",
+"type": "word",
+"start": 0.08,
+"end": 0.24
+},
+{
+"text": "best",
+"type": "word",
+"start": 0.36,
+"end": 0.48
+},
+{
+"text": "point",
+"type": "word",
+"start": 0.56,
+"end": 0.72
+},
+{
+"text": "guards",
+"type": "word",
+"start": 0.8,
+"end": 1.12
+},
+{
+"text": "play",
+"type": "word",
+"start": 1.2,
+"end": 1.44
+},
+{
+"text": "two",
+"type": "word",
+"start": 1.52,
+"end": 1.68
+},
+{
+"text": "moves",
+"type": "word",
+"start": 1.76,
+"end": 2.0
+},
+{
+"text": "ahead.",
+"type": "word",
+"start": 2.2,
+"end": 2.6
+},
+{
+"text": "Before",
+"type": "word",
+"start": 2.8,
+"end": 3.04
+},
+{
+"text": "attacking,",
+"type": "word",
+"start": 3.12,
+"end": 3.76
+},
+{
+"text": "scan",
+"type": "word",
+"start": 3.92,
+"end": 4.24
+},
+{
+"text": "the",
+"type": "word",
+"start": 4.32,
+"end": 4.4
+},
+{
+"text": "floor.",
+"type": "word",
+"start": 4.56,
+"end": 4.92
+},
+{
+"text": "Know",
+"type": "word",
+"start": 5.12,
+"end": 5.2
+},
+{
+"text": "where",
+"type": "word",
+"start": 5.28,
+"end": 5.36
+},
+{
+"text": "your",
+"type": "word",
+"start": 5.44,
+"end": 5.6
+},
+{
+"text": "teammates",
+"type": "word",
+"start": 5.64,
+"end": 6.08
+},
+{
+"text": "are,",
+"type": "word",
+"start": 6.16,
+"end": 6.48
+},
+{
+"text": "where",
+"type": "word",
+"start": 6.56,
+"end": 6.64
+},
+{
+"text": "the",
+"type": "word",
+"start": 6.68,
+"end": 6.72
+},
+{
+"text": "help",
+"type": "word",
+"start": 6.8,
+"end": 7.04
+},
+{
+"text": "is,",
+"type": "word",
+"start": 7.12,
+"end": 7.44
+},
+{
+"text": "and",
+"type": "word",
+"start": 7.52,
+"end": 7.6
+},
+{
+"text": "what's",
+"type": "word",
+"start": 7.68,
+"end": 7.92
+},
+{
+"text": "on",
+"type": "word",
+"start": 7.96,
+"end": 8.0
+},
+{
+"text": "the",
+"type": "word",
+"start": 8.04,
+"end": 8.08
+},
+{
+"text": "shot",
+"type": "word",
+"start": 8.16,
+"end": 8.32
+},
+{
+"text": "clock.",
+"type": "word",
+"start": 8.4,
+"end": 9.04
+},
+{
+"text": "Control",
+"type": "word",
+"start": 9.28,
+"end": 9.52
+},
+{
+"text": "the",
+"type": "word",
+"start": 9.6,
+"end": 9.76
+},
+{
+"text": "tempo.",
+"type": "word",
+"start": 9.92,
+"end": 10.48
+},
+{
+"text": "Push",
+"type": "word",
+"start": 10.64,
+"end": 10.8
+},
+{
+"text": "when",
+"type": "word",
+"start": 10.88,
+"end": 10.96
+},
+{
+"text": "you",
+"type": "word",
+"start": 11.04,
+"end": 11.12
+},
+{
+"text": "have",
+"type": "word",
+"start": 11.2,
+"end": 11.28
+},
+{
+"text": "numbers.",
+"type": "word",
+"start": 11.52,
+"end": 12.08
+},
+{
+"text": "When",
+"type": "word",
+"start": 12.12,
+"end": 12.16
+},
+{
+"text": "the",
+"type": "word",
+"start": 12.24,
+"end": 12.32
+},
+{
+"text": "advantage",
+"type": "word",
+"start": 12.4,
+"end": 12.8
+},
+{
+"text": "disappears,",
+"type": "word",
+"start": 12.88,
+"end": 13.68
+},
+{
+"text": "organize.",
+"type": "word",
+"start": 13.76,
+"end": 14.72
+},
+{
+"text": "In",
+"type": "word",
+"start": 14.76,
+"end": 14.8
+},
+{
+"text": "the",
+"type": "word",
+"start": 14.88,
+"end": 14.96
+},
+{
+"text": "pick",
+"type": "word",
+"start": 15.04,
+"end": 15.12
+},
+{
+"text": "and",
+"type": "word",
+"start": 15.16,
+"end": 15.2
+},
+{
+"text": "roll,",
+"type": "word",
+"start": 15.28,
+"end": 15.76
+},
+{
+"text": "make",
+"type": "word",
+"start": 15.88,
+"end": 16.0
+},
+{
+"text": "the",
+"type": "word",
+"start": 16.08,
+"end": 16.16
+},
+{
+"text": "defense",
+"type": "word",
+"start": 16.24,
+"end": 16.8
+},
+{
+"text": "choose.",
+"type": "word",
+"start": 17.0,
+"end": 17.52
+},
+{
+"text": "If",
+"type": "word",
+"start": 17.56,
+"end": 17.6
+},
+{
+"text": "the",
+"type": "word",
+"start": 17.68,
+"end": 17.76
+},
+{
+"text": "big",
+"type": "word",
+"start": 17.84,
+"end": 17.92
+},
+{
+"text": "stays",
+"type": "word",
+"start": 18.0,
+"end": 18.32
+},
+{
+"text": "back,",
+"type": "word",
+"start": 18.44,
+"end": 18.8
+},
+{
+"text": "attack",
+"type": "word",
+"start": 19.0,
+"end": 19.2
+},
+{
+"text": "the",
+"type": "word",
+"start": 19.28,
+"end": 19.36
+},
+{
+"text": "space.",
+"type": "word",
+"start": 19.6,
+"end": 20.08
+},
+{
+"text": "If",
+"type": "word",
+"start": 20.12,
+"end": 20.16
+},
+{
+"text": "he",
+"type": "word",
+"start": 20.24,
+"end": 20.32
+},
+{
+"text": "steps",
+"type": "word",
+"start": 20.4,
+"end": 20.64
+},
+{
+"text": "up,",
+"type": "word",
+"start": 20.72,
+"end": 21.12
+},
+{
+"text": "look",
+"type": "word",
+"start": 21.2,
+"end": 21.36
+},
+{
+"text": "for",
+"type": "word",
+"start": 21.4,
+"end": 21.44
+},
+{
+"text": "the",
+"type": "word",
+"start": 21.52,
+"end": 21.6
+},
+{
+"text": "roller.",
+"type": "word",
+"start": 21.76,
+"end": 22.24
+},
+{
+"text": "If",
+"type": "word",
+"start": 22.28,
+"end": 22.32
+},
+{
+"text": "the",
+"type": "word",
+"start": 22.4,
+"end": 22.48
+},
+{
+"text": "weak-side",
+"type": "word",
+"start": 22.56,
+"end": 22.88
+},
+{
+"text": "defender",
+"type": "word",
+"start": 22.96,
+"end": 23.28
+},
+{
+"text": "helps,",
+"type": "word",
+"start": 23.36,
+"end": 23.92
+},
+{
+"text": "find",
+"type": "word",
+"start": 24.0,
+"end": 24.24
+},
+{
+"text": "the",
+"type": "word",
+"start": 24.32,
+"end": 24.4
+},
+{
+"text": "open",
+"type": "word",
+"start": 24.52,
+"end": 24.64
+},
+{
+"text": "shooter.",
+"type": "word",
+"start": 24.8,
+"end": 25.44
+},
+{
+"text": "But",
+"type": "word",
+"start": 25.52,
+"end": 25.6
+},
+{
+"text": "you",
+"type": "word",
+"start": 25.68,
+"end": 25.84
+},
+{
+"text": "have",
+"type": "word",
+"start": 25.92,
+"end": 26.08
+},
+{
+"text": "to",
+"type": "word",
+"start": 26.16,
+"end": 26.24
+},
+{
+"text": "be",
+"type": "word",
+"start": 26.28,
+"end": 26.32
+},
+{
+"text": "a",
+"type": "word",
+"start": 26.4,
+"end": 26.48
+},
+{
+"text": "scoring",
+"type": "word",
+"start": 26.56,
+"end": 26.88
+},
+{
+"text": "threat",
+"type": "word",
+"start": 27.0,
+"end": 27.12
+},
+{
+"text": "yourself.",
+"type": "word",
+"start": 27.24,
+"end": 28.0
+},
+{
+"text": "Master",
+"type": "word",
+"start": 28.08,
+"end": 28.4
+},
+{
+"text": "both",
+"type": "word",
+"start": 28.48,
+"end": 28.72
+},
+{
+"text": "hands,",
+"type": "word",
+"start": 28.92,
+"end": 29.28
+},
+{
+"text": "change",
+"type": "word",
+"start": 29.36,
+"end": 29.6
+},
+{
+"text": "your",
+"type": "word",
+"start": 29.68,
+"end": 29.76
+},
+{
+"text": "speed,",
+"type": "word",
+"start": 29.96,
+"end": 30.4
+},
+{
+"text": "shoot",
+"type": "word",
+"start": 30.52,
+"end": 30.64
+},
+{
+"text": "off",
+"type": "word",
+"start": 30.72,
+"end": 30.8
+},
+{
+"text": "the",
+"type": "word",
+"start": 30.84,
+"end": 30.88
+},
+{
+"text": "dribble,",
+"type": "word",
+"start": 30.92,
+"end": 31.36
+},
+{
+"text": "and",
+"type": "word",
+"start": 31.44,
+"end": 31.52
+},
+{
+"text": "protect",
+"type": "word",
+"start": 31.72,
+"end": 31.92
+},
+{
+"text": "the",
+"type": "word",
+"start": 32.0,
+"end": 32.08
+},
+{
+"text": "ball.",
+"type": "word",
+"start": 32.2,
+"end": 32.72
+},
+{
+"text": "On",
+"type": "word",
+"start": 32.8,
+"end": 32.88
+},
+{
+"text": "defense,",
+"type": "word",
+"start": 32.96,
+"end": 33.6
+},
+{
+"text": "contain",
+"type": "word",
+"start": 33.84,
+"end": 34.08
+},
+{
+"text": "the",
+"type": "word",
+"start": 34.12,
+"end": 34.16
+},
+{
+"text": "ball,",
+"type": "word",
+"start": 34.24,
+"end": 34.56
+},
+{
+"text": "communicate,",
+"type": "word",
+"start": 34.64,
+"end": 35.44
+},
+{
+"text": "and",
+"type": "word",
+"start": 35.52,
+"end": 35.68
+},
+{
+"text": "get",
+"type": "word",
+"start": 35.76,
+"end": 35.84
+},
+{
+"text": "your",
+"type": "word",
+"start": 35.92,
+"end": 36.0
+},
+{
+"text": "team",
+"type": "word",
+"start": 36.08,
+"end": 36.32
+},
+{
+"text": "organized",
+"type": "word",
+"start": 36.4,
+"end": 36.88
+},
+{
+"text": "in",
+"type": "word",
+"start": 36.92,
+"end": 36.96
+},
+{
+"text": "transition.",
+"type": "word",
+"start": 37.04,
+"end": 37.92
+},
+{
+"text": "A",
+"type": "word",
+"start": 38.0,
+"end": 38.08
+},
+{
+"text": "great",
+"type": "word",
+"start": 38.2,
+"end": 38.32
+},
+{
+"text": "point",
+"type": "word",
+"start": 38.4,
+"end": 38.56
+},
+{
+"text": "guard",
+"type": "word",
+"start": 38.64,
+"end": 38.88
+},
+{
+"text": "isn't",
+"type": "word",
+"start": 38.96,
+"end": 39.2
+},
+{
+"text": "measured",
+"type": "word",
+"start": 39.28,
+"end": 39.6
+},
+{
+"text": "by",
+"type": "word",
+"start": 39.64,
+"end": 39.68
+},
+{
+"text": "assists",
+"type": "word",
+"start": 39.8,
+"end": 40.16
+},
+{
+"text": "alone.",
+"type": "word",
+"start": 40.4,
+"end": 40.8
+},
+{
+"text": "He's",
+"type": "word",
+"start": 40.84,
+"end": 41.04
+},
+{
+"text": "measured",
+"type": "word",
+"start": 41.08,
+"end": 41.36
+},
+{
+"text": "by",
+"type": "word",
+"start": 41.4,
+"end": 41.44
+},
+{
+"text": "the",
+"type": "word",
+"start": 41.52,
+"end": 41.6
+},
+{
+"text": "quality",
+"type": "word",
+"start": 41.68,
+"end": 42.08
+},
+{
+"text": "of",
+"type": "word",
+"start": 42.12,
+"end": 42.16
+},
+{
+"text": "the",
+"type": "word",
+"start": 42.24,
+"end": 42.28
+},
+{
+"text": "decisions",
+"type": "word",
+"start": 42.32,
+"end": 42.72
+},
+{
+"text": "he",
+"type": "word",
+"start": 42.8,
+"end": 42.88
+},
+{
+"text": "makes,",
+"type": "word",
+"start": 42.96,
+"end": 43.44
+},
+{
+"text": "and",
+"type": "word",
+"start": 43.48,
+"end": 43.52
+},
+{
+"text": "the",
+"type": "word",
+"start": 43.56,
+"end": 43.6
+},
+{
+"text": "opportunities",
+"type": "word",
+"start": 43.76,
+"end": 44.4
+},
+{
+"text": "he",
+"type": "word",
+"start": 44.48,
+"end": 44.56
+},
+{
+"text": "creates",
+"type": "word",
+"start": 44.76,
+"end": 44.96
+},
+{
+"text": "for",
+"type": "word",
+"start": 45.08,
+"end": 45.2
+},
+{
+"text": "everyone",
+"type": "word",
+"start": 45.4,
+"end": 45.6
+},
+{
+"text": "else.",
+"type": "word",
+"start": 45.68,
+"end": 46.32
+},
+{
+"text": "Most",
+"type": "word",
+"start": 46.4,
+"end": 46.56
+},
+{
+"text": "point",
+"type": "word",
+"start": 46.64,
+"end": 46.8
+},
+{
+"text": "guards",
+"type": "word",
+"start": 46.88,
+"end": 47.12
+},
+{
+"text": "watch",
+"type": "word",
+"start": 47.2,
+"end": 47.44
+},
+{
+"text": "the",
+"type": "word",
+"start": 47.52,
+"end": 47.56
+},
+{
+"text": "ball.",
+"type": "word",
+"start": 47.6,
+"end": 48.16
+},
+{
+"text": "The",
+"type": "word",
+"start": 48.2,
+"end": 48.24
+},
+{
+"text": "great",
+"type": "word",
+"start": 48.32,
+"end": 48.56
+},
+{
+"text": "ones",
+"type": "word",
+"start": 48.64,
+"end": 48.88
+},
+{
+"text": "watch",
+"type": "word",
+"start": 49.12,
+"end": 49.36
+},
+{
+"text": "everything.",
+"type": "word",
+"start": 49.52,
+"end": 50.4
+},
+{
+"text": "Because.",
+"type": "word",
+"start": 50.68,
+"end": 51.28
+}
+]
+}

@@ -1,0 +1,3 @@
+# local render inputs (voice take, music, plates): kept in project files, not in git
+*
+!.gitignore

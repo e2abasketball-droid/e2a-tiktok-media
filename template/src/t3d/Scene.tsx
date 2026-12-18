@@ -322,7 +322,7 @@ export const Scene3D: React.FC<SceneProps> = ({play, pt, cam, W, H, hide = [], c
     >
       <CameraSync cam={cam} />
       <color attach="background" args={[env === 'practice' ? '#1B140E' : env === 'academy' ? '#04070F' : env === 'cinema' ? '#071022' : '#050A15']} />
-      <fog attach="fog" args={[env === 'practice' ? '#1B140E' : env === 'academy' ? '#04070F' : env === 'cinema' ? '#071022' : '#050A15', env === 'academy' ? 12 : env === 'cinema' ? 22 : 14, env === 'academy' ? 34 : env === 'cinema' ? 58 : 40]} />
+      <fog attach="fog" args={[env === 'practice' ? '#1B140E' : env === 'academy' ? '#04070F' : env === 'cinema' ? '#071022' : '#050A15', (L2 as {fog?: [number, number]} | undefined)?.fog?.[0] /* 2026-12-18 PG opt-in: high overhead cameras */ ?? (env === 'academy' ? 12 : env === 'cinema' ? 22 : 14), (L2 as {fog?: [number, number]} | undefined)?.fog?.[1] ?? (env === 'academy' ? 34 : env === 'cinema' ? 58 : 40)]} />
       {L2?.lights === 'sport2' ? <SportLights2 focus={W3([cam.target[0] * 0.5, 5.5, 0])} /> : <ArenaLights focus={arena ? W3([0, 5.5, 0]) : W3([cam.target[0] * 0.5, Math.max(2, cam.target[1] * 0.7 + 1.5), 0])} env={arena ? 'arena' : env} />}
       {L2?.ao ? <AOComposer cfg={L2.ao} /> : null}
       <Court3D logo={logo} swish={swish} env={arena || L2?.floor === 'maple2' ? 'arena' : env} netSnap={realismV3(play)} full={(play as {court?: string}).court === 'full'} farBasket={!!(play as {farBasket?: boolean}).farBasket /* 2026-12-08 E2AL-005 opt-in */} noCeiling={!!(play as {noCeiling?: boolean}).noCeiling}

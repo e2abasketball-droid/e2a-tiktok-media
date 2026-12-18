@@ -62,7 +62,15 @@ export const KITS_VEER: Record<'O' | 'X', Kit & {full?: string; numOutline?: str
   O: {jersey: '#0D1E42', trim: '#C9A24D', number: '#D8B25A', numOutline: '#F4F1E8', shorts: '#0D1E42', shoe: '#F2F2F0', sole: '#1A1A1A', sock: '#F4F4F4', full: '1'},
   X: {jersey: '#EEECE6', trim: '#2B3038', number: '#262A31', numOutline: '#B9BDC4', shorts: '#EEECE6', shoe: '#2B3038', sole: '#F2F2F2', sock: '#2B3038', full: '1'},
 };
-export const kitOf = (play: {kitSet?: string} | undefined, team: 'O' | 'X'): Kit => (play?.kitSet === 'veer' ? KITS_VEER : play?.kitSet === 'chi' ? KITS_CHI : play?.kitSet === 'sas' ? KITS_SAS : play?.kitSet === 'fbcv' ? KITS_FBCV : play?.kitSet === 'iqfull' ? KITS_IQF : play?.kitSet === 'iq' ? KITS_IQ : KITS)[team];
+const kitBase = (play: {kitSet?: string} | undefined, team: 'O' | 'X'): Kit => (play?.kitSet === 'veer' ? KITS_VEER : play?.kitSet === 'chi' ? KITS_CHI : play?.kitSet === 'sas' ? KITS_SAS : play?.kitSet === 'fbcv' ? KITS_FBCV : play?.kitSet === 'iqfull' ? KITS_IQF : play?.kitSet === 'iq' ? KITS_IQ : KITS)[team];
+/** 2026-12-18 (Master Your Position EP01 Point Guard, opt-in play.kitSet = '<set>Swap', e.g. 'iqfullSwap'): the same kits with
+ *  the teams swapped, for DEFENSIVE scenes where our team defends: the defenders (X ids) wear the attack kit of <set>, so the
+ *  protagonist keeps his jersey from the offensive scenes. Without the suffix nothing changes. */
+export const kitOf = (play: {kitSet?: string} | undefined, team: 'O' | 'X'): Kit => {
+  const ks = play?.kitSet;
+  if (ks && ks.endsWith('Swap')) return kitBase({kitSet: ks.slice(0, -4)}, team === 'O' ? 'X' : 'O');
+  return kitBase(play, team);
+};
 
 export const SKINS = ['#6B4630', '#C68E63', '#8D5A3B', '#E0B08A', '#4E3122', '#B57A52', '#9C6847', '#D9A27A', '#5C3B28', '#A87250'];
 

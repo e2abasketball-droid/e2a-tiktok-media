@@ -10,6 +10,7 @@
 import React from 'react';
 import {AbsoluteFill, Freeze, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig, Easing} from 'remotion';
 import '../theme';
+import {PositionKit, Phase, Clock, Badge} from './e2aPosition';
 import {TYPO, Typo, SubsV4, SubV4, StillSeg, Still, PanelsSeg, Panels, PosterSeg, Poster, LegacySeg, Legacy, EnterWrap, Enter} from './e2aElite';
 
 const DISPLAY0 = 'Anton, Impact, sans-serif';
@@ -78,7 +79,9 @@ export type Iris = {from: number; peak: number; to: number; logo: string};
 export type Cinematic = {fps: number; duration: number; segs: Seg[]; subs?: Sub[]; emph?: Emph[]; titles?: Title[]; chips?: Chip[]; marks?: Mark[]; iris?: Iris[];
   previewTag?: string; subY?: number; theme?: Partial<Theme>; trails?: Trail[]; previewAll?: boolean; subSize?: number;
   /** V2 (opt-in): subtitle weight + gentle rise entrance; white flashes (freeze punch); cinematic letterbox bars */
-  subWeight?: number; subRise?: boolean; typo?: 'A' | 'B' | 'C'; subsV4?: SubV4[]; stamps?: {from: number; to: number; src: string; x: number; y: number; w: number}[]; flashes?: {t: number; dur?: number; o?: number}[]; bars?: {from: number; to: number; h?: number}[]};
+  subWeight?: number; subRise?: boolean; typo?: 'A' | 'B' | 'C'; subsV4?: SubV4[]; stamps?: {from: number; to: number; src: string; x: number; y: number; w: number}[]; flashes?: {t: number; dur?: number; o?: number}[]; bars?: {from: number; to: number; h?: number}[];
+  /** 2026-12-18 (opt-in, Master Your Position kit, ./e2aPosition): SCAN-READ-EXECUTE phases, shot clocks, series badges */
+  phases?: Phase[]; clocks?: Clock[]; badges?: Badge[]};
 
 // ---------------------------------------------------------------- source -> screen mapping for a reframed video segment
 type Map = {s: number; left: number; top: number; framed: boolean};
@@ -565,6 +568,7 @@ export const E2ACinematic: React.FC<Cinematic> = (p) => {
       })}
       <MarksL marks={p.marks ?? []} segs={p.segs} t={t} W={W} H={H} />
       {(p.trails ?? []).map((tr, i) => (t >= tr.from && t < tr.to ? <TrailL key={i} tr={tr} t={t} W={W} H={H} /> : null))}
+      <PositionKit phases={p.phases} clocks={p.clocks} badges={p.badges} t={t} W={W} />
       {(p.chips ?? []).map((c, i) => (t >= c.from && t < c.to ? <ChipL key={i} c={c} t={t} /> : null))}
       {(p.titles ?? []).map((ti, i) => (t >= ti.from && t < ti.to ? <TitleL key={i} ti={ti} t={t} /> : null))}
       {(p.emph ?? []).map((e, i) => (t >= e.from && t < e.to ? <EmphL key={i} e={e} t={t} /> : null))}
