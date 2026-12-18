@@ -16,15 +16,17 @@ const ramp = (t: number, a: number, b: number, fi = 0.2, fo = 0.2) =>
 
 export type Phase = {from: number; to: number; active: 0 | 1 | 2; y?: number; labels?: [string, string, string]};
 export type Clock = {from: number; to: number; start: number; rate?: number; x?: number; y?: number; label?: string; warn?: number};
-export type Badge = {from: number; to: number; series?: string; ep: string; num: string; pos: string; y?: number};
+export type Badge = {from: number; to: number; series?: string; ep: string; num: string; pos: string; y?: number; scrim?: boolean};
 
 export const DecisionPhase: React.FC<{p: Phase; t: number; W: number}> = ({p, t, W}) => {
   const L = p.labels ?? ['SCAN', 'READ', 'EXECUTE'];
   const o = ramp(t, p.from, p.to, 0.18, 0.18);
   const k = interpolate(t, [p.from, p.from + 0.35], [0, 1], {...cl, easing: Easing.out(Easing.cubic)});
-  const w = 200, gap = 26, total = 3 * w + 2 * gap, x0 = (W - total) / 2;
+  const w = 215, gap = 30, total = 3 * w + 2 * gap, x0 = (W - total) / 2;
   return (
     <div style={{position: 'absolute', top: p.y ?? 395, left: 0, width: W, height: 70, opacity: o}}>
+      <div style={{position: 'absolute', left: x0 - 30, width: total + 60, top: -12, height: 72, borderRadius: 36, background: 'rgba(11,28,61,0.82)',
+        border: '1px solid rgba(201,162,77,0.45)', boxShadow: '0 6px 20px rgba(0,0,0,0.35)'}} />
       {L.map((s, i) => {
         const on = i === p.active;
         const done = i < p.active;
@@ -64,6 +66,9 @@ export const SeriesBadge: React.FC<{b: Badge; t: number; W: number}> = ({b, t, W
   const o = ramp(t, b.from, b.to, 0.25, 0.25);
   const k = interpolate(t, [b.from, b.from + 0.45], [0, 1], {...cl, easing: Easing.out(Easing.cubic)});
   return (
+    <>
+    {b.scrim ? <div style={{position: 'absolute', left: 0, top: 0, width: W, height: 1920, opacity: o,
+      background: 'linear-gradient(180deg, rgba(11,28,61,0) 30%, rgba(11,28,61,0.72) 48%, rgba(6,14,32,0.9) 100%)'}} /> : null}
     <div style={{position: 'absolute', top: b.y ?? 120, left: 0, width: W, textAlign: 'center', opacity: o}}>
       <div style={{fontFamily: BODY, fontWeight: 800, fontSize: 24, letterSpacing: 9, color: 'rgba(255,255,255,0.85)', textShadow: '0 2px 10px rgba(0,0,0,0.6)'}}>
         {(b.series ?? 'MASTER YOUR POSITION') + ' · ' + b.ep}
@@ -74,6 +79,7 @@ export const SeriesBadge: React.FC<{b: Badge; t: number; W: number}> = ({b, t, W
       </div>
       <div style={{height: 4, width: 160 * k, background: GOLD, margin: '12px auto 0'}} />
     </div>
+    </>
   );
 };
 

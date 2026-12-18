@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MASTER YOUR POSITION cover kit (reusable per episode): 3 IG cover options 1080x1920 from plate frames.
+"""MASTER YOUR POSITION cover kit (text inside the 4:5 IG grid crop, y 285-1635) (reusable per episode): 3 IG cover options 1080x1920 from plate frames.
 A = 1 from behind at player height + 'THE POINT GUARD'; B = overhead + 'THINK TWO MOVES AHEAD'; C = facing the defense +
 'MASTER THE POINT GUARD POSITION'. Navy gradient, Anton, gold accent line, 2026 logo, series badge text.
   python3 tactical/episodes/pointguard/_make-pg-covers.py PLATES.mp4 OUTDIR --anton anton.ttf --a 1.0 --b 3.2 --c 35.6"""
@@ -39,8 +39,8 @@ def text_block(im, lines, y, size, anton, accent, kicker=None):
         w = d.textlength(ln, font=f)
         d.text(((1080 - w) / 2, y), ln, font=f, fill=GOLD if i in accent else WHITE, stroke_width=2, stroke_fill=NAVY)
         y += int(size * 1.08)
-    d.rectangle([440, y + 14, 640, y + 20], fill=GOLD)
-    return y + 20
+    d.rectangle([440, y + 34, 640, y + 40], fill=GOLD)
+    return y + 40
 
 
 def logo(im, y=1700, w=170):
@@ -50,7 +50,7 @@ def logo(im, y=1700, w=170):
 
 def make(src, t, out, lines, accent, kicker, anton, ytext, bright=1.0):
     im = ImageEnhance.Brightness(frame(src, t, out + '.raw.png')).enhance(bright)
-    im = grad(im, (700, 235), (1350, 250))
+    im = grad(im, (1000, 235), (1450, 250))
     text_block(im, lines, ytext, 150, anton, accent, kicker)
     logo(im)
     im.convert('RGB').save(out, quality=95); os.remove(out + '.raw.png')
@@ -63,6 +63,6 @@ if __name__ == '__main__':
     ap.add_argument('--a', type=float, default=1.0); ap.add_argument('--b', type=float, default=3.2); ap.add_argument('--c', type=float, default=35.6)
     a = ap.parse_args(); os.makedirs(a.outdir, exist_ok=True)
     K = 'MASTER YOUR POSITION · EP01'
-    print(make(a.plates, a.a, f'{a.outdir}/cover_A_the_point_guard.jpg', ['THE POINT', 'GUARD'], [1], K, a.anton, 110))
-    print(make(a.plates, a.b, f'{a.outdir}/cover_B_think_two_moves_ahead.jpg', ['THINK TWO', 'MOVES AHEAD'], [1], K, a.anton, 110))
-    print(make(a.plates, a.c, f'{a.outdir}/cover_C_master_the_position.jpg', ['MASTER THE', 'POINT GUARD', 'POSITION'], [1], K, a.anton, 90))
+    print(make(a.plates, a.a, f'{a.outdir}/cover_A_the_point_guard.jpg', ['THE POINT', 'GUARD'], [1], K, a.anton, 330))
+    print(make(a.plates, a.b, f'{a.outdir}/cover_B_think_two_moves_ahead.jpg', ['THINK TWO', 'MOVES AHEAD'], [1], K, a.anton, 330))
+    print(make(a.plates, a.c, f'{a.outdir}/cover_C_master_the_position.jpg', ['MASTER THE', 'POINT GUARD', 'POSITION'], [1], K, a.anton, 330))

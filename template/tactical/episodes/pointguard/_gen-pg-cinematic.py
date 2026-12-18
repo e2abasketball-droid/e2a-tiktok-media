@@ -87,22 +87,22 @@ def build(meta, plates, trial=False, nosubs=False):
         titles.append({'from': 1.5, 'to': r3(E('s2')[1] - 0.05), 'kicker': 'MASTER YOUR POSITION', 'lines': ['THINK TWO', 'MOVES AHEAD'], 'accent': [1], 'y': 150, 'size': 112})
     # SCAN
     titles.append({'from': r3(wt('scan') - 0.1), 'to': r3(E('s3')[1] - 0.1), 'kicker': 'STEP 1 · COURT VISION', 'lines': ['SCAN BEFORE', 'YOU ATTACK'], 'accent': [1], 'y': 70, 'size': 92})
-    phases.append({'from': r3(wt('scan') - 0.1), 'to': r3(E('s3')[1] - 0.1), 'active': 0, 'y': 1290})
+    phases.append({'from': r3(wt('scan') - 0.1), 'to': r3(E('s3')[1] - 0.1), 'active': 0, 'y': 1640})
     clocks.append({'from': r3(wt('know') - 0.2), 'to': r3(E('s3')[1] - 0.1), 'start': 21.0, 'rate': 1.0, 'x': 790, 'y': 1150, 'label': 'SHOT CLOCK'})
     # TEMPO
     titles.append({'from': r3(wt('push') - 0.15), 'to': r3(E('s4')[1] - 0.1), 'kicker': 'TEMPO · 3 ON 2', 'lines': ['ADVANTAGE?', 'PUSH.'], 'accent': [1], 'y': 70, 'size': 96})
     titles.append({'from': r3(wt('advantage') - 0.15), 'to': r3(E('s5')[1] - 0.05), 'kicker': 'TEMPO · DEFENSE SET', 'lines': ['NO ADVANTAGE?', 'ORGANIZE.'], 'accent': [1], 'y': 70, 'size': 92})
     # PICK AND ROLL
     titles.append({'from': r3(E('s6')[0] + 0.1), 'to': r3(E('s6')[1] - 0.05), 'kicker': 'THE PICK AND ROLL', 'lines': ['MAKE THE', 'DEFENSE CHOOSE'], 'accent': [1], 'y': 70, 'size': 92})
-    phases.append({'from': r3(E('s6')[0] + 0.1), 'to': r3(E('s6')[1] - 0.05), 'active': 0, 'y': 1290})
+    phases.append({'from': r3(E('s6')[0] + 0.1), 'to': r3(E('s6')[1] - 0.05), 'active': 0, 'y': 1640})
     for sid, kick, line, ans in (('s7', 'READ A · BIG DROPS', 'ATTACK THE SPACE', ('attack', 1)),
                                  ('s8', 'READ B · BIG STEPS UP', 'FIND THE ROLLER', ('look', 1)),
                                  ('s9', 'READ C · HELP COMMITS', 'FIND THE OPEN SHOOTER', ('find', 1))):
         a, b = E(sid)
         ta = wt(*ans)
         titles.append({'from': r3(a + 0.15), 'to': r3(b - 0.05), 'kicker': kick, 'lines': [line], 'accent': [0], 'y': 70, 'size': 84 if sid != 's9' else 74})
-        phases.append({'from': r3(a + 0.15), 'to': r3(ta - 0.1), 'active': 1, 'y': 1290})
-        phases.append({'from': r3(ta - 0.1), 'to': r3(b - 0.05), 'active': 2, 'y': 1290})
+        phases.append({'from': r3(a + 0.15), 'to': r3(ta - 0.1), 'active': 1, 'y': 1640})
+        phases.append({'from': r3(ta - 0.1), 'to': r3(b - 0.05), 'active': 2, 'y': 1640})
     # SCORING THREAT
     titles.append({'from': r3(E('s10')[0] + 0.2), 'to': r3(E('s11')[0]), 'kicker': 'YOUR SHOT OPENS THE FLOOR', 'lines': ['BE A THREAT.'], 'accent': [0], 'y': 70, 'size': 96})
     titles.append({'from': r3(E('s11')[0]), 'to': r3(E('s11')[1] - 0.05), 'kicker': 'TWO ON THE BALL = SOMEONE IS OPEN', 'lines': ['CREATE', 'ADVANTAGES.'], 'accent': [1], 'y': 70, 'size': 92})
@@ -114,15 +114,15 @@ def build(meta, plates, trial=False, nosubs=False):
     # LEADERSHIP: the decision system once more on the final action, then the payoff
     a, b = E('s14')
     tsh = r3(a + (8.87 - 2.55) / 0.99)
-    phases += [{'from': r3(a + 0.3), 'to': r3(a + 2.6), 'active': 0, 'y': 1290}, {'from': r3(a + 2.6), 'to': r3(a + 4.2), 'active': 1, 'y': 1290},
-               {'from': r3(a + 4.2), 'to': r3(tsh + 0.4), 'active': 2, 'y': 1290}]
+    phases += [{'from': r3(a + 0.3), 'to': r3(a + 2.6), 'active': 0, 'y': 1640}, {'from': r3(a + 2.6), 'to': r3(a + 4.2), 'active': 1, 'y': 1640},
+               {'from': r3(a + 4.2), 'to': r3(tsh + 0.4), 'active': 2, 'y': 1640}]
     titles.append({'from': r3(a + 0.3), 'to': r3(tsh - 0.3), 'kicker': 'LEADERSHIP', 'lines': ['NOT JUST', 'ASSISTS'], 'accent': [1], 'y': 70, 'size': 92})
     titles.append({'from': r3(tsh - 0.1), 'to': DUR, 'kicker': 'THE POINT GUARD', 'lines': ['MAKE EVERYONE', 'BETTER'], 'accent': [1], 'y': 70, 'size': 100})
     # END: logo + CTA after the last word (the voice ends ~59.4 s); the badge numbers the series
     tend = r3(ED.CH[-1]['words'][-1]['end'] + ED.CH[-1]['off'] + 0.35)
     stamps.append({'from': tend, 'to': DUR, 'src': BRAND, 'x': 450, 'y': 1180, 'w': 180})
     chips.append({'from': r3(tend + 0.3), 'to': DUR, 'text': 'FOLLOW FOR MORE EUROPEAN BASKETBALL', 'y': 1420, 'size': 36, 'plate': True})
-    badges.append({'from': r3(tend + 0.15), 'to': DUR, 'series': 'MASTER YOUR POSITION', 'ep': 'EP01', 'num': '1', 'pos': 'THE POINT GUARD', 'y': 960})
+    badges.append({'from': r3(tend + 0.15), 'to': DUR, 'series': 'MASTER YOUR POSITION', 'ep': 'EP01', 'num': '1', 'pos': 'THE POINT GUARD', 'y': 960, 'scrim': True})
 
     words = ED.edit_words()
     S = groups(words)
