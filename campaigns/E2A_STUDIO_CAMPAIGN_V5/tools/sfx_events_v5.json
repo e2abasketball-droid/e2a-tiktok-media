@@ -1,0 +1,106 @@
+{
+ "version": 1,
+ "fps": 30,
+ "density": {
+  "max_events": 12,
+  "max_impacts": 1,
+  "merge_window_s": 0.6,
+  "max_risers": 1
+ },
+ "events": [
+  {
+   "t": 3.1,
+   "sound": "whoosh_deep_a",
+   "priority": 1,
+   "visual": "hook UI separates, clean cut to Barcelona + gold stroke",
+   "type": "GRAPHIC_MOVE",
+   "anchor": "peak",
+   "rel_db": -12
+  },
+  {
+   "t": 5.0,
+   "sound": "transition_soft_swell",
+   "priority": 3,
+   "visual": "gold line transition to the founders (replacement shot)",
+   "type": "GRAPHIC_MOVE",
+   "anchor": "peak"
+  },
+  {
+   "t": 12.46,
+   "sound": "transition_air_pass",
+   "priority": 3,
+   "visual": "gold line into game analysis",
+   "type": "GRAPHIC_MOVE",
+   "anchor": "peak"
+  },
+  {
+   "t": 12.96,
+   "sound": "shutter_soft_b",
+   "priority": 2,
+   "visual": "analysis freeze",
+   "type": "GRAPHIC_MOVE"
+  },
+  {
+   "t": 14.3,
+   "sound": "whoosh_quick_a",
+   "priority": 3,
+   "visual": "mask into 3D animation",
+   "type": "GRAPHIC_MOVE",
+   "anchor": "peak"
+  },
+  {
+   "t": 17.55,
+   "sound": "reveal_air",
+   "priority": 2,
+   "visual": "70,000+ FOLLOWERS panel",
+   "type": "GRAPHIC_MOVE"
+  },
+  {
+   "t": 21.2,
+   "sound": "whoosh_quick_air",
+   "priority": 3,
+   "visual": "gold court line runs across the E2A parquet",
+   "type": "GRAPHIC_MOVE",
+   "anchor": "peak"
+  },
+  {
+   "t": 22.65,
+   "sound": "whoosh_deep_b",
+   "priority": 1,
+   "visual": "coordinated court-line wipe E2A -> Northgate concept",
+   "type": "GRAPHIC_MOVE",
+   "anchor": "peak"
+  },
+  {
+   "t": 23.75,
+   "sound": "whoosh_quick_a",
+   "priority": 3,
+   "visual": "cut to player cam",
+   "type": "GRAPHIC_MOVE",
+   "anchor": "peak"
+  },
+  {
+   "t": 25.2,
+   "sound": "click_tag_on",
+   "priority": 3,
+   "visual": "Northgate breakdown board",
+   "type": "GRAPHIC_MOVE"
+  },
+  {
+   "t": 26.4,
+   "sound": "whoosh_quick_b",
+   "priority": 3,
+   "visual": "Vertex concept graphics on the strength clip",
+   "type": "GRAPHIC_MOVE",
+   "anchor": "peak"
+  },
+  {
+   "t": 30.2,
+   "sound": "transition_soft_swell",
+   "priority": 3,
+   "visual": "CTA",
+   "type": "GRAPHIC_MOVE",
+   "anchor": "peak"
+  }
+ ]
+}

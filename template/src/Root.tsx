@@ -16,6 +16,7 @@ import {Tactical3D, tactical3dDuration} from './t3d/Tactical3D';
 import {E2ALearn} from './learn/E2ALearn';
 import {StudioV3, studioV3Duration} from './studio/v3/StudioV3';
 import {StudioV4, studioV4Duration} from './studio/v4/StudioV4';
+import {StudioV5, studioV5Duration} from './studio/v5/StudioV5';
 import {StudioV2, studioV2Duration, V2Props} from './studio/v2/StudioV2';
 import {StudioReel, studioDuration} from './studio/StudioReel';
 import type {StudioProps} from './studio/StudioReel';
@@ -43,6 +44,7 @@ export const Root: React.FC = () => (
     {/* E2A Studio launch campaign (17 Dec 2026): reels A/B/C, stories, teaser; render with --props=<studio>.json */}
     <Composition id="StudioV3" component={StudioV3 as any} fps={30} width={1080} height={1920} durationInFrames={900} defaultProps={{duration: 30, segs: []}} calculateMetadata={({props}) => ({durationInFrames: studioV3Duration(props as any)})} />
     <Composition id="StudioV4" component={StudioV4 as any} fps={30} width={1080} height={1920} durationInFrames={900} defaultProps={{duration: 30, segs: []}} calculateMetadata={({props}) => ({durationInFrames: studioV4Duration(props as any)})} />
+    <Composition id="StudioV5" component={StudioV5 as any} fps={30} width={1080} height={1920} durationInFrames={900} defaultProps={{duration: 30, segs: []}} calculateMetadata={({props}) => ({durationInFrames: studioV5Duration(props as any)})} />
       <Composition id="StudioV2" component={StudioV2 as unknown as React.FC<Record<string, unknown>>} durationInFrames={300} fps={FPS} width={1080} height={1920}
       defaultProps={{duration: 10, segs: []} as unknown as Record<string, unknown>}
       calculateMetadata={({props}) => ({durationInFrames: studioV2Duration(props as unknown as V2Props)})} />

@@ -1,0 +1,63 @@
+version,id,kind,source,src_in,src_out,comp_in,comp_out,position,scale,rotation,anchor,mask,crop,aspect,colour,note
+V3,V3-01,ig,studio3/clips/laieta4k.mp4,0.0,3.27,0.0,3.27,"70,128 (card 940x1671)",0.8704,0,50% 50%,rounded card r30,none,9:16 native 1080x1920,contrast(1.03) saturate(1.03),"card, push-in to full bleed 2.5-3.27 s"
+V3,V3-02,full,studio3/clips/laieta4k.mp4,3.27,4.86,3.27,4.86,"0,0",1.0,0,50% 50%,cut,none,9:16 native 1080x1920,contrast(1.03) saturate(1.03),
+V3,V3-03,full,studio3/clips/laieta4k.mp4,25.7,27.35,4.86,6.51,"0,0",1.0,0,50% 50%,cut,none,9:16 native 1080x1920,contrast(1.03) saturate(1.03),
+V3,V3-04,full,studio2/clips/gym.mp4,22.2,23.82,6.51,8.13,"0,0",1.0,0,50% 50%,cut,none,9:16 native 1080x1920,contrast(1.03) saturate(1.03),
+V3,V3-05,full,studio3/clips/laieta4k.mp4,8.2,9.82,8.13,9.75,"0,0",1.0,0,50% 50%,cut,none,9:16 native 1080x1920,contrast(1.03) saturate(1.03),
+V3,V3-06,full,studio3/clips/laieta4k.mp4,18.1,19.6,9.75,11.25,"0,0",1.0,0,50% 50%,cut,none,9:16 native 1080x1920,contrast(1.03) saturate(1.03),
+V3,V3-07,full,studio2/clips/gym.mp4,12.0,13.21,11.25,12.46,"0,0",1.0,0,50% 50%,cut,none,9:16 native 1080x1920,contrast(1.03) saturate(1.03),
+V3,V3-08,full,studio2/clips/elev_clean.mp4,12.0,13.34,12.46,14.3,"0,0",1.0,0,50% 50%,line,none,9:16 native 1080x1920,contrast(1.03) saturate(1.03),freeze 0.50 s
+V3,V3-09,full,studio2/clips/hammer.mp4,2.0,2.9,14.3,15.2,"0,0",1.0,0,50% 50%,zoom,none,9:16 native 1080x1920,contrast(1.03) saturate(1.03),
+V3,V3-10,full,studio2/clips/miami.mp4,14.95,15.98,15.2,16.23,"0,0",1.0,0,50% 50%,cut,none,9:16 native 1080x1920,contrast(1.03) saturate(1.03),"blur patches [[140, 1455, 800, 140]]"
+V3,V3-11a,wall,studio3/clips/laieta4k.mp4,11.0,14.24,16.23,19.47,"0,0",1.0 in 540x640 tile (cover = centre crop of tile),0,50% 50%,tile,none,9:16 native 1080x1920,none,proof wall
+V3,V3-11b,wall,studio2/clips/pf7.mp4,22.0,25.24,16.23,19.47,"540,0",1.0 in 540x640 tile (cover = centre crop of tile),0,50% 50%,tile,none,9:16 native 1080x1920,none,proof wall
+V3,V3-11c,wall,studio2/clips/gym.mp4,33.0,36.24,16.23,19.47,"0,640",1.0 in 540x640 tile (cover = centre crop of tile),0,50% 50%,tile,none,9:16 native 1080x1920,none,proof wall
+V3,V3-11d,wall,studio2/clips/pf3.mp4,27.0,30.24,16.23,19.47,"540,640",1.0 in 540x640 tile (cover = centre crop of tile),0,50% 50%,tile,none,9:16 native 1080x1920,none,proof wall
+V3,V3-11e,wall,studio2/clips/hammer.mp4,20.5,23.74,16.23,19.47,"0,1280",1.0 in 540x640 tile (cover = centre crop of tile),0,50% 50%,tile,none,9:16 native 1080x1920,none,proof wall
+V3,V3-11f,wall,studio2/clips/pf4.mp4,13.8,17.04,16.23,19.47,"540,1280",1.0 in 540x640 tile (cover = centre crop of tile),0,50% 50%,tile,none,9:16 native 1080x1920,none,proof wall
+V3,V3-12,reveal,studio3/clips/val_hero.mp4,0.2,1.35,19.47,20.62,"0,0",1.0,0,50% 50%,cut,none,9:16 native 1080x1920,contrast(1.03) saturate(1.03),
+V3,V3-13,full,studio3/clips/val_hero.mp4,0.3,3.6,20.62,23.92,"0,0",1.0,0,50% 50%,cut,none,9:16 native 1080x1920,contrast(1.03) saturate(1.03),
+V3,V3-14,full,studio2/clips/gym.mp4,19.2,20.14,23.92,24.86,"0,0",1.0,0,50% 50%,push,none,9:16 native 1080x1920,contrast(1.03) saturate(1.03),"blur patches [[20, 1395, 1040, 230]]"
+V3,V3-15,full,studio3/clips/val_hero.mp4,2.6,3.69,24.86,25.95,"0,0",1.0,0,50% 50%,cut,none,9:16 native 1080x1920,contrast(1.03) saturate(1.03),
+V3,V3-16,full,studio2/clips/gym.mp4,24.0,24.81,25.95,26.76,"0,0",1.0,0,50% 50%,cut,none,9:16 native 1080x1920,contrast(1.03) saturate(1.03),
+V3,V3-17,full,studio3/clips/laieta4k.mp4,34.3,35.11,26.76,27.57,"0,0",1.0,0,50% 50%,cut,none,9:16 native 1080x1920,contrast(1.03) saturate(1.03),
+V3,V3-18,full,studio2/clips/hammer.mp4,11.4,12.28,27.57,28.45,"0,0",1.0,0,50% 50%,cut,none,9:16 native 1080x1920,contrast(1.03) saturate(1.03),
+V4,V4-01,hook,,,,0.0,3.27,"0,0",1.0,0,50% 50%,cut,none,9:16,natural,
+V4,V4-02,shot,studio4/clips/lai_talk.mp4,0.2,,3.27,4.95,"0,0","[1.0, 1.06]",0,50% 50%,cut,studio4/clips = crops of the 4K reel (e.g. 788x1400+1000+360),9:16,cine,
+V4,V4-03,shot,studio4/clips/lai_pitch.mp4,0.3,,4.95,6.51,"0,0","[1.06, 1.0]",0,50% 50%,match,studio4/clips = crops of the 4K reel (e.g. 788x1400+1000+360),9:16,cine,
+V4,V4-04,shot,studio4/clips/gym_walk.mp4,0.5,,6.51,7.72,"0,0","[1.0, 1.07]",0,50% 50%,cut,studio4/clips = crops of the 4K reel (e.g. 788x1400+1000+360),9:16,,
+V4,V4-05,shot,studio4/clips/au_shot2.mp4,0.0,,7.72,8.94,"0,0","[1.02, 1.08]",0,50% 50%,whip,studio4/clips = crops of the 4K reel (e.g. 788x1400+1000+360),9:16,,
+V4,V4-06,shot,studio4/clips/au_dribble.mp4,0.2,,8.94,9.75,"0,0","[1.08, 1.02]",0,50% 50%,whipL,studio4/clips = crops of the 4K reel (e.g. 788x1400+1000+360),9:16,,
+V4,V4-07,shot,studio4/clips/lai_toss.mp4,0.0,,9.75,11.4,"0,0","[1.0, 1.05, 0, -20]",0,50% 50%,cut,studio4/clips = crops of the 4K reel (e.g. 788x1400+1000+360),9:16,cine,
+V4,V4-08,shot,studio4/clips/gym_catch.mp4,0.12,,11.4,12.99,"0,0","[1.0, 1.05]",0,50% 50%,rise,studio4/clips = crops of the 4K reel (e.g. 788x1400+1000+360),9:16,,
+V4,V4-09,analysis,studio4/clips/gym_1v1.mp4,0.0,,12.99,14.9,"0,0",1.0,0,50% 50%,cut,studio4/clips = crops of the 4K reel (e.g. 788x1400+1000+360),9:16,,
+V4,V4-10,shot,studio2/clips/elev_clean.mp4,11.0,,14.9,16.23,"0,0","[1.08, 1.0]",0,50% 50%,match,none,9:16,cool3d,
+V4,V4-11,proof,studio2/clips/pf1.mp4 | studio2/clips/pf2.mp4 | studio2/clips/pf3.mp4 | studio2/clips/pf4.mp4 | studio2/clips/pf5.mp4 | studio2/clips/pf6.mp4 | studio2/clips/pf7.mp4 | studio2/clips/pf8.mp4 | studio3/clips/laieta4k.mp4 | studio2/clips/gym.mp4 | studio2/clips/hammer.mp4 | studio2/clips/miami.mp4,,,16.23,19.98,"0,0",1.0,0,50% 50%,cut,none,9:16,,
+V4,V4-12,transform,studio4/3d/R0_e2a.mp4 | studio4/3d/R1_ng_court.mp4 | studio4/3d/R2_ng_full.mp4 | studio4/3d/R3_ng_low.mp4,,,19.98,27.0,"0,0",1.0,0,50% 50%,cut,none,9:16,,
+V4,V4-13,vertex,studio4/clips/vx_sled.mp4 | studio4/clips/vx_bosu.mp4,,,27.0,29.95,"0,0",1.0,0,50% 50%,cut,studio4/clips = crops of the 4K reel (e.g. 788x1400+1000+360),9:16,,
+V4,V4-14,close,studio4/clips/lai_talk.mp4 | studio4/clips/gym_1v1.mp4 | studio4/3d/R2_ng_full.mp4 | studio4/clips/vx_sled.mp4,,,29.95,34.3,"0,0",1.0,0,50% 50%,cut,studio4/clips = crops of the 4K reel (e.g. 788x1400+1000+360),9:16,,
+V5,V5-01,hook,studio3/clips/laieta4k.mp4,0.0,3.27,0.0,3.27,"70,128 (card 940x1671)",0.8704,0,50% 50%,rounded card r30,none,9:16 native 1080x1920,contrast(1.03) saturate(1.03),"Reels card; V3 pushed in at 2.5 s, V5 does not (mask exit + clean cut)"
+V5,V5-02,full,studio3/clips/laieta4k.mp4,3.27,5.0,3.27,5.0,"0,0",1.0,0,50% 50%,cut,none,9:16 native 1080x1920,contrast(1.03) saturate(1.03),
+V5,V5-03,full,studio3/clips/laieta4k.mp4,15.0,16.4,5.0,6.4,"0,0",1.0,0,50% 50%,line,none,9:16 native 1080x1920,contrast(1.03) saturate(1.03),
+V5,V5-04,full,studio2/clips/gym.mp4,22.2,23.93,6.4,8.13,"0,0",1.0,0,50% 50%,cut,none,9:16 native 1080x1920,contrast(1.03) saturate(1.03),
+V5,V5-05,full,studio3/clips/laieta4k.mp4,8.2,9.82,8.13,9.75,"0,0",1.0,0,50% 50%,cut,none,9:16 native 1080x1920,contrast(1.03) saturate(1.03),
+V5,V5-06,full,studio3/clips/laieta4k.mp4,18.1,19.6,9.75,11.25,"0,0",1.0,0,50% 50%,cut,none,9:16 native 1080x1920,contrast(1.03) saturate(1.03),
+V5,V5-07,full,studio2/clips/gym.mp4,12.0,13.21,11.25,12.46,"0,0",1.0,0,50% 50%,cut,none,9:16 native 1080x1920,contrast(1.03) saturate(1.03),
+V5,V5-08,full,studio2/clips/elev_clean.mp4,12.0,13.34,12.46,14.3,"0,0",1.0,0,50% 50%,line,none,9:16 native 1080x1920,contrast(1.03) saturate(1.03),freeze 0.50 s
+V5,V5-09,full,studio2/clips/hammer.mp4,2.0,2.9,14.3,15.2,"0,0",1.0,0,50% 50%,mask,none,9:16 native 1080x1920,contrast(1.03) saturate(1.03),
+V5,V5-10,full,studio2/clips/miami.mp4,14.95,15.98,15.2,16.23,"0,0",1.0,0,50% 50%,cut,none,9:16 native 1080x1920,contrast(1.03) saturate(1.03),
+V5,V5-11a,wall,studio3/clips/laieta4k.mp4,11.0,14.52,16.23,19.75,"0,0",1.0 in 540x640 tile (cover = centre crop of tile),0,50% 50%,tile,none,9:16 native 1080x1920,none,proof wall
+V5,V5-11b,wall,studio2/clips/pf7.mp4,22.0,25.52,16.23,19.75,"540,0",1.0 in 540x640 tile (cover = centre crop of tile),0,50% 50%,tile,none,9:16 native 1080x1920,none,proof wall
+V5,V5-11c,wall,studio2/clips/gym.mp4,32.6,36.12,16.23,19.75,"0,640",1.0 in 540x640 tile (cover = centre crop of tile),0,50% 50%,tile,none,9:16 native 1080x1920,none,proof wall
+V5,V5-11d,wall,studio2/clips/pf3.mp4,27.0,30.52,16.23,19.75,"540,640",1.0 in 540x640 tile (cover = centre crop of tile),0,50% 50%,tile,none,9:16 native 1080x1920,none,proof wall
+V5,V5-11e,wall,studio2/clips/hammer.mp4,20.5,24.02,16.23,19.75,"0,1280",1.0 in 540x640 tile (cover = centre crop of tile),0,50% 50%,tile,none,9:16 native 1080x1920,none,proof wall
+V5,V5-11f,wall,studio2/clips/pf4.mp4,13.8,17.32,16.23,19.75,"540,1280",1.0 in 540x640 tile (cover = centre crop of tile),0,50% 50%,tile,none,9:16 native 1080x1920,none,proof wall
+V5,V5-12w0,transform,studio5/3d/W0_e2a.mp4,0,4.0,19.75,23.75,"0,0",1.0,0,50% 50%,cut,none,9:16 native 1080x1920,none (materials re-rendered),"3D render, same play/camera/timing W0 vs W2"
+V5,V5-12w2,transform,studio5/3d/W2_ng.mp4,2.6,4.0,22.35,23.75,"0,0",1.0,0,50% 50%,court-line wipe,none,9:16 native 1080x1920,none (materials re-rendered),"3D render, same play/camera/timing W0 vs W2"
+V5,V5-12p3,transform,studio5/3d/P3_ng.mp4,3.8,5.2,23.75,25.15,"0,0",1.0,0,50% 50%,cut,none,9:16 native 1080x1920,none (materials re-rendered),"3D render, same play/camera/timing W0 vs W2"
+V5,V5-12o2,transform,studio5/3d/O2_ng.mp4,1.6,2.8,25.15,26.35,"0,0",1.0,0,50% 50%,cut,none,9:16 native 1080x1920,none (materials re-rendered),"3D render, same play/camera/timing W0 vs W2"
+V5,V5-13,vertex,studio2/clips/gym.mp4,19.2,20.2,26.35,27.35,"0,0",1.0,0,50% 50%,cut,none,9:16 native 1080x1920,contrast(1.03) saturate(1.03),
+V5,V5-14,full,studio2/clips/gym.mp4,24.0,24.85,27.35,28.2,"0,0",1.0,0,50% 50%,cut,none,9:16 native 1080x1920,contrast(1.03) saturate(1.03),
+V5,V5-15,full,studio3/clips/laieta4k.mp4,34.3,35.25,28.2,29.15,"0,0",1.0,0,50% 50%,cut,none,9:16 native 1080x1920,contrast(1.03) saturate(1.03),
+V5,V5-16,full,studio2/clips/hammer.mp4,11.4,12.45,29.15,30.2,"0,0",1.0,0,50% 50%,cut,none,9:16 native 1080x1920,contrast(1.03) saturate(1.03),
+V5,V5-17,cta,graphics,,,30.2,33.2,,,0,50% 50%,,none,9:16 native 1080x1920,,CTA
