@@ -1,0 +1,563 @@
+{
+ "duration": 34.3,
+ "segs": [
+  {
+   "kind": "hook",
+   "from": 0.0,
+   "to": 3.27,
+   "srcs": [
+    "studio4/clips/au_drive.mp4",
+    "studio4/clips/au_shot.mp4"
+   ],
+   "pieces": [
+    [
+     0,
+     1.3,
+     0.3
+    ],
+    [
+     1.3,
+     3.27,
+     0.0
+    ]
+   ],
+   "grade": "natural"
+  },
+  {
+   "kind": "shot",
+   "from": 3.27,
+   "to": 4.95,
+   "src": "studio4/clips/lai_talk.mp4",
+   "at": 0.2,
+   "fmt": "story",
+   "grade": "cine",
+   "move": [
+    1.0,
+    1.06
+   ],
+   "tag": {
+    "n": "01",
+    "title": "CINEMATIC STORYTELLING"
+   }
+  },
+  {
+   "kind": "shot",
+   "from": 4.95,
+   "to": 6.51,
+   "src": "studio4/clips/lai_pitch.mp4",
+   "at": 0.3,
+   "fmt": "story",
+   "grade": "cine",
+   "trans": "match",
+   "move": [
+    1.06,
+    1.0
+   ]
+  },
+  {
+   "kind": "shot",
+   "from": 6.51,
+   "to": 7.72,
+   "src": "studio4/clips/gym_walk.mp4",
+   "at": 0.5,
+   "fmt": "athlete",
+   "move": [
+    1.0,
+    1.07
+   ],
+   "tag": {
+    "n": "02",
+    "title": "ATHLETE CONTENT"
+   }
+  },
+  {
+   "kind": "shot",
+   "from": 7.72,
+   "to": 8.94,
+   "src": "studio4/clips/au_shot2.mp4",
+   "at": 0.0,
+   "fmt": "athlete",
+   "trans": "whip",
+   "under": {
+    "src": "studio4/clips/gym_walk.mp4",
+    "at": 1.71
+   },
+   "move": [
+    1.02,
+    1.08
+   ],
+   "call": [
+    {
+     "x": 400,
+     "y": 440,
+     "label": "HIGH RELEASE",
+     "sub": "ELBOW UNDER THE BALL",
+     "at": 0.55,
+     "side": "r"
+    }
+   ]
+  },
+  {
+   "kind": "shot",
+   "from": 8.94,
+   "to": 9.75,
+   "src": "studio4/clips/au_dribble.mp4",
+   "at": 0.2,
+   "fmt": "athlete",
+   "trans": "whipL",
+   "under": {
+    "src": "studio4/clips/au_shot2.mp4",
+    "at": 1.22
+   },
+   "move": [
+    1.08,
+    1.02
+   ]
+  },
+  {
+   "kind": "shot",
+   "from": 9.75,
+   "to": 11.4,
+   "src": "studio4/clips/lai_toss.mp4",
+   "at": 0.0,
+   "fmt": "story",
+   "grade": "cine",
+   "move": [
+    1.0,
+    1.05,
+    0,
+    -20
+   ]
+  },
+  {
+   "kind": "shot",
+   "from": 11.4,
+   "to": 12.99,
+   "src": "studio4/clips/gym_catch.mp4",
+   "at": 0.12,
+   "rate": 0.6,
+   "under": {
+    "src": "studio4/clips/lai_toss.mp4",
+    "at": 1.38
+   },
+   "fmt": "athlete",
+   "trans": "rise",
+   "move": [
+    1.0,
+    1.05
+   ],
+   "call": [
+    {
+     "x": 350,
+     "y": 870,
+     "label": "CATCH & SHOOT",
+     "sub": "SET FEET BEFORE THE BALL",
+     "at": 0.35,
+     "side": "r"
+    }
+   ]
+  },
+  {
+   "kind": "analysis",
+   "from": 12.99,
+   "to": 14.9,
+   "src": "studio4/clips/gym_1v1.mp4",
+   "at": 0.0,
+   "freezeAt": 0.7,
+   "freezeDur": 0.5,
+   "spot": [
+    330,
+    720,
+    560
+   ],
+   "ring": [
+    125,
+    868,
+    108
+   ],
+   "arrow": [
+    [
+     300,
+     1120
+    ],
+    [
+     240,
+     1330
+    ],
+    [
+     110,
+     1440
+    ]
+   ],
+   "note": "KEY PLAYER \u00b7 FIRST STEP",
+   "tag": {
+    "n": "03",
+    "title": "REAL-GAME ANALYSIS"
+   },
+   "scanAt": 1.15,
+   "scanSrc": "studio2/clips/hammer.mp4",
+   "scanSrcAt": 9.8
+  },
+  {
+   "kind": "shot",
+   "from": 14.9,
+   "to": 16.23,
+   "src": "studio2/clips/elev_clean.mp4",
+   "at": 11.0,
+   "fmt": "3d",
+   "grade": "cool3d",
+   "trans": "match",
+   "move": [
+    1.08,
+    1.0
+   ],
+   "hud": "CAM 01 \u00b7 OVERHEAD",
+   "tag": {
+    "n": "04",
+    "title": "ADVANCED 3D"
+   }
+  },
+  {
+   "kind": "proof",
+   "from": 16.23,
+   "to": 19.98,
+   "tiles": [
+    {
+     "src": "studio2/clips/pf1.mp4",
+     "at": 8
+    },
+    {
+     "src": "studio2/clips/pf2.mp4",
+     "at": 22
+    },
+    {
+     "src": "studio2/clips/pf3.mp4",
+     "at": 27
+    },
+    {
+     "src": "studio2/clips/pf4.mp4",
+     "at": 13.8
+    },
+    {
+     "src": "studio2/clips/pf5.mp4",
+     "at": 6
+    },
+    {
+     "src": "studio2/clips/pf6.mp4",
+     "at": 10
+    },
+    {
+     "src": "studio2/clips/pf7.mp4",
+     "at": 22
+    },
+    {
+     "src": "studio2/clips/pf8.mp4",
+     "at": 9
+    },
+    {
+     "src": "studio3/clips/laieta4k.mp4",
+     "at": 11.0
+    },
+    {
+     "src": "studio2/clips/gym.mp4",
+     "at": 33.0
+    },
+    {
+     "src": "studio2/clips/hammer.mp4",
+     "at": 20.5
+    },
+    {
+     "src": "studio2/clips/miami.mp4",
+     "at": 14.0
+    }
+   ]
+  },
+  {
+   "kind": "transform",
+   "from": 19.98,
+   "to": 27.0,
+   "idAt": 5.17,
+   "postAt": 6.05,
+   "tac": {
+    "from": 5.2,
+    "to": 5.85,
+    "ring": [
+     690,
+     1240,
+     105,
+     42
+    ],
+    "arrow": [
+     [
+      640,
+      1150
+     ],
+     [
+      520,
+      960
+     ],
+     [
+      600,
+      760
+     ]
+    ],
+    "label": "NGT 1 \u00b7 DRIVE"
+   },
+   "layers": [
+    {
+     "src": "studio4/3d/R0_e2a.mp4",
+     "pieces": [
+      [
+       0,
+       2.85,
+       0.0,
+       0.912
+      ],
+      [
+       2.85,
+       5.17,
+       2.6,
+       0.35
+      ],
+      [
+       5.17,
+       5.85,
+       3.412,
+       1.0
+      ]
+     ],
+     "show": [
+      0,
+      3.65
+     ]
+    },
+    {
+     "src": "studio4/3d/R1_ng_court.mp4",
+     "pieces": [
+      [
+       0,
+       2.85,
+       0.0,
+       0.912
+      ],
+      [
+       2.85,
+       5.17,
+       2.6,
+       0.35
+      ],
+      [
+       5.17,
+       5.85,
+       3.412,
+       1.0
+      ]
+     ],
+     "show": [
+      3.1,
+      4.65
+     ],
+     "wipeIn": 3.16,
+     "ng": true
+    },
+    {
+     "src": "studio4/3d/R2_ng_full.mp4",
+     "pieces": [
+      [
+       0,
+       2.85,
+       0.0,
+       0.912
+      ],
+      [
+       2.85,
+       5.17,
+       2.6,
+       0.35
+      ],
+      [
+       5.17,
+       5.85,
+       3.412,
+       1.0
+      ]
+     ],
+     "show": [
+      4.1,
+      5.85
+     ],
+     "wipeIn": 4.14,
+     "ng": true
+    },
+    {
+     "src": "studio4/3d/R3_ng_low.mp4",
+     "pieces": [
+      [
+       5.85,
+       7.02,
+       4.08,
+       0.95
+      ]
+     ],
+     "show": [
+      5.85,
+      7.02
+     ],
+     "ng": true
+    }
+   ]
+  },
+  {
+   "kind": "vertex",
+   "from": 27.0,
+   "to": 29.95,
+   "shots": [
+    {
+     "src": "studio4/clips/vx_sled.mp4",
+     "from": 0.42,
+     "to": 1.55,
+     "at": 0.3,
+     "title": "SLED PUSH",
+     "cue": "Drive through the hips",
+     "stat": "REPS \u00b7 SET 2/4",
+     "mode": "reps"
+    },
+    {
+     "src": "studio4/clips/vx_bosu.mp4",
+     "from": 1.55,
+     "to": 2.95,
+     "at": 0.4,
+     "title": "SINGLE-LEG\nBALANCE",
+     "cue": "Stay tall. Soft knee.",
+     "stat": "HOLD \u00b7 0:30",
+     "mode": "timer"
+    }
+   ]
+  },
+  {
+   "kind": "close",
+   "from": 29.95,
+   "to": 34.3,
+   "cards": [
+    {
+     "src": "studio4/clips/lai_talk.mp4",
+     "at": 0.5
+    },
+    {
+     "src": "studio4/clips/gym_1v1.mp4",
+     "at": 0.3
+    },
+    {
+     "src": "studio4/3d/R2_ng_full.mp4",
+     "at": 3.0
+    },
+    {
+     "src": "studio4/clips/vx_sled.mp4",
+     "at": 0.5
+    }
+   ]
+  }
+ ],
+ "subs": [
+  {
+   "from": 0.09,
+   "to": 2.28,
+   "text": "What makes you stop scrolling?",
+   "x": 96,
+   "w": 740
+  },
+  {
+   "from": 2.41,
+   "to": 3.97,
+   "text": "It's not just the game.",
+   "x": 96,
+   "w": 740
+  },
+  {
+   "from": 3.99,
+   "to": 5.61,
+   "text": "It's the way it's shown."
+  },
+  {
+   "from": 6.14,
+   "to": 8.173,
+   "text": "At E2A, we turn real sport"
+  },
+  {
+   "from": 8.193,
+   "to": 10.16,
+   "text": "into powerful content."
+  },
+  {
+   "from": 10.18,
+   "to": 11.648,
+   "text": "From cinematic storytelling"
+  },
+  {
+   "from": 11.668,
+   "to": 12.93,
+   "text": "and athlete training"
+  },
+  {
+   "from": 12.95,
+   "to": 14.075,
+   "text": "to game analysis"
+  },
+  {
+   "from": 14.095,
+   "to": 15.59,
+   "text": "and advanced 3D."
+  },
+  {
+   "from": 16.24,
+   "to": 17.589,
+   "text": "Over 70,000 people"
+  },
+  {
+   "from": 17.609,
+   "to": 20.11,
+   "text": "already follow what we create."
+  },
+  {
+   "from": 20.13,
+   "to": 21.484,
+   "text": "Now imagine that content"
+  },
+  {
+   "from": 21.504,
+   "to": 23.14,
+   "text": "built around your club."
+  },
+  {
+   "from": 23.16,
+   "to": 24.12,
+   "text": "Your colours."
+  },
+  {
+   "from": 24.14,
+   "to": 25.15,
+   "text": "Your players."
+  },
+  {
+   "from": 25.17,
+   "to": 26.61,
+   "text": "Your identity."
+  },
+  {
+   "from": 27.13,
+   "to": 28.86,
+   "text": "We understand your sport."
+  },
+  {
+   "from": 28.88,
+   "to": 30.27,
+   "text": "We bring it to life."
+  },
+  {
+   "from": 30.29,
+   "to": 32.43,
+   "text": "DM us the word \u201ccontent\u201d.",
+   "y": 1500
+  }
+ ]
+}

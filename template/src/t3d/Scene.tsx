@@ -1,5 +1,6 @@
 // E2A 3D engine — one 3D viewport of a play at a given play time: court, lights, ten animated
 // athletes, ball, world-space tactical graphics, and the camera.
+import {T} from './brandTheme';
 import React from 'react';
 import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
@@ -321,12 +322,12 @@ export const Scene3D: React.FC<SceneProps> = ({play, pt, cam, W, H, hide = [], c
       camera={{fov: cam.fov, near: 0.1, far: 120}}
     >
       <CameraSync cam={cam} />
-      <color attach="background" args={[env === 'practice' ? '#1B140E' : env === 'academy' ? '#04070F' : env === 'cinema' ? '#071022' : '#050A15']} />
-      <fog attach="fog" args={[env === 'practice' ? '#1B140E' : env === 'academy' ? '#04070F' : env === 'cinema' ? '#071022' : '#050A15', env === 'academy' ? 12 : env === 'cinema' ? 22 : 14, env === 'academy' ? 34 : env === 'cinema' ? 58 : 40]} />
+      <color attach="background" args={[T.bg ? T.bg : env === 'practice' ? '#1B140E' : env === 'academy' ? '#04070F' : env === 'cinema' ? '#071022' : '#050A15']} />
+      <fog attach="fog" args={[T.bg ? T.bg : env === 'practice' ? '#1B140E' : env === 'academy' ? '#04070F' : env === 'cinema' ? '#071022' : '#050A15', env === 'academy' ? 12 : env === 'cinema' ? 22 : 14, env === 'academy' ? 34 : env === 'cinema' ? 58 : 40]} />
       {L2?.lights === 'sport2' ? <SportLights2 focus={W3([cam.target[0] * 0.5, 5.5, 0])} /> : <ArenaLights focus={arena ? W3([0, 5.5, 0]) : W3([cam.target[0] * 0.5, Math.max(2, cam.target[1] * 0.7 + 1.5), 0])} env={arena ? 'arena' : env} />}
       {L2?.ao ? <AOComposer cfg={L2.ao} /> : null}
       <Court3D logo={logo} swish={swish} env={arena || L2?.floor === 'maple2' ? 'arena' : env} netSnap={realismV3(play)} full={(play as {court?: string}).court === 'full'} farBasket={!!(play as {farBasket?: boolean}).farBasket /* 2026-12-08 E2AL-005 opt-in */} noCeiling={!!(play as {noCeiling?: boolean}).noCeiling}
-        rules={(play as {courtRules?: 'fiba' | 'nba'}).courtRules} look={(play as {courtLook?: {paint?: string; word?: string; ink?: string; matte?: number; logoFlip?: boolean; logoY?: number; logoW?: number}}).courtLook} />
+        rules={(play as {courtRules?: 'fiba' | 'nba'}).courtRules} look={(play as {courtLook?: {paint?: string; word?: string; ink?: string; matte?: number; logoFlip?: boolean; logoY?: number; logoW?: number; floor?: 'maple' | 'ebony' | 'ash'}}).courtLook} />
       {play.players.map((p, i) => {
         if (hide.includes(p.id)) return null;
         const pp = plan[p.id];

@@ -44,7 +44,7 @@ const rnd = (i: number) => {
   return x - Math.floor(x);
 };
 
-export type CourtLook = {paint?: string; word?: string; ink?: string; /** 2026-12-06 Box Elevator V3 (opt-in, cinema env): 0..1 softer parquet sheen (fewer hot reflections under arrows/markers) */ matte?: number; /** 2026-12-07 2-3 Zone reel (opt-in): rotate the centre logo 180 deg so it reads upright from basket-at-top cameras */ logoFlip?: boolean; /** 2026-12-18 Studio V3 (opt-in): centre-logo position along the court (m from baseline) and width (m) */ logoY?: number; logoW?: number};
+export type CourtLook = {paint?: string; word?: string; ink?: string; /** 2026-12-06 Box Elevator V3 (opt-in, cinema env): 0..1 softer parquet sheen (fewer hot reflections under arrows/markers) */ matte?: number; /** 2026-12-07 2-3 Zone reel (opt-in): rotate the centre logo 180 deg so it reads upright from basket-at-top cameras */ logoFlip?: boolean; /** 2026-12-18 Studio V3 (opt-in): centre-logo position along the court (m from baseline) and width (m) */ logoY?: number; logoW?: number; /** 2026-12-18 Studio V4 (opt-in): parquet stain */ floor?: 'maple' | 'ebony' | 'ash'};
 export const buildFloor = (logo?: HTMLImageElement, full = false, rules: CourtRules = 'fiba', look?: CourtLook) => {
   const fk = (full ? 'full' : 'half') + (rules === 'fiba' ? '' : rules) + (look ? JSON.stringify(look) : '') + (T.name === 'e2a' ? '' : T.name);
   const paintCol = look?.paint ?? KEY_PAINT[rules](), apronWord = look?.word ?? APRON_WORD[rules], apronInk = look?.ink ?? APRON_INK[rules];
@@ -69,7 +69,8 @@ export const buildFloor = (logo?: HTMLImageElement, full = false, rules: CourtRu
     while (y < PY) {
       const L = m2px(1.2 + rnd(n++) * 2.2);
       const tone = rnd(n++);
-      const base = [168 + tone * 30, 112 + tone * 24, 64 + tone * 18];
+      // 2026-12-18 (Studio V4, opt-in courtLook.floor): 'ebony' = dark stained parquet (concept club arena); default maple
+      const base = look?.floor === 'ebony' ? [62 + tone * 18, 44 + tone * 12, 36 + tone * 10] : look?.floor === 'ash' ? [196 + tone * 22, 170 + tone * 20, 136 + tone * 18] : [168 + tone * 30, 112 + tone * 24, 64 + tone * 18];
       const grad = g.createLinearGradient(x, y, x + plankW, y + L);
       grad.addColorStop(0, `rgb(${base[0]},${base[1]},${base[2]})`);
       grad.addColorStop(1, `rgb(${base[0] - 10},${base[1] - 10},${base[2] - 8})`);
@@ -472,7 +473,7 @@ const Stand: React.FC<{origin: [number, number, number]; along: [number, number,
     <group>
       {steps.map((r) => (
         <mesh key={r} geometry={rowGeo} position={[origin[0] + out[0] * (r * 0.85 + 0.4), origin[1] + r * 0.42 + 0.2, origin[2] + out[2] * (r * 0.85 + 0.4)]} rotation={[0, rotY, 0]} scale={[0.85, 0.42 + r * 0.0 + 0.4, length]}>
-          <meshStandardMaterial color={warm ? (r % 2 ? '#6B4A2E' : '#7A5535') : r % 2 ? '#0B1424' : '#0D182B'} roughness={0.95} />
+          <meshStandardMaterial color={warm ? (r % 2 ? '#6B4A2E' : '#7A5535') : r % 2 ? (T.standA ?? '#0B1424') : (T.standB ?? '#0D182B')} roughness={0.95} />
         </mesh>
       ))}
       <primitive object={crowd} />

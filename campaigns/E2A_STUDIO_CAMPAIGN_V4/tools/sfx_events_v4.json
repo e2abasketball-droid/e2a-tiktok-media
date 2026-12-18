@@ -1,0 +1,106 @@
+{
+ "version": 1,
+ "fps": 30,
+ "density": {
+  "max_events": 12,
+  "max_impacts": 1,
+  "merge_window_s": 0.6,
+  "max_risers": 1
+ },
+ "events": [
+  {
+   "t": 3.2,
+   "sound": "whoosh_deep_a",
+   "anchor": "peak",
+   "priority": 1,
+   "visual": "camera enters the reel (UI leaves, full bleed)",
+   "rel_db": -12,
+   "type": "GRAPHIC_MOVE"
+  },
+  {
+   "t": 4.96,
+   "sound": "transition_soft_swell",
+   "anchor": "peak",
+   "priority": 3,
+   "visual": "match cut sign -> pitch",
+   "type": "GRAPHIC_MOVE"
+  },
+  {
+   "t": 7.8,
+   "sound": "whoosh_quick_a",
+   "anchor": "peak",
+   "priority": 3,
+   "visual": "whip into the shooter",
+   "type": "GRAPHIC_MOVE"
+  },
+  {
+   "t": 9.02,
+   "sound": "whoosh_quick_b",
+   "anchor": "peak",
+   "priority": 3,
+   "visual": "whip back, dribble",
+   "type": "GRAPHIC_MOVE"
+  },
+  {
+   "t": 13.69,
+   "sound": "shutter_soft_b",
+   "priority": 2,
+   "visual": "analysis freeze",
+   "type": "GRAPHIC_MOVE"
+  },
+  {
+   "t": 14.3,
+   "sound": "transition_air_pass",
+   "anchor": "peak",
+   "priority": 2,
+   "visual": "scan line: real -> 3D",
+   "type": "GRAPHIC_MOVE"
+  },
+  {
+   "t": 18.18,
+   "sound": "reveal_air",
+   "priority": 2,
+   "visual": "70,000+ becomes central",
+   "type": "GRAPHIC_MOVE"
+  },
+  {
+   "t": 23.4,
+   "sound": "whoosh_deep_b",
+   "anchor": "peak",
+   "priority": 1,
+   "visual": "court-line wipe: Northgate court, stands, LED",
+   "type": "GRAPHIC_MOVE"
+  },
+  {
+   "t": 24.4,
+   "sound": "whoosh_quick_air",
+   "anchor": "peak",
+   "priority": 2,
+   "visual": "second line: Northgate kits",
+   "type": "GRAPHIC_MOVE"
+  },
+  {
+   "t": 25.17,
+   "sound": "click_tag_on",
+   "priority": 3,
+   "visual": "Northgate scoreboard + titles",
+   "type": "GRAPHIC_MOVE"
+  },
+  {
+   "t": 27.1,
+   "sound": "whoosh_quick_a",
+   "anchor": "peak",
+   "priority": 3,
+   "visual": "Vertex reveal -> first Vertex shot",
+   "type": "GRAPHIC_MOVE"
+  },
+  {
+   "t": 30.2,
+   "sound": "transition_soft_swell",
+   "anchor": "peak",
+   "priority": 3,
+   "visual": "productions converge into E2A",
+   "type": "GRAPHIC_MOVE"
+  }
+ ]
+}

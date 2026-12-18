@@ -10,6 +10,8 @@ export type BrandTheme = {
   /** 3D overlay gold (rings, routes) and telestration gold */ gold3: string; telGold: string; telGoldSoft: string;
   /** end-card / screen logo and the centre-court logo (public/ paths) */ logo: string; courtLogo: string; courtLogoAlpha: number;
   /** pro/brand palette (titles, stamps, pins, subtitles) */ pro: {NAVY: string; NAVY_DEEP: string; GOLD: string; GOLD_LIGHT: string; GOLD_DEEP: string};
+  /** 2026-12-18 (Studio V4, optional): arena stand steps, scene background/fog; unset = the E2A literals as before */
+  standA?: string; standB?: string; bg?: string;
 };
 
 export const E2A_THEME: BrandTheme = {
@@ -29,13 +31,24 @@ export const FBCV_THEME: BrandTheme = {
   pro: {NAVY: '#00285F', NAVY_DEEP: '#00183A', GOLD: '#FF6A1A', GOLD_LIGHT: '#FF9A5C', GOLD_DEEP: '#F24F00'},
 };
 
-export const THEMES: Record<string, BrandTheme> = {e2a: E2A_THEME, fbcv: FBCV_THEME};
+/** 2026-12-18 (E2A Studio V4): NORTHGATE BASKETBALL CLUB, a FICTIONAL concept club designed by E2A (red / charcoal /
+ *  off-white). Opt-in with episode.brand = 'northgate': red key paint + LED ribbon, charcoal apron and stands, a dark
+ *  warm background. Crest: public/studio4/brands/northgate_crest.png. */
+export const NORTHGATE_THEME: BrandTheme = {
+  name: 'northgate', navy: '#18181B', navyRgb: '24,24,27', gold: '#D7192B', goldRgb: '200,16,46', amber: '#FF3B4E', amberRgb: '255,59,78',
+  gold3: '#E5243A', telGold: '#FF4A5C', telGoldSoft: '#FFC2C8',
+  logo: 'studio4/brands/northgate_crest.png', courtLogo: 'studio4/brands/northgate_crest.png', courtLogoAlpha: 0.9,
+  pro: {NAVY: '#18181B', NAVY_DEEP: '#0E0E10', GOLD: '#D7192B', GOLD_LIGHT: '#FF5A6A', GOLD_DEEP: '#8E0B20'},
+  standA: '#1E1416', standB: '#2A181B', bg: '#0F0A0B',
+};
+
+export const THEMES: Record<string, BrandTheme> = {e2a: E2A_THEME, fbcv: FBCV_THEME, northgate: NORTHGATE_THEME};
 export const T: BrandTheme = {...E2A_THEME, pro: {...E2A_THEME.pro}};
 
 export const applyBrandTheme = (name?: string) => {
   const th = THEMES[name ?? 'e2a'] ?? E2A_THEME;
   if (T.name === th.name) return T;
-  Object.assign(T, th, {pro: {...th.pro}});
+  Object.assign(T, {standA: undefined, standB: undefined, bg: undefined}, th, {pro: {...th.pro}});
   setProPalette(th.pro);
   return T;
 };
