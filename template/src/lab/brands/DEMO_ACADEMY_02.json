@@ -1,0 +1,15 @@
+{
+ "client_id": "DEMO_ACADEMY_02",
+ "is_demo": true,
+ "name": "Harbour City Academy",
+ "short": "HCA",
+ "primary": "#F3F5F2",
+ "secondary": "#0F7B6C",
+ "ink": "#14231F",
+ "defence": "#4E5B57",
+ "error": "#C2412D",
+ "display": "Anton, Impact, sans-serif",
+ "body": "Inter, Arial, sans-serif",
+ "language": "en",
+ "producer_credit": true
+}

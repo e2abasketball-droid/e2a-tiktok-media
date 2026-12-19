@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+"""E2A Lab D02: props for the LabBrand3D composition = one validated play + one brand config. No per-client code.
+  python3 -I tools/lab/gen_brand3d_props.py <brand.json> <crest staticFile path> <out_props.json> [--play horns-rp-a-help]
+The play is used AS IS from template/tactical/plays (validated canonical file); only render options are added."""
+import argparse, json, os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+# render options of the current premium 3D look (same set as the Studio V4/V5 3D plates); motion/realism only, no tactics
+PREMIUM = {'turnSteps': True, 'turnStepsThr': 0.3, 'turnStepsAccel': 1.2, 'noCeiling': True, 'calmArms': True, 'squareUp': True,
+           'catchV2': 2, 'handBallClear': True, 'v33': 'compile', 'realism': 3, 'v4': True, 'motionTune': {'capLeg': 0.93},
+           'garment': 'straps', 'v33look': 2, 'v33arms2': True, 'v33shotRecover': 'relaxed', 'v33pivotRate': True, 'v33faceUp': True,
+           'v33dribbleVar': True, 'v33autoClip': False, 'dribbleGuard': True,
+           'look2': {'lights': 'sport2', 'athletes': 'premium', 'ao': True, 'ss': 1.5, 'tone': 'aces', 'exposure': 0.92}}
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument('brand'); ap.add_argument('crest'); ap.add_argument('out')
+    ap.add_argument('--play', default='horns-rp-a-help'); ap.add_argument('--t0', type=float, default=2.2)
+    ap.add_argument('--t1', type=float, default=10.3); ap.add_argument('--dur', type=float, default=8.6)
+    ap.add_argument('--kick', type=float, default=8.2, help='play time of the decisive pass')
+    ap.add_argument('--pan-x', type=float, default=2.8, help='camera target x after the pass (m)')
+    ap.add_argument('--title', default='Read the help'); ap.add_argument('--kicker', default='Horns · roll and pop')
+    a = ap.parse_args()
+    brand = json.load(open(a.brand))
+    play = json.load(open(os.path.join(ROOT, 'template/tactical/plays', a.play + '.json')))
+    play.update(PREMIUM)
+    # portrait cannot hold the whole half court at a readable size, so the camera starts centred on the horns set and
+    # pans (no zoom) to the side of the kick-out before the pass: the shooter and the rim stay in frame through the shot.
+    # (first render pushed in and lost the shooter; a static wide shot made players too small)
+    kick = a.dur * (a.kick - a.t0) / (a.t1 - a.t0)
+    c0 = {'type': 'orbit', 'target': [0, 6.2, 0.6], 'dist': 19.5, 'pitch': 56, 'yaw': 0, 'fov': 44}
+    c1 = {'type': 'orbit', 'target': [a.pan_x, 5.8, 0.6], 'dist': 19.0, 'pitch': 55, 'yaw': 0, 'fov': 44}
+    cam = [{'at': 0, 'rig': c0}, {'at': max(0.5, kick - 1.6), 'rig': c0}, {'at': kick + 0.4, 'rig': c1, 'ease': 'inOut'}, {'at': a.dur, 'rig': c1}]
+    ep = {'id': f"lab-d02-{brand['client_id'].lower()}-{a.play}", 'title': f"LAB D02 white-label 3D | {brand['name']}", 'fps': 30,
+          'voice': 'bhbs/silence.wav', 'tail': 0.0, 'autoSfx': False, 'pinV2': True, 'env': 'game', 'athleteRenderer': 'v33',
+          'subtitleStyle': 'white', 'noSubtitles': True, 'words': [{'text': '', 'start': 0, 'end': a.dur}], 'subtitleGroups': [1],
+          'subtitleHide': [[0, a.dur]], 'keywords': [], 'gradeBottom': 0.1, 'look2': PREMIUM['look2'],
+          'shots': [{'id': 's0', 'name': 'single branded wide', 'at': 0.0, 'play': 'A', 'remap': [[0, a.t0], [a.dur, a.t1]],
+                     'camera': cam, 'ov3': [], 'screen': [], 'sfx': []}],
+          'plays': {'A': play}}
+    json.dump({'episode': ep, 'brand': brand, 'crest': a.crest, 'title': a.title, 'kicker': a.kicker}, open(a.out, 'w'))
+    print(a.out, ep['id'], f"{a.dur}s")
+
+if __name__ == '__main__':
+    main()

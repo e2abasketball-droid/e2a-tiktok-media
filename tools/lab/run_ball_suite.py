@@ -80,7 +80,9 @@ def main():
                '| play | failing checks | passing |', '|---|---|---|']
         with tempfile.TemporaryDirectory() as td:
             for pid in a.plays:
-                pp = os.path.join(TEMPLATE, 'tactical', 'plays', f'{pid}.json')
+                # an id of template/tactical/plays, or a path to any play JSON (e.g. a candidate fix not yet in the library)
+                pp = os.path.abspath(pid) if pid.endswith('.json') else os.path.join(TEMPLATE, 'tactical', 'plays', f'{pid}.json')
+                pid = os.path.basename(pid)[:-5] if pid.endswith('.json') else pid
                 dp = os.path.join(td, f'{pid}.dump.json')
                 r = subprocess.run(['node', '--experimental-strip-types', 'scripts/dump-play-frames.mts', pp, dp, '60'],
                                    cwd=TEMPLATE, capture_output=True, text=True)
@@ -90,6 +92,7 @@ def main():
                 res = results(pp, dp)
                 bad = sorted(k for k, v in res.items() if not v)
                 md.append(f"| {pid} | {', '.join(bad) or '-'} | {sum(res.values())}/{len(res)} |")
+                rc |= 1 if bad else 0
     open(a.out, 'w').write('\n'.join(md) + '\n')
     print('\n'.join(md))
     sys.exit(rc)

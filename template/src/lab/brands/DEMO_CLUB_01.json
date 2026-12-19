@@ -1,0 +1,15 @@
+{
+ "client_id": "DEMO_CLUB_01",
+ "is_demo": true,
+ "name": "Northcourt Basketball",
+ "short": "NC",
+ "primary": "#172E4F",
+ "secondary": "#E26D37",
+ "ink": "#F4F1EA",
+ "defence": "#9FB8D6",
+ "error": "#E04A3F",
+ "display": "Anton, Impact, sans-serif",
+ "body": "Inter, Arial, sans-serif",
+ "language": "en",
+ "producer_credit": true
+}

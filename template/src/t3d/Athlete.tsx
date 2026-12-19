@@ -62,7 +62,39 @@ export const KITS_VEER: Record<'O' | 'X', Kit & {full?: string; numOutline?: str
   O: {jersey: '#0D1E42', trim: '#C9A24D', number: '#D8B25A', numOutline: '#F4F1E8', shorts: '#0D1E42', shoe: '#F2F2F0', sole: '#1A1A1A', sock: '#F4F4F4', full: '1'},
   X: {jersey: '#EEECE6', trim: '#2B3038', number: '#262A31', numOutline: '#B9BDC4', shorts: '#EEECE6', shoe: '#2B3038', sole: '#F2F2F2', sock: '#2B3038', full: '1'},
 };
-export const kitOf = (play: {kitSet?: string} | undefined, team: 'O' | 'X'): Kit => (play?.kitSet === 'veer' ? KITS_VEER : play?.kitSet === 'chi' ? KITS_CHI : play?.kitSet === 'sas' ? KITS_SAS : play?.kitSet === 'fbcv' ? KITS_FBCV : play?.kitSet === 'iqfull' ? KITS_IQF : play?.kitSet === 'iq' ? KITS_IQ : KITS)[team];
+/** 2026-12-17 (E2A Studio V2 campaign, opt-in play.kitSet): kits of the three FICTIONAL concept clubs designed by E2A
+ *  (Vallencourt BC, Vertex Hoops Academy, Meridian Basketball). Concept work only, not real clients. Defaults unchanged. */
+export const KITS_BRAND: Record<string, Record<'O' | 'X', Kit & {full?: string; numOutline?: string}>> = {
+  vallencourt: {
+    O: {jersey: '#F2EBDD', trim: '#13213F', number: '#13213F', numOutline: '#B8995A', shorts: '#F2EBDD', shoe: '#13213F', sole: '#F2F2F2', sock: '#F2EBDD', full: '1'},
+    X: {jersey: '#2B2B2E', trim: '#8A8D93', number: '#D9DADC', shorts: '#2B2B2E', shoe: '#F2F2F0', sole: '#1A1A1A', sock: '#2B2B2E', full: '1'},
+  },
+  // 2026-12-18 (E2A Studio V3, opt-in kitSet 'vallencourt3'): redesigned concept identity, dark navy home kit
+  vallencourt3: {
+    O: {jersey: '#13213F', trim: '#C8A15A', number: '#F2EBDD', numOutline: '#C8A15A', shorts: '#13213F', shoe: '#F2EBDD', sole: '#1A1A1A', sock: '#13213F', full: '1'},
+    X: {jersey: '#ECEAE4', trim: '#5A5F68', number: '#2B2F36', numOutline: '#B9BDC4', shorts: '#ECEAE4', shoe: '#2B2F36', sole: '#F2F2F2', sock: '#ECEAE4', full: '1'},
+  },
+  // 2026-12-18 (E2A Studio V4, opt-in kitSet 'northgate'): FICTIONAL concept club. Home = red jersey, charcoal shorts;
+  // the rival wears a neutral slate kit so the red identity reads at a glance
+  northgate: {
+    O: {jersey: '#C8102E', trim: '#151517', number: '#F3EEE4', numOutline: '#151517', shorts: '#151517', shoe: '#151517', sole: '#F3EEE4', sock: '#C8102E', full: '1'},
+    X: {jersey: '#5B6068', trim: '#2A2D33', number: '#F3EEE4', numOutline: '#2A2D33', shorts: '#5B6068', shoe: '#F2F2F0', sole: '#1A1A1A', sock: '#5B6068', full: '1'},
+  },
+  // away: off-white jersey with red trim and numbers (Northgate identity pack; not used in the V4 master)
+  northgate_away: {
+    O: {jersey: '#F3EEE4', trim: '#C8102E', number: '#C8102E', numOutline: '#151517', shorts: '#F3EEE4', shoe: '#151517', sole: '#F3EEE4', sock: '#F3EEE4', full: '1'},
+    X: {jersey: '#5B6068', trim: '#2A2D33', number: '#F3EEE4', numOutline: '#2A2D33', shorts: '#5B6068', shoe: '#F2F2F0', sole: '#1A1A1A', sock: '#5B6068', full: '1'},
+  },
+  vertex: {
+    O: {jersey: '#0C0C0D', trim: '#C6FF3D', number: '#C6FF3D', numOutline: '#FFFFFF', shorts: '#0C0C0D', shoe: '#F2F2F0', sole: '#1A1A1A', sock: '#F4F4F4', full: '1'},
+    X: {jersey: '#EEECE6', trim: '#2B3038', number: '#262A31', numOutline: '#B9BDC4', shorts: '#EEECE6', shoe: '#2B3038', sole: '#F2F2F2', sock: '#2B3038', full: '1'},
+  },
+  meridian: {
+    O: {jersey: '#5E1A2B', trim: '#F1E6D2', number: '#F1E6D2', numOutline: '#2B2B2E', shorts: '#5E1A2B', shoe: '#F1E6D2', sole: '#1A1A1A', sock: '#F1E6D2', full: '1'},
+    X: {jersey: '#F1E6D2', trim: '#2B2B2E', number: '#2B2B2E', numOutline: '#B9BDC4', shorts: '#F1E6D2', shoe: '#2B2B2E', sole: '#F2F2F2', sock: '#2B2B2E', full: '1'},
+  },
+};
+export const kitOf = (play: {kitSet?: string} | undefined, team: 'O' | 'X'): Kit => (play?.kitSet && KITS_BRAND[play.kitSet] ? KITS_BRAND[play.kitSet] : play?.kitSet === 'veer' ? KITS_VEER : play?.kitSet === 'chi' ? KITS_CHI : play?.kitSet === 'sas' ? KITS_SAS : play?.kitSet === 'fbcv' ? KITS_FBCV : play?.kitSet === 'iqfull' ? KITS_IQF : play?.kitSet === 'iq' ? KITS_IQ : KITS)[team];
 
 export const SKINS = ['#6B4630', '#C68E63', '#8D5A3B', '#E0B08A', '#4E3122', '#B57A52', '#9C6847', '#D9A27A', '#5C3B28', '#A87250'];
 
