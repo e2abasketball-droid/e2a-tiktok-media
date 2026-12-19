@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 546 546" width="546" height="546" font-family="Inter, Arial, sans-serif">
+<defs><marker id="hg" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="5" orient="auto" viewBox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#C9A24D"/></marker><marker id="hw" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="5" orient="auto" viewBox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#FFFFFF"/></marker><marker id="hr" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="5" orient="auto" viewBox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#E5483A"/></marker></defs>
+<rect width="100%" height="100%" fill="#07142d"/>
+<text x="18" y="24" fill="#FFFFFF" font-size="16" font-weight="700">Baseline drive, scenario A</text>
+<rect x="18.0" y="52.0" width="510.0" height="476.0" fill="#0B1C3D" stroke="#8FA3C7" stroke-width="2"/>
+<rect x="189.7" y="330.8" width="166.6" height="197.2" fill="#13284f" stroke="#8FA3C7" stroke-width="2"/>
+<circle cx="273.0" cy="330.8" r="61.2" fill="none" stroke="#8FA3C7" stroke-width="2"/>
+<line x1="48.6" y1="528.0" x2="48.6" y2="426.3" stroke="#8FA3C7" stroke-width="2"/>
+<line x1="497.4" y1="528.0" x2="497.4" y2="426.3" stroke="#8FA3C7" stroke-width="2"/>
+<path d="M 48.6 426.3 A 229.5 229.5 0 0 1 497.4 426.3" fill="none" stroke="#8FA3C7" stroke-width="2"/>
+<line x1="242.4" y1="487.2" x2="303.6" y2="487.2" stroke="#FFFFFF" stroke-width="3"/>
+<circle cx="273.0" cy="474.5" r="7.8" fill="none" stroke="#C9A24D" stroke-width="2.5"/>
+<path d="M 359.1 290.7 L 358.0 303.7 L 371.1 312.2 L 365.2 326.7 L 378.4 335.2 L 372.5 349.7 L 385.7 358.1 L 379.7 372.6 L 392.9 381.1 L 387.0 395.6 L 395.4 405.6 L 386.5 417.8 L 392.0 434.2 L 378.4 445.0 L 383.9 461.4 L 375.0 473.6" fill="none" stroke="#C9A24D" stroke-width="3" marker-end="url(#hg)"/>
+<path d="M 319.6 477.2 L 252.6 494.0 L 198.2 453.2" fill="none" stroke="#C9A24D" stroke-width="3" marker-end="url(#hg)"/>
+<path d="M 490.2 482.4 L 487.2 378.4" fill="none" stroke="#C9A24D" stroke-width="3" marker-end="url(#hg)"/>
+<path d="M 444.7 372.9 L 453.2 446.4 L 477.0 497.4" fill="none" stroke="#C9A24D" stroke-width="3" marker-end="url(#hg)"/>
+<circle cx="354.6" cy="276.4" r="12" fill="#FFFFFF" stroke="#C9A24D" stroke-width="2.5"/>
+<text x="354.6" y="281.4" fill="#0B1C3D" font-size="14" font-weight="700" text-anchor="middle">1</text>
+<circle cx="366.6" cy="265.4" r="5" fill="#E8842A" stroke="#0B1C3D"/>
+<circle cx="334.2" cy="473.6" r="12" fill="#FFFFFF" stroke="#C9A24D" stroke-width="2.5"/>
+<text x="334.2" y="478.6" fill="#0B1C3D" font-size="14" font-weight="700" text-anchor="middle">5</text>
+<circle cx="490.6" cy="497.4" r="12" fill="#FFFFFF" stroke="#C9A24D" stroke-width="2.5"/>
+<text x="490.6" y="502.4" fill="#0B1C3D" font-size="14" font-weight="700" text-anchor="middle">4</text>
+<circle cx="443.0" cy="358.0" r="12" fill="#FFFFFF" stroke="#C9A24D" stroke-width="2.5"/>
+<text x="443.0" y="363.0" fill="#0B1C3D" font-size="14" font-weight="700" text-anchor="middle">2</text>
+<circle cx="103.0" cy="337.6" r="12" fill="#FFFFFF" stroke="#C9A24D" stroke-width="2.5"/>
+<text x="103.0" y="342.6" fill="#0B1C3D" font-size="14" font-weight="700" text-anchor="middle">3</text>
+</svg>

@@ -1,0 +1,426 @@
+{
+ "id": "E2AL-004",
+ "title": "Pick and Roll Defensive Coverages",
+ "version": "V6",
+ "level": "Advanced",
+ "category": "Pick and Roll",
+ "paths": [
+  "advanced coaches",
+  "youth coaches",
+  "advanced players"
+ ],
+ "summary": {
+  "principles": [
+   "Communicate early.",
+   "Hold your position.",
+   "Defend as five: the low man tags the roller, the others help and stay ready to close out.",
+   "Know the personnel, and adapt.",
+   "One call, five players."
+  ],
+  "objectives": [
+   "Choose the coverage that fits the ball handler, the screener, your personnel, the screen location, the spacing and the game situation."
+  ],
+  "player_reads": [
+   "Drop: big below the screen, guard over and chases; big plays 2-on-2 until the guard recovers.",
+   "Hedge: big jumps out above the screen, forces wide, recovers to the roller.",
+   "At the level: big at the level of the screen, shows, then retreats once the guard is back.",
+   "Switch: call before the screen; screener's defender takes the ball, flat.",
+   "Blitz: both trap above the screen; low man takes the roller; 3 guard 4.",
+   "Ice: side PnR, guard jumps top side, ball goes baseline, big drops on that side."
+  ],
+  "responsibilities": {
+   "Ball handler's defender": "Get through the screen: over against shooters, under against non-shooters (drop).",
+   "Screener's defender": "Execute the coverage (depth, hedge, level, switch, trap), then find the roller.",
+   "Low man": "Protect the rim and tag the roller.",
+   "Other two": "Help, and stay ready to close out."
+  },
+  "common_mistakes": [
+   "No communication.",
+   "A square Ice angle.",
+   "A slow hedge recovery.",
+   "Separation in the switch.",
+   "An overcommitted hedge.",
+   "A split blitz.",
+   "Nobody tags the roller.",
+   "A late weak-side rotation.",
+   "Two defenders, two coverages."
+  ],
+  "defensive_responses": [
+   "Drop gives up the pull-up, floaters and the pop.",
+   "Hedge/level give up the pocket pass and the short roll if recovery is late.",
+   "Switch gives up mismatches (scram helps).",
+   "Blitz gives up 4v3 behind it.",
+   "Ice: late angle lets the ball turn the corner; prepare for pop and re-screen."
+  ],
+  "coaching_points": [
+   "Starting points, not rules.",
+   "Drop depth: deeper vs non-shooters, higher vs shooters.",
+   "Hedge stops the ball and goes back; blitz stays and lives with 4v3."
+  ]
+ },
+ "drills": [
+  {
+   "name": "Coverage Call 2v2",
+   "stage": "Introductory",
+   "objective": "Execute each coverage cleanly with the right call.",
+   "players": "2v2 (ball handler + screener vs two defenders)",
+   "space": "Top half",
+   "organization": "Coach shows a card (DROP, LEVEL, HEDGE, SWITCH, BLITZ) before each rep.",
+   "development": "Defenders call the coverage aloud before the screen and execute it to the recovery.",
+   "rules": [
+    "No call = rep lost.",
+    "Big must be back to the roller within two dribbles in hedge/level."
+   ],
+   "corrections": [
+    "Call it early.",
+    "Show, then recover; do not overcommit the hedge."
+   ],
+   "progressions": [
+    "Add the low man (2v3 + roller).",
+    "Side PnR with ICE."
+   ],
+   "diagram": {
+    "title": "Drop coverage",
+    "players": [
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       0.6,
+       9.0
+      ],
+      "ball": true
+     },
+     {
+      "id": "5",
+      "team": "O",
+      "at": [
+       -0.5,
+       8.3
+      ],
+      "ball": false
+     },
+     {
+      "id": "1",
+      "team": "X",
+      "at": [
+       1.4,
+       9.7
+      ]
+     },
+     {
+      "id": "5",
+      "team": "X",
+      "at": [
+       0.8,
+       5.9
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "dribble",
+      "pts": [
+       [
+        0.6,
+        9.0
+       ],
+       [
+        -1.6,
+        6.9
+       ]
+      ]
+     },
+     {
+      "type": "defense",
+      "pts": [
+       [
+        1.4,
+        9.4
+       ],
+       [
+        -0.4,
+        9.7
+       ],
+       [
+        -1.8,
+        8.2
+       ]
+      ],
+      "color": "red"
+     },
+     {
+      "type": "defense",
+      "pts": [
+       [
+        0.8,
+        5.9
+       ],
+       [
+        -0.6,
+        5.6
+       ]
+      ],
+      "color": "red"
+     }
+    ]
+   },
+   "diagram_file": "E2AL-004_drill1.svg"
+  },
+  {
+   "name": "Tag and Recover 4v4",
+   "stage": "Decision making",
+   "objective": "Low-man tag and weak-side rotation after each coverage.",
+   "players": "4v4 (PnR + two spot-up shooters)",
+   "space": "Half court",
+   "organization": "Shooters in the corners; defense plays drop or hedge (coach call).",
+   "development": "Ball handler attacks; the low man tags the roller, the weak side rotates on the kick-out. Play to a shot.",
+   "rules": [
+    "Roller dunk without a tag = -2 for the defense.",
+    "Uncontested corner three = -1."
+   ],
+   "corrections": [
+    "The low man must be there.",
+    "Rotate with the ball."
+   ],
+   "progressions": [
+    "5v5.",
+    "Defense must switch on any re-screen."
+   ],
+   "diagram": {
+    "title": "Low man tags the roller",
+    "players": [
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       -1.6,
+       6.9
+      ],
+      "ball": true
+     },
+     {
+      "id": "5",
+      "team": "O",
+      "at": [
+       0.3,
+       3.0
+      ],
+      "ball": false
+     },
+     {
+      "id": "3",
+      "team": "O",
+      "at": [
+       -6.4,
+       0.9
+      ],
+      "ball": false
+     },
+     {
+      "id": "4",
+      "team": "O",
+      "at": [
+       6.4,
+       0.9
+      ],
+      "ball": false
+     },
+     {
+      "id": "4",
+      "team": "X",
+      "at": [
+       2.0,
+       2.2
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "cut",
+      "pts": [
+       [
+        0.9,
+        7.9
+       ],
+       [
+        0.3,
+        3.0
+       ]
+      ],
+      "from_ghost": true
+     },
+     {
+      "type": "defense",
+      "pts": [
+       [
+        3.6,
+        1.6
+       ],
+       [
+        2.0,
+        2.2
+       ]
+      ],
+      "color": "red"
+     }
+    ]
+   },
+   "diagram_file": "E2AL-004_drill2.svg"
+  },
+  {
+   "name": "Game Plan 5v5",
+   "stage": "Competitive / game situation",
+   "objective": "Pick the right coverage for the scouting report and execute it as five.",
+   "players": "5v5",
+   "space": "Half court",
+   "organization": "Before each round the offense receives a profile (driver without pull-up, elite shooter, versatile, dominant creator, side PnR).",
+   "development": "The defense must choose and call the coverage that fits; a coach validates the choice before the ball is live.",
+   "rules": [
+    "Right coverage choice = +1.",
+    "Stop = +1.",
+    "Defensive breakdown (two coverages) = -1."
+   ],
+   "corrections": [
+    "Protect the weakest defender in switches.",
+    "Watch the pop in Ice."
+   ],
+   "progressions": [
+    "Offense changes profile mid-possession (re-screen with another screener)."
+   ],
+   "diagram": {
+    "title": "Blitz: 4v3 behind it",
+    "players": [
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       0.0,
+       9.4
+      ],
+      "ball": true
+     },
+     {
+      "id": "5",
+      "team": "O",
+      "at": [
+       0.4,
+       6.4
+      ],
+      "ball": false
+     },
+     {
+      "id": "1",
+      "team": "X",
+      "at": [
+       -1.0,
+       10.2
+      ]
+     },
+     {
+      "id": "5",
+      "team": "X",
+      "at": [
+       1.0,
+       10.2
+      ]
+     },
+     {
+      "id": "4",
+      "team": "X",
+      "at": [
+       0.4,
+       4.4
+      ]
+     },
+     {
+      "id": "3",
+      "team": "O",
+      "at": [
+       -6.4,
+       0.9
+      ],
+      "ball": false
+     },
+     {
+      "id": "4",
+      "team": "O",
+      "at": [
+       6.4,
+       0.9
+      ],
+      "ball": false
+     }
+    ],
+    "arrows": [
+     {
+      "type": "pass",
+      "pts": [
+       [
+        0.0,
+        9.4
+       ],
+       [
+        0.4,
+        6.4
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-004_drill3.svg"
+  }
+ ],
+ "quiz": [
+  {
+   "situation": "The ball handler is a driver with a limited pull-up. Your big is not very mobile.",
+   "options": [
+    "Drop",
+    "Hedge",
+    "Switch"
+   ],
+   "answer": 0,
+   "why": "Drop protects the rim and keeps the paint full; the pull-up it gives up is the shot this player does not like."
+  },
+  {
+   "situation": "Elite pick and roll shooter, mobile big.",
+   "options": [
+    "Deep drop",
+    "Hedge or play at the level",
+    "Go under the screen"
+   ],
+   "answer": 1,
+   "why": "Against a shooter you need pressure above the screen. Watch the roller behind the hedge."
+  },
+  {
+   "situation": "You blitz the best player. What happens behind the trap?",
+   "options": [
+    "Nothing changes",
+    "It is four against three: low man takes the roller, rotations follow",
+    "The ball handler must shoot"
+   ],
+   "answer": 1,
+   "why": "The blitz lives with 4v3 behind it. The short roll catches in the middle and the weak side must rotate."
+  },
+  {
+   "situation": "Side pick and roll. Your plan is to keep the ball out of the middle.",
+   "options": [
+    "Switch",
+    "Ice",
+    "Hedge"
+   ],
+   "answer": 1,
+   "why": "Ice: the ball handler's defender jumps to the top side before the screen and sends the ball baseline."
+  },
+  {
+   "situation": "The switch call comes late and the two defenders separate.",
+   "options": [
+    "Fine, it is still a switch",
+    "The ball handler drives through the gap: call early and stay connected",
+    "The big should go under"
+   ],
+   "answer": 1,
+   "why": "A poor switch is a late call with too much separation. The ball handler attacks the gap."
+  }
+ ]
+}

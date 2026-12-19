@@ -3,7 +3,7 @@
 Documento central de control y reanudación del **Master Prompt "E2A Learn Autonomous Development & Quality Control" V001**
 (propietario, 19 dic 2026). Se actualiza al cerrar cada lote. Solo se marca "hecho" con evidencia verificable.
 
-- Última actualización: **2026-12-19 · checkpoint CP-01 (lote 1: fases 1 y 2)**
+- Última actualización: **2026-12-19 · checkpoint CP-02 (lote 2: fase 5 en 5 pilotos)**
 - Copias: repo de medios `e2a-tiktok-media`, rama `claude/project-thread-yavgx0`, carpeta `docs/e2a-learn/` ·
   Knowledge Hub (PR, rama `claude/project-thread-yavgx0`) · carpeta del proyecto `E2A_LEARN/E2A_LEARN_DEVELOPMENT/`.
 - Reglas que se mantienen: nada publicado, nada fusionado sin el propietario, ningún máster aprobado borrado,
@@ -15,9 +15,9 @@ Documento central de control y reanudación del **Master Prompt "E2A Learn Auton
 |---|---|---|---|
 | 1 | Inventario y auditoría de masterclasses | **HECHO (lote 1)** | `E2A_LEARN_REGISTRY.md/.csv/.json` |
 | 2 | Detección automática de errores | **HECHO v1** (validado en 60 + 60 props) | `template/learn/tools/learn_qa.py`, `template/learn/QA_SCANNER.md`, `qa/E2AL-NNN.md` |
-| 3 | Corrección de audio y animación verificados | PENDIENTE (siguiente lote) | — |
+| 3 | Corrección de audio y animación verificados | BLOQUEADA por decisiones del propietario (ver §4) | — |
 | 4 | Biblioteca de componentes visuales | PENDIENTE | — |
-| 5 | Ejercicios y recursos educativos (5 pilotos) | PENDIENTE | — |
+| 5 | Ejercicios y recursos educativos (5 pilotos) | **HECHO v1 (5 pilotos), pendiente revisión de entrenador** | `pilot-resources/out/` |
 | 6 | Simulador Basketball IQ (5 situaciones) | PENDIENTE (reutilizar Read the Defense del Innovation Lab) | — |
 | 7 | Prototipo de plataforma | PENDIENTE | — |
 | 8 | Material promocional | PENDIENTE | — |
@@ -73,6 +73,18 @@ Documento central de control y reanudación del **Master Prompt "E2A Learn Auton
 
 Tabla V1 → vigente por código: `qa/_COMPARE_V1_VS_CURRENT.md`.
 
+## 3b. Fase 5: recursos de los 5 pilotos (CP-02)
+- Pilotos: E2AL-001 V7 (atacar la 2-3), 002 V6 (defensa 2-3), 003 V4 (Spain PnR), 004 V6 (coberturas PnR), 007 V4 (espaciado).
+- Por piloto: resumen táctico (principios, objetivos, lecturas, responsabilidades, errores, respuestas defensivas,
+  puntos de entrenador), 3 ejercicios progresivos (técnico → decisión → competitivo) con diagrama SVG, 5 preguntas de
+  situación con explicación. En inglés (idioma de los vídeos). Contenido sacado de la narración ACTUAL de cada máster.
+- Formatos: `<ID>.json` (listo para la plataforma de la Fase 7), `<ID>.md` (lectura), `<ID>_drillK.svg`,
+  `index.json` (nivel, categoría, rutas) y `_DIAGRAMAS_CONTACT_SHEET.png`.
+- Generador: `pilot-resources/build.py` (valida estructura: 3 ejercicios, 5 preguntas, respuesta válida, diagrama) +
+  `court_svg.py` (media pista, paleta E2A) + `pilots_data.py` (contenido).
+- Juicio de entrenador pendiente: los diagramas son esquemáticos; posiciones y nombres de ejercicios no están revisados
+  por un entrenador. No se ha publicado nada.
+
 ## 4. Decisiones pendientes del propietario
 1. Escuchas P1: 056 (C-056-2), 054 (C-054-2), 024 (0:14), 026 (corte V2), 055 (C-055-2), 009 (C-009-4).
 2. Los A-DROPOUT aplazados (≈20 vídeos): ¿se corrigen en la Fase 3 (sin créditos, empalme desde la toma original) o siguen aplazados?
@@ -80,7 +92,8 @@ Tabla V1 → vigente por código: `qa/_COMPARE_V1_VS_CURRENT.md`.
 
 ## 5. Ramas y archivos
 - `e2a-tiktok-media` · `claude/project-thread-yavgx0` (desde `41dscu` 3f12334, E2AL-007 V4): `template/learn/tools/learn_qa.py`,
-  `template/learn/QA_SCANNER.md`, `docs/e2a-learn/` (este documento, registro, `qa/`, `tools/build_registry.py`).
+  `template/learn/QA_SCANNER.md`, `docs/e2a-learn/` (este documento, registro, `qa/`, `tools/build_registry.py`,
+  `pilot-resources/`).
 - `e2a-ai-knowledge-hub` · `claude/project-thread-yavgx0`: copia de este documento y del registro (PR sin fusionar).
 - Carpeta del proyecto: `E2A_LEARN/E2A_LEARN_DEVELOPMENT/` (copia de todo + informes QA).
 - No se ha tocado ningún máster, ninguna rama de episodio ni `e2a-learn-masters`.
@@ -88,11 +101,12 @@ Tabla V1 → vigente por código: `qa/_COMPARE_V1_VS_CURRENT.md`.
 ## 6. Próximas acciones (orden)
 1. **Fase 3 (audio):** bloqueada por decisiones del propietario: las 6 escuchas P1 y los A-DROPOUT aplazados. Los restos de
    empalme del 16 dic ya se corrigieron (001, 002, 005, 009, 010, 013, 014). La comparación guion ↔ audio real necesita STT
-   (Scribe, con créditos): solo bajo petición. Mientras tanto se avanza con la Fase 5 (recursos educativos de 5 pilotos).
+   (Scribe, con créditos): solo bajo petición. La Fase 5 (5 pilotos) quedó hecha en CP-02.
 2. Añadir a `learn_qa.py` el paso 3D opcional (lanzar `leg_audit33` / `ballgrip_audit` / `ball_contact_audit` y
    traducir sus tiempos de jugada a tiempos de máster) y un `--base-check` para futuras V2 (último commit V1 en la base +
    props V1 regenerados idénticos byte a byte).
-3. Fases 4–8 por lotes pequeños, empezando por 5 masterclasses piloto.
+3. Siguiente lote: Fase 6 (simulador Basketball IQ, 5 situaciones, reutilizando Read the Defense) y luego Fases 4, 7 y 8.
 
 ## 7. Registro de checkpoints
 - **CP-01 · 19 dic 2026:** fases 1 y 2. Registro de 60 vídeos, escáner validado, este documento.
+- **CP-02 · 19 dic 2026:** fase 5 en 5 pilotos (15 ejercicios con diagrama, 25 preguntas). Fase 3 marcada como bloqueada.

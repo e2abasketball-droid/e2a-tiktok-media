@@ -1,0 +1,497 @@
+{
+ "id": "E2AL-001",
+ "title": "How to Attack a 2-3 Zone",
+ "version": "V7",
+ "level": "Intermediate",
+ "category": "Offensive Systems",
+ "paths": [
+  "young players",
+  "youth coaches",
+  "point guards"
+ ],
+ "summary": {
+  "principles": [
+   "Occupy the gaps, never stand in front of a defender.",
+   "Get the ball to the high post: it sits between the two lines.",
+   "Use the short corner and the baseline behind defenders who watch the ball.",
+   "Reverse the ball with purpose: every catch is a shot threat.",
+   "Make the zone close out, then read the reaction together."
+  ],
+  "objectives": [
+   "Force two defenders to decide about one attacker.",
+   "Make the zone travel further and faster than it can.",
+   "Create a late or out-of-control closeout."
+  ],
+  "player_reads": [
+   "Late closeout: shoot.",
+   "Closeout out of control: drive the gap.",
+   "Nobody on the high post: hit the high post.",
+   "Low defender jumps out: hit the short corner.",
+   "Zone overplays one side: reverse.",
+   "Weak side sinks: skip it."
+  ],
+  "responsibilities": {
+   "Point guard (1)": "Split the two top defenders; start reversals; never dribble into the side of the zone without a purpose.",
+   "Wings (2, 3)": "Sit in the gaps, catch ready to shoot, attack hard closeouts.",
+   "High post (4)": "Flash on the wing catch, two-hand catch, pivot to face the rim, then read: shoot, short corner, or kick out.",
+   "Short corner / baseline (5)": "Stay behind the back line, move when the low defender steps out, run the baseline on reversals."
+  },
+  "common_mistakes": [
+   "Standing in front of defenders: one defender guards one attacker without moving.",
+   "Ball moves around the perimeter but nobody threatens the basket.",
+   "High post catches with his back to the rim and stays there.",
+   "Late reversal instead of a skip when the weak side sinks."
+  ],
+  "defensive_responses": [
+   "Middle defender steps up to the high post: the space behind him (short corner, rim) opens.",
+   "Top defenders collapse on the high post: kick out to the open shooter.",
+   "Zone overplays the ball side: reverse or skip.",
+   "Hard closeouts: drive the gap, two defenders stop the ball, the next pass is open."
+  ],
+  "coaching_points": [
+   "This is a common version of the 2-3; coaches adjust details, so teach players to read, not to memorise.",
+   "Demand catch-and-face at the high post every time.",
+   "Count passes that make the zone travel, not passes in total."
+  ]
+ },
+ "drills": [
+  {
+   "name": "Gap Finder 5v0 → 5v2",
+   "stage": "Introductory",
+   "objective": "Learn the gap alignment and shift into the next gap when the ball moves.",
+   "players": "5 attackers (+2 coaches or defenders with pads)",
+   "space": "Half court",
+   "organization": "Cones mark the five 2-3 defender spots. Attackers start 1-2-2 gap alignment.",
+   "development": "Coach calls \"wing\", \"corner\" or \"reverse\"; the ball goes there and every attacker shifts into the gap that the moved defender left. Add two live top defenders after 3 minutes.",
+   "rules": [
+    "Nobody may stand within 1 m in front of a cone (defender).",
+    "Every catch: feet ready, eyes to the rim.",
+    "Five clean shifts in a row = point."
+   ],
+   "corrections": [
+    "Find the seam between two defenders, not the space next to one.",
+    "Shift on the pass, not after the catch."
+   ],
+   "progressions": [
+    "Live top two defenders.",
+    "Live full zone at 50 % intensity.",
+    "Shot only after the ball touches both sides."
+   ],
+   "diagram": {
+    "title": "Gap Finder: 1-2-2 gap alignment vs 2-3 spots",
+    "players": [
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       0,
+       8.6
+      ],
+      "ball": true
+     },
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       -5.0,
+       6.2
+      ],
+      "ball": false
+     },
+     {
+      "id": "3",
+      "team": "O",
+      "at": [
+       5.0,
+       6.2
+      ],
+      "ball": false
+     },
+     {
+      "id": "4",
+      "team": "O",
+      "at": [
+       0,
+       5.6
+      ],
+      "ball": false
+     },
+     {
+      "id": "5",
+      "team": "O",
+      "at": [
+       4.6,
+       1.0
+      ],
+      "ball": false
+     }
+    ],
+    "cones": [
+     [
+      -1.6,
+      6.4
+     ],
+     [
+      1.6,
+      6.4
+     ],
+     [
+      -3.2,
+      2.2
+     ],
+     [
+      0,
+      2.0
+     ],
+     [
+      3.2,
+      2.2
+     ]
+    ],
+    "arrows": [
+     {
+      "type": "pass",
+      "pts": [
+       [
+        0,
+        8.6
+       ],
+       [
+        5.0,
+        6.2
+       ]
+      ]
+     },
+     {
+      "type": "cut",
+      "pts": [
+       [
+        0,
+        5.6
+       ],
+       [
+        1.6,
+        5.3
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-001_drill1.svg"
+  },
+  {
+   "name": "High Post Three Reads 4v3",
+   "stage": "Decision making",
+   "objective": "Catch, face, read: shoot, short corner, or kick out.",
+   "players": "4 attackers vs 3 defenders (top two + middle)",
+   "space": "Half court",
+   "organization": "Wing with the ball, 4 at the elbow ready to flash, 5 in the short corner, 1 at the top.",
+   "development": "Wing passes to 4 flashing to the free-throw line. Defenders choose: stay, middle steps up, or tops collapse. 4 reads and finishes the action.",
+   "rules": [
+    "Two-hand catch and pivot to face before any decision.",
+    "Correct read = 2 points, made basket after a wrong read = 1.",
+    "Defense rotates every 4 reps."
+   ],
+   "corrections": [
+    "Face first, decide second.",
+    "5 moves only when the middle defender steps up: arrive behind him."
+   ],
+   "progressions": [
+    "Add the weak-side low defender (4v4).",
+    "Defense calls its choice silently to the coach.",
+    "Shot clock 6 s from the high post catch."
+   ],
+   "diagram": {
+    "title": "High post three reads",
+    "players": [
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       5.0,
+       6.2
+      ],
+      "ball": true
+     },
+     {
+      "id": "4",
+      "team": "O",
+      "at": [
+       0.6,
+       3.6
+      ],
+      "ball": false
+     },
+     {
+      "id": "5",
+      "team": "O",
+      "at": [
+       4.6,
+       1.0
+      ],
+      "ball": false
+     },
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       0,
+       8.6
+      ],
+      "ball": false
+     },
+     {
+      "id": "1",
+      "team": "X",
+      "at": [
+       -1.6,
+       7.0
+      ]
+     },
+     {
+      "id": "2",
+      "team": "X",
+      "at": [
+       2.2,
+       7.0
+      ]
+     },
+     {
+      "id": "5",
+      "team": "X",
+      "at": [
+       0,
+       2.2
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "cut",
+      "pts": [
+       [
+        0.6,
+        3.6
+       ],
+       [
+        0,
+        5.6
+       ]
+      ]
+     },
+     {
+      "type": "pass",
+      "pts": [
+       [
+        5.0,
+        6.2
+       ],
+       [
+        0,
+        5.6
+       ]
+      ]
+     },
+     {
+      "type": "pass",
+      "pts": [
+       [
+        0,
+        5.6
+       ],
+       [
+        3.6,
+        1.3
+       ]
+      ]
+     },
+     {
+      "type": "cut",
+      "pts": [
+       [
+        4.6,
+        1.0
+       ],
+       [
+        3.6,
+        1.3
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-001_drill2.svg"
+  },
+  {
+   "name": "Reverse, Skip, Read 5v5",
+   "stage": "Competitive / game situation",
+   "objective": "Score against a live 2-3 using reversals, skips and closeout reads.",
+   "players": "5v5",
+   "space": "Half court, then transition back",
+   "organization": "Offense starts in gap alignment, defense in a 2-3 that rotates on every pass.",
+   "development": "Play live to a shot. Offense earns a bonus point for a basket after the ball touches both sides of the floor or after a skip pass.",
+   "rules": [
+    "Paint touch (high post or short corner) before any three = +1.",
+    "Defense scores 1 for a stop and 1 for a defensive rebound.",
+    "First to 10."
+   ],
+   "corrections": [
+    "Catch ready to shoot so the zone has to close out.",
+    "Baseline runner arrives when the top defender closes out from far."
+   ],
+   "progressions": [
+    "Remove the dribble for the first 3 passes.",
+    "Start from a ball reversal already in motion.",
+    "Defense may trap once per possession."
+   ],
+   "diagram": {
+    "title": "Reversal with baseline runner",
+    "players": [
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       0,
+       8.6
+      ],
+      "ball": false
+     },
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       -5.0,
+       6.2
+      ],
+      "ball": true
+     },
+     {
+      "id": "3",
+      "team": "O",
+      "at": [
+       5.0,
+       6.2
+      ],
+      "ball": false
+     },
+     {
+      "id": "4",
+      "team": "O",
+      "at": [
+       0,
+       5.6
+      ],
+      "ball": false
+     },
+     {
+      "id": "5",
+      "team": "O",
+      "at": [
+       -4.6,
+       1.0
+      ],
+      "ball": false
+     }
+    ],
+    "arrows": [
+     {
+      "type": "pass",
+      "pts": [
+       [
+        -5.0,
+        6.2
+       ],
+       [
+        0,
+        8.6
+       ]
+      ]
+     },
+     {
+      "type": "pass",
+      "pts": [
+       [
+        0,
+        8.6
+       ],
+       [
+        5.0,
+        6.2
+       ]
+      ]
+     },
+     {
+      "type": "cut",
+      "pts": [
+       [
+        -4.6,
+        1.0
+       ],
+       [
+        0,
+        0.6
+       ],
+       [
+        4.6,
+        1.0
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-001_drill3.svg"
+  }
+ ],
+ "quiz": [
+  {
+   "situation": "Ball on the right wing. 4 catches at the free-throw line, faces the rim, and nobody steps up to him.",
+   "options": [
+    "Pass back out to the wing",
+    "Shoot",
+    "Dribble into the middle defender"
+   ],
+   "answer": 1,
+   "why": "If nobody steps up, 4 is already square to the rim with an open shot. Passing it back wastes the advantage the high post created."
+  },
+  {
+   "situation": "The middle defender steps up hard to the high post catch.",
+   "options": [
+    "Find 5 cutting from the short corner",
+    "Shoot over him",
+    "Skip to the far corner"
+   ],
+   "answer": 0,
+   "why": "Stepping up leaves the space behind him. 5 in the short corner arrives there and the rim is open."
+  },
+  {
+   "situation": "The offense has made six perimeter passes. Nobody has caught in the high post or short corner. The zone shifts easily.",
+   "options": [
+    "Keep moving the ball",
+    "Shoot the next open three",
+    "Get a paint touch or catch ready to shoot so the zone has to travel"
+   ],
+   "answer": 2,
+   "why": "Passing without a threat lets the zone shift comfortably. A paint touch or a shot-ready catch forces real closeouts."
+  },
+  {
+   "situation": "The zone overplays the ball side and the weak-side low defender has sunk to the rim.",
+   "options": [
+    "Skip pass to the weak side",
+    "Drive baseline",
+    "Hold and call a play"
+   ],
+   "answer": 0,
+   "why": "When the weak side sinks, a skip pass reaches it before the zone can rotate. The defender has to close out from far away."
+  },
+  {
+   "situation": "A top defender flies out at the wing, off balance.",
+   "options": [
+    "Shoot over the closeout",
+    "Attack the gap",
+    "Reverse the ball"
+   ],
+   "answer": 1,
+   "why": "An out-of-control closeout is beaten with a drive into the gap. Two defenders have to stop the ball, and the next pass is open."
+  }
+ ]
+}

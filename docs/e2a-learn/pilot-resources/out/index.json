@@ -1,0 +1,57 @@
+[
+ {
+  "id": "E2AL-001",
+  "title": "How to Attack a 2-3 Zone",
+  "level": "Intermediate",
+  "category": "Offensive Systems",
+  "paths": [
+   "young players",
+   "youth coaches",
+   "point guards"
+  ]
+ },
+ {
+  "id": "E2AL-002",
+  "title": "The 2-3 Zone Defense",
+  "level": "Intermediate",
+  "category": "Defensive Systems",
+  "paths": [
+   "youth coaches",
+   "advanced coaches",
+   "young players"
+  ]
+ },
+ {
+  "id": "E2AL-003",
+  "title": "The Spain Pick and Roll",
+  "level": "Advanced",
+  "category": "Pick and Roll",
+  "paths": [
+   "point guards",
+   "advanced players",
+   "advanced coaches"
+  ]
+ },
+ {
+  "id": "E2AL-004",
+  "title": "Pick and Roll Defensive Coverages",
+  "level": "Advanced",
+  "category": "Pick and Roll",
+  "paths": [
+   "advanced coaches",
+   "youth coaches",
+   "advanced players"
+  ]
+ },
+ {
+  "id": "E2AL-007",
+  "title": "European Spacing Principles",
+  "level": "Foundation",
+  "category": "Offensive Fundamentals",
+  "paths": [
+   "young players",
+   "point guards",
+   "youth coaches"
+  ]
+ }
+]

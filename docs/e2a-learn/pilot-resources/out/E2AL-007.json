@@ -1,0 +1,429 @@
+{
+ "id": "E2AL-007",
+ "title": "European Spacing Principles",
+ "version": "V4",
+ "level": "Foundation",
+ "category": "Offensive Fundamentals",
+ "paths": [
+  "young players",
+  "point guards",
+  "youth coaches"
+ ],
+ "summary": {
+  "principles": [
+   "Five defenders cannot cover the whole court: spacing makes them choose.",
+   "Static spacing is a picture; dynamic spacing is a reaction.",
+   "Nobody runs toward the ball.",
+   "Leave the corner if you need to; never leave it empty.",
+   "Create the advantage, and keep it."
+  ],
+  "objectives": [
+   "Open driving and passing lanes.",
+   "Make one defender guard two attackers.",
+   "Create time to decide."
+  ],
+  "player_reads": [
+   "Middle drive: corners stay wide and deep, slot drops to the 45, big moves into the space his defender leaves.",
+   "Big's defender steps up: drop-off. Wing's defender helps: kick-out. Nobody helps: finish.",
+   "Late or short closeout: shoot. Flying closeout: attack. Another rotation: extra pass.",
+   "Your defender turns to the ball: relocate into his blind side."
+  ],
+  "responsibilities": {
+   "Ball handler": "Attack gaps; read the help.",
+   "Corners": "Wide and deep; ball-side corner stays filled in our principles.",
+   "45 / slot": "Drop into a clear passing line, not up and behind the drive.",
+   "Big": "Stay out of the driving/roll lane; dunker spot pins his defender."
+  },
+  "common_mistakes": [
+   "Two players in one space.",
+   "Too close to the ball handler.",
+   "Cutting into the driving lane.",
+   "Moving toward the ball without purpose.",
+   "Standing still after a rotation.",
+   "Weak side too close.",
+   "Too many bodies in the paint.",
+   "Passing without purpose."
+  ],
+  "defensive_responses": [
+   "Help from the corner: kick to the corner, 45 filled for the next pass.",
+   "Baseline help: pass along the baseline to the corner; big circles behind the help."
+  ],
+  "coaching_points": [
+   "Spacing rules are not absolute; teach your system, but keep the ball-side corner filled.",
+   "If the advantage is already there, do not move."
+  ]
+ },
+ "drills": [
+  {
+   "name": "Drive and Slide 5v0",
+   "stage": "Introductory",
+   "objective": "Automate spacing reactions to middle and baseline drives.",
+   "players": "5 attackers",
+   "space": "Half court",
+   "organization": "4-out 1-in. Coach calls the drive direction.",
+   "development": "On \"middle\", corners stay deep, slot drops to the 45, big moves away from the help. On \"baseline\", the big circles, the 45 drops to the corner, the corner lifts.",
+   "rules": [
+    "Nobody may move toward the ball.",
+    "The ball-side corner must be filled when the pass arrives."
+   ],
+   "corrections": [
+    "Into a passing line, not behind the drive.",
+    "Arrive when the driver sees you."
+   ],
+   "progressions": [
+    "Add 2 help defenders.",
+    "Driver chooses freely (no call)."
+   ],
+   "diagram": {
+    "title": "Middle drive: corners deep, slot to the 45",
+    "players": [
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       0.4,
+       8.6
+      ],
+      "ball": true
+     },
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       4.8,
+       7.0
+      ],
+      "ball": false
+     },
+     {
+      "id": "3",
+      "team": "O",
+      "at": [
+       -6.4,
+       0.9
+      ],
+      "ball": false
+     },
+     {
+      "id": "4",
+      "team": "O",
+      "at": [
+       6.4,
+       0.9
+      ],
+      "ball": false
+     },
+     {
+      "id": "5",
+      "team": "O",
+      "at": [
+       -3.0,
+       0.9
+      ],
+      "ball": false
+     }
+    ],
+    "arrows": [
+     {
+      "type": "dribble",
+      "pts": [
+       [
+        0.4,
+        8.6
+       ],
+       [
+        -1.0,
+        4.6
+       ]
+      ]
+     },
+     {
+      "type": "cut",
+      "pts": [
+       [
+        4.8,
+        7.0
+       ],
+       [
+        4.6,
+        4.8
+       ]
+      ]
+     },
+     {
+      "type": "cut",
+      "pts": [
+       [
+        -3.0,
+        0.9
+       ],
+       [
+        -1.2,
+        0.9
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-007_drill1.svg"
+  },
+  {
+   "name": "Help Punisher 4v3",
+   "stage": "Decision making",
+   "objective": "Read the help: drop-off, kick-out, finish, extra pass.",
+   "players": "4 attackers vs 3 defenders",
+   "space": "Half court",
+   "organization": "Driver at the top, two corners, one big; defenders must help on every drive.",
+   "development": "Drive, read the help, finish the advantage within two passes.",
+   "rules": [
+    "Extra pass that keeps the advantage = +1.",
+    "Shot after a closeout out of control = 0 (should attack)."
+   ],
+   "corrections": [
+    "Each pass keeps the advantage or makes it bigger.",
+    "Relocate when your defender helps."
+   ],
+   "progressions": [
+    "4v4.",
+    "Start from a pick and roll."
+   ],
+   "diagram": {
+    "title": "Drive and kick: the help leaves the corner",
+    "players": [
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       -1.0,
+       4.6
+      ],
+      "ball": true
+     },
+     {
+      "id": "3",
+      "team": "O",
+      "at": [
+       -6.4,
+       0.9
+      ],
+      "ball": false
+     },
+     {
+      "id": "3",
+      "team": "X",
+      "at": [
+       -3.4,
+       2.6
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "pass",
+      "pts": [
+       [
+        -1.0,
+        4.6
+       ],
+       [
+        -6.4,
+        0.9
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-007_drill2.svg"
+  },
+  {
+   "name": "Spacing Advantage 5v5",
+   "stage": "Competitive / game situation",
+   "objective": "Score by creating and keeping advantages through spacing.",
+   "players": "5v5",
+   "space": "Half court",
+   "organization": "Any offense; the coach scores spacing violations live.",
+   "development": "Play to a shot. Two players in one space or an empty ball-side corner on a baseline drive = possession lost.",
+   "rules": [
+    "Basket after drive-kick-extra pass = +1.",
+    "Spacing violation = turnover."
+   ],
+   "corrections": [
+    "Stay wide on the weak side.",
+    "Clear the paint."
+   ],
+   "progressions": [
+    "Shot clock 14 s.",
+    "Defense may switch everything."
+   ],
+   "diagram": {
+    "title": "Baseline drive, scenario A",
+    "players": [
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       2.4,
+       7.4
+      ],
+      "ball": true
+     },
+     {
+      "id": "5",
+      "team": "O",
+      "at": [
+       1.8,
+       1.6
+      ],
+      "ball": false
+     },
+     {
+      "id": "4",
+      "team": "O",
+      "at": [
+       6.4,
+       0.9
+      ],
+      "ball": false
+     },
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       5.0,
+       5.0
+      ],
+      "ball": false
+     },
+     {
+      "id": "3",
+      "team": "O",
+      "at": [
+       -5.0,
+       5.6
+      ],
+      "ball": false
+     }
+    ],
+    "arrows": [
+     {
+      "type": "dribble",
+      "pts": [
+       [
+        2.4,
+        7.4
+       ],
+       [
+        3.6,
+        3.6
+       ],
+       [
+        3.0,
+        1.6
+       ]
+      ]
+     },
+     {
+      "type": "cut",
+      "pts": [
+       [
+        1.8,
+        1.6
+       ],
+       [
+        -0.6,
+        1.0
+       ],
+       [
+        -2.2,
+        2.2
+       ]
+      ]
+     },
+     {
+      "type": "cut",
+      "pts": [
+       [
+        6.4,
+        0.9
+       ],
+       [
+        6.3,
+        4.4
+       ]
+      ]
+     },
+     {
+      "type": "cut",
+      "pts": [
+       [
+        5.0,
+        5.0
+       ],
+       [
+        5.3,
+        2.4
+       ],
+       [
+        6.0,
+        0.9
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-007_drill3.svg"
+  }
+ ],
+ "quiz": [
+  {
+   "situation": "Middle drive to the left. You are the slot player on the right.",
+   "options": [
+    "Run up and behind the drive",
+    "Drop to the 45 into a clear passing line",
+    "Cut to the rim"
+   ],
+   "answer": 1,
+   "why": "The slot drops to the 45 into a clear passing line. Up and behind the drive is a dead angle."
+  },
+  {
+   "situation": "Baseline drive. The ball-side corner defender jumps to stop it.",
+   "options": [
+    "Corner cuts to the rim",
+    "Pass along the baseline to the corner for the shot",
+    "Driver forces the layup"
+   ],
+   "answer": 1,
+   "why": "Keep the ball-side corner filled: when its defender helps, the baseline pass finds the open corner."
+  },
+  {
+   "situation": "The corner lifts on a baseline drive and nobody fills it.",
+   "options": [
+    "No problem, the corner moved",
+    "Real mistake: one defender guards two and the drive has no outlet",
+    "Better spacing"
+   ],
+   "answer": 1,
+   "why": "Leaving the corner is not the problem. Leaving it empty is."
+  },
+  {
+   "situation": "Your defender turns his head to watch the ball.",
+   "options": [
+    "Move toward the ball",
+    "Relocate into his blind side",
+    "Stand still"
+   ],
+   "answer": 1,
+   "why": "When your defender turns to the ball, relocate into his blind side and punish too much help."
+  },
+  {
+   "situation": "You already have an open window to receive. Your defender is helping.",
+   "options": [
+    "Keep moving to look busy",
+    "Do not move: unnecessary movement brings your defender back",
+    "Cut to the paint"
+   ],
+   "answer": 1,
+   "why": "If the advantage is already there, do not move."
+  }
+ ]
+}
