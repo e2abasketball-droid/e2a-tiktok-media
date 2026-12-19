@@ -570,7 +570,7 @@ def scan(props, episode=None):
     words = ep.get('words') or []
     norm = [re.sub(r"[^a-z0-9']", '', w.get('text', '').lower()) for w in words]
     for i in range(1, len(words)):
-        if norm[i] and norm[i] == norm[i - 1] and words[i]['start'] - words[i - 1]['end'] < 0.8 and norm[i] not in ('that', 'very', 'no', 'one', 'two', 'three', 'four', 'five', 'had'):
+        if norm[i] and norm[i] == norm[i - 1] and not re.search(r'[.!?:;]$', words[i - 1].get('text', '').strip()) and words[i]['start'] - words[i - 1]['end'] < 0.8 and norm[i] not in ('that', 'very', 'no', 'one', 'two', 'three', 'four', 'five', 'had'):
             vf('SUBS', 'S-WORD-DUP', 'warn', 'medium', 'auto', words[i - 1]['start'], words[i]['end'], norm[i],
                f'palabra repetida "{words[i]["text"]}" (posible resto de empalme o duplicado)')
     seen = {}

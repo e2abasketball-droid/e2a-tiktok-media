@@ -20,7 +20,7 @@ Prioridad: **P1** = escucha/decisión del propietario pendiente o error QA de co
 | E2AL-007 | European Spacing Principles | Ataque: acciones y principios | 8:02.9 | V4 | #122 (2026-12-16) | `41dscu` (3f12334) | 0 | 6/7/15 | Cruces de pies cortos y 3 hundimientos leves de ~0,2 m (auditoría de piernas V4). | P2 |
 | E2AL-008 | How to Attack a 3-2 Zone | Ataque a zonas y mixtas | 6:12.3 | V3 | #59 (2026-12-14) | `5kkstx` (825d52f) | 0 | 1/1/0 | — | P2 |
 | E2AL-009 | Help Defense and Rotations | Defensa individual y principios | 7:09.1 | V5 | #115 (2026-12-16) | `yt7t8g` (61ca8a8) | 0 | 0/0/0 | C-009-4: bajón de audio en 0:09.5, APLAZADO por el propietario. | P1 |
-| E2AL-010 | The 2-2-1 Full Court Press | Presión / trampas (defensa) | 6:14.9 | V5 | #114 (2026-12-16) | `jw4z2b` (b71e63d) | 0 | 0/2/34 | — | P3 |
+| E2AL-010 | The 2-2-1 Full Court Press | Presión / trampas (defensa) | 6:14.9 | V5 | #114 (2026-12-16) | `jw4z2b` (b71e63d) | 0 | 0/1/34 | — | P3 |
 | E2AL-011 | Breaking a 2-2-1 Full Court Press | Press break (ataque a presión) | 6:06.1 | V3 | #56 (2026-12-14) | `ebmbc0` (959a1c3) | 0 | 0/4/21 | A-DROPOUT aplazado por el propietario. | P2 |
 | E2AL-012 | The 3-2 Zone Defense | Defensas zonales y mixtas | 7:46.2 | V3 | #49 (2026-12-14) | `orfh64` (ed22738) | 0 | 0/0/0 | — | P3 |
 | E2AL-013 | The 1-3-1 Zone Defense | Defensas zonales y mixtas | 6:07.8 | V4 | #118 (2026-12-16) | `0ydaaf` (2c682ee) | 0 | 7/0/0 | — | P2 |
@@ -30,7 +30,7 @@ Prioridad: **P1** = escucha/decisión del propietario pendiente o error QA de co
 | E2AL-017 | The Read and React Offense | Ataque: acciones y principios | 6:54.1 | V2 | #63 (2026-12-14) | `mgxks2` (ea4fd0a) | 0 | 1/1/15 | Re-auditoría QA del máster V2 pendiente (ENTREGA V2). | P2 |
 | E2AL-018 | The Run and Jump Press | Presión / trampas (defensa) | 5:35.2 | V2 | #52 (2026-12-14) | `0wirph` (568453c) | 0 | 0/0/0 | A-DROPOUT 0:09.8 aplazado por el propietario. | P2 |
 | E2AL-019 | Breaking Man to Man Full Court Pressure | Press break (ataque a presión) | 5:60.0 | V2 | #61 (2026-12-14) | `opjt3r` (5b1a68d) | 0 | 0/1/19 | A-DROPOUT aplazado por el propietario. | P2 |
-| E2AL-020 | Attacking Defensive Closeouts | Ataque: acciones y principios | 5:29.1 | V2 | #84 (2026-12-14) | `vquqju` (8e4b874) | 0 | 0/1/0 | A-DROPOUT aplazado; 3 clips llegan ~1,4 s tarde al momento nombrado; panel izquierdo tapa la esquina en cap. 6. | P2 |
+| E2AL-020 | Attacking Defensive Closeouts | Ataque: acciones y principios | 5:29.1 | V2 | #84 (2026-12-14) | `vquqju` (8e4b874) | 0 | 0/0/0 | A-DROPOUT aplazado; 3 clips llegan ~1,4 s tarde al momento nombrado; panel izquierdo tapa la esquina en cap. 6. | P2 |
 | E2AL-021 | The Hammer Action | Ataque: acciones y principios | 5:36.0 | V2 | #82 (2026-12-14) | `2uqiix` (82ae26f) | 0 | 2/1/0 | A-DROPOUT aplazado por el propietario. | P2 |
 | E2AL-022 | Defending Off Ball Screens | Defensa individual y principios | 5:55.8 | V2 | #79 (2026-12-14) | `wyw78d` (797a278) | 0 | 0/0/0 | A-DROPOUT aplazado por el propietario. | P2 |
 | E2AL-023 | How to Attack a Matchup Zone | Ataque a zonas y mixtas | 5:59.5 | V2 | #71 (2026-12-14) | `d9u9dg` (6e5fd9a) | 0 | 0/1/18 | — | P3 |
@@ -56,9 +56,9 @@ Prioridad: **P1** = escucha/decisión del propietario pendiente o error QA de co
 | E2AL-043 | The 1-2-2 Half Court Zone Defense | Defensas zonales y mixtas | 6:00.3 | V2 | #86 (2026-12-14) | `qt3lh8` (d89c0b1) | 0 | 0/2/0 | — | P3 |
 | E2AL-044 | Defending the Spain Pick and Roll | Pick and roll / handoff | 6:46.0 | V2 | #97 (2026-12-14) | `8yrlzu` (1d927b4) | 0 | 0/6/0 | C-044-3 A-DROPOUT aplazado por el propietario. | P2 |
 | E2AL-045 | The 1-3-1 Three Quarter Court Press | Presión / trampas (defensa) | 5:57.5 | V2 | #95 (2026-12-14) | `15s95a` (5177269) | 0 | 2/0/6 | C-045-5 A-DROPOUT aplazado por el propietario. | P2 |
-| E2AL-046 | Breaking the Run and Jump Press | Press break (ataque a presión) | 5:57.7 | V2 | #88 (2026-12-14) | `f9ujym` (1e60819) | 0 | 0/2/22 | C-046-2 A-DROPOUT aplazado por el propietario. | P2 |
+| E2AL-046 | Breaking the Run and Jump Press | Press break (ataque a presión) | 5:57.7 | V2 | #88 (2026-12-14) | `f9ujym` (1e60819) | 0 | 0/1/22 | C-046-2 A-DROPOUT aplazado por el propietario. | P2 |
 | E2AL-047 | The Dribble Handoff | Pick and roll / handoff | 6:50.7 | V2 | #93 (2026-12-14) | `36h4ju` (4f36a62) | 0 | 0/0/3 | C-047-2 A-DROPOUT aplazado por el propietario. | P2 |
-| E2AL-048 | Defensive Denial and Top Lock | Defensa individual y principios | 5:57.3 | V2 | #94 (2026-12-14) | `0gsrk5` (fbbd1ab) | 0 | 0/2/0 | A-DROPOUT aplazado por el propietario. | P2 |
+| E2AL-048 | Defensive Denial and Top Lock | Defensa individual y principios | 5:57.3 | V2 | #94 (2026-12-14) | `0gsrk5` (fbbd1ab) | 0 | 0/1/0 | A-DROPOUT aplazado por el propietario. | P2 |
 | E2AL-049 | Breaking the 1-3-1 Three Quarter Court Press | Press break (ataque a presión) | 5:59.8 | V2 | #90 (2026-12-14) | `bulzfm` (5289dd1) | 0 | 0/0/2 | C-049-5 A-DROPOUT aplazado por el propietario. | P2 |
 | E2AL-050 | The Horns Offense | Ataque: acciones y principios | 6:47.8 | V2 | #98 (2026-12-14) | `xvdx1y` (55163ad) | 0 | 2/9/0 | C-050-3 A-DROPOUT aplazado por el propietario. | P2 |
 | E2AL-051 | How to Attack a 1-2-2 Zone | Ataque a zonas y mixtas | 5:37.9 | V2 | #91 (2026-12-14) | `8rujkd` (5f85a85) | 0 | 0/0/0 | A-DROPOUT aplazado por el propietario. | P2 |

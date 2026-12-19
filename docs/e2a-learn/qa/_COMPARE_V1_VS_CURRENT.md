@@ -15,7 +15,6 @@
 | S-CAP-SHORT | warn | high | 364 | 55 |
 | S-PHRASE-DUP | warn | medium | 30 | 29 |
 | S-VOICE-GAP | info | high | 107 | 109 |
-| S-WORD-DUP | warn | medium | 4 | 4 |
 | T-3SEC | info | medium | 57 | 16 |
 | T-3SEC | warn | high | 707 | 23 |
 | T-ARROW-IDEA | info | low | 54 | 54 |

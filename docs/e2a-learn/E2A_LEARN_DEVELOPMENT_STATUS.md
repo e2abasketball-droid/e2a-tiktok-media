@@ -67,8 +67,9 @@ Documento central de control y reanudación del **Master Prompt "E2A Learn Auton
   la copia de trabajo. `learn_qa.py` usa las jugadas embebidas en el props.
 - Resultado en las versiones vigentes: **0 errores de confianza alta**; 79 avisos de confianza alta
   (55 rótulos cortos, 23 tres segundos, 1 solape de rótulos en 057 5:38.3).
-- Indicios de audio para la Fase 3 (palabra repetida en la alineación): 010 5:18.1 "It it", 046 0:21.9 "It it",
-  020 5:11.2 "Catch catch", 048 2:22.5 "Top! top!" (puede ser intencionado). Hay que confirmarlos con escucha/STT.
+- Indicios de audio (palabra repetida en la alineación) revisados contra el guion: los 4 (010 5:18.1, 046 0:21.9,
+  020 5:11.2, 048 2:22.5) eran falsos positivos (dos frases seguidas, "beat it. It is…", o "Top! Top!" escrito así en el guion).
+  `S-WORD-DUP` ya ignora repeticiones separadas por un punto. Hoy: 0 en los 60.
 
 Tabla V1 → vigente por código: `qa/_COMPARE_V1_VS_CURRENT.md`.
 
@@ -85,8 +86,9 @@ Tabla V1 → vigente por código: `qa/_COMPARE_V1_VS_CURRENT.md`.
 - No se ha tocado ningún máster, ninguna rama de episodio ni `e2a-learn-masters`.
 
 ## 6. Próximas acciones (orden)
-1. **Fase 3, lote piloto de audio (0 créditos):** confirmar los 4 indicios de palabra repetida y los A-DROPOUT con la
-   toma original y `splice_edge_audit.py`; preparar herramienta de comparación guion ↔ transcripción.
+1. **Fase 3 (audio):** bloqueada por decisiones del propietario: las 6 escuchas P1 y los A-DROPOUT aplazados. Los restos de
+   empalme del 16 dic ya se corrigieron (001, 002, 005, 009, 010, 013, 014). La comparación guion ↔ audio real necesita STT
+   (Scribe, con créditos): solo bajo petición. Mientras tanto se avanza con la Fase 5 (recursos educativos de 5 pilotos).
 2. Añadir a `learn_qa.py` el paso 3D opcional (lanzar `leg_audit33` / `ballgrip_audit` / `ball_contact_audit` y
    traducir sus tiempos de jugada a tiempos de máster) y un `--base-check` para futuras V2 (último commit V1 en la base +
    props V1 regenerados idénticos byte a byte).
