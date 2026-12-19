@@ -3,7 +3,7 @@
 Documento central de control y reanudación del **Master Prompt "E2A Learn Autonomous Development & Quality Control" V001**
 (propietario, 19 dic 2026). Se actualiza al cerrar cada lote. Solo se marca "hecho" con evidencia verificable.
 
-- Última actualización: **2026-12-19 · checkpoint CP-02 (lote 2: fase 5 en 5 pilotos)**
+- Última actualización: **2026-12-19 · checkpoint CP-03 (lote 3: fase 6, simulador Basketball IQ)**
 - Copias: repo de medios `e2a-tiktok-media`, rama `claude/project-thread-yavgx0`, carpeta `docs/e2a-learn/` ·
   Knowledge Hub (PR, rama `claude/project-thread-yavgx0`) · carpeta del proyecto `E2A_LEARN/E2A_LEARN_DEVELOPMENT/`.
 - Reglas que se mantienen: nada publicado, nada fusionado sin el propietario, ningún máster aprobado borrado,
@@ -18,7 +18,7 @@ Documento central de control y reanudación del **Master Prompt "E2A Learn Auton
 | 3 | Corrección de audio y animación verificados | BLOQUEADA por decisiones del propietario (ver §4) | — |
 | 4 | Biblioteca de componentes visuales | PENDIENTE | — |
 | 5 | Ejercicios y recursos educativos (5 pilotos) | **HECHO v1 (5 pilotos), pendiente revisión de entrenador** | `pilot-resources/out/` |
-| 6 | Simulador Basketball IQ (5 situaciones) | PENDIENTE (reutilizar Read the Defense del Innovation Lab) | — |
+| 6 | Simulador Basketball IQ (5 situaciones) | **HECHO v1 (7 preguntas), pendiente revisión de entrenador** | `interactive/learn-iq/`, artefacto privado |
 | 7 | Prototipo de plataforma | PENDIENTE | — |
 | 8 | Material promocional | PENDIENTE | — |
 
@@ -85,6 +85,16 @@ Tabla V1 → vigente por código: `qa/_COMPARE_V1_VS_CURRENT.md`.
 - Juicio de entrenador pendiente: los diagramas son esquemáticos; posiciones y nombres de ejercicios no están revisados
   por un entrenador. No se ha publicado nada.
 
+## 3c. Fase 6: simulador Basketball IQ (CP-03)
+- `interactive/learn-iq/` (fork del reproductor Read the Defense del Innovation Lab). Archivo único offline
+  `dist/e2a-learn-iq.html`; artefacto privado https://claude.ai/artifact/5pXxXoPGn3gVYgTJ5icGZS (solo el propietario).
+- 7 preguntas: PnR vs drop (004 `drop-pullup`), PnR vs blitz (004 `blitz-short`) + paso 2 (esquina débil), ayuda del
+  lado débil A/B (007 `mid-x5` / `mid-x2`), atacar un closeout (020 `ex2`), 3 contra 2 defendiendo (038 `c5-tandem`).
+- Todo movimiento sale de las jugadas de los másteres actuales (props del episodio; rama de origen y sha por jugada).
+- `build_scenarios.py` no escribe si falla una comprobación táctica (la opción correcta es lo que hace la jugada y la
+  pista es visible en la pausa); `--selftest` invierte cada respuesta y exige que se detecte: 0 sin detectar.
+- Probado con Playwright: 7 preguntas, aciertos y fallos, 0 errores de consola.
+
 ## 4. Decisiones pendientes del propietario
 1. Escuchas P1: 056 (C-056-2), 054 (C-054-2), 024 (0:14), 026 (corte V2), 055 (C-055-2), 009 (C-009-4).
 2. Los A-DROPOUT aplazados (≈20 vídeos): ¿se corrigen en la Fase 3 (sin créditos, empalme desde la toma original) o siguen aplazados?
@@ -93,7 +103,7 @@ Tabla V1 → vigente por código: `qa/_COMPARE_V1_VS_CURRENT.md`.
 ## 5. Ramas y archivos
 - `e2a-tiktok-media` · `claude/project-thread-yavgx0` (desde `41dscu` 3f12334, E2AL-007 V4): `template/learn/tools/learn_qa.py`,
   `template/learn/QA_SCANNER.md`, `docs/e2a-learn/` (este documento, registro, `qa/`, `tools/build_registry.py`,
-  `pilot-resources/`).
+  `pilot-resources/`), `interactive/learn-iq/`.
 - `e2a-ai-knowledge-hub` · `claude/project-thread-yavgx0`: copia de este documento y del registro (PR sin fusionar).
 - Carpeta del proyecto: `E2A_LEARN/E2A_LEARN_DEVELOPMENT/` (copia de todo + informes QA).
 - No se ha tocado ningún máster, ninguna rama de episodio ni `e2a-learn-masters`.
@@ -105,8 +115,10 @@ Tabla V1 → vigente por código: `qa/_COMPARE_V1_VS_CURRENT.md`.
 2. Añadir a `learn_qa.py` el paso 3D opcional (lanzar `leg_audit33` / `ballgrip_audit` / `ball_contact_audit` y
    traducir sus tiempos de jugada a tiempos de máster) y un `--base-check` para futuras V2 (último commit V1 en la base +
    props V1 regenerados idénticos byte a byte).
-3. Siguiente lote: Fase 6 (simulador Basketball IQ, 5 situaciones, reutilizando Read the Defense) y luego Fases 4, 7 y 8.
+3. Siguiente lote: Fase 4 (componentes visuales con clips demo cortos), luego Fase 7 (prototipo de plataforma con los
+   recursos de la Fase 5 y el simulador) y Fase 8 (material promocional, nada publicado).
 
 ## 7. Registro de checkpoints
 - **CP-01 · 19 dic 2026:** fases 1 y 2. Registro de 60 vídeos, escáner validado, este documento.
 - **CP-02 · 19 dic 2026:** fase 5 en 5 pilotos (15 ejercicios con diagrama, 25 preguntas). Fase 3 marcada como bloqueada.
+- **CP-03 · 19 dic 2026:** fase 6: simulador Basketball IQ con 7 preguntas validadas, artefacto privado.
