@@ -22,3 +22,19 @@ class LabBallFixtures(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ReadTheDefense(unittest.TestCase):
+    """F1: the committed scenarios pass the tactical validator, and a flipped answer is caught."""
+    def test_scenarios_valid_and_flip_caught(self):
+        import json
+        root = os.path.join(LAB, "..", "..", "interactive", "read-the-defense", "scenarios.json")
+        sys.path.insert(0, LAB)
+        import validate_read_the_defense as v
+        doc = json.load(open(root))
+        self.assertTrue(all(r[2] for r in v.validate(doc)))
+        for o in doc["questions"][0]["options"]:
+            o["correct"] = o["id"] == "roll"
+        doc["questions"][0]["options"][1]["branch_play"] = "horns-rp-a-help"
+        bad = [r for r in v.validate(doc) if not r[2]]
+        self.assertTrue(any(r[1] == "TELL_VISIBLE" for r in bad), bad)
