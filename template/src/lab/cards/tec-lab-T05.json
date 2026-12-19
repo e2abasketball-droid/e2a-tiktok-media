@@ -1,0 +1,32 @@
+{
+ "schema": "e2a.technique/1",
+ "version": 1,
+ "origen": "E2A Innovation Lab B01 (19 Dec 2026), geometría original E2A",
+ "estado": "propuesta",
+ "requiere_codigo": true,
+ "creada": "2026-12-19",
+ "actualizada": "2026-12-19",
+ "componente": "template/src/lab/LabTechniques.tsx (comp LabTechnique, prop technique)",
+ "licencia_recursos": "Solo geometría y tipografías propias/agrupadas (Anton, Inter); jugada propia horns-rp-a-help",
+ "formatos_probados": [
+  "1080x1920"
+ ],
+ "uso_anterior": [],
+ "id": "tec-lab-T05",
+ "nombre": "Ventana de pase verificada",
+ "categoria": "overlay",
+ "descripcion": "Pasillo del pasador al receptor dibujado solo si ningún defensor está dentro (comprobación geométrica en el propio fotograma); si hay defensor, el pasillo sale en color de error.",
+ "parametros": {
+  "passer": "id",
+  "receiver": "id",
+  "ancho_m": 0.9
+ },
+ "restricciones": [
+  "solo en freeze o cámara lenta"
+ ],
+ "fallo": [
+  "ventana dibujada a través de un defensor"
+ ],
+ "preview": "B_CREATIVE/previews/T05.mp4",
+ "duracion_s": 4.8
+}

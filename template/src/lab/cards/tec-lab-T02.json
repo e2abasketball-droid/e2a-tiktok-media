@@ -1,0 +1,34 @@
+{
+ "schema": "e2a.technique/1",
+ "version": 1,
+ "origen": "E2A Innovation Lab B01 (19 Dec 2026), geometría original E2A",
+ "estado": "propuesta",
+ "requiere_codigo": true,
+ "creada": "2026-12-19",
+ "actualizada": "2026-12-19",
+ "componente": "template/src/lab/LabTechniques.tsx (comp LabTechnique, prop technique)",
+ "licencia_recursos": "Solo geometría y tipografías propias/agrupadas (Anton, Inter); jugada propia horns-rp-a-help",
+ "formatos_probados": [
+  "1080x1920"
+ ],
+ "uso_anterior": [],
+ "id": "tec-lab-T02",
+ "nombre": "Freeze táctico con atenuado",
+ "categoria": "tiempo",
+ "descripcion": "La acción se congela justo en el momento de lectura; todo lo que no es la lectura se atenúa al 30 % y el título cambia a la causa. Duración del freeze parametrizable (por defecto 1.4 s).",
+ "parametros": {
+  "freezeAt": "marca de la jugada (s)",
+  "freezeLen": "1.0-1.6 s",
+  "focus": "ids a mantener"
+ },
+ "restricciones": [
+  "máximo un freeze por lectura",
+  "nunca durante un pase en el aire"
+ ],
+ "fallo": [
+  "freeze > 2.9 s sin voz",
+  "atenuar al jugador que se explica"
+ ],
+ "preview": "B_CREATIVE/previews/T02.mp4",
+ "duracion_s": 4.8
+}

@@ -21,6 +21,7 @@ import elevatorEdit from '../tactical/episodes/elevator-screen.json';
 import elevatorWords from '../tactical/episodes/elevator-screen.words.json';
 import playA from '../tactical/plays/elevator-a-chase.json';
 import playB from '../tactical/plays/elevator-b-switch.json';
+import {LabTechnique, labTechniqueFrames, TacticalExplainerDemo, TACTICAL_DEMO_FRAMES} from './lab/LabTechniques';
 
 const elevator = {...elevatorEdit, words: elevatorWords, plays: {A: playA, B: playB}} as unknown as TacticalEpisode;
 
@@ -158,5 +159,10 @@ export const Root: React.FC = () => (
     <Composition id="AnimLabSq" component={AnimLab} durationInFrames={30} fps={30} width={1080} height={1080} defaultProps={{play: euroA as never, t0: 0, t1: 1, rate: 1, cams: []}}
       calculateMetadata={({props}) => ({durationInFrames: animLabFrames(props)})} />
     <Composition id="Probe3D" component={Probe} durationInFrames={300} fps={60} width={1080} height={1920} defaultProps={{cam: 'broadcast'}} />
+    {/* E2A Innovation Lab (2026-12-19): opt-in compositions only, nothing else changes */}
+    <Composition id="LabTechnique" component={LabTechnique} durationInFrames={120} fps={30} width={1080} height={1920}
+      defaultProps={{technique: 'T04' as const, brandId: 'E2A'}} calculateMetadata={({props}) => ({durationInFrames: labTechniqueFrames(props.technique)})} />
+    <Composition id="LabTacticalDemo" component={TacticalExplainerDemo} durationInFrames={TACTICAL_DEMO_FRAMES} fps={30} width={1080} height={1920}
+      defaultProps={{brandId: 'DEMO_CLUB_01'}} />
   </>
 );
