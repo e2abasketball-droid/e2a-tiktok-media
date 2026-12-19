@@ -1,0 +1,135 @@
+# E2A INNOVATION LAB: estado centralizado
+
+> Registro único para Claude y ChatGPT. Fuente: Master Prompt V001 del propietario (19 dic 2026, 18:35 UTC).
+> Última actualización: **2026-12-19 ~20:40 UTC** (revisión de recuperación + inicio del Lote 2).
+> Regla de este archivo: solo se marca algo como hecho si hay evidencia (commit, archivo, test o render). Lo no verificado se dice.
+
+## 0. Dónde está todo (léelo primero)
+
+| Qué | Dónde | Visible para ChatGPT |
+|---|---|---|
+| **Código del Lab** | repo `e2abasketball-droid/e2a-tiktok-media`, rama **`claude/project-thread-r27ykq`** (NO en `main`, sin PR) | Sí, si se abre esa rama (por defecto el conector mira `main`) |
+| Este estado + evidencias | `docs/innovation-lab/` en esa misma rama; copia en el Knowledge Hub (rama `claude/project-thread-r27ykq`, PR a `main`) | Sí |
+| Vídeos, previews, informes privados | carpeta privada del proyecto Claude `/mnt/project-files/E2A_INNOVATION_LAB/` (START_HERE, BACKLOG.json, RUN_LOG, NEXT_ACTION, checkpoints, A_…G_) | **No** (no está en GitHub; los MP4 no se suben a un repo público) |
+| Prototipo interactivo | Artifact privado "Read the Defense": https://claude.ai/artifact/Sas3K9tR3zhBc7P4stVcnw | No (privado del propietario) |
+
+Por qué ChatGPT no lo encontraba: todo el código está en una rama `claude/*` sin fusionar y los entregables visuales están en la carpeta
+privada del proyecto, no en GitHub. Nada se ha fusionado a `main` porque el Master Prompt lo prohíbe sin autorización.
+
+### Commits del Lab (rama `claude/project-thread-r27ykq`, base `main` d72d150)
+| commit | contenido |
+|---|---|
+| `3a5b3fed` | A2/A4: reglas ampliadas de balón/pase/cuerpo, 12 fixtures deterministas, runner de suite, catálogo de jugadas |
+| `3c31384a` | F1: prototipo Read the Defense (3 escenarios validados, validador, build de un solo archivo, tests) |
+| `a2e209bc` | B01/D01: tablero 2D sobre el sampler canónico, 5 técnicas, config de marca blanca + demo de explainer (composiciones opt-in) |
+| (este lote) | docs/innovation-lab (este estado + evidencias), `tools/lab/learn_manifest.py`, Lote 2 (ver §9) |
+
+Cambios locales sin sincronizar al iniciar esta revisión: **ninguno** en el código (rama local = `origin`, `git status` limpio, HEAD a2e209bc).
+Solo existían fuera de git: el script del manifiesto Learn (`/home/user/lab/learn_manifest.py`, ahora en `tools/lab/`) y datos de G en la
+carpeta privada. Los MP4 de previews no se versionan (repo público, regla de binarios).
+
+## 1. Estado por proyecto
+
+| Proyecto | Estado real | Evidencia | Siguiente acción concreta |
+|---|---|---|---|
+| **A Basketball Engine** | A2 QC_PASS, A4 CANDIDATE, A3 BLOQUEADO | suite 12/12 (re-ejecutada 19 dic 20:30 UTC), baseline de 20 jugadas reales | A2b: corregir orientación de pase en spain-a/b y zone23 como jugadas NUEVAS (nunca sobrescribir) |
+| **B Creative Lab** | B01a PREVIEW (5 de 20 técnicas) | 5 fichas JSON + 5 MP4 renderizados (blackdetect 0) | B01b: T01/T03/T06/T07/T08 + A/B frente al estilo actual |
+| **C Content Factory** | IN_PROGRESS en su propio hilo (Point Guard V002) | ver memoria `e2a-point-guard-ep01` | C1 catálogo editorial (~140 ideas) |
+| **D Client Studio** | D01 PREVIEW; **D02 en curso (Lote 2)** | 2 MP4 de explainer 2D con 2 identidades ficticias | D02: marca blanca en 3D desde un único JSON de marca (ver §9) |
+| **E Learn Platform** | E1 CANDIDATE; E2 READY (no empezado) | manifiesto 60 masters | E2: módulo de muestra en rama de e2a-web (sin deploy) tras decisiones de hosting/acceso/precio |
+| **F Interactive** | F1 CANDIDATE | validador 12/12, e2e Playwright sin errores de consola | revisión de entrenador de las 3 respuestas; F2 preguntas 4-5 |
+| **G Growth Intelligence** | G01 CANDIDATE | 26 reels reales de Metricool (lectura), 3 hipótesis, 3 experimentos | ventana fija 72 h para comparar; separar main vs trial |
+
+## 2. Archivos y componentes creados (todos en la rama `claude/project-thread-r27ykq`)
+
+**A Engine**
+- `tools/lab/e2a_ball_rules_ext.py`: 8 reglas opt-in: PASS_TARGET_TEAMMATE, PASS_LANE_CLEAR, CATCH_ARRIVAL, CATCH_CONTROL, HOLDER_DISTANCE,
+  DRIBBLE_POCKET, BODY_OVERLAP, SHOT_ORIENTATION. Filas NOT_COVERED explícitas: FOOT_SKATE, HAND_BALL_CONTACT_RADIUS, OVERLAY_ANCHOR.
+- `tools/lab/ball_fixtures.py`: 12 casos sintéticos F01–F12 (2 limpios, 10 con violación plantada).
+- `tools/lab/run_ball_suite.py`: ejecuta validador base (`tools/e2a_ball_control.py`) + extensiones sobre fixtures o jugadas reales.
+- `tools/lab/play_catalog.py`: catálogo de 10 conceptos / 23 variantes con sha, último commit, duración, roles y resultado de suite.
+- `tools/tests/test_lab_ball_suite.py`: tests unitarios (fixtures + Read the Defense).
+
+**F Interactive**
+- `interactive/read-the-defense/index.html` (JS sin dependencias, canvas, teclado 1-3/espacio/R/N, aria-live, puntuación local),
+  `scenarios.json` (schema `e2a.interactive.scenario/v1`, 3 preguntas, estado CANDIDATE), `build_single.py`, `README.md`.
+- `tools/lab/build_read_the_defense.py`, `tools/lab/validate_read_the_defense.py`.
+
+**B Creative / D Client (Remotion, composiciones opt-in; no cambian defaults)**
+- `template/src/lab/Board.tsx` (media pista SVG sobre `sample()` canónico), `LabTechniques.tsx` (comp `LabTechnique` T02/T04/T05/T10/T11 y
+  comp `LabTacticalDemo`), `brandkit.ts` (BrandConfig, E2A + 2 identidades demo, contraste WCAG), `cards/tec-lab-T*.json`.
+- `template/src/Root.tsx`: +2 composiciones al final (`LabTechnique`, `LabTacticalDemo`).
+
+**E Learn**
+- `tools/lab/learn_manifest.py` (añadido en este lote): manifiesto desde punteros LFS + SRT, sin descargar vídeo.
+
+## 3. Prototipos funcionales y vídeos generados (carpeta privada `/mnt/project-files/E2A_INNOVATION_LAB/`)
+
+| Entregable | Ruta | Duración / tamaño | Estado |
+|---|---|---|---|
+| Read the Defense (HTML único) | `F_INTERACTIVE/read-the-defense.html` + artifact privado | 239 KB | CANDIDATE, revisión de entrenador pendiente |
+| Capturas e2e | `F_INTERACTIVE/02_question1.png`, `04_resolution.png` | | |
+| Técnica T02 freeze + dim | `B_CREATIVE/previews/T02.mp4` | 4.8 s | PREVIEW |
+| Técnica T04 anillo anclado | `B_CREATIVE/previews/T04.mp4` | 3.6 s | PREVIEW |
+| Técnica T05 ventana de pase verificada | `B_CREATIVE/previews/T05.mp4` | 4.8 s | PREVIEW |
+| Técnica T10 título con máscara | `B_CREATIVE/previews/T10.mp4` | 2.4 s | PREVIEW |
+| Técnica T11 contador de espacio medido | `B_CREATIVE/previews/T11.mp4` | 4.8 s | PREVIEW |
+| Explainer marca blanca Northcourt (concept) | `D_CLIENT/LAB-D01_tactical_explainer_NORTHCOURT_concept.mp4` | 9.0 s | PREVIEW |
+| Explainer marca blanca Harbour (concept) | `D_CLIENT/LAB-D01_tactical_explainer_HARBOUR_concept.mp4` | 9.0 s | PREVIEW |
+| Hoja A/B identidades | `D_CLIENT/AB_identities_and_techniques_sheet.png` | | |
+| Manifiesto Learn | `E_LEARN/learn_manifest.json/.md` | 60 masters | CANDIDATE |
+| Memoria de experimentos | `G_GROWTH/G01_experiment_memory.md`, `reels_sample.csv`, `g_summary.json` | 26 filas | CANDIDATE |
+
+Nada de esto está publicado. 0 créditos de ElevenLabs. Metricool solo en lectura.
+
+## 4. Pruebas ejecutadas y resultados reales
+
+| Prueba | Resultado | Cuándo |
+|---|---|---|
+| Fixtures A2 (`ball_fixtures.py --out` + `run_ball_suite.py --fixtures`) | **12/12** se comportan como se espera; F03 es un hueco conocido del validador base (DRIBBLE_CONTACT no detecta un bote que nunca toca el suelo; lo cubre DRIBBLE_POCKET) | re-ejecutado 19 dic 20:30 UTC ([evidencia](evidence/A2_fixtures_suite_2026-12-19.md)) |
+| Jugadas reales (20) | 16 limpias; fallan spain-a-roll y spain-b-pop (PASS_LOWER_BODY + PASS_ORIENTATION), zone23-a-nail (BALL_CONTINUITY), zone23-b-skip (PASS_LOWER_BODY). En el catálogo (23) también zone23-c-slow y e2al5-broken-good | 19 dic ([evidencia](evidence/A2_real_plays_baseline.md)) |
+| Validador Read the Defense | **12/12 PASS** (RTD-001 O4 4.96 m libre vs O5 1.3 m; RTD-002 O5 4.46 vs O4 1.29; RTD-003 espacio de tiro 2.08 m) | re-ejecutado 19 dic 20:30 UTC ([evidencia](evidence/F1_read_the_defense_validation.md)) |
+| `pytest tools/tests/test_lab_ball_suite.py` | 2 passed | 19 dic 20:30 UTC |
+| Suite completa `tools/tests` | 146 passed, **1 fallo preexistente** (`test_narrator::test_params_one_take_and_tags_only_on_change`, existía antes del Lab: Audio System V2 vs etiquetas por frase), 2 skipped | 19 dic (Ola 1) |
+| `tsc --noEmit` en `template/` | 0 errores | 19 dic 20:30 UTC |
+| Playwright e2e Read the Defense (420x900) | flujo completo, 0 errores de consola, progreso final "2/3 correct" | 19 dic (Ola 1) |
+| Renders B/D | 7 MP4, blackdetect 0, fotogramas revisados | 19 dic (Ola 1) |
+
+## 5. Trabajo pendiente y errores detectados
+
+- **Calidad de jugadas existentes** (detectado por A2): spain-a-roll, spain-b-pop, e2al5-broken-good pasan sin cuadrar cadera/cuerpo al
+  pasador; zone23-a-nail tiene un salto de balón; zone23-b-skip/c-slow pase sin cuadrar. Corregir como jugadas nuevas (A2b).
+- **Huecos del validador** (declarados, no cubiertos): patinaje de pies (FOOT_SKATE), radio mano-balón, anclaje de overlays.
+- Read the Defense: 3 preguntas (el brief pedía 5); respuestas sin revisar por entrenador.
+- Learn: duraciones del manifiesto salen del SRT (aproximadas), 17 masters sin SRT.
+- G: métricas acumuladas, no ventana fija; trial vs main no distinguible; solo Instagram.
+- A3 (puente Unreal): necesita el PC Windows del propietario; regla NoAI de MetaLab (no leer ni pegar curvas ni `samples*.json`).
+- Test preexistente `test_narrator` falla (no lo causó el Lab; no tocado).
+
+## 6. Ramas de GitHub
+
+| Desarrollo | Repo / rama | Estado |
+|---|---|---|
+| Todo el código del Lab (A, B, D, F, E-script, este estado) | `e2a-tiktok-media` / `claude/project-thread-r27ykq` | empujada, sin PR, sin fusionar |
+| Copia de este estado para ChatGPT | `e2a-ai-knowledge-hub` / `claude/project-thread-r27ykq` (PR a `main`, sin fusionar) | ver §9 |
+| Base white-label 3D reutilizada en D02 | `e2a-tiktok-media` / `claude/project-thread-9f1gpo` (Studio V4/V5: temas y kits por marca) | se trajeron solo 5 archivos de motor, opt-in |
+| C Point Guard V002 | su propio hilo y rama (`claude/project-thread-e0967w`) | fuera de este registro |
+| e2a-web, E2A-Unreal-Studio, e2a-learn-masters | solo lectura | sin cambios |
+
+## 7. Próxima acción por proyecto (orden de prioridad del propietario: utilidad comercial, calidad audiovisual, reutilización)
+
+1. **D02** marca blanca 3D desde un JSON (comercial + reutilizable) → Lote 2, en curso.
+2. **A2b** gate de calidad + jugadas corregidas (calidad audiovisual de todos los vídeos futuros).
+3. **B01b** 5 técnicas más, integrables en el motor 3D.
+4. **F2** preguntas 4-5 desde jugadas validadas (no inventar jugadas).
+5. **E2** módulo Learn en e2a-web (bloqueado por decisiones del propietario).
+6. **G-E01..E03** en sombra cuando haya contenido nuevo.
+7. **A3** Unreal cuando el PC Windows esté disponible.
+
+## 8. Decisiones que necesita el propietario
+- Revisión de entrenador de las 3 respuestas de Read the Defense.
+- E2: hosting, autenticación y precio del módulo Learn.
+- Si alguna demo de marca blanca puede enseñarse a clientes (hoy todas son "concept", identidades inventadas).
+
+## 9. Lote 2 (19 dic, en curso)
+Se actualiza al terminar el lote con evidencia.
