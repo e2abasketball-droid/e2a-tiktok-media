@@ -1,0 +1,410 @@
+{
+"source": "ElevenLabs Scribe v1 REAL STT of the raw take (URL-attached file, 19 Dec 2026, 178 cr). \"Pull-up.\" split in two for the script; texts normalised to the script punctuation.",
+"words": [
+{
+"text": "Everyone",
+"start": 0.1,
+"end": 0.56
+},
+{
+"text": "sees",
+"start": 0.74,
+"end": 1.0
+},
+{
+"text": "the",
+"start": 1.04,
+"end": 1.12
+},
+{
+"text": "ball.",
+"start": 1.2,
+"end": 1.52
+},
+{
+"text": "Great",
+"start": 1.94,
+"end": 2.14
+},
+{
+"text": "point",
+"start": 2.24,
+"end": 2.44
+},
+{
+"text": "guards",
+"start": 2.52,
+"end": 2.86
+},
+{
+"text": "see",
+"start": 2.94,
+"end": 3.06
+},
+{
+"text": "the",
+"start": 3.12,
+"end": 3.22
+},
+{
+"text": "next",
+"start": 3.28,
+"end": 3.54
+},
+{
+"text": "play.",
+"start": 3.62,
+"end": 3.94
+},
+{
+"text": "Scan",
+"start": 4.42,
+"end": 4.68
+},
+{
+"text": "the",
+"start": 4.74,
+"end": 4.82
+},
+{
+"text": "floor:",
+"start": 4.88,
+"end": 5.16
+},
+{
+"text": "the",
+"start": 5.48,
+"end": 5.56
+},
+{
+"text": "help,",
+"start": 5.62,
+"end": 5.88
+},
+{
+"text": "the",
+"start": 6.12,
+"end": 6.18
+},
+{
+"text": "spacing,",
+"start": 6.3,
+"end": 6.74
+},
+{
+"text": "the",
+"start": 7.0,
+"end": 7.08
+},
+{
+"text": "clock.",
+"start": 7.16,
+"end": 7.5
+},
+{
+"text": "Numbers?",
+"start": 7.9,
+"end": 8.3
+},
+{
+"text": "Push.",
+"start": 8.64,
+"end": 8.96
+},
+{
+"text": "No",
+"start": 9.32,
+"end": 9.4
+},
+{
+"text": "advantage?",
+"start": 9.46,
+"end": 10.04
+},
+{
+"text": "Organize.",
+"start": 10.34,
+"end": 10.94
+},
+{
+"text": "Off",
+"start": 11.34,
+"end": 11.46
+},
+{
+"text": "a",
+"start": 11.5,
+"end": 11.56
+},
+{
+"text": "ball",
+"start": 11.6,
+"end": 11.78
+},
+{
+"text": "screen:",
+"start": 11.86,
+"end": 12.18
+},
+{
+"text": "big",
+"start": 12.46,
+"end": 12.58
+},
+{
+"text": "drops?",
+"start": 12.66,
+"end": 13.02
+},
+{
+"text": "Attack",
+"start": 13.28,
+"end": 13.62
+},
+{
+"text": "the",
+"start": 13.66,
+"end": 13.76
+},
+{
+"text": "space.",
+"start": 13.86,
+"end": 14.22
+},
+{
+"text": "Big",
+"start": 14.54,
+"end": 14.66
+},
+{
+"text": "steps",
+"start": 14.74,
+"end": 15.0
+},
+{
+"text": "up?",
+"start": 15.1,
+"end": 15.24
+},
+{
+"text": "Find",
+"start": 15.56,
+"end": 15.78
+},
+{
+"text": "the",
+"start": 15.82,
+"end": 15.9
+},
+{
+"text": "roller.",
+"start": 15.96,
+"end": 16.3
+},
+{
+"text": "Help",
+"start": 16.68,
+"end": 16.86
+},
+{
+"text": "commits?",
+"start": 16.92,
+"end": 17.3
+},
+{
+"text": "Find",
+"start": 17.68,
+"end": 17.88
+},
+{
+"text": "the",
+"start": 17.92,
+"end": 18.0
+},
+{
+"text": "shooter.",
+"start": 18.1,
+"end": 18.5
+},
+{
+"text": "Be",
+"start": 18.86,
+"end": 18.96
+},
+{
+"text": "a",
+"start": 19.04,
+"end": 19.08
+},
+{
+"text": "threat.",
+"start": 19.18,
+"end": 19.6
+},
+{
+"text": "Both",
+"start": 19.94,
+"end": 20.14
+},
+{
+"text": "hands.",
+"start": 20.22,
+"end": 20.6
+},
+{
+"text": "Change",
+"start": 20.9,
+"end": 21.16
+},
+{
+"text": "pace.",
+"start": 21.26,
+"end": 21.58
+},
+{
+"text": "Pull",
+"start": 21.86,
+"end": 22.0
+},
+{
+"text": "up.",
+"start": 22.0,
+"end": 22.26
+},
+{
+"text": "On",
+"start": 22.68,
+"end": 22.76
+},
+{
+"text": "defense,",
+"start": 22.86,
+"end": 23.34
+},
+{
+"text": "contain",
+"start": 23.58,
+"end": 24.0
+},
+{
+"text": "the",
+"start": 24.04,
+"end": 24.1
+},
+{
+"text": "ball",
+"start": 24.18,
+"end": 24.42
+},
+{
+"text": "and",
+"start": 24.5,
+"end": 24.58
+},
+{
+"text": "communicate.",
+"start": 24.66,
+"end": 25.42
+},
+{
+"text": "Your",
+"start": 25.78,
+"end": 25.9
+},
+{
+"text": "job",
+"start": 25.98,
+"end": 26.2
+},
+{
+"text": "isn't",
+"start": 26.28,
+"end": 26.54
+},
+{
+"text": "just",
+"start": 26.64,
+"end": 26.88
+},
+{
+"text": "to",
+"start": 26.92,
+"end": 27.0
+},
+{
+"text": "get",
+"start": 27.04,
+"end": 27.14
+},
+{
+"text": "assists.",
+"start": 27.2,
+"end": 27.72
+},
+{
+"text": "It's",
+"start": 28.04,
+"end": 28.18
+},
+{
+"text": "to",
+"start": 28.22,
+"end": 28.28
+},
+{
+"text": "make",
+"start": 28.34,
+"end": 28.6
+},
+{
+"text": "everyone",
+"start": 28.68,
+"end": 29.12
+},
+{
+"text": "better.",
+"start": 29.22,
+"end": 29.56
+},
+{
+"text": "The",
+"start": 29.9,
+"end": 29.96
+},
+{
+"text": "best",
+"start": 30.04,
+"end": 30.26
+},
+{
+"text": "point",
+"start": 30.32,
+"end": 30.52
+},
+{
+"text": "guards",
+"start": 30.58,
+"end": 30.9
+},
+{
+"text": "see",
+"start": 31.0,
+"end": 31.24
+},
+{
+"text": "what",
+"start": 31.32,
+"end": 31.48
+},
+{
+"text": "you",
+"start": 31.54,
+"end": 31.68
+},
+{
+"text": "don't.",
+"start": 31.72,
+"end": 32.08
+}
+]
+}

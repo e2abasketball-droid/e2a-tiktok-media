@@ -128,7 +128,8 @@ export type Ov3 =
   | TriGeomOv
   | PassNetOv
   | {type: 'ring'; player: string; color?: string; pulse?: boolean; size?: number;
-     /** 2026-12-06 Box Elevator V3 (opt-in): thin, small, low-opacity ring (no fill), soft fade in */ lite?: boolean}
+     /** 2026-12-06 Box Elevator V3 (opt-in): thin, small, low-opacity ring (no fill), soft fade in */ lite?: boolean;
+     /** 2026-12-19 Point Guard V003 (opt-in): navy (or given colour) border under a full ring */ edge?: boolean | string}
   /** 2026-11-23 E2A Basketball Visual Standard v1: player marker. Attack = solid gold ring + soft floor glow;
    *  defence = thinner, segmented white ring (shape AND colour differ, readable at phone size). Pops in with a slight
    *  overshoot and ONE soft ripple; `focus` (0..1, keyed in shot seconds via focusKeys) lifts size/opacity, `dim` lowers. */
@@ -571,6 +572,12 @@ export const Overlays3D: React.FC<{play: Play; pt: number; items: LiveOv3[]}> = 
             }
             return (
               <group key={i} position={W3([p[0], p[1], 0.015])} rotation={[-Math.PI / 2, 0, 0]} scale={grow * pulse}>
+                {/* (2026-12-19, Point Guard V003, opt-in) o.edge: thin navy border so a gold ring reads on light wood */}
+                {o.edge && (
+                  <mesh position={[0, 0, -0.001]} material={basic(o.edge === true ? '#0B1C3D' : o.edge, 0.55 * a)}>
+                    <ringGeometry args={[0.43, 0.59, 48]} />
+                  </mesh>
+                )}
                 <mesh material={basic(col, 0.95 * a)}>
                   <ringGeometry args={[0.46, 0.56, 48]} />
                 </mesh>
