@@ -1,7 +1,7 @@
 # E2A INNOVATION LAB: estado centralizado
 
 > Registro único para Claude y ChatGPT. Fuente: Master Prompt V001 del propietario (19 dic 2026, 18:35 UTC).
-> Última actualización: **2026-12-19 ~20:40 UTC** (revisión de recuperación + inicio del Lote 2).
+> Última actualización: **2026-12-19 ~22:00 UTC** (revisión de recuperación + Lote 2: D02 marca blanca 3D, A2b gate).
 > Regla de este archivo: solo se marca algo como hecho si hay evidencia (commit, archivo, test o render). Lo no verificado se dice.
 
 ## 0. Dónde está todo (léelo primero)
@@ -22,7 +22,8 @@ privada del proyecto, no en GitHub. Nada se ha fusionado a `main` porque el Mast
 | `3a5b3fed` | A2/A4: reglas ampliadas de balón/pase/cuerpo, 12 fixtures deterministas, runner de suite, catálogo de jugadas |
 | `3c31384a` | F1: prototipo Read the Defense (3 escenarios validados, validador, build de un solo archivo, tests) |
 | `a2e209bc` | B01/D01: tablero 2D sobre el sampler canónico, 5 técnicas, config de marca blanca + demo de explainer (composiciones opt-in) |
-| (este lote) | docs/innovation-lab (este estado + evidencias), `tools/lab/learn_manifest.py`, Lote 2 (ver §9) |
+| `00d9dc54` | este registro de estado + evidencias re-ejecutadas + `tools/lab/learn_manifest.py` |
+| `9a7760ce` | D02 marca blanca 3D desde un JSON + A2b gate con código de salida (ver §9) |
 
 Cambios locales sin sincronizar al iniciar esta revisión: **ninguno** en el código (rama local = `origin`, `git status` limpio, HEAD a2e209bc).
 Solo existían fuera de git: el script del manifiesto Learn (`/home/user/lab/learn_manifest.py`, ahora en `tools/lab/`) y datos de G en la
@@ -32,10 +33,10 @@ carpeta privada. Los MP4 de previews no se versionan (repo público, regla de bi
 
 | Proyecto | Estado real | Evidencia | Siguiente acción concreta |
 |---|---|---|---|
-| **A Basketball Engine** | A2 QC_PASS, A4 CANDIDATE, A3 BLOQUEADO | suite 12/12 (re-ejecutada 19 dic 20:30 UTC), baseline de 20 jugadas reales | A2b: corregir orientación de pase en spain-a/b y zone23 como jugadas NUEVAS (nunca sobrescribir) |
+| **A Basketball Engine** | A2 QC_PASS, A2b gate QC_PASS, A4 CANDIDATE, A3 BLOQUEADO | suite 12/12 (re-ejecutada 19 dic 20:30 UTC), baseline de 20 jugadas reales, gate rc 0/1 verificado | decisión de entrenador sobre el pase "pocket" (§5) y después jugadas corregidas con id nuevo |
 | **B Creative Lab** | B01a PREVIEW (5 de 20 técnicas) | 5 fichas JSON + 5 MP4 renderizados (blackdetect 0) | B01b: T01/T03/T06/T07/T08 + A/B frente al estilo actual |
 | **C Content Factory** | IN_PROGRESS en su propio hilo (Point Guard V002) | ver memoria `e2a-point-guard-ep01` | C1 catálogo editorial (~140 ideas) |
-| **D Client Studio** | D01 PREVIEW; **D02 en curso (Lote 2)** | 2 MP4 de explainer 2D con 2 identidades ficticias | D02: marca blanca en 3D desde un único JSON de marca (ver §9) |
+| **D Client Studio** | D01 PREVIEW; **D02 PREVIEW (Lote 2)** | 2 MP4 2D + 2 MP4 3D de marca blanca, generados desde un JSON por identidad | D03: overlays tácticos y voz con la marca del cliente; demo Matchday/Academy |
 | **E Learn Platform** | E1 CANDIDATE; E2 READY (no empezado) | manifiesto 60 masters | E2: módulo de muestra en rama de e2a-web (sin deploy) tras decisiones de hosting/acceso/precio |
 | **F Interactive** | F1 CANDIDATE | validador 12/12, e2e Playwright sin errores de consola | revisión de entrenador de las 3 respuestas; F2 preguntas 4-5 |
 | **G Growth Intelligence** | G01 CANDIDATE | 26 reels reales de Metricool (lectura), 3 hipótesis, 3 experimentos | ventana fija 72 h para comparar; separar main vs trial |
@@ -77,6 +78,9 @@ carpeta privada. Los MP4 de previews no se versionan (repo público, regla de bi
 | Explainer marca blanca Northcourt (concept) | `D_CLIENT/LAB-D01_tactical_explainer_NORTHCOURT_concept.mp4` | 9.0 s | PREVIEW |
 | Explainer marca blanca Harbour (concept) | `D_CLIENT/LAB-D01_tactical_explainer_HARBOUR_concept.mp4` | 9.0 s | PREVIEW |
 | Hoja A/B identidades | `D_CLIENT/AB_identities_and_techniques_sheet.png` | | |
+| **3D marca blanca Northcourt (concept)** | `D_CLIENT/LAB-D02_3D_whitelabel_NORTHCOURT_concept.mp4` | 8.6 s, 1080x1920, sin voz | PREVIEW (Lote 2) |
+| **3D marca blanca Harbour (concept)** | `D_CLIENT/LAB-D02_3D_whitelabel_HARBOUR_concept.mp4` | 8.6 s, 1080x1920, sin voz | PREVIEW (Lote 2) |
+| Hoja comparativa 3D | `D_CLIENT/LAB-D02_3D_identities_sheet.png` | | |
 | Manifiesto Learn | `E_LEARN/learn_manifest.json/.md` | 60 masters | CANDIDATE |
 | Memoria de experimentos | `G_GROWTH/G01_experiment_memory.md`, `reels_sample.csv`, `g_summary.json` | 26 filas | CANDIDATE |
 
@@ -98,7 +102,9 @@ Nada de esto está publicado. 0 créditos de ElevenLabs. Metricool solo en lectu
 ## 5. Trabajo pendiente y errores detectados
 
 - **Calidad de jugadas existentes** (detectado por A2): spain-a-roll, spain-b-pop, e2al5-broken-good pasan sin cuadrar cadera/cuerpo al
-  pasador; zone23-a-nail tiene un salto de balón; zone23-b-skip/c-slow pase sin cuadrar. Corregir como jugadas nuevas (A2b).
+  pasador (spain-a: O1→O5 a 55° del cuerpo, límite 35° para pase de pecho). Hipótesis probada en el Lote 2: activar `squareUp/catchV2`
+  NO lo arregla (spain-a pasa a 12/15). Es un pase "pocket" al bloqueador que rueda, normal en baloncesto real: hace falta decisión
+  de entrenador (¿estilo `pocket` con límite ~60° o re-coreografiar hombros?) antes de tocar validador o jugada; zone23-a-nail tiene un salto de balón; zone23-b-skip/c-slow pase sin cuadrar. Corregir como jugadas nuevas (A2b).
 - **Huecos del validador** (declarados, no cubiertos): patinaje de pies (FOOT_SKATE), radio mano-balón, anclaje de overlays.
 - Read the Defense: 3 preguntas (el brief pedía 5); respuestas sin revisar por entrenador.
 - Learn: duraciones del manifiesto salen del SRT (aproximadas), 17 masters sin SRT.
@@ -112,14 +118,14 @@ Nada de esto está publicado. 0 créditos de ElevenLabs. Metricool solo en lectu
 |---|---|---|
 | Todo el código del Lab (A, B, D, F, E-script, este estado) | `e2a-tiktok-media` / `claude/project-thread-r27ykq` | empujada, sin PR, sin fusionar |
 | Copia de este estado para ChatGPT | `e2a-ai-knowledge-hub` / `claude/project-thread-r27ykq` (PR a `main`, sin fusionar) | ver §9 |
-| Base white-label 3D reutilizada en D02 | `e2a-tiktok-media` / `claude/project-thread-9f1gpo` (Studio V4/V5: temas y kits por marca) | se trajeron solo 5 archivos de motor, opt-in |
+| Base white-label 3D reutilizada en D02 | `e2a-tiktok-media` / `claude/project-thread-9f1gpo` (Studio V4/V5: temas y kits por marca) | se trajeron a la rama del Lab solo los cambios opt-in de 5 archivos de motor (Athlete, Court3D, Scene, Tactical3D, brandTheme) |
 | C Point Guard V002 | su propio hilo y rama (`claude/project-thread-e0967w`) | fuera de este registro |
 | e2a-web, E2A-Unreal-Studio, e2a-learn-masters | solo lectura | sin cambios |
 
 ## 7. Próxima acción por proyecto (orden de prioridad del propietario: utilidad comercial, calidad audiovisual, reutilización)
 
-1. **D02** marca blanca 3D desde un JSON (comercial + reutilizable) → Lote 2, en curso.
-2. **A2b** gate de calidad + jugadas corregidas (calidad audiovisual de todos los vídeos futuros).
+1. **D03** (comercial): demo de marca blanca con overlays tácticos (T04/T05 en 3D) + Matchday/Academy; reutiliza D02.
+2. **A2b** jugadas corregidas cuando el entrenador decida el criterio del pase pocket; usar el gate en cada vídeo nuevo.
 3. **B01b** 5 técnicas más, integrables en el motor 3D.
 4. **F2** preguntas 4-5 desde jugadas validadas (no inventar jugadas).
 5. **E2** módulo Learn en e2a-web (bloqueado por decisiones del propietario).
@@ -131,5 +137,25 @@ Nada de esto está publicado. 0 créditos de ElevenLabs. Metricool solo en lectu
 - E2: hosting, autenticación y precio del módulo Learn.
 - Si alguna demo de marca blanca puede enseñarse a clientes (hoy todas son "concept", identidades inventadas).
 
-## 9. Lote 2 (19 dic, en curso)
-Se actualiza al terminar el lote con evidencia.
+## 9. Lote 2 (19 dic): qué se hizo, con evidencia
+
+**D02 Marca blanca 3D desde un único JSON** (utilidad comercial + reutilizable en cualquier vídeo 3D)
+- Un cliente = un archivo `template/src/lab/brands/<ID>.json`. `template/src/lab/whitelabel3d.tsx` deriva sin código por cliente:
+  equipaciones 3D (casa con la identidad, rival neutro con contraste garantizado, nunca rojo), tema del motor (acento, gradas, fondo,
+  logo central) y aspecto de pista (zona en el color del club). Se registra en los registros opt-in del motor (`KITS_BRAND`, `THEMES`).
+- `tools/lab/make_brand_crest.py`: escudo monograma generado si no hay logo autorizado (nunca se redibuja un logo ajeno).
+- `tools/lab/gen_brand3d_props.py`: jugada validada (por defecto horns-rp-a-help, 15/15 en A2) + marca → props de la composición `LabBrand3D`.
+- Instrucciones de alta de cliente: `template/src/lab/brands/README.md`.
+- Evidencia: `tsc` 0 errores; 2 renders de 8.6 s (753 s y 740 s de render a concurrency 4), blackdetect 0, tiras de fotogramas revisadas.
+- Error detectado y corregido en el lote: el primer render (cámara con acercamiento) dejaba al tirador fuera de cuadro al final; se
+  cambió a cámara que hace paneo (sin zoom) hacia el lado del pase antes del tiro, y se volvió a renderizar.
+- Limitaciones honestas: sin voz ni música (demo muda), jugadores pequeños en plano general vertical, sin overlays tácticos 3D todavía,
+  identidades inventadas y marcadas "concept".
+
+**A2b Gate de calidad de jugadas** (calidad audiovisual de todos los vídeos futuros)
+- `tools/lab/run_ball_suite.py --plays <id o ruta.json> ...` ahora devuelve código de salida 1 si una jugada real falla (antes siempre 0)
+  y acepta rutas a jugadas candidatas fuera de la biblioteca. Verificado: horns-rp-a-help rc=0, spain-a-roll rc=1.
+- Hallazgo: ver §5 (pase pocket de spain-a/b necesita criterio de entrenador).
+
+**Sincronización:** commits `00d9dc54` y `9a7760ce` empujados a `origin/claude/project-thread-r27ykq`. Sin PR, sin fusiones, sin
+publicaciones, 0 créditos, 0 €.
