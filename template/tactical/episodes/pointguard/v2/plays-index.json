@@ -1,0 +1,269 @@
+{
+ "pg2-drop": {
+  "title": "PnR read A: the big stays back in a drop -> attack the space, balanced pull-up",
+  "duration": 6.986,
+  "marks": {
+   "start": 0.0,
+   "SCAN": 0.0,
+   "TOP": 2.026,
+   "ORGANIZE": 2.026,
+   "THREAT_LEFT": 2.385,
+   "SCREEN_SET": 2.816,
+   "USE_SCREEN": 2.816,
+   "TURN_CORNER": 3.872,
+   "ballscreen": 2.816,
+   "ballscreen_hit": 3.423,
+   "X1_TRAILS": 3.723,
+   "ROLL": 3.823,
+   "SPACE": 3.872,
+   "shot": 4.866,
+   "shot_in": 5.786,
+   "end": 6.986
+  },
+  "calls": [],
+  "screens": [
+   {
+    "screener": "O5",
+    "target": "X1",
+    "t_set": 2.816,
+    "t_off": 3.773,
+    "contact": 3.423,
+    "kind": "ball",
+    "legal": true,
+    "hit": true
+   }
+  ],
+  "court": "half"
+ },
+ "pg2-show": {
+  "title": "PnR read B: the big steps up -> pocket pass to the roller",
+  "duration": 8.189,
+  "marks": {
+   "start": 0.0,
+   "SCAN": 0.0,
+   "TOP": 2.026,
+   "ORGANIZE": 2.026,
+   "THREAT_LEFT": 2.385,
+   "SCREEN_SET": 2.816,
+   "USE_SCREEN": 2.816,
+   "TURN_CORNER": 3.872,
+   "ballscreen": 2.816,
+   "ballscreen_hit": 3.423,
+   "X1_TRAILS": 3.723,
+   "BIG_STEPS_UP": 2.866,
+   "ROLL": 3.773,
+   "pocket": 4.953,
+   "pocket_c": 5.61,
+   "POCKET_PASS": 4.953,
+   "layup": 6.589,
+   "layup_in": 6.989,
+   "gather": 5.991,
+   "end": 8.189
+  },
+  "calls": [],
+  "screens": [
+   {
+    "screener": "O5",
+    "target": "X1",
+    "t_set": 2.816,
+    "t_off": 3.773,
+    "contact": 3.423,
+    "kind": "ball",
+    "legal": true,
+    "hit": true
+   }
+  ],
+  "court": "half"
+ },
+ "pg2-help": {
+  "title": "PnR read C: weak-side help on the roller -> find the open shooter",
+  "duration": 9.405,
+  "marks": {
+   "start": 0.0,
+   "SCAN": 0.0,
+   "TOP": 2.026,
+   "ORGANIZE": 2.026,
+   "THREAT_LEFT": 2.385,
+   "SCREEN_SET": 2.816,
+   "USE_SCREEN": 2.816,
+   "TURN_CORNER": 3.872,
+   "ballscreen": 2.816,
+   "ballscreen_hit": 3.423,
+   "X1_TRAILS": 3.723,
+   "BIG_STEPS_UP": 2.866,
+   "ROLL": 3.773,
+   "WEAK_SIDE_HELP": 4.073,
+   "skip": 5.667,
+   "skip_c": 6.635,
+   "SKIP_PASS": 5.667,
+   "CORNER_CATCH": 6.635,
+   "shot": 7.135,
+   "shot_in": 8.205,
+   "end": 9.405
+  },
+  "calls": [
+   {
+    "t": 4.173,
+    "player": "X3",
+    "text": "BALL!"
+   }
+  ],
+  "screens": [
+   {
+    "screener": "O5",
+    "target": "X1",
+    "t_set": 2.816,
+    "t_off": 3.773,
+    "contact": 3.423,
+    "kind": "ball",
+    "legal": true,
+    "hit": true
+   }
+  ],
+  "court": "half"
+ },
+ "pg2-break": {
+  "title": "Push when you have numbers: outlet to 1, 3-on-2, draw the top defender, layup",
+  "duration": 8.494,
+  "marks": {
+   "start": 0.0,
+   "outlet": 0.15,
+   "outlet_c": 0.828,
+   "OUTLET": 0.15,
+   "PUSH": 0.928,
+   "kick": 4.208,
+   "kick_c": 4.959,
+   "DRAW_AND_KICK": 4.208,
+   "layup": 6.894,
+   "layup_in": 7.294,
+   "gather": 6.296,
+   "end": 8.494
+  },
+  "calls": [],
+  "screens": [],
+  "court": "full"
+ },
+ "pg2-iso": {
+  "title": "Skills: both hands, change of pace (hesitation), pull-up",
+  "duration": 5.815,
+  "marks": {
+   "start": 0.0,
+   "LEFT_HAND": 0.0,
+   "CROSSOVER": 1.033,
+   "HESITATION": 1.95,
+   "BURST": 2.354,
+   "shot": 3.695,
+   "shot_in": 4.615,
+   "PULL_UP": 3.695,
+   "end": 5.815
+  },
+  "calls": [],
+  "screens": [],
+  "court": "half"
+ },
+ "pg2-onball": {
+  "title": "Defense: contain the ball, communicate the screen, team reacts together",
+  "duration": 6.544,
+  "marks": {
+   "start": 0.0,
+   "DRIVE_RIGHT": 0.2,
+   "CONTAIN": 1.403,
+   "SCREEN_COMING": 0.9,
+   "COMMUNICATE": 2.102,
+   "ballscreen": 3.252,
+   "ballscreen_hit": 3.502,
+   "OVER_THE_TOP": 3.502,
+   "swing": 4.641,
+   "swing_c": 5.344,
+   "end": 6.544
+  },
+  "calls": [
+   {
+    "t": 2.102,
+    "player": "X1",
+    "text": "SCREEN LEFT!"
+   },
+   {
+    "t": 2.502,
+    "player": "X5",
+    "text": "I GOT YOU!"
+   }
+  ],
+  "screens": [
+   {
+    "screener": "O5",
+    "target": "X1",
+    "t_set": 3.252,
+    "t_off": 4.291,
+    "contact": 3.502,
+    "kind": "ball",
+    "legal": true,
+    "hit": true
+   }
+  ],
+  "court": "half"
+ },
+ "pg2-hook": {
+  "title": "Hook + scan: catch, face-up, first dribble; live dribble, head up, X1 contains",
+  "duration": 10.289,
+  "marks": {
+   "start": 0.0,
+   "entry": 0.25,
+   "entry_c": 0.882,
+   "CATCH": 0.882,
+   "FACE_UP": 0.982,
+   "FIRST_DRIBBLE": 1.502,
+   "PROBE_RIGHT": 1.502,
+   "CROSSOVER": 3.324,
+   "END_SCAN": 7.489,
+   "end": 10.289
+  },
+  "calls": [],
+  "screens": [],
+  "court": "half"
+ },
+ "pg2-qa": {
+  "title": "ANIMATION QA: right hand, crossover left, change of pace, pass, catch, shot",
+  "duration": 7.712,
+  "marks": {
+   "start": 0.0,
+   "RIGHT_HAND": 0.0,
+   "CROSSOVER": 1.007,
+   "HESITATION": 1.866,
+   "BURST": 2.275,
+   "kick": 3.808,
+   "kick_c": 4.422,
+   "PASS": 3.808,
+   "CATCH": 4.422,
+   "shot": 5.042,
+   "shot_in": 6.112,
+   "SHOT": 6.112,
+   "end": 7.712
+  },
+  "calls": [],
+  "screens": [],
+  "court": "half"
+ },
+ "pg2-pay": {
+  "title": "Make everyone better: draw two, kick to 4, extra pass to 3, corner three",
+  "duration": 7.171,
+  "marks": {
+   "start": 0.0,
+   "DRIVE": 0.1,
+   "DRAWS_TWO": 1.696,
+   "kick": 1.866,
+   "kick_c": 2.535,
+   "KICK": 1.866,
+   "extra": 2.985,
+   "extra_c": 3.801,
+   "EXTRA_PASS": 2.985,
+   "shot": 4.301,
+   "shot_in": 5.371,
+   "SHOT": 5.371,
+   "end": 7.171
+  },
+  "calls": [],
+  "screens": [],
+  "court": "half"
+ }
+}

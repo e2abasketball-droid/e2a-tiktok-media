@@ -1,0 +1,46 @@
+{
+ "version": "master",
+ "fps": 30,
+ "voice": "/tmp/pg2/audio/vf/01_VOICEOVER.wav",
+ "duration": 37.5,
+ "events": [
+  {
+   "t": 2.05,
+   "type": "FORMATION_REVEAL",
+   "rel_db": -17,
+   "visual": "match cut player height -> overhead",
+   "voice_mode": "under"
+  },
+  {
+   "t": 14.03,
+   "type": "DECISION_FREEZE",
+   "rel_db": -18,
+   "visual": "read 1: everyone freezes as X5 drops",
+   "voice_mode": "under"
+  },
+  {
+   "t": 16.45,
+   "type": "TACTICAL_TRANSITION",
+   "anchor": "peak",
+   "rel_db": -17,
+   "visual": "wipe into read 2 (same instant, same framing)",
+   "voice_mode": "under"
+  },
+  {
+   "t": 20.25,
+   "type": "TACTICAL_TRANSITION",
+   "anchor": "peak",
+   "rel_db": -17,
+   "visual": "wipe into read 3",
+   "voice_mode": "under"
+  },
+  {
+   "t": 35.386,
+   "type": "FINAL_REVEAL",
+   "rel_db": -16,
+   "visual": "3 releases the corner three: MAKE EVERYONE BETTER",
+   "voice_mode": "under"
+  }
+ ],
+ "words": "/tmp/pg2/edit-words.json"
+}

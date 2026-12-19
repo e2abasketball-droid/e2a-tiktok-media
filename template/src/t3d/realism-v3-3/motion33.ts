@@ -868,8 +868,11 @@ const dribbleAt = (x: Ctx, d: Drib, t: number, palmHand?: 1 | -1): {ball: V3; pa
     const b = bodyAt(x.clip, x.play, x.id, x.c, clamp(q, 0, x.play.duration));
     const sp = Math.min(5, b.speed);
     const hs = dribbleHandAt(d, q);
-    // a crossover bounce crosses in front of the body (a little further forward mid-way)
-    return add(add(b.root, mul(right(b.chestYaw), hs * (0.4 + 0.015 * sp))), mul(fwd(b.chestYaw), 0.3 + 0.05 * sp + 0.12 * (1 - Math.abs(hs))));
+    // a crossover bounce crosses in front of the body (a little further forward mid-way). 2026-12-19 (Point Guard V002,
+    // opt-in play.v33crossFwd metres): the crossing ball goes that much further forward, clear of the thighs, so the contact
+    // solver no longer pushes the FREE falling ball out of the thigh volume (a 2-3 frame kink in its fall = not gravity)
+    const xf = (x.play as {v33crossFwd?: number}).v33crossFwd ?? 0;
+    return add(add(b.root, mul(right(b.chestYaw), hs * (0.4 + 0.015 * sp))), mul(fwd(b.chestYaw), 0.3 + 0.05 * sp + (0.12 + xf) * (1 - Math.abs(hs))));
   };
   const topZ = (q: number) => {
     const b = bodyAt(x.clip, x.play, x.id, x.c, clamp(q, 0, x.play.duration));
