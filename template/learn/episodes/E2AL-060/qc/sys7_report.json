@@ -1,0 +1,74 @@
+{
+ "props": "/tmp/e2al60/props.json",
+ "min_short": 0.1,
+ "min_gain": 0.15,
+ "rows": [
+  {
+   "from": 4.22,
+   "to": 5.12,
+   "text": "A SWITCH",
+   "words": 2,
+   "dur": 0.9,
+   "need": 1.206,
+   "short": 0.306,
+   "limit": "next caption",
+   "decision": "blocked"
+  },
+  {
+   "from": 55.47,
+   "to": 57.11,
+   "text": "FROM THE WING: AN ENTRY ANGLE",
+   "words": 6,
+   "dur": 1.64,
+   "need": 2.418,
+   "short": 0.778,
+   "limit": "next caption",
+   "decision": "blocked"
+  },
+  {
+   "from": 337.05,
+   "to": 339.66,
+   "text": "HELP FROM THE PASSER \u00b7 NOT THE CORNER",
+   "words": 7,
+   "dur": 2.61,
+   "need": 2.721,
+   "short": 0.111,
+   "limit": null,
+   "decision": "blocked"
+  },
+  {
+   "from": 377.942,
+   "to": 380.54,
+   "text": "THE BALL IS AWAY \u00b7 CALL \u00b7 FRONT \u00b7 SPRINT OUT",
+   "words": 8,
+   "dur": 2.598,
+   "need": 3.024,
+   "short": 0.426,
+   "limit": null,
+   "decision": "applied",
+   "new_to": 380.966,
+   "new_dur": 3.024,
+   "frames": [
+    11406,
+    11430
+   ]
+  },
+  {
+   "from": 389.825,
+   "to": 392.0,
+   "text": "EXCHANGE BEFORE THE SCREEN \u00b7 NO MISMATCH",
+   "words": 6,
+   "dur": 2.175,
+   "need": 2.418,
+   "short": 0.243,
+   "limit": null,
+   "decision": "applied",
+   "new_to": 392.243,
+   "new_dur": 2.418,
+   "frames": [
+    11750,
+    11769
+   ]
+  }
+ ]
+}
