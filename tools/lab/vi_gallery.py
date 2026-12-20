@@ -41,7 +41,7 @@ JOBS = [
      'Low man helps. The split guards two.', 'Roles computed from positions relative to ball, rim and matchups.', follow(['X3', 'X4', 'O3', 'O4'], 19.5, dx=-0.9), {}),
     ('02b_roles_lm_right_camB', 'lab-lm-right', ('SPLIT_SET', 0.15), ['roles'], 'Rotation roles',
      'Same frame, second camera: still anchored.', 'World-space floor graphics: they stay on the players from any angle.', follow(['X3', 'X4', 'O3', 'O4'], 21, pitch=48, yaw=-30), {}),
-    ('03_guess_lm_wrong', 'lab-lm-wrong', ('PASS_WING', -0.08), ['roles'], 'The guess',
+    ('03_guess_lm_wrong', 'lab-lm-wrong', ('PASS_WING', 0.08), ['roles'], 'The guess',
      'He leaves the split before the pass.', 'GUESS = running at the helper\'s man while the ball is still held.', follow(['X3', 'X4', 'O3', 'O4'], 19.5, dx=-0.9), {}),
     ('04_advantage_lm', 'lab-lm-right', ('SPLIT_SET', 0.15), ['advantage'], 'Two shooters, one defender',
      '2 v 1 behind the help.', 'Weak-side attackers vs weak-side defenders not committed to the ball.', follow(['X3', 'O3', 'O4'], 14), {}),

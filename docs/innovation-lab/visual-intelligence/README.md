@@ -30,13 +30,20 @@ world-space 3D layer that only draws what the analytics decided.
 ## Use
 
 ```
-cd template && node --experimental-strip-types src/lab/vi/analytics.test.mts          # tests
-python3 ../tools/lab/vi_gallery.py /tmp/lab/vi3d/props                                   # props
+cd template && node --experimental-strip-types src/lab/vi/analytics.test.mts          # 19 tests
+python3 ../tools/lab/vi_gallery.py /tmp/lab/vi3d/props                                   # props + jobs.txt
 npx remotion bundle src/lab/vi/entry.tsx --out-dir /tmp/lab/vi3d/bundle
-flock /tmp/lab/render.lock npx remotion render /tmp/lab/vi3d/bundle VIGallery /tmp/lab/vi3d/seq --sequence --image-format=png \
-  --props=/tmp/lab/vi3d/props/gallery.props.json --gl=swangle --concurrency=2 --timeout=240000 --browser-executable=<headless shell>
+flock /tmp/lab/render.lock npx remotion still /tmp/lab/vi3d/bundle VILab3D out.png --props=/tmp/lab/vi3d/props/<job>.props.json \
+  --frame=0 --gl=swangle --timeout=240000 --browser-executable=<headless shell>          # ~45 s per still, warm bundle
 ```
+Render stills one by one (`VILab3D`). The `VIGallery` composition (frame i = still i, one process) is kept but produced one
+black 3D frame twice (the first lab-lm-wrong frame) while the same job renders fine alone: do not trust it for deliverables.
 In code: `const a = analyse(play, t)` (one instant) or `const tl = viTimeline(play, 30)` + `stateAt(tl, 'role:X3', t)`.
+
+## Gallery
+
+`/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/visual_intelligence/` (private project folder): 10 stills (9 systems / states
++ the same roles frame from a second camera), `00_contact_sheet.jpg`, `README.md` (play, time, thresholds, limits per still).
 
 ## The systems (what is computed)
 
@@ -86,5 +93,8 @@ Left to the integrator.
 - `low-man` is positional: it is also reported before the drive (the weak-side defender nearest the rim). `help` can also
   fire for a show/contain defender in a ball screen (horns X5).
 - Play caches in `play.ts` / `rig.ts` are keyed by play id: synthetic plays need unique ids (the tests do this).
+- Hysteresis has a cost: a state appears 0.2 s after the raw detection and is held 0.3 s (lm-wrong GUESS: raw 2.70–2.93 s,
+  shown 2.87–3.23 s). For an edit, anchor the overlay to the stable track, or lower the dwell.
+- Floor labels are placed toward the camera; near the frame edge they can be clipped (LOW MAN in stills 02/03).
 - 3D quality was checked on stills only (no clip rendered). Floor labels are read from one camera yaw (passed by the
   composition); from a very different yaw they read rotated, like every floor label in the engine.

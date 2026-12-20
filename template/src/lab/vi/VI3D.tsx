@@ -137,6 +137,8 @@ export const VI3D: React.FC<VI3DProps> = ({play, pt, layers, yaw = 0, focus, max
     const cands: V2[] = [[near[0] * r, near[1] * r], [rgt[0] * r * 1.3, rgt[1] * r * 1.3], [-rgt[0] * r * 1.3, -rgt[1] * r * 1.3], [-near[0] * r, -near[1] * r]]
       .map((o) => [c[0] + o[0], c[1] + o[1]] as V2);
     const score = (q: V2) => Math.min(...s.off.concat(s.def).map((id) => Math.hypot(P(id)[0] - q[0], P(id)[1] - q[1])));
+    // keep the toward-camera spot unless a body stands on it (< 1 m): side spots risk leaving the frame
+    if (score(cands[0]) >= 1.0) return cands[0];
     let best = cands[0], bs = score(best);
     for (const q of cands.slice(1)) { const v = score(q); if (v > bs + 0.35) { best = q; bs = v; } }
     return best;
@@ -242,7 +244,7 @@ export const VI3D: React.FC<VI3DProps> = ({play, pt, layers, yaw = 0, focus, max
       const spot: V2 = [q[0] + ((p[0] - q[0]) / L) * TH.contestM, q[1] + ((p[1] - q[1]) / L) * TH.contestM];
       els.push(<mesh key={`${key}:p`} geometry={strip(p, spot, 0.1, 0.011, 0.3, 0.16, 0.45, 0)} material={mat(color, 0.9 * st.alpha)} renderOrder={2} />);
       els.push(<mesh key={`${key}:s`} geometry={ring(spot, 0.3, 0.07, 0.012)} material={mat(color, 0.95 * st.alpha)} renderOrder={2} />);
-      if (lbl) els.push(<Label key={`${key}:l`} c={[(p[0] + spot[0]) / 2 + near[0] * 0.5, (p[1] + spot[1]) / 2 + near[1] * 0.5]} text={`${co.tContest.toFixed(1)} S TO CONTEST`} yaw={yaw} color={color} a={st.alpha} size={0.36} />);
+      if (lbl) els.push(<Label key={`${key}:l`} c={freeSpot([(p[0] + spot[0]) / 2, (p[1] + spot[1]) / 2], 1.3)} text={`${co.tContest.toFixed(1)} S TO CONTEST`} yaw={yaw} color={color} a={st.alpha} size={0.36} />);
     }
   }
 
