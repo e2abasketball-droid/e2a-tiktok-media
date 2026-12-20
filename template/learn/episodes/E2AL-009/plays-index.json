@@ -76,21 +76,32 @@
     "player": "X1",
     "text": "GOT WING!"
    }
-  ]
+  ],
+  "help": {
+   "driver": "O2",
+   "helper": "X4",
+   "high": "X3",
+   "beaten": "X2",
+   "beaten_to": "O1",
+   "kick_to": "O4",
+   "baseline": true,
+   "variant": "rotate up (X1 to the wing, beaten defender to the top)"
+  }
  },
  "e2al9-xout": {
-  "title": "E2AL-009 X-out: high defender to the corner, low man to the wing",
-  "duration": 7.002,
+  "title": "E2AL-009 X-out: low man stops and stays, high defender to the corner, beaten defender to the wing",
+  "duration": 7.352,
   "marks": {
    "start": 0.0,
    "drive": 0.8,
    "lowman": 1.05,
    "kick": 2.83,
    "kick_c": 3.853,
-   "swing": 4.953,
-   "swing_c": 5.702,
-   "covered": 5.702,
-   "end": 7.002
+   "stays": 2.819,
+   "swing": 5.203,
+   "swing_c": 5.952,
+   "covered": 5.952,
+   "end": 7.352
   },
   "calls": [
    {
@@ -100,13 +111,52 @@
    },
    {
     "t": 2.119,
-    "player": "X4",
-    "text": "X-OUT!"
+    "player": "X3",
+    "text": "GOT CORNER!"
+   },
+   {
+    "t": 2.669,
+    "player": "X2",
+    "text": "GOT WING!"
    }
-  ]
+  ],
+  "help": {
+   "driver": "O2",
+   "helper": "X4",
+   "high": "X3",
+   "beaten": "X2",
+   "kick_to": "O4",
+   "wing": "O3",
+   "baseline": true
+  }
  },
- "e2al9-xout-wrong": {
-  "title": "E2AL-009 X-out mistake: both defenders take the corner",
+ "e2al9-xout-double": {
+  "title": "E2AL-009 X-out mistake: the helper makes a second effort, the beaten defender watches",
+  "duration": 8.172,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.8,
+   "lowman": 1.05,
+   "kick": 2.83,
+   "kick_c": 3.853,
+   "double": 4.303,
+   "swing": 4.853,
+   "swing_c": 5.602,
+   "shot": 5.902,
+   "shot_in": 6.972,
+   "end": 8.172
+  },
+  "calls": [
+   {
+    "t": 1.05,
+    "player": "X4",
+    "text": "BALL!"
+   }
+  ],
+  "help_wrong": "double"
+ },
+ "e2al9-xout-both": {
+  "title": "E2AL-009 mistake: two defenders take the same player (corner)",
   "duration": 8.372,
   "marks": {
    "start": 0.0,
@@ -126,27 +176,72 @@
     "player": "X4",
     "text": "BALL!"
    }
-  ]
+  ],
+  "help_wrong": "both"
  },
- "e2al9-mid-commit": {
-  "title": "E2AL-009 middle drive: gap help commits, helper recovers",
-  "duration": 5.803,
+ "e2al9-mid-low": {
+  "title": "E2AL-009 middle drive: stunt and recover, the low man stops the ball, drop, X-out rotation",
+  "duration": 6.879,
   "marks": {
    "start": 0.0,
    "drive": 0.8,
-   "help": 1.0,
-   "kick": 2.498,
-   "kick_c": 3.207,
-   "recover": 2.498,
-   "end": 5.803
+   "stunt": 1.0,
+   "stunt_back": 1.5,
+   "lowman": 0.9,
+   "drop": 1.2,
+   "kick": 2.58,
+   "kick_c": 3.68,
+   "rotate": 2.267,
+   "stays": 3.53,
+   "swing": 4.83,
+   "swing_c": 5.579,
+   "covered": 5.579,
+   "end": 6.879
   },
   "calls": [
    {
-    "t": 1.0,
-    "player": "X1",
-    "text": "HELP!"
+    "t": 0.95,
+    "player": "X4",
+    "text": "BALL!"
+   },
+   {
+    "t": 1.3,
+    "player": "X3",
+    "text": "GOT BOTTOM!"
+   },
+   {
+    "t": 2.617,
+    "player": "X2",
+    "text": "GOT WING!"
    }
-  ]
+  ],
+  "help": {
+   "driver": "O2",
+   "helper": "X4",
+   "stunter": "X1",
+   "stunter_man": "O1",
+   "high": "X3",
+   "beaten": "X2",
+   "kick_to": "O4",
+   "wing": "O3"
+  }
+ },
+ "e2al9-mid-late": {
+  "title": "E2AL-009 help too late: the low man waits under the basket, layup",
+  "duration": 5.561,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.8,
+   "stunt": 1.0,
+   "stunt_back": 1.5,
+   "late": 2.1,
+   "layup": 3.961,
+   "layup_in": 4.361,
+   "gather": 3.363,
+   "end": 5.561
+  },
+  "calls": [],
+  "help_wrong": "late"
  },
  "e2al9-mid-stunt": {
   "title": "E2AL-009 middle drive: stunt and recover",
@@ -155,6 +250,7 @@
    "start": 0.0,
    "drive": 0.8,
    "stunt": 1.0,
+   "stunt_back": 1.75,
    "retreat": 2.0,
    "back": 3.2,
    "back_c": 3.93,
@@ -163,7 +259,7 @@
   "calls": []
  },
  "e2al9-mid-early": {
-  "title": "E2AL-009 help too early: open three",
+  "title": "E2AL-009 the nearest defender leaves the closest pass too early: open three",
   "duration": 4.457,
   "marks": {
    "start": 0.0,
@@ -175,84 +271,8 @@
   },
   "calls": []
  },
- "e2al9-mid-late": {
-  "title": "E2AL-009 help too late: pull-up in the lane",
-  "duration": 4.735,
-  "marks": {
-   "start": 0.0,
-   "drive": 0.8,
-   "shot": 2.615,
-   "shot_in": 3.535,
-   "end": 4.735
-  },
-  "calls": []
- },
- "e2al9-mid-deep": {
-  "title": "E2AL-009 low man meets the middle drive, rotation down",
-  "duration": 5.745,
-  "marks": {
-   "start": 0.0,
-   "drive": 0.8,
-   "lowman": 1.2,
-   "kick": 2.695,
-   "kick_c": 3.795,
-   "end": 5.745
-  },
-  "calls": [
-   {
-    "t": 1.2,
-    "player": "X4",
-    "text": "BALL!"
-   },
-   {
-    "t": 1.45,
-    "player": "X3",
-    "text": "GOT YOU!"
-   }
-  ]
- },
- "e2al9-mid-deep2": {
-  "title": "E2AL-009 deep middle drive: beats the gap help, low man protects the rim, weak side rotates, closeout and next pass",
-  "duration": 7.166,
-  "marks": {
-   "start": 0.0,
-   "drive": 0.8,
-   "help": 0.95,
-   "beat": 1.45,
-   "lowman": 1.3,
-   "rotate": 1.45,
-   "kick": 2.767,
-   "kick_c": 3.867,
-   "swing": 5.017,
-   "swing_c": 5.766,
-   "covered": 5.766,
-   "end": 7.166
-  },
-  "calls": [
-   {
-    "t": 0.95,
-    "player": "X1",
-    "text": "HELP!"
-   },
-   {
-    "t": 1.3,
-    "player": "X4",
-    "text": "BALL!"
-   },
-   {
-    "t": 1.55,
-    "player": "X3",
-    "text": "GOT BOTTOM!"
-   },
-   {
-    "t": 2.89,
-    "player": "X4",
-    "text": "GOT WING!"
-   }
-  ]
- },
  "e2al9-m-norecover": {
-  "title": "E2AL-009 mistake: helps and stays",
+  "title": "E2AL-009 mistake: full help by the nearest defender, he stays instead of stunting",
   "duration": 5.977,
   "marks": {
    "start": 0.0,
@@ -264,13 +284,7 @@
    "shot_in": 4.777,
    "end": 5.977
   },
-  "calls": [
-   {
-    "t": 1.0,
-    "player": "X1",
-    "text": "HELP!"
-   }
-  ]
+  "calls": []
  },
  "e2al9-close-good": {
   "title": "E2AL-009 controlled closeout",
@@ -305,28 +319,28 @@
  },
  "e2al9-m-ballwatch": {
   "title": "E2AL-009 mistake: watching only the ball",
-  "duration": 5.846,
+  "duration": 5.313,
   "marks": {
    "start": 0.0,
-   "cutpass": 1.45,
-   "cutpass_c": 2.55,
-   "layup": 4.246,
-   "layup_in": 4.646,
-   "gather": 3.648,
-   "end": 5.846
+   "cutpass": 2.015,
+   "cutpass_c": 3.115,
+   "layup": 3.713,
+   "layup_in": 4.113,
+   "gather": 3.115,
+   "end": 5.313
   },
   "calls": []
  },
  "e2al9-m-ballwatch-ok": {
   "title": "E2AL-009 correct: sees ball and man, stops the cut",
-  "duration": 4.652,
+  "duration": 5.131,
   "marks": {
    "start": 0.0,
-   "end": 4.652
+   "end": 5.131
   },
   "calls": [
    {
-    "t": 0.7,
+    "t": 1.0,
     "player": "X4",
     "text": "CUTTER!"
    }
@@ -334,17 +348,84 @@
  },
  "e2al9-m-drift": {
   "title": "E2AL-009 mistake: losing your man (drift)",
-  "duration": 6.169,
+  "duration": 5.757,
   "marks": {
    "start": 0.0,
    "drive": 0.8,
-   "kick": 2.548,
-   "kick_c": 3.449,
-   "shot": 3.899,
-   "shot_in": 4.969,
-   "end": 6.169
+   "stunt": 1.0,
+   "kick": 2.339,
+   "kick_c": 3.037,
+   "shot": 3.487,
+   "shot_in": 4.557,
+   "end": 5.757
   },
   "calls": []
+ },
+ "e2al9-m-drift-ok": {
+  "title": "E2AL-009 correct: stunt with both in view, slide with the drift",
+  "duration": 5.937,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.8,
+   "stunt": 1.0,
+   "kick": 2.339,
+   "kick_c": 3.037,
+   "reset": 3.737,
+   "end": 5.937
+  },
+  "calls": []
+ },
+ "e2al9-m-silent": {
+  "title": "E2AL-009 mistake: silence, nobody calls the corner drive, no help",
+  "duration": 4.755,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.8,
+   "nohelp": 1.1,
+   "layup": 3.155,
+   "layup_in": 3.555,
+   "gather": 2.557,
+   "end": 4.755
+  },
+  "calls": [],
+  "help_wrong": "silent"
+ },
+ "e2al9-corner-call": {
+  "title": "E2AL-009 correct: the low man calls it and meets the corner drive, rotation",
+  "duration": 6.151,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.8,
+   "lowman": 0.9,
+   "kick": 2.553,
+   "kick_c": 3.351,
+   "rotate": 2.553,
+   "end": 6.151
+  },
+  "calls": [
+   {
+    "t": 0.95,
+    "player": "X4",
+    "text": "BALL!"
+   },
+   {
+    "t": 1.2,
+    "player": "X3",
+    "text": "GOT BOTTOM!"
+   },
+   {
+    "t": 2.853,
+    "player": "X5",
+    "text": "GOT IT!"
+   }
+  ],
+  "help": {
+   "driver": "O5",
+   "helper": "X4",
+   "high": "X3",
+   "beaten": "X5",
+   "baseline": true
+  }
  },
  "e2al9-m-cornerhelp": {
   "title": "E2AL-009 mistake: helping off a dangerous shooter",
@@ -409,34 +490,58 @@
   "calls": []
  },
  "e2al9-pos1": {
-  "title": "E2AL-009 possession 1: middle drive, help and recover, controlled closeout",
-  "duration": 9.653,
+  "title": "E2AL-009 possession 1: middle drive, stunt, low man help, rotation, beaten defender recovers",
+  "duration": 10.152,
   "marks": {
    "start": 0.0,
    "entry": 0.9,
    "entry_c": 1.673,
    "drive": 2.573,
-   "help": 2.773,
-   "kick": 4.271,
-   "kick_c": 4.98,
-   "recover": 4.271,
-   "swing": 6.08,
-   "swing_c": 6.853,
-   "covered": 6.853,
-   "reset": 7.453,
-   "end": 9.653
+   "stunt": 2.773,
+   "stunt_back": 3.273,
+   "lowman": 2.673,
+   "drop": 2.973,
+   "kick": 4.353,
+   "kick_c": 5.453,
+   "rotate": 4.04,
+   "stays": 5.303,
+   "swing": 6.603,
+   "swing_c": 7.352,
+   "covered": 7.352,
+   "reset": 7.952,
+   "end": 10.152
   },
   "calls": [
    {
-    "t": 2.773,
-    "player": "X1",
-    "text": "HELP!"
+    "t": 2.723,
+    "player": "X4",
+    "text": "BALL!"
+   },
+   {
+    "t": 3.073,
+    "player": "X3",
+    "text": "GOT BOTTOM!"
+   },
+   {
+    "t": 4.39,
+    "player": "X2",
+    "text": "GOT WING!"
    }
-  ]
+  ],
+  "help": {
+   "driver": "O2",
+   "helper": "X4",
+   "stunter": "X1",
+   "stunter_man": "O1",
+   "high": "X3",
+   "beaten": "X2",
+   "kick_to": "O4",
+   "wing": "O3"
+  }
  },
  "e2al9-pos2": {
-  "title": "E2AL-009 possession 2: baseline drive, low man, X-out",
-  "duration": 8.775,
+  "title": "E2AL-009 possession 2: baseline drive, low man stops and stays, X-out",
+  "duration": 9.025,
   "marks": {
    "start": 0.0,
    "entry": 0.9,
@@ -445,10 +550,11 @@
    "lowman": 2.723,
    "kick": 4.503,
    "kick_c": 5.526,
-   "swing": 6.626,
-   "swing_c": 7.375,
-   "covered": 7.375,
-   "end": 8.775
+   "stays": 4.492,
+   "swing": 6.876,
+   "swing_c": 7.625,
+   "covered": 7.625,
+   "end": 9.025
   },
   "calls": [
    {
@@ -458,9 +564,23 @@
    },
    {
     "t": 3.792,
-    "player": "X4",
-    "text": "X-OUT!"
+    "player": "X3",
+    "text": "GOT CORNER!"
+   },
+   {
+    "t": 4.342,
+    "player": "X2",
+    "text": "GOT WING!"
    }
-  ]
+  ],
+  "help": {
+   "driver": "O2",
+   "helper": "X4",
+   "high": "X3",
+   "beaten": "X2",
+   "kick_to": "O4",
+   "wing": "O3",
+   "baseline": true
+  }
  }
 }

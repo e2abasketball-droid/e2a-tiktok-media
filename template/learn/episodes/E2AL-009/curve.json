@@ -41,7 +41,7 @@
    "B"
   ],
   [
-   "One pass away: in the gap, ready to stop the drive. Some teams deny instead, with a hand in the lane. That depends on your philosophy, the opponent, and the scouting report.",
+   "One pass away: in the gap, ready to stunt at the drive. Some teams deny instead, with a hand in the lane. That depends on your philosophy, the opponent, and the scouting report.",
    0.0,
    "B"
   ],
@@ -56,27 +56,37 @@
    "B"
   ],
   [
-   "The ball handler beats his defender. The nearest helper sees it first.",
+   "The ball handler beats his defender. Two defenders react: the nearest defender, and the low man.",
    0.0,
    "B"
   ],
   [
-   "A stunt: one step in, then back. The driver hesitates, his defender recovers, and the helper returns to his man.",
+   "The nearest defender stunts: one quick step in, then straight back. The driver hesitates, and his defender recovers.",
    0.0,
    "B"
   ],
   [
-   "When the drive is free, the helper commits. He stops the ball, and on the kick-out, closes out to his own man.",
+   "A stunt is not a full help. When the drive keeps coming, the low man gives the full help, and stops the ball before the restricted area.",
    0.0,
    "B"
   ],
   [
-   "Help too early, and the pass beats you. An open three.",
+   "The stunting defender is already back on the closest pass. The others get ready to rotate.",
    0.0,
    "B"
   ],
   [
-   "Help too late, and the driver is already in the lane.",
+   "Leave the closest pass too early, and the pass beats you. An open three.",
+   0.0,
+   "B"
+  ],
+  [
+   "Help too late: the low man waits under the basket, and the driver is already at the rim.",
+   0.0,
+   "B"
+  ],
+  [
+   "Read it early. The low man steps up before the restricted area, the high defender drops behind him, and the rotation is on.",
    0.0,
    "B"
   ],
@@ -91,7 +101,7 @@
    "B"
   ],
   [
-   "On a middle drive, he holds the rim, and meets the ball at the edge of the paint.",
+   "On a middle drive, he steps up early, and meets the ball at the edge of the paint. He never waits under the rim.",
    0.0,
    "B"
   ],
@@ -101,7 +111,7 @@
    "B"
   ],
   [
-   "When he helps, his man is open. Another defender rotates down, and the low man calls it, early.",
+   "When he helps, his man is open. The high defender drops to cover him, and the low man calls it, early.",
    0.0,
    "B"
   ],
@@ -131,52 +141,47 @@
    "B"
   ],
   [
-   "Five. Everyone rotates one player up. The beaten defender sprints to the top. In this system, the ball-side corner stays attached to his shooter.",
+   "Five. The low man stays with the driver. Everyone else rotates one player up, and the beaten defender sprints to the top. The ball-side corner stays attached to his shooter.",
    0.0,
    "B"
   ],
   [
-   "A middle drive is different. The help is already in the gap.",
+   "A middle drive. The nearest defender is the gap defender, one pass away.",
    0.0,
    "B"
   ],
   [
-   "The gap defender steps in. The low man holds the rim. The weak side sinks.",
+   "He only stunts, and recovers. If he helps all the way, the closest pass is open, and that pass gives the defense the least time to recover.",
    0.0,
    "B"
   ],
   [
-   "On the kick-out, the helper recovers with a short closeout. If the help stopped the ball early, nobody else has to rotate.",
+   "So the low man steps up, and stops the ball at the edge of the paint. The high defender drops to the low man's man.",
    0.0,
    "B"
   ],
   [
-   "But if the drive beats the gap help and gets deep, the low man steps up and protects the rim, and the weak side rotates down behind him.",
+   "On the kick-out, the high defender closes out to the corner. The beaten defender recovers to the open wing, and the low man stays with the driver.",
    0.0,
    "B"
   ],
   [
-   "Now the kick-out goes to the weak side. The nearest defender closes out under control, and the next one takes the next pass.",
+   "Baseline or middle, the same principle. The low man helps. The nearest defender stunts and recovers. The others rotate behind the help.",
    0.0,
    "B"
   ],
   [
-   "Baseline drives need the low man, and a rotation. Middle drives start with gap help and a recovery, and need a rotation once they get deep.",
+   "When the low man helps, two weak-side shooters are left, with one defender between them.",
    0.0,
    "B"
   ],
   [
-   "Sometimes two weak-side players are exposed, and one defender is between them.",
+   "The X-out. The low man stops the drive, and stays with him. The high defender drops to the corner.",
    0.0,
    "B"
   ],
   [
-   "The X-out. The high defender closes out to the corner. The low man runs out to the wing. Their paths cross.",
-   0.0,
-   "B"
-  ],
-  [
-   "The top defender stays home, and the beaten defender takes the driver.",
+   "The beaten defender does not stop. He recovers to the open wing. The top defender stays home.",
    0.0,
    "B"
   ],
@@ -186,7 +191,12 @@
    "B"
   ],
   [
-   "The wrong rotation. Both defenders take the corner, and the wing is open.",
+   "A three-player variant: the top defender rotates to the wing, and the beaten defender sprints to the top.",
+   0.0,
+   "B"
+  ],
+  [
+   "The wrong rotation. The low man helps, then runs out to the wing as well, while the beaten defender stands and watches. The wing is open.",
    0.0,
    "B"
   ],
@@ -216,6 +226,11 @@
    "B"
   ],
   [
+   "Helping, and staying there. The nearest defender stunts, then recovers to his man. The full help belongs to the low man.",
+   0.0,
+   "B"
+  ],
+  [
    "Watching only the ball. Your man cuts behind you. See both.",
    0.0,
    "B"
@@ -231,7 +246,7 @@
    "B"
   ],
   [
-   "Helping too late. Stop the ball early.",
+   "Helping too late. The low man stops the ball early.",
    0.0,
    "B"
   ],
@@ -246,7 +261,7 @@
    "B"
   ],
   [
-   "Silence. Talk on every rotation.",
+   "Silence. Call the ball, and talk on every rotation.",
    0.0,
    "B"
   ],
@@ -261,22 +276,17 @@
    "B"
   ],
   [
-   "Helping, and staying there. Help, then recover.",
-   0.0,
-   "B"
-  ],
-  [
    "Three possessions. Possession one, at game speed.",
    0.0,
    "B"
   ],
   [
-   "Now, slowly. The gap defender stops the drive, and recovers on the kick-out. A controlled closeout. No good shot.",
+   "Now, slowly. The gap defender stunts, and recovers. The low man stops the drive. The high defender drops to the corner, the beaten defender recovers to the wing, and the low man stays with the driver. No good shot.",
    0.0,
    "B"
   ],
   [
-   "If the helper stays in the paint, the shooter is open.",
+   "If the gap defender helps and stays, the closest pass is open.",
    0.0,
    "B"
   ],
@@ -286,7 +296,7 @@
    "B"
   ],
   [
-   "A baseline drive. The low man meets it, and the defense X-outs. Both shooters covered.",
+   "A baseline drive. The low man meets it, and stays. X-out: the high defender takes the corner, the beaten defender takes the wing. Both shooters covered.",
    0.0,
    "B"
   ],
@@ -301,7 +311,7 @@
    "B"
   ],
   [
-   "See the ball and your man. Protect the basket. Help with purpose. Rotate together. Communicate. Recover under control. Finish the possession.",
+   "See the ball and your man. Protect the basket. Stunt, then recover. The low man helps. Rotate together. Communicate. Recover under control.",
    0.0,
    "B"
   ],

@@ -35,7 +35,11 @@ _sys.path.insert(0, os.path.join(T, 'learn', 'tools'))
 from v3map import remap_pauses  # noqa: E402
 _S3 = json.load(open(os.path.join(D, 'script.json')))
 WORDS = 'e2al009.words.json'
-if _S3.get('v3_map'):
+# V6 (owner tactical review 20 Dec): NEW full take (flow 7mhM0xdiPIWJyJgorRPE), Scribe words without the leading tag
+if _S3.get('version') == 'V6' or not _S3.get('v3_map'):
+    RAW = os.path.join(T, 'public/e2al009/take-raw.v6.mp3')
+    WORDS = 'e2al009.words.v6.json'
+elif _S3.get('v3_map'):
     RAW = os.path.join(T, 'public/e2al009/take-raw.v3.flac')     # lossless copy of v3_splice.py's take-raw.v3.wav (tracked in git)
     if not os.path.exists(RAW):
         RAW = os.path.join(T, 'public/e2al009/take-raw.v3.wav')
@@ -74,7 +78,8 @@ def main():
     sil_short = silences(RAW, d=0.1)
     # words per line
     L, i = [], 0
-    for tag, text in lines:
+    for ln in lines:
+        tag, text = ln[0], ln[1]
         n = len(text.split())
         seg = words[i:i + n]
         assert [norm(w['w']) for w in seg] == [norm(t) for t in text.split()], (len(L), [w['w'] for w in seg])

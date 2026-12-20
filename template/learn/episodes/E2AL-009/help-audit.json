@@ -1,0 +1,204 @@
+{
+ "pass": 30,
+ "total": 30,
+ "checks": [
+  {
+   "play": "e2al9-base-rot",
+   "check": "low man meets the drive before the restricted area",
+   "pass": true,
+   "info": "meets at 2.2 s, pick-up 2.63 s, driver closest to rim 3.01 m"
+  },
+  {
+   "play": "e2al9-base-rot",
+   "check": "helper stays with the driver he stopped (no second effort)",
+   "pass": true,
+   "info": "max 1.18 m from O2 after the kick-out"
+  },
+  {
+   "play": "e2al9-base-rot",
+   "check": "high defender closes out on the kick-out receiver",
+   "pass": true,
+   "info": "1.76 m at catch + 0.4 s"
+  },
+  {
+   "play": "e2al9-base-rot",
+   "check": "beaten defender recovers to O1",
+   "pass": true,
+   "info": "0.96 m at 5.70 s"
+  },
+  {
+   "play": "e2al9-base-rot",
+   "check": "all five attackers covered at the end",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al9-xout",
+   "check": "low man meets the drive before the restricted area",
+   "pass": true,
+   "info": "meets at 2.2 s, pick-up 2.63 s, driver closest to rim 3.01 m"
+  },
+  {
+   "play": "e2al9-xout",
+   "check": "helper stays with the driver he stopped (no second effort)",
+   "pass": true,
+   "info": "max 1.17 m from O2 after the kick-out"
+  },
+  {
+   "play": "e2al9-xout",
+   "check": "high defender closes out on the kick-out receiver",
+   "pass": true,
+   "info": "1.70 m at catch + 0.4 s"
+  },
+  {
+   "play": "e2al9-xout",
+   "check": "beaten defender recovers to O3",
+   "pass": true,
+   "info": "0.93 m at 5.95 s"
+  },
+  {
+   "play": "e2al9-xout",
+   "check": "all five attackers covered at the end",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al9-mid-low",
+   "check": "low man meets the drive before the restricted area",
+   "pass": true,
+   "info": "meets at 2.06 s, pick-up 2.38 s, driver closest to rim 3.57 m"
+  },
+  {
+   "play": "e2al9-mid-low",
+   "check": "stunt: the nearest defender never leaves the closest pass",
+   "pass": true,
+   "info": "max 2.86 m from O1, 1.64 m at the kick-out"
+  },
+  {
+   "play": "e2al9-mid-low",
+   "check": "helper stays with the driver he stopped (no second effort)",
+   "pass": true,
+   "info": "max 2.39 m from O2 after the kick-out"
+  },
+  {
+   "play": "e2al9-mid-low",
+   "check": "high defender closes out on the kick-out receiver",
+   "pass": true,
+   "info": "1.45 m at catch + 0.4 s"
+  },
+  {
+   "play": "e2al9-mid-low",
+   "check": "beaten defender recovers to O3",
+   "pass": true,
+   "info": "1.51 m at 5.58 s"
+  },
+  {
+   "play": "e2al9-mid-low",
+   "check": "all five attackers covered at the end",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al9-corner-call",
+   "check": "low man meets the drive before the restricted area",
+   "pass": true,
+   "info": "meets at 1.96 s, pick-up 2.303 s, driver closest to rim 3.23 m"
+  },
+  {
+   "play": "e2al9-corner-call",
+   "check": "helper stays with the driver he stopped (no second effort)",
+   "pass": true,
+   "info": "max 1.39 m from O5 after the kick-out"
+  },
+  {
+   "play": "e2al9-corner-call",
+   "check": "all five attackers covered at the end",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al9-pos1",
+   "check": "low man meets the drive before the restricted area",
+   "pass": true,
+   "info": "meets at 3.83 s, pick-up 4.153 s, driver closest to rim 3.57 m"
+  },
+  {
+   "play": "e2al9-pos1",
+   "check": "stunt: the nearest defender never leaves the closest pass",
+   "pass": true,
+   "info": "max 2.86 m from O1, 1.64 m at the kick-out"
+  },
+  {
+   "play": "e2al9-pos1",
+   "check": "helper stays with the driver he stopped (no second effort)",
+   "pass": true,
+   "info": "max 2.39 m from O2 after the kick-out"
+  },
+  {
+   "play": "e2al9-pos1",
+   "check": "high defender closes out on the kick-out receiver",
+   "pass": true,
+   "info": "1.46 m at catch + 0.4 s"
+  },
+  {
+   "play": "e2al9-pos1",
+   "check": "beaten defender recovers to O3",
+   "pass": true,
+   "info": "1.51 m at 7.35 s"
+  },
+  {
+   "play": "e2al9-pos1",
+   "check": "all five attackers covered at the end",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al9-pos2",
+   "check": "low man meets the drive before the restricted area",
+   "pass": true,
+   "info": "meets at 3.87 s, pick-up 4.303 s, driver closest to rim 3.01 m"
+  },
+  {
+   "play": "e2al9-pos2",
+   "check": "helper stays with the driver he stopped (no second effort)",
+   "pass": true,
+   "info": "max 1.17 m from O2 after the kick-out"
+  },
+  {
+   "play": "e2al9-pos2",
+   "check": "high defender closes out on the kick-out receiver",
+   "pass": true,
+   "info": "1.70 m at catch + 0.4 s"
+  },
+  {
+   "play": "e2al9-pos2",
+   "check": "beaten defender recovers to O3",
+   "pass": true,
+   "info": "0.93 m at 7.62 s"
+  },
+  {
+   "play": "e2al9-pos2",
+   "check": "all five attackers covered at the end",
+   "pass": true,
+   "info": "[]"
+  }
+ ],
+ "mistakes": [
+  [
+   "e2al9-xout-double",
+   "double"
+  ],
+  [
+   "e2al9-xout-both",
+   "both"
+  ],
+  [
+   "e2al9-mid-late",
+   "late"
+  ],
+  [
+   "e2al9-m-silent",
+   "silent"
+  ]
+ ]
+}
