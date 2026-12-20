@@ -24,5 +24,7 @@ Same project, same edit, same cuts (359.5 s, 10,785 frames), same Nathaniel take
 4. **Chapter 10**: possession 3 is the same 3 v 2 play: fixed (item 1). Other repetitions: 06-speed (3 v 2), 07-three /
    09-m5 (p3 / m-trailer): fixed.
 
+Render: master V3 sha f5e62d43...86f02c, 10,785 frames, audio md5 identical to V2 (dd4c49d3...), 0 black frames. Delivered to /mnt/project-files/E2A_LEARN/E2AL-059_PRESS_INTO_HALFCOURT/V3/ (masters repo recreated: no push).
+
 Checks: validate 10/10 + validate_tr 5/5 (3v2), test-play 0 FAIL on the changed plays, ball_contact 0 CONTACT/INTERCEPT
 (2 NEAR = the V2 lob over the trap, unchanged), ballgrip 0, X2 min distance to any player 0.95 m (p3).
