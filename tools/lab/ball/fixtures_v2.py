@@ -278,6 +278,19 @@ def fixtures():
            {'type': 'hold', 'player': 'O2', 'from': 2.6, 'to': 4.0, 'dribble': True}]
     out.append(build('FX19_dribble_after_pivot_lift', 'Catch, walk 1.2 m, then start the dribble: travel', p19, b19, 4.0,
                      ['TRAVEL']))
+
+    # FX20 / FX21 (playfix 2026-12-20, horns-rp-b-stay O5): standing catch with ONE foot on the floor, the other in the air.
+    # FX20: the planted foot (the only possible pivot) lifts and relands 0.39 m away before the pass, while the centre runs
+    # 0.75 m at ~1.5 m/s = travel in both modes (the feet mode used to call the airborne foot the pivot: LEGAL).
+    o2d = S((0, 3.0, 4.0, h29), (1.8, 3.0, 4.0, h29), (2.3, 3.0, 4.75, math.pi / 2), (4.5, 3.0, 4.75, math.pi / 2))
+    p20 = dict(p9); p20['O2'] = o2d
+    ff20 = feet_file('O2', 4.5, [[2.85, 4.0], [3.15, 4.0]], [(0.0, 1, 'lift', [0, 0]), (1.8, 0, 'lift', [0, 0]), (2.1, 0, 'land', [3.1, 4.3])])
+    out.append(build('FX20_one_foot_catch_pivot_relands', 'Catch on one foot, that pivot relands 0.39 m away: travel', p20, b9, 4.5,
+                     ['TRAVEL'], feet=ff20, need_states=['CATCH', 'HELD']))
+    # FX21 control: same one-foot catch, the AIRBORNE foot lands (free-foot step), the pivot stays: legal
+    ff21 = feet_file('O2', 4.5, [[2.85, 4.0], [3.15, 4.0]], [(0.0, 1, 'lift', [0, 0]), (1.7, 1, 'land', [3.4, 4.3])])
+    out.append(build('FX21_one_foot_catch_free_step', 'Catch on one foot, the free foot lands, pivot stays: legal', p18, b9, 4.5,
+                     [], feet=ff21))
     return out
 
 

@@ -162,7 +162,21 @@ def _seg_dist(p1, q1, p2, q2):
     return float(np.linalg.norm((p1 + d1 * s) - (p2 + d2 * tt)))
 
 
-def feet(mdump):
+def dribble_holder(ball_events, t):
+    """player whose LIVE dribble covers t according to the play's ball events, else None. Mirrors play.ts sample():
+    a hold with dribble:true bounces from `from` to the pick-up at to - gw, where gw = min(0.3, to - from) when a shot /
+    layup by the same player starts at `to` (the gather; the ball is in the hands then), else 0."""
+    for e in ball_events:
+        if e.get('type') != 'hold' or not e.get('dribble') or not (e['from'] <= t < e['to']):
+            continue
+        nxt = any(q.get('type') in ('shot', 'layup') and q.get('player') == e['player'] and abs(q['t0'] - e['to']) < 1e-6 for q in ball_events)
+        gw = max(0.0, min(0.3, e['to'] - e['from'])) if nxt else 0.0
+        if e['to'] - gw > e['from'] and t <= e['to'] - gw:
+            return e['player']
+    return None
+
+
+def feet(mdump, play=None):
     """FOOT_SKATE (planted foot slides), PELVIS_DRIFT, PELVIS_JUMP, TRUNK_INTERPENETRATION, BALL_PALM_GAP.
     Port of ball_state_audit33 SKATE / PALM and motion_audit33 DRIFT / JUMP (origin/claude/project-thread-e0967w)."""
     hz = float(mdump['hz'])
@@ -245,16 +259,44 @@ def feet(mdump):
                 cls = 'ERROR' if dur >= L['overlap_dur'] else 'HEURISTIC'
                 res.append(F(cls, 'TRUNK_INTERPENETRATION', f'{ids[a]}+{ids[b]}', tt[i0], tt[i1], dur, L['overlap_dur'],
                              f'trunk axes {d[i0:i1 + 1].min():.2f} m apart (< {2 * L["capsule_r"]:.2f} m) for {dur:.2f} s'))
-    # held ball vs palms
+    # held ball vs palms. The DRIBBLE gate (playfix, 2026-12-20): the V3.3 ball state `st` exists only for players with a
+    # V3.3 clip; for 'legacy-fallback' players the dump writes st = null and the engine dribble (play.ts) bounces the ball
+    # to the floor, so the old gate (st contains DRIBBLE) never fired and every bounce was a BALL_PALM_GAP ERROR. Order:
+    # solved V3.3 state when present (it is what the renderer used), else the dump's per-frame `drib` (play.ball events),
+    # else the play's own events when `play` is passed (old dumps). A dribbled ball is still checked: it must stay under
+    # the hand (DRIBBLE_DETACHED), so a ball floating beside the handler under a dribble flag is not waved through.
     B = mdump.get('ball') or []
+    pev = (play or {}).get('ball') or []
+    t_end = float(mdump.get('duration') or 1e9)
     for i, b in enumerate(B[:n]):
         h = b.get('holder')
         if not h or b.get('inFlight') or h not in P:
             continue
-        f = P[h]['frames'][i]
-        if f.get('st') and 'DRIBBLE' in str(f['st']).upper():
+        # the dump's last sample sits AT t = duration: no hold event covers it (from <= t < to), so ballV33 falls back to
+        # the engine ball while sample() still names a holder. A render of `duration` s never shows that frame
+        # (frames 0 .. duration*fps - 1). Measured: 41 of 42 remaining BALL_PALM_GAP spans on 140 plays were this frame.
+        if b['t'] >= t_end - 1e-6:
             continue
-        g = min(math.dist(b['p'], f['J']['palmL']), math.dist(b['p'], f['J']['palmR'])) - 0.121
+        f = P[h]['frames'][i]
+        st = f.get('st')
+        if st:
+            drib = 'DRIBBLE' in str(st).upper()
+        elif 'drib' in b:
+            drib = b['drib'] == h
+        else:
+            drib = dribble_holder(pev, b['t']) == h
+        pL, pR = f['J']['palmL'], f['J']['palmR']
+        if drib:
+            xy = min(math.dist(b['p'][:2], pL[:2]), math.dist(b['p'][:2], pR[:2]))
+            up = b['p'][2] - max(pL[2], pR[2])
+            if xy > L['dribble_xy_error']:
+                res.append(F('ERROR', 'DRIBBLE_DETACHED', h, b['t'], b['t'], xy, L['dribble_xy_error'], 'dribbled ball out of reach of both hands (xy)'))
+            elif xy > L['dribble_xy_gap']:
+                res.append(F('HEURISTIC', 'DRIBBLE_DETACHED', h, b['t'], b['t'], xy, L['dribble_xy_gap'], 'dribbled ball not under a hand (xy): hand-path lag?'))
+            elif up > L['dribble_above_palm']:
+                res.append(F('ERROR', 'DRIBBLE_DETACHED', h, b['t'], b['t'], up, L['dribble_above_palm'], 'dribbled ball floats above the hand'))
+            continue
+        g = min(math.dist(b['p'], pL), math.dist(b['p'], pR)) - 0.121
         if g > L['palm_gap']:
             res.append(F('ERROR', 'BALL_PALM_GAP', h, b['t'], b['t'], g, L['palm_gap'], 'held ball not in a hand (floating)'))
     return merge(res)
@@ -267,7 +309,7 @@ def merge(res, gap=0.12):
     for r in res:
         o = out[-1] if out else None
         if o and o['check'] == r['check'] and o['player'] == r['player'] and o['cls'] == r['cls'] and r['t0'] - o['t1'] <= gap \
-                and o['check'] in ('FOOT_SKATE', 'FOOT_SLIDE_GEOM', 'BALL_PALM_GAP', 'PELVIS_JUMP'):
+                and o['check'] in ('FOOT_SKATE', 'FOOT_SLIDE_GEOM', 'BALL_PALM_GAP', 'DRIBBLE_DETACHED', 'PELVIS_JUMP'):
             o['t1'] = r['t1']
             o['value'] = max(o['value'], r['value'])
             o['n'] = o.get('n', 1) + 1

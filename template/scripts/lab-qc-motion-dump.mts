@@ -65,11 +65,26 @@ for (const id of ids) {
   }
   players[id] = {arm, leg, team: play.players.find((p) => p.id === id)?.team, frames: rows};
 }
+// playfix (2026-12-20): per-frame live-dribble owner from the play's own ball events (mirrors play.ts sample(): a dribble
+// hold bounces until the pick-up at to - gw; gw = min(0.3, to - from) before a shot / layup by the same player). The V3.3
+// `st` only exists for players with a V3.3 clip, so legacy-fallback dribblers had no dribble flag at all (qc2 false
+// BALL_PALM_GAP on every bounce). Additive field: nothing else in the output changes.
+type HoldEv = {type: string; player: string; from: number; to: number; dribble?: boolean; t0?: number};
+const evs = play.ball as unknown as HoldEv[];
+const dribAt = (t: number): string | null => {
+  for (const e of evs) {
+    if (e.type !== 'hold' || !e.dribble || t < e.from || t >= e.to) continue;
+    const nxt = evs.some((q) => (q.type === 'shot' || q.type === 'layup') && q.player === e.player && Math.abs((q.t0 ?? -9) - e.to) < 1e-6);
+    const gw = nxt ? Math.max(0, Math.min(0.3, e.to - e.from)) : 0;
+    if (e.to - gw > e.from && t <= e.to - gw) return e.player;
+  }
+  return null;
+};
 const ball: unknown[] = [];
 for (let f = 0; f <= N; f++) {
   const t = f / HZ;
   const s = sample(play, t).ball;
-  ball.push({t: Math.round(t * 10000) / 10000, p: r4(ballV33(play, t)), holder: s.holder ?? null, inFlight: !!s.inFlight, owner: (ballOwner33 as unknown as (p: unknown, t: number) => unknown)(play, t) ?? null});
+  ball.push({t: Math.round(t * 10000) / 10000, p: r4(ballV33(play, t)), holder: s.holder ?? null, inFlight: !!s.inFlight, owner: (ballOwner33 as unknown as (p: unknown, t: number) => unknown)(play, t) ?? null, drib: dribAt(t)});
 }
 fs.writeFileSync(outF, JSON.stringify({play: play.id, hz: HZ, duration: play.duration, marks: (play as {marks?: unknown}).marks ?? {}, players, ball}));
 console.log(`lab-qc-motion-dump ${play.id}: ${ids.length} players, ${N + 1} frames at ${HZ} Hz -> ${outF}`);

@@ -149,6 +149,7 @@ def _feet_mode(feet, tg, t_end, moving, end_kind):
         return None
     out = {'basis': 'feet', 'verdict': 'LEGAL', 'reasons': []}
     planted = [bool(rows[0][1][i][2]) for i in (0, 1)]
+    planted0 = list(planted)
     lift = [None if planted[i] else 'air' for i in (0, 1)]
     landings, last_land_t, pivot = [], None, None
     lifted_first = None
@@ -185,9 +186,17 @@ def _feet_mode(feet, tg, t_end, moving, end_kind):
                                       f'{third["d"]} m (25.2.2){" - small shuffle, check visually" if small else ""}')
             # 3rd landing by the free foot after a 1-2 stop = a legal pivot
     else:
-        # standing catch: the first foot to lift is the free foot, the other one is the pivot
-        if lifted_first is not None:
+        # standing catch: the first foot to lift is the free foot, the other one is the pivot.
+        # playfix (2026-12-20): that holds only if BOTH feet are on the floor at the catch. With ONE foot planted and the
+        # other in the air (horns-rp-b-stay O5: the solver never plants foot 1 during the hold), the planted foot is
+        # the only possible pivot; the old rule called the airborne foot the pivot and missed the planted foot lifting
+        # and relanding 0.32 m away before the release (25.2.1).
+        if planted0.count(True) == 1:
+            pv = planted0.index(True)
+            lifted_first = lifted_first or (1 - pv, rows[0][0])
+        elif lifted_first is not None:
             pv = 1 - lifted_first[0]
+        if lifted_first is not None:
             # a foot that was in the air at the catch completes the landing (d None): not a pivot move
             moves = [l for l in landings if l['foot'] in (pv, 'both') and l['d'] is not None]
             pl_t = next((t for t, q in rows if not q[pv][2]), None)

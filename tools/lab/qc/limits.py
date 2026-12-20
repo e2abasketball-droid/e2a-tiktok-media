@@ -54,6 +54,11 @@ LIMITS = {
     'drift': 0.45,              # m pelvis vs tactical root (motion_audit33 DRIFT)
     'pelvis_jump': 0.30,        # m pelvis per 30 fps frame (motion_audit33 JUMP, = 9 m/s)
     'palm_gap': 0.10,           # m held ball (no dribble, no flight) to the nearest palm (ball_state_audit33 PALM)
+    'dribble_xy_gap': 0.35,     # m live dribble: ball xy to the nearest palm xy (the hand stays over the bounce). Measured
+                                # max 0.22 m on onemore-b-commit (legacy pose, 4.15 s of dribble) -> 0.35 m (playfix, 20 Dec)
+    'dribble_xy_error': 0.60,   # m beyond this no hand reaches the dribbled ball: ERROR (0.35-0.60 = HEURISTIC: V3.3 crossover
+                                # bounces measure 0.36-0.46 m mid-switch on e2al10-*, a hand-path lag, not a floating ball)
+    'dribble_above_palm': 0.25, # m live dribble: ball centre above the highest palm (a dribbled ball never floats over the hand)
     # ---------- editing (rendered mp4)
     'black_luma': 16.0,         # mean luma (0-255) below which a frame is black (BT.709 video black = 16)
     'frozen_diff': 0.35,        # mean abs luma diff between consecutive frames (0-255) = identical frame

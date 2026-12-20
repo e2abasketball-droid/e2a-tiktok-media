@@ -93,6 +93,45 @@ def skeleton(n=60, hz=30, slide=None, geom_slide=False, ball_gap=None):
     return {'play': 'synthetic', 'hz': hz, 'players': P, 'ball': ball}
 
 
+def dribble_skeleton(mode, n=60, hz=30):
+    """playfix (2026-12-20) BALL_PALM_GAP vs dribble. One handler O1 (V3.3 state `st` = None, as the dump writes it for a
+    'legacy-fallback' player: the real cause of the false positive) with the palm over the ball's xy.
+      legal_drib      live pound dribble (floor 0.12 m <-> hand 1.0 m, 2 bounces/s) flagged by the dump's per-frame `drib`
+      legal_old_dump  same bounce, OLD dump without `drib`: the gate must come from the play's ball events (returned play)
+      float_hold      no dribble: the ball hangs 0.3 m off the palm at 1.0 m (true float, must be an ERROR)
+      float_drib      dribble flag, but the ball floats 0.8 m beside the hand at waist height (must still be caught)
+      end_frame       ball in the hand, except the dump's last sample at t = duration (never rendered) floats
+    -> (mdump, play_or_None)"""
+    fr, ball = [], []
+    for i in range(n):
+        t = i / hz
+        J = {'pelvis': [0.0, 6.0, 0.95], 'neck': [0.0, 6.0, 1.45], 'chest': [0.0, 6.0, 1.25], 'head': [0.0, 6.0, 1.6],
+             'palmL': [-0.25, 6.2, 1.0], 'palmR': [0.25, 6.2, 1.12]}
+        for s_, dx in (('L', -0.12), ('R', 0.12)):
+            J['heel' + s_] = [dx, 5.9, 0.0]; J['toe' + s_] = [dx, 6.12, 0.0]; J['an' + s_] = [dx, 5.95, 0.09]
+        feet = [{'planted': True, 'support': 1.0, 'g': [-0.12, 6.0, 0]}, {'planted': True, 'support': 1.0, 'g': [0.12, 6.0, 0]}]
+        fr.append({'t': round(t, 4), 'root': [0.0, 6.0], 'v': [0, 0], 'J': J, 'feet': feet, 'st': None, 'src': 'legacy-fallback'})
+        bounce = 0.12 + (1.0 - 0.12) * abs(math.cos(math.pi * 2.0 * t))
+        drib = mode in ('legal_drib', 'legal_old_dump', 'float_drib')
+        if mode in ('legal_drib', 'legal_old_dump'):
+            p = [0.25, 6.2, bounce]
+        elif mode == 'float_drib':
+            p = [1.05, 6.2, 0.95]
+        elif mode == 'float_hold':
+            p = [0.25 + 0.3 + 0.121, 6.2, 1.12]
+        else:
+            p = [0.25, 6.2, 1.0] if i < n - 1 else [0.25, 6.2, 0.2]
+        b = {'t': round(t, 4), 'p': p, 'holder': 'O1', 'inFlight': False, 'owner': 'O1'}
+        if mode != 'legal_old_dump':
+            b['drib'] = 'O1' if drib else None
+        ball.append(b)
+    dur = round((n - 1) / hz, 4)
+    md = {'play': 'synthetic-drib', 'hz': hz, 'duration': dur if mode == 'end_frame' else round(n / hz, 4),
+          'players': {'O1': {'team': 'O', 'frames': fr}}, 'ball': ball}
+    play = {'ball': [{'type': 'hold', 'player': 'O1', 'from': 0.0, 'to': round(n / hz, 4), 'dribble': True}]} if mode == 'legal_old_dump' else None
+    return md, play
+
+
 def write_mp4(path, frames, fps=30):
     n, h, w = frames.shape[:3]
     rgb = frames if frames.ndim == 4 else np.repeat(frames[..., None], 3, axis=3)
@@ -369,6 +408,17 @@ def CASES():
          lambda td: qc2.existing_floor_flicker(vid(td), None, td)[0], True)
     case('C10_voice_over_music', 'Control: music 20 dB under the voice', None,
          lambda td: qc2.existing_audio_qc2(*stems(td, -20.0))[0], True)
+    # --- playfix (2026-12-20): BALL_PALM_GAP false positive on legacy-fallback dribbles (dump st = null)
+    case('R39_float_hold_legacy', 'Held ball floating 0.3 m off the palm, legacy-fallback handler (st = null): still caught',
+         ('ERROR', 'BALL_PALM_GAP'), lambda td: MC.feet(*dribble_skeleton('float_hold')))
+    case('R40_float_under_dribble_flag', 'Ball floating 0.8 m beside the hand while the dribble flag is on',
+         ('ERROR', 'DRIBBLE_DETACHED'), lambda td: MC.feet(*dribble_skeleton('float_drib')))
+    case('C11_legal_dribble_legacy', 'Control: live pound dribble of a legacy-fallback handler (onemore-b-commit false positive)', None,
+         lambda td: MC.feet(*dribble_skeleton('legal_drib')), True)
+    case('C12_legal_dribble_old_dump', 'Control: same dribble from an old dump without `drib`, gated by the play events', None,
+         lambda td: MC.feet(*dribble_skeleton('legal_old_dump')), True)
+    case('C13_end_frame_not_rendered', 'Control: only the sample at t = duration (never rendered) is off the hand', None,
+         lambda td: MC.feet(*dribble_skeleton('end_frame')), True)
     # --- clean controls: no ERROR allowed
     case('C01_clean_motion', 'Control: 5 m minimum-jerk run in 1.8 s (peak 8.9 m/s^2) + walking defender', None,
          lambda td: MC.kinematics(play_dump({'O1': min_jerk(0, 2, 5, 2, 0.5, 2.3), 'X1': walk(3, 6, 1.0, 0.0)})) +

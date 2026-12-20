@@ -309,7 +309,7 @@ def run(a):
                 findings.append(X('HUMAN', 'SKELETON_DUMP', 'lab-qc-motion-dump.mts', f'solve failed, feet not checked: {err}'))
         if md:
             M = json.load(open(md))
-            findings += MC.feet(M)
+            findings += MC.feet(M, json.load(open(play)))
             r, rr = existing_motion(md)
             findings += r
             ran += rr + [f'qc2 skeleton (feet, pelvis, trunks, palms): {M["hz"]} Hz V3.3 solve']
