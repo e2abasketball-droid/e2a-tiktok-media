@@ -4,7 +4,8 @@
 # under the voice, voice-dynamics --preserve, mix at -14 LUFS integrated, true peak <= -1 dBTP.
 set -e
 mkdir -p /tmp/e2al53
-python3 learn/episodes/E2AL-053/_voice.py
+python3 learn/episodes/E2AL-053/_voice_v3.py   # V3: two takes (10 Dec + 20 Dec patch), cut at measured silences
+python3 learn/tools/splice_edge_audit.py public/e2al053/voice.wav --words learn/episodes/E2AL-053/e2al053.fit.words.json
 python3 learn/episodes/E2AL-053/_gen-e2al053.py --voice e2al053/voice.wav --out /tmp/e2al53/props-v.json --meta /tmp/e2al53/meta.json > /dev/null
 DUR=$(python3 -c "import json;print(json.load(open('/tmp/e2al53/meta.json'))['duration'])")
 CH1=$(python3 -c "import json;print(json.load(open('/tmp/e2al53/meta.json'))['cuts']['ch1'])")

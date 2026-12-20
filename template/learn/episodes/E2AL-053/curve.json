@@ -121,7 +121,7 @@
    "B"
   ],
   [
-   "A baseline screen. X5 calls the switch early and picks up the runner. X4 stays home, on the screener.",
+   "A baseline screen. X5 reads the cut early, calls the switch, and beats the runner to the corner. X4 stays home, on the screener.",
    0.0,
    "B"
   ],
@@ -146,7 +146,7 @@
    "B"
   ],
   [
-   "High-low. The low post seals. His defender fights to the high side, and the weak side sinks behind him, against the lob.",
+   "High-low. The low post seals. X4 fights to the high side and closes the passing line. X3, on his side, is ready to hit the catch. And X2 stays home: no open three.",
    0.0,
    "B"
   ],
@@ -206,12 +206,27 @@
    "B"
   ],
   [
+   "The right way: count, call your man, and match inside out. One defender on every player.",
+   0.0,
+   "B"
+  ],
+  [
    "Two defenders follow one cutter. The filler is open.",
    0.0,
    "B"
   ],
   [
-   "Abandoning the interior. Nobody behind the post, and the lob is easy.",
+   "One defender takes the cutter. The other goes back, and picks up the filler.",
+   0.0,
+   "B"
+  ],
+  [
+   "Losing the high-low. The post seals his defender, nobody is ready to help, and the pass inside is easy.",
+   0.0,
+   "B"
+  ],
+  [
+   "The fix: X4 closes the passing line, X3 is ready to hit the catch, and X2 stays home on his shooter.",
    0.0,
    "B"
   ],
@@ -221,7 +236,17 @@
    "B"
   ],
   [
+   "Call it early, and switch by area.",
+   0.0,
+   "B"
+  ],
+  [
    "Excessive chasing. He follows all the way, and his area is empty.",
+   0.0,
+   "B"
+  ],
+  [
+   "Hand him off at the lane line, then go straight back to your area.",
    0.0,
    "B"
   ],
@@ -231,7 +256,17 @@
    "B"
   ],
   [
+   "Recover, and match again before the next pass.",
+   0.0,
+   "B"
+  ],
+  [
    "Wrong rebounding assignments. Two box out the same player, and his teammate rebounds.",
+   0.0,
+   "B"
+  ],
+  [
+   "Find your own man, and box him out.",
    0.0,
    "B"
   ],
@@ -241,7 +276,7 @@
    "B"
   ],
   [
-   "In the replay: every cutter followed, called, and handed off. The rim is never empty.",
+   "In the replay: every cutter is followed while he crosses your area, then handed off with a call. The top defender goes straight back up. The rim is never empty.",
    0.0,
    "B"
   ],

@@ -435,7 +435,9 @@
    "p_wing_c": 1.54,
    "screen": 2.725,
    "bscr": 2.725,
-   "switch": 4.47,
+   "switch": 2.575,
+   "read": 2.575,
+   "corner": 5.287,
    "p_corner": 6.586,
    "p_corner_c": 7.365,
    "p_back": 8.665,
@@ -452,6 +454,11 @@
     "t": 2.325,
     "player": "X4",
     "text": "SWITCH!"
+   },
+   {
+    "t": 5.187,
+    "player": "X5",
+    "text": "GOT HIM!"
    }
   ],
   "mistake": false,
@@ -459,7 +466,7 @@
  },
  "e2al53-hilo-good": {
   "title": "E2AL-053 high post catch, high-low (good)",
-  "duration": 8.922,
+  "duration": 9.122,
   "marks": {
    "start": 0.0,
    "p_left": 0.8,
@@ -470,9 +477,10 @@
    "catch": 4.757,
    "drop": 5.257,
    "sink": 5.757,
-   "p_out": 6.657,
-   "p_out_c": 7.322,
-   "end": 8.922
+   "set": 5.757,
+   "p_out": 6.857,
+   "p_out_c": 7.522,
+   "end": 9.122
   },
   "calls": [
    {
@@ -487,11 +495,16 @@
    },
    {
     "t": 5.057,
-    "player": "X2",
-    "text": "I GOT THE LOB!"
+    "player": "X3",
+    "text": "READY!"
    },
    {
-    "t": 6.757,
+    "t": 5.207,
+    "player": "X2",
+    "text": "GOT TWO!"
+   },
+   {
+    "t": 6.957,
     "player": "X2",
     "text": "BALL!"
    }

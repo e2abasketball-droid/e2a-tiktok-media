@@ -74,3 +74,28 @@ json.dump({'id':'E2AL-053','title':'The 2-3 Matchup Zone Defense','note':'E2A Le
 import narrator
 p=narrator.build_prompt(L)
 print(len(L), 'lines', sum(len(x[1].split()) for x in L), 'words', len(p), 'prompt chars')
+# ---------------------------------------------------------------- V3 (owner review 20 Dec 2026)
+# The original lines come from the ONE 10 Dec take (never regenerated; V2 drop of "Lesson twenty-four built the idea." kept).
+# V3 replaces 4 lines (24 baseline screen read early, 29 high-low, 42 mistake #3, 48 replay) and inserts the spoken fix of
+# each of the 7 mistakes (line ids 54-60, after lines 40-46) from ONE new Nathaniel take (patch_v3.json, 561 cr, flow
+# 6IJzLOR2iohhOHNQaBCR node eQsK3OZrbQO0TTehEEnT gen mYTOGHLnyuHaJDPOxAkX). Line ids of the original lines are unchanged
+# (the edit generator keeps its indices); 'order' is the timeline order, 'src' says which take each id comes from.
+P = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'patch_v3.json')))
+L3 = [list(l) for l in L]
+L3[1][1] = "This is the playbook: one two-three matchup, with exact rules."      # V2 drop
+SRC = {k: ['orig', k] for k in range(len(L))}
+for j, (kind, k) in enumerate(P['map']):
+    if kind == 'replaces':
+        L3[k] = list(P['lines'][j]); SRC[k] = ['v3', j]
+    else:
+        L3.append(list(P['lines'][j])); SRC[54 + (k - 40)] = ['v3', j]
+ORDER = []
+for k in range(len(L)):
+    ORDER.append(k)
+    if 40 <= k <= 46:
+        ORDER.append(54 + (k - 40))
+assert len(L3) == 61 and len(ORDER) == 61
+json.dump({'id': 'E2AL-053', 'title': 'The 2-3 Matchup Zone Defense', 'note': 'E2A Learn 053 V3. Line ids: 0-53 original order (4 replaced), 54-60 the spoken fixes of mistakes 1-7. Timeline = order.',
+           'lines': L3, 'order': ORDER, 'src': [SRC[k] for k in range(len(L3))], 'lines_v1': L},
+          open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'script.json'), 'w'), indent=1)
+print('V3', len(L3), 'lines', sum(len(L3[k][1].split()) for k in ORDER), 'words')

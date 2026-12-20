@@ -45,6 +45,12 @@ Before the first pass: count, call your man ("GOT THREE!", "CORNER!").
 Short form: follow while he stays in your area or cuts toward the ball; hand him off when he enters a teammate's area,
 and only after the call.
 
+**Top defenders stay up (V3, owner review 20 Dec 2026):** X1 / X2 / X3 go with a cutter only while he crosses their
+area; at the hand-off they come straight back up (never deeper than the top area's floor, about the free-throw-line
+extended / elbow level: `matchup.py top_floor`, 4.6 m from the baseline). Deep positions belong to the back line.
+**Baseline runner off a screen:** the receiving back-line defender reads the cut early and beats the runner to the
+corner (ball side), before the pass.
+
 ## R5 — Screens
 - **Off-ball screens (pin-down, baseline screen, screen away, stagger):** switch **by area**, called **before** the
   screen arrives: the screener's defender takes the cutter, the screened defender takes the screener. Nobody chases
@@ -54,8 +60,11 @@ and only after the call.
 ## R6 — Rim and high post are always owned
 - High-post catch: his defender is tight, between ball and rim; the guards drop into the passing lanes; the back line
   pinches.
-- High-low: the low post's defender fights to the **high side**; the weak side sinks behind him against the lob.
-  Honest cost: the sinking defender leaves a perimeter player, so the kick-out must be closed out (shown in the lesson).
+- High-low (V3, owner review 20 Dec 2026): the low post's defender (X4) fights to the **high side** and closes the
+  passing line from the high post; the top defender on his side (X3) drops into the gap between his man and the post,
+  **ready to hit the catch** and get back out; the weak-side top defender (X2) **stays home** on his shooter. The
+  defense protects the high-low without giving up an open three (the V1/V2 "weak side falls behind the post" answer
+  is withdrawn: it left the weak-side shooter alone).
 
 ## R7 — Talk
 Every match, exchange and screen is called (pins in the video: BALL!, YOURS!, GOT HIM!, SWITCH!, FLASH!, HIGH SIDE!,

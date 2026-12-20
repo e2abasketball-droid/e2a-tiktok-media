@@ -58,6 +58,11 @@ def _start_for(off, pairs, ball):
     return st
 
 
+TOP_FLOOR = 4.6
+NO_FLOOR = {'twog', 'ovl', 'hilo-good', 'hilo-bad', 'reb-good', 'rebwrong', 'chase', 'cut-double', 'cut-zone', 'formbad',
+            'pen-bad', 'stag-bad', 'pin-nocall'}
+
+
 def new(pid, title, ball='O1', off=None, defence='matchup', start=None, pairs=None):
     p = MUPlay('e2al53-' + pid, 'E2AL-053 ' + title, defence=defence)
     p.secure_catch = 0.3
@@ -71,6 +76,12 @@ def new(pid, title, ball='O1', off=None, defence='matchup', start=None, pairs=No
     st = start or _start_for(off, pairs, ball)
     p.start(off, st, ball=ball)
     p.pairs0 = pairs
+    # V3 (owner review 20 Dec, chapter 10 + every cut / rotation): the top defenders go with a cutter while he crosses
+    # their area, hand him off, and come straight back up: never below the top area's floor (matchup.py top_floor,
+    # opt-in). Not in the plays where a top defender is a back-line or weak-side rim defender by design (two guards,
+    # overload), the deliberate mistakes, the rebounds and the high-low (forced, its own coverage).
+    if pid not in NO_FLOOR:
+        p.top_floor = {x: TOP_FLOOR for x in ('X1', 'X2', 'X3')}
     return p
 
 
@@ -246,12 +257,24 @@ def bline():
     p.move('O4', tg, [(-5.0, 0.95), (-2.0, 0.85), (0.6, 0.72), (2.6, 0.8), (5.0, 1.0), (6.75, 1.35)], 'cut', vmax=4.4, tag='baseline run')
     p.mark('screen', tset)
     tx = first_t(p, 'O4', lambda x, y: x > -0.2, tg)
+    # V3 (owner review 20 Dec, 2:56): X5 reads the cut EARLY. As soon as the screener steps down and the runner starts,
+    # he calls the switch and goes along the baseline AHEAD of the runner to the corner, on the ball side (between the
+    # corner and the passer): he is there before the runner and before the pass, not reacting to the ball in the air.
     p.call(r3(tset - 0.6), 'X5', 'SWITCH!')
     p.call(r3(tset - 0.4), 'X4', 'SWITCH!')
-    p.assign(r3(tx), 'X5', 'O4')
-    p.assign(r3(tx), 'X4', 'O5')
+    ta = r3(tg + 0.1)
+    x5a = (2.35, 2.75)                  # where he stands before the switch (beside the screener, ball side)
+    p.assign(ta, 'X5', 'O4')
+    p.assign(ta, 'X4', 'O5')
+    tarr = first_t(p, 'O4', lambda x, y: x > 5.6, tg)
+    # low along the baseline, under the re-posting screener's path, then up to the ball side of the corner
+    p.force('X5', ta, r3(tarr + 0.9), lerp_path([(ta, x5a), (ta + 0.95, (3.3, 1.3)), (ta + 2.05, (5.0, 1.65)), (tarr - 0.5, (5.55, 2.2)), (tarr + 0.9, (5.85, 2.35))]))
+    p.no_avoid = {'X5': (ta, r3(tarr + 0.9))}
+    p.call(r3(tarr - 0.6), 'X5', 'GOT HIM!')
     p.screen('O5', 'X4', tset, r3(tset + 1.4), contact=None, kind='away', hit=False, label='bscr')
-    p.mark('switch', r3(tx))
+    p.mark('switch', r3(ta))
+    p.mark('read', r3(ta))
+    p.mark('corner', r3(tarr - 0.5))
     p.move('O5', r3(tset + 1.45), [(2.95, 2.4)], 'run', tag='post re-posts')   # V2: on the block, outside (3 s)
     c2 = p.pass_('O2', 'O4', r3(max(c + 1.2, p.m['O4'].t + 0.2)), mark='p_corner')
     c3 = p.pass_('O4', 'O2', r3(c2 + 1.3), mark='p_back')
@@ -293,22 +316,30 @@ def hilo(mode='good'):
         sealed = f4(tl - 0.25)
         p.force('X4', r3(tl - 0.25), 99, sealed)
     p.call(r3(c2 + 0.1), 'X4', 'HIGH SIDE!')
-    # the guards drop into the passing lanes to the wings
+    # X1 drops into the lane (the passing lane back to the top, a hand on the high post)
     p.force('X1', r3(c2 + 0.05), 99, lerp_path([(c2 + 0.05, p.rule_pos('X1', c2)), (c2 + 0.8, (-0.9, 7.25))]))
-    p.force('X3', r3(c2 + 0.05), 99, lerp_path([(c2 + 0.05, p.rule_pos('X3', c2)), (c2 + 0.8, (-3.4, 6.1))]))
-    p.mark('drop', r3(c2 + 0.5))
-    if mode == 'good':
-        p.force('X2', r3(c2 + 0.0), 99, lerp_path([(c2, p.rule_pos('X2', c2)), (c2 + 1.0, (1.0, 2.6))]))
-        p.call(r3(c2 + 0.3), 'X2', 'I GOT THE LOB!')
-        p.mark('sink', r3(c2 + 1.0))
-        p.hold_to(r3(c2 + 1.9))
-        c3 = p.pass_('O5', 'O2', r3(c2 + 1.9), mark='p_out')
-        p.call(r3(c2 + 2.0), 'X2', 'BALL!')
-        return reg(p, end=c3 + 1.6)
+    # V3 (owner review 20 Dec, 3:30 / mistake #3): the weak side does NOT fall behind the post (that left O2 alone for
+    # an open three). X2 stays home, on the line to his shooter; X4 closes the passing line on the high side; X3, the
+    # top defender on X4's side, drops into the gap between O3 and O4, ready to hit O4 on the catch (and back to O3).
     p.force('X2', r3(c2 + 0.0), 99, lerp_path([(c2, p.rule_pos('X2', c2)), (c2 + 0.8, (3.9, 6.0))]))
+    if mode == 'good':
+        p.force('X3', r3(c2 + 0.05), r3(c2 + 2.1), lerp_path([(c2 + 0.05, p.rule_pos('X3', c2)), (c2 + 0.85, (-3.75, 4.55))]))
+        p.call(r3(c2 + 0.3), 'X3', 'READY!')
+        p.call(r3(c2 + 0.45), 'X2', 'GOT TWO!')
+        p.mark('drop', r3(c2 + 0.5))
+        p.mark('sink', r3(c2 + 1.0))     # (kept name: the moment the three jobs are set)
+        p.mark('set', r3(c2 + 1.0))
+        p.hold_to(r3(c2 + 2.1))
+        c3 = p.pass_('O5', 'O2', r3(c2 + 2.1), mark='p_out')
+        p.force('X3', r3(c2 + 2.1), 99, lerp_path([(c2 + 2.1, (-3.75, 4.55)), (c2 + 3.0, (-4.1, 5.6))]))   # back toward O3
+        p.call(r3(c2 + 2.2), 'X2', 'BALL!')
+        return reg(p, end=c3 + 1.6)
+    # bad: X4 is sealed on the low side and X3 stays out on O3: nobody is ready, the pass inside is easy
+    p.force('X3', r3(c2 + 0.05), 99, lerp_path([(c2 + 0.05, p.rule_pos('X3', c2)), (c2 + 0.8, (-4.35, 6.1))]))
+    p.mark('drop', r3(c2 + 0.5))
     p.move('O4', r3(tl - 0.4), [(-0.6, 1.8)], 'jog', tag='spin to the rim')
     c3 = p.pass_('O5', 'O4', tl, style='overhead', fl=0.62, arc=3.0, mark='p_lob')
-    p.claim(type='open', player='O4', at='p_lob_c', min=1.0, says='nobody behind the post: easy lob')
+    p.claim(type='open', player='O4', at='p_lob_c', min=1.0, says='post sealed, nobody ready to help: easy pass inside')
     p.layup('O4', c3, finish=(-0.45, 1.5))
     return reg(p, mistake=True)
 
@@ -718,4 +749,12 @@ if __name__ == '__main__':
     formbad(); chase(); rebwrong()
     cutfill(2); g2()
     json.dump(ALL, open(os.path.join(HERE, 'plays-index.json'), 'w'), indent=1)
+    # V3 (owner review 20 Dec: legs at 2:51, 2:56, 5:28, 5:58): every play gets the opt-in engine flag v33legs
+    # (E2AL-006 V4: braking cadence + reach guarantee, defender footwork pieces, no planted foot behind the hips)
+    T_ = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+    for k in ALL:
+        f = os.path.join(T_, 'tactical', 'plays', f'{k}.json')
+        q = json.load(open(f))
+        q['v33legs'] = True
+        json.dump(q, open(f, 'w'), indent=1)
     print(len(ALL), 'plays')

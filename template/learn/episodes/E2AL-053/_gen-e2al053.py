@@ -378,9 +378,13 @@ def build(words, voice, music=None):
     item('caption', S(23), t1, text='PIN-DOWN: SWITCH BY AREA', sub='The wing takes the cutter · the corner stays with the screener')
     bl = M['bline']
     t0, t1 = end_of(23), end_of(24)
-    clip('05-bline', t0, t1, 'bline', [(t0, bl['screen'] - 1.0), (W(24, 'picks') - 0.1, bl['switch']), (t1, bl['p_corner_c'] + 0.3)],
-         [key(t0, CAM_BASE), key(t1, CAM_BASE)], std(t0, t1) + calls('bline') + mlinks('bline', t0, t1) + [route('O4', bl['screen'] - 0.3, bl['switch'] + 1.6, t0, t1, WHITE, True)], maxv=0.9)
-    item('caption', S(24), t1, text='BASELINE SCREEN: CALLED EARLY', sub='X5 picks up the runner · X4 stays home')
+    # V3 (owner review 20 Dec, 2:56): X5 reads the cut early and beats the runner to the corner (line 24 re-recorded)
+    clip('05-bline', t0, t1, 'bline', [(t0, bl['screen'] - 1.6), (W(24, 'reads') - 0.1, bl['read'] - 0.1), (W(24, 'beats') - 0.1, bl['corner'] - 0.4),
+                                       (W(24, 'corner') + 0.2, bl['corner'] + 0.3), (t1, bl['p_corner_c'] + 0.4)],
+         [key(t0, CAM_BASE), key(t1, CAM_BASE)], std(t0, t1) + calls('bline') + mlinks('bline', t0, t1) + [route('O4', bl['screen'] - 0.3, bl['switch'] + 3.4, t0, t1, WHITE, True),
+                                                                                         ring('X5', W(24, 'reads') - 0.1, t1, GOLD, 1.0, True)],
+         [pin('X5', 'READS IT EARLY · BEATS HIM TO THE CORNER', W(24, 'reads'), W(24, 'X4', 0) - 0.1, 'gold'), pin('X4', 'STAYS HOME', W(24, 'X4', 0), t1, 'gold')], maxv=0.9)
+    item('caption', S(24), t1, text='BASELINE SCREEN: READ IT EARLY', sub='X5 beats the runner to the corner · X4 stays home')
     t0, t1 = end_of(24), end_of(25)
     frz('05-read', t0, t1, 'pin-good', pg['screen'] + 0.8, CAM_LEFT_P, std(t0, t1) + mlinks('pin-good', t0, t1) + [ring('X3', S(25), t1, GOLD, 1.0, True), ring('X4', W(25, 'screened') - 0.1, t1, GOLD, 1.0, True)],
         [pin('X3', 'TAKES THE CUTTER', W(25, 'takes') - 0.1, W(25, 'screened') - 0.15, 'gold'), pin('X4', 'TAKES THE SCREENER', W(25, 'screened') - 0.1, t1, 'gold')])
@@ -400,15 +404,20 @@ def build(words, voice, music=None):
          [pin('X5', 'TIGHT · BETWEEN BALL AND RIM', W(27, 'tight') - 0.1, t1, 'gold')], maxv=0.9)
     t0, t1 = end_of(27), end_of(28)
     clip('06-drop', t0, t1, 'hilo-good', [(t0, hl['p_hp_c'] + 0.35), (t1, hl['drop'] + 0.5)], [key(t0, CAM_PAINT), key(t1, CAM_PAINT)],
-         std(t0, t1) + [ring('X1', S(28), t1, GOLD, 1.0, True), ring('X3', S(28), t1, GOLD, 1.0, True), band(['X4', 'X2'], W(28, 'back') - 0.1, t1)],
+         std(t0, t1) + [ring('X1', S(28), t1, GOLD, 1.0, True), ring('X3', S(28), t1, GOLD, 1.0, True), ring('X4', W(28, 'back') - 0.1, t1, GOLD, 1.0)],
          [pin('X1', 'IN THE LANE', S(28) + 0.1, t1, 'gold')], maxv=0.5)
     t0, t1 = end_of(28), end_of(29)
-    clip('06-hilo', t0, t1, 'hilo-good', [(t0, hl['drop'] + 0.5), (W(29, 'high') + 0.2, hl['drop'] + 0.75), (t1, hl['sink'] + 0.4)], [key(t0, CAM_PAINT), key(t1, CAM_PAINT)],
-         std(t0, t1) + calls('hilo-good') + [ring('X4', W(29, 'defender') - 0.1, t1, GOLD, 1.0, True), ring('X2', W(29, 'weak') - 0.1, t1, GOLD, 1.0, True), rim(W(29, 'lob') - 0.2, t1)],
-         [pin('X4', 'HIGH SIDE', W(29, 'high') - 0.1, t1, 'gold'), pin('X2', 'SINKS BEHIND', W(29, 'sinks') - 0.1, t1, 'gold')], maxv=0.5)
+    # V3 (owner review 20 Dec, 3:30): the high-low without giving up a three. X4 closes the passing line on the high side,
+    # X3 (top defender on X4's side) sits in the gap ready to hit the catch, X2 stays home on his shooter (line 29 re-recorded)
+    clip('06-hilo', t0, t1, 'hilo-good', [(t0, hl['drop'] + 0.5), (W(29, 'X4') - 0.1, hl['set'] + 0.1), (t1, hl['p_out'] - 0.1)], [key(t0, CAM_PAINT), key(t1, CAM_PAINT)],
+         std(t0, t1) + calls('hilo-good') + [ring('O4', W(29, 'seals') - 0.3, W(29, 'X4') - 0.1, WHITE, 1.0),
+                                              ring('X4', W(29, 'X4') - 0.1, t1, GOLD, 1.0, True), ring('X3', W(29, 'X3') - 0.1, t1, GOLD, 1.0, True),
+                                              ring('X2', W(29, 'X2') - 0.1, t1, GOLD, 1.0, True), cov('X2', 'O2', W(29, 'X2') - 0.1, t1, GOLD)],
+         [pin('X4', 'HIGH SIDE · CLOSES THE LINE', W(29, 'X4') - 0.1, t1, 'gold'), pin('X3', 'READY TO HIT THE CATCH', W(29, 'X3') - 0.1, t1, 'gold'),
+          pin('X2', 'STAYS HOME · NO OPEN THREE', W(29, 'X2') - 0.1, t1, 'gold')], maxv=0.5)
     item('badge', S(29) - 0.1, t1, text='SLOW MOTION')
     t0, t1 = end_of(29), cut['ch7']
-    lin('06-jobs', t0, t1, 'hilo-good', hl['sink'] + 0.4, p1=DUR['hilo-good'], cams=[key(t0, CAM_PANEL), key(t1, CAM_PANEL)], ov=std(t0, t1) + allp('hilo-good', t0, t1))
+    lin('06-jobs', t0, t1, 'hilo-good', hl['p_out'] - 0.1, p1=DUR['hilo-good'], cams=[key(t0, CAM_PANEL), key(t1, CAM_PANEL)], ov=std(t0, t1) + allp('hilo-good', t0, t1))
     item('point', S(30) - 0.1, t1 + 0.2, heading='Five jobs', items=[
         {'text': 'Pressure the ball', 'at': r3(W(30, 'ball') - 0.1)}, {'text': 'Deny the high post', 'at': r3(W(30, 'post') - 0.3)},
         {'text': 'Deny the high-low', 'at': r3(W(30, 'highlow') - 0.1)}, {'text': 'Cover the rim', 'at': r3(W(30, 'rim') - 0.1)},
@@ -469,14 +478,14 @@ def build(words, voice, music=None):
     pg_ = M['pin-good']
     MI = [(40, 'formbad', (M['formbad']['match'] - 0.2, M['formbad']['shot'] + 0.4), 'UNCLEAR ASSIGNMENTS', 'form', (fm - 0.2, fm + 3.4), 'COUNT · CALL · INSIDE OUT', (['O4'], ['X4']), CAM_HIGH),
           (41, 'cut-double', (M['cut-double']['lane'] - 0.6, M['cut-double']['shot'] + 0.4), 'TWO DEFENDERS ON ONE CUTTER', 'cut-good', (cg['lane'] - 0.5, cg['lane'] + 3.0), 'ONE TAKES HIM · ONE GOES BACK', (['O4'], ['X3']), CAM_CUT),
-          (42, 'hilo-bad', (M['hilo-bad']['p_hp'] - 0.2, M['hilo-bad']['layup'] + 0.5), 'ABANDONING THE INTERIOR', 'hilo-good', (hl['p_hp'] - 0.2, hl['sink'] + 1.0), 'HIGH SIDE · THE WEAK SIDE SINKS BEHIND', (['O4'], ['X2']), CAM_PAINT),
+          (42, 'hilo-bad', (M['hilo-bad']['p_hp'] - 0.2, M['hilo-bad']['layup'] + 0.5), 'LOSING THE HIGH-LOW', 'hilo-good', (hl['p_hp'] - 0.2, hl['p_out_c'] + 0.4), 'X4 CLOSES THE LINE · X3 READY · X2 HOME', (['O4', 'X4'], ['X4', 'X3', 'X2']), CAM_PAINT),   # V3
           (43, 'pin-nocall', (M['pin-nocall']['screen'] - 0.6, M['pin-nocall']['shot'] + 0.4), 'NO CALL ON THE SCREEN', 'pin-good', (pg_['switch'] - 0.8, pg_['p_wing_c'] + 0.4), 'CALL IT EARLY · SWITCH BY AREA', (['O4'], ['X3']), CAM_LEFT),
           (44, 'chase', (M['chase']['lane'] - 0.5, M['chase']['shot'] + 0.4), 'EXCESSIVE CHASING', 'cut-good', (cg['lane'] - 0.5, cg['fill'] + 0.3), 'HAND HIM OFF · GO BACK TO YOUR AREA', (['O4'], ['X3']), CAM_CUT),
           (45, 'pen-bad', (M['pen-bad']['drive'] - 0.2, M['pen-bad']['shot'] + 0.4), 'NO RECOVERY AFTER THE DRIVE', 'pen-good', (pn['p_kick'] - 0.6, pn['rematch'] + 0.3), 'RECOVER · MATCH AGAIN', (['O4'], ['X4']), CAM_MAIN),
           (46, 'rebwrong', (M['rebwrong']['shot'] - 0.3, M['rebwrong']['putback'] + 0.9), 'WRONG REBOUNDING ASSIGNMENTS', 'reb-good', (M['reb-good']['shot'] + 0.3, DUR['reb-good']), 'BOX OUT YOUR OWN MAN', (['O4'], ['X4']), CAM_PAINT)]
     for i, (k, bad, (pb0, pb1), txt, good, (pg0, pg1), fix, (rb, rgd), cm) in enumerate(MI):
         a = cut['ch9'] if i == 0 else r3(S(k) - 0.2)
-        gc = r3(Ee(k) + 0.45)
+        gc = r3(Ee(k) + 0.6)          # V3: the spoken fix (line 54 + i) starts 0.6 s later, under THE RIGHT WAY
         b = r3(S(k + 1) - 0.2) if k < 46 else cut['ch10']
         sb_ = max(a + 0.1, S(k) - 0.2)
         clip(f'09-m{i + 1}-bad', a, gc, bad, [(a, pb0), (sb_, pb0 + 0.001), (gc, min(pb1, pb0 + 0.001 + (gc - sb_) * 0.95))], [key(a, cm), key(gc, cm)],
@@ -496,8 +505,12 @@ def build(words, voice, music=None):
     item('badge', S(47), t1, text='GAME SPEED')
     item('name', S(47) - 0.1, S(47) + 3.2, text='POSSESSION 1', sub='Continuous cutting', kicker='GAME SITUATION')
     t0, t1 = r3(S(48) - 0.2), r3(Ee(48) + 0.4)
-    clip('10-g1-replay', t0, t1, 'g1', [(t0, g1['p1'] - 0.2), (W(48, 'followed') + 0.1, g1['lane1'] - 0.2), (W(48, 'handed') + 0.3, g1['lane1'] + 0.9), (W(48, 'rim') - 0.4, g1['lane2'] + 0.6), (t1, g1['lane2'] + 1.4)],
-         [key(t0, CAM_CUT), key(t1, CAM_CUT)], std(t0, t1) + mlinks('g1', t0, t1) + calls('g1') + [rim(W(48, 'rim') - 0.3, t1)], maxv=0.9)
+    # V3 (owner review 20 Dec, chapter 10): line 48 re-recorded; the top defender hands off and goes straight back up
+    clip('10-g1-replay', t0, t1, 'g1', [(t0, g1['p1'] - 0.2), (W(48, 'followed') + 0.1, g1['lane1'] - 0.2), (W(48, 'handed') + 0.3, g1['lane1'] + 0.9),
+                                        (W(48, 'top') - 0.1, g1['lane1'] + 1.6), (W(48, 'rim') - 0.4, g1['lane2'] + 0.6), (t1, g1['lane2'] + 1.4)],
+         [key(t0, CAM_CUT), key(t1, CAM_CUT)], std(t0, t1) + mlinks('g1', t0, t1) + calls('g1') + [rim(W(48, 'rim') - 0.3, t1),
+         ring('X1', W(48, 'top') - 0.1, W(48, 'rim') - 0.4, GOLD, 1.0, True)],
+         [pin('X1', 'HANDS OFF · BACK UP TOP', W(48, 'top') - 0.1, W(48, 'rim') - 0.4, 'gold')], maxv=0.9)
     item('badge', S(48) - 0.1, t1, text='REPLAY')
     # possession 2: game speed in the pause after 48, replay under 49
     g2 = M['g2']

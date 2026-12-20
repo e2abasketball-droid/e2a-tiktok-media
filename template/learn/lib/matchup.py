@@ -207,6 +207,12 @@ class MUPlay(MPlay):
             if w > 0:
                 S = (max(-1.9, min(1.9, M[0] * 0.35)), max(2.2, min(5.0, M[1] * 0.55 + 1.2)))
                 P = (P[0] + (S[0] - P[0]) * w, P[1] + (S[1] - P[1]) * w)
+        # (E2AL-053 V3, opt-in self.top_floor = {defender: y}) TOP DEFENDERS STAY UP: a top-line defender (X1-X3) goes
+        # with his man while he crosses his area, but never below his area's floor: once the cutter goes deeper he is the
+        # back line's man (hand-off) and the top defender is already back up, at the elbow / free-throw-line level.
+        fy = (getattr(self, 'top_floor', None) or {}).get(x)
+        if fy is not None:
+            P = (P[0], max(fy, P[1]))
         return (P[0], max(0.75, P[1]))
 
     def _clear(self, x, D, t, done, i, r_off=1.05, r_def=1.15):
