@@ -192,7 +192,10 @@ export type CoverageOv = {
 export type CovLinkOv = {type: 'covLink'; a: string; b: string; color?: string};
 export type GapRevealOv = {type: 'gapReveal'; at: V2; r?: number; trigger: {id: string; dist?: number; base?: number}; arrowFrom?: string; arrowTo?: V2; color?: string};
 export type CovHullOv = {type: 'covHull'; ids?: string[]; base: number; color?: string};
-export type CloseoutOv = {type: 'closeout'; id: string; t0: number; t1: number; late?: number; label?: boolean};
+/** labelYaw (2026-12-20 V004 viz-lab, opt-in): read the distance label from an orbit camera with this yaw (camera3d
+ *  convention, yaw 0 = from half court toward the basket, the usual Learn camera). Absent = the historical yaw-90 label
+ *  (every existing master renders exactly as before). labelOff: label offset from the route midpoint (m, default [0, 0.75]). */
+export type CloseoutOv = {type: 'closeout'; id: string; t0: number; t1: number; late?: number; label?: boolean; labelYaw?: number; labelOff?: V2};
 export type ShotWindowOv = {type: 'shotWindow'; shooter: string; t0: number; t1: number; defender?: string};
 export type CovGhostOv = {type: 'covGhost'; id: string; at: number};
 export type CoverageFamilyOv = CoverageOv | CovLinkOv | GapRevealOv | CovHullOv | CloseoutOv | ShotWindowOv | CovGhostOv;
@@ -557,9 +560,10 @@ export const CoverageFx3D: React.FC<{play: Play; pt: number; o: CoverageFamilyOv
         let L = 0;
         for (let k = 1; k < pts.length; k++) L += len(sub(pts[k], pts[k - 1]));
         const mid = pts[Math.floor(pts.length / 2)];
-        const {right, up} = yawAxes(90);
+        const {right, up} = yawAxes(o.labelYaw ?? 90);
         const t = textTex(`${L.toFixed(1)} m`, '#FFFFFF', true);
-        els.push(<mesh key="lb" geometry={floorQuad([mid[0] + 0.0, mid[1] + 0.75], right, up, 0.42 * t.aspect, 0.42, 0.015)} material={mat('#FFFFFF', 0.95 * a * draw, t.tex)} />);
+        const off = o.labelOff ?? [0, 0.75];
+        els.push(<mesh key="lb" geometry={floorQuad([mid[0] + off[0], mid[1] + off[1]], right, up, 0.42 * t.aspect, 0.42, 0.015)} material={mat('#FFFFFF', 0.95 * a * draw, t.tex)} />);
       }
       break;
     }

@@ -51,6 +51,23 @@ def shot_len(shot):
     return shot['remap'][-1][0]
 
 
+def camera_yaw(shot, st, default=0.0):
+    """yaw (deg) of the shot's orbit camera at shot time `st` (keyframes [{at, rig: {yaw}}], interpolated linearly
+    between keys; a dict camera or a missing yaw gives `default`). Used to orient floor labels so they read upright."""
+    cam = shot.get('camera')
+    if isinstance(cam, dict):
+        return float((cam.get('rig') or cam).get('yaw', default))
+    keys = [(k.get('at', 0.0), (k.get('rig') or {}).get('yaw')) for k in (cam or []) if (k.get('rig') or {}).get('yaw') is not None]
+    if not keys:
+        return default
+    if st <= keys[0][0]:
+        return float(keys[0][1])
+    for (a0, y0), (a1, y1) in zip(keys, keys[1:]):
+        if a1 >= st:
+            return float(y0 + (y1 - y0) * (st - a0) / max(1e-9, a1 - a0))
+    return float(keys[-1][1])
+
+
 def first(play, kind, **kw):
     for b in play['ball']:
         if b['type'] == kind and all(b.get(k) == v for k, v in kw.items()):
@@ -120,8 +137,16 @@ def help_(play, shot, driver, helper, open_player, **_):
     ]
 
 
-def closeout(play, shot, defender, shooter, **_):
-    """Closeout: the defender's real route and distance (LATE if he arrives after the catch) + the shooter's window."""
+def _label(label, shot, pt):
+    if str(label).lower() in ('false', '0', 'no', 'off'):
+        return {'label': False}
+    return {'label': True, 'labelYaw': round(camera_yaw(shot, shot_time(shot, pt)), 1)}
+
+
+def closeout(play, shot, defender, shooter, label=True, **_):
+    """Closeout: the defender's real route and distance (LATE if he arrives after the catch) + the shooter's window.
+    The distance label (V004) is oriented to the shot camera's yaw at the catch (closeout `labelYaw`, opt-in engine key),
+    so it reads upright from the usual Learn cameras; label=false drops it."""
     c = first(play, 'pass', to=shooter)
     nxt = [b for b in play['ball'] if b['type'] in ('shot', 'pass', 'layup') and (b.get('player') == shooter or b.get('from') == shooter) and b['t0'] > c['t1']]
     t_end = nxt[0]['t0'] if nxt else c['t1'] + 1.0
@@ -133,7 +158,7 @@ def closeout(play, shot, defender, shooter, **_):
         t += 1 / 30
     arrive = arrive or t_end
     return [
-        {'type': 'closeout', 'id': defender, 't0': round(c['t0'], 3), 't1': round(arrive, 3), 'label': False, **_t(shot, c['t0'] - 0.2, t_end + 0.4)},
+        {'type': 'closeout', 'id': defender, 't0': round(c['t0'], 3), 't1': round(arrive, 3), **_label(label, shot, c['t1']), **_t(shot, c['t0'] - 0.2, t_end + 0.4)},
         {'type': 'shotWindow', 'shooter': shooter, 't0': round(c['t1'], 3), 't1': round(min(arrive, t_end), 3), 'defender': defender, **_t(shot, c['t1'] - 0.1, t_end + 0.4)},
     ]
 
@@ -158,7 +183,7 @@ def preset(name, play, shot, **roles):
 
 
 # ---------- validation ----------
-REFS = ('player', 'a', 'b', 'src', 'dst', 'id', 'shooter', 'defender')
+REFS = ('player', 'a', 'b', 'src', 'dst', 'id', 'shooter', 'defender', 'at', 'user')
 
 
 def validate(ov, play, shot):
@@ -170,14 +195,16 @@ def validate(ov, play, shot):
         for k in REFS:
             if isinstance(o.get(k), str) and o[k] not in play['tracks']:
                 err.append(f'{tag}: unknown player {o[k]}')
-        for q in o.get('ids', []):
+        if isinstance(o.get('dst'), list) and not (abs(o['dst'][0]) <= 7.5 and -0.5 <= o['dst'][1] <= 28.5):
+            err.append(f"{tag}: point {o['dst']} off the court")
+        for q in list(o.get('ids', [])) + list(o.get('attackers', [])) + list(o.get('defenders', [])):
             if q not in play['tracks']:
                 err.append(f'{tag}: unknown player {q}')
         if not (0 <= o['from'] < o['to'] <= L + 1e-6):
             err.append(f"{tag}: window {o['from']}-{o['to']} outside shot 0-{L:.2f} or empty")
         elif o['to'] - o['from'] < 0.6:
             err.append(f"{tag}: on screen only {o['to'] - o['from']:.2f} s (< 0.6 s, unreadable)")
-        if 'at' in o and not (abs(o['at'][0]) <= 7.5 and -0.5 <= o['at'][1] <= 28.5):
+        if isinstance(o.get('at'), list) and not (abs(o['at'][0]) <= 7.5 and -0.5 <= o['at'][1] <= 28.5):
             err.append(f"{tag}: anchor {o['at']} off the court")
         for k in ('t0', 't1'):
             if k in o and not (0 <= o[k] <= play['duration'] + 1e-6):

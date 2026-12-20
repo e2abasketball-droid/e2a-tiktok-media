@@ -33,6 +33,8 @@ import type {BallTrailOv, CorridorOv, FocusArcOv, SeparationOv, SpaceRevealOv} f
 import {BallTrail3D, Corridor3D, FocusArc3D, Separation3D, SpaceReveal3D} from './advfx3d';
 import type {CoverageFamilyOv} from './coverage3d';
 import {Coverage3D, CoverageFx3D} from './coverage3d';
+import type {VizLabOv} from './vizlab3d';
+import {VizLab3D} from './vizlab3d';
 import type {RulesOv} from './rules3d';
 import {Rules3D} from './rules3d';
 import type {CylinderOv} from './cylinder3d';
@@ -187,7 +189,9 @@ export type Ov3 =
   | RulesOv
   | CylinderOv
   /** 2026-11-26 (Zero Cut TEST): body cues on the rendered V3.3 body (cues3d.tsx): legLoad, pivotArc */
-  | CueOv;
+  | CueOv
+  /** 2026-12-20 (E2A Learn V004 viz-lab, opt-in): vzField, vzLane, vzVectors, vzAngle (vizlab3d.tsx) */
+  | VizLabOv;
 
 /** counted steps of a choreo player: the first plants after the gather, in order */
 export const countedSteps = (play: Play, id: string) => {
@@ -817,6 +821,11 @@ export const Overlays3D: React.FC<{play: Play; pt: number; items: LiveOv3[]}> = 
           case 'shotWindow':
           case 'covGhost':
             return <CoverageFx3D key={i} play={play} pt={pt} o={o} a={a} />;
+          case 'vzField':
+          case 'vzLane':
+          case 'vzVectors':
+          case 'vzAngle':
+            return <VizLab3D key={i} play={play} pt={pt} o={o} a={a} />;
           case 'wall':
             return <Wall3D key={i} play={play} pt={pt} o={o} a={a} />;
           case 'zoneLinks':
