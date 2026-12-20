@@ -16,8 +16,8 @@ from PIL import Image, ImageDraw, ImageFont
 
 CONCEPTS = ['space', 'spot', 'sup', 'cones']
 NAMES = {
-    'space': {'A': 'floor glow', 'B': 'contour lines', 'C': 'dot field'},
-    'spot': {'A': 'floor dim', 'B': 'screen vignette', 'C': 'dim + ring + shaft'},
+    'space': {'A': 'floor glow', 'B': 'contour lines', 'C': 'dot field', 'D': 'R2 gold edge + faint fill'},
+    'spot': {'A': 'floor dim', 'B': 'screen vignette', 'C': 'dim + ring + shaft', 'D': 'R2 dim + ring'},
     'sup': {'A': 'soft bubble', 'B': 'links + rings', 'C': 'rings + numeral'},
     'cones': {'A': 'filled sector', 'B': 'outline arc', 'C': 'gradient fan'},
 }
@@ -46,8 +46,8 @@ def main(src, out):
     os.makedirs(out, exist_ok=True)
     allm = {}
     for c in CONCEPTS:
-        cols = ['0', 'A', 'B', 'C']
-        rows = ['top', 'low']
+        cols = ['0', 'A', 'B', 'C', 'D']
+        rows = ['top', 'low', 'low2']
         ims = {}
         for r in rows:
             for v in cols:
@@ -56,20 +56,22 @@ def main(src, out):
                     ims[(r, v)] = Image.open(p).convert('RGB')
         if not ims:
             continue
+        rows = [r for r in rows if any((r, v) in ims for v in cols)]
+        cols = [v for v in cols if any((r, v) in ims for r in rows)]
         for r in rows:
-            for v in 'ABC':
+            for v in 'ABCD':
                 if (r, '0') in ims and (r, v) in ims:
                     allm[f'{c}_{v}_{r}'] = metric(ims[(r, '0')], ims[(r, v)])
         for mode, cw, ch in (('sheet', 540, 960), ('phone', 360, 640)):
             head = 70 if mode == 'sheet' else 50
-            sheet = Image.new('RGB', (cw * 4, (ch + head) * 2), (11, 28, 61))
+            sheet = Image.new('RGB', (cw * len(cols), (ch + head) * len(rows)), (11, 28, 61))
             dr = ImageDraw.Draw(sheet)
             f = font(26 if mode == 'sheet' else 17)
             for ri, r in enumerate(rows):
                 for ci, v in enumerate(cols):
                     im = ims.get((r, v))
                     y0 = ri * (ch + head)
-                    label = ('baseline' if v == '0' else f'{v} · {NAMES[c][v]}') + f'  [{"overhead" if r == "top" else "player height"}]'
+                    label = ('baseline' if v == '0' else f'{v} · {NAMES[c][v]}') + f'  [{ {"top": "overhead", "low": "player height", "low2": "player height re-framed"}[r] }]'
                     k = f'{c}_{v}_{r}'
                     if k in allm:
                         label += f'\nsignal {allm[k]["signal"]} · cover {allm[k]["cover"]}%'

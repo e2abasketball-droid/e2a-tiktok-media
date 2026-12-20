@@ -22,7 +22,7 @@ import type {SpotTarget} from './layers.ts';
 import {cutSpace, gaugeTrack, influenceCones, mismatches, spotlightAt, vis3StateAt, vis3Timeline, wedgePhase} from './layers.ts';
 
 export type Vis3Layer = 'space' | 'spotlight' | 'superiority' | 'mismatch' | 'gauge' | 'wedge' | 'cones' | 'cut' | 'error' | 'window';
-export type Vis3Variant = 'A' | 'B' | 'C';
+export type Vis3Variant = 'A' | 'B' | 'C' | 'D';
 export type VIS3DProps = {play: Play; pt: number; layers: Vis3Layer[];
   /** visual treatment per layer (A/B/C comparison); default A */ variant?: Partial<Record<Vis3Layer, Vis3Variant>>;
   yaw?: number; scale?: number; cam?: Cam3; viewW?: number; viewH?: number; safe?: SafeRect;
@@ -127,12 +127,12 @@ const usefulW = (f: SpaceField, i: number) => {
 
 // ---------------------------------------------------------------- label (navy plate + white/gold text, clamped on screen)
 let CL: {pr: Projector; safe: SafeRect} | null = null;
-const Label: React.FC<{c: V2; text: string; yaw: number; color: string; a: number; size?: number; z?: number; plate?: boolean}> = ({c: c0, text, yaw, color, a, size: s0 = 0.5, z = 0.02, plate = true}) => {
+const Label: React.FC<{c: V2; text: string; yaw: number; color: string; a: number; size?: number; z?: number; plate?: boolean; plateColor?: string}> = ({c: c0, text, yaw, color, a, size: s0 = 0.5, z = 0.02, plate = true, plateColor = C3.navy}) => {
   const size = s0 * K, {right, up} = yawAxes(yaw), t = textTex(text, color, false);
   const c: V2 = CL ? clampFloorLabel(CL.pr, c0, right as V2, up as V2, (size * t.aspect * 0.98 + 0.22) / 2, (size * 1.25) / 2, z, CL.safe) : c0;
   return (
     <group>
-      {plate && <mesh geometry={floorQuad(c, right, up, size * t.aspect * 0.98 + 0.22, size * 1.25, z)} material={mat(C3.navy, 0.74 * a)} renderOrder={5} />}
+      {plate && <mesh geometry={floorQuad(c, right, up, size * t.aspect * 0.98 + 0.22, size * 1.25, z)} material={mat(plateColor, (plateColor === C3.navy ? 0.74 : 0.9) * a)} renderOrder={5} />}
       <mesh geometry={floorQuad(c, right, up, size * t.aspect * 0.9, size * 0.9, z + 0.001)} material={mat('#FFFFFF', a, t.tex)} renderOrder={6} />
     </group>
   );
@@ -181,6 +181,11 @@ export const VIS3D: React.FC<VIS3DProps> = ({play, pt, layers: layers0, variant 
       els.push(<mesh key="space:veil" geometry={fieldQuad(f, 0.005)} material={mat('#FFFFFF', 1, veil)} renderOrder={1} />);
       const tex = fieldTex(f, (i) => smooth(0.05, 0.8, f.m[i]) * usefulW(f, i) * 0.78);
       els.push(<mesh key="space:glow" geometry={fieldQuad(f, 0.006)} material={mat('#FFFFFF', 1, tex)} renderOrder={1} />);
+    } else if (va === 'D') {
+      // round 2 (from the A/B/C sheet): gold open-space EDGE only (margin 0.5 s) + a faint gold fill inside, no white frontier
+      const tex = fieldTex(f, (i) => smooth(0.4, 0.9, f.m[i]) * usefulW(f, i) * 0.28);
+      els.push(<mesh key="space:fill" geometry={fieldQuad(f, 0.006)} material={mat('#FFFFFF', 1, tex)} renderOrder={1} />);
+      els.push(<mesh key="space:c1" geometry={segs(contours(f, 0.5), 0.08, 0.009)} material={mat(C3.gold, 0.95)} renderOrder={2} />);
     } else if (va === 'B') {
       // contour lines: the control frontier (margin 0) thin white + the open-space edge (margin 0.5 s) gold
       els.push(<mesh key="space:c0" geometry={segs(contours(f, 0), 0.045, 0.008)} material={mat(C3.white, 0.55)} renderOrder={1} />);
@@ -203,6 +208,7 @@ export const VIS3D: React.FC<VIS3DProps> = ({play, pt, layers: layers0, variant 
   if (layers.includes('spotlight') && spot && v('spotlight') !== 'B') {
     const {c, r} = spotlightAt(s, spot);
     els.push(<mesh key="spot:dim" geometry={floorQuad([0, 7], [1, 0], [0, 1], 60, 60, 0.004)} material={spotMat(c, r, r + 1.2, 0.72)} renderOrder={1} />);
+    if (v('spotlight') === 'D') els.push(<mesh key="spot:ring" geometry={ring(c, r, 0.06, 0.01)} material={mat(C3.gold, 0.9)} renderOrder={2} />);
     if (v('spotlight') === 'C') {
       els.push(<mesh key="spot:ring" geometry={ring(c, r, 0.06, 0.01)} material={mat(C3.gold, 0.9)} renderOrder={2} />);
       const g = new THREE.CylinderGeometry(r * 0.35, r, 6, 48, 1, true);
@@ -244,14 +250,17 @@ export const VIS3D: React.FC<VIS3DProps> = ({play, pt, layers: layers0, variant 
   }
 
   // ================= mismatch tag (play.bodies only)
-  if (layers.includes('mismatch')) for (const m of mismatches(play, s)) {
+  // one label at most (the mismatch whose attacker is nearest the ball); the others keep their rings only (no stacked tags)
+  const mmAll = layers.includes('mismatch') ? mismatches(play, s) : [];
+  const mmLabel = mmAll.slice().sort((x, y) => Math.hypot(P(x.attacker)[0] - s.ball[0], P(x.attacker)[1] - s.ball[1]) - Math.hypot(P(y.attacker)[0] - s.ball[0], P(y.attacker)[1] - s.ball[1]) || x.defender.localeCompare(y.defender))[0]?.defender;
+  for (const m of mmAll) {
     const st = vis3StateAt(tl, `mm:${m.defender}`, t);
     if (st.alpha < 0.01) continue;
     const a = st.alpha;
     els.push(<mesh key={`mm:${m.defender}:r`} geometry={ring(P(m.defender), 0.6, 0.07, 0.01)} material={mat(C3.white, 0.9 * a)} renderOrder={2} />);
     els.push(<mesh key={`mm:${m.defender}:o`} geometry={ring(P(m.attacker), 0.6, 0.09, 0.01)} material={mat(C3.gold, 0.95 * a)} renderOrder={2} />);
     const cm = Math.round(Math.abs(m.dh) * 100);
-    if (lbl) els.push(<Label key={`mm:${m.defender}:l`} c={toCam(P(m.attacker), 1.25)} text={m.kind === 'size' ? `SIZE +${cm} CM` : `SPEED · BIG ON GUARD`} yaw={yaw} color={C3.gold} a={a} size={0.42} />);
+    if (lbl && m.defender === mmLabel) els.push(<Label key={`mm:${m.defender}:l`} c={toCam(P(m.attacker), 1.25)} text={m.kind === 'size' ? `SIZE +${cm} CM` : `SPEED · BIG ON GUARD`} yaw={yaw} color={C3.gold} a={a} size={0.42} />);
   }
 
   // ================= distance gauge (live metres)
@@ -346,7 +355,7 @@ export const VIS3D: React.FC<VIS3DProps> = ({play, pt, layers: layers0, variant 
       els.push(<mesh key={`err:${d}:r`} geometry={ring(P(d), 0.62, 0.09, 0.011)} material={mat(C3.red, 0.95 * a)} renderOrder={2} />);
       if (e) els.push(<mesh key={`err:${d}:l2`} geometry={strip(P(d), e.ref, 0.07, 0.01, 0.22, 0.14, 0.62, e.rule === 'too-deep' ? 0.62 : 0.1)} material={mat(C3.red, 0.85 * a)} renderOrder={2} />);
       if (e?.rule === 'help-late') els.push(<mesh key={`err:${d}:spot`} geometry={ring(e.ref, 0.35, 0.05, 0.011, 10)} material={mat(C3.red, 0.85 * a)} renderOrder={2} />);
-      if (lbl) els.push(<Label key={`err:${d}:t`} c={toCam(P(d), 1.2)} text={e ? e.text : WORD[st.last ?? ''] ?? 'ERROR'} yaw={yaw} color={C3.red} a={a} size={0.42} />);
+      if (lbl) els.push(<Label key={`err:${d}:t`} c={toCam(P(d), 1.2)} text={e ? e.text : WORD[st.last ?? ''] ?? 'ERROR'} yaw={yaw} color={C3.white} plateColor={C3.red} a={a} size={0.42} />);
     }
   }
 
