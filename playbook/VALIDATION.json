@@ -1,0 +1,237 @@
+{
+ "schema": "e2a.playbook.validation/v1",
+ "playbooks": 12,
+ "branches": 23,
+ "failures": 0,
+ "note": "Automatic validator PASS is not a coach/owner approval (REVIEW_REQUIRED (coach)).",
+ "rows": [
+  {
+   "playbook": "chicago",
+   "branch": "A",
+   "play": "chicago-a-take",
+   "schema": "PASS",
+   "file": "playbook/compiled/chicago-a-take.json",
+   "status": "REVIEW_REQUIRED (coach)",
+   "roundtrip": "EXACT",
+   "engine": "22/22"
+  },
+  {
+   "playbook": "chicago",
+   "branch": "B",
+   "play": "chicago-b-backdoor",
+   "schema": "PASS",
+   "file": "playbook/compiled/chicago-b-backdoor.json",
+   "status": "REVIEW_REQUIRED (coach)",
+   "roundtrip": "EXACT",
+   "engine": "21/21"
+  },
+  {
+   "playbook": "elevator",
+   "branch": "A",
+   "play": "elevator-a-chase",
+   "schema": "PASS",
+   "file": "playbook/compiled/elevator-a-chase.json",
+   "status": "REVIEW_REQUIRED (coach)",
+   "roundtrip": "EXACT",
+   "engine": "15/15"
+  },
+  {
+   "playbook": "elevator",
+   "branch": "B",
+   "play": "elevator-b-switch",
+   "schema": "PASS",
+   "file": "playbook/compiled/elevator-b-switch.json",
+   "status": "REVIEW_REQUIRED (coach)",
+   "roundtrip": "EXACT",
+   "engine": "14/14"
+  },
+  {
+   "playbook": "floppy",
+   "branch": "A",
+   "play": "floppy-a-curl",
+   "schema": "PASS",
+   "file": "playbook/compiled/floppy-a-curl.json",
+   "status": "REVIEW_REQUIRED (coach)",
+   "roundtrip": "EXACT",
+   "engine": "21/21"
+  },
+  {
+   "playbook": "floppy",
+   "branch": "B",
+   "play": "floppy-b-fade",
+   "schema": "PASS",
+   "file": "playbook/compiled/floppy-b-fade.json",
+   "status": "REVIEW_REQUIRED (coach)",
+   "roundtrip": "EXACT",
+   "engine": "22/22"
+  },
+  {
+   "playbook": "ghost",
+   "branch": "A",
+   "play": "ghost-a-three",
+   "schema": "PASS",
+   "file": "playbook/compiled/ghost-a-three.json",
+   "status": "REVIEW_REQUIRED (coach)",
+   "roundtrip": "EXACT",
+   "engine": "21/21"
+  },
+  {
+   "playbook": "ghost",
+   "branch": "B",
+   "play": "ghost-b-reject",
+   "schema": "PASS",
+   "file": "playbook/compiled/ghost-b-reject.json",
+   "status": "REVIEW_REQUIRED (coach)",
+   "roundtrip": "EXACT",
+   "engine": "18/18"
+  },
+  {
+   "playbook": "hammer",
+   "branch": "A",
+   "play": "hammer-a-skip",
+   "schema": "PASS",
+   "file": "playbook/compiled/hammer-a-skip.json",
+   "status": "REVIEW_REQUIRED (coach)",
+   "roundtrip": "EXACT",
+   "engine": "21/21"
+  },
+  {
+   "playbook": "hammer",
+   "branch": "B",
+   "play": "hammer-b-rim",
+   "schema": "PASS",
+   "file": "playbook/compiled/hammer-b-rim.json",
+   "status": "REVIEW_REQUIRED (coach)",
+   "roundtrip": "EXACT",
+   "engine": "16/16"
+  },
+  {
+   "playbook": "horns",
+   "branch": "A",
+   "play": "hornsdr-roll",
+   "schema": "PASS",
+   "file": "playbook/compiled/hornsdr-roll.json",
+   "status": "REVIEW_REQUIRED (coach)",
+   "roundtrip": "EXACT",
+   "engine": "15/15"
+  },
+  {
+   "playbook": "horns",
+   "branch": "B",
+   "play": "hornsdr-corner",
+   "schema": "PASS",
+   "file": "playbook/compiled/hornsdr-corner.json",
+   "status": "REVIEW_REQUIRED (coach)",
+   "roundtrip": "EXACT",
+   "engine": "16/16"
+  },
+  {
+   "playbook": "iverson",
+   "branch": "A",
+   "play": "iverson-a-catch",
+   "schema": "PASS",
+   "file": "playbook/compiled/iverson-a-catch.json",
+   "status": "REVIEW_REQUIRED (coach)",
+   "roundtrip": "EXACT",
+   "engine": "19/19"
+  },
+  {
+   "playbook": "iverson",
+   "branch": "B",
+   "play": "iverson-b-backdoor",
+   "schema": "PASS",
+   "file": "playbook/compiled/iverson-b-backdoor.json",
+   "status": "REVIEW_REQUIRED (coach)",
+   "roundtrip": "EXACT",
+   "engine": "22/22"
+  },
+  {
+   "playbook": "miami",
+   "branch": "A",
+   "play": "pb-miami-a-e2al50-dhopnr",
+   "schema": "PASS",
+   "file": "playbook/compiled/pb-miami-a-e2al50-dhopnr.json",
+   "status": "REVIEW_REQUIRED (coach)",
+   "roundtrip": "EXACT except documented correction: ball,id",
+   "engine": "23/23"
+  },
+  {
+   "playbook": "miami",
+   "branch": "B",
+   "play": "e2al50-dhobd",
+   "schema": "PASS",
+   "file": "playbook/compiled/e2al50-dhobd.json",
+   "status": "REVIEW_REQUIRED (coach)",
+   "roundtrip": "EXACT",
+   "engine": "18/18"
+  },
+  {
+   "playbook": "ram",
+   "branch": "A",
+   "play": "ram-a-drop",
+   "schema": "PASS",
+   "file": "playbook/compiled/ram-a-drop.json",
+   "status": "REVIEW_REQUIRED (coach)",
+   "roundtrip": "EXACT",
+   "engine": "18/18"
+  },
+  {
+   "playbook": "ram",
+   "branch": "B",
+   "play": "ram-b-blitz",
+   "schema": "PASS",
+   "file": "playbook/compiled/ram-b-blitz.json",
+   "status": "REVIEW_REQUIRED (coach)",
+   "roundtrip": "EXACT",
+   "engine": "25/25"
+  },
+  {
+   "playbook": "spain-pnr",
+   "branch": "A",
+   "play": "e2al50-spain",
+   "schema": "PASS",
+   "file": "playbook/compiled/e2al50-spain.json",
+   "status": "REVIEW_REQUIRED (coach)",
+   "roundtrip": "EXACT",
+   "engine": "17/17"
+  },
+  {
+   "playbook": "spain-pnr",
+   "branch": "B",
+   "play": "e2al50-spainpop",
+   "schema": "PASS",
+   "file": "playbook/compiled/e2al50-spainpop.json",
+   "status": "REVIEW_REQUIRED (coach)",
+   "roundtrip": "EXACT",
+   "engine": "18/18"
+  },
+  {
+   "playbook": "stagger",
+   "branch": "A",
+   "play": "e2al22-stagger",
+   "schema": "PASS",
+   "file": "playbook/compiled/e2al22-stagger.json",
+   "status": "REVIEW_REQUIRED (coach)",
+   "roundtrip": "EXACT",
+   "engine": "14/14"
+  },
+  {
+   "playbook": "zoom",
+   "branch": "A",
+   "play": "pb-zoom-a-under",
+   "schema": "PASS",
+   "file": "playbook/compiled/pb-zoom-a-under.json",
+   "status": "REVIEW_REQUIRED (coach)",
+   "engine": "22/22"
+  },
+  {
+   "playbook": "zoom",
+   "branch": "B",
+   "play": "pb-zoom-b-chase",
+   "schema": "PASS",
+   "file": "playbook/compiled/pb-zoom-b-chase.json",
+   "status": "REVIEW_REQUIRED (coach)",
+   "engine": "20/20"
+  }
+ ]
+}

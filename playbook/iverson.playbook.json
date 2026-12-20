@@ -1,0 +1,1094 @@
+{
+ "schema": "e2a.playbook/v1",
+ "id": "iverson",
+ "name": "Iverson cut",
+ "status": "REVIEW_REQUIRED (coach)",
+ "source": {
+  "kind": "imported",
+  "plays": [
+   {
+    "file": "template/tactical/plays/iverson-a-catch.json"
+   },
+   {
+    "file": "template/tactical/plays/iverson-b-backdoor.json"
+   }
+  ]
+ },
+ "court": {
+  "type": "half",
+  "units": "m",
+  "frame": "engine",
+  "coach_x_sign": 1
+ },
+ "format": "5v5",
+ "defense": "man",
+ "players": [
+  {
+   "id": "O1",
+   "team": "O"
+  },
+  {
+   "id": "O2",
+   "team": "O"
+  },
+  {
+   "id": "O3",
+   "team": "O"
+  },
+  {
+   "id": "O4",
+   "team": "O"
+  },
+  {
+   "id": "O5",
+   "team": "O"
+  },
+  {
+   "id": "X1",
+   "team": "X"
+  },
+  {
+   "id": "X2",
+   "team": "X"
+  },
+  {
+   "id": "X3",
+   "team": "X"
+  },
+  {
+   "id": "X4",
+   "team": "X"
+  },
+  {
+   "id": "X5",
+   "team": "X"
+  }
+ ],
+ "default_branch": "A",
+ "branches": [
+  {
+   "id": "A",
+   "play_id": "iverson-a-catch",
+   "title": "Iverson cut A: he trails, catch at the far elbow",
+   "label": "he trails, catch at the far elbow",
+   "duration": 5.6,
+   "roles": {
+    "O1": "Passer, top (a step to the right)",
+    "O2": "Cutter: left wing to the far elbow",
+    "O3": "Left corner",
+    "O4": "Screener, left elbow",
+    "O5": "Screener, right elbow",
+    "X1": "On the passer",
+    "X2": "On the cutter: trails (A) / denies (B)",
+    "X3": "Left corner",
+    "X4": "On the left-elbow screener",
+    "X5": "On the right-elbow screener"
+   },
+   "guards": {
+    "X1": "O1",
+    "X2": "O2",
+    "X3": "O3",
+    "X4": "O4",
+    "X5": "O5"
+   },
+   "start": {
+    "O1": [
+     -1,
+     9.3
+    ],
+    "O2": [
+     5.3,
+     6.7
+    ],
+    "O3": [
+     6.6,
+     1.3
+    ],
+    "O4": [
+     2.35,
+     6.05
+    ],
+    "O5": [
+     -2.35,
+     6.05
+    ],
+    "X1": [
+     0.05,
+     8.75
+    ],
+    "X2": [
+     4.5,
+     7.6
+    ],
+    "X3": [
+     5.75,
+     2
+    ],
+    "X4": [
+     1.75,
+     5.35
+    ],
+    "X5": [
+     -1.75,
+     5.35
+    ]
+   },
+   "movements": {
+    "O1": [
+     {
+      "kind": "hold",
+      "t1": 5.6
+     }
+    ],
+    "O2": [
+     {
+      "kind": "hold",
+      "t1": 0.45
+     },
+     {
+      "kind": "cut",
+      "t0": 0.45,
+      "points": [
+       [
+        1.065,
+        3.9,
+        6.95
+       ],
+       [
+        1.389,
+        2.35,
+        6.95
+       ],
+       [
+        1.815,
+        0,
+        7
+       ],
+       [
+        2.266,
+        -2.3,
+        6.95
+       ],
+       [
+        2.937,
+        -3.95,
+        6.75
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 5.6
+     }
+    ],
+    "O3": [
+     {
+      "kind": "hold",
+      "t1": 5.6
+     }
+    ],
+    "O4": [
+     {
+      "kind": "hold",
+      "t1": 1.7
+     },
+     {
+      "kind": "move",
+      "t0": 1.7,
+      "points": [
+       [
+        2.764,
+        3.4,
+        7.9
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 5.6
+     }
+    ],
+    "O5": [
+     {
+      "kind": "hold",
+      "t1": 2.25
+     },
+     {
+      "kind": "move",
+      "t0": 2.25,
+      "points": [
+       [
+        3.829,
+        0.9,
+        8
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 5.6
+     }
+    ],
+    "X1": [
+     {
+      "kind": "hold",
+      "t1": 5.6
+     }
+    ],
+    "X2": [
+     {
+      "kind": "hold",
+      "t1": 0.9
+     },
+     {
+      "kind": "defend",
+      "t0": 0.9,
+      "points": [
+       [
+        1.325,
+        3.7,
+        7.45
+       ],
+       [
+        1.718,
+        2,
+        7.1
+       ],
+       [
+        2.109,
+        0,
+        6.95
+       ],
+       [
+        2.878,
+        -2.3,
+        6.85
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 5.6
+     }
+    ],
+    "X3": [
+     {
+      "kind": "hold",
+      "t1": 5.6
+     }
+    ],
+    "X4": [
+     {
+      "kind": "hold",
+      "t1": 1.8
+     },
+     {
+      "kind": "defend",
+      "t0": 1.8,
+      "points": [
+       [
+        2.61,
+        2.6,
+        6.6
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 5.6
+     }
+    ],
+    "X5": [
+     {
+      "kind": "hold",
+      "t1": 2.3
+     },
+     {
+      "kind": "defend",
+      "t0": 2.3,
+      "points": [
+       [
+        3.575,
+        0.55,
+        7.1
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 5.6
+     }
+    ]
+   },
+   "ball": [
+    {
+     "type": "hold",
+     "player": "O1",
+     "from": 0,
+     "to": 2.41
+    },
+    {
+     "type": "pass",
+     "from": "O1",
+     "to": "O2",
+     "t0": 2.41,
+     "t1": 2.91,
+     "style": "chest"
+    },
+    {
+     "type": "hold",
+     "player": "O2",
+     "from": 2.91,
+     "to": 5.6
+    }
+   ],
+   "screens": [
+    {
+     "screener": "O4",
+     "target": "X2",
+     "user": "O2",
+     "from": 0.3,
+     "to": 1.6,
+     "angle_deg": 35.8,
+     "kind": "other"
+    },
+    {
+     "screener": "O5",
+     "target": "X2",
+     "user": "O2",
+     "from": 0.3,
+     "to": 2.2,
+     "angle_deg": 12.8,
+     "kind": "other"
+    }
+   ],
+   "cues": {
+    "X1": [
+     {
+      "type": "stance",
+      "from": 0,
+      "to": 6,
+      "face": "O1"
+     }
+    ],
+    "X3": [
+     {
+      "type": "stance",
+      "from": 0,
+      "to": 6,
+      "face": "O1"
+     }
+    ],
+    "X4": [
+     {
+      "type": "stance",
+      "from": 0,
+      "to": 6,
+      "face": "O1"
+     }
+    ],
+    "X2": [
+     {
+      "type": "stance",
+      "from": 2.91,
+      "to": 5.6,
+      "face": "O2"
+     }
+    ]
+   },
+   "phases": [
+    {
+     "id": "p1",
+     "name": "Set and first action",
+     "from": 0.0,
+     "to": 2.41
+    },
+    {
+     "id": "p2",
+     "name": "Pass O1 to O2",
+     "from": 2.41,
+     "to": 5.6
+    }
+   ],
+   "marks": {
+    "start": 0,
+    "screen1": 1.32,
+    "screen2": 2.2,
+    "trail": 2.2,
+    "pass": 2.41,
+    "catch": 2.91,
+    "faceup": 3.41,
+    "end": 5.6
+   },
+   "claims": [
+    {
+     "type": "near",
+     "a": "O2",
+     "b": "O4",
+     "at": "screen1",
+     "max": 1.4,
+     "says": "Sprint over both elbow screens."
+    },
+    {
+     "type": "near",
+     "a": "O2",
+     "b": "O5",
+     "at": "screen2",
+     "max": 1.4,
+     "says": "Sprint over both elbow screens."
+    },
+    {
+     "type": "far",
+     "a": "X2",
+     "b": "O2",
+     "at": "catch",
+     "min": 1.3,
+     "says": "If your defender trails..."
+    },
+    {
+     "type": "open",
+     "player": "O2",
+     "at": "catch",
+     "min": 1.3,
+     "says": "catch just outside the far elbow."
+    },
+    {
+     "type": "order",
+     "marks": [
+      "screen1",
+      "screen2",
+      "pass",
+      "catch",
+      "faceup"
+     ],
+     "says": "over both screens, catch, face up"
+    }
+   ],
+   "notes": [
+    "O2 sprints from the left wing over both elbow screens.",
+    "X2 trails a step behind. O2 shows his hands, catches outside the far elbow and faces up."
+   ],
+   "engine": {
+    "concept": "iverson-cut",
+    "source": "original E2A play (standard FIBA/European Iverson cut, generic coaching knowledge)",
+    "squareUp": true,
+    "screens": []
+   },
+   "read": {
+    "by": "defense",
+    "cue": "The defender trails",
+    "answer": "Catch at the far elbow"
+   },
+   "coverages": [
+    {
+     "type": "trail",
+     "defender": "X2",
+     "note": "The defender trails (REVIEW_REQUIRED (coach))"
+    }
+   ],
+   "camera": [
+    {
+     "t": 0,
+     "preset": "overview"
+    }
+   ],
+   "annotations": [
+    {
+     "type": "screen",
+     "player": "O4",
+     "n": 1,
+     "flat": true,
+     "from": 0.1,
+     "to": 1.9
+    },
+    {
+     "type": "screen",
+     "player": "O5",
+     "n": 1,
+     "flat": true,
+     "from": 0.1,
+     "to": 2.5
+    },
+    {
+     "type": "passDash",
+     "src": "O1",
+     "dst": "O2",
+     "t0": 2.41,
+     "t1": 2.91,
+     "hold": 0.5,
+     "color": "#FFFFFF",
+     "from": 1.91,
+     "to": 3.51
+    }
+   ]
+  },
+  {
+   "id": "B",
+   "play_id": "iverson-b-backdoor",
+   "title": "Iverson cut B: he denies, backdoor",
+   "label": "he denies, backdoor",
+   "duration": 6,
+   "roles": {
+    "O1": "Passer, top (a step to the right)",
+    "O2": "Cutter: left wing to the far elbow",
+    "O3": "Left corner",
+    "O4": "Screener, left elbow",
+    "O5": "Screener, right elbow",
+    "X1": "On the passer",
+    "X2": "On the cutter: trails (A) / denies (B)",
+    "X3": "Left corner",
+    "X4": "On the left-elbow screener",
+    "X5": "On the right-elbow screener"
+   },
+   "guards": {
+    "X1": "O1",
+    "X2": "O2",
+    "X3": "O3",
+    "X4": "O4",
+    "X5": "O5"
+   },
+   "start": {
+    "O1": [
+     -1,
+     9.3
+    ],
+    "O2": [
+     5.3,
+     6.7
+    ],
+    "O3": [
+     6.6,
+     1.3
+    ],
+    "O4": [
+     2.35,
+     6.05
+    ],
+    "O5": [
+     -2.35,
+     6.05
+    ],
+    "X1": [
+     0.05,
+     8.75
+    ],
+    "X2": [
+     4.5,
+     7.6
+    ],
+    "X3": [
+     5.75,
+     2
+    ],
+    "X4": [
+     1.75,
+     5.35
+    ],
+    "X5": [
+     -1.75,
+     5.35
+    ]
+   },
+   "movements": {
+    "O1": [
+     {
+      "kind": "hold",
+      "t1": 6
+     }
+    ],
+    "O2": [
+     {
+      "kind": "hold",
+      "t1": 0.45
+     },
+     {
+      "kind": "cut",
+      "t0": 0.45,
+      "points": [
+       [
+        1.028,
+        3.9,
+        6.95
+       ],
+       [
+        1.339,
+        2.35,
+        6.95
+       ],
+       [
+        1.765,
+        0,
+        7
+       ],
+       [
+        2.612,
+        -2.75,
+        7.05
+       ],
+       [
+        2.912,
+        -3.15,
+        7.25
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 2.972
+     },
+     {
+      "kind": "cut",
+      "t0": 2.972,
+      "points": [
+       [
+        3.577,
+        -2.6,
+        5.5
+       ],
+       [
+        4.399,
+        -1.1,
+        3
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 4.459
+     },
+     {
+      "kind": "move",
+      "t0": 4.459,
+      "points": [
+       [
+        5.091,
+        -0.55,
+        2.25
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 6
+     }
+    ],
+    "O3": [
+     {
+      "kind": "hold",
+      "t1": 6
+     }
+    ],
+    "O4": [
+     {
+      "kind": "hold",
+      "t1": 1.7
+     },
+     {
+      "kind": "move",
+      "t0": 1.7,
+      "points": [
+       [
+        2.764,
+        3.4,
+        7.9
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 6
+     }
+    ],
+    "O5": [
+     {
+      "kind": "hold",
+      "t1": 2.25
+     },
+     {
+      "kind": "move",
+      "t0": 2.25,
+      "points": [
+       [
+        3.829,
+        0.9,
+        8
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 6
+     }
+    ],
+    "X1": [
+     {
+      "kind": "hold",
+      "t1": 6
+     }
+    ],
+    "X2": [
+     {
+      "kind": "hold",
+      "t1": 0.55
+     },
+     {
+      "kind": "defend",
+      "t0": 0.55,
+      "points": [
+       [
+        1.025,
+        3.4,
+        7.75
+       ],
+       [
+        1.385,
+        1.6,
+        7.85
+       ],
+       [
+        1.788,
+        -0.6,
+        7.95
+       ],
+       [
+        2.443,
+        -2.55,
+        8
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 2.543
+     },
+     {
+      "kind": "defend",
+      "t0": 2.543,
+      "points": [
+       [
+        2.893,
+        -2.75,
+        7.95
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 3.143
+     },
+     {
+      "kind": "defend",
+      "t0": 3.143,
+      "points": [
+       [
+        4.017,
+        -2.4,
+        6.2
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 6
+     }
+    ],
+    "X3": [
+     {
+      "kind": "hold",
+      "t1": 6
+     }
+    ],
+    "X4": [
+     {
+      "kind": "hold",
+      "t1": 1.8
+     },
+     {
+      "kind": "defend",
+      "t0": 1.8,
+      "points": [
+       [
+        2.61,
+        2.6,
+        6.6
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 6
+     }
+    ],
+    "X5": [
+     {
+      "kind": "hold",
+      "t1": 2.3
+     },
+     {
+      "kind": "defend",
+      "t0": 2.3,
+      "points": [
+       [
+        3.575,
+        0.55,
+        7.1
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 6
+     }
+    ]
+   },
+   "ball": [
+    {
+     "type": "hold",
+     "player": "O1",
+     "from": 0,
+     "to": 3.85
+    },
+    {
+     "type": "pass",
+     "from": "O1",
+     "to": "O2",
+     "t0": 3.85,
+     "t1": 4.4,
+     "style": "bounce"
+    },
+    {
+     "type": "hold",
+     "player": "O2",
+     "from": 4.4,
+     "to": 4.76
+    },
+    {
+     "type": "layup",
+     "player": "O2",
+     "t0": 4.76,
+     "t1": 5.16,
+     "make": true
+    }
+   ],
+   "screens": [
+    {
+     "screener": "O4",
+     "target": "X2",
+     "user": "O2",
+     "from": 0.3,
+     "to": 1.6,
+     "angle_deg": 35.8,
+     "kind": "other"
+    },
+    {
+     "screener": "O5",
+     "target": "X2",
+     "user": "O2",
+     "from": 0.3,
+     "to": 2.2,
+     "angle_deg": 12.8,
+     "kind": "other"
+    }
+   ],
+   "cues": {
+    "X1": [
+     {
+      "type": "stance",
+      "from": 0,
+      "to": 6,
+      "face": "O1"
+     }
+    ],
+    "X3": [
+     {
+      "type": "stance",
+      "from": 0,
+      "to": 6,
+      "face": "O1"
+     }
+    ],
+    "X4": [
+     {
+      "type": "stance",
+      "from": 0,
+      "to": 6,
+      "face": "O1"
+     }
+    ],
+    "X2": [
+     {
+      "type": "topLock",
+      "from": 2.23,
+      "to": 3.03,
+      "face": "O2"
+     }
+    ],
+    "O2": [
+     {
+      "type": "celebrate",
+      "from": 5.46,
+      "to": 6
+     }
+    ]
+   },
+   "phases": [
+    {
+     "id": "p1",
+     "name": "Set and first action",
+     "from": 0.0,
+     "to": 3.85
+    },
+    {
+     "id": "p2",
+     "name": "Pass O1 to O2",
+     "from": 3.85,
+     "to": 4.76
+    },
+    {
+     "id": "p3",
+     "name": "Layup O2",
+     "from": 4.76,
+     "to": 6
+    }
+   ],
+   "marks": {
+    "start": 0,
+    "screen1": 1.27,
+    "screen2": 1.71,
+    "deny": 2.43,
+    "sell": 2.58,
+    "plant": 2.88,
+    "pass": 3.85,
+    "catch": 4.4,
+    "finish": 4.76,
+    "make": 5.16,
+    "end": 6
+   },
+   "claims": [
+    {
+     "type": "near",
+     "a": "O2",
+     "b": "O4",
+     "at": "screen1",
+     "max": 1.4,
+     "says": "Sprint over both elbow screens."
+    },
+    {
+     "type": "near",
+     "a": "X2",
+     "b": "O2",
+     "at": "deny",
+     "max": 1.4,
+     "says": "If he jumps the passing lane..."
+    },
+    {
+     "type": "far",
+     "a": "X2",
+     "b": "O2",
+     "at": "catch",
+     "min": 1.6,
+     "says": "Cut behind him."
+    },
+    {
+     "type": "far",
+     "a": "X4",
+     "b": "O2",
+     "at": "catch",
+     "min": 2.5,
+     "says": "Lead him to the rim."
+    },
+    {
+     "type": "near_rim",
+     "player": "O2",
+     "at": "finish",
+     "max": 1.6,
+     "says": "That's your backdoor."
+    },
+    {
+     "type": "order",
+     "marks": [
+      "screen1",
+      "screen2",
+      "deny",
+      "sell",
+      "plant",
+      "pass",
+      "catch",
+      "finish"
+     ],
+     "says": "deny, sell, plant, backdoor"
+    }
+   ],
+   "notes": [
+    "Same start as iverson-a-catch.",
+    "X2 cheats over the top and steps into the passing lane near the second screen.",
+    "O2 sells the catch, plants and cuts backdoor behind X2's hip; O1 leads him with a bounce pass."
+   ],
+   "engine": {
+    "concept": "iverson-cut",
+    "source": "original E2A play (standard FIBA/European Iverson cut, generic coaching knowledge)",
+    "squareUp": true,
+    "screens": []
+   },
+   "diverges_at_measured": 0.58,
+   "read": {
+    "by": "defense",
+    "cue": "The defender denies the catch",
+    "answer": "Backdoor cut"
+   },
+   "coverages": [
+    {
+     "type": "deny",
+     "defender": "X2",
+     "note": "The defender denies the catch (REVIEW_REQUIRED (coach))"
+    }
+   ],
+   "camera": [
+    {
+     "t": 0,
+     "preset": "overview"
+    }
+   ],
+   "annotations": [
+    {
+     "type": "screen",
+     "player": "O4",
+     "n": 1,
+     "flat": true,
+     "from": 0.1,
+     "to": 1.9
+    },
+    {
+     "type": "screen",
+     "player": "O5",
+     "n": 1,
+     "flat": true,
+     "from": 0.1,
+     "to": 2.5
+    },
+    {
+     "type": "passDash",
+     "src": "O1",
+     "dst": "O2",
+     "t0": 3.85,
+     "t1": 4.4,
+     "hold": 0.5,
+     "color": "#FFFFFF",
+     "from": 3.35,
+     "to": 5.0
+    }
+   ]
+  }
+ ],
+ "family": "Iverson cut",
+ "level": "Foundation",
+ "summary": "Wing cuts across the top off two elbow screens to catch at the far elbow.",
+ "concepts": [
+  "iverson-cut",
+  "elbow-screens",
+  "backdoor"
+ ],
+ "review_notes": [
+  "Imported losslessly from engine plays that pass template/scripts/test-play.mts; reads and names are playbook metadata written for this library: REVIEW_REQUIRED (coach)."
+ ]
+}

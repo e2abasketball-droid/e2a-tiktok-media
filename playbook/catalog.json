@@ -1,0 +1,356 @@
+{
+ "schema": "e2a.playbook.catalog/v1",
+ "status": "REVIEW_REQUIRED (coach)",
+ "playbooks": [
+  {
+   "id": "spain-pnr",
+   "name": "Spain pick-and-roll",
+   "level": "Advanced",
+   "status": "REVIEW_REQUIRED (coach)",
+   "source": "imported",
+   "file": "playbook/spain-pnr.playbook.json",
+   "branches": [
+    {
+     "id": "A",
+     "label": "the big is caught, the roller is free",
+     "play_id": "e2al50-spain",
+     "read": {
+      "by": "defense",
+      "cue": "The big's defender is caught on the back screen",
+      "answer": "Lob / pass to the roller"
+     }
+    },
+    {
+     "id": "B",
+     "label": "the helper tags the roll, the pop is open",
+     "play_id": "e2al50-spainpop",
+     "read": {
+      "by": "defense",
+      "cue": "The helper tags the roll",
+      "answer": "Pass to the popping back-screener"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hammer",
+   "name": "Hammer",
+   "level": "Intermediate",
+   "status": "REVIEW_REQUIRED (coach)",
+   "source": "imported",
+   "file": "playbook/hammer.playbook.json",
+   "branches": [
+    {
+     "id": "A",
+     "label": "the low man helps, skip to the corner",
+     "play_id": "hammer-a-skip",
+     "read": {
+      "by": "defense",
+      "cue": "The low man (X2) leaves the corner to help",
+      "answer": "Skip pass to the corner over the hammer screen"
+     }
+    },
+    {
+     "id": "B",
+     "label": "the low man stays home, finish at the rim",
+     "play_id": "hammer-b-rim",
+     "read": {
+      "by": "defense",
+      "cue": "The low man stays home",
+      "answer": "Finish at the rim"
+     }
+    }
+   ]
+  },
+  {
+   "id": "elevator",
+   "name": "Elevator",
+   "level": "Intermediate",
+   "status": "REVIEW_REQUIRED (coach)",
+   "source": "imported",
+   "file": "playbook/elevator.playbook.json",
+   "branches": [
+    {
+     "id": "A",
+     "label": "the defender chases",
+     "play_id": "elevator-a-chase",
+     "read": {
+      "by": "defense",
+      "cue": "The defender chases through the doors",
+      "answer": "Catch and shoot at the top"
+     }
+    },
+    {
+     "id": "B",
+     "label": "early switch, screener slips",
+     "play_id": "elevator-b-switch",
+     "read": {
+      "by": "defense",
+      "cue": "The defence switches",
+      "answer": "Exploit the switch (read B)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ram",
+   "name": "Ram screen",
+   "level": "Intermediate",
+   "status": "REVIEW_REQUIRED (coach)",
+   "source": "imported",
+   "file": "playbook/ram.playbook.json",
+   "branches": [
+    {
+     "id": "A",
+     "label": "drop. X5 sinks, X1 chases over, O1 pulls up",
+     "play_id": "ram-a-drop",
+     "read": {
+      "by": "defense",
+      "cue": "X5 drops",
+      "answer": "Mid-range pull-up in front of the big"
+     }
+    },
+    {
+     "id": "B",
+     "label": "blitz. X5 and X1 trap the ball, O5 short rolls and finishes",
+     "play_id": "ram-b-blitz",
+     "read": {
+      "by": "defense",
+      "cue": "X5 and X1 blitz the ball",
+      "answer": "Short roll, play 4 v 3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ghost",
+   "name": "Ghost screen",
+   "level": "Intermediate",
+   "status": "REVIEW_REQUIRED (coach)",
+   "source": "imported",
+   "file": "playbook/ghost.playbook.json",
+   "branches": [
+    {
+     "id": "A",
+     "label": "both defenders take the ball, the shooter pops for three",
+     "play_id": "ghost-a-three",
+     "read": {
+      "by": "defense",
+      "cue": "Both defenders take the ball",
+      "answer": "Pass to the ghosting shooter for three"
+     }
+    },
+    {
+     "id": "B",
+     "label": "X2 stays home, X1 jumps the screen, reject the other way",
+     "play_id": "ghost-b-reject",
+     "read": {
+      "by": "defense",
+      "cue": "X2 stays home, X1 jumps the screen",
+      "answer": "Reject the screen the other way"
+     }
+    }
+   ]
+  },
+  {
+   "id": "horns",
+   "name": "Horns (defensive reads)",
+   "level": "Intermediate",
+   "status": "REVIEW_REQUIRED (coach)",
+   "source": "imported",
+   "file": "playbook/horns.playbook.json",
+   "branches": [
+    {
+     "id": "A",
+     "label": "the low man STAYS home -> pocket pass to the roller",
+     "play_id": "hornsdr-roll",
+     "read": {
+      "by": "defense",
+      "cue": "The low man stays home",
+      "answer": "Pocket pass to the roller"
+     }
+    },
+    {
+     "id": "B",
+     "label": "the low man TAGS the roll -> skip to the corner",
+     "play_id": "hornsdr-corner",
+     "read": {
+      "by": "defense",
+      "cue": "The low man tags the roll",
+      "answer": "Skip to the corner"
+     }
+    }
+   ]
+  },
+  {
+   "id": "stagger",
+   "name": "Stagger screens",
+   "level": "Foundation",
+   "status": "REVIEW_REQUIRED (coach)",
+   "source": "imported",
+   "file": "playbook/stagger.playbook.json",
+   "branches": [
+    {
+     "id": "A",
+     "label": "chase through both screens, low defender stays low, high defender shows",
+     "play_id": "e2al22-stagger",
+     "read": {
+      "by": "defense",
+      "cue": "Chase through both screens, the high screener's defender shows",
+      "answer": "Read the show: shoot or move it"
+     }
+    }
+   ]
+  },
+  {
+   "id": "floppy",
+   "name": "Floppy",
+   "level": "Intermediate",
+   "status": "REVIEW_REQUIRED (coach)",
+   "source": "imported",
+   "file": "playbook/floppy.playbook.json",
+   "branches": [
+    {
+     "id": "A",
+     "label": "he trails, curl to the rim",
+     "play_id": "floppy-a-curl",
+     "read": {
+      "by": "defense",
+      "cue": "The defender trails",
+      "answer": "Curl to the rim"
+     }
+    },
+    {
+     "id": "B",
+     "label": "he goes under, fade to the corner",
+     "play_id": "floppy-b-fade",
+     "read": {
+      "by": "defense",
+      "cue": "The defender cheats under",
+      "answer": "Fade to the corner"
+     }
+    }
+   ]
+  },
+  {
+   "id": "iverson",
+   "name": "Iverson cut",
+   "level": "Foundation",
+   "status": "REVIEW_REQUIRED (coach)",
+   "source": "imported",
+   "file": "playbook/iverson.playbook.json",
+   "branches": [
+    {
+     "id": "A",
+     "label": "he trails, catch at the far elbow",
+     "play_id": "iverson-a-catch",
+     "read": {
+      "by": "defense",
+      "cue": "The defender trails",
+      "answer": "Catch at the far elbow"
+     }
+    },
+    {
+     "id": "B",
+     "label": "he denies, backdoor",
+     "play_id": "iverson-b-backdoor",
+     "read": {
+      "by": "defense",
+      "cue": "The defender denies the catch",
+      "answer": "Backdoor cut"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chicago",
+   "name": "Chicago",
+   "level": "Intermediate",
+   "status": "REVIEW_REQUIRED (coach)",
+   "source": "imported",
+   "file": "playbook/chicago.playbook.json",
+   "branches": [
+    {
+     "id": "A",
+     "label": "he trails, take it tight",
+     "play_id": "chicago-a-take",
+     "read": {
+      "by": "defense",
+      "cue": "The defender trails over the handoff",
+      "answer": "Take it: turn the corner"
+     }
+    },
+    {
+     "id": "B",
+     "label": "he jumps the hand-off, backdoor",
+     "play_id": "chicago-b-backdoor",
+     "read": {
+      "by": "defense",
+      "cue": "The defender jumps the handoff",
+      "answer": "Backdoor"
+     }
+    }
+   ]
+  },
+  {
+   "id": "miami",
+   "name": "Miami (handoff into a second ball screen)",
+   "level": "Advanced",
+   "status": "REVIEW_REQUIRED (coach)",
+   "source": "imported",
+   "file": "playbook/miami.playbook.json",
+   "branches": [
+    {
+     "id": "A",
+     "label": "E2AL-050 handoff into a second pick and roll",
+     "play_id": "pb-miami-a-e2al50-dhopnr",
+     "read": {
+      "by": "defense",
+      "cue": "The handoff is contained",
+      "answer": "Second ball screen, roll to the rim"
+     }
+    },
+    {
+     "id": "B",
+     "label": "the defender overplays, backdoor",
+     "play_id": "e2al50-dhobd",
+     "read": {
+      "by": "defense",
+      "cue": "The defender overplays the handoff",
+      "answer": "Backdoor cut"
+     }
+    }
+   ]
+  },
+  {
+   "id": "zoom",
+   "name": "Zoom action",
+   "level": "Intermediate",
+   "status": "REVIEW_REQUIRED (coach)",
+   "source": "authored",
+   "file": "playbook/zoom.playbook.json",
+   "branches": [
+    {
+     "id": "A",
+     "label": "X2 goes under the handoff: pull-up three",
+     "play_id": "pb-zoom-a-under",
+     "read": {
+      "by": "defense",
+      "cue": "X2 goes under the handoff (and X5 sags)",
+      "answer": "Pull-up three behind the handoff"
+     }
+    },
+    {
+     "id": "B",
+     "label": "X2 chases over, X5 drops: turn the corner, pull-up",
+     "play_id": "pb-zoom-b-chase",
+     "read": {
+      "by": "defense",
+      "cue": "X2 chases over the top and X5 drops deep",
+      "answer": "Turn the corner, pull up in front of the big"
+     }
+    }
+   ]
+  }
+ ]
+}

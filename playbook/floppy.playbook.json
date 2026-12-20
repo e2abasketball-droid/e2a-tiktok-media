@@ -1,0 +1,996 @@
+{
+ "schema": "e2a.playbook/v1",
+ "id": "floppy",
+ "name": "Floppy",
+ "status": "REVIEW_REQUIRED (coach)",
+ "source": {
+  "kind": "imported",
+  "plays": [
+   {
+    "file": "template/tactical/plays/floppy-a-curl.json"
+   },
+   {
+    "file": "template/tactical/plays/floppy-b-fade.json"
+   }
+  ]
+ },
+ "court": {
+  "type": "half",
+  "units": "m",
+  "frame": "engine",
+  "coach_x_sign": 1
+ },
+ "format": "5v5",
+ "defense": "man",
+ "players": [
+  {
+   "id": "O1",
+   "team": "O"
+  },
+  {
+   "id": "O2",
+   "team": "O"
+  },
+  {
+   "id": "O3",
+   "team": "O"
+  },
+  {
+   "id": "O4",
+   "team": "O"
+  },
+  {
+   "id": "O5",
+   "team": "O"
+  },
+  {
+   "id": "X1",
+   "team": "X"
+  },
+  {
+   "id": "X2",
+   "team": "X"
+  },
+  {
+   "id": "X3",
+   "team": "X"
+  },
+  {
+   "id": "X4",
+   "team": "X"
+  },
+  {
+   "id": "X5",
+   "team": "X"
+  }
+ ],
+ "default_branch": "A",
+ "branches": [
+  {
+   "id": "A",
+   "play_id": "floppy-a-curl",
+   "title": "Floppy A: he trails, curl to the rim",
+   "label": "he trails, curl to the rim",
+   "duration": 5.6,
+   "roles": {
+    "O1": "Passer, top (a step to the right)",
+    "O2": "Shooter: starts under the rim",
+    "O3": "Weak-side wing",
+    "O4": "Screener, left block",
+    "O5": "Screener, right block (the side used)",
+    "X1": "On the passer",
+    "X2": "On the shooter: trails (A) / shortcuts under (B)",
+    "X3": "Weak-side wing",
+    "X4": "On the left screener",
+    "X5": "On the right screener"
+   },
+   "guards": {
+    "X1": "O1",
+    "X2": "O2",
+    "X3": "O3",
+    "X4": "O4",
+    "X5": "O5"
+   },
+   "start": {
+    "O1": [
+     -1.5,
+     8.7
+    ],
+    "O2": [
+     0,
+     1
+    ],
+    "O3": [
+     5.9,
+     6.4
+    ],
+    "O4": [
+     2.75,
+     2.05
+    ],
+    "O5": [
+     -2.75,
+     2.05
+    ],
+    "X1": [
+     -0.45,
+     8.05
+    ],
+    "X2": [
+     0.45,
+     1.55
+    ],
+    "X3": [
+     5.1,
+     5.85
+    ],
+    "X4": [
+     2.15,
+     2.85
+    ],
+    "X5": [
+     -2.15,
+     2.85
+    ]
+   },
+   "movements": {
+    "O1": [
+     {
+      "kind": "hold",
+      "t1": 5.6
+     }
+    ],
+    "O2": [
+     {
+      "kind": "hold",
+      "t1": 0.55
+     },
+     {
+      "kind": "cut",
+      "t0": 0.55,
+      "points": [
+       [
+        1.044,
+        -1.3,
+        0.85
+       ],
+       [
+        1.31,
+        -2.55,
+        1.1
+       ],
+       [
+        1.519,
+        -3.3,
+        1.7
+       ],
+       [
+        1.952,
+        -3.6,
+        2.7
+       ],
+       [
+        2.373,
+        -3.35,
+        3.6
+       ],
+       [
+        2.611,
+        -2.45,
+        3.85
+       ],
+       [
+        3.093,
+        -1.45,
+        3.25
+       ],
+       [
+        3.792,
+        -0.55,
+        2.55
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 5.6
+     }
+    ],
+    "O3": [
+     {
+      "kind": "hold",
+      "t1": 5.6
+     }
+    ],
+    "O4": [
+     {
+      "kind": "hold",
+      "t1": 5.6
+     }
+    ],
+    "O5": [
+     {
+      "kind": "hold",
+      "t1": 5.6
+     }
+    ],
+    "X1": [
+     {
+      "kind": "hold",
+      "t1": 5.6
+     }
+    ],
+    "X2": [
+     {
+      "kind": "hold",
+      "t1": 0.8
+     },
+     {
+      "kind": "defend",
+      "t0": 0.8,
+      "points": [
+       [
+        1.372,
+        -1,
+        1.2
+       ],
+       [
+        1.645,
+        -2.3,
+        1.2
+       ],
+       [
+        1.89,
+        -3.4,
+        1.55
+       ],
+       [
+        2.454,
+        -3.8,
+        2.95
+       ],
+       [
+        2.95,
+        -3.15,
+        3.85
+       ],
+       [
+        3.383,
+        -2.25,
+        3.75
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 5.6
+     }
+    ],
+    "X3": [
+     {
+      "kind": "hold",
+      "t1": 5.6
+     }
+    ],
+    "X4": [
+     {
+      "kind": "hold",
+      "t1": 5.6
+     }
+    ],
+    "X5": [
+     {
+      "kind": "hold",
+      "t1": 0.6
+     },
+     {
+      "kind": "defend",
+      "t0": 0.6,
+      "points": [
+       [
+        2.326,
+        -4.4,
+        4.45
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 5.6
+     }
+    ]
+   },
+   "ball": [
+    {
+     "type": "hold",
+     "player": "O1",
+     "from": 0,
+     "to": 2.41
+    },
+    {
+     "type": "pass",
+     "from": "O1",
+     "to": "O2",
+     "t0": 2.41,
+     "t1": 2.83,
+     "style": "chest"
+    },
+    {
+     "type": "dribble",
+     "player": "O2",
+     "from": 2.83,
+     "to": 3.52
+    },
+    {
+     "type": "layup",
+     "player": "O2",
+     "t0": 3.52,
+     "t1": 3.92,
+     "make": true
+    }
+   ],
+   "screens": [
+    {
+     "screener": "O5",
+     "target": "X2",
+     "user": "O2",
+     "from": 0.3,
+     "to": 2.6,
+     "angle_deg": -8.9,
+     "kind": "down"
+    },
+    {
+     "screener": "O4",
+     "target": "X2",
+     "user": null,
+     "from": 0.3,
+     "to": 2,
+     "angle_deg": -167.7,
+     "kind": "down"
+    }
+   ],
+   "cues": {
+    "X1": [
+     {
+      "type": "stance",
+      "from": 0,
+      "to": 6,
+      "face": "O1"
+     }
+    ],
+    "X3": [
+     {
+      "type": "stance",
+      "from": 0,
+      "to": 6,
+      "face": "O1"
+     }
+    ],
+    "X4": [
+     {
+      "type": "stance",
+      "from": 0,
+      "to": 6,
+      "face": "O2"
+     }
+    ],
+    "X5": [
+     {
+      "type": "stance",
+      "from": 0.6,
+      "to": 5.6,
+      "face": "O2"
+     }
+    ],
+    "O2": [
+     {
+      "type": "celebrate",
+      "from": 4.22,
+      "to": 5.5
+     }
+    ]
+   },
+   "phases": [
+    {
+     "id": "p1",
+     "name": "Set and first action",
+     "from": 0.0,
+     "to": 2.41
+    },
+    {
+     "id": "p2",
+     "name": "Pass O1 to O2",
+     "from": 2.41,
+     "to": 3.52
+    },
+    {
+     "id": "p3",
+     "name": "Layup O2",
+     "from": 3.52,
+     "to": 5.6
+    }
+   ],
+   "marks": {
+    "start": 0,
+    "screen": 0.3,
+    "run": 0.55,
+    "trail": 1.87,
+    "rub": 1.87,
+    "curl": 2.02,
+    "pass": 2.41,
+    "catch": 2.83,
+    "finish": 3.52,
+    "make": 3.92,
+    "end": 5.6
+   },
+   "claims": [
+    {
+     "type": "near",
+     "a": "O2",
+     "b": "O5",
+     "at": "rub",
+     "max": 1.3,
+     "says": "Curl tight off the screen."
+    },
+    {
+     "type": "near",
+     "a": "X2",
+     "b": "O2",
+     "at": "trail",
+     "max": 1.9,
+     "says": "He's on your back hip."
+    },
+    {
+     "type": "far",
+     "a": "X5",
+     "b": "O2",
+     "at": "catch",
+     "min": 1.3,
+     "says": "Catch on the move."
+    },
+    {
+     "type": "near_rim",
+     "player": "O2",
+     "at": "finish",
+     "max": 1.6,
+     "says": "Finish at the rim."
+    },
+    {
+     "type": "order",
+     "marks": [
+      "screen",
+      "run",
+      "rub",
+      "pass",
+      "catch",
+      "finish"
+     ],
+     "says": "screen, rub, curl, pass, layup"
+    }
+   ],
+   "notes": [
+    "O2 starts under the rim; O5 screens on the right block, O4 on the left.",
+    "X2 chases on O2's back hip; O2 rubs O5's shoulder and curls tight.",
+    "X5 shows high and outside: the rim is open. Lead chest pass, layup."
+   ],
+   "engine": {
+    "concept": "floppy",
+    "source": "original E2A play (standard FIBA/European floppy action, generic coaching knowledge)",
+    "squareUp": true,
+    "screens": []
+   },
+   "read": {
+    "by": "defense",
+    "cue": "The defender trails",
+    "answer": "Curl to the rim"
+   },
+   "coverages": [
+    {
+     "type": "trail",
+     "defender": "X2",
+     "note": "The defender trails (REVIEW_REQUIRED (coach))"
+    }
+   ],
+   "camera": [
+    {
+     "t": 0,
+     "preset": "overview"
+    }
+   ],
+   "annotations": [
+    {
+     "type": "screen",
+     "player": "O5",
+     "n": 1,
+     "flat": true,
+     "from": 0.1,
+     "to": 2.9
+    },
+    {
+     "type": "screen",
+     "player": "O4",
+     "n": 1,
+     "flat": true,
+     "from": 0.1,
+     "to": 2.3
+    },
+    {
+     "type": "passDash",
+     "src": "O1",
+     "dst": "O2",
+     "t0": 2.41,
+     "t1": 2.83,
+     "hold": 0.5,
+     "color": "#FFFFFF",
+     "from": 1.91,
+     "to": 3.43
+    }
+   ]
+  },
+  {
+   "id": "B",
+   "play_id": "floppy-b-fade",
+   "title": "Floppy B: he goes under, fade to the corner",
+   "label": "he goes under, fade to the corner",
+   "duration": 6,
+   "roles": {
+    "O1": "Passer, top (a step to the right)",
+    "O2": "Shooter: starts under the rim",
+    "O3": "Weak-side wing",
+    "O4": "Screener, left block",
+    "O5": "Screener, right block (the side used)",
+    "X1": "On the passer",
+    "X2": "On the shooter: trails (A) / shortcuts under (B)",
+    "X3": "Weak-side wing",
+    "X4": "On the left screener",
+    "X5": "On the right screener"
+   },
+   "guards": {
+    "X1": "O1",
+    "X2": "O2",
+    "X3": "O3",
+    "X4": "O4",
+    "X5": "O5"
+   },
+   "start": {
+    "O1": [
+     -1.5,
+     8.7
+    ],
+    "O2": [
+     0,
+     1
+    ],
+    "O3": [
+     5.9,
+     6.4
+    ],
+    "O4": [
+     2.75,
+     2.05
+    ],
+    "O5": [
+     -2.75,
+     2.05
+    ],
+    "X1": [
+     -0.45,
+     8.05
+    ],
+    "X2": [
+     0.45,
+     1.55
+    ],
+    "X3": [
+     5.1,
+     5.85
+    ],
+    "X4": [
+     2.15,
+     2.85
+    ],
+    "X5": [
+     -2.15,
+     2.85
+    ]
+   },
+   "movements": {
+    "O1": [
+     {
+      "kind": "hold",
+      "t1": 6
+     }
+    ],
+    "O2": [
+     {
+      "kind": "hold",
+      "t1": 0.55
+     },
+     {
+      "kind": "cut",
+      "t0": 0.55,
+      "points": [
+       [
+        1.057,
+        -1.3,
+        0.85
+       ],
+       [
+        1.358,
+        -2.55,
+        1.1
+       ],
+       [
+        1.79,
+        -3.45,
+        1.55
+       ],
+       [
+        2.356,
+        -5,
+        1.45
+       ],
+       [
+        3.017,
+        -6.95,
+        1.25
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 6
+     }
+    ],
+    "O3": [
+     {
+      "kind": "hold",
+      "t1": 6
+     }
+    ],
+    "O4": [
+     {
+      "kind": "hold",
+      "t1": 6
+     }
+    ],
+    "O5": [
+     {
+      "kind": "hold",
+      "t1": 6
+     }
+    ],
+    "X1": [
+     {
+      "kind": "hold",
+      "t1": 6
+     }
+    ],
+    "X2": [
+     {
+      "kind": "hold",
+      "t1": 0.75
+     },
+     {
+      "kind": "defend",
+      "t0": 0.75,
+      "points": [
+       [
+        1.296,
+        -0.55,
+        2.65
+       ],
+       [
+        1.587,
+        -1.3,
+        3.65
+       ],
+       [
+        2.013,
+        -2.2,
+        4.05
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 2.163
+     },
+     {
+      "kind": "defend",
+      "t0": 2.163,
+      "points": [
+       [
+        2.922,
+        -3.1,
+        3.05
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 6
+     }
+    ],
+    "X3": [
+     {
+      "kind": "hold",
+      "t1": 6
+     }
+    ],
+    "X4": [
+     {
+      "kind": "hold",
+      "t1": 6
+     }
+    ],
+    "X5": [
+     {
+      "kind": "hold",
+      "t1": 0.8
+     },
+     {
+      "kind": "defend",
+      "t0": 0.8,
+      "points": [
+       [
+        1.4,
+        -1.65,
+        2.45
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 6
+     }
+    ]
+   },
+   "ball": [
+    {
+     "type": "hold",
+     "player": "O1",
+     "from": 0,
+     "to": 2.25
+    },
+    {
+     "type": "pass",
+     "from": "O1",
+     "to": "O2",
+     "t0": 2.25,
+     "t1": 3.03,
+     "style": "overhead"
+    },
+    {
+     "type": "hold",
+     "player": "O2",
+     "from": 3.03,
+     "to": 3.38
+    },
+    {
+     "type": "shot",
+     "player": "O2",
+     "t0": 3.38,
+     "t1": 4.48,
+     "make": true,
+     "three": true
+    }
+   ],
+   "screens": [
+    {
+     "screener": "O5",
+     "target": "X2",
+     "user": "O2",
+     "from": 0.3,
+     "to": 2.6,
+     "angle_deg": -8.9,
+     "kind": "down"
+    },
+    {
+     "screener": "O4",
+     "target": "X2",
+     "user": null,
+     "from": 0.3,
+     "to": 2,
+     "angle_deg": -167.7,
+     "kind": "down"
+    }
+   ],
+   "cues": {
+    "X1": [
+     {
+      "type": "stance",
+      "from": 0,
+      "to": 6,
+      "face": "O1"
+     }
+    ],
+    "X3": [
+     {
+      "type": "stance",
+      "from": 0,
+      "to": 6,
+      "face": "O1"
+     }
+    ],
+    "X4": [
+     {
+      "type": "stance",
+      "from": 0,
+      "to": 6,
+      "face": "O2"
+     }
+    ],
+    "X5": [
+     {
+      "type": "stance",
+      "from": 0.8,
+      "to": 6,
+      "face": "O2"
+     }
+    ],
+    "X2": [
+     {
+      "type": "contest",
+      "from": 3.28,
+      "to": 3.98
+     }
+    ],
+    "O2": [
+     {
+      "type": "celebrate",
+      "from": 4.58,
+      "to": 6
+     }
+    ]
+   },
+   "phases": [
+    {
+     "id": "p1",
+     "name": "Set and first action",
+     "from": 0.0,
+     "to": 2.25
+    },
+    {
+     "id": "p2",
+     "name": "Pass O1 to O2",
+     "from": 2.25,
+     "to": 3.38
+    },
+    {
+     "id": "p3",
+     "name": "Shot O2",
+     "from": 3.38,
+     "to": 6
+    }
+   ],
+   "marks": {
+    "start": 0,
+    "screen": 0.3,
+    "run": 0.55,
+    "under": 1.4,
+    "fade": 1.67,
+    "pass": 2.25,
+    "catch": 3.03,
+    "release": 3.38,
+    "make": 4.48,
+    "end": 6
+   },
+   "claims": [
+    {
+     "type": "near",
+     "a": "O2",
+     "b": "O5",
+     "at": "fade",
+     "max": 1.4,
+     "says": "Off the screen."
+    },
+    {
+     "type": "far",
+     "a": "X2",
+     "b": "O2",
+     "at": "catch",
+     "min": 3,
+     "says": "He shortcuts through the paint and leaves the corner."
+    },
+    {
+     "type": "behind_arc",
+     "player": "O2",
+     "at": "catch",
+     "says": "Get your feet behind the line."
+    },
+    {
+     "type": "open",
+     "player": "O2",
+     "at": "release",
+     "min": 2.5,
+     "says": "Let it fly."
+    },
+    {
+     "type": "order",
+     "marks": [
+      "screen",
+      "run",
+      "under",
+      "fade",
+      "pass",
+      "catch",
+      "release",
+      "make"
+     ],
+     "says": "under, fade, pass, three"
+    }
+   ],
+   "notes": [
+    "Same start as floppy-a-curl.",
+    "X2 shortcuts under, through the paint; X5 sinks to take away the curl.",
+    "O2 fades to the right corner, feet behind the line; overhead pass from O1; three."
+   ],
+   "engine": {
+    "concept": "floppy",
+    "source": "original E2A play (standard FIBA/European floppy action, generic coaching knowledge)",
+    "squareUp": true,
+    "screens": []
+   },
+   "diverges_at_measured": 0.64,
+   "read": {
+    "by": "defense",
+    "cue": "The defender cheats under",
+    "answer": "Fade to the corner"
+   },
+   "coverages": [
+    {
+     "type": "under",
+     "defender": "X2",
+     "note": "The defender cheats under (REVIEW_REQUIRED (coach))"
+    }
+   ],
+   "camera": [
+    {
+     "t": 0,
+     "preset": "overview"
+    }
+   ],
+   "annotations": [
+    {
+     "type": "screen",
+     "player": "O5",
+     "n": 1,
+     "flat": true,
+     "from": 0.1,
+     "to": 2.9
+    },
+    {
+     "type": "screen",
+     "player": "O4",
+     "n": 1,
+     "flat": true,
+     "from": 0.1,
+     "to": 2.3
+    },
+    {
+     "type": "passDash",
+     "src": "O1",
+     "dst": "O2",
+     "t0": 2.25,
+     "t1": 3.03,
+     "hold": 0.5,
+     "color": "#FFFFFF",
+     "from": 1.75,
+     "to": 3.63
+    }
+   ]
+  }
+ ],
+ "family": "Floppy",
+ "level": "Intermediate",
+ "summary": "Shooter under the basket chooses between two screens on either block; read his defender.",
+ "concepts": [
+  "off-ball-screen",
+  "curl",
+  "fade"
+ ],
+ "review_notes": [
+  "Imported losslessly from engine plays that pass template/scripts/test-play.mts; reads and names are playbook metadata written for this library: REVIEW_REQUIRED (coach)."
+ ]
+}

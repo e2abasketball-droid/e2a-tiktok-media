@@ -1,0 +1,777 @@
+{
+ "schema": "e2a.playbook/v1",
+ "id": "zoom",
+ "name": "Zoom action",
+ "family": "Zoom",
+ "level": "Intermediate",
+ "summary": "A pin-down straight into a dribble handoff from the big at the top; the shooter reads his defender (under or over) and the big's coverage.",
+ "concepts": [
+  "pin-down",
+  "handoff",
+  "zoom"
+ ],
+ "status": "REVIEW_REQUIRED (coach)",
+ "review_notes": [
+  "AUTHORED for the playbook (no engine play or master narration showed a Zoom action): the basketball is generic coaching knowledge, not live-verified against a source. Validator PASS is not coach approval. REVIEW_REQUIRED (coach)."
+ ],
+ "source": {
+  "kind": "authored",
+  "note": "tools/playbook/build_library.py zoom()"
+ },
+ "court": {
+  "type": "half",
+  "units": "m",
+  "frame": "engine",
+  "coach_x_sign": 1
+ },
+ "format": "5v5",
+ "defense": "man",
+ "players": [
+  {
+   "id": "O1",
+   "team": "O",
+   "role": "Weak-side slot"
+  },
+  {
+   "id": "O2",
+   "team": "O",
+   "role": "Shooter: comes off the pin-down into the handoff"
+  },
+  {
+   "id": "O3",
+   "team": "O",
+   "role": "Weak-side corner"
+  },
+  {
+   "id": "O4",
+   "team": "O",
+   "role": "Pin-down screener"
+  },
+  {
+   "id": "O5",
+   "team": "O",
+   "role": "Big with the ball at the top: hands off"
+  },
+  {
+   "id": "X1",
+   "team": "X",
+   "role": "On O1"
+  },
+  {
+   "id": "X2",
+   "team": "X",
+   "role": "On the shooter (the read)"
+  },
+  {
+   "id": "X3",
+   "team": "X",
+   "role": "Weak-side corner"
+  },
+  {
+   "id": "X4",
+   "team": "X",
+   "role": "On the pin-down screener"
+  },
+  {
+   "id": "X5",
+   "team": "X",
+   "role": "On the big (drop)"
+  }
+ ],
+ "default_branch": "A",
+ "branches": [
+  {
+   "id": "A",
+   "play_id": "pb-zoom-a-under",
+   "label": "X2 goes under the handoff: pull-up three",
+   "title": "Zoom action, read A: the defender goes under the handoff, pull-up three",
+   "read": {
+    "by": "defense",
+    "cue": "X2 goes under the handoff (and X5 sags)",
+    "answer": "Pull-up three behind the handoff"
+   },
+   "duration": 6.2,
+   "guards": {
+    "X1": "O1",
+    "X2": "O2",
+    "X3": "O3",
+    "X4": "O4",
+    "X5": "O5"
+   },
+   "start": {
+    "O1": [
+     -3.6,
+     7.6
+    ],
+    "X1": [
+     -3.0,
+     6.9
+    ],
+    "O3": [
+     -6.6,
+     1.3
+    ],
+    "X3": [
+     -5.6,
+     2.1
+    ],
+    "O4": [
+     2.4,
+     5.9
+    ],
+    "X4": [
+     1.9,
+     5.1
+    ],
+    "O2": [
+     5.2,
+     1.3
+    ],
+    "X2": [
+     4.5,
+     1.9
+    ],
+    "O5": [
+     1.2,
+     8.2
+    ],
+    "X5": [
+     0.8,
+     7.4
+    ]
+   },
+   "movements": {
+    "O4": [
+     {
+      "kind": "screen_set",
+      "t0": 0.2,
+      "to": [
+       3.7,
+       3.3
+      ],
+      "speed": 4.0
+     }
+    ],
+    "X4": [
+     {
+      "kind": "defend",
+      "t0": 0.35,
+      "to": [
+       2.9,
+       3.0
+      ],
+      "speed": 3.5
+     }
+    ],
+    "O2": [
+     {
+      "kind": "cut",
+      "t0": 1.2,
+      "via": [
+       [
+        4.9,
+        3.4
+       ],
+       [
+        4.7,
+        5.9
+       ]
+      ],
+      "to": [
+       3.6,
+       7.9
+      ],
+      "speed": 5.0
+     }
+    ],
+    "X2": [
+     {
+      "kind": "chase",
+      "t0": 1.35,
+      "to": [
+       4.3,
+       2.75
+      ],
+      "speed": 4.0
+     },
+     {
+      "kind": "recover",
+      "t0": 2.35,
+      "via": [
+       [
+        4.5,
+        4.0
+       ]
+      ],
+      "to": [
+       3.2,
+       5.8
+      ],
+      "speed": 4.0
+     }
+    ],
+    "O5": [
+     {
+      "kind": "dribble",
+      "t0": 2.4,
+      "to": [
+       2.9,
+       8.4
+      ],
+      "dur": 0.9
+     }
+    ],
+    "X5": [
+     {
+      "kind": "drop",
+      "t0": 2.4,
+      "to": [
+       1.7,
+       6.4
+      ],
+      "speed": 3.0
+     }
+    ]
+   },
+   "ball": [
+    {
+     "type": "hold",
+     "player": "O5",
+     "from": 0,
+     "to": 2.2
+    },
+    {
+     "type": "dribble",
+     "player": "O5",
+     "from": 2.2,
+     "to": 3.3
+    },
+    {
+     "type": "handoff",
+     "from": "O5",
+     "to": "O2",
+     "t0": 3.3,
+     "t1": 3.55
+    },
+    {
+     "type": "hold",
+     "player": "O2",
+     "from": 3.55,
+     "to": 3.95
+    },
+    {
+     "type": "shot",
+     "player": "O2",
+     "t0": 3.95,
+     "t1": 5.05,
+     "make": true
+    }
+   ],
+   "screens": [
+    {
+     "screener": "O4",
+     "target": "X2",
+     "user": "O2",
+     "from": 1.45,
+     "to": 2.4,
+     "angle_deg": null,
+     "kind": "pin_down"
+    }
+   ],
+   "cues": {
+    "X1": [
+     {
+      "type": "stance",
+      "from": 0,
+      "to": 6.2,
+      "face": "O1"
+     }
+    ],
+    "X3": [
+     {
+      "type": "stance",
+      "from": 0,
+      "to": 6.2,
+      "face": "O3"
+     }
+    ],
+    "X4": [
+     {
+      "type": "stance",
+      "from": 0,
+      "to": 6.2,
+      "face": "O4"
+     }
+    ],
+    "X5": [
+     {
+      "type": "stance",
+      "from": 0,
+      "to": 3.3,
+      "face": "O5"
+     },
+     {
+      "type": "stance",
+      "from": 3.3,
+      "to": 6.2,
+      "face": "O2"
+     }
+    ],
+    "X2": [
+     {
+      "type": "stance",
+      "from": 0,
+      "to": 3.6,
+      "face": "O2"
+     }
+    ],
+    "O2": [
+     {
+      "type": "celebrate",
+      "from": 5.35,
+      "to": 6.0
+     }
+    ]
+   },
+   "coverages": [
+    {
+     "type": "under",
+     "defender": "X2",
+     "vs": "O2",
+     "from": 2.35,
+     "to": 3.7,
+     "note": "goes under the handoff"
+    },
+    {
+     "type": "drop",
+     "defender": "X5",
+     "vs": "O5",
+     "from": 2.4,
+     "to": 4.0
+    }
+   ],
+   "phases": [
+    {
+     "id": "p1",
+     "name": "Pin-down",
+     "from": 0.0,
+     "to": 2.4
+    },
+    {
+     "id": "p2",
+     "name": "Into the handoff",
+     "from": 2.4,
+     "to": 3.55
+    },
+    {
+     "id": "p3",
+     "name": "Read and finish",
+     "from": 3.55,
+     "to": 6.2
+    }
+   ],
+   "marks": {
+    "start": 0,
+    "pin": 1.7,
+    "cut": 1.2,
+    "handoff": 3.3,
+    "catch": 3.55,
+    "release": 3.95,
+    "make": 5.05,
+    "end": 6.2
+   },
+   "claims": [
+    {
+     "type": "near",
+     "a": "O4",
+     "b": "X2",
+     "at": "pin",
+     "max": 1.2,
+     "says": "Four pins the shooter's defender."
+    },
+    {
+     "type": "near",
+     "a": "O2",
+     "b": "O5",
+     "at": "handoff",
+     "max": 1.0,
+     "says": "Straight into the handoff."
+    },
+    {
+     "type": "open",
+     "player": "O2",
+     "at": "release",
+     "min": 1.8,
+     "says": "He goes under: pull-up three."
+    },
+    {
+     "type": "behind_arc",
+     "player": "O2",
+     "at": "release",
+     "says": "Pull-up three."
+    },
+    {
+     "type": "order",
+     "marks": [
+      "cut",
+      "pin",
+      "handoff",
+      "catch",
+      "release",
+      "make"
+     ],
+     "says": "pin-down, handoff, pull-up"
+    }
+   ],
+   "camera": [
+    {
+     "t": 0,
+     "preset": "overview"
+    },
+    {
+     "t": 3.0,
+     "preset": "tight",
+     "target": "O2"
+    }
+   ],
+   "annotations": [
+    {
+     "type": "screen",
+     "player": "O4",
+     "n": 1,
+     "flat": true,
+     "from": 1.3,
+     "to": 2.6
+    },
+    {
+     "type": "arrow",
+     "player": "O2",
+     "t0": 1.2,
+     "t1": 3.3,
+     "color": "#C9A24D",
+     "dashed": false,
+     "consume": true,
+     "from": 1.0,
+     "to": 3.5
+    },
+    {
+     "type": "highlight",
+     "player": "X2",
+     "color": "#E5483A",
+     "size": 0.9,
+     "pulse": false,
+     "from": 2.4,
+     "to": 4.2
+    },
+    {
+     "type": "preset",
+     "name": "closeout",
+     "roles": {
+      "defender": "X2",
+      "shooter": "O2"
+     }
+    }
+   ],
+   "notes": [
+    "Authored in e2a.playbook/v1 (tools/playbook/build_library.py): Zoom = pin-down straight into a dribble handoff.",
+    "Generic coaching knowledge, not tied to a master narration: REVIEW_REQUIRED (coach)."
+   ],
+   "engine": {
+    "concept": "zoom",
+    "source": "E2A Playbook authored play (generic Zoom action: pin-down into a handoff)",
+    "squareUp": true
+   }
+  },
+  {
+   "id": "B",
+   "play_id": "pb-zoom-b-chase",
+   "label": "X2 chases over, X5 drops: turn the corner, pull-up",
+   "title": "Zoom action, read B: the defender chases over the handoff, the big drops, mid-range pull-up",
+   "read": {
+    "by": "defense",
+    "cue": "X2 chases over the top and X5 drops deep",
+    "answer": "Turn the corner, pull up in front of the big"
+   },
+   "inherits": "A",
+   "diverge_at": 2.3,
+   "diverge_player": {
+    "O2": 3.6
+   },
+   "duration": 7.0,
+   "movements": {
+    "X2": [
+     {
+      "kind": "chase",
+      "t0": 2.35,
+      "via": [
+       [
+        4.6,
+        4.6
+       ],
+       [
+        4.5,
+        6.6
+       ]
+      ],
+      "to": [
+       4.4,
+       7.4
+      ],
+      "speed": 5.0
+     },
+     {
+      "kind": "chase",
+      "t0": 3.8,
+      "via": [
+       [
+        3.3,
+        7.5
+       ]
+      ],
+      "to": [
+       2.6,
+       7.4
+      ],
+      "speed": 4.0
+     }
+    ],
+    "X5": [
+     {
+      "kind": "drop",
+      "t0": 2.4,
+      "to": [
+       0.1,
+       3.8
+      ],
+      "speed": 3.0
+     }
+    ],
+    "O5": [
+     {
+      "kind": "dribble",
+      "t0": 2.4,
+      "to": [
+       2.9,
+       8.4
+      ],
+      "dur": 0.9
+     }
+    ],
+    "O2": [
+     {
+      "kind": "dribble",
+      "t0": 3.6,
+      "via": [
+       [
+        2.6,
+        7.0
+       ]
+      ],
+      "to": [
+       1.0,
+       5.9
+      ],
+      "speed": 5.0
+     }
+    ]
+   },
+   "ball": [
+    {
+     "type": "dribble",
+     "player": "O5",
+     "from": 2.2,
+     "to": 3.3
+    },
+    {
+     "type": "handoff",
+     "from": "O5",
+     "to": "O2",
+     "t0": 3.3,
+     "t1": 3.55
+    },
+    {
+     "type": "dribble",
+     "player": "O2",
+     "from": 3.55,
+     "to": 4.8
+    },
+    {
+     "type": "hold",
+     "player": "O2",
+     "from": 4.8,
+     "to": 5.15
+    },
+    {
+     "type": "shot",
+     "player": "O2",
+     "t0": 5.15,
+     "t1": 6.1,
+     "make": true,
+     "three": false
+    }
+   ],
+   "cues": {
+    "X5": [
+     {
+      "type": "stance",
+      "from": 2.3,
+      "to": 3.3,
+      "face": "O5"
+     },
+     {
+      "type": "stance",
+      "from": 3.3,
+      "to": 7.0,
+      "face": "O2"
+     }
+    ],
+    "X2": [
+     {
+      "type": "stance",
+      "from": 2.3,
+      "to": 3.6,
+      "face": "O2"
+     }
+    ],
+    "X1": [
+     {
+      "type": "stance",
+      "from": 2.3,
+      "to": 7.0,
+      "face": "O1"
+     }
+    ],
+    "X3": [
+     {
+      "type": "stance",
+      "from": 2.3,
+      "to": 7.0,
+      "face": "O3"
+     }
+    ],
+    "X4": [
+     {
+      "type": "stance",
+      "from": 2.3,
+      "to": 7.0,
+      "face": "O4"
+     }
+    ],
+    "O2": [
+     {
+      "type": "celebrate",
+      "from": 6.3,
+      "to": 6.9
+     }
+    ]
+   },
+   "coverages": [
+    {
+     "type": "chase",
+     "defender": "X2",
+     "vs": "O2",
+     "from": 2.35,
+     "to": 4.7,
+     "note": "chases over the handoff"
+    },
+    {
+     "type": "drop",
+     "defender": "X5",
+     "vs": "O5",
+     "from": 2.4,
+     "to": 6.1,
+     "note": "deep drop"
+    }
+   ],
+   "phases": [
+    {
+     "id": "p2",
+     "name": "Into the handoff",
+     "from": 2.4,
+     "to": 3.55
+    },
+    {
+     "id": "p3b",
+     "name": "Turn the corner and pull up",
+     "from": 3.55,
+     "to": 7.0
+    }
+   ],
+   "marks": {
+    "handoff": 3.3,
+    "catch": 3.55,
+    "turn": 3.6,
+    "gather": 4.8,
+    "release": 5.15,
+    "make": 6.1,
+    "end": 7.0
+   },
+   "claims": [
+    {
+     "type": "near",
+     "a": "O2",
+     "b": "O5",
+     "at": "handoff",
+     "max": 1.0,
+     "says": "Straight into the handoff."
+    },
+    {
+     "type": "far",
+     "a": "X5",
+     "b": "O2",
+     "at": "release",
+     "min": 2.0,
+     "says": "The big drops."
+    },
+    {
+     "type": "open",
+     "player": "O2",
+     "at": "release",
+     "min": 1.8,
+     "says": "He chases over: turn the corner and pull up."
+    },
+    {
+     "type": "order",
+     "marks": [
+      "handoff",
+      "catch",
+      "turn",
+      "gather",
+      "release",
+      "make"
+     ],
+     "says": "handoff, turn the corner, pull-up"
+    }
+   ],
+   "camera": [
+    {
+     "t": 0,
+     "preset": "overview"
+    },
+    {
+     "t": 3.0,
+     "preset": "tight",
+     "target": "O2"
+    }
+   ],
+   "annotations": [
+    {
+     "type": "screen",
+     "player": "O4",
+     "n": 1,
+     "flat": true,
+     "from": 1.3,
+     "to": 2.6
+    },
+    {
+     "type": "preset",
+     "name": "drop",
+     "roles": {
+      "handler": "O2",
+      "big": "X5"
+     }
+    }
+   ]
+  }
+ ]
+}
