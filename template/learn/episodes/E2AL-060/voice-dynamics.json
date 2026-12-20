@@ -1,14 +1,14 @@
 {
  "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
- "reference_db": -18.5,
+ "reference_db": -18.51,
  "voice_in": {
   "I": -24.6,
   "LRA": 3.9,
   "TP": -4.8
  },
  "voice_out": {
-  "I": -16.2,
-  "LRA": 3.6,
+  "I": -16.3,
+  "LRA": 3.7,
   "TP": -1.9
  },
  "lines": [
@@ -18,7 +18,7 @@
    "target_off": 0.0,
    "level_in_db": -18.3,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.22
+   "level_out_rel_db": 0.23
   },
   {
    "text": "The entry is coming, unless the defense moves first.",
@@ -26,7 +26,7 @@
    "target_off": 0.0,
    "level_in_db": -18.4,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.17
+   "level_out_rel_db": 0.19
   },
   {
    "text": "Today: the scram switch, and mismatch defense.",
@@ -34,7 +34,7 @@
    "target_off": 0.0,
    "level_in_db": -18.75,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.44
+   "level_out_rel_db": -0.43
   },
   {
    "text": "Mismatches come from many places.",
@@ -42,7 +42,7 @@
    "target_off": 0.0,
    "level_in_db": -18.53,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.04
+   "level_out_rel_db": 0.05
   },
   {
    "text": "A pick and roll switch puts a small defender on the roller.",
@@ -50,7 +50,7 @@
    "target_off": 0.0,
    "level_in_db": -17.4,
    "gain_db": 0.0,
-   "level_out_rel_db": 1.09
+   "level_out_rel_db": 1.1
   },
   {
    "text": "An off-ball screen does the same away from the ball.",
@@ -58,7 +58,7 @@
    "target_off": 0.0,
    "level_in_db": -17.92,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.62
+   "level_out_rel_db": 0.64
   },
   {
    "text": "In transition, the matchups cross.",
@@ -66,7 +66,7 @@
    "target_off": 0.0,
    "level_in_db": -18.42,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.12
+   "level_out_rel_db": 0.14
   },
   {
    "text": "Rotations and broken plays leave the wrong defender on the wrong man.",
@@ -74,7 +74,7 @@
    "target_off": 0.0,
    "level_in_db": -17.17,
    "gain_db": 0.0,
-   "level_out_rel_db": 1.38
+   "level_out_rel_db": 1.4
   },
   {
    "text": "But a small defender on a big man far from the rim can be managed.",
@@ -82,7 +82,7 @@
    "target_off": 0.0,
    "level_in_db": -17.72,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.85
+   "level_out_rel_db": 0.87
   },
   {
    "text": "Sealed one step from the rim, he cannot.",
@@ -90,7 +90,7 @@
    "target_off": 0.0,
    "level_in_db": -18.51,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.05
+   "level_out_rel_db": -0.04
   },
   {
    "text": "So read the threat first.",
@@ -98,7 +98,7 @@
    "target_off": 0.0,
    "level_in_db": -19.08,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.5
+   "level_out_rel_db": -0.48
   },
   {
    "text": "Is he a real post scorer?",
@@ -106,7 +106,7 @@
    "target_off": 0.0,
    "level_in_db": -17.44,
    "gain_db": 0.0,
-   "level_out_rel_db": 1.19
+   "level_out_rel_db": 1.21
   },
   {
    "text": "Is he deep on the block, or out at the elbow?",
@@ -114,7 +114,7 @@
    "target_off": 0.0,
    "level_in_db": -17.69,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.93
+   "level_out_rel_db": 0.94
   },
   {
    "text": "Is there an entry angle? From the wing, yes. From the top, harder.",
@@ -122,7 +122,7 @@
    "target_off": 0.0,
    "level_in_db": -19.59,
    "gain_db": 0.0,
-   "level_out_rel_db": -1.07
+   "level_out_rel_db": -1.05
   },
   {
    "text": "Where is the help? How is the floor spaced?",
@@ -130,7 +130,7 @@
    "target_off": 0.0,
    "level_in_db": -19.09,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.68
+   "level_out_rel_db": -0.67
   },
   {
    "text": "And the shot clock: with four seconds left, there is no time to feed the post.",
@@ -138,7 +138,7 @@
    "target_off": 0.0,
    "level_in_db": -18.83,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.38
+   "level_out_rel_db": -0.37
   },
   {
    "text": "Not every mismatch needs an answer right away.",
@@ -146,7 +146,7 @@
    "target_off": 0.0,
    "level_in_db": -18.28,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.3
+   "level_out_rel_db": 0.32
   },
   {
    "text": "The scram switch is an off-ball exchange of assignments.",
@@ -154,7 +154,7 @@
    "target_off": 0.0,
    "level_in_db": -18.76,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.23
+   "level_out_rel_db": -0.22
   },
   {
    "text": "The small guard is stuck on the big man inside.",
@@ -162,7 +162,7 @@
    "target_off": 0.0,
    "level_in_db": -18.1,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.46
+   "level_out_rel_db": 0.47
   },
   {
    "text": "A bigger teammate leaves his man and takes the post.",
@@ -170,7 +170,7 @@
    "target_off": 0.0,
    "level_in_db": -18.88,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.38
+   "level_out_rel_db": -0.37
   },
   {
    "text": "The small defender sprints out to the open player.",
@@ -178,7 +178,7 @@
    "target_off": 0.0,
    "level_in_db": -18.44,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.08
+   "level_out_rel_db": 0.09
   },
   {
    "text": "The mismatch is gone before the offense can use it.",
@@ -186,7 +186,7 @@
    "target_off": 0.0,
    "level_in_db": -18.46,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.09
+   "level_out_rel_db": 0.11
   },
   {
    "text": "Timing is everything.",
@@ -194,7 +194,7 @@
    "target_off": 0.0,
    "level_in_db": -19.15,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.57
+   "level_out_rel_db": -0.56
   },
   {
    "text": "Scram before the entry pass, never during it.",
@@ -202,7 +202,7 @@
    "target_off": 0.0,
    "level_in_db": -18.62,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.01
+   "level_out_rel_db": 0.01
   },
   {
    "text": "Go while the ball moves away from the mismatch.",
@@ -210,7 +210,7 @@
    "target_off": 0.0,
    "level_in_db": -17.4,
    "gain_db": 0.0,
-   "level_out_rel_db": 1.27
+   "level_out_rel_db": 1.29
   },
   {
    "text": "Use an offensive relocation, when both defenders can talk.",
@@ -218,7 +218,7 @@
    "target_off": 0.0,
    "level_in_db": -19.04,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.54
+   "level_out_rel_db": -0.52
   },
   {
    "text": "Too late, and the exchange becomes the advantage.",
@@ -226,7 +226,7 @@
    "target_off": 0.0,
    "level_in_db": -18.52,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.11
+   "level_out_rel_db": -0.09
   },
   {
    "text": "The ball reaches the wing, the post is alone, easy entry.",
@@ -234,7 +234,7 @@
    "target_off": 0.0,
    "level_in_db": -18.26,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.32
+   "level_out_rel_db": 0.33
   },
   {
    "text": "Five defenders, five jobs.",
@@ -242,7 +242,7 @@
    "target_off": 0.0,
    "level_in_db": -18.81,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.55
+   "level_out_rel_db": -0.53
   },
   {
    "text": "The small defender waits for the call, then leaves.",
@@ -250,7 +250,7 @@
    "target_off": 0.0,
    "level_in_db": -18.53,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.01
+   "level_out_rel_db": 0.02
   },
   {
    "text": "The initiator calls it, and takes the post first.",
@@ -258,7 +258,7 @@
    "target_off": 0.0,
    "level_in_db": -18.92,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.3
+   "level_out_rel_db": -0.28
   },
   {
    "text": "Two attackers: the post and the initiator's man. Neither is left open.",
@@ -266,7 +266,7 @@
    "target_off": 0.0,
    "level_in_db": -19.22,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.7
+   "level_out_rel_db": -0.68
   },
   {
    "text": "The other three pressure the ball and guard the lanes.",
@@ -274,7 +274,7 @@
    "target_off": 0.0,
    "level_in_db": -17.95,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.46
+   "level_out_rel_db": 0.47
   },
   {
    "text": "The exchange always protects the immediate pass.",
@@ -282,7 +282,7 @@
    "target_off": 0.0,
    "level_in_db": -18.8,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.22
+   "level_out_rel_db": -0.21
   },
   {
    "text": "Until then, the small defender must survive.",
@@ -290,7 +290,7 @@
    "target_off": 0.0,
    "level_in_db": -18.64,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.25
+   "level_out_rel_db": -0.24
   },
   {
    "text": "Front legally, with weak side help behind.",
@@ -298,7 +298,7 @@
    "target_off": 0.0,
    "level_in_db": -18.66,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.23
+   "level_out_rel_db": -0.21
   },
   {
    "text": "The risk: the lob. Without help, a layup.",
@@ -306,7 +306,7 @@
    "target_off": 0.0,
    "level_in_db": -19.28,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.92
+   "level_out_rel_db": -0.9
   },
   {
    "text": "Three quarter: high side, step over as the ball moves.",
@@ -314,7 +314,7 @@
    "target_off": 0.0,
    "level_in_db": -18.86,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.43
+   "level_out_rel_db": -0.42
   },
   {
    "text": "Controlled denial: body in the lane. The risk: a seal.",
@@ -322,7 +322,7 @@
    "target_off": 0.0,
    "level_in_db": -19.15,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.62
+   "level_out_rel_db": -0.61
   },
   {
    "text": "Ball pressure kills the entry angle. The risk: a drive.",
@@ -330,7 +330,7 @@
    "target_off": 0.0,
    "level_in_db": -19.56,
    "gain_db": 0.0,
-   "level_out_rel_db": -1.04
+   "level_out_rel_db": -1.03
   },
   {
    "text": "Each one buys time. None is free.",
@@ -338,7 +338,7 @@
    "target_off": 0.0,
    "level_in_db": -19.26,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.77
+   "level_out_rel_db": -0.76
   },
   {
    "text": "Pre-switching happens before the screen.",
@@ -346,7 +346,7 @@
    "target_off": 0.0,
    "level_in_db": -19.15,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.59
+   "level_out_rel_db": -0.57
   },
   {
    "text": "The offense wants the small guard switched onto the big.",
@@ -354,7 +354,7 @@
    "target_off": 0.0,
    "level_in_db": -18.79,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.16
+   "level_out_rel_db": -0.15
   },
   {
    "text": "So before the screen, a forward exchanges with the guard.",
@@ -362,7 +362,7 @@
    "target_off": 0.0,
    "level_in_db": -18.99,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.38
+   "level_out_rel_db": -0.37
   },
   {
    "text": "Now the switch is big for big. No mismatch.",
@@ -370,7 +370,47 @@
    "target_off": 0.0,
    "level_in_db": -19.75,
    "gain_db": 0.0,
-   "level_out_rel_db": -1.35
+   "level_out_rel_db": -1.33
+  },
+  {
+   "text": "But look at the ball. The switch can still leave the reverse mismatch: a big defender on a quick guard.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.25,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.67
+  },
+  {
+   "text": "So the defense closes the lane before the drive.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.45,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.03
+  },
+  {
+   "text": "The on-ball defender gives a cushion and controls the drive, keeping the ball in front.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.26,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.27
+  },
+  {
+   "text": "Off the ball, every defender is ready to help, one step into the gap.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.27,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.81
+  },
+  {
+   "text": "And the rotation is anticipated: the kick-out is covered, with no open three.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.03,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.61
   },
   {
    "text": "Pre-switch: prevent it before the screen. Scram: remove it after the switch.",
@@ -378,7 +418,7 @@
    "target_off": 0.0,
    "level_in_db": -19.46,
    "gain_db": 0.0,
-   "level_out_rel_db": -1.05
+   "level_out_rel_db": -1.04
   },
   {
    "text": "Sometimes the best answer is to stay.",
@@ -386,7 +426,7 @@
    "target_off": 0.0,
    "level_in_db": -18.86,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.5
+   "level_out_rel_db": -0.49
   },
   {
    "text": "A big on a guard, far from the basket.",
@@ -394,7 +434,7 @@
    "target_off": 0.0,
    "level_in_db": -17.89,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.3
+   "level_out_rel_db": 0.32
   },
   {
    "text": "He gives a cushion, the help sits in the gap.",
@@ -402,7 +442,7 @@
    "target_off": 0.0,
    "level_in_db": -18.48,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.03
+   "level_out_rel_db": -0.02
   },
   {
    "text": "The drive meets a wall: a contested jump shot.",
@@ -410,7 +450,7 @@
    "target_off": 0.0,
    "level_in_db": -18.43,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.02
+   "level_out_rel_db": 0.04
   },
   {
    "text": "A manageable mismatch: do not create a new problem.",
@@ -418,7 +458,7 @@
    "target_off": 0.0,
    "level_in_db": -17.96,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.6
+   "level_out_rel_db": 0.61
   },
   {
    "text": "No scram available? The team helps.",
@@ -426,7 +466,7 @@
    "target_off": 0.0,
    "level_in_db": -17.49,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.93
+   "level_out_rel_db": 0.94
   },
   {
    "text": "Controlled post help: a step to the ball, then back.",
@@ -434,7 +474,7 @@
    "target_off": 0.0,
    "level_in_db": -18.87,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.4
+   "level_out_rel_db": -0.38
   },
   {
    "text": "The dig: the passer's defender digs, then recovers.",
@@ -442,7 +482,7 @@
    "target_off": 0.0,
    "level_in_db": -18.9,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.51
+   "level_out_rel_db": -0.5
   },
   {
    "text": "A selective double on the first dribble.",
@@ -450,7 +490,7 @@
    "target_off": 0.0,
    "level_in_db": -18.13,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.38
+   "level_out_rel_db": 0.39
   },
   {
    "text": "The weak side rotates to the nearest threat.",
@@ -458,7 +498,7 @@
    "target_off": 0.0,
    "level_in_db": -18.39,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.24
+   "level_out_rel_db": 0.25
   },
   {
    "text": "Everyone recovers to the shooters.",
@@ -466,7 +506,7 @@
    "target_off": 0.0,
    "level_in_db": -18.06,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.47
+   "level_out_rel_db": 0.49
   },
   {
    "text": "Commit too much, and the extra pass finds the open three.",
@@ -474,7 +514,7 @@
    "target_off": 0.0,
    "level_in_db": -18.41,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.01
+   "level_out_rel_db": 0.0
   },
   {
    "text": "Good offenses attack the exchange.",
@@ -482,7 +522,7 @@
    "target_off": 0.0,
    "level_in_db": -19.38,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.96
+   "level_out_rel_db": -0.95
   },
   {
    "text": "The quick entry, before the exchange is finished.",
@@ -490,7 +530,7 @@
    "target_off": 0.0,
    "level_in_db": -18.88,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.4
+   "level_out_rel_db": -0.38
   },
   {
    "text": "The seal: pin the new defender as he arrives.",
@@ -498,7 +538,7 @@
    "target_off": 0.0,
    "level_in_db": -17.79,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.74
+   "level_out_rel_db": 0.75
   },
   {
    "text": "The backdoor: he runs out too hard. Cut behind him.",
@@ -506,7 +546,7 @@
    "target_off": 0.0,
    "level_in_db": -18.2,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.12
+   "level_out_rel_db": 0.14
   },
   {
    "text": "Relocation and the extra pass: a late closeout, an open three.",
@@ -514,7 +554,7 @@
    "target_off": 0.0,
    "level_in_db": -18.33,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.06
+   "level_out_rel_db": 0.08
   },
   {
    "text": "The re-screen puts the small defender back on the big.",
@@ -522,7 +562,7 @@
    "target_off": 0.0,
    "level_in_db": -18.27,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.29
+   "level_out_rel_db": 0.31
   },
   {
    "text": "Answer with early talk and a ready low man. Sometimes the offense still wins.",
@@ -530,7 +570,7 @@
    "target_off": 0.0,
    "level_in_db": -18.36,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.17
+   "level_out_rel_db": 0.19
   },
   {
    "text": "No communication. Both defenders take the post.",
@@ -538,7 +578,7 @@
    "target_off": 0.0,
    "level_in_db": -18.69,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.33
+   "level_out_rel_db": -0.32
   },
   {
    "text": "Call it early, and loud.",
@@ -546,7 +586,7 @@
    "target_off": 0.0,
    "level_in_db": -17.34,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.93
+   "level_out_rel_db": 0.95
   },
   {
    "text": "Switching with an immediate threat.",
@@ -554,7 +594,7 @@
    "target_off": 0.0,
    "level_in_db": -18.01,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.6
+   "level_out_rel_db": 0.61
   },
   {
    "text": "Protect the post first, exchange when the ball moves away.",
@@ -562,7 +602,7 @@
    "target_off": 0.0,
    "level_in_db": -18.33,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.08
+   "level_out_rel_db": 0.09
   },
   {
    "text": "Leaving both open. He runs out too early.",
@@ -570,7 +610,7 @@
    "target_off": 0.0,
    "level_in_db": -18.28,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.29
+   "level_out_rel_db": 0.3
   },
   {
    "text": "Stay until the initiator arrives.",
@@ -578,7 +618,7 @@
    "target_off": 0.0,
    "level_in_db": -17.77,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.86
+   "level_out_rel_db": 0.87
   },
   {
    "text": "Overreacting: a double team far from the rim.",
@@ -586,7 +626,7 @@
    "target_off": 0.0,
    "level_in_db": -18.22,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.27
+   "level_out_rel_db": 0.28
   },
   {
    "text": "Contain, help in the gap.",
@@ -594,7 +634,7 @@
    "target_off": 0.0,
    "level_in_db": -17.85,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.59
+   "level_out_rel_db": 0.61
   },
   {
    "text": "Abandoning a shooter.",
@@ -602,7 +642,7 @@
    "target_off": 0.0,
    "level_in_db": -18.1,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.39
+   "level_out_rel_db": 0.41
   },
   {
    "text": "Help from the passer, not the corner.",
@@ -610,7 +650,7 @@
    "target_off": 0.0,
    "level_in_db": -18.57,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.11
+   "level_out_rel_db": -0.1
   },
   {
    "text": "Illegal contact: two hands in the back.",
@@ -618,7 +658,7 @@
    "target_off": 0.0,
    "level_in_db": -18.27,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.21
+   "level_out_rel_db": 0.22
   },
   {
    "text": "A legal position, moving feet.",
@@ -626,7 +666,7 @@
    "target_off": 0.0,
    "level_in_db": -18.1,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.56
+   "level_out_rel_db": 0.57
   },
   {
    "text": "The wrong rotation: two defenders on one shooter.",
@@ -634,7 +674,7 @@
    "target_off": 0.0,
    "level_in_db": -18.2,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.28
+   "level_out_rel_db": 0.3
   },
   {
    "text": "The nearest defender rotates, the next one sinks.",
@@ -642,7 +682,7 @@
    "target_off": 0.0,
    "level_in_db": -18.45,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.13
+   "level_out_rel_db": -0.12
   },
   {
    "text": "Missing the counter: he overplays, the backdoor is open.",
@@ -650,7 +690,7 @@
    "target_off": 0.0,
    "level_in_db": -18.7,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.24
+   "level_out_rel_db": -0.22
   },
   {
    "text": "Run out under control, low man ready.",
@@ -658,7 +698,7 @@
    "target_off": 0.0,
    "level_in_db": -16.69,
    "gain_db": 0.0,
-   "level_out_rel_db": 1.61
+   "level_out_rel_db": 1.62
   },
   {
    "text": "Four possessions, at game speed.",
@@ -666,7 +706,7 @@
    "target_off": 0.0,
    "level_in_db": -18.64,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.19
+   "level_out_rel_db": -0.18
   },
   {
    "text": "One: a pick and roll switch, then a clean scram switch.",
@@ -674,7 +714,7 @@
    "target_off": 0.0,
    "level_in_db": -18.98,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.43
+   "level_out_rel_db": -0.42
   },
   {
    "text": "Two: a pre-switch, and the mismatch never happens.",
@@ -682,7 +722,7 @@
    "target_off": 0.0,
    "level_in_db": -19.15,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.61
+   "level_out_rel_db": -0.6
   },
   {
    "text": "Three: no exchange. Coordinated help manages the mismatch.",
@@ -690,22 +730,22 @@
    "target_off": 0.0,
    "level_in_db": -18.51,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.02
+   "level_out_rel_db": 0.04
   },
   {
    "text": "Four: a late scram, and the post scores. Then the correction.",
    "phase": "B",
    "target_off": 0.0,
    "level_in_db": -23.84,
-   "gain_db": 3.84,
-   "level_out_rel_db": -2.67
+   "gain_db": 3.83,
+   "level_out_rel_db": -2.66
   },
   {
    "text": "Recognize the real threat. Communicate early. Exchange at the right moment. Protect the immediate pass. Stay balanced. And adapt to the offense.",
    "phase": "B",
    "target_off": 0.0,
    "level_in_db": -20.13,
-   "gain_db": 0.14,
+   "gain_db": 0.13,
    "level_out_rel_db": -1.5
   },
   {
@@ -714,12 +754,12 @@
    "target_off": 0.0,
    "level_in_db": -17.52,
    "gain_db": 0.0,
-   "level_out_rel_db": 1.12
+   "level_out_rel_db": 1.13
   }
  ],
  "mix": {
   "I": -14.6,
-  "LRA": 6.2,
+  "LRA": 5.6,
   "TP": -1.5
  }
 }

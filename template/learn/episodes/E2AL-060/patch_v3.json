@@ -1,0 +1,12 @@
+{
+ "id": "E2AL-060-V3-patch",
+ "note": "E2AL-060 V3 (owner 20 Dec 2026): pre-switch reverse mismatch, 5 new lines inserted after script line 44. ONE Nathaniel take (eleven_v4, no voice settings, same tag-per-line delivery as the 10 Dec take). Never regenerate.",
+ "insert_after": 44,
+ "lines": [
+  ["tag:calm, clear coaching tone", "But look at the ball. The switch can still leave the reverse mismatch: a big defender on a quick guard."],
+  ["tag:calm, clear coaching tone", "So the defense closes the lane before the drive."],
+  ["tag:calm, clear coaching tone", "The on-ball defender gives a cushion and controls the drive, keeping the ball in front."],
+  ["tag:calm, clear coaching tone", "Off the ball, every defender is ready to help, one step into the gap."],
+  ["tag:calm, clear coaching tone", "And the rotation is anticipated: the kick-out is covered, with no open three."]
+ ]
+}

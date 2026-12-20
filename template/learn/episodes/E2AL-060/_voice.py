@@ -16,41 +16,42 @@ import numpy as np
 D = os.path.dirname(os.path.abspath(__file__))
 T = os.path.dirname(os.path.dirname(os.path.dirname(D)))
 SR = 48000
-RAW = os.path.join(T, 'public/e2al060/take-raw.mp3')
+RAW = os.path.join(T, 'public/e2al060/take-raw.v3.wav')     # V3: 10 Dec take + patch-v3 (see _v3_take.py)
 OUT = os.path.join(T, 'public/e2al060/voice.wav')
 LEAD = 4.0          # intro card before the first word
 TAIL = 4.0          # end card after "More than a game."
 # extra silence (s) AFTER script line index k (see script.json): the picture keeps playing while the narrator waits
-FIRST = [3, 10, 17, 22, 28, 34, 41, 46, 51, 58, 65, 81]         # first line of chapters 1-12 (0-2 = intro)
+FIRST = [3, 10, 17, 22, 28, 34, 41, 51, 56, 63, 70, 86]         # V3: +5 lines after 44         # first line of chapters 1-12 (0-2 = intro)
 PAUSES = {}
-for k in range(88):
+for k in range(93):
     p = 0.75
     if k in (0, 1) or k in FIRST:
         p = 0.5
     if k + 1 in FIRST:
         p = 1.0
-    if 65 <= k <= 80:
-        p = 1.25 if k % 2 == 1 else 0.85      # mistake lines (odd) hold longer: the verdict lands
-    if k == 81:
-        p = 0.5
-    if k == 82:
-        p = 10.0                              # possession 1 at game speed + replay
-    if k == 83:
-        p = 8.0
-    if k == 84:
-        p = 7.0
-    if k == 85:
-        p = 4.5                               # the corrected possession finishes
-    p += {53: 0.9, 59: 0.9, 60: 1.9, 63: 1.9, 67: 1.5, 72: 0.9, 73: 1.2}.get(k, 0.0)   # the action needs the time
+    if 70 <= k <= 85:
+        p = 1.25 if k % 2 == 0 else 0.85      # mistake lines (even since V3) hold longer: the verdict lands
     if k == 86:
-        p = 0.62
+        p = 0.5
     if k == 87:
+        p = 10.0                              # possession 1 at game speed + replay
+    if k == 88:
+        p = 8.0
+    if k == 89:
+        p = 7.0
+    if k == 90:
+        p = 4.5                               # the corrected possession finishes
+    p += {58: 0.9, 64: 0.9, 65: 1.9, 68: 1.9, 72: 1.5, 77: 0.9, 78: 1.2,
+          45: 0.25, 47: 0.3, 48: 0.5, 49: 0.6}.get(k, 0.0)   # the action needs the time
+    if k == 91:
+        p = 0.62
+    if k == 92:
         p = 0.62
     PAUSES[k] = p
-del PAUSES[87]
+del PAUSES[92]
 # extra silence INSIDE a line, after the given word (sentence end)
-MID = {(85, 'scores.'): 8.0, (86, 'threat.'): 0.45, (86, 'early.'): 0.45, (86, 'moment.'): 0.45, (86, 'pass.'): 0.45,
-       (86, 'balanced.'): 0.45, (45, 'screen.'): 0.4, (13, 'yes.'): 0.3}
+MID = {(90, 'scores.'): 8.0, (91, 'threat.'): 0.45, (91, 'early.'): 0.45, (91, 'moment.'): 0.45, (91, 'pass.'): 0.45,
+       (91, 'balanced.'): 0.45, (50, 'screen.'): 0.4, (13, 'yes.'): 0.3, (45, 'ball.'): 0.35}
 norm = lambda s: re.sub('[^a-z0-9]', '', s.lower())
 
 
@@ -77,7 +78,7 @@ def quietest(x, a, b, win=0.02):
 
 def main():
     lines = json.load(open(os.path.join(D, 'script.json')))['lines']
-    words = json.load(open(os.path.join(D, 'e2al060.words.json')))
+    words = json.load(open(os.path.join(D, 'e2al060.v3.words.json')))
     x = load(RAW)
     sil = silences(RAW)
     sil_short = silences(RAW, d=0.1)

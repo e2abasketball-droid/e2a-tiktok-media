@@ -1,5 +1,5 @@
 {
- "duration": 409.63,
+ "duration": 439.52,
  "cuts": {
   "ch1": 16.88,
   "ch2": 44.53,
@@ -8,12 +8,12 @@
   "ch5": 113.85,
   "ch6": 137.25,
   "ch7": 166.1,
-  "ch8": 188.79,
-  "ch9": 208.26,
-  "ch10": 235.05,
-  "ch11": 269.78,
-  "ch12": 333.25,
-  "outro": 403.08
+  "ch8": 218.68,
+  "ch9": 238.15,
+  "ch10": 264.94,
+  "ch11": 299.67,
+  "ch12": 363.14,
+  "outro": 432.97
  },
  "chapters": [
   {
@@ -59,27 +59,27 @@
   {
    "n": 8,
    "title": "Defending without switching back",
-   "start": 188.79
+   "start": 218.68
   },
   {
    "n": 9,
    "title": "Help and double teams",
-   "start": 208.26
+   "start": 238.15
   },
   {
    "n": 10,
    "title": "Offensive counters",
-   "start": 235.05
+   "start": 264.94
   },
   {
    "n": 11,
    "title": "Common mistakes",
-   "start": 269.78
+   "start": 299.67
   },
   {
    "n": 12,
    "title": "Complete game situations",
-   "start": 333.25
+   "start": 363.14
   }
  ],
  "speeds": {
@@ -221,9 +221,25 @@
    0.49
   ],
   "44-pre": [
-   0.65
+   0.6
   ],
-  "45-table": [
+  "45-reverse": [
+   0.23
+  ],
+  "46-closelane": [
+   0.31
+  ],
+  "47-control": [
+   0.27
+  ],
+  "48-help": [
+   0.07,
+   0.0
+  ],
+  "49-rotate": [
+   0.33
+  ],
+  "50-table": [
    0.23
   ],
   "46-stay": [
@@ -232,10 +248,10 @@
   "47-far": [
    0.22
   ],
-  "48-stay": [
+  "53-stay": [
    0.28
   ],
-  "49-stay": [
+  "54-stay": [
    0.82
   ],
   "50-manage": [
@@ -244,22 +260,22 @@
   "51-help": [
    0.3
   ],
-  "52-dig": [
+  "57-dig": [
    0.47
   ],
-  "53-dig": [
+  "58-dig": [
    0.89
   ],
-  "54-double": [
+  "59-double": [
    0.69
   ],
-  "55-double": [
+  "60-double": [
    0.53
   ],
-  "56-double": [
+  "61-double": [
    0.78
   ],
-  "57-overreact": [
+  "62-overreact": [
    0.96
   ],
   "58-attack": [
@@ -268,67 +284,67 @@
   "59-quick": [
    0.89
   ],
-  "60-seal": [
+  "65-seal": [
    0.96
   ],
-  "61-backdoor": [
+  "66-backdoor": [
    0.74
   ],
-  "62-extra": [
+  "67-extra": [
    1.0
   ],
-  "63-rescreen": [
+  "68-rescreen": [
    0.92
   ],
-  "64-backdoor-ok": [
+  "69-backdoor-ok": [
    0.94
   ],
-  "65-nocall": [
+  "70-nocall": [
    0.79
   ],
-  "66-scram": [
+  "71-scram": [
    0.96
   ],
-  "67-scram-late": [
+  "72-scram-late": [
    1.0
   ],
-  "68-scram": [
+  "73-scram": [
    0.61
   ],
-  "69-early": [
+  "74-early": [
    0.93
   ],
-  "70-g4b": [
+  "75-g4b": [
    0.82
   ],
-  "71-overreact": [
+  "76-overreact": [
    0.85
   ],
-  "72-stay": [
+  "77-stay": [
    0.98
   ],
-  "73-abandon": [
+  "78-abandon": [
    0.96
   ],
-  "74-dig": [
+  "79-dig": [
    0.81
   ],
-  "75-illegal": [
+  "80-illegal": [
    0.81
   ],
-  "76-three4": [
+  "81-three4": [
    0.95
   ],
-  "77-wrongrot": [
+  "82-wrongrot": [
    0.88
   ],
-  "78-double": [
+  "83-double": [
    0.46
   ],
-  "79-backdoor": [
+  "84-backdoor": [
    0.63
   ],
-  "80-backdoor-ok": [
+  "85-backdoor-ok": [
    0.91
   ],
   "81-in": [

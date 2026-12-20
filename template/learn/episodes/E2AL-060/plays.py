@@ -188,6 +188,10 @@ def pnr(pid, title, game=False):
     return reg(p, tail=0.4)
 
 
+OB_O1_END = (5.3, 6.4)
+OB_X5_END = closeout_spot(OB_O1_END, 1.15)      # V3: on-ball spot, between O1 and the rim
+
+
 def offball(pid, title):
     """off-ball down screen: O5 screens X1 for the guard O1 coming off to the right wing; X5 switches out onto O1, X1 is
     left on O5, who steps to the right block and seals = a mismatch away from the ball"""
@@ -200,11 +204,13 @@ def offball(pid, title):
     t_set = r3(p.m['O5'].t + 0.05)
     p.m['O5'].hold(t_set + 0.9)
     p.mark('set', t_set)
-    p.lmove('O1', t_set - 0.15, [(3.45, 2.55), (3.85, 3.6), (4.6, 5.0), (5.3, 6.4)], 'cut', tag='comes off the screen')
+    p.lmove('O1', t_set - 0.15, [(3.45, 2.55), (3.85, 3.6), (4.6, 5.0), OB_O1_END], 'cut', tag='comes off the screen')
     hit = p.lmove('X1', t_set - 0.05, [(2.55, 2.55)], 'shuffle', tag='chases: hits the screen')
     p.screen('O5', 'X1', t_set, t_set + 0.9, contact=r3(hit - 0.05), kind='off-ball', label='screen')
     p.act('X5', {'type': 'call', 'from': r3(t_set - 0.3), 'to': r3(t_set + 0.4), 'face': 'X1'})
-    p.lmove('X5', t_set + 0.1, [(3.45, 5.6), (5.25, 7.5)], 'run', tag='switches out onto the guard')
+    # V3 (owner 20 Dec, 0:27): X5 anticipates the switch on the INSIDE of the cutter's route (never behind him, never
+    # through him) and arrives between O1 and the rim as O1 reaches the wing (was (5.25, 7.5): behind O1, farther from the rim)
+    p.lmove('X5', t_set + 0.25, [(2.55, 4.8), (3.35, 5.3), OB_X5_END], 'shuffle', dur=1.45, tag='switches out: inside the cut, rim side')
     p.guard('X5', 'O1', t_set + 0.3)
     p.guard('X1', 'O5', t_set + 0.3)
     p.switches.append({'t': r3(t_set + 0.3), 'pair': ['X1', 'X5'], 'kind': 'off-ball switch'})
@@ -389,7 +395,7 @@ def illegal(pid, title):
 
 
 # ============================================================================================ CH7: PRE-SWITCH
-def pre(pid, title, mirror=False, game=False):
+def pre(pid, title, mirror=False, game=False, rev=False):
     """the offence wants O5 to screen for O1 (a switch would put the small X1 on O5). BEFORE the screen, X4 (the forward,
     on O4 at the right slot) calls SWITCH and takes O1; X1 takes O4 (they cross high-low). The ball screen comes on X4:
     X5 switches onto the ball, X4 stays on the roller = big on big. game=True: O1 kicks to O4, X1 closes out, contested."""
@@ -421,6 +427,8 @@ def pre(pid, title, mirror=False, game=False):
     p.lmove('X4', p.m['X4'].t + 0.05, [(0.25, 6.6), (0.15, 4.05)], 'run', tag='big on big')
     p.lmove('X3', t_set + 1.0, [(-2.6, 2.8)], 'shuffle')
     p.mark('bigbig', t_set + 1.6)
+    if rev:
+        return pre_reverse(p, end)
     if not game:
         p.dribble_to(end + 0.4)
         return reg(p, end=end + 1.2)
@@ -435,6 +443,52 @@ def pre(pid, title, mirror=False, game=False):
     p.act('X1', {'type': 'contest', 'from': r3(c + 0.55), 'to': r3(c + 1.35), 'face': 'O4'})
     p.mark('contested', c + 0.75)
     return reg(p, tail=0.4)
+
+
+def pre_reverse(p, end):
+    """V3 (owner 20 Dec): the pre-switch removes the mismatch inside, but the ball-screen switch leaves the REVERSE one:
+    the big X5 on the quick guard O1 at the top. The defense closes the lane: X5 gives a cushion and keeps the drive in
+    front, the off-ball defenders sit in the gaps (X1 from the slot, X3 low on the weak side, X4 at the rim), X2 low man
+    ready. O1 drives middle, meets the wall, kicks to O4: X1 has anticipated it, runs out under control, contested."""
+    O1_0 = p.m['O1'].at(end)
+    p.dribble_to(end + 0.3)
+    t0 = r3(end + 0.35)
+    p.mark('rev', t0)
+    # O5 clears from the dunker spot to the short corner (no 3-sec), X4 stays with him between him and the rim
+    p.lmove('O5', t0 - 0.2, [(-2.9, 2.35)], 'jog', tag='clears to the short corner')
+    p.lmove('X4', t0 - 0.1, [(-1.95, 2.45)], 'shuffle', tag='with the roller, rim side')
+    # the lane closes before the drive
+    cush = toward(O1_0, RIM, 1.75)
+    p.lmove('X5', t0, [cush], 'adjust', tag='gives a cushion: the drive must stay in front')
+    p.mark('cushion', t0 + 0.2)
+    p.lmove('X1', t0 + 0.1, [(2.85, 6.55)], 'shuffle', tag='sinks to the gap, still in closeout range')
+    p.lmove('X2', t0 + 0.15, [(4.25, 2.6)], 'shuffle', tag='low man ready')
+    p.lmove('X3', t0 + 0.15, [(-3.1, 3.7)], 'shuffle', tag='weak-side help in the gap')
+    p.mark('close', t0 + 0.7)
+    td = r3(t0 + 1.0)
+    dend = p.drive('O1', td, [(-1.55, 8.75), (-0.75, 7.55), (-0.25, 6.75)], r3(td + 1.25))
+    # X5 retreats AHEAD of the drive (slides on the rim side of every point of the dribble path): contained, never beaten
+    p.lmove('X5', td - 0.05, [(-1.2, 7.1), toward((-0.25, 6.75), RIM, 1.15)], 'shuffle', dur=1.4,
+            tag='controls the drive: slides, stays in front')
+    p.mark('drive', td)
+    p.lmove('X1', td + 0.35, [(1.45, 6.45)], 'shuffle', tag='steps into the gap: shows the wall')
+    p.lmove('X4', td + 0.45, [(-0.9, 3.4)], 'shuffle', tag='protects the rim')
+    p.lmove('X3', td + 0.45, [(-2.55, 4.4)], 'adjust', tag='one step to the ball, not off the shooter')
+    p.mark('wall', dend)
+    t = r3(dend + 0.25)
+    p.dribble_to(t - 0.3)
+    p.hold_to(t)
+    c = p.pass_('O1', 'O4', t, style='chest', mark='p_kick')
+    p.lmove('X1', t - 0.05, [closeout_spot((4.4, 8.0), 0.9)], 'closeout', tag='anticipated the kick: runs out under control')
+    p.lmove('X5', t + 0.1, [toward(p.m['O1'].pos, RIM, 1.1)], 'adjust', tag='back in front of his man')
+    p.lmove('X3', t + 0.2, [(-4.6, 2.6)], 'shuffle', tag='recovers toward the corner')
+    p.lmove('X4', t + 0.25, [(-2.2, 2.3)], 'adjust', tag='back to the roller')
+    triple(p, 'O4', c)
+    p.miss('O4', r3(c + 0.8), hit=0.2, three=True)
+    p.ball[-1]['contested'] = True
+    p.act('X1', {'type': 'contest', 'from': r3(c + 0.6), 'to': r3(c + 1.4), 'face': 'O4'})
+    p.mark('contested', c + 0.8)
+    return reg(p, tail=0.5)
 
 
 # ============================================================================================ CH8: STAY (manageable)
@@ -720,6 +774,7 @@ def build(only=None):
          (duckin, 'e2al60-duckin', 'E2AL-060 denial beaten by the duck in'),
          (illegal, 'e2al60-illegal', 'E2AL-060 mistake: two hands in the back'),
          (pre, 'e2al60-pre', 'E2AL-060 pre-switch before the ball screen'),
+         (lambda a, b: pre(a, b, rev=True), 'e2al60-prerev', 'E2AL-060 pre-switch: the reverse mismatch (big on a guard), lane closed'),
          (stay, 'e2al60-stay', 'E2AL-060 manageable mismatch: cushion, help in the gap'),
          (lambda a, b: stay(a, b, overreact=True), 'e2al60-overreact', 'E2AL-060 mistake: double team far from the rim'),
          (dig, 'e2al60-dig', 'E2AL-060 dig from the passer, controlled post help'),

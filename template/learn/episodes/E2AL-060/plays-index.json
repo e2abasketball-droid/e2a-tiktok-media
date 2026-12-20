@@ -574,5 +574,33 @@
    "end": 5.909
   },
   "mirror": true
+ },
+ "e2al60-prerev": {
+  "title": "E2AL-060 pre-switch: the reverse mismatch (big on a guard), lane closed",
+  "duration": 11.245,
+  "marks": {
+   "start": 0.0,
+   "call": 0.5,
+   "preswitch": 0.6,
+   "preswitch_done": 2.22,
+   "pre": 0.5,
+   "screen": 3.51,
+   "screen_hit": 3.81,
+   "contained": 3.71,
+   "switch": 3.81,
+   "bigbig": 5.11,
+   "rev": 5.46,
+   "cushion": 5.66,
+   "close": 6.16,
+   "drive": 6.46,
+   "wall": 7.957,
+   "p_kick": 8.207,
+   "p_kick_c": 8.895,
+   "shot": 9.695,
+   "rim": 10.745,
+   "contested": 9.695,
+   "end": 11.245
+  },
+  "mirror": false
  }
 }

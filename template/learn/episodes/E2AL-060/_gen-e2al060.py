@@ -177,7 +177,7 @@ def build(words, voice, music=None):
     def CH(k):
         return r3(Ee(k - 1) + 0.3)
 
-    FIRST = [3, 10, 17, 22, 28, 34, 41, 46, 51, 58, 65, 81]
+    FIRST = [3, 10, 17, 22, 28, 34, 41, 51, 56, 63, 70, 86]       # V3: +5 lines after 44 (pre-switch reverse mismatch)
     NCH = len(FIRST)
 
     def seg(k):
@@ -374,102 +374,129 @@ def build(words, voice, music=None):
     item('caption', S(43), seg(43)[1], text='BEFORE THE SCREEN: THE FORWARD AND THE GUARD EXCHANGE')
     shot(44, 'pre', pr['screen'] - 0.4, pr['bigbig'] + 0.6, CAM_TOP, [cov('X4', 'O5', None, None, GOLD), cov('X5', 'O1', None, None, GOLD)]
          + [ppin('X4', 'BIG', pr['switch'], 99, 'gold', 24, True), ppin('O5', 'BIG', pr['switch'], 99, 'gold', 24)])
-    item('verdict', S(44) - 0.1, seg(44)[1], kind='correct', label='NO MISMATCH', hold=1.4)
-    t0, t1 = seg(45)
-    shot(45, 'pre', pr['bigbig'], DUR['pre'], CAM_MAIN, sid='45-table')
-    item('table', S(45) - 0.2, t1, heading='Two answers', cols=[{'text': 'PRE-SWITCH', 'at': r3(S(45))}, {'text': 'SCRAM', 'at': r3(W(45, 'Scram:') - 0.05)}],
-         rows=[{'label': 'When', 'at': r3(S(45)), 'cells': ['Before the screen', 'After the switch']},
-               {'label': 'Goal', 'at': r3(W(45, 'prevent') - 0.05), 'cells': ['Prevent the mismatch', 'Remove the mismatch']},
-               {'label': 'Who', 'at': r3(W(45, 'remove') - 0.05), 'cells': ['The two defenders involved', 'A bigger teammate, off the ball']}])
+    item('verdict', S(44) - 0.1, seg(44)[1], kind='correct', label='NO MISMATCH INSIDE', hold=1.4)
+    # V3 (owner 20 Dec): the REVERSE mismatch the pre-switch can leave (the big X5 on the quick guard O1), and how the
+    # defense manages it: lane closed, cushion and control on the ball, help one step into the gaps, rotation anticipated
+    rv = M['prerev']
+    # V3 note: player pins must go in the SCREEN layer (sc=) to be drawn; the ov3 layer has no 'pin' type
+    PINS = lambda lst: [o for o in lst if o['type'] == 'pin']
+    NOPIN = lambda lst: [o for o in lst if o['type'] != 'pin']
+    m45 = fx.mismatch('X5', 'O1', 0, 99, 'QUICK', 'BIG', link=True)
+    shot(45, 'prerev', pr['switch'] - 0.2, rv['rev'], CAM_TOP, NOPIN(m45) + [pring('X5', 0, 99, RED, 1.0, True)], PINS(m45), sid='45-reverse')
+    item('verdict', W(45, 'reverse') - 0.1, seg(45)[1], kind='mistake', label='REVERSE MISMATCH', hold=1.4)
+    item('caption', W(45, 'big'), seg(45)[1], text='A BIG DEFENDER ON A QUICK GUARD', tone='red')
+    shot(46, 'prerev', rv['rev'], rv['drive'] + 0.15, CAM_MAIN, fx.help_area(1.6, 6.5, rv['close'] - 0.5, 99, 1.2)
+         + fx.help_area(-2.6, 4.2, rv['close'] - 0.4, 99, 1.1), [ppin('X5', 'CUSHION', rv['cushion'], 99, 'gold', 24, True)], sid='46-closelane')
+    item('caption', S(46), seg(46)[1], text='CLOSE THE LANE BEFORE THE DRIVE')
+    shot(47, 'prerev', rv['drive'] + 0.15, rv['wall'] + 0.2, CAM_MAIN, [pring('X5', 0, 99, GOLD, 1.0, True),
+         proute('O1', rv['drive'], rv['wall'], rv['drive'], 99, WHITE, True)], [ppin('X5', 'CONTROL THE DRIVE', rv['drive'], 99, 'gold', 24, True)], sid='47-control')
+    item('badge', S(47) - 0.1, seg(47)[1], text='SLOW MOTION', tone='white')
+    item('name', S(47), seg(47)[1], text='ON THE BALL', sub='→ cushion · keep the drive in front', kicker='JOB 1', tone='gold')
+    freeze(48, 'prerev', [(0, rv['wall'] + 0.15), (0.12, rv['wall'] + 0.2), (1.0, rv['wall'] + 0.2)], CAM_MAIN,
+           [pring(x, 0, 99, GOLD, 0.95, True) for x in ('X1', 'X3', 'X4')] + [pring('X2', 0, 99, WHITE, 0.95)],
+           [ppin('X2', 'LOW MAN', 0, 99, 'white', 22, True), ppin('X1', 'GAP', 0, 99, 'gold', 22, True), ppin('X3', 'GAP', 0, 99, 'gold', 22, True),
+            ppin('X4', 'RIM', 0, 99, 'gold', 22, True)], sid='48-help')
+    item('badge', S(48) - 0.1, seg(48)[1], text='FREEZE', tone='white')
+    item('name', S(48), seg(48)[1], text='OFF THE BALL', sub='→ ready to help · one step into the gap', kicker='JOB 2', tone='gold')
+    shot(49, 'prerev', rv['wall'] + 0.2, rv['contested'] + 0.6, CAM_MAIN, [pring('X1', rv['p_kick'] - 0.2, 99, GOLD, 1.0, True)],
+         [ppin('X1', 'ANTICIPATED', rv['p_kick'], 99, 'gold', 24, True), ppin('O4', 'CONTESTED', rv['contested'] - 0.2, 99, 'white', 24)], sid='49-rotate')
+    item('badge', S(49) - 0.1, W(49, 'covered,') - 0.2, text='SLOW MOTION', tone='white')
+    item('verdict', W(49, 'covered,') - 0.1, seg(49)[1], kind='correct', label='NO OPEN THREE', hold=1.4)
+    t0, t1 = seg(50)
+    shot(50, 'prerev', rv['contested'], DUR['prerev'], CAM_MAIN, sid='50-table')     # V3: continues the reverse-mismatch play
+    item('table', S(50) - 0.2, t1, heading='Two answers', cols=[{'text': 'PRE-SWITCH', 'at': r3(S(50))}, {'text': 'SCRAM', 'at': r3(W(50, 'Scram:') - 0.05)}],
+         rows=[{'label': 'When', 'at': r3(S(50)), 'cells': ['Before the screen', 'After the switch']},
+               {'label': 'Goal', 'at': r3(W(50, 'prevent') - 0.05), 'cells': ['Prevent the mismatch', 'Remove the mismatch']},
+               {'label': 'Who', 'at': r3(W(50, 'remove') - 0.05), 'cells': ['The two defenders involved', 'A bigger teammate, off the ball']}])
 
     # =========================================================================================== 08 STAY
-    chapter(8, 46, 'DEFENDING WITHOUT SWITCHING BACK', 'Sometimes the best answer is to stay.')
+    chapter(8, 51, 'DEFENDING WITHOUT SWITCHING BACK', 'Sometimes the best answer is to stay.')
     ov_ = M['overreact']
-    shot(46, 'stay', 0.0, stt['cushion'] + 0.4, CAM_RP, [cov('X5', 'O1', None, None, RED)], sid='46-stay')
-    item('caption', S(46), seg(46)[1], text='SOMETIMES THE BEST ANSWER IS TO STAY')
-    shot(47, 'stay', 0.0, stt['cushion'] + 0.5, CAM_RP, fx.mismatch('X5', 'O1', 0, 99, 'QUICK', 'BIG', link=True), sid='47-far')
-    shot(48, 'stay', stt['cushion'], stt['drive'] + 0.3, CAM_RP, [ppin('X5', 'CUSHION', 0, 99, 'gold', 24, True)] + fx.help_area(3.0, 7.0, 0, 99, 1.1))
-    shot(49, 'stay', stt['drive'], stt['rim'] + 0.3, CAM_RP, [pring('X5', 0, 99, GOLD, 1.0), pring('X4', 0, 99, GOLD, 1.0, True), ppin('O1', 'CONTESTED', stt['contested'], 99, 'white', 24)])
-    item('name', S(49), seg(49)[1], text='A WALL', sub='→ contested jump shot', kicker='CONTAIN', tone='gold')
-    shot(50, 'stay', stt['contested'], DUR['stay'], CAM_RP, fx.mismatch('X5', 'O1', 0, 99, 'QUICK', 'BIG', link=True), sid='50-manage')
-    item('caption', S(50), seg(50)[1], text='A MANAGEABLE MISMATCH: DO NOT CREATE A NEW PROBLEM')
+    shot(51, 'stay', 0.0, stt['cushion'] + 0.4, CAM_RP, [cov('X5', 'O1', None, None, RED)], sid='46-stay')
+    item('caption', S(51), seg(51)[1], text='SOMETIMES THE BEST ANSWER IS TO STAY')
+    shot(52, 'stay', 0.0, stt['cushion'] + 0.5, CAM_RP, fx.mismatch('X5', 'O1', 0, 99, 'QUICK', 'BIG', link=True), sid='47-far')
+    shot(53, 'stay', stt['cushion'], stt['drive'] + 0.3, CAM_RP, [ppin('X5', 'CUSHION', 0, 99, 'gold', 24, True)] + fx.help_area(3.0, 7.0, 0, 99, 1.1))
+    shot(54, 'stay', stt['drive'], stt['rim'] + 0.3, CAM_RP, [pring('X5', 0, 99, GOLD, 1.0), pring('X4', 0, 99, GOLD, 1.0, True), ppin('O1', 'CONTESTED', stt['contested'], 99, 'white', 24)])
+    item('name', S(54), seg(54)[1], text='A WALL', sub='→ contested jump shot', kicker='CONTAIN', tone='gold')
+    shot(55, 'stay', stt['contested'], DUR['stay'], CAM_RP, fx.mismatch('X5', 'O1', 0, 99, 'QUICK', 'BIG', link=True), sid='50-manage')
+    item('caption', S(55), seg(55)[1], text='A MANAGEABLE MISMATCH: DO NOT CREATE A NEW PROBLEM')
 
     # =========================================================================================== 09 HELP AND DOUBLES
-    chapter(9, 51, 'HELP AND DOUBLE TEAMS', 'No exchange available? The team helps.')
+    chapter(9, 56, 'HELP AND DOUBLE TEAMS', 'No exchange available? The team helps.')
     dg, db = M['dig'], M['double']
-    shot(51, 'dig', 0.0, dg['p_post'] + 0.2, CAM_R, mism('dig', 0, 99), sid='51-help')
-    item('caption', S(51), seg(51)[1], text='NO SCRAM AVAILABLE? THE TEAM HELPS')
-    shot(52, 'dig', dg['p_post'], dg['recover'] + 0.6, CAM_R, [pring('X3', 0, 99, GOLD, 1.0, True), ppin('X3', 'A STEP · THEN BACK', dg['help'], 99, 'gold', 24, True)]
+    shot(56, 'dig', 0.0, dg['p_post'] + 0.2, CAM_R, mism('dig', 0, 99), sid='51-help')
+    item('caption', S(56), seg(56)[1], text='NO SCRAM AVAILABLE? THE TEAM HELPS')
+    shot(57, 'dig', dg['p_post'], dg['recover'] + 0.6, CAM_R, [pring('X3', 0, 99, GOLD, 1.0, True), ppin('X3', 'A STEP · THEN BACK', dg['help'], 99, 'gold', 24, True)]
          + fx.help_area(-1.3, 2.7, dg['help'], dg['recover'] + 0.3, 1.0))
-    shot(53, 'dig', dg['p_post'] - 0.1, DUR['dig'], CAM_R, [pring('X4', 0, 99, GOLD, 1.0, True), ppin('X4', 'DIG', dg['dig'], dg['p_out'], 'gold', 24),
+    shot(58, 'dig', dg['p_post'] - 0.1, DUR['dig'], CAM_R, [pring('X4', 0, 99, GOLD, 1.0, True), ppin('X4', 'DIG', dg['dig'], dg['p_out'], 'gold', 24),
          ppin('X4', 'RECOVER', dg['recover'], 99, 'gold', 24), proute('X4', dg['dig'], DUR['dig'] - 0.5, dg['dig'], 99)])
-    shot(54, 'double', db['p_post'], db['p_corner'], CAM_R, [pring('X2', 0, 99, GOLD, 1.0, True), ppin('O5', 'FIRST DRIBBLE', db['dribble'], db['p_corner'], 'white', 24),
+    shot(59, 'double', db['p_post'], db['p_corner'], CAM_R, [pring('X2', 0, 99, GOLD, 1.0, True), ppin('O5', 'FIRST DRIBBLE', db['dribble'], db['p_corner'], 'white', 24),
          ppin('X2', 'DOUBLE', db['double'], 99, 'gold', 24, True)])
-    shot(55, 'double', db['p_corner'] - 0.2, db['matched'], CAM_R, [pring('X4', 0, 99, GOLD, 1.0, True), proute('X4', db['rotate'], db['p_corner_c'] + 0.4, 0, 99),
+    shot(60, 'double', db['p_corner'] - 0.2, db['matched'], CAM_R, [pring('X4', 0, 99, GOLD, 1.0, True), proute('X4', db['rotate'], db['p_corner_c'] + 0.4, 0, 99),
          ppin('X4', 'NEAREST THREAT', db['rotate'], 99, 'gold', 24)])
-    shot(56, 'double', db['p_corner_c'], DUR['double'], CAM_MAIN, fx.links(PL['double'], 99, 0, 99, color=GOLD))
-    item('verdict', S(56) - 0.1, seg(56)[1], kind='correct', label='EVERYONE MATCHED', hold=1.4)
+    shot(61, 'double', db['p_corner_c'], DUR['double'], CAM_MAIN, fx.links(PL['double'], 99, 0, 99, color=GOLD))
+    item('verdict', S(61) - 0.1, seg(61)[1], kind='correct', label='EVERYONE MATCHED', hold=1.4)
     ow = M['overreact']
-    shot(57, 'overreact', ow['cushion'], ow['shot_in'], CAM_MAIN, [pring('X2', ow['double'], 99, RED, 1.0, True), pring('O2', ow['p_open'], 99, GOLD, 1.0, True)])
-    item('verdict', S(57) - 0.1, seg(57)[1], kind='mistake', label='OVER-COMMITTED', hold=1.4)
+    shot(62, 'overreact', ow['cushion'], ow['shot_in'], CAM_MAIN, [pring('X2', ow['double'], 99, RED, 1.0, True), pring('O2', ow['p_open'], 99, GOLD, 1.0, True)])
+    item('verdict', S(62) - 0.1, seg(62)[1], kind='mistake', label='OVER-COMMITTED', hold=1.4)
 
     # =========================================================================================== 10 COUNTERS
-    chapter(10, 58, 'OFFENSIVE COUNTERS', 'Good offenses attack the exchange.')
+    chapter(10, 63, 'OFFENSIVE COUNTERS', 'Good offenses attack the exchange.')
     ea_, se, bd, bk, ex, rs = M['early'], M['seal'], M['backdoor'], M['backdoor-ok'], M['extra'], M['rescreen']
-    shot(58, 'scram', sc_['call'] - 0.2, sc_['scram_post'], CAM_R, xfx('scram', arrows=False), sid='58-attack')
-    item('caption', S(58), seg(58)[1], text='GOOD OFFENSES ATTACK THE EXCHANGE')
-    shot(59, 'early', ea_['p_away'], ea_['layup_in'], CAM_R, fx.entry_lane('O1', 'O5', ea_['p_away_c'], ea_['p_entry_c']) + [pring('O5', ea_['alone'], 99, RED, 1.05, True)],
+    shot(63, 'scram', sc_['call'] - 0.2, sc_['scram_post'], CAM_R, xfx('scram', arrows=False), sid='58-attack')
+    item('caption', S(63), seg(63)[1], text='GOOD OFFENSES ATTACK THE EXCHANGE')
+    shot(64, 'early', ea_['p_away'], ea_['layup_in'], CAM_R, fx.entry_lane('O1', 'O5', ea_['p_away_c'], ea_['p_entry_c']) + [pring('O5', ea_['alone'], 99, RED, 1.05, True)],
          sid='59-quick')
-    item('name', S(59), seg(59)[1], text='THE QUICK ENTRY', sub='→ before the exchange is finished', kicker='COUNTER 1', tone='red')
-    shot(60, 'seal', se['scram_post'] - 0.6, se['layup_in'], CAM_R, [pring('O5', se['seal'], 99, RED, 1.05, True), ppin('O5', 'SEAL', se['seal'], se['p_entry'], 'red', 24),
+    item('name', S(64), seg(64)[1], text='THE QUICK ENTRY', sub='→ before the exchange is finished', kicker='COUNTER 1', tone='red')
+    shot(65, 'seal', se['scram_post'] - 0.6, se['layup_in'], CAM_R, [pring('O5', se['seal'], 99, RED, 1.05, True), ppin('O5', 'SEAL', se['seal'], se['p_entry'], 'red', 24),
          ppin('X4', 'PINNED', se['seal'] + 0.3, 99, 'white', 24, True)] + fx.call_pin(PL['seal'], EX['seal'][0]))
-    item('name', S(60), seg(60)[1], text='THE SEAL', sub='→ pin the new defender as he arrives', kicker='COUNTER 2', tone='red')
-    shot(61, 'backdoor', bd['scram_out'] - 0.5, bd['layup_in'], CAM_R, [pring('X1', bd['overplay'] - 0.3, 99, RED, 1.0, True),
+    item('name', S(65), seg(65)[1], text='THE SEAL', sub='→ pin the new defender as he arrives', kicker='COUNTER 2', tone='red')
+    shot(66, 'backdoor', bd['scram_out'] - 0.5, bd['layup_in'], CAM_R, [pring('X1', bd['overplay'] - 0.3, 99, RED, 1.0, True),
          ppin('X1', 'OVERPLAY', bd['overplay'], bd['p_back'], 'red', 24, True), proute('O4', bd['cut'], bd['gather'], bd['cut'], 99)])
-    item('name', S(61), seg(61)[1], text='THE BACKDOOR', sub='→ he runs out too hard', kicker='COUNTER 3', tone='red')
-    shot(62, 'extra', ex['p_wing'] - 0.3, ex['shot_in'], CAM_MAIN, [pring('X1', ex['late'], ex['drive'] + 0.5, RED, 1.0), pring('O1', ex['p_extra'] - 0.5, 99, GOLD, 1.0, True),
+    item('name', S(66), seg(66)[1], text='THE BACKDOOR', sub='→ he runs out too hard', kicker='COUNTER 3', tone='red')
+    shot(67, 'extra', ex['p_wing'] - 0.3, ex['shot_in'], CAM_MAIN, [pring('X1', ex['late'], ex['drive'] + 0.5, RED, 1.0), pring('O1', ex['p_extra'] - 0.5, 99, GOLD, 1.0, True),
          proute('O1', ex['p_wing'], ex['p_extra_c'], ex['p_wing'], 99)])
-    item('name', S(62), seg(62)[1], text='RELOCATION · EXTRA PASS', sub='→ a late closeout, an open three', kicker='COUNTER 4', tone='red')
-    shot(63, 'rescreen', rs['rescreen'] - 0.3, rs['layup_in'], CAM_R, [pring('X1', rs['switchback'], 99, RED, 1.0, True)]
+    item('name', S(67), seg(67)[1], text='RELOCATION · EXTRA PASS', sub='→ a late closeout, an open three', kicker='COUNTER 4', tone='red')
+    shot(68, 'rescreen', rs['rescreen'] - 0.3, rs['layup_in'], CAM_R, [pring('X1', rs['switchback'], 99, RED, 1.0, True)]
          + [{**c, 'color': RED} for c in fx.mismatch('X1', 'O5', rs['switchback'], 99)])
-    item('name', S(63), seg(63)[1], text='THE RE-SCREEN', sub='→ the small defender is back on the big', kicker='COUNTER 5', tone='red')
-    shot(64, 'backdoor-ok', bk['call'], bk['p_reverse_c'], CAM_R, fx.call_pin(PL['backdoor-ok'], EX['backdoor-ok'][0])
+    item('name', S(68), seg(68)[1], text='THE RE-SCREEN', sub='→ the small defender is back on the big', kicker='COUNTER 5', tone='red')
+    shot(69, 'backdoor-ok', bk['call'], bk['p_reverse_c'], CAM_R, fx.call_pin(PL['backdoor-ok'], EX['backdoor-ok'][0])
          + [pring('X3', bk['control'] - 0.3, 99, GOLD, 1.0, True), ppin('X3', 'LOW MAN READY', bk['cut'], 99, 'gold', 24, True)]
          + fx.help_area(-0.4, 2.4, bk['cut'] - 0.2, bk['covered'] + 0.8, 1.0))
-    item('caption', S(64), W(64, 'Sometimes') - 0.1, text='EARLY TALK · A READY LOW MAN')
-    item('caption', W(64, 'Sometimes'), seg(64)[1], text='SOMETIMES THE OFFENSE STILL WINS', tone='white')
+    item('caption', S(69), W(69, 'Sometimes') - 0.1, text='EARLY TALK · A READY LOW MAN')
+    item('caption', W(69, 'Sometimes'), seg(69)[1], text='SOMETIMES THE OFFENSE STILL WINS', tone='white')
 
     # =========================================================================================== 11 MISTAKES
-    chapter(11, 65, 'COMMON MISTAKES', 'Eight errors. Eight corrections.')
+    chapter(11, 70, 'COMMON MISTAKES', 'Eight errors. Eight corrections.')
     gb, wr, ab, il = M['g4b'], M['wrongrot'], M['abandon'], M['illegal']
     MIS = [  # (mistake line, play, p0, p1, cam, overlays, label, caption) , (correct line, ...)
-        (65, 'nocall', nc['p_away'], nc['shot_in'], CAM_R, [pring('X4', nc['scram'], 99, RED, 1.0, True), pring('X1', nc['scram'], 99, RED, 1.0, True),
+        (70, 'nocall', nc['p_away'], nc['shot_in'], CAM_R, [pring('X4', nc['scram'], 99, RED, 1.0, True), pring('X1', nc['scram'], 99, RED, 1.0, True),
                                                          pring('O4', nc['both'], 99, GOLD, 1.0, True)], 'NO COMMUNICATION', 'TWO ON THE POST · THE WING IS OPEN'),
-        (66, 'scram', sc_['call'] - 0.3, XS['t_small_arrive'] + 0.3, CAM_R, xfx('scram'), 'THE RIGHT WAY', 'CALL IT EARLY, AND LOUD'),
-        (67, 'scram-late', la['late'] - 0.4, la['layup_in'], CAM_R, fx.entry_lane('O4', 'O5', la['p_wing_c'] - 0.2, la['p_entry_c'])
+        (71, 'scram', sc_['call'] - 0.3, XS['t_small_arrive'] + 0.3, CAM_R, xfx('scram'), 'THE RIGHT WAY', 'CALL IT EARLY, AND LOUD'),
+        (72, 'scram-late', la['late'] - 0.4, la['layup_in'], CAM_R, fx.entry_lane('O4', 'O5', la['p_wing_c'] - 0.2, la['p_entry_c'])
          + [pring('O5', la['p_wing_c'], 99, RED, 1.05, True)], 'IMMEDIATE THREAT', 'EXCHANGING AS THE BALL COMES BACK'),
-        (68, 'scram', sc_['p_away'] - 0.3, XS['t_arrive'] + 0.3, CAM_R, xfx('scram') + [dash('O4', 'O1', 0.85, 1.7, None, None, GOLD)], 'THE RIGHT WAY', 'PROTECT FIRST · EXCHANGE AS THE BALL MOVES AWAY'),
-        (69, 'early', ea_['p_away'], ea_['layup_in'], CAM_R, xfx('early') + [pring('O5', ea_['alone'], 99, RED, 1.05, True)], 'TOO EARLY', 'BOTH ATTACKERS OPEN'),
-        (70, 'g4b', gb['call'] - 0.3, gb['scram_out'] + 0.3, CAM_L, xfx('g4b') + [ppin('X1', 'WAIT…', gb['call'], EX['g4b'][0]['t_small_go'], 'white', 24, True)],
+        (73, 'scram', sc_['p_away'] - 0.3, XS['t_arrive'] + 0.3, CAM_R, xfx('scram') + [dash('O4', 'O1', 0.85, 1.7, None, None, GOLD)], 'THE RIGHT WAY', 'PROTECT FIRST · EXCHANGE AS THE BALL MOVES AWAY'),
+        (74, 'early', ea_['p_away'], ea_['layup_in'], CAM_R, xfx('early') + [pring('O5', ea_['alone'], 99, RED, 1.05, True)], 'TOO EARLY', 'BOTH ATTACKERS OPEN'),
+        (75, 'g4b', gb['call'] - 0.3, gb['scram_out'] + 0.3, CAM_L, xfx('g4b') + [ppin('X1', 'WAIT…', gb['call'], EX['g4b'][0]['t_small_go'], 'white', 24, True)],
          'THE RIGHT WAY', 'STAY UNTIL THE INITIATOR ARRIVES'),
-        (71, 'overreact', ow['cushion'], ow['shot_in'], CAM_MAIN, [pring('X2', ow['double'], 99, RED, 1.0, True), pring('O2', ow['p_open'], 99, GOLD, 1.0, True)],
+        (76, 'overreact', ow['cushion'], ow['shot_in'], CAM_MAIN, [pring('X2', ow['double'], 99, RED, 1.0, True), pring('O2', ow['p_open'], 99, GOLD, 1.0, True)],
          'OVERREACTING', 'A DOUBLE TEAM FAR FROM THE RIM'),
-        (72, 'stay', stt['cushion'], stt['rim'], CAM_RP, [pring('X4', 0, 99, GOLD, 1.0, True)] + fx.help_area(3.0, 7.0, 0, 99, 1.1), 'THE RIGHT WAY', 'CONTAIN · HELP IN THE GAP'),
-        (73, 'abandon', ab['p_post'], ab['shot_in'], CAM_R, [pring('X2', ab['abandon'], 99, RED, 1.0, True), pring('O2', ab['p_corner'], 99, GOLD, 1.0, True)],
+        (77, 'stay', stt['cushion'], stt['rim'], CAM_RP, [pring('X4', 0, 99, GOLD, 1.0, True)] + fx.help_area(3.0, 7.0, 0, 99, 1.1), 'THE RIGHT WAY', 'CONTAIN · HELP IN THE GAP'),
+        (78, 'abandon', ab['p_post'], ab['shot_in'], CAM_R, [pring('X2', ab['abandon'], 99, RED, 1.0, True), pring('O2', ab['p_corner'], 99, GOLD, 1.0, True)],
          'ABANDONING A SHOOTER', 'THE CORNER SHOOTER IS LEFT'),
-        (74, 'dig', dg['p_post'], dg['p_out_c'] + 0.5, CAM_R, [pring('X4', dg['dig'], 99, GOLD, 1.0, True), ppin('X4', 'DIG', dg['dig'], 99, 'gold', 24)],
+        (79, 'dig', dg['p_post'], dg['p_out_c'] + 0.5, CAM_R, [pring('X4', dg['dig'], 99, GOLD, 1.0, True), ppin('X4', 'DIG', dg['dig'], 99, 'gold', 24)],
          'THE RIGHT WAY', 'HELP FROM THE PASSER · NOT THE CORNER'),
-        (75, 'illegal', 0.0, DUR['illegal'], CAM_BLK, [pring('X1', il['push'] - 0.2, 99, RED, 1.05, True), ppin('X1', 'TWO HANDS', il['push'], 99, 'red', 24, True)],
+        (80, 'illegal', 0.0, DUR['illegal'], CAM_BLK, [pring('X1', il['push'] - 0.2, 99, RED, 1.05, True), ppin('X1', 'TWO HANDS', il['push'], 99, 'red', 24, True)],
          'ILLEGAL CONTACT', 'TWO HANDS IN THE BACK = FOUL'),
-        (76, 'three4', 0.0, t4['up'] + 0.6, CAM_BLK, [pring('X1', 0, 99, GOLD, 1.0, True), ppin('X1', 'MOVING FEET', t4['stepover'], 99, 'gold', 24, True)],
+        (81, 'three4', 0.0, t4['up'] + 0.6, CAM_BLK, [pring('X1', 0, 99, GOLD, 1.0, True), ppin('X1', 'MOVING FEET', t4['stepover'], 99, 'gold', 24, True)],
          'THE RIGHT WAY', 'A LEGAL POSITION · MOVING FEET'),
-        (77, 'wrongrot', wr['p_corner'] - 0.3, wr['shot_in'], CAM_R, [pring('X4', wr['twoonone'] - 0.3, 99, RED, 1.0, True), pring('X1', wr['twoonone'] - 0.3, 99, RED, 1.0, True),
+        (82, 'wrongrot', wr['p_corner'] - 0.3, wr['shot_in'], CAM_R, [pring('X4', wr['twoonone'] - 0.3, 99, RED, 1.0, True), pring('X1', wr['twoonone'] - 0.3, 99, RED, 1.0, True),
                                                                      pring('O4', wr['p_wing'], 99, GOLD, 1.0, True)], 'WRONG ROTATION', 'TWO DEFENDERS ON ONE SHOOTER'),
-        (78, 'double', db['p_corner'] - 0.3, db['matched'], CAM_R, [pring('X4', db['rotate'], 99, GOLD, 1.0, True), pring('X3', db['rotate'], 99, GOLD, 1.0)]
+        (83, 'double', db['p_corner'] - 0.3, db['matched'], CAM_R, [pring('X4', db['rotate'], 99, GOLD, 1.0, True), pring('X3', db['rotate'], 99, GOLD, 1.0)]
          + fx.links(PL['double'], 99, db['matched'] - 0.3, 99, color=GOLD), 'THE RIGHT WAY', 'NEAREST ROTATES · NEXT ONE SINKS'),
-        (79, 'backdoor', bd['scram_out'] - 0.4, bd['layup_in'], CAM_R, [pring('X1', bd['overplay'] - 0.3, 99, RED, 1.0, True), proute('O4', bd['cut'], bd['gather'], bd['cut'], 99)],
+        (84, 'backdoor', bd['scram_out'] - 0.4, bd['layup_in'], CAM_R, [pring('X1', bd['overplay'] - 0.3, 99, RED, 1.0, True), proute('O4', bd['cut'], bd['gather'], bd['cut'], 99)],
          'MISSING THE COUNTER', 'HE OVERPLAYS · THE BACKDOOR IS OPEN'),
-        (80, 'backdoor-ok', bk['scram_out'] - 0.4, bk['p_reverse'], CAM_R, [pring('X1', bk['control'] - 0.3, 99, GOLD, 1.0), pring('X3', bk['cut'] - 0.3, 99, GOLD, 1.0, True)],
+        (85, 'backdoor-ok', bk['scram_out'] - 0.4, bk['p_reverse'], CAM_R, [pring('X1', bk['control'] - 0.3, 99, GOLD, 1.0), pring('X3', bk['cut'] - 0.3, 99, GOLD, 1.0, True)],
          'THE RIGHT WAY', 'UNDER CONTROL · LOW MAN READY'),
     ]
     for k, play, p0, p1, c, ov, label, cap in MIS:
@@ -479,21 +506,21 @@ def build(words, voice, music=None):
         item('verdict', S(k) - 0.15, t1, kind='mistake' if bad else 'correct', label=label, hold=1.4)
         item('caption', S(k) + 0.35, t1, text=cap, tone='red' if bad else 'gold')
         if bad:
-            item('badge', t0 + 0.1, t1, text=f'MISTAKE {(k - 63) // 2}', tone='red')
+            item('badge', t0 + 0.1, t1, text=f'MISTAKE {(k - 68) // 2}', tone='red')
 
     # =========================================================================================== 12 GAME SITUATIONS
-    chapter(12, 81, 'COMPLETE GAME SITUATIONS', 'Four possessions. Game speed, then the analysis.')
-    shot(81, 'g1', 0.0, 0.0001, CAM_GAMEM, sid='81-in')
-    item('caption', S(81), seg(81)[1], text='FOUR POSSESSIONS · GAME SPEED')
+    chapter(12, 86, 'COMPLETE GAME SITUATIONS', 'Four possessions. Game speed, then the analysis.')
+    shot(86, 'g1', 0.0, 0.0001, CAM_GAMEM, sid='81-in')
+    item('caption', S(86), seg(86)[1], text='FOUR POSSESSIONS · GAME SPEED')
     g1, g2, g3, g4a = M['g1'], M['g2'], M['g3'], M['g4a']
     E1, E2, E4a, E4b = EX['g1'][0], EX['g2'][0], EX['g4a'][0], EX['g4b'][0]
-    GAMES = [(82, 'g1', 'PNR SWITCH → SCRAM', E1['t_call'] - 0.6, E1['t_small_arrive'] + 0.5, CAM_L,
+    GAMES = [(87, 'g1', 'PNR SWITCH → SCRAM', E1['t_call'] - 0.6, E1['t_small_arrive'] + 0.5, CAM_L,
               lambda: fx.full_exchange(PL['g1'], E1) + fx.mismatch('X1', 'O5', g1['seal'], E1['t_go'], link=True)[:2],
               'THE BALL IS AWAY · CALL · FRONT · SPRINT OUT'),
-             (83, 'g2', 'PRE-SWITCH', E2['t_call'] - 0.3, g2['bigbig'] + 0.3, CAM_GAME,
+             (88, 'g2', 'PRE-SWITCH', E2['t_call'] - 0.3, g2['bigbig'] + 0.3, CAM_GAME,
               lambda: fx.full_exchange(PL['g2'], E2) + [ppin('X4', 'BIG ON BIG', g2['switch'], 99, 'gold', 24, True)],
               'EXCHANGE BEFORE THE SCREEN · NO MISMATCH'),
-             (84, 'g3', 'HELP WITHOUT AN EXCHANGE', g3['p_post'] - 0.3, g3['p_out_c'] + 0.4, CAM_L,
+             (89, 'g3', 'HELP WITHOUT AN EXCHANGE', g3['p_post'] - 0.3, g3['p_out_c'] + 0.4, CAM_L,
               lambda: [pring('X4', g3['dig'], 99, GOLD, 1.0, True), ppin('X4', 'DIG', g3['dig'], g3['p_out'], 'gold', 24),
                        pring('X3', g3['help'], 99, GOLD, 1.0)] + fx.help_area(1.3, 2.7, g3['help'], g3['recover'] + 0.3, 1.0),
               'CONTROLLED HELP · DIG · RECOVER · CONTESTED')]
@@ -509,13 +536,13 @@ def build(words, voice, music=None):
         item('badge', tg + 0.1, t1, text='ANALYSIS · SLOW MOTION', tone='white')
         item('caption', tg + 0.4, t1, text=cap)
     # possession 4: late scram (game speed) -> freeze on the mistake -> the corrected version (game speed + overlays)
-    k = 85
+    k = 90
     t0, t1 = seg(k)
-    ts = W(85, 'Then')
+    ts = W(90, 'Then')
     DG = DUR['g4a']
     tga = r3(min(t0 + DG + 0.2, ts - 1.8))
     clip('12-g4a', t0, tga, 'g4a', [(t0, 0.0), (t0 + DG, DG)], same(CAM_L, t0, tga), std('g4a', t0, tga))
-    item('name', S(k), min(tga, W(85, 'scores.') + 0.8), text='LATE SCRAM', sub='game speed', kicker='POSSESSION 4', tone='red')
+    item('name', S(k), min(tga, W(90, 'scores.') + 0.8), text='LATE SCRAM', sub='game speed', kicker='POSSESSION 4', tone='red')
     item('badge', t0 + 0.1, tga, text='GAME SPEED', tone='white')
     clip('12-g4af', tga, ts - 0.3, 'g4a', [(tga, g4a['between'] - 0.3), (tga + 0.6, g4a['between']), (ts - 0.3, g4a['between'] + 0.0001)],
          [key(tga, push(CAM_L, 0.9)), key(ts - 0.3, push(CAM_L, 0.86), 'linear')],
@@ -530,14 +557,14 @@ def build(words, voice, music=None):
     item('caption', tb + 0.5, t1, text='EARLY CALL · THE BALL IS AWAY · MISMATCH GONE')
 
     # summary + outro
-    t0 = seg(86)[0]
-    cut['outro'] = r3(S(87) - 0.35)
+    t0 = seg(91)[0]
+    cut['outro'] = r3(S(92) - 0.35)
     t1 = cut['outro']
     clip('12-sum', t0, t1, 'g4b', [(t0, DUR['g4b']), (t1, DUR['g4b'])], same(CAM_SUM, t0, t1, 0.96), markers(t0, t1))
     item('summary', t0 + 0.1, t1 + 0.4, heading='MISMATCH DEFENSE', items=[
-        {'text': 'RECOGNIZE THE REAL THREAT', 'at': r3(W(86, 'Recognize') - 0.1)}, {'text': 'COMMUNICATE EARLY', 'at': r3(W(86, 'Communicate') - 0.1)},
-        {'text': 'EXCHANGE AT THE RIGHT MOMENT', 'at': r3(W(86, 'Exchange') - 0.1)}, {'text': 'PROTECT THE IMMEDIATE PASS', 'at': r3(W(86, 'Protect') - 0.1)},
-        {'text': 'STAY BALANCED', 'at': r3(W(86, 'Stay') - 0.1)}, {'text': 'ADAPT TO THE OFFENSE', 'at': r3(W(86, 'adapt') - 0.1)}])
+        {'text': 'RECOGNIZE THE REAL THREAT', 'at': r3(W(91, 'Recognize') - 0.1)}, {'text': 'COMMUNICATE EARLY', 'at': r3(W(91, 'Communicate') - 0.1)},
+        {'text': 'EXCHANGE AT THE RIGHT MOMENT', 'at': r3(W(91, 'Exchange') - 0.1)}, {'text': 'PROTECT THE IMMEDIATE PASS', 'at': r3(W(91, 'Protect') - 0.1)},
+        {'text': 'STAY BALANCED', 'at': r3(W(91, 'Stay') - 0.1)}, {'text': 'ADAPT TO THE OFFENSE', 'at': r3(W(91, 'adapt') - 0.1)}])
     clip('12-end', t1, END, 'g4b', [(t1, DUR['g4b']), (END, DUR['g4b'])], [key(t1, CAM_MAIN), key(END, CAM_MAIN)])
     item('outro', t1, END, line1='E2A LEARN', line2='MORE THAN A GAME')
 
