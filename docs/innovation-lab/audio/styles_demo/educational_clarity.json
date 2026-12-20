@@ -1,0 +1,175 @@
+{
+ "template": "educational_clarity",
+ "label": "Educational clarity (one idea per sentence, every term defined)",
+ "narrator": {
+  "voice_name": "Nathaniel - Live Football Commentator",
+  "voice_id": "9rR45HW0vcBmpCbkc4m9",
+  "model_id": "eleven_v4",
+  "generations_count": 1,
+  "voice_settings": "NOT SET (owner rule; connector defaults)",
+  "source": "config/e2a-narrator-default.json + CLAUDE.md rules 1 and 8"
+ },
+ "prompt": "[clear teacher, friendly, measured] The defense traps the ball, and the big rolls free. Most players miss it. [slower, confident teaching] Watch the LOW man. He decides everything.",
+ "script_json": {
+  "flow": "continuous",
+  "lines": [
+   [
+    "tag:clear teacher, friendly, measured",
+    "The defense traps the ball, and the big rolls free."
+   ],
+   [
+    "setup",
+    "Most players miss it."
+   ],
+   [
+    "tag!slower, confident teaching",
+    "Watch the LOW man."
+   ],
+   [
+    "close",
+    "He decides everything."
+   ]
+  ]
+ },
+ "sheet": [
+  {
+   "n": 1,
+   "phase": "hook",
+   "intensity": 2.7,
+   "words": 10,
+   "emphasis": null,
+   "pause_after": {
+    "how": "full_stop",
+    "s": [
+     0.35,
+     0.6
+    ]
+   },
+   "tag": "clear teacher, friendly, measured",
+   "text": "The defense traps the ball, and the big rolls free.",
+   "delivery": "clear promise"
+  },
+  {
+   "n": 2,
+   "phase": "setup",
+   "intensity": 2.0,
+   "words": 4,
+   "emphasis": null,
+   "pause_after": {
+    "how": "full_stop",
+    "s": [
+     0.35,
+     0.6
+    ]
+   },
+   "tag": null,
+   "text": "Most players miss it.",
+   "delivery": "friendly, measured"
+  },
+  {
+   "n": 3,
+   "phase": "lesson",
+   "intensity": 3.0,
+   "words": 4,
+   "emphasis": "low",
+   "pause_after": {
+    "how": "full_stop",
+    "s": [
+     0.35,
+     0.6
+    ]
+   },
+   "tag": "slower, confident teaching",
+   "text": "Watch the LOW man.",
+   "delivery": "confident summary"
+  },
+  {
+   "n": 4,
+   "phase": "close",
+   "intensity": 3.0,
+   "words": 3,
+   "emphasis": null,
+   "pause_after": null,
+   "tag": null,
+   "text": "He decides everything.",
+   "delivery": "recap"
+  }
+ ],
+ "words": 21,
+ "pace_wpm": [
+  140,
+  165
+ ],
+ "estimated_s": [
+  8.3,
+  10.4
+ ],
+ "hook": {
+  "power": 3,
+  "max_words": 14,
+  "devices": [
+   "the learning goal as a promise",
+   "a common misconception"
+  ],
+  "example": "By the end of this lesson, you'll never confuse help and recover again."
+ },
+ "close": {
+  "type": "recap + next lesson",
+  "example": "Help, read, recover. Next lesson, we add the closeout."
+ },
+ "turn_sentence": 3,
+ "checks": {
+  "tags": 2,
+  "tags_ok": true,
+  "tag_words_ok": true,
+  "no_forbidden": true,
+  "caps_ok": true,
+  "narrator_py_match": true,
+  "narrator_check": true,
+  "caps_budget_ok": true,
+  "max_words_ok": true
+ },
+ "warnings": [],
+ "note": "Direction only. Generate ONE take via tools/narrator.py params (owner approval for credits), then e2a_script_integrity.py with real STT and e2a_narration_validator.py. No pauses are inserted afterwards.",
+ "prompt_per_phrase_EXPERIMENT": "[clear promise] The defense traps the ball, and the big rolls free. [friendly, measured] Most players miss it. [confident summary] Watch the LOW man. [recap] He decides everything.",
+ "experiment_tags": 4,
+ "style": "educational_clarity",
+ "controls": {
+  "intensity": 2,
+  "pace": "even, slowest of the reel styles",
+  "emphasis": "the term being defined, max 2 CAPS",
+  "pauses": "full stop after each definition (0.35-0.6 s), commas between list items",
+  "tension": 1,
+  "surprise": 1,
+  "mystery": 1,
+  "energy": 2,
+  "emotional_shifts": "explaining -> confident summary at the lesson line",
+  "sentence_endings": "full stops, falling; questions only as a check for understanding (max 1)"
+ },
+ "data_basis": {
+  "takes": [
+   "e2al002",
+   "e2al008",
+   "e2al012"
+  ],
+  "measured": "WPM 153-169 (median 158); articulation ~= WPM (very few long gaps: pause share 0.03); lowest F0 (133-142 Hz) and lowest F0 std (4.1 st); 6-9 words/sentence. Scribe word ends absorb gaps, so pause medians (0.05-0.12 s) under-read"
+ },
+ "rewrite_changes": [
+  "comma splice -> full stop (beat before the payoff): 'Watch the low man, he decides everything.' -> ['Watch the low man.', 'He decides everything.']"
+ ],
+ "source_text": "The defense traps the ball, and the big rolls free. Most players miss it. Watch the low man, he decides everything.\n",
+ "wpm_target": [
+  140,
+  165
+ ],
+ "chars": {
+  "total": 180,
+  "tags": 65,
+  "spoken": 115
+ },
+ "ok": true,
+ "estimated_s_at_target": [
+  7.6,
+  9.0
+ ]
+}

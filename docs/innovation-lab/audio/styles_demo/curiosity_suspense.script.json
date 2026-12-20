@@ -1,0 +1,25 @@
+{
+ "flow": "continuous",
+ "lines": [
+  [
+   "tag:intriguing, confident, quick",
+   "The defense traps the ball."
+  ],
+  [
+   "setup",
+   "The big rolls free."
+  ],
+  [
+   "reveal",
+   "Most players miss it."
+  ],
+  [
+   "tag!excited, energetic reveal",
+   "Watch the LOW man."
+  ],
+  [
+   "close",
+   "He decides everything."
+  ]
+ ]
+}
