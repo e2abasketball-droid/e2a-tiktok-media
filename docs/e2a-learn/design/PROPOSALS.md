@@ -132,7 +132,7 @@ for red caption sub-lines)**, light red #FF8F84 on navy 7.6:1 (used by the propo
   bottom-centre: SLOW MOTION / FREEZE / REWIND / FAST FORWARD; hidden at real time.
 - **Enable**: `design.playback = true`.
 - **Evidence**: `P08_004_62.3` (crawl reads FREEZE, agreeing with the hand-placed badge), `P08_020_104.5`.
-  **Why only promising**: duplicates hand-placed badges where they exist; adopt only together with a rule "no state badges".
+  **Why only promising**: duplicates hand-placed badges where they exist (visible in `PACK_after.mp4`: pill FREEZE + badge FREEZE); adopt only together with a rule "no state badges".
 
 ## P09 — Smart cuts: match cut vs brand wipe — DISCARDED as a general rule
 - **Hypothesis**: hard cuts between camera rigs flip orientation. `CutWipe.tsx` classifies every boundary from the engine
