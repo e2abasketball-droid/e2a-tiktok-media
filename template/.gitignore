@@ -17,3 +17,7 @@ public/elevcurry/*.wav
 public/elevcurry/*.mp3
 # elevcurry V2: unlicensed broadcast compilation, third-party photo cut-out, team mark and 3D plates never committed
 public/elevcurry/v2/
+
+# E2A Mindset EP09: third-party photos (Commons), music, voice take and rendered plates never in the public repo
+public/m09/
+tactical/episodes/mindset09/voice/*.mp3
