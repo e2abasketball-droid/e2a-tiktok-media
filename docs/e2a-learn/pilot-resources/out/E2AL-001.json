@@ -177,6 +177,8 @@
      }
     ]
    },
+   "time": "6 min",
+   "success": "Five clean shifts in a row on the coach's call.",
    "diagram_file": "E2AL-001_drill1.svg"
   },
   {
@@ -320,6 +322,8 @@
      }
     ]
    },
+   "time": "8-10 min",
+   "success": "7 of 10 correct high-post reads.",
    "diagram_file": "E2AL-001_drill2.svg"
   },
   {
@@ -439,6 +443,8 @@
      }
     ]
    },
+   "time": "10-12 min",
+   "success": "Offense scores or gets a clean look in 6 of 10 possessions.",
    "diagram_file": "E2AL-001_drill3.svg"
   }
  ],
@@ -493,5 +499,57 @@
    "answer": 1,
    "why": "An out-of-control closeout is beaten with a drive into the gap. Two defenders have to stop the ball, and the next pass is open."
   }
- ]
+ ],
+ "prerequisites": [
+  "The 2-3 Zone Defense (E2AL-002): know what each zone defender does",
+  "Catch-and-shoot and pivot footwork"
+ ],
+ "coach_guide": {
+  "when": "When your team first meets a zone, after players can catch, face and pass with two hands.",
+  "simplify": "5v0 gap shifts on the coach's call, then only the top two defenders live.",
+  "harder": "Live 2-3 at full intensity, add a shot clock and require the ball to touch both sides before a shot."
+ },
+ "batch": "pilot (CP-02)",
+ "chapters": [
+  {
+   "t": 14.7,
+   "title": "UNDERSTANDING THE 2-3 ZONE",
+   "tc": "0:14"
+  },
+  {
+   "t": 67.2,
+   "title": "IDENTIFYING THE WEAK SPOTS",
+   "tc": "1:07"
+  },
+  {
+   "t": 94.0,
+   "title": "OFFENSIVE SPACING",
+   "tc": "1:34"
+  },
+  {
+   "t": 129.3,
+   "title": "THE HIGH POST & THE SHORT CORNER",
+   "tc": "2:09"
+  },
+  {
+   "t": 170.1,
+   "title": "BALL REVERSAL & OVERLOADING",
+   "tc": "2:50"
+  },
+  {
+   "t": 215.1,
+   "title": "READING THE DEFENSE",
+   "tc": "3:35"
+  },
+  {
+   "t": 250.8,
+   "title": "A COMPLETE POSSESSION",
+   "tc": "4:10"
+  }
+ ],
+ "review_notes": [
+  "This is a common version of the 2-3; coaches adjust details, so teach players to read, not to memorise."
+ ],
+ "schema": "e2a.learn.lesson/v2",
+ "status": "REVIEW_REQUIRED (coach review pending)"
 }

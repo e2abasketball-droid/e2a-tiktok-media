@@ -1,0 +1,451 @@
+{
+ "id": "E2AL-016",
+ "title": "Closeouts and Defensive Footwork",
+ "version": "V2",
+ "level": "Beginner",
+ "category": "Individual & Team Defense",
+ "paths": [
+  "young players",
+  "youth coaches"
+ ],
+ "prerequisites": [
+  "None: this is a foundation lesson."
+ ],
+ "summary": {
+  "principles": [
+   "Everything starts with the stance: feet wide, knees bent, hips low, weight on the balls of the feet.",
+   "Slide to stay in front, turn and run to recover, then slide again.",
+   "Sprint the first two thirds of a closeout, then chop.",
+   "Arrive at an arm's length, balanced, on an angle.",
+   "Close out to the player: tight on shooters, short on non-shooters."
+  ],
+  "objectives": [
+   "Contest the shot without giving up the straight-line drive.",
+   "Push the drive into the help.",
+   "Help and still recover."
+  ],
+  "player_reads": [
+   "Excellent shooter: close out tight, high hand at his shooting pocket.",
+   "Non-shooter: close out short, protect the lane.",
+   "Quick driver: stop earlier, a step further away, take away his strong hand.",
+   "Triple threat: arm's length, respect both, don't bite on the jab.",
+   "Long rotation: turn and run, start chopping earlier, arrive a little short with a high hand."
+  ],
+  "responsibilities": {
+   "Closeout defender": "Sprint, chop, arrive balanced on the right angle and distance.",
+   "Helper": "Help with your feet and keep your man in your vision.",
+   "Low man": "Waiting where the closeout pushes the drive."
+  },
+  "common_mistakes": [
+   "Overrunning the shooter.",
+   "Closing out without balance.",
+   "Straight-line closeout: straight drive to the rim.",
+   "Upright stance.",
+   "Poor angle: the middle is wide open."
+  ],
+  "defensive_responses": [
+   "Close out from the middle side: the drive goes baseline into the help.",
+   "Some teams force baseline, others middle: know your team's rule."
+  ],
+  "coaching_points": [
+   "Never cross your feet when sliding.",
+   "Chest in front of the ball, head level.",
+   "Weight back on arrival so you can still slide."
+  ]
+ },
+ "coach_guide": {
+  "when": "First weeks of the season, before any help-defense concept. Revisit before every new coverage.",
+  "simplify": "Closeouts with no live attacker (to a cone), then attacker who may only shoot.",
+  "harder": "Live 1v1 from the closeout, then 2v2 with a help-and-recover, then the long rotation from the low-man spot."
+ },
+ "drills": [
+  {
+   "name": "Sprint-Chop Closeout Lines",
+   "stage": "Introductory",
+   "objective": "Sprint two thirds, chop, arrive at an arm's length balanced.",
+   "players": "Pairs, any number",
+   "space": "Half court, wings and corners",
+   "time": "5-6 min",
+   "organization": "Defender under the rim with the ball, attacker at a wing or corner spot.",
+   "development": "Defender passes and closes out. Coach checks the distance (arm's length), hand high, weight back, angle from the middle.",
+   "rules": [
+    "Attacker may only catch and shoot in round 1.",
+    "Feet crossed or arriving upright = repeat."
+   ],
+   "corrections": [
+    "Chop earlier.",
+    "Hips low on arrival.",
+    "Come in on an angle."
+   ],
+   "progressions": [
+    "Attacker may shoot or make one drive.",
+    "Coach shows \"shooter\" or \"driver\" card before the pass."
+   ],
+   "success": "8 of 10 arrivals balanced at the right distance.",
+   "diagram": {
+    "title": "Closeout from the middle side",
+    "players": [
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       5.0,
+       6.2
+      ],
+      "ball": true
+     },
+     {
+      "id": "1",
+      "team": "X",
+      "at": [
+       1.0,
+       2.4
+      ]
+     }
+    ],
+    "cones": [
+     [
+      3.8,
+      5.0
+     ]
+    ],
+    "arrows": [
+     {
+      "type": "defense",
+      "pts": [
+       [
+        1.0,
+        2.4
+       ],
+       [
+        2.6,
+        4.0
+       ],
+       [
+        4.0,
+        5.3
+       ]
+      ],
+      "color": "red"
+     },
+     {
+      "type": "cut",
+      "pts": [
+       [
+        5.0,
+        6.2
+       ],
+       [
+        6.4,
+        2.2
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-016_drill1.svg"
+  },
+  {
+   "name": "Read the Attacker 1v1",
+   "stage": "Decision making",
+   "objective": "Close out to the player: tight on shooters, short on non-shooters, strong hand on drivers.",
+   "players": "1v1 + coach passer",
+   "space": "Half court",
+   "time": "8 min",
+   "organization": "Attacker wears a bib colour: gold = shooter, white = driver, navy = triple threat.",
+   "development": "Coach passes from the top; defender closes out according to the bib, then plays live 1v1 for 2 dribbles.",
+   "rules": [
+    "Open catch-and-shoot by a gold bib = 2 points to offense.",
+    "Straight-line drive to the rim = 2 points to offense."
+   ],
+   "corrections": [
+    "Shooter: high hand at the pocket.",
+    "Driver: stop a step further away.",
+    "Don't bite on the jab."
+   ],
+   "progressions": [
+    "Hidden bib: read the attacker's stance instead.",
+    "Add a low man: close out to push baseline."
+   ],
+   "success": "Defender wins 6 of 10 possessions.",
+   "diagram": {
+    "title": "Shooter vs driver: distance changes",
+    "players": [
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       -5.0,
+       6.2
+      ],
+      "ball": true
+     },
+     {
+      "id": "2",
+      "team": "X",
+      "at": [
+       -4.4,
+       5.5
+      ]
+     },
+     {
+      "id": "3",
+      "team": "O",
+      "at": [
+       5.0,
+       6.2
+      ],
+      "ball": false
+     },
+     {
+      "id": "3",
+      "team": "X",
+      "at": [
+       3.6,
+       4.9
+      ]
+     }
+    ],
+    "zones": [
+     {
+      "at": [
+       -5.0,
+       6.2
+      ],
+      "r": 1.0,
+      "label": "tight"
+     },
+     {
+      "at": [
+       5.0,
+       6.2
+      ],
+      "r": 1.6,
+      "label": "short"
+     }
+    ]
+   },
+   "diagram_file": "E2AL-016_drill2.svg"
+  },
+  {
+   "name": "Help, Recover, Close Out 3v3",
+   "stage": "Competitive / game situation",
+   "objective": "Help on the drive, recover on the kick-out, every closeout under control.",
+   "players": "3v3",
+   "space": "Half court",
+   "time": "10 min",
+   "organization": "Top, wing, corner on one side. Drives allowed from any spot.",
+   "development": "Live 3v3. On every drive the nearest helper stops the ball and recovers on the kick-out; the long rotation (corner) uses turn-and-run then chop.",
+   "rules": [
+    "Clean look after a closeout = 1 point to offense.",
+    "Stop = 1 point to defense; first to 5."
+   ],
+   "corrections": [
+    "Help with your feet, keep your man in vision.",
+    "Arrive a little short on the long rotation, high hand."
+   ],
+   "progressions": [
+    "4v4 with a low man.",
+    "Offense must make one extra pass before shooting."
+   ],
+   "success": "Defense reaches 5 first.",
+   "diagram": {
+    "title": "Help and short closeout",
+    "players": [
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       0,
+       8.6
+      ],
+      "ball": true
+     },
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       5.0,
+       6.2
+      ],
+      "ball": false
+     },
+     {
+      "id": "2",
+      "team": "X",
+      "at": [
+       2.2,
+       5.6
+      ]
+     },
+     {
+      "id": "1",
+      "team": "X",
+      "at": [
+       0.0,
+       7.4
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "dribble",
+      "pts": [
+       [
+        0,
+        8.6
+       ],
+       [
+        1.4,
+        6.4
+       ]
+      ]
+     },
+     {
+      "type": "pass",
+      "pts": [
+       [
+        1.4,
+        6.4
+       ],
+       [
+        5.0,
+        6.2
+       ]
+      ]
+     },
+     {
+      "type": "defense",
+      "pts": [
+       [
+        2.2,
+        5.6
+       ],
+       [
+        4.2,
+        5.8
+       ]
+      ],
+      "color": "red"
+     }
+    ]
+   },
+   "diagram_file": "E2AL-016_drill3.svg"
+  }
+ ],
+ "quiz": [
+  {
+   "situation": "The dribbler explodes past your slide.",
+   "options": [
+    "Keep sliding",
+    "Turn your hips, run to cut him off, then sit back down",
+    "Reach for the ball"
+   ],
+   "answer": 1,
+   "why": "Sliding is too slow against an explosive dribbler: turn and run to recover, then slide again."
+  },
+  {
+   "situation": "Closing out to an excellent shooter.",
+   "options": [
+    "Close out short, protect the lane",
+    "Close out tight with a high hand at his shooting pocket",
+    "Stay in the help"
+   ],
+   "answer": 1,
+   "why": "Against an excellent shooter the shot is the danger: tight, high hand, weight back so you can still slide."
+  },
+  {
+   "situation": "Closing out to a player who does not shoot.",
+   "options": [
+    "Close out short: give space and protect the lane",
+    "Jump at him",
+    "Leave him completely"
+   ],
+   "answer": 0,
+   "why": "Against a non-shooter, close out short: if he shoots from there, that is the shot you want him to take."
+  },
+  {
+   "situation": "You close out from the middle side.",
+   "options": [
+    "The drive is pushed baseline, into the help",
+    "The drive goes to the middle",
+    "It makes no difference"
+   ],
+   "answer": 0,
+   "why": "Closing out from the middle pushes the attacker baseline, where the low man waits (if your team forces baseline)."
+  },
+  {
+   "situation": "Long rotation to the far corner after the low man helped.",
+   "options": [
+    "Slide all the way",
+    "Turn and run, start chopping earlier, arrive a little short with a high hand",
+    "Sprint at full speed into him"
+   ],
+   "answer": 1,
+   "why": "Over that distance don't slide; turn and run, chop early, arrive a little short and take away the three first."
+  }
+ ],
+ "batch": "batch 2 (night V002)",
+ "chapters": [
+  {
+   "t": 12.1,
+   "title": "INTRO",
+   "tc": "0:12"
+  },
+  {
+   "t": 33.9,
+   "title": "THE STANCE",
+   "tc": "0:33"
+  },
+  {
+   "t": 59.2,
+   "title": "FOOTWORK",
+   "tc": "0:59"
+  },
+  {
+   "t": 88.0,
+   "title": "THE CONTROLLED CLOSEOUT",
+   "tc": "1:28"
+  },
+  {
+   "t": 117.2,
+   "title": "AGAINST A SHOOTER",
+   "tc": "1:57"
+  },
+  {
+   "t": 136.9,
+   "title": "AGAINST A DRIVER",
+   "tc": "2:16"
+  },
+  {
+   "t": 168.3,
+   "title": "INFLUENCING DIRECTION",
+   "tc": "2:48"
+  },
+  {
+   "t": 190.8,
+   "title": "RECOVERING AFTER HELPING",
+   "tc": "3:10"
+  },
+  {
+   "t": 209.6,
+   "title": "THE LONG ROTATION",
+   "tc": "3:29"
+  },
+  {
+   "t": 234.5,
+   "title": "COMMON MISTAKES",
+   "tc": "3:54"
+  },
+  {
+   "t": 281.7,
+   "title": "KEY TAKEAWAYS",
+   "tc": "4:41"
+  }
+ ],
+ "review_notes": [
+  "Some teams force baseline, others middle: know your team's rule."
+ ],
+ "schema": "e2a.learn.lesson/v2",
+ "status": "REVIEW_REQUIRED (coach review pending)"
+}

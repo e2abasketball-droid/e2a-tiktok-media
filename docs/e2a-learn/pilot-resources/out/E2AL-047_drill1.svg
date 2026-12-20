@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 546 546" width="546" height="546" font-family="Inter, Arial, sans-serif">
+<defs><marker id="hg" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="5" orient="auto" viewBox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#C9A24D"/></marker><marker id="hw" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="5" orient="auto" viewBox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#FFFFFF"/></marker><marker id="hr" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="5" orient="auto" viewBox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#E5483A"/></marker></defs>
+<rect width="100%" height="100%" fill="#07142d"/>
+<text x="18" y="24" fill="#FFFFFF" font-size="16" font-weight="700">Arrive as the giver plants, shoulder to shoulder</text>
+<rect x="18.0" y="52.0" width="510.0" height="476.0" fill="#0B1C3D" stroke="#8FA3C7" stroke-width="2"/>
+<rect x="189.7" y="330.8" width="166.6" height="197.2" fill="#13284f" stroke="#8FA3C7" stroke-width="2"/>
+<circle cx="273.0" cy="330.8" r="61.2" fill="none" stroke="#8FA3C7" stroke-width="2"/>
+<line x1="48.6" y1="528.0" x2="48.6" y2="426.3" stroke="#8FA3C7" stroke-width="2"/>
+<line x1="497.4" y1="528.0" x2="497.4" y2="426.3" stroke="#8FA3C7" stroke-width="2"/>
+<path d="M 48.6 426.3 A 229.5 229.5 0 0 1 497.4 426.3" fill="none" stroke="#8FA3C7" stroke-width="2"/>
+<line x1="242.4" y1="487.2" x2="303.6" y2="487.2" stroke="#FFFFFF" stroke-width="3"/>
+<circle cx="273.0" cy="474.5" r="7.8" fill="none" stroke="#C9A24D" stroke-width="2.5"/>
+<path d="M 293.4 249.2 L 305.4 258.0 L 321.7 252.5 L 332.2 266.1 L 347.0 265.3" fill="none" stroke="#C9A24D" stroke-width="3" marker-end="url(#hg)"/>
+<path d="M 454.7 359.4 L 429.4 324.0 L 354.6 242.4 L 286.6 276.4" fill="none" stroke="#C9A24D" stroke-width="3" marker-end="url(#hg)"/>
+<circle cx="361.4" cy="269.6" r="12" fill="#FFFFFF" stroke="#C9A24D" stroke-width="2.5"/>
+<text x="361.4" y="274.6" fill="#0B1C3D" font-size="14" font-weight="700" text-anchor="middle">5</text>
+<circle cx="373.4" cy="258.6" r="5" fill="#E8842A" stroke="#0B1C3D"/>
+<circle cx="463.4" cy="371.6" r="12" fill="#FFFFFF" stroke="#C9A24D" stroke-width="2.5"/>
+<text x="463.4" y="376.6" fill="#0B1C3D" font-size="14" font-weight="700" text-anchor="middle">2</text>
+</svg>

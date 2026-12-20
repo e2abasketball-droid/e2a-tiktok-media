@@ -1,0 +1,474 @@
+{
+ "id": "E2AL-038",
+ "title": "Transition Defense",
+ "version": "V2",
+ "level": "Intermediate",
+ "category": "Individual & Team Defense",
+ "paths": [
+  "youth coaches",
+  "advanced coaches",
+  "young players"
+ ],
+ "prerequisites": [
+  "Closeouts and Defensive Footwork (E2AL-016)",
+  "Help Defense & Rotations (E2AL-009)"
+ ],
+ "summary": {
+  "principles": [
+   "Transition defense starts on offense: floor balance.",
+   "Recognise the change of possession, then run.",
+   "Priorities: sprint back, protect the basket, stop or delay the ball, find the threats, communicate and recover.",
+   "Jobs depend on position, not on numbers.",
+   "The emergency ends when the ball is stopped and everyone is guarded."
+  ],
+  "objectives": [
+   "Win the first two seconds.",
+   "Protect the rim first, then find the shooters.",
+   "Delay until the trailers arrive."
+  ],
+  "player_reads": [
+   "First back: run to the paint.",
+   "Next: pick up the ball early and slow it down.",
+   "2-on-1: start in the paint, fake at the ball, then drop.",
+   "3-on-2 tandem: top stops the ball, bottom protects the rim; pass to the wing: bottom takes it, top drops.",
+   "Trailing: sprint straight to the paint, look over your shoulder, take the open attacker near you."
+  ],
+  "responsibilities": {
+   "Back players (1-2)": "Above the ball when the shot goes up.",
+   "Rebounders (2-3)": "Crash, then sprint back.",
+   "First defender back": "Takes the rim, whoever he is.",
+   "Last defender back": "Finds the trailer."
+  },
+  "common_mistakes": [
+   "Complaining to the referee.",
+   "Watching the ball after a turnover.",
+   "Two defenders chasing the ball.",
+   "Nobody protecting the basket.",
+   "Searching for your own man too early.",
+   "Ignoring the trailer.",
+   "Uncontrolled closeouts.",
+   "Poor floor balance."
+  ],
+  "defensive_responses": [
+   "Live-ball turnover: the most dangerous change of possession.",
+   "Corner runners, trailers and early wing passes: paint first, then out.",
+   "Cross-match: keep it while the attack is fast; switch back only when the ball stops."
+  ],
+  "coaching_points": [
+   "More rebounders = more second chances and more risk the other way: it is a trade-off.",
+   "Do not run across the court to find your own man.",
+   "Talk on every pass: \"Ball. Basket.\""
+  ]
+ },
+ "coach_guide": {
+  "when": "Early in the season together with offensive rebounding rules; revisit when the team gives up easy baskets after turnovers.",
+  "simplify": "Start with 2-on-1 and 3-on-2 from half court with a defensive head start.",
+  "harder": "Full-court 3-on-2 with trailers, then 5v5 from a missed shot, a live-ball turnover and a quick inbound."
+ },
+ "drills": [
+  {
+   "name": "2-on-1 Rim Protector",
+   "stage": "Introductory",
+   "objective": "Protect the basket and buy time: fake at the ball, then drop.",
+   "players": "2 attackers vs 1 defender (+1 trailer)",
+   "space": "Full court",
+   "time": "6 min",
+   "organization": "Two attackers start at half court, defender in the paint.",
+   "development": "Attackers attack at speed; defender starts balanced between ball and basket, fakes, drops, contests without fouling. A trailer defender starts 2 s late.",
+   "rules": [
+    "Foul on the finish = 2 points to offense.",
+    "Score before the trailer arrives = 1, after = 2 for the defense."
+   ],
+   "corrections": [
+    "Don't commit too soon.",
+    "Make him decide early."
+   ],
+   "progressions": [
+    "Trailer starts 1 s late.",
+    "Attackers start from the far free-throw line."
+   ],
+   "success": "Defense forces a decision before the restricted area in 7 of 10.",
+   "diagram": {
+    "title": "2-on-1: fake and drop",
+    "players": [
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       0.6,
+       9.6
+      ],
+      "ball": true
+     },
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       -3.6,
+       8.6
+      ],
+      "ball": false
+     },
+     {
+      "id": "1",
+      "team": "X",
+      "at": [
+       0.0,
+       3.6
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "dribble",
+      "pts": [
+       [
+        0.6,
+        9.6
+       ],
+       [
+        0.4,
+        7.0
+       ]
+      ]
+     },
+     {
+      "type": "defense",
+      "pts": [
+       [
+        0.0,
+        3.6
+       ],
+       [
+        0.2,
+        4.8
+       ],
+       [
+        -0.4,
+        2.8
+       ]
+      ],
+      "color": "red"
+     }
+    ]
+   },
+   "diagram_file": "E2AL-038_drill1.svg"
+  },
+  {
+   "name": "3-on-2 Tandem",
+   "stage": "Decision making",
+   "objective": "Top stops the ball, bottom protects the rim, rotate on the pass and talk.",
+   "players": "3 attackers vs 2 defenders (+2 trailers)",
+   "space": "Full court",
+   "time": "8-10 min",
+   "organization": "Tandem in the paint; three attackers start at half court.",
+   "development": "Top stops the ball at the free-throw line; on the pass to the wing the bottom takes the ball and the top drops to the basket. Trailers join after 3 s.",
+   "rules": [
+    "Defenders must call \"ball\" and \"basket\" on every pass.",
+    "Layup = 2 to offense, contested jumper = 1 to defense."
+   ],
+   "corrections": [
+    "Delay until the trailers arrive.",
+    "Make the shot hard: two cannot guard everything."
+   ],
+   "progressions": [
+    "Attackers may make an extra pass.",
+    "Trailers join after 2 s."
+   ],
+   "success": "No layup in 6 of 10 possessions.",
+   "diagram": {
+    "title": "Pass to the wing: bottom takes the ball, top drops",
+    "players": [
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       0.0,
+       8.2
+      ],
+      "ball": false
+     },
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       -4.9,
+       6.6
+      ],
+      "ball": true
+     },
+     {
+      "id": "3",
+      "team": "O",
+      "at": [
+       4.9,
+       6.8
+      ],
+      "ball": false
+     },
+     {
+      "id": "1",
+      "team": "X",
+      "at": [
+       -0.6,
+       5.6
+      ]
+     },
+     {
+      "id": "2",
+      "team": "X",
+      "at": [
+       -1.8,
+       3.6
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "pass",
+      "pts": [
+       [
+        0.0,
+        8.2
+       ],
+       [
+        -4.9,
+        6.6
+       ]
+      ]
+     },
+     {
+      "type": "defense",
+      "pts": [
+       [
+        -1.8,
+        3.6
+       ],
+       [
+        -4.0,
+        5.2
+       ]
+      ],
+      "color": "red"
+     },
+     {
+      "type": "defense",
+      "pts": [
+       [
+        -0.6,
+        5.6
+       ],
+       [
+        -0.8,
+        2.6
+       ]
+      ],
+      "color": "red"
+     }
+    ]
+   },
+   "diagram_file": "E2AL-038_drill2.svg"
+  },
+  {
+   "name": "Change of Possession 5v5",
+   "stage": "Competitive / game situation",
+   "objective": "Recognise, sprint to the paint, stop the ball, find the shooters, match up, organise.",
+   "players": "5v5",
+   "space": "Full court",
+   "time": "12 min",
+   "organization": "Offense runs half-court sets; coach blows the whistle to create a turnover, a long rebound or a quick inbound.",
+   "development": "On the whistle the ball goes to the other team immediately. The defense must stop the ball and get everyone guarded before the attack organises.",
+   "rules": [
+    "Transition basket = 2 points to the attack + 1 bonus.",
+    "Defense \"organised\" (ball stopped, all guarded) = 1 point."
+   ],
+   "corrections": [
+    "Turn and run, do not watch.",
+    "Take the nearest threat; switch back only when the ball stops."
+   ],
+   "progressions": [
+    "Coach throws a live-ball \"steal\" to a random player.",
+    "Floor-balance rule: 2 back on every shot."
+   ],
+   "success": "Defense organises in 6 of 10 changes.",
+   "diagram": {
+    "title": "First back: run to the paint",
+    "players": [
+     {
+      "id": "1",
+      "team": "X",
+      "at": [
+       0.0,
+       2.8
+      ]
+     },
+     {
+      "id": "2",
+      "team": "X",
+      "at": [
+       0.6,
+       7.6
+      ]
+     },
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       0.6,
+       9.2
+      ],
+      "ball": true
+     },
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       -5.2,
+       7.8
+      ],
+      "ball": false
+     },
+     {
+      "id": "3",
+      "team": "O",
+      "at": [
+       5.0,
+       6.2
+      ],
+      "ball": false
+     }
+    ],
+    "arrows": [
+     {
+      "type": "defense",
+      "pts": [
+       [
+        0.4,
+        9.8
+       ],
+       [
+        0.0,
+        2.8
+       ]
+      ],
+      "color": "red"
+     }
+    ]
+   },
+   "diagram_file": "E2AL-038_drill3.svg"
+  }
+ ],
+ "quiz": [
+  {
+   "situation": "A shot goes up. How many players stay back in a balanced floor?",
+   "options": [
+    "None, everybody crashes",
+    "One or two, above the ball",
+    "All five back"
+   ],
+   "answer": 1,
+   "why": "Send two or three to the glass, keep one or two back above the ball: it is a trade-off."
+  },
+  {
+   "situation": "Live-ball turnover. You are the nearest defender to your basket.",
+   "options": [
+    "Chase the ball",
+    "Sprint to the paint",
+    "Find your own man"
+   ],
+   "answer": 1,
+   "why": "The first defender back runs to the paint: the basket comes first."
+  },
+  {
+   "situation": "2-on-1. You are the only defender.",
+   "options": [
+    "Commit to the ball early",
+    "Start in the paint, fake at the ball, then drop",
+    "Stay with the non-ball player"
+   ],
+   "answer": 1,
+   "why": "Protect the basket and buy time. Commit too soon and one pass makes it a layup."
+  },
+  {
+   "situation": "After a turnover you, a guard, end up on their center while the attack is still fast.",
+   "options": [
+    "Run to find your own man",
+    "Keep the cross-match until the ball stops",
+    "Leave the center"
+   ],
+   "answer": 1,
+   "why": "Keep the cross-match while the attack is fast; call the switch when the ball stops, never while the ball is attacking."
+  },
+  {
+   "situation": "Early offense: corner runner and a trailer at the top.",
+   "options": [
+    "Paint first, then find the shooters",
+    "Ignore the trailer",
+    "Everyone guards the ball"
+   ],
+   "answer": 0,
+   "why": "The basket still comes first; then the last defender back finds the trailer and closeouts stay under control."
+  }
+ ],
+ "batch": "batch 2 (night V002)",
+ "chapters": [
+  {
+   "t": 11.7,
+   "title": "TRANSITION DEFENSE STARTS ON OFFENSE",
+   "tc": "0:11"
+  },
+  {
+   "t": 48.8,
+   "title": "RECOGNIZING THE CHANGE OF POSSESSION",
+   "tc": "0:48"
+  },
+  {
+   "t": 81.4,
+   "title": "FIRST DEFENSIVE PRIORITIES",
+   "tc": "1:21"
+  },
+  {
+   "t": 115.4,
+   "title": "DEFENDING THE 2-ON-1",
+   "tc": "1:55"
+  },
+  {
+   "t": 148.5,
+   "title": "DEFENDING THE 3-ON-2",
+   "tc": "2:28"
+  },
+  {
+   "t": 181.1,
+   "title": "RECOVERING FROM NUMERICAL DISADVANTAGES",
+   "tc": "3:01"
+  },
+  {
+   "t": 207.8,
+   "title": "PROTECTING AGAINST TRANSITION THREES",
+   "tc": "3:27"
+  },
+  {
+   "t": 242.6,
+   "title": "CROSS-MATCHING AND EARLY OFFENSE",
+   "tc": "4:02"
+  },
+  {
+   "t": 263.1,
+   "title": "TRANSITION INTO ORGANIZED DEFENSE",
+   "tc": "4:23"
+  },
+  {
+   "t": 282.5,
+   "title": "COMMON MISTAKES",
+   "tc": "4:42"
+  },
+  {
+   "t": 335.7,
+   "title": "COMPLETE GAME SITUATIONS",
+   "tc": "5:35"
+  }
+ ],
+ "review_notes": [],
+ "schema": "e2a.learn.lesson/v2",
+ "status": "REVIEW_REQUIRED (coach review pending)"
+}

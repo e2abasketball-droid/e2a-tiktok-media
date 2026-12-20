@@ -2,56 +2,165 @@
  {
   "id": "E2AL-001",
   "title": "How to Attack a 2-3 Zone",
+  "version": "V7",
   "level": "Intermediate",
   "category": "Offensive Systems",
   "paths": [
    "young players",
    "youth coaches",
    "point guards"
-  ]
+  ],
+  "batch": "pilot (CP-02)",
+  "n_drills": 3,
+  "n_quiz": 5
  },
  {
   "id": "E2AL-002",
   "title": "The 2-3 Zone Defense",
+  "version": "V6",
   "level": "Intermediate",
   "category": "Defensive Systems",
   "paths": [
    "youth coaches",
    "advanced coaches",
    "young players"
-  ]
+  ],
+  "batch": "pilot (CP-02)",
+  "n_drills": 3,
+  "n_quiz": 5
  },
  {
   "id": "E2AL-003",
   "title": "The Spain Pick and Roll",
+  "version": "V4",
   "level": "Advanced",
   "category": "Pick and Roll",
   "paths": [
    "point guards",
    "advanced players",
    "advanced coaches"
-  ]
+  ],
+  "batch": "pilot (CP-02)",
+  "n_drills": 3,
+  "n_quiz": 5
  },
  {
   "id": "E2AL-004",
   "title": "Pick and Roll Defensive Coverages",
+  "version": "V6",
   "level": "Advanced",
   "category": "Pick and Roll",
   "paths": [
    "advanced coaches",
    "youth coaches",
    "advanced players"
-  ]
+  ],
+  "batch": "pilot (CP-02)",
+  "n_drills": 3,
+  "n_quiz": 5
  },
  {
   "id": "E2AL-007",
   "title": "European Spacing Principles",
+  "version": "V4",
   "level": "Foundation",
   "category": "Offensive Fundamentals",
   "paths": [
    "young players",
    "point guards",
    "youth coaches"
-  ]
+  ],
+  "batch": "pilot (CP-02)",
+  "n_drills": 3,
+  "n_quiz": 5
+ },
+ {
+  "id": "E2AL-009",
+  "title": "Help Defense and Rotations",
+  "version": "V5",
+  "level": "Intermediate",
+  "category": "Individual & Team Defense",
+  "paths": [
+   "youth coaches",
+   "advanced coaches",
+   "young players"
+  ],
+  "batch": "batch 2 (night V002)",
+  "n_drills": 3,
+  "n_quiz": 5
+ },
+ {
+  "id": "E2AL-016",
+  "title": "Closeouts and Defensive Footwork",
+  "version": "V2",
+  "level": "Beginner",
+  "category": "Individual & Team Defense",
+  "paths": [
+   "young players",
+   "youth coaches"
+  ],
+  "batch": "batch 2 (night V002)",
+  "n_drills": 3,
+  "n_quiz": 5
+ },
+ {
+  "id": "E2AL-020",
+  "title": "Attacking Defensive Closeouts",
+  "version": "V2",
+  "level": "Intermediate",
+  "category": "Offense: Actions & Principles",
+  "paths": [
+   "young players",
+   "advanced players",
+   "youth coaches"
+  ],
+  "batch": "batch 2 (night V002)",
+  "n_drills": 3,
+  "n_quiz": 5
+ },
+ {
+  "id": "E2AL-034",
+  "title": "The Short Roll",
+  "version": "V2",
+  "level": "Advanced",
+  "category": "Pick and Roll",
+  "paths": [
+   "advanced players",
+   "advanced coaches",
+   "point guards"
+  ],
+  "batch": "batch 2 (night V002)",
+  "n_drills": 3,
+  "n_quiz": 5
+ },
+ {
+  "id": "E2AL-038",
+  "title": "Transition Defense",
+  "version": "V2",
+  "level": "Intermediate",
+  "category": "Individual & Team Defense",
+  "paths": [
+   "youth coaches",
+   "advanced coaches",
+   "young players"
+  ],
+  "batch": "batch 2 (night V002)",
+  "n_drills": 3,
+  "n_quiz": 5
+ },
+ {
+  "id": "E2AL-047",
+  "title": "The Dribble Handoff",
+  "version": "V2",
+  "level": "Intermediate",
+  "category": "Pick and Roll",
+  "paths": [
+   "young players",
+   "point guards",
+   "youth coaches"
+  ],
+  "batch": "batch 2 (night V002)",
+  "n_drills": 3,
+  "n_quiz": 5
  }
 ]

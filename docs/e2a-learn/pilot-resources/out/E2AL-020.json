@@ -1,0 +1,493 @@
+{
+ "id": "E2AL-020",
+ "title": "Attacking Defensive Closeouts",
+ "version": "V2",
+ "level": "Intermediate",
+ "category": "Offense: Actions & Principles",
+ "paths": [
+  "young players",
+  "advanced players",
+  "youth coaches"
+ ],
+ "prerequisites": [
+  "Closeouts and Defensive Footwork (E2AL-016)",
+  "Catch-and-shoot footwork"
+ ],
+ "summary": {
+  "principles": [
+   "Every closeout is a defender running to catch up: for a moment he is out of position.",
+   "Read before you receive.",
+   "Catch ready: feet set, knees bent, hands ready, eyes on the defender.",
+   "Decide in less than a second.",
+   "The extra pass beats every rotation."
+  ],
+  "objectives": [
+   "Turn a small advantage into a good shot, a drive, or the right pass.",
+   "Beat the first defender, then read the help."
+  ],
+  "player_reads": [
+   "Far and late: shoot.",
+   "Fast and out of control: drive past his shoulder.",
+   "Arrives a little early: shot fake, then go.",
+   "Under control and taking the middle: side step and pull up before the help.",
+   "Helper comes: pass to his man.",
+   "Second rotation: one more pass."
+  ],
+  "responsibilities": {
+   "Receiver": "Read the defender while the ball is in the air; catch ready.",
+   "Driver": "Attack his hip, not his chest; find the nearest helper.",
+   "Off-ball shooters": "Move into the driver's vision, ready to catch and shoot."
+  },
+  "common_mistakes": [
+   "Predetermining the decision.",
+   "Holding the ball too long.",
+   "Driving into a defender whose feet are set.",
+   "Attacking without reading the help.",
+   "Missing the extra pass."
+  ],
+  "defensive_responses": [
+   "Defender helped deep and is late: shot.",
+   "Defender flies out: drive the space he left.",
+   "Defender under control takes the middle and shows baseline where help waits: side step pull-up."
+  ],
+  "coaching_points": [
+   "Same start every time (gap drive, wing help, kick-out); only the defense changes the answer.",
+   "Only fake when he is coming hard: a defender in balance will not bite.",
+   "Drive close to his body: not around him, not into him."
+  ]
+ },
+ "coach_guide": {
+  "when": "Right after teaching closeouts (E2AL-016): the same drill can be scored for both sides.",
+  "simplify": "Coach is the closeout defender with a pad and calls the speed out loud; player only reacts shoot/drive.",
+  "harder": "Live defender, then add a helper (drive-and-kick), then a second rotation (extra pass)."
+ },
+ "drills": [
+  {
+   "name": "Read in the Air 1v1",
+   "stage": "Introductory",
+   "objective": "Decide shoot / drive / attack-the-side before the catch.",
+   "players": "1v1 + passer",
+   "space": "Half court, wing",
+   "time": "6 min",
+   "organization": "Defender starts in help (paint), attacker on the wing.",
+   "development": "Pass to the wing; defender closes out late, flying, or under control (his choice). Attacker must act in less than one second.",
+   "rules": [
+    "Holding more than one second = turnover.",
+    "Correct read + score = 2, correct read + miss = 1."
+   ],
+   "corrections": [
+    "Eyes on the defender while the ball is in the air.",
+    "Feet set before the ball arrives."
+   ],
+   "progressions": [
+    "Defender may also stay under control and take the middle: side step pull-up.",
+    "Add the shot fake read."
+   ],
+   "success": "7 of 10 correct reads.",
+   "diagram": {
+    "title": "Flying closeout: drive past his shoulder",
+    "players": [
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       0,
+       8.6
+      ],
+      "ball": false
+     },
+     {
+      "id": "3",
+      "team": "O",
+      "at": [
+       -5.0,
+       6.2
+      ],
+      "ball": true
+     },
+     {
+      "id": "3",
+      "team": "X",
+      "at": [
+       -3.4,
+       5.0
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "pass",
+      "pts": [
+       [
+        0,
+        8.6
+       ],
+       [
+        -5.0,
+        6.2
+       ]
+      ]
+     },
+     {
+      "type": "defense",
+      "pts": [
+       [
+        -1.4,
+        3.2
+       ],
+       [
+        -3.4,
+        5.0
+       ]
+      ],
+      "color": "red"
+     },
+     {
+      "type": "dribble",
+      "pts": [
+       [
+        -5.0,
+        6.2
+       ],
+       [
+        -3.0,
+        3.8
+       ],
+       [
+        -1.2,
+        2.2
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-020_drill1.svg"
+  },
+  {
+   "name": "Drive, Read the Helper 2v2",
+   "stage": "Decision making",
+   "objective": "Beat the first defender, find the nearest helper: finish or kick.",
+   "players": "2v2",
+   "space": "Half court",
+   "time": "8 min",
+   "organization": "Wing and top. Wing receives with a closeout and attacks the middle.",
+   "development": "If the top defender leaves his man to stop the ball, the driver stops under control and kicks out; if nobody comes, he finishes.",
+   "rules": [
+    "Shooter must move into the driver's vision.",
+    "Charge or forced shot into two defenders = 0 and change."
+   ],
+   "corrections": [
+    "See the helper, pass to his man.",
+    "Stop under control before the kick-out."
+   ],
+   "progressions": [
+    "3v3: second rotation and extra pass.",
+    "Shot clock 6 s."
+   ],
+   "success": "Offense scores or gets a clean look in 6 of 10.",
+   "diagram": {
+    "title": "Top defender helps: kick out",
+    "players": [
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       5.0,
+       6.2
+      ],
+      "ball": false
+     },
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       0,
+       8.6
+      ],
+      "ball": false
+     },
+     {
+      "id": "1",
+      "team": "X",
+      "at": [
+       0.4,
+       6.4
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "dribble",
+      "pts": [
+       [
+        5.0,
+        6.2
+       ],
+       [
+        2.2,
+        4.6
+       ]
+      ]
+     },
+     {
+      "type": "defense",
+      "pts": [
+       [
+        0.0,
+        7.6
+       ],
+       [
+        1.4,
+        5.0
+       ]
+      ],
+      "color": "red"
+     },
+     {
+      "type": "pass",
+      "pts": [
+       [
+        2.2,
+        4.6
+       ],
+       [
+        0,
+        8.6
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-020_drill2.svg"
+  },
+  {
+   "name": "Good Shot to Great Shot 4v4",
+   "stage": "Competitive / game situation",
+   "objective": "Use the extra pass to beat a second rotation.",
+   "players": "4v4",
+   "space": "Half court",
+   "time": "10 min",
+   "organization": "4 out. Start with a gap drive and kick-out every possession.",
+   "development": "Play live after the kick-out; extra pass after a closeout that keeps the advantage earns bonus.",
+   "rules": [
+    "Basket after an extra pass = 3 points.",
+    "Contested shot with an open teammate = 0."
+   ],
+   "corrections": [
+    "Shoot, drive or pass in less than a second.",
+    "Attack the hip, not the chest."
+   ],
+   "progressions": [
+    "Defense may switch.",
+    "Live 5v5."
+   ],
+   "success": "At least half of the baskets come after an extra pass.",
+   "diagram": {
+    "title": "Second rotation: one more pass",
+    "players": [
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       0,
+       8.6
+      ],
+      "ball": true
+     },
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       -5.0,
+       6.2
+      ],
+      "ball": false
+     },
+     {
+      "id": "3",
+      "team": "O",
+      "at": [
+       5.0,
+       6.2
+      ],
+      "ball": false
+     },
+     {
+      "id": "2",
+      "team": "X",
+      "at": [
+       -1.6,
+       7.0
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "pass",
+      "pts": [
+       [
+        5.0,
+        6.2
+       ],
+       [
+        0,
+        8.6
+       ]
+      ]
+     },
+     {
+      "type": "defense",
+      "pts": [
+       [
+        -2.6,
+        5.6
+       ],
+       [
+        -1.6,
+        7.0
+       ]
+      ],
+      "color": "red"
+     },
+     {
+      "type": "pass",
+      "pts": [
+       [
+        0,
+        8.6
+       ],
+       [
+        -5.0,
+        6.2
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-020_drill3.svg"
+  }
+ ],
+ "quiz": [
+  {
+   "situation": "The pass is in the air to you. What do you look at?",
+   "options": [
+    "The ball only",
+    "Your defender: distance, speed, hands, feet",
+    "The rim"
+   ],
+   "answer": 1,
+   "why": "The decision starts before the catch: how far is he, how fast is he coming, where are his hands and feet."
+  },
+  {
+   "situation": "Your defender helped deep and is late. You are set.",
+   "options": [
+    "Drive",
+    "Catch, rise, shoot in one motion",
+    "Swing it"
+   ],
+   "answer": 1,
+   "why": "Far and late: shoot. If you have the shot, take it."
+  },
+  {
+   "situation": "He arrives a little early, coming hard.",
+   "options": [
+    "Shoot over him",
+    "Shot fake, then go past him",
+    "Pass back"
+   ],
+   "answer": 1,
+   "why": "Use a shot fake when he is coming hard: his weight goes up, then go past him. A balanced defender will not bite."
+  },
+  {
+   "situation": "Under-control closeout takes away the middle and shows baseline, where the help waits.",
+   "options": [
+    "Drive baseline anyway",
+    "One dribble, side step, pull up before the help",
+    "Hold the ball"
+   ],
+   "answer": 1,
+   "why": "Take the space he gives you: side step pull-up before the help arrives. The defense decides the side, you decide the finish."
+  },
+  {
+   "situation": "Your kick-out drew a second rotation to the top.",
+   "options": [
+    "Shoot the contested shot",
+    "One more pass to the man he left",
+    "Drive into two defenders"
+   ],
+   "answer": 1,
+   "why": "The first advantage creates a second rotation: his own man is open. Good shot to great shot."
+  }
+ ],
+ "batch": "batch 2 (night V002)",
+ "chapters": [
+  {
+   "t": 10.3,
+   "title": "INTRODUCTION",
+   "tc": "0:10"
+  },
+  {
+   "t": 32.5,
+   "title": "THE CLOSEOUT ADVANTAGE",
+   "tc": "0:32"
+  },
+  {
+   "t": 59.9,
+   "title": "READ BEFORE YOU RECEIVE",
+   "tc": "0:59"
+  },
+  {
+   "t": 87.3,
+   "title": "CATCH-AND-SHOOT DECISIONS",
+   "tc": "1:27"
+  },
+  {
+   "t": 112.3,
+   "title": "ATTACKING AN AGGRESSIVE CLOSEOUT",
+   "tc": "1:52"
+  },
+  {
+   "t": 132.4,
+   "title": "ATTACKING THE DEFENDER'S MOMENTUM",
+   "tc": "2:12"
+  },
+  {
+   "t": 149.1,
+   "title": "SHOT FAKE AND DRIVE",
+   "tc": "2:29"
+  },
+  {
+   "t": 169.7,
+   "title": "SIDE-STEP AND PULL-UP",
+   "tc": "2:49"
+  },
+  {
+   "t": 193.8,
+   "title": "READING THE HELP DEFENDER",
+   "tc": "3:13"
+  },
+  {
+   "t": 211.6,
+   "title": "DRIVE AND KICK",
+   "tc": "3:31"
+  },
+  {
+   "t": 232.1,
+   "title": "MAKING THE EXTRA PASS",
+   "tc": "3:52"
+  },
+  {
+   "t": 255.3,
+   "title": "COMMON MISTAKES",
+   "tc": "4:15"
+  },
+  {
+   "t": 300.6,
+   "title": "KEY TAKEAWAYS",
+   "tc": "5:00"
+  }
+ ],
+ "review_notes": [],
+ "schema": "e2a.learn.lesson/v2",
+ "status": "REVIEW_REQUIRED (coach review pending)"
+}

@@ -1,0 +1,464 @@
+{
+ "id": "E2AL-047",
+ "title": "The Dribble Handoff",
+ "version": "V2",
+ "level": "Intermediate",
+ "category": "Pick and Roll",
+ "paths": [
+  "young players",
+  "point guards",
+  "youth coaches"
+ ],
+ "prerequisites": [
+  "Legal screening (stationary screen)",
+  "Pick and Roll Defensive Coverages (E2AL-004) helps for the reads"
+ ],
+ "summary": {
+  "principles": [
+   "The giver's body becomes a legal screen once he plants and stays still.",
+   "Timing decides everything: arrive as the giver plants.",
+   "Hand to hand, never thrown.",
+   "Weak side wide: corners filled, lane empty.",
+   "The handoff is a decision, not a play."
+  ],
+  "objectives": [
+   "Two defenders must solve one action and guard the exchange.",
+   "Create a small advantage, then make it bigger with the next action."
+  ],
+  "player_reads": [
+   "Defender trails over the top: turn the corner and go downhill.",
+   "Big drops deep: stop and pull up.",
+   "Big steps up: giver rolls.",
+   "Defender goes under: shoot right away or re-screen the other way.",
+   "Switch: slip, seal the small defender, or attack the big before he is set.",
+   "Defender jumps the exchange: fake handoff, giver keeps it.",
+   "Defender denies the route: backdoor."
+  ],
+  "responsibilities": {
+   "Giver": "Protect the ball with the body, offer it at hip height on the receiver's side, plant and stay still.",
+   "Receiver": "Set up the defender, change speed, come off shoulder to shoulder.",
+   "Weak side": "Corners filled, lane empty."
+  },
+  "common_mistakes": [
+   "Poor ball protection.",
+   "Wrong receiving angle (running flat).",
+   "Moving screen: stepping into the defender (offensive foul).",
+   "Predictable timing.",
+   "No weak-side spacing.",
+   "Forcing the handoff against a denial.",
+   "Predetermined decision."
+  ],
+  "defensive_responses": [
+   "Trail over the top.",
+   "Go under.",
+   "Switch.",
+   "Jump the exchange (anticipation).",
+   "Deny the handoff route."
+  ],
+  "coaching_points": [
+   "Handoff just outside the arc so the receiver can shoot or drive.",
+   "Read the defenders, not the receiver (fake handoff).",
+   "Combine: pin-down into handoff, Iverson cut into handoff, handoff into handoff, into PnR or stagger."
+  ]
+ },
+ "coach_guide": {
+  "when": "When players can dribble under control and set a legal screen; before complex sets that chain actions.",
+  "simplify": "2v0 transfer mechanics (hip height, both hands, giver planted), then 2v1 with only the receiver's defender trailing.",
+  "harder": "Live 2v2 with defensive choice (trail, under, switch, jump, deny), then 4v4 chaining handoff into a second action."
+ },
+ "drills": [
+  {
+   "name": "Handoff Mechanics 2v0",
+   "stage": "Introductory",
+   "objective": "Legal, secure transfer: hip height, hand to hand, giver planted.",
+   "players": "Pairs",
+   "space": "Top of the key, both wings",
+   "time": "5 min",
+   "organization": "Giver dribbles toward the wing; receiver sets up and comes off shoulder to shoulder.",
+   "development": "Repeat both sides; coach checks the giver's feet stay planted with a wide base and the ball is offered on the receiver's side.",
+   "rules": [
+    "Thrown ball or moving giver = repeat.",
+    "Receiver arriving early and waiting = repeat."
+   ],
+   "corrections": [
+    "Change speed into the handoff.",
+    "Ball tight to the body, away from the defense."
+   ],
+   "progressions": [
+    "Add a passive defender on the receiver.",
+    "Finish with shot or drive."
+   ],
+   "success": "10 clean handoffs in a row.",
+   "diagram": {
+    "title": "Arrive as the giver plants, shoulder to shoulder",
+    "players": [
+     {
+      "id": "5",
+      "team": "O",
+      "at": [
+       2.6,
+       7.6
+      ],
+      "ball": true
+     },
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       5.6,
+       4.6
+      ],
+      "ball": false
+     }
+    ],
+    "arrows": [
+     {
+      "type": "dribble",
+      "pts": [
+       [
+        0.6,
+        8.2
+       ],
+       [
+        2.6,
+        7.6
+       ]
+      ]
+     },
+     {
+      "type": "cut",
+      "pts": [
+       [
+        5.6,
+        4.6
+       ],
+       [
+        4.6,
+        6.0
+       ],
+       [
+        2.4,
+        8.4
+       ],
+       [
+        0.4,
+        7.4
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-047_drill1.svg"
+  },
+  {
+   "name": "Read the Defender 2v2",
+   "stage": "Decision making",
+   "objective": "Trail = turn the corner; under = shoot or re-screen; switch = slip/seal/attack.",
+   "players": "2v2",
+   "space": "Half court",
+   "time": "8-10 min",
+   "organization": "Defense picks a coverage before each rep (hidden card to the coach).",
+   "development": "Play to a shot or a reset; coach names the read after each rep.",
+   "rules": [
+    "Correct read = 2 points, wrong read + score = 1.",
+    "Moving screen = turnover."
+   ],
+   "corrections": [
+    "Base it on the space and on who your shooter is.",
+    "Read the big after turning the corner."
+   ],
+   "progressions": [
+    "Add the denial: backdoor.",
+    "Add the jump: fake handoff."
+   ],
+   "success": "7 of 10 correct reads.",
+   "diagram": {
+    "title": "Trail over the top: turn the corner",
+    "players": [
+     {
+      "id": "5",
+      "team": "O",
+      "at": [
+       2.8,
+       7.4
+      ],
+      "ball": false
+     },
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       1.6,
+       8.6
+      ],
+      "ball": true
+     },
+     {
+      "id": "2",
+      "team": "X",
+      "at": [
+       3.4,
+       9.4
+      ]
+     },
+     {
+      "id": "5",
+      "team": "X",
+      "at": [
+       1.6,
+       6.4
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "dribble",
+      "pts": [
+       [
+        1.6,
+        8.6
+       ],
+       [
+        0.4,
+        6.6
+       ],
+       [
+        0.2,
+        3.6
+       ]
+      ]
+     },
+     {
+      "type": "defense",
+      "pts": [
+       [
+        3.4,
+        9.4
+       ],
+       [
+        2.4,
+        9.8
+       ],
+       [
+        1.2,
+        9.0
+       ]
+      ],
+      "color": "red"
+     }
+    ]
+   },
+   "diagram_file": "E2AL-047_drill2.svg"
+  },
+  {
+   "name": "Handoff Chain 4v4",
+   "stage": "Competitive / game situation",
+   "objective": "Each action creates a small advantage, the next makes it bigger.",
+   "players": "4v4",
+   "space": "Half court",
+   "time": "10-12 min",
+   "organization": "4 out; every possession must start with a handoff; second action free (handoff, pin-down, PnR).",
+   "development": "Live to a shot. Coach scores spacing and timing.",
+   "rules": [
+    "Basket after a second action = 3.",
+    "Lane clogged by an offensive player = turnover."
+   ],
+   "corrections": [
+    "Corners filled, lane empty.",
+    "Plant and stay still."
+   ],
+   "progressions": [
+    "5v5 with switching allowed.",
+    "Shot clock 12 s."
+   ],
+   "success": "Offense wins 6 of 10.",
+   "diagram": {
+    "title": "Handoff into handoff",
+    "players": [
+     {
+      "id": "5",
+      "team": "O",
+      "at": [
+       2.6,
+       7.6
+      ],
+      "ball": false
+     },
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       0.4,
+       7.4
+      ],
+      "ball": true
+     },
+     {
+      "id": "3",
+      "team": "O",
+      "at": [
+       -6.4,
+       0.9
+      ],
+      "ball": false
+     },
+     {
+      "id": "4",
+      "team": "O",
+      "at": [
+       6.4,
+       0.9
+      ],
+      "ball": false
+     }
+    ],
+    "arrows": [
+     {
+      "type": "dribble",
+      "pts": [
+       [
+        0.4,
+        7.4
+       ],
+       [
+        -2.4,
+        7.6
+       ]
+      ]
+     },
+     {
+      "type": "cut",
+      "pts": [
+       [
+        -6.4,
+        0.9
+       ],
+       [
+        -4.8,
+        4.4
+       ],
+       [
+        -3.4,
+        8.2
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-047_drill3.svg"
+  }
+ ],
+ "quiz": [
+  {
+   "situation": "The giver hands off and steps into the receiver's defender.",
+   "options": [
+    "Legal screen",
+    "Moving screen: offensive foul",
+    "Good timing"
+   ],
+   "answer": 1,
+   "why": "After the handoff the giver must stay planted; stepping into the defender is a moving screen."
+  },
+  {
+   "situation": "The receiver's defender trails over the top.",
+   "options": [
+    "Stop and wait",
+    "Turn the corner and go downhill",
+    "Pass back to the giver immediately"
+   ],
+   "answer": 1,
+   "why": "Trail over the top = he is behind the play: turn the corner, then read the big."
+  },
+  {
+   "situation": "The defender goes under the handoff, and the receiver is a shooter.",
+   "options": [
+    "Rise up right away",
+    "Drive into the paint",
+    "Hand it back"
+   ],
+   "answer": 0,
+   "why": "Under = space behind the handoff: a shooter rises up. Or the giver re-screens the other way."
+  },
+  {
+   "situation": "The receiver's defender jumps the exchange and the big leans toward it.",
+   "options": [
+    "Force the handoff",
+    "Fake handoff: the giver keeps it and attacks",
+    "Back it out"
+   ],
+   "answer": 1,
+   "why": "When the defense anticipates the handoff, the giver shows it, pulls it back and attacks the rim himself."
+  },
+  {
+   "situation": "The defender denies the handoff route.",
+   "options": [
+    "Force the handoff",
+    "Receiver plants and cuts backdoor; bounce pass",
+    "Stand still"
+   ],
+   "answer": 1,
+   "why": "Beat the denial behind: plant, cut backdoor, bounce pass as the cutter passes his defender. Keep the lane empty."
+  }
+ ],
+ "batch": "batch 2 (night V002)",
+ "chapters": [
+  {
+   "t": 19.1,
+   "title": "UNDERSTANDING THE HANDOFF",
+   "tc": "0:19"
+  },
+  {
+   "t": 47.0,
+   "title": "POSITIONING AND TIMING",
+   "tc": "0:47"
+  },
+  {
+   "t": 88.9,
+   "title": "BALL TRANSFER MECHANICS",
+   "tc": "1:28"
+  },
+  {
+   "t": 121.3,
+   "title": "THE TRAILING DEFENDER",
+   "tc": "2:01"
+  },
+  {
+   "t": 147.7,
+   "title": "THE DEFENDER GOES UNDER",
+   "tc": "2:27"
+  },
+  {
+   "t": 170.1,
+   "title": "ATTACKING SWITCHES",
+   "tc": "2:50"
+  },
+  {
+   "t": 196.4,
+   "title": "THE FAKE HANDOFF",
+   "tc": "3:16"
+  },
+  {
+   "t": 221.1,
+   "title": "THE BACKDOOR COUNTER",
+   "tc": "3:41"
+  },
+  {
+   "t": 240.3,
+   "title": "COMBINATIONS",
+   "tc": "4:00"
+  },
+  {
+   "t": 274.2,
+   "title": "COMMON MISTAKES",
+   "tc": "4:34"
+  },
+  {
+   "t": 340.5,
+   "title": "FOUR GAME POSSESSIONS",
+   "tc": "5:40"
+  }
+ ],
+ "review_notes": [],
+ "schema": "e2a.learn.lesson/v2",
+ "status": "REVIEW_REQUIRED (coach review pending)"
+}

@@ -187,6 +187,8 @@
      }
     ]
    },
+   "time": "6-8 min",
+   "success": "All five in the right spot on five consecutive passes.",
    "diagram_file": "E2AL-002_drill1.svg"
   },
   {
@@ -294,6 +296,8 @@
      }
     ]
    },
+   "time": "8 min",
+   "success": "Triangle defenders stop 6 of 10 high-post or short-corner catches.",
    "diagram_file": "E2AL-002_drill2.svg"
   },
   {
@@ -377,6 +381,8 @@
      }
     ]
    },
+   "time": "10-12 min",
+   "success": "Three consecutive stops wins the round.",
    "diagram_file": "E2AL-002_drill3.svg"
   }
  ],
@@ -431,5 +437,61 @@
    "answer": 1,
    "why": "Losing the baseline cutter is a common zone mistake. Call it and bump him so the rotation stays organised."
   }
- ]
+ ],
+ "prerequisites": [
+  "Defensive stance and closeouts (E2AL-016)"
+ ],
+ "coach_guide": {
+  "when": "As a change-of-pace defense once players can close out under control and talk.",
+  "simplify": "Shell on the pass with no shots (5v0 attackers walking the ball), then 5v4.",
+  "harder": "Live 5v5 against high-post flashes and skips; score stops in a row."
+ },
+ "batch": "pilot (CP-02)",
+ "chapters": [
+  {
+   "t": 13.4,
+   "title": "UNDERSTANDING THE 2-3 ZONE",
+   "tc": "0:13"
+  },
+  {
+   "t": 46.2,
+   "title": "INDIVIDUAL RESPONSIBILITIES",
+   "tc": "0:46"
+  },
+  {
+   "t": 79.6,
+   "title": "DEFENSIVE ROTATIONS",
+   "tc": "1:19"
+  },
+  {
+   "t": 144.1,
+   "title": "THE HIGH POST & THE SHORT CORNER",
+   "tc": "2:24"
+  },
+  {
+   "t": 193.3,
+   "title": "COMMUNICATION & DISCIPLINE",
+   "tc": "3:13"
+  },
+  {
+   "t": 233.7,
+   "title": "DEFENSIVE REBOUNDING",
+   "tc": "3:53"
+  },
+  {
+   "t": 266.4,
+   "title": "COMMON MISTAKES",
+   "tc": "4:26"
+  },
+  {
+   "t": 333.6,
+   "title": "A COMPLETE POSSESSION",
+   "tc": "5:33"
+  }
+ ],
+ "review_notes": [
+  "Closeout type depends on the player: tight with a high hand on a shooter, a step back on a driver."
+ ],
+ "schema": "e2a.learn.lesson/v2",
+ "status": "REVIEW_REQUIRED (coach review pending)"
 }

@@ -165,6 +165,8 @@
      }
     ]
    },
+   "time": "8 min",
+   "success": "Correct coverage executed in 8 of 10 calls.",
    "diagram_file": "E2AL-004_drill1.svg"
   },
   {
@@ -266,6 +268,8 @@
      }
     ]
    },
+   "time": "8-10 min",
+   "success": "No uncontested roll and no open kick-out in 6 of 10.",
    "diagram_file": "E2AL-004_drill2.svg"
   },
   {
@@ -368,6 +372,8 @@
      }
     ]
    },
+   "time": "12 min",
+   "success": "Defense wins the game-plan scrimmage.",
    "diagram_file": "E2AL-004_drill3.svg"
   }
  ],
@@ -422,5 +428,69 @@
    "answer": 1,
    "why": "A poor switch is a late call with too much separation. The ball handler attacks the gap."
   }
- ]
+ ],
+ "prerequisites": [
+  "Help Defense & Rotations (E2AL-009): the low man and the tag"
+ ],
+ "coach_guide": {
+  "when": "Before choosing a team pick-and-roll rule for the season or for one opponent.",
+  "simplify": "One coverage at a time in 2v2 (drop first), coach calls it out loud.",
+  "harder": "4v4 with tags and recoveries, then 5v5 game plan with coverages changing by scouting."
+ },
+ "batch": "pilot (CP-02)",
+ "chapters": [
+  {
+   "t": 15.4,
+   "title": "UNDERSTANDING PICK AND ROLL DEFENSE",
+   "tc": "0:15"
+  },
+  {
+   "t": 48.5,
+   "title": "DROP COVERAGE",
+   "tc": "0:48"
+  },
+  {
+   "t": 104.4,
+   "title": "HEDGE AND AT THE LEVEL",
+   "tc": "1:44"
+  },
+  {
+   "t": 182.5,
+   "title": "SWITCH COVERAGE",
+   "tc": "3:02"
+  },
+  {
+   "t": 223.9,
+   "title": "BLITZ COVERAGE",
+   "tc": "3:43"
+  },
+  {
+   "t": 269.4,
+   "title": "ICE COVERAGE",
+   "tc": "4:29"
+  },
+  {
+   "t": 302.9,
+   "title": "COMPARING THE COVERAGES",
+   "tc": "5:02"
+  },
+  {
+   "t": 334.7,
+   "title": "CHOOSING THE RIGHT COVERAGE",
+   "tc": "5:34"
+  },
+  {
+   "t": 371.5,
+   "title": "COMMON DEFENSIVE MISTAKES",
+   "tc": "6:11"
+  },
+  {
+   "t": 430.5,
+   "title": "FINAL SUMMARY",
+   "tc": "7:10"
+  }
+ ],
+ "review_notes": [],
+ "schema": "e2a.learn.lesson/v2",
+ "status": "REVIEW_REQUIRED (coach review pending)"
 }

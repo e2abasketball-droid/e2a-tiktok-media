@@ -178,6 +178,8 @@
      }
     ]
    },
+   "time": "6 min",
+   "success": "Ten repetitions with the back screen arriving as the roller passes.",
    "diagram_file": "E2AL-003_drill1.svg"
   },
   {
@@ -277,6 +279,8 @@
      }
     ]
    },
+   "time": "8-10 min",
+   "success": "7 of 10 correct reads.",
    "diagram_file": "E2AL-003_drill2.svg"
   },
   {
@@ -376,6 +380,8 @@
      }
     ]
    },
+   "time": "10-12 min",
+   "success": "Offense wins the 10-possession game.",
    "diagram_file": "E2AL-003_drill3.svg"
   }
  ],
@@ -430,5 +436,60 @@
    "answer": 1,
    "why": "Five players run this action. When the weak side helps, the lift and kick-out punish it with an open three."
   }
- ]
+ ],
+ "prerequisites": [
+  "Pick and Roll Defensive Coverages (E2AL-004)",
+  "Legal stationary screens"
+ ],
+ "coach_guide": {
+  "when": "With players who already read basic pick-and-roll coverages; ideal for point guards and bigs together.",
+  "simplify": "3v0 timing (ball screen, roll, back screen, pop), then two passive defenders.",
+  "harder": "Live 3v3 reads, then 5v5 where the defense may switch or tag."
+ },
+ "batch": "pilot (CP-02)",
+ "chapters": [
+  {
+   "t": 13.9,
+   "title": "UNDERSTANDING THE SPAIN PICK AND ROLL",
+   "tc": "0:13"
+  },
+  {
+   "t": 51.3,
+   "title": "POSITIONING & SPACING",
+   "tc": "0:51"
+  },
+  {
+   "t": 82.2,
+   "title": "TIMING & EXECUTION",
+   "tc": "1:22"
+  },
+  {
+   "t": 124.1,
+   "title": "THE THREE MAIN READS",
+   "tc": "2:04"
+  },
+  {
+   "t": 163.8,
+   "title": "ATTACKING DIFFERENT COVERAGES",
+   "tc": "2:43"
+  },
+  {
+   "t": 211.4,
+   "title": "THE OTHER TWO PLAYERS",
+   "tc": "3:31"
+  },
+  {
+   "t": 231.8,
+   "title": "COMMON MISTAKES",
+   "tc": "3:51"
+  },
+  {
+   "t": 286.0,
+   "title": "COMPLETE GAME SITUATIONS",
+   "tc": "4:46"
+  }
+ ],
+ "review_notes": [],
+ "schema": "e2a.learn.lesson/v2",
+ "status": "REVIEW_REQUIRED (coach review pending)"
 }

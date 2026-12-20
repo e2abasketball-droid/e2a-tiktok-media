@@ -1,0 +1,463 @@
+{
+ "id": "E2AL-034",
+ "title": "The Short Roll",
+ "version": "V2",
+ "level": "Advanced",
+ "category": "Pick and Roll",
+ "paths": [
+  "advanced players",
+  "advanced coaches",
+  "point guards"
+ ],
+ "prerequisites": [
+  "Pick and Roll Defensive Coverages (E2AL-004)",
+  "Help Defense & Rotations (E2AL-009): what the low man does"
+ ],
+ "summary": {
+  "principles": [
+   "Against two defenders on the ball, the space behind the pressure is empty.",
+   "Two on the ball means four against three behind it.",
+   "The short roller is the bridge and a second playmaker.",
+   "The advantage lasts about two seconds: catch, face, decide."
+  ],
+  "objectives": [
+   "Beat blitz, aggressive hedge and high (level) coverages.",
+   "Play four on three after the catch."
+  ],
+  "player_reads": [
+   "Defense stays deep: short, open shot.",
+   "Low man steps up: pass inside to the dunker spot.",
+   "Weak side collapses: kick to the open shooter.",
+   "First options closed: pivot and move the ball on.",
+   "Read the low man first, then the weak-side helper."
+  ],
+  "responsibilities": {
+   "Ball handler": "Stay balanced, keep the dribble, retreat a dribble to stretch the trap, pocket pass or over the top.",
+   "Short roller": "Stop in the open space (around the free-throw line, away from the help), show hands, catch open to the rim.",
+   "Corners": "Stay wide to keep the helpers wide.",
+   "Dunker spot": "Punish the low man for stepping up.",
+   "Weak side": "Relocate into view; cut when his defender turns his head."
+  },
+  "common_mistakes": [
+   "Rolling too deep into the help.",
+   "Catching with the back to the basket.",
+   "Predetermining the pass.",
+   "Poor weak-side spacing.",
+   "Holding the ball too long.",
+   "Forcing a pass into a closed lane."
+  ],
+  "defensive_responses": [
+   "Blitz: both trap high above the screen.",
+   "Aggressive hedge: big jumps out and is late back.",
+   "Level: big at the level of the screen.",
+   "After the catch: low man steps up, weak side collapses, or the defense stays deep."
+  ],
+  "coaching_points": [
+   "If the help is high, receive lower; if it sinks, stop higher.",
+   "Timing: one second late and the defense has recovered.",
+   "The short roller can also drive the gap, dump off, hand off or attack a flying closeout."
+  ]
+ },
+ "coach_guide": {
+  "when": "After players know the main PnR coverages (E2AL-004) and the low man's job; ideal before facing a blitzing opponent.",
+  "simplify": "Coach is the \"trap\" with two pads; short roller catches and only reads the low man (inside or shot).",
+  "harder": "Live 4v3 behind a real trap, then 5v5 where the defense chooses blitz, hedge or level."
+ },
+ "drills": [
+  {
+   "name": "Short Roll Catch & Face",
+   "stage": "Introductory",
+   "objective": "Find the open space, show hands, catch open to the rim and face.",
+   "players": "Ball handler, screener, 2 coaches with pads",
+   "space": "Top half of the half court",
+   "time": "6 min",
+   "organization": "Ball screen at the top; two coaches trap the ball handler.",
+   "development": "Ball handler retreats one dribble and hits the pocket pass; screener stops around the free-throw line, catches, faces, shoots the short shot.",
+   "rules": [
+    "Catch with the back to the rim = repeat.",
+    "Ball handler may not pick up the dribble inside the trap."
+   ],
+   "corrections": [
+    "Low, balanced base.",
+    "Scan before the ball arrives."
+   ],
+   "progressions": [
+    "Pass over the top when the coaches' hands are low.",
+    "Coaches choose trap or hedge."
+   ],
+   "success": "8 of 10 catches facing the rim.",
+   "diagram": {
+    "title": "Pocket pass past the trap",
+    "players": [
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       0.4,
+       9.2
+      ],
+      "ball": true
+     },
+     {
+      "id": "5",
+      "team": "O",
+      "at": [
+       0.2,
+       6.2
+      ],
+      "ball": false
+     },
+     {
+      "id": "1",
+      "team": "X",
+      "at": [
+       -0.8,
+       10.0
+      ]
+     },
+     {
+      "id": "5",
+      "team": "X",
+      "at": [
+       1.6,
+       9.8
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "cut",
+      "pts": [
+       [
+        1.0,
+        8.4
+       ],
+       [
+        0.2,
+        6.2
+       ]
+      ]
+     },
+     {
+      "type": "pass",
+      "pts": [
+       [
+        0.4,
+        9.2
+       ],
+       [
+        0.2,
+        6.2
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-034_drill1.svg"
+  },
+  {
+   "name": "Four Reads 4v3",
+   "stage": "Decision making",
+   "objective": "Read the low man first, then the weak-side helper.",
+   "players": "4 attackers vs 3 defenders",
+   "space": "Half court",
+   "time": "8-10 min",
+   "organization": "Short roller already with the ball at the free-throw line; corners filled, one in the dunker spot.",
+   "development": "Three defenders choose: stay deep, low man steps up, or weak side collapses. Short roller decides: shot, dump-off, kick-out, or move it on.",
+   "rules": [
+    "Decision within 2 seconds.",
+    "Correct read = 2, turnover forcing a closed lane = -1."
+   ],
+   "corrections": [
+    "Watch the low man first.",
+    "If it is closed, move it on."
+   ],
+   "progressions": [
+    "Start from a live trap at the top.",
+    "Allow the defense one recovering trapper."
+   ],
+   "success": "7 of 10 correct reads.",
+   "diagram": {
+    "title": "Low man steps up: dunker spot",
+    "players": [
+     {
+      "id": "5",
+      "team": "O",
+      "at": [
+       0.0,
+       5.4
+      ],
+      "ball": true
+     },
+     {
+      "id": "4",
+      "team": "O",
+      "at": [
+       3.0,
+       0.9
+      ],
+      "ball": false
+     },
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       -6.4,
+       0.9
+      ],
+      "ball": false
+     },
+     {
+      "id": "3",
+      "team": "O",
+      "at": [
+       6.4,
+       0.9
+      ],
+      "ball": false
+     },
+     {
+      "id": "4",
+      "team": "X",
+      "at": [
+       0.8,
+       3.6
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "defense",
+      "pts": [
+       [
+        2.4,
+        1.6
+       ],
+       [
+        0.8,
+        3.6
+       ]
+      ],
+      "color": "red"
+     },
+     {
+      "type": "pass",
+      "pts": [
+       [
+        0.0,
+        5.4
+       ],
+       [
+        3.0,
+        0.9
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-034_drill2.svg"
+  },
+  {
+   "name": "Punish the Pressure 5v5",
+   "stage": "Competitive / game situation",
+   "objective": "Score against blitz, hedge or level using the short roll.",
+   "players": "5v5",
+   "space": "Half court",
+   "time": "10-12 min",
+   "organization": "Every possession starts with a high ball screen; coach tells the defense its coverage secretly.",
+   "development": "Play to a shot. Points for scoring within 2 seconds of the short-roll catch.",
+   "rules": [
+    "Score within 2 s after the short-roll catch = 3.",
+    "Two offensive players in the lane = turnover."
+   ],
+   "corrections": [
+    "Corners wide, dunker spot filled.",
+    "Ball handler becomes an outlet after the pass."
+   ],
+   "progressions": [
+    "Secondary drive and extra pass when the defense recovers.",
+    "Handoff option from the short roller."
+   ],
+   "success": "Offense wins the 10-possession game.",
+   "diagram": {
+    "title": "Weak side collapses: kick out",
+    "players": [
+     {
+      "id": "5",
+      "team": "O",
+      "at": [
+       0.0,
+       5.4
+      ],
+      "ball": true
+     },
+     {
+      "id": "3",
+      "team": "O",
+      "at": [
+       6.4,
+       0.9
+      ],
+      "ball": false
+     },
+     {
+      "id": "3",
+      "team": "X",
+      "at": [
+       2.2,
+       3.2
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "defense",
+      "pts": [
+       [
+        5.4,
+        1.4
+       ],
+       [
+        2.2,
+        3.2
+       ]
+      ],
+      "color": "red"
+     },
+     {
+      "type": "pass",
+      "pts": [
+       [
+        0.0,
+        5.4
+       ],
+       [
+        6.4,
+        0.9
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-034_drill3.svg"
+  }
+ ],
+ "quiz": [
+  {
+   "situation": "Blitz: both defenders trap the ball handler above the screen. What does the screener do?",
+   "options": [
+    "Full roll to the rim",
+    "Stop in the open space behind the trap",
+    "Pop to the corner"
+   ],
+   "answer": 1,
+   "why": "Against two defenders on the ball, the space between the screen and the basket is empty: the short roll."
+  },
+  {
+   "situation": "Short roller catches. Nobody steps up.",
+   "options": [
+    "Kick out",
+    "Take the short, open shot",
+    "Pass back"
+   ],
+   "answer": 1,
+   "why": "Read one: the defense stays deep, take the short open shot."
+  },
+  {
+   "situation": "Short roller catches. The low man steps up to stop him.",
+   "options": [
+    "Pass inside to the dunker spot",
+    "Shoot over him",
+    "Hold it"
+   ],
+   "answer": 0,
+   "why": "Read two: the low man steps up, the rim is empty, pass inside to the dunker spot."
+  },
+  {
+   "situation": "The help is high. Where should the short roller receive?",
+   "options": [
+    "Higher",
+    "Lower",
+    "Under the rim"
+   ],
+   "answer": 1,
+   "why": "If the help is high, receive lower; if it sinks, stop higher."
+  },
+  {
+   "situation": "The first options are closed after the catch.",
+   "options": [
+    "Force the pass",
+    "Pivot and move the ball on",
+    "Drive into the help"
+   ],
+   "answer": 1,
+   "why": "Read four: don't force it. Pivot, move the ball on. Forcing a pass into a closed lane is a turnover."
+  }
+ ],
+ "batch": "batch 2 (night V002)",
+ "chapters": [
+  {
+   "t": 4.1,
+   "title": "THE SHORT ROLL",
+   "tc": "0:04"
+  },
+  {
+   "t": 20.5,
+   "title": "UNDERSTANDING THE SHORT ROLL",
+   "tc": "0:20"
+  },
+  {
+   "t": 43.4,
+   "title": "WHEN TO USE IT",
+   "tc": "0:43"
+  },
+  {
+   "t": 71.2,
+   "title": "THE BALL HANDLER",
+   "tc": "1:11"
+  },
+  {
+   "t": 96.7,
+   "title": "RECEIVING THE BALL",
+   "tc": "1:36"
+  },
+  {
+   "t": 123.8,
+   "title": "THE FOUR-ON-THREE",
+   "tc": "2:03"
+  },
+  {
+   "t": 145.5,
+   "title": "SHORT-ROLL READS",
+   "tc": "2:25"
+  },
+  {
+   "t": 186.8,
+   "title": "OFF-BALL SPACING",
+   "tc": "3:06"
+  },
+  {
+   "t": 215.3,
+   "title": "THE SHORT ROLLER AS A PLAYMAKER",
+   "tc": "3:35"
+  },
+  {
+   "t": 234.9,
+   "title": "COMMON MISTAKES",
+   "tc": "3:54"
+  },
+  {
+   "t": 287.1,
+   "title": "GAME SITUATIONS",
+   "tc": "4:47"
+  },
+  {
+   "t": 329.3,
+   "title": "KEY PRINCIPLES",
+   "tc": "5:29"
+  }
+ ],
+ "review_notes": [],
+ "schema": "e2a.learn.lesson/v2",
+ "status": "REVIEW_REQUIRED (coach review pending)"
+}
