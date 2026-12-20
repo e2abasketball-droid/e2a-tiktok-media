@@ -135,10 +135,16 @@ def tag():
     return reg(p)
 
 
+DROP_LOW = ((1.4, 6.1), [(1.3, 5.3), (1.0, 4.6)])     # V3: X5 at the free-throw line, then between the ball and the roller
+
+
 def drop(pid='e2al50-drop'):
     """drop: X5 stays back, O1 turns the corner and pulls up at the free-throw line extended"""
     p = HPlay(pid, 'E2AL-050 drop: pull up')
-    G = ball_screen(p, 'drop', drive=[(0.95, 9.75), (1.95, 9.0), (2.45, 8.05)], x1_path=[(0.0, 9.3), (0.65, 9.85), (1.3, 9.95), (1.5, 9.8)])
+    # V3 (owner 20 Dec, 3:52): X5 drops LOWER and stays between the ball and the roller (V1/V2 stepped up to O1 at the
+    # arc and left O5 alone in the lane): the roll and the rim are covered, the pull-up is the window
+    G = ball_screen(p, 'drop', drive=[(0.95, 9.75), (1.95, 9.0), (2.45, 8.05)], x1_path=[(0.0, 9.3), (0.65, 9.85), (1.3, 9.95), (1.5, 9.8)],
+                    drop_low=DROP_LOW)
     other_big_top(p, G + 0.3)
     roll(p, G + 0.45)
     corners_hold(p, G + 0.6)
@@ -591,11 +597,17 @@ def blitz_short():
 
 
 # ------------------------------------------------------------------------------------------- chapter 10: consecutive actions
-def c_bs_dho():
+def c_bs_dho(pid='e2al50-bsdho', covered=False):
     """ball screen first (drop contains), the ball is reversed to the second big at the top, who dribbles at the left
-    wing: handoff, the shooter turns the corner downhill, pull-up"""
-    p = HPlay('e2al50-bsdho', 'E2AL-050 consecutive actions: ball screen, then a handoff')
-    G = ball_screen(p, 'drop', drive=[(0.95, 9.75), (1.95, 9.2), (2.45, 8.4)], x1_path=[(0.0, 9.3), (0.65, 9.85), (1.45, 9.85), (1.9, 9.5)])
+    wing: handoff, the shooter turns the corner downhill, pull-up.
+    covered=True (V3, owner 20 Dec, 4:18 'BALL SCREEN -> HANDOFF'): X5 drops low and stays with the roller the whole
+    roll (no window to O5), X1 recovers in front of O1 -> the ball screen is contained, O1 reverses to O4, handoff O3"""
+    p = HPlay(pid, 'E2AL-050 consecutive actions: ball screen, then a handoff' + (' (the roll is covered)' if covered else ''))
+    if covered:
+        G = ball_screen(p, 'drop', drive=[(0.95, 9.75), (1.95, 9.2), (2.45, 8.4)], x1_path=[(0.0, 9.3), (0.65, 9.85), (1.45, 9.85), (1.9, 9.5)],
+                        drop_low=DROP_LOW)
+    else:
+        G = ball_screen(p, 'drop', drive=[(0.95, 9.75), (1.95, 9.2), (2.45, 8.4)], x1_path=[(0.0, 9.3), (0.65, 9.85), (1.45, 9.85), (1.9, 9.5)])
     other_big_top(p, G + 0.3, to=(-1.6, 8.95), x_to=(-1.15, 7.55))
     roll(p, G + 0.45)
     corners_hold(p, G + 0.6)
@@ -615,7 +627,7 @@ def c_bs_dho():
     p.ball_side_hip('X3', 'O3', c - 0.6, th + 1.2, screens=['O4'], side='over', stances=[(0.0, 'straight'), (c, 'ihip')])
     p.lmove('X3', th + 1.25, [(-1.9, 8.0)], 'jog', tag='stuck behind the handoff')
     p.mark('dho', th)
-    p.lmove('X5', c, [(0.6, 3.9)], 'shuffle', tag='with the roller')
+    p.lmove('X5', c, [(0.95, 4.35) if covered else (0.6, 3.9)], 'shuffle', tag='with the roller')   # V3 covered: out of the roller's clear-out path
     # V2 (three seconds): once the ball is reversed the roller clears the lane to the right short corner (V1 stayed at
     # (0.15, 3.4): 4.1 s in the restricted area, about 3.0 s of it on screen in 11-7b)
     p.lmove('O5', r3(c + 0.5), [(1.9, 3.0), (3.15, 2.6)], 'jog', tag='clears the lane')
@@ -836,6 +848,7 @@ def build():
     hedge_early()
     blitz_short()
     c_bs_dho()
+    c_bs_dho('e2al50-bsdho2', covered=True)
     c_rev()
     c_deny2()
     m_static()

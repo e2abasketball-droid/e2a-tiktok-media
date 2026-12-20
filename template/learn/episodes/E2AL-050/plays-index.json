@@ -495,6 +495,33 @@
    "end": 10.392
   }
  },
+ "e2al50-bsdho2": {
+  "title": "E2AL-050 consecutive actions: ball screen, then a handoff (the roll is covered)",
+  "duration": 10.392,
+  "marks": {
+   "start": 0.0,
+   "set": 2.05,
+   "go": 2.2,
+   "screen": 2.05,
+   "screen_hit": 2.22,
+   "ballscreen": 2.05,
+   "drive": 2.2,
+   "o4top": 2.5,
+   "roll": 2.65,
+   "contained": 3.6,
+   "p_rev": 3.95,
+   "p_rev_c": 4.572,
+   "bring": 4.872,
+   "ho": 6.272,
+   "ho_c": 6.492,
+   "dho": 6.272,
+   "shot": 8.272,
+   "shot_in": 9.192,
+   "dhoscreen": 6.292,
+   "dhoscreen_hit": 6.612,
+   "end": 10.392
+  }
+ },
  "e2al50-rev": {
   "title": "E2AL-050 consecutive actions: pick and roll, then the weak-side reversal",
   "duration": 8.36,

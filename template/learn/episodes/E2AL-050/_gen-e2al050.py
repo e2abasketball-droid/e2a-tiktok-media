@@ -499,7 +499,11 @@ def build(words, voice, music=None):
         ov = [ring(x, S(k), t1, RED, 1.0, True) for x in rr] + [ring(rg, S(k) + 1.0, t1, GOLD, 1.0)]
         if play == 'blitz':
             ov.append(band(['O2', 'O3', 'O4', 'O5'], W(58, 'four') - 0.2, t1, GOLD, 0.12))
-        sh(f'09-{play}', k, play, p0, p1, CAM_LEFT, ov)
+        sc = []
+        if play == 'drop':   # V3 (owner 20 Dec, 3:52): the big stays back on the roll, the window is O1's pull-up
+            sc = [{**pin('X5', 'PROTECTS THE ROLL', None, None, 'white'), 'pfrom': dr['roll'] + 0.4, 'pto': dr['shot'] - 0.35},
+                  {**pin('O1', 'PULL-UP', None, None, 'gold'), 'pfrom': dr['shot'] - 0.3, 'pto': dr['shot_in'] + 0.3}]
+        sh(f'09-{play}', k, play, p0, p1, CAM_LEFT, ov, sc)
         name(k, txt, sub, 'COVERAGE', 'gold')
     t0, t1 = seg(60)
     sh('09-read', 60, 'pnr', pr['go'] - 0.2, pr['go'] + 0.4, CAM_MAIN)
@@ -513,16 +517,30 @@ def build(words, voice, music=None):
     # =========================================================================================== 10 CONSECUTIVE (61-66)
     chapter(10, 61, 'CONSECUTIVE ACTIONS', 'One advantage leads to the next.')
     bh, rv, dn = m['bsdho'], m['rev'], m['deny2']
+    bh2 = m['bsdho2']
     t0, t1 = seg(61)
-    sh('10-in', 61, 'rev', rv['go'] - 0.3, rv['p_rev'], CAM_MAIN)
+    # V3 (owner 20 Dec, 4:18): lines 61-62 are ONE continuous possession at game speed (bsdho2): ball screen, the drop
+    # big stays with the roller (O5 covered), O1 reverses to O4, O4 dribbles into the handoff with O3 (the 5:28 action).
+    # V1/V2 showed only the first 2.7 s of bsdho in line 62: O5 rolled open and the handoff was never on screen.
+    t62a, t62b = seg(62)
+    wh = W(62, 'handoff') + 0.05
+    p_start = r3(bh2['ho'] - 1.08 * (wh - t0))
+    clip('10-bsdho', t0, t62b, 'bsdho2', [(t0, p_start), (wh, bh2['ho']), (t62b - 0.15, r3(bh2['ho'] + (t62b - 0.15 - wh)))],
+         [key(t0, CAM_MAIN), key(S(62) - 0.7, CAM_MAIN), key(S(62) + 0.2, CAM_LEFT)],
+         std('bsdho2', t0, t62b) + [
+             {**dash('O1', 'O4', bh2['p_rev'], bh2['p_rev_c'], None, None), 'pfrom': bh2['p_rev'] - 0.1, 'pto': bh2['p_rev_c'] + 0.5},
+             proute('O4', bh2['bring'], bh2['ho'], bh2['bring'] - 0.15, bh2['ho'] + 0.3),
+             ring('O3', S(62) + 0.8, t62b, GOLD, 1.0, True)],
+         [{**pin('X5', 'ROLL COVERED', None, None, 'white'), 'pfrom': bh2['roll'] + 0.5, 'pto': bh2['p_rev_c']}], maxv=1.08)
     cap(S(61), t1, 'THE FIRST ACTION IS RARELY THE LAST')
-    CONS = [(62, 'bsdho', bh['set'] - 0.2, bh['shot_in'] + 0.3, 'BALL SCREEN → HANDOFF', 'contained: reverse it, hand it off', 'O3'),
+    CONS = [(62, 'bsdho', bh['set'] - 0.2, bh['shot_in'] + 0.3, 'BALL SCREEN → HANDOFF', 'roll covered: reverse it, hand it off', 'O3'),
             (63, 'flare', fl['p_entry'] - 0.2, fl['shot_in'] + 0.3, 'ELBOW ENTRY → FLARE', 'the entry sets up the flare', 'O1'),
             (64, 'rev', rv['set'] - 0.2, rv['shot_in'] + 0.3, 'PICK AND ROLL → REVERSAL', 'the tag comes: swing it to the weak side', 'O3'),
             (65, 'deny2', dn['denied'] - 0.4, dn['shot_in'] + 0.3, 'DENIED → SECOND SCREEN', 'no entry: the next screen', 'O4')]
     for n, (k, play, p0, p1, txt, sub, rg) in enumerate(CONS):
         t0, t1 = seg(k)
-        sh(f'10-{play}', k, play, p0, p1, CAM_LEFT, [ring(rg, S(k) + 0.8, t1, GOLD, 1.0, True)])
+        if k != 62:          # V3: line 62 is the second half of the continuous 10-bsdho clip above
+            sh(f'10-{play}', k, play, p0, p1, CAM_LEFT, [ring(rg, S(k) + 0.8, t1, GOLD, 1.0, True)])
         name(k, txt, sub, f'SEQUENCE {n + 1}', 'gold')
     t0, t1 = seg(66)
     sh('10-next', 66, 'dho', dh['p_kick'] - 0.4, dh['shot_in'] + 0.3, CAM_MAIN, [ring('O2', W(66, 'next') - 0.3, t1, GOLD, 1.0, True)])

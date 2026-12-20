@@ -120,7 +120,7 @@ class HPlay(DHOPlay):
 
 
 # ------------------------------------------------------------------------------------------------ the ball screen
-def ball_screen(p, cov='drop', screener='O5', legal=True, angle='good', drive=None, x1_path=None):
+def ball_screen(p, cov='drop', screener='O5', legal=True, angle='good', drive=None, x1_path=None, drop_low=None):
     """the right elbow (screener) sets a ball screen on X1's right hip, O1 comes off it. Coverage of the screener's
     defender (X + screener number):
       drop   stays back below the screen (contains the drive at the free-throw line)
@@ -131,6 +131,9 @@ def ball_screen(p, cov='drop', screener='O5', legal=True, angle='good', drive=No
       level  plays at the level of the screen (high coverage)
     legal=False: the moving screen (taught mistake): the screener is still sliding into X1 at contact.
     angle='bad': the screen is set square to the sideline, too high (X1 goes straight over the top: no advantage).
+    drop_low (opt-in, E2AL-050 V3, cov='drop' only): (spot, path) = the screener's defender drops LOWER (spot, at the
+      free-throw line) and after the screen stays BETWEEN the ball and the roller along `path` (he guards the roller and
+      the rim, the ball handler's pull-up is the window). Default None = the original drop (steps up to contain the ball).
     Returns G (O1 comes off the screen). Positions after G are written by the lesson (roll / pop / reads)."""
     T = p.T
     G = T + T_GO
@@ -157,7 +160,14 @@ def ball_screen(p, cov='drop', screener='O5', legal=True, angle='good', drive=No
         p.lmove('X1', G + 0.1, x1_path or [(0.55, 9.15), (1.45, 9.4)], 'shuffle', tag='over the top, untouched')
         p.lmove(xs, G - 0.2, [(1.55, 7.65)], 'shuffle', tag='stays home')
         return G
-    if cov == 'drop':
+    if cov == 'drop' and drop_low:
+        spot, path = drop_low
+        p.lmove(xs, T + 0.45, [spot], 'shuffle', dur=T_SET - 0.35, tag='drop (low)')
+        p.dribble('O1', G, G + 1.55, drive or [(0.95, 9.75), (1.95, 9.0), (2.6, 7.9)], 'run', mark='drive')
+        p.lmove('X1', G + 0.35, x1_path or [(0.0, 9.3), (0.65, 9.85), (1.55, 9.65), (2.1, 8.8)], 'jog', dur=1.75, tag='over the top, chases')
+        p.lmove(xs, G + 0.45, path, 'shuffle', dur=1.35, tag='stays between the ball and the roller')
+        p.guard(xs, screener, G + 0.45)
+    elif cov == 'drop':
         p.lmove(xs, T + 0.45, [(1.35, 6.75)], 'shuffle', dur=T_SET - 0.35, tag='drop')
         p.dribble('O1', G, G + 1.55, drive or [(0.95, 9.75), (1.95, 9.0), (2.6, 7.9)], 'run', mark='drive')
         p.lmove('X1', G + 0.35, x1_path or [(0.0, 9.3), (0.65, 9.85), (1.55, 9.65), (2.1, 8.8)], 'jog', dur=1.75, tag='over the top, chases')
