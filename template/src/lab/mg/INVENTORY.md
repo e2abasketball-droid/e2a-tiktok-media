@@ -55,3 +55,8 @@ world coordinates; the MG version is a standalone, screen-space, prop-driven lay
 | - | Decision phase / shot clock / series badge | EXISTS | not rebuilt | `e2aPosition.tsx` (branch e0967w) |
 
 Totals: 27 effects built as 26 components (Art + Deadliest share SeriesOpener presets): 12 NEW, 15 EXTEND; 3 EXISTS reused, not rebuilt.
+
+## Session 2 (2026-12-21): MG2 library
+29 more components + 2 improvements of this library live in `template/src/lab/mg2/` (inventory, usage blocks and limits:
+`../mg2/MG2_INVENTORY.md`). Changes made HERE: `FreezeWrap` gained opt-in `push` / `flash` / `desaturate` (defaults unchanged);
+`TwoReadsIntro` default is now `mode:'sequential'` (owner rule: no split-screen gameplay; `mode:'split'` keeps the old layout).

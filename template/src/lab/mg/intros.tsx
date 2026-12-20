@@ -56,11 +56,37 @@ export const IQChallengeIntro: React.FC<IQChallengeProps> = ({kicker = 'BASKETBA
 export const iqChallengeDuration = (p: Partial<IQChallengeProps>, fps = 30) => durationOf(p, 2.6, fps);
 
 // ---------------------------------------------------------------------------------------------- 2 one screen, two reads
-export type TwoReadsProps = {title?: string; left?: string; right?: string; leftContent?: React.ReactNode; rightContent?: React.ReactNode; duration?: number};
-/** <TwoReadsIntro left="HELP" right="STAY" leftContent={<A/>} rightContent={<B/>}/> : split 9:16 screen, a gold divider draws, two read labels. */
-export const TwoReadsIntro: React.FC<TwoReadsProps> = ({title = 'ONE SCREEN. TWO READS.', left = 'READ 1', right = 'READ 2', leftContent, rightContent, duration = 2.6}) => {
+export type TwoReadsProps = {title?: string; left?: string; right?: string; leftContent?: React.ReactNode; rightContent?: React.ReactNode; duration?: number;
+  /** 'sequential' (default since MG2, 2026-12-21): read 1 full frame, a gold bar wipes to read 2 full frame (owner rule: no split-screen
+   *  gameplay). 'split' = the original half/half layout, only for NON-gameplay content (text, photos). */
+  mode?: 'sequential' | 'split'; switchAt?: number};
+/** <TwoReadsIntro left="HELP" right="STAY" leftContent={<A/>} rightContent={<B/>}/> : read 1 full frame, gold bar wipe, read 2 full frame
+ *  (default 'sequential'); mode='split' keeps the original half/half layout for non-gameplay content. */
+export const TwoReadsIntro: React.FC<TwoReadsProps> = ({title = 'ONE SCREEN. TWO READS.', left = 'READ 1', right = 'READ 2', leftContent, rightContent, duration = 2.6, mode = 'sequential', switchAt}) => {
   const t = useT();
   const a = inOut(t, duration, 0.1, 0.25);
+  if (mode === 'sequential') {
+    const sw = switchAt ?? duration * 0.5;
+    const w = prog(t, sw - 0.15, sw + 0.25, (x) => x * x * (3 - 2 * x));
+    const label = (txt: string, k: number, n: string) => (
+      <div style={{position: 'absolute', bottom: 1920 - SAFE.bottom + 40, left: 0, right: 0, textAlign: 'center', opacity: k}}>
+        <div style={{fontFamily: MG.body, fontWeight: 900, fontSize: 30, letterSpacing: 6, color: MG.gold, textShadow: SHADOW}}>{n}</div>
+        <span style={{fontFamily: MG.display, fontSize: 96, color: MG.white, textShadow: SHADOW}}>{txt}</span>
+      </div>
+    );
+    return (
+      <AbsoluteFill style={{opacity: a}}>
+        <AbsoluteFill>{leftContent}</AbsoluteFill>
+        {w > 0 ? <AbsoluteFill style={{clipPath: `inset(0 0 0 ${(1 - w) * 100}%)`}}>{rightContent}</AbsoluteFill> : null}
+        {w > 0 && w < 1 ? <div style={{position: 'absolute', top: 0, bottom: 0, width: 12, left: 1080 * (1 - w) - 6, background: MG.gold, boxShadow: `0 0 24px ${MG.gold}`}} /> : null}
+        {label(left, prog(t, 0.45, 0.75) * (1 - prog(t, sw - 0.2, sw)), 'READ 1')}
+        {label(right, prog(t, sw + 0.2, sw + 0.5), 'READ 2')}
+        <div style={{position: 'absolute', top: SAFE.top + 40, left: 0, right: 0}}>
+          <MaskWords text={title} t={t} at={0.2} size={96} gold={[title.split(' ').length - 1]} />
+        </div>
+      </AbsoluteFill>
+    );
+  }
   const d = prog(t, 0.1, 0.6);
   const half = (content: React.ReactNode, side: 'l' | 'r', label: string, at: number) => (
     <div style={{position: 'absolute', top: 0, bottom: 0, width: 540, left: side === 'l' ? 0 : 540, overflow: 'hidden'}}>
