@@ -1,0 +1,54 @@
+{
+ "ep10-fail": {
+  "title": "EP10: no sink, open three, the excuse",
+  "duration": 10.386,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.66,
+   "BASELINE_DRIVE_COMMITMENT": 0.86,
+   "LOW_MAN_HELP_START": 0.92,
+   "LOW_MAN_HELP_ESTABLISHED": 2.285,
+   "kick": 2.689,
+   "kick_c": 3.614,
+   "SKIP_PASS_RELEASE": 2.689,
+   "CORNER_CATCH": 3.614,
+   "shot": 4.114,
+   "shot_in": 5.184,
+   "REACT_START": 7.586,
+   "end": 10.386
+  },
+  "calls": [
+   {
+    "t": 1.02,
+    "player": "X4",
+    "text": "BALL!"
+   }
+  ]
+ },
+ "ep10-listen": {
+  "title": "EP10: same possession, the player who listens",
+  "duration": 12.386,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.66,
+   "BASELINE_DRIVE_COMMITMENT": 0.86,
+   "LOW_MAN_HELP_START": 0.92,
+   "LOW_MAN_HELP_ESTABLISHED": 2.285,
+   "kick": 2.689,
+   "kick_c": 3.614,
+   "SKIP_PASS_RELEASE": 2.689,
+   "CORNER_CATCH": 3.614,
+   "shot": 4.114,
+   "shot_in": 5.184,
+   "REACT_START": 7.586,
+   "end": 12.386
+  },
+  "calls": [
+   {
+    "t": 1.02,
+    "player": "X4",
+    "text": "BALL!"
+   }
+  ]
+ }
+}

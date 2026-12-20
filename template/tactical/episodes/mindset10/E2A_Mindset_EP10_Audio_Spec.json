@@ -1,0 +1,90 @@
+{
+ "id": "e2a-mindset-ep10",
+ "note": "Voice first. Measured + simulated; a human listening pass is still required.",
+ "duration": 59.21,
+ "music": {
+  "src": "template/public/mindset10/music.mp3",
+  "edit_offset": 0.0,
+  "refGainDb": 0.0,
+  "fadeOut": 1.0,
+  "licence": "ElevenLabs Music (paid plan), generated for the E2A Mindset series (EP02 bed), reused in EP10"
+ },
+ "voice": {
+  "raw": "template/public/mindset10/nathaniel-ep10-raw.mp3",
+  "take": "ElevenLabs flow YY4NJeDLhkMWc0R2qEOw, TTS node Iwnsp2dyqymcxJ06YNds, gen 72oeAejRAv3TsaxCRQA3 (57.39 s, 443 cr). NEVER regenerate.",
+  "chunks": [
+   [
+    0.0,
+    57.39,
+    0.12
+   ]
+  ]
+ },
+ "automation": [
+  {
+   "t": 0.0,
+   "gainDb": -12.5,
+   "interp": "cosine",
+   "event": "hook + the mistake",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 40.9,
+   "gainDb": -13.0,
+   "interp": "cosine",
+   "event": "the real example (photos): music a touch lower for the facts",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 54.46,
+   "gainDb": -12.0,
+   "interp": "cosine",
+   "event": "the closing line",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 57.61,
+   "gainDb": -8.5,
+   "interp": "cosine",
+   "event": "end card (music only)",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": ""
+  },
+  {
+   "t": 59.21,
+   "gainDb": -9.0,
+   "interp": "cosine",
+   "event": "end (fade 1.0 s)",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": ""
+  }
+ ],
+ "duck": {
+  "depthDb": 3.0,
+  "attackMs": 90,
+  "releaseMs": 650,
+  "lookaheadMs": 150,
+  "thresholdDb": -42,
+  "maxTotalCutDb": 26
+ },
+ "eq": {
+  "midHz": 2700,
+  "midQ": 0.9,
+  "midCutDb": -6.0,
+  "lowMidHz": 900,
+  "lowMidCutDb": -2.0
+ },
+ "master": {
+  "lufs": -14.0,
+  "limiterDb": -2.3
+ },
+ "mixes": {}
+}
