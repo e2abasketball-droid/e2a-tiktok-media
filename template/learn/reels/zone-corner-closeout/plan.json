@@ -1,0 +1,105 @@
+{
+ "slug": "zone-corner-closeout",
+ "episode": 12,
+ "title": "E2A LEARN REEL - The corner closeout in a 3-2 zone (from E2AL-012)",
+ "track": "susp_a",
+ "drop_phrase": "Controlled",
+ "payoff_phrase": "The trade-off",
+ "end_card": {
+  "lines": [
+   "WHICH CLOSEOUT",
+   "DO YOU SEE?"
+  ],
+  "gold": [
+   1
+  ]
+ },
+ "keywords": [
+  "corner",
+  "hardest",
+  "3-2,",
+  "own",
+  "Controlled:",
+  "Uncontrolled:",
+  "Late:",
+  "rim."
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "shot": "04-hard",
+   "title": [
+    "THE HARDEST JOB",
+    "IN A ZONE"
+   ],
+   "gold": [
+    1
+   ],
+   "size": 92
+  },
+  {
+   "id": "own",
+   "anchor": "In the three-two",
+   "shot": "04-hard",
+   "chip": "3-2 ZONE \u00b7 ONE LOW LEAVES"
+  },
+  {
+   "id": "rot",
+   "anchor": "The low man closes",
+   "shot": "04-rot",
+   "title": [
+    "THE ROTATION"
+   ]
+  },
+  {
+   "id": "ctrl",
+   "anchor": "Controlled",
+   "shot": "04-ctrl",
+   "title": [
+    "CONTROLLED"
+   ],
+   "chip": "SHORT STEPS \u00b7 HIGH HANDS"
+  },
+  {
+   "id": "wild",
+   "anchor": "Uncontrolled",
+   "shot": "04-wild",
+   "title": [
+    "UNCONTROLLED"
+   ],
+   "accent": "#E5483A",
+   "gold": [
+    0
+   ]
+  },
+  {
+   "id": "late",
+   "anchor": "Late",
+   "shot": "04-late",
+   "title": [
+    "LATE"
+   ],
+   "accent": "#E5483A",
+   "gold": [
+    0
+   ]
+  },
+  {
+   "id": "trade",
+   "anchor": "The trade-off",
+   "shot": "04-trade",
+   "title": [
+    "THE TRADE-OFF"
+   ],
+   "chip": "ONE FEWER BODY AT THE RIM"
+  },
+  {
+   "id": "close",
+   "anchor": "Controlled, wild",
+   "shot": "04-ctrl",
+   "scrim_end": true
+  }
+ ],
+ "voice": "learn-reels/zone-corner-closeout/mix.final.wav",
+ "status": "CANDIDATE - not owner-approved - REVIEW_REQUIRED (coach)"
+}
