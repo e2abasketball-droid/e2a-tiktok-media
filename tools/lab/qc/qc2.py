@@ -139,7 +139,9 @@ def to_md(rep):
     L = [f'# QC V2 report: {rep["subject"]}', '', f'Generated {rep["generated"]} by `tools/lab/qc/qc2.py` (Innovation Lab, branch lab/qc).', '',
          f'**ERROR {c.get("ERROR", 0)} · HEURISTIC {c.get("HEURISTIC", 0)} · HUMAN {c.get("HUMAN", 0)}** -> verdict **{rep["verdict"]}**', '',
          'ERROR = provable (physical bound, measured geometry, numeric owner rule, contract). HEURISTIC = alert from an engineering',
-         'tolerance or image heuristic: a person decides. HUMAN = needs a person. Nothing is suppressed.', '', '## Inputs', '']
+         'tolerance or image heuristic: a person decides. HUMAN = needs a person. Nothing is suppressed.',
+         'Time base: motion / ball findings are in PLAY time (seconds of the play file); video / audio findings in VIDEO time.',
+         '', '## Inputs', '']
     L += [f'- {k}: `{v}`' for k, v in rep['inputs'].items() if v]
     L += ['', '## Tools that ran', ''] + [f'- {x}' for x in rep['ran']]
     if rep.get('measures'):

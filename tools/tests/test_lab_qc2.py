@@ -47,3 +47,17 @@ def test_runner_end_to_end(tmp_path):
     assert not any(f['check'] == 'DURATION' for f in rep['findings'])   # 90 frames at 30 fps = 3.0 s
     md = open(out / 'qc2.md').read()
     assert '## ERROR' in md and '## HUMAN' in md
+
+
+def test_accel_retime_keeps_run_ends_and_lowers_peaks():
+    import accel_retime as R
+    play = json.load(open(os.path.join(R.PLAYS, 'horns-rp-a-help.json')))
+    new, log = R.retime(play)
+    assert new['id'] == 'horns-rp-a-help--qcaccel' and log
+    for pid, wp in play['tracks'].items():
+        nw = new['tracks'][pid]
+        assert [w[0] for w in wp] == [w[0] for w in nw]                     # same key times
+        for i0, i1 in R.split_runs(wp):                                     # same run start / end spots
+            assert nw[i0][1:3] == wp[i0][1:3] and nw[i1][1:3] == wp[i1][1:3]
+    for r in log:
+        assert r['spline_peak_acc_after'] <= 0.9 * r['spline_peak_acc_before'] and r['sync_dev_m'] <= 0.25
