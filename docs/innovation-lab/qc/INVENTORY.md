@@ -1,0 +1,65 @@
+# E2A QC tools: inventory (Innovation Lab, Project 11 "Automatic QC V2", 2026-12-20)
+
+Status words: **IN qc2** = `tools/lab/qc/qc2.py` runs it (or a faithful port of it) automatically; **PORTED** = logic copied
+into qc2 Python from another branch; **MANUAL** = still run by hand (needs inputs qc2 does not get, or play/episode-specific);
+**SUPERSEDED** = older version kept for history. Paths are on branch `lab/qc` unless a branch is named.
+
+## 1. Play / ball / tactics (data side, no render)
+| Tool | What it checks | Input | Status |
+|---|---|---|---|
+| `tools/e2a_ball_control.py` | single ball state, continuity (≤ 26 m/s, z ≥ 0.10), travel, dribble contact every 0.75 s, pass orientation / lower body, pass flight from hands, stationary hand-off | play + 60 Hz dump | **IN qc2** (FAIL → ERROR; PASS_ORIENTATION / PASS_LOWER_BODY → HEURISTIC) |
+| `tools/lab/e2a_ball_rules_ext.py` | pass to team-mate, pass lane clear, catch arrival/control, holder distance, dribble pocket, body overlap, shot orientation | play + dump | **IN qc2** (SHOT_ORIENTATION → HEURISTIC) |
+| `tools/lab/ball_fixtures.py` + `run_ball_suite.py` | 12 planted-violation fixtures for the two validators above | – | reused by the qc2 regression battery (R12–R16, C05) |
+| `tools/lab/play_catalog.py` | catalogue of 23 canonical plays (10 concepts) + suite result | plays | used by the animation inspector |
+| `tools/iq_play_validate.py`, `tools/decision_validate.py`, `tools/switch_validate.py`, `tools/motion/possession_validate.py` | generic-ish tactical validators (IQ reels, N-way decisions, switch assignment, possession/finish) | play (+dump) | MANUAL (need per-episode contracts) |
+| `tools/{box_elevator,bsts,btz,elevcurry,hidden_layup,shuffle,stkr,ti,tsz,z23,zb212}_validate.py` | per-play tactical QC written for one brief each | specific plays | MANUAL (play-specific by design) |
+| `template/scripts/test-play.mts`, `test-branches.mts`, `test-ball.mts`, `test-motion.mts`, `test-tactical.mts`, `test-stagger.mts` | generic play validator, defensive-branch contract, 240 Hz ball ownership, sampler purity, per-play regressions | play JSON | MANUAL (node; qc2 next step: wrap `test-play` + `test-ball`) |
+| `template/scripts/qc-catch.mts`, `qc-handoff.mts`, `qc-choreo.mts`, `qc-coverage.mts` | catch ball-body, hand-off fingers, authored footwork, dynamic coverage | play | MANUAL |
+
+## 2. Solved bodies (V3.3 skeleton, same code path as the render)
+| Tool | What it checks | Status |
+|---|---|---|
+| `template/scripts/motion-dump-v4.mts` + `tools/motion/motion_validate.py` | speed, pelvis pops, planted-foot slide, floor penetration, leg overreach, stiff knee, floaty run, cadence, facing vs travel, yaw rate, joint limits, body-body, ball teleport / in body, palm gap, gaze, bounds | **IN qc2** (all defects → HEURISTIC: its thresholds are declared provisional) |
+| `template/scripts/lab-qc-motion-dump.mts` (NEW, this branch) | copy of motion-dump-v4 that also writes each foot's ground anchor `g` (scene33 `debug.feet[i].g`) | used by qc2 |
+| `template/learn/tools/ball_state_audit33.mts` (branch `origin/claude/project-thread-e0967w`) | CARRY, FLOOR, FLOAT, SIDE, PALM, LOOSE, CATCH, SKATE, COLLIDE, SHOT apex | **PORTED**: SKATE (planted anchor > 4 cm/frame or > 8 cm/stance → ERROR, 2.5–4 cm → HEURISTIC roll), PALM (held ball > 10 cm from palm → ERROR), COLLIDE (pelvis < 0.40 m → BODY_INTERPENETRATION). CARRY/FLOOR/FLOAT/SHOT not ported (base validators cover travel/dribble/continuity partially) |
+| `template/learn/tools/leg_audit33.mts` (e0967w) | FALL, CROSS, KNEEB/KNEEIN, TWIST, SINK, SPIN, SLIDE | **PORTED**: SLIDE (toe+ankle on the floor moving > 1.2 m/s → FOOT_SLIDE_GEOM, HEURISTIC). SPIN covered by qc2 BODY_YAW_RATE. FALL/CROSS/KNEE/TWIST/SINK: MANUAL |
+| `template/learn/tools/motion_audit33.mts` (e0967w) | FACE, DRIFT, JUMP, OVERSHOOT, PALM, SPIN | **PORTED**: DRIFT (pelvis > 0.45 m off track → ERROR), JUMP (pelvis > 0.30 m per 30 fps frame → ERROR). FACE/OVERSHOOT: MANUAL |
+| `template/scripts/qc-realism-v33.mts` (+ v3, v31, v32, realism) | ball-body intersections, realism gates of each realism generation | MANUAL (v33 current; v3–v32 SUPERSEDED) |
+| `template/scripts/qc-contact.mts`, `qc-players3d.mts`, `qc-anat33.mts`, `qc-arms-v33.mts`, `qc-body-twist33.mts`, `qc-movement-intel33.mts`, `qc-determinism-v33.mts`, `qc-rules4.mts`, `qc-nbaeu.mts` | contact/slide on rig poses, mesh FK, anatomical volumes, arm metrics, body twist, movement state log, determinism, reel-specific rule QC | MANUAL |
+| `tools/motion/diag_episode.py`, `tools/motion/rebound_audit.py` | animation diagnostic props, rebound audit | MANUAL |
+| `template/scripts/qc_cloth_v32.py`, `qc-cloth-l2-v33.mts` | apparel mesh QC | MANUAL (cloth L2 rejected) |
+
+## 3. Episode / camera / screen (props, no render)
+| Tool | What it checks | Status |
+|---|---|---|
+| `template/scripts/qc-tactical3d.mts` | duration, anchors, play clock, camera smoothness and safety (incl. basket / glass check = camera through backboard), players in frame | MANUAL (needs Tactical3D episode; qc2 only has the video-side FLAT_OCCLUDER heuristic) |
+| `template/scripts/qc-bounds.mts`, `frame-fit.mts`, `qc-overlays.mts`, `qc-camera.mts`, `qc-tactical.mts`, `qc-moments.mts` | screen element bounds, players leaving frame, overlay budget, camera moves, tactical edit, contact-sheet moments | MANUAL |
+| `template/scripts/qc-text-density.py` | text regions per level over time | MANUAL; qc2 SAFE_AREA is a best-effort generic cousin for any props with `y` + text |
+
+## 4. Rendered video
+| Tool | What it checks | Status |
+|---|---|---|
+| `template/scripts/qc-render-tech.py` | format (hard-codes 1080x1920, 30 fps, 32–40.5 s), blackdetect, freezedetect, audio silences, bounce SFX in episode, magenta textures | **IN qc2** (format FAIL → HEURISTIC because of the fixed duration window; black/audio/missing_tex FAIL → ERROR) |
+| `template/scripts/qc-video.py` | format, loudness, transients (1–3 frame pops), cut detection vs plan, flat band | MANUAL (needs the Tactical3D episode JSON) |
+| `template/scripts/qc-floor-flicker.py` | floor-graphics flicker, blinks, dips, tiled frames | MANUAL (needs a spans file); qc2 next step: generate spans from props |
+| `template/scripts/qc-pro.mjs` | Pro (2D) render checks | MANUAL / legacy |
+| **qc2 video checks (NEW)** | BLACK_FRAMES, FROZEN_FRAMES, REPEAT / DOUBLE_LOOP (frame-signature autocorrelation), DURATION, DARK_FLOOR, BRIGHT_DISC, FLAT_OCCLUDER | **IN qc2** |
+
+## 5. Audio
+| Tool | What it checks | Status |
+|---|---|---|
+| `tools/audio/e2a_audio_gate.py` | G1–G13 sound-design gate (voice untouched, masking, sync, loudness, density, banned sounds, vocal close) | MANUAL (needs the events file; qc2 adds a HUMAN reminder) |
+| `tools/e2a_narration_validator.py`, `tools/e2a_script_integrity.py` | narration continuity, script vs real STT | MANUAL (real STT is paid: never automatic) |
+| `template/scripts/audio-gap-audit.py`, `voice-energy-qc.py` | silences / dips, voice energy | MANUAL |
+| **qc2 audio checks (NEW)** | LOUDNESS / TRUE_PEAK (ebur128, owner rule 10), AUDIO_END_CUT, VOICE_TAIL (≥ 0.15 s), VOICE_SILENCE (> 2.9 s), VOICE_HARD_CUT | **IN qc2** |
+
+## 6. Learn line (branch `origin/claude/project-thread-yavgx0`, `template/learn/tools/`)
+| Tool | What it checks | Status |
+|---|---|---|
+| `learn_qa_v3.py` (+ `learn_qa.py`, batch, classify, tests) | props-level detectors: B-TRAVEL, B-DOUBLE-DRIBBLE, B-POSS-JUMP, B-RECEIVE, B-FLOAT, B-SHOT-RUN, A-MOVING-SCREEN, T-DRIVE-HELP, A-FOOT-SLIDE (2D creep), E-REPEAT-PLAY, S-SPLICE, S-SILENCE, S-SUB-DESYNC, S-OFFSCREEN, S-CONTRAST, S-END-MISSING/CUT | **PORTED**: A-FOOT-SLIDE creep proxy (FOOT_SKATE_PROXY, same numbers), S-SILENCE (VOICE_SILENCE 2.9 s), S-END-CUT (AUDIO_END_CUT / VOICE_TAIL). Rest MANUAL (Learn props format) |
+
+## 7. What qc2 adds that did not exist
+Root kinematics against cited human limits (POS_JUMP, SPEED, ACCEL with brake/speed-up/turn split, JERK, BODY_YAW_RATE,
+FACING_TRAVEL), interpenetration **duration** (centres and trunk capsules), the double-loop detector, render-artefact
+heuristics, voice-stem checks, one report with ERROR / HEURISTIC / HUMAN, and a regression battery (28 owner-history cases
++ 5 clean controls, `tools/tests/test_lab_qc2.py`).
