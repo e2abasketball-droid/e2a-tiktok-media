@@ -16,7 +16,27 @@ export type BrandConfig = {
   body: string;
   language: 'en';
   producer_credit: boolean;
+  /** 2026-12-20 Lab P10 Brand Engine v2 (OPTIONAL, opt-in): presentation layer. Absent = v1 behaviour, byte-identical. */
+  v2?: BrandV2;
 };
+
+/** Brand Engine v2 presentation fields. Fonts must be bundled in template/public (see brandv2/fonts.ts FONT_FILES). */
+export type BrandV2 = {
+  display_font?: BrandFont;       // titles, scoreboard digits, intro wordmark
+  body_font?: BrandFont;          // labels, lower thirds
+  tagline?: string;               // intro / outro line (original copy)
+  scoreboard?: 'block' | 'pill' | 'minimal' | 'slash';
+  intro?: 'arena' | 'grid' | 'institutional' | 'campaign';
+  outro?: 'arena' | 'grid' | 'institutional' | 'campaign';
+  floor?: 'maple' | 'ash' | 'ebony';                 // court parquet stain (engine courtLook.floor, already opt-in)
+  accent_weight?: 'light' | 'regular' | 'bold';      // weight of the 3D rings / pass lanes the props generator adds
+  crest_shape?: 'circle' | 'shield' | 'roundsquare' | 'hexagon';  // generated crest only (tools/lab/make_brand_crest.py)
+  rival?: string;                 // 3-letter neutral guest code on the fictional scoreboard (never a real team)
+  cta?: string;                   // outro call to action (original copy)
+  eyebrow?: string;               // small kicker on the intro card
+  kind?: 'club' | 'academy' | 'federation' | 'brand';  // wording of the concept label ("not a real club / federation ...")
+};
+export type BrandFont = 'Anton' | 'Inter' | 'Barlow Condensed' | 'Barlow Semi Condensed' | 'Archivo' | 'Archivo Black' | 'Inter Tight';
 
 export const E2A: BrandConfig = {
   client_id: 'E2A', is_demo: false, name: 'E2A Basketball', short: 'E2A', logo: 'brand/e2a-logo-2026.png',

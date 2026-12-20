@@ -1,0 +1,30 @@
+{
+ "client_id": "DEMO_P10_D_BRAND",
+ "is_demo": true,
+ "name": "Vantryx",
+ "short": "VX",
+ "primary": "#0B0B0C",
+ "secondary": "#C8FF1E",
+ "ink": "#FFFFFF",
+ "defence": "#8E929A",
+ "error": "#FF4D3D",
+ "display": "\"Archivo Black\", Impact, sans-serif",
+ "body": "\"Inter Tight\", Arial, sans-serif",
+ "language": "en",
+ "producer_credit": true,
+ "v2": {
+  "kind": "brand",
+  "display_font": "Archivo Black",
+  "body_font": "Inter Tight",
+  "eyebrow": "Campaign \u00b7 The Read",
+  "tagline": "Move first. Think faster.",
+  "scoreboard": "slash",
+  "intro": "campaign",
+  "outro": "campaign",
+  "floor": "ebony",
+  "accent_weight": "bold",
+  "crest_shape": "hexagon",
+  "rival": "GST",
+  "cta": "The read is the edge"
+ }
+}

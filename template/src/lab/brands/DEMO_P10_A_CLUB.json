@@ -1,0 +1,30 @@
+{
+ "client_id": "DEMO_P10_A_CLUB",
+ "is_demo": true,
+ "name": "Ironvale Basketball Club",
+ "short": "IV",
+ "primary": "#5C1023",
+ "secondary": "#D5DAE1",
+ "ink": "#FFFFFF",
+ "defence": "#B9C2CE",
+ "error": "#E04A3F",
+ "display": "Anton, Impact, sans-serif",
+ "body": "Inter, Arial, sans-serif",
+ "language": "en",
+ "producer_credit": true,
+ "v2": {
+  "kind": "club",
+  "display_font": "Anton",
+  "body_font": "Inter",
+  "eyebrow": "Matchday tactics",
+  "tagline": "Forged on our floor.",
+  "scoreboard": "block",
+  "intro": "arena",
+  "outro": "arena",
+  "floor": "maple",
+  "accent_weight": "bold",
+  "crest_shape": "shield",
+  "rival": "GST",
+  "cta": "Next home game: bring the noise"
+ }
+}

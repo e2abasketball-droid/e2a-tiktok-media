@@ -1,0 +1,30 @@
+{
+ "client_id": "DEMO_P10_C_FEDERATION",
+ "is_demo": true,
+ "name": "Corvinia Basketball Federation",
+ "short": "CBF",
+ "primary": "#F4F6F9",
+ "secondary": "#1F4E9A",
+ "ink": "#14213D",
+ "defence": "#5A6478",
+ "error": "#B8322A",
+ "display": "Archivo, Arial, sans-serif",
+ "body": "Inter, Arial, sans-serif",
+ "language": "en",
+ "producer_credit": true,
+ "v2": {
+  "kind": "federation",
+  "display_font": "Archivo",
+  "body_font": "Inter",
+  "eyebrow": "Coaching education \u00b7 Module 3",
+  "tagline": "Shared language for every coach.",
+  "scoreboard": "minimal",
+  "intro": "institutional",
+  "outro": "institutional",
+  "floor": "maple",
+  "accent_weight": "light",
+  "crest_shape": "circle",
+  "rival": "GST",
+  "cta": "Coaching education resource"
+ }
+}
