@@ -410,7 +410,7 @@ export const VI3D: React.FC<VI3DProps> = ({play, pt, layers: layers0, yaw = 0, f
     // REAL rotation (he is moving to his new man) = solid gold arrow; POTENTIAL (assigned, not moving yet) = dashed white
     els.push(<mesh key={`rot:${d}`} geometry={strip(A, B, real ? 0.12 : 0.09, 0.011, real ? 0 : 0.3, real ? 0 : 0.18, 0.55, 0.75)} material={mat(real ? VI.gold : VI.white, 0.9 * a)} renderOrder={2} />);
     els.push(<mesh key={`rot:${d}:h`} geometry={tri([B[0] - (dir[0] / L) * 0.7, B[1] - (dir[1] / L) * 0.7], dir, 0.4, 0.012)} material={mat(real ? VI.gold : VI.white, 0.9 * a)} renderOrder={2} />);
-    if (lbl) pushLabel(<Label key={`rot:${d}:l`} c={freeSpot(A, 1.15)} text={ROLE_WORD[role] ?? role.toUpperCase()} yaw={yaw} color={real ? VI.gold : VI.white} a={a} size={0.42} />);
+    if (lbl && !layers.includes('roles')) pushLabel(<Label key={`rot:${d}:l`} c={freeSpot(A, 1.15)} text={ROLE_WORD[role] ?? role.toUpperCase()} yaw={yaw} color={real ? VI.gold : VI.white} a={a} size={0.42} />);
   }
   void TH2;
 

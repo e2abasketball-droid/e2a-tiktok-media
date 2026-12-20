@@ -132,7 +132,8 @@ test('rotations: e2al9-xout = TAG then X-OUT in that order; e2al4-hedge-good low
 // ---------------------------------------------------------------- overlay budget
 test('budget: pickBudget keeps at most 2, by priority, and keeps a still-active previous pick (sticky)', () => {
   assert.deepEqual(pickBudget(['attention', 'pnr', 'closeout', 'lanes'], []), ['pnr', 'closeout']);
-  assert.deepEqual(pickBudget(['attention', 'lanes', 'pnr'], ['lanes', 'attention']), ['lanes', 'attention'], 'sticky: pnr waits');
+  assert.deepEqual(pickBudget(['roles', 'lanes', 'shot'], ['roles', 'lanes']), ['roles', 'lanes'], 'sticky: shot (6) does not replace lanes (6)');
+  assert.deepEqual(pickBudget(['attention', 'lanes', 'pnr'], ['lanes', 'attention']), ['pnr', 'lanes'], 'pnr (9) preempts attention (3)');
   assert.deepEqual(pickBudget(['pnr', 'lanes'], ['lanes', 'attention']), ['pnr', 'lanes'], 'freed slot goes to the best');
   assert.deepEqual(pickBudget([], ['lanes']), []);
   assert.equal(pickBudget(['a' as BudgetLayer, 'pnr', 'roles', 'shot'], [], 1).length, 1);
@@ -143,7 +144,8 @@ test('budget on a real play: never more than 2 layers, each layer switches rarel
   const req: BudgetLayer[] = ['screen', 'pnr', 'roles', 'rotations', 'lanes', 'attention', 'corners'];
   const bt = budgetTrack(p, req, 2);
   assert.ok(bt.picks.every((x) => x.length <= 2));
-  assert.ok(bt.picks.some((x) => x.includes('pnr')), 'the coverage gets a slot');
+  const r = pnrReads(p)[0];
+  assert.ok(bt.picks[Math.round((r.screen.tGo + 0.5) * 30)].includes('pnr'), 'the coverage owns a slot 0.5 s after the go');
   for (const l of req) assert.ok(changes(bt.picks.map((x) => (x.includes(l) ? 'on' : null))) <= 6, `${l} switches too often`);
   for (let t = 0; t <= p.duration; t += 0.1) { const b = budgetAt(bt, t); assert.ok(b.every((x) => x.alpha > 0 && x.alpha <= 1)); assert.ok(b.filter((x) => x.alpha > 0.999).length <= 2); }
 });

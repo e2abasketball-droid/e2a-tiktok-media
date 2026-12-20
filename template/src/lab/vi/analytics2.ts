@@ -283,13 +283,23 @@ const activeAt = (layer: BudgetLayer, tracks: Record<string, (string | null)[]>,
     const v = tracks[k][i];
     return v !== null && v !== undefined && !(layer === 'drive' && v !== 'open') && !(layer === 'roles' && v === 'on-ball') && !(layer === 'lanes' && v === 'closed');
   })());
+/** priority margin a new layer needs over the weakest kept layer to take its slot (hysteresis) */
+export const PREEMPT = 2;
 /** pure budget picker for one moment: at most `max` of the `active` layers, highest priority first, but a layer chosen at the
- *  previous moment is KEPT while still active (stickiness = no swapping when a higher-priority layer flickers on) */
+ *  previous moment is KEPT while still active (stickiness = no swapping between near-equal layers) unless a new layer beats
+ *  the weakest kept one by at least PREEMPT priority points (a PnR coverage replaces the passing lanes at the screen) */
 export const pickBudget = (active: BudgetLayer[], prev: BudgetLayer[], max = 2, prio: Partial<Record<BudgetLayer, number>> = {}): BudgetLayer[] => {
   const P = (l: BudgetLayer) => prio[l] ?? LAYER_PRIORITY[l];
-  const keep = prev.filter((l) => active.includes(l)).slice(0, max);
-  const rest = active.filter((l) => !keep.includes(l)).sort((a, b) => P(b) - P(a) || a.localeCompare(b));
-  return [...keep, ...rest].slice(0, max).sort((a, b) => P(b) - P(a) || a.localeCompare(b));
+  const ord = (a: BudgetLayer, b: BudgetLayer) => P(b) - P(a) || a.localeCompare(b);
+  const keep = prev.filter((l) => active.includes(l)).sort(ord).slice(0, max);
+  const rest = active.filter((l) => !keep.includes(l)).sort(ord);
+  for (const l of rest) {
+    if (keep.length < max) { keep.push(l); continue; }
+    keep.sort(ord);
+    const weakest = keep[keep.length - 1];
+    if (P(l) >= P(weakest) + PREEMPT) keep[keep.length - 1] = l;
+  }
+  return keep.sort(ord);
 };
 export type BudgetTrack = {hz: number; n: number; picks: BudgetLayer[][]; requested: BudgetLayer[]};
 const budCache = new WeakMap<Play, Map<string, BudgetTrack>>();
