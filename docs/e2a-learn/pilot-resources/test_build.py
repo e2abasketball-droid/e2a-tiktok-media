@@ -34,6 +34,54 @@ class Validator(unittest.TestCase):
     def test_missing_success(self):
         self.assertTrue(any('success' in e for e in run(lambda L: L[6]['drills'][1].pop('success'))))
 
+    # ---- V004 additions: metadata, geometry, prerequisites ----
+    def _idx(self, L, lid):
+        return next(k for k, P in enumerate(L) if P['id'] == lid)
+
+    def test_bad_level(self):
+        self.assertTrue(any('level' in e for e in run(lambda L: L[7].update(level='Expert'))))
+
+    def test_bad_age(self):
+        self.assertTrue(any('age' in e for e in run(lambda L: L[8].update(age='14'))))
+
+    def test_bad_positions(self):
+        self.assertTrue(any('positions' in e for e in run(lambda L: L[9].update(positions=['centers']))))
+
+    def test_bad_concept_id(self):
+        self.assertTrue(any('concepts' in e for e in run(lambda L: L[10].update(concepts=['Not An Id']))))
+
+    def test_overlapping_players_new_batch(self):
+        def mut(L):
+            sp = L[self._idx(L, 'E2AL-005')]['drills'][0]['diagram']
+            sp['players'][1]['at'] = [sp['players'][0]['at'][0] + 0.2, sp['players'][0]['at'][1]]
+        self.assertTrue(any('overlap' in e for e in run(mut)))
+
+    def test_arrow_through_player_new_batch(self):
+        def mut(L):
+            sp = L[self._idx(L, 'E2AL-050')]['drills'][0]['diagram']
+            p = sp['players'][0]['at']
+            sp['arrows'].append({'type': 'cut', 'pts': [[p[0] - 2, p[1]], [p[0] + 2, p[1]]]})
+        self.assertTrue(any('passes through' in e for e in run(mut)))
+
+    def test_long_diagram_title(self):
+        self.assertTrue(any('64' in e for e in run(lambda L: L[11]['drills'][0]['diagram'].update(title='x' * 70))))
+
+    def test_prereq_ids_skip_pairs_well(self):
+        L = B.merge()
+        P = L[self._idx(L, 'E2AL-014')]
+        self.assertIn('E2AL-001', P['prereq_ids'])
+        self.assertNotIn('E2AL-013', P['prereq_ids'])
+        self.assertEqual(B.prereq_ids({'id': 'E2AL-999', 'prerequisites': ['None: start here (E2AL-001 later)']}), [])
+
+    def test_counts(self):
+        L = B.merge()
+        self.assertEqual((len(L), sum(len(P['drills']) for P in L), sum(len(P['quiz']) for P in L)), (34, 102, 170))
+        import json
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out', 'lessons.json')) as f:
+            out = json.load(f)['lessons']
+        self.assertEqual(len(out), 34)
+        self.assertTrue(all(P['status'] == B.STATUS for P in out))
+
 
 if __name__ == '__main__':
     unittest.main()

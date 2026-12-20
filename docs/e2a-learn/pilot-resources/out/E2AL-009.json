@@ -500,6 +500,19 @@
   }
  ],
  "batch": "batch 2 (night V002)",
+ "age": "U14+",
+ "positions": [
+  "guards",
+  "wings",
+  "bigs"
+ ],
+ "concepts": [
+  "help-rotation",
+  "low-man"
+ ],
+ "prereq_ids": [
+  "E2AL-016"
+ ],
  "chapters": [
   {
    "t": 12.3,
@@ -561,5 +574,5 @@
   "Positions (deny vs gap, one foot in the paint) depend on philosophy, opponent and scouting: present them as \"in this system\"."
  ],
  "schema": "e2a.learn.lesson/v2",
- "status": "REVIEW_REQUIRED (coach review pending)"
+ "status": "REVIEW_REQUIRED (coach)"
 }

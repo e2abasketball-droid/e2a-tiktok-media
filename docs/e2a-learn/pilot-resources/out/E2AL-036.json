@@ -1,0 +1,565 @@
+{
+ "id": "E2AL-036",
+ "title": "Breaking Half Court Traps",
+ "version": "V2",
+ "level": "Intermediate",
+ "age": "U14+",
+ "positions": [
+  "guards",
+  "wings",
+  "bigs"
+ ],
+ "concepts": [
+  "trap-escape",
+  "press-break-principles"
+ ],
+ "category": "Press Break",
+ "paths": [
+  "press break",
+  "point guards",
+  "young players"
+ ],
+ "prerequisites": [
+  "Breaking Man to Man Full Court Pressure (E2AL-019): ball protection and retreat dribble",
+  "Pivot footwork (both feet)"
+ ],
+ "summary": {
+  "principles": [
+   "See the trap early.",
+   "Keep your dribble while it helps.",
+   "Pivot and protect the ball.",
+   "Give the passer a triangle.",
+   "Pass, then attack the numbers.",
+   "Respect the lines."
+  ],
+  "objectives": [
+   "Recognise the four trap spots and the creeping second defender.",
+   "Escape with a live dribble or a legal pivot.",
+   "Turn the pass out of the trap into a 4 v 3."
+  ],
+  "player_reads": [
+   "Second defender leaves his man and creeps to the ball: pass before the trap closes.",
+   "Live dribble: two or three controlled retreat steps, stay inside the lines and off the centre line.",
+   "Angle open: release the ball, dribbling is not always the answer.",
+   "Gap between the trappers open: pass through the middle.",
+   "Middle closed: use the nearby safety.",
+   "Rotation late: pass beyond the trap, up the sideline, then reverse.",
+   "Ball out of the trap: 4 v 3, catch in the middle, turn, drive and kick; if the defense recovers, reset."
+  ],
+  "responsibilities": {
+   "Ball handler": "Protect the ball (high and tight, or low and away), keep the pivot foot down, fake to move the hands, then pass.",
+   "Middle flash": "Flash to the middle behind the trap.",
+   "Sideline teammate": "Ahead of the ball on the sideline.",
+   "Safety": "Behind the ball, in the frontcourt.",
+   "Weak side": "Spaced for the reversal."
+  },
+  "common_mistakes": [
+   "Dribbling into the corner.",
+   "Ending the dribble too early.",
+   "Jumping without a pass.",
+   "Static teammates.",
+   "Two players in the same outlet.",
+   "Forcing the lob over the trap.",
+   "Forgetting the centre line (backcourt violation).",
+   "Rushing the shot after escaping."
+  ],
+  "defensive_responses": [
+   "Four trap spots: sideline near half court, the wing, the deep corner, after a ball screen.",
+   "1-3-1 half-court trap: chaser and wing defender trap the wing.",
+   "The interceptor waits for the long cross-court pass."
+  ],
+  "coaching_points": [
+   "The lines are extra defenders (FIBA Art. 23 out of bounds; Art. 30 the centre line belongs to the backcourt, master captions).",
+   "A trap you avoid is easier than a trap you escape.",
+   "Lifting the pivot foot before the release, or jumping and landing with the ball, is traveling (Art. 25); five seconds closely guarded (Art. 27).",
+   "Against the 1-3-1 trap: a player in the middle behind the chaser, two on the diagonals (short corner and opposite slot).",
+   "Avoid the long cross-court pass: it floats."
+  ]
+ },
+ "review_notes_extra": [
+  "FIBA article numbers are quoted from the master captions; check them against the rule book for your league.",
+  "Drill formats, times and scoring are coaching practice, not stated in the master."
+ ],
+ "coach_guide": {
+  "when": "Before facing a trapping half-court defense (1-3-1 trap, ball-screen blitz, corner traps).",
+  "simplify": "1v2 trap escape with a coach as the only outlet, then add the triangle one teammate at a time.",
+  "harder": "5v5 against a 1-3-1 half-court trap with a 14-second clock; score double for a shot inside two passes of the escape."
+ },
+ "drills": [
+  {
+   "name": "Pivot Out of the Trap 1v2 + Outlets",
+   "stage": "Introductory",
+   "objective": "Protect the ball, keep the pivot foot down and pass out legally within five seconds.",
+   "players": "Ball handler vs two trappers, three outlet players",
+   "space": "Frontcourt, one sideline",
+   "time": "6 min",
+   "organization": "Ball handler picks up the ball on the sideline near half court; two defenders trap.",
+   "development": "Pivot (step through, step back), turn to face the court, fake to move the hands, pass to the middle flash, sideline or safety.",
+   "rules": [
+    "Travel or five-second count = turnover.",
+    "Ball touching the centre line or the sideline = turnover."
+   ],
+   "corrections": [
+    "High and tight, or low and away.",
+    "Eyes up before the pivot."
+   ],
+   "progressions": [
+    "Start with a live dribble: retreat dribble first.",
+    "Defenders may deflect."
+   ],
+   "success": "Eight of ten legal escapes.",
+   "diagram": {
+    "title": "Sideline trap near half court: middle, sideline, safety",
+    "players": [
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       -6.2,
+       11.6
+      ],
+      "ball": true
+     },
+     {
+      "id": "4",
+      "team": "O",
+      "at": [
+       -2.6,
+       10.0
+      ],
+      "ball": false
+     },
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       -6.4,
+       6.4
+      ],
+      "ball": false
+     },
+     {
+      "id": "3",
+      "team": "O",
+      "at": [
+       -3.6,
+       13.4
+      ],
+      "ball": false
+     },
+     {
+      "id": "1",
+      "team": "X",
+      "at": [
+       -5.6,
+       12.8
+      ]
+     },
+     {
+      "id": "2",
+      "team": "X",
+      "at": [
+       -5.2,
+       10.6
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "pass",
+      "pts": [
+       [
+        -6.2,
+        11.6
+       ],
+       [
+        -2.6,
+        10.0
+       ]
+      ]
+     },
+     {
+      "type": "pass",
+      "pts": [
+       [
+        -6.2,
+        11.6
+       ],
+       [
+        -6.4,
+        6.4
+       ]
+      ]
+     },
+     {
+      "type": "cut",
+      "pts": [
+       [
+        -0.6,
+        8.4
+       ],
+       [
+        -2.6,
+        10.0
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-036_drill1.svg"
+  },
+  {
+   "name": "Triangle Reads 4v3",
+   "stage": "Decision making",
+   "objective": "The defense decides the pass: through the gap, the safety, or beyond the trap.",
+   "players": "4 attackers vs 2 trappers + 1 interceptor",
+   "space": "Frontcourt",
+   "time": "8-10 min",
+   "organization": "Wing trap; teammates form the triangle (middle flash, sideline ahead, safety behind).",
+   "development": "Interceptor chooses which pass to take away. Ball handler passes through the gap, to the safety, or up the line; then the group reverses to the weak side.",
+   "rules": [
+    "Long cross-court pass = turnover.",
+    "Two players in the same outlet = coach stops play."
+   ],
+   "corrections": [
+    "Spread out.",
+    "Move to the ball and give a target."
+   ],
+   "progressions": [
+    "Add a fourth defender: the escape must end in a 4 v 3 shot.",
+    "Corner trap version."
+   ],
+   "success": "Seven of ten escapes with a completed reversal.",
+   "diagram": {
+    "title": "Wing trap: through the gap to the middle flash",
+    "players": [
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       -5.2,
+       6.4
+      ],
+      "ball": true
+     },
+     {
+      "id": "4",
+      "team": "O",
+      "at": [
+       -2.0,
+       5.6
+      ],
+      "ball": false
+     },
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       -3.6,
+       10.0
+      ],
+      "ball": false
+     },
+     {
+      "id": "3",
+      "team": "O",
+      "at": [
+       -6.2,
+       1.2
+      ],
+      "ball": false
+     },
+     {
+      "id": "1",
+      "team": "X",
+      "at": [
+       -4.8,
+       7.8
+      ]
+     },
+     {
+      "id": "2",
+      "team": "X",
+      "at": [
+       -5.6,
+       4.8
+      ]
+     },
+     {
+      "id": "3",
+      "team": "X",
+      "at": [
+       -1.4,
+       8.2
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "pass",
+      "pts": [
+       [
+        -5.2,
+        6.4
+       ],
+       [
+        -2.0,
+        5.6
+       ]
+      ]
+     },
+     {
+      "type": "cut",
+      "pts": [
+       [
+        -0.4,
+        4.0
+       ],
+       [
+        -2.0,
+        5.6
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-036_drill2.svg"
+  },
+  {
+   "name": "Break the 1-3-1 Trap 5v5",
+   "stage": "Competitive / game situation",
+   "objective": "Middle behind the chaser, diagonals filled, attack the 4 v 3.",
+   "players": "5v5",
+   "space": "Half court",
+   "time": "10-12 min",
+   "organization": "Defense plays a 1-3-1 half-court trap (chaser + wing trap the wing).",
+   "development": "Offense puts a player in the middle behind the chaser and two on the diagonals (short corner, opposite slot). Wing trap: pass to the middle, turn; the baseline defender must choose: short corner or reverse.",
+   "rules": [
+    "Score within two passes of the escape = 3.",
+    "Rushed shot after a recovered defense = 0."
+   ],
+   "corrections": [
+    "Pass to the middle and turn.",
+    "No shot? Swing it again."
+   ],
+   "progressions": [
+    "Defense mixes corner traps.",
+    "14-second shot clock."
+   ],
+   "success": "Offense wins the 10-possession game with at most two turnovers.",
+   "diagram": {
+    "title": "1-3-1 trap: middle catch, the baseline defender must choose",
+    "players": [
+     {
+      "id": "4",
+      "team": "O",
+      "at": [
+       0.2,
+       6.2
+      ],
+      "ball": true
+     },
+     {
+      "id": "5",
+      "team": "O",
+      "at": [
+       4.6,
+       1.0
+      ],
+      "ball": false
+     },
+     {
+      "id": "3",
+      "team": "O",
+      "at": [
+       -2.8,
+       8.2
+      ],
+      "ball": false
+     },
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       5.4,
+       7.2
+      ],
+      "ball": false
+     },
+     {
+      "id": "5",
+      "team": "X",
+      "at": [
+       1.6,
+       2.4
+      ]
+     },
+     {
+      "id": "1",
+      "team": "X",
+      "at": [
+       3.8,
+       8.4
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "pass",
+      "pts": [
+       [
+        5.4,
+        7.2
+       ],
+       [
+        0.2,
+        6.2
+       ]
+      ]
+     },
+     {
+      "type": "pass",
+      "pts": [
+       [
+        0.2,
+        6.2
+       ],
+       [
+        4.6,
+        1.0
+       ]
+      ]
+     },
+     {
+      "type": "pass",
+      "pts": [
+       [
+        0.2,
+        6.2
+       ],
+       [
+        -2.8,
+        8.2
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-036_drill3.svg"
+  }
+ ],
+ "quiz": [
+  {
+   "situation": "You cross half court and see the second defender leave his man and creep toward you, pushing you to the sideline.",
+   "options": [
+    "Keep dribbling toward the corner",
+    "Read it early and pass before the trap closes",
+    "Pick up the ball and wait"
+   ],
+   "answer": 1,
+   "why": "A trap is visible before it arrives: watch the second defender. A trap you avoid is easier than a trap you escape."
+  },
+  {
+   "situation": "You are trapped near half court and still have your dribble.",
+   "options": [
+    "Retreat dribble two or three steps, inside the lines and off the centre line",
+    "Retreat dribble across the centre line",
+    "Pick it up immediately"
+   ],
+   "answer": 0,
+   "why": "Retreat dribble: two or three controlled steps back, away from the trap, inside the lines and off the centre line (the centre line belongs to the backcourt)."
+  },
+  {
+   "situation": "Trapped after you stopped. You lift your pivot foot, then pass.",
+   "options": [
+    "Legal",
+    "Traveling",
+    "Legal if the pass is quick"
+   ],
+   "answer": 1,
+   "why": "Lift the pivot foot before the release and it is traveling (FIBA Art. 25, quoted in the master). Keep the pivot foot down, step through or step back."
+  },
+  {
+   "situation": "Wing trap: the gap between the two trappers is closed and the safety behind you is open.",
+   "options": [
+    "Force it through the gap",
+    "Use the nearby safety",
+    "Throw the long cross-court pass"
+   ],
+   "answer": 1,
+   "why": "The defense decides the pass: gap open = through the middle; middle closed = nearby safety; rotation late = beyond the trap. The long cross-court pass floats."
+  },
+  {
+   "situation": "You passed out of the trap. Two defenders are still behind the ball.",
+   "options": [
+    "Reset the offense slowly",
+    "Attack the 4 v 3 right away",
+    "Hold the ball for the trappers to come back"
+   ],
+   "answer": 1,
+   "why": "Two defenders are left behind it: four on three. Attack right away: middle catch, turn, drive and kick. If the defense recovers, reset."
+  }
+ ],
+ "batch": "batch 4 (V004)",
+ "prereq_ids": [
+  "E2AL-019"
+ ],
+ "chapters": [
+  {
+   "t": 11.6,
+   "title": "UNDERSTANDING HALF-COURT TRAPS",
+   "tc": "0:11"
+  },
+  {
+   "t": 55.9,
+   "title": "RECOGNIZING THE TRAP",
+   "tc": "0:55"
+  },
+  {
+   "t": 79.6,
+   "title": "MAINTAINING A LIVE DRIBBLE",
+   "tc": "1:19"
+  },
+  {
+   "t": 106.1,
+   "title": "BALL PROTECTION AND PIVOTING",
+   "tc": "1:46"
+  },
+  {
+   "t": 139.2,
+   "title": "CREATING SUPPORT TRIANGLES",
+   "tc": "2:19"
+  },
+  {
+   "t": 164.6,
+   "title": "PASSING OUT OF A TRAP",
+   "tc": "2:44"
+  },
+  {
+   "t": 190.4,
+   "title": "EXPLOITING THE 4-ON-3",
+   "tc": "3:10"
+  },
+  {
+   "t": 217.1,
+   "title": "BREAKING A 1-3-1 HALF-COURT TRAP",
+   "tc": "3:37"
+  },
+  {
+   "t": 246.5,
+   "title": "COMMON MISTAKES",
+   "tc": "4:06"
+  },
+  {
+   "t": 287.4,
+   "title": "COMPLETE GAME SITUATIONS",
+   "tc": "4:47"
+  }
+ ],
+ "review_notes": [
+  "FIBA article numbers are quoted from the master captions; check them against the rule book for your league.",
+  "Drill formats, times and scoring are coaching practice, not stated in the master."
+ ],
+ "schema": "e2a.learn.lesson/v2",
+ "status": "REVIEW_REQUIRED (coach)"
+}

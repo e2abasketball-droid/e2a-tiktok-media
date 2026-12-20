@@ -1,0 +1,517 @@
+{
+ "id": "E2AL-041",
+ "title": "The Iverson Cut",
+ "version": "V2",
+ "level": "Intermediate",
+ "age": "U14+",
+ "positions": [
+  "guards",
+  "wings",
+  "bigs"
+ ],
+ "concepts": [
+  "off-ball-screens-offense",
+  "iverson-cut"
+ ],
+ "category": "Offensive Actions",
+ "paths": [
+  "wings",
+  "point guards",
+  "youth coaches"
+ ],
+ "prerequisites": [
+  "The Art of Off Ball Movement (E2AL-015): change of speed and reading your defender",
+  "Legal stationary screens"
+ ],
+ "summary": {
+  "principles": [
+   "Legal screens.",
+   "A change of speed.",
+   "Stay close to the screens.",
+   "Read the defense.",
+   "Turn the cut into the next action: it is an entry, not just a shot."
+  ],
+  "objectives": [
+   "Move a perimeter player from one side to the other across two elbow screens.",
+   "Read trail, under, anticipation and switch.",
+   "Flow into pick and roll, handoff or a decoy action."
+  ],
+  "player_reads": [
+   "He trails: catch and attack his momentum, immediate penetration.",
+   "He goes under the screens: the space is above him, catch and shoot.",
+   "He anticipates the receiving spot: plant and cut backdoor behind him.",
+   "They switch: seal the smaller defender, play inside.",
+   "The seal is denied: keep moving; the cutter clears, the ball attacks, the screener dives.",
+   "Iverson into pick and roll: big drops = pull up from the middle; big shows = the screener rolls into an open paint.",
+   "Decoy: the first screener's defender helps = screener slips; the second defender jumps the cut = his screener dives."
+  ],
+  "responsibilities": {
+   "Cutter": "Starts on the wing, slow step toward the baseline, then changes speed shoulder to shoulder past both screens.",
+   "Screeners": "At the elbows almost five metres apart; set early, still, both feet down, square to the defender's path.",
+   "Ball handler": "High above the arc with an open window to the far wing; the ball arrives only with an advantage, as the cutter comes off the second screen.",
+   "Spacing player": "Fills the corner and keeps it filled."
+  },
+  "common_mistakes": [
+   "A poor screening angle.",
+   "A moving screen.",
+   "One constant speed.",
+   "Too far from the screens: the defender cuts between.",
+   "A late pass.",
+   "Poor weak-side spacing.",
+   "Forcing the first option."
+  ],
+  "defensive_responses": [
+   "Trail",
+   "Go under both screens",
+   "Anticipate the catch",
+   "Switch",
+   "Help on the cut (screeners' defenders)"
+  ],
+  "coaching_points": [
+   "Six steps: prepare the defender, first screen already set, change speed, second screen, ball only with an advantage, straight into the next action.",
+   "Wide on the perimeter, empty in the paint: no easy help. An overcrowded alignment lets one defender guard two.",
+   "The cutter can create the advantage without touching the ball (decoy)."
+  ]
+ },
+ "review_notes_extra": [
+  "Drill formats, times and scoring are coaching practice, not stated in the master."
+ ],
+ "coach_guide": {
+  "when": "As an entry into your half-court offense once players set legal screens and cut with a change of speed.",
+  "simplify": "4v0 rhythm (cutter, two screeners, ball handler), then 4v1 with the cutter's defender trailing.",
+  "harder": "5v5 where the defense chooses trail, under, anticipate or switch, and the offense must flow into pick and roll or handoff."
+ },
+ "drills": [
+  {
+   "name": "Iverson Rhythm 4v1",
+   "stage": "Introductory",
+   "objective": "Slow step, change of speed, shoulder to shoulder past both elbow screens.",
+   "players": "Cutter, two screeners, ball handler vs the cutter's defender",
+   "space": "Top half of the half court",
+   "time": "6-8 min",
+   "organization": "Cutter on the left wing, screeners at the elbows, ball handler high on the right slot.",
+   "development": "Cutter steps to the baseline, explodes across the top of the elbows, catches on the far wing as he comes off the second screen.",
+   "rules": [
+    "Running wide of a screen = repeat.",
+    "Moving screen = turnover."
+   ],
+   "corrections": [
+    "Slow to set up, then explode.",
+    "Pass as he comes off the second screen."
+   ],
+   "progressions": [
+    "Defender goes under: catch and shoot.",
+    "Defender trails: catch and drive."
+   ],
+   "success": "Eight of ten catches with a clear advantage.",
+   "diagram": {
+    "title": "Iverson cut: across the top of both elbow screens",
+    "players": [
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       -5.0,
+       6.2
+      ],
+      "ball": false
+     },
+     {
+      "id": "4",
+      "team": "O",
+      "at": [
+       -2.0,
+       5.8
+      ],
+      "ball": false
+     },
+     {
+      "id": "5",
+      "team": "O",
+      "at": [
+       2.0,
+       5.8
+      ],
+      "ball": false
+     },
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       1.0,
+       9.6
+      ],
+      "ball": true
+     },
+     {
+      "id": "3",
+      "team": "O",
+      "at": [
+       6.4,
+       0.9
+      ],
+      "ball": false
+     },
+     {
+      "id": "2",
+      "team": "X",
+      "at": [
+       -4.4,
+       5.4
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "cut",
+      "pts": [
+       [
+        -5.0,
+        6.2
+       ],
+       [
+        -2.0,
+        7.0
+       ],
+       [
+        2.0,
+        7.0
+       ],
+       [
+        4.9,
+        6.8
+       ]
+      ]
+     },
+     {
+      "type": "pass",
+      "pts": [
+       [
+        1.0,
+        9.6
+       ],
+       [
+        4.9,
+        7.0
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-041_drill1.svg"
+  },
+  {
+   "name": "Read the Cutter's Defender 4v2",
+   "stage": "Decision making",
+   "objective": "Trail = drive, under = shoot, anticipation = backdoor, switch = seal.",
+   "players": "4 attackers vs the cutter's defender + one screener's defender",
+   "space": "Half court",
+   "time": "8-10 min",
+   "organization": "Coach tells the defense its reaction secretly.",
+   "development": "The cutter reads and plays: drive his momentum, shoot above him, plant and backdoor, or the screener seals the smaller defender.",
+   "rules": [
+    "Contested first-option shot = 0 points.",
+    "Correct read and score = 2."
+   ],
+   "corrections": [
+    "Read the defender, do not force the first option.",
+    "Paint stays empty for the backdoor."
+   ],
+   "progressions": [
+    "Add the second screener's defender: decoy slips and dives.",
+    "Add the corner player and his defender."
+   ],
+   "success": "Seven of ten correct reads.",
+   "diagram": {
+    "title": "He anticipates the catch: plant and backdoor",
+    "players": [
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       4.0,
+       6.8
+      ],
+      "ball": false
+     },
+     {
+      "id": "4",
+      "team": "O",
+      "at": [
+       -2.0,
+       5.8
+      ],
+      "ball": false
+     },
+     {
+      "id": "5",
+      "team": "O",
+      "at": [
+       2.0,
+       5.8
+      ],
+      "ball": false
+     },
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       -0.6,
+       9.4
+      ],
+      "ball": true
+     },
+     {
+      "id": "2",
+      "team": "X",
+      "at": [
+       4.8,
+       7.6
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "cut",
+      "pts": [
+       [
+        4.0,
+        6.8
+       ],
+       [
+        3.4,
+        4.4
+       ],
+       [
+        1.0,
+        2.0
+       ]
+      ]
+     },
+     {
+      "type": "pass",
+      "pts": [
+       [
+        -0.6,
+        9.4
+       ],
+       [
+        0.0,
+        4.4
+       ],
+       [
+        0.8,
+        2.6
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-041_drill2.svg"
+  },
+  {
+   "name": "Iverson into Next Action 5v5",
+   "stage": "Competitive / game situation",
+   "objective": "Turn the catch into a pick and roll or a handoff before the defense is set.",
+   "players": "5v5",
+   "space": "Half court",
+   "time": "10-12 min",
+   "organization": "Every possession starts with an Iverson cut; on the catch the second screener steps out for a ball screen, or the ball handler dribbles into a handoff.",
+   "development": "Live to a shot. Drop = pull up from the middle; show = roll into an open paint; handoff = turn the corner downhill and find the corner if the weak side helps.",
+   "rules": [
+    "Score within two actions = 3.",
+    "Corner player drifting up = coach stops play."
+   ],
+   "corrections": [
+    "Keep the corner filled.",
+    "Two actions in two seconds."
+   ],
+   "progressions": [
+    "Defense switches everything.",
+    "Shot clock 14 s."
+   ],
+   "success": "Offense scores in 6 of 10 possessions.",
+   "diagram": {
+    "title": "Catch, then the second screener steps out for a ball screen",
+    "players": [
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       4.6,
+       7.0
+      ],
+      "ball": true
+     },
+     {
+      "id": "5",
+      "team": "O",
+      "at": [
+       3.6,
+       8.2
+      ],
+      "ball": false
+     },
+     {
+      "id": "3",
+      "team": "O",
+      "at": [
+       6.4,
+       0.9
+      ],
+      "ball": false
+     },
+     {
+      "id": "2",
+      "team": "X",
+      "at": [
+       5.2,
+       7.8
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "screen",
+      "pts": [
+       [
+        2.0,
+        5.8
+       ],
+       [
+        3.6,
+        8.2
+       ]
+      ]
+     },
+     {
+      "type": "dribble",
+      "pts": [
+       [
+        4.6,
+        7.0
+       ],
+       [
+        2.6,
+        6.0
+       ],
+       [
+        1.4,
+        4.4
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-041_drill3.svg"
+  }
+ ],
+ "quiz": [
+  {
+   "situation": "Iverson cut: your defender goes under both elbow screens.",
+   "options": [
+    "Catch and shoot: the space is above him",
+    "Drive into him",
+    "Cut backdoor"
+   ],
+   "answer": 0,
+   "why": "He goes underneath the screens, so the space is above him: catch and shoot."
+  },
+  {
+   "situation": "Your defender trails you over both screens.",
+   "options": [
+    "Catch and attack his momentum: immediate penetration",
+    "Hold the ball and wait",
+    "Pass back to the ball handler"
+   ],
+   "answer": 0,
+   "why": "He trails the cutter: catch, and attack his momentum with immediate penetration."
+  },
+  {
+   "situation": "You are cutting across the elbows and you run a metre wide of the screener.",
+   "options": [
+    "Fine, more space for you",
+    "Wrong: the defender slips between you and the screener",
+    "Fine if you are fast"
+   ],
+   "answer": 1,
+   "why": "Stay close to the screens, shoulder to shoulder. Run wide and the defender slips between you and the screener."
+  },
+  {
+   "situation": "After the Iverson catch, the second screener steps out for a ball screen and the big shows high.",
+   "options": [
+    "Pull up from the middle",
+    "The screener rolls into an open paint",
+    "Reset to the top"
+   ],
+   "answer": 1,
+   "why": "Into pick and roll: big drops = pull up from the middle; big shows high = the screener rolls into an open paint."
+  },
+  {
+   "situation": "The first screener's defender steps out to help on the cutter.",
+   "options": [
+    "The first screener slips to the rim",
+    "The cutter forces the catch",
+    "The ball handler shoots"
+   ],
+   "answer": 0,
+   "why": "Decoy read: the first screener's defender helps, so the screener slips to the rim. The cutter created the advantage without the ball."
+  }
+ ],
+ "batch": "batch 4 (V004)",
+ "prereq_ids": [
+  "E2AL-015"
+ ],
+ "chapters": [
+  {
+   "t": 4.1,
+   "title": "UNDERSTANDING THE IVERSON CUT",
+   "tc": "0:04"
+  },
+  {
+   "t": 42.3,
+   "title": "INITIAL POSITIONING",
+   "tc": "0:42"
+  },
+  {
+   "t": 75.1,
+   "title": "TIMING AND EXECUTION",
+   "tc": "1:15"
+  },
+  {
+   "t": 123.3,
+   "title": "READING DEFENSIVE REACTIONS",
+   "tc": "2:03"
+  },
+  {
+   "t": 160.9,
+   "title": "IVERSON INTO PICK AND ROLL",
+   "tc": "2:40"
+  },
+  {
+   "t": 186.6,
+   "title": "IVERSON INTO HANDOFF",
+   "tc": "3:06"
+  },
+  {
+   "t": 207.6,
+   "title": "THE IVERSON CUT AS A DECOY",
+   "tc": "3:27"
+  },
+  {
+   "t": 227.1,
+   "title": "COMMON MISTAKES",
+   "tc": "3:47"
+  },
+  {
+   "t": 285.1,
+   "title": "COMPLETE GAME SITUATIONS",
+   "tc": "4:45"
+  }
+ ],
+ "review_notes": [
+  "Drill formats, times and scoring are coaching practice, not stated in the master."
+ ],
+ "schema": "e2a.learn.lesson/v2",
+ "status": "REVIEW_REQUIRED (coach)"
+}

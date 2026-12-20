@@ -1,0 +1,550 @@
+{
+ "id": "E2AL-011",
+ "title": "Breaking a 2-2-1 Full Court Press",
+ "version": "V3",
+ "level": "Intermediate",
+ "age": "U14+",
+ "positions": [
+  "guards",
+  "wings",
+  "bigs"
+ ],
+ "concepts": [
+  "press-break-principles",
+  "trap-escape"
+ ],
+ "category": "Press Break",
+ "paths": [
+  "press break",
+  "point guards",
+  "youth coaches"
+ ],
+ "prerequisites": [
+  "Breaking a 1-2-1-1 Diamond Press (E2AL-006): triangles, middle and reversal",
+  "Pivoting and passing out of a trap"
+ ],
+ "summary": {
+  "principles": [
+   "Stretch the formation: width, depth, and someone between the lines.",
+   "Occupy the gaps between the two lines.",
+   "Keep several passing options.",
+   "Anticipate the trap.",
+   "Make the second line choose.",
+   "Recognize the numbers.",
+   "Stay organized."
+  ],
+  "objectives": [
+   "Move the ball before the press settles.",
+   "Catch between the lines and read the second line.",
+   "Attack the safety with width, or set up the half-court offense."
+  ],
+  "player_reads": [
+   "Front line funnels the guard to the sideline: back to the inbounder, then across.",
+   "Front line commits to the ball: the middle player flashes behind them.",
+   "Defense overplays the pass: controlled dribble, change direction to the middle, eyes up.",
+   "Catch between the lines: pass ahead, drive the middle, or find the weak side.",
+   "Second-line defender steps up: pass behind him.",
+   "Second line stays deep: turn, face, advance under control.",
+   "Defense collapses inside: find the weak side.",
+   "Safety commits: pass; safety stays home: score."
+  ],
+  "responsibilities": {
+   "Inbounder": "Steps in as backward support after the inbound.",
+   "Two receivers": "Wide, ready to catch and move it before the front line settles.",
+   "Middle player": "Between the lines, in a gap; flashes when the front line commits.",
+   "Deep player": "Stretches the safety."
+  },
+  "common_mistakes": [
+   "Staying outside the press.",
+   "An empty gap between the lines.",
+   "Dribbling down the sideline.",
+   "Catching without seeing the next pass.",
+   "Hiding behind a defender.",
+   "Two players in one space.",
+   "Forcing the middle.",
+   "Nobody deep.",
+   "Lazy reversal.",
+   "A rushed shot."
+  ],
+  "defensive_responses": [
+   "Front line allows the inbound, then pushes the ball to the sideline.",
+   "Second line guards the lanes near half court and waits to trap.",
+   "Sideline trap set by defenders from two different lines.",
+   "Unlike the diamond, it rarely traps the first catch: it waits and leaves gaps between its lines."
+  ],
+  "coaching_points": [
+   "Stand in the gaps, not behind a defender: in a gap two defenders must decide who takes you.",
+   "Flash when the front line commits to the ball; too early and the space closes.",
+   "Every backward pass must buy a better forward pass.",
+   "Clock (FIBA, master captions): 5 s throw-in, 8 s to the frontcourt counted from the touch of the inbound, shot clock keeps running, no return to the backcourt.",
+   "Breaking the press is no reason to rush a shot."
+  ]
+ },
+ "review_notes_extra": [
+  "Drill formats, times and scoring are coaching practice, not stated in the master."
+ ],
+ "coach_guide": {
+  "when": "Before facing a 2-2-1 opponent, after the team has learnt the basic press-break structure (E2AL-006).",
+  "simplify": "5v0 with the coach calling \"front line commits\": the middle player flashes; then 5v2 with only the front line.",
+  "harder": "5v5 with the second line allowed to trap; 8-second count; a score off a numbers advantage counts double."
+ },
+ "drills": [
+  {
+   "name": "Gap Flash 4v2",
+   "stage": "Introductory",
+   "objective": "Step into the gap between the front-line defenders at the right moment.",
+   "players": "Inbounder, two receivers, one middle player vs two front-line defenders",
+   "space": "Backcourt",
+   "time": "6-8 min",
+   "organization": "Front line lets the inbound happen and funnels to the sideline.",
+   "development": "Back to the inbounder, then across; the middle player flashes behind the front line as it slides, catches, turns and faces.",
+   "rules": [
+    "Middle player standing directly behind a defender = coach stops play.",
+    "Catch, turn and face within one second."
+   ],
+   "corrections": [
+    "Flash when the front line commits, not before.",
+    "One step into the gap opens the lane."
+   ],
+   "progressions": [
+    "Add one second-line defender.",
+    "Defense may deny the reversal: use the controlled dribble to the middle."
+   ],
+   "success": "Eight of ten middle catches facing the court.",
+   "diagram": {
+    "title": "Backcourt: reverse through the inbounder, flash into the gap",
+    "players": [
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       -1.4,
+       0.8
+      ],
+      "ball": false
+     },
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       -5.0,
+       4.0
+      ],
+      "ball": false
+     },
+     {
+      "id": "3",
+      "team": "O",
+      "at": [
+       5.0,
+       4.6
+      ],
+      "ball": true
+     },
+     {
+      "id": "4",
+      "team": "O",
+      "at": [
+       0.6,
+       7.4
+      ],
+      "ball": false
+     },
+     {
+      "id": "1",
+      "team": "X",
+      "at": [
+       -3.4,
+       4.6
+      ]
+     },
+     {
+      "id": "2",
+      "team": "X",
+      "at": [
+       2.2,
+       5.2
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "pass",
+      "pts": [
+       [
+        -5.0,
+        4.0
+       ],
+       [
+        -1.4,
+        0.8
+       ]
+      ]
+     },
+     {
+      "type": "pass",
+      "pts": [
+       [
+        -1.4,
+        0.8
+       ],
+       [
+        5.0,
+        4.6
+       ]
+      ]
+     },
+     {
+      "type": "cut",
+      "pts": [
+       [
+        0.6,
+        10.0
+       ],
+       [
+        0.6,
+        7.4
+       ]
+      ]
+     },
+     {
+      "type": "defense",
+      "pts": [
+       [
+        -1.0,
+        4.6
+       ],
+       [
+        2.2,
+        5.2
+       ]
+      ],
+      "color": "red"
+     }
+    ]
+   },
+   "diagram_file": "E2AL-011_drill1.svg"
+  },
+  {
+   "name": "Second-Line Reads 4v3",
+   "stage": "Decision making",
+   "objective": "Read the second line after a catch between the lines: behind him, face and advance, or weak side.",
+   "players": "4 attackers vs 2 second-line defenders + safety",
+   "space": "Backcourt to half court",
+   "time": "8-10 min",
+   "organization": "The middle player starts with the ball between the lines; wings wide, one deep.",
+   "development": "Second-line defenders choose: step up, stay deep or collapse. The ball handler reads it and the group plays to a shot past half court.",
+   "rules": [
+    "Decision within two seconds.",
+    "Correct read and score = 2."
+   ],
+   "corrections": [
+    "See which reaction it is before the catch.",
+    "Keep the width so the safety has to choose."
+   ],
+   "progressions": [
+    "Add a recovering front-line defender from behind.",
+    "Finish 3 v 2 at the safety: attack until he commits."
+   ],
+   "success": "Seven of ten correct reads.",
+   "diagram": {
+    "title": "Second-line defender steps up: pass behind him",
+    "players": [
+     {
+      "id": "4",
+      "team": "O",
+      "at": [
+       0.0,
+       7.0
+      ],
+      "ball": true
+     },
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       -6.0,
+       12.6
+      ],
+      "ball": false
+     },
+     {
+      "id": "3",
+      "team": "O",
+      "at": [
+       5.6,
+       9.4
+      ],
+      "ball": false
+     },
+     {
+      "id": "3",
+      "team": "X",
+      "at": [
+       -1.2,
+       6.0
+      ]
+     },
+     {
+      "id": "4",
+      "team": "X",
+      "at": [
+       3.4,
+       10.8
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "defense",
+      "pts": [
+       [
+        -3.6,
+        8.4
+       ],
+       [
+        -1.2,
+        6.0
+       ]
+      ],
+      "color": "red"
+     },
+     {
+      "type": "pass",
+      "pts": [
+       [
+        0.0,
+        7.0
+       ],
+       [
+        -6.0,
+        12.6
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-011_drill2.svg"
+  },
+  {
+   "name": "2-2-1 Break to Advantage 5v5",
+   "stage": "Competitive / game situation",
+   "objective": "Break the press, recognise the numbers and score, or organise the half court.",
+   "players": "5v5",
+   "space": "Full court",
+   "time": "12 min",
+   "organization": "Defense presses 2-2-1 after every made basket.",
+   "development": "Live to a shot. Score off a 3 v 2 or 2 v 1 at the safety; if there is no advantage the offense must enter its half-court offense.",
+   "rules": [
+    "8-second count from the touch of the inbound.",
+    "Sideline dribble into a trap = turnover.",
+    "Rushed shot with the defense back = 0 points."
+   ],
+   "corrections": [
+    "Pass early before the sideline trap closes.",
+    "Trapped: pivot legally, ball high, outlet behind."
+   ],
+   "progressions": [
+    "Defense alternates 2-2-1 and diamond: identify the press first.",
+    "Shot clock running from the inbound."
+   ],
+   "success": "Offense breaks the press without a turnover in 8 of 10 possessions.",
+   "diagram": {
+    "title": "Sideline trap: pass into the gap the trapper left",
+    "players": [
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       -6.4,
+       9.0
+      ],
+      "ball": true
+     },
+     {
+      "id": "4",
+      "team": "O",
+      "at": [
+       -2.0,
+       9.4
+      ],
+      "ball": false
+     },
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       -4.4,
+       5.4
+      ],
+      "ball": false
+     },
+     {
+      "id": "1",
+      "team": "X",
+      "at": [
+       -5.8,
+       7.8
+      ]
+     },
+     {
+      "id": "3",
+      "team": "X",
+      "at": [
+       -5.4,
+       10.4
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "pass",
+      "pts": [
+       [
+        -6.4,
+        9.0
+       ],
+       [
+        -2.0,
+        9.4
+       ]
+      ]
+     },
+     {
+      "type": "defense",
+      "pts": [
+       [
+        -3.6,
+        11.6
+       ],
+       [
+        -5.4,
+        10.4
+       ]
+      ],
+      "color": "red"
+     }
+    ]
+   },
+   "diagram_file": "E2AL-011_drill3.svg"
+  }
+ ],
+ "quiz": [
+  {
+   "situation": "Against a 2-2-1, where does the middle player stand before the ball arrives?",
+   "options": [
+    "Directly behind a second-line defender",
+    "In a gap between the lines, where two defenders must decide",
+    "Next to the ball handler"
+   ],
+   "answer": 1,
+   "why": "Stand in the gaps, not behind a defender: in a gap two defenders must decide who takes you; behind a defender nobody can find you."
+  },
+  {
+   "situation": "The guard catches the inbound and the front line funnels him to the sideline before the press settles.",
+   "options": [
+    "Dribble hard down the sideline",
+    "Back to the inbounder, then across",
+    "Hold the ball and wait for a screen"
+   ],
+   "answer": 1,
+   "why": "Move the ball before it settles: back to the inbounder, then across. The front line must run sideways and a gap opens."
+  },
+  {
+   "situation": "You catch between the lines. A second-line defender steps up to you.",
+   "options": [
+    "Pass behind him",
+    "Drive into him",
+    "Reverse the ball back to the inbounder"
+   ],
+   "answer": 0,
+   "why": "Read one: a second-line defender steps up, so pass behind him. Every reaction leaves something open."
+  },
+  {
+   "situation": "You are near the sideline and a second-line defender is stepping up toward you.",
+   "options": [
+    "Keep dribbling down the line",
+    "See it early and pass before the trap closes",
+    "Pick up the ball and wait"
+   ],
+   "answer": 1,
+   "why": "Ball near the sideline plus a second-liner stepping up means the trap is coming. Response one: pass before it closes. Sideline dribbling leads you into the trap."
+  },
+  {
+   "situation": "You beat both lines and it is 3 v 2 at the safety.",
+   "options": [
+    "Pass early before he moves",
+    "Keep your width and attack him until he commits",
+    "Stop and set up the half-court offense"
+   ],
+   "answer": 1,
+   "why": "Keep your width and attack the safety until he commits, then pass; if he stays home, score. Set up the half court only when there is no clear advantage."
+  }
+ ],
+ "batch": "batch 3 (V004)",
+ "prereq_ids": [
+  "E2AL-006"
+ ],
+ "chapters": [
+  {
+   "t": 9.7,
+   "title": "THE STRUCTURE",
+   "tc": "0:09"
+  },
+  {
+   "t": 39.5,
+   "title": "ALIGNMENT",
+   "tc": "0:39"
+  },
+  {
+   "t": 66.0,
+   "title": "BREAKING THE FIRST LINE",
+   "tc": "1:06"
+  },
+  {
+   "t": 94.2,
+   "title": "BETWEEN THE LINES",
+   "tc": "1:34"
+  },
+  {
+   "t": 116.8,
+   "title": "BALL REVERSAL",
+   "tc": "1:56"
+  },
+  {
+   "t": 140.5,
+   "title": "SIDELINE TRAPS",
+   "tc": "2:20"
+  },
+  {
+   "t": 170.6,
+   "title": "THE SECOND LINE",
+   "tc": "2:50"
+  },
+  {
+   "t": 200.8,
+   "title": "ATTACKING THE SAFETY",
+   "tc": "3:20"
+  },
+  {
+   "t": 223.6,
+   "title": "TIME AND ORGANIZATION",
+   "tc": "3:43"
+  },
+  {
+   "t": 245.5,
+   "title": "COMMON MISTAKES",
+   "tc": "4:05"
+  },
+  {
+   "t": 287.3,
+   "title": "THREE POSSESSIONS",
+   "tc": "4:47"
+  }
+ ],
+ "review_notes": [
+  "Drill formats, times and scoring are coaching practice, not stated in the master."
+ ],
+ "schema": "e2a.learn.lesson/v2",
+ "status": "REVIEW_REQUIRED (coach)"
+}

@@ -420,6 +420,18 @@
   }
  ],
  "batch": "batch 2 (night V002)",
+ "age": "U14+",
+ "positions": [
+  "guards",
+  "wings"
+ ],
+ "concepts": [
+  "attack-closeouts",
+  "closeouts"
+ ],
+ "prereq_ids": [
+  "E2AL-016"
+ ],
  "chapters": [
   {
    "t": 10.3,
@@ -489,5 +501,5 @@
  ],
  "review_notes": [],
  "schema": "e2a.learn.lesson/v2",
- "status": "REVIEW_REQUIRED (coach review pending)"
+ "status": "REVIEW_REQUIRED (coach)"
 }

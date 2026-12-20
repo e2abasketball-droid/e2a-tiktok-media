@@ -1,0 +1,509 @@
+{
+ "id": "E2AL-056",
+ "title": "Defending the Dribble Handoff",
+ "version": "V2",
+ "level": "Intermediate",
+ "age": "U16+",
+ "positions": [
+  "guards",
+  "wings",
+  "bigs"
+ ],
+ "concepts": [
+  "dho",
+  "pnr-coverages",
+  "low-man"
+ ],
+ "category": "Pick and Roll",
+ "paths": [
+  "pick and roll",
+  "man defense",
+  "advanced coaches"
+ ],
+ "prerequisites": [
+  "The Dribble Handoff (E2AL-047): the offensive reads",
+  "Pick and Roll Defensive Coverages (E2AL-004)"
+ ],
+ "summary": {
+  "principles": [
+   "Recognize it early.",
+   "Talk before the exchange.",
+   "React to the ball, not the fake.",
+   "Defend it together: one defender always guards the ball."
+  ],
+  "objectives": [
+   "Two defenders, two jobs: get past the giver's body; stop the ball without giving up the roll.",
+   "Execute chase over, under, switch, show/hedge and deny.",
+   "Choose the coverage from shooters, defenders and the spot."
+  ],
+  "player_reads": [
+   "A big dribbling at a wing, not at the rim, and the receiver sells down, plants and comes up: handoff coming.",
+   "Chase over: stay high, squeeze between giver and receiver; the giver's defender steps up into the lane for one second, then back.",
+   "Under: step below the giver, the giver's defender opens a path; fine vs a weak shooter, an open three vs a dangerous one.",
+   "Switch: called early; the new ball defender contains the first step, his teammate stays between the giver and the rim.",
+   "Show/hedge: jump out hard in the receiver's path, push him wide, then recover fast; the low man tags the roller.",
+   "Deny: jump the route; the low man waits in the lane for the backdoor.",
+   "Fake handoff: stay one step off until the ball changes hands; read the hands."
+  ],
+  "responsibilities": {
+   "Receiver's defender": "Calls \"Handoff!\"; gets past the giver's body (over, under or deny).",
+   "Giver's defender": "Calls the coverage; contains the ball for a second, then recovers to the giver.",
+   "Other three": "Protect the lane, stay connected; the low man tags the roller and steps in front of backdoor cutters."
+  },
+  "common_mistakes": [
+   "Switching without a call.",
+   "Reacting before the transfer.",
+   "Direct penetration: nobody contains.",
+   "Ignoring the fake.",
+   "Losing the weak side.",
+   "Illegal contact.",
+   "No recovery after the hedge."
+  ],
+  "defensive_responses": [
+   "Chase over",
+   "Go under",
+   "Switch",
+   "Show / hedge",
+   "Deny"
+  ],
+  "coaching_points": [
+   "Like a pick and roll, but faster: the screen is already there when the ball changes hands.",
+   "Choosing (master): chase over vs a great shooter; under vs a non-shooter; switch with similar sizes; show/hedge vs a dangerous driver with sharp rotations; deny near the arc with early help.",
+   "Chained actions: call it again; re-screen = chaser stays high, big stays level."
+  ]
+ },
+ "review_notes_extra": [
+  "Coverage choice is a game-plan decision; the master gives criteria, not one answer.",
+  "Drill formats, times and scoring are coaching practice, not stated in the master."
+ ],
+ "coach_guide": {
+  "when": "Before an opponent that uses handoffs; after players know the handoff from the offense (E2AL-047).",
+  "simplify": "2v2 handoff at walking pace with the coach calling the coverage; no fakes.",
+  "harder": "4v4 with fake handoffs, backdoors and re-screens; then 5v5 with the coverage chosen from a scouting card."
+ },
+ "drills": [
+  {
+   "name": "Handoff Calls 2v2",
+   "stage": "Introductory",
+   "objective": "Call it before the exchange and execute the called coverage.",
+   "players": "Giver (big) and receiver vs their two defenders",
+   "space": "Top half of the half court, one side",
+   "time": "6-8 min",
+   "organization": "Big dribbles at the wing; receiver sells down, plants, comes up.",
+   "development": "Receiver's defender calls \"Handoff!\"; giver's defender calls over, under, switch or show; both execute.",
+   "rules": [
+    "No call = repeat.",
+    "Grabbing the receiver = foul, offense scores 1."
+   ],
+   "corrections": [
+    "Shrink your body, stay attached, no holding.",
+    "One second of containment, then back."
+   ],
+   "progressions": [
+    "Offense may fake the handoff.",
+    "Add the low man and the roll."
+   ],
+   "success": "Eight of ten correct calls and executions.",
+   "diagram": {
+    "title": "Chase over: squeeze between giver and receiver",
+    "players": [
+     {
+      "id": "5",
+      "team": "O",
+      "at": [
+       -2.6,
+       7.8
+      ],
+      "ball": true
+     },
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       -4.0,
+       6.6
+      ],
+      "ball": false
+     },
+     {
+      "id": "2",
+      "team": "X",
+      "at": [
+       -3.4,
+       5.6
+      ]
+     },
+     {
+      "id": "5",
+      "team": "X",
+      "at": [
+       -1.8,
+       7.0
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "cut",
+      "pts": [
+       [
+        -4.6,
+        3.6
+       ],
+       [
+        -4.0,
+        6.6
+       ]
+      ]
+     },
+     {
+      "type": "defense",
+      "pts": [
+       [
+        -3.4,
+        5.6
+       ],
+       [
+        -3.3,
+        7.1
+       ],
+       [
+        -3.6,
+        9.0
+       ]
+      ],
+      "color": "red"
+     }
+    ]
+   },
+   "diagram_file": "E2AL-056_drill1.svg"
+  },
+  {
+   "name": "Fake, Deny and Backdoor 3v3",
+   "stage": "Decision making",
+   "objective": "React to the ball, not the fake; keep the low man ready for the backdoor.",
+   "players": "Giver, receiver, weak-side player vs three defenders",
+   "space": "Half court",
+   "time": "8-10 min",
+   "organization": "Offense chooses: handoff, fake handoff (giver keeps it), or backdoor when the route is denied.",
+   "development": "Receiver's defender stays one step off until the ball changes hands; giver's defender between the giver and the rim; on a deny, the low man steps in front of the backdoor cutter.",
+   "rules": [
+    "Giver scores off a fake after the defender jumped = 3.",
+    "Backdoor layup = 3."
+   ],
+   "corrections": [
+    "Read the hands.",
+    "One defender always guards the ball."
+   ],
+   "progressions": [
+    "Handoff into pick and roll: call it again.",
+    "Second handoff on the other side."
+   ],
+   "success": "No layup in 7 of 10 possessions.",
+   "diagram": {
+    "title": "Deny: the low man steps in front of the backdoor",
+    "players": [
+     {
+      "id": "5",
+      "team": "O",
+      "at": [
+       -2.4,
+       7.6
+      ],
+      "ball": true
+     },
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       -3.0,
+       2.4
+      ],
+      "ball": false
+     },
+     {
+      "id": "2",
+      "team": "X",
+      "at": [
+       -3.8,
+       6.8
+      ]
+     },
+     {
+      "id": "4",
+      "team": "X",
+      "at": [
+       -1.6,
+       2.0
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "cut",
+      "pts": [
+       [
+        -4.6,
+        6.2
+       ],
+       [
+        -4.4,
+        4.0
+       ],
+       [
+        -3.0,
+        2.4
+       ]
+      ]
+     },
+     {
+      "type": "defense",
+      "pts": [
+       [
+        -0.4,
+        2.8
+       ],
+       [
+        -1.6,
+        2.0
+       ]
+      ],
+      "color": "red"
+     }
+    ]
+   },
+   "diagram_file": "E2AL-056_drill2.svg"
+  },
+  {
+   "name": "Handoff Defense Game 5v5",
+   "stage": "Competitive / game situation",
+   "objective": "Defend chained handoffs with calls, containment and recovery.",
+   "players": "5v5",
+   "space": "Half court",
+   "time": "10-12 min",
+   "organization": "Offense must run a handoff in every possession; coach sets the coverage per block (over, switch, show, deny).",
+   "development": "Live to a shot. After a hedge, the hedger sprints back and the low man tags the roller until everyone is home.",
+   "rules": [
+    "Stop = 1; stop with every call made = 2.",
+    "Free roller at the rim after a hedge = 2 to the offense."
+   ],
+   "corrections": [
+    "Hedge, then sprint back to your man.",
+    "See your man and the ball."
+   ],
+   "progressions": [
+    "Defense chooses the coverage from the scouting card.",
+    "Three stops in a row."
+   ],
+   "success": "Defense wins the 10-possession game.",
+   "diagram": {
+    "title": "Show: jump out, push him wide, the low man tags the roller",
+    "players": [
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       -3.6,
+       8.2
+      ],
+      "ball": true
+     },
+     {
+      "id": "5",
+      "team": "O",
+      "at": [
+       -1.4,
+       4.6
+      ],
+      "ball": false
+     },
+     {
+      "id": "5",
+      "team": "X",
+      "at": [
+       -3.0,
+       9.4
+      ]
+     },
+     {
+      "id": "4",
+      "team": "X",
+      "at": [
+       -0.6,
+       3.6
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "cut",
+      "pts": [
+       [
+        -2.2,
+        7.4
+       ],
+       [
+        -1.4,
+        4.6
+       ]
+      ]
+     },
+     {
+      "type": "defense",
+      "pts": [
+       [
+        -1.6,
+        8.4
+       ],
+       [
+        -3.0,
+        9.4
+       ]
+      ],
+      "color": "red"
+     },
+     {
+      "type": "defense",
+      "pts": [
+       [
+        2.6,
+        2.2
+       ],
+       [
+        -0.6,
+        3.6
+       ]
+      ],
+      "color": "red"
+     }
+    ]
+   },
+   "diagram_file": "E2AL-056_drill3.svg"
+  }
+ ],
+ "quiz": [
+  {
+   "situation": "A big dribbles at a wing, not at the rim, and the wing sells down, plants and comes up toward the ball.",
+   "options": [
+    "A drive to the rim",
+    "A handoff is coming: call it",
+    "A post-up"
+   ],
+   "answer": 1,
+   "why": "A big dribbling at a wing, not at the rim, means a handoff is coming. Talk before the exchange: the receiver's defender calls \"Handoff!\"."
+  },
+  {
+   "situation": "The receiver is a dangerous shooter. Which route is the mistake?",
+   "options": [
+    "Chase over the top",
+    "Go under the handoff",
+    "A called switch"
+   ],
+   "answer": 1,
+   "why": "Going under is fine against a weak shooter, but against a dangerous shooter it gives up an open three. Chase over against a great shooter."
+  },
+  {
+   "situation": "The giver shows the handoff but you have not seen the ball change hands yet. You guard the receiver.",
+   "options": [
+    "Jump the exchange",
+    "Stay one step off until the ball changes hands",
+    "Switch to the giver"
+   ],
+   "answer": 1,
+   "why": "React when the ball moves, not before. Jump the exchange and the giver keeps it and attacks: read the hands."
+  },
+  {
+   "situation": "Your team hedges the handoff. The hedge has pushed the receiver wide.",
+   "options": [
+    "Keep trapping the receiver",
+    "Recover fast to the giver while the low man tags the roller",
+    "Stay between the receiver and the rim"
+   ],
+   "answer": 1,
+   "why": "Then the hedge recovers to the giver, fast; behind it the low man tags the roller until everyone is home. No recovery = free roller."
+  },
+  {
+   "situation": "Your team denies the handoff near the arc. What is the main risk, and who covers it?",
+   "options": [
+    "The pull-up three; the giver's defender",
+    "The backdoor cut; the low man waits in the lane",
+    "The offensive rebound; the guards"
+   ],
+   "answer": 1,
+   "why": "Deny takes the action away; the risk is the backdoor cut, so the low man waits in the lane to step in front of the cutter."
+  }
+ ],
+ "batch": "batch 4 (V004)",
+ "prereq_ids": [
+  "E2AL-047",
+  "E2AL-004"
+ ],
+ "chapters": [
+  {
+   "t": 15.9,
+   "title": "UNDERSTANDING THE DEFENSIVE PROBLEM",
+   "tc": "0:15"
+  },
+  {
+   "t": 36.3,
+   "title": "EARLY RECOGNITION",
+   "tc": "0:36"
+  },
+  {
+   "t": 60.3,
+   "title": "CHASING OVER THE HANDOFF",
+   "tc": "1:00"
+  },
+  {
+   "t": 81.8,
+   "title": "GOING UNDER",
+   "tc": "1:21"
+  },
+  {
+   "t": 101.9,
+   "title": "SWITCHING THE HANDOFF",
+   "tc": "1:41"
+  },
+  {
+   "t": 123.7,
+   "title": "AGGRESSIVE SHOW OR HEDGE",
+   "tc": "2:03"
+  },
+  {
+   "t": 144.3,
+   "title": "DENYING THE HANDOFF",
+   "tc": "2:24"
+  },
+  {
+   "t": 165.4,
+   "title": "DEFENDING THE FAKE HANDOFF",
+   "tc": "2:45"
+  },
+  {
+   "t": 189.8,
+   "title": "DEFENDING CONSECUTIVE ACTIONS",
+   "tc": "3:09"
+  },
+  {
+   "t": 214.5,
+   "title": "CHOOSING THE DEFENSIVE COVERAGE",
+   "tc": "3:34"
+  },
+  {
+   "t": 243.5,
+   "title": "COMMON MISTAKES",
+   "tc": "4:03"
+  },
+  {
+   "t": 304.2,
+   "title": "COMPLETE GAME SITUATIONS",
+   "tc": "5:04"
+  }
+ ],
+ "review_notes": [
+  "Coverage choice is a game-plan decision; the master gives criteria, not one answer.",
+  "Drill formats, times and scoring are coaching practice, not stated in the master."
+ ],
+ "schema": "e2a.learn.lesson/v2",
+ "status": "REVIEW_REQUIRED (coach)"
+}

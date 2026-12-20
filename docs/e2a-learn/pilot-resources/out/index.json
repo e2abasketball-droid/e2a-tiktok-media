@@ -11,6 +11,19 @@
    "point guards"
   ],
   "batch": "pilot (CP-02)",
+  "age": "U14+",
+  "positions": [
+   "guards",
+   "wings",
+   "bigs"
+  ],
+  "concepts": [
+   "zone-attack-principles",
+   "zone-2-3"
+  ],
+  "prereq_ids": [
+   "E2AL-002"
+  ],
   "n_drills": 3,
   "n_quiz": 5
  },
@@ -26,6 +39,19 @@
    "young players"
   ],
   "batch": "pilot (CP-02)",
+  "age": "U14+",
+  "positions": [
+   "guards",
+   "wings",
+   "bigs"
+  ],
+  "concepts": [
+   "zone-2-3",
+   "zone-defense-principles"
+  ],
+  "prereq_ids": [
+   "E2AL-016"
+  ],
   "n_drills": 3,
   "n_quiz": 5
  },
@@ -41,6 +67,19 @@
    "advanced coaches"
   ],
   "batch": "pilot (CP-02)",
+  "age": "U16+",
+  "positions": [
+   "guards",
+   "bigs",
+   "wings"
+  ],
+  "concepts": [
+   "spain-pnr",
+   "pnr-offense-reads"
+  ],
+  "prereq_ids": [
+   "E2AL-004"
+  ],
   "n_drills": 3,
   "n_quiz": 5
  },
@@ -56,6 +95,18 @@
    "advanced players"
   ],
   "batch": "pilot (CP-02)",
+  "age": "U16+",
+  "positions": [
+   "guards",
+   "bigs"
+  ],
+  "concepts": [
+   "pnr-coverages",
+   "low-man"
+  ],
+  "prereq_ids": [
+   "E2AL-009"
+  ],
   "n_drills": 3,
   "n_quiz": 5
  },
@@ -71,6 +122,16 @@
    "youth coaches"
   ],
   "batch": "pilot (CP-02)",
+  "age": "U12+",
+  "positions": [
+   "guards",
+   "wings",
+   "bigs"
+  ],
+  "concepts": [
+   "spacing-drive-kick"
+  ],
+  "prereq_ids": [],
   "n_drills": 3,
   "n_quiz": 5
  },
@@ -86,6 +147,19 @@
    "young players"
   ],
   "batch": "batch 2 (night V002)",
+  "age": "U14+",
+  "positions": [
+   "guards",
+   "wings",
+   "bigs"
+  ],
+  "concepts": [
+   "help-rotation",
+   "low-man"
+  ],
+  "prereq_ids": [
+   "E2AL-016"
+  ],
   "n_drills": 3,
   "n_quiz": 5
  },
@@ -100,6 +174,16 @@
    "youth coaches"
   ],
   "batch": "batch 2 (night V002)",
+  "age": "U12+",
+  "positions": [
+   "guards",
+   "wings",
+   "bigs"
+  ],
+  "concepts": [
+   "closeouts"
+  ],
+  "prereq_ids": [],
   "n_drills": 3,
   "n_quiz": 5
  },
@@ -115,6 +199,18 @@
    "youth coaches"
   ],
   "batch": "batch 2 (night V002)",
+  "age": "U14+",
+  "positions": [
+   "guards",
+   "wings"
+  ],
+  "concepts": [
+   "attack-closeouts",
+   "closeouts"
+  ],
+  "prereq_ids": [
+   "E2AL-016"
+  ],
   "n_drills": 3,
   "n_quiz": 5
  },
@@ -130,6 +226,19 @@
    "point guards"
   ],
   "batch": "batch 2 (night V002)",
+  "age": "U16+",
+  "positions": [
+   "bigs",
+   "guards"
+  ],
+  "concepts": [
+   "short-roll",
+   "pnr-offense-reads"
+  ],
+  "prereq_ids": [
+   "E2AL-004",
+   "E2AL-009"
+  ],
   "n_drills": 3,
   "n_quiz": 5
  },
@@ -145,6 +254,19 @@
    "young players"
   ],
   "batch": "batch 2 (night V002)",
+  "age": "U14+",
+  "positions": [
+   "guards",
+   "wings",
+   "bigs"
+  ],
+  "concepts": [
+   "transition-defense"
+  ],
+  "prereq_ids": [
+   "E2AL-016",
+   "E2AL-009"
+  ],
   "n_drills": 3,
   "n_quiz": 5
  },
@@ -160,6 +282,677 @@
    "youth coaches"
   ],
   "batch": "batch 2 (night V002)",
+  "age": "U14+",
+  "positions": [
+   "guards",
+   "wings",
+   "bigs"
+  ],
+  "concepts": [
+   "dho",
+   "pnr-offense-reads"
+  ],
+  "prereq_ids": [
+   "E2AL-004"
+  ],
+  "n_drills": 3,
+  "n_quiz": 5
+ },
+ {
+  "id": "E2AL-005",
+  "title": "Diamond Press",
+  "version": "V5",
+  "level": "Advanced",
+  "category": "Press Defense",
+  "paths": [
+   "advanced coaches",
+   "press defense"
+  ],
+  "batch": "batch 3 (V004)",
+  "age": "U16+",
+  "positions": [
+   "guards",
+   "wings",
+   "bigs"
+  ],
+  "concepts": [
+   "press-diamond",
+   "press-traps-rotations"
+  ],
+  "prereq_ids": [
+   "E2AL-009",
+   "E2AL-038"
+  ],
+  "n_drills": 3,
+  "n_quiz": 5
+ },
+ {
+  "id": "E2AL-006",
+  "title": "Breaking a 1-2-1-1 Diamond Press",
+  "version": "V4",
+  "level": "Intermediate",
+  "category": "Press Break",
+  "paths": [
+   "press break",
+   "young players",
+   "point guards"
+  ],
+  "batch": "batch 3 (V004)",
+  "age": "U14+",
+  "positions": [
+   "guards",
+   "wings",
+   "bigs"
+  ],
+  "concepts": [
+   "press-break-principles",
+   "trap-escape"
+  ],
+  "prereq_ids": [
+   "E2AL-007"
+  ],
+  "n_drills": 3,
+  "n_quiz": 5
+ },
+ {
+  "id": "E2AL-008",
+  "title": "How to Attack a 3-2 Zone",
+  "version": "V3",
+  "level": "Intermediate",
+  "category": "Offensive Systems",
+  "paths": [
+   "zone attack",
+   "young players",
+   "youth coaches"
+  ],
+  "batch": "batch 3 (V004)",
+  "age": "U14+",
+  "positions": [
+   "guards",
+   "wings",
+   "bigs"
+  ],
+  "concepts": [
+   "zone-attack-principles",
+   "zone-3-2"
+  ],
+  "prereq_ids": [
+   "E2AL-001"
+  ],
+  "n_drills": 3,
+  "n_quiz": 5
+ },
+ {
+  "id": "E2AL-011",
+  "title": "Breaking a 2-2-1 Full Court Press",
+  "version": "V3",
+  "level": "Intermediate",
+  "category": "Press Break",
+  "paths": [
+   "press break",
+   "point guards",
+   "youth coaches"
+  ],
+  "batch": "batch 3 (V004)",
+  "age": "U14+",
+  "positions": [
+   "guards",
+   "wings",
+   "bigs"
+  ],
+  "concepts": [
+   "press-break-principles",
+   "trap-escape"
+  ],
+  "prereq_ids": [
+   "E2AL-006"
+  ],
+  "n_drills": 3,
+  "n_quiz": 5
+ },
+ {
+  "id": "E2AL-013",
+  "title": "The 1-3-1 Zone Defense",
+  "version": "V4",
+  "level": "Advanced",
+  "category": "Zone Defense",
+  "paths": [
+   "advanced coaches",
+   "zone defense"
+  ],
+  "batch": "batch 3 (V004)",
+  "age": "U16+",
+  "positions": [
+   "guards",
+   "wings",
+   "bigs"
+  ],
+  "concepts": [
+   "zone-1-3-1",
+   "zone-defense-principles"
+  ],
+  "prereq_ids": [
+   "E2AL-002",
+   "E2AL-016"
+  ],
+  "n_drills": 3,
+  "n_quiz": 5
+ },
+ {
+  "id": "E2AL-014",
+  "title": "How to Attack a 1-3-1 Zone",
+  "version": "V4",
+  "level": "Intermediate",
+  "category": "Offensive Systems",
+  "paths": [
+   "zone attack",
+   "point guards",
+   "youth coaches"
+  ],
+  "batch": "batch 3 (V004)",
+  "age": "U14+",
+  "positions": [
+   "guards",
+   "wings",
+   "bigs"
+  ],
+  "concepts": [
+   "zone-attack-principles",
+   "zone-1-3-1"
+  ],
+  "prereq_ids": [
+   "E2AL-001"
+  ],
+  "n_drills": 3,
+  "n_quiz": 5
+ },
+ {
+  "id": "E2AL-015",
+  "title": "The Art of Off Ball Movement",
+  "version": "V2",
+  "level": "Beginner",
+  "category": "Offensive Principles",
+  "paths": [
+   "young players",
+   "youth coaches",
+   "wings"
+  ],
+  "batch": "batch 3 (V004)",
+  "age": "U12+",
+  "positions": [
+   "guards",
+   "wings",
+   "bigs"
+  ],
+  "concepts": [
+   "off-ball-cuts",
+   "spacing-drive-kick"
+  ],
+  "prereq_ids": [],
+  "n_drills": 3,
+  "n_quiz": 5
+ },
+ {
+  "id": "E2AL-019",
+  "title": "Breaking Man to Man Full Court Pressure",
+  "version": "V2",
+  "level": "Foundation",
+  "category": "Press Break",
+  "paths": [
+   "press break",
+   "point guards",
+   "young players"
+  ],
+  "batch": "batch 3 (V004)",
+  "age": "U12+",
+  "positions": [
+   "guards",
+   "wings"
+  ],
+  "concepts": [
+   "press-break-principles",
+   "trap-escape",
+   "ball-protection"
+  ],
+  "prereq_ids": [
+   "E2AL-015"
+  ],
+  "n_drills": 3,
+  "n_quiz": 5
+ },
+ {
+  "id": "E2AL-021",
+  "title": "The Hammer Action",
+  "version": "V2",
+  "level": "Intermediate",
+  "category": "Offensive Actions",
+  "paths": [
+   "advanced players",
+   "wings",
+   "youth coaches"
+  ],
+  "batch": "batch 3 (V004)",
+  "age": "U16+",
+  "positions": [
+   "guards",
+   "wings",
+   "bigs"
+  ],
+  "concepts": [
+   "hammer-action",
+   "off-ball-screens-offense",
+   "spacing-drive-kick"
+  ],
+  "prereq_ids": [
+   "E2AL-007",
+   "E2AL-009"
+  ],
+  "n_drills": 3,
+  "n_quiz": 5
+ },
+ {
+  "id": "E2AL-022",
+  "title": "Defending Off Ball Screens",
+  "version": "V2",
+  "level": "Intermediate",
+  "category": "Individual & Team Defense",
+  "paths": [
+   "man defense",
+   "youth coaches",
+   "wings"
+  ],
+  "batch": "batch 3 (V004)",
+  "age": "U14+",
+  "positions": [
+   "guards",
+   "wings",
+   "bigs"
+  ],
+  "concepts": [
+   "off-ball-screen-defense",
+   "help-rotation"
+  ],
+  "prereq_ids": [
+   "E2AL-009",
+   "E2AL-016"
+  ],
+  "n_drills": 3,
+  "n_quiz": 5
+ },
+ {
+  "id": "E2AL-023",
+  "title": "How to Attack a Matchup Zone",
+  "version": "V2",
+  "level": "Advanced",
+  "category": "Offensive Systems",
+  "paths": [
+   "zone attack",
+   "advanced coaches",
+   "advanced players"
+  ],
+  "batch": "batch 4 (V004)",
+  "age": "U16+",
+  "positions": [
+   "guards",
+   "wings",
+   "bigs"
+  ],
+  "concepts": [
+   "zone-attack-principles",
+   "matchup-zone"
+  ],
+  "prereq_ids": [
+   "E2AL-001",
+   "E2AL-015"
+  ],
+  "n_drills": 3,
+  "n_quiz": 5
+ },
+ {
+  "id": "E2AL-028",
+  "title": "Post Defense and Double Teams",
+  "version": "V2",
+  "level": "Intermediate",
+  "category": "Individual & Team Defense",
+  "paths": [
+   "man defense",
+   "bigs",
+   "youth coaches"
+  ],
+  "batch": "batch 4 (V004)",
+  "age": "U14+",
+  "positions": [
+   "bigs",
+   "wings",
+   "guards"
+  ],
+  "concepts": [
+   "post-defense",
+   "help-rotation"
+  ],
+  "prereq_ids": [
+   "E2AL-009"
+  ],
+  "n_drills": 3,
+  "n_quiz": 5
+ },
+ {
+  "id": "E2AL-029",
+  "title": "Screening Against Zone Defense",
+  "version": "V2",
+  "level": "Advanced",
+  "category": "Offensive Systems",
+  "paths": [
+   "zone attack",
+   "advanced coaches",
+   "bigs"
+  ],
+  "batch": "batch 4 (V004)",
+  "age": "U16+",
+  "positions": [
+   "bigs",
+   "guards",
+   "wings"
+  ],
+  "concepts": [
+   "zone-attack-principles",
+   "screening-vs-zone"
+  ],
+  "prereq_ids": [
+   "E2AL-001",
+   "E2AL-008",
+   "E2AL-014"
+  ],
+  "n_drills": 3,
+  "n_quiz": 5
+ },
+ {
+  "id": "E2AL-030",
+  "title": "The Stagger Screen",
+  "version": "V2",
+  "level": "Intermediate",
+  "category": "Offensive Actions",
+  "paths": [
+   "wings",
+   "advanced players",
+   "youth coaches"
+  ],
+  "batch": "batch 4 (V004)",
+  "age": "U14+",
+  "positions": [
+   "wings",
+   "guards",
+   "bigs"
+  ],
+  "concepts": [
+   "off-ball-screens-offense",
+   "stagger-screen"
+  ],
+  "prereq_ids": [
+   "E2AL-015"
+  ],
+  "n_drills": 3,
+  "n_quiz": 5
+ },
+ {
+  "id": "E2AL-036",
+  "title": "Breaking Half Court Traps",
+  "version": "V2",
+  "level": "Intermediate",
+  "category": "Press Break",
+  "paths": [
+   "press break",
+   "point guards",
+   "young players"
+  ],
+  "batch": "batch 4 (V004)",
+  "age": "U14+",
+  "positions": [
+   "guards",
+   "wings",
+   "bigs"
+  ],
+  "concepts": [
+   "trap-escape",
+   "press-break-principles"
+  ],
+  "prereq_ids": [
+   "E2AL-019"
+  ],
+  "n_drills": 3,
+  "n_quiz": 5
+ },
+ {
+  "id": "E2AL-037",
+  "title": "The Elevator Screen",
+  "version": "V2",
+  "level": "Advanced",
+  "category": "Offensive Actions",
+  "paths": [
+   "advanced players",
+   "advanced coaches",
+   "wings"
+  ],
+  "batch": "batch 4 (V004)",
+  "age": "U16+",
+  "positions": [
+   "wings",
+   "bigs",
+   "guards"
+  ],
+  "concepts": [
+   "off-ball-screens-offense",
+   "elevator-screen"
+  ],
+  "prereq_ids": [
+   "E2AL-030"
+  ],
+  "n_drills": 3,
+  "n_quiz": 5
+ },
+ {
+  "id": "E2AL-041",
+  "title": "The Iverson Cut",
+  "version": "V2",
+  "level": "Intermediate",
+  "category": "Offensive Actions",
+  "paths": [
+   "wings",
+   "point guards",
+   "youth coaches"
+  ],
+  "batch": "batch 4 (V004)",
+  "age": "U14+",
+  "positions": [
+   "guards",
+   "wings",
+   "bigs"
+  ],
+  "concepts": [
+   "off-ball-screens-offense",
+   "iverson-cut"
+  ],
+  "prereq_ids": [
+   "E2AL-015"
+  ],
+  "n_drills": 3,
+  "n_quiz": 5
+ },
+ {
+  "id": "E2AL-044",
+  "title": "Defending the Spain Pick and Roll",
+  "version": "V2",
+  "level": "Advanced",
+  "category": "Pick and Roll",
+  "paths": [
+   "pick and roll",
+   "advanced coaches",
+   "man defense"
+  ],
+  "batch": "batch 4 (V004)",
+  "age": "U16+",
+  "positions": [
+   "bigs",
+   "guards",
+   "wings"
+  ],
+  "concepts": [
+   "spain-pnr",
+   "pnr-coverages",
+   "low-man"
+  ],
+  "prereq_ids": [
+   "E2AL-003",
+   "E2AL-004"
+  ],
+  "n_drills": 3,
+  "n_quiz": 5
+ },
+ {
+  "id": "E2AL-048",
+  "title": "Defensive Denial and Top Lock",
+  "version": "V2",
+  "level": "Intermediate",
+  "category": "Individual & Team Defense",
+  "paths": [
+   "man defense",
+   "wings",
+   "advanced coaches"
+  ],
+  "batch": "batch 4 (V004)",
+  "age": "U14+",
+  "positions": [
+   "guards",
+   "wings"
+  ],
+  "concepts": [
+   "denial-top-lock",
+   "off-ball-screen-defense",
+   "help-rotation"
+  ],
+  "prereq_ids": [
+   "E2AL-009",
+   "E2AL-022"
+  ],
+  "n_drills": 3,
+  "n_quiz": 5
+ },
+ {
+  "id": "E2AL-050",
+  "title": "The Horns Offense",
+  "version": "V2",
+  "level": "Intermediate",
+  "category": "Offensive Systems",
+  "paths": [
+   "pick and roll",
+   "point guards",
+   "bigs",
+   "youth coaches"
+  ],
+  "batch": "batch 4 (V004)",
+  "age": "U14+",
+  "positions": [
+   "guards",
+   "bigs",
+   "wings"
+  ],
+  "concepts": [
+   "horns",
+   "pnr-offense-reads",
+   "spain-pnr"
+  ],
+  "prereq_ids": [
+   "E2AL-007",
+   "E2AL-004"
+  ],
+  "n_drills": 3,
+  "n_quiz": 5
+ },
+ {
+  "id": "E2AL-051",
+  "title": "How to Attack a 1-2-2 Zone",
+  "version": "V2",
+  "level": "Intermediate",
+  "category": "Offensive Systems",
+  "paths": [
+   "zone attack",
+   "point guards",
+   "young players"
+  ],
+  "batch": "batch 4 (V004)",
+  "age": "U14+",
+  "positions": [
+   "guards",
+   "wings",
+   "bigs"
+  ],
+  "concepts": [
+   "zone-attack-principles",
+   "zone-1-2-2"
+  ],
+  "prereq_ids": [
+   "E2AL-008"
+  ],
+  "n_drills": 3,
+  "n_quiz": 5
+ },
+ {
+  "id": "E2AL-056",
+  "title": "Defending the Dribble Handoff",
+  "version": "V2",
+  "level": "Intermediate",
+  "category": "Pick and Roll",
+  "paths": [
+   "pick and roll",
+   "man defense",
+   "advanced coaches"
+  ],
+  "batch": "batch 4 (V004)",
+  "age": "U16+",
+  "positions": [
+   "guards",
+   "wings",
+   "bigs"
+  ],
+  "concepts": [
+   "dho",
+   "pnr-coverages",
+   "low-man"
+  ],
+  "prereq_ids": [
+   "E2AL-047",
+   "E2AL-004"
+  ],
+  "n_drills": 3,
+  "n_quiz": 5
+ },
+ {
+  "id": "E2AL-060",
+  "title": "The Scram Switch and Mismatch Defense",
+  "version": "V2",
+  "level": "Advanced",
+  "category": "Individual & Team Defense",
+  "paths": [
+   "man defense",
+   "advanced coaches",
+   "bigs"
+  ],
+  "batch": "batch 4 (V004)",
+  "age": "U16+",
+  "positions": [
+   "guards",
+   "wings",
+   "bigs"
+  ],
+  "concepts": [
+   "scram-switch",
+   "post-defense",
+   "help-rotation"
+  ],
+  "prereq_ids": [
+   "E2AL-028",
+   "E2AL-004"
+  ],
   "n_drills": 3,
   "n_quiz": 5
  }

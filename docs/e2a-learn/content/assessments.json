@@ -1,0 +1,2032 @@
+{
+ "schema": "e2a.learn.assessments/v1",
+ "assessments": [
+  {
+   "id": "A-SPACING-1",
+   "title": "Spacing and drive-kick",
+   "concepts": [
+    "spacing-drive-kick",
+    "attack-closeouts"
+   ],
+   "level": "Foundation",
+   "pass_mark": 0.7,
+   "items": [
+    {
+     "situation": "Middle drive to the left. You are the slot player on the right.",
+     "options": [
+      "Drop to the 45 into a clear passing line",
+      "Run up and behind the drive",
+      "Cut to the rim"
+     ],
+     "answer": 0,
+     "why": "The slot drops to the 45 into a clear passing line. Up and behind the drive is a dead angle.",
+     "source": "E2AL-007"
+    },
+    {
+     "situation": "Baseline drive. The ball-side corner defender jumps to stop it.",
+     "options": [
+      "Corner cuts to the rim",
+      "Pass along the baseline to the corner for the shot",
+      "Driver forces the layup"
+     ],
+     "answer": 1,
+     "why": "Keep the ball-side corner filled: when its defender helps, the baseline pass finds the open corner.",
+     "source": "E2AL-007"
+    },
+    {
+     "situation": "The corner lifts on a baseline drive and nobody fills it.",
+     "options": [
+      "No problem, the corner moved",
+      "Better spacing",
+      "Real mistake: one defender guards two and the drive has no outlet"
+     ],
+     "answer": 2,
+     "why": "Leaving the corner is not the problem. Leaving it empty is.",
+     "source": "E2AL-007"
+    },
+    {
+     "situation": "Your defender turns his head to watch the ball.",
+     "options": [
+      "Relocate into his blind side",
+      "Move toward the ball",
+      "Stand still"
+     ],
+     "answer": 0,
+     "why": "When your defender turns to the ball, relocate into his blind side and punish too much help.",
+     "source": "E2AL-007"
+    },
+    {
+     "situation": "You already have an open window to receive. Your defender is helping.",
+     "options": [
+      "Keep moving to look busy",
+      "Do not move: unnecessary movement brings your defender back",
+      "Cut to the paint"
+     ],
+     "answer": 1,
+     "why": "If the advantage is already there, do not move.",
+     "source": "E2AL-007"
+    },
+    {
+     "situation": "The pass is in the air to you. What do you look at?",
+     "options": [
+      "The ball only",
+      "The rim",
+      "Your defender: distance, speed, hands, feet"
+     ],
+     "answer": 2,
+     "why": "The decision starts before the catch: how far is he, how fast is he coming, where are his hands and feet.",
+     "source": "E2AL-020"
+    },
+    {
+     "situation": "Your defender helped deep and is late. You are set.",
+     "options": [
+      "Catch, rise, shoot in one motion",
+      "Drive",
+      "Swing it"
+     ],
+     "answer": 0,
+     "why": "Far and late: shoot. If you have the shot, take it.",
+     "source": "E2AL-020"
+    },
+    {
+     "situation": "Four-out, one-in. Your big stands in the middle of the lane while the guard drives.",
+     "options": [
+      "Fine: he is close to the rim for a dump-off",
+      "Wrong: he moves to the dunker spot and keeps the driving lane open",
+      "Wrong: he should step out to the three-point line"
+     ],
+     "answer": 1,
+     "why": "In four-out, one-in the big at the dunker spot occupies the rim protector without blocking the driving lane; in the middle he blocks his own driver.",
+     "source": "E2AL-007"
+    }
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "A-CLOSEOUTS-1",
+   "title": "Closeouts: defending and attacking them",
+   "concepts": [
+    "closeouts",
+    "attack-closeouts"
+   ],
+   "level": "Beginner",
+   "pass_mark": 0.7,
+   "items": [
+    {
+     "situation": "The dribbler explodes past your slide.",
+     "options": [
+      "Keep sliding",
+      "Turn your hips, run to cut him off, then sit back down",
+      "Reach for the ball"
+     ],
+     "answer": 1,
+     "why": "Sliding is too slow against an explosive dribbler: turn and run to recover, then slide again.",
+     "source": "E2AL-016"
+    },
+    {
+     "situation": "Closing out to an excellent shooter.",
+     "options": [
+      "Close out short, protect the lane",
+      "Stay in the help",
+      "Close out tight with a high hand at his shooting pocket"
+     ],
+     "answer": 2,
+     "why": "Against an excellent shooter the shot is the danger: tight, high hand, weight back so you can still slide.",
+     "source": "E2AL-016"
+    },
+    {
+     "situation": "Closing out to a player who does not shoot.",
+     "options": [
+      "Close out short: give space and protect the lane",
+      "Jump at him",
+      "Leave him completely"
+     ],
+     "answer": 0,
+     "why": "Against a non-shooter, close out short: if he shoots from there, that is the shot you want him to take.",
+     "source": "E2AL-016"
+    },
+    {
+     "situation": "You close out from the middle side.",
+     "options": [
+      "The drive goes to the middle",
+      "The drive is pushed baseline, into the help",
+      "It makes no difference"
+     ],
+     "answer": 1,
+     "why": "Closing out from the middle pushes the attacker baseline, where the low man waits (if your team forces baseline).",
+     "source": "E2AL-016"
+    },
+    {
+     "situation": "Long rotation to the far corner after the low man helped.",
+     "options": [
+      "Slide all the way",
+      "Sprint at full speed into him",
+      "Turn and run, start chopping earlier, arrive a little short with a high hand"
+     ],
+     "answer": 2,
+     "why": "Over that distance don't slide; turn and run, chop early, arrive a little short and take away the three first.",
+     "source": "E2AL-016"
+    },
+    {
+     "situation": "He arrives a little early, coming hard.",
+     "options": [
+      "Shot fake, then go past him",
+      "Shoot over him",
+      "Pass back"
+     ],
+     "answer": 0,
+     "why": "Use a shot fake when he is coming hard: his weight goes up, then go past him. A balanced defender will not bite.",
+     "source": "E2AL-020"
+    },
+    {
+     "situation": "Under-control closeout takes away the middle and shows baseline, where the help waits.",
+     "options": [
+      "Drive baseline anyway",
+      "One dribble, side step, pull up before the help",
+      "Hold the ball"
+     ],
+     "answer": 1,
+     "why": "Take the space he gives you: side step pull-up before the help arrives. The defense decides the side, you decide the finish.",
+     "source": "E2AL-020"
+    },
+    {
+     "situation": "In transition the help stops the drive and the ball is kicked to the corner. You are the next defender.",
+     "options": [
+      "Sprint and jump at the shooter to block the shot",
+      "Stay in the paint: the drive is still the bigger threat",
+      "Sprint, then short steps with a high hand, under control"
+     ],
+     "answer": 2,
+     "why": "The master: the help stops the drive, the next defender closes out with short steps, a high hand, under control, so there is no easy three and no blow-by.",
+     "source": "E2AL-038"
+    }
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "A-HELP-1",
+   "title": "Help defense and rotations",
+   "concepts": [
+    "help-rotation",
+    "low-man"
+   ],
+   "level": "Intermediate",
+   "pass_mark": 0.7,
+   "items": [
+    {
+     "situation": "You guard a player two passes away. Where are you?",
+     "options": [
+      "Touching your man",
+      "At the three-point line",
+      "Help side, between your man and the middle"
+     ],
+     "answer": 2,
+     "why": "Two passes away is help side, between your man and the middle of the floor (in this system, one foot in the paint).",
+     "source": "E2AL-009"
+    },
+    {
+     "situation": "The driver beats his man, but your stunt made him hesitate and his defender recovered.",
+     "options": [
+      "Return to your man",
+      "Stay in the lane",
+      "Double the ball"
+     ],
+     "answer": 0,
+     "why": "A stunt is one step in, then back: the driver hesitates, his defender recovers, the helper returns to his man.",
+     "source": "E2AL-009"
+    },
+    {
+     "situation": "Baseline drive from the wing. You are the low man.",
+     "options": [
+      "Wait at the rim for the layup",
+      "Meet the ball outside the restricted area",
+      "Stay with your man in the weak-side corner"
+     ],
+     "answer": 1,
+     "why": "On a baseline drive the low man meets the ball before the restricted area; then the weak side rotates.",
+     "source": "E2AL-009"
+    },
+    {
+     "situation": "Two weak-side shooters, one defender between them, ball being kicked out.",
+     "options": [
+      "Both nearest defenders take the corner",
+      "Ignore the corner",
+      "X-out: high defender to the corner, low man to the wing"
+     ],
+     "answer": 2,
+     "why": "The X-out: the high defender closes to the corner, the low man runs to the wing; both shooters covered. Both to the corner leaves the wing open.",
+     "source": "E2AL-009"
+    },
+    {
+     "situation": "You helped on a middle drive and the ball is kicked out to your man.",
+     "options": [
+      "Recover with a short, controlled closeout",
+      "Stay in the paint in case he drives",
+      "Sprint at full speed and jump"
+     ],
+     "answer": 0,
+     "why": "Help, then recover: a short closeout under control. Staying leaves the shooter open; an out-of-control closeout gets driven.",
+     "source": "E2AL-009"
+    },
+    {
+     "situation": "The post sets up high, outside the block. You guard him.",
+     "options": [
+      "Front him",
+      "Defend behind, chest close, one hand up",
+      "Three-quarter from the low side"
+     ],
+     "answer": 1,
+     "why": "Example one: when the post is high, defend behind. Advantage: no lob and the help stays home. Stay tight, take away his turn.",
+     "source": "E2AL-028"
+    },
+    {
+     "situation": "A middle drive beats the gap help and gets deep into the paint. You are the low man.",
+     "options": [
+      "Stay home with your man in the corner",
+      "Foul the driver before he reaches the paint",
+      "Step up and protect the rim while the weak side rotates down behind you"
+     ],
+     "answer": 2,
+     "why": "When the drive beats the gap help and gets deep, the low man protects the rim and the weak side rotates down behind him; the kick-out then goes to the weak side.",
+     "source": "E2AL-009"
+    },
+    {
+     "situation": "Off the ball you hear the call \"ball, you, man\". Where should you be?",
+     "options": [
+      "Between the ball and your man, closer to the ball and between him and the basket, seeing both",
+      "Face-guarding your man with your back to the ball",
+      "Right next to your man so he cannot catch"
+     ],
+     "answer": 0,
+     "why": "Ball-you-man: closer to the ball than your man, between him and the basket, one hand to the ball and one to your man, so you can help and still recover.",
+     "source": "E2AL-009"
+    }
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "A-TRANSITION-1",
+   "title": "Transition defense",
+   "concepts": [
+    "transition-defense"
+   ],
+   "level": "Intermediate",
+   "pass_mark": 0.7,
+   "items": [
+    {
+     "situation": "A shot goes up. How many players stay back in a balanced floor?",
+     "options": [
+      "One or two, above the ball",
+      "None, everybody crashes",
+      "All five back"
+     ],
+     "answer": 0,
+     "why": "Send two or three to the glass, keep one or two back above the ball: it is a trade-off.",
+     "source": "E2AL-038"
+    },
+    {
+     "situation": "Live-ball turnover. You are the nearest defender to your basket.",
+     "options": [
+      "Chase the ball",
+      "Sprint to the paint",
+      "Find your own man"
+     ],
+     "answer": 1,
+     "why": "The first defender back runs to the paint: the basket comes first.",
+     "source": "E2AL-038"
+    },
+    {
+     "situation": "2-on-1. You are the only defender.",
+     "options": [
+      "Commit to the ball early",
+      "Stay with the non-ball player",
+      "Start in the paint, fake at the ball, then drop"
+     ],
+     "answer": 2,
+     "why": "Protect the basket and buy time. Commit too soon and one pass makes it a layup.",
+     "source": "E2AL-038"
+    },
+    {
+     "situation": "After a turnover you, a guard, end up on their center while the attack is still fast.",
+     "options": [
+      "Keep the cross-match until the ball stops",
+      "Run to find your own man",
+      "Leave the center"
+     ],
+     "answer": 0,
+     "why": "Keep the cross-match while the attack is fast; call the switch when the ball stops, never while the ball is attacking.",
+     "source": "E2AL-038"
+    },
+    {
+     "situation": "Early offense: corner runner and a trailer at the top.",
+     "options": [
+      "Ignore the trailer",
+      "Paint first, then find the shooters",
+      "Everyone guards the ball"
+     ],
+     "answer": 1,
+     "why": "The basket still comes first; then the last defender back finds the trailer and closeouts stay under control.",
+     "source": "E2AL-038"
+    },
+    {
+     "situation": "Three on two. The ball reaches the free-throw line. You are the top defender of the tandem.",
+     "options": [
+      "Run back to the rim next to your partner",
+      "Trap the ball with the bottom defender",
+      "Stop the ball at the free-throw line"
+     ],
+     "answer": 2,
+     "why": "In the tandem one defender is on top and one at the basket: the top defender stops the ball at the free-throw line, the bottom one protects the rim.",
+     "source": "E2AL-038"
+    },
+    {
+     "situation": "Three on two: the top defender stopped the ball and it is passed to the wing. You are the bottom defender.",
+     "options": [
+      "Take the ball on the wing while the top defender drops to the basket",
+      "Stay under the basket",
+      "Chase the passer back to the top"
+     ],
+     "answer": 0,
+     "why": "On the pass to the wing the bottom defender takes the ball and the top defender drops to the basket; they talk on every pass and delay until the trailers arrive.",
+     "source": "E2AL-038"
+    },
+    {
+     "situation": "After a turnover you are a trailing defender. How do you run back?",
+     "options": [
+      "Across the court to find your own man",
+      "Straight lanes to the paint, looking over your shoulder for the open attacker nearest the basket",
+      "Toward the ball to help trap it"
+     ],
+     "answer": 1,
+     "why": "Trailing defenders sprint in straight lanes to the paint, not to the ball, find who has no defender and is closest to the basket, and match up; running across to find your man leaves someone open.",
+     "source": "E2AL-038"
+    }
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "A-OFFBALL-1",
+   "title": "Off-ball movement and the Iverson cut",
+   "concepts": [
+    "off-ball-cuts",
+    "iverson-cut"
+   ],
+   "level": "Beginner",
+   "pass_mark": 0.7,
+   "items": [
+    {
+     "situation": "Your defender has a hand in the passing lane and denies you on the wing.",
+     "options": [
+      "V-cut back out",
+      "Go behind him: backdoor",
+      "Stand still and call for the ball"
+     ],
+     "answer": 1,
+     "why": "He denies, so go behind him: take a step up so he commits, plant, and cut hard to the rim. The passer throws a bounce pass away from the defender.",
+     "source": "E2AL-015"
+    },
+    {
+     "situation": "Your defender sags off you toward the paint while you stand wide on the wing.",
+     "options": [
+      "Cut to the rim",
+      "Run to the ball",
+      "Stay wide: the catch is already there"
+     ],
+     "answer": 2,
+     "why": "He sags off, so stay wide: the catch is already there. Cutting into him runs into the help.",
+     "source": "E2AL-015"
+    },
+    {
+     "situation": "You pass to the wing and your defender stays between you and the ball.",
+     "options": [
+      "Cut through and fill the empty corner",
+      "Give and go in front of him",
+      "Stand and watch the next pass"
+     ],
+     "answer": 0,
+     "why": "If he turns to the ball, cut in front (give and go). If he stays between you and the ball, cut through and fill the empty corner. Never pass and watch.",
+     "source": "E2AL-015"
+    },
+    {
+     "situation": "The ball goes middle and your defender in the weak-side corner turns his head to help.",
+     "options": [
+      "Lift to the wing",
+      "Cut along the baseline behind his back",
+      "Run into the lane to call for the ball"
+     ],
+     "answer": 1,
+     "why": "That is the moment: cut along the baseline behind his back, arriving when the driver can see you.",
+     "source": "E2AL-015"
+    },
+    {
+     "situation": "A teammate drives middle toward you. You are the wing in front of the driver.",
+     "options": [
+      "Move toward him for a handoff",
+      "Cut into the driving lane",
+      "Drift away and stay in his vision"
+     ],
+     "answer": 2,
+     "why": "Middle drive: the wing in front of the driver drifts away and stays in his vision. Never move into the driving lane; you would bring your defender with you.",
+     "source": "E2AL-015"
+    },
+    {
+     "situation": "Iverson cut: your defender goes under both elbow screens.",
+     "options": [
+      "Catch and shoot: the space is above him",
+      "Drive into him",
+      "Cut backdoor"
+     ],
+     "answer": 0,
+     "why": "He goes underneath the screens, so the space is above him: catch and shoot.",
+     "source": "E2AL-041"
+    },
+    {
+     "situation": "Your defender trails you over both screens.",
+     "options": [
+      "Hold the ball and wait",
+      "Catch and attack his momentum: immediate penetration",
+      "Pass back to the ball handler"
+     ],
+     "answer": 1,
+     "why": "He trails the cutter: catch, and attack his momentum with immediate penetration.",
+     "source": "E2AL-041"
+    },
+    {
+     "situation": "You are cutting across the elbows and you run a metre wide of the screener.",
+     "options": [
+      "Fine, more space for you",
+      "Fine if you are fast",
+      "Wrong: the defender slips between you and the screener"
+     ],
+     "answer": 2,
+     "why": "Stay close to the screens, shoulder to shoulder. Run wide and the defender slips between you and the screener.",
+     "source": "E2AL-041"
+    }
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "A-SCREENS-OFF-1",
+   "title": "Using off-ball screens: stagger and elevator",
+   "concepts": [
+    "off-ball-screens-offense",
+    "stagger-screen",
+    "elevator-screen"
+   ],
+   "level": "Intermediate",
+   "pass_mark": 0.7,
+   "items": [
+    {
+     "situation": "Stagger screen: your defender chases you tight on your hip through the first screen.",
+     "options": [
+      "Fade to the corner",
+      "Stop and wait behind the screen",
+      "Curl tight around the screener toward the rim"
+     ],
+     "answer": 2,
+     "why": "He trails on your hip: curl. The screener is then between you and your man, and the pass leads you into the paint.",
+     "source": "E2AL-030"
+    },
+    {
+     "situation": "Your defender cheats under the screens to beat you to the wing.",
+     "options": [
+      "Fade to the corner",
+      "Run straight to the wing into him",
+      "Go backdoor"
+     ],
+     "answer": 0,
+     "why": "He cuts under, so fade to the corner: the screener seals, the pass goes over the top, long closeout, open shot.",
+     "source": "E2AL-030"
+    },
+    {
+     "situation": "How far apart should the two stagger screens be?",
+     "options": [
+      "Touching each other",
+      "About four metres",
+      "From baseline to half court"
+     ],
+     "answer": 1,
+     "why": "About four metres: close enough to keep the defender trapped, far enough that one man cannot guard both. Too close and two screens become one.",
+     "source": "E2AL-030"
+    },
+    {
+     "situation": "The first screener's defender jumps out early to switch onto the shooter.",
+     "options": [
+      "Screener holds the screen anyway",
+      "Shooter shoots over the switch",
+      "Screener slips to the rim before contact"
+     ],
+     "answer": 2,
+     "why": "When the first screener's defender jumps out to switch, the screener slips to the rim before contact: the switch is late and the slip is open.",
+     "source": "E2AL-030"
+    },
+    {
+     "situation": "Elevator screen: when do the two screeners close the doors?",
+     "options": [
+      "When the shooter's hips are through: one short step together, then still",
+      "Before the shooter starts his cut",
+      "When the defender reaches them"
+     ],
+     "answer": 0,
+     "why": "Once his hips are through, both screeners take one short step together, then stay completely still before the defender arrives.",
+     "source": "E2AL-037"
+    },
+    {
+     "situation": "The screeners step into the defender's path at the last moment as he arrives.",
+     "options": [
+      "Good, they stopped him",
+      "Moving screen: offensive foul",
+      "Legal if they keep their arms in"
+     ],
+     "answer": 1,
+     "why": "Never step into his path at the last moment. Legal doors are still before the defender arrives, at least two normal steps away.",
+     "source": "E2AL-037"
+    },
+    {
+     "situation": "The shooter's defender anticipates the exit and runs around the outside of the screeners.",
+     "options": [
+      "Force the catch at the exit",
+      "Wait for him to come back",
+      "Plant and cut backdoor"
+     ],
+     "answer": 2,
+     "why": "He anticipates the exit: plant and cut backdoor. A contested shot against anticipation is the mistake.",
+     "source": "E2AL-037"
+    },
+    {
+     "situation": "A defender leaves his screener to jump at the shooter.",
+     "options": [
+      "That screener slips to the rim",
+      "The shooter shoots anyway",
+      "The passer holds the ball"
+     ],
+     "answer": 0,
+     "why": "Aggressive help: the defender left his screener, so that screener slips to the rim.",
+     "source": "E2AL-037"
+    }
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "A-SCREEN-DEF-1",
+   "title": "Defending off-ball screens, denial and top lock",
+   "concepts": [
+    "off-ball-screen-defense",
+    "denial-top-lock"
+   ],
+   "level": "Intermediate",
+   "pass_mark": 0.7,
+   "items": [
+    {
+     "situation": "A pindown is set for the best shooter on the other team. You guard him.",
+     "options": [
+      "Chase him on his hip over the top",
+      "Go under the screen",
+      "Switch without a call"
+     ],
+     "answer": 0,
+     "why": "Chase shooters: stay on his hip and follow him over the top, shoulder to shoulder. Under against a great shooter gives an open three behind the screen.",
+     "source": "E2AL-022"
+    },
+    {
+     "situation": "A non-shooter comes off a screen set far inside the arc.",
+     "options": [
+      "Top-lock him",
+      "Go under: the shorter way, meet him at the catch",
+      "Chase him over the top"
+     ],
+     "answer": 1,
+     "why": "Go under against a non-shooter or a screen far inside the arc: passing between the screener and the basket is shorter, so you arrive first.",
+     "source": "E2AL-022"
+    },
+    {
+     "situation": "You top-lock a dangerous shooter. What must the screener's defender do?",
+     "options": [
+      "Jump out to the shooter too",
+      "Switch onto the shooter",
+      "Stay home near the rim for the backdoor"
+     ],
+     "answer": 2,
+     "why": "Top-locking has one danger, the backdoor. The screener's defender stays home near the rim so the help is already there.",
+     "source": "E2AL-022"
+    },
+    {
+     "situation": "You chased high expecting a curl, and the shooter fades to the corner.",
+     "options": [
+      "Go through the gap under the screen to the corner",
+      "Follow him the long way around the screen",
+      "Stay in the paint"
+     ],
+     "answer": 0,
+     "why": "The screen is between you and the shooter: go through the gap, under the screen, the shortest way to the corner. The screener's defender stunts and recovers.",
+     "source": "E2AL-022"
+    },
+    {
+     "situation": "A back screen frees a cutter to the rim. You guard the screener.",
+     "options": [
+      "Stay attached to the screener",
+      "Open, step into the cut and stop it, then recover to the screener",
+      "Switch silently"
+     ],
+     "answer": 1,
+     "why": "Help first, then recover: call it, open, step into the cut; the cutter's defender fights back, then you recover to the screener who pops.",
+     "source": "E2AL-022"
+    },
+    {
+     "situation": "You guard the other team's weakest shooter on the wing. Your coach did not ask for denial.",
+     "options": [
+      "Deny him aggressively",
+      "Leave him and double the ball",
+      "Play the gap: help and stay solid"
+     ],
+     "answer": 2,
+     "why": "Against a less dangerous player, play the gap. Denying the wrong player empties the gap for the drive; deny everybody and the rim is open.",
+     "source": "E2AL-048"
+    },
+    {
+     "situation": "What is the difference between denial and top lock?",
+     "options": [
+      "Denial takes away a pass; top lock takes away a route",
+      "They are the same",
+      "Top lock is only for post players"
+     ],
+     "answer": 0,
+     "why": "In top lock you do not stand in the passing lane: you stand above your man, between him and the screen and the three-point line, so his route is gone.",
+     "source": "E2AL-048"
+    },
+    {
+     "situation": "A pin-down is coming for a dangerous shooter. You decide to top-lock. When do you jump to the top side?",
+     "options": [
+      "After he uses the screen",
+      "Before the screen arrives",
+      "When he catches the ball"
+     ],
+     "answer": 1,
+     "why": "The defender reads the screen and jumps to the top side before it arrives: the shooter cannot come up, his only answer is the backdoor.",
+     "source": "E2AL-048"
+    }
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "A-PNR-OFF-1",
+   "title": "Pick and roll offense: Spain and short roll",
+   "concepts": [
+    "spain-pnr",
+    "short-roll",
+    "pnr-offense-reads"
+   ],
+   "level": "Advanced",
+   "pass_mark": 0.7,
+   "items": [
+    {
+     "situation": "The back screen holds the big's defender, and the back screener's defender stays with him. Nobody takes the roll.",
+     "options": [
+      "Pass to the popping screener",
+      "Pass to the roller",
+      "Pull up"
+     ],
+     "answer": 1,
+     "why": "Read one: nobody is responsible for the roller, so 1 hits 5 rolling to the rim.",
+     "source": "E2AL-003"
+    },
+    {
+     "situation": "The back screener's defender leaves to stop the roll.",
+     "options": [
+      "Force the pass to the roller",
+      "Reset the play",
+      "Hit the back screener popping to the arc"
+     ],
+     "answer": 2,
+     "why": "Read two: his defender helped on the roll, so the back screener is open on the arc for three.",
+     "source": "E2AL-003"
+    },
+    {
+     "situation": "The defense switches the ball screen. A small defender now guards 5.",
+     "options": [
+      "Back-screen the small defender and let 5 seal him under the basket",
+      "Pull the ball out",
+      "Isolate 1 against the big"
+     ],
+     "answer": 0,
+     "why": "Against a switch, 2 back-screens the small defender and 5 seals him inside for an easy post entry.",
+     "source": "E2AL-003"
+    },
+    {
+     "situation": "2 arrives to back-screen before 5 has started to roll.",
+     "options": [
+      "Perfect timing",
+      "Too early: the defender sees it and steps around it",
+      "Too late"
+     ],
+     "answer": 1,
+     "why": "The back screen must hit the defender as he turns toward the roll. Too early, nothing changes.",
+     "source": "E2AL-003"
+    },
+    {
+     "situation": "Blitz: both defenders trap the ball handler above the screen. What does the screener do?",
+     "options": [
+      "Full roll to the rim",
+      "Pop to the corner",
+      "Stop in the open space behind the trap"
+     ],
+     "answer": 2,
+     "why": "Against two defenders on the ball, the space between the screen and the basket is empty: the short roll.",
+     "source": "E2AL-034"
+    },
+    {
+     "situation": "Short roller catches. Nobody steps up.",
+     "options": [
+      "Take the short, open shot",
+      "Kick out",
+      "Pass back"
+     ],
+     "answer": 0,
+     "why": "Read one: the defense stays deep, take the short open shot.",
+     "source": "E2AL-034"
+    },
+    {
+     "situation": "Short roller catches. The low man steps up to stop him.",
+     "options": [
+      "Shoot over him",
+      "Pass inside to the dunker spot",
+      "Hold it"
+     ],
+     "answer": 1,
+     "why": "Read two: the low man steps up, the rim is empty, pass inside to the dunker spot.",
+     "source": "E2AL-034"
+    },
+    {
+     "situation": "The help is high. Where should the short roller receive?",
+     "options": [
+      "Higher",
+      "Under the rim",
+      "Lower"
+     ],
+     "answer": 2,
+     "why": "If the help is high, receive lower; if it sinks, stop higher.",
+     "source": "E2AL-034"
+    }
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "A-PNR-DEF-1",
+   "title": "Pick and roll defense",
+   "concepts": [
+    "pnr-coverages",
+    "low-man"
+   ],
+   "level": "Advanced",
+   "pass_mark": 0.7,
+   "items": [
+    {
+     "situation": "The ball handler is a driver with a limited pull-up. Your big is not very mobile.",
+     "options": [
+      "Hedge",
+      "Switch",
+      "Drop"
+     ],
+     "answer": 2,
+     "why": "Drop protects the rim and keeps the paint full; the pull-up it gives up is the shot this player does not like.",
+     "source": "E2AL-004"
+    },
+    {
+     "situation": "Elite pick and roll shooter, mobile big.",
+     "options": [
+      "Hedge or play at the level",
+      "Deep drop",
+      "Go under the screen"
+     ],
+     "answer": 0,
+     "why": "Against a shooter you need pressure above the screen. Watch the roller behind the hedge.",
+     "source": "E2AL-004"
+    },
+    {
+     "situation": "You blitz the best player. What happens behind the trap?",
+     "options": [
+      "Nothing changes",
+      "It is four against three: low man takes the roller, rotations follow",
+      "The ball handler must shoot"
+     ],
+     "answer": 1,
+     "why": "The blitz lives with 4v3 behind it. The short roll catches in the middle and the weak side must rotate.",
+     "source": "E2AL-004"
+    },
+    {
+     "situation": "Side pick and roll. Your plan is to keep the ball out of the middle.",
+     "options": [
+      "Switch",
+      "Hedge",
+      "Ice"
+     ],
+     "answer": 2,
+     "why": "Ice: the ball handler's defender jumps to the top side before the screen and sends the ball baseline.",
+     "source": "E2AL-004"
+    },
+    {
+     "situation": "The switch call comes late and the two defenders separate.",
+     "options": [
+      "The ball handler drives through the gap: call early and stay connected",
+      "Fine, it is still a switch",
+      "The big should go under"
+     ],
+     "answer": 0,
+     "why": "A poor switch is a late call with too much separation. The ball handler attacks the gap.",
+     "source": "E2AL-004"
+    },
+    {
+     "situation": "A big walks up to set a ball screen and a player on the weak-side block lifts toward the lane.",
+     "options": [
+      "A regular pick and roll",
+      "A back screen is coming: Spain pick and roll",
+      "A post-up"
+     ],
+     "answer": 1,
+     "why": "Clues: a big walks up to screen, a player waits on the weak-side block; when he lifts toward the lane, the back screen is coming. Call it loud and early.",
+     "source": "E2AL-044"
+    },
+    {
+     "situation": "Spain PnR in drop coverage. Where does the big's defender go?",
+     "options": [
+      "Up to the level of the screen",
+      "Out to the popping shooter",
+      "Drops early, below the back screen"
+     ],
+     "answer": 2,
+     "why": "In drop the big's defender drops early, below the back screen, so the back screen hits nothing. The price is the pull-up jumper.",
+     "source": "E2AL-044"
+    },
+    {
+     "situation": "Your team switches the back screen. You guard the back screener.",
+     "options": [
+      "Take the roller, between him and the rim",
+      "Stay with the back screener",
+      "Trap the ball"
+     ],
+     "answer": 0,
+     "why": "On the back-screen switch, the back screener's defender takes the roller and the big steps out to the shooter.",
+     "source": "E2AL-044"
+    }
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "A-DHO-1",
+   "title": "The dribble handoff: offense and defense",
+   "concepts": [
+    "dho",
+    "pnr-coverages"
+   ],
+   "level": "Intermediate",
+   "pass_mark": 0.7,
+   "items": [
+    {
+     "situation": "The giver hands off and steps into the receiver's defender.",
+     "options": [
+      "Moving screen: offensive foul",
+      "Legal screen",
+      "Good timing"
+     ],
+     "answer": 0,
+     "why": "After the handoff the giver must stay planted; stepping into the defender is a moving screen.",
+     "source": "E2AL-047"
+    },
+    {
+     "situation": "The receiver's defender trails over the top.",
+     "options": [
+      "Stop and wait",
+      "Turn the corner and go downhill",
+      "Pass back to the giver immediately"
+     ],
+     "answer": 1,
+     "why": "Trail over the top = he is behind the play: turn the corner, then read the big.",
+     "source": "E2AL-047"
+    },
+    {
+     "situation": "The defender goes under the handoff, and the receiver is a shooter.",
+     "options": [
+      "Drive into the paint",
+      "Hand it back",
+      "Rise up right away"
+     ],
+     "answer": 2,
+     "why": "Under = space behind the handoff: a shooter rises up. Or the giver re-screens the other way.",
+     "source": "E2AL-047"
+    },
+    {
+     "situation": "The receiver's defender jumps the exchange and the big leans toward it.",
+     "options": [
+      "Fake handoff: the giver keeps it and attacks",
+      "Force the handoff",
+      "Back it out"
+     ],
+     "answer": 0,
+     "why": "When the defense anticipates the handoff, the giver shows it, pulls it back and attacks the rim himself.",
+     "source": "E2AL-047"
+    },
+    {
+     "situation": "A big dribbles at a wing, not at the rim, and the wing sells down, plants and comes up toward the ball.",
+     "options": [
+      "A drive to the rim",
+      "A handoff is coming: call it",
+      "A post-up"
+     ],
+     "answer": 1,
+     "why": "A big dribbling at a wing, not at the rim, means a handoff is coming. Talk before the exchange: the receiver's defender calls \"Handoff!\".",
+     "source": "E2AL-056"
+    },
+    {
+     "situation": "The receiver is a dangerous shooter. Which route is the mistake?",
+     "options": [
+      "Chase over the top",
+      "A called switch",
+      "Go under the handoff"
+     ],
+     "answer": 2,
+     "why": "Going under is fine against a weak shooter, but against a dangerous shooter it gives up an open three. Chase over against a great shooter.",
+     "source": "E2AL-056"
+    },
+    {
+     "situation": "The giver shows the handoff but you have not seen the ball change hands yet. You guard the receiver.",
+     "options": [
+      "Stay one step off until the ball changes hands",
+      "Jump the exchange",
+      "Switch to the giver"
+     ],
+     "answer": 0,
+     "why": "React when the ball moves, not before. Jump the exchange and the giver keeps it and attacks: read the hands.",
+     "source": "E2AL-056"
+    },
+    {
+     "situation": "Your team hedges the handoff. The hedge has pushed the receiver wide.",
+     "options": [
+      "Keep trapping the receiver",
+      "Recover fast to the giver while the low man tags the roller",
+      "Stay between the receiver and the rim"
+     ],
+     "answer": 1,
+     "why": "Then the hedge recovers to the giver, fast; behind it the low man tags the roller until everyone is home. No recovery = free roller.",
+     "source": "E2AL-056"
+    }
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "A-HORNS-HAMMER-1",
+   "title": "Horns and the Hammer action",
+   "concepts": [
+    "horns",
+    "hammer-action"
+   ],
+   "level": "Intermediate",
+   "pass_mark": 0.7,
+   "items": [
+    {
+     "situation": "Horns: where are the five players at the start?",
+     "options": [
+      "Two guards up, three on the baseline",
+      "Ball handler at the top, one at each elbow, two in the corners",
+      "Everyone outside the arc"
+     ],
+     "answer": 1,
+     "why": "Two at the elbows, two in the corners, one ball handler at the top. Symmetrical, so the defense cannot load one side.",
+     "source": "E2AL-050"
+    },
+    {
+     "situation": "Horns pick and roll: the weak-side corner defender tags the roller.",
+     "options": [
+      "Force it to the roller",
+      "Pull it out and reset",
+      "Skip pass to the weak-side corner"
+     ],
+     "answer": 2,
+     "why": "If the helper stays home, hit the roller; if the weak-side corner tags the roller, the skip pass is open.",
+     "source": "E2AL-050"
+    },
+    {
+     "situation": "Horns roll and pop: the pop defender helps on the roller.",
+     "options": [
+      "The popping shooter is open",
+      "The roller is open",
+      "Nobody is open"
+     ],
+     "answer": 0,
+     "why": "Two threats, two defenders with different jobs: if the pop defender helps on the roll, the shooter is open; if he stays home, the roller is open.",
+     "source": "E2AL-050"
+    },
+    {
+     "situation": "The defense blitzes the Horns ball screen.",
+     "options": [
+      "Split the trap",
+      "Short roll: four on three behind it",
+      "Retreat and hold the ball"
+     ],
+     "answer": 1,
+     "why": "Against the blitz, the short roll plays four on three. Read the coverage first, then choose the action.",
+     "source": "E2AL-050"
+    },
+    {
+     "situation": "Hammer action: you are the weak-side screener. The driver has just started the baseline drive and your target defender has not moved yet.",
+     "options": [
+      "Screen him right away",
+      "Leave and cut to the rim",
+      "Wait until he sinks into the paint, then screen his back"
+     ],
+     "answer": 2,
+     "why": "The key is timing: wait until the helper sinks, then set the screen on his back, between him and the corner. Too early and he sees it and avoids it.",
+     "source": "E2AL-021"
+    },
+    {
+     "situation": "You drive baseline to start the Hammer and nobody helps.",
+     "options": [
+      "Finish at the rim",
+      "Throw the Hammer pass anyway",
+      "Pull it out"
+     ],
+     "answer": 0,
+     "why": "If the help never comes, do not pass: the rim is open, finish. The Hammer is a read, not a set play.",
+     "source": "E2AL-021"
+    },
+    {
+     "situation": "The defense switches the weak-side back screen: the screener's defender jumps out to the corner.",
+     "options": [
+      "Pass to the corner",
+      "Hit the screener, who seals the other defender, at the rim",
+      "Reset to the safety"
+     ],
+     "answer": 1,
+     "why": "On the switch the screener has the other defender on his back: he seals and the driver hits him at the rim.",
+     "source": "E2AL-021"
+    },
+    {
+     "situation": "You are the shooter on the weak-side wing. Your defender sinks to help on the drive, but the screen is not set yet.",
+     "options": [
+      "Run to the corner now",
+      "Cut to the rim",
+      "Wait on the wing, then fade behind the screen"
+     ],
+     "answer": 2,
+     "why": "Wait on the wing while your defender helps; when the screen is set, fade behind it to the corner. Going early lets your defender simply follow.",
+     "source": "E2AL-021"
+    }
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "A-POST-DEF-1",
+   "title": "Post defense, scram and mismatches",
+   "concepts": [
+    "post-defense",
+    "scram-switch"
+   ],
+   "level": "Intermediate",
+   "pass_mark": 0.7,
+   "items": [
+    {
+     "situation": "You are three-quarter denying on the high side and the ball is passed toward the corner.",
+     "options": [
+      "Go behind him to the low side",
+      "Stay on the high side",
+      "Step over the top, in front of him"
+     ],
+     "answer": 2,
+     "why": "When the ball goes toward the corner, step over the top, in front of him. Never go behind: you lose contact and he seals you.",
+     "source": "E2AL-028"
+    },
+    {
+     "situation": "The post already has deep position on the block. Your team fronts him. Where must the weak-side defender be?",
+     "options": [
+      "In the paint to take away the lob",
+      "On his man at the three-point line",
+      "Doubling the passer"
+     ],
+     "answer": 0,
+     "why": "Fronting takes away the direct pass, so the only pass left is the lob. Front only when the help is in the paint; without it the lob is a layup.",
+     "source": "E2AL-028"
+    },
+    {
+     "situation": "Your team doubles the post from the baseline. When does the low man go?",
+     "options": [
+      "As soon as the post catches",
+      "On the first dribble toward the baseline",
+      "Before the entry pass"
+     ],
+     "answer": 1,
+     "why": "Example five: the first dribble toward the baseline is the trigger; the low man comes from the blind side. Doubling too early lets the post see it coming.",
+     "source": "E2AL-028"
+    },
+    {
+     "situation": "The post passes out of your double team to the open perimeter player. You were one of the trappers.",
+     "options": [
+      "Stay near the post in case it comes back",
+      "Watch the shot",
+      "Sprint to the open man as the defense rotates"
+     ],
+     "answer": 2,
+     "why": "The trapper does not stand and watch: the nearest defender closes out, everyone rotates, and the trapper sprints to the open man.",
+     "source": "E2AL-028"
+    },
+    {
+     "situation": "After a switch, your small guard is on their big man, but 10 metres from the basket.",
+     "options": [
+      "It can be managed; read the threat first",
+      "Scram immediately, whatever happens",
+      "Double team him at once"
+     ],
+     "answer": 0,
+     "why": "A small defender on a big man far from the rim can be managed; sealed one step from the rim, he cannot. Not every mismatch needs an answer right away.",
+     "source": "E2AL-060"
+    },
+    {
+     "situation": "When should the scram switch happen?",
+     "options": [
+      "During the entry pass",
+      "Before the entry, while the ball moves away from the mismatch",
+      "After the post catches"
+     ],
+     "answer": 1,
+     "why": "Scram before the entry pass, never during it: go while the ball moves away, or during an offensive relocation when both defenders can talk.",
+     "source": "E2AL-060"
+    },
+    {
+     "situation": "You are the small defender on the post. A teammate is coming to scram. When do you leave?",
+     "options": [
+      "As soon as you see him move",
+      "Never",
+      "After the call, when the initiator has taken the post"
+     ],
+     "answer": 2,
+     "why": "The small defender waits for the call, then leaves. Run out too early and both attackers are open.",
+     "source": "E2AL-060"
+    },
+    {
+     "situation": "What is the difference between a pre-switch and a scram?",
+     "options": [
+      "Pre-switch prevents the mismatch before the screen; scram removes it after the switch",
+      "None",
+      "Pre-switch is only used in zones"
+     ],
+     "answer": 0,
+     "why": "Pre-switching happens before the screen (a forward exchanges with the guard, the switch is big for big); the scram removes the mismatch after it happened.",
+     "source": "E2AL-060"
+    }
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "A-ZONE-23-1",
+   "title": "The 2-3 zone: defending and attacking it",
+   "concepts": [
+    "zone-2-3",
+    "zone-defense-principles",
+    "zone-attack-principles"
+   ],
+   "level": "Intermediate",
+   "pass_mark": 0.7,
+   "items": [
+    {
+     "situation": "Ball on the right wing. 4 catches at the free-throw line, faces the rim, and nobody steps up to him.",
+     "options": [
+      "Shoot",
+      "Pass back out to the wing",
+      "Dribble into the middle defender"
+     ],
+     "answer": 0,
+     "why": "If nobody steps up, 4 is already square to the rim with an open shot. Passing it back wastes the advantage the high post created.",
+     "source": "E2AL-001"
+    },
+    {
+     "situation": "The middle defender steps up hard to the high post catch.",
+     "options": [
+      "Shoot over him",
+      "Find 5 cutting from the short corner",
+      "Skip to the far corner"
+     ],
+     "answer": 1,
+     "why": "Stepping up leaves the space behind him. 5 in the short corner arrives there and the rim is open.",
+     "source": "E2AL-001"
+    },
+    {
+     "situation": "The offense has made six perimeter passes. Nobody has caught in the high post or short corner. The zone shifts easily.",
+     "options": [
+      "Keep moving the ball",
+      "Shoot the next open three",
+      "Get a paint touch or catch ready to shoot so the zone has to travel"
+     ],
+     "answer": 2,
+     "why": "Passing without a threat lets the zone shift comfortably. A paint touch or a shot-ready catch forces real closeouts.",
+     "source": "E2AL-001"
+    },
+    {
+     "situation": "The zone overplays the ball side and the weak-side low defender has sunk to the rim.",
+     "options": [
+      "Skip pass to the weak side",
+      "Drive baseline",
+      "Hold and call a play"
+     ],
+     "answer": 0,
+     "why": "When the weak side sinks, a skip pass reaches it before the zone can rotate. The defender has to close out from far away.",
+     "source": "E2AL-001"
+    },
+    {
+     "situation": "The ball goes to the right wing. You are the weak-side low defender.",
+     "options": [
+      "Close out to the left corner",
+      "Protect the rim",
+      "Front the high post"
+     ],
+     "answer": 1,
+     "why": "On wing ball the weak-side low defender protects the rim. Pressure on the ball, help behind it, someone at the rim.",
+     "source": "E2AL-002"
+    },
+    {
+     "situation": "The high post catches the ball facing the rim. You are the middle defender.",
+     "options": [
+      "Stay at the rim",
+      "Double with a top defender",
+      "Step up to the ball while the low defenders pinch"
+     ],
+     "answer": 2,
+     "why": "The middle owns the high post. When he steps up, the low defenders pinch toward the rim to cover the space behind him.",
+     "source": "E2AL-002"
+    },
+    {
+     "situation": "A skip pass flies to the far corner.",
+     "options": [
+      "Weak-side low closes out short and under control, everybody slides one spot",
+      "Sprint and jump at the shooter",
+      "Let the top defender run to the corner"
+     ],
+     "answer": 0,
+     "why": "A flying closeout gives up the drive. A short, controlled closeout plus a one-spot slide keeps the zone balanced.",
+     "source": "E2AL-002"
+    },
+    {
+     "situation": "The shot goes up from the left wing. Nobody in the zone started on a specific player.",
+     "options": [
+      "Turn and watch the ball",
+      "Find the nearest attacker in your area, make contact, box out",
+      "Sprint to the rim"
+     ],
+     "answer": 1,
+     "why": "In a zone every defender must find a body first. A long miss from the side often comes off on the weak side.",
+     "source": "E2AL-002"
+    }
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "A-ZONE-32-122-1",
+   "title": "Attacking the 3-2 and 1-2-2 zones",
+   "concepts": [
+    "zone-3-2",
+    "zone-1-2-2",
+    "zone-attack-principles"
+   ],
+   "level": "Intermediate",
+   "pass_mark": 0.7,
+   "items": [
+    {
+     "situation": "Against a 3-2 zone, which defenders are stretched when you fill the corner and the short corner?",
+     "options": [
+      "The three high defenders",
+      "The two low defenders",
+      "Only the top defender"
+     ],
+     "answer": 1,
+     "why": "In a 3-2 the two low defenders must guard the rim, the post and both corners. A corner plus a short corner plus the middle = two defenders, three threats.",
+     "source": "E2AL-008"
+    },
+    {
+     "situation": "You catch in the corner against the 3-2. The low defender flies out at you, too hard and off balance.",
+     "options": [
+      "Shoot over him",
+      "Pass back to the top",
+      "Drive the baseline"
+     ],
+     "answer": 2,
+     "why": "Shoot if the closeout is late, drive the baseline if it is too hard, or hit the inside player.",
+     "source": "E2AL-008"
+    },
+    {
+     "situation": "Corner catch: the wing defender rotates down to you and the low line stays home.",
+     "options": [
+      "Extra pass to the wing, then reverse",
+      "Drive into the two low defenders",
+      "Hold the ball"
+     ],
+     "answer": 0,
+     "why": "When the wing defender rotates down instead, the wing is open for the extra pass and the ball reverses.",
+     "source": "E2AL-008"
+    },
+    {
+     "situation": "A teammate flashes behind the top three and catches at the high post. The weak-side defender sinks to help.",
+     "options": [
+      "Hit the baseline cutter",
+      "Find the weak-side shooter",
+      "Hold it until the zone recovers"
+     ],
+     "answer": 1,
+     "why": "High-post reads: low defender steps up = baseline behind him; weak side sinks = find the shooter; nobody comes = attack the space.",
+     "source": "E2AL-008"
+    },
+    {
+     "situation": "Half-court 1-2-2: the ball goes to the corner. Who usually takes it in this zone?",
+     "options": [
+      "A low defender runs out, like the 3-2 shown earlier",
+      "The top defender",
+      "The wing defender runs all the way down; both lows stay home"
+     ],
+     "answer": 2,
+     "why": "Here the wing takes the corner and both lows stay home; the top fills the wing. That long trip for two defenders empties the high post.",
+     "source": "E2AL-051"
+    },
+    {
+     "situation": "Against one top defender, how do you align your guards?",
+     "options": [
+      "Two guards in the slots beside him",
+      "One guard straight in front of him",
+      "Both guards in the corners"
+     ],
+     "answer": 0,
+     "why": "Two guards in the slots: the top defender cannot guard both. He must step up or give a free look, and every slot-to-slot pass makes him slide.",
+     "source": "E2AL-051"
+    },
+    {
+     "situation": "You catch in the gap between the top defender and the wing. The wing defender steps up to you.",
+     "options": [
+      "Shoot",
+      "The corner behind him is open",
+      "Drop it off to the block"
+     ],
+     "answer": 1,
+     "why": "Catch in the gap and read who comes: nobody = shoot; the wing steps up = corner; the low steps up = drop it off to the block.",
+     "source": "E2AL-051"
+    },
+    {
+     "situation": "You catch at the high post of the 1-2-2. A low defender steps up to you.",
+     "options": [
+      "Kick to the corner",
+      "Reverse to the far slot",
+      "Bounce pass to the block behind him"
+     ],
+     "answer": 2,
+     "why": "High-post reads: top stays behind = shoot; a low steps up = bounce pass to the block; wing pinches = corner; weak side sinks = far slot.",
+     "source": "E2AL-051"
+    }
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "A-ZONE-131-1",
+   "title": "The 1-3-1 zone: defending and attacking it",
+   "concepts": [
+    "zone-1-3-1"
+   ],
+   "level": "Intermediate",
+   "pass_mark": 0.7,
+   "items": [
+    {
+     "situation": "1-3-1 zone: the ball is passed to the corner. Who takes the ball?",
+     "options": [
+      "The chaser",
+      "The weak-side wing",
+      "The baseline defender"
+     ],
+     "answer": 2,
+     "why": "Corner: the baseline defender takes it, the wing cuts off the pass back, the middle drops to the post. He covers both corners, leaving before the catch.",
+     "source": "E2AL-013"
+    },
+    {
+     "situation": "In a 1-3-1, when does a defender move after a pass?",
+     "options": [
+      "While the ball is in the air",
+      "After the receiver catches it",
+      "Only when the coach calls it"
+     ],
+     "answer": 0,
+     "why": "All five move on every pass, while the ball is in the air. Move on the pass, not on the catch: a static zone gives open shots.",
+     "source": "E2AL-013"
+    },
+    {
+     "situation": "The ball is on the wing and you are the middle defender. A player flashes to the high post.",
+     "options": [
+      "Watch the ball only",
+      "Stay between the ball and the flash",
+      "Run out to trap the wing"
+     ],
+     "answer": 1,
+     "why": "The middle owns the high post: between the ball and the flash, seeing ball and cutter. If he watches the ball, one pass beats the trap.",
+     "source": "E2AL-013"
+    },
+    {
+     "situation": "You are trapping in the corner but you arrive late and the outlets are open.",
+     "options": [
+      "Trap anyway",
+      "Reach for the ball",
+      "Contain instead"
+     ],
+     "answer": 2,
+     "why": "A late trap gets split. If you cannot close it, or the outlets are open, contain instead.",
+     "source": "E2AL-013"
+    },
+    {
+     "situation": "You are one of two guards against the 1-3-1 chaser. He is guarding you closely.",
+     "options": [
+      "Pass to the other guard: he has space",
+      "Dribble at him to beat him",
+      "Hold the ball and call for a screen"
+     ],
+     "answer": 0,
+     "why": "One chaser struggles to guard two guards: whichever he takes, the other has space. Do not dribble at the chaser; move the ball between the guards.",
+     "source": "E2AL-014"
+    },
+    {
+     "situation": "Ball to the corner. The 1-3-1 baseline defender runs out to take it.",
+     "options": [
+      "Swing it back to the top",
+      "The rim is empty behind him: hit the cutter or the high post",
+      "Shoot over the closeout"
+     ],
+     "answer": 1,
+     "why": "When the baseline defender runs out, the rim is empty behind him and the middle has to drop, so the high post opens. Read who comes, and pass behind him.",
+     "source": "E2AL-014"
+    },
+    {
+     "situation": "You catch at the high post against the 1-3-1. A wing defender pinches in on you.",
+     "options": [
+      "Pass behind the baseline defender",
+      "Force the drive",
+      "Hit the open shooter the wing left"
+     ],
+     "answer": 2,
+     "why": "High-post reads: baseline defender steps up = pass behind him; a wing pinches = hit the open shooter; nobody comes = shoot or attack.",
+     "source": "E2AL-014"
+    },
+    {
+     "situation": "The trap is about to close on you at the wing, but has not closed yet.",
+     "options": [
+      "Move the ball early or retreat dribble to change the angle",
+      "Dribble toward the corner",
+      "Pick up the ball and wait for the trap"
+     ],
+     "answer": 0,
+     "why": "Before it closes: move the ball early, or retreat dribble to make space and change the angle. Once it closes: stop, ball high, pivot, find the outlet.",
+     "source": "E2AL-014"
+    }
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "A-ZONE-ADV-1",
+   "title": "Matchup zones and screening against zones",
+   "concepts": [
+    "matchup-zone",
+    "screening-vs-zone",
+    "zone-attack-principles"
+   ],
+   "level": "Advanced",
+   "pass_mark": 0.7,
+   "items": [
+    {
+     "situation": "You cut through the lane. Your defender follows you to the lane line, lets you go and returns to his area.",
+     "options": [
+      "A matchup zone",
+      "Man-to-man",
+      "A traditional zone"
+     ],
+     "answer": 0,
+     "why": "Follows all the way = man-to-man; never follows = zone; follows, then lets go = matchup. Watch the cutter's defender.",
+     "source": "E2AL-023"
+    },
+    {
+     "situation": "Against the matchup zone the ball goes around the perimeter for five passes and nobody cuts.",
+     "options": [
+      "Good patience",
+      "Wrong: cut and make them exchange",
+      "Wrong: shoot the first open look"
+     ],
+     "answer": 1,
+     "why": "Treating it like a static zone means every pass is guarded. Cut, and make them exchange: the handoff is where the defense is weakest.",
+     "source": "E2AL-023"
+    },
+    {
+     "situation": "The corner runs the baseline and his defender follows him across the lane. You are the post. Whom do you screen?",
+     "options": [
+      "The defender guarding you",
+      "Nobody, you seal",
+      "The defender who is following the cutter"
+     ],
+     "answer": 2,
+     "why": "Screen the responsibility, not the nearest man: the follower. The next defender must leave the post or give up the corner.",
+     "source": "E2AL-023"
+    },
+    {
+     "situation": "A cut pulled the defense into an exchange. The wing defender is still coming back from the lane.",
+     "options": [
+      "Move the ball fast to the top and the wing: catch and shoot",
+      "Wait for the defense to settle",
+      "Post up"
+     ],
+     "answer": 0,
+     "why": "An exchange is a moment, not a position: attack it while it happens. Ball to the top, then to the wing, before he is back.",
+     "source": "E2AL-023"
+    },
+    {
+     "situation": "Why can you screen a zone defender at all?",
+     "options": [
+      "He follows his man everywhere",
+      "He moves to the same spots on every pass, so his path is predictable",
+      "Zones never rotate"
+     ],
+     "answer": 1,
+     "why": "A zone defender guards an area and moves to the same spots at the same time on every pass. We know where he is going, so we screen his path to the next area.",
+     "source": "E2AL-029"
+    },
+    {
+     "situation": "Ball screen against a 2-3: two defenders come to the ball and the low man sinks to the roller.",
+     "options": [
+      "Shoot over the two defenders",
+      "Keep dribbling into the lane",
+      "Pass to the open wing"
+     ],
+     "answer": 2,
+     "why": "Against a zone the ball screen is for the pass after the drive: with two on the ball and the low man on the roller, the wing is open.",
+     "source": "E2AL-029"
+    },
+    {
+     "situation": "You screen for the corner pass. When should the pass arrive?",
+     "options": [
+      "With the contact of the screen",
+      "After the defender has gone around the screen",
+      "Before you are set"
+     ],
+     "answer": 0,
+     "why": "The pass arrives with the contact, not after it. Screen first, pass on the contact; a screen after the pass meets a closeout that is already there.",
+     "source": "E2AL-029"
+    },
+    {
+     "situation": "You set a screen next to the corner shooter, right on his spot.",
+     "options": [
+      "Correct: closer is better",
+      "Wrong: screen away from the receiver's spot",
+      "Correct if the zone is a 1-3-1"
+     ],
+     "answer": 1,
+     "why": "Screening next to the shooter brings a defender with you. Screen away from the receiver's spot.",
+     "source": "E2AL-029"
+    }
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "A-PRESS-DEF-1",
+   "title": "The diamond press",
+   "concepts": [
+    "press-diamond",
+    "press-traps-rotations"
+   ],
+   "level": "Advanced",
+   "pass_mark": 0.7,
+   "items": [
+    {
+     "situation": "Diamond press before the inbound: a receiver cuts toward the middle of the floor. You are his wing defender.",
+     "options": [
+      "Play behind him and steal the next pass",
+      "Beat him to the middle from his inside shoulder",
+      "Leave him and double the inbounder"
+     ],
+     "answer": 1,
+     "why": "Sideline open, middle closed: the wing plays the inside shoulder and beats the cutter to the middle. Behind him, he catches in the middle and sees the floor.",
+     "source": "E2AL-005"
+    },
+    {
+     "situation": "The first pass goes to the corner. D1 and D2 trap, but there is a space between their knees.",
+     "options": [
+      "Leave it, it invites a bad dribble",
+      "Reach in for the ball through the gap",
+      "Close it: knee to knee"
+     ],
+     "answer": 2,
+     "why": "A gap in the trap lets the ball handler split it. Knee to knee, hands up mirroring the ball; reaching gives a foul that releases the pressure.",
+     "source": "E2AL-005"
+    },
+    {
+     "situation": "The trapped player gets the ball into the middle of the press. You are D3, the closest defender.",
+     "options": [
+      "Jump the catch and stop the ball, without lunging",
+      "Sprint back to your side",
+      "Wait for D4 to take it"
+     ],
+     "answer": 0,
+     "why": "Pass to the middle is the dangerous one: D3 jumps the catch, D4 recovers to the middle and takes over, and only then does D3 go back.",
+     "source": "E2AL-005"
+    },
+    {
+     "situation": "The ball is past the trap and moving forward at speed. What does the press do now?",
+     "options": [
+      "Keep chasing the ball from behind",
+      "Sprint back: basket, then ball, then the most dangerous player",
+      "Trap again at half court"
+     ],
+     "answer": 1,
+     "why": "Once the ball is past the trap and moving forward, the press is over: sprint back and recover into half-court defense, basket first.",
+     "source": "E2AL-005"
+    },
+    {
+     "situation": "D5, the safety, steps up to half court to help the trap. The offense has a player behind him.",
+     "options": [
+      "Correct: more pressure on the ball",
+      "Correct if the trap is in the corner",
+      "Wrong: the safety stays deeper than the deepest attacker"
+     ],
+     "answer": 2,
+     "why": "A safety too high gives the pass over the top and the easy basket. He stays deeper than the deepest attacker and moves up only as the press moves up.",
+     "source": "E2AL-005"
+    },
+    {
+     "situation": "Diamond press. You are D4, the middle interceptor, and you see a chance to jump a pass on the sideline.",
+     "options": [
+      "Protect the middle first: read the passer, never leave the middle to gamble",
+      "Gamble for the steal",
+      "Leave the middle and join the trap"
+     ],
+     "answer": 0,
+     "why": "The master: D4 protects the middle first, reads the passer and never leaves the middle to gamble; an empty middle breaks the press.",
+     "source": "E2AL-005"
+    },
+    {
+     "situation": "The offense has crossed half court and controls the ball in its frontcourt near the line. Why is this a good trapping area?",
+     "options": [
+      "The shot clock resets after crossing",
+      "The half-court line acts like an extra defender: they cannot send the ball back and touch it first",
+      "Referees allow more contact near half court"
+     ],
+     "answer": 1,
+     "why": "Under the backcourt rule cited in the master (FIBA Art. 30), once the offense controls the ball in its frontcourt it cannot send it back and be first to touch it, so the line becomes a defender.",
+     "source": "E2AL-005"
+    },
+    {
+     "situation": "The ball is passed up the sideline after the first trap. D4 has no angle for a second trap.",
+     "options": [
+      "Trap anyway, the ball is on the sideline",
+      "D4 runs to the middle and leaves the ball alone",
+      "D4 contains and the press drops back"
+     ],
+     "answer": 2,
+     "why": "A second trap near half court needs D4's angle and D1 covering the middle; without the angle D4 contains and the press drops back.",
+     "source": "E2AL-005"
+    }
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "A-PRESS-BREAK-1",
+   "title": "Breaking zone presses",
+   "concepts": [
+    "press-break-principles",
+    "trap-escape"
+   ],
+   "level": "Intermediate",
+   "pass_mark": 0.7,
+   "items": [
+    {
+     "situation": "Inbound against the diamond: you are a receiver and the defender lets you catch it near the corner.",
+     "options": [
+      "Take it, it is the easiest catch",
+      "Run to the inbounder",
+      "Get open higher: the corner catch is the perfect trap"
+     ],
+     "answer": 2,
+     "why": "The corner is where the diamond wants to trap you. Catch higher, move toward the ball, land balanced and open to the court.",
+     "source": "E2AL-006"
+    },
+    {
+     "situation": "You catch in the middle of the press. The defense collapses toward you and nobody is open ahead.",
+     "options": [
+      "Reverse the ball",
+      "Force it ahead",
+      "Dribble into the collapse"
+     ],
+     "answer": 0,
+     "why": "Middle catch reads: open ahead = advance, space in front = dribble, defense collapses = reverse the ball. Never force a pass into a closed lane.",
+     "source": "E2AL-006"
+    },
+    {
+     "situation": "You are trapped on the sideline and the middle defender has jumped the middle flash.",
+     "options": [
+      "Force it to the middle",
+      "Pass back to the outlet",
+      "Pick up the ball and jump"
+     ],
+     "answer": 1,
+     "why": "Solution one in the master: the middle defender jumps the flash, so the pass back is open. Never jump without a pass.",
+     "source": "E2AL-006"
+    },
+    {
+     "situation": "You are trapped. The safety steps up to deny the man up the sideline.",
+     "options": [
+      "Pass back",
+      "Dribble toward the corner",
+      "Throw over the first line, behind the safety"
+     ],
+     "answer": 2,
+     "why": "Solution three: when the safety steps up, throw over the first line. Dribbling toward the corner walks into the trap.",
+     "source": "E2AL-006"
+    },
+    {
+     "situation": "Against a 2-2-1, where does the middle player stand before the ball arrives?",
+     "options": [
+      "In a gap between the lines, where two defenders must decide",
+      "Directly behind a second-line defender",
+      "Next to the ball handler"
+     ],
+     "answer": 0,
+     "why": "Stand in the gaps, not behind a defender: in a gap two defenders must decide who takes you; behind a defender nobody can find you.",
+     "source": "E2AL-011"
+    },
+    {
+     "situation": "The guard catches the inbound and the front line funnels him to the sideline before the press settles.",
+     "options": [
+      "Dribble hard down the sideline",
+      "Back to the inbounder, then across",
+      "Hold the ball and wait for a screen"
+     ],
+     "answer": 1,
+     "why": "Move the ball before it settles: back to the inbounder, then across. The front line must run sideways and a gap opens.",
+     "source": "E2AL-011"
+    },
+    {
+     "situation": "You catch between the lines. A second-line defender steps up to you.",
+     "options": [
+      "Drive into him",
+      "Reverse the ball back to the inbounder",
+      "Pass behind him"
+     ],
+     "answer": 2,
+     "why": "Read one: a second-line defender steps up, so pass behind him. Every reaction leaves something open.",
+     "source": "E2AL-011"
+    },
+    {
+     "situation": "You are near the sideline and a second-line defender is stepping up toward you.",
+     "options": [
+      "See it early and pass before the trap closes",
+      "Keep dribbling down the line",
+      "Pick up the ball and wait"
+     ],
+     "answer": 0,
+     "why": "Ball near the sideline plus a second-liner stepping up means the trap is coming. Response one: pass before it closes. Sideline dribbling leads you into the trap.",
+     "source": "E2AL-011"
+    }
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "A-PRESSURE-1",
+   "title": "Beating man pressure and half-court traps",
+   "concepts": [
+    "ball-protection",
+    "trap-escape"
+   ],
+   "level": "Foundation",
+   "pass_mark": 0.7,
+   "items": [
+    {
+     "situation": "Before the throw-in you see every defender touching his man and nobody deep behind the play.",
+     "options": [
+      "Look for one good pass deep: it beats everyone",
+      "Dribble it up yourself",
+      "Call a timeout"
+     ],
+     "answer": 0,
+     "why": "Two questions before the throw-in: is the inbounder guarded, and is anyone deep? If nobody is deep, one good pass beats everyone.",
+     "source": "E2AL-019"
+    },
+    {
+     "situation": "You are a receiver. Your defender jumps your V-cut to deny you.",
+     "options": [
+      "Keep fighting toward the ball",
+      "Go behind him: backdoor cut and a long pass",
+      "Run to the corner"
+     ],
+     "answer": 1,
+     "why": "If he jumps the V-cut, go behind him: a backdoor cut and a long pass. Never catch in the corner, the trap waits there.",
+     "source": "E2AL-019"
+    },
+    {
+     "situation": "A defender pressures you from the side while you dribble up the floor.",
+     "options": [
+      "Cross the ball over in front of him",
+      "Pick up the ball and pivot",
+      "Dribble with the hand away from him, body between him and the ball"
+     ],
+     "answer": 2,
+     "why": "Dribble with the hand away from the defender, body between him and the ball, off arm as a shield. Change hands only when he changes sides, never across his reach.",
+     "source": "E2AL-019"
+    },
+    {
+     "situation": "You beat your man and a second defender leaves his own man to jump in front of your dribble.",
+     "options": [
+      "Pass to his man before he arrives",
+      "Stop and pick up the dribble",
+      "Speed up and go through him"
+     ],
+     "answer": 0,
+     "why": "When he leaves, his man is open: pass before he arrives. Do not stop in front of him and do not pick up the dribble.",
+     "source": "E2AL-019"
+    },
+    {
+     "situation": "You cross half court and see the second defender leave his man and creep toward you, pushing you to the sideline.",
+     "options": [
+      "Keep dribbling toward the corner",
+      "Read it early and pass before the trap closes",
+      "Pick up the ball and wait"
+     ],
+     "answer": 1,
+     "why": "A trap is visible before it arrives: watch the second defender. A trap you avoid is easier than a trap you escape.",
+     "source": "E2AL-036"
+    },
+    {
+     "situation": "You are trapped near half court and still have your dribble.",
+     "options": [
+      "Retreat dribble across the centre line",
+      "Pick it up immediately",
+      "Retreat dribble two or three steps, inside the lines and off the centre line"
+     ],
+     "answer": 2,
+     "why": "Retreat dribble: two or three controlled steps back, away from the trap, inside the lines and off the centre line (the centre line belongs to the backcourt).",
+     "source": "E2AL-036"
+    },
+    {
+     "situation": "Trapped after you stopped. You lift your pivot foot, then pass.",
+     "options": [
+      "Traveling",
+      "Legal",
+      "Legal if the pass is quick"
+     ],
+     "answer": 0,
+     "why": "Lift the pivot foot before the release and it is traveling (FIBA Art. 25, quoted in the master). Keep the pivot foot down, step through or step back.",
+     "source": "E2AL-036"
+    },
+    {
+     "situation": "Wing trap: the gap between the two trappers is closed and the safety behind you is open.",
+     "options": [
+      "Force it through the gap",
+      "Use the nearby safety",
+      "Throw the long cross-court pass"
+     ],
+     "answer": 1,
+     "why": "The defense decides the pass: gap open = through the middle; middle closed = nearby safety; rotation late = beyond the trap. The long cross-court pass floats.",
+     "source": "E2AL-036"
+    }
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "A-ADVANCED-COACH-1",
+   "title": "Coaching decisions: choosing the defense",
+   "concepts": [
+    "pnr-coverages",
+    "spain-pnr",
+    "press-diamond",
+    "zone-1-3-1",
+    "matchup-zone",
+    "scram-switch"
+   ],
+   "level": "Advanced",
+   "pass_mark": 0.7,
+   "items": [
+    {
+     "situation": "The opponent has one dominant creator surrounded by weaker decision-makers. Which pick and roll coverage is the master's starting point?",
+     "options": [
+      "Drop, and keep the paint full",
+      "Blitz him, and be ready for four against three",
+      "Ice every ball screen"
+     ],
+     "answer": 1,
+     "why": "Chapter eight of the master: one dominant creator with weaker decision-makers, blitz him and be ready for four against three behind the trap.",
+     "source": "E2AL-004"
+    },
+    {
+     "situation": "Your lineup is versatile, with similar sizes. Which coverage does the master suggest, and with what care?",
+     "options": [
+      "Blitz, and leave the corner open",
+      "Drop, and keep the big deep",
+      "Switch, and protect the weakest defender"
+     ],
+     "answer": 2,
+     "why": "A versatile lineup can switch to keep constant pressure; the master adds: protect the weakest defender, because the price of the switch is mismatches.",
+     "source": "E2AL-004"
+    },
+    {
+     "situation": "You play deep drop coverage against a screener who pops and shoots well. What goes wrong?",
+     "options": [
+      "The big is too deep to close out on the popper",
+      "The roller is free at the rim",
+      "The ball handler can no longer drive"
+     ],
+     "answer": 0,
+     "why": "Drop gives up space: if the screener pops, the big is too deep to close out. Against a shooter the big must play higher.",
+     "source": "E2AL-004"
+    },
+    {
+     "situation": "When does the master recommend using the diamond press?",
+     "options": [
+      "On every possession, whatever the score",
+      "After made baskets and dead balls, against weak ball handlers or poor spacing, or to change the tempo",
+      "Only after missed shots, in transition"
+     ],
+     "answer": 1,
+     "why": "The master: use it after made baskets and dead balls, against weak ball handlers or poor spacing, to raise the tempo, break a rhythm or come back. It is a tool, not an answer to every game.",
+     "source": "E2AL-005"
+    },
+    {
+     "situation": "You are considering the 1-3-1 zone. Which price does the master name?",
+     "options": [
+      "It cannot pressure the ball",
+      "It leaves the high post without a defender",
+      "Defensive rebounding: after a trap, defenders are out of position"
+     ],
+     "answer": 2,
+     "why": "Chapter nine: rebounding is the price of the 1-3-1, because after a trap the defenders are out of position; find the most dangerous rebounder and make contact first.",
+     "source": "E2AL-013"
+    },
+    {
+     "situation": "Against a one-guard front a traditional 2-3 leaves open gaps on the wings. How does the matchup zone answer?",
+     "options": [
+      "It changes shape: one defender on the point and one on each wing",
+      "It keeps two up and three down",
+      "It switches to full-court man-to-man"
+     ],
+     "answer": 0,
+     "why": "The matchup changes its shape to match the set: one defender on the point and one on each wing, so there are no easy gaps.",
+     "source": "E2AL-023"
+    },
+    {
+     "situation": "Defending the Spain pick and roll, the sizes of the players involved are similar. Which option does the master point to?",
+     "options": [
+      "Leave the back screener open to protect the rim",
+      "Switch the back screen",
+      "Drop with the smallest player as the deepest defender"
+     ],
+     "answer": 1,
+     "why": "Chapter ten: switch the back screen when sizes are similar; drop needs a rim protector against a weak pull-up shooter, and hedge or blitz needs sharp rotations.",
+     "source": "E2AL-044"
+    },
+    {
+     "situation": "After a switch your big is on a guard far from the basket, and the help sits in the gap. What does the master suggest?",
+     "options": [
+      "Scram during the drive",
+      "Double-team the guard at half court",
+      "Stay: give a cushion, help in the gap, the drive meets a wall"
+     ],
+     "answer": 2,
+     "why": "Sometimes the best answer is to stay: a manageable mismatch far from the basket is defended with a cushion and gap help, giving a contested jump shot instead of a new problem.",
+     "source": "E2AL-060"
+    }
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  }
+ ]
+}

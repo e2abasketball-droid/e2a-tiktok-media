@@ -1,0 +1,534 @@
+{
+ "id": "E2AL-015",
+ "title": "The Art of Off Ball Movement",
+ "version": "V2",
+ "level": "Beginner",
+ "age": "U12+",
+ "positions": [
+  "guards",
+  "wings",
+  "bigs"
+ ],
+ "concepts": [
+  "off-ball-cuts",
+  "spacing-drive-kick"
+ ],
+ "category": "Offensive Principles",
+ "paths": [
+  "young players",
+  "youth coaches",
+  "wings"
+ ],
+ "prerequisites": [
+  "None: a foundation offensive lesson",
+  "European Spacing Principles (E2AL-007) pairs well"
+ ],
+ "summary": {
+  "principles": [
+   "Read your defender.",
+   "Time your cut with the pass.",
+   "Fill empty spaces.",
+   "Move after every pass.",
+   "Stay out of the driving lane.",
+   "When the advantage is already there, hold your spot."
+  ],
+  "objectives": [
+   "Choose the cut from the defender: backdoor, V-cut, L-cut, 45-degree, baseline.",
+   "Relocate after every pass.",
+   "Move correctly during baseline and middle penetration."
+  ],
+  "player_reads": [
+   "He denies with a hand in the lane: backdoor.",
+   "He plays you straight up: V-cut (walk him in, explode out).",
+   "He sags off toward the paint: stay wide, the catch is there.",
+   "L-cut and he jumps over the top: plant and go back to the rim.",
+   "He plays behind you or relaxes: 45-degree cut in front of him.",
+   "After a pass, he turns to the ball: give and go. He stays between: cut through, fill the empty corner.",
+   "Ball goes middle and the weak-side corner defender turns his head: baseline cut behind his back."
+  ],
+  "responsibilities": {
+   "Passer": "Pass, read, move; never pass and watch. Reads the same denial as the cutter (bounce pass away from the defender).",
+   "Cutter": "Read three things before moving: your defender, the pressure, the ball.",
+   "Players away from a drive": "Baseline drive: corner lifts behind the ball, top slides behind as safety, weak-side corner reads his man. Middle drive: the wing in front drifts away and stays in vision."
+  },
+  "common_mistakes": [
+   "Cutting without reading the defender.",
+   "Poor timing: the cut arrives before the passer is ready.",
+   "Cutting into occupied space.",
+   "Standing still after passing.",
+   "Moving into a teammate's driving lane."
+  ],
+  "defensive_responses": [
+   "Denial with a hand in the passing lane.",
+   "Straight-up defense.",
+   "Sagging toward the paint to help.",
+   "Jumping over the top on the L-cut.",
+   "Turning the head to help on a middle drive."
+  ],
+  "coaching_points": [
+   "Moving all the time is not the same as moving well; sometimes the best move is to stay still.",
+   "V-cut: walk him in slowly, plant the inside foot, explode out; the pass leaves as you push off; catch feet set, chest to the rim.",
+   "Backdoor only works with an empty paint: spacing keeps the lane open.",
+   "Baseline cut: arrive when the driver can see you; too early and the help is still there."
+  ]
+ },
+ "review_notes_extra": [
+  "Drill formats, times and scoring are coaching practice, not stated in the master."
+ ],
+ "coach_guide": {
+  "when": "From the first weeks with young players; before any set play. Every later offense lesson uses these cuts.",
+  "simplify": "2v0 cut-and-pass on the coach's call (deny, straight, sag), then 2v1 with a passive defender.",
+  "harder": "4v4 with no dribble allowed (cuts only), then 5v5 where standing still after a pass is a turnover."
+ },
+ "drills": [
+  {
+   "name": "Three Defenders, Three Cuts 2v1",
+   "stage": "Introductory",
+   "objective": "Read the defender and choose backdoor, V-cut or stay wide.",
+   "players": "Passer at the top, cutter on the wing, one defender",
+   "space": "Half court, one side",
+   "time": "6-8 min",
+   "organization": "Coach tells the defender secretly to deny, play straight up or sag.",
+   "development": "Cutter reads: deny = backdoor with a bounce pass; straight up = V-cut, pass as he pushes off; sag = stay wide and catch. Finish with a shot.",
+   "rules": [
+    "Wrong read = repeat.",
+    "Catch with feet set and chest to the rim."
+   ],
+   "corrections": [
+    "Walk him in slowly, explode out.",
+    "Plant the inside foot.",
+    "Passer reads the same denial."
+   ],
+   "progressions": [
+    "Add the L-cut from the block.",
+    "Defender switches behaviour during the rep."
+   ],
+   "success": "Nine of ten correct reads.",
+   "diagram": {
+    "title": "Denial: step up, then backdoor",
+    "players": [
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       -0.6,
+       8.6
+      ],
+      "ball": true
+     },
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       -4.4,
+       6.0
+      ],
+      "ball": false
+     },
+     {
+      "id": "2",
+      "team": "X",
+      "at": [
+       -3.6,
+       6.8
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "cut",
+      "pts": [
+       [
+        -4.4,
+        6.0
+       ],
+       [
+        -4.6,
+        4.0
+       ],
+       [
+        -1.2,
+        1.8
+       ]
+      ]
+     },
+     {
+      "type": "pass",
+      "pts": [
+       [
+        -0.6,
+        8.6
+       ],
+       [
+        -1.4,
+        2.4
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-015_drill1.svg"
+  },
+  {
+   "name": "Pass, Read, Move 3v3",
+   "stage": "Decision making",
+   "objective": "After every pass: give and go, or cut through and refill.",
+   "players": "3v3",
+   "space": "Half court",
+   "time": "8-10 min",
+   "organization": "Top, two wings. No dribble for the first five passes.",
+   "development": "After each pass the passer reads his defender: turns to the ball = cut in front (give and go); stays between = cut through and fill the empty corner; teammates refill.",
+   "rules": [
+    "Standing still after a pass = turnover.",
+    "Two attackers in one spot = turnover."
+   ],
+   "corrections": [
+    "Never pass and watch.",
+    "Fill the empty space."
+   ],
+   "progressions": [
+    "Allow one dribble.",
+    "4v4 with a baseline cut on the middle pass."
+   ],
+   "success": "Five consecutive possessions with no standing violation and a layup or open shot.",
+   "diagram": {
+    "title": "Defender turns to the ball: give and go",
+    "players": [
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       0.0,
+       8.6
+      ],
+      "ball": false
+     },
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       4.8,
+       6.2
+      ],
+      "ball": true
+     },
+     {
+      "id": "3",
+      "team": "O",
+      "at": [
+       -4.8,
+       6.2
+      ],
+      "ball": false
+     },
+     {
+      "id": "1",
+      "team": "X",
+      "at": [
+       0.8,
+       7.4
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "pass",
+      "pts": [
+       [
+        0.0,
+        8.6
+       ],
+       [
+        4.8,
+        6.2
+       ]
+      ]
+     },
+     {
+      "type": "cut",
+      "pts": [
+       [
+        0.0,
+        8.6
+       ],
+       [
+        -0.6,
+        6.4
+       ],
+       [
+        0.4,
+        2.4
+       ]
+      ]
+     },
+     {
+      "type": "pass",
+      "pts": [
+       [
+        4.8,
+        6.2
+       ],
+       [
+        0.6,
+        2.8
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-015_drill2.svg"
+  },
+  {
+   "name": "Drive Reactions 5v5",
+   "stage": "Competitive / game situation",
+   "objective": "Move correctly during baseline and middle penetration.",
+   "players": "5v5",
+   "space": "Half court",
+   "time": "10-12 min",
+   "organization": "4 out 1 in; every possession starts with a drive called by the coach (baseline or middle).",
+   "development": "Baseline drive: corner lifts, top slides behind, weak-side corner cuts behind his helper. Middle drive: the wing in front drifts away. A player whose defender does not help holds his spot.",
+   "rules": [
+    "Moving into the driving lane = turnover.",
+    "Assist from a baseline cut or a drift = 2 points."
+   ],
+   "corrections": [
+    "Cut when his head turns.",
+    "Holding is a decision too."
+   ],
+   "progressions": [
+    "Free drives (no call).",
+    "Score only after a cut-generated pass."
+   ],
+   "success": "Offense scores in 6 of 10 possessions with no lane violation.",
+   "diagram": {
+    "title": "Baseline drive: lift, slide behind, cut behind the help",
+    "players": [
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       4.6,
+       2.0
+      ],
+      "ball": true
+     },
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       5.8,
+       4.8
+      ],
+      "ball": false
+     },
+     {
+      "id": "3",
+      "team": "O",
+      "at": [
+       2.8,
+       8.2
+      ],
+      "ball": false
+     },
+     {
+      "id": "4",
+      "team": "O",
+      "at": [
+       -6.2,
+       0.8
+      ],
+      "ball": false
+     },
+     {
+      "id": "4",
+      "team": "X",
+      "at": [
+       -2.6,
+       2.4
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "dribble",
+      "pts": [
+       [
+        5.0,
+        6.0
+       ],
+       [
+        4.6,
+        2.0
+       ]
+      ]
+     },
+     {
+      "type": "cut",
+      "pts": [
+       [
+        6.4,
+        0.9
+       ],
+       [
+        5.8,
+        4.8
+       ]
+      ]
+     },
+     {
+      "type": "cut",
+      "pts": [
+       [
+        0.6,
+        8.6
+       ],
+       [
+        2.8,
+        8.2
+       ]
+      ]
+     },
+     {
+      "type": "cut",
+      "pts": [
+       [
+        -6.2,
+        0.8
+       ],
+       [
+        -1.6,
+        0.4
+       ],
+       [
+        0.6,
+        0.9
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-015_drill3.svg"
+  }
+ ],
+ "quiz": [
+  {
+   "situation": "Your defender has a hand in the passing lane and denies you on the wing.",
+   "options": [
+    "V-cut back out",
+    "Go behind him: backdoor",
+    "Stand still and call for the ball"
+   ],
+   "answer": 1,
+   "why": "He denies, so go behind him: take a step up so he commits, plant, and cut hard to the rim. The passer throws a bounce pass away from the defender."
+  },
+  {
+   "situation": "Your defender sags off you toward the paint while you stand wide on the wing.",
+   "options": [
+    "Cut to the rim",
+    "Stay wide: the catch is already there",
+    "Run to the ball"
+   ],
+   "answer": 1,
+   "why": "He sags off, so stay wide: the catch is already there. Cutting into him runs into the help."
+  },
+  {
+   "situation": "You pass to the wing and your defender stays between you and the ball.",
+   "options": [
+    "Give and go in front of him",
+    "Cut through and fill the empty corner",
+    "Stand and watch the next pass"
+   ],
+   "answer": 1,
+   "why": "If he turns to the ball, cut in front (give and go). If he stays between you and the ball, cut through and fill the empty corner. Never pass and watch."
+  },
+  {
+   "situation": "The ball goes middle and your defender in the weak-side corner turns his head to help.",
+   "options": [
+    "Cut along the baseline behind his back",
+    "Lift to the wing",
+    "Run into the lane to call for the ball"
+   ],
+   "answer": 0,
+   "why": "That is the moment: cut along the baseline behind his back, arriving when the driver can see you."
+  },
+  {
+   "situation": "A teammate drives middle toward you. You are the wing in front of the driver.",
+   "options": [
+    "Move toward him for a handoff",
+    "Drift away and stay in his vision",
+    "Cut into the driving lane"
+   ],
+   "answer": 1,
+   "why": "Middle drive: the wing in front of the driver drifts away and stays in his vision. Never move into the driving lane; you would bring your defender with you."
+  }
+ ],
+ "batch": "batch 3 (V004)",
+ "prereq_ids": [],
+ "chapters": [
+  {
+   "t": 4.0,
+   "title": "YOU DON'T NEED THE BALL",
+   "tc": "0:04"
+  },
+  {
+   "t": 25.4,
+   "title": "READING YOUR DEFENDER",
+   "tc": "0:25"
+  },
+  {
+   "t": 62.6,
+   "title": "THE V-CUT",
+   "tc": "1:02"
+  },
+  {
+   "t": 92.6,
+   "title": "THE BACKDOOR CUT",
+   "tc": "1:32"
+  },
+  {
+   "t": 121.5,
+   "title": "THE L-CUT",
+   "tc": "2:01"
+  },
+  {
+   "t": 145.0,
+   "title": "THE 45-DEGREE CUT",
+   "tc": "2:25"
+  },
+  {
+   "t": 171.4,
+   "title": "BASELINE CUTS",
+   "tc": "2:51"
+  },
+  {
+   "t": 195.2,
+   "title": "RELOCATING AFTER A PASS",
+   "tc": "3:15"
+  },
+  {
+   "t": 221.6,
+   "title": "MOVING DURING PENETRATION",
+   "tc": "3:41"
+  },
+  {
+   "t": 259.2,
+   "title": "COMBINING CUTS AND SPACING",
+   "tc": "4:19"
+  },
+  {
+   "t": 325.7,
+   "title": "COMMON MISTAKES",
+   "tc": "5:25"
+  },
+  {
+   "t": 389.5,
+   "title": "KEY TAKEAWAYS",
+   "tc": "6:29"
+  }
+ ],
+ "review_notes": [
+  "Drill formats, times and scoring are coaching practice, not stated in the master."
+ ],
+ "schema": "e2a.learn.lesson/v2",
+ "status": "REVIEW_REQUIRED (coach)"
+}

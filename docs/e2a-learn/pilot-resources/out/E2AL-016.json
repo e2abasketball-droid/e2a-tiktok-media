@@ -386,6 +386,16 @@
   }
  ],
  "batch": "batch 2 (night V002)",
+ "age": "U12+",
+ "positions": [
+  "guards",
+  "wings",
+  "bigs"
+ ],
+ "concepts": [
+  "closeouts"
+ ],
+ "prereq_ids": [],
  "chapters": [
   {
    "t": 12.1,
@@ -447,5 +457,5 @@
   "Some teams force baseline, others middle: know your team's rule."
  ],
  "schema": "e2a.learn.lesson/v2",
- "status": "REVIEW_REQUIRED (coach review pending)"
+ "status": "REVIEW_REQUIRED (coach)"
 }
