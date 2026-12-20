@@ -25,6 +25,15 @@ PAUSES = {0: 1.8, 1: 1.0, 2: 1.2, 3: 2.2, 4: 1.3, 5: 1.3, 6: 3.6, 7: 3.6, 8: 4.2
 # extra silence INSIDE a mistake line, after the mistake sentence: the incorrect clip plays out before the correction
 MID = {(46, 'defender.'): 1.6, (47, 'both.'): 1.6, (48, 'recovers.'): 1.6, (49, 'defenders.'): 1.6, (50, 'stolen.'): 1.4}
 norm = lambda s: re.sub('[^a-z0-9]', '', s.lower())
+# V3 (owner 20 Dec 2026): ONE new Nathaniel take for the inserted option (wing-corner exchange), eleven_v4, one generation,
+# no voice settings; flow gjlBeuOz0zqhbfR5iGVw node e5dap55RGLKnbMKcWKAw generation kpfPDiLKwqdT3zvegu6E (363 cr, 38.5 s).
+# Never regenerate. It is inserted, unchanged, in the pause after line 30 (end of chapter 7); its lines are 100-106
+# (script-v3-insert.json), words from the TTS alignment of the same node (e2al017-v3-insert.words.json).
+RAW_X = os.path.join(T, 'public/e2al017/take-v3-insert.mp3')
+X_AFTER = 30          # the insert goes after this line of the main script
+X_PRE, X_POST = 1.6, 2.4
+X_PAUSES = {0: 1.0, 1: 1.6, 2: 1.8, 3: 1.4, 4: 1.4, 5: 1.6}
+X_BASE = 100
 
 
 def load(p):
@@ -48,13 +57,7 @@ def quietest(x, a, b, win=0.02):
     return (i0 + int(np.argmin(e)) + n // 2) / SR
 
 
-def main():
-    lines = json.load(open(os.path.join(D, 'script.json')))['lines']
-    words = json.load(open(os.path.join(D, 'e2al017.words.json')))
-    x = load(RAW)
-    sil = silences(RAW)
-    sil_short = silences(RAW, d=0.1)
-    # words per line
+def split_lines(lines, words):
     L, i = [], 0
     for tag, text in lines:
         n = len(text.split())
@@ -63,6 +66,53 @@ def main():
         L.append(seg)
         i += n
     assert i == len(words)
+    return L
+
+
+def insert_take():
+    """the V3 insert take with its own teaching pauses (same rule: cuts only inside measured silences).
+    Returns (samples, fitted words relative to the insert start, report)"""
+    lines = json.load(open(os.path.join(D, 'script-v3-insert.json')))['lines']
+    L = split_lines(lines, json.load(open(os.path.join(D, 'e2al017-v3-insert.words.json'))))
+    x = load(RAW_X)
+    sil = silences(RAW_X)
+    cuts, skipped = [], []
+    for k, pause in sorted(X_PAUSES.items()):
+        e, s_ = L[k][-1]['e'], L[k + 1][0]['s']
+        cand = [(a, b) for a, b in sil if b > e - 0.45 and a < s_ + 0.45 and b - a >= 0.22]
+        if not cand:
+            skipped.append(k)
+            continue
+        a, b = min(cand, key=lambda ab: abs((ab[0] + ab[1]) / 2 - (e + s_) / 2))
+        q = (b - a) / 4
+        cuts.append({'after_line': X_BASE + k, 'silence': [round(a, 3), round(b, 3)], 'cut': round(quietest(x, a + q, b - q), 4), 'pause': pause})
+    parts, last = [], 0
+    for c in cuts:
+        ci = int(round(c['cut'] * SR))
+        parts += [x[last:ci], np.zeros(int(round(c['pause'] * SR)), np.float32)]
+        last = ci
+    parts.append(x[last:])
+    y = np.concatenate(parts)
+    sh = lambda t: t + sum(c['pause'] for c in cuts if c['cut'] <= t)
+    fit = []
+    for k, seg in enumerate(L):
+        for w in seg:
+            e = w['e']
+            for c in cuts:
+                if w['s'] < c['cut'] < e:
+                    e = c['cut'] - 0.001
+            fit.append({'text': w['w'], 'start': sh(w['s']), 'end': sh(e), 'line': X_BASE + k})
+    return y, fit, {'take_s': round(len(x) / SR, 3), 'insert_s': round(len(y) / SR, 3), 'cuts': cuts, 'skipped': skipped}
+
+
+def main():
+    lines = json.load(open(os.path.join(D, 'script.json')))['lines']
+    words = json.load(open(os.path.join(D, 'e2al017.words.json')))
+    x = load(RAW)
+    sil = silences(RAW)
+    sil_short = silences(RAW, d=0.1)
+    yx, fitx, repx = insert_take()
+    L = split_lines(lines, words)
     cuts, skipped = [], []
     bounds = [(k, -1, p) for k, p in PAUSES.items()]
     for (k, word), p in MID.items():
@@ -82,11 +132,23 @@ def main():
         q = (b - a) / 4
         c = quietest(x, a + q, b - q)          # middle half of the measured silence: farthest from both words
         cuts.append({'after_line': k, 'after_word': None if j < 0 else L[k][j]['w'], 'silence': [round(a, 3), round(b, 3)], 'cut': round(c, 4), 'pause': pause})
+    # V3: the insert replaces the pause after line X_AFTER: pre-silence + insert take + post-silence
+    xc = [c for c in cuts if c['after_line'] == X_AFTER and c['after_word'] is None]
+    assert len(xc) == 1, 'no measured silence after the insert line'
+    xc = xc[0]
+    xc['pause_v2'] = xc['pause']
+    xc['pause'] = round(X_PRE + len(yx) / SR + X_POST, 6)
     # assemble: lead + take with inserted silence + tail
     parts, last = [np.zeros(int(LEAD * SR), np.float32)], 0
     for c in cuts:
         ci = int(round(c['cut'] * SR))
-        parts += [x[last:ci], np.zeros(int(round(c['pause'] * SR)), np.float32)]
+        if c is xc:
+            gap = [np.zeros(int(round(X_PRE * SR)), np.float32), yx, np.zeros(int(round(X_POST * SR)), np.float32)]
+            n = sum(len(g) for g in gap)
+            gap.append(np.zeros(int(round(c['pause'] * SR)) - n, np.float32))
+            parts += [x[last:ci]] + gap
+        else:
+            parts += [x[last:ci], np.zeros(int(round(c['pause'] * SR)), np.float32)]
         last = ci
     parts += [x[last:], np.zeros(int(TAIL * SR), np.float32)]
     y = np.concatenate(parts)
@@ -105,6 +167,9 @@ def main():
                 if w['s'] < c['cut'] < e:
                     e = c['cut'] - 0.001
             fit.append({'text': w['w'], 'start': round(shift(w['s']), 3), 'end': round(shift(e), 3), 'line': k})
+        if k == X_AFTER:
+            x0 = LEAD + xc['cut'] + sum(c['pause'] for c in cuts if c['cut'] < xc['cut']) + X_PRE
+            fit += [{**w, 'start': round(x0 + w['start'], 3), 'end': round(x0 + w['end'], 3)} for w in fitx]
     # checks: no word straddles a cut (alignment), each cut lies inside a measured silence, words in order
     def lvl(c, w=0.04):
         seg = x[max(0, int((c - w) * SR)):int((c + w) * SR)]
@@ -115,9 +180,10 @@ def main():
     order = all(fit[j]['start'] <= fit[j + 1]['start'] + 1e-6 for j in range(len(fit) - 1))
     dur = len(y) / SR
     json.dump(fit, open(os.path.join(D, 'e2al017.fit.words.json'), 'w'))
-    rep = {'take_s': round(len(x) / SR, 3), 'voice_s': round(dur, 3), 'lead': LEAD, 'tail': TAIL, 'cuts': cuts,
+    rep = {'v3_insert': repx, 'take_s': round(len(x) / SR, 3), 'voice_s': round(dur, 3), 'lead': LEAD, 'tail': TAIL, 'cuts': cuts,
            'skipped_boundaries': skipped, 'cuts_not_silent(>-50dB)': bad, 'words_in_order': order,
-           'lines': [{'k': k, 'start': fit[sum(len(s) for s in L[:k])]['start'], 'end': fit[sum(len(s) for s in L[:k + 1]) - 1]['end']} for k in range(len(L))]}
+           'lines': [{'k': k, 'start': min(w['start'] for w in fit if w['line'] == k), 'end': max(w['end'] for w in fit if w['line'] == k)}
+                     for k in sorted({w['line'] for w in fit})]}
     json.dump(rep, open(os.path.join(D, 'voice-fit.json'), 'w'), indent=1)
     print(f"voice {dur:.2f} s, {len(cuts)} pauses, skipped {skipped}, loud cuts {bad}, order {order}")
 

@@ -174,6 +174,27 @@
    "end": 4.079
   }
  },
+ "e2al17-exch": {
+  "title": "E2AL-017 option: wing-corner exchange with an indirect screen",
+  "duration": 6.267,
+  "marks": {
+   "start": 0.0,
+   "slide": 0.2,
+   "exscreen": 1.443,
+   "up": 0.0,
+   "cut": 1.255,
+   "corner": 3.415,
+   "drive": 0.915,
+   "pop": 3.55,
+   "wing": 5.169,
+   "p_kick": 2.716,
+   "p_kick_c": 3.547,
+   "shot": 3.997,
+   "shot_in": 5.067,
+   "end": 6.267,
+   "exscreen_hit": 3.103
+  }
+ },
  "e2al17-game": {
   "title": "E2AL-017 one possession: cut through, fill, reverse, drive, kick, extra pass",
   "duration": 12.979,

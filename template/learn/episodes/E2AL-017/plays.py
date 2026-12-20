@@ -24,6 +24,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', '..', 'lib'))
 from playkit import r3, RIM  # noqa: E402
 from spacing import SPlay, FIVE_OUT, man_spot, front, unit  # noqa: E402
+from screenkit import OSPlay  # noqa: E402
+from helpkit import smooth_tracks  # noqa: E402
+from playkit import ball_rules  # noqa: E402
 
 ALL = {}
 ROLES = {'O1': 'Point guard', 'O2': 'Right wing', 'O3': 'Left wing', 'O4': 'Right corner', 'O5': 'Left corner'}
@@ -271,6 +274,85 @@ def drive_play(pid, title, variant):
         end = p.m['O1'].t + 1.6
     return reg(p, **({'end': end} if end else {}))
 
+# =================================================================================================== EXCHANGE (ch 7 option, V3)
+EX_S = (5.3, 3.85)        # where the corner sets the indirect screen (stationary, facing up the floor at X2)
+
+
+def exchange(pid, title):
+    """V3 (owner 20 Dec 2026): an OPTION for the ball-side wing on dribble penetration. Instead of the simple slide, the
+    wing (O2) and the corner (O4) exchange with an indirect screen:
+      O2 starts to slide down; O4 comes up and sets a legal (stationary) screen on X2, who trails O2 on the high/inside
+      side; O2 runs off the outside shoulder of the screen to the corner; O4 opens (pops) to the wing after the screen.
+      Final spots: O2 right corner, O4 right wing (corner and wing both filled, five-out kept).
+    O1 drives the right gap as the exchange finishes; X5 (low man) helps at the rim, X2 is still behind the screen, so
+    the kick-out to the corner is caught with separation (catch and shoot). X4 stays with the screener as he opens.
+    Defenders are physical bodies (screenkit.route): they go AROUND the screener and their own man, never through."""
+    al = {'name': 'five-out', 'ball': 'O1', 'off': dict(FIVE_OUT['off'])}
+    roles = dict(ROLES, O2='Ball-side wing (cutter)', O4='Ball-side corner (screener)', O3='Weak-side wing', O5='Weak-side corner')
+    p = OSPlay(pid, title, al, roles=roles)
+    o = al['off']
+    d = {f'X{i}': man_spot(o[f'O{i}'], o['O1'], on_ball=(i == 1)) for i in range(1, 6)}
+    for c in ('O4', 'O5'):
+        d['X' + c[1]] = man_spot(o[c], o['O1'], sag=CORNER_SAG)
+    d['X1'] = (-0.3, 8.1)
+    p.start(o, d, ball='O1')
+    p.secure_catch = 0.3
+    p.shot_ready = True
+    # 1. the wing starts to slide down (same first steps as the simple slide), plants above the screen
+    t_dn = 0.2
+    p.lmove('O2', t_dn, [(5.75, 5.75)], 'jog', tag='starts to slide down')
+    p.mark('slide', t_dn)
+    # 2. the corner comes up and sets the indirect screen on X2 (legal: stationary from t_set to t_off)
+    t_off = 3.5
+    ts = p.set_screen('O4', EX_S, 0.0, 'X2', t_off, kind='exchange', cutter='O2', face='X2', run='run', label='exscreen')
+    p.mark('up', 0.0)
+    # 3. the wing uses the screen: past the OUTSIDE shoulder (>= 0.95 m from the screener), down to the corner
+    t_cut = r3(max(p.m['O2'].t + 0.05, ts - 0.3))
+    p.mark('cut', t_cut)
+    arr = p.cut('O2', t_cut, [(6.45, 4.6), (6.55, 3.45), (6.75, 2.2), (6.75, 1.35)], 'cut', name='exchange cut', tag='off the screen to the corner')
+    p.mark('corner', arr)
+    # X2 trails on the high / inside hip: the screen stops him for a step (slowed, goes around it, never through it)
+    p.route('X2', 0.0, arr + 0.1, [(0.0, ('man', 'O2', 'straight', 0.2)), (t_cut + 0.05, ('hip', 'O2', 0.2, 0.55))],
+            avoid=['O4', 'O2', 'X4'], slow=[('O4', 1.4, 1.2, ts, t_off)], name='trails, caught on the screen', k=48.0, amax=9.0, vmax=6.2,
+            brake='O2', stop_at=1.4)
+    # 4. the drive (right gap) starts while the cutter is still coming off the screen
+    t_go = r3(max(0.6, arr - 2.5))
+    p.dribble_to(t_go)
+    end = p.drive('O1', t_go, [(0.7, 8.1), (1.4, 5.9), (1.0, 4.15)], t_go + 1.6, 'run')
+    p.mark('drive', t_go)
+    # X4 goes up with the screener, on his rim side (close to the screen), then stunts at the driver
+    p.route('X4', 0.0, t_go + 1.0, [(0.0, ('man', 'O4', 'sag', 0.25)), (ts - 0.3, ('pt', (4.45, 3.3)))], avoid=['O4', 'O2', 'X2'],
+            name='with the screener (rim side)')
+    # 5. after the screen the screener opens to the wing
+    t_pop = r3(t_off + 0.05)
+    pop = p.lmove('O4', t_pop, [(5.25, 5.4), (4.95, 6.75)], 'jog', tag='opens to the wing')
+    p.mark('pop', t_pop)
+    p.mark('wing', pop)
+    p.lmove('X1', t_go + 0.14, [(0.0, 7.55), (0.55, 6.2), (0.35, 5.0)], 'run', tag='beaten, chases')
+    p.lmove('O3', t_go + 0.45, [(-2.15, 8.75)], 'jog', tag='to the top behind the drive (safety)')
+    p.lmove('X3', t_go + 0.6, [(-1.55, 7.0)], 'shuffle', tag='sinks')
+    p.lmove('O5', t_go + 0.4, [(-6.85, 1.1)], 'adjust', tag='stays deep')
+    p.lmove('X5', t_go + 0.7, [(-2.4, 2.55)], 'adjust', tag='low man at the rim')
+    # 6. kick-out to the corner: X2 is still recovering from the screen -> separation, catch and shoot
+    c = p.pass_('O1', 'O2', r3(end + 0.05), style='chest', mark='p_kick')
+    p.route('X4', t_go + 1.0, c + 1.6, [(t_go + 1.0, ('pt', (2.6, 4.3))), (end - 0.1, ('man', 'O4', 'straight', 0.25))], avoid=['O4', 'X2', 'O2', 'O1', 'X1'],
+            name='stunts at the drive, back to the screener')
+    p.route('X2', arr + 0.1, c + 1.4, [(arr + 0.1, ('toward', 'O2', 1.5))], avoid=['O2', 'O4'], name='late closeout', vmax=4.4,
+            brake='O2', stop_at=1.95)
+    p.lmove('O1', r3(c + 0.1), [(0.4, 4.2), (-2.6, 4.6)], 'run', tag='clears the lane after the kick')
+    p.shot('O2', r3(c + 0.45), three=True)
+    p.claim(type='open', player='O2', at='p_kick_c', min=2.3, says='exchange: the screen leaves the cutter separation at the catch')
+    p.claim(type='open', player='O2', at='shot', min=1.8, says='exchange: the closeout is late, catch and shoot')
+    # defenders who play around the screen: smooth the route tracks (no acceleration spike where the body slides around
+    # the screener), attackers untouched; then the usual ball rules (same as learn/episodes/E2AL-022 reg)
+    p.finish()
+    d = p.to_dict()
+    smooth_tracks(d, win=0.16, keep=['O1', 'O2', 'O3', 'O4', 'O5'])
+    ball_rules(d, p.secure_catch)
+    json.dump(d, open(os.path.join(HERE, '..', '..', '..', 'tactical', 'plays', p.pid + '.json'), 'w'), indent=1)
+    ALL[p.pid] = {'title': p.title, 'duration': p.END, 'marks': p.marks}
+    return p
+
 
 # =================================================================================================== GAME (ch 10, intro)
 def game(pid, title):
@@ -307,6 +389,7 @@ def build():
     fill_play('e2al17-m-occupied', 'E2AL-017 mistake: cutting into an occupied space', occupied=True)
     backdoor('e2al17-m-early', 'E2AL-017 mistake: backdoor cut too early', 'early')
     backdoor('e2al17-m-ignore', 'E2AL-017 mistake: ignoring the denial', 'ignore')
+    exchange('e2al17-exch', 'E2AL-017 option: wing-corner exchange with an indirect screen')
     game('e2al17-game', 'E2AL-017 one possession: cut through, fill, reverse, drive, kick, extra pass')
     json.dump(ALL, open(os.path.join(HERE, 'plays-index.json'), 'w'), indent=1)
     return ALL

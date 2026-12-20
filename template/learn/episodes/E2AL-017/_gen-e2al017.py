@@ -77,7 +77,7 @@ def passes(k, t_lo=0, t_hi=99, fr=None, to=None, color=WHITE):
 # ---------------------------------------------------------------------------------------------------------- the edit
 def build(words, voice, music=None):
     lines = json.load(open(os.path.join(D, 'script.json')))['lines']
-    L = [[w for w in words if w['line'] == k] for k in range(len(lines))]
+    L = {k: [w for w in words if w['line'] == k] for k in sorted({w['line'] for w in words})}   # V3: lines 100-106 = the insert
     S = lambda k: L[k][0]['start']
     Ee = lambda k: L[k][-1]['end']
 
@@ -422,8 +422,9 @@ def build(words, voice, music=None):
     item('caption', S(29), W(29, 'Their') - 0.1, text='CORNERS: WIDE AND DEEP')
     item('caption', W(29, 'Their'), t1, text='THEIR DEFENDERS MUST CHOOSE: HELP OR STAY HOME')
     t0 = B(30)
-    cut['ch8'] = CH(31)
-    t1 = cut['ch8']
+    cut['x7'] = B(100)                 # V3: the exchange option follows the original chapter 7, unchanged up to here
+    cut['ch8'] = r3(Ee(106) + 0.3)
+    t1 = cut['x7']
     clip('07-finish', t0, t1, 'drv-none', [(t0, mn['gather'] - 0.3), (W(30, 'Nothing') - 0.2, mn['layup_in'] + 0.2), (t1, mn['end'])], [key(t0, CAM_MAIN), key(t1, CAM_PANEL)],
          markers(t0, t1) + [glow(0.6, 2.4, S(30), W(30, 'Nothing'), 1.4)])
     item('caption', S(30), W(30, 'Nothing') - 0.1, text='NOBODY HELPS → THE DRIVER FINISHES')
@@ -432,6 +433,58 @@ def build(words, voice, music=None):
         {'text': 'The wing helps → kick-out', 'at': r3(W(30, 'every') - 0.05)},
         {'text': 'A rotation → extra pass', 'at': r3(W(30, 'depends') - 0.05)},
         {'text': 'The defense decides', 'at': r3(W(30, 'the', 1) - 0.05), 'tone': 'white'}])
+
+    # =========================================================================================== CH7 OPTION (V3): WING-CORNER EXCHANGE
+    # owner 20 Dec 2026: keep the slide, ADD an option: the ball-side wing and the corner exchange with an indirect screen
+    mx = M['exch']
+    t0, t1 = B(100), B(101)
+    clip('07x-option', t0, t1, 'exch', [(t0, 0.0), (t1, 0.0001)], [key(t0, CAM_MAIN), key(t1, CAM_R)],
+         markers(t0, t1) + [ring('O2', W(100, 'wing'), t1, GOLD, 1.0, True), ring('O4', W(100, 'exchange'), t1, GOLD, 1.0, True)])
+    item('badge', S(100) - 0.1, t1, text='OPTION · NOT A RULE', tone='white')
+    item('caption', S(100), t1, text='ANOTHER OPTION: THE WING–CORNER EXCHANGE')
+    t0, t1 = B(101), B(102)
+    clip('07x-screen', t0, t1, 'exch', [(t0, 0.0), (W(101, 'The', 1) - 0.1, 0.9), (t1, mx['exscreen_hit'] - 0.75)], [key(t0, CAM_R), key(t1, CAM_R)],
+         markers(t0, t1) + [proute('O2', mx['slide'], mx['cut'], 0.0, mx['exscreen_hit']), proute('O4', mx['up'], mx['exscreen'], 0.0, mx['exscreen_hit']),
+                            {**scr_ind(None, None, 'O4'), 'pfrom': mx['exscreen'] - 0.1, 'pto': mx['exscreen_hit'] + 1.0},
+                            {**ring('X2', None, t1, RED, 1.0, True), 'from': W(101, 'screen')}])
+    item('caption', S(101), W(101, 'The', 1) - 0.1, text='THE WING SLIDES DOWN')
+    item('caption', W(101, 'The', 1), t1, text="THE CORNER COMES UP: INDIRECT SCREEN ON THE WING'S DEFENDER")
+    t0, t1 = B(102), B(103)
+    clip('07x-swap', t0, t1, 'exch', [(t0, mx['exscreen_hit'] - 0.75), (W(102, 'screener') - 0.1, mx['p_kick_c'] + 0.1), (t1, mx['wing'] + 0.05)],
+         [key(t0, CAM_R), key(t1, CAM_R)],
+         markers(t0, t1) + [proute('O2', mx['cut'], mx['corner'], mx['exscreen_hit'] - 0.75, mx['corner'] + 0.3),
+                            proute('O4', mx['pop'], mx['wing'], mx['pop'] - 0.1, mx['wing'] + 0.05), ring('X2', S(102), W(102, 'screener'), RED, 1.0)]
+         + passes('exch', 0, 99, t0, t1))
+    item('caption', S(102), W(102, 'The', 2) - 0.1, text='WING: DOWN TO THE CORNER')
+    item('caption', W(102, 'The', 2), t1, text='THE SCREENER OPENS TO THE WING')
+    t0, t1 = B(103), B(104)
+    mv('exch', mx['wing'] + 0.05, mx['wing'] + 0.06, t0, t1, [key(t0, CAM_R), key(t1, push(CAM_R, 0.96), 'linear')],
+       markers(t0, t1) + [{**lane([(4.95, 6.9), (6.35, 5.0), (6.95, 3.0), (6.9, 1.75)], S(103), t1), 'width': 0.22},
+                          {**lane([(6.45, 1.45), (5.0, 3.4), (4.55, 5.2), (4.7, 6.3)], S(103) + 0.25, t1, WHITE), 'width': 0.22},
+                          ring('O2', W(103, 'corner'), t1, GOLD, 1.0), ring('O4', W(103, 'wing'), t1, GOLD, 1.0)], sid='07x-spots')
+    item('caption', S(103), W(103, 'The', 1) - 0.1, text='THEY EXCHANGE SPOTS')
+    item('caption', W(103, 'The', 1), t1, text='CORNER AND WING: STILL FILLED')
+    t0, t1 = B(104), B(105)
+    clip('07x-replay', t0, t1, 'exch', [(t0, mx['cut'] + 0.55), (t1 - 0.3, mx['p_kick_c'] + 0.05)], [key(t0, push(CAM_R, 0.94)), key(t1, push(CAM_R, 0.94))],
+         markers(t0, t1) + [ring('X2', S(104), t1, RED, 1.0, True), {**sep('X2', 'O2', None, None), 'pfrom': mx['exscreen_hit'] - 0.5, 'pto': mx['p_kick_c'] + 0.05}],
+         [pin('X2', 'CAUGHT ON THE SCREEN', W(104, 'fight') - 0.1, W(104, 'That') - 0.1, 'red')])
+    item('badge', S(104) - 0.1, t1, text='REPLAY · SLOW MOTION', tone='white')
+    item('caption', S(104), W(104, 'That') - 0.1, text='HIS DEFENDER MUST FIGHT THROUGH THE SCREEN')
+    item('caption', W(104, 'That'), t1, text='THAT CREATES SEPARATION')
+    t0, t1 = B(105), B(106)
+    tk = mx['p_kick'] - 0.03
+    mv('exch', tk, tk + 0.0001, t0, t1, [key(t0, CAM_MAIN), key(t1, push(CAM_MAIN, 0.97), 'linear')],
+       markers(t0, t1) + [sep('O2', 'O4', S(105), W(105, 'and')), sep('O1', 'O3', S(105) + 0.15, W(105, 'and')),
+                          plane('O1', 'O2', W(105, 'cutter') - 0.1, t1), lane([(1.0, 4.15), (4.75, 6.6)], W(105, 'screener') - 0.1, t1),
+                          ring('O2', W(105, 'cutter') - 0.1, t1, GOLD, 1.0, True), ring('O4', W(105, 'screener') - 0.1, t1, GOLD, 1.0, True)], sid='07x-targets')
+    item('caption', S(105), W(105, 'and') - 0.1, text='THE SAME SPACING')
+    item('caption', W(105, 'and'), t1, text='NEW TARGETS: THE CUTTER IN THE CORNER · THE SCREENER ON THE WING')
+    t0, t1 = B(106), cut['ch8']
+    mv('exch', mx['end'] - 0.01, mx['end'], t0, t1, [key(t0, CAM_PANEL), key(t1, push(CAM_PANEL, 0.97), 'linear')], markers(t0, t1), sid='07x-sum')
+    item('point', t0 + 0.1, t1 + 0.2, heading='Ball-side wing: two options', items=[
+        {'text': 'Slide down → the blind spot', 'at': r3(W(106, 'simple') - 0.05)},
+        {'text': 'Exchange → screen, separation', 'at': r3(W(106, 'works') - 0.05)},
+        {'text': 'Read the defense, and choose', 'at': r3(W(106, 'Read') - 0.05), 'tone': 'white'}])
 
     # =========================================================================================== CH8 DRIVE AND KICK
     t0 = cut['ch8']
