@@ -1,0 +1,674 @@
+[
+ {
+  "metric": "passing_lanes",
+  "episode": "020",
+  "play": "ex4",
+  "args": {
+   "t": 5.6,
+   "passer": "O3"
+  },
+  "result": {
+   "t": 5.6,
+   "passer": "O3",
+   "lanes": [
+    {
+     "dst": "O1",
+     "length": 4.37,
+     "clearance": 2.97,
+     "by": "X2",
+     "open": true
+    },
+    {
+     "dst": "O5",
+     "length": 9.94,
+     "clearance": 1.22,
+     "by": "X5",
+     "open": true
+    },
+    {
+     "dst": "O2",
+     "length": 7.75,
+     "clearance": 0.51,
+     "by": "X2",
+     "open": false
+    },
+    {
+     "dst": "O4",
+     "length": 5.86,
+     "clearance": 0.4,
+     "by": "X4",
+     "open": false
+    }
+   ]
+  }
+ },
+ {
+  "metric": "spacing_heatmap",
+  "episode": "020",
+  "play": "base",
+  "args": {
+   "t": 2.3
+  },
+  "result": {
+   "t": 2.3,
+   "cell": 0.75,
+   "area": [
+    -7.5,
+    0.0,
+    7.5,
+    10.5
+   ],
+   "cap": 4.0,
+   "mean_pair": 8.86,
+   "min_pair": 3.79,
+   "hull_area": 63.52
+  }
+ },
+ {
+  "metric": "defensive_gaps",
+  "episode": "004",
+  "play": "blitz-split",
+  "args": {
+   "t": 2.9
+  },
+  "result": {
+   "t": 2.9,
+   "gaps": [
+    {
+     "a": "X2",
+     "b": "X3",
+     "width": 9.89,
+     "mid": [
+      -0.2,
+      2.4
+     ],
+     "drivable": true
+    },
+    {
+     "a": "X2",
+     "b": "X5",
+     "width": 7.75,
+     "mid": [
+      -3.69,
+      5.94
+     ],
+     "drivable": true
+    },
+    {
+     "a": "X3",
+     "b": "X4",
+     "width": 4.22,
+     "mid": [
+      4.25,
+      4.5
+     ],
+     "drivable": true
+    },
+    {
+     "a": "X1",
+     "b": "X4",
+     "width": 4.08,
+     "mid": [
+      2.03,
+      7.65
+     ],
+     "drivable": true
+    },
+    {
+     "a": "X1",
+     "b": "X5",
+     "width": 2.66,
+     "mid": [
+      -0.96,
+      9.14
+     ],
+     "drivable": false
+    }
+   ]
+  }
+ },
+ {
+  "metric": "screen_angle",
+  "episode": "004",
+  "play": "drop-good",
+  "args": {
+   "screener": "O5",
+   "user": "O1",
+   "t0": 1.4,
+   "t1": 3.2
+  },
+  "result": {
+   "screener": "O5",
+   "user": "O1",
+   "t_hit": 2.833,
+   "at": [
+    -0.45,
+    8.76
+   ],
+   "shave": 0.95,
+   "tight": true,
+   "turn_deg": 44.4,
+   "approach": [
+    -1.04,
+    0.11
+   ],
+   "exit": [
+    -1.31,
+    -1.04
+   ],
+   "exit_vs_rim_deg": 55.8,
+   "exit_kind": "curl/rim"
+  }
+ },
+ {
+  "metric": "player_separation",
+  "episode": "004",
+  "play": "drop-pullup",
+  "args": {
+   "a": "O1",
+   "b": "X5",
+   "t0": 1.5,
+   "t1": 3.86
+  },
+  "result": {
+   "a": "O1",
+   "b": "X5",
+   "max": {
+    "t": 1.5,
+    "d": 4.59
+   },
+   "min": {
+    "t": 3.7,
+    "d": 2.82
+   }
+  }
+ },
+ {
+  "metric": "driving_lanes",
+  "episode": "020",
+  "play": "ex2",
+  "args": {
+   "t": 3.3,
+   "driver": "O3"
+  },
+  "result": {
+   "t": 3.3,
+   "driver": "O3",
+   "from": [
+    5.25,
+    6.55
+   ],
+   "lanes": [
+    {
+     "name": "left",
+     "end": [
+      2.74,
+      0.3
+     ],
+     "clearance": 0.06,
+     "by": "X4",
+     "open": false
+    },
+    {
+     "name": "rim",
+     "end": [
+      0.29,
+      1.85
+     ],
+     "clearance": 1.01,
+     "by": "X3",
+     "open": true
+    },
+    {
+     "name": "right",
+     "end": [
+      -1.23,
+      4.39
+     ],
+     "clearance": 0.41,
+     "by": "X3",
+     "open": false
+    }
+   ],
+   "best": "rim"
+  }
+ },
+ {
+  "metric": "help_defense",
+  "episode": "020",
+  "play": "ex4",
+  "args": {
+   "t": 4.6,
+   "driver": "O3"
+  },
+  "result": {
+   "t": 4.6,
+   "driver": "O3",
+   "own": "X3",
+   "helpers": [
+    {
+     "id": "X5",
+     "to_line": 1.43,
+     "on_line": true,
+     "left": "O5",
+     "left_gap": 5.99
+    },
+    {
+     "id": "X1",
+     "to_line": 2.55,
+     "on_line": false,
+     "left": "O1",
+     "left_gap": 1.04
+    },
+    {
+     "id": "X4",
+     "to_line": 3.08,
+     "on_line": false,
+     "left": "O4",
+     "left_gap": 2.24
+    },
+    {
+     "id": "X2",
+     "to_line": 3.65,
+     "on_line": false,
+     "left": "O2",
+     "left_gap": 3.91
+    }
+   ],
+   "first_helper": "X5"
+  }
+ },
+ {
+  "metric": "closeout_distance",
+  "episode": "020",
+  "play": "ex1",
+  "args": {
+   "defender": "X3",
+   "shooter": "O3"
+  },
+  "result": {
+   "defender": "X3",
+   "shooter": "O3",
+   "t0": 2.328,
+   "t_catch": 2.922,
+   "t_arrive": 3.342,
+   "arrived": false,
+   "route_m": 1.53,
+   "start_gap": 4.35,
+   "next_action": 3.342,
+   "late": true
+  }
+ },
+ {
+  "metric": "weak_side_rotation",
+  "episode": "004",
+  "play": "drop-good",
+  "args": {
+   "t0": 2.2,
+   "t1": 3.6
+  },
+  "result": {
+   "t0": 2.2,
+   "t1": 3.6,
+   "ball_side": -1,
+   "weak": [
+    {
+     "id": "X3",
+     "from": [
+      4.75,
+      2.45
+     ],
+     "to": [
+      1.99,
+      2.73
+     ],
+     "moved": 2.78,
+     "toward_ball": 1.66,
+     "rotated": true
+    },
+    {
+     "id": "X4",
+     "from": [
+      3.75,
+      6.55
+     ],
+     "to": [
+      2.75,
+      6.0
+     ],
+     "moved": 1.14,
+     "toward_ball": 0.36,
+     "rotated": false
+    }
+   ],
+   "rotated": [
+    "X3"
+   ]
+  }
+ },
+ {
+  "metric": "defensive_recovery",
+  "episode": "004",
+  "play": "hedge-good",
+  "args": {
+   "defender": "X5",
+   "attacker": "O5",
+   "t0": 2.05,
+   "t1": 5.0
+  },
+  "result": {
+   "defender": "X5",
+   "attacker": "O5",
+   "worst": {
+    "t": 3.883,
+    "d": 4.07
+   },
+   "recovered_at": 4.75,
+   "recovery_s": 0.87,
+   "recovered": true
+  }
+ },
+ {
+  "metric": "transition_advantage",
+  "episode": "038",
+  "play": "p2",
+  "args": {
+   "t": 1.2
+  },
+  "result": {
+   "t": 1.2,
+   "ball": [
+    -0.35,
+    15.08
+   ],
+   "attackers": [
+    "O1",
+    "O2",
+    "O3"
+   ],
+   "defenders": [
+    "X1",
+    "X2"
+   ],
+   "advantage": 1,
+   "label": "3v2"
+  }
+ },
+ {
+  "metric": "numerical_advantage",
+  "episode": "004",
+  "play": "blitz-short",
+  "args": {
+   "t": 3.1,
+   "r": null,
+   "exclude": [
+    "O1",
+    "X1",
+    "X5"
+   ]
+  },
+  "result": {
+   "t": 3.1,
+   "center": [
+    -1.05,
+    10.1
+   ],
+   "r": null,
+   "attackers": [
+    "O2",
+    "O3",
+    "O4",
+    "O5"
+   ],
+   "defenders": [
+    "X2",
+    "X3",
+    "X4"
+   ],
+   "advantage": 1,
+   "label": "4v3"
+  }
+ },
+ {
+  "metric": "pnr_coverage",
+  "episode": "004",
+  "play": "ice-good",
+  "args": {
+   "handler": "O1",
+   "screener": "O5",
+   "t_screen": 2.05
+  },
+  "result": {
+   "t_screen": 2.05,
+   "handler": "O1",
+   "screener": "O5",
+   "coverage": "ice",
+   "family": "contain",
+   "confidence": "medium",
+   "why": "handler pushed away from the screen (-0.4 m toward it), X5 -2.0 m vs screen depth",
+   "features": {
+    "handler_def": "X1",
+    "screener_def": "X5",
+    "depth": -2.04,
+    "max_out": -2.04,
+    "double_s": 0.6,
+    "big_min": 1.5,
+    "swap_s": 0.0,
+    "use_screen": -0.44,
+    "release_after_s": 1.85,
+    "big_on_ball_at_end": true,
+    "retreat_before_release": false
+   }
+  }
+ },
+ {
+  "metric": "open_shot_window",
+  "episode": "020",
+  "play": "ex1",
+  "args": {
+   "shooter": "O3"
+  },
+  "result": {
+   "shooter": "O3",
+   "t_catch": 2.922,
+   "t_release": 3.342,
+   "window_s": 0.42,
+   "closest_at_catch": {
+    "id": "X3",
+    "d": 4.13
+   },
+   "closest_at_release": {
+    "id": "X3",
+    "d": 2.78
+   },
+   "contested": false
+  }
+ },
+ {
+  "metric": "defensive_attention",
+  "episode": "020",
+  "play": "base",
+  "args": {
+   "t": 2.0
+  },
+  "result": {
+   "t": 2.0,
+   "ball": [
+    1.54,
+    5.83
+   ],
+   "defenders": [
+    {
+     "id": "X1",
+     "man": "O1",
+     "angle": 0.0,
+     "sees_both": true,
+     "d_ball": 1.44,
+     "d_man": 1.44
+    },
+    {
+     "id": "X2",
+     "man": "O2",
+     "angle": 156.7,
+     "sees_both": false,
+     "d_ball": 3.77,
+     "d_man": 3.2
+    },
+    {
+     "id": "X3",
+     "man": "O3",
+     "angle": 92.6,
+     "sees_both": true,
+     "d_ball": 0.93,
+     "d_man": 3.62
+    },
+    {
+     "id": "X4",
+     "man": "O4",
+     "angle": 117.3,
+     "sees_both": true,
+     "d_ball": 3.13,
+     "d_man": 4.97
+    },
+    {
+     "id": "X5",
+     "man": "O5",
+     "angle": 144.4,
+     "sees_both": true,
+     "d_ball": 4.26,
+     "d_man": 5.75
+    }
+   ],
+   "lost": [
+    "X2"
+   ]
+  }
+ },
+ {
+  "metric": "off_ball_trails",
+  "episode": "044",
+  "play": "problem",
+  "args": {
+   "t0": 0.0,
+   "t1": 3.3
+  },
+  "result": {
+   "t0": 0.0,
+   "t1": 3.3,
+   "trails": [
+    {
+     "id": "O2",
+     "length": 7.55,
+     "speed": 2.29
+    }
+   ]
+  }
+ },
+ {
+  "metric": "potential_passing_options",
+  "episode": "004",
+  "play": "blitz-good",
+  "args": {
+   "t": 3.9
+  },
+  "result": {
+   "t": 3.9,
+   "passer": "O1",
+   "options": [
+    {
+     "dst": "O4",
+     "length": 5.22,
+     "clearance": 5.67,
+     "by": "X3",
+     "open": true,
+     "space": 4.46,
+     "score": 5.91
+    },
+    {
+     "dst": "O5",
+     "length": 4.86,
+     "clearance": 0.13,
+     "by": "X1",
+     "open": false,
+     "space": 2.61,
+     "score": 0.23
+    },
+    {
+     "dst": "O3",
+     "length": 12.14,
+     "clearance": 0.14,
+     "by": "X4",
+     "open": false,
+     "space": 4.1,
+     "score": 0.19
+    }
+   ],
+   "all": [
+    {
+     "dst": "O4",
+     "length": 5.22,
+     "clearance": 5.67,
+     "by": "X3",
+     "open": true,
+     "space": 4.46,
+     "score": 5.91
+    },
+    {
+     "dst": "O5",
+     "length": 4.86,
+     "clearance": 0.13,
+     "by": "X1",
+     "open": false,
+     "space": 2.61,
+     "score": 0.23
+    },
+    {
+     "dst": "O3",
+     "length": 12.14,
+     "clearance": 0.14,
+     "by": "X4",
+     "open": false,
+     "space": 4.1,
+     "score": 0.19
+    },
+    {
+     "dst": "O2",
+     "length": 11.55,
+     "clearance": 0.1,
+     "by": "X5",
+     "open": false,
+     "space": 2.98,
+     "score": 0.14
+    }
+   ]
+  }
+ },
+ {
+  "metric": "court_occupancy",
+  "episode": "020",
+  "play": "ex5",
+  "args": {
+   "t0": 0.0,
+   "t1": 10.8
+  },
+  "result": {
+   "t0": 0.0,
+   "t1": 10.8,
+   "team": "O",
+   "cell": 1.0,
+   "area": [
+    -7.5,
+    0.0,
+    7.5,
+    11.0
+   ],
+   "zones": {
+    "paint": 0.022,
+    "corner": 0.4,
+    "wing": 0.29,
+    "top": 0.169,
+    "mid": 0.119
+   }
+  }
+ }
+]
