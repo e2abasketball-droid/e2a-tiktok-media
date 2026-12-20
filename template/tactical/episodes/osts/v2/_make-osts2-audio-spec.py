@@ -10,9 +10,9 @@ import json, os, sys
 H = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, H)
 import osts2_edit as ED  # noqa: E402
-TRIAL = False
-COLD = 1.2 if TRIAL else 0.0
-MUSIC_OFF = 0.3
+TRIAL = ED.TRIAL
+COLD = 0.0
+MUSIC_OFF = 2.98 if TRIAL else 0.3
 VOICE, LIFT, RAMP = -12.5, -11.0, 0.25
 
 
@@ -35,7 +35,7 @@ def spec():
     VOICE - 2 dB under the three intriguing lines ("But the key...", "Now watch four", "But what if...")"""
     ph = phrases()
     lifts = [(a1 + 0.06, b0 - 0.08) for (a0, a1), (b0, b1) in zip(ph, ph[1:]) if b0 - a1 >= 0.6] + [(ph[-1][1] + 0.06, ED.DUR + 1)]
-    dips = [(ED.wt('But') - 0.15, ED.wt('ball', end=True) + 0.05), (ED.wt('Now') - 0.15, ED.wt('four', end=True) + 0.05),
+    dips = [] if TRIAL else [(ED.wt('But') - 0.15, ED.wt('ball', end=True) + 0.05), (ED.wt('Now') - 0.15, ED.wt('four', end=True) + 0.05),
             (ED.wt('But', 2) - 0.15, ED.wt('three', 3, end=True) + 0.05)]
 
     def g(t):
@@ -102,13 +102,18 @@ EV = [(0.20, 'HOOK_IMPACT', -16, 'ONE SCREEN. hook text'),
       (at('rb2', M['B']['layup_in']), 'FINAL_REVEAL', -18, 'read 02: the layup drops')]
 
 
+EVT = [(0.05, 'HOOK_IMPACT', -16, 'trial hook: read 02 opens cold (hard cut, no title card)'),
+       (MP['rb']['remap'][2][0], 'DECISION_FREEZE', -19, 'read 02 suspension: both on 3, 4 free (gold lane)'),
+       (at('rb2', M['B']['layup_in']) - MP['rb']['edit'][0], 'FINAL_REVEAL', -18, 'read 02: the layup drops'),
+       (at('s1', M['A']['offscreen_hit']) + 7.35, 'SCREEN_IMPACT', -18, 'X3 runs into the off-ball screen of 4 (contact)')]
+
+
 def events(voice):
-    ev = [e for e in EV if not (TRIAL and e[1] in ('TACTICAL_TRANSITION', 'SECOND_READ'))]
-    ev = [(0.05, 'HOOK_IMPACT', -16, 'cold open hit')] + [(t + COLD, *r) for t, *r in ev if t > 1.0] if TRIAL else ev
+    ev = sorted(EVT) if TRIAL else EV
     return {'version': 'trial' if TRIAL else 'master', 'fps': 30, 'voice': voice, 'duration': round(ED.DUR + COLD, 3),
             'note': '6 low-key events from the E2A Sound Design Library. Never a ball-bounce sound.',
             'events': [{'t': round(t, 3), 'type': ty, 'rel_db': db, 'visual': v, 'voice_mode': 'under'} for t, ty, db, v in ev],
-            'words': '/tmp/os2/edit-words.json'}
+            'words': '/tmp/os2/edit-words%s.json' % ('-trial' if TRIAL else '')}
 
 
 out, evout = [a for a in sys.argv[1:] if not a.startswith('--')][:2]

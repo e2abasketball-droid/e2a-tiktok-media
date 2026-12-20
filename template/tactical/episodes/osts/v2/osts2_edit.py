@@ -36,6 +36,13 @@ CH = [
     (S['read'], 26.24, 33.05, 'how'),         # How would you guard it?
 ]
 DUR = 37.0
+TRIAL = os.environ.get('OSTS2_TRIAL') == '1'
+if TRIAL:   # TRIAL REEL (owner rule 20 Dec "mucho mas distintos"): same take A, different ORDER - read 02 question as the hook,
+    # its payoff, then "One screen. Two ways to score.", setup, read 01, recap on other shots (_gen-osts2-trial.py)
+    AT = {'whatif': 0.15, 'free': 2.62, 'extra': 3.80, 'hook': 7.35, 'key': 10.60, 'setup': 13.45, 'lift': 16.66, 'watch': 18.45,
+          'screen': 20.35, 'finds': 23.05, 'late': 24.35, 'yshot': 26.00, 'same': 28.85, 'diff': 31.25, 'how': 33.05}
+    CH = [(a, b, AT[n], n) for a, b, _, n in CH]
+    DUR = 36.2
 GAPS = 'see check(): every gap between consecutive phrases (word end -> next word start) is printed with --gaps'
 
 
@@ -81,7 +88,7 @@ if __name__ == '__main__':
     import sys
     check()
     ew = edit_words()
-    json.dump({'words': ew}, open('/tmp/os2/edit-words.json', 'w'), indent=0)
+    json.dump({'words': ew}, open('/tmp/os2/edit-words%s.json' % ('-trial' if TRIAL else ''), 'w'), indent=0)
     for a, b, at, n in CH:
         print(f'{n:7s} raw {a:6.3f}-{b:6.3f} -> edit {at:6.2f}-{at + b - a:6.2f}')
     if '--gaps' in sys.argv:
