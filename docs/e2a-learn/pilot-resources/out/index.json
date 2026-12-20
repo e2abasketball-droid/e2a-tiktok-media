@@ -679,5 +679,123 @@
   ],
   "n_drills": 3,
   "n_quiz": 5
+ },
+ {
+  "id": "E2AL-041",
+  "title": "The Iverson Cut",
+  "version": "V2",
+  "level": "Intermediate",
+  "category": "Offensive Actions",
+  "paths": [
+   "wings",
+   "point guards",
+   "youth coaches"
+  ],
+  "batch": "batch 4 (V004)",
+  "age": "U14+",
+  "positions": [
+   "guards",
+   "wings",
+   "bigs"
+  ],
+  "concepts": [
+   "off-ball-screens-offense",
+   "iverson-cut"
+  ],
+  "prereq_ids": [
+   "E2AL-015"
+  ],
+  "n_drills": 3,
+  "n_quiz": 5
+ },
+ {
+  "id": "E2AL-044",
+  "title": "Defending the Spain Pick and Roll",
+  "version": "V2",
+  "level": "Advanced",
+  "category": "Pick and Roll",
+  "paths": [
+   "pick and roll",
+   "advanced coaches",
+   "man defense"
+  ],
+  "batch": "batch 4 (V004)",
+  "age": "U16+",
+  "positions": [
+   "bigs",
+   "guards",
+   "wings"
+  ],
+  "concepts": [
+   "spain-pnr",
+   "pnr-coverages",
+   "low-man"
+  ],
+  "prereq_ids": [
+   "E2AL-003",
+   "E2AL-004"
+  ],
+  "n_drills": 3,
+  "n_quiz": 5
+ },
+ {
+  "id": "E2AL-048",
+  "title": "Defensive Denial and Top Lock",
+  "version": "V2",
+  "level": "Intermediate",
+  "category": "Individual & Team Defense",
+  "paths": [
+   "man defense",
+   "wings",
+   "advanced coaches"
+  ],
+  "batch": "batch 4 (V004)",
+  "age": "U14+",
+  "positions": [
+   "guards",
+   "wings"
+  ],
+  "concepts": [
+   "denial-top-lock",
+   "off-ball-screen-defense",
+   "help-rotation"
+  ],
+  "prereq_ids": [
+   "E2AL-009",
+   "E2AL-022"
+  ],
+  "n_drills": 3,
+  "n_quiz": 5
+ },
+ {
+  "id": "E2AL-050",
+  "title": "The Horns Offense",
+  "version": "V2",
+  "level": "Intermediate",
+  "category": "Offensive Systems",
+  "paths": [
+   "pick and roll",
+   "point guards",
+   "bigs",
+   "youth coaches"
+  ],
+  "batch": "batch 4 (V004)",
+  "age": "U14+",
+  "positions": [
+   "guards",
+   "bigs",
+   "wings"
+  ],
+  "concepts": [
+   "horns",
+   "pnr-offense-reads",
+   "spain-pnr"
+  ],
+  "prereq_ids": [
+   "E2AL-007",
+   "E2AL-004"
+  ],
+  "n_drills": 3,
+  "n_quiz": 5
  }
 ]

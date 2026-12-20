@@ -1,0 +1,521 @@
+{
+ "id": "E2AL-044",
+ "title": "Defending the Spain Pick and Roll",
+ "version": "V2",
+ "level": "Advanced",
+ "age": "U16+",
+ "positions": [
+  "bigs",
+  "guards",
+  "wings"
+ ],
+ "concepts": [
+  "spain-pnr",
+  "pnr-coverages",
+  "low-man"
+ ],
+ "category": "Pick and Roll",
+ "paths": [
+  "pick and roll",
+  "advanced coaches",
+  "man defense"
+ ],
+ "prerequisites": [
+  "The Spain Pick and Roll (E2AL-003): the three threats",
+  "Pick and Roll Defensive Coverages (E2AL-004): drop, switch, hedge, blitz"
+ ],
+ "summary": {
+  "principles": [
+   "Recognize it early.",
+   "Talk: every screen called.",
+   "One coverage all five know.",
+   "Protect the rim.",
+   "Recover to shooters.",
+   "Defend it together: one defender cannot guard two actions."
+  ],
+  "objectives": [
+   "See the clues and call it before the back screen arrives.",
+   "Execute drop, back-screen switch, switch everything or hedge/blitz with clear rules.",
+   "Choose the coverage from the personnel."
+  ],
+  "player_reads": [
+   "A big walks up to screen and a player waits on the weak-side block; he lifts toward the lane = back screen coming.",
+   "Drop: the big's defender drops early, below the back screen, so it hits nothing; the price is the pull-up jumper.",
+   "Back-screen switch: the back screener's defender takes the roller (between roller and rim), the big steps out to the shooter.",
+   "Hedge/blitz: the back screen hits nobody; the back screener's defender sinks to the short roll.",
+   "Slip: the big's defender, already low, stays with him.",
+   "Late back screen: talk and step around it.",
+   "Short roll: meet him at the free-throw line before he turns.",
+   "Mismatch post-up: front it, help from the top."
+  ],
+  "responsibilities": {
+   "Ball defender": "Calls the screen; fights over the top and pressures from behind in drop.",
+   "Big's defender": "Calls the coverage; drops early below the back screen or steps out on a switch.",
+   "Back screener's defender": "Calls the back screen loud and early; stays attached (drop), takes the roller (switch) or sinks to the short roll (blitz).",
+   "Low man": "Leaves the corner as the roller turns, meets him outside the restricted area, recovers with a controlled closeout; X-out with the high helper."
+  },
+  "common_mistakes": [
+   "No communication: the back screen surprises the big.",
+   "Two defenders on the roller, the shooter alone.",
+   "After the hedge, nobody tags the roller.",
+   "The corner defender helps too far.",
+   "A wrong switch: both defenders jump to the shooter.",
+   "Late weak-side help.",
+   "An uncontrolled closeout."
+  ],
+  "defensive_responses": [
+   "Drop",
+   "Switch the back screen",
+   "Switch everything",
+   "Hedge or blitz"
+  ],
+  "coaching_points": [
+   "Choosing (master): drop with a rim protector vs a weak pull-up shooter; back-screen switch with similar sizes; switch everything with versatile defenders who talk; hedge/blitz a dangerous ball handler if rotations are sharp.",
+   "Weigh the shooters, the roller, the spacing and your communication. No coverage is always right.",
+   "A quick short-roll pass beats the blitz: the low man steps up and the corner opens."
+  ]
+ },
+ "review_notes_extra": [
+  "Coverage choice is a game-plan decision; the master gives criteria, not one answer.",
+  "Drill formats, times and scoring are coaching practice, not stated in the master."
+ ],
+ "coach_guide": {
+  "when": "Before an opponent that runs Spain pick and roll; with players who know the basic coverages (E2AL-004) and the Spain offense (E2AL-003).",
+  "simplify": "3v3 walk-through of one coverage (drop first) with mandatory calls, then live at half speed.",
+  "harder": "5v5 with the offense adding slips, late back screens and short rolls; the coach changes the coverage by possession."
+ },
+ "drills": [
+  {
+   "name": "Call It Early 3v3 (Drop)",
+   "stage": "Introductory",
+   "objective": "Recognise the clues, make three calls, drop below the back screen.",
+   "players": "Ball handler, screener, back screener vs three defenders",
+   "space": "Half court",
+   "time": "6-8 min",
+   "organization": "Big walks up to screen; back screener waits on the weak-side block and lifts.",
+   "development": "Ball defender calls the screen, big's defender calls \"drop\" and drops early below the back screen, back screener's defender calls the back screen and stays attached for the pop.",
+   "rules": [
+    "Missing call = repeat.",
+    "Back screen makes contact on the big's defender = point to the offense."
+   ],
+   "corrections": [
+    "Loud and early.",
+    "Fight over the top, pressure from behind."
+   ],
+   "progressions": [
+    "Add the low man.",
+    "Offense adds the slip."
+   ],
+   "success": "Eight of ten reps with roll and pop both covered.",
+   "diagram": {
+    "title": "Drop: the big's defender is below the back screen",
+    "players": [
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       0.8,
+       8.8
+      ],
+      "ball": true
+     },
+     {
+      "id": "5",
+      "team": "O",
+      "at": [
+       -0.6,
+       7.6
+      ],
+      "ball": false
+     },
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       -1.2,
+       5.6
+      ],
+      "ball": false
+     },
+     {
+      "id": "1",
+      "team": "X",
+      "at": [
+       1.6,
+       9.4
+      ]
+     },
+     {
+      "id": "5",
+      "team": "X",
+      "at": [
+       -0.4,
+       4.0
+      ]
+     },
+     {
+      "id": "2",
+      "team": "X",
+      "at": [
+       -2.6,
+       6.2
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "screen",
+      "pts": [
+       [
+        -2.8,
+        2.6
+       ],
+       [
+        -1.2,
+        5.6
+       ]
+      ]
+     },
+     {
+      "type": "defense",
+      "pts": [
+       [
+        -0.6,
+        6.4
+       ],
+       [
+        -0.4,
+        4.0
+       ]
+      ],
+      "color": "red"
+     }
+    ]
+   },
+   "diagram_file": "E2AL-044_drill1.svg"
+  },
+  {
+   "name": "Back-Screen Switch 4v4",
+   "stage": "Decision making",
+   "objective": "One goes out, one stays in: the call decides.",
+   "players": "4v4 (ball handler, roller, back screener, corner)",
+   "space": "Half court",
+   "time": "8-10 min",
+   "organization": "Spain action; the defense switches only the back screen.",
+   "development": "The back screener's defender takes the roller and gets between him and the rim; the big steps out with high hands to the popping shooter; low man ready for the seal.",
+   "rules": [
+    "Both defenders jump to the shooter = 2 points to the offense.",
+    "Roller sealing the smaller defender for a layup = 2 points to the offense."
+   ],
+   "corrections": [
+    "Called early.",
+    "Help must come early on the smaller defender."
+   ],
+   "progressions": [
+    "Switch everything.",
+    "Offense adds the mismatch post-up: front it, help from the top."
+   ],
+   "success": "No layup and no open three in 7 of 10.",
+   "diagram": {
+    "title": "Switch the back screen: one in, one out",
+    "players": [
+     {
+      "id": "5",
+      "team": "O",
+      "at": [
+       0.6,
+       4.4
+      ],
+      "ball": false
+     },
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       -1.8,
+       7.8
+      ],
+      "ball": false
+     },
+     {
+      "id": "2",
+      "team": "X",
+      "at": [
+       0.2,
+       3.4
+      ]
+     },
+     {
+      "id": "5",
+      "team": "X",
+      "at": [
+       -0.6,
+       8.8
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "cut",
+      "pts": [
+       [
+        0.0,
+        7.4
+       ],
+       [
+        0.6,
+        4.4
+       ]
+      ]
+     },
+     {
+      "type": "cut",
+      "pts": [
+       [
+        -1.0,
+        5.6
+       ],
+       [
+        -1.8,
+        7.8
+       ]
+      ]
+     },
+     {
+      "type": "defense",
+      "pts": [
+       [
+        -1.6,
+        5.0
+       ],
+       [
+        0.2,
+        3.4
+       ]
+      ],
+      "color": "red"
+     },
+     {
+      "type": "defense",
+      "pts": [
+       [
+        0.8,
+        6.4
+       ],
+       [
+        -0.6,
+        8.8
+       ]
+      ],
+      "color": "red"
+     }
+    ]
+   },
+   "diagram_file": "E2AL-044_drill2.svg"
+  },
+  {
+   "name": "Spain Defense Game 5v5",
+   "stage": "Competitive / game situation",
+   "objective": "One coverage all five know, low man early, controlled closeouts.",
+   "players": "5v5",
+   "space": "Half court",
+   "time": "10-12 min",
+   "organization": "Offense runs Spain on every possession with secondary options (slip, late back screen, short roll, extra pass). Coach sets the coverage per block of possessions.",
+   "development": "Live to a shot. The low man leaves the corner as the roller turns; X-out on the extra pass.",
+   "rules": [
+    "Stop = 1, stop with every call made = 2.",
+    "Open corner three = 2 to the offense even if missed."
+   ],
+   "corrections": [
+    "Tag until the big recovers.",
+    "Short steps, high hands, stay in front."
+   ],
+   "progressions": [
+    "Defense chooses the coverage from a scouting card.",
+    "Score three stops in a row."
+   ],
+   "success": "Defense wins the 10-possession game.",
+   "diagram": {
+    "title": "Low man leaves the corner as the roller turns",
+    "players": [
+     {
+      "id": "5",
+      "team": "O",
+      "at": [
+       0.4,
+       3.6
+      ],
+      "ball": false
+     },
+     {
+      "id": "3",
+      "team": "O",
+      "at": [
+       6.4,
+       0.9
+      ],
+      "ball": false
+     },
+     {
+      "id": "3",
+      "team": "X",
+      "at": [
+       2.0,
+       2.2
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "cut",
+      "pts": [
+       [
+        0.2,
+        7.2
+       ],
+       [
+        0.4,
+        3.6
+       ]
+      ]
+     },
+     {
+      "type": "defense",
+      "pts": [
+       [
+        5.4,
+        1.4
+       ],
+       [
+        2.0,
+        2.2
+       ]
+      ],
+      "color": "red"
+     }
+    ]
+   },
+   "diagram_file": "E2AL-044_drill3.svg"
+  }
+ ],
+ "quiz": [
+  {
+   "situation": "A big walks up to set a ball screen and a player on the weak-side block lifts toward the lane.",
+   "options": [
+    "A regular pick and roll",
+    "A back screen is coming: Spain pick and roll",
+    "A post-up"
+   ],
+   "answer": 1,
+   "why": "Clues: a big walks up to screen, a player waits on the weak-side block; when he lifts toward the lane, the back screen is coming. Call it loud and early."
+  },
+  {
+   "situation": "Spain PnR in drop coverage. Where does the big's defender go?",
+   "options": [
+    "Up to the level of the screen",
+    "Drops early, below the back screen",
+    "Out to the popping shooter"
+   ],
+   "answer": 1,
+   "why": "In drop the big's defender drops early, below the back screen, so the back screen hits nothing. The price is the pull-up jumper."
+  },
+  {
+   "situation": "Your team switches the back screen. You guard the back screener.",
+   "options": [
+    "Take the roller, between him and the rim",
+    "Stay with the back screener",
+    "Trap the ball"
+   ],
+   "answer": 0,
+   "why": "On the back-screen switch, the back screener's defender takes the roller and the big steps out to the shooter."
+  },
+  {
+   "situation": "Your team blitzes the Spain ball screen. Two defenders trap the ball.",
+   "options": [
+    "The back screener's defender sinks to the short roll",
+    "The low man stays in the corner no matter what",
+    "Everyone runs to the ball"
+   ],
+   "answer": 0,
+   "why": "Behind the trap four defend three: the back screener's defender sinks to the short roll; a quick short-roll pass still beats it if the low man has to step up."
+  },
+  {
+   "situation": "You are the low man in the corner. When do you leave to meet the roller?",
+   "options": [
+    "After the roller catches",
+    "As the roller turns, meeting him outside the restricted area",
+    "Never: stay with the shooter"
+   ],
+   "answer": 1,
+   "why": "The low man leaves the corner as the roller turns, not after the catch, meets him early outside the restricted area, then recovers with a controlled closeout."
+  }
+ ],
+ "batch": "batch 4 (V004)",
+ "prereq_ids": [
+  "E2AL-003",
+  "E2AL-004"
+ ],
+ "chapters": [
+  {
+   "t": 15.9,
+   "title": "THE DEFENSIVE PROBLEM",
+   "tc": "0:15"
+  },
+  {
+   "t": 50.5,
+   "title": "EARLY RECOGNITION",
+   "tc": "0:50"
+  },
+  {
+   "t": 75.8,
+   "title": "DROP COVERAGE",
+   "tc": "1:15"
+  },
+  {
+   "t": 101.1,
+   "title": "SWITCH THE BACK SCREEN",
+   "tc": "1:41"
+  },
+  {
+   "t": 124.0,
+   "title": "SWITCH EVERYTHING",
+   "tc": "2:04"
+  },
+  {
+   "t": 148.7,
+   "title": "HEDGE OR BLITZ",
+   "tc": "2:28"
+  },
+  {
+   "t": 174.9,
+   "title": "THE LOW MAN",
+   "tc": "2:54"
+  },
+  {
+   "t": 199.2,
+   "title": "SECONDARY ACTIONS",
+   "tc": "3:19"
+  },
+  {
+   "t": 230.0,
+   "title": "COMMON MISTAKES",
+   "tc": "3:50"
+  },
+  {
+   "t": 294.3,
+   "title": "CHOOSING A COVERAGE",
+   "tc": "4:54"
+  },
+  {
+   "t": 322.6,
+   "title": "COMPLETE GAME SITUATIONS",
+   "tc": "5:22"
+  }
+ ],
+ "review_notes": [
+  "Coverage choice is a game-plan decision; the master gives criteria, not one answer.",
+  "Drill formats, times and scoring are coaching practice, not stated in the master."
+ ],
+ "schema": "e2a.learn.lesson/v2",
+ "status": "REVIEW_REQUIRED (coach)"
+}

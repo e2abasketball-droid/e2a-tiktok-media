@@ -1,0 +1,523 @@
+{
+ "id": "E2AL-048",
+ "title": "Defensive Denial and Top Lock",
+ "version": "V2",
+ "level": "Intermediate",
+ "age": "U14+",
+ "positions": [
+  "guards",
+  "wings"
+ ],
+ "concepts": [
+  "denial-top-lock",
+  "off-ball-screen-defense",
+  "help-rotation"
+ ],
+ "category": "Individual & Team Defense",
+ "paths": [
+  "man defense",
+  "wings",
+  "advanced coaches"
+ ],
+ "prerequisites": [
+  "Help Defense and Rotations (E2AL-009): standard and gap positions",
+  "Defending Off Ball Screens (E2AL-022)"
+ ],
+ "summary": {
+  "principles": [
+   "Deny the catch.",
+   "Lock the route.",
+   "Protect the backdoor, together.",
+   "Basket protection first, then the dangerous scorer."
+  ],
+  "objectives": [
+   "Choose standard, gap or aggressive denial from the opponent and the team philosophy.",
+   "Top-lock pin-downs and staggers.",
+   "Recognise and stop the backdoor as a team."
+  ],
+  "player_reads": [
+   "Elite shooter, a scorer who needs the ball, a predictable entry, or late clock: deny.",
+   "Less dangerous player: play the gap, help and stay solid.",
+   "Pin-down for a dangerous shooter: jump to the top side before the screen arrives.",
+   "Stagger: lock the top of the first screen and call \"Top!\"; low screener's defender stays low for the curl, the high one ready to show.",
+   "His hips turn to the rim: the backdoor is coming, call it.",
+   "Beaten on the backdoor: turn, sprint, recover to your man."
+  ],
+  "responsibilities": {
+   "Denying defender": "One arm away, lead hand in the lane thumb down palm to the ball, see both, short quick steps, react to his first step not his fake.",
+   "Top-lock defender": "Above his man on the high side, between him and the screen and the three-point line.",
+   "Screener's defender": "Stays home near the rim and calls \"Backdoor!\".",
+   "Weak side and big": "Sink into the gaps and the paint; the big protects the rim and closes the lob and bounce-pass windows."
+  },
+  "common_mistakes": [
+   "Losing the ball.",
+   "Overplaying the lane.",
+   "Illegal contact.",
+   "An uncontested backdoor.",
+   "No communication.",
+   "Denying the wrong player.",
+   "Poor interior help."
+  ],
+  "defensive_responses": [
+   "Offensive counters to top lock: curl (meets the low defender), backdoor (meets help at the rim), slip (meets the screener's defender)."
+  ],
+  "coaching_points": [
+   "Denial takes away a pass; top lock takes away a route.",
+   "Stay legal: hands never hold, the body never pushes him off his path.",
+   "Top lock without team defense is just a layup.",
+   "Deny everybody, and the rim is open.",
+   "Which position you choose depends on the opponent and the philosophy of your team."
+  ]
+ },
+ "review_notes_extra": [
+  "Standard vs gap vs denial depends on team philosophy (master): coaches set the default for their team.",
+  "Drill formats, times and scoring are coaching practice, not stated in the master."
+ ],
+ "coach_guide": {
+  "when": "After help positions (E2AL-009) and screen defense (E2AL-022); before facing a team with one dominant shooter.",
+  "simplify": "1v1 wing denial with a coach passing from the top (no backdoor), then allow the backdoor with a coach as the help.",
+  "harder": "5v5 with a scouting card (deny two players, gap the rest) and staggers for the shooter; backdoor layup = double points."
+ },
+ "drills": [
+  {
+   "name": "Wing Denial 1v1 + Passer",
+   "stage": "Introductory",
+   "objective": "One arm away, lead hand in the lane, see both, react to the first step.",
+   "players": "Passer (coach) at the top, wing attacker, defender",
+   "space": "Half court, one side",
+   "time": "6 min",
+   "organization": "Attacker tries to get open on the wing for 5 seconds.",
+   "development": "Defender denies with hand and foot in the lane; on a hard cut to the rim (hips turn) he calls \"Backdoor!\", turns and sprints.",
+   "rules": [
+    "Holding or pushing = foul, attacker scores 1.",
+    "Catch on the wing in rhythm = attacker scores 1."
+   ],
+   "corrections": [
+    "Thumb down, palm to the ball.",
+    "Never cross your feet.",
+    "React to his first step, not his fake."
+   ],
+   "progressions": [
+    "Add a big at the rim to help the backdoor.",
+    "Switch to gap defense on the coach's call."
+   ],
+   "success": "No rhythm catch in 7 of 10 reps and no foul.",
+   "diagram": {
+    "title": "Aggressive denial: hand and foot in the lane",
+    "players": [
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       0.0,
+       8.6
+      ],
+      "ball": true
+     },
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       -4.8,
+       6.0
+      ],
+      "ball": false
+     },
+     {
+      "id": "2",
+      "team": "X",
+      "at": [
+       -3.8,
+       6.6
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "cut",
+      "pts": [
+       [
+        -4.8,
+        6.0
+       ],
+       [
+        -4.2,
+        4.2
+       ],
+       [
+        -1.4,
+        2.0
+       ]
+      ]
+     },
+     {
+      "type": "defense",
+      "pts": [
+       [
+        -3.8,
+        6.6
+       ],
+       [
+        -2.6,
+        3.8
+       ]
+      ],
+      "color": "red"
+     }
+    ]
+   },
+   "diagram_file": "E2AL-048_drill1.svg"
+  },
+  {
+   "name": "Top Lock vs Pin-Down 3v3",
+   "stage": "Decision making",
+   "objective": "Jump to the top side before the screen and stop the backdoor with the screener's defender.",
+   "players": "Passer, shooter, screener + three defenders",
+   "space": "Half court",
+   "time": "8-10 min",
+   "organization": "Pin-down for the shooter from the block.",
+   "development": "Shooter's defender reads the screen and jumps to the high side. Shooter cuts backdoor: the screener's defender, home near the rim, calls it and closes the lane; the top-lock defender turns and recovers.",
+   "rules": [
+    "Backdoor layup = 3 points to the offense.",
+    "Shooter catches on the wing = 2."
+   ],
+   "corrections": [
+    "Jump before the screen arrives.",
+    "Keep the help home."
+   ],
+   "progressions": [
+    "Stagger version: \"Top! Top!\", low stays low, high shows.",
+    "Offense adds the slip."
+   ],
+   "success": "No backdoor layup and no wing catch in 7 of 10.",
+   "diagram": {
+    "title": "Top lock: no route up, the backdoor meets the help",
+    "players": [
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       -3.6,
+       2.6
+      ],
+      "ball": false
+     },
+     {
+      "id": "4",
+      "team": "O",
+      "at": [
+       -3.8,
+       4.4
+      ],
+      "ball": false
+     },
+     {
+      "id": "2",
+      "team": "X",
+      "at": [
+       -3.2,
+       3.6
+      ]
+     },
+     {
+      "id": "4",
+      "team": "X",
+      "at": [
+       -1.2,
+       2.4
+      ]
+     },
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       0.0,
+       8.6
+      ],
+      "ball": true
+     }
+    ],
+    "arrows": [
+     {
+      "type": "cut",
+      "pts": [
+       [
+        -3.6,
+        2.6
+       ],
+       [
+        -2.4,
+        1.4
+       ]
+      ]
+     },
+     {
+      "type": "defense",
+      "pts": [
+       [
+        -1.2,
+        2.4
+       ],
+       [
+        -1.8,
+        1.6
+       ]
+      ],
+      "color": "red"
+     },
+     {
+      "type": "screen",
+      "pts": [
+       [
+        -4.6,
+        6.0
+       ],
+       [
+        -3.8,
+        4.4
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-048_drill2.svg"
+  },
+  {
+   "name": "Deny the Scorer 5v5",
+   "stage": "Competitive / game situation",
+   "objective": "One denies, four adjust: basket first, then the scorer.",
+   "players": "5v5",
+   "space": "Half court",
+   "time": "10-12 min",
+   "organization": "Scouting card: one elite shooter (deny/top-lock), others gap.",
+   "development": "Live to a shot with staggers and pin-downs for the shooter. Weak side sinks into the gaps and the paint, big protects the rim.",
+   "rules": [
+    "Shooter catch in rhythm = 1 bonus point to the offense.",
+    "Uncontested backdoor = 3 to the offense.",
+    "Shot-clock violation forced = 3 to the defense."
+   ],
+   "corrections": [
+    "See both.",
+    "Play the gap on the weak shooters.",
+    "Protect the basket first."
+   ],
+   "progressions": [
+    "Late-clock possessions (8 s).",
+    "Two scorers to deny."
+   ],
+   "success": "The elite shooter takes fewer than 3 uncontested shots in 12 minutes.",
+   "diagram": {
+    "title": "One denies, the weak side sinks",
+    "players": [
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       0.0,
+       8.6
+      ],
+      "ball": true
+     },
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       -4.8,
+       6.0
+      ],
+      "ball": false
+     },
+     {
+      "id": "3",
+      "team": "O",
+      "at": [
+       5.0,
+       6.0
+      ],
+      "ball": false
+     },
+     {
+      "id": "4",
+      "team": "O",
+      "at": [
+       6.4,
+       0.9
+      ],
+      "ball": false
+     },
+     {
+      "id": "2",
+      "team": "X",
+      "at": [
+       -3.8,
+       6.6
+      ]
+     },
+     {
+      "id": "3",
+      "team": "X",
+      "at": [
+       2.8,
+       5.2
+      ]
+     },
+     {
+      "id": "4",
+      "team": "X",
+      "at": [
+       2.4,
+       2.2
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "defense",
+      "pts": [
+       [
+        4.4,
+        5.4
+       ],
+       [
+        2.8,
+        5.2
+       ]
+      ],
+      "color": "red"
+     },
+     {
+      "type": "defense",
+      "pts": [
+       [
+        5.0,
+        1.6
+       ],
+       [
+        2.4,
+        2.2
+       ]
+      ],
+      "color": "red"
+     }
+    ]
+   },
+   "diagram_file": "E2AL-048_drill3.svg"
+  }
+ ],
+ "quiz": [
+  {
+   "situation": "You guard the other team's weakest shooter on the wing. Your coach did not ask for denial.",
+   "options": [
+    "Deny him aggressively",
+    "Play the gap: help and stay solid",
+    "Leave him and double the ball"
+   ],
+   "answer": 1,
+   "why": "Against a less dangerous player, play the gap. Denying the wrong player empties the gap for the drive; deny everybody and the rim is open."
+  },
+  {
+   "situation": "What is the difference between denial and top lock?",
+   "options": [
+    "They are the same",
+    "Denial takes away a pass; top lock takes away a route",
+    "Top lock is only for post players"
+   ],
+   "answer": 1,
+   "why": "In top lock you do not stand in the passing lane: you stand above your man, between him and the screen and the three-point line, so his route is gone."
+  },
+  {
+   "situation": "A pin-down is coming for a dangerous shooter. You decide to top-lock. When do you jump to the top side?",
+   "options": [
+    "After he uses the screen",
+    "Before the screen arrives",
+    "When he catches the ball"
+   ],
+   "answer": 1,
+   "why": "The defender reads the screen and jumps to the top side before it arrives: the shooter cannot come up, his only answer is the backdoor."
+  },
+  {
+   "situation": "You are denying on the wing. Your man's hips turn toward the rim.",
+   "options": [
+    "He is going backdoor: call it",
+    "He is faking: stay in the lane",
+    "Step further up the line"
+   ],
+   "answer": 0,
+   "why": "Recognize it early: when his hips turn to the rim, he is going. Call \"Backdoor!\", and the help comes from the weak side and the big."
+  },
+  {
+   "situation": "Your teammate top-locks a shooter on a pin-down. You guard the screener.",
+   "options": [
+    "Stay home near the rim and call the backdoor",
+    "Show high on the shooter",
+    "Switch onto the shooter"
+   ],
+   "answer": 0,
+   "why": "The screener's defender stays home near the rim and calls it: the backdoor lane is closed and the top-lock defender recovers."
+  }
+ ],
+ "batch": "batch 4 (V004)",
+ "prereq_ids": [
+  "E2AL-009",
+  "E2AL-022"
+ ],
+ "chapters": [
+  {
+   "t": 9.8,
+   "title": "UNDERSTANDING DEFENSIVE DENIAL",
+   "tc": "0:09"
+  },
+  {
+   "t": 44.6,
+   "title": "DEFENSIVE BODY POSITIONING",
+   "tc": "0:44"
+  },
+  {
+   "t": 80.7,
+   "title": "UNDERSTANDING TOP LOCK",
+   "tc": "1:20"
+  },
+  {
+   "t": 105.1,
+   "title": "TOP LOCK AGAINST PIN-DOWN SCREENS",
+   "tc": "1:45"
+  },
+  {
+   "t": 131.9,
+   "title": "TOP LOCK AGAINST STAGGER SCREENS",
+   "tc": "2:11"
+  },
+  {
+   "t": 165.4,
+   "title": "PROTECTING AGAINST BACKDOOR CUTS",
+   "tc": "2:45"
+  },
+  {
+   "t": 196.4,
+   "title": "COMBINING DENIAL WITH HELP DEFENSE",
+   "tc": "3:16"
+  },
+  {
+   "t": 217.1,
+   "title": "WHEN TO USE AGGRESSIVE DENIAL",
+   "tc": "3:37"
+  },
+  {
+   "t": 240.9,
+   "title": "COMMON MISTAKES",
+   "tc": "4:00"
+  },
+  {
+   "t": 295.2,
+   "title": "COMPLETE GAME SITUATIONS",
+   "tc": "4:55"
+  }
+ ],
+ "review_notes": [
+  "Which position you choose depends on the opponent and the philosophy of your team.",
+  "Standard vs gap vs denial depends on team philosophy (master): coaches set the default for their team.",
+  "Drill formats, times and scoring are coaching practice, not stated in the master."
+ ],
+ "schema": "e2a.learn.lesson/v2",
+ "status": "REVIEW_REQUIRED (coach)"
+}

@@ -1,0 +1,579 @@
+{
+ "id": "E2AL-050",
+ "title": "The Horns Offense",
+ "version": "V2",
+ "level": "Intermediate",
+ "age": "U14+",
+ "positions": [
+  "guards",
+  "bigs",
+  "wings"
+ ],
+ "concepts": [
+  "horns",
+  "pnr-offense-reads",
+  "spain-pnr"
+ ],
+ "category": "Offensive Systems",
+ "paths": [
+  "pick and roll",
+  "point guards",
+  "bigs",
+  "youth coaches"
+ ],
+ "prerequisites": [
+  "European Spacing Principles (E2AL-007)",
+  "Pick and Roll Defensive Coverages (E2AL-004): know drop, switch, hedge, blitz"
+ ],
+ "summary": {
+  "principles": [
+   "Versatile starts.",
+   "Real spacing: corners deep, elbows wide.",
+   "Quality screens.",
+   "Read the defense.",
+   "Connect the actions.",
+   "Decide together."
+  ],
+  "objectives": [
+   "Run Horns pick and roll, pick and pop, elbow entry, Spain, handoff and flare from one alignment.",
+   "Read the coverage first, then choose the action.",
+   "Flow from one action into the next."
+  ],
+  "player_reads": [
+   "Pick and roll: helper stays home = hit the roller; weak-side corner tags = skip pass.",
+   "Roll and pop: pop defender helps = shooter open; he stays home = roller open.",
+   "Elbow entry: wing denied = backdoor; or handoff, split, high-low, second screen.",
+   "Horns into Spain: big caught by the back screen = roller free; guard helps on the roll = pop open.",
+   "Handoff jumped: fake and drive the gap, backdoor, slip, or the next screen.",
+   "Flare taken away: the screener slips to the rim.",
+   "Coverages: drop = pull up or pop; switch = seal the smaller defender; hedge = hit the roller early; blitz = short roll 4 v 3; denial = backdoor."
+  ],
+  "responsibilities": {
+   "Ball handler (top)": "Reads the defense and picks the side.",
+   "Elbows": "Screen, roll, pop and receive: the connectors. A shooting big pops, a rolling big dives.",
+   "Corners": "Space the floor deep and wide, punish help with the three."
+  },
+  "common_mistakes": [
+   "Static elbows.",
+   "Poor corner spacing.",
+   "Both bigs roll into the same space.",
+   "A predetermined read.",
+   "A bad screen angle.",
+   "A moving screen.",
+   "Stopping after one action.",
+   "Forcing a pass into a closed window."
+  ],
+  "defensive_responses": [
+   "Drop",
+   "Switch",
+   "Hedge",
+   "Blitz",
+   "Aggressive denial",
+   "Jumping the handoff"
+  ],
+  "coaching_points": [
+   "Horns is not one play but a start for many; symmetrical, so the defense cannot load one side.",
+   "Screen on his defender's hip, toward the drive; feet set, still before contact.",
+   "The first action is rarely the last: one advantage leads to the next.",
+   "Use either elbow: pick the better matchup."
+  ]
+ },
+ "review_notes_extra": [
+  "Drill formats, times and scoring are coaching practice, not stated in the master."
+ ],
+ "coach_guide": {
+  "when": "As a half-court base offense once players understand spacing and basic ball-screen reads.",
+  "simplify": "Start with one action only (Horns pick and roll) 5v0, then 5v2 (ball defender + screener's defender).",
+  "harder": "5v5 where the defense changes coverage every possession and the offense must chain two actions before shooting."
+ },
+ "drills": [
+  {
+   "name": "Horns Alignment and PnR 5v0 to 5v2",
+   "stage": "Introductory",
+   "objective": "Real spacing and a quality screen on the hip; the other elbow spaces to the top.",
+   "players": "5 attackers vs 0, then 2 defenders",
+   "space": "Half court",
+   "time": "6-8 min",
+   "organization": "Ball handler at the top, one player at each elbow, two corners deep.",
+   "development": "Ball handler picks the elbow; screen on the defender's hip, turn the corner, screener rolls hard; other elbow spaces to the top; corners stay wide.",
+   "rules": [
+    "Corner drifting up = coach stops play.",
+    "Moving screen = turnover."
+   ],
+   "corrections": [
+    "Corners deep, elbows wide.",
+    "Screen toward the drive."
+   ],
+   "progressions": [
+    "Roll and pop together.",
+    "Add the low man: skip when the corner tags."
+   ],
+   "success": "Ten clean reps with correct spacing on both sides.",
+   "diagram": {
+    "title": "Horns pick and roll: roll hard, the other elbow spaces",
+    "players": [
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       0.0,
+       8.8
+      ],
+      "ball": true
+     },
+     {
+      "id": "5",
+      "team": "O",
+      "at": [
+       1.8,
+       7.8
+      ],
+      "ball": false
+     },
+     {
+      "id": "4",
+      "team": "O",
+      "at": [
+       -2.4,
+       5.8
+      ],
+      "ball": false
+     },
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       -6.4,
+       0.9
+      ],
+      "ball": false
+     },
+     {
+      "id": "3",
+      "team": "O",
+      "at": [
+       6.4,
+       0.9
+      ],
+      "ball": false
+     }
+    ],
+    "arrows": [
+     {
+      "type": "screen",
+      "pts": [
+       [
+        2.2,
+        6.8
+       ],
+       [
+        1.8,
+        7.8
+       ]
+      ]
+     },
+     {
+      "type": "dribble",
+      "pts": [
+       [
+        0.0,
+        8.8
+       ],
+       [
+        1.6,
+        9.2
+       ],
+       [
+        3.0,
+        8.4
+       ],
+       [
+        3.2,
+        5.6
+       ]
+      ]
+     },
+     {
+      "type": "cut",
+      "pts": [
+       [
+        1.8,
+        7.8
+       ],
+       [
+        0.6,
+        2.4
+       ]
+      ]
+     },
+     {
+      "type": "cut",
+      "pts": [
+       [
+        -2.4,
+        5.8
+       ],
+       [
+        -2.2,
+        8.8
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-050_drill1.svg"
+  },
+  {
+   "name": "Read the Coverage 5v3",
+   "stage": "Decision making",
+   "objective": "Read drop, switch, hedge or blitz, then choose the action.",
+   "players": "5 attackers vs ball defender, both elbow defenders",
+   "space": "Half court",
+   "time": "8-10 min",
+   "organization": "Coach gives the defense a coverage card secretly.",
+   "development": "Drop = pull up or pop; switch = seal the smaller defender; hedge = hit the roller early behind it; blitz = short roll and play 4 v 3. Horns into Spain when the coach calls \"Spain\".",
+   "rules": [
+    "Predetermined pass into the help = turnover.",
+    "Correct read and score = 2."
+   ],
+   "corrections": [
+    "Read the help, then pass.",
+    "One rolls, one pops."
+   ],
+   "progressions": [
+    "Add the corner defenders.",
+    "Defense may deny the first option: flow into a second screen."
+   ],
+   "success": "Seven of ten correct reads.",
+   "diagram": {
+    "title": "Horns into Spain: the back screen catches the big's defender",
+    "players": [
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       1.4,
+       7.6
+      ],
+      "ball": true
+     },
+     {
+      "id": "5",
+      "team": "O",
+      "at": [
+       0.8,
+       5.6
+      ],
+      "ball": false
+     },
+     {
+      "id": "4",
+      "team": "O",
+      "at": [
+       -0.4,
+       6.6
+      ],
+      "ball": false
+     },
+     {
+      "id": "5",
+      "team": "X",
+      "at": [
+       0.6,
+       6.6
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "cut",
+      "pts": [
+       [
+        0.8,
+        5.6
+       ],
+       [
+        0.6,
+        2.6
+       ]
+      ]
+     },
+     {
+      "type": "cut",
+      "pts": [
+       [
+        -0.4,
+        6.6
+       ],
+       [
+        -2.6,
+        8.4
+       ]
+      ]
+     },
+     {
+      "type": "screen",
+      "pts": [
+       [
+        -2.0,
+        5.8
+       ],
+       [
+        -0.4,
+        6.6
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-050_drill2.svg"
+  },
+  {
+   "name": "Connect the Actions 5v5",
+   "stage": "Competitive / game situation",
+   "objective": "Chain at least two Horns actions before the shot when the first is covered.",
+   "players": "5v5",
+   "space": "Half court",
+   "time": "10-12 min",
+   "organization": "Every possession starts in Horns. Defense plays its own coverage.",
+   "development": "Live to a shot. Chains: ball screen into handoff, elbow entry into flare, pick and roll into weak-side reversal, denied entry into a second screen.",
+   "rules": [
+    "Stopping after one action with no advantage = turnover.",
+    "Score after a second action = 3."
+   ],
+   "corrections": [
+    "Closed? Reverse the ball.",
+    "Stay organized."
+   ],
+   "progressions": [
+    "Shot clock 14 s.",
+    "Defense switches everything."
+   ],
+   "success": "Offense scores in 6 of 10 possessions.",
+   "diagram": {
+    "title": "Horns flare: elbow entry, flare screen, skip",
+    "players": [
+     {
+      "id": "4",
+      "team": "O",
+      "at": [
+       -2.4,
+       5.8
+      ],
+      "ball": true
+     },
+     {
+      "id": "5",
+      "team": "O",
+      "at": [
+       2.0,
+       6.6
+      ],
+      "ball": false
+     },
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       4.6,
+       7.4
+      ],
+      "ball": false
+     },
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       -6.4,
+       0.9
+      ],
+      "ball": false
+     },
+     {
+      "id": "3",
+      "team": "O",
+      "at": [
+       6.4,
+       0.9
+      ],
+      "ball": false
+     }
+    ],
+    "arrows": [
+     {
+      "type": "cut",
+      "pts": [
+       [
+        0.0,
+        8.8
+       ],
+       [
+        2.4,
+        8.6
+       ],
+       [
+        4.6,
+        7.4
+       ]
+      ]
+     },
+     {
+      "type": "screen",
+      "pts": [
+       [
+        2.2,
+        5.0
+       ],
+       [
+        2.0,
+        6.6
+       ]
+      ]
+     },
+     {
+      "type": "pass",
+      "pts": [
+       [
+        -2.4,
+        5.8
+       ],
+       [
+        -0.4,
+        9.2
+       ],
+       [
+        4.6,
+        7.4
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-050_drill3.svg"
+  }
+ ],
+ "quiz": [
+  {
+   "situation": "Horns: where are the five players at the start?",
+   "options": [
+    "Ball handler at the top, one at each elbow, two in the corners",
+    "Two guards up, three on the baseline",
+    "Everyone outside the arc"
+   ],
+   "answer": 0,
+   "why": "Two at the elbows, two in the corners, one ball handler at the top. Symmetrical, so the defense cannot load one side."
+  },
+  {
+   "situation": "Horns pick and roll: the weak-side corner defender tags the roller.",
+   "options": [
+    "Force it to the roller",
+    "Skip pass to the weak-side corner",
+    "Pull it out and reset"
+   ],
+   "answer": 1,
+   "why": "If the helper stays home, hit the roller; if the weak-side corner tags the roller, the skip pass is open."
+  },
+  {
+   "situation": "Horns roll and pop: the pop defender helps on the roller.",
+   "options": [
+    "The popping shooter is open",
+    "The roller is open",
+    "Nobody is open"
+   ],
+   "answer": 0,
+   "why": "Two threats, two defenders with different jobs: if the pop defender helps on the roll, the shooter is open; if he stays home, the roller is open."
+  },
+  {
+   "situation": "The defense blitzes the Horns ball screen.",
+   "options": [
+    "Split the trap",
+    "Short roll: four on three behind it",
+    "Retreat and hold the ball"
+   ],
+   "answer": 1,
+   "why": "Against the blitz, the short roll plays four on three. Read the coverage first, then choose the action."
+  },
+  {
+   "situation": "Both elbow players roll to the rim after the screen.",
+   "options": [
+    "Good: two targets inside",
+    "Wrong: one rolls, one pops",
+    "Good if the corners stay wide"
+   ],
+   "answer": 1,
+   "why": "Both bigs rolling into the same space is a listed mistake: one rolls, one pops, so each helper has a long way to go."
+  }
+ ],
+ "batch": "batch 4 (V004)",
+ "prereq_ids": [
+  "E2AL-007",
+  "E2AL-004"
+ ],
+ "chapters": [
+  {
+   "t": 18.3,
+   "title": "UNDERSTANDING THE HORNS ALIGNMENT",
+   "tc": "0:18"
+  },
+  {
+   "t": 40.2,
+   "title": "INITIAL SPACING AND ROLES",
+   "tc": "0:40"
+  },
+  {
+   "t": 75.5,
+   "title": "HORNS PICK AND ROLL",
+   "tc": "1:15"
+  },
+  {
+   "t": 100.4,
+   "title": "HORNS PICK AND POP",
+   "tc": "1:40"
+  },
+  {
+   "t": 121.6,
+   "title": "THE ELBOW ENTRY",
+   "tc": "2:01"
+  },
+  {
+   "t": 147.1,
+   "title": "HORNS INTO SPAIN PICK AND ROLL",
+   "tc": "2:27"
+  },
+  {
+   "t": 170.5,
+   "title": "HORNS INTO THE DRIBBLE HANDOFF",
+   "tc": "2:50"
+  },
+  {
+   "t": 198.7,
+   "title": "THE HORNS FLARE",
+   "tc": "3:18"
+  },
+  {
+   "t": 222.8,
+   "title": "READING THE COVERAGES",
+   "tc": "3:42"
+  },
+  {
+   "t": 253.4,
+   "title": "CONSECUTIVE ACTIONS",
+   "tc": "4:13"
+  },
+  {
+   "t": 274.0,
+   "title": "COMMON MISTAKES",
+   "tc": "4:34"
+  },
+  {
+   "t": 339.0,
+   "title": "GAME POSSESSIONS",
+   "tc": "5:39"
+  }
+ ],
+ "review_notes": [
+  "Drill formats, times and scoring are coaching practice, not stated in the master."
+ ],
+ "schema": "e2a.learn.lesson/v2",
+ "status": "REVIEW_REQUIRED (coach)"
+}
