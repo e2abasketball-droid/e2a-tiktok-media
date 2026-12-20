@@ -343,6 +343,11 @@
      "default": false,
      "description": "also run scripts/test-play.mts (5v5 generic checks + claims)"
     },
+    "lint": {
+     "type": "boolean",
+     "default": true,
+     "description": "tools/lab/motion/lint_play.py sub-check of play_validation: ERROR (LINT_ACCEL / LINT_SPIKE) blocks unless waived, WARN reported"
+    },
     "window_only": {
      "type": "boolean",
      "default": true,

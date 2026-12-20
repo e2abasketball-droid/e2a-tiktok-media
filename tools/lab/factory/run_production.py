@@ -8,6 +8,7 @@ It ORCHESTRATES the existing pipeline tools (CLAUDE.md section 5); it does not r
   play_validation per play: template/scripts/dump-play-frames.mts (60 Hz) -> tools/lab/run_ball_suite.py results()
                   (tools/e2a_ball_control.py + tools/lab/e2a_ball_rules_ext.py) -> tools/lab/ball/ball_state.py (V2 state
                   machine) -> tools/lab/qc/qc2.py motion part (root kinematics + V3.3 skeleton) [-> scripts/test-play.mts]
+                  -> tools/lab/motion/lint_play.py (Wave E: ERROR LINT_ACCEL / LINT_SPIKE blocks unless waived, WARN reported)
   camera          tools/lab/camera/smart_camera.py solve (verifier: % frames with a required subject out of the 9:16 safe area)
   props           tools/lab/gen_brand3d_props.py (LabBrand3D, brand identity) or VILab3D props (E2A identity + Visual
                   Intelligence layers, template/src/lab/vi/)
@@ -40,7 +41,7 @@ LAB = os.path.dirname(HERE)
 TOOLS = os.path.dirname(LAB)
 REPO = os.path.dirname(TOOLS)
 TEMPLATE = os.path.join(REPO, 'template')
-sys.path[:0] = [HERE, LAB, os.path.join(LAB, 'ball'), os.path.join(LAB, 'camera')]
+sys.path[:0] = [HERE, LAB, os.path.join(LAB, 'ball'), os.path.join(LAB, 'camera'), os.path.join(LAB, 'motion')]
 from spec import SpecError, load_spec  # noqa: E402
 
 CHROME = '/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell'
@@ -57,7 +58,7 @@ REUSED = {
     'spec': [], 'script': ['tools/pcd.py'], 'narrator': ['tools/narrator.py', 'config/e2a-narrator-default.json'],
     'play_validation': ['template/scripts/dump-play-frames.mts', 'tools/lab/run_ball_suite.py', 'tools/e2a_ball_control.py',
                         'tools/lab/e2a_ball_rules_ext.py', 'tools/lab/ball/ball_state.py', 'tools/lab/qc/qc2.py',
-                        'template/scripts/lab-qc-motion-dump.mts', 'tools/motion/motion_validate.py'],
+                        'template/scripts/lab-qc-motion-dump.mts', 'tools/motion/motion_validate.py', 'tools/lab/motion/lint_play.py'],
     'camera': ['tools/lab/camera/smart_camera.py', 'template/scripts/tactical_framing.py'],
     'props': {'brand3d': ['tools/lab/gen_brand3d_props.py', 'template/src/lab/whitelabel3d.tsx (LabBrand3D)'],
               'vi3d': ['template/src/lab/vi/VILab3D.tsx', 'template/src/lab/vi/analytics.ts', 'template/src/lab/vi/VI3D.tsx']},
@@ -261,6 +262,13 @@ def validate_play(ctx, pid, path, work):
         mine = [f for f in q['findings'] if f['cls'] == 'ERROR' and f['source'] not in BALL_SOURCES]
         d.append(f'{pid}: qc2 motion ERROR {len(mine)} (ball rows de-duplicated), HEURISTIC {q["counts"].get("HEURISTIC", 0)} (person decides)')
         errs += [E('qc2.py', f['check'], f"{f['value']} (limit {f['limit']}) {f['note']}", pid, f['player'], f['t0'], f['t1']) for f in mine]
+    if s['validation'].get('lint', True):
+        t = now()
+        le, ld, li = lint_check(pid, json.load(open(path)), errs, work)
+        errs += le
+        d += ld
+        info['lint'] = li
+        info['lint_s'] = round(now() - t, 2)
     if s['validation']['test_play']:
         t = now()
         rep = os.path.join(work, f'{pid}.test-play.json')
@@ -269,6 +277,44 @@ def validate_play(ctx, pid, path, work):
         if r.returncode:
             errs.append(E('test-play.mts', 'TEST_PLAY', (r.stdout.strip().splitlines() or ['?'])[-1], pid))
         info['test_play_s'] = round(now() - t, 2)
+    return errs, d, info
+
+
+LINT_CHECK = {'ACCEL(qc2)': 'LINT_ACCEL', 'SPIKE(test-play)': 'LINT_SPIKE'}
+
+
+def lint_check(pid, play, prior=(), work=None):
+    """tools/lab/motion/lint_play.py as a play_validation sub-check -> (errors, details, info).
+    ERROR findings become LINT_ACCEL (= qc2's own 0.1 s ACCEL measure) / LINT_SPIKE (= test-play.mts 1/120 s measure), timed and
+    per player, so the gate's window rule and the spec's written waivers apply to them like to every other ERROR. A LINT_ACCEL
+    span that qc2 already reported as ACCEL (same play, player, overlapping time) is not counted twice: its fix text is attached
+    to the qc2 error instead (a waiver for ACCEL keeps covering it). WARN findings (RUN_TOO_SHORT, MICRO_KNOT) never block."""
+    import lint_play as LP
+    rep = LP.lint_dict(play)
+    if work:
+        json.dump(rep, open(os.path.join(work, f'{pid}.lint.json'), 'w'), indent=1)
+    errs, dup = [], 0
+    for f in rep['findings']:
+        if f['cls'] != 'ERROR':
+            continue
+        chk = LINT_CHECK.get(f['check'], 'LINT_' + f['check'])
+        if chk == 'LINT_ACCEL':
+            same = next((e for e in prior if e.get('play') == pid and e['check'] == 'ACCEL' and e.get('player') == f['player']
+                         and e.get('t0') is not None and e['t0'] <= f['t1'] + 0.05 and f['t0'] <= e['t1'] + 0.05), None)
+            if same is not None:
+                same['fix'] = f['fix']
+                dup += 1
+                continue
+        errs.append({**E('lint_play.py', chk, f"{f['value']} m/s^2 {f['what']}; fix: {f['fix']}", pid, f['player'], f['t0'], f['t1']),
+                     'fix': f['fix']})
+    warns = [f for f in rep['findings'] if f['cls'] == 'WARN']
+    wc = {}
+    for f in warns:
+        wc[f['check']] = wc.get(f['check'], 0) + 1
+    d = [f"{pid}: lint_play ERROR {rep['errors']} ({len(errs)} new, {dup} = qc2 ACCEL already listed), "
+         f"WARN {rep['warns']} {wc or ''} (reported, not blocking)"]
+    info = {'errors': rep['errors'], 'new_errors': len(errs), 'dup_qc2': dup, 'warns': rep['warns'], 'warn_counts': wc,
+            'warn_list': [{k: f[k] for k in ('check', 'player', 't0', 't1', 'what', 'fix')} for f in warns[:40]]}
     return errs, d, info
 
 
