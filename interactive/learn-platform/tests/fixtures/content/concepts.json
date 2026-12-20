@@ -1,0 +1,111 @@
+{
+ "schema": "e2a.learn.concepts/v1",
+ "concepts": [
+  {
+   "id": "fx-pnr-drop",
+   "name": "[FIXTURE] Pick and roll vs drop",
+   "category": "Pick and roll",
+   "level": "Intermediate",
+   "summary": "Fixture summary for UI tests.",
+   "key_points": [
+    "Fixture point one",
+    "Fixture point two"
+   ],
+   "episodes": [
+    "E2AL-004"
+   ],
+   "lessons": [
+    "E2AL-004",
+    "E2AL-047"
+   ],
+   "glossary": [
+    "fx-drop-coverage"
+   ],
+   "status": "FIXTURE (fictional test data, not real content)"
+  },
+  {
+   "id": "fx-pnr-blitz",
+   "name": "[FIXTURE] Beating the blitz",
+   "category": "Pick and roll",
+   "level": "Advanced",
+   "summary": "Fixture summary for UI tests.",
+   "key_points": [
+    "Fixture point"
+   ],
+   "episodes": [
+    "E2AL-004",
+    "E2AL-034"
+   ],
+   "lessons": [
+    "E2AL-034"
+   ],
+   "glossary": [
+    "fx-blitz"
+   ],
+   "status": "FIXTURE (fictional test data, not real content)"
+  },
+  {
+   "id": "fx-zone-23",
+   "name": "[FIXTURE] Attacking the 2-3 zone",
+   "category": "Zone offense",
+   "level": "Intermediate",
+   "summary": "Fixture summary for UI tests.",
+   "key_points": [
+    "Fixture point"
+   ],
+   "episodes": [
+    "E2AL-001",
+    "E2AL-002"
+   ],
+   "lessons": [
+    "E2AL-001"
+   ],
+   "glossary": [
+    "fx-high-post",
+    "fx-short-corner"
+   ],
+   "status": "FIXTURE (fictional test data, not real content)"
+  },
+  {
+   "id": "fx-help-defense",
+   "name": "[FIXTURE] Help defense",
+   "category": "Team defense",
+   "level": "Foundation",
+   "summary": "Fixture summary for UI tests.",
+   "key_points": [
+    "Fixture point"
+   ],
+   "episodes": [
+    "E2AL-009"
+   ],
+   "lessons": [
+    "E2AL-009"
+   ],
+   "glossary": [
+    "fx-tag"
+   ],
+   "status": "FIXTURE (fictional test data, not real content)"
+  },
+  {
+   "id": "fx-closeouts",
+   "name": "[FIXTURE] Closeouts",
+   "category": "Team defense",
+   "level": "Beginner",
+   "summary": "Fixture summary for UI tests.",
+   "key_points": [
+    "Fixture point"
+   ],
+   "episodes": [
+    "E2AL-016",
+    "E2AL-020"
+   ],
+   "lessons": [
+    "E2AL-016"
+   ],
+   "glossary": [
+    "fx-closeout"
+   ],
+   "status": "FIXTURE (fictional test data, not real content)"
+  }
+ ]
+}

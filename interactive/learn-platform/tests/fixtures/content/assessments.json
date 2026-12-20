@@ -1,0 +1,120 @@
+{
+ "schema": "e2a.learn.assessments/v1",
+ "assessments": [
+  {
+   "id": "A-FX-PNR-1",
+   "title": "[FIXTURE] Pick and roll check",
+   "concepts": [
+    "fx-pnr-drop",
+    "fx-pnr-blitz"
+   ],
+   "level": "Intermediate",
+   "pass_mark": 0.7,
+   "items": [
+    {
+     "situation": "[FIXTURE] Drop read",
+     "options": [
+      "Option A",
+      "Option B",
+      "Option C"
+     ],
+     "answer": 0,
+     "why": "Fixture explanation.",
+     "source": "E2AL-004"
+    },
+    {
+     "situation": "[FIXTURE] Blitz read",
+     "options": [
+      "Option A",
+      "Option B",
+      "Option C"
+     ],
+     "answer": 1,
+     "why": "Fixture explanation.",
+     "source": "E2AL-004"
+    },
+    {
+     "situation": "[FIXTURE] Short roll read",
+     "options": [
+      "Option A",
+      "Option B",
+      "Option C"
+     ],
+     "answer": 2,
+     "why": "Fixture explanation.",
+     "source": "E2AL-034"
+    }
+   ],
+   "status": "FIXTURE (fictional test data, not real content)"
+  },
+  {
+   "id": "A-FX-ZONE-1",
+   "title": "[FIXTURE] Zone offense check",
+   "concepts": [
+    "fx-zone-23"
+   ],
+   "level": "Intermediate",
+   "pass_mark": 0.6,
+   "items": [
+    {
+     "situation": "[FIXTURE] High post catch",
+     "options": [
+      "Option A",
+      "Option B",
+      "Option C"
+     ],
+     "answer": 1,
+     "why": "Fixture explanation.",
+     "source": "E2AL-001"
+    },
+    {
+     "situation": "[FIXTURE] Skip pass",
+     "options": [
+      "Option A",
+      "Option B",
+      "Option C"
+     ],
+     "answer": 0,
+     "why": "Fixture explanation.",
+     "source": "E2AL-001"
+    }
+   ],
+   "status": "FIXTURE (fictional test data, not real content)"
+  },
+  {
+   "id": "A-FX-DEF-1",
+   "title": "[FIXTURE] Help defense check",
+   "concepts": [
+    "fx-help-defense",
+    "fx-closeouts"
+   ],
+   "level": "Foundation",
+   "pass_mark": 0.8,
+   "items": [
+    {
+     "situation": "[FIXTURE] Low man",
+     "options": [
+      "Option A",
+      "Option B",
+      "Option C"
+     ],
+     "answer": 2,
+     "why": "Fixture explanation.",
+     "source": "E2AL-009"
+    },
+    {
+     "situation": "[FIXTURE] Closeout",
+     "options": [
+      "Option A",
+      "Option B",
+      "Option C"
+     ],
+     "answer": 0,
+     "why": "Fixture explanation.",
+     "source": "E2AL-016"
+    }
+   ],
+   "status": "FIXTURE (fictional test data, not real content)"
+  }
+ ]
+}
