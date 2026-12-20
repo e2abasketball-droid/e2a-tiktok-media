@@ -1,0 +1,263 @@
+#!/usr/bin/env python3
+"""E2A AUTOMATIC QC V2 (Innovation Lab, 2026-12-20) - ONE runner for a play (+ optional rendered MP4, props, stems).
+
+It runs the EXISTING checks that apply (it never re-implements them) and the NEW qc2 checks, and writes one JSON + one
+Markdown report with three classes:
+  ERROR      provable: a physical bound, a measured geometric fact, an owner rule with a number (loudness), a contract
+  HEURISTIC  an alert from an engineering tolerance or an image heuristic: a person decides
+  HUMAN      something no script can judge (listening, coach review, real STT of the last 10 s, visual confirmation)
+Nothing is suppressed or downgraded to look better; every existing tool's FAIL is kept with its source.
+
+  python3 -I tools/lab/qc/qc2.py --play horns-rp-a-help --out /tmp/qc2/horns
+  python3 -I tools/lab/qc/qc2.py --play path/to/lm2-right.json --mp4 CLEAN.mp4 --props props.json \
+        --voice voice.wav --mix mix.wav --duration-range 46 50 --out /tmp/qc2/lastman
+Options: --no-skeleton (skip the 12 s V3.3 solve), --dump/--mdump (reuse dumps), --target-duration S [--tolerance S],
+         --planned-freeze A B (repeatable). Exit code 1 when any ERROR.
+"""
+import argparse
+import collections
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+LAB = os.path.dirname(HERE)
+TOOLS = os.path.dirname(LAB)
+REPO = os.path.dirname(TOOLS)
+TEMPLATE = os.path.join(REPO, 'template')
+sys.path[:0] = [HERE, LAB]
+import motion_checks as MC  # noqa: E402
+import video_checks as VC  # noqa: E402
+from limits import LIMITS  # noqa: E402
+
+TSX = os.environ.get('E2A_TSX', 'npx')   # motion-dump-v4 imports JSON rigs: needs tsx (node --strip-types refuses them)
+
+# how an existing tool's FAIL is classed: contracts / geometry = ERROR; style tolerances = HEURISTIC
+BASE_HEURISTIC = {'PASS_ORIENTATION', 'PASS_LOWER_BODY', 'SHOT_ORIENTATION'}
+RENDER_TECH = {'format': 'HEURISTIC', 'black': 'ERROR', 'audio': 'ERROR', 'missing_tex': 'ERROR', 'bounce_sfx': 'ERROR'}
+
+
+def resolve_play(p):
+    if os.path.exists(p):
+        return os.path.abspath(p)
+    q = os.path.join(TEMPLATE, 'tactical', 'plays', f'{p}.json')
+    if os.path.exists(q):
+        return q
+    raise SystemExit(f'play not found: {p}')
+
+
+def dump_play(play_path, out, hz=60):
+    subprocess.run(['node', '--experimental-strip-types', 'scripts/dump-play-frames.mts', play_path, out, str(hz)],
+                   cwd=TEMPLATE, check=True, capture_output=True)
+    return out
+
+
+def dump_skeleton(play_path, out, hz=30):
+    cmd = [TSX, 'tsx', 'scripts/lab-qc-motion-dump.mts', play_path, out, str(hz)] if TSX == 'npx' else [TSX, 'scripts/lab-qc-motion-dump.mts', play_path, out, str(hz)]
+    p = subprocess.run(cmd, cwd=TEMPLATE, capture_output=True, text=True)
+    if p.returncode != 0:
+        return None, (p.stderr or p.stdout)[-400:]
+    return out, None
+
+
+def X(cls, check, source, note, t0=0, t1=0, player=None, value=None, limit=None):
+    return {'cls': cls, 'check': check, 'player': player, 't0': t0, 't1': t1, 'value': value, 'limit': limit, 'note': note, 'source': source}
+
+
+def existing_ball(play_path, dump_path):
+    """tools/e2a_ball_control.py (base) + tools/lab/e2a_ball_rules_ext.py (Lab A2)"""
+    import e2a_ball_rules_ext as ext
+    res, ran = [], []
+    with tempfile.TemporaryDirectory() as td:
+        j = os.path.join(td, 'r.json')
+        p = subprocess.run([sys.executable, '-I', os.path.join(TOOLS, 'e2a_ball_control.py'), '--play', play_path, '--dump', dump_path,
+                            '--out', os.path.join(td, 'r.md'), '--json', j], capture_output=True, text=True)
+        if os.path.exists(j):
+            rows = json.load(open(j))
+            ran.append(f'e2a_ball_control.py: {sum(r["ok"] for r in rows)}/{len(rows)} PASS')
+            for r in rows:
+                if not r['ok']:
+                    k = r['check'].split(':')[0].split(' ')[0]
+                    res.append(X('HEURISTIC' if k in BASE_HEURISTIC else 'ERROR', k, 'e2a_ball_control.py', f'{r["check"]}: {json.dumps(r["value"])[:300]}'))
+        else:
+            res.append(X('HUMAN', 'BALL_CONTROL_RUN', 'e2a_ball_control.py', f'validator did not run: {p.stderr[-300:]}'))
+    rows = ext.run(json.load(open(play_path)), json.load(open(dump_path)))
+    cov = [r for r in rows if r['ok'] is not None]
+    ran.append(f'e2a_ball_rules_ext.py: {sum(r["ok"] for r in cov)}/{len(cov)} PASS ({len(rows) - len(cov)} NOT_COVERED rows)')
+    for r in rows:
+        if r['ok'] is False:
+            res.append(X('HEURISTIC' if r['check'] in BASE_HEURISTIC else 'ERROR', r['check'], 'e2a_ball_rules_ext.py', json.dumps(r['value'])[:300]))
+    return res, ran
+
+
+def existing_motion(mdump_path):
+    """tools/motion/motion_validate.py on the solved skeleton: its thresholds are declared provisional -> HEURISTIC."""
+    with tempfile.TemporaryDirectory() as td:
+        o = os.path.join(td, 'mv.json')
+        p = subprocess.run([sys.executable, '-I', os.path.join(TOOLS, 'motion', 'motion_validate.py'), '--dump', mdump_path, '--out', o],
+                           capture_output=True, text=True)
+        if not os.path.exists(o):
+            return [X('HUMAN', 'MOTION_VALIDATE_RUN', 'motion_validate.py', f'did not run: {p.stderr[-300:]}')], []
+        rep = json.load(open(o))
+    res = [X('HEURISTIC', 'MV_' + d['kind'].upper(), 'motion_validate.py', d.get('note', ''), d['t_engine'], d['t_engine'], d['player'], d['value'])
+           for d in rep['defects']]
+    return res, [f'motion_validate.py: {rep["n_defects"]} defects {rep["summary"]}']
+
+
+def existing_render_tech(mp4, td):
+    j = os.path.join(td, 'rt.json')
+    subprocess.run([sys.executable, '-I', os.path.join(TEMPLATE, 'scripts', 'qc-render-tech.py'), mp4, '--json', j], capture_output=True, text=True)
+    if not os.path.exists(j):
+        return [X('HUMAN', 'RENDER_TECH_RUN', 'qc-render-tech.py', 'did not run')], []
+    R = json.load(open(j))
+    res = []
+    for k, v in R.items():
+        if isinstance(v, dict) and 'ok' in v and not v['ok']:
+            note = str(v['value'])
+            if k == 'format':
+                note += ' (qc-render-tech hard-codes a 32-40.5 s duration window: check the brief\'s own range; qc2 DURATION decides)'
+            res.append(X(RENDER_TECH.get(k, 'HEURISTIC'), 'RT_' + k.upper(), 'qc-render-tech.py', note))
+    return res, [f'qc-render-tech.py: ' + ', '.join(f'{k} {"PASS" if v["ok"] else "FAIL"}' for k, v in R.items() if isinstance(v, dict) and 'ok' in v)]
+
+
+def human_items(has_mp4, has_audio):
+    out = [X('HUMAN', 'COACH_REVIEW', 'qc2', 'a coach confirms the tactic, the read and the defensive coverage (validators prove geometry, not basketball sense)'),
+           X('HUMAN', 'MOTION_LOOK', 'qc2', 'watch every HEURISTIC motion span at phone size: does the body read natural?')]
+    if has_mp4:
+        out.append(X('HUMAN', 'VISUAL_PASS', 'qc2', 'watch the whole MP4 once at phone size: titles readable, nothing cut, every HEURISTIC video span confirmed'))
+    if has_audio:
+        out += [X('HUMAN', 'LISTEN', 'qc2', 'listen to the master (headphones + phone speaker): no ball-bounce sound anywhere (owner rule 2), voice clear over music'),
+                X('HUMAN', 'REAL_STT_END', 'qc2', 'real STT (Scribe on the uploaded master) of the last 10 s matches the script (CLAUDE.md rule 8); not run here (paid)')]
+    return out
+
+
+def to_md(rep):
+    c = rep['counts']
+    L = [f'# QC V2 report: {rep["subject"]}', '', f'Generated {rep["generated"]} by `tools/lab/qc/qc2.py` (Innovation Lab, branch lab/qc).', '',
+         f'**ERROR {c.get("ERROR", 0)} · HEURISTIC {c.get("HEURISTIC", 0)} · HUMAN {c.get("HUMAN", 0)}** -> verdict **{rep["verdict"]}**', '',
+         'ERROR = provable (physical bound, measured geometry, numeric owner rule, contract). HEURISTIC = alert from an engineering',
+         'tolerance or image heuristic: a person decides. HUMAN = needs a person. Nothing is suppressed.', '', '## Inputs', '']
+    L += [f'- {k}: `{v}`' for k, v in rep['inputs'].items() if v]
+    L += ['', '## Tools that ran', ''] + [f'- {x}' for x in rep['ran']]
+    if rep.get('measures'):
+        L += ['', '## Measures', ''] + [f'- {k}: {v}' for k, v in rep['measures'].items()]
+    L += ['', '## Summary by check', '', '| class | check | source | n |', '|---|---|---|---|']
+    for (cls, chk, src), n in sorted(collections.Counter((f['cls'], f['check'], f['source']) for f in rep['findings']).items()):
+        L.append(f'| {cls} | {chk} | {src} | {n} |')
+    for cls in ('ERROR', 'HEURISTIC', 'HUMAN'):
+        rows = [f for f in rep['findings'] if f['cls'] == cls]
+        L += ['', f'## {cls} ({len(rows)})', '']
+        if not rows:
+            L.append('none')
+            continue
+        L += ['| t0-t1 (s) | check | player | value | limit | note | source |', '|---|---|---|---|---|---|---|']
+        for f in rows[:250]:
+            L.append(f'| {f["t0"]}-{f["t1"]} | {f["check"]} | {f["player"] or ""} | {f["value"] if f["value"] is not None else ""} | {f["limit"] if f["limit"] is not None else ""} | {str(f["note"]).replace("|", "/")} | {f["source"]} |')
+        if len(rows) > 250:
+            L.append(f'| ... | {len(rows) - 250} more in the JSON | | | | | |')
+    L += ['', '## Limits used (tools/lab/qc/limits.py, sources cited there)', '', '```', json.dumps(rep['limits'], indent=0)[:3000], '```']
+    return '\n'.join(L) + '\n'
+
+
+def run(a):
+    os.makedirs(a.out, exist_ok=True)
+    findings, ran, measures = [], [], {}
+    eng = subprocess.run(['git', 'log', '-1', '--format=%h %ad', '--date=short', '--', 'template/src/t3d', 'template/src/tactical'],
+                         cwd=REPO, capture_output=True, text=True).stdout.strip()
+    inputs = {'play': None, 'mp4': a.mp4, 'props': a.props, 'voice': a.voice, 'mix': a.mix,
+              'engine (motion is measured with THIS checkout\'s sampler + V3.3 solver)': eng}
+    td = tempfile.mkdtemp(prefix='qc2_')
+    if a.play:
+        play = resolve_play(a.play)
+        inputs['play'] = os.path.relpath(play, REPO) if play.startswith(REPO) else play
+        dump = a.dump or dump_play(play, os.path.join(td, 'dump60.json'))
+        D = json.load(open(dump))
+        r, rr = existing_ball(play, dump)
+        findings += r
+        ran += rr
+        S = MC.series(D)
+        findings += MC.kinematics(D, S) + MC.bodies(D)
+        ran.append(f'qc2 motion (root): {len(D["frames"])} frames at {D["fps"]} Hz, {len(S)} players')
+        measures['max_speed'] = {p: round(float(s['speed'].max()), 2) for p, s in S.items()}
+        measures['max_accel_0.1s'] = {p: round(float(s['amag'].max()), 1) for p, s in S.items()}
+        md = a.mdump
+        if not md and not a.no_skeleton:
+            md, err = dump_skeleton(play, os.path.join(td, 'mdump30.json'))
+            if err:
+                findings.append(X('HUMAN', 'SKELETON_DUMP', 'lab-qc-motion-dump.mts', f'solve failed, feet not checked: {err}'))
+        if md:
+            M = json.load(open(md))
+            findings += MC.feet(M)
+            r, rr = existing_motion(md)
+            findings += r
+            ran += rr + [f'qc2 skeleton (feet, pelvis, trunks, palms): {M["hz"]} Hz V3.3 solve']
+        else:
+            findings.append(X('HUMAN', 'FOOT_SKATE', 'qc2', 'skeleton not solved (--no-skeleton): only the root FOOT_SKATE_PROXY ran'))
+    if a.mp4:
+        info = VC.probe(a.mp4)
+        measures['video'] = info
+        G = VC.frames(a.mp4)
+        fps = info['fps']
+        planned = [tuple(x) for x in (a.planned_freeze or [])]
+        findings += VC.black(G, fps) + VC.frozen(G, fps, planned) + VC.repeats(G, fps)
+        findings += VC.duration(info, a.target_duration, a.tolerance, a.duration_range)
+        RGB = VC.frames(a.mp4, 90, 160, 'rgb24')
+        findings += VC.render_artifacts(RGB, fps)
+        ran.append(f'qc2 video: {len(G)} frames at {fps:.2f} fps ({GWH()}), black/frozen/repeat/duration/artifacts')
+        r, rr = existing_render_tech(a.mp4, td)
+        findings += r
+        ran += rr
+        if info['audio']:
+            r, lo = VC.loudness(a.mp4)
+            findings += r + VC.audio_end(a.mp4)
+            measures['loudness_mp4'] = lo
+    if a.props:
+        P = json.load(open(a.props))
+        findings += VC.safe_area(P.get('episode', P) if isinstance(P, dict) else P)
+        ran.append('qc2 SAFE_AREA on props text boxes (estimated boxes, HEURISTIC)')
+    if a.mix:
+        r, lo = VC.loudness(a.mix)
+        findings += r
+        measures['loudness_mix'] = lo
+    if a.voice:
+        dur = VC.probe(a.mp4)['duration'] if a.mp4 else None
+        findings += VC.voice(a.voice, dur)
+        ran.append('qc2 voice stem: tail / silences / hard cuts')
+    findings += human_items(bool(a.mp4), bool(a.mp4 or a.mix or a.voice))
+    order = {'ERROR': 0, 'HEURISTIC': 1, 'HUMAN': 2}
+    findings.sort(key=lambda f: (order[f['cls']], f['check'], f['t0'] or 0))
+    counts = dict(collections.Counter(f['cls'] for f in findings))
+    rep = {'subject': a.name or os.path.basename(a.play or a.mp4 or 'qc'), 'generated': time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime()),
+           'verdict': 'FAIL' if counts.get('ERROR') else 'REVIEW (no ERROR; heuristics + human items open)',
+           'counts': counts, 'inputs': inputs, 'ran': ran, 'measures': measures, 'findings': findings, 'limits': LIMITS}
+    json.dump(rep, open(os.path.join(a.out, 'qc2.json'), 'w'), indent=1, default=float)
+    open(os.path.join(a.out, 'qc2.md'), 'w').write(to_md(rep))
+    return rep
+
+
+def GWH():
+    return f'{VC.GW}x{VC.GH} grey + 90x160 RGB'
+
+
+def parser():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('--play', help='play id (template/tactical/plays/<id>.json) or a play JSON path')
+    ap.add_argument('--mp4'); ap.add_argument('--props'); ap.add_argument('--voice'); ap.add_argument('--mix')
+    ap.add_argument('--dump'); ap.add_argument('--mdump'); ap.add_argument('--no-skeleton', action='store_true')
+    ap.add_argument('--target-duration', type=float); ap.add_argument('--tolerance', type=float, default=0.5)
+    ap.add_argument('--duration-range', type=float, nargs=2)
+    ap.add_argument('--planned-freeze', type=float, nargs=2, action='append')
+    ap.add_argument('--name'); ap.add_argument('--out', required=True)
+    return ap
+
+
+if __name__ == '__main__':
+    a = parser().parse_args()
+    if not (a.play or a.mp4 or a.props or a.voice or a.mix):
+        raise SystemExit('give at least --play or --mp4')
+    rep = run(a)
+    print(json.dumps({'verdict': rep['verdict'], 'counts': rep['counts'], 'out': a.out}))
+    sys.exit(1 if rep['counts'].get('ERROR') else 0)
