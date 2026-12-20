@@ -14,8 +14,12 @@ It ORCHESTRATES the existing pipeline tools (CLAUDE.md section 5); it does not r
   overlay_audit   tools/lab/qc/overlay_key_audit.py (+ opt-in episode.stableOverlays auto-fix and re-audit)
   render          npx remotion render under /tmp/lab/render.lock (flock), concurrency <= 2, candidate <= 9 s, muted
   post_qc         tools/lab/qc/qc2.py --mp4 (+ qc-render-tech.py inside) + scripts/qc-floor-flicker.py
-  package         caption DRAFT, cover (scripts/make-cover.py for E2A; clean frame for a lab brand), SRT PLACEHOLDER,
-                  contact sheet
+  package         caption DRAFT, cover V2 (template/src/lab/factory/entry.tsx FactoryCover: Anton auto-fit, IG reel + 4:5/3:4 grid
+                  safe areas, clean VILab3D background) + safe-area QC sheet; clean frame for a lab brand; contact sheet
+  (Wave C factory2 additions)
+  subtitles       tools/lab/factory/subtitles.py: synced SRT from the take's words (minimal white standard), else PLACEHOLDER
+  mg              optional spec `mg` intro/outro (template/src/lab/mg/intros.tsx via FactoryMG) joined losslessly to the candidate
+  render.logo_upright  opt-in courtLook.logoFlip when the camera looks at the basket from half court (centre logo upright)
 A FAIL stops the run; later gates are NOT_RUN. The report (JSON + Markdown) is written in every case.
 
   python3 -I tools/lab/factory/run_production.py SPEC.json --out DIR [--until GATE] [--skip-render]
@@ -45,7 +49,8 @@ WORDS_PER_S = (2.0, 3.3)   # narration pace window used for the word budget (E2A
 AUDIO_OFF_EXPECTED = {'RT_AUDIO'}   # a muted candidate has no audio stream: expected in the Lab, never a pass
 BALL_SOURCES = {'e2a_ball_control.py', 'e2a_ball_rules_ext.py'}  # already run by the run_ball_suite step
 
-GATE_ORDER = ['spec', 'script', 'narrator', 'play_validation', 'camera', 'props', 'overlay_audit', 'render', 'post_qc', 'package']
+GATE_ORDER = ['spec', 'script', 'narrator', 'subtitles', 'play_validation', 'camera', 'props', 'overlay_audit', 'render', 'post_qc', 'mg',
+              'package']
 RENDER_GATES = {'render', 'post_qc'}
 
 REUSED = {
@@ -59,7 +64,9 @@ REUSED = {
     'overlay_audit': ['tools/lab/qc/overlay_key_audit.py', 'template/src/lab/stable/StableOverlays3D.tsx'],
     'render': ['Remotion 4 + three.js engine (template/src/t3d/Scene, v33 athletes)'],
     'post_qc': ['tools/lab/qc/qc2.py', 'template/scripts/qc-render-tech.py', 'template/scripts/qc-floor-flicker.py'],
-    'package': ['template/scripts/make-cover.py'],
+    'subtitles': ['tools/lab/factory/subtitles.py (E2A minimal white standard)'],
+    'mg': ['template/src/lab/mg/intros.tsx', 'template/src/lab/factory/entry.tsx (FactoryMG)'],
+    'package': ['template/src/lab/factory/entry.tsx (FactoryCover)', 'template/scripts/make-cover.py (fallback / pil)'],
 }
 
 # steps of CLAUDE.md section 5 that the factory does NOT do (Lab: audio off, no connectors, no paid generation)
@@ -68,7 +75,6 @@ MANUAL_ALWAYS = [
     'Coach review of the tactic and the read (validators prove geometry, not basketball sense)',
     'Voice: ONE Nathaniel take with owner-approved credits (params are prepared in narrator/params.json), then Scribe words',
     'Audio: voice-dynamics --mix-lufs -14, music bed, sound design events (rule 12), e2a_audio_gate.py, human listening',
-    'Subtitles synced to the real voice (minimal white standard) and the real SRT from the word timings (scripts/make-srt.py)',
     'Full-length edit (episode generator _gen-<id>.py anchored to phrases): the candidate is one shot of <= 9 s',
     'Trial variant (scripts/trial-variant.sh) reusing the same voice take; real STT of the master\'s last 10 s',
     'Publishing / scheduling: only on an explicit owner order (never automated)',
@@ -120,7 +126,10 @@ def g_spec(ctx):
          f"audio {s['narrator']['audio']}, music {s['music']['mode']}, camera {s['camera']['mode']}"]
     man = []
     if s['overlays'].get('mg'):
-        man.append(f"Motion graphics not composited by the factory: {', '.join(s['overlays']['mg'])} (template/src/lab/mg/)")
+        man.append(f"Motion graphics listed in overlays.mg are not composited inside the shot: {', '.join(s['overlays']['mg'])} "
+                   "(only the spec `mg` intro/outro is joined by the mg gate)")
+    if s.get('mg'):
+        d.append('mg: ' + ', '.join(f"{k} {v['component']}" for k, v in s['mg'].items() if isinstance(v, dict)))
     return G('PASS', d, manual=man)
 
 
@@ -174,6 +183,41 @@ def g_narrator(ctx):
         p = run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', n['take']])
         d.append(f'existing take reused: {rel(n["take"])} ({p.stdout.strip()} s); not regenerated')
     return G('PASS', d, {'params': rel(os.path.join(sp, 'params.json'))})
+
+
+def g_subtitles(ctx):
+    """synced SRT from the take's words (E2A minimal white standard) or, with no voice, a PLACEHOLDER labelled as such"""
+    import subtitles as st
+    s = ctx['spec']
+    n = s['narrator']
+    if n['audio'] == 'existing' and n.get('words'):
+        W = st.load_words(n['words'], n.get('words_offset', 0.0))
+        if not W:
+            return G('FAIL', errors=[E('subtitles.py', 'WORDS_EMPTY', f'no spoken words in {rel(n["words"])}')])
+        cues = st.cues_from_words(W)
+        sp = os.path.join(ctx['out'], f"{s['id']}.srt")
+        open(sp, 'w').write(st.to_srt(cues))
+        probs = st.check_cues(cues)
+        d = [f'SYNCED SRT: {len(W)} words -> {len(cues)} cues (1-2 lines, <= {st.LINE_CHARS} chars/line, phrase groups) from {rel(n["words"])}',
+             f'words span {W[0]["start"]:.2f}-{W[-1]["end"]:.2f} s (offset {n.get("words_offset", 0.0)} s)']
+        errs = [E('subtitles.py', 'SRT_STANDARD', p_) for p_ in probs]
+        pr = run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', n['take']])
+        try:
+            take_s = float(pr.stdout.strip())
+            d.append(f'take {take_s:.2f} s')
+            if W[-1]['end'] - n.get('words_offset', 0.0) > take_s + 0.5:
+                errs.append(E('subtitles.py', 'WORDS_TAKE_MISMATCH', f'last word ends at {W[-1]["end"]:.2f} s, take is {take_s:.2f} s: words of another take?'))
+        except ValueError:
+            d.append('take duration unreadable (ffprobe); words not cross-checked')
+        return G('FAIL' if errs else 'PASS', d, {'srt': rel(sp)}, errs,
+                 manual=['Real STT (Scribe on the uploaded master) of the last 10 s still required (CLAUDE.md rule 8); words != proof of what was spoken'])
+    cues = st.placeholder_cues(s['_script_lines'], s['duration_s'])
+    sp = os.path.join(ctx['out'], f"{s['id']}.PLACEHOLDER.srt")
+    open(sp, 'w').write(st.to_srt(cues))
+    why = 'audio OFF (no voice in the Lab)' if n['audio'] == 'off' else 'existing take WITHOUT narrator.words'
+    d = [f'SRT PLACEHOLDER ({why}): {len(cues)} cues spread by word count over {s["duration_s"]} s, every cue prefixed [PLACEHOLDER]; NOT synced']
+    return G('WARN' if n['audio'] == 'existing' else 'PASS', d, {'srt_placeholder': rel(sp)},
+             manual=['Subtitles: Scribe words of the real take -> narrator.words in the spec -> re-run (subtitles gate builds the synced SRT)'])
 
 
 def validate_play(ctx, pid, path, work):
@@ -327,11 +371,27 @@ def g_props(ctx):
              'note': r.get('note', ''), 'renderer': 'v33', 'env': 'cinema'}
     if s['overlays'].get('vi_focus'):
         props['focus'] = s['overlays']['vi_focus']
+    extra = []
+    if r.get('logo_upright'):
+        flip, why = logo_flip_for(cams)
+        extra.append(f'logo_upright: {why} -> courtLook.logoFlip {flip}')
+        props['play'] = {**play, 'courtLook': {**(play.get('courtLook') or {}), 'logoFlip': flip}}   # computed value wins over the play's
     json.dump(props, open(out, 'w'))
     ctx['comp'] = ('src/lab/vi/entry.tsx', 'VILab3D')
     ctx['frames'] = int(-(-((r['t1'] - r['t0']) / rate * 30) // 1)) + 1
-    return G('PASS', [f'VILab3D props: layers {props["layers"] or "none"}, rate {rate:.3f}, {len(cams)} camera keys (play time), {ctx["frames"]} frames'],
+    return G('PASS', [f'VILab3D props: layers {props["layers"] or "none"}, rate {rate:.3f}, {len(cams)} camera keys (play time), {ctx["frames"]} frames'] + extra,
              {'props': rel(out)})
+
+
+def logo_flip_for(cams):
+    """centre logo is painted upright for cameras behind the basket (orbit yaw ~180). A camera on the half-court side looking
+    at the basket (|yaw| < 90, 'basket at the top', camera3d.ts) sees it upside down -> flip. Mean yaw over orbit keys."""
+    import math
+    ys = [k['rig']['yaw'] for k in cams if isinstance(k.get('rig'), dict) and k['rig'].get('type') == 'orbit' and 'yaw' in k['rig']]
+    if not ys:
+        return False, 'no orbit keys (yaw unknown), logo unchanged'
+    m = math.degrees(math.atan2(sum(math.sin(math.radians(y)) for y in ys), sum(math.cos(math.radians(y)) for y in ys)))
+    return abs(m) < 90, f'mean camera yaw {m:.0f} deg over {len(ys)} orbit key(s)'
 
 
 def g_overlay_audit(ctx):
@@ -355,6 +415,109 @@ def g_overlay_audit(ctx):
     if r2.returncode:
         return G('FAIL', d, {'audit': rel(jo)}, caught)
     return G('PASS', d, {'audit': rel(jo)}, info={'caught_and_fixed': caught})
+
+
+FACTORY_ENTRY = 'src/lab/factory/entry.tsx'
+
+
+def remotion_locked(kind, entry, comp, out, props_path, extra=(), timeout=1800):
+    """npx remotion still|render under the shared render lock -> (proc, lock_wait_s, run_s)"""
+    os.makedirs(os.path.dirname(LOCK), exist_ok=True)
+    cmd = ['npx', 'remotion', kind, entry, comp, out, f'--props={props_path}', '--gl=swangle', '--timeout=240000',
+           f'--browser-executable={CHROME}', '--log=warn', *extra]
+    t_req = now()
+    with open(LOCK, 'w') as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        t_got = now()
+        p = run(cmd, cwd=TEMPLATE, timeout=timeout)
+        t_end = now()
+    return p, round(t_got - t_req, 1), round(t_end - t_got, 1)
+
+
+def probe_stream(mp4):
+    r = run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries',
+             'stream=codec_name,profile,width,height,pix_fmt,r_frame_rate,time_base,nb_frames', '-of', 'json', mp4])
+    st = (json.loads(r.stdout or '{}').get('streams') or [{}])[0]
+    na = run(['ffprobe', '-v', 'error', '-select_streams', 'a', '-show_entries', 'stream=index', '-of', 'csv=p=0', mp4]).stdout.strip()
+    st['has_audio'] = bool(na)
+    return st
+
+
+def frame_data_uri(mp4, at, last=False, width=1080):
+    """one frame of the candidate as a JPEG data URI (MG plate)"""
+    import base64
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        jp = os.path.join(td, 'f.jpg')
+        pre = ['-sseof', '-0.1'] if last else ['-ss', str(at)]
+        run(['ffmpeg', '-v', 'error', '-y', *pre, '-i', mp4, '-frames:v', '1', '-vf', f'scale={width}:-2', '-q:v', '3', jp])
+        if not os.path.exists(jp):
+            return None
+        return 'data:image/jpeg;base64,' + base64.b64encode(open(jp, 'rb').read()).decode()
+
+
+def concat_clips(clips, out):
+    """lossless concat demuxer (stream copy) when every clip has the same video encode, else a re-encode. -> (mode, details)"""
+    keys = ('codec_name', 'profile', 'width', 'height', 'pix_fmt', 'r_frame_rate', 'time_base', 'has_audio')
+    ps = [probe_stream(c) for c in clips]
+    same = all(tuple(p.get(k) for k in keys) == tuple(ps[0].get(k) for k in keys) for p in ps)
+    lst = out + '.txt'
+    open(lst, 'w').write(''.join(f"file '{c}'\n" for c in clips))
+    if same:
+        r = run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', out])
+        mode = 'stream copy (lossless)'
+    else:
+        diff = {k: [p.get(k) for p in ps] for k in keys if len({str(p.get(k)) for p in ps}) > 1}
+        n = len(clips)
+        fl = ''.join(f'[{i}:v]' for i in range(n)) + f'concat=n={n}:v=1:a=0[v]'
+        r = run(['ffmpeg', '-v', 'error', '-y', *sum((['-i', c] for c in clips), []), '-filter_complex', fl, '-map', '[v]',
+                 '-c:v', 'libx264', '-crf', '17', '-pix_fmt', 'yuv420p', '-r', '30', out])
+        mode = f're-encode (encodes differ: {diff})'
+    os.remove(lst)
+    return mode, r
+
+
+def g_mg(ctx):
+    """optional MG intro / outro (template/src/lab/mg/intros.tsx via FactoryMG) joined to the candidate"""
+    s = ctx['spec']
+    m = s.get('mg') or {}
+    slots = [k for k in ('intro', 'outro') if m.get(k)]
+    if not slots:
+        return G('SKIP', ['no mg intro/outro in the spec (opt-in)'])
+    if not ctx.get('mp4'):
+        return G('SKIP', ['no candidate MP4 (render skipped): MG not joined'])
+    out = os.path.join(ctx['out'], 'mg')
+    os.makedirs(out, exist_ok=True)
+    d, info, clips = [], {}, {}
+    for k in slots:
+        sl = m[k]
+        props = {'component': sl['component'], 'props': sl.get('props') or {}}
+        if sl.get('plate', 'frame') == 'frame':
+            props['plate'] = frame_data_uri(ctx['mp4'], 0, last=(k == 'outro'))
+        pp = os.path.join(out, f'{k}.props.json')
+        json.dump(props, open(pp, 'w'))
+        mp4 = os.path.join(out, f'{k}.mp4')
+        p, wait, secs = remotion_locked('render', FACTORY_ENTRY, 'FactoryMG', mp4, pp, ['--muted', '--concurrency=2'])
+        info[k] = {'lock_wait_s': wait, 'render_s': secs}
+        if p.returncode or not os.path.exists(mp4):
+            return G('FAIL', d, errors=[E('FactoryMG', 'MG_RENDER_FAILED', (p.stderr or p.stdout)[-300:])], info=info)
+        nf = probe_stream(mp4).get('nb_frames')
+        d.append(f"{k}: {sl['component']} ({nf} frames, plate {sl.get('plate', 'frame')}) rendered in {secs} s after {wait} s lock wait")
+        clips[k] = mp4
+    seq = [clips['intro']] if 'intro' in clips else []
+    seq += [ctx['mp4']] + ([clips['outro']] if 'outro' in clips else [])
+    final = os.path.join(ctx['out'], f"{s['id']}_CANDIDATE_MG.mp4")
+    mode, r = concat_clips(seq, final)
+    if r.returncode or not os.path.exists(final):
+        return G('FAIL', d, errors=[E('ffmpeg', 'MG_CONCAT_FAILED', r.stderr[-300:])], info=info)
+    want = sum(int(probe_stream(c).get('nb_frames') or 0) for c in seq)
+    got = int(probe_stream(final).get('nb_frames') or 0)
+    d.append(f'join: {mode}; frames {got} (expected {want})')
+    info.update({'join': mode, 'frames': got, 'expected_frames': want})
+    ctx['mp4_mg'] = final
+    errs = [] if got == want else [E('ffmpeg', 'MG_FRAME_COUNT', f'{got} frames != {want}')]
+    return G('FAIL' if errs else 'PASS', d, {'mp4_mg': rel(final)}, errs, info=info,
+             manual=['MG intro/outro wording is editorial: a person approves it (one visual idea at a time)'])
 
 
 def g_render(ctx):
@@ -446,6 +609,69 @@ def cover_title_size(title, max_w=960, max_size=200, min_size=80):
     return size
 
 
+def cover_pil(ctx, mp4, ct, cov, d):
+    """legacy cover: scripts/make-cover.py over a frame of the candidate (PIL; Anton only if a TTF is installed)"""
+    s, r = ctx['spec'], ctx['spec']['render']
+    title, sub = r.get('title', s['concept']).upper(), r.get('sub', '').upper()
+    size, title2 = cover_title_size(title), ''
+    words = title.split()
+    if size < 150 and len(words) > 1:
+        k = max(range(1, len(words)), key=lambda i: -abs(len(' '.join(words[:i])) - len(' '.join(words[i:]))))
+        title, title2 = ' '.join(words[:k]), ' '.join(words[k:])
+        size = min(cover_title_size(title), cover_title_size(title2))
+    if sub and cover_text_width(sub, 64) > 960:
+        sub = ''
+    p = run([sys.executable, '-I', os.path.join(TEMPLATE, 'scripts', 'make-cover.py'), mp4, str(ct), cov,
+             '--title', title, '--title2', title2, '--sub', sub, '--size', str(size)])
+    d.append(f'cover (pil): make-cover.py at {ct} s, title size {size} px, rc {p.returncode}')
+
+
+def cover_guides(png, out_jpg):
+    """QC sheet: the cover with the IG safe areas drawn (reel UI, 4:5 and 3:4 grid crops) + the 4:5 crop itself"""
+    from PIL import Image, ImageDraw
+    im = Image.open(png).convert('RGB')
+    g = im.copy()
+    dr = ImageDraw.Draw(g)
+    W, H = im.size
+    for (a, b), col in (((220, H - 420), (0, 224, 255)), (((H - 1350) // 2, (H + 1350) // 2), (255, 61, 127)), (((H - 1440) // 2, (H + 1440) // 2), (124, 255, 107))):
+        dr.rectangle([4, a, W - 5, b], outline=col, width=6)
+    dr.rectangle([W - 150, 220, W - 5, H - 420], outline=(0, 224, 255), width=3)
+    crop = im.crop((0, (H - 1350) // 2, W, (H + 1350) // 2))
+    sheet = Image.new('RGB', (W * 3 + 40, H), (11, 28, 61))
+    sheet.paste(im, (0, 0))
+    sheet.paste(g, (W + 20, 0))
+    sheet.paste(crop, (2 * W + 40, (H - 1350) // 2))
+    sheet.resize((sheet.width // 3, sheet.height // 3)).save(out_jpg, quality=85)
+
+
+def cover_v2(ctx, ct, cov):
+    """FactoryCover still: Anton (template/public/anton.woff2) title auto-fit inside the reel + 4:5 grid safe area, over a CLEAN
+    VILab3D frame (hud:false: no second, built-in title). -> (ok, details, artifacts)"""
+    s, r = ctx['spec'], ctx['spec']['render']
+    d, art = [], {}
+    props = {'title': r.get('title', s['concept']), 'sub': r.get('sub', ''), 'kicker': s['cover']['kicker']}
+    if r['renderer'] == 'vi3d':
+        scene = json.load(open(os.path.join(ctx['out'], 'props.json')))
+        scene['t0'] = round(r['t0'] + ct * scene['rate'], 4)
+        props['scene'] = scene
+        bg = f"clean VILab3D frame (hud off) at play time {scene['t0']} s"
+    else:
+        props['bg'] = frame_data_uri(ctx['mp4'], ct)
+        bg = f'candidate frame at {ct} s'
+    pp = os.path.join(ctx['out'], 'cover.props.json')
+    json.dump(props, open(pp, 'w'))
+    p, wait, secs = remotion_locked('still', FACTORY_ENTRY, 'FactoryCover', cov, pp, ['--frame=0'])
+    if p.returncode or not os.path.exists(cov):
+        d.append(f'cover V2 FAILED rc {p.returncode}: {(p.stderr or p.stdout)[-200:]}')
+        return False, d, art
+    d.append(f'cover V2: FactoryCover still (Anton from template/public/anton.woff2, auto-fit, IG reel + 4:5/3:4 grid safe areas), '
+             f'background {bg}; {secs} s after {wait} s lock wait')
+    gj = os.path.join(ctx['out'], 'cover_safe_areas.jpg')
+    cover_guides(cov, gj)
+    art['cover_safe_areas'] = rel(gj)
+    return True, d, art
+
+
 def g_package(ctx):
     s = ctx['spec']
     out = ctx['out']
@@ -456,47 +682,28 @@ def g_package(ctx):
     open(cp, 'w').write('\n'.join(cap) + '\n')
     art['caption'] = rel(cp)
     d.append('caption DRAFT from hook + concept + CTA + hashtags (needs the brand review: e2a-brand skill)')
-    # SRT placeholder: script lines spread over the target duration by word count (NOT synced: there is no voice)
-    lines = s['_script_lines']
-    tot = sum(len(t.split()) for _, t in lines) or 1
-    t, cues = 0.3, []
-    span = s['duration_s'] - 0.6
-    for _, txt in lines:
-        dt = span * len(txt.split()) / tot
-        cues.append((t, t + dt - 0.05, txt))
-        t += dt
-    sp = os.path.join(out, f"{s['id']}.PLACEHOLDER.srt")
-    with open(sp, 'w') as f:
-        for i, (a, b, txt) in enumerate(cues, 1):
-            f.write(f'{i}\n{srt_time(a)} --> {srt_time(b)}\n{txt}\n\n')
-    art['srt'] = rel(sp)
-    d.append(f'SRT PLACEHOLDER: {len(cues)} cues spread by word count over {s["duration_s"]} s (replace with scripts/make-srt.py after the voice)')
     mp4 = ctx.get('mp4')
     if mp4:
         ct = r.get('cover_t', round(r['candidate_s'] * 0.6, 2))
         cov = os.path.join(out, 'cover.png')
-        if s['identity'].get('kind') == 'e2a':
-            title, sub = r.get('title', s['concept']).upper(), r.get('sub', '').upper()
-            size, title2 = cover_title_size(title), ''
-            words = title.split()
-            if size < 150 and len(words) > 1:   # two lines read bigger than one squeezed line (make-cover --title2)
-                k = max(range(1, len(words)), key=lambda i: -abs(len(' '.join(words[:i])) - len(' '.join(words[i:]))))
-                title, title2 = ' '.join(words[:k]), ' '.join(words[k:])
-                size = min(cover_title_size(title), cover_title_size(title2))
-            if sub and cover_text_width(sub, 64) > 960:
-                sub = ''   # a sub that does not fit is dropped, never cut mid-word (first p2 cover overflowed)
-            p = run([sys.executable, '-I', os.path.join(TEMPLATE, 'scripts', 'make-cover.py'), mp4, str(ct), cov,
-                     '--title', title, '--title2', title2, '--sub', sub, '--size', str(size)])
-            d.append(f'cover: make-cover.py at {ct} s, title size {size} px (fitted to 960 px), rc {p.returncode}')
+        if s['identity'].get('kind') == 'e2a' and s['cover']['engine'] == 'remotion':
+            ok, dd, aa = cover_v2(ctx, ct, cov)
+            d += dd
+            art.update(aa)
+            if not ok:
+                man.append('Cover V2 (FactoryCover) failed: legacy make-cover.py used instead (DejaVu if no Anton TTF)')
+                cover_pil(ctx, mp4, ct, cov, d)
+        elif s['identity'].get('kind') == 'e2a':
+            cover_pil(ctx, mp4, ct, cov, d)
             if s['render']['renderer'] == 'vi3d':
-                man.append('Cover: the VILab3D frame already carries its HUD title; a clean source still (VILab3D hud:false) is a manual step')
+                man.append('Cover (pil engine): the VILab3D frame carries its HUD title under the cover title (use cover.engine remotion)')
         else:
             p = run(['ffmpeg', '-v', 'error', '-y', '-ss', str(ct), '-i', mp4, '-frames:v', '1', cov])
             d.append(f'cover: clean frame at {ct} s (lab brand: make-cover.py would add the E2A logo, so no title card) rc {p.returncode}')
             man.append('Lab-brand cover: title card in the client identity (not automated)')
         if os.path.exists(cov):
             jpg = cov[:-4] + '.jpg'
-            run(['ffmpeg', '-v', 'error', '-y', '-i', cov, '-vf', 'scale=540:-1', '-q:v', '3', jpg])
+            run(['ffmpeg', '-v', 'error', '-y', '-i', cov, '-q:v', '2', jpg])
             os.remove(cov)
             art['cover'] = rel(jpg)
         sh = os.path.join(out, 'contact_sheet.jpg')
@@ -509,7 +716,7 @@ def g_package(ctx):
     return G('PASS', d, art, manual=man)
 
 
-GATES = {'spec': g_spec, 'script': g_script, 'narrator': g_narrator, 'play_validation': g_play_validation, 'camera': g_camera,
+GATES = {'spec': g_spec, 'script': g_script, 'narrator': g_narrator, 'subtitles': g_subtitles, 'mg': g_mg, 'play_validation': g_play_validation, 'camera': g_camera,
          'props': g_props, 'overlay_audit': g_overlay_audit, 'render': g_render, 'post_qc': g_post_qc, 'package': g_package}
 
 
@@ -544,7 +751,7 @@ def summarise(spec, results, t_total):
     by = {r['gate']: r for r in results}
     prep = sum(r['seconds'] for r in results if r['gate'] in GATE_ORDER[:GATE_ORDER.index('render')])
     render = by.get('render', {}).get('seconds', 0)
-    post = sum(r['seconds'] for r in results if r['gate'] in ('post_qc', 'package'))
+    post = sum(r['seconds'] for r in results if r['gate'] in ('post_qc', 'mg', 'package'))
     failed = next((r['gate'] for r in results if r['status'] == 'FAIL'), None)
     reused = []
     for r in results:
@@ -562,7 +769,7 @@ def summarise(spec, results, t_total):
     return {'id': spec['id'], 'verdict': verdict,
             'timings_s': {'total': round(t_total, 1), 'preparation (gates before render)': round(prep, 1), 'render gate': round(render, 1),
                           'render lock wait': by.get('render', {}).get('info', {}).get('lock_wait_s'),
-                          'render (under lock)': by.get('render', {}).get('info', {}).get('render_s'), 'post (qc + package)': round(post, 1)},
+                          'render (under lock)': by.get('render', {}).get('info', {}).get('render_s'), 'post (qc + mg + package)': round(post, 1)},
             'errors_caught': caught, 'waived': [w for r in results for w in r['waived']],
             'expected_not_errors': [x for r in results for x in r['expected']],
             'manual_steps_from_gates': manual, 'manual_steps_always': MANUAL_ALWAYS, 'reused_components': sorted(set(reused))}
@@ -615,9 +822,9 @@ def main(argv=None):
             print('no rendered MP4 in the previous run'); return 1
         ctx['mp4'] = os.path.join(REPO, rg['artifacts']['mp4']) if not os.path.isabs(rg['artifacts']['mp4']) else rg['artifacts']['mp4']
         ctx['frames'] = rg['info']['frames']
-        t_prev = prev['summary']['timings_s']['total'] - prev['summary']['timings_s']['post (qc + package)']
-        results = keep + run_gates(ctx, order=['post_qc', 'package'])
-        for g in results[-2:]:
+        t_prev = prev['summary']['timings_s']['total'] - prev['summary']['timings_s'].get('post (qc + mg + package)', prev['summary']['timings_s'].get('post (qc + package)', 0))
+        results = keep + run_gates(ctx, order=['post_qc', 'mg', 'package'])
+        for g in results[-3:]:
             g['details'].insert(0, '(re-run with --requc on the same MP4)')
         t0 -= t_prev
     else:

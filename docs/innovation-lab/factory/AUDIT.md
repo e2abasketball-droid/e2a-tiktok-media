@@ -60,3 +60,29 @@ stop-on-fail, audio-off findings labelled EXPECTED).
 Findings for other Lab tools (not fixed here, not this project's files): qc2 `BALL_PALM_GAP` false positive on dribbles when the
 V3.3 dump has no `st` state (verified on onemore-b-commit); `euro-a`/`euro-b` have no dribble events (TRAVEL in both validators);
 `horns-rp-b-stay` O5 travel after the catch (ball_state V2 only); `lab-lm-*` 0.04 s double dribble at the drive start.
+
+## Wave C (branch `lab/factory2`, 2026-12-20): gates V2
+
+| gap reported by Wave B | fix | where |
+|---|---|---|
+| cover used DejaVu (no Anton TTF) | **cover V2** = Remotion still `FactoryCover` with **Anton** loaded offline from `template/public/anton.woff2` (via `src/theme.ts`, already in the repo; the `@remotion/google-fonts` Anton module would fetch fonts.gstatic.com, so it is NOT used). Title auto-fit (1 line, or 2 balanced lines when 1 line would be < 150 px; 84-190 px), text box = reel UI safe area ∩ 4:5 grid crop (y 345-1500, x 80-930), logo inside both. `cover_safe_areas.jpg` QC sheet (cover / guides: reel UI, 4:5, 3:4 / the 4:5 crop). `cover.engine: pil` keeps make-cover.py; make-cover.py is also the automatic fallback | `template/src/lab/factory/entry.tsx`, `run_production.cover_v2` |
+| VILab3D cover showed the clip's HUD title under the cover title | cover background = the same VILab3D scene re-rendered **with `hud:false`**, frozen at the cover play time | idem |
+| SRT placeholder, never synced | new **`subtitles` gate** (after narrator): `narrator.audio existing` + `narrator.words` (Scribe / alignment JSON) -> synced SRT, E2A minimal white rules (phrase groups at . ? ! :, at a comma once >= 4 words, at pauses > 0.4 s; <= 9 words, 1-2 lines of <= 28 chars, never ending a forced break on and/the/to..., sentence case with CAPS emphasis lowered, acronyms kept, no markup, no overlap), take-vs-words length check (`WORDS_TAKE_MISMATCH`). Audio off -> PLACEHOLDER file, every cue prefixed `[PLACEHOLDER]` | `tools/lab/factory/subtitles.py` |
+| MG listed, not inserted | new **`mg` gate** (after post_qc, opt-in spec `mg.intro` / `mg.outro`): `FactoryMG` renders one `template/src/lab/mg/intros.tsx` component over a dimmed first/last frame of the candidate (or navy), joined with the concat demuxer **stream copy** when the encodes match (verified: same codec/profile/size/pix_fmt/fps/time_base), else a reported re-encode; frame count checked | `entry.tsx`, `run_production.g_mg` |
+| centre-court logo upside down in P3 | cause: the logo is painted upright for cameras behind the basket (orbit yaw ~180); the smart camera chose yaw 0 (half-court side, basket at the top, `camera3d.ts`) and `onemore-b-commit` has no `courtLook` (the `lab-lm-*` plays already carry `logoFlip: true`, so P2 was upright). Opt-in `render.logo_upright: true` sets the EXISTING engine opt-in `play.courtLook.logoFlip` in the props copy from the mean orbit yaw (flip when abs(mean yaw) < 90). Play files untouched, engine untouched | `run_production.logo_flip_for` |
+| no render benchmark | `tools/lab/factory/render_bench.py` + `docs/innovation-lab/research/C-render-benchmark.md` | |
+
+Gate order now: `spec → script → narrator → subtitles → play_validation → camera → props → overlay_audit → render → post_qc → mg → package`.
+
+### P2 re-run (spec `specs/p2v2-low-man-split.json` = P2 + mg intro/outro + logo_upright + cover V2), measured
+
+| | Wave B P2 | Wave C P2 v2 |
+|---|---|---|
+| first run | STOPPED (2 ERRORs) | STOPPED at play_validation: qc2 now also reports the known 0.04 s hold as `BALL_DOUBLE_DRIBBLE` (after the Wave B merge), which the old `DOUBLE_DRIBBLE` waiver did not match -> 1 spec edit (same reason, new check name). The shipped `p2-low-man-split.json` would stop the same way today |
+| preparation (gates before render) | 22.0 s | 19.6 s (subtitles gate 0.0 s) |
+| render under lock (151 frames, concurrency 2) | 160.4 s (1.06 s/frame) | 185.6 s (1.23 s/frame, load avg ~5 during the run; lock wait 0 s) |
+| post | 8.2 s (qc + package) | 465.4 s = post_qc 18.8 s + mg 251.0 s (2 x 78-frame 2D clips: 33.8 s of render, 214.5 s waiting for the shared lock) + package 195.5 s (cover still 12.0 s after 181.2 s lock wait) |
+| total | - | 670.6 s; of it 395.7 s were lock waits behind other agents' renders |
+| output | silent 5 s candidate | silent 5 s candidate + 10.2 s candidate with MG intro/outro (307 frames, stream copy), cover V2, PLACEHOLDER SRT |
+
+The extra work itself costs ~46 s (2 MG clips + 1 cover still); the rest of the post time is the shared lock.

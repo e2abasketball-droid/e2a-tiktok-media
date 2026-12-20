@@ -197,6 +197,15 @@
     "take": {
      "type": "string",
      "description": "audio: existing -> path of the existing take"
+    },
+    "words": {
+     "type": "string",
+     "description": "audio: existing -> Scribe / alignment words JSON of that take ([{text,start,end}] or {words:[...]}); the subtitles gate builds a synced SRT from it"
+    },
+    "words_offset": {
+     "type": "number",
+     "default": 0,
+     "description": "seconds added to every word time (take start inside the finished video)"
     }
    }
   },
@@ -312,6 +321,11 @@
     "cover_t": {
      "type": "number",
      "minimum": 0
+    },
+    "logo_upright": {
+     "type": "boolean",
+     "default": false,
+     "description": "opt-in: when the camera looks from the half-court side toward the basket (orbit |yaw| < 90), set play.courtLook.logoFlip (existing engine opt-in) so the centre logo reads upright. Default false = unchanged"
     }
    }
   },
@@ -389,6 +403,103 @@
   },
   "notes": {
    "type": "string"
+  },
+  "mg": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "optional MG intro / outro around the candidate (mg gate). Off when absent",
+   "properties": {
+    "intro": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "component"
+     ],
+     "properties": {
+      "component": {
+       "enum": [
+        "IQChallengeIntro",
+        "SeriesOpener",
+        "MistakeVsCorrection",
+        "VisualQuestion",
+        "ConceptReveal",
+        "SurpriseComparison"
+       ],
+       "description": "template/src/lab/mg/intros.tsx component (rendered by template/src/lab/factory/entry.tsx FactoryMG)"
+      },
+      "props": {
+       "type": "object",
+       "description": "props of that component (duration in s defaults to 2.6)"
+      },
+      "plate": {
+       "enum": [
+        "frame",
+        "navy"
+       ],
+       "default": "frame",
+       "description": "frame = dimmed first (intro) / last (outro) frame of the candidate; navy = brand plate"
+      }
+     }
+    },
+    "outro": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "component"
+     ],
+     "properties": {
+      "component": {
+       "enum": [
+        "IQChallengeIntro",
+        "SeriesOpener",
+        "MistakeVsCorrection",
+        "VisualQuestion",
+        "ConceptReveal",
+        "SurpriseComparison"
+       ],
+       "description": "template/src/lab/mg/intros.tsx component (rendered by template/src/lab/factory/entry.tsx FactoryMG)"
+      },
+      "props": {
+       "type": "object",
+       "description": "props of that component (duration in s defaults to 2.6)"
+      },
+      "plate": {
+       "enum": [
+        "frame",
+        "navy"
+       ],
+       "default": "frame",
+       "description": "frame = dimmed first (intro) / last (outro) frame of the candidate; navy = brand plate"
+      }
+     }
+    },
+    "join": {
+     "enum": [
+      "concat"
+     ],
+     "default": "concat",
+     "description": "lossless concat (stream copy) when the encodes match, else a re-encode (reported)"
+    }
+   }
+  },
+  "cover": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "package gate cover options",
+   "properties": {
+    "engine": {
+     "enum": [
+      "remotion",
+      "pil"
+     ],
+     "default": "remotion",
+     "description": "remotion = FactoryCover still (Anton, auto-fit, safe areas, clean 3D background); pil = legacy scripts/make-cover.py"
+    },
+    "kicker": {
+     "type": "string",
+     "default": "E2A BASKETBALL IQ"
+    }
+   }
   }
  }
 }

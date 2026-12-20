@@ -106,13 +106,13 @@ def _fake(status, log, name):
 
 def test_gates_run_in_order_and_stop_on_first_fail():
     log = []
-    plan = {'spec': 'PASS', 'script': 'WARN', 'narrator': 'PASS', 'play_validation': 'FAIL', 'camera': 'PASS', 'props': 'PASS',
-            'overlay_audit': 'PASS', 'render': 'PASS', 'post_qc': 'PASS', 'package': 'PASS'}
+    plan = {'spec': 'PASS', 'script': 'WARN', 'narrator': 'PASS', 'subtitles': 'PASS', 'play_validation': 'FAIL', 'camera': 'PASS',
+            'props': 'PASS', 'overlay_audit': 'PASS', 'render': 'PASS', 'post_qc': 'PASS', 'mg': 'PASS', 'package': 'PASS'}
     gates = {k: _fake(v, log, k) for k, v in plan.items()}
     res = rp.run_gates({}, gates=gates)
-    assert log == ['spec', 'script', 'narrator', 'play_validation']
+    assert log == ['spec', 'script', 'narrator', 'subtitles', 'play_validation']
     assert [r['gate'] for r in res] == rp.GATE_ORDER
-    assert [r['status'] for r in res][3:] == ['FAIL'] + ['NOT_RUN'] * 6
+    assert [r['status'] for r in res][4:] == ['FAIL'] + ['NOT_RUN'] * 7
     assert all(isinstance(r['seconds'], float) or r['seconds'] == 0 for r in res)
 
 
