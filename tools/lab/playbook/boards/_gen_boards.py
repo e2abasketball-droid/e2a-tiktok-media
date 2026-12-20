@@ -7,12 +7,22 @@ Action (generic coaching knowledge, REVIEW_REQUIRED (coach)): high ball screen, 
 LIFTS to the wing. X5/X1 switch. Read = X3 (the strong-side low helper):
   A  X3 sinks to tag the roller  -> kick out to O3 on the lifted wing, catch and shoot
   B  X3 follows the lift          -> the help is gone: hit O5 on the roll, layup
-The board JSON is written WITHOUT meta.court.doc (the editor model), so the Board editor cannot re-open it step by step;
-the pipeline (tools/lab/playbook/pb2v.py) only needs the e2a.playbook/v1 fields.
+Wave E (pb2v2): every board now carries meta.court.doc, the Board editor model, so interactive/playbook re-opens it step by
+step (its importPlaybook returns meta.court.doc as is). The editor code itself makes it: tools/lab/playbook/board_editor.mjs
+runs interactive/playbook/src/court.js headless in node (no copy of the editor logic).
+  * hand-authored boards (valid, broken): meta.court.doc = the editor importer's RECONSTRUCTION (0.6 s step grid; arrows that
+    start mid-step and moves after the shot step are approximated). The e2a.playbook fields stay the hand-authored ones.
+  * pb2v-high-pnr-corner-lift-editor.playbook.json: an EDITOR-NATIVE board = the editor's own Export of a cleaned doc
+    (zero-length via points dropped, the passer holds in the pass step, O1's dribble ends squared to the wing in A).
+    Export -> import -> export is the identity, and it passes pb2v phases 1-4 (tools/tests/test_lab_pb2v.py).
+Needs node (>= 22). The pipeline (tools/lab/playbook/pb2v.py) only reads the e2a.playbook/v1 fields.
 """
 import copy
 import json
+import math
 import os
+import subprocess
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PLAYERS = [{'id': f'O{i}', 'team': 'O'} for i in range(1, 6)] + [{'id': f'X{i}', 'team': 'X'} for i in range(1, 6)]
@@ -100,8 +110,60 @@ def board_broken():
     return pb
 
 
+BRIDGE = os.path.join(os.path.dirname(HERE), 'board_editor.mjs')
+
+
+def editor(cmd, pb):
+    """run the Board editor's own code (court.js, headless) on a board: cmd import -> doc, export -> board, withdoc -> board + doc"""
+    with tempfile.TemporaryDirectory() as td:
+        a, b = os.path.join(td, 'in.json'), os.path.join(td, 'out.json')
+        json.dump(pb, open(a, 'w'))
+        p = subprocess.run(['node', BRIDGE, cmd, a, b], capture_output=True, text=True)
+        if p.returncode:
+            raise RuntimeError(f'board_editor.mjs {cmd}: {p.stderr.strip()}')
+        return json.load(open(b))
+
+
+def clean_doc(doc, squared=None):
+    """make an editor doc that the editor exports to a valid play: drop via points within 5 cm of the previous point or of the
+    arrow end (zero-length legs = repeated track times), the passer HOLDS in the step of his pass (the editor releases the pass
+    at the end of the step, so a moving passer would release mid-stride), optional {branch: {player: spot}} squared-up ends."""
+    for b in doc['branches']:
+        st = b['steps']
+        for k, s in enumerate(st):
+            nx = st[k + 1] if k + 1 < len(st) else None
+            for pid, m in list(s['moves'].items()):
+                pts, prev = [], s['pos'][pid]
+                for v in m.get('via') or []:
+                    if math.dist(v, prev) > 0.05 and (nx is None or math.dist(v, nx['pos'][pid]) > 0.05):
+                        pts.append(v)
+                        prev = v
+                m['via'] = pts
+            if s.get('pass') and nx and s['pass']['from'] in s['moves']:
+                p = s['pass']['from']
+                del s['moves'][p]
+                for j in range(k + 1, len(st)):
+                    st[j]['pos'][p] = list(s['pos'][p])
+        for pid, spot in ((squared or {}).get(b['id']) or {}).items():
+            k = next(i for i, s in enumerate(st) if pid in s['moves'] and s['moves'][pid]['type'] == 'dribble' and
+                     not any(pid in x['moves'] for x in st[i + 1:]))
+            for j in range(k + 1, len(st)):
+                st[j]['pos'][pid] = list(spot)
+    return doc
+
+
+def board_editor_native():
+    doc = editor('import', board_valid())
+    doc = clean_doc(doc, squared={'A': {'O1': [3.3, 6.6]}})
+    doc['name'] = 'High PnR, corner lift: read X3 (editor)'
+    pb = editor('export', {'schema': 'e2a.playbook/v1', 'meta': {'court': {'version': 1, 'doc': doc}}})
+    return pb   # untouched: byte-for-byte what the editor's Export button writes (round trip = identity)
+
+
 if __name__ == '__main__':
-    for name, pb in (('pb2v-high-pnr-corner-lift', board_valid()), ('pb2v-broken-pass-and-travel', board_broken())):
+    for name, pb in (('pb2v-high-pnr-corner-lift', editor('withdoc', board_valid())),
+                     ('pb2v-broken-pass-and-travel', editor('withdoc', board_broken())),
+                     ('pb2v-high-pnr-corner-lift-editor', board_editor_native())):
         p = os.path.join(HERE, name + '.playbook.json')
         json.dump(pb, open(p, 'w'), indent=1)
         print(p)

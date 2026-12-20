@@ -2,6 +2,8 @@
 """E2A Innovation Lab, Wave D "pb2v": PLAYBOOK TO VIDEO, phases 1-5, as one command (limited but working prototype).
 
     python3 -I tools/lab/playbook/pb2v.py <board.playbook.json> --out DIR [--render] [--branch A] [--max-s 6]
+    python3 -I tools/lab/playbook/pb2v.py <board.playbook.json> --out DIR --two-reads [--render]   # Wave E: setup once,
+             MG card "IF X3 SINKS" + branch A, MG card "IF X3 FOLLOWS" + branch B, one shared camera, <= 12 s, silent 9:16
 
 It ORCHESTRATES existing tools; nothing is re-implemented:
   1 board    tools/playbook/schema.py validate_playbook (e2a.playbook/v1 export of interactive/playbook)
@@ -42,7 +44,9 @@ from schema import validate_playbook  # noqa: E402
 
 PHASES = ['board', 'play', 'reads', 'edit', 'factory']
 PHASE_TITLE = {'board': '1 board in', 'play': '2 canonical play + validation', 'reads': '3 reads + teaching overlay',
-               'edit': '4 camera + edit plan', 'factory': '5 factory spec -> candidate'}
+               'edit': '4 camera + edit plan', 'factory': '5 factory spec -> candidate',
+               'two_reads': '4+5 two reads: plan, shared camera, 3 factory runs + MG cards, join'}
+PHASES_TWO = ['board', 'play', 'reads', 'two_reads']
 RIM = (0.0, 1.575)
 THREE_M = 6.75
 DIVERGE_M = 0.3          # m: a player is "different" between two branches beyond this
@@ -583,15 +587,242 @@ def phase_factory(pb, play_info, reads, edit, out, bid, render):
     return st, errs, info
 
 
+# ------------------------------------------------------------------------------------------- two-reads mode (Wave E)
+TWO_MAX_S = 12.0          # whole two-read candidate (setup + card + A + card + B)
+TWO_BUDGET_S = 11.6       # planned seconds (the factory adds one frame per clip, MG cards are rounded to frames)
+CARD_S = (1.2, 0.9)       # MG transition card: preferred, minimum
+SETUP_S = (1.6, 0.8)      # shared setup shown once: preferred, minimum
+TAIL_S = (0.3, 0.1)       # time kept after the finish: preferred, minimum
+CARD_COMPONENT = 'ConceptReveal'   # template/src/lab/mg/intros.tsx, rendered by the factory mg gate (FactoryMG)
+
+
+def cue_phrase(cue, text):
+    """'X3 sinks into the lane ...' -> 'X3 SINKS' (the cue's own verb from the board read text), else 'READ X3'"""
+    w = (text or '').split()
+    if cue and len(w) >= 2 and w[0].upper() == cue.upper():
+        return f'{w[0]} {re.sub(r"[^A-Za-z-]", "", w[1])}'.upper()
+    return f'READ {cue}'.upper() if cue else 'THE READ'
+
+
+def two_reads_plan(pb, reads, durations, budget=TWO_BUDGET_S):
+    """-> plan of the two-read candidate: one shared setup (default branch, ends just before the read), then per branch a card
+    + that branch from the same cut time to its finish. Same cut time and (later) the same camera for both cases (Chicago
+    format: case A / case B with the same overhead). Trims in this order until it fits `budget`: setup start, finish tails,
+    card length; raises ValueError when even the minimums do not fit."""
+    br = [b['id'] for b in pb['branches']]
+    if len(br) != 2:
+        raise ValueError(f'--two-reads needs exactly 2 branches (board has {len(br)})')
+    t_div = reads.get('t_diverge')
+    if t_div is None:
+        raise ValueError('no divergence time between the branches (phase 3)')
+    base = pb.get('default_branch') or br[0]
+    order = [base] + [x for x in br if x != base]
+    t_cut = round(max(0.0, math.floor((t_div - 0.05) * 30) / 30), 3)   # on a frame, before any player differs by > 0.3 m
+    fin = {bid: reads['branches'][bid]['answer_detected'].get('finish_end') or durations[bid] for bid in order}
+    setup, tail, card = SETUP_S[0], TAIL_S[0], CARD_S[0]
+
+    def total():
+        return min(setup, t_cut) + sum(min(durations[b], fin[b] + tail) - t_cut for b in order) + 2 * card
+    while total() > budget + 1e-9:
+        if setup > SETUP_S[1] + 1e-9:
+            setup = max(SETUP_S[1], setup - 0.1)
+        elif tail > TAIL_S[1] + 1e-9:
+            tail = max(TAIL_S[1], tail - 0.1)
+        elif card > CARD_S[1] + 1e-9:
+            card = max(CARD_S[1], card - 0.1)
+        else:
+            raise ValueError(f'the two reads need {total():.2f} s > {budget} s even with the minimum setup/cards: shorten the branches')
+    parts = [{'part': 'setup', 'branch': base, 't0': round(max(0.0, t_cut - setup), 3), 't1': t_cut, 'card': None}]
+    rd = {b['id']: b.get('read') or {} for b in pb['branches']}
+    cue = reads.get('cue')
+    for bid in order:
+        a = reads['branches'][bid]['answer_detected']
+        t1 = round(min(durations[bid], fin[bid] + tail), 3)
+        label = f"IF {cue_phrase(cue, rd[bid].get('cue'))}"
+        parts.append({'part': bid.lower(), 'branch': bid, 't0': t_cut, 't1': t1,
+                      'card': {'component': CARD_COMPONENT, 'props': {'label': label, 'concept': f"{bid} · {a['kind'].upper()}",
+                                                                      'duration': round(card, 2)}, 'plate': 'frame'},
+                      'title': label.capitalize().replace(cue.lower() if cue else '\0', cue or ''),
+                      'sub': f"{bid}: {a['kind']}" + (f" to {a['finisher']}" if a.get('finisher') and a['kind'] in ('kick-out', 'roll', 'pop', 'pass') else
+                                                     (f" by {a['finisher']}" if a.get('finisher') else ''))})
+    for p in parts:
+        p['s'] = round(p['t1'] - p['t0'], 3)
+    planned = round(sum(p['s'] for p in parts) + 2 * card, 3)
+    return {'t_diverge': t_div, 't_cut': t_cut, 'cue': cue, 'order': order, 'card_s': round(card, 2), 'setup_s': parts[0]['s'],
+            'tail_s': round(tail, 2), 'planned_s': planned, 'max_s': TWO_MAX_S, 'parts': parts}
+
+
+def shared_camera(plan, play_info, aspect='9:16', title_top=0.25):
+    """ONE static elevated orbit key for every part (same framing for case A and case B). Searched over the approved elevated
+    family; each candidate is checked by smart_camera.verify on every part; the largest players with 0 % out of the safe area
+    (title band on the whole clip) wins. -> (key, per-part verifier reports, chosen params)"""
+    import smart_camera as sc
+    plays, trks = {}, {}
+    for p in plan['parts']:
+        bid = p['branch']
+        if bid not in plays:
+            path = play_info['branches'][bid]['play']
+            pj = json.load(open(path))
+            trk = sc.Track(sc.dump_frames(path))
+            trk.play = pj
+            plays[bid], trks[bid] = pj, trk
+    hold0 = next((e['player'] for e in plays[plan['order'][0]].get('ball', []) if e['type'] in ('hold', 'dribble')), None)
+    spec = ['ball', 'rim'] + list(dict.fromkeys(x for x in (hold0, plan['cue']) if x))
+    fin = {b: next((e['player'] for e in reversed(plays[b].get('ball', [])) if e['type'] in FINISH), None) for b in plan['order']}
+    spec += [x for x in dict.fromkeys(fin.values()) if x and x not in spec]
+    safe = sc.SAFE[aspect]
+    safe = (safe[0], safe[1], max(safe[2], title_top), safe[3])
+    safe_at = sc.safe_fn(aspect, 1e9, title_top)
+    pts = []
+    for p in plan['parts']:
+        trk, rl = trks[p['branch']], sc.roles(plays[p['branch']], p['t0'], p['t1'])
+        tt = p['t0']
+        while tt <= p['t1'] + 1e-9:
+            pts += [q for _, qs in sc.subject_points(spec, trk, rl, tt, p['t0']) for q in qs]
+            tt += 0.1
+    F = sc.FAMILIES['elevated']
+    best = None
+    for yaw in F['yaws']:
+        for pitch in F['pitches']:
+            for fov in F['fovs']:
+                o = sc.fit_orbit(pts, yaw, pitch, fov, sc.ASPECTS[aspect], safe=safe, z=0.6, dmin=5.0, dmax=40.0)
+                key = {'at': 0.0, 'rig': {'type': 'orbit', 'target': [round(o['target'][0], 3), round(o['target'][1], 3), 0.6],
+                                          'dist': round(o['dist'] * 1.02, 3), 'pitch': pitch, 'yaw': yaw, 'fov': fov}}
+                reps = {}
+                for p in plan['parts']:
+                    reps[p['part']] = sc.verify([key], [[0, p['t0']], [p['s'], p['t1']]], p['s'], trks[p['branch']], plays[p['branch']],
+                                                spec, aspect, safe_at)
+                bad = sum(r['pct_out_safe'] for r in reps.values())
+                px = min(r['player_px_mean'] for r in reps.values())
+                rank = (bad == 0, -bad, yaw == 0, px)
+                if best is None or rank > best[0]:
+                    best = (rank, key, reps, {'yaw': yaw, 'pitch': pitch, 'fov': fov, 'subjects': spec})
+    return best[1], best[2], best[3]
+
+
+def phase_two_reads(pb, play_info, reads, out, render):
+    """phase 4+5 of --two-reads: plan + shared camera, three factory runs (setup, A with its MG card as intro, B with its card),
+    then the factory's lossless concat of the three clips. Without --render the factory runs are planned/validated only."""
+    errs = []
+    durations = {b['id']: float(json.load(open(play_info['branches'][b['id']]['play']))['duration']) for b in pb['branches']}
+    try:
+        plan = two_reads_plan(pb, reads, durations)
+    except ValueError as ex:
+        return 'FAIL', [err('two_reads', 'TWO_READS_PLAN', str(ex), 'Use a board with 2 branches that differ, or shorten them.')], {}
+    key, reps, chosen = shared_camera(plan, play_info)
+    plan['camera'] = {'key': key, 'chosen': chosen, 'verify': {k: {x: v[x] for x in ('pct_out_safe', 'pct_out_frame', 'player_px_mean',
+                                                                                        'player_h_pct_median')} for k, v in reps.items()}}
+    if any(v['pct_out_safe'] > 0 for v in reps.values()):
+        errs.append(err('two_reads', 'SHARED_CAMERA_SAFE', f"the shared camera leaves a subject out of the 9:16 safe area: "
+                        f"{ {k: v['pct_out_safe'] for k, v in reps.items()} } % frames", 'Optional: shorten the parts.', level='WARN'))
+    fdir = os.path.join(out, 'factory2')
+    os.makedirs(fdir, exist_ok=True)
+    for b in pb['branches']:
+        shutil.copyfile(play_info['branches'][b['id']]['play'], os.path.join(fdir, os.path.basename(play_info['branches'][b['id']]['play'])))
+    slug = b2p.slug(pb['id'].replace('lab-board-', '').replace('pb2v-', ''))[:36]
+    runs, clips = [], []
+    for p in plan['parts']:
+        bid = p['branch']
+        bi = reads['branches'][bid]
+        main = os.path.basename(play_info['branches'][bid]['play'])
+        plays = [{'id': os.path.basename(play_info['branches'][x['id']]['play']), 'role': 'main' if x['id'] == bid else 'branch',
+                  'label': f"{x['id']}: {reads['branches'][x['id']]['answer_detected']['kind']}"} for x in pb['branches']]
+        plays.sort(key=lambda q: q['role'] != 'main')
+        setup = p['part'] == 'setup'
+        spec = {
+            'id': f'pb2v2-{slug}-{p["part"]}'[:60],
+            'concept': f"{pb.get('name', pb['id'])}: two reads, part {p['part']} ({reads['summary']})"[:300],
+            'content_type': 'offensive_read', 'format': '9:16', 'duration_s': 30,
+            'script': {'lines': [['hook', f"One screen. Two reads. Watch {plan['cue']}."], ['close', 'Which read do you see first?']]},
+            'plays': plays, 'identity': {'kind': 'e2a'},
+            'camera': {'mode': 'fixed', 'keys': [key]},
+            'narrator': {'voice': 'nathaniel', 'audio': 'off'}, 'music': {'mode': 'none'},
+            'overlays': {'vi_layers': ['roles'] if setup else bi['overlay']['vi_layers'],
+                         'vi_focus': [plan['cue']] if setup else bi['overlay']['focus']},
+            'render': {'renderer': 'vi3d', 'play': main, 't0': p['t0'], 't1': p['t1'], 'candidate_s': p['s'],
+                       'title': f"Read {plan['cue']}" if setup else p['title'],
+                       'sub': 'One screen, two reads' if setup else p['sub'],
+                       'note': 'Board -> video (Lab pb2v2). Coach review required.', 'concurrency': 2, 'logo_upright': True},
+            'validation': {'skeleton': True, 'waivers': []},
+            'cover': {'engine': 'remotion', 'kicker': 'E2A BASKETBALL IQ'},
+            'notes': 'Written by tools/lab/playbook/pb2v.py --two-reads (one part of the two-read candidate).',
+        }
+        if p['card']:
+            spec['mg'] = {'intro': p['card']}
+        sp = os.path.join(fdir, spec['id'] + '.spec.json')
+        json.dump(spec, open(sp, 'w'), indent=1)
+        rd = os.path.join(fdir, 'run-' + p['part'])
+        cmd = [sys.executable, '-I', os.path.join(LAB, 'factory', 'run_production.py'), sp, '--out', rd, '--until', 'mg']
+        if not render:
+            cmd.append('--skip-render')
+        pr = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True)
+        open(os.path.join(rd + '.log'), 'w').write(pr.stdout[-20000:] + '\n--- stderr ---\n' + pr.stderr[-8000:])
+        rj = os.path.join(rd, 'report.json')
+        if not os.path.exists(rj):
+            errs.append(err('two_reads', 'SPEC', (pr.stdout + pr.stderr)[-400:], 'The generated spec was refused: report to the integrator.', bid))
+            return 'FAIL', errs, {'plan': plan, 'runs': runs}
+        rep = json.load(open(rj))
+        g = {x['gate']: x for x in rep['gates']}
+        runs.append({'part': p['part'], 'spec': sp, 'rc': pr.returncode, 'verdict': rep['summary']['verdict'],
+                     'gates': [{'gate': x['gate'], 'status': x['status'], 'seconds': x.get('seconds')} for x in rep['gates']],
+                     'render': (g.get('render') or {}).get('info'), 'mg': (g.get('mg') or {}).get('info')})
+        for x in rep['gates']:
+            if x['status'] == 'FAIL':
+                for e in x['errors']:
+                    errs.append(err('two_reads', e['check'], f"part {p['part']} {x['gate']}: {e['note']}", fix_for(e['check'], e.get('player')),
+                                    bid, e.get('player'), e.get('t0'), locate(branch_by_id(pb, bid), e.get('player'), e.get('t0')), e.get('source')))
+        if pr.returncode == 1:
+            return 'FAIL', errs, {'plan': plan, 'runs': runs}
+        if render:
+            arts = {}
+            for x in rep['gates']:
+                arts.update(x.get('artifacts') or {})
+            clip = arts.get('mp4_mg') or arts.get('mp4')
+            clips.append(clip if os.path.isabs(clip) else os.path.join(REPO, clip))
+    info = {'plan': plan, 'runs': runs}
+    if render:
+        sys.path.insert(0, os.path.join(LAB, 'factory'))
+        import run_production as rp
+        final = os.path.join(out, f'pb2v2-{slug}-TWO_READS_CANDIDATE.mp4')
+        mode, r = rp.concat_clips(clips, final)
+        if r.returncode or not os.path.exists(final):
+            errs.append(err('two_reads', 'CONCAT_FAILED', r.stderr[-300:], 'Report to the integrator (ffmpeg concat).'))
+            return 'FAIL', errs, info
+        st = rp.probe_stream(final)
+        want = sum(int(rp.probe_stream(c).get('nb_frames') or 0) for c in clips)
+        got = int(st.get('nb_frames') or 0)
+        secs = round(got / 30.0, 3)
+        info['candidate'] = {'mp4': final, 'join': mode, 'frames': got, 'expected_frames': want, 'seconds': secs,
+                             'size': f"{st.get('width')}x{st.get('height')}", 'has_audio': st['has_audio']}
+        sheet = os.path.join(out, 'two_reads_contact_sheet.jpg')
+        rp.run(['ffmpeg', '-v', 'error', '-y', '-i', final, '-vf', f"select='not(mod(n\\,{max(1, got // 12)}))',scale=216:-1,tile=6x2",
+                '-frames:v', '1', '-q:v', '4', sheet])
+        if os.path.exists(sheet):
+            info['candidate']['contact_sheet'] = sheet
+        probs = []
+        if got != want:
+            probs.append(f'{got} frames != {want}')
+        if secs > TWO_MAX_S + 1e-6:
+            probs.append(f'{secs} s > {TWO_MAX_S} s')
+        if (st.get('width'), st.get('height')) != (1080, 1920):
+            probs.append(f"size {st.get('width')}x{st.get('height')} is not 9:16 1080x1920")
+        if st['has_audio']:
+            probs.append('has an audio stream (must be silent)')
+        for pmsg in probs:
+            errs.append(err('two_reads', 'TWO_READS_OUTPUT', pmsg, 'Report to the integrator.'))
+    fails = [e for e in errs if e['level'] == 'FAIL']
+    return ('FAIL' if fails else ('WARN' if errs else 'PASS')), errs, info
+
+
 # ------------------------------------------------------------------------------------------- driver + report
-def run(board_path, out, render=False, branch=None, max_s=6.0, until=None):
+def run(board_path, out, render=False, branch=None, max_s=6.0, until=None, two_reads=False):
     os.makedirs(out, exist_ok=True)
     pb = json.load(open(board_path))
     res = {'board': os.path.relpath(os.path.abspath(board_path), REPO) if os.path.abspath(board_path).startswith(REPO) else board_path,
-           'render': render, 'phases': [], 'errors': []}
+           'render': render, 'mode': 'two_reads' if two_reads else 'one_read', 'phases': [], 'errors': []}
     ctx = {}
     stopped = False
-    for ph in PHASES:
+    for ph in (PHASES_TWO if two_reads else PHASES):
         if stopped:
             res['phases'].append({'phase': ph, 'status': 'NOT_RUN', 'seconds': 0})
             continue
@@ -603,6 +834,8 @@ def run(board_path, out, render=False, branch=None, max_s=6.0, until=None):
                 st, errs, info = phase_play(pb, out)
             elif ph == 'reads':
                 st, errs, info = phase_reads(pb, ctx['play'])
+            elif ph == 'two_reads':
+                st, errs, info = phase_two_reads(pb, ctx['play'], ctx['reads'], out, render)
             elif ph == 'edit':
                 bid = branch or pb.get('default_branch') or pb['branches'][0]['id']
                 st, errs, info = phase_edit(pb, ctx['play'], ctx['reads'], out, bid, max_s)
@@ -651,6 +884,22 @@ def to_md(res):
         md += ['', f"## Edit plan (branch {e['branch']}, play {e['t0']}-{e['t1']} s, {e['candidate_s']} s)", '']
         md += [f"- {s['id']} at {s['at']} s for {s['dur']} s: {s['family']} (cut on {s['cut_on']}), subjects {', '.join(s['subjects'])}" for s in e['shots']]
         md.append(f"- camera used: {e['camera']['source']}; checks {json.dumps(e['checks'])}")
+    if by.get('two_reads', {}).get('plan'):
+        t = by['two_reads']
+        pl = t['plan']
+        md += ['', f"## Two reads (read {pl['cue']} at {pl['t_diverge']} s, cut at {pl['t_cut']} s; planned {pl['planned_s']} s <= {pl['max_s']} s)", '',
+               '| part | branch | play time | s | MG card before it |', '|---|---|---|---|---|']
+        md += [f"| {p['part']} | {p['branch']} | {p['t0']}-{p['t1']} | {p['s']} | "
+               + (f"{p['card']['component']} '{p['card']['props']['label']}' / '{p['card']['props']['concept']}' ({p['card']['props']['duration']} s)" if p['card'] else '-')
+               + ' |' for p in pl['parts']]
+        c = pl.get('camera') or {}
+        if c:
+            md += ['', f"Shared camera (same framing for every part): {json.dumps(c['key']['rig'])}; verifier per part: {json.dumps(c['verify'])}"]
+        for r in t.get('runs', []):
+            md.append(f"- factory run {r['part']}: {r['verdict']} (" + ', '.join(f"{g['gate']} {g['status']}" for g in r['gates']) + ')')
+        if t.get('candidate'):
+            md.append(f"- candidate: `{t['candidate']['mp4']}` {t['candidate']['seconds']} s, {t['candidate']['frames']} frames "
+                      f"({t['candidate']['join']}), {t['candidate']['size']}, audio {t['candidate']['has_audio']}")
     if by.get('factory', {}).get('gates'):
         f = by['factory']
         md += ['', '## Factory', '', f"spec `{f['spec']}` · verdict {f['summary'].get('verdict') if f.get('summary') else '?'}", '']
@@ -679,14 +928,16 @@ def main(argv=None):
     ap.add_argument('--render', action='store_true', help='render the silent candidate (under /tmp/lab/render.lock)')
     ap.add_argument('--branch', help='branch to render (default: the board default_branch)')
     ap.add_argument('--max-s', type=float, default=6.0, help='max candidate length in seconds (<= 9)')
-    ap.add_argument('--until', choices=PHASES, help='stop after this phase')
+    ap.add_argument('--until', choices=PHASES + ['two_reads'], help='stop after this phase')
+    ap.add_argument('--two-reads', action='store_true', help='candidate = shared setup once, MG card + branch A, MG card + branch B '
+                    '(same camera, <= 12 s, silent, 9:16); replaces phases 4-5')
     a = ap.parse_args(argv)
     try:
         json.load(open(a.board))
     except (OSError, ValueError) as ex:
         print(f'pb2v: cannot read the board file {a.board}: {ex}')
         return 2
-    res = run(a.board, a.out, a.render, a.branch, min(9.0, a.max_s), a.until)
+    res = run(a.board, a.out, a.render, a.branch, min(9.0, a.max_s), a.until, a.two_reads)
     print_summary(res)
     print(f"report: {os.path.join(a.out, 'PB2V_REPORT.md')}")
     return 0 if res['verdict'] == 'PASS' else 1
