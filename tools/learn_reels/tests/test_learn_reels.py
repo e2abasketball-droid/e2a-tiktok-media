@@ -254,3 +254,20 @@ class TestVertical(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class TestAudioQcPure(unittest.TestCase):
+    def test_stt_words_filters_tags_and_shifts(self):
+        from tools.learn_reels import audio as A
+        raw = [{'text': '[confident', 'type': 'word', 'start': 0, 'end': 0.01}, {'text': ' ', 'type': 'spacing', 'start': 0.01, 'end': 0.1},
+               {'text': 'Help', 'type': 'word', 'start': 0.1, 'end': 0.5}, {'text': 'too', 'type': 'word', 'start': 0.45, 'end': 0.6},
+               {'text': '(laughs)', 'type': 'audio_event', 'start': 0.6, 'end': 0.7}]
+        W = A.stt_words(raw, offset=0.25)
+        self.assertEqual([w['text'] for w in W], ['Help', 'too'])
+        self.assertAlmostEqual(W[0]['start'], 0.35)
+        self.assertLessEqual(W[0]['end'], W[1]['start'])
+
+    def test_word_gaps(self):
+        from tools.learn_reels import qc as Q
+        W = [{'text': 'a', 'start': 0, 'end': 1}, {'text': 'b', 'start': 3.0, 'end': 3.5}, {'text': 'c', 'start': 7.0, 'end': 7.5}]
+        self.assertEqual(Q.word_gaps(W), [[3.5, 7.0]])
