@@ -40,7 +40,7 @@ norm = lambda s: re.sub('[^a-z0-9]', '', s.lower())
 import sys as _sys  # noqa: E402
 _sys.path.insert(0, os.path.join(T, 'learn', 'tools'))
 from v3map import remap_pauses  # noqa: E402
-_S3 = json.load(open(os.path.join(D, 'script.json')))
+_S3 = json.load(open(os.path.join(D, 'script.V4.json')))   # V5: the V4 lines of the take; the V5 lines are inserted after the fit (_v5_insert.py)
 WORDS = 'e2al013.words.json'
 if _S3.get('v3_map'):
     RAW = os.path.join(T, 'public/e2al013/take-raw.v3.flac')     # lossless copy of v3_splice.py's take-raw.v3.wav (tracked in git)
@@ -74,7 +74,7 @@ def quietest(x, a, b, win=0.02):
 
 
 def main():
-    lines = json.load(open(os.path.join(D, 'script.json')))['lines']
+    lines = json.load(open(os.path.join(D, 'script.V4.json')))['lines']
     words = json.load(open(os.path.join(D, WORDS)))
     x = load(RAW)
     sil = silences(RAW)

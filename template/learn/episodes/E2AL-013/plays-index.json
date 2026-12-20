@@ -127,6 +127,8 @@
    "windup": 0.5,
    "p_skip": 1.0,
    "p_skip_c": 2.1,
+   "stunt": 2.0,
+   "recover": 3.577,
    "arrive": 2.536,
    "contest": 2.55,
    "p_swing": 3.4,
@@ -167,7 +169,7 @@
  },
  "e2al13-rebbad": {
   "title": "E2AL-013 ch9: rebounding after a trap (no box-out)",
-  "duration": 7.622,
+  "duration": 9.016,
   "marks": {
    "start": 0.0,
    "p_out": 1.0,
@@ -175,11 +177,12 @@
    "shot": 2.7,
    "rim": 3.75,
    "miss": 2.7,
-   "reb": 5.074,
-   "layup": 6.022,
-   "layup_in": 6.422,
-   "gather": 5.424,
-   "end": 7.622
+   "reb": 4.65,
+   "p_kick": 5.4,
+   "p_kick_c": 6.246,
+   "second": 6.746,
+   "second_in": 7.816,
+   "end": 9.016
   }
  },
  "e2al13-static": {

@@ -88,73 +88,73 @@
   },
   {
    "play": "e2al13-hpin",
-   "check": "pressure on the ball at 3.6s (O5)",
+   "check": "pressure on the ball at 3.5s (O5)",
    "pass": true,
    "info": "1.01 m"
   },
   {
    "play": "e2al13-hpin",
-   "check": "someone within 3.0 m of the rim at 3.6s",
+   "check": "someone within 3.0 m of the rim at 3.5s",
    "pass": true,
    "info": "0.78 m"
   },
   {
    "play": "e2al13-hpin",
-   "check": "pressure on the ball at 5.9s (O1)",
+   "check": "pressure on the ball at 5.8s (O1)",
    "pass": true,
    "info": "1.10 m"
   },
   {
    "play": "e2al13-hpin",
-   "check": "someone within 3.0 m of the rim at 5.9s",
+   "check": "someone within 3.0 m of the rim at 5.8s",
    "pass": true,
    "info": "1.19 m"
   },
   {
    "play": "e2al13-skipw",
-   "check": "pressure on the ball at 3.2s (O3)",
+   "check": "pressure on the ball at 3.3s (O3)",
    "pass": true,
    "info": "1.49 m"
   },
   {
    "play": "e2al13-skipw",
-   "check": "someone within 3.0 m of the rim at 3.2s",
+   "check": "someone within 3.0 m of the rim at 3.3s",
    "pass": true,
    "info": "2.43 m"
   },
   {
    "play": "e2al13-skipw",
-   "check": "pressure on the ball at 5.4s (O1)",
+   "check": "pressure on the ball at 5.5s (O1)",
    "pass": true,
    "info": "1.31 m"
   },
   {
    "play": "e2al13-skipw",
-   "check": "someone within 3.0 m of the rim at 5.4s",
+   "check": "someone within 3.0 m of the rim at 5.5s",
    "pass": true,
    "info": "1.19 m"
   },
   {
    "play": "e2al13-skipcgood",
-   "check": "pressure on the ball at 3.2s (O5)",
+   "check": "pressure on the ball at 3.3s (O5)",
    "pass": true,
    "info": "1.30 m"
   },
   {
    "play": "e2al13-skipcgood",
-   "check": "someone within 3.0 m of the rim at 3.2s",
+   "check": "someone within 3.0 m of the rim at 3.3s",
    "pass": true,
    "info": "0.98 m"
   },
   {
    "play": "e2al13-skipcgood",
-   "check": "pressure on the ball at 5.3s (O3)",
+   "check": "pressure on the ball at 5.4s (O3)",
    "pass": true,
    "info": "1.06 m"
   },
   {
    "play": "e2al13-skipcgood",
-   "check": "someone within 3.0 m of the rim at 5.3s",
+   "check": "someone within 3.0 m of the rim at 5.4s",
    "pass": true,
    "info": "2.43 m"
   },

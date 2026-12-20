@@ -507,11 +507,45 @@ def build(words, voice, music=None):
         pins([('X2', 'ALREADY INSIDE', W(31, 'already') - 0.1, W(31, 'closes') - 0.1, 'gold'), ('X2', 'CLOSES OUT SHORT', W(31, 'closes') - 0.1, t1, 'gold')]), g=W(31, 'left') - 0.2, rate=0.7)
     item('caption', W(31, 'everyone'), t1 + 0.1, text='EVERYONE SLIDES')
     t0 = cut['c8c']
+    cut['c8s'] = c('32+1')
+    t1 = cut['c8s']
+    # V5: the corner read now ends on X5's arrival; the stunt of the near wing is explained in the slow replay that follows
+    seg('08-corner', t0, t1, 'skipcgood', msg['windup'] - 0.4, msg['arrive'] + 0.8, CAM_MAIN,
+        [ring('X5', W(32, 'baseline') - 0.2, t1, GOLD, 1.0, True), route('X5', msg['windup'], msg['arrive'], W(32, 'sprints') - 0.3, t1, GOLD, True)] + passes('skipcgood', 0, msg['p_skip'] + 0.1, t0, t1),
+        pins([('X5', 'SPRINTS THE BASELINE', W(32, 'sprints') - 0.1, W(32, 'arrives') - 0.1, 'gold'), ('X5', 'HIGH HANDS', W(32, 'arrives'), t1, 'gold')]), g=W(32, 'baseline') - 0.5, rate=1.0)
+    # ---- V5 (owner 20 Dec 2026): skip straight to the corner = the near (left) wing STUNTS (a short fake of help at the
+    # catcher, hands up, the shooter hesitates), X5 makes the real CLOSEOUT, the wing recovers to his own area.
+    # Indicators: STUNT = white dashed out-and-back path + white pin; CLOSEOUT = gold solid path + gold pin (the same
+    # colour language as the rest of the lesson: gold = the defender doing the teaching point)
+    A, B, Cc = '32+1', '32+2', '32+3'
+    t0 = cut['c8s']
+    cut['c8v'] = c(Cc)
+    t1 = cut['c8v']
+    cc = msg['p_skip_c']
+    rm = [(t0, msg['p_skip'] - 0.35), (S(A) + 0.2, msg['p_skip'] - 0.3), (W(A, 'fakes'), cc - 0.4), (W(A, 'hands'), cc + 0.02),
+          (W(B, 'baseline'), msg['arrive']), (W(B, 'goes') - 0.1, msg['arrive'] + 0.08), (W(B, 'area') + 0.5, msg['recover'] + 0.15),
+          (t1, msg['recover'] + 0.3)]
+    add('08-stunt', t0, 'skipcgood', RM(t0, t1, rm), [key(t0, CAM_CLOSE_L), key(t1, push(CAM_CLOSE_L, 0.97), 'linear')],
+        markers(t0, t1) + passes('skipcgood', 0, msg['p_skip'] + 0.1, t0, W(A, 'shooter'))
+        + [route('X2', msg['p_skip'] + 0.1, msg['recover'], S(A), t1, WHITE, True),
+           {**route('X5', msg['windup'], msg['arrive'], W(A, 'hands'), t1, GOLD, False), 'consume': False},   # the whole closeout path, solid gold
+           ring('O5', W(A, 'shooter'), W(B, 'there'), WHITE, 0.9)],
+        pins([('X2', 'NEAR WING', S(A), W(A, 'fakes') - 0.15, 'white'), ('X2', 'STUNT · FAKE HELP', W(A, 'fakes') - 0.1, W(B, 'goes') - 0.15, 'white'),
+              ('X5', 'CLOSEOUT', W(B, 'baseline') - 0.1, t1, 'gold'), ('X2', 'BACK TO HIS AREA', W(B, 'goes') - 0.1, t1, 'white')]))
+    item('badge', t0 + 0.05, t1, text='SLOW MOTION')
+    item('caption', W(A, 'shooter'), S(B) - 0.1, text='ONE STEP · HANDS UP')
+    item('caption', S(B), W(B, 'goes') - 0.1, text='THE SHOOTER HESITATES', sub='time for the baseline defender')
+    item('caption', W(B, 'goes'), t1 + 0.1, text='THE WING RECOVERS')
+    t0 = cut['c8v']
     cut['c8l'] = c(33)
     t1 = cut['c8l']
-    seg('08-corner', t0, t1, 'skipcgood', msg['windup'] - 0.4, msg['p_swing_c'] + 0.5, CAM_MAIN,
-        [ring('X5', W(32, 'baseline') - 0.2, t1, GOLD, 1.0, True), route('X5', msg['windup'], msg['arrive'], W(32, 'sprints') - 0.3, t1, GOLD, True)] + passes('skipcgood', 0, 99, t0, t1),
-        pins([('X5', 'SPRINTS THE BASELINE', W(32, 'sprints') - 0.1, W(32, 'arrives') - 0.1, 'gold'), ('X5', 'HIGH HANDS', W(32, 'arrives'), t1, 'gold')]), g=W(32, 'baseline') - 0.5, rate=1.0)
+    pv = msg['p_skip'] + 0.05
+    still('08-stuntvs', t0, t1, 'skipcgood', pv, CAM_PANEL,
+          [route('X2', pv, msg['recover'], t0, t1, WHITE, True), {**route('X5', msg['windup'], msg['arrive'], t0, t1, GOLD, False), 'consume': False}],
+          pins([('X2', 'STUNT = FAKE', W(Cc, 'stunt') - 0.1, t1, 'white'), ('X5', 'CLOSEOUT = REAL', W(Cc, 'closeout') - 0.1, t1, 'gold')]))
+    item('point', t0 + 0.1, t1 + 0.3, heading='Skip to the corner', items=[
+        {'text': 'Stunt: near wing, one step, back', 'at': r3(W(Cc, 'stunt') - 0.1), 'tone': 'white'},
+        {'text': 'Closeout: the baseline defender', 'at': r3(W(Cc, 'closeout') - 0.1)}])
     t0 = cut['c8l']
     cut['c8r'] = c(34)
     t1 = cut['c8r']
@@ -567,7 +601,7 @@ def build(words, voice, music=None):
         (40, 14, 'trapsoft', ms['p_corner'] - 0.2, ms['layup_in'] + 0.2, 'ctrap', mc['p_corner'] - 0.2, mc['trap'] + 1.0, 'A SOFT TRAP', 'CLOSE THE GAP', 'X4', 'X4', CAM_CLOSE),
         (41, 11, 'hpbad', mhb['p_wing'] - 0.2, mhb['p_flash_c'] + 0.6, 'hpgood', mhg['flash'] - 0.2, mhg['deny'] + 1.0, 'THE MIDDLE WATCHES THE BALL', 'SEE BALL AND CUTTER', 'X3', 'X3', CAM_MAIN),
         (42, 11, 'skipclate', msl['p_skip'] - 0.2, msl['shot_in'] + 0.2, 'skipcgood', msg['windup'] - 0.2, msg['arrive'] + 0.6, 'THE BASELINE STAYS HOME', 'LEAVE ON THE PASS', 'X5', 'X5', CAM_MAIN),
-        (43, 7, 'rebbad', mrb['miss'] - 0.2, mrb['layup_in'] + 0.2, 'reb', mr['miss'] - 0.1, mr['reb'] + 0.15, 'NO BOX-OUT', 'FIND A BODY', 'O5', 'X5', CAM_MAIN),
+        (43, 7, 'rebbad', mrb['miss'] - 0.2, mrb['second_in'] + 0.2, 'reb', mr['miss'] - 0.1, mr['reb'] + 0.15, 'NO BOX-OUT', 'FIND A BODY', 'O5', 'X5', CAM_MAIN),
     ]
     cut['m1'] = r3(W(39, 'A') - 0.15)
     for i, (k, wi, pb, b0, b1, pg, g0, g1, lb, lg, rb, rg, cm) in enumerate(MIS):

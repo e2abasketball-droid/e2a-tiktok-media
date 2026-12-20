@@ -272,6 +272,9 @@ def skipw():
 
 
 
+STUNT_PT, RECOVER_PT = (-3.95, 3.05), (-4.85, 4.45)      # V5 stunt of the near wing (coach frame)
+
+
 def skipc(mode):
     good = mode == 'good'
     p = P131(f'e2al13-skipc{mode}', f'E2AL-013 ch8: skip to the far corner, baseline defender {"leaves early" if good else "leaves late"}', concept=C)
@@ -287,7 +290,18 @@ def skipc(mode):
     lc = dict(Z('L_CORNER'))
     if good:
         # X5 reads the passer's wind-up and sprints the baseline; everybody else slides to the left-corner picture
-        p.zone(t, {k: v for k, v in lc.items() if k != 'X5'}, catch=c, only={'X1', 'X2', 'X3', 'X4'})
+        p.zone(t, {k: v for k, v in lc.items() if k not in ('X5', 'X2')}, catch=c, only={'X1', 'X3', 'X4'})
+        # V5 (owner 20 Dec): the near (left) wing STUNTS: a short, realistic fake of help at the catcher while the ball is
+        # in the air, hands up at the catch (the shooter hesitates), then he recovers to his own job, the wing (O3) and
+        # the pass back. He never leaves his area: the stunt point is ~3.4 m from the catcher (one step + hands, he never leaves his lane), the recovery ends 2.5 m from O3.
+        # The definitive closeout belongs to X5.
+        p.move('X2', r3(t + 0.12), [STUNT_PT], 'run', vmax=4.6, tag='stunt')
+        p.act('X2', {'type': 'closeout', 'face': 'O5', 'from': r3(c - 0.3), 'to': r3(c + 0.3)})
+        p.mark('stunt', r3(c - 0.1))
+        p.move('X2', r3(c + 0.32), [RECOVER_PT], 'run', vmax=4.2, tag='stunt recover')
+        p.act('X2', {'type': 'face', 'face': 'O3', 'from': r3(c + 0.32), 'to': r3(c + 1.3)})
+        p.mark('recover', r3(p.m['X2'].t))
+        p.claim(type='near', a='X2', b='O5', at='stunt', max=3.7, says='the near wing fakes help at the catcher')
         # V3: leaves on the wind-up (0.5 s before the release), sprints the baseline and arrives short, hands high, as the
         # catch turns into a shot: the shot is CONTESTED (not a deflection), the corner swings it
         p.move('X5', r3(t - 0.5), [(-5.45, 0.95)], 'closeout', vmax=5.5, tag='baseline sprint')
@@ -348,14 +362,24 @@ def reb(mode):
         catch_x(p, 'X2', 'X1', to, c2)
         p.dribble('X2', r3(c2 + 0.35), r3(c2 + 2.2), [(-3.9, 11.2)], kind='jog', mark='run')
         return reg(p, end=c2 + 2.4)
-    # no box-out: everybody turns to watch the ball, O5 walks in and takes it
+    # no box-out: everybody turns to watch the ball, O5 steps in and takes it
+    # V5 (owner 20 Dec, 5:40/5:42): O5 no longer runs under the backboard and through X5, and the rebound no longer
+    # floats 1.3 s (it read as leaving the court). O5 takes two steps forward to the ball-side block, eyes on the miss,
+    # jumps and catches it at the apex. The second chance is a kick-out to the shooter for a SECOND SHOT (the v33 rig
+    # has one jump clip per player: a rebound jump + a put-back layup by the same player dropped the rebound jump and
+    # the ball never reached his hands). The chaser sank to watch the rebound: nobody finds a body, O1 is open again.
     for x in ('X5', 'X3', 'X4', 'X2'):
         p.act(x, {'type': 'face', 'face': 'rim', 'from': r3(rel), 'to': r3(rim + 1.2)})  # watch the shot (a 'ball' look recursed in the v33 rig)
-    p.move('O5', r3(rel + 0.2), [(-2.0, 1.0), (0.0, 0.75), (1.0, 1.45)], 'run', vmax=3.6, tag='free')
-    p.act('O5', {'type': 'face', 'face': 'rim', 'from': r3(rel + 0.5), 'to': r3(rim + 1.5)})   # eyes on the miss while he walks in
-    cr = p.rebound('O5', r3(max(rim + 0.7, p.m['O5'].t + 0.05)), H=0.3)
+    p.move('X1', r3(rel + 0.4), [(-1.25, 6.0)], 'jog', vmax=2.4, tag='watches the rebound')
+    p.act('X1', {'type': 'face', 'face': 'rim', 'from': r3(rel + 0.4), 'to': r3(rim + 1.4)})
+    p.move('O5', r3(rel + 0.75), [(-2.1, 2.05)], 'jog', vmax=2.6, tag='free')
+    p.act('O5', {'type': 'face', 'face': 'rim', 'from': r3(rel + 0.35), 'to': r3(rim + 0.2)})   # eyes on the miss
+    cr = p.rebound('O5', r3(max(rim + 0.9, p.m['O5'].t + 0.05)), H=0.25)
     p.claim(type='open', player='O5', at='reb', min=0.9, says='no body on him: free offensive rebound')
-    p.layup('O5', r3(cr + 0.35), finish=(0.55, 1.4))
+    tk = r3(cr + 0.75)
+    c2 = p.pass_('O5', 'O1', tk, mark='p_kick')
+    p.claim(type='open', player='O1', at='p_kick_c', min=2.0, says='the chaser watched the rebound: open second shot')
+    s_in = p.shot('O1', r3(c2 + 0.5), three=True, mark='second')
     return reg(p)
 
 

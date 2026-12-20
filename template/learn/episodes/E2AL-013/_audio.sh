@@ -13,6 +13,9 @@ python3 learn/tools/splice_edge_fix.py --voice public/e2al013/voice.wav --take p
   --min-burst 0.01 --tail-floor -75 --faded-remnants
 cp /tmp/e2al13/voice.fixed.wav public/e2al013/voice.wav
 python3 learn/tools/splice_edge_audit.py public/e2al013/voice.wav --words learn/episodes/E2AL-013/e2al013.fit.words.json --min-burst 0.01
+# V5 (owner 20 Dec 2026): insert the near-wing STUNT explanation (one continuous patch take, 157 cr) after line 32.
+# The V4 fit above is unchanged; the insert moves the later words and writes curve.json from curve.V4.json.
+python3 learn/episodes/E2AL-013/_v5_insert.py
 python3 learn/episodes/E2AL-013/_gen-e2al013.py --voice e2al013/voice.wav --out /tmp/e2al13/props-v.json --meta /tmp/e2al13/meta.json > /dev/null
 DUR=$(python3 -c "import json;print(json.load(open('/tmp/e2al13/meta.json'))['duration'])")
 CH1=$(python3 -c "import json;print(json.load(open('/tmp/e2al13/meta.json'))['cuts']['ch2'])")

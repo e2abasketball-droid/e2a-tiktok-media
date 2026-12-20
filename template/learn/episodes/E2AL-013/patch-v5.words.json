@@ -1,0 +1,344 @@
+[
+{
+"text": "The",
+"start": 0.08,
+"end": 0.16,
+"pline": 0
+},
+{
+"text": "left",
+"start": 0.24,
+"end": 0.48,
+"pline": 0
+},
+{
+"text": "wing",
+"start": 0.56,
+"end": 0.72,
+"pline": 0
+},
+{
+"text": "helps",
+"start": 0.88,
+"end": 1.2,
+"pline": 0
+},
+{
+"text": "him.",
+"start": 1.32,
+"end": 1.72,
+"pline": 0
+},
+{
+"text": "While",
+"start": 2.0,
+"end": 2.16,
+"pline": 0
+},
+{
+"text": "the",
+"start": 2.24,
+"end": 2.32,
+"pline": 0
+},
+{
+"text": "ball",
+"start": 2.4,
+"end": 2.48,
+"pline": 0
+},
+{
+"text": "is",
+"start": 2.56,
+"end": 2.64,
+"pline": 0
+},
+{
+"text": "in",
+"start": 2.72,
+"end": 2.8,
+"pline": 0
+},
+{
+"text": "the",
+"start": 2.84,
+"end": 2.88,
+"pline": 0
+},
+{
+"text": "air,",
+"start": 2.96,
+"end": 3.36,
+"pline": 0
+},
+{
+"text": "he",
+"start": 3.48,
+"end": 3.6,
+"pline": 0
+},
+{
+"text": "fakes",
+"start": 3.68,
+"end": 3.92,
+"pline": 0
+},
+{
+"text": "help",
+"start": 4.0,
+"end": 4.24,
+"pline": 0
+},
+{
+"text": "at",
+"start": 4.28,
+"end": 4.32,
+"pline": 0
+},
+{
+"text": "the",
+"start": 4.36,
+"end": 4.4,
+"pline": 0
+},
+{
+"text": "shooter:",
+"start": 4.48,
+"end": 5.2,
+"pline": 0
+},
+{
+"text": "one",
+"start": 5.28,
+"end": 5.36,
+"pline": 0
+},
+{
+"text": "quick",
+"start": 5.44,
+"end": 5.6,
+"pline": 0
+},
+{
+"text": "step,",
+"start": 5.76,
+"end": 6.16,
+"pline": 0
+},
+{
+"text": "hands",
+"start": 6.24,
+"end": 6.48,
+"pline": 0
+},
+{
+"text": "up.",
+"start": 6.56,
+"end": 7.12,
+"pline": 0
+},
+{
+"text": "The",
+"start": 7.16,
+"end": 7.2,
+"pline": 1
+},
+{
+"text": "shooter",
+"start": 7.28,
+"end": 7.6,
+"pline": 1
+},
+{
+"text": "hesitates,",
+"start": 7.72,
+"end": 8.4,
+"pline": 1
+},
+{
+"text": "and",
+"start": 8.44,
+"end": 8.48,
+"pline": 1
+},
+{
+"text": "the",
+"start": 8.56,
+"end": 8.64,
+"pline": 1
+},
+{
+"text": "baseline",
+"start": 8.88,
+"end": 9.12,
+"pline": 1
+},
+{
+"text": "defender",
+"start": 9.2,
+"end": 9.6,
+"pline": 1
+},
+{
+"text": "gets",
+"start": 9.76,
+"end": 9.92,
+"pline": 1
+},
+{
+"text": "there.",
+"start": 10.04,
+"end": 10.48,
+"pline": 1
+},
+{
+"text": "The",
+"start": 10.52,
+"end": 10.56,
+"pline": 1
+},
+{
+"text": "wing",
+"start": 10.64,
+"end": 10.88,
+"pline": 1
+},
+{
+"text": "goes",
+"start": 10.96,
+"end": 11.2,
+"pline": 1
+},
+{
+"text": "straight",
+"start": 11.4,
+"end": 11.6,
+"pline": 1
+},
+{
+"text": "back",
+"start": 11.68,
+"end": 11.76,
+"pline": 1
+},
+{
+"text": "to",
+"start": 11.84,
+"end": 11.92,
+"pline": 1
+},
+{
+"text": "his",
+"start": 12.0,
+"end": 12.08,
+"pline": 1
+},
+{
+"text": "own",
+"start": 12.16,
+"end": 12.24,
+"pline": 1
+},
+{
+"text": "area.",
+"start": 12.32,
+"end": 12.96,
+"pline": 1
+},
+{
+"text": "The",
+"start": 13.04,
+"end": 13.12,
+"pline": 2
+},
+{
+"text": "stunt",
+"start": 13.2,
+"end": 13.6,
+"pline": 2
+},
+{
+"text": "is",
+"start": 13.68,
+"end": 13.76,
+"pline": 2
+},
+{
+"text": "a",
+"start": 13.84,
+"end": 13.92,
+"pline": 2
+},
+{
+"text": "fake.",
+"start": 14.0,
+"end": 14.64,
+"pline": 2
+},
+{
+"text": "The",
+"start": 14.72,
+"end": 14.8,
+"pline": 2
+},
+{
+"text": "closeout",
+"start": 14.96,
+"end": 15.36,
+"pline": 2
+},
+{
+"text": "is",
+"start": 15.48,
+"end": 15.6,
+"pline": 2
+},
+{
+"text": "real,",
+"start": 15.76,
+"end": 16.08,
+"pline": 2
+},
+{
+"text": "and",
+"start": 16.12,
+"end": 16.16,
+"pline": 2
+},
+{
+"text": "it",
+"start": 16.24,
+"end": 16.32,
+"pline": 2
+},
+{
+"text": "belongs",
+"start": 16.52,
+"end": 16.72,
+"pline": 2
+},
+{
+"text": "to",
+"start": 16.76,
+"end": 16.8,
+"pline": 2
+},
+{
+"text": "the",
+"start": 16.88,
+"end": 17.04,
+"pline": 2
+},
+{
+"text": "baseline",
+"start": 17.24,
+"end": 17.44,
+"pline": 2
+},
+{
+"text": "defender.",
+"start": 17.52,
+"end": 18.24,
+"pline": 2
+}
+]
