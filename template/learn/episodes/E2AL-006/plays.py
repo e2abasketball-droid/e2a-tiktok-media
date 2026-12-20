@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """E2A LEARN 006 - BREAKING A 1-2-1-1 DIAMOND PRESS: every play of the lesson (game speed; the edit remaps time).
 
-Built with learn/lib/pressbreak.py (offence kit) on the E2AL-005 full-court system: learn/lib/fullcourt.py (FIBA full
+Built with learn/lib/pressbreak.py (offense kit) on the E2AL-005 full-court system: learn/lib/fullcourt.py (FIBA full
 court, throw-in from out of bounds) and learn/lib/press.py (1-2-1-1 diamond, ONE rule set: SET / CORNER trap / BACK /
 SIDE / MIDDLE / SKIP / LONG / BROKEN). The defenders always run those rules; where a lesson needs a defensive choice
 ("the middle defender jumps the flash", "the weak wing is late", "the safety steps up") it is a timing or target
 override of the same rule, logged in learnMeta.press.
 
 Numbering (every play): O4 thrower-in, O1 right receiver, O2 left receiver, O3 middle, O5 deep. X1-X5 = D1-D5 (E2AL-005).
-Coach frame: offence attacks y = 0, centre line y = 14, throw-in from behind y = 28, sx > 0 = right.
+Coach frame: offense attacks y = 0, center line y = 14, throw-in from behind y = 28, sx > 0 = right.
 
   python3 learn/episodes/E2AL-006/plays.py        -> template/tactical/plays/e2al6-*.json (+ plays-index.json)
 """
@@ -16,7 +16,8 @@ import json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', '..', 'lib'))
-from playkit import r3  # noqa: E402
+from playkit import r3, PLAYS_DIR  # noqa: E402
+from flightcap import cap_flights  # noqa: E402
 from pressbreak import setup_pb, S, vcut, flash, step_in, ALIGN  # noqa: E402
 
 ALL = {}
@@ -27,7 +28,10 @@ TRAPC = (5.6, 23.3)          # sideline catch that gets trapped (not in the corn
 def reg(p, **meta):
     p.finish(**({'end': meta.pop('end')} if 'end' in meta else {}))
     ALL[p.pid] = {'title': p.title, 'duration': p.END, 'marks': p.marks, **meta}
-    p.write()
+    d = p.write()
+    # V3 (2026-12-13, owner audit S-HIGHPASS / SYS-2): no pass peaks above its authorised height in the v33 render
+    if cap_flights(d, chest_cap=2.35, extra_marks=p.marks):   # SYS-2: chest/bounce <= 2.4 m
+        json.dump(d, open(os.path.join(PLAYS_DIR, p.pid + '.json'), 'w'), indent=1)
     return p
 
 
@@ -185,7 +189,7 @@ def middle_play(pid, title, read):
         p.move('O2', c2, [(-5.0, 10.6)], 'run')
         p.move('O5', c2, [(5.3, 9.6)], 'run')
         end = d0 + 2.6
-    else:   # r3: the defence collapses on the middle -> reverse to the far side
+    else:   # r3: the defense collapses on the middle -> reverse to the far side
         p.press(t2, 'MIDDLE', 1, over={'X4': (1.0, 18.4), 'X1': (0.0, 20.6), 'X3': (-0.4, 18.9), 'X2': (2.6, 20.2), 'X5': (0.0, 9.0)},
                 kinds={'X1': 'run'})
         t3 = r3(c2 + 0.9)
@@ -293,6 +297,8 @@ def c7_reverse(pid='e2al6-c7-reverse', title='E2AL-006 ball reversal: back to th
     c2 = p.pass_('O1', 'O4', t2, 'chest', mark='back')
     p.press(t2, 'BACK', 1, over={'X3': (2.0, 23.9), 'X1': (-1.7, 22.6), 'X2': (5.6, 19.9), 'X4': (0.2, 19.6), 'X5': (0.0, 9.5)},
             kinds={'X3': 'run'}, react={'X1': 0.9})
+    if passive:   # V3: the earlier (apex-capped) catch moved the 1.5 s windows: D5 keeps shading while the ball is held
+        p.move('X5', r3(c2 + 0.4), [(-0.5, 9.8)], 'shuffle', tag='shade')
     t3 = r3(c2 + (1.0 if not passive else 1.3))
     c3 = p.pass_('O4', 'O2', t3, 'chest', mark='across')
     p.mark('eight_start', c)
@@ -313,6 +319,7 @@ def c7_reverse(pid='e2al6-c7-reverse', title='E2AL-006 ball reversal: back to th
         p.move('O4', c3, [(0.4, 25.4)], 'adjust')
         c4 = p.pass_('O2', 'O4', t4, 'chest', mark='back2')
         p.press(t4, 'BACK', -1, over={'X1': (-0.2, 23.0), 'X3': (-2.8, 22.6), 'X2': (2.8, 22.0), 'X4': (0.2, 19.6), 'X5': (0.0, 9.6)})
+        p.move('X3', r3(c4 + 0.45), [(-2.4, 22.9)], 'shuffle', tag='closer')   # V3: active while the ball is held
         t5 = r3(c4 + 1.5)
         c5 = p.pass_('O4', 'O1', t5, 'chest', mark='side3')
         p.press(t5, 'CORNER', 1, over={'X2': (4.4, 20.0), 'X1': (2.6, 23.2), 'X3': (1.5, 20.0), 'X4': (3.6, 17.2), 'X5': (1.8, 9.8)})
@@ -445,7 +452,7 @@ def p2_reversal():
 
 
 def p3_trap():
-    p = setup_pb('e2al6-p3-trap', 'E2AL-006 possession 3: escape the completed trap, then half-court offence', side=-1)
+    p = setup_pb('e2al6-p3-trap', 'E2AL-006 possession 3: escape the completed trap, then half-court offense', side=-1)
     tc = (-5.6, 23.3)
     p.move('O2', 0.2, [(-4.4, 24.0)], 'jog')
     p.move('O2', 0.95, [tc], 'cut')
@@ -467,7 +474,7 @@ def p3_trap():
     p.move('O1', t2, [(5.0, 12.6)], 'run')
     t3 = r3(c2 + 0.8)
     c3 = p.pass_('O3', 'O1', t3, 'chest', mark='ahead')
-    # BROKEN: the press is over, the defence has recovered -> no forced shot, set the half-court offence
+    # BROKEN: the press is over, the defense has recovered -> no forced shot, set the half-court offense
     p.press(t3, 'LONG', 1, over={'X2': (3.6, 9.6), 'X4': (0.6, 7.0), 'X5': (0.0, 3.0), 'X1': (-2.6, 9.0), 'X3': (-4.2, 10.4)},
             kinds={k: 'sprint' for k in ['X1', 'X2', 'X3', 'X4']})
     d0 = r3(c3 + 0.4)
@@ -494,7 +501,7 @@ def build():
     c3_screen()
     middle_play('e2al6-c5-r1', 'E2AL-006 middle read 1: advance the ball ahead', 'r1')
     middle_play('e2al6-c5-r2', 'E2AL-006 middle read 2: space in front, attack with the dribble', 'r2')
-    middle_play('e2al6-c5-r3', 'E2AL-006 middle read 3: the defence collapses, reverse the ball', 'r3')
+    middle_play('e2al6-c5-r3', 'E2AL-006 middle read 3: the defense collapses, reverse the ball', 'r3')
     c5_closed()
     trap_base('e2al6-c6-s1', 'E2AL-006 trap escape 1: D3 jumps the flash, outlet behind', 's1')
     trap_base('e2al6-c6-s2', 'E2AL-006 trap escape 2: weak wing late, pass through the gap, 4 v 3 -> 2 v 1', 's2')

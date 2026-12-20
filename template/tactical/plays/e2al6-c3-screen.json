@@ -2839,15 +2839,16 @@
    "from": "O4",
    "to": "O2",
    "t0": 2.9,
-   "t1": 4.164,
+   "t1": 3.93,
    "style": "overhead",
    "eyes": 0.35,
-   "arc": 3.0
+   "arc": 3.0,
+   "apexCap": 3.0
   },
   {
    "type": "hold",
    "player": "O2",
-   "from": 4.164,
+   "from": 3.93,
    "to": 5.968
   }
  ],
@@ -3034,8 +3035,8 @@
  "marks": {
   "start": 0.0,
   "inbound": 2.9,
-  "inbound_c": 4.164,
-  "catch": 4.164,
+  "inbound_c": 3.93,
+  "catch": 3.93,
   "end": 5.968
  },
  "coords": {
@@ -3283,5 +3284,6 @@
   "ballReady": 0.0,
   "endsInBackcourt": true
  },
- "dribbleGuard": true
+ "dribbleGuard": true,
+ "v33legs": true
 }

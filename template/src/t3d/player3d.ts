@@ -89,7 +89,13 @@ export const planPlayers3d = (play: PlayWithActions, opts: PlanOpts = {}): Recor
     }
     // automatic clip choice by action pattern
     const types = actionsOf(play, p.id).map((a) => a.type as string);
-    const cands = CLIP_LIBRARY.filter((e) => e.pattern.every((t) => types.includes(t)));
+    // 2026-12-15 (E2AL-003 V4, opt-in play.v33autoClip = false): a V3.3 play draws EVERY player with its compiled motion33
+    // body. Without it a screen+roll player got the 2026-11-19 legacy screen-roll take here (Scene draws a play.skel clip
+    // BEFORE the V3.3 path): the take's canned roll ran past the track's stop and snapped back (003 4:21 'stops early'),
+    // and outside the take window that player fell back to the legacy rig while the ball followed ballV33 (the roller's
+    // catch missed his hands, 003 0:48). Plays without the key keep the automatic choice exactly as before.
+    const noAuto = (play as {v33autoClip?: boolean}).v33autoClip === false;
+    const cands = noAuto ? [] : CLIP_LIBRARY.filter((e) => e.pattern.every((t) => types.includes(t)));
     let chosen: SkelSpec | undefined;
     const whys: string[] = [];
     if (!choreo[p.id]) {
