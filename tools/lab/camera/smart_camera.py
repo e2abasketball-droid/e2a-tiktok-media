@@ -142,6 +142,13 @@ def subject_points(spec, trk, rl, pt, t0):
             h = trk.holder(max(pt, t0))
             if h:
                 out.append(('handler:' + h, body_pts(trk.pos(h, pt), trk.heights.get(h, 1.95))))
+        elif '@' in s:
+            # Wave E integ3 (opt-in syntax, used by cut_planner vi_subjects): 'X4@2.10-3.40' = player X4 required only while
+            # play time is inside [2.10, 3.40]; outside the window the item is simply absent. Plain ids are unchanged.
+            pid, win = s.split('@', 1)
+            w0, w1 = (float(x) for x in win.split('-', 1))
+            if w0 - 1e-9 <= pt <= w1 + 1e-9:
+                out.append((s, body_pts(trk.pos(pid, pt), trk.heights.get(pid, 1.95))))
         elif s in rl:
             for pid in rl[s]:
                 out.append((f'{s}:{pid}', body_pts(trk.pos(pid, pt), trk.heights.get(pid, 1.95))))
@@ -150,7 +157,7 @@ def subject_points(spec, trk, rl, pt, t0):
     # one subject per player: drop duplicates (handler == receiver after the catch) keeping the first name
     seen, res = set(), []
     for name, pts in out:
-        pid = name.split(':')[-1]
+        pid = name.split(':')[-1].split('@')[0]
         if pid in seen and pid not in ('ball', 'rim'):
             continue
         seen.add(pid); res.append((name, pts))

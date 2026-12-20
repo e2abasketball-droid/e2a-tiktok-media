@@ -15,7 +15,7 @@ import type {Play} from '../../tactical/play.ts';
 import {W3} from '../../t3d/Athlete';
 import {floorQuad, textTex, yawAxes} from '../../t3d/telestration3d';
 import type {V2, VITimeline} from './analytics.ts';
-import {RIM, TH, stateAt, tickAt, viState, viTimeline} from './analytics.ts';
+import {RIM, TH, prevStateAt, stateAt, tickAt, viState, viTimeline} from './analytics.ts';
 import type {Cam3} from '../../t3d/camera3d.ts';
 import type {Projector, SafeRect} from '../project3d.ts';
 import {SAFE_9x16, clampFloorLabel, makeProjector} from '../project3d.ts';
@@ -37,7 +37,13 @@ export type VI3DProps = {play: Play; pt: number; layers: VILayer[]; yaw?: number
   deoverlap?: boolean;
   /** Wave C vi2 (opt-in): "max 2 overlays" budget: of the requested layers, at most `budget` per moment by priority (sticky,
    *  faded). Default undefined = every requested layer, unchanged. */
-  budget?: number; budgetPriority?: Partial<Record<BudgetLayer, number>>};
+  budget?: number; budgetPriority?: Partial<Record<BudgetLayer, number>>;
+  /** Wave E integ3 (opt-in): when a defender's role (or the shot-window state) changes from one state to another, the OLD ring
+   *  fades out over RING_FADE_S (~7 frames at 30 fps) under its own stable key (`role:X4:r~`) while the new one fades in, instead
+   *  of vanishing in one frame. Deterministic from (play, pt), no per-frame state. Default false = unchanged output. */
+  ringFade?: boolean};
+/** ring cross-fade length for ringFade (s): 0.25 s = 7.5 frames at 30 fps */
+export const RING_FADE_S = 0.25;
 
 export const VI = {gold: '#E8C25A', deepGold: '#C9A24D', white: '#FFFFFF', navy: '#0B1C3D', red: '#E5483A', blue: '#8EC5F0'};
 /** size multiplier for widths and labels (set at the start of each VI3D render from props.scale; 1 = court metres as
@@ -143,7 +149,7 @@ const ROLE_TEXT: Record<string, string> = {'low-man': 'LOW MAN', split: 'SPLIT',
   'help-the-helper': 'HELP THE HELPER', 'x-out': 'X-OUT', guess: 'GUESS', recover: 'RECOVER', 'on-ball': 'ON BALL'};
 const ROLE_COLOR: Record<string, string> = {guess: VI.red, recover: VI.blue, 'x-out': VI.white};
 
-export const VI3D: React.FC<VI3DProps> = ({play, pt, layers: layers0, yaw = 0, focus, maxLanes = 3, showClosed = false, labels = true, scale = 1, cam, viewW = 1080, viewH = 1920, safe, deoverlap = false, budget, budgetPriority}) => {
+export const VI3D: React.FC<VI3DProps> = ({play, pt, layers: layers0, yaw = 0, focus, maxLanes = 3, showClosed = false, labels = true, scale = 1, cam, viewW = 1080, viewH = 1920, safe, deoverlap = false, budget, budgetPriority, ringFade = false}) => {
   K = scale;
   LA = 1; LP = 0;
   // budget (opt-in): which requested layers may show at this moment, with their fade
@@ -232,6 +238,12 @@ export const VI3D: React.FC<VI3DProps> = ({play, pt, layers: layers0, yaw = 0, f
     if (!keep(d)) continue;
     const st = stateAt(tl, `role:${d}`, t);
     const role = st.state ?? st.last;
+    if (ringFade) {
+      // outgoing ring of the previous role (opt-in): fades out while the new role fades in (separate stable key)
+      const pv = prevStateAt(tl, `role:${d}`, t, RING_FADE_S);
+      if (pv && pv.prev !== 'on-ball' && pv.alpha > 0.01)
+        els.push(<mesh key={`role:${d}:r~`} geometry={ring(P(d), 0.62, 0.075, 0.012, pv.prev === 'recover' ? 10 : 0)} material={mat(ROLE_COLOR[pv.prev] ?? VI.gold, 0.95 * pv.alpha)} renderOrder={2} />);
+    }
     if (!role || st.alpha < 0.01 || role === 'on-ball') continue;
     const color = ROLE_COLOR[role] ?? VI.gold;
     els.push(<mesh key={`role:${d}:r`} geometry={ring(P(d), 0.62, 0.075, 0.012, role === 'recover' ? 10 : 0)} material={mat(color, 0.95 * st.alpha)} renderOrder={2} />);
@@ -294,6 +306,8 @@ export const VI3D: React.FC<VI3DProps> = ({play, pt, layers: layers0, yaw = 0, f
       const state = st.state ?? st.last;
       const color = state === 'open' ? VI.gold : VI.white;
       const r = clamp(sh.d, 0.6, 3.0);
+      const pv = ringFade ? prevStateAt(tl, key, t, RING_FADE_S) : null;
+      if (pv && pv.alpha > 0.01) els.push(<mesh key={`${key}:r~`} geometry={ring(P(sh.shooter), r, pv.prev === 'open' ? 0.09 : 0.06, 0.012, pv.prev === 'contested' ? 16 : 0)} material={mat(pv.prev === 'open' ? VI.gold : VI.white, 0.9 * pv.alpha)} renderOrder={2} />);
       els.push(<mesh key={`${key}:r`} geometry={ring(P(sh.shooter), r, state === 'open' ? 0.09 : 0.06, 0.012, state === 'contested' ? 16 : 0)} material={mat(color, 0.9 * st.alpha)} renderOrder={2} />);
       if (sh.nearest) els.push(<mesh key={`${key}:d`} geometry={strip(P(sh.shooter), P(sh.nearest), 0.05, 0.011, 0.18, 0.12, 0.45, 0.45)} material={mat(VI.white, 0.7 * st.alpha)} renderOrder={2} />);
       if (lbl) pushLabel(<Label key={`${key}:l`} c={freeSpot(P(sh.shooter), (r + 0.55) / K)} text={`${(state ?? '').toUpperCase()} ${sh.d.toFixed(1)} M`} yaw={yaw} color={color} a={st.alpha} size={0.42} />);

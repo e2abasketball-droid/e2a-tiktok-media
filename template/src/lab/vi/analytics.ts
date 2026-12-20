@@ -584,6 +584,23 @@ export const stateAt = (tl: VITimeline, key: string, t: number, fin = 0.25, fout
   const last = j > 0 ? tr[j - 1] : null;
   return {state: null, alpha: last === null ? 0 : Math.max(0, 1 - age / fout), last, age};
 };
+/** Wave E integ3 (opt-in helper for VI3D ringFade): when an entity switched from one non-null state to ANOTHER non-null state
+ *  less than `fout` s ago, the previous state and its fade-out alpha (1 -> 0 over fout); otherwise null. Pure function of the
+ *  stable track and t (no per-frame state), so seeking / rewinding gives the same picture. */
+export const prevStateAt = (tl: VITimeline, key: string, t: number, fout = 0.25): {prev: string; alpha: number} | null => {
+  const tr = tl.tracks[key];
+  if (!tr) return null;
+  const i = Math.max(0, Math.min(tl.n - 1, Math.round(t * tl.hz)));
+  const cur = tr[i];
+  if (cur === null) return null;
+  let j = i;
+  while (j > 0 && tr[j - 1] === cur) j--;
+  if (j === 0) return null;
+  const prev = tr[j - 1];
+  if (prev === null) return null;
+  const alpha = 1 - (i - j) / tl.hz / fout;
+  return alpha > 0 ? {prev, alpha} : null;
+};
 export const tickAt = (tl: VITimeline, t: number) => tl.ticks[Math.max(0, Math.min(tl.n - 1, Math.round(t * tl.hz)))];
 /** number of state changes of a key (flicker metric for QC: lower = calmer) */
 export const changes = (tr: (string | null)[]) => tr.reduce((c, v, i) => c + (i > 0 && v !== tr[i - 1] ? 1 : 0), 0);

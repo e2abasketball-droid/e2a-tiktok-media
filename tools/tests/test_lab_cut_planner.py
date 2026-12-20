@@ -223,3 +223,45 @@ def test_rim_optional_plan_passes_and_default_has_no_key(plans):
     p = cp.plan('stack-a-three', t0, t1, dur, rim_optional=True)
     assert p['rim_optional'] is True and p['checks']['pass']
     assert all('rim' not in s['subjects'] for s in p['plan'] if s['family'] == 'player')
+
+
+# ------------------------------------------------------------------ Wave E integ3: VI-aware subjects (opt-in)
+def test_vi_windows_pad_merge_and_specs_pure():
+    w = cp.vi_windows({'X4': [[1.0, 2.0], [2.4, 3.0], [5.0, 5.2]], 'X2': [[0.1, 0.5]]}, pad=0.3, gap=0.3, t_max=5.3)
+    assert w == {'X2': [[0.0, 0.8]], 'X4': [[0.7, 3.3], [4.7, 5.3]]}     # padded, clipped at 0 / t_max, close windows merged
+    specs = cp.vi_subject_specs(w, 2.0, 4.8)
+    assert specs == ['X4@2.000-3.300', 'X4@4.700-4.800']                  # clipped to the shot range, sorted, deterministic
+    assert cp.vi_subject_specs(w, 3.4, 4.6) == []
+
+
+def test_windowed_subject_spec_in_subject_points():
+    class T:
+        heights = {}
+        def pos(self, pid, t):
+            return (1.0, 2.0)
+    pts = lambda pt: [n for n, _ in sc.subject_points(['X4@2.0-3.0'], T(), {}, pt, 0.0)]
+    assert pts(1.9) == [] and pts(2.0) == ['X4@2.0-3.0'] and pts(3.0) == ['X4@2.0-3.0'] and pts(3.1) == []
+    # dedup by player id: a windowed X4 next to a plain X4 is one subject
+    assert [n for n, _ in sc.subject_points(['X4', 'X4@0-9'], T(), {}, 1.0, 0.0)] == ['X4']
+
+
+@needs_node
+def test_vi_refs_lm_right_v2_matches_vi_layers():
+    _, path = sc.load_play('lab-lm-right-v2')
+    r = cp.vi_refs(path, ['rotations', 'closeout', 'roles'], 2)
+    assert set(r['any']) == {'X2', 'X3', 'X4'}                           # LOW MAN / SPLIT / closeout defenders, never offence
+    assert 'X3' in r['refs']['closeout']
+    assert r == cp.vi_refs(path, ['rotations', 'closeout', 'roles'], 2)  # deterministic (cached file or recomputed)
+
+
+@needs_node
+def test_vi_subjects_plan_frames_defenders_and_default_unchanged():
+    base = cp.plan('lab-lm-right-v2', 1.9, 5.9, 4.0)
+    assert 'vi_subjects' not in base and all('@' not in s for sh in base['plan'] for s in sh['subjects'])
+    p = cp.plan('lab-lm-right-v2', 1.9, 5.9, 4.0, vi_subjects={'layers': ['rotations', 'closeout', 'roles'], 'budget': 2})
+    assert p['checks']['pass'] and p['vi_subjects']['budget'] == 2
+    subj = [s for sh in p['plan'] for s in sh['subjects']]
+    assert {s.split('@')[0] for s in subj if '@' in s} == {'X2', 'X3', 'X4'}
+    # verifier: the windowed defenders are never out of the strict safe area
+    assert all(not any('@' in k for k in r['per_subject_out_safe_frames']) for r in p['reports'])
+    assert all(r['pct_out_safe'] == 0 for r in p['reports'])

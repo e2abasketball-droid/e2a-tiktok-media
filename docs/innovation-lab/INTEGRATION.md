@@ -157,3 +157,23 @@ shot.vi above + `stableOverlays: true`, silent `bhbs/silence.wav`, render `--mut
 - The planner frames offence + ball: weak-side defenders sit at the frame edge at the start. A VI-aware subject list (defenders
   named by the active VI layers) is the obvious next step.
 Showroom: `SHOWROOM/visual_intelligence/integ2/` (clip, 2 stills, parity still, flicker crop, qc2 report, data).
+
+## 8. Wave E (`lab/integ3`): VI ring fade + VI-aware cut planner subjects (both opt-in)
+
+**VI3D ring fade** (`template/src/lab/vi/VI3D.tsx`, prop `ringFade`, default false): on a state-to-state change of a role (or
+shot-window) ring, the previous ring fades out over `RING_FADE_S` = 0.25 s under its own stable key (`role:X4:r~`) while the new one
+fades in. Helper `prevStateAt` (analytics.ts) is a pure function of the stable track and t. Engine file touched (opt-in pass-through
+only): `template/src/t3d/Tactical3D.tsx` `Shot3.vi.ringFade` -> VI3D. Labels are unchanged (a label still swaps text at the change).
+Pixel proof: integ2 props stills f45/f49/f52, bundle before vs after: md5 identical, max abs diff 0.
+overlay_flicker auto (gold, X4 ring ROI) on the integ2 demo frames 40-60: before 1 dropout + jump f49 (138.8 px, coverage -98 % in one
+frame); after 0 dropouts, largest one-frame step 41 %, but 3 small "jumps" f53-55 (39/92/41 px) = centroid of a < 0.9 % mask at the
+end of the fade plus the gold closeout path entering the ROI (also seen before, f55). The jump test needs a coverage gate for fades.
+
+**Cut planner `vi_subjects`** (`cut_planner.plan(..., vi_subjects=True | [layers] | {'layers', 'budget'})`, CLI `--vi-subjects
+[LAYERS] [--vi-budget N]`; default off, `vi_subjects` key only when on): `template/scripts/lab/vi-refs.mts` exports, per defender,
+the play-time windows where a requested VI layer references him (roles != on-ball, closeout defender, late/committed, rotation movers,
+PnR defenders, screen user's defender, shot nearest defender; same stateAt fades and optional budget as VI3D). Windows are padded 0.3 s,
+merged, and passed as windowed smart_camera subjects `X4@a-b` (new opt-in spec syntax in `subject_points`; plain ids unchanged).
+lab-lm-right-v2 1.9-5.9 s (integ2 layers, budget 2): VI defenders in the 9:16 safe area 96.0 % -> 100 %, median player height
+8.66 % -> 8.14 % (all 10: 8.63 -> 8.21). Bench: `tools/lab/camera/vi_bench.py`. Demo props: `tools/lab/integ/gen_integ3_props.py`.
+Tests: +2 JS (analytics.test.mts, 21 pass), +4 pytest (37 pass in cut planner + smart camera). Showroom: `SHOWROOM/visual_intelligence/integ3/`.

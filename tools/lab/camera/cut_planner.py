@@ -22,7 +22,7 @@ Output JSON:
   python3 -I tools/lab/camera/cut_planner.py --play horns-rp-a-help --t0 2.2 --t1 10.3 --dur 8.6 [--words words.json]
       [--aspect 9:16|16:9] [--size-target 0.08] [--min-shot 1.2] [--title-until 3.9] --out plan.json
 """
-import argparse, json, math, os, re, sys
+import argparse, json, math, os, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -86,6 +86,53 @@ class Clock:
 def in_flight(lt, flights_l, margin=0.0):
     """True if local time lt is strictly inside a flight (release, catch+margin)"""
     return any(a < lt < b + margin for a, b, *_ in flights_l)
+
+
+# --------------------------------------------------------------------------------------------- VI-aware subjects (Wave E integ3)
+VI_DEFAULT_LAYERS = ['roles', 'closeout', 'rotations', 'advantage', 'pnr']
+VI_PAD = 0.3          # s: a referenced defender is required this long before his layer fades in and after it fades out
+VI_MERGE_GAP = 0.3    # s: two windows of one defender closer than this are merged (no in/out flapping of the subject list)
+
+
+def vi_refs(play_path, layers, budget=None, hz=30, cache_dir='/tmp/lab/camera'):
+    """defender -> [[t0, t1], ...] (play time) while any requested VI layer references him, exactly as VI3D draws it
+    (template/scripts/lab/vi-refs.mts runs the same analytics.ts / analytics2.ts timelines, incl. the optional layer budget)"""
+    os.makedirs(cache_dir, exist_ok=True)
+    st = os.stat(play_path)
+    tag = '-'.join(layers) + (f'.b{budget}' if budget is not None else '')
+    out = os.path.join(cache_dir, f"{os.path.basename(play_path)[:-5]}.{hz}.{int(st.st_mtime)}.{tag}.virefs.json")
+    if not os.path.exists(out):
+        cmd = ['node', '--experimental-strip-types', 'scripts/lab/vi-refs.mts', play_path, out, '--layers', ','.join(layers), '--hz', str(hz)]
+        if budget is not None:
+            cmd += ['--budget', str(budget)]
+        subprocess.run(cmd, cwd=os.path.join(sc.ROOT, 'template'), check=True, capture_output=True)
+    return json.load(open(out))
+
+
+def vi_windows(refs_any, pad=VI_PAD, gap=VI_MERGE_GAP, t_max=None):
+    """padded, merged windows per defender (deterministic order)"""
+    res = {}
+    for d in sorted(refs_any):
+        ws = sorted([max(0.0, a - pad), (b + pad) if t_max is None else min(t_max, b + pad)] for a, b in refs_any[d])
+        m = []
+        for w in ws:
+            if m and w[0] <= m[-1][1] + gap:
+                m[-1][1] = max(m[-1][1], w[1])
+            else:
+                m.append(list(w))
+        res[d] = [[round(a, 3), round(b, 3)] for a, b in m]
+    return res
+
+
+def vi_subject_specs(windows, pa, pb):
+    """windowed smart_camera subject specs ('X4@2.1-3.4', play time) for the windows overlapping the shot's play range [pa, pb]"""
+    out = []
+    for d in sorted(windows):
+        for a, b in windows[d]:
+            lo, hi = max(a, pa), min(b, pb)
+            if hi > lo + 1e-6:
+                out.append(f'{d}@{lo:.3f}-{hi:.3f}')
+    return out
 
 
 # --------------------------------------------------------------------------------------------- planning
@@ -219,9 +266,12 @@ def sub_remap(remap, a, b):
 
 
 def plan(play, t0, t1, dur=None, words=None, aspect='9:16', min_shot=1.2, size_target=None, title_until=0.0, experiments=False,
-         fps=30, solve_cameras=True, remap=None, rim_optional=False):
+         fps=30, solve_cameras=True, remap=None, rim_optional=False, vi_subjects=None):
     """remap (optional): piecewise-linear [[lt, pt], ...] (e.g. a slow-motion shot); default linear t0..t1 over dur.
-    rim_optional (opt-in, default False = unchanged): the rim is not a required subject of the tight `player` shots."""
+    rim_optional (opt-in, default False = unchanged): the rim is not a required subject of the tight `player` shots.
+    vi_subjects (Wave E integ3, opt-in, default None = unchanged): the defenders that the active Visual Intelligence layers reference
+    (low man, split, closeout defender, rotating defender, PnR defenders...) become REQUIRED subjects while their layer is on screen
+    (+- VI_PAD). Value: True (VI_DEFAULT_LAYERS), a list of layers, or {'layers': [...], 'budget': 2} (the same budget as shot.vi)."""
     pj, ppath = sc.load_play(play)
     trk = sc.Track(sc.dump_frames(ppath)); trk.play = pj
     if remap:
@@ -232,12 +282,19 @@ def plan(play, t0, t1, dur=None, words=None, aspect='9:16', min_shot=1.2, size_t
     ev_l = [{**e, 'lt': round(clock.lt(e['t']), 3)} for e in ev]
     flights_l = [(clock.lt(a), clock.lt(b), ty, s, d) for a, b, ty, s, d in flights]
     words_l = [w for w in (words or []) if w.get('text')]
+    vi_cfg, vi_win = None, {}
+    if vi_subjects:
+        vi_cfg = ({'layers': list(VI_DEFAULT_LAYERS)} if vi_subjects is True else {'layers': list(vi_subjects)} if isinstance(vi_subjects, (list, tuple))
+                  else {'layers': list(vi_subjects.get('layers') or VI_DEFAULT_LAYERS), **({'budget': vi_subjects['budget']} if vi_subjects.get('budget') is not None else {})})
+        vi_win = vi_windows(vi_refs(ppath, vi_cfg['layers'], vi_cfg.get('budget'), fps)['any'], t_max=pj.get('duration'))
     cuts = candidate_cuts(ev, clock, flights_l, dur, min_shot, words_l)
     beats = plan_beats(cuts, dur, ev_l, flights_l, min_shot)
     shots, reports, links_all, dir_checks = [], [], [], []
     prev_end_cam = None
     for i, bt in enumerate(beats):
         subj, links = shot_subjects(bt, ev_l, flights_l, words_l, pj, rim_optional)
+        if vi_win:
+            subj = subj + vi_subject_specs(vi_win, clock.pt(bt['a']), clock.pt(bt['b']))
         links_all += [{**l, 'shot': f's{i}'} for l in links]
         fam = bt['family']
         fams = [fam] + ([f for f, v in sc.FAMILIES.items() if not v['approved'] and experiments])
@@ -274,6 +331,8 @@ def plan(play, t0, t1, dur=None, words=None, aspect='9:16', min_shot=1.2, size_t
            'candidate_cuts': cuts, 'plan': shots, 'narration_links': links_all, 'direction_checks': dir_checks, 'reports': reports}
     if rim_optional:
         out['rim_optional'] = True          # key only when the opt-in is on: default output unchanged
+    if vi_cfg:
+        out['vi_subjects'] = {**vi_cfg, 'windows': vi_win, 'pad': VI_PAD}   # key only when the opt-in is on
     if solve_cameras:
         out['shots'] = episode_shots(shots)
         out['keys'] = flatten_keys(shots, fps)
@@ -336,10 +395,14 @@ def main():
     ap.add_argument('--size-target', type=float); ap.add_argument('--title-until', type=float, default=0.0)
     ap.add_argument('--experiments', action='store_true'); ap.add_argument('--out', required=True)
     ap.add_argument('--rim-optional', action='store_true', help='tight player shots do not require the rim (default: required)')
+    ap.add_argument('--vi-subjects', nargs='?', const=','.join(VI_DEFAULT_LAYERS), default=None, metavar='LAYERS',
+                    help='frame the defenders the active VI layers reference (default layers: %(const)s); default off')
+    ap.add_argument('--vi-budget', type=int, help='with --vi-subjects: the shot.vi layer budget (only budgeted layers count)')
     a = ap.parse_args()
+    vis = ({'layers': a.vi_subjects.split(','), 'budget': a.vi_budget} if a.vi_subjects else None)
     words = json.load(open(a.words)) if a.words else None
     p = plan(a.play, a.t0, a.t1, a.dur, words, a.aspect, a.min_shot, a.size_target, a.title_until, a.experiments,
-             rim_optional=a.rim_optional)
+             rim_optional=a.rim_optional, vi_subjects=vis)
     json.dump(p, open(a.out, 'w'), indent=1)
     for s in p['plan']:
         c = s.get('chosen', {})

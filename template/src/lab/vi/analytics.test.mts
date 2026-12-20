@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import type {Play} from '../../tactical/play.ts';
-import {analyse, attention, changes, closeout, passingLanes, reachIn, rotationRoles, shotWindow, spacing, stableCat, stateAt,
+import {analyse, attention, changes, closeout, passingLanes, prevStateAt, reachIn, rotationRoles, shotWindow, spacing, stableCat, stateAt,
   timeFor, viState, viTimeline, zoneOf} from './analytics.ts';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -206,5 +206,29 @@ test('roles API: rotationRoles is a pure function of the state', () => {
   const p = load('lab-lm-right');
   const s = viState(p, 2.3);
   assert.deepEqual(rotationRoles(p, s), rotationRoles(p, s));
+});
+test('prevStateAt (integ3 ringFade): outgoing state fades 1 -> 0 over fout after a state-to-state change, continuous with the new fade-in', () => {
+  const tl = {hz: 30, n: 60, ticks: [], tracks: {k: [...Array(20).fill('low-man'), ...Array(25).fill('recover'), ...Array(15).fill(null)]}} as unknown as Parameters<typeof prevStateAt>[0];
+  assert.equal(prevStateAt(tl, 'k', 10 / 30), null);                 // inside the first run: nothing outgoing
+  const a0 = prevStateAt(tl, 'k', 20 / 30);                           // the change frame: old ring fully on, new at 0
+  assert.deepEqual(a0, {prev: 'low-man', alpha: 1});
+  assert.equal(stateAt(tl, 'k', 20 / 30).alpha, 0);
+  const a3 = prevStateAt(tl, 'k', 23 / 30)!;
+  assert.ok(Math.abs(a3.alpha - (1 - 0.1 / 0.25)) < 1e-9 && a3.prev === 'low-man');
+  // sum of old + new alpha stays ~1 during the cross-fade (fin = fout = 0.25 s)
+  for (let f = 20; f < 28; f++) { const o = prevStateAt(tl, 'k', f / 30)?.alpha ?? 0; assert.ok(Math.abs(o + stateAt(tl, 'k', f / 30).alpha - 1) < 1e-9, `f${f}`); }
+  assert.equal(prevStateAt(tl, 'k', 28 / 30), null);                 // 8 frames later: gone (7.5-frame fade)
+  assert.equal(prevStateAt(tl, 'k', 50 / 30), null);                 // state -> null is handled by stateAt fade-out, not here
+  assert.equal(prevStateAt(tl, 'missing', 1), null);
+});
+test('prevStateAt on a real play: X4 LOW MAN -> RECOVER in lab-lm-right-v2 is reported, deterministic', () => {
+  const p = load('lab-lm-right-v2');
+  const tl = viTimeline(p, 30);
+  const tr = tl.tracks['role:X4'];
+  const i = tr.findIndex((v, k) => k > 0 && v === 'recover' && tr[k - 1] === 'low-man');
+  assert.ok(i > 0, 'X4 low-man -> recover change exists');
+  const r = prevStateAt(tl, 'role:X4', (i + 2) / 30);
+  assert.equal(r?.prev, 'low-man');
+  assert.deepEqual(prevStateAt(tl, 'role:X4', (i + 2) / 30), r);
 });
 console.log(`\n${n} tests passed`);
