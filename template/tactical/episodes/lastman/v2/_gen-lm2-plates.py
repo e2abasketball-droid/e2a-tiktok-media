@@ -223,8 +223,12 @@ if __name__ == '__main__':
     ap.add_argument('--out', required=True)
     ap.add_argument('--meta-out')
     ap.add_argument('--look2', action='store_true')
+    ap.add_argument('--stable-keys', action='store_true',
+                    help='V003 fix: overlays keyed by their index in the shot (episode.stableOvKeys) = no blinking ring when a new ring starts')
     a = ap.parse_args()
     props, meta = build(LOOK2 if a.look2 else None)
+    if a.stable_keys:
+        props['episode']['stableOvKeys'] = True
     json.dump(props, open(a.out, 'w'))
     if a.meta_out:
         json.dump(meta, open(a.meta_out, 'w'), indent=1)

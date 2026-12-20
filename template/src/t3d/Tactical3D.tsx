@@ -290,12 +290,14 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
   const rm = resolveRemap(shot.remap, play, toLocal);
   const pt = remapAt(rm, lt);
   const cam = camera3At(play, shot.camera.map((k) => ({...k, at: toLocal(k.at)})), lt, pt);
+  // (2026-12-20, The Last Man V003, opt-in) episode.stableOvKeys: keep each overlay's index in the shot list as its React key (see LiveOv3._k)
+  const stableK = (ep as {stableOvKeys?: boolean}).stableOvKeys === true;
   const live = <X extends Timed>(items: X[] = []) =>
     items
-      .map((o) => {
+      .map((o, k) => {
         const from = toLocal(o.from);
         const to = o.to !== undefined ? toLocal(o.to) : end - start;
-        return {...o, age: lt - from, dur: to - from};
+        return {...o, age: lt - from, dur: to - from, ...(stableK ? {_k: k} : {})};
       })
       .filter((o) => o.age >= 0 && o.age < o.dur);
   const ov = live(shot.ov3).map((o) => {

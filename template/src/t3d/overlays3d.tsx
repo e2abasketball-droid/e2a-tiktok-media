@@ -254,7 +254,15 @@ export type WallOv = {type: 'wall'; chain: string[]; h?: number; color?: string;
   pass?: {from: string; to: string}; open?: {pt0: number; pt1: number; w?: number}; crack?: {dur?: number};
   shatter?: {r?: number; n?: number; seed?: number; dur?: number; at?: number}; grid?: boolean};
 
-export type LiveOv3 = Ov3 & {age: number; dur: number; fin?: number; fout?: number};
+export type LiveOv3 = Ov3 & {age: number; dur: number; fin?: number; fout?: number;
+  /** 2026-12-20 The Last Man V003 (opt-in, episode.stableOvKeys): React key = the item's index in shot.ov3. Without it the key is the
+   *  index among the LIVE items, so when an item starts, the next slots change type (e.g. a route group becomes a ring group) and
+   *  react-three-fiber reuses the old meshes: a mesh that had a `geometry` prop and now gets a <ringGeometry> child can end up with an
+   *  empty geometry in browser tabs that rendered the previous state (ring missing in 3 of 4 frames at --concurrency=4 = blink). */
+  _k?: number};
+
+/** wraps one overlay element in a Fragment keyed by its stable index (only when Tactical3D set `_k`, else unchanged) */
+const stableKey = (o: LiveOv3, el: React.ReactNode) => (o._k !== undefined ? <React.Fragment key={`k${o._k}`}>{el}</React.Fragment> : el);
 
 export const ICE3 = '#C8ECFF';
 
@@ -551,7 +559,7 @@ export const Overlays3D: React.FC<{play: Play; pt: number; items: LiveOv3[]}> = 
   const P = (id: string): V2 => posAt(play.tracks[id], Math.max(0, Math.min(play.duration, pt)));
   return (
     <group>
-      {items.map((o, i) => {
+      {items.map((o, i) => stableKey(o, (() => {
         const a = fade(o.age, o.dur, o.fin ?? 0.25, o.fout ?? 0.25);
         if (a <= 0.001) return null;
         switch (o.type) {
@@ -956,7 +964,7 @@ export const Overlays3D: React.FC<{play: Play; pt: number; items: LiveOv3[]}> = 
           default:
             return null;
         }
-      })}
+      })()))}
     </group>
   );
 };
