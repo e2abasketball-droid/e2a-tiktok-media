@@ -142,3 +142,81 @@ spline through the turn.
   new via points / spots).
 - QC_SAFE re-timings can add 8–14 m/s² HEURISTIC spans (lab-lm-right-v3) while removing the ERRORs.
 - No generator was edited; `go_feasible` is tested against `playkit.Mover` only.
+
+## 7. Wave E (genrules, 2026-12-20): opt-in generator integration + factory gate — still [PROPOSAL]
+Nothing here is adopted: the flag is OFF by default, approved plays were not touched, outputs are NEW ids `*-gf`.
+
+### 7.1 Opt-in flag `E2A_GO_FEASIBLE=1`
+| where | what the flag does (OFF = byte-identical, see 7.2) |
+|---|---|
+| `template/learn/lib/playkit.py` (`Mover.go`, `Play.write`) | every move keeps its path and start; its playkit duration `Tm` (burst / min-jerk) is planned with `feasible.go_feasible` under the design LIMITS, else QC_SAFE on the same times, else the arrival moves later to `t0 + t_min` (QC_SAFE). The start never moves (R2). `write()` writes `<id>-gf`; `learnMeta.moves[*].gf` = design / qc_safe / late. Also `playkit.GO_FEASIBLE = True`. |
+| `template/tactical/specs/_gen-horns-roll-pop.py` (`Mover.move`) | same path and authored times: LIMITS, else QC_SAFE, else an earlier start that only eats standing time (never before the decision frame 6.75 s for a reaction), else — reactions after the decision only — a later arrival (QC_SAFE `t_min`). Runs that cross the fork at speed (v0/v1 > 0) stay authored (a planned half joined to an authored half spiked 34 m/s² at the fork in a first try). Writes `horns-rp-*-gf`. |
+| `tools/lab/motion/gen_gf.py` | runs a generator in a sandbox (every repo write redirected to a temp dir): `--check` = flag OFF diff vs committed JSON; `--gf --keep <ids>` = flag ON, copies only `<id>-gf.json` into `tactical/plays/` (refuses to overwrite unless `--force`, and only `-gf` ids). |
+
+```
+python3 -I tools/lab/motion/gen_gf.py --check template/tactical/specs/_gen-horns-roll-pop.py
+python3 -I tools/lab/motion/gen_gf.py --gf template/tactical/specs/_gen-horns-roll-pop.py --keep horns-rp-a-help horns-rp-b-stay
+python3 -I tools/lab/motion/gen_gf.py --gf template/learn/episodes/E2AL-005/plays.py --keep e2al5-broken-good e2al5-deny-good
+python3 -I tools/lab/motion/gen_gf.py --gf template/learn/episodes/E2AL-001/plays.py --keep e2al-c3-good
+```
+
+### 7.2 Flag OFF = byte-identical (proof)
+The three generators (horns roll/pop, E2AL-001, E2AL-005 = 40 plays + 2 indexes) were run in the sandbox before and after
+the edit: all 42 output files are byte-identical (`diff -r`). Against the committed JSON: horns 2/2 identical
+(pinned in `test_lab_factory_lint.py`); E2AL-005 12/20 and E2AL-001 7/18 identical — the other 19 already differed BEFORE
+this edit (library drift since those plays were committed; not caused by the flag, not investigated further).
+
+### 7.3 Before / after (flag ON, 2026-12-20, this checkout)
+qc2 = `qc2.py --no-skeleton` (root motion); lint = `lint_play.py`; test-play = `scripts/test-play.mts`.
+| play | lint ERROR (qc2 / test-play) | lint WARN too short | worst qc2 acc m/s² | qc2 ERROR | qc2 HEURISTIC (ACCEL) | test-play | learn validator |
+|---|---|---|---|---|---|---|---|
+| horns-rp-a-help | 6 (6/0) | 12 | 18.3 | 6 | 37 (29) | 25/25 | – |
+| **horns-rp-a-help-gf** | **0** | 12 | 15.9 | **0** | 35 (28) | 25/25 | – |
+| horns-rp-b-stay | 4 (4/0) | 11 | 17.7 | 4 | 33 (28) | 24/24 | – |
+| **horns-rp-b-stay-gf** | **0** | 11 | 11.4 | **0** | 30 (24) | 24/24 | – |
+| e2al5-broken-good | 1 (1/0) | 12 | 17.2 | 1 | 59 (36) | 21/21 | press 2/2 |
+| **e2al5-broken-good-gf** | **0** | 12 | 10.9 | **0** | 48 (28) | 21/21 | press 2/2 |
+| e2al5-deny-good | 0 | 9 | 13.3 | 0 | 23 (18) | 15/15 | press 5/5 |
+| e2al5-deny-good-gf | 0 | 9 | 10.8 | 0 | 20 (18) | 15/15 | **press 4/5** (see below) |
+| e2al-c3-good | 0 | 1 | 11.6 | 0 | 4 (2) | 11/12 | 10/10 |
+| e2al-c3-good-gf | 0 | 1 | 10.2 | 0 | 4 (2) | 11/12 | 10/10 |
+
+With the V3.3 skeleton solve (`qc2.py` default): horns a 6 ERROR / 55 HEUR → 0 / 49; horns b 4 / 48 → 0 / 42;
+e2al5-broken-good 1 / 68 → 0 / 65. `run_ball_suite.py`: horns a/b-gf 15/15, deny-good-gf 15/15; broken-good 13/15 and
+c3-good 14/15 both before and after (same pre-existing PASS_* fails). The c3-good test-play FAIL ("every defender guards
+an existing attacker") is pre-existing.
+
+How the moves were planned — horns (both branches, 63 moves): 38 design, 12 QC_SAFE, 6 earlier start, 3 later arrival
+(X4 tag 7.70 → 7.92 s, X4 closeout 9.10 → 9.43 s, X4 stay 7.55 → 7.76 s), 4 kept authored (fork-crossing O5 roll pieces).
+playkit: broken-good 6 design / 13 QC_SAFE, deny-good 4 / 9, c3-good 7 / 1; no late arrival was needed.
+
+Findings / limits (honest):
+- **e2al5-deny-good-gf regresses one press check**: trap X1+X2 on O1 at 2.786 s, nearest 1.66 m vs the 0.75–1.6 m
+  "pressure" band. The feasible profile (hard start, cruise, hard stop) puts the trapper at a different spot mid-move than the
+  burst curve. Not usable as is; a trap move needs the arrival before the trap mark (R2) — a generator change, not a flag.
+- WARN RUN_TOO_SHORT does not drop: the authored durations are under the design minimum (playkit e2al5-broken-good-gf: by 0.01–0.13 s per run), so the flag uses
+  QC_SAFE on the authored times (clears every qc2 ERROR) instead of moving arrivals. A strict "design" mode (always arrive at
+  `t0 + t_min(LIMITS)`) would clear the WARNs but shift catch / trap timings — not built.
+- horns -gf: the X4 actions (`closeout` to 9.10 s, `contest` from 9.10 s; branch B stance) still use the authored times
+  while X4 arrives up to 0.33 s later; marks / claims / ball unchanged and all claims PASS. A coach should check that the
+  later closeout still reads right. The fork-crossing O5 roll stays authored (feasible.py has no entry/exit-speed profile
+  that keeps a cap above v0: `profile_for` clips the start speed to the bisected cruise cap).
+- Root motion only; no render was made.
+
+### 7.4 Factory gate: `lint_play` inside `play_validation`
+`tools/lab/factory/run_production.py` → `lint_check()` runs after qc2 for every play (spec `validation.lint`, default true;
+schema + `spec.py` default added):
+- lint ERROR → `LINT_ACCEL` (= qc2's 0.1 s measure) / `LINT_SPIKE` (= test-play 1/120 s measure), timed and per player, with
+  the fix text. They **block** unless the spec has a written waiver (`check` `LINT_SPIKE`, `LINT_*`, + play / player); the
+  window rule applies (outside `[t0, t1]` = reported only).
+- a `LINT_ACCEL` span that qc2 already reported as `ACCEL` (same play, player, overlapping time) is not counted twice: its
+  fix is attached to the qc2 error, so existing `ACCEL` waivers keep working.
+- WARN (RUN_TOO_SHORT, MICRO_KNOT) → details + `info.lint.warn_list`, never blocking; full report in `validation/<pid>.lint.json`.
+
+Real runs (`--until play_validation`): `p1-horns-two-reads` PASS (lint 6 + 4 ERROR, all = qc2 ACCEL, covered by the
+existing ACCEL waivers); **`p2v2-low-man-split` now FAILS**: 16 `LINT_SPIKE` on lab-lm-right / lab-lm-wrong inside the
+rendered window — the known test-play acceleration FAIL (micro knots) that `test_play: false` used to hide. Fix = use
+`lab-lm-right-v3` (Wave D) or add a written waiver; the spec was NOT changed (a person decides).
+
+Tests: `tools/tests/test_lab_factory_lint.py` (10: gate blocking / waiver / window / dedupe / switch-off, horns flag-off
+byte-identity + -gf invariants + lint clean, playkit flag off/on). `pytest tools/tests -k lab`: 263 passed.

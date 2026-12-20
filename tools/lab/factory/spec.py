@@ -27,7 +27,7 @@ DEFAULTS = {
     'music': {'mode': 'none'},
     'overlays': {'vi_layers': [], 'accent': False, 'mg': []},
     'render': {'renderer': 'auto', 'concurrency': 2},
-    'validation': {'skeleton': True, 'auto_stable_overlays': True, 'test_play': False, 'window_only': True, 'max_render_s_per_frame': 6, 'waivers': []},
+    'validation': {'skeleton': True, 'auto_stable_overlays': True, 'test_play': False, 'lint': True, 'window_only': True, 'max_render_s_per_frame': 6, 'waivers': []},
     'cover': {'engine': 'remotion', 'kicker': 'E2A BASKETBALL IQ'},
     'caption': {'hashtags': ['#basketball', '#basketballiq', '#europeanbasketball', '#E2ABasketball'], 'cta': 'Follow for more reads.'},
 }
