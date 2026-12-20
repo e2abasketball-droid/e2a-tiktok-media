@@ -121,7 +121,7 @@ def build(look=None):
     t_sh = rmA[-1][0]
     rmA.append([r3(t_sh + (A['shot_in'] - A['shot'])), A['shot_in']])
     rmA.append([r3(e1 - e0), r3(A['shot_in'] + 0.6 * (e1 - e0 - rmA[-1][0]))])
-    c = camB('A', ['O3', 'X3', 'X4'], [A['p13_c'], A['shot'], A['shot'] + 0.6], yaw=-32, fov=40)
+    c = camB('A', ['O3', 'X3', 'X4'], [A['p13_c'], A['shot'], A['shot'] + 0.6], yaw=-110, fov=40)  # side-on to the O3-X3 line: the gap reads
     tin = L(rmA, A['shot_in'])
     add('ra', 'READ 01 (player height, re-angle from just before the pass): 3 catches balanced, X3 still behind the screen, X4 home '
         'with 4: the shooting window (slow 0.45 on the catch), catch and shoot, late closeout, the ball through the net',
