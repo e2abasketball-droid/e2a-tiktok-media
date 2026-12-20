@@ -1,0 +1,19 @@
+{
+  "id": "p3a-eurostep",
+  "concept": "Eurostep: sell the first step, finish away from the defender",
+  "content_type": "individual_development",
+  "format": "9:16",
+  "duration_s": 30,
+  "script": {"lines": [
+    ["hook", "Make him buy the first step."],
+    ["explanation", "Step one goes at the defender."],
+    ["reveal", "Step two goes away. Finish."],
+    ["close", "Try it slow first."]
+  ]},
+  "plays": [{"id": "euro-a", "role": "main"}],
+  "identity": {"kind": "e2a"},
+  "camera": {"mode": "smart", "action": "drive", "subjects": "ball,handler,rim,X1"},
+  "overlays": {"vi_layers": []},
+  "render": {"renderer": "vi3d", "play": "euro-a", "t0": 0.0, "t1": 4.0, "candidate_s": 4.0, "title": "The eurostep"},
+  "validation": {"skeleton": true, "waivers": []}
+}

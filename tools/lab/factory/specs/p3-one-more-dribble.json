@@ -1,0 +1,81 @@
+{
+ "id": "p3-one-more-dribble",
+ "concept": "One more dribble: take one more step to make the defender commit, then pass for the layup",
+ "content_type": "individual_development",
+ "format": "9:16",
+ "duration_s": 22,
+ "script": {
+  "lines": [
+   [
+    "hook",
+    "The pass was open. He kept the ball. Why?"
+   ],
+   [
+    "setup",
+    "Two attackers. One defender."
+   ],
+   [
+    "suspense",
+    "If he passes early, the defender recovers."
+   ],
+   [
+    "explanation",
+    "One more dribble makes the defender commit."
+   ],
+   [
+    "reveal",
+    "Now the pass. Layup."
+   ],
+   [
+    "lesson",
+    "Make the defender choose. Then pass."
+   ],
+   [
+    "close",
+    "Do you pass early, or take one more?"
+   ]
+  ]
+ },
+ "plays": [
+  {
+   "id": "onemore-b-commit",
+   "role": "main",
+   "label": "B: steps up, pass, layup"
+  }
+ ],
+ "identity": {
+  "kind": "e2a"
+ },
+ "camera": {
+  "mode": "smart",
+  "action": "drive",
+  "subjects": "ball,handler,receiver,rim,X10"
+ },
+ "overlays": {
+  "vi_layers": [
+   "advantage"
+  ]
+ },
+ "render": {
+  "renderer": "vi3d",
+  "play": "onemore-b-commit",
+  "t0": 2.2,
+  "t1": 6.8,
+  "candidate_s": 4.6,
+  "title": "One more dribble",
+  "sub": "Make the defender commit.",
+  "note": "2 v 1 computed from positions.",
+  "cover_t": 2.2
+ },
+ "validation": {
+  "skeleton": true,
+  "waivers": [
+   {
+    "check": "BALL_PALM_GAP",
+    "play": "onemore-b-commit",
+    "player": "O4",
+    "reason": "qc2 false positive, VERIFIED 2026-12-20 on the V3.3 motion dump: in each flagged span the ball goes 1.0 -> 0.17 -> 0.84 m high in 0.43 s (a dribble bounce) while the dump's state field 'st' is None, so motion_checks.py does not skip it as DRIBBLE. Play declares dribble:true 0-4.15 s."
+   }
+  ]
+ }
+}
