@@ -142,7 +142,7 @@ def bed_reference(menv_master, t0, t1, span=3.0, floor=-55.0):
     return float(np.percentile(seg, 10)) if len(seg) else None
 
 
-def fix(master, music, dropouts, beat=None, ramp=0.06, pad=0.03, gmax=4.0, spans=(0.8, 2.0, 4.0), headroom=1.0):
+def fix(master, music, dropouts, beat=None, ramp=0.06, pad=0.03, gmax=10.0, spans=(0.8, 2.0, 4.0), headroom=1.0):
     y = master.astype(np.float64).copy()
     menv = env_db(music)
     xenv = env_db(master)
