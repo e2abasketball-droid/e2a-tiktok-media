@@ -1,0 +1,850 @@
+{
+ "schema": "e2a.lab.situations/v1",
+ "generated_by": "tools/lab/bbintel/build_situations.py",
+ "count": 34,
+ "dropped_missing_ids": [],
+ "situations": [
+  {
+   "name": "Spain PnR",
+   "side": "offense",
+   "status": "EXISTS (approved library; not re-validated in this session)",
+   "objective": "Ball screen with a back screen on the roller's defender: the big rolls free or the shooter pops",
+   "spots": "handler top, big screens high, shooter back-screens X5 from the slot",
+   "timing": "back screen lands as the handler comes off",
+   "moves": "ball screen -> roll; 3rd man back-screens the big's defender -> pops to the arc",
+   "defensive_behavior": "drop or switch; the back screen pins the drop big",
+   "advantages": "roll layup or pop three",
+   "reads": "X5 helps roll -> pop; X stays -> roll",
+   "common_errors": "back screener too early; handler rejects",
+   "visual_representation": "roll + pop lanes, ring on the back screener",
+   "canonical_play_ids": [
+    "spain-a-roll",
+    "spain-b-pop",
+    "spain2-a-roll",
+    "spain2-b-pop",
+    "spain-c-drive",
+    "spain-d-drop",
+    "spain-e-switch",
+    "spain-f-trap"
+   ],
+   "new_plays": [],
+   "validator_status": "EXISTS (approved library; not re-validated in this session)",
+   "note": "generic coaching knowledge, not live-verified; REVIEW_REQUIRED (coach)"
+  },
+  {
+   "name": "Ram",
+   "side": "offense",
+   "status": "EXISTS (approved library; not re-validated in this session)",
+   "objective": "Screen for the screener (ram) right before the ball screen",
+   "spots": "big 1 flows to set a ram on big 2 at the elbow",
+   "timing": "ram contact -> ball screen in one motion",
+   "moves": "big 1 ram screens big 2, big 2 ball screens",
+   "defensive_behavior": "drop / blitz",
+   "advantages": "big's defender late to the ball screen",
+   "reads": "drop -> pull-up / pocket; blitz -> short roll",
+   "common_errors": "ram too slow, big 2 drifts",
+   "visual_representation": "two-screen sequence arrows",
+   "canonical_play_ids": [
+    "ram-a-drop",
+    "ram-b-blitz",
+    "ram-v2-a-drop",
+    "ram-v2-b-blitz"
+   ],
+   "new_plays": [],
+   "validator_status": "EXISTS (approved library; not re-validated in this session)",
+   "note": "generic coaching knowledge, not live-verified; REVIEW_REQUIRED (coach)"
+  },
+  {
+   "name": "Hammer",
+   "side": "offense",
+   "status": "EXISTS (approved library; not re-validated in this session)",
+   "objective": "Baseline drive + weak-side hammer screen for the corner shooter",
+   "spots": "drive baseline, shooter weak corner, big screens his X",
+   "timing": "hammer lands as the drive turns the corner",
+   "moves": "baseline drive; hammer screen; shooter fades to the corner",
+   "defensive_behavior": "help from the weak corner",
+   "advantages": "skip pass over the top to an open corner three",
+   "reads": "helper stays -> rim; helper goes -> skip",
+   "common_errors": "screen early, shooter drifts up",
+   "visual_representation": "skip lane",
+   "canonical_play_ids": [
+    "hammer-a-skip",
+    "hammer-b-rim",
+    "hammer-hero"
+   ],
+   "new_plays": [],
+   "validator_status": "EXISTS (approved library; not re-validated in this session)",
+   "note": "generic coaching knowledge, not live-verified; REVIEW_REQUIRED (coach)"
+  },
+  {
+   "name": "Elevator",
+   "side": "offense",
+   "status": "EXISTS (approved library; not re-validated in this session)",
+   "objective": "Shooter runs through two screeners that close like doors",
+   "spots": "two bigs at the elbows, shooter from the block",
+   "timing": "doors close right after the shooter passes",
+   "moves": "shooter through the gap; screeners close",
+   "defensive_behavior": "chase / switch",
+   "advantages": "chaser screened by the closing doors",
+   "reads": "chase -> catch & shoot; switch -> mismatch",
+   "common_errors": "doors close late",
+   "visual_representation": "gap ring",
+   "canonical_play_ids": [
+    "elevator-a-chase",
+    "elevator-b-switch",
+    "elev3d-a-chase",
+    "elev3d-b-switch"
+   ],
+   "new_plays": [],
+   "validator_status": "EXISTS (approved library; not re-validated in this session)",
+   "note": "generic coaching knowledge, not live-verified; REVIEW_REQUIRED (coach)"
+  },
+  {
+   "name": "Stagger",
+   "side": "offense",
+   "status": "EXISTS (approved library; not re-validated in this session)",
+   "objective": "Two consecutive down screens for a shooter",
+   "spots": "two screeners stacked on one side",
+   "timing": "second screen as the shooter exits the first",
+   "moves": "shooter off two screens to the wing",
+   "defensive_behavior": "trail / top-lock",
+   "advantages": "trail -> curl/catch; top-lock -> backdoor",
+   "reads": "defender trails or locks the top",
+   "common_errors": "screens too far apart",
+   "visual_representation": "path with screens",
+   "canonical_play_ids": [
+    "stagger-a-trail",
+    "stagger-b-backdoor",
+    "stagger-b-backdoor-lowlock"
+   ],
+   "new_plays": [],
+   "validator_status": "EXISTS (approved library; not re-validated in this session)",
+   "note": "generic coaching knowledge, not live-verified; REVIEW_REQUIRED (coach)"
+  },
+  {
+   "name": "Ghost",
+   "side": "offense",
+   "status": "EXISTS (approved library; not re-validated in this session)",
+   "objective": "Fake ball screen: the screener ghosts (slips out) to the arc",
+   "spots": "big or wing approaches a ball screen",
+   "timing": "slip before contact",
+   "moves": "screener ghosts to the slot",
+   "defensive_behavior": "pre-switch / hedge early",
+   "advantages": "open pop three",
+   "reads": "defence hedges early -> ghost",
+   "common_errors": "ghosting too late (contact made)",
+   "visual_representation": "pop lane",
+   "canonical_play_ids": [
+    "ghost-a-three",
+    "ghost-b-reject",
+    "ghost2-a-three",
+    "ghost2-b-reject"
+   ],
+   "new_plays": [],
+   "validator_status": "EXISTS (approved library; not re-validated in this session)",
+   "note": "generic coaching knowledge, not live-verified; REVIEW_REQUIRED (coach)"
+  },
+  {
+   "name": "Floppy",
+   "side": "offense",
+   "status": "EXISTS (approved library; not re-validated in this session)",
+   "objective": "Shooter under the basket chooses a side screen (single or double)",
+   "spots": "shooter under the rim, screens both blocks",
+   "timing": "shooter reads his defender at the rim",
+   "moves": "curl or fade off the chosen screen",
+   "defensive_behavior": "trail / cheat",
+   "advantages": "trail -> curl; cheat -> fade",
+   "reads": "defender cheats under",
+   "common_errors": "shooter decides early",
+   "visual_representation": "curl/fade paths",
+   "canonical_play_ids": [
+    "floppy-a-curl",
+    "floppy-b-fade"
+   ],
+   "new_plays": [],
+   "validator_status": "EXISTS (approved library; not re-validated in this session)",
+   "note": "generic coaching knowledge, not live-verified; REVIEW_REQUIRED (coach)"
+  },
+  {
+   "name": "Horns",
+   "side": "offense",
+   "status": "EXISTS (approved library; not re-validated in this session)",
+   "objective": "Two bigs at the elbows, ball screen + roll/pop",
+   "spots": "handler top, bigs at both elbows, wings in the corners",
+   "timing": "screen from one elbow, other big pops/relocates",
+   "moves": "ball screen, roll + pop",
+   "defensive_behavior": "helper on the roll",
+   "advantages": "roll or pop",
+   "reads": "low man helps -> kick",
+   "common_errors": "bigs too close",
+   "visual_representation": "roll + pop lanes",
+   "canonical_play_ids": [
+    "horns-rp-a-help",
+    "horns-rp-b-stay",
+    "horns-rp-a-help-v3",
+    "horns-rp-b-stay-v3",
+    "v4-horns-twist",
+    "e2al37-horns"
+   ],
+   "new_plays": [],
+   "validator_status": "EXISTS (approved library; not re-validated in this session)",
+   "note": "generic coaching knowledge, not live-verified; REVIEW_REQUIRED (coach)"
+  },
+  {
+   "name": "Iverson",
+   "side": "offense",
+   "status": "EXISTS (approved library; not re-validated in this session)",
+   "objective": "Wing runs across the top off both elbows",
+   "spots": "bigs at the elbows, wing from the corner/wing",
+   "timing": "cut timed with the handler's first dribble",
+   "moves": "wing cuts across off two elbow screens",
+   "defensive_behavior": "chase / deny",
+   "advantages": "chase -> catch at the opposite wing; deny -> backdoor",
+   "reads": "defender denies",
+   "common_errors": "cut too flat",
+   "visual_representation": "cut path",
+   "canonical_play_ids": [
+    "iverson-a-catch",
+    "iverson-b-backdoor",
+    "ivcut-classic",
+    "ivcut-variant"
+   ],
+   "new_plays": [],
+   "validator_status": "EXISTS (approved library; not re-validated in this session)",
+   "note": "generic coaching knowledge, not live-verified; REVIEW_REQUIRED (coach)"
+  },
+  {
+   "name": "Chicago",
+   "side": "offense",
+   "status": "EXISTS (approved library; not re-validated in this session)",
+   "objective": "Pin-down into a dribble hand-off",
+   "spots": "shooter on the block, screener down, handler at the wing",
+   "timing": "DHO right off the pin-down",
+   "moves": "pin-down -> DHO -> drive or shot",
+   "defensive_behavior": "trail / under",
+   "advantages": "trail -> drive; under -> three",
+   "reads": "defender trails or goes under",
+   "common_errors": "DHO too far from the screen",
+   "visual_representation": "DHO ring",
+   "canonical_play_ids": [
+    "chicago-a-take",
+    "chicago-b-backdoor",
+    "chicago-v2-a-trail",
+    "chicago-v2-b-under",
+    "chicago-v3-trail-drive",
+    "chicago-v3-under-three"
+   ],
+   "new_plays": [],
+   "validator_status": "EXISTS (approved library; not re-validated in this session)",
+   "note": "generic coaching knowledge, not live-verified; REVIEW_REQUIRED (coach)"
+  },
+  {
+   "name": "Zoom",
+   "side": "offense",
+   "status": "EXISTS (approved library; not re-validated in this session)",
+   "objective": "Pin-down into a hand-off at the wing (zoom action, NBA name of the Chicago family)",
+   "spots": "shooter in the corner, screener at the block, handler at the slot",
+   "timing": "hand-off as the shooter comes up",
+   "moves": "down screen, shooter up, DHO, drive",
+   "defensive_behavior": "trail",
+   "advantages": "downhill drive after the DHO",
+   "reads": "trail -> drive; under -> pull-up",
+   "common_errors": "hand-off too flat",
+   "visual_representation": "DHO ring",
+   "canonical_play_ids": [
+    "chicago-a-take",
+    "chicago-v2-a-trail"
+   ],
+   "new_plays": [
+    {
+     "id": "lab-s2-zoom",
+     "installed": false,
+     "validator": "FAIL: \"| lab-board-lab-s2-zoom-a | BODY_OVERLAP | 14/15 |\"",
+     "source": "text2play",
+     "text": "1 has the ball at the right slot. 2 is in the right corner. 4 is at the right block. 4 sets a down screen for 2. 2 uses the screen to the right wing. 1 hands off to 2. 2 drives to the rim. 2 lays it up."
+    }
+   ],
+   "validator_status": "EXISTS (approved library; not re-validated in this session)",
+   "note": "generic coaching knowledge, not live-verified; REVIEW_REQUIRED (coach)"
+  },
+  {
+   "name": "Pistol",
+   "side": "offense",
+   "status": "EXISTS (approved library; not re-validated in this session)",
+   "objective": "Early offence: guard-wing hand-off then ball screen on the same side",
+   "spots": "guard and wing on one side in transition",
+   "timing": "hand-off then immediate screen",
+   "moves": "DHO/pitch, then ball screen",
+   "defensive_behavior": "over / under",
+   "advantages": "under -> three; over -> drive",
+   "reads": "defender goes under",
+   "common_errors": "too slow into the action",
+   "visual_representation": "pitch + screen",
+   "canonical_play_ids": [
+    "pistol-a-under",
+    "pistol-b-over"
+   ],
+   "new_plays": [],
+   "validator_status": "EXISTS (approved library; not re-validated in this session)",
+   "note": "generic coaching knowledge, not live-verified; REVIEW_REQUIRED (coach)"
+  },
+  {
+   "name": "Flare",
+   "side": "offense",
+   "status": "EXISTS (approved library; not re-validated in this session)",
+   "objective": "Screen away from the ball: the shooter fades to the wing",
+   "spots": "shooter at the slot, screener inside him",
+   "timing": "flare as the ball swings",
+   "moves": "flare screen, shooter fades, skip/pass, catch & shoot",
+   "defensive_behavior": "chase / switch",
+   "advantages": "open wing three",
+   "reads": "defender chases -> shot",
+   "common_errors": "screen angle wrong (not between X and the ball)",
+   "visual_representation": "fade path",
+   "canonical_play_ids": [
+    "floppy-b-fade",
+    "e2al30-fade"
+   ],
+   "new_plays": [
+    {
+     "id": "lab-s2-flare",
+     "installed": false,
+     "validator": "FAIL: \"| lab-board-lab-s2-flare-a | BODY_OVERLAP | 14/15 |\"",
+     "source": "text2play",
+     "text": "1 has the ball at the left slot. 2 is at the right slot. 4 is at the right elbow. 3 is in the left corner. 5 is at the left block. 4 sets a flare screen for 2. 2 uses the screen to the right wing. 1 passes to 2. 2 shoots a three."
+    }
+   ],
+   "validator_status": "EXISTS (approved library; not re-validated in this session)",
+   "note": "generic coaching knowledge, not live-verified; REVIEW_REQUIRED (coach)"
+  },
+  {
+   "name": "Split",
+   "side": "offense",
+   "status": "MISSING (lab-s2 attempt failed validation)",
+   "objective": "Post entry, then the passer screens for the other perimeter player (split action)",
+   "spots": "big on the block, passer at the wing, guard at the top",
+   "timing": "screen right after the entry",
+   "moves": "entry pass, passer screens, cutter pops, kick-out",
+   "defensive_behavior": "switch / help on the post",
+   "advantages": "open three or a cut",
+   "reads": "X helps on the post -> kick-out",
+   "common_errors": "screen too far from the post",
+   "visual_representation": "split screen + kick lane",
+   "canonical_play_ids": [],
+   "new_plays": [
+    {
+     "id": "lab-s2-split",
+     "installed": false,
+     "validator": "FAIL: \"| lab-board-lab-s2-split-a | BODY_OVERLAP | 14/15 |\"",
+     "source": "text2play",
+     "text": "1 has the ball at the right wing. 5 is at the right block. 2 is at the top. 3 is at the left wing. 4 is in the left corner. 1 passes to 5. 1 sets a screen for 2. 2 uses the screen to the right wing. 5 passes to 2. 2 shoots a three."
+    }
+   ],
+   "validator_status": "MISSING (lab-s2 attempt failed validation)",
+   "note": "generic coaching knowledge, not live-verified; REVIEW_REQUIRED (coach)"
+  },
+  {
+   "name": "Backdoor",
+   "side": "offense",
+   "status": "EXISTS (approved library; not re-validated in this session)",
+   "objective": "Overplayed wing cuts behind his defender to the rim",
+   "spots": "wing denied on the wing, handler at the top",
+   "timing": "cut when the defender's eyes leave",
+   "moves": "plant, backdoor cut, bounce pass, layup",
+   "defensive_behavior": "deny / overplay",
+   "advantages": "layup",
+   "reads": "defender denies -> backdoor",
+   "common_errors": "cut without a plant, pass too early",
+   "visual_representation": "cut arrow",
+   "canonical_play_ids": [
+    "chicago-b-backdoor",
+    "iverson-b-backdoor",
+    "e2al15-bd",
+    "e2al6-c3-backdoor"
+   ],
+   "new_plays": [
+    {
+     "id": "lab-s2-backdoor-text",
+     "installed": false,
+     "validator": "FAIL: \"| lab-board-lab-s2-backdoor-text-a | BODY_OVERLAP | 14/15 |\"",
+     "source": "text2play",
+     "text": "1 has the ball at the top. 2 is at the right wing. 3 is at the left wing. 2 backdoor cuts. 1 passes to 2. 2 lays it up."
+    }
+   ],
+   "validator_status": "EXISTS (approved library; not re-validated in this session)",
+   "note": "generic coaching knowledge, not live-verified; REVIEW_REQUIRED (coach)"
+  },
+  {
+   "name": "Empty-corner PnR",
+   "side": "offense",
+   "status": "EXISTS (approved library; not re-validated in this session)",
+   "objective": "Side ball screen with the strong corner emptied",
+   "spots": "handler wing, screener high side, corner empty",
+   "timing": "screen with nobody in the strong corner (no tagger)",
+   "moves": "side PnR, roll to the empty side",
+   "defensive_behavior": "drop / ice",
+   "advantages": "no corner helper for the roll",
+   "reads": "roll vs drop",
+   "common_errors": "shooter drifts back into the corner",
+   "visual_representation": "empty-corner zone",
+   "canonical_play_ids": [
+    "nbaeu-empty-el",
+    "nbaeu-empty-nba"
+   ],
+   "new_plays": [],
+   "validator_status": "EXISTS (approved library; not re-validated in this session)",
+   "note": "generic coaching knowledge, not live-verified; REVIEW_REQUIRED (coach)"
+  },
+  {
+   "name": "Veer",
+   "side": "offense",
+   "status": "EXISTS (approved library; not re-validated in this session)",
+   "objective": "Big veers back toward the ball after a handoff / screen",
+   "spots": "big hands off, then veers",
+   "timing": "veer right after the handoff",
+   "moves": "DHO then veer to the rim",
+   "defensive_behavior": "help / stay / switch",
+   "advantages": "help -> veer layup; stay -> drive",
+   "reads": "helper commits",
+   "common_errors": "veer too slow",
+   "visual_representation": "veer path",
+   "canonical_play_ids": [
+    "veer-help",
+    "veer-stay",
+    "veer2-stay",
+    "veer2-switch"
+   ],
+   "new_plays": [],
+   "validator_status": "EXISTS (approved library; not re-validated in this session)",
+   "note": "generic coaching knowledge, not live-verified; REVIEW_REQUIRED (coach)"
+  },
+  {
+   "name": "Shallow cut",
+   "side": "offense",
+   "status": "NEW (lab-s2, validated)",
+   "objective": "As the guard dribbles toward the wing, the wing cuts shallow to replace him at the top",
+   "spots": "guard top, wing on the same side",
+   "timing": "cut as the dribble starts",
+   "moves": "wing cuts to the slot, guard dribbles to the wing, pass back, shot",
+   "defensive_behavior": "deny / sag",
+   "advantages": "pass-back three / reversal",
+   "reads": "defender sags -> shot",
+   "common_errors": "cut too deep (into the lane)",
+   "visual_representation": "cut path",
+   "canonical_play_ids": [],
+   "new_plays": [
+    {
+     "id": "lab-s2-shallow-cut",
+     "installed": true,
+     "validator": "PASS (board_to_play + test-play + run_ball_suite + ball_state V2 + qc2 + lint_play)",
+     "source": "text2play",
+     "text": "1 has the ball at the top. 2 is at the right wing. 3 is at the left wing. 4 is in the right corner. 5 is in the left corner. 2 cuts to the left slot. 1 dribbles to the right wing. 1 passes to 2. 2 shoots a three."
+    }
+   ],
+   "validator_status": "NEW (lab-s2, validated)",
+   "note": "generic coaching knowledge, not live-verified; REVIEW_REQUIRED (coach)"
+  },
+  {
+   "name": "Drop",
+   "side": "defense",
+   "status": "EXISTS + NEW LAB PLAY",
+   "objective": "Screener's defender sinks to protect the rim; on-ball goes over",
+   "spots": "big at the free-throw line level",
+   "timing": "drop as the screen is set",
+   "moves": "X5 back, X1 over the top",
+   "defensive_behavior": "drop",
+   "advantages": "concedes the pull-up",
+   "reads": "pull-up or pocket pass",
+   "common_errors": "drop too deep / too high",
+   "visual_representation": "drop zone shading",
+   "canonical_play_ids": [
+    "e2al4-drop-good",
+    "e2al4-drop-pullup",
+    "e2al4-drop-pop",
+    "ram-a-drop",
+    "spain-d-drop",
+    "e2al41-pnr-drop"
+   ],
+   "new_plays": [
+    {
+     "id": "lab-s2-pnr-drop",
+     "installed": true,
+     "validator": "PASS (board_to_play + test-play + run_ball_suite + ball_state V2 + qc2 + lint_play)",
+     "source": "branches.py",
+     "text": "1 has the ball at the top. 5 sets a ball screen for 1. (+ branches.py coverage drop)"
+    }
+   ],
+   "validator_status": "EXISTS + NEW LAB PLAY",
+   "note": "generic coaching knowledge, not live-verified; REVIEW_REQUIRED (coach)"
+  },
+  {
+   "name": "Blitz",
+   "side": "defense",
+   "status": "EXISTS + NEW LAB PLAY",
+   "objective": "Both defenders trap the handler",
+   "spots": "trap above the screen",
+   "timing": "trap at contact",
+   "moves": "X1 + X5 trap, low man rotates",
+   "defensive_behavior": "blitz",
+   "advantages": "ball out of the handler's hands",
+   "reads": "pocket pass to the short roll -> 4v3",
+   "common_errors": "no low-man rotation",
+   "visual_representation": "trap ring + 4v3",
+   "canonical_play_ids": [
+    "e2al4-blitz-good",
+    "e2al4-blitz-short",
+    "e2al4-blitz-split",
+    "iq02-beat-the-blitz",
+    "ram-b-blitz",
+    "spain-f-trap"
+   ],
+   "new_plays": [
+    {
+     "id": "lab-s2-pnr-blitz",
+     "installed": true,
+     "validator": "PASS (board_to_play + test-play + run_ball_suite + ball_state V2 + qc2 + lint_play)",
+     "source": "branches.py",
+     "text": "1 has the ball at the top. 5 sets a ball screen for 1. (+ branches.py coverage blitz)"
+    }
+   ],
+   "validator_status": "EXISTS + NEW LAB PLAY",
+   "note": "generic coaching knowledge, not live-verified; REVIEW_REQUIRED (coach)"
+  },
+  {
+   "name": "Hedge",
+   "side": "defense",
+   "status": "EXISTS + NEW LAB PLAY",
+   "objective": "Big jumps out above the screen, then recovers",
+   "spots": "big steps out at the screen",
+   "timing": "hedge and recover",
+   "moves": "X5 hedge, X1 over, X5 recovers",
+   "defensive_behavior": "hedge",
+   "advantages": "slows the handler",
+   "reads": "roller open during recovery",
+   "common_errors": "late recovery",
+   "visual_representation": "hedge arrow",
+   "canonical_play_ids": [
+    "e2al4-hedge-good",
+    "e2al4-hedge-late",
+    "e2al3-c5-hedge",
+    "e2al34-hedge"
+   ],
+   "new_plays": [
+    {
+     "id": "lab-s2-pnr-hedge",
+     "installed": true,
+     "validator": "PASS (board_to_play + test-play + run_ball_suite + ball_state V2 + qc2 + lint_play)",
+     "source": "branches.py",
+     "text": "1 has the ball at the top. 5 sets a ball screen for 1. (+ branches.py coverage hedge)"
+    }
+   ],
+   "validator_status": "EXISTS + NEW LAB PLAY",
+   "note": "generic coaching knowledge, not live-verified; REVIEW_REQUIRED (coach)"
+  },
+  {
+   "name": "Switch",
+   "side": "defense",
+   "status": "EXISTS + NEW LAB PLAY",
+   "objective": "Defenders exchange assignments at the screen",
+   "spots": "level switch",
+   "timing": "switch at contact",
+   "moves": "X5 takes the handler, X1 the roller",
+   "defensive_behavior": "switch",
+   "advantages": "no drive gap",
+   "reads": "mismatch post / seal",
+   "common_errors": "late switch",
+   "visual_representation": "switch arrows",
+   "canonical_play_ids": [
+    "e2al4-switch-good",
+    "e2al4-switch-bad",
+    "switch-a-seal",
+    "switch-b-drive",
+    "e2al3-c5-switch"
+   ],
+   "new_plays": [
+    {
+     "id": "lab-s2-pnr-switch",
+     "installed": true,
+     "validator": "PASS (board_to_play + test-play + run_ball_suite + ball_state V2 + qc2 + lint_play)",
+     "source": "branches.py",
+     "text": "1 has the ball at the top. 5 sets a ball screen for 1. (+ branches.py coverage switch)"
+    }
+   ],
+   "validator_status": "EXISTS + NEW LAB PLAY",
+   "note": "generic coaching knowledge, not live-verified; REVIEW_REQUIRED (coach)"
+  },
+  {
+   "name": "Ice",
+   "side": "defense",
+   "status": "EXISTS (approved library; not re-validated in this session)",
+   "objective": "Force the side ball screen to the baseline",
+   "spots": "X1 top side, X5 low",
+   "timing": "ice as the screen arrives",
+   "moves": "X1 jumps top side, X5 drops low",
+   "defensive_behavior": "ice",
+   "advantages": "no middle drive",
+   "reads": "baseline pull-up / pop",
+   "common_errors": "X5 not low enough",
+   "visual_representation": "force arrow",
+   "canonical_play_ids": [
+    "e2al4-ice-good",
+    "e2al4-ice-bad",
+    "e2al4-ice-pop",
+    "v4-ice-contain",
+    "v4-ice-reject"
+   ],
+   "new_plays": [],
+   "validator_status": "EXISTS (approved library; not re-validated in this session)",
+   "note": "generic coaching knowledge, not live-verified; REVIEW_REQUIRED (coach)"
+  },
+  {
+   "name": "Weak",
+   "side": "defense",
+   "status": "MISSING",
+   "objective": "Force the handler to his weak hand (away from the screen)",
+   "spots": "on-ball shades the strong hand",
+   "timing": "before the screen",
+   "moves": "X1 forces weak hand, X5 drops",
+   "defensive_behavior": "weak",
+   "advantages": "handler on his weak hand",
+   "reads": "reject the screen",
+   "common_errors": "shading lost",
+   "visual_representation": "force arrow",
+   "canonical_play_ids": [],
+   "new_plays": [],
+   "validator_status": "MISSING",
+   "note": "generic coaching knowledge, not live-verified; REVIEW_REQUIRED (coach)"
+  },
+  {
+   "name": "Show and recover",
+   "side": "defense",
+   "status": "EXISTS + NEW LAB PLAY",
+   "objective": "Big shows high to stop the ball, then recovers to the roller",
+   "spots": "big above the screen",
+   "timing": "show then recover",
+   "moves": "X5 show, recover; X1 over",
+   "defensive_behavior": "show",
+   "advantages": "stops the downhill line",
+   "reads": "pass to the roll during recovery",
+   "common_errors": "recovery late",
+   "visual_representation": "show arrow",
+   "canonical_play_ids": [
+    "e2al41-pnr-show",
+    "e2al4-hedge-good"
+   ],
+   "new_plays": [
+    {
+     "id": "lab-s2-pnr-hedge",
+     "installed": true,
+     "validator": "PASS (board_to_play + test-play + run_ball_suite + ball_state V2 + qc2 + lint_play)",
+     "source": "branches.py",
+     "text": "1 has the ball at the top. 5 sets a ball screen for 1. (+ branches.py coverage hedge)"
+    }
+   ],
+   "validator_status": "EXISTS + NEW LAB PLAY",
+   "note": "generic coaching knowledge, not live-verified; REVIEW_REQUIRED (coach)"
+  },
+  {
+   "name": "Peel switch",
+   "side": "defense",
+   "status": "MISSING",
+   "objective": "A helper peels off his man to take the driver, the beaten defender takes the helper's man",
+   "spots": "driver beats his man",
+   "timing": "peel at the drive",
+   "moves": "helper switches onto the driver",
+   "defensive_behavior": "peel switch",
+   "advantages": "drive stopped",
+   "reads": "kick to the peeled man",
+   "common_errors": "no communication",
+   "visual_representation": "peel arrows",
+   "canonical_play_ids": [],
+   "new_plays": [],
+   "validator_status": "MISSING",
+   "note": "generic coaching knowledge, not live-verified; REVIEW_REQUIRED (coach)"
+  },
+  {
+   "name": "Scram switch",
+   "side": "defense",
+   "status": "EXISTS (approved library; not re-validated in this session)",
+   "objective": "Recover a mismatch after a switch by switching again off the ball",
+   "spots": "big on a guard after a switch",
+   "timing": "scram when the ball is away",
+   "moves": "weak-side defender scrams onto the mismatch",
+   "defensive_behavior": "scram",
+   "advantages": "mismatch removed",
+   "reads": "quick post entry beats it",
+   "common_errors": "scram while the ball can see it",
+   "visual_representation": "scram arrows",
+   "canonical_play_ids": [
+    "e2al4-scram"
+   ],
+   "new_plays": [],
+   "validator_status": "EXISTS (approved library; not re-validated in this session)",
+   "note": "generic coaching knowledge, not live-verified; REVIEW_REQUIRED (coach)"
+  },
+  {
+   "name": "Pre-switch",
+   "side": "defense",
+   "status": "MISSING",
+   "objective": "Switch BEFORE the screen to avoid the action",
+   "spots": "defenders exchange early",
+   "timing": "before contact",
+   "moves": "early switch",
+   "defensive_behavior": "pre-switch",
+   "advantages": "no screen advantage",
+   "reads": "slip / ghost",
+   "common_errors": "switching too early (slip)",
+   "visual_representation": "switch arrows",
+   "canonical_play_ids": [],
+   "new_plays": [],
+   "validator_status": "MISSING",
+   "note": "generic coaching knowledge, not live-verified; REVIEW_REQUIRED (coach)"
+  },
+  {
+   "name": "X-out",
+   "side": "defense",
+   "status": "EXISTS (approved library; not re-validated in this session)",
+   "objective": "Rotation recovery after a skip pass: the low defender closes out to the near shooter, the top one goes low",
+   "spots": "rotated defence",
+   "timing": "on the skip",
+   "moves": "X-pattern rotation",
+   "defensive_behavior": "x-out",
+   "advantages": "recovers both shooters",
+   "reads": "extra pass",
+   "common_errors": "both close out to the same shooter",
+   "visual_representation": "X arrows",
+   "canonical_play_ids": [
+    "xout",
+    "xout-read",
+    "xout2",
+    "xout2-read",
+    "e2al9-xout"
+   ],
+   "new_plays": [],
+   "validator_status": "EXISTS (approved library; not re-validated in this session)",
+   "note": "generic coaching knowledge, not live-verified; REVIEW_REQUIRED (coach)"
+  },
+  {
+   "name": "Nail help",
+   "side": "defense",
+   "status": "EXISTS + NEW LAB PLAY",
+   "objective": "Defender at the nail helps on a middle drive and recovers",
+   "spots": "help defender at the free-throw line",
+   "timing": "on the middle drive",
+   "moves": "nail help, recover",
+   "defensive_behavior": "help",
+   "advantages": "drive stopped at the elbow",
+   "reads": "kick-out to the helper's man",
+   "common_errors": "helps too far",
+   "visual_representation": "help arrow",
+   "canonical_play_ids": [
+    "e2al7-mid-x2",
+    "e2al7-mid-x5",
+    "e2al9-mid-commit"
+   ],
+   "new_plays": [
+    {
+     "id": "lab-s2-nail-help",
+     "installed": true,
+     "validator": "PASS (board_to_play + test-play + run_ball_suite + ball_state V2 + qc2 + lint_play)",
+     "source": "text2play",
+     "text": "1 has the ball at the right wing. 2 is at the top. 3 is at the left wing. 4 is in the left corner. 5 is in the right corner. 1 drives to the right elbow while X2 helps. 1 passes to 2. 2 shoots a three."
+    }
+   ],
+   "validator_status": "EXISTS + NEW LAB PLAY",
+   "note": "generic coaching knowledge, not live-verified; REVIEW_REQUIRED (coach)"
+  },
+  {
+   "name": "Low man",
+   "side": "defense",
+   "status": "EXISTS (approved library; not re-validated in this session)",
+   "objective": "Weak-side low defender tags the roller",
+   "spots": "weak-side corner/dunker defender",
+   "timing": "on the roll",
+   "moves": "tag the roll, recover",
+   "defensive_behavior": "help",
+   "advantages": "roll stopped",
+   "reads": "kick to the corner",
+   "common_errors": "no tag",
+   "visual_representation": "tag ring",
+   "canonical_play_ids": [
+    "lab-lm-right",
+    "lab-lm-right-v3",
+    "lab-lm-wrong",
+    "e2al9-pnr-tag"
+   ],
+   "new_plays": [],
+   "validator_status": "EXISTS (approved library; not re-validated in this session)",
+   "note": "generic coaching knowledge, not live-verified; REVIEW_REQUIRED (coach)"
+  },
+  {
+   "name": "Closeouts",
+   "side": "defense",
+   "status": "EXISTS (approved library; not re-validated in this session)",
+   "objective": "Close out to a shooter under control",
+   "spots": "helper to the catch",
+   "timing": "on the pass",
+   "moves": "sprint, chop, contest",
+   "defensive_behavior": "closeout",
+   "advantages": "shot contested",
+   "reads": "drive vs the closeout",
+   "common_errors": "flying closeout",
+   "visual_representation": "closeout arrow",
+   "canonical_play_ids": [
+    "e2al9-close-good",
+    "e2al9-close-bad"
+   ],
+   "new_plays": [],
+   "validator_status": "EXISTS (approved library; not re-validated in this session)",
+   "note": "generic coaching knowledge, not live-verified; REVIEW_REQUIRED (coach)"
+  },
+  {
+   "name": "Transition D",
+   "side": "defense",
+   "status": "EXISTS (approved library; not re-validated in this session)",
+   "objective": "Get back: protect the rim, stop the ball, match up",
+   "spots": "full court",
+   "timing": "on the change of possession",
+   "moves": "sprint back, stop ball",
+   "defensive_behavior": "transition",
+   "advantages": "no layup",
+   "reads": "drag screen in transition",
+   "common_errors": "ball watching",
+   "visual_representation": "full-court arrows",
+   "canonical_play_ids": [
+    "ddtr-a-roll",
+    "ddtr-b-skip",
+    "e2al11-p1",
+    "e2al11-c7-r1"
+   ],
+   "new_plays": [],
+   "validator_status": "EXISTS (approved library; not re-validated in this session)",
+   "note": "generic coaching knowledge, not live-verified; REVIEW_REQUIRED (coach)"
+  },
+  {
+   "name": "Zone rotations",
+   "side": "defense",
+   "status": "EXISTS (approved library; not re-validated in this session)",
+   "objective": "Zone shifts with the ball (2-3, 3-2, 1-3-1)",
+   "spots": "zone shells",
+   "timing": "on every pass",
+   "moves": "shift, rotate, close out",
+   "defensive_behavior": "zone",
+   "advantages": "help built in",
+   "reads": "skip / high post",
+   "common_errors": "late shift",
+   "visual_representation": "zone shading",
+   "canonical_play_ids": [
+    "z23-main",
+    "zone23-a-nail",
+    "zone23-b-skip",
+    "zone32-a-cut",
+    "zone131-a-corner-trap",
+    "z131x-form"
+   ],
+   "new_plays": [],
+   "validator_status": "EXISTS (approved library; not re-validated in this session)",
+   "note": "generic coaching knowledge, not live-verified; REVIEW_REQUIRED (coach)"
+  }
+ ]
+}
