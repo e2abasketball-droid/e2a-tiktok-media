@@ -382,7 +382,7 @@ def build(words, voice, music=None):
     PINS = lambda lst: [o for o in lst if o['type'] == 'pin']
     NOPIN = lambda lst: [o for o in lst if o['type'] != 'pin']
     m45 = fx.mismatch('X5', 'O1', 0, 99, 'QUICK', 'BIG', link=True)
-    shot(45, 'prerev', pr['switch'] - 0.2, rv['rev'], CAM_TOP, NOPIN(m45) + [pring('X5', 0, 99, RED, 1.0, True)], PINS(m45), sid='45-reverse')
+    shot(45, 'prerev', pr['switch'] - 0.2, rv['rev'], CAM_MAIN, NOPIN(m45) + [pring('X5', 0, 99, RED, 1.0, True)], PINS(m45), sid='45-reverse')
     item('verdict', W(45, 'reverse') - 0.1, seg(45)[1], kind='mistake', label='REVERSE MISMATCH', hold=1.4)
     item('caption', W(45, 'big'), seg(45)[1], text='A BIG DEFENDER ON A QUICK GUARD', tone='red')
     shot(46, 'prerev', rv['rev'], rv['drive'] + 0.15, CAM_MAIN, fx.help_area(1.6, 6.5, rv['close'] - 0.5, 99, 1.2)
