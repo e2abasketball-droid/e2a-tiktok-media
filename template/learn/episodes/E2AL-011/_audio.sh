@@ -4,7 +4,7 @@
 # level well under the voice, voice-dynamics --preserve, mix at -14 LUFS integrated, true peak <= -1 dBTP.
 set -e
 mkdir -p /tmp/e2al11
-python3 learn/episodes/E2AL-011/_voice.py
+python3 learn/episodes/E2AL-011/_voice_v4.py   # V4 (20 Dec): original take + patch take, line 49 removed
 python3 learn/episodes/E2AL-011/_gen-e2al011.py --voice e2al011/voice.wav --out /tmp/e2al11/props-v.json --meta /tmp/e2al11/meta.json > /dev/null
 DUR=$(python3 -c "import json;print(json.load(open('/tmp/e2al11/meta.json'))['duration'])")
 CH1=$(python3 -c "import json;print(json.load(open('/tmp/e2al11/meta.json'))['cuts']['ch1'])")

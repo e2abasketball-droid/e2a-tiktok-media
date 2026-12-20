@@ -1,0 +1,10 @@
+{
+ "id": "E2AL-011-V4-patch",
+ "flow": "lines",
+ "note": "E2AL-011 V4 (owner review 20 Dec 2026): new lines only, ONE Nathaniel take (eleven_v4, no voice settings, same tag as the 8 Dec take). p0 replaces line 38 (ch8: five stays near the rim), p1 replaces line 45 (mistake #1 belongs to number four), p2 replaces line 57 (possession 1: the five finishes, no cut by two). Line 49 (old mistake #5) is removed from the original take.",
+ "lines": [
+  ["tag:calm, clear coaching tone", "Keep your width, and keep your five near the rim. Attack until the safety commits to the ball, then pass inside to the five. If he stays home, score."],
+  ["tag:calm, clear coaching tone", "Number four stays outside the press, and the ball has no outlet. Step in behind the ball."],
+  ["tag:calm, clear coaching tone", "Back to the inbounder, across to the weak side. The middle player flashes between the lines, and turns. Three on two. The safety steps up, and the five finishes at the rim."]
+ ]
+}

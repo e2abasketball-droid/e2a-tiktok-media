@@ -288,7 +288,7 @@
  },
  "e2al11-c8-safety": {
   "title": "E2AL-011 attacking the safety: 3 v 2 -> 2 v 1, layup",
-  "duration": 13.691,
+  "duration": 12.894,
   "marks": {
    "start": 0.0,
    "inbound": 0.9,
@@ -300,28 +300,28 @@
    "behind": 4.728,
    "behind_c": 5.6,
    "attack": 5.9,
-   "three_two": 7.848,
-   "three_two_c": 8.742,
-   "commit": 8.992,
-   "two_one": 10.256,
-   "two_one_c": 10.893,
-   "layup": 12.091,
-   "layup_in": 12.491,
-   "gather": 11.493,
-   "end": 13.691
+   "three_two": 7.632,
+   "beat": 7.632,
+   "commit": 7.682,
+   "two_one": 8.892,
+   "two_one_c": 9.497,
+   "layup": 11.294,
+   "layup_in": 11.694,
+   "gather": 10.696,
+   "end": 12.894
   }
  },
  "e2al11-c10-outside": {
-  "title": "E2AL-011 mistake: everyone outside the press",
-  "duration": 5.904,
+  "title": "E2AL-011 mistake: number four stays outside the press (no outlet)",
+  "duration": 6.358,
   "marks": {
    "start": 0.0,
    "inbound": 0.9,
-   "inbound_c": 1.704,
-   "catch": 1.704,
-   "eight_start": 1.704,
-   "trap": 4.004,
-   "end": 5.904
+   "inbound_c": 1.758,
+   "catch": 1.758,
+   "eight_start": 1.758,
+   "trap": 4.058,
+   "end": 6.358
   },
   "mistake": "outside"
  },
@@ -383,7 +383,7 @@
  },
  "e2al11-p1": {
   "title": "E2AL-011 possession 1: reversal, catch between the lines, 3 v 2, layup",
-  "duration": 16.874,
+  "duration": 16.077,
   "marks": {
    "start": 0.0,
    "inbound": 0.9,
@@ -399,15 +399,15 @@
    "ahead": 7.889,
    "ahead_c": 8.783,
    "attack": 9.083,
-   "three_two": 11.031,
-   "three_two_c": 11.925,
-   "commit": 12.175,
-   "two_one": 13.439,
-   "two_one_c": 14.076,
-   "layup": 15.274,
-   "layup_in": 15.674,
-   "gather": 14.676,
-   "end": 16.874
+   "three_two": 10.815,
+   "beat": 10.815,
+   "commit": 10.865,
+   "two_one": 12.075,
+   "two_one_c": 12.68,
+   "layup": 14.477,
+   "layup_in": 14.877,
+   "gather": 13.879,
+   "end": 16.077
   }
  },
  "e2al11-p2": {
