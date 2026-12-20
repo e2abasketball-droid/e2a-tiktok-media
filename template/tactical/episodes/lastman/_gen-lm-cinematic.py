@@ -80,7 +80,7 @@ def build(meta, plates, nosubs=False):
     title(pt(R['LOWMAN_HELP']) - 0.1, pt(R['kick']) - 0.15, ['HELP'], [0], 120)
     title(pt(R['kick']) - 0.15, pt(R['CLOSEOUT_SET']) - 0.2, ['READ'], [0], 120)
     title(pt(R['CLOSEOUT_SET']) - 0.2, E('rp')[1], ['RECOVER'], [0], 120)
-    title(E('end')[0], DUR - 0.05, ['HELP · READ', '· RECOVER'], [0, 1], 96)
+    title(E('end')[0], DUR - 0.05, ['HELP · READ ·', 'RECOVER'], [1], 104)
     chips = [{'from': r3(E('r1')[0] + 0.15), 'to': r3(E('r1')[0] + 1.9), 'text': 'SAME MOMENT. NO GUESS.', 'y': 340, 'size': 38, 'plate': True},
              {'from': r3(E('end')[0] + 0.3), 'to': r3(DUR - 0.05), 'text': 'FOLLOW FOR MORE EUROPEAN BASKETBALL', 'y': 1430, 'size': 36,
               'plate': True}]
