@@ -1,147 +1,215 @@
-episode,t0,t1,tc,cat,code,severity,confidence,judge,verdict,who,shot,play,msg
-E2AL-002,146.88,159.12,2:26.9,SUBS,S-PHRASE-DUP,warn,medium,coach,sospecha,the short corner the,-,-,"la frase ""the short corner the"" se repite en menos de 12 s (¿la toma reinició el guion?)"
-E2AL-002,356.66,364.19,5:56.7,SUBS,S-PHRASE-DUP,warn,medium,coach,sospecha,and the low defenders,-,-,"la frase ""and the low defenders"" se repite en menos de 12 s (¿la toma reinició el guion?)"
-E2AL-004,31.7,34.53,0:31.7,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 8 palabras solo 2.83 s (SYS-7 pide ≥ 3.0 s): ""LOW MAN: PROTECT THE RIM · TAG THE ROLLE"""
-E2AL-004,34.58,37.25,0:34.6,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 7 palabras solo 2.67 s (SYS-7 pide ≥ 2.7 s): ""WEAK SIDE: HELP · READY TO CLOSE OUT"""
-E2AL-004,38.89,40.02,0:38.9,ANIM,A-ACCEL,warn,medium,auto,sospecha,X1,01-five,e2al4-drop-good,X1 acelera/frena 23 m/s² (cambio de ritmo brusco) [jugada e2al4-drop-good t=3.00-3.33]
-E2AL-004,40.02,48.46,0:40.0,ANIM,A-ACCEL,warn,medium,auto,sospecha,X1,01-factors,e2al4-drop-good,X1 acelera/frena 23 m/s² (cambio de ritmo brusco) [jugada e2al4-drop-good t=3.00-3.33]
-E2AL-004,58.46,59.6,0:58.5,ANIM,A-ACCEL,warn,medium,auto,sospecha,X1,02-drop,e2al4-drop-good,X1 acelera/frena 23 m/s² (cambio de ritmo brusco) [jugada e2al4-drop-good t=3.00-3.33]
-E2AL-004,59.58,59.92,0:59.6,ANIM,A-ACCEL,warn,medium,auto,sospecha,X1,02-2v2,e2al4-drop-good,X1 acelera/frena 23 m/s² (cambio de ritmo brusco) [jugada e2al4-drop-good t=3.00-3.33]
-E2AL-004,84.14,84.5,1:24.1,ANIM,A-ACCEL,warn,medium,auto,sospecha,X1,02-pop,e2al4-drop-pop,X1 acelera/frena 23 m/s² (cambio de ritmo brusco) [jugada e2al4-drop-pop t=3.00-3.33]
-E2AL-004,99.7,100.2,1:39.7,ANIM,A-ACCEL,warn,medium,auto,sospecha,X1,02-over,e2al4-drop-good,X1 acelera/frena 23 m/s² (cambio de ritmo brusco) [jugada e2al4-drop-good t=3.00-3.33]
-E2AL-004,161.77,166.23,2:41.8,TACT,T-3SEC,warn,high,coach,sospecha,O5,03-level-back,e2al4-level-good,O5 3.1 s seguidos en la zona con control en pista delantera (hasta 2.10 m dentro) · visibles 3.1 s seguidos [jugada e2al4-level-good t=3.67-6.77]
-E2AL-004,166.22,175.46,2:46.2,TACT,T-3SEC,warn,high,coach,sospecha,O5,03-level-why,e2al4-level-good,O5 3.1 s seguidos en la zona con control en pista delantera (hasta 2.10 m dentro) · visibles 3.1 s seguidos [jugada e2al4-level-good t=3.67-6.77]
-E2AL-004,210.59,211.03,3:30.6,ANIM,A-ACCEL,warn,medium,auto,sospecha,O1,04-bad,e2al4-switch-bad,O1 acelera/frena 33 m/s² (cambio de ritmo brusco) [jugada e2al4-switch-bad t=2.77-2.97]
-E2AL-004,294.77,295.1,4:54.8,ANIM,A-ACCEL,warn,medium,auto,sospecha,X1,06-bad,e2al4-ice-bad,X1 acelera/frena 29 m/s² (cambio de ritmo brusco) [jugada e2al4-ice-bad t=3.47-3.77]
-E2AL-004,340.67,341.01,5:40.7,ANIM,A-ACCEL,warn,medium,auto,sospecha,X1,08-s1,e2al4-drop-good,X1 acelera/frena 23 m/s² (cambio de ritmo brusco) [jugada e2al4-drop-good t=3.00-3.33]
-E2AL-004,383.08,383.41,6:23.1,ANIM,A-ACCEL,warn,medium,auto,sospecha,X1,09-m2-bad,e2al4-ice-bad,X1 acelera/frena 29 m/s² (cambio de ritmo brusco) [jugada e2al4-ice-bad t=3.47-3.77]
-E2AL-004,394.24,394.47,6:34.2,ANIM,A-ACCEL,warn,medium,auto,sospecha,O1,09-m4-bad,e2al4-switch-bad,O1 acelera/frena 33 m/s² (cambio de ritmo brusco) [jugada e2al4-switch-bad t=2.77-2.97]
-E2AL-004,400.59,400.76,6:40.6,ANIM,A-ACCEL,warn,medium,auto,sospecha,O1,09-m5-bad,e2al4-hedge-over,O1 acelera/frena 24 m/s² (cambio de ritmo brusco) [jugada e2al4-hedge-over t=2.83-3.07]
-E2AL-004,438.29,439.19,7:18.3,ANIM,A-ACCEL,warn,medium,auto,sospecha,X1,10-summary,e2al4-drop-good,X1 acelera/frena 23 m/s² (cambio de ritmo brusco) [jugada e2al4-drop-good t=3.00-3.33]
-E2AL-005,39.9,44.88,0:39.9,TACT,T-ARROW-ROUTE,warn,medium,auto,sospecha,X5,01-time,e2al5-sideline,la flecha de ruta se separa 10.6 m del recorrido real de X5
-E2AL-005,118.49,123.77,1:58.5,TACT,T-ARROW-ROUTE,warn,medium,auto,sospecha,X5,03-why,e2al5-trap1,la flecha de ruta se separa 18.4 m del recorrido real de X5
-E2AL-005,303.06,304.82,5:03.1,TACT,T-ARROW-ROUTE,warn,medium,auto,sospecha,X5,07-beat,e2al5-broken-good,la flecha de ruta se separa 12.2 m del recorrido real de X5
-E2AL-007,9.37,9.87,0:09.4,ANIM,A-TURN,warn,medium,auto,sospecha,X5,00-intro,e2al7-dyn,"X5 cambia de rumbo > 110° en 0,25 s a > 3.5 m/s [jugada e2al7-dyn t=4.50-4.88]"
-E2AL-007,9.5,9.77,0:09.5,ANIM,A-ACCEL,warn,medium,auto,sospecha,X5,00-intro,e2al7-dyn,X5 acelera/frena 44 m/s² (cambio de ritmo brusco) [jugada e2al7-dyn t=4.60-4.80]
-E2AL-007,33.52,36.43,0:33.5,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 10 palabras solo 2.91 s (SYS-7 pide ≥ 3.6 s): ""THE HELP COMES FROM THE CORNER → THE COR"""
-E2AL-007,50.8,52.94,0:50.8,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 6 palabras solo 2.14 s (SYS-7 pide ≥ 2.4 s): ""+ EMPTY PAINT · DRIVES AND CUTS"""
-E2AL-007,59.92,61.82,0:59.9,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 5 palabras solo 1.90 s (SYS-7 pide ≥ 2.1 s): ""+ OCCUPIES THE RIM PROTECTOR"""
-E2AL-007,68.88,70.1,1:08.9,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 3 palabras solo 1.22 s (SYS-7 pide ≥ 1.5 s): ""+ STRONG INSIDE"""
-E2AL-007,94.16,94.56,1:34.2,ANIM,A-TURN,warn,medium,auto,sospecha,X5,03-cut,e2al7-dyn,"X5 cambia de rumbo > 110° en 0,25 s a > 3.5 m/s [jugada e2al7-dyn t=4.50-4.88]"
-E2AL-007,94.26,94.49,1:34.3,ANIM,A-ACCEL,warn,medium,auto,sospecha,X5,03-cut,e2al7-dyn,X5 acelera/frena 44 m/s² (cambio de ritmo brusco) [jugada e2al7-dyn t=4.60-4.80]
-E2AL-007,100.1,100.5,1:40.1,ANIM,A-ACCEL,warn,medium,auto,sospecha,O2,03-help,e2al7-dyn,O2 acelera/frena 26 m/s² (cambio de ritmo brusco) [jugada e2al7-dyn t=8.93-9.20]
-E2AL-007,101.16,101.6,1:41.2,ANIM,A-ACCEL,warn,medium,auto,sospecha,X2,03-help,e2al7-dyn,X2 acelera/frena 28 m/s² (cambio de ritmo brusco) [jugada e2al7-dyn t=9.63-9.90]
-E2AL-007,183.63,185.98,3:03.6,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 6 palabras solo 2.35 s (SYS-7 pide ≥ 2.4 s): ""BIG: FAR SIDE OF THE RIM"""
-E2AL-007,214.53,216.69,3:34.5,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 6 palabras solo 2.16 s (SYS-7 pide ≥ 2.4 s): ""OPTION 2: CORNER AND 45 EXCHANGE"""
-E2AL-007,295.84,305.72,4:55.8,SUBS,S-PHRASE-DUP,warn,medium,coach,sospecha,when your defender turns,-,-,"la frase ""when your defender turns"" se repite en menos de 12 s (¿la toma reinició el guion?)"
-E2AL-008,51.76,59.5,0:51.8,SUBS,S-PHRASE-DUP,warn,medium,coach,sospecha,the other low defender,-,-,"la frase ""the other low defender"" se repite en menos de 12 s (¿la toma reinició el guion?)"
-E2AL-008,286.72,288.34,4:46.7,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 4 palabras solo 1.62 s (SYS-7 pide ≥ 1.8 s): ""ONE AT A TIME"""
-E2AL-010,104.05,110.97,1:44.0,SUBS,S-PHRASE-DUP,warn,medium,coach,sospecha,the sideline d one,-,-,"la frase ""the sideline d one"" se repite en menos de 12 s (¿la toma reinició el guion?)"
-E2AL-011,151.16,151.49,2:31.2,ANIM,A-ACCEL,warn,medium,auto,sospecha,O5,06-r1,e2al11-c6-early,O5 acelera/frena 32 m/s² (cambio de ritmo brusco) [jugada e2al11-c6-early t=3.27-3.47]
-E2AL-011,259.87,260.04,4:19.9,ANIM,A-ACCEL,warn,medium,auto,sospecha,O5,10-m3-good,e2al11-c6-early,O5 acelera/frena 32 m/s² (cambio de ritmo brusco) [jugada e2al11-c6-early t=3.27-3.47]
-E2AL-011,311.78,311.98,5:11.8,ANIM,A-ACCEL,warn,medium,auto,sospecha,O5,11-p2-live,e2al11-p2,O5 acelera/frena 32 m/s² (cambio de ritmo brusco) [jugada e2al11-p2 t=3.27-3.47]
-E2AL-011,321.23,321.43,5:21.2,ANIM,A-ACCEL,warn,medium,auto,sospecha,O5,11-p2-replay1,e2al11-p2,O5 acelera/frena 32 m/s² (cambio de ritmo brusco) [jugada e2al11-p2 t=3.27-3.47]
-E2AL-017,307.27,314.08,5:07.3,SUBS,S-PHRASE-DUP,warn,medium,coach,sospecha,and the ball is,-,-,"la frase ""and the ball is"" se repite en menos de 12 s (¿la toma reinició el guion?)"
-E2AL-019,312.16,324.24,5:12.2,SUBS,S-PHRASE-DUP,warn,medium,coach,sospecha,come back to the,-,-,"la frase ""come back to the"" se repite en menos de 12 s (¿la toma reinició el guion?)"
-E2AL-021,71.09,86.75,1:11.1,TACT,T-ARROW-ROUTE,warn,medium,auto,sospecha,O2,03-spacing,e2al21-base,la flecha de ruta se separa 3.1 m del recorrido real de O2
-E2AL-023,223.78,229.59,3:43.8,SUBS,S-PHRASE-DUP,warn,medium,coach,sospecha,on the weak side,-,-,"la frase ""on the weak side"" se repite en menos de 12 s (¿la toma reinició el guion?)"
-E2AL-025,152.72,155.15,2:32.7,SUBS,S-PHRASE-DUP,warn,medium,coach,sospecha,the pass to the,-,-,"la frase ""the pass to the"" se repite en menos de 12 s (¿la toma reinició el guion?)"
-E2AL-026,167.62,179.92,2:47.6,SUBS,S-PHRASE-DUP,warn,medium,coach,sospecha,shifts to the ball,-,-,"la frase ""shifts to the ball"" se repite en menos de 12 s (¿la toma reinició el guion?)"
-E2AL-028,247.46,249.98,4:07.5,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 7 palabras solo 2.52 s (SYS-7 pide ≥ 2.7 s): ""2 ON 1 · SOMEONE IS ALWAYS OPEN"""
-E2AL-028,261.21,263.25,4:21.2,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 5 palabras solo 2.04 s (SYS-7 pide ≥ 2.1 s): ""DO NOT STAND AND WATCH"""
-E2AL-029,32.06,32.49,0:32.1,ANIM,A-ACCEL,warn,medium,auto,sospecha,X1,02-man,e2al4-drop-good,X1 acelera/frena 23 m/s² (cambio de ritmo brusco) [jugada e2al4-drop-good t=3.00-3.33]
-E2AL-030,315.6,316.06,5:15.6,ANIM,A-ACCEL,warn,medium,auto,sospecha,X2,13-roll,e2al30-pnr,X2 acelera/frena 20 m/s² (cambio de ritmo brusco) [jugada e2al30-pnr t=7.80-8.17]
-E2AL-031,15.71,15.71,0:15.7,TACT,T-SCREEN-MARK,warn,medium,coach,sospecha,O5,00-seal,e2al31-seal,marca de bloqueo sobre O5 sin acción de bloqueo en la jugada
-E2AL-031,293.98,293.98,4:54.0,TACT,T-SCREEN-MARK,warn,medium,coach,sospecha,O5,09-4b,e2al31-seal,marca de bloqueo sobre O5 sin acción de bloqueo en la jugada
-E2AL-032,110.78,123.26,1:50.8,SUBS,S-PHRASE-DUP,warn,medium,coach,sospecha,defender closes out the,-,-,"la frase ""defender closes out the"" se repite en menos de 12 s (¿la toma reinició el guion?)"
-E2AL-032,114.38,122.22,1:54.4,SUBS,S-PHRASE-DUP,warn,medium,coach,sospecha,the near low defender,-,-,"la frase ""the near low defender"" se repite en menos de 12 s (¿la toma reinició el guion?)"
-E2AL-033,204.71,204.71,3:24.7,TACT,T-SCREEN-MARK,warn,medium,coach,sospecha,O5,39-stagger,e2al33-stagger,marca de bloqueo sobre O5 sin acción de bloqueo en la jugada
-E2AL-033,268.58,270.28,4:28.6,TACT,T-PAINT,warn,medium,coach,sospecha,O,10-5a,e2al33-m-crowd,3 o más atacantes en la zona a la vez [jugada e2al33-m-crowd t=2.03-5.43]
-E2AL-034,226.43,226.43,3:46.4,TACT,T-SCREEN-MARK,warn,medium,coach,sospecha,O5,09-g3,e2al34-g3,marca de bloqueo sobre O5 sin acción de bloqueo en la jugada
-E2AL-034,325.12,325.12,5:25.1,TACT,T-SCREEN-MARK,warn,medium,coach,sospecha,O5,11-g3-replay,e2al34-g3,marca de bloqueo sobre O5 sin acción de bloqueo en la jugada
-E2AL-036,36.28,46.84,0:36.3,SUBS,S-PHRASE-DUP,warn,medium,coach,sospecha,with the ball and,-,-,"la frase ""with the ball and"" se repite en menos de 12 s (¿la toma reinició el guion?)"
-E2AL-036,36.4,47.0,0:36.4,SUBS,S-PHRASE-DUP,warn,medium,coach,sospecha,the ball and it,-,-,"la frase ""the ball and it"" se repite en menos de 12 s (¿la toma reinició el guion?)"
-E2AL-036,36.52,47.08,0:36.5,SUBS,S-PHRASE-DUP,warn,medium,coach,sospecha,ball and it is,-,-,"la frase ""ball and it is"" se repite en menos de 12 s (¿la toma reinició el guion?)"
-E2AL-037,66.75,67.59,1:06.8,TACT,T-SCREEN-MARK,warn,medium,coach,sospecha,O4,03-set,e2al37-trail,marca de bloqueo sobre O4 sin acción de bloqueo en la jugada
-E2AL-037,66.75,67.59,1:06.8,TACT,T-SCREEN-MARK,warn,medium,coach,sospecha,O5,03-set,e2al37-trail,marca de bloqueo sobre O5 sin acción de bloqueo en la jugada
-E2AL-037,152.52,152.47,2:32.5,TACT,T-SCREEN-MARK,warn,medium,coach,sospecha,O4,06-pnr,e2al37-pnr,marca de bloqueo sobre O4 sin acción de bloqueo en la jugada
-E2AL-037,159.17,161.89,2:39.2,SUBS,S-PHRASE-DUP,warn,medium,coach,sospecha,to finish with the,-,-,"la frase ""to finish with the"" se repite en menos de 12 s (¿la toma reinició el guion?)"
-E2AL-039,223.4,233.46,3:43.4,SUBS,S-PHRASE-DUP,warn,medium,coach,sospecha,is open if they,-,-,"la frase ""is open if they"" se repite en menos de 12 s (¿la toma reinició el guion?)"
-E2AL-040,71.71,71.71,1:11.7,TACT,T-SCREEN-MARK,warn,medium,coach,sospecha,O5,03-contest,e2al40-offscreen,marca de bloqueo sobre O5 sin acción de bloqueo en la jugada
-E2AL-041,50.92,53.69,0:50.9,TACT,T-ARROW-ROUTE,warn,medium,auto,sospecha,O2,02-screens,e2al41-trail,la flecha de ruta se separa 3.4 m del recorrido real de O2
-E2AL-041,203.63,203.63,3:23.6,TACT,T-SCREEN-MARK,warn,medium,coach,sospecha,O4,06-kick,e2al41-dho,marca de bloqueo sobre O4 sin acción de bloqueo en la jugada
-E2AL-041,203.63,203.63,3:23.6,TACT,T-SCREEN-MARK,warn,medium,coach,sospecha,O5,06-kick,e2al41-dho,marca de bloqueo sobre O5 sin acción de bloqueo en la jugada
-E2AL-043,6.05,16.86,0:06.0,SUBS,S-PHRASE-DUP,warn,medium,coach,sospecha,at the elbows two,-,-,"la frase ""at the elbows two"" se repite en menos de 12 s (¿la toma reinició el guion?)"
-E2AL-043,141.02,154.25,2:21.0,SUBS,S-PHRASE-DUP,warn,medium,coach,sospecha,wing closes out short,-,-,"la frase ""wing closes out short"" se repite en menos de 12 s (¿la toma reinició el guion?)"
-E2AL-044,139.13,139.13,2:19.1,TACT,T-SCREEN-MARK,warn,medium,coach,sospecha,O5,05-needs,e2al44-swall,marca de bloqueo sobre O5 sin acción de bloqueo en la jugada
-E2AL-044,163.76,171.2,2:43.8,SUBS,S-PHRASE-DUP,warn,medium,coach,sospecha,to the short roll,-,-,"la frase ""to the short roll"" se repite en menos de 12 s (¿la toma reinició el guion?)"
-E2AL-044,196.36,199.21,3:16.4,TACT,T-ARROW-ROUTE,warn,medium,auto,sospecha,X2,07-xout,e2al44-lowman,la flecha de ruta se separa 7.4 m del recorrido real de X2
-E2AL-044,197.8,199.21,3:17.8,TACT,T-ARROW-ROUTE,warn,medium,auto,sospecha,X4,07-xout,e2al44-lowman,la flecha de ruta se separa 3.8 m del recorrido real de X4
-E2AL-044,225.91,225.91,3:45.9,TACT,T-SCREEN-MARK,warn,medium,coach,sospecha,O5,08-extra,e2al44-lowman,marca de bloqueo sobre O5 sin acción de bloqueo en la jugada
-E2AL-044,271.92,282.68,4:31.9,SUBS,S-PHRASE-DUP,warn,medium,coach,sospecha,the right way the,-,-,"la frase ""the right way the"" se repite en menos de 12 s (¿la toma reinició el guion?)"
-E2AL-046,16.81,20.68,0:16.8,SUBS,S-PHRASE-DUP,warn,medium,coach,sospecha,the run and jump,-,-,"la frase ""the run and jump"" se repite en menos de 12 s (¿la toma reinició el guion?)"
-E2AL-048,90.17,92.62,1:30.2,SUBS,S-PHRASE-DUP,warn,medium,coach,sospecha,between him and the,-,-,"la frase ""between him and the"" se repite en menos de 12 s (¿la toma reinició el guion?)"
-E2AL-050,7.52,20.24,0:07.5,SUBS,S-PHRASE-DUP,warn,medium,coach,sospecha,ball handler at the,-,-,"la frase ""ball handler at the"" se repite en menos de 12 s (¿la toma reinició el guion?)"
-E2AL-050,7.84,20.48,0:07.8,SUBS,S-PHRASE-DUP,warn,medium,coach,sospecha,handler at the top,-,-,"la frase ""handler at the top"" se repite en menos de 12 s (¿la toma reinició el guion?)"
-E2AL-050,76.58,78.64,1:16.6,TACT,T-ARROW-ROUTE,warn,medium,auto,sospecha,O1,03-in,e2al50-pnr,la flecha de ruta se separa 3.8 m del recorrido real de O1
-E2AL-050,76.58,78.64,1:16.6,TACT,T-ARROW-ROUTE,warn,medium,auto,sospecha,O1,03-in,e2al50-pnr,la flecha de ruta se separa 3.8 m del recorrido real de O1
-E2AL-050,148.08,150.57,2:28.1,TACT,T-ARROW-ROUTE,warn,medium,auto,sospecha,O1,06-in,e2al50-spain,la flecha de ruta se separa 2.0 m del recorrido real de O1
-E2AL-050,148.08,150.57,2:28.1,TACT,T-ARROW-ROUTE,warn,medium,auto,sospecha,O1,06-in,e2al50-spain,la flecha de ruta se separa 2.0 m del recorrido real de O1
-E2AL-050,199.51,201.2,3:19.5,TACT,T-ARROW-ROUTE,warn,medium,auto,sospecha,O1,08-in,e2al50-flare,la flecha de ruta se separa 2.8 m del recorrido real de O1
-E2AL-050,199.51,201.2,3:19.5,TACT,T-ARROW-ROUTE,warn,medium,auto,sospecha,O1,08-in,e2al50-flare,la flecha de ruta se separa 2.8 m del recorrido real de O1
-E2AL-050,254.3,267.21,4:14.3,SUBS,S-PHRASE-DUP,warn,medium,coach,sospecha,the first action is,-,-,"la frase ""the first action is"" se repite en menos de 12 s (¿la toma reinició el guion?)"
-E2AL-052,9.18,11.39,0:09.2,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 6 palabras solo 2.21 s (SYS-7 pide ≥ 2.4 s): ""THE OFFENSE GETS THE BALL BACK"""
-E2AL-052,43.51,45.87,0:43.5,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 6 palabras solo 2.36 s (SYS-7 pide ≥ 2.4 s): ""WHO IS COMING TO THE GLASS?"""
-E2AL-052,130.6,132.76,2:10.6,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 7 palabras solo 2.16 s (SYS-7 pide ≥ 2.7 s): ""MANY MISSES COME OFF THE WEAK SIDE"""
-E2AL-052,140.43,142.15,2:20.4,SUBS,S-PHRASE-DUP,warn,medium,coach,sospecha,a shot from the,-,-,"la frase ""a shot from the"" se repite en menos de 12 s (¿la toma reinició el guion?)"
-E2AL-052,141.65,143.27,2:21.7,SUBS,S-PHRASE-DUP,warn,medium,coach,sospecha,a shot from the,-,-,"la frase ""a shot from the"" se repite en menos de 12 s (¿la toma reinició el guion?)"
-E2AL-052,151.46,154.06,2:31.5,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 7 palabras solo 2.60 s (SYS-7 pide ≥ 2.7 s): ""BOX OUT FIRST · THEN READ THE BALL"""
-E2AL-052,214.43,215.82,3:34.4,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 3 palabras solo 1.39 s (SYS-7 pide ≥ 1.5 s): ""NOT DONE YET"""
-E2AL-054,5.85,7.61,0:05.8,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 4 palabras solo 1.76 s (SYS-7 pide ≥ 1.8 s): ""NOT GAMBLING FOR STEALS"""
-E2AL-054,68.76,72.11,1:08.8,TACT,T-ARROW-ROUTE,warn,medium,auto,sospecha,X5,02-deep,e2al54-c2-align,la flecha de ruta se separa 7.4 m del recorrido real de X5
-E2AL-054,121.4,123.88,2:01.4,TACT,T-ARROW-ROUTE,warn,medium,auto,sospecha,X5,04-side,e2al54-c4-turn,la flecha de ruta se separa 15.2 m del recorrido real de X5
-E2AL-054,143.63,146.27,2:23.6,TACT,T-ARROW-ROUTE,warn,medium,auto,sospecha,X5,05-deep,e2al54-c5-backdoor,la flecha de ruta se separa 8.5 m del recorrido real de X5
-E2AL-054,186.23,187.49,3:06.2,TACT,T-ARROW-ROUTE,warn,medium,auto,sospecha,X5,07-when,e2al54-c7-trap,la flecha de ruta se separa 14.5 m del recorrido real de X5
-E2AL-054,213.12,217.92,3:33.1,TACT,T-ARROW-ROUTE,warn,medium,auto,sospecha,X5,08-cross,e2al54-c8-half,la flecha de ruta se separa 9.9 m del recorrido real de X5
-E2AL-054,262.51,263.98,4:22.5,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 4 palabras solo 1.47 s (SYS-7 pide ≥ 1.8 s): ""SEE MAN AND BALL"""
-E2AL-054,269.39,270.24,4:29.4,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 3 palabras solo 0.85 s (SYS-7 pide ≥ 1.5 s): ""NO BLIND JUMPS"""
-E2AL-054,275.49,276.5,4:35.5,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 4 palabras solo 1.01 s (SYS-7 pide ≥ 1.8 s): ""STAY BEHIND THE BALL"""
-E2AL-054,305.06,307.46,5:05.1,TACT,T-ARROW-ROUTE,warn,medium,auto,sospecha,X5,10-replay1,e2al54-g1-control,la flecha de ruta se separa 10.0 m del recorrido real de X5
-E2AL-055,24.76,25.46,0:24.8,ANIM,A-OOB,warn,medium,coach,sospecha,O4,01-static,e2al55-c1-static,O4 fuera de la pista sin balón (y no es el sacador) [jugada e2al55-c1-static t=4.43-5.70]
-E2AL-055,52.22,54.82,0:52.2,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 9 palabras solo 2.60 s (SYS-7 pide ≥ 3.3 s): ""ANYWHERE BEHIND THE ENDLINE · HE MAY RUN"""
-E2AL-055,54.92,58.02,0:54.9,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 9 palabras solo 3.10 s (SYS-7 pide ≥ 3.3 s): ""OR PASS TO A TEAMMATE ALSO BEHIND THE EN"""
-E2AL-055,58.42,60.52,0:58.4,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 6 palabras solo 2.10 s (SYS-7 pide ≥ 2.4 s): ""FIVE SECONDS TO RELEASE THE BALL"""
-E2AL-055,60.62,62.86,1:00.6,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 8 palabras solo 2.24 s (SYS-7 pide ≥ 3.0 s): ""NO STEP ONTO THE COURT WHILE RELEASING I"""
-E2AL-055,74.34,77.62,1:14.3,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 11 palabras solo 3.28 s (SYS-7 pide ≥ 3.9 s): ""OUT OF BOUNDS HE CANNOT PLAY THE BALL: S"""
-E2AL-055,153.7,156.34,2:33.7,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 9 palabras solo 2.64 s (SYS-7 pide ≥ 3.3 s): ""NEVER LEAVE THE BALL WITHOUT A PASS BEHI"""
-E2AL-055,235.67,235.74,3:55.7,ANIM,A-OOB,warn,medium,coach,sospecha,O4,09-m1-bad,e2al55-c1-static,O4 fuera de la pista sin balón (y no es el sacador) [jugada e2al55-c1-static t=4.43-5.70]
-E2AL-055,236.1,237.8,3:56.1,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 4 palabras solo 1.70 s (SYS-7 pide ≥ 1.8 s): ""STEP IN AT ONCE"""
-E2AL-055,246.22,247.54,4:06.2,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 5 palabras solo 1.32 s (SYS-7 pide ≥ 2.1 s): ""MOVE OUT OF THE LANE"""
-E2AL-055,259.03,260.67,4:19.0,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 5 palabras solo 1.64 s (SYS-7 pide ≥ 2.1 s): ""NO PASS BEHIND THE BALL"""
-E2AL-055,264.35,265.44,4:24.4,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 7 palabras solo 1.09 s (SYS-7 pide ≥ 2.7 s): ""ILLEGAL THROW-IN · BALL TO THE OTHER TEA"""
-E2AL-056,16.28,18.15,0:16.3,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 11 palabras solo 1.87 s (SYS-7 pide ≥ 3.9 s): ""THE DEFENSE DID NOTHING WRONG · AND STIL"""
-E2AL-056,30.52,32.94,0:30.5,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 7 palabras solo 2.42 s (SYS-7 pide ≥ 2.7 s): ""LIKE A PICK AND ROLL · BUT FASTER"""
-E2AL-056,37.02,41.39,0:37.0,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 13 palabras solo 4.37 s (SYS-7 pide ≥ 4.5 s): ""A BIG DRIBBLING AT A WING · NOT AT THE R"""
-E2AL-056,50.32,51.47,0:50.3,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 5 palabras solo 1.15 s (SYS-7 pide ≥ 2.1 s): ""THE RECEIVER'S DEFENDER CALLS IT"""
-E2AL-056,93.32,94.98,1:33.3,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 5 palabras solo 1.66 s (SYS-7 pide ≥ 2.1 s): ""IT TAKES AWAY THE DRIVE"""
-E2AL-056,108.0,109.83,1:48.0,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 6 palabras solo 1.83 s (SYS-7 pide ≥ 2.4 s): ""X5 → THE RECEIVER · X2 → THE GIVER"""
-E2AL-056,114.2,117.33,1:54.2,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 9 palabras solo 3.13 s (SYS-7 pide ≥ 3.3 s): ""HIS TEAMMATE STAYS BETWEEN THE GIVER AND"""
-E2AL-056,156.72,160.95,2:36.7,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 13 palabras solo 4.23 s (SYS-7 pide ≥ 4.5 s): ""THE LOW MAN WAITS IN THE LANE · STEPS IN"""
-E2AL-056,185.64,186.7,3:05.6,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 3 palabras solo 1.06 s (SYS-7 pide ≥ 1.5 s): ""READ THE HANDS"""
-E2AL-056,329.56,338.86,5:29.6,SUBS,S-PHRASE-DUP,warn,medium,coach,sospecha,and the low man,-,-,"la frase ""and the low man"" se repite en menos de 12 s (¿la toma reinició el guion?)"
-E2AL-058,32.72,36.15,0:32.7,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 10 palabras solo 3.43 s (SYS-7 pide ≥ 3.6 s): ""NOT THE 2-1-2 ZONE · IT WAITS IN THE HAL"""
-E2AL-058,61.96,64.19,1:02.0,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 7 palabras solo 2.23 s (SYS-7 pide ≥ 2.7 s): ""THE PARTNER CLOSES THE CENTRAL DRIVING L"""
-E2AL-058,85.0,87.51,1:25.0,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 7 palabras solo 2.51 s (SYS-7 pide ≥ 2.7 s): ""IF NOT · STOP THE BALL IN FRONT"""
-E2AL-058,111.57,113.44,1:51.6,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 7 palabras solo 1.87 s (SYS-7 pide ≥ 2.7 s): ""THEY SEE EVERYTHING · CALL THE CUTTERS E"""
-E2AL-058,129.19,131.18,2:09.2,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 5 palabras solo 1.99 s (SYS-7 pide ≥ 2.1 s): ""KNEE TO KNEE · NO GAP"""
-E2AL-058,131.28,132.86,2:11.3,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 8 palabras solo 1.58 s (SYS-7 pide ≥ 3.0 s): ""HANDS UP · VERTICAL · EACH DEFENDER OWNS"""
-E2AL-058,150.73,153.42,2:30.7,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 11 palabras solo 2.69 s (SYS-7 pide ≥ 3.9 s): ""WE GIVE THE PASS BACK · NEVER THE MIDDLE"""
-E2AL-058,209.59,210.45,3:29.6,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 4 palabras solo 0.86 s (SYS-7 pide ≥ 1.8 s): ""THE PRESS IS OVER"""
-E2AL-058,234.74,236.27,3:54.7,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 5 palabras solo 1.53 s (SYS-7 pide ≥ 2.1 s): ""STAY CLOSE ENOUGH TO HELP"""
-E2AL-058,242.79,244.56,4:02.8,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 6 palabras solo 1.77 s (SYS-7 pide ≥ 2.4 s): ""THE INTERCEPTOR NEVER LEAVES THE MIDDLE"""
-E2AL-058,249.48,252.09,4:09.5,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 8 palabras solo 2.61 s (SYS-7 pide ≥ 3.0 s): ""TRAP ONLY WHEN THE THREE BEHIND ARE READ"""
-E2AL-060,4.22,5.12,0:04.2,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 2 palabras solo 0.90 s (SYS-7 pide ≥ 1.2 s): ""A SWITCH"""
-E2AL-060,55.47,57.11,0:55.5,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 6 palabras solo 1.64 s (SYS-7 pide ≥ 2.4 s): ""FROM THE WING: AN ENTRY ANGLE"""
-E2AL-060,307.16,309.77,5:07.2,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 7 palabras solo 2.61 s (SYS-7 pide ≥ 2.7 s): ""HELP FROM THE PASSER · NOT THE CORNER"""
-E2AL-060,348.05,350.65,5:48.1,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 8 palabras solo 2.60 s (SYS-7 pide ≥ 3.0 s): ""THE BALL IS AWAY · CALL · FRONT · SPRINT"""
-E2AL-060,359.94,362.11,5:59.9,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 6 palabras solo 2.18 s (SYS-7 pide ≥ 2.4 s): ""EXCHANGE BEFORE THE SCREEN · NO MISMATCH"""
+episode,t0,t1,tc,cat,code,severity,confidence,judge,verdict,class,who,shot,play,evidence
+E2AL-001,286.44,287.76,4:46.4,SUBS,S-SPLICE,warn,medium,audio,escuchar,requires human audio review,-,-,-,"hueco de 1.3 s en mitad de una frase (""the … rim.""): corte o pausa insertada (escuchar)"
+E2AL-002,337.7,352.97,5:37.7,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,15.3 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-004,31.7,34.53,0:31.7,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 8 palabras solo 2.83 s (SYS-7 pide ≥ 3.0 s): ""LOW MAN: PROTECT THE RIM · TAG THE ROLLE"""
+E2AL-004,34.58,37.25,0:34.6,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 7 palabras solo 2.67 s (SYS-7 pide ≥ 2.7 s): ""WEAK SIDE: HELP · READY TO CLOSE OUT"""
+E2AL-004,38.89,40.02,0:38.9,ANIM,A-ACCEL,warn,medium,auto,sospecha,possible improvement,X1,01-five,e2al4-drop-good,X1 acelera/frena 23 m/s² (cambio de ritmo brusco) [jugada e2al4-drop-good t=3.00-3.33]
+E2AL-004,40.02,48.46,0:40.0,ANIM,A-ACCEL,warn,medium,auto,sospecha,possible improvement,X1,01-factors,e2al4-drop-good,X1 acelera/frena 23 m/s² (cambio de ritmo brusco) [jugada e2al4-drop-good t=3.00-3.33]
+E2AL-004,58.46,59.6,0:58.5,ANIM,A-ACCEL,warn,medium,auto,sospecha,possible improvement,X1,02-drop,e2al4-drop-good,X1 acelera/frena 23 m/s² (cambio de ritmo brusco) [jugada e2al4-drop-good t=3.00-3.33]
+E2AL-004,59.58,59.92,0:59.6,ANIM,A-ACCEL,warn,medium,auto,sospecha,possible improvement,X1,02-2v2,e2al4-drop-good,X1 acelera/frena 23 m/s² (cambio de ritmo brusco) [jugada e2al4-drop-good t=3.00-3.33]
+E2AL-004,84.14,84.5,1:24.1,ANIM,A-ACCEL,warn,medium,auto,sospecha,possible improvement,X1,02-pop,e2al4-drop-pop,X1 acelera/frena 23 m/s² (cambio de ritmo brusco) [jugada e2al4-drop-pop t=3.00-3.33]
+E2AL-004,99.7,100.2,1:39.7,ANIM,A-ACCEL,warn,medium,auto,sospecha,possible improvement,X1,02-over,e2al4-drop-good,X1 acelera/frena 23 m/s² (cambio de ritmo brusco) [jugada e2al4-drop-good t=3.00-3.33]
+E2AL-004,161.77,166.23,2:41.8,TACT,T-3SEC,warn,high,coach,sospecha,critical error,O5,03-level-back,e2al4-level-good,O5 3.1 s seguidos en la zona con control en pista delantera (hasta 2.10 m dentro) · visibles 3.1 s seguidos [jugada e2al4-level-good t=3.67-6.77]
+E2AL-004,166.22,175.46,2:46.2,TACT,T-3SEC,warn,high,coach,sospecha,critical error,O5,03-level-why,e2al4-level-good,O5 3.1 s seguidos en la zona con control en pista delantera (hasta 2.10 m dentro) · visibles 3.1 s seguidos [jugada e2al4-level-good t=3.67-6.77]
+E2AL-004,210.59,211.03,3:30.6,ANIM,A-ACCEL,warn,medium,auto,sospecha,minor technical error,O1,04-bad,e2al4-switch-bad,O1 acelera/frena 33 m/s² (cambio de ritmo brusco) [jugada e2al4-switch-bad t=2.77-2.97]
+E2AL-004,294.77,295.1,4:54.8,ANIM,A-ACCEL,warn,medium,auto,sospecha,minor technical error,X1,06-bad,e2al4-ice-bad,X1 acelera/frena 29 m/s² (cambio de ritmo brusco) [jugada e2al4-ice-bad t=3.47-3.77]
+E2AL-004,340.67,341.01,5:40.7,ANIM,A-ACCEL,warn,medium,auto,sospecha,possible improvement,X1,08-s1,e2al4-drop-good,X1 acelera/frena 23 m/s² (cambio de ritmo brusco) [jugada e2al4-drop-good t=3.00-3.33]
+E2AL-004,348.51,350.23,5:48.5,SUBS,S-SPLICE,warn,medium,audio,escuchar,requires human audio review,-,-,-,"hueco de 1.7 s en mitad de una frase (""the … roller.""): corte o pausa insertada (escuchar)"
+E2AL-004,383.08,383.41,6:23.1,ANIM,A-ACCEL,warn,medium,auto,sospecha,minor technical error,X1,09-m2-bad,e2al4-ice-bad,X1 acelera/frena 29 m/s² (cambio de ritmo brusco) [jugada e2al4-ice-bad t=3.47-3.77]
+E2AL-004,394.24,394.47,6:34.2,ANIM,A-ACCEL,warn,medium,auto,sospecha,minor technical error,O1,09-m4-bad,e2al4-switch-bad,O1 acelera/frena 33 m/s² (cambio de ritmo brusco) [jugada e2al4-switch-bad t=2.77-2.97]
+E2AL-004,400.59,400.76,6:40.6,ANIM,A-ACCEL,warn,medium,auto,sospecha,possible improvement,O1,09-m5-bad,e2al4-hedge-over,O1 acelera/frena 24 m/s² (cambio de ritmo brusco) [jugada e2al4-hedge-over t=2.83-3.07]
+E2AL-004,438.29,439.19,7:18.3,ANIM,A-ACCEL,warn,medium,auto,sospecha,possible improvement,X1,10-summary,e2al4-drop-good,X1 acelera/frena 23 m/s² (cambio de ritmo brusco) [jugada e2al4-drop-good t=3.00-3.33]
+E2AL-005,105.33,118.34,1:45.3,SUBS,S-SUB-DESYNC,warn,medium,auto,sospecha,possible improvement,"catch,middle",-,-,"el rótulo ""CATCH IN THE MIDDLE"" se ve 13.8 s antes de que la voz empiece a decir ""catch middle"" (tolerancia 3.5 s después / 1.6 s antes)"
+E2AL-005,463.43,467.49,7:43.4,SUBS,S-SPLICE,warn,medium,audio,escuchar,requires human audio review,-,-,-,"hueco de 4.1 s en mitad de una frase (""first … trap.""): corte o pausa insertada (escuchar)"
+E2AL-006,332.5,339.74,5:32.5,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,7.2 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-007,9.37,9.87,0:09.4,ANIM,A-TURN,warn,medium,auto,sospecha,minor technical error,X5,00-intro,e2al7-dyn,"X5 cambia de rumbo > 110° en 0,25 s a > 3.5 m/s [jugada e2al7-dyn t=4.50-4.88]"
+E2AL-007,9.5,9.77,0:09.5,ANIM,A-ACCEL,warn,medium,auto,sospecha,minor technical error,X5,00-intro,e2al7-dyn,X5 acelera/frena 44 m/s² (cambio de ritmo brusco) [jugada e2al7-dyn t=4.60-4.80]
+E2AL-007,33.52,36.43,0:33.5,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 10 palabras solo 2.91 s (SYS-7 pide ≥ 3.6 s): ""THE HELP COMES FROM THE CORNER → THE COR"""
+E2AL-007,50.8,52.94,0:50.8,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 6 palabras solo 2.14 s (SYS-7 pide ≥ 2.4 s): ""+ EMPTY PAINT · DRIVES AND CUTS"""
+E2AL-007,59.92,61.82,0:59.9,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 5 palabras solo 1.90 s (SYS-7 pide ≥ 2.1 s): ""+ OCCUPIES THE RIM PROTECTOR"""
+E2AL-007,68.88,70.1,1:08.9,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 3 palabras solo 1.22 s (SYS-7 pide ≥ 1.5 s): ""+ STRONG INSIDE"""
+E2AL-007,94.16,94.56,1:34.2,ANIM,A-TURN,warn,medium,auto,sospecha,minor technical error,X5,03-cut,e2al7-dyn,"X5 cambia de rumbo > 110° en 0,25 s a > 3.5 m/s [jugada e2al7-dyn t=4.50-4.88]"
+E2AL-007,94.26,94.49,1:34.3,ANIM,A-ACCEL,warn,medium,auto,sospecha,minor technical error,X5,03-cut,e2al7-dyn,X5 acelera/frena 44 m/s² (cambio de ritmo brusco) [jugada e2al7-dyn t=4.60-4.80]
+E2AL-007,100.1,100.5,1:40.1,ANIM,A-ACCEL,warn,medium,auto,sospecha,minor technical error,O2,03-help,e2al7-dyn,O2 acelera/frena 26 m/s² (cambio de ritmo brusco) [jugada e2al7-dyn t=8.93-9.20]
+E2AL-007,101.16,101.6,1:41.2,ANIM,A-ACCEL,warn,medium,auto,sospecha,minor technical error,X2,03-help,e2al7-dyn,X2 acelera/frena 28 m/s² (cambio de ritmo brusco) [jugada e2al7-dyn t=9.63-9.90]
+E2AL-007,149.1,149.7,2:29.1,BALL,B-DOUBLE-DRIBBLE,error,high,auto,confirmado,requires coach review,O1,04-bad,e2al7-mid-bad,"O1 bota, sujeta el balón 0.40 s y vuelve a botar (dobles: FIBA art. 24) [jugada e2al7-mid-bad t=2.31-2.90] · ojo: dentro de un error que se enseña (MISTAKE); confirmar que este fallo es el que se quiere mostrar"
+E2AL-007,153.24,158.38,2:33.2,SUBS,S-SUB-DESYNC,warn,medium,auto,sospecha,possible improvement,"baseline,drive",-,-,"el rótulo ""DRIVE TO THE BASELINE"" se ve 14.7 s antes de que la voz empiece a decir ""baseline drive"" (tolerancia 3.5 s después / 1.6 s antes)"
+E2AL-007,170.82,173.58,2:50.8,SUBS,S-SUB-DESYNC,warn,medium,auto,sospecha,possible improvement,"corner,defender,side",-,-,"el rótulo ""THE BALL-SIDE CORNER DEFENDER HELPS"" se ve 11.4 s antes de que la voz empiece a decir ""corner defender side"" (tolerancia 3.5 s después / 1.6 s antes)"
+E2AL-007,183.63,185.98,3:03.6,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 6 palabras solo 2.35 s (SYS-7 pide ≥ 2.4 s): ""BIG: FAR SIDE OF THE RIM"""
+E2AL-007,214.53,216.69,3:34.5,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 6 palabras solo 2.16 s (SYS-7 pide ≥ 2.4 s): ""OPTION 2: CORNER AND 45 EXCHANGE"""
+E2AL-007,228.05,229.39,3:48.1,BALL,B-DOUBLE-DRIBBLE,error,high,auto,confirmado,critical error,O1,05-empty,e2al7-bl-empty,"O1 bota, sujeta el balón 0.40 s y vuelve a botar (dobles: FIBA art. 24) [jugada e2al7-bl-empty t=2.54-3.14]"
+E2AL-007,234.6,239.24,3:54.6,SUBS,S-SUB-DESYNC,warn,medium,auto,sospecha,possible improvement,"corner,fills",-,-,"el rótulo ""COORDINATED: THE 45 FILLS THE CORNER"" se ve 6.2 s después de que la voz termine a decir ""corner fills"" (tolerancia 3.5 s después / 1.6 s antes)"
+E2AL-007,392.21,392.88,6:32.2,BALL,B-DOUBLE-DRIBBLE,error,high,auto,confirmado,requires coach review,O1,09-4,e2al7-mid-bad,"O1 bota, sujeta el balón 0.40 s y vuelve a botar (dobles: FIBA art. 24) [jugada e2al7-mid-bad t=2.31-2.90] · ojo: dentro de un error que se enseña (MISTAKE); confirmar que este fallo es el que se quiere mostrar"
+E2AL-007,397.45,398.12,6:37.4,BALL,B-DOUBLE-DRIBBLE,error,high,auto,confirmado,requires coach review,O1,09-5,e2al7-mid-static,"O1 bota, sujeta el balón 0.40 s y vuelve a botar (dobles: FIBA art. 24) [jugada e2al7-mid-static t=2.31-2.90] · ojo: dentro de un error que se enseña (MISTAKE); confirmar que este fallo es el que se quiere mostrar"
+E2AL-007,421.39,428.23,7:01.4,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,6.8 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-007,448.91,456.69,7:28.9,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,7.8 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-008,286.72,288.34,4:46.7,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 4 palabras solo 1.62 s (SYS-7 pide ≥ 1.8 s): ""ONE AT A TIME"""
+E2AL-008,310.89,318.88,5:10.9,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,8.0 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-008,324.58,332.08,5:24.6,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,7.5 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-008,338.07,344.72,5:38.1,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,6.7 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-009,353.68,363.14,5:53.7,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,9.5 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-009,377.06,385.84,6:17.1,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,8.8 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-009,393.37,402.48,6:33.4,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,9.1 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-010,194.06,199.69,3:14.1,SUBS,S-SUB-DESYNC,warn,medium,auto,sospecha,possible improvement,"second,support,trap",-,-,"el rótulo ""SUPPORT → SECOND TRAP  ·  NO SUPPORT"" se ve 7.5 s antes de que la voz empiece a decir ""second support trap"" (tolerancia 3.5 s después / 1.6 s antes)"
+E2AL-010,217.66,218.86,3:37.7,BALL,B-DOUBLE-DRIBBLE,error,high,auto,confirmado,critical error,O1,07-contain,e2al10-contain,"O1 bota, sujeta el balón 0.50 s y vuelve a botar (dobles: FIBA art. 24) [jugada e2al10-contain t=4.73-5.43]"
+E2AL-010,308.33,309.1,5:08.3,BALL,B-DOUBLE-DRIBBLE,error,high,auto,confirmado,critical error,O1,10-use,e2al10-contain,"O1 bota, sujeta el balón 0.50 s y vuelve a botar (dobles: FIBA art. 24) [jugada e2al10-contain t=4.73-5.43]"
+E2AL-010,341.62,342.36,5:41.6,BALL,B-DOUBLE-DRIBBLE,error,high,auto,confirmado,critical error,O1,11-p2,e2al10-contain,"O1 bota, sujeta el balón 0.50 s y vuelve a botar (dobles: FIBA art. 24) [jugada e2al10-contain t=4.73-5.43]"
+E2AL-011,151.16,151.49,2:31.2,ANIM,A-ACCEL,warn,medium,auto,sospecha,minor technical error,O5,06-r1,e2al11-c6-early,O5 acelera/frena 32 m/s² (cambio de ritmo brusco) [jugada e2al11-c6-early t=3.27-3.47]
+E2AL-011,259.87,260.04,4:19.9,ANIM,A-ACCEL,warn,medium,auto,sospecha,minor technical error,O5,10-m3-good,e2al11-c6-early,O5 acelera/frena 32 m/s² (cambio de ritmo brusco) [jugada e2al11-c6-early t=3.27-3.47]
+E2AL-011,293.62,301.86,4:53.6,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,8.2 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-011,311.78,311.98,5:11.8,ANIM,A-ACCEL,warn,medium,auto,sospecha,minor technical error,O5,11-p2-live,e2al11-p2,O5 acelera/frena 32 m/s² (cambio de ritmo brusco) [jugada e2al11-p2 t=3.27-3.47]
+E2AL-011,321.23,321.43,5:21.2,ANIM,A-ACCEL,warn,medium,auto,sospecha,minor technical error,O5,11-p2-replay1,e2al11-p2,O5 acelera/frena 32 m/s² (cambio de ritmo brusco) [jugada e2al11-p2 t=3.27-3.47]
+E2AL-012,35.04,43.86,0:35.0,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,8.8 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-012,385.08,396.82,6:25.1,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,11.7 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-012,400.47,412.4,6:40.5,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,11.9 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-012,416.98,428.7,6:57.0,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,11.7 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-012,432.95,443.8,7:12.9,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,10.9 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-014,163.79,167.38,2:43.8,SUBS,S-SUB-DESYNC,warn,medium,auto,sospecha,possible improvement,read,-,-,"el rótulo ""READ 2 · THE DUMP-OFF"" se ve 3.9 s después de que la voz termine a decir ""read"" (tolerancia 3.5 s después / 1.6 s antes)"
+E2AL-015,267.37,280.76,4:27.4,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,13.4 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-015,301.62,309.8,5:01.6,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,8.2 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-016,288.75,298.16,4:48.8,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,9.4 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-017,290.49,299.96,4:50.5,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,9.5 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-019,270.75,280.56,4:30.8,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,9.8 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-020,12.63,15.06,0:12.6,SUBS,S-SUB-DESYNC,warn,medium,auto,sospecha,possible improvement,"closeouts,defensive",-,-,"el rótulo ""CLOSEOUTS AND DEFENSIVE FOOTWORK"" se ve 8.1 s después de que la voz termine a decir ""closeouts defensive"" (tolerancia 3.5 s después / 1.6 s antes)"
+E2AL-020,206.0,207.98,3:26.0,SUBS,S-SUB-DESYNC,warn,medium,auto,sospecha,possible improvement,"finish,help",-,-,"el rótulo ""NO HELP → FINISH"" se ve 13.6 s después de que la voz termine a decir ""finish help"" (tolerancia 3.5 s después / 1.6 s antes)"
+E2AL-024,14.83,18.76,0:14.8,SUBS,S-SUB-DESYNC,warn,medium,auto,sospecha,possible improvement,"matchup,zone",-,-,"el rótulo ""HOW TO ATTACK A MATCHUP ZONE"" se ve 9.4 s después de que la voz termine a decir ""matchup zone"" (tolerancia 3.5 s después / 1.6 s antes)"
+E2AL-024,333.86,340.69,5:33.9,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,6.8 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-025,222.26,223.22,3:42.3,BALL,B-DOUBLE-DRIBBLE,error,high,auto,confirmado,minor technical error,O2,09-contain,e2al25-reverse,"O2 bota, sujeta el balón 0.60 s y vuelve a botar (dobles: FIBA art. 24) [jugada e2al25-reverse t=9.63-10.43]"
+E2AL-025,266.17,271.17,4:26.2,SUBS,S-SUB-DESYNC,warn,medium,auto,sospecha,possible improvement,"court,half",-,-,"el rótulo ""THE 1-2-2 HALF-COURT ZONE"" se ve 4.9 s después de que la voz termine a decir ""court half"" (tolerancia 3.5 s después / 1.6 s antes)"
+E2AL-026,265.02,279.3,4:25.0,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,14.3 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-027,29.98,30.4,0:30.0,SUBS,S-SPLICE,warn,low,audio,no_verificable,requires human audio review,the,-,-,"palabra de 27 ms (""the"") junto a un hueco de 0.5 s: posible resto de empalme (escuchar)"
+E2AL-027,102.26,109.34,1:42.3,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,7.1 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-027,126.76,133.88,2:06.8,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,7.1 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-027,198.94,205.98,3:18.9,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,7.0 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-027,224.32,231.29,3:44.3,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,7.0 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-027,246.88,253.77,4:06.9,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,6.9 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-028,247.46,249.98,4:07.5,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 7 palabras solo 2.52 s (SYS-7 pide ≥ 2.7 s): ""2 ON 1 · SOMEONE IS ALWAYS OPEN"""
+E2AL-028,261.21,263.25,4:21.2,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 5 palabras solo 2.04 s (SYS-7 pide ≥ 2.1 s): ""DO NOT STAND AND WATCH"""
+E2AL-029,32.06,32.49,0:32.1,ANIM,A-ACCEL,warn,medium,auto,sospecha,possible improvement,X1,02-man,e2al4-drop-good,X1 acelera/frena 23 m/s² (cambio de ritmo brusco) [jugada e2al4-drop-good t=3.00-3.33]
+E2AL-029,322.1,328.84,5:22.1,SUBS,S-SUB-DESYNC,warn,medium,auto,sospecha,possible improvement,screen,-,-,"el rótulo ""SCREEN AND STAND"" se ve 4.7 s después de que la voz termine a decir ""screen"" (tolerancia 3.5 s después / 1.6 s antes)"
+E2AL-030,315.6,316.06,5:15.6,ANIM,A-ACCEL,warn,medium,auto,sospecha,possible improvement,X2,13-roll,e2al30-pnr,X2 acelera/frena 20 m/s² (cambio de ritmo brusco) [jugada e2al30-pnr t=7.80-8.17]
+E2AL-031,192.11,194.87,3:12.1,BALL,B-DOUBLE-DRIBBLE,error,high,auto,confirmado,critical error,O1,06-smm,e2al31-screenmm,"O1 bota, sujeta el balón 0.92 s y vuelve a botar (dobles: FIBA art. 24) [jugada e2al31-screenmm t=1.60-2.71]"
+E2AL-031,195.67,195.74,3:15.7,BALL,B-DOUBLE-DRIBBLE,error,high,auto,confirmado,minor technical error,O1,06-pop,e2al31-screenmm,"O1 bota, sujeta el balón 0.92 s y vuelve a botar (dobles: FIBA art. 24) [jugada e2al31-screenmm t=1.60-2.71]"
+E2AL-031,323.57,335.84,5:23.6,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,12.3 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-031,339.53,352.34,5:39.5,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,12.8 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-031,347.19,351.59,5:47.2,SUBS,S-SUB-DESYNC,warn,medium,auto,sospecha,possible improvement,"angle,seal",-,-,"el rótulo ""SEAL · LIFT FOR THE ANGLE · ENTRY FR"" se ve 9.2 s después de que la voz termine a decir ""angle seal"" (tolerancia 3.5 s después / 1.6 s antes)"
+E2AL-031,356.29,369.74,5:56.3,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,13.4 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-031,360.48,366.78,6:00.5,SUBS,S-SUB-DESYNC,warn,medium,auto,sospecha,possible improvement,"help,kick,mismatch,open,shoote",-,-,"el rótulo ""HELP ON THE MISMATCH · KICK OUT · SW"" se ve 4.5 s después de que la voz termine a decir ""help kick mismatch open shooter swing"" (tolerancia 3.5 s después / 1.6 s antes)"
+E2AL-032,12.12,15.86,0:12.1,SUBS,S-SUB-DESYNC,warn,medium,auto,sospecha,possible improvement,"defenders,zone",-,-,"el rótulo ""FOUR DEFENDERS IN A BOX · ZONE"" se ve 3.9 s después de que la voz termine a decir ""defenders zone"" (tolerancia 3.5 s después / 1.6 s antes)"
+E2AL-033,287.9,297.16,4:47.9,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,9.3 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-033,307.07,314.22,5:07.1,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,7.1 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-033,323.04,334.28,5:23.0,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,11.2 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-034,298.02,303.33,4:58.0,SUBS,S-SUB-DESYNC,warn,medium,auto,sospecha,possible improvement,"blitz,pass,pocket",-,-,"el rótulo ""BLITZ → POCKET PASS → DUMP-OFF"" se ve 4.1 s después de que la voz termine a decir ""blitz pass pocket"" (tolerancia 3.5 s después / 1.6 s antes)"
+E2AL-034,324.48,330.96,5:24.5,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,6.5 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-036,221.04,222.03,3:41.0,SUBS,S-SPLICE,warn,medium,audio,escuchar,requires human audio review,The,-,-,"""trap."" y ""The"" se solapan 0.16 s en la alineación (posible empalme)"
+E2AL-036,300.13,307.43,5:00.1,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,7.3 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-036,326.61,334.57,5:26.6,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,8.0 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-037,23.74,29.96,0:23.7,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,6.2 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-037,242.18,249.39,4:02.2,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,7.2 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-037,256.8,264.64,4:16.8,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,7.8 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-037,271.74,280.04,4:31.7,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,8.3 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-038,276.99,279.59,4:37.0,BALL,B-DOUBLE-DRIBBLE,error,high,auto,confirmado,critical error,O1,09-drag,e2al38-c9-drag,"O1 bota, sujeta el balón 0.89 s y vuelve a botar (dobles: FIBA art. 24) [jugada e2al38-c9-drag t=2.80-3.89]"
+E2AL-038,342.61,349.37,5:42.6,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,6.8 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-040,156.85,158.28,2:36.8,BALL,B-DOUBLE-DRIBBLE,error,high,auto,confirmado,minor technical error,O1,07-ball,e2al40-bscreen,"O1 bota, sujeta el balón 1.20 s y vuelve a botar (dobles: FIBA art. 24) [jugada e2al40-bscreen t=3.95-5.35]"
+E2AL-040,297.29,297.82,4:57.3,BALL,B-DOUBLE-DRIBBLE,error,high,auto,confirmado,minor technical error,O1,11-7b,e2al40-bscreen,"O1 bota, sujeta el balón 1.20 s y vuelve a botar (dobles: FIBA art. 24) [jugada e2al40-bscreen t=3.95-5.35]"
+E2AL-041,26.56,34.43,0:26.6,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,7.9 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-041,292.56,299.45,4:52.6,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,6.9 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-041,306.76,317.53,5:06.8,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,10.8 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-041,325.14,333.13,5:25.1,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,8.0 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-042,275.84,282.02,4:35.8,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,6.2 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-042,290.65,296.76,4:50.6,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,6.1 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-042,303.54,309.72,5:03.5,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,6.2 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-044,196.36,199.21,3:16.4,TACT,T-ARROW-ROUTE,warn,medium,auto,sospecha,requires coach review,X2,07-xout,e2al44-lowman,la flecha de ruta se separa 7.4 m del recorrido real de X2
+E2AL-044,197.8,199.21,3:17.8,TACT,T-ARROW-ROUTE,warn,medium,auto,sospecha,requires coach review,X4,07-xout,e2al44-lowman,la flecha de ruta se separa 3.8 m del recorrido real de X4
+E2AL-044,330.71,341.56,5:30.7,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,10.8 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-044,333.19,341.31,5:33.2,SUBS,S-SUB-DESYNC,warn,medium,auto,sospecha,possible improvement,"contested,drop",-,-,"el rótulo ""THE DROP IS LOW · THE SHOOTER IS ATT"" se ve 3.7 s después de que la voz termine a decir ""contested drop"" (tolerancia 3.5 s después / 1.6 s antes)"
+E2AL-044,345.3,356.18,5:45.3,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,10.9 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-044,359.96,371.88,5:60.0,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,11.9 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-044,363.73,371.63,6:03.7,SUBS,S-SUB-DESYNC,warn,medium,auto,sospecha,possible improvement,"blitz,corner,roll,short",-,-,"el rótulo ""THE OFFENSE BEATS THE BLITZ: SHORT R"" se ve 5.1 s después de que la voz termine a decir ""blitz corner roll short"" (tolerancia 3.5 s después / 1.6 s antes)"
+E2AL-044,376.6,388.34,6:16.6,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,11.7 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-045,16.22,18.72,0:16.2,SUBS,S-SUB-DESYNC,warn,medium,auto,sospecha,possible improvement,"court,half,waits",-,-,"el rótulo ""HALF COURT: WAITS AT MIDCOURT"" se ve 5.3 s antes de que la voz empiece a decir ""court half waits"" (tolerancia 3.5 s después / 1.6 s antes)"
+E2AL-045,75.47,78.9,1:15.5,SUBS,S-SUB-DESYNC,warn,medium,auto,sospecha,possible improvement,"middle,sideline,take",-,-,"el rótulo ""TAKE THE MIDDLE · TURN HIM UP THE SI"" se ve 14.1 s después de que la voz termine a decir ""middle sideline take"" (tolerancia 3.5 s después / 1.6 s antes)"
+E2AL-046,145.69,146.26,2:25.7,BALL,B-TRAVEL,warn,medium,coach,sospecha,requires coach review,O2,05-back,e2al46-sw-back,"O2 se desplaza 1.9 m sin botar tras recibir en carrera, antes de pasar o tirar (límite 1.2 m: posibles pasos) [jugada e2al46-sw-back t=6.02-6.57]"
+E2AL-046,294.51,315.98,4:54.5,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,21.5 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-047,385.63,392.11,6:25.6,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,6.5 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-048,14.46,18.0,0:14.5,SUBS,S-SUB-DESYNC,warn,medium,auto,sospecha,possible improvement,catch,-,-,"el rótulo ""NO COMFORTABLE CATCH"" se ve 7.3 s después de que la voz termine a decir ""catch"" (tolerancia 3.5 s después / 1.6 s antes)"
+E2AL-048,307.16,311.1,5:07.2,SUBS,S-SUB-DESYNC,warn,medium,auto,sospecha,possible improvement,"catch,easy",-,-,"el rótulo ""HAND IN THE LANE · SEES BOTH · NO EA"" se ve 6.3 s después de que la voz termine a decir ""catch easy"" (tolerancia 3.5 s después / 1.6 s antes)"
+E2AL-049,280.3,292.01,4:40.3,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,11.7 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-050,180.68,182.21,3:00.7,BALL,B-DOUBLE-DRIBBLE,error,high,auto,confirmado,minor technical error,O4,07-jump,e2al50-keep,"O4 bota, sujeta el balón 0.72 s y vuelve a botar (dobles: FIBA art. 24) [jugada e2al50-keep t=3.62-4.54]"
+E2AL-050,182.21,183.15,3:02.2,BALL,B-DOUBLE-DRIBBLE,error,high,auto,confirmado,critical error,O4,07-keep,e2al50-keep,"O4 bota, sujeta el balón 0.72 s y vuelve a botar (dobles: FIBA art. 24) [jugada e2al50-keep t=3.62-4.54]"
+E2AL-050,384.02,390.34,6:24.0,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,6.3 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-052,9.18,11.39,0:09.2,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 6 palabras solo 2.21 s (SYS-7 pide ≥ 2.4 s): ""THE OFFENSE GETS THE BALL BACK"""
+E2AL-052,43.51,45.87,0:43.5,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 6 palabras solo 2.36 s (SYS-7 pide ≥ 2.4 s): ""WHO IS COMING TO THE GLASS?"""
+E2AL-052,130.6,132.76,2:10.6,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 7 palabras solo 2.16 s (SYS-7 pide ≥ 2.7 s): ""MANY MISSES COME OFF THE WEAK SIDE"""
+E2AL-052,151.46,154.06,2:31.5,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 7 palabras solo 2.60 s (SYS-7 pide ≥ 2.7 s): ""BOX OUT FIRST · THEN READ THE BALL"""
+E2AL-052,214.43,215.82,3:34.4,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 3 palabras solo 1.39 s (SYS-7 pide ≥ 1.5 s): ""NOT DONE YET"""
+E2AL-053,330.2,337.0,5:30.2,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,6.8 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-053,339.04,350.42,5:39.0,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,11.4 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-053,356.03,368.98,5:56.0,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,13.0 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-053,374.85,386.58,6:14.9,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,11.7 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-054,5.85,7.61,0:05.8,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 4 palabras solo 1.76 s (SYS-7 pide ≥ 1.8 s): ""NOT GAMBLING FOR STEALS"""
+E2AL-054,262.51,263.98,4:22.5,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 4 palabras solo 1.47 s (SYS-7 pide ≥ 1.8 s): ""SEE MAN AND BALL"""
+E2AL-054,269.39,270.24,4:29.4,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 3 palabras solo 0.85 s (SYS-7 pide ≥ 1.5 s): ""NO BLIND JUMPS"""
+E2AL-054,275.49,276.5,4:35.5,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 4 palabras solo 1.01 s (SYS-7 pide ≥ 1.8 s): ""STAY BEHIND THE BALL"""
+E2AL-054,275.49,276.5,4:35.5,SUBS,S-SUB-DESYNC,warn,medium,auto,sospecha,possible improvement,"ball,behind",-,-,"el rótulo ""STAY BEHIND THE BALL"" se ve 14.1 s después de que la voz termine a decir ""ball behind"" (tolerancia 3.5 s después / 1.6 s antes)"
+E2AL-055,52.22,54.82,0:52.2,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 9 palabras solo 2.60 s (SYS-7 pide ≥ 3.3 s): ""ANYWHERE BEHIND THE ENDLINE · HE MAY RUN"""
+E2AL-055,54.92,58.02,0:54.9,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 9 palabras solo 3.10 s (SYS-7 pide ≥ 3.3 s): ""OR PASS TO A TEAMMATE ALSO BEHIND THE EN"""
+E2AL-055,58.42,60.52,0:58.4,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 6 palabras solo 2.10 s (SYS-7 pide ≥ 2.4 s): ""FIVE SECONDS TO RELEASE THE BALL"""
+E2AL-055,60.62,62.86,1:00.6,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 8 palabras solo 2.24 s (SYS-7 pide ≥ 3.0 s): ""NO STEP ONTO THE COURT WHILE RELEASING I"""
+E2AL-055,74.34,77.62,1:14.3,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 11 palabras solo 3.28 s (SYS-7 pide ≥ 3.9 s): ""OUT OF BOUNDS HE CANNOT PLAY THE BALL: S"""
+E2AL-055,153.7,156.34,2:33.7,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 9 palabras solo 2.64 s (SYS-7 pide ≥ 3.3 s): ""NEVER LEAVE THE BALL WITHOUT A PASS BEHI"""
+E2AL-055,236.1,237.8,3:56.1,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 4 palabras solo 1.70 s (SYS-7 pide ≥ 1.8 s): ""STEP IN AT ONCE"""
+E2AL-055,246.22,247.54,4:06.2,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 5 palabras solo 1.32 s (SYS-7 pide ≥ 2.1 s): ""MOVE OUT OF THE LANE"""
+E2AL-055,259.03,260.67,4:19.0,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 5 palabras solo 1.64 s (SYS-7 pide ≥ 2.1 s): ""NO PASS BEHIND THE BALL"""
+E2AL-055,259.03,260.67,4:19.0,SUBS,S-SUB-DESYNC,warn,medium,auto,sospecha,possible improvement,"ball,pass",-,-,"el rótulo ""NO PASS BEHIND THE BALL"" se ve 4.5 s después de que la voz termine a decir ""ball pass"" (tolerancia 3.5 s después / 1.6 s antes)"
+E2AL-055,264.35,265.44,4:24.4,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 7 palabras solo 1.09 s (SYS-7 pide ≥ 2.7 s): ""ILLEGAL THROW-IN · BALL TO THE OTHER TEA"""
+E2AL-055,264.35,265.44,4:24.4,SUBS,S-SUB-DESYNC,warn,medium,auto,sospecha,possible improvement,"ball,other,team",-,-,"el rótulo ""ILLEGAL THROW-IN · BALL TO THE OTHER"" se ve 4.4 s antes de que la voz empiece a decir ""ball other team"" (tolerancia 3.5 s después / 1.6 s antes)"
+E2AL-055,278.7,290.22,4:38.7,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,11.5 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-055,300.5,309.34,5:00.5,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,8.8 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-055,319.8,328.46,5:19.8,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,8.7 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-056,16.28,18.15,0:16.3,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 11 palabras solo 1.87 s (SYS-7 pide ≥ 3.9 s): ""THE DEFENSE DID NOTHING WRONG · AND STIL"""
+E2AL-056,30.52,32.94,0:30.5,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 7 palabras solo 2.42 s (SYS-7 pide ≥ 2.7 s): ""LIKE A PICK AND ROLL · BUT FASTER"""
+E2AL-056,37.02,41.39,0:37.0,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 13 palabras solo 4.37 s (SYS-7 pide ≥ 4.5 s): ""A BIG DRIBBLING AT A WING · NOT AT THE R"""
+E2AL-056,50.32,51.47,0:50.3,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 5 palabras solo 1.15 s (SYS-7 pide ≥ 2.1 s): ""THE RECEIVER'S DEFENDER CALLS IT"""
+E2AL-056,93.32,94.98,1:33.3,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 5 palabras solo 1.66 s (SYS-7 pide ≥ 2.1 s): ""IT TAKES AWAY THE DRIVE"""
+E2AL-056,108.0,109.83,1:48.0,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 6 palabras solo 1.83 s (SYS-7 pide ≥ 2.4 s): ""X5 → THE RECEIVER · X2 → THE GIVER"""
+E2AL-056,114.2,117.33,1:54.2,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 9 palabras solo 3.13 s (SYS-7 pide ≥ 3.3 s): ""HIS TEAMMATE STAYS BETWEEN THE GIVER AND"""
+E2AL-056,147.43,147.96,2:27.4,BALL,B-DOUBLE-DRIBBLE,error,high,auto,confirmado,minor technical error,O5,07-deny,e2al56-deny,"O5 bota, sujeta el balón 1.65 s y vuelve a botar (dobles: FIBA art. 24) [jugada e2al56-deny t=1.55-3.40]"
+E2AL-056,153.29,153.82,2:33.3,BALL,B-DOUBLE-DRIBBLE,error,high,auto,confirmado,requires coach review,O5,07-route,e2al56-deny,"O5 bota, sujeta el balón 1.65 s y vuelve a botar (dobles: FIBA art. 24) [jugada e2al56-deny t=1.55-3.40] · ojo: dentro de un error que se enseña (MISTAKE); confirmar que este fallo es el que se quiere mostrar"
+E2AL-056,154.31,156.48,2:34.3,BALL,B-DOUBLE-DRIBBLE,error,high,auto,confirmado,requires coach review,O5,07-risk,e2al56-deny,"O5 bota, sujeta el balón 1.65 s y vuelve a botar (dobles: FIBA art. 24) [jugada e2al56-deny t=1.55-3.40] · ojo: dentro de un error que se enseña (MISTAKE); confirmar que este fallo es el que se quiere mostrar"
+E2AL-056,156.72,160.95,2:36.7,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 13 palabras solo 4.23 s (SYS-7 pide ≥ 4.5 s): ""THE LOW MAN WAITS IN THE LANE · STEPS IN"""
+E2AL-056,156.77,160.94,2:36.8,BALL,B-DOUBLE-DRIBBLE,error,high,auto,confirmado,critical error,O5,07-lowman,e2al56-deny,"O5 bota, sujeta el balón 1.65 s y vuelve a botar (dobles: FIBA art. 24) [jugada e2al56-deny t=1.55-3.40]"
+E2AL-056,160.95,162.29,2:40.9,BALL,B-DOUBLE-DRIBBLE,error,high,auto,confirmado,minor technical error,O5,07-pressure,e2al56-deny,"O5 bota, sujeta el balón 1.65 s y vuelve a botar (dobles: FIBA art. 24) [jugada e2al56-deny t=1.55-3.40]"
+E2AL-056,185.64,186.7,3:05.6,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 3 palabras solo 1.06 s (SYS-7 pide ≥ 1.5 s): ""READ THE HANDS"""
+E2AL-056,336.93,338.77,5:36.9,BALL,B-DOUBLE-DRIBBLE,error,high,auto,confirmado,critical error,O5,12-g4,e2al56-g4,"O5 bota, sujeta el balón 1.65 s y vuelve a botar (dobles: FIBA art. 24) [jugada e2al56-g4 t=1.55-3.40]"
+E2AL-056,340.08,342.28,5:40.1,BALL,B-DOUBLE-DRIBBLE,error,high,auto,confirmado,critical error,O5,12-g4-replay,e2al56-g4,"O5 bota, sujeta el balón 1.65 s y vuelve a botar (dobles: FIBA art. 24) [jugada e2al56-g4 t=1.55-3.40]"
+E2AL-058,32.72,36.15,0:32.7,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 10 palabras solo 3.43 s (SYS-7 pide ≥ 3.6 s): ""NOT THE 2-1-2 ZONE · IT WAITS IN THE HAL"""
+E2AL-058,61.96,64.19,1:02.0,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 7 palabras solo 2.23 s (SYS-7 pide ≥ 2.7 s): ""THE PARTNER CLOSES THE CENTRAL DRIVING L"""
+E2AL-058,85.0,87.51,1:25.0,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 7 palabras solo 2.51 s (SYS-7 pide ≥ 2.7 s): ""IF NOT · STOP THE BALL IN FRONT"""
+E2AL-058,111.57,113.44,1:51.6,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 7 palabras solo 1.87 s (SYS-7 pide ≥ 2.7 s): ""THEY SEE EVERYTHING · CALL THE CUTTERS E"""
+E2AL-058,129.19,131.18,2:09.2,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 5 palabras solo 1.99 s (SYS-7 pide ≥ 2.1 s): ""KNEE TO KNEE · NO GAP"""
+E2AL-058,131.28,132.86,2:11.3,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 8 palabras solo 1.58 s (SYS-7 pide ≥ 3.0 s): ""HANDS UP · VERTICAL · EACH DEFENDER OWNS"""
+E2AL-058,150.73,153.42,2:30.7,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 11 palabras solo 2.69 s (SYS-7 pide ≥ 3.9 s): ""WE GIVE THE PASS BACK · NEVER THE MIDDLE"""
+E2AL-058,209.59,210.45,3:29.6,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 4 palabras solo 0.86 s (SYS-7 pide ≥ 1.8 s): ""THE PRESS IS OVER"""
+E2AL-058,234.74,236.27,3:54.7,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 5 palabras solo 1.53 s (SYS-7 pide ≥ 2.1 s): ""STAY CLOSE ENOUGH TO HELP"""
+E2AL-058,242.79,244.56,4:02.8,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 6 palabras solo 1.77 s (SYS-7 pide ≥ 2.4 s): ""THE INTERCEPTOR NEVER LEAVES THE MIDDLE"""
+E2AL-058,249.48,252.09,4:09.5,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 8 palabras solo 2.61 s (SYS-7 pide ≥ 3.0 s): ""TRAP ONLY WHEN THE THREE BEHIND ARE READ"""
+E2AL-059,100.42,100.94,1:40.4,SUBS,S-SPLICE,warn,medium,audio,escuchar,requires human audio review,five,-,-,"""D"" y ""five"" se solapan 0.52 s en la alineación (posible empalme)"
+E2AL-059,118.1,118.58,1:58.1,SUBS,S-SPLICE,warn,medium,audio,escuchar,requires human audio review,four,-,-,"""D"" y ""four"" se solapan 0.48 s en la alineación (posible empalme)"
+E2AL-059,186.37,187.81,3:06.4,BALL,B-DOUBLE-DRIBBLE,error,high,auto,confirmado,critical error,O1,07-screen,e2al38-c9-drag,"O1 bota, sujeta el balón 0.89 s y vuelve a botar (dobles: FIBA art. 24) [jugada e2al38-c9-drag t=2.80-3.89]"
+E2AL-060,4.22,5.12,0:04.2,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 2 palabras solo 0.90 s (SYS-7 pide ≥ 1.2 s): ""A SWITCH"""
+E2AL-060,21.06,21.58,0:21.1,SUBS,S-SPLICE,warn,medium,audio,escuchar,requires human audio review,and,-,-,"""pick"" y ""and"" se solapan 0.52 s en la alineación (posible empalme)"
+E2AL-060,21.06,21.58,0:21.1,SUBS,S-SPLICE,warn,medium,audio,escuchar,requires human audio review,roll,-,-,"""and"" y ""roll"" se solapan 0.52 s en la alineación (posible empalme)"
+E2AL-060,55.47,57.11,0:55.5,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 6 palabras solo 1.64 s (SYS-7 pide ≥ 2.4 s): ""FROM THE WING: AN ENTRY ANGLE"""
+E2AL-060,149.31,149.97,2:29.3,SUBS,S-SPLICE,warn,medium,audio,escuchar,requires human audio review,quarter:,-,-,"""Three"" y ""quarter:"" se solapan 0.66 s en la alineación (posible empalme)"
+E2AL-060,271.35,275.1,4:31.4,SUBS,S-SUB-DESYNC,warn,medium,auto,sospecha,possible improvement,"open,post",-,-,"el rótulo ""TWO ON THE POST · THE WING IS OPEN"" se ve 8.3 s antes de que la voz empiece a decir ""open post"" (tolerancia 3.5 s después / 1.6 s antes)"
+E2AL-060,307.16,309.77,5:07.2,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 7 palabras solo 2.61 s (SYS-7 pide ≥ 2.7 s): ""HELP FROM THE PASSER · NOT THE CORNER"""
+E2AL-060,313.87,314.25,5:13.9,SUBS,S-SPLICE,warn,medium,audio,escuchar,requires human audio review,legal,-,-,"""A"" y ""legal"" se solapan 0.38 s en la alineación (posible empalme)"
+E2AL-060,337.82,338.28,5:37.8,SUBS,S-SPLICE,warn,medium,audio,escuchar,requires human audio review,and,-,-,"""pick"" y ""and"" se solapan 0.46 s en la alineación (posible empalme)"
+E2AL-060,337.82,338.28,5:37.8,SUBS,S-SPLICE,warn,medium,audio,escuchar,requires human audio review,roll,-,-,"""and"" y ""roll"" se solapan 0.46 s en la alineación (posible empalme)"
+E2AL-060,340.46,350.9,5:40.5,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,10.4 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-060,348.05,350.65,5:48.1,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 8 palabras solo 2.60 s (SYS-7 pide ≥ 3.0 s): ""THE BALL IS AWAY · CALL · FRONT · SPRINT"""
+E2AL-060,353.94,362.36,5:53.9,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,8.4 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-060,359.94,362.11,5:59.9,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,minor technical error,-,-,-,"rótulo de 6 palabras solo 2.18 s (SYS-7 pide ≥ 2.4 s): ""EXCHANGE BEFORE THE SCREEN · NO MISMATCH"""
+E2AL-060,366.26,373.74,6:06.3,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,7.5 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+E2AL-060,376.32,384.62,6:16.3,SUBS,S-SILENCE,warn,high,audio,escuchar,requires human audio review,-,-,-,8.3 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
