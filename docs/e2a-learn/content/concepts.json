@@ -1,0 +1,988 @@
+{
+ "schema": "e2a.learn.concepts/v1",
+ "concepts": [
+  {
+   "id": "spacing-drive-kick",
+   "name": "Spacing and drive-kick",
+   "category": "Offense · spacing",
+   "level": "Foundation",
+   "summary": "Spacing creates driving lanes and makes one defender guard two; every drive is read by the four players without the ball.",
+   "key_points": [
+    "Four to five metres between attackers, corners filled",
+    "Off-ball players move into clear passing lines when the ball is driven",
+    "Relocate into the defender's blind side when he turns his head",
+    "Do not move when you already have an open window"
+   ],
+   "episodes": [
+    "E2AL-007",
+    "E2AL-015",
+    "E2AL-017",
+    "E2AL-021"
+   ],
+   "lessons": [
+    "E2AL-007",
+    "E2AL-015",
+    "E2AL-021"
+   ],
+   "glossary": [
+    "spacing",
+    "drive-and-kick",
+    "relocation",
+    "dunker-spot",
+    "extra-pass"
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "attack-closeouts",
+   "name": "Attacking closeouts",
+   "category": "Offense · decision making",
+   "level": "Intermediate",
+   "summary": "The catch is a read: the closing defender's distance, speed, hands and feet decide shot, drive or pass.",
+   "key_points": [
+    "Read the defender while the pass is in the air",
+    "Late closeout: catch and shoot in one motion",
+    "Hard closeout: shot fake and go past",
+    "Second rotation: one more pass"
+   ],
+   "episodes": [
+    "E2AL-020"
+   ],
+   "lessons": [
+    "E2AL-020"
+   ],
+   "glossary": [
+    "closeout",
+    "extra-pass",
+    "drive-and-kick"
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "off-ball-cuts",
+   "name": "Off-ball movement and cutting",
+   "category": "Offense · movement",
+   "level": "Beginner",
+   "summary": "Players without the ball create space and passing angles with purposeful cuts, timing and spacing.",
+   "key_points": [
+    "Cut with purpose and timing, not constantly",
+    "Backdoor when the defender overplays",
+    "Use the V-cut to get open on the perimeter",
+    "Fill the spot a cutter leaves"
+   ],
+   "episodes": [
+    "E2AL-015",
+    "E2AL-017"
+   ],
+   "lessons": [
+    "E2AL-015"
+   ],
+   "glossary": [
+    "backdoor-cut",
+    "v-cut",
+    "relocation"
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "off-ball-screens-offense",
+   "name": "Using off-ball screens",
+   "category": "Offense · screens",
+   "level": "Intermediate",
+   "summary": "The cutter reads his defender and the screener reads the defense, so every screen has two possible threats.",
+   "key_points": [
+    "Set up the defender before using the screen",
+    "Read the chase: curl, fade or pop",
+    "The screener becomes the second option",
+    "Keep the weak side spaced"
+   ],
+   "episodes": [
+    "E2AL-021",
+    "E2AL-027",
+    "E2AL-030",
+    "E2AL-037",
+    "E2AL-041"
+   ],
+   "lessons": [
+    "E2AL-021",
+    "E2AL-030",
+    "E2AL-037",
+    "E2AL-041"
+   ],
+   "glossary": [
+    "off-ball-screen",
+    "curl",
+    "back-screen"
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "stagger-screen",
+   "name": "The stagger screen",
+   "category": "Offense · screens",
+   "level": "Intermediate",
+   "summary": "Two consecutive screens for the same shooter; the shooter reads how his defender follows and the second screener reads the help.",
+   "key_points": [
+    "Two screens in a row, for the same cutter",
+    "Read the defender: curl, fade or straight up",
+    "Second screener slips or pops when the defense cheats"
+   ],
+   "episodes": [
+    "E2AL-030"
+   ],
+   "lessons": [
+    "E2AL-030"
+   ],
+   "glossary": [
+    "stagger-screen",
+    "off-ball-screen",
+    "curl"
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "elevator-screen",
+   "name": "The elevator screen",
+   "category": "Offense · screens",
+   "level": "Advanced",
+   "summary": "Two screeners side by side open a gap for the shooter and close it behind him like elevator doors.",
+   "key_points": [
+    "Keep the gap between the screeners until the shooter arrives",
+    "Close the doors together, legally",
+    "Finish with the best shot, not always the shooter's"
+   ],
+   "episodes": [
+    "E2AL-037"
+   ],
+   "lessons": [
+    "E2AL-037"
+   ],
+   "glossary": [
+    "elevator-screen",
+    "off-ball-screen",
+    "horns"
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "iverson-cut",
+   "name": "The Iverson cut",
+   "category": "Offense · screens",
+   "level": "Intermediate",
+   "summary": "A cutter runs across the top through two screens to move the ball and the defense from one side to the other.",
+   "key_points": [
+    "Two screens, one cutter, across the top",
+    "Read the defender: fight through, cheat or switch",
+    "Flows into pick and roll or handoff"
+   ],
+   "episodes": [
+    "E2AL-041"
+   ],
+   "lessons": [
+    "E2AL-041"
+   ],
+   "glossary": [
+    "iverson-cut",
+    "off-ball-screen",
+    "dho"
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "hammer-action",
+   "name": "The Hammer action",
+   "category": "Offense · actions",
+   "level": "Intermediate",
+   "summary": "A drive draws the weak-side helper; a back screen on that helper frees the corner shooter for the Hammer pass.",
+   "key_points": [
+    "Spacing first: five players, five jobs",
+    "Screen the helper, not the shooter's man",
+    "The shooter fades to the corner as the pass is thrown over the defense"
+   ],
+   "episodes": [
+    "E2AL-021"
+   ],
+   "lessons": [
+    "E2AL-021"
+   ],
+   "glossary": [
+    "hammer",
+    "back-screen",
+    "corner"
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "horns",
+   "name": "The Horns offense",
+   "category": "Offense · sets",
+   "level": "Intermediate",
+   "summary": "Two players at the elbows, two shooters in the corners and a ball handler at the top: a start for many actions.",
+   "key_points": [
+    "Same alignment, many actions: pick and roll, flare, Spain",
+    "Read the coverage, then choose",
+    "Keep the corners filled and the weak side low"
+   ],
+   "episodes": [
+    "E2AL-050"
+   ],
+   "lessons": [
+    "E2AL-050"
+   ],
+   "glossary": [
+    "horns",
+    "elbow",
+    "flare-screen",
+    "spain-pick-and-roll"
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "dho",
+   "name": "The dribble handoff",
+   "category": "Offense · actions",
+   "level": "Intermediate",
+   "summary": "A dribble handoff combines a pass and a screen; the receiver reads his defender and the giver becomes a screener.",
+   "key_points": [
+    "Timing: hand the ball as the cutter passes his defender",
+    "Receiver reads: turn the corner, reject or keep",
+    "Chains into pin-downs, Iverson cuts and pick and roll"
+   ],
+   "episodes": [
+    "E2AL-047",
+    "E2AL-056"
+   ],
+   "lessons": [
+    "E2AL-047",
+    "E2AL-056"
+   ],
+   "glossary": [
+    "dho",
+    "pick-and-roll",
+    "slip"
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "pnr-offense-reads",
+   "name": "Pick and roll offensive reads",
+   "category": "Offense · pick and roll",
+   "level": "Intermediate",
+   "summary": "The ball handler and the screener read the coverage; the other three players space and punish help.",
+   "key_points": [
+    "Read the big's depth and the guard's path",
+    "Roll, pop, slip or short roll against the coverage",
+    "Shooters in the corners, a player in the dunker spot"
+   ],
+   "episodes": [
+    "E2AL-003",
+    "E2AL-034",
+    "E2AL-047",
+    "E2AL-050"
+   ],
+   "lessons": [
+    "E2AL-003",
+    "E2AL-034",
+    "E2AL-047",
+    "E2AL-050"
+   ],
+   "glossary": [
+    "pick-and-roll",
+    "pop",
+    "slip",
+    "short-roll",
+    "dunker-spot"
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "spain-pnr",
+   "name": "Spain pick and roll",
+   "category": "Offense · pick and roll",
+   "level": "Advanced",
+   "summary": "A pick and roll plus a back screen on the roller's defender: three threats (ball, roller, popping back screener) at the same time.",
+   "key_points": [
+    "Back screen on the blind side as the big turns to the roll",
+    "The back screener pops for the shot",
+    "Recognise the clue: a player waiting on the weak-side block"
+   ],
+   "episodes": [
+    "E2AL-003",
+    "E2AL-044",
+    "E2AL-050"
+   ],
+   "lessons": [
+    "E2AL-003",
+    "E2AL-044",
+    "E2AL-050"
+   ],
+   "glossary": [
+    "spain-pick-and-roll",
+    "back-screen",
+    "pick-and-roll",
+    "pop"
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "short-roll",
+   "name": "The short roll",
+   "category": "Offense · pick and roll",
+   "level": "Advanced",
+   "summary": "Against hedge, blitz or high coverage the screener catches in the middle and plays four against three.",
+   "key_points": [
+    "Catch around the free-throw line, face the rim",
+    "Reads: shot, dunker spot, weak-side shooter",
+    "Do not force: pivot and reset"
+   ],
+   "episodes": [
+    "E2AL-034"
+   ],
+   "lessons": [
+    "E2AL-034"
+   ],
+   "glossary": [
+    "short-roll",
+    "blitz",
+    "hedge",
+    "dunker-spot"
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "pnr-coverages",
+   "name": "Pick and roll coverages",
+   "category": "Defense · pick and roll",
+   "level": "Advanced",
+   "summary": "Drop, at the level, hedge, switch, blitz and ICE each protect something and give something up; the choice depends on personnel and situation.",
+   "key_points": [
+    "Drop protects the rim; hedge and at the level disrupt then recover",
+    "Switch keeps pressure, accepts mismatches",
+    "Blitz forces the ball out; ICE keeps it out of the middle",
+    "One call, five players"
+   ],
+   "episodes": [
+    "E2AL-004",
+    "E2AL-044",
+    "E2AL-056"
+   ],
+   "lessons": [
+    "E2AL-004",
+    "E2AL-044",
+    "E2AL-056"
+   ],
+   "glossary": [
+    "drop-coverage",
+    "at-the-level",
+    "hedge",
+    "switch",
+    "blitz",
+    "ice",
+    "tag"
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "low-man",
+   "name": "The low man",
+   "category": "Defense · help",
+   "level": "Intermediate",
+   "summary": "The lowest weak-side defender protects the rim, tags the roller and meets drives outside the restricted area.",
+   "key_points": [
+    "Meet the ball or roller early, outside the restricted area",
+    "Tag, then recover to your shooter",
+    "X-out with the high defender when two shooters are exposed"
+   ],
+   "episodes": [
+    "E2AL-004",
+    "E2AL-009",
+    "E2AL-044",
+    "E2AL-056"
+   ],
+   "lessons": [
+    "E2AL-004",
+    "E2AL-009",
+    "E2AL-044",
+    "E2AL-056"
+   ],
+   "glossary": [
+    "low-man",
+    "tag",
+    "x-out",
+    "rotation"
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "closeouts",
+   "name": "Closeouts and defensive footwork",
+   "category": "Defense · individual",
+   "level": "Beginner",
+   "summary": "Sprint, chop, high hand, under control: contest the shot without giving up the drive.",
+   "key_points": [
+    "Sprint first, then short chopping steps",
+    "Tight with a high hand on a shooter, short on a non-shooter",
+    "Close out from the middle, push the drive to the help"
+   ],
+   "episodes": [
+    "E2AL-016",
+    "E2AL-020"
+   ],
+   "lessons": [
+    "E2AL-016",
+    "E2AL-020"
+   ],
+   "glossary": [
+    "closeout",
+    "rotation"
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "help-rotation",
+   "name": "Help defense and rotations",
+   "category": "Defense · team",
+   "level": "Intermediate",
+   "summary": "Five players defend as one: help, recover and rotate so the helper's man is always covered.",
+   "key_points": [
+    "Ball-you-man: see ball and man",
+    "Gap help on middle drives, low man on baseline drives",
+    "Rotate on the pass, the nearest defender takes the next pass"
+   ],
+   "episodes": [
+    "E2AL-009",
+    "E2AL-022",
+    "E2AL-028",
+    "E2AL-048",
+    "E2AL-060"
+   ],
+   "lessons": [
+    "E2AL-009",
+    "E2AL-022",
+    "E2AL-028",
+    "E2AL-048",
+    "E2AL-060"
+   ],
+   "glossary": [
+    "help-side",
+    "gap",
+    "ball-you-man",
+    "stunt",
+    "rotation",
+    "low-man"
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "off-ball-screen-defense",
+   "name": "Defending off-ball screens",
+   "category": "Defense · screens",
+   "level": "Intermediate",
+   "summary": "Call the screen early, stay attached to the shooter and choose the route by the threat.",
+   "key_points": [
+    "Call every screen, early and loud",
+    "Pistol stance: see ball and man",
+    "Chase the shooter; under only against a non-shooter",
+    "The screener's defender bumps, then recovers"
+   ],
+   "episodes": [
+    "E2AL-022",
+    "E2AL-048"
+   ],
+   "lessons": [
+    "E2AL-022",
+    "E2AL-048"
+   ],
+   "glossary": [
+    "off-ball-screen",
+    "pistol-stance",
+    "top-lock",
+    "stagger-screen",
+    "curl"
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "denial-top-lock",
+   "name": "Denial and top lock",
+   "category": "Defense · individual",
+   "level": "Intermediate",
+   "summary": "Denial takes away a pass; top lock takes away a route by standing on the high side between man and screen.",
+   "key_points": [
+    "Denial: hand and foot in the lane, react to the first step",
+    "Top lock: above the man, between him and the screen",
+    "The answer is the backdoor: the help must be there"
+   ],
+   "episodes": [
+    "E2AL-048"
+   ],
+   "lessons": [
+    "E2AL-048"
+   ],
+   "glossary": [
+    "denial",
+    "top-lock",
+    "backdoor-cut",
+    "ball-you-man"
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "post-defense",
+   "name": "Post defense and double teams",
+   "category": "Defense · post",
+   "level": "Intermediate",
+   "summary": "Fight for position before the catch, kill the entry angle, and double with a plan for the rotation behind it.",
+   "key_points": [
+    "Front, three-quarter or behind, depending on the post and the help",
+    "Ball pressure kills the entry angle",
+    "Double on a trigger; rotate to the nearest threat"
+   ],
+   "episodes": [
+    "E2AL-028",
+    "E2AL-060"
+   ],
+   "lessons": [
+    "E2AL-028",
+    "E2AL-060"
+   ],
+   "glossary": [
+    "post-defense",
+    "front",
+    "double-team",
+    "seal",
+    "lob"
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "scram-switch",
+   "name": "Scram switch and mismatch defense",
+   "category": "Defense · switching",
+   "level": "Advanced",
+   "summary": "Remove a dangerous post mismatch with an off-ball exchange before the entry, or prevent it with a pre-switch.",
+   "key_points": [
+    "Read the threat first: not every mismatch needs an answer",
+    "Scram before the entry pass, never during it",
+    "The initiator calls it and takes the post first"
+   ],
+   "episodes": [
+    "E2AL-031",
+    "E2AL-060"
+   ],
+   "lessons": [
+    "E2AL-060"
+   ],
+   "glossary": [
+    "scram-switch",
+    "mismatch",
+    "switch",
+    "post-defense"
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "transition-defense",
+   "name": "Transition defense",
+   "category": "Defense · transition",
+   "level": "Intermediate",
+   "summary": "Win the first two seconds: floor balance, sprint to the paint, stop the ball, find the shooters, match up.",
+   "key_points": [
+    "Keep one or two back, above the ball, on every shot",
+    "Basket first, then ball, then the most dangerous player",
+    "Two-on-one and three-on-two: protect the basket and delay"
+   ],
+   "episodes": [
+    "E2AL-038"
+   ],
+   "lessons": [
+    "E2AL-038"
+   ],
+   "glossary": [
+    "outlet",
+    "closeout",
+    "rebound"
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "zone-defense-principles",
+   "name": "Zone defense principles",
+   "category": "Defense · zone",
+   "level": "Intermediate",
+   "summary": "Zone defenders guard areas, move on the pass, protect the paint and finish every stop with the rebound.",
+   "key_points": [
+    "Move while the ball is in the air",
+    "Protect the paint and the high post",
+    "Find a body and box out"
+   ],
+   "episodes": [
+    "E2AL-002",
+    "E2AL-012",
+    "E2AL-013",
+    "E2AL-032",
+    "E2AL-040",
+    "E2AL-043",
+    "E2AL-057"
+   ],
+   "lessons": [
+    "E2AL-002",
+    "E2AL-013"
+   ],
+   "glossary": [
+    "gap",
+    "high-post",
+    "box-out",
+    "rotation"
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "zone-2-3",
+   "name": "The 2-3 zone",
+   "category": "Defense · zone",
+   "level": "Intermediate",
+   "summary": "Two defenders up, three down: strong in the paint and on the boards, weaker at the high post and on the wings.",
+   "key_points": [
+    "Keep the ball outside and the paint closed",
+    "The low defender takes the corner",
+    "Protect the high post"
+   ],
+   "episodes": [
+    "E2AL-001",
+    "E2AL-002"
+   ],
+   "lessons": [
+    "E2AL-001",
+    "E2AL-002"
+   ],
+   "glossary": [
+    "high-post",
+    "short-corner",
+    "skip-pass",
+    "box-out"
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "zone-3-2",
+   "name": "The 3-2 zone",
+   "category": "Defense · zone",
+   "level": "Intermediate",
+   "summary": "Three up and two down pressures the perimeter and the high post, but must rotate more and gives up the glass.",
+   "key_points": [
+    "Pressure the wings and the high post",
+    "A wing drops all the way when the ball goes to the corner",
+    "Rebounding is the price"
+   ],
+   "episodes": [
+    "E2AL-008",
+    "E2AL-012"
+   ],
+   "lessons": [
+    "E2AL-008"
+   ],
+   "glossary": [
+    "high-post",
+    "short-corner",
+    "rotation"
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "zone-1-3-1",
+   "name": "The 1-3-1 zone",
+   "category": "Defense · zone",
+   "level": "Advanced",
+   "summary": "A pressing half-court zone: chaser on top, three across the free-throw line, one on the baseline; it traps corners and wings.",
+   "key_points": [
+    "The baseline defender covers both corners",
+    "Trap the corners and the wings, deny the middle",
+    "Fly on the skip; rebounding is the price"
+   ],
+   "episodes": [
+    "E2AL-013",
+    "E2AL-014",
+    "E2AL-035"
+   ],
+   "lessons": [
+    "E2AL-013",
+    "E2AL-014"
+   ],
+   "glossary": [
+    "trap",
+    "interceptor",
+    "skip-pass",
+    "high-post"
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "zone-1-2-2",
+   "name": "The 1-2-2 zone",
+   "category": "Defense · zone",
+   "level": "Intermediate",
+   "summary": "One defender on top, two wings and two lows; the gaps are the slots, the seam between top and wing and the high post.",
+   "key_points": [
+    "One-man front: attack with two guards in the slots",
+    "Gaps open only when the zone moves",
+    "Corner and baseline occupation stretch the lows"
+   ],
+   "episodes": [
+    "E2AL-043",
+    "E2AL-051"
+   ],
+   "lessons": [
+    "E2AL-051"
+   ],
+   "glossary": [
+    "slot",
+    "gap",
+    "high-post",
+    "short-corner"
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "matchup-zone",
+   "name": "The matchup zone",
+   "category": "Defense · zone",
+   "level": "Advanced",
+   "summary": "Every defender guards a player, but only inside his own area; it changes shape to match the offensive set.",
+   "key_points": [
+    "Test: the cutter's defender follows, lets go and returns",
+    "Exchanges are the weak moment",
+    "Treat it like man-to-man inside zone areas"
+   ],
+   "episodes": [
+    "E2AL-023",
+    "E2AL-024",
+    "E2AL-053"
+   ],
+   "lessons": [
+    "E2AL-023"
+   ],
+   "glossary": [
+    "matchup-zone",
+    "overload",
+    "high-post",
+    "short-corner"
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "zone-attack-principles",
+   "name": "Attacking zones",
+   "category": "Offense · zone attack",
+   "level": "Intermediate",
+   "summary": "Attack zones with gaps, the high post, the short corner, skip passes and cutters, not with perimeter passing alone.",
+   "key_points": [
+    "Align in the gaps of the zone",
+    "Get the ball to the high post and the short corner",
+    "Skip passes and ball reversal make the zone move",
+    "Cut and fill: a static offense helps the zone"
+   ],
+   "episodes": [
+    "E2AL-001",
+    "E2AL-008",
+    "E2AL-014",
+    "E2AL-023",
+    "E2AL-029",
+    "E2AL-033",
+    "E2AL-039",
+    "E2AL-042",
+    "E2AL-051"
+   ],
+   "lessons": [
+    "E2AL-001",
+    "E2AL-008",
+    "E2AL-014",
+    "E2AL-023",
+    "E2AL-029",
+    "E2AL-051"
+   ],
+   "glossary": [
+    "gap",
+    "high-post",
+    "short-corner",
+    "skip-pass",
+    "ball-reversal",
+    "overload"
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "screening-vs-zone",
+   "name": "Screening against zones",
+   "category": "Offense · zone attack",
+   "level": "Advanced",
+   "summary": "Screen the zone defender who must cover the next pass, to create an overload or an open shot.",
+   "key_points": [
+    "Screen a zone defender, not a man",
+    "Time the screen with the pass",
+    "Inside screens open the corner and the short corner"
+   ],
+   "episodes": [
+    "E2AL-029",
+    "E2AL-039"
+   ],
+   "lessons": [
+    "E2AL-029"
+   ],
+   "glossary": [
+    "off-ball-screen",
+    "overload",
+    "skip-pass"
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "press-diamond",
+   "name": "The 1-2-1-1 diamond press",
+   "category": "Defense · press",
+   "level": "Advanced",
+   "summary": "Take time and space from the inbound to half court: sideline open, middle closed, trap with purpose.",
+   "key_points": [
+    "D1 on the inbounder, two wings, D4 interceptor, D5 safety",
+    "Let the first catch happen wide, never in the middle",
+    "Trap knee to knee where the court gets small"
+   ],
+   "episodes": [
+    "E2AL-005",
+    "E2AL-059"
+   ],
+   "lessons": [
+    "E2AL-005"
+   ],
+   "glossary": [
+    "trap",
+    "interceptor",
+    "safety",
+    "inbound"
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "press-traps-rotations",
+   "name": "Press traps and rotations",
+   "category": "Defense · press",
+   "level": "Advanced",
+   "summary": "Every trap needs a rotation behind it: who pressures the ball, protects the middle, takes the nearest pass, protects the basket and recovers.",
+   "key_points": [
+    "Arrive with the catch, not before it",
+    "Trap only when the middle is covered",
+    "When the press is broken, sprint back: basket, ball, most dangerous player"
+   ],
+   "episodes": [
+    "E2AL-005",
+    "E2AL-010",
+    "E2AL-018",
+    "E2AL-025",
+    "E2AL-045",
+    "E2AL-054",
+    "E2AL-058"
+   ],
+   "lessons": [
+    "E2AL-005"
+   ],
+   "glossary": [
+    "trap",
+    "run-and-jump",
+    "interceptor",
+    "safety",
+    "rotation"
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "press-break-principles",
+   "name": "Breaking presses",
+   "category": "Offense · press break",
+   "level": "Intermediate",
+   "summary": "Read the press first, inbound quickly, use the middle and the inbounder, and attack the numbers behind the trap.",
+   "key_points": [
+    "Recognise the press before the inbound",
+    "Get the ball to the middle; the inbounder steps in",
+    "After the trap, attack the four-on-three"
+   ],
+   "episodes": [
+    "E2AL-006",
+    "E2AL-011",
+    "E2AL-019",
+    "E2AL-026",
+    "E2AL-036",
+    "E2AL-046",
+    "E2AL-049",
+    "E2AL-055"
+   ],
+   "lessons": [
+    "E2AL-006",
+    "E2AL-011",
+    "E2AL-019",
+    "E2AL-036"
+   ],
+   "glossary": [
+    "inbound",
+    "outlet",
+    "trap"
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "trap-escape",
+   "name": "Escaping traps",
+   "category": "Offense · press break",
+   "level": "Intermediate",
+   "summary": "Do not dribble into the trap; pivot, keep the ball high and pass before the trap closes.",
+   "key_points": [
+    "Pass before the trap closes",
+    "Pivot and protect the ball, eyes up",
+    "Pass beyond the trap, then reverse"
+   ],
+   "episodes": [
+    "E2AL-006",
+    "E2AL-011",
+    "E2AL-019",
+    "E2AL-026",
+    "E2AL-036",
+    "E2AL-049"
+   ],
+   "lessons": [
+    "E2AL-006",
+    "E2AL-011",
+    "E2AL-019",
+    "E2AL-036"
+   ],
+   "glossary": [
+    "trap",
+    "ball-reversal",
+    "outlet"
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "ball-protection",
+   "name": "Ball protection under pressure",
+   "category": "Offense · press break",
+   "level": "Foundation",
+   "summary": "Against full-court man pressure the ball handler protects the ball and teammates create space and passing angles.",
+   "key_points": [
+    "Ball handler: low, strong, eyes up",
+    "Teammates clear space and offer safe angles",
+    "Use V-cuts to get open for the inbound"
+   ],
+   "episodes": [
+    "E2AL-019"
+   ],
+   "lessons": [
+    "E2AL-019"
+   ],
+   "glossary": [
+    "v-cut",
+    "inbound",
+    "denial"
+   ],
+   "status": "REVIEW_REQUIRED (coach)"
+  }
+ ]
+}

@@ -1,0 +1,1392 @@
+{
+ "schema": "e2a.learn.glossary-scan/v1",
+ "source": "episode.words of the current master props (narration text), one file per episode",
+ "episodes_scanned": 60,
+ "versions": {
+  "E2AL-001": "V7",
+  "E2AL-002": "V6",
+  "E2AL-003": "V4",
+  "E2AL-004": "V6",
+  "E2AL-005": "V5",
+  "E2AL-006": "V4",
+  "E2AL-007": "V4",
+  "E2AL-008": "V3",
+  "E2AL-009": "V5",
+  "E2AL-010": "V5",
+  "E2AL-011": "V3",
+  "E2AL-012": "V3",
+  "E2AL-013": "V4",
+  "E2AL-014": "V4",
+  "E2AL-015": "V2",
+  "E2AL-016": "V2",
+  "E2AL-017": "V2",
+  "E2AL-018": "V2",
+  "E2AL-019": "V2",
+  "E2AL-020": "V2",
+  "E2AL-021": "V2",
+  "E2AL-022": "V2",
+  "E2AL-023": "V2",
+  "E2AL-024": "V2",
+  "E2AL-025": "V2",
+  "E2AL-026": "V2",
+  "E2AL-027": "V2",
+  "E2AL-028": "V2",
+  "E2AL-029": "V2",
+  "E2AL-030": "V2",
+  "E2AL-031": "V2",
+  "E2AL-032": "V2",
+  "E2AL-033": "V2",
+  "E2AL-034": "V2",
+  "E2AL-035": "V2",
+  "E2AL-036": "V2",
+  "E2AL-037": "V2",
+  "E2AL-038": "V2",
+  "E2AL-039": "V2",
+  "E2AL-040": "V2",
+  "E2AL-041": "V2",
+  "E2AL-042": "V2",
+  "E2AL-043": "V2",
+  "E2AL-044": "V2",
+  "E2AL-045": "V2",
+  "E2AL-046": "V2",
+  "E2AL-047": "V2",
+  "E2AL-048": "V2",
+  "E2AL-049": "V2",
+  "E2AL-050": "V2",
+  "E2AL-051": "V2",
+  "E2AL-052": "V2",
+  "E2AL-053": "V2",
+  "E2AL-054": "V2",
+  "E2AL-055": "V2",
+  "E2AL-056": "V2",
+  "E2AL-057": "V2",
+  "E2AL-058": "V3",
+  "E2AL-059": "V2",
+  "E2AL-060": "V2"
+ },
+ "terms": {
+  "drop-coverage": {
+   "match": " drop coverage| drop with clear rules| the drop is ",
+   "episodes": [
+    "E2AL-004",
+    "E2AL-044"
+   ]
+  },
+  "hedge": {
+   "match": " hedg",
+   "episodes": [
+    "E2AL-003",
+    "E2AL-004",
+    "E2AL-034",
+    "E2AL-044",
+    "E2AL-050",
+    "E2AL-056"
+   ]
+  },
+  "at-the-level": {
+   "match": " at the level",
+   "episodes": [
+    "E2AL-004",
+    "E2AL-034"
+   ]
+  },
+  "switch": {
+   "match": " switch(es|ed|ing)? ",
+   "episodes": [
+    "E2AL-003",
+    "E2AL-004",
+    "E2AL-018",
+    "E2AL-019",
+    "E2AL-021",
+    "E2AL-022",
+    "E2AL-024",
+    "E2AL-027",
+    "E2AL-030",
+    "E2AL-031",
+    "E2AL-032",
+    "E2AL-037",
+    "E2AL-038",
+    "E2AL-040",
+    "E2AL-041",
+    "E2AL-042",
+    "E2AL-044",
+    "E2AL-046",
+    "E2AL-047",
+    "E2AL-050",
+    "E2AL-052",
+    "E2AL-053",
+    "E2AL-054",
+    "E2AL-056",
+    "E2AL-059",
+    "E2AL-060"
+   ]
+  },
+  "blitz": {
+   "match": " blitz",
+   "episodes": [
+    "E2AL-004",
+    "E2AL-034",
+    "E2AL-044",
+    "E2AL-050"
+   ]
+  },
+  "ice": {
+   "match": " ice ",
+   "episodes": [
+    "E2AL-004"
+   ]
+  },
+  "pick-and-roll": {
+   "match": " pick and roll",
+   "episodes": [
+    "E2AL-003",
+    "E2AL-004",
+    "E2AL-007",
+    "E2AL-009",
+    "E2AL-021",
+    "E2AL-030",
+    "E2AL-037",
+    "E2AL-042",
+    "E2AL-044",
+    "E2AL-047",
+    "E2AL-050",
+    "E2AL-052",
+    "E2AL-056",
+    "E2AL-060"
+   ]
+  },
+  "short-roll": {
+   "match": " short roll",
+   "episodes": [
+    "E2AL-003",
+    "E2AL-004",
+    "E2AL-034",
+    "E2AL-044",
+    "E2AL-050"
+   ]
+  },
+  "pop": {
+   "match": " pick and pop| pops? | popping ",
+   "episodes": [
+    "E2AL-003",
+    "E2AL-004",
+    "E2AL-021",
+    "E2AL-022",
+    "E2AL-027",
+    "E2AL-031",
+    "E2AL-033",
+    "E2AL-034",
+    "E2AL-044",
+    "E2AL-050",
+    "E2AL-055"
+   ]
+  },
+  "slip": {
+   "match": " slip(s|ped|ping)? ",
+   "episodes": [
+    "E2AL-003",
+    "E2AL-004",
+    "E2AL-019",
+    "E2AL-030",
+    "E2AL-031",
+    "E2AL-033",
+    "E2AL-037",
+    "E2AL-041",
+    "E2AL-042",
+    "E2AL-044",
+    "E2AL-047",
+    "E2AL-048",
+    "E2AL-050",
+    "E2AL-056"
+   ]
+  },
+  "ghost-screen": {
+   "match": " ghost",
+   "episodes": [
+    "E2AL-031"
+   ]
+  },
+  "re-screen": {
+   "match": " re screen",
+   "episodes": [
+    "E2AL-004",
+    "E2AL-031",
+    "E2AL-056",
+    "E2AL-060"
+   ]
+  },
+  "spain-pick-and-roll": {
+   "match": " spain",
+   "episodes": [
+    "E2AL-003",
+    "E2AL-044",
+    "E2AL-050"
+   ]
+  },
+  "low-man": {
+   "match": " low man",
+   "episodes": [
+    "E2AL-004",
+    "E2AL-007",
+    "E2AL-009",
+    "E2AL-016",
+    "E2AL-028",
+    "E2AL-029",
+    "E2AL-031",
+    "E2AL-034",
+    "E2AL-040",
+    "E2AL-044",
+    "E2AL-050",
+    "E2AL-056",
+    "E2AL-060"
+   ]
+  },
+  "tag": {
+   "match": " tag(s|ged|ging)? ",
+   "episodes": [
+    "E2AL-004",
+    "E2AL-007",
+    "E2AL-009",
+    "E2AL-031",
+    "E2AL-044",
+    "E2AL-050",
+    "E2AL-056"
+   ]
+  },
+  "x-out": {
+   "match": " x out",
+   "episodes": [
+    "E2AL-009",
+    "E2AL-044",
+    "E2AL-052"
+   ]
+  },
+  "closeout": {
+   "match": " closeouts?| close(s)? out",
+   "episodes": [
+    "E2AL-001",
+    "E2AL-002",
+    "E2AL-004",
+    "E2AL-005",
+    "E2AL-007",
+    "E2AL-008",
+    "E2AL-009",
+    "E2AL-012",
+    "E2AL-013",
+    "E2AL-014",
+    "E2AL-016",
+    "E2AL-017",
+    "E2AL-020",
+    "E2AL-022",
+    "E2AL-023",
+    "E2AL-024",
+    "E2AL-027",
+    "E2AL-028",
+    "E2AL-029",
+    "E2AL-030",
+    "E2AL-031",
+    "E2AL-032",
+    "E2AL-034",
+    "E2AL-035",
+    "E2AL-038",
+    "E2AL-039",
+    "E2AL-040",
+    "E2AL-043",
+    "E2AL-044",
+    "E2AL-051",
+    "E2AL-052",
+    "E2AL-053",
+    "E2AL-057",
+    "E2AL-059",
+    "E2AL-060"
+   ]
+  },
+  "gap": {
+   "match": " gaps? ",
+   "episodes": [
+    "E2AL-001",
+    "E2AL-002",
+    "E2AL-004",
+    "E2AL-005",
+    "E2AL-006",
+    "E2AL-007",
+    "E2AL-008",
+    "E2AL-009",
+    "E2AL-010",
+    "E2AL-011",
+    "E2AL-012",
+    "E2AL-013",
+    "E2AL-014",
+    "E2AL-020",
+    "E2AL-022",
+    "E2AL-023",
+    "E2AL-025",
+    "E2AL-026",
+    "E2AL-027",
+    "E2AL-029",
+    "E2AL-032",
+    "E2AL-033",
+    "E2AL-034",
+    "E2AL-035",
+    "E2AL-036",
+    "E2AL-037",
+    "E2AL-039",
+    "E2AL-040",
+    "E2AL-042",
+    "E2AL-043",
+    "E2AL-045",
+    "E2AL-048",
+    "E2AL-049",
+    "E2AL-050",
+    "E2AL-051",
+    "E2AL-054",
+    "E2AL-055",
+    "E2AL-057",
+    "E2AL-058",
+    "E2AL-060"
+   ]
+  },
+  "help-side": {
+   "match": " weak side| help side",
+   "episodes": [
+    "E2AL-001",
+    "E2AL-002",
+    "E2AL-003",
+    "E2AL-004",
+    "E2AL-007",
+    "E2AL-008",
+    "E2AL-009",
+    "E2AL-010",
+    "E2AL-011",
+    "E2AL-012",
+    "E2AL-013",
+    "E2AL-015",
+    "E2AL-017",
+    "E2AL-018",
+    "E2AL-021",
+    "E2AL-023",
+    "E2AL-024",
+    "E2AL-025",
+    "E2AL-026",
+    "E2AL-028",
+    "E2AL-029",
+    "E2AL-030",
+    "E2AL-031",
+    "E2AL-033",
+    "E2AL-034",
+    "E2AL-035",
+    "E2AL-036",
+    "E2AL-037",
+    "E2AL-039",
+    "E2AL-040",
+    "E2AL-041",
+    "E2AL-042",
+    "E2AL-043",
+    "E2AL-044",
+    "E2AL-045",
+    "E2AL-046",
+    "E2AL-047",
+    "E2AL-048",
+    "E2AL-049",
+    "E2AL-050",
+    "E2AL-051",
+    "E2AL-052",
+    "E2AL-053",
+    "E2AL-055",
+    "E2AL-056",
+    "E2AL-057",
+    "E2AL-058",
+    "E2AL-059",
+    "E2AL-060"
+   ]
+  },
+  "ball-side": {
+   "match": " ball side| strong side",
+   "episodes": [
+    "E2AL-001",
+    "E2AL-002",
+    "E2AL-007",
+    "E2AL-008",
+    "E2AL-009",
+    "E2AL-010",
+    "E2AL-013",
+    "E2AL-014",
+    "E2AL-017",
+    "E2AL-023",
+    "E2AL-024",
+    "E2AL-025",
+    "E2AL-029",
+    "E2AL-033",
+    "E2AL-035",
+    "E2AL-039",
+    "E2AL-042",
+    "E2AL-043",
+    "E2AL-045",
+    "E2AL-053",
+    "E2AL-057",
+    "E2AL-058",
+    "E2AL-059"
+   ]
+  },
+  "ball-you-man": {
+   "match": " ball (# )?you",
+   "episodes": [
+    "E2AL-009",
+    "E2AL-048",
+    "E2AL-059"
+   ]
+  },
+  "pistol-stance": {
+   "match": " pistol",
+   "episodes": [
+    "E2AL-022"
+   ]
+  },
+  "stunt": {
+   "match": " stunt",
+   "episodes": [
+    "E2AL-009",
+    "E2AL-022",
+    "E2AL-040"
+   ]
+  },
+  "rotation": {
+   "match": " rotation| rotate",
+   "episodes": [
+    "E2AL-001",
+    "E2AL-002",
+    "E2AL-004",
+    "E2AL-005",
+    "E2AL-007",
+    "E2AL-008",
+    "E2AL-009",
+    "E2AL-010",
+    "E2AL-012",
+    "E2AL-013",
+    "E2AL-014",
+    "E2AL-016",
+    "E2AL-017",
+    "E2AL-018",
+    "E2AL-020",
+    "E2AL-028",
+    "E2AL-029",
+    "E2AL-032",
+    "E2AL-034",
+    "E2AL-035",
+    "E2AL-036",
+    "E2AL-039",
+    "E2AL-041",
+    "E2AL-043",
+    "E2AL-044",
+    "E2AL-045",
+    "E2AL-046",
+    "E2AL-048",
+    "E2AL-051",
+    "E2AL-052",
+    "E2AL-053",
+    "E2AL-054",
+    "E2AL-055",
+    "E2AL-056",
+    "E2AL-057",
+    "E2AL-060"
+   ]
+  },
+  "scram-switch": {
+   "match": " scram",
+   "episodes": [
+    "E2AL-004",
+    "E2AL-031",
+    "E2AL-060"
+   ]
+  },
+  "mismatch": {
+   "match": " mismatch",
+   "episodes": [
+    "E2AL-004",
+    "E2AL-030",
+    "E2AL-031",
+    "E2AL-037",
+    "E2AL-044",
+    "E2AL-056",
+    "E2AL-060"
+   ]
+  },
+  "denial": {
+   "match": " deny| denial",
+   "episodes": [
+    "E2AL-005",
+    "E2AL-008",
+    "E2AL-009",
+    "E2AL-013",
+    "E2AL-014",
+    "E2AL-015",
+    "E2AL-017",
+    "E2AL-019",
+    "E2AL-028",
+    "E2AL-032",
+    "E2AL-033",
+    "E2AL-040",
+    "E2AL-042",
+    "E2AL-047",
+    "E2AL-048",
+    "E2AL-050",
+    "E2AL-054",
+    "E2AL-056",
+    "E2AL-060"
+   ]
+  },
+  "top-lock": {
+   "match": " top lock",
+   "episodes": [
+    "E2AL-022",
+    "E2AL-048"
+   ]
+  },
+  "front": {
+   "match": " full front| fronting| front the post| fronts the post",
+   "episodes": [
+    "E2AL-001",
+    "E2AL-002",
+    "E2AL-008",
+    "E2AL-012",
+    "E2AL-013",
+    "E2AL-028",
+    "E2AL-031",
+    "E2AL-035",
+    "E2AL-056",
+    "E2AL-057"
+   ]
+  },
+  "box-out": {
+   "match": " box(es|ed|ing)? out",
+   "episodes": [
+    "E2AL-002",
+    "E2AL-012",
+    "E2AL-013",
+    "E2AL-024",
+    "E2AL-032",
+    "E2AL-040",
+    "E2AL-043",
+    "E2AL-052",
+    "E2AL-053"
+   ]
+  },
+  "double-team": {
+   "match": " double team",
+   "episodes": [
+    "E2AL-018",
+    "E2AL-019",
+    "E2AL-028",
+    "E2AL-031",
+    "E2AL-040",
+    "E2AL-046",
+    "E2AL-060"
+   ]
+  },
+  "high-post": {
+   "match": " high post",
+   "episodes": [
+    "E2AL-001",
+    "E2AL-002",
+    "E2AL-007",
+    "E2AL-008",
+    "E2AL-012",
+    "E2AL-013",
+    "E2AL-014",
+    "E2AL-021",
+    "E2AL-023",
+    "E2AL-024",
+    "E2AL-029",
+    "E2AL-032",
+    "E2AL-033",
+    "E2AL-035",
+    "E2AL-039",
+    "E2AL-040",
+    "E2AL-042",
+    "E2AL-043",
+    "E2AL-045",
+    "E2AL-051",
+    "E2AL-053",
+    "E2AL-057"
+   ]
+  },
+  "short-corner": {
+   "match": " short corner",
+   "episodes": [
+    "E2AL-001",
+    "E2AL-002",
+    "E2AL-008",
+    "E2AL-012",
+    "E2AL-013",
+    "E2AL-014",
+    "E2AL-023",
+    "E2AL-032",
+    "E2AL-033",
+    "E2AL-036",
+    "E2AL-039",
+    "E2AL-042",
+    "E2AL-043",
+    "E2AL-051",
+    "E2AL-057"
+   ]
+  },
+  "elbow": {
+   "match": " elbow",
+   "episodes": [
+    "E2AL-001",
+    "E2AL-002",
+    "E2AL-003",
+    "E2AL-008",
+    "E2AL-012",
+    "E2AL-015",
+    "E2AL-030",
+    "E2AL-032",
+    "E2AL-033",
+    "E2AL-040",
+    "E2AL-041",
+    "E2AL-042",
+    "E2AL-043",
+    "E2AL-050",
+    "E2AL-051",
+    "E2AL-052",
+    "E2AL-057",
+    "E2AL-060"
+   ]
+  },
+  "slot": {
+   "match": " slot",
+   "episodes": [
+    "E2AL-007",
+    "E2AL-013",
+    "E2AL-036",
+    "E2AL-037",
+    "E2AL-051"
+   ]
+  },
+  "dunker-spot": {
+   "match": " dunker",
+   "episodes": [
+    "E2AL-007",
+    "E2AL-034"
+   ]
+  },
+  "baseline": {
+   "match": " baseline",
+   "episodes": [
+    "E2AL-001",
+    "E2AL-002",
+    "E2AL-004",
+    "E2AL-006",
+    "E2AL-007",
+    "E2AL-008",
+    "E2AL-009",
+    "E2AL-012",
+    "E2AL-013",
+    "E2AL-014",
+    "E2AL-015",
+    "E2AL-016",
+    "E2AL-019",
+    "E2AL-020",
+    "E2AL-021",
+    "E2AL-022",
+    "E2AL-023",
+    "E2AL-024",
+    "E2AL-025",
+    "E2AL-026",
+    "E2AL-028",
+    "E2AL-029",
+    "E2AL-030",
+    "E2AL-031",
+    "E2AL-032",
+    "E2AL-033",
+    "E2AL-035",
+    "E2AL-036",
+    "E2AL-037",
+    "E2AL-039",
+    "E2AL-040",
+    "E2AL-041",
+    "E2AL-042",
+    "E2AL-043",
+    "E2AL-045",
+    "E2AL-051",
+    "E2AL-053",
+    "E2AL-057",
+    "E2AL-059"
+   ]
+  },
+  "corner": {
+   "match": " corner",
+   "episodes": [
+    "E2AL-001",
+    "E2AL-002",
+    "E2AL-003",
+    "E2AL-004",
+    "E2AL-005",
+    "E2AL-006",
+    "E2AL-007",
+    "E2AL-008",
+    "E2AL-009",
+    "E2AL-010",
+    "E2AL-012",
+    "E2AL-013",
+    "E2AL-014",
+    "E2AL-015",
+    "E2AL-016",
+    "E2AL-017",
+    "E2AL-019",
+    "E2AL-021",
+    "E2AL-022",
+    "E2AL-023",
+    "E2AL-024",
+    "E2AL-025",
+    "E2AL-026",
+    "E2AL-027",
+    "E2AL-028",
+    "E2AL-029",
+    "E2AL-030",
+    "E2AL-031",
+    "E2AL-032",
+    "E2AL-033",
+    "E2AL-034",
+    "E2AL-035",
+    "E2AL-036",
+    "E2AL-037",
+    "E2AL-038",
+    "E2AL-039",
+    "E2AL-040",
+    "E2AL-041",
+    "E2AL-042",
+    "E2AL-043",
+    "E2AL-044",
+    "E2AL-047",
+    "E2AL-050",
+    "E2AL-051",
+    "E2AL-052",
+    "E2AL-053",
+    "E2AL-056",
+    "E2AL-057",
+    "E2AL-059",
+    "E2AL-060"
+   ]
+  },
+  "wing": {
+   "match": " wing",
+   "episodes": [
+    "E2AL-001",
+    "E2AL-002",
+    "E2AL-005",
+    "E2AL-006",
+    "E2AL-007",
+    "E2AL-008",
+    "E2AL-009",
+    "E2AL-012",
+    "E2AL-013",
+    "E2AL-014",
+    "E2AL-015",
+    "E2AL-017",
+    "E2AL-020",
+    "E2AL-021",
+    "E2AL-022",
+    "E2AL-023",
+    "E2AL-024",
+    "E2AL-025",
+    "E2AL-026",
+    "E2AL-027",
+    "E2AL-028",
+    "E2AL-029",
+    "E2AL-030",
+    "E2AL-031",
+    "E2AL-032",
+    "E2AL-033",
+    "E2AL-035",
+    "E2AL-036",
+    "E2AL-038",
+    "E2AL-039",
+    "E2AL-040",
+    "E2AL-041",
+    "E2AL-042",
+    "E2AL-043",
+    "E2AL-045",
+    "E2AL-048",
+    "E2AL-049",
+    "E2AL-050",
+    "E2AL-051",
+    "E2AL-052",
+    "E2AL-053",
+    "E2AL-055",
+    "E2AL-056",
+    "E2AL-057",
+    "E2AL-060"
+   ]
+  },
+  "skip-pass": {
+   "match": " skip pass",
+   "episodes": [
+    "E2AL-001",
+    "E2AL-002",
+    "E2AL-005",
+    "E2AL-008",
+    "E2AL-012",
+    "E2AL-013",
+    "E2AL-014",
+    "E2AL-028",
+    "E2AL-029",
+    "E2AL-035",
+    "E2AL-043",
+    "E2AL-050",
+    "E2AL-051",
+    "E2AL-053",
+    "E2AL-057"
+   ]
+  },
+  "extra-pass": {
+   "match": " extra pass| one more",
+   "episodes": [
+    "E2AL-006",
+    "E2AL-007",
+    "E2AL-008",
+    "E2AL-009",
+    "E2AL-014",
+    "E2AL-017",
+    "E2AL-019",
+    "E2AL-020",
+    "E2AL-026",
+    "E2AL-027",
+    "E2AL-031",
+    "E2AL-034",
+    "E2AL-036",
+    "E2AL-037",
+    "E2AL-038",
+    "E2AL-039",
+    "E2AL-040",
+    "E2AL-042",
+    "E2AL-044",
+    "E2AL-049",
+    "E2AL-050",
+    "E2AL-051",
+    "E2AL-060"
+   ]
+  },
+  "ball-reversal": {
+   "match": " reversal",
+   "episodes": [
+    "E2AL-001",
+    "E2AL-002",
+    "E2AL-006",
+    "E2AL-008",
+    "E2AL-010",
+    "E2AL-011",
+    "E2AL-012",
+    "E2AL-014",
+    "E2AL-023",
+    "E2AL-025",
+    "E2AL-026",
+    "E2AL-033",
+    "E2AL-036",
+    "E2AL-039",
+    "E2AL-040",
+    "E2AL-042",
+    "E2AL-043",
+    "E2AL-045",
+    "E2AL-050",
+    "E2AL-051",
+    "E2AL-053",
+    "E2AL-055",
+    "E2AL-057",
+    "E2AL-058"
+   ]
+  },
+  "drive-and-kick": {
+   "match": " drive and kick| kick out",
+   "episodes": [
+    "E2AL-007",
+    "E2AL-009",
+    "E2AL-015",
+    "E2AL-016",
+    "E2AL-017",
+    "E2AL-020",
+    "E2AL-029",
+    "E2AL-031",
+    "E2AL-034",
+    "E2AL-036",
+    "E2AL-038",
+    "E2AL-043",
+    "E2AL-053",
+    "E2AL-057",
+    "E2AL-059"
+   ]
+  },
+  "relocation": {
+   "match": " relocat",
+   "episodes": [
+    "E2AL-003",
+    "E2AL-007",
+    "E2AL-015",
+    "E2AL-031",
+    "E2AL-033",
+    "E2AL-034",
+    "E2AL-039",
+    "E2AL-042",
+    "E2AL-060"
+   ]
+  },
+  "backdoor-cut": {
+   "match": " backdoor| back door",
+   "episodes": [
+    "E2AL-006",
+    "E2AL-015",
+    "E2AL-017",
+    "E2AL-019",
+    "E2AL-022",
+    "E2AL-024",
+    "E2AL-027",
+    "E2AL-030",
+    "E2AL-033",
+    "E2AL-037",
+    "E2AL-041",
+    "E2AL-042",
+    "E2AL-046",
+    "E2AL-047",
+    "E2AL-048",
+    "E2AL-050",
+    "E2AL-054",
+    "E2AL-056",
+    "E2AL-060"
+   ]
+  },
+  "v-cut": {
+   "match": " v cut",
+   "episodes": [
+    "E2AL-006",
+    "E2AL-015",
+    "E2AL-019"
+   ]
+  },
+  "flash": {
+   "match": " flash(es|ed|ing)? ",
+   "episodes": [
+    "E2AL-001",
+    "E2AL-006",
+    "E2AL-008",
+    "E2AL-011",
+    "E2AL-013",
+    "E2AL-014",
+    "E2AL-019",
+    "E2AL-023",
+    "E2AL-024",
+    "E2AL-026",
+    "E2AL-032",
+    "E2AL-035",
+    "E2AL-036",
+    "E2AL-039",
+    "E2AL-040",
+    "E2AL-042",
+    "E2AL-043",
+    "E2AL-046",
+    "E2AL-051",
+    "E2AL-053",
+    "E2AL-057",
+    "E2AL-058"
+   ]
+  },
+  "seal": {
+   "match": " seal",
+   "episodes": [
+    "E2AL-003",
+    "E2AL-008",
+    "E2AL-012",
+    "E2AL-019",
+    "E2AL-021",
+    "E2AL-024",
+    "E2AL-028",
+    "E2AL-029",
+    "E2AL-030",
+    "E2AL-031",
+    "E2AL-035",
+    "E2AL-037",
+    "E2AL-040",
+    "E2AL-041",
+    "E2AL-044",
+    "E2AL-045",
+    "E2AL-047",
+    "E2AL-050",
+    "E2AL-051",
+    "E2AL-052",
+    "E2AL-053",
+    "E2AL-058",
+    "E2AL-059",
+    "E2AL-060"
+   ]
+  },
+  "lob": {
+   "match": " lob",
+   "episodes": [
+    "E2AL-013",
+    "E2AL-014",
+    "E2AL-018",
+    "E2AL-026",
+    "E2AL-028",
+    "E2AL-031",
+    "E2AL-035",
+    "E2AL-036",
+    "E2AL-039",
+    "E2AL-045",
+    "E2AL-046",
+    "E2AL-048",
+    "E2AL-053",
+    "E2AL-060"
+   ]
+  },
+  "overload": {
+   "match": " overload",
+   "episodes": [
+    "E2AL-001",
+    "E2AL-002",
+    "E2AL-008",
+    "E2AL-012",
+    "E2AL-023",
+    "E2AL-029",
+    "E2AL-032",
+    "E2AL-033",
+    "E2AL-039",
+    "E2AL-040",
+    "E2AL-042",
+    "E2AL-043",
+    "E2AL-051",
+    "E2AL-053"
+   ]
+  },
+  "high-low": {
+   "match": " high low",
+   "episodes": [
+    "E2AL-033",
+    "E2AL-039",
+    "E2AL-043",
+    "E2AL-051",
+    "E2AL-053",
+    "E2AL-057"
+   ]
+  },
+  "off-ball-screen": {
+   "match": " off ball screen| screener",
+   "episodes": [
+    "E2AL-003",
+    "E2AL-004",
+    "E2AL-019",
+    "E2AL-021",
+    "E2AL-022",
+    "E2AL-024",
+    "E2AL-027",
+    "E2AL-029",
+    "E2AL-030",
+    "E2AL-031",
+    "E2AL-032",
+    "E2AL-033",
+    "E2AL-034",
+    "E2AL-037",
+    "E2AL-040",
+    "E2AL-041",
+    "E2AL-042",
+    "E2AL-044",
+    "E2AL-048",
+    "E2AL-050",
+    "E2AL-053",
+    "E2AL-054",
+    "E2AL-055",
+    "E2AL-060"
+   ]
+  },
+  "stagger-screen": {
+   "match": " stagger",
+   "episodes": [
+    "E2AL-022",
+    "E2AL-025",
+    "E2AL-030",
+    "E2AL-033",
+    "E2AL-047",
+    "E2AL-048"
+   ]
+  },
+  "flare-screen": {
+   "match": " flare",
+   "episodes": [
+    "E2AL-050"
+   ]
+  },
+  "pin-down": {
+   "match": " pin down",
+   "episodes": [
+    "E2AL-047",
+    "E2AL-048",
+    "E2AL-053"
+   ]
+  },
+  "back-screen": {
+   "match": " back screen",
+   "episodes": [
+    "E2AL-003",
+    "E2AL-021",
+    "E2AL-022",
+    "E2AL-044",
+    "E2AL-050"
+   ]
+  },
+  "curl": {
+   "match": " curl",
+   "episodes": [
+    "E2AL-022",
+    "E2AL-027",
+    "E2AL-030",
+    "E2AL-048"
+   ]
+  },
+  "iverson-cut": {
+   "match": " iverson",
+   "episodes": [
+    "E2AL-041",
+    "E2AL-047"
+   ]
+  },
+  "elevator-screen": {
+   "match": " elevator",
+   "episodes": [
+    "E2AL-037"
+   ]
+  },
+  "hammer": {
+   "match": " hammer",
+   "episodes": [
+    "E2AL-021"
+   ]
+  },
+  "horns": {
+   "match": " horns",
+   "episodes": [
+    "E2AL-037",
+    "E2AL-050"
+   ]
+  },
+  "dho": {
+   "match": " dribble handoff| a handoff| the handoff| handoffs",
+   "episodes": [
+    "E2AL-041",
+    "E2AL-047",
+    "E2AL-050",
+    "E2AL-056"
+   ]
+  },
+  "matchup-zone": {
+   "match": " matchup zone| matchup defense| the matchup changes| 2 3 matchup| two three matchup",
+   "episodes": [
+    "E2AL-023",
+    "E2AL-024",
+    "E2AL-053"
+   ]
+  },
+  "trap": {
+   "match": " trap",
+   "episodes": [
+    "E2AL-002",
+    "E2AL-004",
+    "E2AL-005",
+    "E2AL-006",
+    "E2AL-010",
+    "E2AL-011",
+    "E2AL-013",
+    "E2AL-014",
+    "E2AL-018",
+    "E2AL-019",
+    "E2AL-025",
+    "E2AL-026",
+    "E2AL-027",
+    "E2AL-028",
+    "E2AL-030",
+    "E2AL-031",
+    "E2AL-034",
+    "E2AL-035",
+    "E2AL-036",
+    "E2AL-039",
+    "E2AL-044",
+    "E2AL-045",
+    "E2AL-046",
+    "E2AL-049",
+    "E2AL-054",
+    "E2AL-055",
+    "E2AL-058",
+    "E2AL-059"
+   ]
+  },
+  "run-and-jump": {
+   "match": " run and jump",
+   "episodes": [
+    "E2AL-018",
+    "E2AL-019",
+    "E2AL-046",
+    "E2AL-054"
+   ]
+  },
+  "interceptor": {
+   "match": " interceptor",
+   "episodes": [
+    "E2AL-005",
+    "E2AL-006",
+    "E2AL-013",
+    "E2AL-025",
+    "E2AL-036",
+    "E2AL-058"
+   ]
+  },
+  "safety": {
+   "match": " safety",
+   "episodes": [
+    "E2AL-005",
+    "E2AL-006",
+    "E2AL-010",
+    "E2AL-011",
+    "E2AL-015",
+    "E2AL-017",
+    "E2AL-018",
+    "E2AL-021",
+    "E2AL-025",
+    "E2AL-036",
+    "E2AL-045",
+    "E2AL-046",
+    "E2AL-049",
+    "E2AL-055",
+    "E2AL-058"
+   ]
+  },
+  "inbound": {
+   "match": " inbound",
+   "episodes": [
+    "E2AL-005",
+    "E2AL-006",
+    "E2AL-010",
+    "E2AL-011",
+    "E2AL-018",
+    "E2AL-019",
+    "E2AL-025",
+    "E2AL-026",
+    "E2AL-038",
+    "E2AL-045",
+    "E2AL-046",
+    "E2AL-049",
+    "E2AL-054",
+    "E2AL-055",
+    "E2AL-058"
+   ]
+  },
+  "outlet": {
+   "match": " outlet",
+   "episodes": [
+    "E2AL-002",
+    "E2AL-006",
+    "E2AL-007",
+    "E2AL-011",
+    "E2AL-012",
+    "E2AL-013",
+    "E2AL-014",
+    "E2AL-015",
+    "E2AL-017",
+    "E2AL-019",
+    "E2AL-021",
+    "E2AL-026",
+    "E2AL-034",
+    "E2AL-036",
+    "E2AL-038",
+    "E2AL-039",
+    "E2AL-043",
+    "E2AL-046",
+    "E2AL-049",
+    "E2AL-052",
+    "E2AL-055"
+   ]
+  },
+  "sink": {
+   "match": " sink(s|ing)? ",
+   "episodes": [
+    "E2AL-001",
+    "E2AL-002",
+    "E2AL-008",
+    "E2AL-009",
+    "E2AL-012",
+    "E2AL-013",
+    "E2AL-018",
+    "E2AL-021",
+    "E2AL-023",
+    "E2AL-024",
+    "E2AL-028",
+    "E2AL-029",
+    "E2AL-032",
+    "E2AL-033",
+    "E2AL-034",
+    "E2AL-037",
+    "E2AL-043",
+    "E2AL-044",
+    "E2AL-048",
+    "E2AL-051",
+    "E2AL-053",
+    "E2AL-054",
+    "E2AL-057",
+    "E2AL-058",
+    "E2AL-060"
+   ]
+  },
+  "spacing": {
+   "match": " spacing| five out| four out",
+   "episodes": [
+    "E2AL-001",
+    "E2AL-003",
+    "E2AL-004",
+    "E2AL-005",
+    "E2AL-006",
+    "E2AL-007",
+    "E2AL-009",
+    "E2AL-014",
+    "E2AL-015",
+    "E2AL-017",
+    "E2AL-021",
+    "E2AL-023",
+    "E2AL-026",
+    "E2AL-030",
+    "E2AL-034",
+    "E2AL-037",
+    "E2AL-038",
+    "E2AL-039",
+    "E2AL-040",
+    "E2AL-041",
+    "E2AL-042",
+    "E2AL-044",
+    "E2AL-046",
+    "E2AL-047",
+    "E2AL-050",
+    "E2AL-053",
+    "E2AL-058"
+   ]
+  },
+  "post-defense": {
+   "match": " post defense| post up| three quarter (# )?(high side|front)",
+   "episodes": [
+    "E2AL-028",
+    "E2AL-044",
+    "E2AL-060"
+   ]
+  },
+  "rebound": {
+   "match": " rebound",
+   "episodes": [
+    "E2AL-002",
+    "E2AL-012",
+    "E2AL-013",
+    "E2AL-024",
+    "E2AL-032",
+    "E2AL-038",
+    "E2AL-040",
+    "E2AL-043",
+    "E2AL-052",
+    "E2AL-053",
+    "E2AL-057"
+   ]
+  }
+ }
+}

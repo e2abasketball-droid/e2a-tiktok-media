@@ -104,8 +104,6 @@ def diagram_issues(sp):
                 c = tuple(p['at'])
                 if min(abs(c[0] - e[0]) + abs(c[1] - e[1]) for e in (a, b)) < 0.05:
                     continue      # the player is this segment's start or end
-                if ar.get('from_ghost') and s == 0:
-                    pass
                 if seg_dist(c, a, b) < 0.45:
                     out.append(f'arrow {k + 1} ({ar.get("type", "cut")}) passes through {p.get("team","O")}{p["id"]}')
     return out
