@@ -269,6 +269,17 @@ class MPPlay(FCPlay):
             p = (po[0] + ux * k, po[1] + uy * k - 0.6)
             p = (p[0] * 0.6 + bxy[0] * 0.15 + 1.4 * wob, min(p[1], deepest - 1.0))
             return _cl(p), st
+        gh = getattr(self, 'gap_help', {}).get(x)
+        if gh:
+            # (E2AL-054 V3, opt-in) help in the GAP, goal-side: in a full-court press the ball is usually up-court from
+            # the man, so the default help point (35 % towards the ball) puts the helper IN FRONT of his man and a pass
+            # over the top beats him. Here: shaded sideways towards the ball (the middle), but always a step towards
+            # the basket from his man (between man and basket, seeing man and ball).
+            lat = max(-gh.get('latmax', 1.8), min(gh.get('latmax', 1.8), gh.get('lat', 0.4) * (bxy[0] - po[0])))
+            near = _d(po, bxy) < gh.get('near', 9.5)
+            g = gh.get('goal', 1.1) if near else gh.get('goal_far', 0.6)
+            rx, ry = _u(RIM[0] - po[0], RIM[1] - po[1])
+            return _cl((po[0] + lat + rx * g - ry * wob, po[1] + ry * g + rx * wob)), st
         # help
         k = min(st.get('helpmax', 3.2), 0.35 * _d(po, bxy))
         ux, uy = _u(bxy[0] - po[0], bxy[1] - po[1])

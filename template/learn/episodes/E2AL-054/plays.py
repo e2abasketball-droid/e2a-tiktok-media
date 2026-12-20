@@ -21,15 +21,35 @@ import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', '..', 'lib'))
 from playkit import r3, catmull, arclen  # noqa: E402
-from manpress import setup_mp  # noqa: E402
+from manpress import setup_mp as _setup_mp, ALIGN_MP, RIM, _u  # noqa: E402
+from pressbreak import S  # noqa: E402
 import contain  # noqa: E402  (reusable defensive-roles timeline, E2AL-054)
 
 ALL = {}
+GAP3 = dict(lat=0.4, latmax=1.8, goal=1.1, goal_far=0.6)   # V3: D3 help in the gap, goal-side
 ONLY = sys.argv[1:]
+
+
+def setup_mp(pid, title, align='deny', off=None, deff=None, ball='O4'):
+    """V3: as manpress.setup_mp, but D3 STARTS on his gap spot (goal-side of O3, shaded to the ball), the same rule
+    gap_help keeps during the play (no first-second correction from a spot in front of his man)"""
+    deff = dict(deff or {})
+    if 'X3' not in deff:
+        o = dict(ALIGN_MP[align])
+        o.update({k: S(v) if isinstance(v, str) else v for k, v in (off or {}).items()})
+        o3, b = o['O3'], o[ball]
+        lat = max(-GAP3['latmax'], min(GAP3['latmax'], GAP3['lat'] * (b[0] - o3[0])))
+        g = GAP3['goal'] if ((b[0] - o3[0]) ** 2 + (b[1] - o3[1]) ** 2) ** 0.5 < 9.5 else GAP3['goal_far']
+        rx, ry = _u(RIM[0] - o3[0], RIM[1] - o3[1])
+        deff['X3'] = (round(o3[0] + lat + rx * g, 3), round(o3[1] + ry * g, 3))
+    return _setup_mp(pid, title, align=align, off=off, deff=deff, ball=ball)
 
 
 def reg(p, end=None, smooth=4, **meta):
     p.smooth_passes = smooth                 # manpress opt-in: softer hip-chase switches (accel <= 9 m/s2 over 0.2 s)
+    # V3 (owner 20 Dec): D3 protects the middle WITHOUT over-playing in front of O3 (a pass over the top beat him):
+    # whenever D3 is in help, he sits in the gap shaded to the ball but a step goal-side of his man (manpress gap_help)
+    p.gap_help = {'X3': GAP3}
     p.finish(end=end)
     p.defend()
     contain.attach_roles(p)
@@ -193,6 +213,10 @@ def c5_backdoor():
 
 # ============================================================================================================ chapter 6
 SC_SPOT = (3.4, 19.75)
+# V3 (owner 20 Dec): the ball uses the screen to the middle (towards -sx, the left of the picture), so the screener
+# opens to the OPPOSITE side (the right, the space the ball has just left), never into the ball's lane
+POP = [(4.6, 20.9), (5.6, 21.4)]
+POP_OPEN = [(4.8, 21.0), (5.7, 21.2)]
 
 
 def screen_play(pid, title, kind='over'):
@@ -217,24 +241,24 @@ def screen_play(pid, title, kind='over'):
         p.mode('X3', 'man', go + 0.75, man='O3', deny=0.95)              # recover
         p.mark('show', go)
         p.mark('recover', go + 0.75)
-        p.move('O3', go + 0.9, [(2.2, 21.2)], 'jog', tag='pops')
+        p.move('O3', go + 0.9, POP, 'jog', tag='pops')
     elif kind == 'switch':
         p.switch('X3', 'O1', go - 0.1, mode='onball', front=1.05)
         p.switch('X1', 'O3', go - 0.1, deny=0.95)
         p.mode('X3', 'man', go + 0.8, man='O1', deny=0.95)
         p.mark('switch', go)
-        p.move('O3', go + 0.9, [(2.2, 21.2)], 'jog', tag='pops')
+        p.move('O3', go + 0.9, POP, 'jog', tag='pops')
     else:   # silent: both defenders follow the ball, the screener is open
         p.spot('X1', go - 0.1, (4.3, 18.95), vmax=5.2)
         p.mode('X1', 'onball', go + 0.55, man='O1', front=1.0)
         p.mode('X3', 'onball', go + 0.1, man='O1', front=1.5, shade=-1.0)
         p.mark('both', go + 0.4)
-        t3 = p.move('O3', go + 0.75, [(2.4, 20.6)], 'jog', tag='pops: open')
+        t3 = p.move('O3', go + 0.75, POP_OPEN, 'jog', tag='pops: open')
         c2 = p.pass_('O1', 'O3', r3(b + 0.05), style='chest', mark='open')
         p.chin('O3', c2 + 0.02, c2 + 0.5)
-        p.move('O1', c2 + 0.2, [(4.4, 16.6)], 'jog')
+        p.move('O1', c2 + 0.2, [(0.9, 15.8)], 'jog')                       # V3: keeps going middle (spacing with O3's drive)
         p.mode('X1', 'help', c2 + 0.3, man='O1', helpmax=3.0)            # late: sags to the drive (never static)
-        d = drib(p, 'O3', c2 + 0.6, c2 + 2.4, [(1.8, 16.4), (1.4, 13.0)], 'run')
+        d = drib(p, 'O3', c2 + 0.6, c2 + 2.4, [(5.4, 16.6), (4.8, 13.0)], 'run')   # V3: attacks down his own (right) side
         p.mode('X3', 'man', c2 + 0.1, man='O3', deny=0)
         p.lag('X3', c2, c2 + 1.6, 0.6)
         p.move('O2', c + 0.5, [(-3.8, 19.0)], 'jog')
@@ -482,11 +506,11 @@ def g2_screen():
     p.spot('X1', go - 0.1, (4.3, 18.7), vmax=5.2)
     p.mode('X1', 'onball', go + 0.5, man='O1', front=1.0)
     p.mode('X1', 'onball', go + 1.7, man='O1', front=1.0, shade=-0.85)  # middle shoulder once D3 is back home
-    p.spot('X3', go - 0.15, (3.1, 18.1), vmax=4.5)
+    p.spot('X3', go - 0.15, (2.9, 17.85), vmax=4.5)                 # V3: show a touch lower (D3 starts goal-side now)
     p.mode('X3', 'man', go + 0.75, man='O3', deny=0.95)
     p.mark('show', go)
     p.mark('recover', go + 0.75)
-    p.move('O3', go + 0.9, [(1.6, 21.0)], 'jog', tag='pops')
+    p.move('O3', go + 0.9, POP, 'jog', tag='pops')
     e = drib(p, 'O1', b + 0.02, b + 1.6, [(4.2, 16.0), (5.2, 14.6)], 'jog', mark='side')
     f = drib(p, 'O1', e + 0.02, e + 1.4, [(5.0, 12.2)], 'jog')
     p.mark('cross', r3(e + 0.5))

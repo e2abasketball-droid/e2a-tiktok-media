@@ -243,7 +243,7 @@
  },
  "e2al54-m7-silent": {
   "title": "E2AL-054 mistake: silence on the screen, two on the ball, the screener is open",
-  "duration": 13.082,
+  "duration": 13.47,
   "marks": {
    "start": 0.0,
    "plant": 1.825,
@@ -255,8 +255,8 @@
    "screen": 5.334,
    "both": 6.406,
    "open": 7.656,
-   "open_c": 8.216,
-   "end": 13.082
+   "open_c": 8.366,
+   "end": 13.47
   }
  },
  "e2al54-g1-control": {

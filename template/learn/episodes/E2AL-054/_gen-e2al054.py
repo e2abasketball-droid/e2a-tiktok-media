@@ -150,7 +150,7 @@ def build(words, voice, music=None):
         assert len(hits) > n, (k, word, [w['text'] for w in L[k]])
         return hits[n]
 
-    END = r3(Ee(54) + 3.6)
+    END = r3(max(Ee(54) + 3.6, 359.984))            # V3: the 001 closing line is 0.66 s shorter; the end card keeps the V2 length (same music bed and mix)
     shots, learn, SPEEDS = [], [], {}
 
     def clip(sid, t0, t1, play, anchors, cams=None, ov=(), scr=(), maxv=1.0, mk=True):
@@ -396,7 +396,8 @@ def build(words, voice, music=None):
     gsh = W(26, 'shows')
     clip('06-over', t0, t1, 'c6-over', [(t0, ov['use'] - 0.1), (W(26, 'over') + 0.2, ov['use'] + 0.4), (gsh, ov['show'] + 0.4), (W(26, 'recovers'), ov['recover'] + 0.2),
                                          (t1, ov['recover'] + 1.6)], hold(C_CATCH, t0, t1),
-         [route('X1', ov['use'] - 0.1, ov['use'] + 0.8, S(26), gsh, GOLD), ring('X3', gsh - 0.1, t1, GOLD, 1.0)] + teth('c6-over', W(26, 'recovers'), t1, ['X1', 'X3']),
+         [route('X1', ov['use'] - 0.1, ov['use'] + 0.8, S(26), gsh, GOLD), ring('X3', gsh - 0.1, t1, GOLD, 1.0),
+          route('O3', ov['recover'] + 0.1, ov['recover'] + 1.6, gsh, t1, WHITE)] + teth('c6-over', W(26, 'recovers'), t1, ['X1', 'X3']),   # V3: the screener opens AWAY from the drive
          [pin('X1', 'OVER THE TOP · ATTACHED', W(26, 'over'), gsh - 0.1, 'gold'), pin('X3', 'SHOWS', gsh, W(26, 'recovers') - 0.1, 'gold'),
           pin('X3', 'RECOVERS', W(26, 'recovers'), t1, 'gold')], maxv=0.9)
     t0, t1 = t1, nxt(28)
@@ -521,7 +522,8 @@ def build(words, voice, music=None):
     clip('10-pos2', t0, t1, 'g2-screen', [(t0, g2['catch'] + 0.2), (W(49, 'Called'), g2['screen'] + 0.2), (W(49, 'D1'), g2['use'] + 0.2), (W(49, 'D3'), g2['show'] + 0.3),
                                           (W(49, 'recovers'), g2['recover'] + 0.2), (W(49, 'downhill'), g2['side'] + 1.0), (t1, g2['cross'] + 0.6)],
          [key(t0, C_CATCH), key(W(49, 'recovers'), C_CATCH), key(t1, C_MID)],
-         [ring('X3', W(49, 'Called') - 0.2, W(49, 'recovers') + 0.3, GOLD, 1.0)] + teth('g2-screen', W(49, 'recovers'), t1, ['X1', 'X3']),
+         [ring('X3', W(49, 'Called') - 0.2, W(49, 'recovers') + 0.3, GOLD, 1.0), route('O3', g2['recover'] + 0.1, g2['recover'] + 1.6, W(49, 'D3'), t1, WHITE)]
+         + teth('g2-screen', W(49, 'recovers'), t1, ['X1', 'X3']),   # V3: the screener opens AWAY from the drive
          [pin('X3', '"BALL SCREEN!"', W(49, 'Called'), W(49, 'D1') - 0.1, 'gold'), pin('X1', 'OVER THE TOP', W(49, 'D1'), W(49, 'D3') - 0.1, 'gold'),
           pin('X3', 'SHOW · RECOVER', W(49, 'D3'), W(49, 'The', 1) - 0.1, 'gold'), pin('O1', 'NEVER DOWNHILL', W(49, 'The', 1), t1, 'white')], maxv=1.12)
     item('badge', t0, W(49, 'A') - 0.1, text='POSSESSION 2')
@@ -558,7 +560,7 @@ def build(words, voice, music=None):
         {'text': 'TALK THROUGH SCREENS', 'at': r3(W(53, 'Talk') - 0.1)}, {'text': 'TRAP BY CHOICE', 'at': r3(W(53, 'Trap') - 0.1)},
         {'text': 'ARRIVE IN THE HALF COURT ORGANIZED', 'at': r3(W(53, 'Arrive') - 0.1)}])
     t0 = t1
-    cut['outro'] = r3(W(54, 'E2A') - 0.4)
+    cut['outro'] = r3(W(54, 'E2A') - 0.175)          # V3: the E2AL-001 closing line starts 0.175 s after the card (as in E2AL-001)
     t1 = cut['outro']
     clip('10-discipline', t0, t1, 'c3-contain', [(t0, c3m['zig2']), (t1, c3m['slow'] + 0.6)], [key(t0, C_ACT), key(t1, push(C_ACT, 0.95), 'linear')],
          [CK.cushion('X1', 'O1', t0, t1)], [pin('X1', 'DISCIPLINE', W(54, 'discipline') - 0.1, t1, 'gold')], maxv=0.9)

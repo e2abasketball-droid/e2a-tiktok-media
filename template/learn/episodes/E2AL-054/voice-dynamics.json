@@ -1,6 +1,6 @@
 {
  "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
- "reference_db": -19.48,
+ "reference_db": -19.41,
  "voice_in": {
   "I": -24.7,
   "LRA": 3.6,
@@ -42,7 +42,7 @@
    "target_off": 0.0,
    "level_in_db": -18.86,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.55
+   "level_out_rel_db": 0.54
   },
   {
    "text": "Make every dribble hard, while the defense stays balanced behind the ball.",
@@ -90,7 +90,7 @@
    "target_off": 0.0,
    "level_in_db": -19.95,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.37
+   "level_out_rel_db": -0.38
   },
   {
    "text": "Chapter three. On-ball containment.",
@@ -98,7 +98,7 @@
    "target_off": 0.0,
    "level_in_db": -19.48,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.08
+   "level_out_rel_db": -0.09
   },
   {
    "text": "The ball is in. D1 sinks into his stance, feet wider than his shoulders.",
@@ -130,7 +130,7 @@
    "target_off": 0.0,
    "level_in_db": -19.16,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.38
+   "level_out_rel_db": 0.37
   },
   {
    "text": "Chapter four. Turning the ball handler.",
@@ -154,7 +154,7 @@
    "target_off": 0.0,
    "level_in_db": -20.44,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.99
+   "level_out_rel_db": -1.0
   },
   {
    "text": "Use the sideline when help is ready behind you. The sideline becomes an extra defender.",
@@ -162,7 +162,7 @@
    "target_off": 0.0,
    "level_in_db": -19.23,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.29
+   "level_out_rel_db": 0.28
   },
   {
    "text": "The nearest teammate sits in the gap, ready to stop a straight-line drive.",
@@ -170,7 +170,7 @@
    "target_off": 0.0,
    "level_in_db": -20.01,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.44
+   "level_out_rel_db": -0.45
   },
   {
    "text": "Chapter five. Off-ball defensive responsibilities.",
@@ -250,7 +250,7 @@
    "target_off": 0.0,
    "level_in_db": -20.65,
    "gain_db": 0.0,
-   "level_out_rel_db": -1.56
+   "level_out_rel_db": -1.57
   },
   {
    "text": "Traps are a choice, not the system. Trap when the dribbler turns his back, or picks up the ball near the sideline.",
@@ -258,7 +258,7 @@
    "target_off": 0.0,
    "level_in_db": -19.32,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.08
+   "level_out_rel_db": 0.07
   },
   {
    "text": "The second defender commits only if he arrives before the pass. Hands high, no reaching. Closely guarded, a player holding the ball has five seconds.",
@@ -266,7 +266,7 @@
    "target_off": 0.0,
    "level_in_db": -18.59,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.8
+   "level_out_rel_db": 0.79
   },
   {
    "text": "Everyone else rotates toward the ball. Leave open the man farthest from it.",
@@ -298,7 +298,7 @@
    "target_off": 0.0,
    "level_in_db": -18.97,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.45
+   "level_out_rel_db": 0.44
   },
   {
    "text": "If a switch changed the matchups, call it. Keep it, or switch back on a dead moment, never during a drive.",
@@ -306,7 +306,7 @@
    "target_off": 0.0,
    "level_in_db": -19.54,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.01
+   "level_out_rel_db": -0.02
   },
   {
    "text": "The press bought time. The half-court defense finishes the possession.",
@@ -314,7 +314,7 @@
    "target_off": 0.0,
    "level_in_db": -20.16,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.74
+   "level_out_rel_db": -0.75
   },
   {
    "text": "Chapter nine. Common mistakes.",
@@ -338,7 +338,7 @@
    "target_off": 0.0,
    "level_in_db": -19.53,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.0
+   "level_out_rel_db": -0.0
   },
   {
    "text": "Reach-in fouls. Do not swipe at the ball from behind. Move your feet.",
@@ -361,16 +361,16 @@
    "phase": "B",
    "target_off": 0.0,
    "level_in_db": -21.48,
-   "gain_db": 0.5,
-   "level_out_rel_db": -1.52
+   "gain_db": 0.57,
+   "level_out_rel_db": -1.46
   },
   {
    "text": "No deep protection. One long pass beats the whole press.",
    "phase": "B",
    "target_off": 0.0,
    "level_in_db": -21.55,
-   "gain_db": 0.58,
-   "level_out_rel_db": -1.6
+   "gain_db": 0.65,
+   "level_out_rel_db": -1.55
   },
   {
    "text": "Silence after a screen. Two defenders on one man, and the screener is open. Talk early, and loud.",
@@ -378,23 +378,23 @@
    "target_off": 0.0,
    "level_in_db": -19.85,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.38
+   "level_out_rel_db": -0.39
   },
   {
    "text": "Chapter ten. Complete game situations.",
    "phase": "B",
    "target_off": 0.0,
    "level_in_db": -20.94,
-   "gain_db": 0.0,
-   "level_out_rel_db": -1.53
+   "gain_db": 0.03,
+   "level_out_rel_db": -1.5
   },
   {
    "text": "Possession one, at game speed.",
    "phase": "B",
    "target_off": 0.0,
    "level_in_db": -24.99,
-   "gain_db": 4.02,
-   "level_out_rel_db": -3.07
+   "gain_db": 4.09,
+   "level_out_rel_db": -3.03
   },
   {
    "text": "Controlled pressure. Two turns, a denial on every pass, and the offense crosses half court late.",
@@ -434,7 +434,7 @@
    "target_off": 0.0,
    "level_in_db": -20.62,
    "gain_db": 0.0,
-   "level_out_rel_db": -1.13
+   "level_out_rel_db": -1.14
   },
   {
    "text": "Contain the ball. Take away the middle. Deny one pass away. Protect the deep pass. Talk through screens. Trap by choice. Arrive in the half court organized.",
@@ -448,9 +448,9 @@
    "text": "Pressure is discipline, not gambling. E2A Learn. More than a game.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.99,
+   "level_in_db": -19.41,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.52
+   "level_out_rel_db": 0.13
   }
  ],
  "mix": {
