@@ -1,0 +1,71 @@
+{
+ "schema": "e2a.learn.paths/v1",
+ "paths": [
+  {
+   "id": "P-FX-GUARD",
+   "name": "[FIXTURE] Guard foundation",
+   "audience": "players",
+   "age": "U14+",
+   "position": "guards",
+   "description": "Fixture path for UI tests.",
+   "steps": [
+    {
+     "lesson": "E2AL-007"
+    },
+    {
+     "lesson": "E2AL-047"
+    },
+    {
+     "lesson": "E2AL-004"
+    },
+    {
+     "assessment": "A-FX-PNR-1"
+    }
+   ],
+   "status": "FIXTURE (fictional test data, not real content)"
+  },
+  {
+   "id": "P-FX-COACH-DEF",
+   "name": "[FIXTURE] Team defense for coaches",
+   "audience": "coaches",
+   "age": "U16+",
+   "position": "all",
+   "description": "Fixture path for UI tests.",
+   "steps": [
+    {
+     "lesson": "E2AL-016"
+    },
+    {
+     "lesson": "E2AL-009"
+    },
+    {
+     "assessment": "A-FX-DEF-1"
+    },
+    {
+     "lesson": "E2AL-012"
+    }
+   ],
+   "status": "FIXTURE (fictional test data, not real content)"
+  },
+  {
+   "id": "P-FX-BIGS",
+   "name": "[FIXTURE] Bigs in the zone",
+   "audience": "players",
+   "age": "U16+",
+   "position": "bigs",
+   "description": "Fixture path for UI tests.",
+   "steps": [
+    {
+     "lesson": "E2AL-002"
+    },
+    {
+     "lesson": "E2AL-001"
+    },
+    {
+     "assessment": "A-FX-ZONE-1"
+    }
+   ],
+   "status": "FIXTURE (fictional test data, not real content)"
+  }
+ ]
+}

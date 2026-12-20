@@ -1,0 +1,78 @@
+{
+ "schema": "e2a.learn.glossary/v1",
+ "terms": [
+  {
+   "id": "fx-drop-coverage",
+   "term": "[FIXTURE] Drop coverage",
+   "definition": "Fixture definition: the screener's defender sits back near the paint.",
+   "related": [
+    "fx-blitz",
+    "fx-pnr-drop"
+   ],
+   "episodes": [
+    "E2AL-004"
+   ],
+   "status": "FIXTURE (fictional test data, not real content)"
+  },
+  {
+   "id": "fx-blitz",
+   "term": "[FIXTURE] Blitz",
+   "definition": "Fixture definition: two defenders trap the ball handler.",
+   "related": [
+    "fx-drop-coverage"
+   ],
+   "episodes": [
+    "E2AL-004",
+    "E2AL-034"
+   ],
+   "status": "FIXTURE (fictional test data, not real content)"
+  },
+  {
+   "id": "fx-high-post",
+   "term": "[FIXTURE] High post",
+   "definition": "Fixture definition: the area around the free-throw line.",
+   "related": [
+    "fx-short-corner"
+   ],
+   "episodes": [
+    "E2AL-001"
+   ],
+   "status": "FIXTURE (fictional test data, not real content)"
+  },
+  {
+   "id": "fx-short-corner",
+   "term": "[FIXTURE] Short corner",
+   "definition": "Fixture definition: baseline spot between the lane and the corner.",
+   "related": [
+    "fx-high-post"
+   ],
+   "episodes": [
+    "E2AL-001"
+   ],
+   "status": "FIXTURE (fictional test data, not real content)"
+  },
+  {
+   "id": "fx-closeout",
+   "term": "[FIXTURE] Closeout",
+   "definition": "Fixture definition: a defender runs at a shooter under control.",
+   "related": [],
+   "episodes": [
+    "E2AL-016",
+    "E2AL-020"
+   ],
+   "status": "FIXTURE (fictional test data, not real content)"
+  },
+  {
+   "id": "fx-tag",
+   "term": "[FIXTURE] Tag",
+   "definition": "Fixture definition: the low man bumps the roller.",
+   "related": [
+    "fx-help-defense"
+   ],
+   "episodes": [
+    "E2AL-009"
+   ],
+   "status": "FIXTURE (fictional test data, not real content)"
+  }
+ ]
+}
