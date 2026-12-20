@@ -110,7 +110,9 @@ def build(words, voice, music=None):
         hits = [w['end'] for w in L[k] if norm(w['text']) == norm(word)]
         return hits[n]
 
-    END = r3(words[-1]['end'] + 3.6)
+    # V4 (20 Dec 2026): the standard outro (E2AL-001 audio) is 0.24 s shorter than the V3 line; the end card keeps the V3
+    # length so the frame count stays 13,985 (only the outro chunk changes)
+    END = max(r3(words[-1]['end'] + 3.6), 466.16)
     shots, learn, SPEEDS = [], [], {}
 
     def add(sid, at, play, rm, cams, ov=(), scr=()):
@@ -455,20 +457,23 @@ def build(words, voice, music=None):
     mr6 = M['c6-rev']
     add('06-in', t0, 'c6-rev', RM(t0, t1, fit(t0, t1, mr6['p_hp'] - 0.3, mr6['catch'] + 1.1, rate=0.6)), [key(t0, CAM_CLOSE_L), key(t1, CAM_CLOSE_L)],
         markers(t0, t1) + [prev(DEF, mr6['p_hp'] - 0.05, mr6['catch'] + 1.1, W(26, 'X1') + 0.3, t1)] + passes('c6-rev', mr6['p_hp'] - 0.1, mr6['p_hp'] + 0.1, t0, t1),
-        pins([('X1', 'PRESSURES', W(26, 'X1'), t1, 'gold'), ('X4', 'STAYS HOME', W(26, 'lows'), t1, 'gold'), ('X5', 'STAYS HOME', W(26, 'lows') + 0.1, t1, 'gold'),
-              ('X2', 'SINKS', W(26, 'wings'), t1, 'gold'), ('X3', 'SINKS', W(26, 'wings') + 0.1, t1, 'gold')]))
+        # V4 (owner 20 Dec, 3:10): X1 closes the passing line, then pressures from the RIM SIDE; the wings are ready to help
+        seq([('X1', 'CLOSES THE LINE', t0 + 0.35, W(26, 'protects') - 0.1, 'gold'), ('X1', 'PRESSURES', W(26, 'protects') - 0.1, t1, 'gold')], hold=0.0)
+        + pins([('X2', 'READY TO HELP', W(26, 'wings') - 0.1, t1, 'gold'), ('X3', 'READY TO HELP', W(26, 'wings'), t1, 'gold')]))
     item('badge', t0 + 0.05, t1, text='HIGH POST CATCH  ·  SLOW MOTION')
+    item('caption', W(26, 'If'), t1 + 0.1, text='X1 BETWEEN THE BALL AND THE RIM', sub='the wings are ready to help')
     # four reads (line 27)
     READS = [('shot', 'catch', 0.2, 'shot', 0.8, 'SHOT → CONTEST', 'X1', 'CONTEST'), ('base', 'p_base', -0.2, 'p_base_c', 0.7, 'BASELINE PASS → CLOSE OUT', 'X5', 'CLOSES OUT'),
-             ('drive', 'drive', -0.2, 'wall', 0.6, 'DRIVE → WALL UP', 'X4', 'WALL UP'), ('rev', 'p_rev', -0.2, 'p_rev_c', 0.7, 'REVERSAL → CLOSE OUT', 'X2', 'CLOSES OUT')]
+             ('drive', 'drive', -0.2, 'p_out_c', 0.75, 'DRIVE → THE WING HELPS · X-OUT', 'X3', 'HELPS'), ('rev', 'p_rev', -0.2, 'p_rev_c', 0.7, 'REVERSAL → CLOSE OUT', 'X2', 'CLOSES OUT')]
     starts = [cut['c6r'], r3(W(27, 'Baseline') - 0.2), r3(W(27, 'Drive') - 0.2), r3(W(27, 'Reversal') - 0.2)]
     cut['c6a'] = c(28)
     ends = starts[1:] + [cut['c6a']]
     for (kind, a0, d0, a1, d1, lab, who, pl_), ta_, tb_ in zip(READS, starts, ends):
         mk = M['c6-' + kind]
         add('06-read-' + kind, ta_, 'c6-' + kind, RM(ta_, tb_, fit(ta_, tb_, mk[a0] + d0, mk[a1] + d1, lead=0.1)), [key(ta_, CAM_CLOSE_L), key(tb_, CAM_CLOSE_L)],
-            markers(ta_, tb_) + [ring(who, ta_ + 0.3, tb_, GOLD, 1.0, True)] + passes('c6-' + kind, mk[a0] + d0 - 0.1, 99, ta_, tb_),
-            pins([(who, pl_, ta_ + 0.5, tb_, 'gold')]))
+            markers(ta_, tb_) + [ring(who, ta_ + 0.3, tb_, GOLD, 1.0, True)] + passes('c6-' + kind, mk[a0] + d0 - 0.1, 99, ta_, tb_)
+            + ([ring('X1', W(27, 'Ex-out') - 0.15, tb_, WHITE, 1.0, True)] if kind == 'drive' else []),
+            pins([(who, pl_, ta_ + 0.5, tb_, 'gold')] + ([('X1', 'X-OUT', W(27, 'Ex-out') - 0.15, tb_, 'gold')] if kind == 'drive' else [])))
         item('badge', ta_ + 0.05, tb_, text=lab)
     t0 = cut['c6a']
     cut['ch7'] = chc(29)
@@ -686,7 +691,10 @@ def build(words, voice, music=None):
     live('12-g2-live', 'g2', cut['g2'], cut['g2r'], 'POSSESSION 2')
     cut['g3'] = r3(Ee(58) + 0.5)
     replay('12-g2-replay', 'g2', cut['g2r'], cut['g3'], mg2['p_corner'] - 0.3, mg2['shot'] + 0.7, 'POSSESSION 2',
-           pn=pins([('X5', 'CORNER → SHORT CORNER', W(58, 'rotation'), cut['g3'], 'gold'), ('X4', 'THE POST', W(58, 'rotation') + 0.1, cut['g3'], 'gold')]))
+           # V4 (owner 20 Dec, 6:55): X4 out to the short corner, X3 protects the rim, X5 stays with the corner
+           # (labels of X4 and X5 sit side by side on screen: X4's is shown first, then X5's replaces it)
+           pn=pins([('X4', 'OUT TO THE SHORT CORNER', W(58, 'corner', 1) - 0.1, W(58, 'arrives'), 'gold'), ('X3', 'PROTECTS THE RIM', W(58, 'rotation'), cut['g3'], 'gold'),
+                    ('X5', 'STAYS IN THE CORNER', W(58, 'arrives'), cut['g3'], 'gold')]))
     item('caption', S(58), cut['g3'] + 0.1, text='CORNER & SHORT CORNER', sub='the rotation arrives, the shot is contested')
     cut['g3r'] = c(59)
     live('12-g3-live', 'g3-bad', cut['g3'], cut['g3r'], 'POSSESSION 3')
@@ -702,7 +710,8 @@ def build(words, voice, music=None):
 
     # =========================================================================================== SUMMARY + END
     t0 = cut['summary']
-    cut['outro'] = r3(S(61) - 0.35)
+    # V4 (owner 20 Dec, 7:42): standard outro voice (learn/tools/outro_standard.py) starts 30 ms after the end card cut
+    cut['outro'] = r3(S(61) - 0.02)
     t1 = cut['outro']
     p0s = m['p_wing'] - 0.4
     add('13-summary', t0, 'rot', RM(t0, t1, [(t0, p0s)] + play_at(t0 + 0.3, p0s, min(pend('rot'), p0s + (t1 - t0 - 0.3) * 0.5), 0.5)),

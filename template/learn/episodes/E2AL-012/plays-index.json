@@ -137,7 +137,7 @@
  },
  "e2al12-c6-drive": {
   "title": "E2AL-012 ch6: high post catch -> drive",
-  "duration": 7.743,
+  "duration": 7.332,
   "marks": {
    "start": 0.0,
    "p_wing": 0.4,
@@ -146,10 +146,11 @@
    "p_hp_c": 2.866,
    "catch": 2.866,
    "drive": 3.466,
-   "wall": 4.515,
-   "p_out": 5.215,
-   "p_out_c": 6.143,
-   "end": 7.743
+   "wall": 4.642,
+   "p_out": 5.092,
+   "p_out_c": 5.732,
+   "xout": 5.142,
+   "end": 7.332
   }
  },
  "e2al12-c6-rev": {
