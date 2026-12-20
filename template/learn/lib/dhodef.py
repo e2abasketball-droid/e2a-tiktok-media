@@ -36,8 +36,8 @@ def lay(p, pid, tg, finish):
     p.layup(pid, r3(tg - 0.25), finish=p.M(finish))
 
 
-def x5_drop(p, to=(-2.35, 7.25)):
-    p.lmove('X5', 0.35, [p.M(to)], 'shuffle', dur=T_ARR - 0.25, tag='with the ball')
+def x5_drop(p, to=(-2.35, 7.25), dur=None):
+    p.lmove('X5', 0.35, [p.M(to)], 'shuffle', dur=dur or T_ARR - 0.25, tag='with the ball')
 
 
 def x5_stepup(p, at=(-1.85, 7.85), t=None, hold=0.95):

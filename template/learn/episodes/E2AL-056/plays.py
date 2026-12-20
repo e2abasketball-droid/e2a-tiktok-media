@@ -19,11 +19,58 @@ from dhodef import TH, call, x5_drop, x5_stepup, x5_hedge, x5_open, x5_level, la
 ALL = {}
 
 
+ENGINE = {'v33legs': True}   # V3 (owner review 20 Dec, legs): opt-in v33 leg fix (braking cadence, reach, pivots, defender footwork)
+
+
+# V3 (owner review 20 Dec, 0:38 / 0:42 "sells down"): the receiver's sell is two drop steps DOWN while he keeps watching
+# the ball (backpedal footwork facing the ball), a plant, then the push UP toward the giver. Before, the engine turned his
+# back to the ball to "run" the 1 m sell and turned 180 deg again at the plant (feet twisted 165-179 deg, pelvis sank).
+SELLS = {'e2al56-cdouble': {'O2': [(0.1, 0.72)], 'O1': [(1.62, 3.42)]}}
+SELL_DEFAULT = {'O2': [(0.1, 0.72)]}
+
+
 def reg(p, **meta):
     p.finish(**({'end': meta.pop('end')} if 'end' in meta else {}))
     ALL[p.pid] = {'title': p.title, 'duration': p.END, 'marks': p.marks, **meta}
     p.write()
+    fn = os.path.join(HERE, '..', '..', '..', 'tactical', 'plays', p.pid + '.json')
+    d = json.load(open(fn))
+    d.update(ENGINE)
+    d['v33pieces'] = {k: [{'a': a, 'b': b, 'mode': 'backpedal'} for a, b in v] for k, v in SELLS.get(p.pid, SELL_DEFAULT).items()}
+    json.dump(d, open(fn, 'w'), indent=1)
     return p
+
+
+# ------------------------------------------------------------------------------------------------ V3 chase-over recovery
+RIMP = (0.0, 1.575)
+
+
+def _gs(q, gap):
+    """goal-side spot: gap m from the attacker toward the rim"""
+    dx, dy = RIMP[0] - q[0], RIMP[1] - q[1]
+    n = (dx * dx + dy * dy) ** 0.5 or 1.0
+    return (q[0] + dx / n * gap, q[1] + dy / n * gap)
+
+
+def recover_front(p, x, o, t0, t1, giver='O5', gap=0.95, t_mid=0.34, t_meet=0.78, lag=0.22, mid_f=0.5):
+    """V3 (owner review 20 Dec, 1:02 / 1:16 / 1:19): once the chaser is over the handoff (past the giver's body at t0) he
+    runs the SHORTEST line back to a spot between his man and the rim: through the gap between the receiver and the giver
+    (never through either body), goal-side at t0 + t_meet, then he stays goal-side (gap m, reaction lag) until t1.
+    Before: follow() kept him behind the receiver and the body push made him loop around him to get in front."""
+    mv = p.m[x]
+    mv.followed = False
+    tm = t0 + t_mid
+    a, g = p.pos(o, tm), p.pos(giver, tm)
+    mid = (a[0] + (g[0] - a[0]) * mid_f, a[1] + (g[1] - a[1]) * mid_f)
+    keys = [(r3(tm), mid), (r3(t0 + t_meet), _gs(p.pos(o, t0 + t_meet - lag * 0.5), gap))]
+    t = t0 + t_meet + 0.15
+    while t < t1 - 1e-6:
+        keys.append((r3(t), _gs(p.pos(o, max(t0, t - lag)), gap)))
+        t += 0.15
+    keys.append((r3(t1), _gs(p.pos(o, t1 - lag), gap)))
+    p.timed(x, keys)
+    p.mark('front', t0 + t_meet)
+    return keys
 
 
 # ------------------------------------------------------------------------------------------------ ch1: the problem (offense wins)
@@ -48,18 +95,17 @@ CONTAIN = [(0.55, (-2.05, 9.05)), (1.05, (-1.45, 8.55)), (1.5, (-1.15, 8.55)), (
 
 def over(pid='e2al56-over', title='E2AL-056 coverage 1: chase over the top, the big steps up, contained', mirror=False, finish='reverse'):
     th = TH
-    p, c = standard(pid, title, mirror=mirror, recv_after=CONTAIN, x2_until=th + 0.95, x5=x5_stepup,
+    p, c = standard(pid, title, mirror=mirror, recv_after=CONTAIN, x2_until=th + 0.95, x5=lambda p: x5_stepup(p, hold=0.8),
                     x2_stances=[(0.0, 'straight'), (0.8, 'ihip')])
     call(p, 'X2', 'HANDOFF!', 0.7)
     call(p, 'X5', 'OVER!', 1.0)
     p.mark('squeeze', th + 0.05)
-    p.follow('X2', 'O2', th + 0.95, th + 3.2, 'onball')
-    p.mark('front', th + 1.25)
+    recover_front(p, 'X2', 'O2', th + 0.95, th + 3.2)
     # the giver: holds the screen, then pops; X5 back to him
     p.m['O5'].hold(th + 1.15)
     p.lmove('O5', th + 1.2, [p.M((-4.1, 8.0))], 'jog', tag='pops')
-    p.lmove('X5', th + 1.0, [p.M((-2.45, 7.45)), p.M((-3.45, 7.15))], 'run', tag='back to the giver')
-    p.mark('recover', th + 1.0)
+    p.lmove('X5', th + 0.82, [p.M((-2.5, 7.35)), p.M((-3.45, 7.15))], 'run', tag='back to the giver (the chaser is over)')
+    p.mark('recover', th + 0.82)
     p.lmove('X3', th + 0.9, [p.M((1.7, 2.75))], 'shuffle', tag='help side')
     p.lmove('X4', th + 0.9, [p.M((-4.6, 2.6))], 'shuffle', tag='low, connected')
     p.dribble_to(th + 2.45, 'O2')
@@ -97,8 +143,11 @@ def under_good():
 def under_shoot(pid='e2al56-ushoot', title='E2AL-056 under vs a dangerous shooter: the three behind the handoff', mirror=False):
     th = TH
     after = [(0.45, (-2.4, 9.2)), (0.75, (-2.3, 9.25))]
-    p, c = standard(pid, title, mirror=mirror, recv_after=after, x2_side='under', x2_until=th + 1.7,
+    p, c = standard(pid, title, mirror=mirror, recv_after=after, x2_side='under', x2_until=th + 0.95,
                     x2_stances=[(0.0, 'straight'), (0.8, ('help', (-1.7, 6.6)))], x5=x5_open)
+    # V3 (owner review 20 Dec, chapter 4: X2's legs under the handoff): once he is under, he settles on the other side (one
+    # path, then a set stance) instead of a follow that kept shuffling back and forth in the help spot
+    p.lmove('X2', th + 0.97, [p.M((-1.95, 7.55))], 'run', dur=0.55, tag='under the handoff, waits on the other side')
     p.hold_to(th + 0.95, 'O2')
     p.shot('O2', th + 0.95, three=True)
     p.lmove('X2', th + 1.75, [p.M((-1.85, 8.45))], 'closeout', tag='late')
@@ -107,11 +156,20 @@ def under_shoot(pid='e2al56-ushoot', title='E2AL-056 under vs a dangerous shoote
 
 
 # ------------------------------------------------------------------------------------------------ ch5: switch
+DROP_X2 = (-2.85, 7.2)   # between the giver (planted at the left slot) and the rim, 0.9 m off him
+
 def switch_core(pid, title, after, x5_to=(-1.4, 8.55), t_sw=None, mirror=False, x2_until=None):
-    """X2 meets the giver, X5 jumps out on the receiver: the defense switches (X5 -> O2, X2 -> O5)"""
+    """X5 jumps out on the receiver, X2 takes the giver: the defense switches (X5 -> O2, X2 -> O5).
+    V3 (owner review 20 Dec, chapter 5): X2 ANTICIPATES the switch. Once the call is made he stops chasing the receiver
+    into the giver's body and drops a step back to the giver's rim side, so he is already between his new man and the rim
+    when the giver rolls (no recovery from behind). Marks: drop (he starts the step back), dropped (in position)."""
     th = TH
-    p, c = standard(pid, title, mirror=mirror, recv_after=after, x2_until=x2_until or th + 0.45, x5=x5_drop)
-    p.lmove('X5', t_sw if t_sw is not None else th - 0.35, [p.M(x5_to)], 'run', tag='switches out')
+    p, c = standard(pid, title, mirror=mirror, recv_after=after, x2_until=0.12, x5=lambda p: x5_drop(p, dur=1.05))
+    p.lmove('X2', 0.2, [p.M((-4.75, 5.75))], 'shuffle', dur=0.5, tag='with his man (the sell)')
+    p.route('X2', [(1.2, (-4.6, 6.1)), (1.55, (-3.8, 6.7)), (th + 0.05, DROP_X2), (th + 0.45, DROP_X2)])
+    p.mark('drop', 1.2)
+    p.mark('dropped', th + 0.05)
+    p.lmove('X5', t_sw if t_sw is not None else th - 0.45, [p.M(x5_to)], 'run', tag='switches out')
     p.mark('switch', th + 0.05)
     p.guard('X5', 'O2', th + 0.05)
     p.guard('X2', 'O5', th + 0.5)
@@ -263,15 +321,19 @@ def g4_deny():
 def fake_bad(pid='e2al56-fakebad', title='E2AL-056 the defenders jump the exchange: the giver keeps it', mirror=False):
     th = TH
     after = [(0.4, (-2.4, 9.55)), (0.9, (-1.35, 9.6)), (1.3, (-0.9, 9.45))]
-    p, c = standard(pid, title, mirror=mirror, recv_after=after, handoff=False, x2_until=th + 1.3,
+    p, c = standard(pid, title, mirror=mirror, recv_after=after, handoff=False, x2_until=th + 1.3, x5=lambda p: x5_drop(p, dur=0.95),
                     x2_stances=[(0.0, 'straight'), (0.8, 'ihip'), (th - 0.6, ('lock', (-1.6, 10.3)))])
-    p.lmove('X5', th - 0.55, [p.M((-3.5, 7.2))], 'shuffle', tag='leans to the handoff')
-    p.mark('lean', th - 0.55)
+    # V3 (owner review 20 Dec, 2:50): the giver's defender GUESSES THE SWITCH. He calls it and jumps out toward the receiver's
+    # path above the giver (where a switch meets the receiver), so he is committed when the giver pulls the ball back; the giver
+    # keeps it and attacks the space X5 left (down the lane side, away from X5: no body goes through another).
+    p.route('X5', [(th - 0.12, (-1.8, 7.95)), (th + 0.18, (-1.85, 8.65)), (th + 0.42, (-1.9, 8.8))])
+    call(p, 'X5', 'SWITCH!', th - 0.5, dur=0.9)
+    p.mark('lean', th - 0.45)
     p.mark('jump', th - 0.6)
     p.fake('O5', 'O2', th)
-    p.lmove('O5', th + 0.3, [p.M((-2.55, 6.95)), p.M((-1.6, 5.2)), p.M((-0.85, 3.85))], 'run', tag='keeps it, attacks the rim')
-    p.mark('keep', th + 0.3)
-    p.lmove('X5', th + 0.45, [p.M((-3.0, 6.4)), p.M((-2.0, 4.2)), p.M((-1.3, 2.75))], 'run', vmax=4.6, tag='beaten')
+    p.lmove('O5', th + 0.25, [p.M((-2.6, 6.95)), p.M((-1.7, 5.2)), p.M((-0.85, 3.85))], 'run', tag='keeps it, attacks the space')
+    p.mark('keep', th + 0.25)
+    p.lmove('X5', th + 0.5, [p.M((-1.7, 7.9)), p.M((-1.45, 5.7)), p.M((-1.3, 3.6))], 'run', vmax=4.0, tag='committed to the switch: beaten')
     p.lmove('X4', th + 1.4, [p.M((-2.7, 2.3))], 'run', tag='late help')
     p.lmove('X3', th + 1.1, [p.M((1.6, 2.7))], 'shuffle', tag='help side')
     lay(p, 'O5', th + 1.95, (-0.35, 1.45))
@@ -341,11 +403,11 @@ def c_backdoor():
     spot, the low man X3 steps up to the rim side; no pass, the cutter clears back out"""
     th = TH
     p, c = standard('e2al56-cbackdoor', 'E2AL-056 consecutive: backdoor after the handoff, keep vision', recv_after=CONTAIN,
-                    x2_until=th + 0.95, x5=x5_stepup)
-    p.follow('X2', 'O2', th + 0.95, th + 3.6, 'onball')
+                    x2_until=th + 0.95, x5=lambda p: x5_stepup(p, hold=0.8))
+    recover_front(p, 'X2', 'O2', th + 0.95, th + 3.6)
     p.m['O5'].hold(th + 1.15)
     p.lmove('O5', th + 1.2, [p.M((-4.1, 8.0))], 'jog', tag='pops')
-    p.lmove('X5', th + 1.0, [p.M((-2.45, 7.45)), p.M((-3.45, 7.15))], 'run', tag='back to the giver')
+    p.lmove('X5', th + 0.82, [p.M((-2.5, 7.35)), p.M((-3.45, 7.15))], 'run', tag='back to the giver (the chaser is over)')
     p.route('O4', [(th + 0.3, (-6.75, 1.35)), (th + 1.0, (-6.35, 2.75)), (th + 1.2, (-6.35, 2.75)), (th + 1.9, (-4.6, 1.45)),
                    (th + 2.5, (-2.9, 1.1)), (th + 2.75, (-2.85, 1.1)), (th + 3.5, (-4.9, 1.0)), (th + 3.9, (-5.6, 1.0))])
     p.mark('cut', th + 1.3)

@@ -390,8 +390,11 @@ def build(words, voice, music=None):
     item('name', S(22) - 0.1, t1, text='SWITCH', sub='the two defenders exchange assignments', kicker='COVERAGE 3', tone='gold')
     t0, t1 = seg(23)
     xw = W(23, 'exchange')
+    # V3 (owner review 20 Dec): X2 anticipates the switch, his step back to the giver's rim side is drawn (route + pin)
     sh('05-call', 23, 'switch', sw['call_x5'] - 0.3, sw['switch'] + 0.5, same(CAM_CLOSE, t0, t1, 0.95),
-       [cov('X5', 'O2', xw - 0.1, t1, GOLD), cov('X2', 'O5', xw - 0.1, t1, GOLD)],
+       [cov('X5', 'O2', xw - 0.1, t1, GOLD), cov('X2', 'O5', xw - 0.1, t1, GOLD),
+        proute('X2', sw['drop'], sw['dropped'], sw['drop'] - 0.1, sw['dropped'] + 0.4, GOLD, True)],
+       [{**pin('X2', 'STEPS BACK', None, None, 'gold'), 'pfrom': max(sw['drop'], sw['call_x2'] + 1.02), 'pto': sw['dropped'] + 0.45}],
        anchors=[(t0, sw['call_x5'] - 0.3), (xw, sw['switch']), (t1 - 0.15, sw['switch'] + 0.5)])
     item('caption', S(23), xw - 0.1, text='THE CALL COMES EARLY', tone='white')
     item('caption', xw, t1, text='X5 → THE RECEIVER · X2 → THE GIVER')
