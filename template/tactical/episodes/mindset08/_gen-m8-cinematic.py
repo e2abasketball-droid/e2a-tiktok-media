@@ -53,7 +53,7 @@ def subs():
     return out
 
 
-def photo(fr, to, src, cx, cy, z0, z1, style='cover', mono=0.0, enter=None, tag=None):
+def photo(fr, to, src, cx, cy, z0, z1, style='cover', mono=0.0, enter=None, tag=None, shade=None):
     w, h = SIZE[src]
     s = {'type': 'photo', 'from': r3(fr), 'to': r3(to), 'src': 'mindset08/' + src, 'srcW': w, 'srcH': h, 'style': style,
          'cx': cx, 'cy': cy, 'zoom': [[r3(fr), z0], [r3(to), z1]], 'credit': CREDIT[src], 'mono': mono, 'grain': 0.05}
@@ -61,6 +61,7 @@ def photo(fr, to, src, cx, cy, z0, z1, style='cover', mono=0.0, enter=None, tag=
         s['enter'] = enter
     if tag:
         s['tag'] = tag
+    s['shade'] = shade or {'top': 0.72}
     return s
 
 
@@ -76,9 +77,9 @@ def build(meta, plates):
     segs += [photo(32.5, 36.05, 'jokic_portrait_2022.jpg', [[32.5, 1000], [36.05, 1050]], [[32.5, 1300], [36.05, 900]], 1.0, 1.3,
                    enter={'mode': 'left', 'dur': 0.24, 'line': GOLD}),
              photo(36.05, 42.2, 'jokic_jumpshot_2021.jpg', [[36.05, 760], [42.2, 700]], [[36.05, 960], [42.2, 880]], 1.05, 1.22),
-             photo(42.2, r3(gp - 0.05), 'jokic_murray_parade_2023.jpg', [[42.2, 600], [gp, 700]], [[42.2, 600], [gp, 540]], 1.0, 1.3),
+             photo(42.2, r3(gp - 0.05), 'jokic_murray_parade_2023.jpg', [[42.2, 600], [gp, 700]], [[42.2, 600], [gp, 540]], 1.0, 1.3, shade={'top': 0.72, 'all': 0.3}),
              photo(r3(gp - 0.05), 53.5, 'gordon_dunk_2017.jpg', [[gp, 900], [53.5, 950]], [[gp, 760], [53.5, 640]], 1.05, 1.25),
-             photo(57.95, DUR, 'nuggets_parade_2023.jpg', [[57.95, 1250], [DUR, 1300]], [[57.95, 520], [DUR, 450]], 1.0, 1.25, mono=0.35,
+             photo(57.95, DUR, 'nuggets_parade_2023.jpg', [[57.95, 1250], [DUR, 1300]], [[57.95, 520], [DUR, 450]], 1.0, 1.25, mono=0.45, shade={'all': 0.42, 'top': 0.5},
                    enter={'mode': 'right', 'dur': 0.24, 'line': GOLD})]
     under = []
     segs.sort(key=lambda s: s['from'])

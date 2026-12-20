@@ -55,7 +55,9 @@ export type Seg =
      /** 'press' = the photo printed on an editorial sports page (history books); 'frame' = full photo inside a dark frame */
      style?: 'cover' | 'press' | 'frame'; book?: {page: string; chapter?: string}; kicker?: string; headline?: string[]; date?: string; mono?: number; grain?: number;
      /** E2APlayerIsolation on a photo: the cut-out of the same photo laid exactly over it, background dimmed + desaturated after `at` */
-     isolate?: {cutout: string; x: number; y: number; w: number; h: number; at: number; dim?: number}; credit?: string; tag?: string; enter?: Enter}
+     isolate?: {cutout: string; x: number; y: number; w: number; h: number; at: number; dim?: number}; credit?: string; tag?: string; enter?: Enter;
+     /** 2026-12-20 Mindset EP08 (opt-in): extra legibility shade for titles over bright photos: top = dark band behind the title area, all = whole-frame dim */
+     shade?: {top?: number; all?: number}}
 export type Sub = {from: number; to: number; text: string};
 export type Emph = {from: number; to: number; text: string; y?: number; size?: number; tone?: 'white' | 'yellow'; mode?: 'mask' | 'track' | 'split'};
 export type Title = {from: number; to: number; lines: string[]; accent?: number[]; y?: number; size?: number; kicker?: string};
@@ -316,6 +318,8 @@ const PhotoSeg: React.FC<{sg: Extract<Seg, {type: 'photo'}>; fps: number}> = ({s
       {st === 'frame' ? <Backdrop t={t} /> : null}
       {img}
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.5) 0%, transparent 20%, transparent 62%, rgba(0,0,0,0.7) 100%)'}} />
+      {sg.shade?.all ? <AbsoluteFill style={{background: `rgba(6,14,32,${sg.shade.all})`}} /> : null}
+      {sg.shade?.top ? <AbsoluteFill style={{background: `linear-gradient(180deg, rgba(6,14,32,${sg.shade.top}) 0%, rgba(6,14,32,${sg.shade.top * 0.8}) 16%, transparent 30%)`}} /> : null}
       {sg.credit ? <div style={{position: 'absolute', bottom: 16, right: 24, fontFamily: BODY, fontSize: 16, color: 'rgba(255,255,255,0.5)'}}>{sg.credit}</div> : null}
       {sg.tag ? <div style={{position: 'absolute', top: 54, width: W, textAlign: 'center', fontFamily: BODY, fontWeight: 600, fontSize: 21, letterSpacing: 3, color: 'rgba(255,255,255,0.72)'}}>{sg.tag}</div> : null}
     </AbsoluteFill>

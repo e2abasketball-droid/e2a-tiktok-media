@@ -10,7 +10,7 @@ import argparse, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from m8_lib import (M, GOLD, WHITE, RED, ALL, r3, key, fixed, inv, ring, route, bpath, pin, episode)  # noqa: E402
+from m8_lib import (M, GOLD, WHITE, RED, ALL, r3, key, fixed, inv, tmc, ring, route, bpath, pin, episode)  # noqa: E402
 import m8_edit as XE  # noqa: E402
 
 LOOK2 = {'lights': 'sport2', 'athletes': 'premium', 'ao': True, 'ss': 1.5, 'tone': 'aces', 'exposure': 0.92}
@@ -55,7 +55,7 @@ def build(clean=False, look=None):
     cP0 = fixed('F', ['O5', 'X5', 'O1'], [0.0, 0.5, 0.9], yaw=55, pitch=66, fov=40, safe=SAFE, dmin=5.0)
     cP = fixed('F', ['O5', 'X5'], [1.2, 1.95], yaw=55, pitch=70, fov=40, safe=SAFE, dmin=4.2)
     add('s2', 'THE BEST PLAYER (player height): flash to the high post, the catch', e0, e1, 'F', rm,
-        [key(0, cP0), key(r3(d * 0.55), cP, 'inOut'), key(d, dict(cP, dist=r3(cP['dist'] * 0.94)), 'inOut')],
+        tmc('F', rm, 0.0, d, ['O5', 'X5'], 55, 66, fov=40, safe=SAFE, look=(0.0, 0.25), dmin=4.6, max_speed=2.5, max_zoom=0.25, widen_only=False),
         [ring('O5', r3(W('player', 2) - e0), d, GOLD, 1.1)],
         scr=[pin('O5', 'BEST PLAYER', r3(W('player', 2) - e0), d, tone='tag')])
     # ------------------------------------------------ S3 7.5-9.6 "Three defenders turn their heads." (tactical)
