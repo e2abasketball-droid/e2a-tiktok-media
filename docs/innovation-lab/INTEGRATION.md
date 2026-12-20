@@ -122,3 +122,38 @@ python3 -I tools/lab/qc/qc2.py --play lab-lm-right --props P.json --mp4 V.mp4 --
   merging the holds. floor-flicker: 0 bad, 0 blinks. overlay_key_audit: 0 hand-overs (stableOverlays on).
 - Label clamp: labels pushed into the same band can stack (RECOVER over LOW MAN late in the clip). Next step: a screen-space
   de-overlap pass between labels.
+
+## 7. Wave D (`lab/integ2`): Wave C pieces in one Tactical3D episode (all opt-in)
+
+**Engine (opt-in, pass-through only)**: `template/src/t3d/Tactical3D.tsx` `Shot3.vi` gains `deoverlap?: boolean`,
+`budget?: number`, `budgetPriority?` and forwards them to `VI3D` (which already implemented them, Wave C vi2). `vi.layers` is
+typed `VILayer`, which already includes the vi2 layers `screen | pnr | corners | rotations`, so they are reachable from any shot.
+Absent fields = `undefined` = VI3D defaults (`deoverlap=false`, no budget).
+**Pixel proof (replaces the §5 code-path-only claim for shots with `vi`)**: IntegDemo stills of `vi_right` f61 and `vi_wrong` f25
+(`gen_integ_props.py`, shot.vi without the new fields), bundle before vs after the change: PNG md5 identical, max abs diff 0.
+
+```json
+"vi": {"layers": ["rotations", "closeout", "roles"], "budget": 2, "deoverlap": true, "scale": 1.3}
+```
+
+**Cut planner**: `cut_planner.plan(..., rim_optional=True)` / CLI `--rim-optional` (default off, default output unchanged; the
+`rim_optional` key is written only when on). In tight `player` shots the rim of the shot flight is not required (a rim named by
+the narration still is). Measured on the 6-play table (`cinematic/CUT_PLANNER.md`, new column): **no size gain** (-0.9..+0.1
+points), because the ball's flight to the rim keeps the rim area in frame anyway. Tests: 2 new (33 pass in
+`test_lab_cut_planner.py` + `test_lab_smart_camera.py`).
+
+**Demo**: `python3 -I tools/lab/integ/gen_integ2_props.py OUT` (cut-planned camera on `lab-lm-right-v2` 1.9-5.9 s over 4 s +
+shot.vi above + `stableOverlays: true`, silent `bhbs/silence.wav`, render `--muted`) -> comp `IntegDemo`
+(`src/lab/integ/entry.tsx`). Rendered 120 frames at concurrency 2 under the lock (6 min). Results:
+- qc2: ERROR 1 = `RT_AUDIO` (muted render, expected); HEURISTIC 29 (play motion tolerances + `RT_FORMAT`); HUMAN 6.
+- qc-floor-flicker (through qc2): 120 frames, 0 bad, 0 blinks. overlay_key_audit: 0 hand-overs.
+- overlay_flicker: `track` has nothing to measure (the track script follows `ov3` rings; this episode has none, the rings are
+  VI). `auto` on two VI ring ROIs: 0 blinks, 0 dropouts; 1 jump at frame 49 = the LOW MAN ring of X4 removed in one frame when his
+  role turns RECOVER (the label cross-fades, the ring does not fade). A real state change, but a visible pop: next step, fade VI
+  rings like labels.
+- The cut planner returns ONE elevated shot here (no shot event in this play: the planner only cuts to `player` before a shot).
+- `rotations` draws only TAG / X-OUT / HELP-THE-HELPER moves (`rotmv:`); this play has LOW MAN / SPLIT only, so it is never
+  active and the budget gives its 2 slots to closeout + roles. Use `roles` for Last Man reads.
+- The planner frames offence + ball: weak-side defenders sit at the frame edge at the start. A VI-aware subject list (defenders
+  named by the active VI layers) is the obvious next step.
+Showroom: `SHOWROOM/visual_intelligence/integ2/` (clip, 2 stills, parity still, flicker crop, qc2 report, data).

@@ -76,36 +76,46 @@ the play's `screen` actions, core `ball,handler,live`, the hand shot's own remap
 Player height = (head - feet) on screen / frame height, over the required players (all frames). "Out of safe" = any required subject
 outside the strict 9:16 safe area (left 4, right 10, top 17, bottom 19 %).
 
-| play (source, s) | camera | out of safe % (all) | core out of safe % | out of frame % (all) | player h median % | smallest key player p10 % | cam speed max m/s |
-|---|---|---|---|---|---|---|---|
-| horns-rp-a-help (D02 hand pan, 8.6) | hand | 44.57 | 17.05 | 13.95 | 11.2 | 10.56 | 4.34 |
-| | smart v1 (elevated 56) | 0.0 | 0.0 | 0.0 | 10.4 | 8.43 | 3.83 |
-| | smart v2 (elevated 56) | 0.0 | 0.0 | 0.0 | 10.37 | 8.42 | 3.57 |
-| | cut plan (elevated+player) | 18.6 | 0.0 | 0.0 | 14.2 | 8.81 | 2.31 |
-| ddtr-a-roll (ddtr-main-a#real, 4.62) | hand | 100.0 | 39.57 | 100.0 | 9.72 | 8.46 | 0.0 |
-| | smart v1 | 0.0 | 0.0 | 0.0 | 12.21 | 10.71 | 3.01 |
-| | smart v2 | 0.0 | 0.0 | 0.0 | 12.21 | 10.71 | 3.01 |
-| | cut plan (elevated+player) | 72.66 | 0.0 | 0.0 | 20.49 | 12.71 | 1.04 |
-| ddrag-a-pop (double-drag#hook, 5.7) | hand | 100.0 | 45.61 | 0.0 | 15.06 | 11.76 | 5.78 |
-| | smart v1 | 0.0 | 0.0 | 0.0 | 13.47 | 10.83 | 2.6 |
-| | smart v2 | 0.58 | 0.0 | 0.0 | 13.76 | 10.83 | 2.6 |
-| | cut plan (elevated+player) | 52.63 | 0.0 | 0.0 | 17.83 | 11.58 | 1.92 |
-| chicago-v3-under-three (chicago-action-v3#06-under, 4.87) | hand | 100.0 | 52.05 | 98.63 | 19.75 | 18.34 | 11.47 |
-| | smart v1 | 0.0 | 0.0 | 0.0 | 14.29 | 13.14 | 1.45 |
-| | smart v2 | 0.0 | 0.0 | 0.0 | 14.34 | 13.17 | 1.45 |
-| | cut plan (elevated+player) | 39.04 | 0.0 | 39.04 | 22.48 | 19.18 | 1.42 |
-| stack-a-three (stack-pick-and-roll#caseA, 7.61) | hand | 100.0 | 69.74 | 23.68 | 17.06 | 15.26 | 15.58 |
-| | smart v1 | 0.0 | 0.0 | 0.0 | 13.64 | 12.15 | 2.3 |
-| | smart v2 | 0.0 | 0.0 | 0.0 | 13.76 | 12.26 | 2.41 |
-| | cut plan (elevated+player) | 71.93 | 0.0 | 0.0 | 17.03 | 13.32 | 2.11 |
-| flex-a-elbow (flex-action#main, 5.9) | hand | 99.44 | 85.31 | 0.0 | 14.62 | 9.98 | 13.24 |
-| | smart v1 | 0.0 | 0.0 | 0.0 | 10.2 | 8.78 | 2.91 |
-| | smart v2 | 0.0 | 0.0 | 0.0 | 10.2 | 8.78 | 2.91 |
-| | cut plan (elevated+player) | 0.0 | 0.0 | 0.0 | 13.79 | 8.93 | 2.79 |
+| play (source, s) | camera | out of safe % (all) | core out of safe % | out of frame % (all) | player h median % | smallest key player p10 % | cam speed max m/s | cut plan `--rim-optional`: player h median % (p10) |
+|---|---|---|---|---|---|---|---|---|
+| horns-rp-a-help (D02 hand pan, 8.6) | hand | 44.57 | 17.05 | 13.95 | 11.2 | 10.56 | 4.34 | |
+| | smart v1 (elevated 56) | 0.0 | 0.0 | 0.0 | 10.4 | 8.43 | 3.83 | |
+| | smart v2 (elevated 56) | 0.0 | 0.0 | 0.0 | 10.37 | 8.42 | 3.57 | |
+| | cut plan (elevated+player) | 18.6 | 0.0 | 0.0 | 14.2 | 8.81 | 2.31 | 13.98 (8.81) |
+| ddtr-a-roll (ddtr-main-a#real, 4.62) | hand | 100.0 | 39.57 | 100.0 | 9.72 | 8.46 | 0.0 | |
+| | smart v1 | 0.0 | 0.0 | 0.0 | 12.21 | 10.71 | 3.01 | |
+| | smart v2 | 0.0 | 0.0 | 0.0 | 12.21 | 10.71 | 3.01 | |
+| | cut plan (elevated+player) | 72.66 | 0.0 | 0.0 | 20.49 | 12.71 | 1.04 | 20.13 (12.71) |
+| ddrag-a-pop (double-drag#hook, 5.7) | hand | 100.0 | 45.61 | 0.0 | 15.06 | 11.76 | 5.78 | |
+| | smart v1 | 0.0 | 0.0 | 0.0 | 13.47 | 10.83 | 2.6 | |
+| | smart v2 | 0.58 | 0.0 | 0.0 | 13.76 | 10.83 | 2.6 | |
+| | cut plan (elevated+player) | 52.63 | 0.0 | 0.0 | 17.83 | 11.58 | 1.92 | 17.83 (11.58) |
+| chicago-v3-under-three (chicago-action-v3#06-under, 4.87) | hand | 100.0 | 52.05 | 98.63 | 19.75 | 18.34 | 11.47 | |
+| | smart v1 | 0.0 | 0.0 | 0.0 | 14.29 | 13.14 | 1.45 | |
+| | smart v2 | 0.0 | 0.0 | 0.0 | 14.34 | 13.17 | 1.45 | |
+| | cut plan (elevated+player) | 39.04 | 0.0 | 39.04 | 22.48 | 19.18 | 1.42 | 21.61 (18.53) |
+| stack-a-three (stack-pick-and-roll#caseA, 7.61) | hand | 100.0 | 69.74 | 23.68 | 17.06 | 15.26 | 15.58 | |
+| | smart v1 | 0.0 | 0.0 | 0.0 | 13.64 | 12.15 | 2.3 | |
+| | smart v2 | 0.0 | 0.0 | 0.0 | 13.76 | 12.26 | 2.41 | |
+| | cut plan (elevated+player) | 71.93 | 0.0 | 0.0 | 17.03 | 13.32 | 2.11 | 16.95 (13.32) |
+| flex-a-elbow (flex-action#main, 5.9) | hand | 99.44 | 85.31 | 0.0 | 14.62 | 9.98 | 13.24 | |
+| | smart v1 | 0.0 | 0.0 | 0.0 | 10.2 | 8.78 | 2.91 | |
+| | smart v2 | 0.0 | 0.0 | 0.0 | 10.2 | 8.78 | 2.91 | |
+| | cut plan (elevated+player) | 0.0 | 0.0 | 0.0 | 13.79 | 8.93 | 2.79 | 13.8 (8.93) |
 
 Cut-plan rows: player height = frame-weighted mean of per-shot medians, p10 = worst shot, speed = max inside a shot. Its "all
 subjects" columns use the table's fixed subject list; the plan's own per-shot subjects are 0 % out of frame and safe area (checks
 PASS on all 6). Raw data: `SHOWROOM/cinematic/v2/data/bench06.json`, `bench10.json` (size target 10 %).
+
+**Wave D (integ2) re-measure, `--rim-optional`** (`cut_planner.plan(..., rim_optional=True)`, CLI `--rim-optional`; default off,
+default output unchanged: the default column above was reproduced exactly by the same script, and the 31 planner/camera tests pass).
+In the tight `player` shot the rim of the shot flight is no longer a required subject (a rim named by the narration still is).
+Result: **no size gain** (player h median -0.9 to +0.1 points; 6/6 plans still PASS their checks, core 0 % out of safe). The
+per-shot camera distance stays the same (stack-a-three: 16.9-17.6 m both ways) because the binding subject is not the rim but the
+**ball**: during the shot flight the ball travels to the rim, so "ball" keeps the rim area in frame anyway. Diagnostic (not a
+feature): removing `ball` too from the player shot drops the distance to the 5 m floor and the per-shot median to ~61-64 %, i.e.
+an unreadable extreme close-up. Next step, if wanted: require the ball only until shot release + 6 frames (06-cameras rule) and
+let the flight leave the frame; that is an editorial choice for the owner. Raw data: `SHOWROOM/visual_intelligence/integ2/data/rimopt.json`.
 
 Findings (plain):
 - **A cut is what buys size.** Cut plan vs smart v1: player height median +37 % (horns 10.4 -> 14.2), +68 % (ddtr), +32 % (ddrag),

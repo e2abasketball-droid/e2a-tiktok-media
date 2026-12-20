@@ -202,3 +202,24 @@ def test_flattened_cut_matches_engine_camera(plans):
         for e, q in zip(eng, pts):
             x, y, _ = sc.project(o, tuple(q), sc.ASPECTS['9:16'])
             assert abs(e[0] - x) < 1e-3 and abs(e[1] - y) < 1e-3, (lt, e, x, y)
+
+
+# ------------------------------------------------------------------ Wave D integ2: rim optional in the tight player shot (opt-in)
+def test_rim_optional_subjects_pure():
+    fl = [(1.0, 1.6, 'shot', 'O2', 'rim')]
+    bt_p = {'a': 0.5, 'b': 2.0, 'family': 'player'}
+    bt_e = {'a': 0.5, 'b': 2.0, 'family': 'elevated'}
+    assert 'rim' in cp.shot_subjects(bt_p, [], fl, [], {})[0]                       # default unchanged
+    assert 'rim' not in cp.shot_subjects(bt_p, [], fl, [], {}, rim_optional=True)[0]
+    assert 'rim' in cp.shot_subjects(bt_e, [], fl, [], {}, rim_optional=True)[0]     # only the tight family
+    words = [{'text': 'rim', 'start': 1.1, 'end': 1.3}]                               # narration names the rim -> still required
+    assert 'rim' in cp.shot_subjects(bt_p, [], fl, words, {}, rim_optional=True)[0]
+
+
+@needs_node
+def test_rim_optional_plan_passes_and_default_has_no_key(plans):
+    assert 'rim_optional' not in plans['stack-a-three']
+    t0, t1, dur = PLAYS['stack-a-three']
+    p = cp.plan('stack-a-three', t0, t1, dur, rim_optional=True)
+    assert p['rim_optional'] is True and p['checks']['pass']
+    assert all('rim' not in s['subjects'] for s in p['plan'] if s['family'] == 'player')

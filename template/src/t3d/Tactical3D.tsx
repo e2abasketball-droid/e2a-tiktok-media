@@ -14,7 +14,7 @@ import type {LiveOv3, Ov3} from './overlays3d';
 import {Overlays3D, projector, setGold3} from './overlays3d';
 import {StableOverlays3D} from '../lab/stable/StableOverlays3D';
 import {VI3D} from '../lab/vi/VI3D';
-import type {VILayer} from '../lab/vi/VI3D';
+import type {VILayer, VI3DProps} from '../lab/vi/VI3D';
 import type {PlayWithActions} from './rig.ts';
 import {Scene3D} from './Scene';
 import type {AthleteRenderer} from './realism-v3/index.ts';
@@ -118,7 +118,13 @@ export type Shot3 = {
   /** 2026-12-20 Lab integration (opt-in): Visual Intelligence world-space layer computed from the play (src/lab/vi/VI3D.tsx,
    *  docs/innovation-lab/INTEGRATION.md). yaw = floor-label reading direction (default: this frame's camera yaw); labels are
    *  clamped into the screen safe area. Shots without `vi` render exactly as before. */
-  vi?: {layers: VILayer[]; yaw?: number; scale?: number; focus?: string[]; maxLanes?: number; labels?: boolean};
+  vi?: {layers: VILayer[]; yaw?: number; scale?: number; focus?: string[]; maxLanes?: number; labels?: boolean;
+    /** Wave D integ2 (opt-in, pass-through to VI3D): screen-space label de-overlap (labelLayout.ts). Absent = off. */
+    deoverlap?: boolean;
+    /** Wave D integ2 (opt-in, pass-through to VI3D): max simultaneous layers by priority (analytics2 budgetTrack) and an
+     *  optional priority override. Absent = every requested layer shows, as before. Layers include the Wave C vi2 set
+     *  ('screen' | 'pnr' | 'corners' | 'rotations'). */
+    budget?: number; budgetPriority?: VI3DProps['budgetPriority']};
 };
 export type Episode3 = {
   id: string;
@@ -359,6 +365,7 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
   const viFor = (c: typeof cam, w: number, h: number) => shot.vi ? (
     <group key={`vi:${shot.id}`}>
       <VI3D play={play} pt={pt} layers={shot.vi.layers} scale={shot.vi.scale} focus={shot.vi.focus} maxLanes={shot.vi.maxLanes} labels={shot.vi.labels}
+        deoverlap={shot.vi.deoverlap} budget={shot.vi.budget} budgetPriority={shot.vi.budgetPriority}
         yaw={shot.vi.yaw ?? (Math.atan2(-(c.pos[0] - c.target[0]), c.pos[1] - c.target[1]) * 180) / Math.PI} cam={c} viewW={w} viewH={h} />
     </group>
   ) : null;

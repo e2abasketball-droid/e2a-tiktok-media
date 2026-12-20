@@ -153,14 +153,17 @@ def plan_beats(cuts, dur, ev_l, flights_l, min_shot):
     return beats
 
 
-def shot_subjects(bt, ev_l, flights_l, words_l, play):
+def shot_subjects(bt, ev_l, flights_l, words_l, play, rim_optional=False):
     """required subjects of one shot: ball + handler, everyone a pass/shot inside the shot involves, the screeners whose screen is
-    set in the shot, the rim for a shot; + actors named by the narration while this shot is on screen"""
+    set in the shot, the rim for a shot; + actors named by the narration while this shot is on screen.
+    rim_optional (Wave D integ2, opt-in): in a tight `player` beat the rim of a shot flight is NOT required (the camera may
+    frame the shooter tighter; the rim may leave the frame). A rim named by the narration stays required (narration_ok)."""
     subj = ['ball', 'handler']
     links = []
+    drop_rim = rim_optional and bt.get('family') == 'player'
     for fa, fb, ty, src, dst in flights_l:
         if fa < bt['b'] and fb > bt['a']:
-            subj += [src] + ([dst] if dst != 'rim' else ['rim'])
+            subj += [src] + ([dst] if dst != 'rim' else ([] if drop_rim else ['rim']))
     for e in ev_l:
         if e['kind'] == 'screen' and bt['a'] <= e['lt'] < bt['b']:
             subj.append(e['actor'])
@@ -216,8 +219,9 @@ def sub_remap(remap, a, b):
 
 
 def plan(play, t0, t1, dur=None, words=None, aspect='9:16', min_shot=1.2, size_target=None, title_until=0.0, experiments=False,
-         fps=30, solve_cameras=True, remap=None):
-    """remap (optional): piecewise-linear [[lt, pt], ...] (e.g. a slow-motion shot); default linear t0..t1 over dur"""
+         fps=30, solve_cameras=True, remap=None, rim_optional=False):
+    """remap (optional): piecewise-linear [[lt, pt], ...] (e.g. a slow-motion shot); default linear t0..t1 over dur.
+    rim_optional (opt-in, default False = unchanged): the rim is not a required subject of the tight `player` shots."""
     pj, ppath = sc.load_play(play)
     trk = sc.Track(sc.dump_frames(ppath)); trk.play = pj
     if remap:
@@ -233,7 +237,7 @@ def plan(play, t0, t1, dur=None, words=None, aspect='9:16', min_shot=1.2, size_t
     shots, reports, links_all, dir_checks = [], [], [], []
     prev_end_cam = None
     for i, bt in enumerate(beats):
-        subj, links = shot_subjects(bt, ev_l, flights_l, words_l, pj)
+        subj, links = shot_subjects(bt, ev_l, flights_l, words_l, pj, rim_optional)
         links_all += [{**l, 'shot': f's{i}'} for l in links]
         fam = bt['family']
         fams = [fam] + ([f for f, v in sc.FAMILIES.items() if not v['approved'] and experiments])
@@ -268,6 +272,8 @@ def plan(play, t0, t1, dur=None, words=None, aspect='9:16', min_shot=1.2, size_t
            'size_target': size_target, 'min_shot': min_shot, 'events': ev_l,
            'flights': [{'from': round(a, 3), 'to': round(b, 3), 'type': ty, 'src': s, 'dst': d} for a, b, ty, s, d in flights_l],
            'candidate_cuts': cuts, 'plan': shots, 'narration_links': links_all, 'direction_checks': dir_checks, 'reports': reports}
+    if rim_optional:
+        out['rim_optional'] = True          # key only when the opt-in is on: default output unchanged
     if solve_cameras:
         out['shots'] = episode_shots(shots)
         out['keys'] = flatten_keys(shots, fps)
@@ -329,9 +335,11 @@ def main():
     ap.add_argument('--aspect', default='9:16', choices=list(sc.ASPECTS)); ap.add_argument('--min-shot', type=float, default=1.2)
     ap.add_argument('--size-target', type=float); ap.add_argument('--title-until', type=float, default=0.0)
     ap.add_argument('--experiments', action='store_true'); ap.add_argument('--out', required=True)
+    ap.add_argument('--rim-optional', action='store_true', help='tight player shots do not require the rim (default: required)')
     a = ap.parse_args()
     words = json.load(open(a.words)) if a.words else None
-    p = plan(a.play, a.t0, a.t1, a.dur, words, a.aspect, a.min_shot, a.size_target, a.title_until, a.experiments)
+    p = plan(a.play, a.t0, a.t1, a.dur, words, a.aspect, a.min_shot, a.size_target, a.title_until, a.experiments,
+             rim_optional=a.rim_optional)
     json.dump(p, open(a.out, 'w'), indent=1)
     for s in p['plan']:
         c = s.get('chosen', {})

@@ -50,7 +50,7 @@ def row(name, rep):
             'cam_speed_max_mps': rep['cam_speed_max_mps'], 'out_safe_subjects': rep['per_subject_out_safe_frames']}
 
 
-def bench(size_target=0.06, aspect='9:16', only=None, core='ball,handler,live', with_plan=True):
+def bench(size_target=0.06, aspect='9:16', only=None, core='ball,handler,live', with_plan=True, plan_rim_optional=False):
     out = []
     core_l = core.split(',')
     for play_id, ep_file, shot_id in CASES:
@@ -76,7 +76,7 @@ def bench(size_target=0.06, aspect='9:16', only=None, core='ball,handler,live', 
         if with_plan:
             # cut planner on the same range + remap: per-shot cameras (v1), measured with the SAME subjects/core per shot
             import cut_planner as cp
-            P = cp.plan(play_id, 0, 0, aspect=aspect, remap=remap)
+            P = cp.plan(play_id, 0, 0, aspect=aspect, remap=remap, rim_optional=plan_rim_optional)
             agg, n = {}, 0
             hs, out_s, core_s, fr = [], 0.0, 0.0, 0.0
             for sh in P['plan']:
@@ -84,7 +84,7 @@ def bench(size_target=0.06, aspect='9:16', only=None, core='ball,handler,live', 
                 w = rp['frames']; n += w
                 out_s += rp['pct_out_safe'] * w; core_s += rp['pct_core_out_safe'] * w; fr += rp['pct_out_frame'] * w
                 hs.append((rp['player_h_pct_median'], rp['player_h_pct_min_p10'], w, rp['cam_speed_max_mps']))
-            res['rows'].append({'camera': f"cut plan ({len(P['plan'])} shots: {'+'.join(s['family'] for s in P['plan'])})",
+            res['rows'].append({'camera': f"cut plan{' rim-optional' if plan_rim_optional else ''} ({len(P['plan'])} shots: {'+'.join(s['family'] for s in P['plan'])})",
                                 'pct_out_safe': round(out_s / n, 2), 'pct_core_out_safe': round(core_s / n, 2), 'pct_out_frame': round(fr / n, 2),
                                 'player_h_pct_median': round(sum(h * w for h, _, w, _ in hs) / n, 2),
                                 'player_h_pct_min_p10': round(min(m for _, m, _, _ in hs), 2), 'player_px_mean': None,
