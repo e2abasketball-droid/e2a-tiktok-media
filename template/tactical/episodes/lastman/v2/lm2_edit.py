@@ -19,9 +19,15 @@ RAW_END = 34.88
 NAMES = ['hook', 'one', 'two', 'move', 'drive', 'watch', 'resp', 'guess', 'open', 'instead', 'make', 'ball', 'same', 'both', 'close']
 EDIT_AT = {'hook': 0.10, 'one': 4.465, 'two': 5.68, 'move': 6.865, 'drive': 8.75, 'watch': 13.25, 'resp': 15.17, 'guess': 18.15,
            'open': 19.6, 'instead': 23.2, 'make': 25.36, 'ball': 27.35, 'same': 31.0, 'both': 34.145, 'close': 40.2}
+TRIAL = os.environ.get('LM2_TRIAL') == '1'
+if TRIAL:   # TRIAL REEL (owner rule 20 Dec "mucho mas distintos"; owner order 20 Dec 22:54Z): same take, different ORDER -
+    # cold open on the mistake ("Guess too early... and the wing is wide open."), THEN the challenge hook, setup, solution; ending
+    # = "That's how five defenders move as one." on the final state, then a short real-speed replay (_gen-lm3-trial.py)
+    EDIT_AT = {'guess': 0.15, 'open': 1.60, 'hook': 5.10, 'one': 9.55, 'two': 10.80, 'move': 12.05, 'drive': 13.80, 'watch': 18.30,
+               'resp': 20.22, 'instead': 23.2, 'make': 25.36, 'ball': 27.35, 'same': 31.0, 'both': 34.15, 'close': 36.30}
 bounds = [0.0] + B + [RAW_END]
 CH = [(bounds[i], bounds[i + 1], EDIT_AT[n], n) for i, n in enumerate(NAMES)]
-DUR = 45.8
+DUR = 43.133 if TRIAL else 45.8
 
 
 def edit_t(raw):
@@ -66,7 +72,7 @@ if __name__ == '__main__':
     check()
     ew = edit_words()
     os.makedirs('/tmp/lm2', exist_ok=True)
-    json.dump({'words': ew}, open('/tmp/lm2/edit-words.json', 'w'), indent=0)
+    json.dump({'words': ew}, open('/tmp/lm2/edit-words%s.json' % ('-trial' if TRIAL else ''), 'w'), indent=0)
     for a, b, at, n in CH:
         print(f'{n:8s} raw {a:6.3f}-{b:6.3f} -> edit {at:6.2f}-{at + b - a:6.2f}')
     for w0, w1 in zip(ew, ew[1:]):

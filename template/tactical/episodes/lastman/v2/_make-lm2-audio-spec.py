@@ -15,6 +15,8 @@ H = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, H)
 import lm2_edit as ED  # noqa: E402
 MUSIC_OFF = 0.0
+TRIAL = ED.TRIAL   # LM2_TRIAL=1: trial reel = another E2A library track (cine-09, heroic 118 BPM, no new generation), only the hook-question dip
+MUSIC_SRC = 'music/cinematic/cine-09.mp3' if TRIAL else 'music/cinematic/cine-10-lm2-ext.mp3'
 VOICE, LIFT, RAMP = -12.5, -10.5, 0.25
 W = ED.wt
 
@@ -36,7 +38,7 @@ def spec():
     ph = phrases()
     lifts = [(a1 + 0.06, b0 - 0.08) for (a0, a1), (b0, b1) in zip(ph, ph[1:]) if b0 - a1 >= 0.6] + [(ph[-1][1] + 0.06, ED.DUR + 1)]
     # the dilemma and the reset are calmer (owner §11: "baja ligeramente intensidad, deja escuchar las dos preguntas")
-    dips = [(W("what's") - 0.15, W('move', end=True) + 0.4), (W('Now') - 0.15, W('shooters', 2, end=True) + 0.05), (W('Instead') - 0.15, W('difficult', end=True) + 0.05)]
+    dips = [(W("what's") - 0.15, W('move', end=True) + 0.4)] if TRIAL else [(W("what's") - 0.15, W('move', end=True) + 0.4), (W('Now') - 0.15, W('shooters', 2, end=True) + 0.05), (W('Instead') - 0.15, W('difficult', end=True) + 0.05)]
 
     def g(t):
         def w(iv):
@@ -63,8 +65,8 @@ def spec():
     dur = round(ED.DUR, 3)
     pts.append({'t': dur, 'gainDb': LIFT, 'interp': 'cosine', 'event': 'end', 'voicePriority': 'none', 'duckingEnabled': False, 'reason': ''})
     chunks = [[a, b, round(at - a, 3)] for a, b, at, _ in ED.CH]
-    return {'id': 'e2a-lastman-v002', 'note': 'Voice first. Measured + simulated; a human listening pass is still required.', 'duration': dur,
-            'music': {'src': 'music/cinematic/cine-10-lm2-ext.mp3', 'edit_offset': MUSIC_OFF, 'refGainDb': 0.0, 'fadeOut': 1.2,
+    return {'id': 'e2a-lastman-v002' + ('-trial' if TRIAL else ''), 'note': 'Voice first. Measured + simulated; a human listening pass is still required.', 'duration': dur,
+            'music': {'src': MUSIC_SRC, **({'licenceTrial': 'E2A cinematic music library cine-09 (active, ElevenLabs Music on the E2A account, owned by E2A), no new generation'} if TRIAL else {}), 'edit_offset': MUSIC_OFF, 'refGainDb': 0.0, 'fadeOut': 1.5 if TRIAL else 1.2,
                       'licence': 'E2A cinematic music library (music/cinematic/library.json, cine-10, active): ElevenLabs Music '
                                  'eleven_music_v2_5 instrumental generated on the E2A account (flow sAIdo6G6uFvhdvAaxyVU), owned by E2A; '
                                  'no new generation for this video; V002: phrase-edited +1 bar (bar 4 after the drop repeated, 30 ms crossfade) so the bed reaches the end card'},
@@ -91,9 +93,9 @@ def at(sid, play_t):
     raise ValueError((sid, play_t))
 
 
-EV = [(0.1, 'HOOK_IMPACT', -21, 'BASKETBALL IQ TEST title on frame 0 (short beat under the voice)'),
+EV = [] if TRIAL else [(0.1, 'HOOK_IMPACT', -21, 'BASKETBALL IQ TEST title on frame 0 (short beat under the voice)'),
       (at('w1', M['W']['shot_in']), 'FINAL_REVEAL', -23, 'the wing three drops (the mistake)'),
-      (W('covered', end=True) - 0.1, 'MUSICAL_RESOLUTION', -23, 'both shooters covered')]
+      (W('covered', end=True) - 0.1, 'MUSICAL_RESOLUTION', -23, 'both shooters covered')]   # trial: voice + music only
 
 
 def events(voice):
