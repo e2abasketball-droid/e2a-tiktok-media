@@ -1,0 +1,18 @@
+{
+ "version": "MINDSET-EP08",
+ "fps": 30,
+ "voice": "/tmp/m8/audio/voice.wav",
+ "words": "/tmp/m8/audio/words.json",
+ "library": "../../../public/sfx/e2a/library.json",
+ "duration": 63.0,
+ "density": {"max_events": 7, "max_impacts": 1},
+ "design": "Emotional, cinematic and quiet: soft deep whooshes only on the two chapter changes (rewind, real example), discreet accents on the two reads, one musical resolution under the closing line. No impacts on the voice, never a ball sound.",
+ "events": [
+  {"id": "forced", "type": "DECISION_FREEZE", "sound": "accent_threat", "at_word": "forces", "anchor": "onset", "priority": 3, "voice_mode": "under", "visual": "FORCED tag on the ball-stopper"},
+  {"id": "rewind", "type": "SECOND_READ", "sound": "whoosh_deep_rewind", "t": 14.0, "anchor": "peak", "priority": 1, "voice_mode": "under", "gain_db": -11, "visual": "gold wipe back to the same catch"},
+  {"id": "read1", "type": "OPTION_ACCENT", "sound": "accent_option_1", "at_word": "cut", "anchor": "onset", "priority": 2, "voice_mode": "under", "visual": "back-cut starts, CUT tag"},
+  {"id": "read2", "type": "OPTION_ACCENT", "sound": "accent_option_2", "at_word": "open", "occurrence": 1, "anchor": "onset", "priority": 2, "voice_mode": "under", "visual": "the open corner lights up"},
+  {"id": "example", "type": "TACTICAL_TRANSITION", "sound": "whoosh_deep_a", "t": 32.5, "anchor": "peak", "priority": 1, "voice_mode": "under", "visual": "gold wipe into the Jokic photo"},
+  {"id": "close", "type": "MUSICAL_RESOLUTION", "sound": "resolve_hit_d", "t": 57.95, "anchor": "onset", "priority": 1, "voice_mode": "under", "visual": "close title over the parade photo"}
+ ]
+}

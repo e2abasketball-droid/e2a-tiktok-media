@@ -1,0 +1,64 @@
+{
+ "m8-fail": {
+  "title": "Mindset EP08: ball-stopper - holds, attacks the crowd, contested miss",
+  "duration": 5.864,
+  "marks": {
+   "start": 0.0,
+   "FLASH": 0.15,
+   "entry": 1.05,
+   "entry_c": 1.564,
+   "HIGH_POST_CATCH": 1.564,
+   "DRIVE_INTO_CROWD": 2.464,
+   "shot": 3.744,
+   "shot_in": 4.664,
+   "end": 5.864
+  },
+  "calls": []
+ },
+ "m8-cut": {
+  "title": "Mindset EP08: read 1 - back-cut, bounce pass, layup",
+  "duration": 6.902,
+  "marks": {
+   "start": 0.0,
+   "FLASH": 0.15,
+   "entry": 1.05,
+   "entry_c": 1.564,
+   "HIGH_POST_CATCH": 1.564,
+   "BACKDOOR_CUT": 2.214,
+   "assist": 3.014,
+   "assist_c": 3.569,
+   "BOUNCE_PASS": 3.014,
+   "layup": 5.302,
+   "layup_in": 5.702,
+   "gather": 4.704,
+   "end": 6.902
+  },
+  "calls": []
+ },
+ "m8-help": {
+  "title": "Mindset EP08: read 2 - help on the cutter, skip to the open corner three",
+  "duration": 6.864,
+  "marks": {
+   "start": 0.0,
+   "FLASH": 0.15,
+   "entry": 1.05,
+   "entry_c": 1.564,
+   "HIGH_POST_CATCH": 1.564,
+   "BACKDOOR_CUT": 2.214,
+   "HELP_STEPS_OVER": 2.514,
+   "skip": 3.314,
+   "skip_c": 4.194,
+   "SKIP_TO_CORNER": 3.314,
+   "shot": 4.594,
+   "shot_in": 5.664,
+   "end": 6.864
+  },
+  "calls": [
+   {
+    "t": 2.614,
+    "player": "X4",
+    "text": "HELP!"
+   }
+  ]
+ }
+}

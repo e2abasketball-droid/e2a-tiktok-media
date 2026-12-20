@@ -37,3 +37,9 @@ template/public/triangle/
 template/public/veer/
 template/public/twirl/
 template/public/xout/
+
+# E2A Mindset EP08: third-party CC photos, music copy, rendered plates and audio stay out of the public repo
+template/public/mindset08/*.jpg
+template/public/mindset08/*.wav
+template/public/mindset08/plates.mp4
+template/public/mindset08/music-mindset.mp3
