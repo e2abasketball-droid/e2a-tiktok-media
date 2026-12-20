@@ -124,3 +124,64 @@ RTD answers were NOT changed. For coach review:
 - "Defender on the shooter's back" term for trail / pull-up reads.
 - More held-out cases (the e2al* lesson plays have dozens of coached reads) so that thresholds are not judged on 22 cases.
 - Tests: `tools/tests/test_lab_decision_v2.py` (pass types, recovery, determinism, RTD mapping, regression floors).
+
+---
+
+# v3 (Wave F, 2026-12-20): drive-and-kick + behind-the-shooter, held-out set 2
+
+Status: **IMPLEMENTED, DEFAULT** (`MODEL = 5`, `--model v3`). Rule fixed before scoring: v3 becomes the default only if it
+is >= v1 on every case set. It is (7 vs 7, 6 vs 4, 7 vs 6). All previous models stay selectable
+(`v0 v1 v1c v2 v2a v3 v3dk v3bh`).
+
+## Protocol against overfitting
+1. **Held-out set 2 frozen first** (`HELDOUT2`, commit `23d39c7a`, before any v3 code existed). Selection rule written
+   in the code: every half-court E2A Learn "read N" family in `template/tactical/plays/e2al*.json` whose reads end in a
+   ball-holder decision: E2AL-001 ch4 r1-r3, E2AL-003 r1-r3, E2AL-008 ch4 r1-r3 + ch7 r1-r3, E2AL-034 r1-r3. Excluded by
+   the rule: `e2al34-r4` (a reset) and the full-court press families. 16 cases / 15 plays (e2al8-c4-r1 names two
+   decisions). Coached answer quoted from each play title (a test checks the quote is in the title). Same timing
+   protocol (deciding mark - 0.1 s). New answer type `keep` (shoot or drive) for "attack the space".
+2. v3 constants fixed before v3 was scored and not changed afterwards: `DK_COST 0.92`, `DK_STOP_M 1.5`, `BEHIND_GAIN 1.0`.
+   The 2 m bounce/overhead trigger (blindpig-b-kick at 2.2 m) was NOT retuned.
+
+## What v3 adds (`decision_sim.py`, v3 block)
+- **(a) Drive-and-kick credit.** Drive = max(finish, kick). The first helper to arrive (v2 help model) leaves his man (play
+  `guards`, else the team-mate he is nearest defender to). Kick = v2 pass value from the kick point (where the driver is
+  when the helper arrives, >= 1.5 m before the finishing spot; helper placed in front of the driver at reach) to that
+  man, x 0.92. One level only (a receiver's drive is v2, no recursion). Explain line names helper, target and both values.
+- **(b) Behind the shooter.** A defender's distance counts as d x (1 + 1.0 x w), w = max(0, -cos theta), theta between
+  shooter->rim and shooter->defender (0 = level or in front, 1 = directly behind). The contesting defender is the one with
+  the smallest effective distance.
+
+## Results (`python3 tools/lab/research/decision_sim.py --compare`, per case in `decision_v3/compare.json`)
+
+| model | original 10 | held-out 12 (Wave C) | held-out set 2 16 (Wave F) |
+|---|---|---|---|
+| v1 | 7/10 | 4/12 | 6/16 |
+| v2 | 6/10 | 6/12 | 7/16 |
+| v3dk (v2 + a) | 6/10 | 6/12 | 7/16 |
+| v3bh (v2 + b) | 7/10 | 6/12 | 7/16 |
+| **v3 (default)** | **7/10** | **6/12** | **7/16** |
+
+Sheet: `/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/research/decision_v3/decision_v3_cases.png`.
+
+Honest reading:
+- (b) fixes obs-a-switch (the recovering X3 now arrives from behind the post receiver). On chicago-v2-a-trail it works as
+  intended (the pull-up goes from tight to **open**, 0.80) but the open three to O5 (1.037) still wins: the residual cause
+  is the value table (open mid 2 x 0.40 < open three 3 x 0.36 x 0.96), not the contest.
+- (a) fixes lab-lm-right and e2al8-c4-r1 (drive), but breaks lab-lm-wrong 4.30 (attacking the closeout and kicking now
+  beats the shot) and e2al8-c4-r1 at the pass (O3 is already driving: "keep driving and kick later" beats "kick now" by
+  0.5 = the credit has no notion that the drive is already used up). chicago-v3-trail-drive is still a miss but the gap
+  shrank from 0.17 to 0.039 (kick to O3 0.707 vs direct pass to O5 0.746).
+- v3 is not strictly better than v2 on held-out sets (6 = 6, 7 = 7): the case count changes are swaps, not gains. The
+  gain over v1 on the held-out sets is real (+2, +1), the original set is a tie.
+- Set 2 exposes a new structural limit: in the zone reads (e2al8-c7, e2al-c4-r3) every perimeter player is "open three"
+  = 1.037 and ties are broken by id (margin 0.0). The value table saturates; the sim cannot tell which open man the read
+  frees. Next: a "who did the defence just leave" term (change of nearest defender over the last 0.5 s) instead of
+  static openness, and a coach-reviewed value table.
+
+## Read the Defense check
+`rtd_check.py` now runs v1, v2, v3. v3 agrees with all 3 RTD answers; RTD-001 is CLOSE (0.083) and UNSTABLE (roll at
+-0.2 s) under v3, RTD-002 / RTD-003 OK. No RTD answer was changed.
+
+Tests: `tools/tests/test_lab_decision_v3.py` (behind geometry, kick target, guards preference, no recursion, determinism,
+all models selectable, frozen set 2 quotes, regression floors + default rule).
