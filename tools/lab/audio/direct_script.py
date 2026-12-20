@@ -8,6 +8,8 @@ Turns a plain English script + a direction template into
   2. a direction sheet: phase, intensity, pace target, natural pause after each sentence, emphasis word, warnings,
      estimated duration at the template pace (a short take means a longer script, never padding).
 
+  python3 tools/lab/audio/direct_script.py SCRIPT.txt --style curiosity_suspense --script-json script.json
+  python3 tools/lab/audio/direct_script.py SCRIPT.txt --style all --out-dir DIR      # the owner's 5 styles + char estimate
   python3 tools/lab/audio/direct_script.py SCRIPT.txt --template tactical_breakdown \
         [--target-s 35] [--emphasis read,low] [--turn-at 5] [--json out.json] [--md sheet.md] [--script-json script.json]
 
@@ -126,6 +128,8 @@ def apply_caps(sentence, word):
 
 def pause_after(sentence, T):
     end = sentence.rstrip('"\u201d\'')[-1:]
+    if end == '!':
+        end = '.'
     p = T['eleven_v4_constraints']['pause_targets_s']
     if end == '?':
         return 'question', p['question']
@@ -302,18 +306,33 @@ def to_md(r):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('script')
-    ap.add_argument('--template', required=True)
+    ap.add_argument('--template', help='one of the 8 base templates')
+    ap.add_argument('--style', help='one of the owner 5 styles (tactical_authority, curiosity_suspense, documentary_storytelling, '
+                                    'high_energy_social, educational_clarity) or "all" (needs --out-dir)')
+    ap.add_argument('--out-dir', help='with --style all: one folder with 5 directed versions + estimate table')
     ap.add_argument('--target-s', type=float)
     ap.add_argument('--emphasis', default='')
     ap.add_argument('--turn-at', type=int)
     ap.add_argument('--json'); ap.add_argument('--md'); ap.add_argument('--script-json')
     a = ap.parse_args(argv)
-    r = direct(read_script(a.script), a.template, target_s=a.target_s,
-               emphasis=[w for w in a.emphasis.split(',') if w], turn_at=a.turn_at)
+    if not (a.template or a.style):
+        ap.error('give --template or --style')
+    emph = [w for w in a.emphasis.split(',') if w]
+    if a.style:
+        import narration_styles as NS
+        if a.style == 'all':
+            if not a.out_dir:
+                ap.error('--style all needs --out-dir')
+            rows = NS.direct_all(read_script(a.script), a.out_dir, target_s=a.target_s, emphasis=emph)
+            print(open(os.path.join(a.out_dir, 'ESTIMATE.md')).read())
+            return 0 if all(r['ok'] for r in rows) else 1
+        r = NS.direct_style(read_script(a.script), a.style, target_s=a.target_s, emphasis=emph, turn_at=a.turn_at)
+    else:
+        r = direct(read_script(a.script), a.template, target_s=a.target_s, emphasis=emph, turn_at=a.turn_at)
     if a.json:
         json.dump(r, open(a.json, 'w'), indent=1, ensure_ascii=False)
     if a.md:
-        open(a.md, 'w').write(to_md(r))
+        open(a.md, 'w').write(to_md(r) if not a.style else NS.style_md(r))
     if a.script_json:
         json.dump(r['script_json'], open(a.script_json, 'w'), indent=1, ensure_ascii=False)
     print(r['prompt'])

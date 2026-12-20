@@ -20,6 +20,7 @@ Integration wave (2026-12-20): the Wave A Lab tools also run when their inputs e
   --mp4 + --ring-track T -> tools/lab/qc/overlay_flicker.py track (per-marker blink / dropout measured in the video)
   --mp4                  -> template/scripts/qc-floor-flicker.py (bad frames; blinks/dips in --floor-spans frozen spans)
   --voice + --music      -> tools/lab/audio/audio_qc2.py analyze (voice-over-music margin, ducking, cuts) [--sfx --words --mix]
+  --audio-detect         -> tools/lab/audio/audio_detectors.py (opt-in; AUTO FAIL=ERROR, AUTO WARN=HEURISTIC, HUMAN-LISTEN=HUMAN)
 """
 import argparse
 import collections
@@ -236,6 +237,26 @@ def existing_audio_qc2(voice, music, sfx=None, mix=None, words=None):
     return res, [f"audio_qc2.py analyze: overall {rep['overall']}, {len(rep['checks'])} checks, {rep['speech_frames']} speech frames"]
 
 
+DETECT_CLS = {'FAIL': 'ERROR', 'WARN': 'HEURISTIC'}
+
+
+def existing_audio_detectors(voice=None, music=None, mix=None, words=None, video_s=None, rng=None):
+    """tools/lab/audio/audio_detectors.py (Lab S2 audio2). AUTO FAIL = ERROR, AUTO WARN = HEURISTIC,
+    HUMAN-LISTEN-PENDING = HUMAN (PASS dropped). Classes of the existing checks are unchanged."""
+    sys.path.insert(0, os.path.join(LAB, 'audio'))
+    import audio_detectors as AD
+    import audio_qc2 as AQ
+    ld = lambda p, ch=1: AQ.load(p, AD.SR, ch) if p else None
+    R = AD.run_all(ld(voice), ld(music), ld(mix, 2), AQ.load_words(words) if words else None, video_s, rng)
+    res = []
+    for f in R:
+        if f['cls'] == AD.HUMAN:
+            res.append(X('HUMAN', 'AUDIO_DET_' + f['id'], 'audio_detectors.py', f['msg'][:300]))
+        elif f['verdict'] in DETECT_CLS:
+            res.append(X(DETECT_CLS[f['verdict']], 'AUDIO_DET_' + f['id'], 'audio_detectors.py', f['msg'][:300]))
+    return res, [f"audio_detectors.py: {AD.summary(R)}"]
+
+
 def human_items(has_mp4, has_audio):
     out = [X('HUMAN', 'COACH_REVIEW', 'qc2', 'a coach confirms the tactic, the read and the defensive coverage (validators prove geometry, not basketball sense)'),
            X('HUMAN', 'MOTION_LOOK', 'qc2', 'watch every HEURISTIC motion span at phone size: does the body read natural?')]
@@ -356,6 +377,11 @@ def run(a):
         r, rr = existing_audio_qc2(a.voice, a.music, a.sfx, a.mix, a.words)
         findings += r
         ran += rr
+    if (a.voice or a.mix) and getattr(a, 'audio_detect', False):
+        vs = VC.probe(a.mp4)['duration'] if a.mp4 else None
+        r, rr = existing_audio_detectors(a.voice, a.music, a.mix, a.words, vs, getattr(a, 'duration_range', None))
+        findings += r
+        ran += rr
     if a.voice:
         dur = VC.probe(a.mp4)['duration'] if a.mp4 else None
         findings += VC.voice(a.voice, dur)
@@ -388,6 +414,9 @@ def parser():
     ap.add_argument('--music'); ap.add_argument('--sfx'); ap.add_argument('--words', help='words JSON for audio_qc2')
     ap.add_argument('--ring-track', help='expected ring track (template/scripts/lab/overlay-ring-track.mts) for overlay_flicker')
     ap.add_argument('--ring-player', default='ALL')
+    ap.add_argument('--audio-detect', action='store_true',
+                    help='also run tools/lab/audio/audio_detectors.py (cut narration, abrupt end, silences, clipping, distortion, '
+                         'music loud, level jumps, A/V desync vs --words, WPM, duration) on --voice/--music/--mix')
     ap.add_argument('--floor-spans', help='spans.json for qc-floor-flicker (frozen spans, shots, cuts)')
     ap.add_argument('--name'); ap.add_argument('--out', required=True)
     return ap

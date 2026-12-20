@@ -1,0 +1,25 @@
+{
+ "flow": "continuous",
+ "lines": [
+  [
+   "tag:urgent, explosive, confident",
+   "The defense traps the ball!"
+  ],
+  [
+   "setup",
+   "The big rolls free."
+  ],
+  [
+   "pre-reveal",
+   "Most players miss it."
+  ],
+  [
+   "tag!rising intensity, energetic payoff",
+   "Watch the LOW man."
+  ],
+  [
+   "close",
+   "He decides everything."
+  ]
+ ]
+}

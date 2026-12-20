@@ -1,0 +1,155 @@
+{
+ "template": "documentary_storytelling",
+ "label": "Documentary storytelling (observational narrator, images before claims)",
+ "narrator": {
+  "voice_name": "Nathaniel - Live Football Commentator",
+  "voice_id": "9rR45HW0vcBmpCbkc4m9",
+  "model_id": "eleven_v4",
+  "generations_count": 1,
+  "voice_settings": "NOT SET (owner rule; connector defaults)",
+  "source": "config/e2a-narrator-default.json + CLAUDE.md rules 1 and 8"
+ },
+ "prompt": "[cinematic documentary narrator, calm, warm] The defense traps the ball, and the big rolls free. Most players miss it. Watch the LOW man, he decides everything.",
+ "script_json": {
+  "flow": "continuous",
+  "lines": [
+   [
+    "tag:cinematic documentary narrator, calm, warm",
+    "The defense traps the ball, and the big rolls free."
+   ],
+   [
+    "suspense",
+    "Most players miss it."
+   ],
+   [
+    "close",
+    "Watch the LOW man, he decides everything."
+   ]
+  ]
+ },
+ "sheet": [
+  {
+   "n": 1,
+   "phase": "hook",
+   "intensity": 2.8,
+   "words": 10,
+   "emphasis": null,
+   "pause_after": {
+    "how": "full_stop",
+    "s": [
+     0.45,
+     0.75
+    ]
+   },
+   "tag": "cinematic documentary narrator, calm, warm",
+   "text": "The defense traps the ball, and the big rolls free.",
+   "delivery": "observational image"
+  },
+  {
+   "n": 2,
+   "phase": "suspense",
+   "intensity": 2.7,
+   "words": 4,
+   "emphasis": null,
+   "pause_after": {
+    "how": "full_stop",
+    "s": [
+     0.45,
+     0.75
+    ]
+   },
+   "tag": null,
+   "text": "Most players miss it.",
+   "delivery": "low, patient"
+  },
+  {
+   "n": 3,
+   "phase": "close",
+   "intensity": 2.5,
+   "words": 7,
+   "emphasis": "low",
+   "pause_after": null,
+   "tag": null,
+   "text": "Watch the LOW man, he decides everything.",
+   "delivery": "quiet resolution"
+  }
+ ],
+ "words": 21,
+ "pace_wpm": [
+  125,
+  155
+ ],
+ "estimated_s": [
+  8.7,
+  11.3
+ ],
+ "hook": {
+  "power": 3,
+  "max_words": 14,
+  "devices": [
+   "a concrete image or moment",
+   "understatement",
+   "a time and a place"
+  ],
+  "example": "Madrid, two in the morning. The gym lights are still on."
+ },
+ "close": {
+  "type": "quiet resolution, no call to action",
+  "example": "Some lessons only the game can teach."
+ },
+ "turn_sentence": null,
+ "checks": {
+  "tags": 1,
+  "tags_ok": true,
+  "tag_words_ok": true,
+  "no_forbidden": true,
+  "caps_ok": true,
+  "narrator_py_match": true,
+  "narrator_check": true,
+  "caps_budget_ok": true,
+  "max_words_ok": true
+ },
+ "warnings": [
+  "no sentence in phase 'reveal' for the turn tag; only the opening tag is used"
+ ],
+ "note": "Direction only. Generate ONE take via tools/narrator.py params (owner approval for credits), then e2a_script_integrity.py with real STT and e2a_narration_validator.py. No pauses are inserted afterwards.",
+ "prompt_per_phrase_EXPERIMENT": "[observational image] The defense traps the ball, and the big rolls free. [low, patient] Most players miss it. [quiet resolution] Watch the LOW man, he decides everything.",
+ "experiment_tags": 3,
+ "style": "documentary_storytelling",
+ "controls": {
+  "intensity": 2,
+  "pace": "unhurried, longer sentences allowed",
+  "emphasis": "one theme word for the whole script",
+  "pauses": "full stop after each image (0.45-0.75 s), commas in lists of images",
+  "tension": 2,
+  "surprise": 2,
+  "mystery": 3,
+  "energy": 2,
+  "emotional_shifts": "observational -> quietly moved at the reveal",
+  "sentence_endings": "full stops only, no exclamation; questions only rhetorical (max 1)"
+ },
+ "data_basis": {
+  "takes": [
+   "pointguard_v2",
+   "bhbs",
+   "e2al012"
+  ],
+  "measured": "WPM 124-176 (median 153; Point Guard 124 = slowest take); word level contrast up to 18 dB (Point Guard); no true documentary take exists yet: targets partly EXTRAPOLATED (slower than tactical by ~15 %)"
+ },
+ "rewrite_changes": [],
+ "source_text": "The defense traps the ball, and the big rolls free. Most players miss it. Watch the low man, he decides everything.\n",
+ "wpm_target": [
+  125,
+  155
+ ],
+ "chars": {
+  "total": 160,
+  "tags": 45,
+  "spoken": 115
+ },
+ "ok": true,
+ "estimated_s_at_target": [
+  8.1,
+  10.1
+ ]
+}
