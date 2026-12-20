@@ -35,18 +35,24 @@ def estimate_beat(music, t0=0.5, t1=12.0, lo=0.25, hi=1.0):
     return k * WIN
 
 
-def estimate_lag(master, music, t0=0.3, t1=2.4, max_lag=0.1):
-    """Samples by which the bed is delayed in the master (decoder priming): master(t) ~ g*music(t - lag).
-    Measured on the intro card (music only, before the first word)."""
-    L = int(max_lag * SR)
+def _lag_one(master, music, t0, t1, L):
     a = master[int(t0 * SR):int(t1 * SR)].astype(np.float64)
     b = music[max(0, int(t0 * SR) - L):int(t1 * SR) + L].astype(np.float64)
     off = int(t0 * SR) - max(0, int(t0 * SR) - L)
     c = np.correlate(b, a, 'valid')
     k = int(np.argmax(np.abs(c)))
     seg = b[k:k + len(a)]
-    corr = float(c[k] / (np.sqrt((a ** 2).sum() * (seg ** 2).sum()) + 1e-12))
-    return off - k, corr
+    return off - k, float(c[k] / (np.sqrt((a ** 2).sum() * (seg ** 2).sum()) + 1e-12))
+
+
+def estimate_lag(master, music, t0=0.3, t1=2.4, max_lag=0.1, win=0.4):
+    """Samples by which the bed is delayed in the master (decoder priming): master(t) ~ g*music(t - lag).
+    Measured on the intro card (music only, before the first word) in 0.4 s windows: the lag of the best-correlated
+    window wins (an intro sting or a breath in one window does not spoil it)."""
+    L = int(max_lag * SR)
+    res = [_lag_one(master, music, s, s + win, L) for s in np.arange(t0, max(t0 + win, t1) - win + 1e-9, win / 2)]
+    lag, corr = max(res, key=lambda r: r[1])
+    return lag, corr
 
 
 def music_gain(master, music, t0, t1, span=0.8, min_corr=0.95, frame=0.01):
@@ -178,15 +184,47 @@ def fix(master, music, dropouts, beat=None, ramp=0.06, pad=0.03, gmax=4.0, spans
             fill *= scale
         y[a:b] += fill
         rec.update({'shift_s': round(D, 4), 'window': [round(a / SR, 3), round(b / SR, 3)], 'status': 'filled',
+                    '_apply': {'i0': i0, 'i1': i1, 'sh': sh, 'g': float(g), 'scale': float(scale), 'ramp': ramp},
                     'bed_ref_db': None if ref is None else round(ref, 1), 'fill_db': round(lvl + 20 * np.log10(scale), 1),
                     'cap_scale_db': round(20 * np.log10(scale), 1)})
         out.append(rec)
     return y.astype(np.float32), out
 
 
+def apply_fills(master_ch, music_ch, recs):
+    """Same fills on every channel of a multi-channel master (stereo masters: 049, 051): gain, shift, window and cap come
+    from the mono analysis, the bed comes from the matching music channel."""
+    y = master_ch.astype(np.float64).copy()
+    for r in recs:
+        p = r.get('_apply')
+        if not p:
+            continue
+        w, a, b = window(y.shape[0], p['i0'], p['i1'], p['ramp'])
+        for c in range(y.shape[1]):
+            src = music_ch[a - p['sh']:b - p['sh'], min(c, music_ch.shape[1] - 1)].astype(np.float64)
+            fill = np.zeros(b - a)
+            fill[:len(src)] = src
+            y[a:b, c] += fill * p['g'] * p['scale'] * w[a:b]
+    return y.astype(np.float32)
+
+
+def load_ch(path, ch):
+    cmd = ['ffmpeg', '-nostdin', '-v', 'error', '-i', path, '-vn', '-ac', str(ch), '-ar', str(SR), '-f', 'f32le', '-']
+    x = np.frombuffer(subprocess.run(cmd, capture_output=True, check=True).stdout, dtype=np.float32)
+    return x.reshape(-1, ch).copy()
+
+
+def channels(path):
+    out = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'a:0', '-show_entries', 'stream=channels', '-of', 'csv=p=0',
+                          path], capture_output=True, text=True).stdout.strip()
+    return int(out or 1)
+
+
 def write_wav(y, path):
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-c:a', 'pcm_s24le',
-                    path], input=np.ascontiguousarray(y, dtype=np.float32).tobytes(), check=True)
+    y = np.asarray(y, dtype=np.float32)
+    ch = 1 if y.ndim == 1 else y.shape[1]
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', str(ch), '-i', '-', '-c:a', 'pcm_s24le',
+                    path], input=np.ascontiguousarray(y).tobytes(), check=True)
 
 
 def main():
@@ -241,9 +279,23 @@ def main():
     for r in recs:
         if r['status'] == 'filled':
             touched[int(r['window'][0] * SR):int(r['window'][1] * SR)] = True
-    same_outside = bool(np.array_equal(y[~touched], m[~touched]))
-    write_wav(y, a.out)
-    rep = {'master': a.master, 'music': a.music, 'out': a.out, 'music_lag_samples': lag, 'music_lag_corr': round(lag_corr, 4), 'samples': len(y), 'identical_outside_windows': same_outside,
+    nch = channels(a.master)
+    if nch > 1:
+        mc = load_ch(a.master, nch)
+        uc = load_ch(a.music, nch)
+        uc = np.concatenate([np.zeros((lag, nch), np.float32), uc]) if lag > 0 else uc[-lag:] if lag < 0 else uc
+        if len(uc) < len(mc):
+            uc = np.concatenate([uc, np.zeros((len(mc) - len(uc), nch), np.float32)])
+        uc = uc[:len(mc)]
+        yc = apply_fills(mc, uc, recs)
+        same_outside = bool(np.array_equal(yc[~touched[:len(yc)]], mc[~touched[:len(mc)]]))
+        write_wav(yc, a.out)
+    else:
+        same_outside = bool(np.array_equal(y[~touched], m[~touched]))
+        write_wav(y, a.out)
+    for r in recs:
+        r.pop('_apply', None)
+    rep = {'master': a.master, 'music': a.music, 'out': a.out, 'channels': nch, 'music_lag_samples': lag, 'music_lag_corr': round(lag_corr, 4), 'samples': len(y), 'identical_outside_windows': same_outside,
            'fixes': recs}
     for r in recs:
         print(f"{r['t']:7.2f}-{r['end']:.2f}  {r['status']:<10} g={r['gain']} D={r.get('shift_s')}  "
