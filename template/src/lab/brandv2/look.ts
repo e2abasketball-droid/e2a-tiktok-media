@@ -12,7 +12,7 @@ export type BrandLook = {
   scoreboard: NonNullable<NonNullable<BrandConfig['v2']>['scoreboard']>; conceptLabel: string | null; tagline: string; cta: string; rival: string;
 };
 
-const KIND_WORD = {club: 'club', academy: 'academy', federation: 'federation', brand: 'brand'} as const;
+const KIND_WORD = {club: 'club', academy: 'academy', federation: 'federation', brand: 'brand', league: 'league', school: 'school'} as const;
 
 export const brandLook = (b: BrandConfig, crest: string): BrandLook => {
   const light = isLight(b.primary);

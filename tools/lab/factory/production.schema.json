@@ -442,7 +442,7 @@
         "navy"
        ],
        "default": "frame",
-       "description": "frame = dimmed first (intro) / last (outro) frame of the candidate; navy = brand plate"
+       "description": "frame = dimmed first (intro) / last (outro) frame of the candidate, without its own text seen twice (vi3d: clean VILab3D frame, HUD off; brand3d: blurred frame); navy = brand plate"
       }
      }
     },
@@ -474,7 +474,7 @@
         "navy"
        ],
        "default": "frame",
-       "description": "frame = dimmed first (intro) / last (outro) frame of the candidate; navy = brand plate"
+       "description": "frame = dimmed first (intro) / last (outro) frame of the candidate, without its own text seen twice (vi3d: clean VILab3D frame, HUD off; brand3d: blurred frame); navy = brand plate"
       }
      }
     },

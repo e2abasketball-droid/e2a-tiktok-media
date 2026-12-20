@@ -15,7 +15,7 @@ const files = args.filter((a, i) => a.endsWith('.json') && i !== outI + 1 || (ou
 const r2 = (v: number) => Math.round(v * 100) / 100;
 const report: Record<string, unknown>[] = [];
 let fail = 0;
-const ids: {id: string; identity: string}[] = [];
+const ids: {id: string; identity: string; supersedes?: string}[] = [];
 for (const f of files) {
   const b = JSON.parse(fs.readFileSync(f, 'utf8')) as BrandConfig;
   const d = deriveBrand3D(b, 'x.png');
@@ -32,7 +32,7 @@ for (const f of files) {
   }
   const bad = checks.filter((c) => !c.pass);
   fail += bad.length;
-  ids.push({id: b.client_id, identity: idc});
+  ids.push({id: b.client_id, identity: idc, supersedes: b.supersedes});
   report.push({client_id: b.client_id, name: b.name, is_demo: b.is_demo, identity: idc, checks});
   console.log(`${bad.length ? 'FAIL' : 'PASS'} ${b.client_id} (${b.name})`);
   for (const c of checks) console.log(`   ${c.pass ? 'ok ' : 'BAD'} ${c.check.padEnd(34)} ${String(c.value).padStart(6)} (min ${c.min})`);
@@ -43,6 +43,9 @@ const hue = (h: string) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(h.s
 for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) {
   const c = contrast(ids[i].identity, ids[j].identity); const h1 = hue(ids[i].identity), h2 = hue(ids[j].identity);
   const dh = h1 < 0 || h2 < 0 ? 180 : Math.min(Math.abs(h1 - h2), 360 - Math.abs(h1 - h2));
+  // a fixed variant (v.supersedes = the old id) is MEANT to look like the demo it replaces: pair reported, not counted
+  const sup = ids[i].supersedes === ids[j].id || ids[j].supersedes === ids[i].id;
+  if (sup) { console.log(`skip distinct ${ids[i].id} vs ${ids[j].id}: fixed variant (supersedes), contrast ${r2(c)}, hue gap ${Math.round(dh)} deg`); continue; }
   const ok = c >= 1.3 || dh >= 40;
   if (!ok) fail++;
   console.log(`${ok ? 'ok ' : 'BAD'} distinct ${ids[i].id} vs ${ids[j].id}: contrast ${r2(c)}, hue gap ${Math.round(dh)} deg`);

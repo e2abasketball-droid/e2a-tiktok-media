@@ -8,7 +8,7 @@ From a short brief to a validated brand file, crest, stills and a one-page pitch
         --colors "#123F35,#8FD3E8" --tone school --id DEMO_P10_E_SCHOOL \
         [--logo mark.png --logo-authorised] [--eyebrow/--tagline/--cta/--rival] [--floor/--intro/--crest-shape] [--real-client]
 
-Inputs: name, short (2-4 chars), type (club | academy | federation | brand), 1-3 hex colours (primary[,accent[,text]]),
+Inputs: name, short (2-4 chars), type (club | academy | federation | brand | league | school; league/school added in Wave F, opt-in), 1-3 hex colours (primary[,accent[,text]]),
 optional logo PNG, tone keyword (matchday | development | institutional | campaign | community + aliases such as school,
 league, youth, official, dynamic). Outputs:
 - `template/src/lab/brands/<ID>.json` (BrandConfig + v2 block, only written when there is no ERROR; `--force` to inspect)
@@ -53,4 +53,10 @@ concept disclaimer. No prices, no client claims. The script asserts that the lay
   B was not changed (existing demo); suggested fix: a less red orange or an amber accent, or a different error colour for light brands.
 - First E still clipped "BASKETBALL" in the grid intro: that is why the wordmark check exists (now auto-switches to institutional).
 - Limits: fonts measured without letter-spacing; the court check uses the mid tone of each parquet stain; the real-name list
-  is a safety net, not a trademark search (no network); `type` has 4 kinds (a league or school uses federation / academy wording).
+  is a safety net, not a trademark search (no network).
+- Wave F (lab/polishmg): types `league` (default tone matchday) and `school` (default tone community) added; existing types unchanged
+  (lab-brand-qc output byte-identical for the 7 demos). `DEMO_P10_E_SCHOOL` re-onboarded as type school (only `v2.kind` changed: the
+  concept label now reads "not a real school"; crest identical). Talvero fixed variant `DEMO_P10_B_ACADEMY_V2` (accent `#B86E00` amber,
+  hue gap 28 deg from the error red; `--supersedes DEMO_P10_B_ACADEMY`): onboard PASS 0 warnings, lab-brand-qc PASS. The original B file is
+  kept; `supersedes` makes lab-brand-qc report (not fail) the deliberate B vs B_V2 similarity. Defence colour is the derived `#7C7B7D`
+  (B had `#5B6270`).

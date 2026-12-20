@@ -37,3 +37,6 @@ Four P10 concept identities: `DEMO_P10_A_CLUB` (Ironvale Basketball Club), `DEMO
 `python3 -I tools/lab/client/onboard_brand.py --name ... --short ... --type club|academy|federation|brand --colors "#..,#.." --tone ...`
 writes a validated `<ID>.json` here, `preflight/<ID>.preflight.{json,md}` and the crest; see
 `docs/innovation-lab/client-studio/ONBOARDING.md`. New concept identity: `DEMO_P10_E_SCHOOL` (Kestrel Bay College Basketball).
+
+Wave F: `DEMO_P10_B_ACADEMY_V2` = Talvero fixed variant (amber accent, `supersedes: DEMO_P10_B_ACADEMY`, passes the red-proximity check);
+`DEMO_P10_E_SCHOOL` now `v2.kind: school` (new opt-in types league / school).

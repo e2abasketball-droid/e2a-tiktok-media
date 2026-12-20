@@ -2,6 +2,8 @@
 //   FactoryCover : cover still (1080x1920), Anton title auto-fit, IG 9:16 + 4:5 / 3:4 grid-crop safe areas, background = a clean
 //                  VILab3D frame (hud:false -> no double title) or an image (data URI / staticFile path).
 //   FactoryMG    : one MG intro/outro from template/src/lab/mg/intros.tsx over a navy plate or a dimmed frame of the candidate.
+//   FactoryPlate : (Wave F polishmg) one CLEAN VILab3D frame (hud:false, frozen) used as the FactoryMG plate, so the clip's own
+//                  HUD title is not seen twice behind the MG card. `blur` (px) softens an image plate (brand3d candidates).
 //   npx remotion still  src/lab/factory/entry.tsx FactoryCover cover.png --props=cover.json ...
 //   npx remotion render src/lab/factory/entry.tsx FactoryMG    intro.mp4 --props=mg.json --muted ...
 import React from 'react';
@@ -118,8 +120,8 @@ const MG_COMPONENTS = {
 } as unknown as Record<string, [React.FC<Record<string, unknown>>, (p: Record<string, unknown>, fps?: number) => number]>;
 export const FACTORY_MG_NAMES = Object.keys(MG_COMPONENTS);
 
-export type FactoryMGProps = {component: string; props: Record<string, unknown>; plate?: string; dim?: number};
-export const FactoryMG: React.FC<FactoryMGProps> = ({component, props, plate, dim = 0.62}) => {
+export type FactoryMGProps = {component: string; props: Record<string, unknown>; plate?: string; dim?: number; blur?: number};
+export const FactoryMG: React.FC<FactoryMGProps> = ({component, props, plate, dim = 0.62, blur = 0}) => {
   const entry = MG_COMPONENTS[component];
   if (!entry) throw new Error(`FactoryMG: unknown component ${component} (known: ${FACTORY_MG_NAMES.join(', ')})`);
   const [C] = entry;
@@ -127,7 +129,8 @@ export const FactoryMG: React.FC<FactoryMGProps> = ({component, props, plate, di
     <AbsoluteFill style={{background: `radial-gradient(ellipse at 50% 35%, #14305F 0%, ${NAVY} 60%, #060F22 100%)`}}>
       {plate ? (
         <>
-          <Img src={plate} style={{position: 'absolute', inset: 0, width: W, height: H, objectFit: 'cover'}} />
+          <Img src={plate} style={{position: 'absolute', inset: 0, width: W, height: H, objectFit: 'cover',
+            ...(blur > 0 ? {filter: `blur(${blur}px)`, transform: 'scale(1.06)'} : {})}} />
           <AbsoluteFill style={{background: `rgba(11,28,61,${dim})`}} />
         </>
       ) : null}
@@ -135,6 +138,9 @@ export const FactoryMG: React.FC<FactoryMGProps> = ({component, props, plate, di
     </AbsoluteFill>
   );
 };
+/** clean plate for FactoryMG: the candidate's VILab3D scene frozen at t0, HUD off (no title / note / debug line) */
+export const FactoryPlate: React.FC<{scene: VILab3DProps}> = ({scene}) => <VILab3D {...scene} rate={0} t1={scene.t0} hud={false} />;
+
 const mgFrames = (p: FactoryMGProps) => {
   const e = MG_COMPONENTS[p.component];
   return e ? e[1](p.props ?? {}, 30) : 1;
@@ -147,6 +153,8 @@ export const FactoryCompositions: React.FC = () => (
     <Composition id="FactoryMG" component={FactoryMG as unknown as React.FC<Record<string, unknown>>} durationInFrames={78} fps={30} width={W} height={H}
       defaultProps={{component: 'ConceptReveal', props: {concept: 'THE SPLIT'}} as unknown as Record<string, unknown>}
       calculateMetadata={({props}) => ({durationInFrames: mgFrames(props as unknown as FactoryMGProps)})} />
+    <Composition id="FactoryPlate" component={FactoryPlate as unknown as React.FC<Record<string, unknown>>} durationInFrames={1} fps={30} width={W} height={H}
+      defaultProps={{} as unknown as Record<string, unknown>} />
   </>
 );
 registerRoot(FactoryCompositions);
