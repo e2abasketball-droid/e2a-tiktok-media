@@ -20,7 +20,7 @@
   "language": "en",
   "producer_credit": true,
   "v2": {
-   "kind": "academy",
+   "kind": "school",
    "display_font": "Inter Tight",
    "body_font": "Inter",
    "eyebrow": "School basketball programme",
@@ -77,7 +77,7 @@
   {
    "severity": "INFO",
    "code": "concept_label",
-   "message": "is_demo = true: every output carries \"Concept identity · not a real academy\""
+   "message": "is_demo = true: every output carries \"Concept identity · not a real school\""
   },
   {
    "severity": "FIXED",
@@ -94,7 +94,7 @@
   {
    "severity": "INFO",
    "code": "crest",
-   "message": "generated crest /home/user/wt/client2/template/public/lab/brands/DEMO_P10_E_SCHOOL_crest.png"
+   "message": "generated crest template/public/lab/brands/DEMO_P10_E_SCHOOL_crest.png"
   },
   {
    "severity": "INFO",
@@ -114,5 +114,5 @@
    ]
   }
  ],
- "brand_json": "/home/user/wt/client2/template/src/lab/brands/DEMO_P10_E_SCHOOL.json"
+ "brand_json": "/tmp/lab/polishmg/brands/DEMO_P10_E_SCHOOL.json"
 }

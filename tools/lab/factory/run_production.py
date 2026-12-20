@@ -523,6 +523,42 @@ def concat_clips(clips, out):
     return mode, r
 
 
+MG_PLATE_BLUR = 14   # px, image plates that may still carry the clip's own text (brand3d title / kicker, burned subtitles)
+
+
+def clean_plate_uri(ctx, last=False):
+    """vi3d candidate: FactoryPlate still = the candidate's VILab3D scene frozen at its first (intro) / last (outro) play time with
+    hud:false, so the MG card does not show the clip's own HUD title faintly behind it (Wave F fix). -> JPEG data URI or None"""
+    import base64
+    pj = os.path.join(ctx['out'], 'props.json')
+    if not os.path.exists(pj):
+        return None
+    scene = json.load(open(pj))
+    scene['t0'] = scene['t1'] if last else scene['t0']
+    out = os.path.join(ctx['out'], 'mg')
+    pp = os.path.join(out, f"plate_{'outro' if last else 'intro'}.props.json")
+    json.dump({'scene': scene}, open(pp, 'w'))
+    png = pp[:-len('.props.json')] + '.png'
+    p, _, _ = remotion_locked('still', FACTORY_ENTRY, 'FactoryPlate', png, pp, ['--frame=0'])
+    if p.returncode or not os.path.exists(png):
+        return None
+    jp = png[:-4] + '.jpg'
+    run(['ffmpeg', '-v', 'error', '-y', '-i', png, '-q:v', '3', jp])
+    if not os.path.exists(jp):
+        return None
+    return 'data:image/jpeg;base64,' + base64.b64encode(open(jp, 'rb').read()).decode()
+
+
+def mg_plate(ctx, last=False):
+    """MG 'frame' plate without the clip's text seen twice: vi3d -> clean VILab3D frame (HUD off); otherwise (or if that still
+    fails) the candidate frame blurred. -> (data URI, description, blur px)"""
+    if ctx['spec']['render'].get('renderer', 'vi3d') == 'vi3d':
+        uri = clean_plate_uri(ctx, last)
+        if uri:
+            return uri, 'frame (clean VILab3D, hud off)', 0
+    return frame_data_uri(ctx['mp4'], 0, last=last), f'frame (candidate frame, blur {MG_PLATE_BLUR} px)', MG_PLATE_BLUR
+
+
 def g_mg(ctx):
     """optional MG intro / outro (template/src/lab/mg/intros.tsx via FactoryMG) joined to the candidate"""
     s = ctx['spec']
@@ -538,8 +574,12 @@ def g_mg(ctx):
     for k in slots:
         sl = m[k]
         props = {'component': sl['component'], 'props': sl.get('props') or {}}
-        if sl.get('plate', 'frame') == 'frame':
-            props['plate'] = frame_data_uri(ctx['mp4'], 0, last=(k == 'outro'))
+        plate_how = sl.get('plate', 'frame')
+        if plate_how == 'frame':
+            uri, plate_how, blur = mg_plate(ctx, last=(k == 'outro'))
+            props['plate'] = uri
+            if blur:
+                props['blur'] = blur
         pp = os.path.join(out, f'{k}.props.json')
         json.dump(props, open(pp, 'w'))
         mp4 = os.path.join(out, f'{k}.mp4')
@@ -548,7 +588,8 @@ def g_mg(ctx):
         if p.returncode or not os.path.exists(mp4):
             return G('FAIL', d, errors=[E('FactoryMG', 'MG_RENDER_FAILED', (p.stderr or p.stdout)[-300:])], info=info)
         nf = probe_stream(mp4).get('nb_frames')
-        d.append(f"{k}: {sl['component']} ({nf} frames, plate {sl.get('plate', 'frame')}) rendered in {secs} s after {wait} s lock wait")
+        info[k]['plate'] = plate_how
+        d.append(f"{k}: {sl['component']} ({nf} frames, plate {plate_how}) rendered in {secs} s after {wait} s lock wait")
         clips[k] = mp4
     seq = [clips['intro']] if 'intro' in clips else []
     seq += [ctx['mp4']] + ([clips['outro']] if 'outro' in clips else [])

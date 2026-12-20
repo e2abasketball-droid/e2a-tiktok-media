@@ -185,8 +185,34 @@ def test_mg_gate_joins_intro_and_outro(tmp_path, monkeypatch):
     assert r['status'] == 'PASS', r
     assert [c[1] for c in calls] == ['FactoryMG', 'FactoryMG']
     assert calls[0][2]['plate'].startswith('data:image/jpeg;base64,') and 'plate' not in calls[1][2]
+    # no props.json -> no clean scene possible: the raw frame is blurred so the clip's HUD title does not read twice
+    assert calls[0][2]['blur'] == rp.MG_PLATE_BLUR and 'blur' in r['info']['intro']['plate']
     assert r['info']['frames'] == 54 and r['info']['join'].startswith('stream copy')
     assert os.path.exists(ctx['mp4_mg'])
+
+
+def test_mg_frame_plate_is_a_clean_hud_off_scene_for_vi3d(tmp_path, monkeypatch):
+    cand = clip(tmp_path / 'cand.mp4', 30, 'white')
+    json.dump({'play': {'id': 'p'}, 't0': 0.6, 't1': 5.6, 'rate': 1.0, 'title': 'HUD TITLE'}, open(tmp_path / 'props.json', 'w'))
+    calls = []
+
+    def fake_remotion(kind, entry, comp, out, props_path, extra=(), timeout=0):
+        calls.append((kind, comp, json.load(open(props_path))))
+        if kind == 'still':
+            ff(['-f', 'lavfi', '-i', 'color=c=green:s=108x192', '-frames:v', '1', out])
+        else:
+            clip(out, 12)
+        return subprocess.CompletedProcess([], 0, '', ''), 0.0, 0.1
+    monkeypatch.setattr(rp, 'remotion_locked', fake_remotion)
+    s = load_spec(spec(mg={'intro': {'component': 'ConceptReveal', 'props': {'concept': 'A'}},
+                           'outro': {'component': 'ConceptReveal', 'props': {'concept': 'B'}}}))
+    assert s['render']['renderer'] == 'vi3d'
+    r = rp.g_mg({'spec': s, 'out': str(tmp_path), 'mp4': cand})
+    assert r['status'] == 'PASS', r
+    assert [(c[0], c[1]) for c in calls] == [('still', 'FactoryPlate'), ('render', 'FactoryMG')] * 2
+    assert calls[0][2]['scene']['t0'] == 0.6 and calls[2][2]['scene']['t0'] == 5.6   # first / last play time
+    assert calls[1][2]['plate'].startswith('data:image/jpeg;base64,') and 'blur' not in calls[1][2]
+    assert 'hud off' in r['info']['intro']['plate']
 
 
 def test_mg_gate_is_opt_in_and_spec_refuses_unknown_component(tmp_path):

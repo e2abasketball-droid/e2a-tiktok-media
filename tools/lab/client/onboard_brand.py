@@ -112,13 +112,17 @@ TONE_ALIASES = {'loud': 'matchday', 'arena': 'matchday', 'pro': 'matchday', 'gro
                 'youth': 'development', 'educational': 'institutional', 'official': 'institutional', 'education': 'institutional',
                 'dynamic': 'campaign', 'cinematic': 'campaign', 'bold': 'campaign', 'school': 'community', 'league': 'community',
                 'grassroots': 'community', 'friendly': 'community'}
-TYPE_DEFAULT_TONE = {'club': 'matchday', 'academy': 'development', 'federation': 'institutional', 'brand': 'campaign'}
+TYPE_DEFAULT_TONE = {'club': 'matchday', 'academy': 'development', 'federation': 'institutional', 'brand': 'campaign',
+                     'league': 'matchday', 'school': 'community'}   # league / school: Wave F (opt-in types)
 TYPE_COPY = {  # original, generic copy; every field can be overridden on the command line
     'club': ('Matchday tactics', 'Built on our floor.', 'Next home game: be loud'),
     'academy': ('Player development', 'Every rep has a reason.', 'Train this read this week'),
     'federation': ('Coaching education', 'One language for every coach.', 'Coaching education resource'),
     'brand': ('Campaign', 'Play the smarter game.', 'See the read. Make the play.'),
+    'league': ('League tactics', 'One league. One way to read the game.', 'Spot this read this weekend'),
+    'school': ('School basketball programme', 'Learn it in class. Play it on court.', 'Run this read at Friday practice'),
 }
+KINDS = ' | '.join(TYPE_COPY)
 # real leagues / clubs / bodies a FICTIONAL demo must never be named after (not exhaustive: a safety net, not a TM check)
 REAL_NAMES = ['real madrid', 'barcelona', 'barca', 'barça', 'baskonia', 'unicaja', 'valencia basket', 'joventut', 'manresa',
               'olympiacos', 'panathinaikos', 'fenerbahce', 'efes', 'maccabi', 'partizan', 'crvena zvezda', 'red star', 'zalgiris',
@@ -224,7 +228,7 @@ def build(a):
     rep = Report()
     kind = a.type
     if kind not in TYPE_COPY:
-        rep.add('ERROR', 'bad_type', f'type must be club | academy | federation | brand, got {kind!r}'); return None, rep
+        rep.add('ERROR', 'bad_type', f'type must be {KINDS}, got {kind!r}'); return None, rep
     name = ' '.join(a.name.split())
     short = a.short.strip().upper()
     if not re.fullmatch(r'[A-Z0-9]{2,4}', short):
@@ -352,7 +356,7 @@ def build(a):
             oid = identity_colour(o)
         except Exception:
             continue
-        if o.get('client_id') == a.id:
+        if o.get('client_id') in (a.id, getattr(a, 'supersedes', None)):   # itself / the demo this fixed variant replaces
             continue
         cc, dh = contrast(identity, oid), hue_gap(identity, oid)
         if cc < 1.3 and dh < 40:
@@ -388,6 +392,8 @@ def build(a):
     brand.update({'primary': primary, 'secondary': sec, 'ink': ink, 'defence': defence, 'error': error,
                   'display': stack(v2['display_font'], 'Impact'), 'body': stack(v2['body_font'], 'Arial'), 'language': 'en',
                   'producer_credit': True, 'v2': v2})
+    if getattr(a, 'supersedes', None):   # Wave F: fixed variant of an existing demo (new id; the old file is never overwritten)
+        brand = {**{k: v for k, v in brand.items() if k != 'v2'}, 'supersedes': a.supersedes, 'v2': v2}
     qc = derive_qc(brand)
     for q in qc:
         if not q['pass']:
@@ -423,12 +429,13 @@ def write_md(path, brand, rep, qc, tone):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--name', required=True); ap.add_argument('--short', required=True)
-    ap.add_argument('--type', required=True, help='club | academy | federation | brand')
+    ap.add_argument('--type', required=True, help='club | academy | federation | brand | league | school')
     ap.add_argument('--colors', required=True, help='1-3 hex: primary[,accent[,text]]')
     ap.add_argument('--logo', help='authorised logo PNG (else a crest is generated)')
     ap.add_argument('--logo-authorised', action='store_true', help='the client gave written permission for this logo')
     ap.add_argument('--tone', help='matchday | development | institutional | campaign | community (+ aliases)')
-    ap.add_argument('--id'); ap.add_argument('--real-client', action='store_true', help='is_demo = false (needs authorisation)')
+    ap.add_argument('--id'); ap.add_argument('--supersedes', help='client_id of the demo this fixed variant replaces (new id, old file kept)')
+    ap.add_argument('--real-client', action='store_true', help='is_demo = false (needs authorisation)')
     ap.add_argument('--eyebrow'); ap.add_argument('--tagline'); ap.add_argument('--cta'); ap.add_argument('--rival')
     ap.add_argument('--floor', choices=list(FLOORS)); ap.add_argument('--intro', choices=list(INTRO_FIT)); ap.add_argument('--crest-shape', choices=['circle', 'shield', 'roundsquare', 'hexagon'])
     ap.add_argument('--autofix-primary', action='store_true', help='allow moving a mid-tone primary until text reaches 4.5')

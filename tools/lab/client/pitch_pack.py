@@ -16,7 +16,7 @@ from make_brand_crest import FONT_FILE  # noqa: E402
 
 W, H, M = 1654, 2339, 90                       # A4 @ 200 dpi, margin
 PAGE, TEXT, MUTED, RULE = '#F6F5F2', '#17191D', '#5E636B', '#D9D7D2'
-KIND_NOUN = {'club': 'club', 'academy': 'academy', 'federation': 'federation', 'brand': 'brand'}
+KIND_NOUN = {'club': 'club', 'academy': 'academy', 'federation': 'federation', 'brand': 'brand', 'league': 'league', 'school': 'school'}
 
 def font(fam, size, var=None):
     fpath, v = FONT_FILE.get(fam, FONT_FILE['Inter'])

@@ -16,6 +16,8 @@ export type BrandConfig = {
   body: string;
   language: 'en';
   producer_credit: boolean;
+  /** Wave F (opt-in): client_id of the demo this one replaces (fixed variant); lab-brand-qc skips their distinctness pair */
+  supersedes?: string;
   /** 2026-12-20 Lab P10 Brand Engine v2 (OPTIONAL, opt-in): presentation layer. Absent = v1 behaviour, byte-identical. */
   v2?: BrandV2;
 };
@@ -34,7 +36,7 @@ export type BrandV2 = {
   rival?: string;                 // 3-letter neutral guest code on the fictional scoreboard (never a real team)
   cta?: string;                   // outro call to action (original copy)
   eyebrow?: string;               // small kicker on the intro card
-  kind?: 'club' | 'academy' | 'federation' | 'brand';  // wording of the concept label ("not a real club / federation ...")
+  kind?: 'club' | 'academy' | 'federation' | 'brand' | 'league' | 'school';  // wording of the concept label ("not a real club / federation ..."); league / school: Wave F, opt-in
 };
 export type BrandFont = 'Anton' | 'Inter' | 'Barlow Condensed' | 'Barlow Semi Condensed' | 'Archivo' | 'Archivo Black' | 'Inter Tight';
 

@@ -39,6 +39,35 @@ def logo(path, size=(800, 800), mode='RGBA', mark=0.8, colour=(240, 240, 240, 25
 
 BASE = ['--name', 'Kestrel Bay College Basketball', '--short', 'KB', '--type', 'academy', '--tone', 'school']
 
+class WaveF(unittest.TestCase):
+    """Wave F polishmg: opt-in league / school types, Talvero fixed variant (amber accent, supersedes)"""
+    def test_league_and_school_types(self):
+        for kind, eyebrow in (('league', 'League tactics'), ('school', 'School basketball programme')):
+            rc, pf, d = run('--name', 'Ostrava Pine Basketball', '--short', 'OP', '--type', kind, '--colors', '#1D2B6B,#F2C14E', '--id', f'DEMO_T_{kind.upper()}')
+            self.assertEqual(rc, 0, pf['findings'])
+            self.assertEqual(pf['brand']['v2']['kind'], kind); self.assertEqual(pf['brand']['v2']['eyebrow'], eyebrow)
+            self.assertEqual(pf['tone'], ob.TONE_ALIASES.get(ob.TYPE_DEFAULT_TONE[kind], ob.TYPE_DEFAULT_TONE[kind]))
+            self.assertIn(f'not a real {kind}', open(os.path.join(d, 'preflight', f'DEMO_T_{kind.upper()}.preflight.md')).read())
+        self.assertEqual(ob.TYPE_DEFAULT_TONE['academy'], 'development')   # existing types unchanged
+
+    def test_school_demo_file_is_the_onboarding_output(self):
+        rc, pf, d = run(*BASE[:5], 'school', '--colors', '#123F35,#8FD3E8', '--id', 'DEMO_P10_E_SCHOOL', '--rival', 'VIS')
+        self.assertEqual(rc, 0, pf['findings'])
+        self.assertEqual(json.load(open(os.path.join(d, 'DEMO_P10_E_SCHOOL.json'))),
+                         json.load(open(os.path.join(ROOT, 'template', 'src', 'lab', 'brands', 'DEMO_P10_E_SCHOOL.json'))))
+
+    def test_talvero_original_fails_red_and_v2_passes(self):
+        common = ['--name', 'Talvero Rise Academy', '--short', 'TR', '--type', 'academy', '--tone', 'development', '--rival', 'DEV', '--floor', 'ash']
+        rc, pf, _ = run(*common, '--colors', '#FFF6EA,#D9531A,#1E1E24', '--id', 'DEMO_P10_B_ACADEMY')
+        self.assertEqual(rc, 2); self.assertIn('accent_vs_error', codes(pf, 'ERROR'))
+        rc, pf, d = run(*common, '--colors', '#FFF6EA,#B86E00,#1E1E24', '--id', 'DEMO_P10_B_ACADEMY_V2', '--supersedes', 'DEMO_P10_B_ACADEMY')
+        self.assertEqual(rc, 0, pf['findings']); self.assertEqual(pf['warnings'], 0)
+        self.assertNotIn('accent_vs_error', codes(pf))
+        b = json.load(open(os.path.join(d, 'DEMO_P10_B_ACADEMY_V2.json')))
+        self.assertEqual(b['supersedes'], 'DEMO_P10_B_ACADEMY')
+        self.assertEqual(b, json.load(open(os.path.join(ROOT, 'template', 'src', 'lab', 'brands', 'DEMO_P10_B_ACADEMY_V2.json'))))
+
+
 class Good(unittest.TestCase):
     def test_good_two_colours_full_chain(self):
         rc, pf, d = run(*BASE, '--colors', '#123F35,#8FD3E8', '--id', 'DEMO_T_GOOD', '--ts')
@@ -127,8 +156,8 @@ class Bad(unittest.TestCase):
             rc, pf, _ = run(*BASE, '--colors', cols); self.assertEqual(rc, 2, cols)
         rc, pf, _ = run('--name', 'Xy Test', '--short', 'TOOLONG', '--type', 'academy', '--colors', '#123F35')
         self.assertIn('bad_short', codes(pf, 'ERROR'))
-        rc, pf, _ = run(*BASE[:5], 'league', '--colors', '#123F35')
-        self.assertEqual(rc, 2)   # type must be club | academy | federation | brand
+        rc, pf, _ = run(*BASE[:5], 'stadium', '--colors', '#123F35')
+        self.assertEqual(rc, 2)   # type must be club | academy | federation | brand | league | school
 
     def test_logo_problems(self):
         t = tempfile.mkdtemp()
