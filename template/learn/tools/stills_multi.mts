@@ -7,7 +7,7 @@ import {bundle} from '@remotion/bundler';
 import {renderStill, selectComposition} from '@remotion/renderer';
 
 const jobs = JSON.parse(fs.readFileSync(process.argv[2], 'utf8')) as {props: string; t: number; out: string}[];
-const serveUrl = await bundle({entryPoint: path.resolve('src/index.ts')});
+const serveUrl = await bundle({entryPoint: path.resolve('src/index.ts'), ...(process.env.PUBLIC_DIR ? {publicDir: process.env.PUBLIC_DIR} : {})});
 const browserExecutable = '/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell';
 const chromiumOptions = {gl: 'swangle' as const};
 for (const j of jobs) {
