@@ -1,7 +1,7 @@
 # E2A INNOVATION LAB: estado centralizado
 
 > Registro único para Claude y ChatGPT. Fuente: Master Prompt V001 del propietario (19 dic 2026, 18:35 UTC).
-> Última actualización: **2026-12-19 ~22:00 UTC** (revisión de recuperación + Lote 2: D02 marca blanca 3D, A2b gate).
+> Última actualización: **2026-12-20 ~22:00 UTC** (sesión autónoma de 8 h, oleadas A–D: ver §10 y `SESSION_2026-12-20_INFORME_FINAL.md`).
 > Regla de este archivo: solo se marca algo como hecho si hay evidencia (commit, archivo, test o render). Lo no verificado se dice.
 
 ## 0. Dónde está todo (léelo primero)
@@ -11,6 +11,7 @@
 | **Código del Lab** | repo `e2abasketball-droid/e2a-tiktok-media`, rama **`claude/project-thread-r27ykq`** (NO en `main`, sin PR) | Sí, si se abre esa rama (por defecto el conector mira `main`) |
 | Este estado + evidencias | `docs/innovation-lab/` en esa misma rama; copia en el Knowledge Hub (rama `claude/project-thread-r27ykq`, PR a `main`) | Sí |
 | Vídeos, previews, informes privados | carpeta privada del proyecto Claude `/mnt/project-files/E2A_INNOVATION_LAB/` (START_HERE, BACKLOG.json, RUN_LOG, NEXT_ACTION, checkpoints, A_…G_) | **No** (no está en GitHub; los MP4 no se suben a un repo público) |
+| **Showroom privado (20 dic)** | Artifact privado: https://claude.ai/artifact/VyPva5ddojE7hhqwwLifZm (originales en `SHOWROOM/` de la carpeta privada) | No (privado del propietario) |
 | Prototipo interactivo | Artifact privado "Read the Defense": https://claude.ai/artifact/Sas3K9tR3zhBc7P4stVcnw | No (privado del propietario) |
 
 Por qué ChatGPT no lo encontraba: todo el código está en una rama `claude/*` sin fusionar y los entregables visuales están en la carpeta
@@ -159,3 +160,18 @@ Nada de esto está publicado. 0 créditos de ElevenLabs. Metricool solo en lectu
 
 **Sincronización:** commits `00d9dc54` y `9a7760ce` empujados a `origin/claude/project-thread-r27ykq`. Sin PR, sin fusiones, sin
 publicaciones, 0 créditos, 0 €.
+
+## 10. Sesión autónoma de 8 h (20 dic 2026, 18:08 UTC →): oleadas A–D
+Informe completo con tablas: `docs/innovation-lab/SESSION_2026-12-20_INFORME_FINAL.md`. Commit final **423b3ccb** (empujado).
+Pruebas al cierre: 431 pytest pasan (+1 fallo previo del narrador), 19+19+6 JS, test-stable-marker, `tsc` 0 errores.
+
+| Oleada | Ramas `lab/*` integradas | Qué dejó (docs de cada una en `docs/innovation-lab/<área>/`) |
+|---|---|---|
+| A | ball, audio, camera, mg, qc, playbook, vi3d, client, overlay | Ball State V2 + FIBA pasos; audio_qc2 (duck/rank) + 8 plantillas; smart_camera; 26 MG; qc2 + 28 regresiones; board→play; VI3D; Brand Engine v2 + 4 marcas; causa raíz del parpadeo + `episode.stableOverlays` |
+| B | integ, factory, anim, research | `shot.vi` en Tactical3D + project3d.ts; Video Factory (12 puertas); Motion V5 (`play.motionV5` en rig.ts); pose / motion matching / decision_sim |
+| C | playfix, vi2, factory2, cine2, decision | falso positivo de bote corregido + jugadas `*-v2`; analytics2 (PnR, rotaciones, espaciado), labelLayout, budget; portada Anton, SRT, MG, benchmark; cut_planner + 16:9; decision_sim v2 (no default) + rtd_check |
+| D | integ2, anim2, pb2v, client2 | `shot.vi.deoverlap/budget`; feasible.py + lint_play.py + jugadas `*-v3`; pb2v.py (pizarra→vídeo); onboard_brand.py + pitch_pack.py + marca E_SCHOOL |
+
+Todo opt-in; sin marcas, salida idéntica (Tactical3D comprobado píxel a píxel, rig.ts por sha). Ningún máster, jugada aprobada,
+default de producción, tarea programada o publicación tocados. 0 créditos, 0 €.
+Próxima acción y decisiones: §6–§7 del informe final y `NEXT_ACTION.md` en la carpeta privada.
