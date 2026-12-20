@@ -38,6 +38,12 @@ ASPECTS = {'9:16': 1080 / 1920, '16:9': 1920 / 1080}
 # (left, right, top, bottom) margins as fractions of the frame. 9:16 = SAFE2 of v2_lib (IG action rail right, one title
 # line top, caption/subtitle zone bottom); 16:9 = YouTube/Learn lower-third + title.
 SAFE = {'9:16': (0.04, 0.10, 0.17, 0.19), '16:9': (0.05, 0.05, 0.10, 0.14)}
+# 16:9 for E2A Learn / YouTube: 5 % title-safe sides; top 10 % = YouTube title/channel overlay while paused or hovered; bottom
+# 14 % = player controls + progress bar + closed captions. Frame height per aspect (player px / height % are measured on it).
+FRAME_H = {'9:16': 1920, '16:9': 1080}
+# cine2 v2 (size-aware): RELAXED margins a context subject (rim, screener, far receiver) may use when the strict safe area would
+# make the key players smaller than the target. Still clear of the IG rail / YouTube controls, never outside the frame.
+SAFE_RELAXED = {'9:16': (0.02, 0.08, 0.10, 0.12), '16:9': (0.02, 0.02, 0.05, 0.09)}
 # camera families: (yaws, pitches, fovs). Approved = elevated tactical + player-height (06-cameras.md / visual standard v1);
 # the rest are experiments, only searched with --experiments.
 FAMILIES = {
@@ -101,13 +107,18 @@ class Track:
         return self.f[i].get('h')
 
 
-def roles(play, t0, t1):
-    """role -> player ids that are required for the whole range (from the play's own actions)"""
+def roles(play, t0, t1, action_screens=False):
+    """role -> player ids that are required for the whole range (from the play's own actions).
+    action_screens (cine2, opt-in): screeners also from per-player actions of type 'screen' overlapping the range."""
     r = {'receiver': [], 'shooter': [], 'screener': [], 'passer': []}
+    if action_screens:
+        for pid, acts in sorted((play.get('actions') or {}).items()):
+            if any(a.get('type') == 'screen' and a.get('to', 0) >= t0 and a.get('from', 0) <= t1 for a in acts):
+                r['screener'].append(pid)
     for a in play.get('ball', []):
         if a.get('type') == 'pass' and a['t1'] >= t0 and a['t0'] <= t1:
             r['receiver'].append(a['to']); r['passer'].append(a['from'])
-        if a.get('type') == 'shot' and a['t1'] >= t0 and a['t0'] <= t1:
+        if a.get('type') in (('shot', 'layup') if action_screens else ('shot',)) and a['t1'] >= t0 and a['t0'] <= t1:
             r['shooter'].append(a['player'])
     for s in play.get('screens', []) or []:
         r['screener'] += [x for x in s.get('screeners', []) if x]
@@ -122,6 +133,11 @@ def subject_points(spec, trk, rl, pt, t0):
             b = trk.ball(pt); out.append(('ball', [b, (b[0], b[1], b[2] + 0.12), (b[0], b[1], max(0.0, b[2] - 0.12))]))
         elif s == 'rim':
             out.append(('rim', list(RIM_PTS)))
+        elif s == 'live':
+            # cine2 v2 core: players a pass/shot is about to reach or has just reached (receiver from release-1.0 s to catch+0.3 s,
+            # shooter from release-0.8 s to the end of the flight); the rest of the range they are context, not core
+            for pid in live_players(trk.play, pt) if getattr(trk, 'play', None) else []:
+                out.append(('live:' + pid, body_pts(trk.pos(pid, pt), trk.heights.get(pid, 1.95))))
         elif s == 'handler':
             h = trk.holder(max(pt, t0))
             if h:
@@ -141,6 +157,28 @@ def subject_points(spec, trk, rl, pt, t0):
     return res
 
 
+def live_players(play, pt):
+    ids = []
+    for a in play.get('ball', []):
+        if a.get('type') == 'pass' and a['t0'] - 1.0 <= pt <= a['t1'] + 0.3:
+            ids.append(a['to'])
+        if a.get('type') in ('shot', 'layup') and a['t0'] - 0.8 <= pt <= a['t1']:
+            ids.append(a['player'])
+    return list(dict.fromkeys(ids))
+
+
+def player_h(o, spec_pts, aspect):
+    """on-screen height (fraction of frame height) of each player subject: (head - feet) / 2 in ndc"""
+    out = []
+    for name, pts in spec_pts:
+        if name in ('ball', 'rim') or len(pts) < 2:
+            continue
+        a, b = project(o, pts[0], aspect), project(o, pts[1], aspect)
+        if a[2] > 0 and b[2] > 0:
+            out.append(abs(b[1] - a[1]) / 2)
+    return out
+
+
 def safe_fn(aspect_key, title_until=0.0, title_top=0.25, safe=None):
     base = tuple(safe) if safe else SAFE[aspect_key]
     def f(lt):
@@ -156,11 +194,14 @@ def _ndc_box(safe):
     return -1 + 2 * l, 1 - 2 * r, -1 + 2 * b, 1 - 2 * t
 
 
-def verify(keys, remap, dur, trk, play, spec, aspect_key='9:16', safe_at=None, fps=30, t0=None):
-    """re-project every output frame through the blended camera (same blend as camera3d.ts camera3At)."""
+def verify(keys, remap, dur, trk, play, spec, aspect_key='9:16', safe_at=None, fps=30, t0=None, core=None, action_screens=False):
+    """re-project every output frame through the blended camera (same blend as camera3d.ts camera3At).
+    core (cine2, optional): subject spec that must stay in the strict safe area (reported as pct_core_out_safe)."""
     aspect = ASPECTS[aspect_key]
+    HF = FRAME_H.get(aspect_key, H_PX)
+    hpct, hmin, core_out = [], [], 0
     safe_at = safe_at or safe_fn(aspect_key)
-    rl = roles(play, remap[0][1], remap[-1][1])
+    rl = roles(play, remap[0][1], remap[-1][1], action_screens)
     t0 = remap[0][1] if t0 is None else t0
     n = int(round(dur * fps))
     out_safe = out_frame = occluded = 0
@@ -191,7 +232,7 @@ def verify(keys, remap, dur, trk, play, spec, aspect_key='9:16', safe_at=None, f
             if name == 'rim' and not f_out:
                 rim_vis += 1
             if name not in ('ball', 'rim') and len(pr) >= 2:
-                px.append(abs(pr[1][1] - pr[0][1]) / 2 * H_PX)
+                px.append(abs(pr[1][1] - pr[0][1]) / 2 * HF)
                 boxes.append((min(q[0] for q in pr), max(q[0] for q in pr), min(q[1] for q in pr), max(q[1] for q in pr)))
         # occlusion: two required players whose screen boxes overlap > 40 % of the smaller one
         occ = False
@@ -203,6 +244,14 @@ def verify(keys, remap, dur, trk, play, spec, aspect_key='9:16', safe_at=None, f
                     occ = True
         occluded += occ
         out_safe += bad_s; out_frame += bad_f
+        sp = subject_points(spec, trk, rl, pt, t0)
+        hs = player_h(o, sp, aspect)
+        if hs:
+            hpct += hs; hmin.append(min(hs))
+        if core:
+            for name, pts in subject_points(core, trk, rl, pt, t0):
+                if any((q := project(o, p, aspect))[2] <= 0 or q[0] < x0 or q[0] > x1 or q[1] < y0 or q[1] > y1 for p in pts):
+                    core_out += 1; break
         if allp:
             bw = (max(q[0] for q in allp) - min(q[0] for q in allp)) / max(1e-6, x1 - x0)
             bh = (max(q[1] for q in allp) - min(q[1] for q in allp)) / max(1e-6, y1 - y0)
@@ -223,7 +272,10 @@ def verify(keys, remap, dur, trk, play, spec, aspect_key='9:16', safe_at=None, f
             'fill_mean': round(sum(fills) / max(1, len(fills)), 3), 'pct_occluded': round(100.0 * occluded / max(1, n), 1),
             'cam_height_min_m': round(zmin, 2),
             'cam_speed_max_mps': round(vmax, 2), 'ang_speed_max_dps': round(wmax, 1), 'zoom_rate_max_per_s': round(zmax, 3),
-            'fov_values': sorted(fovs), 'digital_zoom': len(fovs) > 1}
+            'fov_values': sorted(fovs), 'digital_zoom': len(fovs) > 1,
+            'player_h_pct_median': round(100 * sorted(hpct)[len(hpct) // 2], 2) if hpct else 0,
+            'player_h_pct_min_p10': round(100 * sorted(hmin)[len(hmin) // 10], 2) if hmin else 0,
+            'pct_core_out_safe': round(100.0 * core_out / max(1, n), 2) if core else None}
 
 
 # --------------------------------------------------------------------------------------------- solver
@@ -282,9 +334,14 @@ def _simplify(keys, tol_m=0.06, tol_d=0.015):
 
 
 def solve_candidate(trk, play, spec, remap, dur, yaw, pitch, fov, aspect_key, safe_at, key_dt=0.5, vmax=1.2, zoom_rate=0.10,
-                    fps=30, max_iter=10, dmax=40.0):
+                    fps=30, max_iter=10, dmax=40.0, size_target=None, core=None, action_screens=False):
+    """size_target=None: v1 (every subject in the strict safe area, distance as small as that allows).
+    size_target=0.06 (cine2 v2, size-aware): per key, if the smallest key player would be < size_target of the frame height, first
+    allow the RELAXED margins, then keep only `core` subjects strict and stop widening at the distance that gives size_target
+    (never closer than what holds the core). The repair loop then guards the core only."""
     aspect = ASPECTS[aspect_key]
-    rl = roles(play, remap[0][1], remap[-1][1])
+    rl = roles(play, remap[0][1], remap[-1][1], action_screens)
+    guard = core if size_target else spec
     t0 = remap[0][1]
     nk = max(1, int(math.ceil(dur / key_dt)))
     lts = [min(dur, i * dur / nk) for i in range(nk + 1)]
@@ -299,6 +356,8 @@ def solve_candidate(trk, play, spec, remap, dur, yaw, pitch, fov, aspect_key, sa
         # safe area of the strictest moment of the window (title band)
         sa = max((safe_at(a), safe_at(lk), safe_at(b)), key=lambda s: s[2])
         o = fit_orbit(pts, yaw, pitch, fov, aspect, safe=sa, z=0.6, dmin=5.0, dmax=dmax)
+        if size_target:
+            o = _size_aware(o, trk, play, spec, core, rl, remap, t0, a, lk, b, yaw, pitch, fov, aspect, aspect_key, sa, size_target, dmax)
         ideal.append(o)
     dts = [lts[i + 1] - lts[i] for i in range(nk)]
     bump = [1.0] * len(lts)
@@ -311,8 +370,10 @@ def solve_candidate(trk, play, spec, remap, dur, yaw, pitch, fov, aspect_key, sa
         keys = _simplify(dense)
         if len(keys) > 1:
             keys[0].pop('ease', None)
-        rep = verify(keys, remap, dur, trk, play, spec, aspect_key, safe_at, fps)
-        if rep['pct_out_safe'] == 0 or it == max_iter - 1:
+        rep = verify(keys, remap, dur, trk, play, spec, aspect_key, safe_at, fps, core=core if size_target else None,
+                     action_screens=action_screens)
+        gate = rep['pct_core_out_safe'] if size_target else rep['pct_out_safe']
+        if gate == 0 or it == max_iter - 1:
             return keys, rep, it + 1
         # repair: widen the keys around every failing frame (find them cheaply at 10 Hz)
         hit = set()
@@ -321,12 +382,41 @@ def solve_candidate(trk, play, spec, remap, dur, yaw, pitch, fov, aspect_key, sa
             pt = remap_pt(remap, lt)
             o = cam_at(play, keys, lt, pt)
             x0, x1, y0, y1 = _ndc_box(safe_at(lt))
-            for _, ps in subject_points(spec, trk, rl, pt, t0):
+            for _, ps in subject_points(guard, trk, rl, pt, t0):
                 if any((q := project(o, p, aspect))[2] <= 0 or q[0] < x0 or q[0] > x1 or q[1] < y0 or q[1] > y1 for p in ps):
                     k = min(nk - 1, int(lt / (dur / nk))); hit.update((k, k + 1)); break
         for k in hit or range(len(lts)):
             bump[k] *= 1.05
     return keys, rep, max_iter
+
+
+def _size_aware(o, trk, play, spec, core, rl, remap, t0, a, lk, b, yaw, pitch, fov, aspect, aspect_key, sa, target, dmax):
+    pt = remap_pt(remap, lk)
+    hs = player_h(o, subject_points(spec, trk, rl, pt, t0), aspect)
+    if not hs or min(hs) >= target:
+        return o
+    d_target = o['dist'] * min(hs) / target          # on-screen height ~ 1 / distance
+    win = []
+    tt = a
+    while tt <= b + 1e-9:
+        win.append(remap_pt(remap, tt)); tt += 0.1
+    allp = [p for q in win for _, ps in subject_points(spec, trk, rl, q, t0) for p in ps]
+    rx = SAFE_RELAXED[aspect_key]
+    rel = (rx[0], rx[1], max(rx[2], sa[2] - (SAFE[aspect_key][2] - rx[2])), rx[3])  # a title band stays a band
+    o_rel = fit_orbit(allp, yaw, pitch, fov, aspect, safe=rel, z=0.6, dmin=5.0, dmax=dmax)
+    if o_rel['dist'] <= d_target:
+        return o_rel
+    corep = [p for q in win for _, ps in subject_points(core, trk, rl, q, t0) for p in ps]
+    if not corep:
+        return o_rel
+    o_core = fit_orbit(corep, yaw, pitch, fov, aspect, safe=sa, z=0.6, dmin=5.0, dmax=dmax)
+    D = min(o_rel['dist'], max(o_core['dist'], d_target))
+    # prefer the target centred on everything (smooth path, context as visible as possible) when the core still fits there
+    o_all = fit_orbit(allp, yaw, pitch, fov, aspect, safe=rel, z=0.6, dmin=D, dmax=D + 1e-6)
+    x0, x1, y0, y1 = _ndc_box(sa)
+    if all((q := project(o_all, p, aspect))[2] > 0 and x0 <= q[0] <= x1 and y0 <= q[1] <= y1 for p in corep):
+        return o_all
+    return fit_orbit(corep, yaw, pitch, fov, aspect, safe=sa, z=0.6, dmin=D, dmax=D + 1e-6)
 
 
 def score(rep, family, prefer):
@@ -339,14 +429,22 @@ def score(rep, family, prefer):
 
 
 def solve(play, t0, t1, dur=None, aspect='9:16', action='kickout', subjects=None, families=None, experiments=False,
-          title_until=0.0, title_top=0.25, safe=None, key_dt=0.5, vmax=1.2, zoom_rate=0.10, fps=30, verbose=False, pick='family'):
+          title_until=0.0, title_top=0.25, safe=None, key_dt=0.5, vmax=1.2, zoom_rate=0.10, fps=30, verbose=False, pick='family',
+          size_target=None, core='ball,handler,live', remap=None, yaws=None, action_screens=False):
+    """cine2 opt-in extras (defaults = v1 behaviour): size_target (v2 size-aware, fraction of frame height for the smallest key
+    player), core (subjects that stay strict in v2), remap (non-linear [[lt, pt], ...]), yaws (override the family's yaws, e.g. for
+    the 180-degree rule), action_screens (screeners from per-player 'screen' actions)."""
     pj, ppath = load_play(play) if isinstance(play, str) else (play, None)
     if ppath is None:
         raise ValueError('pass a play id or path (the engine dump needs the file)')
     trk = Track(dump_frames(ppath))
+    trk.play = pj
+    if remap:
+        dur = remap[-1][0]; t0, t1 = remap[0][1], remap[-1][1]
     dur = dur or (t1 - t0)
-    remap = [[0, t0], [dur, t1]]
+    remap = remap or [[0, t0], [dur, t1]]
     spec = (subjects or ACTIONS[action][0]).split(',') if isinstance(subjects or '', str) else subjects
+    core_l = core.split(',') if isinstance(core, str) else core
     prefer = list(ACTIONS.get(action, ACTIONS['kickout'])[1])
     fams = families or [k for k, v in FAMILIES.items() if v['approved'] or experiments]
     safe_at = safe_fn(aspect, title_until, title_top, safe)
@@ -354,23 +452,44 @@ def solve(play, t0, t1, dur=None, aspect='9:16', action='kickout', subjects=None
     best = None
     for fam in fams:
         F = FAMILIES[fam]
-        for yaw in F['yaws']:
+        for yaw in (yaws if yaws is not None else F['yaws']):
             for pitch in F['pitches']:
                 for fov in F['fovs']:
-                    keys, rep, its = solve_candidate(trk, pj, spec, remap, dur, yaw, pitch, fov, aspect, safe_at, key_dt, vmax, zoom_rate, fps)
-                    sc = score(rep, fam, prefer)
+                    keys, rep, its = solve_candidate(trk, pj, spec, remap, dur, yaw, pitch, fov, aspect, safe_at, key_dt, vmax, zoom_rate, fps,
+                                                     size_target=size_target, core=core_l, action_screens=action_screens)
+                    if size_target:
+                        # v2 never does worse than v1 of the same candidate: when the strict (v1) camera already scores better
+                        # under the v2 objective (e.g. the core itself forces the width), keep it
+                        k1, r1, i1 = solve_candidate(trk, pj, spec, remap, dur, yaw, pitch, fov, aspect, safe_at, key_dt, vmax, zoom_rate, fps,
+                                                     action_screens=action_screens)
+                        r1 = verify(k1, remap, dur, trk, pj, spec, aspect, safe_at, fps, core=core_l, action_screens=action_screens)
+                        if score_v2(r1, size_target) > score_v2(rep, size_target):
+                            keys, rep, its = k1, r1, i1
+                    sc = score(rep, fam, prefer) if not size_target else score_v2(rep, size_target)
                     # family rule: the action's preferred approved family wins unless it cannot hold the subjects
                     # (pick='best' compares across families on the score alone)
-                    rank = (rep['pct_out_safe'] == 0, (len(prefer) - prefer.index(fam)) if (pick == 'family' and fam in prefer) else 0, sc)
-                    row = {'family': fam, 'approved': F['approved'], 'yaw': yaw, 'pitch': pitch, 'fov': fov, 'keys': len(keys), 'iters': its,
-                           'score': sc, **{k: rep[k] for k in ('pct_out_safe', 'player_px_mean', 'fill_mean', 'pct_occluded', 'cam_height_min_m', 'cam_speed_max_mps', 'zoom_rate_max_per_s')}}
+                    gate = rep['pct_core_out_safe'] == 0 if size_target else rep['pct_out_safe'] == 0
+                    rank = (gate, (len(prefer) - prefer.index(fam)) if (pick == 'family' and fam in prefer) else 0, sc)
+                    row = {'mode': 'v2' if size_target else 'v1', 'family': fam, 'approved': F['approved'], 'yaw': yaw, 'pitch': pitch, 'fov': fov, 'keys': len(keys), 'iters': its,
+                           'score': sc, **{k: rep[k] for k in ('pct_out_safe', 'player_px_mean', 'fill_mean', 'pct_occluded', 'cam_height_min_m', 'cam_speed_max_mps', 'zoom_rate_max_per_s', 'player_h_pct_median', 'player_h_pct_min_p10', 'pct_core_out_safe')}}
                     table.append(row)
                     if verbose:
                         print(json.dumps(row))
                     if best is None or rank > best[0]:
                         best = (rank, keys, rep, row)
     return {'keys': best[1], 'report': best[2], 'chosen': best[3], 'candidates': sorted(table, key=lambda r: -r['score']),
-            'subjects': spec, 'roles': roles(pj, t0, t1), 'remap': remap, 'dur': dur, 'aspect': aspect, 'action': action}
+            'subjects': spec, 'core': core_l if size_target else None, 'roles': roles(pj, t0, t1, action_screens), 'remap': remap, 'dur': dur, 'aspect': aspect, 'action': action}
+
+
+def score_v2(rep, target):
+    """v2: core strict is the gate; then the smallest key player against the target, then how many frames the context leaves the
+    strict safe area, then calm"""
+    short = max(0.0, 100 * target - rep['player_h_pct_min_p10'])
+    s = 10 * rep['player_h_pct_median'] - 40 * short - 0.6 * rep['pct_out_safe'] - 2.0 * rep['cam_speed_max_mps'] - 40 * rep['zoom_rate_max_per_s']
+    s -= 1000.0 * (rep['pct_core_out_safe'] or 0) + 0.5 * rep['pct_occluded'] + 5.0 * rep['pct_out_frame']
+    if rep['cam_height_min_m'] < 0.8:
+        s -= 500.0
+    return round(s, 2)
 
 
 # --------------------------------------------------------------------------------------------- CLI
@@ -396,6 +515,8 @@ def main():
     s.add_argument('--title-until', type=float, default=0.0); s.add_argument('--title-top', type=float, default=0.25)
     s.add_argument('--vmax', type=float, default=1.2, help='max target speed m/s'); s.add_argument('--zoom-rate', type=float, default=0.10, help='max |dlog dist|/s')
     s.add_argument('--pick', default='family', choices=['family', 'best'], help="family: action's preferred family first; best: score only")
+    s.add_argument('--size-target', type=float, help='cine2 v2: min key-player height as a fraction of frame height (e.g. 0.06)')
+    s.add_argument('--core', default='ball,handler,live', help='v2: subjects that stay in the strict safe area')
     s.add_argument('--out'); s.add_argument('-v', action='store_true')
     v = sub.add_parser('verify'); v.add_argument('--props', required=True); v.add_argument('--shot'); v.add_argument('--subjects', default='ball,handler,receiver,rim')
     v.add_argument('--aspect', default='9:16', choices=list(ASPECTS)); v.add_argument('--title-until', type=float, default=0.0)
@@ -403,8 +524,13 @@ def main():
     a = ap.parse_args()
     if a.cmd == 'solve':
         r = solve(a.play, a.t0, a.t1, a.dur, a.aspect, a.action, a.subjects, a.families.split(',') if a.families else None, a.experiments,
-                  a.title_until, a.title_top, None, vmax=a.vmax, zoom_rate=a.zoom_rate, verbose=a.v, pick=a.pick)
+                  a.title_until, a.title_top, None, vmax=a.vmax, zoom_rate=a.zoom_rate, verbose=a.v, pick=a.pick,
+                  size_target=a.size_target, core=a.core)
         print('chosen', json.dumps(r['chosen'])); print('verify', json.dumps(r['report']))
+        if a.size_target:
+            if a.out:
+                json.dump(r, open(a.out, 'w'), indent=1)
+            sys.exit(0 if r['report']['pct_core_out_safe'] == 0 else 1)
         if a.out:
             json.dump(r, open(a.out, 'w'), indent=1)
         sys.exit(0 if r['report']['pct_out_safe'] == 0 else 1)
