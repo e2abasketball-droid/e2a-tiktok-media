@@ -125,3 +125,6 @@ O5's screen → roll in `horns-rp-a-help`, and two separate 2.7 s clips (`clip_b
 540x960, V3.3 athletes). The difference is timing: in V5 O5 is already striding at 6.1 s and builds speed instead of
 exploding out of the screen at 6.0 s. At player height the defender X5 partly hides O5 around 6.2 s; the overhead strip
 reads better. This is a short visual check, not an owner review.
+
+## Next step (Wave D): generator-side feasibility
+See `GENERATOR_RULES.md`: `tools/lab/motion/feasible.py` (plan a move before writing it), `lint_play.py` (infeasible segments + fixes), v3 fixes.
