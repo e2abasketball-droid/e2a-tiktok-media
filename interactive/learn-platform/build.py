@@ -46,6 +46,10 @@ AUDIENCES = {  # audience tags used in the lesson files -> fallback learning pat
     'young players': ('Young players', 'players', 'all'), 'point guards': ('Point guards', 'players', 'guards'),
     'advanced players': ('Advanced players', 'players', 'all'), 'youth coaches': ('Youth coaches', 'coaches', 'all'),
     'advanced coaches': ('Advanced coaches', 'coaches', 'all'),
+    'wings': ('Wings', 'players', 'wings'), 'bigs': ('Bigs', 'players', 'bigs'),
+    'pick and roll': ('Pick and roll', 'players', 'all'), 'man defense': ('Man-to-man defense', 'players', 'all'),
+    'zone attack': ('Zone attack', 'players', 'all'), 'zone defense': ('Zone defense', 'players', 'all'),
+    'press break': ('Press break', 'players', 'all'), 'press defense': ('Press defense', 'players', 'all'),
 }
 POSITIONS = ['guards', 'wings', 'bigs']
 PATH_POSITIONS = POSITIONS + ['all']
@@ -90,6 +94,18 @@ class V:
             seen.add(iid); out.append(it)
         return out
 
+
+# V004 integration: Basketball IQ concept tags -> concept library ids (docs/e2a-learn/content/concepts.json).
+IQ_CONCEPT_ALIASES = {
+    'pnr-reads': 'pnr-offense-reads', 'pnr-drop': 'pnr-coverages', 'pnr-blitz': 'pnr-coverages',
+    'pnr-coverage': 'pnr-coverages', 'pnr-hedge': 'pnr-coverages', 'pnr-level': 'pnr-coverages',
+    'pnr-switch': 'pnr-coverages', 'pnr-ice': 'pnr-coverages', 'help-defense': 'help-rotation',
+    'rotations': 'help-rotation', 'drive-and-kick': 'spacing-drive-kick', 'spacing': 'spacing-drive-kick',
+    'switching': 'scram-switch', 'zone-offense': 'zone-attack-principles', 'high-post': 'zone-attack-principles',
+    'skip-pass': 'zone-attack-principles', 'overload': 'zone-attack-principles', 'press-break': 'press-break-principles',
+    'screens': 'off-ball-screens-offense', 'zone-defense': 'zone-defense-principles',
+    'press-defense': 'press-traps-rotations', 'off-ball': 'off-ball-cuts', 'backdoor': 'off-ball-cuts',
+}
 
 def tc(t):
     return f"{int(t // 60)}:{int(t % 60):02d}"
@@ -343,7 +359,18 @@ def build(registry, lessons, chapters, iq, svg_dir, content=None):
         diff = q.get('difficulty')
         if diff not in (1, 2, 3):
             v.err(f'{sid}: difficulty must be 1, 2 or 3')
-        concepts = ref_concepts(sid, q.get('concepts', []))
+        raw = q.get('concepts', [])
+        if items['concepts'] is not None:
+            # IQ uses its own short tags; map them to concept-library ids (explicit table, no fuzzy matching).
+            mapped = []
+            for c in raw if isinstance(raw, list) else []:
+                m = c if c in co else IQ_CONCEPT_ALIASES.get(c)
+                if m is None:
+                    v.warn(f'{sid}: IQ tag {c!r} has no concept in concepts.json (kept as tag only)')
+                elif m not in mapped:
+                    mapped.append(m)
+            raw = mapped
+        concepts = ref_concepts(sid, raw)
         iq_out.append({'id': sid, 'situation': q.get('situation', ''), 'prompt': q.get('prompt', ''), 'episode': ep,
                        'level': diff, 'mode': q.get('mode') or ('Defense read' if q.get('side') == 'defense' else 'Offense read'),
                        'mode_source': 'mode' if q.get('mode') else 'side', 'concepts': concepts})

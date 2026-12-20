@@ -97,13 +97,15 @@ async function sweep(browser, base, tag) {
 
 async function realEmptyStates(browser) {
   const { ctx, page } = await newPage(browser, VIEWPORTS.desktop);
-  for (const [route, file] of [['concepts', 'concepts.json'], ['glossary', 'glossary.json'], ['assessments', 'assessments.json']]) {
+  // The real build now carries the content files: pages must show content, not the "missing file" state.
+  for (const [route, title] of [['concepts', 'Concept library'], ['glossary', 'Tactical glossary'], ['assessments', 'ssessment']]) {
     await go(page, REAL, route);
-    check(`real: ${route} labelled empty state`, (await page.textContent('main')).includes(file));
+    const txt = await page.textContent('main');
+    check(`real: ${route} shows content`, txt.includes(title) && !txt.includes('is not in this build') && !txt.includes('empty.'));
   }
   await go(page, REAL, 'paths');
-  check('real: paths fall back to lesson audiences', (await page.textContent('main')).includes('Auto paths') && (await page.$$('.path-card')).length === 5);
-  await go(page, REAL, 'lesson/E2AL-005');
+  check('real: curated paths from paths.json', !(await page.textContent('main')).includes('Auto paths') && (await page.$$('.path-card')).length === 10);
+  await go(page, REAL, 'lesson/E2AL-010');
   check('real: no-pack lesson empty state', (await page.textContent('main')).includes('Lesson pack not built yet'));
   await go(page, REAL, 'lesson/E2AL-999');
   check('real: unknown lesson empty state', (await page.textContent('main')).includes('No masterclass with id'));

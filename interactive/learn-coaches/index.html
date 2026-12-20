@@ -48,6 +48,7 @@
   .kpi span { color:var(--mute); font-size:14px; }
   .panel { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px; margin:12px 0; }
   .two { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:18px; }
+  .row > *, .two > * { min-width:0; } select, input { max-width:100%; }
   table { border-collapse:collapse; width:100%; font-size:14px; }
   th, td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
   th { color:var(--mute); font-weight:600; }
@@ -95,7 +96,7 @@
   footer { color:var(--mute); font-size:12px; text-align:center; padding:20px; border-top:1px solid var(--line); }
   #printable { display:none; }
   @media (max-width: 860px) {
-    .two { grid-template-columns:1fr; }
+    .two { grid-template-columns:minmax(0,1fr); }
     .ctrls { margin-left:0; width:100%; }
     .ctrls > div { flex:1 1 140px; }
     .ctrls select { width:100%; }

@@ -12,9 +12,30 @@ CH = json.loads((B.LEARN / 'pilot-resources' / 'chapters.json').read_text())
 IQ = json.loads(B.IQ_FILE.read_text())
 FIX = B.HERE / 'tests' / 'fixtures' / 'content'
 CONTENT = {k: json.loads((FIX / f'{k}.json').read_text()) for k in B.SCHEMAS}
+FX_CONCEPTS = {c['id'] for c in CONTENT['concepts']['concepts']}
 
 
-def run(reg=REG, les=LES, ch=CH, iq=IQ, content=None):
+def _fx_strip(les, iq):
+    """The real lessons/IQ reference the real concepts.json; fixture content only has a few fictional concepts,
+    so concept refs not in the fixture are dropped when a test runs against fixture content."""
+    les, iq = copy.deepcopy(les), copy.deepcopy(iq)
+    for l in les:
+        if 'concepts' in l:
+            l['concepts'] = [c for c in l['concepts'] if c in FX_CONCEPTS]
+    for q in iq.get('questions', []):
+        if 'concepts' in q:
+            q['concepts'] = [c for c in q['concepts'] if c in FX_CONCEPTS]
+    return les, iq
+
+
+LES_FX, IQ_FX = _fx_strip(LES, IQ)
+
+
+def run(reg=REG, les=None, ch=CH, iq=None, content=None):
+    if les is None:
+        les = LES if content is None else LES_FX
+    if iq is None:
+        iq = IQ if content is None else IQ_FX
     return B.build(copy.deepcopy(reg), copy.deepcopy(les), copy.deepcopy(ch), copy.deepcopy(iq), B.OUT,
                    copy.deepcopy(content) if content is not None else None)
 
@@ -154,7 +175,8 @@ class Content(unittest.TestCase):
         doc, err, _ = run()
         self.assertEqual(err, [])
         self.assertTrue(doc['sources']['paths_fallback'])
-        self.assertEqual(len(doc['paths']), 5)
+        used = {t for l in LES for t in l.get('paths', []) if t in B.AUDIENCES}
+        self.assertEqual(len(doc['paths']), len(used))
         p = doc['paths'][0]['steps']
         lv = {l['id']: B.LEVELS.index(l['level']) for l in LES}
         self.assertEqual([lv[s['lesson']] for s in p], sorted(lv[s['lesson']] for s in p))
@@ -171,13 +193,17 @@ class IQ_(unittest.TestCase):
         self.assertTrue(has(err, 'duplicate IQ') and has(err, 'difficulty must be'))
 
     def test_iq_mode_fallback_and_concepts(self):
-        iq = copy.deepcopy(IQ); iq['questions'][0]['mode'] = 'Decision'; iq['questions'][0]['concepts'] = ['fx-pnr-drop']
+        iq = copy.deepcopy(IQ_FX); iq['questions'][0]['mode'] = 'Decision'; iq['questions'][0]['concepts'] = ['fx-pnr-drop']
+        iq['questions'][1].pop('mode', None)  # IQ V3 sets a mode on every question: remove one to test the fallback
         doc, err, _ = run(iq=iq, content=CONTENT)
         self.assertEqual(err, [])
         self.assertEqual((doc['iq'][0]['mode'], doc['iq'][0]['concepts']), ('Decision', ['fx-pnr-drop']))
         self.assertIn(doc['iq'][1]['mode'], ('Offense read', 'Defense read'))
-        iq['questions'][0]['concepts'] = ['ghost']
-        self.assertTrue(has(run(iq=iq, content=CONTENT)[1], "unknown concept 'ghost'"))
+        iq['questions'][0]['concepts'] = ['ghost']  # IQ tags are loose: unknown ones are kept as tags, with a warning
+        doc, err, warn = run(iq=iq, content=CONTENT)
+        self.assertEqual(err, [])
+        self.assertEqual(doc['iq'][0]['concepts'], [])
+        self.assertTrue(has(warn, "IQ tag 'ghost' has no concept"))
 
 
 class Helpers(unittest.TestCase):
@@ -226,7 +252,11 @@ class Build(unittest.TestCase):
     def test_build_with_fixtures_writes_offline_html(self):
         with tempfile.TemporaryDirectory() as td:
             out = Path(td) / 'x.html'
-            code, log = self._main('--content', str(FIX), '--out', str(out), '--catalog', '-')
+            lp, iqp = Path(td) / 'lessons.json', Path(td) / 'iq.json'
+            lp.write_text(json.dumps({**json.loads((B.OUT / 'lessons.json').read_text()), 'lessons': LES_FX}))
+            iqp.write_text(json.dumps(IQ_FX))
+            code, log = self._main('--content', str(FIX), '--lessons', str(lp), '--svg-dir', str(B.OUT),
+                                   '--iq', str(iqp), '--out', str(out), '--catalog', '-')
             self.assertEqual(code, 0, log)
             html = out.read_text()
             self.assertLess(len(html.encode()), B.MAX_BYTES)
