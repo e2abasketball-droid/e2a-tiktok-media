@@ -5,7 +5,7 @@ scan/push cut at raw 7.95 s fell inside "Numbers?" (real word 7.90-8.30) and the
 (V002 8.07-8.30 s). V003 cuts ONLY at the midpoint of a real silence of the raw take (waveform < -45 dBFS for >= 0.2 s,
 `SIL`), checked against Scribe words of the actual file (voice/words-stt.json). Each chunk keeps >= 80 ms of silence on
 both sides of its words; nothing is time-stretched; the take is the V002 take (never regenerated)."""
-import json, os
+import os, json
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WORDS = json.load(open(os.path.join(HERE, 'voice', 'words-stt.json')))['words']
@@ -27,6 +27,9 @@ CH = [
     (mid(9), mid(10), 31.45, 'payoff'),    # Your job isn't just to get assists. It's to make everyone better.
 ]
 DUR = 37.0
+TRIAL = os.environ.get('PG3_TRIAL') == '1'
+if TRIAL:   # trial reel: the alternative hook line of the SAME take (raw 29.9-32.1) replaces the hook chunk; the rest is identical
+    CH[0] = (mid(10), 32.32, 0.40, 'hook-alt')    # The best point guards see what you don't.
 
 
 def edit_t(raw):
@@ -52,7 +55,7 @@ def edit_words():
         s, e = edit_t(w['start']), edit_t(w['end'])
         if s is not None and e is not None:
             out.append({'text': w['text'], 'start': s, 'end': e})
-    return out
+    return sorted(out, key=lambda w: w['start'])
 
 
 def wt(word, nth=1, end=False):

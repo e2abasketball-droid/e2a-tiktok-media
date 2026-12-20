@@ -65,7 +65,7 @@ def build(meta, plates, nosubs=False):
     def title(a, b, lines, accent=(), size=SZ):
         T.append({'from': r3(a), 'to': r3(b), 'lines': list(lines), 'accent': list(accent), 'y': Y, 'size': size})
     # V003: the image demonstrates the narration; text = 1-3 words per beat, one at a time
-    title(0.1, E('r01')[1] - 0.05, ['GREAT POINT GUARDS', 'SEE THE NEXT PLAY'], [1], 92)  # owner hook text, shown once
+    title(0.1, E('r01')[1] - 0.05, ['THE BEST POINT GUARDS', "SEE WHAT YOU DON'T"] if ED.TRIAL else ['GREAT POINT GUARDS', 'SEE THE NEXT PLAY'], [1], 92)  # owner hook text, shown once
     th, ts, tc = wt('help'), wt('spacing'), wt('clock')
     title(th - 0.05, ts - 0.05, ['HELP'], [0])
     title(ts - 0.05, tc - 0.05, ['SPACE'], [0])
@@ -89,7 +89,7 @@ def build(meta, plates, nosubs=False):
     title(wt('make') - 0.15, 35.85, ['MAKE EVERYONE', 'BETTER'], [1], 100)        # BETTER in gold
     chips = [{'from': 35.9, 'to': 36.95, 'text': 'FOLLOW FOR MORE EUROPEAN BASKETBALL', 'y': 1430, 'size': 36, 'plate': True}]
     words = ED.edit_words()
-    S = [] if nosubs else groups(words)
+    S = [] if nosubs else groups(words, maxw=9 if ED.TRIAL else 7)
     return {'fps': 30, 'duration': DUR, 'segs': segs, 'subsV4': S, 'titles': T, 'trails': [], 'marks': [], 'chips': chips,
             'bars': [], 'stamps': [], 'phases': [], 'clocks': clocks, 'badges': [], 'theme': THEME, 'previewTag': None,
             'previewAll': True, 'subY': 1480, 'typo': 'B'}
