@@ -1,0 +1,106 @@
+{
+ "slug": "help-timing",
+ "episode": 9,
+ "title": "E2A LEARN REEL - Help timing: stunt or commit (from E2AL-009)",
+ "track": "cine_a",
+ "drop_phrase": "Help too early and",
+ "payoff_phrase": "Stunt or commit",
+ "end_card": {
+  "lines": [
+   "STUNT",
+   "OR COMMIT?"
+  ],
+  "gold": [
+   1
+  ]
+ },
+ "keywords": [
+  "early",
+  "late",
+  "stunt.",
+  "commit",
+  "free,",
+  "three.",
+  "lane."
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "shot": "04-late",
+   "title": [
+    "TOO EARLY?",
+    "TOO LATE?"
+   ],
+   "gold": [
+    1
+   ],
+   "accent": "#E5483A",
+   "size": 96,
+   "focus_add": [
+    "X1"
+   ]
+  },
+  {
+   "id": "beat",
+   "anchor": "The ball handler beats",
+   "shot": "04-beat",
+   "chip": "THE HELPER SEES IT FIRST",
+   "focus_add": [
+    "X1"
+   ]
+  },
+  {
+   "id": "stunt",
+   "anchor": "A stunt",
+   "shot": "04-stunt",
+   "title": [
+    "STUNT"
+   ],
+   "chip": "ONE STEP IN \u00b7 THEN BACK"
+  },
+  {
+   "id": "commit",
+   "anchor": "When the drive is free",
+   "shot": "04-commit",
+   "title": [
+    "COMMIT"
+   ],
+   "chip": "STOP THE BALL \u00b7 CLOSE OUT"
+  },
+  {
+   "id": "early",
+   "anchor": "Help too early and",
+   "shot": "04-early",
+   "title": [
+    "TOO EARLY"
+   ],
+   "accent": "#E5483A",
+   "gold": [
+    0
+   ]
+  },
+  {
+   "id": "late",
+   "anchor": "Help too late and",
+   "shot": "04-late",
+   "title": [
+    "TOO LATE"
+   ],
+   "accent": "#E5483A",
+   "gold": [
+    0
+   ],
+   "focus_add": [
+    "X1"
+   ]
+  },
+  {
+   "id": "close",
+   "anchor": "Stunt or commit",
+   "shot": "04-stunt",
+   "scrim_end": true
+  }
+ ],
+ "voice": "learn-reels/help-timing/mix.final.wav",
+ "status": "CANDIDATE - not owner-approved - REVIEW_REQUIRED (coach)"
+}

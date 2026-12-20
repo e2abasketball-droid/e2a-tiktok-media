@@ -1,0 +1,113 @@
+{
+ "slug": "drop-gives-up",
+ "episode": 4,
+ "title": "E2A LEARN REEL - What drop coverage gives up (from E2AL-004)",
+ "track": "drive_a",
+ "drop_phrase": "But drop gives up",
+ "payoff_phrase": "Deeper against",
+ "end_card": {
+  "lines": [
+   "WOULD YOU",
+   "DROP HERE?"
+  ],
+  "gold": [
+   1
+  ]
+ },
+ "keywords": [
+  "rim.",
+  "below",
+  "two",
+  "space.",
+  "pops,",
+  "deep",
+  "Deeper",
+  "Higher"
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "shot": "02-pullup",
+   "title": [
+    "DROP PROTECTS",
+    "THE RIM."
+   ],
+   "gold": [
+    1
+   ],
+   "size": 96,
+   "focus_add": [
+    "X5",
+    "O5"
+   ]
+  },
+  {
+   "id": "drop",
+   "anchor": "The big stays below",
+   "shot": "02-drop",
+   "title": [
+    "DROP"
+   ],
+   "chip": "THE BIG STAYS BELOW THE SCREEN"
+  },
+  {
+   "id": "twovtwo",
+   "anchor": "The big plays two",
+   "shot": "02-2v2",
+   "title": [
+    "TWO ON TWO"
+   ]
+  },
+  {
+   "id": "wins",
+   "anchor": "No lane, no roller",
+   "shot": "02-wins",
+   "chip": "NO LANE \u00b7 NO ROLLER",
+   "chip_tone": "gold"
+  },
+  {
+   "id": "pullup",
+   "anchor": "But drop gives up",
+   "shot": "02-pullup",
+   "title": [
+    "THE PULL-UP"
+   ],
+   "accent": "#E5483A",
+   "gold": [
+    0
+   ],
+   "focus_add": [
+    "X5",
+    "O5"
+   ]
+  },
+  {
+   "id": "pop",
+   "anchor": "If the screener pops",
+   "shot": "02-pop",
+   "title": [
+    "THE POP"
+   ],
+   "accent": "#E5483A",
+   "gold": [
+    0
+   ]
+  },
+  {
+   "id": "depth",
+   "anchor": "Deeper against",
+   "shot": "02-depth",
+   "title": [
+    "DEPTH = THE READ"
+   ],
+   "scrim_end": true,
+   "play_from": 0.3,
+   "focus_add": [
+    "X5",
+    "O5"
+   ]
+  }
+ ],
+ "voice": "learn-reels/drop-gives-up/mix.final.wav",
+ "status": "CANDIDATE - not owner-approved - REVIEW_REQUIRED (coach)"
+}
