@@ -12,6 +12,7 @@ import type {CamKey3} from './camera3d.ts';
 import {camera3At} from './camera3d.ts';
 import type {LiveOv3, Ov3} from './overlays3d';
 import {Overlays3D, projector, setGold3} from './overlays3d';
+import {StableOverlays3D} from '../lab/stable/StableOverlays3D';
 import type {PlayWithActions} from './rig.ts';
 import {Scene3D} from './Scene';
 import type {AthleteRenderer} from './realism-v3/index.ts';
@@ -344,6 +345,9 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
       })
     : undefined;
   const proj = projector(cam, W, H);
+  // 2026-12-20 Lab Overlay Stability (opt-in): ep.stableOverlays = per-overlay stable React identity (fixes the multi-tab ring
+  // flicker of THE LAST MAN, docs/innovation-lab/overlay-stability). Default: unchanged Overlays3D.
+  const OV = (ep as {stableOverlays?: boolean}).stableOverlays ? StableOverlays3D : Overlays3D;
   const freezeOn = scr.some((s) => s.type === 'freeze' || s.type === 'grade');
   const fx = sceneFx(scr as unknown as {type: string; age: number; dur: number; amount?: number; dir?: number}[]);
   const subHide = (ep.subtitleHide ?? []).map(([a, b]) => [T(a), T(b)] as [number, number]);
@@ -367,19 +371,19 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
         {!qcProbe && !split && !panels && (
           <Scene3D play={play} pt={pt} cam={cam} W={W} H={H} hide={shot.hide} logo={courtLogo} env={shot.env ?? ep.env} faces={ep.faces} players3d={shot.players3d ?? ep.players3d} athleteRenderer={shot.athleteRenderer ?? ep.athleteRenderer}
             athleteMotion={shot.athleteMotion} athleteMesh={shot.athleteMesh} neutral={shot.neutral} debug32={shot.debug32}>
-            <Overlays3D play={play} pt={pt} items={ov} />
+            <OV play={play} pt={pt} items={ov} />
           </Scene3D>
         )}
         {!qcProbe && split && !panels && (
           <>
             <div style={{position: 'absolute', left: 0, top: 0, width: split.w1, height: split.h1, overflow: 'hidden'}}>
               <Scene3D play={play} pt={pt} cam={split.cam1} W={split.w1} H={split.h1} hide={shot.hide} logo={courtLogo} env={shot.env ?? ep.env} faces={ep.faces} players3d={shot.players3d ?? ep.players3d} athleteRenderer={shot.athleteRenderer ?? ep.athleteRenderer}>
-                <Overlays3D play={play} pt={pt} items={ov} />
+                <OV play={play} pt={pt} items={ov} />
               </Scene3D>
             </div>
             <div style={split.side ? {position: 'absolute', left: split.w1, top: 0, width: W - split.w1, height: H, overflow: 'hidden'} : {position: 'absolute', left: 0, top: split.h1, width: W, height: H - split.h1, overflow: 'hidden'}}>
               <Scene3D play={split.play} pt={split.pt} cam={split.cam} W={split.side ? W - split.w1 : W} H={split.side ? H : H - split.h1} hide={split.hide} logo={courtLogo} env={shot.env ?? ep.env} faces={ep.faces} players3d={shot.players3d ?? ep.players3d} instNs="split:" athleteRenderer={split.renderer ?? shot.athleteRenderer ?? ep.athleteRenderer}>
-                <Overlays3D play={split.play} pt={split.pt} items={split.ov} />
+                <OV play={split.play} pt={split.pt} items={split.ov} />
               </Scene3D>
             </div>
             <div style={split.side ? {position: 'absolute', top: 0, bottom: 0, left: split.w1 - 4, width: 8, background: BT.navy, borderLeft: `2px solid ${BT.gold}`, borderRight: `2px solid ${BT.gold}`, boxShadow: '0 0 18px rgba(0,0,0,0.6)'} : split.seam === 'brand' ? {position: 'absolute', left: 0, right: 0, top: split.h1 - 4, height: 8, background: BT.navy, borderTop: `2px solid ${BT.gold}`, borderBottom: `2px solid ${BT.gold}`, boxShadow: '0 0 18px rgba(0,0,0,0.6)'} : {position: 'absolute', left: 0, right: 0, top: split.h1 - 3, height: 6, background: `linear-gradient(90deg, rgba(229,72,58,0.95), ${BT.amber} 50%, rgba(110,168,255,0.95))`, boxShadow: '0 0 18px rgba(0,0,0,0.6)'}} />
