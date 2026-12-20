@@ -351,7 +351,7 @@ def annotations_to_ov3(branch, play):
     return to_ov3(branch.get('annotations', []), play)
 
 
-def compile_props(pb, branch_id=None, markers=True):
+def compile_props(pb, branch_id=None, markers=True, voice=None):
     """A minimal E2ALearn / Tactical3D props file: one shot over the whole compiled play (identity remap)."""
     branch_id = branch_id or pb.get('default_branch') or pb['branches'][0]['id']
     b = resolve_branch(pb, branch_id)
@@ -367,6 +367,8 @@ def compile_props(pb, branch_id=None, markers=True):
           'tail': 0.5, 'autoSfx': False, 'pinV2': True, 'env': 'cinema', 'athleteRenderer': 'v33', 'noSubtitles': True,
           'words': [{'text': '', 'start': 0.0, 'end': dur}],  # no narration: one empty word sets the length (Tactical3D)
           'shots': [shot], 'plays': {play['id']: play}}
+    if voice:  # Tactical3D always plays ep.voice: pass a (silent) audio file under the public dir for stills/renders
+        ep['voice'] = voice
     return {'episode': ep, 'learn': []}
 
 
@@ -377,6 +379,7 @@ def main(argv):
     ap.add_argument('--branch')
     ap.add_argument('--out-dir', default=None)
     ap.add_argument('--props', action='store_true', help='also write <play>.props.json (E2ALearn, one shot)')
+    ap.add_argument('--voice', default=None, help='audio file (public dir) for the props, e.g. a silent wav')
     a = ap.parse_args(argv)
     from schema import validate_playbook  # noqa: E402
     pb = json.load(open(a.playbook))
@@ -393,7 +396,7 @@ def main(argv):
         print('wrote', fn)
         if a.props:
             fp = os.path.join(out, play['id'] + '.props.json')
-            json.dump(compile_props(pb, bid), open(fp, 'w'), indent=1)
+            json.dump(compile_props(pb, bid, voice=a.voice), open(fp, 'w'), indent=1)
             print('wrote', fp)
     return 0
 
