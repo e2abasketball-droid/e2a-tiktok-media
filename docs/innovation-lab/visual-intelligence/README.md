@@ -104,3 +104,78 @@ Left to the integrator.
   integration wave: with `cam` given, labels are clamped into the safe area in screen space (`src/lab/project3d.ts clampFloorLabel`).
 - 3D quality was checked on stills only (no clip rendered). Floor labels are read from one camera yaw (passed by the
   composition); from a very different yaw they read rotated, like every floor label in the engine.
+
+## Wave C "vi2" (2026-12-20): screens, PnR coverage, spacing rules, rotation sequence, overlay budget, label de-overlap
+
+Branch `lab/vi2`. New files only, plus additive opt-in props in the lab files `VI3D.tsx` / `VILab3D.tsx` (no engine file touched).
+
+### Inventory (owner brief → where it lives)
+
+| Concept | Status before | Now |
+|---|---|---|
+| passing lanes, actual vs potential | `analytics.ts` `passingLanes` + VI3D `lanes` | unchanged |
+| defensive attention (body orientation, never gaze) | `attention` + `attention` layer | unchanged |
+| advantage | `advantages` + `advantage` layer | unchanged |
+| closeout, shot window (geometry) | `closeout`, `shotWindow` | unchanged |
+| roles low man / last man / split / tag / help the helper / X-out | per-instant `rotationRoles` + `roles` layer | + **`rotationEvents` / `rotationChain`**: the rotation SEQUENCE over time from the stable role tracks (e.g. `X4 TAG > X3 X-OUT`), + **`rotations` layer**: arrow defender → new man, solid gold = REAL (closing > 1 m/s), dashed white = POTENTIAL (assigned, not moving yet) |
+| screen | missing | **`screensOf`**: ball + off-ball screens detected from frames; **`screen` layer** (dashed ring = approach/POTENTIAL, solid bar + ring = set/REAL) |
+| PnR coverages drop / hedge / switch / ice / blitz | missing | **`pnrCoverage` / `pnrReads`** classifier + **`pnr` layer** (coverage word under the screener's defender + one minimal cue: drop = dashed line to the rim, hedge = dashed recovery owed, switch = solid new matchups, ice = dashed arrow to the baseline, blitz = two solid trap lines) |
+| spacing | crowded pairs + driving lanes (`spacing`) | + **`spacingCheck`** rules: corners stay occupied (weak-side corner when the ball is on a side), crowding (active screen pair excused), off-ball players adjust on drives (STATIC flagged); grade GOOD / OK / POOR = number of failed rules; **`corners` layer** (solid ring = occupant, dashed ring = empty corner, STATIC ring) |
+| max 2 overlays | not enforced | **`pickBudget` / `budgetTrack` / `budgetAt`** + `VI3D budget={2}` |
+| stacked clamped labels (RECOVER over LOW MAN) | open bug | **`labelLayout.ts` `deoverlapLabels`** + `VI3D deoverlap` |
+
+### Files
+
+| File | What |
+|---|---|
+| `template/src/lab/vi/analytics2.ts` | `screensOf`, `pnrCoverage`, `pnrReads`, `spacingCheck`, `rotationEvents`, `rotationChain`, `vi2Timeline` (stable keys `screen:`, `pnr:`, `corner:`, `static:`, `rotmv:` with hysteresis), `pickBudget`, `budgetTrack`, `budgetAt`, constants `TH2`, `LAYER_PRIORITY` |
+| `template/src/lab/vi/labelLayout.ts` | `deoverlapLabels`, `labelRect`, `totalOverlap`, `layoutOrder` |
+| `template/src/lab/vi/analytics2.test.mts` | 19 plain-assert tests (synthetic positive/negative + real plays) |
+| `tools/lab/vi2_gallery.py` | gallery props: each new concept, same frame, overhead + player-height camera; de-overlap and budget before/after |
+
+### PnR coverage rules (features measured around the screen; labels, never probabilities)
+
+At the go (handler > 1.5 m/s after the set) and over the next 1.8 s: `deep` (screener's defender nearer the rim than the
+screener), `top` (handler's defender above the handler), `both` (s with both defenders ≤ 1.6 m from the handler), `toward` (m the
+handler moved toward the screener in 0.6 s), `switchT` (s with the matchups exchanged), `touch` (closest screener's defender ↔
+handler). Order: SWITCH (switchT ≥ 0.8) > ICE (side PnR |x| > 3, top > 0.2, toward < 0) > DROP (deep ≥ 1.2 and touch > 1.2) >
+BLITZ (both ≥ 0.8 and toward > 0.2) > HEDGE (both ≥ 0.25, or deep < 1 and touch < 1.3) > DROP (deep ≥ 1.2) > none.
+
+Measured on the repo plays (classifier run over 60 PnR plays, see test 6 for the asserted subset): all 5 E2AL-004 "good"
+plays and 14 independent plays (spain, ram, ram-v2, iq02, e2al3-c5, e2al34, lab-board, v4-ice) match their titles.
+Known disagreements: `e2al4-ice-bad` → DROP (X1 never took the top side: the ICE failed, geometry shows a drop),
+`e2al4-switch-bad` → DROP (late switch), `spain-f-trap` → HEDGE (short trap), `e2al4-mixed` → HEDGE, `e2al34-level` → BLITZ,
+`switch-a-seal` first screen → HEDGE, `e2al4-nocall` → none. The classifier reads what the defenders DID, not what was called.
+
+### Label de-overlap and temporal stability
+
+Labels are placed in a fixed order (priority of their layer, then key — never screen position, so the order cannot flip),
+each one clamped into the safe area and then pushed down the screen just enough to clear the labels already placed. The push
+is multiplied by smooth ramps on the horizontal / vertical overlap depth (half the label size), so it is a continuous
+function of positions and camera: labels slide, they do not jump, and no per-frame state is needed (Remotion renders frames
+in any order). Measured in test 18: a label sliding across another at ~2.5 m/s moves at most 9.4 px/frame extra (label height
+32.8 px); residual overlap only during the ramp (max 386 px²). If there is no room below the safe area the label goes above.
+`VI3D deoverlap` is OFF by default (output unchanged); `VILab3D` gallery uses it.
+
+### Overlay budget
+
+`budgetTrack(play, requested, 2)`: per tick, the active requested layers (a layer is active when one of its stable keys is
+non-null; closed lanes, ON BALL and closed drive lanes do not count), at most 2 by `LAYER_PRIORITY` (pnr 9, closeout / screen 8,
+rotations / roles 7, shot / lanes 6, advantage 5, corners / spacing 4, drive / attention 3; override per shot), a layer picked
+at the previous tick is kept while still active (sticky), then a 0.2 s on / 0.3 s off dwell; `budgetAt` gives each allowed
+layer a 0.25 s fade in / 0.3 s out. `VI3D budget={2}` applies it; default (undefined) = every requested layer as before.
+
+### Integration (for the integrator, not done here)
+
+`Tactical3D` passes `cam` to VI3D already. To enable on shots: extend `Shot3.vi` with `deoverlap?: boolean; budget?: number`
+and pass them through in `viFor` (`deoverlap={shot.vi.deoverlap} budget={shot.vi.budget}`); new layer names `screen`, `pnr`,
+`corners`, `rotations` work in `shot.vi.layers` with no other change.
+
+### Limitations (honest)
+
+- Matchups come from `players[].guards`, else greedy nearest at t = 0: after an early switch the "screener's defender" can be wrong.
+- Coverage labels are heuristics tuned on the repo's generated plays (not on real game tracking). REVIEW_REQUIRED by a coach.
+- Player-height camera: floor graphics are foreshortened; at real eye level (< 2 m) floor labels become unreadable, so the
+  gallery's "player height" camera sits at ~2.8 m.
+- The corners rule wording ("corners stay occupied, off-ball players adjust on drives") is from the Wave C owner brief; no
+  verbatim memory doc was found for it in `docs/e2a-video-memory/`.

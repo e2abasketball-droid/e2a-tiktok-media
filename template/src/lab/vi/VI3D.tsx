@@ -19,23 +19,35 @@ import {RIM, TH, stateAt, tickAt, viState, viTimeline} from './analytics.ts';
 import type {Cam3} from '../../t3d/camera3d.ts';
 import type {Projector, SafeRect} from '../project3d.ts';
 import {SAFE_9x16, clampFloorLabel, makeProjector} from '../project3d.ts';
+import type {BudgetLayer} from './analytics2.ts';
+import {LAYER_PRIORITY, ROLE_WORD, TH2, budgetAt, budgetTrack, rotationTarget, vi2Timeline} from './analytics2.ts';
+import type {LabelItem} from './labelLayout.ts';
+import {deoverlapLabels} from './labelLayout.ts';
 
-export type VILayer = 'lanes' | 'attention' | 'roles' | 'advantage' | 'closeout' | 'shot' | 'spacing' | 'drive';
+export type VILayer = 'lanes' | 'attention' | 'roles' | 'advantage' | 'closeout' | 'shot' | 'spacing' | 'drive'
+  /** Wave C vi2 layers (analytics2.ts) */ | 'screen' | 'pnr' | 'corners' | 'rotations';
 export type VI3DProps = {play: Play; pt: number; layers: VILayer[]; yaw?: number; focus?: string[]; maxLanes?: number;
   /** show closed lanes as faint stubs (default false: closed lanes are simply not offered) */ showClosed?: boolean; labels?: boolean;
   /** width / label size multiplier (default 1) */ scale?: number;
   /** integration 2026-12-20 (opt-in): the engine camera of this frame. When given, every floor label is clamped into the
    *  screen safe area (projected box shifted on screen, centre unprojected back to the floor): fixes labels cut off at the
    *  frame edge (LOW MAN). Without cam: unchanged placement. */
-  cam?: Cam3; viewW?: number; viewH?: number; safe?: SafeRect};
+  cam?: Cam3; viewW?: number; viewH?: number; safe?: SafeRect;
+  /** Wave C vi2 (opt-in, needs cam): screen-space de-overlap of the floor labels (labelLayout.ts). Default false = unchanged. */
+  deoverlap?: boolean;
+  /** Wave C vi2 (opt-in): "max 2 overlays" budget: of the requested layers, at most `budget` per moment by priority (sticky,
+   *  faded). Default undefined = every requested layer, unchanged. */
+  budget?: number; budgetPriority?: Partial<Record<BudgetLayer, number>>};
 
 export const VI = {gold: '#E8C25A', deepGold: '#C9A24D', white: '#FFFFFF', navy: '#0B1C3D', red: '#E5483A', blue: '#8EC5F0'};
 /** size multiplier for widths and labels (set at the start of each VI3D render from props.scale; 1 = court metres as
  *  written, 1.5 = far mobile camera that shows the whole half court) */
 let K = 1;
 const clamp = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+/** per-layer alpha (budget fade) and label priority, set by on() at the start of each layer block (1 / 0 without budget) */
+let LA = 1, LP = 0;
 const mat = (color: string, opacity: number, map?: THREE.Texture) => new THREE.MeshBasicMaterial({color, ...(map ? {map} : {}), transparent: true,
-  opacity: clamp(opacity), depthWrite: false, toneMapped: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2});
+  opacity: clamp(opacity * LA), depthWrite: false, toneMapped: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2});
 
 /** flat floor strip a -> b (width w), optionally dashed, optionally trimmed at both ends */
 const strip = (a: V2, b: V2, w0: number, z: number, dash = 0, gap = 0, trimA = 0, trimB = 0): THREE.BufferGeometry => {
@@ -112,11 +124,13 @@ const hullPts = (ps: V2[]): V2[] => {
 
 /** per-render label clamp context (set at the start of each VI3D render, like K) */
 let CLAMP: {pr: Projector; safe: SafeRect} | null = null;
-const Label: React.FC<{c: V2; text: string; yaw: number; color: string; a: number; size?: number; z?: number}> = ({c: c0, text, yaw, color, a, size: s0 = 0.5, z = 0.018}) => {
+type LabelProps = {c: V2; text: string; yaw: number; color: string; a: number; size?: number; z?: number; noClamp?: boolean};
+const labelBox = (text: string, size0: number) => { const size = size0 * K; const t = textTex(text, '#FFFFFF', false); return {hw: (size * t.aspect * 0.98 + 0.22) / 2, hh: (size * 1.25) / 2}; };
+const Label: React.FC<LabelProps> = ({c: c0, text, yaw, color, a, size: s0 = 0.5, z = 0.018, noClamp}) => {
   const size = s0 * K;
   const {right, up} = yawAxes(yaw);
   const t = textTex(text, color, false);
-  const c: V2 = CLAMP ? clampFloorLabel(CLAMP.pr, c0, right as V2, up as V2, (size * t.aspect * 0.98 + 0.22) / 2, (size * 1.25) / 2, z, CLAMP.safe) : c0;
+  const c: V2 = CLAMP && !noClamp ? clampFloorLabel(CLAMP.pr, c0, right as V2, up as V2, (size * t.aspect * 0.98 + 0.22) / 2, (size * 1.25) / 2, z, CLAMP.safe) : c0;
   return (
     <group>
       <mesh geometry={floorQuad(c, right, up, size * t.aspect * 0.98 + 0.22, size * 1.25, z)} material={mat(VI.navy, 0.72 * a)} renderOrder={3} />
@@ -129,8 +143,13 @@ const ROLE_TEXT: Record<string, string> = {'low-man': 'LOW MAN', split: 'SPLIT',
   'help-the-helper': 'HELP THE HELPER', 'x-out': 'X-OUT', guess: 'GUESS', recover: 'RECOVER', 'on-ball': 'ON BALL'};
 const ROLE_COLOR: Record<string, string> = {guess: VI.red, recover: VI.blue, 'x-out': VI.white};
 
-export const VI3D: React.FC<VI3DProps> = ({play, pt, layers, yaw = 0, focus, maxLanes = 3, showClosed = false, labels = true, scale = 1, cam, viewW = 1080, viewH = 1920, safe}) => {
+export const VI3D: React.FC<VI3DProps> = ({play, pt, layers: layers0, yaw = 0, focus, maxLanes = 3, showClosed = false, labels = true, scale = 1, cam, viewW = 1080, viewH = 1920, safe, deoverlap = false, budget, budgetPriority}) => {
   K = scale;
+  LA = 1; LP = 0;
+  // budget (opt-in): which requested layers may show at this moment, with their fade
+  const bud = budget !== undefined ? budgetAt(budgetTrack(play, layers0 as BudgetLayer[], budget, budgetPriority ?? {}), clamp(pt, 0, play.duration)) : null;
+  const layers: VILayer[] = bud ? bud.map((b) => b.layer as VILayer) : layers0;
+  const layerAlpha = (l: VILayer) => (bud ? bud.find((b) => b.layer === l)?.alpha ?? 0 : 1);
   CLAMP = cam ? {pr: makeProjector(cam, viewW, viewH), safe: safe ?? (viewW === 1080 && viewH === 1920 ? SAFE_9x16 : {left: viewW * 0.05, top: viewH * 0.06, right: viewW * 0.95, bottom: viewH * 0.9})} : null;
   const tl: VITimeline = React.useMemo(() => viTimeline(play, 30), [play]);
   const t = clamp(pt, 0, play.duration);
@@ -138,7 +157,8 @@ export const VI3D: React.FC<VI3DProps> = ({play, pt, layers, yaw = 0, focus, max
   const tk = tickAt(tl, t);                // nearest analysed tick (numbers for labels)
   const P = (id: string) => s.pos[id];
   const lbl = labels ? 1 : 0;
-  const on = (l: VILayer) => layers.includes(l);
+  // on(l): is the layer requested (and inside the budget); sets the layer fade LA and the label priority LP for the block
+  const on = (l: VILayer) => { const y = layers.includes(l); LA = y ? layerAlpha(l) : 1; LP = (budgetPriority?.[l as BudgetLayer] ?? LAYER_PRIORITY[l as BudgetLayer] ?? 0); return y; };
   const keep = (id: string) => !focus || focus.includes(id);
   const off = (yawDeg: number, along: number): V2 => { const {up} = yawAxes(yawDeg); return [-up[0] * along, -up[1] * along]; }; // toward the camera
   const near = off(yaw, K);
@@ -155,6 +175,12 @@ export const VI3D: React.FC<VI3DProps> = ({play, pt, layers, yaw = 0, focus, max
     return best;
   };
   const els: React.ReactNode[] = [];
+  // labels: pushed in place (same tree order as before), recorded for the optional de-overlap pass at the end
+  const labelSlots: {i: number; node: React.ReactElement<LabelProps>; prio: number}[] = [];
+  const pushLabel = (node: React.ReactElement<LabelProps>) => {
+    const n = LA === 1 ? node : React.cloneElement(node, {a: node.props.a * LA});
+    labelSlots.push({i: els.length, node: n, prio: LP}); els.push(n);
+  };
 
   // ---------------- passing lanes (actual = solid, potential = dashed by status)
   if (on('lanes')) {
@@ -180,7 +206,7 @@ export const VI3D: React.FC<VI3DProps> = ({play, pt, layers, yaw = 0, focus, max
         els.push(<mesh key={`${k}:x`} geometry={ring(lane.interceptAt, 0.32, 0.07, 0.013)} material={mat(VI.white, 0.9 * al)} renderOrder={2} />);
       if (lbl && state !== 'actual') {
         const m: V2 = [a[0] + dir[0] * 0.55, a[1] + dir[1] * 0.55];
-        els.push(<Label key={`${k}:l`} c={m} text={state === 'available' ? 'OPEN' : state === 'threatened' ? 'RISKY' : state === 'interceptable' ? 'CAN BE PICKED' : 'CLOSED'} yaw={yaw} color={color} a={al * 0.95} size={0.36} />);
+        pushLabel(<Label key={`${k}:l`} c={m} text={state === 'available' ? 'OPEN' : state === 'threatened' ? 'RISKY' : state === 'interceptable' ? 'CAN BE PICKED' : 'CLOSED'} yaw={yaw} color={color} a={al * 0.95} size={0.36} />);
       }
     }
   }
@@ -209,7 +235,7 @@ export const VI3D: React.FC<VI3DProps> = ({play, pt, layers, yaw = 0, focus, max
     if (!role || st.alpha < 0.01 || role === 'on-ball') continue;
     const color = ROLE_COLOR[role] ?? VI.gold;
     els.push(<mesh key={`role:${d}:r`} geometry={ring(P(d), 0.62, 0.075, 0.012, role === 'recover' ? 10 : 0)} material={mat(color, 0.95 * st.alpha)} renderOrder={2} />);
-    if (lbl) els.push(<Label key={`role:${d}:l`} c={freeSpot(P(d), 1.15)} text={ROLE_TEXT[role] ?? role.toUpperCase()} yaw={yaw} color={color} a={st.alpha} size={0.42} />);
+    if (lbl) pushLabel(<Label key={`role:${d}:l`} c={freeSpot(P(d), 1.15)} text={ROLE_TEXT[role] ?? role.toUpperCase()} yaw={yaw} color={color} a={st.alpha} size={0.42} />);
   }
 
   // ---------------- advantage: weak-side / ball-zone numbers (thin padded hull + "2v1"), late defender, committed help
@@ -227,13 +253,13 @@ export const VI3D: React.FC<VI3DProps> = ({play, pt, layers, yaw = 0, focus, max
       const h = hullPts(pad2);
       h.forEach((q, i) => els.push(<mesh key={`adv:${zone}:${i}`} geometry={strip(q, h[(i + 1) % h.length], 0.06, 0.01, 0.3, 0.18)} material={mat(VI.gold, 0.85 * st.alpha)} renderOrder={2} />));
       for (const o of zone === 'weak' ? tk.adv.weakZone.att : []) els.push(<mesh key={`adv:${zone}:o:${o}`} geometry={ring(P(o), 0.55, 0.08, 0.012)} material={mat(VI.gold, 0.95 * st.alpha)} renderOrder={2} />);
-      if (lbl) els.push(<Label key={`adv:${zone}:l`} c={c} text={(st.state ?? az.label).replace('v', ' v ')} yaw={yaw} color={VI.gold} a={st.alpha} size={0.75} z={0.02} />);
+      if (lbl) pushLabel(<Label key={`adv:${zone}:l`} c={c} text={(st.state ?? az.label).replace('v', ' v ')} yaw={yaw} color={VI.gold} a={st.alpha} size={0.75} z={0.02} />);
     }
     for (const l of tk.adv.late) {
       const st = stateAt(tl, `late:${l.defender}`, t);
       if (st.alpha < 0.01) continue;
       els.push(<mesh key={`late:${l.defender}`} geometry={strip(P(l.defender), P(l.attacker), 0.08, 0.011, 0.25, 0.15, 0.5, 0.5)} material={mat(VI.red, 0.9 * st.alpha)} renderOrder={2} />);
-      if (lbl) els.push(<Label key={`late:${l.defender}:l`} c={[(P(l.defender)[0] + P(l.attacker)[0]) / 2, (P(l.defender)[1] + P(l.attacker)[1]) / 2]} text={`LATE ${l.d.toFixed(1)} M`} yaw={yaw} color={VI.red} a={st.alpha} size={0.36} />);
+      if (lbl) pushLabel(<Label key={`late:${l.defender}:l`} c={[(P(l.defender)[0] + P(l.attacker)[0]) / 2, (P(l.defender)[1] + P(l.attacker)[1]) / 2]} text={`LATE ${l.d.toFixed(1)} M`} yaw={yaw} color={VI.red} a={st.alpha} size={0.36} />);
     }
     for (const c of tk.adv.committedHelp) {
       const st = stateAt(tl, `committed:${c.defender}`, t);
@@ -255,7 +281,7 @@ export const VI3D: React.FC<VI3DProps> = ({play, pt, layers, yaw = 0, focus, max
       const spot: V2 = [q[0] + ((p[0] - q[0]) / L) * TH.contestM, q[1] + ((p[1] - q[1]) / L) * TH.contestM];
       els.push(<mesh key={`${key}:p`} geometry={strip(p, spot, 0.1, 0.011, 0.3, 0.16, 0.45, 0)} material={mat(color, 0.9 * st.alpha)} renderOrder={2} />);
       els.push(<mesh key={`${key}:s`} geometry={ring(spot, 0.3, 0.07, 0.012)} material={mat(color, 0.95 * st.alpha)} renderOrder={2} />);
-      if (lbl) els.push(<Label key={`${key}:l`} c={freeSpot([(p[0] + spot[0]) / 2, (p[1] + spot[1]) / 2], 1.3)} text={`${co.tContest.toFixed(1)} S TO CONTEST`} yaw={yaw} color={color} a={st.alpha} size={0.36} />);
+      if (lbl) pushLabel(<Label key={`${key}:l`} c={freeSpot([(p[0] + spot[0]) / 2, (p[1] + spot[1]) / 2], 1.3)} text={`${co.tContest.toFixed(1)} S TO CONTEST`} yaw={yaw} color={color} a={st.alpha} size={0.36} />);
     }
   }
 
@@ -270,7 +296,7 @@ export const VI3D: React.FC<VI3DProps> = ({play, pt, layers, yaw = 0, focus, max
       const r = clamp(sh.d, 0.6, 3.0);
       els.push(<mesh key={`${key}:r`} geometry={ring(P(sh.shooter), r, state === 'open' ? 0.09 : 0.06, 0.012, state === 'contested' ? 16 : 0)} material={mat(color, 0.9 * st.alpha)} renderOrder={2} />);
       if (sh.nearest) els.push(<mesh key={`${key}:d`} geometry={strip(P(sh.shooter), P(sh.nearest), 0.05, 0.011, 0.18, 0.12, 0.45, 0.45)} material={mat(VI.white, 0.7 * st.alpha)} renderOrder={2} />);
-      if (lbl) els.push(<Label key={`${key}:l`} c={freeSpot(P(sh.shooter), (r + 0.55) / K)} text={`${(state ?? '').toUpperCase()} ${sh.d.toFixed(1)} M`} yaw={yaw} color={color} a={st.alpha} size={0.42} />);
+      if (lbl) pushLabel(<Label key={`${key}:l`} c={freeSpot(P(sh.shooter), (r + 0.55) / K)} text={`${(state ?? '').toUpperCase()} ${sh.d.toFixed(1)} M`} yaw={yaw} color={color} a={st.alpha} size={0.42} />);
     }
   }
 
@@ -282,7 +308,7 @@ export const VI3D: React.FC<VI3DProps> = ({play, pt, layers, yaw = 0, focus, max
     const da = Math.hypot(P(a)[0] - P(b)[0], P(a)[1] - P(b)[1]);
     els.push(<mesh key={k} geometry={strip(P(a), P(b), 0.08, 0.011, 0.2, 0.12, 0.45, 0.45)} material={mat(VI.white, 0.85 * st.alpha)} renderOrder={2} />);
     for (const id of [a, b]) els.push(<mesh key={`${k}:${id}`} geometry={ring(P(id), 0.55, 0.06, 0.012, 12)} material={mat(VI.white, 0.8 * st.alpha)} renderOrder={2} />);
-    if (lbl) els.push(<Label key={`${k}:l`} c={[(P(a)[0] + P(b)[0]) / 2 + near[0] * 0.6, (P(a)[1] + P(b)[1]) / 2 + near[1] * 0.6]} text={`CROWDED ${da.toFixed(1)} M`} yaw={yaw} color={VI.white} a={st.alpha} size={0.34} />);
+    if (lbl) pushLabel(<Label key={`${k}:l`} c={[(P(a)[0] + P(b)[0]) / 2 + near[0] * 0.6, (P(a)[1] + P(b)[1]) / 2 + near[1] * 0.6]} text={`CROWDED ${da.toFixed(1)} M`} yaw={yaw} color={VI.white} a={st.alpha} size={0.34} />);
   }
 
   // ---------------- driving lanes from the ball holder (open = gold dashed, closed = not offered)
@@ -298,5 +324,106 @@ export const VI3D: React.FC<VI3DProps> = ({play, pt, layers, yaw = 0, focus, max
     els.push(<mesh key={`${k}:e`} geometry={tri(to, [to[0] - from[0], to[1] - from[1]], 0.5, 0.011)} material={mat(VI.gold, 0.85 * st.alpha)} renderOrder={2} />);
   }
 
+  // ---------------- Wave C vi2 layers
+  const tl2 = (on('screen') || on('pnr') || on('corners') || on('rotations')) ? vi2Timeline(play, 30) : null;
+  if (tl2 && on('screen')) for (const sc of tl2.screens) {
+    const k = `screen:${sc.screener}>${sc.user}`;
+    const st = stateAt(tl2 as unknown as VITimeline, k, t, 0.15, 0.3);
+    if (st.alpha < 0.01) continue;
+    const state = st.state ?? st.last;
+    const S = P(sc.screener);
+    // the bar lies across the user's path: perpendicular to screener -> user's defender
+    const D = P(sc.userDef);
+    const dx = D[0] - S[0], dy = D[1] - S[1], L = Math.hypot(dx, dy) || 1;
+    const n: V2 = [-dy / L, dx / L];
+    if (state === 'approach') {
+      // POTENTIAL: the screen spot where he is going, dashed outline
+      els.push(<mesh key={`${k}:p`} geometry={ring(sc.spot, 0.6, 0.06, 0.012, 12)} material={mat(VI.white, 0.8 * st.alpha)} renderOrder={2} />);
+    } else {
+      // REAL: solid bar at the screener (the wall), solid ring
+      els.push(<mesh key={`${k}:b`} geometry={strip([S[0] + n[0] * 0.75 + (dx / L) * 0.45, S[1] + n[1] * 0.75 + (dy / L) * 0.45], [S[0] - n[0] * 0.75 + (dx / L) * 0.45, S[1] - n[1] * 0.75 + (dy / L) * 0.45], 0.16, 0.013)} material={mat(VI.gold, 0.95 * st.alpha)} renderOrder={2} />);
+      els.push(<mesh key={`${k}:r`} geometry={ring(S, 0.6, 0.075, 0.012)} material={mat(VI.gold, 0.95 * st.alpha)} renderOrder={2} />);
+      if (lbl) pushLabel(<Label key={`${k}:l`} c={freeSpot(S, 1.2)} text={sc.kind === 'ball' ? 'BALL SCREEN' : 'SCREEN'} yaw={yaw} color={VI.gold} a={st.alpha} size={0.4} />);
+    }
+  }
+  if (tl2 && on('pnr')) for (const r of tl2.pnr) {
+    if (!r.coverage || !r.screenerDef) continue;
+    const k = `pnr:${r.screener}`;
+    const st = stateAt(tl2 as unknown as VITimeline, k, t, 0.2, 0.3);
+    if (st.alpha < 0.01) continue;
+    const cov = st.state ?? st.last;
+    const X5 = P(r.screenerDef), X1 = P(r.handlerDef), H = P(r.handler), S = P(r.screener);
+    const a = st.alpha;
+    els.push(<mesh key={`${k}:r5`} geometry={ring(X5, 0.62, 0.08, 0.012)} material={mat(VI.gold, 0.95 * a)} renderOrder={2} />);
+    if (cov === 'drop') els.push(<mesh key={`${k}:g`} geometry={strip(X5, RIM, 0.08, 0.011, 0.25, 0.16, 0.6, 0.3)} material={mat(VI.gold, 0.8 * a)} renderOrder={2} />);
+    if (cov === 'hedge') els.push(<mesh key={`${k}:g`} geometry={strip(X5, S, 0.08, 0.011, 0.25, 0.16, 0.6, 0.6)} material={mat(VI.white, 0.8 * a)} renderOrder={2} />);   // POTENTIAL: the recovery he owes
+    if (cov === 'blitz') for (const [j, d] of [X1, X5].entries()) els.push(<mesh key={`${k}:g${j}`} geometry={strip(d, H, 0.11, 0.011, 0, 0, 0.5, 0.5)} material={mat(VI.gold, 0.9 * a)} renderOrder={2} />);
+    if (cov === 'switch') {
+      els.push(<mesh key={`${k}:g0`} geometry={strip(X1, S, 0.08, 0.011, 0, 0, 0.55, 0.55)} material={mat(VI.white, 0.85 * a)} renderOrder={2} />);
+      els.push(<mesh key={`${k}:g1`} geometry={strip(X5, H, 0.08, 0.011, 0, 0, 0.55, 0.55)} material={mat(VI.white, 0.85 * a)} renderOrder={2} />);
+    }
+    if (cov === 'ice') {
+      // POTENTIAL: the side the handler is sent to (baseline), dashed arrow
+      const to: V2 = [H[0], Math.max(0.6, H[1] - 2.6)];
+      els.push(<mesh key={`${k}:g`} geometry={strip(H, to, 0.09, 0.011, 0.25, 0.16, 0.6, 0.35)} material={mat(VI.gold, 0.85 * a)} renderOrder={2} />);
+      els.push(<mesh key={`${k}:gh`} geometry={tri(to, [0, -1], 0.4, 0.011)} material={mat(VI.gold, 0.9 * a)} renderOrder={2} />);
+      els.push(<mesh key={`${k}:r1`} geometry={ring(X1, 0.55, 0.06, 0.012)} material={mat(VI.gold, 0.9 * a)} renderOrder={2} />);
+    }
+    if (lbl) pushLabel(<Label key={`${k}:l`} c={freeSpot(X5, 1.25)} text={(cov ?? '').toUpperCase()} yaw={yaw} color={VI.gold} a={a} size={0.55} />);
+  }
+  if (tl2 && on('corners')) {
+    for (const c of ['L', 'R'] as const) {
+      const st = stateAt(tl2 as unknown as VITimeline, `corner:${c}`, t);
+      if (st.alpha < 0.01) continue;
+      const state = st.state ?? st.last;
+      const spot: V2 = c === 'L' ? [-6.55, 1.25] : [6.55, 1.25];
+      // REAL occupant = solid ring on him; POTENTIAL (empty corner that should be filled) = dashed ring on the spot
+      const occ = tk.s.off.find((o) => (c === 'L' ? s.pos[o][0] < -5.5 : s.pos[o][0] > 5.5) && s.pos[o][1] < 3.2);
+      if (state === 'filled' && occ) els.push(<mesh key={`corner:${c}:r`} geometry={ring(P(occ), 0.62, 0.075, 0.012)} material={mat(VI.gold, 0.9 * st.alpha)} renderOrder={2} />);
+      if (state === 'empty') {
+        els.push(<mesh key={`corner:${c}:e`} geometry={ring(spot, 0.7, 0.07, 0.012, 12)} material={mat(VI.white, 0.85 * st.alpha)} renderOrder={2} />);
+        if (lbl) pushLabel(<Label key={`corner:${c}:l`} c={[spot[0] * 0.86, spot[1] + 1.3]} text="EMPTY CORNER" yaw={yaw} color={VI.white} a={st.alpha} size={0.36} />);
+      }
+    }
+    for (const k of Object.keys(tl2.tracks).filter((x) => x.startsWith('static:'))) {
+      const st = stateAt(tl2 as unknown as VITimeline, k, t);
+      if (st.alpha < 0.01) continue;
+      const id = k.slice(7);
+      els.push(<mesh key={k} geometry={ring(P(id), 0.55, 0.06, 0.012, 10)} material={mat(VI.white, 0.85 * st.alpha)} renderOrder={2} />);
+      if (lbl) pushLabel(<Label key={`${k}:l`} c={freeSpot(P(id), 1.1)} text="STATIC" yaw={yaw} color={VI.white} a={st.alpha} size={0.36} />);
+    }
+  }
+  if (tl2 && on('rotations')) for (const d of s.def) {
+    if (!keep(d)) continue;
+    const st = stateAt(tl2 as unknown as VITimeline, `rotmv:${d}`, t);
+    const rs = stateAt(tl, `role:${d}`, t);
+    if (st.alpha < 0.01 || rs.alpha < 0.01) continue;
+    const role = (rs.state ?? rs.last) as string;
+    const row = tk.roles.find((x) => x.defender === d);
+    const tg = row && row.primary === role ? rotationTarget(row.primary, row.why) : undefined;
+    if (!tg || !['tag', 'x-out', 'help-the-helper'].includes(role)) continue;
+    const real = (st.state ?? st.last) === 'real';
+    const a = Math.min(st.alpha, rs.alpha);
+    const A = P(d), B = P(tg);
+    const dir: V2 = [B[0] - A[0], B[1] - A[1]];
+    const L = Math.hypot(dir[0], dir[1]) || 1;
+    // REAL rotation (he is moving to his new man) = solid gold arrow; POTENTIAL (assigned, not moving yet) = dashed white
+    els.push(<mesh key={`rot:${d}`} geometry={strip(A, B, real ? 0.12 : 0.09, 0.011, real ? 0 : 0.3, real ? 0 : 0.18, 0.55, 0.75)} material={mat(real ? VI.gold : VI.white, 0.9 * a)} renderOrder={2} />);
+    els.push(<mesh key={`rot:${d}:h`} geometry={tri([B[0] - (dir[0] / L) * 0.7, B[1] - (dir[1] / L) * 0.7], dir, 0.4, 0.012)} material={mat(real ? VI.gold : VI.white, 0.9 * a)} renderOrder={2} />);
+    if (lbl && !layers.includes('roles')) pushLabel(<Label key={`rot:${d}:l`} c={freeSpot(A, 1.15)} text={ROLE_WORD[role] ?? role.toUpperCase()} yaw={yaw} color={real ? VI.gold : VI.white} a={a} size={0.42} />);
+  }
+  void TH2;
+
+  // ---------------- optional screen-space de-overlap of every label (fixed order, continuous push: no frame-to-frame jumps)
+  if (deoverlap && CLAMP && labelSlots.length > 1) {
+    const {right: rr, up: uu} = yawAxes(yaw);
+    const items: LabelItem[] = labelSlots.map(({node, prio}) => {
+      const p = node.props;
+      return {key: String(node.key), c: p.c, right: rr as V2, up: uu as V2, ...labelBox(p.text, p.size ?? 0.5), z: p.z ?? 0.018, prio};
+    });
+    const pos = deoverlapLabels(CLAMP.pr, items, CLAMP.safe);
+    for (const sl of labelSlots) els[sl.i] = React.cloneElement(sl.node, {c: pos[String(sl.node.key)] ?? sl.node.props.c, noClamp: true});
+  }
+  LA = 1;
   return <group>{els}</group>;
 };
