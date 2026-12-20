@@ -95,7 +95,7 @@ def build(meta, plates, nosubs=False):
         T.append({'from': r3(a), 'to': r3(b), 'lines': list(lines), 'accent': list(accent), 'y': y, 'size': size,
                   **({'kicker': kicker} if kicker else {}), **({'accentColor': color} if color else {})})
     t_one, t_two, t_what = W('one') - 0.05, W('two') - 0.05, W("what's") - 0.05
-    title(0.0, t_one, ['BASKETBALL', 'IQ TEST'], [1], 124)
+    title(-0.4, t_one, ['BASKETBALL', 'IQ TEST'], [1], 124)   # fully on at frame 0 (no fade-in)
     title(t_one, t_two, ['ONE DEFENDER.'], [], 112, KICK)
     title(t_two, t_what, ['ONE DEFENDER.', 'TWO SHOOTERS.'], [1], 104, KICK)
     title(t_what, E('h1')[1] - 0.08, ["WHAT'S", 'YOUR MOVE?'], [1], 112, KICK)
