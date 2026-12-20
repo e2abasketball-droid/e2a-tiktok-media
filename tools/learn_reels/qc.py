@@ -57,6 +57,30 @@ def residual_db(master, mix, t0=None):
     return round(10 * np.log10(max(1e-12, float(np.mean(r ** 2))) / max(1e-12, float(np.mean(b ** 2)))), 1)
 
 
+def flicker(ep, meta, master_mp4, work_dir):
+    """template/scripts/qc-floor-flicker.py on the master: render failures (dark / tiled frames) and blinks inside the
+    frozen spans (beats whose play holds = only graphics change)"""
+    shots, frozen = [], []
+    for k, s in enumerate(ep['shots']):
+        end = ep['shots'][k + 1]['at'] if k + 1 < len(ep['shots']) else meta['duration']
+        shots.append([s['id'], s['at'], round(end, 3)])
+        for (a0, b0), (a1, b1) in zip(s['remap'], s['remap'][1:]):
+            if b1 == b0 and a1 - a0 > 0.5:
+                frozen.append([round(s['at'] + a0 + 0.1, 3), round(s['at'] + a1 - 0.1, 3)])
+    sp = {'fps': 30, 'frozen': frozen, 'shots': shots, 'cuts': [s['at'] for s in ep['shots'][1:]], 'exclude': []}
+    spf, out = os.path.join(work_dir, 'flicker-spans.json'), os.path.join(work_dir, 'flicker.json')
+    json.dump(sp, open(spf, 'w'))
+    rc, log = run_json(['python3', 'template/scripts/qc-floor-flicker.py', '--spans', spf, '--out', out, f'reel={master_mp4}'])
+    try:
+        rep = json.load(open(out))
+        rep = rep[0] if isinstance(rep, list) else rep.get('reel', rep)
+    except (OSError, ValueError):
+        return {'pass': False, 'error': log[-400:]}
+    blinks = sum(f.get('blinks', 0) for f in rep.get('frozen', []))
+    return {'bad_frames': rep.get('bad_frames'), 'frozen_spans': len(frozen), 'blinks_in_frozen': blinks,
+            'pass': rep.get('bad_frames') == 0 and blinks == 0}
+
+
 def run_json(cmd):
     p = subprocess.run(cmd, capture_output=True, text=True, cwd=M.REPO)
     return p.returncode, p.stdout[-3000:] + p.stderr[-1500:]
@@ -132,6 +156,8 @@ def run(slug, reel_dir, pub_dir, work_dir, master_mp4=None):
                         'note': 'words = real Scribe STT of the uploaded raw take, mapped to reel time; the master audio is shown identical to the '
                                 'mix (AAC residual). A separate STT upload of the rendered master was not possible from this container '
                                 '(no public URL without pushing).'}
+    if master_mp4:
+        R['flicker'] = flicker(ep, meta, master_mp4, work_dir)
     R['overall_auto_pass'] = all(v.get('pass', True) for v in R.values() if isinstance(v, dict))
     R['human_review'] = 'PENDING: perceptual listening (voice, music, no bounce), phone-size viewing, coach review of the tactical claim'
     json.dump(R, open(os.path.join(work_dir, 'qc.json'), 'w'), indent=1)

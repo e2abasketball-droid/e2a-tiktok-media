@@ -207,19 +207,25 @@ def cmd_render(a):
     N = meta['frames']
     os.makedirs(wk(a.slug, 'ch'), exist_ok=True)
     tpl = os.path.join(M.REPO, 'template')
-    files = []
-    for i, f0 in enumerate(range(0, N, a.chunk)):
-        f1 = min(N - 1, f0 + a.chunk - 1)
-        out = wk(a.slug, f'ch/c{i:03d}.mp4')
-        files.append(out)
-        if os.path.exists(out) and os.path.getsize(out) > 0:
+    import glob
+    files, f0, i = [], 0, 0
+    while f0 < N:          # chunk files are named by frame range, so a resumed render can change --chunk
+        have = sorted(glob.glob(wk(a.slug, f'ch/c{f0:05d}-*.mp4')))
+        have = [h for h in have if not h.endswith('.part.mp4') and os.path.getsize(h) > 0]
+        if have:
+            files.append(have[-1])
+            f0 = int(os.path.basename(have[-1])[7:12]) + 1
             continue
-        cmd = ['flock', '/tmp/e2a_render.lock', 'npx', 'remotion', 'render', 'Tactical3DV2', out + '.part.mp4',
+        f1 = min(N - 1, f0 + a.chunk - 1)
+        out = wk(a.slug, f'ch/c{f0:05d}-{f1:05d}.mp4')
+        cmd = ['flock', '/tmp/e2a_render.lock', 'timeout', '1190', 'npx', 'remotion', 'render', 'Tactical3DV2', out + '.part.mp4',
                f'--props={wk(a.slug, "props.json")}', f'--frames={f0}-{f1}', '--gl=swangle', f'--browser-executable={HS}',
                f'--concurrency={a.conc}', '--timeout=240000', '--log=error', '--muted', f'--public-dir={PUBLIC}']
         print('render', i, f0, f1, flush=True)
         subprocess.run(cmd, cwd=tpl, check=True)
         os.replace(out + '.part.mp4', out)
+        files.append(out)
+        f0, i = f1 + 1, i + 1
     lst = []
     for f in files:
         lst += ['-i', f]
