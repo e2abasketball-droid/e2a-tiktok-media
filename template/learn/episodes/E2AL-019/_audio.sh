@@ -4,7 +4,9 @@
 # level well under the voice, voice-dynamics --preserve, mix at -14 LUFS integrated, true peak <= -1 dBTP.
 set -e
 mkdir -p /tmp/e2al19
-python3 learn/episodes/E2AL-019/_voice.py
+# V3 (20 Dec 2026): the take with lines 39/41 spliced from the V3 patch take (v3/_voice_v3.py)
+[ -s public/e2al019/take-raw.v3.flac ] || python3 learn/episodes/E2AL-019/v3/_voice_v3.py > /dev/null
+E2AL19_RAW=${E2AL19_RAW:-public/e2al019/take-raw.v3.flac} E2AL19_WORDS=${E2AL19_WORDS:-e2al019.words.v3.json} python3 learn/episodes/E2AL-019/_voice.py
 python3 learn/episodes/E2AL-019/_gen-e2al019.py --voice e2al019/voice.wav --out /tmp/e2al19/props-v.json --meta /tmp/e2al19/meta.json > /dev/null
 DUR=$(python3 -c "import json;print(json.load(open('/tmp/e2al19/meta.json'))['duration'])")
 CH1=$(python3 -c "import json;print(json.load(open('/tmp/e2al19/meta.json'))['cuts']['ch1'])")

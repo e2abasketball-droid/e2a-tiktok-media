@@ -161,7 +161,7 @@
   ],
   [
    "tag:calm, clear coaching tone",
-   "Attack with the numbers. Make a defender commit, then pass. A layup, or an open shot."
+   "Now space the three on two. The ball attacks the middle, and makes a defender stop him. One teammate runs wide to the corner. The other stays close to the basket. One outside threat, one inside threat. Two defenders, three problems. Read the back defender. If he protects the basket and the inside man, kick it to the corner. If he runs out to the corner, pass inside. And if nobody stops the ball, keep attacking the rim."
   ],
   [
    "tag:energetic, building intensity, clear",
@@ -169,7 +169,7 @@
   ],
   [
    "tag:calm, clear coaching tone",
-   "V-cut, catch, change of pace. The second defender jumps. Pass ahead before he arrives. Three on two, one more pass, layup."
+   "V-cut, catch, change of pace. The second defender jumps. Pass ahead before he arrives. Three on two. The ball attacks, the corner stays wide, the inside man waits near the rim. The back defender stays home, so kick it to the corner. Open shot."
   ],
   [
    "tag:calm, clear coaching tone",
@@ -211,5 +211,6 @@
    "tag:calm, confident, authoritative coaching tone",
    "Pressure only works if you hurry. Read it, and decide. E2A Learn. More than a game."
   ]
- ]
+ ],
+ "v3": "20 Dec 2026 (owner 14:32Z): lines 39 and 41 replaced by the V3 patch take (v3/patch_v3.json, v3/_voice_v3.py). V2 text in v3/script.v2.json."
 }

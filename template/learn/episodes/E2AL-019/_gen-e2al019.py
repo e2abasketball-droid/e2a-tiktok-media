@@ -65,6 +65,7 @@ C_BACK = fc_cam((-7.6, 7.6, 12.6, 29.2))                       # inbound end, fi
 C_MID = fc_cam((-7.6, 7.6, 5.0, 26.0))
 C_FRONT = fc_cam((-7.6, 7.6, -0.3, 19.0))
 C_FIN = fc_cam((-6.8, 6.8, -0.3, 13.0), pitch=50)              # the finish: tighter on the attacked basket
+C_FIN3 = fc_cam((-8.0, 7.8, -0.9, 12.6), pitch=52)            # V3 3 v 2: the whole half court, corner and block clear of the edges
 C_ACT = fc_cam((-2.0, 7.6, 11.0, 26.6), pitch=50)               # right side of the backcourt (run and jump side)
 C_CATCH = fc_cam((0.0, 6.8, 17.5, 28.9), pitch=48, safe=(0.05, 0.05, 0.14, 0.15))   # the catch zone, close
 C_INB = fc_cam((-3.0, 7.0, 19.0, 29.2), pitch=48, safe=(0.05, 0.05, 0.14, 0.15))    # inbounder + receivers
@@ -446,30 +447,77 @@ def build(words, voice, music=None):
          [pin('O3', 'FLASH TO THE MIDDLE', W(36, 'flash'), t1, 'gold'), pin('O4', 'OUTLET BEHIND THE BALL', W(36, 'outlet'), t1, 'gold')], maxv=1.0)
 
     # =========================================================================================== CH11 THE ADVANTAGE
+    # V3 (owner 20 Dec 2026 14:32Z): the 3 v 2 is taught as SPACING. The ball attacks the middle and makes a defender stop
+    # him, one teammate runs WIDE to the corner, the other stays CLOSE TO THE BASKET: one outside threat, one inside threat,
+    # two defenders for three problems. Then the three reads of the back defender (c11-game corner / c11-inside / c11-drive),
+    # the game-speed possession (read 1) and its tactical replay. Line 39 and line 41 come from the V3 patch take.
     cut['ch11'] = t0 = chcut(11)
-    chapter(11, t0, 'Find him · attack the numbers')
+    chapter(11, t0, 'Space the 3 v 2 · read the back defender')
     g = M['c11-game']
     t1 = nxt(39)
     g32 = W(38, 'three')
-    clip('11-open', t0, t1, 'c11-game', [(t0, g['jump'] - 1.2), (W(38, 'open'), g['ahead']), (g32, g['ahead_c'] + 0.6), (t1, g['ahead_c'] + 1.6)],
+    clip('11-open', t0, t1, 'c11-game', [(t0, g['jump'] - 1.4), (W(38, 'open'), g['ahead'] - 0.3), (g32, g['ahead'] + 0.1), (t1, g['ahead'] + 0.3)],
          [key(t0, C_ACT), key(g32 - 0.6, C_MID), key(t1, C_MID)], passes('c11-game', 6, 8, t0, t1, GOLD) + [jring(t0, W(38, 'open'))] +
          [band(['O2', 'O3', 'O5'], g32 - 0.1, t1, GOLD, 0.16), band(['X3', 'X5'], g32 - 0.1, t1, WHITE, 0.2)],
          [pin('O2', 'FIND HIM', W(38, 'Find'), g32 - 0.1, 'gold'), pin('O2', '3 v 2', g32, t1, 'gold')], maxv=1.0)
-    item('caption', W(38, 'Find'), g32 - 0.1, text='EVERY JUMP LEAVES SOMEONE OPEN')
-    item('caption', g32, t1 + 0.1, text='NOW IT\'S 4 v 3')
-    t0, t1 = t1, r3(Ee(39) + 0.25)
-    clip('11-attack', t0, t1, 'c11-game', [(t0, g['ahead_c'] + 1.6), (W(39, 'pass'), g['extra'] + 0.05), (t1, g['layup_in'] + 0.4)],
-         [key(t0, C_MID), key(W(39, 'pass') - 0.6, C_FIN), key(t1, push(C_FIN, 0.95), 'linear')], passes('c11-game', 9, 12, t0, t1, GOLD) + [ring('X5', W(39, 'commit') - 0.2, W(39, 'pass') + 0.3, WHITE, 1.0, True)],
-         [pin('X5', 'COMMITS', W(39, 'commit') - 0.1, W(39, 'pass') + 0.3, 'white'), pin('O3', 'LAYUP', W(39, 'layup'), t1, 'gold')], maxv=1.12)
+    item('caption', max(S(38), Ee(37) + 0.7), W(38, 'press') - 0.1, text='EVERY JUMP LEAVES SOMEONE OPEN')
+    item('caption', W(38, 'press'), t1 + 0.1, text='4 v 3 · OR 3 v 2')
+    # --- the spacing: ball attacks, one wide (corner), one close to the basket
+    t0 = t1
+    t1 = r3(W(39, 'Read') - 0.2)
+    wo, wc, wi = W(39, 'One', 0), W(39, 'other'), W(39, 'One', 1)
+    clip('11-space', t0, t1, 'c11-game', [(t0, g['ahead'] + 0.3), (wo, 8.4), (wc, 8.95), (wi, g['threes'] + 0.02), (t1, g['threes'] + 0.3)],
+         [key(t0, C_MID), key(W(39, 'ball') + 0.6, C_FIN3), key(t1, push(C_FIN3, 0.96), 'linear')],
+         [ring('O2', W(39, 'ball') - 0.1, t1, GOLD, 1.0), ring('X3', W(39, 'stop') - 0.2, wo, WHITE, 1.0, True),
+          route('O3', 5.7, g['threes'], wo - 0.1, wi, GOLD, True), route('O5', 6.9, g['threes'], wc - 0.1, wi, GOLD, True),
+          ring('O3', wo, t1, GOLD, 1.05, True), ring('O5', wc, t1, GOLD, 1.05, True),
+          band(['O2', 'O3', 'O5'], W(39, 'Two', 1) - 0.1, t1, GOLD, 0.16), band(['X3', 'X5'], W(39, 'Two', 1) - 0.1, t1, WHITE, 0.2)],
+         [pin('O2', 'BALL ATTACKS THE MIDDLE', W(39, 'ball'), W(39, 'stop') - 0.1, 'gold'), pin('X3', 'MUST STOP HIM', W(39, 'stop'), wo - 0.1, 'white'),
+          pin('O3', 'WIDE · CORNER', wo, W(39, 'outside') - 0.1, 'gold'), pin('O5', 'CLOSE TO THE BASKET', wc, W(39, 'inside', 0) - 0.1, 'gold'),
+          pin('O3', 'OUTSIDE THREAT', W(39, 'outside'), t1, 'gold'), pin('O5', 'INSIDE THREAT', W(39, 'inside', 0), t1, 'gold'),
+          pin('O2', 'BALL THREAT', W(39, 'Two', 1), t1, 'gold')], maxv=1.0)
+    item('caption', t0 + 0.1, wo - 0.1, text='THE BALL ATTACKS · A DEFENDER MUST STOP HIM')
+    item('caption', wo, wi - 0.1, text='ONE WIDE IN THE CORNER · ONE CLOSE TO THE BASKET')
+    item('caption', wi - 0.15, W(39, 'Two', 1) - 0.05, text='ONE OUTSIDE THREAT · ONE INSIDE THREAT')
+    item('caption', W(39, 'Two', 1), t1 + 0.1, text='TWO DEFENDERS · THREE PROBLEMS')
+    # --- read 1: the back defender protects the basket and the inside man -> kick to the corner
+    t0 = t1
+    t1 = r3(W(39, 'If', 1) - 0.2)
+    clip('11-read1', t0, t1, 'c11-game', [(t0, g['threes'] + 0.05), (W(39, 'If', 0), g['read'] - 0.35), (W(39, 'kick'), g['read'] + 0.05), (t1, g['shot_in'] + 0.25)],
+         [key(t0, C_FIN3), key(t1, push(C_FIN3, 0.95), 'linear')],
+         [ring('X5', W(39, 'back') - 0.1, W(39, 'kick'), WHITE, 1.05, True), ring('O3', W(39, 'kick') - 0.1, t1, GOLD, 1.05, True)] + passes('c11-game', 9.5, 12, t0, t1, GOLD),
+         [pin('X5', 'BACK DEFENDER', W(39, 'back'), W(39, 'protects') - 0.1, 'white'), pin('X5', 'PROTECTS THE RIM', W(39, 'protects'), W(39, 'kick') + 0.6, 'white'),
+          pin('O3', 'KICK · OPEN CORNER', W(39, 'kick'), t1, 'gold')], maxv=1.12)
+    item('caption', t0 + 0.1, t1 + 0.1, text='READ 1 · HE PROTECTS THE RIM → KICK TO THE CORNER')
+    # --- read 2: he runs out to the corner -> pass inside
+    gi = M['c11-inside']
+    t0 = t1
+    t1 = r3(W(39, 'And', 2) - 0.2)
+    clip('11-read2', t0, t1, 'c11-inside', [(t0, gi['threes'] + 0.1), (W(39, 'pass', 0), gi['read'] + 0.05), (t1, gi['layup_in'] + 0.25)],
+         [key(t0, C_FIN3), key(t1, push(C_FIN3, 0.95), 'linear')],
+         [ring('X5', t0 + 0.1, W(39, 'pass', 0), WHITE, 1.05, True), ring('O5', W(39, 'pass', 0) - 0.1, t1, GOLD, 1.05, True)] + passes('c11-inside', 9.5, 12, t0, t1, GOLD),
+         [pin('X5', 'RUNS OUT TO THE CORNER', W(39, 'runs', 1), W(39, 'pass', 0) + 0.4, 'white'), pin('O5', 'PASS INSIDE · LAYUP', W(39, 'pass', 0), t1, 'gold')], maxv=1.12)
+    item('caption', t0 + 0.1, t1 + 0.1, text='READ 2 · HE RUNS OUT → PASS INSIDE')
+    # --- read 3: nobody stops the ball -> keep attacking the rim
+    gd = M['c11-drive']
+    t0 = t1
+    t1 = nxt(40)
+    clip('11-read3', t0, t1, 'c11-drive', [(t0, gd['read'] - 1.1), (W(39, 'keep'), gd['read'] + 0.2), (t1, gd['layup_in'] + 0.3)],
+         [key(t0, C_FIN3), key(t1, push(C_FIN3, 0.95), 'linear')],
+         [ring('O2', W(39, 'nobody') - 0.1, t1, GOLD, 1.05, True), band(['X3', 'X5'], W(39, 'nobody') - 0.1, W(39, 'keep'), WHITE, 0.18)],
+         [pin('X3', 'STAYS OUT', W(39, 'nobody'), W(39, 'keep') + 0.4, 'white'), pin('O2', 'NOBODY STOPS HIM', W(39, 'nobody') + 0.1, W(39, 'keep') - 0.1, 'gold'),
+          pin('O2', 'KEEP ATTACKING · LAYUP', W(39, 'keep'), t1, 'gold')], maxv=1.12)
+    item('caption', t0 + 0.1, t1 + 0.1, text='READ 3 · NOBODY STOPS THE BALL → ATTACK THE RIM')
     # game speed: the whole possession inside the 9 s pause after line 40, then the tactical replay under line 41
     gs0 = 1.5
     st = t1
     gend = r3(S(41) - 0.25)
-    spd = (g['layup_in'] + 0.3 - gs0) / (gend - st)
+    gfin = g['shot_in'] + 0.3
+    spd = (gfin - gs0) / (gend - st)
     assert spd <= 1.12, spd
     g_of = lambda pt: st + (pt - gs0) / spd
-    FOLLOW = [(gs0, C_BACK), (g['hesitate'], C_ACT), (g['ahead_c'], C_MID), (g['extra'] - 0.6, C_FIN)]
-    clip('11-live', st, gend, 'c11-game', [(st, gs0), (gend, g['layup_in'] + 0.3)], [key(g_of(pt), c) for pt, c in FOLLOW] + [key(gend, C_FIN)], [], [], maxv=1.12)
+    FOLLOW = [(gs0, C_BACK), (g['hesitate'], C_ACT), (g['ahead_c'], C_MID), (g['threes'] - 0.6, C_FIN3)]
+    clip('11-live', st, gend, 'c11-game', [(st, gs0), (gend, gfin)], [key(g_of(pt), c) for pt, c in FOLLOW] + [key(gend, C_FIN3)], [], [], maxv=1.12)
     item('badge', st, gend, text='GAME SPEED')
     cut['replay'] = gend
     b = nxt(42)
@@ -477,15 +525,20 @@ def build(words, voice, music=None):
     ov = passes('c11-game', 0, 12, gend, b, GOLD)
     pins = [pin('O1', 'V-CUT', gend + 0.1, W(41, 'catch') - 0.1, 'gold'), pin('O1', 'CATCH', W(41, 'catch'), W(41, 'change') - 0.1, 'gold'),
             pin('O1', 'CHANGE OF PACE', W(41, 'change'), W(41, 'second') - 0.1, 'gold'), pin('X2', 'JUMP', W(41, 'second'), W(41, 'Pass') - 0.1, 'gold'),
-            pin('O1', 'PASS AHEAD', W(41, 'Pass'), gt2 - 0.1, 'gold'), pin('O2', '3 v 2', gt2, W(41, 'one') - 0.1, 'gold'),
-            pin('O2', 'ONE MORE PASS', W(41, 'one'), W(41, 'layup') - 0.1, 'gold'), pin('O3', 'LAYUP', W(41, 'layup'), b, 'gold')]
+            pin('O1', 'PASS AHEAD', W(41, 'Pass'), gt2 - 0.1, 'gold'), pin('O2', '3 v 2', gt2, W(41, 'attacks') - 0.1, 'gold'),
+            pin('O2', 'BALL ATTACKS', W(41, 'attacks'), W(41, 'back') - 0.1, 'gold'), pin('O3', 'WIDE · CORNER', W(41, 'corner', 0), W(41, 'kick') - 0.1, 'gold'),
+            pin('O5', 'NEAR THE RIM', W(41, 'inside'), W(41, 'kick') - 0.1, 'gold'), pin('X5', 'STAYS HOME', W(41, 'back'), W(41, 'kick') + 0.4, 'white'),
+            pin('O3', 'KICK TO THE CORNER', W(41, 'kick'), W(41, 'Open') - 0.1, 'gold'), pin('O3', 'OPEN SHOT', W(41, 'Open'), b, 'gold')]
     gm = r3(gt2 - 0.2)
     segs = [(gend, gm, [(gend, 2.3), (W(41, 'catch') + 0.2, g['catch']), (W(41, 'change') + 0.3, g['hesitate']), (W(41, 'second') + 0.3, g['jump'] + 0.3),
-                        (W(41, 'Pass') + 0.3, g['ahead'] + 0.1), (gm, g['ahead_c'] + 0.4)], [key(gend, C_BACK), key(W(41, 'change'), C_ACT), key(gm, C_ACT)]),
-            (gm, b, [(gm, g['extra'] - 0.4), (W(41, 'one') + 0.2, g['extra']), (W(41, 'layup') + 0.2, g['layup'] - 0.2), (b, g['layup_in'] + 0.3)],
-             [key(gm, C_FIN), key(b, push(C_FIN, 0.95), 'linear')])]
+                        (W(41, 'Pass') + 0.3, g['ahead'] + 0.1), (gm, g['ahead_c'] + 0.3)], [key(gend, C_BACK), key(W(41, 'change'), C_ACT), key(W(41, 'Pass'), C_ACT), key(gm, C_MID)]),
+            (gm, b, [(gm, g['ahead_c'] + 0.4), (W(41, 'attacks'), g['ahead_c'] + 1.2), (W(41, 'back'), g['threes'] + 0.3), (W(41, 'kick'), g['read'] + 0.05),
+                     (W(41, 'Open'), g['extra_c'] + 0.2), (b, gfin)],
+             [key(gm, C_MID), key(W(41, 'attacks') + 0.4, C_FIN3), key(b, push(C_FIN3, 0.95), 'linear')])]
     for j, (sa, sb, anchors, cams) in enumerate(segs):
-        clip(f'11-replay{j + 1}', sa, sb, 'c11-game', anchors, cams, ov + ([jring(sa, W(41, 'Pass'))] if j == 0 else []), pins, maxv=1.12)
+        ext = [jring(sa, W(41, 'Pass'))] if j == 0 else [ring('X5', W(41, 'back') - 0.1, W(41, 'kick') + 0.3, WHITE, 1.05, True),
+                                                         band(['O2', 'O3', 'O5'], sa + 0.1, W(41, 'back') - 0.1, GOLD, 0.16)]
+        clip(f'11-replay{j + 1}', sa, sb, 'c11-game', anchors, cams, ov + ext, pins, maxv=1.12)
     item('badge', gend, b, text='TACTICAL REPLAY')
     t0, t1 = b, chcut(12)
     rc = M['c11-recover']

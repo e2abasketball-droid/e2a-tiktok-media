@@ -48,6 +48,10 @@ def face(p, pid, who, t0, t1):
     p.act(pid, {'type': 'face', 'face': who, 'from': r3(t0), 'to': r3(t1)})
 
 
+CORNER = (-6.85, 1.15)             # V3: left corner, behind the 6.75 m line (rim distance ~6.85 m)
+INSIDE = (2.85, 1.45)              # V3: right block / dunker spot, outside the lane (3 s rule), one step from the rim
+
+
 # ============================================================================================================ chapter 2
 def c2_align():
     """man-to-man pressure before the throw-in: every defender on his man, denying; X5 deep; X4 on the inbounder"""
@@ -287,8 +291,8 @@ def c8_ahead():
     p.lag('X2', c + 0.6, c + 4.5, 0.7)                                            # O2 outruns his man
     p.mode('X2', 'man', c + 0.6, deny=0, helpmax=1.6)
     p.spot('X4', c + 1.0, (2.9, 13.2), vmax=5.5)                                 # a helper stands in the lane
-    p.move('O3', c + 0.7, [(-3.2, 15.0), (-3.6, 10.5)], 'run')
-    p.move('O5', c + 1.2, [(-1.6, 6.0)], 'jog')
+    p.move('O3', c + 0.7, [(-3.4, 15.0), (-6.2, 6.6), CORNER], 'run', tag='wide to the corner')   # V3: spaced, not two wings
+    p.move('O5', c + 1.2, [(-2.0, 5.0), (-2.85, 1.45)], 'jog', tag='close to the basket')         # V3: weak-side block, outside the lane
     rel = r3(t1 + 0.05)
     c2 = p.lob('O1', 'O2', rel, arc=3.4, speed=10.0, lead=True, mark='ahead')
     p.layup('O2', c2)
@@ -315,8 +319,8 @@ def c9_jump():
     p.switch('X1', 'O2', rel + 0.1)                      # SWITCH: the beaten defender runs to the jumper's man
     p.mode('X2', 'man', ta + 0.1, man='O1', deny=0)
     d = drib(p, 'O2', c2 + 0.4, c2 + 2.2, [(1.4, 10.0), (0.8, 7.6)], 'run')
-    p.move('O3', c + 0.6, [(-3.0, 15.0), (-3.6, 9.6)], 'run')
-    p.move('O5', c + 1.0, [(-2.8, 6.1)], 'jog')                       # V2: short corner edge, outside the lane (3 s)
+    p.move('O3', c + 0.6, [(-3.4, 15.0), (-6.2, 6.6), CORNER], 'run', tag='wide to the corner')   # V3: one outside threat
+    p.move('O5', c + 1.0, [(0.6, 5.4), INSIDE], 'jog', tag='close to the basket')                 # V3: one inside threat (outside the lane)
     p.claim(type='advantage', t=r3(c2 + 0.3), off=3, **{'def': 3})
     return reg(p, end=r3(d + 0.5))
 
@@ -393,11 +397,19 @@ def c10_retreat():
     return reg(p, end=r3(d + 0.5))
 
 
-def c11_game():
-    """the game-speed possession: V-cut, catch, change of pace, D2 jumps, pass ahead before he arrives, 3 on 2, D5
-    commits, one more pass, layup"""
-    p = setup_mp('e2al19-c11-game', 'E2AL-019 game speed: V-cut, change of pace, beat the jump, three on two, layup', align='rj',
-                 off={'O1': (4.3, 23.2), 'O5': (1.8, 9.4)})
+# V3 (owner 20 Dec 2026 14:32Z): the 3 v 2 is SPACED. The ball attacks the middle and makes the top defender stop him,
+# O3 runs WIDE to the corner (outside threat), O5 stays CLOSE TO THE BASKET on the opposite block, outside the lane
+# (inside threat). The back defender (X5) cannot cover both: the reads are his choice. Never two attackers on similar
+# outside spots.
+TOP_STOP = (0.9, 7.0)              # where the ball handler is stopped (inside the arc, top of the key)
+X3_STOP = (0.0, 5.9)               # the top defender, between the ball and the rim (shades the middle)
+
+
+def c11_base(pid, title, path=((1.3, 9.6), TOP_STOP)):
+    """the game-speed possession up to the 3 v 2: V-cut, catch, change of pace, D2 jumps, pass ahead before he arrives,
+    O2 attacks the middle; O3 sprints wide to the corner, O5 sprints to the rim side. X3 steps up to stop the ball
+    (unless the variant says otherwise), X1 and X2 trail the play (beaten by the jump / the switch)."""
+    p = setup_mp(pid, title, align='rj', off={'O1': (4.3, 23.2), 'O5': (1.8, 9.4)})
     p.mode('X1', 'man', 0.0, deny=0.9)
     p.mode('X2', 'man', 0.0, deny=0, helpmax=2.8)
     p.mode('X3', 'man', 0.0, deny=0, helpmax=3.4)
@@ -415,24 +427,73 @@ def c11_game():
     e = drib(p, 'O1', b + 0.02, b + 1.1, [(4.2, 19.6)], 'run')                   # burst
     p.lag('X1', b, e + 0.5, 0.45)
     rel = r3(e + 0.02)
-    p.move('O1', rel + 0.35, [(3.0, 18.4), (2.6, 15.6)], 'run')
+    p.move('O1', rel + 0.35, [(3.0, 18.4), (2.8, 16.2)], 'run')                  # pass and follow (the trailer)
     tj = r3(rel - 0.5)
     ta = p.jump('X2', 'O1', tj, ahead=1.1, travel=0.95)
     p.move('O2', tj - 0.3, [(4.0, 13.8), (2.2, 12.3)], 'cut')
     c2 = p.pass_('O1', 'O2', rel, style='chest', lead=True, mark='ahead')
-    p.switch('X1', 'O2', rel + 0.15)
+    p.switch('X1', 'O2', rel + 0.15)                                             # the switch is late: he trails behind
+    p.spot('X1', c2 + 0.2, (2.1, 11.2), vmax=5.0)                                 # beaten: chases from behind, out of the play
+    p.spot('X1', c2 + 1.7, (2.4, 10.4), vmax=2.0)                                 # keeps jogging back, too late to matter
     p.mode('X2', 'man', ta + 0.1, man='O1', deny=0)
-    p.move('O3', 0.8, [(-3.0, 16.0), (-3.4, 8.0), (-3.0, 6.2)], 'run', tag='fills the lane')   # V2: waits WIDE, outside the lane (3 s)
-    p.move('O5', 1.4, [(3.0, 5.4)], 'jog')                            # V2 SYS-1: short corner OUTSIDE the lane + foot margin
-    d = drib(p, 'O2', c2 + 0.3, c2 + 1.9, [(1.0, 8.6), (0.6, 6.3)], 'run')
-    p.lag('X1', rel + 0.15, d, 0.9)                                              # the switch is late: he trails
+    # the two other attackers SPACE the 3 v 2: one wide (corner), one close to the basket
+    p.move('O3', 0.8, [(-4.2, 17.0)], 'jog')                                       # weak side, level with the ball
+    p.move('O3', 5.7, [(-5.2, 12.6), (-6.4, 6.2), CORNER], 'run', tag='wide to the corner')   # sprints WIDE as the ball goes ahead
+    p.move('O5', 1.0, [(2.2, 8.0)], 'jog')
+    p.move('O5', 6.9, [(2.75, 4.4), INSIDE], 'run', tag='close to the basket')     # rim side, outside the lane
+    d = drib(p, 'O2', c2 + 0.3, c2 + 2.3, list(path), 'run', mark='attack')   # attacks the middle
     p.claim(type='advantage', t=r3(c2 + 0.5), off=3, **{'def': 2})
-    p.spot('X5', d - 1.0, (0.55, 5.0), vmax=5.5)                                 # D5 commits to the ball
-    p.mode('X5', 'onball', d - 0.1, man='O2')
-    p.move('O3', r3(d - 0.55), [(-1.6, 3.2)], 'cut', tag='cuts to score')      # V2: enters the lane only to receive + score
-    p.lag('X3', r3(d - 0.55), r3(d + 1.2), 0.8)                                  # V2: X3 reacts late to the cut (trails, off the pass line)
-    c3 = p.pass_('O2', 'O3', d + 0.02, style='chest', mark='extra')
-    p.layup('O3', c3)
+    p.mark('threes', r3(d - 0.6))
+    p.pb.update({'spacing32': {'ball': 'O2', 'corner': 'O3', 'inside': 'O5', 'top': 'X3', 'back': 'X5'}})
+    return p, c2, d
+
+
+def stop_ball(p, c2, d):
+    """X3 leaves the wing and steps up: he stops the ball at the top of the key"""
+    p.spot('X3', c2 + 0.5, X3_STOP, vmax=5.6)
+
+
+def c11_game():
+    """read 1 (and the game-speed possession): the back defender protects the basket and the inside man -> kick to the
+    corner, catch and shoot. X5 closes out late (the pass is faster than his run)."""
+    p, c2, d = c11_base('e2al19-c11-game', 'E2AL-019 game speed: beat the jump, spaced 3 v 2, back defender stays home, kick to the corner')
+    stop_ball(p, c2, d)
+    p.spot('X5', c2 + 0.3, (1.55, 2.35), vmax=5.5)                     # protects the rim, on the inside man's high side
+    rel = r3(d + 0.05)
+    c3 = p.pass_('O2', 'O3', rel, style='chest', mark='extra')         # skip to the corner (~9.5 m)
+    p.spot('X5', rel + 0.25, (-5.55, 2.05), vmax=5.8)                  # closes out late
+    p.mode('X3', 'spot', rel + 0.3, at=(-1.8, 4.6), vmax=4.0)
+    p.mark('read', rel)
+    p.shot('O3', r3(c3 + 0.45), make=True, three=True)
+    p.claim(type='open', at='extra_c', player='O3', min=4.0, says='corner open on the catch')
+    return reg(p)
+
+
+def c11_inside():
+    """read 2: the back defender runs out to the corner -> the inside man is free: pass inside, layup"""
+    p, c2, d = c11_base('e2al19-c11-inside', 'E2AL-019 spaced 3 v 2, read 2: the back defender runs to the corner, pass inside')
+    stop_ball(p, c2, d)
+    p.spot('X5', c2 + 0.3, (1.55, 2.35), vmax=5.5)
+    p.spot('X5', d - 0.75, (-5.4, 2.1), vmax=6.2)                       # leaves early to take the corner
+    rel = r3(d + 0.05)
+    c3 = p.pass_('O2', 'O5', rel, style='bounce', mark='extra')        # bounce pass past X3's hip
+    p.mark('read', rel)
+    p.layup('O5', c3)
+    p.mode('X3', 'spot', rel + 0.35, at=(1.2, 3.6), vmax=4.5)          # turns and chases: too late
+    p.claim(type='open', at='extra_c', player='O5', min=2.0, says='inside man open on the catch')
+    return reg(p)
+
+
+def c11_drive():
+    """read 3: nobody stops the ball (X3 stays out with the corner, X5 stays on the inside man) -> keep attacking: layup"""
+    p, c2, d = c11_base('e2al19-c11-drive', 'E2AL-019 spaced 3 v 2, read 3: nobody stops the ball, keep attacking the rim',
+                        path=((1.3, 9.6), (0.75, 6.6), (0.45, 3.9)))
+    p.spot('X3', c2 + 0.6, (-4.6, 3.6), vmax=5.0)                       # sinks to the corner side: does not step up
+    p.spot('X5', c2 + 0.3, (2.2, 2.05), vmax=5.5)                       # stays attached to the inside man
+    p.mark('read', r3(p.marks['attack'] + 1.9))                         # passes the top of the key: nobody in front
+    p.spot('X5', d - 0.2, (1.55, 2.2), vmax=4.0)                        # late help: the layup is already up
+    p.layup('O2', d)                                                    # the live dribble continues to the rim
+    p.claim(type='open', at='read', player='O2', min=2.0, says='nobody stops the ball')
     return reg(p)
 
 
@@ -517,7 +578,7 @@ def m5_force():
 
 
 PLAYS = [c2_align, c2_long, c3_vcut, c3_backdoor, c4_inbound, c4_corner, c5_screen, c5_switch, c6_protect, c7_pace,
-         c7_retreat, c8_ahead, c9_jump, c9_ignore, c10_pivot, c10_retreat, c11_game, c11_recover, m1_pickup, m2_sideline,
+         c7_retreat, c8_ahead, c9_jump, c9_ignore, c10_pivot, c10_retreat, c11_game, c11_inside, c11_drive, c11_recover, m1_pickup, m2_sideline,
          m4_angle, m5_force]
 
 if __name__ == '__main__':
