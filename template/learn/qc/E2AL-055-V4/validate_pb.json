@@ -1,0 +1,968 @@
+[
+ {
+  "play": "e2al55-c1-active",
+  "check": "throw-in released <= 5 s (Art. 17.3.1)",
+  "pass": true,
+  "info": "release 1.93 s"
+ },
+ {
+  "play": "e2al55-c1-active",
+  "check": "thrower-in behind the endline at release",
+  "pass": true,
+  "info": "y 28.75"
+ },
+ {
+  "play": "e2al55-c1-active",
+  "check": "first receiver inside the court",
+  "pass": true,
+  "info": "(4.90, 21.10)"
+ },
+ {
+  "play": "e2al55-c1-active",
+  "check": "8 seconds (Art. 28)",
+  "pass": "n/a",
+  "info": "ball stays in the backcourt (4.3 s shown)"
+ },
+ {
+  "play": "e2al55-c1-active",
+  "check": "closely guarded < 5 s (Art. 27)",
+  "pass": true,
+  "info": "longest 0.48 s"
+ },
+ {
+  "play": "e2al55-c1-active",
+  "check": "no catch in the backcourt corner box",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "play": "e2al55-c1-active",
+  "check": "defence active (no static defender while the ball is live in the backcourt)",
+  "pass": false,
+  "info": "[('X5', 4.71), ('X4', 5.21), ('X5', 5.21)]"
+ },
+ {
+  "play": "e2al55-c1-static",
+  "check": "throw-in released <= 5 s (Art. 17.3.1)",
+  "pass": true,
+  "info": "release 1.93 s"
+ },
+ {
+  "play": "e2al55-c1-static",
+  "check": "thrower-in behind the endline at release",
+  "pass": true,
+  "info": "y 28.75"
+ },
+ {
+  "play": "e2al55-c1-static",
+  "check": "first receiver inside the court",
+  "pass": true,
+  "info": "(4.90, 21.10)"
+ },
+ {
+  "play": "e2al55-c1-static",
+  "check": "8 seconds (Art. 28)",
+  "pass": "n/a",
+  "info": "ball stays in the backcourt (3.0 s shown)"
+ },
+ {
+  "play": "e2al55-c1-static",
+  "check": "closely guarded < 5 s (Art. 27)",
+  "pass": true,
+  "info": "longest 1.40 s"
+ },
+ {
+  "play": "e2al55-c1-static",
+  "check": "no catch in the backcourt corner box",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "play": "e2al55-c1-static",
+  "check": "defence active (no static defender while the ball is live in the backcourt)",
+  "pass": false,
+  "info": "[('X5', 3.21), ('X4', 3.71), ('X5', 3.71), ('X4', 4.21), ('X5', 4.21)]"
+ },
+ {
+  "play": "e2al55-c2-designated",
+  "check": "throw-in released <= 5 s (Art. 17.3.1)",
+  "pass": true,
+  "info": "release 2.70 s"
+ },
+ {
+  "play": "e2al55-c2-designated",
+  "check": "thrower-in behind the endline at release",
+  "pass": true,
+  "info": "y 29.15"
+ },
+ {
+  "play": "e2al55-c2-designated",
+  "check": "first receiver inside the court",
+  "pass": true,
+  "info": "(4.60, 22.60)"
+ },
+ {
+  "play": "e2al55-c2-designated",
+  "check": "8 seconds (Art. 28)",
+  "pass": true,
+  "info": "ball stays in the backcourt (1.9 s shown)"
+ },
+ {
+  "play": "e2al55-c2-designated",
+  "check": "closely guarded < 5 s (Art. 27)",
+  "pass": true,
+  "info": "longest 1.92 s"
+ },
+ {
+  "play": "e2al55-c2-designated",
+  "check": "no catch in the backcourt corner box",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "play": "e2al55-c2-designated",
+  "check": "defence active (no static defender while the ball is live in the backcourt)",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "play": "e2al55-c2-run",
+  "check": "throw-in released <= 5 s (Art. 17.3.1)",
+  "pass": true,
+  "info": "release 2.13 s"
+ },
+ {
+  "play": "e2al55-c2-run",
+  "check": "thrower-in behind the endline at release",
+  "pass": true,
+  "info": "y 28.85"
+ },
+ {
+  "play": "e2al55-c2-run",
+  "check": "first receiver inside the court",
+  "pass": true,
+  "info": "(-4.90, 21.10)"
+ },
+ {
+  "play": "e2al55-c2-run",
+  "check": "8 seconds (Art. 28)",
+  "pass": "n/a",
+  "info": "ball stays in the backcourt (2.0 s shown)"
+ },
+ {
+  "play": "e2al55-c2-run",
+  "check": "closely guarded < 5 s (Art. 27)",
+  "pass": true,
+  "info": "longest 0.48 s"
+ },
+ {
+  "play": "e2al55-c2-run",
+  "check": "no catch in the backcourt corner box",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "play": "e2al55-c2-run",
+  "check": "defence active (no static defender while the ball is live in the backcourt)",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "play": "e2al55-c3-return",
+  "check": "throw-in released <= 5 s (Art. 17.3.1)",
+  "pass": true,
+  "info": "release 0.90 s"
+ },
+ {
+  "play": "e2al55-c3-return",
+  "check": "thrower-in behind the endline at release",
+  "pass": true,
+  "info": "y 28.75"
+ },
+ {
+  "play": "e2al55-c3-return",
+  "check": "first receiver inside the court",
+  "pass": true,
+  "info": "(4.60, 22.90)"
+ },
+ {
+  "play": "e2al55-c3-return",
+  "check": "8 seconds (Art. 28)",
+  "pass": "n/a",
+  "info": "ball stays in the backcourt (4.5 s shown)"
+ },
+ {
+  "play": "e2al55-c3-return",
+  "check": "closely guarded < 5 s (Art. 27)",
+  "pass": true,
+  "info": "longest 0.00 s"
+ },
+ {
+  "play": "e2al55-c3-return",
+  "check": "no catch in the backcourt corner box",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "play": "e2al55-c3-return",
+  "check": "defence active (no static defender while the ball is live in the backcourt)",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "play": "e2al55-c4-denied",
+  "check": "throw-in released <= 5 s (Art. 17.3.1)",
+  "pass": true,
+  "info": "release 0.90 s"
+ },
+ {
+  "play": "e2al55-c4-denied",
+  "check": "thrower-in behind the endline at release",
+  "pass": true,
+  "info": "y 28.75"
+ },
+ {
+  "play": "e2al55-c4-denied",
+  "check": "first receiver inside the court",
+  "pass": true,
+  "info": "(4.60, 22.90)"
+ },
+ {
+  "play": "e2al55-c4-denied",
+  "check": "8 seconds (Art. 28)",
+  "pass": "n/a",
+  "info": "ball stays in the backcourt (6.0 s shown)"
+ },
+ {
+  "play": "e2al55-c4-denied",
+  "check": "closely guarded < 5 s (Art. 27)",
+  "pass": true,
+  "info": "longest 0.00 s"
+ },
+ {
+  "play": "e2al55-c4-denied",
+  "check": "no catch in the backcourt corner box",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "play": "e2al55-c4-denied",
+  "check": "defence active (no static defender while the ball is live in the backcourt)",
+  "pass": false,
+  "info": "[('X4', 6.26), ('X5', 6.26)]"
+ },
+ {
+  "play": "e2al55-c4-rev-221",
+  "check": "throw-in released <= 5 s (Art. 17.3.1)",
+  "pass": true,
+  "info": "release 0.90 s"
+ },
+ {
+  "play": "e2al55-c4-rev-221",
+  "check": "thrower-in behind the endline at release",
+  "pass": true,
+  "info": "y 28.75"
+ },
+ {
+  "play": "e2al55-c4-rev-221",
+  "check": "first receiver inside the court",
+  "pass": true,
+  "info": "(4.60, 22.90)"
+ },
+ {
+  "play": "e2al55-c4-rev-221",
+  "check": "8 seconds (Art. 28)",
+  "pass": true,
+  "info": "7.75 s"
+ },
+ {
+  "play": "e2al55-c4-rev-221",
+  "check": "no backcourt return (Art. 30)",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "play": "e2al55-c4-rev-221",
+  "check": "closely guarded < 5 s (Art. 27)",
+  "pass": true,
+  "info": "longest 0.00 s"
+ },
+ {
+  "play": "e2al55-c4-rev-221",
+  "check": "no catch in the backcourt corner box",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "play": "e2al55-c4-rev-221",
+  "check": "defence active (no static defender while the ball is live in the backcourt)",
+  "pass": false,
+  "info": "[('X5', 5.76), ('X2', 6.26), ('X3', 6.26), ('X5', 6.26), ('X1', 6.76), ('X2', 6.76)]"
+ },
+ {
+  "play": "e2al55-c4-rev-dia",
+  "check": "throw-in released <= 5 s (Art. 17.3.1)",
+  "pass": true,
+  "info": "release 1.93 s"
+ },
+ {
+  "play": "e2al55-c4-rev-dia",
+  "check": "thrower-in behind the endline at release",
+  "pass": true,
+  "info": "y 28.75"
+ },
+ {
+  "play": "e2al55-c4-rev-dia",
+  "check": "first receiver inside the court",
+  "pass": true,
+  "info": "(4.90, 21.10)"
+ },
+ {
+  "play": "e2al55-c4-rev-dia",
+  "check": "8 seconds (Art. 28)",
+  "pass": true,
+  "info": "7.54 s"
+ },
+ {
+  "play": "e2al55-c4-rev-dia",
+  "check": "no backcourt return (Art. 30)",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "play": "e2al55-c4-rev-dia",
+  "check": "closely guarded < 5 s (Art. 27)",
+  "pass": true,
+  "info": "longest 0.48 s"
+ },
+ {
+  "play": "e2al55-c4-rev-dia",
+  "check": "no catch in the backcourt corner box",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "play": "e2al55-c4-rev-dia",
+  "check": "defence active (no static defender while the ball is live in the backcourt)",
+  "pass": false,
+  "info": "[('X2', 4.21), ('X1', 7.21), ('X2', 7.21), ('X4', 7.21), ('X5', 7.21), ('X1', 7.71)]"
+ },
+ {
+  "play": "e2al55-c5-middle",
+  "check": "throw-in released <= 5 s (Art. 17.3.1)",
+  "pass": true,
+  "info": "release 0.90 s"
+ },
+ {
+  "play": "e2al55-c5-middle",
+  "check": "thrower-in behind the endline at release",
+  "pass": true,
+  "info": "y 28.75"
+ },
+ {
+  "play": "e2al55-c5-middle",
+  "check": "first receiver inside the court",
+  "pass": true,
+  "info": "(4.60, 22.90)"
+ },
+ {
+  "play": "e2al55-c5-middle",
+  "check": "8 seconds (Art. 28)",
+  "pass": "n/a",
+  "info": "ball stays in the backcourt (5.9 s shown)"
+ },
+ {
+  "play": "e2al55-c5-middle",
+  "check": "closely guarded < 5 s (Art. 27)",
+  "pass": true,
+  "info": "longest 0.00 s"
+ },
+ {
+  "play": "e2al55-c5-middle",
+  "check": "no catch in the backcourt corner box",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "play": "e2al55-c5-middle",
+  "check": "defence active (no static defender while the ball is live in the backcourt)",
+  "pass": false,
+  "info": "[('X1', 1.76), ('X1', 2.26), ('X2', 2.26), ('X3', 2.26), ('X4', 2.26), ('X1', 2.76)]"
+ },
+ {
+  "play": "e2al55-c6-denied",
+  "check": "throw-in released <= 5 s (Art. 17.3.1)",
+  "pass": true,
+  "info": "release 2.60 s"
+ },
+ {
+  "play": "e2al55-c6-denied",
+  "check": "thrower-in behind the endline at release",
+  "pass": true,
+  "info": "y 28.75"
+ },
+ {
+  "play": "e2al55-c6-denied",
+  "check": "first receiver inside the court",
+  "pass": true,
+  "info": "(4.60, 22.60)"
+ },
+ {
+  "play": "e2al55-c6-denied",
+  "check": "8 seconds (Art. 28)",
+  "pass": "n/a",
+  "info": "ball stays in the backcourt (6.5 s shown)"
+ },
+ {
+  "play": "e2al55-c6-denied",
+  "check": "closely guarded < 5 s (Art. 27)",
+  "pass": true,
+  "info": "longest 3.88 s"
+ },
+ {
+  "play": "e2al55-c6-denied",
+  "check": "no catch in the backcourt corner box",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "play": "e2al55-c6-denied",
+  "check": "defence active (no static defender while the ball is live in the backcourt)",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "play": "e2al55-c6-gng",
+  "check": "throw-in released <= 5 s (Art. 17.3.1)",
+  "pass": true,
+  "info": "release 2.60 s"
+ },
+ {
+  "play": "e2al55-c6-gng",
+  "check": "thrower-in behind the endline at release",
+  "pass": true,
+  "info": "y 28.75"
+ },
+ {
+  "play": "e2al55-c6-gng",
+  "check": "first receiver inside the court",
+  "pass": true,
+  "info": "(4.60, 22.60)"
+ },
+ {
+  "play": "e2al55-c6-gng",
+  "check": "8 seconds (Art. 28)",
+  "pass": true,
+  "info": "5.29 s"
+ },
+ {
+  "play": "e2al55-c6-gng",
+  "check": "no backcourt return (Art. 30)",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "play": "e2al55-c6-gng",
+  "check": "closely guarded < 5 s (Art. 27)",
+  "pass": true,
+  "info": "longest 2.48 s"
+ },
+ {
+  "play": "e2al55-c6-gng",
+  "check": "no catch in the backcourt corner box",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "play": "e2al55-c6-gng",
+  "check": "defence active (no static defender while the ball is live in the backcourt)",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "play": "e2al55-c7-screen-ball",
+  "check": "throw-in released <= 5 s (Art. 17.3.1)",
+  "pass": true,
+  "info": "release 2.60 s"
+ },
+ {
+  "play": "e2al55-c7-screen-ball",
+  "check": "thrower-in behind the endline at release",
+  "pass": true,
+  "info": "y 28.75"
+ },
+ {
+  "play": "e2al55-c7-screen-ball",
+  "check": "first receiver inside the court",
+  "pass": true,
+  "info": "(4.60, 22.60)"
+ },
+ {
+  "play": "e2al55-c7-screen-ball",
+  "check": "8 seconds (Art. 28)",
+  "pass": "n/a",
+  "info": "ball stays in the backcourt (7.8 s shown)"
+ },
+ {
+  "play": "e2al55-c7-screen-ball",
+  "check": "closely guarded < 5 s (Art. 27)",
+  "pass": true,
+  "info": "longest 3.04 s"
+ },
+ {
+  "play": "e2al55-c7-screen-ball",
+  "check": "no catch in the backcourt corner box",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "play": "e2al55-c7-screen-ball",
+  "check": "defence active (no static defender while the ball is live in the backcourt)",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "play": "e2al55-c7-screen-rec",
+  "check": "throw-in released <= 5 s (Art. 17.3.1)",
+  "pass": true,
+  "info": "release 2.28 s"
+ },
+ {
+  "play": "e2al55-c7-screen-rec",
+  "check": "thrower-in behind the endline at release",
+  "pass": true,
+  "info": "y 28.75"
+ },
+ {
+  "play": "e2al55-c7-screen-rec",
+  "check": "first receiver inside the court",
+  "pass": true,
+  "info": "(4.60, 22.60)"
+ },
+ {
+  "play": "e2al55-c7-screen-rec",
+  "check": "8 seconds (Art. 28)",
+  "pass": "n/a",
+  "info": "ball stays in the backcourt (8.2 s shown)"
+ },
+ {
+  "play": "e2al55-c7-screen-rec",
+  "check": "closely guarded < 5 s (Art. 27)",
+  "pass": true,
+  "info": "longest 1.62 s"
+ },
+ {
+  "play": "e2al55-c7-screen-rec",
+  "check": "no catch in the backcourt corner box",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "play": "e2al55-c7-screen-rec",
+  "check": "defence active (no static defender while the ball is live in the backcourt)",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "play": "e2al55-m-follow",
+  "check": "throw-in released <= 5 s (Art. 17.3.1)",
+  "pass": true,
+  "info": "release 1.93 s"
+ },
+ {
+  "play": "e2al55-m-follow",
+  "check": "thrower-in behind the endline at release",
+  "pass": true,
+  "info": "y 28.75"
+ },
+ {
+  "play": "e2al55-m-follow",
+  "check": "first receiver inside the court",
+  "pass": true,
+  "info": "(4.90, 21.10)"
+ },
+ {
+  "play": "e2al55-m-follow",
+  "check": "8 seconds (Art. 28)",
+  "pass": "n/a",
+  "info": "ball stays in the backcourt (5.2 s shown)"
+ },
+ {
+  "play": "e2al55-m-follow",
+  "check": "closely guarded < 5 s (Art. 27)",
+  "pass": true,
+  "info": "longest 0.26 s"
+ },
+ {
+  "play": "e2al55-m-follow",
+  "check": "no catch in the backcourt corner box",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "play": "e2al55-m-follow",
+  "check": "defence active (no static defender while the ball is live in the backcourt)",
+  "pass": false,
+  "info": "[('X4', 4.71), ('X5', 4.71), ('X4', 5.21), ('X5', 5.21), ('X4', 5.71), ('X5', 5.71)]"
+ },
+ {
+  "play": "e2al55-m-force",
+  "check": "throw-in released <= 5 s (Art. 17.3.1)",
+  "pass": true,
+  "info": "release 1.93 s"
+ },
+ {
+  "play": "e2al55-m-force",
+  "check": "thrower-in behind the endline at release",
+  "pass": true,
+  "info": "y 28.75"
+ },
+ {
+  "play": "e2al55-m-force",
+  "check": "first receiver inside the court",
+  "pass": true,
+  "info": "(4.90, 21.10)"
+ },
+ {
+  "play": "e2al55-m-force",
+  "check": "8 seconds (Art. 28)",
+  "pass": "n/a",
+  "info": "ball stays in the backcourt (3.6 s shown)"
+ },
+ {
+  "play": "e2al55-m-force",
+  "check": "closely guarded < 5 s (Art. 27)",
+  "pass": true,
+  "info": "longest 0.48 s"
+ },
+ {
+  "play": "e2al55-m-force",
+  "check": "no catch in the backcourt corner box",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "play": "e2al55-m-force",
+  "check": "defence active (no static defender while the ball is live in the backcourt)",
+  "pass": false,
+  "info": "[('X5', 3.21), ('X4', 3.71), ('X5', 3.71), ('X4', 4.21), ('X5', 4.21), ('X4', 4.71)]"
+ },
+ {
+  "play": "e2al55-m-illegal",
+  "check": "throw-in released <= 5 s (Art. 17.3.1)",
+  "pass": true,
+  "info": "release 2.15 s"
+ },
+ {
+  "play": "e2al55-m-illegal",
+  "check": "thrower-in behind the endline at release",
+  "pass": true,
+  "info": "y 28.75"
+ },
+ {
+  "play": "e2al55-m-illegal",
+  "check": "first receiver inside the court",
+  "pass": true,
+  "info": "(-4.70, 23.30)"
+ },
+ {
+  "play": "e2al55-m-illegal",
+  "check": "8 seconds (Art. 28)",
+  "pass": "n/a",
+  "info": "ball stays in the backcourt (1.2 s shown)"
+ },
+ {
+  "play": "e2al55-m-illegal",
+  "check": "closely guarded < 5 s (Art. 27)",
+  "pass": true,
+  "info": "longest 0.50 s"
+ },
+ {
+  "play": "e2al55-m-illegal",
+  "check": "no catch in the backcourt corner box",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "play": "e2al55-m-illegal",
+  "check": "defence active (no static defender while the ball is live in the backcourt)",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "play": "e2al55-m-lane",
+  "check": "throw-in released <= 5 s (Art. 17.3.1)",
+  "pass": true,
+  "info": "release 0.90 s"
+ },
+ {
+  "play": "e2al55-m-lane",
+  "check": "thrower-in behind the endline at release",
+  "pass": true,
+  "info": "y 28.75"
+ },
+ {
+  "play": "e2al55-m-lane",
+  "check": "first receiver inside the court",
+  "pass": true,
+  "info": "(4.60, 22.90)"
+ },
+ {
+  "play": "e2al55-m-lane",
+  "check": "8 seconds (Art. 28)",
+  "pass": "n/a",
+  "info": "ball stays in the backcourt (9.5 s shown)"
+ },
+ {
+  "play": "e2al55-m-lane",
+  "check": "closely guarded < 5 s (Art. 27)",
+  "pass": true,
+  "info": "longest 0.00 s"
+ },
+ {
+  "play": "e2al55-m-lane",
+  "check": "no catch in the backcourt corner box",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "play": "e2al55-m-lane",
+  "check": "defence active (no static defender while the ball is live in the backcourt)",
+  "pass": false,
+  "info": "[('X1', 1.76), ('X1', 2.26), ('X2', 2.26), ('X3', 2.26), ('X4', 2.26), ('X1', 2.76)]"
+ },
+ {
+  "play": "e2al55-m-nosafety",
+  "check": "throw-in released <= 5 s (Art. 17.3.1)",
+  "pass": true,
+  "info": "release 0.90 s"
+ },
+ {
+  "play": "e2al55-m-nosafety",
+  "check": "thrower-in behind the endline at release",
+  "pass": true,
+  "info": "y 28.75"
+ },
+ {
+  "play": "e2al55-m-nosafety",
+  "check": "first receiver inside the court",
+  "pass": true,
+  "info": "(4.60, 22.90)"
+ },
+ {
+  "play": "e2al55-m-nosafety",
+  "check": "8 seconds (Art. 28)",
+  "pass": "n/a",
+  "info": "ball stays in the backcourt (4.6 s shown)"
+ },
+ {
+  "play": "e2al55-m-nosafety",
+  "check": "closely guarded < 5 s (Art. 27)",
+  "pass": true,
+  "info": "longest 0.00 s"
+ },
+ {
+  "play": "e2al55-m-nosafety",
+  "check": "no catch in the backcourt corner box",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "play": "e2al55-m-nosafety",
+  "check": "defence active (no static defender while the ball is live in the backcourt)",
+  "pass": false,
+  "info": "[('X1', 1.76), ('X2', 3.26), ('X2', 3.76), ('X2', 4.26), ('X4', 4.26), ('X5', 4.26)]"
+ },
+ {
+  "play": "e2al55-m-noscan",
+  "check": "throw-in released <= 5 s (Art. 17.3.1)",
+  "pass": true,
+  "info": "release 0.90 s"
+ },
+ {
+  "play": "e2al55-m-noscan",
+  "check": "thrower-in behind the endline at release",
+  "pass": true,
+  "info": "y 28.75"
+ },
+ {
+  "play": "e2al55-m-noscan",
+  "check": "first receiver inside the court",
+  "pass": true,
+  "info": "(4.60, 22.90)"
+ },
+ {
+  "play": "e2al55-m-noscan",
+  "check": "8 seconds (Art. 28)",
+  "pass": "n/a",
+  "info": "ball stays in the backcourt (5.6 s shown)"
+ },
+ {
+  "play": "e2al55-m-noscan",
+  "check": "closely guarded < 5 s (Art. 27)",
+  "pass": true,
+  "info": "longest 0.00 s"
+ },
+ {
+  "play": "e2al55-m-noscan",
+  "check": "no catch in the backcourt corner box",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "play": "e2al55-m-noscan",
+  "check": "defence active (no static defender while the ball is live in the backcourt)",
+  "pass": false,
+  "info": "[('X3', 4.76), ('X5', 4.76), ('X3', 5.26), ('X4', 5.26), ('X5', 5.26), ('X3', 5.76)]"
+ },
+ {
+  "play": "e2al55-p1",
+  "check": "throw-in released <= 5 s (Art. 17.3.1)",
+  "pass": true,
+  "info": "release 1.93 s"
+ },
+ {
+  "play": "e2al55-p1",
+  "check": "thrower-in behind the endline at release",
+  "pass": true,
+  "info": "y 28.75"
+ },
+ {
+  "play": "e2al55-p1",
+  "check": "first receiver inside the court",
+  "pass": true,
+  "info": "(4.90, 21.10)"
+ },
+ {
+  "play": "e2al55-p1",
+  "check": "8 seconds (Art. 28)",
+  "pass": true,
+  "info": "7.19 s"
+ },
+ {
+  "play": "e2al55-p1",
+  "check": "no backcourt return (Art. 30)",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "play": "e2al55-p1",
+  "check": "closely guarded < 5 s (Art. 27)",
+  "pass": true,
+  "info": "longest 0.48 s"
+ },
+ {
+  "play": "e2al55-p1",
+  "check": "no catch in the backcourt corner box",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "play": "e2al55-p1",
+  "check": "defence active (no static defender while the ball is live in the backcourt)",
+  "pass": false,
+  "info": "[('X2', 4.21), ('X1', 7.21), ('X2', 7.21), ('X1', 7.71), ('X2', 7.71), ('X3', 7.71)]"
+ },
+ {
+  "play": "e2al55-p1",
+  "check": "advantage claim 3v2 at 10.514",
+  "pass": true,
+  "info": "counted (3, 2)"
+ },
+ {
+  "play": "e2al55-p2",
+  "check": "throw-in released <= 5 s (Art. 17.3.1)",
+  "pass": true,
+  "info": "release 0.90 s"
+ },
+ {
+  "play": "e2al55-p2",
+  "check": "thrower-in behind the endline at release",
+  "pass": true,
+  "info": "y 28.75"
+ },
+ {
+  "play": "e2al55-p2",
+  "check": "first receiver inside the court",
+  "pass": true,
+  "info": "(4.60, 22.90)"
+ },
+ {
+  "play": "e2al55-p2",
+  "check": "8 seconds (Art. 28)",
+  "pass": true,
+  "info": "5.78 s"
+ },
+ {
+  "play": "e2al55-p2",
+  "check": "no backcourt return (Art. 30)",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "play": "e2al55-p2",
+  "check": "closely guarded < 5 s (Art. 27)",
+  "pass": true,
+  "info": "longest 0.00 s"
+ },
+ {
+  "play": "e2al55-p2",
+  "check": "no catch in the backcourt corner box",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "play": "e2al55-p2",
+  "check": "defence active (no static defender while the ball is live in the backcourt)",
+  "pass": false,
+  "info": "[('X1', 1.76), ('X1', 2.26), ('X2', 2.26), ('X3', 2.26), ('X4', 2.26), ('X1', 2.76)]"
+ },
+ {
+  "play": "e2al55-p3",
+  "check": "throw-in released <= 5 s (Art. 17.3.1)",
+  "pass": true,
+  "info": "release 2.60 s"
+ },
+ {
+  "play": "e2al55-p3",
+  "check": "thrower-in behind the endline at release",
+  "pass": true,
+  "info": "y 28.75"
+ },
+ {
+  "play": "e2al55-p3",
+  "check": "first receiver inside the court",
+  "pass": true,
+  "info": "(4.60, 22.60)"
+ },
+ {
+  "play": "e2al55-p3",
+  "check": "8 seconds (Art. 28)",
+  "pass": true,
+  "info": "7.82 s"
+ },
+ {
+  "play": "e2al55-p3",
+  "check": "no backcourt return (Art. 30)",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "play": "e2al55-p3",
+  "check": "closely guarded < 5 s (Art. 27)",
+  "pass": true,
+  "info": "longest 3.04 s"
+ },
+ {
+  "play": "e2al55-p3",
+  "check": "no catch in the backcourt corner box",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "play": "e2al55-p3",
+  "check": "defence active (no static defender while the ball is live in the backcourt)",
+  "pass": true,
+  "info": "[]"
+ }
+]
