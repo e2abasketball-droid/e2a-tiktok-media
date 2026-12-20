@@ -30,12 +30,23 @@ def main():
     c0 = {'type': 'orbit', 'target': [0, 6.2, 0.6], 'dist': 19.5, 'pitch': 56, 'yaw': 0, 'fov': 44}
     c1 = {'type': 'orbit', 'target': [a.pan_x, 5.8, 0.6], 'dist': 19.0, 'pitch': 55, 'yaw': 0, 'fov': 44}
     cam = [{'at': 0, 'rig': c0}, {'at': max(0.5, kick - 1.6), 'rig': c0}, {'at': kick + 0.4, 'rig': c1, 'ease': 'inOut'}, {'at': a.dur, 'rig': c1}]
+    # 2026-12-20 Lab P10 (opt-in): brand.v2.accent_weight adds max 2 tactical overlays (Visual Standard v1) in the
+    # identity accent: a ring on the screener-roller O5 and the kick-out pass lane O1 -> O4 (horns plays). Weight changes
+    # ring style and lane width. Without v2.accent_weight the shot keeps ov3 = [] as before.
+    ov3 = []
+    aw = (brand.get('v2') or {}).get('accent_weight')
+    if aw and a.play.startswith('horns'):
+        acc = brand['secondary']  # the accent of every identity (silver, orange, royal blue, volt): readable on wood
+        ring = {'light': {'lite': True, 'size': 1.0}, 'regular': {'size': 1.0}, 'bold': {'size': 1.25, 'pulse': True}}[aw]
+        lane_w = {'light': 1.0, 'regular': 1.3, 'bold': 1.7}[aw]
+        ov3 = [{'from': 0.8, 'to': max(1.0, kick - 0.2), 'type': 'ring', 'player': 'O5', 'color': acc, **ring},
+               {'from': max(0.5, kick - 0.9), 'to': kick + 1.4, 'type': 'passLane', 'src': 'O1', 'dst': 'O4', 'color': acc, 'travel': 0.6, 'dstAt': a.kick, 'w': lane_w}]
     ep = {'id': f"lab-d02-{brand['client_id'].lower()}-{a.play}", 'title': f"LAB D02 white-label 3D | {brand['name']}", 'fps': 30,
           'voice': 'bhbs/silence.wav', 'tail': 0.0, 'autoSfx': False, 'pinV2': True, 'env': 'game', 'athleteRenderer': 'v33',
           'subtitleStyle': 'white', 'noSubtitles': True, 'words': [{'text': '', 'start': 0, 'end': a.dur}], 'subtitleGroups': [1],
           'subtitleHide': [[0, a.dur]], 'keywords': [], 'gradeBottom': 0.1, 'look2': PREMIUM['look2'],
           'shots': [{'id': 's0', 'name': 'single branded wide', 'at': 0.0, 'play': 'A', 'remap': [[0, a.t0], [a.dur, a.t1]],
-                     'camera': cam, 'ov3': [], 'screen': [], 'sfx': []}],
+                     'camera': cam, 'ov3': ov3, 'screen': [], 'sfx': []}],
           'plays': {'A': play}}
     json.dump({'episode': ep, 'brand': brand, 'crest': a.crest, 'title': a.title, 'kicker': a.kicker}, open(a.out, 'w'))
     print(a.out, ep['id'], f"{a.dur}s")
