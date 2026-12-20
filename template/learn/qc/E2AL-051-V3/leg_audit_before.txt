@@ -1,0 +1,230 @@
+e2al51-cb-hilo: 17 leg defect runs
+  CROSS  O1 0.733-0.967 s  max 0.301
+  CROSS  O4 5.3-5.333 s  max 0.081
+  FALL   O4 2.633-2.867 s  max 17.387
+  KNEEIN O4 2.767-2.767 s  max 0.198
+  SINK   O4 2.567-2.9 s  max 0.9
+  SLIDE  O4 2.767-2.767 s  max 1.627
+  TWIST  X1 1.267-1.367 s  max 111.393
+  FALL   X2 1.333-1.5 s  max 18.947
+  SINK   X2 1.267-1.567 s  max 0.84
+  TWIST  X2 1.467-1.567 s  max 103.667
+  TWIST  X2 6.267-6.533 s  max 115.525
+  SINK   X4 1.333-1.467 s  max 0.316
+  TWIST  X4 1.5-1.533 s  max 99.483
+  CROSS  X5 2.5-2.533 s  max 0.077
+  CROSS  X5 2.633-2.733 s  max 0.098
+  FALL   X5 1.467-1.633 s  max 14.567
+  SINK   X5 1.333-1.7 s  max 0.666
+e2al51-cb-sc: 10 leg defect runs
+  CROSS  O1 0.733-0.967 s  max 0.301
+  CROSS  O1 4.433-4.6 s  max 0.168
+  TWIST  X1 1.267-1.367 s  max 111.393
+  FALL   X2 1.367-1.5 s  max 16.829
+  SINK   X2 1.3-1.533 s  max 0.797
+  TWIST  X2 1.467-1.567 s  max 103.667
+  SINK   X4 1.333-1.5 s  max 0.329
+  TWIST  X4 1.5-1.533 s  max 99.483
+  FALL   X5 1.467-1.6 s  max 14.374
+  SINK   X5 1.3-1.7 s  max 0.63
+e2al51-crowd: 7 leg defect runs
+  TWIST  X1 1.967-2.2 s  max 120.394
+  CROSS  X2 4.267-4.367 s  max 0.126
+  FALL   X2 2.133-2.267 s  max 17.038
+  SINK   X2 2.033-2.3 s  max 0.809
+  TWIST  X2 2.267-2.333 s  max 102.964
+  SINK   X4 2.1-2.133 s  max 0.221
+  TWIST  X4 2.233-2.233 s  max 97.342
+e2al51-form: 2 leg defect runs
+  CROSS  X1 2.533-2.7 s  max 0.18
+  TWIST  X2 4.333-4.4 s  max 100.003
+e2al51-g1: 9 leg defect runs
+  CROSS  O1 2.033-2.267 s  max 0.351
+  CROSS  O1 2.4-2.5 s  max 0.083
+  CROSS  O1 5.7-6 s  max 0.32
+  TWIST  O1 1.967-2.2 s  max 158.889
+  CROSS  O5 4.7-5 s  max 0.461
+  SINK   O5 4.733-4.833 s  max 0.233
+  CROSS  X1 1.033-1.2 s  max 0.179
+  TWIST  X1 3-3.3 s  max 116.761
+  CROSS  X3 4.667-4.867 s  max 0.208
+e2al51-g2: 14 leg defect runs
+  CROSS  O1 2.1-2.367 s  max 0.304
+  CROSS  O1 5.8-5.967 s  max 0.182
+  FALL   X2 1.333-1.333 s  max 22.004
+  SINK   X2 1.2-1.4 s  max 0.419
+  TWIST  X2 1.133-1.233 s  max 98.592
+  TWIST  X2 1.333-1.433 s  max 115.075
+  CROSS  X3 2.133-2.233 s  max 0.099
+  CROSS  X3 3.6-3.833 s  max 0.221
+  TWIST  X3 6.4-6.6 s  max 111.959
+  FALL   X4 1.433-1.633 s  max 18.019
+  SINK   X4 1.267-1.667 s  max 0.624
+  CROSS  X5 5.033-5.033 s  max 0.064
+  FALL   X5 1.5-1.6 s  max 18.005
+  SINK   X5 1.267-1.667 s  max 0.532
+e2al51-g3: 19 leg defect runs
+  CROSS  O1 0.6-0.867 s  max 0.149
+  CROSS  O2 4-4.033 s  max 0.082
+  CROSS  X1 7.167-7.267 s  max 0.077
+  CROSS  X2 4.533-4.633 s  max 0.111
+  FALL   X2 1.367-1.467 s  max 23.783
+  SINK   X2 1.267-1.533 s  max 0.59
+  TWIST  X2 1.233-1.333 s  max 98.808
+  TWIST  X2 1.467-1.533 s  max 116.342
+  CROSS  X3 5.3-5.7 s  max 0.393
+  CROSS  X3 5.867-5.933 s  max 0.079
+  CROSS  X3 8.2-8.2 s  max 0.076
+  TWIST  X3 4.233-4.3 s  max 100.485
+  TWIST  X3 5.567-5.633 s  max 101.063
+  CROSS  X4 3.033-3.033 s  max 0.061
+  FALL   X4 1.533-1.733 s  max 18.019
+  SINK   X4 1.367-1.767 s  max 0.621
+  CROSS  X5 1.833-2 s  max 0.202
+  FALL   X5 1.5-1.567 s  max 13.157
+  SINK   X5 1.4-1.633 s  max 0.681
+e2al51-gap-corner: 8 leg defect runs
+  CROSS  O1 1.033-1.2 s  max 0.157
+  FALL   X2 1.433-1.533 s  max 23.348
+  SINK   X2 1.367-1.567 s  max 0.563
+  TWIST  X2 1.267-1.4 s  max 98.89
+  TWIST  X2 1.533-1.6 s  max 116.41
+  CROSS  X3 3-3.1 s  max 0.153
+  FALL   X4 1.667-1.733 s  max 16.706
+  SINK   X4 1.5-1.767 s  max 0.496
+e2al51-gap-drop: 17 leg defect runs
+  CROSS  O1 1.033-1.2 s  max 0.157
+  CROSS  O1 4.367-4.5 s  max 0.19
+  CROSS  O5 2.9-3.5 s  max 0.589
+  SINK   O5 2.867-3.367 s  max 0.317
+  FALL   X2 1.433-1.533 s  max 23.348
+  SINK   X2 1.367-1.567 s  max 0.562
+  TWIST  X2 1.267-1.4 s  max 98.89
+  TWIST  X2 1.533-1.6 s  max 116.41
+  CROSS  X3 1.9-2.1 s  max 0.179
+  CROSS  X3 2.267-2.267 s  max 0.064
+  SINK   X3 1.833-1.867 s  max 0.21
+  TWIST  X3 1.967-1.967 s  max 99.297
+  FALL   X4 1.6-1.767 s  max 18.858
+  SINK   X4 1.433-1.8 s  max 0.613
+  FALL   X5 1.6-1.733 s  max 16.887
+  SINK   X5 1.4-1.833 s  max 0.564
+  TWIST  X5 4.067-4.133 s  max 100.545
+e2al51-gap-shot: 8 leg defect runs
+  CROSS  O1 1.033-1.2 s  max 0.157
+  FALL   X2 1.6-1.7 s  max 23.697
+  SINK   X2 1.533-1.733 s  max 0.584
+  TWIST  X2 1.4-1.567 s  max 99.887
+  TWIST  X2 1.7-1.767 s  max 117.042
+  FALL   X4 1.833-1.9 s  max 17.823
+  SINK   X4 1.633-1.933 s  max 0.493
+  SINK   X5 1.667-1.933 s  max 0.413
+e2al51-hp-force: 3 leg defect runs
+  SINK   X1 0.967-1.033 s  max 0.238
+  SINK   X2 2-2.033 s  max 0.218
+  CROSS  X5 4-5.233 s  max 0.213
+e2al51-hp-kick: 8 leg defect runs
+  FALL   O5 0.833-1.1 s  max 23.812
+  KNEEIN O5 0.833-0.833 s  max 0.231
+  KNEEIN O5 0.967-0.967 s  max 0.445
+  SINK   O5 0.767-1.133 s  max 0.901
+  SINK   O5 1.233-1.433 s  max 0.333
+  SLIDE  O5 0.933-0.933 s  max 1.211
+  CROSS  X3 1.833-1.933 s  max 0.141
+  CROSS  X3 4.633-4.633 s  max 0.068
+e2al51-hp-low: 8 leg defect runs
+  FALL   O5 0.833-1.1 s  max 23.812
+  KNEEIN O5 0.833-0.833 s  max 0.231
+  KNEEIN O5 0.967-0.967 s  max 0.445
+  SINK   O5 0.767-1.133 s  max 0.901
+  SINK   O5 1.233-1.433 s  max 0.333
+  SLIDE  O5 0.933-0.933 s  max 1.211
+  CROSS  X3 1.767-1.9 s  max 0.152
+  CROSS  X4 2.9-3.033 s  max 0.247
+e2al51-hp-rev: 10 leg defect runs
+  FALL   O5 0.833-1.1 s  max 23.812
+  KNEEIN O5 0.833-0.833 s  max 0.231
+  KNEEIN O5 0.967-0.967 s  max 0.445
+  SINK   O5 0.767-1.133 s  max 0.901
+  SINK   O5 1.233-1.967 s  max 0.327
+  SLIDE  O5 0.933-0.933 s  max 1.211
+  CROSS  X2 2.833-3.467 s  max 0.4
+  CROSS  X2 4.033-4.167 s  max 0.212
+  SINK   X2 2.9-2.933 s  max 0.205
+  CROSS  X3 1.767-1.9 s  max 0.152
+e2al51-hp-shot: 8 leg defect runs
+  FALL   O5 0.767-1.133 s  max 25.547
+  FALL   O5 1.3-1.4 s  max 9.184
+  KNEEIN O5 0.833-0.833 s  max 0.231
+  KNEEIN O5 0.967-0.967 s  max 0.445
+  SINK   O5 0-2.3 s  max 1.196
+  SINK   O5 2.967-4.7 s  max 0.36
+  SLIDE  O5 0.933-0.933 s  max 1.211
+  CROSS  X3 1.767-1.9 s  max 0.152
+e2al51-m-base: 11 leg defect runs
+  CROSS  O1 0.733-0.967 s  max 0.301
+  CROSS  X1 5.033-5.2 s  max 0.307
+  TWIST  X1 1.267-1.367 s  max 111.393
+  CROSS  X2 5.8-5.8 s  max 0.069
+  FALL   X2 1.333-1.5 s  max 18.947
+  SINK   X2 1.267-1.533 s  max 0.832
+  TWIST  X2 1.467-1.567 s  max 103.667
+  TWIST  X2 5.3-5.3 s  max 97.685
+  CROSS  X4 5.133-5.4 s  max 0.217
+  SINK   X4 1.333-1.5 s  max 0.332
+  TWIST  X4 1.5-1.533 s  max 99.483
+e2al51-m-early: 10 leg defect runs
+  FALL   X2 1.2-1.267 s  max 22.88
+  SINK   X2 1.1-1.3 s  max 0.495
+  TWIST  X2 1.033-1.133 s  max 98.95
+  TWIST  X2 1.267-1.333 s  max 115.115
+  CROSS  X3 1.6-1.733 s  max 0.217
+  TWIST  X3 1.2-1.233 s  max 98.483
+  FALL   X4 1.2-1.567 s  max 18.691
+  SINK   X4 0-3.333 s  max 0.897
+  SINK   X4 4-4.867 s  max 0.421
+  SINK   X5 1.267-1.533 s  max 0.405
+e2al51-m-perim: 10 leg defect runs
+  CROSS  X1 0.833-1 s  max 0.177
+  TWIST  X1 2.367-2.6 s  max 116.558
+  CROSS  X2 2.567-2.733 s  max 0.14
+  CROSS  X2 2.833-2.967 s  max 0.197
+  TWIST  X2 2.6-2.867 s  max 123.31
+  CROSS  X3 2.533-2.7 s  max 0.188
+  CROSS  X3 2.8-2.9 s  max 0.2
+  TWIST  X3 2.567-2.8 s  max 124.433
+  FALL   X5 4.5-4.667 s  max 15.88
+  SINK   X5 4.333-4.733 s  max 0.573
+e2al51-m-static: 8 leg defect runs
+  CROSS  X1 0.933-1.1 s  max 0.179
+  TWIST  X1 2.467-2.7 s  max 116.558
+  CROSS  X2 2.667-2.833 s  max 0.152
+  CROSS  X2 2.933-3.067 s  max 0.204
+  TWIST  X2 2.7-2.967 s  max 128.316
+  CROSS  X3 2.633-2.8 s  max 0.176
+  CROSS  X3 2.9-3 s  max 0.204
+  TWIST  X3 2.667-2.9 s  max 125.286
+e2al51-ov-skip: 9 leg defect runs
+  TWIST  O2 3.067-3.067 s  max 95.354
+  TWIST  X1 1.233-1.4 s  max 114.337
+  CROSS  X2 6.567-6.6 s  max 0.09
+  FALL   X2 1.333-1.467 s  max 17.046
+  SINK   X2 1.233-1.533 s  max 0.85
+  TWIST  X2 1.467-1.533 s  max 104.907
+  CROSS  X3 3.8-4.133 s  max 0.229
+  TWIST  X3 4-4.1 s  max 106.475
+  SINK   X4 1.333-1.4 s  max 0.233
+e2al51-ov-weak: 8 leg defect runs
+  TWIST  O2 3.067-3.067 s  max 97.009
+  TWIST  X1 1.233-1.4 s  max 114.337
+  FALL   X2 1.333-1.467 s  max 17.046
+  SINK   X2 1.233-1.533 s  max 0.846
+  TWIST  X2 1.467-1.533 s  max 104.907
+  SINK   X4 1.333-1.4 s  max 0.242
+  SINK   X4 5.3-5.433 s  max 0.307
+  TWIST  X4 5.2-5.6 s  max 145.793
+e2al51-top: 3 leg defect runs
+  CROSS  O1 4.167-4.233 s  max 0.108
+  CROSS  O1 4.4-4.433 s  max 0.09
+  CROSS  X1 1.333-1.5 s  max 0.179
+TOTAL 207 leg defect runs

@@ -1,0 +1,68 @@
+{
+ "swaps": [
+  {
+   "line": 22,
+   "orig_cut": [
+    137.795,
+    142.295
+   ],
+   "orig_cut_db": [
+    -86.8,
+    -87.8
+   ],
+   "patch_piece": [
+    0.0,
+    5.195
+   ],
+   "new": "The baseline runner arrives in the short corner, and the post stays high, at the elbow."
+  },
+  {
+   "line": 41,
+   "orig_cut": [
+    249.205,
+    251.675
+   ],
+   "orig_cut_db": [
+    -89.8,
+    -87.0
+   ],
+   "patch_piece": [
+    5.195,
+    8.315
+   ],
+   "new": "One in the short corner, one high at the elbow."
+  },
+  {
+   "line": 47,
+   "orig_cut": [
+    288.635,
+    293.215
+   ],
+   "orig_cut_db": [
+    -87.0,
+    -87.9
+   ],
+   "patch_piece": [
+    8.315,
+    13.84
+   ],
+   "new": "Ball to the corner, the runner fills the short corner, and the post stays high, at the elbow."
+  }
+ ],
+ "cuts": [],
+ "outro": {
+  "orig_cut": 328.645,
+  "orig_cut_db": -84.9,
+  "src_001": [
+   250.45,
+   253.6
+  ],
+  "gain_db": -0.8
+ },
+ "voice_s": 339.285,
+ "lead": 2.2,
+ "tail": 3.0,
+ "peak": 0.5589,
+ "patch_gain_db": -2.63,
+ "words": 902
+}

@@ -8,7 +8,7 @@
 set -e
 E=learn/episodes/E2AL-051; T=/tmp/e2al51; P=public/e2al051
 mkdir -p $T
-python3 $E/_voice.py
+python3 $E/_voice_v3.py   # V3: orig take + patch-v3 sentences + E2AL-001 outro line
 python3 $E/_gen-e2al051.py --voice e2al051/voice.wav --out $T/props-v.json --meta $T/meta.json > /dev/null
 DUR=$(python3 -c "import json;print(json.load(open('$T/meta.json'))['duration'])")
 CH1=$(python3 -c "import json;print(json.load(open('$T/meta.json'))['cuts']['ch1'])")

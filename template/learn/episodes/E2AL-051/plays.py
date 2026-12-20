@@ -171,6 +171,22 @@ def gap(read):
 CBSET = {'O1': 'R_SLOT', 'O2': 'L_SLOT', 'O5': HP, 'O3': 'R_CORNER', 'O4': 'L_SHORT'}
 
 
+# V3 (owner review 20 Dec, 2:21 / 4:11 / 4:55): the RIGHT spacing puts the post UP near the ball-side elbow, ~4.5 m from
+# the runner in the short corner, so the ball-side low (X5) cannot guard both: he steps up with the post and the short
+# corner opens. (The V2 "seal at the block" stood ~1.8 m from the runner: the same picture as mistake #5.)
+ELBOW = (2.7, 5.05)      # just outside the lane line, below the right elbow (2.45, 5.8)
+X5_UP = (2.45, 3.7)      # X5 follows the post up: the short corner is empty behind him
+X1_HI = (4.3, 6.0)       # X1 fills the wing a step higher (clear of the post at the elbow)
+
+
+def elbow_post(p, t, c):
+    """O5 slides from the high post to the ball-side elbow, X5 follows him up (the low's two problems)"""
+    p.move('O5', r3(t + 0.3), [(1.4, 5.7), ELBOW], 'jog', tag='up to the elbow')
+    p.move('O1', r3(t + 0.5), [(1.0, 8.6)], 'jog', tag='space')
+    p.move('X5', r3(c + 0.3), [X5_UP], 'shuffle', tag='stays with the post')
+    p.move('X4', r3(c + 0.3), [(-0.45, 1.95)], 'adjust')
+
+
 def wing_entry(p, t0=0.5, over=None):
     """O1 dribbles from the slot to the wing (the zone plays the wing: X3 out, X1 to the elbow); returns the pass time
     to the corner (the lane from the wing to the corner is clear of X3)"""
@@ -189,13 +205,10 @@ def cbase(read):
     c = p.pass_('O1', 'O3', t, mark='p_corner')
     ready(p, 'O3', 'O1', t, c)
     if read == 'sc':
-        p.zone(t, {**CORNER, 'X5': (2.85, 1.85)}, catch=c, onball='X3', react={'X3': 0.0})
+        p.zone(t, {**CORNER, 'X5': (2.85, 1.85), 'X1': X1_HI}, catch=c, onball='X3', react={'X3': 0.0})
         p.mark('trip', c)
         p.move('O4', r3(t + 0.1), [(-2.6, 0.6), (0.5, 0.5), (3.6, 0.6), (4.45, 0.85)], 'run', tag='baseline run')
-        p.move('O5', r3(t + 0.3), [(1.9, 4.95), (2.65, 3.6), (2.8, 2.6)], 'cut', tag='seal')   # V2: seal outside the lane line
-        p.move('O1', r3(t + 0.5), [(1.0, 8.6)], 'jog', tag='space')
-        p.move('X5', r3(c + 0.3), [(1.95, 2.1)], 'shuffle', tag='stays with the post')
-        p.move('X4', r3(c + 0.3), [(-0.45, 1.95)], 'adjust')
+        elbow_post(p, t, c)
         p.mark('choose', r3(c + 1.1))
         t2 = r3(max(c + 1.2, p.m['O4'].t - 0.15))
         c2 = p.pass_('O3', 'O4', t2, style='bounce', fl=0.36, mark='p_sc')
@@ -444,13 +457,10 @@ def g2():
     t = wing_entry(p, r3(c + 0.5))
     c = p.pass_('O1', 'O3', t, mark='p_corner')
     ready(p, 'O3', 'O1', t, c)
-    p.zone(t, {**CORNER, 'X5': (2.85, 1.85)}, catch=c, onball='X3', react={'X3': 0.0})
+    p.zone(t, {**CORNER, 'X5': (2.85, 1.85), 'X1': X1_HI}, catch=c, onball='X3', react={'X3': 0.0})
     p.mark('trip', c)
     p.move('O4', r3(t + 0.1), [(-2.6, 0.6), (0.5, 0.5), (3.6, 0.6), (4.45, 0.85)], 'run', tag='baseline run')
-    p.move('O5', r3(t + 0.3), [(1.9, 4.95), (2.65, 3.6), (2.8, 2.6)], 'cut', tag='seal')   # V2: seal outside the lane line
-    p.move('O1', r3(t + 0.5), [(1.0, 8.6)], 'jog', tag='space')
-    p.move('X5', r3(c + 0.3), [(1.95, 2.1)], 'shuffle', tag='stays with the post')
-    p.move('X4', r3(c + 0.3), [(-0.45, 1.95)], 'adjust')
+    elbow_post(p, t, c)
     p.mark('choose', r3(c + 1.1))
     t2 = r3(max(c + 1.2, p.m['O4'].t - 0.15))
     c2 = p.pass_('O3', 'O4', t2, style='bounce', fl=0.36, mark='p_sc')

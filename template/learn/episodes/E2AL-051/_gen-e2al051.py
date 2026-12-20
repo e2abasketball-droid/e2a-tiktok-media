@@ -228,6 +228,14 @@ def build(words, voice, music=None):
                 out.append(ftext(lab, x, y - 1.05, at + 0.05, to, 0.4, GOLD))
         return out
 
+    SC_SPOT, ELB_SPOT = (4.45, 0.85), (2.7, 5.05)    # plays.py: runner's short corner, post HIGH at the elbow (V3)
+
+    def spacing_marks(t_sc, t_elb, to):
+        """V3: the two spots of the right spacing (gold discs + labels) and the gold link that shows the distance between them"""
+        return [space(*SC_SPOT, t_sc, to, 0.8), ftext('SHORT CORNER', SC_SPOT[0] - 0.3, SC_SPOT[1] + 1.3, t_sc + 0.05, to, 0.55, GOLD),
+                space(*ELB_SPOT, t_elb, to, 0.8), ftext('ELBOW', ELB_SPOT[0] + 1.5, ELB_SPOT[1] - 0.1, t_elb + 0.05, to, 0.55, GOLD),
+                cov('O4', 'O5', t_elb + 0.3, to, GOLD)]
+
     m = M
     CL = CAM_CLOSE
 
@@ -380,12 +388,13 @@ def build(words, voice, music=None):
     t0, t1 = t1, c(23)
     add('05-problems', t0, 'cb-sc', RM(t0, t1, fit(t0, t1, mcs['trip'] + 0.3, mcs['choose'] + 0.1, lead=0.2)), [key(t0, CL), key(t1, push(CL, 0.95), 'linear')],
         markers(t0, t1) + [route('O4', mcs['p_corner'], mcs['choose'], t0 + 0.2, t1, GOLD), route('O5', mcs['p_corner'], mcs['choose'], t0 + 0.2, t1, GOLD),
-                           ring('X5', S(22), t1, WHITE, 1.0, True)],
+                           ring('X5', S(22), t1, WHITE, 1.0, True)] + spacing_marks(W(22, 'runner') - 0.1, W(22, 'stays') - 0.1, t1),
         seq([('X5', 'TWO PROBLEMS', W(22, 'two') - 0.1, t1, 'white'), ('O4', 'SHORT CORNER', W(22, 'runner') - 0.1, t1, 'gold'),
-             ('O5', 'SEALS AT THE BLOCK', W(22, 'seals') - 0.2, t1, 'gold')], hold=3))
+             ('O5', 'HIGH, AT THE ELBOW', W(22, 'stays') - 0.2, t1, 'gold')], hold=3))
     t0, t1 = t1, c(24)
     mov('05-score', t0, t1, 'cb-sc', mcs['choose'], mcs['layup_in'] + 0.2, CL, lead=0.1,
-        ov=[ring('O4', S(23), t1, GOLD, 1.05, True)], scr=pins([('X5', 'STAYS WITH THE POST', S(23), t1, 'white')]))
+        ov=[ring('O4', S(23), t1, GOLD, 1.05, True), route('X5', mcs['choose'] - 1.4, mcs['choose'] + 0.2, S(23), t1, WHITE, True),
+            space(*SC_SPOT, W(23, 'short') - 0.2, t1, 0.95)], scr=pins([('X5', 'STAYS WITH THE POST', S(23), t1, 'white')]))
     t0, t1 = t1, chc(25)
     mov('05-hilo', t0, t1, 'cb-hilo', mhl['p_corner'] - 0.2, mhl['layup_in'] + 0.2, CAM_MAIN, lead=0.15,
         ov=[space(0.6, 6.0, W(24, 'empty.') - 0.3, W(24, 'Flash,') + 0.6, 0.9), route('O5', mhl['p_corner_c'], mhl['p_hp_c'], W(24, 'Flash,') - 0.4, t1, GOLD)],
@@ -454,10 +463,17 @@ def build(words, voice, music=None):
         (38, 'players.', 'crowd', 0.0, mcw2['p_back'], 'cb-sc', mcs['p_corner'] - 0.2, mcs['trip'] + 0.8, 'EMPTY CORNERS · ONE WING GUARDS TWO', 'FILL THE CORNER: THE WING RUNS', 'X3', 'X3'),
         (39, 'time.', 'm-perim', 0.2, mpe['secured'], 'gap-drop', md['p_gap'] - 0.3, md['layup_in'], 'AROUND THE OUTSIDE', 'INTO A GAP', None, 'O1'),
         (40, 'collapse.', 'hp-force', mhf['sits'] - 0.3, mhf['collapse'] + 0.6, 'top', mt['p_r'] - 0.2, mt['p_hp_c'] + 0.6, 'FORCED HIGH-POST ENTRY', 'SWING FIRST · THE LANE OPENS', 'X1', 'O5'),
-        (41, 'both.', 'm-base', mbs['p_corner'] - 0.2, mbs['both'] + 0.4, 'cb-sc', mcs['trip'], mcs['layup_in'], 'SAME BASELINE SPOT', 'SHORT CORNER + POST', 'X5', 'O4'),
+        (41, 'both.', 'm-base', mbs['p_corner'] - 0.2, mbs['both'] + 0.4, 'cb-sc', mcs['trip'], mcs['layup_in'], 'SAME BASELINE SPOT', 'SHORT CORNER + ELBOW', 'X5', 'O4'),
         (42, 'is.', 'ov-weak', mow['p_corner'] - 0.2, mow['secured'], 'ov-skip', mo['p_back'] - 0.2, mo['shot_in'], 'THE BALL STAYS ON THE CROWDED SIDE', 'LOOK OPPOSITE', 'X3', 'O2'),
         (43, 'face.', 'm-early', 0.3, mea['secured'], 'gap-corner', mco['p_gap'] - 0.1, mco['shot_in'], 'THE FIRST CONTESTED SHOT', 'ONE MORE PASS', 'X1', 'O3'),
     ]
+    # V3 (owner 20 Dec): mistake #5 must read WITHOUT the narration: wrong = runner and post on the same baseline spot (red
+    # band, one defender between them); right = the post HIGH at the elbow, ~4.5 m from the short corner, X5 dragged up.
+    EXTRA = {41: (
+        [lambda fr, to: band(['O4', 'O5'], fr + 0.9, to, RED, 0.3), lambda fr, to: ftext('SAME SPOT', 3.7, 3.3, fr + 1.0, to, 0.55, RED)],
+        [lambda fr, to: spacing_marks(fr + 0.5, fr + 0.9, to), lambda fr, to: [route('X5', mcs['choose'] - 1.4, mcs['choose'] + 0.2, fr + 1.2, to, WHITE, True)]],
+        [lambda fr, to: pin('X5', 'GUARDS BOTH', fr + 1.0, to, 'red', 26)],
+        [lambda fr, to: pin('O5', 'HIGH, AT THE ELBOW', fr + 0.6, to, 'gold', 26)])}
     cut['m1'] = c(37, 0.3)
     chapter(8, t0)
     still('08-head', t0, cut['m1'], 'm-static', 0.0, CAM_MAIN)
@@ -466,10 +482,13 @@ def build(words, voice, music=None):
         split = r3(L[k][ix(k, wend)]['end'] + 0.12)
         b = c(k + 1, 0.3) if k < 43 else chc(44)
         cut[f'm{i + 2}' if k < 43 else 'ch9'] = b
+        xb, xg, sb, sg = EXTRA.get(k, ((), (), (), ()))
         add(f'08-m{i + 1:02d}-bad', a, pb, RM(a, split, fit(a, split, b0, b1, lead=0.1)), [key(a, CAM_MAIN), key(split, push(CAM_MAIN, 0.97), 'linear')],
-            markers(a, split) + passes(pb, b0 - 0.1, 99, a, split) + ([ring(rb, a + 0.4, split, RED, 0.95)] if rb else []))
+            markers(a, split) + passes(pb, b0 - 0.1, 99, a, split) + ([ring(rb, a + 0.4, split, RED, 0.95)] if rb else []) + [f(a, split) for f in xb],
+            [f(a, split) for f in sb])
         add(f'08-m{i + 1:02d}-good', split, pg, RM(split, b, fit(split, b, g0, g1, lead=0.1)), [key(split, CAM_MAIN), key(b, push(CAM_MAIN, 0.97), 'linear')],
-            markers(split, b) + passes(pg, g0 - 0.1, 99, split, b) + ([ring(rg, split + 0.3, b, GOLD, 1.0, True)] if rg else []))
+            markers(split, b) + passes(pg, g0 - 0.1, 99, split, b) + ([ring(rg, split + 0.3, b, GOLD, 1.0, True)] if rg else []) + [x for f in xg for x in f(split, b)],
+            [f(split, b) for f in sg])
         item('verdict', a + 0.05, split, kind='mistake', label=f'MISTAKE #{i + 1}', hold=1.2)
         item('caption', a + 0.35, split, text=lb, tone='red')
         item('verdict', split + 0.05, b, kind='correct', label='THE RIGHT WAY', hold=1.2)
@@ -505,7 +524,9 @@ def build(words, voice, music=None):
     live('09-g2-live', 'g2', cut['g2'], cut['g2r'], 'POSSESSION 2', p1=G2['layup_in'] + 0.4)
     cut['g3'] = c(49, 0.2)
     replay('09-g2-an', 'g2', cut['g2r'], cut['g3'], G2['p_corner'] - 0.3, G2['layup_in'] + 0.3, 'POSSESSION 2',
-           pn=seq([('X3', 'ALL THE WAY DOWN', W(48, 'wing') - 0.2, cut['g3'], 'white'), ('X5', 'STAYS WITH THE POST', W(48, 'low') - 0.2, cut['g3'], 'white'),
+           ov=spacing_marks(W(48, 'wing') + 0.6, W(48, 'wing') + 0.8, cut['g3']),
+           pn=seq([('X3', 'ALL THE WAY DOWN', W(48, 'wing') - 0.2, cut['g3'], 'white'), ('O5', 'HIGH, AT THE ELBOW', W(48, 'wing') + 0.7, cut['g3'], 'gold'),
+                   ('X5', 'STAYS WITH THE POST', W(48, 'low') - 0.2, cut['g3'], 'white'),
                    ('O4', 'SHORT CORNER SCORES', W(48, 'short') - 0.2, cut['g3'], 'gold')]))
     cut['g3r'] = r3(W(50, 'The', 1) - 0.15)
     live('09-g3-live', 'g3', cut['g3'], cut['g3r'], 'POSSESSION 3', p1=G3['shot_in'] + 0.4)
@@ -526,7 +547,9 @@ def build(words, voice, music=None):
         {'text': 'CATCH IN THE GAPS', 'at': r3(W(51, 'Catch') - 0.1)}, {'text': 'READ THE HIGH POST', 'at': r3(W(51, 'Read') - 0.1)},
         {'text': 'ATTACK THE ROTATION', 'at': r3(W(51, 'Attack') - 0.1)}])
     add('11-end', t1, 'form', RM(t1, END, [(t1, 0.0)]), [key(t1, CAM_MAIN), key(END, push(CAM_MAIN, 0.96), 'linear')])
-    item('outro', t1, END, line1='E2A LEARN', line2='MORE THAN A GAME')
+    # V3 (owner 20 Dec): the E2AL-001 read of "E2A Learn. More than a game." (no gap E2A | Learn); each line of the end card
+    # appears with its words (opt-in line1At / line2At)
+    item('outro', t1, END, line1='E2A LEARN', line2='MORE THAN A GAME', line1At=r3(W(52, 'E2A') - t1 - 0.05), line2At=r3(W(52, 'More') - t1 - 0.05))
 
     # persistent layer
     chs = [cut[f'ch{n}'] for n in range(1, NCH + 1)] + [cut['summary']]
