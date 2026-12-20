@@ -1,0 +1,696 @@
+#!/usr/bin/env python3
+"""E2A Innovation Lab, Wave D "pb2v": PLAYBOOK TO VIDEO, phases 1-5, as one command (limited but working prototype).
+
+    python3 -I tools/lab/playbook/pb2v.py <board.playbook.json> --out DIR [--render] [--branch A] [--max-s 6]
+
+It ORCHESTRATES existing tools; nothing is re-implemented:
+  1 board    tools/playbook/schema.py validate_playbook (e2a.playbook/v1 export of interactive/playbook)
+  2 play     tools/lab/playbook/board_to_play.py convert (compile, x mirror, structure, human limits, test-play.mts,
+             run_ball_suite.py) + tools/lab/ball/ball_state.py V2 (travel, pass through a defender, timed) on the same
+             engine dump (template/scripts/dump-play-frames.mts); every error is translated to the BOARD element to fix
+             (branch, step, player arrow, ball event, board coordinates = un-mirrored)
+  3 reads    branch comparison on the engine dumps: divergence time, the defender whose move decides (the cue), the
+             answer of each branch (roll / kick-out / pull-up ...) from the ball events, checked against the board's
+             own `read` text; teaching overlay choice (<= 2 Visual Intelligence layers, Visual Standard v1)
+  4 edit     tools/lab/camera/cut_planner.py plan (event cuts, approved camera families, 180-degree rule, subjects in
+             the 9:16 safe area); if its checks fail the factory's smart camera is used instead (reported as WARN)
+  5 factory  writes a production spec (tools/lab/factory/production.schema.json) and runs
+             tools/lab/factory/run_production.py (validation, camera, props, [render, post_qc], package: cover V2, SRT
+             placeholder, caption DRAFT, report). Render only with --render (silent candidate, <= --max-s seconds).
+Stops at the first FAIL with a plain-English message per error. Writes DIR/PB2V_REPORT.json + DIR/PB2V_REPORT.md.
+Exit code: 0 all phases PASS/WARN, 1 a phase FAILED, 2 unreadable input.
+A PASS is geometry/physics evidence only: REVIEW_REQUIRED (coach) for the basketball, owner for anything published.
+"""
+import argparse
+import json
+import math
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+LAB = os.path.dirname(HERE)
+TOOLS = os.path.dirname(LAB)
+REPO = os.path.dirname(TOOLS)
+sys.path[:0] = [HERE, LAB, os.path.join(LAB, 'ball'), os.path.join(LAB, 'camera'), os.path.join(TOOLS, 'playbook')]
+
+import board_to_play as b2p  # noqa: E402
+from schema import validate_playbook  # noqa: E402
+
+PHASES = ['board', 'play', 'reads', 'edit', 'factory']
+PHASE_TITLE = {'board': '1 board in', 'play': '2 canonical play + validation', 'reads': '3 reads + teaching overlay',
+               'edit': '4 camera + edit plan', 'factory': '5 factory spec -> candidate'}
+RIM = (0.0, 1.575)
+THREE_M = 6.75
+DIVERGE_M = 0.3          # m: a player is "different" between two branches beyond this
+FINISH = ('shot', 'layup', 'dunk', 'floater')
+# answer kind -> teaching overlay (VI layers of template/src/lab/vi, max 2, allowed by production.schema.json)
+OVERLAY_FOR = {
+    'kick-out': (['lanes', 'closeout'], 'the open lane to the shooter and the late closeout'),
+    'roll': (['roles', 'lanes'], 'who helps (roles) and the lane to the roller'),
+    'pop': (['roles', 'lanes'], 'who helps (roles) and the lane to the popper'),
+    'pull-up': (['shot', 'drive'], 'the drive and the shot window'),
+    'drive': (['drive', 'roles'], 'the drive and who rotates'),
+    'pass': (['lanes', 'roles'], 'the passing lanes and the roles'),
+}
+
+
+# ------------------------------------------------------------------------------------------- small helpers
+def err(phase, code, msg, fix, branch=None, player=None, t=None, where=None, source=None, level='FAIL'):
+    return {'phase': phase, 'level': level, 'code': code, 'branch': branch, 'player': player,
+            't': None if t is None else round(float(t), 2), 'where': where, 'message': msg, 'fix': fix, 'source': source}
+
+
+def branch_by_id(pb, bid):
+    return next((b for b in pb.get('branches', []) if b.get('id') == bid), None)
+
+
+def mv_end(m):
+    if m.get('kind') == 'hold':
+        return m.get('t1')
+    if m.get('points'):
+        return m['points'][-1][0]
+    if isinstance(m.get('t0'), (int, float)) and m.get('dur'):
+        return m['t0'] + m['dur']
+    return None
+
+
+def locate(b, player=None, t=None, ball_index=None):
+    """-> plain-English pointer to the board element: step, player's arrow, ball event (board coordinates)."""
+    if b is None:
+        return None
+    parts = [f"branch {b['id']}"]
+    if t is not None:
+        ph = next((p for p in b.get('phases') or [] if p['from'] - 1e-6 <= t <= p['to'] + 1e-6), None)
+        parts.append(f"at {t:.2f} s" + (f" (step '{ph['name']}', {ph['from']:.2f}-{ph['to']:.2f} s)" if ph else ''))
+    if player:
+        legs = (b.get('movements') or {}).get(player) or []
+        cur = None
+        if t is not None:
+            for k, m in enumerate(legs):
+                t0 = m.get('t0') if isinstance(m.get('t0'), (int, float)) else (m['points'][0][0] if m.get('points') else None)
+                if t0 is not None and t0 <= t + 1e-6:
+                    cur = (k, m)
+        if cur:
+            k, m = cur
+            end = mv_end(m)
+            to = m.get('to') or (m['points'][-1][1:] if m.get('points') else None)
+            state = 'during' if end is None or t <= end + 1e-6 else 'after'
+            parts.append(f"{player}'s arrow #{k + 1} ('{m.get('kind')}', {m.get('t0')}-{'?' if end is None else round(end, 3)} s"
+                         + (f", ends at ({to[0]}, {to[1]})" if to else '') + f") [{state} it]")
+        elif (b.get('start') or {}).get(player):
+            parts.append(f"{player} standing on his start spot {tuple((b.get('start') or {})[player])} (no arrow yet)")
+    ev = b.get('ball') or []
+    k = ball_index
+    if k is None and t is not None:
+        def span(e):
+            return (e.get('from'), e.get('to')) if e['type'] in ('hold', 'dribble') else (e.get('t0'), e.get('t1'))
+        ok = [i for i, e in enumerate(ev) if isinstance(span(e)[0], (int, float))]
+        k = next((i for i in ok if span(ev[i])[0] - 1e-6 <= t < span(ev[i])[1]), None)
+        if k is None:
+            k = next((i for i in ok if span(ev[i])[0] - 1e-6 <= t <= span(ev[i])[1] + 0.05), None)
+    if k is not None and k < len(ev):
+        e = ev[k]
+        if e['type'] in ('pass', 'handoff'):
+            parts.append(f"ball event #{k + 1}: {e['type']} {e['from']} -> {e['to']} ({e['t0']}-{e['t1']} s)")
+        elif e['type'] in ('hold', 'dribble'):
+            parts.append(f"ball event #{k + 1}: {e['type']} by {e['player']} ({e['from']}-{e['to']} s)")
+        else:
+            parts.append(f"ball event #{k + 1}: {e['type']} by {e.get('player')} ({e.get('t0')}-{e.get('t1')} s)")
+    return '; '.join(parts)
+
+
+def fix_for(code, player=None, other=None, pass_txt=None):
+    p = player or 'the player'
+    table = {
+        'PASS_THROUGH_DEFENDER': f"Move {p}'s arrow end off the pass line{(' ' + pass_txt) if pass_txt else ''} (keep >= 1 m away), "
+                                 "or move the receiver, or change who gets the pass.",
+        'PASS_LANE_CLEAR': f"Move {p} off the pass line{(' ' + pass_txt) if pass_txt else ''} (>= 1 m), or move the receiver.",
+        'LANE_OPEN': f"Move {p} off the pass line{(' ' + pass_txt) if pass_txt else ''} (>= 1 m), or move the receiver.",
+        'TRAVEL': f"{p} moves while holding the ball: end his arrow before the catch, or start it after the pass/shot, or make it a dribble.",
+        'RECEIVER_SPEED': f"{p} is still running fast at the catch: end his arrow before the pass arrives (or pass later).",
+        'HUMAN_SPEED': f"{p}'s arrow is faster than a human can run: give that step more time or shorten the path.",
+        'HUMAN_ACCEL': f"{p}'s arrow starts/stops or turns too sharply: give that step more time, start it earlier, or smooth the path.",
+        'ACCEL': f"{p}'s arrow starts/stops or turns too sharply: give that step more time, start it earlier, or smooth the path.",
+        'PASS_LOWER_BODY': f"{p} passes behind his own running direction: end his last arrow moving toward the receiver, or add a short move that squares him up.",
+        'PASS_ORIENTATION': f"{p} is not facing the receiver at the release: end his last arrow toward the receiver or hold a bit longer.",
+        'SHOT_ORIENTATION': f"{p} is not facing the rim at the shot: end his last arrow toward the rim, or hold longer before the shot.",
+        'CATCH_ARRIVAL': f"The pass ends away from {p}: make the pass end when {p} is at his arrow end (or move the arrow end).",
+        'CATCH_MISS': f"The pass ends away from {p}: make the pass end when {p} is at his arrow end (or move the arrow end).",
+        'CATCH_CONTROL': f"{p} passes/shoots too soon after the catch: add >= 0.15 s of hold.",
+        'BODY_OVERLAP': f"Two players walk through each other ({p}{(' / ' + other) if other else ''}): move one arrow end >= 0.6 m away.",
+        'HOLDER_DISTANCE': f"The ball floats away from {p}: check the ball events (who holds it when) against his arrows.",
+        'BALL_PALM_GAP': f"The ball is not in {p}'s hands for a moment: add a short hold between the dribble/catch and the shot or pass.",
+        'DOUBLE_DRIBBLE': f"{p} dribbles again after stopping: merge the two dribble events or pass in between.",
+        'STRUCTURE': 'Fix the ball events / arrows times as described (no gaps, the passer must hold the ball).',
+        'SCHEMA': 'Fix the board element named in the message.',
+    }
+    return table.get(code, 'Open the board, find the element named in "where", and change its arrow or timing; re-run pb2v.')
+
+
+# ------------------------------------------------------------------------------------------- phase 1: board
+SCHEMA_PATTERNS = [
+    (re.compile(r'/(\w+): (\w+) movement (\d+):? (.*)'), lambda m: (m.group(1), m.group(2), f"{m.group(2)} arrow #{int(m.group(3)) + 1}: {m.group(4)}")),
+    (re.compile(r'/(\w+): (\w+) starts out of bounds (.*)'), lambda m: (m.group(1), m.group(2), f"{m.group(2)} start spot out of bounds {m.group(3)}")),
+    (re.compile(r'/(\w+): no start spot for (\w+)'), lambda m: (m.group(1), m.group(2), f"{m.group(2)} has no start spot")),
+    (re.compile(r'/(\w+): ball (\d+):? (.*)'), lambda m: (m.group(1), None, f"ball event #{int(m.group(2)) + 1}: {m.group(3)}")),
+]
+
+
+def phase_board(pb):
+    errs, info = [], {}
+    if pb.get('schema') != 'e2a.playbook/v1':
+        errs.append(err('board', 'SCHEMA', f"not a board export (schema {pb.get('schema')!r}, expected 'e2a.playbook/v1')",
+                        'Export the board from interactive/playbook (Export JSON).'))
+        return 'FAIL', errs, info
+    for e in validate_playbook(pb):
+        bid, player, where = None, None, None
+        for rx, f in SCHEMA_PATTERNS:
+            m = rx.search(e)
+            if m:
+                bid, player, where = f(m)
+                where = f'branch {bid}: {where}'
+                break
+        errs.append(err('board', 'SCHEMA', e, fix_for('SCHEMA'), bid, player, where=where or e, source='tools/playbook/schema.py'))
+    br = pb.get('branches') or []
+    info = {'id': pb.get('id'), 'name': pb.get('name'), 'branches': [b.get('id') for b in br],
+            'players': len(pb.get('players') or []), 'has_editor_model': bool((pb.get('meta') or {}).get('court'))}
+    if errs:
+        return 'FAIL', errs, info
+    st = 'PASS'
+    if len(br) < 2:
+        st = 'WARN'
+        errs.append(err('board', 'ONE_READ', 'the board has one branch: phase 3 cannot compare two reads',
+                        'Add a second branch (the other answer to the defence) in the board editor.', level='WARN'))
+    return st, errs, info
+
+
+# ------------------------------------------------------------------------------------------- phase 2: play + validation
+AT_RX = re.compile(r'\((\w\d)@([\d.]+)\)')
+
+
+def _translate_test_play(line, b, bid):
+    m = AT_RX.search(line)
+    player, t = (m.group(1), float(m.group(2))) if m else (None, None)
+    low = line.lower()
+    if 'lane open' in low:
+        pm = re.search(r'pass (\w\d)\W+(\w\d)', line)
+        txt = f'{pm.group(1)} -> {pm.group(2)}' if pm else None
+        return err('play', 'LANE_OPEN', line.split('] ', 1)[-1], fix_for('LANE_OPEN', player, pass_txt=txt), bid, player, t,
+                   locate(b, player, t), 'template/scripts/test-play.mts')
+    if 'acceleration' in low:
+        return err('play', 'ACCEL', line.split('] ', 1)[-1], fix_for('ACCEL', player), bid, player, t, locate(b, player, t),
+                   'template/scripts/test-play.mts')
+    if 'under control at the catch' in low:
+        pm = re.search(r'pass (\w\d)\W+(\w\d)', line)
+        rec = pm.group(2) if pm else None
+        ev = next((e for e in b.get('ball', []) if e['type'] == 'pass' and pm and e['from'] == pm.group(1) and e['to'] == rec), None)
+        tt = ev['t1'] if ev else None
+        return err('play', 'RECEIVER_SPEED', line.split('] ', 1)[-1], fix_for('RECEIVER_SPEED', rec), bid, rec, tt,
+                   locate(b, rec, tt), 'template/scripts/test-play.mts')
+    if ' is open' in low:
+        rec = re.search(r'(\w\d) is open', line).group(1)
+        return err('play', 'RECEIVER_NOT_OPEN', line.split('] ', 1)[-1], f'{rec} should be open at the catch but a defender is close: '
+                   'move that defender\'s arrow end away from him (or make the read text match).', bid, rec, None,
+                   f'branch {bid}: {rec} at the catch', 'template/scripts/test-play.mts')
+    return err('play', 'TEST_PLAY', line.split('] ', 1)[-1], fix_for('?'), bid, player, t, locate(b, player, t) if t else f'branch {bid}',
+               'template/scripts/test-play.mts')
+
+
+def _ext_details(play_path, dump):
+    import e2a_ball_rules_ext as ext
+    rows = ext.run(json.load(open(play_path)), dump)
+    return {r['check']: r['value'] for r in rows if r['ok'] is False}
+
+
+def _base_details(play_path, dump_path):
+    import run_ball_suite as rbs
+    out = {}
+    for r in rbs.base_rows(play_path, dump_path):
+        if not r['ok']:
+            out[rbs.key(r['check'])] = r.get('value') or r.get('detail') or r['check']
+    return out
+
+
+def phase_play(pb, out):
+    pdir = os.path.join(out, 'plays')
+    rep = b2p.convert(pb, pdir, run_engine=True, install=False, view_match=True)
+    errs, info = [], {'board_to_play': {k: v for k, v in rep.items() if k != 'branches'}, 'branches': {}}
+    for e in rep['schema_errors']:
+        errs.append(err('play', 'SCHEMA', e, fix_for('SCHEMA'), source='board_to_play.py'))
+    import ball_state as bs
+    for r in rep['branches']:
+        bid = r['branch']
+        b = branch_by_id(pb, bid)
+        bi = {'id': r.get('id'), 'play': r.get('path'), 'ok_board_to_play': r['ok']}
+        info['branches'][bid] = bi
+        if r.get('compile_error'):
+            errs.append(err('play', 'COMPILE', r['compile_error'], fix_for('SCHEMA'), bid, where=f'branch {bid}', source='compiler.py'))
+            continue
+        for e in r.get('structure_errors', []):
+            pm = re.match(r'(\w\d):', e)
+            errs.append(err('play', 'STRUCTURE', e, fix_for('STRUCTURE'), bid, pm.group(1) if pm else None, where=f'branch {bid}: {e}',
+                            source='board_to_play.py check_tracks/check_ball'))
+        if r.get('dump_error'):
+            errs.append(err('play', 'DUMP', r['dump_error'], 'Engine sampler failed on this play: report to the integrator.', bid))
+            continue
+        for pid in r.get('human_fail', []):
+            h = r['human_limits'][pid]
+            if h['peak_speed'] > b2p.LIMITS['speed_fail']:
+                errs.append(err('play', 'HUMAN_SPEED', f"{pid} runs {h['peak_speed']} m/s (limit {b2p.LIMITS['speed_fail']})",
+                                fix_for('HUMAN_SPEED', pid), bid, pid, h['t_speed'], locate(b, pid, h['t_speed']), 'board_to_play.py human_limits'))
+            else:
+                t = h['t_acc'] if h['peak_acc'] > b2p.LIMITS['acc_fail'] else h['t_tang']
+                errs.append(err('play', 'HUMAN_ACCEL', f"{pid} accelerates {max(h['peak_acc'], h['peak_tang_acc'])} m/s^2 "
+                                f"(limits: tangential {b2p.LIMITS['tang_fail']}, total {b2p.LIMITS['acc_fail']})",
+                                fix_for('HUMAN_ACCEL', pid), bid, pid, t, locate(b, pid, t), 'board_to_play.py human_limits'))
+        for line in (r.get('test_play') or {}).get('fails', []):
+            errs.append(_translate_test_play(line, b, bid))
+        # the same engine dump for the ball rules with times (ball_state V2) and the ext rule values
+        dump_path = os.path.join(pdir, r['id'] + '.dump60.json')
+        try:
+            dump = b2p.dump_frames(r['path'], dump_path)
+        except RuntimeError as ex:
+            errs.append(err('play', 'DUMP', str(ex), 'Engine sampler failed on this play.', bid))
+            continue
+        bi['dump'] = dump_path
+        P = json.load(open(r['path']))
+        bsr = bs.run(P, dump, None)
+        open(os.path.join(pdir, r['id'] + '.ball_v2.md'), 'w').write(bs.to_md(bsr))
+        bi['ball_state'] = {'fail': bsr['fail'], 'warn': bsr['warn']}
+        timed = set()
+        for e in bsr['errors']:
+            if e['level'] != 'FAIL':
+                continue
+            pass_txt = None
+            pm = re.search(r'pass (\w\d)->(\w\d)', e['info'])
+            if pm:
+                pass_txt = f'{pm.group(1)} -> {pm.group(2)}'
+            # a travel happens over the held segment [t, t1]: point at the arrow that moves him while he holds the ball
+            tl = e.get('t1', e['t']) if e['code'] == 'TRAVEL' else e['t']
+            where = locate(b, e['who'], tl)
+            if e['code'] == 'TRAVEL' and e.get('t1') is not None:
+                where = f"{e['who']} holds the ball from {e['t']:.2f} to {e['t1']:.2f} s; " + where
+            errs.append(err('play', e['code'], e['info'], fix_for(e['code'], e['who'], pass_txt=pass_txt), bid, e['who'], e['t'],
+                            where, 'tools/lab/ball/ball_state.py'))
+            timed.add(e['code'])
+        suite_fail = (r.get('ball_suite') or {}).get('rc', 0) != 0
+        if suite_fail:
+            det = {**_base_details(r['path'], dump_path), **_ext_details(r['path'], dump)}
+            for code, val in det.items():
+                if code == 'PASS_LANE_CLEAR' and 'PASS_THROUGH_DEFENDER' in timed:
+                    continue
+                player, t, other, ptxt = None, None, None, None
+                v0 = val[0] if isinstance(val, list) and val and isinstance(val[0], dict) else (val if isinstance(val, dict) else {})
+                if v0:
+                    player = v0.get('through') or v0.get('player') or v0.get('shooter') or v0.get('receiver') or v0.get('a') or (v0.get('pass', '').split('->')[0] or None)
+                    other = v0.get('b')
+                    t = v0.get('t') if v0.get('t') is not None else v0.get('t0')
+                    if v0.get('pass'):
+                        ptxt = v0['pass'].replace('->', ' -> ')
+                errs.append(err('play', code, f'{code}: {json.dumps(val)[:220]}', fix_for(code, player, other, ptxt), bid, player, t,
+                                locate(b, player, t) if (player or t is not None) else f'branch {bid}',
+                                'tools/lab/run_ball_suite.py (e2a_ball_control + Lab ext)'))
+        bi['test_play'] = (r.get('test_play') or {}).get('summary')
+        bi['ball_suite'] = (r.get('ball_suite') or {}).get('row')
+        if r.get('human_warn'):
+            errs.append(err('play', 'HUMAN_WARN', f"fast but possible movement: {', '.join(r['human_warn'])}",
+                            'Optional: give those steps more time for a more natural look.', bid, level='WARN'))
+    errs = merge_same(errs)
+    fails = [e for e in errs if e['level'] == 'FAIL']
+    return ('FAIL' if fails else ('WARN' if errs else 'PASS')), errs, info
+
+
+SOURCE_RANK = ['ball_state', 'board_to_play', 'run_ball_suite', 'test-play']
+
+
+def merge_same(errs, dt=0.35):
+    """one board problem is often seen by 2-3 validators: keep one entry (best source first), list the others in also_found_by"""
+    def rank(e):
+        return next((i for i, k in enumerate(SOURCE_RANK) if k in (e.get('source') or '')), 9)
+    out = []
+    for e in sorted(errs, key=rank):
+        twin = next((o for o in out if e['level'] == o['level'] == 'FAIL' and e['branch'] == o['branch'] and e['player'] and
+                     e['player'] == o['player'] and e['t'] is not None and o['t'] is not None and abs(e['t'] - o['t']) <= dt), None)
+        if twin:
+            twin.setdefault('also_found_by', []).append(f"{e['code']} ({e['source']}): {e['message'][:120]}")
+        else:
+            out.append(e)
+    return out
+
+
+# ------------------------------------------------------------------------------------------- phase 3: reads
+def _frames_by_t(dump):
+    return dump['frames'], 1.0 / dump['fps']
+
+
+def divergence(dump_a, dump_b, thr=DIVERGE_M):
+    """first time any player differs by > thr between two branches + the players ranked by how much they differ in the next 1 s"""
+    fa, dt = _frames_by_t(dump_a)
+    fb, _ = _frames_by_t(dump_b)
+    n = min(len(fa), len(fb))
+    t_div = None
+    for i in range(n):
+        d = {p: math.dist(fa[i]['P'][p][:2], fb[i]['P'][p][:2]) for p in fa[i]['P']}
+        movers = [p for p, v in d.items() if v > thr]
+        if movers:
+            t_div = fa[i]['t']
+            i0 = i
+            break
+    if t_div is None:
+        return None, []
+    i1 = min(n - 1, i0 + int(round(1.0 / dt)))
+    first = {}
+    for i in range(i0, i1 + 1):
+        for p in fa[i]['P']:
+            if p not in first and math.dist(fa[i]['P'][p][:2], fb[i]['P'][p][:2]) > thr:
+                first[p] = fa[i]['t']
+    peak = {p: max(math.dist(fa[i]['P'][p][:2], fb[i]['P'][p][:2]) for i in range(i0, i1 + 1)) for p in first}
+    ranked = sorted(first, key=lambda p: (first[p], -peak[p]))
+    return round(t_div, 3), [{'player': p, 'from_t': round(first[p], 3), 'max_diff_1s_m': round(peak[p], 2)} for p in ranked]
+
+
+def answer_of(play, dump, t_div):
+    ev = play.get('ball') or []
+    fin = next((e for e in reversed(ev) if e['type'] in FINISH), None)
+    passes = [e for e in ev if e['type'] in ('pass', 'handoff') and e['t0'] >= (t_div or 0) - 1e-6]
+    screeners = {s.get('screener') for s in play.get('screens') or []} | {
+        pid for pid, acts in (play.get('actions') or {}).items() if any(a.get('type') == 'screen' for a in acts)}
+    if not fin:
+        return {'kind': 'pass' if passes else 'none', 'finisher': None, 'passes': [f"{e['from']}->{e['to']}" for e in passes]}
+    shooter = fin['player']
+    fr = dump['frames'][min(len(dump['frames']) - 1, int(round(fin['t0'] * dump['fps'])))]
+    sx, sy = fr['P'][shooter][:2]
+    d_rim = math.dist((sx, sy), RIM)
+    last = passes[-1] if passes else None
+    if last and last['to'] == shooter:
+        if shooter in screeners:
+            kind = 'roll' if d_rim < 4.0 else 'pop'
+        else:
+            kind = 'kick-out' if d_rim > 4.0 else 'pass'
+    else:
+        kind = 'pull-up' if d_rim > 3.0 else 'drive'
+    return {'kind': kind, 'finisher': shooter, 'finish': fin['type'], 'finish_t': fin['t0'], 'finish_end': fin['t1'],
+            'shot_dist_m': round(d_rim, 2), 'three': d_rim > THREE_M, 'passes': [f"{e['from']}->{e['to']}" for e in passes],
+            'catch_t': last['t1'] if last else None}
+
+
+def phase_reads(pb, play_info):
+    errs, info = [], {'branches': {}}
+    br = [b['id'] for b in pb['branches']]
+    plays = {bid: json.load(open(play_info['branches'][bid]['play'])) for bid in br}
+    dumps = {bid: json.load(open(play_info['branches'][bid]['dump'])) for bid in br}
+    base = pb.get('default_branch') or br[0]
+    for bid in br:
+        b = branch_by_id(pb, bid)
+        if bid == base or len(br) < 2:
+            t_div, movers = None, []
+        else:
+            t_div, movers = divergence(dumps[base], dumps[bid])
+        info['branches'][bid] = {'declared_read': b.get('read'), 't_diverge': t_div, 'movers': movers}
+    # the cue: the first defender that differs between the default branch and the others
+    cue, t_div = None, None
+    for bid in br:
+        if bid == base:
+            continue
+        bi = info['branches'][bid]
+        if bi['t_diverge'] is None:
+            errs.append(err('reads', 'NO_DIFFERENCE', f'branch {bid} is identical to branch {base} (no player differs by > {DIVERGE_M} m)',
+                            f'Draw a different defender reaction in branch {bid} (that is the read).', bid))
+            continue
+        defs = [m for m in bi['movers'] if m['player'].startswith('X')]
+        offs = [m for m in bi['movers'] if m['player'].startswith('O')]
+        c = defs[0]['player'] if defs else None
+        bi['cue_detected'] = c
+        if offs and (not defs or offs[0]['from_t'] < defs[0]['from_t'] - 0.1):
+            errs.append(err('reads', 'OFFENCE_MOVES_FIRST', f"in branch {bid} the offence ({offs[0]['player']}) changes before any defender: "
+                            'the attack reacts to nothing', f"Start {offs[0]['player']}'s different arrow after the defender's move "
+                            '(the read must come first).', bid, offs[0]['player'], offs[0]['from_t'],
+                            locate(branch_by_id(pb, bid), offs[0]['player'], offs[0]['from_t']), level='WARN'))
+        cue = cue or c
+        t_div = bi['t_diverge'] if t_div is None else min(t_div, bi['t_diverge'])
+    info['cue'] = cue
+    info['t_diverge'] = t_div
+    answers = {}
+    for bid in br:
+        a = answer_of(plays[bid], dumps[bid], t_div)
+        answers[bid] = a
+        bi = info['branches'][bid]
+        bi['answer_detected'] = a
+        lay, why = OVERLAY_FOR.get(a['kind'], (['roles'], 'the roles'))
+        bi['overlay'] = {'vi_layers': lay, 'focus': [x for x in (cue, a.get('finisher')) if x], 'why': why}
+        d = (branch_by_id(pb, bid).get('read') or {})
+        if cue and d.get('cue') and cue not in d['cue']:
+            errs.append(err('reads', 'READ_MISMATCH', f"branch {bid}: the board says the cue is \"{d['cue']}\" but the defender whose move "
+                            f'differs is {cue}', f'Either name {cue} in the read text, or redraw the defender who should decide.', bid, cue,
+                            level='WARN'))
+        if a.get('finisher') and d.get('answer') and a['finisher'] not in d['answer'] and a['kind'] != 'pull-up':
+            errs.append(err('reads', 'ANSWER_MISMATCH', f"branch {bid}: the board's answer \"{d['answer']}\" does not name the finisher "
+                            f"{a['finisher']}", 'Check the ball events of this branch against the read text.', bid, a['finisher'], level='WARN'))
+    kinds = {bid: a['kind'] for bid, a in answers.items()}
+    if len(br) >= 2 and len(set(kinds.values())) == 1 and len({a.get('finisher') for a in answers.values()}) == 1:
+        errs.append(err('reads', 'SAME_ANSWER', f'all branches end the same way ({kinds})', 'Make each read lead to a different answer.',
+                        level='WARN'))
+    info['summary'] = (f"Read {cue or '?'} at {t_div if t_div is not None else '?'} s: " + ' | '.join(
+        f"{bid}: {answers[bid]['kind']} by {answers[bid].get('finisher')}" for bid in br))
+    fails = [e for e in errs if e['level'] == 'FAIL']
+    return ('FAIL' if fails else ('WARN' if errs else 'PASS')), errs, info
+
+
+# ------------------------------------------------------------------------------------------- phase 4: camera + edit
+def render_window(play, answer, max_s):
+    dur = float(play['duration'])
+    end = (answer.get('finish_end') or dur) + 0.3
+    t1 = round(min(dur, end), 3)
+    t0 = round(max(0.0, t1 - max_s), 3)
+    return t0, t1
+
+
+def phase_edit(pb, play_info, reads, out, bid, max_s):
+    import cut_planner as cp
+    errs = []
+    path = play_info['branches'][bid]['play']
+    play = json.load(open(path))
+    t0, t1 = render_window(play, reads['branches'][bid]['answer_detected'], max_s)
+    dur = round(t1 - t0, 3)
+    info = {'branch': bid, 'play': path, 't0': t0, 't1': t1, 'candidate_s': dur}
+    try:
+        p = cp.plan(path, t0, t1, dur, None, '9:16', 1.2, None, dur)
+    except Exception as ex:  # a crashing tool is a failed step, never a silent pass
+        errs.append(err('edit', 'CUT_PLANNER', f'{type(ex).__name__}: {ex}', 'Report to the integrator (cut planner crashed).', bid))
+        return 'FAIL', errs, info
+    pj = os.path.join(out, 'edit_plan.json')
+    json.dump(p, open(pj, 'w'), indent=1, default=float)
+    info['plan_file'] = pj
+    info['shots'] = [{'id': s['id'], 'at': s['at'], 'dur': s['dur'], 'family': s['family'], 'cut_on': s['cut_on'],
+                      'subjects': s['subjects']} for s in p['plan']]
+    info['checks'] = p['checks']
+    if p['checks']['pass']:
+        info['camera'] = {'mode': 'fixed', 'keys': p['keys'], 'source': 'cut_planner'}
+        return 'PASS', errs, info
+    bad = [k for k, v in p['checks'].items() if k != 'pass' and not v]
+    info['camera'] = {'mode': 'smart', 'action': 'kickout', 'source': 'smart_camera (factory) fallback'}
+    errs.append(err('edit', 'CUT_PLAN_CHECKS', f'cut planner checks failed: {bad}; the factory smart camera (one shot) is used instead',
+                    'Optional: shorten the window (--max-s) or accept the single smart-camera shot.', bid, level='WARN'))
+    return 'WARN', errs, info
+
+
+# ------------------------------------------------------------------------------------------- phase 5: factory
+def make_spec(pb, play_info, reads, edit, fdir, bid):
+    """-> spec dict (production.schema.json) + copies the branch plays next to it (the factory resolves '<id>.json' there)."""
+    os.makedirs(fdir, exist_ok=True)
+    plays = []
+    for b in pb['branches']:
+        src = play_info['branches'][b['id']]['play']
+        name = os.path.basename(src)
+        shutil.copyfile(src, os.path.join(fdir, name))
+        a = reads['branches'][b['id']]['answer_detected']
+        plays.append({'id': name, 'role': 'main' if b['id'] == bid else 'branch',
+                      'label': f"{b['id']}: {(b.get('read') or {}).get('cue', b.get('label', ''))} -> {a['kind']}"[:120]})
+    main = os.path.basename(play_info['branches'][bid]['play'])
+    plays.sort(key=lambda p: p['role'] != 'main')
+    cue = reads.get('cue') or 'the defence'
+    ov = reads['branches'][bid]['overlay']
+    lines = [['hook', f'One screen. Two reads. Watch {cue}.']]
+    for b in pb['branches']:
+        rd = b.get('read') or {}
+        if rd.get('cue') and rd.get('answer'):
+            lines.append(['explanation', f"If {rd['cue'][0].lower() + rd['cue'][1:]}: {rd['answer'][0].lower() + rd['answer'][1:]}."])
+    lines.append(['close', 'Which read do you see first?'])
+    a = reads['branches'][bid]['answer_detected']
+    t0 = edit['t0']
+    cover_t = round(max(0.0, min(edit['candidate_s'] - 0.1, (a.get('catch_t') or a.get('finish_t') or t0) - t0 + 0.2)), 2)
+    cam = {k: v for k, v in edit['camera'].items() if k != 'source'}
+    slug = b2p.slug(pb['id'].replace('lab-board-', '').replace('pb2v-', ''))[:40]
+    spec = {
+        'id': f'pb2v-{slug}-{bid.lower()}'[:60],
+        'concept': f"{pb.get('name', pb['id'])}: read {cue} ({reads['summary']})"[:300],
+        'content_type': 'offensive_read', 'format': '9:16', 'duration_s': 30,
+        'script': {'lines': lines},
+        'plays': plays,
+        'identity': {'kind': 'e2a'},
+        'camera': cam,
+        'narrator': {'voice': 'nathaniel', 'audio': 'off'},
+        'music': {'mode': 'none'},
+        'overlays': {'vi_layers': ov['vi_layers'], 'vi_focus': ov['focus']},
+        'render': {'renderer': 'vi3d', 'play': main, 't0': edit['t0'], 't1': edit['t1'], 'candidate_s': edit['candidate_s'],
+                   'title': pb.get('name', 'Two reads')[:40], 'sub': ' or '.join(dict.fromkeys(reads['branches'][x['id']]['answer_detected']['kind'] for x in pb['branches'])).capitalize()[:60], 'note': 'Board -> video (Lab pb2v). Coach review required.',
+                   'concurrency': 2, 'cover_t': cover_t, 'logo_upright': True},
+        'validation': {'skeleton': True, 'waivers': []},
+        'cover': {'engine': 'remotion', 'kicker': 'E2A BASKETBALL IQ'},
+        'notes': 'Written by tools/lab/playbook/pb2v.py from a board export. Script lines are a DRAFT built from the board read text.',
+    }
+    return spec
+
+
+def phase_factory(pb, play_info, reads, edit, out, bid, render):
+    fdir = os.path.join(out, 'factory')
+    spec = make_spec(pb, play_info, reads, edit, fdir, bid)
+    sp = os.path.join(fdir, spec['id'] + '.spec.json')
+    json.dump(spec, open(sp, 'w'), indent=1)
+    run_dir = os.path.join(fdir, 'run')
+    cmd = [sys.executable, '-I', os.path.join(LAB, 'factory', 'run_production.py'), sp, '--out', run_dir]
+    if not render:
+        cmd.append('--skip-render')
+    p = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True)
+    open(os.path.join(fdir, 'factory.log'), 'w').write(p.stdout[-20000:] + '\n--- stderr ---\n' + p.stderr[-8000:])
+    info = {'spec': sp, 'rc': p.returncode, 'run_dir': run_dir}
+    errs = []
+    rj = os.path.join(run_dir, 'report.json')
+    if p.returncode == 2 or not os.path.exists(rj):
+        errs.append(err('factory', 'SPEC', (p.stdout + p.stderr)[-400:], 'The generated spec was refused: report to the integrator.'))
+        return 'FAIL', errs, info
+    rep = json.load(open(rj))
+    info['summary'] = rep.get('summary')
+    info['gates'] = [{'gate': g['gate'], 'status': g['status'], 'seconds': g.get('seconds')} for g in rep['gates']]
+    arts = {}
+    for g in rep['gates']:
+        arts.update({f"{g['gate']}.{k}": v for k, v in (g.get('artifacts') or {}).items()})
+    info['artifacts'] = arts
+    by_play = {os.path.basename(play_info['branches'][b['id']]['play']): b['id'] for b in pb['branches']}
+    for g in rep['gates']:
+        if g['status'] != 'FAIL':
+            continue
+        for e in g['errors']:
+            pbid = by_play.get(e.get('play')) if e.get('play') else None
+            t = e.get('t0')
+            errs.append(err('factory', e['check'], f"{g['gate']}: {e['note']}", fix_for(e['check'], e.get('player')), pbid, e.get('player'), t,
+                            locate(branch_by_id(pb, pbid), e.get('player'), t) if pbid else g['gate'], e.get('source')))
+    st = 'FAIL' if p.returncode == 1 else ('WARN' if any(g['status'] == 'WARN' for g in rep['gates']) else 'PASS')
+    return st, errs, info
+
+
+# ------------------------------------------------------------------------------------------- driver + report
+def run(board_path, out, render=False, branch=None, max_s=6.0, until=None):
+    os.makedirs(out, exist_ok=True)
+    pb = json.load(open(board_path))
+    res = {'board': os.path.relpath(os.path.abspath(board_path), REPO) if os.path.abspath(board_path).startswith(REPO) else board_path,
+           'render': render, 'phases': [], 'errors': []}
+    ctx = {}
+    stopped = False
+    for ph in PHASES:
+        if stopped:
+            res['phases'].append({'phase': ph, 'status': 'NOT_RUN', 'seconds': 0})
+            continue
+        t = time.monotonic()
+        try:
+            if ph == 'board':
+                st, errs, info = phase_board(pb)
+            elif ph == 'play':
+                st, errs, info = phase_play(pb, out)
+            elif ph == 'reads':
+                st, errs, info = phase_reads(pb, ctx['play'])
+            elif ph == 'edit':
+                bid = branch or pb.get('default_branch') or pb['branches'][0]['id']
+                st, errs, info = phase_edit(pb, ctx['play'], ctx['reads'], out, bid, max_s)
+            else:
+                st, errs, info = phase_factory(pb, ctx['play'], ctx['reads'], ctx['edit'], out, ctx['edit']['branch'], render)
+        except Exception as ex:  # never a silent pass
+            import traceback
+            st, errs, info = 'FAIL', [err(ph, 'EXCEPTION', f'{type(ex).__name__}: {ex}', 'Tool crash: report to the integrator.',
+                                          where=traceback.format_exc()[-300:])], {}
+        ctx[ph] = info
+        res['phases'].append({'phase': ph, 'status': st, 'seconds': round(time.monotonic() - t, 2), 'info': info})
+        res['errors'] += errs
+        if st == 'FAIL' or (until and ph == until):
+            stopped = True
+    res['verdict'] = next((f"FAIL at phase {p['phase']}" for p in res['phases'] if p['status'] == 'FAIL'), 'PASS')
+    res['seconds_total'] = round(sum(p['seconds'] for p in res['phases']), 2)
+    txt = json.dumps(res, indent=1, default=float).replace(REPO + os.sep, '')
+    open(os.path.join(out, 'PB2V_REPORT.json'), 'w').write(txt + '\n')
+    open(os.path.join(out, 'PB2V_REPORT.md'), 'w').write(to_md(res))
+    return res
+
+
+def to_md(res):
+    md = [f"# Playbook to Video (pb2v): {res['verdict']}", '', f"Board: `{res['board']}` · render: {res['render']} · "
+          f"total {res['seconds_total']} s", '', '| phase | status | seconds |', '|---|---|---|']
+    md += [f"| {PHASE_TITLE[p['phase']]} | {p['status']} | {p['seconds']} |" for p in res['phases']]
+    fails = [e for e in res['errors'] if e['level'] == 'FAIL']
+    warns = [e for e in res['errors'] if e['level'] != 'FAIL']
+    if fails:
+        md += ['', '## What to fix on the board', '']
+        for i, e in enumerate(fails, 1):
+            md += [f"{i}. **{e['code']}** — {e['message']}", f"   - where: {e['where']}", f"   - fix: {e['fix']}",
+                   f"   - found by: {e['source']}"] + [f"   - also found by: {x}" for x in e.get('also_found_by', [])]
+    if warns:
+        md += ['', '## Warnings (do not stop the run)', ''] + [f"- {e['code']}: {e['message']} ({e['fix']})" for e in warns]
+    by = {p['phase']: p.get('info') or {} for p in res['phases']}
+    if by.get('reads', {}).get('summary'):
+        r = by['reads']
+        md += ['', '## Reads detected', '', r['summary'], '']
+        for bid, b in r['branches'].items():
+            a = b.get('answer_detected') or {}
+            md.append(f"- {bid}: board says \"{(b.get('declared_read') or {}).get('cue', '-')}\" -> \"{(b.get('declared_read') or {}).get('answer', '-')}\"; "
+                      f"detected {a.get('kind')} by {a.get('finisher')} (shot {a.get('shot_dist_m')} m); overlay {b['overlay']['vi_layers']} ({b['overlay']['why']})")
+    if by.get('edit', {}).get('shots'):
+        e = by['edit']
+        md += ['', f"## Edit plan (branch {e['branch']}, play {e['t0']}-{e['t1']} s, {e['candidate_s']} s)", '']
+        md += [f"- {s['id']} at {s['at']} s for {s['dur']} s: {s['family']} (cut on {s['cut_on']}), subjects {', '.join(s['subjects'])}" for s in e['shots']]
+        md.append(f"- camera used: {e['camera']['source']}; checks {json.dumps(e['checks'])}")
+    if by.get('factory', {}).get('gates'):
+        f = by['factory']
+        md += ['', '## Factory', '', f"spec `{f['spec']}` · verdict {f['summary'].get('verdict') if f.get('summary') else '?'}", '']
+        md += ['| gate | status | s |', '|---|---|---|'] + [f"| {g['gate']} | {g['status']} | {g['seconds']} |" for g in f['gates']]
+        md += [''] + [f"- {k}: `{v}`" for k, v in f.get('artifacts', {}).items()]
+    md += ['', 'A PASS is geometry/physics evidence only: REVIEW_REQUIRED (coach). Nothing here is published.', '']
+    return '\n'.join(md).replace(REPO + os.sep, '')
+
+
+def print_summary(res):
+    print(f"pb2v {res['verdict']}  ({res['seconds_total']} s)")
+    for p in res['phases']:
+        print(f"  {PHASE_TITLE[p['phase']]:32s} {p['status']:8s} {p['seconds']:7.2f}s")
+    for e in res['errors']:
+        if e['level'] == 'FAIL':
+            print(f"  FIX [{e['code']}] {e['message']}\n      where: {e['where']}\n      fix:   {e['fix']}")
+    for e in res['errors']:
+        if e['level'] != 'FAIL':
+            print(f"  warn [{e['code']}] {e['message']}")
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('board')
+    ap.add_argument('--out', required=True)
+    ap.add_argument('--render', action='store_true', help='render the silent candidate (under /tmp/lab/render.lock)')
+    ap.add_argument('--branch', help='branch to render (default: the board default_branch)')
+    ap.add_argument('--max-s', type=float, default=6.0, help='max candidate length in seconds (<= 9)')
+    ap.add_argument('--until', choices=PHASES, help='stop after this phase')
+    a = ap.parse_args(argv)
+    try:
+        json.load(open(a.board))
+    except (OSError, ValueError) as ex:
+        print(f'pb2v: cannot read the board file {a.board}: {ex}')
+        return 2
+    res = run(a.board, a.out, a.render, a.branch, min(9.0, a.max_s), a.until)
+    print_summary(res)
+    print(f"report: {os.path.join(a.out, 'PB2V_REPORT.md')}")
+    return 0 if res['verdict'] == 'PASS' else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())
