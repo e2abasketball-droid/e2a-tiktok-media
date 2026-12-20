@@ -226,7 +226,11 @@ def main(argv):
     E = props['episode']
     shot = next(s for s in E['shots'] if s['id'] == shot_id)
     play = E['plays'][shot['play']]
-    ov = preset(name, play, shot, **roles)
+    if name in PRESETS:
+        ov = preset(name, play, shot, **roles)
+    else:                                   # V004 viz-lab presets (viz_metrics.OV_PRESETS), same contract
+        import viz_metrics
+        ov = viz_metrics.OV_PRESETS[name](play, shot, **roles)
     err = validate(ov, play, shot)
     if err:
         print('INVALID:\n  ' + '\n  '.join(err)); return 1

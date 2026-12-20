@@ -53,6 +53,22 @@ class Presets(unittest.TestCase):
         c = next(o for o in ov if o['type'] == 'closeout')
         self.assertGreaterEqual(c['t1'], c['t0'])
 
+    def test_closeout_label_reads_from_the_shot_camera(self):
+        # V004: the label is back on, oriented to the camera yaw at the catch (engine key closeout.labelYaw, opt-in)
+        play, shot = fixture()
+        shot['camera'] = [{'at': 0, 'rig': {'type': 'orbit', 'yaw': 0}}, {'at': 4, 'rig': {'type': 'orbit', 'yaw': -20}}]
+        c = next(o for o in T.preset('closeout', play, shot, defender='X3', shooter='O3') if o['type'] == 'closeout')
+        self.assertTrue(c['label'])
+        self.assertAlmostEqual(c['labelYaw'], -20.0, places=1)
+        off = next(o for o in T.preset('closeout', play, shot, defender='X3', shooter='O3', label='false') if o['type'] == 'closeout')
+        self.assertEqual(off['label'], False); self.assertNotIn('labelYaw', off)
+
+    def test_camera_yaw_interpolates(self):
+        shot = {'camera': [{'at': 0, 'rig': {'yaw': 0}}, {'at': 4, 'rig': {'yaw': -10}}]}
+        self.assertAlmostEqual(T.camera_yaw(shot, 2.0), -5.0)
+        self.assertAlmostEqual(T.camera_yaw(shot, 9.0), -10.0)
+        self.assertEqual(T.camera_yaw({}, 1.0), 0.0)
+
     def test_remap_maps_play_to_shot_time(self):
         shot = {'remap': [[0, 1.0], [4.0, 2.0], [6.0, 4.0]]}
         self.assertAlmostEqual(T.shot_time(shot, 1.5), 2.0)

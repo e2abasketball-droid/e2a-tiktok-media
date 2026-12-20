@@ -18,10 +18,6 @@ S, PAD, YMAX = 40, 20, 12.0
 W, H = int(15 * S + 2 * PAD), int(YMAX * S + 2 * PAD + 96)
 
 
-def X(x):
-    return PAD + (x + 7.5) * S
-
-
 def Y(y):
     return PAD + 60 + y * S
 
@@ -87,6 +83,12 @@ def court(sv):
     sv.poly(arc, L, 2)
     sv.line((-0.9, 1.2), (0.9, 1.2), WHITE, 3, op=0.8)
     sv.circle(V.RIM, 0.23, GOLD, w=2.5)
+    if YMAX > 14:
+        sv.line((-7.5, 14), (7.5, 14), L, 2)
+        sv.circle((0, 14), 1.8, L, w=2)
+        sv.poly([(-2.45, 28), (-2.45, 22.2), (2.45, 22.2), (2.45, 28)], L, 2)
+        sv.line((-0.9, 26.8), (0.9, 26.8), WHITE, 3, op=0.8)
+        sv.circle((0, 28 - 1.575), 0.23, GOLD, w=2.5)
 
 
 def players(sv, play, t, hi=(), dim=()):
@@ -121,7 +123,19 @@ def heat(sv, grid, area, cell, vmax, col, thr=0.0, alpha=0.55):
 
 
 # ---------------------------------------------------------------- per-metric layers
+def set_view(full):
+    """half court (basket at the top, 40 px/m, y 0-12) or the whole floor for full-court plays (20 px/m, y 0-28)"""
+    global S, YMAX, W, H
+    S, YMAX = (20, 28.0) if full else (40, 12.0)
+    W, H = int(15 * S + 2 * PAD) if not full else int(15 * 40 + 2 * PAD), int(YMAX * S + 2 * PAD + 96)
+
+
+def X(x):
+    return PAD + (x + 7.5) * S + (W - 2 * PAD - 15 * S) / 2
+
+
 def render(play, metric, args, ref=''):
+    set_view(play.get('court') == 'full')
     sv = Svg()
     court(sv)
     r = V.M[metric](play, **args)
@@ -137,7 +151,7 @@ def render(play, metric, args, ref=''):
         lines = [f"passer {r['passer']}: open lanes " + ', '.join(l['dst'] for l in r['lanes'] if l['open']),
                  'number = closest defender to the lane (m); dashed coral = closed (< 1.0 m)']
     elif metric == 'spacing_heatmap':
-        heat(sv, r['grid'], r['area'], r['cell'], r['cap'], GOLD, 0.45)
+        heat(sv, r['grid'], r['area'], r['cell'], r['cap'], GOLD, 0.45, 0.4)
         lines = [f"attack spacing: mean pair {r['mean_pair']} m, tightest pair {r['min_pair']} m, hull {r['hull_area']} m2",
                  'gold = metres to the nearest defender (> 1.8 m shown, 4 m = full)']
     elif metric == 'defensive_gaps':
