@@ -171,3 +171,10 @@ def test_cli_invalid_spec_exit_2(tmp_path):
     bad.write_text(json.dumps(spec(format='square')))
     assert rp.main([str(bad), '--out', str(tmp_path / 'o')]) == 2
     assert json.load(open(tmp_path / 'o' / 'report.json'))['verdict'] == 'INVALID SPEC'
+
+
+def test_cover_title_fits_the_frame():
+    for t in ('THE SPLIT', 'ONE MORE DRIBBLE', 'READ THE HELP DEFENDER NOW'):
+        size = rp.cover_title_size(t)
+        assert 80 <= size <= 200
+        assert size == 80 or rp.cover_text_width(t, size) <= 960

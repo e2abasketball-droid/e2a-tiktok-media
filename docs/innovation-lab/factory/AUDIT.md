@@ -44,6 +44,19 @@ python3 -m pytest -q tools/tests/test_lab_factory.py
 Gate order: `spec → script → narrator → play_validation → camera → props → overlay_audit → render → post_qc → package`;
 the first FAIL stops the run (later gates NOT_RUN) and `REPORT.md` + `report.json` are written in every case.
 
-## Measured (filled from the real runs; see SHOWROOM/automation/)
+## Measured (3 test productions, 20 Dec 2026; details in SHOWROOM/automation/README.md)
 
-See the table in `/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/automation/README.md` and section "Results" below.
+| production | preparation (gates before render) | render under lock | s/frame | lock wait | post | first run | manual interventions |
+|---|---|---|---|---|---|---|---|
+| P1 horns two reads (LabBrand3D, lab brand) | 31.6 s | 604.7 s (180 fr) | 3.36 | 957.6 s | 9.0 s | STOPPED (11 ERRORs) | 1 spec edit (3 waivers) |
+| P2 low man / split (VILab3D roles) | 22.0 s | 160.4 s (151 fr) | 1.06 | 209.8 s | 8.2 s | STOPPED (2 ERRORs) | 1 spec edit (1 waiver) |
+| P3 one more dribble (VILab3D advantage) | 12.9 s | 94.0 s (139 fr) | 0.68 | 1197.3 s | 7.7 s | eurostep STOPPED (TRAVEL), onemore STOPPED (4) | play swap, 1 verified waiver, target duration fix |
+
+Preparation is seconds; render is minutes and dominated by the renderer (premium LabBrand3D look ~3x VILab3D per frame) and by
+the shared lock. Past manual productions were never timed, so no speed-up is claimed; qualitatively the factory removes the
+hand-chaining of ~12 commands and the reading of 6 separate reports, and it adds the rules that were implicit (window, waivers,
+stop-on-fail, audio-off findings labelled EXPECTED).
+
+Findings for other Lab tools (not fixed here, not this project's files): qc2 `BALL_PALM_GAP` false positive on dribbles when the
+V3.3 dump has no `st` state (verified on onemore-b-commit); `euro-a`/`euro-b` have no dribble events (TRAVEL in both validators);
+`horns-rp-b-stay` O5 travel after the catch (ball_state V2 only); `lab-lm-*` 0.04 s double dribble at the drive start.

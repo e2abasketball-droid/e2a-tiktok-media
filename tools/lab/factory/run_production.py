@@ -254,7 +254,10 @@ def g_play_validation(ctx):
     if outside:
         d.append(f'{len(outside)} timed ERROR(s) of {r["play"]} fall outside the rendered window {r["t0"]}-{r["t1"]} s (reported only)')
     st = 'FAIL' if blocking else 'PASS'
-    man = [f'Waiver used (a person must confirm): {w["play"]} {w["check"]} {w.get("player") or ""}: {w["waiver"]}' for w in waived]
+    groups = {}
+    for w in waived:
+        groups.setdefault((w['play'], w['check'], w.get('player') or '', w['waiver']), []).append(w)
+    man = [f'Waiver used (a person must confirm): {k[0]} {k[1]} {k[2]} x{len(v)}: {k[3]}' for k, v in groups.items()]
     return G(st, d, {'dir': rel(work)}, blocking, waived, man, info={'per_play_s': info, 'outside_window': outside})
 
 
@@ -404,8 +407,9 @@ def g_post_qc(ctx):
     if os.path.exists(fj):
         F = json.load(open(fj))
         v = F.get('CAND', F) if isinstance(F, dict) else F
-        bad = v.get('bad') if isinstance(v, dict) else None
-        nbad = len(bad) if isinstance(bad, list) else (bad.get('n', bad.get('count')) if isinstance(bad, dict) else bad)
+        nbad = v.get('bad_frames') if isinstance(v, dict) else None
+        if nbad is None:
+            blocking.append(E('qc-floor-flicker.py', 'FLICKER_REPORT', 'no bad_frames field in the report'))
         d.append(f'qc-floor-flicker.py: bad (dark/tiled) frames = {nbad}')
         if nbad:
             blocking.append(E('qc-floor-flicker.py', 'RENDER_BAD_FRAMES', f'{nbad} dark/tiled frames'))
@@ -418,6 +422,28 @@ def g_post_qc(ctx):
 
 def srt_time(x):
     return f'{int(x // 3600):02d}:{int(x % 3600 // 60):02d}:{int(x % 60):02d},{int(round(x % 1 * 1000)) % 1000:03d}'
+
+
+def _cover_font(size):
+    """the face make-cover.py will use: Anton TTF if installed, else DejaVu Sans Bold (this container has no Anton TTF)"""
+    from PIL import ImageFont
+    for f in (os.path.join(TEMPLATE, 'public', 'fonts', 'Anton-Regular.ttf'), '/usr/share/fonts/truetype/anton/Anton-Regular.ttf',
+              os.path.join('/tmp', 'anton-cover.ttf'), '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'):
+        if os.path.exists(f):
+            return ImageFont.truetype(f, size)
+    return None
+
+
+def cover_text_width(text, size):
+    f = _cover_font(size)
+    return f.getlength(text) if f else len(text) * size * 0.65
+
+
+def cover_title_size(title, max_w=960, max_size=200, min_size=80):
+    size = max_size
+    while size > min_size and cover_text_width(title, size) > max_w:
+        size -= 8
+    return size
 
 
 def g_package(ctx):
@@ -450,9 +476,20 @@ def g_package(ctx):
         ct = r.get('cover_t', round(r['candidate_s'] * 0.6, 2))
         cov = os.path.join(out, 'cover.png')
         if s['identity'].get('kind') == 'e2a':
+            title, sub = r.get('title', s['concept']).upper(), r.get('sub', '').upper()
+            size, title2 = cover_title_size(title), ''
+            words = title.split()
+            if size < 150 and len(words) > 1:   # two lines read bigger than one squeezed line (make-cover --title2)
+                k = max(range(1, len(words)), key=lambda i: -abs(len(' '.join(words[:i])) - len(' '.join(words[i:]))))
+                title, title2 = ' '.join(words[:k]), ' '.join(words[k:])
+                size = min(cover_title_size(title), cover_title_size(title2))
+            if sub and cover_text_width(sub, 64) > 960:
+                sub = ''   # a sub that does not fit is dropped, never cut mid-word (first p2 cover overflowed)
             p = run([sys.executable, '-I', os.path.join(TEMPLATE, 'scripts', 'make-cover.py'), mp4, str(ct), cov,
-                     '--title', r.get('title', s['concept']).upper(), '--sub', r.get('sub', '').upper()[:40]])
-            d.append(f'cover: make-cover.py at {ct} s rc {p.returncode}')
+                     '--title', title, '--title2', title2, '--sub', sub, '--size', str(size)])
+            d.append(f'cover: make-cover.py at {ct} s, title size {size} px (fitted to 960 px), rc {p.returncode}')
+            if s['render']['renderer'] == 'vi3d':
+                man.append('Cover: the VILab3D frame already carries its HUD title; a clean source still (VILab3D hud:false) is a manual step')
         else:
             p = run(['ffmpeg', '-v', 'error', '-y', '-ss', str(ct), '-i', mp4, '-frames:v', '1', cov])
             d.append(f'cover: clean frame at {ct} s (lab brand: make-cover.py would add the E2A logo, so no title card) rc {p.returncode}')
@@ -514,7 +551,7 @@ def summarise(spec, results, t_total):
         if r['status'] in ('PASS', 'WARN', 'FAIL'):
             v = REUSED.get(r['gate'], [])
             reused += v.get(spec['render']['renderer'], []) if isinstance(v, dict) else v
-    manual = [m for r in results for m in r['manual']]
+    manual = list(dict.fromkeys(m for r in results for m in r['manual']))
     caught = [e for r in results for e in r['errors']] + [e for r in results for e in r.get('info', {}).get('caught_and_fixed', [])]
     if failed:
         verdict = f'STOPPED at {failed}'
@@ -558,6 +595,7 @@ def main(argv=None):
     ap.add_argument('--out', required=True)
     ap.add_argument('--until', choices=GATE_ORDER)
     ap.add_argument('--skip-render', action='store_true', help='plan + validate only (render and post_qc SKIP)')
+    ap.add_argument('--requc', action='store_true', help='re-run post_qc + package on the MP4 of a previous run in --out (no re-render)')
     a = ap.parse_args(argv)
     t0 = now()
     os.makedirs(a.out, exist_ok=True)
@@ -569,7 +607,21 @@ def main(argv=None):
         print('INVALID SPEC'); [print(' -', p) for p in e.problems]
         return 2
     ctx = {'spec': spec, 'out': os.path.abspath(a.out)}
-    results = run_gates(ctx, until=a.until, skip=RENDER_GATES if a.skip_render else ())
+    if a.requc:
+        prev = json.load(open(os.path.join(a.out, 'report.json')))
+        keep = [g for g in prev['gates'] if GATE_ORDER.index(g['gate']) <= GATE_ORDER.index('render')]
+        rg = next(g for g in keep if g['gate'] == 'render')
+        if rg['status'] not in ('PASS', 'WARN'):
+            print('no rendered MP4 in the previous run'); return 1
+        ctx['mp4'] = os.path.join(REPO, rg['artifacts']['mp4']) if not os.path.isabs(rg['artifacts']['mp4']) else rg['artifacts']['mp4']
+        ctx['frames'] = rg['info']['frames']
+        t_prev = prev['summary']['timings_s']['total'] - prev['summary']['timings_s']['post (qc + package)']
+        results = keep + run_gates(ctx, order=['post_qc', 'package'])
+        for g in results[-2:]:
+            g['details'].insert(0, '(re-run with --requc on the same MP4)')
+        t0 -= t_prev
+    else:
+        results = run_gates(ctx, until=a.until, skip=RENDER_GATES if a.skip_render else ())
     summ = summarise(spec, results, now() - t0)
     json.dump({'summary': summ, 'gates': results, 'spec': {k: v for k, v in spec.items() if not k.startswith('_')}},
               open(os.path.join(a.out, 'report.json'), 'w'), indent=1, default=str)
