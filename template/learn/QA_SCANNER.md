@@ -66,3 +66,29 @@ Ejecutado sobre los 60 props de la auditoría (rama `mgxks2`, versiones V1) y so
   da "0 stays" sin avisar. `learn_qa.py` no tiene ese problema.
 
 Umbrales en el diccionario `TH` del script (calibrados en 007 V4; los kits usan ≈16 m/s² en frenadas de closeout).
+
+## V2 (20 dic 2026, noche V002)
+- **T-3SEC conforme a FIBA art. 26**: solo cuenta con control de balón vivo en pista delantera (y < 14 m); el poseedor
+  que bota queda exento (26.1.2); si el centro del cuerpo no pasa de 0,30 m dentro de la línea (`lane3_edge`), baja a
+  info/baja confianza (no se puede decidir con el centro del cuerpo); y solo es aviso si el espectador **ve** más de
+  3,05 s seguidos en tiempo de jugada (cadenas de planos de la misma jugada sin salto de tiempo).
+  Resultado en los 60 másteres actuales: de 23 avisos (13 jugadas) a **2 apariciones de 1 jugada** (E2AL-004
+  `level-good`, O5 3,1 s, 2:41.8 y 2:46.2; confirmado a la vista: QC_EVIDENCE/E2AL-004_level-good_3s_2m41-2m55.png).
+  Las regresiones históricas siguen detectadas en V1: 048 (18), 052 (4), 029 (8), 011 (5).
+- **S-CAP-OVERLAP**: dos rótulos en posiciones distintas (`pos: 'top'` frente a abajo) no chocan -> info. El aviso de
+  057 5:38.3 era falso (comprobado en E2ALearn.tsx de la rama 5h2vm7: top 150 px / bottom 112 px).
+- **A-BACKWARDS** pasa a info/no verificable: `face` es una pista que el motor 3D reinterpreta; se decide con motion_audit33.
+- **Veredicto** por hallazgo: `confirmado` (auto + alta), `sospecha` (entrenador o media), `no_verificable` (baja);
+  `falso_positivo` solo tras revisión humana.
+- **FILE** (`--mp4`): F-CORRUPT, F-TRACKS, F-FORMAT (1920x1080, 30 fps, h264), F-AV-LEN, F-DURATION (±0,25 s frente al
+  props), F-LOUDNESS (−14 ±1 LUFS), F-TRUEPEAK (≤ −1 dBTP), F-SILENCE (< −45 dB durante ≥ 3 s), F-BLACK (≥ 0,5 s negro
+  fuera de la entrada y los últimos 2,5 s). Probado en el máster real de 004 V6: 0 avisos, −14.9 LUFS, TP −1.7, 45 s.
+- **CSV** (`--csv`) y agregado `docs/e2a-learn/qa/_ALL_FINDINGS.csv` (warn+error de los 60).
+- **Pruebas**: `python3 -m unittest template/learn/tools/tests/test_learn_qa.py -v` = 27 pruebas (fixtures limpio frente
+  a un defecto, regresiones de 002/010/017/045/056/057, casos límite: tiro, corte de cámara, línea, campo trasero, MP4
+  sintéticos con negro, silencio, resolución, duración y archivo corrupto). Resultado: OK.
+
+Totales actuales (60 másteres, warn+error): 151 = 55 S-CAP-SHORT confirmados (SYS-7, decisión del propietario
+pendiente), 29 S-PHRASE-DUP sospecha (frases repetidas en < 12 s: la mayoría son repeticiones didácticas; sin STT no
+se confirma), 23 A-ACCEL, 19 T-ARROW-ROUTE, 13 T-SCREEN-MARK, 5 B-CARRY, 2 T-3SEC, 2 A-TURN, 2 A-OOB, 1 T-PAINT (sospecha).
+Antes (V1 del escáner): 621 warn+ con 470 A-BACKWARDS de baja confianza.

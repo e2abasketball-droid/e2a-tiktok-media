@@ -49,7 +49,7 @@ TH = dict(
     carry=2.2,              # m andados con el balón en las manos sin botar (regla 11: 1,2 / 1,9 m + tolerancia)
     shot_flight=(0.55, 2.2),  # s de vuelo de un tiro de > 5 m
     layup=(0.25, 2.2),
-    lane3=3.05, lane3_warn=2.8,
+    lane3=3.05, lane3_warn=2.8, lane3_edge=0.30,
     close=2.0, close_min=0.5,
     ball_guard=3.2,         # m: defensor asignado lejos del balón que lleva su hombre
     ball_guard_min=1.0,
@@ -360,8 +360,10 @@ def check_anim(pl):
                     continue
                 if dang(ang(vx, vy), ang(tp[0] - me[0], tp[1] - me[1])) > TH['back_angle']:
                     fl[k] = True
-        out += [F('ANIM', 'A-BACKWARDS', 'warn', 'low', 'coach', a, b, p,
-                  f'{p} corre a > {lim} m/s de espaldas a hacia donde debe mirar (revisar si es intencionado)')
+        # 'face' es una pista para el motor 3D, que gira el cuerpo con sus propias reglas (turnSteps, v33): desde el
+        # props 2D no se puede saber si en pantalla corre de espaldas -> info, no verificable aquí (ver motion_audit33).
+        out += [F('ANIM', 'A-BACKWARDS', 'info', 'low', 'coach', a, b, p,
+                  f'{p} se mueve a > {lim} m/s en sentido contrario a su "face" declarado (no verificable en 2D: revisar con motion_audit33)')
                 for a, b, i, j in runs(fl, ts, TH['back_min'])]
     return out
 
@@ -391,14 +393,42 @@ def check_tact(pl):
         g = pl.marks.get('gather')
         if isinstance(g, (int, float)) and g < rel[0]:
             cut = min(cut, g)
+    # FIBA art. 26: solo cuenta con control de balón vivo en pista delantera (y < 14 m). Un balón en campo trasero
+    # (presión, saque, transición) o sin control (tiro, rebote, balón suelto) no cuenta. El jugador que bota hacia el
+    # aro está permitido (26.1.2): el poseedor que bota queda exento.
+    ctrl = [False] * len(ts)
+    drib = {}
+    Oset = set(pl.O)
+    for b in pl.ball:
+        t0, t1 = pl.seg_t(b)
+        k0, k1 = pl.idx(t0), pl.idx(t1)
+        if b['type'] == 'hold' and b.get('player') in Oset:
+            who = b['player']
+            for k in range(k0, k1 + 1):
+                if who in pl.P and pl.P[who][k][1] < 14.0:
+                    ctrl[k] = True
+                    if b.get('dribble'):
+                        drib.setdefault(who, set()).add(k)
+        elif b['type'] == 'pass' and b.get('from') in Oset and b.get('to') in Oset:
+            pf = b['from']
+            if pf in pl.P and pl.P[pf][k0][1] < 14.0:
+                for k in range(k0, k1 + 1):
+                    ctrl[k] = True
     for p in pl.O:
         if p not in pl.P:
             continue
-        fl = [ts[k] < cut and abs(x) <= LANE_HALF and y <= LANE_TOP for k, (x, y) in enumerate(pl.P[p])]
+        dp = drib.get(p, set())
+        fl = [ts[k] < cut and ctrl[k] and k not in dp and abs(x) <= LANE_HALF and y <= LANE_TOP
+              for k, (x, y) in enumerate(pl.P[p])]
         for a, b, i, j in runs(fl, ts, TH['lane3_warn']):
             dur = b - a + pl.dt
-            if dur > TH['lane3']:
-                out.append(F('TACT', 'T-3SEC', 'warn', 'high', 'coach', a, b, p, f'{p} {dur:.1f} s seguidos en la zona (3 segundos)'))
+            depth = max(min(LANE_HALF - abs(pl.P[p][k][0]), LANE_TOP - pl.P[p][k][1]) for k in range(i, j + 1))
+            if dur > TH['lane3'] and depth >= TH['lane3_edge']:
+                out.append(F('TACT', 'T-3SEC', 'warn', 'high', 'coach', a, b, p,
+                             f'{p} {dur:.1f} s seguidos en la zona con control en pista delantera (hasta {depth:.2f} m dentro)'))
+            elif dur > TH['lane3']:
+                out.append(F('TACT', 'T-3SEC', 'info', 'low', 'coach', a, b, p,
+                             f'{p} {dur:.1f} s pisando la línea de la zona (máx. {depth:.2f} m dentro; el centro del cuerpo no basta para decidir)'))
             elif dur > TH['lane3_warn']:
                 out.append(F('TACT', 'T-3SEC', 'info', 'medium', 'coach', a, b, p, f'{p} {dur:.1f} s en la zona (cerca del límite)'))
     # T-CLOSE / T-PAINT (spacing)
@@ -461,6 +491,31 @@ def scan(props, episode=None):
         per_play[k] = check_ball(pl) + check_anim(pl) + check_tact(pl)
 
     seen_play_issue = set()
+    # Cadenas de visionado: planos seguidos de la misma jugada cuyo tiempo de jugada continúa (corte de cámara sin salto).
+    # Una cuenta de duración (3 segundos) solo es un error si el espectador ve esa duración seguida en tiempo de jugada.
+    chains = []
+    for si, s in enumerate(shots):
+        s_end = shots[si + 1]['at'] if si + 1 < len(shots) else end
+        L = s_end - s['at']
+        if L <= 0 or not s.get('play'):
+            continue
+        rm = s.get('remap') or [[0, 0], [L, L]]
+        v0, v1 = remap(rm, 0.0), remap(rm, max(0.0, L - 1.0 / fps))
+        lo, hi = min(v0, v1), max(v0, v1)
+        if chains and chains[-1][0] == s['play'] and chains[-1][1] - 0.1 <= lo <= chains[-1][2] + 0.1:
+            chains[-1][2] = max(chains[-1][2], hi)
+        else:
+            chains.append([s['play'], lo, hi])
+    for pk, fs_ in per_play.items():
+        for f in fs_:
+            if f['code'] != 'T-3SEC' or f['severity'] != 'warn':
+                continue
+            vis = max([max(0.0, min(hi, f['pt1']) - max(lo, f['pt0'])) for k, lo, hi in chains if k == pk] or [0.0])
+            if vis < TH['lane3']:
+                f['severity'], f['confidence'] = 'info', 'low'
+                f['msg'] += f' · en pantalla solo se ven {vis:.1f} s seguidos (no es un error visible)'
+            else:
+                f['msg'] += f' · visibles {vis:.1f} s seguidos'
     for si, s in enumerate(shots):
         s_end = shots[si + 1]['at'] if si + 1 < len(shots) else end
         L = s_end - s['at']
@@ -555,7 +610,10 @@ def scan(props, episode=None):
     # SUBS: rótulos
     caps = sorted([o for o in learn if o.get('type') == 'caption'], key=lambda o: o['from'])
     for a, b in zip(caps, caps[1:]):
-        if b['from'] < a['to'] - 0.05:
+        if b['from'] < a['to'] - 0.05 and a.get('pos', 'bottom') != b.get('pos', 'bottom'):
+            vf('SUBS', 'S-CAP-OVERLAP', 'info', 'medium', 'auto', b['from'], a['to'], '-',
+               f'dos rótulos a la vez en posiciones distintas ({a.get("pos", "bottom")}/{b.get("pos", "bottom")}): "{a.get("text", "")[:30]}" / "{b.get("text", "")[:30]}"')
+        elif b['from'] < a['to'] - 0.05:
             vf('SUBS', 'S-CAP-OVERLAP', 'warn', 'high', 'auto', b['from'], a['to'], '-', f'dos rótulos a la vez: "{a.get("text", "")[:30]}" / "{b.get("text", "")[:30]}"')
     for c in caps:
         txt = c.get('text', '') if isinstance(c.get('text', ''), str) else ' '.join(c.get('text'))
@@ -588,6 +646,8 @@ def scan(props, episode=None):
     if words and end and words[-1]['end'] > end:
         vf('SUBS', 'S-VOICE-PAST-END', 'error', 'high', 'auto', end, words[-1]['end'], '-', 'la voz sigue después del final del vídeo')
 
+    for f in findings:
+        f['verdict'] = verdict(f)
     findings.sort(key=lambda f: (f['t0'], f['cat']))
     meta['unique'] = len({(f['code'], f['who'], f['play'], f['msg'].split(' [jugada')[-1]) for f in findings})
     meta['episode'] = episode or ep.get('id')
@@ -595,6 +655,16 @@ def scan(props, episode=None):
 
 
 SEV = {'info': 0, 'warn': 1, 'error': 2}
+
+
+def verdict(f):
+    """confirmado: el detector basta (auto + confianza alta) · sospecha: necesita entrenador o confianza media ·
+    no_verificable: confianza baja (los datos no permiten decidir). 'falso_positivo' solo lo pone una revisión humana."""
+    if f['confidence'] == 'low':
+        return 'no_verificable'
+    if f['judge'] == 'auto' and f['confidence'] == 'high':
+        return 'confirmado'
+    return 'sospecha'
 
 
 def to_md(meta, fs, min_sev='info'):
@@ -608,17 +678,95 @@ def to_md(meta, fs, min_sev='info'):
          f"{len(fs)} apariciones en pantalla ({uniq} problemas distintos: una repetición vuelve a mostrar el mismo) · "
          f"{meta['hidden_play_findings']} avisos en partes de jugada que no se ven (no listados).", '',
          '| Categoría | error | warn | info |', '|---|---|---|---|']
-    for c in ('BALL', 'ANIM', 'TACT', 'EDIT', 'SUBS'):
+    for c in ('BALL', 'ANIM', 'TACT', 'EDIT', 'SUBS', 'FILE'):
         L.append(f"| {c} | {cnt[(c, 'error')]} | {cnt[(c, 'warn')]} | {cnt[(c, 'info')]} |")
     L += ['', '`judge`: **auto** = el detector basta · **coach** = necesita criterio de entrenador (puede ser un error enseñado). '
           'Confianza baja = no modificar la jugada solo por esto.', '',
           'No cubierto aquí (motor 3D): piernas/pies (leg_audit33.mts), sujeción del balón (ballgrip_audit.mts), '
           'contacto 3D balón-cuerpo (ball_contact_audit.mts), altura de pases (pass_apex_audit.mts), audio real.', '',
-          '| Tiempo máster | Cat | Código | Sev | Conf | Juez | Quién | Plano | Detalle |', '|---|---|---|---|---|---|---|---|---|']
+          '| Tiempo máster | Cat | Código | Sev | Conf | Juez | Veredicto | Quién | Plano | Detalle |', '|---|---|---|---|---|---|---|---|---|---|']
     for f in fs:
-        L.append(f"| {mmss(f['t0'])}–{mmss(f['t1'])} | {f['cat']} | {f['code']} | {f['severity']} | {f['confidence']} | {f['judge']} | "
+        L.append(f"| {mmss(f['t0'])}–{mmss(f['t1'])} | {f['cat']} | {f['code']} | {f['severity']} | {f['confidence']} | {f['judge']} | {f.get('verdict', '')} | "
                  f"{f['who']} | {f['shot']} | {f['msg'].replace('|', '/')} |")
     return '\n'.join(L) + '\n'
+
+
+# ---------------------------------------------------------------- FILE: el MP4 real (después del render)
+FILE_TH = dict(width=1920, height=1080, fps=30.0, dur_tol=0.25, lufs=-14.0, lufs_tol=1.0, tp_max=-1.0,
+               black_min=0.5, black_pix=0.10, silence_db=-45.0, silence_min=3.0)
+
+
+def _run(cmd):
+    import subprocess
+    return subprocess.run(cmd, capture_output=True, text=True)
+
+
+def check_file(mp4, expect_dur=None, intro_end=0.0):
+    """Formato, pistas, duración frente al props, loudness/true peak (ebur128), negros accidentales (blackdetect)
+    y silencios largos (silencedetect). Umbrales en FILE_TH: Learn sale a 1920x1080 30 fps H.264/AAC y la norma de
+    audio de E2A es −14 LUFS ±1 LU, TP ≤ −1 dBTP (regla del propietario 29 nov 2026)."""
+    out = []
+    G = lambda code, sev, t0, t1, msg: out.append(dict(cat='FILE', code=code, severity=sev, confidence='high', judge='auto',
+                                                       t0=round(t0, 3), t1=round(t1, 3), who='-', msg=msg, shot='-', play='-'))
+    pr = _run(['ffprobe', '-v', 'error', '-show_streams', '-show_format', '-of', 'json', mp4])
+    if pr.returncode != 0:
+        G('F-CORRUPT', 'error', 0, 0, f'ffprobe no puede leer el archivo: {pr.stderr.strip()[:120]}')
+        return out, {}
+    p = json.loads(pr.stdout)
+    vs = [x for x in p['streams'] if x['codec_type'] == 'video']
+    au = [x for x in p['streams'] if x['codec_type'] == 'audio']
+    dur = float(p['format'].get('duration', 0))
+    info = dict(duration=dur, video=len(vs), audio=len(au))
+    if len(vs) != 1:
+        G('F-TRACKS', 'error', 0, dur, f'{len(vs)} pistas de vídeo (se espera 1)')
+    if len(au) != 1:
+        G('F-TRACKS', 'error', 0, dur, f'{len(au)} pistas de audio (se espera 1)')
+    if vs:
+        v = vs[0]
+        n_, d_ = map(int, v['r_frame_rate'].split('/'))
+        fps = n_ / d_
+        info.update(width=v['width'], height=v['height'], fps=fps, vcodec=v['codec_name'])
+        if (v['width'], v['height']) != (FILE_TH['width'], FILE_TH['height']):
+            G('F-FORMAT', 'error', 0, dur, f"resolución {v['width']}x{v['height']} (Learn = 1920x1080)")
+        if abs(fps - FILE_TH['fps']) > 0.01:
+            G('F-FORMAT', 'error', 0, dur, f'{fps:.3f} fps (Learn = 30)')
+        if v['codec_name'] != 'h264':
+            G('F-FORMAT', 'warn', 0, dur, f"códec de vídeo {v['codec_name']} (se espera h264)")
+        vd = float(v.get('duration', dur))
+        if au and abs(vd - float(au[0].get('duration', vd))) > 0.15:
+            G('F-AV-LEN', 'warn', 0, dur, f"vídeo {vd:.2f} s y audio {float(au[0]['duration']):.2f} s no miden lo mismo")
+    if au:
+        info['acodec'] = au[0]['codec_name']
+    if expect_dur is not None and abs(dur - expect_dur) > FILE_TH['dur_tol']:
+        G('F-DURATION', 'error', 0, dur, f'dura {dur:.2f} s y el props dice {expect_dur:.2f} s (¿render cortado?)')
+    if au:
+        e = _run(['ffmpeg', '-nostats', '-nostdin', '-i', mp4, '-vn', '-af', 'ebur128=peak=true', '-f', 'null', '-']).stderr
+        m_i = re.findall(r'I:\s+(-?[\d.]+) LUFS', e)
+        m_p = re.findall(r'Peak:\s+(-?[\d.]+|-inf) dBFS', e)
+        if m_i:
+            lufs = float(m_i[-1])
+            info['lufs'] = lufs
+            if abs(lufs - FILE_TH['lufs']) > FILE_TH['lufs_tol']:
+                G('F-LOUDNESS', 'warn', 0, dur, f"{lufs:.1f} LUFS integrados (norma {FILE_TH['lufs']:.0f} ±{FILE_TH['lufs_tol']:.0f})")
+        if m_p and m_p[-1] != '-inf':
+            tp = float(m_p[-1])
+            info['true_peak'] = tp
+            if tp > FILE_TH['tp_max']:
+                G('F-TRUEPEAK', 'warn', 0, dur, f"true peak {tp:.1f} dBTP (máximo {FILE_TH['tp_max']:.0f})")
+        e = _run(['ffmpeg', '-nostats', '-nostdin', '-i', mp4, '-vn', '-af',
+                  f"silencedetect=n={FILE_TH['silence_db']}dB:d={FILE_TH['silence_min']}", '-f', 'null', '-']).stderr
+        st = [float(x) for x in re.findall(r'silence_start: (-?[\d.]+)', e)]
+        en = [float(x) for x in re.findall(r'silence_end: ([\d.]+)', e)] + [dur]
+        for a_, b_ in zip(st, en):
+            G('F-SILENCE', 'warn', max(0.0, a_), b_, f'{b_ - max(0.0, a_):.1f} s de silencio total (ni voz ni música)')
+    e = _run(['ffmpeg', '-nostats', '-nostdin', '-i', mp4, '-an', '-vf',
+              f"scale=320:-2,blackdetect=d={FILE_TH['black_min']}:pix_th={FILE_TH['black_pix']}", '-f', 'null', '-']).stderr
+    for a_, b_ in re.findall(r'black_start:([\d.]+) black_end:([\d.]+)', e):
+        a_, b_ = float(a_), float(b_)
+        if b_ <= intro_end + 0.05 or a_ >= dur - 2.5:
+            continue   # fundido de entrada / salida previsto
+        G('F-BLACK', 'warn', a_, b_, f'{b_ - a_:.2f} s de imagen negra en mitad del vídeo')
+    return out, info
 
 
 def main():
@@ -628,9 +776,25 @@ def main():
     ap.add_argument('--json')
     ap.add_argument('--episode')
     ap.add_argument('--min-sev', default='info', choices=list(SEV))
+    ap.add_argument('--mp4', help='MP4 renderizado: añade las comprobaciones FILE (formato, duración, loudness, negros, silencios)')
+    ap.add_argument('--csv', help='también en CSV (una fila por hallazgo)')
     a = ap.parse_args()
     props = json.load(open(a.props))
     meta, fs = scan(props, a.episode)
+    if a.mp4:
+        ffs, finfo = check_file(a.mp4, expect_dur=meta.get('duration'))
+        for f in ffs:
+            f['verdict'] = verdict(f)
+        meta['file'] = finfo
+        fs = sorted(fs + ffs, key=lambda f: (f['t0'], f['cat']))
+    if a.csv:
+        import csv
+        with open(a.csv, 'w', newline='') as fh:
+            w = csv.writer(fh)
+            w.writerow(['episode', 't0', 't1', 'tc', 'cat', 'code', 'severity', 'confidence', 'judge', 'verdict', 'who', 'shot', 'play', 'msg'])
+            for f in fs:
+                w.writerow([meta['episode'], f['t0'], f['t1'], mmss(f['t0']), f['cat'], f['code'], f['severity'], f['confidence'],
+                            f['judge'], f['verdict'], f['who'], f['shot'], f['play'], f['msg']])
     if a.json:
         json.dump(dict(meta=meta, findings=fs, thresholds=TH), open(a.json, 'w'), indent=1, ensure_ascii=False)
     md = to_md(meta, fs, a.min_sev)
