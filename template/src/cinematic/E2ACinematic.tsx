@@ -59,7 +59,7 @@ export type Seg =
      isolate?: {cutout: string; x: number; y: number; w: number; h: number; at: number; dim?: number}; credit?: string; tag?: string; enter?: Enter}
 export type Sub = {from: number; to: number; text: string};
 export type Emph = {from: number; to: number; text: string; y?: number; size?: number; tone?: 'white' | 'yellow'; mode?: 'mask' | 'track' | 'split'};
-export type Title = {from: number; to: number; lines: string[]; accent?: number[]; y?: number; size?: number; kicker?: string};
+export type Title = {from: number; to: number; lines: string[]; accent?: number[]; y?: number; size?: number; kicker?: string; /** 2026-12-20 Last Man V002 (opt-in): colour of the accent lines (role colour, e.g. cyan HELP) */ accentColor?: string};
 export type Chip = {from: number; to: number; index?: string; text: string; y?: number; size?: number; plate?: boolean};
 export type Mark =
   | {type: 'ring'; from: number; to: number; seg: number; x: number; y: number; r?: number; color?: string; label?: string; labelDy?: number; labelDx?: number; thin?: boolean}
@@ -377,7 +377,7 @@ const TitleL: React.FC<{ti: Title; t: number}> = ({ti, t}) => {
         const k = interpolate(t, [ti.from + i * 0.1, ti.from + i * 0.1 + 0.32], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
         return (
           <div key={i} style={{overflow: 'hidden', height: (ti.size ?? 110) * 1.1}}>
-            <div style={{fontFamily: DISPLAY, fontWeight: TY ? TY.displayW : undefined, fontSize: ti.size ?? 110, lineHeight: 1.1, color: ti.accent?.includes(i) ? TH.accent : PAL.white, transform: `translateY(${(1 - k) * 120}px)`, textShadow: '0 6px 26px rgba(0,0,0,0.5)'}}>{l}</div>
+            <div style={{fontFamily: DISPLAY, fontWeight: TY ? TY.displayW : undefined, fontSize: ti.size ?? 110, lineHeight: 1.1, color: ti.accent?.includes(i) ? (ti.accentColor ?? TH.accent) : PAL.white, transform: `translateY(${(1 - k) * 120}px)`, textShadow: '0 6px 26px rgba(0,0,0,0.5)'}}>{l}</div>
           </div>
         );
       })}

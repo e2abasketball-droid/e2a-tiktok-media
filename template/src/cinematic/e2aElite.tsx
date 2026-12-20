@@ -41,7 +41,7 @@ const eo = (t: number, a: number, b: number) => interpolate(t, [a, b], [0, 1], {
 const eio = (t: number, a: number, b: number) => interpolate(t, [a, b], [0, 1], {...clamp, easing: Easing.inOut(Easing.cubic)});
 
 // ---------------------------------------------------------------- subtitles V4
-export type SubV4 = {from: number; to: number; text: string; level?: 1 | 2; anim?: 'mask' | 'cut'};
+export type SubV4 = {from: number; to: number; text: string; level?: 1 | 2; anim?: 'mask' | 'cut'; /** 2026-12-20 Last Man V002 (opt-in): firmer soft shadow for light wood floors, still no box */ contrast?: boolean};
 export const SubsV4: React.FC<{subs: SubV4[]; t: number; y: number; ty: Typo; size?: number}> = ({subs, t, y, ty, size}) => {
   const s = subs.find((x) => t >= x.from && t < x.to);
   if (!s) return null;
@@ -58,7 +58,7 @@ export const SubsV4: React.FC<{subs: SubV4[]; t: number; y: number; ty: Typo; si
         return (
           <div key={i} style={{overflow: 'hidden', paddingBottom: 6}}>
             <div style={{fontFamily: ty.sub, fontWeight: s.level === 2 ? Math.min(800, ty.subW + 100) : ty.subW, fontSize: fs, lineHeight: 1.08, letterSpacing: ty.subTrack,
-              color: '#FFFFFF', transform: `translateY(${(1 - k) * 70}%)`, textShadow: '0 2px 16px rgba(0,0,0,0.5), 0 1px 3px rgba(0,0,0,0.35)'}}>{l}</div>
+              color: '#FFFFFF', transform: `translateY(${(1 - k) * 70}%)`, textShadow: s.contrast ? '0 2px 4px rgba(0,0,0,0.7), 0 0 18px rgba(0,0,0,0.55), 0 0 2px rgba(0,0,0,0.6)' : '0 2px 16px rgba(0,0,0,0.5), 0 1px 3px rgba(0,0,0,0.35)'}}>{l}</div>
           </div>
         );
       })}
