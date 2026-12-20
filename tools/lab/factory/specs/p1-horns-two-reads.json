@@ -1,0 +1,110 @@
+{
+ "id": "p1-horns-two-reads",
+ "concept": "Horns roll and pop: read the help defender, kick out to the pop when he tags the roll",
+ "content_type": "offensive_read",
+ "audience": "players and coaches 14+, English",
+ "format": "9:16",
+ "duration_s": 32,
+ "script": {
+  "lines": [
+   [
+    "hook",
+    "One screen. Two reads. Watch the help."
+   ],
+   [
+    "setup",
+    "Horns. The four and the five set the screen."
+   ],
+   [
+    "suspense",
+    "The five rolls. The four pops."
+   ],
+   [
+    "explanation",
+    "If the help tags the roller, the pop is open."
+   ],
+   [
+    "reveal",
+    "Kick it out. Catch and shoot."
+   ],
+   [
+    "explanation",
+    "If the help stays home, the roll is open."
+   ],
+   [
+    "lesson",
+    "Do not pick a pass. Read the helper."
+   ],
+   [
+    "close",
+    "Which read do you see first?"
+   ]
+  ]
+ },
+ "plays": [
+  {
+   "id": "horns-rp-a-help",
+   "role": "main",
+   "label": "A: X4 tags the roll -> kick-out"
+  },
+  {
+   "id": "horns-rp-b-stay",
+   "role": "branch",
+   "label": "B: X4 stays home -> pocket to the roll"
+  }
+ ],
+ "identity": {
+  "kind": "lab_brand",
+  "brand_json": "template/src/lab/brands/DEMO_P10_A_CLUB.json",
+  "crest": "lab/brands/DEMO_P10_A_CLUB_crest.png"
+ },
+ "camera": {
+  "mode": "smart",
+  "action": "kickout",
+  "subjects": "ball,handler,receiver,rim,O5"
+ },
+ "narrator": {
+  "voice": "nathaniel",
+  "audio": "off"
+ },
+ "music": {
+  "mode": "none"
+ },
+ "overlays": {
+  "accent": true,
+  "mg": [
+   "TwoReadsIntro"
+  ]
+ },
+ "render": {
+  "renderer": "brand3d",
+  "play": "horns-rp-a-help",
+  "t0": 4.2,
+  "t1": 10.2,
+  "candidate_s": 6.0,
+  "title": "Read the help",
+  "sub": "Horns \u00b7 roll and pop",
+  "cover_t": 4.2
+ },
+ "validation": {
+  "skeleton": true,
+  "waivers": [
+   {
+    "check": "ACCEL",
+    "play": "horns-rp-a-help",
+    "reason": "qc2 0.1 s peak acceleration of X1/X4 16.5-18.3 m/s^2 vs the 14 m/s^2 bound on the tag/recover cuts; play used as is in Lab D02 renders. Accepted for a CANDIDATE only: animator review before a master."
+   },
+   {
+    "check": "ACCEL",
+    "play": "horns-rp-b-stay",
+    "reason": "same X1/X4 acceleration finding on branch B (shares the first 7 s with A); branch B is not in the candidate."
+   },
+   {
+    "check": "TRAVEL",
+    "play": "horns-rp-b-stay",
+    "player": "O5",
+    "reason": "ball_state V2: O5 runs 0.32 s > 1.3 m/s holding after the catch (8.02 s). Branch B is NOT rendered in this candidate; must be fixed as a new play id before the full two-read video."
+   }
+  ]
+ }
+}
