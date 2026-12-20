@@ -1,0 +1,435 @@
+{
+ "id": "pb-zoom-a-under",
+ "title": "Zoom action, read A: the defender goes under the handoff, pull-up three",
+ "duration": 6.2,
+ "players": [
+  {
+   "id": "O1",
+   "team": "O",
+   "role": "Weak-side slot"
+  },
+  {
+   "id": "O2",
+   "team": "O",
+   "role": "Shooter: comes off the pin-down into the handoff"
+  },
+  {
+   "id": "O3",
+   "team": "O",
+   "role": "Weak-side corner"
+  },
+  {
+   "id": "O4",
+   "team": "O",
+   "role": "Pin-down screener"
+  },
+  {
+   "id": "O5",
+   "team": "O",
+   "role": "Big with the ball at the top: hands off"
+  },
+  {
+   "id": "X1",
+   "team": "X",
+   "role": "On O1",
+   "guards": "O1"
+  },
+  {
+   "id": "X2",
+   "team": "X",
+   "role": "On the shooter (the read)",
+   "guards": "O2"
+  },
+  {
+   "id": "X3",
+   "team": "X",
+   "role": "Weak-side corner",
+   "guards": "O3"
+  },
+  {
+   "id": "X4",
+   "team": "X",
+   "role": "On the pin-down screener",
+   "guards": "O4"
+  },
+  {
+   "id": "X5",
+   "team": "X",
+   "role": "On the big (drop)",
+   "guards": "O5"
+  }
+ ],
+ "tracks": {
+  "O1": [
+   [
+    0,
+    -3.6,
+    7.6
+   ],
+   [
+    6.2,
+    -3.6,
+    7.6
+   ]
+  ],
+  "O2": [
+   [
+    0,
+    5.2,
+    1.3
+   ],
+   [
+    1.2,
+    5.2,
+    1.3
+   ],
+   [
+    1.964,
+    4.9,
+    3.4
+   ],
+   [
+    2.476,
+    4.7,
+    5.9
+   ],
+   [
+    3.274,
+    3.6,
+    7.9
+   ],
+   [
+    6.2,
+    3.6,
+    7.9
+   ]
+  ],
+  "O3": [
+   [
+    0,
+    -6.6,
+    1.3
+   ],
+   [
+    6.2,
+    -6.6,
+    1.3
+   ]
+  ],
+  "O4": [
+   [
+    0,
+    2.4,
+    5.9
+   ],
+   [
+    0.2,
+    2.4,
+    5.9
+   ],
+   [
+    1.316,
+    3.7,
+    3.3
+   ],
+   [
+    6.2,
+    3.7,
+    3.3
+   ]
+  ],
+  "O5": [
+   [
+    0,
+    1.2,
+    8.2
+   ],
+   [
+    2.4,
+    1.2,
+    8.2
+   ],
+   [
+    3.3,
+    2.9,
+    8.4
+   ],
+   [
+    6.2,
+    2.9,
+    8.4
+   ]
+  ],
+  "X1": [
+   [
+    0,
+    -3.0,
+    6.9
+   ],
+   [
+    6.2,
+    -3.0,
+    6.9
+   ]
+  ],
+  "X2": [
+   [
+    0,
+    4.5,
+    1.9
+   ],
+   [
+    1.35,
+    4.5,
+    1.9
+   ],
+   [
+    1.962,
+    4.3,
+    2.75
+   ],
+   [
+    2.35,
+    4.3,
+    2.75
+   ],
+   [
+    2.883,
+    4.5,
+    4.0
+   ],
+   [
+    3.657,
+    3.2,
+    5.8
+   ],
+   [
+    6.2,
+    3.2,
+    5.8
+   ]
+  ],
+  "X3": [
+   [
+    0,
+    -5.6,
+    2.1
+   ],
+   [
+    6.2,
+    -5.6,
+    2.1
+   ]
+  ],
+  "X4": [
+   [
+    0,
+    1.9,
+    5.1
+   ],
+   [
+    0.35,
+    1.9,
+    5.1
+   ],
+   [
+    1.348,
+    2.9,
+    3.0
+   ],
+   [
+    6.2,
+    2.9,
+    3.0
+   ]
+  ],
+  "X5": [
+   [
+    0,
+    0.8,
+    7.4
+   ],
+   [
+    2.4,
+    0.8,
+    7.4
+   ],
+   [
+    3.159,
+    1.7,
+    6.4
+   ],
+   [
+    6.2,
+    1.7,
+    6.4
+   ]
+  ]
+ },
+ "ball": [
+  {
+   "type": "hold",
+   "player": "O5",
+   "from": 0,
+   "to": 2.2
+  },
+  {
+   "type": "hold",
+   "player": "O5",
+   "from": 2.2,
+   "to": 3.3,
+   "dribble": true
+  },
+  {
+   "type": "pass",
+   "from": "O5",
+   "to": "O2",
+   "t0": 3.3,
+   "t1": 3.55,
+   "style": "handoff"
+  },
+  {
+   "type": "hold",
+   "player": "O2",
+   "from": 3.55,
+   "to": 3.95
+  },
+  {
+   "type": "shot",
+   "player": "O2",
+   "t0": 3.95,
+   "t1": 5.05,
+   "make": true
+  }
+ ],
+ "actions": {
+  "X1": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 6.2,
+    "face": "O1"
+   }
+  ],
+  "X3": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 6.2,
+    "face": "O3"
+   }
+  ],
+  "X4": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 6.2,
+    "face": "O4"
+   }
+  ],
+  "X5": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 3.3,
+    "face": "O5"
+   },
+   {
+    "type": "stance",
+    "from": 3.3,
+    "to": 6.2,
+    "face": "O2"
+   }
+  ],
+  "X2": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 3.6,
+    "face": "O2"
+   }
+  ],
+  "O2": [
+   {
+    "type": "celebrate",
+    "from": 5.35,
+    "to": 6.0
+   }
+  ],
+  "O4": [
+   {
+    "type": "screen",
+    "from": 1.45,
+    "to": 2.4,
+    "face": "X2"
+   }
+  ]
+ },
+ "claims": [
+  {
+   "type": "near",
+   "a": "O4",
+   "b": "X2",
+   "at": "pin",
+   "max": 1.2,
+   "says": "Four pins the shooter's defender."
+  },
+  {
+   "type": "near",
+   "a": "O2",
+   "b": "O5",
+   "at": "handoff",
+   "max": 1.0,
+   "says": "Straight into the handoff."
+  },
+  {
+   "type": "open",
+   "player": "O2",
+   "at": "release",
+   "min": 1.8,
+   "says": "He goes under: pull-up three."
+  },
+  {
+   "type": "behind_arc",
+   "player": "O2",
+   "at": "release",
+   "says": "Pull-up three."
+  },
+  {
+   "type": "order",
+   "marks": [
+    "cut",
+    "pin",
+    "handoff",
+    "catch",
+    "release",
+    "make"
+   ],
+   "says": "pin-down, handoff, pull-up"
+  }
+ ],
+ "marks": {
+  "start": 0,
+  "pin": 1.7,
+  "cut": 1.2,
+  "handoff": 3.3,
+  "catch": 3.55,
+  "release": 3.95,
+  "make": 5.05,
+  "end": 6.2
+ },
+ "notes": [
+  "Authored in e2a.playbook/v1 (tools/playbook/build_library.py): Zoom = pin-down straight into a dribble handoff.",
+  "Generic coaching knowledge, not tied to a master narration: REVIEW_REQUIRED (coach)."
+ ],
+ "screens": [],
+ "concept": "zoom",
+ "source": "E2A Playbook authored play (generic Zoom action: pin-down into a handoff)",
+ "squareUp": true,
+ "playbook": {
+  "schema": "e2a.playbook/v1",
+  "id": "zoom",
+  "branch": "A",
+  "status": "REVIEW_REQUIRED (coach)"
+ }
+}

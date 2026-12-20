@@ -1,0 +1,4 @@
+# compiled copies of IMPORTED branches are reproducible (python3 tools/playbook/validate.py) and duplicate
+# template/tactical/plays; only the plays that exist nowhere else (authored / corrected: pb-*) are kept.
+*.json
+!pb-*.json

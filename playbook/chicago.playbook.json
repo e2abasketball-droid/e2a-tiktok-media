@@ -1,0 +1,1222 @@
+{
+ "schema": "e2a.playbook/v1",
+ "id": "chicago",
+ "name": "Chicago",
+ "status": "REVIEW_REQUIRED (coach)",
+ "source": {
+  "kind": "imported",
+  "plays": [
+   {
+    "file": "template/tactical/plays/chicago-a-take.json"
+   },
+   {
+    "file": "template/tactical/plays/chicago-b-backdoor.json"
+   }
+  ]
+ },
+ "court": {
+  "type": "half",
+  "units": "m",
+  "frame": "engine",
+  "coach_x_sign": 1
+ },
+ "format": "5v5",
+ "defense": "man",
+ "players": [
+  {
+   "id": "O1",
+   "team": "O"
+  },
+  {
+   "id": "O2",
+   "team": "O"
+  },
+  {
+   "id": "O3",
+   "team": "O"
+  },
+  {
+   "id": "O4",
+   "team": "O"
+  },
+  {
+   "id": "O5",
+   "team": "O"
+  },
+  {
+   "id": "X1",
+   "team": "X"
+  },
+  {
+   "id": "X2",
+   "team": "X"
+  },
+  {
+   "id": "X3",
+   "team": "X"
+  },
+  {
+   "id": "X4",
+   "team": "X"
+  },
+  {
+   "id": "X5",
+   "team": "X"
+  }
+ ],
+ "default_branch": "A",
+ "branches": [
+  {
+   "id": "A",
+   "play_id": "chicago-a-take",
+   "title": "Chicago action A: he trails, take it tight",
+   "label": "he trails, take it tight",
+   "duration": 6.4,
+   "roles": {
+    "O1": "Handler: the hand-off passer",
+    "O2": "Shooter: comes off the pin-down",
+    "O3": "Right wing",
+    "O4": "Big: pin-down screener",
+    "O5": "Big, right block",
+    "X1": "On the handler",
+    "X2": "On the shooter: trails (A) / jumps the hand-off (B)",
+    "X3": "Right wing",
+    "X4": "On the screener (the big)",
+    "X5": "Weak-side big: the late help"
+   },
+   "guards": {
+    "X1": "O1",
+    "X2": "O2",
+    "X3": "O3",
+    "X4": "O4",
+    "X5": "O5"
+   },
+   "start": {
+    "O1": [
+     -1.2,
+     8.7
+    ],
+    "O2": [
+     -3.7,
+     1.7
+    ],
+    "O3": [
+     5.6,
+     6.4
+    ],
+    "O4": [
+     -2.3,
+     5.5
+    ],
+    "O5": [
+     3.1,
+     2
+    ],
+    "X1": [
+     -0.9,
+     7.9
+    ],
+    "X2": [
+     -3.2,
+     2.35
+    ],
+    "X3": [
+     4.8,
+     5.8
+    ],
+    "X4": [
+     -1.75,
+     4.9
+    ],
+    "X5": [
+     2.2,
+     2.5
+    ]
+   },
+   "movements": {
+    "O1": [
+     {
+      "kind": "hold",
+      "t1": 0.35
+     },
+     {
+      "kind": "dribble",
+      "t0": 0.35,
+      "points": [
+       [
+        1.782,
+        -3.45,
+        7.65
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 6.4
+     }
+    ],
+    "O2": [
+     {
+      "kind": "hold",
+      "t1": 0.75
+     },
+     {
+      "kind": "cut",
+      "t0": 0.75,
+      "points": [
+       [
+        1.281,
+        -4.75,
+        2.55
+       ],
+       [
+        1.654,
+        -4.85,
+        4.4
+       ],
+       [
+        2.057,
+        -4.45,
+        6.25
+       ],
+       [
+        2.478,
+        -4.05,
+        7.05
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 2.598
+     },
+     {
+      "kind": "dribble",
+      "t0": 2.598,
+      "points": [
+       [
+        3.024,
+        -3.25,
+        6.5
+       ],
+       [
+        3.325,
+        -2.45,
+        5.55
+       ],
+       [
+        3.804,
+        -1.75,
+        4.6
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 6.4
+     }
+    ],
+    "O3": [
+     {
+      "kind": "hold",
+      "t1": 6.4
+     }
+    ],
+    "O4": [
+     {
+      "kind": "screen_set",
+      "t0": 0,
+      "points": [
+       [
+        1,
+        -3.95,
+        3.15
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 2
+     },
+     {
+      "kind": "move",
+      "t0": 2,
+      "points": [
+       [
+        2.926,
+        -4.4,
+        2
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 6.4
+     }
+    ],
+    "O5": [
+     {
+      "kind": "hold",
+      "t1": 6.4
+     }
+    ],
+    "X1": [
+     {
+      "kind": "hold",
+      "t1": 0.45
+     },
+     {
+      "kind": "defend",
+      "t0": 0.45,
+      "points": [
+       [
+        1.489,
+        -2.45,
+        7.3
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 3
+     },
+     {
+      "kind": "defend",
+      "t0": 3,
+      "points": [
+       [
+        3.511,
+        -2.95,
+        6.95
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 6.4
+     }
+    ],
+    "X2": [
+     {
+      "kind": "hold",
+      "t1": 1
+     },
+     {
+      "kind": "defend",
+      "t0": 1,
+      "points": [
+       [
+        1.54,
+        -4.55,
+        2.35
+       ],
+       [
+        1.842,
+        -5.05,
+        3.7
+       ],
+       [
+        2.202,
+        -5,
+        5.4
+       ],
+       [
+        2.704,
+        -4.7,
+        6.55
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 2.804
+     },
+     {
+      "kind": "defend",
+      "t0": 2.804,
+      "points": [
+       [
+        3.407,
+        -4.4,
+        8
+       ],
+       [
+        3.693,
+        -3.45,
+        8.6
+       ],
+       [
+        4.208,
+        -2.45,
+        8.05
+       ],
+       [
+        5.218,
+        -1.85,
+        5.75
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 6.4
+     }
+    ],
+    "X3": [
+     {
+      "kind": "hold",
+      "t1": 6.4
+     }
+    ],
+    "X4": [
+     {
+      "kind": "hold",
+      "t1": 0.15
+     },
+     {
+      "kind": "defend",
+      "t0": 0.15,
+      "points": [
+       [
+        1.48,
+        -2.6,
+        2.95
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 2.25
+     },
+     {
+      "kind": "defend",
+      "t0": 2.25,
+      "points": [
+       [
+        2.862,
+        -1.75,
+        2.75
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 6.4
+     }
+    ],
+    "X5": [
+     {
+      "kind": "hold",
+      "t1": 6.4
+     }
+    ]
+   },
+   "ball": [
+    {
+     "type": "dribble",
+     "player": "O1",
+     "from": 0,
+     "to": 2.1679999999999997
+    },
+    {
+     "type": "hold",
+     "player": "O1",
+     "from": 2.1679999999999997,
+     "to": 2.518
+    },
+    {
+     "type": "handoff",
+     "from": "O1",
+     "to": "O2",
+     "t0": 2.518,
+     "t1": 2.738
+    },
+    {
+     "type": "dribble",
+     "player": "O2",
+     "from": 2.738,
+     "to": 3.924
+    },
+    {
+     "type": "shot",
+     "player": "O2",
+     "t0": 3.924,
+     "t1": 4.824,
+     "make": true,
+     "three": false
+    }
+   ],
+   "screens": [
+    {
+     "screener": "O4",
+     "target": "X2",
+     "user": "O2",
+     "from": 1.05,
+     "to": 1.75,
+     "angle_deg": -52.0,
+     "kind": "down"
+    },
+    {
+     "screener": "O1",
+     "target": "X2",
+     "user": "O2",
+     "from": 2.6679999999999997,
+     "to": 3.518,
+     "angle_deg": -137.1,
+     "kind": "ball"
+    }
+   ],
+   "cues": {
+    "X3": [
+     {
+      "type": "stance",
+      "from": 0,
+      "to": 7,
+      "face": "O1"
+     }
+    ],
+    "X1": [
+     {
+      "type": "stance",
+      "from": 0,
+      "to": 7,
+      "face": "O1"
+     }
+    ],
+    "X4": [
+     {
+      "type": "stance",
+      "from": 2.4,
+      "to": 6.4,
+      "face": "O2"
+     }
+    ],
+    "O2": [
+     {
+      "type": "celebrate",
+      "from": 5.3,
+      "to": 6.2
+     }
+    ]
+   },
+   "phases": [
+    {
+     "id": "p1",
+     "name": "Set and first action",
+     "from": 0.0,
+     "to": 2.518
+    },
+    {
+     "id": "p2",
+     "name": "Handoff O1 to O2",
+     "from": 2.518,
+     "to": 3.924
+    },
+    {
+     "id": "p3",
+     "name": "Shot O2",
+     "from": 3.924,
+     "to": 6.4
+    }
+   ],
+   "marks": {
+    "start": 0,
+    "pindown": 1.05,
+    "trail": 1.6,
+    "pickup": 2.1679999999999997,
+    "handoff": 2.518,
+    "firstStep": 2.9179999999999997,
+    "turn": 3.268,
+    "pullup": 3.924,
+    "make": 4.824,
+    "end": 6.4
+   },
+   "claims": [
+    {
+     "type": "near",
+     "a": "O4",
+     "b": "X2",
+     "at": "pindown",
+     "max": 1.3,
+     "says": "A pin-down for the shooter."
+    },
+    {
+     "type": "far",
+     "a": "X2",
+     "b": "O1",
+     "at": "trail",
+     "min": 4,
+     "says": "If he trails..."
+    },
+    {
+     "type": "near",
+     "a": "O2",
+     "b": "O1",
+     "at": "handoff",
+     "max": 0.95,
+     "says": "take it tight, off the passer's hip."
+    },
+    {
+     "type": "far",
+     "a": "X2",
+     "b": "O2",
+     "at": "turn",
+     "min": 1.6,
+     "says": "The trailer is caught behind the hand-off."
+    },
+    {
+     "type": "far",
+     "a": "X4",
+     "b": "O2",
+     "at": "pullup",
+     "min": 1.8,
+     "says": "The big stays deep: room to turn the corner."
+    },
+    {
+     "type": "order",
+     "marks": [
+      "pindown",
+      "handoff",
+      "turn",
+      "pullup"
+     ],
+     "says": "pin-down, hand-off, turn the corner"
+    }
+   ],
+   "notes": [
+    "O4 pins down for O2; O2 comes up to O1 for the dribble hand-off.",
+    "X2 trails over the top. O2 takes the ball off O1's hip and turns the corner; O1's body screens X2.",
+    "X4 stays deep in the lane: the pull-up in the paint is open."
+   ],
+   "engine": {
+    "concept": "chicago-dho",
+    "source": "original E2A play (standard FIBA/European Chicago action: pin-down into dribble hand-off, generic coaching knowledge)",
+    "squareUp": true,
+    "screens": []
+   },
+   "read": {
+    "by": "defense",
+    "cue": "The defender trails over the handoff",
+    "answer": "Take it: turn the corner"
+   },
+   "coverages": [
+    {
+     "type": "trail",
+     "defender": "X2",
+     "note": "The defender trails over the handoff (REVIEW_REQUIRED (coach))"
+    }
+   ],
+   "camera": [
+    {
+     "t": 0,
+     "preset": "overview"
+    }
+   ],
+   "annotations": [
+    {
+     "type": "screen",
+     "player": "O4",
+     "n": 1,
+     "flat": true,
+     "from": 0.85,
+     "to": 2.05
+    },
+    {
+     "type": "screen",
+     "player": "O1",
+     "n": 1,
+     "flat": true,
+     "from": 2.468,
+     "to": 3.818
+    }
+   ]
+  },
+  {
+   "id": "B",
+   "play_id": "chicago-b-backdoor",
+   "title": "Chicago action B: he jumps the hand-off, backdoor",
+   "label": "he jumps the hand-off, backdoor",
+   "duration": 6,
+   "roles": {
+    "O1": "Handler: the hand-off passer",
+    "O2": "Shooter: comes off the pin-down",
+    "O3": "Right wing",
+    "O4": "Big: pin-down screener",
+    "O5": "Big, right block",
+    "X1": "On the handler",
+    "X2": "On the shooter: trails (A) / jumps the hand-off (B)",
+    "X3": "Right wing",
+    "X4": "On the screener (the big)",
+    "X5": "Weak-side big: the late help"
+   },
+   "guards": {
+    "X1": "O1",
+    "X2": "O2",
+    "X3": "O3",
+    "X4": "O4",
+    "X5": "O5"
+   },
+   "start": {
+    "O1": [
+     -1.2,
+     8.7
+    ],
+    "O2": [
+     -3.7,
+     1.7
+    ],
+    "O3": [
+     5.6,
+     6.4
+    ],
+    "O4": [
+     -2.3,
+     5.5
+    ],
+    "O5": [
+     3.1,
+     2
+    ],
+    "X1": [
+     -0.9,
+     7.9
+    ],
+    "X2": [
+     -3.2,
+     2.35
+    ],
+    "X3": [
+     4.8,
+     5.8
+    ],
+    "X4": [
+     -1.75,
+     4.9
+    ],
+    "X5": [
+     2.2,
+     2.5
+    ]
+   },
+   "movements": {
+    "O1": [
+     {
+      "kind": "hold",
+      "t1": 0.35
+     },
+     {
+      "kind": "dribble",
+      "t0": 0.35,
+      "points": [
+       [
+        1.782,
+        -3.45,
+        7.65
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 6
+     }
+    ],
+    "O2": [
+     {
+      "kind": "hold",
+      "t1": 0.75
+     },
+     {
+      "kind": "cut",
+      "t0": 0.75,
+      "points": [
+       [
+        1.256,
+        -4.75,
+        2.55
+       ],
+       [
+        1.655,
+        -4.85,
+        4.4
+       ],
+       [
+        2.117,
+        -4.75,
+        5.55
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 2.197
+     },
+     {
+      "kind": "cut",
+      "t0": 2.197,
+      "points": [
+       [
+        2.755,
+        -3.85,
+        4.2
+       ],
+       [
+        3.131,
+        -2.55,
+        2.85
+       ],
+       [
+        3.653,
+        -1.25,
+        2.2
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 6
+     }
+    ],
+    "O3": [
+     {
+      "kind": "hold",
+      "t1": 6
+     }
+    ],
+    "O4": [
+     {
+      "kind": "screen_set",
+      "t0": 0,
+      "points": [
+       [
+        1,
+        -3.95,
+        3.15
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 1.85
+     },
+     {
+      "kind": "move",
+      "t0": 1.85,
+      "points": [
+       [
+        3.014,
+        -6.55,
+        1.35
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 6
+     }
+    ],
+    "O5": [
+     {
+      "kind": "hold",
+      "t1": 6
+     }
+    ],
+    "X1": [
+     {
+      "kind": "hold",
+      "t1": 0.45
+     },
+     {
+      "kind": "defend",
+      "t0": 0.45,
+      "points": [
+       [
+        1.489,
+        -2.45,
+        7.3
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 3.2
+     },
+     {
+      "kind": "defend",
+      "t0": 3.2,
+      "points": [
+       [
+        4.033,
+        -2.6,
+        6.2
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 6
+     }
+    ],
+    "X2": [
+     {
+      "kind": "hold",
+      "t1": 0.85
+     },
+     {
+      "kind": "defend",
+      "t0": 0.85,
+      "points": [
+       [
+        1.382,
+        -3.4,
+        3.8
+       ],
+       [
+        1.716,
+        -3.8,
+        5.3
+       ],
+       [
+        2.206,
+        -4.05,
+        6.55
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 2.306
+     },
+     {
+      "kind": "defend",
+      "t0": 2.306,
+      "points": [
+       [
+        2.737,
+        -4.05,
+        5.6
+       ],
+       [
+        3.377,
+        -3.2,
+        4.1
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 6
+     }
+    ],
+    "X3": [
+     {
+      "kind": "hold",
+      "t1": 6
+     }
+    ],
+    "X4": [
+     {
+      "kind": "hold",
+      "t1": 0.15
+     },
+     {
+      "kind": "defend",
+      "t0": 0.15,
+      "points": [
+       [
+        1.48,
+        -2.6,
+        2.95
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 1.95
+     },
+     {
+      "kind": "defend",
+      "t0": 1.95,
+      "points": [
+       [
+        3.189,
+        -5.75,
+        1.95
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 6
+     }
+    ],
+    "X5": [
+     {
+      "kind": "hold",
+      "t1": 3.1
+     },
+     {
+      "kind": "defend",
+      "t0": 3.1,
+      "points": [
+       [
+        4.186,
+        -0.55,
+        2.55
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 6
+     }
+    ]
+   },
+   "ball": [
+    {
+     "type": "dribble",
+     "player": "O1",
+     "from": 0,
+     "to": 2.45
+    },
+    {
+     "type": "hold",
+     "player": "O1",
+     "from": 2.45,
+     "to": 3.05
+    },
+    {
+     "type": "pass",
+     "from": "O1",
+     "to": "O2",
+     "t0": 3.05,
+     "t1": 3.62,
+     "style": "bounce"
+    },
+    {
+     "type": "hold",
+     "player": "O2",
+     "from": 3.62,
+     "to": 3.84
+    },
+    {
+     "type": "layup",
+     "player": "O2",
+     "t0": 3.84,
+     "t1": 4.24,
+     "make": true,
+     "contested": true
+    }
+   ],
+   "screens": [
+    {
+     "screener": "O4",
+     "target": "X2",
+     "user": "O2",
+     "from": 1.05,
+     "to": 1.75,
+     "angle_deg": -20.7,
+     "kind": "down"
+    }
+   ],
+   "cues": {
+    "X3": [
+     {
+      "type": "stance",
+      "from": 0,
+      "to": 7,
+      "face": "O1"
+     }
+    ],
+    "X1": [
+     {
+      "type": "stance",
+      "from": 0,
+      "to": 7,
+      "face": "O1"
+     }
+    ],
+    "X2": [
+     {
+      "type": "stance",
+      "from": 1.9,
+      "to": 2.4,
+      "face": "O1"
+     }
+    ],
+    "X4": [
+     {
+      "type": "stance",
+      "from": 2,
+      "to": 6,
+      "face": "O4"
+     }
+    ],
+    "O2": [
+     {
+      "type": "celebrate",
+      "from": 4.3,
+      "to": 5.4
+     }
+    ]
+   },
+   "phases": [
+    {
+     "id": "p1",
+     "name": "Set and first action",
+     "from": 0.0,
+     "to": 3.05
+    },
+    {
+     "id": "p2",
+     "name": "Pass O1 to O2",
+     "from": 3.05,
+     "to": 3.84
+    },
+    {
+     "id": "p3",
+     "name": "Layup O2",
+     "from": 3.84,
+     "to": 6
+    }
+   ],
+   "marks": {
+    "start": 0,
+    "pindown": 1.05,
+    "jump": 1.75,
+    "plant": 2.05,
+    "keep": 2.45,
+    "cut": 2.4,
+    "pass": 3.05,
+    "catch": 3.62,
+    "help": 3.62,
+    "finish": 3.84,
+    "make": 4.24,
+    "end": 6
+   },
+   "claims": [
+    {
+     "type": "near",
+     "a": "O4",
+     "b": "X2",
+     "at": "pindown",
+     "max": 1.3,
+     "says": "A pin-down for the shooter."
+    },
+    {
+     "type": "near",
+     "a": "X2",
+     "b": "O1",
+     "at": "keep",
+     "max": 1.6,
+     "says": "He jumps the exchange before the ball changes hands."
+    },
+    {
+     "type": "far",
+     "a": "O2",
+     "b": "O1",
+     "at": "keep",
+     "min": 1.6,
+     "says": "Keep the ball: no hand-off."
+    },
+    {
+     "type": "far",
+     "a": "X4",
+     "b": "O2",
+     "at": "catch",
+     "min": 2.5,
+     "says": "The big went with the screener: the lane is empty."
+    },
+    {
+     "type": "far",
+     "a": "X5",
+     "b": "O2",
+     "at": "catch",
+     "min": 1,
+     "says": "The pass beats the help."
+    },
+    {
+     "type": "near_rim",
+     "player": "O2",
+     "at": "finish",
+     "max": 1.5,
+     "says": "Backdoor to the rim."
+    },
+    {
+     "type": "order",
+     "marks": [
+      "pindown",
+      "jump",
+      "plant",
+      "pass",
+      "catch",
+      "finish"
+     ],
+     "says": "jump, plant, backdoor, pass"
+    }
+   ],
+   "notes": [
+    "Same start as chicago-a-take.",
+    "X2 jumps into the exchange line before the ball changes hands; O1 keeps the ball.",
+    "O2 plants and cuts backdoor. O4 popped to the corner with X4, so the lane is empty;",
+    "X5 leaves the weak side only on the pass: the bounce pass beats the help."
+   ],
+   "engine": {
+    "concept": "chicago-dho",
+    "source": "original E2A play (standard FIBA/European Chicago action: pin-down into dribble hand-off, generic coaching knowledge)",
+    "squareUp": true,
+    "screens": []
+   },
+   "diverges_at_measured": 0.88,
+   "read": {
+    "by": "defense",
+    "cue": "The defender jumps the handoff",
+    "answer": "Backdoor"
+   },
+   "coverages": [
+    {
+     "type": "overplay",
+     "defender": "X2",
+     "note": "The defender jumps the handoff (REVIEW_REQUIRED (coach))"
+    }
+   ],
+   "camera": [
+    {
+     "t": 0,
+     "preset": "overview"
+    }
+   ],
+   "annotations": [
+    {
+     "type": "screen",
+     "player": "O4",
+     "n": 1,
+     "flat": true,
+     "from": 0.85,
+     "to": 2.05
+    },
+    {
+     "type": "passDash",
+     "src": "O1",
+     "dst": "O2",
+     "t0": 3.05,
+     "t1": 3.62,
+     "hold": 0.5,
+     "color": "#FFFFFF",
+     "from": 2.55,
+     "to": 4.22
+    }
+   ]
+  }
+ ],
+ "family": "Chicago",
+ "level": "Intermediate",
+ "summary": "Pin-down straight into a dribble handoff (Chicago action).",
+ "concepts": [
+  "pin-down",
+  "handoff",
+  "chicago"
+ ],
+ "review_notes": [
+  "Imported losslessly from engine plays that pass template/scripts/test-play.mts; reads and names are playbook metadata written for this library: REVIEW_REQUIRED (coach)."
+ ]
+}

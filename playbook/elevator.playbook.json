@@ -1,0 +1,1100 @@
+{
+ "schema": "e2a.playbook/v1",
+ "id": "elevator",
+ "name": "Elevator",
+ "status": "REVIEW_REQUIRED (coach)",
+ "source": {
+  "kind": "imported",
+  "plays": [
+   {
+    "file": "template/tactical/plays/elevator-a-chase.json"
+   },
+   {
+    "file": "template/tactical/plays/elevator-b-switch.json"
+   }
+  ]
+ },
+ "court": {
+  "type": "half",
+  "units": "m",
+  "frame": "engine",
+  "coach_x_sign": 1
+ },
+ "format": "5v5",
+ "defense": "man",
+ "players": [
+  {
+   "id": "O1",
+   "team": "O"
+  },
+  {
+   "id": "O2",
+   "team": "O"
+  },
+  {
+   "id": "O3",
+   "team": "O"
+  },
+  {
+   "id": "O4",
+   "team": "O"
+  },
+  {
+   "id": "O5",
+   "team": "O"
+  },
+  {
+   "id": "X1",
+   "team": "X"
+  },
+  {
+   "id": "X2",
+   "team": "X"
+  },
+  {
+   "id": "X3",
+   "team": "X"
+  },
+  {
+   "id": "X4",
+   "team": "X"
+  },
+  {
+   "id": "X5",
+   "team": "X"
+  }
+ ],
+ "default_branch": "A",
+ "branches": [
+  {
+   "id": "A",
+   "play_id": "elevator-a-chase",
+   "title": "Elevator screen \u2014 Case A: the defender chases",
+   "label": "the defender chases",
+   "duration": 4.8,
+   "roles": {
+    "O1": "Passer",
+    "O2": "Shooter",
+    "O3": "Spacer",
+    "O4": "Left screener",
+    "O5": "Right screener",
+    "X1": "On the passer",
+    "X2": "On the shooter",
+    "X3": "On the spacer",
+    "X4": "On the left screener",
+    "X5": "On the right screener"
+   },
+   "guards": {
+    "X1": "O1",
+    "X2": "O2",
+    "X3": "O3",
+    "X4": "O4",
+    "X5": "O5"
+   },
+   "start": {
+    "O1": [
+     4.6,
+     7.0
+    ],
+    "O2": [
+     -1.9,
+     2.2
+    ],
+    "O3": [
+     -6.9,
+     1.0
+    ],
+    "O4": [
+     -0.85,
+     5.8
+    ],
+    "O5": [
+     0.85,
+     5.8
+    ],
+    "X1": [
+     4.0,
+     6.3
+    ],
+    "X2": [
+     -1.6,
+     2.8
+    ],
+    "X3": [
+     -5.2,
+     2.6
+    ],
+    "X4": [
+     -1.25,
+     4.9
+    ],
+    "X5": [
+     1.25,
+     4.9
+    ]
+   },
+   "movements": {
+    "O1": [
+     {
+      "kind": "dribble",
+      "t0": 0,
+      "points": [
+       [
+        1.4,
+        4.0,
+        7.9
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 4.8
+     }
+    ],
+    "O2": [
+     {
+      "kind": "cut",
+      "t0": 0,
+      "points": [
+       [
+        0.5,
+        -1.15,
+        1.4
+       ],
+       [
+        0.7,
+        -0.75,
+        1.7
+       ],
+       [
+        0.95,
+        -0.4,
+        2.85
+       ],
+       [
+        1.3,
+        -0.15,
+        4.5
+       ],
+       [
+        1.6,
+        0.0,
+        5.8
+       ],
+       [
+        1.85,
+        0.0,
+        6.7
+       ],
+       [
+        2.2,
+        -0.15,
+        7.9
+       ],
+       [
+        2.6,
+        -0.25,
+        8.75
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 4.8
+     }
+    ],
+    "O3": [
+     {
+      "kind": "hold",
+      "t1": 4.8
+     }
+    ],
+    "O4": [
+     {
+      "kind": "hold",
+      "t1": 1.7
+     },
+     {
+      "kind": "move",
+      "t0": 1.7,
+      "points": [
+       [
+        2.1,
+        -0.3,
+        5.8
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 3.25
+     },
+     {
+      "kind": "cut",
+      "t0": 3.25,
+      "points": [
+       [
+        3.95,
+        -0.6,
+        3.7
+       ],
+       [
+        4.8,
+        -0.6,
+        3.6
+       ]
+      ]
+     }
+    ],
+    "O5": [
+     {
+      "kind": "hold",
+      "t1": 1.7
+     },
+     {
+      "kind": "move",
+      "t0": 1.7,
+      "points": [
+       [
+        2.1,
+        0.3,
+        5.8
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 3.25
+     },
+     {
+      "kind": "cut",
+      "t0": 3.25,
+      "points": [
+       [
+        3.95,
+        0.7,
+        3.7
+       ],
+       [
+        4.8,
+        0.7,
+        3.6
+       ]
+      ]
+     }
+    ],
+    "X1": [
+     {
+      "kind": "defend",
+      "t0": 0,
+      "points": [
+       [
+        1.4,
+        3.5,
+        7.15
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 2.4
+     },
+     {
+      "kind": "defend",
+      "t0": 2.4,
+      "points": [
+       [
+        3.0,
+        3.1,
+        7.4
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 4.8
+     }
+    ],
+    "X2": [
+     {
+      "kind": "defend",
+      "t0": 0,
+      "points": [
+       [
+        0.5,
+        -1.45,
+        1.95
+       ],
+       [
+        0.9,
+        -1.1,
+        2.3
+       ],
+       [
+        1.3,
+        -0.65,
+        3.6
+       ],
+       [
+        1.6,
+        -0.4,
+        4.4
+       ],
+       [
+        1.85,
+        -0.15,
+        4.75
+       ],
+       [
+        2.0,
+        -0.05,
+        4.95
+       ],
+       [
+        2.1,
+        0.0,
+        5.05
+       ],
+       [
+        2.3,
+        0.0,
+        5.25
+       ],
+       [
+        2.55,
+        -0.6,
+        5.25
+       ],
+       [
+        2.8,
+        -1.0,
+        5.7
+       ],
+       [
+        3.05,
+        -1.0,
+        6.6
+       ],
+       [
+        3.35,
+        -0.75,
+        7.6
+       ],
+       [
+        3.75,
+        -0.5,
+        8.1
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 4.8
+     }
+    ],
+    "X3": [
+     {
+      "kind": "hold",
+      "t1": 3.1
+     },
+     {
+      "kind": "defend",
+      "t0": 3.1,
+      "points": [
+       [
+        3.8,
+        -4.6,
+        2.4
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 4.8
+     }
+    ],
+    "X4": [
+     {
+      "kind": "hold",
+      "t1": 3.3
+     },
+     {
+      "kind": "defend",
+      "t0": 3.3,
+      "points": [
+       [
+        3.95,
+        -0.85,
+        2.95
+       ],
+       [
+        4.8,
+        -0.85,
+        2.9
+       ]
+      ]
+     }
+    ],
+    "X5": [
+     {
+      "kind": "hold",
+      "t1": 3.3
+     },
+     {
+      "kind": "defend",
+      "t0": 3.3,
+      "points": [
+       [
+        3.95,
+        0.95,
+        3.0
+       ],
+       [
+        4.8,
+        0.95,
+        2.95
+       ]
+      ]
+     }
+    ]
+   },
+   "ball": [
+    {
+     "type": "dribble",
+     "player": "O1",
+     "from": 0,
+     "to": 2.2
+    },
+    {
+     "type": "pass",
+     "from": "O1",
+     "to": "O2",
+     "t0": 2.2,
+     "t1": 2.6,
+     "style": "chest"
+    },
+    {
+     "type": "hold",
+     "player": "O2",
+     "from": 2.6,
+     "to": 3.05
+    },
+    {
+     "type": "shot",
+     "player": "O2",
+     "t0": 3.05,
+     "t1": 4.15,
+     "make": true
+    }
+   ],
+   "screens": [],
+   "cues": {},
+   "phases": [
+    {
+     "id": "p1",
+     "name": "Set and first action",
+     "from": 0.0,
+     "to": 2.2
+    },
+    {
+     "id": "p2",
+     "name": "Pass O1 to O2",
+     "from": 2.2,
+     "to": 3.05
+    },
+    {
+     "id": "p3",
+     "name": "Shot O2",
+     "from": 3.05,
+     "to": 4.8
+    }
+   ],
+   "marks": {
+    "start": 0,
+    "jab": 0.45,
+    "cut": 0.7,
+    "inGap": 1.6,
+    "through": 1.7,
+    "doorsClosed": 2.1,
+    "contact": 2.3,
+    "pass": 2.2,
+    "exit": 2.25,
+    "catch": 2.6,
+    "release": 3.05,
+    "make": 4.15,
+    "end": 4.8
+   },
+   "claims": [],
+   "notes": [
+    "FIBA half court in metres: x across (basket at x=0), y from the baseline (basket at y=1.575).",
+    "O4 and O5 stand shoulder-width apart on the free-throw line (y=5.8), leaving a 1.1 m corridor.",
+    "O2 jabs toward the baseline, sprints up the middle through the corridor and fades to the top of the arc.",
+    "O4 and O5 step together only after O2 is through (doors close 1.75-2.0 s) and are stationary before X2 arrives (legal screen).",
+    "X2 chases on the same path, meets the closed doors at 2.2 s and has to go around O4 and through X4's space.",
+    "O1 dribbles from the wing to the right slot to open the passing angle; pass leaves at 2.2 s, O2 catches at 2.6 s and shoots at 3.05 s."
+   ],
+   "engine": {
+    "screens": [
+     {
+      "screeners": [
+       "O4",
+       "O5"
+      ],
+      "cutter": "O2",
+      "target": "X2",
+      "lineY": 5.8,
+      "closeFrom": 1.7,
+      "closeTo": 2.1
+     }
+    ]
+   },
+   "read": {
+    "by": "defense",
+    "cue": "The defender chases through the doors",
+    "answer": "Catch and shoot at the top"
+   },
+   "coverages": [
+    {
+     "type": "chase",
+     "defender": "X2",
+     "note": "The defender chases through the doors (REVIEW_REQUIRED (coach))"
+    }
+   ],
+   "camera": [
+    {
+     "t": 0,
+     "preset": "overview"
+    }
+   ],
+   "annotations": [
+    {
+     "type": "passDash",
+     "src": "O1",
+     "dst": "O2",
+     "t0": 2.2,
+     "t1": 2.6,
+     "hold": 0.5,
+     "color": "#FFFFFF",
+     "from": 1.7,
+     "to": 3.2
+    }
+   ]
+  },
+  {
+   "id": "B",
+   "play_id": "elevator-b-switch",
+   "title": "Elevator screen \u2014 Case B: early switch, screener slips",
+   "label": "early switch, screener slips",
+   "duration": 3.9,
+   "roles": {
+    "O1": "Passer",
+    "O2": "Shooter",
+    "O3": "Spacer",
+    "O4": "Left screener",
+    "O5": "Right screener",
+    "X1": "On the passer",
+    "X2": "On the shooter",
+    "X3": "On the spacer",
+    "X4": "On the left screener",
+    "X5": "On the right screener"
+   },
+   "guards": {
+    "X1": "O1",
+    "X2": "O2",
+    "X3": "O3",
+    "X4": "O4",
+    "X5": "O5"
+   },
+   "start": {
+    "O1": [
+     4.6,
+     7.0
+    ],
+    "O2": [
+     -1.9,
+     2.2
+    ],
+    "O3": [
+     -6.9,
+     1.0
+    ],
+    "O4": [
+     -0.85,
+     5.8
+    ],
+    "O5": [
+     0.85,
+     5.8
+    ],
+    "X1": [
+     4.0,
+     6.3
+    ],
+    "X2": [
+     -1.6,
+     2.8
+    ],
+    "X3": [
+     -5.2,
+     2.6
+    ],
+    "X4": [
+     -1.25,
+     4.9
+    ],
+    "X5": [
+     1.25,
+     4.9
+    ]
+   },
+   "movements": {
+    "O1": [
+     {
+      "kind": "dribble",
+      "t0": 0,
+      "points": [
+       [
+        1.4,
+        4.0,
+        7.9
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 1.7
+     },
+     {
+      "kind": "move",
+      "t0": 1.7,
+      "points": [
+       [
+        2.0,
+        4.12,
+        7.62
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 3.9
+     }
+    ],
+    "O2": [
+     {
+      "kind": "cut",
+      "t0": 0,
+      "points": [
+       [
+        0.5,
+        -1.15,
+        1.4
+       ],
+       [
+        0.7,
+        -0.75,
+        1.7
+       ],
+       [
+        0.95,
+        -0.4,
+        2.85
+       ],
+       [
+        1.3,
+        -0.15,
+        4.5
+       ],
+       [
+        1.6,
+        0.0,
+        5.8
+       ],
+       [
+        1.85,
+        0.0,
+        6.7
+       ],
+       [
+        2.2,
+        -0.15,
+        7.9
+       ],
+       [
+        2.6,
+        -0.25,
+        8.75
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 3.9
+     }
+    ],
+    "O3": [
+     {
+      "kind": "hold",
+      "t1": 3.9
+     }
+    ],
+    "O4": [
+     {
+      "kind": "hold",
+      "t1": 1.45
+     },
+     {
+      "kind": "move",
+      "t0": 1.45,
+      "points": [
+       [
+        1.9,
+        -1.8,
+        6.5
+       ],
+       [
+        2.4,
+        -2.9,
+        7.4
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 3.9
+     }
+    ],
+    "O5": [
+     {
+      "kind": "hold",
+      "t1": 1.3
+     },
+     {
+      "kind": "cut",
+      "t0": 1.3,
+      "points": [
+       [
+        1.75,
+        1.35,
+        4.85
+       ],
+       [
+        2.15,
+        1.3,
+        3.6
+       ],
+       [
+        2.45,
+        0.95,
+        2.95
+       ],
+       [
+        2.85,
+        0.5,
+        2.25
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 3.9
+     }
+    ],
+    "X1": [
+     {
+      "kind": "defend",
+      "t0": 0,
+      "points": [
+       [
+        1.4,
+        3.5,
+        7.15
+       ],
+       [
+        1.85,
+        3.3,
+        7.8
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 3.9
+     }
+    ],
+    "X2": [
+     {
+      "kind": "defend",
+      "t0": 0,
+      "points": [
+       [
+        0.5,
+        -1.45,
+        1.95
+       ],
+       [
+        0.9,
+        -1.1,
+        2.3
+       ],
+       [
+        1.3,
+        -0.65,
+        3.6
+       ],
+       [
+        1.6,
+        -0.4,
+        4.4
+       ],
+       [
+        2.0,
+        -0.1,
+        5.6
+       ],
+       [
+        2.4,
+        -0.2,
+        7.1
+       ],
+       [
+        2.8,
+        -0.35,
+        8.0
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 3.9
+     }
+    ],
+    "X3": [
+     {
+      "kind": "hold",
+      "t1": 2.1
+     },
+     {
+      "kind": "defend",
+      "t0": 2.1,
+      "points": [
+       [
+        2.6,
+        -3.7,
+        2.45
+       ],
+       [
+        3.0,
+        -2.5,
+        2.2
+       ],
+       [
+        3.9,
+        -2.3,
+        2.2
+       ]
+      ]
+     }
+    ],
+    "X4": [
+     {
+      "kind": "defend",
+      "t0": 0,
+      "points": [
+       [
+        1.6,
+        -1.3,
+        5.2
+       ],
+       [
+        2.2,
+        -2.25,
+        6.4
+       ],
+       [
+        2.5,
+        -2.2,
+        6.3
+       ],
+       [
+        2.95,
+        -1.55,
+        5.1
+       ],
+       [
+        3.4,
+        -1.4,
+        4.8
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 3.9
+     }
+    ],
+    "X5": [
+     {
+      "kind": "hold",
+      "t1": 1.0
+     },
+     {
+      "kind": "defend",
+      "t0": 1.0,
+      "points": [
+       [
+        1.4,
+        1.65,
+        5.5
+       ],
+       [
+        1.65,
+        1.6,
+        6.5
+       ],
+       [
+        2.0,
+        0.95,
+        7.6
+       ],
+       [
+        2.35,
+        0.45,
+        8.15
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 3.9
+     }
+    ]
+   },
+   "ball": [
+    {
+     "type": "dribble",
+     "player": "O1",
+     "from": 0,
+     "to": 1.7
+    },
+    {
+     "type": "hold",
+     "player": "O1",
+     "from": 1.7,
+     "to": 2.0
+    },
+    {
+     "type": "pass",
+     "from": "O1",
+     "to": "O5",
+     "t0": 2.0,
+     "t1": 2.45,
+     "style": "bounce"
+    },
+    {
+     "type": "hold",
+     "player": "O5",
+     "from": 2.45,
+     "to": 2.75
+    },
+    {
+     "type": "layup",
+     "player": "O5",
+     "t0": 2.75,
+     "t1": 3.05,
+     "make": true
+    }
+   ],
+   "screens": [],
+   "cues": {},
+   "phases": [
+    {
+     "id": "p1",
+     "name": "Set and first action",
+     "from": 0.0,
+     "to": 2.0
+    },
+    {
+     "id": "p2",
+     "name": "Pass O1 to O5",
+     "from": 2.0,
+     "to": 2.75
+    },
+    {
+     "id": "p3",
+     "name": "Layup O5",
+     "from": 2.75,
+     "to": 3.9
+    }
+   ],
+   "marks": {
+    "start": 0,
+    "jab": 0.45,
+    "cut": 0.7,
+    "x5Leaves": 1.0,
+    "read": 1.3,
+    "inGap": 1.6,
+    "decision": 1.45,
+    "pickup": 1.7,
+    "pass": 2.0,
+    "catch": 2.45,
+    "release": 2.75,
+    "make": 3.05,
+    "end": 3.9
+   },
+   "claims": [],
+   "notes": [
+    "Same start as Case A (identical positions at t=0, verified by the tests).",
+    "X5 reads the cut and jumps out early (1.1 s) around O5 toward the top to take O2 away; X2 keeps chasing O2 through the corridor, so two defenders end up on the shooter.",
+    "X1 also overplays the perimeter pass (steps into the lane toward the top).",
+    "O5 reads X5 leaving BEFORE any screen contact (1.35 s) and slips down the right side of the lane; he never closes the door.",
+    "O4 pops to the left slot to keep X4 busy; O3 stays in the corner; X3 rotates from the weak side but arrives late.",
+    "O1 picks up the dribble, steps down with the ball and throws a bounce pass past X1's low hip (1.95-2.45 s); O5 finishes with a layup."
+   ],
+   "engine": {},
+   "diverges_at_measured": 0.28,
+   "read": {
+    "by": "defense",
+    "cue": "The defence switches",
+    "answer": "Exploit the switch (read B)"
+   },
+   "coverages": [
+    {
+     "type": "switch",
+     "defender": "X2",
+     "note": "The defence switches (REVIEW_REQUIRED (coach))"
+    }
+   ],
+   "camera": [
+    {
+     "t": 0,
+     "preset": "overview"
+    }
+   ],
+   "annotations": [
+    {
+     "type": "passDash",
+     "src": "O1",
+     "dst": "O5",
+     "t0": 2.0,
+     "t1": 2.45,
+     "hold": 0.5,
+     "color": "#FFFFFF",
+     "from": 1.5,
+     "to": 3.05
+    }
+   ]
+  }
+ ],
+ "family": "Elevator",
+ "level": "Intermediate",
+ "summary": "Two screeners side by side open a corridor for the shooter, then close the doors on his defender.",
+ "concepts": [
+  "off-ball-screen",
+  "elevator-doors",
+  "shooter"
+ ],
+ "review_notes": [
+  "Imported losslessly from engine plays that pass template/scripts/test-play.mts; reads and names are playbook metadata written for this library: REVIEW_REQUIRED (coach)."
+ ]
+}

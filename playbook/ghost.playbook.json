@@ -1,0 +1,1100 @@
+{
+ "schema": "e2a.playbook/v1",
+ "id": "ghost",
+ "name": "Ghost screen",
+ "status": "REVIEW_REQUIRED (coach)",
+ "source": {
+  "kind": "imported",
+  "plays": [
+   {
+    "file": "template/tactical/plays/ghost-a-three.json"
+   },
+   {
+    "file": "template/tactical/plays/ghost-b-reject.json"
+   }
+  ]
+ },
+ "court": {
+  "type": "half",
+  "units": "m",
+  "frame": "engine",
+  "coach_x_sign": 1
+ },
+ "format": "5v5",
+ "defense": "man",
+ "players": [
+  {
+   "id": "O1",
+   "team": "O"
+  },
+  {
+   "id": "O2",
+   "team": "O"
+  },
+  {
+   "id": "O3",
+   "team": "O"
+  },
+  {
+   "id": "O4",
+   "team": "O"
+  },
+  {
+   "id": "O5",
+   "team": "O"
+  },
+  {
+   "id": "X1",
+   "team": "X"
+  },
+  {
+   "id": "X2",
+   "team": "X"
+  },
+  {
+   "id": "X3",
+   "team": "X"
+  },
+  {
+   "id": "X4",
+   "team": "X"
+  },
+  {
+   "id": "X5",
+   "team": "X"
+  }
+ ],
+ "default_branch": "A",
+ "branches": [
+  {
+   "id": "A",
+   "play_id": "ghost-a-three",
+   "title": "Ghost screen A: both defenders take the ball, the shooter pops for three",
+   "label": "both defenders take the ball, the shooter pops for three",
+   "duration": 7.2,
+   "roles": {
+    "O1": "Ball handler, top (a step left), ball in the right hand",
+    "O2": "Shooter: right wing, ghost screen",
+    "O3": "Left corner",
+    "O4": "Right corner",
+    "O5": "Right dunker spot",
+    "X1": "On the ball",
+    "X2": "On the shooter: steps to the ball (A) / stays (B)",
+    "X3": "Left corner",
+    "X4": "Right corner",
+    "X5": "Help from the right block"
+   },
+   "guards": {
+    "X1": "O1",
+    "X2": "O2",
+    "X3": "O3",
+    "X4": "O4",
+    "X5": "O5"
+   },
+   "start": {
+    "O1": [
+     0.9,
+     9
+    ],
+    "O2": [
+     -4.95,
+     6.6
+    ],
+    "O3": [
+     6.6,
+     1.4
+    ],
+    "O4": [
+     -6.6,
+     1.4
+    ],
+    "O5": [
+     -2.55,
+     1.15
+    ],
+    "X1": [
+     0.75,
+     8.15
+    ],
+    "X2": [
+     -4.25,
+     7.25
+    ],
+    "X3": [
+     5.65,
+     2.15
+    ],
+    "X4": [
+     -5.7,
+     2.15
+    ],
+    "X5": [
+     -1.95,
+     2
+    ]
+   },
+   "movements": {
+    "O1": [
+     {
+      "kind": "hold",
+      "t1": 1.25
+     },
+     {
+      "kind": "dribble",
+      "t0": 1.25,
+      "points": [
+       [
+        1.7,
+        0.6,
+        8.8
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 7.2
+     }
+    ],
+    "O2": [
+     {
+      "kind": "hold",
+      "t1": 0.5
+     },
+     {
+      "kind": "move",
+      "t0": 0.5,
+      "points": [
+       [
+        1.342,
+        -3.4,
+        7.3
+       ],
+       [
+        2.566,
+        -0.5,
+        8
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 2.736
+     },
+     {
+      "kind": "cut",
+      "t0": 2.736,
+      "points": [
+       [
+        3.32,
+        -2.2,
+        7.8
+       ],
+       [
+        4.113,
+        -4.85,
+        7.25
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 7.2
+     }
+    ],
+    "O3": [
+     {
+      "kind": "hold",
+      "t1": 7.2
+     }
+    ],
+    "O4": [
+     {
+      "kind": "hold",
+      "t1": 7.2
+     }
+    ],
+    "O5": [
+     {
+      "kind": "hold",
+      "t1": 7.2
+     }
+    ],
+    "X1": [
+     {
+      "kind": "hold",
+      "t1": 3.57
+     },
+     {
+      "kind": "defend",
+      "t0": 3.57,
+      "points": [
+       [
+        4.239,
+        -1.4,
+        8
+       ],
+       [
+        4.996,
+        -3.95,
+        7.55
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 7.2
+     }
+    ],
+    "X2": [
+     {
+      "kind": "hold",
+      "t1": 0.8
+     },
+     {
+      "kind": "defend",
+      "t0": 0.8,
+      "points": [
+       [
+        1.451,
+        -2.9,
+        8.05
+       ],
+       [
+        2.093,
+        -1.45,
+        8.55
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 2.45
+     },
+     {
+      "kind": "defend",
+      "t0": 2.45,
+      "points": [
+       [
+        3.17,
+        0,
+        9.65
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 3.9
+     },
+     {
+      "kind": "defend",
+      "t0": 3.9,
+      "points": [
+       [
+        4.8,
+        -1.9,
+        9
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 7.2
+     }
+    ],
+    "X3": [
+     {
+      "kind": "hold",
+      "t1": 7.2
+     }
+    ],
+    "X4": [
+     {
+      "kind": "hold",
+      "t1": 7.2
+     }
+    ],
+    "X5": [
+     {
+      "kind": "hold",
+      "t1": 7.2
+     }
+    ]
+   },
+   "ball": [
+    {
+     "type": "dribble",
+     "player": "O1",
+     "from": 0,
+     "to": 3.45,
+     "hand": 1
+    },
+    {
+     "type": "pass",
+     "from": "O1",
+     "to": "O2",
+     "t0": 3.45,
+     "t1": 4.07,
+     "style": "chest"
+    },
+    {
+     "type": "hold",
+     "player": "O2",
+     "from": 4.07,
+     "to": 4.45
+    },
+    {
+     "type": "shot",
+     "player": "O2",
+     "t0": 4.45,
+     "t1": 5.550000000000001,
+     "make": true,
+     "three": true
+    }
+   ],
+   "screens": [],
+   "cues": {
+    "X3": [
+     {
+      "type": "stance",
+      "from": 0,
+      "to": 7.2,
+      "face": "O3"
+     }
+    ],
+    "X4": [
+     {
+      "type": "stance",
+      "from": 0,
+      "to": 7.2,
+      "face": "O4"
+     }
+    ],
+    "X1": [
+     {
+      "type": "stance",
+      "from": 0,
+      "to": 3.5500000000000003,
+      "face": "O1"
+     },
+     {
+      "type": "contest",
+      "from": 4.5,
+      "to": 5.2
+     }
+    ],
+    "O2": [
+     {
+      "type": "gather",
+      "from": 2.5,
+      "to": 2.7600000000000002
+     },
+     {
+      "type": "celebrate",
+      "from": 5.7,
+      "to": 7.2
+     }
+    ],
+    "X2": [
+     {
+      "type": "stance",
+      "from": 2.45,
+      "to": 3.6500000000000004,
+      "face": "O1"
+     }
+    ],
+    "X5": [
+     {
+      "type": "stance",
+      "from": 0,
+      "to": 7.2,
+      "face": "O5"
+     }
+    ]
+   },
+   "phases": [
+    {
+     "id": "p1",
+     "name": "Set and first action",
+     "from": 0.0,
+     "to": 3.45
+    },
+    {
+     "id": "p2",
+     "name": "Pass O1 to O2",
+     "from": 3.45,
+     "to": 4.45
+    },
+    {
+     "id": "p3",
+     "name": "Shot O2",
+     "from": 4.45,
+     "to": 7.2
+    }
+   ],
+   "marks": {
+    "start": 0,
+    "approach": 0.5,
+    "jab": 1.25,
+    "step": 2.45,
+    "plant": 2.56,
+    "pop": 2.73,
+    "pass": 3.45,
+    "catch": 4.07,
+    "release": 4.45,
+    "make": 5.550000000000001,
+    "end": 7.2
+   },
+   "claims": [
+    {
+     "type": "far",
+     "a": "O2",
+     "b": "X1",
+     "at": "plant",
+     "min": 1,
+     "says": "Pop before contact."
+    },
+    {
+     "type": "near",
+     "a": "X2",
+     "b": "O1",
+     "at": "pass",
+     "max": 1.3,
+     "says": "When both defenders take the ball..."
+    },
+    {
+     "type": "near",
+     "a": "X1",
+     "b": "O1",
+     "at": "pass",
+     "max": 1.3,
+     "says": "When both defenders take the ball..."
+    },
+    {
+     "type": "behind_arc",
+     "player": "O2",
+     "at": "catch",
+     "says": "...hit the shooter."
+    },
+    {
+     "type": "open",
+     "player": "O2",
+     "at": "release",
+     "min": 1.5,
+     "says": "He beat two defenders without touching either one."
+    },
+    {
+     "type": "order",
+     "marks": [
+      "approach",
+      "jab",
+      "step",
+      "plant",
+      "pass",
+      "catch",
+      "release",
+      "make"
+     ],
+     "says": "sell, step, pop, pass, three"
+    }
+   ],
+   "notes": [
+    "O2 sells a ball screen on X1's screen-side shoulder, plants ~1.2 m short and pops to the right wing.",
+    "X2 steps to the ball before the pass; X1 stays on the ball and closes out late.",
+    "Chest pass, catch behind the arc, three."
+   ],
+   "engine": {
+    "concept": "ghost-screen",
+    "source": "original E2A play (standard ghost screen / slip-out read, generic coaching knowledge)",
+    "squareUp": true,
+    "screens": []
+   },
+   "read": {
+    "by": "defense",
+    "cue": "Both defenders take the ball",
+    "answer": "Pass to the ghosting shooter for three"
+   },
+   "coverages": [
+    {
+     "type": "show",
+     "defender": "X2",
+     "note": "Both defenders take the ball (REVIEW_REQUIRED (coach))"
+    }
+   ],
+   "camera": [
+    {
+     "t": 0,
+     "preset": "overview"
+    }
+   ],
+   "annotations": [
+    {
+     "type": "passDash",
+     "src": "O1",
+     "dst": "O2",
+     "t0": 3.45,
+     "t1": 4.07,
+     "hold": 0.5,
+     "color": "#FFFFFF",
+     "from": 2.95,
+     "to": 4.67
+    }
+   ]
+  },
+  {
+   "id": "B",
+   "play_id": "ghost-b-reject",
+   "title": "Ghost screen B: X2 stays home, X1 jumps the screen, reject the other way",
+   "label": "X2 stays home, X1 jumps the screen, reject the other way",
+   "duration": 10.8,
+   "roles": {
+    "O1": "Ball handler, top (a step left), ball in the right hand",
+    "O2": "Shooter: right wing, ghost screen",
+    "O3": "Left corner",
+    "O4": "Right corner",
+    "O5": "Right dunker spot",
+    "X1": "On the ball",
+    "X2": "On the shooter: steps to the ball (A) / stays (B)",
+    "X3": "Left corner",
+    "X4": "Right corner",
+    "X5": "Help from the right block"
+   },
+   "guards": {
+    "X1": "O1",
+    "X2": "O2",
+    "X3": "O3",
+    "X4": "O4",
+    "X5": "O5"
+   },
+   "start": {
+    "O1": [
+     0.9,
+     9
+    ],
+    "O2": [
+     -4.95,
+     6.6
+    ],
+    "O3": [
+     6.6,
+     1.4
+    ],
+    "O4": [
+     -6.6,
+     1.4
+    ],
+    "O5": [
+     -2.55,
+     1.15
+    ],
+    "X1": [
+     0.75,
+     8.15
+    ],
+    "X2": [
+     -4.25,
+     7.25
+    ],
+    "X3": [
+     5.65,
+     2.15
+    ],
+    "X4": [
+     -5.7,
+     2.15
+    ],
+    "X5": [
+     -1.95,
+     2
+    ]
+   },
+   "movements": {
+    "O1": [
+     {
+      "kind": "hold",
+      "t1": 1.25
+     },
+     {
+      "kind": "dribble",
+      "t0": 1.25,
+      "points": [
+       [
+        1.7,
+        0.6,
+        8.8
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 4.2
+     },
+     {
+      "kind": "dribble",
+      "t0": 4.2,
+      "points": [
+       [
+        5.05,
+        -0.45,
+        8.6
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 6.6
+     },
+     {
+      "kind": "dribble",
+      "t0": 6.6,
+      "points": [
+       [
+        7.018,
+        0.5,
+        8.2
+       ],
+       [
+        7.389,
+        1.75,
+        6.6
+       ],
+       [
+        7.752,
+        1.7,
+        4.4
+       ],
+       [
+        8.371,
+        0.7,
+        2.6
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 10.8
+     }
+    ],
+    "O2": [
+     {
+      "kind": "hold",
+      "t1": 0.5
+     },
+     {
+      "kind": "move",
+      "t0": 0.5,
+      "points": [
+       [
+        1.342,
+        -3.4,
+        7.3
+       ],
+       [
+        2.566,
+        -0.5,
+        8
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 2.736
+     },
+     {
+      "kind": "cut",
+      "t0": 2.736,
+      "points": [
+       [
+        3.32,
+        -2.2,
+        7.8
+       ],
+       [
+        4.113,
+        -4.85,
+        7.25
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 10.8
+     }
+    ],
+    "O3": [
+     {
+      "kind": "hold",
+      "t1": 10.8
+     }
+    ],
+    "O4": [
+     {
+      "kind": "hold",
+      "t1": 10.8
+     }
+    ],
+    "O5": [
+     {
+      "kind": "hold",
+      "t1": 10.8
+     }
+    ],
+    "X1": [
+     {
+      "kind": "hold",
+      "t1": 4.85
+     },
+     {
+      "kind": "defend",
+      "t0": 4.85,
+      "points": [
+       [
+        5.57,
+        -1.05,
+        7.95
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 6.85
+     },
+     {
+      "kind": "defend",
+      "t0": 6.85,
+      "points": [
+       [
+        7.362,
+        0.3,
+        7.6
+       ],
+       [
+        7.761,
+        1.4,
+        6
+       ],
+       [
+        8.276,
+        1.55,
+        4.6
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 10.8
+     }
+    ],
+    "X2": [
+     {
+      "kind": "hold",
+      "t1": 0.8
+     },
+     {
+      "kind": "defend",
+      "t0": 0.8,
+      "points": [
+       [
+        1.451,
+        -2.9,
+        8.05
+       ],
+       [
+        2.093,
+        -1.45,
+        8.55
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 2.75
+     },
+     {
+      "kind": "defend",
+      "t0": 2.75,
+      "points": [
+       [
+        3.48,
+        -2.8,
+        8.45
+       ],
+       [
+        4.2,
+        -4.05,
+        8
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 10.8
+     }
+    ],
+    "X3": [
+     {
+      "kind": "hold",
+      "t1": 10.8
+     }
+    ],
+    "X4": [
+     {
+      "kind": "hold",
+      "t1": 10.8
+     }
+    ],
+    "X5": [
+     {
+      "kind": "hold",
+      "t1": 7.7
+     },
+     {
+      "kind": "defend",
+      "t0": 7.7,
+      "points": [
+       [
+        8.556,
+        -0.3,
+        2.45
+       ]
+      ]
+     },
+     {
+      "kind": "hold",
+      "t1": 10.8
+     }
+    ]
+   },
+   "ball": [
+    {
+     "type": "dribble",
+     "player": "O1",
+     "from": 0,
+     "to": 8.3,
+     "hand": 1,
+     "cross": [
+      6.55
+     ]
+    },
+    {
+     "type": "layup",
+     "player": "O1",
+     "t0": 8.3,
+     "t1": 8.700000000000001,
+     "make": true
+    }
+   ],
+   "screens": [],
+   "cues": {
+    "X3": [
+     {
+      "type": "stance",
+      "from": 0,
+      "to": 10.8,
+      "face": "O3"
+     }
+    ],
+    "X4": [
+     {
+      "type": "stance",
+      "from": 0,
+      "to": 10.8,
+      "face": "O4"
+     }
+    ],
+    "X1": [
+     {
+      "type": "stance",
+      "from": 0,
+      "to": 6.85,
+      "face": "O1"
+     }
+    ],
+    "O2": [
+     {
+      "type": "gather",
+      "from": 2.5,
+      "to": 2.7600000000000002
+     }
+    ],
+    "X2": [
+     {
+      "type": "stance",
+      "from": 2.75,
+      "to": 10.8,
+      "face": "O2"
+     }
+    ],
+    "X5": [
+     {
+      "type": "stance",
+      "from": 0,
+      "to": 7.7,
+      "face": "O5"
+     },
+     {
+      "type": "contest",
+      "from": 8.25,
+      "to": 8.8
+     }
+    ],
+    "O1": [
+     {
+      "type": "celebrate",
+      "from": 9.200000000000001,
+      "to": 9.4
+     }
+    ]
+   },
+   "coverages": [
+    {
+     "type": "show",
+     "defender": "X1",
+     "note": "X2 stays home, X1 jumps the screen (REVIEW_REQUIRED (coach))"
+    },
+    {
+     "type": "stay",
+     "defender": "X2",
+     "note": "inferred from the play title (\"stays\"): REVIEW_REQUIRED (coach)"
+    },
+    {
+     "type": "show",
+     "defender": "X2",
+     "note": "inferred from the play title (\"jumps\"): REVIEW_REQUIRED (coach)"
+    }
+   ],
+   "phases": [
+    {
+     "id": "p1",
+     "name": "Set and first action",
+     "from": 0.0,
+     "to": 8.3
+    },
+    {
+     "id": "p2",
+     "name": "Layup O1",
+     "from": 8.3,
+     "to": 10.8
+    }
+   ],
+   "marks": {
+    "start": 0,
+    "approach": 0.5,
+    "jab": 1.25,
+    "plant": 2.56,
+    "pop": 2.73,
+    "follow": 2.75,
+    "sell": 4.2,
+    "jump": 4.85,
+    "cross": 6.55,
+    "drive": 6.6,
+    "beat": 7.335,
+    "help": 7.7,
+    "finish": 8.3,
+    "make": 8.700000000000001,
+    "end": 10.8
+   },
+   "claims": [
+    {
+     "type": "far",
+     "a": "O2",
+     "b": "X1",
+     "at": "plant",
+     "min": 1,
+     "says": "Same fake."
+    },
+    {
+     "type": "near",
+     "a": "X2",
+     "b": "O2",
+     "at": "cross",
+     "max": 2,
+     "says": "His defender stays with him."
+    },
+    {
+     "type": "far",
+     "a": "X1",
+     "b": "O1",
+     "at": "beat",
+     "min": 0.9,
+     "says": "Cross back and attack the other way."
+    },
+    {
+     "type": "near_rim",
+     "player": "O1",
+     "at": "finish",
+     "max": 1.6,
+     "says": "...attack the other way."
+    },
+    {
+     "type": "far",
+     "a": "X5",
+     "b": "O1",
+     "at": "finish",
+     "min": 0.8,
+     "says": "The help is late."
+    },
+    {
+     "type": "near",
+     "a": "X1",
+     "b": "O1",
+     "at": "cross",
+     "max": 1.2,
+     "says": "Yours jumps toward the screen."
+    },
+    {
+     "type": "order",
+     "marks": [
+      "approach",
+      "jab",
+      "plant",
+      "follow",
+      "sell",
+      "jump",
+      "cross",
+      "drive",
+      "help",
+      "finish",
+      "make"
+     ],
+     "says": "follow, sell, jump, cross back, layup"
+    }
+   ],
+   "notes": [
+    "Same start, same approach, same dribble as ghost-a-three.",
+    "O1 keeps selling with two dribbles to the screen side; X1 jumps over to cut him off.",
+    "X2 keeps his shoulder to the shooter and follows him out; X1 jumps toward the screen side.",
+    "O1 crosses to his left hand, wins X1's hip and attacks the left lane; X5 helps late from the right block."
+   ],
+   "engine": {
+    "concept": "ghost-screen",
+    "source": "original E2A play (standard ghost screen / slip-out read, generic coaching knowledge)",
+    "squareUp": true,
+    "screens": []
+   },
+   "diverges_at_measured": 2.48,
+   "read": {
+    "by": "defense",
+    "cue": "X2 stays home, X1 jumps the screen",
+    "answer": "Reject the screen the other way"
+   },
+   "camera": [
+    {
+     "t": 0,
+     "preset": "overview"
+    }
+   ],
+   "annotations": []
+  }
+ ],
+ "family": "Ghost screen",
+ "level": "Intermediate",
+ "summary": "The screener fakes the ball screen and slips out to the arc before contact.",
+ "concepts": [
+  "ghost-screen",
+  "slip",
+  "pick-and-pop"
+ ],
+ "review_notes": [
+  "Imported losslessly from engine plays that pass template/scripts/test-play.mts; reads and names are playbook metadata written for this library: REVIEW_REQUIRED (coach)."
+ ]
+}
