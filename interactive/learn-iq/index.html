@@ -3,98 +3,295 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>E2A Learn - Basketball IQ Trainer (prototype)</title>
-<meta name="claude:search" content="Interactive basketball IQ trainer built from E2A Learn masterclass plays. A play runs on a court diagram, pauses at the decision moment, and the viewer picks the right read from three options, then watches the correct read play out. Navy and gold court board, similar to a tactical whiteboard trainer.">
+<title>E2A Basketball IQ V03 - tactical intelligence trainer (prototype)</title>
 <meta name="robots" content="noindex">
 <style>
-  :root { --navy:#0B1C3D; --navy2:#13284f; --gold:#C9A24D; --gold2:#A9842F; --white:#fff; --muted:#aab4c8; --ok:#3fb27f; --bad:#d8574b; }
+  :root { --navy:#0B1C3D; --navy2:#13284f; --navy3:#1b3466; --gold:#C9A24D; --gold2:#A9842F; --white:#fff; --muted:#aab4c8; --ok:#3fb27f; --warn:#e0b04a; --bad:#E5483A; }
   * { box-sizing:border-box; }
   html,body { margin:0; background:var(--navy); color:var(--white); font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-  main { max-width:560px; margin:0 auto; padding:16px 16px 40px; }
-  header { display:flex; align-items:baseline; justify-content:space-between; gap:12px; }
+  main { max-width:1180px; margin:0 auto; padding:14px 14px 40px; }
+  header { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
   h1 { font-family:Anton,Impact,"Arial Narrow",sans-serif; font-weight:400; letter-spacing:.02em; font-size:28px; margin:0; text-transform:uppercase; }
   h1 span { color:var(--gold); }
-  .meta { color:var(--muted); font-size:13px; }
-  .court-wrap { position:relative; margin-top:12px; border-radius:14px; overflow:hidden; background:var(--navy2); }
-  canvas { display:block; width:100%; height:auto; }
-  .badge { position:absolute; left:10px; top:10px; background:rgba(11,28,61,.85); border:1px solid var(--gold2); color:var(--gold); font-size:12px; padding:4px 8px; border-radius:999px; }
-  .controls { display:flex; gap:8px; margin-top:10px; }
-  button { font:inherit; cursor:pointer; border-radius:10px; border:1px solid rgba(255,255,255,.18); background:transparent; color:var(--white); padding:10px 14px; }
-  button:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
+  h2 { font-family:Anton,Impact,"Arial Narrow",sans-serif; font-weight:400; text-transform:uppercase; letter-spacing:.02em; font-size:20px; margin:18px 0 8px; }
+  .chips { display:flex; gap:6px; flex-wrap:wrap; }
+  .chip { font-size:12px; padding:4px 9px; border-radius:999px; border:1px solid rgba(255,255,255,.18); color:var(--muted); }
+  .chip b { color:var(--white); }
+  nav { display:flex; gap:6px; margin-top:10px; flex-wrap:wrap; }
+  button { font:inherit; cursor:pointer; border-radius:10px; border:1px solid rgba(255,255,255,.2); background:transparent; color:var(--white); padding:10px 14px; min-height:44px; }
+  button:focus-visible, canvas:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
   button[disabled] { opacity:.4; cursor:default; }
-  .opt.right[disabled], .opt.wrong[disabled] { opacity:1; }
-  .primary { background:var(--gold); color:var(--navy); border-color:var(--gold); font-weight:700; }
-  .q { margin-top:16px; font-size:18px; font-weight:600; line-height:1.35; min-height:2.7em; }
-  .opts { display:grid; gap:8px; margin-top:10px; }
-  .opt { text-align:left; display:flex; gap:10px; align-items:center; padding:12px 14px; }
+  .tab.on, .primary { background:var(--gold); color:var(--navy); border-color:var(--gold); font-weight:700; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px; }
+  .card { background:var(--navy2); border:1px solid rgba(255,255,255,.1); border-radius:14px; padding:14px; text-align:left; display:flex; flex-direction:column; gap:6px; }
+  .card h3 { margin:0; font-size:16px; } .card p { margin:0; color:var(--muted); font-size:13px; line-height:1.4; }
+  .card .n { color:var(--gold); font-weight:700; font-size:13px; }
+  .hero { border-color:var(--gold2); background:linear-gradient(135deg,#13284f,#1b3466); }
+  .play { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:16px; margin-top:12px; align-items:start; }
+  @media (max-width:820px) { .play { grid-template-columns:1fr; } }
+  .court-wrap { position:relative; border-radius:14px; overflow:hidden; background:var(--navy2); }
+  canvas { display:block; width:100%; height:auto; touch-action:none; }
+  .badge { background:rgba(11,28,61,.88); border:1px solid var(--gold2); color:var(--gold); font-size:13px; padding:6px 10px; border-radius:10px; margin-bottom:6px; min-height:32px; }
+  .badge.act { background:var(--gold); color:var(--navy); font-weight:700; }
+  @media (max-width:820px) { .keys { display:none; } }
+  .controls { display:flex; gap:8px; margin-top:8px; flex-wrap:wrap; }
+  .q { font-size:18px; font-weight:600; line-height:1.35; }
+  .ctx { color:var(--muted); font-size:14px; line-height:1.4; margin:4px 0 8px; }
+  .opts { display:grid; gap:8px; margin-top:8px; }
+  .opt { text-align:left; display:flex; gap:10px; align-items:center; padding:11px 13px; }
   .opt .k { flex:0 0 26px; height:26px; border-radius:50%; display:grid; place-items:center; background:rgba(255,255,255,.1); font-size:13px; font-weight:700; }
-  .opt.right { border-color:var(--ok); background:rgba(63,178,127,.15); }
-  .opt.wrong { border-color:var(--bad); background:rgba(216,87,75,.15); }
-  .opt .mark { margin-left:auto; font-weight:700; }
-  .fb { margin-top:12px; padding:12px 14px; border-radius:10px; background:rgba(255,255,255,.06); line-height:1.4; min-height:1em; }
+  .opt .mark { margin-left:auto; font-weight:700; font-size:12px; white-space:nowrap; }
+  .opt.best { border-color:var(--ok); background:rgba(63,178,127,.15); }
+  .opt.acceptable { border-color:var(--warn); background:rgba(224,176,74,.14); }
+  .opt.wrong { border-color:var(--bad); background:rgba(229,72,58,.14); }
+  .opt[disabled] { opacity:1; }
+  .fb { margin-top:12px; padding:12px 14px; border-radius:10px; background:rgba(255,255,255,.06); line-height:1.45; font-size:14px; }
   .fb:empty { display:none; }
-  .legend { margin-top:14px; color:var(--muted); font-size:12px; display:flex; gap:14px; flex-wrap:wrap; }
+  .fb h4 { margin:8px 0 4px; font-size:13px; color:var(--gold); text-transform:uppercase; letter-spacing:.04em; }
+  .fb ul { margin:4px 0; padding-left:18px; } .fb li { margin:3px 0; }
+  .fb .res { font-weight:700; font-size:16px; }
+  .src { color:var(--muted); font-size:12px; font-style:italic; }
+  .hint { color:var(--gold); font-size:14px; margin-top:8px; }
+  .bar { height:8px; border-radius:4px; background:rgba(255,255,255,.1); overflow:hidden; } .bar i { display:block; height:100%; background:var(--gold); }
+  table { width:100%; border-collapse:collapse; font-size:13px; } td, th { padding:6px 4px; border-bottom:1px solid rgba(255,255,255,.08); text-align:left; }
+  .legend { margin-top:10px; color:var(--muted); font-size:12px; display:flex; gap:12px; flex-wrap:wrap; }
   .dot { display:inline-block; width:10px; height:10px; border-radius:50%; vertical-align:-1px; margin-right:5px; }
-  .levels { display:flex; gap:6px; margin-top:10px; flex-wrap:wrap; }
-  .lv { padding:6px 12px; font-size:13px; min-height:36px; }
-  .lv.on { background:var(--gold); color:var(--navy); border-color:var(--gold); font-weight:700; }
   footer { margin-top:22px; color:var(--muted); font-size:11px; line-height:1.5; }
+  .hidden { display:none !important; }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
 </style>
 </head>
 <body>
 <main>
   <header>
     <h1>Basketball <span>IQ</span></h1>
-    <div class="meta" id="progress" aria-live="polite"></div>
+    <div class="chips" aria-live="polite"><span class="chip">Score <b id="sScore">0</b></span><span class="chip">Answered <b id="sDone">0</b>/<b id="sTotal">0</b></span><span class="chip">Level <b id="sLevel">1</b></span><span class="chip">Review <b id="sReview">0</b></span></div>
   </header>
-  <div class="levels" role="group" aria-label="Level">
-    <button data-lv="0" class="lv on">All</button><button data-lv="1" class="lv">Level 1</button><button data-lv="2" class="lv">Level 2</button><button data-lv="3" class="lv">Level 3</button>
-  </div>
-  <div class="court-wrap">
-    <canvas id="court" width="900" height="840" role="img" aria-label="Court with the play"></canvas>
-    <div class="badge" id="badge">Question 1</div>
-  </div>
-  <div class="controls">
-    <button class="primary" id="play">Play</button>
-    <button id="replay">Replay</button>
-    <button id="next" disabled>Next question</button>
-  </div>
-  <div class="q" id="prompt"></div>
-  <div class="opts" id="opts" role="group" aria-label="Your read"></div>
-  <div class="fb" id="fb" role="status" aria-live="polite"></div>
-  <div class="legend">
-    <span><i class="dot" style="background:var(--gold)"></i>Offense (O1-O5)</span>
-    <span><i class="dot" style="background:var(--white)"></i>Defense (X1-X5)</span>
-    <span><i class="dot" style="background:#E07B39"></i>Ball</span>
-    <span>Keys: Space play/pause, 1-3 answer, R replay, N next</span>
-  </div>
-  <footer>E2A Learn Basketball IQ, internal prototype (CANDIDATE, coach review pending). Every movement comes from a play inside a
-    delivered E2A Learn masterclass; options without a simulated outcome are explained, not animated. No data is collected,
-    progress stays in this browser.</footer>
+  <nav role="tablist">
+    <button class="tab on" data-view="home" id="tabHome">Home</button>
+    <button class="tab" data-view="play" id="tabPlay">Play</button>
+    <button class="tab" data-view="review" id="tabReview">Review</button>
+    <button class="tab" data-view="stats" id="tabStats">Stats</button>
+  </nav>
+
+  <section id="vHome">
+    <h2>Today</h2>
+    <div class="grid">
+      <button class="card hero" id="startDaily"><h3>Daily challenge</h3><p id="dailyInfo">5 situations, the same for everyone today.</p><span class="n" id="dailyN"></span></button>
+      <button class="card hero" id="startAdaptive"><h3>Adaptive training</h3><p>10 situations. The level follows your recent accuracy.</p><span class="n" id="adaptN"></span></button>
+      <button class="card hero" id="startReview"><h3>Personal review</h3><p>Spaced repetition of the situations you missed.</p><span class="n" id="reviewN"></span></button>
+    </div>
+    <h2>Modes</h2>
+    <div class="grid" id="modeGrid"></div>
+    <h2>Thematic tests</h2>
+    <div class="grid" id="conceptGrid"></div>
+  </section>
+
+  <section id="vPlay" class="hidden">
+    <div class="play">
+      <div>
+        <div class="badge" id="badge" aria-live="polite"></div>
+        <div class="court-wrap">
+          <canvas id="court" width="900" height="840" tabindex="0" role="img" aria-label="Court with the play"></canvas>
+        </div>
+        <div class="controls">
+          <button class="primary" id="btnPlay">Play</button>
+          <button id="btnReplay">Replay</button>
+          <button id="btnCheck" class="hidden">Check spacing</button>
+          <button id="btnNext" disabled>Next</button>
+          <button id="btnHome">End session</button>
+        </div>
+        <div class="legend">
+          <span><i class="dot" style="background:var(--gold)"></i>Offense</span>
+          <span><i class="dot" style="background:var(--white)"></i>Defense</span>
+          <span><i class="dot" style="background:#E07B39"></i>Ball</span>
+          <span class="keys">Keys: Space play, 1-6 answer, Tab/arrows pick a player, Enter select, R replay, N next</span>
+        </div>
+      </div>
+      <div>
+        <div class="row"><span class="chip" id="sessInfo"></span><span class="chip" id="modeChip"></span><span class="chip" id="diffChip"></span></div>
+        <p class="ctx" id="ctx"></p>
+        <div class="q" id="prompt"></div>
+        <div class="hint" id="hint"></div>
+        <div class="opts" id="opts" role="group" aria-label="Answers"></div>
+        <div class="fb" id="fb" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="vReview" class="hidden">
+    <h2>Review queue</h2>
+    <p class="ctx" id="reviewText"></p>
+    <button class="primary" id="startReview2">Start review</button>
+    <h2>Error history</h2>
+    <table id="errTable"><thead><tr><th>When</th><th>Situation</th><th>Mode</th><th>Episode</th></tr></thead><tbody></tbody></table>
+  </section>
+
+  <section id="vStats" class="hidden">
+    <h2>By concept</h2>
+    <table id="conceptTable"><thead><tr><th>Concept</th><th>Answered</th><th>Accuracy</th><th style="width:35%"></th></tr></thead><tbody></tbody></table>
+    <h2>By mode</h2>
+    <table id="modeTable"><thead><tr><th>Mode</th><th>Answered</th><th>Accuracy</th><th style="width:35%"></th></tr></thead><tbody></tbody></table>
+    <p><button id="btnReset">Reset my progress</button></p>
+  </section>
+
+  <footer>E2A Learn Basketball IQ V03, internal prototype (CANDIDATE, coach review pending, not owner-approved). Every situation
+    comes from a play inside a delivered E2A Learn masterclass (episode, play and time shown with each answer); answers are
+    checked against that play's tracks. Overlays after a wrong pick are hypothetical, not simulations. No data leaves this
+    browser; progress is stored locally (localStorage).</footer>
 </main>
 <script id="data" type="application/json">__SCENARIOS__</script>
 <script>
 (() => {
   'use strict';
-  const C = { navy:'#0B1C3D', navy2:'#13284f', gold:'#C9A24D', white:'#ffffff', line:'rgba(255,255,255,.55)', ball:'#E07B39', ok:'#3fb27f' };
-  let DOC;
-  const raw = document.getElementById('data').textContent.trim();
-  const cv = document.getElementById('court'), g = cv.getContext('2d');
+  const C = { navy:'#0B1C3D', navy2:'#13284f', gold:'#C9A24D', white:'#ffffff', line:'rgba(255,255,255,.55)', ball:'#E07B39', ok:'#3fb27f', bad:'#E5483A', warn:'#e0b04a' };
+  const KEY = 'e2a_learn_iq_v3';
+  const MODE_DESC = { wwyd:'Pick the best read at the decision moment.', find:'Tap the court where the advantage is.', defense:'Choose the rotation the defense needs.',
+    pnr:'Name the ball-screen coverage from what you see, then read it.', pass:'Tap the teammate you pass to; lanes are measured.', spacing:'Drag players to good spots; spacing is measured.',
+    coach:'Spot the mistake in a possession.', predict:'Say what really happens next.' };
   const $ = (id) => document.getElementById(id);
-  const W = cv.width, PAD = 30, S = (W - 2 * PAD) / 15;     // 15 m wide; depth per play (half court 14 m, transition deeper)
+  const cv = $('court'), g = cv.getContext('2d');
+  const W = cv.width, PAD = 30, S = (W - 2 * PAD) / 15;
   let H = cv.height, Y1 = 14;
   const X = (x) => PAD + (x + 7.5) * S, Y = (y) => PAD + y * S;
+  let DOC, Q = [], byId = {};
+  // ---------------------------------------------------------------- persistent state
+  function blank() { return { v: 3, answers: [], srs: {}, level: 1 }; }
+  let ST = (() => { try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); return s && s.v === 3 ? s : blank(); } catch (e) { return blank(); } })();
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) {} }
+  // ---------------------------------------------------------------- deterministic helpers
+  function hash(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  function shuffle(arr, r) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  function today() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+  function dailyIds(date) {
+    const order = shuffle(Q.map((q) => q.scenario_id), rng(hash('e2a-iq-daily-' + date)));
+    const out = [], modes = new Set();
+    for (const id of order) { const m = byId[id].mode; if (!modes.has(m)) { modes.add(m); out.push(id); } if (out.length === 5) break; }
+    return out;
+  }
+  // ---------------------------------------------------------------- stats / srs
+  function lastOf(id) { for (let i = ST.answers.length - 1; i >= 0; i--) if (ST.answers[i].id === id) return ST.answers[i]; return null; }
+  function reviewDue() { const now = Date.now(); return Object.keys(ST.srs).filter((id) => byId[id] && ST.srs[id].box < 4 && ST.srs[id].due <= now); }
+  const GAPS = [0, 86400000, 3 * 86400000, 7 * 86400000];
+  function record(q, ok, score) {
+    ST.answers.push({ id: q.scenario_id, mode: q.mode, ok, score: Math.round(score * 100) / 100, t: Date.now(), concepts: q.concepts || [] });
+    const s = ST.srs[q.scenario_id];
+    if (!ok) ST.srs[q.scenario_id] = { box: 0, due: Date.now(), misses: (s ? s.misses : 0) + 1 };
+    else if (s) { s.box = Math.min(4, s.box + 1); s.due = Date.now() + (GAPS[s.box] || 30 * 86400000); }
+    const recent = ST.answers.slice(-5);
+    if (recent.length >= 4) {
+      const acc = recent.filter((a) => a.ok).length / recent.length;
+      if (acc >= 0.8 && ST.level < 3) ST.level++;
+      else if (acc <= 0.4 && ST.level > 1) ST.level--;
+    }
+    save(); chips();
+  }
+  function chips() {
+    const done = new Set(ST.answers.map((a) => a.id));
+    $('sScore').textContent = Math.round(ST.answers.reduce((s, a) => s + a.score, 0) * 10);
+    $('sDone').textContent = done.size; $('sTotal').textContent = Q.length; $('sLevel').textContent = ST.level;
+    $('sReview').textContent = reviewDue().length;
+  }
+  // ---------------------------------------------------------------- views
+  function view(v) {
+    ['home', 'play', 'review', 'stats'].forEach((k) => { $('v' + k[0].toUpperCase() + k.slice(1)).classList.toggle('hidden', k !== v); });
+    document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('on', b.dataset.view === v));
+    if (v === 'home') renderHome(); if (v === 'review') renderReview(); if (v === 'stats') renderStats();
+    if (v === 'play' && !SESSION) startSession('adaptive');
+  }
+  document.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => view(b.dataset.view)));
+  function card(title, text, n, onClick, id) {
+    const b = document.createElement('button'); b.className = 'card'; if (id) b.id = id;
+    const h = document.createElement('h3'); h.textContent = title; const p = document.createElement('p'); p.textContent = text;
+    const s = document.createElement('span'); s.className = 'n'; s.textContent = n; b.append(h, p, s); b.addEventListener('click', onClick); return b;
+  }
+  function renderHome() {
+    const d = today(); $('dailyN').textContent = `${d} · ${dailyIds(d).map((id) => byId[id].mode).join(' · ')}`;
+    $('adaptN').textContent = `Current level ${ST.level}`;
+    $('reviewN').textContent = `${reviewDue().length} due now`;
+    const mg = $('modeGrid'); mg.replaceChildren();
+    DOC.modes.forEach((m) => mg.append(card(m.title, MODE_DESC[m.id], `${m.count} situations`, () => startSession('mode', m.id), 'mode-' + m.id)));
+    const cg = $('conceptGrid'); cg.replaceChildren();
+    const cc = {}; Q.forEach((q) => (q.concepts || []).forEach((c) => { cc[c] = (cc[c] || 0) + 1; }));
+    Object.entries(cc).filter(([, n]) => n >= 3).sort((a, b) => b[1] - a[1]).forEach(([c, n]) =>
+      cg.append(card(c.replace(/-/g, ' '), 'Thematic test: up to 8 situations on this concept.', `${n} situations`, () => startSession('concept', c), 'concept-' + c)));
+  }
+  function renderReview() {
+    const due = reviewDue(); $('reviewText').textContent = due.length ? `${due.length} situation(s) due for review.` : 'Nothing due. Missed situations come back here (again now, then after 1, 3 and 7 days when you get them right).';
+    $('startReview2').disabled = !due.length;
+    const tb = $('errTable').querySelector('tbody'); tb.replaceChildren();
+    ST.answers.filter((a) => !a.ok).slice(-25).reverse().forEach((a) => {
+      const q = byId[a.id]; if (!q) return; const tr = document.createElement('tr');
+      [new Date(a.t).toLocaleString(), q.situation, q.mode, 'E2AL-' + q.episode].forEach((x) => { const td = document.createElement('td'); td.textContent = x; tr.append(td); });
+      tb.append(tr);
+    });
+  }
+  function statRows(tbody, groups) {
+    tbody.replaceChildren();
+    Object.entries(groups).sort((a, b) => b[1].n - a[1].n).forEach(([k, v]) => {
+      const tr = document.createElement('tr'); const acc = v.n ? v.ok / v.n : 0;
+      [k, String(v.n), v.n ? Math.round(acc * 100) + '%' : '-'].forEach((x) => { const td = document.createElement('td'); td.textContent = x; tr.append(td); });
+      const td = document.createElement('td'); const bar = document.createElement('div'); bar.className = 'bar'; const i = document.createElement('i'); i.style.width = Math.round(acc * 100) + '%'; bar.append(i); td.append(bar); tr.append(td);
+      tbody.append(tr);
+    });
+  }
+  function renderStats() {
+    const byC = {}, byM = {};
+    ST.answers.forEach((a) => { (a.concepts || []).forEach((c) => { byC[c] = byC[c] || { n: 0, ok: 0 }; byC[c].n++; byC[c].ok += a.ok ? 1 : 0; });
+      const m = (DOC.modes.find((x) => x.id === a.mode) || { title: a.mode }).title; byM[m] = byM[m] || { n: 0, ok: 0 }; byM[m].n++; byM[m].ok += a.ok ? 1 : 0; });
+    statRows($('conceptTable').querySelector('tbody'), byC); statRows($('modeTable').querySelector('tbody'), byM);
+  }
+  $('btnReset').addEventListener('click', () => { ST = blank(); save(); chips(); renderStats(); });
+  // ---------------------------------------------------------------- sessions
+  let SESSION = null;
+  function pickAdaptive(n) {
+    const seen = new Set(ST.answers.map((a) => a.id)), lv = ST.level;
+    const r = rng(hash('adaptive' + ST.answers.length));
+    const pool = (f) => shuffle(Q.filter(f).map((q) => q.scenario_id), r);
+    const a = pool((q) => q.difficulty === lv && !seen.has(q.scenario_id));
+    const b = pool((q) => q.difficulty === lv && seen.has(q.scenario_id) && !(lastOf(q.scenario_id) || {}).ok);
+    const c = pool((q) => Math.abs(q.difficulty - lv) === 1 && !seen.has(q.scenario_id));
+    return [...new Set([...a, ...b, ...c, ...pool(() => true)])].slice(0, n);
+  }
+  function startSession(kind, arg) {
+    let ids = [], label = '';
+    if (kind === 'daily') { ids = dailyIds(today()); label = 'Daily ' + today(); }
+    else if (kind === 'review') { ids = reviewDue(); label = 'Review'; }
+    else if (kind === 'mode') { ids = Q.filter((q) => q.mode === arg).sort((a, b) => a.difficulty - b.difficulty).map((q) => q.scenario_id); label = DOC.modes.find((m) => m.id === arg).title; }
+    else if (kind === 'ids') { ids = arg.filter((id) => byId[id]); label = 'Selection'; }
+    else if (kind === 'concept') { ids = shuffle(Q.filter((q) => (q.concepts || []).includes(arg)).map((q) => q.scenario_id), rng(hash(arg))).slice(0, 8); label = 'Test: ' + arg.replace(/-/g, ' '); }
+    else { ids = pickAdaptive(10); label = 'Adaptive'; kind = 'adaptive'; }
+    if (!ids.length) { view('home'); return; }
+    SESSION = { kind, ids, i: 0, label, right: 0 };
+    view('play'); setItem(byId[ids[0]]);
+  }
+  $('startDaily').addEventListener('click', () => startSession('daily'));
+  $('startAdaptive').addEventListener('click', () => startSession('adaptive'));
+  $('startReview').addEventListener('click', () => startSession('review'));
+  $('startReview2').addEventListener('click', () => startSession('review'));
+  $('btnHome').addEventListener('click', () => { SESSION = null; playing = false; view('home'); });
+  function nextItem() {
+    if (!SESSION) return;
+    if (SESSION.kind === 'adaptive' && SESSION.i + 1 >= SESSION.ids.length) { /* end */ }
+    SESSION.i++;
+    if (SESSION.i >= SESSION.ids.length) {
+      const n = SESSION.ids.length, r = SESSION.right; SESSION = null; view('home');
+      const p = document.createElement('p'); p.className = 'ctx'; p.id = 'sessDone'; p.textContent = `Session complete: ${r}/${n}.`; $('vHome').prepend(p); setTimeout(() => p.remove(), 6000);
+      return;
+    }
+    setItem(byId[SESSION.ids[SESSION.i]]);
+  }
+  $('btnNext').addEventListener('click', nextItem);
+  // ---------------------------------------------------------------- court drawing
   function setView(v) { Y1 = (v && v.y1) || 14; H = Math.round(2 * PAD + Y1 * S); if (cv.height !== H) cv.height = H; }
-  let qi = 0, play = null, t = 0, playing = false, stopAt = null, answered = false, last = 0, phase = 'stem', ghost = null, ghostUntil = 0, level = 0, order = [];
-  let highlight = null, score = (() => { try { return JSON.parse(localStorage.getItem('e2a_learn_iq_score') || '{}'); } catch (e) { return {}; } })();
-
   function court() {
     g.fillStyle = C.navy2; g.fillRect(0, 0, W, H);
     g.strokeStyle = C.line; g.lineWidth = 3;
     g.strokeRect(X(-7.5), Y(0), 15 * S, Y(Math.min(Y1, 28)) - Y(0));
     if (Y1 > 14) { g.beginPath(); g.moveTo(X(-7.5), Y(14)); g.lineTo(X(7.5), Y(14)); g.stroke(); g.beginPath(); g.arc(X(0), Y(14), 1.8 * S, 0, 2 * Math.PI); g.stroke(); }
-    g.strokeRect(X(-2.45), Y(0), 4.9 * S, Y(5.8) - Y(0));                  // key
-    g.beginPath(); g.arc(X(0), Y(5.8), 1.8 * S, 0, Math.PI); g.stroke();      // FT circle (court side)
+    g.strokeRect(X(-2.45), Y(0), 4.9 * S, Y(5.8) - Y(0));
+    g.beginPath(); g.arc(X(0), Y(5.8), 1.8 * S, 0, Math.PI); g.stroke();
     const jy = 1.575 + Math.sqrt(6.75 ** 2 - 6.6 ** 2);
     g.beginPath(); g.moveTo(X(-6.6), Y(0)); g.lineTo(X(-6.6), Y(jy));
     g.arc(X(0), Y(1.575), 6.75 * S, Math.PI - Math.acos(6.6 / 6.75), Math.acos(6.6 / 6.75), true);
@@ -103,166 +300,323 @@
     g.beginPath(); g.moveTo(X(-0.9), Y(1.2)); g.lineTo(X(0.9), Y(1.2)); g.lineWidth = 5; g.strokeStyle = C.white; g.stroke();
     g.beginPath(); g.arc(X(0), Y(1.575), 0.23 * S, 0, 2 * Math.PI); g.lineWidth = 3; g.strokeStyle = C.gold; g.stroke();
   }
-
   function frameAt(p, tt) {
     const F = p.frames, i = Math.max(0, Math.min(F.length - 1, tt * p.fps)), a = F[Math.floor(i)], b = F[Math.min(F.length - 1, Math.floor(i) + 1)], u = i - Math.floor(i);
     const P = {}; for (const k in a.P) P[k] = a.P[k].map((v, j) => j === 2 ? v : v + (b.P[k][j] - v) * u);
-    return { P, B: a.B.map((v, j) => v + (b.B[j] - v) * u), h: a.h, fl: a.fl };
+    return { P, B: a.B.map((v, j) => v + (b.B[j] - v) * u), h: a.h };
   }
-
-  function draw() {
-    court();
-    if (!play) return;
-    const f = frameAt(play, t), q = DOC.questions[qi], team = Object.fromEntries(play.players.map((p) => [p.id, p.team]));
-    if (highlight) {
-      const p = f.P[highlight];
-      g.setLineDash([10, 8]); g.strokeStyle = C.ok; g.lineWidth = 4;
-      g.beginPath(); g.arc(X(p[0]), Y(p[1]), 1.6 * S, 0, 2 * Math.PI); g.stroke(); g.setLineDash([]);
-    }
-    const order = Object.keys(f.P).sort((a, b) => (team[a] === 'O') - (team[b] === 'O'));   // offence drawn on top
-    for (const id of order) {
-      const [x, y, hd] = f.P[id], off = team[id] === 'O', r = 0.42 * S;
-      if (phase === 'question' && q.focus.includes(id)) { g.beginPath(); g.arc(X(x), Y(y), r + 9, 0, 2 * Math.PI); g.strokeStyle = C.gold; g.lineWidth = 3; g.stroke(); }
-      g.beginPath(); g.moveTo(X(x), Y(y)); g.lineTo(X(x + Math.cos(hd) * 0.75), Y(y + Math.sin(hd) * 0.75)); g.strokeStyle = off ? C.gold : C.white; g.lineWidth = 4; g.stroke();
-      g.beginPath(); g.arc(X(x), Y(y), r, 0, 2 * Math.PI);
-      g.fillStyle = off ? C.gold : C.navy; g.fill(); g.lineWidth = 3; g.strokeStyle = off ? C.gold : C.white; g.stroke();
-      g.fillStyle = off ? C.navy : C.white; g.font = `700 ${Math.round(r * 0.95)}px Inter,system-ui,sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
-      g.fillText(id, X(x), Y(y) + 1);
-    }
-    const [bx, by, bz] = f.B, br = 0.17 * S * (1 + Math.min(bz, 4) * 0.12);
-    g.beginPath(); g.arc(X(bx), Y(by), br, 0, 2 * Math.PI); g.fillStyle = C.ball; g.fill(); g.lineWidth = 2; g.strokeStyle = C.navy; g.stroke();
-    if (phase === 'ghost' && ghost) drawGhost(f, ghost, team);
+  function label(txt, x, y, color, bg) {
+    x = Math.max(-6.3, Math.min(6.3, x)); y = Math.max(0.35, Math.min(Y1 - 0.35, y));
+    g.font = `700 ${Math.round(0.4 * S)}px Inter,system-ui,sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+    const tw = g.measureText(txt).width + 14; g.fillStyle = bg || 'rgba(11,28,61,.9)'; g.fillRect(X(x) - tw / 2, Y(y) - 0.3 * S, tw, 0.6 * S);
+    g.fillStyle = color || C.white; g.fillText(txt, X(x), Y(y));
   }
-
-  // Wrong pick: a HYPOTHETICAL overlay on the frozen decision frame, computed from the real positions (not simulated).
-  function segDist(p, a, b) {
-    const vx = b[0] - a[0], vy = b[1] - a[1], L = vx * vx + vy * vy || 1, u = Math.max(0, Math.min(1, ((p[0] - a[0]) * vx + (p[1] - a[1]) * vy) / L));
-    return Math.hypot(p[0] - a[0] - u * vx, p[1] - a[1] - u * vy);
-  }
-  function redArrow(a, b) {
-    g.setLineDash([12, 9]); g.strokeStyle = '#d8574b'; g.lineWidth = 5; g.beginPath(); g.moveTo(X(a[0]), Y(a[1])); g.lineTo(X(b[0]), Y(b[1])); g.stroke(); g.setLineDash([]);
+  function line(a, b, color, dash, w) { g.setLineDash(dash || []); g.strokeStyle = color; g.lineWidth = w || 4; g.beginPath(); g.moveTo(X(a[0]), Y(a[1])); g.lineTo(X(b[0]), Y(b[1])); g.stroke(); g.setLineDash([]); }
+  function arrow(a, b, color, dash) {
+    line(a, b, color, dash, 5);
     const an = Math.atan2(Y(b[1]) - Y(a[1]), X(b[0]) - X(a[0])), hx = X(b[0]), hy = Y(b[1]);
-    g.beginPath(); g.moveTo(hx, hy); g.lineTo(hx - 22 * Math.cos(an - 0.45), hy - 22 * Math.sin(an - 0.45)); g.lineTo(hx - 22 * Math.cos(an + 0.45), hy - 22 * Math.sin(an + 0.45)); g.closePath(); g.fillStyle = '#d8574b'; g.fill();
+    g.beginPath(); g.moveTo(hx, hy); g.lineTo(hx - 22 * Math.cos(an - 0.45), hy - 22 * Math.sin(an - 0.45)); g.lineTo(hx - 22 * Math.cos(an + 0.45), hy - 22 * Math.sin(an + 0.45)); g.closePath(); g.fillStyle = color; g.fill();
   }
-  function redRing(p, label) {
-    g.strokeStyle = '#d8574b'; g.lineWidth = 5; g.beginPath(); g.arc(X(p[0]), Y(p[1]), 0.85 * S, 0, 2 * Math.PI); g.stroke();
-    if (label) { g.font = `700 ${Math.round(0.42 * S)}px Inter,system-ui,sans-serif`; g.textAlign = 'center'; g.textBaseline = 'bottom';
-      const tw = g.measureText(label).width + 16, lx = X(p[0]), ly = Y(p[1]) - 0.95 * S;
-      g.fillStyle = 'rgba(11,28,61,.9)'; g.fillRect(lx - tw / 2, ly - 0.5 * S, tw, 0.56 * S); g.fillStyle = '#ffb3aa'; g.fillText(label, lx, ly); }
+  function ring(p, color, r, dash) { g.setLineDash(dash || []); g.strokeStyle = color; g.lineWidth = 4; g.beginPath(); g.arc(X(p[0]), Y(p[1]), r * S, 0, 2 * Math.PI); g.stroke(); g.setLineDash([]); }
+  let play = null, t = 0, playing = false, stopAt = null, last = 0, phase = 'stem', item = null, overlay = null, overlayUntil = 0, after = null;
+  let override = {}, cursor = -1, dragging = null, tapMark = null;
+  function draw() {
+    court(); if (!play) return;
+    const f = frameAt(play, t), team = Object.fromEntries(play.players.map((p) => [p.id, p.team]));
+    const P = Object.assign({}, f.P);
+    for (const k in override) P[k] = [override[k][0], override[k][1], P[k] ? P[k][2] : 0];
+    if (overlay && overlay.under) overlay.under(P);
+    const ids = Object.keys(P).sort((a, b) => (team[a] === 'O') - (team[b] === 'O'));
+    const focus = (item && item.focus) || [];
+    for (const id of ids) {
+      const [x, y, hd] = P[id], off = team[id] === 'O', r = 0.42 * S;
+      if (phase === 'question' && focus.includes(id)) ring([x, y], C.gold, 0.42 + 0.2);
+      if (phase === 'spacing' && override[id]) ring([x, y], C.gold, 0.75, [8, 6]);
+      if (cursor >= 0 && cands()[cursor] === id) ring([x, y], C.white, 0.85, [6, 5]);
+      g.beginPath(); g.moveTo(X(x), Y(y)); g.lineTo(X(x + Math.cos(hd) * 0.75), Y(y + Math.sin(hd) * 0.75)); g.strokeStyle = off ? C.gold : C.white; g.lineWidth = 4; g.stroke();
+      g.beginPath(); g.arc(X(x), Y(y), r, 0, 2 * Math.PI); g.fillStyle = off ? C.gold : C.navy; g.fill(); g.lineWidth = 3; g.strokeStyle = off ? C.gold : C.white; g.stroke();
+      g.fillStyle = off ? C.navy : C.white; g.font = `700 ${Math.round(r * 0.95)}px Inter,system-ui,sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(id, X(x), Y(y) + 1);
+    }
+    if (!Object.keys(override).length || phase !== 'spacing') {
+      const [bx, by, bz] = f.B, br = 0.17 * S * (1 + Math.min(bz, 4) * 0.12);
+      g.beginPath(); g.arc(X(bx), Y(by), br, 0, 2 * Math.PI); g.fillStyle = C.ball; g.fill(); g.lineWidth = 2; g.strokeStyle = C.navy; g.stroke();
+    }
+    if (tapMark) { ring(tapMark, C.white, 0.3); line([tapMark[0] - 0.4, tapMark[1]], [tapMark[0] + 0.4, tapMark[1]], C.white, [], 3); line([tapMark[0], tapMark[1] - 0.4], [tapMark[0], tapMark[1] + 0.4], C.white, [], 3); }
+    if (overlay && overlay.over) overlay.over(P, f);
   }
-  function drawGhost(f, o, team) {
-    const P = f.P, h = f.h && P[f.h] ? f.h : null, defs = Object.keys(P).filter((k) => team[k] === 'X');
-    const near = (pt, n) => defs.map((d) => [Math.hypot(P[d][0] - pt[0], P[d][1] - pt[1]), d]).sort((a, b) => a[0] - b[0]).slice(0, n).map((x) => x[1]);
-    if (o.toward) { o.toward.forEach(([a, b]) => redArrow(P[a], P[b])); redRing(P[o.toward[0][1]], 'your pick'); }
-    else if (h && o.target !== h && P[o.target]) {
-      redArrow(P[h], P[o.target]);
-      const d = defs.map((k) => [segDist(P[k], P[h], P[o.target]), k]).sort((a, b) => a[0] - b[0])[0][1];
-      redRing(P[d], `${d} covers it`);
-    } else if (h && o.act === 'drive') { redArrow(P[h], [0, 1.575]); const d = defs.map((k) => [segDist(P[k], P[h], [0, 1.575]), k]).sort((a, b) => a[0] - b[0])[0][1]; redRing(P[d], `${d} is waiting`); }
-    else if (h && o.act === 'shot') { const d = near(P[h], 1)[0]; redRing(P[d], `${d} contests`); }
-    else if (h) { near(P[h], 2).forEach((d, k) => redRing(P[d], k ? '' : 'the defense recovers')); }
-    g.font = `700 ${Math.round(0.4 * S)}px Inter,system-ui,sans-serif`; g.textAlign = 'left'; g.textBaseline = 'top'; g.fillStyle = '#ffb3aa';
-    g.fillText('Your pick (hypothetical, not simulated)', X(-7.2), Y(0.25));
+  // ---------------------------------------------------------------- item flow
+  const MT = (m) => (DOC.modes.find((x) => x.id === m) || { title: m }).title;
+  function setItem(q) {
+    item = q; play = DOC.plays[q.stem_play]; setView(play.view);
+    t = q.t_start || 0; playing = false; stopAt = q.t_question; phase = 'stem'; overlay = null; override = {}; cursor = -1; tapMark = null; after = null;
+    badgeHint();
+    $('sessInfo').textContent = `${SESSION.label} · ${SESSION.i + 1}/${SESSION.ids.length}`;
+    $('modeChip').textContent = MT(q.mode); $('diffChip').textContent = 'Level ' + q.difficulty;
+    $('ctx').textContent = q.context || ''; $('prompt').textContent = 'Press Play and read the play.'; $('hint').textContent = '';
+    $('fb').replaceChildren(); $('opts').replaceChildren(); $('btnNext').disabled = true; $('btnPlay').textContent = 'Play';
+    $('btnCheck').classList.add('hidden'); $('btnPlay').disabled = false;
+    chips(); draw();
   }
-
-  function setQuestion(i) {
-    qi = i; const q = DOC.questions[i];
-    play = DOC.plays[q.stem_play]; setView(play.view); t = q.t_start || 0; playing = false; stopAt = q.t_question; answered = false; phase = 'stem'; highlight = null;
-    ghost = null;
-    $('badge').textContent = `${order.indexOf(i) + 1}/${order.length} · L${q.difficulty} · ${q.situation}`;
-    $('prompt').textContent = 'Press Play and read the play.';
-    $('fb').textContent = ''; $('next').disabled = true; $('play').textContent = 'Play';
+  function optionButtons(opts, onPick, keyBase) {
     const box = $('opts'); box.replaceChildren();
-    q.options.forEach((o, k) => {
-      const b = document.createElement('button'); b.className = 'opt'; b.disabled = true; b.dataset.id = o.id;
+    opts.forEach((o, k) => {
+      const b = document.createElement('button'); b.className = 'opt'; b.dataset.id = o.id;
       const kk = document.createElement('span'); kk.className = 'k'; kk.textContent = String(k + 1);
-      const tx = document.createElement('span'); tx.textContent = o.label;
-      const mk = document.createElement('span'); mk.className = 'mark';
-      b.append(kk, tx, mk); b.addEventListener('click', () => answer(o.id)); box.append(b);
+      const tx = document.createElement('span'); tx.textContent = o.label; const mk = document.createElement('span'); mk.className = 'mark';
+      b.append(kk, tx, mk); b.addEventListener('click', () => onPick(o)); box.append(b);
     });
-    progress(); draw();
+    const f = box.querySelector('button'); if (f) f.focus({ preventScroll: true });
   }
-
-  function progress() {
-    const n = Object.values(score).filter(Boolean).length;
-    $('progress').textContent = `${n}/${DOC.questions.length} correct`;
-  }
-
   function askNow() {
-    const q = DOC.questions[qi]; phase = 'question'; playing = false; $('play').textContent = 'Play';
+    const q = item; playing = false; $('btnPlay').textContent = 'Play';
     $('prompt').textContent = q.prompt;
-    $('opts').querySelectorAll('button').forEach((b) => { b.disabled = false; });
-    $('opts').querySelector('button').focus();
+    if (['wwyd', 'defense', 'coach', 'predict'].includes(q.mode)) { phase = 'question'; optionButtons(q.options, answerChoice); }
+    else if (q.mode === 'pnr') { phase = 'question'; optionButtons(q.coverage_options.map((c) => ({ id: c, label: c === 'ice' ? 'ICE' : c === 'level' ? 'At the level' : c[0].toUpperCase() + c.slice(1) })), answerPnr); }
+    else if (q.mode === 'find') { phase = 'tap'; $('hint').textContent = 'Tap the court (or Tab/arrows + Enter).'; badgeHint('Tap the attacker with the biggest advantage'); cv.focus({ preventScroll: true }); }
+    else if (q.mode === 'pass') { phase = 'tap'; $('hint').textContent = `You are ${q.passer}. Tap a teammate (or Tab/arrows + Enter).`; badgeHint(`You are ${q.passer}: tap the teammate you pass to`); cv.focus({ preventScroll: true }); }
+    else if (q.mode === 'spacing') {
+      phase = 'spacing'; override = {}; q.movers.forEach((m) => { override[m.id] = m.start.slice(); });
+      $('hint').textContent = `Drag ${q.movers.map((m) => m.id).join(' and ')} (or Tab to pick, arrows to move), then Check.`; badgeHint(`Drag ${q.movers.map((m) => m.id).join(' and ')} to good spots, then Check`); $('btnCheck').classList.remove('hidden'); $('btnPlay').disabled = true; cv.focus({ preventScroll: true });
+    }
+    if (phase === 'question' && window.innerWidth <= 820) $('prompt').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    draw();
   }
-
-  function answer(id) {
-    if (answered || phase !== 'question') return;
-    const q = DOC.questions[qi], o = q.options.find((x) => x.id === id), right = q.options.find((x) => x.correct);
-    answered = true; score[q.scenario_id] = o.correct; try { localStorage.setItem('e2a_learn_iq_score', JSON.stringify(score)); } catch (e) {} progress();
-    $('opts').querySelectorAll('button').forEach((b) => {
-      b.disabled = true;
-      if (b.dataset.id === right.id) { b.classList.add('right'); b.querySelector('.mark').textContent = 'Correct read'; }
-      else if (b.dataset.id === id) { b.classList.add('wrong'); b.querySelector('.mark').textContent = 'Your pick'; }
-    });
-    $('fb').textContent = o.correct ? o.feedback : `${o.feedback} Watch the right read.`;
-    const hf = frameAt(play, q.t_question); highlight = right.target === hf.h ? null : right.target;
-    $('next').disabled = false;
-    if (!o.correct) { ghost = o; phase = 'ghost'; playing = false; t = q.t_question; ghostUntil = performance.now() + 2200; draw(); return; }
-    resolve();
+  function badgeHint(txt) { const b = $('badge'); b.textContent = txt || `${item.situation} · E2AL-${item.episode}`; b.classList.toggle('act', !!txt); }
+  function li(ul, txt) { const l = document.createElement('li'); l.textContent = txt; ul.append(l); return l; }
+  function fbBlock(resText, resColor) {
+    const fb = $('fb'); fb.replaceChildren();
+    const r = document.createElement('div'); r.className = 'res'; r.style.color = resColor; r.textContent = resText; fb.append(r); return fb;
   }
-
+  function addH(fb, txt) { const h = document.createElement('h4'); h.textContent = txt; fb.append(h); }
+  function addP(fb, txt, cls) { const p = document.createElement('p'); p.textContent = txt; if (cls) p.className = cls; p.style.margin = '4px 0'; fb.append(p); return p; }
+  function addSource(fb, q) {
+    const s = q.source || {}; const m = s.master_time_s != null ? `${Math.floor(s.master_time_s / 60)}:${String(Math.floor(s.master_time_s % 60)).padStart(2, '0')}` : '?';
+    addP(fb, `Source: ${s.episode || 'E2AL-' + q.episode} · play "${s.play || ''}" at ${(+s.t_play || q.t_question).toFixed(2)} s · master ${m}${s.narration ? ' · narration: "' + s.narration + '"' : ''}`, 'src');
+    addP(fb, 'Status: CANDIDATE, coach review pending.', 'src');
+  }
+  function finish(ok, score) {
+    if (item._done) return; item._done = true;
+    record(item, ok, score); if (ok) SESSION.right++; badgeHint();
+    $('btnNext').disabled = false; $('hint').textContent = '';
+  }
+  function gradeMark(b, grade, mine) {
+    b.classList.add(grade); b.querySelector('.mark').textContent = (grade === 'best' ? 'Best' : grade === 'acceptable' ? 'Acceptable' : 'Wrong') + (mine ? ' · your pick' : '');
+  }
+  // choice modes
+  function answerChoice(o) {
+    if (phase !== 'question') return; const q = item;
+    const best = q.options.find((x) => x.grade === 'best');
+    $('opts').querySelectorAll('button').forEach((b) => { b.disabled = true; const oo = q.options.find((x) => x.id === b.dataset.id); if (oo.grade !== 'wrong' || b.dataset.id === o.id) gradeMark(b, oo.grade, b.dataset.id === o.id); });
+    const ok = o.grade !== 'wrong', score = o.grade === 'best' ? 1 : o.grade === 'acceptable' ? 0.5 : 0;
+    const fb = fbBlock(o.grade === 'best' ? 'Best read.' : o.grade === 'acceptable' ? 'Acceptable.' : 'Not this time.', o.grade === 'best' ? C.ok : o.grade === 'acceptable' ? C.warn : C.bad);
+    addP(fb, o.feedback + (o.condition ? ` (Acceptable when: ${o.condition}.)` : ''));
+    addH(fb, 'Tactical explanation'); addP(fb, q.explanation);
+    addH(fb, 'Each decision'); const ul = document.createElement('ul'); fb.append(ul);
+    q.options.forEach((x) => li(ul, `${x.grade === 'best' ? 'Best' : x.grade === 'acceptable' ? 'Acceptable' : 'Wrong'} - ${x.label}: ${x.feedback}${x.condition ? ' Acceptable when ' + x.condition + '.' : ''}`));
+    addH(fb, 'Checked in the play data'); const ul2 = document.createElement('ul'); fb.append(ul2);
+    if (q.options.some((x) => x.measured)) q.options.forEach((x) => li(ul2, `${x.label}: ${(x.measured || []).join('; ')}`));
+    else li(ul2, 'The best option is what the play really does after the pause, and the visible cue (tell) was measured at the pause.');
+    addSource(fb, q);
+    finish(ok, score);
+    if (q.mode === 'wwyd' && q.side) { // V02 items: the correct target gets a ring while the branch plays
+      const hf = frameAt(play, q.t_question); const tgt = best.target !== hf.h ? best.target : null;
+      if (tgt) overlay = { over: (P) => ring(P[tgt], C.ok, 1.6, [10, 8]) };
+    }
+    if (o.grade === 'wrong') ghostThen(o, resolve); else resolve();
+  }
+  function ghostThen(o, then) {
+    phase = 'ghost'; playing = false; t = item.t_question; $('btnPlay').textContent = 'Continue';
+    overlay = { over: (P, f) => drawGhost(P, f, o) }; overlayUntil = performance.now() + 2200; after = then; draw();
+  }
+  function drawGhost(P, f, o) {
+    const team = Object.fromEntries(play.players.map((p) => [p.id, p.team])), defs = Object.keys(P).filter((k) => team[k] !== 'O');
+    const h = f.h && P[f.h] ? f.h : null;
+    const segD = (p, a, b) => { const vx = b[0] - a[0], vy = b[1] - a[1], L = vx * vx + vy * vy || 1, u = Math.max(0, Math.min(1, ((p[0] - a[0]) * vx + (p[1] - a[1]) * vy) / L)); return Math.hypot(p[0] - a[0] - u * vx, p[1] - a[1] - u * vy); };
+    const gh = o.ghost || (o.toward ? ['toward'] : o.target && h && o.target !== h ? ['pass', h, o.target] : o.act === 'drive' && h ? ['drive', h] : o.act === 'shot' && h ? ['shot', h] : null);
+    if (o.toward) { o.toward.forEach(([a, b]) => arrow(P[a], P[b], C.bad, [12, 9])); }
+    else if (gh && gh[0] === 'pass' && P[gh[1]] && P[gh[2]]) { arrow(P[gh[1]], P[gh[2]], C.bad, [12, 9]); const d = defs.map((k) => [segD(P[k], P[gh[1]], P[gh[2]]), k]).sort((a, b) => a[0] - b[0])[0][1]; ring(P[d], C.bad, 0.85); label(`${d} is in the lane`, P[d][0], P[d][1] - 1.0, '#ffb3aa'); }
+    else if (gh && gh[0] === 'drive' && P[gh[1]]) { arrow(P[gh[1]], [0, 1.575], C.bad, [12, 9]); const d = defs.map((k) => [segD(P[k], P[gh[1]], [0, 1.575]), k]).sort((a, b) => a[0] - b[0])[0][1]; ring(P[d], C.bad, 0.85); label(`${d} is waiting`, P[d][0], P[d][1] - 1.0, '#ffb3aa'); }
+    else if (gh && gh[0] === 'shot' && P[gh[1]]) { const d = defs.map((k) => [Math.hypot(P[k][0] - P[gh[1]][0], P[k][1] - P[gh[1]][1]), k]).sort((a, b) => a[0] - b[0])[0][1]; ring(P[d], C.bad, 0.85); label(`${d} contests`, P[d][0], P[d][1] - 1.0, '#ffb3aa'); }
+    else if (gh && gh[0] === 'move' && P[gh[1]]) { const tgt = gh[2] === 'rim' ? [0, 1.575] : P[gh[2]]; arrow(P[gh[1]], tgt, C.bad, [12, 9]); label('your rotation', P[gh[1]][0], P[gh[1]][1] - 1.0, '#ffb3aa'); }
+    label('Your pick: hypothetical, not simulated', 0, 0.55, '#ffb3aa');
+  }
   function resolve() {
-    const q = DOC.questions[qi], right = q.options.find((x) => x.correct);
-    ghost = null; play = DOC.plays[right.branch_play]; setView(play.view); t = q.t_question; stopAt = null; phase = 'resolve'; playing = true; $('play').textContent = 'Pause';
-    last = performance.now();
+    overlay = overlay && overlay.over && phase === 'ghost' ? null : overlay; after = null;
+    play = DOC.plays[item.branch_play || (item.options && (item.options.find((o) => o.correct) || {}).branch_play) || item.stem_play]; setView(play.view);
+    t = item.t_question; stopAt = null; phase = 'resolve'; playing = true; $('btnPlay').textContent = 'Pause'; $('btnPlay').disabled = false; last = performance.now();
   }
-
+  // pnr
+  function answerPnr(o) {
+    if (phase !== 'question') return; const q = item, ok = o.id === q.coverage;
+    $('opts').querySelectorAll('button').forEach((b) => { b.disabled = true; if (b.dataset.id === q.coverage) gradeMark(b, 'best', b.dataset.id === o.id); else if (b.dataset.id === o.id) gradeMark(b, 'wrong', true); });
+    const fb = fbBlock(ok ? 'Correct coverage.' : `It is ${q.coverage === 'ice' ? 'ICE' : q.coverage}.`, ok ? C.ok : C.bad);
+    addP(fb, q.explanation);
+    const m = q.measures || {}, r = q.roles;
+    addH(fb, 'Read from the geometry');
+    const ul = document.createElement('ul'); fb.append(ul);
+    li(ul, `Ball handler pushed back (retreat): ${m.retreat_m} m · baseline descent: ${m.baseline_descent_m} m`);
+    li(ul, `Big (${r.big}) depth vs the ball in the first second: ${m.big_depth_0_1s_max} m (negative = deeper than the ball) · closest to the ball: ${m['big_ball_min_0.6_1.5']} m`);
+    li(ul, `${r.x1} on the middle side: ${m.x1_middle_side_m} m`);
+    addSource(fb, q);
+    finish(ok, ok ? 1 : 0);
+    overlay = { over: (P) => { if (P[r.big]) { ring(P[r.big], C.gold, 0.9); label(`${r.big}: ${q.coverage.toUpperCase()}`, P[r.big][0], P[r.big][1] - 1.1, C.gold); } } };
+    if (q.follow) {
+      stopAt = q.follow.t_question; phase = 'resolve'; playing = true; last = performance.now(); $('btnPlay').textContent = 'Pause';
+      after = 'follow';
+    } else resolve();
+  }
+  function askFollow() {
+    const fo = item.follow; playing = false; phase = 'question2'; $('prompt').textContent = fo.prompt;
+    optionButtons(fo.options, (o) => {
+      if (phase !== 'question2') return;
+      $('opts').querySelectorAll('button').forEach((b) => { b.disabled = true; const oo = fo.options.find((x) => x.id === b.dataset.id); if (oo.grade !== 'wrong' || b.dataset.id === o.id) gradeMark(b, oo.grade, b.dataset.id === o.id); });
+      const fb = $('fb'); addH(fb, 'Follow-up read'); addP(fb, (o.grade === 'best' ? 'Yes. ' : '') + o.feedback);
+      q2done = true; if (o.grade === 'wrong') { phase = 'question'; item._t = item.t_question; const tq = item.t_question; item.t_question = fo.t_question; ghostThen(o, () => { item.t_question = tq; resolveFrom(fo.t_question); }); } else resolveFrom(fo.t_question);
+    });
+  }
+  let q2done = false;
+  function resolveFrom(tt) { overlay = null; play = DOC.plays[item.branch_play]; setView(play.view); t = tt; stopAt = null; phase = 'resolve'; playing = true; last = performance.now(); $('btnPlay').textContent = 'Pause'; }
+  // find / pass taps
+  function cands() {
+    if (!item || !play) return [];
+    if (phase === 'tap' && item.mode === 'pass') return item.receivers.map((r) => r.id);
+    if (phase === 'tap' && item.mode === 'find') return play.players.filter((p) => p.team === 'O').map((p) => p.id);
+    if (phase === 'spacing') return item.movers.map((m) => m.id);
+    return [];
+  }
+  function toCourt(ev) {
+    const r = cv.getBoundingClientRect(), sx = cv.width / r.width, sy = cv.height / r.height;
+    return [((ev.clientX - r.left) * sx - PAD) / S - 7.5, ((ev.clientY - r.top) * sy - PAD) / S];
+  }
+  function tapAt(pt) {
+    const q = item;
+    if (q.mode === 'find') {
+      tapMark = pt; const d = Math.hypot(pt[0] - q.answer.xy[0], pt[1] - q.answer.xy[1]), ok = d <= q.answer.tolerance;
+      phase = 'shown'; cursor = -1;
+      overlay = { over: (P) => {
+        q.openness.forEach((o) => { line(o.xy, o.def_xy, 'rgba(255,255,255,.45)', [6, 6], 2); label(`${o.nearest} m`, (o.xy[0] + o.def_xy[0]) / 2, (o.xy[1] + o.def_xy[1]) / 2, C.white); });
+        ring(q.answer.xy, C.ok, q.answer.tolerance, [10, 7]); label(`most open: ${q.answer.player}`, q.answer.xy[0], q.answer.xy[1] - q.answer.tolerance - 0.35, C.ok);
+      } };
+      const fb = fbBlock(ok ? 'You found it.' : `Not quite: the advantage is ${q.answer.player}.`, ok ? C.ok : C.bad);
+      addP(fb, `Your tap is ${d.toFixed(1)} m from ${q.answer.player} (tolerance ${q.answer.tolerance} m).`);
+      addP(fb, q.explanation);
+      addH(fb, 'Nearest defender to each attacker (computed from the frame)');
+      const ul = document.createElement('ul'); fb.append(ul);
+      q.openness.forEach((o) => li(ul, `${o.id}: ${o.nearest} m (${o.by})${o.id === q.answer.player ? ' - most open' : ''}`));
+      if (q.holder) addP(fb, `${q.holder} has the ball and is not counted.`, 'src');
+      addSource(fb, q);
+      finish(ok, ok ? 1 : 0); draw(); setTimeout(() => { if (item === q && phase === 'shown') resolve(); }, 2600);
+    } else if (q.mode === 'pass') {
+      const f = frameAt(play, t); let best = null;
+      q.receivers.forEach((r) => { const p = f.P[r.id]; const d = Math.hypot(pt[0] - p[0], pt[1] - p[1]); if (d < 1.6 && (!best || d < best[0])) best = [d, r]; });
+      if (!best) { $('hint').textContent = 'Tap on a teammate.'; return; }
+      pickReceiver(best[1]);
+    }
+  }
+  function pickReceiver(r) {
+    const q = item; phase = 'shown'; cursor = -1;
+    const pz = frameAt(play, t).P[q.passer];
+    overlay = { over: (P) => {
+      q.receivers.forEach((x) => { line(pz, x.xy, x.viable ? C.ok : C.bad, x.viable ? [] : [10, 8], x.id === r.id ? 6 : 3); label(`${x.clear} m`, (pz[0] + x.xy[0]) / 2, (pz[1] + x.xy[1]) / 2, x.viable ? C.ok : '#ffb3aa'); if (!x.viable) ring(x.by_xy, C.bad, 0.7); });
+      ring(r.xy, r.grade === 'best' ? C.ok : r.grade === 'acceptable' ? C.warn : C.bad, 0.9);
+    } };
+    const ok = r.grade !== 'wrong';
+    const fb = fbBlock(r.grade === 'best' ? 'Best pass.' : r.grade === 'acceptable' ? 'Acceptable pass.' : 'That lane is closed.', r.grade === 'best' ? C.ok : r.grade === 'acceptable' ? C.warn : C.bad);
+    if (r.feedback) addP(fb, r.feedback);
+    addP(fb, q.explanation);
+    addH(fb, `Lanes from ${q.passer} (viable = no defender within ${q.lane_rule.clear_m} m of the pass, receiver ${q.lane_rule.receiver_open_m} m clear)`);
+    const ul = document.createElement('ul'); fb.append(ul);
+    q.receivers.forEach((x) => li(ul, `${x.id}: ${x.grade === 'best' ? 'BEST' : x.grade === 'acceptable' ? 'acceptable' : 'closed'} - lane clear ${x.clear} m (${x.by}), receiver open ${x.open} m`));
+    addSource(fb, q);
+    finish(ok, r.grade === 'best' ? 1 : r.grade === 'acceptable' ? 0.5 : 0); draw();
+    setTimeout(() => { if (item === q && phase === 'shown') resolve(); }, 2600);
+  }
+  // spacing
+  function spacingMetric(pts) { let s = 0; pts.forEach((a, i) => { s += Math.min(...pts.filter((_, j) => j !== i).map((b) => Math.hypot(a[0] - b[0], a[1] - b[1]))); }); return pts.length > 1 ? s / pts.length : 0; }
+  function checkSpacing() {
+    if (phase !== 'spacing') return; const q = item;
+    const user = q.movers.map((m) => override[m.id]);
+    const pos = q.movers.map((m, i) => { const d = Math.hypot(user[i][0] - m.ref[0], user[i][1] - m.ref[1]); return { d, s: Math.max(0, Math.min(1, 1 - (d - q.good_radius) / 4)) }; });
+    const um = spacingMetric([...Object.values(q.fixed), ...user]);
+    const score = Math.round(60 * pos.reduce((a, b) => a + b.s, 0) / pos.length + 40 * Math.min(1, um / q.ref_metric));
+    const ok = score >= 70; phase = 'shown'; $('btnCheck').classList.add('hidden');
+    const keep = {}; q.movers.forEach((m) => { keep[m.id] = override[m.id].slice(); });
+    overlay = { over: () => { q.movers.forEach((m) => { ring(m.ref, C.ok, q.good_radius, [10, 7]); arrow(keep[m.id], m.ref, C.ok, [8, 6]); label(`${m.id} in the play`, m.ref[0], m.ref[1] - q.good_radius - 0.35, C.ok); }); } };
+    const fb = fbBlock(`Spacing score ${score}/100`, ok ? C.ok : score >= 45 ? C.warn : C.bad);
+    addP(fb, `Your spacing: ${um.toFixed(2)} m (mean distance to the nearest teammate). The play: ${q.ref_metric} m. Start: ${q.start_metric} m.`);
+    q.movers.forEach((m, i) => addP(fb, `${m.id}: ${pos[i].d.toFixed(1)} m from the play's spot${pos[i].d <= q.good_radius ? ' - spot on' : ''}.`));
+    addP(fb, q.explanation); addP(fb, q.score_rule, 'src'); addSource(fb, q);
+    finish(ok, score / 100); draw();
+    setTimeout(() => { if (item === q && phase === 'shown') { override = {}; resolve(); } }, 2600);
+  }
+  $('btnCheck').addEventListener('click', checkSpacing);
+  cv.addEventListener('pointerdown', (ev) => {
+    if (!item) return; const pt = toCourt(ev);
+    if (phase === 'tap') { ev.preventDefault(); tapAt(pt); }
+    else if (phase === 'spacing') {
+      let best = null; for (const id in override) { const d = Math.hypot(pt[0] - override[id][0], pt[1] - override[id][1]); if (d < 1.4 && (!best || d < best[0])) best = [d, id]; }
+      if (best) { dragging = best[1]; cv.setPointerCapture(ev.pointerId); ev.preventDefault(); }
+    }
+  });
+  cv.addEventListener('pointermove', (ev) => { if (dragging && phase === 'spacing') { const pt = toCourt(ev); override[dragging] = [Math.max(-7.3, Math.min(7.3, pt[0])), Math.max(0.2, Math.min(Y1 - 0.2, pt[1]))]; draw(); } });
+  const endDrag = () => { dragging = null; };
+  cv.addEventListener('pointerup', endDrag); cv.addEventListener('pointercancel', endDrag);
+  // ---------------------------------------------------------------- transport
   function toggle() {
-    if (phase === 'question') return;
-    if (phase === 'ghost') { resolve(); return; }
-    if (play && t >= play.duration - 1e-3) { t = phase === 'resolve' ? DOC.questions[qi].t_question : (DOC.questions[qi].t_start || 0); }
-    playing = !playing; $('play').textContent = playing ? 'Pause' : 'Play'; last = performance.now();
+    if (!item) return;
+    if (phase === 'ghost') { const a = after; after = null; overlay = null; a(); return; }
+    if (['question', 'question2', 'tap', 'spacing'].includes(phase)) return;
+    if (t >= play.duration - 1e-3) t = phase === 'resolve' ? item.t_question : (item.t_start || 0);
+    playing = !playing; $('btnPlay').textContent = playing ? 'Pause' : 'Play'; last = performance.now();
   }
-
   function replay() {
-    if (phase === 'resolve' || answered) { t = Math.max(0, DOC.questions[qi].t_question - 2.5); playing = true; $('play').textContent = 'Pause'; last = performance.now(); return; }
-    setQuestion(qi);
+    if (!item) return;
+    if (item._done) { t = Math.max(0, item.t_question - 2.5); stopAt = null; playing = true; phase = 'resolve'; overlay = null; override = {}; $('btnPlay').textContent = 'Pause'; last = performance.now(); return; }
+    if (phase === 'stem') { t = item.t_start || 0; playing = true; last = performance.now(); }
   }
-
+  $('btnPlay').addEventListener('click', toggle); $('btnReplay').addEventListener('click', replay);
   function tick(now) {
-    if (phase === 'ghost' && now >= ghostUntil) resolve();
+    if (phase === 'ghost' && now >= overlayUntil && after) { const a = after; after = null; overlay = null; a(); }
     if (playing && play) {
       t += Math.min(0.05, (now - last) / 1000); last = now;
-      if (stopAt !== null && t >= stopAt) { t = stopAt; askNow(); }
-      if (t >= play.duration) { t = play.duration; playing = false; $('play').textContent = 'Play'; if (answered) $('next').disabled = false; }
+      if (stopAt !== null && t >= stopAt) {
+        t = stopAt; stopAt = null; playing = false;
+        if (after === 'follow') { after = null; askFollow(); } else askNow();
+      }
+      if (t >= play.duration) { t = play.duration; playing = false; $('btnPlay').textContent = 'Play'; }
       draw();
     } else last = now;
     requestAnimationFrame(tick);
   }
-
-  $('play').addEventListener('click', toggle);
-  $('replay').addEventListener('click', replay);
-  function nextQ() { const k = order.indexOf(qi); setQuestion(order[(k + 1) % order.length]); }
-  function setLevel(lv) {
-    level = lv; order = DOC.questions.map((q, i) => i).filter((i) => !lv || DOC.questions[i].difficulty === lv);
-    document.querySelectorAll('.lv').forEach((b) => b.classList.toggle('on', +b.dataset.lv === lv));
-    setQuestion(order[0]);
-  }
-  document.querySelectorAll('.lv').forEach((b) => b.addEventListener('click', () => setLevel(+b.dataset.lv)));
-  $('next').addEventListener('click', nextQ);
   document.addEventListener('keydown', (e) => {
+    if ($('vPlay').classList.contains('hidden') || !item) return;
     if (e.target.tagName === 'BUTTON' && (e.key === ' ' || e.key === 'Enter')) return;
+    const c = cands();
     if (e.key === ' ') { e.preventDefault(); toggle(); }
-    else if (['1', '2', '3'].includes(e.key)) { const o = DOC.questions[qi].options[+e.key - 1]; if (o) answer(o.id); }
+    else if (/^[1-6]$/.test(e.key)) { const b = $('opts').querySelectorAll('button')[+e.key - 1]; if (b && !b.disabled) b.click(); }
+    else if ((e.key === 'Tab' || e.key === 'ArrowRight' || e.key === 'ArrowLeft') && c.length && (phase === 'tap' || (phase === 'spacing' && (e.key === 'Tab' || cursor < 0)))) {
+      e.preventDefault(); cursor = (cursor + (e.key === 'ArrowLeft' || e.shiftKey ? c.length - 1 : 1)) % c.length; if (cursor < 0) cursor = 0; draw();
+    }
+    else if (phase === 'spacing' && cursor >= 0 && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
+      e.preventDefault(); const id = c[cursor], p = override[id]; const dx = e.key === 'ArrowLeft' ? -0.5 : e.key === 'ArrowRight' ? 0.5 : 0, dy = e.key === 'ArrowUp' ? -0.5 : e.key === 'ArrowDown' ? 0.5 : 0;
+      override[id] = [Math.max(-7.3, Math.min(7.3, p[0] + dx)), Math.max(0.2, Math.min(Y1 - 0.2, p[1] + dy))]; draw();
+    }
+    else if (e.key === 'Enter' && phase === 'tap' && cursor >= 0) { e.preventDefault(); const id = c[cursor]; const p = frameAt(play, t).P[id]; if (item.mode === 'find') tapAt([p[0], p[1]]); else pickReceiver(item.receivers.find((r) => r.id === id)); }
+    else if (e.key === 'Enter' && phase === 'spacing') { e.preventDefault(); checkSpacing(); }
     else if (e.key.toLowerCase() === 'r') replay();
-    else if (e.key.toLowerCase() === 'n' && !$('next').disabled) nextQ();
+    else if (e.key.toLowerCase() === 'n' && !$('btnNext').disabled) nextItem();
   });
-
-  function start(doc) { DOC = doc; setLevel(0); requestAnimationFrame(tick); }
+  // ---------------------------------------------------------------- boot
+  function start(doc) {
+    DOC = doc; Q = doc.questions; Q.forEach((q) => { byId[q.scenario_id] = q; });
+    window.E2AIQ = { dailyIds, version: doc.version, count: Q.length, state: () => JSON.parse(JSON.stringify(ST)), start: startSession, item: () => item && item.scenario_id, data: () => item, phase: () => phase,
+      answer: () => item && (item.answer || null), court: (x, y) => { const r = cv.getBoundingClientRect(); return [r.left + (PAD + (x + 7.5) * S) * r.width / cv.width, r.top + (PAD + y * S) * r.height / cv.height]; },
+      frameP: (id) => frameAt(play, t).P[id], skipToQuestion: () => { if (phase === 'stem') { t = item.t_question; stopAt = null; playing = false; askNow(); } } };
+    chips(); renderHome(); requestAnimationFrame(tick);
+  }
+  const raw = document.getElementById('data').textContent.trim();
   if (raw && raw !== '__SCENARIOS__') start(JSON.parse(raw));
-  else fetch('scenarios.json').then((r) => r.json()).then(start).catch(() => {
-    $('prompt').textContent = 'Could not load the scenarios. Serve this folder over http (python3 -m http.server) or use the built single file.';
-  });
+  else fetch('scenarios.json').then((r) => r.json()).then(start).catch(() => { $('dailyInfo').textContent = 'Could not load the scenarios. Serve this folder over http or use the built single file.'; });
 })();
 </script>
 </body>

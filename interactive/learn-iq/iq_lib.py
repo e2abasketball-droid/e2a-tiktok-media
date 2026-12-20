@@ -11,7 +11,7 @@ RIM = (0.0, 1.575)
 
 # ---- thresholds (documented in README; the UI shows the same numbers) ----
 PASS_LANE_CLEAR = 1.0      # m: a pass is viable if no defender is within this distance of the passing segment
-PASS_LANE_SKIP_END = 1.2   # m: the first/last 1.2 m of the segment are ignored (the passer's own defender / the catch)
+PASS_LANE_SKIP_END = 1.6   # m: the first/last 1.6 m of the segment are ignored (the passer's own defender / the catch)
 PASS_RECEIVER_OPEN = 1.2   # m: ...and the receiver's nearest defender is at least this far away
 FIND_TOLERANCE = 1.6       # m: a tap counts if it lands within this radius of the open player (shown after)
 FIND_MARGIN = 0.9          # m: the most open player must be clearly more open than the next one (else ambiguous)
@@ -19,7 +19,8 @@ SPACING_GOOD = 1.5         # m: a dragged player within this distance of the ref
 
 
 def load_episode(props_dir, ep):
-    e = json.load(open(os.path.join(props_dir, f'{ep}.json')))
+    with open(os.path.join(props_dir, f'{ep}.json')) as fh:
+        e = json.load(fh)
     return e.get('episode', e)
 
 
