@@ -6,10 +6,12 @@ voice is NOT touched: the fix fills the hole of the MUSIC only, the way a legato
 
   fill(t) = g * music(t - D)      added to the master inside the hole (raised-cosine ramps of --ramp s on both sides)
 
-  D  one beat (or the smallest beat multiple whose shifted window holds no hole): the pad sustain of the same bar, on the
-     same rhythmic grid (beat estimated from the bed envelope, --beat to force it).
+  D  0.3-1.6 s: the bed window D earlier must hold no hole and no transient (no drum hit moved off its beat), and the
+     0.25 s before it must sound like the 0.25 s before the hole (log-spectrum correlation): the same pad chord.
   g  the bed gain in the master around that moment (sidechain ducking + loudness gain), least squares of master vs music
-     over the music-only 10 ms frames within +-0.8 s (frames where master and music correlate >= 0.95 at lag 0).
+     over the music-only 10 ms frames within +-0.8 s (then +-2 s, +-4 s) (frames where master and music correlate >= 0.95).
+  cap  the filled hole is never louder than the quietest normal bed around it (10th percentile of the master's 10 ms
+     levels within +-3 s, holes excluded) minus 1 dB: a pause should sound like the other pauses, not like a swell.
 
 Nothing else changes: outside the windows the output PCM is identical to the decoded master; same length.
 
@@ -89,32 +91,74 @@ def click_score(x, t0, t1):
     return round(float(20 * np.log10(d[i0:i1].max() / base + 1e-12)), 1) if i1 > i0 else None
 
 
-def fix(master, music, dropouts, beat=None, ramp=0.06, pad=0.03, gmax=4.0):
+def spec(x, n=2048):
+    if len(x) < n:
+        x = np.pad(x, (0, n - len(x)))
+    fr = [np.abs(np.fft.rfft(x[i:i + n] * np.hanning(n))) for i in range(0, len(x) - n + 1, n // 2)]
+    return np.log10(np.mean(fr, 0)[:400] + 1e-9)          # 0-9.4 kHz
+
+
+def hf_crest(x):
+    x = x.astype(np.float64)
+    r = np.sqrt(np.mean(x ** 2)) + 1e-12
+    return float(np.abs(np.diff(x, 2)).max() / r)
+
+
+def choose_shift(music, menv, t0, t1, ramp, lo=0.3, hi=1.6, step=0.01, ctx_s=1.0, look=0.25, max_crest=8.0):
+    """Shift D for the fill: the bed window D earlier must hold no hole and no transient (drum hit) and sound like the
+    bed just before the hole (log-spectrum correlation of the 0.25 s before the hole with the 0.25 s before the source)."""
+    ctx = float(np.median(menv[max(0, int((t0 - ctx_s) / WIN)):int((t1 + ctx_s) / WIN)]))
+    ref = music[max(0, int((t0 - look) * SR)):int(t0 * SR)].astype(np.float64)
+    sr_ = spec(ref)
+    best, bestD = -2.0, None
+    for D in np.arange(lo, hi + 1e-9, step):
+        s0, s1 = t0 - D - ramp, t1 - D + ramp
+        if s0 - look < 0:
+            break
+        seg = menv[int(s0 / WIN):int(s1 / WIN)]
+        if not len(seg) or seg.min() < ctx - 10:
+            continue
+        src = music[int(s0 * SR):int(s1 * SR)]
+        if hf_crest(src) > max_crest:          # a sustained pad sits at 3-5; a drum hit or pluck attack at 12-20
+            continue
+        c = float(np.corrcoef(sr_, spec(music[int((t0 - D - look) * SR):int((t0 - D) * SR)].astype(np.float64)))[0, 1])
+        if c > best:
+            best, bestD = c, round(float(D), 3)
+    return bestD
+
+
+def bed_reference(menv_master, t0, t1, span=3.0, floor=-55.0):
+    """Quietest normal level of the master around the hole (10th percentile of the 10 ms levels within +-span s, holes
+    excluded): a pause with the bed playing. The fill must not be louder than this."""
+    a, b = max(0, int((t0 - span) / WIN)), int((t1 + span) / WIN)
+    seg = menv_master[a:b]
+    seg = seg[seg > floor]
+    return float(np.percentile(seg, 10)) if len(seg) else None
+
+
+def fix(master, music, dropouts, beat=None, ramp=0.06, pad=0.03, gmax=4.0, spans=(0.8, 2.0, 4.0), headroom=1.0):
     y = master.astype(np.float64).copy()
     menv = env_db(music)
+    xenv = env_db(master)
     beat = beat or estimate_beat(music)
     out = []
     for d in dropouts:
         t0, t1 = d['t'] - pad, d['end'] + pad
-        g, used = music_gain(master, music, d['t'], d['end'])
+        g, used, span = None, 0, None
+        for sp in spans:                     # widen the search for music-only frames when the hole sits between words
+            g, used = music_gain(master, music, d['t'], d['end'], span=sp)
+            if g is not None and 0 < g < gmax:
+                span = sp
+                break
         rec = {'t': d['t'], 'end': d['end'], 'beat_s': round(beat, 4), 'gain': None if g is None else round(float(g), 4),
-               'frames_used': used}
-        if g is None or not (0 < g < gmax):
+               'frames_used': used, 'gain_span_s': span}
+        if span is None:
             rec['status'] = 'skipped: no music-only frames to measure the bed gain'
             out.append(rec)
             continue
-        ctx = float(np.median(menv[max(0, int(t0 / WIN) - 100):int(t1 / WIN) + 100]))
-        D = None
-        for k in range(1, 9):
-            s0, s1 = t0 - k * beat - ramp, t1 - k * beat + ramp
-            if s0 < 0:
-                break
-            seg = menv[int(s0 / WIN):int(s1 / WIN)]
-            if len(seg) and seg.min() > ctx - 10:
-                D = k * beat
-                break
+        D = choose_shift(music, menv, t0, t1, ramp)
         if D is None:
-            rec['status'] = 'skipped: no hole-free bed window one to eight beats earlier'
+            rec['status'] = 'skipped: no hole-free, transient-free bed window 0.3-1.6 s earlier'
             out.append(rec)
             continue
         i0, i1 = int(t0 * SR), int(t1 * SR)
@@ -123,8 +167,19 @@ def fix(master, music, dropouts, beat=None, ramp=0.06, pad=0.03, gmax=4.0):
         fill = np.zeros(b - a)
         src = music[a - sh:b - sh].astype(np.float64)
         fill[:len(src)] = src
-        y[a:b] += g * w[a:b] * fill
-        rec.update({'shift_s': round(D, 4), 'window': [round(a / SR, 3), round(b / SR, 3)], 'status': 'filled'})
+        fill *= g * w[a:b]
+        # level cap: the filled hole may not be louder than the quietest normal bed around it (minus headroom)
+        ref = bed_reference(xenv, d['t'], d['end'])
+        core = fill[i0 - a:i1 - a]
+        lvl = float(20 * np.log10(np.sqrt(np.mean(core ** 2)) + 1e-12)) if len(core) else -120.0
+        scale = 1.0
+        if ref is not None and lvl > ref - headroom:
+            scale = 10 ** ((ref - headroom - lvl) / 20)
+            fill *= scale
+        y[a:b] += fill
+        rec.update({'shift_s': round(D, 4), 'window': [round(a / SR, 3), round(b / SR, 3)], 'status': 'filled',
+                    'bed_ref_db': None if ref is None else round(ref, 1), 'fill_db': round(lvl + 20 * np.log10(scale), 1),
+                    'cap_scale_db': round(20 * np.log10(scale), 1)})
         out.append(rec)
     return y.astype(np.float32), out
 
@@ -143,6 +198,8 @@ def main():
     ap.add_argument('--end', type=float)
     ap.add_argument('--only', type=float, nargs='*', help='fix only the dropouts that start at these seconds (+-0.05)')
     ap.add_argument('--beat', type=float)
+    ap.add_argument('--lag-window', type=float, nargs=2, default=[0.3, 2.4],
+                    help='music-only stretch (intro card, before the first word) used to measure the bed delay')
     ap.add_argument('--out', required=True)
     ap.add_argument('--report')
     a = ap.parse_args()
@@ -150,7 +207,7 @@ def main():
     mu = load(a.music)
     if len(mu) < len(m):
         mu = np.concatenate([mu, np.zeros(len(m) - len(mu), np.float32)])
-    lag, lag_corr = estimate_lag(m, mu)
+    lag, lag_corr = estimate_lag(m, mu, *a.lag_window)
     if lag > 0:
         mu = np.concatenate([np.zeros(lag, np.float32), mu])
     elif lag < 0:
@@ -164,10 +221,10 @@ def main():
         drops = find_dropouts(env_db(m), start_s=a.start, end_s=a.end)
     if a.only:
         drops = [d for d in drops if any(abs(d['t'] - t) <= 0.05 for t in a.only)]
-    # adjacent runs (< 0.25 s apart) are one hole: merge
+    # adjacent runs (< 0.12 s apart: a blip inside one hole) are one hole: merge
     merged = []
     for d in sorted(drops, key=lambda d: d['t']):
-        if merged and d['t'] - merged[-1]['end'] < 0.25:
+        if merged and d['t'] - merged[-1]['end'] < 0.12:
             merged[-1]['end'] = d['end']
         else:
             merged.append(dict(t=d['t'], end=d['end']))

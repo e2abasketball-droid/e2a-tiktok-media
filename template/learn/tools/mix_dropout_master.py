@@ -9,11 +9,12 @@ re-encoded once (AAC-LC, same rate / channels, 320 kb/s: 256 kb/s raised the tru
   python3 learn/tools/mix_dropout_master.py --master in.mp4 --music public/e2alNNN/music.mp3 --props props.json \
       --out-dir /mnt/.../E2AL-NNN --name E2AL-NNN_..._V3.mp4 [--work /tmp/w]
 """
-import argparse, hashlib, json, os, re, subprocess, sys
+import argparse, hashlib, json, os, re, shutil, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mix_dropout_audit import load, env_db, find_dropouts, words_of, SR  # noqa: E402
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
+PART = 400 * 1024 * 1024
 
 
 def run(cmd, **kw):
@@ -62,13 +63,17 @@ def main():
     W = lambda f: os.path.join(a.work, f)
     py = sys.executable
     run([py, os.path.join(TOOLS, 'mix_dropout_audit.py'), a.master, '--music', a.music, '--props', a.props, '--json', W('audit_before.json')])
+    first = words_of(a.props)[0]['start']
     run([py, os.path.join(TOOLS, 'mix_dropout_fix.py'), '--master', a.master, '--music', a.music, '--audit', W('audit_before.json'),
-         '--out', W('fixed.wav'), '--report', W('fix.json')])
+         '--out', W('fixed.wav'), '--report', W('fix.json'), '--lag-window', '0.3', f'{max(0.8, min(2.4, first - 0.15)):.3f}'])
     fixrep = json.load(open(W('fix.json')))
     pin = probe(a.master)
     ast = [s for s in pin['streams'] if s['codec_type'] == 'audio'][0]
-    out_mp4 = os.path.join(a.out_dir, a.name)
-    run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', a.master, '-i', W('fixed.wav'), '-map', '0:v:0', '-map', '1:a:0',
+    final_mp4 = os.path.join(a.out_dir, a.name)
+    out_mp4 = W(a.name)       # built on local disk (the project folder is a network mount: +faststart rewrites fail there)
+    # the decoded PCM is longer than the AAC stream's edit list (encoder padding): trim the new audio to the old stream
+    # duration so the container duration stays identical
+    run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', a.master, '-t', str(ast['duration']), '-i', W('fixed.wav'), '-map', '0:v:0', '-map', '1:a:0',
          '-c:v', 'copy', '-c:a', 'aac', '-b:a', a.bitrate, '-ar', str(ast['sample_rate']), '-ac', str(ast['channels']),
          '-map_metadata', '0', '-movflags', '+faststart', out_mp4])
     run([py, os.path.join(TOOLS, 'mix_dropout_audit.py'), out_mp4, '--props', a.props, '--json', W('audit_after.json')])
@@ -105,8 +110,38 @@ def main():
         'fix': fixrep, 'clips': clips,
     }
     ev['video_stream_identical'] = ev['video_md5_in'] == ev['video_md5_out']
+    size = os.path.getsize(out_mp4)
+    if size <= PART:
+        shutil.copyfile(out_mp4, final_mp4)
+        ev['sha256_delivered_copy'] = sha256(final_mp4)
+        ev['delivered_parts'] = None
+    else:
+        # the project folder stops writing a file at 500 MiB: deliver byte parts + the join command
+        parts, h = [], hashlib.sha256()
+        with open(out_mp4, 'rb') as f:
+            k = 1
+            while True:
+                b = f.read(PART)
+                if not b:
+                    break
+                pp = f'{final_mp4}.part{k:02d}'
+                with open(pp, 'wb') as g:
+                    g.write(b)
+                parts.append(os.path.basename(pp))
+                k += 1
+        for pp in parts:
+            with open(os.path.join(a.out_dir, pp), 'rb') as g:
+                for b in iter(lambda: g.read(1 << 20), b''):
+                    h.update(b)
+        ev['sha256_delivered_copy'] = h.hexdigest()
+        ev['delivered_parts'] = parts
+        open(os.path.join(a.out_dir, 'JOIN_PARTS.txt'), 'w').write(
+            f"cat {' '.join(parts)} > {a.name}\nsha256sum {a.name}   # expected {ev['sha256_out']}\n")
+    ev['delivered_copy_ok'] = ev['sha256_delivered_copy'] == ev['sha256_out']
+    if ev['delivered_copy_ok']:
+        os.remove(out_mp4)
     json.dump(ev, open(os.path.join(a.out_dir, 'evidence.json'), 'w'), indent=1)
-    print(json.dumps({k: ev[k] for k in ('master_out', 'video_stream_identical', 'duration_in', 'duration_out', 'loudness_in',
+    print(json.dumps({k: ev[k] for k in ('master_out', 'video_stream_identical', 'delivered_copy_ok', 'duration_in', 'duration_out', 'loudness_in',
                                           'loudness_out', 'audio_lag_samples_out_vs_in', 'null_snr_outside_fixes_db')}, indent=1))
     print('dropouts before', len(ev['audit_before']), 'after', len(ev['audit_after']))
 
