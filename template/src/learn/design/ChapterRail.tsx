@@ -1,9 +1,10 @@
-// P05 CHAPTER RAIL (educational interface). Problem: chapter position is shown by (a) a 6 px progress line at the bottom
-// (= 1.2 CSS px inline on a phone: invisible) and (b) a chapter tag that fades after a few seconds. On a 7-8 minute lesson the
-// learner loses "where am I / how much is left in this part".
-// Solution: one persistent top-left rail built from the episode's own 'chapter' items: numbered segments (done = deep gold,
-// current = gold filling with the chapter's progress, next = outline), and the current chapter title next to it. 12 px high
-// segments (2.4 CSS px inline, 4.3 px landscape) + 30 px title. Hidden under full-screen cards. Replaces 'tag' + 'progress'.
+// P05 CHAPTER RAIL (educational interface). Problem: the chapter tag is on screen ~90-95 % of the time (measured: 004 399 of
+// 418 s) but only says WHICH chapter; WHERE the learner is in the lesson is shown by a 6 px progress line at the bottom
+// (= 1.2 CSS px inline on a phone: invisible) and "how much of this part is left" by nothing. On a 7-8 minute lesson
+// that is the information a learner uses to decide to keep watching.
+// Solution: the tag upgraded into one top-left rail built from the episode's own 'chapter' items: number + title (Anton 34 px)
+// + "n/total", and numbered segments (done = deep gold, current = gold filling with the chapter's progress, next = dim).
+// 12 px segments (2.4 CSS px inline, 4.3 px landscape). Hidden under full-screen cards. Replaces 'tag' + 'progress'.
 import React from 'react';
 import {useCurrentFrame, useVideoConfig} from 'remotion';
 import type {LearnItem} from '../E2ALearn';

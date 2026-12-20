@@ -3,10 +3,11 @@
 import fs from 'node:fs';
 import {clockAt, layoutShots, projector} from '../clock.ts';
 import {posAt} from '../../../tactical/play.ts';
+import {adaptTo916} from '../transforms.ts';
 
 const [file, ts, Ws, Hs] = process.argv.slice(2);
 const props = JSON.parse(fs.readFileSync(file, 'utf8'));
-const ep = props.episode;
+const ep = process.env.VERTICAL ? adaptTo916(props.episode) : props.episode;
 const t = parseFloat(ts);
 const W = parseInt(Ws ?? '1920'), H = parseInt(Hs ?? '1080');
 const laid = layoutShots(ep);

@@ -62,9 +62,9 @@ export const useDesignedEpisode = (episode: Record<string, unknown>, d: DesignCo
   }, [episode, d, vertical]);
 
 /** 3D layer with the optional freeze filter (needs the clock, so it is its own component) */
-const Picture: React.FC<{ep: EpisodeLike; freeze?: FreezeOpts}> = ({ep, freeze}) => {
+const Picture: React.FC<{ep: EpisodeLike; freeze?: FreezeOpts; learn: LearnItem[]}> = ({ep, freeze, learn}) => {
   const ck = useLearnClock(ep);
-  const f = freeze ? activeFreeze(ck, freeze) : null;
+  const f = freeze ? activeFreeze(ck, freeze, learn as never, ck.t) : null;
   return (
     <>
       <AbsoluteFill style={{filter: freezeFilter(f, freeze) || undefined}}>
@@ -84,7 +84,7 @@ export const E2ALearnDesign: React.FC<DesignProps> = ({episode, learn, design = 
   const items = learn.filter((s) => !hide.has(s.type));
   return (
     <AbsoluteFill style={{background: C.navy}}>
-      <Picture ep={ep} freeze={on(design.freeze)} />
+      <Picture ep={ep} freeze={on(design.freeze)} learn={learn} />
       {on(design.spotlight) && <FocusSpotlight episode={ep} opts={on(design.spotlight)} />}
       {!design.noLearn && <LearnLayer items={items} plays={(ep as any).plays ?? {}} />}
       {on(design.chapterRail) && <ChapterRail items={learn} opts={on(design.chapterRail)} />}
@@ -105,7 +105,7 @@ export const E2ALearnVertical: React.FC<DesignProps> = ({episode, learn, design 
   const ep = useDesignedEpisode(episode, design, true);
   return (
     <AbsoluteFill style={{background: C.navy}}>
-      <Picture ep={ep} freeze={on(design.freeze) ?? {}} />
+      <Picture ep={ep} freeze={on(design.freeze) ?? {}} learn={learn} />
       {on(design.spotlight) && <FocusSpotlight episode={ep} opts={on(design.spotlight)} />}
       <VerticalTitle episode={ep} learn={learn} />
       <ChapterRail items={learn} opts={{layout: 'v', titleSize: 34}} />

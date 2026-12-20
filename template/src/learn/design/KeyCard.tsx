@@ -29,9 +29,9 @@ export const KeyCard: React.FC<{items: LearnItem[]; opts?: KeyCardOpts}> = ({ite
         return (
           <div key={i} data-qc="keyCard" style={{position: 'absolute', ...pos, opacity: o, transform: `translateX(${(1 - easeOut(age / 0.45)) * (right ? 40 : -40)}px)`}}>
             <div style={{background: `rgba(${C.navyRgb},0.92)`, borderTop: `5px solid ${C.gold}`, padding: '26px 30px 12px', boxShadow: '0 12px 40px rgba(0,0,0,0.4)'}}>
-              <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 18}}>
-                <div style={{font: `400 ${Math.round(size * 1.05)}px/1.05 ${F.display}`, color: C.gold, letterSpacing: 1.5, textTransform: 'uppercase'}}>{s.heading}</div>
-                {s.items.length > 1 && <div style={{font: `800 24px/1 ${F.body}`, color: 'rgba(255,255,255,0.8)', letterSpacing: 2, fontVariantNumeric: 'tabular-nums'}}>{Math.max(0, curK + 1)}/{s.items.length}</div>}
+              <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 18, marginBottom: 18}}>
+                <div style={{font: `400 ${Math.round(size * 1.05)}px/1.05 ${F.display}`, color: C.gold, letterSpacing: 1.5, textTransform: 'uppercase', flex: 1}}>{s.heading}</div>
+                {s.items.length > 1 && <div style={{font: `800 24px/1 ${F.body}`, color: 'rgba(255,255,255,0.8)', letterSpacing: 2, fontVariantNumeric: 'tabular-nums', flex: 'none'}}>{Math.max(0, curK + 1)}/{s.items.length}</div>}
               </div>
               {s.items.map((it, k) => {
                 const a = t - it.at;

@@ -49,6 +49,11 @@ def main():
         out['focus_mean_L'] = round(float(L[disc].mean()), 4)
         out['border_mean_L'] = round(float(L[band].mean()), 4)
         out['focus_over_border'] = round(float(L[disc].mean() / max(1e-6, L[band].mean())), 2)
+        rr = (xx - cx) ** 2 + (yy - cy) ** 2
+        hb = (p['bodyPx'] * sc) ** 2
+        ann = (rr >= 2.25 * hb) & (rr <= 12.25 * hb)
+        out['annulus_mean_L'] = round(float(L[ann].mean()), 4)
+        out['focus_over_annulus'] = round(float(L[disc].mean() / max(1e-6, L[ann].mean())), 2)
     print(json.dumps(out))
 
 if __name__ == '__main__':

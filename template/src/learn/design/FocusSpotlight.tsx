@@ -27,5 +27,5 @@ export const FocusSpotlight: React.FC<{episode: EpisodeLike; opts?: SpotlightOpt
   const bot = playerScreen(ck.project, ck.play, tgt.player, ck.pt, 0.0);
   if (!c || !c.visible || !top || !bot) return null;
   const hPx = Math.max(60, Math.abs(bot.y - top.y));
-  return <FocusVignette x={c.x} y={c.y} age={ck.lt - tgt.from} dur={tgt.to - tgt.from} r={hPx * (opts.radiusK ?? 1.7)} strength={opts.strength ?? 0.5} />;
+  return <FocusVignette x={c.x} y={c.y} age={ck.lt - tgt.from} dur={tgt.to - tgt.from} r={hPx * (opts.radiusK ?? 1.0)} strength={opts.strength ?? 0.4} />;
 };

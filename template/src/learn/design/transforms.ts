@@ -14,7 +14,9 @@ const clone = <X,>(x: X): X => JSON.parse(JSON.stringify(x));
 
 // ------------------------------------------------------------------ P04 split A/B
 export type SplitSpec = {shot: string; play: string; ratio?: number; /** multiply both cameras' distance (half-width views need ~1.35) */ distK?: number;
-  /** keep the left view's ov3 (default true); the right view gets `ov3B` */ keepOv3?: boolean; ov3B?: any[]};
+  /** keep the left view's ov3 (default true); the right view gets `ov3B` */ keepOv3?: boolean; ov3B?: any[];
+  /** keep the shot's 2D screen pins (default false: the engine projects them with the FULL-frame camera, so in a split they
+   *  land on the wrong half; seen in the 004 test, 'LATE' pin over view B) */ keepPins?: boolean};
 export const splitShots = <E extends EpisodeLike>(ep: E, specs: SplitSpec[] = []): E => {
   if (!specs.length) return ep;
   const out = clone(ep);
@@ -25,6 +27,7 @@ export const splitShots = <E extends EpisodeLike>(ep: E, specs: SplitSpec[] = []
     const cam = (shot.camera as any[]).map((c) => (c.rig?.type === 'orbit' ? {...c, rig: {...c.rig, dist: c.rig.dist * k}} : c));
     shot.camera = cam;
     if (sp.keepOv3 === false) shot.ov3 = [];
+    if (!sp.keepPins && shot.screen) shot.screen = (shot.screen as any[]).filter((x) => x.type !== 'pin');
     shot.split = {play: sp.play, remap: shot.remap, camera: cam, dir: 'h', ratio: sp.ratio ?? 0.5, seam: 'brand', ov3: sp.ov3B ?? []};
   }
   return out;
