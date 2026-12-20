@@ -1,0 +1,20 @@
+{
+ "client_id": "DEMO_ACADEMY_SH",
+ "is_demo": true,
+ "name": "Saltmere Harbour Academy",
+ "short": "SHA",
+ "primary": "#F2F5F7",
+ "secondary": "#1B5E78",
+ "ink": "#10232E",
+ "defence": "#4F6470",
+ "error": "#B83A2E",
+ "display": "Anton, Impact, sans-serif",
+ "body": "Inter, Arial, sans-serif",
+ "language": "en",
+ "producer_credit": true,
+ "app_name": "Harbour Academy Coaches",
+ "tagline": "Fictional demo academy: not a real organisation",
+ "crest": "DEMO_ACADEMY_SH_crest.svg",
+ "kit": {"home": {"shirt": "#FFFFFF", "shorts": "#1B5E78", "trim": "#1B5E78", "number": "#1B5E78"},
+         "away": {"shirt": "#1B5E78", "shorts": "#10232E", "trim": "#9CC7D6", "number": "#FFFFFF"}}
+}

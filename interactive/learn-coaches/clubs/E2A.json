@@ -1,0 +1,20 @@
+{
+ "client_id": "E2A",
+ "is_demo": false,
+ "name": "E2A Basketball",
+ "short": "E2A",
+ "primary": "#0B1C3D",
+ "secondary": "#C9A24D",
+ "ink": "#FFFFFF",
+ "defence": "#FFFFFF",
+ "error": "#E5483A",
+ "display": "Anton, Impact, sans-serif",
+ "body": "Inter, Arial, sans-serif",
+ "language": "en",
+ "producer_credit": false,
+ "app_name": "E2A Learn Coaches",
+ "tagline": "More than a game",
+ "crest": null,
+ "kit": {"home": {"shirt": "#0B1C3D", "shorts": "#0B1C3D", "trim": "#C9A24D", "number": "#FFFFFF"},
+         "away": {"shirt": "#FFFFFF", "shorts": "#FFFFFF", "trim": "#C9A24D", "number": "#0B1C3D"}}
+}

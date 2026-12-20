@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Brindlewood Foxes crest (fictional demo club)">
+  <circle cx="60" cy="60" r="56" fill="#2B1B3F" stroke="#F07A3A" stroke-width="6"/>
+  <circle cx="60" cy="60" r="44" fill="none" stroke="#FBF6EF" stroke-width="2" stroke-dasharray="4 5"/>
+  <path d="M30 34 L46 52 L60 46 L74 52 L90 34 L86 66 L60 94 L34 66 Z" fill="#F07A3A"/>
+  <path d="M46 66 L60 94 L74 66 L60 74 Z" fill="#FBF6EF"/>
+  <circle cx="50" cy="62" r="3.5" fill="#2B1B3F"/>
+  <circle cx="70" cy="62" r="3.5" fill="#2B1B3F"/>
+</svg>

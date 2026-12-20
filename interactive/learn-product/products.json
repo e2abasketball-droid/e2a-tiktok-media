@@ -1,0 +1,376 @@
+{
+ "schema": "e2a.learn.products/v1",
+ "status": "PROPOSAL (internal). No prices, no sales, no billing provider. Nothing here is launched.",
+ "products": [
+  {
+   "id": "players",
+   "name": "E2A Learn Players",
+   "tagline": "Learn European basketball the way coaches teach it",
+   "target_user": "Players aged ~13+ (and their parents), club and school players who want to understand the game, not only play it.",
+   "problem": "Most player content is highlights or drills without the why; players rarely get structured, level-appropriate lessons on reads and team concepts.",
+   "value": "Short structured masterclasses with chapters, a learning sheet, self-check questions and a personal path by level and position.",
+   "essentials": [
+    {
+     "feature": "Catalog of masterclasses with chapters and search",
+     "evidence": [
+      "interactive/learn-platform/index.html",
+      "docs/e2a-learn/E2A_LEARN_REGISTRY.json",
+      "docs/e2a-learn/pilot-resources/chapters.json"
+     ],
+     "state": "prototype"
+    },
+    {
+     "feature": "Lesson pack: learning sheet, 3 drills, 5 questions",
+     "evidence": [
+      "docs/e2a-learn/pilot-resources/out/lessons.json"
+     ],
+     "state": "11 of 60 lessons, coach review pending"
+    },
+    {
+     "feature": "Personal starting path from onboarding",
+     "evidence": [
+      "interactive/learn-product/index.html"
+     ],
+     "state": "prototype"
+    },
+    {
+     "feature": "Progress saved per player",
+     "evidence": [
+      "interactive/learn-platform/index.html"
+     ],
+     "state": "browser-only prototype (localStorage)"
+    }
+   ],
+   "premium": [
+    "Full library (free tier = a sample of lessons)",
+    "Basketball IQ trainer levels",
+    "Downloadable drill sheets",
+    "Certificates per path (needs coach-approved assessments)"
+   ],
+   "dependencies": [
+    "Owner approval of the 60 masters",
+    "Coach review of lesson packs",
+    "Video hosting with access control",
+    "Accounts + entitlements (ARCHITECTURE.md)"
+   ],
+   "cost": {
+    "weeks": "6-9",
+    "assumptions": "1 full-stack developer; reuse of the platform prototype UI; managed auth and video hosting; content already produced"
+   },
+   "mvp": [
+    "Accounts (player / parent consent for minors)",
+    "Catalog + lesson view with protected video streaming",
+    "11+ reviewed lesson packs",
+    "Progress sync",
+    "Free sample vs full access entitlement"
+   ],
+   "pending": [
+    "Owner approval of masters (none approved)",
+    "Coach review of 11 lessons; 49 lessons without a pack",
+    "Privacy policy and minors' consent",
+    "Hosting decision",
+    "Pricing decision (TBD)"
+   ]
+  },
+  {
+   "id": "coaches",
+   "name": "E2A Learn Coaches",
+   "tagline": "Teach the concepts, plan the session, track who has it",
+   "target_user": "Youth and amateur coaches (club, school, academy) who coach one or two teams.",
+   "problem": "Coaches have little time to turn video into practice plans and no simple way to see which players have understood a concept.",
+   "value": "Assign lessons, run short assessments, see mastered vs pending concepts, and export a ready session plan built from real drills.",
+   "essentials": [
+    {
+     "feature": "Coach dashboard: players, groups, mastery by concept",
+     "evidence": [
+      "interactive/learn-coaches/index.html"
+     ],
+     "state": "prototype with DEMO data"
+    },
+    {
+     "feature": "Assign lessons/videos to team or group",
+     "evidence": [
+      "interactive/learn-coaches/index.html"
+     ],
+     "state": "prototype"
+    },
+    {
+     "feature": "Assessment builder from the item bank",
+     "evidence": [
+      "interactive/learn-coaches/index.html",
+      "docs/e2a-learn/pilot-resources/out/lessons.json"
+     ],
+     "state": "prototype (simulated results)"
+    },
+    {
+     "feature": "Session planner with printable export",
+     "evidence": [
+      "interactive/learn-coaches/index.html"
+     ],
+     "state": "prototype"
+    },
+    {
+     "feature": "Season plan week by week",
+     "evidence": [
+      "interactive/learn-coaches/index.html"
+     ],
+     "state": "prototype"
+    }
+   ],
+   "premium": [
+    "Unlimited teams/players",
+    "Custom assessments and season templates",
+    "Rule-based recommendations",
+    "Drill diagrams editor / playbook export"
+   ],
+   "dependencies": [
+    "Players product (players must have accounts to receive assignments)",
+    "Concept/assessment content (docs/e2a-learn/content, V004 content workstream)",
+    "Coach review of drills"
+   ],
+   "cost": {
+    "weeks": "8-12",
+    "assumptions": "on top of the Players MVP; 1 developer; same backend; data model in ARCHITECTURE.md; no native apps"
+   },
+   "mvp": [
+    "Coach account + 1 team + invite players",
+    "Assign lesson, see completion",
+    "Lesson quiz results per player",
+    "Session plan export (PDF/print)"
+   ],
+   "pending": [
+    "Real assessments with pass marks reviewed by a coach",
+    "Player invitation flow with minors' consent",
+    "Recommendation thresholds validated by coaches"
+   ]
+  },
+  {
+   "id": "iq",
+   "name": "E2A Basketball IQ",
+   "tagline": "Freeze the play. Make the read.",
+   "target_user": "Players and coaches who want decision-making practice; also a lightweight entry product.",
+   "problem": "Players learn plays but not reads; few tools test decisions on a real play at the moment it matters.",
+   "value": "Scenario questions frozen at the decision moment of real E2A plays, validated against the play data, with levels and explanations.",
+   "essentials": [
+    {
+     "feature": "Scenario trainer (15 questions, 3 levels)",
+     "evidence": [
+      "interactive/learn-iq/index.html",
+      "interactive/learn-iq/scenarios.json"
+     ],
+     "state": "prototype, coach review pending"
+    },
+    {
+     "feature": "Every question validated against the play",
+     "evidence": [
+      "interactive/learn-iq/build_scenarios.py"
+     ],
+     "state": "built (--selftest)"
+    },
+    {
+     "feature": "Link from each question to its masterclass",
+     "evidence": [
+      "interactive/learn-platform/build.py"
+     ],
+     "state": "prototype"
+    }
+   ],
+   "premium": [
+    "Larger question bank and streaks",
+    "Team leaderboards (coach view)",
+    "Position-specific packs"
+   ],
+   "dependencies": [
+    "More validated scenarios (switch, X-out, full transition defence are missing clips)",
+    "Accounts for progress"
+   ],
+   "cost": {
+    "weeks": "3-5",
+    "assumptions": "standalone web app reusing the existing renderer; backend shared with Players"
+   },
+   "mvp": [
+    "30+ reviewed questions",
+    "Progress and levels per account",
+    "Share-free (no social posting) results page"
+   ],
+   "pending": [
+    "Coach review of the 15 questions",
+    "More validated plays",
+    "Decide free vs paid split"
+   ]
+  },
+  {
+   "id": "teams",
+   "name": "E2A Learn Teams",
+   "tagline": "One education programme for the whole club, in the club's colours",
+   "target_user": "Club or academy directors and technical coordinators managing several teams and coaches.",
+   "problem": "Clubs want a shared playing language across age groups but have no common curriculum or visibility across teams.",
+   "value": "Club-wide seats, a common season curriculum, cross-team progress and a white-label app with the club's crest and colours.",
+   "essentials": [
+    {
+     "feature": "White-label themes from one brand file",
+     "evidence": [
+      "interactive/learn-coaches/clubs/DEMO_CLUB_QK.json",
+      "interactive/learn-coaches/build.py"
+     ],
+     "state": "prototype (3 fictional demo clubs)"
+    },
+    {
+     "feature": "Teams, groups and coach roles",
+     "evidence": [
+      "interactive/learn-coaches/index.html",
+      "docs/e2a-learn/product/ARCHITECTURE.md"
+     ],
+     "state": "prototype + design"
+    },
+    {
+     "feature": "Seats and licences model",
+     "evidence": [
+      "docs/e2a-learn/product/ARCHITECTURE.md"
+     ],
+     "state": "design only"
+    }
+   ],
+   "premium": [
+    "Custom domain and branded app (later)",
+    "Club curriculum builder",
+    "Cross-team reports for directors",
+    "3D white-label video intros (lab branch claude/project-thread-r27ykq)"
+   ],
+   "dependencies": [
+    "Coaches product",
+    "Multi-tenant backend (tenant per club)",
+    "Written authorisation for any real club name/logo",
+    "Contracts/terms"
+   ],
+   "cost": {
+    "weeks": "10-16",
+    "assumptions": "after Coaches MVP; multi-tenancy, admin console, seat management; billing integration excluded until approved"
+   },
+   "mvp": [
+    "Club admin console: teams, coaches, seats",
+    "Club theme (colours + authorised logo)",
+    "Club curriculum = shared season plan",
+    "Director report"
+   ],
+   "pending": [
+    "Owner decision on B2B offer",
+    "Legal: data processing agreement for clubs, minors",
+    "No real club may be shown without written authorisation"
+   ]
+  }
+ ],
+ "roles": [
+  "player",
+  "coach",
+  "club"
+ ],
+ "goals": [
+  {
+   "id": "zones",
+   "label": "Attack and play zone defence",
+   "keywords": [
+    "zone"
+   ]
+  },
+  {
+   "id": "pnr",
+   "label": "Pick and roll and handoffs",
+   "keywords": [
+    "pick and roll",
+    "short roll",
+    "handoff",
+    "spain"
+   ]
+  },
+  {
+   "id": "defense",
+   "label": "Team and individual defence",
+   "keywords": [
+    "defense",
+    "defensive",
+    "closeout",
+    "help"
+   ]
+  },
+  {
+   "id": "offense",
+   "label": "Spacing and offensive principles",
+   "keywords": [
+    "spacing",
+    "attack",
+    "offense",
+    "offensive"
+   ]
+  },
+  {
+   "id": "transition",
+   "label": "Transition",
+   "keywords": [
+    "transition"
+   ]
+  },
+  {
+   "id": "iq",
+   "label": "Read the game (Basketball IQ)",
+   "keywords": []
+  }
+ ],
+ "tiers": [
+  {
+   "id": "free",
+   "name": "Players Free",
+   "for": "players",
+   "price": "Free sample (TBD)",
+   "features": [
+    "Sample lessons",
+    "Personal starting path",
+    "Some IQ questions"
+   ]
+  },
+  {
+   "id": "plus",
+   "name": "Players Plus",
+   "for": "players",
+   "price": "TBD",
+   "features": [
+    "Full library",
+    "All lesson packs",
+    "Full IQ trainer",
+    "Progress across devices"
+   ],
+   "includes": [
+    "free"
+   ]
+  },
+  {
+   "id": "coach",
+   "name": "Coaches",
+   "for": "coaches",
+   "price": "TBD",
+   "features": [
+    "Teams and groups",
+    "Assign and assess",
+    "Session and season planner"
+   ],
+   "includes": [
+    "plus"
+   ]
+  },
+  {
+   "id": "club",
+   "name": "Teams & Clubs",
+   "for": "clubs",
+   "price": "TBD (per seat / per club)",
+   "features": [
+    "Coach + player seats",
+    "Club curriculum",
+    "Director reports",
+    "White-label theme"
+   ],
+   "includes": [
+    "coach"
+   ]
+  }
+ ]
+}
