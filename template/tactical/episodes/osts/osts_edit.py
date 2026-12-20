@@ -75,6 +75,8 @@ if __name__ == '__main__':
     ew = edit_words()
     os.makedirs('/tmp/os', exist_ok=True)
     json.dump({'words': ew}, open('/tmp/os/edit-words%s.json' % ('-trial' if TRIAL else ''), 'w'), indent=0)
+    if TRIAL:   # the trial has a 1.2 s cold open in front of the voice (_gen-osts-cinematic.py COLD)
+        json.dump({'words': [dict(w, start=round(w['start'] + 1.2, 3), end=round(w['end'] + 1.2, 3)) for w in ew]}, open('/tmp/os/edit-words-trial-shift.json', 'w'), indent=0)
     for a, b, at, n in CH:
         print(f'{n:9s} raw {a:6.3f}-{b:6.3f} -> edit {at:6.2f}-{at + b - a:6.2f}')
     for w in ew:

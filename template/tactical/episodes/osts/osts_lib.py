@@ -101,7 +101,7 @@ def focus(p, fr, to, r=430, s=0.3):
 
 
 def episode(shots, dur, eid, title, env='game', look=None):
-    ep = {'id': eid, 'title': title, 'fps': 30, 'voice': 'pg2/silence.wav', 'tail': 0.0, 'autoSfx': False, 'pinV2': True, 'env': env,
+    ep = {'id': eid, 'title': title, 'fps': 30, 'voice': 'osts/silence.wav', 'tail': 0.0, 'autoSfx': False, 'pinV2': True, 'env': env,
           'athleteRenderer': 'v33', 'subtitleStyle': 'white', 'noSubtitles': True, 'words': [{'text': '', 'start': 0.0, 'end': dur}],
           'subtitleGroups': [1], 'subtitleHide': [[0.0, dur]], 'keywords': [], 'gradeBottom': 0.1, 'shots': shots, 'plays': PL}
     if look:
