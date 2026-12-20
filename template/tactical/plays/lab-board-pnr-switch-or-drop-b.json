@@ -1,0 +1,366 @@
+{
+ "id": "lab-board-pnr-switch-or-drop-b",
+ "title": "PnR switch or drop \u2014 X5 drops, X1 chases over the top \u2192 Pull up in the gap",
+ "duration": 5.373,
+ "players": [
+  {
+   "id": "O1",
+   "team": "O",
+   "role": "Ball handler"
+  },
+  {
+   "id": "O2",
+   "team": "O",
+   "role": "Attacker"
+  },
+  {
+   "id": "O3",
+   "team": "O",
+   "role": "Attacker"
+  },
+  {
+   "id": "O4",
+   "team": "O",
+   "role": "Attacker"
+  },
+  {
+   "id": "O5",
+   "team": "O",
+   "role": "Attacker"
+  },
+  {
+   "id": "X1",
+   "team": "X",
+   "role": "On O1",
+   "guards": "O1"
+  },
+  {
+   "id": "X2",
+   "team": "X",
+   "role": "On O2",
+   "guards": "O2"
+  },
+  {
+   "id": "X3",
+   "team": "X",
+   "role": "On O3",
+   "guards": "O3"
+  },
+  {
+   "id": "X4",
+   "team": "X",
+   "role": "On O4",
+   "guards": "O4"
+  },
+  {
+   "id": "X5",
+   "team": "X",
+   "role": "On O5",
+   "guards": "O5"
+  }
+ ],
+ "tracks": {
+  "O1": [
+   [
+    0,
+    0.0,
+    8.6
+   ],
+   [
+    1.4,
+    0.0,
+    8.6
+   ],
+   [
+    2.056,
+    -1.125,
+    8.3
+   ],
+   [
+    2.415,
+    -1.913,
+    7.525
+   ],
+   [
+    3.123,
+    -2.6,
+    6.4
+   ],
+   [
+    5.373,
+    -2.6,
+    6.4
+   ]
+  ],
+  "O2": [
+   [
+    0,
+    -5.2,
+    6
+   ],
+   [
+    5.373,
+    -5.2,
+    6
+   ]
+  ],
+  "O3": [
+   [
+    0,
+    6.6,
+    1.2
+   ],
+   [
+    5.373,
+    6.6,
+    1.2
+   ]
+  ],
+  "O4": [
+   [
+    0,
+    -6.8,
+    1
+   ],
+   [
+    5.373,
+    -6.8,
+    1
+   ]
+  ],
+  "O5": [
+   [
+    0,
+    -2.4,
+    5.4
+   ],
+   [
+    0.619,
+    -1.788,
+    6.275
+   ],
+   [
+    1.4,
+    -0.9,
+    7.5
+   ],
+   [
+    2.0,
+    -0.9,
+    7.5
+   ],
+   [
+    2.467,
+    -0.713,
+    6.413
+   ],
+   [
+    2.757,
+    -0.525,
+    5.325
+   ],
+   [
+    3.123,
+    -0.4,
+    4.6
+   ],
+   [
+    5.373,
+    -0.4,
+    4.6
+   ]
+  ],
+  "X1": [
+   [
+    0,
+    0.0,
+    7.4
+   ],
+   [
+    1.4,
+    0.0,
+    7.4
+   ],
+   [
+    3.123,
+    -1.0,
+    8.3
+   ],
+   [
+    5.373,
+    -1,
+    8.3
+   ]
+  ],
+  "X2": [
+   [
+    0,
+    -4.286,
+    5.222
+   ],
+   [
+    5.373,
+    -4.286,
+    5.222
+   ]
+  ],
+  "X3": [
+   [
+    0,
+    5.7,
+    1.9
+   ],
+   [
+    5.373,
+    5.7,
+    1.9
+   ]
+  ],
+  "X4": [
+   [
+    0,
+    -5.604,
+    1.101
+   ],
+   [
+    5.373,
+    -5.604,
+    1.101
+   ]
+  ],
+  "X5": [
+   [
+    0,
+    -1.9,
+    4.5
+   ],
+   [
+    0.719,
+    -1.4,
+    5.5
+   ],
+   [
+    1.4,
+    -0.9,
+    6.4
+   ],
+   [
+    2.261,
+    -1.05,
+    5.2
+   ],
+   [
+    3.123,
+    -1.2,
+    4.0
+   ],
+   [
+    5.373,
+    -1.2,
+    4
+   ]
+  ]
+ },
+ "ball": [
+  {
+   "type": "hold",
+   "player": "O1",
+   "from": 0,
+   "to": 1.4
+  },
+  {
+   "type": "hold",
+   "player": "O1",
+   "from": 1.4,
+   "to": 3.123,
+   "dribble": true
+  },
+  {
+   "type": "hold",
+   "player": "O1",
+   "from": 3.123,
+   "to": 3.473
+  },
+  {
+   "type": "shot",
+   "player": "O1",
+   "t0": 3.473,
+   "t1": 4.573,
+   "make": true,
+   "three": false
+  }
+ ],
+ "actions": {
+  "X1": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 5.373,
+    "face": "O1"
+   }
+  ],
+  "X2": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 5.373,
+    "face": "O2"
+   }
+  ],
+  "X3": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 5.373,
+    "face": "O3"
+   }
+  ],
+  "X4": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 5.373,
+    "face": "O4"
+   }
+  ],
+  "X5": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 5.373,
+    "face": "O5"
+   }
+  ],
+  "O5": [
+   {
+    "type": "screen",
+    "from": 1.4,
+    "to": 2,
+    "face": "X1"
+   }
+  ]
+ },
+ "claims": [],
+ "marks": {
+  "start": 0,
+  "step2": 1.4,
+  "step3": 3.123,
+  "release": 3.473,
+  "finish": 4.573,
+  "end": 5.373
+ },
+ "notes": [
+  "Drawn in the E2A Interactive Court (interactive/court). No narration claims: REVIEW_REQUIRED (coach).",
+  "Board trajectories: v33 locomotion supplies the gait; REVIEW_REQUIRED (coach)."
+ ],
+ "screens": [],
+ "source": "E2A Innovation Lab Playbook Board export (interactive/playbook), converted by tools/lab/playbook/board_to_play.py",
+ "squareUp": true,
+ "playbook": {
+  "schema": "e2a.playbook/v1",
+  "id": "lab-board-pnr-switch-or-drop",
+  "branch": "B",
+  "status": "REVIEW_REQUIRED (coach)"
+ },
+ "mirrored_x": true
+}
