@@ -1,0 +1,20 @@
+{
+ "client_id": "DEMO_CLUB_BF",
+ "is_demo": true,
+ "name": "Brindlewood Foxes",
+ "short": "BF",
+ "primary": "#2B1B3F",
+ "secondary": "#F07A3A",
+ "ink": "#FBF6EF",
+ "defence": "#CBB8E0",
+ "error": "#FF6B5E",
+ "display": "Anton, Impact, sans-serif",
+ "body": "Inter, Arial, sans-serif",
+ "language": "en",
+ "producer_credit": true,
+ "app_name": "Foxes Coaching Room",
+ "tagline": "Fictional demo club: not a real organisation",
+ "crest": "DEMO_CLUB_BF_crest.svg",
+ "kit": {"home": {"shirt": "#F07A3A", "shorts": "#2B1B3F", "trim": "#FBF6EF", "number": "#2B1B3F"},
+         "away": {"shirt": "#2B1B3F", "shorts": "#2B1B3F", "trim": "#F07A3A", "number": "#FBF6EF"}}
+}

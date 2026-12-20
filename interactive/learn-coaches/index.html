@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E2A Learn Coaches &amp; Teams: private prototype (DEMO DATA)</title>
+<style>
+  :root { --bg:#0B1C3D; --ink:#fff; --accent:#C9A24D; --accent-ink:#0B1C3D; --accent-text:#C9A24D; --surface:#13284f; --surface2:#1d3766; --line:#2a4475; --mute:#a9b6cf; --ok:#5fbf8f; --error:#E5483A; --display:Anton, Impact, "Arial Narrow", sans-serif; --body:Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 var(--body); }
+  a { color:var(--accent-text); }
+  :focus-visible { outline:3px solid var(--accent-text); outline-offset:2px; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  .skip { position:absolute; left:-999px; top:0; }
+  .skip:focus { left:8px; z-index:50; background:var(--accent); color:var(--accent-ink); padding:8px 12px; }
+  header { background:var(--bg); border-bottom:1px solid var(--line); }
+  .bar { max-width:1240px; margin:0 auto; padding:10px 18px; display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+  .brand { display:flex; gap:10px; align-items:center; text-decoration:none; color:var(--ink); }
+  .brand .crest { width:42px; height:42px; flex:none; display:flex; align-items:center; justify-content:center; }
+  .brand .crest svg { width:100%; height:100%; }
+  .brand .mono { width:42px; height:42px; border-radius:10px; background:var(--accent); color:var(--accent-ink); display:flex; align-items:center; justify-content:center; font:15px var(--display); letter-spacing:.02em; }
+  .brand .nm { font:22px/1.05 var(--display); letter-spacing:.03em; text-transform:uppercase; }
+  .brand .credit { display:block; font:12px var(--body); color:var(--mute); text-transform:none; letter-spacing:0; }
+  .ctrls { margin-left:auto; display:flex; gap:10px; align-items:end; flex-wrap:wrap; }
+  .ctrls label { font-size:12px; }
+  nav.main { max-width:1240px; margin:0 auto; padding:0 18px 10px; display:flex; gap:4px; flex-wrap:wrap; }
+  nav.main a { text-decoration:none; color:var(--mute); padding:6px 12px; border-radius:999px; font-size:15px; }
+  nav.main a[aria-current="page"] { background:var(--surface2); color:var(--ink); }
+  .demo-banner { background:repeating-linear-gradient(135deg, var(--accent) 0 18px, var(--accent) 18px 36px); color:var(--accent-ink); font-weight:800; letter-spacing:.08em; text-align:center; font-size:13px; padding:5px 10px; }
+  .demo-tag { display:inline-block; font-size:11px; font-weight:800; letter-spacing:.08em; padding:2px 7px; border-radius:6px; border:1.5px solid var(--accent-text); color:var(--accent-text); vertical-align:middle; }
+  main { max-width:1240px; margin:0 auto; padding:20px 18px 60px; }
+  h1 { font:clamp(28px,4vw,40px)/1.1 var(--display); letter-spacing:.02em; text-transform:uppercase; margin:0 0 6px; }
+  h2 { font-size:21px; margin:30px 0 10px; }
+  h3 { font-size:17px; margin:14px 0 6px; }
+  .sub { color:var(--mute); margin:0 0 16px; }
+  label { font-size:13px; color:var(--mute); display:block; }
+  input, select, textarea { margin-top:4px; padding:9px 11px; border-radius:10px; border:1px solid var(--line); background:var(--surface); color:var(--ink); font:inherit; }
+  input[type=checkbox] { accent-color:var(--accent); width:18px; height:18px; }
+  .btn { display:inline-block; padding:9px 15px; border-radius:10px; border:1px solid var(--accent); background:var(--accent); color:var(--accent-ink); font:inherit; font-weight:700; cursor:pointer; text-decoration:none; }
+  .btn.ghost { background:transparent; color:var(--accent-text); border-color:var(--accent-text); }
+  .btn.sm { padding:4px 10px; font-size:14px; }
+  .btn:disabled { opacity:.45; cursor:not-allowed; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:end; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:14px 0; }
+  .kpi { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:14px; }
+  .kpi b { display:block; font:30px/1.1 var(--display); color:var(--accent-text); }
+  .kpi span { color:var(--mute); font-size:14px; }
+  .panel { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px; margin:12px 0; }
+  .two { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:18px; }
+  table { border-collapse:collapse; width:100%; font-size:14px; }
+  th, td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--mute); font-weight:600; }
+  .tbl { overflow-x:auto; }
+  .tag { font-size:12px; padding:2px 8px; border-radius:999px; background:var(--surface2); color:var(--mute); white-space:nowrap; }
+  .tag.ac { color:var(--accent-text); border:1px solid var(--line); }
+  .st-m { color:var(--ok); font-weight:700; }
+  .st-d { color:var(--accent-text); font-weight:700; }
+  .st-n { color:var(--mute); }
+  .hm td.c { text-align:center; font-weight:700; min-width:44px; }
+  .hm td.m { background:color-mix(in srgb, var(--ok) 22%, transparent); color:var(--ink); }
+  .hm td.d { background:color-mix(in srgb, var(--accent) 22%, transparent); color:var(--ink); }
+  .hm td.n { color:var(--mute); }
+  .legend { display:flex; gap:14px; flex-wrap:wrap; font-size:13px; color:var(--mute); margin:6px 0; }
+  .legend i { display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:5px; vertical-align:-1px; }
+  svg.chart text { fill:var(--ink); font:12px var(--body); }
+  svg.chart .mute { fill:var(--mute); }
+  .empty { text-align:center; padding:30px 16px; color:var(--mute); border:1px dashed var(--line); border-radius:14px; }
+  .note { border-left:3px solid var(--accent); padding:8px 12px; background:color-mix(in srgb, var(--accent) 10%, transparent); border-radius:0 10px 10px 0; font-size:14px; margin:8px 0; }
+  .warn { border-left:3px solid var(--error); padding:8px 12px; background:color-mix(in srgb, var(--error) 12%, transparent); border-radius:0 10px 10px 0; font-size:14px; margin:8px 0; }
+  .rec { border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin:10px 0; background:var(--surface); }
+  .rec .why { color:var(--mute); font-size:14px; }
+  .sev-high { border-left:5px solid var(--error); }
+  .sev-med { border-left:5px solid var(--accent); }
+  .blocks { list-style:none; padding:0; margin:0; }
+  .blocks li { display:grid; grid-template-columns:56px minmax(0,1fr) auto; gap:10px; align-items:center; padding:9px 0; border-bottom:1px solid var(--line); }
+  .blocks .mins { width:56px; padding:6px; text-align:center; }
+  .budget { height:12px; background:var(--surface2); border-radius:6px; overflow:hidden; margin:6px 0; }
+  .budget i { display:block; height:100%; background:var(--accent); }
+  .budget.over i { background:var(--error); }
+  .drillpick { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:10px; max-height:460px; overflow:auto; padding:2px; }
+  .dp { border:1px solid var(--line); border-radius:12px; padding:10px; background:var(--bg); }
+  .dp .t { font-weight:700; }
+  .dp .m { color:var(--mute); font-size:13px; }
+  .week { display:grid; grid-template-columns:70px minmax(0,1fr) auto; gap:10px; align-items:center; padding:8px 0; border-bottom:1px solid var(--line); }
+  .week .wk { font:18px var(--display); color:var(--accent-text); }
+  .swatches { display:flex; gap:8px; flex-wrap:wrap; }
+  .sw { width:92px; font-size:12px; color:var(--mute); }
+  .sw i { display:block; height:44px; border-radius:10px; border:1px solid var(--line); margin-bottom:4px; }
+  .clubcard { border:2px solid var(--line); border-radius:16px; padding:14px; cursor:pointer; text-align:left; font:inherit; color:inherit; background:var(--surface); display:flex; gap:12px; align-items:center; }
+  .clubcard[aria-pressed="true"] { border-color:var(--accent-text); }
+  .clubcard svg { width:52px; height:52px; flex:none; }
+  .kitrow { display:flex; gap:18px; flex-wrap:wrap; }
+  .kitrow figure { margin:0; text-align:center; color:var(--mute); font-size:13px; }
+  footer { color:var(--mute); font-size:12px; text-align:center; padding:20px; border-top:1px solid var(--line); }
+  #printable { display:none; }
+  @media (max-width: 860px) {
+    .two { grid-template-columns:1fr; }
+    .ctrls { margin-left:0; width:100%; }
+    .ctrls > div { flex:1 1 140px; }
+    .ctrls select { width:100%; }
+    .blocks li { grid-template-columns:52px minmax(0,1fr); }
+    .blocks li .acts { grid-column:1 / -1; }
+  }
+  @media print {
+    body { background:#fff; color:#000; }
+    header, nav, .demo-banner, main, footer, .skip { display:none !important; }
+    #printable { display:block !important; color:#000; padding:0 10mm; }
+    #printable svg { max-width:70mm; }
+  }
+</style>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header>
+  <div class="bar">
+    <a class="brand" href="#/" id="brand"></a>
+    <div class="ctrls">
+      <div><label for="club">Club theme (white-label)</label><select id="club"></select></div>
+      <div><label for="team">Team</label><select id="team"></select></div>
+    </div>
+  </div>
+  <nav class="main" aria-label="Main">
+    <a href="#/" data-r="dash">Dashboard</a>
+    <a href="#/players" data-r="players">Players &amp; groups</a>
+    <a href="#/assign" data-r="assign">Assign</a>
+    <a href="#/assess" data-r="assess">Assessments</a>
+    <a href="#/recommend" data-r="recommend">Recommendations</a>
+    <a href="#/session" data-r="session">Training session</a>
+    <a href="#/season" data-r="season">Season plan</a>
+    <a href="#/club" data-r="club">Club settings</a>
+  </nav>
+</header>
+<div class="demo-banner" role="note">DEMO DATA · fictional clubs, teams, players and results · private prototype, not a product</div>
+<main id="main" tabindex="-1"></main>
+<div id="printable" aria-hidden="true"></div>
+<footer id="foot"></footer>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+(() => {
+  'use strict';
+  const DOC = JSON.parse(document.getElementById('data').textContent);
+  const C = DOC.content;
+  const KEY = 'e2a_learn_coaches_v1';
+  const $main = document.getElementById('main');
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
+  let store = load();
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
+  const LESSON = Object.fromEntries(C.lessons.map((l) => [l.id, l]));
+  const VIDEO = Object.fromEntries(C.videos.map((v) => [v.id, v]));
+  const DRILL = Object.fromEntries(C.lessons.flatMap((l) => l.drills.map((d) => [d.key, d])));
+  const CONCEPT = Object.fromEntries(C.concepts.map((c) => [c.id, c]));
+  const ASSESS = Object.fromEntries(C.assessments.map((a) => [a.id, a]));
+  const ITEM = Object.fromEntries(C.assessments.flatMap((a) => a.items.map((it) => [it.key, { ...it, from: a.id }])));
+  const LEVEL_DIFF = { Beginner: 0, Foundation: 0.04, Intermediate: 0.1, Advanced: 0.18 };
+  const demoTag = '<span class="demo-tag">DEMO DATA</span>';
+
+  // ------------------------------------------------------------------ state per club
+  const clubId = () => (DOC.clubs.find((c) => c.client_id === store.theme) || DOC.clubs[0]).client_id;
+  const club = () => DOC.clubs.find((c) => c.client_id === clubId());
+  const D = () => DOC.demo[clubId()];
+  const cs = () => ((store.clubs ||= {})[clubId()] ||= { assign: [], removed: [], assess: [], results: [], session: null, season: null, team: null });
+  const team = () => { const s = cs(); const t = D().teams.find((x) => x.id === s.team) || D().teams[0]; return t; };
+  const players = (tid = team().id) => D().players.filter((p) => p.team === tid);
+  const groups = (tid = team().id) => D().groups.filter((g) => g.team === tid);
+  const assignments = (tid = team().id) => D().assignments.filter((a) => a.team === tid && !cs().removed.includes(a.id)).concat(cs().assign.filter((a) => a.team === tid));
+  const customAssess = () => cs().assess;
+  const assessById = (id) => ASSESS[id] || customAssess().find((a) => a.id === id);
+  const results = (tid = team().id) => D().results.filter((r) => r.team === tid).concat(cs().results.filter((r) => r.team === tid));
+
+  // deterministic simulated answers for assessments created in the browser (DEMO)
+  function hash01(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return ((h >>> 0) % 10000) / 10000; }
+  function simulate(a, tid) {
+    const answers = {};
+    players(tid).forEach((p) => {
+      if (hash01(p.id + a.id + 'abs') < 0.06) return;
+      answers[p.id] = a.items.map((k) => { const it = ITEM[k]; const lv = it && LESSON[it.source] ? LESSON[it.source].level : 'Intermediate';
+        const pr = Math.max(0.05, Math.min(0.97, p.ability - (LEVEL_DIFF[lv] ?? 0.1) + 0.12)); return hash01(p.id + '|' + k) < pr ? 1 : 0; });
+    });
+    return answers;
+  }
+
+  // ------------------------------------------------------------------ mastery model (same rule as build.py summary)
+  function playerConcepts(p) {
+    const per = {};
+    results(p.team).forEach((r) => {
+      const a = assessById(r.assessment); if (!a || !r.answers[p.id]) return;
+      const n = a.items.length; const sc = r.answers[p.id].reduce((x, y) => x + y, 0) / n;
+      a.concepts.forEach((c) => { (per[c] ||= []).push({ sc, pass: a.pass_mark ?? 0.7 }); });
+    });
+    const out = {};
+    Object.entries(per).forEach(([c, v]) => { const s = v.reduce((x, y) => x + y.sc, 0) / v.length; out[c] = { score: s, status: s >= v[0].pass ? 'mastered' : 'developing' }; });
+    return out;
+  }
+  function teamConcepts(tid = team().id) {
+    const set = new Set();
+    assignments(tid).forEach((a) => { C.concepts.forEach((c) => { if (c.lessons.includes(a.ref) || c.episodes.includes(a.ref)) set.add(c.id); }); });
+    results(tid).forEach((r) => { const a = assessById(r.assessment); a && a.concepts.forEach((c) => set.add(c)); });
+    return C.concepts.filter((c) => set.has(c.id)).map((c) => c.id);
+  }
+  function teamMatrix(tid = team().id) {
+    const ps = players(tid), cids = teamConcepts(tid);
+    const rows = ps.map((p) => ({ p, c: playerConcepts(p) }));
+    const per = cids.map((cid) => {
+      let m = 0, d = 0, n = 0, sum = 0, k = 0;
+      rows.forEach((r) => { const x = r.c[cid]; if (!x) n++; else { if (x.status === 'mastered') m++; else d++; sum += x.score; k++; } });
+      return { cid, m, d, n, avg: k ? sum / k : null, rate: ps.length ? m / ps.length : 0 };
+    });
+    return { ps, cids, rows, per };
+  }
+  const statusLabel = { mastered: 'Mastered', developing: 'Developing', none: 'Not assessed' };
+
+  // ------------------------------------------------------------------ theme (white-label)
+  function applyTheme() {
+    const c = club(), t = c.theme, r = document.documentElement.style;
+    const map = { bg: t.bg, ink: t.ink, accent: t.accent, 'accent-ink': t.accent_ink, 'accent-text': t.accent_text, surface: t.surface, surface2: t.surface2, line: t.line, mute: t.mute, ok: t.ok, error: t.error };
+    Object.entries(map).forEach(([k, v]) => r.setProperty('--' + k, v));
+    document.documentElement.dataset.club = c.client_id;
+    document.documentElement.style.colorScheme = t.mode;
+    const crest = c.crest_svg ? `<span class="crest">${c.crest_svg}</span>` : `<span class="mono" aria-hidden="true">${esc(c.short)}</span>`;
+    document.getElementById('brand').innerHTML = `${crest}<span><span class="nm">${esc(c.app_name)}</span><span class="credit">${c.is_demo ? esc(c.name) + ' (fictional demo club) · powered by E2A Learn' : 'Coaches &amp; Teams · private prototype'}</span></span>`;
+    document.title = `${c.app_name}: private prototype (DEMO DATA)`;
+    document.getElementById('foot').textContent = DOC.notice + (c.is_demo ? ` "${c.name}" is an invented club with an original crest; it is not a real organisation.` : '');
+    const sel = document.getElementById('club');
+    sel.innerHTML = DOC.clubs.map((k) => `<option value="${k.client_id}" ${k.client_id === c.client_id ? 'selected' : ''}>${esc(k.name)}${k.is_demo ? ' (demo)' : ' (default)'}</option>`).join('');
+    const ts = document.getElementById('team');
+    ts.innerHTML = D().teams.map((x) => `<option value="${x.id}" ${x.id === team().id ? 'selected' : ''}>${esc(x.name)} (demo)</option>`).join('');
+  }
+  document.getElementById('club').addEventListener('change', (e) => { store.theme = e.target.value; save(); applyTheme(); route(); });
+  document.getElementById('team').addEventListener('change', (e) => { cs().team = e.target.value; save(); route(); });
+
+  // ------------------------------------------------------------------ charts (SVG, accessible: role=img + title/desc + data table)
+  function stackedBars(per, title) {
+    const rowH = 30, labelW = 210, w = 640, barW = w - labelW - 60, h = per.length * rowH + 30;
+    const n = (x) => x.m + x.d + x.n || 1;
+    const desc = per.map((x) => `${CONCEPT[x.cid].name}: ${x.m} mastered, ${x.d} developing, ${x.n} not assessed`).join('; ');
+    const bars = per.map((x, i) => {
+      const y = 10 + i * rowH, t = n(x), wm = barW * x.m / t, wd = barW * x.d / t, wn = barW * x.n / t;
+      const nm = CONCEPT[x.cid].name; const lab = nm.length > 30 ? nm.slice(0, 29) + '…' : nm;
+      return `<g><text x="${labelW - 8}" y="${y + 15}" text-anchor="end">${esc(lab)}</text>
+        <rect x="${labelW}" y="${y + 2}" width="${wm.toFixed(1)}" height="18" rx="3" fill="var(--ok)"/>
+        <rect x="${(labelW + wm + (wm ? 2 : 0)).toFixed(1)}" y="${y + 2}" width="${Math.max(0, wd - (wd && wm ? 2 : 0)).toFixed(1)}" height="18" rx="3" fill="var(--accent)"/>
+        <rect x="${(labelW + wm + wd + 2).toFixed(1)}" y="${y + 2}" width="${Math.max(0, wn - 2).toFixed(1)}" height="18" rx="3" fill="var(--surface2)"/>
+        <text x="${labelW + barW + 8}" y="${y + 15}">${Math.round(100 * x.rate)}%</text></g>`;
+    }).join('');
+    return `<svg class="chart" viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-labelledby="bt bd"><title id="bt">${esc(title)}</title><desc id="bd">${esc(desc)}</desc>${bars}</svg>`;
+  }
+  function donut(m, d, n, label) {
+    const tot = m + d + n || 1, R = 52, L = 2 * Math.PI * R; let off = 0;
+    const seg = (v, col) => { const len = L * v / tot; const s = `<circle r="${R}" cx="70" cy="70" fill="none" stroke="${col}" stroke-width="20" stroke-dasharray="${len.toFixed(2)} ${(L - len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 70 70)"/>`; off += len; return s; };
+    return `<svg class="chart" viewBox="0 0 140 140" width="160" role="img" aria-label="${esc(label)}: ${m} mastered, ${d} developing, ${n} not assessed">
+      <circle r="${R}" cx="70" cy="70" fill="none" stroke="var(--surface2)" stroke-width="20"/>${seg(m, 'var(--ok)')}${seg(d, 'var(--accent)')}
+      <text x="70" y="68" text-anchor="middle" style="font-size:24px;font-weight:700">${Math.round(100 * m / tot)}%</text><text x="70" y="88" text-anchor="middle" class="mute">mastered</text></svg>`;
+  }
+  const legend = `<div class="legend" aria-hidden="true"><span><i style="background:var(--ok)"></i>Mastered (score ≥ pass mark)</span><span><i style="background:var(--accent)"></i>Developing (below pass mark)</span><span><i style="background:var(--surface2)"></i>Not assessed</span></div>`;
+
+  // ------------------------------------------------------------------ views
+  function dashboard() {
+    const t = team(), M = teamMatrix(), as = assignments();
+    const tot = M.per.reduce((s, x) => ({ m: s.m + x.m, d: s.d + x.d, n: s.n + x.n }), { m: 0, d: 0, n: 0 });
+    const done = new Set(results().map((r) => r.assessment));
+    const pendingLessons = as.filter((a) => !C.assessments.some((x) => x.id === 'LQ-' + a.ref && done.has(x.id)));
+    const sorted = [...M.per].sort((a, b) => a.rate - b.rate);
+    $main.innerHTML = `<h1>Coach dashboard ${demoTag}</h1>
+      <p class="sub">${esc(t.name)} · fictional demo team · season week ${t.season_week}. Lessons and drills are real E2A Learn content (pending coach review); every person and result here is invented.</p>
+      <div class="kpis">
+        <div class="kpi"><b data-k="players">${M.ps.length}</b><span>Players (demo)</span></div>
+        <div class="kpi"><b>${groups().length}</b><span>Groups</span></div>
+        <div class="kpi"><b data-k="assigned">${as.length}</b><span>Assigned lessons / videos</span></div>
+        <div class="kpi"><b>${results().length}</b><span>Assessments taken</span></div>
+        <div class="kpi"><b data-k="mastered">${tot.m}</b><span>Concept results mastered</span></div>
+        <div class="kpi"><b data-k="pending">${tot.d + tot.n}</b><span>Pending (developing + not assessed)</span></div>
+      </div>
+      ${M.per.length ? `<div class="two"><section class="panel" aria-labelledby="h-tp"><h2 id="h-tp" style="margin-top:0">Team progress by concept</h2>${legend}${stackedBars(M.per, 'Team progress by concept for ' + t.name + ' (demo data)')}
+        <details><summary>Show as a data table</summary><div class="tbl"><table><caption class="sr">Team progress by concept (demo data)</caption><thead><tr><th scope="col">Concept</th><th scope="col">Mastered</th><th scope="col">Developing</th><th scope="col">Not assessed</th><th scope="col">Average score</th></tr></thead><tbody>
+        ${M.per.map((x) => `<tr><th scope="row">${esc(CONCEPT[x.cid].name)}</th><td>${x.m}</td><td>${x.d}</td><td>${x.n}</td><td>${x.avg == null ? '–' : Math.round(100 * x.avg) + '%'}</td></tr>`).join('')}</tbody></table></div></details></section>
+        <section class="panel" aria-labelledby="h-ov"><h2 id="h-ov" style="margin-top:0">Mastered vs pending</h2>${donut(tot.m, tot.d, tot.n, 'All concept results for ' + t.name)}
+        <p class="sub" style="margin-top:8px">${tot.m} mastered · ${tot.d} developing · ${tot.n} not assessed (player × concept).</p>
+        <h3>Biggest gaps</h3><ol>${sorted.slice(0, 3).map((x) => `<li>${esc(CONCEPT[x.cid].name)}: ${Math.round(100 * x.rate)}% mastered</li>`).join('')}</ol>
+        <a class="btn" href="#/recommend">See recommendations</a></section></div>` : `<div class="empty">No concepts assigned or assessed yet. <a href="#/assign">Assign a lesson</a> to start.</div>`}
+      <h2>Lessons still to assess</h2>
+      ${pendingLessons.length ? `<ul>${pendingLessons.map((a) => `<li>${esc(refTitle(a.ref))} (week ${a.week})</li>`).join('')}</ul>` : '<p class="sub">Every assigned lesson has a completed assessment.</p>'}
+      <h2>Player × concept ${demoTag}</h2>${heatmap(M)}`;
+  }
+  function refTitle(ref) { return (LESSON[ref] || VIDEO[ref] || { title: ref }).title + ' (' + ref + ')'; }
+  function heatmap(M) {
+    if (!M.cids.length || !M.ps.length) return '<div class="empty">No data yet.</div>';
+    const sym = { mastered: '✓', developing: '•', none: '–' };
+    return `<div class="legend"><span>✓ mastered</span><span>• developing</span><span>– not assessed</span><span>Scores in %</span></div><div class="tbl"><table class="hm"><caption class="sr">Player by concept mastery (demo data)</caption><thead><tr><th scope="col">Player (fictional)</th>${M.cids.map((c) => `<th scope="col" title="${esc(CONCEPT[c].name)}">${esc(CONCEPT[c].name.slice(0, 18))}</th>`).join('')}</tr></thead><tbody>
+      ${M.rows.map((r) => `<tr><th scope="row"><a href="#/player/${r.p.id}">${esc(r.p.name)}</a></th>${M.cids.map((c) => { const x = r.c[c]; const s = x ? x.status : 'none'; return `<td class="c ${s[0]}" aria-label="${statusLabel[s]}${x ? ' ' + Math.round(100 * x.score) + '%' : ''}">${sym[s]} ${x ? Math.round(100 * x.score) : ''}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>`;
+  }
+
+  function playersView() {
+    const ps = players();
+    $main.innerHTML = `<h1>Players &amp; groups ${demoTag}</h1><p class="sub">${esc(team().name)}: ${ps.length} fictional players. Names are invented for the demo.</p>
+      <div class="tbl"><table><caption class="sr">Roster (demo data)</caption><thead><tr><th scope="col">#</th><th scope="col">Player</th><th scope="col">Position</th><th scope="col">Mastered</th><th scope="col">Developing</th><th scope="col">Groups</th></tr></thead><tbody>
+      ${ps.map((p) => { const c = Object.values(playerConcepts(p)); const g = groups().filter((x) => x.players.includes(p.id)).map((x) => x.name);
+        return `<tr><td>${p.number}</td><th scope="row"><a href="#/player/${p.id}">${esc(p.name)}</a></th><td>${esc(p.position)}</td><td class="st-m">${c.filter((x) => x.status === 'mastered').length}</td><td class="st-d">${c.filter((x) => x.status === 'developing').length}</td><td>${g.map((x) => `<span class="tag">${esc(x)}</span>`).join(' ')}</td></tr>`; }).join('')}
+      </tbody></table></div>
+      <h2>Groups</h2><div class="grid">${groups().map((g) => `<div class="panel"><h3 style="margin-top:0">${esc(g.name)}</h3><p class="sub">${g.players.length} players</p><ul>${g.players.map((id) => `<li>${esc(D().players.find((p) => p.id === id).name)}</li>`).join('')}</ul></div>`).join('')}</div>`;
+  }
+  function playerView(id) {
+    const p = D().players.find((x) => x.id === id);
+    if (!p) { $main.innerHTML = `<div class="empty">Player not found in this club's demo data. <a href="#/players">Back to roster</a></div>`; return; }
+    const pc = playerConcepts(p), cids = teamConcepts(p.team);
+    $main.innerHTML = `<p><a href="#/players">← Players</a></p><h1>${esc(p.name)} ${demoTag}</h1><p class="sub">Fictional player · #${p.number} · ${esc(p.position)} · ${esc(D().teams.find((t) => t.id === p.team).name)}</p>
+      <div class="tbl"><table><thead><tr><th scope="col">Concept</th><th scope="col">Status</th><th scope="col">Score</th><th scope="col">Next resource</th></tr></thead><tbody>
+      ${cids.map((c) => { const x = pc[c], s = x ? x.status : 'none', l = CONCEPT[c].lessons[0];
+        return `<tr><th scope="row">${esc(CONCEPT[c].name)}</th><td class="st-${s[0]}">${statusLabel[s]}</td><td>${x ? Math.round(100 * x.score) + '%' : '–'}</td><td>${s === 'mastered' ? 'Maintain: competitive drill' : l ? esc(refTitle(l)) : '–'}</td></tr>`; }).join('')}
+      </tbody></table></div>`;
+  }
+
+  function assignView() {
+    const as = assignments();
+    const opts = C.videos.map((v) => `<option value="${v.id}">${v.id} · ${esc(v.title)}${v.has_lesson ? ' (lesson pack)' : ' (video only)'}</option>`).join('');
+    $main.innerHTML = `<h1>Assign lessons &amp; videos</h1><p class="sub">Assign any of the ${C.videos.length} E2A Learn masterclasses to ${esc(team().name)} or one of its groups. ${C.lessons.length} have a full lesson pack (drills + quiz). Videos are private masters and are not embedded in this prototype.</p>
+      <form class="panel row" id="af"><div style="flex:3 1 280px"><label for="a-ref">Lesson / video</label><select id="a-ref" style="width:100%">${opts}</select></div>
+        <div><label for="a-to">Assign to</label><select id="a-to"><option value="">Whole team</option>${groups().map((g) => `<option value="${g.id}">${esc(g.name)}</option>`).join('')}</select></div>
+        <div><label for="a-wk">Due week</label><input id="a-wk" type="number" min="1" max="52" value="${team().season_week + 1}" style="width:90px"></div>
+        <button class="btn" type="submit">Assign</button></form>
+      <h2>Current assignments <span class="sub" id="acount" aria-live="polite">(${as.length})</span></h2>
+      ${as.length ? `<div class="tbl"><table><thead><tr><th scope="col">Week</th><th scope="col">Lesson / video</th><th scope="col">To</th><th scope="col">Origin</th><th scope="col"><span class="sr">Actions</span></th></tr></thead><tbody>
+      ${as.sort((a, b) => a.week - b.week).map((a) => `<tr data-a="${a.id}"><td>${a.week}</td><td>${esc(refTitle(a.ref))}</td><td>${a.group ? esc(groups().find((g) => g.id === a.group)?.name || a.group) : 'Whole team'}</td><td>${a.origin === 'demo' ? '<span class="tag">demo seed</span>' : '<span class="tag ac">added by you</span>'}</td><td><button class="btn ghost sm" data-del="${a.id}" aria-label="Remove ${esc(refTitle(a.ref))}">Remove</button></td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">No assignments for this team.</div>'}`;
+    document.getElementById('af').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const ref = document.getElementById('a-ref').value, grp = document.getElementById('a-to').value || null, wk = +document.getElementById('a-wk').value || 1;
+      cs().assign.push({ id: 'U-' + Date.now().toString(36), team: team().id, group: grp, kind: LESSON[ref] ? 'lesson' : 'video', ref, week: wk, origin: 'user' }); save(); assignView();
+    });
+    $main.querySelectorAll('[data-del]').forEach((b) => b.addEventListener('click', () => {
+      const id = b.dataset.del, s = cs();
+      if (s.assign.some((a) => a.id === id)) s.assign = s.assign.filter((a) => a.id !== id); else s.removed.push(id);
+      save(); assignView();
+    }));
+  }
+
+  // ------------------------------------------------------------------ assessments
+  function assessView() {
+    const rs = results();
+    const all = C.assessments.concat(customAssess());
+    $main.innerHTML = `<h1>Assessments</h1><p class="sub">Item bank: ${Object.keys(ITEM).length} questions from ${C.assessments.length} sources (${C.sources.assessments === 'loaded' ? 'content assessments + ' : ''}lesson quizzes). Results below are ${demoTag} for fictional players.</p>
+      <h2>Results for ${esc(team().name)}</h2>
+      ${rs.length ? `<div class="tbl"><table><thead><tr><th scope="col">Week</th><th scope="col">Assessment</th><th scope="col">Took it</th><th scope="col">Passed</th><th scope="col">Average</th><th scope="col"></th></tr></thead><tbody>
+      ${rs.map((r) => { const a = assessById(r.assessment); const sc = Object.values(r.answers).map((x) => x.reduce((p, q) => p + q, 0) / a.items.length);
+        return `<tr><td>${r.week}</td><td>${esc(a.title)}</td><td>${sc.length}/${players().length}</td><td>${sc.filter((x) => x >= a.pass_mark).length}</td><td>${sc.length ? Math.round(100 * sc.reduce((p, q) => p + q, 0) / sc.length) : 0}%</td><td><a href="#/result/${encodeURIComponent(r.assessment)}">Review</a></td></tr>`; }).join('')}</tbody></table></div>` : '<div class="empty">No results yet.</div>'}
+      <h2>Create an assessment</h2>
+      <form class="panel" id="cf">
+        <div class="row"><div style="flex:2 1 260px"><label for="c-title">Title</label><input id="c-title" required style="width:100%" value="Team check: week ${team().season_week + 1}"></div>
+        <div><label for="c-pass">Pass mark (%)</label><input id="c-pass" type="number" min="40" max="100" value="70" style="width:100px"></div>
+        <div><label for="c-src">Filter items by source</label><select id="c-src"><option value="">All sources</option>${all.filter((a) => !a.id.startsWith('CA-')).map((a) => `<option value="${a.id}">${esc(a.title)}</option>`).join('')}</select></div></div>
+        <p class="sub" id="c-n" aria-live="polite">0 items selected</p>
+        <div id="c-items" style="max-height:380px;overflow:auto"></div>
+        <button class="btn" type="submit" id="c-save">Save and run with the team (simulated demo results)</button>
+      </form>
+      ${customAssess().length ? `<h2>Your assessments</h2><ul>${customAssess().map((a) => `<li>${esc(a.title)}: ${a.items.length} items, concepts: ${a.concepts.map((c) => esc(CONCEPT[c]?.name || c)).join(', ') || '–'}</li>`).join('')}</ul>` : ''}`;
+    const sel = new Set();
+    const draw = () => {
+      const src = document.getElementById('c-src').value;
+      const items = C.assessments.filter((a) => !src || a.id === src).flatMap((a) => a.items.map((it) => ({ ...it, a })));
+      document.getElementById('c-items').innerHTML = items.map((it) => `<label class="dp" style="display:flex;gap:10px;margin:6px 0;color:var(--ink)"><input type="checkbox" data-k="${esc(it.key)}" ${sel.has(it.key) ? 'checked' : ''}><span><b>${esc(it.situation)}</b><br><span class="m">${esc(it.a.title)} · answer: ${esc(it.options[it.answer])}</span></span></label>`).join('');
+      document.querySelectorAll('#c-items input').forEach((c) => c.addEventListener('change', () => { c.checked ? sel.add(c.dataset.k) : sel.delete(c.dataset.k); count(); }));
+    };
+    const count = () => { document.getElementById('c-n').textContent = `${sel.size} items selected`; document.getElementById('c-save').disabled = sel.size < 3; };
+    document.getElementById('c-src').addEventListener('change', draw); draw(); count();
+    document.getElementById('cf').addEventListener('submit', (e) => {
+      e.preventDefault(); if (sel.size < 3) return;
+      const items = [...sel], concepts = [...new Set(items.flatMap((k) => ASSESS[ITEM[k].from].concepts))];
+      const a = { id: 'CA-' + (customAssess().length + 1) + '-' + Date.now().toString(36), title: document.getElementById('c-title').value.trim() || 'Untitled assessment', items, concepts, pass_mark: (+document.getElementById('c-pass').value || 70) / 100, source: 'created in browser' };
+      a.items = items; cs().assess.push(a);
+      cs().results.push({ assessment: a.id, team: team().id, week: team().season_week + 1, answers: simulate(a, team().id), origin: 'simulated' });
+      save(); location.hash = '#/result/' + encodeURIComponent(a.id);
+    });
+  }
+  // custom assessments store item keys; normalise to objects for scoring length
+  function itemsOf(a) { return a.items.map((x) => typeof x === 'string' ? ITEM[x] : x); }
+  function resultView(id) {
+    const a = assessById(id), r = results().find((x) => x.assessment === id);
+    if (!a || !r) { $main.innerHTML = `<div class="empty">No results for this assessment in ${esc(team().name)}. <a href="#/assess">Back</a></div>`; return; }
+    const its = itemsOf(a), ps = players();
+    const perItem = its.map((it, i) => { const v = Object.values(r.answers).map((x) => x[i]); return v.length ? v.reduce((p, q) => p + q, 0) / v.length : 0; });
+    $main.innerHTML = `<p><a href="#/assess">← Assessments</a></p><h1>${esc(a.title)} ${demoTag}</h1><p class="sub">${esc(team().name)} · week ${r.week} · pass mark ${Math.round(100 * a.pass_mark)}% · ${r.origin === 'simulated' ? 'results SIMULATED for fictional players' : 'demo seed results'}.</p>
+      <h2>By question</h2><div class="tbl"><table><thead><tr><th scope="col">#</th><th scope="col">Situation</th><th scope="col">Correct</th><th scope="col">Source</th></tr></thead><tbody>
+      ${its.map((it, i) => `<tr><td>${i + 1}</td><td>${esc(it.situation)}<br><span class="sub">Answer: ${esc(it.options[it.answer])}</span></td><td class="${perItem[i] < 0.5 ? 'st-d' : 'st-m'}">${Math.round(100 * perItem[i])}%</td><td>${esc(it.source || '')}</td></tr>`).join('')}</tbody></table></div>
+      <h2>By player</h2><div class="tbl"><table><thead><tr><th scope="col">Player (fictional)</th><th scope="col">Score</th><th scope="col">Result</th></tr></thead><tbody>
+      ${ps.map((p) => { const x = r.answers[p.id]; if (!x) return `<tr><th scope="row">${esc(p.name)}</th><td>–</td><td class="st-n">Did not take it</td></tr>`; const s = x.reduce((u, v) => u + v, 0) / x.length;
+        return `<tr><th scope="row">${esc(p.name)}</th><td>${Math.round(100 * s)}%</td><td class="${s >= a.pass_mark ? 'st-m' : 'st-d'}">${s >= a.pass_mark ? 'Passed' : 'Below pass mark'}</td></tr>`; }).join('')}</tbody></table></div>`;
+  }
+
+  // ------------------------------------------------------------------ recommendations (rule-based, documented in README)
+  function stageFor(avg) { return avg == null || avg < 0.5 ? 'Introductory' : avg < 0.7 ? 'Decision making' : 'Competitive / game situation'; }
+  function recommendations(tid = team().id) {
+    const M = teamMatrix(tid), recs = [];
+    const weak = M.per.filter((x) => x.rate < 0.75).sort((a, b) => a.rate - b.rate);
+    weak.forEach((x) => {
+      const c = CONCEPT[x.cid], sev = x.rate < 0.5 ? 'high' : 'med';
+      const lesson = c.lessons.map((l) => LESSON[l]).find(Boolean);
+      const items = [];
+      if (lesson) {
+        lesson.prerequisites.forEach((pid) => {
+          const pc = C.concepts.find((k) => k.lessons.includes(pid)); const pm = pc && M.per.find((y) => y.cid === pc.id);
+          if (LESSON[pid] && (!pm || pm.rate < 0.75)) items.push({ kind: 'Prerequisite first', text: refTitle(pid), why: pm ? `prerequisite also below 75% mastered (${Math.round(100 * pm.rate)}%)` : 'prerequisite not yet assessed with this team' });
+        });
+        items.push({ kind: 'Re-watch', text: refTitle(lesson.id), why: `${x.d + x.n} of ${M.ps.length} players have not mastered it` });
+        const st = stageFor(x.avg); const dr = lesson.drills.find((d) => d.stage === st) || lesson.drills[0];
+        items.push({ kind: 'Drill', text: `${dr.name} (${dr.time}, ${dr.stage})`, why: `average score ${x.avg == null ? 'not available' : Math.round(100 * x.avg) + '%'} → ${st.toLowerCase()} stage`, drill: dr.key });
+        items.push({ kind: 'Re-assess', text: `Lesson check: ${lesson.title}`, why: 'confirm progress after the drill block' });
+        (C.iq[lesson.id] || []).slice(0, 2).forEach((q) => items.push({ kind: 'Basketball IQ', text: `${q.situation} (${q.id})`, why: 'decision practice linked to the same lesson' }));
+      } else {
+        items.push({ kind: 'Content gap', text: 'No lesson pack covers this concept yet', why: 'only video available' });
+      }
+      recs.push({ concept: c, sev, rate: x.rate, items });
+    });
+    const struggling = M.rows.filter((r) => Object.values(r.c).filter((v) => v.status === 'developing').length >= 2);
+    return { recs, struggling, M };
+  }
+  function recommendView() {
+    const { recs, struggling } = recommendations();
+    $main.innerHTML = `<h1>Recommended resources</h1><p class="sub">Rule-based on ${demoTag} results: a concept is a gap when fewer than 75% of players master it (high priority below 50%). Each recommendation says which rule fired. Coaches decide; nothing is sent to players.</p>
+      ${recs.length ? recs.map((r) => `<article class="rec sev-${r.sev}" data-concept="${r.concept.id}"><h3 style="margin:0">${esc(r.concept.name)} <span class="tag">${r.sev === 'high' ? 'High priority' : 'Medium priority'}</span> <span class="tag">${Math.round(100 * r.rate)}% mastered</span></h3>
+        <ul>${r.items.map((i) => `<li><b>${esc(i.kind)}:</b> ${esc(i.text)} <span class="why">(${esc(i.why)})</span>${i.drill ? ` <button class="btn ghost sm" data-add="${i.drill}">Add to session</button>` : ''}</li>`).join('')}</ul></article>`).join('') : '<div class="empty">No gaps: every assessed concept is mastered by at least 75% of the team.</div>'}
+      <h2>Individual follow-up ${demoTag}</h2>
+      ${struggling.length ? `<p class="sub">Players developing on 2 or more concepts (suggest the Development group or extra film time):</p><ul>${struggling.map((r) => `<li><a href="#/player/${r.p.id}">${esc(r.p.name)}</a></li>`).join('')}</ul>` : '<p class="sub">No player is developing on 2 or more concepts.</p>'}`;
+    $main.querySelectorAll('[data-add]').forEach((b) => b.addEventListener('click', () => { addDrill(b.dataset.add); b.textContent = 'Added ✓'; b.disabled = true; }));
+  }
+
+  // ------------------------------------------------------------------ training session planner + export
+  function session() { const s = cs(); if (!s.session || s.session.team !== team().id) s.session = { team: team().id, title: `${team().name} practice`, budget: 90, date: '', blocks: [{ type: 'custom', title: 'Warm-up (coach’s own routine)', minutes: 10 }, { type: 'custom', title: 'Cool-down and review', minutes: 5 }] }; return s.session; }
+  function addDrill(key) { const s = session(); const d = DRILL[key]; if (!d) return; s.blocks.splice(Math.max(0, s.blocks.length - 1), 0, { type: 'drill', key, minutes: d.minutes }); save(); }
+  const blockTitle = (b) => b.type === 'drill' ? `${DRILL[b.key].name}` : b.title;
+  const total = (s) => s.blocks.reduce((x, b) => x + (+b.minutes || 0), 0);
+  function sessionView() {
+    const s = session(), t = total(s), over = t > s.budget;
+    const lessonOpts = C.lessons.map((l) => `<option value="${l.id}">${esc(l.title)}</option>`).join('');
+    $main.innerHTML = `<h1>Prepare a training session</h1><p class="sub">Drills come from the real E2A Learn lesson packs (${Object.keys(DRILL).length} drills, pending coach review). Minutes default to the upper bound of each drill's time.</p>
+      <div class="two"><section class="panel" aria-labelledby="h-plan"><h2 id="h-plan" style="margin-top:0">Session plan</h2>
+        <div class="row"><div style="flex:2 1 200px"><label for="s-title">Title</label><input id="s-title" value="${esc(s.title)}" style="width:100%"></div>
+        <div><label for="s-date">Date</label><input id="s-date" type="date" value="${esc(s.date)}"></div>
+        <div><label for="s-budget">Time budget (min)</label><input id="s-budget" type="number" min="15" max="240" value="${s.budget}" style="width:100px"></div></div>
+        <p id="s-total" aria-live="polite" style="margin:12px 0 0"><b>${t}</b> of ${s.budget} min planned${over ? ` · <span style="color:var(--error);font-weight:700">${t - s.budget} min over budget</span>` : ` · ${s.budget - t} min left`}</p>
+        <div class="budget ${over ? 'over' : ''}" role="progressbar" aria-label="Minutes planned" aria-valuemin="0" aria-valuemax="${s.budget}" aria-valuenow="${Math.min(t, s.budget)}"><i style="width:${Math.min(100, 100 * t / s.budget)}%"></i></div>
+        <ol class="blocks" id="blocks">${s.blocks.map((b, i) => `<li><input class="mins" type="number" min="1" max="120" value="${b.minutes}" data-min="${i}" aria-label="Minutes for ${esc(blockTitle(b))}"><span><b>${esc(blockTitle(b))}</b>${b.type === 'drill' ? `<br><span class="sub">${esc(DRILL[b.key].stage)} · ${esc(LESSON[DRILL[b.key].lesson].title)} · ${esc(DRILL[b.key].players)}</span>` : ''}</span>
+          <span class="acts"><button class="btn ghost sm" data-up="${i}" ${i === 0 ? 'disabled' : ''} aria-label="Move ${esc(blockTitle(b))} up">↑</button> <button class="btn ghost sm" data-dn="${i}" ${i === s.blocks.length - 1 ? 'disabled' : ''} aria-label="Move ${esc(blockTitle(b))} down">↓</button> <button class="btn ghost sm" data-rm="${i}" aria-label="Remove ${esc(blockTitle(b))}">✕</button></span></li>`).join('')}</ol>
+        <div class="row" style="margin-top:10px"><input id="s-custom" placeholder="Custom block (e.g. free throws)" aria-label="Custom block title" style="flex:1"><button class="btn ghost" id="s-addc">Add block</button></div>
+        <div class="row" style="margin-top:14px"><button class="btn" id="s-print">Print plan</button><button class="btn ghost" id="s-html">Download plan (.html)</button><button class="btn ghost" id="s-md">Download (.md)</button><button class="btn ghost" id="s-gap">Suggest drills from gaps</button><button class="btn ghost" id="s-reset">Reset</button></div>
+      </section>
+      <section class="panel" aria-labelledby="h-pick"><h2 id="h-pick" style="margin-top:0">Drill library</h2>
+        <div class="row"><div><label for="p-l">Lesson</label><select id="p-l"><option value="">All lessons</option>${lessonOpts}</select></div><div><label for="p-s">Stage</label><select id="p-s"><option value="">All stages</option>${DOC.stages.map((x) => `<option>${esc(x)}</option>`).join('')}</select></div></div>
+        <p class="sub" id="p-n" aria-live="polite"></p><div class="drillpick" id="picks"></div></section></div>`;
+    const pick = () => {
+      const l = document.getElementById('p-l').value, st = document.getElementById('p-s').value;
+      const ds = Object.values(DRILL).filter((d) => (!l || d.lesson === l) && (!st || d.stage === st));
+      document.getElementById('p-n').textContent = `${ds.length} drills`;
+      document.getElementById('picks').innerHTML = ds.map((d) => `<div class="dp"><div class="t">${esc(d.name)}</div><div class="m">${esc(d.stage)} · ${esc(d.time)} · ${esc(LESSON[d.lesson].title)}</div><div class="m">${esc(d.objective)}</div><button class="btn sm" style="margin-top:6px" data-pick="${d.key}" aria-label="Add ${esc(d.name)}">Add</button></div>`).join('');
+      document.querySelectorAll('[data-pick]').forEach((b) => b.addEventListener('click', () => { addDrill(b.dataset.pick); sessionView(); }));
+    };
+    document.getElementById('p-l').addEventListener('change', pick); document.getElementById('p-s').addEventListener('change', pick); pick();
+    const upd = () => { save(); sessionView(); };
+    document.getElementById('s-title').addEventListener('change', (e) => { s.title = e.target.value; save(); });
+    document.getElementById('s-date').addEventListener('change', (e) => { s.date = e.target.value; save(); });
+    document.getElementById('s-budget').addEventListener('change', (e) => { s.budget = Math.max(15, +e.target.value || 90); upd(); });
+    $main.querySelectorAll('[data-min]').forEach((x) => x.addEventListener('change', () => { s.blocks[+x.dataset.min].minutes = Math.max(1, +x.value || 1); upd(); }));
+    $main.querySelectorAll('[data-up]').forEach((x) => x.addEventListener('click', () => { const i = +x.dataset.up; [s.blocks[i - 1], s.blocks[i]] = [s.blocks[i], s.blocks[i - 1]]; upd(); }));
+    $main.querySelectorAll('[data-dn]').forEach((x) => x.addEventListener('click', () => { const i = +x.dataset.dn; [s.blocks[i + 1], s.blocks[i]] = [s.blocks[i], s.blocks[i + 1]]; upd(); }));
+    $main.querySelectorAll('[data-rm]').forEach((x) => x.addEventListener('click', () => { s.blocks.splice(+x.dataset.rm, 1); upd(); }));
+    document.getElementById('s-addc').addEventListener('click', () => { const v = document.getElementById('s-custom').value.trim(); if (!v) return; s.blocks.splice(Math.max(0, s.blocks.length - 1), 0, { type: 'custom', title: v, minutes: 10 }); upd(); });
+    document.getElementById('s-gap').addEventListener('click', () => { recommendations().recs.slice(0, 2).forEach((r) => { const d = r.items.find((i) => i.drill); if (d && !s.blocks.some((b) => b.key === d.drill)) addDrill(d.drill); }); sessionView(); });
+    document.getElementById('s-reset').addEventListener('click', () => { cs().session = null; save(); sessionView(); });
+    document.getElementById('s-print').addEventListener('click', () => { document.getElementById('printable').innerHTML = planHTML(s, false); window.print(); });
+    document.getElementById('s-html').addEventListener('click', () => download(fileName(s, 'html'), planHTML(s, true), 'text/html'));
+    document.getElementById('s-md').addEventListener('click', () => download(fileName(s, 'md'), planMD(s), 'text/markdown'));
+  }
+  const fileName = (s, ext) => `session-${(s.title || 'plan').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}.${ext}`;
+  function download(name, text, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+  function planHTML(s, standalone) {
+    const c = club(); let clock = 0;
+    const rows = s.blocks.map((b) => { const st = clock; clock += +b.minutes; const d = b.type === 'drill' ? DRILL[b.key] : null;
+      return `<section style="border-top:1px solid #ccc;padding:8px 0;page-break-inside:avoid"><h3 style="margin:0">${st}′–${clock}′ · ${esc(blockTitle(b))} (${b.minutes} min)</h3>${d ? `<p style="margin:4px 0"><b>Objective:</b> ${esc(d.objective)}<br><b>Players:</b> ${esc(d.players)} · <b>Space:</b> ${esc(d.space)} · <b>Stage:</b> ${esc(d.stage)}</p><p style="margin:4px 0"><b>Organisation:</b> ${esc(d.organization)}</p><p style="margin:4px 0"><b>Development:</b> ${esc(d.development)}</p><p style="margin:4px 0"><b>Coaching points:</b> ${esc((d.corrections || []).join(' · '))}</p><p style="margin:4px 0;font-size:12px">Source: ${esc(LESSON[d.lesson].title)} (${d.lesson}) · ${esc(LESSON[d.lesson].status)}</p>${standalone && d.svg ? `<div style="max-width:320px;background:#0f2246;border-radius:8px">${d.svg}</div>` : ''}` : ''}</section>`; }).join('');
+    const body = `<div style="font-family:Arial,sans-serif;color:#111"><p style="background:${c.theme.accent};color:${c.theme.accent_ink};font-weight:700;padding:4px 8px;letter-spacing:.06em">DEMO DATA · fictional team · private prototype</p>
+      <h1 style="margin:6px 0">${esc(s.title)}</h1><p>${esc(c.name)}${c.is_demo ? ' (fictional demo club)' : ''} · ${esc(team().name)} · ${s.date ? esc(s.date) + ' · ' : ''}${total(s)} of ${s.budget} min</p>${rows}
+      <p style="font-size:11px;color:#555;margin-top:14px">Generated by the E2A Learn Coaches prototype. Drills are E2A Learn lesson content pending coach review.</p></div>`;
+    return standalone ? `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${esc(s.title)} (DEMO)</title><style>@media print{body{margin:10mm}}</style></head><body>${body}</body></html>` : body;
+  }
+  function planMD(s) {
+    let clock = 0; const c = club();
+    return [`# ${s.title}`, '', `> DEMO DATA · fictional team · private prototype`, '', `${c.name}${c.is_demo ? ' (fictional demo club)' : ''} · ${team().name} · ${s.date || 'date TBD'} · ${total(s)} of ${s.budget} min`, '',
+      '| Time | Block | Min | Source |', '|---|---|---|---|',
+      ...s.blocks.map((b) => { const st = clock; clock += +b.minutes; const d = b.type === 'drill' ? DRILL[b.key] : null; return `| ${st}–${clock} | ${blockTitle(b)} | ${b.minutes} | ${d ? d.lesson + ' drill ' + d.n : 'coach'} |`; }), '',
+      ...s.blocks.filter((b) => b.type === 'drill').flatMap((b) => { const d = DRILL[b.key]; return [`## ${d.name}`, `- Objective: ${d.objective}`, `- Players: ${d.players} · Space: ${d.space}`, `- Organisation: ${d.organization}`, `- Development: ${d.development}`, `- Corrections: ${(d.corrections || []).join('; ')}`, ''] })].join('\n');
+  }
+
+  // ------------------------------------------------------------------ season plan
+  function seasonOrder(tid) {
+    const M = teamMatrix(tid);
+    const rate = Object.fromEntries(M.per.map((x) => [x.cid, x.rate]));
+    const assigned = new Set(teamConcepts(tid));
+    const lv = (c) => DOC.levels.indexOf(c.level);
+    const pre = (c) => c.lessons.flatMap((l) => (LESSON[l]?.prerequisites || [])).map((pid) => C.concepts.find((k) => k.lessons.includes(pid))?.id).filter((x) => x && x !== c.id);
+    const pending = [...C.concepts].sort((a, b) => (assigned.has(b.id) - assigned.has(a.id)) || (lv(a) - lv(b)) || a.id.localeCompare(b.id));
+    const out = [], placed = new Set();
+    let guard = 0;
+    while (pending.length && guard++ < 500) {
+      const i = pending.findIndex((c) => pre(c).every((p) => placed.has(p) || !pending.some((x) => x.id === p)));
+      const c = pending.splice(i < 0 ? 0 : i, 1)[0]; out.push(c.id); placed.add(c.id);
+    }
+    return { order: out, rate };
+  }
+  function season() { const s = cs(); if (!s.season || s.season.team !== team().id) { s.season = { team: team().id, weeks: 12, perWeek: 2, skip: true, order: seasonOrder(team().id).order }; } return s.season; }
+  function seasonWeeks(se) {
+    const { rate } = seasonOrder(team().id); const weeks = []; const out = []; let block = [];
+    const list = se.order.filter((cid) => CONCEPT[cid] && !(se.skip && (rate[cid] ?? 0) >= 0.8));
+    let w = 1;
+    for (const cid of list) {
+      const n = CONCEPT[cid].level === 'Advanced' ? 2 : 1;
+      if (w + n - 1 > se.weeks) { out.push(cid); continue; }
+      for (let k = 0; k < n; k++) { weeks.push({ w, cid, part: n > 1 ? `${k + 1}/${n}` : '' }); w++; }
+      block.push(cid);
+      if (w % 4 === 0 && w <= se.weeks) { weeks.push({ w, review: [...block] }); block = []; w++; }
+    }
+    while (w <= se.weeks) { weeks.push({ w, review: block.length ? [...block] : [], free: !block.length }); block = []; w++; }
+    return { weeks, out, skipped: se.order.filter((cid) => se.skip && (rate[cid] ?? 0) >= 0.8) };
+  }
+  function seasonView() {
+    const se = season(), { weeks, out, skipped } = seasonWeeks(se);
+    $main.innerHTML = `<h1>Season plan</h1><p class="sub">Concepts week by week for ${esc(team().name)}. Order: assigned concepts first, then by level, never before their prerequisite lessons. Advanced concepts get 2 weeks; every 4th week is review + re-assessment. Mastery figures are ${demoTag}.</p>
+      <div class="panel row"><div><label for="se-w">Weeks</label><input id="se-w" type="number" min="4" max="40" value="${se.weeks}" style="width:90px"></div>
+        <div><label for="se-p">Sessions per week</label><input id="se-p" type="number" min="1" max="6" value="${se.perWeek}" style="width:90px"></div>
+        <label class="row" style="gap:8px;color:var(--ink);padding-bottom:8px"><input id="se-s" type="checkbox" ${se.skip ? 'checked' : ''}> Skip concepts already mastered by ≥ 80% of the team</label>
+        <button class="btn ghost" id="se-r">Rebuild order</button><button class="btn ghost" id="se-md">Download (.csv)</button></div>
+      <ol style="list-style:none;padding:0" id="weeks">${weeks.map((x) => x.cid ? `<li class="week"><span class="wk">W${x.w}</span><span><b>${esc(CONCEPT[x.cid].name)}</b> ${x.part ? `<span class="tag">part ${x.part}</span>` : ''} <span class="tag">${esc(CONCEPT[x.cid].level)}</span><br><span class="sub">${se.perWeek} sessions · lesson: ${esc(CONCEPT[x.cid].lessons.map(refTitle).join(', ') || 'video only')}</span></span>
+        <span>${x.part && x.part !== '1/' + x.part.split('/')[1] ? '' : `<button class="btn ghost sm" data-mu="${x.cid}" aria-label="Move ${esc(CONCEPT[x.cid].name)} earlier">↑</button> <button class="btn ghost sm" data-md="${x.cid}" aria-label="Move ${esc(CONCEPT[x.cid].name)} later">↓</button>`}</span></li>`
+        : `<li class="week"><span class="wk">W${x.w}</span><span>${x.free ? '<b>Open week</b> <span class="sub">(free for game prep or player-led review)</span>' : `<b>Review + re-assessment</b><br><span class="sub">${x.review.map((c) => esc(CONCEPT[c].name)).join(' · ')}</span>`}</span><span></span></li>`).join('')}</ol>
+      ${out.length ? `<div class="note">Not scheduled this season (no weeks left): ${out.map((c) => esc(CONCEPT[c].name)).join(', ')}.</div>` : ''}
+      ${skipped.length ? `<p class="sub">Skipped as already mastered: ${skipped.map((c) => esc(CONCEPT[c].name)).join(', ')}.</p>` : ''}`;
+    const upd = () => { save(); seasonView(); };
+    document.getElementById('se-w').addEventListener('change', (e) => { se.weeks = Math.max(4, Math.min(40, +e.target.value || 12)); upd(); });
+    document.getElementById('se-p').addEventListener('change', (e) => { se.perWeek = Math.max(1, +e.target.value || 2); upd(); });
+    document.getElementById('se-s').addEventListener('change', (e) => { se.skip = e.target.checked; upd(); });
+    document.getElementById('se-r').addEventListener('click', () => { se.order = seasonOrder(team().id).order; upd(); });
+    $main.querySelectorAll('[data-mu],[data-md]').forEach((b) => b.addEventListener('click', () => {
+      const id = b.dataset.mu || b.dataset.md, i = se.order.indexOf(id), j = b.dataset.mu ? i - 1 : i + 1;
+      if (j < 0 || j >= se.order.length) return; [se.order[i], se.order[j]] = [se.order[j], se.order[i]]; upd();
+    }));
+    document.getElementById('se-md').addEventListener('click', () => {
+      const lines = ['week,type,concept,level,lesson', ...weeks.map((x) => x.cid ? `${x.w},concept,"${CONCEPT[x.cid].name}",${CONCEPT[x.cid].level},"${CONCEPT[x.cid].lessons.join(' ')}"` : `${x.w},${x.free ? 'open' : 'review'},"${(x.review || []).map((c) => CONCEPT[c].name).join(' / ')}",,`)];
+      download(`season-plan-${team().id.toLowerCase()}-DEMO.csv`, lines.join('\n'), 'text/csv');
+    });
+  }
+
+  // ------------------------------------------------------------------ club customisation
+  function jersey(k, label) {
+    return `<figure><svg viewBox="0 0 120 140" width="110" role="img" aria-label="${esc(label)}"><path d="M30 10 L50 6 C54 16 66 16 70 6 L90 10 L104 30 L96 52 L90 50 L90 104 L30 104 L30 50 L24 52 L16 30 Z" fill="${k.shirt}" stroke="${k.trim}" stroke-width="4"/><text x="60" y="72" text-anchor="middle" style="font:28px Anton, Impact, sans-serif" fill="${k.number}">7</text><path d="M30 108 L90 108 L94 136 L64 136 L60 122 L56 136 L26 136 Z" fill="${k.shorts}" stroke="${k.trim}" stroke-width="3"/></svg><figcaption>${esc(label)}</figcaption></figure>`;
+  }
+  function clubView() {
+    const c = club();
+    $main.innerHTML = `<h1>Club customisation</h1><p class="sub">White-label: one brand file per club re-skins the whole app (colours, crest, name, kits). Same BrandConfig shape as the E2A Innovation Lab 3D white-label (<code>template/src/lab/brandkit.ts</code>, branch claude/project-thread-r27ykq) plus <code>app_name</code>, <code>crest</code> and <code>kit</code>. The three demo clubs are invented, with original crests; they are not real organisations.</p>
+      <div class="grid" role="group" aria-label="Choose a club theme">${DOC.clubs.map((k) => `<button class="clubcard" data-club="${k.client_id}" aria-pressed="${k.client_id === c.client_id}">${k.crest_svg || `<span class="mono" style="width:52px;height:52px;border-radius:12px;background:${k.secondary};color:${k.primary};display:flex;align-items:center;justify-content:center;font:20px Anton, Impact, sans-serif">${esc(k.short)}</span>`}<span><b>${esc(k.name)}</b><br><span class="sub">${k.is_demo ? 'Fictional demo club' : 'Default E2A theme'}</span></span></button>`).join('')}</div>
+      <h2>${esc(c.name)} ${c.is_demo ? demoTag : ''}</h2>
+      <div class="two"><section class="panel"><h3 style="margin-top:0">Palette</h3><div class="swatches">${[['Primary', c.primary], ['Secondary', c.secondary], ['Ink', c.ink], ['Defence', c.defence], ['Error', c.error]].map(([n, v]) => `<div class="sw"><i style="background:${v}"></i>${n}<br><code>${v}</code></div>`).join('')}</div>
+        <h3>Kits</h3><div class="kitrow">${jersey(c.kit.home, 'Home kit')}${jersey(c.kit.away, 'Away kit')}</div></section>
+        <section class="panel"><h3 style="margin-top:0">Accessibility check (WCAG AA ≥ 4.5)</h3><table><tbody>${Object.entries(c.contrast).map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td class="${v >= 4.5 ? 'st-m' : 'st-d'}">${v.toFixed(2)} ${v >= 4.5 ? '✓' : '✗'}</td></tr>`).join('')}</tbody></table>
+        <h3>Brand file</h3><pre style="white-space:pre-wrap;font-size:12px;background:var(--bg);padding:10px;border-radius:10px;border:1px solid var(--line)">${esc(JSON.stringify(Object.fromEntries(Object.entries(c).filter(([k]) => !['theme', 'contrast', 'crest_svg'].includes(k))), null, 1))}</pre></section></div>`;
+    $main.querySelectorAll('[data-club]').forEach((b) => b.addEventListener('click', () => { store.theme = b.dataset.club; save(); applyTheme(); clubView(); }));
+  }
+
+  // ------------------------------------------------------------------ router
+  const ROUTES = { '': ['dash', dashboard], players: ['players', playersView], assign: ['assign', assignView], assess: ['assess', assessView], recommend: ['recommend', recommendView], session: ['session', sessionView], season: ['season', seasonView], club: ['club', clubView] };
+  function route() {
+    const h = location.hash.replace(/^#\/?/, ''), [r, arg] = h.split('/');
+    let nav = 'dash';
+    if (r === 'player') { nav = 'players'; playerView(decodeURIComponent(arg || '')); }
+    else if (r === 'result') { nav = 'assess'; resultView(decodeURIComponent(arg || '')); }
+    else if (ROUTES[r] !== undefined) { nav = ROUTES[r][0]; ROUTES[r][1](); }
+    else { $main.innerHTML = `<div class="empty">Page not found. <a href="#/">Dashboard</a></div>`; }
+    document.querySelectorAll('nav.main a').forEach((a) => { if (a.dataset.r === nav) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  }
+  window.addEventListener('hashchange', () => { route(); $main.focus({ preventScroll: true }); });
+  applyTheme(); route();
+})();
+</script>
+</body>
+</html>

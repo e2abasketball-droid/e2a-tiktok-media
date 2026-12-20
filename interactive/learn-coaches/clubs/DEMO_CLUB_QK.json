@@ -1,0 +1,20 @@
+{
+ "client_id": "DEMO_CLUB_QK",
+ "is_demo": true,
+ "name": "Quillmoor Kestrels BC",
+ "short": "QK",
+ "primary": "#12372A",
+ "secondary": "#E8B931",
+ "ink": "#F5F3EA",
+ "defence": "#BFD3C6",
+ "error": "#E5483A",
+ "display": "Anton, Impact, sans-serif",
+ "body": "Inter, Arial, sans-serif",
+ "language": "en",
+ "producer_credit": true,
+ "app_name": "Kestrels Coach Hub",
+ "tagline": "Fictional demo club: not a real organisation",
+ "crest": "DEMO_CLUB_QK_crest.svg",
+ "kit": {"home": {"shirt": "#12372A", "shorts": "#12372A", "trim": "#E8B931", "number": "#F5F3EA"},
+         "away": {"shirt": "#E8B931", "shorts": "#12372A", "trim": "#12372A", "number": "#12372A"}}
+}

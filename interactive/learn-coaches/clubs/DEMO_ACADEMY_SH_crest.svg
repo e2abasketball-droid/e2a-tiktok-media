@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Saltmere Harbour Academy crest (fictional demo academy)">
+  <path d="M60 4 L108 32 L108 88 L60 116 L12 88 L12 32 Z" fill="#1B5E78" stroke="#10232E" stroke-width="5"/>
+  <circle cx="60" cy="50" r="20" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+  <path d="M40 50 H80 M60 30 C52 40 52 60 60 70 M60 30 C68 40 68 60 60 70" stroke="#FFFFFF" stroke-width="2.5" fill="none"/>
+  <path d="M24 82 C34 74 44 90 54 82 C64 74 74 90 84 82 C90 77 94 80 96 82" stroke="#9CC7D6" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M30 94 C40 86 50 102 60 94 C70 86 80 102 90 94" stroke="#FFFFFF" stroke-width="4" fill="none" stroke-linecap="round"/>
+</svg>

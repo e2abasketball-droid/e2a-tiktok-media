@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" role="img" aria-label="Quillmoor Kestrels BC crest (fictional demo club)">
+  <path d="M60 4 L112 18 L112 70 C112 104 88 126 60 136 C32 126 8 104 8 70 L8 18 Z" fill="#12372A" stroke="#E8B931" stroke-width="6"/>
+  <path d="M22 62 L60 40 L98 62 L78 60 L60 76 L42 60 Z" fill="#E8B931"/>
+  <path d="M60 40 L66 28 L60 22 L54 28 Z" fill="#E8B931"/>
+  <circle cx="60" cy="98" r="15" fill="none" stroke="#F5F3EA" stroke-width="3"/>
+  <path d="M45 98 H75 M60 83 V113" stroke="#F5F3EA" stroke-width="2.5"/>
+</svg>
