@@ -1,0 +1,89 @@
+{
+ "osts-a": {
+  "title": "Read A: X3 trails over the screen, X4 stays with the screener -> catch and shoot",
+  "duration": 9.114,
+  "marks": {
+   "start": 0.0,
+   "p32": 0.55,
+   "p32_c": 1.301,
+   "CUT": 0.68,
+   "CUT_END": 4.113,
+   "LIFT": 1.35,
+   "p21": 3.543,
+   "p21_c": 4.423,
+   "LIFT_CATCH": 4.423,
+   "SCREEN_SET": 3.652,
+   "USE_SCREEN": 4.233,
+   "WING": 5.927,
+   "p13": 5.423,
+   "p13_c": 6.294,
+   "FORK": 5.423,
+   "offscreen": 3.652,
+   "offscreen_hit": 4.945,
+   "X3_TRAILS": 5.265,
+   "shot": 6.844,
+   "shot_in": 7.914,
+   "end": 9.114
+  },
+  "calls": [],
+  "screens": [
+   {
+    "screener": "O4",
+    "target": "X3",
+    "t_set": 3.652,
+    "t_off": 5.923,
+    "contact": 4.945,
+    "kind": "ball",
+    "legal": true,
+    "hit": true
+   }
+  ],
+  "court": "half"
+ },
+ "osts-b": {
+  "title": "Read B: X3 and X4 both commit to 3 -> 4 cuts to the rim, extra pass, layup",
+  "duration": 9.691,
+  "marks": {
+   "start": 0.0,
+   "p32": 0.55,
+   "p32_c": 1.301,
+   "CUT": 0.68,
+   "CUT_END": 4.113,
+   "LIFT": 1.35,
+   "p21": 3.543,
+   "p21_c": 4.423,
+   "LIFT_CATCH": 4.423,
+   "SCREEN_SET": 3.652,
+   "USE_SCREEN": 4.233,
+   "WING": 5.927,
+   "p13": 5.423,
+   "p13_c": 6.294,
+   "FORK": 5.423,
+   "offscreen": 3.652,
+   "offscreen_hit": 4.945,
+   "BOTH_COMMIT": 5.523,
+   "DIVE": 6.294,
+   "p34": 6.499,
+   "p34_c": 7.144,
+   "EXTRA_PASS": 6.499,
+   "layup": 8.091,
+   "layup_in": 8.491,
+   "gather": 7.493,
+   "end": 9.691
+  },
+  "calls": [],
+  "screens": [
+   {
+    "screener": "O4",
+    "target": "X3",
+    "t_set": 3.652,
+    "t_off": 6.294,
+    "contact": 4.945,
+    "kind": "ball",
+    "legal": true,
+    "hit": true
+   }
+  ],
+  "court": "half"
+ }
+}
