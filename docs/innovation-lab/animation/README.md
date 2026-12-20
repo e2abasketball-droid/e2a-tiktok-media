@@ -118,3 +118,10 @@ Foot plants and step timing in decelerations, cuts and closeouts (chop-step cade
 wide while the hips stop), momentum catches (stride adjustment), and turn-and-run. A motion-matching database of real
 clips (velocity / turn-rate / phase features) would pick foot patterns that match these new root profiles; this layer
 produces exactly the root trajectories such a database would be queried with.
+
+## Visual proof (rendered 2026-12-20, under the render lock)
+`/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/animation/`: before/after 6-frame strips (overhead + player height) of
+O5's screen → roll in `horns-rp-a-help`, and two separate 2.7 s clips (`clip_before_authored.mp4`, `clip_after_mv5.mp4`,
+540x960, V3.3 athletes). The difference is timing: in V5 O5 is already striding at 6.1 s and builds speed instead of
+exploding out of the screen at 6.0 s. At player height the defender X5 partly hides O5 around 6.2 s; the overhead strip
+reads better. This is a short visual check, not an owner review.
