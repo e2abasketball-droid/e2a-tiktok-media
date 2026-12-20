@@ -32,3 +32,8 @@ composition `LabBrandShowcase` = intro -> LabBrand3D -> outro (own entry `../bra
 
 Four P10 concept identities: `DEMO_P10_A_CLUB` (Ironvale Basketball Club), `DEMO_P10_B_ACADEMY` (Talvero Rise Academy),
 `DEMO_P10_C_FEDERATION` (Corvinia Basketball Federation), `DEMO_P10_D_BRAND` (Vantryx). All invented, all `is_demo`.
+
+## Onboarding CLI (Lab Wave D client2, 2026-12-20)
+`python3 -I tools/lab/client/onboard_brand.py --name ... --short ... --type club|academy|federation|brand --colors "#..,#.." --tone ...`
+writes a validated `<ID>.json` here, `preflight/<ID>.preflight.{json,md}` and the crest; see
+`docs/innovation-lab/client-studio/ONBOARDING.md`. New concept identity: `DEMO_P10_E_SCHOOL` (Kestrel Bay College Basketball).

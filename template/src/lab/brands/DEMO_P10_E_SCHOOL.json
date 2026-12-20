@@ -1,0 +1,30 @@
+{
+ "client_id": "DEMO_P10_E_SCHOOL",
+ "is_demo": true,
+ "name": "Kestrel Bay College Basketball",
+ "short": "KB",
+ "primary": "#123F35",
+ "secondary": "#8FD3E8",
+ "ink": "#FFFFFF",
+ "defence": "#9CA8A9",
+ "error": "#E04A3F",
+ "display": "\"Inter Tight\", Impact, sans-serif",
+ "body": "Inter, Arial, sans-serif",
+ "language": "en",
+ "producer_credit": true,
+ "v2": {
+  "kind": "academy",
+  "display_font": "Inter Tight",
+  "body_font": "Inter",
+  "eyebrow": "School basketball programme",
+  "tagline": "Learn it in class. Play it on court.",
+  "scoreboard": "block",
+  "intro": "institutional",
+  "outro": "institutional",
+  "floor": "maple",
+  "accent_weight": "regular",
+  "crest_shape": "shield",
+  "rival": "VIS",
+  "cta": "Run this read at Friday practice"
+ }
+}
