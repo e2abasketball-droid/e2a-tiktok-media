@@ -165,7 +165,9 @@ improvement (A-ACCEL 18–25 m/s², S-SUB-DESYNC) · false positive (solo con ra
 - **V3** (`_ALL_FINDINGS.csv`): 214 warn+ = 13 critical (11 B-DOUBLE-DRIBBLE visibles en 007, 010, 031, 038, 050, 056, 059
   + 2 T-3SEC de 004), 76 minor, 36 possible improvement, 8 coach, 81 audio (68 S-SILENCE > 6 s, 13 S-SPLICE).
   Los dobles son verificables en los datos (hold sin `dribble` entre dos botes del mismo jugador; en `play.ts` un hold sin
-  `dribble` es balón en las manos); confirmación visual: stills en `/mnt/project-files/E2A_LEARN/V004/QC/stills/`.
+  `dribble` es balón en las manos). Stills de 010 `07-contain` (t de jugada 4.4 / 5.0 / 5.6) y 056 `07-lowman` en
+  `/mnt/project-files/E2A_LEARN/V004/QC/stills/`: a escala 0,5 son coherentes (balón a la altura del pecho en la recogida,
+  bajo en el nuevo bote) pero NO concluyentes: hay que verlo en el clip del máster.
 - Regresiones históricas siguen detectadas (V1): 048, 052, 029, 011 (T-3SEC), 056 (E-REMAP-BAD + E-FLASH-SHOT).
 
 ### No cubierto / límites
