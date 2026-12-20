@@ -197,6 +197,11 @@ def level(pid, title, option):
         t = r3(max(p.m['O1'].t + 0.25, G + 2.35))
         c = p.pass_('O1', 'O4', t, mark='p_out')
         p.move('X4', t + 0.12, [(-2.95, 8.15)], 'closeout', tag='closeout')
+        # V7 (learn_qa V2.1 T-3SEC, owner-authorised 20 Dec): the roller is not fed, so as the ball swings out he relocates
+        # to the weak-side dunker spot (outside the lane, |x| > 2.45) instead of standing in the paint for 3.1 s (was parked
+        # at (0.1, 3.7) from 3.67 s to the end). Starts after the pass (t >= 4.6, the end of shot 03-level-back), so only
+        # shot 03-level-why changes; X5 stays in help in the lane with the ball on the other side.
+        p.move('O5', max(t + 0.1, p.m['O5'].t + 0.02), [(2.7, 1.5)], 'run', vmax=3.6, tag='relocates to the dunker spot')
         return reg(p, end=c + 1.5)
     # late: X1 is slow over the top, the big has to stay with the ball; pocket pass to the short roll behind him
     bump(p, 'X1', G - 0.05, G + 0.7)
