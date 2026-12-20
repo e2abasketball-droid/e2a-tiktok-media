@@ -11,7 +11,7 @@ L = [
  (C, "The corners and sidelines are its traps. It wants to rush you and turn a hurried pass into a turnover. Read it first."),
  (C, "Chapter two. The initial alignment."),
  (C, "One balanced structure. The inbounder takes it out quickly. Two receivers at the free-throw line extended. One player in the middle. One deep, stretching the safety."),
- (C, "Four or five metres apart, so no defender can guard two players, and the press must stretch to half court."),
+ (C, "Four or five meters apart, so no defender can guard two players, and the press must stretch to half court."),
  (C, "The wrong version: everyone near the ball, an empty middle. Two defenders guard three players."),
  (C, "One possible structure, not the only one."),
  (C, "Chapter three. Securing the first pass."),
@@ -64,7 +64,7 @@ L = [
  (C, "The trap is set. Pivot, ball high. The middle flashes. Middle, then ahead. The defense has recovered, so the offense sets up its half-court offense."),
  (C, "Chapter twelve. The six principles."),
  (O, "Stay composed. Keep your spacing. Occupy the middle. Create passing angles. Move the ball before the defense recovers. Exploit the numbers."),
- (O, "Do not memorise a press break. Read the pressure, and decide. E2A Learn. More than a game."),
+ (O, "Do not memorize a press break. Read the pressure, and decide. E2A Learn. More than a game."),
 ]
 s = {'id': 'E2AL-006', 'title': 'Breaking a 1-2-1-1 Diamond Press',
      'note': 'E2A Learn 006. ONE continuous Nathaniel take (eleven_v4, no voice settings, prompt limit 5,000 characters). The edit generator finds each line by its index.',
