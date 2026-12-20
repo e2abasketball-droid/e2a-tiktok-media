@@ -15,7 +15,8 @@ RIM = (0.0, 1.575)
 FPS = 30
 # Episode -> media branch whose props are the source of the CURRENT master (last merged masters PR, see registry).
 SOURCE_BRANCH = {'004': 'claude/project-thread-cwbw97', '007': 'claude/project-thread-41dscu',
-                 '020': 'claude/project-thread-vquqju', '038': 'claude/project-thread-3wfnbj'}
+                 '020': 'claude/project-thread-vquqju', '038': 'claude/project-thread-3wfnbj',
+                 '047': 'claude/project-thread-36h4ju', '003': 'claude/project-thread-e72xs3', '001': 'claude/project-thread-i3bskk'}
 
 QUESTIONS = [
     {'scenario_id': 'IQ-01-pnr-drop', 'situation': 'Pick and roll vs drop', 'episode': '004', 'play': 'drop-pullup',
@@ -92,11 +93,106 @@ QUESTIONS = [
      'options': [
          {'id': 'take', 'act': 'take', 'label': 'Take the ball; X1 drops to the basket', 'target': 'X2', 'correct': True,
           'feedback': 'Yes. Pass to the wing: the bottom defender takes the ball, the top defender drops to the basket. Talk on every pass.'},
-         {'id': 'stay', 'act': 'stay', 'label': 'Stay at the rim; X1 chases the pass', 'target': 'X1', 'correct': False,
+         {'id': 'stay', 'act': 'stay', 'label': 'Stay at the rim; X1 chases the pass', 'target': 'X1', 'correct': False, 'toward': [['X1', 'O2']],
           'feedback': 'X1 cannot get there in time from the top. O2 gets an open shot or a free drive.'},
-         {'id': 'both', 'act': 'double', 'label': 'Both of you go to the ball', 'target': 'X2', 'correct': False,
+         {'id': 'both', 'act': 'double', 'label': 'Both of you go to the ball', 'target': 'X2', 'correct': False, 'toward': [['X1', 'O2'], ['X2', 'O2']],
           'feedback': 'Then nobody protects the rim, and one more pass is a layup. One takes the ball, the other drops.'}],
      'source_line': 'E2AL-038: "Pass to the wing: the bottom defender takes the ball, the top defender drops to the basket."'},
+    # ---- V02 (night 20 Dec): five more situations. 'tells' = generic visible-cue checks at the pause:
+    # ('far', a, b, d): a is more than d m from b · ('near', a, b, d) · ('between', d, att): d closer to the rim than att
+    {'scenario_id': 'IQ-06-dho-trail', 'situation': 'Dribble handoff: defender trails', 'episode': '047', 'play': 'base',
+     'side': 'offense', 'difficulty': 1, 'event': ('catch', 'O2'), 'ask_before': -0.2, 'focus': ['X2', 'O2', 'X5'],
+     'tells': [('far', 'X2', 'O2', 1.4)],
+     'prompt': 'Handoff from O5. X2 is trailing behind you over the top. You are O2. Best read?',
+     'options': [
+         {'id': 'corner', 'label': 'Turn the corner and go downhill', 'act': 'drive', 'target': 'O2', 'correct': True,
+          'feedback': 'Yes. Trail over the top means he is behind the play: turn the corner, go downhill, then read the big.'},
+         {'id': 'back', 'label': 'Give it straight back to O5', 'target': 'O5', 'correct': False,
+          'feedback': 'The handoff already beat X2. Giving it back throws the advantage away.'},
+         {'id': 'three', 'label': 'Pull up from three right away', 'act': 'shot', 'target': 'O2', 'correct': False,
+          'feedback': 'Shooting behind the handoff is the read when the defender goes UNDER. He trailed over the top: attack.'}],
+     'source_line': 'E2AL-047: "Read one: the defender trails over the top. He is behind the play. Turn the corner and go downhill."'},
+    {'scenario_id': 'IQ-07-dho-slip', 'situation': 'Dribble handoff vs a switch', 'episode': '047', 'play': 'slip',
+     'side': 'offense', 'difficulty': 2, 'event': ('pass', 'O2'), 'ask_before': 0.3, 'focus': ['X2', 'X5', 'O5'],
+     'prompt': 'The defense switches the handoff. O5 slips to the rim before the switch is set. You are O2. Where does the ball go?',
+     'options': [
+         {'id': 'slip', 'label': 'Hit O5 slipping to the rim', 'target': 'O5', 'correct': True,
+          'feedback': 'Yes. The giver can slip to the rim before the switch is set: the pass beats the late switch.'},
+         {'id': 'drive', 'label': 'Drive at the new defender', 'act': 'drive', 'target': 'O2', 'correct': False,
+          'feedback': 'Attacking the big on a switch is a good read later; right now O5 is already open on the slip.'},
+         {'id': 'reset', 'label': 'Hold it and reset', 'act': 'hold', 'target': 'O2', 'correct': False,
+          'feedback': 'Waiting lets the switch get set and the slip disappears.'}],
+     'source_line': 'E2AL-047: "Read three: the defense switches. The giver can slip to the rim before the switch is set."'},
+    {'scenario_id': 'IQ-08-dho-fake', 'situation': 'Fake handoff', 'episode': '047', 'play': 'fake',
+     'side': 'offense', 'difficulty': 3, 'event': ('mark', 'keep'), 'ask_before': 0.05, 'focus': ['X2', 'X5', 'O2'],
+     'tells': [('near', 'X2', 'O5', 1.6)],
+     'prompt': 'X2 jumps the handoff and X5 leans toward it. You are O5 with the ball. Best read?',
+     'options': [
+         {'id': 'keep', 'label': 'Keep it and attack the rim yourself', 'act': 'drive', 'target': 'O5', 'correct': True,
+          'feedback': 'Yes. When the defense anticipates the exchange, the giver shows it, pulls it back and attacks the rim himself.'},
+         {'id': 'give', 'label': 'Hand it off anyway', 'target': 'O2', 'correct': False,
+          'feedback': 'X2 has jumped the exchange: handing it off now walks into him.'},
+         {'id': 'pull', 'label': 'Pull up from where you are', 'act': 'shot', 'target': 'O5', 'correct': False,
+          'feedback': 'Both defenders leaned to the handoff and the lane is open: go to the rim, not a long jumper.'}],
+     'source_line': 'E2AL-047: "When the receiver\'s defender jumps the exchange, and the big leans toward it, the giver keeps it."'},
+    {'scenario_id': 'IQ-09-spain-pop', 'situation': 'Spain pick and roll: read two', 'episode': '003', 'play': 'e2al3-r2',
+     'side': 'offense', 'difficulty': 2, 'event': ('pass', 'O1'), 'ask_before': 0.3, 'focus': ['X2', 'O2', 'O5'],
+     'tells': [('far', 'X2', 'O2', 3.0)],
+     'prompt': 'Spain pick and roll. X2 leaves the back screener to stop the roll. You are O1. Where does the ball go?',
+     'options': [
+         {'id': 'pop', 'label': 'To O2, popping for the three', 'target': 'O2', 'correct': True,
+          'feedback': 'Yes. X2 left to stop the roll, so the back screener pops open behind the arc.'},
+         {'id': 'roll', 'label': 'To O5 on the roll', 'target': 'O5', 'correct': False,
+          'feedback': 'X2 dropped onto the roll: that pass is now covered.'},
+         {'id': 'attack', 'label': 'Keep it and attack the space', 'act': 'shot', 'target': 'O1', 'correct': False,
+          'feedback': 'Attacking the space is read three (X5 escapes to the roll). Here X2 helped: punish him.'}],
+     'source_line': 'E2AL-003: "read 2: X2 leaves to stop the roll -> O2 pops for the three" (play file); narration: the pop is open.'},
+    {'scenario_id': 'IQ-10-spain-space', 'situation': 'Spain pick and roll: read three', 'episode': '003', 'play': 'e2al3-r3',
+     'side': 'offense', 'difficulty': 3, 'event': ('shot', 'O1'), 'ask_before': 0.45, 'focus': ['X5', 'X2', 'O1'],
+     'prompt': 'X5 escapes to the roller and X2 stays home with O2. You are O1. Best read?',
+     'options': [
+         {'id': 'space', 'label': 'Attack the space and pull up', 'act': 'shot', 'target': 'O1', 'correct': True,
+          'feedback': 'Yes. X5 went with the roll and X2 stayed home: the space in front of you is open.'},
+         {'id': 'roll', 'label': 'Force it to O5 on the roll', 'target': 'O5', 'correct': False,
+          'feedback': 'X5 escaped to the roller: that pass is covered.'},
+         {'id': 'pop', 'label': 'Kick it to O2 on the pop', 'target': 'O2', 'correct': False,
+          'feedback': 'X2 stayed home with O2. The pop is guarded.'}],
+     'source_line': 'E2AL-003: "read 3: X5 escapes to the roll, X2 home -> O1 attacks the space" (play file).'},
+    {'scenario_id': 'IQ-11-zone-highpost', 'situation': 'Attacking the 2-3 zone: high post', 'episode': '001', 'play': 'c4-r2',
+     'side': 'offense', 'difficulty': 2, 'event': ('pass', 'O4'), 'ask_before': 0.3, 'focus': ['X5', 'O4', 'O5'],
+     'tells': [('near', 'X5', 'O4', 2.0)],
+     'prompt': 'O4 catches at the high post and faces. The middle defender X5 steps up. Where does the ball go?',
+     'options': [
+         {'id': 'behind', 'label': 'To O5 cutting behind him', 'target': 'O5', 'correct': True,
+          'feedback': 'Yes. When the middle defender steps up, the space behind him opens: O5 cuts in and finishes.'},
+         {'id': 'shoot', 'label': 'O4 shoots the jumper', 'act': 'shot', 'target': 'O4', 'correct': False,
+          'feedback': 'X5 is stepping up into the shot. Shoot when nobody steps up (read one).'},
+         {'id': 'kick', 'label': 'Kick it back out to O2', 'target': 'O2', 'correct': False,
+          'feedback': 'The kick-out is read three, when the TOP defenders collapse. Here the middle stepped up.'}],
+     'source_line': 'E2AL-001 ch4: "read 2: middle defender steps up, five cuts behind him" (play file).'},
+    {'scenario_id': 'IQ-12-zone-skip', 'situation': 'Attacking the 2-3 zone: skip pass', 'episode': '001', 'play': 'c6-f-skip',
+     'side': 'offense', 'difficulty': 1, 'event': ('pass', 'O2'), 'ask_before': 0.3, 'focus': ['X3', 'O3'],
+     'tells': [('far', 'X3', 'O3', 4.0)],
+     'prompt': 'The weak side of the zone sinks into the paint. You are O2 on the wing. Where does the ball go?',
+     'options': [
+         {'id': 'skip', 'label': 'Skip it to O3 on the far wing', 'target': 'O3', 'correct': True,
+          'feedback': 'Yes. The weak side sank into the paint: the skip pass finds O3 with no defender near him.'},
+         {'id': 'reverse', 'label': 'Reverse it through O1', 'target': 'O1', 'correct': False,
+          'feedback': 'A reversal through the top is slower; the zone shifts back in time. The skip beats a sinking weak side.'},
+         {'id': 'drive', 'label': 'Drive into the paint', 'act': 'drive', 'target': 'O2', 'correct': False,
+          'feedback': 'The sunken weak side is waiting in the paint. Move it over the top instead.'}],
+     'source_line': 'E2AL-001 ch6 F: "weak side sinks into the paint -> skip pass" (play file).'},
+    {'scenario_id': 'IQ-13-2v1-defense', 'situation': '2 v 1 (defending)', 'episode': '038', 'play': 'c4-hold',
+     'side': 'defense2v1', 'difficulty': 2, 'event': ('pass', 'O1'), 'ask_before': 0.3, 'focus': ['X1', 'O1', 'O2'],
+     'prompt': 'Two on one. You are X1, the only defender back. What do you do?',
+     'options': [
+         {'id': 'fake', 'label': 'Fake at the ball, then drop and protect the rim', 'act': 'fake', 'target': 'X1', 'correct': True,
+          'feedback': 'Yes. Start in the paint, fake at the ball, then drop. Make him decide early and buy time for the trailer.'},
+         {'id': 'commit', 'label': 'Commit to the ball handler', 'act': 'commit', 'target': 'X1', 'correct': False, 'toward': [['X1', 'O1']],
+          'feedback': 'Commit too soon, and one pass makes it a layup.'},
+         {'id': 'wing', 'label': 'Run out to O2 on the wing', 'act': 'wing', 'target': 'X1', 'correct': False, 'toward': [['X1', 'O2']],
+          'feedback': 'Then nobody protects the basket and O1 walks in. The basket comes first.'}],
+     'source_line': 'E2AL-038: "His job: protect the basket, and buy time... Fake at the ball, then drop. Commit too soon, and one pass makes it a layup."'},
 ]
 
 
@@ -177,6 +273,8 @@ def sample(play, pid_list):
 
 def event_time(play, ev):
     kind, who = ev
+    if kind == 'mark':
+        return play['marks'][who]
     for s in play['ball']:
         if kind == 'pass' and s['type'] == 'pass' and s['from'] == who:
             return s['t0']
@@ -254,6 +352,16 @@ def validate(q, play):
             own = {'X5': 'O5', 'X2': 'O2'}
             if d(other, own[other], tq) > d(helper, own[helper], tq):
                 errs.append(f'{other} left his man more than the helper did')
+    elif q['side'] == 'defense2v1':
+        # the lone defender stays between ball and basket, is not committed at the pause, and the ball is then passed
+        if r.get('act') != 'fake':
+            errs.append('correct option must be: fake and drop')
+        if not (rim('X1', tq) < rim('O1', tq)):
+            errs.append('X1 is not between the ball and the basket')
+        if d('X1', 'O1', tq) < 1.2:
+            errs.append(f'X1 is already committed ({d("X1", "O1", tq):.1f} m)')
+        if not out or out[0] != 'pass':
+            errs.append('the 2 v 1 should continue with a pass after the pause')
     else:  # 3 v 2 tandem
         if r.get('act') != 'take' or r['target'] != 'X2':
             errs.append('correct option must be: X2 takes the ball')
@@ -270,6 +378,12 @@ def validate(q, play):
             errs.append('X1 does not drop toward the basket')
         if not (rim('X2', ev) < rim('X1', ev)):
             errs.append('X2 is not the bottom defender at the pass')
+    for tl in q.get('tells', []):
+        kind, a_, b_, v_ = tl
+        if kind == 'far' and not d(a_, b_, tq) > v_:
+            errs.append(f'tell: {a_} should be > {v_} m from {b_} (is {d(a_, b_, tq):.1f})')
+        if kind == 'near' and not d(a_, b_, tq) < v_:
+            errs.append(f'tell: {a_} should be < {v_} m from {b_} (is {d(a_, b_, tq):.1f})')
     return errs
 
 
@@ -288,6 +402,7 @@ def main():
         key = f'E2AL-{ep}/{q["play"]}'
         t_ev = event_time(p, q['event'])
         qq = {k: v for k, v in q.items() if k not in ('event', 'ask_before')}
+        qq['tells'] = [list(x) for x in q.get('tells', [])]
         qq['t_question'] = round(t_ev - q['ask_before'], 3)
         qq['stem_play'] = key
         for o in qq['options']:

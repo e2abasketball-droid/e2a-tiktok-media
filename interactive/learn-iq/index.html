@@ -35,6 +35,9 @@
   .fb:empty { display:none; }
   .legend { margin-top:14px; color:var(--muted); font-size:12px; display:flex; gap:14px; flex-wrap:wrap; }
   .dot { display:inline-block; width:10px; height:10px; border-radius:50%; vertical-align:-1px; margin-right:5px; }
+  .levels { display:flex; gap:6px; margin-top:10px; flex-wrap:wrap; }
+  .lv { padding:6px 12px; font-size:13px; min-height:36px; }
+  .lv.on { background:var(--gold); color:var(--navy); border-color:var(--gold); font-weight:700; }
   footer { margin-top:22px; color:var(--muted); font-size:11px; line-height:1.5; }
 </style>
 </head>
@@ -44,6 +47,9 @@
     <h1>Basketball <span>IQ</span></h1>
     <div class="meta" id="progress" aria-live="polite"></div>
   </header>
+  <div class="levels" role="group" aria-label="Level">
+    <button data-lv="0" class="lv on">All</button><button data-lv="1" class="lv">Level 1</button><button data-lv="2" class="lv">Level 2</button><button data-lv="3" class="lv">Level 3</button>
+  </div>
   <div class="court-wrap">
     <canvas id="court" width="900" height="840" role="img" aria-label="Court with the play"></canvas>
     <div class="badge" id="badge">Question 1</div>
@@ -79,7 +85,7 @@
   let H = cv.height, Y1 = 14;
   const X = (x) => PAD + (x + 7.5) * S, Y = (y) => PAD + y * S;
   function setView(v) { Y1 = (v && v.y1) || 14; H = Math.round(2 * PAD + Y1 * S); if (cv.height !== H) cv.height = H; }
-  let qi = 0, play = null, t = 0, playing = false, stopAt = null, answered = false, last = 0, phase = 'stem';
+  let qi = 0, play = null, t = 0, playing = false, stopAt = null, answered = false, last = 0, phase = 'stem', ghost = null, ghostUntil = 0, level = 0, order = [];
   let highlight = null, score = (() => { try { return JSON.parse(localStorage.getItem('e2a_learn_iq_score') || '{}'); } catch (e) { return {}; } })();
 
   function court() {
@@ -125,12 +131,45 @@
     }
     const [bx, by, bz] = f.B, br = 0.17 * S * (1 + Math.min(bz, 4) * 0.12);
     g.beginPath(); g.arc(X(bx), Y(by), br, 0, 2 * Math.PI); g.fillStyle = C.ball; g.fill(); g.lineWidth = 2; g.strokeStyle = C.navy; g.stroke();
+    if (phase === 'ghost' && ghost) drawGhost(f, ghost, team);
+  }
+
+  // Wrong pick: a HYPOTHETICAL overlay on the frozen decision frame, computed from the real positions (not simulated).
+  function segDist(p, a, b) {
+    const vx = b[0] - a[0], vy = b[1] - a[1], L = vx * vx + vy * vy || 1, u = Math.max(0, Math.min(1, ((p[0] - a[0]) * vx + (p[1] - a[1]) * vy) / L));
+    return Math.hypot(p[0] - a[0] - u * vx, p[1] - a[1] - u * vy);
+  }
+  function redArrow(a, b) {
+    g.setLineDash([12, 9]); g.strokeStyle = '#d8574b'; g.lineWidth = 5; g.beginPath(); g.moveTo(X(a[0]), Y(a[1])); g.lineTo(X(b[0]), Y(b[1])); g.stroke(); g.setLineDash([]);
+    const an = Math.atan2(Y(b[1]) - Y(a[1]), X(b[0]) - X(a[0])), hx = X(b[0]), hy = Y(b[1]);
+    g.beginPath(); g.moveTo(hx, hy); g.lineTo(hx - 22 * Math.cos(an - 0.45), hy - 22 * Math.sin(an - 0.45)); g.lineTo(hx - 22 * Math.cos(an + 0.45), hy - 22 * Math.sin(an + 0.45)); g.closePath(); g.fillStyle = '#d8574b'; g.fill();
+  }
+  function redRing(p, label) {
+    g.strokeStyle = '#d8574b'; g.lineWidth = 5; g.beginPath(); g.arc(X(p[0]), Y(p[1]), 0.85 * S, 0, 2 * Math.PI); g.stroke();
+    if (label) { g.font = `700 ${Math.round(0.42 * S)}px Inter,system-ui,sans-serif`; g.textAlign = 'center'; g.textBaseline = 'bottom';
+      const tw = g.measureText(label).width + 16, lx = X(p[0]), ly = Y(p[1]) - 0.95 * S;
+      g.fillStyle = 'rgba(11,28,61,.9)'; g.fillRect(lx - tw / 2, ly - 0.5 * S, tw, 0.56 * S); g.fillStyle = '#ffb3aa'; g.fillText(label, lx, ly); }
+  }
+  function drawGhost(f, o, team) {
+    const P = f.P, h = f.h && P[f.h] ? f.h : null, defs = Object.keys(P).filter((k) => team[k] === 'X');
+    const near = (pt, n) => defs.map((d) => [Math.hypot(P[d][0] - pt[0], P[d][1] - pt[1]), d]).sort((a, b) => a[0] - b[0]).slice(0, n).map((x) => x[1]);
+    if (o.toward) { o.toward.forEach(([a, b]) => redArrow(P[a], P[b])); redRing(P[o.toward[0][1]], 'your pick'); }
+    else if (h && o.target !== h && P[o.target]) {
+      redArrow(P[h], P[o.target]);
+      const d = defs.map((k) => [segDist(P[k], P[h], P[o.target]), k]).sort((a, b) => a[0] - b[0])[0][1];
+      redRing(P[d], `${d} covers it`);
+    } else if (h && o.act === 'drive') { redArrow(P[h], [0, 1.575]); const d = defs.map((k) => [segDist(P[k], P[h], [0, 1.575]), k]).sort((a, b) => a[0] - b[0])[0][1]; redRing(P[d], `${d} is waiting`); }
+    else if (h && o.act === 'shot') { const d = near(P[h], 1)[0]; redRing(P[d], `${d} contests`); }
+    else if (h) { near(P[h], 2).forEach((d, k) => redRing(P[d], k ? '' : 'the defense recovers')); }
+    g.font = `700 ${Math.round(0.4 * S)}px Inter,system-ui,sans-serif`; g.textAlign = 'left'; g.textBaseline = 'top'; g.fillStyle = '#ffb3aa';
+    g.fillText('Your pick (hypothetical, not simulated)', X(-7.2), Y(0.25));
   }
 
   function setQuestion(i) {
     qi = i; const q = DOC.questions[i];
     play = DOC.plays[q.stem_play]; setView(play.view); t = q.t_start || 0; playing = false; stopAt = q.t_question; answered = false; phase = 'stem'; highlight = null;
-    $('badge').textContent = `${i + 1}/${DOC.questions.length} · ${q.situation}`;
+    ghost = null;
+    $('badge').textContent = `${order.indexOf(i) + 1}/${order.length} · L${q.difficulty} · ${q.situation}`;
     $('prompt').textContent = 'Press Play and read the play.';
     $('fb').textContent = ''; $('next').disabled = true; $('play').textContent = 'Play';
     const box = $('opts'); box.replaceChildren();
@@ -167,13 +206,20 @@
     });
     $('fb').textContent = o.correct ? o.feedback : `${o.feedback} Watch the right read.`;
     const hf = frameAt(play, q.t_question); highlight = right.target === hf.h ? null : right.target;
-    play = DOC.plays[right.branch_play]; setView(play.view); stopAt = null; phase = 'resolve'; playing = true; $('play').textContent = 'Pause';
     $('next').disabled = false;
+    if (!o.correct) { ghost = o; phase = 'ghost'; playing = false; t = q.t_question; ghostUntil = performance.now() + 2200; draw(); return; }
+    resolve();
+  }
+
+  function resolve() {
+    const q = DOC.questions[qi], right = q.options.find((x) => x.correct);
+    ghost = null; play = DOC.plays[right.branch_play]; setView(play.view); t = q.t_question; stopAt = null; phase = 'resolve'; playing = true; $('play').textContent = 'Pause';
     last = performance.now();
   }
 
   function toggle() {
     if (phase === 'question') return;
+    if (phase === 'ghost') { resolve(); return; }
     if (play && t >= play.duration - 1e-3) { t = phase === 'resolve' ? DOC.questions[qi].t_question : (DOC.questions[qi].t_start || 0); }
     playing = !playing; $('play').textContent = playing ? 'Pause' : 'Play'; last = performance.now();
   }
@@ -184,6 +230,7 @@
   }
 
   function tick(now) {
+    if (phase === 'ghost' && now >= ghostUntil) resolve();
     if (playing && play) {
       t += Math.min(0.05, (now - last) / 1000); last = now;
       if (stopAt !== null && t >= stopAt) { t = stopAt; askNow(); }
@@ -195,16 +242,23 @@
 
   $('play').addEventListener('click', toggle);
   $('replay').addEventListener('click', replay);
-  $('next').addEventListener('click', () => setQuestion((qi + 1) % DOC.questions.length));
+  function nextQ() { const k = order.indexOf(qi); setQuestion(order[(k + 1) % order.length]); }
+  function setLevel(lv) {
+    level = lv; order = DOC.questions.map((q, i) => i).filter((i) => !lv || DOC.questions[i].difficulty === lv);
+    document.querySelectorAll('.lv').forEach((b) => b.classList.toggle('on', +b.dataset.lv === lv));
+    setQuestion(order[0]);
+  }
+  document.querySelectorAll('.lv').forEach((b) => b.addEventListener('click', () => setLevel(+b.dataset.lv)));
+  $('next').addEventListener('click', nextQ);
   document.addEventListener('keydown', (e) => {
     if (e.target.tagName === 'BUTTON' && (e.key === ' ' || e.key === 'Enter')) return;
     if (e.key === ' ') { e.preventDefault(); toggle(); }
     else if (['1', '2', '3'].includes(e.key)) { const o = DOC.questions[qi].options[+e.key - 1]; if (o) answer(o.id); }
     else if (e.key.toLowerCase() === 'r') replay();
-    else if (e.key.toLowerCase() === 'n' && !$('next').disabled) setQuestion((qi + 1) % DOC.questions.length);
+    else if (e.key.toLowerCase() === 'n' && !$('next').disabled) nextQ();
   });
 
-  function start(doc) { DOC = doc; setQuestion(0); requestAnimationFrame(tick); }
+  function start(doc) { DOC = doc; setLevel(0); requestAnimationFrame(tick); }
   if (raw && raw !== '__SCENARIOS__') start(JSON.parse(raw));
   else fetch('scenarios.json').then((r) => r.json()).then(start).catch(() => {
     $('prompt').textContent = 'Could not load the scenarios. Serve this folder over http (python3 -m http.server) or use the built single file.';
