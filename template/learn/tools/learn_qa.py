@@ -251,12 +251,19 @@ def check_ball(pl):
         if nxt and nxt['type'] == 'layup':
             t1 = max(t0, t1 - 0.6)  # gather + 2 pasos legales
         L, last, t = 0.0, interp(pl.tracks[p], t0), t0
+        behind_end = not (0.0 <= last[1] <= 28.0)
         while t < t1:
             t = min(t1, t + 0.05)
             q = interp(pl.tracks[p], t)
             L += math.dist(last, q)
             last = q
-        if L > TH['carry']:
+            behind_end = behind_end and not (0.0 <= q[1] <= 28.0)
+        if L > TH['carry'] and behind_end:
+            # V2.1: inbounder behind the END line before the throw-in. After a made basket he may run the end line
+            # (FIBA art. 17), so this is not a travel; only a sideline/other inbound would be illegal -> coach note.
+            out.append(F('BALL', 'B-CARRY', 'info', 'low', 'coach', t0, t1, p,
+                         f'{p} se mueve {L:.1f} m detrás de la línea de fondo antes del saque (legal tras canasta: revisar solo si no lo es)'))
+        elif L > TH['carry']:
             out.append(F('BALL', 'B-CARRY', 'warn', 'medium', 'coach', t0, t1, p,
                          f'{p} recorre {L:.1f} m con el balón en las manos sin botar (posibles pasos)'))
     # tiros

@@ -21,7 +21,6 @@ E2AL-004,438.29,439.19,7:18.3,ANIM,A-ACCEL,warn,medium,auto,sospecha,X1,10-summa
 E2AL-005,39.9,44.88,0:39.9,TACT,T-ARROW-ROUTE,warn,medium,auto,sospecha,X5,01-time,e2al5-sideline,la flecha de ruta se separa 10.6 m del recorrido real de X5
 E2AL-005,118.49,123.77,1:58.5,TACT,T-ARROW-ROUTE,warn,medium,auto,sospecha,X5,03-why,e2al5-trap1,la flecha de ruta se separa 18.4 m del recorrido real de X5
 E2AL-005,303.06,304.82,5:03.1,TACT,T-ARROW-ROUTE,warn,medium,auto,sospecha,X5,07-beat,e2al5-broken-good,la flecha de ruta se separa 12.2 m del recorrido real de X5
-E2AL-006,77.04,82.54,1:17.0,BALL,B-CARRY,warn,medium,coach,sospecha,O4,03-screen,e2al6-c3-screen,O4 recorre 2.8 m con el balón en las manos sin botar (posibles pasos) [jugada e2al6-c3-screen t=0.00-2.90]
 E2AL-007,9.37,9.87,0:09.4,ANIM,A-TURN,warn,medium,auto,sospecha,X5,00-intro,e2al7-dyn,"X5 cambia de rumbo > 110° en 0,25 s a > 3.5 m/s [jugada e2al7-dyn t=4.50-4.88]"
 E2AL-007,9.5,9.77,0:09.5,ANIM,A-ACCEL,warn,medium,auto,sospecha,X5,00-intro,e2al7-dyn,X5 acelera/frena 44 m/s² (cambio de ritmo brusco) [jugada e2al7-dyn t=4.60-4.80]
 E2AL-007,33.52,36.43,0:33.5,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 10 palabras solo 2.91 s (SYS-7 pide ≥ 3.6 s): ""THE HELP COMES FROM THE CORNER → THE COR"""
@@ -47,7 +46,6 @@ E2AL-019,312.16,324.24,5:12.2,SUBS,S-PHRASE-DUP,warn,medium,coach,sospecha,come 
 E2AL-021,71.09,86.75,1:11.1,TACT,T-ARROW-ROUTE,warn,medium,auto,sospecha,O2,03-spacing,e2al21-base,la flecha de ruta se separa 3.1 m del recorrido real de O2
 E2AL-023,223.78,229.59,3:43.8,SUBS,S-PHRASE-DUP,warn,medium,coach,sospecha,on the weak side,-,-,"la frase ""on the weak side"" se repite en menos de 12 s (¿la toma reinició el guion?)"
 E2AL-025,152.72,155.15,2:32.7,SUBS,S-PHRASE-DUP,warn,medium,coach,sospecha,the pass to the,-,-,"la frase ""the pass to the"" se repite en menos de 12 s (¿la toma reinició el guion?)"
-E2AL-026,97.86,103.69,1:37.9,BALL,B-CARRY,warn,medium,coach,sospecha,O4,04-options,e2al26-c4-options,O4 recorre 2.9 m con el balón en las manos sin botar (posibles pasos) [jugada e2al26-c4-options t=0.00-2.03]
 E2AL-026,167.62,179.92,2:47.6,SUBS,S-PHRASE-DUP,warn,medium,coach,sospecha,shifts to the ball,-,-,"la frase ""shifts to the ball"" se repite en menos de 12 s (¿la toma reinició el guion?)"
 E2AL-028,247.46,249.98,4:07.5,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 7 palabras solo 2.52 s (SYS-7 pide ≥ 2.7 s): ""2 ON 1 · SOMEONE IS ALWAYS OPEN"""
 E2AL-028,261.21,263.25,4:21.2,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 5 palabras solo 2.04 s (SYS-7 pide ≥ 2.1 s): ""DO NOT STAND AND WATCH"""
@@ -110,19 +108,16 @@ E2AL-054,269.39,270.24,4:29.4,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"
 E2AL-054,275.49,276.5,4:35.5,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 4 palabras solo 1.01 s (SYS-7 pide ≥ 1.8 s): ""STAY BEHIND THE BALL"""
 E2AL-054,305.06,307.46,5:05.1,TACT,T-ARROW-ROUTE,warn,medium,auto,sospecha,X5,10-replay1,e2al54-g1-control,la flecha de ruta se separa 10.0 m del recorrido real de X5
 E2AL-055,24.76,25.46,0:24.8,ANIM,A-OOB,warn,medium,coach,sospecha,O4,01-static,e2al55-c1-static,O4 fuera de la pista sin balón (y no es el sacador) [jugada e2al55-c1-static t=4.43-5.70]
-E2AL-055,48.64,56.1,0:48.6,BALL,B-CARRY,warn,medium,coach,sospecha,O4,02-made,e2al55-c2-run,O4 recorre 3.6 m con el balón en las manos sin botar (posibles pasos) [jugada e2al55-c2-run t=0.00-2.13]
 E2AL-055,52.22,54.82,0:52.2,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 9 palabras solo 2.60 s (SYS-7 pide ≥ 3.3 s): ""ANYWHERE BEHIND THE ENDLINE · HE MAY RUN"""
 E2AL-055,54.92,58.02,0:54.9,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 9 palabras solo 3.10 s (SYS-7 pide ≥ 3.3 s): ""OR PASS TO A TEAMMATE ALSO BEHIND THE EN"""
 E2AL-055,58.42,60.52,0:58.4,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 6 palabras solo 2.10 s (SYS-7 pide ≥ 2.4 s): ""FIVE SECONDS TO RELEASE THE BALL"""
 E2AL-055,60.62,62.86,1:00.6,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 8 palabras solo 2.24 s (SYS-7 pide ≥ 3.0 s): ""NO STEP ONTO THE COURT WHILE RELEASING I"""
-E2AL-055,66.26,70.79,1:06.3,BALL,B-CARRY,warn,medium,coach,sospecha,O4,02-run,e2al55-c2-run,O4 recorre 3.6 m con el balón en las manos sin botar (posibles pasos) [jugada e2al55-c2-run t=0.00-2.13]
 E2AL-055,74.34,77.62,1:14.3,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 11 palabras solo 3.28 s (SYS-7 pide ≥ 3.9 s): ""OUT OF BOUNDS HE CANNOT PLAY THE BALL: S"""
 E2AL-055,153.7,156.34,2:33.7,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 9 palabras solo 2.64 s (SYS-7 pide ≥ 3.3 s): ""NEVER LEAVE THE BALL WITHOUT A PASS BEHI"""
 E2AL-055,235.67,235.74,3:55.7,ANIM,A-OOB,warn,medium,coach,sospecha,O4,09-m1-bad,e2al55-c1-static,O4 fuera de la pista sin balón (y no es el sacador) [jugada e2al55-c1-static t=4.43-5.70]
 E2AL-055,236.1,237.8,3:56.1,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 4 palabras solo 1.70 s (SYS-7 pide ≥ 1.8 s): ""STEP IN AT ONCE"""
 E2AL-055,246.22,247.54,4:06.2,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 5 palabras solo 1.32 s (SYS-7 pide ≥ 2.1 s): ""MOVE OUT OF THE LANE"""
 E2AL-055,259.03,260.67,4:19.0,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 5 palabras solo 1.64 s (SYS-7 pide ≥ 2.1 s): ""NO PASS BEHIND THE BALL"""
-E2AL-055,264.0,268.8,4:24.0,BALL,B-CARRY,warn,medium,coach,sospecha,O4,09-m7-bad,e2al55-m-illegal,O4 recorre 2.4 m con el balón en las manos sin botar (posibles pasos) [jugada e2al55-m-illegal t=0.00-2.15]
 E2AL-055,264.35,265.44,4:24.4,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 7 palabras solo 1.09 s (SYS-7 pide ≥ 2.7 s): ""ILLEGAL THROW-IN · BALL TO THE OTHER TEA"""
 E2AL-056,16.28,18.15,0:16.3,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 11 palabras solo 1.87 s (SYS-7 pide ≥ 3.9 s): ""THE DEFENSE DID NOTHING WRONG · AND STIL"""
 E2AL-056,30.52,32.94,0:30.5,SUBS,S-CAP-SHORT,warn,high,auto,confirmado,-,-,-,"rótulo de 7 palabras solo 2.42 s (SYS-7 pide ≥ 2.7 s): ""LIKE A PICK AND ROLL · BUT FASTER"""

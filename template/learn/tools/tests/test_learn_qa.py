@@ -59,6 +59,18 @@ class Ball(unittest.TestCase):
         self.assertIn('B-CHAIN', codes(episode(p)))
 
 
+    def test_carry_in_court(self):
+        p = base_play(); p['tracks']['O3'] = [[0, 5.0, 6.2], [2.6, 5.0, 6.2], [4.0, 2.0, 6.2], [6.0, 2.0, 6.2]]
+        self.assertIn('B-CARRY', codes(episode(p)))
+
+    def test_inbounder_runs_end_line(self):
+        # regression 20 Dec (006/026/055 press breaks): inbounder walking behind the end line before the throw-in
+        p = base_play(); p['tracks']['O3'] = [[0, 5.0, -0.8], [2.6, 5.0, -0.8], [6.0, 1.5, -0.8]]
+        p['ball'][2]['from'] = 2.6
+        self.assertNotIn('B-CARRY', codes(episode(p)))
+        self.assertIn('B-CARRY', codes(episode(p), ('info',)))
+
+
 class Anim(unittest.TestCase):
     def test_teleport(self):
         p = base_play(); p['tracks']['O2'] = [[0, -5.0, 6.2], [3.0, -5.0, 6.2], [3.04, 2.0, 6.2], [6.0, 2.0, 6.2]]

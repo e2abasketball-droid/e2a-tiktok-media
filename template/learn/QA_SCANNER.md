@@ -92,3 +92,9 @@ Totales actuales (60 másteres, warn+error): 151 = 55 S-CAP-SHORT confirmados (S
 pendiente), 29 S-PHRASE-DUP sospecha (frases repetidas en < 12 s: la mayoría son repeticiones didácticas; sin STT no
 se confirma), 23 A-ACCEL, 19 T-ARROW-ROUTE, 13 T-SCREEN-MARK, 5 B-CARRY, 2 T-3SEC, 2 A-TURN, 2 A-OOB, 1 T-PAINT (sospecha).
 Antes (V1 del escáner): 621 warn+ con 470 A-BACKWARDS de baja confianza.
+
+### V2.1 (20 dic 2026)
+- `B-CARRY`: si el poseedor está todo el tiempo detrás de una línea de fondo (y < 0 o y > 28) antes del saque, baja a
+  info/low ("legal tras canasta, FIBA art. 17"). Los 5 avisos de 006 (1:17.0), 026 (1:37.9) y 055 (0:48.6, 1:06.3, 4:24.0)
+  eran el sacador O4 moviéndose detrás de la línea de fondo en salidas de presión: falsos positivos. Tests: 29 OK
+  (`test_carry_in_court`, `test_inbounder_runs_end_line`). Vigentes: 146 avisos warn+ (55 confirmados, 91 sospecha).
