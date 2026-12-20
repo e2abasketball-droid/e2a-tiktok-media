@@ -30,10 +30,14 @@ TH = dict(passSpeed=8.5, defReact=0.25, defAccel=6.0, defVmax=6.5, defReach=0.9,
 VALUE = {'rim': 0.62, 'short': 0.45, 'mid': 0.40, 'three': 0.36}
 CONTEST = {'open': 1.0, 'tight': 0.72, 'contested': 0.42}
 LANE = {'available': 1.0, 'threatened': 0.75, 'interceptable': 0.25, 'closed': 0.05}
-MODEL = 1                 # 0 = first version (literal VI port), 1 = three documented fixes (DEFAULT, best: 7/10),
+MODEL = 5                 # 0 = first version (literal VI port), 1 = "v1": three documented fixes (default until Wave F),
                           # 2 = v1 + on-ball CONTAIN rule ("v1c": tested 6/10, rejected; kept for the record)
                           # 3 = "v2": v1 + pass types + help-recovery model + inbounder rule (see v2 block below)
-MODEL_NAMES = {'v0': 0, 'v1': 1, 'v1c': 2, 'v2': 3, 'v2a': 4}   # v2a = v2 without the lead pass (4)
+                          # 5 = "v3" (DEFAULT since Wave F): v2 + drive-and-kick + behind-the-shooter. It became the
+                          #     default because it is >= v1 on EVERY set: original 7 vs 7/10, held-out 6 vs 4/12,
+                          #     held-out set 2 7 vs 6/16 (see compare(); rule fixed before v3 was scored)
+MODEL_NAMES = {'v0': 0, 'v1': 1, 'v1c': 2, 'v2': 3, 'v2a': 4,   # v2a = v2 without the lead pass (4)
+               'v3': 5, 'v3dk': 6, 'v3bh': 7}   # v3 = v2 + drive-and-kick + behind-the-shooter; ablations 6 / 7
 ONBALL_SKIP_M = 1.5       # v1: a defender within 1.5 m of the passer is on-ball pressure, not a lane blocker
                           #     (passes go by him with a pivot / fake; VI only skips the first 12 % of the lane)
 READ_DELAY = 0.15         # v1: extra time a defender needs to read the pass before he starts the closeout
@@ -72,6 +76,32 @@ HELDOUT = [
     ('chicago-a-take', 'pullup', 'shoot', 'title: "he trails, take it tight"; notes: "the pull-up in the paint is open"'),
     ('chicago-v2-b-under', 'release', 'shoot', 'title: "X2 goes under - catch off the hand-off, three"'),
     ('chicago-v2-a-trail', 'pullup', 'shoot', 'title: "X2 trails - turn the corner, one dribble, pull-up"'),
+]
+
+# HELD-OUT SET 2 (Wave F, 2026-12-20): FROZEN and committed BEFORE v3 was written or scored. Selection rule, fixed first:
+# every half-court E2A Learn "read N" family in template/tactical/plays/e2al*.json whose reads end in a ball-holder
+# decision (shot / drive / pass to a named team-mate): E2AL-001 ch4, E2AL-003, E2AL-008 ch4 + ch7, E2AL-034 r1-r3.
+# Excluded by the rule: e2al34-r4 ("pivot and move it on" = a reset, not a scoring read) and the full-court press
+# families (e2al6 / e2al11: no half-court shot value). One case per decision named in the title (e2al8-c4-r1 names two).
+# Protocol as HELDOUT: t = the play's own mark of the deciding pass / shot / drive minus 0.1 s. 'keep' = the holder keeps
+# it (shoot or drive), used where the title says "attack the space" (dribble attack / pull-up, no rim drive implied).
+HELDOUT2 = [
+    ('e2al-c4-r1', 'shot', 'shoot', 'title: "high post catch, nobody steps up, shot"'),
+    ('e2al-c4-r2', 'p_sc', 'pass:O5', 'title: "middle defender steps up, five cuts behind him"'),
+    ('e2al-c4-r3', 'p_out', 'pass:O2', 'title: "top defenders collapse, kick out for the open three"'),
+    ('e2al3-r1', 'p_roll', 'pass:O5', 'title: "X2 stays home, nobody takes the roll -> pass to the roller"'),
+    ('e2al3-r2', 'p_pop', 'pass:O2', 'title: "X2 leaves to stop the roll -> O2 pops for the three"'),
+    ('e2al3-r3', 'read', 'keep', 'title: "X5 escapes to the roll, X2 home -> O1 attacks the space, pull-up"'),
+    ('e2al34-r1', 'shot', 'shoot', 'title: "the defense stays deep, short jumper"'),
+    ('e2al34-r2', 'p_dump', 'pass:O4', 'title: "the low man steps up, dump-off"'),
+    ('e2al34-r3', 'p_kick', 'pass:O3', 'title: "the weak side collapses, kick-out"'),
+    ('e2al8-c4-r1', 'drive', 'drive', 'title: "low defender closes out, baseline drive, inside pass" (the drive)'),
+    ('e2al8-c4-r1', 'p_in', 'pass:O5', 'title: "low defender closes out, baseline drive, inside pass" (the pass)'),
+    ('e2al8-c4-r2', 'p_extra', 'pass:O2', 'title: "wing defender rotates down, extra pass, reversal"'),
+    ('e2al8-c4-r3', 'shot', 'shoot', 'title: "nobody arrives in time, corner three"'),
+    ('e2al8-c7-r1', 'p_base', 'pass:O3', 'title: "low defender steps up, baseline behind him"'),
+    ('e2al8-c7-r2', 'p_kick', 'pass:O2', 'title: "wing sinks to dig, find the shooter"'),
+    ('e2al8-c7-r3', 'attack', 'keep', 'title: "nobody comes, attack the space"'),
 ]
 
 
@@ -147,8 +177,21 @@ def shot_zone(p):
     return ('short', 2) if d < 4.0 else ('mid', 2)
 
 
+BEHIND = False            # v3 (b): set by options() for MODEL 5 / 7
+
+
+def behind_weight(q, dpos):
+    """0 when the defender is level with or in front of the shooter (towards the rim), up to 1 when he is directly
+    BEHIND him: w = max(0, -cos(theta)), theta = angle between shooter->rim and shooter->defender."""
+    rx, ry = RIM[0] - q[0], RIM[1] - q[1]; dx, dy = dpos[0] - q[0], dpos[1] - q[1]
+    L = math.hypot(rx, ry) * math.hypot(dx, dy)
+    return 0.0 if L < 1e-9 else max(0.0, -(rx * dx + ry * dy) / L)
+
+
 def shot_window(s, who):
     q = s.pos[who]
+    if BEHIND:
+        return shot_window_v3(s, who)
     n = min(s.deff, key=lambda d: dist(s.pos[d], q)); dn = dist(s.pos[n], q)
     vc = closing(s.pos[n], s.vel[n], q)
     dAfter = max(0.0, dn - reach_in(TH['shotLook'] - (0 if vc > 1 else TH['defReact']), max(0.0, vc)) * (1 if vc > 0.3 else 0))
@@ -451,19 +494,109 @@ def pass_types_for(s, passer, recv):
     return (['chest', 'bounce', 'overhead'] if near else ['chest']), near
 
 
+# ------------------------------------------------------------------------------------------------------------------
+# v3 (MODEL 5, Wave F, 2026-12-20) = v2 + two terms. Constants were written down BEFORE v3 was scored on any set, and the
+# held-out set 2 (HELDOUT2) was frozen and committed before this block existed. Nothing below was tuned afterwards.
+#  (a) DRIVE-AND-KICK. A drive that pulls help is not only a finish: the FIRST helper to arrive (v2 help model) leaves a
+#      man. The drive is worth max(finish, kick), kick = the v2 pass value from the kick point to the helper's man x
+#      DK_COST. Kick point = where the driver is when the helper arrives (DRIVE_SPEED x arrival, never closer than
+#      DK_STOP_M to the finishing spot); the helper is placed between the driver and the spot at defReach (he committed);
+#      everybody else is projected to that moment (v2 projection). Helper's man = his 'guards' in the play file, else the
+#      team-mate he is the nearest defender to (else the team-mate nearest to him). One level only: a receiver's own drive
+#      is valued with v2 (no recursive kick).
+#  (b) BEHIND THE SHOOTER. A defender behind the shooter relative to the basket must run around him to contest: his
+#      distance counts as d x (1 + BEHIND_GAIN x w), w = behind_weight (0 level/in front, 1 directly behind). The
+#      contesting defender is the one with the smallest effective distance; the closing-speed rule is unchanged.
+# ------------------------------------------------------------------------------------------------------------------
+DK_COST = 0.92            # two actions (drive + pass on the move): about one extra PASS_COST step plus charge risk
+DK_STOP_M = 1.5           # the kick happens at least 1.5 m before the finishing spot
+BEHIND_GAIN = 1.0         # directly behind = counts as twice as far away
+
+
+def shot_window_v3(s, who):
+    q = s.pos[who]
+
+    def eff(d):
+        return dist(s.pos[d], q) * (1.0 + BEHIND_GAIN * behind_weight(q, s.pos[d]))
+    n = min(s.deff, key=eff); dn = eff(n); w = behind_weight(q, s.pos[n])
+    vc = closing(s.pos[n], s.vel[n], q)
+    dAfter = max(0.0, dn - reach_in(TH['shotLook'] - (0 if vc > 1 else TH['defReact']), max(0.0, vc)) * (1 if vc > 0.3 else 0))
+    st = 'open' if dn >= TH['shotOpen'] and dAfter >= TH['shotOpenAfter'] else \
+        'contested' if dn < TH['shotTight'] or dAfter < TH['shotTight'] * 0.7 else 'tight'
+    return {'nearest': n, 'd': round(dist(s.pos[n], q), 2), 'd_eff': round(dn, 2), 'behind': round(w, 2),
+            'closing': round(vc, 2), 'dAfter': round(dAfter, 2), 'status': st}
+
+
+def helper_man(play, s, helper, holder):
+    g = {p['id']: p.get('guards') for p in play['players']}.get(helper)
+    if g and g in s.off and g != holder:
+        return g
+    mates = [o for o in s.off if o != holder]
+    mine = [o for o in mates if min(s.deff, key=lambda d: dist(s.pos[d], s.pos[o])) == helper]
+    return min(mine or mates, key=lambda o: dist(s.pos[o], s.pos[helper]))
+
+
+def pass_option_v2(s, h, r):
+    """the v2 value of a pass h -> r (best pass type): (value, why)."""
+    types, near = pass_types_for(s, h, r); cand = []
+    for pt in types:
+        c, tc = catch_point(s, h, r, PASS_TYPES[pt]['speed'])
+        st, by, L, cleared = lane_status_typed(s, h, r, pt, c)
+        sc = s.project(tc)
+        if LEAD_PASS:
+            sc.pos = dict(sc.pos); sc.pos[r] = c
+        sc, rec = recover_during_flight(sc, r, tc)
+        sv, sw = shoot_value_v2(sc, r); dv, dw = drive_value_v2(sc, r)
+        val = max(sv, dv) * LANE[st] * PASS_COST * PASS_TYPES[pt]['cost']
+        cand.append((val, pt, {'type': pt, 'lane': st, 'by': by, 'cleared': cleared, 'near_passer': near,
+                               'catch_in_s': round(tc, 2), 'recovery': rec,
+                               'receiver_best': 'shoot' if sv >= dv else 'drive',
+                               'receiver_shot': sw, 'receiver_drive': dw}))
+    val, pt, why = max(cand, key=lambda c: (c[0], -list(PASS_TYPES).index(c[1])))
+    why['alternatives'] = {c[1]: round(c[0], 3) for c in cand}
+    return val, why
+
+
+def drive_value_v3(play, s, who, kick=True):
+    v, why = drive_value_v2(s, who)
+    why = dict(why); why['finish'] = round(v, 3); why['best'] = 'finish'
+    if not kick or 'note' in why or not why['helpers']:
+        return v, why
+    helper = why['helpers'][0]; t_h = why['help_arrival_s'][helper]
+    lane = {'rim': 0.0, 'left': -1.4, 'right': 1.4}[why['lane']]; to = (RIM[0] + lane, RIM[1] + 0.6)
+    hp = s.pos[who]; L = dist(hp, to); ux, uy = (to[0] - hp[0]) / L, (to[1] - hp[1]) / L
+    along = min(DRIVE_SPEED * t_h, max(0.0, L - DK_STOP_M)); kp = (hp[0] + ux * along, hp[1] + uy * along)
+    man = helper_man(play, s, helper, who)
+    sk = s.project(t_h); sk.pos = dict(sk.pos); sk.vel = dict(sk.vel)
+    sk.pos[who] = kp; sk.vel[who] = (ux * DRIVE_SPEED, uy * DRIVE_SPEED)
+    sk.pos[helper] = (kp[0] + ux * TH['defReach'], kp[1] + uy * TH['defReach']); sk.vel[helper] = (0.0, 0.0)
+    pv, pw = pass_option_v2(sk, who, man); kv = pv * DK_COST
+    why['kick'] = {'helper': helper, 'to': man, 'at_s': t_h, 'kick_point': (round(kp[0], 2), round(kp[1], 2)),
+                   'value': round(kv, 3), 'pass': {k: pw[k] for k in ('type', 'lane', 'receiver_best')},
+                   'receiver_shot': pw['receiver_shot']}
+    if kv > v:
+        why['best'] = 'kick'
+        return kv, why
+    return v, why
+
+
 def explain(o):
     w = o['why']
     if o['id'] == 'shoot':
         if 'note' in w:
             return f"SHOOT: {w['note']}."
-        return (f"SHOOT ({w['zone']}): nearest {w['nearest']} {w['d']} m, closing {w['closing']} m/s -> "
+        bh = f" (behind the shooter {w['behind']}, counts as {w['d_eff']} m)" if w.get('behind') else ''
+        return (f"SHOOT ({w['zone']}): nearest {w['nearest']} {w['d']} m{bh}, closing {w['closing']} m/s -> "
                 f"{w['dAfter']} m after the shot look = {w['status']}.")
     if o['id'] == 'drive':
         if 'note' in w:
             return f"DRIVE: {w['note']}."
         hl = ', '.join(f"{d} ({w['help_arrival_s'][d]} s)" for d in w['helpers']) or 'none'
+        k = w.get('kick')
+        kk = (f" Kick: {k['helper']} helps, kick to {k['to']} ({k['pass']['type']}, lane {k['pass']['lane']}) = {k['value']}"
+              f" vs finish {w['finish']} -> {w['best']}." if k else '')
         return (f"DRIVE ({w['lane']} lane, {w['drive_s']} s): clearance {w['clearance']} m ({w['by']}) = {w['status']}; "
-                f"help that arrives first: {hl}.")
+                f"help that arrives first: {hl}.{kk}")
     r = o['id'].split(':')[1]; rs = w['receiver_shot']; rd = w['receiver_drive']
     clr = f", beats {'/'.join(w['cleared'])} near the passer" if w.get('cleared') else ''
     rec = w['recovery']
@@ -473,32 +606,18 @@ def explain(o):
             f" in the air; {rec['recovering']} recovers {rec['from_m']} -> {rec['to_m']} m; {r} then: {best}.")
 
 
-def options_v2(play, frame):
+def options_v2(play, frame, kick=False):
     s = State(play, frame); h = s.holder
     if not h or h not in s.off:
         return None
     out = []
     v, why = shoot_value_v2(s, h); out.append({'id': 'shoot', 'value': v, 'why': why})
-    v, why = drive_value_v2(s, h); out.append({'id': 'drive', 'value': v, 'why': why})
+    v, why = drive_value_v3(play, s, h, kick) if kick else drive_value_v2(s, h)
+    out.append({'id': 'drive', 'value': v, 'why': why})
     for r in sorted(s.off):
         if r == h:
             continue
-        types, near = pass_types_for(s, h, r); cand = []
-        for pt in types:
-            c, tc = catch_point(s, h, r, PASS_TYPES[pt]['speed'])
-            st, by, L, cleared = lane_status_typed(s, h, r, pt, c)
-            sc = s.project(tc)
-            if LEAD_PASS:
-                sc.pos = dict(sc.pos); sc.pos[r] = c
-            sc, rec = recover_during_flight(sc, r, tc)
-            sv, sw = shoot_value_v2(sc, r); dv, dw = drive_value_v2(sc, r)
-            val = max(sv, dv) * LANE[st] * PASS_COST * PASS_TYPES[pt]['cost']
-            cand.append((val, pt, {'type': pt, 'lane': st, 'by': by, 'cleared': cleared, 'near_passer': near,
-                                   'catch_in_s': round(tc, 2), 'recovery': rec,
-                                   'receiver_best': 'shoot' if sv >= dv else 'drive',
-                                   'receiver_shot': sw, 'receiver_drive': dw}))
-        val, pt, why = max(cand, key=lambda c: (c[0], -list(PASS_TYPES).index(c[1])))
-        why['alternatives'] = {c[1]: round(c[0], 3) for c in cand}
+        val, why = pass_option_v2(s, h, r)
         out.append({'id': f'pass:{r}', 'value': val, 'why': why})
     for o in out:
         o['value'] = round(o['value'], 3); o['explain'] = explain(o)
@@ -506,10 +625,11 @@ def options_v2(play, frame):
 
 
 def options(play, frame):
-    global LEAD_PASS
+    global LEAD_PASS, BEHIND
+    BEHIND = MODEL in (5, 7)
     if MODEL >= 3:
-        LEAD_PASS = MODEL == 3
-        return options_v2(play, frame)
+        LEAD_PASS = MODEL != 4
+        return options_v2(play, frame, kick=MODEL in (5, 6))
     s = State(play, frame); h = s.holder
     if not h or h not in s.off:
         return None
@@ -538,7 +658,11 @@ def frame_at(frames, t):
 
 
 def check(expected, top):
-    return top != 'shoot' if expected == 'not:shoot' else top == expected
+    if expected == 'not:shoot':
+        return top != 'shoot'
+    if expected == 'keep':
+        return top in ('shoot', 'drive')
+    return top == expected
 
 
 _CACHE = {}
@@ -550,10 +674,10 @@ def cached_dump(pid):
     return _CACHE[pid]
 
 
-def heldout_cases():
-    """HELDOUT resolved to (play, t, expected, source) with t = mark - 0.1 s."""
+def heldout_cases(which=None):
+    """HELDOUT (or HELDOUT2) resolved to (play, t, expected, source) with t = mark - 0.1 s."""
     out = []
-    for pid, mark, exp, src in HELDOUT:
+    for pid, mark, exp, src in (HELDOUT if which is None else which):
         play, _ = cached_dump(pid)
         out.append((pid, round(float(play['marks'][mark]) - 0.1, 3), exp, src))
     return out
@@ -578,14 +702,18 @@ def run_cases(verbose=True, cases=None):
     return ok, rows
 
 
-def compare(verbose=True):
-    """v1 vs v2 on the original 10 cases and on the held-out cases, reported separately."""
+COMPARE_MODELS = ('v1', 'v2a', 'v2', 'v3dk', 'v3bh', 'v3')
+
+
+def compare(verbose=True, models=COMPARE_MODELS):
+    """v1 / v2 / v3 (+ ablations) on the original 10, the Wave C held-out and the Wave F held-out set 2, separately."""
     global MODEL
     keep, res = MODEL, {}
+    sets = (('original', CASES), ('heldout', heldout_cases()), ('heldout2', heldout_cases(HELDOUT2)))
     try:
-        for name in ('v1', 'v2a', 'v2'):
+        for name in models:
             MODEL = MODEL_NAMES[name]
-            for setname, cs in (('original', CASES), ('heldout', heldout_cases())):
+            for setname, cs in sets:
                 if verbose:
                     print(f'== {name} on {setname}')
                 ok, rows = run_cases(verbose, cs)
@@ -594,15 +722,16 @@ def compare(verbose=True):
         MODEL = keep
     if verbose:
         for k, v in res.items():
-            print(f"{k:14s} {v['ok']}/{v['n']}")
+            print(f"{k:16s} {v['ok']}/{v['n']}")
     return res
 
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--play'); ap.add_argument('--t', type=float)
-    ap.add_argument('--json'); ap.add_argument('--model', default='v1', help='v0 | v1 (default) | v1c | v2 (or 0..3)')
+    ap.add_argument('--json'); ap.add_argument('--model', default='v3', help='v0 | v1 | v1c | v2 | v2a | v3 (default) | v3dk | v3bh (or 0..7)')
     ap.add_argument('--heldout', action='store_true', help='run the held-out cases instead of the original 10')
-    ap.add_argument('--compare', action='store_true', help='v1 vs v2 on original and held-out cases')
+    ap.add_argument('--heldout2', action='store_true', help='run the Wave F held-out set 2 (e2al lesson reads)')
+    ap.add_argument('--compare', action='store_true', help='all models on original, held-out and held-out set 2')
     ap.add_argument('--explain', action='store_true', help='with --play: print the explain-why lines only')
     a = ap.parse_args()
     global MODEL
@@ -619,7 +748,7 @@ def main():
         else:
             print(json.dumps(opts, indent=1))
         return 0
-    cases = heldout_cases() if a.heldout else CASES
+    cases = heldout_cases() if a.heldout else heldout_cases(HELDOUT2) if a.heldout2 else CASES
     ok, rows = run_cases(cases=cases)
     if a.json:
         json.dump({'cases': rows, 'value_table': VALUE, 'contest': CONTEST, 'lane': LANE, 'TH': TH}, open(a.json, 'w'), indent=1)

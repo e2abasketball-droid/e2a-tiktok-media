@@ -82,7 +82,7 @@ def check_question(q, model):
             'jitter_best': jit, 'flags': flags}
 
 
-def run(models=('v1', 'v2')):
+def run(models=('v1', 'v2', 'v3')):
     doc = json.load(open(SCEN))
     keep = DS.MODEL
     try:

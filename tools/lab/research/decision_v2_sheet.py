@@ -22,33 +22,41 @@ def font(size, bold=False):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--compare', required=True); ap.add_argument('--rtd', required=True); ap.add_argument('--out', required=True)
+    ap.add_argument('--models', default='v1,v2', help='comma list (Wave F: v1,v2,v3)')
+    ap.add_argument('--title', default='E2A INNOVATION LAB  -  DECISION SIMULATOR v1 vs v2')
     a = ap.parse_args()
     cmp_ = json.load(open(a.compare)); rtd = json.load(open(a.rtd))
-    models = ['v1', 'v2']
-    sets = [('original', 'ORIGINAL 10 CASES'), ('heldout', 'HELD-OUT CASES (other plays)')]
-    W, rowh = 1500, 30
+    models = a.models.split(',')
+    sets = [('original', 'ORIGINAL 10 CASES'), ('heldout', 'HELD-OUT CASES (other plays)'),
+            ('heldout2', 'HELD-OUT SET 2 (e2al lesson reads, frozen before v3)')]
+    sets = [x for x in sets if f'{models[0]}/{x[0]}' in cmp_]
+    rtd['rows'] = [r for r in rtd['rows'] if r['model'] in models]
+    colw = 440 if len(models) <= 2 else 330
+    W, rowh = 560 + colw * len(models) + 30, 30
     n_rows = sum(cmp_[f'v1/{s}']['n'] for s, _ in sets) + len(sets) * 2 + len(rtd['rows']) + 4
     H = 130 + n_rows * rowh + 90
     im = Image.new('RGB', (W, H), NAVY); d = ImageDraw.Draw(im)
-    d.text((30, 22), 'E2A INNOVATION LAB  -  DECISION SIMULATOR v1 vs v2', font=font(30, True), fill=GOLD)
+    d.text((30, 22), a.title, font=font(30, True), fill=GOLD)
     d.text((30, 64), 'value = heuristic expected-points PROXY, not a probability. Coach review required. '
-                     'v2 = pass types + help recovery + inbounder + lead pass.', font=font(16), fill=WHITE)
-    tot = ' | '.join(f"{m} {s}: {cmp_[f'{m}/{s}']['ok']}/{cmp_[f'{m}/{s}']['n']}" for m in models for s, _ in sets)
+                     'v2 = pass types + help recovery + inbounder + lead pass; v3 = v2 + drive-and-kick + behind-the-shooter.',
+           font=font(16), fill=WHITE)
+    tot = ' | '.join(f"{m} " + ' '.join(f"{cmp_[f'{m}/{s}']['ok']}/{cmp_[f'{m}/{s}']['n']}" for s, _ in sets) for m in models)
     d.text((30, 92), tot, font=font(17, True), fill=GOLD)
     y = 130
-    cols = [30, 330, 420, 560, 1030]
+    cols = [30, 330, 420] + [560 + i * colw for i in range(len(models))]
     for s, title in sets:
         d.text((30, y), title, font=font(18, True), fill=GOLD); y += rowh
-        for x, h in zip(cols, ['play', 't', 'coached', 'v1 top (margin)', 'v2 top (margin)']):
+        for x, h in zip(cols, ['play', 't', 'coached'] + [f'{m} top (margin)' for m in models]):
             d.text((x, y), h, font=font(15, True), fill=GREY)
         y += rowh
-        r1, r2 = cmp_[f'v1/{s}']['rows'], cmp_[f'v2/{s}']['rows']
-        for a1, a2 in zip(r1, r2):
+        rr = [cmp_[f'{m}/{s}']['rows'] for m in models]
+        for group in zip(*rr):
+            a1 = group[0]
             d.text((cols[0], y), a1['play'], font=font(15), fill=WHITE)
             d.text((cols[1], y), f"{a1['t']:.2f}", font=font(15), fill=WHITE)
             d.text((cols[2], y), a1['expected'], font=font(15), fill=WHITE)
-            for x, r in ((cols[3], a1), (cols[4], a2)):
-                d.rounded_rectangle((x - 6, y - 3, x + 440, y + rowh - 7), 6, fill=DEEP if r['hit'] else DIM)
+            for x, r in zip(cols[3:], group):
+                d.rounded_rectangle((x - 6, y - 3, x + colw - 20, y + rowh - 7), 6, fill=DEEP if r['hit'] else DIM)
                 d.text((x, y), f"{'OK  ' if r['hit'] else 'MISS'}  {r['top']}  ({r['margin']})", font=font(15, True),
                        fill=WHITE if r['hit'] else '#B8C0D0')
             y += rowh

@@ -139,9 +139,10 @@ def test_deterministic_and_explained():
     assert vals == sorted(vals, reverse=True)
 
 
-def test_v1_is_still_the_default_model():
+def test_v3_is_the_default_model():
+    # Wave F: v3 became the default because it is >= v1 on every case set (see test_lab_decision_v3.py)
     import importlib
-    assert importlib.reload(DS).MODEL == DS.MODEL_NAMES['v1']
+    assert importlib.reload(DS).MODEL == DS.MODEL_NAMES['v3']
 
 
 # ---------------------------------------------------------------- RTD check mapping
@@ -164,4 +165,4 @@ def test_rtd_check_runs_and_never_edits_answers():
     before = open(RC.SCEN).read()
     res = RC.run()
     assert open(RC.SCEN).read() == before
-    assert len(res['rows']) == 2 * len(json.loads(before)['questions'])
+    assert len(res['rows']) == 3 * len(json.loads(before)['questions'])
