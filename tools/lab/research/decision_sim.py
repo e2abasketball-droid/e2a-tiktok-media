@@ -74,6 +74,32 @@ HELDOUT = [
     ('chicago-v2-a-trail', 'pullup', 'shoot', 'title: "X2 trails - turn the corner, one dribble, pull-up"'),
 ]
 
+# HELD-OUT SET 2 (Wave F, 2026-12-20): FROZEN and committed BEFORE v3 was written or scored. Selection rule, fixed first:
+# every half-court E2A Learn "read N" family in template/tactical/plays/e2al*.json whose reads end in a ball-holder
+# decision (shot / drive / pass to a named team-mate): E2AL-001 ch4, E2AL-003, E2AL-008 ch4 + ch7, E2AL-034 r1-r3.
+# Excluded by the rule: e2al34-r4 ("pivot and move it on" = a reset, not a scoring read) and the full-court press
+# families (e2al6 / e2al11: no half-court shot value). One case per decision named in the title (e2al8-c4-r1 names two).
+# Protocol as HELDOUT: t = the play's own mark of the deciding pass / shot / drive minus 0.1 s. 'keep' = the holder keeps
+# it (shoot or drive), used where the title says "attack the space" (dribble attack / pull-up, no rim drive implied).
+HELDOUT2 = [
+    ('e2al-c4-r1', 'shot', 'shoot', 'title: "high post catch, nobody steps up, shot"'),
+    ('e2al-c4-r2', 'p_sc', 'pass:O5', 'title: "middle defender steps up, five cuts behind him"'),
+    ('e2al-c4-r3', 'p_out', 'pass:O2', 'title: "top defenders collapse, kick out for the open three"'),
+    ('e2al3-r1', 'p_roll', 'pass:O5', 'title: "X2 stays home, nobody takes the roll -> pass to the roller"'),
+    ('e2al3-r2', 'p_pop', 'pass:O2', 'title: "X2 leaves to stop the roll -> O2 pops for the three"'),
+    ('e2al3-r3', 'read', 'keep', 'title: "X5 escapes to the roll, X2 home -> O1 attacks the space, pull-up"'),
+    ('e2al34-r1', 'shot', 'shoot', 'title: "the defense stays deep, short jumper"'),
+    ('e2al34-r2', 'p_dump', 'pass:O4', 'title: "the low man steps up, dump-off"'),
+    ('e2al34-r3', 'p_kick', 'pass:O3', 'title: "the weak side collapses, kick-out"'),
+    ('e2al8-c4-r1', 'drive', 'drive', 'title: "low defender closes out, baseline drive, inside pass" (the drive)'),
+    ('e2al8-c4-r1', 'p_in', 'pass:O5', 'title: "low defender closes out, baseline drive, inside pass" (the pass)'),
+    ('e2al8-c4-r2', 'p_extra', 'pass:O2', 'title: "wing defender rotates down, extra pass, reversal"'),
+    ('e2al8-c4-r3', 'shot', 'shoot', 'title: "nobody arrives in time, corner three"'),
+    ('e2al8-c7-r1', 'p_base', 'pass:O3', 'title: "low defender steps up, baseline behind him"'),
+    ('e2al8-c7-r2', 'p_kick', 'pass:O2', 'title: "wing sinks to dig, find the shooter"'),
+    ('e2al8-c7-r3', 'attack', 'keep', 'title: "nobody comes, attack the space"'),
+]
+
 
 def dump(pid, hz=30):
     path = os.path.join(TEMPLATE, 'tactical', 'plays', f'{pid}.json')
@@ -538,7 +564,11 @@ def frame_at(frames, t):
 
 
 def check(expected, top):
-    return top != 'shoot' if expected == 'not:shoot' else top == expected
+    if expected == 'not:shoot':
+        return top != 'shoot'
+    if expected == 'keep':
+        return top in ('shoot', 'drive')
+    return top == expected
 
 
 _CACHE = {}
@@ -550,10 +580,10 @@ def cached_dump(pid):
     return _CACHE[pid]
 
 
-def heldout_cases():
-    """HELDOUT resolved to (play, t, expected, source) with t = mark - 0.1 s."""
+def heldout_cases(which=None):
+    """HELDOUT (or HELDOUT2) resolved to (play, t, expected, source) with t = mark - 0.1 s."""
     out = []
-    for pid, mark, exp, src in HELDOUT:
+    for pid, mark, exp, src in (HELDOUT if which is None else which):
         play, _ = cached_dump(pid)
         out.append((pid, round(float(play['marks'][mark]) - 0.1, 3), exp, src))
     return out
@@ -602,6 +632,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--play'); ap.add_argument('--t', type=float)
     ap.add_argument('--json'); ap.add_argument('--model', default='v1', help='v0 | v1 (default) | v1c | v2 (or 0..3)')
     ap.add_argument('--heldout', action='store_true', help='run the held-out cases instead of the original 10')
+    ap.add_argument('--heldout2', action='store_true', help='run the Wave F held-out set 2 (e2al lesson reads)')
     ap.add_argument('--compare', action='store_true', help='v1 vs v2 on original and held-out cases')
     ap.add_argument('--explain', action='store_true', help='with --play: print the explain-why lines only')
     a = ap.parse_args()
@@ -619,7 +650,7 @@ def main():
         else:
             print(json.dumps(opts, indent=1))
         return 0
-    cases = heldout_cases() if a.heldout else CASES
+    cases = heldout_cases() if a.heldout else heldout_cases(HELDOUT2) if a.heldout2 else CASES
     ok, rows = run_cases(cases=cases)
     if a.json:
         json.dump({'cases': rows, 'value_table': VALUE, 'contest': CONTEST, 'lane': LANE, 'TH': TH}, open(a.json, 'w'), indent=1)
