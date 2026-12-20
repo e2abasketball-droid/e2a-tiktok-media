@@ -48,14 +48,14 @@ def main(out):
         'vi_wrong': {'episode': episode('lab-lm-wrong', layers)},
         # MG callout anchored to O3 (the open shooter in the wrong rotation), VI off: screen-space library on a 3D player
         'mg_wrong': {'episode': episode('lab-lm-wrong', [], vi=False),
-                     'mg': [{'kind': 'open', 'player': 'O3', 'from': round((3.9 - PT0) / (PT1 - PT0) * DUR, 3), 'dur': 1.6, 'label': 'OPEN'}]},
+                     'mg': [{'kind': 'open', 'player': 'O3', 'from': round((3.3 - PT0) / (PT1 - PT0) * DUR, 3), 'dur': 2.0, 'label': 'OPEN'}]},
     }
     for k, v in jobs.items():
         with open(os.path.join(out, k + '.props.json'), 'w') as f:
             json.dump(v, f)
     marks = load('lab-lm-right')['marks']
     info = {'frames': round(DUR * 30), 'lowman_frame': frame_of_play_time(marks['SPLIT_SET'] + 0.15),
-            'closeout_frame': frame_of_play_time(marks['WING_CATCH'] - 0.35), 'mg_frame': frame_of_play_time(4.3)}
+            'closeout_frame': frame_of_play_time(marks['WING_CATCH'] - 0.35), 'mg_frame': frame_of_play_time(4.12)}
     print(json.dumps(info))
 
 

@@ -109,3 +109,16 @@ python3 -I tools/lab/qc/qc2.py --play lab-lm-right --props P.json --mp4 V.mp4 --
   is more information than a final reel should show (Visual Standard: max 2 tactical overlays). Pick layers per shot.
 - `project3d.ts` ignores the `sceneFx` screen transforms (punch-in scale / whip `translateX`) that Tactical3D applies to the 3D
   layer. Inside a punch-in, the screen anchor must be scaled the same way.
+
+## 6. Evidence produced in this wave
+
+- Renders (Showroom `visual_intelligence/INTEG_*`, see `INTEG_README.md` there): 1 clip of 3.6 s (lab-lm-right, roles +
+  closeout + shot) and 3 stills (lab-lm-wrong at the same frame 61, LOW MAN before/after, MG callout anchored to O3).
+- `qc2.py` on that clip + play + props: ERROR 2. The first is `RT_AUDIO` (the clip was rendered `--muted`). The second is
+  **`BALL_DOUBLE_DRIBBLE` on lab-lm-right, a real data finding**: `play.ball` has dribble 0–0.62 s, a 0.04 s non-dribble hold
+  0.62–0.66 s, then dribble again 0.66–2.40 s for O2. ball_state calls this provable (FIBA 24.1.3). The play is a verbatim copy
+  of THE LAST MAN play (claude/project-thread-b40wnr). The 1-frame hold is probably an authoring split at the DRIVE mark, but
+  the data does say "dribble ended". It was not fixed here: plays are never overwritten. Fix it in the source generator by
+  merging the holds. floor-flicker: 0 bad, 0 blinks. overlay_key_audit: 0 hand-overs (stableOverlays on).
+- Label clamp: labels pushed into the same band can stack (RECOVER over LOW MAN late in the clip). Next step: a screen-space
+  de-overlap pass between labels.
