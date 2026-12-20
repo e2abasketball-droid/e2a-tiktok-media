@@ -69,7 +69,8 @@ def build(look=None):
     # ------------------------------------------------ S3 the boss: walks over, points, blames (human)
     e0, e1 = e1, r3(W('his', 1) - 0.04)
     k = [[e0, 5.9], [W('points', 2), r3(B['POINT'] + 0.2)], [e1, 8.5]]
-    c3a = fixed('B', ['X1', 'X3', 'X4'], [6.0, 7.4], yaw=-60, pitch=76, fov=32, safe=HSAFE, dmin=4.0)
+    c3a = fixed('B', ['X3', 'X4'], [6.0, 7.0], yaw=-60, pitch=76, fov=32, safe=HSAFE, dmin=4.0)
+    c3a = dict(c3a, dist=min(c3a['dist'], 10.5))   # the captain walks INTO the frame (a wide fit put the camera in the stands)
     c3b = fixed('B', ['X1', 'X3'], [7.6, 8.5], yaw=-62, pitch=79, fov=30, safe=HSAFE, dmin=3.2)
     add('s3', 'THE BOSS (human): the captain walks over and points at X3 in front of everyone', e0, e1, 'B', k,
         [key(0, c3a), key(r3(W('points', 2) - e0 - 0.2), c3b, 'inOut'), key(r3(e1 - e0), dict(c3b, dist=r3(c3b['dist'] * 0.93)))],

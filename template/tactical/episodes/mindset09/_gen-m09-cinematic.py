@@ -38,7 +38,7 @@ PH = {
     'london': {'src': 'm09/photos/gasol_brothers_london2012.jpg', 'srcW': 1920, 'srcH': 1371,
                'credit': 'Photo: Christopher Johnson · CC BY-SA 2.0 · London 2012 Olympics'},
     'camp17': {'src': 'm09/photos/spain_training_eurobasket2017.jpg', 'srcW': 1500, 'srcH': 923,
-               'credit': 'Photo: Diario de Madrid · CC BY 4.0 · Spain training camp, 2017'},
+               'credit': 'Photo: Diario de Madrid · CC BY 4.0 · Spain training camp 2017 (Scariolo, Pau Gasol)'},
 }
 
 
@@ -97,12 +97,12 @@ def build(meta, plates, crops):
     tE, tF, tB, tJ, tC, tI = wt('eurobasket') - 0.2, wt('forty') - 0.2, wt('but') - 0.2, wt('josé') - 0.2, wt('coach') - 0.2, wt('in', 4) - 0.2
     c = crops
     segs += [
-        photo('beijing', s7end, tE, 1.0, 1.12, *c['beijing'], enter='left', tag='REAL EXAMPLE'),
+        photo('beijing', s7end, tE, 1.0, 1.12, *c['beijing'], cy1=c['beijing'][1] - 150, enter='left', tag='REAL EXAMPLE'),
         photo('euro09', tE, tF, 1.0, 1.08, *c['euro09']),
         photo('london', tF, tB, 1.04, 1.16, *c['london']),
-        photo('camp17', tB, tC, 1.0, 1.1, *c['camp17']),
-        photo('beijing', tC, tI, 1.35, 1.5, *c['beijing2'], mono=0.85),
-        photo('london', tI, s9, 1.25, 1.4, *c['london2'], mono=0.85),
+        photo('camp17', tB, tC, 1.0, 1.1, *c['camp17'], cx1=c['camp17b'][0]),
+        photo('camp17', tC, tI, 1.25, 1.35, *c['scariolo']),
+        photo('beijing', tI, s9, 1.3, 1.45, *c['beijing2'], mono=0.85),
     ]
     under = []
     ordered = sorted(segs, key=lambda s: s['from'])
@@ -144,8 +144,8 @@ def build(meta, plates, crops):
 
 
 # photo framing (source px centre); tuned on stills of the local copies
-CROPS = {'beijing': (1700, 1000), 'euro09': (359, 520), 'london': (960, 640), 'camp17': (750, 440),
-         'beijing2': (1700, 900), 'london2': (960, 600)}
+CROPS = {'beijing': (2076, 1152), 'euro09': (300, 560), 'london': (1320, 685), 'camp17': (1215, 460), 'camp17b': (1130, 460),
+         'scariolo': (790, 430), 'beijing2': (2076, 1000)}
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()

@@ -14,6 +14,6 @@
 | 0:40.3–0:44.4 | EuroBasket 2009 | Foto, push-in | Título EUROBASKET MVP 2009 · 2015 | EuroBasket MVP in 2009 and 2015. |
 | 0:44.4–0:48.0 | Londres 2012 (rotulada como tal) | Foto, push-in | Título 40 POINTS + chip 11 REBOUNDS · SPAIN 80-75 OT | Forty points in the 2015 semifinal against France. |
 | 0:48.0–0:54.2 | Selección en entrenamiento 2017 | Foto, deriva lateral | Cita "A TRUE LEADER FOR ALL OF US." — José Calderón (traducida) | But his teammates… for all of us. |
-| 0:54.2–0:57.8 | Beijing 2008 en B/N, plano cerrado | Foto | Cita "THAT LEADERSHIP… WITH HUMILITY." — Sergio Scariolo | Coach Sergio Scariolo praised his leadership, with humility. |
-| 0:57.8–1:03.7 | Londres 2012 en B/N | Foto | ELECTED BY HIS PEERS · chip 6,825 Olympians | In 2021, the athletes at the Tokyo Olympics elected him to the IOC Athletes' Commission. |
+| 0:54.2–0:57.8 | Entrenamiento 2017, plano cerrado sobre Scariolo dando instrucciones | Foto, push-in | Cita "THAT LEADERSHIP… WITH HUMILITY." — Sergio Scariolo | Coach Sergio Scariolo praised his leadership, with humility. |
+| 0:57.8–1:03.7 | Beijing 2008 en B/N, primer plano de Pau | Foto, push-in | ELECTED BY HIS PEERS · chip 6,825 Olympians | In 2021, the athletes at the Tokyo Olympics elected him to the IOC Athletes' Commission. |
 | 1:03.7–1:09.6 | Cierre: el grupo del líder | Altura de jugador | A BOSS DEMANDS RESPECT. → A LEADER EARNS IT. + logo E2A 2026 | A boss demands respect. A leader earns it. |
