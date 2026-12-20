@@ -233,7 +233,8 @@ def cmd_render(a):
     master = wk(a.slug, f'{a.slug}_master.mp4')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', *lst, '-i', pub(a.slug, 'mix.final.wav'), '-filter_complex', fc, '-map', '[v]',
                     '-map', f'{len(files)}:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', '-r', '30',
-                    '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', '-movflags', '+faststart', '-shortest', master], check=True)
+                    '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', '-movflags', '+faststart', '-shortest', master + '.tmp.mp4'], check=True)
+    os.replace(master + '.tmp.mp4', master)       # atomic: a half-written master is never picked up by qc/deliver
     print(master)
 
 
