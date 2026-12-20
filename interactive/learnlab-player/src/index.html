@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E2A Playbook Player (Innovation Lab prototype)</title>
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<header><b>E2A</b> Playbook Player <span class="tag">Lab prototype · REVIEW_REQUIRED (coach)</span></header>
+<main>
+  <section id="stage">
+    <div id="banner"></div>
+    <canvas id="court" width="900" height="840" aria-label="Half court animation"></canvas>
+    <div id="controls">
+      <button id="btnPlay" aria-label="Play or pause">Play</button>
+      <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Scrub">
+      <span id="clock">0.00 s</span>
+      <select id="speed" aria-label="Speed"><option value="0.25">0.25x</option><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="2">2x</option></select>
+    </div>
+    <div id="toggles">
+      <label><input type="checkbox" id="tgArrows" checked> Arrows</label>
+      <label><input type="checkbox" id="tgGraphics" checked> Screens &amp; passes</label>
+      <label><input type="checkbox" id="tgTrails"> Trails</label>
+      <label><input type="checkbox" id="tgCompare"> Compare branches</label>
+      <button id="btnLoopOff" disabled>Stop loop</button>
+    </div>
+  </section>
+  <aside>
+    <div class="card"><label>Play family <select id="group"></select></label>
+      <div id="branches"></div><div id="meta"></div></div>
+    <div class="card"><h3>Explanation</h3><div id="explain"></div></div>
+    <div class="card"><h3>Moments <small>(click = go, ⟳ = loop)</small></h3><ol id="moments"></ol></div>
+    <div class="card"><h3>Selected player</h3><div id="sel">Tap a player on the court.</div></div>
+    <div class="card" id="quizCard"><h3>Quiz on this play</h3><div id="quiz"></div></div>
+  </aside>
+</main>
+<footer>Positions = engine dump of validated E2A plays (scripts/dump-play-frames.mts). Explanations = the play's validated claims.
+Internal learning prototype, not published.</footer>
+<script>window.E2A_PLAYER_DATA = /*__DATA__*/null;</script>
+<script>/*__COURT__*/</script>
+<script>/*__APP__*/</script>
+</body>
+</html>
