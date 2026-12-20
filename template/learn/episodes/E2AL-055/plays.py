@@ -20,15 +20,20 @@ import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', '..', 'lib'))
 from playkit import r3, catmull, arclen  # noqa: E402
-from pressbreak import setup_pb, vcut  # noqa: E402
+from pressbreak import setup_pb, vcut, PBPlay  # noqa: E402
 from pb221 import setup221pb, press221_spots  # noqa: E402
 from manpress import setup_mp  # noqa: E402
 
 ALL = {}
+LEGS = True
+# V3 (owner 20 Dec): a defender who has arrived and does not need to move keeps a STABLE stance: the press kit's
+# alive() shuffle (0.4 m every 0.5 s, read as constant steps / turns) becomes a small slow weight shift (opt-in attrs).
+PBPlay.alive_amp, PBPlay.alive_period = 0.12, 1.4
 ONLY = sys.argv[1:]
 D_CATCH = (4.9, 21.1)            # diamond: good first catch (right), high, off the sideline (E2AL-006)
 Z_CATCH = (4.6, 22.9)            # 2-2-1: first catch right (E2AL-011)
-SAFE = (2.2, 25.4)               # inbounder after stepping in: behind the ball, toward the middle
+SAFE = (2.2, 25.4)
+POP_OPEN = (5.9, 22.9)            # V3: screener's pop after the ball handler attacks the middle (open right side)               # inbounder after stepping in: behind the ball, toward the middle
 
 
 def reg(p, mistake=None, system='', inb=None, **meta):
@@ -43,7 +48,10 @@ def reg(p, mistake=None, system='', inb=None, **meta):
         p.defend()
     ALL[p.pid] = {'title': p.title, 'duration': p.END, 'marks': p.marks, 'system': system,
                   **({'mistake': mistake} if mistake else {}), **meta}
-    p.write()
+    d = p.write()
+    if LEGS:   # V3 (owner 20 Dec, legs): opt-in engine leg fix of E2AL-006 V4 (library33/compile33/motion33)
+        d['v33legs'] = True
+        json.dump(d, open(os.path.join(HERE, '..', '..', '..', 'tactical', 'plays', p.pid + '.json'), 'w'), indent=1)
     return p
 
 
@@ -386,13 +394,16 @@ def screen_ball(pid='e2al55-c7-screen-ball', title='E2AL-055 the inbounder scree
         p.spot('X4', r3(hit + 0.2 + 0.9 * i), sp, vmax=4.5)          # D4 retreats: protects the basket
     p.pb['inbounder'] = {'actions': [[r3(rel + 0.3), r3(hit + 1.6), 'screen']]}
     p.mark('separation', hit + 0.5)
-    pop = p.move('O4', hit + 0.6, [(3.0, 23.8)], 'jog', tag='pops back: safety')
+    # V3 (owner 20 Dec): the ball handler attacks the MIDDLE, so the screener does not pop back into the middle (same
+    # space as the dribbler): he opens back AND OUT to the sideline side the dribbler has just left -> a clear pass line
+    # behind the ball, the two attackers several metres apart.
+    pop = p.move('O4', hit + 0.6, [(4.7, 22.7), POP_OPEN], 'jog', tag='pops back to the open side: safety')
     p.mark('pop', hit + 0.6)
     if not game:
         p.pb.update({'endsInBackcourt': True})
         return reg(p, system='man', end=r3(max(e, pop) + 0.6))
     # possession 3: up the floor, across half court, the inbounder trails as the outlet; two on one ahead -> layup
-    p.move('O4', pop + 0.1, [(2.6, 20.6)], 'run', tag='trails as the outlet')
+    p.move('O4', pop + 0.1, [(5.4, 19.6)], 'run', tag='trails as the outlet on the open side')
     p.move('O5', e - 1.6, [(2.6, 4.0)], 'run')
     p.move('O3', e - 2.0, [(-4.4, 12.4)], 'run', tag='left lane')
     p.move('O2', e - 1.2, [(-5.2, 17.6)], 'run')

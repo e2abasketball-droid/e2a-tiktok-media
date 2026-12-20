@@ -176,7 +176,12 @@ class PBPlay(PressPlay):
 
     def alive(self, amp=0.4, gap=0.8):
         """stance shuffle: every defender pause longer than `gap` s gets small shuffles (amp m) towards / away from the
-        ball, so no defender stands still while the ball is live (validator 'defence active')"""
+        ball, so no defender stands still while the ball is live (validator 'defence active')
+        Opt-in (E2AL-055 V3, owner 20 Dec "a defender who has arrived keeps a STABLE defensive position"):
+        self.alive_amp / self.alive_period override amp and the 0.5 s shuffle period (a small slow weight shift instead
+        of a 0.4 m step every 0.5 s). Unset = unchanged (other episodes regenerate byte-identical)."""
+        amp = getattr(self, 'alive_amp', amp)
+        per = getattr(self, 'alive_period', 0.5)
         for x in ['X1', 'X2', 'X3', 'X4', 'X5']:
             mv = self.m[x]
             # opt-in (self.alive_merge, E2AL-026 pb122): a run of standing keys (e.g. the dense keys keep_safety adds) is ONE
@@ -194,7 +199,7 @@ class PBPlay(PressPlay):
                 dt = b[0] - a[0]
                 still = abs(a[1] - b[1]) < 0.03 and abs(a[2] - b[2]) < 0.03
                 if dt > gap and still:
-                    n = max(2, int(dt / 0.5))
+                    n = max(2, int(dt / per))
                     for i in range(1, n):
                         t = a[0] + dt * i / n
                         h = self.holder_at(t)

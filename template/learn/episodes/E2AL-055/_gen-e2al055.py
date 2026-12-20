@@ -508,8 +508,11 @@ def build(words, voice, music=None):
     t0, t1 = t1, nxt(33)
     gsep = W(32, 'separation')
     clip('07-ball', t0, t1, 'c7-screen-ball', [(t0, m7['screen'] + 0.2), (W(32, 'dribbler'), m7['off_screen']), (gsep, m7['separation']), (t1, DUR['c7-screen-ball'] - 0.3)],
-         [key(t0, C_SCR), key(gsep, C_PB), key(t1, C_PB)], [ring('X1', S(32), gsep, WHITE, 1.0), sep('O1', 'X1', gsep - 0.1, t1)],
-         [pin('X1', 'THE DEFENDER ON THE BALL', W(32, 'defender'), W(32, 'dribbler') - 0.1, 'white'), pin('O1', 'USES IT · SEPARATION', W(32, 'dribbler'), t1, 'gold')], maxv=1.12)
+         [key(t0, C_SCR), key(gsep, C_PB), key(t1, C_PB)], [ring('X1', S(32), gsep, WHITE, 1.0), sep('O1', 'X1', gsep - 0.1, t1),
+                                                            # V3 (owner 20 Dec): the screener opens back to the free outside lane
+                                                            route(INB, m7['pop'], DUR['c7-screen-ball'] - 0.3, gsep, t1, GOLD, True)],
+         [pin('X1', 'THE DEFENDER ON THE BALL', W(32, 'defender'), W(32, 'dribbler') - 0.1, 'white'), pin('O1', 'USES IT · SEPARATION', W(32, 'dribbler'), t1, 'gold'),
+          pin(INB, 'POPS BACK TO THE OPEN SIDE', gsep + 0.2, t1, 'gold')], maxv=1.12)
     t0, t1 = t1, chcut(8)
     gfree, gpop = W(33, 'free'), W(33, 'pops')
     clip('07-rec', t0, t1, 'c7-screen-rec', [(t0, m7r['screen'] - 0.6), (W(33, 'receiver'), m7r['screen_hit'] - 0.2), (gfree, m7r['free']), (gpop, m7r['free_c'] + 0.2), (t1, DUR['c7-screen-rec'] - 0.2)],
@@ -648,7 +651,7 @@ def build(words, voice, music=None):
     a, b = REPLAY['p3']
     q = pp['p3']
     pins = [pin(INB, 'SCREENS FOR THE BALL HANDLER', W(53, 'screens'), W(53, 'Separation') - 0.1, 'gold'), pin('O1', 'SEPARATION · UP THE FLOOR', W(53, 'Separation'), W(53, 'pops') - 0.1, 'gold'),
-            pin(INB, 'POPS BACK · THE OUTLET', W(53, 'pops'), b, 'gold')]
+            pin(INB, 'POPS BACK TO THE OPEN SIDE', W(53, 'pops'), b, 'gold')]
     clip('10-replay3', a, b, 'p3', [(a, q['catch'] - 0.2), (W(53, 'screens'), q['screen'] - 0.2), (W(53, 'Separation'), q['separation']), (W(53, 'pops'), q['separation'] + 1.2), (b, q['ahead_c'] + 0.6)],
          [key(a, C_PICK), key(W(53, 'screens'), C_SCR), key(W(53, 'pops'), C_PB), key(b, C_MID)],
          passes('p3', 0, 99, a, b, GOLD) + manl(a + 0.1, W(53, 'screens')) + [sep('O1', 'X1', W(53, 'Separation') - 0.1, W(53, 'pops')),
