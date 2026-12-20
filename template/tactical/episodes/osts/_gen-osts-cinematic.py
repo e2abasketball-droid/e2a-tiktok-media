@@ -95,8 +95,13 @@ def build(meta, plates, nosubs=False):
     title(E('r2')[0], W('How') - 0.1, ['TWO READS'], [0])
     title(W('How') - 0.1, r3(DUR - 1.3), ['HOW WOULD YOU', 'GUARD IT?'], [1], 100)
     chips = [{'from': r3(DUR - 1.25), 'to': r3(DUR - 0.05), 'text': 'FOLLOW FOR MORE EUROPEAN BASKETBALL', 'y': 1430, 'size': 36, 'plate': True}]
+    if TRIAL:   # trial look: labels as navy plates with a gold edge (chips), low; no big display titles (readable on the floor)
+        for t in T:
+            for i, l in enumerate(t['lines']):
+                chips.append({'from': r3(t['from'] + 0.08 * i), 'to': t['to'], 'text': l, 'y': 1120 + i * 96, 'size': 50, 'plate': True})
+        T = []
     words = [dict(w, start=r3(w['start'] + COLD), end=r3(w['end'] + COLD)) for w in ED.edit_words()]
-    S = [] if nosubs else groups(words, maxw=8 if TRIAL else 6)
+    S = [] if nosubs else groups(words, maxw=5 if TRIAL else 6)
     return {'fps': 30, 'duration': DUR, 'segs': segs, 'subsV4': S, 'titles': T, 'trails': [], 'marks': [], 'chips': chips,
             'bars': [], 'stamps': [], 'phases': [], 'clocks': [], 'badges': [], 'theme': THEME, 'previewTag': None,
             'previewAll': True, 'subY': 300 if TRIAL else 1480, 'typo': 'C' if TRIAL else 'B'}
