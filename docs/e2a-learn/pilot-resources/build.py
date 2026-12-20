@@ -16,12 +16,18 @@ sys.path.insert(0, HERE)
 from pilots_data import PILOTS
 from pilots_extra import EXTRA
 from lessons_batch2 import BATCH2
+from lessons_batch3 import BATCH3
+from lessons_batch4 import BATCH4
+from lessons_meta import META
 from court_svg import render
 
 OUT = os.path.join(HERE, 'out')
 os.makedirs(OUT, exist_ok=True)
 REG = {v['id']: v for v in json.load(open(os.path.join(HERE, '..', 'E2A_LEARN_REGISTRY.json')))}
 CH = json.load(open(os.path.join(HERE, 'chapters.json')))
+LEVELS = ('Beginner', 'Foundation', 'Intermediate', 'Advanced')
+POSITIONS = {'guards', 'wings', 'bigs'}
+STATUS = 'REVIEW_REQUIRED (coach)'
 STAGES = ['Introductory', 'Decision making', 'Competitive / game situation']
 DEBATE = re.compile(r'\b(this system|some teams|depends|philosophy|scouting|common version|others force|know your team)\b', re.I)
 errs, warns = [], []
@@ -49,7 +55,60 @@ def merge():
         P = json.loads(json.dumps(P))
         P['batch'] = 'batch 2 (night V002)'
         lessons.append(P)
+    for B, name in ((BATCH3, 'batch 3 (V004)'), (BATCH4, 'batch 4 (V004)')):
+        for P in B:
+            P = json.loads(json.dumps(P))
+            P['batch'] = name
+            lessons.append(P)
+    for P in lessons:
+        for k, v in META.get(P['id'], {}).items():
+            P.setdefault(k, v)
+        P['prereq_ids'] = prereq_ids(P)
     return lessons
+
+
+def prereq_ids(P):
+    """Lesson/episode ids a lesson really depends on (taken from its prerequisite lines; 'pairs well' / 'None' lines skipped)."""
+    out = []
+    for line in P.get('prerequisites', []):
+        if re.search(r'pairs well|^none', line, re.I):
+            continue
+        for m in re.findall(r'E2AL-\d{3}', line):
+            if m != P['id'] and m not in out:
+                out.append(m)
+    return out
+
+
+def seg_dist(p, a, b):
+    ax, ay = a; bx, by = b; px_, py_ = p
+    dx, dy = bx - ax, by - ay
+    L2 = dx * dx + dy * dy or 1e-9
+    t = max(0.0, min(1.0, ((px_ - ax) * dx + (py_ - ay) * dy) / L2))
+    return ((ax + t * dx - px_) ** 2 + (ay + t * dy - py_) ** 2) ** 0.5
+
+
+def diagram_issues(sp):
+    """Geometry checks for a drill diagram: overlapping players and arrows drawn through a player who is not at
+    either end of that arrow segment (0.45 m clearance; markers are ~0.35 m radius at 34 px/m)."""
+    out = []
+    pl = sp.get('players', [])
+    for a in range(len(pl)):
+        for b in range(a + 1, len(pl)):
+            d = ((pl[a]['at'][0] - pl[b]['at'][0]) ** 2 + (pl[a]['at'][1] - pl[b]['at'][1]) ** 2) ** 0.5
+            if d < 0.75:
+                out.append(f'players {pl[a].get("team","O")}{pl[a]["id"]} and {pl[b].get("team","O")}{pl[b]["id"]} overlap ({d:.2f} m)')
+    for k, ar in enumerate(sp.get('arrows', [])):
+        pts = [tuple(q) for q in ar['pts']]
+        for s, (a, b) in enumerate(zip(pts, pts[1:])):
+            for p in pl:
+                c = tuple(p['at'])
+                if min(abs(c[0] - e[0]) + abs(c[1] - e[1]) for e in (a, b)) < 0.05:
+                    continue      # the player is this segment's start or end
+                if ar.get('from_ghost') and s == 0:
+                    pass
+                if seg_dist(c, a, b) < 0.45:
+                    out.append(f'arrow {k + 1} ({ar.get("type", "cut")}) passes through {p.get("team","O")}{p["id"]}')
+    return out
 
 
 def validate(L):
@@ -70,6 +129,14 @@ def validate(L):
         for f in ('level', 'category', 'paths', 'prerequisites', 'coach_guide', 'summary', 'drills', 'quiz'):
             if not P.get(f):
                 errs.append(f'{i}: missing {f}')
+        if P.get('level') not in LEVELS:
+            errs.append(f'{i}: level "{P.get("level")}" not in {LEVELS}')
+        if 'age' in P and not re.fullmatch(r'U\d{2}\+|Senior', str(P['age'])):
+            errs.append(f'{i}: age "{P["age"]}" must look like U14+ or Senior')
+        if not set(P.get('positions', [])) <= POSITIONS or ('positions' in P and not P['positions']):
+            errs.append(f'{i}: positions must be a non-empty subset of {sorted(POSITIONS)}')
+        if 'concepts' in P and (not P['concepts'] or not all(re.fullmatch(r'[a-z0-9-]+', c) for c in P['concepts'])):
+            errs.append(f'{i}: concepts must be a non-empty list of concept ids')
         for f in ('when', 'simplify', 'harder'):
             if not P.get('coach_guide', {}).get(f):
                 errs.append(f'{i}: coach_guide.{f} missing')
@@ -95,6 +162,8 @@ def validate(L):
             pid = [(p.get('team', 'O'), p['id']) for p in sp.get('players', [])]
             if len(pid) != len(set(pid)):
                 errs.append(f'{i} drill {k}: the same player drawn twice')
+            for msg in diagram_issues(sp):
+                (errs if P.get('batch', '').startswith('batch 3') or P.get('batch', '').startswith('batch 4') else warns).append(f'{i} drill {k}: {msg}')
         if len(P['quiz']) != 5:
             errs.append(f'{i}: {len(P["quiz"])} quiz items (need 5)')
         for k, q in enumerate(P['quiz'], 1):
@@ -112,7 +181,7 @@ def validate(L):
             errs.append(f'{i}: no chapter cards found for chapter links')
         P['chapters'] = [dict(c, tc=mmss(c['t'])) for c in CH.get(i, [])]
         texts = [t for t in P['summary']['coaching_points'] + P['summary']['defensive_responses'] + P['summary']['principles']]
-        P['review_notes'] = [t for t in texts if DEBATE.search(t)]
+        P['review_notes'] = [t for t in texts if DEBATE.search(t)] + list(P.get('review_notes_extra', []))
         if r:
             dur = r['duration_s']
             for c in P['chapters']:
@@ -154,15 +223,20 @@ def main():
             open(os.path.join(OUT, fn), 'w').write(render(d['diagram']))
             d['diagram_file'] = fn
         P['schema'] = 'e2a.learn.lesson/v2'
-        P['status'] = 'REVIEW_REQUIRED (coach review pending)'
+        P['status'] = STATUS
         json.dump(P, open(os.path.join(OUT, f"{P['id']}.json"), 'w'), indent=1, ensure_ascii=False)
         open(os.path.join(OUT, f"{P['id']}.md"), 'w').write(sheet(P))
     idx = [{'id': P['id'], 'title': P['title'], 'version': P['version'], 'level': P['level'], 'category': P['category'],
-            'paths': P['paths'], 'batch': P['batch'], 'n_drills': len(P['drills']), 'n_quiz': len(P['quiz'])} for P in L]
+            'paths': P['paths'], 'batch': P['batch'], 'age': P.get('age'), 'positions': P.get('positions'),
+            'concepts': P.get('concepts'), 'prereq_ids': P['prereq_ids'], 'n_drills': len(P['drills']), 'n_quiz': len(P['quiz'])} for P in L]
     json.dump(idx, open(os.path.join(OUT, 'index.json'), 'w'), indent=1)
     json.dump({'schema': 'e2a.learn.lesson/v2', 'lessons': L}, open(os.path.join(OUT, 'lessons.json'), 'w'), ensure_ascii=False)
     nd, nq = sum(len(P['drills']) for P in L), sum(len(P['quiz']) for P in L)
     print(f'{len(L)} lessons, {nd} drills, {nq} quiz items, {sum(len(P["review_notes"]) for P in L)} review notes')
+    if warns:
+        print('warnings (older batches, diagrams unchanged):', len(warns))
+        for w in warns:
+            print('  -', w)
     print('errors:', errs or 'none')
     sys.exit(1 if errs else 0)
 

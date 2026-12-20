@@ -510,6 +510,9 @@
   "harder": "Live 2-3 at full intensity, add a shot clock and require the ball to touch both sides before a shot."
  },
  "batch": "pilot (CP-02)",
+ "prereq_ids": [
+  "E2AL-002"
+ ],
  "chapters": [
   {
    "t": 14.7,
@@ -551,5 +554,5 @@
   "This is a common version of the 2-3; coaches adjust details, so teach players to read, not to memorise."
  ],
  "schema": "e2a.learn.lesson/v2",
- "status": "REVIEW_REQUIRED (coach review pending)"
+ "status": "REVIEW_REQUIRED (coach)"
 }

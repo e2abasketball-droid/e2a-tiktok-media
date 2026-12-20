@@ -1,0 +1,586 @@
+{
+ "id": "E2AL-005",
+ "title": "Diamond Press",
+ "version": "V5",
+ "level": "Advanced",
+ "age": "U16+",
+ "positions": [
+  "guards",
+  "wings",
+  "bigs"
+ ],
+ "concepts": [
+  "press-diamond",
+  "press-traps-rotations"
+ ],
+ "category": "Press Defense",
+ "paths": [
+  "advanced coaches",
+  "press defense"
+ ],
+ "prerequisites": [
+  "Help Defense and Rotations (E2AL-009): rotating together and talking",
+  "Transition Defense (E2AL-038): sprint back, basket first"
+ ],
+ "summary": {
+  "principles": [
+   "Take time and space from the offense, from the inbound to half court.",
+   "Protect the middle first: sideline open, middle closed.",
+   "Trap with purpose: arrive with the catch, use the sideline.",
+   "Rotate together: the other three never stand still.",
+   "Protect the basket: the safety stays deeper than the deepest attacker."
+  ],
+  "objectives": [
+   "Force the first pass to the sideline and trap it.",
+   "Close the passing lanes and force hard decisions.",
+   "Burn backcourt seconds even without a steal.",
+   "Recognise when the press is broken and sprint back."
+  ],
+  "player_reads": [
+   "Cut to the middle before the inbound: the wing beats him there.",
+   "Catch in the corner: D1 and D2 arrive with the catch.",
+   "Delayed trap: D1 takes away the pass back, D2 contains up the sideline, D1 snaps the trap when the dribble dies.",
+   "Pass up the sideline: trap again near half court only if D4 has the angle and D1 covers the middle; otherwise contain.",
+   "Pass to the middle: D3 jumps the catch without lunging, D4 recovers and takes over.",
+   "Ball stopped or going back: keep pressing. Past the trap and moving forward: the press is over."
+  ],
+  "responsibilities": {
+   "D1 (inbound defender)": "Pressure the inbounder, take away the middle, show the corner, then become the first trapper.",
+   "D2 and D3 (wings)": "Let the first catch happen wide, never in the middle; trap with D1, then rotate with the ball.",
+   "D4 (middle interceptor)": "Protect the middle first, read the passer, never leave the middle to gamble.",
+   "D5 (safety)": "Stay deep: nothing over the top, no easy baskets; move up only as the press moves up."
+  },
+  "common_mistakes": [
+   "A catch in the middle.",
+   "Trapping too early.",
+   "Trapping without support (middle not covered).",
+   "Bad angles.",
+   "A gap in the trap.",
+   "An empty middle.",
+   "Gambling for steals.",
+   "A safety too high.",
+   "Silent rotations.",
+   "Pressing a broken press.",
+   "Unnecessary fouls."
+  ],
+  "defensive_responses": [
+   "Quick passing through the middle beats the press.",
+   "The offense escapes the first trap: the rotation must already be there for a second trap.",
+   "A long pass: D5 stops the ball in front of the basket without flying past and delays.",
+   "3 v 2 after a break: D5 protects the basket, D4 stops the ball, they delay until help arrives."
+  ],
+  "coaching_points": [
+   "Trap technique: short steps, low hips, knees together, hands up mirroring the ball, use the sideline, no reaching.",
+   "Trap where the court gets small: deep corners, sideline, near half court, just after crossing into the frontcourt.",
+   "An area is not an order to trap: if the trap risks an easy basket, contain.",
+   "Five questions in every situation: who pressures the ball, who protects the middle, who takes the nearest pass, who protects the basket, who recovers.",
+   "Roles vary between systems: what matters is one set of rules for all five."
+  ]
+ },
+ "review_notes_extra": [
+  "Drill organisation, times and scoring are standard coaching practice, not stated in the master.",
+  "FIBA references (8 seconds, Art. 30 backcourt) come from the master captions; check against the current rule book for your league."
+ ],
+ "coach_guide": {
+  "when": "With a group that already rotates together in half-court help defense and sprints back on a break (E2AL-009, E2AL-038). Use it after made baskets and dead balls.",
+  "simplify": "Teach the trap first 2v1 on the sideline, then add D4 on the pass up the line, then the full diamond walking (5v0 on the coach's pass).",
+  "harder": "Live 5v5 from a made basket with an 8-second count, then require a second trap at half court when the angle is there."
+ },
+ "drills": [
+  {
+   "name": "Sideline Trap 2v1",
+   "stage": "Introductory",
+   "objective": "Arrive with the catch and trap knee to knee using the sideline.",
+   "players": "1 ball handler vs 2 trappers, plus a passer",
+   "space": "Backcourt, one sideline",
+   "time": "6-8 min",
+   "organization": "Coach inbounds to a receiver near the sideline; D2 cuts off the sideline, D1 comes from the inbound to take away the middle.",
+   "development": "Receiver catches and tries to dribble up the line or back to the middle. D2 keeps him in front, D1 arrives with the catch. Second set: delayed trap, D1 first denies the pass back, snaps the trap when the dribble dies.",
+   "rules": [
+    "Reach or foul = point to the ball handler.",
+    "Ball handler escapes through the gap = point to the ball handler."
+   ],
+   "corrections": [
+    "Short steps, low hips.",
+    "Knees together, no split.",
+    "Hands up, mirror the ball, no reaching."
+   ],
+   "progressions": [
+    "Add a middle receiver: D1 must take away the middle, not just the ball.",
+    "Delayed-trap only rounds."
+   ],
+   "success": "Six traps in a row with no split and no foul.",
+   "diagram": {
+    "title": "Backcourt: X2 cuts off the sideline, X1 closes the middle",
+    "players": [
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       1.6,
+       -0.2
+      ],
+      "ball": false
+     },
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       -6.4,
+       3.4
+      ],
+      "ball": true
+     },
+     {
+      "id": "2",
+      "team": "X",
+      "at": [
+       -6.0,
+       5.0
+      ]
+     },
+     {
+      "id": "1",
+      "team": "X",
+      "at": [
+       -3.2,
+       2.6
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "pass",
+      "pts": [
+       [
+        1.6,
+        -0.2
+       ],
+       [
+        -6.4,
+        3.4
+       ]
+      ]
+     },
+     {
+      "type": "defense",
+      "pts": [
+       [
+        0.6,
+        1.2
+       ],
+       [
+        -3.2,
+        2.6
+       ]
+      ],
+      "color": "red"
+     },
+     {
+      "type": "defense",
+      "pts": [
+       [
+        -3.6,
+        6.4
+       ],
+       [
+        -6.0,
+        5.0
+       ]
+      ],
+      "color": "red"
+     }
+    ]
+   },
+   "diagram_file": "E2AL-005_drill1.svg"
+  },
+  {
+   "name": "Sideline Open, Middle Closed 4v4",
+   "stage": "Decision making",
+   "objective": "Deny the middle before the inbound and rotate on the first pass.",
+   "players": "4 attackers (inbounder included) vs 4 defenders (D1-D4)",
+   "space": "Backcourt to half court",
+   "time": "8-10 min",
+   "organization": "Inbounder, two receivers at the free-throw line extended, one middle player. D1 shades the middle, wings on the inside shoulder, D4 in the middle lane.",
+   "development": "Offense tries to get a catch in the middle. The defense forces the sideline catch, traps with the catch, D4 takes the pass up the line and D3 rotates to the middle.",
+   "rules": [
+    "Catch in the middle = 2 points to the offense.",
+    "Ball crosses half court = 1 point to the offense; stop or 8-second violation = 2 points to the defense."
+   ],
+   "corrections": [
+    "Inside shoulder: beat the cutter to the middle.",
+    "Call the trap, the ball, the rotation.",
+    "Trap only with the middle covered."
+   ],
+   "progressions": [
+    "Add D5 and a deep attacker.",
+    "Allow the pass back to the inbounder: the diamond flips sides."
+   ],
+   "success": "Defense allows no middle catch in 7 of 10 possessions.",
+   "diagram": {
+    "title": "Backcourt: first pass to the sideline, trap and rotate",
+    "players": [
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       1.6,
+       -0.2
+      ],
+      "ball": false
+     },
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       -4.6,
+       4.6
+      ],
+      "ball": true
+     },
+     {
+      "id": "3",
+      "team": "O",
+      "at": [
+       4.6,
+       4.6
+      ],
+      "ball": false
+     },
+     {
+      "id": "4",
+      "team": "O",
+      "at": [
+       0.0,
+       8.0
+      ],
+      "ball": false
+     },
+     {
+      "id": "1",
+      "team": "X",
+      "at": [
+       -1.8,
+       1.2
+      ]
+     },
+     {
+      "id": "2",
+      "team": "X",
+      "at": [
+       -4.6,
+       6.2
+      ]
+     },
+     {
+      "id": "4",
+      "team": "X",
+      "at": [
+       -3.4,
+       9.2
+      ]
+     },
+     {
+      "id": "3",
+      "team": "X",
+      "at": [
+       1.2,
+       6.6
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "pass",
+      "pts": [
+       [
+        1.6,
+        -0.2
+       ],
+       [
+        -4.6,
+        4.6
+       ]
+      ]
+     },
+     {
+      "type": "defense",
+      "pts": [
+       [
+        3.6,
+        6.0
+       ],
+       [
+        1.2,
+        6.6
+       ]
+      ],
+      "color": "red"
+     },
+     {
+      "type": "defense",
+      "pts": [
+       [
+        -0.6,
+        9.8
+       ],
+       [
+        -3.4,
+        9.2
+       ]
+      ],
+      "color": "red"
+     }
+    ]
+   },
+   "diagram_file": "E2AL-005_drill2.svg"
+  },
+  {
+   "name": "Five-Question Press Game 5v5",
+   "stage": "Competitive / game situation",
+   "objective": "Answer the five questions in every situation, and sprint back when the press is broken.",
+   "players": "5v5",
+   "space": "Full court",
+   "time": "12 min",
+   "organization": "Every possession starts with a made basket (coach scores) and an inbound.",
+   "development": "Live press. The coach freezes after the pass to the middle, the skip or the long pass and asks the five questions. When the ball is past the trap and moving forward, the defense must sprint back: basket, ball, most dangerous player.",
+   "rules": [
+    "Turnover or 8-second violation = 2 points to the defense.",
+    "Layup after a broken press with nobody home = 3 points to the offense."
+   ],
+   "corrections": [
+    "D3 jumps the middle catch without lunging; D4 takes over.",
+    "Safety deeper than the deepest attacker.",
+    "Stop chasing a broken press."
+   ],
+   "progressions": [
+    "Add the delayed trap as a coach call.",
+    "Score only stops that end in a second trap at half court."
+   ],
+   "success": "Defense wins the 10-possession game with no layup after a broken press.",
+   "diagram": {
+    "title": "Pass to the middle: X3 jumps the catch, X4 recovers",
+    "players": [
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       -4.6,
+       4.6
+      ],
+      "ball": true
+     },
+     {
+      "id": "4",
+      "team": "O",
+      "at": [
+       0.2,
+       8.4
+      ],
+      "ball": false
+     },
+     {
+      "id": "3",
+      "team": "O",
+      "at": [
+       4.6,
+       4.6
+      ],
+      "ball": false
+     },
+     {
+      "id": "1",
+      "team": "X",
+      "at": [
+       -3.6,
+       3.6
+      ]
+     },
+     {
+      "id": "2",
+      "team": "X",
+      "at": [
+       -4.4,
+       6.0
+      ]
+     },
+     {
+      "id": "3",
+      "team": "X",
+      "at": [
+       2.6,
+       7.0
+      ]
+     },
+     {
+      "id": "4",
+      "team": "X",
+      "at": [
+       -1.6,
+       11.2
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "pass",
+      "pts": [
+       [
+        -4.6,
+        4.6
+       ],
+       [
+        0.2,
+        8.4
+       ]
+      ]
+     },
+     {
+      "type": "defense",
+      "pts": [
+       [
+        2.6,
+        7.0
+       ],
+       [
+        1.2,
+        7.9
+       ]
+      ],
+      "color": "red"
+     },
+     {
+      "type": "defense",
+      "pts": [
+       [
+        -1.6,
+        11.2
+       ],
+       [
+        -0.4,
+        9.6
+       ]
+      ],
+      "color": "red"
+     }
+    ]
+   },
+   "diagram_file": "E2AL-005_drill3.svg"
+  }
+ ],
+ "quiz": [
+  {
+   "situation": "Diamond press before the inbound: a receiver cuts toward the middle of the floor. You are his wing defender.",
+   "options": [
+    "Play behind him and steal the next pass",
+    "Beat him to the middle from his inside shoulder",
+    "Leave him and double the inbounder"
+   ],
+   "answer": 1,
+   "why": "Sideline open, middle closed: the wing plays the inside shoulder and beats the cutter to the middle. Behind him, he catches in the middle and sees the floor."
+  },
+  {
+   "situation": "The first pass goes to the corner. D1 and D2 trap, but there is a space between their knees.",
+   "options": [
+    "Close it: knee to knee",
+    "Leave it, it invites a bad dribble",
+    "Reach in for the ball through the gap"
+   ],
+   "answer": 0,
+   "why": "A gap in the trap lets the ball handler split it. Knee to knee, hands up mirroring the ball; reaching gives a foul that releases the pressure."
+  },
+  {
+   "situation": "The trapped player gets the ball into the middle of the press. You are D3, the closest defender.",
+   "options": [
+    "Sprint back to your side",
+    "Jump the catch and stop the ball, without lunging",
+    "Wait for D4 to take it"
+   ],
+   "answer": 1,
+   "why": "Pass to the middle is the dangerous one: D3 jumps the catch, D4 recovers to the middle and takes over, and only then does D3 go back."
+  },
+  {
+   "situation": "The ball is past the trap and moving forward at speed. What does the press do now?",
+   "options": [
+    "Keep chasing the ball from behind",
+    "Sprint back: basket, then ball, then the most dangerous player",
+    "Trap again at half court"
+   ],
+   "answer": 1,
+   "why": "Once the ball is past the trap and moving forward, the press is over: sprint back and recover into half-court defense, basket first."
+  },
+  {
+   "situation": "D5, the safety, steps up to half court to help the trap. The offense has a player behind him.",
+   "options": [
+    "Correct: more pressure on the ball",
+    "Wrong: the safety stays deeper than the deepest attacker",
+    "Correct if the trap is in the corner"
+   ],
+   "answer": 1,
+   "why": "A safety too high gives the pass over the top and the easy basket. He stays deeper than the deepest attacker and moves up only as the press moves up."
+  }
+ ],
+ "batch": "batch 3 (V004)",
+ "prereq_ids": [
+  "E2AL-009",
+  "E2AL-038"
+ ],
+ "chapters": [
+  {
+   "t": 11.7,
+   "title": "UNDERSTANDING THE PRESS",
+   "tc": "0:11"
+  },
+  {
+   "t": 44.9,
+   "title": "INDIVIDUAL RESPONSIBILITIES",
+   "tc": "0:44"
+  },
+  {
+   "t": 86.9,
+   "title": "FORCING THE FIRST PASS",
+   "tc": "1:26"
+  },
+  {
+   "t": 123.8,
+   "title": "THE FIRST TRAP",
+   "tc": "2:03"
+  },
+  {
+   "t": 178.0,
+   "title": "TRAPPING AREAS",
+   "tc": "2:58"
+  },
+  {
+   "t": 211.1,
+   "title": "ROTATIONS",
+   "tc": "3:31"
+  },
+  {
+   "t": 289.7,
+   "title": "WHEN THE PRESS IS BROKEN",
+   "tc": "4:49"
+  },
+  {
+   "t": 327.3,
+   "title": "COMMON MISTAKES",
+   "tc": "5:27"
+  },
+  {
+   "t": 419.1,
+   "title": "WHEN TO USE IT",
+   "tc": "6:59"
+  },
+  {
+   "t": 443.0,
+   "title": "GAME POSSESSIONS AND SUMMARY",
+   "tc": "7:23"
+  }
+ ],
+ "review_notes": [
+  "Drill organisation, times and scoring are standard coaching practice, not stated in the master.",
+  "FIBA references (8 seconds, Art. 30 backcourt) come from the master captions; check against the current rule book for your league."
+ ],
+ "schema": "e2a.learn.lesson/v2",
+ "status": "REVIEW_REQUIRED (coach)"
+}

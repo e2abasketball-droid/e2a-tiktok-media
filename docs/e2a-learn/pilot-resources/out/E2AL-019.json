@@ -1,0 +1,521 @@
+{
+ "id": "E2AL-019",
+ "title": "Breaking Man to Man Full Court Pressure",
+ "version": "V2",
+ "level": "Foundation",
+ "age": "U12+",
+ "positions": [
+  "guards",
+  "wings"
+ ],
+ "concepts": [
+  "press-break-principles",
+  "trap-escape",
+  "ball-protection"
+ ],
+ "category": "Press Break",
+ "paths": [
+  "press break",
+  "point guards",
+  "young players"
+ ],
+ "prerequisites": [
+  "The Art of Off Ball Movement (E2AL-015): V-cut and backdoor",
+  "Dribbling with both hands, pivoting"
+ ],
+ "summary": {
+  "principles": [
+   "Stay calm.",
+   "Get open before the catch.",
+   "Protect the ball.",
+   "Change pace, not just speed.",
+   "Look ahead.",
+   "See the second defender coming.",
+   "Punish the advantage."
+  ],
+  "objectives": [
+   "Recognise man-to-man pressure before the throw-in.",
+   "Create separation with a change of direction and catch facing the court.",
+   "Keep the dribble alive and escape jump switches and double teams.",
+   "Turn every jump or double team into a 4 v 3 or 3 v 2."
+  ],
+  "player_reads": [
+   "Nobody deep behind the play: one good pass beats everyone.",
+   "Defender jumps the V-cut: backdoor cut and a long pass.",
+   "Screen for the denied guard and the defense switches: the screener seals and slips to the ball.",
+   "Forced toward the sideline: retreat dribble, two dribbles back, then attack again.",
+   "A second defender leaves his man to jump your dribble: his man is open, pass before he arrives.",
+   "Double team: pivot away, ball high, find the outlet, or retreat dribble and pass over or around it.",
+   "Defense recovers after the break: set up the half-court offense."
+  ],
+  "responsibilities": {
+   "Inbounder": "A step behind the line beside the backboard, never behind it; may run the baseline after a made basket; ball high, pass fake, pass away from the hands.",
+   "Receivers": "Start high near the free-throw line extended; never catch in the corner; show a target hand, catch with two hands on both feet, pivot to face the court.",
+   "Screener": "Legal, stationary screen on the denying defender; seal and slip if they switch.",
+   "Other teammates": "Flash to the middle and give an outlet behind the ball against a double team."
+  },
+  "common_mistakes": [
+   "Picking up the dribble too early.",
+   "Dribbling to the sideline with no escape.",
+   "Ignoring the approaching defender.",
+   "Poor receiving angles.",
+   "Forcing a pass under pressure."
+  ],
+  "defensive_responses": [
+   "Every attacker has a defender, touching and denying; nobody guards an area.",
+   "Run and jump: they let you beat your man on purpose, then a second defender jumps in front of your dribble.",
+   "Double team on the ball."
+  ],
+  "coaching_points": [
+   "Separation comes from a change of direction, not speed: walk him in, plant, explode back to the ball.",
+   "Ball protection: chin it, rip it low, dribble with the hand away from the defender, off arm as a shield (never a push), change hands in front of your body.",
+   "Full speed is easy to guard: slow down, let him settle, then go (hesitation, crossover away, burst).",
+   "The pass is faster than any dribble: look ahead first, pass away from the receiver's defender, over a defender, never through him.",
+   "Clock (FIBA, master captions): five-second throw-in; five seconds holding the ball closely guarded."
+  ]
+ },
+ "review_notes_extra": [
+  "Drill formats, times and scoring are coaching practice, not stated in the master."
+ ],
+ "coach_guide": {
+  "when": "Early in the season with young guards and wings; before the first opponent that presses man to man.",
+  "simplify": "1v1 full-court zigzag with the defender at half speed (change of pace, retreat dribble), then 2v2 inbound with no jump switches.",
+  "harder": "4v4 full court with run-and-jump allowed, then 5v5 with traps; 8-second count from the touch of the inbound."
+ },
+ "drills": [
+  {
+   "name": "Get Open and Face 2v1",
+   "stage": "Introductory",
+   "objective": "Separate with a V-cut or backdoor and catch on both feet, facing the court.",
+   "players": "Inbounder + receiver vs one denying defender",
+   "space": "Backcourt",
+   "time": "6 min",
+   "organization": "Inbounder beside the backboard, receiver starts high near the free-throw line extended.",
+   "development": "Receiver walks the defender toward the basket, plants and explodes back; if the defender jumps the V-cut, backdoor and long pass. Five-second count.",
+   "rules": [
+    "Catch in the corner = turnover.",
+    "Dribble before facing the court = repeat."
+   ],
+   "corrections": [
+    "Change of direction, not speed.",
+    "Show a target hand.",
+    "Pass fake to move the defender's hands."
+   ],
+   "progressions": [
+    "Add a screener on the denying defender.",
+    "After a made basket the inbounder runs the baseline."
+   ],
+   "success": "Eight of ten catches within five seconds, facing the court.",
+   "diagram": {
+    "title": "Backcourt: V-cut back to the ball, catch high",
+    "players": [
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       1.2,
+       -0.2
+      ],
+      "ball": true
+     },
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       -3.0,
+       5.4
+      ],
+      "ball": false
+     },
+     {
+      "id": "2",
+      "team": "X",
+      "at": [
+       -3.6,
+       3.6
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "cut",
+      "pts": [
+       [
+        -4.4,
+        6.6
+       ],
+       [
+        -2.4,
+        3.0
+       ],
+       [
+        -3.0,
+        5.4
+       ]
+      ]
+     },
+     {
+      "type": "pass",
+      "pts": [
+       [
+        1.2,
+        -0.2
+       ],
+       [
+        -3.0,
+        5.4
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-019_drill1.svg"
+  },
+  {
+   "name": "See the Jump 2v2 + 1",
+   "stage": "Decision making",
+   "objective": "Eyes up: pass before the jumping defender arrives; never pick up the dribble in front of him.",
+   "players": "2 attackers vs 2 defenders + a coach-signalled jumper",
+   "space": "Full court, one half-width lane",
+   "time": "8-10 min",
+   "organization": "Ball handler beats his man up the floor; the receiver's defender jumps in front of the dribble on the coach's signal.",
+   "development": "Ball handler sees the jump early and passes to the open teammate ahead, away from his defender. If no jump, he attacks with a change of pace.",
+   "rules": [
+    "Pick up the dribble in front of the jumper = turnover.",
+    "Pass completed before the jumper arrives = 2 points."
+   ],
+   "corrections": [
+    "Eyes up, not on the ball.",
+    "Pass over a defender, never through him."
+   ],
+   "progressions": [
+    "Add a trapper: double team, pivot away, ball high, outlet behind.",
+    "Defense decides when to jump without the signal."
+   ],
+   "success": "Seven of ten jumps beaten with a pass.",
+   "diagram": {
+    "title": "Second defender jumps the dribble: his man is open",
+    "players": [
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       -2.4,
+       6.0
+      ],
+      "ball": true
+     },
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       2.4,
+       11.0
+      ],
+      "ball": false
+     },
+     {
+      "id": "1",
+      "team": "X",
+      "at": [
+       -3.8,
+       4.2
+      ]
+     },
+     {
+      "id": "2",
+      "team": "X",
+      "at": [
+       -2.6,
+       7.6
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "dribble",
+      "pts": [
+       [
+        -3.6,
+        2.6
+       ],
+       [
+        -2.4,
+        6.0
+       ]
+      ]
+     },
+     {
+      "type": "defense",
+      "pts": [
+       [
+        3.6,
+        10.0
+       ],
+       [
+        -2.6,
+        7.6
+       ]
+      ],
+      "color": "red"
+     },
+     {
+      "type": "pass",
+      "pts": [
+       [
+        -2.4,
+        6.0
+       ],
+       [
+        2.4,
+        11.0
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-019_drill2.svg"
+  },
+  {
+   "name": "Beat the Pressure 4v4 to Numbers",
+   "stage": "Competitive / game situation",
+   "objective": "Break full-court man pressure and attack the numbers it leaves.",
+   "players": "4v4 or 5v5",
+   "space": "Full court",
+   "time": "12 min",
+   "organization": "Defense presses man to man after made baskets, with jump switches and double teams allowed.",
+   "development": "Live to a shot. Every jump switch or double team must be punished with a 4 v 3 or 3 v 2: make a defender commit, then pass. If the defense recovers, set up the half court.",
+   "rules": [
+    "Dribble to the sideline with no escape = turnover.",
+    "Score off a numbers advantage = 3; forced shot with the defense back = 0."
+   ],
+   "corrections": [
+    "Retreat dribble and come back to the middle.",
+    "Look ahead first."
+   ],
+   "progressions": [
+    "8-second count from the inbound touch.",
+    "Defense may trap twice."
+   ],
+   "success": "Offense breaks the pressure without a turnover in 8 of 10 possessions.",
+   "diagram": {
+    "title": "Double team: retreat dribble, then hit the outlet",
+    "players": [
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       -5.0,
+       5.8
+      ],
+      "ball": true
+     },
+     {
+      "id": "3",
+      "team": "O",
+      "at": [
+       -1.4,
+       7.6
+      ],
+      "ball": false
+     },
+     {
+      "id": "4",
+      "team": "O",
+      "at": [
+       -3.2,
+       2.4
+      ],
+      "ball": false
+     },
+     {
+      "id": "1",
+      "team": "X",
+      "at": [
+       -6.0,
+       7.6
+      ]
+     },
+     {
+      "id": "3",
+      "team": "X",
+      "at": [
+       -3.8,
+       7.2
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "dribble",
+      "pts": [
+       [
+        -5.0,
+        7.6
+       ],
+       [
+        -5.0,
+        5.8
+       ]
+      ]
+     },
+     {
+      "type": "pass",
+      "pts": [
+       [
+        -5.0,
+        5.8
+       ],
+       [
+        -3.2,
+        2.4
+       ]
+      ]
+     },
+     {
+      "type": "cut",
+      "pts": [
+       [
+        0.6,
+        9.4
+       ],
+       [
+        -1.4,
+        7.6
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-019_drill3.svg"
+  }
+ ],
+ "quiz": [
+  {
+   "situation": "Before the throw-in you see every defender touching his man and nobody deep behind the play.",
+   "options": [
+    "Dribble it up yourself",
+    "Look for one good pass deep: it beats everyone",
+    "Call a timeout"
+   ],
+   "answer": 1,
+   "why": "Two questions before the throw-in: is the inbounder guarded, and is anyone deep? If nobody is deep, one good pass beats everyone."
+  },
+  {
+   "situation": "You are a receiver. Your defender jumps your V-cut to deny you.",
+   "options": [
+    "Keep fighting toward the ball",
+    "Go behind him: backdoor cut and a long pass",
+    "Run to the corner"
+   ],
+   "answer": 1,
+   "why": "If he jumps the V-cut, go behind him: a backdoor cut and a long pass. Never catch in the corner, the trap waits there."
+  },
+  {
+   "situation": "A defender pressures you from the side while you dribble up the floor.",
+   "options": [
+    "Dribble with the hand away from him, body between him and the ball",
+    "Cross the ball over in front of him",
+    "Pick up the ball and pivot"
+   ],
+   "answer": 0,
+   "why": "Dribble with the hand away from the defender, body between him and the ball, off arm as a shield. Change hands only when he changes sides, never across his reach."
+  },
+  {
+   "situation": "You beat your man and a second defender leaves his own man to jump in front of your dribble.",
+   "options": [
+    "Stop and pick up the dribble",
+    "Pass to his man before he arrives",
+    "Speed up and go through him"
+   ],
+   "answer": 1,
+   "why": "When he leaves, his man is open: pass before he arrives. Do not stop in front of him and do not pick up the dribble."
+  },
+  {
+   "situation": "You are forced toward the sideline with no escape and the defender is on your inside hip.",
+   "options": [
+    "Keep dribbling down the sideline",
+    "Retreat dribble: two dribbles back, regain space, then attack again",
+    "Jump and pass"
+   ],
+   "answer": 1,
+   "why": "Forced toward the sideline? Retreat dribble: two dribbles back, regain your space, see the floor, come back to the middle."
+  }
+ ],
+ "batch": "batch 3 (V004)",
+ "prereq_ids": [
+  "E2AL-015"
+ ],
+ "chapters": [
+  {
+   "t": 11.9,
+   "title": "INTRODUCTION",
+   "tc": "0:11"
+  },
+  {
+   "t": 31.9,
+   "title": "RECOGNIZING MAN-TO-MAN PRESSURE",
+   "tc": "0:31"
+  },
+  {
+   "t": 53.4,
+   "title": "CREATING SEPARATION BEFORE RECEIVING",
+   "tc": "0:53"
+  },
+  {
+   "t": 81.5,
+   "title": "INBOUND POSITIONING",
+   "tc": "1:21"
+  },
+  {
+   "t": 108.2,
+   "title": "USING SCREENS TO RECEIVE THE BALL",
+   "tc": "1:48"
+  },
+  {
+   "t": 131.2,
+   "title": "PROTECTING THE BALL UNDER PRESSURE",
+   "tc": "2:11"
+  },
+  {
+   "t": 159.1,
+   "title": "CHANGING PACE AND DIRECTION",
+   "tc": "2:39"
+  },
+  {
+   "t": 180.6,
+   "title": "PASSING AHEAD",
+   "tc": "3:00"
+  },
+  {
+   "t": 199.1,
+   "title": "RECOGNIZING JUMP SWITCHES",
+   "tc": "3:19"
+  },
+  {
+   "t": 223.6,
+   "title": "ESCAPING DOUBLE TEAMS",
+   "tc": "3:43"
+  },
+  {
+   "t": 249.2,
+   "title": "ATTACKING THE RESULTING ADVANTAGE",
+   "tc": "4:09"
+  },
+  {
+   "t": 297.4,
+   "title": "COMMON MISTAKES",
+   "tc": "4:57"
+  },
+  {
+   "t": 333.6,
+   "title": "KEY TAKEAWAYS",
+   "tc": "5:33"
+  }
+ ],
+ "review_notes": [
+  "Drill formats, times and scoring are coaching practice, not stated in the master."
+ ],
+ "schema": "e2a.learn.lesson/v2",
+ "status": "REVIEW_REQUIRED (coach)"
+}

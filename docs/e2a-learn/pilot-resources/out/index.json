@@ -11,6 +11,12 @@
    "point guards"
   ],
   "batch": "pilot (CP-02)",
+  "age": null,
+  "positions": null,
+  "concepts": null,
+  "prereq_ids": [
+   "E2AL-002"
+  ],
   "n_drills": 3,
   "n_quiz": 5
  },
@@ -26,6 +32,12 @@
    "young players"
   ],
   "batch": "pilot (CP-02)",
+  "age": null,
+  "positions": null,
+  "concepts": null,
+  "prereq_ids": [
+   "E2AL-016"
+  ],
   "n_drills": 3,
   "n_quiz": 5
  },
@@ -41,6 +53,12 @@
    "advanced coaches"
   ],
   "batch": "pilot (CP-02)",
+  "age": null,
+  "positions": null,
+  "concepts": null,
+  "prereq_ids": [
+   "E2AL-004"
+  ],
   "n_drills": 3,
   "n_quiz": 5
  },
@@ -56,6 +74,12 @@
    "advanced players"
   ],
   "batch": "pilot (CP-02)",
+  "age": null,
+  "positions": null,
+  "concepts": null,
+  "prereq_ids": [
+   "E2AL-009"
+  ],
   "n_drills": 3,
   "n_quiz": 5
  },
@@ -71,6 +95,10 @@
    "youth coaches"
   ],
   "batch": "pilot (CP-02)",
+  "age": null,
+  "positions": null,
+  "concepts": null,
+  "prereq_ids": [],
   "n_drills": 3,
   "n_quiz": 5
  },
@@ -86,6 +114,12 @@
    "young players"
   ],
   "batch": "batch 2 (night V002)",
+  "age": null,
+  "positions": null,
+  "concepts": null,
+  "prereq_ids": [
+   "E2AL-016"
+  ],
   "n_drills": 3,
   "n_quiz": 5
  },
@@ -100,6 +134,10 @@
    "youth coaches"
   ],
   "batch": "batch 2 (night V002)",
+  "age": null,
+  "positions": null,
+  "concepts": null,
+  "prereq_ids": [],
   "n_drills": 3,
   "n_quiz": 5
  },
@@ -115,6 +153,12 @@
    "youth coaches"
   ],
   "batch": "batch 2 (night V002)",
+  "age": null,
+  "positions": null,
+  "concepts": null,
+  "prereq_ids": [
+   "E2AL-016"
+  ],
   "n_drills": 3,
   "n_quiz": 5
  },
@@ -130,6 +174,13 @@
    "point guards"
   ],
   "batch": "batch 2 (night V002)",
+  "age": null,
+  "positions": null,
+  "concepts": null,
+  "prereq_ids": [
+   "E2AL-004",
+   "E2AL-009"
+  ],
   "n_drills": 3,
   "n_quiz": 5
  },
@@ -145,6 +196,13 @@
    "young players"
   ],
   "batch": "batch 2 (night V002)",
+  "age": null,
+  "positions": null,
+  "concepts": null,
+  "prereq_ids": [
+   "E2AL-016",
+   "E2AL-009"
+  ],
   "n_drills": 3,
   "n_quiz": 5
  },
@@ -160,6 +218,294 @@
    "youth coaches"
   ],
   "batch": "batch 2 (night V002)",
+  "age": null,
+  "positions": null,
+  "concepts": null,
+  "prereq_ids": [
+   "E2AL-004"
+  ],
+  "n_drills": 3,
+  "n_quiz": 5
+ },
+ {
+  "id": "E2AL-005",
+  "title": "Diamond Press",
+  "version": "V5",
+  "level": "Advanced",
+  "category": "Press Defense",
+  "paths": [
+   "advanced coaches",
+   "press defense"
+  ],
+  "batch": "batch 3 (V004)",
+  "age": "U16+",
+  "positions": [
+   "guards",
+   "wings",
+   "bigs"
+  ],
+  "concepts": [
+   "press-diamond",
+   "press-traps-rotations"
+  ],
+  "prereq_ids": [
+   "E2AL-009",
+   "E2AL-038"
+  ],
+  "n_drills": 3,
+  "n_quiz": 5
+ },
+ {
+  "id": "E2AL-006",
+  "title": "Breaking a 1-2-1-1 Diamond Press",
+  "version": "V4",
+  "level": "Intermediate",
+  "category": "Press Break",
+  "paths": [
+   "press break",
+   "young players",
+   "point guards"
+  ],
+  "batch": "batch 3 (V004)",
+  "age": "U14+",
+  "positions": [
+   "guards",
+   "wings",
+   "bigs"
+  ],
+  "concepts": [
+   "press-break-principles",
+   "trap-escape"
+  ],
+  "prereq_ids": [
+   "E2AL-007"
+  ],
+  "n_drills": 3,
+  "n_quiz": 5
+ },
+ {
+  "id": "E2AL-008",
+  "title": "How to Attack a 3-2 Zone",
+  "version": "V3",
+  "level": "Intermediate",
+  "category": "Offensive Systems",
+  "paths": [
+   "zone attack",
+   "young players",
+   "youth coaches"
+  ],
+  "batch": "batch 3 (V004)",
+  "age": "U14+",
+  "positions": [
+   "guards",
+   "wings",
+   "bigs"
+  ],
+  "concepts": [
+   "zone-attack-principles",
+   "zone-3-2"
+  ],
+  "prereq_ids": [
+   "E2AL-001"
+  ],
+  "n_drills": 3,
+  "n_quiz": 5
+ },
+ {
+  "id": "E2AL-011",
+  "title": "Breaking a 2-2-1 Full Court Press",
+  "version": "V3",
+  "level": "Intermediate",
+  "category": "Press Break",
+  "paths": [
+   "press break",
+   "point guards",
+   "youth coaches"
+  ],
+  "batch": "batch 3 (V004)",
+  "age": "U14+",
+  "positions": [
+   "guards",
+   "wings",
+   "bigs"
+  ],
+  "concepts": [
+   "press-break-principles",
+   "trap-escape"
+  ],
+  "prereq_ids": [
+   "E2AL-006"
+  ],
+  "n_drills": 3,
+  "n_quiz": 5
+ },
+ {
+  "id": "E2AL-013",
+  "title": "The 1-3-1 Zone Defense",
+  "version": "V4",
+  "level": "Advanced",
+  "category": "Zone Defense",
+  "paths": [
+   "advanced coaches",
+   "zone defense"
+  ],
+  "batch": "batch 3 (V004)",
+  "age": "U16+",
+  "positions": [
+   "guards",
+   "wings",
+   "bigs"
+  ],
+  "concepts": [
+   "zone-1-3-1",
+   "zone-defense-principles"
+  ],
+  "prereq_ids": [
+   "E2AL-002",
+   "E2AL-016"
+  ],
+  "n_drills": 3,
+  "n_quiz": 5
+ },
+ {
+  "id": "E2AL-014",
+  "title": "How to Attack a 1-3-1 Zone",
+  "version": "V4",
+  "level": "Intermediate",
+  "category": "Offensive Systems",
+  "paths": [
+   "zone attack",
+   "point guards",
+   "youth coaches"
+  ],
+  "batch": "batch 3 (V004)",
+  "age": "U14+",
+  "positions": [
+   "guards",
+   "wings",
+   "bigs"
+  ],
+  "concepts": [
+   "zone-attack-principles",
+   "zone-1-3-1"
+  ],
+  "prereq_ids": [
+   "E2AL-001",
+   "E2AL-013"
+  ],
+  "n_drills": 3,
+  "n_quiz": 5
+ },
+ {
+  "id": "E2AL-015",
+  "title": "The Art of Off Ball Movement",
+  "version": "V2",
+  "level": "Beginner",
+  "category": "Offensive Principles",
+  "paths": [
+   "young players",
+   "youth coaches",
+   "wings"
+  ],
+  "batch": "batch 3 (V004)",
+  "age": "U12+",
+  "positions": [
+   "guards",
+   "wings",
+   "bigs"
+  ],
+  "concepts": [
+   "off-ball-cuts",
+   "spacing-drive-kick"
+  ],
+  "prereq_ids": [],
+  "n_drills": 3,
+  "n_quiz": 5
+ },
+ {
+  "id": "E2AL-019",
+  "title": "Breaking Man to Man Full Court Pressure",
+  "version": "V2",
+  "level": "Foundation",
+  "category": "Press Break",
+  "paths": [
+   "press break",
+   "point guards",
+   "young players"
+  ],
+  "batch": "batch 3 (V004)",
+  "age": "U12+",
+  "positions": [
+   "guards",
+   "wings"
+  ],
+  "concepts": [
+   "press-break-principles",
+   "trap-escape",
+   "ball-protection"
+  ],
+  "prereq_ids": [
+   "E2AL-015"
+  ],
+  "n_drills": 3,
+  "n_quiz": 5
+ },
+ {
+  "id": "E2AL-021",
+  "title": "The Hammer Action",
+  "version": "V2",
+  "level": "Intermediate",
+  "category": "Offensive Actions",
+  "paths": [
+   "advanced players",
+   "wings",
+   "youth coaches"
+  ],
+  "batch": "batch 3 (V004)",
+  "age": "U16+",
+  "positions": [
+   "guards",
+   "wings",
+   "bigs"
+  ],
+  "concepts": [
+   "hammer-action",
+   "off-ball-screens-offense",
+   "spacing-drive-kick"
+  ],
+  "prereq_ids": [
+   "E2AL-007",
+   "E2AL-009"
+  ],
+  "n_drills": 3,
+  "n_quiz": 5
+ },
+ {
+  "id": "E2AL-022",
+  "title": "Defending Off Ball Screens",
+  "version": "V2",
+  "level": "Intermediate",
+  "category": "Individual & Team Defense",
+  "paths": [
+   "man defense",
+   "youth coaches",
+   "wings"
+  ],
+  "batch": "batch 3 (V004)",
+  "age": "U14+",
+  "positions": [
+   "guards",
+   "wings",
+   "bigs"
+  ],
+  "concepts": [
+   "off-ball-screen-defense",
+   "help-rotation"
+  ],
+  "prereq_ids": [
+   "E2AL-009",
+   "E2AL-016"
+  ],
   "n_drills": 3,
   "n_quiz": 5
  }

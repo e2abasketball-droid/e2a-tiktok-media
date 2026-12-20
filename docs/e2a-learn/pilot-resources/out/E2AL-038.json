@@ -411,6 +411,10 @@
   }
  ],
  "batch": "batch 2 (night V002)",
+ "prereq_ids": [
+  "E2AL-016",
+  "E2AL-009"
+ ],
  "chapters": [
   {
    "t": 11.7,
@@ -470,5 +474,5 @@
  ],
  "review_notes": [],
  "schema": "e2a.learn.lesson/v2",
- "status": "REVIEW_REQUIRED (coach review pending)"
+ "status": "REVIEW_REQUIRED (coach)"
 }

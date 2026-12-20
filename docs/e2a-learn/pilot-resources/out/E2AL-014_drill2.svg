@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 546 546" width="546" height="546" font-family="Inter, Arial, sans-serif">
+<defs><marker id="hg" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="5" orient="auto" viewBox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#C9A24D"/></marker><marker id="hw" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="5" orient="auto" viewBox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#FFFFFF"/></marker><marker id="hr" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="5" orient="auto" viewBox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#E5483A"/></marker></defs>
+<rect width="100%" height="100%" fill="#07142d"/>
+<text x="18" y="24" fill="#FFFFFF" font-size="16" font-weight="700">Baseline defender runs out: runner under the defense</text>
+<rect x="18.0" y="52.0" width="510.0" height="476.0" fill="#0B1C3D" stroke="#8FA3C7" stroke-width="2"/>
+<rect x="189.7" y="330.8" width="166.6" height="197.2" fill="#13284f" stroke="#8FA3C7" stroke-width="2"/>
+<circle cx="273.0" cy="330.8" r="61.2" fill="none" stroke="#8FA3C7" stroke-width="2"/>
+<line x1="48.6" y1="528.0" x2="48.6" y2="426.3" stroke="#8FA3C7" stroke-width="2"/>
+<line x1="497.4" y1="528.0" x2="497.4" y2="426.3" stroke="#8FA3C7" stroke-width="2"/>
+<path d="M 48.6 426.3 A 229.5 229.5 0 0 1 497.4 426.3" fill="none" stroke="#8FA3C7" stroke-width="2"/>
+<line x1="242.4" y1="487.2" x2="303.6" y2="487.2" stroke="#FFFFFF" stroke-width="3"/>
+<circle cx="273.0" cy="474.5" r="7.8" fill="none" stroke="#C9A24D" stroke-width="2.5"/>
+<path d="M 446.8 331.7 L 486.8 482.9" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#hw)"/>
+<path d="M 62.2 507.6 L 205.0 514.4 L 346.5 502.1" fill="none" stroke="#C9A24D" stroke-width="3" marker-end="url(#hg)"/>
+<path d="M 475.6 497.8 L 376.4 500.4" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#hw)"/>
+<circle cx="443.0" cy="317.2" r="12" fill="#FFFFFF" stroke="#C9A24D" stroke-width="2.5"/>
+<text x="443.0" y="322.2" fill="#0B1C3D" font-size="14" font-weight="700" text-anchor="middle">2</text>
+<circle cx="490.6" cy="497.4" r="12" fill="#FFFFFF" stroke="#C9A24D" stroke-width="2.5"/>
+<text x="490.6" y="502.4" fill="#0B1C3D" font-size="14" font-weight="700" text-anchor="middle">3</text>
+<circle cx="502.6" cy="486.4" r="5" fill="#E8842A" stroke="#0B1C3D"/>
+<circle cx="361.4" cy="500.8" r="12" fill="#FFFFFF" stroke="#C9A24D" stroke-width="2.5"/>
+<text x="361.4" y="505.8" fill="#0B1C3D" font-size="14" font-weight="700" text-anchor="middle">5</text>
+<circle cx="279.8" cy="337.6" r="12" fill="#FFFFFF" stroke="#C9A24D" stroke-width="2.5"/>
+<text x="279.8" y="342.6" fill="#0B1C3D" font-size="14" font-weight="700" text-anchor="middle">4</text>
+<text x="449.8" y="479.6" fill="#E5483A" font-size="17" font-weight="800" text-anchor="middle">X5</text>
+<text x="286.6" y="418.4" fill="#E5483A" font-size="17" font-weight="800" text-anchor="middle">X3</text>
+</svg>

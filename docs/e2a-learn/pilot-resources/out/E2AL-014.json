@@ -1,0 +1,570 @@
+{
+ "id": "E2AL-014",
+ "title": "How to Attack a 1-3-1 Zone",
+ "version": "V4",
+ "level": "Intermediate",
+ "age": "U14+",
+ "positions": [
+  "guards",
+  "wings",
+  "bigs"
+ ],
+ "concepts": [
+  "zone-attack-principles",
+  "zone-1-3-1"
+ ],
+ "category": "Offensive Systems",
+ "paths": [
+  "zone attack",
+  "point guards",
+  "youth coaches"
+ ],
+ "prerequisites": [
+  "How to Attack a 2-3 Zone (E2AL-001): gaps and the high post",
+  "The 1-3-1 Zone Defense (E2AL-013) helps: know how the zone rotates and traps"
+ ],
+ "summary": {
+  "principles": [
+   "Every weakness is a distance: make the defense run.",
+   "Two guards up top against one chaser.",
+   "Fill both corners.",
+   "Move along the baseline.",
+   "Use the high post.",
+   "Reverse and skip fast.",
+   "Escape traps with your eyes up.",
+   "Attack every long closeout."
+  ],
+  "objectives": [
+   "Line up in the gaps and between the lines.",
+   "Make the baseline defender cover two corners.",
+   "Turn the pass out of a trap into a 4 v 3 and a shot."
+  ],
+  "player_reads": [
+   "Chaser takes one guard: the other has space.",
+   "A wing defender steps up to help on the guards: pass to the wing or the high post behind him.",
+   "Corner pass, baseline defender runs out: the rim is empty, the middle drops, the high post opens.",
+   "Corner pass, the wing defender goes to the corner: the wing and the short corner open.",
+   "Short-corner catch: layup, dump-off or kick to the corner.",
+   "High-post catch: baseline defender steps up = pass behind him; a wing pinches = open shooter; nobody comes = shoot or attack.",
+   "Long closeout: he flies = shot fake and drive; he stops short = shoot; help comes = one more pass."
+  ],
+  "responsibilities": {
+   "Two guards": "Beside the chaser; move the ball between them, never dribble at him.",
+   "High post": "Behind the middle line; flash when the middle defender's head turns, catch with two hands ready to turn.",
+   "Two baseline players": "Corners or short corners; a runner goes corner to corner under the defense."
+  },
+  "common_mistakes": [
+   "Dribbling into traps.",
+   "Poor spacing: one defender guards two.",
+   "Slow ball movement: holding lets the zone recover.",
+   "Ignoring the baseline.",
+   "Forcing passes through defenders."
+  ],
+  "defensive_responses": [
+   "A 1-3-1 is built to trap; its long arms fill the passing lanes.",
+   "Traps at the wing and in the corner.",
+   "Most versions send the baseline defender to the corner; other versions send the wing defender."
+  ],
+  "coaching_points": [
+   "Before the trap closes: move the ball early, or retreat dribble to change the angle.",
+   "Once it closes: stop, ball high, pivot away from pressure, find the outlet.",
+   "Every trap leaves space behind it: the guard behind it, the high post, or the short corner. Have all three outlets in place before the trap arrives.",
+   "Reversal = two quick passes before the zone shifts; lob only when a defender blocks the lane and the receiver is ready."
+  ]
+ },
+ "review_notes_extra": [
+  "Drill formats, times and scoring are coaching practice, not stated in the master."
+ ],
+ "coach_guide": {
+  "when": "When an opponent plays a 1-3-1 or traps from a zone; after E2AL-001 so players know gaps and the high post.",
+  "simplify": "5v0 alignment (two guards, high post, two baseline players), then 5v3 with chaser, middle and baseline defender only.",
+  "harder": "Live 5v5 against a trapping 1-3-1; possession only scores if the ball touched the corner, the short corner or the high post."
+ },
+ "drills": [
+  {
+   "name": "Two-Guard Front vs Chaser 2v1+1",
+   "stage": "Introductory",
+   "objective": "Move the ball between the guards and make the zone choose.",
+   "players": "Two guards + high post vs chaser and one wing defender",
+   "space": "Top half of the half court",
+   "time": "6 min",
+   "organization": "Guards beside the chaser, high post behind the middle line.",
+   "development": "Guards pass back and forth; when the wing defender steps up to help, hit the high post or the wing behind him.",
+   "rules": [
+    "No dribble at the chaser.",
+    "Pass behind a helping wing = 2 points."
+   ],
+   "corrections": [
+    "Catch, look, pass.",
+    "High post flashes when the middle defender turns his head."
+   ],
+   "progressions": [
+    "Add the middle defender.",
+    "Add a wing receiver and live shots."
+   ],
+   "success": "Eight of ten possessions find the high post or the wing behind the helper.",
+   "diagram": {
+    "title": "Wing defender steps up: the gap behind him opens",
+    "players": [
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       -2.0,
+       8.8
+      ],
+      "ball": true
+     },
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       2.4,
+       8.6
+      ],
+      "ball": false
+     },
+     {
+      "id": "4",
+      "team": "O",
+      "at": [
+       0.4,
+       5.0
+      ],
+      "ball": false
+     },
+     {
+      "id": "3",
+      "team": "O",
+      "at": [
+       -5.4,
+       4.2
+      ],
+      "ball": false
+     },
+     {
+      "id": "1",
+      "team": "X",
+      "at": [
+       0.6,
+       8.0
+      ]
+     },
+     {
+      "id": "2",
+      "team": "X",
+      "at": [
+       -2.6,
+       6.8
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "defense",
+      "pts": [
+       [
+        -4.2,
+        5.6
+       ],
+       [
+        -2.6,
+        6.8
+       ]
+      ],
+      "color": "red"
+     },
+     {
+      "type": "pass",
+      "pts": [
+       [
+        -2.0,
+        8.8
+       ],
+       [
+        -5.4,
+        4.2
+       ]
+      ]
+     },
+     {
+      "type": "pass",
+      "pts": [
+       [
+        -2.0,
+        8.8
+       ],
+       [
+        0.4,
+        5.0
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-014_drill1.svg"
+  },
+  {
+   "name": "Corner, Runner and Short Corner 4v3",
+   "stage": "Decision making",
+   "objective": "Read who comes to the corner and pass behind him.",
+   "players": "Wing, corner, high post and baseline runner vs wing, middle and baseline defenders",
+   "space": "Half court",
+   "time": "8-10 min",
+   "organization": "Ball on the wing; runner starts in the weak-side corner.",
+   "development": "Pass to the corner. If the baseline defender runs out, the runner arrives under the defense on the ball side; if the wing defender goes, the short corner and wing are open. Short-corner catch: layup, dump-off or kick.",
+   "rules": [
+    "Runner must arrive before the baseline defender does.",
+    "Correct read and score = 2."
+   ],
+   "corrections": [
+    "Face the rim on the short-corner catch.",
+    "One player per baseline spot."
+   ],
+   "progressions": [
+    "Add the chaser trapping the wing.",
+    "Defense chooses its corner rule secretly."
+   ],
+   "success": "Seven of ten correct reads.",
+   "diagram": {
+    "title": "Baseline defender runs out: runner under the defense",
+    "players": [
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       5.0,
+       6.2
+      ],
+      "ball": false
+     },
+     {
+      "id": "3",
+      "team": "O",
+      "at": [
+       6.4,
+       0.9
+      ],
+      "ball": true
+     },
+     {
+      "id": "5",
+      "team": "O",
+      "at": [
+       2.6,
+       0.8
+      ],
+      "ball": false
+     },
+     {
+      "id": "4",
+      "team": "O",
+      "at": [
+       0.2,
+       5.6
+      ],
+      "ball": false
+     },
+     {
+      "id": "5",
+      "team": "X",
+      "at": [
+       5.2,
+       1.6
+      ]
+     },
+     {
+      "id": "3",
+      "team": "X",
+      "at": [
+       0.4,
+       3.4
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "pass",
+      "pts": [
+       [
+        5.0,
+        6.2
+       ],
+       [
+        6.4,
+        0.9
+       ]
+      ]
+     },
+     {
+      "type": "cut",
+      "pts": [
+       [
+        -6.2,
+        0.6
+       ],
+       [
+        -2.0,
+        0.4
+       ],
+       [
+        2.6,
+        0.8
+       ]
+      ]
+     },
+     {
+      "type": "pass",
+      "pts": [
+       [
+        6.4,
+        0.9
+       ],
+       [
+        2.6,
+        0.8
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-014_drill2.svg"
+  },
+  {
+   "name": "Trap Escape to 4v3 Game",
+   "stage": "Competitive / game situation",
+   "objective": "Escape the trap with three outlets and turn the 4 v 3 into a shot.",
+   "players": "5v5",
+   "space": "Half court",
+   "time": "10-12 min",
+   "organization": "Defense plays a trapping 1-3-1 (wing and corner traps).",
+   "development": "Live to a shot. After a pass out of a trap, the next pass must be made fast; then attack the long closeout.",
+   "rules": [
+    "Dribble into a trap = turnover.",
+    "Score within two passes after a trap escape = 3 points."
+   ],
+   "corrections": [
+    "Outlets in place before the trap: guard behind, high post, short corner.",
+    "Shot fake and drive on a flying closeout."
+   ],
+   "progressions": [
+    "Shot clock 20 s.",
+    "Defense may switch to a 2-3 on a call: identify it."
+   ],
+   "success": "Offense wins the 10-possession game with no more than two turnovers.",
+   "diagram": {
+    "title": "Wing trap: three outlets behind it",
+    "players": [
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       5.0,
+       6.2
+      ],
+      "ball": true
+     },
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       4.2,
+       10.0
+      ],
+      "ball": false
+     },
+     {
+      "id": "4",
+      "team": "O",
+      "at": [
+       0.4,
+       5.2
+      ],
+      "ball": false
+     },
+     {
+      "id": "5",
+      "team": "O",
+      "at": [
+       4.6,
+       1.0
+      ],
+      "ball": false
+     },
+     {
+      "id": "1",
+      "team": "X",
+      "at": [
+       3.6,
+       6.8
+      ]
+     },
+     {
+      "id": "2",
+      "team": "X",
+      "at": [
+       6.2,
+       5.2
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "pass",
+      "pts": [
+       [
+        5.0,
+        6.2
+       ],
+       [
+        4.2,
+        10.0
+       ]
+      ]
+     },
+     {
+      "type": "pass",
+      "pts": [
+       [
+        5.0,
+        6.2
+       ],
+       [
+        0.4,
+        5.2
+       ]
+      ]
+     },
+     {
+      "type": "pass",
+      "pts": [
+       [
+        5.0,
+        6.2
+       ],
+       [
+        4.6,
+        1.0
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-014_drill3.svg"
+  }
+ ],
+ "quiz": [
+  {
+   "situation": "You are one of two guards against the 1-3-1 chaser. He is guarding you closely.",
+   "options": [
+    "Dribble at him to beat him",
+    "Pass to the other guard: he has space",
+    "Hold the ball and call for a screen"
+   ],
+   "answer": 1,
+   "why": "One chaser struggles to guard two guards: whichever he takes, the other has space. Do not dribble at the chaser; move the ball between the guards."
+  },
+  {
+   "situation": "Ball to the corner. The 1-3-1 baseline defender runs out to take it.",
+   "options": [
+    "The rim is empty behind him: hit the cutter or the high post",
+    "Swing it back to the top",
+    "Shoot over the closeout"
+   ],
+   "answer": 0,
+   "why": "When the baseline defender runs out, the rim is empty behind him and the middle has to drop, so the high post opens. Read who comes, and pass behind him."
+  },
+  {
+   "situation": "You catch at the high post against the 1-3-1. A wing defender pinches in on you.",
+   "options": [
+    "Pass behind the baseline defender",
+    "Hit the open shooter the wing left",
+    "Force the drive"
+   ],
+   "answer": 1,
+   "why": "High-post reads: baseline defender steps up = pass behind him; a wing pinches = hit the open shooter; nobody comes = shoot or attack."
+  },
+  {
+   "situation": "The trap is about to close on you at the wing, but has not closed yet.",
+   "options": [
+    "Move the ball early or retreat dribble to change the angle",
+    "Dribble toward the corner",
+    "Pick up the ball and wait for the trap"
+   ],
+   "answer": 0,
+   "why": "Before it closes: move the ball early, or retreat dribble to make space and change the angle. Once it closes: stop, ball high, pivot, find the outlet."
+  },
+  {
+   "situation": "After a pass out of the trap, your defender stops short on the closeout.",
+   "options": [
+    "Shot fake and drive",
+    "Shoot it",
+    "Make one more pass"
+   ],
+   "answer": 1,
+   "why": "Attack the long closeout: he flies at you = shot fake and drive; he stops short = shoot it; help comes = one more pass."
+  }
+ ],
+ "batch": "batch 3 (V004)",
+ "prereq_ids": [
+  "E2AL-001",
+  "E2AL-013"
+ ],
+ "chapters": [
+  {
+   "t": 18.0,
+   "title": "WEAKNESSES OF THE 1-3-1",
+   "tc": "0:18"
+  },
+  {
+   "t": 55.6,
+   "title": "OFFENSIVE POSITIONING",
+   "tc": "0:55"
+  },
+  {
+   "t": 80.8,
+   "title": "THE TWO-GUARD FRONT",
+   "tc": "1:20"
+  },
+  {
+   "t": 108.4,
+   "title": "ATTACKING THE CORNERS",
+   "tc": "1:48"
+  },
+  {
+   "t": 138.7,
+   "title": "BASELINE MOVEMENT & SHORT CORNER",
+   "tc": "2:18"
+  },
+  {
+   "t": 170.9,
+   "title": "USING THE HIGH POST",
+   "tc": "2:50"
+  },
+  {
+   "t": 206.4,
+   "title": "SKIP PASSES & BALL REVERSAL",
+   "tc": "3:26"
+  },
+  {
+   "t": 234.3,
+   "title": "ESCAPING TRAPS",
+   "tc": "3:54"
+  },
+  {
+   "t": 273.1,
+   "title": "ATTACKING NUMERICAL ADVANTAGES",
+   "tc": "4:33"
+  },
+  {
+   "t": 304.9,
+   "title": "COMMON MISTAKES",
+   "tc": "5:04"
+  }
+ ],
+ "review_notes": [
+  "Drill formats, times and scoring are coaching practice, not stated in the master."
+ ],
+ "schema": "e2a.learn.lesson/v2",
+ "status": "REVIEW_REQUIRED (coach)"
+}

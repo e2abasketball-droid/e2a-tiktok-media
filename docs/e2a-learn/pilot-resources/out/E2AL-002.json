@@ -447,6 +447,9 @@
   "harder": "Live 5v5 against high-post flashes and skips; score stops in a row."
  },
  "batch": "pilot (CP-02)",
+ "prereq_ids": [
+  "E2AL-016"
+ ],
  "chapters": [
   {
    "t": 13.4,
@@ -493,5 +496,5 @@
   "Closeout type depends on the player: tight with a high hand on a shooter, a step back on a driver."
  ],
  "schema": "e2a.learn.lesson/v2",
- "status": "REVIEW_REQUIRED (coach review pending)"
+ "status": "REVIEW_REQUIRED (coach)"
 }

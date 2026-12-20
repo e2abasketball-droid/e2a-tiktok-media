@@ -1,0 +1,589 @@
+{
+ "id": "E2AL-006",
+ "title": "Breaking a 1-2-1-1 Diamond Press",
+ "version": "V4",
+ "level": "Intermediate",
+ "age": "U14+",
+ "positions": [
+  "guards",
+  "wings",
+  "bigs"
+ ],
+ "concepts": [
+  "press-break-principles",
+  "trap-escape"
+ ],
+ "category": "Press Break",
+ "paths": [
+  "press break",
+  "young players",
+  "point guards"
+ ],
+ "prerequisites": [
+  "European Spacing Principles (E2AL-007): spacing so one defender cannot guard two",
+  "Catching on two feet and pivoting"
+ ],
+ "summary": {
+  "principles": [
+   "Stay composed: read the pressure, then decide.",
+   "Keep your spacing: four or five metres apart.",
+   "Occupy the middle.",
+   "Create passing angles: forward, middle, and a safety behind.",
+   "Move the ball before the defense recovers.",
+   "Exploit the numbers."
+  ],
+  "objectives": [
+   "Secure the first pass away from the corner.",
+   "Get the ball into the middle to beat the first line.",
+   "Escape traps without turnovers.",
+   "Cross half court in time and attack the advantage, or set up the half-court offense."
+  ],
+  "player_reads": [
+   "Middle catch: a teammate open ahead = advance it.",
+   "Middle catch with space in front = attack with the dribble, under control.",
+   "Middle catch and the defense collapses = reverse the ball.",
+   "In the trap, the middle defender jumps the flash = pass back.",
+   "In the trap, the weak wing is late = pass through the gap.",
+   "In the trap, the safety steps up = throw over the first line.",
+   "Defense recovered = run the half-court offense; not the first shot, the good one."
+  ],
+  "responsibilities": {
+   "Inbounder": "Takes it out quickly, reads the defense (not a fixed player); after a made basket may run the baseline; steps in as the safety outlet.",
+   "Two receivers": "At the free-throw line extended; get open with changes of speed and direction, V-cut or backdoor; catch higher, never near the corner.",
+   "Middle player": "Fills the middle; flashes to the ball when it is trapped.",
+   "Deep player": "Stretches the safety; man up the sideline or deep option."
+  },
+  "common_mistakes": [
+   "Catching in the corner.",
+   "Everyone runs to the ball.",
+   "An empty middle.",
+   "Standing still in a trap.",
+   "Too much dribbling.",
+   "Back to the court on the catch.",
+   "Forced, telegraphed passes.",
+   "Jumping with no pass.",
+   "No outlet behind the ball.",
+   "A rushed shot.",
+   "Forgetting the 8 seconds."
+  ],
+  "defensive_responses": [
+   "The diamond wants the first pass on the sideline and the middle closed.",
+   "Corners and sidelines are its traps.",
+   "The diamond shifts hard to the ball: answer with ball back, then across.",
+   "Two defenders on the ball means someone is open (4 v 3, 3 v 2)."
+  ],
+  "coaching_points": [
+   "In the trap: balanced, ball protected, head up, no dribble toward the corner, pivot to see.",
+   "Closely guarded you have five seconds; the 8 seconds count from the touch of the inbound pass (FIBA, master captions).",
+   "Better still: move the ball before the trap arrives.",
+   "Pass when a teammate is open beyond the first line or the trap is coming; dribble when a lane opens. The defense decides.",
+   "One possible structure, not the only one: do not memorize a press break."
+  ]
+ },
+ "review_notes_extra": [
+  "Drill formats, times and scoring are coaching practice added for training, not stated in the master."
+ ],
+ "coach_guide": {
+  "when": "As soon as opponents press you; with young teams before the first pressing opponent of the season.",
+  "simplify": "5v0 alignment and triangles on the coach's call, then 5v2 (two trappers only), then 5v3.",
+  "harder": "5v5 live diamond press with an 8-second count and a 3-second decision limit in the trap."
+ },
+ "drills": [
+  {
+   "name": "First Pass vs Overplay 3v2",
+   "stage": "Introductory",
+   "objective": "Get open with V-cuts and backdoors and catch higher, open to the court.",
+   "players": "Inbounder and two receivers vs two denying defenders",
+   "space": "Backcourt",
+   "time": "6 min",
+   "organization": "Receivers start at the free-throw line extended, defenders overplay.",
+   "development": "Receivers V-cut or go backdoor; inbounder reads the defense and releases within five seconds. After the catch, the receiver turns open to the court and names his next pass.",
+   "rules": [
+    "Catch below the free-throw line extended near the corner = turnover.",
+    "Five-second count out loud."
+   ],
+   "corrections": [
+    "Change speed AND direction.",
+    "Move toward the ball to catch.",
+    "Land balanced, open to the court."
+   ],
+   "progressions": [
+    "Add a legal screen between the receivers.",
+    "After a made basket the inbounder runs the baseline."
+   ],
+   "success": "Eight of ten catches above the free-throw line extended, facing the court.",
+   "diagram": {
+    "title": "Backcourt: V-cut and catch higher, never in the corner",
+    "players": [
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       1.6,
+       -0.2
+      ],
+      "ball": true
+     },
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       -4.4,
+       5.6
+      ],
+      "ball": false
+     },
+     {
+      "id": "3",
+      "team": "O",
+      "at": [
+       4.6,
+       4.6
+      ],
+      "ball": false
+     },
+     {
+      "id": "2",
+      "team": "X",
+      "at": [
+       -3.0,
+       5.2
+      ]
+     },
+     {
+      "id": "3",
+      "team": "X",
+      "at": [
+       3.6,
+       5.0
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "cut",
+      "pts": [
+       [
+        -3.0,
+        2.6
+       ],
+       [
+        -4.0,
+        3.6
+       ],
+       [
+        -4.4,
+        5.6
+       ]
+      ]
+     },
+     {
+      "type": "pass",
+      "pts": [
+       [
+        1.6,
+        -0.2
+       ],
+       [
+        -4.4,
+        5.6
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-006_drill1.svg"
+  },
+  {
+   "name": "Triangle Escape 4v2",
+   "stage": "Decision making",
+   "objective": "In the trap, use the three angles: back, middle, ahead.",
+   "players": "4 attackers vs 2 trappers + 1 interceptor (optional)",
+   "space": "Backcourt",
+   "time": "8-10 min",
+   "organization": "Ball handler on the sideline is trapped by two defenders; outlet behind, middle flash, man up the sideline.",
+   "development": "Ball handler pivots to see. If the middle is jumped, pass back; if the middle is open, pass middle; if the lane up the line is clear, pass ahead. The triangle moves with the ball.",
+   "rules": [
+    "Dribble toward the corner = turnover.",
+    "Five-second closely guarded count.",
+    "Jumping with no pass = turnover."
+   ],
+   "corrections": [
+    "Ball protected, head up.",
+    "Outlet always behind the ball.",
+    "Middle flash toward the ball, not away."
+   ],
+   "progressions": [
+    "Add a live interceptor in the middle.",
+    "Require the second pass within one second."
+   ],
+   "success": "Seven of ten trap escapes with no turnover.",
+   "diagram": {
+    "title": "Trap on the sideline: back, middle or ahead",
+    "players": [
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       -6.2,
+       4.6
+      ],
+      "ball": true
+     },
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       -3.4,
+       1.6
+      ],
+      "ball": false
+     },
+     {
+      "id": "4",
+      "team": "O",
+      "at": [
+       -1.2,
+       7.0
+      ],
+      "ball": false
+     },
+     {
+      "id": "3",
+      "team": "O",
+      "at": [
+       -6.0,
+       10.4
+      ],
+      "ball": false
+     },
+     {
+      "id": "1",
+      "team": "X",
+      "at": [
+       -4.6,
+       4.2
+      ]
+     },
+     {
+      "id": "2",
+      "team": "X",
+      "at": [
+       -6.9,
+       5.6
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "pass",
+      "pts": [
+       [
+        -6.2,
+        4.6
+       ],
+       [
+        -3.4,
+        1.6
+       ]
+      ]
+     },
+     {
+      "type": "pass",
+      "pts": [
+       [
+        -6.2,
+        4.6
+       ],
+       [
+        -1.2,
+        7.0
+       ]
+      ]
+     },
+     {
+      "type": "pass",
+      "pts": [
+       [
+        -6.2,
+        4.6
+       ],
+       [
+        -6.0,
+        10.4
+       ]
+      ]
+     },
+     {
+      "type": "cut",
+      "pts": [
+       [
+        -0.4,
+        9.4
+       ],
+       [
+        -1.2,
+        7.0
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-006_drill2.svg"
+  },
+  {
+   "name": "Beat the Diamond 5v5",
+   "stage": "Competitive / game situation",
+   "objective": "Cross half court in time and exploit the numbers or set the half-court offense.",
+   "players": "5v5",
+   "space": "Full court",
+   "time": "12 min",
+   "organization": "Defense presses 1-2-1-1 after every made basket.",
+   "development": "Live possessions to a shot. After half court the offense attacks a 4 v 3 or 3 v 2, or runs its half-court offense if the defense has recovered.",
+   "rules": [
+    "8-second count from the touch of the inbound pass.",
+    "Shot in the first two seconds when the defense has recovered = no points even if made.",
+    "Score off a numbers advantage = 3."
+   ],
+   "corrections": [
+    "Keep your width in 4 v 3: make a defender commit, then pass.",
+    "Ball back, then across, before the defense recovers."
+   ],
+   "progressions": [
+    "Coach changes the trap spot secretly.",
+    "Defense may trap twice."
+   ],
+   "success": "Offense breaks the press without a turnover in 8 of 10 possessions.",
+   "diagram": {
+    "title": "Middle catch: turn and advance ahead",
+    "players": [
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       1.6,
+       -0.2
+      ],
+      "ball": false
+     },
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       -4.6,
+       4.6
+      ],
+      "ball": false
+     },
+     {
+      "id": "4",
+      "team": "O",
+      "at": [
+       0.0,
+       7.4
+      ],
+      "ball": true
+     },
+     {
+      "id": "3",
+      "team": "O",
+      "at": [
+       4.6,
+       11.4
+      ],
+      "ball": false
+     },
+     {
+      "id": "2",
+      "team": "X",
+      "at": [
+       -4.4,
+       6.2
+      ]
+     },
+     {
+      "id": "1",
+      "team": "X",
+      "at": [
+       -2.8,
+       2.6
+      ]
+     },
+     {
+      "id": "4",
+      "team": "X",
+      "at": [
+       1.0,
+       10.4
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "pass",
+      "pts": [
+       [
+        -4.6,
+        4.6
+       ],
+       [
+        0.0,
+        7.4
+       ]
+      ]
+     },
+     {
+      "type": "pass",
+      "pts": [
+       [
+        0.0,
+        7.4
+       ],
+       [
+        4.6,
+        11.4
+       ]
+      ]
+     },
+     {
+      "type": "cut",
+      "pts": [
+       [
+        -1.2,
+        9.6
+       ],
+       [
+        0.0,
+        7.4
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-006_drill3.svg"
+  }
+ ],
+ "quiz": [
+  {
+   "situation": "Inbound against the diamond: you are a receiver and the defender lets you catch it near the corner.",
+   "options": [
+    "Take it, it is the easiest catch",
+    "Get open higher: the corner catch is the perfect trap",
+    "Run to the inbounder"
+   ],
+   "answer": 1,
+   "why": "The corner is where the diamond wants to trap you. Catch higher, move toward the ball, land balanced and open to the court."
+  },
+  {
+   "situation": "You catch in the middle of the press. The defense collapses toward you and nobody is open ahead.",
+   "options": [
+    "Force it ahead",
+    "Reverse the ball",
+    "Dribble into the collapse"
+   ],
+   "answer": 1,
+   "why": "Middle catch reads: open ahead = advance, space in front = dribble, defense collapses = reverse the ball. Never force a pass into a closed lane."
+  },
+  {
+   "situation": "You are trapped on the sideline and the middle defender has jumped the middle flash.",
+   "options": [
+    "Pass back to the outlet",
+    "Force it to the middle",
+    "Pick up the ball and jump"
+   ],
+   "answer": 0,
+   "why": "Solution one in the master: the middle defender jumps the flash, so the pass back is open. Never jump without a pass."
+  },
+  {
+   "situation": "You are trapped. The safety steps up to deny the man up the sideline.",
+   "options": [
+    "Pass back",
+    "Throw over the first line, behind the safety",
+    "Dribble toward the corner"
+   ],
+   "answer": 1,
+   "why": "Solution three: when the safety steps up, throw over the first line. Dribbling toward the corner walks into the trap."
+  },
+  {
+   "situation": "You broke the press, but by half court the defense has recovered and matched up.",
+   "options": [
+    "Shoot the first open-looking shot",
+    "Run the half-court offense and take the good shot",
+    "Reset to the backcourt"
+   ],
+   "answer": 1,
+   "why": "If the defense has recovered, run your half-court offense: not the first shot, the good one."
+  }
+ ],
+ "batch": "batch 3 (V004)",
+ "prereq_ids": [
+  "E2AL-007"
+ ],
+ "chapters": [
+  {
+   "t": 11.2,
+   "title": "WHAT THE DEFENSE WANTS",
+   "tc": "0:11"
+  },
+  {
+   "t": 34.1,
+   "title": "THE INITIAL ALIGNMENT",
+   "tc": "0:34"
+  },
+  {
+   "t": 67.1,
+   "title": "SECURING THE FIRST PASS",
+   "tc": "1:07"
+  },
+  {
+   "t": 98.5,
+   "title": "PASSING TRIANGLES",
+   "tc": "1:38"
+  },
+  {
+   "t": 118.6,
+   "title": "ATTACKING THROUGH THE MIDDLE",
+   "tc": "1:58"
+  },
+  {
+   "t": 150.2,
+   "title": "ESCAPING TRAPS",
+   "tc": "2:30"
+  },
+  {
+   "t": 197.7,
+   "title": "BALL REVERSAL",
+   "tc": "3:17"
+  },
+  {
+   "t": 221.4,
+   "title": "PASS OR DRIBBLE",
+   "tc": "3:41"
+  },
+  {
+   "t": 239.0,
+   "title": "NUMERICAL ADVANTAGES",
+   "tc": "3:59"
+  },
+  {
+   "t": 266.3,
+   "title": "COMMON MISTAKES",
+   "tc": "4:26"
+  },
+  {
+   "t": 325.7,
+   "title": "THREE COMPLETE POSSESSIONS",
+   "tc": "5:25"
+  },
+  {
+   "t": 390.8,
+   "title": "THE SIX PRINCIPLES",
+   "tc": "6:30"
+  }
+ ],
+ "review_notes": [
+  "Drill formats, times and scoring are coaching practice added for training, not stated in the master."
+ ],
+ "schema": "e2a.learn.lesson/v2",
+ "status": "REVIEW_REQUIRED (coach)"
+}

@@ -1,0 +1,593 @@
+{
+ "id": "E2AL-008",
+ "title": "How to Attack a 3-2 Zone",
+ "version": "V3",
+ "level": "Intermediate",
+ "age": "U14+",
+ "positions": [
+  "guards",
+  "wings",
+  "bigs"
+ ],
+ "concepts": [
+  "zone-attack-principles",
+  "zone-3-2"
+ ],
+ "category": "Offensive Systems",
+ "paths": [
+  "zone attack",
+  "young players",
+  "youth coaches"
+ ],
+ "prerequisites": [
+  "How to Attack a 2-3 Zone (E2AL-001): gaps, high post and reading the zone",
+  "Skip pass and catch-and-shoot footwork"
+ ],
+ "summary": {
+  "principles": [
+   "Stretch the low defenders: two of them must guard the whole baseline.",
+   "Occupy the corners and the baseline.",
+   "Create more than one threat.",
+   "Move behind the defense.",
+   "Read every rotation and attack the advantage it gives you."
+  ],
+  "objectives": [
+   "Make the corner catch force a decision.",
+   "Overload one side, then reverse.",
+   "Get the ball to the high post behind the top three and read the low defenders."
+  ],
+  "player_reads": [
+   "Corner catch, low defender closes out late: shoot.",
+   "Corner catch, closeout too hard: drive the baseline.",
+   "Corner catch, low defender closes out: hit the inside player.",
+   "Wing defender rotates down instead: extra pass to the wing, reverse the ball.",
+   "Nobody arrives: catch ready and shoot.",
+   "High-post catch: low defender steps up = baseline behind him; weak side sinks = shooter; nobody comes = attack the space.",
+   "Top defender drops into the high post: the flash is gone, the perimeter is open."
+  ],
+  "responsibilities": {
+   "Two guards": "Sit in the gaps at the top.",
+   "Corner player": "Fills the corner so a low defender must stretch.",
+   "Short-corner player": "Works the short corner; one player on the baseline at a time.",
+   "Middle player": "Behind the top line: flash, seal, duck in."
+  },
+  "common_mistakes": [
+   "Passing only around the outside.",
+   "Empty corners.",
+   "Standing still inside.",
+   "Two players on the same baseline spot.",
+   "Forcing passes through closed lanes.",
+   "Moving without a threat.",
+   "Ignoring the weak side.",
+   "Taking the first contested shot."
+  ],
+  "defensive_responses": [
+   "Ball to the wing (system shown): wing closes out, top sinks to the ball-side elbow, weak wing drops to the free-throw line, ball-side low takes the block, other low protects the rim.",
+   "Ball to the corner: low defender closes out, the other low slides across to front the post, weak wing drops to the rim.",
+   "The defense adjusts well to an overload: the weak side is empty, reverse."
+  ],
+  "coaching_points": [
+   "None of the weak spaces is automatically open: they open when the zone rotates, and only for a moment.",
+   "Cut when the ball is moving and the defender's head turns.",
+   "A skip pass is only good when the lane is clear and the receiver is ready; a late skip is a turnover.",
+   "Every cut must make a defender decide."
+  ]
+ },
+ "review_notes_extra": [
+  "The rotation shown is the one the master uses in every example (\"the rotation we use\"); other 3-2 systems rotate differently.",
+  "Drill formats, times and scoring are coaching practice, not stated in the master."
+ ],
+ "coach_guide": {
+  "when": "When an opponent plays a 3-2 (or 1-2-2) zone; after the 2-3 zone lesson so players know gaps and the high post.",
+  "simplify": "5v0 alignment (two gaps up top, corner, short corner, middle) and walk the corner-catch reads; then 5v2 with only the low defenders.",
+  "harder": "Live 5v5 against the 3-2 with a 20-second clock; the ball must touch the corner or the high post before a shot."
+ },
+ "drills": [
+  {
+   "name": "3-2 Corner Catch Reads 3v2",
+   "stage": "Introductory",
+   "objective": "Read the low defender on the corner catch: shoot, drive the baseline or hit the post.",
+   "players": "Wing, corner and post vs two low defenders",
+   "space": "Half court, one side",
+   "time": "6-8 min",
+   "organization": "Wing passes to the corner; low defenders defend live, the coach tells them to close out late, hard or not at all.",
+   "development": "Corner reads the closeout: late = shoot, too hard = baseline drive, low defender out = pass to the sealing post between the two low defenders.",
+   "rules": [
+    "Decide within two seconds of the catch.",
+    "Post must seal and show a target before the catch."
+   ],
+   "corrections": [
+    "Catch ready to shoot.",
+    "Post seals with his body, hands up."
+   ],
+   "progressions": [
+    "Add the weak-side wing defender rotating down: extra pass back to the wing.",
+    "Add a weak-side baseline cutter."
+   ],
+   "success": "Seven of ten correct reads.",
+   "diagram": {
+    "title": "Corner catch: low defender closes out, post is alone",
+    "players": [
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       5.0,
+       6.2
+      ],
+      "ball": false
+     },
+     {
+      "id": "3",
+      "team": "O",
+      "at": [
+       6.4,
+       0.9
+      ],
+      "ball": true
+     },
+     {
+      "id": "5",
+      "team": "O",
+      "at": [
+       2.2,
+       2.4
+      ],
+      "ball": false
+     },
+     {
+      "id": "5",
+      "team": "X",
+      "at": [
+       5.6,
+       2.0
+      ]
+     },
+     {
+      "id": "4",
+      "team": "X",
+      "at": [
+       0.6,
+       2.6
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "pass",
+      "pts": [
+       [
+        5.0,
+        6.2
+       ],
+       [
+        6.4,
+        0.9
+       ]
+      ]
+     },
+     {
+      "type": "defense",
+      "pts": [
+       [
+        2.6,
+        1.2
+       ],
+       [
+        5.6,
+        2.0
+       ]
+      ],
+      "color": "red"
+     },
+     {
+      "type": "pass",
+      "pts": [
+       [
+        6.4,
+        0.9
+       ],
+       [
+        2.2,
+        2.4
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-008_drill1.svg"
+  },
+  {
+   "name": "Overload and Reverse 5v4",
+   "stage": "Decision making",
+   "objective": "Create three threats against two defenders, then punish the empty weak side.",
+   "players": "5 attackers vs 4 defenders",
+   "space": "Half court",
+   "time": "8-10 min",
+   "organization": "Wing, corner and short corner on one side; two guards in the top gaps. Defense plays 3-2 rules with one high defender missing.",
+   "development": "If the low defender takes the corner, hit the short corner; if the wing defender helps down, hit the wing. If the defense adjusts, reverse or skip to the weak side and attack the long closeout.",
+   "rules": [
+    "Skip only with a clear lane and a ready receiver.",
+    "Shot after an overload pass or a reversal = 2 points; first contested shot = 0."
+   ],
+   "corrections": [
+    "One player on the baseline at a time.",
+    "Look weak side after every shift."
+   ],
+   "progressions": [
+    "Full 5v5.",
+    "Add a high-post flash behind the top three."
+   ],
+   "success": "Seven of ten possessions end in an open shot or a layup.",
+   "diagram": {
+    "title": "Overload: three threats, two defenders",
+    "players": [
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       -1.6,
+       8.6
+      ],
+      "ball": false
+     },
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       5.0,
+       6.2
+      ],
+      "ball": true
+     },
+     {
+      "id": "3",
+      "team": "O",
+      "at": [
+       6.4,
+       0.9
+      ],
+      "ball": false
+     },
+     {
+      "id": "4",
+      "team": "O",
+      "at": [
+       4.6,
+       1.0
+      ],
+      "ball": false
+     },
+     {
+      "id": "5",
+      "team": "O",
+      "at": [
+       -5.0,
+       6.2
+      ],
+      "ball": false
+     },
+     {
+      "id": "3",
+      "team": "X",
+      "at": [
+       3.8,
+       5.4
+      ]
+     },
+     {
+      "id": "5",
+      "team": "X",
+      "at": [
+       4.8,
+       2.2
+      ]
+     },
+     {
+      "id": "4",
+      "team": "X",
+      "at": [
+       1.8,
+       2.4
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "pass",
+      "pts": [
+       [
+        5.0,
+        6.2
+       ],
+       [
+        6.4,
+        0.9
+       ]
+      ]
+     },
+     {
+      "type": "pass",
+      "pts": [
+       [
+        -1.6,
+        8.6
+       ],
+       [
+        -5.0,
+        6.2
+       ]
+      ]
+     },
+     {
+      "type": "pass",
+      "pts": [
+       [
+        5.0,
+        6.2
+       ],
+       [
+        -1.6,
+        8.6
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-008_drill2.svg"
+  },
+  {
+   "name": "3-2 Zone Game: Inside or Behind",
+   "stage": "Competitive / game situation",
+   "objective": "Get the ball inside or behind the zone before shooting.",
+   "players": "5v5",
+   "space": "Half court",
+   "time": "10-12 min",
+   "organization": "Defense plays the 3-2 with the master's rotation. Offense starts in the balanced alignment.",
+   "development": "Live to a shot. Points only count if the ball touched the corner, the short corner or the high post during the possession.",
+   "rules": [
+    "Shot without an inside or behind touch = 0 points.",
+    "Late skip intercepted = 2 points to the defense."
+   ],
+   "corrections": [
+    "High-post catch: turn, face, read the low defenders.",
+    "Watch the top defender: if he drops into the high post, the perimeter is open."
+   ],
+   "progressions": [
+    "Defense may switch to a 2-3 on the coach's call.",
+    "Shot clock 20 seconds."
+   ],
+   "success": "Offense wins the 10-possession game.",
+   "diagram": {
+    "title": "High-post flash: low defender steps up, baseline behind",
+    "players": [
+     {
+      "id": "4",
+      "team": "O",
+      "at": [
+       0.2,
+       5.4
+      ],
+      "ball": true
+     },
+     {
+      "id": "5",
+      "team": "O",
+      "at": [
+       -3.0,
+       0.8
+      ],
+      "ball": false
+     },
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       -2.6,
+       8.0
+      ],
+      "ball": false
+     },
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       2.6,
+       8.0
+      ],
+      "ball": false
+     },
+     {
+      "id": "3",
+      "team": "O",
+      "at": [
+       6.4,
+       0.9
+      ],
+      "ball": false
+     },
+     {
+      "id": "1",
+      "team": "X",
+      "at": [
+       0.0,
+       8.0
+      ]
+     },
+     {
+      "id": "4",
+      "team": "X",
+      "at": [
+       -1.6,
+       4.4
+      ]
+     },
+     {
+      "id": "5",
+      "team": "X",
+      "at": [
+       2.4,
+       2.0
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "cut",
+      "pts": [
+       [
+        0.8,
+        2.8
+       ],
+       [
+        0.2,
+        5.4
+       ]
+      ]
+     },
+     {
+      "type": "pass",
+      "pts": [
+       [
+        0.2,
+        5.4
+       ],
+       [
+        -1.6,
+        1.0
+       ]
+      ]
+     },
+     {
+      "type": "cut",
+      "pts": [
+       [
+        -3.0,
+        0.8
+       ],
+       [
+        -1.6,
+        1.0
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-008_drill3.svg"
+  }
+ ],
+ "quiz": [
+  {
+   "situation": "Against a 3-2 zone, which defenders are stretched when you fill the corner and the short corner?",
+   "options": [
+    "The three high defenders",
+    "The two low defenders",
+    "Only the top defender"
+   ],
+   "answer": 1,
+   "why": "In a 3-2 the two low defenders must guard the rim, the post and both corners. A corner plus a short corner plus the middle = two defenders, three threats."
+  },
+  {
+   "situation": "You catch in the corner against the 3-2. The low defender flies out at you, too hard and off balance.",
+   "options": [
+    "Shoot over him",
+    "Drive the baseline",
+    "Pass back to the top"
+   ],
+   "answer": 1,
+   "why": "Shoot if the closeout is late, drive the baseline if it is too hard, or hit the inside player."
+  },
+  {
+   "situation": "Corner catch: the wing defender rotates down to you and the low line stays home.",
+   "options": [
+    "Extra pass to the wing, then reverse",
+    "Drive into the two low defenders",
+    "Hold the ball"
+   ],
+   "answer": 0,
+   "why": "When the wing defender rotates down instead, the wing is open for the extra pass and the ball reverses."
+  },
+  {
+   "situation": "A teammate flashes behind the top three and catches at the high post. The weak-side defender sinks to help.",
+   "options": [
+    "Hit the baseline cutter",
+    "Find the weak-side shooter",
+    "Hold it until the zone recovers"
+   ],
+   "answer": 1,
+   "why": "High-post reads: low defender steps up = baseline behind him; weak side sinks = find the shooter; nobody comes = attack the space."
+  },
+  {
+   "situation": "You want to skip the ball, but the weak-side receiver is not looking and a defender is in the lane.",
+   "options": [
+    "Throw the skip anyway",
+    "Move the ball another way: a late skip is a turnover",
+    "Lob it higher"
+   ],
+   "answer": 1,
+   "why": "A skip pass is only good when the lane is clear and the receiver is ready. Move the ball, and the lane opens."
+  }
+ ],
+ "batch": "batch 3 (V004)",
+ "prereq_ids": [
+  "E2AL-001"
+ ],
+ "chapters": [
+  {
+   "t": 11.8,
+   "title": "UNDERSTANDING THE 3-2 ZONE",
+   "tc": "0:11"
+  },
+  {
+   "t": 70.8,
+   "title": "IDENTIFYING POTENTIAL WEAKNESSES",
+   "tc": "1:10"
+  },
+  {
+   "t": 91.0,
+   "title": "OFFENSIVE ALIGNMENT",
+   "tc": "1:31"
+  },
+  {
+   "t": 117.8,
+   "title": "ATTACKING THROUGH THE CORNERS",
+   "tc": "1:57"
+  },
+  {
+   "t": 159.9,
+   "title": "BASELINE AND SHORT-CORNER MOVEMENT",
+   "tc": "2:39"
+  },
+  {
+   "t": 190.5,
+   "title": "CREATING OVERLOADS",
+   "tc": "3:10"
+  },
+  {
+   "t": 214.4,
+   "title": "HIGH-POST OCCUPATION",
+   "tc": "3:34"
+  },
+  {
+   "t": 241.0,
+   "title": "BALL REVERSAL AND SKIP PASSES",
+   "tc": "4:01"
+  },
+  {
+   "t": 263.5,
+   "title": "COMMON MISTAKES",
+   "tc": "4:23"
+  },
+  {
+   "t": 311.2,
+   "title": "COMPLETE GAME SITUATIONS",
+   "tc": "5:11"
+  }
+ ],
+ "review_notes": [
+  "The rotation shown is the one the master uses in every example (\"the rotation we use\"); other 3-2 systems rotate differently.",
+  "Drill formats, times and scoring are coaching practice, not stated in the master."
+ ],
+ "schema": "e2a.learn.lesson/v2",
+ "status": "REVIEW_REQUIRED (coach)"
+}

@@ -438,6 +438,9 @@
   "harder": "4v4 with tags and recoveries, then 5v5 game plan with coverages changing by scouting."
  },
  "batch": "pilot (CP-02)",
+ "prereq_ids": [
+  "E2AL-009"
+ ],
  "chapters": [
   {
    "t": 15.4,
@@ -492,5 +495,5 @@
  ],
  "review_notes": [],
  "schema": "e2a.learn.lesson/v2",
- "status": "REVIEW_REQUIRED (coach review pending)"
+ "status": "REVIEW_REQUIRED (coach)"
 }

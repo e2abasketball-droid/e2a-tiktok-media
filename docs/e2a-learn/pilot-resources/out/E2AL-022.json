@@ -1,0 +1,523 @@
+{
+ "id": "E2AL-022",
+ "title": "Defending Off Ball Screens",
+ "version": "V2",
+ "level": "Intermediate",
+ "age": "U14+",
+ "positions": [
+  "guards",
+  "wings",
+  "bigs"
+ ],
+ "concepts": [
+  "off-ball-screen-defense",
+  "help-rotation"
+ ],
+ "category": "Individual & Team Defense",
+ "paths": [
+  "man defense",
+  "youth coaches",
+  "wings"
+ ],
+ "prerequisites": [
+  "Help Defense and Rotations (E2AL-009): ball, you, man",
+  "Closeouts and Defensive Footwork (E2AL-016)"
+ ],
+ "summary": {
+  "principles": [
+   "Talk early.",
+   "See both: the ball and your man.",
+   "Chase shooters.",
+   "Go under against non-shooters.",
+   "Switch only when it is called.",
+   "Help, then recover."
+  ],
+  "objectives": [
+   "Recognise pindown, horizontal, back and stagger screens.",
+   "Choose the route from the shooter, the screen location and the team plan.",
+   "Two defenders, two jobs: the shooter's defender takes the route, the screener's defender calls it and helps."
+  ],
+  "player_reads": [
+   "Pindown for a good shooter: chase on his hip over the top.",
+   "Non-shooter, or screen far inside the arc: go under (between screener and basket) and meet him at the catch.",
+   "Same-size players, or the plan says so: switch, called early.",
+   "Dangerous shooter: top-lock on the high side; the screener's defender stays home for the backdoor.",
+   "He curls: stay on his hip, follow tight; the screener's defender bumps the curl.",
+   "He fades after you chase high: go through the gap under the screen to the corner.",
+   "Back screen to the rim: the screener's defender opens and steps into the cut, then recovers to the popping screener."
+  ],
+  "responsibilities": {
+   "Shooter's defender": "One step off, between his man and the ball, pistol stance; takes the route (chase, under, top-lock).",
+   "Screener's defender": "Sees it first and calls it (\"Screen left!\"); shows to slow the shooter, bumps curls, helps on back screens, then recovers.",
+   "Stagger (low screener's defender)": "Stays low to stop the curl.",
+   "Stagger (high screener's defender)": "Shows at the exit."
+  },
+  "common_mistakes": [
+   "Lack of communication.",
+   "Losing sight of the shooter.",
+   "Taking the wrong route (under against a shooter).",
+   "Switching without communication.",
+   "Overhelping: the screener pops open.",
+   "Giving up an easy backdoor: a top-lock with no help behind it."
+  ],
+  "defensive_responses": [
+   "Chase",
+   "Under",
+   "Switch",
+   "Top-lock",
+   "Bump the curl",
+   "Through the gap on the fade",
+   "Help and recover on the back screen"
+  ],
+  "coaching_points": [
+   "The response depends on three things: who the shooter is, where the screen is, and the team plan.",
+   "Chasing: shoulder to shoulder, make yourself small; a chased shooter never gets a free look.",
+   "Under against a great shooter is the wrong decision: he stops behind the screen and shoots.",
+   "A switch is called, never guessed."
+  ]
+ },
+ "review_notes_extra": [
+  "Which route a team uses for each shooter is a game-plan decision (master: \"the team plan\"); coaches set it per opponent.",
+  "Drill formats, times and scoring are coaching practice, not stated in the master."
+ ],
+ "coach_guide": {
+  "when": "After players know help positions (E2AL-009); before facing teams that run shooters off screens (stagger, floppy, pindowns).",
+  "simplify": "2v2 pindown on one side, shooter at walking pace, coach calls the route before each rep.",
+  "harder": "3v3 with the shooter reading (curl, fade, backdoor), then 5v5 with staggers and back screens and a scouting card per shooter."
+ },
+ "drills": [
+  {
+   "name": "Pindown Routes 2v2",
+   "stage": "Introductory",
+   "objective": "Pistol stance, the call, and the right route for the shooter.",
+   "players": "Passer (coach), shooter, screener + two defenders",
+   "space": "Half court, one side",
+   "time": "6-8 min",
+   "organization": "Screener comes down, shooter comes up to the wing. Coach tags the shooter \"shooter\" or \"non-shooter\".",
+   "development": "Screener's defender calls \"Screen left!\". Against a shooter: chase over the top on the hip, the screener's defender shows and recovers. Against a non-shooter: go under, meet him at the catch.",
+   "rules": [
+    "No call = repeat for the pair.",
+    "Uncontested catch for a shooter = point to the offense."
+   ],
+   "corrections": [
+    "One hand to the ball, one to your man.",
+    "Shoulder to shoulder, make yourself small."
+   ],
+   "progressions": [
+    "Shooter may curl: stay on the hip, screener's defender bumps.",
+    "Shooter may fade: through the gap."
+   ],
+   "success": "Eight of ten catches contested.",
+   "diagram": {
+    "title": "Pindown: chase on the hip over the top",
+    "players": [
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       -5.0,
+       6.0
+      ],
+      "ball": false
+     },
+     {
+      "id": "4",
+      "team": "O",
+      "at": [
+       -3.0,
+       3.4
+      ],
+      "ball": false
+     },
+     {
+      "id": "2",
+      "team": "X",
+      "at": [
+       -3.8,
+       2.6
+      ]
+     },
+     {
+      "id": "4",
+      "team": "X",
+      "at": [
+       -2.6,
+       2.4
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "screen",
+      "pts": [
+       [
+        -2.6,
+        5.8
+       ],
+       [
+        -3.0,
+        3.4
+       ]
+      ]
+     },
+     {
+      "type": "cut",
+      "pts": [
+       [
+        -4.6,
+        1.4
+       ],
+       [
+        -4.4,
+        3.4
+       ],
+       [
+        -5.0,
+        6.0
+       ]
+      ]
+     },
+     {
+      "type": "defense",
+      "pts": [
+       [
+        -3.8,
+        2.6
+       ],
+       [
+        -4.6,
+        5.0
+       ]
+      ],
+      "color": "red"
+     }
+    ]
+   },
+   "diagram_file": "E2AL-022_drill1.svg"
+  },
+  {
+   "name": "Curl, Fade or Backdoor 3v3",
+   "stage": "Decision making",
+   "objective": "Read the shooter's cut and take the shortest correct route.",
+   "players": "3v3 (passer, shooter, screener)",
+   "space": "Half court",
+   "time": "8-10 min",
+   "organization": "Pindown or baseline screen; the shooter reads the defender (curl if chased, fade if chased high, backdoor if top-locked).",
+   "development": "Defenders answer: curl = stay on the hip and the screener's defender bumps; fade = through the gap under the screen; top-lock = the screener's defender stays home for the backdoor.",
+   "rules": [
+    "Layup = 3 points to the offense.",
+    "Open three = 2 points."
+   ],
+   "corrections": [
+    "Never under on a curl.",
+    "Top-lock only with help home."
+   ],
+   "progressions": [
+    "Add a stagger (two screens, three defenders).",
+    "Switch allowed if called."
+   ],
+   "success": "Defense allows no layup and no open three in 7 of 10.",
+   "diagram": {
+    "title": "Fade: go through the gap under the screen",
+    "players": [
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       -6.4,
+       0.9
+      ],
+      "ball": false
+     },
+     {
+      "id": "4",
+      "team": "O",
+      "at": [
+       -3.6,
+       3.8
+      ],
+      "ball": false
+     },
+     {
+      "id": "2",
+      "team": "X",
+      "at": [
+       -3.0,
+       5.2
+      ]
+     },
+     {
+      "id": "4",
+      "team": "X",
+      "at": [
+       -2.0,
+       4.2
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "cut",
+      "pts": [
+       [
+        -4.6,
+        5.0
+       ],
+       [
+        -6.4,
+        0.9
+       ]
+      ]
+     },
+     {
+      "type": "defense",
+      "pts": [
+       [
+        -3.0,
+        5.2
+       ],
+       [
+        -2.6,
+        3.0
+       ],
+       [
+        -5.6,
+        1.4
+       ]
+      ],
+      "color": "red"
+     }
+    ]
+   },
+   "diagram_file": "E2AL-022_drill2.svg"
+  },
+  {
+   "name": "Screens Everywhere 5v5",
+   "stage": "Competitive / game situation",
+   "objective": "Defend pindowns, staggers and back screens with a call for every screen.",
+   "players": "5v5",
+   "space": "Half court",
+   "time": "10-12 min",
+   "organization": "Offense may not dribble for the first 8 seconds: only off-ball screens and cuts. Scouting card: two shooters, three non-shooters.",
+   "development": "Live to a shot. Coach checks calls, routes by scouting card, and help-then-recover on back screens.",
+   "rules": [
+    "Uncalled screen that leads to a score = 2 bonus points to the offense.",
+    "Three stops in a row = win."
+   ],
+   "corrections": [
+    "Call every screen, early and loud.",
+    "Show, then recover.",
+    "Keep the help home."
+   ],
+   "progressions": [
+    "Free dribbling after 8 seconds.",
+    "Switch rule for same-size pairs only."
+   ],
+   "success": "Defense gets three consecutive stops twice in 12 minutes.",
+   "diagram": {
+    "title": "Back screen: screener's defender steps into the cut, then recovers",
+    "players": [
+     {
+      "id": "3",
+      "team": "O",
+      "at": [
+       -3.2,
+       8.4
+      ],
+      "ball": false
+     },
+     {
+      "id": "4",
+      "team": "O",
+      "at": [
+       -2.0,
+       6.4
+      ],
+      "ball": false
+     },
+     {
+      "id": "3",
+      "team": "X",
+      "at": [
+       -2.4,
+       7.4
+      ]
+     },
+     {
+      "id": "4",
+      "team": "X",
+      "at": [
+       -1.4,
+       5.6
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "cut",
+      "pts": [
+       [
+        -3.2,
+        8.4
+       ],
+       [
+        -3.0,
+        5.8
+       ],
+       [
+        -1.0,
+        2.0
+       ]
+      ]
+     },
+     {
+      "type": "defense",
+      "pts": [
+       [
+        -1.4,
+        5.6
+       ],
+       [
+        -2.2,
+        4.2
+       ]
+      ],
+      "color": "red"
+     }
+    ]
+   },
+   "diagram_file": "E2AL-022_drill3.svg"
+  }
+ ],
+ "quiz": [
+  {
+   "situation": "A pindown is set for the best shooter on the other team. You guard him.",
+   "options": [
+    "Go under the screen",
+    "Chase him on his hip over the top",
+    "Switch without a call"
+   ],
+   "answer": 1,
+   "why": "Chase shooters: stay on his hip and follow him over the top, shoulder to shoulder. Under against a great shooter gives an open three behind the screen."
+  },
+  {
+   "situation": "A non-shooter comes off a screen set far inside the arc.",
+   "options": [
+    "Go under: the shorter way, meet him at the catch",
+    "Top-lock him",
+    "Chase him over the top"
+   ],
+   "answer": 0,
+   "why": "Go under against a non-shooter or a screen far inside the arc: passing between the screener and the basket is shorter, so you arrive first."
+  },
+  {
+   "situation": "You top-lock a dangerous shooter. What must the screener's defender do?",
+   "options": [
+    "Jump out to the shooter too",
+    "Stay home near the rim for the backdoor",
+    "Switch onto the shooter"
+   ],
+   "answer": 1,
+   "why": "Top-locking has one danger, the backdoor. The screener's defender stays home near the rim so the help is already there."
+  },
+  {
+   "situation": "You chased high expecting a curl, and the shooter fades to the corner.",
+   "options": [
+    "Follow him the long way around the screen",
+    "Go through the gap under the screen to the corner",
+    "Stay in the paint"
+   ],
+   "answer": 1,
+   "why": "The screen is between you and the shooter: go through the gap, under the screen, the shortest way to the corner. The screener's defender stunts and recovers."
+  },
+  {
+   "situation": "A back screen frees a cutter to the rim. You guard the screener.",
+   "options": [
+    "Stay attached to the screener",
+    "Open, step into the cut and stop it, then recover to the screener",
+    "Switch silently"
+   ],
+   "answer": 1,
+   "why": "Help first, then recover: call it, open, step into the cut; the cutter's defender fights back, then you recover to the screener who pops."
+  }
+ ],
+ "batch": "batch 3 (V004)",
+ "prereq_ids": [
+  "E2AL-009",
+  "E2AL-016"
+ ],
+ "chapters": [
+  {
+   "t": 9.6,
+   "title": "INTRODUCTION",
+   "tc": "0:09"
+  },
+  {
+   "t": 22.0,
+   "title": "RECOGNIZING OFF-BALL SCREENS",
+   "tc": "0:22"
+  },
+  {
+   "t": 49.8,
+   "title": "POSITIONING BEFORE THE SCREEN",
+   "tc": "0:49"
+  },
+  {
+   "t": 75.3,
+   "title": "CHASING THE SHOOTER",
+   "tc": "1:15"
+  },
+  {
+   "t": 100.7,
+   "title": "GOING UNDER THE SCREEN",
+   "tc": "1:40"
+  },
+  {
+   "t": 126.5,
+   "title": "SWITCHING",
+   "tc": "2:06"
+  },
+  {
+   "t": 149.1,
+   "title": "TOP-LOCKING",
+   "tc": "2:29"
+  },
+  {
+   "t": 178.2,
+   "title": "DEFENDING CURL CUTS",
+   "tc": "2:58"
+  },
+  {
+   "t": 201.1,
+   "title": "DEFENDING FADE CUTS",
+   "tc": "3:21"
+  },
+  {
+   "t": 226.2,
+   "title": "DEFENDING STAGGER SCREENS",
+   "tc": "3:46"
+  },
+  {
+   "t": 250.1,
+   "title": "HELP AND RECOVERY",
+   "tc": "4:10"
+  },
+  {
+   "t": 273.4,
+   "title": "COMMON MISTAKES",
+   "tc": "4:33"
+  },
+  {
+   "t": 329.7,
+   "title": "KEY TAKEAWAYS",
+   "tc": "5:29"
+  }
+ ],
+ "review_notes": [
+  "The response depends on three things: who the shooter is, where the screen is, and the team plan.",
+  "Which route a team uses for each shooter is a game-plan decision (master: \"the team plan\"); coaches set it per opponent.",
+  "Drill formats, times and scoring are coaching practice, not stated in the master."
+ ],
+ "schema": "e2a.learn.lesson/v2",
+ "status": "REVIEW_REQUIRED (coach)"
+}
