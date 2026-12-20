@@ -11,7 +11,7 @@ import json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', '..', 'lib'))
-from playkit import r3  # noqa: E402
+from playkit import r3, PLAYS_DIR  # noqa: E402
 from pnr import HIGH, SIDE, T_SET, T_GO, setup  # noqa: E402
 
 ALL = {}
@@ -22,6 +22,13 @@ def reg(p, **meta):
     p.finish(**({'end': meta.pop('end')} if 'end' in meta else {}))
     ALL[p.pid] = {'title': p.title, 'duration': p.END, 'marks': p.marks, 'coverage': p.cov, 'option': p.option, **meta}
     p.write()
+    # V5 (owner review 15 Dec, Error 01): opt-in E2A Facing Fix of the V3.3 engine (src/t3d/realism-v3-3/compile33.ts,
+    # shared with E2AL-003 V4): the ball handler keeps his chest to the rim on his slow sell / set-up steps instead of
+    # turning his back to the basket at the start of every play
+    f = os.path.join(PLAYS_DIR, p.pid + '.json')
+    d = json.load(open(f))
+    d['v33faceUp'] = {'maxSpeed': 3.2}   # 3.2 m/s: also the retreat dribble against hedge / blitz
+    json.dump(d, open(f, 'w'), indent=1)
     return p
 
 
@@ -190,6 +197,11 @@ def level(pid, title, option):
         t = r3(max(p.m['O1'].t + 0.25, G + 2.35))
         c = p.pass_('O1', 'O4', t, mark='p_out')
         p.move('X4', t + 0.12, [(-2.95, 8.15)], 'closeout', tag='closeout')
+        # V7 (learn_qa V2.1 T-3SEC, owner-authorised 20 Dec): the roller is not fed, so as the ball swings out he relocates
+        # to the weak-side dunker spot (outside the lane, |x| > 2.45) instead of standing in the paint for 3.1 s (was parked
+        # at (0.1, 3.7) from 3.67 s to the end). Starts after the pass (t >= 4.6, the end of shot 03-level-back), so only
+        # shot 03-level-why changes; X5 stays in help in the lane with the ball on the other side.
+        p.move('O5', max(t + 0.1, p.m['O5'].t + 0.02), [(2.7, 1.5)], 'run', vmax=3.6, tag='relocates to the dunker spot')
         return reg(p, end=c + 1.5)
     # late: X1 is slow over the top, the big has to stay with the ball; pocket pass to the short roll behind him
     bump(p, 'X1', G - 0.05, G + 0.7)
@@ -217,7 +229,7 @@ def level(pid, title, option):
 def switch(pid, title, option):
     """good: early call, X5 steps up flat and takes the ball, X1 stays attached to the roller.
     bad: late call, separation, O1 drives through the gap. mixed: X5 switches, X1 also chases the ball -> roller alone"""
-    x5set = (1.25, 8.05) if option in ('good', 'mixed') else (0.95, 6.8)
+    x5set = (1.25, 8.05) if option in ('good', 'mixed') else (1.4, 6.65)   # V6: bad = deeper and wider (was (0.95, 6.8))
     p = high_start(pid, title, 'switch', option, x5set, 'run', 0.35)
     if option in ('good', 'mixed'):
         p.act('X5', {'type': 'call', 'from': 1.2, 'to': 1.9, 'face': 'X1'})
@@ -247,12 +259,14 @@ def switch(pid, title, option):
         p.claim(type='open', player='O5', at='p_roll_c', min=1.3, says='two on the ball, nobody on the roller')
         return reg(p)
     # bad: late call (X5 sitting deep), X1 hung on the screen, gap between them
-    bump(p, 'X1', G - 0.05, G + 0.55)
-    p.move('X5', G + 0.35, [(2.05, 7.75)], 'run', tag='late switch')
+    # V6 (owner 16 Dec, Error 03): the gap is made obvious: X5 calls it late and steps OUT to the ball side (right),
+    # X1 stays hung on the screen longer and then sinks with the roller to the LEFT, O1 drives straight down the middle
+    bump(p, 'X1', G - 0.05, G + 0.6)
+    p.move('X5', G + 0.35, [(2.15, 7.45), (2.65, 8.3)], 'run', tag='late switch')
     p.mark('late', G + 0.35)
-    p.dribble('O1', G, G + 1.7, [(0.75, 9.65), (1.25, 8.4), (0.8, 6.6), (0.4, 4.6)], 'run', mark='drive')
-    p.move('O5', G + 0.3, [(-0.1, 7.6), (-1.0, 5.4), (-1.2, 3.6)], 'jog', tag='roll')
-    p.move('X1', G + 0.55, [(-0.75, 7.6), (-1.8, 5.8)], 'run', tag='late, follows the roller')
+    p.dribble('O1', G, G + 1.7, [(0.8, 9.6), (1.05, 8.55), (0.75, 6.6), (0.3, 4.6)], 'run', mark='drive')
+    p.move('O5', G + 0.35, [(-0.05, 8.0), (-1.25, 5.6), (-1.65, 3.7)], 'run', tag='roll')
+    p.move('X1', G + 0.75, [(-1.2, 7.4), (-2.05, 5.6)], 'run', tag='late, follows the roller')
     weak_sink(p, G + 0.6, x3=(-1.7, 3.0))
     p.move('X3', p.m['X3'].t + 0.02, [(-0.4, 2.45)], 'run', tag='late help')
     p.layup('O1', p.m['O1'].t, finish=(0.3, 1.45))
@@ -285,13 +299,15 @@ def blitz(pid, title, option):
     X3 steps up -> weak-side corner O3 open, X4 late. split: gap between the two trappers, O1 splits it"""
     p = high_start(pid, title, 'blitz', option, (1.2, 8.05), 'run', 0.35)
     if option == 'split':
-        p.move('X5', G - 0.1, [(2.15, 10.05)], 'closeout', tag='trap (too high)')
+        # V6 (owner 16 Dec, Error 04): X5 jumps too far to the RIGHT of the ball (was (2.15, 10.05)) and X1 arrives late on
+        # the left (was (0.35, 9.75)): a clear gap opens between the two trappers, right where O1 splits
+        p.move('X5', G - 0.1, [(2.7, 10.2)], 'closeout', tag='trap (too high, too wide)')
         bump(p, 'X1', G - 0.05, G + 0.45)
         p.dribble('O1', G, G + 0.6, [(0.55, 9.75), (1.25, 9.8)], 'jog', mark='trap')
-        p.move('X1', G + 0.45, [(-0.2, 9.3), (0.35, 9.75)], 'jog', tag='trap (late, gap)')
+        p.move('X1', G + 0.45, [(-0.35, 9.3), (-0.15, 9.6)], 'jog', tag='trap (late, gap)')
         p.mark('gap', G + 0.6)
-        p.dribble('O1', p.m['O1'].t, p.m['O1'].t + 1.5, [(1.45, 8.6), (1.1, 6.6), (0.6, 4.6)], 'run', mark='split')
-        p.move('O5', G + 0.75, [(-0.4, 7.9), (-1.6, 6.6)], 'jog', tag='roll away')
+        p.dribble('O1', p.m['O1'].t, p.m['O1'].t + 1.5, [(1.3, 8.6), (1.0, 6.6), (0.6, 4.6)], 'run', mark='split')
+        p.move('O5', G + 0.6, [(-0.6, 7.9), (-1.9, 6.5)], 'jog', tag='roll away (clears the lane)')
         weak_sink(p, G + 0.6, x3=(-1.3, 3.0))
         p.move('X3', p.m['X3'].t + 0.02, [(-0.1, 2.5)], 'run', tag='late help')
         p.layup('O1', p.m['O1'].t, finish=(0.4, 1.45))
@@ -326,7 +342,9 @@ def blitz(pid, title, option):
     t2 = r3(c + 0.7)
     # 9 Dec owner review: overhead skip from the short roll; X4's late closeout comes down from the wing ABOVE the pass
     # lane (was (-5.55, 2.45), 0.5 m from the ball line: the ball went through his arms)
-    c2 = p.pass_('O5', 'O3', t2, style='overhead', mark='p_corner')
+    # 13 Dec audit C-004-1 (SYS-2): overhead flight capped (was 1.32 s from flight(), apex ~3.8 m in the render);
+    # SYS-2: T_max = sqrt(8 (3.3 - 2.25) / g) = 0.925 s -> V3.3 apex 2.25 + g T^2 / 8 = 3.29 m (cap 3.4). X4's late closeout from above the lane is unchanged (ball arrives earlier).
+    c2 = p.pass_('O5', 'O3', t2, style='overhead', fl=0.92, arc=3.3, mark='p_corner')
     p.move('X4', t2 + 0.35, [(-5.2, 3.3)], 'closeout', tag='late rotation')
     p.shot('O3', r3(c2 + 0.5), three=True)
     p.claim(type='open', player='O3', at='shot', min=1.4, says='the weak-side corner is open')
@@ -348,8 +366,10 @@ def ice(pid, title, option):
         p.move('X5', 0.6, [(4.1, 4.65)], 'run', tag='drops baseline side')
         p.mark('x5low', 0.6)
         p.dribble('O1', G, G + 1.5, [(5.85, 6.9), (5.95, 5.4), (5.55, 4.4)], 'run', mark='baseline')
-        p.move('X1', G + 0.15, [(6.05, 7.45), (6.3, 5.7), (6.25, 4.9)], 'run', tag='on the hip')
-        p.move('X5', G + 0.55, [(4.85, 3.95)], 'shuffle', tag='contains')
+        # V6 (owner 16 Dec, Error 02): X1 recovers on O1's INSIDE hip and ends BESIDE him, level (was outside and behind,
+        # (6.25, 4.9)); X5 contains in front, between the ball and the roll (was (4.85, 3.95), on top of the ball)
+        p.move('X1', G + 0.05, [(5.3, 7.1), (5.3, 5.5), (4.85, 4.45)], 'run', tag='on the hip')
+        p.move('X5', G + 0.55, [(4.1, 4.0)], 'shuffle', tag='contains')
         p.move('X2', G + 0.4, [(-1.6, 2.6)], 'run', tag='low man in help')
         p.move('X3', G + 0.5, [(-2.8, 5.6)], 'shuffle', tag='help')
         p.move('X4', G + 0.5, [(-0.9, 7.6)], 'adjust', tag='help')
@@ -363,7 +383,7 @@ def ice(pid, title, option):
         p.move('O5', G + 0.35, [(3.4, 8.5), (2.55, 9.35)], 'jog', tag='pop')
         t = r3(p.m['O1'].t + 0.15)
         c = p.pass_('O1', 'O5', t, mark='p_pop')
-        p.move('X5', max(t + 0.25, p.m['X5'].t + 0.02), [(3.2, 7.55)], 'closeout', tag='late closeout')
+        p.move('X5', max(t + 0.25, p.m['X5'].t + 0.02), [(3.75, 4.75), (3.2, 7.55)], 'closeout', tag='late closeout')
         p.shot('O5', r3(c + 0.55), three=True)
         p.claim(type='open', player='O5', at='shot', min=1.6, says='the pop against ICE')
         return reg(p)

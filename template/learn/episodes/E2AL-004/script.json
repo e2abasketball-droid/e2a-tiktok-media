@@ -236,8 +236,12 @@
    "Drop protects the rim. At the level and hedge disrupt, and recover. Switch keeps the pressure. Blitz forces the ball out. Ice keeps it out of the middle."
   ],
   [
+   "tag:calm, clear coaching tone",
+   "Five principles make every coverage work."
+  ],
+  [
    "tag:calm, confident close",
-   "Communicate early. Hold your position. Defend as five. Know the personnel, and adapt. More than a game."
+   "Communicate early. Hold your position. Defend as five. Know the personnel, and adapt. E two A Learn. More than a game."
   ]
  ],
  "v3_map": [
@@ -474,8 +478,18 @@
    53
   ],
   [
-   "old",
+   "new",
+   null
+  ],
+  [
+   "chg",
    54
   ]
- ]
+ ],
+ "v6": {
+  "take": "public/e2al004/take-raw.v6.flac",
+  "words": "e2al004.words.v6.json",
+  "patch": "public/e2al004/patch-v6.mp3 (flow wQOX32b5EB1kuymWjqsW, node 6BDCbdIaj9wtVgTylc6S, generation XSQi6Y6uLohmYhYTw0S8, 63 cr)",
+  "note": "V6 owner review 16 Dec: Error 09 principles intro (new line before V2 54), Error 10 close \"E2A Learn. More than a game.\" (spoken \"E two A Learn\"). Built by _v6_take.py; never regenerate."
+ }
 }
