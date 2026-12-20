@@ -366,10 +366,11 @@ def build(words, voice, music=None):
     gO = W(18, 'One')
     clip('04-hidden', t0, t1, 'c4-behind', [(t0, 1.8), (gO - 0.1, 3.8), (W(18, 'gap') + 0.2, 4.87), (W(18, 'lane') + 0.3, 5.55), (t1, DUR['c4-behind'])],
          [key(t0, C_BACK), key(t1, push(C_BACK, 0.96), 'linear')],
-         passes('c4-behind', 4, 9, gO, t1) + [ring('O3', S(18), gO - 0.1, RED, 1.0), ring('O3', gO, t1, GOLD, 1.0, True),
+         passes('c4-behind', 4, 9, gO, t1) + [ring('O3', S(18), gO - 0.1, WHITE, 1.0), ring('O3', gO, t1, GOLD, 1.0, True),
                                               space(*pos('c4-behind', 'O3', 4.87), W(18, 'gap') - 0.1, t1, 1.0, 1.7)],
-         [pin('O3', 'HIDDEN', S(18) + 0.3, gO - 0.1, 'red'), pin('O3', 'STEP INTO THE GAP', gO, t1, 'gold')])
-    item('caption', S(18), gO - 0.1, text='BEHIND A DEFENDER: NOBODY CAN FIND YOU', tone='red')
+         [pin('O3', 'HIDDEN', S(18) + 0.3, gO - 0.1, 'white'), pin('O3', 'STEP INTO THE GAP', gO, t1, 'gold')])
+    # V4 (owner review 20 Dec): starting behind a defender is the first step of this move, not an error: neutral white
+    item('caption', S(18), gO - 0.1, text='BEHIND A DEFENDER: NOBODY CAN FIND YOU', tone='white')
     item('caption', gO, t1, text='ONE STEP INTO THE GAP · THE LANE OPENS')
 
     # =========================================================================================== CH5 BALL REVERSAL
