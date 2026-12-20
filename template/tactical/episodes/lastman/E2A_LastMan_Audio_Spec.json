@@ -1,0 +1,1428 @@
+{
+ "id": "e2a-lastman-v001",
+ "note": "Voice first. Measured + simulated; a human listening pass is still required.",
+ "duration": 43.8,
+ "music": {
+  "src": "music/cinematic/cine-10.mp3",
+  "edit_offset": 0.3,
+  "refGainDb": 0.0,
+  "fadeOut": 1.2,
+  "licence": "E2A cinematic music library (music/cinematic/library.json, cine-10, active): ElevenLabs Music eleven_music_v2_5 instrumental generated on the E2A account (flow sAIdo6G6uFvhdvAaxyVU), owned by E2A; no new generation for this video"
+ },
+ "voice": {
+  "raw": "template/public/lm/nathaniel-lm-B.mp3",
+  "take": "ElevenLabs flow 7I9hcydgJDpaHV3wIoqL, take B, TTS node Qb6XTq184VIzFt0naBOR, gen dCDOfniddykdhHRAWPox (30.72 s, 315.5 cr). NEVER regenerate.",
+  "chunks": [
+   [
+    0.0,
+    2.44,
+    0.15
+   ],
+   [
+    2.44,
+    4.115,
+    0.41
+   ],
+   [
+    4.115,
+    8.39,
+    0.885
+   ],
+   [
+    8.39,
+    10.365,
+    1.36
+   ],
+   [
+    10.365,
+    12.795,
+    1.635
+   ],
+   [
+    12.795,
+    14.29,
+    2.305
+   ],
+   [
+    14.29,
+    16.16,
+    2.56
+   ],
+   [
+    16.16,
+    18.145,
+    4.14
+   ],
+   [
+    18.145,
+    20.06,
+    4.355
+   ],
+   [
+    20.06,
+    23.325,
+    4.69
+   ],
+   [
+    23.325,
+    26.405,
+    6.475
+   ],
+   [
+    26.405,
+    28.02,
+    6.745
+   ],
+   [
+    28.02,
+    30.72,
+    7.18
+   ]
+  ]
+ },
+ "automation": [
+  {
+   "t": 0.0,
+   "gainDb": -12.5,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 2.15,
+   "gainDb": -12.5,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 2.2,
+   "gainDb": -12.34,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 2.25,
+   "gainDb": -11.94,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 2.3,
+   "gainDb": -11.54,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 2.35,
+   "gainDb": -11.14,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 2.4,
+   "gainDb": -10.74,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 2.45,
+   "gainDb": -10.5,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": ""
+  },
+  {
+   "t": 2.95,
+   "gainDb": -10.5,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": ""
+  },
+  {
+   "t": 3.0,
+   "gainDb": -10.58,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 3.05,
+   "gainDb": -10.98,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 3.1,
+   "gainDb": -11.38,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 3.15,
+   "gainDb": -11.78,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 3.2,
+   "gainDb": -12.18,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 3.25,
+   "gainDb": -12.5,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 4.1,
+   "gainDb": -12.5,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 4.15,
+   "gainDb": -12.1,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 4.2,
+   "gainDb": -11.7,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 4.25,
+   "gainDb": -11.3,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 4.3,
+   "gainDb": -10.9,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 4.35,
+   "gainDb": -10.5,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": ""
+  },
+  {
+   "t": 5.1,
+   "gainDb": -10.5,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": ""
+  },
+  {
+   "t": 5.15,
+   "gainDb": -10.7,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 5.2,
+   "gainDb": -11.1,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 5.25,
+   "gainDb": -11.5,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 5.3,
+   "gainDb": -11.9,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 5.35,
+   "gainDb": -12.3,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 5.4,
+   "gainDb": -12.5,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 8.85,
+   "gainDb": -12.5,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 8.9,
+   "gainDb": -12.3,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 8.95,
+   "gainDb": -11.9,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 9.0,
+   "gainDb": -11.5,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 9.05,
+   "gainDb": -11.1,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 9.1,
+   "gainDb": -10.7,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 9.15,
+   "gainDb": -10.5,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": ""
+  },
+  {
+   "t": 9.9,
+   "gainDb": -10.5,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": ""
+  },
+  {
+   "t": 9.95,
+   "gainDb": -10.98,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 10.0,
+   "gainDb": -11.78,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 10.05,
+   "gainDb": -12.58,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 10.1,
+   "gainDb": -13.38,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 10.15,
+   "gainDb": -14.18,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 10.2,
+   "gainDb": -14.5,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 11.35,
+   "gainDb": -14.5,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 11.4,
+   "gainDb": -13.7,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 11.45,
+   "gainDb": -12.9,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 11.5,
+   "gainDb": -12.1,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 11.55,
+   "gainDb": -11.3,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 11.6,
+   "gainDb": -10.5,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": ""
+  },
+  {
+   "t": 12.1,
+   "gainDb": -10.5,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": ""
+  },
+  {
+   "t": 12.15,
+   "gainDb": -10.74,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 12.2,
+   "gainDb": -11.54,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 12.25,
+   "gainDb": -12.34,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 12.3,
+   "gainDb": -13.14,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 12.35,
+   "gainDb": -13.94,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 12.4,
+   "gainDb": -14.5,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 14.0,
+   "gainDb": -14.5,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 14.05,
+   "gainDb": -13.78,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 14.1,
+   "gainDb": -12.98,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 14.15,
+   "gainDb": -12.18,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 14.2,
+   "gainDb": -11.38,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 14.25,
+   "gainDb": -10.58,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 14.3,
+   "gainDb": -10.5,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": ""
+  },
+  {
+   "t": 15.2,
+   "gainDb": -10.5,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": ""
+  },
+  {
+   "t": 15.25,
+   "gainDb": -10.54,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 15.3,
+   "gainDb": -10.94,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 15.35,
+   "gainDb": -11.34,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 15.4,
+   "gainDb": -11.74,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 15.45,
+   "gainDb": -12.14,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 15.5,
+   "gainDb": -12.5,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 16.0,
+   "gainDb": -12.5,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 16.05,
+   "gainDb": -12.38,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 16.1,
+   "gainDb": -11.98,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 16.15,
+   "gainDb": -11.58,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 16.2,
+   "gainDb": -11.18,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 16.25,
+   "gainDb": -10.78,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 16.3,
+   "gainDb": -10.5,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": ""
+  },
+  {
+   "t": 16.9,
+   "gainDb": -10.5,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": ""
+  },
+  {
+   "t": 16.95,
+   "gainDb": -10.74,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 17.0,
+   "gainDb": -11.14,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 17.05,
+   "gainDb": -11.54,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 17.1,
+   "gainDb": -11.94,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 17.15,
+   "gainDb": -12.34,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 17.2,
+   "gainDb": -12.5,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 18.35,
+   "gainDb": -12.5,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 18.4,
+   "gainDb": -12.26,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 18.45,
+   "gainDb": -11.86,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 18.5,
+   "gainDb": -11.46,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 18.55,
+   "gainDb": -11.06,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 18.6,
+   "gainDb": -10.66,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 18.65,
+   "gainDb": -10.5,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": ""
+  },
+  {
+   "t": 20.45,
+   "gainDb": -10.5,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": ""
+  },
+  {
+   "t": 20.5,
+   "gainDb": -11.14,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 20.55,
+   "gainDb": -11.94,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 20.6,
+   "gainDb": -12.74,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 20.65,
+   "gainDb": -13.54,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 20.7,
+   "gainDb": -14.34,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 20.75,
+   "gainDb": -14.5,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 24.05,
+   "gainDb": -14.5,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 24.1,
+   "gainDb": -13.94,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 24.15,
+   "gainDb": -13.14,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 24.2,
+   "gainDb": -12.34,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 24.25,
+   "gainDb": -11.54,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 24.3,
+   "gainDb": -10.74,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 24.35,
+   "gainDb": -10.5,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": ""
+  },
+  {
+   "t": 24.85,
+   "gainDb": -10.5,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": ""
+  },
+  {
+   "t": 24.9,
+   "gainDb": -10.74,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 24.95,
+   "gainDb": -11.14,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 25.0,
+   "gainDb": -11.54,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 25.05,
+   "gainDb": -11.94,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 25.1,
+   "gainDb": -12.34,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 25.15,
+   "gainDb": -12.5,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 27.65,
+   "gainDb": -12.5,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 27.7,
+   "gainDb": -12.18,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 27.75,
+   "gainDb": -11.78,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 27.8,
+   "gainDb": -11.38,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 27.85,
+   "gainDb": -10.98,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 27.9,
+   "gainDb": -10.58,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 27.95,
+   "gainDb": -10.5,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": ""
+  },
+  {
+   "t": 29.9,
+   "gainDb": -10.5,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": ""
+  },
+  {
+   "t": 29.95,
+   "gainDb": -10.78,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 30.0,
+   "gainDb": -11.18,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 30.05,
+   "gainDb": -11.58,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 30.1,
+   "gainDb": -11.98,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 30.15,
+   "gainDb": -12.38,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 30.2,
+   "gainDb": -12.5,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 34.4,
+   "gainDb": -12.5,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 34.45,
+   "gainDb": -12.38,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 34.5,
+   "gainDb": -11.98,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 34.55,
+   "gainDb": -11.58,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 34.6,
+   "gainDb": -11.18,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 34.65,
+   "gainDb": -10.78,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 34.7,
+   "gainDb": -10.5,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": ""
+  },
+  {
+   "t": 35.35,
+   "gainDb": -10.5,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": ""
+  },
+  {
+   "t": 35.4,
+   "gainDb": -10.66,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 35.45,
+   "gainDb": -11.06,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 35.5,
+   "gainDb": -11.46,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 35.55,
+   "gainDb": -11.86,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 35.6,
+   "gainDb": -12.26,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 35.65,
+   "gainDb": -12.5,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 37.55,
+   "gainDb": -12.5,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 37.6,
+   "gainDb": -12.42,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 37.65,
+   "gainDb": -12.02,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 37.7,
+   "gainDb": -11.62,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 37.75,
+   "gainDb": -11.22,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 37.8,
+   "gainDb": -10.82,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 37.85,
+   "gainDb": -10.5,
+   "interp": "cosine",
+   "event": "auto",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": ""
+  },
+  {
+   "t": 43.8,
+   "gainDb": -10.5,
+   "interp": "cosine",
+   "event": "end",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": ""
+  }
+ ],
+ "duck": {
+  "depthDb": 3.0,
+  "attackMs": 90,
+  "releaseMs": 650,
+  "lookaheadMs": 150,
+  "thresholdDb": -42,
+  "maxTotalCutDb": 26
+ },
+ "eq": {
+  "midHz": 2700,
+  "midQ": 0.9,
+  "midCutDb": -6.0,
+  "lowMidHz": 900,
+  "lowMidCutDb": -2.0
+ },
+ "master": {
+  "lufs": -14.0,
+  "limiterDb": -2.3
+ },
+ "mixes": {}
+}
