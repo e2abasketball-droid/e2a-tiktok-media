@@ -40,10 +40,10 @@ import onboard_brand as ob  # noqa: E402  (colour maths, floor tones, red-family
 BUNDLED_FONTS = ['Anton', 'Inter', 'Barlow Condensed', 'Barlow Semi Condensed', 'Archivo', 'Archivo Black', 'Inter Tight']
 # motion / graphics language per layout family (v2.intro). Every value can be overridden with --overrides.
 STYLE = {
-    'arena':         {'transition': 'shutter', 'trans_frames': 14, 'kit': 'classic',  'apron': 'short', 'logo_alpha': 0.9,  'logo_w': 3.2, 'collar': True},
-    'campaign':      {'transition': 'slash',   'trans_frames': 12, 'kit': 'contrast', 'apron': 'name',  'logo_alpha': 0.95, 'logo_w': 3.8, 'collar': False},
+    'arena':         {'transition': 'shutter', 'trans_frames': 14, 'kit': 'classic',  'apron': 'none', 'logo_alpha': 0.9,  'logo_w': 3.2, 'collar': True},
+    'campaign':      {'transition': 'slash',   'trans_frames': 12, 'kit': 'contrast', 'apron': 'none',  'logo_alpha': 0.95, 'logo_w': 3.8, 'collar': False},
     'institutional': {'transition': 'dip',     'trans_frames': 16, 'kit': 'clean',    'apron': 'none',  'logo_alpha': 0.6,  'logo_w': 2.6, 'collar': True},
-    'grid':          {'transition': 'iris',    'trans_frames': 14, 'kit': 'training', 'apron': 'short', 'logo_alpha': 0.8,  'logo_w': 3.0, 'collar': False},
+    'grid':          {'transition': 'iris',    'trans_frames': 14, 'kit': 'training', 'apron': 'none', 'logo_alpha': 0.8,  'logo_w': 3.0, 'collar': False},
 }
 TRANSITIONS = ['cut', 'shutter', 'slash', 'dip', 'iris']
 KIT_STYLES = ['classic', 'contrast', 'clean', 'training']
@@ -142,7 +142,17 @@ def resolve(brand, overrides=None, crest=None):
     if floor not in ob.FLOORS:
         issues.append(('WARN', 'floor', f'unknown floor {floor!r}: maple used'))
         floor = 'maple'
-    v2.update({'intro': layout, 'outro': o.get('outro', v2.get('outro', layout)), 'floor': floor,
+    # key paint must read on the parquet: switch the stain (like onboard_brand.py) when the chosen one fails
+    ident_col = ob.identity_colour(b)
+    def paint_ok(fl):
+        return ob.contrast(ident_col, ob.FLOORS[fl]) >= 1.5 or ob.hue_gap(ident_col, ob.FLOORS[fl]) >= 40
+    if not paint_ok(floor):
+        alt = next((fl for fl in ('ebony', 'ash', 'maple') if paint_ok(fl)), None)
+        if alt:
+            issues.append(('WARN', 'floor', f'key paint {ident_col} does not read on {floor}: floor switched to {alt}'))
+            floor = alt
+    outro = o.get('outro') or (layout if 'layout' in o else v2.get('outro', layout))
+    v2.update({'intro': layout, 'outro': outro, 'floor': floor,
                'scoreboard': o.get('scoreboard', v2.get('scoreboard', {'arena': 'block', 'campaign': 'slash', 'institutional': 'minimal', 'grid': 'pill'}[layout])),
                'accent_weight': o.get('accent_weight', v2.get('accent_weight', 'regular'))})
     v2.setdefault('kind', 'club')
@@ -161,13 +171,16 @@ def resolve(brand, overrides=None, crest=None):
     apron = deep if dark else ob.mix(jersey, '#000000', 0.72)
     apron_ink = best(['#F3EEE4', '#15171A', ob.accent_colour(b)], [apron])
     word = {'short': b['short'].upper(), 'name': b['name'].upper(), 'none': ''}.get(style['apron'], '')
+    if word:
+        issues.append(('WARN', 'apron_word', 'the engine paints courtLook.word between the arc and half court, under the centre crest: '
+                                             'the crest is moved to logoY 12.6 m'))
     if len(word) > APRON_MAX_CHARS:
         short_word = b['name'].split()[0].upper()
         issues.append(('WARN', 'apron_word', f'"{word}" > {APRON_MAX_CHARS} chars: "{short_word}" used'))
         word = short_word
     r, g, bl = ob.rgb(jersey)
     court = {'floor': floor, 'paint': f'rgba({r},{g},{bl},{0.94 if style["kit"] != "clean" else 0.86})', 'word': word,
-             'ink': apron_ink, 'matte': 1, 'logoFlip': True, 'logoY': 10.6, 'logoW': style['logo_w']}
+             'ink': apron_ink, 'matte': 1, 'logoFlip': True, 'logoY': 12.6 if word else 10.6, 'logoW': style['logo_w']}
     stands = ob.mix(apron, '#000000', 0.3)
     theme = {'navy': apron, 'gold': ov_acc, 'standA': stands, 'standB': ob.mix(apron, '#000000', 0.15), 'bg': ob.mix(apron, '#000000', 0.55),
              'courtLogoAlpha': style['logo_alpha']}

@@ -151,7 +151,11 @@ def build(prospect, out, brand_path=None, render=True, clip=None, bundle='/tmp/l
     log['steps'].append(('03_education_sample', 'BUILT'))
     # 04 comparison: three directions for the same brand
     dirs = [d1]
-    for alt in ALTS[ident['layout']]:
+    # the campaign intro card is designed for dark primaries (light tagline): light brands get the other families
+    alts = ALTS[ident['layout']]
+    if ci.ob.is_light(brand['primary']):
+        alts = [x for x in ['grid', 'institutional', 'arena'] if x != ident['layout']][:2]
+    for alt in alts:
         dd = os.path.join(out, '_directions', alt)
         identity_dir(brand_path, dd, {'layout': alt, 'scoreboard': {'arena': 'block', 'campaign': 'slash', 'institutional': 'minimal', 'grid': 'pill'}[alt],
                                       'floor': {'campaign': 'ebony', 'grid': 'ash'}.get(alt, 'maple')})

@@ -12,7 +12,8 @@ Root.tsx, plays and production defaults untouched. Every demo identity is FICTIO
 From one brand JSON it derives a complete visual language (`identity.json`, `IDENTITY.md`):
 palette roles; home kit (jersey, separate shorts, trim, numbers, socks, v-collar, by kit style classic / contrast / clean / training)
 and a neutral guest kit (never red, contrast >= 3 vs home jersey and shorts); bundled fonts only (unknown = Anton/Inter + WARN);
-court (parquet stain, key paint, apron colour + apron wordmark, crest size/opacity); scoreboard style; overlay accent (moved in its
+court (parquet stain, auto-switched when the key paint would not read on it; key paint; apron colour; crest size/opacity; optional
+apron wordmark via `{"apron": "short"|"name"}`, which moves the crest to 12.6 m because the engine paints the word under it); scoreboard style; overlay accent (moved in its
 own hue until it reads on the floor and stays away from the error red); transition family (shutter / slash / dip / iris, frames);
 end screen. Layout family (arena / campaign / institutional / grid) sets the defaults; any field can be overridden.
 QC rows: ink on primary, numbers on both kits, home vs guest, shorts vs guest, overlay on floor, overlay vs error hue, key paint on
@@ -48,9 +49,11 @@ disappears), ASSUMPTION (`tools/lab/studio/cost_assumptions.json`, editable, unv
 One voice take per video: versions and revisions never add narration cost. Output says "INTERNAL INDICATIVE ESTIMATE ... not an offer".
 
 ## Tests
-    python3 -m pytest -q tools/tests/test_lab_studio3.py     # 26 tests (club identity, coach request e2e no render, showcase no render, estimator)
+    python3 -m pytest -q tools/tests/test_lab_studio3.py     # 28 tests (club identity, coach request e2e no render, showcase no render, estimator)
 
 ## Limits
+- brandv2 `campaign` intro card assumes a dark primary (white tagline): showcase directions skip it for light brands.
+- Layout override also sets the outro family unless `outro` is given.
 - Court lines stay white (engine literal); the apron word uses the engine's existing `courtLook.word`.
 - Transitions are 2D overlays at the cuts; MG library (`template/src/lab/mg`) not yet used for club transitions.
 - Brand accent rings/lanes exist only for horns plays (generator rule); other plays get no accent overlays yet.

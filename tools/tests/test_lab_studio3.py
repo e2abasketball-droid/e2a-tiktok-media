@@ -219,3 +219,17 @@ def test_showcase_refuses_real_client(tmp_path):
     bp.write_text(json.dumps(b))
     with pytest.raises(SystemExit):
         showcase.build('club', str(tmp_path / 'o'), str(bp), render=False)
+
+
+def test_floor_switch_and_outro_follows_layout_override():
+    I, rb = ci.resolve(brand('DEMO_P10_B_ACADEMY_V2'), {'layout': 'institutional', 'floor': 'maple'})
+    assert I['status'] != 'ERROR', I['issues']
+    assert I['court']['floor'] != 'maple' and any(i['check'] == 'floor' for i in I['issues'])
+    assert rb['v2']['outro'] == 'institutional'
+
+
+def test_apron_word_moves_the_crest():
+    I, _ = ci.resolve(brand('DEMO_P10_A_CLUB'), {'apron': 'short'})
+    assert I['court']['word'] == 'IV' and I['court']['logoY'] > 11
+    I, _ = ci.resolve(brand('DEMO_P10_A_CLUB'))
+    assert I['court']['word'] == '' and I['court']['logoY'] == 10.6
