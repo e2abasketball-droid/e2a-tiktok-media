@@ -8,7 +8,7 @@ changed. No footage, frames, faces or model weights are in the repo.
 |---|---|---|---|
 | A | [Pose estimation on E2A's own training footage -> court](A-pose-estimation.md) | MediaPipe Pose full 31-33 ms/frame CPU, detect 1.00 for one dominant person, jitter 1.7-2.6 % body height; second person lost (persons/frame 0.83 with 2 on screen); handheld drift 820-990 px in 2 s; ground error 0.5-2 m median at eye level, 0.25-0.45 m from a 4 m camera | 2D single-player reference: yes. Footage -> 3D plays: STOP with current footage; continue only with a fixed elevated camera + multi-person model |
 | B | [Motion matching on the E2A mocap library](B-motion-matching.md) | DB = 2 clips / 184 frames; self-test replay OK (0.088 m traj err); on horns-rp-a-help MM skates 1.8-2.6 m/s vs engine 0.07-0.11 m/s, 51-58 DB jumps in 10.4 s | STOP until >= 10 min of E2A locomotion takes exist |
-| C | [Render benchmark](C-render-benchmark.md) | not run: render lock held by the integrator queue the whole session | NOT RUN (protocol written) |
+| C | [Render benchmark](C-render-benchmark.md) | 45-frame VILab3D clip, 7 configs x 2 passes (Wave C factory2): concurrency 1-3 equal, angle = swangle, PNG frames same speed and 47 % smaller MP4 | RUN (measured) |
 | D | [Decision simulator](D-decision-simulator.md) | coached answers matched: v0 5/10, **v1 7/10**, v2 6/10; misses explained (no pass types, no help recovery, one claim vs VI threshold disagreement) | CONTINUE as QC / teaching aid |
 
 ## Commands

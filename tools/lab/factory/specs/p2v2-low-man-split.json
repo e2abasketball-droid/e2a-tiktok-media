@@ -1,0 +1,123 @@
+{
+ "id": "p2v2-low-man-split",
+ "concept": "Low man helps, the split defender guards two shooters and closes out on the pass",
+ "content_type": "defensive_iq",
+ "format": "9:16",
+ "duration_s": 34,
+ "script": {
+  "lines": [
+   [
+    "hook",
+    "One defender. Two shooters. Who does he guard?"
+   ],
+   [
+    "setup",
+    "The drive beats the first defender."
+   ],
+   [
+    "suspense",
+    "The low man steps in to help."
+   ],
+   [
+    "explanation",
+    "Now the split defender stands between two shooters."
+   ],
+   [
+    "pre-reveal",
+    "He does not guess. He reads the pass."
+   ],
+   [
+    "reveal",
+    "Ball in the air, he closes out."
+   ],
+   [
+    "lesson",
+    "Guess early and the wing is open. Read the pass."
+   ],
+   [
+    "close",
+    "Would you stay between, or jump the corner?"
+   ]
+  ]
+ },
+ "plays": [
+  {
+   "id": "lab-lm-right",
+   "role": "main",
+   "label": "right: stay between, read the pass"
+  },
+  {
+   "id": "lab-lm-wrong",
+   "role": "branch",
+   "label": "wrong: guesses the corner, wing open"
+  }
+ ],
+ "identity": {
+  "kind": "e2a"
+ },
+ "camera": {
+  "mode": "smart",
+  "action": "kickout",
+  "subjects": "ball,handler,receiver,rim,X3,X4"
+ },
+ "narrator": {
+  "voice": "nathaniel",
+  "audio": "off"
+ },
+ "overlays": {
+  "vi_layers": [
+   "roles"
+  ]
+ },
+ "render": {
+  "renderer": "vi3d",
+  "play": "lab-lm-right",
+  "t0": 0.6,
+  "t1": 5.6,
+  "candidate_s": 5.0,
+  "title": "The split",
+  "sub": "Low man helps. The split guards two.",
+  "note": "Roles computed from positions, ball, rim and matchups.",
+  "cover_t": 2.0,
+  "logo_upright": true
+ },
+ "validation": {
+  "skeleton": true,
+  "waivers": [
+   {
+    "check": "DOUBLE_DRIBBLE",
+    "player": "O2",
+    "reason": "play data has a 0.04 s non-dribble 'hold' (0.62-0.66 s) between two dribble segments at the drive start: formally a double dribble, visually a hand change. Accepted for a CANDIDATE; fix the ball events (new play id) before a master."
+   },
+   {
+    "check": "BALL_DOUBLE_DRIBBLE",
+    "player": "O2",
+    "reason": "same 0.04 s hold finding as DOUBLE_DRIBBLE, now also reported by qc2 (ball rows, after the Wave B merge) under this name. play data has a 0.04 s non-dribble 'hold' (0.62-0.66 s) between two dribble segments at the drive start: formally a double dribble, visually a hand change. Accepted for a CANDIDATE; fix the ball events (new play id) before a master."
+   }
+  ]
+ },
+ "mg": {
+  "intro": {
+   "component": "IQChallengeIntro",
+   "props": {
+    "question": "One defender. Two shooters. Who does he guard?",
+    "seconds": 3,
+    "duration": 2.6
+   }
+  },
+  "outro": {
+   "component": "ConceptReveal",
+   "props": {
+    "label": "THE READ",
+    "concept": "READ THE PASS",
+    "definition": "Stay between. Close out when the ball is in the air.",
+    "duration": 2.6
+   }
+  }
+ },
+ "cover": {
+  "engine": "remotion",
+  "kicker": "E2A BASKETBALL IQ"
+ },
+ "notes": "Wave C factory2 re-run of P2 with the new gates: subtitles (placeholder, audio off), MG intro/outro, logo_upright, cover V2."
+}

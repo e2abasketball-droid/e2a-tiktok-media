@@ -28,6 +28,7 @@ DEFAULTS = {
     'overlays': {'vi_layers': [], 'accent': False, 'mg': []},
     'render': {'renderer': 'auto', 'concurrency': 2},
     'validation': {'skeleton': True, 'auto_stable_overlays': True, 'test_play': False, 'window_only': True, 'max_render_s_per_frame': 6, 'waivers': []},
+    'cover': {'engine': 'remotion', 'kicker': 'E2A BASKETBALL IQ'},
     'caption': {'hashtags': ['#basketball', '#basketballiq', '#europeanbasketball', '#E2ABasketball'], 'cta': 'Follow for more reads.'},
 }
 
@@ -174,6 +175,12 @@ def load_spec(src):
         n['take'] = _resolve(n.get('take'), base) if n.get('take') else None
         if not n.get('take') or not os.path.exists(n['take']):
             problems.append('narrator: audio existing needs a take file on disk (the Lab never generates voice)')
+    if n.get('words'):
+        if n['audio'] != 'existing':
+            problems.append('narrator.words needs audio existing (words belong to a real take)')
+        n['words'] = _resolve(n['words'], base)
+        if not os.path.exists(n['words']):
+            problems.append(f'narrator.words not found: {n["words"]}')
     m = s['music']
     if m['mode'] == 'library':
         m['file'] = _resolve(m.get('file'), base) if m.get('file') else None
