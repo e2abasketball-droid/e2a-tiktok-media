@@ -233,7 +233,7 @@ def build(words, voice, music=None):
     def spacing_marks(t_sc, t_elb, to):
         """V3: the two spots of the right spacing (gold discs + labels) and the gold link that shows the distance between them"""
         return [space(*SC_SPOT, t_sc, to, 0.8), ftext('SHORT CORNER', SC_SPOT[0] - 0.3, SC_SPOT[1] + 1.3, t_sc + 0.05, to, 0.55, GOLD),
-                space(*ELB_SPOT, t_elb, to, 0.8), ftext('ELBOW', ELB_SPOT[0] + 1.5, ELB_SPOT[1] - 0.1, t_elb + 0.05, to, 0.55, GOLD),
+                space(*ELB_SPOT, t_elb, to, 0.8), ftext('ELBOW', ELB_SPOT[0] - 0.75, ELB_SPOT[1] + 1.2, t_elb + 0.05, to, 0.55, GOLD),
                 cov('O4', 'O5', t_elb + 0.3, to, GOLD)]
 
     m = M
@@ -470,9 +470,9 @@ def build(words, voice, music=None):
     # V3 (owner 20 Dec): mistake #5 must read WITHOUT the narration: wrong = runner and post on the same baseline spot (red
     # band, one defender between them); right = the post HIGH at the elbow, ~4.5 m from the short corner, X5 dragged up.
     EXTRA = {41: (
-        [lambda fr, to: band(['O4', 'O5'], fr + 0.9, to, RED, 0.3), lambda fr, to: ftext('SAME SPOT', 3.7, 3.3, fr + 1.0, to, 0.55, RED)],
+        [lambda fr, to: band(['O4', 'O5'], max(fr + 0.9, to - 1.7), to, RED, 0.3), lambda fr, to: ftext('SAME SPOT', 3.7, 3.3, max(fr + 1.0, to - 1.6), to, 0.55, RED)],   # once the runner has arrived
         [lambda fr, to: spacing_marks(fr + 0.5, fr + 0.9, to), lambda fr, to: [route('X5', mcs['choose'] - 1.4, mcs['choose'] + 0.2, fr + 1.2, to, WHITE, True)]],
-        [lambda fr, to: pin('X5', 'GUARDS BOTH', fr + 1.0, to, 'red', 26)],
+        [lambda fr, to: pin('X5', 'GUARDS BOTH', max(fr + 1.0, to - 1.6), to, 'red', 26)],
         [lambda fr, to: pin('O5', 'HIGH, AT THE ELBOW', fr + 0.6, to, 'gold', 26)])}
     cut['m1'] = c(37, 0.3)
     chapter(8, t0)
