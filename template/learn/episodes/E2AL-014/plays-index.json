@@ -101,21 +101,55 @@
   },
   "read": "middle"
  },
+ "e2al14-c5-skip": {
+  "title": "E2AL-014 ch5: version A, the chaser sinks on the high post, skip to the weak-side wing",
+  "duration": 6.564,
+  "marks": {
+   "start": 0.0,
+   "p_corner": 0.8,
+   "p_corner_c": 1.594,
+   "empty": 1.894,
+   "sink": 2.044,
+   "p_skip": 2.744,
+   "p_skip_c": 3.844,
+   "shot": 4.294,
+   "shot_in": 5.364,
+   "end": 6.564
+  },
+  "read": "skipA"
+ },
  "e2al14-c5-wing": {
-  "title": "E2AL-014 ch5: the wing defender takes the corner, the wing is free",
-  "duration": 5.712,
+  "title": "E2AL-014 ch5: version B, the middle defender sinks, pass to the high post",
+  "duration": 6.249,
   "marks": {
    "start": 0.0,
    "p_corner": 0.8,
    "p_corner_c": 1.594,
    "wing_down": 1.794,
-   "p_back": 2.144,
-   "p_back_c": 2.942,
-   "shot": 3.442,
-   "shot_in": 4.512,
-   "end": 5.712
+   "p_hp": 2.594,
+   "p_hp_c": 3.529,
+   "shot": 4.129,
+   "shot_in": 5.049,
+   "end": 6.249
   },
-  "read": "wing"
+  "read": "hpB"
+ },
+ "e2al14-c5-wing-skip": {
+  "title": "E2AL-014 ch5: version B, the middle defender steps up, skip to the weak-side wing",
+  "duration": 6.614,
+  "marks": {
+   "start": 0.0,
+   "p_corner": 0.8,
+   "p_corner_c": 1.594,
+   "wing_down": 1.794,
+   "stepup": 2.144,
+   "p_skip": 2.794,
+   "p_skip_c": 3.894,
+   "shot": 4.344,
+   "shot_in": 5.414,
+   "end": 6.614
+  },
+  "read": "skipB"
  },
  "e2al14-c6-lay": {
   "title": "E2AL-014 ch6: baseline runner, short corner catch, layup",

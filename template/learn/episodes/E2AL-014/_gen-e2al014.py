@@ -24,7 +24,7 @@ GOLD, WHITE, RED, NAVY = '#C9A24D', '#FFFFFF', '#E5483A', '#0B1C3D'
 A = 16 / 9
 r3 = lambda x: round(float(x), 3)
 norm = lambda s: re.sub('[^a-z0-9]', '', s.lower())
-NEW = ('c2-shift', 'c3-bad', 'c3-good', 'c4-wing', 'c4-hp', 'c5-middle', 'c5-wing', 'c6-lay', 'c6-dump', 'c6-kick',
+NEW = ('c2-shift', 'c3-bad', 'c3-good', 'c4-wing', 'c4-hp', 'c5-middle', 'c5-skip', 'c5-wing', 'c5-wing-skip', 'c6-lay', 'c6-dump', 'c6-kick',
        'c7-stepup', 'c7-pinch', 'c7-shoot', 'c8-reversal', 'c8-skip', 'c9-wingtrap', 'c9-cornertrap', 'c9-retreat', 'c10-short', 'c10-fly',
        'c10-extra', 'm1-wrong', 'm1-right', 'm2-wrong', 'm3-wrong', 'm4-wrong', 'm5-wrong')
 PIDS = {k: f'e2al14-{k}' for k in NEW}
@@ -102,7 +102,7 @@ def build(words, voice, music=None):
         assert len(hits) > n, (k, word, n)
         return hits[n]
 
-    END = r3(words[-1]['end'] + 3.8)
+    END = r3(words[-1]['end'] + 4.8)       # V5: end card 4.2 s (spoken sign-off 'E2A Learn. More than a game.', _outro.py)
     shots, learn, SPEEDS = [], [], {}
 
     def add(sid, at, play, rm, cams, ov=(), scr=()):
@@ -345,31 +345,75 @@ def build(words, voice, music=None):
         g=W(12, 'In') - 0.6, pn=pins([('O3', 'CORNER', W(12, 'corner') - 0.1, t1, 'gold'), ('X5', 'RUNS OUT · MOST VERSIONS', W(12, 'baseline') - 0.1, t1, 'white')]), lo=0.5)
     item('caption', S(12), W(12, 'In') - 0.1, text='THE CORNER · HARDEST PASS')
     item('caption', W(12, 'In'), t1 + 0.1, text='VERSION A · THE BASELINE DEFENDER RUNS OUT', tone='white')
-    # line 13: he runs out, the rim is empty, the middle defender drops, the high post opens
+    # line 13 (V5, owner 20 Dec, 2:02): he runs out, the rim is empty, the middle defender drops, the high post opens.
+    # Two reads with the real defenders: read 1 = high post free -> pass inside; read 2 = the CHASER sinks to close that
+    # pass -> the weak-side wing is wide open (X2 sits on the rim) -> skip over the top.
     t0 = cut['c5rim']
-    cut['c5wing'] = r3(S(14) - 0.25)
-    t1 = cut['c5wing']
+    cut['c5skip'] = r3(W(13, 'But') - 0.25)
+    t1 = cut['c5skip']
     p0 = cm['p_corner'] + 0.3
-    add('05-middle', t0, 'c5-middle', RM(t0, t1, [(t0, p0), (W(13, 'drop') + 0.1, cm['p_hp'] - 0.05)] + run(W(13, 'opens') - 0.3, cm['p_hp'], cm['layup_in'] + 0.4, 0.8)),
+    add('05-middle', t0, 'c5-middle', RM(t0, t1, [(t0, p0), (W(13, 'drop') + 0.1, cm['p_hp'] - 0.05)]
+                                          + run(W(13, 'pass') - 0.3, cm['p_hp'] - 0.05, cm['p_hp_c'] + 0.7, fit_rate(W(13, 'pass') - 0.3, t1 - 0.4, cm['p_hp'] - 0.05, cm['p_hp_c'] + 0.7, 0.5, 1.0))),
         [key(t0, CAM_R), key(W(13, 'opens'), CAM_R), key(t1, CAM_MAIN)],
         markers(t0, t1) + [space(0, 1.7, W(13, 'rim') - 0.2, W(13, 'opens'), 0.85), ring('X3', W(13, 'drop') - 0.3, t1, WHITE, 0.95),
-                           dash('O3', 'O5', cm['p_hp'], cm['p_hp_c'], W(13, 'opens') - 0.3, t1, GOLD), dash('O5', 'O4', cm['p_in'], cm['p_in_c'], W(13, 'opens') - 0.3, t1, GOLD)],
+                           space(0.55, 5.0, W(13, 'opens') - 0.2, W(13, 'pass') - 0.1, 0.8),
+                           dash('O3', 'O5', cm['p_hp'], cm['p_hp_c'], W(13, 'pass') - 0.3, t1, GOLD)],
         pins([('X5', 'RUNS OUT', S(13) + 0.1, W(13, 'rim') - 0.1, 'white'), ('X3', 'DROPS', W(13, 'drop') - 0.2, W(13, 'opens') - 0.1, 'white'),
               ('O5', 'HIGH POST OPENS', W(13, 'opens') - 0.1, t1, 'gold')]))
     item('caption', W(13, 'rim') - 0.2, W(13, 'the', 1) - 0.1, text='THE RIM IS EMPTY')
-    item('caption', W(13, 'the', 1), t1 + 0.1, text='MIDDLE DEFENDER DROPS · HIGH POST OPENS')
-    # line 14: the wing defender takes the corner instead
+    item('caption', W(13, 'the', 1), W(13, 'If') - 0.1, text='MIDDLE DEFENDER DROPS · HIGH POST OPENS')
+    item('caption', W(13, 'If'), t1 + 0.1, text='READ 1 · HIGH POST FREE · PASS INSIDE')
+    t0 = cut['c5skip']
+    cut['c5wing'] = r3(S(14) - 0.25)
+    t1 = cut['c5wing']
+    ck = m['c5-skip']
+    q0 = ck['p_corner_c'] + 0.3
+    add('05-skip', t0, 'c5-skip', RM(t0, t1, [(t0, q0)] + run(W(13, 'chaser') - 0.1, q0, ck['p_skip'] - 0.1, 0.6)
+                                      + run(W(13, 'Skip') - 0.1, ck['p_skip'] - 0.1, ck['shot_in'] + 0.4, fit_rate(W(13, 'Skip') - 0.1, t1 - 0.3, ck['p_skip'] - 0.1, ck['shot_in'] + 0.4, 0.6, 1.0))),
+        [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
+        markers(t0, t1) + [ring('X1', W(13, 'chaser') - 0.2, t1, WHITE, 0.95), ring('X2', W(13, 'weakside') - 0.1, W(13, 'Skip'), WHITE, 0.95),
+                           space(-5.05, 6.9, W(13, 'weakside') - 0.2, W(13, 'Skip') + 0.6, 0.95),
+                           dash('O3', 'O1', ck['p_skip'], ck['p_skip_c'], W(13, 'Skip') - 0.2, t1, GOLD)],
+        pins([('X1', 'CHASER SINKS', W(13, 'chaser') - 0.1, W(13, 'Skip') - 0.1, 'white'), ('X2', 'ON THE RIM', W(13, 'weakside') - 0.1, W(13, 'Skip') - 0.1, 'white'),
+              ('O1', 'WEAK-SIDE WING · WIDE OPEN', W(13, 'weakside') - 0.1, t1, 'gold')]))
+    item('caption', W(13, 'But') - 0.05, W(13, 'the', 5) - 0.1, text='READ 2 · THE CHASER SINKS', tone='white')
+    item('caption', W(13, 'the', 5), W(13, 'Skip') - 0.1, text='WEAK-SIDE WING · WIDE OPEN')
+    item('caption', W(13, 'Skip'), t1 + 0.1, text='SKIP IT OVER THE TOP')
+    # line 14 (V5, owner 20 Dec, 2:15): version B, the wing defender takes the corner. The baseline defender STAYS HOME:
+    # the short corner is covered (never drawn as open). Open spots = high post + weak-side wing; middle defender sinks ->
+    # high post, steps up -> skip to the weak-side wing.
     t0 = cut['c5wing']
+    cut['c5wskip'] = r3(W(14, 'If', 1) - 0.25)
+    t1 = cut['c5wskip']
+    cw = m['c5-wing']
+    hold = cw['p_hp'] - 0.15
+    add('05-wing', t0, 'c5-wing', RM(t0, t1, [(t0, 0.4)] + run(S(14) + 0.1, 0.4, hold, fit_rate(S(14) + 0.1, W(14, 'covered'), 0.4, hold, 0.5, 1.0))
+                                      + run(W(14, 'pass') - 0.3, hold, cw['shot_in'] + 0.3, fit_rate(W(14, 'pass') - 0.3, t1 - 0.3, hold, cw['shot_in'] + 0.3, 0.6, 1.0))),
+        [key(t0, CAM_R), key(W(14, 'Now'), CAM_MAIN), key(t1, CAM_MAIN)],
+        markers(t0, t1) + [links(t0, W(14, 'corner')), ring('X5', W(14, 'baseline') - 0.2, W(14, 'Now'), WHITE, 0.95, True),
+                           space(0.4, 5.15, W(14, 'high') - 0.2, W(14, 'pass') + 0.4, 0.85), space(-5.05, 6.9, W(14, 'weakside') - 0.2, t1, 0.95),
+                           ring('X3', W(14, 'middle') - 0.2, t1, WHITE, 0.95),
+                           dash('O3', 'O5', cw['p_hp'], cw['p_hp_c'], W(14, 'pass') - 0.3, t1, GOLD)],
+        pins([('X4', 'TAKES THE CORNER', W(14, 'corner') - 0.2, W(14, 'baseline') - 0.35, 'white'),
+              ('X5', 'STAYS HOME · SHORT CORNER COVERED', W(14, 'baseline') - 0.1, W(14, 'Now') - 0.1, 'white'),
+              ('O5', 'HIGH POST', W(14, 'high') - 0.1, t1, 'gold'), ('O1', 'WEAK-SIDE WING', W(14, 'weakside') - 0.1, t1, 'gold'),
+              ('X3', 'SINKS', W(14, 'sinks') - 0.1, W(14, 'pass') + 0.5, 'white')]))
+    item('caption', S(14), W(14, 'baseline') - 0.35, text='VERSION B · WING DEFENDER TO THE CORNER', tone='white')
+    item('caption', W(14, 'baseline') - 0.25, W(14, 'Now') - 0.1, text='SHORT CORNER COVERED · BASELINE DEFENDER STAYS HOME', tone='white')
+    item('caption', W(14, 'Now'), W(14, 'If') - 0.1, text='OPEN: HIGH POST · WEAK-SIDE WING')
+    item('caption', W(14, 'If'), t1 + 0.1, text='MIDDLE DEFENDER SINKS · PASS TO THE HIGH POST')
+    t0 = cut['c5wskip']
     cut['ch6'] = r3(S(15) - 1.0)
     t1 = cut['ch6']
-    cw = m['c5-wing']
-    seg('05-wing', 'c5-wing', t0, t1, 0.4, cw['shot_in'] + 0.4, [key(t0, CAM_R), key(t1, CAM_R)],
-        [links(t0, W(14, 'wing', 1)), space(5.05, 7.0, W(14, 'wing', 1) - 0.1, t1, 0.85), space(4.25, 0.95, W(14, 'short') - 0.1, t1, 0.7)]
-        + passes('c5-wing', 0, 99, t0, t1, GOLD), g=S(14) + 0.1,
-        pn=pins([('X4', 'TAKES THE CORNER', W(14, 'corner') - 0.2, W(14, 'wing', 1) - 0.1, 'white'), ('O2', 'WING OPEN', W(14, 'wing', 1), t1, 'gold')]), lo=0.5)
-    item('caption', S(14), W(14, 'Then') - 0.1, text='WING DEFENDER TO THE CORNER', tone='white')
-    item('caption', W(14, 'Then'), W(14, 'Read') - 0.1, text='WING AND SHORT CORNER OPEN')
-    item('caption', W(14, 'Read'), t1 + 0.1, text='READ WHO COMES · PASS BEHIND HIM')
+    cs = m['c5-wing-skip']
+    r0 = cs['wing_down'] + 0.1
+    add('05-wing-skip', t0, 'c5-wing-skip', RM(t0, t1, [(t0, r0)] + run(W(14, 'steps') - 0.2, r0, cs['p_skip'] - 0.1, 0.7)
+                                               + run(W(14, 'skip') - 0.1, cs['p_skip'] - 0.1, cs['shot_in'] + 0.4, fit_rate(W(14, 'skip') - 0.1, t1 - 0.3, cs['p_skip'] - 0.1, cs['shot_in'] + 0.4, 0.6, 1.0))),
+        [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
+        markers(t0, t1) + [ring('X3', t0 + 0.1, t1, WHITE, 0.95), space(-5.05, 6.9, W(14, 'skip') - 0.3, W(14, 'skip') + 0.8, 0.95),
+                           dash('O3', 'O1', cs['p_skip'], cs['p_skip_c'], W(14, 'skip') - 0.2, t1, GOLD)],
+        pins([('X3', 'STEPS UP', W(14, 'steps') - 0.1, t1, 'white'), ('O1', 'SKIP · WEAK-SIDE WING', W(14, 'skip') - 0.1, t1, 'gold')]))
+    item('caption', W(14, 'If', 1), t1 + 0.1, text='SKIP TO THE WEAK-SIDE WING', sub='the middle defender steps up')
 
     # ======================================================================= CH6 BASELINE MOVEMENT & SHORT CORNER
     t0 = cut['ch6']

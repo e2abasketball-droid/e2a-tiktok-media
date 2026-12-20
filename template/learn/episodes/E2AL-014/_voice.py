@@ -17,7 +17,7 @@ SR = 48000
 RAW = os.path.join(T, 'public/e2al014/take-raw.mp3')
 OUT = os.path.join(T, 'public/e2al014/voice.wav')
 LEAD = 3.4          # intro card before the first word
-TAIL = 3.8          # end card after the last line
+TAIL = 4.8          # end card after the last line (V5: 3.8 -> 4.8, room for the spoken sign-off, _outro.py)
 # extra silence (s) AFTER script line index k (see script.json): the picture keeps playing while the narrator waits
 PAUSES = {0: 0.6, 1: 1.4, 2: 0.6, 3: 0.6, 4: 1.2, 5: 1.4, 6: 1.2, 7: 1.4, 8: 1.6,
           9: 1.6, 10: 2.6, 11: 1.4, 12: 1.6, 13: 3.2, 14: 3.0, 15: 0.8, 16: 2.4, 17: 2.6,
@@ -53,6 +53,16 @@ if _S3.get('v3_map'):
         print('V3: in-line pauses dropped (word reworded):', V3_DROPPED_MID)
     # V3 line 25 (before / after the trap closes): the retreat-dribble pass plays out before 'Once it closes'
     WORD_PAUSES_W = {**WORD_PAUSES_W, (25, 'angle.', 0): 1.4}
+# ---- V5 (owner review 2026-12-20): lines 13-14 re-voiced (one patch take spliced by _v5_splice.py into the V3 take;
+# every other line keeps its V3 samples). Reads inside the new lines get their own picture time:
+#   13: 'pass inside.' -> read 1 (pass to the high post) plays; end of line 13 -> read 2 (the chaser sinks, skip)
+#   14: 'covered.' -> the version-B shape is shown; 'pass to the high post.' -> read 1; end of line 14 -> read 2 (skip)
+if os.path.exists(os.path.join(T, 'public/e2al014/take-raw.v5.flac')):
+    RAW = os.path.join(T, 'public/e2al014/take-raw.v5.flac')
+    WORDS = 'e2al014.words.v5.json'
+    PAUSES = {**PAUSES, 13: 3.6, 14: 3.4}
+    WORD_PAUSES_W = {**WORD_PAUSES_W, (13, 'inside.', 0): 2.6, (13, 'opens.', 0): 0.4, (14, 'covered.', 0): 1.0,
+                     (14, 'wing.', 0): 0.5, (14, 'post.', 1): 2.4}
 
 
 def load(p):

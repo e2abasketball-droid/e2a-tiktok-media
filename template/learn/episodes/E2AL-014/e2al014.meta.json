@@ -1,5 +1,5 @@
 {
- "duration": 384.41,
+ "duration": 409.145,
  "cuts": {
   "ch1": 0.0,
   "c1b": 12.005,
@@ -15,34 +15,36 @@
   "c4hp": 97.157,
   "c4move": 101.531,
   "ch5": 108.44,
-  "c5rim": 118.137,
-  "c5wing": 128.31,
-  "ch6": 138.715,
-  "c6run": 144.905,
-  "c6sc": 153.625,
-  "c6dump": 163.745,
-  "c6kick": 167.385,
-  "ch7": 170.889,
-  "c7reads": 180.386,
-  "c7pinch": 188.956,
-  "c7shoot": 193.716,
-  "c7deny": 199.02,
-  "ch8": 206.396,
-  "c8skip": 214.666,
-  "c8run": 224.746,
-  "ch9": 234.34,
-  "c9ctrap": 237.04,
-  "c9escape": 245.89,
-  "c9closed": 253.29,
-  "c9outlets": 261.25,
-  "ch10": 273.09,
-  "c10out": 279.707,
-  "c10close": 288.2,
-  "c10short": 296.61,
-  "c10extra": 300.65,
-  "ch11": 304.93,
-  "ch12": 364.26,
-  "outro": 381.21
+  "c5rim": 118.108,
+  "c5skip": 130.601,
+  "c5wing": 140.608,
+  "c5wskip": 156.728,
+  "ch6": 162.45,
+  "c6run": 168.64,
+  "c6sc": 177.36,
+  "c6dump": 187.48,
+  "c6kick": 191.12,
+  "ch7": 194.624,
+  "c7reads": 204.121,
+  "c7pinch": 212.691,
+  "c7shoot": 217.451,
+  "c7deny": 222.755,
+  "ch8": 230.131,
+  "c8skip": 238.401,
+  "c8run": 248.481,
+  "ch9": 258.075,
+  "c9ctrap": 260.775,
+  "c9escape": 269.625,
+  "c9closed": 277.025,
+  "c9outlets": 284.985,
+  "ch10": 296.825,
+  "c10out": 303.442,
+  "c10close": 311.935,
+  "c10short": 320.345,
+  "c10extra": 324.385,
+  "ch11": 328.665,
+  "ch12": 387.995,
+  "outro": 404.945
  },
  "chapters": [
   {
@@ -73,37 +75,37 @@
   {
    "n": 6,
    "title": "Baseline movement & short corner",
-   "start": 138.715
+   "start": 162.45
   },
   {
    "n": 7,
    "title": "Using the high post",
-   "start": 170.889
+   "start": 194.624
   },
   {
    "n": 8,
    "title": "Skip passes & ball reversal",
-   "start": 206.396
+   "start": 230.131
   },
   {
    "n": 9,
    "title": "Escaping traps",
-   "start": 234.34
+   "start": 258.075
   },
   {
    "n": 10,
    "title": "Attacking numerical advantages",
-   "start": 273.09
+   "start": 296.825
   },
   {
    "n": 11,
    "title": "Common mistakes",
-   "start": 304.93
+   "start": 328.665
   },
   {
    "n": 12,
    "title": "Key takeaways",
-   "start": 364.26
+   "start": 387.995
   }
  ],
  "speeds": {
@@ -173,14 +175,29 @@
    0.0
   ],
   "05-middle": [
-   0.26,
-   0.06,
-   0.8,
+   0.24,
+   0.0,
+   0.5,
+   0.0
+  ],
+  "05-skip": [
+   0.0,
+   0.6,
+   0.0,
+   0.65,
    0.0
   ],
   "05-wing": [
    0.0,
    0.5,
+   0.0,
+   0.81,
+   0.0
+  ],
+  "05-wing-skip": [
+   0.0,
+   0.7,
+   0.78,
    0.0
   ],
   "06-eyes": [

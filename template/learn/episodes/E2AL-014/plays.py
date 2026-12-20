@@ -28,6 +28,15 @@ def reg(p, **meta):
     p.finish(**({'end': meta.pop('end')} if 'end' in meta else {}))
     ALL[p.pid] = {'title': p.title, 'duration': p.END, 'marks': p.marks, **meta}
     p.write()
+    # V5 (owner 20 Dec, legs of D2/D4 at 1:15, 2:21, 5:05...): COMMON CAUSE = the zone shift of the wings (and the
+    # baseline / middle slides) is a slow 1-1.5 m/s diagonal step-back; without v33legs the V3.3 engine compiles it as a
+    # braking RUN (sparse steps, planted foot ~1 m behind the hips -> pelvis dragged down = falls/sinks; the run faces
+    # along the path -> 130-180 deg twists). Every play of this lesson uses the shared kit, so the flag is set HERE for
+    # all of them (engine opt-in from E2AL-006 V4: shuffle footwork facing the ball, reach guarantee, pivots).
+    f = os.path.join(HERE, '..', '..', '..', 'tactical', 'plays', p.pid + '.json')
+    d = json.load(open(f))
+    d['v33legs'] = True
+    json.dump(d, open(f, 'w'), indent=1)
     return p
 
 
@@ -163,19 +172,68 @@ def c5_reads():
     p.claim(type='open', player='O5', at='p_hp_c', min=1.5, says='the middle defender dropped: high post open')
     p.claim(type='open', player='O4', at='p_in_c', min=1.0, says='the rim defender stepped up: the baseline is empty')
     reg(p, read='middle')
-    # read 2: the wing defender takes the corner instead -> the wing is free
-    p = Play('e2al14-c5-wing', 'E2AL-014 ch5: the wing defender takes the corner, the wing is free')
+    # V5 (owner 20 Dec, 2:02): version A, read 2. The chaser SINKS to close the pass to the high post (he leaves his
+    # elbow spot (2.05, 5.85) and sits on O5's line) -> the weak-side wing (O1, drifted from the slot to the left wing)
+    # is wide open: X2 is on the rim (corner rule: weak wing to the rim) -> skip over the top, long closeout, three.
+    p = Play('e2al14-c5-skip', 'E2AL-014 ch5: version A, the chaser sinks on the high post, skip to the weak-side wing')
     p.start(C5, Z('R_WING'), ball='O2')
     c = p.pass_('O2', 'O3', 0.8, style='bounce', mark='p_corner')
-    p.zone(0.8, {**Z('R_CORNER'), 'X4': (6.05, 2.1), 'X5': (4.05, 1.55), 'X3': (2.3, 3.2), 'X1': (1.6, 6.3)}, catch=c,
-           onball='X4', kinds={'X4': 'run', 'X5': 'adjust'})
-    p.mark('wing_down', r3(c + 0.2))
-    face(p, 'O2', c + 0.3, c + 1.2)
-    c2 = p.pass_('O3', 'O2', r3(c + 0.55), mark='p_back', min_hold=0.55)
-    p.zone(p.marks['p_back'] + 0.1, {'X1': (3.2, 7.2)}, only={'X1'}, kinds={'X1': 'closeout'}, react={'X1': 0.15})
-    p.shot('O2', r3(c2 + 0.5), three=True)
-    p.claim(type='open', player='O2', at='p_back_c', min=1.6, says='the wing defender left the wing')
-    reg(p, read='wing')
+    p.zone(0.8, 'R_CORNER', catch=c, onball='X5')
+    p.mark('empty', r3(c + 0.3))
+    mv(p, 'O5', c + 0.2, [(0.55, 5.0)], 'cut', tag='flash: high post')
+    mv(p, 'O2', c + 0.1, [(4.9, 7.9)], 'drift', tag='space')
+    mv(p, 'O1', c - 0.2, [(-5.05, 6.9)], 'drift', tag='weak-side wing')
+    face(p, 'O1', c + 0.8, c + 2.4)
+    t_sink = r3(c + 0.45)
+    p.zone(t_sink, {'X1': (1.0, 5.55)}, only={'X1'}, kinds={'X1': 'adjust'}, react={'X1': 0.0})
+    p.mark('sink', t_sink)
+    t = r3(c + 1.15)
+    c2 = p.pass_('O3', 'O1', t, style='overhead', fl=1.1, mark='p_skip', min_hold=1.1)
+    p.zone(t + 0.05, {'X2': (-4.0, 5.6)}, catch=c2, only={'X2'}, kinds={'X2': 'closeout'}, react={'X2': 0.1})
+    p.shot('O1', r3(c2 + 0.45), three=True)
+    p.claim(type='open', player='O1', at='p_skip_c', min=2.0, says='the chaser sank on the high post: weak-side wing wide open')
+    reg(p, read='skipA')
+
+    # V5 (owner 20 Dec, 2:15): version B = the wing defender takes the corner. The baseline defender STAYS HOME and covers
+    # the short corner (no advantage there: never shown as open). X1 drops to the ball-side wing (takes the pass back to
+    # O2), X3 sinks to the ball-side post, X2 is on the rim. The open spots are the high post and the weak-side wing.
+    VB = {**Z('R_CORNER'), 'X4': (6.05, 2.1), 'X5': (4.1, 1.35), 'X3': (2.25, 3.0), 'X1': (4.15, 6.75)}
+
+    def vb_prefix(pid, title):
+        p = Play(pid, title)
+        p.start(C5, Z('R_WING'), ball='O2')
+        c = p.pass_('O2', 'O3', 0.8, style='bounce', mark='p_corner')
+        p.zone(0.8, VB, catch=c, onball='X4', kinds={'X4': 'run', 'X5': 'adjust', 'X1': 'run'})
+        p.mark('wing_down', r3(c + 0.2))
+        mv(p, 'O2', c + 0.1, [(5.15, 7.85)], 'drift', tag='space')
+        mv(p, 'O1', c - 0.2, [(-5.05, 6.9)], 'drift', tag='weak-side wing')
+        return p, c
+
+    # read 1: the middle defender sinks -> pass to the high post, O5 catches, faces, shoots from the free-throw line
+    p, c = vb_prefix('e2al14-c5-wing', 'E2AL-014 ch5: version B, the middle defender sinks, pass to the high post')
+    mv(p, 'O5', c + 0.35, [(0.4, 5.15)], 'cut', tag='flash: high post')
+    c2 = p.pass_('O3', 'O5', r3(c + 1.0), mark='p_hp', min_hold=1.0)
+    face(p, 'O5', c2 + 0.05, c2 + 0.7)
+    p.zone(p.marks['p_hp'] + 0.1, {'X3': (1.5, 3.85), 'X2': (-0.6, 3.0)}, only={'X3', 'X2'}, kinds={'X3': 'closeout'},
+           react={'X3': 0.3, 'X2': 0.2})
+    p.shot('O5', r3(c2 + 0.6), three=False)
+    p.claim(type='open', player='O5', at='p_hp_c', min=1.3, says='version B: the middle defender sank, the high post is open')
+    reg(p, read='hpB')
+    # read 2: the middle defender steps up to the high post -> skip to the weak-side wing (X2 on the rim, long closeout)
+    p, c = vb_prefix('e2al14-c5-wing-skip', 'E2AL-014 ch5: version B, the middle defender steps up, skip to the weak-side wing')
+    mv(p, 'O5', c + 0.35, [(0.4, 5.15)], 'cut', tag='flash: high post')
+    p.zone(r3(c + 0.55), {'X3': (0.95, 4.55)}, only={'X3'}, kinds={'X3': 'run'}, react={'X3': 0.0})
+    p.mark('stepup', r3(c + 0.55))
+    face(p, 'O1', c + 0.8, c + 2.4)
+    t = r3(c + 1.2)
+    c2 = p.pass_('O3', 'O1', t, style='overhead', fl=1.1, mark='p_skip', min_hold=1.2)
+    # X2 leaves the rim for the long closeout: the ball is now on the weak side, so X5 rotates from the short corner to
+    # the rim (zone rule after a skip) and X3 drops back to the middle
+    p.zone(t + 0.05, {'X2': (-4.0, 5.6), 'X5': (0.9, 2.0), 'X3': (0.2, 3.7)}, catch=c2, only={'X2', 'X5', 'X3'},
+           kinds={'X2': 'closeout'}, react={'X2': 0.1, 'X5': 0.05, 'X3': 0.2})
+    p.shot('O1', r3(c2 + 0.45), three=True)
+    p.claim(type='open', player='O1', at='p_skip_c', min=2.0, says='version B: the middle defender stepped up, weak-side wing open')
+    reg(p, read='skipB')
 
 
 # ------------------------------------------------------------------------------------------------ CH 6: baseline runner

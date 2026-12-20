@@ -1,0 +1,29 @@
+{
+ "v3_take_cut": [
+  95.8177,
+  111.1025
+ ],
+ "v3_zero_runs_s": [
+  0.569,
+  0.285
+ ],
+ "patch_cuts": [
+  [
+   0.04,
+   15.43
+  ],
+  [
+   15.43,
+   30.96
+  ]
+ ],
+ "gain_db": -0.85,
+ "shift_after_line14_s": 16.5352,
+ "take_v3_s": 274.648,
+ "take_v5_s": 291.183,
+ "lines_replaced": [
+  13,
+  14
+ ],
+ "patch": "public/e2al014/patch-v5.mp3 (generation WuQg4qqhaVauC7IAzTDS, 286 cr)"
+}

@@ -13,6 +13,8 @@ python3 learn/tools/splice_edge_fix.py --voice public/e2al014/voice.wav --take p
   --splice learn/episodes/E2AL-014/v3-splice.json --out /tmp/e2al14/voice.fixed.wav --report /tmp/e2al14/edge_fix.json
 cp /tmp/e2al14/voice.fixed.wav public/e2al014/voice.wav
 python3 learn/tools/splice_edge_audit.py public/e2al014/voice.wav --words learn/episodes/E2AL-014/e2al014.fit.words.json
+# V5 (owner 20 Dec): spoken sign-off on the end card, reused from E2A LEARN 001 (same narrator take, 0 cr)
+python3 learn/episodes/E2AL-014/_outro.py public/e2al014/voice.wav
 python3 learn/episodes/E2AL-014/_gen-e2al014.py --voice e2al014/voice.wav --out /tmp/e2al14/props-v.json --meta /tmp/e2al14/meta.json > /dev/null
 DUR=$(python3 -c "import json;print(json.load(open('/tmp/e2al14/meta.json'))['duration'])")
 CH2=$(python3 -c "import json;print(json.load(open('/tmp/e2al14/meta.json'))['cuts']['ch2'])")
