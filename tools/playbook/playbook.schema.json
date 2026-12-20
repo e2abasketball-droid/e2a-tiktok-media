@@ -1,0 +1,647 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "e2a.playbook/v1",
+ "title": "E2A Playbook v1 (one set, its branches/reads; compiles to the E2A tactical engine play format)",
+ "type": "object",
+ "required": [
+  "schema",
+  "id",
+  "name",
+  "status",
+  "court",
+  "players",
+  "branches"
+ ],
+ "properties": {
+  "schema": {
+   "const": "e2a.playbook/v1"
+  },
+  "id": {
+   "type": "string",
+   "pattern": "^[a-z0-9-]+$"
+  },
+  "name": {
+   "type": "string",
+   "minLength": 1
+  },
+  "family": {
+   "type": "string"
+  },
+  "concepts": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "level": {
+   "enum": [
+    "Beginner",
+    "Foundation",
+    "Intermediate",
+    "Advanced"
+   ]
+  },
+  "summary": {
+   "type": "string"
+  },
+  "status": {
+   "type": "string",
+   "minLength": 1
+  },
+  "review_notes": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "source": {
+   "type": "object"
+  },
+  "court": {
+   "type": "object",
+   "required": [
+    "type",
+    "units"
+   ],
+   "properties": {
+    "type": {
+     "enum": [
+      "half",
+      "full"
+     ]
+    },
+    "units": {
+     "const": "m"
+    },
+    "frame": {
+     "const": "engine"
+    },
+    "coach_x_sign": {
+     "enum": [
+      1,
+      -1
+     ]
+    }
+   },
+   "additionalProperties": false
+  },
+  "format": {
+   "enum": [
+    "5v5",
+    "4v4",
+    "3v3"
+   ]
+  },
+  "defense": {
+   "enum": [
+    "man",
+    "zone",
+    "mixed"
+   ]
+  },
+  "players": {
+   "type": "array",
+   "minItems": 2,
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "team"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[OX][0-9]$"
+     },
+     "team": {
+      "enum": [
+       "O",
+       "X"
+      ]
+     },
+     "role": {
+      "type": "string"
+     },
+     "position": {
+      "type": "string"
+     }
+    },
+    "additionalProperties": false
+   }
+  },
+  "default_branch": {
+   "type": "string"
+  },
+  "branches": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "duration"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+$"
+     },
+     "label": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "play_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+     },
+     "read": {
+      "type": "object",
+      "properties": {
+       "by": {
+        "enum": [
+         "offense",
+         "defense"
+        ]
+       },
+       "cue": {
+        "type": "string"
+       },
+       "answer": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     },
+     "inherits": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "diverge_at": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "diverge_player": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "number"
+      }
+     },
+     "diverges_at_measured": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "duration": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 60
+     },
+     "roles": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "string"
+      }
+     },
+     "guards": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "string"
+      }
+     },
+     "player_extra": {
+      "type": "object"
+     },
+     "player_order": {
+      "type": "array"
+     },
+     "track_order": {
+      "type": "array"
+     },
+     "fly": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "start": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       },
+       "minItems": 2,
+       "maxItems": 2
+      }
+     },
+     "movements": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "kind"
+        ],
+        "properties": {
+         "kind": {
+          "enum": [
+           "move",
+           "cut",
+           "dribble",
+           "screen_set",
+           "roll",
+           "pop",
+           "slip",
+           "curl",
+           "fade",
+           "flare",
+           "backdoor",
+           "lift",
+           "drift",
+           "relocate",
+           "sprint",
+           "jog",
+           "shuffle",
+           "defend",
+           "help",
+           "recover",
+           "closeout",
+           "chase",
+           "switch",
+           "trap",
+           "drop",
+           "hedge",
+           "rotate",
+           "hold"
+          ]
+         },
+         "t0": {
+          "type": [
+           "number",
+           "string"
+          ]
+         },
+         "t1": {
+          "type": "number"
+         },
+         "to": {
+          "type": "array",
+          "items": {
+           "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+         },
+         "via": {
+          "type": "array",
+          "items": {
+           "type": "array",
+           "items": {
+            "type": "number"
+           },
+           "minItems": 2,
+           "maxItems": 2
+          }
+         },
+         "speed": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 9
+         },
+         "dur": {
+          "type": "number",
+          "exclusiveMinimum": 0
+         },
+         "linear": {
+          "type": "boolean"
+         },
+         "points": {
+          "type": "array",
+          "items": {
+           "type": "array",
+           "items": {
+            "type": "number"
+           },
+           "minItems": 3,
+           "maxItems": 3
+          },
+          "minItems": 1
+         },
+         "curve": {
+          "enum": [
+           "smooth",
+           "linear"
+          ]
+         },
+         "note": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      }
+     },
+     "ball": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "type"
+       ],
+       "properties": {
+        "type": {
+         "enum": [
+          "hold",
+          "dribble",
+          "pass",
+          "handoff",
+          "shot",
+          "layup",
+          "rebound"
+         ]
+        },
+        "player": {
+         "type": "string"
+        },
+        "from": {
+         "type": [
+          "string",
+          "number"
+         ]
+        },
+        "to": {
+         "type": [
+          "string",
+          "number"
+         ]
+        },
+        "t0": {
+         "type": "number"
+        },
+        "t1": {
+         "type": "number"
+        }
+       },
+       "additionalProperties": true
+      }
+     },
+     "screens": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "screener",
+        "from",
+        "to"
+       ],
+       "properties": {
+        "screener": {
+         "type": "string"
+        },
+        "target": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "user": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "from": {
+         "type": "number"
+        },
+        "to": {
+         "type": "number"
+        },
+        "angle_deg": {
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        "kind": {
+         "enum": [
+          "ball",
+          "down",
+          "pin_down",
+          "back",
+          "flare",
+          "cross",
+          "stagger",
+          "elevator",
+          "hammer",
+          "ram",
+          "ghost",
+          "spain_back",
+          "handoff",
+          "flex",
+          "up",
+          "other"
+         ]
+        },
+        "engine": {
+         "type": "object"
+        }
+       },
+       "additionalProperties": false
+      }
+     },
+     "cues": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "type"
+        ]
+       }
+      }
+     },
+     "coverages": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "type",
+        "defender"
+       ],
+       "properties": {
+        "type": {
+         "enum": [
+          "man",
+          "drop",
+          "blitz",
+          "hedge",
+          "switch",
+          "ice",
+          "chase",
+          "over",
+          "under",
+          "trail",
+          "top_lock",
+          "deny",
+          "help",
+          "tag",
+          "stay",
+          "closeout",
+          "rotate",
+          "zone",
+          "show",
+          "stunt",
+          "scram",
+          "overplay",
+          "other"
+         ]
+        },
+        "defender": {
+         "type": "string"
+        },
+        "vs": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "from": {
+         "type": "number"
+        },
+        "to": {
+         "type": "number"
+        },
+        "note": {
+         "type": "string"
+        }
+       },
+       "additionalProperties": false
+      }
+     },
+     "phases": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "id",
+        "name",
+        "from",
+        "to"
+       ],
+       "properties": {
+        "id": {
+         "type": "string"
+        },
+        "name": {
+         "type": "string"
+        },
+        "from": {
+         "type": "number"
+        },
+        "to": {
+         "type": "number"
+        },
+        "description": {
+         "type": "string"
+        }
+       },
+       "additionalProperties": false
+      }
+     },
+     "marks": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "number"
+      }
+     },
+     "claims": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "type",
+        "says"
+       ]
+      }
+     },
+     "camera": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "preset"
+       ],
+       "properties": {
+        "t": {
+         "type": "number",
+         "minimum": 0
+        },
+        "preset": {
+         "enum": [
+          "overview",
+          "broadcast",
+          "high",
+          "tight",
+          "baseline",
+          "wing"
+         ]
+        },
+        "target": {
+         "type": [
+          "array",
+          "string"
+         ]
+        },
+        "dist": {
+         "type": "number"
+        },
+        "pitch": {
+         "type": "number"
+        },
+        "yaw": {
+         "type": "number"
+        },
+        "fov": {
+         "type": "number"
+        }
+       },
+       "additionalProperties": false
+      }
+     },
+     "annotations": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "type"
+       ]
+      }
+     },
+     "notes": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "engine": {
+      "type": "object"
+     }
+    },
+    "additionalProperties": false
+   }
+  },
+  "meta": {
+   "type": "object"
+  }
+ },
+ "additionalProperties": false
+}
