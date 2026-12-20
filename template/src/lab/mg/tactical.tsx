@@ -8,10 +8,14 @@ import {MG, SAFE, SHADOW, clamp01, durationOf, inOut, lerp, prog, useT} from './
 export type Pt = [number, number];
 
 // ---------------------------------------------------------------------------------------------- 8 freeze-frame wrapper
-export type FreezeWrapProps = {freezeAt: number; hold?: number; focus?: Pt; radius?: number; dim?: number; label?: string; corners?: boolean; children?: React.ReactNode; duration?: number};
+export type FreezeWrapProps = {freezeAt: number; hold?: number; focus?: Pt; radius?: number; dim?: number; label?: string; corners?: boolean; children?: React.ReactNode; duration?: number;
+  /** MG2 opt-in extras (defaults keep the original look byte-identical): slow push into `focus` during the hold (capped 1.08),
+   *  a white flash on the freeze frame, desaturation 0..1 outside the spotlight. */
+  push?: number; flash?: boolean; desaturate?: number};
+export const FREEZE_MAX_PUSH = 1.08;
 /** <FreezeWrap freezeAt={1.2} hold={1.4} focus={[620,980]}><MyPlate/></FreezeWrap> : plays the children, HOLDS them at `freezeAt` for `hold` s
  *  (time-remapped with <Freeze>, then continues where it stopped), dims everything but a soft spotlight on `focus`, gold corner brackets. */
-export const FreezeWrap: React.FC<FreezeWrapProps> = ({freezeAt, hold = 1.4, focus, radius = 260, dim = 0.55, label = 'FREEZE', corners = true, children}) => {
+export const FreezeWrap: React.FC<FreezeWrapProps> = ({freezeAt, hold = 1.4, focus, radius = 260, dim = 0.55, label = 'FREEZE', corners = true, children, push, flash = false, desaturate = 0}) => {
   const f = useCurrentFrame();
   const {fps, height} = useVideoConfig();
   const fz = Math.round(freezeAt * fps), h = Math.round(hold * fps);
@@ -23,7 +27,19 @@ export const FreezeWrap: React.FC<FreezeWrapProps> = ({freezeAt, hold = 1.4, foc
   const top = SAFE.top + 20, bot = height - SAFE.bottom + 20;
   return (
     <AbsoluteFill>
-      <Freeze frame={src}>{children}</Freeze>
+      {push || desaturate ? (() => {
+        const inHold = f >= fz && f < fz + h;
+        const pk = inHold ? Math.min(1, age / hold) : 0;
+        const s = 1 + (Math.min(FREEZE_MAX_PUSH, Math.max(1, push ?? 1)) - 1) * (pk * pk * (3 - 2 * pk)) * (inHold ? 1 : 0);
+        const o = focus ?? [540, 960];
+        return (
+          <AbsoluteFill style={{transformOrigin: `${o[0]}px ${o[1]}px`, transform: s !== 1 ? `scale(${s})` : undefined}}>
+            <AbsoluteFill style={{filter: desaturate ? `grayscale(${desaturate * k})` : undefined}}><Freeze frame={src}>{children}</Freeze></AbsoluteFill>
+            {desaturate && focus && k > 0 ? <AbsoluteFill style={{clipPath: `circle(${radius * 0.62}px at ${focus[0]}px ${focus[1]}px)`}}><Freeze frame={src}>{children}</Freeze></AbsoluteFill> : null}
+          </AbsoluteFill>
+        );
+      })() : <Freeze frame={src}>{children}</Freeze>}
+      {flash && f >= fz && f < fz + 4 ? <AbsoluteFill style={{background: MG.white, opacity: 0.55 * (1 - (f - fz) / 4)}} /> : null}
       <AbsoluteFill style={{opacity: k, background: focus
         ? `radial-gradient(circle ${radius}px at ${focus[0]}px ${focus[1]}px, rgba(6,15,34,0) 55%, rgba(6,15,34,${dim}) 100%)`
         : `rgba(6,15,34,${dim})`}} />
