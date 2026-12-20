@@ -77,3 +77,9 @@ Carpeta privada: `/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/` (originales a
 - Candidatos de vídeo sin voz (regla: no generar voz sin aprobación).
 - X2 en lab-lm sigue con una línea de pase a 0,51 m de X2 (también en el original).
 - El aro LOW MAN desaparece de golpe al pasar a RECOVER (la etiqueta sí se funde).
+
+## 9. Ola E (después del informe, ~22:05–22:45 UTC)
+- **integ3:** `shot.vi.ringFade` (opt-in): los aros de rol y de ventana de tiro se funden en 0,25 s; 0 desapariciones bruscas en el demo (antes 1 en el frame 49). Paridad píxel a píxel sin la marca. `cut_planner --vi-subjects`: los defensores que nombran las capas VI pasan del 96,0 % al 100 % dentro de la zona segura, a cambio de una cámara ~15 % más lejos (jugadores 8,66 % → 8,14 % de alto).
+- **genrules:** `E2A_GO_FEASIBLE=1` en `learn/lib/playkit.py` y en `_gen-horns-roll-pop.py` (sin la marca, salida byte-idéntica en 42 archivos); escribe ids nuevos `-gf`. Errores qc2: horns a 6→0, horns b 4→0, e2al5-broken-good 1→0. La fábrica ahora pasa el linter dentro de la validación: **p2v2-low-man-split ya no pasa** (16 picos conocidos de lab-lm-right/wrong); se arregla usando lab-lm-right-v3 o con una excepción escrita, decisión humana. e2al5-deny-good-gf no es usable (distancia de trampa 1,66 m).
+- **pb2v2:** modo `--two-reads`: planteamiento común + "IF X3 SINKS → A" + "IF X3 FOLLOWS → B" con la misma cámara, 11,7 s, PASS en 372 s. Las pizarras se reabren en el editor; la exportación del propio editor pasa las fases 1–4. Límite: el importador del editor rompe pizarras escritas a mano (arreglo de una línea en `court.js` propuesto, no aplicado).
+- Pruebas al cierre de la Ola E: **454 pytest pasan** (+1 fallo previo del narrador), JS 21+19+6, tsc 0.

@@ -163,7 +163,7 @@ publicaciones, 0 créditos, 0 €.
 
 ## 10. Sesión autónoma de 8 h (20 dic 2026, 18:08 UTC →): oleadas A–D
 Informe completo con tablas: `docs/innovation-lab/SESSION_2026-12-20_INFORME_FINAL.md`. Commit final **423b3ccb** (empujado).
-Pruebas al cierre: 431 pytest pasan (+1 fallo previo del narrador), 19+19+6 JS, test-stable-marker, `tsc` 0 errores.
+Pruebas al cierre: 454 pytest pasan (+1 fallo previo del narrador), 21+19+6 JS, test-stable-marker, `tsc` 0 errores (tras la Ola E: integ3, genrules, pb2v2; ver §9 del informe).
 
 | Oleada | Ramas `lab/*` integradas | Qué dejó (docs de cada una en `docs/innovation-lab/<área>/`) |
 |---|---|---|
