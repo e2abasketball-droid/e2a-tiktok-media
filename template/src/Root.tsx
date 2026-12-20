@@ -26,6 +26,7 @@ import {ChoreoLab} from './t3d/ChoreoLab';
 import euroA from '../tactical/plays/euro-a.json';
 import {Tactical3D, tactical3dDuration} from './t3d/Tactical3D';
 import {E2ALearn} from './learn/E2ALearn';
+import {E2ALearnDesign, E2ALearnVertical} from './learn/design/E2ALearnDesign';
 import {staggerEpisode, staggerEpisodeV2} from './t3d/episode';
 import {Tactical, tacticalDuration} from './tactical/Tactical';
 import type {TacticalEpisode} from './tactical/edit';
@@ -168,6 +169,36 @@ export const Root: React.FC = () => (
       width={1920}
       height={1080}
       defaultProps={{episode: staggerEpisodeV2 as unknown as Record<string, unknown>, learn: []}}
+      calculateMetadata={({props}) => {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const ep = props.episode as any;
+        return {fps: ep.fps ?? 30, durationInFrames: Math.ceil(tactical3dDuration(ep) * (ep.fps ?? 30))};
+      }}
+    />
+    {/* 2026-12-20 E2A LEARN DESIGN LAB (V004 workstream 06, test-only, opt-in): E2ALearn + props.design proposals
+        (docs/e2a-learn/design/PROPOSALS.md). Empty design = identical to E2ALearn. Vertical = native 9:16 adaptation. */}
+    <Composition
+      id="E2ALearnDesign"
+      component={E2ALearnDesign}
+      durationInFrames={30 * 10}
+      fps={30}
+      width={1920}
+      height={1080}
+      defaultProps={{episode: staggerEpisodeV2 as unknown as Record<string, unknown>, learn: [], design: {}}}
+      calculateMetadata={({props}) => {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const ep = props.episode as any;
+        return {fps: ep.fps ?? 30, durationInFrames: Math.ceil(tactical3dDuration(ep) * (ep.fps ?? 30))};
+      }}
+    />
+    <Composition
+      id="E2ALearnVertical"
+      component={E2ALearnVertical}
+      durationInFrames={30 * 10}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={{episode: staggerEpisodeV2 as unknown as Record<string, unknown>, learn: [], design: {}}}
       calculateMetadata={({props}) => {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const ep = props.episode as any;
