@@ -4,14 +4,34 @@ Documento central de control y reanudación de los Master Prompts **"E2A Learn A
 (19 dic 2026) y **"E2A Learn Overnight Development" V002** (20 dic 2026). Única fuente de estado. Se actualiza al cerrar cada
 lote. Solo se marca "hecho" con evidencia verificable. La aprobación técnica automática (QC_PASS) NO es aprobación del propietario.
 
-- Última actualización: **2026-12-20 · checkpoint CP-04 (noche V002: QC V2.1, 11 lecciones, IQ V02, plataforma V01, laboratorio visual)**
+- Última actualización: **2026-12-20 ≈14:45 UTC · checkpoint CP-05 (sesión V004, 12 frentes)**. Informe: `E2A_LEARN_V004_MASTER_REPORT.md`.
+- Anterior: CP-04 (noche V002: QC V2.1, 11 lecciones, IQ V02, plataforma V01, laboratorio visual)
 - Informe de la noche: `E2A_LEARN_OVERNIGHT_REPORT_V002.md` (misma carpeta).
 - Copias: repo de medios `e2a-tiktok-media`, rama `claude/project-thread-yavgx0`, carpeta `docs/e2a-learn/` ·
   Knowledge Hub (PR, rama `claude/project-thread-yavgx0`) · carpeta del proyecto `E2A_LEARN/E2A_LEARN_DEVELOPMENT/`.
 - Reglas que se mantienen: nada publicado, nada fusionado sin el propietario, ningún máster aprobado borrado,
-  0 créditos de ElevenLabs usados, 0 € de gasto. **E2AL-056 V2: audio intacto hasta la escucha C-056-2.**
+  0 € de gasto. ElevenLabs: ≈1.326 cr en V004 (3 reels, permiso permanente). **E2AL-056 V2: audio intacto hasta la escucha C-056-2.**
 
-## 0. Tabla de tareas (V002)
+## 0.A Tabla de tareas V004 (CP-05, 20 dic)
+| TASK_ID | Estado | Versión | Evidencia | Próxima acción |
+|---|---|---|---|---|
+| L-P0-004-3SEC | REVIEW_REQUIRED | 004 V7 | carril 3,1 → 2,25 s; sha256 93ec9ab6…927cb; `E2AL-004_.../V7/ENTREGA_V7.md` | Revisión; PR de másteres (bloqueado por LFS) |
+| L-P1-SYS7 | REVIEW_REQUIRED | 028 V3, 052 V3, 055 V3, 056 V3, 058 V4, 060 V3 | `V004/MASTERS_VIDEO/SYS7_TABLE.md` (9 arreglados, 9 alargados, 32 sin hueco, 5 marginales) | Texto más corto para 32 rótulos |
+| L-P1-DROPOUT | REVIEW_REQUIRED | 17 candidatos | `V004/MASTERS_AUDIO/A_DROPOUT_TABLE.md` | Escucha; 048/053 no verificables; 026 y 056 también tienen caída (056 sin tocar) |
+| L-P1-AUD-* (6) | BLOCKED (escucha) | — | `V004/MASTERS_AUDIO/listens/` (009: problema objetivo → candidato V6; 024/026/055 sin problema objetivo; 054/056 mezcla normal) | Escucha del propietario |
+| L-MASTERS-PR | BLOCKED | 7 MP4 | GitHub: "repository exceeded its LFS budget" | Propietario sube el presupuesto LFS |
+| L-QC-V3 | QC_PASS | learn_qa V3 | 140 tests; 214 avisos (13 críticos: 11 posibles dobles + 2 de 004) | Confirmar dobles a ojo |
+| L-PLAT-V2 | REVIEW_REQUIRED | V2 | 34 + 1181 UI; artefacto 66cCB6WU38zwUHbgf5Qpg4 | Opinión |
+| L-IQ-V03 | REVIEW_REQUIRED | V03 | 110 situaciones, 8 modos; selftest 0 sin detectar; artefacto 5pXxXoPGn3gVYgTJ5icGZS | Entrenador |
+| L-VIS-LAB-V2 | REVIEW_REQUIRED | v2 | 18 experimentos, 63 tests, closeout arreglado (opt-in) | Elegir qué aplicar |
+| L-DESIGN | REVIEW_REQUIRED | 12 propuestas | `V004/DESIGN/` | Elección |
+| L-PLAYBOOK / L-COURT | QC_PASS / REVIEW_REQUIRED | v1 | 66 / 29 tests; artefacto HVki3rqBnHJyN7uuvG4qNj | Entrenador |
+| L-CONTENT | REVIEW_REQUIRED (entrenador) | 34 lecciones | 102 ejercicios, 20 evaluaciones, 10 rutas, glosario 73, 35 conceptos | Entrenador |
+| L-REELS | REVIEW_REQUIRED | 3 reels | `V004/REELS/` (sin publicar) | Escucha; drop-gives-up "the"/"a" |
+| L-COACHES / L-PRODUCT | REVIEW_REQUIRED | DEMO | artefactos WVmJQauLcQwU7DViENNfc5 / MDeC3zgsMfGm6fx4MATAjG | Opinión |
+| L-SYNC-HUB | REVIEW_REQUIRED | PR #60 | rama `claude/project-thread-yavgx0` | Fusión: propietario |
+
+## 0. Tabla de tareas (V002, histórica)
 Estados: PENDING · READY · RUNNING · BLOCKED · QC_FAIL · QC_PASS · REVIEW_REQUIRED · OWNER_APPROVED (ninguna tiene OWNER_APPROVED:
 no hay evidencia de aprobación final del propietario para ningún entregable de Learn).
 
