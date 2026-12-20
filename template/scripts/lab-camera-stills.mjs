@@ -16,7 +16,7 @@ const res = [];
 for (const j of J.jobs) {
   const inputProps = JSON.parse(fs.readFileSync(j.props, 'utf8'));
   const s0 = Date.now();
-  const comp = await selectComposition({serveUrl, id: J.comp, inputProps, ...opts});
+  const comp = await selectComposition({serveUrl, id: j.comp ?? J.comp, inputProps, ...opts});  // cine2: optional per-job comp
   await renderStill({composition: comp, serveUrl, inputProps, frame: j.frame, output: j.out, imageFormat: 'jpeg', jpegQuality: 88, scale: j.scale ?? J.scale ?? 1, ...opts});
   const sec = (Date.now() - s0) / 1000;
   res.push({...j, seconds: sec});
