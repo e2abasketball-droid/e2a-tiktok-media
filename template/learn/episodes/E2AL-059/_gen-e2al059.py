@@ -24,8 +24,11 @@ from fullcourt import fc_cam  # noqa: E402
 GOLD, WHITE, RED, NAVY = '#C9A24D', '#FFFFFF', '#E5483A', '#0B1C3D'
 r3 = lambda x: round(float(x), 3)
 norm = lambda s: re.sub('[^a-z0-9]', '', s.lower())
-IDX = list(json.load(open(os.path.join(D, 'plays-index.json')))) + ['e2al38-c9-drag', 'e2al38-p3', 'e2al38-m-trailer']   # 038 plays reused unchanged
+# V3 (owner review 20 Dec): p3 / m-trailer are 059 copies with D2 in help (_v3plays.py); c9-drag reused unchanged
+IDX = list(json.load(open(os.path.join(D, 'plays-index.json')))) + ['e2al38-c9-drag', 'e2al59-p3', 'e2al59-m-trailer']
 PL = {k.replace('e2al59-', '').replace('e2al38-', ''): json.load(open(os.path.join(T, 'tactical', 'plays', f'{k}.json'))) for k in IDX}
+for _p in PL.values():
+    _p['v33legs'] = True     # V3 (owner 3:19 legs): E2AL-006 V4 opt-in leg fix (braking cadence, reach, defender shuffles) on every play
 M = {k: p['marks'] for k, p in PL.items()}
 DUR = {k: p['duration'] for k, p in PL.items()}
 E = lambda x, y: [r3(-x), r3(y)]          # coach frame (sx, y) -> engine
@@ -401,7 +404,7 @@ def build(words, voice, music=None):
          nl + [pin('X5', 'IN THE PAINT', W(31, 'deep'), W(31, 'fakes') - 0.1, 'gold'), pin('X5', 'FAKE AT THE BALL', W(31, 'fakes'), W(31, 'drops.') - 0.1, 'gold'),
                pin('X5', 'DROP · BUYS TIME', W(31, 'drops.'), t1, 'gold')], maxv=1.12)
     t0, t1 = t1, nxt(33)
-    nb, nl = numbers('3v2', 5.0, ['O1', 'O2', 'O3'], ['X4', 'X5'], S(32), W(32, 'Top'), '3 v 2', 'O2')
+    nb, nl = numbers('3v2', 5.0, ['O2', 'O3', 'O5'], ['X4', 'X5'], S(32), W(32, 'Top'), '3 v 2', 'O2')
     clip('06-3v2', t0, t1, '3v2', [(t0, m32['middle'] - 0.2), (W(32, 'Top'), m32['push'] + 1.6), (W(32, 'On'), m32['wing']), (W(32, 'drops.'), m32['wing_c'] + 0.6),
                                    (t1, m32['back_c'])],
          [key(t0, C_FAR), key(W(32, 'Top'), C_MID), key(W(32, 'On'), C_FRONT), key(t1, C_FRONT)], nb + passes('3v2', 2.5, 99, t0, t1, WHITE) +
@@ -410,7 +413,7 @@ def build(words, voice, music=None):
                call('X5', '"BALL!"', W(32, 'bottom', 1), t1), call('X4', '"BASKET!" · DROPS', W(32, 'top', 1), t1)], maxv=1.12)
     t0, t1 = t1, chcut(7)
     clip('06-speed', t0, t1, '3v2', [(t0, m32['push'] + 0.4), (t1, min(DUR['3v2'], m32['push'] + 0.4 + (t1 - t0)))], [key(t0, C_MID), key(t1, C_FRONT)],
-         [band(['O1', 'O2', 'O3'], t0, W(33, 'defense'), GOLD, 0.16)], [], maxv=1.0)
+         [band(['O2', 'O3', 'O5'], t0, W(33, 'defense'), GOLD, 0.16)], [], maxv=1.0)
     item('badge', t0 + 0.2, t1, text='GAME SPEED')
     item('caption', W(33, 'defense'), t1 + 0.1, text='ANGLES, NOT LUCK')
 
@@ -442,8 +445,11 @@ def build(words, voice, music=None):
     item('caption', S(38), t1, text='4 · INTERIOR SEAL')
     t0, t1 = t1, chcut(8)
     clip('07-kick', t0, t1, 'p3', [(t0, m3['drive'] - 1.0), (W(39, 'help'), m3['help'] + 0.4), (W(39, 'next'), m3['kick']), (t1, m3['swing2'] + 0.4)],
-         [key(t0, C_FRONT), key(W(39, 'next'), C_HALF), key(t1, C_HALF)], passes('p3', m3['drive'] - 0.5, 99, t0, t1, WHITE) + [ring('X3', W(39, 'next'), t1, GOLD, 1.05, True)],
-         [pin('X5', 'THE HELP STOPS IT', W(39, 'help'), W(39, 'next') - 0.1, 'gold'), pin('X3', 'CLOSEOUT UNDER CONTROL', W(39, 'next'), t1, 'gold')], maxv=1.12)
+         [key(t0, C_FRONT), key(W(39, 'next'), C_HALF), key(t1, C_HALF)], passes('p3', m3['drive'] - 0.5, 99, t0, t1, WHITE) +
+         [ring('X2', t0 + 0.2, W(39, 'next'), GOLD, 1.0), ring('X4', W(39, 'help'), W(39, 'next'), GOLD, 1.05, True), ring('X3', W(39, 'next'), t1, GOLD, 1.05, True)],
+         # V3 (owner 3:30): the helper is D4 (the big), not D5; D2 starts in HELP and rotates to protect the pass to O5
+         [pin('X2', 'D2 · HELP POSITION', t0 + 0.2, W(39, 'help') - 0.1, 'gold'), pin('X4', 'THE HELP STOPS IT', W(39, 'help'), W(39, 'next') - 0.1, 'gold'),
+          pin('X2', 'D2 ROTATES · PROTECTS 5', W(39, 'help') + 0.5, W(39, 'next') - 0.1, 'gold'), pin('X3', 'CLOSEOUT UNDER CONTROL', W(39, 'next'), t1, 'gold')], maxv=1.12)
     item('caption', S(39), t1, text='5 · DRIVE AND KICK')
 
     # =========================================================================================== CH8 COMMUNICATION
@@ -549,7 +555,7 @@ def build(words, voice, music=None):
     game(2, 55, 'man', mn['middle'] - 0.5, 0, FOL2, C_HALF, 56, A2, pins2, passes('man', 2.5, 99, None, None, WHITE) + [ring('X2', W(56, 'One'), 999, GOLD, 1.05, True)])
     # possession 3: emergency recovery against 3 on 2
     FOL3 = [(m32['middle'] - 0.3, C_FAR), (m32['push'] + 0.6, C_MID), (m32['push'] + 2.4, C_FRONT)]
-    nb3, nl3 = numbers('3v2', 5.0, ['O1', 'O2', 'O3'], ['X4', 'X5'], S(57), W(58, 'Top'), '3 v 2', 'O2')
+    nb3, nl3 = numbers('3v2', 5.0, ['O2', 'O3', 'O5'], ['X4', 'X5'], S(57), W(58, 'Top'), '3 v 2', 'O2')
     A3 = [(None, m32['push'] + 1.6), (W(58, 'Top'), m32['push'] + 2.4), (W(58, 'bottom'), m32['wing']), (W(58, 'top', 1), m32['wing_c'] + 0.4), (W(58, 'trailers'), m32['trailers']),
           (W(58, 'Easy'), m32['back_c'])]
     pins3 = nl3 + [pin('X4', 'TOP STOPS', W(58, 'Top'), W(58, 'bottom') - 0.1, 'gold'), pin('X5', 'BOTTOM TAKES THE PASS', W(58, 'bottom'), 999, 'gold'),
