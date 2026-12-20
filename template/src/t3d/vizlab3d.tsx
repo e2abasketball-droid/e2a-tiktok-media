@@ -104,7 +104,8 @@ export const VizLab3D: React.FC<{play: Play; pt: number; o: VizLabOv & {age: num
         for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
           const c: V2 = [x0 + (i + 0.5) * s, y0 + (j + 0.5) * s];
           const u = Math.min(cap, ...D.map((d) => dist(c, d))) / cap;
-          if (u > 0.45) cs.push([x0 + i * s, y0 + j * s, s, 0.5 * (u - 0.45) / 0.55]);
+          // only real pockets (> 55 % of the cap, 2.2 m by default) so the floor is not washed over
+          if (u > 0.55) cs.push([x0 + i * s, y0 + j * s, s, 0.42 * (u - 0.55) / 0.45]);
         }
       } else {
         const ids = teamIds(play, o.team ?? 'O');
@@ -116,7 +117,7 @@ export const VizLab3D: React.FC<{play: Play; pt: number; o: VizLabOv & {age: num
           if (i >= 0 && i < nx && j >= 0 && j < ny) g[j * nx + i] += 0.1;
         }
         const mx = Math.max(0.3, ...g);
-        g.forEach((v, n) => { if (v > 0.05) cs.push([x0 + (n % nx) * s, y0 + Math.floor(n / nx) * s, s, 0.6 * Math.sqrt(v / mx)]); });
+        g.forEach((v, n) => { if (v > 0.05) cs.push([x0 + (n % nx) * s, y0 + Math.floor(n / nx) * s, s, 0.2 + 0.6 * Math.sqrt(v / mx)]); });
       }
       if (cs.length) els.push(<mesh key="f" geometry={cells(cs, 0.008, o.color ?? GOLD)} material={vmat(k)} />);
       break;

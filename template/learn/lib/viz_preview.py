@@ -151,9 +151,9 @@ def render(play, metric, args, ref=''):
         lines = [f"passer {r['passer']}: open lanes " + ', '.join(l['dst'] for l in r['lanes'] if l['open']),
                  'number = closest defender to the lane (m); dashed coral = closed (< 1.0 m)']
     elif metric == 'spacing_heatmap':
-        heat(sv, r['grid'], r['area'], r['cell'], r['cap'], GOLD, 0.45, 0.4)
+        heat(sv, r['grid'], r['area'], r['cell'], r['cap'], GOLD, 0.55, 0.4)
         lines = [f"attack spacing: mean pair {r['mean_pair']} m, tightest pair {r['min_pair']} m, hull {r['hull_area']} m2",
-                 'gold = metres to the nearest defender (> 1.8 m shown, 4 m = full)']
+                 'gold = metres to the nearest defender (> 2.2 m shown, 4 m = full)']
     elif metric == 'defensive_gaps':
         for g in r['gaps'][:6]:
             a, b = pos(play, g['a'], t), pos(play, g['b'], t)

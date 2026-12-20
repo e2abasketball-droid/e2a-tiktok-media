@@ -644,7 +644,7 @@ def ov_pnr_coverage(play, shot, handler, screener, t_screen, **_):
     f = r['features']
     return [{'type': 'defSep', 'a': handler, 'b': f['screener_def'], 'labelYaw': _yaw(shot, ts), 'color': GOLD, **_t(shot, ts - 0.4, ts + 1.6)},
             {'type': 'ring', 'player': f['screener_def'], 'color': CORAL, 'size': 0.9, 'pulse': False, **_t(shot, ts - 0.4, ts + 1.6)},
-            {'type': 'floorText', 'text': r['coverage'].upper(), 'player': f['screener_def'], 'offset': [0.0, -1.3], 'yaw': _yaw(shot, ts), 'size': 0.6, 'plate': True, **_t(shot, ts, ts + 1.6)}]
+            {'type': 'floorText', 'text': r['coverage'].upper(), 'player': f['screener_def'], 'offset': [0.0, 1.8], 'yaw': _yaw(shot, ts), 'size': 0.6, 'plate': True, **_t(shot, ts, ts + 1.6)}]
 
 
 def ov_open_shot_window(play, shot, shooter, **_):
