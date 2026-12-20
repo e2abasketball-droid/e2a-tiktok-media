@@ -365,7 +365,8 @@ def compile_props(pb, branch_id=None, markers=True):
             'remap': [[0.0, 0.0], [dur, dur]], 'camera': camera_keys(b, play), 'ov3': ov3}
     ep = {'id': f"playbook-{pb['id']}-{branch_id}".lower(), 'title': f"E2A Playbook — {pb['name']} ({branch_id})", 'fps': 30,
           'tail': 0.5, 'autoSfx': False, 'pinV2': True, 'env': 'cinema', 'athleteRenderer': 'v33', 'noSubtitles': True,
-          'words': [], 'shots': [shot], 'plays': {play['id']: play}}
+          'words': [{'text': '', 'start': 0.0, 'end': dur}],  # no narration: one empty word sets the length (Tactical3D)
+          'shots': [shot], 'plays': {play['id']: play}}
     return {'episode': ep, 'learn': []}
 
 
