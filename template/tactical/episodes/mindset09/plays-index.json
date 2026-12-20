@@ -1,0 +1,47 @@
+{
+ "m09-boss": {
+  "title": "Mindset EP09: the boss - blames a teammate in public after the open three",
+  "duration": 18.683,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.66,
+   "BASELINE_DRIVE_COMMITMENT": 0.86,
+   "LOW_MAN_HELP_START": 0.92,
+   "LOW_MAN_HELP_ESTABLISHED": 2.285,
+   "kick": 2.689,
+   "kick_c": 3.614,
+   "SKIP_PASS_RELEASE": 2.689,
+   "CORNER_CATCH": 3.614,
+   "shot": 4.114,
+   "shot_in": 5.184,
+   "REACTION": 5.564,
+   "CAPTAIN_ARRIVES": 7.564,
+   "POINT": 7.414,
+   "HEAD_DOWN": 8.564,
+   "end": 18.683
+  }
+ },
+ "m09-leader": {
+  "title": "Mindset EP09: the leader - names the fix, shows the spot, owns his part",
+  "duration": 18.683,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.66,
+   "BASELINE_DRIVE_COMMITMENT": 0.86,
+   "LOW_MAN_HELP_START": 0.92,
+   "LOW_MAN_HELP_ESTABLISHED": 2.285,
+   "kick": 2.689,
+   "kick_c": 3.614,
+   "SKIP_PASS_RELEASE": 2.689,
+   "CORNER_CATCH": 3.614,
+   "shot": 4.114,
+   "shot_in": 5.184,
+   "REACTION": 5.564,
+   "CAPTAIN_ARRIVES": 7.964,
+   "SHOWS_SPOT": 7.914,
+   "OWNS_IT": 9.414,
+   "CLAP": 10.714,
+   "end": 18.683
+  }
+ }
+}

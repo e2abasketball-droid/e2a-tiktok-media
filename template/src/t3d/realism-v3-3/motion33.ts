@@ -1641,6 +1641,80 @@ const arms2Post = (x: Ctx, b: Body, a0: ArmOut): {a: ArmOut; sh: [V3, V3]; girdl
   void R;
   return {a, sh, girdle: {mid, side}};
 };
+/** 2026-12-20 E2A Mindset EP09 (leader vs boss) CHARACTER GESTURES V33 (opt-in per play: play.v33gesture = {id: Gesture33[]}).
+ *  Body-language overlays on the free arms (never while the player holds the ball), blended in / out over `b` s:
+ *  point  = arm extended at a player's chest (`at` id), small accusing jabs (blame)
+ *  direct = arm extended down to a floor spot (`at` [x, y] engine metres): showing where to be (the solution)
+ *  chest  = right hand on the chest, two small pats (owning the mistake)
+ *  clap   = both hands clap in front of the chest (encouragement)
+ *  hips   = hands on the hips, elbows out (frustration)
+ *  down   = arms hang, head drops (dejection)
+ *  Plays without the key are unchanged (the arms of every existing play are bit-identical). */
+export type Gesture33 = {g: 'point' | 'direct' | 'chest' | 'clap' | 'hips' | 'down'; from: number; to: number; at?: string | [number, number]; hand?: 0 | 1; b?: number};
+const gesture33 = (x: Ctx, b: Body, a0: ArmOut, gs: Gesture33[]): {a: ArmOut; pitch: number} => {
+  const a: ArmOut = {...a0, tip: [a0.tip[0], a0.tip[1]], dir: [a0.dir[0], a0.dir[1]], pole: [a0.pole[0], a0.pole[1]]};
+  let pitch = 0;
+  const F = fwd(b.chestYaw), R = right(b.chestYaw);
+  const reach = x.c.arm + x.c.handLen;
+  for (const g of gs) {
+    const bi = g.b ?? 0.3;
+    const w = smooth((b.t - g.from) / bi) * (1 - smooth((b.t - (g.to - bi)) / bi));
+    if (w <= 0) continue;
+    const lt = b.t - g.from;
+    const T: [{tip: V3; dir: V3; pole: V3} | null, {tip: V3; dir: V3; pole: V3} | null] = [null, null];
+    const side = (i: number) => (i === 0 ? -1 : 1);
+    const target = (): V3 => {
+      if (Array.isArray(g.at)) return [g.at[0], g.at[1], 0.55];
+      const id = typeof g.at === 'string' ? g.at : x.id;
+      const q = posAt(x.play.tracks[id], clamp(b.t, 0, x.play.duration));
+      return [q[0], q[1], 1.55];
+    };
+    if (g.g === 'point' || g.g === 'direct') {
+      const i = g.hand ?? 1, s = side(i);
+      const S = b.shoulders[i];
+      const d = norm(sub(target(), S));
+      const jab = g.g === 'point' ? 0.035 * Math.max(0, Math.sin(2 * Math.PI * 2.2 * lt)) : 0;
+      const L = x.c.arm * (g.g === 'point' ? 0.985 : 0.96) + x.c.handLen * 0.9 + jab;   // wrist ~straight: a readable point
+      T[i] = {tip: add(S, mul(d, L)), dir: d, pole: norm(add(mul(UP, -1), mul(R, s * 0.45)))};
+      pitch += (g.g === 'point' ? -0.04 : 0.22) * w;
+    } else if (g.g === 'chest') {
+      const pat = 0.028 * Math.max(0, Math.sin(2 * Math.PI * 1.8 * lt));
+      const tip = add(b.chest, add(add(mul(F, 0.15 + pat), mul(R, -0.05)), mul(UP, -0.15)));
+      T[1] = {tip, dir: norm(add(add(mul(R, -0.9), mul(UP, 0.3)), mul(F, 0.15))), pole: norm(add(add(mul(UP, -1), mul(R, 0.7)), mul(F, -0.2)))};
+      pitch += 0.14 * w;
+    } else if (g.g === 'clap') {
+      const o = 0.5 + 0.5 * Math.cos(2 * Math.PI * 2.3 * Math.max(0, lt - 0.25));
+      const c0 = add(b.chest, add(mul(F, 0.38), mul(UP, -0.14)));
+      for (const i of [0, 1]) {
+        const s = side(i);
+        T[i] = {tip: add(c0, mul(R, s * (0.02 + 0.1 * o))), dir: norm(add(add(mul(F, 0.55), mul(UP, 0.65)), mul(R, -s * 0.3))), pole: norm(add(mul(UP, -1), mul(R, s * 0.55)))};
+      }
+      pitch += -0.03 * w;
+    } else if (g.g === 'hips') {
+      for (const i of [0, 1]) {
+        const s = side(i);
+        T[i] = {tip: add(b.hips[i], add(add(mul(R, s * 0.06), mul(F, 0.07)), mul(UP, 0.02))), dir: norm(add(add(mul(R, -s * 0.25), mul(F, 0.55)), mul(UP, -0.75))),
+          pole: norm(add(mul(R, s), mul(F, -0.55)))};
+      }
+      pitch += 0.12 * w;
+    } else if (g.g === 'down') {
+      for (const i of [0, 1]) {
+        const s = side(i);
+        T[i] = {tip: add(b.shoulders[i], add(add(mul(UP, -reach * 0.95), mul(F, 0.05)), mul(R, s * 0.03))), dir: norm(add(mul(UP, -1), mul(F, 0.06))),
+          pole: norm(add(add(mul(F, -0.3), mul(R, s * 0.6)), mul(UP, -0.2)))};
+      }
+      pitch += 0.42 * w;
+    }
+    for (const i of [0, 1]) {
+      const t = T[i];
+      if (!t) continue;
+      a.tip[i] = lerp3(a.tip[i], t.tip, w);
+      a.dir[i] = norm(lerp3(a.dir[i], t.dir, w));
+      a.pole[i] = norm(lerp3(a.pole[i], t.pole, w));
+    }
+  }
+  return {a, pitch};
+};
 export const motionV33 = (play: Play, id: string, t: number, rig: RigV3): Motion33 | null => {
   const clip = clip33For(play, id);
   if (!clip) return null;
@@ -1658,6 +1732,14 @@ export const motionV33 = (play: Play, id: string, t: number, rig: RigV3): Motion
     a = g.a;
     shN = g.sh;
     girdle = g.girdle;
+  }
+  // opt-in character gestures (E2A Mindset EP09): free arms only
+  const gz = ((play as Play & {v33gesture?: Record<string, Gesture33[]>}).v33gesture ?? {})[id];
+  let gPitch = 0;
+  if (gz?.length && !a.ball) {
+    const g = gesture33(x, b, a, gz);
+    a = g.a;
+    gPitch = g.pitch;
   }
   const held = inWindow(clip, t) && !!a.ball;
   const look = lookAt(x, b);
@@ -1679,7 +1761,7 @@ export const motionV33 = (play: Play, id: string, t: number, rig: RigV3): Motion
     airborne: Math.max(0, b.air),
     reachW: [smooth(b.feet[0].support / 0.5), smooth(b.feet[1].support / 0.5)],
     headYaw: look.yaw,
-    headPitch: look.pitch,
+    headPitch: look.pitch + gPitch,
     dims: c.dims,
   });
   void elbow;

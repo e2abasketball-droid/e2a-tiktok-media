@@ -1,0 +1,90 @@
+{
+ "id": "e2a-mindset-ep09",
+ "note": "Voice first. Measured + simulated; a human listening pass is still required.",
+ "duration": 69.64,
+ "music": {
+  "src": "template/public/m09/music-mindset.mp3",
+  "edit_offset": 0.0,
+  "refGainDb": 0.0,
+  "fadeOut": 1.2,
+  "licence": "E2A Mindset series score (mindset_cinematic_d_minor_78bpm.mp3), generated for the series with ElevenLabs Music (EP02), reused"
+ },
+ "voice": {
+  "raw": "template/public/m09/nathaniel-m09-raw.mp3",
+  "take": "ElevenLabs flow TGdRIRSDwa0CgBTHlMMn, TTS node EyIkhu9OfsUfWd86M6Q1, gen tm0iMx6i64yNxa8YVudk (67.40 s, 486 cr). NEVER regenerate.",
+  "chunks": [
+   [
+    0.0,
+    67.45,
+    0.3
+   ]
+  ]
+ },
+ "automation": [
+  {
+   "t": 0.0,
+   "gainDb": -12.5,
+   "interp": "cosine",
+   "event": "hook + the possession + boss / leader scenes",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 37.757,
+   "gainDb": -13.0,
+   "interp": "cosine",
+   "event": "real example: Pau Gasol (facts and quotes, voice first)",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 63.68,
+   "gainDb": -11.5,
+   "interp": "cosine",
+   "event": "close lines",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": ""
+  },
+  {
+   "t": 67.79,
+   "gainDb": -8.0,
+   "interp": "cosine",
+   "event": "musical close + logo",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": ""
+  },
+  {
+   "t": 69.64,
+   "gainDb": -10.0,
+   "interp": "cosine",
+   "event": "end (fade 1.2 s)",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": ""
+  }
+ ],
+ "duck": {
+  "depthDb": 3.0,
+  "attackMs": 90,
+  "releaseMs": 650,
+  "lookaheadMs": 150,
+  "thresholdDb": -42,
+  "maxTotalCutDb": 26
+ },
+ "eq": {
+  "midHz": 2700,
+  "midQ": 0.9,
+  "midCutDb": -7.0,
+  "lowMidHz": 900,
+  "lowMidCutDb": -2.0
+ },
+ "master": {
+  "lufs": -14.0,
+  "limiterDb": -2.3
+ },
+ "mixes": {}
+}
