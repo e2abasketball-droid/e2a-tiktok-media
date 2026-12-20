@@ -9,6 +9,8 @@ One command takes a board export (`e2a.playbook/v1`, the format the Board editor
 python3 -I tools/lab/playbook/pb2v.py <board.playbook.json> --out DIR            # phases 1-5, factory without render
 python3 -I tools/lab/playbook/pb2v.py <board.playbook.json> --out DIR --render   # + silent candidate (render lock, concurrency 2)
 #   --branch B   render another branch   --max-s 6   candidate length cap   --until reads   stop after a phase
+python3 -I tools/lab/playbook/pb2v.py <board.playbook.json> --out DIR --two-reads [--render]   # Wave E: both reads, <= 12 s
+node tools/lab/playbook/board_editor.mjs import|export|withdoc <board.playbook.json> <out.json>  # the Board editor, headless
 ```
 Output: `DIR/PB2V_REPORT.md` + `.json` (phase table, errors with board pointers, reads, edit plan, factory gates),
 `DIR/plays/` (canonical plays, dumps, ball-state reports), `DIR/edit_plan.json`, `DIR/factory/<id>.spec.json` + `factory/run/`
@@ -58,23 +60,63 @@ Valid board, `--render`: verdict PASS (factory WARN = script word budget, expect
 | **total** | **553 s (≈ 178 s without waiting for the shared lock)** |
 
 Without `--render` the whole pipeline takes ~15 s; the broken board stops at phase 2 in ~4 s.
-Tests: `python3 -m pytest -q tools/tests/test_lab_pb2v.py` → 10 passed (2 of them end to end with engine dumps, no render).
+Tests: `python3 -m pytest -q tools/tests/test_lab_pb2v.py` → 10 passed (Wave D); Wave E: 19 passed in 65 s (5 of them end to end with engine dumps, no render; the editor tests need node).
+
+## Wave E (pb2v2): two-read mode and Board editor round trip
+
+### `--two-reads`
+Phases 1-3 are unchanged. Phases 4 and 5 are replaced by one `two_reads` phase:
+1. **Plan** (`two_reads_plan`). The cut time is the last frame before any player differs by more than 0.3 m (here 1.8 s, read X3 at 1.85 s). Parts:
+   *setup* = default branch up to the cut (shown once); *a* = branch A from the cut to its finish + tail; *b* = branch B from
+   the **same** cut time. A card goes before each case. The card is `ConceptReveal` from `template/src/lab/mg/intros.tsx`, label "IF X3 SINKS" /
+   "IF X3 FOLLOWS". The verb comes from the board's own read text. The concept line is "A · KICK-OUT" / "B · ROLL".
+   Budget: 11.6 s planned (≤ 12 s hard). When the parts don't fit, the plan trims in this order: setup start (1.6 → 0.8 s), finish tail (0.3 → 0.1 s), card
+   (1.2 → 0.9 s). If even the minimums don't fit, the phase FAILs.
+2. **Same framing** (`shared_camera`). One static elevated orbit key is used for every part. It is fit over the ball, the rim, the handler, the cue
+   and both finishers, across all three windows. The approved elevated grid is searched, and every candidate is checked with
+   `smart_camera.verify` on every part (title band on the whole clip).
+3. **Factory**. One spec per part (fixed camera = that key; HUD title "Read X3" / "If X3 sinks" / "If X3 follows"). Each runs
+   `run_production.py --until mg`. Parts a and b get their card as `mg.intro` (plate = the dimmed first frame = the read moment),
+   rendered and joined by the factory **mg gate**. Then pb2v joins setup + a + b with the factory's `concat_clips` (stream copy when the
+   encodes match). It checks the frame count, ≤ 12 s, 1080x1920 and no audio stream, and makes a contact sheet.
+
+Measured run (2026-12-20, valid board, `--two-reads --render`, shared machine): **PASS, 372 s total**. Under the render lock:
+setup 43 frames 42.1 s, A 126 frames 113.5 s, B 110 frames 108.4 s (0.9-1.0 s/frame at concurrency 2, bundling included), MG
+cards 17.6 + 18.1 s. Lock waits: 0-9 s. Output: **11.7 s, 351 frames, 1080x1920, no audio, joined by stream copy (lossless)**.
+Shared camera: yaw 0, pitch 56, fov 40, dist 24.6. 0 % of frames outside the safe area in all 3 parts. Median player height 9.8-10 % of the frame.
+Without `--render`: ~30 s (3 factory runs, PLANNED). Showroom: `SHOWROOM/playbook_to_video/v3/`.
+
+### Board editor round trip
+- `tools/lab/playbook/board_editor.mjs` runs `interactive/playbook/src/court.js` **unchanged** in a node `vm` sandbox with an inert
+  DOM stub. It calls the editor's own hooks (`window.court.importPlaybook` / `exportDoc` / `state`), the same code the Import picker
+  and the Export button use. No browser, and no copy of the editor logic.
+- Every test board now has `meta.court.doc`, so the editor reopens it step by step (`importPlaybook` returns that doc as is).
+  For the two hand-authored boards, the doc is the editor importer's **reconstruction**. Their e2a.playbook fields are byte-identical to
+  Wave D (tested).
+- New `pb2v-high-pnr-corner-lift-editor.playbook.json` is **editor-native**: the editor's own Export of a cleaned doc (via points
+  under 5 cm dropped, the passer holds in his pass step, O1's dribble ends squared to the wing in A). Export → import → export is
+  the identity. The editor's export of it passes pb2v phases 1-4 (PASS, X3 / kick-out / roll detected), tested.
+- **Known gap (tested as such):** re-exporting a *hand-authored* board from the editor FAILs phase 2, and pb2v reports it with board pointers.
+  Causes in the editor importer: (1) the importer works on a 0.6 s step grid. An arrow that starts mid-step (O3 lifts at 1.6 s, the step starts at 1.4 s) becomes a
+  zero-length via leg, which repeats a track time (STRUCTURE). (2) O1's short square-up dribble gets merged into the pass step, and the editor
+  releases the pass at the end of that step while O1 is still moving (PASS_LOWER_BODY). (3) Moves after the shot step (X3's closeout) are dropped.
+  `court.js` was not edited. Fixing (1) in the importer is a one-line filter. That is an editor change for the integrator to decide.
 
 ## What works / what doesn't
 
 | Area | Works (tested) | Does not / limits |
 |---|---|---|
-| Board in | any `e2a.playbook/v1` export; schema errors mapped to branch / player / arrow # | the test boards are written as JSON without `meta.court.doc`, so the editor cannot re-open them step by step; the editor's own export was not re-tested here |
+| Board in | any `e2a.playbook/v1` export; schema errors mapped to branch / player / arrow #; every test board has `meta.court.doc` (the editor reopens it, tested headless); the editor's own export of the editor-native board passes phases 1-4 (tested) | the doc of a hand-authored board is the editor importer's approximation (0.6 s step grid); its re-export from the editor FAILs phase 2 (known gap above) |
 | Validation | board_to_play gates + ball_state V2; pass through a defender, travel (bound rule), speed/accel, receiver speed, body orientation all reported with a board pointer and a fix sentence | the fix sentences are rule-based templates, not an automatic correction; a travel that ball_state only rates WARN (heuristic) does not stop the run; foot-level travel needs the V3.3 feet dump (not run) |
 | Reads | divergence time + deciding defender + answer kind per branch; WARN when the board's `read` text names another player, when the offence changes before the defence, or both branches end the same way | only compares each branch with the default one; answer kinds are a small fixed list; no coverage naming (drop/switch) here (VI `pnr` layer exists but is not in the factory schema) |
-| Teaching overlay | ≤ 2 VI layers chosen per answer kind (kick-out → lanes + closeout; roll → roles + lanes; pull-up → shot + drive) and focus on cue + finisher | a fixed mapping, not a learned choice; the rendered clip shows only the rendered branch's overlay; no on-screen "if X3 sinks / stays" split |
-| Camera + edit | cut planner plan with event cuts passed all its checks on the test board; keys go to the factory as camera keys | one candidate ≤ 6 s (≤ 9 s factory cap); no slow motion / freeze / branch A-then-B edit; if the planner fails, a single smart-camera shot is used |
-| Factory | spec auto-written and accepted; validation, props, render, post_qc, cover V2, caption DRAFT, SRT placeholder all ran | silent (Lab rule: no voice); script lines are a DRAFT built from the read text; MG intro/outro not requested; cover V2 places the E2A logo over an in-scene VI label (seen on the test cover); clip title = board name (long names wrap to 2 lines) |
+| Teaching overlay | ≤ 2 VI layers chosen per answer kind (kick-out → lanes + closeout; roll → roles + lanes; pull-up → shot + drive) and focus on cue + finisher; `--two-reads` shows each branch with its own layers and an "IF X3 SINKS / IF X3 FOLLOWS" HUD title + MG card | a fixed mapping, not a learned choice; the card plate repeats the case's HUD title faintly behind the card label |
+| Camera + edit | one-read: cut planner plan with event cuts passed all its checks; `--two-reads`: setup once + A + B (11.7 s rendered, ≤ 12 s), one shared static elevated camera, 0 % out of the safe area in every part (verifier) | one-read candidate ≤ 6 s; two-read mode has no event cuts inside a part (static camera by design: same framing for A/B), no slow motion / freeze; needs exactly 2 branches |
+| Factory | spec auto-written and accepted; validation, props, render, post_qc, cover V2, caption DRAFT, SRT placeholder all ran; `--two-reads`: 3 factory runs, cards rendered + joined by the mg gate, final join stream copy (lossless) | silent (Lab rule: no voice); script lines are a DRAFT; two-read mode makes no cover (package gate not run) and runs play_validation 3 times (~7 s each); cover V2 places the E2A logo over an in-scene VI label (one-read) |
 | Honesty | PASS = geometry/physics evidence | not coach or owner approval; the tactic itself is REVIEW_REQUIRED (coach) |
 
 Change after the render: the clip subtitle (`render.sub`) is now the answer kinds ("Kick-out or roll") instead of "Read X3",
 which repeated the title; the showroom candidate was rendered before this text change.
 
 ## Files
-`tools/lab/playbook/pb2v.py`, `tools/lab/playbook/boards/{_gen_boards.py, *.playbook.json}`, `tools/tests/test_lab_pb2v.py`,
-this doc. No engine file, play library file, Root.tsx or production default touched.
+`tools/lab/playbook/pb2v.py`, `tools/lab/playbook/board_editor.mjs` (Wave E), `tools/lab/playbook/boards/{_gen_boards.py, *.playbook.json}`,
+`tools/tests/test_lab_pb2v.py`, this doc. No engine file, play library file, Root.tsx or production default touched.
