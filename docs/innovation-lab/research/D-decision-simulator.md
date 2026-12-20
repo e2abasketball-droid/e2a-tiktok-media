@@ -165,7 +165,7 @@ is >= v1 on every case set. It is (7 vs 7, 6 vs 4, 7 vs 6). All previous models 
 Sheet: `/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/research/decision_v3/decision_v3_cases.png`.
 
 Honest reading:
-- (b) fixes obs-a-switch (the recovering X3 now arrives from behind the post receiver). On chicago-v2-a-trail it works as
+- (b) fixes obs-a-switch (the post feed no longer reads contested; cause not traced beyond the case result). On chicago-v2-a-trail it works as
   intended (the pull-up goes from tight to **open**, 0.80) but the open three to O5 (1.037) still wins: the residual cause
   is the value table (open mid 2 x 0.40 < open three 3 x 0.36 x 0.96), not the contest.
 - (a) fixes lab-lm-right and e2al8-c4-r1 (drive), but breaks lab-lm-wrong 4.30 (attacking the closeout and kicking now
