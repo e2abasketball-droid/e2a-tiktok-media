@@ -86,8 +86,8 @@ def build(meta, plates):
     under.append(dict(segs[8], **{'from': p0, 'to': r3(p0 + 0.3), 'srcFrom': r3(segs[8]['srcFrom'] + (segs[8]['to'] - segs[8]['from']) - 1 / 30), 'freeze': True}))
     segs += [photo('duncan_bench', p0, t_pop, 1.0, 1.12, cy=[[p0, 700], [t_pop, 620]], tag='TIM DUNCAN · SAN ANTONIO SPURS · 1997–2016',
                    enter={'mode': 'left', 'dur': 0.28, 'line': GOLD}),
-             photo('pop_up', t_pop, t_hard, 1.0, 1.1, cx=[[t_pop, 520], [t_hard, 600]], tag='GREGG POPOVICH · HEAD COACH'),
-             photo('pop_side', t_hard, t_said, 1.05, 1.18, cy=[[t_hard, 900], [t_said, 820]], tag='GREGG POPOVICH'),
+             photo('pop_up', t_pop, t_hard, 1.0, 1.1, cx=[[t_pop, 840], [t_hard, 900]], tag='GREGG POPOVICH · HEAD COACH'),
+             photo('pop_side', t_hard, t_said, 1.15, 1.3, cy=[[t_hard, 900], [t_said, 820]], tag='GREGG POPOVICH'),
              photo('duncan_2011', t_said, r3(t_end + 0.3), 1.0, 1.14, cy=[[t_said, 800], [t_end, 700]], tag='TIM DUNCAN')]
     segs = sorted(segs + under, key=lambda s: (s['from'], 0 if s.get('freeze') else 1))
     titles, chips, stamps = [], [], []
@@ -99,9 +99,9 @@ def build(meta, plates):
     titles.append({'from': r3(wt('before', 2) - 0.02), 'to': r3(wt('next', 2) - 0.05), 'kicker': 'COACH', 'lines': ['BEFORE.'], 'accent': [0], 'y': 150, 'size': 110})
     titles.append({'from': r3(wt('next', 2) - 0.05), 'to': r3(wt('respecting') - 0.1), 'lines': ['NEXT POSSESSION.'], 'accent': [0], 'y': 150, 'size': 92})
     titles.append({'from': r3(wt('ask') - 0.05), 'to': r3(p0), 'lines': ['ASK TO UNDERSTAND,', 'NOT TO DEFEND.'], 'accent': [1], 'y': 150, 'size': 84})
-    titles.append({'from': r3(wt('nineteen') - 0.05), 'to': r3(t_pop), 'lines': ['19 SEASONS.', 'ONE COACH.'], 'accent': [1], 'y': 210, 'size': 100})
-    titles.append({'from': r3(wt('five') - 0.05), 'to': r3(t_hard), 'kicker': '1999 · 2003 · 2005 · 2007 · 2014', 'lines': ['5 TITLES', 'TOGETHER'], 'accent': [0], 'y': 210, 'size': 104})
-    titles.append({'from': r3(wt('critically') - 0.3), 'to': r3(t_end), 'kicker': 'GREGG POPOVICH · 12 JULY 2016', 'lines': ['"COACH HIM', 'CRITICALLY."'], 'accent': [1], 'y': 210, 'size': 100})
+    titles.append({'from': r3(wt('nineteen') - 0.05), 'to': r3(t_pop), 'lines': ['19 SEASONS.', 'ONE COACH.'], 'accent': [1], 'y': 980, 'size': 100})
+    titles.append({'from': r3(wt('five') - 0.05), 'to': r3(t_hard), 'kicker': '1999 · 2003 · 2005 · 2007 · 2014', 'lines': ['5 TITLES', 'TOGETHER'], 'accent': [0], 'y': 980, 'size': 104})
+    titles.append({'from': r3(wt('critically') - 0.3), 'to': r3(t_end), 'kicker': 'GREGG POPOVICH · 12 JULY 2016', 'lines': ['"COACH HIM', 'CRITICALLY."'], 'accent': [1], 'y': 980, 'size': 100})
     titles.append({'from': r3(wt('being', 2) - 0.05), 'to': DUR, 'lines': ['BEING COACHABLE', 'IS A COMPETITIVE', 'ADVANTAGE.'], 'accent': [2], 'y': 170, 'size': 92})
     stamps.append({'from': r3(wt('advantage', end=True) + 0.1), 'to': DUR, 'src': BRAND, 'x': 470, 'y': 1395, 'w': 140})
     return {'fps': 30, 'duration': DUR, 'segs': segs, 'subsV4': subs(), 'titles': titles, 'trails': [], 'marks': [], 'chips': chips,
