@@ -252,6 +252,18 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
   // a planted foot leaves before the pelvis outruns it: the leg reaches ~0.5 m behind the hips at toe-off (QC: a
   // 0.69 m trailing foot at 2.75 s dragged the pelvis 19 cm down, then released it in 3 frames)
   const BEHIND = 0.5;
+  // E2A Leg Fix (2026-12-16, E2AL-006 V4, opt-in play.v33legs): while a player BRAKES the step rate follows the
+  // fastest speed of the last 0.5 s (peak hold), not the instantaneous speed. A runner who stops from 5.7 m/s keeps his
+  // cadence and shortens his steps (stutter steps); before, the cadence fell with the speed, the last planted foot was
+  // left ~1 m behind the hips and the leg-reach cap pulled the pelvis to the floor (owner review 006 3:10: defenders
+  // "trip and fall" at the end of every sprint back). Accelerations and steady runs are unchanged.
+  const STRIDE = !!(play as Play & {v33legs?: boolean}).v33legs;
+  const cadSp = (t: number) => {
+    if (!STRIDE) return c.speed(t);
+    let m = c.speed(t);
+    for (let u = 0.05; u <= 0.5 + 1e-9; u += 0.05) m = Math.max(m, c.speed(t - u) * (1 - 0.6 * (u / 0.5) ** 2));
+    return m;
+  };
   const reachLift = (s: 0 | 1, prev: number, lift: number) => {
     const sp = lastSpot[s];
     if (prev < 0 || !sp) return lift;
@@ -273,7 +285,7 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
     for (const mk of marks) {
       // integrate the cadence over [ta, mk.t]
       let ph = 0;
-      for (let t = ta; t < mk.t; t += 0.01) ph += gait(c.speed(t)).cad * K.cad * 0.01;
+      for (let t = ta; t < mk.t; t += 0.01) ph += gait(cadSp(t)).cad * K.cad * 0.01;
       let n = Math.max(1, Math.round(ph));
       // side parity: the forced foot lands last
       const firstSide = (1 - lastSide) as 0 | 1;
@@ -287,7 +299,7 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
       const landAt: number[] = [];
       let acc = 0, k = 1;
       for (let t = ta; t < mk.t && k <= nAuto; t += 0.005) {
-        acc += gait(c.speed(t)).cad * K.cad * 0.005 * (n / Math.max(1e-6, ph));
+        acc += gait(cadSp(t)).cad * K.cad * 0.005 * (n / Math.max(1e-6, ph));
         if (acc >= k) {
           landAt.push(t);
           k++;
@@ -298,11 +310,12 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
         const s = (1 - lastSide) as 0 | 1;
         const v = c.speed(tl);
         const g = gait(v);
-        const T = 2 / (g.cad * K.cad);
+        const gT = STRIDE ? gait(cadSp(tl)) : g; // timing (swing / duty) from the held cadence, geometry from the real speed
+        const T = 2 / (gT.cad * K.cad);
         const prev = lastLand[s];
-        let lift = prev < 0 ? Math.max(ta, tl - 0.3) : Math.max(prev + g.duty * T, tl - (1 - g.duty) * T);
+        let lift = prev < 0 ? Math.max(ta, tl - 0.3) : Math.max(prev + gT.duty * T, tl - (1 - gT.duty) * T);
         lift = Math.min(lift, tl - 0.12);
-        lift = Math.max(tl - Math.max(0.38, (1 - g.duty) * T + 0.04), reachLift(s, prev, lift)); // never a floating swing
+        lift = Math.max(tl - Math.max(0.38, (1 - gT.duty) * T + 0.04), reachLift(s, prev, lift)); // never a floating swing
         if (prev >= 0) lift = Math.max(lift, prev + 0.08);
         const sg = s === 0 ? -1 : 1;
         const first = steps.length === 0 || tl - mv.t0 < 0.35;
@@ -428,6 +441,109 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
     const fs = steps.filter((x) => x.s === s);
     for (let i = 1; i < fs.length; i++) if (fs[i].lift < fs[i - 1].land + 0.06) fs[i].lift = Math.min(fs[i].land - 0.1, fs[i - 1].land + 0.06);
   }
+  // E2A Leg Fix (opt-in play.v33legs): REACH GUARANTEE. A planted foot is picked up before the hips travel more than
+  // REACH from it (the leg-reach cap in motion33 otherwise drops the pelvis toward the floor to keep the foot: the
+  // "trip and fall" of the owner review). The lift moves earlier (the swing gets longer); a swing that would then last
+  // more than 0.5 s gets an extra catch-up step of the OTHER foot in the middle, so the body never floats.
+  if (STRIDE) {
+    // 2026-12-20 (E2AL-052 V4): optional per-play reach (play.v33legsReach, default 0.6 = the 006 V4 value, bit-identical)
+    const REACH = (play as Play & {v33legsReach?: number}).v33legsReach ?? 0.6;
+    const JMP = !!(play as Play & {v33legsJump?: boolean}).v33legsJump;
+    const spotOf = (st: Step): [number, number] => {
+      const r = c.root(st.land), hd = st.dir ?? hAt(st.land);
+      return [r[0] + Math.cos(hd) * st.f + Math.sin(hd) * st.l, r[1] + Math.sin(hd) * st.f - Math.cos(hd) * st.l]; // right(h) = (sin h, -cos h)
+    };
+    const inJump = (t: number) => !!shot && t > shot.t0 - 0.35 && t < shot.t1 + 0.1;
+    for (let pass = 0; pass < 3; pass++) {
+      let changed = false;
+      for (const s of [0, 1] as const) {
+        // the foot planted from the start (clip.init, anchored at t = 0) is the first "previous step" of each side
+        const init: Step = {s, lift: -1, land: 0, f: s === 0 ? 0.04 : -0.08, l: s === 0 ? -0.17 - 0.5 * K.width : 0.19 + 0.5 * K.width};
+        const fs = [init, ...steps.filter((x) => x.s === s).sort((a, b) => a.land - b.land)];
+        for (let i = 0; i + 1 < fs.length; i++) {
+          const a = fs[i], b = fs[i + 1];
+          // 2026-12-20 (E2AL-052 V4, opt-in play.v33legsJump): the guarantee also covers the foot that lands from a jump
+          // (a.air) and the last planted foot before a take-off (b.air / pre-jump window): a rebounder who crashes and
+          // jumps, or lands and runs, dragged that foot up to 0.9 m (SLIDE 2-4 m/s, owner 052 3:58 A5)
+          if (JMP ? (a.air && b.air) : (a.air || b.air || inJump(b.lift))) continue;
+          const sp = spotOf(a);
+          let tR = -1;
+          for (let t = a.land + 0.06; t < b.lift; t += 0.01) {
+            const r = c.root(t);
+            if (Math.hypot(r[0] - sp[0], r[1] - sp[1]) > REACH) { tR = t; break; }
+          }
+          if (tR < 0) continue;
+          if (JMP && shot && b.air) {
+            // the take-off is fixed: an extra gather step of this foot lands under the hips before the jump
+            const sg = s === 0 ? -1 : 1;
+            let tl = Math.max(a.land + 0.08, tR - 0.04);
+            for (const o2 of steps) if (o2.s !== s && !o2.air && o2.lift < tl + 0.14 && o2.land > tl - 0.03) tl = Math.max(tl, o2.land + 0.03);
+            const tland = Math.min(tl + 0.24, shot.t0 - 0.06);
+            if (tland - tl < 0.14) continue;
+            if (steps.some((o2) => o2.s === s && !o2.air && o2.lift < tland && o2.land > tl)) continue;
+            steps.push({s, lift: r3x(tl), land: r3x(tland), f: 0.02, l: sg * (0.15 + K.width), h: 0.06, heel: 0, toeOff: 0.3});
+            steps.sort((p2, q2) => p2.land - q2.land || p2.s - q2.s);
+            changed = true;
+            continue;
+          }
+          let nl = Math.max(a.land + 0.08, tR - 0.04);
+          // below running speed the other foot must be down when this one lifts (no hop): wait for its landing
+          // (when waiting would leave the foot too far, the other foot lands sooner instead: shorter swing >= 0.2 s)
+          if (c.speed(nl) < 2.5) for (const o2 of steps) if (o2.s !== s && o2.lift < nl && o2.land > nl - 0.03) {
+            if (o2.land + 0.03 <= tR + 0.04) nl = Math.max(nl, o2.land + 0.03);
+            else if (!o2.air) {
+              o2.land = r3x(Math.max(o2.lift + 0.2, nl - 0.03));
+              nl = Math.max(nl, o2.land + 0.03);
+            }
+          }
+          if (nl >= b.lift - 0.005) continue;
+          if (JMP && c.speed(nl) < 2.5) {
+            // (v33legsJump) the other foot is about to lift: lifting this one now would put both feet in the air at a
+            // walk / jog (a hop). This foot takes a short step BEFORE the other one lifts instead (start of a run).
+            const o2 = steps.find((x) => x.s !== s && !x.air && x.lift > nl - 0.01 && x.lift < nl + 0.25 && x.land < b.land);
+            if (o2) {
+              const sg = s === 0 ? -1 : 1;
+              const tl = Math.max(a.land + 0.08, o2.lift - 0.3), tland = o2.lift - 0.02;
+              if (tland - tl >= 0.14 && !steps.some((x) => x.s === s && x.lift < tland && x.land > tl)) {
+                steps.push({s, lift: r3x(tl), land: r3x(tland), f: 0.12, l: sg * (0.12 + 0.5 * K.width), h: 0.07, heel: 0.05, toeOff: 0.35});
+                steps.sort((p2, q2) => p2.land - q2.land || p2.s - q2.s);
+                changed = true;
+                continue;
+              }
+            }
+          }
+          b.lift = r3x(nl);
+          // the swing that starts earlier also lands earlier (a normal 0.26-0.34 s swing), never before the other
+          // foot's landing that precedes it (the feet keep alternating): no floating foot, no double flight at low speed
+          const other = steps.filter((x) => x.s !== s && x.land < b.land - 1e-6).sort((p2, q2) => q2.land - p2.land)[0];
+          const sw = clamp(0.26 + 0.04 * (1 - c.speed(nl) / 5), 0.26, 0.34);
+          const nland = Math.max(nl + sw, other ? other.land + 0.06 : -1);
+          if (nland < b.land - 0.02) b.land = r3x(nland);
+          changed = true;
+        }
+        // the LAST planted foot of this side (no later step): a closing step when the hips leave it (a run / backpedal
+        // that ends in a stand left the trailing foot 0.8 m away for the rest of the play: a frozen lunge, pelvis -0.3 m)
+        const last = fs[fs.length - 1];
+        if (!last.air && !inJump(last.land + 0.1)) {
+          const sp = spotOf(last);
+          for (let t = last.land + 0.06; t < c.dur - 0.3; t += 0.01) {
+            const r = c.root(t);
+            if (Math.hypot(r[0] - sp[0], r[1] - sp[1]) <= REACH) continue;
+            if (inJump(t) || inJump(t + 0.3)) break;
+            const sg = s === 0 ? -1 : 1;
+            let tl = t - 0.04;
+            for (const o2 of steps) if (o2.s !== s && o2.lift < tl + 0.02 && o2.land > tl - 0.03) tl = Math.max(tl, o2.land + 0.03);
+            t = tl + 0.04;
+            steps.push({s, lift: r3x(tl), land: r3x(t + 0.26), f: 0.02, l: sg * (0.15 + K.width), h: 0.06, heel: 0, toeOff: 0.3});
+            steps.sort((a, b) => a.land - b.land || a.s - b.s);
+            changed = true;
+            break;
+          }
+        }
+      }
+      if (!changed) break;
+    }
+  }
   // ---------------------------------------------------------------- stance width (wider in defense / triple threat)
   const stanceOf = (x: number): Stance | undefined => {
     const t = clamp(x, 0, c.dur);
@@ -520,7 +636,10 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
   const timeline: {t: number; m: ArmKey32['m']; b: number}[] = [];
   for (const s of segs) {
     if (s.k === 'stand') timeline.push({t: s.t0, m: s.pose === 'boxout' ? 'boxout' : s.pose === 'crash' ? 'hands' : s.pose === 'chin' ? 'chin' : s.pose === 'trap' ? 'trap' : s.pose === 'help' ? 'wall' : s.pose === 'defense' ? 'defense' : s.pose === 'screen' ? 'screen' : s.pose === 'triple' ? 'triple' : s.pose === 'closeout' ? 'closeout' : s.pose === 'relaxed' ? 'relaxed' : 'ready', b: 0.35});
-    if (s.k === 'move') timeline.push({t: s.t0 + jt(timeline.length), m: s.arms ? s.arms : s.mode === 'shuffle' ? 'defense' : s.mode === 'closeout' ? 'closeout' : 'run', b: 0.25});
+    // 2026-12-15 (opt-in play.v33faceUp): an ATTACKER's shuffle (ball handler's sell step facing the rim) keeps the run
+    // arms (the dribble owns the ball arm); without the flag every shuffle is a defender's and keeps the defense arms
+    const offShuffle = s.k === 'move' && s.mode === 'shuffle' && !!(play as Play & {v33faceUp?: boolean}).v33faceUp && play.players.find((q) => q.id === id)?.team !== 'X';
+    if (s.k === 'move') timeline.push({t: s.t0 + jt(timeline.length), m: s.arms ? s.arms : s.mode === 'shuffle' && !offShuffle ? 'defense' : s.mode === 'closeout' ? 'closeout' : 'run', b: 0.25});
     if (s.k === 'plant') timeline.push({t: s.t - 0.3, m: 'brake', b: 0.18}, {t: s.t + 0.14, m: 'run', b: 0.22});
     if (s.k === 'catch' && s.style === 'handoff') timeline.push({t: s.t - 0.42, m: 'take', b: 0.3}, {t: s.t, m: 'give', b: 0}, {t: s.t + 0.3, m: 'pocket', b: 0.2});
     else if (s.k === 'catch') timeline.push({t: s.t - 0.45, m: 'reach', b: 0.3}, {t: s.t, m: 'give', b: 0}, {t: s.t + 0.42, m: 'pocket', b: 0.2});
@@ -620,10 +739,35 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
     releaseT: shot?.release ?? ps?.t,
     dribble: dr ? {push: dr.push, floor: dr.floor, catch: dr.catch} : undefined,
   };
+  // E2A Leg Fix (opt-in play.v33legs): PIVOT GUARANTEE. A foot that stays planted while the body turns pivots on its
+  // ball (0.2 s) as soon as the hips have turned more than 60 deg away from it, back to within 20 deg: before, a
+  // planted foot could end up pointing backward (178 deg from the pelvis, a twisted knee) while a ball handler or a
+  // defender turned slowly on the spot between two steps.
+  const autoPivots: {s: 0 | 1; t0: number; t1: number; dyaw: number}[] = [];
+  if (STRIDE) {
+    const inJ = (t: number) => !!shot && t > shot.t0 - 0.35 && t < shot.t1 + 0.1;
+    for (const s of [0, 1] as const) {
+      const fs = steps.filter((x) => x.s === s).sort((a, b) => a.land - b.land);
+      const ivs: [number, number, number][] = [[0, fs.length ? fs[0].lift : c.dur, hAt(0)]];
+      fs.forEach((x, i) => ivs.push([x.land, i + 1 < fs.length ? fs[i + 1].lift : c.dur, hAt(x.land) + (x.yaw ?? 0)]));
+      for (const [a, b, y0] of ivs) {
+        let y = y0;
+        for (let t = a + 0.1; t < b - 0.22; t += 0.05) {
+          if (inJ(t)) continue;
+          const d = wrap(hAt(t + 0.1) - y);
+          if (Math.abs(d) <= 1.05) continue;
+          const dy = d - Math.sign(d) * 0.35;
+          autoPivots.push({s, t0: r3x(t), t1: r3x(t + 0.2), dyaw: r3x(dy)});
+          y += dy;
+          t += 0.2;
+        }
+      }
+    }
+  }
   return {
-    label, heading, chest, lean, roll, pelvisRoll, drop,
+    label, heading, chest, lean, roll, pelvisRoll, drop, ...(STRIDE ? {legs: true} : {}),
     init: [{f: 0.04, l: -0.17 - 0.5 * K.width}, {f: -0.08, l: 0.19 + 0.5 * K.width}],
-    steps, pivots: of('pivot').map((p) => ({s: p.side, t0: p.t0, t1: p.t1, dyaw: p.dyaw})),
+    steps, pivots: STRIDE ? [...of('pivot').map((p) => ({s: p.side, t0: p.t0, t1: p.t1, dyaw: p.dyaw})), ...autoPivots].sort((a, b) => a.t0 - b.t0) : of('pivot').map((p) => ({s: p.side, t0: p.t0, t1: p.t1, dyaw: p.dyaw})),
     jump: shot ? {t0: shot.t0, t1: shot.t1, H: shot.H} : undefined,
     look, arms, ball, shot, pass: ps ? {t: ps.t, to: ps.to} : undefined,
     stanceW, vary: {...V, profile: PF, k: K}, script, facing: heading,
