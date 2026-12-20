@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """E2A Lab D02: props for the LabBrand3D composition = one validated play + one brand config. No per-client code.
   python3 -I tools/lab/gen_brand3d_props.py <brand.json> <crest staticFile path> <out_props.json> [--play horns-rp-a-help]
+  [--smart-camera [--smart-subjects ball,handler,receiver,rim,O5] [--smart-action kickout]]  (opt-in, Lab Project 05)
+  [--camera-json keys.json]  (opt-in: use these episode camera keys as they are, e.g. for A/B comparisons)
 The play is used AS IS from template/tactical/plays (validated canonical file); only render options are added."""
 import argparse, json, os
 
@@ -19,6 +21,9 @@ def main():
     ap.add_argument('--kick', type=float, default=8.2, help='play time of the decisive pass')
     ap.add_argument('--pan-x', type=float, default=2.8, help='camera target x after the pass (m)')
     ap.add_argument('--title', default='Read the help'); ap.add_argument('--kicker', default='Horns · roll and pop')
+    ap.add_argument('--smart-camera', action='store_true', help='opt-in: solve the camera with tools/lab/camera/smart_camera.py')
+    ap.add_argument('--smart-subjects', default='ball,handler,receiver,rim', help='required subjects for --smart-camera')
+    ap.add_argument('--smart-action', default='kickout'); ap.add_argument('--camera-json', help='opt-in: camera keys file')
     a = ap.parse_args()
     brand = json.load(open(a.brand))
     play = json.load(open(os.path.join(ROOT, 'template/tactical/plays', a.play + '.json')))
@@ -30,6 +35,17 @@ def main():
     c0 = {'type': 'orbit', 'target': [0, 6.2, 0.6], 'dist': 19.5, 'pitch': 56, 'yaw': 0, 'fov': 44}
     c1 = {'type': 'orbit', 'target': [a.pan_x, 5.8, 0.6], 'dist': 19.0, 'pitch': 55, 'yaw': 0, 'fov': 44}
     cam = [{'at': 0, 'rig': c0}, {'at': max(0.5, kick - 1.6), 'rig': c0}, {'at': kick + 0.4, 'rig': c1, 'ease': 'inOut'}, {'at': a.dur, 'rig': c1}]
+    if a.camera_json:
+        cam = json.load(open(a.camera_json))
+        cam = cam['keys'] if isinstance(cam, dict) else cam
+    elif a.smart_camera:
+        import sys
+        sys.path.insert(0, os.path.join(ROOT, 'tools', 'lab', 'camera'))
+        from smart_camera import solve
+        # the title block of LabBrand3D (top 260-480 px) is on screen until 3.9 s: keep subjects below it
+        r = solve(a.play, a.t0, a.t1, a.dur, '9:16', a.smart_action, a.smart_subjects, title_until=3.9)
+        cam = r['keys']
+        print('smart camera', r['chosen'], 'out-of-safe %', r['report']['pct_out_safe'])
     ep = {'id': f"lab-d02-{brand['client_id'].lower()}-{a.play}", 'title': f"LAB D02 white-label 3D | {brand['name']}", 'fps': 30,
           'voice': 'bhbs/silence.wav', 'tail': 0.0, 'autoSfx': False, 'pinV2': True, 'env': 'game', 'athleteRenderer': 'v33',
           'subtitleStyle': 'white', 'noSubtitles': True, 'words': [{'text': '', 'start': 0, 'end': a.dur}], 'subtitleGroups': [1],
