@@ -31,7 +31,9 @@ VALUE = {'rim': 0.62, 'short': 0.45, 'mid': 0.40, 'three': 0.36}
 CONTEST = {'open': 1.0, 'tight': 0.72, 'contested': 0.42}
 LANE = {'available': 1.0, 'threatened': 0.75, 'interceptable': 0.25, 'closed': 0.05}
 MODEL = 1                 # 0 = first version (literal VI port), 1 = three documented fixes (DEFAULT, best: 7/10),
-                          # 2 = v1 + on-ball CONTAIN rule (tested: 6/10, rejected; kept for the record)
+                          # 2 = v1 + on-ball CONTAIN rule ("v1c": tested 6/10, rejected; kept for the record)
+                          # 3 = "v2": v1 + pass types + help-recovery model + inbounder rule (see v2 block below)
+MODEL_NAMES = {'v0': 0, 'v1': 1, 'v1c': 2, 'v2': 3, 'v2a': 4}   # v2a = v2 without the lead pass (4)
 ONBALL_SKIP_M = 1.5       # v1: a defender within 1.5 m of the passer is on-ball pressure, not a lane blocker
                           #     (passes go by him with a pivot / fake; VI only skips the first 12 % of the lane)
 READ_DELAY = 0.15         # v1: extra time a defender needs to read the pass before he starts the closeout
@@ -52,6 +54,24 @@ CASES = [
     ('lab-lm-wrong', 2.85, 'pass:O3', 'split defender guessed the corner: the wing is open'),
     ('lab-lm-wrong', 4.30, 'shoot', 'O3 caught it open: shoot the three'),
     ('lab-lm-right', 4.10, 'not:shoot', 'split defender closed out on the catch: covered, no shot'),
+]
+
+# HELD-OUT cases (Wave C, 2026-12-20): other plays, fixed BEFORE v2 was scored. Same protocol as CASES: decision time =
+# the play's own mark of the deciding pass/shot minus 0.1 s. (play, mark, expected, source of the coached answer).
+# The answer is quoted from the play file itself (template/tactical/plays/<id>.json: title / notes / claims).
+HELDOUT = [
+    ('blindpig-b-kick', 'kick', 'pass:O3', 'notes: "O4 does not force the bounce pass: overhead kick-out to O3 in the right corner"'),
+    ('blindpig-a-layup', 'pass', 'pass:O2', 'notes: "O4 chins it, head first, bounce pass into space; O2 finishes in stride"'),
+    ('ddrag-a-pop', 'pass', 'pass:O4', 'title: "help takes the roll, the pop is open"; notes: "O1 hits O4 for three"'),
+    ('ddrag-b-roll', 'pass', 'pass:O5', 'title: "X4 stays with the pop, hit the roll"; notes: "O1 bounces it to O5 rolling"'),
+    ('ddtr-a-roll', 'pass', 'pass:O5', 'title: "X3 stays home, roll pass in stride, left-hand layup"'),
+    ('ddtr-b-skip', 'pass', 'pass:O3', 'title: "X3 tags the roll, skip to the corner, three"'),
+    ('chicago-b-backdoor', 'pass', 'pass:O2', 'title: "he jumps the hand-off, backdoor"; notes: "the bounce pass beats the help"'),
+    ('blob-a-rim', 'pass', 'pass:O5', 'title: "X4 stays home, O2 screens for O5, O3 -> O5, layup"'),
+    ('blob-b-three', 'pass', 'pass:O2', 'title: "X4 protects the rim ... O3 -> O2, three"'),
+    ('chicago-a-take', 'pullup', 'shoot', 'title: "he trails, take it tight"; notes: "the pull-up in the paint is open"'),
+    ('chicago-v2-b-under', 'release', 'shoot', 'title: "X2 goes under - catch off the hand-off, three"'),
+    ('chicago-v2-a-trail', 'pullup', 'shoot', 'title: "X2 trails - turn the corner, one dribble, pull-up"'),
 ]
 
 
@@ -234,7 +254,262 @@ def closeout_during_flight(sc, r, tc):
     return sc
 
 
+# ------------------------------------------------------------------------------------------------------------------
+# v2 (MODEL 3, 2026-12-20, Wave C). Three additions, each written down BEFORE scoring the held-out set:
+#  (1) PASS TYPES. chest (TH.passSpeed), bounce and overhead. Bounce / overhead are only considered when a defender sits
+#      within NEAR_PASSER_M of the passer AND within NEAR_PASSER_M of the passing line (the v1 failure: kick-outs
+#      "closed" by a helper standing in front of the driver). A bounce goes under the hands of a defender up to
+#      BOUNCE_CLEAR_M along the line; an overhead goes over a defender between OVERHEAD_CLEAR_MIN and OVERHEAD_CLEAR_M
+#      along the line. Both are slower than a chest pass, so the ball spends longer in the air = more recovery time.
+#      A pass longer than SKIP_PASS_M is a SKIP: no flat chest pass, thrown overhead at SKIP speed (longest flight).
+#  (2) HELP RECOVERY. During the flight every defender may run at the catch point (reaction TH.defReact + READ_DELAY,
+#      accel / top speed capped at the QC physical limits, tools/lab/qc/limits.py); the defender who gets CLOSEST
+#      contests (not merely the nearest one at the release). For a drive, any defender who can reach the finishing spot
+#      (minus his reach) before the driver gets there counts as help (replaces the static "within 2 m of the rim").
+#  (3) INBOUNDER. A holder out of bounds can only pass (no shot, no drive).
+#  (4) LEAD PASS (found while reading the first v2 misses, a structural bug shared with v1, not a tuned constant): the
+#      lane and the flight time go to the CATCH POINT (receiver position + velocity x flight time, solved iteratively),
+#      not to where a cutter / roller stands at the release. v1 judged roll passes against the roller's own trailing
+#      defender. Reported as a separate step (v2a = 1-3 only, v2 = 1-4) so the effect of each step is visible.
+# Values remain heuristic expected-points PROXIES, not probabilities. REVIEW_REQUIRED by a coach.
+# ------------------------------------------------------------------------------------------------------------------
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'qc'))
+try:
+    from limits import LIMITS as _QC_LIMITS  # tools/lab/qc/limits.py
+except Exception:  # pragma: no cover - the QC package is part of the repo; fallback keeps the module importable
+    _QC_LIMITS = {'acc_warn': 8.0, 'speed_warn': 8.0}
+# a recovering defender never exceeds the QC "realistic" bounds (acc_warn / speed_warn) nor the VI defender model
+REC_ACCEL = min(TH['defAccel'], _QC_LIMITS['acc_warn'])
+REC_VMAX = min(TH['defVmax'], _QC_LIMITS['speed_warn'])
+NEAR_PASSER_M = 2.0       # a defender this close to the passer and to the line forces a bounce / overhead pass
+BOUNCE_CLEAR_M = 1.5      # bounce: defenders up to 1.5 m along the line are beaten under the hands ...
+OVERHEAD_CLEAR_MIN, OVERHEAD_CLEAR_M = 0.8, 2.2   # overhead: over a defender a step away (not one in your face)
+ON_LINE_M = 0.3           # ... unless he stands right ON the line (< 0.3 m): he deflects any pass type
+SKIP_PASS_M = 9.0         # longer passes are skip passes (cross-court, overhead arc)
+PASS_TYPES = {            # speed = average ball speed m/s (heuristic); cost = small execution risk multiplier
+    'chest': {'speed': TH['passSpeed'], 'cost': 1.00},
+    'bounce': {'speed': 6.5, 'cost': 0.97},
+    'overhead': {'speed': 7.5, 'cost': 0.98},
+    'skip': {'speed': 7.0, 'cost': 0.97},
+}
+DRIVE_SPEED = 5.0         # m/s average driver speed to the finishing spot (dribble drive), + DRIVE_GATHER s
+DRIVE_GATHER = 0.25
+CONTEST_STOP = TH['shotTight'] * 0.8   # a closeout stops at 0.8 m (no foul)
+
+
+def reach_rec(t, v0):
+    """reach_in with the capped recovery limits (REC_ACCEL / REC_VMAX)."""
+    if t <= 0:
+        return 0.0
+    v = min(REC_VMAX, max(0.0, v0)); tA = (REC_VMAX - v) / REC_ACCEL
+    if t <= tA:
+        return v * t + 0.5 * REC_ACCEL * t * t
+    return v * tA + 0.5 * REC_ACCEL * tA * tA + REC_VMAX * (t - tA)
+
+
+def time_to_cover(dist_m, v0):
+    """smallest t with reach_rec(t, v0) >= dist_m (closed form of the piecewise kinematics)."""
+    if dist_m <= 0:
+        return 0.0
+    v = min(REC_VMAX, max(0.0, v0)); tA = (REC_VMAX - v) / REC_ACCEL; dA = v * tA + 0.5 * REC_ACCEL * tA * tA
+    if dist_m <= dA:
+        return (-v + math.sqrt(v * v + 2 * REC_ACCEL * dist_m)) / REC_ACCEL
+    return tA + (dist_m - dA) / REC_VMAX
+
+
+def inbounds(p):
+    return -7.5 <= p[0] <= 7.5 and p[1] >= 0.0
+
+
+LEAD_PASS = True          # (4) on in v2; False reproduces "v2a"
+CHEST_ONBALL_SKIP = True  # keep v1's on-ball skip for the chest pass (see lane_status_typed)
+
+
+def catch_point(s, passer, recv, speed):
+    """where the ball meets a receiver moving at constant velocity (lead pass); 6 fixed-point iterations."""
+    a, b, v = s.pos[passer], s.pos[recv], s.vel[recv]
+    if not LEAD_PASS:
+        return b, dist(a, b) / speed
+    tc = dist(a, b) / speed
+    for _ in range(6):
+        c = clamp_court((b[0] + v[0] * tc, b[1] + v[1] * tc)); tc = dist(a, c) / speed
+    return clamp_court((b[0] + v[0] * tc, b[1] + v[1] * tc)), tc
+
+
+def clamp_court(p, m=0.3):
+    """a receiver does not run through the endline / sideline: keep a projected point 0.3 m inside the court."""
+    return (max(-7.5 + m, min(7.5 - m, p[0])), max(m, min(14.0 - m, p[1])))
+
+
+def near_passer_defenders(s, passer, recv, b=None):
+    a = s.pos[passer]; b = s.pos[recv] if b is None else b; out = []
+    for d in s.deff:
+        dd, u, _ = seg(s.pos[d], a, b)
+        if dist(s.pos[d], a) <= NEAR_PASSER_M and dd <= NEAR_PASSER_M and u > 0:
+            out.append(d)
+    return out
+
+
+def lane_status_typed(s, passer, recv, ptype, b=None):
+    """v1 lane status with a pass type: the type's speed sets the ball time along the lane; bounce / overhead skip the
+    near-passer defenders they beat (unless one is ON the line). b = catch point (default: receiver position)."""
+    a = s.pos[passer]; b = s.pos[recv] if b is None else b; L = dist(a, b); rank = list(LANE); status, by = 'available', None
+    speed = PASS_TYPES[ptype]['speed']; cleared = []
+    for d in s.deff:
+        dd, u, c = seg(s.pos[d], a, b); along = u * L
+        near = u > 0 and dist(s.pos[d], a) <= NEAR_PASSER_M     # only a defender in front of the passer is beaten
+        if near and ptype == 'bounce' and along <= BOUNCE_CLEAR_M and dd >= ON_LINE_M:
+            cleared.append(d); continue
+        if near and ptype in ('overhead', 'skip') and OVERHEAD_CLEAR_MIN <= along <= OVERHEAD_CLEAR_M and dd >= ON_LINE_M:
+            cleared.append(d); continue
+        # v1's 1.5 m on-ball skip was a stand-in for bounce / overhead passes; with explicit types (CHEST_ONBALL_SKIP
+        # False) a chest pass only skips the VI start of the lane and the typed passes deal with the near defender
+        skip = max(TH['laneSkipStart'], (ONBALL_SKIP_M if CHEST_ONBALL_SKIP else 0.0) / max(L, 1e-6))
+        if skip < u < TH['laneSkipEnd']:
+            if dd < TH['laneClosed']:
+                st = 'closed'
+            else:
+                vc = closing(s.pos[d], s.vel[d], c); tb = along / speed
+                tau = tb - (0 if vc > 1 else TH['defReact'])
+                st = 'interceptable' if reach_in(tau, vc) >= dd - TH['defReach'] else \
+                    'threatened' if dd < TH['laneThreat'] else 'available'
+        elif u >= TH['laneSkipEnd'] and dd < TH['denyM'] and dist(s.pos[d], b) < 1.2:
+            st = 'threatened'
+        else:
+            continue
+        if rank.index(st) > rank.index(status):
+            status, by = st, d
+    return status, by, L, cleared
+
+
+def recover_during_flight(sc, r, tc):
+    """v2 help recovery: every defender runs at the catch point for (tc - defReact - READ_DELAY) s from his current
+    closing speed (capped accel / speed); the one who ends CLOSEST is the contesting defender (moved, with his run
+    speed as velocity so the shot window sees the closeout in progress). Returns (state, info)."""
+    q = sc.pos[r]; t_run = tc - TH['defReact'] - READ_DELAY; best = None
+    for d in sorted(sc.deff):
+        d0 = dist(sc.pos[d], q); v0 = max(0.0, closing(sc.pos[d], sc.vel[d], q))
+        run = min(reach_rec(t_run, v0), max(0.0, d0 - CONTEST_STOP)) if t_run > 0 else 0.0
+        left = d0 - run
+        if best is None or left < best[1] - 1e-9:
+            best = (d, left, d0, run, v0)
+    d, left, d0, run, v0 = best
+    info = {'recovering': d, 'from_m': round(d0, 2), 'to_m': round(left, 2), 'run_m': round(run, 2)}
+    if run <= 0:
+        return sc, info
+    ux, uy = (q[0] - sc.pos[d][0]) / d0, (q[1] - sc.pos[d][1]) / d0
+    v = min(REC_VMAX, v0 + REC_ACCEL * max(t_run, 1e-3))
+    sc.pos = dict(sc.pos); sc.vel = dict(sc.vel)
+    sc.pos[d] = (sc.pos[d][0] + ux * run, sc.pos[d][1] + uy * run); sc.vel[d] = (ux * v, uy * v)
+    return sc, info
+
+
+def drive_value_v2(s, who):
+    hp = s.pos[who]
+    if not inbounds(hp):
+        return 0.0, {'note': 'out of bounds (inbounder): no drive'}
+    if dist(hp, RIM) < 2.0:
+        return 0.0, {'note': 'already at the rim (shoot)'}
+    best = None
+    for name, off in (('rim', 0.0), ('left', -1.4), ('right', 1.4)):
+        to = (RIM[0] + off, RIM[1] + 0.6)
+        cl, by = 99.0, None
+        for d in s.deff:
+            dd, u, _ = seg(s.pos[d], hp, to)
+            if u > 0.05 and dd < cl:
+                cl, by = dd, d
+        if best is None or cl > best[1]:
+            best = (name, cl, by, to)
+    name, cl, by, to = best
+    t_drive = dist(hp, to) / DRIVE_SPEED + DRIVE_GATHER
+    helpers = []
+    for d in sorted(s.deff):
+        if d == by and cl < TH['driveOpen']:    # a lane blocker is already priced in the lane status
+            continue
+        need = max(0.0, dist(s.pos[d], to) - TH['defReach'])
+        t_h = TH['defReact'] + time_to_cover(need, max(0.0, closing(s.pos[d], s.vel[d], to)))
+        # the holder's own trailing defender (behind him, farther from the spot) is chasing, not helping
+        if t_h <= t_drive and dist(s.pos[d], to) < dist(hp, to) + 0.5:
+            helpers.append((d, round(t_h, 2)))
+    q = 'open' if cl >= TH['driveOpen'] else 'tight' if cl >= 0.7 else 'contested'
+    v = 2 * VALUE['rim'] * 0.9 * CONTEST[q] * (DRIVE_HELP ** len(helpers))
+    return v, {'lane': name, 'clearance': round(cl, 2), 'by': by, 'status': q, 'drive_s': round(t_drive, 2),
+               'helpers': [h[0] for h in helpers], 'help_arrival_s': dict(helpers)}
+
+
+def shoot_value_v2(s, who):
+    if not inbounds(s.pos[who]):
+        return 0.0, {'note': 'out of bounds (inbounder): no shot'}
+    return shoot_value(s, who)
+
+
+def pass_types_for(s, passer, recv):
+    c, _ = catch_point(s, passer, recv, TH['passSpeed']); L = dist(s.pos[passer], c)
+    if L >= SKIP_PASS_M:
+        return ['skip'], []
+    near = near_passer_defenders(s, passer, recv, c)
+    return (['chest', 'bounce', 'overhead'] if near else ['chest']), near
+
+
+def explain(o):
+    w = o['why']
+    if o['id'] == 'shoot':
+        if 'note' in w:
+            return f"SHOOT: {w['note']}."
+        return (f"SHOOT ({w['zone']}): nearest {w['nearest']} {w['d']} m, closing {w['closing']} m/s -> "
+                f"{w['dAfter']} m after the shot look = {w['status']}.")
+    if o['id'] == 'drive':
+        if 'note' in w:
+            return f"DRIVE: {w['note']}."
+        hl = ', '.join(f"{d} ({w['help_arrival_s'][d]} s)" for d in w['helpers']) or 'none'
+        return (f"DRIVE ({w['lane']} lane, {w['drive_s']} s): clearance {w['clearance']} m ({w['by']}) = {w['status']}; "
+                f"help that arrives first: {hl}.")
+    r = o['id'].split(':')[1]; rs = w['receiver_shot']; rd = w['receiver_drive']
+    clr = f", beats {'/'.join(w['cleared'])} near the passer" if w.get('cleared') else ''
+    rec = w['recovery']
+    best = f"shoot {rs.get('zone')} ({rs.get('status')})" if w['receiver_best'] == 'shoot' else \
+        f"drive ({rd.get('status')}, {len(rd.get('helpers', []))} help)"
+    return (f"PASS to {r} ({w['type']}{clr}): lane {w['lane']}{' by ' + w['by'] if w['by'] else ''}, ball {w['catch_in_s']} s"
+            f" in the air; {rec['recovering']} recovers {rec['from_m']} -> {rec['to_m']} m; {r} then: {best}.")
+
+
+def options_v2(play, frame):
+    s = State(play, frame); h = s.holder
+    if not h or h not in s.off:
+        return None
+    out = []
+    v, why = shoot_value_v2(s, h); out.append({'id': 'shoot', 'value': v, 'why': why})
+    v, why = drive_value_v2(s, h); out.append({'id': 'drive', 'value': v, 'why': why})
+    for r in sorted(s.off):
+        if r == h:
+            continue
+        types, near = pass_types_for(s, h, r); cand = []
+        for pt in types:
+            c, tc = catch_point(s, h, r, PASS_TYPES[pt]['speed'])
+            st, by, L, cleared = lane_status_typed(s, h, r, pt, c)
+            sc = s.project(tc)
+            if LEAD_PASS:
+                sc.pos = dict(sc.pos); sc.pos[r] = c
+            sc, rec = recover_during_flight(sc, r, tc)
+            sv, sw = shoot_value_v2(sc, r); dv, dw = drive_value_v2(sc, r)
+            val = max(sv, dv) * LANE[st] * PASS_COST * PASS_TYPES[pt]['cost']
+            cand.append((val, pt, {'type': pt, 'lane': st, 'by': by, 'cleared': cleared, 'near_passer': near,
+                                   'catch_in_s': round(tc, 2), 'recovery': rec,
+                                   'receiver_best': 'shoot' if sv >= dv else 'drive',
+                                   'receiver_shot': sw, 'receiver_drive': dw}))
+        val, pt, why = max(cand, key=lambda c: (c[0], -list(PASS_TYPES).index(c[1])))
+        why['alternatives'] = {c[1]: round(c[0], 3) for c in cand}
+        out.append({'id': f'pass:{r}', 'value': val, 'why': why})
+    for o in out:
+        o['value'] = round(o['value'], 3); o['explain'] = explain(o)
+    return sorted(out, key=lambda o: (-o['value'], o['id']))
+
+
 def options(play, frame):
+    global LEAD_PASS
+    if MODEL >= 3:
+        LEAD_PASS = MODEL == 3
+        return options_v2(play, frame)
     s = State(play, frame); h = s.holder
     if not h or h not in s.off:
         return None
@@ -266,36 +541,89 @@ def check(expected, top):
     return top != 'shoot' if expected == 'not:shoot' else top == expected
 
 
-def run_cases(verbose=True):
-    cache, rows, ok = {}, [], 0
-    for pid, t, exp, why in CASES:
-        if pid not in cache:
-            cache[pid] = dump(pid)
-        play, frames = cache[pid]; fr = frame_at(frames, t); opts = options(play, fr)
+_CACHE = {}
+
+
+def cached_dump(pid):
+    if pid not in _CACHE:
+        _CACHE[pid] = dump(pid)
+    return _CACHE[pid]
+
+
+def heldout_cases():
+    """HELDOUT resolved to (play, t, expected, source) with t = mark - 0.1 s."""
+    out = []
+    for pid, mark, exp, src in HELDOUT:
+        play, _ = cached_dump(pid)
+        out.append((pid, round(float(play['marks'][mark]) - 0.1, 3), exp, src))
+    return out
+
+
+def run_cases(verbose=True, cases=None):
+    rows, ok = [], 0
+    cases = CASES if cases is None else cases
+    for pid, t, exp, why in cases:
+        play, frames = cached_dump(pid); fr = frame_at(frames, t); opts = options(play, fr)
         top = opts[0]['id'] if opts else None; hit = bool(opts) and check(exp, top); ok += hit
         margin = round(opts[0]['value'] - opts[1]['value'], 3) if opts and len(opts) > 1 else None
         rows.append({'play': pid, 't': fr['t'], 'holder': fr.get('h'), 'expected': exp, 'top': top, 'hit': hit,
                      'margin': margin, 'ranking': [(o['id'], o['value']) for o in opts or []], 'why_coached': why,
-                     'top_why': opts[0]['why'] if opts else None})
+                     'top_why': opts[0]['why'] if opts else None,
+                     'explain': [o.get('explain') for o in (opts or [])[:3]]})
         if verbose:
             print(f"{'PASS' if hit else 'MISS'} {pid:24s} t={fr['t']:.2f} holder={fr.get('h')} expected={exp:10s} top={top:8s}"
                   f" margin={margin}  " + ' '.join(f"{o['id']}={o['value']}" for o in (opts or [])[:4]))
     if verbose:
-        print(f'{ok}/{len(CASES)} coached answers matched')
+        print(f'{ok}/{len(cases)} coached answers matched')
     return ok, rows
+
+
+def compare(verbose=True):
+    """v1 vs v2 on the original 10 cases and on the held-out cases, reported separately."""
+    global MODEL
+    keep, res = MODEL, {}
+    try:
+        for name in ('v1', 'v2a', 'v2'):
+            MODEL = MODEL_NAMES[name]
+            for setname, cs in (('original', CASES), ('heldout', heldout_cases())):
+                if verbose:
+                    print(f'== {name} on {setname}')
+                ok, rows = run_cases(verbose, cs)
+                res[f'{name}/{setname}'] = {'ok': ok, 'n': len(cs), 'rows': rows}
+    finally:
+        MODEL = keep
+    if verbose:
+        for k, v in res.items():
+            print(f"{k:14s} {v['ok']}/{v['n']}")
+    return res
 
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--play'); ap.add_argument('--t', type=float)
-    ap.add_argument('--json'); ap.add_argument('--model', type=int, default=1); a = ap.parse_args()
+    ap.add_argument('--json'); ap.add_argument('--model', default='v1', help='v0 | v1 (default) | v1c | v2 (or 0..3)')
+    ap.add_argument('--heldout', action='store_true', help='run the held-out cases instead of the original 10')
+    ap.add_argument('--compare', action='store_true', help='v1 vs v2 on original and held-out cases')
+    ap.add_argument('--explain', action='store_true', help='with --play: print the explain-why lines only')
+    a = ap.parse_args()
     global MODEL
-    MODEL = a.model
+    MODEL = MODEL_NAMES[a.model] if a.model in MODEL_NAMES else int(a.model)
+    if a.compare:
+        res = compare()
+        if a.json:
+            json.dump(res, open(a.json, 'w'), indent=1)
+        return 0
     if a.play:
-        play, frames = dump(a.play); print(json.dumps(options(play, frame_at(frames, a.t)), indent=1)); return 0
-    ok, rows = run_cases()
+        play, frames = dump(a.play); opts = options(play, frame_at(frames, a.t))
+        if a.explain:
+            print('\n'.join(f"{o['value']:.3f}  {o.get('explain') or o['id']}" for o in opts or []))
+        else:
+            print(json.dumps(opts, indent=1))
+        return 0
+    cases = heldout_cases() if a.heldout else CASES
+    ok, rows = run_cases(cases=cases)
     if a.json:
         json.dump({'cases': rows, 'value_table': VALUE, 'contest': CONTEST, 'lane': LANE, 'TH': TH}, open(a.json, 'w'), indent=1)
-    return 0 if ok == len(CASES) else 1
+    return 0 if ok == len(cases) else 1
 
 
 if __name__ == '__main__':
