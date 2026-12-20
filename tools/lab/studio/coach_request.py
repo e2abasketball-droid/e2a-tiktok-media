@@ -12,7 +12,7 @@ request.json (schema e2a.lab.coach_request/v1):
    "max_s": 6, "branch": "A", "identity_overrides": {...}}                # optional
 
 Pipeline (orchestration only, nothing re-implemented):
-  1 input   board JSON as is; text -> TEXT2PLAY_HOOK (tools/lab/text2play/text2play.py `text_to_board(text, concept)` when that
+  1 input   board JSON as is; text -> TEXT2PLAY_HOOK (tools/lab/bbintel/text2play.py `text_to_board(text, play_id, name)`; when that
             module exists; it does not on this branch -> status BLOCKED_TEXT_INPUT, exit 3, with the message to send a board)
   2 club    brand JSON as is, or tools/lab/client/onboard_brand.py with the club colours (validated brand file + crest into DIR)
   3 play    tools/lab/playbook/pb2v.py board -> canonical play + validation + reads + cut plan + factory spec + factory run
@@ -36,7 +36,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 LAB = os.path.dirname(HERE)
 REPO = os.path.dirname(os.path.dirname(LAB))
 TEMPLATE = os.path.join(REPO, 'template')
-TEXT2PLAY_HOOK = os.path.join(LAB, 'text2play', 'text2play.py')   # TEAM A module (not merged on this branch)
+TEXT2PLAY_HOOK = os.path.join(LAB, 'bbintel', 'text2play.py')   # TEAM A module (session 2, merged)
 REQ_CREST_DIR = os.path.join(TEMPLATE, 'public', 'lab', 'requests')  # git-ignored (generated crests of request brands)
 
 
@@ -53,7 +53,8 @@ def text_to_board(text, concept, hook=TEXT2PLAY_HOOK):
     spec = importlib.util.spec_from_file_location('text2play', hook)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
-    return mod.text_to_board(text, concept), 'text2play: ' + os.path.relpath(hook, REPO)
+    pid = 'lab-req-' + (re.sub(r'[^a-z0-9]+', '-', (concept or 'request').lower()).strip('-')[:32] or 'request')
+    return mod.text_to_board(text, play_id=pid, name=concept), 'text2play: ' + os.path.relpath(hook, REPO)
 
 
 def slug(s):

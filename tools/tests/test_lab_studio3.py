@@ -108,9 +108,14 @@ def test_text_request_is_blocked_with_hook_message(tmp_path):
 
 def test_text_hook_is_used_when_present(tmp_path):
     hook = tmp_path / 'text2play.py'
-    hook.write_text('import json\ndef text_to_board(text, concept):\n    return json.load(open(%r))\n' % BOARD)
+    hook.write_text('import json\ndef text_to_board(text, play_id=None, name=None):\n    return json.load(open(%r))\n' % BOARD)
     board, note = cr.text_to_board('anything', 'c', str(hook))
     assert board['id'] and 'text2play' in note
+
+
+def test_real_text2play_hook_builds_board():
+    board, note = cr.text_to_board('1 has the ball at the top. 5 sets a ball screen for 1.', 'PnR demo')
+    assert board and board['id'].startswith('lab-req-') and 'bbintel' in note
 
 
 def test_board_request_end_to_end_no_render(tmp_path):
