@@ -49,8 +49,15 @@ def build(meta, plates, nosubs=False):
     segs = []
     for m in meta['map']:
         segs.append({'type': 'plate', 'from': m['edit'][0], 'to': m['edit'][1], 'src': plates, 'srcFrom': m['plate'], 'tone': {'b': 1.0, 's': 1.0}, 'grade': 0.02})
+    if ED.TRIAL:
+        # TRIAL (owner 20 Dec: much more different than the original): a different EDIT of the same plates + take.
+        # cold open = the payoff (extra pass -> corner three) as a flash-forward, hard cuts only (no wipes),
+        # and the film ends on the hook play (player height) under the CTA instead of the corner three.
+        r01, r10a = M['r01'], M['r10a']
+        segs[0].update(srcFrom=r3(DUR - (r01['edit'][1] - r01['edit'][0])))
+        segs[-1].update(srcFrom=0.0)
     for s, m in zip(segs, meta['map']):
-        if m['id'] in WIPES:
+        if m['id'] in WIPES and not ED.TRIAL:
             s['enter'] = {'mode': 'left' if m['id'] == 'r06' else 'right', 'dur': 0.2, 'line': GOLD}
     under = []
     for k, sg in enumerate(segs):
@@ -90,9 +97,16 @@ def build(meta, plates, nosubs=False):
     chips = [{'from': 35.9, 'to': 36.95, 'text': 'FOLLOW FOR MORE EUROPEAN BASKETBALL', 'y': 1430, 'size': 36, 'plate': True}]
     words = ED.edit_words()
     S = [] if nosubs else groups(words, maxw=9 if ED.TRIAL else 7)
+    if ED.TRIAL:
+        for t in T:                      # subtitles high, titles under them (dark stands), other typography: not the master layout
+            t['y'] = 420
+            t['size'] = min(t['size'], 84)
+        T[0].update(size=72, lines=['THE BEST', 'POINT GUARDS', "SEE WHAT YOU DON'T"], accent=[2])
+        for c in chips:
+            c.update(y=1520, size=28)
     return {'fps': 30, 'duration': DUR, 'segs': segs, 'subsV4': S, 'titles': T, 'trails': [], 'marks': [], 'chips': chips,
             'bars': [], 'stamps': [], 'phases': [], 'clocks': clocks, 'badges': [], 'theme': THEME, 'previewTag': None,
-            'previewAll': True, 'subY': 1480, 'typo': 'B'}
+            'previewAll': True, 'subY': 250 if ED.TRIAL else 1480, 'typo': 'C' if ED.TRIAL else 'B'}
 
 
 if __name__ == '__main__':

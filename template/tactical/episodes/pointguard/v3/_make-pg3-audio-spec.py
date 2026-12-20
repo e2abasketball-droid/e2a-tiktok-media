@@ -11,7 +11,7 @@ H = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, H)
 import pg3_edit as ED  # noqa: E402
 W = ED.wt
-MUSIC_OFF = 10.0
+MUSIC_OFF = 22.0 if ED.TRIAL else 10.0   # trial: another section of the same track
 # V003 (owner P0 audio): voice in front, the music BREATHES per phrase: +1.5 dB lift in each voice-free gap, -1.5 dB back
 # before the next phrase, every move a 250 ms cosine ramp (owner: 0.5-2 dB, 150-350 ms). No lift in gaps < 0.6 s.
 VOICE, LIFT, RAMP = -12.5, -11.0, 0.25

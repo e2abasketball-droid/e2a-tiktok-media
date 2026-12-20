@@ -1,0 +1,40 @@
+{
+ "version": "trial",
+ "fps": 30,
+ "voice": "/tmp/pg3/trial/vf/01_VOICEOVER.wav",
+ "duration": 37.0,
+ "note": "V003 owner P0: 3-5 low-key events at most. Never a ball-bounce sound.",
+ "events": [
+  {
+   "t": 2.5,
+   "type": "FINAL_REVEAL",
+   "rel_db": -18,
+   "visual": "cold open: the corner three drops (flash-forward)",
+   "voice_mode": "under"
+  },
+  {
+   "t": 3.35,
+   "type": "FORMATION_REVEAL",
+   "rel_db": -18,
+   "visual": "hard cut from the payoff to the elevated scan",
+   "voice_mode": "under"
+  },
+  {
+   "t": 16.065,
+   "type": "TACTICAL_TRANSITION",
+   "anchor": "peak",
+   "rel_db": -18,
+   "visual": "hard cut into read 2 (same framing)",
+   "voice_mode": "under"
+  },
+  {
+   "t": 19.815,
+   "type": "TACTICAL_TRANSITION",
+   "anchor": "peak",
+   "rel_db": -18,
+   "visual": "hard cut into read 3",
+   "voice_mode": "under"
+  }
+ ],
+ "words": "/tmp/pg3/trial/edit-words.json"
+}
