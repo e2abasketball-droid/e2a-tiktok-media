@@ -1,0 +1,493 @@
+{
+ "id": "E2AL-037",
+ "title": "The Elevator Screen",
+ "version": "V2",
+ "level": "Advanced",
+ "age": "U16+",
+ "positions": [
+  "wings",
+  "bigs",
+  "guards"
+ ],
+ "concepts": [
+  "off-ball-screens-offense",
+  "elevator-screen"
+ ],
+ "category": "Offensive Actions",
+ "paths": [
+  "advanced players",
+  "advanced coaches",
+  "wings"
+ ],
+ "prerequisites": [
+  "The Stagger Screen (E2AL-030): reading the shooter's defender",
+  "Legal screens: time and distance"
+ ],
+ "summary": {
+  "principles": [
+   "Timing first.",
+   "Legal screens, still before the contact.",
+   "Read the defense.",
+   "Take what it gives you: finish with the best shot, not always the shooter."
+  ],
+  "objectives": [
+   "Run the shooter through the gap between two side-by-side screeners and close the doors legally.",
+   "Read trail, anticipation, switch and aggressive help."
+  ],
+  "player_reads": [
+   "He trails: the doors close on him, catch and shoot.",
+   "He anticipates the exit and runs around the outside: plant and cut backdoor.",
+   "They switch: a smaller defender on the screener, seal him and score inside.",
+   "Aggressive help: a defender leaves his screener to jump the shooter, that screener slips to the rim.",
+   "The passer's defender sinks: extra pass, open three.",
+   "No shot: the screener follows the ball for a pick and roll."
+  ],
+  "responsibilities": {
+   "Shooter": "Starts under the rim, defender close; change speed (slow, then explode), sell the other side, tight angle through the middle of the gap, hands ready, balanced.",
+   "Two screeners": "Side by side inside the arc about one metre apart; when the shooter's hips are through, one short step together, then completely still.",
+   "Passer": "Opposite slot, clear angle to the exit; pass as the shooter comes through.",
+   "Fifth player": "Weak-side corner so his defender cannot help."
+  },
+  "common_mistakes": [
+   "Closing the doors into the defender (offensive foul).",
+   "Screeners too far apart: no door.",
+   "Leaving before the screen is set.",
+   "One predictable speed.",
+   "A late pass.",
+   "Congestion around the exit.",
+   "A contested shot against anticipation."
+  ],
+  "defensive_responses": [
+   "Trail",
+   "Anticipate the exit",
+   "Switch",
+   "Aggressive help off a screener",
+   "Passer's defender sinks"
+  ],
+  "coaching_points": [
+   "Legal doors: still before the defender arrives, at least two normal steps away (FIBA time and distance for a moving opponent, as quoted in the master). Never step into his path at the last moment.",
+   "Screeners too far apart, or a crowded slot, make the action predictable.",
+   "Variations: a decoy cut along the baseline, or a horns start sliding into the doors; keep the gap, the exit and the weak-side corner open."
+  ]
+ },
+ "review_notes_extra": [
+  "Drill formats, times and scoring are coaching practice, not stated in the master."
+ ],
+ "coach_guide": {
+  "when": "With advanced groups that already run staggers well; a late-clock or after-timeout action for a shooter.",
+  "simplify": "3v0 doors timing (two screeners, shooter), then 3v1 with the shooter's defender trailing only.",
+  "harder": "5v5 from a horns start with the defense allowed to switch or help aggressively."
+ },
+ "drills": [
+  {
+   "name": "Elevator Doors Timing 4v1",
+   "stage": "Introductory",
+   "objective": "Close the doors legally: one short step together after the shooter's hips are through, then still.",
+   "players": "Passer, two screeners, shooter vs the shooter's defender",
+   "space": "Half court",
+   "time": "6-8 min",
+   "organization": "Shooter under the rim; screeners side by side inside the arc about one metre apart; passer at the opposite slot.",
+   "development": "Shooter sells the other side, plants, explodes through the gap; doors close two steps ahead of the defender; catch and shoot.",
+   "rules": [
+    "Doors closed into the defender = offensive foul, turnover.",
+    "Shooter leaves before the screeners are set = repeat."
+   ],
+   "corrections": [
+    "Slow, then explode.",
+    "Pass as he comes through."
+   ],
+   "progressions": [
+    "Decoy cut along the baseline first.",
+    "Defender anticipates: backdoor."
+   ],
+   "success": "Eight of ten legal doors and catches with feet set.",
+   "diagram": {
+    "title": "Elevator: through the gap, the doors close",
+    "players": [
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       2.8,
+       8.2
+      ],
+      "ball": true
+     },
+     {
+      "id": "4",
+      "team": "O",
+      "at": [
+       -0.6,
+       6.0
+      ],
+      "ball": false
+     },
+     {
+      "id": "5",
+      "team": "O",
+      "at": [
+       0.6,
+       6.0
+      ],
+      "ball": false
+     },
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       0.0,
+       8.6
+      ],
+      "ball": false
+     },
+     {
+      "id": "2",
+      "team": "X",
+      "at": [
+       -1.2,
+       3.6
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "cut",
+      "pts": [
+       [
+        0.0,
+        2.6
+       ],
+       [
+        0.0,
+        8.6
+       ]
+      ]
+     },
+     {
+      "type": "pass",
+      "pts": [
+       [
+        2.8,
+        8.2
+       ],
+       [
+        0.0,
+        8.6
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-037_drill1.svg"
+  },
+  {
+   "name": "Four Reactions 4v3",
+   "stage": "Decision making",
+   "objective": "Read trail, anticipation, switch and aggressive help.",
+   "players": "4 attackers vs the shooter's defender and both screeners' defenders",
+   "space": "Half court",
+   "time": "8-10 min",
+   "organization": "Coach tells the defense its reaction secretly.",
+   "development": "Trail = catch and shoot; anticipation = plant and backdoor; switch = screener seals the smaller defender; help off a screener = that screener slips.",
+   "rules": [
+    "Contested shot against anticipation = 0 points.",
+    "Correct read and score = 2."
+   ],
+   "corrections": [
+    "Do not force the exit if he jumps it.",
+    "Screeners read their own defenders."
+   ],
+   "progressions": [
+    "Add the passer's defender: extra pass for an open three.",
+    "Secondary pick and roll when nothing is open."
+   ],
+   "success": "Seven of ten correct reads.",
+   "diagram": {
+    "title": "He anticipates the exit: plant and backdoor",
+    "players": [
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       2.8,
+       8.2
+      ],
+      "ball": true
+     },
+     {
+      "id": "4",
+      "team": "O",
+      "at": [
+       -0.6,
+       6.0
+      ],
+      "ball": false
+     },
+     {
+      "id": "5",
+      "team": "O",
+      "at": [
+       0.6,
+       6.0
+      ],
+      "ball": false
+     },
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       0.0,
+       3.8
+      ],
+      "ball": false
+     },
+     {
+      "id": "2",
+      "team": "X",
+      "at": [
+       -1.8,
+       7.6
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "cut",
+      "pts": [
+       [
+        0.0,
+        3.8
+       ],
+       [
+        0.2,
+        1.8
+       ]
+      ]
+     },
+     {
+      "type": "pass",
+      "pts": [
+       [
+        2.8,
+        8.2
+       ],
+       [
+        2.4,
+        4.0
+       ],
+       [
+        0.4,
+        2.2
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-037_drill2.svg"
+  },
+  {
+   "name": "Elevator from Horns 5v5",
+   "stage": "Competitive / game situation",
+   "objective": "Disguise the elevator and finish with the best shot.",
+   "players": "5v5",
+   "space": "Half court",
+   "time": "10-12 min",
+   "organization": "Start in horns: ball moves to the slot, the elbow players slide into the doors.",
+   "development": "Live to a shot. Points for the best available shot: catch and shoot, backdoor, inside seal, slip, extra pass or secondary pick and roll.",
+   "rules": [
+    "Moving screen = turnover.",
+    "Congestion at the exit (a teammate in the exit lane) = coach stops play."
+   ],
+   "corrections": [
+    "Hold your spacing.",
+    "Weak-side corner stays filled."
+   ],
+   "progressions": [
+    "Defense switches everything.",
+    "Late-clock version: 8 seconds."
+   ],
+   "success": "Offense scores in 6 of 10 possessions.",
+   "diagram": {
+    "title": "Switch: seal the smaller defender inside",
+    "players": [
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       2.8,
+       8.2
+      ],
+      "ball": true
+     },
+     {
+      "id": "5",
+      "team": "O",
+      "at": [
+       0.6,
+       3.0
+      ],
+      "ball": false
+     },
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       0.0,
+       8.6
+      ],
+      "ball": false
+     },
+     {
+      "id": "2",
+      "team": "X",
+      "at": [
+       1.5,
+       3.6
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "cut",
+      "pts": [
+       [
+        0.8,
+        5.6
+       ],
+       [
+        0.6,
+        3.0
+       ]
+      ]
+     },
+     {
+      "type": "pass",
+      "pts": [
+       [
+        2.8,
+        8.2
+       ],
+       [
+        3.4,
+        3.2
+       ],
+       [
+        1.0,
+        2.4
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-037_drill3.svg"
+  }
+ ],
+ "quiz": [
+  {
+   "situation": "Elevator screen: when do the two screeners close the doors?",
+   "options": [
+    "Before the shooter starts his cut",
+    "When the shooter's hips are through: one short step together, then still",
+    "When the defender reaches them"
+   ],
+   "answer": 1,
+   "why": "Once his hips are through, both screeners take one short step together, then stay completely still before the defender arrives."
+  },
+  {
+   "situation": "The screeners step into the defender's path at the last moment as he arrives.",
+   "options": [
+    "Good, they stopped him",
+    "Moving screen: offensive foul",
+    "Legal if they keep their arms in"
+   ],
+   "answer": 1,
+   "why": "Never step into his path at the last moment. Legal doors are still before the defender arrives, at least two normal steps away."
+  },
+  {
+   "situation": "The shooter's defender anticipates the exit and runs around the outside of the screeners.",
+   "options": [
+    "Force the catch at the exit",
+    "Plant and cut backdoor",
+    "Wait for him to come back"
+   ],
+   "answer": 1,
+   "why": "He anticipates the exit: plant and cut backdoor. A contested shot against anticipation is the mistake."
+  },
+  {
+   "situation": "A defender leaves his screener to jump at the shooter.",
+   "options": [
+    "The shooter shoots anyway",
+    "That screener slips to the rim",
+    "The passer holds the ball"
+   ],
+   "answer": 1,
+   "why": "Aggressive help: the defender left his screener, so that screener slips to the rim."
+  },
+  {
+   "situation": "Where do the two screeners stand before the elevator?",
+   "options": [
+    "Side by side inside the arc, about one metre apart",
+    "One on each block",
+    "Four metres apart on the lane line"
+   ],
+   "answer": 0,
+   "why": "The screeners stand side by side inside the arc, about one metre apart. Too far apart and there is no door: the defender follows straight through."
+  }
+ ],
+ "batch": "batch 4 (V004)",
+ "prereq_ids": [
+  "E2AL-030"
+ ],
+ "chapters": [
+  {
+   "t": 4.0,
+   "title": "UNDERSTANDING THE ELEVATOR",
+   "tc": "0:04"
+  },
+  {
+   "t": 38.4,
+   "title": "INITIAL POSITIONING",
+   "tc": "0:38"
+  },
+  {
+   "t": 63.0,
+   "title": "TIMING AND SCREENING LEGALITY",
+   "tc": "1:03"
+  },
+  {
+   "t": 90.9,
+   "title": "THE SHOOTER'S RESPONSIBILITIES",
+   "tc": "1:30"
+  },
+  {
+   "t": 110.3,
+   "title": "READING THE DEFENSE",
+   "tc": "1:50"
+  },
+  {
+   "t": 136.3,
+   "title": "SECONDARY OFFENSIVE OPTIONS",
+   "tc": "2:16"
+  },
+  {
+   "t": 163.1,
+   "title": "ELEVATOR SCREEN VARIATIONS",
+   "tc": "2:43"
+  },
+  {
+   "t": 181.0,
+   "title": "COMMON MISTAKES",
+   "tc": "3:01"
+  },
+  {
+   "t": 235.3,
+   "title": "COMPLETE GAME SITUATIONS",
+   "tc": "3:55"
+  }
+ ],
+ "review_notes": [
+  "Drill formats, times and scoring are coaching practice, not stated in the master."
+ ],
+ "schema": "e2a.learn.lesson/v2",
+ "status": "REVIEW_REQUIRED (coach)"
+}

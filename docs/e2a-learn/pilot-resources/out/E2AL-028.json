@@ -1,0 +1,517 @@
+{
+ "id": "E2AL-028",
+ "title": "Post Defense and Double Teams",
+ "version": "V2",
+ "level": "Intermediate",
+ "age": "U14+",
+ "positions": [
+  "bigs",
+  "wings",
+  "guards"
+ ],
+ "concepts": [
+  "post-defense",
+  "help-rotation"
+ ],
+ "category": "Individual & Team Defense",
+ "paths": [
+  "man defense",
+  "bigs",
+  "youth coaches"
+ ],
+ "prerequisites": [
+  "Help Defense and Rotations (E2AL-009): low man, help and recover",
+  "Defensive stance and legal contact"
+ ],
+ "summary": {
+  "principles": [
+   "Fight for position before the catch.",
+   "Behind, three-quarter, or front with help.",
+   "Make every entry hard.",
+   "Dig and recover.",
+   "Double on the trigger, and rotate behind it.",
+   "Protect the rim, and recover to the shooters."
+  ],
+  "objectives": [
+   "Move the post higher, away from the block, with legal body contact.",
+   "Choose behind, three-quarter or full front from where he is.",
+   "Double team on a trigger and rotate behind it."
+  ],
+  "player_reads": [
+   "Post is high, outside the block: defend behind, chest close, one hand up, take away his turn.",
+   "Ball on the wing: three-quarter from the high side (one arm, one leg in the lane).",
+   "Ball goes toward the corner: step over the top, in front of him; never go behind.",
+   "He already has deep position: full front, with the weak-side defender in the paint for the lob.",
+   "He dribbles toward the baseline (the trigger): the low man doubles from his blind side; weak side sinks.",
+   "Perimeter double on the catch: the passer's defender drops from the high side, the rest of the defense is already moving.",
+   "Pass back out of the double: nearest defender closes out, everyone rotates; skip: the sunk defender closes out under control."
+  ],
+  "responsibilities": {
+   "Post defender": "Meet him early, low hips, strong legs; body not hands; contest straight up inside your cylinder; stay down on fakes.",
+   "Passer's defender": "Pressure the ball, active hands, no easy entry angle; may double on the catch from the high side.",
+   "Digger (one pass away)": "Short help with the hand at the ball, never from a corner shooter; back under control.",
+   "Weak side / low man": "In the paint when the post is fronted; doubles from the baseline on the first dribble; someone always protects the rim."
+  },
+  "common_mistakes": [
+   "Allowing deep catches.",
+   "Losing contact before the entry pass.",
+   "Fronting without weak-side help.",
+   "Double-teaming too early.",
+   "Poor rotation behind the trap.",
+   "Giving up an open perimeter shot: the helper stays too long."
+  ],
+  "defensive_responses": [
+   "Defend behind",
+   "Three-quarter from the high side",
+   "Full front with weak-side help",
+   "Dig",
+   "Double from the baseline on the first dribble",
+   "Double from the perimeter on the catch"
+  ],
+  "coaching_points": [
+   "A light touch to feel him is legal; a push is a foul. Vertical contest is legal; jumping into him is a foul.",
+   "Every metre you take away from him makes his shot harder.",
+   "Every double team leaves someone open: the rotation decides what kind of shot he gets.",
+   "Rotation order: protect the rim first, then the open shot; talk on every rotation."
+  ]
+ },
+ "review_notes_extra": [
+  "Drill formats, times and scoring are coaching practice, not stated in the master."
+ ],
+ "coach_guide": {
+  "when": "When your team meets a dominant post scorer, after help and recover (E2AL-009) is in place.",
+  "simplify": "1v1 post positioning with a coach passing from the wing: behind / three-quarter / front by spot, no shot.",
+  "harder": "4v4 with a live post and a double-team trigger, then 5v5 with skip passes allowed out of the double."
+ },
+ "drills": [
+  {
+   "name": "Post Position by Spot 1v1 + Passers",
+   "stage": "Introductory",
+   "objective": "Choose behind, three-quarter or front from the post's position and the ball.",
+   "players": "Post vs post defender, two coaches passing (top, wing, corner)",
+   "space": "Low post, one side",
+   "time": "6-8 min",
+   "organization": "Ball moves top - wing - corner. Post works to seal; defender adjusts on every pass.",
+   "development": "High post outside the block: behind. Ball on the wing: three-quarter on the high side. Ball to the corner: step over the top to the other side, never behind. Deep position: front (coach plays the help).",
+   "rules": [
+    "Push with the hands = foul, repeat.",
+    "Catch on the block = point to the post."
+   ],
+   "corrections": [
+    "Meet him early, move him higher.",
+    "One arm and one leg in the lane.",
+    "Step over the top, not behind."
+   ],
+   "progressions": [
+    "Post may catch and play: contest straight up.",
+    "Add a live weak-side helper for the lob."
+   ],
+   "success": "No catch on the block in 8 of 10 reps.",
+   "diagram": {
+    "title": "Ball on the wing: three-quarter from the high side",
+    "players": [
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       5.0,
+       6.2
+      ],
+      "ball": true
+     },
+     {
+      "id": "5",
+      "team": "O",
+      "at": [
+       2.6,
+       2.4
+      ],
+      "ball": false
+     },
+     {
+      "id": "5",
+      "team": "X",
+      "at": [
+       3.2,
+       3.0
+      ]
+     },
+     {
+      "id": "3",
+      "team": "O",
+      "at": [
+       6.4,
+       0.9
+      ],
+      "ball": false
+     }
+    ],
+    "arrows": [
+     {
+      "type": "pass",
+      "pts": [
+       [
+        5.0,
+        6.2
+       ],
+       [
+        6.4,
+        0.9
+       ]
+      ]
+     },
+     {
+      "type": "defense",
+      "pts": [
+       [
+        3.2,
+        3.0
+       ],
+       [
+        3.4,
+        2.0
+       ]
+      ],
+      "color": "red"
+     }
+    ]
+   },
+   "diagram_file": "E2AL-028_drill1.svg"
+  },
+  {
+   "name": "Dig and Double on the Trigger 4v4",
+   "stage": "Decision making",
+   "objective": "Dig from one pass away, double on the first baseline dribble, and rotate behind.",
+   "players": "4v4 (post, wing, top, weak side)",
+   "space": "Half court",
+   "time": "8-10 min",
+   "organization": "Ball enters the post from the wing. Coach signals: dig, or double on the dribble.",
+   "development": "Dig: the top defender steps in with the hand at the ball and is back under control on the pass out. Baseline dribble: the low man comes from the blind side, the weak side sinks; on the pass out, the trapper sprints to the open man.",
+   "rules": [
+    "Dig from a corner shooter = point to the offense.",
+    "Empty rim behind the trap = 2 points to the offense."
+   ],
+   "corrections": [
+    "High hands, no fouls.",
+    "Do not stand and watch after the double."
+   ],
+   "progressions": [
+    "Double from the perimeter on the catch.",
+    "Allow skip passes: closeout under control, no fly-by."
+   ],
+   "success": "Defense allows no layup and no open three in 7 of 10.",
+   "diagram": {
+    "title": "Baseline dribble = trigger: low man doubles from the blind side",
+    "players": [
+     {
+      "id": "5",
+      "team": "O",
+      "at": [
+       2.0,
+       1.2
+      ],
+      "ball": true
+     },
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       5.0,
+       6.2
+      ],
+      "ball": false
+     },
+     {
+      "id": "4",
+      "team": "O",
+      "at": [
+       -5.0,
+       6.2
+      ],
+      "ball": false
+     },
+     {
+      "id": "5",
+      "team": "X",
+      "at": [
+       3.0,
+       2.8
+      ]
+     },
+     {
+      "id": "4",
+      "team": "X",
+      "at": [
+       1.2,
+       0.6
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "dribble",
+      "pts": [
+       [
+        3.0,
+        2.0
+       ],
+       [
+        2.0,
+        1.2
+       ]
+      ]
+     },
+     {
+      "type": "defense",
+      "pts": [
+       [
+        -1.6,
+        2.6
+       ],
+       [
+        1.2,
+        0.6
+       ]
+      ],
+      "color": "red"
+     }
+    ]
+   },
+   "diagram_file": "E2AL-028_drill2.svg"
+  },
+  {
+   "name": "Stop the Post 5v5",
+   "stage": "Competitive / game situation",
+   "objective": "Protect the rim first, then recover to the shooters.",
+   "players": "5v5",
+   "space": "Half court",
+   "time": "10-12 min",
+   "organization": "Offense must enter the post before shooting; defense chooses its post coverage by scouting card.",
+   "development": "Live to a shot. Coach awards points for stops and checks rotation talk.",
+   "rules": [
+    "Post score = 2; open perimeter shot after a double = 3 to the offense.",
+    "Stop with a secured rebound = 1 to the defense."
+   ],
+   "corrections": [
+    "Front only with help in the paint.",
+    "Rotate to the rim every time.",
+    "Help, then recover."
+   ],
+   "progressions": [
+    "Double team allowed only on the first dribble.",
+    "Shot clock 14 s after the entry."
+   ],
+   "success": "Defense wins the 10-possession game.",
+   "diagram": {
+    "title": "Full front: the weak side takes the lob",
+    "players": [
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       5.0,
+       6.2
+      ],
+      "ball": true
+     },
+     {
+      "id": "5",
+      "team": "O",
+      "at": [
+       2.2,
+       1.6
+      ],
+      "ball": false
+     },
+     {
+      "id": "5",
+      "team": "X",
+      "at": [
+       2.8,
+       2.4
+      ]
+     },
+     {
+      "id": "4",
+      "team": "X",
+      "at": [
+       -1.4,
+       2.6
+      ]
+     },
+     {
+      "id": "4",
+      "team": "O",
+      "at": [
+       -5.0,
+       6.2
+      ],
+      "ball": false
+     }
+    ],
+    "arrows": [
+     {
+      "type": "pass",
+      "pts": [
+       [
+        5.0,
+        6.2
+       ],
+       [
+        2.0,
+        3.6
+       ],
+       [
+        1.6,
+        1.0
+       ]
+      ]
+     },
+     {
+      "type": "defense",
+      "pts": [
+       [
+        -1.4,
+        2.6
+       ],
+       [
+        1.0,
+        1.0
+       ]
+      ],
+      "color": "red"
+     }
+    ]
+   },
+   "diagram_file": "E2AL-028_drill3.svg"
+  }
+ ],
+ "quiz": [
+  {
+   "situation": "The post sets up high, outside the block. You guard him.",
+   "options": [
+    "Front him",
+    "Defend behind, chest close, one hand up",
+    "Three-quarter from the low side"
+   ],
+   "answer": 1,
+   "why": "Example one: when the post is high, defend behind. Advantage: no lob and the help stays home. Stay tight, take away his turn."
+  },
+  {
+   "situation": "You are three-quarter denying on the high side and the ball is passed toward the corner.",
+   "options": [
+    "Go behind him to the low side",
+    "Step over the top, in front of him",
+    "Stay on the high side"
+   ],
+   "answer": 1,
+   "why": "When the ball goes toward the corner, step over the top, in front of him. Never go behind: you lose contact and he seals you."
+  },
+  {
+   "situation": "The post already has deep position on the block. Your team fronts him. Where must the weak-side defender be?",
+   "options": [
+    "On his man at the three-point line",
+    "In the paint to take away the lob",
+    "Doubling the passer"
+   ],
+   "answer": 1,
+   "why": "Fronting takes away the direct pass, so the only pass left is the lob. Front only when the help is in the paint; without it the lob is a layup."
+  },
+  {
+   "situation": "Your team doubles the post from the baseline. When does the low man go?",
+   "options": [
+    "As soon as the post catches",
+    "On the first dribble toward the baseline",
+    "Before the entry pass"
+   ],
+   "answer": 1,
+   "why": "Example five: the first dribble toward the baseline is the trigger; the low man comes from the blind side. Doubling too early lets the post see it coming."
+  },
+  {
+   "situation": "The post passes out of your double team to the open perimeter player. You were one of the trappers.",
+   "options": [
+    "Stay near the post in case it comes back",
+    "Sprint to the open man as the defense rotates",
+    "Watch the shot"
+   ],
+   "answer": 1,
+   "why": "The trapper does not stand and watch: the nearest defender closes out, everyone rotates, and the trapper sprints to the open man."
+  }
+ ],
+ "batch": "batch 4 (V004)",
+ "prereq_ids": [
+  "E2AL-009"
+ ],
+ "chapters": [
+  {
+   "t": 10.7,
+   "title": "INTRODUCTION",
+   "tc": "0:10"
+  },
+  {
+   "t": 29.9,
+   "title": "PREVENTING DEEP POST POSITION",
+   "tc": "0:29"
+  },
+  {
+   "t": 53.8,
+   "title": "DEFENDING BEHIND THE POST",
+   "tc": "0:53"
+  },
+  {
+   "t": 78.2,
+   "title": "THREE-QUARTER DENIAL",
+   "tc": "1:18"
+  },
+  {
+   "t": 104.7,
+   "title": "FULL-FRONT DENIAL",
+   "tc": "1:44"
+  },
+  {
+   "t": 131.1,
+   "title": "DEFENDING THE POST ENTRY PASS",
+   "tc": "2:11"
+  },
+  {
+   "t": 149.3,
+   "title": "DEFENDING BASELINE AND MIDDLE MOVES",
+   "tc": "2:29"
+  },
+  {
+   "t": 176.3,
+   "title": "DIGGING AND RECOVERING",
+   "tc": "2:56"
+  },
+  {
+   "t": 199.0,
+   "title": "DOUBLE-TEAMING FROM THE BASELINE",
+   "tc": "3:19"
+  },
+  {
+   "t": 223.3,
+   "title": "DOUBLE-TEAMING FROM THE PERIMETER",
+   "tc": "3:43"
+  },
+  {
+   "t": 245.1,
+   "title": "DEFENSIVE ROTATIONS AFTER THE DOUBLE TEAM",
+   "tc": "4:05"
+  },
+  {
+   "t": 280.6,
+   "title": "COMMON MISTAKES",
+   "tc": "4:40"
+  },
+  {
+   "t": 333.1,
+   "title": "KEY TAKEAWAYS",
+   "tc": "5:33"
+  }
+ ],
+ "review_notes": [
+  "Drill formats, times and scoring are coaching practice, not stated in the master."
+ ],
+ "schema": "e2a.learn.lesson/v2",
+ "status": "REVIEW_REQUIRED (coach)"
+}

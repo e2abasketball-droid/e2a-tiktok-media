@@ -1,0 +1,543 @@
+{
+ "id": "E2AL-029",
+ "title": "Screening Against Zone Defense",
+ "version": "V2",
+ "level": "Advanced",
+ "age": "U16+",
+ "positions": [
+  "bigs",
+  "guards",
+  "wings"
+ ],
+ "concepts": [
+  "zone-attack-principles",
+  "screening-vs-zone"
+ ],
+ "category": "Offensive Systems",
+ "paths": [
+  "zone attack",
+  "advanced coaches",
+  "bigs"
+ ],
+ "prerequisites": [
+  "How to Attack a 2-3 Zone (E2AL-001)",
+  "How to Attack a 3-2 Zone (E2AL-008) or How to Attack a 1-3-1 Zone (E2AL-014): how zones rotate"
+ ],
+ "summary": {
+  "principles": [
+   "Screen areas, not players.",
+   "Screen the path, before the pass.",
+   "Make one defender do two jobs.",
+   "Stay legal.",
+   "After every screen, the screener is the next option."
+  ],
+  "objectives": [
+   "Use the predictability of zone movement to screen the next area.",
+   "Use ball screens for the pass after the drive, not for the shot.",
+   "Screen the top line, the bottom line, the baseline runner and the rotations."
+  ],
+  "player_reads": [
+   "Ball to the wing, top defender must close out: screen his path before the pass; the low defender comes up and the corner is empty.",
+   "Ball screen vs a 2-3: handler attacks the gap, two defenders on the ball, roller draws the low man: the wing is open.",
+   "Against a 3-2, pass back to the top: screen the point defender's recovery from the high post.",
+   "Screen inside the low defender before the corner pass: the middle must cover the corner from the paint.",
+   "1-3-1 skip: screen the baseline defender's lane; the corner three is open.",
+   "Middle runs to the corner: the screener rolls into the space he left.",
+   "Overload and skip: screen the weak-side closeout."
+  ],
+  "responsibilities": {
+   "Screener (big)": "Legal, still, feet set; screen the defender who covers the pass, away from the receiver's spot; then roll or seal into the open space.",
+   "Ball handler": "Pass on the contact, not after it; with a ball screen attack the gap and find the pass after the drive.",
+   "Corner shooter": "Waits set, feet ready, facing the rim; catch and shoot as the pass arrives with the contact."
+  },
+  "common_mistakes": [
+   "A screen without a purpose.",
+   "A moving screen (offensive foul).",
+   "Poor timing: the screen comes after the pass.",
+   "Screening the wrong defender.",
+   "Screening next to the shooter.",
+   "Screen and stand."
+  ],
+  "defensive_responses": [
+   "A zone defender guards an area and moves to the same spots on every pass: predictable.",
+   "Zone rotations (e.g. 3-2 weak-side low defender sliding to the ball-side post) are predictable too."
+  ],
+  "coaching_points": [
+   "In a game all of this happens in two seconds: late clock ball screen, gap, kick-out; after a timeout overload, screen, skip.",
+   "Every possession: screen the next area, and read who leaves his own.",
+   "Most teams only screen against man-to-man: that is a mistake."
+  ]
+ },
+ "review_notes_extra": [
+  "Drill formats, times and scoring are coaching practice, not stated in the master."
+ ],
+ "coach_guide": {
+  "when": "With advanced groups that already attack zones by spacing and passing; when zone teams take away your gaps.",
+  "simplify": "2v1: screener holds the top defender's path on the coach's pass; then 3v2 corner screens.",
+  "harder": "Live 5v5 against 2-3, 3-2 or 1-3-1 called secretly; a basket counts double if it came from a screened area."
+ },
+ "drills": [
+  {
+   "name": "Screen the Path 3v2",
+   "stage": "Introductory",
+   "objective": "Step into the top defender's path before the pass and hold your ground legally.",
+   "players": "Top guard, wing, big vs top defender and low defender",
+   "space": "Half court, one side",
+   "time": "6-8 min",
+   "organization": "Ball at the top, 2-3 rules for the two defenders.",
+   "development": "Big steps into the top defender's path before the pass to the wing; the low defender must come up; the wing swings to the corner (coach) for the shot.",
+   "rules": [
+    "Moving screen = turnover.",
+    "Screen after the pass = repeat."
+   ],
+   "corrections": [
+    "Get set first, feet still.",
+    "Screen first, pass on the contact."
+   ],
+   "progressions": [
+    "Screener rolls or seals after the screen.",
+    "Add the middle defender."
+   ],
+   "success": "Eight of ten reps with the corner open.",
+   "diagram": {
+    "title": "Screen the top defender's path to the wing",
+    "players": [
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       0.4,
+       8.6
+      ],
+      "ball": true
+     },
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       5.0,
+       6.2
+      ],
+      "ball": false
+     },
+     {
+      "id": "5",
+      "team": "O",
+      "at": [
+       3.0,
+       5.6
+      ],
+      "ball": false
+     },
+     {
+      "id": "1",
+      "team": "X",
+      "at": [
+       1.6,
+       6.6
+      ]
+     },
+     {
+      "id": "3",
+      "team": "X",
+      "at": [
+       3.4,
+       3.0
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "pass",
+      "pts": [
+       [
+        0.4,
+        8.6
+       ],
+       [
+        5.0,
+        6.2
+       ]
+      ]
+     },
+     {
+      "type": "screen",
+      "pts": [
+       [
+        2.0,
+        4.2
+       ],
+       [
+        3.0,
+        5.6
+       ]
+      ]
+     },
+     {
+      "type": "defense",
+      "pts": [
+       [
+        3.4,
+        3.0
+       ],
+       [
+        4.6,
+        4.8
+       ]
+      ],
+      "color": "red"
+     }
+    ]
+   },
+   "diagram_file": "E2AL-029_drill1.svg"
+  },
+  {
+   "name": "Corner Screen and Roll 4v3",
+   "stage": "Decision making",
+   "objective": "Screen inside the low defender before the corner pass; roll if the middle runs out.",
+   "players": "Wing, corner shooter, big, weak side vs low, middle and wing defenders",
+   "space": "Half court",
+   "time": "8-10 min",
+   "organization": "Ball on the wing; big sets inside the low defender before the corner pass.",
+   "development": "Corner shooter waits set; the pass arrives with the contact. If the middle runs to the corner, the big rolls into the space he left for the layup.",
+   "rules": [
+    "Screen next to the shooter = repeat.",
+    "Shot or layup within one second of the catch = 2."
+   ],
+   "corrections": [
+    "Screen away from the receiver's spot.",
+    "Screener is the next option."
+   ],
+   "progressions": [
+    "Baseline screen vs a 1-3-1 skip.",
+    "Screen the rotation on a corner pass vs a 3-2."
+   ],
+   "success": "Seven of ten open shots or layups.",
+   "diagram": {
+    "title": "Screen inside the low defender before the corner pass",
+    "players": [
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       5.0,
+       6.2
+      ],
+      "ball": true
+     },
+     {
+      "id": "3",
+      "team": "O",
+      "at": [
+       6.4,
+       0.9
+      ],
+      "ball": false
+     },
+     {
+      "id": "5",
+      "team": "O",
+      "at": [
+       3.6,
+       1.4
+      ],
+      "ball": false
+     },
+     {
+      "id": "5",
+      "team": "X",
+      "at": [
+       4.4,
+       2.0
+      ]
+     },
+     {
+      "id": "3",
+      "team": "X",
+      "at": [
+       1.0,
+       3.2
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "pass",
+      "pts": [
+       [
+        5.0,
+        6.2
+       ],
+       [
+        6.4,
+        0.9
+       ]
+      ]
+     },
+     {
+      "type": "screen",
+      "pts": [
+       [
+        2.6,
+        2.6
+       ],
+       [
+        3.6,
+        1.4
+       ]
+      ]
+     },
+     {
+      "type": "cut",
+      "pts": [
+       [
+        3.6,
+        1.4
+       ],
+       [
+        1.4,
+        1.2
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-029_drill2.svg"
+  },
+  {
+   "name": "Shift, Screen, Skip 5v5",
+   "stage": "Competitive / game situation",
+   "objective": "Overload, let the zone shift, screen the weak-side closeout and skip.",
+   "players": "5v5",
+   "space": "Half court",
+   "time": "10-12 min",
+   "organization": "Defense plays a 2-3, 3-2 or 1-3-1 (coach calls it secretly).",
+   "development": "Live to a shot. A score counts double if it came from a screened area (path, top line, bottom line, baseline, rotation, closeout).",
+   "rules": [
+    "Moving screen = turnover.",
+    "Screen with no purpose = coach stops play."
+   ],
+   "corrections": [
+    "Screen the defender who covers the pass.",
+    "Roll or seal after the screen."
+   ],
+   "progressions": [
+    "Late-clock situation: ball screen, gap, kick-out.",
+    "After-timeout set: overload, screen, skip."
+   ],
+   "success": "Offense scores in 6 of 10 possessions.",
+   "diagram": {
+    "title": "Strong-side overload, skip, the big screens the closeout",
+    "players": [
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       5.0,
+       6.2
+      ],
+      "ball": true
+     },
+     {
+      "id": "3",
+      "team": "O",
+      "at": [
+       6.4,
+       0.9
+      ],
+      "ball": false
+     },
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       1.6,
+       8.6
+      ],
+      "ball": false
+     },
+     {
+      "id": "5",
+      "team": "O",
+      "at": [
+       -2.8,
+       5.0
+      ],
+      "ball": false
+     },
+     {
+      "id": "4",
+      "team": "O",
+      "at": [
+       -5.0,
+       6.2
+      ],
+      "ball": false
+     },
+     {
+      "id": "4",
+      "team": "X",
+      "at": [
+       -2.0,
+       3.4
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "pass",
+      "pts": [
+       [
+        5.0,
+        6.2
+       ],
+       [
+        -5.0,
+        6.2
+       ]
+      ]
+     },
+     {
+      "type": "screen",
+      "pts": [
+       [
+        0.8,
+        4.2
+       ],
+       [
+        -2.8,
+        5.0
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-029_drill3.svg"
+  }
+ ],
+ "quiz": [
+  {
+   "situation": "Why can you screen a zone defender at all?",
+   "options": [
+    "He follows his man everywhere",
+    "He moves to the same spots on every pass, so his path is predictable",
+    "Zones never rotate"
+   ],
+   "answer": 1,
+   "why": "A zone defender guards an area and moves to the same spots at the same time on every pass. We know where he is going, so we screen his path to the next area."
+  },
+  {
+   "situation": "Ball screen against a 2-3: two defenders come to the ball and the low man sinks to the roller.",
+   "options": [
+    "Shoot over the two defenders",
+    "Pass to the open wing",
+    "Keep dribbling into the lane"
+   ],
+   "answer": 1,
+   "why": "Against a zone the ball screen is for the pass after the drive: with two on the ball and the low man on the roller, the wing is open."
+  },
+  {
+   "situation": "You screen for the corner pass. When should the pass arrive?",
+   "options": [
+    "With the contact of the screen",
+    "After the defender has gone around the screen",
+    "Before you are set"
+   ],
+   "answer": 0,
+   "why": "The pass arrives with the contact, not after it. Screen first, pass on the contact; a screen after the pass meets a closeout that is already there."
+  },
+  {
+   "situation": "You set a screen next to the corner shooter, right on his spot.",
+   "options": [
+    "Correct: closer is better",
+    "Wrong: screen away from the receiver's spot",
+    "Correct if the zone is a 1-3-1"
+   ],
+   "answer": 1,
+   "why": "Screening next to the shooter brings a defender with you. Screen away from the receiver's spot."
+  },
+  {
+   "situation": "Your screen worked and the shot went to the corner, but the middle defender runs out to the corner.",
+   "options": [
+    "Stay set where you are",
+    "Roll into the space he left",
+    "Run to the weak side"
+   ],
+   "answer": 1,
+   "why": "After every screen the screener is the next option: if the middle runs to the corner, roll into the space he left for the layup. Screen and stand lets the defense recover."
+  }
+ ],
+ "batch": "batch 4 (V004)",
+ "prereq_ids": [
+  "E2AL-001",
+  "E2AL-008",
+  "E2AL-014"
+ ],
+ "chapters": [
+  {
+   "t": 25.0,
+   "title": "WHY SCREENING WORKS AGAINST ZONES",
+   "tc": "0:25"
+  },
+  {
+   "t": 52.1,
+   "title": "SCREENING DEFENSIVE AREAS",
+   "tc": "0:52"
+  },
+  {
+   "t": 78.6,
+   "title": "BALL SCREENS AGAINST A ZONE",
+   "tc": "1:18"
+  },
+  {
+   "t": 109.7,
+   "title": "SCREENING THE TOP DEFENSIVE LINE",
+   "tc": "1:49"
+  },
+  {
+   "t": 130.4,
+   "title": "SCREENING THE BOTTOM DEFENSIVE LINE",
+   "tc": "2:10"
+  },
+  {
+   "t": 150.2,
+   "title": "BASELINE SCREENING",
+   "tc": "2:30"
+  },
+  {
+   "t": 169.1,
+   "title": "SCREENING FOR CORNER SHOOTERS",
+   "tc": "2:49"
+  },
+  {
+   "t": 188.9,
+   "title": "SCREENING DEFENSIVE ROTATIONS",
+   "tc": "3:08"
+  },
+  {
+   "t": 210.7,
+   "title": "COMBINING SCREENS WITH OVERLOADS",
+   "tc": "3:30"
+  },
+  {
+   "t": 229.1,
+   "title": "PRACTICAL GAME SITUATIONS",
+   "tc": "3:49"
+  },
+  {
+   "t": 253.5,
+   "title": "COMMON MISTAKES",
+   "tc": "4:13"
+  },
+  {
+   "t": 333.7,
+   "title": "KEY TAKEAWAYS",
+   "tc": "5:33"
+  }
+ ],
+ "review_notes": [
+  "Drill formats, times and scoring are coaching practice, not stated in the master."
+ ],
+ "schema": "e2a.learn.lesson/v2",
+ "status": "REVIEW_REQUIRED (coach)"
+}

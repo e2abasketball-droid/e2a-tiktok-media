@@ -1,0 +1,571 @@
+{
+ "id": "E2AL-023",
+ "title": "How to Attack a Matchup Zone",
+ "version": "V2",
+ "level": "Advanced",
+ "age": "U16+",
+ "positions": [
+  "guards",
+  "wings",
+  "bigs"
+ ],
+ "concepts": [
+  "zone-attack-principles",
+  "matchup-zone"
+ ],
+ "category": "Offensive Systems",
+ "paths": [
+  "zone attack",
+  "advanced coaches",
+  "advanced players"
+ ],
+ "prerequisites": [
+  "How to Attack a 2-3 Zone (E2AL-001): zone gaps and the high post",
+  "The Art of Off Ball Movement (E2AL-015): cut and fill"
+ ],
+ "summary": {
+  "principles": [
+   "Space the floor: one attacker in each area, four to five metres apart.",
+   "Cut with purpose, and fill behind every cut.",
+   "Screen the responsibility, not the nearest man.",
+   "Attack the exchange while it happens.",
+   "Overload, and skip.",
+   "Use the high post."
+  ],
+  "objectives": [
+   "Recognise a matchup zone with one test: watch the cutter's defender.",
+   "Force exchanges with cuts and punish them with fast ball movement.",
+   "Use overloads, skips and the high post to the short corner."
+  ],
+  "player_reads": [
+   "Cutter's defender follows all the way = man-to-man; never follows = zone; follows, then lets go = matchup.",
+   "The exchange is still happening: ball moves fast, top then wing, catch and shoot before the wing defender is back.",
+   "Defender recovers in time: drive the closeout; the back line helps, the corner is open.",
+   "Overload slides the zone: corner, back to the wing, skip to the weak side.",
+   "High-post catch, middle steps up and the low defender slides in: short corner is open."
+  ],
+  "responsibilities": {
+   "Point guard": "Pass to the wing and cut through the lane to the weak-side corner.",
+   "Fillers": "Fill behind every cut.",
+   "Post": "Screen the defender who has to follow; flash to the free-throw line and catch facing the rim.",
+   "Corner": "Run the baseline to make a defender follow."
+  },
+  "common_mistakes": [
+   "Treating it like a static zone.",
+   "Standing still after passing.",
+   "Cutting without purpose into a crowded area.",
+   "Poor spacing: two attackers in one area.",
+   "Ignoring defensive exchanges."
+  ],
+  "defensive_responses": [
+   "This version (2-3 matchup that matches your set): on the ball pressure like man-to-man; off the ball sink into the gaps like a zone.",
+   "A cutter is followed to the lane line, handed to the back line, and the defender returns to his area.",
+   "The matchup changes its shape to your set: one on the point, one on each wing, no easy gaps."
+  ],
+  "coaching_points": [
+   "The handoff between defenders is the weakest moment of the defense.",
+   "An exchange is a moment, not a position.",
+   "Matchup zones are not all the same: identify the rules of the version you face.",
+   "Screen the responsibility: the defender who has to follow."
+  ]
+ },
+ "review_notes_extra": [
+  "Rules described are for the version used in the master (2-3 matchup); other matchup zones exchange differently.",
+  "Drill formats, times and scoring are coaching practice, not stated in the master."
+ ],
+ "coach_guide": {
+  "when": "Before facing a matchup zone, with players who already cut and fill (E2AL-015) and attack a regular zone (E2AL-001).",
+  "simplify": "Recognition game 5v5 walking: the defense secretly plays man, zone or matchup; the offense must identify it from one cut.",
+  "harder": "Live 5v5 against the matchup with a 20-second clock: points only count if the shot came within two passes of an exchange."
+ },
+ "drills": [
+  {
+   "name": "Name the Defense 5v5 Walk-Through",
+   "stage": "Introductory",
+   "objective": "Recognise man, zone or matchup from what the cutter's defender does.",
+   "players": "5v5",
+   "space": "Half court",
+   "time": "6 min",
+   "organization": "Offense in a 1-2-2. Coach tells the defense secretly: man, zone or matchup.",
+   "development": "The point passes to the wing and cuts through the lane. Everyone watches his defender: follows all the way, never follows, or follows then lets go. Offense calls the defense out loud.",
+   "rules": [
+    "Wrong call = offense runs the possession again.",
+    "Three right calls in a row, then live."
+   ],
+   "corrections": [
+    "Watch the cutter's defender, not the ball.",
+    "Fill behind the cut."
+   ],
+   "progressions": [
+    "Run it at game speed.",
+    "Defense changes between possessions without warning."
+   ],
+   "success": "Nine of ten correct identifications.",
+   "diagram": {
+    "title": "Pass and cut: the defender follows, then lets go",
+    "players": [
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       0.0,
+       8.6
+      ],
+      "ball": false
+     },
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       5.0,
+       6.2
+      ],
+      "ball": true
+     },
+     {
+      "id": "3",
+      "team": "O",
+      "at": [
+       -5.0,
+       6.2
+      ],
+      "ball": false
+     },
+     {
+      "id": "4",
+      "team": "O",
+      "at": [
+       -6.4,
+       0.9
+      ],
+      "ball": false
+     },
+     {
+      "id": "1",
+      "team": "X",
+      "at": [
+       -0.8,
+       6.4
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "pass",
+      "pts": [
+       [
+        0.0,
+        8.6
+       ],
+       [
+        5.0,
+        6.2
+       ]
+      ]
+     },
+     {
+      "type": "cut",
+      "pts": [
+       [
+        0.0,
+        8.6
+       ],
+       [
+        0.4,
+        4.0
+       ],
+       [
+        -4.6,
+        0.8
+       ]
+      ]
+     },
+     {
+      "type": "defense",
+      "pts": [
+       [
+        -0.8,
+        6.4
+       ],
+       [
+        -1.6,
+        4.4
+       ]
+      ],
+      "color": "red"
+     },
+     {
+      "type": "cut",
+      "pts": [
+       [
+        -5.0,
+        6.2
+       ],
+       [
+        -2.4,
+        8.4
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-023_drill1.svg"
+  },
+  {
+   "name": "Screen the Follower 3v3",
+   "stage": "Decision making",
+   "objective": "Screen the defender who has to follow, then read: shot in the corner or the post.",
+   "players": "Corner, post, wing vs three matchup defenders",
+   "space": "Half court, low block area",
+   "time": "8-10 min",
+   "organization": "Corner runs the baseline; his defender follows him across the lane.",
+   "development": "The post screens the follower. The next defender must leave the post or give up the corner: if he stays home, pass to the corner for the shot; if he leaves, the post seals and receives.",
+   "rules": [
+    "Screen the nearest man instead of the follower = repeat.",
+    "Legal, still screen."
+   ],
+   "corrections": [
+    "Screen the responsibility, not the nearest man.",
+    "The pass arrives with the screen."
+   ],
+   "progressions": [
+    "Add a weak-side defender who can help.",
+    "Start from a live pass-and-cut."
+   ],
+   "success": "Seven of ten open shots or post catches.",
+   "diagram": {
+    "title": "Corner runs the baseline, the post screens the follower",
+    "players": [
+     {
+      "id": "4",
+      "team": "O",
+      "at": [
+       2.6,
+       0.8
+      ],
+      "ball": false
+     },
+     {
+      "id": "5",
+      "team": "O",
+      "at": [
+       -1.8,
+       1.6
+      ],
+      "ball": false
+     },
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       -5.0,
+       6.2
+      ],
+      "ball": true
+     },
+     {
+      "id": "4",
+      "team": "X",
+      "at": [
+       1.6,
+       2.0
+      ]
+     },
+     {
+      "id": "5",
+      "team": "X",
+      "at": [
+       -2.6,
+       2.4
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "cut",
+      "pts": [
+       [
+        5.6,
+        0.8
+       ],
+       [
+        2.6,
+        0.8
+       ],
+       [
+        -0.8,
+        0.6
+       ],
+       [
+        -5.6,
+        0.8
+       ]
+      ]
+     },
+     {
+      "type": "screen",
+      "pts": [
+       [
+        -1.4,
+        2.6
+       ],
+       [
+        -1.8,
+        1.6
+       ]
+      ]
+     },
+     {
+      "type": "pass",
+      "pts": [
+       [
+        -5.0,
+        6.2
+       ],
+       [
+        -5.6,
+        1.2
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-023_drill2.svg"
+  },
+  {
+   "name": "Attack the Exchange 5v5",
+   "stage": "Competitive / game situation",
+   "objective": "Move the ball while the defense is still exchanging.",
+   "players": "5v5",
+   "space": "Half court",
+   "time": "10-12 min",
+   "organization": "Defense plays the 2-3 matchup; offense in a 1-2-2 with top, both wings, corner, block.",
+   "development": "Pass, cut, fill. Score 3 for a shot within two passes of an exchange; also allowed: overload and skip, high post to short corner.",
+   "rules": [
+    "Shot within two passes of an exchange = 3.",
+    "Static zone offense (5 passes, no cut) = turnover."
+   ],
+   "corrections": [
+    "Keep four to five metres apart.",
+    "If he recovers, drive the closeout and find the corner."
+   ],
+   "progressions": [
+    "20-second shot clock.",
+    "Defense switches to a regular 2-3 on a call."
+   ],
+   "success": "Offense wins the 10-possession game.",
+   "diagram": {
+    "title": "High post catch, low defender slides in: short corner",
+    "players": [
+     {
+      "id": "5",
+      "team": "O",
+      "at": [
+       0.2,
+       5.6
+      ],
+      "ball": true
+     },
+     {
+      "id": "4",
+      "team": "O",
+      "at": [
+       -4.6,
+       1.0
+      ],
+      "ball": false
+     },
+     {
+      "id": "3",
+      "team": "X",
+      "at": [
+       0.2,
+       4.6
+      ]
+     },
+     {
+      "id": "4",
+      "team": "X",
+      "at": [
+       -1.4,
+       2.2
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "cut",
+      "pts": [
+       [
+        2.6,
+        4.4
+       ],
+       [
+        0.2,
+        5.6
+       ]
+      ]
+     },
+     {
+      "type": "defense",
+      "pts": [
+       [
+        -3.4,
+        1.6
+       ],
+       [
+        -1.4,
+        2.2
+       ]
+      ],
+      "color": "red"
+     },
+     {
+      "type": "pass",
+      "pts": [
+       [
+        0.2,
+        5.6
+       ],
+       [
+        -4.6,
+        1.0
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-023_drill3.svg"
+  }
+ ],
+ "quiz": [
+  {
+   "situation": "You cut through the lane. Your defender follows you to the lane line, lets you go and returns to his area.",
+   "options": [
+    "Man-to-man",
+    "A traditional zone",
+    "A matchup zone"
+   ],
+   "answer": 2,
+   "why": "Follows all the way = man-to-man; never follows = zone; follows, then lets go = matchup. Watch the cutter's defender."
+  },
+  {
+   "situation": "Against the matchup zone the ball goes around the perimeter for five passes and nobody cuts.",
+   "options": [
+    "Good patience",
+    "Wrong: cut and make them exchange",
+    "Wrong: shoot the first open look"
+   ],
+   "answer": 1,
+   "why": "Treating it like a static zone means every pass is guarded. Cut, and make them exchange: the handoff is where the defense is weakest."
+  },
+  {
+   "situation": "The corner runs the baseline and his defender follows him across the lane. You are the post. Whom do you screen?",
+   "options": [
+    "The defender guarding you",
+    "The defender who is following the cutter",
+    "Nobody, you seal"
+   ],
+   "answer": 1,
+   "why": "Screen the responsibility, not the nearest man: the follower. The next defender must leave the post or give up the corner."
+  },
+  {
+   "situation": "A cut pulled the defense into an exchange. The wing defender is still coming back from the lane.",
+   "options": [
+    "Wait for the defense to settle",
+    "Move the ball fast to the top and the wing: catch and shoot",
+    "Post up"
+   ],
+   "answer": 1,
+   "why": "An exchange is a moment, not a position: attack it while it happens. Ball to the top, then to the wing, before he is back."
+  },
+  {
+   "situation": "Your post flashes to the free-throw line and catches facing the rim. The middle defender steps up and the low defender slides in to protect the rim.",
+   "options": [
+    "Shoot the jumper",
+    "Pass to the short corner",
+    "Reverse to the top"
+   ],
+   "answer": 1,
+   "why": "High post to short corner: when the middle steps up and the low defender slides in, the short corner is open for an easy finish."
+  }
+ ],
+ "batch": "batch 4 (V004)",
+ "prereq_ids": [
+  "E2AL-001",
+  "E2AL-015"
+ ],
+ "chapters": [
+  {
+   "t": 9.9,
+   "title": "INTRODUCTION",
+   "tc": "0:09"
+  },
+  {
+   "t": 33.7,
+   "title": "RECOGNIZING A MATCHUP ZONE",
+   "tc": "0:33"
+  },
+  {
+   "t": 58.7,
+   "title": "TRADITIONAL ZONE VS MATCHUP ZONE",
+   "tc": "0:58"
+  },
+  {
+   "t": 88.6,
+   "title": "DEFENSIVE RESPONSIBILITIES",
+   "tc": "1:28"
+  },
+  {
+   "t": 122.6,
+   "title": "OFFENSIVE SPACING",
+   "tc": "2:02"
+  },
+  {
+   "t": 141.1,
+   "title": "USING CUTTERS TO CREATE CONFUSION",
+   "tc": "2:21"
+  },
+  {
+   "t": 165.8,
+   "title": "SCREENING DEFENSIVE RESPONSIBILITIES",
+   "tc": "2:45"
+  },
+  {
+   "t": 190.9,
+   "title": "ATTACKING DEFENSIVE EXCHANGES",
+   "tc": "3:10"
+  },
+  {
+   "t": 217.8,
+   "title": "OVERLOADING ONE SIDE",
+   "tc": "3:37"
+  },
+  {
+   "t": 242.6,
+   "title": "HIGH POST AND SHORT CORNER",
+   "tc": "4:02"
+  },
+  {
+   "t": 265.3,
+   "title": "PRACTICAL GAME SITUATIONS",
+   "tc": "4:25"
+  },
+  {
+   "t": 280.6,
+   "title": "COMMON MISTAKES",
+   "tc": "4:40"
+  },
+  {
+   "t": 330.7,
+   "title": "KEY TAKEAWAYS",
+   "tc": "5:30"
+  }
+ ],
+ "review_notes": [
+  "Rules described are for the version used in the master (2-3 matchup); other matchup zones exchange differently.",
+  "Drill formats, times and scoring are coaching practice, not stated in the master."
+ ],
+ "schema": "e2a.learn.lesson/v2",
+ "status": "REVIEW_REQUIRED (coach)"
+}

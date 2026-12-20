@@ -1,0 +1,582 @@
+{
+ "id": "E2AL-030",
+ "title": "The Stagger Screen",
+ "version": "V2",
+ "level": "Intermediate",
+ "age": "U14+",
+ "positions": [
+  "wings",
+  "guards",
+  "bigs"
+ ],
+ "concepts": [
+  "off-ball-screens-offense",
+  "stagger-screen"
+ ],
+ "category": "Offensive Actions",
+ "paths": [
+  "wings",
+  "advanced players",
+  "youth coaches"
+ ],
+ "prerequisites": [
+  "The Art of Off Ball Movement (E2AL-015): reading your defender",
+  "Legal stationary screens"
+ ],
+ "summary": {
+  "principles": [
+   "Space the floor.",
+   "Four metres between legal screens.",
+   "Wait, set up your man, and run tight.",
+   "Read the defender on the first screen, confirm it on the second.",
+   "Take what the defense gives you."
+  ],
+  "objectives": [
+   "Free a shooter with two off-ball screens in a row and force the defense into a decision.",
+   "Read the four defender reactions: curl, straight out, fade, backdoor.",
+   "Punish a switch with the slip or the mismatch."
+  ],
+  "player_reads": [
+   "He trails on your hip: curl (tight around the screener, the pass leads you into the paint).",
+   "He is caught on the screens: straight out, catch and shoot.",
+   "He cheats under the screens: fade to the corner, the pass goes over the top.",
+   "He locks the top: plant and go backdoor, bounce pass, layup.",
+   "He chases from the very first screen: curl the first screen into the middle of the lane.",
+   "First screener's defender jumps out to switch: the screener slips to the rim before contact.",
+   "Clean switch: a smaller defender on the screener, seal him on the block.",
+   "Catch but the defense recovered: the second screener follows the ball for a pick and roll."
+  ],
+  "responsibilities": {
+   "Passer (top)": "Clear lane to the wing; delivers as the shooter comes off the second screen so the ball meets him at the spot.",
+   "Shooter": "Starts low under the screens; waits until the first screen is set, a step to the baseline, then goes shoulder to shoulder.",
+   "First screener (lane line)": "Legal screen (feet wide, arms in, still before contact) on the man, not a spot; then opens to the ball.",
+   "Second screener (outside the elbow)": "Sets at the angle the defender is coming from and holds it until the shooter is past.",
+   "Fifth player": "Weak-side corner so his defender cannot help."
+  },
+  "common_mistakes": [
+   "Screens too close together: one defender guards both.",
+   "The wrong angle: no contact.",
+   "A moving screen.",
+   "Poor timing: the shooter leaves before the screen is set.",
+   "Running without reading.",
+   "Predetermining the shot."
+  ],
+  "defensive_responses": [
+   "Chase",
+   "Cut under",
+   "Switch",
+   "Top lock"
+  ],
+  "coaching_points": [
+   "About four metres between screens: close enough to keep the defender trapped, far enough that one man cannot guard both.",
+   "The screens create the advantage; the read decides the shot.",
+   "Leaving early as the second screener wastes the whole action.",
+   "The stagger keeps working after the first catch (ball screen against a moving defense)."
+  ]
+ },
+ "review_notes_extra": [
+  "Drill formats, times and scoring are coaching practice, not stated in the master."
+ ],
+ "coach_guide": {
+  "when": "When you have a shooter worth freeing and players can set legal screens; after off-ball reading (E2AL-015).",
+  "simplify": "4v0 timing (passer, two screeners, shooter), then 4v1 with only the shooter's defender told how to play.",
+  "harder": "5v5 with the defense allowed to switch and top-lock; secondary pick and roll if the first catch is covered."
+ },
+ "drills": [
+  {
+   "name": "Stagger Timing 4v1",
+   "stage": "Introductory",
+   "objective": "Screens about four metres apart, wait for the first screen, run tight, pass off the second screen.",
+   "players": "Passer, two screeners, shooter vs the shooter's defender",
+   "space": "Half court, one side",
+   "time": "6-8 min",
+   "organization": "Shooter low under the screens; screener 1 on the lane line, screener 2 outside the elbow; passer at the top.",
+   "development": "Shooter waits, takes a step to the baseline and goes shoulder to shoulder off both screens; the pass meets him at the spot. Defender plays trail.",
+   "rules": [
+    "Shooter leaves before screen 1 is set = repeat.",
+    "Moving screen = turnover."
+   ],
+   "corrections": [
+    "Feet wide, arms in, still before contact.",
+    "Second screener holds until the shooter is past."
+   ],
+   "progressions": [
+    "Defender cheats under: fade.",
+    "Defender chases on the hip: curl."
+   ],
+   "success": "Eight of ten catches with feet set before the ball.",
+   "diagram": {
+    "title": "Stagger: two screens, straight out to the wing",
+    "players": [
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       0.6,
+       8.6
+      ],
+      "ball": true
+     },
+     {
+      "id": "4",
+      "team": "O",
+      "at": [
+       -2.6,
+       3.2
+      ],
+      "ball": false
+     },
+     {
+      "id": "5",
+      "team": "O",
+      "at": [
+       -3.4,
+       6.6
+      ],
+      "ball": false
+     },
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       -5.2,
+       7.0
+      ],
+      "ball": false
+     },
+     {
+      "id": "2",
+      "team": "X",
+      "at": [
+       -2.4,
+       1.2
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "cut",
+      "pts": [
+       [
+        -1.6,
+        1.6
+       ],
+       [
+        -3.4,
+        2.4
+       ],
+       [
+        -4.4,
+        5.0
+       ],
+       [
+        -5.2,
+        7.0
+       ]
+      ]
+     },
+     {
+      "type": "pass",
+      "pts": [
+       [
+        0.6,
+        8.6
+       ],
+       [
+        -5.2,
+        7.0
+       ]
+      ]
+     },
+     {
+      "type": "screen",
+      "pts": [
+       [
+        -1.8,
+        3.8
+       ],
+       [
+        -2.6,
+        3.2
+       ]
+      ]
+     },
+     {
+      "type": "screen",
+      "pts": [
+       [
+        -2.4,
+        7.2
+       ],
+       [
+        -3.4,
+        6.6
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-030_drill1.svg"
+  },
+  {
+   "name": "Four Reads Off the Stagger 4v2",
+   "stage": "Decision making",
+   "objective": "Read on the first screen, confirm on the second: curl, straight, fade or backdoor.",
+   "players": "4 attackers vs the shooter's defender + one screener's defender",
+   "space": "Half court",
+   "time": "8-10 min",
+   "organization": "Coach tells the shooter's defender secretly: trail, get caught, cheat under, or top-lock.",
+   "development": "Shooter answers: curl into the paint, straight out and shoot, fade to the corner (screener seals), or plant and backdoor with a bounce pass.",
+   "rules": [
+    "Wrong read = -1; correct read and score = 2.",
+    "Running into a cheating defender = turnover."
+   ],
+   "corrections": [
+    "Read it on the first screen.",
+    "Do not run into him: plant."
+   ],
+   "progressions": [
+    "Screener's defender may switch: slip or seal the mismatch.",
+    "Add the weak-side corner and his defender."
+   ],
+   "success": "Seven of ten correct reads.",
+   "diagram": {
+    "title": "He trails on the hip: curl tight into the paint",
+    "players": [
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       0.6,
+       8.6
+      ],
+      "ball": true
+     },
+     {
+      "id": "4",
+      "team": "O",
+      "at": [
+       -2.6,
+       3.2
+      ],
+      "ball": false
+     },
+     {
+      "id": "5",
+      "team": "O",
+      "at": [
+       -3.4,
+       6.6
+      ],
+      "ball": false
+     },
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       -1.8,
+       5.0
+      ],
+      "ball": false
+     },
+     {
+      "id": "2",
+      "team": "X",
+      "at": [
+       -4.2,
+       5.4
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "cut",
+      "pts": [
+       [
+        -1.6,
+        1.6
+       ],
+       [
+        -3.4,
+        2.4
+       ],
+       [
+        -4.2,
+        4.6
+       ],
+       [
+        -2.6,
+        5.6
+       ],
+       [
+        -1.8,
+        5.0
+       ]
+      ]
+     },
+     {
+      "type": "pass",
+      "pts": [
+       [
+        0.6,
+        8.6
+       ],
+       [
+        -1.2,
+        4.2
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-030_drill2.svg"
+  },
+  {
+   "name": "Stagger Plus Secondary 5v5",
+   "stage": "Competitive / game situation",
+   "objective": "Take what the defense gives: shot, slip, mismatch or the secondary ball screen.",
+   "players": "5v5",
+   "space": "Half court",
+   "time": "10-12 min",
+   "organization": "Every possession starts with a stagger for the shooter; the defense plays its own rules (chase, under, switch, top-lock).",
+   "development": "Live to a shot. If the catch is covered, the second screener follows the ball and sets a ball screen against the moving defense.",
+   "rules": [
+    "Predetermined contested three = 0 points even if made.",
+    "Score off the slip or the secondary pick and roll = 3."
+   ],
+   "corrections": [
+    "Fifth player stays in the weak-side corner.",
+    "Screeners open to the ball after the screen."
+   ],
+   "progressions": [
+    "Shot clock 14 s.",
+    "Run it from both sides."
+   ],
+   "success": "Offense scores in 6 of 10 possessions.",
+   "diagram": {
+    "title": "Defender cheats under: fade, pass over the top",
+    "players": [
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       0.6,
+       8.6
+      ],
+      "ball": true
+     },
+     {
+      "id": "4",
+      "team": "O",
+      "at": [
+       -2.6,
+       3.2
+      ],
+      "ball": false
+     },
+     {
+      "id": "5",
+      "team": "O",
+      "at": [
+       -3.4,
+       6.6
+      ],
+      "ball": false
+     },
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       -6.4,
+       0.9
+      ],
+      "ball": false
+     },
+     {
+      "id": "2",
+      "team": "X",
+      "at": [
+       -4.4,
+       4.6
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "cut",
+      "pts": [
+       [
+        -1.6,
+        1.6
+       ],
+       [
+        -4.0,
+        1.6
+       ],
+       [
+        -6.4,
+        0.9
+       ]
+      ]
+     },
+     {
+      "type": "pass",
+      "pts": [
+       [
+        0.6,
+        8.6
+       ],
+       [
+        -3.0,
+        9.4
+       ],
+       [
+        -6.4,
+        0.9
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-030_drill3.svg"
+  }
+ ],
+ "quiz": [
+  {
+   "situation": "Stagger screen: your defender chases you tight on your hip through the first screen.",
+   "options": [
+    "Fade to the corner",
+    "Curl tight around the screener toward the rim",
+    "Stop and wait behind the screen"
+   ],
+   "answer": 1,
+   "why": "He trails on your hip: curl. The screener is then between you and your man, and the pass leads you into the paint."
+  },
+  {
+   "situation": "Your defender cheats under the screens to beat you to the wing.",
+   "options": [
+    "Run straight to the wing into him",
+    "Fade to the corner",
+    "Go backdoor"
+   ],
+   "answer": 1,
+   "why": "He cuts under, so fade to the corner: the screener seals, the pass goes over the top, long closeout, open shot."
+  },
+  {
+   "situation": "How far apart should the two stagger screens be?",
+   "options": [
+    "Touching each other",
+    "About four metres",
+    "From baseline to half court"
+   ],
+   "answer": 1,
+   "why": "About four metres: close enough to keep the defender trapped, far enough that one man cannot guard both. Too close and two screens become one."
+  },
+  {
+   "situation": "The first screener's defender jumps out early to switch onto the shooter.",
+   "options": [
+    "Screener slips to the rim before contact",
+    "Screener holds the screen anyway",
+    "Shooter shoots over the switch"
+   ],
+   "answer": 0,
+   "why": "When the first screener's defender jumps out to switch, the screener slips to the rim before contact: the switch is late and the slip is open."
+  },
+  {
+   "situation": "You are the second screener. The shooter is still one step away from your screen.",
+   "options": [
+    "Leave early to get open",
+    "Hold the screen until the shooter has gone past",
+    "Step into the defender"
+   ],
+   "answer": 1,
+   "why": "The second screener holds it until the shooter has gone past; leaving early wastes the action, stepping into the defender is a moving screen."
+  }
+ ],
+ "batch": "batch 4 (V004)",
+ "prereq_ids": [
+  "E2AL-015"
+ ],
+ "chapters": [
+  {
+   "t": 4.0,
+   "title": "THE STAGGER SCREEN",
+   "tc": "0:04"
+  },
+  {
+   "t": 23.9,
+   "title": "UNDERSTANDING THE STAGGER",
+   "tc": "0:23"
+  },
+  {
+   "t": 46.5,
+   "title": "INITIAL OFFENSIVE SPACING",
+   "tc": "0:46"
+  },
+  {
+   "t": 74.2,
+   "title": "THE FIRST SCREENER",
+   "tc": "1:14"
+  },
+  {
+   "t": 93.6,
+   "title": "THE SECOND SCREENER",
+   "tc": "1:33"
+  },
+  {
+   "t": 110.7,
+   "title": "TIMING AND SCREEN ANGLES",
+   "tc": "1:50"
+  },
+  {
+   "t": 141.4,
+   "title": "READING THE DEFENDER",
+   "tc": "2:21"
+  },
+  {
+   "t": 172.6,
+   "title": "THE STRAIGHT CUT",
+   "tc": "2:52"
+  },
+  {
+   "t": 191.4,
+   "title": "THE CURL CUT",
+   "tc": "3:11"
+  },
+  {
+   "t": 220.5,
+   "title": "THE FADE CUT",
+   "tc": "3:40"
+  },
+  {
+   "t": 243.1,
+   "title": "REJECTING THE SCREENS",
+   "tc": "4:03"
+  },
+  {
+   "t": 265.4,
+   "title": "COUNTERS AGAINST SWITCHING",
+   "tc": "4:25"
+  },
+  {
+   "t": 291.8,
+   "title": "SECONDARY ACTIONS",
+   "tc": "4:51"
+  },
+  {
+   "t": 321.0,
+   "title": "COMMON MISTAKES",
+   "tc": "5:21"
+  },
+  {
+   "t": 393.8,
+   "title": "KEY TAKEAWAYS",
+   "tc": "6:33"
+  }
+ ],
+ "review_notes": [
+  "Drill formats, times and scoring are coaching practice, not stated in the master."
+ ],
+ "schema": "e2a.learn.lesson/v2",
+ "status": "REVIEW_REQUIRED (coach)"
+}

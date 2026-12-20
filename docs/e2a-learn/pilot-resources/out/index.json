@@ -508,5 +508,176 @@
   ],
   "n_drills": 3,
   "n_quiz": 5
+ },
+ {
+  "id": "E2AL-023",
+  "title": "How to Attack a Matchup Zone",
+  "version": "V2",
+  "level": "Advanced",
+  "category": "Offensive Systems",
+  "paths": [
+   "zone attack",
+   "advanced coaches",
+   "advanced players"
+  ],
+  "batch": "batch 4 (V004)",
+  "age": "U16+",
+  "positions": [
+   "guards",
+   "wings",
+   "bigs"
+  ],
+  "concepts": [
+   "zone-attack-principles",
+   "matchup-zone"
+  ],
+  "prereq_ids": [
+   "E2AL-001",
+   "E2AL-015"
+  ],
+  "n_drills": 3,
+  "n_quiz": 5
+ },
+ {
+  "id": "E2AL-028",
+  "title": "Post Defense and Double Teams",
+  "version": "V2",
+  "level": "Intermediate",
+  "category": "Individual & Team Defense",
+  "paths": [
+   "man defense",
+   "bigs",
+   "youth coaches"
+  ],
+  "batch": "batch 4 (V004)",
+  "age": "U14+",
+  "positions": [
+   "bigs",
+   "wings",
+   "guards"
+  ],
+  "concepts": [
+   "post-defense",
+   "help-rotation"
+  ],
+  "prereq_ids": [
+   "E2AL-009"
+  ],
+  "n_drills": 3,
+  "n_quiz": 5
+ },
+ {
+  "id": "E2AL-029",
+  "title": "Screening Against Zone Defense",
+  "version": "V2",
+  "level": "Advanced",
+  "category": "Offensive Systems",
+  "paths": [
+   "zone attack",
+   "advanced coaches",
+   "bigs"
+  ],
+  "batch": "batch 4 (V004)",
+  "age": "U16+",
+  "positions": [
+   "bigs",
+   "guards",
+   "wings"
+  ],
+  "concepts": [
+   "zone-attack-principles",
+   "screening-vs-zone"
+  ],
+  "prereq_ids": [
+   "E2AL-001",
+   "E2AL-008",
+   "E2AL-014"
+  ],
+  "n_drills": 3,
+  "n_quiz": 5
+ },
+ {
+  "id": "E2AL-030",
+  "title": "The Stagger Screen",
+  "version": "V2",
+  "level": "Intermediate",
+  "category": "Offensive Actions",
+  "paths": [
+   "wings",
+   "advanced players",
+   "youth coaches"
+  ],
+  "batch": "batch 4 (V004)",
+  "age": "U14+",
+  "positions": [
+   "wings",
+   "guards",
+   "bigs"
+  ],
+  "concepts": [
+   "off-ball-screens-offense",
+   "stagger-screen"
+  ],
+  "prereq_ids": [
+   "E2AL-015"
+  ],
+  "n_drills": 3,
+  "n_quiz": 5
+ },
+ {
+  "id": "E2AL-036",
+  "title": "Breaking Half Court Traps",
+  "version": "V2",
+  "level": "Intermediate",
+  "category": "Press Break",
+  "paths": [
+   "press break",
+   "point guards",
+   "young players"
+  ],
+  "batch": "batch 4 (V004)",
+  "age": "U14+",
+  "positions": [
+   "guards",
+   "wings",
+   "bigs"
+  ],
+  "concepts": [
+   "trap-escape",
+   "press-break-principles"
+  ],
+  "prereq_ids": [
+   "E2AL-019"
+  ],
+  "n_drills": 3,
+  "n_quiz": 5
+ },
+ {
+  "id": "E2AL-037",
+  "title": "The Elevator Screen",
+  "version": "V2",
+  "level": "Advanced",
+  "category": "Offensive Actions",
+  "paths": [
+   "advanced players",
+   "advanced coaches",
+   "wings"
+  ],
+  "batch": "batch 4 (V004)",
+  "age": "U16+",
+  "positions": [
+   "wings",
+   "bigs",
+   "guards"
+  ],
+  "concepts": [
+   "off-ball-screens-offense",
+   "elevator-screen"
+  ],
+  "prereq_ids": [
+   "E2AL-030"
+  ],
+  "n_drills": 3,
+  "n_quiz": 5
  }
 ]
