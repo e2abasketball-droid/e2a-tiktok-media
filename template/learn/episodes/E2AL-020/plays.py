@@ -9,8 +9,8 @@ is the answer to that defensive reaction (no predetermined moves):
   ex1   X3 helped deep and closes out late             -> catch-and-shoot three
   ex2   X3 flies out (uncontrolled, high side)          -> catch, drive past his shoulder, late help, layup
   fake  X3 arrives a little early, hard                 -> shot fake (opt-in v33 'fake' arms), drive, pull-up
-  ex3   X3 closes out under control, takes the middle;  -> one dribble baseline, side step, pull-up
-        X4 waits on the baseline
+  ex3   X3 closes out under control, takes the middle;  -> V3: drive the baseline anyway, X4 commits to the ball,
+        X4 (strong side) is ready to help                    kick-out to O4 in the corner, open three
   ex4   X3 takes the baseline away, O3 beats him middle; X1 (top) helps -> kick-out to O1 (drifted into vision), three
   ex5   as ex4, X1 deeper; X2 rotates up to close out O1 -> extra pass to O2, three
   base  the kick-out and the catch only (chapters 2-3), O3 holds
@@ -58,6 +58,14 @@ def reg(p, end=None, **meta):
     keep = [e['player'] for e in d['ball'] if e['type'] == 'layup']
     smooth_tracks(d, keep=keep)
     ball_rules(d)                            # shared ball-handling rules (playkit, 2026-12-09)
+    for e in d['ball']:                      # V3 opt-in: protecting hand fixed by the play (ex3 baseline drive: the
+        if e['type'] == 'hold' and e.get('dribble') and e['player'] in meta.get('hand', {}):   # helper is ahead
+            h, cr = meta['hand'][e['player']]                                                  # on the inside)
+            e.update(hand=h, handSet=True)
+            if cr:
+                e['cross'] = cr
+            else:
+                e.pop('cross', None)
     if meta.get('late_help_cross'):
         auto_cross(d, min_run=0.3)           # the helper shows in the last bounces: cross to the hand away from him
     _shot_ready(d)
@@ -170,23 +178,33 @@ def fake():
     return reg(p)
 
 
-# ================================================================================================ example 3: side -> decide
+# ================================================================================================ example 3: strong-side help
 def ex3():
-    p, t, c = start('e2al20-ex3', 'E2AL-020 example 3: controlled closeout takes the middle, side step and pull-up', 'mid')
+    """V3 (owner 20 Dec): NO side step. X3 closes out under control and takes the middle; X4 (strong-side corner defender)
+    is ready to help on the baseline. O3 reads it and drives anyway: the drive forces X4 to commit to the ball, O4 stays
+    in the corner, O3 jump-stops and passes to the corner, O4 shoots an open catch-and-shoot three. The advantage comes
+    from the penetration and the defensive reaction, not from an individual move."""
+    p, t, c = start('e2al20-ex3', 'E2AL-020 example 3: strong-side help, drive, commit, kick to the corner three', 'mid')
     mid = (-4.6, 6.45)                       # on O3's middle side: shows the baseline
-    closeout(p, 'X3', t + 0.05, mid, chop=1.2)
-    p.move('X4', p.m['X4'].t + 0.05, [(-4.15, 3.1)], 'shuffle', tag='waits on the baseline')
-    face_rim(p, c, c + 0.5)
-    T = r3(c + 0.42)
-    end = p.dribble('O3', T, T + 0.75, [(-4.95, 4.95)], 'run', mark='drive')
-    p.move('X3', T + 0.12, [(-4.4, 5.95)], 'shuffle', tag='slides, beaten by the first dribble')
-    p.move('X4', T + 0.25, [(-4.3, 3.35)], 'adjust', tag='shows: help is there')
-    p.move('O3', end + 0.02, [(-5.7, 4.65)], 'adjust', tag='side step')
-    p.mark('sidestep', end)
-    p.move('X3', max(end + 0.2, p.m['X3'].t + 0.02), [(-4.6, 5.5)], 'adjust', tag='late')
-    p.shot('O3', r3(end + 0.58), three=False)
-    p.claim(type='open', player='O3', at='shot', min=1.0, says='side step away from the help: pull-up')
-    return reg(p)
+    ce = closeout(p, 'X3', t + 0.05, mid, chop=1.2)               # under control, in balance, takes the middle
+    p.move('X4', p.m['X4'].t + 0.02, [(-4.25, 3.05)], 'shuffle', tag='strong-side help: ready on the baseline')
+    p.mark('ready', p.m['X4'].t)
+    T = r3(max(c + 0.42, ce + 0.05, p.m['X4'].t - 0.25))           # O3 reads it (triple threat) before he goes
+    face_rim(p, c, T)
+    p.hold_to(T)
+    end = p.dribble('O3', T, T + 1.0, [(-5.05, 5.15), (-4.75, 4.0)], 'run', mark='drive')
+    p.move('X3', T + 0.3, [(-4.45, 5.9), (-4.25, 5.15)], 'run', tag='beaten by the first dribble: trails on the high side')
+    p.move('X4', T + 0.45, [(-4.2, 3.3)], 'shuffle', tag='commits to the ball: leaves O4')
+    p.mark('commit', T + 0.45)
+    p.call(T + 0.5, 'X4', 'BALL!')
+    p.move('X5', T + 0.6, [(0.5, 2.45)], 'shuffle', tag='low man holds the rim')
+    t2 = r3(end + 0.2)
+    c2 = p.pass_('O3', 'O4', t2, mark='kick2')
+    p.move('X4', t2 + 0.35, [(-5.35, 2.3)], 'run', tag='recovers to the corner: too late')
+    p.move('O3', t2 + 0.15, [(-5.1, 3.7)], 'adjust', tag='passes, steps away from the trailing defender')
+    p.shot('O4', r3(c2 + 0.42), three=True, mark='shot')
+    p.claim(type='open', player='O4', at='shot', min=1.6, says='the drive pulled the strong-side help: open corner three')
+    return reg(p, hand={'O3': (-1, None)})   # protecting hand: away from the trailing X3 (inside)
 
 
 # ================================================================================================ examples 4 and 5

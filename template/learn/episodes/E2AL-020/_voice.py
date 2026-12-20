@@ -18,7 +18,7 @@ import numpy as np
 D = os.path.dirname(os.path.abspath(__file__))
 T = os.path.dirname(os.path.dirname(os.path.dirname(D)))
 SR = 48000
-RAW = os.path.join(T, 'public/e2al020/take-raw.mp3')
+RAW = os.path.join(T, 'public/e2al020/take-raw.v3.flac')   # V3: take + patch-v3 + 001 outro (_v3_take.py)
 OUT = os.path.join(T, 'public/e2al020/voice.wav')
 _P = json.load(open(os.path.join(D, 'pauses.json')))
 LEAD, TAIL = _P['lead'], _P['tail']
@@ -82,7 +82,7 @@ def drop_words(x, L, drops, fade=0.015):
 
 def main():
     lines = json.load(open(os.path.join(D, 'script.json')))['lines']
-    words = json.load(open(os.path.join(D, 'e2al020.words.json')))
+    words = json.load(open(os.path.join(D, 'e2al020.words.v3.json')))   # V3 (_v3_take.py)
     x = load(RAW)
     sil = silences(RAW)
     sil_short = silences(RAW, d=0.1)

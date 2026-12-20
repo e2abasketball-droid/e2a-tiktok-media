@@ -1,14 +1,14 @@
 {
  "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
- "reference_db": -18.95,
+ "reference_db": -18.92,
  "voice_in": {
   "I": -24.8,
-  "LRA": 6.1,
+  "LRA": 6.5,
   "TP": -5.6
  },
  "voice_out": {
   "I": -16.2,
-  "LRA": 5.9,
+  "LRA": 6.0,
   "TP": -2.0
  },
  "lines": [
@@ -18,7 +18,7 @@
    "target_off": 0.0,
    "level_in_db": -19.33,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.39
+   "level_out_rel_db": -0.41
   },
   {
    "text": "We taught the defender how to close out. Now, the other side of the ball.",
@@ -26,7 +26,7 @@
    "target_off": 0.0,
    "level_in_db": -19.44,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.56
+   "level_out_rel_db": -0.58
   },
   {
    "text": "Every closeout is a defender running to catch up. For a moment, he is out of position.",
@@ -34,7 +34,7 @@
    "target_off": 0.0,
    "level_in_db": -18.77,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.21
+   "level_out_rel_db": 0.2
   },
   {
    "text": "Read him early, decide fast, and a small advantage becomes a good shot, a drive, or the right pass.",
@@ -42,7 +42,7 @@
    "target_off": 0.0,
    "level_in_db": -18.17,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.8
+   "level_out_rel_db": 0.78
   },
   {
    "text": "This is the situation we will use in every example. The point guard drives the gap. The wing defender helps.",
@@ -50,7 +50,7 @@
    "target_off": 0.0,
    "level_in_db": -19.19,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.16
+   "level_out_rel_db": -0.17
   },
   {
    "text": "The kick-out goes to the wing. Now his defender must run three or four meters to recover.",
@@ -58,7 +58,7 @@
    "target_off": 0.0,
    "level_in_db": -18.7,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.26
+   "level_out_rel_db": 0.24
   },
   {
    "text": "While he runs, he cannot take away the shot and the drive at the same time. That is the advantage.",
@@ -66,7 +66,7 @@
    "target_off": 0.0,
    "level_in_db": -18.28,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.59
+   "level_out_rel_db": 0.58
   },
   {
    "text": "It only lasts a moment. Wait one second, and the defense is set again.",
@@ -74,7 +74,7 @@
    "target_off": 0.0,
    "level_in_db": -18.82,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.1
+   "level_out_rel_db": 0.08
   },
   {
    "text": "So the decision starts before the catch. While the pass is in the air, look at your defender.",
@@ -82,7 +82,7 @@
    "target_off": 0.0,
    "level_in_db": -18.84,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.24
+   "level_out_rel_db": 0.22
   },
   {
    "text": "How far is he? How fast is he coming? Where are his hands, and where are his feet?",
@@ -90,7 +90,7 @@
    "target_off": 0.0,
    "level_in_db": -19.01,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.06
+   "level_out_rel_db": -0.08
   },
   {
    "text": "Far and late: shoot. Fast and out of control: drive. Under control: attack the side he gives you.",
@@ -98,7 +98,7 @@
    "target_off": 0.0,
    "level_in_db": -18.76,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.11
+   "level_out_rel_db": 0.09
   },
   {
    "text": "Catch ready. Feet set, knees bent, hands ready, eyes on the defender.",
@@ -106,7 +106,7 @@
    "target_off": 0.0,
    "level_in_db": -18.79,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.08
+   "level_out_rel_db": -0.1
   },
   {
    "text": "Example one. The defender helped deep, and he is late.",
@@ -114,7 +114,7 @@
    "target_off": 0.0,
    "level_in_db": -18.94,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.02
+   "level_out_rel_db": -0.0
   },
   {
    "text": "The shooter is already set. Catch, rise, shoot, in one motion.",
@@ -122,7 +122,7 @@
    "target_off": 0.0,
    "level_in_db": -18.05,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.69
+   "level_out_rel_db": 0.67
   },
   {
    "text": "Watch it again, slowly. Feet ready before the ball arrives. The ball goes straight from the catch to the shot.",
@@ -130,7 +130,7 @@
    "target_off": 0.0,
    "level_in_db": -18.92,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.08
+   "level_out_rel_db": 0.07
   },
   {
    "text": "No dribble, no hesitation. If you have the shot, take it.",
@@ -138,7 +138,7 @@
    "target_off": 0.0,
    "level_in_db": -18.68,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.01
+   "level_out_rel_db": -0.03
   },
   {
    "text": "Example two. This time the defender flies out to take away the shot.",
@@ -146,7 +146,7 @@
    "target_off": 0.0,
    "level_in_db": -19.21,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.22
+   "level_out_rel_db": -0.24
   },
   {
    "text": "He is running too fast to stop. High hands, weight forward.",
@@ -154,7 +154,7 @@
    "target_off": 0.0,
    "level_in_db": -18.88,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.01
+   "level_out_rel_db": -0.03
   },
   {
    "text": "Catch, and drive past his shoulder, into the space he just left.",
@@ -162,7 +162,7 @@
    "target_off": 0.0,
    "level_in_db": -17.92,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.7
+   "level_out_rel_db": 0.68
   },
   {
    "text": "The help arrives late. Finish at the rim.",
@@ -170,7 +170,7 @@
    "target_off": 0.0,
    "level_in_db": -18.79,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.02
+   "level_out_rel_db": 0.0
   },
   {
    "text": "Watch his momentum. He is running toward the sideline, and he cannot change direction.",
@@ -178,7 +178,7 @@
    "target_off": 0.0,
    "level_in_db": -18.39,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.63
+   "level_out_rel_db": 0.61
   },
   {
    "text": "Attack the opposite way, past his hip, before he can plant his feet.",
@@ -186,7 +186,7 @@
    "target_off": 0.0,
    "level_in_db": -19.73,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.82
+   "level_out_rel_db": -0.83
   },
   {
    "text": "Drive close to his body. Not around him, and not into him.",
@@ -194,7 +194,7 @@
    "target_off": 0.0,
    "level_in_db": -18.11,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.65
+   "level_out_rel_db": 0.64
   },
   {
    "text": "When the defender arrives a little early, use a shot fake.",
@@ -202,7 +202,7 @@
    "target_off": 0.0,
    "level_in_db": -18.28,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.75
+   "level_out_rel_db": 0.73
   },
   {
    "text": "Ball up, eyes on the rim. Make it look like a real shot.",
@@ -210,7 +210,7 @@
    "target_off": 0.0,
    "level_in_db": -17.82,
    "gain_db": 0.0,
-   "level_out_rel_db": 1.06
+   "level_out_rel_db": 1.04
   },
   {
    "text": "He reaches for the ball, and his weight goes up. Now, go past him.",
@@ -218,7 +218,7 @@
    "target_off": 0.0,
    "level_in_db": -17.47,
    "gain_db": 0.0,
-   "level_out_rel_db": 1.26
+   "level_out_rel_db": 1.24
   },
   {
    "text": "Only fake when he is coming hard. A defender in balance will not bite.",
@@ -226,7 +226,7 @@
    "target_off": 0.0,
    "level_in_db": -18.57,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.21
+   "level_out_rel_db": 0.19
   },
   {
    "text": "Example three. The defender closes out under control, and takes away the middle.",
@@ -234,31 +234,31 @@
    "target_off": 0.0,
    "level_in_db": -18.07,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.88
+   "level_out_rel_db": 0.86
   },
   {
    "text": "He shows you the baseline, but the help is waiting there.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.62,
+   "level_in_db": -18.61,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.36
+   "level_out_rel_db": 0.35
   },
   {
-   "text": "So take the space he gives you. One dribble, a side step, and a pull-up before the help arrives.",
+   "text": "See the helper, and drive anyway. Make him commit to the ball. His man in the corner stays open.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.31,
+   "level_in_db": -18.92,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.44
+   "level_out_rel_db": 0.09
   },
   {
-   "text": "The defense decides the side. You decide the finish.",
+   "text": "Pass to the corner. Open three. The drive created the help, and the pass created the shot.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.71,
+   "level_in_db": -18.73,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.76
+   "level_out_rel_db": 0.18
   },
   {
    "text": "When you beat the first defender, the game changes. Now, read the help.",
@@ -266,7 +266,7 @@
    "target_off": 0.0,
    "level_in_db": -19.85,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.82
+   "level_out_rel_db": -0.84
   },
   {
    "text": "Find the nearest helper. Is he coming to the ball, or staying home?",
@@ -274,7 +274,7 @@
    "target_off": 0.0,
    "level_in_db": -19.16,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.01
+   "level_out_rel_db": -0.01
   },
   {
    "text": "If nobody comes, finish. If he comes, his man is open.",
@@ -282,7 +282,7 @@
    "target_off": 0.0,
    "level_in_db": -19.66,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.62
+   "level_out_rel_db": -0.63
   },
   {
    "text": "Example four. The wing beats his defender to the middle.",
@@ -290,7 +290,7 @@
    "target_off": 0.0,
    "level_in_db": -18.96,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.13
+   "level_out_rel_db": 0.11
   },
   {
    "text": "The top defender leaves his man to stop the ball.",
@@ -298,7 +298,7 @@
    "target_off": 0.0,
    "level_in_db": -19.3,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.22
+   "level_out_rel_db": -0.23
   },
   {
    "text": "The driver stops under control, and kicks it out to the open teammate.",
@@ -306,7 +306,7 @@
    "target_off": 0.0,
    "level_in_db": -18.85,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.1
+   "level_out_rel_db": 0.08
   },
   {
    "text": "The shooter moved into the driver's vision, ready to catch and shoot.",
@@ -314,7 +314,7 @@
    "target_off": 0.0,
    "level_in_db": -19.01,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.12
+   "level_out_rel_db": 0.11
   },
   {
    "text": "Example five. The first advantage creates a second rotation.",
@@ -322,7 +322,7 @@
    "target_off": 0.0,
    "level_in_db": -19.74,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.8
+   "level_out_rel_db": -0.82
   },
   {
    "text": "The kick-out goes to the top. Another defender rotates up to close out.",
@@ -330,7 +330,7 @@
    "target_off": 0.0,
    "level_in_db": -19.11,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.11
+   "level_out_rel_db": -0.13
   },
   {
    "text": "But now, his own man is open. One more pass.",
@@ -338,7 +338,7 @@
    "target_off": 0.0,
    "level_in_db": -17.49,
    "gain_db": 0.0,
-   "level_out_rel_db": 1.41
+   "level_out_rel_db": 1.39
   },
   {
    "text": "Good shot to great shot. The extra pass beats every rotation.",
@@ -346,7 +346,7 @@
    "target_off": 0.0,
    "level_in_db": -20.1,
    "gain_db": 0.0,
-   "level_out_rel_db": -1.12
+   "level_out_rel_db": -1.13
   },
   {
    "text": "Predetermining the decision. He shoots, no matter what the defender does. Read the closeout, then decide.",
@@ -354,7 +354,7 @@
    "target_off": 0.0,
    "level_in_db": -19.5,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.46
+   "level_out_rel_db": -0.48
   },
   {
    "text": "Holding the ball too long. The advantage disappears. Shoot, drive, or pass, in less than a second.",
@@ -362,14 +362,14 @@
    "target_off": 0.0,
    "level_in_db": -19.34,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.25
+   "level_out_rel_db": -0.27
   },
   {
    "text": "Driving into the defender. His feet are set. Attack his hip, not his chest.",
    "phase": "B",
    "target_off": 0.0,
    "level_in_db": -20.67,
-   "gain_db": 0.23,
+   "gain_db": 0.25,
    "level_out_rel_db": -1.4
   },
   {
@@ -378,7 +378,7 @@
    "target_off": 0.0,
    "level_in_db": -19.62,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.59
+   "level_out_rel_db": -0.6
   },
   {
    "text": "Missing the extra pass. A contested shot, with a teammate open. Make one more pass.",
@@ -386,7 +386,7 @@
    "target_off": 0.0,
    "level_in_db": -19.55,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.46
+   "level_out_rel_db": -0.48
   },
   {
    "text": "Five examples. The same start every time. Only the defense changed, and so did the answer.",
@@ -394,28 +394,28 @@
    "target_off": 0.0,
    "level_in_db": -20.17,
    "gain_db": 0.0,
-   "level_out_rel_db": -1.13
+   "level_out_rel_db": -1.15
   },
   {
    "text": "Read before the catch. Catch ready. A late closeout: shoot. A flying closeout: drive. Read the help, and kick it out. Make the extra pass.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -20.22,
+   "level_in_db": -20.29,
    "gain_db": 0.0,
-   "level_out_rel_db": -1.23
+   "level_out_rel_db": -1.31
   },
   {
    "text": "E2A Learn. More than a game.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.82,
+   "level_in_db": -20.28,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.71
+   "level_out_rel_db": -1.13
   }
  ],
  "mix": {
   "I": -14.6,
-  "LRA": 6.8,
+  "LRA": 6.9,
   "TP": -1.5
  }
 }

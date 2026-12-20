@@ -32,7 +32,7 @@ CALLS = {k: (p.get('learnMeta') or {}).get('calls') or [] for k, p in PL.items()
 E = lambda x, y: [r3(-x), r3(y)]
 OFF, DEF = ['O1', 'O2', 'O3', 'O4', 'O5'], ['X1', 'X2', 'X3', 'X4', 'X5']
 CHAPTERS = ['Introduction', 'The closeout advantage', 'Read before you receive', 'Catch-and-shoot decisions',
-            'Attacking an aggressive closeout', "Attacking the defender's momentum", 'Shot fake and drive', 'Side-step and pull-up',
+            'Attacking an aggressive closeout', "Attacking the defender's momentum", 'Shot fake and drive', 'Strong-side help: kick to the corner',
             'Reading the help defender', 'Drive and kick', 'Making the extra pass', 'Common mistakes', 'Key takeaways']
 FIRST = [1, 4, 8, 12, 16, 20, 23, 27, 31, 34, 38, 42, 47]   # first script line of each chapter
 NCH = len(CHAPTERS)
@@ -364,23 +364,32 @@ def build(words, voice, music=None):
          top=720)  # V2 (audit C-020-2 V-LABEL-COVER): the stack sat on the left-corner player; lower-left court is empty
     item('caption', S(26), t1, text='FAKE ONLY WHEN HE COMES HARD', sub='a defender in balance will not bite')
 
-    # =========================================================================================== CH8 EXAMPLE 3: SIDE STEP AND PULL-UP
-    card(8, 'Example 3 · the controlled closeout')
-    dr3, ss3, sh3 = M['ex3']['drive'], M['ex3']['sidestep'], M['ex3']['shot']
+    # =========================================================================================== CH8 EXAMPLE 3: STRONG-SIDE HELP
+    # V3 (owner 20 Dec): no side step. O3 sees the strong-side helper (X4) ready on the baseline, drives anyway, X4 commits
+    # to the ball, O4 stays in the corner, kick-out to the corner, open catch-and-shoot three.
+    card(8, 'Example 3 · strong-side help')
+    e3 = M['ex3']
+    dr3, cm3, k3, k3c, sh3 = e3['drive'], e3['commit'], e3['kick2'], e3['kick2_c'], e3['shot']
     t0, t1 = cut['ch8'], cut['ch9']
-    clip('08-ex3', t0, t1, 'ex3', [(t0, 0.6), (W(27, 'control') + 0.2, CATCH - 0.1), (W(27, 'middle') + 0.4, CATCH + 0.3), (W(28, 'help') + 0.3, CATCH + 0.42),
-                                   (W(29, 'space') + 0.1, CATCH + 0.44), (W(29, 'dribble') + 0.2, dr3 + 0.5), (W(29, 'side') + 0.2, ss3 + 0.15),
-                                   (W(29, 'pullup') + 0.4, sh3 + 0.1), (S(30), sh3 + 0.6), (t1, DUR['ex3'])],
+    clip('08-ex3', t0, t1, 'ex3', [(t0, 0.6), (W(27, 'control') + 0.2, CATCH - 0.1), (W(27, 'middle') + 0.4, CATCH + 0.6),
+                                   (W(28, 'baseline'), CATCH + 1.0), (W(28, 'there') + 0.2, dr3 - 0.05), (W(29, 'helper') + 0.3, dr3),
+                                   (W(29, 'drive'), dr3 + 0.05), (W(29, 'commit'), cm3 + 0.05), (W(29, 'His'), k3 - 0.2), (W(29, 'open'), k3 - 0.05),
+                                   (W(30, 'Pass'), k3 + 0.02), (W(30, 'corner') + 0.4, k3c), (W(30, 'Open'), sh3), (W(30, 'three') + 0.6, sh3 + 1.0),
+                                   (t1, DUR['ex3'])],
          [key(t0, CAM_MAIN), key(W(27, 'control') - 0.3, CAM_WING), key(t1, CAM_WING)],
-         markers(t0, t1) + [co('ex3', W(27, 'control') - 0.2, W(29, 'space'), label=False), space(-4.0, 7.0, W(27, 'middle') - 0.1, W(29, 'space'), 0.8, RED),
-                            ring('X4', W(28, 'help') - 0.15, W(29, 'pullup') + 0.4, WHITE, 0.95, True), space(-5.75, 4.65, W(29, 'space') - 0.1, W(29, 'pullup') + 0.3, 0.7),
-                            route('O3', dr3, sh3, W(29, 'dribble') - 0.2, t1, GOLD)],
-         [pin('X3', 'TAKES AWAY THE MIDDLE', W(27, 'middle') - 0.3, W(29, 'space') - 0.1, 'red'), pin('X4', 'HELP WAITING', W(28, 'help') - 0.1, W(29, 'dribble'), 'white'),
-          pin('O3', 'ONE DRIBBLE', W(29, 'dribble') - 0.1, W(29, 'side') - 0.1, 'gold'), pin('O3', 'SIDE STEP', W(29, 'side') - 0.05, W(29, 'pullup') - 0.1, 'gold'),
-          pin('O3', 'PULL-UP', W(29, 'pullup') - 0.05, t1, 'gold')], maxv=0.85)
-    item('name', S(27) - 0.2, S(28) - 0.1, text='EXAMPLE 3', sub='Under control. He takes away the middle.', kicker='READ: HE CHOOSES THE SIDE')
-    item('badge', W(29, 'dribble') - 0.2, S(30) - 0.2, text='SLOW MOTION')
-    item('caption', S(30), t1, text='THE DEFENSE DECIDES THE SIDE', sub='you decide the finish')
+         markers(t0, t1) + [co('ex3', W(27, 'control') - 0.2, W(28, 'there'), label=False), space(-4.0, 7.0, W(27, 'middle') - 0.1, W(28, 'baseline'), 0.8, RED),
+                            ring('X4', W(28, 'help') - 0.15, W(29, 'commit') - 0.05, WHITE, 0.95, True), ring('X4', W(29, 'commit'), W(30, 'Pass'), RED, 0.95),
+                            route('O3', dr3, k3, W(29, 'drive') - 0.2, t1, GOLD),
+                            space(-6.85, 1.3, W(29, 'His') - 0.1, W(30, 'Open') + 0.4, 0.8), ring('O4', W(29, 'His'), t1, GOLD, 0.95, True)]
+         + passes('ex3', W(30, 'Pass') - 0.2, t1, GOLD, t_lo=k3 - 0.01),
+         [pin('X3', 'TAKES AWAY THE MIDDLE', W(27, 'middle') - 0.3, W(28, 'help') - 0.1, 'red'),
+          pin('X4', 'STRONG-SIDE HELP · READY', W(28, 'help') - 0.1, W(29, 'drive') - 0.15, 'white'),
+          pin('O3', 'DRIVE ANYWAY', W(29, 'drive') - 0.1, W(29, 'commit') - 0.1, 'gold'),
+          pin('X4', 'COMMITS TO THE BALL', W(29, 'commit') - 0.05, W(30, 'Pass') - 0.1, 'red'),
+          pin('O4', 'OPEN', W(29, 'His'), W(30, 'Open') - 0.15, 'gold'), pin('O4', 'OPEN THREE', W(30, 'Open') - 0.1, t1, 'gold')], maxv=0.85)
+    item('name', S(27) - 0.2, S(28) - 0.1, text='EXAMPLE 3', sub='Under control. He takes away the middle.', kicker='READ: STRONG-SIDE HELP IS READY')
+    item('badge', W(29, 'drive') - 0.2, W(30, 'three') + 0.2, text='SLOW MOTION')
+    item('caption', W(30, 'drive') - 0.2, t1, text='THE DRIVE CREATES THE HELP', sub='the pass creates the open shot')
 
     # =========================================================================================== CH9 READING THE HELP
     card(9, 'Beat one defender. Then read the next.')
@@ -467,14 +476,14 @@ def build(words, voice, music=None):
     card(13, 'Read. Decide. Make it pay.')
     t0 = cut['ch13']
     cut['summary'] = r3(S(48) - 0.2)
-    cut['outro'] = r3(W(49, 'More') - 0.4)
+    cut['outro'] = r3(S(49) - 0.35)   # V3: the E2AL-001 outro voice, timed as in 001 (screen 0.35 s before the aligned 'E2A')
     t1 = cut['summary']
     clip('13-table', t0, t1, 'base', [(t0, CATCH - 0.15), (t1, CATCH - 0.1499)], [key(t0, CAM_MAIN), key(t1, CAM_MAIN)], std('base', t0, t1))
     gF = W(47, 'Five')
     cols = [{'text': f'EX {n}', 'at': r3(gF + 0.15 * n)} for n in range(1, 6)]
     item('table', t0 + 0.05, t1 + 0.3, heading='ONE START · FIVE ANSWERS', cols=cols, rows=[
-        {'label': 'The defense', 'at': r3(W(47, 'defense') - 0.1), 'cells': ['Late closeout', 'Flies out', 'Takes the middle', 'Top defender helps', 'Second rotation']},
-        {'label': 'The answer', 'at': r3(W(47, 'answer') - 0.1), 'cells': ['Catch and shoot', 'Drive past him', 'Side step, pull-up', 'Drive and kick', 'Extra pass']}])
+        {'label': 'The defense', 'at': r3(W(47, 'defense') - 0.1), 'cells': ['Late closeout', 'Flies out', 'Strong-side help', 'Top defender helps', 'Second rotation']},
+        {'label': 'The answer', 'at': r3(W(47, 'answer') - 0.1), 'cells': ['Catch and shoot', 'Drive past him', 'Kick to the corner', 'Drive and kick', 'Extra pass']}])
     t0, t1 = cut['summary'], cut['outro']
     clip('13-summary', t0, t1, 'ex5', [(t0, ex5['kick2'] - 0.5), (t1, DUR['ex5'])], [key(t0, CAM_SUM), key(t1, push(CAM_SUM, 0.97), 'linear')], std('ex5', t0, t1), maxv=0.6)
     item('summary', t0 + 0.05, t1 + 0.4, heading='KEY TAKEAWAYS', items=[

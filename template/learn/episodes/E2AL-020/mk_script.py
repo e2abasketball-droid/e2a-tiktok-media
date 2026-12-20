@@ -38,11 +38,11 @@ L=[
 [C,"Ball up, eyes on the rim. Make it look like a real shot."],
 [R,"He reaches for the ball, and his weight goes up. Now, go past him."],
 [D,"Only fake when he is coming hard. A defender in balance will not bite."],
-# ch8 side-step and pull-up (27-30)
+# ch8 strong-side help (27-30). V3 (owner 20 Dec): no side step; lines 29-30 = patch-v3 (see _v3_take.py)
 [C,"Example three. The defender closes out under control, and takes away the middle."],
 [C,"He shows you the baseline, but the help is waiting there."],
-[C,"So take the space he gives you. One dribble, a side step, and a pull-up before the help arrives."],
-[D,"The defense decides the side. You decide the finish."],
+[C,"See the helper, and drive anyway. Make him commit to the ball. His man in the corner stays open."],
+[D,"Pass to the corner. Open three. The drive created the help, and the pass created the shot."],
 # ch9 reading the help (31-33)
 [C,"When you beat the first defender, the game changes. Now, read the help."],
 [C,"Find the nearest helper. Is he coming to the ball, or staying home?"],

@@ -85,24 +85,32 @@
   ]
  },
  "e2al20-ex3": {
-  "title": "E2AL-020 example 3: controlled closeout takes the middle, side step and pull-up",
-  "duration": 7.011,
+  "title": "E2AL-020 example 3: strong-side help, drive, commit, kick to the corner three",
+  "duration": 9.162,
   "marks": {
    "start": 0.0,
-   "drive": 3.342,
+   "drive": 4.485,
    "kick": 2.328,
    "kick_c": 2.922,
    "catch": 2.922,
-   "sidestep": 4.311,
-   "shot": 4.891,
-   "shot_in": 5.811,
-   "end": 7.011
+   "ready": 4.735,
+   "commit": 4.935,
+   "kick2": 5.911,
+   "kick2_c": 6.472,
+   "shot": 6.892,
+   "shot_in": 7.962,
+   "end": 9.162
   },
   "calls": [
    {
     "t": 1.0,
     "player": "X3",
     "text": "HELP!"
+   },
+   {
+    "t": 4.985,
+    "player": "X4",
+    "text": "BALL!"
    }
   ]
  },
