@@ -224,14 +224,19 @@ def check_ball(pl):
         interception = r in pl.X
         if not lob and not interception:
             worst = None
-            for k in range(3, 8):
+            for k in range(2, 9):   # V3: 20-80 % of the flight (was 30-70 %)
                 u = k / 10.0
                 t = t0 + u * fl
                 bx, by = p0[0] + u * (p1[0] - p0[0]), p0[1] + u * (p1[1] - p0[1])
                 for q, tr in pl.tracks.items():
                     if q in (s, r):
                         continue
-                    d = math.dist((bx, by), interp(tr, t))
+                    qq = interp(tr, t)
+                    d = math.dist((bx, by), qq)
+                    # V3: near the hands (first/last 25 %) a body already next to the passer/receiver is the marker,
+                    # not a body the ball crosses (the 3D release/catch point is in front of the chest)
+                    if (u < 0.25 and math.dist(qq, p0) < 0.9) or (u > 0.75 and math.dist(qq, p1) < 0.9):
+                        continue
                     if d < TH['pass_body'] and (worst is None or d < worst[1]):
                         worst = (q, d, t)
             if worst:
@@ -319,13 +324,19 @@ def check_anim(pl):
                 fl[i] = True
         out += [F('ANIM', 'A-TURN', 'warn', 'medium', 'auto', a, b + 0.25, p, f'{p} cambia de rumbo > {TH["turn_deg"]:.0f}° en 0,25 s a > {TH["turn_speed"]} m/s')
                 for a, b, i, j in runs(fl, ts, 0.0)]
-        # fuera de pista sin balón
+        # fuera de pista sin balón (V3: el sacador que ya pasó y sigue fuera es info, no un aviso)
+        inb = any(b_['type'] == 'pass' and b_.get('from') == p and not (abs(interp(tr, b_['t0'])[0]) <= COURT_HALF_W
+                  and 0.0 <= interp(tr, b_['t0'])[1] <= COURT_L) for b_ in pl.ball)
         fl = []
         for i, (x, y) in enumerate(xs):
             o = abs(x) > COURT_HALF_W + TH['oob_margin'] or y < -TH['oob_margin'] or y > COURT_L + TH['oob_margin']
             near_ball = any(pl.holder_at(tt) == p for tt in (ts[i] - 2.5, ts[i] - 1.5, ts[i] - 0.5, ts[i], ts[i] + 0.5, ts[i] + 1.5))
             fl.append(o and not near_ball)
-        out += [F('ANIM', 'A-OOB', 'warn', 'medium', 'coach', a, b, p, f'{p} fuera de la pista sin balón (y no es el sacador)') for a, b, i, j in runs(fl, ts, 0.3)]
+        if inb:
+            out += [F('ANIM', 'A-OOB', 'info', 'low', 'coach', a, b, p, f'{p} sigue fuera de la pista después de sacar (antiguo sacador: legal mientras no toque el balón)')
+                    for a, b, i, j in runs(fl, ts, 0.3)]
+        else:
+            out += [F('ANIM', 'A-OOB', 'warn', 'medium', 'coach', a, b, p, f'{p} fuera de la pista sin balón (y no es el sacador)') for a, b, i, j in runs(fl, ts, 0.3)]
     # cuerpos que se atraviesan
     ids = list(pl.P)
     for i, a in enumerate(ids):
@@ -478,8 +489,25 @@ def check_tact(pl):
     return out
 
 
+def route_kind(o, ov_list, pl):
+    """V3: 'line' = a floor reference line drawn with the route type (2 points, no head, >= 6 m, not starting at the
+    player: half-court line, sideline, depth line) · 'options' = a fan of >= 2 routes of the same player from the same
+    point in the same shot (illustrated choices) · 'real' = a route to compare against the track."""
+    pts = o.get('pts') or []
+    if len(pts) == 2 and o.get('noHead') and math.dist(pts[0], pts[1]) >= 6.0:
+        tr = pl.tracks.get(o.get('player'))
+        if tr and min(math.dist((sx * pts[0][0], pts[0][1]), (q[1], q[2])) for q in tr for sx in (1, -1)) > 2.0:
+            return 'line'
+    sib = [r for r in ov_list if r is not o and r.get('type') == 'route' and r.get('player') == o.get('player') and r.get('pts')
+           and math.dist(r['pts'][0], pts[0]) < 0.3 and math.dist(r['pts'][-1], pts[-1]) > 1.0 and abs(r.get('from', 0) - o.get('from', 0)) < 0.5]
+    if pts and sib:
+        return 'options'
+    return 'real'
+
+
 # ---------------------------------------------------------------- recorrido del montaje
-def scan(props, episode=None):
+def scan(props, episode=None, script=None):
+    import learn_qa_v3 as V3
     ep = props['episode']
     fps = ep.get('fps', FPS_DEF)
     learn = props.get('learn', [])
@@ -495,7 +523,7 @@ def scan(props, episode=None):
     # detectores por jugada
     per_play = {}
     for k, pl in plays.items():
-        per_play[k] = check_ball(pl) + check_anim(pl) + check_tact(pl)
+        per_play[k] = check_ball(pl) + check_anim(pl) + check_tact(pl) + V3.check_play(pl)
 
     seen_play_issue = set()
     # Cadenas de visionado: planos seguidos de la misma jugada cuyo tiempo de jugada continúa (corte de cámara sin salto).
@@ -567,9 +595,22 @@ def scan(props, episode=None):
                 for a, b, i, j in rr:
                     vf(f['cat'], f['code'], f['severity'], f['confidence'], f['judge'], s['at'] + a, s['at'] + b + 1.0 / fps,
                        f['who'], f'{f["msg"]} [jugada {pl.id} t={f["pt0"]:.2f}-{f["pt1"]:.2f}]', s.get('id'), pl.id)
+                    # V3: play-time window of the issue and the play time this shot shows (visibility decisions)
+                    findings[-1]['pt'] = [f['pt0'], f['pt1']]
+                    findings[-1]['shown'] = [round(min(pts), 3), round(max(pts), 3)]
             # overlays que no siguen la jugada
-            for o in s.get('ov3', []):
+            ov_list = s.get('ov3', [])
+            for o in ov_list:
                 ty = o.get('type')
+                # V3: an overlay whose window is <= 1 frame is never drawn (Tactical3D live(): age < dur); the
+                # generators clip marks to the shot, so a screen that happened before the shot collapses to 0 s.
+                o_to = o.get('to', L) if isinstance(o.get('to', L), (int, float)) else L
+                o_fr = o.get('from', 0) if isinstance(o.get('from', 0), (int, float)) else 0
+                if o_to - o_fr <= 1.0 / fps:
+                    if ty in ('screen', 'route', 'passDash'):
+                        vf('EDIT', 'E-OV-HIDDEN', 'info', 'high', 'auto', s['at'] + max(0, o_fr), s['at'] + max(0, o_fr), o.get('player', '-'),
+                           f'gráfico {ty} de {o_to - o_fr:.2f} s: nunca se dibuja (recortado al plano)', s.get('id'), pl.id)
+                    continue
                 for key in ('player', 'src', 'dst', 'a', 'b'):
                     q = o.get(key)
                     if isinstance(q, str) and re.fullmatch(r'[OX]\d', q) and q not in pl.tracks:
@@ -584,7 +625,12 @@ def scan(props, episode=None):
                     if not ok:
                         vf('TACT', 'T-ARROW-PASS', 'error', 'high', 'auto', s['at'] + o.get('from', 0), s['at'] + o.get('to', 0),
                            f"{o.get('src')}->{o.get('dst')}", 'la flecha de pase dibuja un pase que no ocurre en la jugada', s.get('id'), pl.id)
-                if ty == 'route' and o.get('pts') and o.get('player') in pl.tracks:
+                if ty == 'route' and o.get('pts') and o.get('player') in pl.tracks and route_kind(o, ov_list, pl) != 'real':
+                    k_ = route_kind(o, ov_list, pl)
+                    vf('TACT', 'T-ARROW-IDEA', 'info', 'low', 'coach', s['at'] + o.get('from', 0), s['at'] + o.get('to', 0), o['player'],
+                       'línea de referencia en el suelo dibujada con el tipo route (no es un recorrido)' if k_ == 'line'
+                       else 'abanico de opciones (varias flechas desde el mismo punto): ilustrativo', s.get('id'), pl.id)
+                elif ty == 'route' and o.get('pts') and o.get('player') in pl.tracks:
                     tr = pl.tracks[o['player']]
                     p0 = remap(rm, o.get('from', 0))
                     p1 = min(pl.T, remap(rm, min(L, o.get('to', L))) + 3.0)
@@ -594,7 +640,13 @@ def scan(props, episode=None):
                         worst = max(min(math.dist((sx * q[0], q[1]), w) for w in sample) for q in o['pts'])
                         best = worst if best is None else min(best, worst)
                     moved = sum(math.dist(a_, b_) for a_, b_ in zip(sample, sample[1:]))
-                    if best > TH['route_tol'] and moved < 1.0:
+                    # V3: during a freeze the arrow may preview the REST of the play (beyond +3 s)
+                    fut = [interp(tr, p0 + (pl.T - p0) * u / 80.0) for u in range(81)]
+                    best_f = min(max(min(math.dist((sx * q[0], q[1]), w) for w in fut) for q in o['pts']) for sx in (1, -1))
+                    if best > TH['route_tol'] and best_f <= TH['route_tol']:
+                        vf('TACT', 'T-ARROW-PREVIEW', 'info', 'high', 'auto', s['at'] + o.get('from', 0), s['at'] + o.get('to', 0),
+                           o['player'], f'la flecha anticipa el recorrido que {o["player"]} hace más tarde en la jugada (desviación {best_f:.1f} m)', s.get('id'), pl.id)
+                    elif best > TH['route_tol'] and moved < 1.0:
                         vf('TACT', 'T-ARROW-IDEA', 'info', 'low', 'coach', s['at'] + o.get('from', 0), s['at'] + o.get('to', 0),
                            o['player'], f'flecha ilustrativa: {o["player"]} no hace ese recorrido en pantalla (¿se entiende que es una opción?)', s.get('id'), pl.id)
                     elif best > TH['route_tol']:
@@ -602,7 +654,12 @@ def scan(props, episode=None):
                            o['player'], f'la flecha de ruta se separa {best:.1f} m del recorrido real de {o["player"]}', s.get('id'), pl.id)
                 if ty == 'screen' and o.get('player') in pl.tracks:
                     q0, q1 = remap(rm, o.get('from', 0)), remap(rm, min(L, o.get('to', L)))
-                    if not any(sp == o['player'] and a - 1.5 <= q1 and q0 <= b + 1.5 for sp, a, b in pl.screens):
+                    set_later = any(sp == o['player'] and q1 <= a + 0.6 <= q1 + 4.0 for sp, a, b in pl.screens) and \
+                        max(math.hypot(*pl.V[o['player']][pl.idx(q)]) for q in ((q0 + q1) / 2, q1)) < 0.5
+                    if set_later:
+                        vf('TACT', 'T-SCREEN-MARK', 'info', 'medium', 'coach', s['at'] + o.get('from', 0), s['at'] + o.get('to', 0),
+                           o['player'], f'marca de bloqueo sobre {o["player"]} parado antes de su bloqueo (bloqueador ya colocado)', s.get('id'), pl.id)
+                    elif not any(sp == o['player'] and a - 1.5 <= q1 and q0 <= b + 1.5 for sp, a, b in pl.screens):
                         vf('TACT', 'T-SCREEN-MARK', 'warn', 'medium', 'coach', s['at'] + o.get('from', 0), s['at'] + o.get('to', 0),
                            o['player'], f'marca de bloqueo sobre {o["player"]} sin acción de bloqueo en la jugada', s.get('id'), pl.id)
     # hallazgos de jugadas que nunca se ven: solo se cuentan
@@ -638,20 +695,48 @@ def scan(props, episode=None):
         if norm[i] and norm[i] == norm[i - 1] and not re.search(r'[.!?:;]$', words[i - 1].get('text', '').strip()) and words[i]['start'] - words[i - 1]['end'] < 0.8 and norm[i] not in ('that', 'very', 'no', 'one', 'two', 'three', 'four', 'five', 'had'):
             vf('SUBS', 'S-WORD-DUP', 'warn', 'medium', 'auto', words[i - 1]['start'], words[i]['end'], norm[i],
                f'palabra repetida "{words[i]["text"]}" (posible resto de empalme o duplicado)')
+    # V3: a restart repeats a LONG span; 4-word parallels ("a shot from the corner, a shot from the wing") are style.
+    # With the episode script (script.json) a phrase that the script itself repeats as often is not a restart.
+    script_norm = None
+    if script:
+        script_norm = ' ' + ' '.join(re.sub(r"[^a-z0-9' ]", ' ', script.lower()).split()) + ' '
     seen = {}
+    covered = set()
     for i in range(len(words) - 3):
         g = ' '.join(norm[i:i + 4])
         if len(g) < 14:
+            seen[g] = i
             continue
-        if g in seen and words[i]['start'] - words[seen[g]]['start'] < 12.0:
-            vf('SUBS', 'S-PHRASE-DUP', 'warn', 'medium', 'coach', words[seen[g]]['start'], words[i + 3]['end'], g,
-               f'la frase "{g}" se repite en menos de 12 s (¿la toma reinició el guion?)')
+        if g in seen and words[i]['start'] - words[seen[g]]['start'] < 12.0 and i not in covered:
+            j0 = seen[g]
+            span = 4
+            while i + span < len(norm) and norm[j0 + span] == norm[i + span] and j0 + span < i:
+                span += 1
+            for k in range(i, i + span - 3):
+                covered.add(k)
+            phrase = ' '.join(norm[i:i + span])
+            n_align = sum(1 for k in range(len(norm) - span + 1) if ' '.join(norm[k:k + span]) == phrase)
+            n_script = script_norm.count(' ' + phrase + ' ') if script_norm is not None else None
+            if n_script is not None and n_script >= n_align:
+                vf('SUBS', 'S-PHRASE-DUP', 'info', 'high', 'auto', words[j0]['start'], words[i + span - 1]['end'], g,
+                   f'"{phrase}" se repite en < 12 s y el guion la repite igual ({n_script}x): repetición escrita, no reinicio de toma')
+            elif span >= 7 or (n_script is not None and n_script < n_align):
+                why = f'el guion la tiene {n_script}x y la alineación {n_align}x' if n_script is not None else f'{span} palabras seguidas'
+                vf('SUBS', 'S-PHRASE-DUP', 'warn', 'high' if n_script is not None else 'medium', 'audio', words[j0]['start'], words[i + span - 1]['end'], g,
+                   f'"{phrase}" se repite en menos de 12 s ({why}): posible reinicio de la toma (STT + escucha)')
+            else:
+                vf('SUBS', 'S-PHRASE-DUP', 'info', 'low', 'audio', words[j0]['start'], words[i + span - 1]['end'], g,
+                   f'"{phrase}" se repite en < 12 s ({span} palabras, sin guion para comparar): probablemente estilo, no reinicio')
         seen[g] = i
     for a, b in zip(words, words[1:]):
         if b['start'] - a['end'] > TH['gap_words']:
             vf('SUBS', 'S-VOICE-GAP', 'info', 'high', 'auto', a['end'], b['start'], '-', f'{b["start"] - a["end"]:.1f} s sin voz')
     if words and end and words[-1]['end'] > end:
         vf('SUBS', 'S-VOICE-PAST-END', 'error', 'high', 'auto', end, words[-1]['end'], '-', 'la voz sigue después del final del vídeo')
+
+    # V3 episode detectors (repeat, audio proxies, desync, off-screen, contrast, closing) + taught-mistake context
+    V3.check_episode(props, plays, shots, end, fps, vf)
+    V3.apply_taught(props, findings)
 
     for f in findings:
         f['verdict'] = verdict(f)
@@ -669,6 +754,8 @@ def verdict(f):
     no_verificable: confianza baja (los datos no permiten decidir). 'falso_positivo' solo lo pone una revisión humana."""
     if f['confidence'] == 'low':
         return 'no_verificable'
+    if f['judge'] == 'audio':
+        return 'escuchar'
     if f['judge'] == 'auto' and f['confidence'] == 'high':
         return 'confirmado'
     return 'sospecha'
@@ -776,6 +863,22 @@ def check_file(mp4, expect_dur=None, intro_end=0.0):
     return out, info
 
 
+def script_text(path):
+    """Narration text of an E2A Learn script.json ({lines: [[tag, text], ...]}) or a plain .txt."""
+    if path.endswith('.txt'):
+        return open(path).read()
+    d = json.load(open(path))
+    out = []
+    for l in d.get('lines', []) if isinstance(d, dict) else d:
+        if isinstance(l, list):
+            out.append(str(l[-1]))
+        elif isinstance(l, dict):
+            out.append(str(l.get('text', '')))
+        else:
+            out.append(str(l))
+    return ' '.join(out)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('props')
@@ -785,9 +888,10 @@ def main():
     ap.add_argument('--min-sev', default='info', choices=list(SEV))
     ap.add_argument('--mp4', help='MP4 renderizado: añade las comprobaciones FILE (formato, duración, loudness, negros, silencios)')
     ap.add_argument('--csv', help='también en CSV (una fila por hallazgo)')
+    ap.add_argument('--script', help='script.json del episodio (V3: separa repeticiones escritas de reinicios de toma)')
     a = ap.parse_args()
     props = json.load(open(a.props))
-    meta, fs = scan(props, a.episode)
+    meta, fs = scan(props, a.episode, script_text(a.script) if a.script else None)
     if a.mp4:
         ffs, finfo = check_file(a.mp4, expect_dur=meta.get('duration'))
         for f in ffs:
