@@ -19,14 +19,21 @@ import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', '..', 'lib'))
 from zone32 import Play32 as Play, zone32_spots as Z, mix, r3  # noqa: E402
+from zscreen import zscreen_class, on_path, around  # noqa: E402
+from playkit import PLAYS_DIR  # noqa: E402
 
+ZS = zscreen_class(Play)      # V4: a 3-2 play that can screen (learn/lib/zscreen.py, E2AL-029)
 ALL = {}
 
 
 def reg(p, **meta):
     p.finish(**({'end': meta.pop('end')} if 'end' in meta else {}))
     ALL[p.pid] = {'title': p.title, 'duration': p.END, 'marks': p.marks, **meta}
-    p.write()
+    d = p.write()
+    # V4 (owner review 20 Dec, legs of attacker 5 at 2:00 / 2:05 / 3:36 / 4:58 / 5:39): opt-in engine flag v33legs
+    # (E2AL-006 V4: braking cadence + reach guarantee, no planted foot left behind the hips = no lunge / fall) on EVERY play
+    d['v33legs'] = True
+    json.dump(d, open(os.path.join(PLAYS_DIR, p.pid + '.json'), 'w'), indent=1)
     return p
 
 
@@ -454,9 +461,126 @@ def g3():
     return reg(p)
 
 
+# ------------------------------------------------------------------------------------------------ V4 (owner review 20 Dec)
+# A. THE CORNERS, THE MAIN WEAKNESS: the ball goes into the high post, the two outside players on the sides drop to the
+#    corners (width, clear lanes). The 3-2 rule on a high-post catch (zone32.py): X1 digs from behind, the wings pinch
+#    the elbows, the two lows stay home to protect the paint -> each corner is > 5 m from its low defender.
+#    hp-stay : the lows stay in the paint -> the right corner is open (corner three)
+#    hp-out  : X5 leaves the paint for the corner -> the paint opens behind him (O5 drives, layup)
+HP_START = {'O1': 'L_SLOT', 'O4': 'R_SLOT', 'O2': 'R_WING', 'O3': 'L_WING', 'O5': (-2.62, 3.9)}
+HP_CATCH = (0.2, 6.15)      # on the free-throw line (out of the lane: 3-second rule)
+HP_ZONE = {**Z('HIGH_POST'), 'X1': (0.25, 6.95)}     # X1 digs from behind (top side of the catch)
+
+
+def hp_prefix(pid, title):
+    p = Play(pid, title)
+    p.start(HP_START, {**Z('L_SLOT'), 'X4': (-1.2, 2.2)})
+    p.move('O5', 0.4, [(-1.2, 4.7), HP_CATCH], 'cut', tag='flash')
+    p.mark('flash', 0.4)
+    t = r3(p.m['O5'].t - 0.3)
+    c = p.pass_('O1', 'O5', t, mark='p_hp')
+    p.zone(t, HP_ZONE, catch=c, react={'X1': 0.1})
+    p.act('O5', {'type': 'face', 'from': r3(c + 0.05), 'to': r3(c + 0.6), 'face': 'rim'})
+    # the two outside players on the sides drop to the corners on the catch
+    p.move('O2', r3(c - 0.25), [(6.3, 4.6), (6.85, 1.35)], 'run', tag='to the corner')
+    p.move('O3', r3(c - 0.2), [(-6.3, 4.6), (-6.85, 1.35)], 'run', tag='to the corner')
+    p.move('O1', r3(c + 0.2), [(-2.9, 8.9)], 'drift', tag='space')
+    p.move('O4', r3(c + 0.2), [(2.9, 8.9)], 'drift', tag='space')
+    p.mark('drift', r3(c - 0.1))
+    p.mark('corners', r3(max(p.m['O2'].t, p.m['O3'].t)))
+    return p, c
+
+
+def hp_reads():
+    p, c = hp_prefix('e2al8-hp-stay', 'E2AL-008 V4: high-post catch, outside players to the corners, the lows stay home: corner open')
+    t = r3(p.marks['corners'] + 0.35)
+    p.mark('choose', r3(p.marks['corners'] - 0.4))
+    c2 = p.pass_('O5', 'O2', t, mark='p_corner', min_hold=0.4)
+    p.zone(t + 0.2, {'X5': (5.5, 1.95), 'X3': (3.3, 4.6)}, only={'X5', 'X3'}, kinds={'X5': 'closeout'}, react={'X5': 0.15})
+    p.shot('O2', r3(c2 + 0.45), three=True)
+    p.claim(type='open', player='O2', at='p_corner_c', min=2.0, says='the lows protect the paint: the corner is open')
+    reg(p, read='stay')
+
+    p, c = hp_prefix('e2al8-hp-out', 'E2AL-008 V4: high-post catch, a low defender leaves for the corner: the paint opens')
+    p.mark('choose', r3(p.marks['corners'] - 0.4))
+    # X5 steps out towards the corner as O2 arrives; the paint behind him is empty
+    p.move('X5', r3(p.marks['corners'] - 0.6), [(5.4, 1.9)], 'run', tag='out to the corner')
+    p.mark('out', r3(p.marks['corners'] - 0.6))
+    d0 = r3(p.marks['corners'] - 0.05)
+    p.zone(d0 + 0.25, {'X4': (-0.75, 2.3)}, only={'X4'}, react={'X4': 0.3})
+    d1 = p.dribble('O5', d0, r3(d0 + 0.85), [(0.35, 3.35)], 'run', mark='drive')
+    p.layup('O5', d1, finish=(0.45, 1.4))
+    p.claim(type='open', player='O5', at='gather', min=1.0, says='the low defender left: the paint is open')
+    reg(p, read='out')
+
+
+# B. SCREEN THE LOW DEFENDER WHO OWNS THE CORNER: ball on the right wing, X5 (right low) owns the right corner. O4 sets a
+#    stationary screen on X5's path to the corner before the pass; the wing swings it to the corner.
+#    scr-open : nobody rotates -> open corner three
+#    scr-drop / scr-stay : X3 (top-line wing) drops to the corner -> the wing behind him is open; O5 flashes to the high
+#               post; X1 (middle of the top line) chooses: drop to the high post (-> back to the wing, shot) or stay
+#               with the shooter (-> high post open, catch, face, score)
+SC_START = {'O1': 'L_SLOT', 'O2': 'R_WING', 'O3': 'R_CORNER', 'O4': 'R_SHORT', 'O5': (-2.62, 3.9)}
+
+
+def sc_prefix(pid, title, rotate):
+    p = ZS(pid, title)
+    zw, zc = Z('R_WING'), Z('R_CORNER')
+    p.start(SC_START, {**zw, 'X1': (1.55, 6.35)}, ball='O2')
+    x5 = zw['X5']
+    at = on_path(x5, zc['X5'], 0.85)                 # on X5's path to the corner
+    ev = p.set_screen('O4', 'X5', at, 0.25, None, 3.3, purpose='hold the low defender who owns the corner')
+    tp = r3(max(1.55, ev['t_set'] + 0.35))
+    c = p.pass_('O2', 'O3', tp, mark='p_corner')
+    p.meet(ev, r3(tp + 0.1), on_path(x5, zc['X5'], 0.3))
+    p.screened('X5', r3(p.marks['screen_hit'] + 0.36), around(p.m['X5'].pos, at, (4.9, 2.7), -1), 'run', vmax=2.6)
+    p.zone(tp, {'X4': (1.6, 2.05), 'X2': (-0.7, 2.6)}, only={'X4', 'X2'})
+    if rotate:
+        # the top-line wing (X3) leaves the wing and drops to the corner; X1 sits between the wing and the high post
+        p.move('X3', r3(tp + 0.05), [(5.9, 2.35)], 'closeout', tag='drops to the corner')
+        p.mark('rotate', r3(tp + 0.05))
+        p.move('O5', r3(tp + 0.35), [(-1.5, 5.45), HP_CATCH], 'cut', tag='flash')   # behind X2, who drops to the rim
+        p.mark('flash', r3(tp + 0.35))
+        p.move('X1', r3(tp + 0.15), [(2.0, 6.1)], 'shuffle', tag='between the two threats')
+        p.mark('choose', r3(max(c + 0.55, p.m['O5'].t - 0.1)))
+    else:
+        p.move('X1', r3(tp + 0.15), [(1.8, 5.6)], 'shuffle', tag='ball-side elbow')
+        p.move('X3', r3(tp + 0.15), [(4.3, 5.1)], 'shuffle', tag='sinks')
+    return p, c
+
+
+def sc_reads():
+    p, c = sc_prefix('e2al8-scr-open', 'E2AL-008 V4: screen on the low defender, nobody rotates: open corner three', False)
+    p.act('O3', {'type': 'shotready', 'face': 'rim', 'from': r3(c - 0.3), 'to': r3(c + 0.45)})
+    p.shot('O3', r3(c + 0.45), three=True)
+    p.claim(type='open', player='O3', at='shot', min=2.0, says='nobody rotates: the corner is open')
+    reg(p, read='open')
+
+    p, c = sc_prefix('e2al8-scr-drop', 'E2AL-008 V4: X3 drops to the corner, X1 protects the high post: back to the wing', True)
+    p.move('X1', r3(p.marks['choose']), [(0.9, 6.55)], 'shuffle', tag='protects the high post')
+    t = r3(p.marks['choose'] + 0.3)
+    c2 = p.pass_('O3', 'O2', t, style='overhead', arc=3.2, fl=0.95, mark='p_back', min_hold=0.4)
+    p.move('X1', r3(c2 - 0.1), [(3.9, 6.6)], 'closeout', tag='too late')
+    p.act('O2', {'type': 'shotready', 'face': 'rim', 'from': r3(c2 - 0.3), 'to': r3(c2 + 0.45)})
+    p.shot('O2', r3(c2 + 0.45), three=True)
+    p.claim(type='open', player='O2', at='p_back_c', min=2.2, says='X1 protects the high post: the shooter is open')
+    reg(p, read='drop')
+
+    p, c = sc_prefix('e2al8-scr-stay', 'E2AL-008 V4: X3 drops to the corner, X1 stays with the shooter: the high post is open', True)
+    p.move('X1', r3(p.marks['choose']), [(3.75, 6.7)], 'closeout', tag='stays with the shooter')
+    t = r3(p.marks['choose'] + 0.3)
+    c2 = p.pass_('O3', 'O5', t, style='overhead', arc=3.2, fl=1.0, mark='p_hp2', min_hold=0.4)
+    p.act('O5', {'type': 'face', 'from': r3(c2 + 0.04), 'to': r3(c2 + 0.45), 'face': 'rim'})
+    p.zone(r3(c2 + 0.1), {'X2': (-0.6, 4.1), 'X4': (0.6, 2.6)}, only={'X2', 'X4'}, react={'X2': 0.2, 'X4': 0.2})
+    p.shot('O5', r3(c2 + 0.55), three=False)
+    p.claim(type='open', player='O5', at='p_hp2_c', min=2.0, says='X1 stays with the shooter: the high post is open')
+    reg(p, read='stay')
+
+
 if __name__ == '__main__':
     c1_shift(); c3_bad(); c3_good(); c4_reads(); c5_baseline(); c6_reads(); c7_reads(); c8_skip(); c8_late()
     c9_congest(); c9_forced(); c9_nothreat(); c9_early(); g1(); g2(); g3()
+    hp_reads(); sc_reads()
     json.dump(ALL, open(os.path.join(HERE, 'plays-index.json'), 'w'), indent=1)
     for k, v in ALL.items():
         print(f"{k:22s} {v['duration']:6.2f} s")

@@ -385,5 +385,102 @@
    "gather": 4.358,
    "end": 6.556
   }
+ },
+ "e2al8-hp-stay": {
+  "title": "E2AL-008 V4: high-post catch, outside players to the corners, the lows stay home: corner open",
+  "duration": 7.952,
+  "marks": {
+   "start": 0.0,
+   "flash": 0.4,
+   "p_hp": 1.544,
+   "p_hp_c": 2.109,
+   "drift": 2.009,
+   "corners": 3.886,
+   "choose": 3.486,
+   "p_corner": 4.236,
+   "p_corner_c": 5.232,
+   "shot": 5.682,
+   "shot_in": 6.752,
+   "end": 7.952
+  },
+  "read": "stay"
+ },
+ "e2al8-hp-out": {
+  "title": "E2AL-008 V4: high-post catch, a low defender leaves for the corner: the paint opens",
+  "duration": 8.021,
+  "marks": {
+   "start": 0.0,
+   "flash": 0.4,
+   "p_hp": 1.544,
+   "p_hp_c": 2.109,
+   "drift": 2.009,
+   "corners": 3.886,
+   "choose": 3.486,
+   "out": 3.286,
+   "drive": 3.836,
+   "layup": 6.421,
+   "layup_in": 6.821,
+   "gather": 5.823,
+   "end": 8.021
+  },
+  "read": "out"
+ },
+ "e2al8-scr-open": {
+  "title": "E2AL-008 V4: screen on the low defender, nobody rotates: open corner three",
+  "duration": 5.244,
+  "marks": {
+   "start": 0.0,
+   "screen": 1.376,
+   "screen_off": 3.3,
+   "p_corner": 1.726,
+   "p_corner_c": 2.524,
+   "screen_hit": 2.326,
+   "shot": 2.974,
+   "shot_in": 4.044,
+   "end": 5.244
+  },
+  "read": "open"
+ },
+ "e2al8-scr-drop": {
+  "title": "E2AL-008 V4: X3 drops to the corner, X1 protects the high post: back to the wing",
+  "duration": 7.413,
+  "marks": {
+   "start": 0.0,
+   "screen": 1.376,
+   "screen_off": 3.3,
+   "p_corner": 1.726,
+   "p_corner_c": 2.524,
+   "screen_hit": 2.326,
+   "rotate": 1.776,
+   "flash": 2.076,
+   "choose": 3.443,
+   "p_back": 3.743,
+   "p_back_c": 4.693,
+   "shot": 5.143,
+   "shot_in": 6.213,
+   "end": 7.413
+  },
+  "read": "drop"
+ },
+ "e2al8-scr-stay": {
+  "title": "E2AL-008 V4: X3 drops to the corner, X1 stays with the shooter: the high post is open",
+  "duration": 7.413,
+  "marks": {
+   "start": 0.0,
+   "screen": 1.376,
+   "screen_off": 3.3,
+   "p_corner": 1.726,
+   "p_corner_c": 2.524,
+   "screen_hit": 2.326,
+   "rotate": 1.776,
+   "flash": 2.076,
+   "choose": 3.443,
+   "p_hp2": 3.743,
+   "p_hp2_c": 4.743,
+   "shot": 5.293,
+   "shot_in": 6.213,
+   "end": 7.413
+  },
+  "read": "stay"
  }
 }
