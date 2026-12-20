@@ -139,3 +139,9 @@ screen anchors (a screened defender is held by the screen), so they do not move;
 OS03 CATCH_MISS), shot (FX06 / OS04 PHANTOM_SCORE), layup (FX07 / FX08 TRAVEL), rebound (FX13 / OS05 WRONG_RECEIVER), change of
 possession (OS06 intercept / OS07 TELEPORT). `HAND_CHANGE_NO_FLOOR` uses a ±0.12 m side hysteresis: 0 hits on engine dumps of
 spain-a-roll, horns-rp-a-help, slip-b-pullup, pistol-a-under (without hysteresis horns gave 6 false positives).
+
+## 4. Visual proof (stills only, no clip: each v33 still took ~4–5 min under the shared render lock)
+Showroom `S2/C_motion6/`: `pistol-b-over_traces.jpg`, `hammer-a-skip_traces.jpg` (2D, authored grey vs dr1 gold);
+`pistol-b-over_strip.jpg` (real Tactical3D v33 through IntegDemo: top view t = 2.9 / 3.9 s + player-height view t = 2.9 s,
+before/after), `hammer-a-skip_strip.jpg` (top view t = 1.9 s). The 3D top view is mirrored in x relative to the 2D traces
+(engine camera convention, yaw 0). 8 stills rendered in total; human review needed to judge whether the slides read natural.
