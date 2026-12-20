@@ -4,7 +4,9 @@
 # under the voice, voice-dynamics --preserve, mix at -14 LUFS integrated, true peak <= -1 dBTP.
 set -e
 mkdir -p /tmp/e2al15
-python3 learn/episodes/E2AL-015/_voice.py
+python3 learn/episodes/E2AL-015/_voice_v3.py
+# V3 gate: no voiced remnant / clipped onset next to an inserted silence
+python3 learn/tools/splice_edge_audit.py public/e2al015/voice.wav --words learn/episodes/E2AL-015/e2al015.fit.words.json
 python3 learn/episodes/E2AL-015/_gen-e2al015.py --voice e2al015/voice.wav --out /tmp/e2al15/props-v.json --meta /tmp/e2al15/meta.json > /dev/null
 DUR=$(python3 -c "import json;print(json.load(open('/tmp/e2al15/meta.json'))['duration'])")
 CH1=$(python3 -c "import json;print(json.load(open('/tmp/e2al15/meta.json'))['cuts']['ch1'])")

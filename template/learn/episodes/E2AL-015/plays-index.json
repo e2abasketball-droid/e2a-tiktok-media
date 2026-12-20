@@ -95,33 +95,35 @@
   }
  },
  "e2al15-blcut": {
-  "title": "E2AL-015 weak-side baseline cut behind the helper",
-  "duration": 5.437,
+  "title": "E2AL-015 middle drive from the 45: weak-side baseline cut behind the helper, the wing fills the corner",
+  "duration": 5.441,
   "marks": {
    "start": 0.0,
    "drive": 0.6,
-   "help": 1.2,
-   "headturn": 1.2,
-   "cut": 1.55,
-   "p_cut": 2.6,
-   "p_cut_c": 3.239,
-   "layup": 3.837,
-   "layup_in": 4.237,
-   "gather": 3.239,
-   "end": 5.437
+   "slide": 0.9,
+   "help": 1.3,
+   "headturn": 1.3,
+   "cut": 1.6,
+   "fill": 1.85,
+   "p_cut": 2.65,
+   "p_cut_c": 3.243,
+   "layup": 3.841,
+   "layup_in": 4.241,
+   "gather": 3.243,
+   "end": 5.441
   }
  },
  "e2al15-blearly": {
-  "title": "E2AL-015 mistake: the baseline cut comes too early",
-  "duration": 4.75,
+  "title": "E2AL-015 mistake: the baseline cut comes before the help, the corner is left empty",
+  "duration": 5.459,
   "marks": {
    "start": 0.0,
    "drive": 0.6,
    "cut": 0.25,
-   "early": 2.045,
-   "stuck": 2.3,
-   "o1_out": 2.45,
-   "end": 4.75
+   "early": 2.029,
+   "stuck": 2.2,
+   "o2_out": 2.35,
+   "end": 5.459
   }
  },
  "e2al15-rel-gng": {
@@ -179,21 +181,37 @@
   }
  },
  "e2al15-penbl": {
-  "title": "E2AL-015 baseline drive: lift, slide behind, weak-side cut",
-  "duration": 5.685,
+  "title": "E2AL-015 baseline drive: the weak-side corner rises into the middle, the wing fills the corner",
+  "duration": 5.972,
   "marks": {
    "start": 0.0,
    "drive": 0.55,
-   "lift": 0.6,
    "slide": 0.8,
+   "stay": 0.85,
    "help": 1.2,
-   "cut": 1.45,
-   "p_cut": 2.85,
-   "p_cut_c": 3.487,
-   "layup": 4.085,
-   "layup_in": 4.485,
-   "gather": 3.487,
-   "end": 5.685
+   "cut": 1.35,
+   "fill": 1.55,
+   "p_cut": 2.692,
+   "p_cut_c": 3.402,
+   "shot": 3.852,
+   "shot_in": 4.772,
+   "end": 5.972
+  }
+ },
+ "e2al15-pencorner": {
+  "title": "E2AL-015 baseline drive: the corner stays home, the helper leaves an open three",
+  "duration": 5.626,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.55,
+   "slide": 0.8,
+   "stay": 0.85,
+   "help": 1.3,
+   "p_corner": 2.32,
+   "p_corner_c": 2.856,
+   "shot": 3.356,
+   "shot_in": 4.426,
+   "end": 5.626
   }
  },
  "e2al15-drift": {
@@ -248,23 +266,23 @@
   }
  },
  "e2al15-g2": {
-  "title": "E2AL-015 possession 2: entry, baseline drive, lift, slide, weak-side cut",
-  "duration": 7.326,
+  "title": "E2AL-015 possession 2: entry, baseline drive, corner stays, rise into the middle, wing fills the corner",
+  "duration": 7.613,
   "marks": {
    "start": 0.0,
    "p_entry": 0.6,
    "p_entry_c": 1.341,
    "drive": 2.191,
-   "lift": 2.241,
    "slide": 2.441,
+   "stay": 2.491,
    "help": 2.841,
-   "cut": 3.091,
-   "p_cut": 4.491,
-   "p_cut_c": 5.128,
-   "layup": 5.726,
-   "layup_in": 6.126,
-   "gather": 5.128,
-   "end": 7.326
+   "cut": 2.991,
+   "fill": 3.191,
+   "p_cut": 4.333,
+   "p_cut_c": 5.043,
+   "shot": 5.493,
+   "shot_in": 6.413,
+   "end": 7.613
   }
  }
 }
