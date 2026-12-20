@@ -16,11 +16,18 @@ import {W3} from '../../t3d/Athlete';
 import {floorQuad, textTex, yawAxes} from '../../t3d/telestration3d';
 import type {V2, VITimeline} from './analytics.ts';
 import {RIM, TH, stateAt, tickAt, viState, viTimeline} from './analytics.ts';
+import type {Cam3} from '../../t3d/camera3d.ts';
+import type {Projector, SafeRect} from '../project3d.ts';
+import {SAFE_9x16, clampFloorLabel, makeProjector} from '../project3d.ts';
 
 export type VILayer = 'lanes' | 'attention' | 'roles' | 'advantage' | 'closeout' | 'shot' | 'spacing' | 'drive';
 export type VI3DProps = {play: Play; pt: number; layers: VILayer[]; yaw?: number; focus?: string[]; maxLanes?: number;
   /** show closed lanes as faint stubs (default false: closed lanes are simply not offered) */ showClosed?: boolean; labels?: boolean;
-  /** width / label size multiplier (default 1) */ scale?: number};
+  /** width / label size multiplier (default 1) */ scale?: number;
+  /** integration 2026-12-20 (opt-in): the engine camera of this frame. When given, every floor label is clamped into the
+   *  screen safe area (projected box shifted on screen, centre unprojected back to the floor): fixes labels cut off at the
+   *  frame edge (LOW MAN). Without cam: unchanged placement. */
+  cam?: Cam3; viewW?: number; viewH?: number; safe?: SafeRect};
 
 export const VI = {gold: '#E8C25A', deepGold: '#C9A24D', white: '#FFFFFF', navy: '#0B1C3D', red: '#E5483A', blue: '#8EC5F0'};
 /** size multiplier for widths and labels (set at the start of each VI3D render from props.scale; 1 = court metres as
@@ -103,10 +110,13 @@ const hullPts = (ps: V2[]): V2[] => {
   return lo.slice(0, -1).concat(up.slice(0, -1));
 };
 
-const Label: React.FC<{c: V2; text: string; yaw: number; color: string; a: number; size?: number; z?: number}> = ({c, text, yaw, color, a, size: s0 = 0.5, z = 0.018}) => {
+/** per-render label clamp context (set at the start of each VI3D render, like K) */
+let CLAMP: {pr: Projector; safe: SafeRect} | null = null;
+const Label: React.FC<{c: V2; text: string; yaw: number; color: string; a: number; size?: number; z?: number}> = ({c: c0, text, yaw, color, a, size: s0 = 0.5, z = 0.018}) => {
   const size = s0 * K;
   const {right, up} = yawAxes(yaw);
   const t = textTex(text, color, false);
+  const c: V2 = CLAMP ? clampFloorLabel(CLAMP.pr, c0, right as V2, up as V2, (size * t.aspect * 0.98 + 0.22) / 2, (size * 1.25) / 2, z, CLAMP.safe) : c0;
   return (
     <group>
       <mesh geometry={floorQuad(c, right, up, size * t.aspect * 0.98 + 0.22, size * 1.25, z)} material={mat(VI.navy, 0.72 * a)} renderOrder={3} />
@@ -119,8 +129,9 @@ const ROLE_TEXT: Record<string, string> = {'low-man': 'LOW MAN', split: 'SPLIT',
   'help-the-helper': 'HELP THE HELPER', 'x-out': 'X-OUT', guess: 'GUESS', recover: 'RECOVER', 'on-ball': 'ON BALL'};
 const ROLE_COLOR: Record<string, string> = {guess: VI.red, recover: VI.blue, 'x-out': VI.white};
 
-export const VI3D: React.FC<VI3DProps> = ({play, pt, layers, yaw = 0, focus, maxLanes = 3, showClosed = false, labels = true, scale = 1}) => {
+export const VI3D: React.FC<VI3DProps> = ({play, pt, layers, yaw = 0, focus, maxLanes = 3, showClosed = false, labels = true, scale = 1, cam, viewW = 1080, viewH = 1920, safe}) => {
   K = scale;
+  CLAMP = cam ? {pr: makeProjector(cam, viewW, viewH), safe: safe ?? (viewW === 1080 && viewH === 1920 ? SAFE_9x16 : {left: viewW * 0.05, top: viewH * 0.06, right: viewW * 0.95, bottom: viewH * 0.9})} : null;
   const tl: VITimeline = React.useMemo(() => viTimeline(play, 30), [play]);
   const t = clamp(pt, 0, play.duration);
   const s = viState(play, t);              // live positions (smooth anchoring)

@@ -175,6 +175,79 @@ def _f01_paths():
     return p, ball
 
 
+# ------------------------------------------------------------------ integration wave builders
+LM_FIX = os.path.join(os.path.dirname(LAB), 'tests', 'fixtures', 'lastman_overlay')
+
+
+def lm_props(v, stable=False):
+    import json
+    P = json.load(open(os.path.join(LM_FIX, f'{v}-shots.json')))
+    if stable:
+        P['episode']['stableOverlays'] = True
+    return P
+
+
+def lm_defect(v, shot, player):
+    """only the OVERLAY_KEY_REUSE findings of one measured Last Man defect (shot + ringed player)"""
+    return [f for f in qc2.existing_overlay_keys(lm_props(v))[0] if f'shot {shot} ' in f['note'] and f['player'] == player]
+
+
+RW, RH, RCX, RCY, RRX, RRY = 160, 120, 80.0, 66.0, 26.0, 16.0
+
+
+def ring_video(td, drawn):
+    """small wood frame with a white floor ring drawn when drawn(k); + its expected track (overlay-ring-track format)"""
+    import json
+    n = len(drawn)
+    yy, xx = np.mgrid[0:RH, 0:RW]
+    q = ((xx - RCX) / RRX) ** 2 + ((yy - RCY) / RRY) ** 2
+    m = (q >= 0.82 ** 2) & (q <= 1.0)
+    v = np.empty((n, RH, RW, 3), np.uint8)
+    v[:] = (196, 140, 90)
+    for k in range(n):
+        if drawn[k]:
+            v[k][m] = (250, 250, 250)
+    p = write_mp4(os.path.join(td, 'ring.mp4'), v)
+    tr = {'frames': [{'f': k, 'shot': 's2', 'rings': [{'player': 'O3', 'color': '#FFFFFF', 'alpha': 0.95, 'cx': RCX, 'cy': RCY, 'rx': RRX, 'ry': RRY}]}
+                     for k in range(n)]}
+    t = os.path.join(td, 'track.json')
+    json.dump(tr, open(t, 'w'))
+    return p, t
+
+
+def ball_state_findings(fid, td):
+    import json
+    sys.path.insert(0, os.path.join(LAB, 'ball'))
+    import fixtures_v2 as FV
+    for x in FV.fixtures():
+        if x[0].startswith(fid):
+            p, d = os.path.join(td, 'p.json'), os.path.join(td, 'd.json')
+            json.dump(x[1], open(p, 'w')); json.dump(x[2], open(d, 'w'))
+            f = None
+            if x[3] is not None:
+                f = os.path.join(td, 'f.json'); json.dump(x[3], open(f, 'w'))
+            return qc2.existing_ball_state(p, d, f)[0]
+    raise KeyError(fid)
+
+
+def stems(td, music_db):
+    """voice = 700 Hz syllables (speech band) with pauses; music = steady broadband noise music_db relative to the voice"""
+    sr = 48000
+    t = np.arange(int(sr * 6.0)) / sr
+    env = ((np.sin(2 * np.pi * 2.5 * t) > -0.2) & ((t % 2.0) < 1.6)).astype(float)
+    env[: int(0.4 * sr)] = 0; env[-int(0.6 * sr):] = 0
+    voice = 0.25 * np.sin(2 * np.pi * 700 * t) * env
+    rng = np.random.default_rng(3)
+    music = rng.standard_normal(len(t)) * 0.25 * 10 ** (music_db / 20)
+    out = []
+    for name, x in (('voice', voice), ('music', music)):
+        path = os.path.join(td, name + '.wav')
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 's16le', '-ar', str(sr), '-ac', '1', '-i', '-', path],
+                       input=(np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes(), check=True)
+        out.append(path)
+    return out
+
+
 # ------------------------------------------------------------------ the cases
 def CASES():
     C = []
@@ -265,6 +338,37 @@ def CASES():
          lambda td: VC.voice(tone(os.path.join(td, 'v.wav'), 8.0, gap=(2.0, 5.5))))
     case('R28_loudness_off', 'Loudness not at -14 LUFS (owner rule 10)', ('ERROR', 'LOUDNESS'),
          lambda td: VC.loudness(tone(os.path.join(td, 'v.wav'), 6.0, level=0.02))[0])
+    # --- integration wave: THE LAST MAN ring flicker (4 measured defects, docs/innovation-lab/overlay-stability) + Wave A tools
+    case('R29_lm_v001_s2_O3', 'THE LAST MAN V001 s2: O3 white ring drawn 1 frame in 4 (index-keyed reuse of a route)', ('ERROR', 'OVERLAY_KEY_REUSE'),
+         lambda td: lm_defect('v1', 's2', 'O3'))
+    case('R30_lm_v002_h1_O3', 'THE LAST MAN V002 hook h1: O3 ring missing 39 % of steady frames for 5 s', ('ERROR', 'OVERLAY_KEY_REUSE'),
+         lambda td: lm_defect('v2', 'h1', 'O3'))
+    case('R31_lm_v002_s2_O3', 'THE LAST MAN V002 s2: O3 ring 1 frame in 4', ('ERROR', 'OVERLAY_KEY_REUSE'),
+         lambda td: lm_defect('v2', 's2', 'O3'))
+    case('R32_lm_v002_w1_X3', 'THE LAST MAN V002 w1: X3 coral ring gone in every tab for 0.23 s', ('ERROR', 'OVERLAY_KEY_REUSE'),
+         lambda td: lm_defect('v2', 'w1', 'X3'))
+    case('R33_ring_one_in_four_video', 'Measured pattern in the video: ring drawn in 1 of every 4 frames (4 render tabs)', ('ERROR', 'OVERLAY_BLINK'),
+         lambda td: qc2.existing_overlay_flicker(*ring_video(td, [k < 20 or k % 4 == 3 for k in range(80)]))[0])
+    case('R34_ring_dropout_video', 'Measured pattern in the video: ring gone 7 frames mid-span (V002 w1)', ('ERROR', 'OVERLAY_DROPOUT'),
+         lambda td: qc2.existing_overlay_flicker(*ring_video(td, [not (30 <= k < 37) for k in range(70)]))[0])
+    case('R35_double_dribble_state', 'Double dribble (ball state machine, FIBA 24.1.3)', ('ERROR', 'BALL_DOUBLE_DRIBBLE'),
+         lambda td: ball_state_findings('FX10', td))
+    case('R36_travel_feet', 'Pivot foot walks away after a standing catch (fiba_travel, V3.3 feet)', ('ERROR', 'BALL_TRAVEL'),
+         lambda td: ball_state_findings('FX09', td))
+    case('R37_floor_bad_frames', 'Dark / tiled frames (qc-floor-flicker production gate)', ('ERROR', 'FLOOR_BAD_FRAMES'),
+         lambda td: qc2.existing_floor_flicker(vid(td, black_mid), None, td)[0])
+    case('R38_voice_buried', 'Music competes with the voice (audio_qc2 voice-over-music margin)', ('ERROR', 'AUDIO_VMR'),
+         lambda td: qc2.existing_audio_qc2(*stems(td, 0.0))[0])
+    case('C06_lm_v002_stable', 'Control: THE LAST MAN V002 edit with episode.stableOverlays = true', None,
+         lambda td: qc2.existing_overlay_keys(lm_props('v2', stable=True))[0], True)
+    case('C07_steady_ring_video', 'Control: ring drawn in every frame', None,
+         lambda td: qc2.existing_overlay_flicker(*ring_video(td, [True] * 60))[0], True)
+    case('C08_clean_ball_state', 'Control: standing pound dribble, squared pass, catch (FX01)', None,
+         lambda td: ball_state_findings('FX01', td), True)
+    case('C09_clean_floor', 'Control: moving lit court through qc-floor-flicker', None,
+         lambda td: qc2.existing_floor_flicker(vid(td), None, td)[0], True)
+    case('C10_voice_over_music', 'Control: music 20 dB under the voice', None,
+         lambda td: qc2.existing_audio_qc2(*stems(td, -20.0))[0], True)
     # --- clean controls: no ERROR allowed
     case('C01_clean_motion', 'Control: 5 m minimum-jerk run in 1.8 s (peak 8.9 m/s^2) + walking defender', None,
          lambda td: MC.kinematics(play_dump({'O1': min_jerk(0, 2, 5, 2, 0.5, 2.3), 'X1': walk(3, 6, 1.0, 0.0)})) +

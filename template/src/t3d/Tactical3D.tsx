@@ -13,6 +13,8 @@ import {camera3At} from './camera3d.ts';
 import type {LiveOv3, Ov3} from './overlays3d';
 import {Overlays3D, projector, setGold3} from './overlays3d';
 import {StableOverlays3D} from '../lab/stable/StableOverlays3D';
+import {VI3D} from '../lab/vi/VI3D';
+import type {VILayer} from '../lab/vi/VI3D';
 import type {PlayWithActions} from './rig.ts';
 import {Scene3D} from './Scene';
 import type {AthleteRenderer} from './realism-v3/index.ts';
@@ -113,6 +115,10 @@ export type Shot3 = {
   athleteMesh?: 'v31' | 'v32';
   neutral?: boolean;
   debug32?: boolean;
+  /** 2026-12-20 Lab integration (opt-in): Visual Intelligence world-space layer computed from the play (src/lab/vi/VI3D.tsx,
+   *  docs/innovation-lab/INTEGRATION.md). yaw = floor-label reading direction (default: this frame's camera yaw); labels are
+   *  clamped into the screen safe area. Shots without `vi` render exactly as before. */
+  vi?: {layers: VILayer[]; yaw?: number; scale?: number; focus?: string[]; maxLanes?: number; labels?: boolean};
 };
 export type Episode3 = {
   id: string;
@@ -348,6 +354,14 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
   // 2026-12-20 Lab Overlay Stability (opt-in): ep.stableOverlays = per-overlay stable React identity (fixes the multi-tab ring
   // flicker of THE LAST MAN, docs/innovation-lab/overlay-stability). Default: unchanged Overlays3D.
   const OV = (ep as {stableOverlays?: boolean}).stableOverlays ? StableOverlays3D : Overlays3D;
+  // 2026-12-20 Lab integration (opt-in): shot.vi = Visual Intelligence layer in its own keyed subtree (stable identity per
+  // shot, entities keyed by analytics id inside VI3D, the same principle as StableOverlays3D). No shot.vi = nothing rendered.
+  const viFor = (c: typeof cam, w: number, h: number) => shot.vi ? (
+    <group key={`vi:${shot.id}`}>
+      <VI3D play={play} pt={pt} layers={shot.vi.layers} scale={shot.vi.scale} focus={shot.vi.focus} maxLanes={shot.vi.maxLanes} labels={shot.vi.labels}
+        yaw={shot.vi.yaw ?? (Math.atan2(-(c.pos[0] - c.target[0]), c.pos[1] - c.target[1]) * 180) / Math.PI} cam={c} viewW={w} viewH={h} />
+    </group>
+  ) : null;
   const freezeOn = scr.some((s) => s.type === 'freeze' || s.type === 'grade');
   const fx = sceneFx(scr as unknown as {type: string; age: number; dur: number; amount?: number; dir?: number}[]);
   const subHide = (ep.subtitleHide ?? []).map(([a, b]) => [T(a), T(b)] as [number, number]);
@@ -372,6 +386,7 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
           <Scene3D play={play} pt={pt} cam={cam} W={W} H={H} hide={shot.hide} logo={courtLogo} env={shot.env ?? ep.env} faces={ep.faces} players3d={shot.players3d ?? ep.players3d} athleteRenderer={shot.athleteRenderer ?? ep.athleteRenderer}
             athleteMotion={shot.athleteMotion} athleteMesh={shot.athleteMesh} neutral={shot.neutral} debug32={shot.debug32}>
             <OV play={play} pt={pt} items={ov} />
+            {viFor(cam, W, H)}
           </Scene3D>
         )}
         {!qcProbe && split && !panels && (
@@ -379,6 +394,7 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
             <div style={{position: 'absolute', left: 0, top: 0, width: split.w1, height: split.h1, overflow: 'hidden'}}>
               <Scene3D play={play} pt={pt} cam={split.cam1} W={split.w1} H={split.h1} hide={shot.hide} logo={courtLogo} env={shot.env ?? ep.env} faces={ep.faces} players3d={shot.players3d ?? ep.players3d} athleteRenderer={shot.athleteRenderer ?? ep.athleteRenderer}>
                 <OV play={play} pt={pt} items={ov} />
+                {viFor(split.cam1, split.w1, split.h1)}
               </Scene3D>
             </div>
             <div style={split.side ? {position: 'absolute', left: split.w1, top: 0, width: W - split.w1, height: H, overflow: 'hidden'} : {position: 'absolute', left: 0, top: split.h1, width: W, height: H - split.h1, overflow: 'hidden'}}>

@@ -32,7 +32,7 @@ export const VILab3D: React.FC<VILab3DProps> = ({play, t0, t1, rate, cams, layer
   return (
     <AbsoluteFill style={{background: '#050A15'}}>
       <Scene3D play={play as PlayWithActions} pt={pt} cam={cam} W={width} H={height} logo={logo} env={env} athleteRenderer={renderer}>
-        <VI3D play={play} pt={pt} layers={layers} yaw={y} focus={focus} maxLanes={maxLanes} scale={scale} />
+        <VI3D play={play} pt={pt} layers={layers} yaw={y} focus={focus} maxLanes={maxLanes} scale={scale} cam={cam} viewW={width} viewH={height} />
       </Scene3D>
       {hud && (
         <>

@@ -13,6 +13,13 @@ Nothing is suppressed or downgraded to look better; every existing tool's FAIL i
         --voice voice.wav --mix mix.wav --duration-range 46 50 --out /tmp/qc2/lastman
 Options: --no-skeleton (skip the 12 s V3.3 solve), --dump/--mdump (reuse dumps), --target-duration S [--tolerance S],
          --planned-freeze A B (repeatable). Exit code 1 when any ERROR.
+
+Integration wave (2026-12-20): the Wave A Lab tools also run when their inputs exist (each one only adapts, never re-implements):
+  --play                 -> tools/lab/ball/ball_state.py (state machine + FIBA travel via fiba_travel.py) [--feet F.json]
+  --props                -> tools/lab/qc/overlay_key_audit.py (index-keyed overlay reuse = THE LAST MAN ring flicker cause)
+  --mp4 + --ring-track T -> tools/lab/qc/overlay_flicker.py track (per-marker blink / dropout measured in the video)
+  --mp4                  -> template/scripts/qc-floor-flicker.py (bad frames; blinks/dips in --floor-spans frozen spans)
+  --voice + --music      -> tools/lab/audio/audio_qc2.py analyze (voice-over-music margin, ducking, cuts) [--sfx --words --mix]
 """
 import argparse
 import collections
@@ -123,6 +130,112 @@ def existing_render_tech(mp4, td):
     return res, [f'qc-render-tech.py: ' + ', '.join(f'{k} {"PASS" if v["ok"] else "FAIL"}' for k, v in R.items() if isinstance(v, dict) and 'ok' in v)]
 
 
+# ------------------------------------------------------------------ integration wave adapters (Wave A Lab tools)
+BALL_ERROR_BASIS = {'provable', 'bound', 'feet'}
+
+
+def existing_ball_state(play_path, dump_path, feet_path=None):
+    """tools/lab/ball/ball_state.py (+ fiba_travel.py inside it). FAIL with a provable / bound / feet basis = ERROR;
+    FAIL from the heuristic step model, and every WARN = HEURISTIC (the tool itself says 'never call it proof')."""
+    sys.path.insert(0, os.path.join(LAB, 'ball'))
+    import ball_state as BS
+    play, dump = json.load(open(play_path)), json.load(open(dump_path))
+    feet = json.load(open(feet_path)) if feet_path else None
+    r = BS.run(play, dump, feet)
+    res = []
+    for e in r['errors']:
+        cls = 'ERROR' if e['level'] == 'FAIL' and e['basis'] in BALL_ERROR_BASIS else 'HEURISTIC'
+        res.append(X(cls, 'BALL_' + e['code'], 'ball_state.py', f"{e['level']} basis={e['basis']}: {e['info']}"[:300], e['t'], e['t'], e.get('who')))
+    tr = r['travel_segments']
+    ran = [f"ball_state.py: {sum(r['state_frames'].values())} frames, FAIL {r['fail'] or '-'} WARN {r['warn'] or '-'}; "
+           f"fiba_travel.py: {len(tr)} held-ball segments ({'V3.3 feet' if feet else 'centre-of-mass bound + heuristic'})"]
+    return res, ran
+
+
+def existing_overlay_keys(props):
+    """tools/lab/qc/overlay_key_audit.py on a props dict. A high-severity hand-over (ring into a plain route: the verified
+    THE LAST MAN pattern, reproduced with renders) = ERROR unless episode.stableOverlays; 'unknown' hand-overs = HEURISTIC."""
+    import overlay_key_audit as KA
+    ep = props.get('episode', props)
+    stable = bool(ep.get('stableOverlays'))
+    if not ep.get('shots'):
+        return [], ['overlay_key_audit.py: no shots in props (skipped)']
+    hz, unres = KA.audit(ep, 30.0, ('ring', 'marker', 'lockRing'), 4)
+    res = []
+    for h in hz:
+        if not h['watched'] or stable:
+            continue
+        cls = 'ERROR' if h['severity'] == 'high' else 'HEURISTIC'
+        res.append(X(cls, 'OVERLAY_KEY_REUSE', 'overlay_key_audit.py',
+                     f"shot {h['shot']} slot {h['slot']}: {h['new']} reuses {h['reuses']} (lag {h['lag']} frames, severity {h['severity']}); "
+                     "fix: episode.stableOverlays = true", h['t'], h['t'], h['new'].split(' ')[-1] if ' ' in h['new'] else None))
+    if unres:
+        res.append(X('HUMAN', 'OVERLAY_KEY_UNRESOLVED', 'overlay_key_audit.py', f'{unres} shots with narration-anchored overlay times were not audited'))
+    return res, [f"overlay_key_audit.py: {len(hz)} slot hand-overs, {sum(h['watched'] for h in hz)} on rings/markers, stableOverlays={stable}"]
+
+
+def existing_overlay_flicker(mp4, track, player='ALL', frames_iter=None, fps=30.0):
+    """tools/lab/qc/overlay_flicker.py track: blinks / dropouts inside steady spans (scripted alpha ~1, on screen) are
+    MEASURED missing marker frames = ERROR; weak spans (never reaches drawn-ring coverage: occluded or never drawn) = HEURISTIC."""
+    import overlay_flicker as OF
+    rep = OF.run_track(mp4, track, player, frames_iter=frames_iter, fps=fps)
+    res = []
+    for m, an in rep['markers'].items():
+        for b in an['blinks']:
+            res.append(X('ERROR', 'OVERLAY_BLINK', 'overlay_flicker.py', f"{m}: marker missing {b['len']} frame(s) from f{b['start']} (shot {b.get('shot')})",
+                         b['t'], round(b['t'] + b['len'] / fps, 3), m.split('#')[0]))
+        for d in an['dropouts']:
+            res.append(X('ERROR', 'OVERLAY_DROPOUT', 'overlay_flicker.py', f"{m}: marker gone {d['len']} frames from f{d['start']} (shot {d.get('shot')})",
+                         d['t'], round(d['t'] + d['len'] / fps, 3), m.split('#')[0]))
+        for w in an['weak_spans']:
+            res.append(X('HEURISTIC', 'OVERLAY_WEAK', 'overlay_flicker.py', f"{m}: steady span of {w['len']} frames never reaches ring coverage (p90 {w['p90']})",
+                         w['t'], w['t'], m.split('#')[0]))
+    ran = ['overlay_flicker.py track: ' + ', '.join(f"{m} missing {an['missing_frames']}/{an['steady_frames']}" for m, an in rep['markers'].items())]
+    return res, ran
+
+
+def existing_floor_flicker(mp4, spans_path, td):
+    """template/scripts/qc-floor-flicker.py (the production gate '0 blinks'). Bad frames (dark / tiled) = ERROR; blinks in a
+    declared frozen span = ERROR (only graphics can change there); dips = HEURISTIC. Without --floor-spans only bad frames
+    and gold jitter are measured (frozen spans unknown)."""
+    if spans_path:
+        sp = spans_path
+    else:
+        info = VC.probe(mp4)
+        sp = os.path.join(td, 'spans.json')
+        json.dump({'fps': info['fps'], 'frozen': [], 'shots': [['all', 0, info['duration']]], 'cuts': []}, open(sp, 'w'))
+    o = os.path.join(td, 'ff.json')
+    p = subprocess.run([sys.executable, '-I', os.path.join(TEMPLATE, 'scripts', 'qc-floor-flicker.py'), '--spans', sp, '--out', o, f'v={mp4}'],
+                       capture_output=True, text=True)
+    if not os.path.exists(o):
+        return [X('HUMAN', 'FLOOR_FLICKER_RUN', 'qc-floor-flicker.py', f'did not run: {p.stderr[-300:]}')], []
+    r = json.load(open(o))['v']
+    fps = json.load(open(sp)).get('fps', 30)
+    res = []
+    if r['bad_frames']:
+        res.append(X('ERROR', 'FLOOR_BAD_FRAMES', 'qc-floor-flicker.py', f"{r['bad_frames']} dark/tiled frames: {r['bad_list'][:12]}",
+                     round(r['bad_list'][0] / fps, 3), round(r['bad_list'][-1] / fps, 3), value=r['bad_frames'], limit=0))
+    for f in r['frozen']:
+        if f['blinks']:
+            res.append(X('ERROR', 'FLOOR_BLINK', 'qc-floor-flicker.py', f"frozen span {f['span']}: {f['blinks']} one-frame blinks at {f['blink_frames'][:10]}",
+                         f['span'][0], f['span'][1], value=f['blinks'], limit=0))
+        for d in f['dips']:
+            res.append(X('HEURISTIC', 'FLOOR_DIP', 'qc-floor-flicker.py', f"{d['series']} dip depth {d['depth']} over {d['frames']} frames", d['t'], d['t']))
+    return res, [f"qc-floor-flicker.py: {r['frames']} frames, bad {r['bad_frames']}, frozen spans {len(r['frozen'])}, blinks {sum(f['blinks'] for f in r['frozen'])}"]
+
+
+AUDIO_CLS = {'ERROR': 'ERROR', 'WARN': 'HEURISTIC', 'HUMAN': 'HUMAN'}
+
+
+def existing_audio_qc2(voice, music, sfx=None, mix=None, words=None):
+    """tools/lab/audio/audio_qc2.py analyze on stems. Its ERROR = ERROR, WARN = HEURISTIC, HUMAN = HUMAN (PASS/INFO dropped)."""
+    sys.path.insert(0, os.path.join(LAB, 'audio'))
+    import audio_qc2 as AQ
+    rep = AQ.analyze(AQ.load(voice), AQ.load(music), AQ.load(sfx) if sfx else None, mix, AQ.load_words(words) if words else None)
+    res = [X(AUDIO_CLS[c['severity']], 'AUDIO_' + c['id'], 'audio_qc2.py', c['msg'][:300]) for c in rep['checks'] if c['severity'] in AUDIO_CLS]
+    return res, [f"audio_qc2.py analyze: overall {rep['overall']}, {len(rep['checks'])} checks, {rep['speech_frames']} speech frames"]
+
+
 def human_items(has_mp4, has_audio):
     out = [X('HUMAN', 'COACH_REVIEW', 'qc2', 'a coach confirms the tactic, the read and the defensive coverage (validators prove geometry, not basketball sense)'),
            X('HUMAN', 'MOTION_LOOK', 'qc2', 'watch every HEURISTIC motion span at phone size: does the body read natural?')]
@@ -169,7 +282,8 @@ def run(a):
     findings, ran, measures = [], [], {}
     eng = subprocess.run(['git', 'log', '-1', '--format=%h %ad', '--date=short', '--', 'template/src/t3d', 'template/src/tactical'],
                          cwd=REPO, capture_output=True, text=True).stdout.strip()
-    inputs = {'play': None, 'mp4': a.mp4, 'props': a.props, 'voice': a.voice, 'mix': a.mix,
+    inputs = {'play': None, 'mp4': a.mp4, 'props': a.props, 'voice': a.voice, 'mix': a.mix, 'music': a.music, 'sfx': a.sfx,
+              'words': a.words, 'feet': a.feet, 'ring_track': a.ring_track, 'floor_spans': a.floor_spans,
               'engine (motion is measured with THIS checkout\'s sampler + V3.3 solver)': eng}
     td = tempfile.mkdtemp(prefix='qc2_')
     if a.play:
@@ -178,6 +292,9 @@ def run(a):
         dump = a.dump or dump_play(play, os.path.join(td, 'dump60.json'))
         D = json.load(open(dump))
         r, rr = existing_ball(play, dump)
+        findings += r
+        ran += rr
+        r, rr = existing_ball_state(play, dump, a.feet)
         findings += r
         ran += rr
         S = MC.series(D)
@@ -212,6 +329,13 @@ def run(a):
         r, rr = existing_render_tech(a.mp4, td)
         findings += r
         ran += rr
+        r, rr = existing_floor_flicker(a.mp4, a.floor_spans, td)
+        findings += r
+        ran += rr
+        if a.ring_track:
+            r, rr = existing_overlay_flicker(a.mp4, a.ring_track, a.ring_player, fps=fps)
+            findings += r
+            ran += rr
         if info['audio']:
             r, lo = VC.loudness(a.mp4)
             findings += r + VC.audio_end(a.mp4)
@@ -220,10 +344,18 @@ def run(a):
         P = json.load(open(a.props))
         findings += VC.safe_area(P.get('episode', P) if isinstance(P, dict) else P)
         ran.append('qc2 SAFE_AREA on props text boxes (estimated boxes, HEURISTIC)')
+        if isinstance(P, dict):
+            r, rr = existing_overlay_keys(P)
+            findings += r
+            ran += rr
     if a.mix:
         r, lo = VC.loudness(a.mix)
         findings += r
         measures['loudness_mix'] = lo
+    if a.voice and a.music:
+        r, rr = existing_audio_qc2(a.voice, a.music, a.sfx, a.mix, a.words)
+        findings += r
+        ran += rr
     if a.voice:
         dur = VC.probe(a.mp4)['duration'] if a.mp4 else None
         findings += VC.voice(a.voice, dur)
@@ -252,6 +384,11 @@ def parser():
     ap.add_argument('--target-duration', type=float); ap.add_argument('--tolerance', type=float, default=0.5)
     ap.add_argument('--duration-range', type=float, nargs=2)
     ap.add_argument('--planned-freeze', type=float, nargs=2, action='append')
+    ap.add_argument('--feet', help='V3.3 solved feet (tools/lab/ball/dump_feet33.mts) for ball_state / fiba_travel')
+    ap.add_argument('--music'); ap.add_argument('--sfx'); ap.add_argument('--words', help='words JSON for audio_qc2')
+    ap.add_argument('--ring-track', help='expected ring track (template/scripts/lab/overlay-ring-track.mts) for overlay_flicker')
+    ap.add_argument('--ring-player', default='ALL')
+    ap.add_argument('--floor-spans', help='spans.json for qc-floor-flicker (frozen spans, shots, cuts)')
     ap.add_argument('--name'); ap.add_argument('--out', required=True)
     return ap
 

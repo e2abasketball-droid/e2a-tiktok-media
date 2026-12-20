@@ -73,7 +73,12 @@ and fades by time since the state began/ended. Test: no state shorter than 6 tic
   release (the play's own `open` claim); X4's closeout `late`.
 - `spain-d-drop`: O1/O5 crowded at the ball screen, X5 (drop) on the help line, O1 `open` at the release.
 
-## Engine integration (not done, by design)
+## Engine integration (DONE in the integration wave, 2026-12-20: see `docs/innovation-lab/INTEGRATION.md`)
+
+`Shot3.vi` is now implemented (opt-in) in `Tactical3D.tsx`, and floor labels are clamped into the screen safe area when the
+camera is known (`VI3D cam=`; `VILab3D` passes it). The text below is the original proposal, kept for history.
+
+### Original proposal
 
 No engine file was touched. `VI3D` is a plain child of `Scene3D`, so the smallest opt-in hook would be in `Tactical3D.tsx`
 where `<Overlays3D play={play} pt={pt} items={ov} />` is rendered: add next to it
@@ -95,6 +100,7 @@ Left to the integrator.
 - Play caches in `play.ts` / `rig.ts` are keyed by play id: synthetic plays need unique ids (the tests do this).
 - Hysteresis has a cost: a state appears 0.2 s after the raw detection and is held 0.3 s (lm-wrong GUESS: raw 2.70–2.93 s,
   shown 2.87–3.23 s). For an edit, anchor the overlay to the stable track, or lower the dwell.
-- Floor labels are placed toward the camera; near the frame edge they can be clipped (LOW MAN in stills 02/03).
+- ~~Floor labels are placed toward the camera; near the frame edge they can be clipped (LOW MAN in stills 02/03).~~ Fixed in the
+  integration wave: with `cam` given, labels are clamped into the safe area in screen space (`src/lab/project3d.ts clampFloorLabel`).
 - 3D quality was checked on stills only (no clip rendered). Floor labels are read from one camera yaw (passed by the
   composition); from a very different yaw they read rotated, like every floor label in the engine.
