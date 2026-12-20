@@ -9,7 +9,8 @@ import {renderStill, selectComposition} from '@remotion/renderer';
 
 type Job = {props: string; t: number; out: string; comp?: string; design?: Record<string, unknown>; scale?: number};
 const jobs = JSON.parse(fs.readFileSync(process.argv[2], 'utf8')) as Job[];
-const serveUrl = await bundle({entryPoint: path.resolve('src/index.ts'), ...(process.env.PUBLIC_DIR ? {publicDir: process.env.PUBLIC_DIR} : {})});
+// SERVE_URL = a pre-built bundle folder (npx remotion bundle ... --out-dir) to avoid copying public/ (~2 GB) on every run
+const serveUrl = process.env.SERVE_URL ?? await bundle({entryPoint: path.resolve('src/index.ts'), ...(process.env.PUBLIC_DIR ? {publicDir: process.env.PUBLIC_DIR} : {})});
 const browserExecutable = '/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell';
 const chromiumOptions = {gl: 'swangle' as const};
 const cache = new Map<string, Record<string, unknown>>();

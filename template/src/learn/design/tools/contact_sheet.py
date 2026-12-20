@@ -21,7 +21,7 @@ def main():
     rows = []
     for r in spec:
         ims = [Image.open(p).convert('RGB') for p in r['images']]
-        ims = [im.resize((cw, round(im.height * cw / im.width)), Image.LANCZOS) if im.width >= im.height else im.resize((round(im.width * (cw * 9 / 16) / im.height), round(cw * 9 / 16)), Image.LANCZOS) for im in ims]
+        ims = [im.resize((cw, round(im.height * cw / im.width)), Image.LANCZOS) for im in ims]
         h = max(im.height for im in ims)
         row = Image.new('RGB', (cols * (cw + 8) + 8, h + 46), (11, 28, 61))
         d = ImageDraw.Draw(row)

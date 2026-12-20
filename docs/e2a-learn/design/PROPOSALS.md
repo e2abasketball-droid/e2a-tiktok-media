@@ -58,6 +58,8 @@ for red caption sub-lines)**, light red #FF8F84 on navy 7.6:1 (used by the propo
 - **Evidence**: stills `P01_004_78.0`, `P01_007_114.0`, `P01_020_109.0` vs `before_*`; caption 13.8 / 24.5 CSS px, sub
   6.5 / **11.6** px (passes landscape). Auto-fit on real captions: 004 46 captions → 65–68 px, 0 two-line; 007 74 → 63–68 px,
   1 two-line; 020 25 → 68 px. Light-red sub 7.6:1 vs 4.26:1.
+- **Phone simulation**: `PHONE390_FULLbefore_004_78.0.jpg` vs `PHONE390_FULL_004_78.0.jpg` (full-res frame downscaled to 390 px:
+  the after sub-line is readable, the before one is not); `PHONE693_*` for landscape.
 - **Cost**: caption box ~45 % larger area (still bottom band only; clear of legend and bug in all stills).
 
 ## P02 — Auto focus spotlight — RECOMMENDED (default strength 0.4)
@@ -69,7 +71,8 @@ for red caption sub-lines)**, light red #FF8F84 on navy 7.6:1 (used by the propo
 - **Enable**: `design.spotlight = true | {strength, radiusK, pulseOnly, minDur, manual}`.
 - **Evidence** (`contrast_stills.py --spot`, luminance of a disc on the player / annulus 1.5–3.5 body heights):
   004 0.94 → 1.36 (v1: 0.5, r 1.7) → 3.27 (v2: 0.55, r 1.0); 007 1.43 → 1.95 → 3.78; 020 1.36 → 1.93 → 4.60. v2 darkened the
-  surrounding floor −72 %, too much for reading the other 9 players → default lowered to **0.4** (stills `P02final_*`).
+  surrounding floor −72 %, too much for reading the other 9 players → default lowered to **0.4** (stills `P02final_*`):
+  004 **2.21**, 007 **2.86**, 020 **3.14** with the surrounding floor −50…−57 % (tune `strength` 0.3 for a lighter touch).
   Active 27–37 % of runtime (004 27 %, 007 35 %, 020 37 %, 038 31 %).
 - **Risk**: when the narration talks about a different player than the ring → the spotlight misleads. Keep ring discipline.
 
