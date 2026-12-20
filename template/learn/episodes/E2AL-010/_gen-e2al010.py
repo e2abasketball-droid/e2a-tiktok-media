@@ -111,6 +111,8 @@ def build(words, voice, music=None):
         return hits[n]
 
     END = r3(words[-1]['end'] + 3.4)
+    V6 = json.load(open(os.path.join(D, 'e2al010.v6.json')))   # V6: the 001 outro voice moved later; length + card stay V5
+    END = r3(V6['end'])
     shots, learn, SPEEDS = [], [], {}
 
     def clip(sid, t0, t1, play, anchors, cams=None, ov=(), scr=(), maxv=1.0):
@@ -446,7 +448,7 @@ def build(words, voice, music=None):
     item('badge', W(36, 'press'), t1, text='PRESS BROKEN', tone='red')
     t0, t1 = t1, r3(S(38) - 0.2)
     clip('08-priority', t0, t1, 'broken', [(t0, mb['broken'] + 1.0), (t1, mb['zone23'] - 0.3)], [key(t0, CAM_FRONT_P), key(t1, CAM_FRONT_P)],
-         std('broken', t0, t1) + [protect(W(37, 'Basket'), t1), ring('X5', W(37, 'stop'), t1, GOLD, 1.0, True), ring('O2', W(37, 'dangerous'), t1, RED, 1.0)], maxv=0.8)
+         std('broken', t0, t1) + [protect(W(37, 'Basket'), t1), ring('X3', W(37, 'stop'), t1, GOLD, 1.0, True), ring('O2', W(37, 'dangerous'), t1, RED, 1.0)], maxv=0.8)
     item('point', t0 + 0.1, t1 + 0.1, heading='Recover', items=[
         {'text': '1 · Basket', 'at': r3(W(37, 'Basket'))}, {'text': '2 · Stop the ball', 'at': r3(W(37, 'stop'))},
         {'text': '3 · Most dangerous player', 'at': r3(W(37, 'dangerous'))}])
@@ -540,14 +542,15 @@ def build(words, voice, music=None):
     clip('11-p3', t0, t1, 'broken', [(t0, 0.4), (t1, mb['broken'] + 2.4)], [key(t0, CAM_FULL), key(t1, CAM_FULL)], std('broken', t0, t1) + passes('broken', 0, 99, t0, t1))
     item('badge', t0, t1, text='POSSESSION 3 · GAME SPEED')
     t0, t1 = t1, r3(S(59) - 0.5)
+    # V6 (owner 20 Dec): the ring follows X3 = D3, the defender in the middle in front of the dribbler (was X5)
     clip('11-p3r', t0, t1, 'broken', [(t0, mb['middle'] - 0.3), (W(58, 'everyone'), mb['broken'] + 1.2), (t1, DUR['broken'])], [key(t0, CAM_MID), key(t1, CAM_FRONT)],
-         std('broken', t0, t1) + passes('broken', 2, 99, t0, t1, GOLD) + [ring('X5', S(58), t1, GOLD, 1.0, True), protect(W(58, 'recovers.') - 0.5, t1)], maxv=0.8)
+         std('broken', t0, t1) + passes('broken', 2, 99, t0, t1, GOLD) + [ring('X3', S(58), t1, GOLD, 1.0, True), protect(W(58, 'recovers.') - 0.5, t1)], maxv=0.8)
     item('badge', t0, t1, text='REPLAY · SLOW MOTION')
     item('caption', W(58, 'everyone'), t1, text='SPRINT BACK · STOP THE BALL · RECOVER')
     # summary + outro
     cut['sum'] = t1
     t0 = t1
-    cut['outro'] = r3(W(60, 'More') - 0.4)
+    cut['outro'] = r3(V6['outro_card'])   # V6: = V5 W(60, 'More') - 0.4; the outro voice now starts at card + 0.6 s (v6_patch.py)
     t1 = cut['outro']
     clip('12-summary', t0, t1, 'core', [(t0, 0.5), (t1, TP + 1.0)], [key(t0, CAM_FULL), key(t1, push(CAM_FULL, 0.97), 'linear')], std('core', t0, t1) + lines221(t0, t1, 0.14), maxv=0.7)
     item('summary', t0 + 0.1, t1 + 0.3, heading='THE 2-2-1 IN SIX RULES', items=[

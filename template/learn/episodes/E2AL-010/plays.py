@@ -243,6 +243,11 @@ t0 = r3(c + 0.5)
 d1 = p.dribble('O1', t0, t0 + 2.4, [(5.2, 21.4), (5.6, 19.6)], 'walk')
 p.move('X1', t0 + 0.15, [(4.7, 20.9), (4.85, 19.05)], 'shuffle', tag='contain, inside hip')
 p.press221(t0 + 0.3, 'CATCH', 1, spots={'X2': (1.0, 19.6), 'X3': (4.4, 16.4), 'X4': (-1.4, 15.4), 'X5': (0.4, 7.6)})
+# V6 (owner 20 Dec, 5:42 double dribble): O1 keeps dribbling (in place) between the two dribbles; before, the 0.5 s
+# gap was a two-hand gather followed by a new dribble. Same path, same marks.
+p.ball.append({'type': 'hold', 'player': 'O1', 'from': r3(d1), 'to': r3(d1 + 0.5), 'dribble': True})
+p.tb = r3(d1 + 0.5)
+p.dribbles.append(('O1', r3(d1), r3(d1 + 0.5)))
 d2 = p.dribble('O1', d1 + 0.5, d1 + 3.4, [(5.7, 16.6), (5.4, 13.2)], 'walk', mark='cross')
 p.event('cross', r3(d1 + 2.6), player='O1')
 p.move('X1', d1 + 0.6, [(4.6, 16.4), (4.3, 12.6)], 'shuffle', tag='contain')
@@ -272,7 +277,7 @@ p.press221(t, 'MIDDLE', 1, over={'X3': (2.4, 14.2), 'X4': (-0.6, 10.0), 'X5': (1
 reg(p, end=r3(cm + 2.6))
 
 # =========================================================================== CHAPTER 8 + 11 (P3): press broken -> 2-3
-# quick pass through the middle before the trap: X5 stops the ball, everybody sprints back, basket - ball - shooter,
+# quick pass through the middle before the trap: X3 (in the middle, in front of the dribbler) stops the ball (V6: was 'X5'), everybody sprints back, basket - ball - shooter,
 # the front line becomes the top of the 2-3, X3 / X4 / X5 the back three
 p = setup221('e2al10-broken', 'Press broken: sprint back into the 2-3')
 c = first_catch(p)

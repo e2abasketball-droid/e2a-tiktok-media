@@ -73,6 +73,8 @@ def main():
     # words per line
     L, i = [], 0
     for tag, text in lines:
+        if len(L) == 58:   # V6: script says 'D three'; the take says 'D five' until v6_patch.py replaces the word
+            text = text.replace('D three stops', 'D five stops')
         n = len(text.split())
         seg = words[i:i + n]
         assert [norm(w['w']) for w in seg] == [norm(t) for t in text.split()], (len(L), [w['w'] for w in seg])
