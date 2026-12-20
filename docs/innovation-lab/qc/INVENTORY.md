@@ -63,3 +63,12 @@ Root kinematics against cited human limits (POS_JUMP, SPEED, ACCEL with brake/sp
 FACING_TRAVEL), interpenetration **duration** (centres and trunk capsules), the double-loop detector, render-artefact
 heuristics, voice-stem checks, one report with ERROR / HEURISTIC / HUMAN, and a regression battery (28 owner-history cases
 + 5 clean controls, `tools/tests/test_lab_qc2.py`).
+
+## 8. Session 2 additions (team H qa3, 2026-12-21)
+| Tool | What it checks | Status |
+|---|---|---|
+| `tools/lab/qc/bb_checks.py` | MOVING_SCREEN (screener speed when the screen is used, FIBA 33.7; ERROR only if the screen is declared), SCREEN_TOO_CLOSE, OUT_OF_BOUNDS_HOLDER (ERROR) / PLAYER_OUT_OF_BOUNDS, STACKED_SPOTS, FORMATION_OFF / FORMATION_SIDE (role words vs spots; left = +x measured on 859 roles), DEFENDER_STATIC (zone / stay-home exempt), THREE_SECONDS (ERROR only > 5 s deep, holder allowance), BACKCOURT (full court), NARRATION_EVENT_MISSING / DEST_MISMATCH / PLAYER_MISMATCH (words vs ball events through the plates-meta edit map; hypothetical sentences skipped) | **IN qc2** with `--bb` |
+| `tools/lab/qc/visual_qa.py` | track-free LOCAL_BLINK (period-locked = ERROR: catches THE LAST MAN V002 hook + s2 without a ring track, 0 in V003), LOCAL_DROPOUT, GLITCH_FRAME, UNPLANNED_CUT, SOFT_SPAN (sharpness), burned-in text from MASTER - CLEAN: SUB_TOO_SHORT / TOO_SMALL / CUT / SAFE_AREA / CONTRAST, SRT cue checks | **IN qc2** with `--visual-qa` |
+| `tools/lab/qc/audio_hook.py` | one entry for audio: audio_qc2 analyze + loudness/end + voice stem + any `DETECTORS` dict team D adds (in audio_qc2 or via `E2A_AUDIO_DETECTORS`) | **IN qc2** with `--audio-hook` |
+| `tools/lab/qc/video_score.py` | weighted score (25/20/15/15/10/10/5) from the checks above, OBJECTIVE / ESTIMATE / HUMAN-PENDING, covered weight reported | standalone |
+| `tools/lab/qc/regressions/cases_qa3.py` + `tools/tests/test_lab_qa3.py` | 44 synthetic cases (positive + controls) + 4 real-master cases (`E2A_QA3_REAL=1`) + 4 unit tests | tests |

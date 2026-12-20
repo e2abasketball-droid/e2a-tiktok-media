@@ -20,6 +20,13 @@ Integration wave (2026-12-20): the Wave A Lab tools also run when their inputs e
   --mp4 + --ring-track T -> tools/lab/qc/overlay_flicker.py track (per-marker blink / dropout measured in the video)
   --mp4                  -> template/scripts/qc-floor-flicker.py (bad frames; blinks/dips in --floor-spans frozen spans)
   --voice + --music      -> tools/lab/audio/audio_qc2.py analyze (voice-over-music margin, ducking, cuts) [--sfx --words --mix]
+Session 2 (team H qa3), opt-in flags (default run unchanged):
+  --bb [--narration-words W --edit-map M --map-play K] -> tools/lab/qc/bb_checks.py (screens, bounds, spacing, formation,
+                         static defenders, 3 s, backcourt, narration vs play)
+  --visual-qa [--clean C --srt S]                      -> tools/lab/qc/visual_qa.py (track-free blink, glitch frames, cuts,
+                         sharpness, burned-in text size / time / contrast / safe area / clipping)
+  --audio-hook                                         -> tools/lab/qc/audio_hook.py (audio_qc2 + every DETECTORS entry team D adds)
+Score: tools/lab/qc/video_score.py.
 """
 import argparse
 import collections
@@ -360,6 +367,30 @@ def run(a):
         dur = VC.probe(a.mp4)['duration'] if a.mp4 else None
         findings += VC.voice(a.voice, dur)
         ran.append('qc2 voice stem: tail / silences / hard cuts')
+    if a.play and a.bb:
+        import bb_checks as BB
+        pl = json.load(open(resolve_play(a.play)))
+        D30 = json.load(open(a.dump)) if a.dump else json.load(open(dump_play(resolve_play(a.play), os.path.join(td, 'dump30.json'), 30)))
+        W = None
+        if a.narration_words:
+            w = json.load(open(a.narration_words))
+            W = w['words'] if isinstance(w, dict) else w
+        mp = BB.time_mapper(json.load(open(a.edit_map)), a.map_play) if a.edit_map else None
+        r, info = BB.run_all(pl, D30, W, mp)
+        findings += r
+        ran.append(f"bb_checks.py: {len(r)} findings, screens inferred {len(info['screens_inferred'])}, roles checked {info['formation_roles_checked']}")
+    if a.mp4 and a.visual_qa:
+        import visual_qa as VQ
+        r, m = VQ.run(a.mp4, a.clean, a.srt)
+        findings += [f for f in r if f['check'] not in ('BLACK_FRAMES', 'FROZEN_FRAMES')]   # qc2 video already reports these
+        measures['visual_qa'] = {k: v for k, v in m.items() if k != 'blink_spans'}
+        ran.append(f'visual_qa.py: {len(r)} findings, cuts {m["cuts_measured"][:12]}')
+    if a.audio_hook:
+        import audio_hook as AH
+        r, m = AH.run({'voice': a.voice, 'music': a.music, 'sfx': a.sfx, 'mix': a.mix, 'mp4': a.mp4, 'words': a.words})
+        extra = [f for f in r if f['source'] not in ('audio_qc2.py', 'qc2', 'audio_hook.py')]
+        findings += extra                       # audio_qc2 / loudness already ran above: only NEW detectors are added
+        ran.append(f"audio_hook.py: {', '.join(m['ran'])}; {len(extra)} findings from added detectors")
     findings += human_items(bool(a.mp4), bool(a.mp4 or a.mix or a.voice))
     order = {'ERROR': 0, 'HEURISTIC': 1, 'HUMAN': 2}
     findings.sort(key=lambda f: (order[f['cls']], f['check'], f['t0'] or 0))
@@ -389,6 +420,11 @@ def parser():
     ap.add_argument('--ring-track', help='expected ring track (template/scripts/lab/overlay-ring-track.mts) for overlay_flicker')
     ap.add_argument('--ring-player', default='ALL')
     ap.add_argument('--floor-spans', help='spans.json for qc-floor-flicker (frozen spans, shots, cuts)')
+    ap.add_argument('--bb', action='store_true', help='S2: run bb_checks.py on --play')
+    ap.add_argument('--narration-words'); ap.add_argument('--edit-map'); ap.add_argument('--map-play')
+    ap.add_argument('--visual-qa', action='store_true', help='S2: run visual_qa.py on --mp4')
+    ap.add_argument('--clean'); ap.add_argument('--srt')
+    ap.add_argument('--audio-hook', action='store_true', help='S2: run audio_hook.py (new audio detectors)')
     ap.add_argument('--name'); ap.add_argument('--out', required=True)
     return ap
 
