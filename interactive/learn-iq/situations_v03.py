@@ -524,3 +524,117 @@ S({'scenario_id': 'WW-05-floppy-mismatch', 'mode': 'wwyd', 'episode': '027', 'pl
        opt('three', 'Shoot the three over him', 'wrong', [['next_shot', 'O2']], 'The big is closing; the drive is the mismatch.', ghost=['shot', 'O2']),
        opt('back', 'Pass back to O1', 'wrong', [['next_pass', 'O2', 'O1']], 'That throws the mismatch away.', ghost=['pass', 'O2', 'O1'])],
    'explanation': 'When the shot is covered the play is not over: a switch puts a big on the shooter, so attack him.'})
+
+# =============================================================== V03 batch 2 (more episodes)
+for sid, ep, pl, t, exp, diff, sit, concepts, ctx, expl in [
+    ('FA-14-131-baseline-steps-up', '014', 'e2al14-c7-stepup', 3.44, 'O4', 2, '1-3-1: the baseline defender steps up', ['zone-offense', 'high-post'],
+     'O5 caught in the middle of the 1-3-1, pivoted and faced the rim.', 'The baseline defender stepped up to the ball: pass behind him.'),
+    ('FA-15-matchup-short-corner', '023', 'hipost', 3.99, 'O4', 2, 'Matchup zone: high post catch', ['zone-offense', 'high-post'],
+     'The ball is in the high post of the matchup zone.', 'The low defender slid in to protect the rim. Now the short corner is open: high post to short corner.'),
+    ('FA-16-overload-reverse', '039', 'rev', 1.75, 'O1', 2, 'Overload: the zone slides to the ball', ['zone-offense', 'overload'],
+     'The whole zone has slid to the overloaded side.', 'If the whole zone slides to the ball, reverse it: one weak-side defender, a long way to go.'),
+    ('FA-17-runjump-diagonal', '046', 'sw-diag', 4.55, 'O3', 3, 'Run and jump: the rotating defender', ['press-break', 'passing'],
+     'The run and jump comes. Somebody leaves his man to trap.', 'The trap comes and a defender runs to a new man. While he runs, someone is open: the quick diagonal pass forward.'),
+    ('FA-18-matchup-no-balance', '053', 'pen-bad', 6.03, 'O4', 2, '2-3 matchup: no recovery after the drive', ['zone-defense', 'rotations'],
+     'After a drive into the matchup zone.', 'No recovery: after the drive the balance is gone, and the skip is open.')]:
+    S({'scenario_id': sid, 'mode': 'find', 'episode': ep, 'play': pl, 't': t, 'expect': exp, 'situation': sit, 'difficulty': diff,
+       'concepts': concepts, 'context': ctx, 'prompt': FIND_PROMPT, 'explanation': expl})
+
+for sid, ep, pl, t, exp, diff, sit, concepts, ctx, cond, expl in [
+    ('PV-13-122-kick-short', '043', 'c5-kick', 5.09, 'O1', 2, '1-2-2 zone: the kick-out', ['zone-defense', 'closeouts'],
+     'The ball comes out of the high-low area.', 'the other lane is open, but the play swings it to the side the closeout cannot reach in time',
+     'High-low pass: the low defender meets it. Kick-out: the nearest wing closes out short.'),
+    ('PV-14-box-reverse', '033', 'overload-rev', 4.53, 'O4', 3, 'Box-and-one: the box shifts', ['zone-offense', 'overload'],
+     'The overload has been taken away: the box shifted.', 'it is open, but reversing the ball attacks the side the box left',
+     "If the box shifts and takes it away, don't force it. Reverse the ball."),
+    ('PV-15-press-outlet', '011', 'c5-reverse', 3.31, 'O4', 2, '2-2-1 press: move it before it settles', ['press-break', 'passing'],
+     'The ball went to one side and the whole press shifted with it.', 'it is safe, but the backward pass to the outlet sets up the lateral reversal',
+     'A backward pass to the outlet, then lateral: the weak side catches and the far lane opens.'),
+    ('PV-16-trap-middle', '036', 'c7-attack', 6.86, 'O5', 2, 'Half-court trap: catch in the middle', ['press-break', 'passing'],
+     'The ball escaped the trap to the middle.', 'it is open, but the inside pass attacks the rim before the zone recovers',
+     'Catch in the middle, turn to the rim. Drive and kick. One more pass if the help arrives.')]:
+    S({'scenario_id': sid, 'mode': 'pass', 'episode': ep, 'play': pl, 't': t, 'expect': exp, 'situation': sit, 'difficulty': diff,
+       'concepts': concepts, 'context': ctx, 'prompt': PASS_PROMPT, 'acceptable_condition': cond, 'explanation': expl})
+
+S({'scenario_id': 'SP-08-overload-131', 'mode': 'spacing', 'episode': '039', 'play': 'o131', 't': 2.0, 'movers': ['O1', 'O2'],
+   'situation': 'Overload alignment vs the zone', 'difficulty': 3, 'concepts': ['zone-offense', 'overload', 'spacing'], 'prompt': SPACE_PROMPT,
+   'context': 'The highlighted attackers drifted out of position. Put them where the play has them.',
+   'explanation': 'The overload puts more attackers than defenders on one side, while the far wing keeps the weak-side defender honest.'})
+S({'scenario_id': 'SP-09-t2-recognition', 'mode': 'spacing', 'episode': '042', 'play': 'recog', 't': 1.0, 'movers': ['O4', 'O5'],
+   'situation': 'Spacing against the triangle-and-two', 'difficulty': 2, 'concepts': ['zone-offense', 'spacing'], 'prompt': SPACE_PROMPT,
+   'context': 'The highlighted attackers drifted out of position. Put them where the play has them.',
+   'explanation': 'Against the triangle-and-two, the other three must create: keep the corners and the baseline filled so three defenders cannot cover everything.'})
+
+S({'scenario_id': 'DR-09-rotate-up', 'mode': 'defense', 'episode': '009', 'play': 'base-rot', 'at': ['mark', 'kick'], 'before': 0.0,
+   'situation': 'Baseline drive: the rotation behind the low man', 'difficulty': 2, 'concepts': ['rotations', 'help-defense'],
+   'context': 'The low man stopped the baseline drive and the ball is kicked to the far corner.', 'prompt': 'Who rotates up to take the wing O3?',
+   'options': [
+       opt('x1', 'X1 rotates up from the top', 'best', rot('X1', 'O3', 'q', 'q+2.8', 2.0, 1.8), 'Yes. The others rotate, and talk: X1 rotates up and takes the wing.'),
+       opt('x3', 'X3 stays on the wing', 'wrong', rot('X3', 'O3', 'q', 'q+2.8', 0.0, 1.8), 'X3 is the one closing out to the corner.', ghost=['move', 'X3', 'O3']),
+       opt('x4', 'X4 leaves the drive to run there', 'wrong', rot('X4', 'O3', 'q', 'q+2.8', 2.0, 1.8), 'X4 is stopping the driver.', ghost=['move', 'X4', 'O3'])],
+   'explanation': 'The low man stops the drive. The others rotate, and talk. Five players, one defense.'})
+S({'scenario_id': 'DR-10-rescreen-tag', 'mode': 'defense', 'episode': '031', 'play': 'rescreen', 'at': ['mark', 'late'], 'before': 0.0,
+   'situation': 'Switching defense: the re-screen', 'difficulty': 3, 'concepts': ['switching', 'help-defense'],
+   'context': 'A re-screen from a new angle. The two defenders must talk again, and one of them is late.', 'prompt': 'Who tags the roller?',
+   'options': [
+       opt('x3', 'X3, the low man', 'best', rot('X3', 'O5', 'q', 'q+2.0', 2.0, 2.0), 'Yes. The low man has to tag the roller, and the corner is free.'),
+       opt('x2', 'X2 from the far corner', 'wrong', rot('X2', 'O5', 'q', 'q+2.0', 2.0, 2.0), 'X2 stays home.', ghost=['move', 'X2', 'O5']),
+       opt('x4', 'X4 from the wing', 'wrong', rot('X4', 'O5', 'q', 'q+2.0', 2.0, 2.0), 'X4 stays with the shooter at the wing.', ghost=['move', 'X4', 'O5'])],
+   'explanation': 'When the switch back is late, the low man tags the roller; that is what frees the corner for the offense.'})
+S({'scenario_id': 'DR-11-short-roll-stepup', 'mode': 'defense', 'episode': '034', 'play': 'r2', 'at': ['mark', 'p_short_c'], 'before': 0.0,
+   'situation': 'Defending the short roll', 'difficulty': 2, 'concepts': ['short-roll', 'help-defense'],
+   'context': 'O5 catches on the short roll behind the blitz: four on three.', 'prompt': 'Who steps up to the short roller?',
+   'options': [
+       opt('x4', 'X4, the low man', 'best', rot('X4', 'O5', 'q-0.5', 'q+0.9', 1.5, 2.2), 'Yes. The low man steps up, and that opens the dump-off behind him.'),
+       opt('x3', 'X3 from the corner', 'wrong', rot('X3', 'O5', 'q-0.5', 'q+0.9', 1.5, 2.2), 'X3 stays home in the corner.', ghost=['move', 'X3', 'O5']),
+       opt('x2', 'X2 from the far corner', 'wrong', rot('X2', 'O5', 'q-0.5', 'q+0.9', 1.5, 2.2), 'X2 is too far away.', ghost=['move', 'X2', 'O5'])],
+   'explanation': 'Behind a blitz the low man must step up to the short roll; the offense then reads him (dump-off or kick).'})
+
+S({'scenario_id': 'CM-10-overrun', 'mode': 'coach', 'episode': '016', 'play': 'm-overrun', 'at': ['mark', 'arrive'], 'before': 0.0,
+   'situation': 'Closeouts: arriving too fast', 'difficulty': 1, 'concepts': ['closeouts'], 'context': 'Skip pass, closeout.', 'prompt': COACH_PROMPT,
+   'options': [
+       opt('overrun', 'X3 overruns the shooter and O3 drives right past him', 'best',
+           [['moves', 'O3', 'catch', 'shot', 3.0], ['dist_gt', 'X3', 'O3', 'shot', 3.0]], 'Yes. Overrunning the shooter: he drives right past you.'),
+       opt('late', 'X3 arrives late and O3 shoots right away', 'wrong', [['static', 'O3', 'catch', 'shot', 1.0]], 'O3 does not shoot right away; he drives.'),
+       opt('stop', 'X3 stops the drive but fouls', 'wrong', [['dist_lt', 'X3', 'O3', 'shot', 1.5]], 'X3 is nowhere near the drive.')],
+   'explanation': 'Arrive too fast and the shooter drives past you; arrive low, under control, with your weight back.'})
+S({'scenario_id': 'CM-11-no-rim', 'mode': 'coach', 'episode': '038', 'play': 'm-norim', 'at': ['mark', 'pass'], 'before': 0.1,
+   'situation': 'Transition defense: the basket', 'difficulty': 1, 'concepts': ['transition-defense'], 'context': 'The defense is running back.', 'prompt': COACH_PROMPT,
+   'options': [
+       opt('rim', 'Nobody is protecting the basket when the ball goes ahead to O5', 'best',
+           [['next_pass', 'O1', 'O5']] + [['dist_gt', x, 'rim', 'q', 3.0] for x in ('X1', 'X2', 'X3', 'X4', 'X5')],
+           'Yes. Nobody protecting the basket. The first one back takes the rim.'),
+       opt('double', 'Two defenders stop the ball and leave a runner', 'wrong', [['dist_lt', 'X2', 'O1', 'q', 2.0]], 'Only one defender is near the ball.'),
+       opt('drive', 'O1 beats his man off the dribble', 'wrong', [['next_layup', 'O1']], 'O1 passes ahead.')],
+   'explanation': 'In transition the first defender back takes the rim; then stop the ball, then match up.'})
+S({'scenario_id': 'CM-12-zone-double', 'mode': 'coach', 'episode': '002', 'play': 'm-double', 'at': ['mark', 'p_corner'], 'before': 0.1,
+   'situation': '2-3 zone: two on one by accident', 'difficulty': 2, 'concepts': ['zone-defense'], 'context': 'The ball is on the wing of the 2-3.', 'prompt': COACH_PROMPT,
+   'options': [
+       opt('double', 'X4 joins X2 on the wing, and the corner O4 is left open', 'best',
+           [['dist_lt', 'X2', 'O2', 'q', 1.6], ['dist_lt', 'X4', 'O2', 'q', 3.2], ['dist_gt', 'X4', 'O4', 'q', 3.2], ['open', 'O4', 'q', 3.5]],
+           'Yes. Two defenders on the same player, by accident. One takes the ball, one holds the area.'),
+       opt('top', 'X1 leaves O1 open at the top', 'wrong', [['open', 'O1', 'q', 3.0]], 'X1 is with O1.'),
+       opt('rim', 'The low defenders leave the rim', 'wrong', [['dist_gt', 'X3', 'rim', 'q', 3.0]], 'X3 holds the rim.')],
+   'explanation': 'Unless it is a called trap, one defender takes the ball and one holds the area.'})
+
+S({'scenario_id': 'PP-11-short-roll-dump', 'mode': 'predict', 'episode': '034', 'play': 'r2', 'at': ['mark', 'p_short_c'], 'before': -0.3,
+   'situation': 'Short roll: read the low man', 'difficulty': 2, 'concepts': ['short-roll', 'passing'],
+   'context': 'O5 has the ball on the short roll. The low man steps up.', 'prompt': PRED_PROMPT, 'options': [
+       opt('dump', 'Dump-off to O4 behind the low man', 'best', [['next_pass', 'O5', 'O4']], 'Yes. The low man steps up: dump-off.', ghost=['pass', 'O5', 'O4']),
+       opt('shot', 'O5 shoots the floater', 'wrong', [['next_shot', 'O5']], 'The low man is there; the pass is behind him.', ghost=['shot', 'O5']),
+       opt('back', 'O5 passes back to O1', 'wrong', [['next_pass', 'O5', 'O1']], 'That throws away the four on three.', ghost=['pass', 'O5', 'O1'])],
+   'explanation': 'The short roller reads the low man: if he steps up, the dump-off is open.'})
+S({'scenario_id': 'PP-12-rescreen-corner', 'mode': 'predict', 'episode': '031', 'play': 'rescreen', 'at': ['mark', 'p_skip'], 'before': 0.3,
+   'situation': 'After the re-screen tag', 'difficulty': 2, 'concepts': ['switching', 'passing'],
+   'context': 'The low man has tagged the roller.', 'prompt': PRED_PROMPT, 'options': [
+       opt('corner', 'O1 skips it to O3 in the free corner', 'best', [['next_pass', 'O1', 'O3']], 'Yes. The low man tagged the roller, and the corner is free.', ghost=['pass', 'O1', 'O3']),
+       opt('roll', 'O1 forces it to the roller', 'wrong', [['next_pass', 'O1', 'O5']], 'The tag is on the roller.', ghost=['pass', 'O1', 'O5']),
+       opt('shot', 'O1 pulls up', 'wrong', [['next_shot', 'O1']], 'He finds the corner.', ghost=['shot', 'O1'])],
+   'explanation': 'Every tag leaves someone: when the low man tags the roller, the corner is free.'})
+S({'scenario_id': 'PP-13-swing-after-rotation', 'mode': 'predict', 'episode': '009', 'play': 'base-rot', 'at': ['mark', 'swing'], 'before': 0.5,
+   'situation': 'After the kick-out: the swing', 'difficulty': 1, 'concepts': ['rotations', 'passing'],
+   'context': 'The defense rotated after the kick to the corner.', 'prompt': PRED_PROMPT, 'options': [
+       opt('swing', 'O4 swings the ball to O3 on the wing', 'best', [['next_pass', 'O4', 'O3']], 'Yes. The ball keeps moving; the defense must rotate again.', ghost=['pass', 'O4', 'O3']),
+       opt('shot', 'O4 shoots over the closeout', 'wrong', [['next_shot', 'O4']], 'He swings it.', ghost=['shot', 'O4']),
+       opt('drive', 'O4 drives baseline', 'wrong', [['next_layup', 'O4']], 'He swings it.', ghost=['drive', 'O4'])],
+   'explanation': 'After the first rotation the swing pass tests the next one: the defense rotates up and talks.'})
