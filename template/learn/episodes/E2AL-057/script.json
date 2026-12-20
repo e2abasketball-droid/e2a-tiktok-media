@@ -239,5 +239,11 @@
    "tag:calm, confident, authoritative coaching tone",
    "Two on top. One in the middle. Two at home. Move on every pass, and finish with the rebound. E2A Learn. More than a game."
   ]
- ]
+ ],
+ "v3": {
+  "note": "V3 (owner review 20 Dec 2026): line 24 is spoken from ONE patch generation (patch_v3.json, _voice_v3.py); \"lines\" keeps the original take text because _voice.py checks it against the take words.",
+  "lines": {
+   "24": "Short corner: the middle plays the ball, the low stays in the corner, and the rim is never empty."
+  }
+ }
 }

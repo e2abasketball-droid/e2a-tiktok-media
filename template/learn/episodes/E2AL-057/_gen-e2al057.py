@@ -397,8 +397,10 @@ def build(words, voice, music=None):
     ms5 = M['c5-short']
     t0, t1 = t1, chc(25)
     mov('05-short', t0, t1, 'c5-short', ms5['p_short'] - 0.9, ms5['behind'] + 0.8, CAM_CLOSE, rate=0.7, lead=0.1,
-        ov=[ring('X4', W(24, 'low') - 0.1, t1, GOLD, 1.0, True), protect(W(24, 'rim') - 0.2, t1, ('X3', 'X5'))],
-        scr=seq([('X4', 'PLAYS THE BALL', W(24, 'plays') - 0.1, t1, 'gold'), ('X5', 'BEHIND HIM', W(24, 'stays') - 0.1, t1, 'gold'),
+        # V3 (owner review 20 Dec 2026): the MIDDLE plays the short corner, the low stays with the corner shooter
+        ov=[ring('X5', W(24, 'middle') - 0.1, t1, GOLD, 1.05, True), route('X5', ms5['p_short'], ms5['behind'], W(24, 'middle'), t1, GOLD, True),
+            protect(W(24, 'rim') - 0.2, t1, ('X3',))],
+        scr=seq([('X5', 'THE MIDDLE PLAYS THE BALL', W(24, 'plays') - 0.1, t1, 'gold'), ('X4', 'STAYS IN THE CORNER', W(24, 'stays') - 0.1, t1, 'gold'),
                  ('X3', 'THE RIM', W(24, 'rim') - 0.1, t1, 'gold')]))
     badge(t0, t1, 'SHORT CORNER')
     cut['ch6'] = t1

@@ -1,0 +1,5 @@
+ok   [e2al57-c5-good] O4→O1 overhead 3.598-4.38: apex 2.37 m at 3.91s
+ok   [e2al57-c7-skip] O3→O2 overhead 1-1.782: apex 2.36 m at 1.32s
+ok   [e2al57-g3-bad] O3→O2 overhead 3.922-4.704: apex 2.36 m at 4.25s
+ok   [e2al57-g3-good] O3→O2 overhead 3.922-4.704: apex 2.38 m at 4.25s
+53 passes, max apex 2.38 m, 0 above 3.4 m

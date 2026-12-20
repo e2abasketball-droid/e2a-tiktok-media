@@ -15,7 +15,8 @@ ONE rotation system, used by every play of the lesson (coach frame, right side; 
   ball corner  the ball-side LOW (X4) takes the corner (as in the E2A 2-3); X5 RECOVERS DOWN to the ball-side block and
                fronts the post; weak low (X3) at the rim; ball-side top (X2) sinks to cut the pass back to the wing;
                weak top (X1) fills the high post that X5 left.
-  short corner X4 plays the ball, X5 behind him on the ball-side post, X3 rim, X2 elbow, X1 high post.
+  short corner (E2AL-057 V3, owner 20 Dec 2026) X5 plays the ball, X4 stays with the corner, X3 ball-side rim, X1 sinks
+               into the middle, X2 holds the pass back (episode-local spots: E2AL-057 plays.SHORT_V3; R_SHORT kept for old plays).
   high post    X5 owns it: fronts / denies the flash from the ball side; on a catch X5 plays the ball, the tops dig from
                above, the lows stay home for the high-low (the low on the side of the pass meets it).
   skip pass    wing to wing: the weak top (sunk at the free-throw line) closes out short, everybody slides; X5 crosses

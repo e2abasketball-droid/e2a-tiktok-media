@@ -11,7 +11,8 @@ THE E2A LEARN 2-1-2 RULES (one system; table = zone212.ZONE212_R):
                 ball-side low takes the post; weak low = rim.
   ball corner   the ball-side LOW takes the corner; X5 recovers down to the ball-side block and fronts the post; weak low
                 rim; ball-side top cuts the pass back; weak top fills the high post.
-  short corner  the low plays the ball, X5 behind him, weak low rim.
+  short corner  (V3) X5 plays the ball from the ball-side block, the low stays with the corner, weak low to the
+                ball-side rim, weak top sinks into the middle.
   high post     X5 fronts the flash from the ball side; on a catch X5 pressures, the tops dig, the lows stay home;
                 high-low = the low on that side meets it; baseline cut = the low bodies the cutter, X5 covers the rim.
   reversal/skip everybody moves while the ball is in the air; on a skip the weak top closes out short, X5 crosses.
@@ -155,6 +156,9 @@ CSET = {'O1': 'TOP', 'O2': 'R_WING', 'O3': 'L_WING', 'O4': 'R_CORNER', 'O5': (2.
 CZ = {**CORNER, 'X5': (3.0, 1.8)}   # V2: the post sits outside the lane (2.75, 2.45); X5 fronts it from the baseline side       # the post is on the block: X5 fronts it on the ball (baseline) side
 WING_P = {**WING, 'X4': (3.55, 2.2), 'X5': (1.75, 3.95)}
 WING_HP = {**WING, 'X1': (-0.95, 6.35)}
+# V3 (owner 20 Dec 2026): short corner = the middle plays the ball (between the receiver at (4.1, 0.95) and the rim), the
+# low stays with the corner shooter, the weak low fills the ball-side rim, the weak top sinks into the middle
+SHORT_V3 = {'X1': (0.55, 4.25), 'X2': (3.05, 5.35), 'X3': (0.45, 1.95), 'X4': (5.85, 1.6), 'X5': (3.1, 1.25)}
 X5_DROP = [(2.0, 3.0), (2.03, 2.2), (2.3, 1.82), (2.72, 1.67), CZ['X5']]   # an arc ~0.78 m around the post   # V2: inside-then-under route around the post  # the big is at the high post: the weak top sinks beside him, not onto him
 
 
@@ -207,18 +211,21 @@ def corner(mode):
 
 
 def short():
-    """corner -> short corner: X4 plays the ball, X5 stays behind him (ball-side post), X3 rim, X2 elbow, X1 high post"""
-    p = Play212('e2al57-c5-short', 'E2AL-057 ch5: short corner (low plays the ball, the middle behind him)', concept=C)
+    """corner -> short corner (V3, owner review 20 Dec 2026): the MIDDLE (X5) steps out from the ball-side block and plays
+    the short corner on the pass, arriving between the receiver and the rim (baseline foot down, no straight line to the
+    basket); the ball-side LOW (X4) stays with the corner shooter; X3 slides to the ball-side rim, X1 sinks into the
+    middle, X2 holds the pass back to the wing. Kick-out to the wing: X2 closes out, X4 takes the short corner / block,
+    X5 recovers to the ball-side mid-post."""
+    p = Play212('e2al57-c5-short', 'E2AL-057 ch5: short corner (the middle plays the ball, the low stays in the corner)', concept=C)
     p.start({'O1': 'TOP', 'O2': 'R_WING', 'O3': 'L_WING', 'O4': 'R_CORNER', 'O5': (-2.4, 3.0)}, CORNER, ball='O4')
     p.move('O5', 0.3, [(-0.5, 1.0), (2.6, 0.75), (4.1, 0.95)], 'run', tag='baseline run')
     t = r3(p.m['O5'].t + 0.1)
     c = p.pass_('O4', 'O5', t, fl=0.4, mark='p_short')
-    p.zone(t, {**Z('R_SHORT'), 'X4': (3.55, 1.65)}, catch=c, onball='X4', react={'X4': 0.0, 'X5': 0.0})
-    p.move('O4', r3(c + 0.2), [(6.6, 2.4)], 'adjust')
+    p.zone(t, SHORT_V3, catch=c, onball='X5', react={'X5': 0.0, 'X4': 0.05, 'X3': 0.05})
     p.mark('behind', r3(c + 0.7))
     tb = r3(c + 1.8)
     c2 = p.pass_('O5', 'O2', tb, mark='p_out')
-    p.zone(tb, {**WING, 'X4': (3.9, 2.0), 'X5': (1.8, 3.6)}, catch=c2, onball='X2')
+    p.zone(tb, {**WING, 'X4': (3.9, 1.85), 'X5': (2.1, 3.5)}, catch=c2, onball='X2')
     return reg(p, end=c2 + 1.6)
 
 

@@ -1,0 +1,109 @@
+{
+ "text": "Short corner: the middle plays the ball, the low stays in the corner, and the rim is never empty.",
+ "words": [
+  {
+   "text": "Short",
+   "start": 0.24,
+   "end": 0.48
+  },
+  {
+   "text": "corner:",
+   "start": 0.56,
+   "end": 1.2
+  },
+  {
+   "text": "the",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "text": "middle",
+   "start": 1.6,
+   "end": 1.84
+  },
+  {
+   "text": "plays",
+   "start": 2,
+   "end": 2.16
+  },
+  {
+   "text": "the",
+   "start": 2.2,
+   "end": 2.24
+  },
+  {
+   "text": "ball,",
+   "start": 2.32,
+   "end": 2.76
+  },
+  {
+   "text": "the",
+   "start": 2.96,
+   "end": 3.04
+  },
+  {
+   "text": "low",
+   "start": 3.12,
+   "end": 3.36
+  },
+  {
+   "text": "stays",
+   "start": 3.44,
+   "end": 3.68
+  },
+  {
+   "text": "in",
+   "start": 3.76,
+   "end": 3.84
+  },
+  {
+   "text": "the",
+   "start": 3.88,
+   "end": 3.92
+  },
+  {
+   "text": "corner,",
+   "start": 4,
+   "end": 4.48
+  },
+  {
+   "text": "and",
+   "start": 4.64,
+   "end": 4.72
+  },
+  {
+   "text": "the",
+   "start": 4.8,
+   "end": 4.88
+  },
+  {
+   "text": "rim",
+   "start": 4.96,
+   "end": 5.36
+  },
+  {
+   "text": "is",
+   "start": 5.44,
+   "end": 5.76
+  },
+  {
+   "text": "never",
+   "start": 5.84,
+   "end": 6.16
+  },
+  {
+   "text": "empty.",
+   "start": 6.24,
+   "end": 6.88
+  }
+ ],
+ "generation": {
+  "flow": "qTc0tCaDjo8WYO2uwK8W",
+  "node": "83DN90ZcH94C1KMYbJZ2",
+  "generation": "v6ImZgh0DmVDosRY1yeP",
+  "credits": 62.5,
+  "voice": "9rR45HW0vcBmpCbkc4m9",
+  "model": "eleven_v4",
+  "prompt": "[calm, clear coaching tone] Short corner: the middle plays the ball, the low stays in the corner, and the rim is never empty."
+ }
+}
