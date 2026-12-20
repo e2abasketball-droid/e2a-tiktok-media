@@ -73,5 +73,14 @@ L=[
 [S,"Occupy useful spaces. Keep your passing angles. React to penetration. Read the help. Stay balanced. Create the advantage, and keep it."],
 ['tag:calm, warm, confident',"E2A Learn. More than a game."],
 ]
-json.dump({'id':'E2AL-007','title':'European Spacing Principles','note':'E2A Learn 007. ONE continuous Nathaniel take (eleven_v4, no voice settings). Chapter titles are on the cards, not spoken. The edit generator finds each line by its index.','lines':L},open('script.json','w'),indent=1)
-print(len(L), sum(len(x[1].split()) for x in L))
+# ---------------------------------------------------------------- V4 (owner review 16 Dec 2026)
+# The original 60 lines come from the ONE 8 Dec take (never regenerated). V4 replaces / inserts 13 lines that come from ONE
+# new Nathaniel take (patch_v4.json, 1,023 cr). src = ['orig', k] (index in the 8 Dec script) or ['v4', j] (patch line).
+P = json.load(open('patch_v4.json'))['lines']
+V4 = [('orig', k) for k in range(0, 3)] + [('v4', 0)] + [('orig', k) for k in range(4, 15)] + [('v4', 1)] + \
+     [('orig', k) for k in range(16, 22)] + [('v4', 2), ('v4', 3), ('v4', 4), ('orig', 23)] + [('v4', j) for j in range(5, 11)] + \
+     [('orig', k) for k in range(27, 42)] + [('v4', 11)] + [('orig', k) for k in range(43, 55)] + [('v4', 12)] + [('orig', k) for k in range(56, 60)]
+L4 = [list(L[k]) if src == 'orig' else list(P[k]) for src, k in V4]
+assert len(L4) == 65 and L4[24][1].startswith('Scenario A') and L4[47][1].startswith("When the wing") and L4[60][1].startswith('Baseline drive. The ball-side')
+json.dump({'id':'E2AL-007','title':'European Spacing Principles','note':'E2A Learn 007. ONE continuous Nathaniel take (eleven_v4, no voice settings). Chapter titles are on the cards, not spoken. The edit generator finds each line by its index.','lines':L4,'src':[list(x) for x in V4],'lines_v3':L},open('script.json','w'),indent=1)
+print(len(L4), sum(len(x[1].split()) for x in L4))
