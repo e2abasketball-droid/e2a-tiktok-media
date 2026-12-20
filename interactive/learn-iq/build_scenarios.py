@@ -11,8 +11,13 @@ The build refuses to write if any tactical check (validate()) fails.
 """
 import argparse, bisect, hashlib, json, math, os, sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import iq_lib  # noqa: E402
+import modes_v03  # noqa: E402
+import situations_v03  # noqa: E402
+
 RIM = (0.0, 1.575)
-FPS = 30
+FPS = 15   # V03: 15 fps keeps the single offline file small (the player interpolates)
 # Episode -> media branch whose props are the source of the CURRENT master (last merged masters PR, see registry).
 SOURCE_BRANCH = {'004': 'claude/project-thread-cwbw97', '007': 'claude/project-thread-41dscu',
                  '020': 'claude/project-thread-vquqju', '038': 'claude/project-thread-3wfnbj',
@@ -194,6 +199,14 @@ QUESTIONS = [
           'feedback': 'Then nobody protects the basket and O1 walks in. The basket comes first.'}],
      'source_line': 'E2AL-038: "His job: protect the basket, and buy time... Fake at the ball, then drop. Commit too soon, and one pass makes it a layup."'},
 ]
+
+
+V02_CONCEPTS = {'IQ-01': ['pnr-reads', 'pnr-drop'], 'IQ-02': ['pnr-reads', 'pnr-blitz', 'short-roll'],
+                'IQ-02b': ['short-roll', 'pnr-reads'], 'IQ-03': ['help-defense', 'drive-and-kick'],
+                'IQ-03b': ['help-defense', 'drive-and-kick'], 'IQ-04': ['closeouts'], 'IQ-05': ['transition-defense'],
+                'IQ-06': ['dho'], 'IQ-07': ['dho', 'switching'], 'IQ-08': ['dho'], 'IQ-09': ['pnr-reads', 'spain-pnr'],
+                'IQ-10': ['pnr-reads', 'spain-pnr'], 'IQ-11': ['zone-offense', 'high-post'], 'IQ-12': ['zone-offense', 'skip-pass'],
+                'IQ-13': ['transition-defense']}
 
 
 def pos(tr, t):
@@ -387,68 +400,139 @@ def validate(q, play):
     return errs
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('--props-dir', required=True)
-    ap.add_argument('--selftest', action='store_true')
-    ap.add_argument('--out', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), 'scenarios.json'))
-    a = ap.parse_args()
-    plays, questions, problems = {}, [], []
+def play_entry(key, ep, p):
+    pids = [pl['id'] for pl in p['players']]
+    ys = [pt[2] for tr in p['tracks'].values() for pt in tr]
+    full = max(ys) > 14.5
+    return {'play_id': key, 'title': p.get('title', key), 'episode': f'E2AL-{ep}',
+            'source': f'{SOURCE_BRANCH.get(ep, "media branch of the current master (see E2A_LEARN_REGISTRY.json)")}:'
+                      f'template/learn/episodes/E2AL-{ep}/e2al{ep}.props.json',
+            'sha256': hashlib.sha256(json.dumps(p, sort_keys=True).encode()).hexdigest()[:16],
+            'duration': p['duration'], 'fps': FPS,
+            'view': {'y1': round(min(28.0, max(ys) + 1.5), 1) if full else 14.0, 'full': full},
+            'players': [{'id': pl['id'], 'team': pl['team']} for pl in p['players']],
+            'frames': sample(p, pids)}
+
+
+def load_play(props_dir, cache, ep, pid):
+    if ep not in cache:
+        cache[ep] = iq_lib.load_episode(props_dir, ep)
+    return cache[ep], cache[ep]['plays'][pid]
+
+
+def build_all(props_dir):
+    """Returns (questions, plays, problems, v03_items_with_play) - every item validated against its play."""
+    cache, plays, questions, problems, v03 = {}, {}, [], [], []
     for q in QUESTIONS:
         ep = q['episode']
-        e = json.load(open(os.path.join(a.props_dir, f'{ep}.json')))
-        e = e.get('episode', e)
-        p = e['plays'][q['play']]
+        e, p = load_play(props_dir, cache, ep, q['play'])
         key = f'E2AL-{ep}/{q["play"]}'
         t_ev = event_time(p, q['event'])
         qq = {k: v for k, v in q.items() if k not in ('event', 'ask_before')}
         qq['tells'] = [list(x) for x in q.get('tells', [])]
         qq['t_question'] = round(t_ev - q['ask_before'], 3)
         qq['stem_play'] = key
+        qq['mode'] = 'wwyd'
+        qq['concepts'] = V02_CONCEPTS[q['scenario_id'].split('-')[0] + '-' + q['scenario_id'].split('-')[1]]
+        qq['explanation'] = next(o['feedback'] for o in q['options'] if o['correct'])
+        mt, txt = iq_lib.narration_at(e, q['play'], qq['t_question'])
+        qq['source'] = {'episode': f'E2AL-{ep}', 'play': q['play'], 't_play': qq['t_question'], 'master_time_s': mt,
+                        'narration': txt}
         for o in qq['options']:
             o['branch_play'] = key if o['correct'] else None
+            o['grade'] = 'best' if o['correct'] else 'wrong'
         errs = validate(qq, p)
         problems += [f'{q["scenario_id"]}: {x}' for x in errs]
         questions.append(qq)
-        if key not in plays:
-            pids = [pl['id'] for pl in p['players']]
-            ys = [pt[2] for tr in p['tracks'].values() for pt in tr]
-            full = max(ys) > 14.5
-            plays[key] = {'play_id': key, 'title': p.get('title', key), 'episode': f'E2AL-{ep}',
-                          'source': f'{SOURCE_BRANCH.get(ep, "?")}:template/learn/episodes/E2AL-{ep}/e2al{ep}.props.json',
-                          'sha256': hashlib.sha256(json.dumps(p, sort_keys=True).encode()).hexdigest()[:16],
-                          'duration': p['duration'], 'fps': FPS,
-                          'view': {'y1': round(max(ys) + 1.5, 1) if full else 14.0, 'full': full},
-                          'players': [{'id': pl['id'], 'team': pl['team']} for pl in p['players']],
-                          'frames': sample(p, pids)}
-    if a.selftest:
-        # every flipped answer (another option marked correct) must be caught by validate()
-        missed = []
-        for q in questions:
-            ep = q['stem_play'].split('/')[0][5:]
-            e = json.load(open(os.path.join(a.props_dir, f'{ep}.json'))); e = e.get('episode', e)
-            p = e['plays'][q['stem_play'].split('/', 1)[1]]
-            for k, o in enumerate(q['options']):
-                if o['correct']:
-                    continue
-                f = json.loads(json.dumps(q))
-                for j, oo in enumerate(f['options']):
-                    oo['correct'] = (j == k)
-                if not validate(f, p):
-                    missed.append(f'{q["scenario_id"]}:{o["id"]}')
-        print('selftest: flipped answers not caught:', missed or 'none')
-        if missed:
-            sys.exit(2)
+        plays.setdefault(key, play_entry(key, ep, p))
+    for spec in situations_v03.SPECS:
+        ep = spec['episode']
+        e, p = load_play(props_dir, cache, ep, spec['play'])
+        key = f'E2AL-{ep}/{spec["play"]}'
+        try:
+            item = modes_v03.build(spec, e, p)
+            errs = modes_v03.verify(item, p)
+        except Exception as ex:  # a broken spec is a validation failure, not a crash
+            item, errs = dict(spec), [f'build error: {ex!r}']
+        item['stem_play'] = key
+        item['branch_play'] = key
+        item['status'] = 'CANDIDATE - REVIEW_REQUIRED (coach)'
+        problems += [f'{spec["scenario_id"]}: {x}' for x in errs]
+        questions.append(item)
+        v03.append((item, p))
+        plays.setdefault(key, play_entry(key, ep, p))
+    # duplicates / ambiguity across the whole bank
+    seen_id, seen_moment, seen_prompt_moment = set(), {}, set()
+    for q in questions:
+        if q['scenario_id'] in seen_id:
+            problems.append(f'{q["scenario_id"]}: duplicate scenario_id')
+        seen_id.add(q['scenario_id'])
+        mk = (q['mode'], q['stem_play'], round(q.get('t_question', -1) * 2) / 2)
+        if mk in seen_moment:
+            problems.append(f'{q["scenario_id"]}: duplicate of {seen_moment[mk]} (same mode, play and moment)')
+        seen_moment[mk] = q['scenario_id']
+    return questions, plays, problems, v03
+
+
+def selftest(questions, props_dir, v03):
+    """V02: every flipped answer must be caught. V03: every corruption of a built item must be caught by verify()."""
+    missed, total = [], 0
+    cache = {}
+    for q in questions:
+        if q.get('mode') != 'wwyd' or 'side' not in q:
+            continue
+        ep = q['stem_play'].split('/')[0][5:]
+        _, p = load_play(props_dir, cache, ep, q['stem_play'].split('/', 1)[1])
+        for k, o in enumerate(q['options']):
+            if o['correct']:
+                continue
+            f = json.loads(json.dumps(q))
+            for j, oo in enumerate(f['options']):
+                oo['correct'] = (j == k)
+            total += 1
+            if not validate(f, p):
+                missed.append(f'{q["scenario_id"]}:{o["id"]}')
+    per_mode = {}
+    for item, p in v03:
+        for name, bad in modes_v03.corruptions(item, p):
+            total += 1
+            per_mode.setdefault(item['mode'], [0, 0])[0] += 1
+            if not modes_v03.verify(json.loads(json.dumps(bad)), p):
+                missed.append(f'{item["scenario_id"]}:{name}')
+                per_mode[item['mode']][1] += 1
+    return total, missed, per_mode
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--props-dir', required=True)
+    ap.add_argument('--selftest', action='store_true')
+    ap.add_argument('--out', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), 'scenarios.json'))
+    a = ap.parse_args()
+    questions, plays, problems, v03 = build_all(a.props_dir)
     if problems:
         print('VALIDATION FAILED:'); [print('  ' + x) for x in problems]
         sys.exit(1)
-    doc = {'schema': 'e2a.interactive.scenario/v1+learn', 'status': 'CANDIDATE (coach review pending)',
+    if a.selftest:
+        total, missed, per_mode = selftest(questions, a.props_dir, v03)
+        print(f'selftest: {total} corrupted/flipped answers, undetected: {missed or "none"}')
+        print('  per mode (corruptions, undetected):', {k: tuple(v) for k, v in sorted(per_mode.items())})
+        if missed:
+            sys.exit(2)
+    counts = {}
+    for q in questions:
+        counts[q['mode']] = counts.get(q['mode'], 0) + 1
+    doc = {'schema': 'e2a.interactive.scenario/v1+learn', 'version': 'V03', 'status': 'CANDIDATE (coach review pending)',
            'coords': 'Learn engine metres: basket (0,1.575), y from the endline',
+           'modes': [{'id': m, 'title': modes_v03.MODE_TITLES[m], 'count': counts.get(m, 0)} for m in modes_v03.MODES],
+           'thresholds': {'pass_lane_clear_m': iq_lib.PASS_LANE_CLEAR, 'pass_lane_skip_end_m': iq_lib.PASS_LANE_SKIP_END,
+                          'pass_receiver_open_m': iq_lib.PASS_RECEIVER_OPEN, 'find_tolerance_m': iq_lib.FIND_TOLERANCE,
+                          'find_margin_m': iq_lib.FIND_MARGIN, 'spacing_good_m': iq_lib.SPACING_GOOD},
            'questions': questions, 'plays': plays}
     json.dump(doc, open(a.out, 'w'), separators=(',', ':'))
-    print(f'OK {len(questions)} questions, {len(plays)} plays -> {a.out} ({os.path.getsize(a.out) // 1024} KB)')
-    for q in questions:
-        print(f'  {q["scenario_id"]:24s} t_q={q["t_question"]:5.2f}  {q["stem_play"]}')
+    print(f'OK {len(questions)} situations, {len(plays)} plays, {len({q["episode"] for q in questions})} episodes '
+          f'-> {a.out} ({os.path.getsize(a.out) // 1024} KB)')
+    print('  per mode:', {m: counts.get(m, 0) for m in modes_v03.MODES})
 
 
 if __name__ == '__main__':
