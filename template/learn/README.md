@@ -34,3 +34,10 @@ Reglas de balón, táctica y edición con sus auditorías y opciones opt-in: [QU
 - **Live dribble owns the arms**: `Play.write()` sets `dribbleGuard: true` (opt-in in `src/t3d/realism-v3-3/library33.ts`). Without it, a catch's 'pocket' arm key (+0.42 s) or a pass's 'pocket' key (−0.3 s) that lands inside a dribble keeps the ball in the chest pocket while the handler moves. In the render that reads as travelling without a bounce.
 - **QC before render**: `python3 learn/tools/ballhandling_audit.py tactical/plays/<ep>-*.json` must report 0 issues (TRAVEL / HAND / SHORT / LAYUP / POCKET).
 - **QC after render**: `npx tsx learn/tools/closeup.mts <props> <out> <shotId> <player> <t0> <t1> 0.0667` renders tracking close-ups of the ball handler, frame by frame. Check every drive.
+
+## Teaching overlay presets (20 Dec 2026, visual lab v1)
+`learn/lib/teach_overlays.py`: drop / blitz / help / closeout / transition presets that compute ov3 overlays (defSep,
+openSpace, ring, passLane, covLink, closeout, shotWindow, groupBand) from the play's tracks and ball events at the read,
+in shot time, plus a validator (unknown players, windows outside the shot or < 0.6 s, anchors off the court). Writes a props
+COPY; never edits a master's props. Tests: `python3 learn/tools/tests/test_teach_overlays.py`. Stills from several props
+with one bundle: `npx tsx learn/tools/stills_multi.mts jobs.json`. Status: lab, not used in any master.
