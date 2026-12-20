@@ -1,0 +1,531 @@
+{
+ "id": "E2AL-051",
+ "title": "How to Attack a 1-2-2 Zone",
+ "version": "V2",
+ "level": "Intermediate",
+ "age": "U14+",
+ "positions": [
+  "guards",
+  "wings",
+  "bigs"
+ ],
+ "concepts": [
+  "zone-attack-principles",
+  "zone-1-2-2"
+ ],
+ "category": "Offensive Systems",
+ "paths": [
+  "zone attack",
+  "point guards",
+  "young players"
+ ],
+ "prerequisites": [
+  "How to Attack a 3-2 Zone (E2AL-008): the differences matter (here the wing takes the corner)",
+  "Catch on the move, feet ready"
+ ],
+ "summary": {
+  "principles": [
+   "Two guards against one top defender.",
+   "Fill the corner and the baseline.",
+   "Catch in the gaps.",
+   "Read the high post.",
+   "Attack the rotation, not the defender."
+  ],
+  "objectives": [
+   "Recognise a half-court 1-2-2 (not the 3-2, not the full-court press).",
+   "Manipulate the top defender and attack the intermediate gaps.",
+   "Give each low defender two problems."
+  ],
+  "player_reads": [
+   "Ball in one slot: the top defender must step up or give a free look; pass to the other slot and the middle behind him thins.",
+   "Dribble into the gap, draw two, pass behind them into the high post.",
+   "Catch in the gap: nobody comes = shoot; the wing steps up = corner; the low steps up = drop it off to the block.",
+   "Ball to the corner: the wing runs all the way down, the top fills the wing, the high post is empty: flash, high-low to the weak-side block.",
+   "Low stays with the post: the short corner catches and scores.",
+   "High-post catch: top stays behind = shoot; a low steps up = bounce pass; wing pinches = corner; weak side sinks = far slot.",
+   "Overload shifts the zone and the weak wing sinks: swing back, skip over the top, long closeout."
+  ],
+  "responsibilities": {
+   "Two guards": "In the slots beside the top defender.",
+   "High post": "Behind the top defender; flash when he drops out to the wing.",
+   "Corner": "Filled so the wing must run all the way down.",
+   "Baseline runner": "Arrives in the short corner; one in the short corner, one at the post."
+  },
+  "common_mistakes": [
+   "Standing still.",
+   "Empty corners: one wing guards two.",
+   "Passing around the outside.",
+   "Forcing the high-post entry.",
+   "Two players on the same baseline spot.",
+   "Ignoring the weak side.",
+   "Taking the first contested shot."
+  ],
+  "defensive_responses": [
+   "1-2-2 (master): top pressures the ball and drops to the high post; two intermediate defenders guard elbows and wings and follow the ball to the corner; two lows stay home.",
+   "Difference with the 3-2 shown earlier: the wing takes the corner and both lows stay home, so the gaps move up (slots, seam between top and wing, high post)."
+  ],
+  "coaching_points": [
+   "No gap is permanently open: they open when the zone moves, and only for a moment.",
+   "Arrive as the pass leaves, catch on the move, face the rim with your feet ready.",
+   "Swing the ball first, and the high-post lane opens.",
+   "Passing around the outside only lets the zone recover."
+  ]
+ },
+ "review_notes_extra": [
+  "Zone naming (1-2-2 vs 3-2) varies between coaches; the master defines this 1-2-2 by its rules (wing takes the corner, lows stay home).",
+  "Drill formats, times and scoring are coaching practice, not stated in the master."
+ ],
+ "coach_guide": {
+  "when": "When an opponent plays a 1-2-2 half-court zone; after E2AL-008 so players can compare the two zones.",
+  "simplify": "2v1 guards vs the top defender (slot-to-slot), then add the high post vs the top and one low.",
+  "harder": "Live 5v5 with the defense alternating 1-2-2 and 3-2 on a call: identify the zone and attack its gaps."
+ },
+ "drills": [
+  {
+   "name": "Two Guards vs the Top 2v1 + High Post",
+   "stage": "Introductory",
+   "objective": "Make the top defender step up or slide, then hit behind him.",
+   "players": "Two guards, high post vs top defender (+ one low later)",
+   "space": "Top half of the half court",
+   "time": "6 min",
+   "organization": "Guards in the slots, high post behind the top defender.",
+   "development": "Ball in one slot: top steps up or the guard shoots. Slot-to-slot passes make him slide; a dribble into the gap draws two and the pass goes behind into the high post.",
+   "rules": [
+    "Three passes maximum before attacking the gap.",
+    "High-post catch facing the rim = 2."
+   ],
+   "corrections": [
+    "Catch, look, pass.",
+    "High post shows two hands, ready to turn."
+   ],
+   "progressions": [
+    "Add a low defender who can step up: bounce pass to the block.",
+    "Add the wings."
+   ],
+   "success": "Eight of ten possessions with a high-post catch or an open slot shot.",
+   "diagram": {
+    "title": "Dribble into the gap, draw two, hit the high post",
+    "players": [
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       -1.4,
+       8.0
+      ],
+      "ball": true
+     },
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       2.6,
+       8.6
+      ],
+      "ball": false
+     },
+     {
+      "id": "4",
+      "team": "O",
+      "at": [
+       0.4,
+       5.2
+      ],
+      "ball": false
+     },
+     {
+      "id": "1",
+      "team": "X",
+      "at": [
+       0.2,
+       7.6
+      ]
+     },
+     {
+      "id": "2",
+      "team": "X",
+      "at": [
+       -2.8,
+       6.4
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "dribble",
+      "pts": [
+       [
+        -2.6,
+        8.8
+       ],
+       [
+        -1.4,
+        8.0
+       ]
+      ]
+     },
+     {
+      "type": "pass",
+      "pts": [
+       [
+        -1.4,
+        8.0
+       ],
+       [
+        0.4,
+        5.2
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-051_drill1.svg"
+  },
+  {
+   "name": "Corner, Short Corner and High-Low 4v3",
+   "stage": "Decision making",
+   "objective": "Give each low defender two problems and use the empty high post.",
+   "players": "Wing, corner, baseline runner, post vs wing, top and low defenders",
+   "space": "Half court",
+   "time": "8-10 min",
+   "organization": "Ball to the corner; the wing defender runs down, the top fills the wing.",
+   "development": "Runner arrives in the short corner, post seals at the block: low stays with the post = short corner scores. The high post flashes into the space the top defender left and looks high-low to the weak-side block.",
+   "rules": [
+    "Two players on the same baseline spot = turnover.",
+    "Correct read and score = 2."
+   ],
+   "corrections": [
+    "One in the short corner, one at the post.",
+    "Flash, catch, face."
+   ],
+   "progressions": [
+    "Add the weak-side low defender.",
+    "Live 5v5."
+   ],
+   "success": "Seven of ten possessions end in a layup or an open shot.",
+   "diagram": {
+    "title": "Corner pass: the low stays with the post, short corner open",
+    "players": [
+     {
+      "id": "3",
+      "team": "O",
+      "at": [
+       -6.4,
+       0.9
+      ],
+      "ball": true
+     },
+     {
+      "id": "5",
+      "team": "O",
+      "at": [
+       -2.4,
+       1.8
+      ],
+      "ball": false
+     },
+     {
+      "id": "4",
+      "team": "O",
+      "at": [
+       -4.2,
+       0.6
+      ],
+      "ball": false
+     },
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       -5.0,
+       6.2
+      ],
+      "ball": false
+     },
+     {
+      "id": "4",
+      "team": "X",
+      "at": [
+       -1.6,
+       2.4
+      ]
+     },
+     {
+      "id": "2",
+      "team": "X",
+      "at": [
+       -5.4,
+       2.6
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "pass",
+      "pts": [
+       [
+        -5.0,
+        6.2
+       ],
+       [
+        -6.4,
+        0.9
+       ]
+      ]
+     },
+     {
+      "type": "cut",
+      "pts": [
+       [
+        2.6,
+        0.6
+       ],
+       [
+        -1.0,
+        0.4
+       ],
+       [
+        -4.2,
+        0.6
+       ]
+      ]
+     },
+     {
+      "type": "pass",
+      "pts": [
+       [
+        -6.4,
+        0.9
+       ],
+       [
+        -4.2,
+        0.6
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-051_drill2.svg"
+  },
+  {
+   "name": "1-2-2 Gaps Game 5v5",
+   "stage": "Competitive / game situation",
+   "objective": "Catch in the gaps and attack the rotation, not the defender.",
+   "players": "5v5",
+   "space": "Half court",
+   "time": "10-12 min",
+   "organization": "Defense plays the master's 1-2-2 rules. Offense: two guards, high post, corner, baseline runner.",
+   "development": "Live to a shot. Points only if the ball was caught in a gap (slot, seam, high post, short corner) during the possession.",
+   "rules": [
+    "Shot without a gap catch = 0.",
+    "First contested shot = coach stops play."
+   ],
+   "corrections": [
+    "Move on every pass.",
+    "Look opposite after every shift."
+   ],
+   "progressions": [
+    "Defense alternates 1-2-2 and 3-2.",
+    "20-second shot clock."
+   ],
+   "success": "Offense wins the 10-possession game.",
+   "diagram": {
+    "title": "Overload, swing, skip: the weak wing has a long closeout",
+    "players": [
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       5.0,
+       6.2
+      ],
+      "ball": true
+     },
+     {
+      "id": "3",
+      "team": "O",
+      "at": [
+       6.4,
+       0.9
+      ],
+      "ball": false
+     },
+     {
+      "id": "4",
+      "team": "O",
+      "at": [
+       4.6,
+       1.0
+      ],
+      "ball": false
+     },
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       1.8,
+       8.8
+      ],
+      "ball": false
+     },
+     {
+      "id": "5",
+      "team": "O",
+      "at": [
+       -5.0,
+       6.2
+      ],
+      "ball": false
+     },
+     {
+      "id": "3",
+      "team": "X",
+      "at": [
+       -1.4,
+       3.8
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "pass",
+      "pts": [
+       [
+        5.0,
+        6.2
+       ],
+       [
+        -5.0,
+        6.2
+       ]
+      ]
+     },
+     {
+      "type": "defense",
+      "pts": [
+       [
+        -1.4,
+        3.8
+       ],
+       [
+        -3.8,
+        5.6
+       ]
+      ],
+      "color": "red"
+     }
+    ]
+   },
+   "diagram_file": "E2AL-051_drill3.svg"
+  }
+ ],
+ "quiz": [
+  {
+   "situation": "Half-court 1-2-2: the ball goes to the corner. Who usually takes it in this zone?",
+   "options": [
+    "A low defender runs out, like the 3-2 shown earlier",
+    "The wing defender runs all the way down; both lows stay home",
+    "The top defender"
+   ],
+   "answer": 1,
+   "why": "Here the wing takes the corner and both lows stay home; the top fills the wing. That long trip for two defenders empties the high post."
+  },
+  {
+   "situation": "Against one top defender, how do you align your guards?",
+   "options": [
+    "One guard straight in front of him",
+    "Two guards in the slots beside him",
+    "Both guards in the corners"
+   ],
+   "answer": 1,
+   "why": "Two guards in the slots: the top defender cannot guard both. He must step up or give a free look, and every slot-to-slot pass makes him slide."
+  },
+  {
+   "situation": "You catch in the gap between the top defender and the wing. The wing defender steps up to you.",
+   "options": [
+    "Shoot",
+    "The corner behind him is open",
+    "Drop it off to the block"
+   ],
+   "answer": 1,
+   "why": "Catch in the gap and read who comes: nobody = shoot; the wing steps up = corner; the low steps up = drop it off to the block."
+  },
+  {
+   "situation": "You catch at the high post of the 1-2-2. A low defender steps up to you.",
+   "options": [
+    "Bounce pass to the block behind him",
+    "Kick to the corner",
+    "Reverse to the far slot"
+   ],
+   "answer": 0,
+   "why": "High-post reads: top stays behind = shoot; a low steps up = bounce pass to the block; wing pinches = corner; weak side sinks = far slot."
+  },
+  {
+   "situation": "You overloaded one side and the weak-side wing defender has sunk into the paint.",
+   "options": [
+    "Keep passing on the strong side",
+    "Swing it back and skip over the top for the long closeout",
+    "Drive into the paint"
+   ],
+   "answer": 1,
+   "why": "That is the rotation you attack: swing back and skip over the top; the sunk wing has a long closeout and the shooter is set."
+  }
+ ],
+ "batch": "batch 4 (V004)",
+ "prereq_ids": [
+  "E2AL-008"
+ ],
+ "chapters": [
+  {
+   "t": 11.9,
+   "title": "RECOGNIZING THE 1-2-2",
+   "tc": "0:11"
+  },
+  {
+   "t": 54.5,
+   "title": "OFFENSIVE ALIGNMENT",
+   "tc": "0:54"
+  },
+  {
+   "t": 77.6,
+   "title": "MANIPULATING THE TOP DEFENDER",
+   "tc": "1:17"
+  },
+  {
+   "t": 97.7,
+   "title": "ATTACKING THE INTERMEDIATE GAPS",
+   "tc": "1:37"
+  },
+  {
+   "t": 124.5,
+   "title": "CORNER AND BASELINE OCCUPATION",
+   "tc": "2:04"
+  },
+  {
+   "t": 156.6,
+   "title": "HIGH-POST DECISION-MAKING",
+   "tc": "2:36"
+  },
+  {
+   "t": 181.0,
+   "title": "MANIPULATING DEFENSIVE ROTATIONS",
+   "tc": "3:01"
+  },
+  {
+   "t": 211.3,
+   "title": "COMMON MISTAKES",
+   "tc": "3:31"
+  },
+  {
+   "t": 268.9,
+   "title": "COMPLETE GAME SITUATIONS",
+   "tc": "4:28"
+  }
+ ],
+ "review_notes": [
+  "Zone naming (1-2-2 vs 3-2) varies between coaches; the master defines this 1-2-2 by its rules (wing takes the corner, lows stay home).",
+  "Drill formats, times and scoring are coaching practice, not stated in the master."
+ ],
+ "schema": "e2a.learn.lesson/v2",
+ "status": "REVIEW_REQUIRED (coach)"
+}

@@ -21,7 +21,7 @@
  ],
  "prerequisites": [
   "How to Attack a 2-3 Zone (E2AL-001): gaps and the high post",
-  "The 1-3-1 Zone Defense (E2AL-013) helps: know how the zone rotates and traps"
+  "The 1-3-1 Zone Defense (E2AL-013) pairs well: how the zone rotates and traps"
  ],
  "summary": {
   "principles": [
@@ -507,8 +507,7 @@
  ],
  "batch": "batch 3 (V004)",
  "prereq_ids": [
-  "E2AL-001",
-  "E2AL-013"
+  "E2AL-001"
  ],
  "chapters": [
   {

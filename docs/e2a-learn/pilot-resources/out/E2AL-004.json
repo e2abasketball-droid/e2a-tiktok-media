@@ -438,6 +438,15 @@
   "harder": "4v4 with tags and recoveries, then 5v5 game plan with coverages changing by scouting."
  },
  "batch": "pilot (CP-02)",
+ "age": "U16+",
+ "positions": [
+  "guards",
+  "bigs"
+ ],
+ "concepts": [
+  "pnr-coverages",
+  "low-man"
+ ],
  "prereq_ids": [
   "E2AL-009"
  ],

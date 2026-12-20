@@ -500,6 +500,16 @@
   }
  ],
  "batch": "batch 2 (night V002)",
+ "age": "U14+",
+ "positions": [
+  "guards",
+  "wings",
+  "bigs"
+ ],
+ "concepts": [
+  "help-rotation",
+  "low-man"
+ ],
  "prereq_ids": [
   "E2AL-016"
  ],

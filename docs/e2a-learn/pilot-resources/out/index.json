@@ -11,9 +11,16 @@
    "point guards"
   ],
   "batch": "pilot (CP-02)",
-  "age": null,
-  "positions": null,
-  "concepts": null,
+  "age": "U14+",
+  "positions": [
+   "guards",
+   "wings",
+   "bigs"
+  ],
+  "concepts": [
+   "zone-attack-principles",
+   "zone-2-3"
+  ],
   "prereq_ids": [
    "E2AL-002"
   ],
@@ -32,9 +39,16 @@
    "young players"
   ],
   "batch": "pilot (CP-02)",
-  "age": null,
-  "positions": null,
-  "concepts": null,
+  "age": "U14+",
+  "positions": [
+   "guards",
+   "wings",
+   "bigs"
+  ],
+  "concepts": [
+   "zone-2-3",
+   "zone-defense-principles"
+  ],
   "prereq_ids": [
    "E2AL-016"
   ],
@@ -53,9 +67,16 @@
    "advanced coaches"
   ],
   "batch": "pilot (CP-02)",
-  "age": null,
-  "positions": null,
-  "concepts": null,
+  "age": "U16+",
+  "positions": [
+   "guards",
+   "bigs",
+   "wings"
+  ],
+  "concepts": [
+   "spain-pnr",
+   "pnr-offense-reads"
+  ],
   "prereq_ids": [
    "E2AL-004"
   ],
@@ -74,9 +95,15 @@
    "advanced players"
   ],
   "batch": "pilot (CP-02)",
-  "age": null,
-  "positions": null,
-  "concepts": null,
+  "age": "U16+",
+  "positions": [
+   "guards",
+   "bigs"
+  ],
+  "concepts": [
+   "pnr-coverages",
+   "low-man"
+  ],
   "prereq_ids": [
    "E2AL-009"
   ],
@@ -95,9 +122,15 @@
    "youth coaches"
   ],
   "batch": "pilot (CP-02)",
-  "age": null,
-  "positions": null,
-  "concepts": null,
+  "age": "U12+",
+  "positions": [
+   "guards",
+   "wings",
+   "bigs"
+  ],
+  "concepts": [
+   "spacing-drive-kick"
+  ],
   "prereq_ids": [],
   "n_drills": 3,
   "n_quiz": 5
@@ -114,9 +147,16 @@
    "young players"
   ],
   "batch": "batch 2 (night V002)",
-  "age": null,
-  "positions": null,
-  "concepts": null,
+  "age": "U14+",
+  "positions": [
+   "guards",
+   "wings",
+   "bigs"
+  ],
+  "concepts": [
+   "help-rotation",
+   "low-man"
+  ],
   "prereq_ids": [
    "E2AL-016"
   ],
@@ -134,9 +174,15 @@
    "youth coaches"
   ],
   "batch": "batch 2 (night V002)",
-  "age": null,
-  "positions": null,
-  "concepts": null,
+  "age": "U12+",
+  "positions": [
+   "guards",
+   "wings",
+   "bigs"
+  ],
+  "concepts": [
+   "closeouts"
+  ],
   "prereq_ids": [],
   "n_drills": 3,
   "n_quiz": 5
@@ -153,9 +199,15 @@
    "youth coaches"
   ],
   "batch": "batch 2 (night V002)",
-  "age": null,
-  "positions": null,
-  "concepts": null,
+  "age": "U14+",
+  "positions": [
+   "guards",
+   "wings"
+  ],
+  "concepts": [
+   "attack-closeouts",
+   "closeouts"
+  ],
   "prereq_ids": [
    "E2AL-016"
   ],
@@ -174,9 +226,15 @@
    "point guards"
   ],
   "batch": "batch 2 (night V002)",
-  "age": null,
-  "positions": null,
-  "concepts": null,
+  "age": "U16+",
+  "positions": [
+   "bigs",
+   "guards"
+  ],
+  "concepts": [
+   "short-roll",
+   "pnr-offense-reads"
+  ],
   "prereq_ids": [
    "E2AL-004",
    "E2AL-009"
@@ -196,9 +254,15 @@
    "young players"
   ],
   "batch": "batch 2 (night V002)",
-  "age": null,
-  "positions": null,
-  "concepts": null,
+  "age": "U14+",
+  "positions": [
+   "guards",
+   "wings",
+   "bigs"
+  ],
+  "concepts": [
+   "transition-defense"
+  ],
   "prereq_ids": [
    "E2AL-016",
    "E2AL-009"
@@ -218,9 +282,16 @@
    "youth coaches"
   ],
   "batch": "batch 2 (night V002)",
-  "age": null,
-  "positions": null,
-  "concepts": null,
+  "age": "U14+",
+  "positions": [
+   "guards",
+   "wings",
+   "bigs"
+  ],
+  "concepts": [
+   "dho",
+   "pnr-offense-reads"
+  ],
   "prereq_ids": [
    "E2AL-004"
   ],
@@ -390,8 +461,7 @@
    "zone-1-3-1"
   ],
   "prereq_ids": [
-   "E2AL-001",
-   "E2AL-013"
+   "E2AL-001"
   ],
   "n_drills": 3,
   "n_quiz": 5
@@ -793,6 +863,94 @@
   ],
   "prereq_ids": [
    "E2AL-007",
+   "E2AL-004"
+  ],
+  "n_drills": 3,
+  "n_quiz": 5
+ },
+ {
+  "id": "E2AL-051",
+  "title": "How to Attack a 1-2-2 Zone",
+  "version": "V2",
+  "level": "Intermediate",
+  "category": "Offensive Systems",
+  "paths": [
+   "zone attack",
+   "point guards",
+   "young players"
+  ],
+  "batch": "batch 4 (V004)",
+  "age": "U14+",
+  "positions": [
+   "guards",
+   "wings",
+   "bigs"
+  ],
+  "concepts": [
+   "zone-attack-principles",
+   "zone-1-2-2"
+  ],
+  "prereq_ids": [
+   "E2AL-008"
+  ],
+  "n_drills": 3,
+  "n_quiz": 5
+ },
+ {
+  "id": "E2AL-056",
+  "title": "Defending the Dribble Handoff",
+  "version": "V2",
+  "level": "Intermediate",
+  "category": "Pick and Roll",
+  "paths": [
+   "pick and roll",
+   "man defense",
+   "advanced coaches"
+  ],
+  "batch": "batch 4 (V004)",
+  "age": "U16+",
+  "positions": [
+   "guards",
+   "wings",
+   "bigs"
+  ],
+  "concepts": [
+   "dho",
+   "pnr-coverages",
+   "low-man"
+  ],
+  "prereq_ids": [
+   "E2AL-047",
+   "E2AL-004"
+  ],
+  "n_drills": 3,
+  "n_quiz": 5
+ },
+ {
+  "id": "E2AL-060",
+  "title": "The Scram Switch and Mismatch Defense",
+  "version": "V2",
+  "level": "Advanced",
+  "category": "Individual & Team Defense",
+  "paths": [
+   "man defense",
+   "advanced coaches",
+   "bigs"
+  ],
+  "batch": "batch 4 (V004)",
+  "age": "U16+",
+  "positions": [
+   "guards",
+   "wings",
+   "bigs"
+  ],
+  "concepts": [
+   "scram-switch",
+   "post-defense",
+   "help-rotation"
+  ],
+  "prereq_ids": [
+   "E2AL-028",
    "E2AL-004"
   ],
   "n_drills": 3,

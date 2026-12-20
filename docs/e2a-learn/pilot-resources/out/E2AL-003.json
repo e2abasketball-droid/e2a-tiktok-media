@@ -447,6 +447,16 @@
   "harder": "Live 3v3 reads, then 5v5 where the defense may switch or tag."
  },
  "batch": "pilot (CP-02)",
+ "age": "U16+",
+ "positions": [
+  "guards",
+  "bigs",
+  "wings"
+ ],
+ "concepts": [
+  "spain-pnr",
+  "pnr-offense-reads"
+ ],
  "prereq_ids": [
   "E2AL-004"
  ],

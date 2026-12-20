@@ -420,6 +420,15 @@
   }
  ],
  "batch": "batch 2 (night V002)",
+ "age": "U14+",
+ "positions": [
+  "guards",
+  "wings"
+ ],
+ "concepts": [
+  "attack-closeouts",
+  "closeouts"
+ ],
  "prereq_ids": [
   "E2AL-016"
  ],

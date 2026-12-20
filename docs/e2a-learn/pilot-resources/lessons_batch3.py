@@ -409,7 +409,7 @@ BATCH3 += [
   'id': 'E2AL-014', 'title': 'How to Attack a 1-3-1 Zone', 'version': 'V4', 'level': 'Intermediate', 'age': 'U14+',
   'positions': ['guards', 'wings', 'bigs'], 'concepts': ['zone-attack-principles', 'zone-1-3-1'],
   'category': 'Offensive Systems', 'paths': ['zone attack', 'point guards', 'youth coaches'],
-  'prerequisites': ['How to Attack a 2-3 Zone (E2AL-001): gaps and the high post', 'The 1-3-1 Zone Defense (E2AL-013) helps: know how the zone rotates and traps'],
+  'prerequisites': ['How to Attack a 2-3 Zone (E2AL-001): gaps and the high post', 'The 1-3-1 Zone Defense (E2AL-013) pairs well: how the zone rotates and traps'],
   'summary': {
    'principles': ['Every weakness is a distance: make the defense run.', 'Two guards up top against one chaser.', 'Fill both corners.', 'Move along the baseline.',
                   'Use the high post.', 'Reverse and skip fast.', 'Escape traps with your eyes up.', 'Attack every long closeout.'],
@@ -752,7 +752,7 @@ BATCH3 += [
     'corrections': ['Call every screen, early and loud.', 'Show, then recover.', 'Keep the help home.'],
     'progressions': ['Free dribbling after 8 seconds.', 'Switch rule for same-size pairs only.'],
     'success': 'Defense gets three consecutive stops twice in 12 minutes.',
-    'diagram': {'title': 'Back screen: screener\'s defender steps into the cut, then recovers', 'players': [O(3, (-3.2, 8.4)), O(4, (-2.0, 6.4)), X(3, (-2.4, 7.4)), X(4, (-1.4, 5.6))],
+    'diagram': {'title': 'Back screen: the screener\'s defender helps, then recovers', 'players': [O(3, (-3.2, 8.4)), O(4, (-2.0, 6.4)), X(3, (-2.4, 7.4)), X(4, (-1.4, 5.6))],
                 'arrows': [{'type': 'cut', 'pts': [(-3.2, 8.4), (-3.0, 5.8), (-1.0, 2.0)]}, {'type': 'defense', 'pts': [(-1.4, 5.6), (-2.2, 4.2)], 'color': 'red'}]}},
   ],
   'quiz': [

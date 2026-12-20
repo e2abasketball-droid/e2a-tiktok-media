@@ -442,6 +442,15 @@
   "harder": "4v3 help punisher, then 5v5 where spacing violations are turnovers."
  },
  "batch": "pilot (CP-02)",
+ "age": "U12+",
+ "positions": [
+  "guards",
+  "wings",
+  "bigs"
+ ],
+ "concepts": [
+  "spacing-drive-kick"
+ ],
  "prereq_ids": [],
  "chapters": [
   {

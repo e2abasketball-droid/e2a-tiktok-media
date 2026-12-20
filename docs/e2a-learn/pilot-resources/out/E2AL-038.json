@@ -411,6 +411,15 @@
   }
  ],
  "batch": "batch 2 (night V002)",
+ "age": "U14+",
+ "positions": [
+  "guards",
+  "wings",
+  "bigs"
+ ],
+ "concepts": [
+  "transition-defense"
+ ],
  "prereq_ids": [
   "E2AL-016",
   "E2AL-009"

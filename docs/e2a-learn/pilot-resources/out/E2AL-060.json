@@ -1,0 +1,510 @@
+{
+ "id": "E2AL-060",
+ "title": "The Scram Switch and Mismatch Defense",
+ "version": "V2",
+ "level": "Advanced",
+ "age": "U16+",
+ "positions": [
+  "guards",
+  "wings",
+  "bigs"
+ ],
+ "concepts": [
+  "scram-switch",
+  "post-defense",
+  "help-rotation"
+ ],
+ "category": "Individual & Team Defense",
+ "paths": [
+  "man defense",
+  "advanced coaches",
+  "bigs"
+ ],
+ "prerequisites": [
+  "Post Defense and Double Teams (E2AL-028)",
+  "Pick and Roll Defensive Coverages (E2AL-004): where switches come from"
+ ],
+ "summary": {
+  "principles": [
+   "Recognize the real threat.",
+   "Communicate early.",
+   "Exchange at the right moment.",
+   "Protect the immediate pass.",
+   "Stay balanced.",
+   "Adapt to the offense."
+  ],
+  "objectives": [
+   "Decide which mismatches need an answer.",
+   "Run the scram switch before the entry pass.",
+   "Survive in the post until help arrives; help and double when no exchange is available."
+  ],
+  "player_reads": [
+   "Small defender on a big man far from the rim: manageable. Sealed one step from the rim: not.",
+   "Threat check: real post scorer? deep or at the elbow? entry angle (wing yes, top harder)? help and spacing? shot clock?",
+   "Ball moving away from the mismatch, or an offensive relocation: scram now.",
+   "Ball reaching the wing with the post alone: too late, protect the post first.",
+   "A big on a guard far from the basket: stay, cushion, help in the gap.",
+   "Offensive counters: quick entry, seal on the new defender, backdoor on a hard run-out, relocation and extra pass, re-screen."
+  ],
+  "responsibilities": {
+   "Small defender": "Survives (front with help, three-quarter, controlled denial, ball pressure), waits for the call, then sprints out to the open player.",
+   "Initiator (bigger teammate)": "Calls it and takes the post first.",
+   "Other three": "Pressure the ball, guard the lanes, low man ready."
+  },
+  "common_mistakes": [
+   "No communication: both defenders take the post.",
+   "Exchanging with an immediate threat.",
+   "Leaving both attackers open.",
+   "Overreacting: a double team far from the rim.",
+   "Abandoning a shooter (help from the corner).",
+   "Illegal contact: two hands in the back.",
+   "The wrong rotation: two on one shooter.",
+   "Missing the counter: backdoor on an overplay."
+  ],
+  "defensive_responses": [
+   "Mismatches come from pick-and-roll switches, off-ball screen switches, transition cross-matches, rotations and broken plays."
+  ],
+  "coaching_points": [
+   "Pre-switch prevents it before the screen; scram removes it after the switch.",
+   "Scram before the entry pass, never during it.",
+   "No scram available: controlled post help, the dig from the passer, a selective double on the first dribble, weak side rotates, everyone recovers.",
+   "Each way of buying time costs something: front = lob, three-quarter = step-over timing, denial = seal, ball pressure = drive. Sometimes the offense still wins."
+  ]
+ },
+ "review_notes_extra": [
+  "Drill formats, times and scoring are coaching practice, not stated in the master."
+ ],
+ "coach_guide": {
+  "when": "With switching teams, after post defense (E2AL-028) and switching coverages are in place.",
+  "simplify": "3v3 walk-through: switch creates the mismatch, the coach moves the ball away, the initiator calls and takes the post.",
+  "harder": "5v5 switch-everything with offensive counters allowed (quick entry, seal, backdoor, re-screen)."
+ },
+ "drills": [
+  {
+   "name": "Scram Call 3v3",
+   "stage": "Introductory",
+   "objective": "Call it, take the post first, then the small defender sprints out.",
+   "players": "Post, wing, top vs three defenders (one small defender on the post)",
+   "space": "Half court",
+   "time": "6-8 min",
+   "organization": "Start with the small defender fronting the post and the ball at the top.",
+   "development": "As the ball moves away from the post, the initiator calls \"Scram!\", takes the post; the small defender waits for the call, then sprints out to the initiator's man.",
+   "rules": [
+    "Exchange while the ball is coming to the post = turnover for the defense (offense scores 2).",
+    "Both defenders on the post = offense scores 2."
+   ],
+   "corrections": [
+    "Call it early and loud.",
+    "Stay until the initiator arrives."
+   ],
+   "progressions": [
+    "Offense tries the quick entry before the exchange.",
+    "Offense tries the seal on the arriving defender."
+   ],
+   "success": "Eight of ten clean exchanges with no open player.",
+   "diagram": {
+    "title": "Scram: X4 takes the post, X1 sprints out",
+    "players": [
+     {
+      "id": "5",
+      "team": "O",
+      "at": [
+       -2.4,
+       1.8
+      ],
+      "ball": false
+     },
+     {
+      "id": "4",
+      "team": "O",
+      "at": [
+       2.4,
+       4.6
+      ],
+      "ball": false
+     },
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       1.6,
+       8.6
+      ],
+      "ball": true
+     },
+     {
+      "id": "1",
+      "team": "X",
+      "at": [
+       -2.2,
+       2.6
+      ]
+     },
+     {
+      "id": "4",
+      "team": "X",
+      "at": [
+       0.8,
+       3.2
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "defense",
+      "pts": [
+       [
+        0.8,
+        3.2
+       ],
+       [
+        -1.6,
+        1.4
+       ]
+      ],
+      "color": "red"
+     },
+     {
+      "type": "defense",
+      "pts": [
+       [
+        -2.2,
+        2.6
+       ],
+       [
+        1.8,
+        4.2
+       ]
+      ],
+      "color": "red"
+     }
+    ]
+   },
+   "diagram_file": "E2AL-060_drill1.svg"
+  },
+  {
+   "name": "Survive Until Help 2v2 + Passers",
+   "stage": "Decision making",
+   "objective": "Buy time in the post with the right tool and the right help.",
+   "players": "Post vs small defender, weak-side helper, two passers",
+   "space": "Low post, one side",
+   "time": "8-10 min",
+   "organization": "Coach calls the tool: front with help, three-quarter, controlled denial, ball pressure on the passer.",
+   "development": "Post works for an entry; the weak-side helper takes the lob on a front; the passer's defender digs and recovers on a catch.",
+   "rules": [
+    "Two hands in the back = foul, offense scores 1.",
+    "Lob layup with no help = offense scores 3."
+   ],
+   "corrections": [
+    "Legal position, moving feet.",
+    "Help from the passer, not the corner."
+   ],
+   "progressions": [
+    "Add a selective double on the first dribble.",
+    "Live shot clock: with 4 s left, do not overreact."
+   ],
+   "success": "No post score in 7 of 10 reps.",
+   "diagram": {
+    "title": "Front legally, the weak side protects the lob",
+    "players": [
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       5.0,
+       6.2
+      ],
+      "ball": true
+     },
+     {
+      "id": "5",
+      "team": "O",
+      "at": [
+       2.4,
+       1.6
+      ],
+      "ball": false
+     },
+     {
+      "id": "1",
+      "team": "X",
+      "at": [
+       2.8,
+       2.4
+      ]
+     },
+     {
+      "id": "4",
+      "team": "X",
+      "at": [
+       -0.8,
+       2.4
+      ]
+     },
+     {
+      "id": "4",
+      "team": "O",
+      "at": [
+       -5.0,
+       6.2
+      ],
+      "ball": false
+     }
+    ],
+    "arrows": [
+     {
+      "type": "pass",
+      "pts": [
+       [
+        5.0,
+        6.2
+       ],
+       [
+        4.4,
+        3.0
+       ],
+       [
+        2.6,
+        0.6
+       ]
+      ]
+     },
+     {
+      "type": "defense",
+      "pts": [
+       [
+        -0.8,
+        2.4
+       ],
+       [
+        2.0,
+        0.6
+       ]
+      ],
+      "color": "red"
+     }
+    ]
+   },
+   "diagram_file": "E2AL-060_drill2.svg"
+  },
+  {
+   "name": "Switch and Fix 5v5",
+   "stage": "Competitive / game situation",
+   "objective": "Recognise the real threat and fix it with scram, pre-switch, stay, or team help.",
+   "players": "5v5",
+   "space": "Half court",
+   "time": "10-12 min",
+   "organization": "Defense switches every screen; offense hunts the mismatch.",
+   "development": "Live to a shot. The defense must choose: scram when the ball moves away, pre-switch before a screen, stay with a big on a guard far from the rim, or help and dig.",
+   "rules": [
+    "Post score off a mismatch = 3.",
+    "Open three off an overhelp = 3."
+   ],
+   "corrections": [
+    "Protect the immediate pass.",
+    "Nearest rotates, the next one sinks."
+   ],
+   "progressions": [
+    "Offense adds the re-screen.",
+    "Late-clock possessions."
+   ],
+   "success": "Defense allows at most two mismatch scores in 10 possessions.",
+   "diagram": {
+    "title": "A big on a guard far from the rim: cushion, help in the gap",
+    "players": [
+     {
+      "id": "1",
+      "team": "O",
+      "at": [
+       0.4,
+       8.8
+      ],
+      "ball": true
+     },
+     {
+      "id": "2",
+      "team": "O",
+      "at": [
+       -5.0,
+       6.2
+      ],
+      "ball": false
+     },
+     {
+      "id": "3",
+      "team": "O",
+      "at": [
+       5.0,
+       6.2
+      ],
+      "ball": false
+     },
+     {
+      "id": "5",
+      "team": "X",
+      "at": [
+       0.4,
+       7.0
+      ]
+     },
+     {
+      "id": "2",
+      "team": "X",
+      "at": [
+       -2.6,
+       6.0
+      ]
+     },
+     {
+      "id": "3",
+      "team": "X",
+      "at": [
+       2.8,
+       6.0
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "type": "dribble",
+      "pts": [
+       [
+        0.4,
+        8.8
+       ],
+       [
+        1.4,
+        7.6
+       ]
+      ]
+     }
+    ]
+   },
+   "diagram_file": "E2AL-060_drill3.svg"
+  }
+ ],
+ "quiz": [
+  {
+   "situation": "After a switch, your small guard is on their big man, but 10 metres from the basket.",
+   "options": [
+    "Scram immediately, whatever happens",
+    "It can be managed; read the threat first",
+    "Double team him at once"
+   ],
+   "answer": 1,
+   "why": "A small defender on a big man far from the rim can be managed; sealed one step from the rim, he cannot. Not every mismatch needs an answer right away."
+  },
+  {
+   "situation": "When should the scram switch happen?",
+   "options": [
+    "During the entry pass",
+    "Before the entry, while the ball moves away from the mismatch",
+    "After the post catches"
+   ],
+   "answer": 1,
+   "why": "Scram before the entry pass, never during it: go while the ball moves away, or during an offensive relocation when both defenders can talk."
+  },
+  {
+   "situation": "You are the small defender on the post. A teammate is coming to scram. When do you leave?",
+   "options": [
+    "As soon as you see him move",
+    "After the call, when the initiator has taken the post",
+    "Never"
+   ],
+   "answer": 1,
+   "why": "The small defender waits for the call, then leaves. Run out too early and both attackers are open."
+  },
+  {
+   "situation": "What is the difference between a pre-switch and a scram?",
+   "options": [
+    "None",
+    "Pre-switch prevents the mismatch before the screen; scram removes it after the switch",
+    "Pre-switch is only used in zones"
+   ],
+   "answer": 1,
+   "why": "Pre-switching happens before the screen (a forward exchanges with the guard, the switch is big for big); the scram removes the mismatch after it happened."
+  },
+  {
+   "situation": "No scram is available and the post has the ball. Who helps?",
+   "options": [
+    "The corner defender on a shooter",
+    "The passer's defender digs, then recovers",
+    "Everyone collapses on the post"
+   ],
+   "answer": 1,
+   "why": "Help from the passer, not the corner: the dig, then recover. Commit too much and the extra pass finds the open three."
+  }
+ ],
+ "batch": "batch 4 (V004)",
+ "prereq_ids": [
+  "E2AL-028",
+  "E2AL-004"
+ ],
+ "chapters": [
+  {
+   "t": 16.9,
+   "title": "UNDERSTANDING MISMATCHES",
+   "tc": "0:16"
+  },
+  {
+   "t": 44.5,
+   "title": "RECOGNIZING THE THREAT",
+   "tc": "0:44"
+  },
+  {
+   "t": 71.4,
+   "title": "THE SCRAM SWITCH",
+   "tc": "1:11"
+  },
+  {
+   "t": 90.7,
+   "title": "TIMING THE EXCHANGE",
+   "tc": "1:30"
+  },
+  {
+   "t": 113.8,
+   "title": "ASSIGNMENT RESPONSIBILITIES",
+   "tc": "1:53"
+  },
+  {
+   "t": 137.2,
+   "title": "PROTECTING THE POST",
+   "tc": "2:17"
+  },
+  {
+   "t": 166.1,
+   "title": "PRE-SWITCH VS SCRAM",
+   "tc": "2:46"
+  },
+  {
+   "t": 188.8,
+   "title": "DEFENDING WITHOUT SWITCHING BACK",
+   "tc": "3:08"
+  },
+  {
+   "t": 208.3,
+   "title": "HELP AND DOUBLE TEAMS",
+   "tc": "3:28"
+  },
+  {
+   "t": 235.1,
+   "title": "OFFENSIVE COUNTERS",
+   "tc": "3:55"
+  },
+  {
+   "t": 269.8,
+   "title": "COMMON MISTAKES",
+   "tc": "4:29"
+  },
+  {
+   "t": 333.2,
+   "title": "COMPLETE GAME SITUATIONS",
+   "tc": "5:33"
+  }
+ ],
+ "review_notes": [
+  "Drill formats, times and scoring are coaching practice, not stated in the master."
+ ],
+ "schema": "e2a.learn.lesson/v2",
+ "status": "REVIEW_REQUIRED (coach)"
+}

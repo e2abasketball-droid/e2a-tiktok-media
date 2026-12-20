@@ -395,6 +395,15 @@
   }
  ],
  "batch": "batch 2 (night V002)",
+ "age": "U16+",
+ "positions": [
+  "bigs",
+  "guards"
+ ],
+ "concepts": [
+  "short-roll",
+  "pnr-offense-reads"
+ ],
  "prereq_ids": [
   "E2AL-004",
   "E2AL-009"

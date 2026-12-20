@@ -162,6 +162,8 @@ def validate(L):
             pid = [(p.get('team', 'O'), p['id']) for p in sp.get('players', [])]
             if len(pid) != len(set(pid)):
                 errs.append(f'{i} drill {k}: the same player drawn twice')
+            if len(sp.get('title', '')) > 64:
+                errs.append(f'{i} drill {k}: diagram title longer than 64 characters (it would overflow the SVG)')
             for msg in diagram_issues(sp):
                 (errs if P.get('batch', '').startswith('batch 3') or P.get('batch', '').startswith('batch 4') else warns).append(f'{i} drill {k}: {msg}')
         if len(P['quiz']) != 5:

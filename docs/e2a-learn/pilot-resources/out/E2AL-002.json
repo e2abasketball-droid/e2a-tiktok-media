@@ -447,6 +447,16 @@
   "harder": "Live 5v5 against high-post flashes and skips; score stops in a row."
  },
  "batch": "pilot (CP-02)",
+ "age": "U14+",
+ "positions": [
+  "guards",
+  "wings",
+  "bigs"
+ ],
+ "concepts": [
+  "zone-2-3",
+  "zone-defense-principles"
+ ],
  "prereq_ids": [
   "E2AL-016"
  ],
