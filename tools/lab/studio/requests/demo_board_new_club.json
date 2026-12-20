@@ -1,0 +1,4 @@
+{"request_id": "demo-01-ridgeport", "concept": "High pick and roll: read the corner helper, lift or roll",
+ "input": {"board": "tools/lab/playbook/boards/pb2v-high-pnr-corner-lift.playbook.json"},
+ "club": {"name": "Ridgeport Basketball Club", "short": "RP", "type": "club", "colors": "#0E4D64,#F2B134", "tone": "matchday"},
+ "max_s": 6}
