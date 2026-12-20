@@ -244,6 +244,8 @@ const simulate = (play: PlayWithActions, id: string, dims: Dims): Sim => {
   let prevVel: V2 = [0, 0];
   let prevHeading = heading;
   const rv2Sim = realismV2(play as unknown as Play);
+  const MV5 = !!(play as {motionV5?: {yaw?: boolean}}).motionV5 && (play as {motionV5?: {yaw?: boolean}}).motionV5!.yaw !== false;
+  const MV5_YAW = (play as {motionV5?: {limits?: {YAW_CAP?: number}}}).motionV5?.limits?.YAW_CAP ?? 10;
   // ----- stance width / stagger at any play time. The screen base is 1.2 x the shoulder width with a small
   // stagger (observed 5449/5450/5451/5452: lateral foot spacing 1.15–1.25 x deltoid width, base escalonada).
   const shoulderW = 2 * (dims.shW + 0.06 * (dims.H / 2));
@@ -303,12 +305,20 @@ const simulate = (play: PlayWithActions, id: string, dims: Dims): Sim => {
     let want = rollWant ?? look ?? base;
     // when sprinting, the body points where it runs unless an action forces a facing
     if (rollWant === undefined && look === undefined && speed > 2.2) want = Math.atan2(vel[1], vel[0]);
+    // Lab Motion Constraints V5 (2026-12-20, opt-in play.motionV5, src/lab/motion/motionV5.ts): the hips lead a cut —
+    // a running body aims at where the path goes 0.1 s ahead (anticipation), and the turn rate is capped below.
+    if (MV5 && rollWant === undefined && look === undefined && speed > 2.2) {
+      const fa = posAt(wp, Math.min(play.duration, tc + 0.1 - DT)), fb = posAt(wp, Math.min(play.duration, tc + 0.1 + DT));
+      if (Math.hypot(fb[0] - fa[0], fb[1] - fa[1]) / (2 * DT) > 1.0) want = Math.atan2(fb[1] - fa[1], fb[0] - fa[0]);
+    }
     const k = 26; // stiffness
     const err = wrap(want - heading);
     headingVel += (k * k * err - 2 * k * headingVel) * DT;
     // Realism V2: a body never spins faster than ~690°/s (12 rad/s; a fast pivot / spin move), however far the
     // facing target jumps (a 'ball' target switching player used to give 900+°/s; qc-realism root_foot)
     if (rv2Sim) headingVel = clamp(headingVel, -12, 12);
+    // motionV5: outside a roll (its own open-step turn) the body turns at most MV5_YAW rad/s
+    if (MV5) headingVel = clamp(headingVel, -(roll ? 12 : MV5_YAW), roll ? 12 : MV5_YAW);
     heading = wrap(heading + headingVel * DT);
     const turn = wrap(heading - prevHeading) / DT;
     prevHeading = heading;
