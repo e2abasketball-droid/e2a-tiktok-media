@@ -138,3 +138,48 @@ def test_never_drawn_span_is_weak():
     rep = OF.run_track('synthetic', track(n), frames_iter=(frame(ring=False) for _ in range(n)))
     m = rep['markers']['O3#FFFFFF']
     assert len(m['weak_spans']) == 1 and m['weak_spans'][0]['len'] == n
+
+
+# ---------------------------------------------------------------- jump coverage gate (Wave F)
+def _gold_frame(alpha=1.0, dx=0.0, ring=True):
+    return frame(ring=ring, alpha=alpha, dx=dx, color=(232, 194, 90))
+
+
+def test_roi_real_jump_still_flagged_with_gate():
+    """a fully drawn ring that moves 60 px in one frame is still a JUMP (both frames pass the coverage gate)"""
+    frames = [_gold_frame(dx=(0.0 if k < 10 else 60.0)) for k in range(20)]
+    rep = OF.run_roi(iter(frames), '#E8C25A', (60, 60, 300, 200), tol=40)
+    assert [j['frame'] for j in rep['jumps']] == [10]
+    assert rep['jumps_gated'] == []
+
+
+def test_roi_fade_with_faint_moving_pixels_not_flagged():
+    """the integ3 pattern: the ring fades out (alpha 1 -> 0) and in the last faint frames only a few stray pixels (a
+    different overlay entering the ROI) are left: their centroid moves > 25 px, but coverage < 25 % of the drawn ring"""
+    frames = []
+    for k in range(24):
+        if k < 10:
+            img = _gold_frame()
+        elif k < 14:
+            img = _gold_frame(alpha=1.0 - (k - 9) * 0.2)
+        else:
+            img = _gold_frame(ring=False)
+            x = 70 + (k % 3) * 80          # a small 6x6 gold blob hopping around the ROI
+            img[70:76, x:x + 6] = (232, 194, 90)
+        frames.append(img)
+    rep = OF.run_roi(iter(frames), '#E8C25A', (60, 60, 300, 200), tol=40)
+    assert rep['jumps'] == []
+    assert len(rep['jumps_gated']) >= 3
+    # blink / dropout detection is unchanged by the gate (same detect() on the same coverage) and a fade is no blink
+    bl, dr = OF.detect(rep['cov'])
+    assert rep['blinks'] == bl == [] and len(rep['dropouts']) == len(dr)
+    # without the gate (min_rel=0, min_cov=0) the same centroids would be reported as jumps
+    assert len(OF.jumps([75.0, 155.0, 235.0, 75.0], [72.0] * 4)) == 3
+
+
+def test_track_jump_gate_keeps_steady_jump():
+    n = 30
+    dx = [0.0] * 15 + [50.0] * 15
+    rep = OF.run_track('synthetic', track(n, dx=dx), frames_iter=iter([frame(dx=d) for d in dx]))
+    m = rep['markers']['O3#FFFFFF']
+    assert [j['frame'] for j in m['jumps']] == [15] and m['jumps_gated'] == []

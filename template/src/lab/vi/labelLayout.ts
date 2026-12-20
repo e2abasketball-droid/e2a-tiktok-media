@@ -14,7 +14,11 @@ import {clampFloorLabel} from '../project3d.ts';
 export type LabelItem = {key: string; c: V2; right: V2; up: V2; hw: number; hh: number; z: number; prio: number};
 export type Rect = {x0: number; y0: number; x1: number; y1: number};
 /** rampX / rampY: overlap depth (px) over which the push grows from 0 to full (default: half the label's own width / height) */
-export type LayoutOpts = {margin?: number; rampX?: number; rampY?: number; clamp?: boolean};
+export type LayoutOpts = {margin?: number; rampX?: number; rampY?: number; clamp?: boolean;
+  /** Wave F (opt-in): screen rects that are already "placed" before any label (e.g. player bodies from bodyRect), so a label
+   *  that overlaps one is pushed down (toward the camera, in front of the feet) by the same continuous rule. Default none =
+   *  output identical to before. */
+  obstacles?: Rect[]};
 
 /** screen bounding box of a floor label (4 projected corners), or null if a corner is behind the camera */
 export const labelRect = (pr: Projector, c: V2, right: V2, up: V2, hw: number, hh: number, z: number): Rect | null => {
@@ -30,7 +34,7 @@ export const layoutOrder = (items: LabelItem[]) => items.slice().sort((a, b) => 
 export const deoverlapLabels = (pr: Projector, items: LabelItem[], safe: SafeRect, o: LayoutOpts = {}): Record<string, V2> => {
   const m = o.margin ?? 8;
   const out: Record<string, V2> = {};
-  const placed: Rect[] = [];
+  const placed: Rect[] = (o.obstacles ?? []).slice();
   for (const it of layoutOrder(items)) {
     const c0 = o.clamp === false ? it.c : clampFloorLabel(pr, it.c, it.right, it.up, it.hw, it.hh, it.z, safe);
     const r = labelRect(pr, c0, it.right, it.up, it.hw, it.hh, it.z);
@@ -62,6 +66,15 @@ export const deoverlapLabels = (pr: Projector, items: LabelItem[], safe: SafeRec
     out[it.key] = pr.unproject(s.x, s.y + dy, it.z) ?? c0;
   }
   return out;
+};
+
+/** Wave F: screen bounding box of a standing player (vertical box of half-width hw m and height h m on floor point pos), or
+ *  null if behind the camera. Used as a de-overlap obstacle so labels do not sit on a body. */
+export const bodyRect = (pr: Projector, pos: V2, h = 1.95, hw = 0.3): Rect | null => {
+  const q: ReturnType<Projector['project']>[] = [];
+  for (const z of [0, h]) for (const [a, b] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) q.push(pr.project([pos[0] + a * hw, pos[1] + b * hw, z]));
+  if (q.some((p) => !p.visible)) return null;
+  return {x0: Math.min(...q.map((p) => p.x)), x1: Math.max(...q.map((p) => p.x)), y0: Math.min(...q.map((p) => p.y)), y1: Math.max(...q.map((p) => p.y))};
 };
 
 /** total pixel overlap between the laid-out labels (QC metric; 0 = no stacking) */

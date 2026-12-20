@@ -126,7 +126,9 @@ export type Shot3 = {
      *  ('screen' | 'pnr' | 'corners' | 'rotations'). */
     budget?: number; budgetPriority?: VI3DProps['budgetPriority'];
     /** Wave E integ3 (opt-in, pass-through to VI3D): role / shot-window rings cross-fade on a state change. Absent = off. */
-    ringFade?: boolean};
+    ringFade?: boolean;
+    /** Wave F (opt-in, pass-through to VI3D, needs deoverlap): player bodies are label de-overlap obstacles. Absent = off. */
+    avoidPlayers?: boolean};
 };
 export type Episode3 = {
   id: string;
@@ -367,7 +369,7 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
   const viFor = (c: typeof cam, w: number, h: number) => shot.vi ? (
     <group key={`vi:${shot.id}`}>
       <VI3D play={play} pt={pt} layers={shot.vi.layers} scale={shot.vi.scale} focus={shot.vi.focus} maxLanes={shot.vi.maxLanes} labels={shot.vi.labels}
-        deoverlap={shot.vi.deoverlap} budget={shot.vi.budget} budgetPriority={shot.vi.budgetPriority} ringFade={shot.vi.ringFade}
+        deoverlap={shot.vi.deoverlap} budget={shot.vi.budget} budgetPriority={shot.vi.budgetPriority} ringFade={shot.vi.ringFade} avoidPlayers={shot.vi.avoidPlayers}
         yaw={shot.vi.yaw ?? (Math.atan2(-(c.pos[0] - c.target[0]), c.pos[1] - c.target[1]) * 180) / Math.PI} cam={c} viewW={w} viewH={h} />
     </group>
   ) : null;

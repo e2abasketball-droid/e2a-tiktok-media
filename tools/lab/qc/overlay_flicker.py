@@ -4,7 +4,8 @@
 Measures, frame by frame, how much of a floor marker (ring) is actually visible in a rendered video, and flags
   - BLINK : coverage drops sharply for 1..N frames and comes back (the involuntary flicker the owner saw),
   - DIP   : a slow fade-out / fade-in inside a span where the marker should be fully on (e.g. at a shot cut),
-  - JUMP  : the marker centre moves more than `jump_px` between consecutive frames inside one shot,
+  - JUMP  : the marker centre moves more than `jump_px` between consecutive frames inside one shot (only between frames
+            whose coverage passes the jump coverage gate, see JUMP_MIN_REL; faint fading masks go to `jumps_gated`),
   - GONE  : the marker should be visible but coverage is ~0 (off-screen / unmounted / occluded).
 
 Two modes:
@@ -110,8 +111,34 @@ def detect(cov, spans=None, miss=0.35, max_len=4, min_ref=0.05, win=10, expect=0
     return blinks, drops
 
 
-def jumps(cx, cy, shot_ids=None, jump_px=25.0):
+# Jump coverage gate (Wave F, 2026-12-20). The centroid of an almost empty colour mask is noise: the last faint pixels of a
+# fading ring, or another overlay entering the ROI, move it by tens of px. A frame takes part in the jump test only if its
+# coverage is >= max(JUMP_MIN_COV, JUMP_MIN_REL x reference), reference = rolling 90th percentile of the coverage over
+# +-JUMP_REF_WIN frames (1 s at 30 fps) (the coverage of the drawn marker). 0.25 = a quarter of the drawn ring; 0.0005 = 0.05 % of the ROI / annulus
+# (~15 px in a 220x140 ROI) so a marker that is absent for a long time (reference ~0) never reports jumps. Jumps between
+# two frames that pass the gate are unchanged; the gated ones are listed in `jumps_gated` (not an error). Blink / dropout
+# detection does not use this gate.
+JUMP_MIN_REL = 0.25
+JUMP_MIN_COV = 0.0005
+JUMP_REF_WIN = 30
+
+
+def rolling_ref(cov, win=10, q=90):
+    cov = np.asarray(cov, dtype=float)
+    n = len(cov)
+    return np.array([np.percentile(cov[max(0, k - win):min(n, k + win + 1)], q) for k in range(n)]) if n else np.zeros(0)
+
+
+def jumps(cx, cy, shot_ids=None, jump_px=25.0, cov=None, min_rel=JUMP_MIN_REL, min_cov=JUMP_MIN_COV, gated=None):
+    """centroid jumps > jump_px between consecutive frames of one shot. With `cov` (per-frame coverage), frames whose
+    coverage is below the gate (see JUMP_MIN_REL) are skipped; skipped jumps are appended to `gated` when given."""
     out = []
+    ok = None
+    if cov is not None:
+        c = np.array([0.0 if v is None else v for v in cov], dtype=float)
+        ref = rolling_ref(c, win=JUMP_REF_WIN)
+        thr = np.maximum(min_cov, min_rel * ref)
+        ok = c >= thr
     for k in range(1, len(cx)):
         if cx[k] is None or cx[k - 1] is None:
             continue
@@ -119,7 +146,13 @@ def jumps(cx, cy, shot_ids=None, jump_px=25.0):
             continue
         d = float(np.hypot(cx[k] - cx[k - 1], cy[k] - cy[k - 1]))
         if d > jump_px:
-            out.append({'frame': k, 'px': round(d, 1)})
+            ev = {'frame': k, 'px': round(d, 1)}
+            if ok is not None and not (ok[k] and ok[k - 1]):
+                if gated is not None:
+                    gated.append(dict(ev, cov=[round(float(c[k - 1]), 5), round(float(c[k]), 5)],
+                                      min=round(float(max(thr[k - 1], thr[k])), 5)))
+                continue
+            out.append(ev)
     return out
 
 
@@ -184,14 +217,15 @@ def analyse(rows, steady_alpha=0.9, expect=0.2):
         r0, r1 = rows[k - 1], rows[k]
         if r0.get('on') and r1.get('on') and r0['shot'] != r1['shot']:
             cuts.append({'frame': k, 't': r1['t'], 'cut': f"{r0['shot']}->{r1['shot']}", 'alpha_before': r0.get('alpha'), 'alpha_after': r1.get('alpha')})
-    jp = jumps([r.get('mx') for r in rows], [r.get('my') for r in rows], [r['shot'] for r in rows])
+    jg = []
+    jp = jumps([r.get('mx') for r in rows], [r.get('my') for r in rows], [r['shot'] for r in rows], cov=cov, gated=jg)
     for b in bl + dr:
         b['t'] = rows[b['start']]['t']
         b['shot'] = rows[b['start']]['shot']
     missing = sum(e['len'] for e in bl + dr)
     steady = sum(b - a for a, b in spans)
     return {'steady_frames': steady, 'missing_frames': missing, 'missing_pct': round(100.0 * missing / max(1, steady), 1),
-            'blinks': bl, 'dropouts': dr, 'weak_spans': weak, 'cut_redraws': cuts, 'jumps': jp[:100]}
+            'blinks': bl, 'dropouts': dr, 'weak_spans': weak, 'cut_redraws': cuts, 'jumps': jp[:100], 'jumps_gated': jg[:100]}
 
 
 def run_track(video, track, player='ALL', color=None, tol=60.0, fps=30.0, keep_rows=False, frames_iter=None, steady_alpha=0.9, expect=0.2):
@@ -223,7 +257,9 @@ def run_roi(frames_iter, color, roi, tol=60.0, fps=30.0):
     bl, dr = detect(cov)
     for b in bl + dr:
         b['t'] = round(b['start'] / fps, 3)
-    return {'frames': len(cov), 'blinks': bl, 'dropouts': dr, 'jumps': jumps(cx, cy), 'cov': [round(c, 5) for c in cov]}
+    jg = []
+    jp = jumps(cx, cy, cov=cov, gated=jg)
+    return {'frames': len(cov), 'blinks': bl, 'dropouts': dr, 'jumps': jp, 'jumps_gated': jg, 'cov': [round(c, 5) for c in cov]}
 
 
 def png_frames(d):

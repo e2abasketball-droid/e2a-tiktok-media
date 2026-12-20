@@ -17,10 +17,11 @@ import {VI, VI3D} from './VI3D';
 
 export type VILab3DProps = {play: Play; t0: number; t1: number; rate: number; cams: CamKey3[]; layers: VILayer[]; yaw?: number;
   focus?: string[]; maxLanes?: number; scale?: number; title: string; sub?: string; note?: string; renderer?: AthleteRenderer; env?: 'cinema' | 'arena' | 'practice' | 'game' | 'academy'; hud?: boolean;
-  /** Wave C vi2: label de-overlap + max-N overlay budget (see VI3D props) */ deoverlap?: boolean; budget?: number};
+  /** Wave C vi2: label de-overlap + max-N overlay budget (see VI3D props) */ deoverlap?: boolean; budget?: number;
+  /** Wave F: pass-through of the opt-in VI3D ringFade / avoidPlayers (absent = off) */ ringFade?: boolean; avoidPlayers?: boolean};
 export const viLabFrames = (p: {t0: number; t1: number; rate: number}, fps = 30) => (p.rate > 0 ? Math.max(1, Math.ceil(((p.t1 - p.t0) / p.rate) * fps) + 1) : 1);
 
-export const VILab3D: React.FC<VILab3DProps> = ({play, t0, t1, rate, cams, layers, yaw, focus, maxLanes, scale = 1.3, title, sub, note, renderer = 'v33', env = 'cinema', hud = true, deoverlap, budget}) => {
+export const VILab3D: React.FC<VILab3DProps> = ({play, t0, t1, rate, cams, layers, yaw, focus, maxLanes, scale = 1.3, title, sub, note, renderer = 'v33', env = 'cinema', hud = true, deoverlap, budget, ringFade, avoidPlayers}) => {
   applyBrandTheme(undefined);
   const f = useCurrentFrame();
   const {fps, width, height} = useVideoConfig();
@@ -33,7 +34,7 @@ export const VILab3D: React.FC<VILab3DProps> = ({play, t0, t1, rate, cams, layer
   return (
     <AbsoluteFill style={{background: '#050A15'}}>
       <Scene3D play={play as PlayWithActions} pt={pt} cam={cam} W={width} H={height} logo={logo} env={env} athleteRenderer={renderer}>
-        <VI3D play={play} pt={pt} layers={layers} yaw={y} focus={focus} maxLanes={maxLanes} scale={scale} cam={cam} viewW={width} viewH={height} deoverlap={deoverlap} budget={budget} />
+        <VI3D play={play} pt={pt} layers={layers} yaw={y} focus={focus} maxLanes={maxLanes} scale={scale} cam={cam} viewW={width} viewH={height} deoverlap={deoverlap} budget={budget} ringFade={ringFade} avoidPlayers={avoidPlayers} />
       </Scene3D>
       {hud && (
         <>

@@ -22,7 +22,7 @@ import {SAFE_9x16, clampFloorLabel, makeProjector} from '../project3d.ts';
 import type {BudgetLayer} from './analytics2.ts';
 import {LAYER_PRIORITY, ROLE_WORD, TH2, budgetAt, budgetTrack, rotationTarget, vi2Timeline} from './analytics2.ts';
 import type {LabelItem} from './labelLayout.ts';
-import {deoverlapLabels} from './labelLayout.ts';
+import {bodyRect, deoverlapLabels} from './labelLayout.ts';
 
 export type VILayer = 'lanes' | 'attention' | 'roles' | 'advantage' | 'closeout' | 'shot' | 'spacing' | 'drive'
   /** Wave C vi2 layers (analytics2.ts) */ | 'screen' | 'pnr' | 'corners' | 'rotations';
@@ -40,8 +40,14 @@ export type VI3DProps = {play: Play; pt: number; layers: VILayer[]; yaw?: number
   budget?: number; budgetPriority?: Partial<Record<BudgetLayer, number>>;
   /** Wave E integ3 (opt-in): when a defender's role (or the shot-window state) changes from one state to another, the OLD ring
    *  fades out over RING_FADE_S (~7 frames at 30 fps) under its own stable key (`role:X4:r~`) while the new one fades in, instead
-   *  of vanishing in one frame. Deterministic from (play, pt), no per-frame state. Default false = unchanged output. */
-  ringFade?: boolean};
+   *  of vanishing in one frame. Deterministic from (play, pt), no per-frame state. Default false = unchanged output.
+   *  Wave F: also the screen rings (approach dashed spot <-> set solid ring, keys `screen:A>B:p~` / `:r~`) and the corner
+   *  rings (empty dashed spot <-> filled solid ring, keys `corner:L:e~` / `:r~`). */
+  ringFade?: boolean;
+  /** Wave F (opt-in, only together with deoverlap + cam): every player's standing body (bodyRect: 0.6 m x 1.95 m box at his live
+   *  position) is a de-overlap obstacle, so a floor label overlapping a body slides down the screen in front of his feet
+   *  (continuous push, fixed order). Default false = unchanged output. */
+  avoidPlayers?: boolean};
 /** ring cross-fade length for ringFade (s): 0.25 s = 7.5 frames at 30 fps */
 export const RING_FADE_S = 0.25;
 
@@ -149,7 +155,7 @@ const ROLE_TEXT: Record<string, string> = {'low-man': 'LOW MAN', split: 'SPLIT',
   'help-the-helper': 'HELP THE HELPER', 'x-out': 'X-OUT', guess: 'GUESS', recover: 'RECOVER', 'on-ball': 'ON BALL'};
 const ROLE_COLOR: Record<string, string> = {guess: VI.red, recover: VI.blue, 'x-out': VI.white};
 
-export const VI3D: React.FC<VI3DProps> = ({play, pt, layers: layers0, yaw = 0, focus, maxLanes = 3, showClosed = false, labels = true, scale = 1, cam, viewW = 1080, viewH = 1920, safe, deoverlap = false, budget, budgetPriority, ringFade = false}) => {
+export const VI3D: React.FC<VI3DProps> = ({play, pt, layers: layers0, yaw = 0, focus, maxLanes = 3, showClosed = false, labels = true, scale = 1, cam, viewW = 1080, viewH = 1920, safe, deoverlap = false, budget, budgetPriority, ringFade = false, avoidPlayers = false}) => {
   K = scale;
   LA = 1; LP = 0;
   // budget (opt-in): which requested layers may show at this moment, with their fade
@@ -343,6 +349,15 @@ export const VI3D: React.FC<VI3DProps> = ({play, pt, layers: layers0, yaw = 0, f
   if (tl2 && on('screen')) for (const sc of tl2.screens) {
     const k = `screen:${sc.screener}>${sc.user}`;
     const st = stateAt(tl2 as unknown as VITimeline, k, t, 0.15, 0.3);
+    if (ringFade) {
+      // Wave F (opt-in): outgoing ring of the previous screen state under its own stable key (approach -> set: the dashed
+      // POTENTIAL ring on the spot fades out while the solid REAL ring on the screener fades in; set -> approach: reverse)
+      const pv = prevStateAt(tl2 as unknown as VITimeline, k, t, RING_FADE_S);
+      if (pv && pv.alpha > 0.01) {
+        if (pv.prev === 'approach') els.push(<mesh key={`${k}:p~`} geometry={ring(sc.spot, 0.6, 0.06, 0.012, 12)} material={mat(VI.white, 0.8 * pv.alpha)} renderOrder={2} />);
+        else els.push(<mesh key={`${k}:r~`} geometry={ring(P(sc.screener), 0.6, 0.075, 0.012)} material={mat(VI.gold, 0.95 * pv.alpha)} renderOrder={2} />);
+      }
+    }
     if (st.alpha < 0.01) continue;
     const state = st.state ?? st.last;
     const S = P(sc.screener);
@@ -388,9 +403,21 @@ export const VI3D: React.FC<VI3DProps> = ({play, pt, layers: layers0, yaw = 0, f
   if (tl2 && on('corners')) {
     for (const c of ['L', 'R'] as const) {
       const st = stateAt(tl2 as unknown as VITimeline, `corner:${c}`, t);
+      const spot: V2 = c === 'L' ? [-6.55, 1.25] : [6.55, 1.25];
+      if (ringFade) {
+        // Wave F (opt-in): outgoing corner ring under its own stable key. empty -> filled: the dashed spot ring fades out;
+        // filled -> empty: the solid ring fades out on the attacker nearest the corner spot (the one who just left it)
+        const pv = prevStateAt(tl2 as unknown as VITimeline, `corner:${c}`, t, RING_FADE_S);
+        if (pv && pv.alpha > 0.01) {
+          if (pv.prev === 'empty') els.push(<mesh key={`corner:${c}:e~`} geometry={ring(spot, 0.7, 0.07, 0.012, 12)} material={mat(VI.white, 0.85 * pv.alpha)} renderOrder={2} />);
+          else if (pv.prev === 'filled') {
+            const lf = s.off.reduce((b, o) => (Math.hypot(P(o)[0] - spot[0], P(o)[1] - spot[1]) < Math.hypot(P(b)[0] - spot[0], P(b)[1] - spot[1]) ? o : b), s.off[0]);
+            if (lf) els.push(<mesh key={`corner:${c}:r~`} geometry={ring(P(lf), 0.62, 0.075, 0.012)} material={mat(VI.gold, 0.9 * pv.alpha)} renderOrder={2} />);
+          }
+        }
+      }
       if (st.alpha < 0.01) continue;
       const state = st.state ?? st.last;
-      const spot: V2 = c === 'L' ? [-6.55, 1.25] : [6.55, 1.25];
       // REAL occupant = solid ring on him; POTENTIAL (empty corner that should be filled) = dashed ring on the spot
       const occ = tk.s.off.find((o) => (c === 'L' ? s.pos[o][0] < -5.5 : s.pos[o][0] > 5.5) && s.pos[o][1] < 3.2);
       if (state === 'filled' && occ) els.push(<mesh key={`corner:${c}:r`} geometry={ring(P(occ), 0.62, 0.075, 0.012)} material={mat(VI.gold, 0.9 * st.alpha)} renderOrder={2} />);
@@ -435,7 +462,8 @@ export const VI3D: React.FC<VI3DProps> = ({play, pt, layers: layers0, yaw = 0, f
       const p = node.props;
       return {key: String(node.key), c: p.c, right: rr as V2, up: uu as V2, ...labelBox(p.text, p.size ?? 0.5), z: p.z ?? 0.018, prio};
     });
-    const pos = deoverlapLabels(CLAMP.pr, items, CLAMP.safe);
+    const obstacles = avoidPlayers ? s.off.concat(s.def).map((id) => bodyRect(CLAMP!.pr, P(id))).filter((r): r is NonNullable<typeof r> => !!r) : undefined;
+    const pos = deoverlapLabels(CLAMP.pr, items, CLAMP.safe, obstacles ? {obstacles} : {});
     for (const sl of labelSlots) els[sl.i] = React.cloneElement(sl.node, {c: pos[String(sl.node.key)] ?? sl.node.props.c, noClamp: true});
   }
   LA = 1;

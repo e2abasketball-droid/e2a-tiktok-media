@@ -5,10 +5,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import type {Play} from '../../tactical/play.ts';
-import {changes, viState} from './analytics.ts';
+import {changes, prevStateAt, viState} from './analytics.ts';
+import type {VITimeline} from './analytics.ts';
 import type {BudgetLayer} from './analytics2.ts';
 import {budgetAt, budgetTrack, pickBudget, pnrReads, rotationChain, rotationEvents, screensOf, spacingCheck, vi2Timeline} from './analytics2.ts';
-import {deoverlapLabels, labelRect, layoutOrder, rectOverlap, totalOverlap} from './labelLayout.ts';
+import {bodyRect, deoverlapLabels, labelRect, layoutOrder, rectOverlap, totalOverlap} from './labelLayout.ts';
 import type {LabelItem} from './labelLayout.ts';
 import {makeProjector, SAFE_9x16} from '../project3d.ts';
 import type {Cam3} from '../../t3d/camera3d.ts';
@@ -198,6 +199,59 @@ test('de-overlap: no room below the safe area -> the label goes above instead, s
   const pos = deoverlapLabels(pr, its, safe, {clamp: false});
   assert.ok(totalOverlap(pr, its, pos) < 1);
   assert.ok(pr.project([pos.B[0], pos.B[1], 0.018]).y < pr.project([pos.A[0], pos.A[1], 0.018]).y, 'B above A');
+});
+
+// ---------------------------------------------------------------- Wave F: player bodies as de-overlap obstacles
+test('avoidPlayers: a label on a player body is pushed in front of his feet (0 overlap); no obstacles = identical output', () => {
+  const pr = makeProjector(CAM, 1080, 1920);
+  const body = bodyRect(pr, [1.0, 5.0])!;
+  assert.ok(body.y1 - body.y0 > body.x1 - body.x0, 'standing body is taller than wide on screen');
+  // label centred on the body's chest on screen: unproject the middle of the body rect to the floor
+  const c = pr.unproject((body.x0 + body.x1) / 2, (body.y0 + body.y1) / 2, 0.018)!;
+  const its = [item('closeout:X1>O1:l', c, 8, 1.0, 0.25), item('far', [-5, 2], 1)];
+  const r0 = labelRect(pr, c, [1, 0], [0, 1], 1.0, 0.25, 0.018)!;
+  assert.ok(rectOverlap(r0, body) > 500, 'fixture: label on the body');
+  const plain = deoverlapLabels(pr, its, SAFE_9x16);
+  assert.deepEqual(deoverlapLabels(pr, its, SAFE_9x16, {}), plain);
+  assert.deepEqual(deoverlapLabels(pr, its, SAFE_9x16, {obstacles: []}), plain);
+  const av = deoverlapLabels(pr, its, SAFE_9x16, {obstacles: [body]});
+  const r1 = labelRect(pr, av['closeout:X1>O1:l'], [1, 0], [0, 1], 1.0, 0.25, 0.018)!;
+  assert.ok(rectOverlap(r1, body) < 1, `overlap after ${rectOverlap(r1, body)}`);
+  assert.ok(r1.y0 >= body.y1, 'label below (in front of) the feet');
+  assert.deepEqual(av.far, plain.far, 'labels away from bodies are untouched');
+});
+test('avoidPlayers: a body walking through a label pushes it continuously (no frame jump)', () => {
+  const pr = makeProjector(CAM, 1080, 1920);
+  const lab = item('L', [0, 4], 5);
+  const h = (() => { const r = labelRect(pr, [0, 4], [1, 0], [0, 1], 1.0, 0.32, 0.018)!; return r.y1 - r.y0; })();
+  const y0 = pr.project([0, 4, 0.018]).y;
+  let prev: number | null = null, maxStep = 0, maxPush = 0;
+  for (let i = 0; i <= 120; i++) {
+    const b = bodyRect(pr, [-4 + (8 * i) / 120, 4.1])!;     // standing on the label: the body covers it while passing
+    const pos = deoverlapLabels(pr, [lab], SAFE_9x16, {obstacles: [b]});
+    const y = pr.project([pos.L[0], pos.L[1], 0.018]).y;
+    if (prev !== null) maxStep = Math.max(maxStep, Math.abs(y - prev));
+    maxPush = Math.max(maxPush, y - y0);
+    prev = y;
+  }
+  console.log(`#   avoidPlayers sweep: max push ${maxPush.toFixed(1)} px, max label step ${maxStep.toFixed(1)} px/frame (label height ${h.toFixed(1)} px)`);
+  assert.ok(maxPush > h * 0.5, `the body really pushes the label (${maxPush.toFixed(1)} px)`);
+  assert.ok(maxStep < h * 0.5, `step ${maxStep.toFixed(1)}`);
+});
+// ---------------------------------------------------------------- Wave F: ringFade on screen / corner tracks
+test('ringFade (screen, corner): prevStateAt reports the outgoing state on real vi2 tracks (ddtr-a-roll), deterministic', () => {
+  const p = load('ddtr-a-roll');
+  const tl2 = vi2Timeline(p, 30) as unknown as VITimeline;
+  const find = (k: string, a: string, b: string) => { const tr = tl2.tracks[k]; return tr.findIndex((v, i) => i > 0 && v === b && tr[i - 1] === a); };
+  const iS = find('screen:O5>O1', 'approach', 'set'), iC = find('corner:L', 'empty', 'filled');
+  assert.ok(iS > 0 && iC > 0, `transitions exist (${iS}, ${iC})`);
+  for (const [k, i, prev] of [['screen:O5>O1', iS, 'approach'], ['corner:L', iC, 'empty']] as const) {
+    assert.deepEqual(prevStateAt(tl2, k, i / 30), {prev, alpha: 1});
+    const mid = prevStateAt(tl2, k, (i + 3) / 30)!;
+    assert.ok(mid.prev === prev && mid.alpha > 0 && mid.alpha < 1);
+    assert.deepEqual(prevStateAt(tl2, k, (i + 3) / 30), mid);
+    assert.equal(prevStateAt(tl2, k, (i + 8) / 30), null);
+  }
 });
 
 console.log(`# ${n} tests passed`);
