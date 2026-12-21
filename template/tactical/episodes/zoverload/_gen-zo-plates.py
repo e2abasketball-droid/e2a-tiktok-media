@@ -170,7 +170,7 @@ def build(look=None):
     # ================================================ s2 FORCE THE HELP: push-in + slow motion on the low defender
     e0, e1 = 9.78, 11.68
     d = r3(e1 - e0)
-    rm = remap([(0, 2.5), (d, 2.98)])
+    rm = remap([(0, 2.62), (d, Mm['X3_STEP'] + 0.23)])   # V002: X3 reacts to O1's downhill drive and steps FORWARD (visible here)
     add('s2', 'FORCE THE HELP (push-in, slow 0.25): the low defender X3 (cyan) sees the ball beat the top line and leaves his spot',
         e0, e1, 'M', rm, [key(0, cTop), key(d, cLeft, 'inOut')],
         [cyan('X3', 0.0, d), white('O1', 0.0, d, size=0.8),
@@ -180,12 +180,13 @@ def build(look=None):
     e0, e1 = 11.68, 17.6
     d = r3(e1 - e0)
     t_ball, t_scr, t_def = W('ball') - e0, W('screen', 2) - e0, W('defenders') - e0
-    rm = remap([(0, 2.98), (t_ball, Mm['X3_SET']), (t_scr, Mm['pinMid_hit']), (t_def, Mm['pinLow_hit']), (d - 1.5, 4.62), (d, 4.62)])
+    s3a = Mm['X3_STEP'] + 0.23
+    rm = remap([(0, s3a), (t_ball, Mm['X3_SET']), (t_def, Mm['pinLow_hit']), (d - 1.2, 4.7), (d, 4.7)])
     add('s3', 'DOUBLE PIN (tactical, paint): X3 reaches the ball, his spot is now EMPTY (gap), O4 pins the middle defender and O5 '
         'the weak low defender (two independent gold pulses, coral on the pinned men), the low-line coverage stretches away from '
         'the rim; short hold on the result', e0, e1, 'M', rm, [key(0, cLeft), key(t_ball + 0.4, cPaint, 'inOut'), key(d, cPaint)],
         [cyan('X3', 0.0, d),
-         {'type': 'gapReveal', 'at': E((-2.2, 1.7)), 'r': 1.05, 'trigger': {'id': 'X3', 'dist': 1.0}, 'color': GOLD,
+         {'type': 'gapReveal', 'at': E((-2.8, 2.25)), 'r': 0.95, 'trigger': {'id': 'X3', 'dist': 1.0}, 'color': GOLD,
           'from': r3(t_ball - 0.6), 'to': r3(t_scr + 0.2)},
          cells(t_ball - 0.2, d, opacity=0.26),
          pulse('O4', L(rm, Mm['pinMid_hit']) - 0.15, d), coral('X5', L(rm, Mm['pinMid_hit']) - 0.05, d),
@@ -232,7 +233,7 @@ def build(look=None):
         'open, O1 keeps attacking it: pull-up two (inside the arc)', e0, e1, 'S', rm, [key(0, cStay), key(d, cStay)],
         [cyan('X3', 0.0, d), white('O1', 0.0, L(rm, Ms['pullup'])),
          run('O1', 2.35, Ms['PULLUP_SET'], 0.0, L(rm, Ms['pullup']), WHITE, w=0.18),
-         {'type': 'gapReveal', 'at': E((-3.7, 4.95)), 'r': 1.0, 'trigger': {'id': 'O1', 'dist': 0.6}, 'color': GOLD,
+         {'type': 'gapReveal', 'at': E((-3.45, 4.95)), 'r': 1.0, 'trigger': {'id': 'O1', 'dist': 0.6}, 'color': GOLD,
           'from': r3(t_stays - 0.2), 'to': r3(L(rm, Ms['pullup']))},
          FX.hoop(L(rm, Ms['pullup_in']) - 0.05, d)],
         scr=[pinS('X3', 'STAYS', t_stays - 0.1, L(rm, Ms['pullup']), tone='white', dy=78, z=0.0, size=30)])

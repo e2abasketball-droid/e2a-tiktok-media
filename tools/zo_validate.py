@@ -5,7 +5,7 @@ contact 0.6-1.3 m), drops validate_man's MAN-TO-MAN "defence active" rule (this 
   2-3 shape at the start | step-up screen on the top-left defender | X3 steps up (main) / stays home (stay) |
   both pins set BEFORE the cut starts and the cut starts after X3 commits | pinned defenders fight (never freeze) |
   cutter in bounds and in front of the endline (never behind the basket) | pass lane clear of every defender |
-  open catch (claim) | at the catch nobody guards the left block | driver never beyond the arc at the pass (no three)
+  open catch (claim) | at the catch nobody guards the left side of the rim | driver never beyond the arc at the pass (no three)
   python3 tools/zo_validate.py template/tactical/plays/zo-main.json template/tactical/plays/zo-stay.json [-v]
 """
 import json, math, os, sys
@@ -45,7 +45,14 @@ def check_zo(pl):
     ck('O1 uses the step-up only after it is set (>= 0.3 s)', M['USE_SCREEN'] - M['STEPUP_SET'] >= 0.3, f"{M['USE_SCREEN'] - M['STEPUP_SET']:.2f} s")
     x3a, x3b = pos(pl, 'X3', M['FORK']), pos(pl, 'X3', M['FORK'] + 1.2)
     if pl['id'] == 'zo-main':
-        ck('X3 (low defender) steps up to the ball >= 1.3 m', dist(x3a, x3b) >= 1.3 and x3b[1] > x3a[1], f'{dist(x3a, x3b):.2f} m')
+        x3s = pos(pl, 'X3', M['X3_SET']); o1d = pos(pl, 'O1', M['DRIVE_END'])
+        ck('X3 (low defender) steps FORWARD to the ball >= 0.8 m (V002: mostly toward half court, never a sideline slide)',
+           dist(x3a, x3s) >= 0.8 and (x3s[1] - x3a[1]) >= abs(x3s[0] - x3a[0]), f'{dist(x3a, x3s):.2f} m, d={x3s[0]-x3a[0]:.2f},{x3s[1]-x3a[1]:.2f}')
+        dball, drim = dist(x3s, o1d), dist(o1d, RIM)
+        ck('X3 contains: 0.85-1.4 m from the ball and between the ball and the basket (closer to the rim than O1)',
+           0.85 <= dball <= 1.4 and dist(x3s, RIM) < drim, f'ball {dball:.2f} m, rim {dist(x3s, RIM):.2f} < {drim:.2f}')
+        ck('X3 is set before O1 stops (the drive slows because of the help)', M['X3_SET'] <= M['DRIVE_END'], f"{M['X3_SET']} <= {M['DRIVE_END']}")
+        ck('O1 drive stays off the sideline and the baseline (x >= -4.0, y >= 4.3)', o1d[0] >= -4.0 and o1d[1] >= 4.3, str([round(v, 2) for v in o1d]))
         ck('X3 reacts to the real drive (steps after O1 turns the corner, not before)', M['X3_STEP'] >= M['USE_SCREEN'] + 0.5)
         ck('pin 1: O4 on X5 (middle)', 'pinMid' in scr and scr['pinMid']['screener'] == 'O4' and scr['pinMid']['target'] == 'X5')
         ck('pin 2: O5 on X4 (weak low)', 'pinLow' in scr and scr['pinLow']['screener'] == 'O5' and scr['pinLow']['target'] == 'X4')
@@ -59,11 +66,12 @@ def check_zo(pl):
         ck('cutter in bounds, in front of the endline (y >= 0.45 m, never behind the basket)', min(ys) >= 0.45, f'min y {min(ys):.2f}')
         a, b = pos(pl, 'O1', M['pass']), pos(pl, 'O3', M['pass_c'])
         lane = [(x, round(min(seg_dist(pos(pl, x, M['pass'] + f * (M['pass_c'] - M['pass'])), a, b) for f in (0, .25, .5, .75, 1)), 2)) for x in DEF]
-        ck('pass lane clear: every defender >= 0.85 m from the ball line', min(v for _, v in lane) >= 0.85, str(lane))
+        ck('pass lane clear: every defender >= 0.85 m from the ball line, the on-ball helper X3 >= 0.5 m (bounce pass past his rim-side hip)',
+           all(v >= (0.5 if x == 'X3' else 0.85) for x, v in lane), str(lane))
         ck('driver inside the arc at the pass (no three-point look)', dist(a, RIM) < 6.6, f'{dist(a, RIM):.2f} m')
-        blk = (-1.3, 1.3)
+        blk = (-0.9, 1.1)
         dn = min(dist(pos(pl, x, M['CATCH']), blk) for x in DEF)
-        ck('at the catch nobody guards the left block (>= 1.4 m)', dn >= 1.4, f'{dn:.2f} m')
+        ck('at the catch nobody guards the left side of the rim (>= 1.4 m)', dn >= 1.4, f'{dn:.2f} m')
     else:
         ck('X3 stays home (moves <= 0.5 m)', dist(x3a, x3b) <= 0.5, f'{dist(x3a, x3b):.2f} m')
         sp = pos(pl, 'O1', M['pullup'])
