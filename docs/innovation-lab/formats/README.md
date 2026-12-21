@@ -43,3 +43,15 @@ FLOOR_BAD_FRAMES is a 3D wood-floor detector and fires on the navy 2D board (not
 | three v2 | 0 (v1: empty band 346 px + SWITCH on X1) | same 2 n/a ERRORs, 17 HEURISTIC | |
 Covers (6, clean frames, FactoryCover): `*_v2_cover.jpg` + `*_v2_cover_safe_areas.jpg` + `covers_v2_sheet.jpg`. The 2D covers show an
 empty board under the title gradient (honest but plain); on detail the logo sits on a player (cover time choice, human review).
+
+## lmpair (Lab S2 wave 4, branch `lab/lmpair`): a CLEAN Wrong vs Right pair for THE LAST MAN
+- New plays `lab-lm-wrong-v4` / `lab-lm-right-v4` from `tools/lab/lmpair/gen_lm_pair.py` (lab copy of the published
+  `lastman/v2/plays_lm2.py`, which is not touched): t_go 0.62 + merge_dribbles (no double dribble), drive from rest, X2 trails
+  0.95 m (kick-out lane open), micro keys dropped + lint runs re-timed (feasible.retime_run).
+- `python3 -I tools/lab/lmpair/build_pair.py --install` = generate -> `gates.py` (pipeline10 gate_play + qc2 --bb + turn_budget
+  --measure) -> prefix proof -> copy (refuses to overwrite a different file). Measured: both PASS every gate (test-play 16/16 and
+  12/12, ball suite 15/15, ball_state V2 0, lint 0 ERROR, qc2 --bb 0 ERROR, qc2 with skeleton 0 ERROR); max difference up to FORK
+  2.429 s = 0.000 m, first player > 5 cm = X3 at 2.617 s (old demo pair: up to 0.89 m before 2.4 s).
+- wrongright episode with it: text_collisions 0, qc2 --visual-qa only the 2 documented n/a ERRORs (FLOOR_BAD_FRAMES 2D board,
+  RT_AUDIO silent); pipeline10 `--idea play:lab-lm-wrong-v4,lab-lm-right-v4 --format wrongright --render` = CANDIDATE (rendered),
+  video_score 69.1 / 85. Previews: `SHOWROOM/S2/F_lmpair/`. Tests: `tools/tests/test_lab_lmpair.py` (8).
