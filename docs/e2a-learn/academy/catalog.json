@@ -1,0 +1,3056 @@
+{
+  "schema": "e2a.learn.catalog/v1",
+  "status": "REVIEW_REQUIRED (coach)",
+  "note": "All items UNPUBLISHED; FREE_DEMO = proposal only (owner decides); no prices (TBD).",
+  "items": [
+    {
+      "id": "E2AL-N04",
+      "title": "Court Language: Areas, Spots and Basic Terms",
+      "description": "Every master assumes this vocabulary; members starting from zero need it first. Terminology and diagram literacy only; 009 uses one/two passes away for defensive positioning.",
+      "category": "A",
+      "level": "L1",
+      "module": "M1-1",
+      "duration_s": null,
+      "planned_duration_s": [
+        210,
+        300
+      ],
+      "language": "en",
+      "thumbnail": null,
+      "objectives": [
+        "Name the court areas used in every lesson: paint, elbow, block, short corner, wing, slot, corner",
+        "Use strong side / weak side, ball side / help side, one pass away / two passes away",
+        "Read an E2A Learn diagram: players, ball, passes, cuts, screens and dribbles",
+        "Know the rule facts behind the court lines (three-point line, restricted area, 8 and 24 seconds)"
+      ],
+      "order": 1,
+      "related": [
+        "E2AL-N03",
+        "E2AL-N05",
+        "E2AL-N06"
+      ],
+      "resources": {
+        "spec": "docs/e2a-learn/academy/lessons/N04.md"
+      },
+      "questions": [],
+      "video_location": "NOT_RENDERED",
+      "current_version": null,
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "PLANNED"
+    },
+    {
+      "id": "E2AL-N03",
+      "title": "Reading the Game: Space, Time and Advantage",
+      "description": "Category A (IQ fundamentals) has no master at all. Course opener: a general reading method used across all lessons; no master teaches it as a topic.",
+      "category": "A",
+      "level": "L1",
+      "module": "M1-1",
+      "duration_s": null,
+      "planned_duration_s": [
+        210,
+        300
+      ],
+      "language": "en",
+      "thumbnail": null,
+      "objectives": [
+        "Explain what Basketball IQ means: seeing, deciding and acting before the defense",
+        "Scan the floor before the catch: ball, defenders, open space",
+        "Recognise 2-on-1 and 3-on-2 pictures in the half court",
+        "Name the three questions of every decision: where is the space, how much time, who is free"
+      ],
+      "order": 2,
+      "related": [
+        "E2AL-N04"
+      ],
+      "resources": {
+        "spec": "docs/e2a-learn/academy/lessons/N03.md"
+      },
+      "questions": [],
+      "video_location": "NOT_RENDERED",
+      "current_version": null,
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "PLANNED"
+    },
+    {
+      "id": "E2AL-007",
+      "title": "European Spacing Principles",
+      "description": "Five defenders cannot cover the whole court: spacing makes them choose. Static spacing is a picture; dynamic spacing is a reaction.",
+      "category": "C",
+      "level": "L1",
+      "module": "M1-2",
+      "duration_s": 482.9,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-007_EUROPEAN_SPACING/E2AL-007_thumbnail_1920x1080.jpg",
+      "objectives": [
+        "Open driving and passing lanes.",
+        "Make one defender guard two attackers.",
+        "Create time to decide."
+      ],
+      "order": 3,
+      "related": [
+        "E2AL-001",
+        "E2AL-006",
+        "E2AL-015",
+        "E2AL-017",
+        "E2AL-020",
+        "E2AL-021",
+        "E2AL-N01",
+        "E2AL-N02",
+        "E2AL-N07",
+        "E2AL-N11",
+        "E2AL-N12",
+        "E2AL-N13"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-007",
+        "lesson_pack": "docs/e2a-learn/pilot-resources/out/E2AL-007.json",
+        "diagrams": [
+          "docs/e2a-learn/pilot-resources/out/E2AL-007_drill1.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-007_drill2.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-007_drill3.svg"
+        ]
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-007_EUROPEAN_SPACING/V4/ (current version folder; master file not stored there, see ENTREGA)",
+      "current_version": "V4",
+      "publication_status": "UNPUBLISHED",
+      "access": "FREE_DEMO",
+      "access_note": "FREE_DEMO is a PROPOSAL for the owner",
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-015",
+      "title": "The Art of Off Ball Movement",
+      "description": "Read your defender. Time your cut with the pass.",
+      "category": "B",
+      "level": "L1",
+      "module": "M1-2",
+      "duration_s": 416.1,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-015_OFF_BALL_MOVEMENT/E2AL-015_thumbnail_1920x1080.jpg",
+      "objectives": [
+        "Choose the cut from the defender: backdoor, V-cut, L-cut, 45-degree, baseline.",
+        "Relocate after every pass.",
+        "Move correctly during baseline and middle penetration."
+      ],
+      "order": 4,
+      "related": [
+        "E2AL-007",
+        "E2AL-017",
+        "E2AL-019",
+        "E2AL-023",
+        "E2AL-030",
+        "E2AL-041",
+        "E2AL-N01",
+        "E2AL-N10",
+        "E2AL-N13"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-015",
+        "lesson_pack": "docs/e2a-learn/pilot-resources/out/E2AL-015.json",
+        "diagrams": [
+          "docs/e2a-learn/pilot-resources/out/E2AL-015_drill1.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-015_drill2.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-015_drill3.svg"
+        ]
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-015_OFF_BALL_MOVEMENT/V3/E2AL-015_The_Art_of_Off-Ball_Movement_V3.mp4",
+      "current_version": "V3",
+      "publication_status": "UNPUBLISHED",
+      "access": "FREE_DEMO",
+      "access_note": "FREE_DEMO is a PROPOSAL for the owner",
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-N01",
+      "title": "Give and Go: Pass and Cut",
+      "description": "Pass and cut is the first team-play principle; today it is only a chapter inside other lessons. A full Foundation lesson on the one read (front cut / backdoor / fill) that 017 shows in one chapter and 055 uses only against a press; adds mistakes, refill and a check question.",
+      "category": "C",
+      "level": "L1",
+      "module": "M1-2",
+      "duration_s": null,
+      "planned_duration_s": [
+        210,
+        300
+      ],
+      "language": "en",
+      "thumbnail": null,
+      "objectives": [
+        "Explain why a player who passes and stands makes the defense easier",
+        "Read the passer's defender after the pass: front cut, backdoor cut or keep going and fill",
+        "Use a change of pace and a target hand to finish the cut",
+        "Refill the spot the cutter leaves so spacing survives"
+      ],
+      "order": 5,
+      "related": [
+        "E2AL-007",
+        "E2AL-015",
+        "E2AL-017",
+        "E2AL-055",
+        "E2AL-N14"
+      ],
+      "resources": {
+        "spec": "docs/e2a-learn/academy/lessons/N01.md"
+      },
+      "questions": [],
+      "video_location": "NOT_RENDERED",
+      "current_version": null,
+      "publication_status": "UNPUBLISHED",
+      "access": "FREE_DEMO",
+      "access_note": "FREE_DEMO is a PROPOSAL for the owner",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "E2AL-N05",
+      "title": "Triple Threat and the Catch: Ready to Shoot, Drive or Pass",
+      "description": "Individual offense basics (category B) are missing at Foundation. No closeout, no trap: the basic catch-and-face skill that 020 and 036 assume in harder contexts.",
+      "category": "B",
+      "level": "L1",
+      "module": "M1-3",
+      "duration_s": null,
+      "planned_duration_s": [
+        210,
+        300
+      ],
+      "language": "en",
+      "thumbnail": null,
+      "objectives": [
+        "Catch on balance with eyes on the rim and the floor",
+        "Hold the triple-threat position and protect the ball with the body",
+        "Use legal pivots (FIBA Art. 25) to see and pass",
+        "Choose shoot, drive or pass from the defender's distance"
+      ],
+      "order": 6,
+      "related": [
+        "E2AL-N02",
+        "E2AL-N04",
+        "E2AL-N09"
+      ],
+      "resources": {
+        "spec": "docs/e2a-learn/academy/lessons/N05.md"
+      },
+      "questions": [],
+      "video_location": "NOT_RENDERED",
+      "current_version": null,
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "PLANNED"
+    },
+    {
+      "id": "E2AL-N09",
+      "title": "Dribble With a Purpose: Attack, Escape or Reset",
+      "description": "Simple decisions with the ball are thin at Foundation. Half-court decision rule for every dribble; the masters discuss it only against presses or traps.",
+      "category": "B",
+      "level": "L1",
+      "module": "M1-3",
+      "duration_s": null,
+      "planned_duration_s": [
+        210,
+        300
+      ],
+      "language": "en",
+      "thumbnail": null,
+      "objectives": [
+        "Explain the three purposes of a dribble: attack a gap, escape pressure, improve a passing angle",
+        "Recognise a dribble with no purpose and its cost (time, spacing, turnovers)",
+        "Pass when a teammate is already open",
+        "Keep the dribble alive under pressure instead of picking it up"
+      ],
+      "order": 7,
+      "related": [
+        "E2AL-019",
+        "E2AL-N05"
+      ],
+      "resources": {
+        "spec": "docs/e2a-learn/academy/lessons/N09.md"
+      },
+      "questions": [],
+      "video_location": "NOT_RENDERED",
+      "current_version": null,
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "PLANNED"
+    },
+    {
+      "id": "E2AL-N02",
+      "title": "Drive and Kick: Create and Use the Advantage",
+      "description": "The advantage concept is assumed by most masters but never taught on its own. Teaches the IDEA of advantage (create, keep, finish) as the subject, not as a chapter of spacing (007), read-and-react (017) or closeouts (020); it is the bridge lesson those three assume.",
+      "category": "C",
+      "level": "L1",
+      "module": "M1-3",
+      "duration_s": null,
+      "planned_duration_s": [
+        210,
+        300
+      ],
+      "language": "en",
+      "thumbnail": null,
+      "objectives": [
+        "Define an advantage: one defender forced to guard two attackers",
+        "Drive to make a help defender commit, then pass to the player he left",
+        "Move off the ball on a drive: lift, drift, fill the dunker spot, keep the corner",
+        "Make the extra pass when the first closeout arrives"
+      ],
+      "order": 8,
+      "related": [
+        "E2AL-007",
+        "E2AL-017",
+        "E2AL-N05",
+        "E2AL-N11",
+        "E2AL-N12",
+        "E2AL-N15"
+      ],
+      "resources": {
+        "spec": "docs/e2a-learn/academy/lessons/N02.md"
+      },
+      "questions": [],
+      "video_location": "NOT_RENDERED",
+      "current_version": null,
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "E2AL-017",
+      "title": "The Read and React Offense",
+      "description": "Masterclass: Principles Versus Set Plays, Starting with Correct Spacing, Pass and Cut, Filling Empty Spaces, Reading Defensive Denial.",
+      "category": "C",
+      "level": "L1",
+      "module": "M1-3",
+      "duration_s": 414.1,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-017_READ_AND_REACT/E2AL-017_thumbnail_1920x1080.jpg",
+      "objectives": [
+        "Explain: Principles Versus Set Plays",
+        "Recognise and apply: Starting with Correct Spacing",
+        "Recognise and apply: Pass and Cut",
+        "Recognise and apply: Filling Empty Spaces"
+      ],
+      "order": 9,
+      "related": [
+        "E2AL-007",
+        "E2AL-015",
+        "E2AL-N01",
+        "E2AL-N02",
+        "E2AL-N17"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-017"
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-017_READ_AND_REACT/V3/E2AL-017_read-and-react_V3.mp4",
+      "current_version": "V3",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-N06",
+      "title": "Guarding the Ball: Stance, Cushion and Containment",
+      "description": "Individual defense on the ball is not taught as its own topic. Half-court containment of a live dribbler; 016 is about closeouts, 054 about full-court pressure.",
+      "category": "D",
+      "level": "L1",
+      "module": "M1-4",
+      "duration_s": null,
+      "planned_duration_s": [
+        210,
+        300
+      ],
+      "language": "en",
+      "thumbnail": null,
+      "objectives": [
+        "Take a balanced stance at the right cushion for a shooter and a driver",
+        "Slide and drop-step to stay between the ball and the basket",
+        "Force the dribbler to one side without reaching",
+        "Know when you have been beaten and need help"
+      ],
+      "order": 10,
+      "related": [
+        "E2AL-054",
+        "E2AL-N04"
+      ],
+      "resources": {
+        "spec": "docs/e2a-learn/academy/lessons/N06.md"
+      },
+      "questions": [],
+      "video_location": "NOT_RENDERED",
+      "current_version": null,
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "PLANNED"
+    },
+    {
+      "id": "E2AL-016",
+      "title": "Closeouts and Defensive Footwork",
+      "description": "Everything starts with the stance: feet wide, knees bent, hips low, weight on the balls of the feet. Slide to stay in front, turn and run to recover, then slide again.",
+      "category": "D",
+      "level": "L1",
+      "module": "M1-4",
+      "duration_s": 327.1,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-016_CLOSEOUTS_DEFENSIVE_FOOTWORK/E2AL-016_thumbnail.jpg",
+      "objectives": [
+        "Contest the shot without giving up the straight-line drive.",
+        "Push the drive into the help.",
+        "Help and still recover."
+      ],
+      "order": 11,
+      "related": [
+        "E2AL-002",
+        "E2AL-009",
+        "E2AL-020",
+        "E2AL-022",
+        "E2AL-038"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-016",
+        "lesson_pack": "docs/e2a-learn/pilot-resources/out/E2AL-016.json",
+        "diagrams": [
+          "docs/e2a-learn/pilot-resources/out/E2AL-016_drill1.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-016_drill2.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-016_drill3.svg"
+        ]
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-016_CLOSEOUTS_DEFENSIVE_FOOTWORK/V2/ (current version folder; master file not stored there, see ENTREGA)",
+      "current_version": "V2",
+      "publication_status": "UNPUBLISHED",
+      "access": "FREE_DEMO",
+      "access_note": "FREE_DEMO is a PROPOSAL for the owner",
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-009",
+      "title": "Help Defense and Rotations",
+      "description": "Five players, one defense: pressure on the ball, gaps one pass away, help side protects the rim. Ball, you, man: closer to the ball than your man, between him and the basket, see both.",
+      "category": "E",
+      "level": "L1",
+      "module": "M1-4",
+      "duration_s": 429.1,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-009_HELP_DEFENSE_ROTATIONS/E2AL-009_thumbnail.jpg",
+      "objectives": [
+        "Stop penetration before the restricted area.",
+        "Recover to shooters under control after the kick-out.",
+        "Rotate together and talk on every rotation."
+      ],
+      "order": 12,
+      "related": [
+        "E2AL-002",
+        "E2AL-004",
+        "E2AL-010",
+        "E2AL-016",
+        "E2AL-020",
+        "E2AL-021",
+        "E2AL-022",
+        "E2AL-024",
+        "E2AL-028",
+        "E2AL-034",
+        "E2AL-038",
+        "E2AL-048",
+        "E2AL-052",
+        "E2AL-054",
+        "E2AL-N08",
+        "E2AL-N10",
+        "E2AL-N14",
+        "E2AL-N17"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-009",
+        "lesson_pack": "docs/e2a-learn/pilot-resources/out/E2AL-009.json",
+        "diagrams": [
+          "docs/e2a-learn/pilot-resources/out/E2AL-009_drill1.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-009_drill2.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-009_drill3.svg"
+        ]
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-009_HELP_DEFENSE_ROTATIONS/V6/E2AL-009_Help-Defense-and-Rotations_16x9_1080p_master_V6.mp4",
+      "current_version": "V6",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-052",
+      "title": "Defensive Rebounding",
+      "description": "Masterclass: Recognizing the Shot, Box-out Fundamentals, Rebounding Against Interior Players, Weak-side Rebounding, Long Rebounds.",
+      "category": "D",
+      "level": "L1",
+      "module": "M1-4",
+      "duration_s": 359.7,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-052_DEFENSIVE_REBOUNDING/E2AL-052_thumbnail.jpg",
+      "objectives": [
+        "Explain: Recognizing the Shot",
+        "Recognise and apply: Box-out Fundamentals",
+        "Recognise and apply: Rebounding Against Interior Players",
+        "Recognise and apply: Weak-side Rebounding"
+      ],
+      "order": 13,
+      "related": [
+        "E2AL-009"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-052"
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-052_DEFENSIVE_REBOUNDING/V4/E2AL-052_Defensive-Rebounding_16x9_1080p_master_V4.mp4.part01 (split parts, see JOIN/sha256)",
+      "current_version": "V4",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-N07",
+      "title": "Positions as Roles: Handler, Wing, Big in Modern Basketball",
+      "description": "Category F has no master. No master covers positions or roles (category F empty).",
+      "category": "F",
+      "level": "L1",
+      "module": "M1-5",
+      "duration_s": null,
+      "planned_duration_s": [
+        210,
+        300
+      ],
+      "language": "en",
+      "thumbnail": null,
+      "objectives": [
+        "Explain why positions today are flexible roles, not fixed spots",
+        "Describe what a handler, a wing and a big usually do on offense and defense",
+        "Show how one player changes role during a possession",
+        "Connect each role to spacing: corners, slots, dunker spot, top"
+      ],
+      "order": 14,
+      "related": [
+        "E2AL-007",
+        "E2AL-N16"
+      ],
+      "resources": {
+        "spec": "docs/e2a-learn/academy/lessons/N07.md"
+      },
+      "questions": [],
+      "video_location": "NOT_RENDERED",
+      "current_version": null,
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "PLANNED"
+    },
+    {
+      "id": "E2AL-N08",
+      "title": "Talk, Trust and Effort: Communication on Both Ends",
+      "description": "Category G (collective intelligence and mindset) has no master. General communication habits for any defense and offense; 002/059 cover talk inside one system.",
+      "category": "G",
+      "level": "L1",
+      "module": "M1-5",
+      "duration_s": null,
+      "planned_duration_s": [
+        210,
+        300
+      ],
+      "language": "en",
+      "thumbnail": null,
+      "objectives": [
+        "Use the basic defensive calls: ball, help, screen, switch, shot",
+        "Call on offense: where you want the ball, cut, reset",
+        "Explain why talk makes rotations faster than eyes alone",
+        "Recognise effort habits that the team trusts: sprint back, box out, help the helper"
+      ],
+      "order": 15,
+      "related": [
+        "E2AL-009",
+        "E2AL-N17"
+      ],
+      "resources": {
+        "spec": "docs/e2a-learn/academy/lessons/N08.md"
+      },
+      "questions": [],
+      "video_location": "NOT_RENDERED",
+      "current_version": null,
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "PLANNED"
+    },
+    {
+      "id": "E2AL-020",
+      "title": "Attacking Defensive Closeouts",
+      "description": "Every closeout is a defender running to catch up: for a moment he is out of position. Read before you receive.",
+      "category": "B",
+      "level": "L2",
+      "module": "M2-1",
+      "duration_s": 329.1,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-020_ATTACKING_CLOSEOUTS/E2AL-020_thumbnail.jpg",
+      "objectives": [
+        "Turn a small advantage into a good shot, a drive, or the right pass.",
+        "Beat the first defender, then read the help."
+      ],
+      "order": 16,
+      "related": [
+        "E2AL-007",
+        "E2AL-009",
+        "E2AL-016",
+        "E2AL-N15",
+        "E2AL-N18"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-020",
+        "lesson_pack": "docs/e2a-learn/pilot-resources/out/E2AL-020.json",
+        "diagrams": [
+          "docs/e2a-learn/pilot-resources/out/E2AL-020_drill1.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-020_drill2.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-020_drill3.svg"
+        ]
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-020_ATTACKING_CLOSEOUTS/V3/E2AL-020_Attacking-Defensive-Closeouts_16x9_1080p_master_V3.mp4",
+      "current_version": "V3",
+      "publication_status": "UNPUBLISHED",
+      "access": "FREE_DEMO",
+      "access_note": "FREE_DEMO is a PROPOSAL for the owner",
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-N15",
+      "title": "Shot Selection: What Is a Good Shot?",
+      "description": "Category A (IQ) needs an L2 decision lesson; shot quality claims are REVIEW_REQUIRED (coach). Shot quality as a team decision; 020 covers the catch-and-shoot read against a closeout.",
+      "category": "A",
+      "level": "L2",
+      "module": "M2-1",
+      "duration_s": null,
+      "planned_duration_s": [
+        210,
+        300
+      ],
+      "language": "en",
+      "thumbnail": null,
+      "objectives": [
+        "Rank shots by quality: open rim, open three, open mid-range, contested",
+        "Use time, score and teammates to judge a shot",
+        "Turn a good shot into a great shot with one more pass",
+        "Recognise the shots a defense wants you to take"
+      ],
+      "order": 17,
+      "related": [
+        "E2AL-020",
+        "E2AL-N02",
+        "E2AL-N18",
+        "E2AL-N21"
+      ],
+      "resources": {
+        "spec": "docs/e2a-learn/academy/lessons/N15.md"
+      },
+      "questions": [],
+      "video_location": "NOT_RENDERED",
+      "current_version": null,
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "PLANNED"
+    },
+    {
+      "id": "E2AL-N12",
+      "title": "Transition Offense: Run the Lanes and Read the Numbers",
+      "description": "Transition offense (owner L2 topic) has no master. The attacking side; 038 is the defending side.",
+      "category": "C",
+      "level": "L2",
+      "module": "M2-1",
+      "duration_s": null,
+      "planned_duration_s": [
+        210,
+        300
+      ],
+      "language": "en",
+      "thumbnail": null,
+      "objectives": [
+        "Fill the lanes after a rebound or steal: wide wings, middle ball, rim runner, trailer",
+        "Play 2-on-1 and 3-on-2: attack to make one defender commit",
+        "Know when to stop and flow into half-court offense",
+        "Avoid the common errors: everyone in the middle, early contested shots"
+      ],
+      "order": 18,
+      "related": [
+        "E2AL-007",
+        "E2AL-N02",
+        "E2AL-N21"
+      ],
+      "resources": {
+        "spec": "docs/e2a-learn/academy/lessons/N12.md"
+      },
+      "questions": [],
+      "video_location": "NOT_RENDERED",
+      "current_version": null,
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "PLANNED"
+    },
+    {
+      "id": "E2AL-N10",
+      "title": "Setting and Using Screens: Angle, Timing and the Screener's Second Action",
+      "description": "No master teaches what a screen is and how to set it. Generic screening fundamentals that 030, 037, 003 and 047 assume; those apply them to one action.",
+      "category": "C",
+      "level": "L2",
+      "module": "M2-2",
+      "duration_s": null,
+      "planned_duration_s": [
+        210,
+        300
+      ],
+      "language": "en",
+      "thumbnail": null,
+      "objectives": [
+        "Set a legal stationary screen (FIBA Art. 33.7: screening) with the right angle",
+        "Wait for the screen and set up the defender before using it",
+        "Read the defender: go over, go under, switch",
+        "Explain the screener's second action: roll, pop, slip or re-screen"
+      ],
+      "order": 19,
+      "related": [
+        "E2AL-003",
+        "E2AL-009",
+        "E2AL-015",
+        "E2AL-021",
+        "E2AL-029",
+        "E2AL-030",
+        "E2AL-037",
+        "E2AL-041",
+        "E2AL-047",
+        "E2AL-N11"
+      ],
+      "resources": {
+        "spec": "docs/e2a-learn/academy/lessons/N10.md"
+      },
+      "questions": [],
+      "video_location": "NOT_RENDERED",
+      "current_version": null,
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "PLANNED"
+    },
+    {
+      "id": "E2AL-N11",
+      "title": "Pick and Roll Basics: The Two-Player Game",
+      "description": "There is no basic pick and roll master although 10+ lessons assume it. The base pick and roll; 003 (Spain), 034 (short roll) and 050 (Horns) are advanced variants and 004 is the defense.",
+      "category": "C",
+      "level": "L2",
+      "module": "M2-2",
+      "duration_s": null,
+      "planned_duration_s": [
+        210,
+        300
+      ],
+      "language": "en",
+      "thumbnail": null,
+      "objectives": [
+        "Describe the pick and roll: screen on the ball, two threats, two defenders",
+        "Read the ball defender: over, under or switch",
+        "Read the big defender: scorer, pass to the roller or pocket pass",
+        "Space the other three: corners filled, weak-side lift, low man occupied"
+      ],
+      "order": 20,
+      "related": [
+        "E2AL-003",
+        "E2AL-004",
+        "E2AL-007",
+        "E2AL-031",
+        "E2AL-034",
+        "E2AL-047",
+        "E2AL-N02",
+        "E2AL-N10",
+        "E2AL-N16",
+        "E2AL-N18"
+      ],
+      "resources": {
+        "spec": "docs/e2a-learn/academy/lessons/N11.md"
+      },
+      "questions": [],
+      "video_location": "NOT_RENDERED",
+      "current_version": null,
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "PLANNED"
+    },
+    {
+      "id": "E2AL-047",
+      "title": "The Dribble Handoff",
+      "description": "The giver's body becomes a legal screen once he plants and stays still. Timing decides everything: arrive as the giver plants.",
+      "category": "C",
+      "level": "L2",
+      "module": "M2-2",
+      "duration_s": 410.7,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-047_DRIBBLE_HANDOFF/E2AL-047_thumbnail.jpg",
+      "objectives": [
+        "Two defenders must solve one action and guard the exchange.",
+        "Create a small advantage, then make it bigger with the next action."
+      ],
+      "order": 21,
+      "related": [
+        "E2AL-041",
+        "E2AL-050",
+        "E2AL-056",
+        "E2AL-N10",
+        "E2AL-N11"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-047",
+        "lesson_pack": "docs/e2a-learn/pilot-resources/out/E2AL-047.json",
+        "diagrams": [
+          "docs/e2a-learn/pilot-resources/out/E2AL-047_drill1.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-047_drill2.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-047_drill3.svg"
+        ]
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-047_DRIBBLE_HANDOFF/V2/ (current version folder; master file not stored there, see ENTREGA)",
+      "current_version": "V2",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-N13",
+      "title": "Post Play Basics: Seal, Catch and Read the Help",
+      "description": "Individual post offense is missing although post defense (028, 060) exists. Offensive post basics; 028 is post defense, 031 seals only after a switch.",
+      "category": "B",
+      "level": "L2",
+      "module": "M2-2",
+      "duration_s": null,
+      "planned_duration_s": [
+        210,
+        300
+      ],
+      "language": "en",
+      "thumbnail": null,
+      "objectives": [
+        "Seal the defender and give a target",
+        "Make the entry pass from the right angle",
+        "Read the post defender and the help: score, kick out, re-post",
+        "Space around the post so a double team leaves a shooter open"
+      ],
+      "order": 22,
+      "related": [
+        "E2AL-007",
+        "E2AL-015",
+        "E2AL-031"
+      ],
+      "resources": {
+        "spec": "docs/e2a-learn/academy/lessons/N13.md"
+      },
+      "questions": [],
+      "video_location": "NOT_RENDERED",
+      "current_version": null,
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "PLANNED"
+    },
+    {
+      "id": "E2AL-N16",
+      "title": "The Modern Big: Screener, Roller, Popper, Passer",
+      "description": "Positions as modern roles at L2. Role lesson (category F); 034 is one action of the big.",
+      "category": "F",
+      "level": "L2",
+      "module": "M2-2",
+      "duration_s": null,
+      "planned_duration_s": [
+        210,
+        300
+      ],
+      "language": "en",
+      "thumbnail": null,
+      "objectives": [
+        "Describe the jobs of a modern big on offense: screen, roll, pop, short roll, handoff, pass",
+        "Choose roll or pop from the coverage and the spacing",
+        "Describe the big's defensive jobs: protect the rim, coverage, rebound",
+        "Explain why guards and wings also screen in modern basketball"
+      ],
+      "order": 23,
+      "related": [
+        "E2AL-N07",
+        "E2AL-N11"
+      ],
+      "resources": {
+        "spec": "docs/e2a-learn/academy/lessons/N16.md"
+      },
+      "questions": [],
+      "video_location": "NOT_RENDERED",
+      "current_version": null,
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "PLANNED"
+    },
+    {
+      "id": "E2AL-030",
+      "title": "The Stagger Screen",
+      "description": "Space the floor. Four metres between legal screens.",
+      "category": "C",
+      "level": "L2",
+      "module": "M2-3",
+      "duration_s": 418.2,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-030_STAGGER_SCREEN/E2AL-030_thumbnail.jpg",
+      "objectives": [
+        "Free a shooter with two off-ball screens in a row and force the defense into a decision.",
+        "Read the four defender reactions: curl, straight out, fade, backdoor.",
+        "Punish a switch with the slip or the mismatch."
+      ],
+      "order": 24,
+      "related": [
+        "E2AL-015",
+        "E2AL-022",
+        "E2AL-027",
+        "E2AL-037",
+        "E2AL-N10"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-030",
+        "lesson_pack": "docs/e2a-learn/pilot-resources/out/E2AL-030.json",
+        "diagrams": [
+          "docs/e2a-learn/pilot-resources/out/E2AL-030_drill1.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-030_drill2.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-030_drill3.svg"
+        ]
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-030_STAGGER_SCREEN/V2/ (current version folder; master file not stored there, see ENTREGA)",
+      "current_version": "V2",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-027",
+      "title": "The Floppy Action",
+      "description": "Masterclass: Understanding the Floppy, Initial Alignment, Single-screen Side, Double-screen Side, Reading the Defender.",
+      "category": "C",
+      "level": "L2",
+      "module": "M2-3",
+      "duration_s": 369.6,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-027_FLOPPY_ACTION/E2AL-027_thumbnail.jpg",
+      "objectives": [
+        "Explain: Understanding the Floppy",
+        "Recognise and apply: Initial Alignment",
+        "Recognise and apply: Single-screen Side",
+        "Recognise and apply: Double-screen Side"
+      ],
+      "order": 25,
+      "related": [
+        "E2AL-030"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-027"
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-027_FLOPPY_ACTION/V2/ (current version folder; master file not stored there, see ENTREGA)",
+      "current_version": "V2",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-041",
+      "title": "The Iverson Cut",
+      "description": "Legal screens. A change of speed.",
+      "category": "C",
+      "level": "L2",
+      "module": "M2-3",
+      "duration_s": 355.9,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-041_IVERSON_CUT/E2AL-041_thumbnail.jpg",
+      "objectives": [
+        "Move a perimeter player from one side to the other across two elbow screens.",
+        "Read trail, under, anticipation and switch.",
+        "Flow into pick and roll, handoff or a decoy action."
+      ],
+      "order": 26,
+      "related": [
+        "E2AL-015",
+        "E2AL-047",
+        "E2AL-N10"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-041",
+        "lesson_pack": "docs/e2a-learn/pilot-resources/out/E2AL-041.json",
+        "diagrams": [
+          "docs/e2a-learn/pilot-resources/out/E2AL-041_drill1.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-041_drill2.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-041_drill3.svg"
+        ]
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-041_IVERSON_CUT/V2/ (current version folder; master file not stored there, see ENTREGA)",
+      "current_version": "V2",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-021",
+      "title": "The Hammer Action",
+      "description": "Drive to create help: no help, no Hammer. Screen on time: after the helper sinks.",
+      "category": "C",
+      "level": "L2",
+      "module": "M2-3",
+      "duration_s": 336.0,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-021_HAMMER_ACTION/E2AL-021_thumbnail.jpg",
+      "objectives": [
+        "Execute the four parts in one rhythm: baseline drive, help sinks, back screen on the helper with a fade, Hammer pass.",
+        "Read the four defensive answers: deep help, no help, switch, anticipation."
+      ],
+      "order": 27,
+      "related": [
+        "E2AL-007",
+        "E2AL-009",
+        "E2AL-N10"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-021",
+        "lesson_pack": "docs/e2a-learn/pilot-resources/out/E2AL-021.json",
+        "diagrams": [
+          "docs/e2a-learn/pilot-resources/out/E2AL-021_drill1.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-021_drill2.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-021_drill3.svg"
+        ]
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-021_HAMMER_ACTION/V2/ (current version folder; master file not stored there, see ENTREGA)",
+      "current_version": "V2",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-N14",
+      "title": "Defending the Cutter: Jump to the Ball",
+      "description": "The defensive answer to the most basic team action is not taught. Man-to-man defense of the pass and cut (pairs with N01); 048 is denial on screens, 024 cuts in a zone.",
+      "category": "D",
+      "level": "L2",
+      "module": "M2-4",
+      "duration_s": null,
+      "planned_duration_s": [
+        210,
+        300
+      ],
+      "language": "en",
+      "thumbnail": null,
+      "objectives": [
+        "Jump to the ball after your player passes",
+        "Stay between the cutter and the ball on a give and go",
+        "Defend the backdoor when you deny",
+        "Bump the cutter legally and recover"
+      ],
+      "order": 28,
+      "related": [
+        "E2AL-009",
+        "E2AL-N01"
+      ],
+      "resources": {
+        "spec": "docs/e2a-learn/academy/lessons/N14.md"
+      },
+      "questions": [],
+      "video_location": "NOT_RENDERED",
+      "current_version": null,
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "PLANNED"
+    },
+    {
+      "id": "E2AL-022",
+      "title": "Defending Off Ball Screens",
+      "description": "Talk early. See both: the ball and your man.",
+      "category": "D",
+      "level": "L2",
+      "module": "M2-4",
+      "duration_s": 355.8,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-022_DEFENDING_OFF_BALL_SCREENS/E2AL-022_thumbnail.jpg",
+      "objectives": [
+        "Recognise pindown, horizontal, back and stagger screens.",
+        "Choose the route from the shooter, the screen location and the team plan.",
+        "Two defenders, two jobs: the shooter's defender takes the route, the screener's defender calls it and helps."
+      ],
+      "order": 29,
+      "related": [
+        "E2AL-009",
+        "E2AL-016",
+        "E2AL-030",
+        "E2AL-048"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-022",
+        "lesson_pack": "docs/e2a-learn/pilot-resources/out/E2AL-022.json",
+        "diagrams": [
+          "docs/e2a-learn/pilot-resources/out/E2AL-022_drill1.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-022_drill2.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-022_drill3.svg"
+        ]
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-022_DEFENDING_OFF_BALL_SCREENS/V2/ (current version folder; master file not stored there, see ENTREGA)",
+      "current_version": "V2",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-048",
+      "title": "Defensive Denial and Top Lock",
+      "description": "Deny the catch. Lock the route.",
+      "category": "D",
+      "level": "L2",
+      "module": "M2-4",
+      "duration_s": 357.3,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-048_DENIAL_AND_TOP_LOCK/E2AL-048_thumbnail.jpg",
+      "objectives": [
+        "Choose standard, gap or aggressive denial from the opponent and the team philosophy.",
+        "Top-lock pin-downs and staggers.",
+        "Recognise and stop the backdoor as a team."
+      ],
+      "order": 30,
+      "related": [
+        "E2AL-009",
+        "E2AL-022",
+        "E2AL-032"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-048",
+        "lesson_pack": "docs/e2a-learn/pilot-resources/out/E2AL-048.json",
+        "diagrams": [
+          "docs/e2a-learn/pilot-resources/out/E2AL-048_drill1.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-048_drill2.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-048_drill3.svg"
+        ]
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-048_DENIAL_AND_TOP_LOCK/V2/ (current version folder; master file not stored there, see ENTREGA)",
+      "current_version": "V2",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-028",
+      "title": "Post Defense and Double Teams",
+      "description": "Fight for position before the catch. Behind, three-quarter, or front with help.",
+      "category": "D",
+      "level": "L2",
+      "module": "M2-4",
+      "duration_s": 359.0,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-028_POST_DEFENSE_DOUBLE_TEAMS/E2AL-028_thumbnail.jpg",
+      "objectives": [
+        "Move the post higher, away from the block, with legal body contact.",
+        "Choose behind, three-quarter or full front from where he is.",
+        "Double team on a trigger and rotate behind it."
+      ],
+      "order": 31,
+      "related": [
+        "E2AL-009",
+        "E2AL-060"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-028",
+        "lesson_pack": "docs/e2a-learn/pilot-resources/out/E2AL-028.json",
+        "diagrams": [
+          "docs/e2a-learn/pilot-resources/out/E2AL-028_drill1.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-028_drill2.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-028_drill3.svg"
+        ]
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-028_POST_DEFENSE_DOUBLE_TEAMS/V3/E2AL-028_Post-Defense-and-Double-Teams_16x9_1080p_master_V3.mp4.part01 (split parts, see JOIN/sha256)",
+      "current_version": "V3",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-004",
+      "title": "Pick and Roll Defensive Coverages",
+      "description": "Communicate early. Hold your position.",
+      "category": "E",
+      "level": "L2",
+      "module": "M2-4",
+      "duration_s": 464.8,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-004_PNR_DEFENSIVE_COVERAGES/E2AL-004_thumbnail_1920x1080.jpg",
+      "objectives": [
+        "Choose the coverage that fits the ball handler, the screener, your personnel, the screen location, the spacing and the game situation."
+      ],
+      "order": 32,
+      "related": [
+        "E2AL-003",
+        "E2AL-009",
+        "E2AL-031",
+        "E2AL-034",
+        "E2AL-044",
+        "E2AL-050",
+        "E2AL-056",
+        "E2AL-060",
+        "E2AL-N11",
+        "E2AL-N20"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-004",
+        "lesson_pack": "docs/e2a-learn/pilot-resources/out/E2AL-004.json",
+        "diagrams": [
+          "docs/e2a-learn/pilot-resources/out/E2AL-004_drill1.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-004_drill2.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-004_drill3.svg"
+        ]
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-004_PNR_DEFENSIVE_COVERAGES/V7/E2AL-004_Pick-and-Roll-Defensive-Coverages_16x9_1080p_master_V7.mp4",
+      "current_version": "V7",
+      "publication_status": "UNPUBLISHED",
+      "access": "FREE_DEMO",
+      "access_note": "FREE_DEMO is a PROPOSAL for the owner",
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-056",
+      "title": "Defending the Dribble Handoff",
+      "description": "Recognize it early. Talk before the exchange.",
+      "category": "E",
+      "level": "L2",
+      "module": "M2-4",
+      "duration_s": 360.1,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-056_DEFENDING_DHO/E2AL-056_thumbnail.jpg",
+      "objectives": [
+        "Two defenders, two jobs: get past the giver's body; stop the ball without giving up the roll.",
+        "Execute chase over, under, switch, show/hedge and deny.",
+        "Choose the coverage from shooters, defenders and the spot."
+      ],
+      "order": 33,
+      "related": [
+        "E2AL-004",
+        "E2AL-047"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-056",
+        "lesson_pack": "docs/e2a-learn/pilot-resources/out/E2AL-056.json",
+        "diagrams": [
+          "docs/e2a-learn/pilot-resources/out/E2AL-056_drill1.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-056_drill2.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-056_drill3.svg"
+        ]
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-056_DEFENDING_DHO/V4/E2AL-056_Defending-the-Dribble-Handoff_16x9_1080p_master_V4.mp4.part01 (split parts, see JOIN/sha256)",
+      "current_version": "V4",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-038",
+      "title": "Transition Defense",
+      "description": "Transition defense starts on offense: floor balance. Recognise the change of possession, then run.",
+      "category": "E",
+      "level": "L2",
+      "module": "M2-4",
+      "duration_s": 418.9,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-038_TRANSITION_DEFENSE/E2AL-038_thumbnail_1920x1080.jpg",
+      "objectives": [
+        "Win the first two seconds.",
+        "Protect the rim first, then find the shooters.",
+        "Delay until the trailers arrive."
+      ],
+      "order": 34,
+      "related": [
+        "E2AL-009",
+        "E2AL-016",
+        "E2AL-059"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-038",
+        "lesson_pack": "docs/e2a-learn/pilot-resources/out/E2AL-038.json",
+        "diagrams": [
+          "docs/e2a-learn/pilot-resources/out/E2AL-038_drill1.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-038_drill2.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-038_drill3.svg"
+        ]
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-038_TRANSITION_DEFENSE/V2/ (current version folder; master file not stored there, see ENTREGA)",
+      "current_version": "V2",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-N17",
+      "title": "Five Players, One Read: Collective Intelligence",
+      "description": "Category G at L2: collective intelligence is the E2A positioning. Same trigger seen on both ends at once; 017 and 009 each cover one end.",
+      "category": "G",
+      "level": "L2",
+      "module": "M2-4",
+      "duration_s": null,
+      "planned_duration_s": [
+        210,
+        300
+      ],
+      "language": "en",
+      "thumbnail": null,
+      "objectives": [
+        "Explain shared triggers: a drive, a denial, a skip pass, a help rotation",
+        "Show how all five offensive players react to one drive",
+        "Show how all five defenders react to one skip pass",
+        "Recognise when one player breaks the shared read"
+      ],
+      "order": 35,
+      "related": [
+        "E2AL-009",
+        "E2AL-017",
+        "E2AL-N08"
+      ],
+      "resources": {
+        "spec": "docs/e2a-learn/academy/lessons/N17.md"
+      },
+      "questions": [],
+      "video_location": "NOT_RENDERED",
+      "current_version": null,
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "PLANNED"
+    },
+    {
+      "id": "E2AL-002",
+      "title": "The 2-3 Zone Defense",
+      "description": "Pressure on the ball. Help behind it. Someone at the rim. Always. Every pass moves all five; move while the ball is in the air.",
+      "category": "E",
+      "level": "L2",
+      "module": "M2-5",
+      "duration_s": 403.2,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-002_2-3_ZONE_DEFENSE/E2AL-002_thumbnail_1920x1080.jpg",
+      "objectives": [
+        "Protect the paint and limit penetration.",
+        "Take away easy shots inside; force contested shots outside.",
+        "Stay balanced as a unit."
+      ],
+      "order": 36,
+      "related": [
+        "E2AL-001",
+        "E2AL-009",
+        "E2AL-012",
+        "E2AL-013",
+        "E2AL-016",
+        "E2AL-024",
+        "E2AL-032",
+        "E2AL-043",
+        "E2AL-053",
+        "E2AL-057",
+        "E2AL-059"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-002",
+        "lesson_pack": "docs/e2a-learn/pilot-resources/out/E2AL-002.json",
+        "diagrams": [
+          "docs/e2a-learn/pilot-resources/out/E2AL-002_drill1.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-002_drill2.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-002_drill3.svg"
+        ]
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-002_2-3_ZONE_DEFENSE/V6/ (current version folder; master file not stored there, see ENTREGA)",
+      "current_version": "V6",
+      "publication_status": "UNPUBLISHED",
+      "access": "FREE_DEMO",
+      "access_note": "FREE_DEMO is a PROPOSAL for the owner",
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-001",
+      "title": "How to Attack a 2-3 Zone",
+      "description": "Occupy the gaps, never stand in front of a defender. Get the ball to the high post: it sits between the two lines.",
+      "category": "C",
+      "level": "L2",
+      "module": "M2-5",
+      "duration_s": 308.5,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-001_ATTACK_2-3_ZONE/E2AL-001_thumbnail_1920x1080.jpg",
+      "objectives": [
+        "Force two defenders to decide about one attacker.",
+        "Make the zone travel further and faster than it can.",
+        "Create a late or out-of-control closeout."
+      ],
+      "order": 37,
+      "related": [
+        "E2AL-002",
+        "E2AL-007",
+        "E2AL-008",
+        "E2AL-014",
+        "E2AL-023",
+        "E2AL-029",
+        "E2AL-033",
+        "E2AL-039",
+        "E2AL-N19"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-001",
+        "lesson_pack": "docs/e2a-learn/pilot-resources/out/E2AL-001.json",
+        "diagrams": [
+          "docs/e2a-learn/pilot-resources/out/E2AL-001_drill1.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-001_drill2.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-001_drill3.svg"
+        ]
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-001_ATTACK_2-3_ZONE/V7/ (current version folder; master file not stored there, see ENTREGA)",
+      "current_version": "V7",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-012",
+      "title": "The 3-2 Zone Defense",
+      "description": "Masterclass: Understanding the 3-2 Zone, Individual Responsibilities, Positioning & Ball Movement, Defending the Corners, Baseline & Short Corner.",
+      "category": "E",
+      "level": "L2",
+      "module": "M2-5",
+      "duration_s": 466.2,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-012_3-2_ZONE_DEFENSE/E2AL-012_thumbnail_1920x1080.jpg",
+      "objectives": [
+        "Explain: Understanding the 3-2 Zone",
+        "Recognise and apply: Individual Responsibilities",
+        "Recognise and apply: Positioning & Ball Movement",
+        "Recognise and apply: Defending the Corners"
+      ],
+      "order": 38,
+      "related": [
+        "E2AL-002",
+        "E2AL-008",
+        "E2AL-013",
+        "E2AL-043"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-012"
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-012_3-2_ZONE_DEFENSE/V4/E2AL-012_The-3-2-Zone-Defense_16x9_1080p_master_V4.mp4",
+      "current_version": "V4",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-008",
+      "title": "How to Attack a 3-2 Zone",
+      "description": "Stretch the low defenders: two of them must guard the whole baseline. Occupy the corners and the baseline.",
+      "category": "C",
+      "level": "L2",
+      "module": "M2-5",
+      "duration_s": 372.3,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-008_ATTACK_3-2_ZONE/E2AL-008_thumbnail_1920x1080.jpg",
+      "objectives": [
+        "Make the corner catch force a decision.",
+        "Overload one side, then reverse.",
+        "Get the ball to the high post behind the top three and read the low defenders."
+      ],
+      "order": 39,
+      "related": [
+        "E2AL-001",
+        "E2AL-012",
+        "E2AL-029",
+        "E2AL-039",
+        "E2AL-051"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-008",
+        "lesson_pack": "docs/e2a-learn/pilot-resources/out/E2AL-008.json",
+        "diagrams": [
+          "docs/e2a-learn/pilot-resources/out/E2AL-008_drill1.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-008_drill2.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-008_drill3.svg"
+        ]
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-008_ATTACK_3-2_ZONE/V4/E2AL-008_How-to-Attack-a-3-2-Zone_16x9_1080p_master_V4.mp4",
+      "current_version": "V4",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-057",
+      "title": "The 2-1-2 Zone Defense",
+      "description": "Masterclass: Understanding the Formation, Individual Responsibilities, The Central Defender, Perimeter Coverage, Corner and Baseline Defense.",
+      "category": "E",
+      "level": "L2",
+      "module": "M2-5",
+      "duration_s": 359.7,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-057_2-1-2_ZONE_DEFENSE/E2AL-057_thumbnail_1920x1080.jpg",
+      "objectives": [
+        "Explain: Understanding the Formation",
+        "Recognise and apply: Individual Responsibilities",
+        "Recognise and apply: The Central Defender",
+        "Recognise and apply: Perimeter Coverage"
+      ],
+      "order": 40,
+      "related": [
+        "E2AL-002",
+        "E2AL-058"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-057"
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-057_2-1-2_ZONE_DEFENSE/V3/E2AL-057_The-2-1-2-Zone-Defense_16x9_1080p_master_V3.mp4",
+      "current_version": "V3",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-043",
+      "title": "The 1-2-2 Half Court Zone Defense",
+      "description": "Masterclass: Understanding the 1-2-2, Individual Responsibilities, Defending the Top and Wings, Corner Coverage, Protecting the High Post.",
+      "category": "E",
+      "level": "L2",
+      "module": "M2-5",
+      "duration_s": 360.3,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-043_122_HALF_COURT_ZONE/E2AL-043_thumbnail_1920x1080.jpg",
+      "objectives": [
+        "Explain: Understanding the 1-2-2",
+        "Recognise and apply: Individual Responsibilities",
+        "Recognise and apply: Defending the Top and Wings",
+        "Recognise and apply: Corner Coverage"
+      ],
+      "order": 41,
+      "related": [
+        "E2AL-002",
+        "E2AL-012",
+        "E2AL-051"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-043"
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-043_122_HALF_COURT_ZONE/V2/ (current version folder; master file not stored there, see ENTREGA)",
+      "current_version": "V2",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-051",
+      "title": "How to Attack a 1-2-2 Zone",
+      "description": "Two guards against one top defender. Fill the corner and the baseline.",
+      "category": "C",
+      "level": "L2",
+      "module": "M2-5",
+      "duration_s": 337.9,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-051_ATTACK_122_ZONE/E2AL-051_thumbnail_1920x1080.jpg",
+      "objectives": [
+        "Recognise a half-court 1-2-2 (not the 3-2, not the full-court press).",
+        "Manipulate the top defender and attack the intermediate gaps.",
+        "Give each low defender two problems."
+      ],
+      "order": 42,
+      "related": [
+        "E2AL-008",
+        "E2AL-043"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-051",
+        "lesson_pack": "docs/e2a-learn/pilot-resources/out/E2AL-051.json",
+        "diagrams": [
+          "docs/e2a-learn/pilot-resources/out/E2AL-051_drill1.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-051_drill2.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-051_drill3.svg"
+        ]
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-051_ATTACK_122_ZONE/V3/E2AL-051_How-to-Attack-a-1-2-2-Zone_16x9_1080p_master_V3.mp4",
+      "current_version": "V3",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-019",
+      "title": "Breaking Man to Man Full Court Pressure",
+      "description": "Stay calm. Get open before the catch.",
+      "category": "C",
+      "level": "L2",
+      "module": "M2-6",
+      "duration_s": 360.0,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-019_BREAKING_MAN_PRESS/E2AL-019_thumbnail_1920x1080.jpg",
+      "objectives": [
+        "Recognise man-to-man pressure before the throw-in.",
+        "Create separation with a change of direction and catch facing the court.",
+        "Keep the dribble alive and escape jump switches and double teams.",
+        "Turn every jump or double team into a 4 v 3 or 3 v 2."
+      ],
+      "order": 43,
+      "related": [
+        "E2AL-006",
+        "E2AL-015",
+        "E2AL-036",
+        "E2AL-046",
+        "E2AL-055",
+        "E2AL-N09"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-019",
+        "lesson_pack": "docs/e2a-learn/pilot-resources/out/E2AL-019.json",
+        "diagrams": [
+          "docs/e2a-learn/pilot-resources/out/E2AL-019_drill1.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-019_drill2.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-019_drill3.svg"
+        ]
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-019_BREAKING_MAN_PRESS/V3/E2AL-019_Breaking-Man-to-Man-Full-Court-Pressure_16x9_1080p_master_V3.mp4",
+      "current_version": "V3",
+      "publication_status": "UNPUBLISHED",
+      "access": "FREE_DEMO",
+      "access_note": "FREE_DEMO is a PROPOSAL for the owner",
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-036",
+      "title": "Breaking Half Court Traps",
+      "description": "See the trap early. Keep your dribble while it helps.",
+      "category": "C",
+      "level": "L2",
+      "module": "M2-6",
+      "duration_s": 356.7,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-036_BREAKING_HALF_COURT_TRAPS/E2AL-036_thumbnail_1920x1080.jpg",
+      "objectives": [
+        "Recognise the four trap spots and the creeping second defender.",
+        "Escape with a live dribble or a legal pivot.",
+        "Turn the pass out of the trap into a 4 v 3."
+      ],
+      "order": 44,
+      "related": [
+        "E2AL-019"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-036",
+        "lesson_pack": "docs/e2a-learn/pilot-resources/out/E2AL-036.json",
+        "diagrams": [
+          "docs/e2a-learn/pilot-resources/out/E2AL-036_drill1.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-036_drill2.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-036_drill3.svg"
+        ]
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-036_BREAKING_HALF_COURT_TRAPS/V2/ (current version folder; master file not stored there, see ENTREGA)",
+      "current_version": "V2",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-006",
+      "title": "Breaking a 1-2-1-1 Diamond Press",
+      "description": "Stay composed: read the pressure, then decide. Keep your spacing: four or five metres apart.",
+      "category": "C",
+      "level": "L2",
+      "module": "M2-6",
+      "duration_s": 417.8,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-006_BREAKING_DIAMOND_PRESS/E2AL-006_thumbnail_1920x1080.jpg",
+      "objectives": [
+        "Secure the first pass away from the corner.",
+        "Get the ball into the middle to beat the first line.",
+        "Escape traps without turnovers.",
+        "Cross half court in time and attack the advantage, or set up the half-court offense."
+      ],
+      "order": 45,
+      "related": [
+        "E2AL-007",
+        "E2AL-011",
+        "E2AL-019",
+        "E2AL-026"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-006",
+        "lesson_pack": "docs/e2a-learn/pilot-resources/out/E2AL-006.json",
+        "diagrams": [
+          "docs/e2a-learn/pilot-resources/out/E2AL-006_drill1.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-006_drill2.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-006_drill3.svg"
+        ]
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-006_BREAKING_DIAMOND_PRESS/V4/ (current version folder; master file not stored there, see ENTREGA)",
+      "current_version": "V4",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-011",
+      "title": "Breaking a 2-2-1 Full Court Press",
+      "description": "Stretch the formation: width, depth, and someone between the lines. Occupy the gaps between the two lines.",
+      "category": "C",
+      "level": "L2",
+      "module": "M2-6",
+      "duration_s": 366.1,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-011_BREAKING_221_PRESS/E2AL-011_thumbnail_1920x1080.jpg",
+      "objectives": [
+        "Move the ball before the press settles.",
+        "Catch between the lines and read the second line.",
+        "Attack the safety with width, or set up the half-court offense."
+      ],
+      "order": 46,
+      "related": [
+        "E2AL-006",
+        "E2AL-049"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-011",
+        "lesson_pack": "docs/e2a-learn/pilot-resources/out/E2AL-011.json",
+        "diagrams": [
+          "docs/e2a-learn/pilot-resources/out/E2AL-011_drill1.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-011_drill2.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-011_drill3.svg"
+        ]
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-011_BREAKING_221_PRESS/V4/E2AL-011_breaking-221-press_master_V4.mp4",
+      "current_version": "V4",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-026",
+      "title": "Breaking a 1-2-2 Full Court Press",
+      "description": "Masterclass: Recognizing the 1-2-2 Press, Initial Offensive Alignment, Creating Multiple Inbound Options, Attacking the First Defensive Line, Using the Middle of the Court.",
+      "category": "C",
+      "level": "L2",
+      "module": "M2-6",
+      "duration_s": 383.8,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-026_BREAKING_122_PRESS/E2AL-026_thumbnail_1920x1080.jpg",
+      "objectives": [
+        "Explain: Recognizing the 1-2-2 Press",
+        "Recognise and apply: Initial Offensive Alignment",
+        "Recognise and apply: Creating Multiple Inbound Options",
+        "Recognise and apply: Attacking the First Defensive Line"
+      ],
+      "order": 47,
+      "related": [
+        "E2AL-006"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-026"
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-026_BREAKING_122_PRESS/V2/ (current version folder; master file not stored there, see ENTREGA)",
+      "current_version": "V2",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-055",
+      "title": "Press Break Using the Inbounder",
+      "description": "Masterclass: The Forgotten Offensive Player, Initial Inbound Positioning, Returning the Ball to the Inbounder, The Inbounder as a Reversal Player, The Inbounder as a Middle Receiver.",
+      "category": "C",
+      "level": "L2",
+      "module": "M2-6",
+      "duration_s": 356.4,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-055_PRESS_BREAK_INBOUNDER/E2AL-055_thumbnail_1920x1080.jpg",
+      "objectives": [
+        "Explain: The Forgotten Offensive Player",
+        "Recognise and apply: Initial Inbound Positioning",
+        "Recognise and apply: Returning the Ball to the Inbounder",
+        "Recognise and apply: The Inbounder as a Reversal Player"
+      ],
+      "order": 48,
+      "related": [
+        "E2AL-019",
+        "E2AL-N01"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-055"
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-055_PRESS_BREAK_INBOUNDER/V4/E2AL-055_Press-Break-Using-the-Inbounder_16x9_1080p_master_V4.mp4",
+      "current_version": "V4",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-054",
+      "title": "The Full Court Man to Man Press",
+      "description": "Masterclass: Understanding Full-court Individual Pressure, Initial Defensive Assignments, On-ball Containment, Turning the Ball Handler, Off-ball Defensive Responsibilities.",
+      "category": "E",
+      "level": "L2",
+      "module": "M2-6",
+      "duration_s": 360.0,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-054_FULL_COURT_MAN_PRESS/E2AL-054_thumbnail.jpg",
+      "objectives": [
+        "Explain: Understanding Full-court Individual Pressure",
+        "Recognise and apply: Initial Defensive Assignments",
+        "Recognise and apply: On-ball Containment",
+        "Recognise and apply: Turning the Ball Handler"
+      ],
+      "order": 49,
+      "related": [
+        "E2AL-009",
+        "E2AL-018",
+        "E2AL-N06"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-054"
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-054_FULL_COURT_MAN_PRESS/V3/E2AL-054_The-Full-Court-Man-to-Man-Press_16x9_1080p_master_V3.mp4",
+      "current_version": "V3",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-010",
+      "title": "The 2-2-1 Full Court Press",
+      "description": "Masterclass: Understanding the 2-2-1 Press, Individual Defensive Responsibilities, Controlling the First Line, The Sideline Trap, Rotations Behind the Trap.",
+      "category": "E",
+      "level": "L2",
+      "module": "M2-6",
+      "duration_s": 374.9,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-010_221_PRESS/E2AL-010_thumbnail_1920x1080.jpg",
+      "objectives": [
+        "Explain: Understanding the 2-2-1 Press",
+        "Recognise and apply: Individual Defensive Responsibilities",
+        "Recognise and apply: Controlling the First Line",
+        "Recognise and apply: The Sideline Trap"
+      ],
+      "order": 50,
+      "related": [
+        "E2AL-005",
+        "E2AL-009",
+        "E2AL-018",
+        "E2AL-025",
+        "E2AL-035",
+        "E2AL-058"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-010"
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-010_221_PRESS/V6/E2AL-010_The-2-2-1-Full-Court-Press_16x9_1080p_master_V6.mp4",
+      "current_version": "V6",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-025",
+      "title": "The 1-2-2 Full Court Press",
+      "description": "Masterclass: Understanding the 1-2-2 Formation, Initial Full-court Positioning, Responsibilities of the First Defender, Responsibilities of the Second Line, Responsibilities of the Back Line.",
+      "category": "E",
+      "level": "L2",
+      "module": "M2-6",
+      "duration_s": 351.5,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-025_122_PRESS/E2AL-025_thumbnail_1920x1080.jpg",
+      "objectives": [
+        "Explain: Understanding the 1-2-2 Formation",
+        "Recognise and apply: Initial Full-court Positioning",
+        "Recognise and apply: Responsibilities of the First Defender",
+        "Recognise and apply: Responsibilities of the Second Line"
+      ],
+      "order": 51,
+      "related": [
+        "E2AL-005",
+        "E2AL-010"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-025"
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-025_122_PRESS/V2/ (current version folder; master file not stored there, see ENTREGA)",
+      "current_version": "V2",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-034",
+      "title": "The Short Roll",
+      "description": "Against two defenders on the ball, the space behind the pressure is empty. Two on the ball means four against three behind it.",
+      "category": "C",
+      "level": "L3",
+      "module": "M3-1",
+      "duration_s": 349.3,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-034_SHORT_ROLL/E2AL-034_thumbnail.jpg",
+      "objectives": [
+        "Beat blitz, aggressive hedge and high (level) coverages.",
+        "Play four on three after the catch."
+      ],
+      "order": 52,
+      "related": [
+        "E2AL-004",
+        "E2AL-009",
+        "E2AL-N11"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-034",
+        "lesson_pack": "docs/e2a-learn/pilot-resources/out/E2AL-034.json",
+        "diagrams": [
+          "docs/e2a-learn/pilot-resources/out/E2AL-034_drill1.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-034_drill2.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-034_drill3.svg"
+        ]
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-034_SHORT_ROLL/V2/ (current version folder; master file not stored there, see ENTREGA)",
+      "current_version": "V2",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-003",
+      "title": "The Spain Pick and Roll",
+      "description": "One action, three threats: ball handler, roller, back screener. The back screen hits the big's defender as he turns to the roll.",
+      "category": "C",
+      "level": "L3",
+      "module": "M3-1",
+      "duration_s": 348.4,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-003_SPAIN_PICK_AND_ROLL/E2AL-003_thumbnail_1920x1080.jpg",
+      "objectives": [
+        "Make every defender decide; one wrong decision is enough.",
+        "Free the roller, the popping screener or the ball handler."
+      ],
+      "order": 53,
+      "related": [
+        "E2AL-004",
+        "E2AL-044",
+        "E2AL-050",
+        "E2AL-N10",
+        "E2AL-N11"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-003",
+        "lesson_pack": "docs/e2a-learn/pilot-resources/out/E2AL-003.json",
+        "diagrams": [
+          "docs/e2a-learn/pilot-resources/out/E2AL-003_drill1.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-003_drill2.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-003_drill3.svg"
+        ]
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-003_SPAIN_PICK_AND_ROLL/V4/ (current version folder; master file not stored there, see ENTREGA)",
+      "current_version": "V4",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-044",
+      "title": "Defending the Spain Pick and Roll",
+      "description": "Recognize it early. Talk: every screen called.",
+      "category": "E",
+      "level": "L3",
+      "module": "M3-1",
+      "duration_s": 406.0,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-044_DEFENDING_SPAIN_PNR/E2AL-044_thumbnail.jpg",
+      "objectives": [
+        "See the clues and call it before the back screen arrives.",
+        "Execute drop, back-screen switch, switch everything or hedge/blitz with clear rules.",
+        "Choose the coverage from the personnel."
+      ],
+      "order": 54,
+      "related": [
+        "E2AL-003",
+        "E2AL-004"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-044",
+        "lesson_pack": "docs/e2a-learn/pilot-resources/out/E2AL-044.json",
+        "diagrams": [
+          "docs/e2a-learn/pilot-resources/out/E2AL-044_drill1.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-044_drill2.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-044_drill3.svg"
+        ]
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-044_DEFENDING_SPAIN_PNR/V2/ (current version folder; master file not stored there, see ENTREGA)",
+      "current_version": "V2",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-037",
+      "title": "The Elevator Screen",
+      "description": "Timing first. Legal screens, still before the contact.",
+      "category": "C",
+      "level": "L3",
+      "module": "M3-1",
+      "duration_s": 300.1,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-037_ELEVATOR_SCREEN/E2AL-037_thumbnail.jpg",
+      "objectives": [
+        "Run the shooter through the gap between two side-by-side screeners and close the doors legally.",
+        "Read trail, anticipation, switch and aggressive help."
+      ],
+      "order": 55,
+      "related": [
+        "E2AL-030",
+        "E2AL-N10"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-037",
+        "lesson_pack": "docs/e2a-learn/pilot-resources/out/E2AL-037.json",
+        "diagrams": [
+          "docs/e2a-learn/pilot-resources/out/E2AL-037_drill1.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-037_drill2.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-037_drill3.svg"
+        ]
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-037_ELEVATOR_SCREEN/V2/ (current version folder; master file not stored there, see ENTREGA)",
+      "current_version": "V2",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-050",
+      "title": "The Horns Offense",
+      "description": "Versatile starts. Real spacing: corners deep, elbows wide.",
+      "category": "C",
+      "level": "L3",
+      "module": "M3-1",
+      "duration_s": 407.8,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-050_HORNS_OFFENSE/E2AL-050_thumbnail.jpg",
+      "objectives": [
+        "Run Horns pick and roll, pick and pop, elbow entry, Spain, handoff and flare from one alignment.",
+        "Read the coverage first, then choose the action.",
+        "Flow from one action into the next."
+      ],
+      "order": 56,
+      "related": [
+        "E2AL-003",
+        "E2AL-004",
+        "E2AL-047"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-050",
+        "lesson_pack": "docs/e2a-learn/pilot-resources/out/E2AL-050.json",
+        "diagrams": [
+          "docs/e2a-learn/pilot-resources/out/E2AL-050_drill1.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-050_drill2.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-050_drill3.svg"
+        ]
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-050_HORNS_OFFENSE/V3/E2AL-050_V3_PREVIEW_cambios_3m48-4m20.mp4",
+      "current_version": "V3",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-031",
+      "title": "Attacking a Switching Defense",
+      "description": "Masterclass: Understanding the Switch, Recognizing Mismatches, Slipping the Screen, Ghost Screens, Sealing after a Switch.",
+      "category": "C",
+      "level": "L3",
+      "module": "M3-2",
+      "duration_s": 390.9,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-031_ATTACKING_SWITCHING_DEFENSE/E2AL-031_thumbnail.jpg",
+      "objectives": [
+        "Explain: Understanding the Switch",
+        "Recognise and apply: Recognizing Mismatches",
+        "Recognise and apply: Slipping the Screen",
+        "Recognise and apply: Ghost Screens"
+      ],
+      "order": 57,
+      "related": [
+        "E2AL-004",
+        "E2AL-N11",
+        "E2AL-N13"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-031"
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-031_ATTACKING_SWITCHING_DEFENSE/V2/ (current version folder; master file not stored there, see ENTREGA)",
+      "current_version": "V2",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-060",
+      "title": "The Scram Switch and Mismatch Defense",
+      "description": "Recognize the real threat. Communicate early.",
+      "category": "E",
+      "level": "L3",
+      "module": "M3-2",
+      "duration_s": 409.6,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-060_SCRAM_SWITCH_MISMATCH_DEFENSE/E2AL-060_thumbnail.jpg",
+      "objectives": [
+        "Decide which mismatches need an answer.",
+        "Run the scram switch before the entry pass.",
+        "Survive in the post until help arrives; help and double when no exchange is available."
+      ],
+      "order": 58,
+      "related": [
+        "E2AL-004",
+        "E2AL-028"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-060",
+        "lesson_pack": "docs/e2a-learn/pilot-resources/out/E2AL-060.json",
+        "diagrams": [
+          "docs/e2a-learn/pilot-resources/out/E2AL-060_drill1.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-060_drill2.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-060_drill3.svg"
+        ]
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-060_SCRAM_SWITCH_MISMATCH_DEFENSE/V4/E2AL-060_The-Scram-Switch-and-Mismatch-Defense_16x9_1080p_master_V4.mp4.part01 (split parts, see JOIN/sha256)",
+      "current_version": "V4",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-013",
+      "title": "The 1-3-1 Zone Defense",
+      "description": "Pressure the ball. Trap the corners and the wings.",
+      "category": "E",
+      "level": "L3",
+      "module": "M3-3",
+      "duration_s": 367.8,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-013_1-3-1_ZONE_DEFENSE/E2AL-013_thumbnail_1920x1080.jpg",
+      "objectives": [
+        "Push the ball to the sideline, trap it and take away the easy pass.",
+        "Move all five on every pass, while the ball is in the air.",
+        "Protect the high post, the heart of the zone."
+      ],
+      "order": 59,
+      "related": [
+        "E2AL-002",
+        "E2AL-012",
+        "E2AL-014",
+        "E2AL-035",
+        "E2AL-045"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-013",
+        "lesson_pack": "docs/e2a-learn/pilot-resources/out/E2AL-013.json",
+        "diagrams": [
+          "docs/e2a-learn/pilot-resources/out/E2AL-013_drill1.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-013_drill2.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-013_drill3.svg"
+        ]
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-013_1-3-1_ZONE_DEFENSE/V5/E2AL-013_the-1-3-1-zone-defense_master_V5.mp4",
+      "current_version": "V5",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-014",
+      "title": "How to Attack a 1-3-1 Zone",
+      "description": "Every weakness is a distance: make the defense run. Two guards up top against one chaser.",
+      "category": "C",
+      "level": "L3",
+      "module": "M3-3",
+      "duration_s": 384.4,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-014_ATTACK_1-3-1_ZONE/E2AL-014_thumbnail_1920x1080.jpg",
+      "objectives": [
+        "Line up in the gaps and between the lines.",
+        "Make the baseline defender cover two corners.",
+        "Turn the pass out of a trap into a 4 v 3 and a shot."
+      ],
+      "order": 60,
+      "related": [
+        "E2AL-001",
+        "E2AL-013",
+        "E2AL-039"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-014",
+        "lesson_pack": "docs/e2a-learn/pilot-resources/out/E2AL-014.json",
+        "diagrams": [
+          "docs/e2a-learn/pilot-resources/out/E2AL-014_drill1.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-014_drill2.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-014_drill3.svg"
+        ]
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-014_ATTACK_1-3-1_ZONE/V5/E2AL-014_How-to-Attack-a-1-3-1-Zone_16x9_1080p_master_V5.mp4",
+      "current_version": "V5",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-024",
+      "title": "The Matchup Zone Defense",
+      "description": "Masterclass: What Is a Matchup Zone?, Initial Defensive Formation, Matching Offensive Players, Individual and Zonal Responsibilities, Defending Offensive Cuts.",
+      "category": "E",
+      "level": "L3",
+      "module": "M3-3",
+      "duration_s": 362.6,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-024_MATCHUP_ZONE_DEFENSE/E2AL-024_thumbnail.jpg",
+      "objectives": [
+        "Explain: What Is a Matchup Zone?",
+        "Recognise and apply: Initial Defensive Formation",
+        "Recognise and apply: Matching Offensive Players",
+        "Recognise and apply: Individual and Zonal Responsibilities"
+      ],
+      "order": 61,
+      "related": [
+        "E2AL-002",
+        "E2AL-009",
+        "E2AL-023",
+        "E2AL-053",
+        "E2AL-N19"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-024"
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-024_MATCHUP_ZONE_DEFENSE/V2/ (current version folder; master file not stored there, see ENTREGA)",
+      "current_version": "V2",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-023",
+      "title": "How to Attack a Matchup Zone",
+      "description": "Space the floor: one attacker in each area, four to five metres apart. Cut with purpose, and fill behind every cut.",
+      "category": "C",
+      "level": "L3",
+      "module": "M3-3",
+      "duration_s": 359.5,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-023_ATTACK_MATCHUP_ZONE/E2AL-023_thumbnail.jpg",
+      "objectives": [
+        "Recognise a matchup zone with one test: watch the cutter's defender.",
+        "Force exchanges with cuts and punish them with fast ball movement.",
+        "Use overloads, skips and the high post to the short corner."
+      ],
+      "order": 62,
+      "related": [
+        "E2AL-001",
+        "E2AL-015",
+        "E2AL-024"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-023",
+        "lesson_pack": "docs/e2a-learn/pilot-resources/out/E2AL-023.json",
+        "diagrams": [
+          "docs/e2a-learn/pilot-resources/out/E2AL-023_drill1.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-023_drill2.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-023_drill3.svg"
+        ]
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-023_ATTACK_MATCHUP_ZONE/V2/ (current version folder; master file not stored there, see ENTREGA)",
+      "current_version": "V2",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-053",
+      "title": "The 2-3 Matchup Zone Defense",
+      "description": "Masterclass: Understanding the 2-3 Matchup Structure, Establishing the Defensive Rules, Matching the Offensive Alignment, Defending Cutters, Defending Screening Actions.",
+      "category": "E",
+      "level": "L3",
+      "module": "M3-3",
+      "duration_s": 414.2,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-053_2-3_MATCHUP_ZONE/E2AL-053_thumbnail_1920x1080.jpg",
+      "objectives": [
+        "Explain: Understanding the 2-3 Matchup Structure",
+        "Recognise and apply: Establishing the Defensive Rules",
+        "Recognise and apply: Matching the Offensive Alignment",
+        "Recognise and apply: Defending Cutters"
+      ],
+      "order": 63,
+      "related": [
+        "E2AL-002",
+        "E2AL-024"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-053"
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-053_2-3_MATCHUP_ZONE/V3/E2AL-053_The-2-3-Matchup-Zone-Defense_16x9_1080p_master_V3.mp4",
+      "current_version": "V3",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-029",
+      "title": "Screening Against Zone Defense",
+      "description": "Screen areas, not players. Screen the path, before the pass.",
+      "category": "C",
+      "level": "L3",
+      "module": "M3-3",
+      "duration_s": 355.9,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-029_SCREENING_AGAINST_ZONE/E2AL-029_thumbnail.jpg",
+      "objectives": [
+        "Use the predictability of zone movement to screen the next area.",
+        "Use ball screens for the pass after the drive, not for the shot.",
+        "Screen the top line, the bottom line, the baseline runner and the rotations."
+      ],
+      "order": 64,
+      "related": [
+        "E2AL-001",
+        "E2AL-008",
+        "E2AL-N10"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-029",
+        "lesson_pack": "docs/e2a-learn/pilot-resources/out/E2AL-029.json",
+        "diagrams": [
+          "docs/e2a-learn/pilot-resources/out/E2AL-029_drill1.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-029_drill2.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-029_drill3.svg"
+        ]
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-029_SCREENING_AGAINST_ZONE/V2/ (current version folder; master file not stored there, see ENTREGA)",
+      "current_version": "V2",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-039",
+      "title": "Zone Overload Offense",
+      "description": "Masterclass: Creating Multiple Simultaneous Threats, Overloading a 2-3 Zone, Overloading a 3-2 Zone, Overloading a 1-3-1 Zone, Dynamic Overloads.",
+      "category": "C",
+      "level": "L3",
+      "module": "M3-3",
+      "duration_s": 362.0,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-039_ZONE_OVERLOAD_OFFENSE/E2AL-039_thumbnail.jpg",
+      "objectives": [
+        "Explain: Creating Multiple Simultaneous Threats",
+        "Recognise and apply: Overloading a 2-3 Zone",
+        "Recognise and apply: Overloading a 3-2 Zone",
+        "Recognise and apply: Overloading a 1-3-1 Zone"
+      ],
+      "order": 65,
+      "related": [
+        "E2AL-001",
+        "E2AL-008",
+        "E2AL-014"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-039"
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-039_ZONE_OVERLOAD_OFFENSE/V2/ (current version folder; master file not stored there, see ENTREGA)",
+      "current_version": "V2",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-032",
+      "title": "The Box and One Defense",
+      "description": "Masterclass: Understanding the Box-and-one, Individual Responsibilities, Defending the Targeted Player, Zone Rotations, When the Target Receives the Ball.",
+      "category": "E",
+      "level": "L3",
+      "module": "M3-4",
+      "duration_s": 352.7,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-032_BOX_AND_ONE_DEFENSE/E2AL-032_thumbnail.jpg",
+      "objectives": [
+        "Explain: Understanding the Box-and-one",
+        "Recognise and apply: Individual Responsibilities",
+        "Recognise and apply: Defending the Targeted Player",
+        "Recognise and apply: Zone Rotations"
+      ],
+      "order": 66,
+      "related": [
+        "E2AL-002",
+        "E2AL-033",
+        "E2AL-040",
+        "E2AL-048",
+        "E2AL-N19"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-032"
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-032_BOX_AND_ONE_DEFENSE/V2/ (current version folder; master file not stored there, see ENTREGA)",
+      "current_version": "V2",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-033",
+      "title": "How to Attack a Box and One",
+      "description": "Masterclass: How to Attack a Box-and-one, Recognizing the Defense, Attacking the Four-player Zone, The Targeted Player as a Decoy, The Targeted Player as a Screener.",
+      "category": "C",
+      "level": "L3",
+      "module": "M3-4",
+      "duration_s": 361.5,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-033_ATTACK_BOX_AND_ONE/E2AL-033_thumbnail.jpg",
+      "objectives": [
+        "Explain: How to Attack a Box-and-one",
+        "Recognise and apply: Recognizing the Defense",
+        "Recognise and apply: Attacking the Four-player Zone",
+        "Recognise and apply: The Targeted Player as a Decoy"
+      ],
+      "order": 67,
+      "related": [
+        "E2AL-001",
+        "E2AL-032",
+        "E2AL-042"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-033"
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-033_ATTACK_BOX_AND_ONE/V2/ (current version folder; master file not stored there, see ENTREGA)",
+      "current_version": "V2",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-040",
+      "title": "The Triangle and Two Defense",
+      "description": "Masterclass: The Triangle-and-two, Formation Variations, The Chasers, The Zone Defenders, Rotations.",
+      "category": "E",
+      "level": "L3",
+      "module": "M3-4",
+      "duration_s": 358.9,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-040_TRIANGLE_AND_TWO_DEFENSE/E2AL-040_thumbnail.jpg",
+      "objectives": [
+        "Explain: The Triangle-and-two",
+        "Recognise and apply: Formation Variations",
+        "Recognise and apply: The Chasers",
+        "Recognise and apply: The Zone Defenders"
+      ],
+      "order": 68,
+      "related": [
+        "E2AL-032",
+        "E2AL-042"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-040"
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-040_TRIANGLE_AND_TWO_DEFENSE/V2/ (current version folder; master file not stored there, see ENTREGA)",
+      "current_version": "V2",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-042",
+      "title": "How to Attack a Triangle and Two Defense",
+      "description": "Masterclass: Recognizing the Defense, Attacking the Three-player Zone, Targets as Decoys, Screening the Individual Defenders, Attacking Through the High Post.",
+      "category": "C",
+      "level": "L3",
+      "module": "M3-4",
+      "duration_s": 338.5,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-042_ATTACK_TRIANGLE_AND_TWO/E2AL-042_thumbnail_1920x1080.jpg",
+      "objectives": [
+        "Explain: Recognizing the Defense",
+        "Recognise and apply: Attacking the Three-player Zone",
+        "Recognise and apply: Targets as Decoys",
+        "Recognise and apply: Screening the Individual Defenders"
+      ],
+      "order": 69,
+      "related": [
+        "E2AL-033",
+        "E2AL-040"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-042"
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-042_ATTACK_TRIANGLE_AND_TWO/V2/ (current version folder; master file not stored there, see ENTREGA)",
+      "current_version": "V2",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-035",
+      "title": "The 1-3-1 Half Court Trap",
+      "description": "Masterclass: Understanding the Half-court Trap, Individual Responsibilities, Influencing the Ball, Trapping Near Half Court, Corner Trapping.",
+      "category": "E",
+      "level": "L3",
+      "module": "M3-5",
+      "duration_s": 360.3,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-035_131_HALF_COURT_TRAP/E2AL-035_thumbnail_1920x1080.jpg",
+      "objectives": [
+        "Explain: Understanding the Half-court Trap",
+        "Recognise and apply: Individual Responsibilities",
+        "Recognise and apply: Influencing the Ball",
+        "Recognise and apply: Trapping Near Half Court"
+      ],
+      "order": 70,
+      "related": [
+        "E2AL-010",
+        "E2AL-013"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-035"
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-035_131_HALF_COURT_TRAP/V2/ (current version folder; master file not stored there, see ENTREGA)",
+      "current_version": "V2",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-005",
+      "title": "Diamond Press",
+      "description": "Take time and space from the offense, from the inbound to half court. Protect the middle first: sideline open, middle closed.",
+      "category": "E",
+      "level": "L3",
+      "module": "M3-5",
+      "duration_s": 503.1,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-005_DIAMOND_PRESS/E2AL-005_thumbnail_1920x1080.jpg",
+      "objectives": [
+        "Force the first pass to the sideline and trap it.",
+        "Close the passing lanes and force hard decisions.",
+        "Burn backcourt seconds even without a steal.",
+        "Recognise when the press is broken and sprint back."
+      ],
+      "order": 71,
+      "related": [
+        "E2AL-010",
+        "E2AL-025",
+        "E2AL-045",
+        "E2AL-059"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-005",
+        "lesson_pack": "docs/e2a-learn/pilot-resources/out/E2AL-005.json",
+        "diagrams": [
+          "docs/e2a-learn/pilot-resources/out/E2AL-005_drill1.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-005_drill2.svg",
+          "docs/e2a-learn/pilot-resources/out/E2AL-005_drill3.svg"
+        ]
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-005_DIAMOND_PRESS/V5/ (current version folder; master file not stored there, see ENTREGA)",
+      "current_version": "V5",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-045",
+      "title": "The 1-3-1 Three Quarter Court Press",
+      "description": "Masterclass: Understanding Three-quarter Pressure, The Initial Alignment, Influencing the Ball, Creating the First Trap, Rotations Behind the Trap.",
+      "category": "E",
+      "level": "L3",
+      "module": "M3-5",
+      "duration_s": 357.4,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-045_131_THREE_QUARTER_PRESS/E2AL-045_thumbnail_1920x1080.jpg",
+      "objectives": [
+        "Explain: Understanding Three-quarter Pressure",
+        "Recognise and apply: The Initial Alignment",
+        "Recognise and apply: Influencing the Ball",
+        "Recognise and apply: Creating the First Trap"
+      ],
+      "order": 72,
+      "related": [
+        "E2AL-005",
+        "E2AL-013",
+        "E2AL-049"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-045"
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-045_131_THREE_QUARTER_PRESS/V2/ (current version folder; master file not stored there, see ENTREGA)",
+      "current_version": "V2",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-049",
+      "title": "Breaking the 1-3-1 Three Quarter Court Press",
+      "description": "Masterclass: Recognizing Three-quarter Pressure, Initial Offensive Organization, Manipulating the First Defender, Occupying Spaces Between the Lines, Avoiding Sideline Traps.",
+      "category": "C",
+      "level": "L3",
+      "module": "M3-5",
+      "duration_s": 359.8,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-049_BREAKING_131_THREE_QUARTER_PRESS/E2AL-049_thumbnail_1920x1080.jpg",
+      "objectives": [
+        "Explain: Recognizing Three-quarter Pressure",
+        "Recognise and apply: Initial Offensive Organization",
+        "Recognise and apply: Manipulating the First Defender",
+        "Recognise and apply: Occupying Spaces Between the Lines"
+      ],
+      "order": 73,
+      "related": [
+        "E2AL-011",
+        "E2AL-045"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-049"
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-049_BREAKING_131_THREE_QUARTER_PRESS/V2/ (current version folder; master file not stored there, see ENTREGA)",
+      "current_version": "V2",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-058",
+      "title": "The 2-1-2 Three Quarter Court Press",
+      "description": "Masterclass: Understanding the Pressing Structure, Front-line Responsibilities, The Central Interceptor, The Two Deep Defenders, Creating Selective Traps.",
+      "category": "E",
+      "level": "L3",
+      "module": "M3-5",
+      "duration_s": 359.6,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-058_212_THREE_QUARTER_PRESS/E2AL-058_thumbnail_1920x1080.jpg",
+      "objectives": [
+        "Explain: Understanding the Pressing Structure",
+        "Recognise and apply: Front-line Responsibilities",
+        "Recognise and apply: The Central Interceptor",
+        "Recognise and apply: The Two Deep Defenders"
+      ],
+      "order": 74,
+      "related": [
+        "E2AL-010",
+        "E2AL-057"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-058"
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-058_212_THREE_QUARTER_PRESS/V4/E2AL-058_The-2-1-2-Three-Quarter-Court-Press_16x9_1080p_master_V4.mp4.part01 (split parts, see JOIN/sha256)",
+      "current_version": "V4",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-018",
+      "title": "The Run and Jump Press",
+      "description": "Masterclass: Understanding the Run and Jump Principles, Initial Man-to-man Positioning, Influencing the Ball Handler, When to Execute a Jump Switch, Creating Traps.",
+      "category": "E",
+      "level": "L3",
+      "module": "M3-5",
+      "duration_s": 335.2,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-018_RUN_AND_JUMP_PRESS/E2AL-018_thumbnail_1920x1080.jpg",
+      "objectives": [
+        "Explain: Understanding the Run and Jump Principles",
+        "Recognise and apply: Initial Man-to-man Positioning",
+        "Recognise and apply: Influencing the Ball Handler",
+        "Recognise and apply: When to Execute a Jump Switch"
+      ],
+      "order": 75,
+      "related": [
+        "E2AL-010",
+        "E2AL-046",
+        "E2AL-054"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-018"
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-018_RUN_AND_JUMP_PRESS/V3/E2AL-018_The-Run-and-Jump-Press_16x9_1080p_master_V3.mp4",
+      "current_version": "V3",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-046",
+      "title": "Breaking the Run and Jump Press",
+      "description": "Masterclass: Understanding the Run and Jump Press, Initial Offensive Spacing, Recognizing a Run and Jump Trigger, Passing Before the Trap, Attacking Defensive Assignment Changes.",
+      "category": "C",
+      "level": "L3",
+      "module": "M3-5",
+      "duration_s": 357.7,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-046_BREAKING_RUN_AND_JUMP_PRESS/E2AL-046_thumbnail.jpg",
+      "objectives": [
+        "Explain: Understanding the Run and Jump Press",
+        "Recognise and apply: Initial Offensive Spacing",
+        "Recognise and apply: Recognizing a Run and Jump Trigger",
+        "Recognise and apply: Passing Before the Trap"
+      ],
+      "order": 76,
+      "related": [
+        "E2AL-018",
+        "E2AL-019"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-046"
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-046_BREAKING_RUN_AND_JUMP_PRESS/V2/ (current version folder; master file not stored there, see ENTREGA)",
+      "current_version": "V2",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-059",
+      "title": "The 1-2-1-1 Press Into Half Court Defense",
+      "description": "Masterclass: Connecting Two Defensive Systems, Recognizing When the Press Ends, Recovery Priorities, From the Diamond into a 2-3 Zone, From the Diamond into Man-to-man.",
+      "category": "E",
+      "level": "L3",
+      "module": "M3-5",
+      "duration_s": 359.5,
+      "planned_duration_s": null,
+      "language": "en",
+      "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-059_PRESS_INTO_HALFCOURT/E2AL-059_thumbnail_1920x1080.jpg",
+      "objectives": [
+        "Explain: Connecting Two Defensive Systems",
+        "Recognise and apply: Recognizing When the Press Ends",
+        "Recognise and apply: Recovery Priorities",
+        "Recognise and apply: From the Diamond into a 2-3 Zone"
+      ],
+      "order": 77,
+      "related": [
+        "E2AL-002",
+        "E2AL-005",
+        "E2AL-038"
+      ],
+      "resources": {
+        "chapters": "docs/e2a-learn/pilot-resources/chapters.json#E2AL-059"
+      },
+      "questions": [],
+      "video_location": "/mnt/project-files/E2A_LEARN/E2AL-059_PRESS_INTO_HALFCOURT/V3/E2AL-059_The-1-2-1-1-Press-Into-Half-Court-Defense_16x9_1080p_master_V3.mp4",
+      "current_version": "V3",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-N19",
+      "title": "Which Defense Is That? Recognise Man, Zone, Matchup and Combination",
+      "description": "Adaptation (owner L3) needs recognition first. One method to recognise every defense; masters recognise one defense each.",
+      "category": "A",
+      "level": "L3",
+      "module": "M3-6",
+      "duration_s": null,
+      "planned_duration_s": [
+        210,
+        300
+      ],
+      "language": "en",
+      "thumbnail": null,
+      "objectives": [
+        "Recognise the defense in the first pass and the first cut",
+        "Tell man, zone, matchup and combination defenses apart by their reactions",
+        "Choose the first attack once the defense is recognised",
+        "Recognise a change of defense during the game"
+      ],
+      "order": 78,
+      "related": [
+        "E2AL-001",
+        "E2AL-024",
+        "E2AL-032",
+        "E2AL-N20"
+      ],
+      "resources": {
+        "spec": "docs/e2a-learn/academy/lessons/N19.md"
+      },
+      "questions": [],
+      "video_location": "NOT_RENDERED",
+      "current_version": null,
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "PLANNED"
+    },
+    {
+      "id": "E2AL-N18",
+      "title": "Manipulating the Defense: Eyes, Fakes and Decoys",
+      "description": "Owner L3 topic \"defensive manipulation\" has no dedicated lesson. Individual manipulation tools across all actions; the masters show one decoy per system.",
+      "category": "A",
+      "level": "L3",
+      "module": "M3-6",
+      "duration_s": null,
+      "planned_duration_s": [
+        210,
+        300
+      ],
+      "language": "en",
+      "thumbnail": null,
+      "objectives": [
+        "Use eyes and pass fakes to move a help defender",
+        "Use a hesitation to freeze the big in pick and roll",
+        "Use a decoy action to open the real one",
+        "Recognise when the manipulation worked and finish the advantage"
+      ],
+      "order": 79,
+      "related": [
+        "E2AL-020",
+        "E2AL-N11",
+        "E2AL-N15"
+      ],
+      "resources": {
+        "spec": "docs/e2a-learn/academy/lessons/N18.md"
+      },
+      "questions": [],
+      "video_location": "NOT_RENDERED",
+      "current_version": null,
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "PLANNED"
+    },
+    {
+      "id": "E2AL-N20",
+      "title": "Adapting During the Game: What Is the Defense Taking Away?",
+      "description": "Owner L3 topic \"adaptation / contextual decisions\" has no dedicated lesson. Adaptation across a whole game; masters choose a coverage for one action.",
+      "category": "G",
+      "level": "L3",
+      "module": "M3-6",
+      "duration_s": null,
+      "planned_duration_s": [
+        210,
+        300
+      ],
+      "language": "en",
+      "thumbnail": null,
+      "objectives": [
+        "Identify what the defense takes away (the first option, the strong hand, the roll)",
+        "Choose the counter that the coverage leaves open",
+        "Adjust the defense to the opponent's best action",
+        "Use timeouts and dead balls to reset reads (concept level, no tactics claims)"
+      ],
+      "order": 80,
+      "related": [
+        "E2AL-004",
+        "E2AL-N19"
+      ],
+      "resources": {
+        "spec": "docs/e2a-learn/academy/lessons/N20.md"
+      },
+      "questions": [],
+      "video_location": "NOT_RENDERED",
+      "current_version": null,
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "PLANNED"
+    },
+    {
+      "id": "E2AL-N21",
+      "title": "Situational Basketball: Clock, Score and the Last Possession",
+      "description": "Contextual decisions (owner L3) need rules-based situational knowledge. No master covers clock and score situations.",
+      "category": "G",
+      "level": "L3",
+      "module": "M3-6",
+      "duration_s": null,
+      "planned_duration_s": [
+        210,
+        300
+      ],
+      "language": "en",
+      "thumbnail": null,
+      "objectives": [
+        "Use the shot clock and game clock rules (FIBA Art. 29, 17.2.4 ball advance in the last 2 minutes)",
+        "Choose a two-for-one or a hold for the last shot",
+        "Decide when to foul and when not to (concept level, REVIEW_REQUIRED coach)",
+        "Organise spacing for the last possession"
+      ],
+      "order": 81,
+      "related": [
+        "E2AL-N12",
+        "E2AL-N15"
+      ],
+      "resources": {
+        "spec": "docs/e2a-learn/academy/lessons/N21.md"
+      },
+      "questions": [],
+      "video_location": "NOT_RENDERED",
+      "current_version": null,
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS",
+      "access_note": null,
+      "status": "PLANNED"
+    }
+  ]
+}

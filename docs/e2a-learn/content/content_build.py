@@ -27,6 +27,7 @@ LEARN = os.path.dirname(HERE)
 PILOT = os.path.join(LEARN, 'pilot-resources')
 REGISTRY = os.path.join(LEARN, 'E2A_LEARN_REGISTRY.json')
 SCAN = os.path.join(HERE, 'glossary_scan.json')
+ACADEMY_CONCEPTS = os.path.join(LEARN, 'academy', 'academy_concepts.json')
 OUT = {k: os.path.join(HERE, k + '.json') for k in ('glossary', 'concepts', 'assessments', 'paths')}
 sys.path.insert(0, HERE)
 sys.path.insert(0, PILOT)
@@ -64,6 +65,16 @@ def norm_text(t):
 
 def norm_sit(s):
     return re.sub(r'[^a-z0-9]+', ' ', s.lower()).strip()
+
+
+def load_academy_concepts(path=ACADEMY_CONCEPTS):
+    """V005 academy concepts (docs/e2a-learn/academy/academy_concepts.json, written by build_academy.py). They live in
+    a separate `academy_concepts` array because `concepts` entries must be taught by an existing lesson pack."""
+    if not os.path.exists(path):
+        return {}
+    with open(path) as f:
+        d = json.load(f)
+    return {'academy_concepts': d['concepts'], 'academy_concepts_note': d['note']}
 
 
 # ---------------------------------------------------------------------------------------------------------- scan
@@ -157,8 +168,10 @@ def assemble(lessons, scan_data):
         paths.append({'id': p['id'], 'name': p['name'], 'audience': p['audience'], 'age': p['age'],
                       'position': p['position'], 'description': p['description'], 'steps': steps, 'status': STATUS})
 
+    concepts_doc = {'schema': SCHEMAS['concepts'], 'concepts': concepts}
+    concepts_doc.update(load_academy_concepts())
     docs = {'glossary': {'schema': SCHEMAS['glossary'], 'terms': terms},
-            'concepts': {'schema': SCHEMAS['concepts'], 'concepts': concepts},
+            'concepts': concepts_doc,
             'assessments': {'schema': SCHEMAS['assessments'], 'assessments': assessments},
             'paths': {'schema': SCHEMAS['paths'], 'paths': paths}}
     return docs, errors
@@ -295,6 +308,26 @@ def validate(docs, lessons, registry):
                 E.append('%s: glossary %r does not exist' % (w, g))
             elif not term_eps.get(g, set()) & set(c.get('episodes', [])):
                 W.append('%s: term %s is not spoken in any of its episodes' % (w, g))
+
+    # academy concepts (V005): unique slugs, no clash with `concepts`, valid level, glossary terms exist
+    seen_ac = set()
+    for c in docs.get('concepts', {}).get('academy_concepts', []):
+        w = 'academy concept %s' % c.get('id')
+        if not RE_SLUG.match(c.get('id') or '') or c['id'] in seen_ac or c['id'] in cids:
+            E.append('%s: id must be a unique kebab slug not used by `concepts`' % w)
+        seen_ac.add(c.get('id'))
+        if c.get('level') not in LEVELS:
+            E.append('%s: level %r not in %s' % (w, c.get('level'), LEVELS))
+        if len(c.get('key_points', [])) < 3:
+            E.append('%s: needs >= 3 key points' % w)
+        for g in c.get('glossary', []):
+            if g not in tids:
+                E.append('%s: glossary %r does not exist' % (w, g))
+        for e in c.get('episodes', []):
+            if e not in episodes:
+                E.append('%s: episode %s not in registry' % (w, e))
+        if not (c.get('episodes') or c.get('planned_lessons')):
+            E.append('%s: no master or planned lesson teaches it' % w)
 
     # lessons <-> concepts, prerequisites
     for l in lessons:
