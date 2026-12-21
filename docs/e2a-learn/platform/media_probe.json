@@ -1,9 +1,74 @@
 {
   "schema": "e2a.learn.media_probe/v1",
-  "generated": "2026-12-21T14:38:04+00:00",
+  "generated": "2026-12-21T14:54:01+00:00",
   "root": "/mnt/project-files/E2A_LEARN",
   "note": "Read-only measurement; split masters read via concat: protocol, nothing joined.",
   "episodes": [
+    {
+      "id": "E2AL-001",
+      "folder": "E2AL-001_ATTACK_2-3_ZONE",
+      "current_version": "V7",
+      "master_in_folder": "ABSENT",
+      "master_files": [],
+      "srt_in_version": [],
+      "srt_in_root": [
+        "E2AL-001_how-to-attack-a-2-3-zone.en.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-001_thumbnail_1920x1080.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-001_description_and_chapters.md"
+      ],
+      "entrega": [
+        "ENTREGA_V7.md"
+      ]
+    },
+    {
+      "id": "E2AL-002",
+      "folder": "E2AL-002_2-3_ZONE_DEFENSE",
+      "current_version": "V6",
+      "master_in_folder": "ABSENT",
+      "master_files": [],
+      "srt_in_version": [],
+      "srt_in_root": [
+        "E2AL-002_the-2-3-zone-defense.en.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-002_thumbnail_1920x1080.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-002_description_and_chapters.md"
+      ],
+      "entrega": [
+        "ENTREGA_V6.md"
+      ]
+    },
+    {
+      "id": "E2AL-003",
+      "folder": "E2AL-003_SPAIN_PICK_AND_ROLL",
+      "current_version": "V4",
+      "master_in_folder": "ABSENT",
+      "master_files": [],
+      "srt_in_version": [
+        "E2AL-003_spain-pick-and-roll.en.V4.srt"
+      ],
+      "srt_in_root": [
+        "E2AL-003_spain-pick-and-roll.en.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-003_thumbnail_1920x1080.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-003_description_and_chapters.md"
+      ],
+      "entrega": [
+        "ENTREGA_V4.md"
+      ]
+    },
     {
       "id": "E2AL-004",
       "folder": "E2AL-004_PNR_DEFENSIVE_COVERAGES",
@@ -50,6 +115,127 @@
             "sample_rate": "48000",
             "channels": 1,
             "bitrate_kbps": 221
+          }
+        ]
+      }
+    },
+    {
+      "id": "E2AL-005",
+      "folder": "E2AL-005_DIAMOND_PRESS",
+      "current_version": "V5",
+      "master_in_folder": "ABSENT",
+      "master_files": [],
+      "srt_in_version": [
+        "E2AL-005_diamond-press_V5.en.srt"
+      ],
+      "srt_in_root": [
+        "E2AL-005_diamond-press.en.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-005_thumbnail_1920x1080.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-005_V5_description_and_chapters.md",
+        "E2AL-005_description_and_chapters.md"
+      ],
+      "entrega": []
+    },
+    {
+      "id": "E2AL-006",
+      "folder": "E2AL-006_BREAKING_DIAMOND_PRESS",
+      "current_version": "V4",
+      "master_in_folder": "ABSENT",
+      "master_files": [],
+      "srt_in_version": [
+        "E2AL-006_breaking-diamond-press_V4.en.srt"
+      ],
+      "srt_in_root": [
+        "E2AL-006_breaking-diamond-press.en.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-006_thumbnail_1920x1080.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-006_description_and_chapters.md"
+      ],
+      "entrega": [
+        "ENTREGA_V4.md"
+      ]
+    },
+    {
+      "id": "E2AL-007",
+      "folder": "E2AL-007_EUROPEAN_SPACING",
+      "current_version": "V4",
+      "master_in_folder": "ABSENT",
+      "master_files": [],
+      "srt_in_version": [
+        "E2AL-007_european-spacing_V4.en.srt"
+      ],
+      "srt_in_root": [
+        "E2AL-007_european-spacing.en.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-007_thumbnail_1920x1080.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-007_description_and_chapters.md"
+      ],
+      "entrega": [
+        "ENTREGA_V4.md"
+      ]
+    },
+    {
+      "id": "E2AL-008",
+      "folder": "E2AL-008_ATTACK_3-2_ZONE",
+      "current_version": "V4",
+      "master_in_folder": "single",
+      "master_files": [
+        "E2AL-008_How-to-Attack-a-3-2-Zone_16x9_1080p_master_V4.mp4"
+      ],
+      "srt_in_version": [
+        "E2AL-008_how-to-attack-a-3-2-zone_V4.en.srt"
+      ],
+      "srt_in_root": [
+        "E2AL-008_how-to-attack-a-3-2-zone.en.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-008_thumbnail_1920x1080.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-008_description_and_chapters.md",
+        "E2AL-008_description_and_chapters_V4.md"
+      ],
+      "entrega": [
+        "ENTREGA_V4.md"
+      ],
+      "probe": {
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "duration_s": 469.73,
+        "size_bytes": 366580241,
+        "bitrate_kbps": 6243,
+        "streams": [
+          {
+            "type": "video",
+            "codec": "h264",
+            "profile": "High",
+            "width": 1920,
+            "height": 1080,
+            "pix_fmt": "yuvj420p",
+            "fps": "30/1",
+            "level": 40,
+            "bitrate_kbps": 6015
+          },
+          {
+            "type": "audio",
+            "codec": "aac",
+            "profile": "LC",
+            "sample_rate": "48000",
+            "channels": 1,
+            "bitrate_kbps": 219
           }
         ]
       }
@@ -160,6 +346,216 @@
       }
     },
     {
+      "id": "E2AL-011",
+      "folder": "E2AL-011_BREAKING_221_PRESS",
+      "current_version": "V4",
+      "master_in_folder": "single",
+      "master_files": [
+        "E2AL-011_breaking-221-press_master_V4.mp4"
+      ],
+      "srt_in_version": [
+        "E2AL-011_breaking-221-press_V4.en.srt"
+      ],
+      "srt_in_root": [
+        "E2AL-011_breaking-221-press.en.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-011_thumbnail_1920x1080.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-011_V4_description_and_chapters.md",
+        "E2AL-011_description_and_chapters.md"
+      ],
+      "entrega": [
+        "ENTREGA_V4.md"
+      ],
+      "probe": {
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "duration_s": 369.84,
+        "size_bytes": 345145261,
+        "bitrate_kbps": 7466,
+        "streams": [
+          {
+            "type": "video",
+            "codec": "h264",
+            "profile": "High",
+            "width": 1920,
+            "height": 1080,
+            "pix_fmt": "yuvj420p",
+            "fps": "30/1",
+            "level": 40,
+            "bitrate_kbps": 7237
+          },
+          {
+            "type": "audio",
+            "codec": "aac",
+            "profile": "LC",
+            "sample_rate": "48000",
+            "channels": 1,
+            "bitrate_kbps": 221
+          }
+        ]
+      }
+    },
+    {
+      "id": "E2AL-012",
+      "folder": "E2AL-012_3-2_ZONE_DEFENSE",
+      "current_version": "V4",
+      "master_in_folder": "single",
+      "master_files": [
+        "E2AL-012_The-3-2-Zone-Defense_16x9_1080p_master_V4.mp4"
+      ],
+      "srt_in_version": [
+        "E2AL-012_the-3-2-zone-defense.en.V4.srt"
+      ],
+      "srt_in_root": [
+        "E2AL-012_the-3-2-zone-defense.en.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-012_thumbnail_1920x1080.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-012_description_and_chapters.md"
+      ],
+      "entrega": [
+        "ENTREGA_V4.md"
+      ],
+      "probe": {
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "duration_s": 466.17,
+        "size_bytes": 313587277,
+        "bitrate_kbps": 5382,
+        "streams": [
+          {
+            "type": "video",
+            "codec": "h264",
+            "profile": "High",
+            "width": 1920,
+            "height": 1080,
+            "pix_fmt": "yuvj420p",
+            "fps": "30/1",
+            "level": 40,
+            "bitrate_kbps": 5160
+          },
+          {
+            "type": "audio",
+            "codec": "aac",
+            "profile": "LC",
+            "sample_rate": "48000",
+            "channels": 1,
+            "bitrate_kbps": 212
+          }
+        ]
+      }
+    },
+    {
+      "id": "E2AL-013",
+      "folder": "E2AL-013_1-3-1_ZONE_DEFENSE",
+      "current_version": "V5",
+      "master_in_folder": "single",
+      "master_files": [
+        "E2AL-013_the-1-3-1-zone-defense_master_V5.mp4"
+      ],
+      "srt_in_version": [
+        "E2AL-013_the-1-3-1-zone-defense_V5.en.srt"
+      ],
+      "srt_in_root": [
+        "E2AL-013_the-1-3-1-zone-defense.en.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-013_thumbnail_1920x1080.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-013_chapters_V5.txt",
+        "E2AL-013_description_and_chapters.md"
+      ],
+      "entrega": [
+        "ENTREGA_V5.md"
+      ],
+      "probe": {
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "duration_s": 387.13,
+        "size_bytes": 166443664,
+        "bitrate_kbps": 3440,
+        "streams": [
+          {
+            "type": "video",
+            "codec": "h264",
+            "profile": "High",
+            "width": 1920,
+            "height": 1080,
+            "pix_fmt": "yuv420p",
+            "fps": "30/1",
+            "level": 40,
+            "bitrate_kbps": 3214
+          },
+          {
+            "type": "audio",
+            "codec": "aac",
+            "profile": "LC",
+            "sample_rate": "48000",
+            "channels": 1,
+            "bitrate_kbps": 216
+          }
+        ]
+      }
+    },
+    {
+      "id": "E2AL-014",
+      "folder": "E2AL-014_ATTACK_1-3-1_ZONE",
+      "current_version": "V5",
+      "master_in_folder": "single",
+      "master_files": [
+        "E2AL-014_How-to-Attack-a-1-3-1-Zone_16x9_1080p_master_V5.mp4"
+      ],
+      "srt_in_version": [
+        "E2AL-014_how-to-attack-a-1-3-1-zone.en.srt"
+      ],
+      "srt_in_root": [
+        "E2AL-014_ATTACK_1-3-1_ZONE.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-014_thumbnail_1920x1080.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-014_description_and_chapters.md"
+      ],
+      "entrega": [
+        "ENTREGA_V5.md"
+      ],
+      "probe": {
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "duration_s": 409.14,
+        "size_bytes": 191946401,
+        "bitrate_kbps": 3753,
+        "streams": [
+          {
+            "type": "video",
+            "codec": "h264",
+            "profile": "High",
+            "width": 1920,
+            "height": 1080,
+            "pix_fmt": "yuv420p",
+            "fps": "30/1",
+            "level": 50,
+            "bitrate_kbps": 3531
+          },
+          {
+            "type": "audio",
+            "codec": "aac",
+            "profile": "LC",
+            "sample_rate": "48000",
+            "channels": 1,
+            "bitrate_kbps": 214
+          }
+        ]
+      }
+    },
+    {
       "id": "E2AL-015",
       "folder": "E2AL-015_OFF_BALL_MOVEMENT",
       "current_version": "V3",
@@ -210,6 +606,396 @@
           }
         ]
       }
+    },
+    {
+      "id": "E2AL-016",
+      "folder": "E2AL-016_CLOSEOUTS_DEFENSIVE_FOOTWORK",
+      "current_version": "V2",
+      "master_in_folder": "ABSENT",
+      "master_files": [],
+      "srt_in_version": [
+        "E2AL-016_Closeouts-and-Defensive-Footwork_EN_V2.srt"
+      ],
+      "srt_in_root": [
+        "E2AL-016_Closeouts-and-Defensive-Footwork_EN.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-016_thumbnail.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-016_description_and_chapters.md"
+      ],
+      "entrega": [
+        "ENTREGA_V2.md"
+      ]
+    },
+    {
+      "id": "E2AL-017",
+      "folder": "E2AL-017_READ_AND_REACT",
+      "current_version": "V3",
+      "master_in_folder": "single",
+      "master_files": [
+        "E2AL-017_read-and-react_V3.mp4"
+      ],
+      "srt_in_version": [
+        "E2AL-017_read-and-react_V3.en.srt"
+      ],
+      "srt_in_root": [
+        "E2AL-017_read-and-react.en.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-017_thumbnail_1920x1080.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-017_description_and_chapters.md",
+        "E2AL-017_description_and_chapters_V3.md"
+      ],
+      "entrega": [
+        "ENTREGA_V3.md"
+      ],
+      "probe": {
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "duration_s": 463.17,
+        "size_bytes": 453557652,
+        "bitrate_kbps": 7834,
+        "streams": [
+          {
+            "type": "video",
+            "codec": "h264",
+            "profile": "High",
+            "width": 1920,
+            "height": 1080,
+            "pix_fmt": "yuvj420p",
+            "fps": "30/1",
+            "level": 40,
+            "bitrate_kbps": 7612
+          },
+          {
+            "type": "audio",
+            "codec": "aac",
+            "profile": "LC",
+            "sample_rate": "48000",
+            "channels": 1,
+            "bitrate_kbps": 213
+          }
+        ]
+      }
+    },
+    {
+      "id": "E2AL-018",
+      "folder": "E2AL-018_RUN_AND_JUMP_PRESS",
+      "current_version": "V3",
+      "master_in_folder": "single",
+      "master_files": [
+        "E2AL-018_The-Run-and-Jump-Press_16x9_1080p_master_V3.mp4"
+      ],
+      "srt_in_version": [],
+      "srt_in_root": [
+        "E2AL-018_run-and-jump-press.en.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-018_thumbnail_1920x1080.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-018_description_and_chapters.md"
+      ],
+      "entrega": [
+        "ENTREGA_V3.md"
+      ],
+      "probe": {
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "duration_s": 335.2,
+        "size_bytes": 198797198,
+        "bitrate_kbps": 4745,
+        "streams": [
+          {
+            "type": "video",
+            "codec": "h264",
+            "profile": "High",
+            "width": 1920,
+            "height": 1080,
+            "pix_fmt": "yuvj420p",
+            "fps": "30/1",
+            "level": 40,
+            "bitrate_kbps": 4514
+          },
+          {
+            "type": "audio",
+            "codec": "aac",
+            "profile": "LC",
+            "sample_rate": "48000",
+            "channels": 1,
+            "bitrate_kbps": 222
+          }
+        ]
+      }
+    },
+    {
+      "id": "E2AL-019",
+      "folder": "E2AL-019_BREAKING_MAN_PRESS",
+      "current_version": "V3",
+      "master_in_folder": "single",
+      "master_files": [
+        "E2AL-019_Breaking-Man-to-Man-Full-Court-Pressure_16x9_1080p_master_V3.mp4"
+      ],
+      "srt_in_version": [
+        "E2AL-019_breaking-man-press_V3.en.srt"
+      ],
+      "srt_in_root": [
+        "E2AL-019_breaking-man-press.en.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-019_thumbnail_1920x1080.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-019_description_and_chapters.md",
+        "E2AL-019_description_and_chapters_V3.md"
+      ],
+      "entrega": [
+        "ENTREGA_V3.md"
+      ],
+      "probe": {
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "duration_s": 390.09,
+        "size_bytes": 434863211,
+        "bitrate_kbps": 8918,
+        "streams": [
+          {
+            "type": "video",
+            "codec": "h264",
+            "profile": "High",
+            "width": 1920,
+            "height": 1080,
+            "pix_fmt": "yuvj420p",
+            "fps": "30/1",
+            "level": 40,
+            "bitrate_kbps": 8690
+          },
+          {
+            "type": "audio",
+            "codec": "aac",
+            "profile": "LC",
+            "sample_rate": "48000",
+            "channels": 1,
+            "bitrate_kbps": 221
+          }
+        ]
+      }
+    },
+    {
+      "id": "E2AL-020",
+      "folder": "E2AL-020_ATTACKING_CLOSEOUTS",
+      "current_version": "V3",
+      "master_in_folder": "single",
+      "master_files": [
+        "E2AL-020_Attacking-Defensive-Closeouts_16x9_1080p_master_V3.mp4"
+      ],
+      "srt_in_version": [
+        "E2AL-020_V3_EN.srt"
+      ],
+      "srt_in_root": [
+        "E2AL-020_Attacking-Defensive-Closeouts_EN.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-020_thumbnail.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-020_description_and_chapters.md",
+        "E2AL-020_description_and_chapters.md"
+      ],
+      "entrega": [
+        "ENTREGA_V3.md"
+      ],
+      "probe": {
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "duration_s": 331.83,
+        "size_bytes": 313228900,
+        "bitrate_kbps": 7551,
+        "streams": [
+          {
+            "type": "video",
+            "codec": "h264",
+            "profile": "High",
+            "width": 1920,
+            "height": 1080,
+            "pix_fmt": "yuvj420p",
+            "fps": "30/1",
+            "level": 40,
+            "bitrate_kbps": 7325
+          },
+          {
+            "type": "audio",
+            "codec": "aac",
+            "profile": "LC",
+            "sample_rate": "48000",
+            "channels": 1,
+            "bitrate_kbps": 217
+          }
+        ]
+      }
+    },
+    {
+      "id": "E2AL-021",
+      "folder": "E2AL-021_HAMMER_ACTION",
+      "current_version": "V2",
+      "master_in_folder": "ABSENT",
+      "master_files": [],
+      "srt_in_version": [
+        "E2AL-021_The-Hammer-Action_V2_EN.srt"
+      ],
+      "srt_in_root": [
+        "E2AL-021_The-Hammer-Action_EN.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-021_thumbnail.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-021_description_and_chapters.md"
+      ],
+      "entrega": []
+    },
+    {
+      "id": "E2AL-022",
+      "folder": "E2AL-022_DEFENDING_OFF_BALL_SCREENS",
+      "current_version": "V2",
+      "master_in_folder": "ABSENT",
+      "master_files": [],
+      "srt_in_version": [
+        "E2AL-022_Defending-Off-Ball-Screens_EN_V2.srt"
+      ],
+      "srt_in_root": [
+        "E2AL-022_Defending-Off-Ball-Screens_EN.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-022_thumbnail.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-022_description_and_chapters.md"
+      ],
+      "entrega": [
+        "ENTREGA_V2.md"
+      ]
+    },
+    {
+      "id": "E2AL-023",
+      "folder": "E2AL-023_ATTACK_MATCHUP_ZONE",
+      "current_version": "V2",
+      "master_in_folder": "ABSENT",
+      "master_files": [],
+      "srt_in_version": [
+        "E2AL-023_How-to-Attack-a-Matchup-Zone_V2_EN.srt"
+      ],
+      "srt_in_root": [
+        "E2AL-023_How-to-Attack-a-Matchup-Zone_EN.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-023_thumbnail.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-023_description_and_chapters.md"
+      ],
+      "entrega": [
+        "ENTREGA_V2.md"
+      ]
+    },
+    {
+      "id": "E2AL-024",
+      "folder": "E2AL-024_MATCHUP_ZONE_DEFENSE",
+      "current_version": "V2",
+      "master_in_folder": "ABSENT",
+      "master_files": [],
+      "srt_in_version": [
+        "E2AL-024_The-Matchup-Zone-Defense_V2.en.srt"
+      ],
+      "srt_in_root": [
+        "E2AL-024_The-Matchup-Zone-Defense_EN.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-024_thumbnail.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-024_description_and_chapters.md",
+        "E2AL-024_description_and_chapters_V2.md"
+      ],
+      "entrega": [
+        "ENTREGA_V2.md"
+      ]
+    },
+    {
+      "id": "E2AL-025",
+      "folder": "E2AL-025_122_PRESS",
+      "current_version": "V2",
+      "master_in_folder": "ABSENT",
+      "master_files": [],
+      "srt_in_version": [
+        "E2AL-025_122-full-court-press_V2.en.srt"
+      ],
+      "srt_in_root": [
+        "E2AL-025_122-full-court-press.en.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-025_thumbnail_1920x1080.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-025_description_and_chapters.md"
+      ],
+      "entrega": [
+        "ENTREGA_V2.md"
+      ]
+    },
+    {
+      "id": "E2AL-026",
+      "folder": "E2AL-026_BREAKING_122_PRESS",
+      "current_version": "V2",
+      "master_in_folder": "ABSENT",
+      "master_files": [],
+      "srt_in_version": [
+        "E2AL-026_breaking-122-press_V2.en.srt"
+      ],
+      "srt_in_root": [
+        "E2AL-026_breaking-122-press.en.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-026_thumbnail_1920x1080.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-026_description_and_chapters.md"
+      ],
+      "entrega": []
+    },
+    {
+      "id": "E2AL-027",
+      "folder": "E2AL-027_FLOPPY_ACTION",
+      "current_version": "V2",
+      "master_in_folder": "ABSENT",
+      "master_files": [],
+      "srt_in_version": [
+        "E2AL-027_The-Floppy-Action_V2.en.srt"
+      ],
+      "srt_in_root": [
+        "E2AL-027_The-Floppy-Action_EN.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-027_thumbnail.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-027_description_and_chapters.md"
+      ],
+      "entrega": [
+        "ENTREGA_V2.md"
+      ]
     },
     {
       "id": "E2AL-028",
@@ -263,17 +1049,493 @@
       }
     },
     {
+      "id": "E2AL-029",
+      "folder": "E2AL-029_SCREENING_AGAINST_ZONE",
+      "current_version": "V2",
+      "master_in_folder": "ABSENT",
+      "master_files": [],
+      "srt_in_version": [
+        "E2AL-029_Screening-Against-Zone-Defense_EN_V2.srt"
+      ],
+      "srt_in_root": [
+        "E2AL-029_Screening-Against-Zone-Defense_EN.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-029_thumbnail.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-029_description_and_chapters.md"
+      ],
+      "entrega": []
+    },
+    {
+      "id": "E2AL-030",
+      "folder": "E2AL-030_STAGGER_SCREEN",
+      "current_version": "V2",
+      "master_in_folder": "ABSENT",
+      "master_files": [],
+      "srt_in_version": [
+        "E2AL-030_The-Stagger-Screen_EN_V2.srt"
+      ],
+      "srt_in_root": [
+        "E2AL-030_stagger-screen.en.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-030_thumbnail.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-030_description_and_chapters.md"
+      ],
+      "entrega": []
+    },
+    {
+      "id": "E2AL-031",
+      "folder": "E2AL-031_ATTACKING_SWITCHING_DEFENSE",
+      "current_version": "V2",
+      "master_in_folder": "ABSENT",
+      "master_files": [],
+      "srt_in_version": [
+        "E2AL-031_attacking-switching-defense_V2.en.srt"
+      ],
+      "srt_in_root": [
+        "E2AL-031_attacking-switching-defense.en.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-031_thumbnail.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-031_V2_chapters.txt",
+        "E2AL-031_description_and_chapters.md"
+      ],
+      "entrega": [
+        "ENTREGA_V2.md"
+      ]
+    },
+    {
+      "id": "E2AL-032",
+      "folder": "E2AL-032_BOX_AND_ONE_DEFENSE",
+      "current_version": "V2",
+      "master_in_folder": "ABSENT",
+      "master_files": [],
+      "srt_in_version": [
+        "E2AL-032_The-Box-and-One-Defense_EN_V2.srt"
+      ],
+      "srt_in_root": [
+        "E2AL-032_box-and-one-defense.en.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-032_thumbnail.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-032_description_and_chapters.md"
+      ],
+      "entrega": [
+        "ENTREGA_V2.md"
+      ]
+    },
+    {
+      "id": "E2AL-033",
+      "folder": "E2AL-033_ATTACK_BOX_AND_ONE",
+      "current_version": "V2",
+      "master_in_folder": "ABSENT",
+      "master_files": [],
+      "srt_in_version": [
+        "E2AL-033_How-to-Attack-a-Box-and-One_V2.en.srt"
+      ],
+      "srt_in_root": [
+        "E2AL-033_attack-box-and-one.en.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-033_thumbnail.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-033_description_and_chapters.md"
+      ],
+      "entrega": [
+        "ENTREGA_V2.md"
+      ]
+    },
+    {
+      "id": "E2AL-034",
+      "folder": "E2AL-034_SHORT_ROLL",
+      "current_version": "V2",
+      "master_in_folder": "ABSENT",
+      "master_files": [],
+      "srt_in_version": [
+        "E2AL-034_short-roll_V2.en.srt"
+      ],
+      "srt_in_root": [
+        "E2AL-034_short-roll.en.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-034_thumbnail.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-034_description_and_chapters.md"
+      ],
+      "entrega": []
+    },
+    {
+      "id": "E2AL-035",
+      "folder": "E2AL-035_131_HALF_COURT_TRAP",
+      "current_version": "V2",
+      "master_in_folder": "ABSENT",
+      "master_files": [],
+      "srt_in_version": [
+        "E2AL-035_131-half-court-trap_V2.en.srt"
+      ],
+      "srt_in_root": [
+        "E2AL-035_131-half-court-trap.en.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-035_thumbnail_1920x1080.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-035_description_and_chapters.md"
+      ],
+      "entrega": [
+        "ENTREGA_V2.md"
+      ]
+    },
+    {
+      "id": "E2AL-036",
+      "folder": "E2AL-036_BREAKING_HALF_COURT_TRAPS",
+      "current_version": "V2",
+      "master_in_folder": "ABSENT",
+      "master_files": [],
+      "srt_in_version": [
+        "E2AL-036_breaking-half-court-traps_V2.en.srt"
+      ],
+      "srt_in_root": [
+        "E2AL-036_breaking-half-court-traps.en.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-036_thumbnail_1920x1080.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-036_description_and_chapters.md",
+        "E2AL-036_description_and_chapters_V2.md"
+      ],
+      "entrega": [
+        "ENTREGA_V2.md"
+      ]
+    },
+    {
+      "id": "E2AL-037",
+      "folder": "E2AL-037_ELEVATOR_SCREEN",
+      "current_version": "V2",
+      "master_in_folder": "ABSENT",
+      "master_files": [],
+      "srt_in_version": [
+        "E2AL-037_elevator-screen_V2.en.srt"
+      ],
+      "srt_in_root": [
+        "E2AL-037_elevator-screen.en.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-037_thumbnail.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-037_description_and_chapters.md"
+      ],
+      "entrega": [
+        "ENTREGA_V2.md"
+      ]
+    },
+    {
+      "id": "E2AL-038",
+      "folder": "E2AL-038_TRANSITION_DEFENSE",
+      "current_version": "V2",
+      "master_in_folder": "ABSENT",
+      "master_files": [],
+      "srt_in_version": [
+        "E2AL-038_Transition-Defense_EN.srt"
+      ],
+      "srt_in_root": [
+        "E2AL-038_transition-defense.en.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-038_thumbnail_1920x1080.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-038_description_and_chapters.md"
+      ],
+      "entrega": []
+    },
+    {
+      "id": "E2AL-039",
+      "folder": "E2AL-039_ZONE_OVERLOAD_OFFENSE",
+      "current_version": "V2",
+      "master_in_folder": "ABSENT",
+      "master_files": [],
+      "srt_in_version": [
+        "E2AL-039_Zone-Overload-Offense_V2_EN.srt"
+      ],
+      "srt_in_root": [
+        "E2AL-039_Zone-Overload-Offense_EN.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-039_thumbnail.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-039_description_and_chapters.md"
+      ],
+      "entrega": [
+        "ENTREGA_V2.md"
+      ]
+    },
+    {
+      "id": "E2AL-040",
+      "folder": "E2AL-040_TRIANGLE_AND_TWO_DEFENSE",
+      "current_version": "V2",
+      "master_in_folder": "ABSENT",
+      "master_files": [],
+      "srt_in_version": [
+        "E2AL-040_The-Triangle-and-Two-Defense_EN_V2.srt"
+      ],
+      "srt_in_root": [
+        "E2AL-040_triangle-and-two.en.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-040_thumbnail.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-040_description_and_chapters.md"
+      ],
+      "entrega": [
+        "ENTREGA_V2.md"
+      ]
+    },
+    {
+      "id": "E2AL-041",
+      "folder": "E2AL-041_IVERSON_CUT",
+      "current_version": "V2",
+      "master_in_folder": "ABSENT",
+      "master_files": [],
+      "srt_in_version": [
+        "E2AL-041_iverson-cut_V2.en.srt"
+      ],
+      "srt_in_root": [
+        "E2AL-041_iverson-cut.en.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-041_thumbnail.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-041_description_and_chapters.md"
+      ],
+      "entrega": [
+        "ENTREGA_V2.md"
+      ]
+    },
+    {
+      "id": "E2AL-042",
+      "folder": "E2AL-042_ATTACK_TRIANGLE_AND_TWO",
+      "current_version": "V2",
+      "master_in_folder": "ABSENT",
+      "master_files": [],
+      "srt_in_version": [
+        "E2AL-042_V2.en.srt"
+      ],
+      "srt_in_root": [
+        "E2AL-042_ATTACK_TRIANGLE_AND_TWO.en.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-042_thumbnail_1920x1080.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-042_description_and_chapters.md"
+      ],
+      "entrega": [
+        "ENTREGA_V2.md"
+      ]
+    },
+    {
+      "id": "E2AL-043",
+      "folder": "E2AL-043_122_HALF_COURT_ZONE",
+      "current_version": "V2",
+      "master_in_folder": "ABSENT",
+      "master_files": [],
+      "srt_in_version": [
+        "E2AL-043_The-1-2-2-Half-Court-Zone-Defense_V2.en.srt"
+      ],
+      "srt_in_root": [
+        "E2AL-043_122-half-court-zone.en.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-043_thumbnail_1920x1080.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-043_description_and_chapters.md"
+      ],
+      "entrega": [
+        "ENTREGA_V2.md"
+      ]
+    },
+    {
+      "id": "E2AL-044",
+      "folder": "E2AL-044_DEFENDING_SPAIN_PNR",
+      "current_version": "V2",
+      "master_in_folder": "ABSENT",
+      "master_files": [],
+      "srt_in_version": [
+        "E2AL-044_Defending_the_Spain_Pick_and_Roll_V2.en.srt"
+      ],
+      "srt_in_root": [
+        "E2AL-044_Defending_the_Spain_Pick_and_Roll.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-044_thumbnail.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-044_description_and_chapters.md"
+      ],
+      "entrega": [
+        "ENTREGA_V2.md"
+      ]
+    },
+    {
+      "id": "E2AL-045",
+      "folder": "E2AL-045_131_THREE_QUARTER_PRESS",
+      "current_version": "V2",
+      "master_in_folder": "ABSENT",
+      "master_files": [],
+      "srt_in_version": [
+        "E2AL-045_131-three-quarter-press_V2.en.srt"
+      ],
+      "srt_in_root": [
+        "E2AL-045_131-three-quarter-press.en.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-045_thumbnail_1920x1080.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-045_description_and_chapters.md"
+      ],
+      "entrega": [
+        "ENTREGA_V2.md"
+      ]
+    },
+    {
+      "id": "E2AL-046",
+      "folder": "E2AL-046_BREAKING_RUN_AND_JUMP_PRESS",
+      "current_version": "V2",
+      "master_in_folder": "ABSENT",
+      "master_files": [],
+      "srt_in_version": [
+        "E2AL-046_breaking-run-and-jump_V2.en.srt"
+      ],
+      "srt_in_root": [
+        "E2AL-046_breaking-run-and-jump.en.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-046_thumbnail.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-046_V2_chapters.txt",
+        "E2AL-046_description_and_chapters.md"
+      ],
+      "entrega": [
+        "ENTREGA_V2.md"
+      ]
+    },
+    {
+      "id": "E2AL-047",
+      "folder": "E2AL-047_DRIBBLE_HANDOFF",
+      "current_version": "V2",
+      "master_in_folder": "ABSENT",
+      "master_files": [],
+      "srt_in_version": [
+        "E2AL-047_dribble-handoff_V2.en.srt"
+      ],
+      "srt_in_root": [
+        "E2AL-047_dribble-handoff.en.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-047_thumbnail.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-047_description_and_chapters.md"
+      ],
+      "entrega": [
+        "ENTREGA_V2.md"
+      ]
+    },
+    {
+      "id": "E2AL-048",
+      "folder": "E2AL-048_DENIAL_AND_TOP_LOCK",
+      "current_version": "V2",
+      "master_in_folder": "ABSENT",
+      "master_files": [],
+      "srt_in_version": [
+        "E2AL-048_Defensive-Denial-and-Top-Lock_EN_V2.srt"
+      ],
+      "srt_in_root": [
+        "E2AL-048_defensive-denial-and-top-lock.en.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-048_thumbnail.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-048_description_and_chapters.md"
+      ],
+      "entrega": [
+        "ENTREGA_V2.md"
+      ]
+    },
+    {
+      "id": "E2AL-049",
+      "folder": "E2AL-049_BREAKING_131_THREE_QUARTER_PRESS",
+      "current_version": "V2",
+      "master_in_folder": "ABSENT",
+      "master_files": [],
+      "srt_in_version": [
+        "E2AL-049_breaking-131-three-quarter-press_V2.en.srt"
+      ],
+      "srt_in_root": [
+        "E2AL-049_breaking-131-three-quarter-press.en.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-049_thumbnail_1920x1080.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-049_description_and_chapters.md"
+      ],
+      "entrega": [
+        "ENTREGA_V2.md"
+      ]
+    },
+    {
       "id": "E2AL-050",
       "folder": "E2AL-050_HORNS_OFFENSE",
-      "current_version": "V3",
+      "current_version": "V4",
       "master_in_folder": "split",
       "master_files": [
-        "E2AL-050_The-Horns-Offense_16x9_1080p_master_V3.mp4.part0",
-        "E2AL-050_The-Horns-Offense_16x9_1080p_master_V3.mp4.part1"
+        "E2AL-050_The-Horns-Offense_16x9_1080p_master_V4.mp4.part00",
+        "E2AL-050_The-Horns-Offense_16x9_1080p_master_V4.mp4.part01"
       ],
-      "srt_in_version": [
-        "E2AL-050_The-Horns-Offense_V3_EN.srt"
-      ],
+      "srt_in_version": [],
       "srt_in_root": [
         "E2AL-050_horns-offense.en.srt"
       ],
@@ -284,14 +1546,12 @@
       "chapters_file": [
         "E2AL-050_description_and_chapters.md"
       ],
-      "entrega": [
-        "ENTREGA_V3.md"
-      ],
+      "entrega": [],
       "probe": {
         "container": "mov,mp4,m4a,3gp,3g2,mj2",
         "duration_s": 407.8,
-        "size_bytes": 660865962,
-        "bitrate_kbps": 12965,
+        "size_bytes": 660811437,
+        "bitrate_kbps": 12963,
         "streams": [
           {
             "type": "video",
@@ -310,7 +1570,59 @@
             "profile": "LC",
             "sample_rate": "48000",
             "channels": 1,
-            "bitrate_kbps": 215
+            "bitrate_kbps": 214
+          }
+        ]
+      }
+    },
+    {
+      "id": "E2AL-051",
+      "folder": "E2AL-051_ATTACK_122_ZONE",
+      "current_version": "V3",
+      "master_in_folder": "single",
+      "master_files": [
+        "E2AL-051_How-to-Attack-a-1-2-2-Zone_16x9_1080p_master_V3.mp4"
+      ],
+      "srt_in_version": [
+        "E2AL-051_attack-122-zone_V3.en.srt"
+      ],
+      "srt_in_root": [
+        "E2AL-051_attack-122-zone.en.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-051_thumbnail_1920x1080.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-051_description_and_chapters.md"
+      ],
+      "entrega": [
+        "ENTREGA_V3.md"
+      ],
+      "probe": {
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "duration_s": 339.6,
+        "size_bytes": 425053217,
+        "bitrate_kbps": 10013,
+        "streams": [
+          {
+            "type": "video",
+            "codec": "h264",
+            "profile": "High",
+            "width": 1920,
+            "height": 1080,
+            "pix_fmt": "yuv420p",
+            "fps": "30/1",
+            "level": 40,
+            "bitrate_kbps": 9685
+          },
+          {
+            "type": "audio",
+            "codec": "aac",
+            "profile": "LC",
+            "sample_rate": "48000",
+            "channels": 2,
+            "bitrate_kbps": 319
           }
         ]
       }
@@ -368,6 +1680,59 @@
       }
     },
     {
+      "id": "E2AL-053",
+      "folder": "E2AL-053_2-3_MATCHUP_ZONE",
+      "current_version": "V3",
+      "master_in_folder": "single",
+      "master_files": [
+        "E2AL-053_The-2-3-Matchup-Zone-Defense_16x9_1080p_master_V3.mp4"
+      ],
+      "srt_in_version": [
+        "E2AL-053_The-2-3-Matchup-Zone-Defense_V3_EN.srt"
+      ],
+      "srt_in_root": [
+        "E2AL-053_The-2-3-Matchup-Zone-Defense_EN.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-053_thumbnail_1920x1080.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-053_V3_description_and_chapters.md",
+        "E2AL-053_description_and_chapters.md"
+      ],
+      "entrega": [
+        "ENTREGA_V3.md"
+      ],
+      "probe": {
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "duration_s": 442.27,
+        "size_bytes": 344719544,
+        "bitrate_kbps": 6236,
+        "streams": [
+          {
+            "type": "video",
+            "codec": "h264",
+            "profile": "High",
+            "width": 1920,
+            "height": 1080,
+            "pix_fmt": "yuvj420p",
+            "fps": "30/1",
+            "level": 40,
+            "bitrate_kbps": 6010
+          },
+          {
+            "type": "audio",
+            "codec": "aac",
+            "profile": "LC",
+            "sample_rate": "48000",
+            "channels": 1,
+            "bitrate_kbps": 218
+          }
+        ]
+      }
+    },
+    {
       "id": "E2AL-054",
       "folder": "E2AL-054_FULL_COURT_MAN_PRESS",
       "current_version": "V3",
@@ -420,6 +1785,110 @@
       }
     },
     {
+      "id": "E2AL-055",
+      "folder": "E2AL-055_PRESS_BREAK_INBOUNDER",
+      "current_version": "V4",
+      "master_in_folder": "single",
+      "master_files": [
+        "E2AL-055_Press-Break-Using-the-Inbounder_16x9_1080p_master_V4.mp4"
+      ],
+      "srt_in_version": [
+        "E2AL-055_Press-Break-Using-the-Inbounder_EN_V4.srt"
+      ],
+      "srt_in_root": [
+        "E2AL-055_press-break-using-the-inbounder.en.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-055_thumbnail_1920x1080.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-055_description_and_chapters.md"
+      ],
+      "entrega": [
+        "ENTREGA_V4.md"
+      ],
+      "probe": {
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "duration_s": 356.36,
+        "size_bytes": 423505951,
+        "bitrate_kbps": 9507,
+        "streams": [
+          {
+            "type": "video",
+            "codec": "h264",
+            "profile": "High",
+            "width": 1920,
+            "height": 1080,
+            "pix_fmt": "yuvj420p",
+            "fps": "30/1",
+            "level": 40,
+            "bitrate_kbps": 9280
+          },
+          {
+            "type": "audio",
+            "codec": "aac",
+            "profile": "LC",
+            "sample_rate": "48000",
+            "channels": 1,
+            "bitrate_kbps": 221
+          }
+        ]
+      }
+    },
+    {
+      "id": "E2AL-056",
+      "folder": "E2AL-056_DEFENDING_DHO",
+      "current_version": "V4",
+      "master_in_folder": "split",
+      "master_files": [
+        "E2AL-056_Defending-the-Dribble-Handoff_16x9_1080p_master_V4.mp4.part00",
+        "E2AL-056_Defending-the-Dribble-Handoff_16x9_1080p_master_V4.mp4.part01",
+        "E2AL-056_Defending-the-Dribble-Handoff_16x9_1080p_master_V4.mp4.part02"
+      ],
+      "srt_in_version": [],
+      "srt_in_root": [
+        "E2AL-056_defending-dribble-handoff.en.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-056_thumbnail.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-056_description_and_chapters.md"
+      ],
+      "entrega": [
+        "ENTREGA_V4.md"
+      ],
+      "probe": {
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "duration_s": 360.13,
+        "size_bytes": 612289236,
+        "bitrate_kbps": 13602,
+        "streams": [
+          {
+            "type": "video",
+            "codec": "h264",
+            "profile": "High",
+            "width": 1920,
+            "height": 1080,
+            "pix_fmt": "yuvj420p",
+            "fps": "30/1",
+            "level": 40,
+            "bitrate_kbps": 13376
+          },
+          {
+            "type": "audio",
+            "codec": "aac",
+            "profile": "LC",
+            "sample_rate": "48000",
+            "channels": 1,
+            "bitrate_kbps": 218
+          }
+        ]
+      }
+    },
+    {
       "id": "E2AL-057",
       "folder": "E2AL-057_2-1-2_ZONE_DEFENSE",
       "current_version": "V3",
@@ -467,6 +1936,110 @@
             "sample_rate": "48000",
             "channels": 1,
             "bitrate_kbps": 220
+          }
+        ]
+      }
+    },
+    {
+      "id": "E2AL-058",
+      "folder": "E2AL-058_212_THREE_QUARTER_PRESS",
+      "current_version": "V4",
+      "master_in_folder": "split",
+      "master_files": [
+        "E2AL-058_The-2-1-2-Three-Quarter-Court-Press_16x9_1080p_master_V4.mp4.part00",
+        "E2AL-058_The-2-1-2-Three-Quarter-Court-Press_16x9_1080p_master_V4.mp4.part01",
+        "E2AL-058_The-2-1-2-Three-Quarter-Court-Press_16x9_1080p_master_V4.mp4.part02"
+      ],
+      "srt_in_version": [],
+      "srt_in_root": [
+        "E2AL-058_212-three-quarter-press.en.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-058_thumbnail_1920x1080.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-058_description_and_chapters.md"
+      ],
+      "entrega": [
+        "ENTREGA.md"
+      ],
+      "probe": {
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "duration_s": 359.61,
+        "size_bytes": 587798224,
+        "bitrate_kbps": 13076,
+        "streams": [
+          {
+            "type": "video",
+            "codec": "h264",
+            "profile": "High",
+            "width": 1920,
+            "height": 1080,
+            "pix_fmt": "yuvj420p",
+            "fps": "30/1",
+            "level": 40,
+            "bitrate_kbps": 12848
+          },
+          {
+            "type": "audio",
+            "codec": "aac",
+            "profile": "LC",
+            "sample_rate": "48000",
+            "channels": 1,
+            "bitrate_kbps": 220
+          }
+        ]
+      }
+    },
+    {
+      "id": "E2AL-059",
+      "folder": "E2AL-059_PRESS_INTO_HALFCOURT",
+      "current_version": "V3",
+      "master_in_folder": "single",
+      "master_files": [
+        "E2AL-059_The-1-2-1-1-Press-Into-Half-Court-Defense_16x9_1080p_master_V3.mp4"
+      ],
+      "srt_in_version": [
+        "E2AL-059_press-into-halfcourt_V3.en.srt"
+      ],
+      "srt_in_root": [
+        "E2AL-059_press-into-halfcourt.en.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-059_thumbnail_1920x1080.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-059_description_and_chapters.md"
+      ],
+      "entrega": [
+        "ENTREGA_V3.md"
+      ],
+      "probe": {
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "duration_s": 359.5,
+        "size_bytes": 517136387,
+        "bitrate_kbps": 11508,
+        "streams": [
+          {
+            "type": "video",
+            "codec": "h264",
+            "profile": "High",
+            "width": 1920,
+            "height": 1080,
+            "pix_fmt": "yuvj420p",
+            "fps": "30/1",
+            "level": 40,
+            "bitrate_kbps": 11276
+          },
+          {
+            "type": "audio",
+            "codec": "aac",
+            "profile": "LC",
+            "sample_rate": "48000",
+            "channels": 1,
+            "bitrate_kbps": 223
           }
         ]
       }

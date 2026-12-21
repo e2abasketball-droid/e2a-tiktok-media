@@ -1,0 +1,2918 @@
+{
+ "schema": "e2a.learn.catalog_fields_report/v1",
+ "items": 81,
+ "summary": {
+  "id": {
+   "OK": 81
+  },
+  "title": {
+   "OK": 81
+  },
+  "description": {
+   "OK": 81
+  },
+  "category": {
+   "OK": 81
+  },
+  "level": {
+   "OK": 81
+  },
+  "duration_s": {
+   "N/A_PLANNED": 21,
+   "OK": 49,
+   "STALE": 11
+  },
+  "language": {
+   "OK": 81
+  },
+  "thumbnail": {
+   "N/A_PLANNED": 21,
+   "OK": 60
+  },
+  "objectives": {
+   "OK": 81
+  },
+  "order": {
+   "OK": 81
+  },
+  "related": {
+   "OK": 81
+  },
+  "resources": {
+   "OK": 81
+  },
+  "questions": {
+   "EMPTY_LIST": 81
+  },
+  "video_location": {
+   "OK": 81
+  },
+  "publication_status": {
+   "OK": 81
+  },
+  "access": {
+   "OK": 81
+  },
+  "captions_srt": {
+   "N/A_PLANNED": 21,
+   "OK": 52,
+   "OLDER_VERSION_ONLY": 8
+  },
+  "chapters": {
+   "N/A_PLANNED": 21,
+   "OK": 60
+  },
+  "lesson_pack": {
+   "N/A_PLANNED": 21,
+   "OK": 34,
+   "MISSING": 26
+  }
+ },
+ "rows": [
+  {
+   "id": "E2AL-N04",
+   "title": "Court Language: Areas, Spots and Basic Terms",
+   "status": "PLANNED",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "N/A_PLANNED",
+    "language": "OK",
+    "thumbnail": "N/A_PLANNED",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "N/A_PLANNED",
+    "chapters": "N/A_PLANNED",
+    "lesson_pack": "N/A_PLANNED"
+   },
+   "complete": 13,
+   "of": 16,
+   "notes": [],
+   "missing": [
+    "questions"
+   ]
+  },
+  {
+   "id": "E2AL-N03",
+   "title": "Reading the Game: Space, Time and Advantage",
+   "status": "PLANNED",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "N/A_PLANNED",
+    "language": "OK",
+    "thumbnail": "N/A_PLANNED",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "N/A_PLANNED",
+    "chapters": "N/A_PLANNED",
+    "lesson_pack": "N/A_PLANNED"
+   },
+   "complete": 13,
+   "of": 16,
+   "notes": [],
+   "missing": [
+    "questions"
+   ]
+  },
+  {
+   "id": "E2AL-007",
+   "title": "European Spacing Principles",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "OK",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OK",
+    "chapters": "OK",
+    "lesson_pack": "OK"
+   },
+   "complete": 15,
+   "of": 16,
+   "notes": [
+    "thumbnail is episode-level, may predate V4",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "questions"
+   ]
+  },
+  {
+   "id": "E2AL-015",
+   "title": "The Art of Off Ball Movement",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "STALE",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OK",
+    "chapters": "OK",
+    "lesson_pack": "OK"
+   },
+   "complete": 14,
+   "of": 16,
+   "notes": [
+    "duration 416.1 s vs current master 431.23 s (ffprobe)",
+    "thumbnail is episode-level, may predate V3",
+    "description shorter than 80 characters",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "duration_s",
+    "questions"
+   ]
+  },
+  {
+   "id": "E2AL-N01",
+   "title": "Give and Go: Pass and Cut",
+   "status": "CANDIDATE",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "N/A_PLANNED",
+    "language": "OK",
+    "thumbnail": "N/A_PLANNED",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "N/A_PLANNED",
+    "chapters": "N/A_PLANNED",
+    "lesson_pack": "N/A_PLANNED"
+   },
+   "complete": 13,
+   "of": 16,
+   "notes": [],
+   "missing": [
+    "questions"
+   ]
+  },
+  {
+   "id": "E2AL-N05",
+   "title": "Triple Threat and the Catch: Ready to Shoot, Drive or Pass",
+   "status": "PLANNED",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "N/A_PLANNED",
+    "language": "OK",
+    "thumbnail": "N/A_PLANNED",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "N/A_PLANNED",
+    "chapters": "N/A_PLANNED",
+    "lesson_pack": "N/A_PLANNED"
+   },
+   "complete": 13,
+   "of": 16,
+   "notes": [],
+   "missing": [
+    "questions"
+   ]
+  },
+  {
+   "id": "E2AL-N09",
+   "title": "Dribble With a Purpose: Attack, Escape or Reset",
+   "status": "PLANNED",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "N/A_PLANNED",
+    "language": "OK",
+    "thumbnail": "N/A_PLANNED",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "N/A_PLANNED",
+    "chapters": "N/A_PLANNED",
+    "lesson_pack": "N/A_PLANNED"
+   },
+   "complete": 13,
+   "of": 16,
+   "notes": [],
+   "missing": [
+    "questions"
+   ]
+  },
+  {
+   "id": "E2AL-N02",
+   "title": "Drive and Kick: Create and Use the Advantage",
+   "status": "CANDIDATE",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "N/A_PLANNED",
+    "language": "OK",
+    "thumbnail": "N/A_PLANNED",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "N/A_PLANNED",
+    "chapters": "N/A_PLANNED",
+    "lesson_pack": "N/A_PLANNED"
+   },
+   "complete": 13,
+   "of": 16,
+   "notes": [],
+   "missing": [
+    "questions"
+   ]
+  },
+  {
+   "id": "E2AL-017",
+   "title": "The Read and React Offense",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "STALE",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OK",
+    "chapters": "OK",
+    "lesson_pack": "MISSING"
+   },
+   "complete": 14,
+   "of": 16,
+   "notes": [
+    "duration 414.1 s vs current master 463.17 s (ffprobe)",
+    "thumbnail is episode-level, may predate V3",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "duration_s",
+    "questions",
+    "lesson_pack"
+   ]
+  },
+  {
+   "id": "E2AL-N06",
+   "title": "Guarding the Ball: Stance, Cushion and Containment",
+   "status": "PLANNED",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "N/A_PLANNED",
+    "language": "OK",
+    "thumbnail": "N/A_PLANNED",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "N/A_PLANNED",
+    "chapters": "N/A_PLANNED",
+    "lesson_pack": "N/A_PLANNED"
+   },
+   "complete": 13,
+   "of": 16,
+   "notes": [],
+   "missing": [
+    "questions"
+   ]
+  },
+  {
+   "id": "E2AL-016",
+   "title": "Closeouts and Defensive Footwork",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "OK",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OK",
+    "chapters": "OK",
+    "lesson_pack": "OK"
+   },
+   "complete": 15,
+   "of": 16,
+   "notes": [
+    "thumbnail is episode-level, may predate V2",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "questions"
+   ]
+  },
+  {
+   "id": "E2AL-009",
+   "title": "Help Defense and Rotations",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "STALE",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OK",
+    "chapters": "OK",
+    "lesson_pack": "OK"
+   },
+   "complete": 14,
+   "of": 16,
+   "notes": [
+    "duration 429.1 s vs current master 486.6 s (ffprobe)",
+    "thumbnail is episode-level, may predate V6",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "duration_s",
+    "questions"
+   ]
+  },
+  {
+   "id": "E2AL-052",
+   "title": "Defensive Rebounding",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "OK",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OLDER_VERSION_ONLY",
+    "chapters": "OK",
+    "lesson_pack": "MISSING"
+   },
+   "complete": 15,
+   "of": 16,
+   "notes": [
+    "thumbnail is episode-level, may predate V4",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "questions",
+    "captions_srt",
+    "lesson_pack"
+   ]
+  },
+  {
+   "id": "E2AL-N07",
+   "title": "Positions as Roles: Handler, Wing, Big in Modern Basketball",
+   "status": "PLANNED",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "N/A_PLANNED",
+    "language": "OK",
+    "thumbnail": "N/A_PLANNED",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "N/A_PLANNED",
+    "chapters": "N/A_PLANNED",
+    "lesson_pack": "N/A_PLANNED"
+   },
+   "complete": 13,
+   "of": 16,
+   "notes": [],
+   "missing": [
+    "questions"
+   ]
+  },
+  {
+   "id": "E2AL-N08",
+   "title": "Talk, Trust and Effort: Communication on Both Ends",
+   "status": "PLANNED",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "N/A_PLANNED",
+    "language": "OK",
+    "thumbnail": "N/A_PLANNED",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "N/A_PLANNED",
+    "chapters": "N/A_PLANNED",
+    "lesson_pack": "N/A_PLANNED"
+   },
+   "complete": 13,
+   "of": 16,
+   "notes": [],
+   "missing": [
+    "questions"
+   ]
+  },
+  {
+   "id": "E2AL-020",
+   "title": "Attacking Defensive Closeouts",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "STALE",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OK",
+    "chapters": "OK",
+    "lesson_pack": "OK"
+   },
+   "complete": 14,
+   "of": 16,
+   "notes": [
+    "duration 329.1 s vs current master 331.83 s (ffprobe)",
+    "thumbnail is episode-level, may predate V3",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "duration_s",
+    "questions"
+   ]
+  },
+  {
+   "id": "E2AL-N15",
+   "title": "Shot Selection: What Is a Good Shot?",
+   "status": "PLANNED",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "N/A_PLANNED",
+    "language": "OK",
+    "thumbnail": "N/A_PLANNED",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "N/A_PLANNED",
+    "chapters": "N/A_PLANNED",
+    "lesson_pack": "N/A_PLANNED"
+   },
+   "complete": 13,
+   "of": 16,
+   "notes": [],
+   "missing": [
+    "questions"
+   ]
+  },
+  {
+   "id": "E2AL-N12",
+   "title": "Transition Offense: Run the Lanes and Read the Numbers",
+   "status": "PLANNED",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "N/A_PLANNED",
+    "language": "OK",
+    "thumbnail": "N/A_PLANNED",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "N/A_PLANNED",
+    "chapters": "N/A_PLANNED",
+    "lesson_pack": "N/A_PLANNED"
+   },
+   "complete": 13,
+   "of": 16,
+   "notes": [],
+   "missing": [
+    "questions"
+   ]
+  },
+  {
+   "id": "E2AL-N10",
+   "title": "Setting and Using Screens: Angle, Timing and the Screener's Second Action",
+   "status": "PLANNED",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "N/A_PLANNED",
+    "language": "OK",
+    "thumbnail": "N/A_PLANNED",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "N/A_PLANNED",
+    "chapters": "N/A_PLANNED",
+    "lesson_pack": "N/A_PLANNED"
+   },
+   "complete": 13,
+   "of": 16,
+   "notes": [],
+   "missing": [
+    "questions"
+   ]
+  },
+  {
+   "id": "E2AL-N11",
+   "title": "Pick and Roll Basics: The Two-Player Game",
+   "status": "PLANNED",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "N/A_PLANNED",
+    "language": "OK",
+    "thumbnail": "N/A_PLANNED",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "N/A_PLANNED",
+    "chapters": "N/A_PLANNED",
+    "lesson_pack": "N/A_PLANNED"
+   },
+   "complete": 13,
+   "of": 16,
+   "notes": [],
+   "missing": [
+    "questions"
+   ]
+  },
+  {
+   "id": "E2AL-047",
+   "title": "The Dribble Handoff",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "OK",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OK",
+    "chapters": "OK",
+    "lesson_pack": "OK"
+   },
+   "complete": 15,
+   "of": 16,
+   "notes": [
+    "thumbnail is episode-level, may predate V2",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "questions"
+   ]
+  },
+  {
+   "id": "E2AL-N13",
+   "title": "Post Play Basics: Seal, Catch and Read the Help",
+   "status": "PLANNED",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "N/A_PLANNED",
+    "language": "OK",
+    "thumbnail": "N/A_PLANNED",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "N/A_PLANNED",
+    "chapters": "N/A_PLANNED",
+    "lesson_pack": "N/A_PLANNED"
+   },
+   "complete": 13,
+   "of": 16,
+   "notes": [],
+   "missing": [
+    "questions"
+   ]
+  },
+  {
+   "id": "E2AL-N16",
+   "title": "The Modern Big: Screener, Roller, Popper, Passer",
+   "status": "PLANNED",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "N/A_PLANNED",
+    "language": "OK",
+    "thumbnail": "N/A_PLANNED",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "N/A_PLANNED",
+    "chapters": "N/A_PLANNED",
+    "lesson_pack": "N/A_PLANNED"
+   },
+   "complete": 13,
+   "of": 16,
+   "notes": [],
+   "missing": [
+    "questions"
+   ]
+  },
+  {
+   "id": "E2AL-030",
+   "title": "The Stagger Screen",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "OK",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OK",
+    "chapters": "OK",
+    "lesson_pack": "OK"
+   },
+   "complete": 15,
+   "of": 16,
+   "notes": [
+    "thumbnail is episode-level, may predate V2",
+    "description shorter than 80 characters",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "questions"
+   ]
+  },
+  {
+   "id": "E2AL-027",
+   "title": "The Floppy Action",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "OK",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OK",
+    "chapters": "OK",
+    "lesson_pack": "MISSING"
+   },
+   "complete": 15,
+   "of": 16,
+   "notes": [
+    "thumbnail is episode-level, may predate V2",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "questions",
+    "lesson_pack"
+   ]
+  },
+  {
+   "id": "E2AL-041",
+   "title": "The Iverson Cut",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "OK",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OK",
+    "chapters": "OK",
+    "lesson_pack": "OK"
+   },
+   "complete": 15,
+   "of": 16,
+   "notes": [
+    "thumbnail is episode-level, may predate V2",
+    "description shorter than 80 characters",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "questions"
+   ]
+  },
+  {
+   "id": "E2AL-021",
+   "title": "The Hammer Action",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "OK",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OK",
+    "chapters": "OK",
+    "lesson_pack": "OK"
+   },
+   "complete": 15,
+   "of": 16,
+   "notes": [
+    "thumbnail is episode-level, may predate V2",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "questions"
+   ]
+  },
+  {
+   "id": "E2AL-N14",
+   "title": "Defending the Cutter: Jump to the Ball",
+   "status": "PLANNED",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "N/A_PLANNED",
+    "language": "OK",
+    "thumbnail": "N/A_PLANNED",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "N/A_PLANNED",
+    "chapters": "N/A_PLANNED",
+    "lesson_pack": "N/A_PLANNED"
+   },
+   "complete": 13,
+   "of": 16,
+   "notes": [],
+   "missing": [
+    "questions"
+   ]
+  },
+  {
+   "id": "E2AL-022",
+   "title": "Defending Off Ball Screens",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "OK",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OK",
+    "chapters": "OK",
+    "lesson_pack": "OK"
+   },
+   "complete": 15,
+   "of": 16,
+   "notes": [
+    "thumbnail is episode-level, may predate V2",
+    "description shorter than 80 characters",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "questions"
+   ]
+  },
+  {
+   "id": "E2AL-048",
+   "title": "Defensive Denial and Top Lock",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "OK",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OK",
+    "chapters": "OK",
+    "lesson_pack": "OK"
+   },
+   "complete": 15,
+   "of": 16,
+   "notes": [
+    "thumbnail is episode-level, may predate V2",
+    "description shorter than 80 characters",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "questions"
+   ]
+  },
+  {
+   "id": "E2AL-028",
+   "title": "Post Defense and Double Teams",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "OK",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OLDER_VERSION_ONLY",
+    "chapters": "OK",
+    "lesson_pack": "OK"
+   },
+   "complete": 15,
+   "of": 16,
+   "notes": [
+    "thumbnail is episode-level, may predate V3",
+    "description shorter than 80 characters",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "questions",
+    "captions_srt"
+   ]
+  },
+  {
+   "id": "E2AL-004",
+   "title": "Pick and Roll Defensive Coverages",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "OK",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OLDER_VERSION_ONLY",
+    "chapters": "OK",
+    "lesson_pack": "OK"
+   },
+   "complete": 15,
+   "of": 16,
+   "notes": [
+    "thumbnail is episode-level, may predate V7",
+    "description shorter than 80 characters",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "questions",
+    "captions_srt"
+   ]
+  },
+  {
+   "id": "E2AL-056",
+   "title": "Defending the Dribble Handoff",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "OK",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OLDER_VERSION_ONLY",
+    "chapters": "OK",
+    "lesson_pack": "OK"
+   },
+   "complete": 15,
+   "of": 16,
+   "notes": [
+    "thumbnail is episode-level, may predate V4",
+    "description shorter than 80 characters",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "questions",
+    "captions_srt"
+   ]
+  },
+  {
+   "id": "E2AL-038",
+   "title": "Transition Defense",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "OK",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OK",
+    "chapters": "OK",
+    "lesson_pack": "OK"
+   },
+   "complete": 15,
+   "of": 16,
+   "notes": [
+    "thumbnail is episode-level, may predate V2",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "questions"
+   ]
+  },
+  {
+   "id": "E2AL-N17",
+   "title": "Five Players, One Read: Collective Intelligence",
+   "status": "PLANNED",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "N/A_PLANNED",
+    "language": "OK",
+    "thumbnail": "N/A_PLANNED",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "N/A_PLANNED",
+    "chapters": "N/A_PLANNED",
+    "lesson_pack": "N/A_PLANNED"
+   },
+   "complete": 13,
+   "of": 16,
+   "notes": [],
+   "missing": [
+    "questions"
+   ]
+  },
+  {
+   "id": "E2AL-002",
+   "title": "The 2-3 Zone Defense",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "OK",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OLDER_VERSION_ONLY",
+    "chapters": "OK",
+    "lesson_pack": "OK"
+   },
+   "complete": 15,
+   "of": 16,
+   "notes": [
+    "thumbnail is episode-level, may predate V6",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "questions",
+    "captions_srt"
+   ]
+  },
+  {
+   "id": "E2AL-001",
+   "title": "How to Attack a 2-3 Zone",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "OK",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OLDER_VERSION_ONLY",
+    "chapters": "OK",
+    "lesson_pack": "OK"
+   },
+   "complete": 15,
+   "of": 16,
+   "notes": [
+    "thumbnail is episode-level, may predate V7",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "questions",
+    "captions_srt"
+   ]
+  },
+  {
+   "id": "E2AL-012",
+   "title": "The 3-2 Zone Defense",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "OK",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OK",
+    "chapters": "OK",
+    "lesson_pack": "MISSING"
+   },
+   "complete": 15,
+   "of": 16,
+   "notes": [
+    "thumbnail is episode-level, may predate V4",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "questions",
+    "lesson_pack"
+   ]
+  },
+  {
+   "id": "E2AL-008",
+   "title": "How to Attack a 3-2 Zone",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "STALE",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OK",
+    "chapters": "OK",
+    "lesson_pack": "OK"
+   },
+   "complete": 14,
+   "of": 16,
+   "notes": [
+    "duration 372.3 s vs current master 469.73 s (ffprobe)",
+    "thumbnail is episode-level, may predate V4",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "duration_s",
+    "questions"
+   ]
+  },
+  {
+   "id": "E2AL-057",
+   "title": "The 2-1-2 Zone Defense",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "OK",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OK",
+    "chapters": "OK",
+    "lesson_pack": "MISSING"
+   },
+   "complete": 15,
+   "of": 16,
+   "notes": [
+    "thumbnail is episode-level, may predate V3",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "questions",
+    "lesson_pack"
+   ]
+  },
+  {
+   "id": "E2AL-043",
+   "title": "The 1-2-2 Half Court Zone Defense",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "OK",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OK",
+    "chapters": "OK",
+    "lesson_pack": "MISSING"
+   },
+   "complete": 15,
+   "of": 16,
+   "notes": [
+    "thumbnail is episode-level, may predate V2",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "questions",
+    "lesson_pack"
+   ]
+  },
+  {
+   "id": "E2AL-051",
+   "title": "How to Attack a 1-2-2 Zone",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "OK",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OK",
+    "chapters": "OK",
+    "lesson_pack": "OK"
+   },
+   "complete": 15,
+   "of": 16,
+   "notes": [
+    "thumbnail is episode-level, may predate V3",
+    "description shorter than 80 characters",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "questions"
+   ]
+  },
+  {
+   "id": "E2AL-019",
+   "title": "Breaking Man to Man Full Court Pressure",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "STALE",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OK",
+    "chapters": "OK",
+    "lesson_pack": "OK"
+   },
+   "complete": 14,
+   "of": 16,
+   "notes": [
+    "duration 360.0 s vs current master 390.09 s (ffprobe)",
+    "thumbnail is episode-level, may predate V3",
+    "description shorter than 80 characters",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "duration_s",
+    "questions"
+   ]
+  },
+  {
+   "id": "E2AL-036",
+   "title": "Breaking Half Court Traps",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "OK",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OK",
+    "chapters": "OK",
+    "lesson_pack": "OK"
+   },
+   "complete": 15,
+   "of": 16,
+   "notes": [
+    "thumbnail is episode-level, may predate V2",
+    "description shorter than 80 characters",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "questions"
+   ]
+  },
+  {
+   "id": "E2AL-006",
+   "title": "Breaking a 1-2-1-1 Diamond Press",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "OK",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OK",
+    "chapters": "OK",
+    "lesson_pack": "OK"
+   },
+   "complete": 15,
+   "of": 16,
+   "notes": [
+    "thumbnail is episode-level, may predate V4",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "questions"
+   ]
+  },
+  {
+   "id": "E2AL-011",
+   "title": "Breaking a 2-2-1 Full Court Press",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "STALE",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OK",
+    "chapters": "OK",
+    "lesson_pack": "OK"
+   },
+   "complete": 14,
+   "of": 16,
+   "notes": [
+    "duration 366.1 s vs current master 369.84 s (ffprobe)",
+    "thumbnail is episode-level, may predate V4",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "duration_s",
+    "questions"
+   ]
+  },
+  {
+   "id": "E2AL-026",
+   "title": "Breaking a 1-2-2 Full Court Press",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "OK",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OK",
+    "chapters": "OK",
+    "lesson_pack": "MISSING"
+   },
+   "complete": 15,
+   "of": 16,
+   "notes": [
+    "thumbnail is episode-level, may predate V2",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "questions",
+    "lesson_pack"
+   ]
+  },
+  {
+   "id": "E2AL-055",
+   "title": "Press Break Using the Inbounder",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "OK",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OK",
+    "chapters": "OK",
+    "lesson_pack": "MISSING"
+   },
+   "complete": 15,
+   "of": 16,
+   "notes": [
+    "thumbnail is episode-level, may predate V4",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "questions",
+    "lesson_pack"
+   ]
+  },
+  {
+   "id": "E2AL-054",
+   "title": "The Full Court Man to Man Press",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "OK",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OK",
+    "chapters": "OK",
+    "lesson_pack": "MISSING"
+   },
+   "complete": 15,
+   "of": 16,
+   "notes": [
+    "thumbnail is episode-level, may predate V3",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "questions",
+    "lesson_pack"
+   ]
+  },
+  {
+   "id": "E2AL-010",
+   "title": "The 2-2-1 Full Court Press",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "OK",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OK",
+    "chapters": "OK",
+    "lesson_pack": "MISSING"
+   },
+   "complete": 15,
+   "of": 16,
+   "notes": [
+    "thumbnail is episode-level, may predate V6",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "questions",
+    "lesson_pack"
+   ]
+  },
+  {
+   "id": "E2AL-025",
+   "title": "The 1-2-2 Full Court Press",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "OK",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OK",
+    "chapters": "OK",
+    "lesson_pack": "MISSING"
+   },
+   "complete": 15,
+   "of": 16,
+   "notes": [
+    "thumbnail is episode-level, may predate V2",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "questions",
+    "lesson_pack"
+   ]
+  },
+  {
+   "id": "E2AL-034",
+   "title": "The Short Roll",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "OK",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OK",
+    "chapters": "OK",
+    "lesson_pack": "OK"
+   },
+   "complete": 15,
+   "of": 16,
+   "notes": [
+    "thumbnail is episode-level, may predate V2",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "questions"
+   ]
+  },
+  {
+   "id": "E2AL-003",
+   "title": "The Spain Pick and Roll",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "OK",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OK",
+    "chapters": "OK",
+    "lesson_pack": "OK"
+   },
+   "complete": 15,
+   "of": 16,
+   "notes": [
+    "thumbnail is episode-level, may predate V4",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "questions"
+   ]
+  },
+  {
+   "id": "E2AL-044",
+   "title": "Defending the Spain Pick and Roll",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "OK",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OK",
+    "chapters": "OK",
+    "lesson_pack": "OK"
+   },
+   "complete": 15,
+   "of": 16,
+   "notes": [
+    "thumbnail is episode-level, may predate V2",
+    "description shorter than 80 characters",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "questions"
+   ]
+  },
+  {
+   "id": "E2AL-037",
+   "title": "The Elevator Screen",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "OK",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OK",
+    "chapters": "OK",
+    "lesson_pack": "OK"
+   },
+   "complete": 15,
+   "of": 16,
+   "notes": [
+    "thumbnail is episode-level, may predate V2",
+    "description shorter than 80 characters",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "questions"
+   ]
+  },
+  {
+   "id": "E2AL-050",
+   "title": "The Horns Offense",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "OK",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OK",
+    "chapters": "OK",
+    "lesson_pack": "OK"
+   },
+   "complete": 15,
+   "of": 16,
+   "notes": [
+    "thumbnail is episode-level, may predate V3",
+    "description shorter than 80 characters",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "questions"
+   ]
+  },
+  {
+   "id": "E2AL-031",
+   "title": "Attacking a Switching Defense",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "OK",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OK",
+    "chapters": "OK",
+    "lesson_pack": "MISSING"
+   },
+   "complete": 15,
+   "of": 16,
+   "notes": [
+    "thumbnail is episode-level, may predate V2",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "questions",
+    "lesson_pack"
+   ]
+  },
+  {
+   "id": "E2AL-060",
+   "title": "The Scram Switch and Mismatch Defense",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "STALE",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OK",
+    "chapters": "OK",
+    "lesson_pack": "OK"
+   },
+   "complete": 14,
+   "of": 16,
+   "notes": [
+    "duration 409.6 s vs current master 439.53 s (ffprobe)",
+    "thumbnail is episode-level, may predate V4",
+    "description shorter than 80 characters",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "duration_s",
+    "questions"
+   ]
+  },
+  {
+   "id": "E2AL-013",
+   "title": "The 1-3-1 Zone Defense",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "STALE",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OK",
+    "chapters": "OK",
+    "lesson_pack": "OK"
+   },
+   "complete": 14,
+   "of": 16,
+   "notes": [
+    "duration 367.8 s vs current master 387.13 s (ffprobe)",
+    "thumbnail is episode-level, may predate V5",
+    "description shorter than 80 characters",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "duration_s",
+    "questions"
+   ]
+  },
+  {
+   "id": "E2AL-014",
+   "title": "How to Attack a 1-3-1 Zone",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "STALE",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OK",
+    "chapters": "OK",
+    "lesson_pack": "OK"
+   },
+   "complete": 14,
+   "of": 16,
+   "notes": [
+    "duration 384.4 s vs current master 409.14 s (ffprobe)",
+    "thumbnail is episode-level, may predate V5",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "duration_s",
+    "questions"
+   ]
+  },
+  {
+   "id": "E2AL-024",
+   "title": "The Matchup Zone Defense",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "OK",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OK",
+    "chapters": "OK",
+    "lesson_pack": "MISSING"
+   },
+   "complete": 15,
+   "of": 16,
+   "notes": [
+    "thumbnail is episode-level, may predate V2",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "questions",
+    "lesson_pack"
+   ]
+  },
+  {
+   "id": "E2AL-023",
+   "title": "How to Attack a Matchup Zone",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "OK",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OK",
+    "chapters": "OK",
+    "lesson_pack": "OK"
+   },
+   "complete": 15,
+   "of": 16,
+   "notes": [
+    "thumbnail is episode-level, may predate V2",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "questions"
+   ]
+  },
+  {
+   "id": "E2AL-053",
+   "title": "The 2-3 Matchup Zone Defense",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "STALE",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OK",
+    "chapters": "OK",
+    "lesson_pack": "MISSING"
+   },
+   "complete": 14,
+   "of": 16,
+   "notes": [
+    "duration 414.2 s vs current master 442.27 s (ffprobe)",
+    "thumbnail is episode-level, may predate V3",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "duration_s",
+    "questions",
+    "lesson_pack"
+   ]
+  },
+  {
+   "id": "E2AL-029",
+   "title": "Screening Against Zone Defense",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "OK",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OK",
+    "chapters": "OK",
+    "lesson_pack": "OK"
+   },
+   "complete": 15,
+   "of": 16,
+   "notes": [
+    "thumbnail is episode-level, may predate V2",
+    "description shorter than 80 characters",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "questions"
+   ]
+  },
+  {
+   "id": "E2AL-039",
+   "title": "Zone Overload Offense",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "OK",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OK",
+    "chapters": "OK",
+    "lesson_pack": "MISSING"
+   },
+   "complete": 15,
+   "of": 16,
+   "notes": [
+    "thumbnail is episode-level, may predate V2",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "questions",
+    "lesson_pack"
+   ]
+  },
+  {
+   "id": "E2AL-032",
+   "title": "The Box and One Defense",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "OK",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OK",
+    "chapters": "OK",
+    "lesson_pack": "MISSING"
+   },
+   "complete": 15,
+   "of": 16,
+   "notes": [
+    "thumbnail is episode-level, may predate V2",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "questions",
+    "lesson_pack"
+   ]
+  },
+  {
+   "id": "E2AL-033",
+   "title": "How to Attack a Box and One",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "OK",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OK",
+    "chapters": "OK",
+    "lesson_pack": "MISSING"
+   },
+   "complete": 15,
+   "of": 16,
+   "notes": [
+    "thumbnail is episode-level, may predate V2",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "questions",
+    "lesson_pack"
+   ]
+  },
+  {
+   "id": "E2AL-040",
+   "title": "The Triangle and Two Defense",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "OK",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OK",
+    "chapters": "OK",
+    "lesson_pack": "MISSING"
+   },
+   "complete": 15,
+   "of": 16,
+   "notes": [
+    "thumbnail is episode-level, may predate V2",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "questions",
+    "lesson_pack"
+   ]
+  },
+  {
+   "id": "E2AL-042",
+   "title": "How to Attack a Triangle and Two Defense",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "OK",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OK",
+    "chapters": "OK",
+    "lesson_pack": "MISSING"
+   },
+   "complete": 15,
+   "of": 16,
+   "notes": [
+    "thumbnail is episode-level, may predate V2",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "questions",
+    "lesson_pack"
+   ]
+  },
+  {
+   "id": "E2AL-035",
+   "title": "The 1-3-1 Half Court Trap",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "OK",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OK",
+    "chapters": "OK",
+    "lesson_pack": "MISSING"
+   },
+   "complete": 15,
+   "of": 16,
+   "notes": [
+    "thumbnail is episode-level, may predate V2",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "questions",
+    "lesson_pack"
+   ]
+  },
+  {
+   "id": "E2AL-005",
+   "title": "Diamond Press",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "OK",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OK",
+    "chapters": "OK",
+    "lesson_pack": "OK"
+   },
+   "complete": 15,
+   "of": 16,
+   "notes": [
+    "thumbnail is episode-level, may predate V5",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "questions"
+   ]
+  },
+  {
+   "id": "E2AL-045",
+   "title": "The 1-3-1 Three Quarter Court Press",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "OK",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OK",
+    "chapters": "OK",
+    "lesson_pack": "MISSING"
+   },
+   "complete": 15,
+   "of": 16,
+   "notes": [
+    "thumbnail is episode-level, may predate V2",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "questions",
+    "lesson_pack"
+   ]
+  },
+  {
+   "id": "E2AL-049",
+   "title": "Breaking the 1-3-1 Three Quarter Court Press",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "OK",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OK",
+    "chapters": "OK",
+    "lesson_pack": "MISSING"
+   },
+   "complete": 15,
+   "of": 16,
+   "notes": [
+    "thumbnail is episode-level, may predate V2",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "questions",
+    "lesson_pack"
+   ]
+  },
+  {
+   "id": "E2AL-058",
+   "title": "The 2-1-2 Three Quarter Court Press",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "OK",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OLDER_VERSION_ONLY",
+    "chapters": "OK",
+    "lesson_pack": "MISSING"
+   },
+   "complete": 15,
+   "of": 16,
+   "notes": [
+    "thumbnail is episode-level, may predate V4",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "questions",
+    "captions_srt",
+    "lesson_pack"
+   ]
+  },
+  {
+   "id": "E2AL-018",
+   "title": "The Run and Jump Press",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "OK",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OLDER_VERSION_ONLY",
+    "chapters": "OK",
+    "lesson_pack": "MISSING"
+   },
+   "complete": 15,
+   "of": 16,
+   "notes": [
+    "thumbnail is episode-level, may predate V3",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "questions",
+    "captions_srt",
+    "lesson_pack"
+   ]
+  },
+  {
+   "id": "E2AL-046",
+   "title": "Breaking the Run and Jump Press",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "OK",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OK",
+    "chapters": "OK",
+    "lesson_pack": "MISSING"
+   },
+   "complete": 15,
+   "of": 16,
+   "notes": [
+    "thumbnail is episode-level, may predate V2",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "questions",
+    "lesson_pack"
+   ]
+  },
+  {
+   "id": "E2AL-059",
+   "title": "The 1-2-1-1 Press Into Half Court Defense",
+   "status": "MASTER",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "OK",
+    "language": "OK",
+    "thumbnail": "OK",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "OK",
+    "chapters": "OK",
+    "lesson_pack": "MISSING"
+   },
+   "complete": 15,
+   "of": 16,
+   "notes": [
+    "thumbnail is episode-level, may predate V3",
+    "no question ids yet (bank pending)"
+   ],
+   "missing": [
+    "questions",
+    "lesson_pack"
+   ]
+  },
+  {
+   "id": "E2AL-N19",
+   "title": "Which Defense Is That? Recognise Man, Zone, Matchup and Combination",
+   "status": "PLANNED",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "N/A_PLANNED",
+    "language": "OK",
+    "thumbnail": "N/A_PLANNED",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "N/A_PLANNED",
+    "chapters": "N/A_PLANNED",
+    "lesson_pack": "N/A_PLANNED"
+   },
+   "complete": 13,
+   "of": 16,
+   "notes": [],
+   "missing": [
+    "questions"
+   ]
+  },
+  {
+   "id": "E2AL-N18",
+   "title": "Manipulating the Defense: Eyes, Fakes and Decoys",
+   "status": "PLANNED",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "N/A_PLANNED",
+    "language": "OK",
+    "thumbnail": "N/A_PLANNED",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "N/A_PLANNED",
+    "chapters": "N/A_PLANNED",
+    "lesson_pack": "N/A_PLANNED"
+   },
+   "complete": 13,
+   "of": 16,
+   "notes": [],
+   "missing": [
+    "questions"
+   ]
+  },
+  {
+   "id": "E2AL-N20",
+   "title": "Adapting During the Game: What Is the Defense Taking Away?",
+   "status": "PLANNED",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "N/A_PLANNED",
+    "language": "OK",
+    "thumbnail": "N/A_PLANNED",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "N/A_PLANNED",
+    "chapters": "N/A_PLANNED",
+    "lesson_pack": "N/A_PLANNED"
+   },
+   "complete": 13,
+   "of": 16,
+   "notes": [],
+   "missing": [
+    "questions"
+   ]
+  },
+  {
+   "id": "E2AL-N21",
+   "title": "Situational Basketball: Clock, Score and the Last Possession",
+   "status": "PLANNED",
+   "fields": {
+    "id": "OK",
+    "title": "OK",
+    "description": "OK",
+    "category": "OK",
+    "level": "OK",
+    "duration_s": "N/A_PLANNED",
+    "language": "OK",
+    "thumbnail": "N/A_PLANNED",
+    "objectives": "OK",
+    "order": "OK",
+    "related": "OK",
+    "resources": "OK",
+    "questions": "EMPTY_LIST",
+    "video_location": "OK",
+    "publication_status": "OK",
+    "access": "OK",
+    "captions_srt": "N/A_PLANNED",
+    "chapters": "N/A_PLANNED",
+    "lesson_pack": "N/A_PLANNED"
+   },
+   "complete": 13,
+   "of": 16,
+   "notes": [],
+   "missing": [
+    "questions"
+   ]
+  }
+ ]
+}

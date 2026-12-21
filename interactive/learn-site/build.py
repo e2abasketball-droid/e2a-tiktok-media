@@ -136,6 +136,8 @@ def build(src, svg_dir):
     co_list = schema_list(content.get('concepts'), 'e2a.learn.concepts/v1', 'concepts', v, 'concepts')
     pa_list = schema_list(content.get('assessments'), 'e2a.learn.assessments/v1', 'assessments', v, 'practice')
     gl = {t['id']: t for t in v.unique(gl_list or [], 'glossary')}
+    if co_list is not None and isinstance(content['concepts'].get('academy_concepts'), list):
+        co_list = co_list + [dict(c, academy=True) for c in content['concepts']['academy_concepts']]  # V005 academy extension
     co = {c['id']: c for c in v.unique(co_list or [], 'concepts')}
     st('glossary', 'loaded' if gl_list is not None else 'missing', len(gl) if gl_list is not None else None)
     st('concepts', 'loaded' if co_list is not None else 'missing', len(co) if co_list is not None else None)
