@@ -42,7 +42,7 @@ def fmt(t):
 
 def entrega(ev, a, ver, fixrep=None, audit=None):
     span = ev['audit_span']
-    inside = lambda ds: [d for d in ds if span[0] <= d['t'] <= span[1]]
+    inside = lambda ds: [d for d in ds if d['end'] > span[0] and d['t'] <= span[1]]   # a hole that overlaps the span start counts
     db, da = inside(ev['dropouts_before']), inside(ev['dropouts_after'])
     Li, Lo = ev['loudness_in'], ev['loudness_out']
     L = [f"# {a.id} {ver} — candidate: A-DROPOUT fix on the current {a.base_version} (audio only, 0 credits)", '',
@@ -79,7 +79,7 @@ def entrega(ev, a, ver, fixrep=None, audit=None):
           f"| LRA | {Li['LRA_lu']} LU | {Lo['LRA_lu']} LU |",
           f"| A-DROPOUT inside the narration ({fmt(span[0])}–{fmt(span[1])}) | {len(db)} ({', '.join(fmt(d['t']) for d in db)}) | {len(da)} |",
           '', 'Detector: whole mix < −55 dBFS for ≥ 40 ms with the 1.5 s around it playing (`mix_dropout_audit.py` defaults).']
-    pre = [d for d in ev['dropouts_after'] if d['t'] < span[0]]
+    pre = [d for d in ev['dropouts_after'] if d['end'] <= span[0]]
     if pre:
         L += [f"Not counted: {len(pre)} gap(s) of the music-only intro card before the first word ({', '.join(fmt(d['t']) for d in pre)}): "
               'the pad breathing between chords with no voice, unchanged.']
@@ -163,7 +163,7 @@ def main():
         ev['audit_before_detail'] = audit
         json.dump(ev, open(os.path.join(out_dir, 'evidence_v005.json'), 'w'), indent=1)
     span = ev['audit_span']
-    da = [d for d in ev['dropouts_after'] if span[0] <= d['t'] <= span[1]]
+    da = [d for d in ev['dropouts_after'] if d['end'] > span[0] and d['t'] <= span[1]]
     Lo = ev['loudness_out']
     ok = ev['video_stream_identical'] and ev['delivered_copy_ok'] and not da and -15 <= Lo['I_lufs'] <= -13 and Lo['TP_dbtp'] <= -1.0
     ev['acceptance'] = {'ok': ok, 'video_identical': ev['video_stream_identical'], 'dropouts_after_in_narration': len(da),
