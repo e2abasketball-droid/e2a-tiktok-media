@@ -70,4 +70,48 @@ Showroom `SHOWROOM/S2/C_shotarc/`: `shotarc_before_engine_arc.jpg`, `shotarc_aft
   ball only until the next event (a `reb` event still uses its own gravity flight from the ring contact).
 - `missPath` keys are linear at 120 Hz (velocity is piecewise constant; fine for 30 fps renders).
 - Owner decision needed before any production play uses `shotArc` (it changes how high every shot looks: −0.4 m apex).
-- Next: bake + `reb` event chaining (simulate until the ball reaches the rebounder's catch window, then hand over).
+- ~~Next: bake + `reb` event chaining~~ → done in §5 (Lab rebchain, wave 6).
+
+## 5. Chained rebound: bake → catch window → rebounder → possession (Lab rebchain, S2 wave 6)
+
+    python3 -I tools/lab/shotarc/rebound_chain.py --play <miss play> --new-id <id> [--hit H --hit-lat L] [--extend S] [--report r.json]
+    python3 -I tools/lab/shotarc/gen_rebchain_plays.py            # the two committed plays (deterministic, refuses existing ids)
+
+1. Simulates the miss (analytic model of §2, no dependency; Rapier not needed/installed).
+2. **Catch window**: ball 2.0–3.4 m, apex or descending (vz ≤ +0.25 m/s), ≥ 0.25 s after the ring, ≥ 0.75 m from the
+   ring axis (no basket interference), and **before the first floor contact** (after it = loose ball, not a rebound).
+3. **Rebounder = first to reach it**: each candidate starts from his first rest after the shot (boxing out / boxed out);
+   the move to the catch spot must be feasible with `tools/lab/motion/feasible.py` (human limits; QC_SAFE profile only as
+   a reported fallback) and end 0.30 s before the catch (two-foot jump, apex = catch); jump H = (z − 2.12)/1.10 ≤ 0.75 m
+   (V3.3 overhead catch point measured: H 0 → 2.12 m, H 0.5 → 2.67 m). Pass 2 measures every plausible candidate's REAL
+   body catch-point offset (`chain_state.mts` = engine `rebBallP(body(t1))` through the exported `flightAt33`) and re-picks.
+   Every candidate's verdict (catch time or the feasible.py reason) is in the report.
+4. Writes the winner's move + standstill, a `reb` event `{t0 = ring contact, t1 = catch, H, to, path}` and the hold.
+5. **Exact hands**: retimes t1 (same window, the player waits) to the key passing closest to his hands, solves H for the
+   height, refuses above 12 cm, blends the last residual (here 2.7 / 1.2 cm) into the path's last 0.2 s → last key ==
+   V3.3 catch point == `to`. `finalize()` re-checks after the generator adds the kick-out pass / face actions.
+
+**Engine (OPT-IN, only when a `reb` event has `path`)**: `play.ts` reb flight follows `path` (`bakedAt`); the hold after a
+pathed reb lowers the ball from the catch point to the hand spot over `REB_SECURE` = 0.4 s. `motion33.ts` flightOf/flightAt:
+keyed path + residual blend to the body catch point over the last 0.25 s, velocity by 1 ms difference (the V3.3 catch
+"give" uses it). Parity: `parity_hash.mts` 672/672 existing plays identical before (git stash) / after.
+
+**Plays** (same missed three, hit 0.10 / hitLat 0.125, gravity arc; carom long to the weak-side block):
+| play | scene | chain result | test-play | ball suite | qc2 ERROR (base 7) |
+|---|---|---|---|---|---|
+| `zone32d-c-rebchain-def` | base 2-3 zone, X5 boxes out O4 | **X5 defensive rebound** 3.967 s, z 2.91 m, H 0.67, possession O → X | 25/25 | 14/15 (PASS_LOWER_BODY pre-existing; base 13/15) | 6 (all base ACCEL X3/X5; BALL_SINGLE_STATE gone) |
+| `zone32d-c-rebchain-off` | X5 ball-watches into the lane, O4 crashes unboxed | **O4 offensive rebound** 4.058 s, z 2.44 m, H 0.23, kick-out to O1 (possession stays O) | 28/28 | 14/15 (same) | 4 (base ACCEL X3) |
+ball_state V2 / ownership_suite.run on both: no FAIL; REBOUND frames present; owner sequence O1 → O3 → X5 / O1 → O3 → O4 → O1.
+`ownership_suite.py` matrix unchanged 18/18. V3.3 at the catch: palms 0.133 m from the ball centre (= Rebound IQ reb2-open),
+ball speed through the catch 5.7 / 6.5 m/s (no jump); legacy sampler ≤ 8.8 m/s through catch + secure.
+
+Tests: `python3 -I tools/lab/shotarc/test_rebound_chain.py` (catch window ×7, rebounder choice ×5, per play: event shape,
+window, hands = V3.3 catch point, palms, V3.3 continuity, ownership/ball_state clean, REBOUND state, possession change,
+legacy continuity; determinism = re-generation byte-identical). Stills: `tools/lab/shotarc/still_props_v33.py` (Tactical3D,
+v33, cinema) → `SHOWROOM/S2/C_rebchain/` (def X5 catch, off O4 catch front + side, sheet).
+
+Limits: same physics limits as §2 (no player colliders: a body in the flight path below 1.95 m is REFUSED, not deflected;
+no tip-outs, no spin); the catch is always a two-hand overhead V3.3 catch with a standing two-foot jump (no running
+rebound, no one-hand tap); scene design (who boxes out) and the miss parameters were chosen by a scan, the chain only
+decides who reaches the ball. `rebArc` overlay/title did not show in the stills (not investigated). Not for production
+without owner review (needs `shotArc` approval too).
