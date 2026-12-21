@@ -38,11 +38,23 @@ def load_master(ep, play_id):
     """(play dict, props path) of play `play_id` in master E2AL-<ep> (props_latest first, else props_cur)."""
     for d in PROPS_DIRS:
         f = os.path.join(d, f'{ep}.json')
-        if os.path.exists(f):
+        if os.path.exists(f):   # the newest cache that HAS the episode is authoritative (no per-play fallback)
             P = json.load(open(f))['episode']['plays']
-            if play_id in P:
-                return copy.deepcopy(P[play_id]), f
-    raise KeyError(f'E2AL-{ep}/{play_id} not found in {PROPS_DIRS}')
+            if play_id not in P:
+                raise KeyError(f'E2AL-{ep}/{play_id} is not in the current master props ({f})')
+            return copy.deepcopy(P[play_id]), f
+    raise KeyError(f'E2AL-{ep} not found in {PROPS_DIRS}')
+
+
+def master_version(ep):
+    """(version, branch, commit) of master E2AL-<ep> from props_latest/SOURCES.tsv (None when not listed)"""
+    f = os.path.join(PROPS_DIRS[0], 'SOURCES.tsv')
+    if os.path.exists(f):
+        for line in open(f):
+            c = line.rstrip('\n').split('\t')
+            if c and c[0] == f'E2AL-{ep}':
+                return {'version': c[1], 'branch': c[3], 'commit': c[4], 'props': c[5]}
+    return None
 
 
 def ppos(tr, t):
@@ -377,3 +389,31 @@ def graft(base, sib, T, new_id, title, blend=0.6):
     d['source'] = sib.get('source', '') + f' | E2A Learn V005 situation branch: master {base["id"]} to {T} s, then master {sib["id"]} (C1 blend {blend} s, tools/learn_situations/sitlib.graft).'
     d['learnMeta'] = {'kind': 'graft', 'base': base['id'], 'sibling': sib['id'], 'diverge_at': T, 'blend': blend}
     return d
+
+
+def _norm_tokens(x):
+    import re
+    return re.sub(r'[^a-z0-9 ]+', '', re.sub(r"[\u2019']", '', x.lower().replace('-', ' '))).split()
+
+
+def find_quote(ep, quote, near, window=45.0):
+    """start time (s) of `quote` in the narration words of master E2AL-<ep> closest to `near` (None if not found)"""
+    for d in PROPS_DIRS:
+        f = os.path.join(d, f'{ep}.json')
+        if os.path.exists(f):
+            W = json.load(open(f))['episode']['words']
+            break
+    else:
+        return None
+    toks, starts = [], []
+    for w in W:
+        for tk in _norm_tokens(w['text']):
+            toks.append(tk)
+            starts.append(w['start'])
+    q = _norm_tokens(quote)
+    best = None
+    for i in range(len(toks) - len(q) + 1):
+        if toks[i:i + len(q)] == q and abs(starts[i] - near) <= window:
+            if best is None or abs(starts[i] - near) < abs(best - near):
+                best = starts[i]
+    return best

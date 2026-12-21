@@ -5,7 +5,8 @@
 
 Checks (all must pass):
   data      schema e2a.learn.situation/v1 (contract 4), unique ids, 2-4 choices, exactly one 'best', quality in
-            best/good/poor, non-empty why/result/label, lessons E2AL-NNN + timestamp + quote, review flag, level L1-L3
+            best/good/poor, non-empty why/result/label, lessons E2AL-NNN + timestamp + quote, review flag, level L1-L3,
+            every m:ss cited in a 'why' is one of the situation's lesson links
   plays     every outcome_play exists in template/tactical/plays/, 5 v 5 roster identical across branches
   diverge   every branch is IDENTICAL to the situation's play up to pause_t (all player positions sampled every
             0.01 s, tolerance 1 mm; same ball holder at pause_t; ball events that end by pause_t - 0.05 identical)
@@ -15,6 +16,7 @@ Checks (all must pass):
             on the move + two steps, FIBA Art. 25.2.1), else = travel
   fiba      offensive 3 seconds (FIBA 2024 Art. 26): no attacker in the restricted area > 3.0 s while his team controls
             the ball (reset on a shot); everyone in bounds is checked by test-play
+  grounding every lesson quote is found in the master narration (props words) starting exactly at t (+-0.3 s): deep links land on the quote
   react     defenders react after the decision: some defender moves >= 0.5 m within 1.5 s after pause_t
   engine    template/scripts/test-play.mts PASS on every outcome play (speed, acceleration, overlaps, lanes, passes,
             shots, legal screens, claims) - skipped with --no-node
@@ -67,13 +69,48 @@ def check_data(doc):
         cids = [c.get('id') for c in ch]
         if len(set(cids)) != len(cids):
             errs.append(f'{sid}: duplicate choice ids')
+        # every m:ss cited in a 'why' must be one of the situation's lesson links (floor of the master time)
+        stamps = {f'{int(l["t"] // 60)}:{int(l["t"] % 60):02d}' for l in s.get('lessons', []) if isinstance(l.get('t'), (int, float))}
         for c in ch:
+            for m in re.findall(r'\b(\d{1,2}:\d{2})\b', c.get('why', '')):
+                if m not in stamps:
+                    errs.append(f'{sid}/{c.get("id")}: cites {m}, not one of the lesson links {sorted(stamps)}')
             if c.get('quality') not in QUAL:
                 errs.append(f'{sid}/{c.get("id")}: bad quality')
             for k in ('label', 'result', 'why', 'outcome_play'):
                 if not c.get(k):
                     errs.append(f'{sid}/{c.get("id")}: missing {k}')
     return errs
+
+
+def _norm(x):
+    return re.sub(r'[^a-z0-9 ]+', '', re.sub(r"[\u2019']", '', x.lower().replace('-', ' '))).split()
+
+
+def check_grounding(doc, props_dirs=('/tmp/learnreg/props_latest', '/tmp/learnreg/props_cur')):
+    """every lesson quote is really in the master narration (props words) starting exactly at t (+-0.3 s): deep links land on the quote"""
+    errs, n, skipped = [], 0, 0
+    cache = {}
+    for s in doc['situations']:
+        for l in s['lessons']:
+            ep = l['lesson'][-3:]
+            if ep not in cache:
+                cache[ep] = None
+                for d in props_dirs:
+                    f = os.path.join(d, ep + '.json')
+                    if os.path.exists(f):
+                        cache[ep] = json.load(open(f))['episode']['words']
+                        break
+            W = cache[ep]
+            if W is None:
+                skipped += 1
+                continue
+            win = ' '.join(' '.join(_norm(w['text'])) for w in W if l['t'] - 0.3 <= w['start'] <= l['t'] + 60)
+            q = ' '.join(_norm(l['quote']))
+            n += 1
+            if not win.startswith(q):
+                errs.append(f'{s["id"]}: quote not found in {l["lesson"]} narration near {l["t"]} s: "{l["quote"]}"')
+    return errs, n, skipped
 
 
 def load_play(pid):
@@ -223,6 +260,7 @@ def main(argv):
     report = {'errors': [], 'checks': {}}
     E = report['errors']
     E += check_data(doc)
+    n = {'situations': len(doc['situations'])}
     plays = {}
     for s in doc['situations']:
         for pid in [s['play']] + [c['outcome_play'] for c in s['choices']]:
@@ -232,7 +270,9 @@ def main(argv):
                     E.append(f'{s["id"]}: missing play {pid}')
                 else:
                     plays[pid] = d
-    n = {'situations': len(doc['situations']), 'plays': len(plays)}
+    gerr, gn, gskip = check_grounding(doc)
+    E += gerr
+    n['quotes_checked_in_master_narration'], n['quotes_skipped_no_props'] = gn, gskip
     if not E:
         for s in doc['situations']:
             E += check_diverge(s, plays)
@@ -240,6 +280,7 @@ def main(argv):
         for p in plays.values():
             E += check_ball(p)
             E += check_three_seconds(p)
+    n['plays'] = len(plays)
     if '--no-node' not in argv and plays:
         files = [os.path.join(PLAYS, k + '.json') for k in sorted(plays)]
         ok, bad, fails = run_node(files)

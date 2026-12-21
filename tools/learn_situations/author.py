@@ -20,12 +20,16 @@ from sitlib import Branch, load_master, r3  # noqa: E402
 REPO = sl.REPO
 PLAYS = os.path.join(REPO, 'template', 'tactical', 'plays')
 OUT = os.path.join(REPO, 'interactive', 'learn-situations', 'situations.json')
-PROPS_NOTE = ('Lesson timestamps refer to the master props cached on 19 Dec 2026 (/tmp/learnreg/props_cur); several masters got '
-              'new versions on 20 Dec: re-check the timestamps against the current V folder before publication.')
+PROPS_NOTE = ('Plays and lesson timestamps come from the CURRENT master props (/tmp/learnreg/props_latest, 21 Dec inventory; '
+              'versions per lesson in situations[].masters). If a master gets a new version, re-run author.py + validate.py.')
 
 
 def L(ep, t, quote):
-    return {'lesson': f'E2AL-{ep}', 't': round(t, 1), 'quote': quote}
+    """lesson link: the timestamp is the exact start of the quote in the CURRENT master narration (props words)"""
+    st = sl.find_quote(ep, quote, t)
+    if st is None:
+        raise ValueError(f'quote not found in E2AL-{ep} near {t}: {quote}')
+    return {'lesson': f'E2AL-{ep}', 't': round(st, 2), 'quote': quote}
 
 
 def graft_choice(sid, cid, ep, base_id, sib_id, T, title, blend=0.6):
@@ -78,11 +82,13 @@ def s_pnr_drop():
         'prompt': 'You are 1. The big drops deep under the screen, the roll is covered and the back screener\'s defender stays attached. What do you do?',
         'lessons': [L(ep, 94.7, 'The roll is covered. The pop is covered.'), L(ep, 98.3, 'The limitation: the pull-up jumper.'),
                     L('004', 76.5, 'But drop gives up space. A shooter pulls up in front of the big.'),
-                    L('003', 163.8, 'If he stays deep, one pulls up, or two pops.')],
+                    L('003', 163.8, 'If he stays deep, one pulls up, or two pops.'),
+                    L('004', 59.6, 'The big plays two on two, between the ball and the roller, until his teammate recovers.'),
+                    L(ep, 90.3, 'The back screener\'s defender stays attached, ready for the closeout.')],
         'choices': [
             {'id': 'a', 'label': 'Pull up in front of the big', 'quality': 'best',
              'result': 'Pull-up jumper from the free-throw area: the shot the drop concedes.',
-             'why': 'Against a deep, coordinated drop the roll and the pop are covered; the space between the big and the screen is the shot the drop gives up (E2AL-044 3:18, E2AL-004 1:16). It is still a contested two: take it if you can shoot it.'},
+             'why': 'Against a deep, coordinated drop the roll and the pop are covered; the space between the big and the screen is the shot the drop gives up (E2AL-044 1:38, E2AL-004 1:16). It is still a contested two: take it if you can shoot it.'},
             {'id': 'b', 'label': 'Force the pass to the roller', 'quality': 'poor',
              'result': 'The big is sitting in the lane: the bounce pass is picked off.',
              'why': 'The drop exists to protect the rim and the roll: the big is between the ball and the roller (E2AL-004 0:59, E2AL-044 1:34). A pass into the covered roll is a turnover.'},
@@ -96,52 +102,60 @@ def s_pnr_drop():
 
 def s_help():
     sid, ep, T = 'weakside-help', '009', 1.0
-    plays = {'a': master_choice(sid, 'a', ep, 'mid-commit', 'Gap help commits, then recovers (master E2AL-009)'),
-             'b': graft_choice(sid, 'b', ep, 'mid-commit', 'mid-stunt', T, 'Stunt and recover (master E2AL-009 mid-stunt)'),
-             'c': graft_choice(sid, 'c', ep, 'mid-commit', 'mid-late', T, 'Help too late (master E2AL-009 mid-late)', blend=0.8)}
+    plays = {'a': master_choice(sid, 'a', ep, 'mid-low', 'Middle drive: stunt and recover, the low man stops the ball (master E2AL-009 V6)'),
+             'b': graft_choice(sid, 'b', ep, 'mid-low', 'm-norecover', T, 'Middle drive: the nearest defender helps all the way and stays (master E2AL-009 V6 mistake)', blend=0.8),
+             'c': graft_choice(sid, 'c', ep, 'mid-low', 'mid-late', T, 'Middle drive: the low man waits under the basket (master E2AL-009 V6 mistake)', blend=0.8)}
     meta = {
-        'id': sid, 'title': 'Middle drive: the gap helper decides', 'level': 'L1', 'concepts': ['help-defense', 'rotation'],
-        'role': 'X1, the gap defender one pass away', 'base': f'E2AL-{ep}/mid-commit', 'pause_t': T,
-        'prompt': 'You are X1, in the gap. The wing drives middle past his defender. What do you do?',
-        'lessons': [L(ep, 91.8, 'The ball handler beats his defender. The nearest helper sees it first.'),
-                    L(ep, 98.5, 'A stunt: one step in, then back. The driver hesitates, his defender recovers, and the helper returns to his man.'),
-                    L(ep, 106.4, 'When the drive is free, the helper commits. He stops the ball, and on the kick-out, closes out to his own man.'),
-                    L(ep, 118.6, 'Help too late, and the driver is already in the lane.')],
+        'id': sid, 'title': 'Middle drive: who helps, and how?', 'level': 'L1', 'concepts': ['help-defense', 'rotation'],
+        'role': 'X1 (the nearest defender, one pass away) and X4 (the low man)', 'base': f'E2AL-{ep}/mid-low', 'pause_t': T,
+        'prompt': 'The wing beats his defender and drives middle. You are the help: the nearest defender in the gap and the low man. What is the plan?',
+        'lessons': [L(ep, 92.4, 'The ball handler beats his defender. Two defenders react: the nearest defender, and the low man.'),
+                    L(ep, 101.0, 'The nearest defender stunts: one quick step in, then straight back.'),
+                    L(ep, 108.9, 'A stunt is not a full help. When the drive keeps coming, the low man gives the full help, and stops the ball before the restricted area.'),
+                    L(ep, 129.3, 'Help too late: the low man waits under the basket, and the driver is already at the rim.'),
+                    L(ep, 215.4, 'If he helps all the way, the closest pass is open, and that pass gives the defense the least time to recover.'),
+                    L(ep, 326.3, 'Helping, and staying there.')],
         'choices': [
-            {'id': 'a', 'label': 'Commit: step in and stop the ball', 'quality': 'best',
-             'result': 'The drive is stopped at the edge of the paint; on the kick-out you close out to your man.',
-             'why': 'The drive is free (his defender is beaten), so the gap helper commits, stops the ball early and recovers on the kick-out (E2AL-009 1:46). If the help stops the ball early, nobody else has to rotate (E2AL-009 3:01).'},
-            {'id': 'b', 'label': 'Stunt: one step in, then back', 'quality': 'good',
-             'result': 'The driver hesitates, his defender recovers, you are back on your man.',
-             'why': 'A stunt works when the driver can still be slowed and his defender is close enough to recover (E2AL-009 1:38). Here both answers are reasonable; commit is safer when the drive is really free. REVIEW_REQUIRED (coach): which one the system prefers.'},
-            {'id': 'c', 'label': 'Wait and help later', 'quality': 'poor',
-             'result': 'The driver is already in the lane: pull-up in the paint.',
-             'why': 'Help too late, and the driver is already in the lane (E2AL-009 1:58). Watch the driving lanes, not only the dribble.'}],
-        'source': 'E2AL-009 "Help Defense and Rotations": master play mid-commit to the pause, then the sibling masters mid-stunt / mid-late (C1 blend 0.6 s, the three differ by < 0.1 m at the pause).',
+            {'id': 'a', 'label': 'Gap defender stunts and recovers; the low man steps up and stops the ball', 'quality': 'best',
+             'result': 'The driver hesitates, the low man stops him at the edge of the paint, the others rotate behind the help.',
+             'why': 'The nearest defender stunts, then straight back; the full help belongs to the low man, who stops the ball before the restricted area (E2AL-009 1:41, 1:48).'},
+            {'id': 'b', 'label': 'Gap defender helps all the way and stays', 'quality': 'poor',
+             'result': 'The kick-out goes to the closest pass: his man is open for the shot.',
+             'why': 'If he helps all the way, the closest pass is open, and that pass gives the defense the least time to recover (E2AL-009 3:35). Helping, and staying there, is the mistake shown at 5:26.'},
+            {'id': 'c', 'label': 'Low man waits under the basket', 'quality': 'poor',
+             'result': 'Nobody meets the driver in time: he is already at the rim, layup.',
+             'why': 'Help too late: the low man waits under the basket, and the driver is already at the rim (E2AL-009 2:09).'}],
+        'source': 'E2AL-009 V6 "Help Defense and Rotations": master mid-low to the pause, then the sibling masters m-norecover / mid-late (positions differ by <= 0.02 m at the pause, C1 blend 0.8 s).',
         'review': 'REVIEW_REQUIRED (coach)'}
     return meta, plays
 
 
 def s_xout():
-    sid, ep, T = 'x-out', '009', 2.8
-    plays = {'a': master_choice(sid, 'a', ep, 'xout', 'X-out rotation (master E2AL-009)'),
-             'b': graft_choice(sid, 'b', ep, 'xout', 'xout-wrong', T, 'Both defenders take the corner (master E2AL-009 xout-wrong)')}
+    sid, ep, T = 'x-out', '009', 2.6
+    plays = {'a': master_choice(sid, 'a', ep, 'xout', 'X-out rotation (master E2AL-009 V6)'),
+             'b': master_choice(sid, 'b', ep, 'xout-double', 'The low man runs out too, the beaten defender watches (master E2AL-009 V6 mistake)'),
+             'c': master_choice(sid, 'c', ep, 'xout-both', 'Two defenders take the corner (master E2AL-009 V6 mistake)')}
     meta = {
         'id': sid, 'title': 'Baseline drive, two shooters on the weak side: the rotation', 'level': 'L2',
-        'concepts': ['rotation', 'help-defense', 'closeout'], 'role': 'X3 (high weak-side defender) and X4 (low man)',
+        'concepts': ['rotation', 'help-defense', 'closeout'], 'role': 'the weak side: X3 (high defender), X4 (low man) and the beaten defender',
         'base': f'E2AL-{ep}/xout', 'pause_t': T,
-        'prompt': 'The low man has stopped the baseline drive. Two weak-side shooters, one defender between them. How do you rotate?',
-        'lessons': [L(ep, 227.4, 'Sometimes two weak-side players are exposed, and one defender is between them.'),
-                    L(ep, 234.6, 'The X-out. The high defender closes out to the corner. The low man runs out to the wing. Their paths cross.'),
-                    L(ep, 251.3, 'The wrong rotation. Both defenders take the corner, and the wing is open.')],
+        'prompt': 'The low man has stopped the baseline drive. Two weak-side shooters, one defender between them, the ball is about to be kicked out. How do you rotate?',
+        'lessons': [L(ep, 251.2, 'When the low man helps, two weak-side shooters are left, with one defender between them.'),
+                    L(ep, 258.9, 'The X-out. The low man stops the drive, and stays with him. The high defender drops to the corner. The beaten defender does not stop. He recovers to the open wing.'),
+                    L(ep, 272.1, 'It needs a call before the pass, and controlled closeouts.'),
+                    L(ep, 283.7, 'The wrong rotation. The low man helps, then runs out to the wing as well, while the beaten defender stands and watches. The wing is open.'),
+                    L(ep, 362.0, 'Two defenders on the same player.')],
         'choices': [
-            {'id': 'a', 'label': 'X-out: high man to the corner, low man to the wing', 'quality': 'best',
-             'result': 'Every shooter is covered: the corner by the high defender, the next pass by the low man.',
-             'why': 'The X-out splits the work: the high defender closes out to the corner, the low man takes the next pass (E2AL-009 3:54). It needs a call before the pass and controlled closeouts (E2AL-009 4:06).'},
-            {'id': 'b', 'label': 'Both run to the corner', 'quality': 'poor',
-             'result': 'Two defenders on the same player: the extra pass finds the wing open for three.',
-             'why': 'Both defenders take the corner, and the wing is open (E2AL-009 4:11). Talk on every rotation.'}],
-        'source': 'E2AL-009 "Help Defense and Rotations": master play xout to the pause, then the sibling master xout-wrong (X3 differs by 0.65 m at the pause: C1 blend 0.6 s).',
+            {'id': 'a', 'label': 'X-out: high man to the corner, beaten defender to the wing, low man stays', 'quality': 'best',
+             'result': 'Every shooter is covered and the driver is still guarded.',
+             'why': 'The low man stops the drive and stays with him; the high defender drops to the corner; the beaten defender does not stop and recovers to the open wing (E2AL-009 4:18). It needs a call before the pass (4:32).'},
+            {'id': 'b', 'label': 'Low man helps, then also runs out to the wing', 'quality': 'poor',
+             'result': 'The beaten defender stands and watches: the wing is open for three.',
+             'why': 'The wrong rotation: the low man runs out to the wing as well while the beaten defender watches. The wing is open (E2AL-009 4:43).'},
+            {'id': 'c', 'label': 'Both weak-side defenders take the corner', 'quality': 'poor',
+             'result': 'Two defenders on the same player: the extra pass finds the open man.',
+             'why': 'Two defenders on the same player (E2AL-009 6:02). Talk, and split the work.'}],
+        'source': 'E2AL-009 V6: master plays xout, xout-double and xout-both are identical until 2.645 s (no blend needed).',
         'review': 'REVIEW_REQUIRED (coach)'}
     return meta, plays
 
@@ -158,6 +172,7 @@ def s_lowman():
         'lessons': [L(ep, 174.9, 'When the first defenders are occupied, the low man protects the basket.'),
                     L(ep, 180.5, 'He leaves the corner as the roller turns, not after the catch.'),
                     L(ep, 185.6, 'He meets the roller early, outside the restricted area.'),
+                    L(ep, 190.1, 'Then he recovers to his shooter with a controlled closeout.'),
                     L(ep, 276.9, 'Late weak-side help. The roller is already at the rim.')],
         'choices': [
             {'id': 'a', 'label': 'Leave now: meet the roller early', 'quality': 'best',
@@ -165,7 +180,7 @@ def s_lowman():
              'why': 'He leaves the corner as the roller turns, not after the catch, and meets him early, outside the restricted area (E2AL-044 3:00, 3:05). The kick-out to your corner is the price: recover with a controlled closeout (3:10).'},
             {'id': 'b', 'label': 'Wait for the catch, then help', 'quality': 'poor',
              'result': 'Five catches on the move and scores before you arrive.',
-             'why': 'Late weak-side help: the roller is already at the rim (E2AL-044 4:37). Help that starts after the catch is too late.'}],
+             'why': 'Late weak-side help: the roller is already at the rim (E2AL-044 4:36). Help that starts after the catch is too late.'}],
         'source': 'E2AL-044 "Defending the Spain Pick and Roll": master lowman to the pause, then the sibling master late (X4 differs by 0.16 m at the pause, C1 blend 0.6 s).',
         'review': 'REVIEW_REQUIRED (coach)'}
     return meta, plays
@@ -181,12 +196,13 @@ def s_lowman_closeout():
         'base': f'E2AL-{ep}/lowman', 'pause_t': T,
         'prompt': 'You stopped the roller; the ball is kicked out to your man in the corner. How do you close out?',
         'lessons': [L(ep, 190.1, 'Then he recovers to his shooter with a controlled closeout.'),
+                    L(ep, 225.9, 'The extra pass: sprint, and close out under control.'),
                     L(ep, 285.3, 'An uncontrolled closeout. One fake, and he drives past.'),
                     L(ep, 290.2, 'The right way: short steps, high hands, stay in front.')],
         'choices': [
             {'id': 'a', 'label': 'Sprint, then short steps and high hands', 'quality': 'best',
              'result': 'You arrive balanced and in front: no clean shot, no drive.',
-             'why': 'The extra pass: sprint, and close out under control (E2AL-044 3:46). Short steps, high hands, stay in front (4:50).'},
+             'why': 'The extra pass: sprint, and close out under control (E2AL-044 3:45). Short steps, high hands, stay in front (4:50).'},
             {'id': 'b', 'label': 'Fly at him to block the shot', 'quality': 'poor',
              'result': 'One shot fake and he drives past you along the baseline.',
              'why': 'An uncontrolled closeout. One fake, and he drives past (E2AL-044 4:45).'}],
@@ -219,9 +235,11 @@ def s_closeout():
         'base': f'E2AL-{ep}/ex2', 'pause_t': T,
         'prompt': 'You catch the kick-out. Your defender is sprinting at you, high hands, weight forward. Shoot, drive or hold?',
         'lessons': [L(ep, 59.9, 'Far and late: shoot. Fast and out of control: drive. Under control: attack the side he gives you.'),
-                    L(ep, 112.3, 'This time the defender flies out to take away the shot. He is running too fast to stop. Catch, and drive past his shoulder.'),
+                    L(ep, 112.3, 'This time the defender flies out to take away the shot. He is running too fast to stop.'),
                     L(ep, 255.3, 'Predetermining the decision. He shoots, no matter what the defender does.'),
-                    L(ep, 267.1, 'Holding the ball too long. The advantage disappears.')],
+                    L(ep, 267.1, 'Holding the ball too long. The advantage disappears.'),
+                    L(ep, 271.1, 'Shoot, drive, or pass, in less than a second.'),
+                    L(ep, 280.0, 'Attack his hip, not his chest.')],
         'choices': [
             {'id': 'a', 'label': 'Drive past his shoulder', 'quality': 'best',
              'result': 'He cannot stop: you go by, the help arrives late, layup.',
@@ -272,7 +290,8 @@ def s_blitz():
                     L(ep, 159.4, 'Behind the trap, four defend three. The back screener\'s defender sinks to the short roll.'),
                     L(ep, 165.3, 'The pass out goes over the top, and the defense recovers.'),
                     L(ep, 169.3, 'But a quick pass to the short roll beats it. The low man steps up, and the corner opens.'),
-                    L('004', 405.4, 'A split blitz. Close the gap.')],
+                    L('004', 405.4, 'A split blitz.'),
+                    L('004', 408.3, 'Close the gap.')],
         'choices': [
             {'id': 'a', 'label': 'Pass over the top to the popping screener', 'quality': 'best',
              'result': 'The ball is out of the trap and safe with the free man; the defense has to recover.',
@@ -316,6 +335,8 @@ def s_stagger():
                     L(ep, 159.4, 'He cheats under the screens: fade.'),
                     L(ep, 220.5, 'The fade. Your defender anticipates the route and cuts under the screens, to beat you to the wing.'),
                     L(ep, 232.2, 'Read it, and fade to the corner. The screener seals his way back.'),
+                    L(ep, 238.7, 'The pass goes over the top. Long closeout, open shot.'),
+                    L(ep, 153.3, 'He gets caught on the screens: straight out, catch and shoot.'),
                     L(ep, 214.2, 'If he chases from the very first screen, don\'t wait. Curl the first screen, into the middle of the lane.')],
         'choices': [
             {'id': 'a', 'label': 'Fade to the corner', 'quality': 'best',
@@ -375,13 +396,13 @@ def s_3v2():
         'choices': [
             {'id': 'a', 'label': 'Attack until a defender commits, then pass', 'quality': 'best',
              'result': 'The top defender commits, 3 v 2 becomes 2 v 1: layup.',
-             'why': 'Make a defender commit, then pass. Three on two becomes two on one (E2AL-026 4:06). With an advantage, accelerate (4:14).'},
+             'why': 'Make a defender commit, then pass. Three on two becomes two on one (E2AL-026 4:05). With an advantage, accelerate (4:14).'},
             {'id': 'b', 'label': 'Slow down and set up the offense', 'quality': 'poor',
              'result': 'The beaten defenders get back: 5 v 5 in the half court, the advantage is gone.',
              'why': 'Slowing down is right WITHOUT numbers (E2AL-026 4:17). With a 3 v 2 it gives the defense time to recover.'},
             {'id': 'c', 'label': 'Pass to the wing right away', 'quality': 'poor',
              'result': 'Nobody committed: the bottom defender takes the wing, the other drops, the trailers arrive.',
-             'why': 'An early pass before a defender commits lets the two defenders split the three attackers without a rotation (E2AL-026 4:06: make one commit first). REVIEW_REQUIRED (coach): authored outcome.'}],
+             'why': 'An early pass before a defender commits lets the two defenders split the three attackers without a rotation (E2AL-026 4:05: make one commit first). REVIEW_REQUIRED (coach): authored outcome.'}],
         'source': 'E2AL-026 "Breaking a 1-2-2 Full Court Press": master c11-3v2 (a); b/c authored from the master at 7.4 s.',
         'review': 'REVIEW_REQUIRED (coach)'}
     plays = {'a': master_choice(sid, 'a', ep, 'c11-3v2', '3 v 2: make one commit, 2 v 1 (master E2AL-026)'), 'b': pb, 'c': pc}
@@ -389,6 +410,27 @@ def s_3v2():
 
 
 SITUATIONS = [s_pnr_drop, s_blitz, s_lowman, s_help, s_closeout, s_xout, s_3v2, s_stagger, s_lowman_closeout]
+
+
+def _fmt(t):
+    return f'{int(t // 60)}:{int(t % 60):02d}'
+
+
+def _retime(meta):
+    """the 'why' texts cite lesson moments as m:ss written from the lesson outline; snap each one to the exact start of
+    the nearest lesson-link quote (<= 15 s away) so the citation and the deep link agree (validate.py checks it)"""
+    import re
+    ts = [l['t'] for l in meta['lessons']]
+
+    def snap(m):
+        mm, ss = m.group(1).split(':')
+        t = int(mm) * 60 + int(ss)
+        best = min(ts, key=lambda x: abs(x - t))
+        if abs(best - t) > 15:
+            raise ValueError(f'{meta["id"]}: cited {m.group(1)} has no lesson link within 15 s')
+        return _fmt(best)
+    for c in meta['choices']:
+        c['why'] = re.sub(r'\b(\d{1,2}:\d{2})\b', snap, c['why'])
 
 
 def build(only=None):
@@ -399,6 +441,8 @@ def build(only=None):
         if only and meta['id'] not in only:
             continue
         meta['play'] = f'learn-sit-{meta["id"]}-a'
+        _retime(meta)
+        meta['masters'] = {l['lesson']: sl.master_version(l['lesson'][-3:]) for l in meta['lessons']}
         for ch in meta['choices']:
             d = plays[ch['id']]
             ch['outcome_play'] = d['id']

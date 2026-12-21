@@ -4,7 +4,7 @@
   "status": "FUNCTIONAL_PROTOTYPE",
   "review": "REVIEW_REQUIRED (coach) on every situation",
   "coords": "coach frame: sx metres right of the basket seen from half court, y metres from the baseline, rim (0, 1.575); engine x = -sx",
-  "note": "Lesson timestamps refer to the master props cached on 19 Dec 2026 (/tmp/learnreg/props_cur); several masters got new versions on 20 Dec: re-check the timestamps against the current V folder before publication.",
+  "note": "Plays and lesson timestamps come from the CURRENT master props (/tmp/learnreg/props_latest, 21 Dec inventory; versions per lesson in situations[].masters). If a master gets a new version, re-run author.py + validate.py.",
   "situations": [
     {
       "id": "pnr-drop",
@@ -21,23 +21,33 @@
       "lessons": [
         {
           "lesson": "E2AL-044",
-          "t": 94.7,
+          "t": 94.97,
           "quote": "The roll is covered. The pop is covered."
         },
         {
           "lesson": "E2AL-044",
-          "t": 98.3,
+          "t": 98.5,
           "quote": "The limitation: the pull-up jumper."
         },
         {
           "lesson": "E2AL-004",
-          "t": 76.5,
+          "t": 76.72,
           "quote": "But drop gives up space. A shooter pulls up in front of the big."
         },
         {
           "lesson": "E2AL-003",
-          "t": 163.8,
+          "t": 177.08,
           "quote": "If he stays deep, one pulls up, or two pops."
+        },
+        {
+          "lesson": "E2AL-004",
+          "t": 59.78,
+          "quote": "The big plays two on two, between the ball and the roller, until his teammate recovers."
+        },
+        {
+          "lesson": "E2AL-044",
+          "t": 90.58,
+          "quote": "The back screener's defender stays attached, ready for the closeout."
         }
       ],
       "choices": [
@@ -46,7 +56,7 @@
           "label": "Pull up in front of the big",
           "quality": "best",
           "result": "Pull-up jumper from the free-throw area: the shot the drop concedes.",
-          "why": "Against a deep, coordinated drop the roll and the pop are covered; the space between the big and the screen is the shot the drop gives up (E2AL-044 3:18, E2AL-004 1:16). It is still a contested two: take it if you can shoot it.",
+          "why": "Against a deep, coordinated drop the roll and the pop are covered; the space between the big and the screen is the shot the drop gives up (E2AL-044 1:38, E2AL-004 1:16). It is still a contested two: take it if you can shoot it.",
           "outcome_play": "learn-sit-pnr-drop-a"
         },
         {
@@ -62,13 +72,33 @@
           "label": "Kick it to the popping screener",
           "quality": "poor",
           "result": "The pop is caught, but his defender is attached: no shot, the possession resets.",
-          "why": "In this drop the back screener's defender stayed attached, ready for the closeout (E2AL-044 1:30): the pop is covered. Against a drop that leaves the popper alone (E2AL-003 2:43) this is the right pass: read his defender first.",
+          "why": "In this drop the back screener's defender stayed attached, ready for the closeout (E2AL-044 1:30): the pop is covered. Against a drop that leaves the popper alone (E2AL-003 2:57) this is the right pass: read his defender first.",
           "outcome_play": "learn-sit-pnr-drop-c"
         }
       ],
       "source": "E2AL-044 \"Defending the Spain Pick and Roll\", master play drop (props 19 Dec); branches b/c authored (tools/learn_situations).",
       "review": "REVIEW_REQUIRED (coach)",
-      "play": "learn-sit-pnr-drop-a"
+      "play": "learn-sit-pnr-drop-a",
+      "masters": {
+        "E2AL-044": {
+          "version": "V2",
+          "branch": "origin/claude/project-thread-8yrlzu",
+          "commit": "1d927b4",
+          "props": "template/learn/episodes/E2AL-044/e2al044.props.json"
+        },
+        "E2AL-004": {
+          "version": "V7",
+          "branch": "origin/claude/project-thread-yavgx0",
+          "commit": "9fa0170a57",
+          "props": "template/learn/episodes/E2AL-004/e2al004.props.json"
+        },
+        "E2AL-003": {
+          "version": "V4",
+          "branch": "origin/claude/project-thread-e72xs3",
+          "commit": "3cc0bef",
+          "props": "template/learn/episodes/E2AL-003/e2al003.props.json"
+        }
+      }
     },
     {
       "id": "pnr-blitz",
@@ -86,28 +116,33 @@
       "lessons": [
         {
           "lesson": "E2AL-044",
-          "t": 154.8,
+          "t": 155.03,
           "quote": "Two defenders trap the ball. The back screen hits nobody."
         },
         {
           "lesson": "E2AL-044",
-          "t": 159.4,
+          "t": 159.6,
           "quote": "Behind the trap, four defend three. The back screener's defender sinks to the short roll."
         },
         {
           "lesson": "E2AL-044",
-          "t": 165.3,
+          "t": 165.51,
           "quote": "The pass out goes over the top, and the defense recovers."
         },
         {
           "lesson": "E2AL-044",
-          "t": 169.3,
+          "t": 169.51,
           "quote": "But a quick pass to the short roll beats it. The low man steps up, and the corner opens."
         },
         {
           "lesson": "E2AL-004",
-          "t": 405.4,
-          "quote": "A split blitz. Close the gap."
+          "t": 405.64,
+          "quote": "A split blitz."
+        },
+        {
+          "lesson": "E2AL-004",
+          "t": 408.49,
+          "quote": "Close the gap."
         }
       ],
       "choices": [
@@ -138,7 +173,21 @@
       ],
       "source": "E2AL-044 master blitz (a); b/c authored from the master at 2.2 s (tools/learn_situations).",
       "review": "REVIEW_REQUIRED (coach)",
-      "play": "learn-sit-pnr-blitz-a"
+      "play": "learn-sit-pnr-blitz-a",
+      "masters": {
+        "E2AL-044": {
+          "version": "V2",
+          "branch": "origin/claude/project-thread-8yrlzu",
+          "commit": "1d927b4",
+          "props": "template/learn/episodes/E2AL-044/e2al044.props.json"
+        },
+        "E2AL-004": {
+          "version": "V7",
+          "branch": "origin/claude/project-thread-yavgx0",
+          "commit": "9fa0170a57",
+          "props": "template/learn/episodes/E2AL-004/e2al004.props.json"
+        }
+      }
     },
     {
       "id": "low-man",
@@ -156,22 +205,27 @@
       "lessons": [
         {
           "lesson": "E2AL-044",
-          "t": 174.9,
+          "t": 176.5,
           "quote": "When the first defenders are occupied, the low man protects the basket."
         },
         {
           "lesson": "E2AL-044",
-          "t": 180.5,
+          "t": 180.78,
           "quote": "He leaves the corner as the roller turns, not after the catch."
         },
         {
           "lesson": "E2AL-044",
-          "t": 185.6,
+          "t": 185.86,
           "quote": "He meets the roller early, outside the restricted area."
         },
         {
           "lesson": "E2AL-044",
-          "t": 276.9,
+          "t": 190.34,
+          "quote": "Then he recovers to his shooter with a controlled closeout."
+        },
+        {
+          "lesson": "E2AL-044",
+          "t": 277.18,
           "quote": "Late weak-side help. The roller is already at the rim."
         }
       ],
@@ -195,71 +249,97 @@
       ],
       "source": "E2AL-044 \"Defending the Spain Pick and Roll\": master lowman to the pause, then the sibling master late (X4 differs by 0.16 m at the pause, C1 blend 0.6 s).",
       "review": "REVIEW_REQUIRED (coach)",
-      "play": "learn-sit-low-man-a"
+      "play": "learn-sit-low-man-a",
+      "masters": {
+        "E2AL-044": {
+          "version": "V2",
+          "branch": "origin/claude/project-thread-8yrlzu",
+          "commit": "1d927b4",
+          "props": "template/learn/episodes/E2AL-044/e2al044.props.json"
+        }
+      }
     },
     {
       "id": "weakside-help",
-      "title": "Middle drive: the gap helper decides",
+      "title": "Middle drive: who helps, and how?",
       "level": "L1",
       "concepts": [
         "help-defense",
         "rotation"
       ],
-      "role": "X1, the gap defender one pass away",
-      "base": "E2AL-009/mid-commit",
+      "role": "X1 (the nearest defender, one pass away) and X4 (the low man)",
+      "base": "E2AL-009/mid-low",
       "pause_t": 1.0,
-      "prompt": "You are X1, in the gap. The wing drives middle past his defender. What do you do?",
+      "prompt": "The wing beats his defender and drives middle. You are the help: the nearest defender in the gap and the low man. What is the plan?",
       "lessons": [
         {
           "lesson": "E2AL-009",
-          "t": 91.8,
-          "quote": "The ball handler beats his defender. The nearest helper sees it first."
+          "t": 94.76,
+          "quote": "The ball handler beats his defender. Two defenders react: the nearest defender, and the low man."
         },
         {
           "lesson": "E2AL-009",
-          "t": 98.5,
-          "quote": "A stunt: one step in, then back. The driver hesitates, his defender recovers, and the helper returns to his man."
+          "t": 101.18,
+          "quote": "The nearest defender stunts: one quick step in, then straight back."
         },
         {
           "lesson": "E2AL-009",
-          "t": 106.4,
-          "quote": "When the drive is free, the helper commits. He stops the ball, and on the kick-out, closes out to his own man."
+          "t": 109.14,
+          "quote": "A stunt is not a full help. When the drive keeps coming, the low man gives the full help, and stops the ball before the restricted area."
         },
         {
           "lesson": "E2AL-009",
-          "t": 118.6,
-          "quote": "Help too late, and the driver is already in the lane."
+          "t": 129.5,
+          "quote": "Help too late: the low man waits under the basket, and the driver is already at the rim."
+        },
+        {
+          "lesson": "E2AL-009",
+          "t": 217.88,
+          "quote": "If he helps all the way, the closest pass is open, and that pass gives the defense the least time to recover."
+        },
+        {
+          "lesson": "E2AL-009",
+          "t": 328.62,
+          "quote": "Helping, and staying there."
         }
       ],
       "choices": [
         {
           "id": "a",
-          "label": "Commit: step in and stop the ball",
+          "label": "Gap defender stunts and recovers; the low man steps up and stops the ball",
           "quality": "best",
-          "result": "The drive is stopped at the edge of the paint; on the kick-out you close out to your man.",
-          "why": "The drive is free (his defender is beaten), so the gap helper commits, stops the ball early and recovers on the kick-out (E2AL-009 1:46). If the help stops the ball early, nobody else has to rotate (E2AL-009 3:01).",
+          "result": "The driver hesitates, the low man stops him at the edge of the paint, the others rotate behind the help.",
+          "why": "The nearest defender stunts, then straight back; the full help belongs to the low man, who stops the ball before the restricted area (E2AL-009 1:41, 1:49).",
           "outcome_play": "learn-sit-weakside-help-a"
         },
         {
           "id": "b",
-          "label": "Stunt: one step in, then back",
-          "quality": "good",
-          "result": "The driver hesitates, his defender recovers, you are back on your man.",
-          "why": "A stunt works when the driver can still be slowed and his defender is close enough to recover (E2AL-009 1:38). Here both answers are reasonable; commit is safer when the drive is really free. REVIEW_REQUIRED (coach): which one the system prefers.",
+          "label": "Gap defender helps all the way and stays",
+          "quality": "poor",
+          "result": "The kick-out goes to the closest pass: his man is open for the shot.",
+          "why": "If he helps all the way, the closest pass is open, and that pass gives the defense the least time to recover (E2AL-009 3:37). Helping, and staying there, is the mistake shown at 5:28.",
           "outcome_play": "learn-sit-weakside-help-b"
         },
         {
           "id": "c",
-          "label": "Wait and help later",
+          "label": "Low man waits under the basket",
           "quality": "poor",
-          "result": "The driver is already in the lane: pull-up in the paint.",
-          "why": "Help too late, and the driver is already in the lane (E2AL-009 1:58). Watch the driving lanes, not only the dribble.",
+          "result": "Nobody meets the driver in time: he is already at the rim, layup.",
+          "why": "Help too late: the low man waits under the basket, and the driver is already at the rim (E2AL-009 2:09).",
           "outcome_play": "learn-sit-weakside-help-c"
         }
       ],
-      "source": "E2AL-009 \"Help Defense and Rotations\": master play mid-commit to the pause, then the sibling masters mid-stunt / mid-late (C1 blend 0.6 s, the three differ by < 0.1 m at the pause).",
+      "source": "E2AL-009 V6 \"Help Defense and Rotations\": master mid-low to the pause, then the sibling masters m-norecover / mid-late (positions differ by <= 0.02 m at the pause, C1 blend 0.8 s).",
       "review": "REVIEW_REQUIRED (coach)",
-      "play": "learn-sit-weakside-help-a"
+      "play": "learn-sit-weakside-help-a",
+      "masters": {
+        "E2AL-009": {
+          "version": "V6",
+          "branch": "origin/claude/project-thread-3kyk5w",
+          "commit": "5154483409",
+          "props": "template/learn/episodes/E2AL-009/e2al009.props.json"
+        }
+      }
     },
     {
       "id": "attack-closeout",
@@ -276,23 +356,33 @@
       "lessons": [
         {
           "lesson": "E2AL-020",
-          "t": 59.9,
+          "t": 73.49,
           "quote": "Far and late: shoot. Fast and out of control: drive. Under control: attack the side he gives you."
         },
         {
           "lesson": "E2AL-020",
-          "t": 112.3,
-          "quote": "This time the defender flies out to take away the shot. He is running too fast to stop. Catch, and drive past his shoulder."
+          "t": 115.67,
+          "quote": "This time the defender flies out to take away the shot. He is running too fast to stop."
         },
         {
           "lesson": "E2AL-020",
-          "t": 255.3,
+          "t": 259.42,
           "quote": "Predetermining the decision. He shoots, no matter what the defender does."
         },
         {
           "lesson": "E2AL-020",
-          "t": 267.1,
+          "t": 269.01,
           "quote": "Holding the ball too long. The advantage disappears."
+        },
+        {
+          "lesson": "E2AL-020",
+          "t": 273.01,
+          "quote": "Shoot, drive, or pass, in less than a second."
+        },
+        {
+          "lesson": "E2AL-020",
+          "t": 281.98,
+          "quote": "Attack his hip, not his chest."
         }
       ],
       "choices": [
@@ -301,7 +391,7 @@
           "label": "Drive past his shoulder",
           "quality": "best",
           "result": "He cannot stop: you go by, the help arrives late, layup.",
-          "why": "Fast and out of control: drive. He is running too fast to stop; drive past his shoulder, into the space he just left (E2AL-020 1:52). Attack his hip, not his chest (4:40).",
+          "why": "Fast and out of control: drive. He is running too fast to stop; drive past his shoulder, into the space he just left (E2AL-020 1:55). Attack his hip, not his chest (4:41).",
           "outcome_play": "learn-sit-attack-closeout-a"
         },
         {
@@ -309,7 +399,7 @@
           "label": "Shoot it anyway",
           "quality": "poor",
           "result": "A contested jumper over high hands: miss, defensive rebound.",
-          "why": "He closes out to take away the shot; shooting over him is predetermining the decision (E2AL-020 4:15). Far and late is the shot, not this.",
+          "why": "He closes out to take away the shot; shooting over him is predetermining the decision (E2AL-020 4:19). Far and late is the shot, not this.",
           "outcome_play": "learn-sit-attack-closeout-b"
         },
         {
@@ -317,13 +407,21 @@
           "label": "Hold it and look",
           "quality": "poor",
           "result": "He recovers, the defense is set again, the ball goes back out.",
-          "why": "Holding the ball too long: the advantage disappears (E2AL-020 4:27). Shoot, drive or pass in less than a second (4:31).",
+          "why": "Holding the ball too long: the advantage disappears (E2AL-020 4:29). Shoot, drive or pass in less than a second (4:29).",
           "outcome_play": "learn-sit-attack-closeout-c"
         }
       ],
       "source": "E2AL-020 \"Attacking Defensive Closeouts\": master ex2 (a), master ex2 to the pause then sibling master m-hold (c, C1 blend 0.7 s), authored contested miss (b).",
       "review": "REVIEW_REQUIRED (coach)",
-      "play": "learn-sit-attack-closeout-a"
+      "play": "learn-sit-attack-closeout-a",
+      "masters": {
+        "E2AL-020": {
+          "version": "V3",
+          "branch": "origin/claude/project-thread-3q1iiv",
+          "commit": "916b0bd21f",
+          "props": "template/learn/episodes/E2AL-020/e2al020.props.json"
+        }
+      }
     },
     {
       "id": "x-out",
@@ -334,48 +432,74 @@
         "help-defense",
         "closeout"
       ],
-      "role": "X3 (high weak-side defender) and X4 (low man)",
+      "role": "the weak side: X3 (high defender), X4 (low man) and the beaten defender",
       "base": "E2AL-009/xout",
-      "pause_t": 2.8,
-      "prompt": "The low man has stopped the baseline drive. Two weak-side shooters, one defender between them. How do you rotate?",
+      "pause_t": 2.6,
+      "prompt": "The low man has stopped the baseline drive. Two weak-side shooters, one defender between them, the ball is about to be kicked out. How do you rotate?",
       "lessons": [
         {
           "lesson": "E2AL-009",
-          "t": 227.4,
-          "quote": "Sometimes two weak-side players are exposed, and one defender is between them."
+          "t": 253.56,
+          "quote": "When the low man helps, two weak-side shooters are left, with one defender between them."
         },
         {
           "lesson": "E2AL-009",
-          "t": 234.6,
-          "quote": "The X-out. The high defender closes out to the corner. The low man runs out to the wing. Their paths cross."
+          "t": 259.08,
+          "quote": "The X-out. The low man stops the drive, and stays with him. The high defender drops to the corner. The beaten defender does not stop. He recovers to the open wing."
         },
         {
           "lesson": "E2AL-009",
-          "t": 251.3,
-          "quote": "The wrong rotation. Both defenders take the corner, and the wing is open."
+          "t": 272.34,
+          "quote": "It needs a call before the pass, and controlled closeouts."
+        },
+        {
+          "lesson": "E2AL-009",
+          "t": 283.88,
+          "quote": "The wrong rotation. The low man helps, then runs out to the wing as well, while the beaten defender stands and watches. The wing is open."
+        },
+        {
+          "lesson": "E2AL-009",
+          "t": 362.22,
+          "quote": "Two defenders on the same player."
         }
       ],
       "choices": [
         {
           "id": "a",
-          "label": "X-out: high man to the corner, low man to the wing",
+          "label": "X-out: high man to the corner, beaten defender to the wing, low man stays",
           "quality": "best",
-          "result": "Every shooter is covered: the corner by the high defender, the next pass by the low man.",
-          "why": "The X-out splits the work: the high defender closes out to the corner, the low man takes the next pass (E2AL-009 3:54). It needs a call before the pass and controlled closeouts (E2AL-009 4:06).",
+          "result": "Every shooter is covered and the driver is still guarded.",
+          "why": "The low man stops the drive and stays with him; the high defender drops to the corner; the beaten defender does not stop and recovers to the open wing (E2AL-009 4:19). It needs a call before the pass (4:32).",
           "outcome_play": "learn-sit-x-out-a"
         },
         {
           "id": "b",
-          "label": "Both run to the corner",
+          "label": "Low man helps, then also runs out to the wing",
           "quality": "poor",
-          "result": "Two defenders on the same player: the extra pass finds the wing open for three.",
-          "why": "Both defenders take the corner, and the wing is open (E2AL-009 4:11). Talk on every rotation.",
+          "result": "The beaten defender stands and watches: the wing is open for three.",
+          "why": "The wrong rotation: the low man runs out to the wing as well while the beaten defender watches. The wing is open (E2AL-009 4:43).",
           "outcome_play": "learn-sit-x-out-b"
+        },
+        {
+          "id": "c",
+          "label": "Both weak-side defenders take the corner",
+          "quality": "poor",
+          "result": "Two defenders on the same player: the extra pass finds the open man.",
+          "why": "Two defenders on the same player (E2AL-009 6:02). Talk, and split the work.",
+          "outcome_play": "learn-sit-x-out-c"
         }
       ],
-      "source": "E2AL-009 \"Help Defense and Rotations\": master play xout to the pause, then the sibling master xout-wrong (X3 differs by 0.65 m at the pause: C1 blend 0.6 s).",
+      "source": "E2AL-009 V6: master plays xout, xout-double and xout-both are identical until 2.645 s (no blend needed).",
       "review": "REVIEW_REQUIRED (coach)",
-      "play": "learn-sit-x-out-a"
+      "play": "learn-sit-x-out-a",
+      "masters": {
+        "E2AL-009": {
+          "version": "V6",
+          "branch": "origin/claude/project-thread-3kyk5w",
+          "commit": "5154483409",
+          "props": "template/learn/episodes/E2AL-009/e2al009.props.json"
+        }
+      }
     },
     {
       "id": "three-on-two",
@@ -393,22 +517,22 @@
       "lessons": [
         {
           "lesson": "E2AL-026",
-          "t": 233.7,
+          "t": 238.2,
           "quote": "Every line you beat leaves defenders behind the ball. Three attackers against two defenders. Fill the lanes, keep the width."
         },
         {
           "lesson": "E2AL-026",
-          "t": 245.9,
+          "t": 246.12,
           "quote": "Make a defender commit, then pass. Three on two becomes two on one. Layup."
         },
         {
           "lesson": "E2AL-026",
-          "t": 254.2,
+          "t": 254.36,
           "quote": "Read the numbers. With an advantage, accelerate."
         },
         {
           "lesson": "E2AL-026",
-          "t": 257.5,
+          "t": 257.64,
           "quote": "Without it, slow down, keep the ball, and set up your offense."
         }
       ],
@@ -440,7 +564,15 @@
       ],
       "source": "E2AL-026 \"Breaking a 1-2-2 Full Court Press\": master c11-3v2 (a); b/c authored from the master at 7.4 s.",
       "review": "REVIEW_REQUIRED (coach)",
-      "play": "learn-sit-three-on-two-a"
+      "play": "learn-sit-three-on-two-a",
+      "masters": {
+        "E2AL-026": {
+          "version": "V2",
+          "branch": "origin/claude/project-thread-gwr4dq",
+          "commit": "75bea24",
+          "props": "template/learn/episodes/E2AL-026/e2al026.props.json"
+        }
+      }
     },
     {
       "id": "stagger-read",
@@ -458,27 +590,37 @@
       "lessons": [
         {
           "lesson": "E2AL-030",
-          "t": 141.4,
+          "t": 144.36,
           "quote": "Now the most important part: read your defender."
         },
         {
           "lesson": "E2AL-030",
-          "t": 159.4,
+          "t": 159.6,
           "quote": "He cheats under the screens: fade."
         },
         {
           "lesson": "E2AL-030",
-          "t": 220.5,
+          "t": 224.0,
           "quote": "The fade. Your defender anticipates the route and cuts under the screens, to beat you to the wing."
         },
         {
           "lesson": "E2AL-030",
-          "t": 232.2,
+          "t": 232.4,
           "quote": "Read it, and fade to the corner. The screener seals his way back."
         },
         {
           "lesson": "E2AL-030",
-          "t": 214.2,
+          "t": 238.96,
+          "quote": "The pass goes over the top. Long closeout, open shot."
+        },
+        {
+          "lesson": "E2AL-030",
+          "t": 153.56,
+          "quote": "He gets caught on the screens: straight out, catch and shoot."
+        },
+        {
+          "lesson": "E2AL-030",
+          "t": 214.44,
           "quote": "If he chases from the very first screen, don't wait. Curl the first screen, into the middle of the lane."
         }
       ],
@@ -496,7 +638,7 @@
           "label": "Keep going straight to the wing",
           "quality": "poor",
           "result": "He beat you to the wing: the catch is denied, no shot.",
-          "why": "Cutting under is exactly how he beats you to the wing (E2AL-030 3:40). Straight out is the answer when he gets caught on the screens and trails (2:33).",
+          "why": "Cutting under is exactly how he beats you to the wing (E2AL-030 3:44). Straight out is the answer when he gets caught on the screens and trails (2:33).",
           "outcome_play": "learn-sit-stagger-read-b"
         },
         {
@@ -510,7 +652,15 @@
       ],
       "source": "E2AL-030 \"The Stagger Screen\": master fade (a); b/c authored from the master at 4.0 s.",
       "review": "REVIEW_REQUIRED (coach)",
-      "play": "learn-sit-stagger-read-a"
+      "play": "learn-sit-stagger-read-a",
+      "masters": {
+        "E2AL-030": {
+          "version": "V2",
+          "branch": "origin/claude/project-thread-4fogi0",
+          "commit": "d49258d",
+          "props": "template/learn/episodes/E2AL-030/e2al030.props.json"
+        }
+      }
     },
     {
       "id": "low-man-closeout",
@@ -527,17 +677,22 @@
       "lessons": [
         {
           "lesson": "E2AL-044",
-          "t": 190.1,
+          "t": 190.34,
           "quote": "Then he recovers to his shooter with a controlled closeout."
         },
         {
           "lesson": "E2AL-044",
-          "t": 285.3,
+          "t": 226.16,
+          "quote": "The extra pass: sprint, and close out under control."
+        },
+        {
+          "lesson": "E2AL-044",
+          "t": 285.54,
           "quote": "An uncontrolled closeout. One fake, and he drives past."
         },
         {
           "lesson": "E2AL-044",
-          "t": 290.2,
+          "t": 290.48,
           "quote": "The right way: short steps, high hands, stay in front."
         }
       ],
@@ -561,7 +716,15 @@
       ],
       "source": "E2AL-044: master plays lowman and fly are identical until 3.3 s (no blend needed).",
       "review": "REVIEW_REQUIRED (coach)",
-      "play": "learn-sit-low-man-closeout-a"
+      "play": "learn-sit-low-man-closeout-a",
+      "masters": {
+        "E2AL-044": {
+          "version": "V2",
+          "branch": "origin/claude/project-thread-8yrlzu",
+          "commit": "1d927b4",
+          "props": "template/learn/episodes/E2AL-044/e2al044.props.json"
+        }
+      }
     }
   ]
 }
