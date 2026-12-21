@@ -1,0 +1,301 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -18.89,
+ "voice_in": {
+  "I": -24.9,
+  "LRA": 6.2,
+  "TP": -5.9
+ },
+ "voice_out": {
+  "I": -16.3,
+  "LRA": 5.9,
+  "TP": -1.7
+ },
+ "lines": [
+  {
+   "text": "Basketball is a game of advantages.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.71,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.12
+  },
+  {
+   "text": "An advantage means one defender has to guard two attackers. He cannot do both.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.61,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.33
+  },
+  {
+   "text": "The drive and kick is the simplest way to create that problem. You drive. A defender helps. You pass to the player he left.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.03,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.13
+  },
+  {
+   "text": "Five defenders can guard five attackers when nobody moves. Everyone is matched up.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.67,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.28
+  },
+  {
+   "text": "The offense needs to break that balance. A good drive does it.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.69,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.73
+  },
+  {
+   "text": "When the ball goes past the first defender, someone else must stop it. And whoever helps leaves a teammate open.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.59,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.35
+  },
+  {
+   "text": "Here is the floor. Five players spaced, corners filled. The driver attacks the baseline.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.14,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.22
+  },
+  {
+   "text": "Now watch the help. This is the moment of the advantage.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.48,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.56
+  },
+  {
+   "text": "One defender, two jobs. Stop the ball, or stay with his man. He chooses the ball. So his man is free.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.09,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.16
+  },
+  {
+   "text": "First read. Nobody helps. The driver keeps going and finishes at the rim. Do not pass away an easy layup.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.72,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.23
+  },
+  {
+   "text": "Second read. A baseline drive from the wing. The corner defender steps in to help. So the driver kicks the ball to the corner. Open three.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.08,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.15
+  },
+  {
+   "text": "Third read. On the baseline drive, the weak-side defender helps at the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.02,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.14
+  },
+  {
+   "text": "Now the weak-side corner rises into the middle, never along the baseline, so he stays out of the driver's path. The wing fills the corner behind him, and the pass goes to the player who rose.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.44,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.56
+  },
+  {
+   "text": "Drive with your eyes up. You cannot pass to what you do not see.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.89,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.02
+  },
+  {
+   "text": "Attack the defender's hip, so the help has to commit. Pass when the helper commits, not after he recovers.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.58,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.76
+  },
+  {
+   "text": "Off the ball, move to stay visible. The top player slides behind the drive, as a safety outlet.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.08,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.06
+  },
+  {
+   "text": "And keep the corners filled. The corner is the hardest spot for the defense to cover.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.17,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.13
+  },
+  {
+   "text": "On a middle drive, the weak-side defender may step up to stop the ball. Then the weak-side corner cuts along the baseline, behind him, and the wing fills the corner.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.67,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.33
+  },
+  {
+   "text": "Or the first kick-out meets a hard closeout. The defense rotated in time.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.39,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.43
+  },
+  {
+   "text": "Do not hold the ball. Make the extra pass to the next open player. The advantage moves with the ball, one pass ahead of the defense.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.99,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.04
+  },
+  {
+   "text": "Mistake one: a teammate cuts into the driving lane. Now two attackers and two defenders stand in the same space.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.6,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.6
+  },
+  {
+   "text": "The right way: stay wide, and be ready for the kick-out.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.62,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.68
+  },
+  {
+   "text": "Mistake two: on a baseline drive, the corner cuts along the baseline, straight into the driver's path.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.48,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.54
+  },
+  {
+   "text": "The right way: rise into the middle, and the wing fills the corner.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.73,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.29
+  },
+  {
+   "text": "Mistake three: the receiver catches and holds. The closeout arrives, and the advantage is gone.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.22,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.29
+  },
+  {
+   "text": "The right way: catch ready to shoot, drive, or pass. Here, the extra pass.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.66,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.09
+  },
+  {
+   "text": "A full possession, at game speed.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.76,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.08
+  },
+  {
+   "text": "Baseline drive. The weak-side defender helps at the rim. The weak-side corner rises into the middle and catches.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.98,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.92
+  },
+  {
+   "text": "His new defender closes out on him. So he makes the extra pass to the refilled corner. Open three.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.19,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.67
+  },
+  {
+   "text": "Two passes, and the advantage created by one drive became a great shot.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.33,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.61
+  },
+  {
+   "text": "Remember three steps. Create: drive to make a defender choose. Keep: pass to the player he left, before the defense recovers. Finish: shoot the open shot, or make one more pass.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.84,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.06
+  },
+  {
+   "text": "And off the ball, move to stay visible, keep the corners filled, and never cut into the driver's path.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.33,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.65
+  },
+  {
+   "text": "You drive baseline, and the weak-side defender helps at the rim. You are the weak-side corner. Do you cut along the baseline, or rise into the middle? Pause and decide.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.47,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.51
+  },
+  {
+   "text": "Rise into the middle. You stay out of the driver's path, and in his vision.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.9,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.0
+  },
+  {
+   "text": "E2A Learn. More than a game.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.28,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.69
+  }
+ ],
+ "mix": {
+  "I": -14.6,
+  "LRA": 6.5,
+  "TP": -1.5
+ }
+}

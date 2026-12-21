@@ -1,0 +1,118 @@
+{
+ "learn-n01-front": {
+  "title": "E2AL-N01 give and go: he turns his head -> front cut, return pass, layup",
+  "duration": 6.984,
+  "marks": {
+   "start": 0.0,
+   "p1": 0.7,
+   "p1_c": 1.441,
+   "headturn": 0.94,
+   "jab": 1.491,
+   "plant": 2.501,
+   "cut": 2.501,
+   "p_back": 3.608,
+   "p_back_c": 4.32,
+   "layup": 5.384,
+   "layup_in": 5.784,
+   "gather": 4.786,
+   "fill": 3.101,
+   "end": 6.984
+  }
+ },
+ "learn-n01-back": {
+  "title": "E2AL-N01 give and go: he jumps to the ball -> backdoor, bounce pass, layup",
+  "duration": 5.927,
+  "marks": {
+   "start": 0.0,
+   "p1": 0.7,
+   "p1_c": 1.441,
+   "headturn": 0.89,
+   "plant": 1.791,
+   "cut": 1.791,
+   "p_back": 2.564,
+   "p_back_c": 3.337,
+   "layup": 4.327,
+   "layup_in": 4.727,
+   "gather": 3.729,
+   "fill": 2.391,
+   "end": 5.927
+  }
+ },
+ "learn-n01-thru": {
+  "title": "E2AL-N01 give and go: he stays between -> keep going, fill the empty corner, refill",
+  "duration": 7.073,
+  "marks": {
+   "start": 0.0,
+   "p1": 0.7,
+   "p1_c": 1.441,
+   "headturn": 0.89,
+   "cut": 1.641,
+   "fill": 2.191,
+   "end": 7.073
+  }
+ },
+ "learn-n01-stand": {
+  "title": "E2AL-N01 mistake: pass and stand, the defender helps",
+  "duration": 5.684,
+  "marks": {
+   "start": 0.0,
+   "p1": 0.7,
+   "p1_c": 1.441,
+   "stand": 1.441,
+   "drive": 2.041,
+   "stuck": 3.284,
+   "end": 5.684
+  }
+ },
+ "learn-n01-slow": {
+  "title": "E2AL-N01 mistake: no change of pace, the defender stays attached",
+  "duration": 8.422,
+  "marks": {
+   "start": 0.0,
+   "p1": 0.7,
+   "p1_c": 1.441,
+   "cut": 1.741,
+   "stuck": 4.475,
+   "end": 8.422
+  }
+ },
+ "learn-n01-wrong": {
+  "title": "E2AL-N01 mistake: front cut into a defender who jumped to the ball",
+  "duration": 5.449,
+  "marks": {
+   "start": 0.0,
+   "p1": 0.7,
+   "p1_c": 1.441,
+   "headturn": 0.89,
+   "cut": 1.791,
+   "stuck": 2.649,
+   "end": 5.449
+  }
+ },
+ "learn-n01-game": {
+  "title": "E2AL-N01 game: cut through, refill, swing, give and go on the left side",
+  "duration": 12.835,
+  "marks": {
+   "start": 0.0,
+   "p1": 0.7,
+   "p1_c": 1.441,
+   "cut": 1.641,
+   "fill": 2.191,
+   "p_swing": 4.764,
+   "p_swing_c": 5.521,
+   "swing": 5.521,
+   "p_wing": 6.521,
+   "p_wing_c": 7.245,
+   "headturn": 6.771,
+   "jab": 7.295,
+   "plant": 8.377,
+   "cut2": 8.377,
+   "p_back": 9.46,
+   "p_back_c": 10.171,
+   "layup": 11.235,
+   "layup_in": 11.635,
+   "gather": 10.637,
+   "end": 12.835
+  }
+ }
+}
