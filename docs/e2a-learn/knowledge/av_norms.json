@@ -1,0 +1,106 @@
+{
+  "schema": "e2a.knowledge.av_norms/v1",
+  "version": "1.0.0",
+  "generated": "2026-12-21",
+  "source": "tools/learn_knowledge/knowledge_src.py",
+  "items": [
+    {
+      "id": "av-dropout",
+      "norm": "No mix dropouts: the bed must cover narration pauses (A-DROPOUT); fix without touching the voice.",
+      "status": "STANDARD",
+      "source": "mix_dropout_audit.py",
+      "check": "A-DROPOUT"
+    },
+    {
+      "id": "av-format",
+      "norm": "Learn masters 1920x1080, 30 fps, H.264 + AAC; > 500 MB split into .partNN + .sha256 in the project folder.",
+      "status": "STANDARD",
+      "source": "learn_qa FILE_TH; COMMON.md"
+    },
+    {
+      "id": "av-loudness",
+      "norm": "-14 LUFS integrated +-1 LU, true peak <= -1 dBTP; fixed gain + limiter, keep dynamics. Approved -16 videos are not re-rendered.",
+      "status": "OWNER_RULE",
+      "source": "CLAUDE.md rule 10 (owner 29 Nov)",
+      "check": "learn_qa --mp4 F-LOUDNESS/F-TRUEPEAK; audio_detectors.loudness"
+    },
+    {
+      "id": "av-narrator",
+      "norm": "Narrator Nathaniel (ElevenLabs 9rR45HW0vcBmpCbkc4m9, eleven_v4), one continuous take, no voice settings; re-edits reuse the take; patches = one patch take cut inside measured silences.",
+      "status": "OWNER_RULE",
+      "source": "CLAUDE.md rules 1, 8"
+    },
+    {
+      "id": "av-no-bounce",
+      "norm": "Never any ball-bounce or sneaker sound (synthetic, sampled, baked in music).",
+      "status": "OWNER_RULE",
+      "source": "CLAUDE.md rule 2 (owner 18 Nov)",
+      "check": "K-BOUNCE-SFX"
+    },
+    {
+      "id": "av-outro",
+      "norm": "Standard Learn outro = E2AL-001's line \"E2A Learn. More than a game.\" (template/public/learn/outro/e2a-learn-outro-ref.wav, outro_standard.py on branch vzmecj), starting when the end card is fully on screen (~0.18 s after), said once. Never generate a new outro.",
+      "status": "OWNER_RULE",
+      "source": "owner 20 Dec (010/012/014/018/020/051/054 corrections); project folder E2A_LEARN/OUTRO_ESTANDAR/README.md",
+      "check": "K-OUTRO"
+    },
+    {
+      "id": "av-silence",
+      "norm": "Reels: no silence > ~2.9 s. Learn: silences > 6 s are reported for an owner decision (policy pending: 68 cases).",
+      "status": "OWNER_RULE",
+      "source": "CLAUDE.md rule 5; V004 report §7.3",
+      "check": "S-SILENCE"
+    },
+    {
+      "id": "av-stt",
+      "norm": "Real STT (Scribe) of every new audio part and of the master's last 10 s; TTS alignment is not proof.",
+      "status": "OWNER_RULE",
+      "source": "CLAUDE.md rule 8"
+    },
+    {
+      "id": "av-subtitles-style",
+      "norm": "White minimal subtitles: no boxes, no karaoke.",
+      "status": "OWNER_RULE",
+      "source": "V005 session brief (COMMON)"
+    },
+    {
+      "id": "av-sys3",
+      "norm": "SYS-3: captions never cover the ball or the ball carrier (caption_cover.place_captions).",
+      "status": "STANDARD",
+      "source": "048 V2 CHANGES; caption_cover.py (episode branches)"
+    },
+    {
+      "id": "av-sys4-5",
+      "norm": "SYS-4: bottom captions at bottom 112 px without touching the legend; SYS-5: caption sub-line bold 700 22 px in the original red #E5483A.",
+      "status": "STANDARD",
+      "source": "016/017/019 V2 notes (00_SISTEMICOS)"
+    },
+    {
+      "id": "av-sys6",
+      "norm": "SYS-6: SRT <= 42 characters x 2 lines, cues 1.0-7.0 s, orphan tails merged.",
+      "status": "STANDARD",
+      "source": "048 V2 CHANGES; srt.py",
+      "check": "K-SRT"
+    },
+    {
+      "id": "av-sys7",
+      "norm": "SYS-7: every caption/point stays on screen >= words/3.3 + 0.6 s (extended up to the next item; otherwise shorter text).",
+      "status": "STANDARD",
+      "source": "E2AL-017 V2; sys7_captions.py",
+      "check": "S-CAP-SHORT"
+    },
+    {
+      "id": "av-sys9",
+      "norm": "SYS-9: framing keeps every relevant player in frame (frame-fit 0; full-court camera for panel shots).",
+      "status": "STANDARD",
+      "source": "060 V2/V3 commits; frame-fit.mts"
+    },
+    {
+      "id": "av-voice-first",
+      "norm": "Voice-first mix: music clearly under the voice (>= 12 dB while speaking; mix v7 ~21 dB).",
+      "status": "OWNER_RULE",
+      "source": "COMMON.md; 12-lessons-rejected.md",
+      "check": "K-MUSIC-LOUD"
+    }
+  ]
+}

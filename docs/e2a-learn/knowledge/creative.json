@@ -1,0 +1,68 @@
+{
+  "schema": "e2a.knowledge.creative/v1",
+  "version": "1.0.0",
+  "generated": "2026-12-21",
+  "source": "tools/learn_knowledge/knowledge_src.py",
+  "items": [
+    {
+      "id": "cr-brand",
+      "pref": "Navy #0B1C3D, gold #C9A24D, deep gold #A9842F, white; red only for errors; Anton + Inter; 2026 E2A Sports Academy logo (never redraw, never the old white logo).",
+      "status": "OWNER_RULE",
+      "source": "CLAUDE.md rule 4"
+    },
+    {
+      "id": "cr-cite-by-title",
+      "pref": "Other videos are cited by title, never by number (SYS-11).",
+      "status": "OWNER_RULE",
+      "source": "owner 13 Dec (SYS-11), 020 V2 _voice.py comment"
+    },
+    {
+      "id": "cr-clarity-first",
+      "pref": "Clarity > framework: dynamic editing must improve tactical understanding, never obscure it; one tactical camera per idea, no gratuitous orbits.",
+      "status": "OWNER_RULE",
+      "source": "CLAUDE.md rule 6; 12-lessons-rejected.md"
+    },
+    {
+      "id": "cr-language",
+      "pref": "Videos in English (US spelling, SYS-10); talk to the owner in Spanish; no AI labels unless required.",
+      "status": "OWNER_RULE",
+      "source": "CLAUDE.md rule 9; SYS-10"
+    },
+    {
+      "id": "cr-mistake-correct",
+      "pref": "Mistake/correct comparisons show a REAL error from the same situation, each with MISTAKE #N and THE RIGHT WAY, both narrated; understandable without audio.",
+      "status": "OWNER_RULE",
+      "source": "V005 session brief (COMMON); QUALITY_RULES 9, 16; 053 V3"
+    },
+    {
+      "id": "cr-narration-matches-picture",
+      "pref": "Narration never contradicts the picture; graphics point at the player who actually does the action.",
+      "status": "OWNER_RULE",
+      "source": "V005 session brief (COMMON); 010 V6; 059 V3"
+    },
+    {
+      "id": "cr-no-formula",
+      "pref": "Content type -> framework; do not reuse the same hook/structure for every video.",
+      "status": "OWNER_RULE",
+      "source": "12-lessons-rejected.md (formula fatigue); CLAUDE.md rule 6"
+    },
+    {
+      "id": "cr-one-screen-one-focus",
+      "pref": "ONE SCREEN, ONE FOCUS: no split-screen or picture-in-picture during gameplay; one visual idea at a time; max 2 tactical overlays.",
+      "status": "OWNER_RULE",
+      "source": "V005 session brief (COMMON); CLAUDE.md rule 5 (visual standard)"
+    },
+    {
+      "id": "cr-positioning",
+      "pref": "E2A Learn positioning: \"Develop your Basketball IQ. Understand the game. Make better decisions.\" Two products only: LEARN and CERTIFICATIONS (internal evaluations, never official titles).",
+      "status": "OWNER_RULE",
+      "source": "V005 session brief (COMMON) (V005 brief)"
+    },
+    {
+      "id": "cr-principles-not-dogma",
+      "pref": "Present debatable variants as \"a common version; coaches adjust the details\"; avoid absolute claims.",
+      "status": "OWNER_CORRECTION",
+      "source": "CORRECTION_TRACKER.csv 001-01/02/04"
+    }
+  ]
+}

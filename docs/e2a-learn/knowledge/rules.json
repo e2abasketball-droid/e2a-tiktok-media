@@ -1,0 +1,148 @@
+{
+  "schema": "e2a.knowledge.rules/v1",
+  "version": "1.0.0",
+  "generated": "2026-12-21",
+  "source": "tools/learn_knowledge/knowledge_src.py",
+  "items": [
+    {
+      "id": "fiba-17-throw-in",
+      "topic": "Throw-in",
+      "article": "FIBA OBR 2024 Art. 17",
+      "status": "RULEBOOK",
+      "summary": "The thrower-in stands out of bounds at the designated spot, releases the ball within 5 seconds and may not touch it again until another player does; after a field goal the team may move along / pass along the end line.",
+      "used_in": [
+        "E2AL-005",
+        "E2AL-006",
+        "E2AL-019",
+        "E2AL-055"
+      ],
+      "nba_difference": "Same concept; NBA lets the inbounder run the end line after a made basket as well. REVIEW_REQUIRED (not live-verified).",
+      "note": "The inbounder walking behind the end line is legal: learn_qa B-CARRY reports it as info only (V2.1 fix).",
+      "source": "E2AL-019 V3 description (rules list); learn_qa.py B-CARRY regression"
+    },
+    {
+      "id": "fiba-24-dribble",
+      "topic": "Dribbling / illegal dribble (double dribble)",
+      "article": "FIBA OBR 2024 Art. 24",
+      "status": "RULEBOOK",
+      "summary": "A dribble ends when the player touches the ball with both hands simultaneously or lets it come to rest in one or both hands; he may not start a second dribble after that.",
+      "used_in": [
+        "E2AL-010",
+        "all lessons with ball handling"
+      ],
+      "nba_difference": "Same principle (NBA rule 10 sec. II). REVIEW_REQUIRED (not live-verified).",
+      "note": "Owner correction 010 V6: a 0.5 s two-hand gather followed by a new dribble is a double dribble on screen.",
+      "source": "E2AL-010 V6 ENTREGA; learn_qa_v3 B-DOUBLE-DRIBBLE"
+    },
+    {
+      "id": "fiba-25-travel",
+      "topic": "Travelling, gather step, pivot",
+      "article": "FIBA OBR 2024 Art. 25",
+      "status": "RULEBOOK",
+      "summary": "A player catching in motion may take two steps after the gather to stop, pass or shoot; to start a dribble the ball must leave the hand before the pivot foot is lifted. The house limits used by the kits: <= 1.2 m after a catch in motion before pass/shot, <= 1.9 m before the first dribble (QUALITY_RULES 11).",
+      "used_in": [
+        "all"
+      ],
+      "nba_difference": "NBA also allows a gather + two steps; details of the gather differ. REVIEW_REQUIRED (not live-verified).",
+      "source": "template/learn/QUALITY_RULES.md rules 2, 3, 11; learn_qa_v3 TH3 (FIBA art. 25)"
+    },
+    {
+      "id": "fiba-26-three-seconds",
+      "topic": "Three seconds (offense)",
+      "article": "FIBA OBR 2024 Art. 26",
+      "status": "RULEBOOK",
+      "summary": "An attacker may not remain more than 3 consecutive seconds in the opponents' restricted area (the lane) while his team controls a live ball in the frontcourt; exemptions while leaving the lane, while the ball is in the air on a shot, and the player who dribbles to shoot.",
+      "used_in": [
+        "E2AL-004",
+        "E2AL-011",
+        "E2AL-017",
+        "E2AL-029",
+        "E2AL-048"
+      ],
+      "nba_difference": "NBA also has DEFENSIVE three seconds (a defender may not stay in the lane > 3 s unless guarding an opponent within arm's length); FIBA has no defensive 3-second rule. Good for a \"FIBA vs NBA\" item. REVIEW_REQUIRED (coach wording).",
+      "note": "Rule used by learn_qa T-3SEC (front-court control, dribbler exempt, line margin, visible duration).",
+      "source": "template/learn/tools/learn_qa.py check_tact comment (FIBA art. 26)"
+    },
+    {
+      "id": "fiba-27-closely-guarded",
+      "topic": "Closely guarded player (5 seconds)",
+      "article": "FIBA OBR 2024 Art. 27",
+      "status": "RULEBOOK",
+      "summary": "A player holding the live ball who is actively guarded within 1 m must pass, shoot or dribble within 5 seconds.",
+      "used_in": [
+        "E2AL-019",
+        "press lessons"
+      ],
+      "nba_difference": "NBA applies 5 seconds only in specific situations (e.g. backing down in the frontcourt). REVIEW_REQUIRED (not live-verified).",
+      "source": "E2AL-019 V3 description_and_chapters metadata (rules list)"
+    },
+    {
+      "id": "fiba-28-eight-seconds",
+      "topic": "Eight seconds to the frontcourt",
+      "article": "FIBA OBR 2024 Art. 28",
+      "status": "RULEBOOK",
+      "summary": "The team in control must bring the ball into its frontcourt within 8 seconds.",
+      "used_in": [
+        "E2AL-005",
+        "E2AL-010",
+        "E2AL-018",
+        "E2AL-019",
+        "press lessons"
+      ],
+      "nba_difference": "NBA also uses 8 seconds. REVIEW_REQUIRED (not live-verified).",
+      "source": "E2AL-019 V3 rules list; press lesson scripts"
+    },
+    {
+      "id": "fiba-29-shot-clock",
+      "topic": "Shot clock 24 / 14 seconds",
+      "article": "FIBA OBR 2024 Art. 29/50",
+      "status": "RULEBOOK",
+      "summary": "24 seconds to shoot; reset to 14 in the frontcourt cases defined by the rules (e.g. offensive rebound after the ball touches the ring).",
+      "used_in": [
+        "general"
+      ],
+      "nba_difference": "NBA also uses 24 s with a 14 s reset on offensive rebounds. REVIEW_REQUIRED (not live-verified).",
+      "source": "rulebook (not cited in a master yet)"
+    },
+    {
+      "id": "fiba-30-backcourt",
+      "topic": "Ball returned to the backcourt",
+      "article": "FIBA OBR 2024 Art. 30",
+      "status": "RULEBOOK",
+      "summary": "A team in control in its frontcourt may not cause the ball to return to its backcourt and be first to touch it there.",
+      "used_in": [
+        "E2AL-005",
+        "E2AL-019",
+        "press lessons"
+      ],
+      "nba_difference": "Same principle. REVIEW_REQUIRED (not live-verified).",
+      "source": "E2AL-019 V3 rules list; 005 V5 (\"once the offense controls the ball... crossing into the frontcourt\")"
+    },
+    {
+      "id": "fiba-33-no-charge-semicircle",
+      "topic": "No-charge semicircle / restricted area",
+      "article": "FIBA OBR 2024 Art. 33.10",
+      "status": "RULEBOOK",
+      "summary": "A defender inside the no-charge semicircle (1.25 m radius) cannot draw an offensive foul on a penetrating player in the air. House rule built on it: the low man stops the ball BEFORE the restricted area (009 V6).",
+      "used_in": [
+        "E2AL-009",
+        "E2AL-004",
+        "E2AL-044"
+      ],
+      "nba_difference": "NBA restricted area arc is 4 ft (~1.22 m). REVIEW_REQUIRED (not live-verified).",
+      "source": "E2AL-009 V6 ENTREGA (low man before the restricted area); detectors.py TH restricted=1.25"
+    },
+    {
+      "id": "fiba-court",
+      "topic": "Court geometry used by every tool",
+      "article": "FIBA OBR 2024 Art. 2 (court)",
+      "status": "RULEBOOK",
+      "summary": "28 x 15 m; rim centre 1.575 m from the baseline; lane 4.9 m x 5.8 m; three-point line 6.75 m (6.60 m in the corners).",
+      "used_in": [
+        "all tools"
+      ],
+      "nba_difference": "NBA court 94 x 50 ft; three-point line 23 ft 9 in (22 ft in the corners); lane 16 ft wide.",
+      "source": "learn_qa.py constants (RIM, LANE_HALF 2.45, LANE_TOP 5.8, 15 x 28 m); court_svg.py"
+    }
+  ]
+}

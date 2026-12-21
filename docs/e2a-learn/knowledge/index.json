@@ -1,0 +1,1059 @@
+{
+  "schema": "e2a.knowledge.index/v1",
+  "version": "1.0.0",
+  "generated": "2026-12-21",
+  "files": {
+    "errors.json": {
+      "entries": 67,
+      "schema": "e2a.knowledge.errors/v1"
+    },
+    "rules.json": {
+      "entries": 10,
+      "schema": "e2a.knowledge.rules/v1"
+    },
+    "tactics.json": {
+      "entries": 25,
+      "schema": "e2a.knowledge.tactics/v1"
+    },
+    "creative.json": {
+      "entries": 10,
+      "schema": "e2a.knowledge.creative/v1"
+    },
+    "av_norms.json": {
+      "entries": 15,
+      "schema": "e2a.knowledge.av_norms/v1"
+    },
+    "systems.json": {
+      "entries": 13,
+      "schema": "e2a.knowledge.systems/v1"
+    },
+    "approved_examples.json": {
+      "entries": 7,
+      "schema": "e2a.knowledge.approved_examples/v1"
+    },
+    "methods.json": {
+      "entries": 7,
+      "schema": "e2a.knowledge.methods/v1"
+    },
+    "feedback.json": {
+      "entries": 0,
+      "schema": "e2a.knowledge.feedback/v1"
+    }
+  },
+  "counts": {
+    "errors": 67,
+    "errors_with_test": 53,
+    "errors_without_test": 14,
+    "knowledge_entries": 87,
+    "by_category": {
+      "ball_rules": 11,
+      "animation": 7,
+      "tactics": 17,
+      "narration": 6,
+      "editing": 6,
+      "captions": 5,
+      "audio": 9,
+      "process": 6
+    }
+  },
+  "entries": [
+    {
+      "id": "ERR-ANIM-ACCEL-SPIKE",
+      "file": "errors.json",
+      "title": "Kinematic spikes: direction reversal at running speed",
+      "category": "animation",
+      "has_test": true
+    },
+    {
+      "id": "ERR-ANIM-BODIES-OVERLAP",
+      "file": "errors.json",
+      "title": "Players run through each other / through a screener",
+      "category": "animation",
+      "has_test": true
+    },
+    {
+      "id": "ERR-ANIM-FOOT-SLIDE",
+      "file": "errors.json",
+      "title": "Foot slide / skating feet",
+      "category": "animation",
+      "has_test": true
+    },
+    {
+      "id": "ERR-ANIM-LEGS-LUNGE",
+      "file": "errors.json",
+      "title": "Legs: lunge / fall / spin (planted foot ~1 m behind the hips)",
+      "category": "animation",
+      "has_test": true
+    },
+    {
+      "id": "ERR-ANIM-OUT-OF-COURT",
+      "file": "errors.json",
+      "title": "Player runs behind the backboard / out of the useful court",
+      "category": "animation",
+      "has_test": true
+    },
+    {
+      "id": "ERR-ANIM-RUN-FACING",
+      "file": "errors.json",
+      "title": "Runs facing the travel direction instead of the ball (180 deg turns on slides)",
+      "category": "animation",
+      "has_test": false
+    },
+    {
+      "id": "ERR-ANIM-STANCE-SHUFFLE",
+      "file": "errors.json",
+      "title": "Defenders rock in place (\"alive shuffle\") after arriving",
+      "category": "animation",
+      "has_test": true
+    },
+    {
+      "id": "ERR-AV-BEEP-IN-TAKE",
+      "file": "errors.json",
+      "title": "Beep / harmonic burst inside the TTS take",
+      "category": "audio",
+      "has_test": true
+    },
+    {
+      "id": "ERR-AV-BOUNCE-SFX",
+      "file": "errors.json",
+      "title": "Ball-bounce / sneaker sound effects",
+      "category": "audio",
+      "has_test": true
+    },
+    {
+      "id": "ERR-AV-CLIPPED-ONSET",
+      "file": "errors.json",
+      "title": "Clipped word onsets after a splice",
+      "category": "audio",
+      "has_test": true
+    },
+    {
+      "id": "ERR-AV-INTRO-DROPOUT",
+      "file": "errors.json",
+      "title": "Mix dropout in the intro (A-DROPOUT)",
+      "category": "audio",
+      "has_test": true
+    },
+    {
+      "id": "ERR-AV-LOUDNESS",
+      "file": "errors.json",
+      "title": "Loudness off the norm (legacy -16 LUFS or hot masters)",
+      "category": "audio",
+      "has_test": true
+    },
+    {
+      "id": "ERR-AV-MUSIC-TOO-LOUD",
+      "file": "errors.json",
+      "title": "Music too loud under the narration",
+      "category": "audio",
+      "has_test": true
+    },
+    {
+      "id": "ERR-AV-OUTRO",
+      "file": "errors.json",
+      "title": "Non-standard spoken outro (long pause \"E2A ... Learn\", before the end card, duplicated)",
+      "category": "audio",
+      "has_test": true
+    },
+    {
+      "id": "ERR-AV-SCRIPT-RESTART",
+      "file": "errors.json",
+      "title": "TTS restarted the script unnoticed (alignment is not proof)",
+      "category": "audio",
+      "has_test": true
+    },
+    {
+      "id": "ERR-AV-SPLICE-REMNANT",
+      "file": "errors.json",
+      "title": "Word remnants at voice splices (\"Th..\", \"O..\")",
+      "category": "audio",
+      "has_test": true
+    },
+    {
+      "id": "ERR-BALL-CARRY",
+      "file": "errors.json",
+      "title": "Moving with the ball without dribbling (carry / travel)",
+      "category": "ball_rules",
+      "has_test": true
+    },
+    {
+      "id": "ERR-BALL-DOUBLE-DRIBBLE",
+      "file": "errors.json",
+      "title": "Double dribble on screen (pick up, then dribble again)",
+      "category": "ball_rules",
+      "has_test": true
+    },
+    {
+      "id": "ERR-BALL-DRIBBLE-ON-CATCH",
+      "file": "errors.json",
+      "title": "Dribble starts on the catch frame (ball escapes the hands)",
+      "category": "ball_rules",
+      "has_test": true
+    },
+    {
+      "id": "ERR-BALL-FLOAT",
+      "file": "errors.json",
+      "title": "Floating ball (rebound or pass hangs in the air, never reaches the hands)",
+      "category": "ball_rules",
+      "has_test": true
+    },
+    {
+      "id": "ERR-BALL-LAYUP-STEPS",
+      "file": "errors.json",
+      "title": "Too many steps from the gather to the layup",
+      "category": "ball_rules",
+      "has_test": true
+    },
+    {
+      "id": "ERR-BALL-PASS-APEX",
+      "file": "errors.json",
+      "title": "Passes too high / floating lobs (SYS-2)",
+      "category": "ball_rules",
+      "has_test": true
+    },
+    {
+      "id": "ERR-BALL-PASS-THROUGH-BODY",
+      "file": "errors.json",
+      "title": "Pass through a body (teammate, screener or defender)",
+      "category": "ball_rules",
+      "has_test": true
+    },
+    {
+      "id": "ERR-BALL-RUN-BEFORE-PASS",
+      "file": "errors.json",
+      "title": "Passer starts the cut before releasing the pass",
+      "category": "ball_rules",
+      "has_test": true
+    },
+    {
+      "id": "ERR-BALL-SNAP-TO-HANDS",
+      "file": "errors.json",
+      "title": "Ball snaps into the hands / ball through the torso on a catch",
+      "category": "ball_rules",
+      "has_test": false
+    },
+    {
+      "id": "ERR-CAPTION-COVERS-ACTION",
+      "file": "errors.json",
+      "title": "Caption covers the ball / ball carrier (SYS-3)",
+      "category": "captions",
+      "has_test": false
+    },
+    {
+      "id": "ERR-CAPTION-DESYNC",
+      "file": "errors.json",
+      "title": "Caption early (spoiler) or late; anchors on the first occurrence",
+      "category": "captions",
+      "has_test": true
+    },
+    {
+      "id": "ERR-CAPTION-OVERLAP",
+      "file": "errors.json",
+      "title": "Captions / labels overlap each other",
+      "category": "captions",
+      "has_test": true
+    },
+    {
+      "id": "ERR-CAPTION-SHORT",
+      "file": "errors.json",
+      "title": "Caption on screen too short to read (SYS-7)",
+      "category": "captions",
+      "has_test": true
+    },
+    {
+      "id": "ERR-EDIT-AV-LENGTH",
+      "file": "errors.json",
+      "title": "Audio and video lengths differ (render cut short)",
+      "category": "editing",
+      "has_test": true
+    },
+    {
+      "id": "ERR-EDIT-CAMERA-CUTS-PLAYERS",
+      "file": "errors.json",
+      "title": "Camera frames cut players / corners (SYS-9)",
+      "category": "editing",
+      "has_test": false
+    },
+    {
+      "id": "ERR-EDIT-FIX-NOT-PROPAGATED",
+      "file": "errors.json",
+      "title": "Fix applied to one scene but not to every shot that reuses the play",
+      "category": "editing",
+      "has_test": true
+    },
+    {
+      "id": "ERR-EDIT-FLOOR-FLICKER",
+      "file": "errors.json",
+      "title": "Floor graphics flicker",
+      "category": "editing",
+      "has_test": false
+    },
+    {
+      "id": "ERR-EDIT-FREEZE-REMAP",
+      "file": "errors.json",
+      "title": "Long frozen shot from a bad remap",
+      "category": "editing",
+      "has_test": true
+    },
+    {
+      "id": "ERR-EDIT-MISTAKE-NO-FIX",
+      "file": "errors.json",
+      "title": "Common mistake shown without its spoken fix / without THE RIGHT WAY",
+      "category": "narration",
+      "has_test": true
+    },
+    {
+      "id": "ERR-EDIT-SAME-ANIMATION",
+      "file": "errors.json",
+      "title": "Mistake vs correct comparison uses the same (or a reused) animation",
+      "category": "narration",
+      "has_test": true
+    },
+    {
+      "id": "ERR-EDIT-SILENCE-LONG",
+      "file": "errors.json",
+      "title": "Long stretches without voice",
+      "category": "editing",
+      "has_test": true
+    },
+    {
+      "id": "ERR-NARR-CONTRADICTS-PICTURE",
+      "file": "errors.json",
+      "title": "Narration or graphic contradicts the picture",
+      "category": "narration",
+      "has_test": true
+    },
+    {
+      "id": "ERR-NARR-OVERSTATED",
+      "file": "errors.json",
+      "title": "Overstated / absolute claims (\"the only rotation\", \"cannot cover three\")",
+      "category": "narration",
+      "has_test": true
+    },
+    {
+      "id": "ERR-PROC-LFS-BUDGET",
+      "file": "errors.json",
+      "title": "Masters pushed through Git LFS (budget exhausted)",
+      "category": "process",
+      "has_test": false
+    },
+    {
+      "id": "ERR-PROC-REGENERATE-VOICE",
+      "file": "errors.json",
+      "title": "Regenerating voice for a re-edit / trial",
+      "category": "process",
+      "has_test": false
+    },
+    {
+      "id": "ERR-PROC-SCRIBE-EARLY",
+      "file": "errors.json",
+      "title": "STT started before the TTS finished (charged twice / wrong file)",
+      "category": "process",
+      "has_test": false
+    },
+    {
+      "id": "ERR-PROC-SHA-C2PA",
+      "file": "errors.json",
+      "title": "False sha256 mismatch after copying to the project folder",
+      "category": "process",
+      "has_test": false
+    },
+    {
+      "id": "ERR-PROC-STALE-REGISTRY",
+      "file": "errors.json",
+      "title": "Registry / resources pointing at superseded versions",
+      "category": "process",
+      "has_test": false
+    },
+    {
+      "id": "ERR-PROC-TOOL-SILENT-ZERO",
+      "file": "errors.json",
+      "title": "QC tool returns 0 silently when its inputs are missing",
+      "category": "process",
+      "has_test": true
+    },
+    {
+      "id": "ERR-RULE-3SEC",
+      "file": "errors.json",
+      "title": "Offensive 3-second violation on screen",
+      "category": "ball_rules",
+      "has_test": true
+    },
+    {
+      "id": "ERR-RULE-SHOOTER-NOT-READY",
+      "file": "errors.json",
+      "title": "Shooter catches with his back to the rim and shoots turning / running",
+      "category": "ball_rules",
+      "has_test": true
+    },
+    {
+      "id": "ERR-SRT-LIMITS",
+      "file": "errors.json",
+      "title": "SRT cues too long / too short / too many lines (SYS-6)",
+      "category": "captions",
+      "has_test": true
+    },
+    {
+      "id": "ERR-TACT-3V2-SPACING",
+      "file": "errors.json",
+      "title": "3 v 2 spacing: both helpers outside in similar spots",
+      "category": "tactics",
+      "has_test": true
+    },
+    {
+      "id": "ERR-TACT-CORNER-EMPTY",
+      "file": "errors.json",
+      "title": "Corner left empty on penetration",
+      "category": "tactics",
+      "has_test": true
+    },
+    {
+      "id": "ERR-TACT-CUT-DRIVER-PATH",
+      "file": "errors.json",
+      "title": "Cut takes the driver's path (baseline cut on a baseline drive)",
+      "category": "tactics",
+      "has_test": true
+    },
+    {
+      "id": "ERR-TACT-DEFENDER-EARLY",
+      "file": "errors.json",
+      "title": "Rotating defender arrives before the pass (rotation makes no sense)",
+      "category": "tactics",
+      "has_test": false
+    },
+    {
+      "id": "ERR-TACT-DRIVE-NO-HELP",
+      "file": "errors.json",
+      "title": "Drive with nobody between ball and rim",
+      "category": "tactics",
+      "has_test": true
+    },
+    {
+      "id": "ERR-TACT-DRIVE-STATIC",
+      "file": "errors.json",
+      "title": "Off-ball players static on a drive",
+      "category": "tactics",
+      "has_test": true
+    },
+    {
+      "id": "ERR-TACT-DROP-COVERAGE",
+      "file": "errors.json",
+      "title": "Drop coverage leaves the roller open (big steps up)",
+      "category": "tactics",
+      "has_test": false
+    },
+    {
+      "id": "ERR-TACT-HANDOFF-MECHANICS",
+      "file": "errors.json",
+      "title": "Hand-off mechanics (sell down, chase, switch, fake)",
+      "category": "tactics",
+      "has_test": true
+    },
+    {
+      "id": "ERR-TACT-HELP-COMMIT",
+      "file": "errors.json",
+      "title": "Gap defender commits and abandons the nearest pass",
+      "category": "tactics",
+      "has_test": true
+    },
+    {
+      "id": "ERR-TACT-LOWMAN-LATE",
+      "file": "errors.json",
+      "title": "Help waits under the rim (low man too late)",
+      "category": "tactics",
+      "has_test": true
+    },
+    {
+      "id": "ERR-TACT-NOT-GOAL-SIDE",
+      "file": "errors.json",
+      "title": "Recovery / switch ends on the wrong side of the attacker",
+      "category": "tactics",
+      "has_test": true
+    },
+    {
+      "id": "ERR-TACT-SAME-SPOT",
+      "file": "errors.json",
+      "title": "Two attackers on the same spot (post must be high at the elbow)",
+      "category": "tactics",
+      "has_test": true
+    },
+    {
+      "id": "ERR-TACT-SCREEN-NO-ADVANTAGE",
+      "file": "errors.json",
+      "title": "Screens that do not create a credible advantage (moving screen / no body)",
+      "category": "tactics",
+      "has_test": true
+    },
+    {
+      "id": "ERR-TACT-SCREENER-OPENS-WRONG",
+      "file": "errors.json",
+      "title": "After the screen the screener opens toward the drive",
+      "category": "tactics",
+      "has_test": true
+    },
+    {
+      "id": "ERR-TACT-SHORT-CORNER",
+      "file": "errors.json",
+      "title": "Short-corner rotation: the corner defender leaves his shooter",
+      "category": "tactics",
+      "has_test": true
+    },
+    {
+      "id": "ERR-TACT-XOUT",
+      "file": "errors.json",
+      "title": "X-out / rotation after help done wrong",
+      "category": "tactics",
+      "has_test": false
+    },
+    {
+      "id": "ERR-TACT-ZONE-DEPTH",
+      "file": "errors.json",
+      "title": "Zone/matchup top defenders sink too low following cutters",
+      "category": "tactics",
+      "has_test": false
+    },
+    {
+      "id": "ERR-TEXT-SPELLING",
+      "file": "errors.json",
+      "title": "UK spelling in captions/SRT (SYS-10 = US spelling)",
+      "category": "narration",
+      "has_test": true
+    },
+    {
+      "id": "ERR-TEXT-XREF",
+      "file": "errors.json",
+      "title": "Other videos cited by number (\"In lesson sixteen\", \"E2AL-022\")",
+      "category": "narration",
+      "has_test": true
+    },
+    {
+      "id": "fiba-17-throw-in",
+      "file": "rules.json",
+      "title": "Throw-in",
+      "category": "rules"
+    },
+    {
+      "id": "fiba-24-dribble",
+      "file": "rules.json",
+      "title": "Dribbling / illegal dribble (double dribble)",
+      "category": "rules"
+    },
+    {
+      "id": "fiba-25-travel",
+      "file": "rules.json",
+      "title": "Travelling, gather step, pivot",
+      "category": "rules"
+    },
+    {
+      "id": "fiba-26-three-seconds",
+      "file": "rules.json",
+      "title": "Three seconds (offense)",
+      "category": "rules"
+    },
+    {
+      "id": "fiba-27-closely-guarded",
+      "file": "rules.json",
+      "title": "Closely guarded player (5 seconds)",
+      "category": "rules"
+    },
+    {
+      "id": "fiba-28-eight-seconds",
+      "file": "rules.json",
+      "title": "Eight seconds to the frontcourt",
+      "category": "rules"
+    },
+    {
+      "id": "fiba-29-shot-clock",
+      "file": "rules.json",
+      "title": "Shot clock 24 / 14 seconds",
+      "category": "rules"
+    },
+    {
+      "id": "fiba-30-backcourt",
+      "file": "rules.json",
+      "title": "Ball returned to the backcourt",
+      "category": "rules"
+    },
+    {
+      "id": "fiba-33-no-charge-semicircle",
+      "file": "rules.json",
+      "title": "No-charge semicircle / restricted area",
+      "category": "rules"
+    },
+    {
+      "id": "fiba-court",
+      "file": "rules.json",
+      "title": "Court geometry used by every tool",
+      "category": "rules"
+    },
+    {
+      "id": "tac-corners-occupied",
+      "file": "tactics.json",
+      "title": "Corners stay occupied on penetration; if a corner leaves, the nearest wing drops and fills it. \"A corner never stays empty.\"",
+      "category": "tactics"
+    },
+    {
+      "id": "tac-offball-adjust",
+      "file": "tactics.json",
+      "title": "Off-ball players adjust on drives: the weak-side wing slides up behind a middle drive; nobody stays static.",
+      "category": "tactics"
+    },
+    {
+      "id": "tac-cut-not-driver-path",
+      "file": "tactics.json",
+      "title": "Cuts never take the driver's path. Baseline drive: no baseline cut; the corner rises into the middle (between the restricted-area arc and the free-throw line) behind the helper and the wing fills the corner. Baseline and middle drives must look different.",
+      "category": "tactics"
+    },
+    {
+      "id": "tac-cut-timing",
+      "file": "tactics.json",
+      "title": "Cut behind the help after the helper commits; cutting before the help arrives lets the defender go with you (015 Mistake #2). Refill the corner.",
+      "category": "tactics"
+    },
+    {
+      "id": "tac-low-man",
+      "file": "tactics.json",
+      "title": "The main help against any penetration is the LOW MAN: he reads early and stops the ball BEFORE the restricted area; he never waits under the rim. After helping he stays with the driver (no second effort).",
+      "category": "tactics"
+    },
+    {
+      "id": "tac-gap-stunt",
+      "file": "tactics.json",
+      "title": "The nearest (gap) defender only stunts (one quick step, hands up) and recovers; he never abandons the nearest pass. Stunt <= 2.6 m from his man at the pass.",
+      "category": "tactics"
+    },
+    {
+      "id": "tac-x-out",
+      "file": "tactics.json",
+      "title": "X-out after the low man helps: the high defender drops to the corner / to the low man's man, the beaten defender recovers to the open wing, the low man stays with the driver. Valid 3-player variant: top defender rotates to the wing and the beaten defender sprints to the top (009 V5 scene 4:21 marked correct by the owner).",
+      "category": "tactics"
+    },
+    {
+      "id": "tac-short-corner",
+      "file": "tactics.json",
+      "title": "Zone, corner -> short corner pass: the MIDDLE defender plays the ball, the low/corner defender stays with the corner shooter, the rim is never empty (2-1-2). In the 3-2: X4 out to the short corner, X3 rotates to the rim, X5 stays with the corner shooter. Never show the short corner as open when the baseline defender stays home (1-3-1 version B).",
+      "category": "tactics"
+    },
+    {
+      "id": "tac-high-post-defense",
+      "file": "tactics.json",
+      "title": "3-2 zone, ball to the high post: X1 closes the ball-receiver line during the pass, then pressures from the rim side (~0.9 m, between the high post and the rim); the wings close to the elbows ready to help; the low defenders stay home.",
+      "category": "tactics"
+    },
+    {
+      "id": "tac-3v2",
+      "file": "tactics.json",
+      "title": "3 v 2: the ball attacks the middle and forces a defender to stop it; one teammate wide in the corner, the other near the rim (low block, outside the lane). Two defenders, three problems: outside, inside and ball threat. Read the back defender: protects the rim -> corner; runs out -> inside; nobody stops the ball -> keep attacking.",
+      "category": "tactics"
+    },
+    {
+      "id": "tac-press-trailers",
+      "file": "tactics.json",
+      "title": "After a beaten trap the three defenders return as trailers behind the ball line and arrive after the pass (the rotation must make sense).",
+      "category": "tactics"
+    },
+    {
+      "id": "tac-press-gap-help",
+      "file": "tactics.json",
+      "title": "Full-court man press: the helper (D3) sits in the gap shifted toward the ball but always one step toward the basket relative to his man (1.1 m; 0.6 m with the ball far).",
+      "category": "tactics"
+    },
+    {
+      "id": "tac-screener-opens-away",
+      "file": "tactics.json",
+      "title": "After a ball screen the screener opens to the side the ball leaves (away from the drive), never toward the attack; the inbounder after screening pops back to the open side as the outlet.",
+      "category": "tactics"
+    },
+    {
+      "id": "tac-post-elbow",
+      "file": "tactics.json",
+      "title": "Attacking the 1-2-2: in the right spacing the post sits HIGH at the elbow while the runner occupies the short corner (two attackers never on the same spot).",
+      "category": "tactics"
+    },
+    {
+      "id": "tac-drop-coverage",
+      "file": "tactics.json",
+      "title": "Drop coverage: the big drops low (free-throw line) and stays between the ball and the roller; the pull-up is the window the defense gives.",
+      "category": "tactics"
+    },
+    {
+      "id": "tac-handoff",
+      "file": "tactics.json",
+      "title": "DHO defence: sell down backpedalling facing the ball; chase over goes straight through the gap between receiver and passer to the goal side; going under settles with defensive steps; on the switch the passer's defender drops to the rim side BEFORE the exchange; on a fake hand-off the defender who calls SWITCH commits and the passer keeps it.",
+      "category": "tactics"
+    },
+    {
+      "id": "tac-switch-goal-side",
+      "file": "tactics.json",
+      "title": "Off-ball screen and switch: the defender who takes the cutter slides inside the cut and ends on the ball-defence spot between him and the rim (1.15 m).",
+      "category": "tactics"
+    },
+    {
+      "id": "tac-reverse-mismatch",
+      "file": "tactics.json",
+      "title": "Pre-switch can still leave the reverse mismatch (big on a quick guard): close the lane before the drive, cushion and control on the ball, every off-ball defender one step into the gap, rotation anticipated so the kick-out is contested.",
+      "category": "tactics"
+    },
+    {
+      "id": "tac-zone-3-2-corners",
+      "file": "tactics.json",
+      "title": "The corners are the biggest weakness of the 3-2: after a high-post catch both side players drop to the corners; low defender runs out -> paint opens; stays -> corner three. Screening the low defender who owns the corner = one screen, two threats.",
+      "category": "tactics"
+    },
+    {
+      "id": "tac-zone-1-3-1-wing",
+      "file": "tactics.json",
+      "title": "1-3-1 corner rule: on a corner skip the near wing fakes help (stunt) and goes back, the baseline defender makes the real closeout; the weak wing protects the rim.",
+      "category": "tactics"
+    },
+    {
+      "id": "tac-matchup-top-floor",
+      "file": "tactics.json",
+      "title": "2-3 matchup: top defenders follow a cutter across, hand him off and go straight back up (never below y 4.6 off the ball); the back-line defender reads a baseline screen early and beats the runner to the corner.",
+      "category": "tactics"
+    },
+    {
+      "id": "tac-strong-side-help",
+      "file": "tactics.json",
+      "title": "Attacking closeouts example 3: see the strong-side helper and drive anyway; make him commit to the ball; his man in the corner stays open; kick to the corner. \"The drive created the help, and the pass created the shot.\"",
+      "category": "tactics"
+    },
+    {
+      "id": "tac-option-not-rule",
+      "file": "tactics.json",
+      "title": "Present alternative actions as options, not rules (badge OPTION · NOT A RULE), e.g. the wing-corner exchange with an indirect screen in 017.",
+      "category": "tactics"
+    },
+    {
+      "id": "tac-screens-credible",
+      "file": "tactics.json",
+      "title": "Screens are legal (stationary at contact), physical (defenders go around, slowed, never through) and create a visible advantage.",
+      "category": "tactics"
+    },
+    {
+      "id": "tac-ball-realism",
+      "file": "tactics.json",
+      "title": "Players dribble when moving with the ball; passes have coherent trajectories; defenders react. A good-looking animation that teaches something wrong is a failure.",
+      "category": "tactics"
+    },
+    {
+      "id": "cr-one-screen-one-focus",
+      "file": "creative.json",
+      "title": "ONE SCREEN, ONE FOCUS: no split-screen or picture-in-picture during gameplay; one visual idea at a time; max 2 tactical overlays.",
+      "category": "creative"
+    },
+    {
+      "id": "cr-clarity-first",
+      "file": "creative.json",
+      "title": "Clarity > framework: dynamic editing must improve tactical understanding, never obscure it; one tactical camera per idea, no gratuitous orbits.",
+      "category": "creative"
+    },
+    {
+      "id": "cr-mistake-correct",
+      "file": "creative.json",
+      "title": "Mistake/correct comparisons show a REAL error from the same situation, each with MISTAKE #N and THE RIGHT WAY, both narrated; understandable without audio.",
+      "category": "creative"
+    },
+    {
+      "id": "cr-narration-matches-picture",
+      "file": "creative.json",
+      "title": "Narration never contradicts the picture; graphics point at the player who actually does the action.",
+      "category": "creative"
+    },
+    {
+      "id": "cr-cite-by-title",
+      "file": "creative.json",
+      "title": "Other videos are cited by title, never by number (SYS-11).",
+      "category": "creative"
+    },
+    {
+      "id": "cr-brand",
+      "file": "creative.json",
+      "title": "Navy #0B1C3D, gold #C9A24D, deep gold #A9842F, white; red only for errors; Anton + Inter; 2026 E2A Sports Academy logo (never redraw, never the old white logo).",
+      "category": "creative"
+    },
+    {
+      "id": "cr-language",
+      "file": "creative.json",
+      "title": "Videos in English (US spelling, SYS-10); talk to the owner in Spanish; no AI labels unless required.",
+      "category": "creative"
+    },
+    {
+      "id": "cr-principles-not-dogma",
+      "file": "creative.json",
+      "title": "Present debatable variants as \"a common version; coaches adjust the details\"; avoid absolute claims.",
+      "category": "creative"
+    },
+    {
+      "id": "cr-no-formula",
+      "file": "creative.json",
+      "title": "Content type -> framework; do not reuse the same hook/structure for every video.",
+      "category": "creative"
+    },
+    {
+      "id": "cr-positioning",
+      "file": "creative.json",
+      "title": "E2A Learn positioning: \"Develop your Basketball IQ. Understand the game. Make better decisions.\" Two products only: LEARN and CERTIFICATIONS (internal evaluations, never official titles).",
+      "category": "creative"
+    },
+    {
+      "id": "av-loudness",
+      "file": "av_norms.json",
+      "title": "-14 LUFS integrated +-1 LU, true peak <= -1 dBTP; fixed gain + limiter, keep dynamics. Approved -16 videos are not re-rendered.",
+      "category": "av_norms"
+    },
+    {
+      "id": "av-voice-first",
+      "file": "av_norms.json",
+      "title": "Voice-first mix: music clearly under the voice (>= 12 dB while speaking; mix v7 ~21 dB).",
+      "category": "av_norms"
+    },
+    {
+      "id": "av-no-bounce",
+      "file": "av_norms.json",
+      "title": "Never any ball-bounce or sneaker sound (synthetic, sampled, baked in music).",
+      "category": "av_norms"
+    },
+    {
+      "id": "av-narrator",
+      "file": "av_norms.json",
+      "title": "Narrator Nathaniel (ElevenLabs 9rR45HW0vcBmpCbkc4m9, eleven_v4), one continuous take, no voice settings; re-edits reuse the take; patches = one patch take cut inside measured silences.",
+      "category": "av_norms"
+    },
+    {
+      "id": "av-outro",
+      "file": "av_norms.json",
+      "title": "Standard Learn outro = E2AL-001's line \"E2A Learn. More than a game.\" (template/public/learn/outro/e2a-learn-outro-ref.wav, outro_standard.py on branch vzmecj), starting when the end card is fully on screen (~0.18 s after), said once. Never generate a new outro.",
+      "category": "av_norms"
+    },
+    {
+      "id": "av-stt",
+      "file": "av_norms.json",
+      "title": "Real STT (Scribe) of every new audio part and of the master's last 10 s; TTS alignment is not proof.",
+      "category": "av_norms"
+    },
+    {
+      "id": "av-subtitles-style",
+      "file": "av_norms.json",
+      "title": "White minimal subtitles: no boxes, no karaoke.",
+      "category": "av_norms"
+    },
+    {
+      "id": "av-sys3",
+      "file": "av_norms.json",
+      "title": "SYS-3: captions never cover the ball or the ball carrier (caption_cover.place_captions).",
+      "category": "av_norms"
+    },
+    {
+      "id": "av-sys4-5",
+      "file": "av_norms.json",
+      "title": "SYS-4: bottom captions at bottom 112 px without touching the legend; SYS-5: caption sub-line bold 700 22 px in the original red #E5483A.",
+      "category": "av_norms"
+    },
+    {
+      "id": "av-sys6",
+      "file": "av_norms.json",
+      "title": "SYS-6: SRT <= 42 characters x 2 lines, cues 1.0-7.0 s, orphan tails merged.",
+      "category": "av_norms"
+    },
+    {
+      "id": "av-sys7",
+      "file": "av_norms.json",
+      "title": "SYS-7: every caption/point stays on screen >= words/3.3 + 0.6 s (extended up to the next item; otherwise shorter text).",
+      "category": "av_norms"
+    },
+    {
+      "id": "av-sys9",
+      "file": "av_norms.json",
+      "title": "SYS-9: framing keeps every relevant player in frame (frame-fit 0; full-court camera for panel shots).",
+      "category": "av_norms"
+    },
+    {
+      "id": "av-silence",
+      "file": "av_norms.json",
+      "title": "Reels: no silence > ~2.9 s. Learn: silences > 6 s are reported for an owner decision (policy pending: 68 cases).",
+      "category": "av_norms"
+    },
+    {
+      "id": "av-dropout",
+      "file": "av_norms.json",
+      "title": "No mix dropouts: the bed must cover narration pauses (A-DROPOUT); fix without touching the voice.",
+      "category": "av_norms"
+    },
+    {
+      "id": "av-format",
+      "file": "av_norms.json",
+      "title": "Learn masters 1920x1080, 30 fps, H.264 + AAC; > 500 MB split into .partNN + .sha256 in the project folder.",
+      "category": "av_norms"
+    },
+    {
+      "id": "sys-integration-branch",
+      "file": "systems.json",
+      "title": "Integration branch of all Learn tooling",
+      "category": "systems"
+    },
+    {
+      "id": "sys-episode-branches",
+      "file": "systems.json",
+      "title": "Per-episode source (plays.py, _gen, props, audio scripts) of the current versions",
+      "category": "systems"
+    },
+    {
+      "id": "sys-learn-qa",
+      "file": "systems.json",
+      "title": "Props QC scanner (43 + 20 detectors) + classifier + batch",
+      "category": "systems"
+    },
+    {
+      "id": "sys-k-detectors",
+      "file": "systems.json",
+      "title": "Prevention detectors added by the continuous learning system (K-codes), text lint, audio detectors",
+      "category": "systems"
+    },
+    {
+      "id": "sys-play-audits",
+      "file": "systems.json",
+      "title": "Play audits (2D)",
+      "category": "systems"
+    },
+    {
+      "id": "sys-3d-audits",
+      "file": "systems.json",
+      "title": "3D audits (tsx + v33 engine)",
+      "category": "systems"
+    },
+    {
+      "id": "sys-audio-tools",
+      "file": "systems.json",
+      "title": "Audio audits and fixes",
+      "category": "systems"
+    },
+    {
+      "id": "sys-masters-tools",
+      "file": "systems.json",
+      "title": "Master editing without full re-render",
+      "category": "systems"
+    },
+    {
+      "id": "sys-engine-flags",
+      "file": "systems.json",
+      "title": "Opt-in engine flags that fixed owner corrections",
+      "category": "systems"
+    },
+    {
+      "id": "sys-resources",
+      "file": "systems.json",
+      "title": "Lesson packs, diagrams, chapters",
+      "category": "systems"
+    },
+    {
+      "id": "sys-learn-unit",
+      "file": "systems.json",
+      "title": "One lesson -> educational unit (summary, concepts, glossary, diagrams, questions, catalog item)",
+      "category": "systems"
+    },
+    {
+      "id": "sys-lab",
+      "file": "systems.json",
+      "title": "Innovation Lab reusable tools (separate history)",
+      "category": "systems"
+    },
+    {
+      "id": "sys-project-folder",
+      "file": "systems.json",
+      "title": "Private deliverables (masters, renders, review packs)",
+      "category": "systems"
+    },
+    {
+      "id": "ex-001-outro",
+      "file": "approved_examples.json",
+      "title": "E2AL-001 V7 outro line \"E2A Learn. More than a game.\" (Nathaniel take of 001)",
+      "category": "approved_examples"
+    },
+    {
+      "id": "ex-009-v5-421",
+      "file": "approved_examples.json",
+      "title": "E2AL-009 V5 scene 4:21: 3-player help variant (top defender to the wing, beaten defender sprints to the top)",
+      "category": "approved_examples"
+    },
+    {
+      "id": "ex-006-v4-legs",
+      "file": "approved_examples.json",
+      "title": "E2AL-006 V4 leg quality level (v33legs residual: short crossover steps, 1-2 frame slides)",
+      "category": "approved_examples"
+    },
+    {
+      "id": "ex-015-v2-corner-stays",
+      "file": "approved_examples.json",
+      "title": "Corner that STAYS when staying is right (pin \"STAYS IN THE CORNER\")",
+      "category": "approved_examples"
+    },
+    {
+      "id": "ex-057-v3-short-corner",
+      "file": "approved_examples.json",
+      "title": "2-1-2 short corner: the middle plays the ball, the low stays in the corner",
+      "category": "approved_examples"
+    },
+    {
+      "id": "ex-019-v3-3v2",
+      "file": "approved_examples.json",
+      "title": "3 v 2 with corner + near-rim spacing and three reads of the back defender",
+      "category": "approved_examples"
+    },
+    {
+      "id": "ex-note",
+      "file": "approved_examples.json",
+      "title": "NO E2A Learn video is owner-approved for publication (21 Dec 2026). \"Corrected version\" = the thread applied the owner correction; it still needs the owner/coach review.",
+      "category": "approved_examples"
+    },
+    {
+      "id": "m-structure",
+      "file": "methods.json",
+      "title": "Masterclass structure: intro -> chapters (one idea each, chapter cards) -> common mistakes (MISTAKE #N / THE RIGHT WAY) -> three possessions at game speed and slow-motion replay -> key takeaways -> standard outro.",
+      "category": "methods"
+    },
+    {
+      "id": "m-drill-progression",
+      "file": "methods.json",
+      "title": "Drills in three stages: introductory -> decision making -> competitive / game situation, each with time and success criterion.",
+      "category": "methods"
+    },
+    {
+      "id": "m-read-options",
+      "file": "methods.json",
+      "title": "Teach reads as \"if the defender does A -> option 1; if B -> option 2\" with the play animated for each read (e.g. 014 V5 reads 1/2; 019 V3 three reads).",
+      "category": "methods"
+    },
+    {
+      "id": "m-one-start-many-answers",
+      "file": "methods.json",
+      "title": "Same start, several answers (\"ONE START · FIVE ANSWERS\") to show decision making, summarised in a final table.",
+      "category": "methods"
+    },
+    {
+      "id": "m-option-badge",
+      "file": "methods.json",
+      "title": "Mark alternatives with OPTION · NOT A RULE; show separation and spacing kept, and the new receiving options.",
+      "category": "methods"
+    },
+    {
+      "id": "m-questions-from-play",
+      "file": "methods.json",
+      "title": "Comprehension questions derive their answer from the play data (who ends open, who helps, where the pass goes); anything not derivable is flagged COACH_REVIEW.",
+      "category": "methods"
+    },
+    {
+      "id": "m-verdict-visual",
+      "file": "methods.json",
+      "title": "Verdict stamps large enough to understand without audio (red X MISTAKE, gold check CORRECT).",
+      "category": "methods"
+    }
+  ],
+  "commands": {
+    "build": "python3 tools/learn_knowledge/build.py",
+    "suite": "python3 tools/learn_knowledge/learn_knowledge.py suite",
+    "check": "python3 tools/learn_knowledge/learn_knowledge.py check <props.json|episode folder>",
+    "checklist": "python3 tools/learn_knowledge/learn_knowledge.py checklist --title \"...\" --topics zone,press",
+    "add_error": "python3 tools/learn_knowledge/learn_knowledge.py add-error --from correction.json"
+  }
+}

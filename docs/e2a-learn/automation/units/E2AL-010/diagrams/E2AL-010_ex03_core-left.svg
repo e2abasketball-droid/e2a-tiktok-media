@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 332 676" width="332" height="676" font-family="Inter, Arial, sans-serif">
+<defs><marker id="hg" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="5" orient="auto" viewBox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#C9A24D"/></marker><marker id="hw" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="5" orient="auto" viewBox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#FFFFFF"/></marker><marker id="hr" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="5" orient="auto" viewBox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#E5483A"/></marker></defs>
+<rect width="100%" height="100%" fill="#07142d"/>
+<text x="16" y="24" fill="#FFFFFF" font-size="14" font-weight="700">E2AL-010 · Individual Defensive Responsibilities</text>
+<rect x="16.0" y="50.0" width="300.0" height="560.0" fill="#0B1C3D" stroke="#8FA3C7" stroke-width="2"/>
+<line x1="16.0" y1="330.0" x2="316.0" y2="330.0" stroke="#8FA3C7" stroke-width="2"/>
+<circle cx="166.0" cy="330.0" r="36.0" fill="none" stroke="#8FA3C7" stroke-width="2"/>
+<rect x="117.0" y="494.0" width="98.0" height="116.0" fill="#13284f" stroke="#8FA3C7" stroke-width="2"/>
+<circle cx="166.0" cy="578.5" r="4.6" fill="none" stroke="#C9A24D" stroke-width="2.5"/>
+<line x1="34.0" y1="610.0" x2="34.0" y2="550.2" stroke="#8FA3C7" stroke-width="2"/>
+<line x1="298.0" y1="610.0" x2="298.0" y2="550.2" stroke="#8FA3C7" stroke-width="2"/>
+<path d="M 34.0 550.2 A 135.0 135.0 0 0 1 298.0 550.2" fill="none" stroke="#8FA3C7" stroke-width="2"/>
+<rect x="117.0" y="50.0" width="98.0" height="116.0" fill="#13284f" stroke="#8FA3C7" stroke-width="2"/>
+<circle cx="166.0" cy="81.5" r="4.6" fill="none" stroke="#C9A24D" stroke-width="2.5"/>
+<line x1="34.0" y1="50.0" x2="34.0" y2="109.8" stroke="#8FA3C7" stroke-width="2"/>
+<line x1="298.0" y1="50.0" x2="298.0" y2="109.8" stroke="#8FA3C7" stroke-width="2"/>
+<path d="M 34.0 109.8 A 135.0 135.0 0 0 0 298.0 109.8" fill="none" stroke="#8FA3C7" stroke-width="2"/>
+<path d="M 78.2 157.8 L 69.8 160.7 L 69.4 169.6 L 57.0 181.9 L 53.4 199.0 L 44.6 214.1 L 45.6 231.6 L 39.8 243.2 L 44.0 255.4" fill="none" stroke="#C9A24D" stroke-width="3" marker-end="url(#hg)"/>
+<path d="M 196.3 47.9 L 201.2 67.2 L 209.0 98.0 L 210.0 102.0" fill="none" stroke="#C9A24D" stroke-width="3" marker-end="url(#hg)"/>
+<path d="M 122.3 410.7 L 103.0 395.4 L 86.2 382.2" fill="none" stroke="#C9A24D" stroke-width="3" marker-end="url(#hg)"/>
+<path d="M 200.7 178.6 L 174.4 185.6 L 155.4 195.2 L 134.0 238.0 L 126.0 254.0" fill="none" stroke="#E5483A" stroke-width="3" marker-end="url(#hr)"/>
+<path d="M 97.0 179.2 L 77.2 189.6 L 69.2 217.6 L 65.2 240.0 L 64.0 247.0" fill="none" stroke="#E5483A" stroke-width="3" marker-end="url(#hr)"/>
+<path d="M 217.5 280.6 L 201.4 281.4 L 186.8 304.4 L 182.6 332.8 L 179.2 356.2 L 178.0 364.0" fill="none" stroke="#E5483A" stroke-width="3" marker-end="url(#hr)"/>
+<path d="M 91.8 272.0 L 78.8 261.8 L 54.8 277.2 L 54.0 278.0" fill="none" stroke="#E5483A" stroke-width="3" marker-end="url(#hr)"/>
+<path d="M 148.8 447.2 L 136.6 438.6 L 114.0 424.0" fill="none" stroke="#E5483A" stroke-width="3" marker-end="url(#hr)"/>
+<circle cx="238.2" cy="157.8" r="10" fill="#FFFFFF" stroke="#C9A24D" stroke-width="2.5"/>
+<text x="238.2" y="161.8" fill="#0B1C3D" font-size="12" font-weight="700" text-anchor="middle">1</text>
+<circle cx="84.0" cy="150.0" r="10" fill="#FFFFFF" stroke="#C9A24D" stroke-width="2.5"/>
+<text x="84.0" y="154.0" fill="#0B1C3D" font-size="12" font-weight="700" text-anchor="middle">2</text>
+<circle cx="94.0" cy="141.0" r="4.5" fill="#E8842A" stroke="#0B1C3D"/>
+<circle cx="172.0" cy="254.0" r="10" fill="#FFFFFF" stroke="#C9A24D" stroke-width="2.5"/>
+<text x="172.0" y="258.0" fill="#0B1C3D" font-size="12" font-weight="700" text-anchor="middle">3</text>
+<circle cx="193.0" cy="35.0" r="10" fill="#FFFFFF" stroke="#C9A24D" stroke-width="2.5"/>
+<text x="193.0" y="39.0" fill="#0B1C3D" font-size="12" font-weight="700" text-anchor="middle">4</text>
+<circle cx="134.0" cy="420.0" r="10" fill="#FFFFFF" stroke="#C9A24D" stroke-width="2.5"/>
+<text x="134.0" y="424.0" fill="#0B1C3D" font-size="12" font-weight="700" text-anchor="middle">5</text>
+<text x="215.2" y="179.8" fill="#E5483A" font-size="14" font-weight="800" text-anchor="middle">X1</text>
+<text x="110.2" y="177.2" fill="#E5483A" font-size="14" font-weight="800" text-anchor="middle">X2</text>
+<text x="228.2" y="285.0" fill="#E5483A" font-size="14" font-weight="800" text-anchor="middle">X3</text>
+<text x="100.4" y="283.8" fill="#E5483A" font-size="14" font-weight="800" text-anchor="middle">X4</text>
+<text x="157.0" y="458.0" fill="#E5483A" font-size="14" font-weight="800" text-anchor="middle">X5</text>
+<rect x="0" y="626" width="332" height="50" fill="#07142d"/><text x="10" y="641" fill="#C9A24D" font-size="11" font-weight="700">E2A LEARN</text><text x="80" y="641" fill="#FFFFFF" font-size="10">dribble · cut / move · help / rotation</text><text x="10" y="656" fill="#8FA3C7" font-size="9">Play "core-left" 1.4-4.9 s · shown at 1:13 of the E2AL-010</text><text x="10" y="668" fill="#8FA3C7" font-size="9">master · computed from play data · REVIEW_REQUIRED (coach)</text></svg>

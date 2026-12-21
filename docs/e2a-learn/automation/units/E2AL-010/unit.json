@@ -1,0 +1,1946 @@
+{
+  "schema": "e2a.learn.unit/v1",
+  "id": "E2AL-010",
+  "title": "The 2-2-1 Full Court Press",
+  "generated": "2026-12-21",
+  "status": "PENDING_HUMAN_REVIEW",
+  "status_note": "Built automatically from the props; texts are copied from the video, facts computed from play data. Tactical content REVIEW_REQUIRED (coach). Not approved for publication.",
+  "sources": {
+    "props": "010.json",
+    "video": "/mnt/project-files/E2A_LEARN/E2AL-010_221_PRESS/V6/E2AL-010_The-2-2-1-Full-Court-Press_16x9_1080p_master_V6.mp4",
+    "academy": "docs/e2a-learn/academy/academy.json (read from the V005 academy agent branch)"
+  },
+  "chapters": [
+    {
+      "n": 0,
+      "title": "Introduction",
+      "t": "0:00"
+    },
+    {
+      "n": 1,
+      "title": "Understanding the 2-2-1 Press",
+      "t": "0:11"
+    },
+    {
+      "n": 2,
+      "title": "Individual Defensive Responsibilities",
+      "t": "0:48"
+    },
+    {
+      "n": 3,
+      "title": "Controlling the First Line",
+      "t": "1:18"
+    },
+    {
+      "n": 4,
+      "title": "The Sideline Trap",
+      "t": "1:43"
+    },
+    {
+      "n": 5,
+      "title": "Rotations behind the Trap",
+      "t": "2:15"
+    },
+    {
+      "n": 6,
+      "title": "Reacting to Offensive Solutions",
+      "t": "2:46"
+    },
+    {
+      "n": 7,
+      "title": "Selective Trapping vs Constant Pressure",
+      "t": "3:31"
+    },
+    {
+      "n": 8,
+      "title": "Transition into Half-court Defense",
+      "t": "3:56"
+    },
+    {
+      "n": 9,
+      "title": "Common Mistakes",
+      "t": "4:22"
+    },
+    {
+      "n": 10,
+      "title": "When to Use the 2-2-1 Press",
+      "t": "5:04"
+    },
+    {
+      "n": 11,
+      "title": "Complete Game Situations",
+      "t": "5:26"
+    }
+  ],
+  "summary": [
+    {
+      "chapter": "Introduction",
+      "t": "0:00",
+      "key_sentences": [
+        "The two-two-one press.",
+        "Three lines, one job: slow the ball, push it to the sideline, and trap only when the trap is right."
+      ],
+      "on_screen": [
+        "THREE LINES · ONE JOB",
+        "SLOW IT · PUSH IT WIDE · TRAP WHEN IT IS RIGHT"
+      ]
+    },
+    {
+      "chapter": "Understanding the 2-2-1 Press",
+      "t": "0:11",
+      "key_sentences": [
+        "Two front-line defenders, D one and D two.",
+        "Two second-line defenders, D three and D four.",
+        "One safety, D five."
+      ],
+      "on_screen": [
+        "The goals: Control the ball, Force it wide, Protect the middle, Take time off the clock, Trap selectively, Stay balanced",
+        "NEITHER IS SAFER BY DEFINITION (both can trap in other spots · they ask different questions)"
+      ]
+    },
+    {
+      "chapter": "Individual Defensive Responsibilities",
+      "t": "0:48",
+      "key_sentences": [
+        "The front line.",
+        "D one and D two influence the first pass, contain the ball, protect the middle, and call the trap.",
+        "The second line."
+      ],
+      "on_screen": [
+        "Front line · D1 D2: Influence the first pass, Contain the ball, Protect the middle, Call the trap",
+        "Second line · D3 D4: Guard the lanes in between, Set the sideline trap, Shift on reversals, Close the middle",
+        "Safety · D5: No long passes, No easy baskets, Read · talk, Move up only with the ball",
+        "ONE SYSTEM · FIVE JOBS (the same rules on both sides of the floor)"
+      ]
+    },
+    {
+      "chapter": "Controlling the First Line",
+      "t": "1:18",
+      "key_sentences": [
+        "The front line sets up near the free-throw line, inside the receivers.",
+        "The catch is allowed.",
+        "The middle is not."
+      ],
+      "on_screen": [
+        "THE CATCH IS ALLOWED · THE MIDDLE IS NOT",
+        "PRESSURE WITHOUT REACHING",
+        "THE FRONT LINE MOVES TOGETHER",
+        "ONE PASS BEATS TWO DEFENDERS"
+      ]
+    },
+    {
+      "chapter": "The Sideline Trap",
+      "t": "1:43",
+      "key_sentences": [
+        "Up the sideline, D one stays on the inside hip.",
+        "Near half court, D three steps up and cuts off the sideline, D one closes from behind.",
+        "The trap arrives with the dribble."
+      ],
+      "on_screen": [
+        "THE TRAP ARRIVES WITH THE DRIBBLE",
+        "KNEES CLOSE · NO SPLIT · NO MIDDLE",
+        "HANDS UP · NO REACHING · NO CONTACT",
+        "8 SECONDS TO REACH THE FRONTCOURT (Source: FIBA OBR 2026 · Art. 28)",
+        "UP THE LINE: WIDE OPEN"
+      ]
+    },
+    {
+      "chapter": "Rotations behind the Trap",
+      "t": "2:15",
+      "key_sentences": [
+        "Behind the trap, three defenders guard the passes that hurt.",
+        "D two drops into the middle lane: the pass that beats any trap.",
+        "D four drops to the frontcourt middle: the diagonal pass and the weak side."
+      ],
+      "on_screen": [
+        "THE PASS BACK GOES AWAY FROM THE BASKET",
+        "BUT IT CAN REVERSE THE BALL (the whole press shifts with it)",
+        "Every pass, every job: Ball, Middle, Next pass, Basket"
+      ]
+    },
+    {
+      "chapter": "Reacting to Offensive Solutions",
+      "t": "2:46",
+      "key_sentences": [
+        "One: the safety pass back.",
+        "The front line sprints back up, the second line resets.",
+        "Contain, no trap."
+      ],
+      "on_screen": [
+        "SAFETY PASS BACK → RESET, CONTAIN",
+        "THE REVERSAL · D2 TAKES THE BALL",
+        "FRONT LINE SPRINTS BACK BELOW THE BALL",
+        "SUPPORT → SECOND TRAP  ·  NO SUPPORT → CONTAIN",
+        "SPRINT BACK",
+        "A SECOND TRAP NEEDS SUPPORT (without it, balance wins)"
+      ]
+    },
+    {
+      "chapter": "Selective Trapping vs Constant Pressure",
+      "t": "3:31",
+      "key_sentences": [
+        "You don't have to trap every ball handler.",
+        "Containment: slow the ball, push it wide, burn the clock, trap only a bad dribble.",
+        "Aggressive: trap every sideline catch, more risk, more turnovers."
+      ],
+      "on_screen": [
+        "How aggressive?: Your coaching goals, Your personnel, The opponent, The game situation",
+        "ONE DEFENDER AGAINST TWO"
+      ]
+    },
+    {
+      "chapter": "Transition into Half-court Defense",
+      "t": "3:56",
+      "key_sentences": [
+        "Ball past the second line, moving forward: the press is over.",
+        "Basket first.",
+        "Then stop the ball."
+      ],
+      "on_screen": [
+        "Recover: 1 · Basket, 2 · Stop the ball, 3 · Most dangerous player",
+        "THIS EXAMPLE: 2-2-1 → 2-3 ZONE (talk: ball · help · matched up)",
+        "OTHER TEAMS RECOVER TO MAN-TO-MAN",
+        "Stop pressing when: Foul trouble, Tired legs, The offense has solved it"
+      ]
+    },
+    {
+      "chapter": "Common Mistakes",
+      "t": "4:22",
+      "key_sentences": [
+        "One.",
+        "Front line too wide.",
+        "Fix: stay connected."
+      ],
+      "on_screen": [
+        "TOO WIDE",
+        "STAY CONNECTED",
+        "AN OPEN MIDDLE",
+        "SOMEONE ALWAYS OWNS IT",
+        "THE SECOND LINE TRAPS TOO EARLY",
+        "ARRIVE WITH THE DRIBBLE"
+      ]
+    },
+    {
+      "chapter": "When to Use the 2-2-1 Press",
+      "t": "5:04",
+      "key_sentences": [
+        "Use it to control tempo, disrupt the offense, burn shot clock, and pressure while staying balanced.",
+        "It punishes poor decisions and changes a game's rhythm.",
+        "The price: the middle, quick reversals and long passes beat it."
+      ],
+      "on_screen": [
+        "Use it to: Control the tempo, Disrupt the offense, Burn shot clock, Pressure, staying balanced, Punish poor decisions, Change the rhythm",
+        "The price: A player in the middle, Quick reversals, Long passes, Fatigue, Broken = outnumbered",
+        "NOT SAFER · NOT BETTER (a tool for the right moment)"
+      ]
+    },
+    {
+      "chapter": "Complete Game Situations",
+      "t": "5:26",
+      "key_sentences": [
+        "Possession one.",
+        "The ball goes wide.",
+        "D one and D three trap, D two reads the pass."
+      ],
+      "on_screen": [
+        "TURNOVER",
+        "THE BALL CROSSES LATE · THE 2-3 IS SET",
+        "SPRINT BACK · STOP THE BALL · RECOVER"
+      ]
+    }
+  ],
+  "key_concepts": [
+    {
+      "id": "press-traps-rotations",
+      "name": "Press traps and rotations",
+      "key_points": [
+        "Arrive with the catch, not before it",
+        "Trap only when the middle is covered",
+        "When the press is broken, sprint back: basket, ball, most dangerous player"
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "gap",
+      "term": "Gap (gap help)",
+      "definition": "The space between two offensive players (or two zone defenders). Gap help: a defender steps into the driving lane from the gap and recovers to his man.",
+      "status": "REVIEW_REQUIRED (coach)",
+      "evidence": "linked to episode"
+    },
+    {
+      "id": "help-side",
+      "term": "Help side / weak side",
+      "definition": "The half of the floor away from the ball. Weak-side defenders sink toward the middle to help; weak-side attackers relocate and cut.",
+      "status": "REVIEW_REQUIRED (coach)",
+      "evidence": "linked to episode"
+    },
+    {
+      "id": "ball-side",
+      "term": "Ball side / strong side",
+      "definition": "The half of the floor where the ball is. Zone and man defenders shift toward it; the offense loads or empties it to create advantages.",
+      "status": "REVIEW_REQUIRED (coach)",
+      "evidence": "linked to episode"
+    },
+    {
+      "id": "rotation",
+      "term": "Rotation",
+      "definition": "The chain of defensive movements after help: each defender takes the next most dangerous player so that the helper's man is covered.",
+      "status": "REVIEW_REQUIRED (coach)",
+      "evidence": "linked to episode"
+    },
+    {
+      "id": "corner",
+      "term": "Corner",
+      "definition": "The area where the baseline meets the sideline: the shortest three, and the best place to trap.",
+      "status": "REVIEW_REQUIRED (coach)",
+      "evidence": "said in narration"
+    },
+    {
+      "id": "ball-reversal",
+      "term": "Ball reversal",
+      "definition": "Moving the ball from one side of the floor to the other to make the defense shift and find the weak side.",
+      "status": "REVIEW_REQUIRED (coach)",
+      "evidence": "linked to episode"
+    },
+    {
+      "id": "trap",
+      "term": "Trap",
+      "definition": "Two defenders close on the ball handler together, knee to knee, to force a bad pass or a turnover, usually using the sideline, the corner or the half-court line.",
+      "status": "REVIEW_REQUIRED (coach)",
+      "evidence": "said in narration"
+    },
+    {
+      "id": "safety",
+      "term": "Safety",
+      "definition": "The player who stays back behind the play. In a press, the deepest defender, deeper than the deepest attacker so nothing goes over the top; on offense, the safety outlet behind a drive.",
+      "status": "REVIEW_REQUIRED (coach)",
+      "evidence": "said in narration"
+    },
+    {
+      "id": "inbound",
+      "term": "Inbound",
+      "definition": "Putting the ball into play from out of bounds; against presses the inbounder becomes a fifth attacker once he steps in.",
+      "status": "REVIEW_REQUIRED (coach)",
+      "evidence": "said in narration"
+    }
+  ],
+  "examples": [
+    {
+      "id": "E2AL-010-EX01",
+      "chapter": "Introduction",
+      "master_time": "0:00",
+      "master_t": 0.0,
+      "play": "core",
+      "play_window": [
+        0.0,
+        5.88
+      ],
+      "full_court": true,
+      "verdict": null,
+      "what_happens": "4 passes to 1; 1 dribbles 5.6 m; 5 moves 5.9 m without the ball; 4 moves 3.5 m without the ball; X2 rotates 6.1 m; X4 rotates 4.9 m",
+      "diagram": "diagrams/E2AL-010_ex01_core.svg",
+      "facts": {
+        "passes": [
+          [
+            "O4",
+            "O1",
+            1.0
+          ]
+        ],
+        "dribbles": [
+          [
+            "O1",
+            2.28,
+            5.6
+          ]
+        ],
+        "cuts": [
+          [
+            "O4",
+            3.5
+          ],
+          [
+            "O5",
+            5.9
+          ]
+        ],
+        "rotations": [
+          [
+            "X1",
+            4.4
+          ],
+          [
+            "X2",
+            6.1
+          ],
+          [
+            "X3",
+            2.4
+          ],
+          [
+            "X4",
+            4.9
+          ],
+          [
+            "X5",
+            3.3
+          ]
+        ]
+      }
+    },
+    {
+      "id": "E2AL-010-EX02",
+      "chapter": "Understanding the 2-2-1 Press",
+      "master_time": "0:29",
+      "master_t": 29.32,
+      "play": "core",
+      "play_window": [
+        5.08,
+        7.28
+      ],
+      "full_court": true,
+      "verdict": null,
+      "what_happens": "set-up / positions only",
+      "diagram": "diagrams/E2AL-010_ex02_core.svg",
+      "facts": {}
+    },
+    {
+      "id": "E2AL-010-EX03",
+      "chapter": "Individual Defensive Responsibilities",
+      "master_time": "1:13",
+      "master_t": 73.12,
+      "play": "core-left",
+      "play_window": [
+        1.4,
+        4.93
+      ],
+      "full_court": true,
+      "verdict": null,
+      "what_happens": "2 dribbles 5.6 m; 4 moves 3.5 m without the ball; 5 moves 3.0 m without the ball; X1 rotates 6.0 m; X3 rotates 4.9 m",
+      "diagram": "diagrams/E2AL-010_ex03_core-left.svg",
+      "facts": {
+        "dribbles": [
+          [
+            "O2",
+            2.33,
+            5.6
+          ]
+        ],
+        "cuts": [
+          [
+            "O4",
+            3.5
+          ],
+          [
+            "O5",
+            3.0
+          ]
+        ],
+        "rotations": [
+          [
+            "X1",
+            6.0
+          ],
+          [
+            "X2",
+            4.4
+          ],
+          [
+            "X3",
+            4.9
+          ],
+          [
+            "X4",
+            2.3
+          ],
+          [
+            "X5",
+            2.6
+          ]
+        ]
+      }
+    },
+    {
+      "id": "E2AL-010-EX04",
+      "chapter": "Controlling the First Line",
+      "master_time": "1:36",
+      "master_t": 96.57,
+      "play": "chase-bad",
+      "play_window": [
+        1.63,
+        5.65
+      ],
+      "full_court": true,
+      "verdict": null,
+      "what_happens": "1 passes to 3; 3 dribbles 2.1 m; 4 moves 3.4 m without the ball; X1 rotates 6.5 m; X2 rotates 5.7 m",
+      "diagram": "diagrams/E2AL-010_ex04_chase-bad.svg",
+      "facts": {
+        "passes": [
+          [
+            "O1",
+            "O3",
+            2.98
+          ]
+        ],
+        "dribbles": [
+          [
+            "O3",
+            3.88,
+            2.1
+          ]
+        ],
+        "cuts": [
+          [
+            "O4",
+            3.4
+          ]
+        ],
+        "rotations": [
+          [
+            "X1",
+            6.5
+          ],
+          [
+            "X2",
+            5.7
+          ],
+          [
+            "X3",
+            2.9
+          ],
+          [
+            "X4",
+            4.3
+          ]
+        ]
+      }
+    },
+    {
+      "id": "E2AL-010-EX05",
+      "chapter": "The Sideline Trap",
+      "master_time": "2:10",
+      "master_t": 130.82,
+      "play": "early-bad",
+      "play_window": [
+        1.83,
+        6.1
+      ],
+      "full_court": true,
+      "verdict": null,
+      "what_happens": "1 passes to 5; 1 dribbles 1.4 m; 5 dribbles 4.0 m; 5 moves 9.6 m without the ball; 4 moves 3.1 m without the ball; X1 rotates 5.0 m; X4 rotates 4.4 m",
+      "diagram": "diagrams/E2AL-010_ex05_early-bad.svg",
+      "facts": {
+        "passes": [
+          [
+            "O1",
+            "O5",
+            3.88
+          ]
+        ],
+        "dribbles": [
+          [
+            "O1",
+            2.28,
+            1.4
+          ],
+          [
+            "O5",
+            4.91,
+            4.0
+          ]
+        ],
+        "cuts": [
+          [
+            "O4",
+            3.1
+          ],
+          [
+            "O2",
+            1.8
+          ],
+          [
+            "O5",
+            9.6
+          ]
+        ],
+        "rotations": [
+          [
+            "X1",
+            5.0
+          ],
+          [
+            "X2",
+            2.8
+          ],
+          [
+            "X3",
+            1.8
+          ],
+          [
+            "X4",
+            4.4
+          ],
+          [
+            "X5",
+            4.1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "E2AL-010-EX06",
+      "chapter": "Reacting to Offensive Solutions",
+      "master_time": "2:54",
+      "master_t": 174.49,
+      "play": "s2-reverse",
+      "play_window": [
+        6.44,
+        12.53
+      ],
+      "full_court": true,
+      "verdict": null,
+      "what_happens": "4 passes to 2; 5 moves 7.6 m without the ball; 1 moves 3.8 m without the ball; X2 rotates 4.8 m; X1 rotates 4.7 m",
+      "diagram": "diagrams/E2AL-010_ex06_s2-reverse.svg",
+      "facts": {
+        "passes": [
+          [
+            "O4",
+            "O2",
+            7.64
+          ]
+        ],
+        "cuts": [
+          [
+            "O1",
+            3.8
+          ],
+          [
+            "O5",
+            7.6
+          ]
+        ],
+        "rotations": [
+          [
+            "X1",
+            4.7
+          ],
+          [
+            "X2",
+            4.8
+          ],
+          [
+            "X3",
+            2.5
+          ],
+          [
+            "X4",
+            4.7
+          ],
+          [
+            "X5",
+            1.6
+          ]
+        ]
+      }
+    },
+    {
+      "id": "E2AL-010-EX07",
+      "chapter": "Selective Trapping vs Constant Pressure",
+      "master_time": "3:31",
+      "master_t": 211.19,
+      "play": "contain",
+      "play_window": [
+        1.0,
+        6.23
+      ],
+      "full_court": true,
+      "verdict": null,
+      "what_happens": "4 passes to 1; 1 dribbles 5.1 m; 4 moves 3.5 m without the ball; 2 moves 2.0 m without the ball; X2 rotates 4.4 m; X1 rotates 3.9 m",
+      "diagram": "diagrams/E2AL-010_ex07_contain.svg",
+      "facts": {
+        "passes": [
+          [
+            "O4",
+            "O1",
+            1.0
+          ]
+        ],
+        "dribbles": [
+          [
+            "O1",
+            2.33,
+            5.1
+          ]
+        ],
+        "cuts": [
+          [
+            "O4",
+            3.5
+          ],
+          [
+            "O2",
+            2.0
+          ],
+          [
+            "O3",
+            2.0
+          ]
+        ],
+        "rotations": [
+          [
+            "X1",
+            3.9
+          ],
+          [
+            "X2",
+            4.4
+          ],
+          [
+            "X4",
+            2.2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "E2AL-010-EX08",
+      "chapter": "Transition into Half-court Defense",
+      "master_time": "3:56",
+      "master_t": 236.53,
+      "play": "broken",
+      "play_window": [
+        1.53,
+        4.98
+      ],
+      "full_court": true,
+      "verdict": null,
+      "what_happens": "1 passes to 3; 3 dribbles 2.4 m; 2 moves 8.2 m without the ball; 4 moves 6.1 m without the ball; X1 rotates 6.3 m; X2 rotates 6.0 m",
+      "diagram": "diagrams/E2AL-010_ex08_broken.svg",
+      "facts": {
+        "passes": [
+          [
+            "O1",
+            "O3",
+            2.83
+          ]
+        ],
+        "dribbles": [
+          [
+            "O3",
+            3.98,
+            2.4
+          ]
+        ],
+        "cuts": [
+          [
+            "O4",
+            6.1
+          ],
+          [
+            "O2",
+            8.2
+          ],
+          [
+            "O3",
+            2.2
+          ]
+        ],
+        "rotations": [
+          [
+            "X1",
+            6.3
+          ],
+          [
+            "X2",
+            6.0
+          ],
+          [
+            "X3",
+            1.7
+          ],
+          [
+            "X4",
+            5.3
+          ]
+        ]
+      }
+    },
+    {
+      "id": "E2AL-010-EX09",
+      "chapter": "Common Mistakes",
+      "master_time": "4:43",
+      "master_t": 283.92,
+      "play": "s5-long",
+      "play_window": [
+        4.98,
+        7.7
+      ],
+      "full_court": true,
+      "verdict": "MISTAKE #5",
+      "what_happens": "1 passes to 5; 5 dribbles 3.8 m; 3 moves 6.6 m without the ball; 1 moves 4.4 m without the ball; X3 rotates 8.4 m; X4 rotates 8.3 m",
+      "diagram": "diagrams/E2AL-010_ex09_s5-long.svg",
+      "facts": {
+        "passes": [
+          [
+            "O1",
+            "O5",
+            5.28
+          ]
+        ],
+        "dribbles": [
+          [
+            "O5",
+            6.42,
+            3.8
+          ]
+        ],
+        "cuts": [
+          [
+            "O1",
+            4.4
+          ],
+          [
+            "O3",
+            6.6
+          ]
+        ],
+        "rotations": [
+          [
+            "X1",
+            6.7
+          ],
+          [
+            "X2",
+            7.7
+          ],
+          [
+            "X3",
+            8.4
+          ],
+          [
+            "X4",
+            8.3
+          ],
+          [
+            "X5",
+            4.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "E2AL-010-EX10",
+      "chapter": "When to Use the 2-2-1 Press",
+      "master_time": "5:26",
+      "master_t": 326.23,
+      "play": "p1",
+      "play_window": [
+        0.0,
+        4.29
+      ],
+      "full_court": true,
+      "verdict": null,
+      "what_happens": "4 passes to 1; 1 dribbles 5.6 m; 5 moves 3.7 m without the ball; 4 moves 3.5 m without the ball; X2 rotates 6.1 m; X4 rotates 4.9 m",
+      "diagram": "diagrams/E2AL-010_ex10_p1.svg",
+      "facts": {
+        "passes": [
+          [
+            "O4",
+            "O1",
+            1.0
+          ]
+        ],
+        "dribbles": [
+          [
+            "O1",
+            2.28,
+            5.6
+          ]
+        ],
+        "cuts": [
+          [
+            "O4",
+            3.5
+          ],
+          [
+            "O5",
+            3.7
+          ]
+        ],
+        "rotations": [
+          [
+            "X1",
+            4.4
+          ],
+          [
+            "X2",
+            6.1
+          ],
+          [
+            "X3",
+            2.4
+          ],
+          [
+            "X4",
+            4.9
+          ],
+          [
+            "X5",
+            3.4
+          ]
+        ]
+      }
+    },
+    {
+      "id": "E2AL-010-EX11",
+      "chapter": "Complete Game Situations",
+      "master_time": "5:37",
+      "master_t": 337.16,
+      "play": "contain",
+      "play_window": [
+        0.3,
+        6.73
+      ],
+      "full_court": true,
+      "verdict": null,
+      "what_happens": "4 passes to 1; 1 dribbles 7.0 m; 4 moves 3.6 m without the ball; 3 moves 2.2 m without the ball; X2 rotates 5.8 m; X1 rotates 4.5 m",
+      "diagram": "diagrams/E2AL-010_ex11_contain.svg",
+      "facts": {
+        "passes": [
+          [
+            "O4",
+            "O1",
+            1.0
+          ]
+        ],
+        "dribbles": [
+          [
+            "O1",
+            2.33,
+            7.0
+          ]
+        ],
+        "cuts": [
+          [
+            "O4",
+            3.6
+          ],
+          [
+            "O2",
+            2.0
+          ],
+          [
+            "O3",
+            2.2
+          ]
+        ],
+        "rotations": [
+          [
+            "X1",
+            4.5
+          ],
+          [
+            "X2",
+            5.8
+          ],
+          [
+            "X3",
+            2.6
+          ],
+          [
+            "X4",
+            3.8
+          ],
+          [
+            "X5",
+            2.5
+          ]
+        ]
+      }
+    }
+  ],
+  "common_mistakes": [
+    {
+      "n": 1,
+      "label": "MISTAKE #1",
+      "master_time": "4:24",
+      "chapter": "Common Mistakes",
+      "shown_text": "TOO WIDE",
+      "right_way": true,
+      "fix_text": "STAY CONNECTED"
+    },
+    {
+      "n": 2,
+      "label": "MISTAKE #2",
+      "master_time": "4:27",
+      "chapter": "Common Mistakes",
+      "shown_text": "AN OPEN MIDDLE",
+      "right_way": true,
+      "fix_text": "SOMEONE ALWAYS OWNS IT"
+    },
+    {
+      "n": 3,
+      "label": "MISTAKE #3",
+      "master_time": "4:31",
+      "chapter": "Common Mistakes",
+      "shown_text": "THE SECOND LINE TRAPS TOO EARLY",
+      "right_way": true,
+      "fix_text": "ARRIVE WITH THE DRIBBLE"
+    },
+    {
+      "n": 4,
+      "label": "MISTAKE #4",
+      "master_time": "4:36",
+      "chapter": "Common Mistakes",
+      "shown_text": "NOBODY ROTATES",
+      "right_way": true,
+      "fix_text": "CALL TRAP · BALL · ROTATE"
+    },
+    {
+      "n": 5,
+      "label": "MISTAKE #5",
+      "master_time": "4:41",
+      "chapter": "Common Mistakes",
+      "shown_text": "SAFETY TOO HIGH",
+      "right_way": true,
+      "fix_text": "DEEPER THAN THE DEEPEST ATTACKER"
+    },
+    {
+      "n": 6,
+      "label": "MISTAKE #6",
+      "master_time": "4:46",
+      "chapter": "Common Mistakes",
+      "shown_text": "CHASING THE BALL",
+      "right_way": true,
+      "fix_text": "PROTECT SPACE FIRST"
+    },
+    {
+      "n": 7,
+      "label": "MISTAKE #7",
+      "master_time": "4:51",
+      "chapter": "Common Mistakes",
+      "shown_text": "A SLOW REVERSAL",
+      "right_way": true,
+      "fix_text": "ON THE PASS, NOT THE CATCH"
+    },
+    {
+      "n": 8,
+      "label": "MISTAKE #8",
+      "master_time": "4:55",
+      "chapter": "Common Mistakes",
+      "shown_text": "PRESSING A BROKEN PRESS",
+      "right_way": true,
+      "fix_text": "SPRINT BACK"
+    },
+    {
+      "n": 9,
+      "label": "MISTAKE #9",
+      "master_time": "5:00",
+      "chapter": "Common Mistakes",
+      "shown_text": "REACHING FOUL",
+      "right_way": true,
+      "fix_text": "MOVE YOUR FEET"
+    }
+  ],
+  "conclusions": [
+    "PROTECT THE MIDDLE",
+    "KEEP YOUR LINES",
+    "PUSH THE BALL TO THE SIDELINE",
+    "TRAP SELECTIVELY",
+    "ROTATE TOGETHER",
+    "PROTECT THE BASKET"
+  ],
+  "questions": [
+    {
+      "id": "Q-UNIT-E2AL-010-EX01",
+      "level": "L2",
+      "concepts": [
+        "press-traps-rotations"
+      ],
+      "competency": null,
+      "difficulty": 2,
+      "lessons": [
+        "E2AL-010"
+      ],
+      "type": "diagram",
+      "stem": "In this clip, who receives the first pass?",
+      "context": "Introduction · E2AL-010 at 0:00",
+      "media": {
+        "kind": "svg",
+        "ref": "diagrams/E2AL-010_ex01_core.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "1",
+          "correct": true,
+          "why": "Shown in the animation at this moment."
+        },
+        {
+          "id": "b",
+          "text": "4",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        },
+        {
+          "id": "c",
+          "text": "5",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        }
+      ],
+      "explanation": "Play data for this clip: 4 passes to 1; 1 dribbles 5.6 m; 5 moves 5.9 m without the ball; 4 moves 3.5 m without the ball; X2 rotates 6.1 m; X4 rotates 4.9 m.",
+      "source": "E2AL-010 master 0:00 (play \"core\" 0.0-5.88 s)",
+      "review": "AUTO_VALIDATED",
+      "review_note": "Answer computed from the play data shown in the video; the teaching value of the question still needs a coach look."
+    },
+    {
+      "id": "Q-UNIT-E2AL-010-EX03",
+      "level": "L2",
+      "concepts": [
+        "press-traps-rotations"
+      ],
+      "competency": null,
+      "difficulty": 2,
+      "lessons": [
+        "E2AL-010"
+      ],
+      "type": "diagram",
+      "stem": "In this clip, which defender covers the most ground to rotate?",
+      "context": "Individual Defensive Responsibilities · E2AL-010 at 1:13",
+      "media": {
+        "kind": "svg",
+        "ref": "diagrams/E2AL-010_ex03_core-left.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "X1",
+          "correct": true,
+          "why": "Shown in the animation at this moment."
+        },
+        {
+          "id": "b",
+          "text": "X2",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        },
+        {
+          "id": "c",
+          "text": "X3",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        }
+      ],
+      "explanation": "Play data for this clip: 2 dribbles 5.6 m; 4 moves 3.5 m without the ball; 5 moves 3.0 m without the ball; X1 rotates 6.0 m; X3 rotates 4.9 m.",
+      "source": "E2AL-010 master 1:13 (play \"core-left\" 1.4-4.93 s)",
+      "review": "AUTO_VALIDATED",
+      "review_note": "Answer computed from the play data shown in the video; the teaching value of the question still needs a coach look."
+    },
+    {
+      "id": "Q-UNIT-E2AL-010-EX04",
+      "level": "L2",
+      "concepts": [
+        "press-traps-rotations"
+      ],
+      "competency": null,
+      "difficulty": 2,
+      "lessons": [
+        "E2AL-010"
+      ],
+      "type": "diagram",
+      "stem": "In this clip, who receives the first pass?",
+      "context": "Controlling the First Line · E2AL-010 at 1:36",
+      "media": {
+        "kind": "svg",
+        "ref": "diagrams/E2AL-010_ex04_chase-bad.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "1",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        },
+        {
+          "id": "b",
+          "text": "3",
+          "correct": true,
+          "why": "Shown in the animation at this moment."
+        },
+        {
+          "id": "c",
+          "text": "4",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        }
+      ],
+      "explanation": "Play data for this clip: 1 passes to 3; 3 dribbles 2.1 m; 4 moves 3.4 m without the ball; X1 rotates 6.5 m; X2 rotates 5.7 m.",
+      "source": "E2AL-010 master 1:36 (play \"chase-bad\" 1.63-5.65 s)",
+      "review": "AUTO_VALIDATED",
+      "review_note": "Answer computed from the play data shown in the video; the teaching value of the question still needs a coach look."
+    },
+    {
+      "id": "Q-UNIT-E2AL-010-EX05",
+      "level": "L2",
+      "concepts": [
+        "press-traps-rotations"
+      ],
+      "competency": null,
+      "difficulty": 2,
+      "lessons": [
+        "E2AL-010"
+      ],
+      "type": "diagram",
+      "stem": "In this clip, who receives the first pass?",
+      "context": "The Sideline Trap · E2AL-010 at 2:10",
+      "media": {
+        "kind": "svg",
+        "ref": "diagrams/E2AL-010_ex05_early-bad.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "1",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        },
+        {
+          "id": "b",
+          "text": "2",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        },
+        {
+          "id": "c",
+          "text": "5",
+          "correct": true,
+          "why": "Shown in the animation at this moment."
+        }
+      ],
+      "explanation": "Play data for this clip: 1 passes to 5; 1 dribbles 1.4 m; 5 dribbles 4.0 m; 5 moves 9.6 m without the ball; 4 moves 3.1 m without the ball; X1 rotates 5.0 m; X4 rotates 4.4 m.",
+      "source": "E2AL-010 master 2:10 (play \"early-bad\" 1.83-6.1 s)",
+      "review": "AUTO_VALIDATED",
+      "review_note": "Answer computed from the play data shown in the video; the teaching value of the question still needs a coach look."
+    },
+    {
+      "id": "Q-UNIT-E2AL-010-EX06",
+      "level": "L2",
+      "concepts": [
+        "press-traps-rotations"
+      ],
+      "competency": null,
+      "difficulty": 2,
+      "lessons": [
+        "E2AL-010"
+      ],
+      "type": "diagram",
+      "stem": "In this clip, who receives the first pass?",
+      "context": "Reacting to Offensive Solutions · E2AL-010 at 2:54",
+      "media": {
+        "kind": "svg",
+        "ref": "diagrams/E2AL-010_ex06_s2-reverse.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "1",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        },
+        {
+          "id": "b",
+          "text": "2",
+          "correct": true,
+          "why": "Shown in the animation at this moment."
+        },
+        {
+          "id": "c",
+          "text": "4",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        }
+      ],
+      "explanation": "Play data for this clip: 4 passes to 2; 5 moves 7.6 m without the ball; 1 moves 3.8 m without the ball; X2 rotates 4.8 m; X1 rotates 4.7 m.",
+      "source": "E2AL-010 master 2:54 (play \"s2-reverse\" 6.44-12.53 s)",
+      "review": "AUTO_VALIDATED",
+      "review_note": "Answer computed from the play data shown in the video; the teaching value of the question still needs a coach look."
+    },
+    {
+      "id": "Q-UNIT-E2AL-010-EX07",
+      "level": "L2",
+      "concepts": [
+        "press-traps-rotations"
+      ],
+      "competency": null,
+      "difficulty": 2,
+      "lessons": [
+        "E2AL-010"
+      ],
+      "type": "diagram",
+      "stem": "In this clip, who receives the first pass?",
+      "context": "Selective Trapping vs Constant Pressure · E2AL-010 at 3:31",
+      "media": {
+        "kind": "svg",
+        "ref": "diagrams/E2AL-010_ex07_contain.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "1",
+          "correct": true,
+          "why": "Shown in the animation at this moment."
+        },
+        {
+          "id": "b",
+          "text": "2",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        },
+        {
+          "id": "c",
+          "text": "3",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        }
+      ],
+      "explanation": "Play data for this clip: 4 passes to 1; 1 dribbles 5.1 m; 4 moves 3.5 m without the ball; 2 moves 2.0 m without the ball; X2 rotates 4.4 m; X1 rotates 3.9 m.",
+      "source": "E2AL-010 master 3:31 (play \"contain\" 1.0-6.23 s)",
+      "review": "AUTO_VALIDATED",
+      "review_note": "Answer computed from the play data shown in the video; the teaching value of the question still needs a coach look."
+    },
+    {
+      "id": "Q-UNIT-E2AL-010-EX08",
+      "level": "L2",
+      "concepts": [
+        "press-traps-rotations"
+      ],
+      "competency": null,
+      "difficulty": 2,
+      "lessons": [
+        "E2AL-010"
+      ],
+      "type": "diagram",
+      "stem": "In this clip, who receives the first pass?",
+      "context": "Transition into Half-court Defense · E2AL-010 at 3:56",
+      "media": {
+        "kind": "svg",
+        "ref": "diagrams/E2AL-010_ex08_broken.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "1",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        },
+        {
+          "id": "b",
+          "text": "2",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        },
+        {
+          "id": "c",
+          "text": "3",
+          "correct": true,
+          "why": "Shown in the animation at this moment."
+        }
+      ],
+      "explanation": "Play data for this clip: 1 passes to 3; 3 dribbles 2.4 m; 2 moves 8.2 m without the ball; 4 moves 6.1 m without the ball; X1 rotates 6.3 m; X2 rotates 6.0 m.",
+      "source": "E2AL-010 master 3:56 (play \"broken\" 1.53-4.98 s)",
+      "review": "AUTO_VALIDATED",
+      "review_note": "Answer computed from the play data shown in the video; the teaching value of the question still needs a coach look."
+    },
+    {
+      "id": "Q-UNIT-E2AL-010-EX09",
+      "level": "L2",
+      "concepts": [
+        "press-traps-rotations"
+      ],
+      "competency": null,
+      "difficulty": 2,
+      "lessons": [
+        "E2AL-010"
+      ],
+      "type": "diagram",
+      "stem": "In this clip, who receives the first pass?",
+      "context": "Common Mistakes · E2AL-010 at 4:43",
+      "media": {
+        "kind": "svg",
+        "ref": "diagrams/E2AL-010_ex09_s5-long.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "1",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        },
+        {
+          "id": "b",
+          "text": "3",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        },
+        {
+          "id": "c",
+          "text": "5",
+          "correct": true,
+          "why": "Shown in the animation at this moment."
+        }
+      ],
+      "explanation": "Play data for this clip: 1 passes to 5; 5 dribbles 3.8 m; 3 moves 6.6 m without the ball; 1 moves 4.4 m without the ball; X3 rotates 8.4 m; X4 rotates 8.3 m.",
+      "source": "E2AL-010 master 4:43 (play \"s5-long\" 4.98-7.7 s)",
+      "review": "AUTO_VALIDATED",
+      "review_note": "Answer computed from the play data shown in the video; the teaching value of the question still needs a coach look."
+    },
+    {
+      "id": "Q-UNIT-E2AL-010-EX10",
+      "level": "L2",
+      "concepts": [
+        "press-traps-rotations"
+      ],
+      "competency": null,
+      "difficulty": 2,
+      "lessons": [
+        "E2AL-010"
+      ],
+      "type": "diagram",
+      "stem": "In this clip, who receives the first pass?",
+      "context": "When to Use the 2-2-1 Press · E2AL-010 at 5:26",
+      "media": {
+        "kind": "svg",
+        "ref": "diagrams/E2AL-010_ex10_p1.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "1",
+          "correct": true,
+          "why": "Shown in the animation at this moment."
+        },
+        {
+          "id": "b",
+          "text": "4",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        },
+        {
+          "id": "c",
+          "text": "5",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        }
+      ],
+      "explanation": "Play data for this clip: 4 passes to 1; 1 dribbles 5.6 m; 5 moves 3.7 m without the ball; 4 moves 3.5 m without the ball; X2 rotates 6.1 m; X4 rotates 4.9 m.",
+      "source": "E2AL-010 master 5:26 (play \"p1\" 0.0-4.29 s)",
+      "review": "AUTO_VALIDATED",
+      "review_note": "Answer computed from the play data shown in the video; the teaching value of the question still needs a coach look."
+    },
+    {
+      "id": "Q-UNIT-E2AL-010-EX11",
+      "level": "L2",
+      "concepts": [
+        "press-traps-rotations"
+      ],
+      "competency": null,
+      "difficulty": 2,
+      "lessons": [
+        "E2AL-010"
+      ],
+      "type": "diagram",
+      "stem": "In this clip, who receives the first pass?",
+      "context": "Complete Game Situations · E2AL-010 at 5:37",
+      "media": {
+        "kind": "svg",
+        "ref": "diagrams/E2AL-010_ex11_contain.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "1",
+          "correct": true,
+          "why": "Shown in the animation at this moment."
+        },
+        {
+          "id": "b",
+          "text": "2",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        },
+        {
+          "id": "c",
+          "text": "3",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        }
+      ],
+      "explanation": "Play data for this clip: 4 passes to 1; 1 dribbles 7.0 m; 4 moves 3.6 m without the ball; 3 moves 2.2 m without the ball; X2 rotates 5.8 m; X1 rotates 4.5 m.",
+      "source": "E2AL-010 master 5:37 (play \"contain\" 0.3-6.73 s)",
+      "review": "AUTO_VALIDATED",
+      "review_note": "Answer computed from the play data shown in the video; the teaching value of the question still needs a coach look."
+    },
+    {
+      "id": "Q-UNIT-E2AL-010-M01",
+      "level": "L2",
+      "concepts": [
+        "press-traps-rotations"
+      ],
+      "competency": null,
+      "difficulty": 3,
+      "lessons": [
+        "E2AL-010"
+      ],
+      "type": "error_spot",
+      "stem": "MISTAKE #1 (4:24): what goes wrong?",
+      "context": "Common Mistakes",
+      "media": {
+        "kind": "none",
+        "ref": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "AN OPEN MIDDLE",
+          "correct": false,
+          "why": "This caption belongs to another mistake of the lesson."
+        },
+        {
+          "id": "b",
+          "text": "THE SECOND LINE TRAPS TOO EARLY",
+          "correct": false,
+          "why": "This caption belongs to another mistake of the lesson."
+        },
+        {
+          "id": "c",
+          "text": "TOO WIDE",
+          "correct": true,
+          "why": "Caption shown with this mistake in the video."
+        }
+      ],
+      "explanation": "STAY CONNECTED",
+      "source": "E2AL-010 master 4:24",
+      "review": "COACH_REVIEW",
+      "review_note": "Options are the video's own captions; a coach must confirm the wording teaches the mistake clearly."
+    },
+    {
+      "id": "Q-UNIT-E2AL-010-M02",
+      "level": "L2",
+      "concepts": [
+        "press-traps-rotations"
+      ],
+      "competency": null,
+      "difficulty": 3,
+      "lessons": [
+        "E2AL-010"
+      ],
+      "type": "error_spot",
+      "stem": "MISTAKE #2 (4:27): what goes wrong?",
+      "context": "Common Mistakes",
+      "media": {
+        "kind": "none",
+        "ref": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "AN OPEN MIDDLE",
+          "correct": true,
+          "why": "Caption shown with this mistake in the video."
+        },
+        {
+          "id": "b",
+          "text": "NOBODY ROTATES",
+          "correct": false,
+          "why": "This caption belongs to another mistake of the lesson."
+        },
+        {
+          "id": "c",
+          "text": "THE SECOND LINE TRAPS TOO EARLY",
+          "correct": false,
+          "why": "This caption belongs to another mistake of the lesson."
+        }
+      ],
+      "explanation": "SOMEONE ALWAYS OWNS IT",
+      "source": "E2AL-010 master 4:27",
+      "review": "COACH_REVIEW",
+      "review_note": "Options are the video's own captions; a coach must confirm the wording teaches the mistake clearly."
+    },
+    {
+      "id": "Q-UNIT-E2AL-010-M03",
+      "level": "L2",
+      "concepts": [
+        "press-traps-rotations"
+      ],
+      "competency": null,
+      "difficulty": 3,
+      "lessons": [
+        "E2AL-010"
+      ],
+      "type": "error_spot",
+      "stem": "MISTAKE #3 (4:31): what goes wrong?",
+      "context": "Common Mistakes",
+      "media": {
+        "kind": "none",
+        "ref": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "NOBODY ROTATES",
+          "correct": false,
+          "why": "This caption belongs to another mistake of the lesson."
+        },
+        {
+          "id": "b",
+          "text": "SAFETY TOO HIGH",
+          "correct": false,
+          "why": "This caption belongs to another mistake of the lesson."
+        },
+        {
+          "id": "c",
+          "text": "THE SECOND LINE TRAPS TOO EARLY",
+          "correct": true,
+          "why": "Caption shown with this mistake in the video."
+        }
+      ],
+      "explanation": "ARRIVE WITH THE DRIBBLE",
+      "source": "E2AL-010 master 4:31",
+      "review": "COACH_REVIEW",
+      "review_note": "Options are the video's own captions; a coach must confirm the wording teaches the mistake clearly."
+    },
+    {
+      "id": "Q-UNIT-E2AL-010-M04",
+      "level": "L2",
+      "concepts": [
+        "press-traps-rotations"
+      ],
+      "competency": null,
+      "difficulty": 3,
+      "lessons": [
+        "E2AL-010"
+      ],
+      "type": "error_spot",
+      "stem": "MISTAKE #4 (4:36): what goes wrong?",
+      "context": "Common Mistakes",
+      "media": {
+        "kind": "none",
+        "ref": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "CHASING THE BALL",
+          "correct": false,
+          "why": "This caption belongs to another mistake of the lesson."
+        },
+        {
+          "id": "b",
+          "text": "NOBODY ROTATES",
+          "correct": true,
+          "why": "Caption shown with this mistake in the video."
+        },
+        {
+          "id": "c",
+          "text": "SAFETY TOO HIGH",
+          "correct": false,
+          "why": "This caption belongs to another mistake of the lesson."
+        }
+      ],
+      "explanation": "CALL TRAP · BALL · ROTATE",
+      "source": "E2AL-010 master 4:36",
+      "review": "COACH_REVIEW",
+      "review_note": "Options are the video's own captions; a coach must confirm the wording teaches the mistake clearly."
+    },
+    {
+      "id": "Q-UNIT-E2AL-010-M05",
+      "level": "L2",
+      "concepts": [
+        "press-traps-rotations"
+      ],
+      "competency": null,
+      "difficulty": 3,
+      "lessons": [
+        "E2AL-010"
+      ],
+      "type": "error_spot",
+      "stem": "MISTAKE #5 (4:41): what goes wrong?",
+      "context": "Common Mistakes",
+      "media": {
+        "kind": "none",
+        "ref": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "A SLOW REVERSAL",
+          "correct": false,
+          "why": "This caption belongs to another mistake of the lesson."
+        },
+        {
+          "id": "b",
+          "text": "CHASING THE BALL",
+          "correct": false,
+          "why": "This caption belongs to another mistake of the lesson."
+        },
+        {
+          "id": "c",
+          "text": "SAFETY TOO HIGH",
+          "correct": true,
+          "why": "Caption shown with this mistake in the video."
+        }
+      ],
+      "explanation": "DEEPER THAN THE DEEPEST ATTACKER",
+      "source": "E2AL-010 master 4:41",
+      "review": "COACH_REVIEW",
+      "review_note": "Options are the video's own captions; a coach must confirm the wording teaches the mistake clearly."
+    },
+    {
+      "id": "Q-UNIT-E2AL-010-M06",
+      "level": "L2",
+      "concepts": [
+        "press-traps-rotations"
+      ],
+      "competency": null,
+      "difficulty": 3,
+      "lessons": [
+        "E2AL-010"
+      ],
+      "type": "error_spot",
+      "stem": "MISTAKE #6 (4:46): what goes wrong?",
+      "context": "Common Mistakes",
+      "media": {
+        "kind": "none",
+        "ref": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "A SLOW REVERSAL",
+          "correct": false,
+          "why": "This caption belongs to another mistake of the lesson."
+        },
+        {
+          "id": "b",
+          "text": "CHASING THE BALL",
+          "correct": true,
+          "why": "Caption shown with this mistake in the video."
+        },
+        {
+          "id": "c",
+          "text": "PRESSING A BROKEN PRESS",
+          "correct": false,
+          "why": "This caption belongs to another mistake of the lesson."
+        }
+      ],
+      "explanation": "PROTECT SPACE FIRST",
+      "source": "E2AL-010 master 4:46",
+      "review": "COACH_REVIEW",
+      "review_note": "Options are the video's own captions; a coach must confirm the wording teaches the mistake clearly."
+    },
+    {
+      "id": "Q-UNIT-E2AL-010-M07",
+      "level": "L2",
+      "concepts": [
+        "press-traps-rotations"
+      ],
+      "competency": null,
+      "difficulty": 3,
+      "lessons": [
+        "E2AL-010"
+      ],
+      "type": "error_spot",
+      "stem": "MISTAKE #7 (4:51): what goes wrong?",
+      "context": "Common Mistakes",
+      "media": {
+        "kind": "none",
+        "ref": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "A SLOW REVERSAL",
+          "correct": true,
+          "why": "Caption shown with this mistake in the video."
+        },
+        {
+          "id": "b",
+          "text": "PRESSING A BROKEN PRESS",
+          "correct": false,
+          "why": "This caption belongs to another mistake of the lesson."
+        },
+        {
+          "id": "c",
+          "text": "REACHING FOUL",
+          "correct": false,
+          "why": "This caption belongs to another mistake of the lesson."
+        }
+      ],
+      "explanation": "ON THE PASS, NOT THE CATCH",
+      "source": "E2AL-010 master 4:51",
+      "review": "COACH_REVIEW",
+      "review_note": "Options are the video's own captions; a coach must confirm the wording teaches the mistake clearly."
+    },
+    {
+      "id": "Q-UNIT-E2AL-010-M08",
+      "level": "L2",
+      "concepts": [
+        "press-traps-rotations"
+      ],
+      "competency": null,
+      "difficulty": 3,
+      "lessons": [
+        "E2AL-010"
+      ],
+      "type": "error_spot",
+      "stem": "MISTAKE #8 (4:55): what goes wrong?",
+      "context": "Common Mistakes",
+      "media": {
+        "kind": "none",
+        "ref": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "PRESSING A BROKEN PRESS",
+          "correct": true,
+          "why": "Caption shown with this mistake in the video."
+        },
+        {
+          "id": "b",
+          "text": "REACHING FOUL",
+          "correct": false,
+          "why": "This caption belongs to another mistake of the lesson."
+        },
+        {
+          "id": "c",
+          "text": "TOO WIDE",
+          "correct": false,
+          "why": "This caption belongs to another mistake of the lesson."
+        }
+      ],
+      "explanation": "SPRINT BACK",
+      "source": "E2AL-010 master 4:55",
+      "review": "COACH_REVIEW",
+      "review_note": "Options are the video's own captions; a coach must confirm the wording teaches the mistake clearly."
+    },
+    {
+      "id": "Q-UNIT-E2AL-010-M09",
+      "level": "L2",
+      "concepts": [
+        "press-traps-rotations"
+      ],
+      "competency": null,
+      "difficulty": 3,
+      "lessons": [
+        "E2AL-010"
+      ],
+      "type": "error_spot",
+      "stem": "MISTAKE #9 (5:00): what goes wrong?",
+      "context": "Common Mistakes",
+      "media": {
+        "kind": "none",
+        "ref": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "AN OPEN MIDDLE",
+          "correct": false,
+          "why": "This caption belongs to another mistake of the lesson."
+        },
+        {
+          "id": "b",
+          "text": "REACHING FOUL",
+          "correct": true,
+          "why": "Caption shown with this mistake in the video."
+        },
+        {
+          "id": "c",
+          "text": "TOO WIDE",
+          "correct": false,
+          "why": "This caption belongs to another mistake of the lesson."
+        }
+      ],
+      "explanation": "MOVE YOUR FEET",
+      "source": "E2AL-010 master 5:00",
+      "review": "COACH_REVIEW",
+      "review_note": "Options are the video's own captions; a coach must confirm the wording teaches the mistake clearly."
+    }
+  ],
+  "related_lessons": [
+    "E2AL-005",
+    "E2AL-009",
+    "E2AL-018",
+    "E2AL-025",
+    "E2AL-035",
+    "E2AL-058"
+  ],
+  "catalog_item": {
+    "id": "E2AL-010",
+    "title": "The 2-2-1 Full Court Press",
+    "description": "Masterclass: Understanding the 2-2-1 Press, Individual Defensive Responsibilities, Controlling the First Line, The Sideline Trap, Rotations Behind the Trap.",
+    "category": "E",
+    "level": "L2",
+    "duration_s": 373.6,
+    "language": "en",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-010_221_PRESS/E2AL-010_thumbnail_1920x1080.jpg",
+    "objectives": [
+      "Explain: Understanding the 2-2-1 Press",
+      "Recognise and apply: Individual Defensive Responsibilities",
+      "Recognise and apply: Controlling the First Line",
+      "Recognise and apply: The Sideline Trap"
+    ],
+    "order": 50,
+    "related": [
+      "E2AL-005",
+      "E2AL-009",
+      "E2AL-018",
+      "E2AL-025",
+      "E2AL-035",
+      "E2AL-058"
+    ],
+    "resources": {
+      "unit": "docs/e2a-learn/automation/units/E2AL-010/unit.json",
+      "diagrams": [
+        "diagrams/E2AL-010_ex01_core.svg",
+        "diagrams/E2AL-010_ex02_core.svg",
+        "diagrams/E2AL-010_ex03_core-left.svg",
+        "diagrams/E2AL-010_ex04_chase-bad.svg",
+        "diagrams/E2AL-010_ex05_early-bad.svg",
+        "diagrams/E2AL-010_ex06_s2-reverse.svg",
+        "diagrams/E2AL-010_ex07_contain.svg",
+        "diagrams/E2AL-010_ex08_broken.svg",
+        "diagrams/E2AL-010_ex09_s5-long.svg",
+        "diagrams/E2AL-010_ex10_p1.svg",
+        "diagrams/E2AL-010_ex11_contain.svg"
+      ]
+    },
+    "questions": [
+      "Q-UNIT-E2AL-010-EX01",
+      "Q-UNIT-E2AL-010-EX03",
+      "Q-UNIT-E2AL-010-EX04",
+      "Q-UNIT-E2AL-010-EX05",
+      "Q-UNIT-E2AL-010-EX06",
+      "Q-UNIT-E2AL-010-EX07",
+      "Q-UNIT-E2AL-010-EX08",
+      "Q-UNIT-E2AL-010-EX09",
+      "Q-UNIT-E2AL-010-EX10",
+      "Q-UNIT-E2AL-010-EX11",
+      "Q-UNIT-E2AL-010-M01",
+      "Q-UNIT-E2AL-010-M02",
+      "Q-UNIT-E2AL-010-M03",
+      "Q-UNIT-E2AL-010-M04",
+      "Q-UNIT-E2AL-010-M05",
+      "Q-UNIT-E2AL-010-M06",
+      "Q-UNIT-E2AL-010-M07",
+      "Q-UNIT-E2AL-010-M08",
+      "Q-UNIT-E2AL-010-M09"
+    ],
+    "video_location": "/mnt/project-files/E2A_LEARN/E2AL-010_221_PRESS/V6/E2AL-010_The-2-2-1-Full-Court-Press_16x9_1080p_master_V6.mp4",
+    "publication_status": "UNPUBLISHED",
+    "access": "MEMBERS"
+  }
+}
