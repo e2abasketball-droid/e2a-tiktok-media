@@ -17,3 +17,8 @@ button:disabled{opacity:.4}button.sel{background:var(--gold);color:var(--navy)}
 .opt{display:block;width:100%;text-align:left;margin:4px 0;background:#1d3766}.opt.ok{background:#2c6e49}.opt.no{background:#7a2b26}
 .fb{font-size:13px;margin-top:6px}.flag{font-size:11px;color:var(--gold)}
 footer{font-size:11px;opacity:.7;padding:8px 14px}
+.pick{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.pick button{flex:1 1 30%}.pulse{outline:2px solid var(--gold);animation:pl 1s infinite alternate}
+@keyframes pl{from{outline-color:var(--gold)}to{outline-color:transparent}}
+.wr{display:flex;gap:6px;margin:6px 0}.wr button.sel.wrong{background:#D2463C;color:#fff}.wr button.sel.right{background:#2c6e49;color:#fff}
+#banner.wrong{color:#ff8a80}#banner.right{color:#9be29b}.small{font-size:12px;opacity:.85}
+#group{max-width:100%;min-width:0;width:100%;margin-top:4px}.card label{display:block}

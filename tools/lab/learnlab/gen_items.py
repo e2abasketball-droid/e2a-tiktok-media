@@ -107,6 +107,14 @@ CONCEPT_FALLBACK = {'e2al3': 'spain_pnr', 'e2al34': 'short_roll', 'e2al20': 'clo
                     'e2al12': 'zone_3_2', 'e2al8': 'zone_3_2_offense', 'e2al4': 'pnr_coverage'}
 
 
+def mark_t(play, mark):
+    """a play mark, or '@<seconds>' for a ball event that has no mark of its own (learn5: lab boards name few moments)"""
+    if isinstance(mark, str) and mark.startswith('@'):
+        return float(mark[1:])
+    m = play.get('marks', {}).get(mark)
+    return None if m is None else float(m)
+
+
 def sha(path):
     return hashlib.sha256(open(path, 'rb').read()).hexdigest()
 
@@ -179,7 +187,7 @@ def answer_from_play(play, frames, t_q, mark, expect):
     fr = DS.frame_at(frames, t_q); h = fr.get('h')
     if not h or fr.get('fl'):
         return None, {'error': f'nobody holds the ball at t={fr["t"]}'}
-    t_mark = float(play['marks'][mark])
+    t_mark = mark_t(play, mark)
     ev = decision_event(play, t_mark, h)
     if ev is None:
         return None, {'error': f'no ball event by {h} after mark {mark}'}
@@ -276,10 +284,10 @@ def build_read(spec, rejected):
                          'failing': tp['failing']})
         return None, None
     play, frames = DS.cached_dump(pid)
-    if mark not in play['marks']:
+    if mark_t(play, mark) is None:
         rejected.append({'play': pid, 'kind': 'read', 'reason': f'mark {mark} not in the play'})
         return None, None
-    t_q = round(float(play['marks'][mark]) - 0.1, 3)
+    t_q = round(mark_t(play, mark) - 0.1, 3)
     correct, evid = answer_from_play(play, frames, t_q, mark, expect)
     if not correct:
         rejected.append({'play': pid, 'kind': 'read', 'reason': 'answer not derivable', 'evidence': evid})
@@ -298,7 +306,7 @@ def build_read(spec, rejected):
     recv = correct.split(':')[1] if correct.startswith('pass:') else None
     job = {'play': pid, 't': fr['t']}
     if recv:
-        pe = decision_event(play, float(play['marks'][mark]), h)
+        pe = decision_event(play, mark_t(play, mark), h)
         job.update(receiver=recv, tCatch=pe['t1'])
     vi = vi_probe([job])[0]
     ranked, _, _ = sim_best_offered(play, frames, t_q, offered)

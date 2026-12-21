@@ -57,6 +57,37 @@ RETAKE_MAX_PER_30_DAYS = 3
 RETAKE_MAX_OVERLAP = 0.5        # a retake form shares at most half of its items with the previous form (when the pool allows)
 
 
+# learn5 (S2 w5): difficulty score used to balance every form (half from the easier, half from the harder part of the pool)
+KIND_DIFFICULTY = {'coverage': 0.30, 'who_open': 0.35, 'coach_eye': 0.40, 'read': 0.45, 'wrong_right': 0.50,
+                   'who_left': 0.55, 'def_read': 0.65}
+LEVEL_OFFSET = {'foundation': 0.0, 'intermediate': 0.1, 'advanced': 0.2}
+MIN_POOL_RATIO = 1.5            # eligible items (own + allowed levels) >= 1.5 x the form size, own level >= 1.5 x min_own
+
+
+def difficulty(item):
+    """deterministic difficulty in [0, 1] from item data only: kind, number of options, level, and (reads) a close
+    decision_sim margin. A proxy until real answer statistics exist (then replace with the observed error rate)."""
+    d = KIND_DIFFICULTY.get(item['kind'], 0.5) + 0.1 * (len(item['options']) - 3) + LEVEL_OFFSET[item['level']]
+    ds = (item.get('checks') or {}).get('decision_sim') or {}
+    if item['kind'] == 'read' and ds.get('margin') is not None and ds['margin'] < 0.1:
+        d += 0.1
+    return round(min(1.0, d), 3)
+
+
+def pool_report(items=None):
+    """per certificate: eligible own-level and total pool vs the form size (a retake needs a pool well above the form)"""
+    items = items if items is not None else load_items()
+    out = {}
+    for lv, rule in PASS_RULES.items():
+        own = eligible(items, lv)
+        tot = own + [i for l2 in rule['pool_levels'][1:] for i in eligible(items, l2)]
+        out[lv] = {'own': len(own), 'pool': len(tot), 'n_items': rule['n_items'], 'min_own': rule['min_own_level'],
+                   'ok': len(tot) >= MIN_POOL_RATIO * rule['n_items'] and len(own) >= MIN_POOL_RATIO * rule['min_own_level'],
+                   'kinds': sorted({i['kind'] for i in tot}),
+                   'mean_difficulty': round(sum(map(difficulty, tot)) / max(1, len(tot)), 3)}
+    return out
+
+
 def load_items(path=ITEMS):
     return json.load(open(path))['items']
 
@@ -74,10 +105,19 @@ def make_form(level, seed, items=None, previous=None):
     rest = [i for lv in rule['pool_levels'][1:] for i in eligible(items, lv)]
     prev = set(previous or [])
 
+    def balanced(pool):
+        # difficulty balance: split at the median difficulty, shuffle each half, interleave hard/easy
+        srt = sorted(pool, key=lambda i: (difficulty(i), i['id']))
+        easy, hard = srt[:len(srt) // 2], srt[len(srt) // 2:]
+        rng.shuffle(easy); rng.shuffle(hard)
+        out = []
+        for n in range(max(len(easy), len(hard))):
+            out += [x[n] for x in (hard, easy) if n < len(x)]
+        return out
+
     def draw(pool, k):
-        fresh = [i for i in pool if i['id'] not in prev]
-        old = [i for i in pool if i['id'] in prev]
-        rng.shuffle(fresh); rng.shuffle(old)
+        fresh = balanced([i for i in pool if i['id'] not in prev])
+        old = balanced([i for i in pool if i['id'] in prev])
         max_old = int(rule['n_items'] * RETAKE_MAX_OVERLAP) if prev else k
         pick = fresh[:k]
         pick += old[:min(max_old, k - len(pick))]

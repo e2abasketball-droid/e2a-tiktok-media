@@ -36,5 +36,6 @@ says: *"Internal E2A Basketball learning certificate. Not an official, federatio
 - Secret management for `E2A_CERT_SECRET` (hosting provider secrets) and who can revoke certificates.
 - Price / access (free, course bundle) and the public wording of the certificate.
 - Coach review of the 22 flagged items and the pass marks above.
-- Pool size: the eligible pool is small (9 foundation, 14 intermediate, 6 advanced AUTO_AGREE items). For real retakes
-  the pool should be >= 3x the form size per level (~25-30 items each).
+- Pool size (learn5, 21 Dec): 16 foundation, 22 intermediate, 8 advanced AUTO_AGREE items (was 9 / 14 / 6); forms are
+  balanced by a difficulty proxy (`certify.difficulty`). For real retakes the pool should be >= 3x the form size per level
+  (~25-30 items each): advanced is still short. Coach review of the 35 flagged items (22 wave 1 + 13 learn5, listed in items_report.md).
