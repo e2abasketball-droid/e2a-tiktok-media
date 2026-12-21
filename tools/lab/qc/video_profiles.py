@@ -12,6 +12,7 @@ Kinds (declare with --kind; 'auto' only tells audio vs silent and 2D board vs 3D
   3d_reel_with_audio   delivered 3D reel with voice + music: every check applies, the V3.3 skeleton is expected
   silent_3d_prototype  silent Lab 3D clip: audio sub-score and audio checks N/A; duration window N/A (demo length)
   silent_2d_prototype  silent 2D board / motion-graphics clip: as above + the 3D floor checks N/A + no skeleton (dots, no bodies)
+  narrated_2d_with_audio  (wave 6) 2D / text video with a real voice take: audio applies, floor N/A, no skeleton, own length
   real_footage         real (or stand-in) camera plate: animation realism N/A, floor checks N/A, no skeleton; audio applies
                        only when the file has an audio stream
 
@@ -20,7 +21,7 @@ checks, video seconds for video / audio checks), floored at MIN_NORM_S so a 4 s 
 """
 import fnmatch
 
-KINDS = ('3d_reel_with_audio', 'silent_3d_prototype', 'silent_2d_prototype', 'real_footage')
+KINDS = ('3d_reel_with_audio', 'silent_3d_prototype', 'silent_2d_prototype', 'real_footage', 'narrated_2d_with_audio')
 MIN_NORM_S = 30.0          # normalisation floor (s): below this the counts are scaled as if the clip lasted 30 s
 REF_S = 60.0               # "per minute"
 ROOT_SHARE = 0.5           # declared (not measured) share of animation_realism covered by root kinematics alone when the
@@ -53,6 +54,11 @@ PROFILES = {
         'desc': 'real (or stand-in) camera footage', 'audio': None, 'skeleton': False, 'duration_applies': False,
         'na_subscores': {'animation_realism': 'real footage: no engine animation to judge (players are filmed, not animated)'},
         'na_checks': dict(_FLOOR_CHECKS, **_DEMO_LENGTH)},
+    # wave 6 (qaspan): a 2D / text / board video WITH real narration (e.g. the audio-styles comparison): audio applies in
+    # full, there is no engine floor and no bodies, and it has its own length (not a 32-40 s reel)
+    'narrated_2d_with_audio': {
+        'desc': '2D board / text video with real voice (+ music)', 'audio': True, 'skeleton': False, 'duration_applies': False,
+        'na_subscores': {}, 'na_checks': dict(_FLOOR_CHECKS, **_DEMO_LENGTH)},
 }
 
 

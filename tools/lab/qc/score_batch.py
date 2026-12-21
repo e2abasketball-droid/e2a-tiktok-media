@@ -68,6 +68,11 @@ def run_one(e, out_dir, reuse=False):
             argv += ['--plays'] + [f'{k}={v}' for k, v in e['plays'].items()]
         if e.get('duration_range'):
             argv += ['--duration-range'] + [str(x) for x in e['duration_range']]
+        if e.get('spans'):      # wave 6 opt-in: kind spans / designed spans / play windows (tools/lab/qc/spans.py)
+            os.makedirs(rd, exist_ok=True)
+            sj = os.path.join(rd, 'spans.json')
+            json.dump(e['spans'], open(sj, 'w'), indent=1)
+            argv += ['--spans-json', sj]
         a = VS.parser().parse_args(argv)
         if a.edit_map and a.cuts is None:
             a.cuts = [s['edit'][0] for s in json.load(open(a.edit_map))['map'][1:]]
@@ -95,7 +100,35 @@ def summary_row(e, sl, rep, strip, made):
             'human_review': rep.get('human_review', []), 'skeleton': rep.get('skeleton'),
             'plays': e.get('plays'), 'plays_note': e.get('plays_note'), 'note': e.get('note'), 'review': e.get('review'),
             'report': os.path.join('runs', sl, 'video_score.md'), 'strip': strip, 'strip_made_here': made,
-            'runtime_s': rep.get('runtime_s')}
+            'runtime_s': rep.get('runtime_s'), 'errors': error_checks(rep), 'gone': gone_reasons(rep),
+            'spans_declared': bool(rep.get('spans')), 'spans': {k: v for k, v in (rep.get('spans') or {}).items() if k in ('kind_spans', 'designed', 'source', 'play_shown')}, 'engine_isolation': rep.get('engine_isolation')}
+
+
+def error_checks(rep):
+    """{check: n} of the ERROR findings that still count (applicable sub-scores, not N/A, not outside the shown play)"""
+    out = {}
+    for ek, F in (rep.get('evidence') or {}).items():
+        if rep['subscores'].get(VS.EVIDENCE_SUB.get(ek, ek), {}).get('tag') == 'N/A':
+            continue
+        for f in F:
+            if f['cls'] == 'ERROR':
+                out[f['check']] = out.get(f['check'], 0) + 1
+    return out
+
+
+def gone_reasons(rep):
+    """{check: [(category, reason)]} for ERROR findings removed by the profile, the declared spans or the play window"""
+    out = {}
+    for f in rep.get('not_applicable_findings', []):
+        if f['cls'] != 'ERROR':
+            continue
+        r = f.get('na_reason', '')
+        cat = 'diseñado' if r.startswith('DESIGNED') else ('tramo de otro tipo' if r.startswith('SPAN') else 'no aplica al tipo')
+        out.setdefault(f['check'], set()).add((cat, r[:160]))
+    for f in (rep.get('spans') or {}).get('outside_shown_findings', []):
+        if f['cls'] == 'ERROR':
+            out.setdefault(f['check'], set()).add(('fuera del tramo mostrado', f"jugada {f.get('play')} t={f.get('t0')}"))
+    return {k: sorted(v) for k, v in out.items()}
 
 
 def fmt_def(d):
@@ -106,7 +139,52 @@ def fmt_def(d):
     return f"{d['cls']} {d['check']} x{d['n']} @ {t0}-{t1} s ({tb}{who})"
 
 
-def to_md(rows, manifest):
+def load_before(path):
+    """before = a directory of earlier video_score.json reports (<slug>.json or runs/<slug>/video_score.json) or a compact
+    JSON {slug: {score_over_covered, score_over_covered_per_min, errors}} written by an earlier --before run."""
+    if not path:
+        return {}
+    if os.path.isfile(path):
+        return json.load(open(path))
+    B = {}
+    for f in glob.glob(os.path.join(path, '*.json')) + glob.glob(os.path.join(path, 'runs', '*', 'video_score.json')):
+        sl = os.path.basename(os.path.dirname(f)) if f.endswith('video_score.json') else os.path.splitext(os.path.basename(f))[0]
+        r = json.load(open(f))
+        B[sl] = {'score_over_covered': r.get('score_over_covered'), 'score_over_covered_per_min': r.get('score_over_covered_per_min'),
+                 'errors': error_checks(r)}
+    return B
+
+
+def fmt_counts(d):
+    return ', '.join(f'{k} x{v}' for k, v in sorted(d.items())) or '-'
+
+
+def before_after_md(rows, before):
+    L = ['## Antes / despues (ola 4 -> ola 6: tramos por tipo, negros/parpadeos disenados, ventana de jugada mostrada)', '',
+         'ERROR = clave de comprobacion con su numero de hallazgos. "Desaparecen" dice POR QUE: `disenado` (tramo declarado como efecto '
+         'intencionado, con la razon), `tramo de otro tipo` (p. ej. pizarra 2D o tarjeta final dentro de un video 3D: la puerta del suelo 3D no '
+         'aplica alli), `no aplica al tipo`, `fuera del tramo mostrado` (defecto de la jugada en segundos que el video NO ensena). '
+         '"Siguen" = ERROR que el sistema sigue considerando reales (revision humana).', '',
+         '| video | sobre 100 antes | sobre 100 despues | ERROR antes | ERROR que desaparecen (motivo) | ERROR que siguen |', '|---|---|---|---|---|---|']
+    for r in rows:
+        b = before.get(r['slug'])
+        gone = []
+        for chk, why in sorted(r['gone'].items()):
+            cats = sorted({c for c, _ in why})
+            gone.append(f"{chk} ({', '.join(cats)})")
+        if b is None:
+            L.append(f"| {r['name']} | NUEVO | {r['score_over_covered']} | - | {'; '.join(gone) or '-'} | {fmt_counts(r['errors'])} |")
+            continue
+        vanished = {k: v for k, v in b['errors'].items() if k not in r['errors']}
+        unexplained = [k for k in vanished if k not in r['gone']]
+        g = '; '.join(gone) or '-'
+        if unexplained:
+            g += f" ; sin motivo declarado (cambio de medida/tipo): {', '.join(unexplained)}"
+        L.append(f"| {r['name']} | {b['score_over_covered']} | {r['score_over_covered']} | {fmt_counts(b['errors'])} | {g} | {fmt_counts(r['errors'])} |")
+    return L + ['']
+
+
+def to_md(rows, manifest, before=None):
     L = ['# E2A Video Score: todos los videos demo de la sesion 2 + masters de referencia', '',
          f'Generado {time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime())} con `tools/lab/qc/score_batch.py` '
          f'(manifiesto `{manifest}`) sobre `video_score.py --kind`. Datos completos: `scores.json`; un informe por video en `runs/<slug>/`.', '',
@@ -121,8 +199,10 @@ def to_md(rows, manifest):
          '  `silent_2d_prototype` (pizarra 2D muda: narracion y suelo 3D N/A, sin esqueleto), `real_footage` (camara real o sustituto: '
          'realismo de animacion N/A). El tipo lo declara el manifiesto tras mirar la tira de fotogramas.',
          '- Tiempos de los defectos: "jugada" = segundos del archivo de jugada (no del video editado), "video" = segundos del MP4.',
-         '- Limite conocido: la jugada se analiza ENTERA aunque la demo muestre solo unos segundos (un clip de 4 s hereda los defectos de toda '
-         'su jugada). Videos mixtos (3D con tramos de pizarra 2D o tarjeta final oscura) disparan FLOOR_BAD_FRAMES en esos tramos: ver notas.', '']
+         '- Ola 6 (opcional por video, campo `spans` del manifiesto): tramos por tipo (3D / pizarra 2D / tarjeta), tramos DISENADOS (negro o '
+         'parpadeo intencionado, siempre con su razon) y ventana de jugada (segundos de jugada <-> segundos de video). Lo que cae dentro pasa a '
+         'N/A con la razon (nunca se borra); FLOOR_BAD_FRAMES se vuelve a medir fotograma a fotograma con el criterio exacto de la puerta. '
+         'Videos sin `spans` se puntuan igual que en la ola 4 (la jugada entera).', '']
     for grp, title in (('reference', 'Masters de referencia (escala)'), ('session2', 'Videos demo de la sesion 2')):
         R = [r for r in rows if r['group'] == grp]
         if not R:
@@ -134,6 +214,21 @@ def to_md(rows, manifest):
             L.append(f"| {r['name']} | {r['kind']} | {r['video_seconds']} | {r['points']} / {r['covered_weight']} ({r['applicable_weight']}) | "
                      f"{r['score_over_covered']} | {r['score_over_covered_per_min']} | {d} | {', '.join(r['not_applicable']) or '-'} |")
         L.append('')
+    if before:
+        L += before_after_md(rows, before)
+    L += ['## Lista de revision HUMANA (ola 6)', '',
+          'Por video: los ERROR que siguen (con tiempo) y cada tramo declarado como disenado o de otro tipo, que una persona debe CONFIRMAR '
+          '(el agente los declaro tras mirar fotogramas o leer las props del render; no es una medida).', '']
+    for r in rows:
+        items = [fmt_def(d) for d in r['top_defects'] if d['cls'] == 'ERROR']
+        sp = r.get('spans') or {}
+        items += [f"confirmar tramo DISENADO {x['t0']:.2f}-{x['t1']:.2f} s ({', '.join(x['checks'])}): {x['why']}" for x in sp.get('designed', [])]
+        n_ks = len(sp.get('kind_spans', []))
+        if n_ks:
+            items.append(f"confirmar {n_ks} tramos por tipo ({sp.get('source') or 'manifiesto'})")
+        if items:
+            L.append(f"- **{r['name']}**: " + '; '.join(items))
+    L.append('')
     L += ['## Sub-puntuaciones por video (valor y etiqueta)', '',
           '| video | ' + ' | '.join(f'{SUB_ES[k]} ({w})' for k, w in VS.WEIGHTS.items()) + ' |', '|---|' + '---|' * len(VS.WEIGHTS)]
     for r in rows:
@@ -175,6 +270,8 @@ def main():
     ap.add_argument('--out', required=True)
     ap.add_argument('--only', nargs='*', help='slugs to (re)run; the summary still covers every entry with a stored report')
     ap.add_argument('--reuse', action='store_true', help='reuse runs/<slug>/video_score.json when present')
+    ap.add_argument('--before', help='earlier reports (dir of <slug>.json / runs/<slug>/video_score.json, or a compact JSON) for the '
+                                     'before / after table; a compact copy is written to OUT/before.json')
     a = ap.parse_args()
     M = json.load(open(a.manifest))
     os.makedirs(a.out, exist_ok=True)
@@ -190,7 +287,11 @@ def main():
             strip = os.path.relpath(strip, a.out)
         rows.append(summary_row(e, sl, rep, strip, made))
         json.dump(rows, open(os.path.join(a.out, 'scores.json'), 'w'), indent=1, default=float)
-    open(os.path.join(a.out, 'SCORES.md'), 'w').write(to_md(rows, os.path.relpath(a.manifest, VS.REPO) if a.manifest.startswith(VS.REPO) else a.manifest))
+    before = load_before(a.before)
+    if before and not (a.before and os.path.abspath(a.before) == os.path.abspath(os.path.join(a.out, 'before.json'))):
+        json.dump(before, open(os.path.join(a.out, 'before.json'), 'w'), indent=1, default=float)
+    open(os.path.join(a.out, 'SCORES.md'), 'w').write(to_md(rows, os.path.relpath(a.manifest, VS.REPO) if a.manifest.startswith(VS.REPO) else a.manifest,
+                                                         before))
     print(f'[score_batch] {len(rows)} videos -> {a.out}')
 
 
