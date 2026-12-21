@@ -84,3 +84,17 @@ heuristics, voice-stem checks, one report with ERROR / HEURISTIC / HUMAN, and a 
 Known limits: plays are analysed whole even when a demo shows only a few seconds of them (play-time defects outside the clip
 still count); the play mapping of format demos is partly `[ASSUME]` (see the manifest `plays_note`); brand palette score is
 meaningless for white-label client demos; kind is declared by a person after looking at the strip (auto is a heuristic).
+
+## 10. Session 2 wave 6 (team H qaspan, 2026-12-21): time spans, shown play window, engine isolation
+| Tool | What it does | Status |
+|---|---|---|
+| `tools/lab/qc/spans.py` | spans file = `kind_spans` (per time span: a video_profiles kind or `card`), `designed` (intended black / blink spans, `checks` fnmatch list + mandatory `why`), `play_windows` (per play key: play p0..p1 shown at video v0..v1; rewinds allowed). `classify_video`: a video finding becomes N/A only for the part inside such spans (FLOOR_BAD_FRAMES split frame by frame with the gate's exact criterion via `floor_bad_frames`, because qc-floor-flicker keeps only 50 frames so its t1 is wrong on long runs; RT_BLACK by its blackdetect stretches; others by interval with 1.5-frame slack; partial overlap stays ERROR, flagged). `restrict_play`: play findings outside the shown stretch move to `outside_shown` (reported, not scored); untimed whole-play rows are kept. `derive --props P --format format2/formatreel/demo3d` reads the comps' own props (segs/plates/compare/cards, shot remaps) | opt-in |
+| `video_score.py --spans-json` / `qc2.py --spans-json` / manifest field `spans` | wire the above; per-minute play normalisation uses the SHOWN play seconds; report section "Declared time spans"; `engine_isolation` block (every engine solve = one node/tsx process with one play) | opt-in, no spans = wave-4 output |
+| `video_profiles.py` kind `narrated_2d_with_audio` | 2D / text video with a real voice take (audio applies, floor N/A, no skeleton, own length) | new kind |
+| `score_batch.py --before` | before / after table (ERRORs gone by category: designed / other-kind span / not applicable / outside the shown play; ERRORs that remain) + per-video human-review list in SCORES.md; `manifests/s2_showroom_w6.json` (36 videos, 21 with spans) | standalone |
+| `tools/tests/test_lab_qaspan.py` | 13 tests incl. gate-equivalence of the full bad-frame list and single-vs-batch identical findings with the V3.3 skeleton | tests |
+Engine isolation (v33guard §4): proven, not changed. The QC tools never solve two plays in one node process (sampler dump and
+`lab-qc-motion-dump.mts` are one subprocess per play), so the order-dependent caches cannot leak between plays of a batch;
+the test scores play A alone and after another play: identical findings. Galleries / scans that call the engine in ONE process
+are still exposed (not QC tools). Designed spans are declarations by a person/agent after looking at frames or props: they
+must be confirmed by a human (listed in SCORES.md).

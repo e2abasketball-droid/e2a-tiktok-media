@@ -43,6 +43,7 @@ import bb_checks as BB  # noqa: E402
 import motion_checks as MC  # noqa: E402
 import video_checks as VC  # noqa: E402
 import video_profiles as VP  # noqa: E402
+import spans as SP  # noqa: E402
 
 WEIGHTS = collections.OrderedDict([('tactical_accuracy', 25), ('animation_realism', 20), ('educational_clarity', 15),
                                    ('visual_quality', 15), ('narration_mix', 10), ('rhythm_structure', 10), ('brand_consistency', 5)])
@@ -69,21 +70,36 @@ def resolve(p):
     raise SystemExit(f'play not found: {p}')
 
 
+ENGINE_CALLS = []   # (c) audit: every engine solve of this Python process = one node process with ONE play (see engine_isolation)
+
+
 def dump(play_path, hz, td):
     out = os.path.join(td, f'{os.path.basename(play_path)}.{hz}.json')
-    subprocess.run(['node', '--experimental-strip-types', 'scripts/dump-play-frames.mts', os.path.abspath(play_path), out, str(hz)],
-                   cwd=TEMPLATE, check=True, capture_output=True)
+    cmd = ['node', '--experimental-strip-types', 'scripts/dump-play-frames.mts', os.path.abspath(play_path), out, str(hz)]
+    p = subprocess.run(cmd, cwd=TEMPLATE, check=True, capture_output=True)
+    ENGINE_CALLS.append({'script': cmd[2], 'play': os.path.abspath(play_path), 'fresh_process': True, 'returncode': p.returncode})
     return out
 
 
+def engine_isolation(calls):
+    """(c) v33guard found order-dependent engine caches (rig.ts trunkCache, motion33 bmemo/fmemo) shared by the plays of ONE
+    node process. The QC tools never solve two plays in one process: every sampler dump and every V3.3 skeleton solve is a
+    separate `node` / `tsx` subprocess with exactly one play path (asserted here, proven by tools/tests/test_lab_qaspan.py:
+    single vs batch identical)."""
+    bad = [c for c in calls if not c.get('fresh_process') or not c.get('play') or isinstance(c.get('play'), (list, tuple))]
+    return {'engine_solves': len(calls), 'one_play_per_process': not bad,
+            'scripts': sorted({c['script'] for c in calls}), 'violations': bad}
+
+
 # ------------------------------------------------------------------ sub-scores
-def tactical_and_realism(plays, edit_map, words, skeleton=False):
+def tactical_and_realism(plays, edit_map, words, skeleton=False, windows=None):
     """plays {key: path}. Tactical = bb_checks (screens, bounds, spacing, formation, defence, 3 s, backcourt) + ball_state
     (travel / double dribble, FIBA). Realism = root kinematics (POS_JUMP, SPEED, ACCEL, YAW, FACING) + body overlap +
     e2a_ball_control + e2a_ball_rules_ext (ball physics / hands). Narration consistency is returned for clarity."""
     import qc2
     tac, rea, narr, ran = [], [], {'checked': 0, 'bad': 0, 'skipped': 0, 'findings': []}, []
-    meta = {'play_seconds': 0.0, 'skeleton': {}}
+    meta = {'play_seconds': 0.0, 'skeleton': {}, 'outside_shown': [], 'shown': {}}
+    windows = windows or {}
     td = tempfile.mkdtemp(prefix='vscore_')
     for key, pp in plays.items():
         play = json.load(open(pp))
@@ -109,9 +125,17 @@ def tactical_and_realism(plays, edit_map, words, skeleton=False):
         S = MC.series(D60)
         rea += [dict(f, play=key) for f in MC.kinematics(D60, S) + MC.bodies(D60)]
         fr = D60['frames']
-        meta['play_seconds'] += float(fr[-1]['t'] - fr[0]['t']) if fr else 0.0
+        full_s = float(fr[-1]['t'] - fr[0]['t']) if fr else 0.0
+        if windows.get(key):      # (b) opt-in: only the play stretch the video SHOWS counts
+            meta['play_seconds'] += SP.shown_seconds(windows[key])
+            meta['shown'][key] = {'play_seconds_full': round(full_s, 2), 'play_seconds_shown': round(SP.shown_seconds(windows[key]), 2),
+                                  'windows': windows[key]}
+        else:
+            meta['play_seconds'] += full_s
         if skeleton:   # V3.3 skeleton solve (feet, pelvis, trunks, palms + motion_validate); failure is reported, never hidden
             md, err = qc2.dump_skeleton(pp, os.path.join(td, f'{key}.mdump30.json'))
+            ENGINE_CALLS.append({'script': 'scripts/lab-qc-motion-dump.mts', 'play': os.path.abspath(pp), 'fresh_process': True,
+                                 'returncode': 0 if md else 1})
             if md:
                 M = json.load(open(md))
                 rea += [dict(f, play=key) for f in MC.feet(M, play) if f['cls'] != 'HUMAN']
@@ -122,6 +146,16 @@ def tactical_and_realism(plays, edit_map, words, skeleton=False):
                 meta['skeleton'][key] = 'failed: ' + (err or '')[-160:]
         else:
             meta['skeleton'][key] = 'not run'
+        if windows.get(key):
+            n0 = len(tac) + len(rea)
+            tac_k = [f for f in tac if f.get('play') == key]
+            rea_k = [f for f in rea if f.get('play') == key]
+            tk, to = SP.restrict_play(tac_k, windows[key])
+            rk, ro = SP.restrict_play(rea_k, windows[key])
+            tac = [f for f in tac if f.get('play') != key] + tk
+            rea = [f for f in rea if f.get('play') != key] + rk
+            meta['outside_shown'] += [dict(f, subscore='tactical_accuracy') for f in to] + [dict(f, subscore='animation_realism') for f in ro]
+            meta['shown'][key]['findings_outside_shown'] = n0 - len(tac) - len(rea)
         ran.append(f'{key}={os.path.basename(pp)}')
     return tac, rea, narr, ran, meta
 
@@ -160,6 +194,9 @@ def run(a):
     info = VC.probe(a.mp4) if a.mp4 else None
     prof, kind_src = resolve_kind(a, info)
     vdur = info['duration'] if info else 0.0
+    sp = SP.load(getattr(a, 'spans_json', None))      # wave 6 opt-in: kind spans, designed spans, play windows
+    span_meta = {}
+    calls0 = len(ENGINE_CALLS)
     human = []
 
     def na_sub(k):
@@ -192,9 +229,13 @@ def run(a):
     skel_meta = {}
     if plays:
         want_skel = bool(prof and prof['skeleton'] and not getattr(a, 'no_skeleton', False)) or getattr(a, 'skeleton', False)
-        tac, rea, narr, ran, meta = tactical_and_realism(plays, edit_map, words, skeleton=want_skel)
+        tac, rea, narr, ran, meta = tactical_and_realism(plays, edit_map, words, skeleton=want_skel,
+                                                         windows=sp['play_windows'] if sp else None)
         skel_meta = meta['skeleton']
         psec = meta['play_seconds']
+        if sp:
+            span_meta['play_shown'] = meta['shown']
+            span_meta['outside_shown_findings'] = meta['outside_shown']
         tac, s, e, h, nm = _block(tac, psec, prof, na_findings, 'tactical_accuracy')
         subs['tactical_accuracy'] = {'score': s, 'tag': 'OBJECTIVE' if e else 'ESTIMATE', 'norm': nm, 'time_base': 'play',
                                      'why': f'bb_checks + ball_state on {len(plays)} play(s) [{", ".join(ran)}]: {e} ERROR keys ({top(tac, "ERROR")}), '
@@ -259,6 +300,11 @@ def run(a):
     if vq:
         vis = [f for f in vf if not f['check'].startswith(('SUB_TOO_SHORT', 'SUB_TOO_SMALL', 'SUB_CONTRAST', 'SRT_', 'FROZEN', 'LOCAL_DROPOUT'))]
         vis += gate['visual']
+        if sp and (sp['kind_spans'] or sp['designed']):
+            ff = SP.floor_bad_frames(a.mp4) if any(f['check'] == 'FLOOR_BAD_FRAMES' for f in vis) else None
+            vis, vna = SP.classify_video(vis, sp, info['fps'] if info else 30.0, ff)
+            na_findings += [dict(f, subscore='visual_quality') for f in vna]
+            span_meta['span_na_findings'] = len(vna)
         vis, s, e, h, nm = _block(vis, vdur, prof, na_findings, 'visual_quality')
         extra = ' + qc-render-tech + qc-floor-flicker (kind-gated)' if prof else ''
         subs['visual_quality'] = {'score': s, 'tag': 'OBJECTIVE' if e else 'ESTIMATE', 'norm': nm, 'time_base': 'video',
@@ -372,6 +418,11 @@ def run(a):
                     'points_per_min': round(pts_n, 1), 'score_over_covered_per_min': round(100 * pts_n / covered, 1) if covered else None,
                     'video_seconds': round(vdur, 2), 'not_applicable_findings': na_findings,
                     'top_defects': top_defects(subs, evidence), 'human_review': human, 'skeleton': skel_meta})
+    if sp:
+        rep['spans'] = {'kind_spans': sp['kind_spans'], 'designed': sp['designed'], 'play_windows': sp['play_windows'], 'source': sp['source'],
+                        **span_meta}
+    if plays and (prof or sp):
+        rep['engine_isolation'] = engine_isolation(ENGINE_CALLS[calls0:])
     json.dump(rep, open(os.path.join(a.out, 'video_score.json'), 'w'), indent=1, default=float)
     open(os.path.join(a.out, 'video_score.md'), 'w').write(to_md(rep))
     return rep
@@ -430,6 +481,17 @@ def to_md(rep):
     if rep.get('not_applicable_findings'):
         c = collections.Counter((f['check'], f['na_reason']) for f in rep['not_applicable_findings'])
         L += ['', '## Not applicable for this kind (kept, not scored)', ''] + [f'- {k} x{n}: {why}' for (k, why), n in c.items()]
+    if rep.get('spans'):
+        S = rep['spans']
+        L += ['', '## Declared time spans (opt-in, wave 6)', '', f"source: {S.get('source') or 'manifest'}"]
+        L += [f"- kind span {x['t0']:.2f}-{x['t1']:.2f} s: {x['kind']} {x['label']}" for x in S['kind_spans']]
+        L += [f"- designed {x['t0']:.2f}-{x['t1']:.2f} s ({', '.join(x['checks'])}): {x['why']}" for x in S['designed']]
+        for k, v in (S.get('play_shown') or {}).items():
+            L.append(f"- play {k}: {v['play_seconds_shown']} of {v['play_seconds_full']} play seconds shown; "
+                     f"{v.get('findings_outside_shown', 0)} findings outside the shown stretch (not scored)")
+    if rep.get('engine_isolation'):
+        ei = rep['engine_isolation']
+        L += ['', f"Engine isolation: {ei['engine_solves']} engine solves, one play per process = {ei['one_play_per_process']}."]
     if rep.get('human_review'):
         L += ['', '## HUMAN review', ''] + [f'- {h}' for h in rep['human_review']]
     return '\n'.join(L) + '\n'
@@ -461,6 +523,7 @@ def parser():
     ap.add_argument('--skeleton', action='store_true', help='solve the V3.3 skeleton even without --kind (about 8 s per play)')
     ap.add_argument('--no-skeleton', action='store_true', help='with --kind: skip the V3.3 solve (realism counted at ROOT_SHARE)')
     ap.add_argument('--floor-spans', help='spans.json for qc-floor-flicker (frozen spans) when --kind is given')
+    ap.add_argument('--spans-json', help='wave 6 opt-in: kind_spans / designed / play_windows (tools/lab/qc/spans.py); omit = unchanged')
     ap.add_argument('--out', required=True)
     return ap
 

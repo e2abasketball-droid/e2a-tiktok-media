@@ -54,6 +54,9 @@ TSX = os.environ.get('E2A_TSX', 'npx')   # motion-dump-v4 imports JSON rigs: nee
 
 # how an existing tool's FAIL is classed: contracts / geometry = ERROR; style tolerances = HEURISTIC
 BASE_HEURISTIC = {'PASS_ORIENTATION', 'PASS_LOWER_BODY', 'SHOT_ORIENTATION'}
+MC_PLAY_CHECKS = {'POS_JUMP', 'SPEED', 'ACCEL', 'BODY_YAW_RATE', 'FACING_TRAVEL', 'BODY_INTERPENETRATION', 'TRUNK_INTERPENETRATION',
+                  'FOOT_SKATE_PROXY', 'FOOT_SKATE', 'FOOT_SLIDE_GEOM', 'BALL_PALM_GAP', 'DRIBBLE_DETACHED', 'PELVIS_DRIFT', 'PELVIS_JUMP',
+                  'JERK'}   # motion_checks.py checks: PLAY time (source 'qc2' is shared with the video checks)
 RENDER_TECH = {'format': 'HEURISTIC', 'black': 'ERROR', 'audio': 'ERROR', 'missing_tex': 'ERROR', 'bounce_sfx': 'ERROR'}
 
 
@@ -428,6 +431,24 @@ def run(a):
         keep, na = VP.split_na(findings, prof)
         findings = keep + [dict(f, cls='N/A', note=f"{f['note']} [N/A for kind {a.kind}: {f['na_reason']}]") for f in na]
         ran.append(f"video_profiles.py kind {a.kind}: {len(na)} findings N/A ({', '.join(sorted({f['check'] for f in na})) or 'none'})")
+    if getattr(a, 'spans_json', None):   # wave 6 qaspan, opt-in: declared kind / designed spans (video time) + shown play window
+        import spans as SP
+        sp = SP.load(a.spans_json)
+        play_t = {'ball_state.py', 'e2a_ball_control.py', 'e2a_ball_rules_ext.py', 'qc2 motion', 'bb_checks.py', 'motion_validate.py'}
+        is_play = lambda f: f.get('source') in play_t or f['check'] in MC_PLAY_CHECKS
+        if a.mp4 and (sp['kind_spans'] or sp['designed']):
+            vid = [f for f in findings if not is_play(f) and f['cls'] in ('ERROR', 'HEURISTIC')]
+            rest = [f for f in findings if is_play(f) or f['cls'] not in ('ERROR', 'HEURISTIC')]
+            ff = SP.floor_bad_frames(a.mp4) if any(f['check'] == 'FLOOR_BAD_FRAMES' for f in vid) else None
+            keep, na = SP.classify_video(vid, sp, VC.probe(a.mp4)['fps'], ff)
+            findings = rest + keep + [dict(f, cls='N/A', note=f"{f['note']} [N/A: {f['na_reason']}]") for f in na]
+            ran.append(f"spans.py: {len(na)} video findings inside declared kind / designed spans -> N/A")
+        W = sp['play_windows'].get(a.map_play or '*') or (next(iter(sp['play_windows'].values())) if len(sp['play_windows']) == 1 else None)
+        if a.play and W:
+            pf = [f for f in findings if is_play(f) and f['cls'] in ('ERROR', 'HEURISTIC')]
+            keep, out = SP.restrict_play(pf, W)
+            findings = [f for f in findings if not (is_play(f) and f['cls'] in ('ERROR', 'HEURISTIC'))] + keep + [dict(f, cls='N/A', note=f"{f['note']} [N/A: outside the play stretch the video shows]") for f in out]
+            ran.append(f"spans.py: play window {SP.shown_seconds(W):.2f} s shown; {len(out)} play findings outside it -> N/A")
     silent = prof is not None and prof['audio'] is False
     findings += human_items(bool(a.mp4), bool(a.mp4 or a.mix or a.voice) and not silent)
     order = {'ERROR': 0, 'HEURISTIC': 1, 'HUMAN': 2, 'N/A': 3}
@@ -466,9 +487,11 @@ def parser():
     ap.add_argument('--visual-qa', action='store_true', help='S2: run visual_qa.py on --mp4')
     ap.add_argument('--clean'); ap.add_argument('--srt')
     ap.add_argument('--audio-hook', action='store_true', help='S2: run audio_hook.py (new audio detectors)')
-    ap.add_argument('--kind', choices=['3d_reel_with_audio', 'silent_3d_prototype', 'silent_2d_prototype', 'real_footage'],
+    ap.add_argument('--kind', choices=['3d_reel_with_audio', 'silent_3d_prototype', 'silent_2d_prototype', 'real_footage', 'narrated_2d_with_audio'],
                     help='wave 4: video-kind profile (tools/lab/qc/video_profiles.py); non-applicable checks become class N/A '
                          '(kept in the report, not ERROR). Omit = unchanged behaviour')
+    ap.add_argument('--spans-json', help='wave 6: declared kind / designed spans and play window (tools/lab/qc/spans.py); '
+                                         'findings inside them become class N/A. Omit = unchanged behaviour')
     ap.add_argument('--name'); ap.add_argument('--out', required=True)
     return ap
 
