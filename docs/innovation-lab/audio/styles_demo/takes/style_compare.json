@@ -1,0 +1,930 @@
+{
+ "emphasis_word": "LOW",
+ "jnd": {
+  "artic_wpm_rel": 0.06,
+  "wpm_rel": 0.06,
+  "f0_median_st": 1.0,
+  "f0_range_st": 1.5,
+  "f0_std_st": 0.5,
+  "pause_share": 0.05,
+  "full_stop_s": 0.06,
+  "word_contrast_db": 2.0,
+  "emph_level_db": 2.0,
+  "lufs_raw": 1.5
+ },
+ "min_diffs": 3,
+ "takes": [
+  {
+   "style": "tactical_authority",
+   "audio": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/D_audio_styles/1_tactical_authority.mp3",
+   "words_source": "energy_dp_estimate",
+   "metrics": {
+    "words": 21,
+    "span_s": 7.66,
+    "wpm": 164.5,
+    "artic_wpm": 187.8,
+    "words_per_sentence": 5.2,
+    "pauses": {
+     "none": {
+      "n": 16,
+      "median_s": 0.0,
+      "p90_s": 0.08
+     },
+     "comma": {
+      "n": 1,
+      "median_s": 0.09,
+      "p90_s": 0.09
+     },
+     "full_stop": {
+      "n": 3,
+      "median_s": 0.27,
+      "p90_s": 0.39
+     }
+    },
+    "interrupt_frac": 0.0,
+    "pause_share": 0.124,
+    "pitch": {
+     "median_hz": 145.8,
+     "std_st": 3.81,
+     "range_p10_p90_st": 10.19,
+     "voiced_frames": 426
+    },
+    "endings": {
+     "n": 1,
+     "statement_median_st": 3.04,
+     "question_median_st": null,
+     "exclaim_median_st": null,
+     "falling_frac": 0.0
+    },
+    "word_level": {
+     "contrast_p90_p10_db": 5.76,
+     "std_db": 2.74
+    },
+    "questions": 0,
+    "exclaims": 0
+   },
+   "raw": {
+    "lufs": -23.1,
+    "tp_dbtp": -5.8,
+    "lra": 1.3
+   },
+   "emphasis": {
+    "word": "LOW",
+    "start": 5.5,
+    "level_vs_take_db": 4.28,
+    "level_vs_sentence_db": 1.96,
+    "f0_vs_take_st": 0.53,
+    "f0_peak_vs_take_st": 1.22,
+    "duration_ratio": 1.23,
+    "level_rank": 1
+   },
+   "contour": [
+    {
+     "text": "The defense traps the ball, and the big ",
+     "level_db": 1.1,
+     "f0_st": -1.17,
+     "wpm": 204.1,
+     "level_rel_db": -2.6
+    },
+    {
+     "text": "Most players miss it.",
+     "level_db": 2.1,
+     "f0_st": -0.49,
+     "wpm": 210.5,
+     "level_rel_db": -1.6
+    },
+    {
+     "text": "Watch the LOW man.",
+     "level_db": 3.7,
+     "f0_st": 1.33,
+     "wpm": 192.0,
+     "level_rel_db": 0.0
+    },
+    {
+     "text": "He decides everything.",
+     "level_db": 0.9,
+     "f0_st": -0.57,
+     "wpm": 130.4,
+     "level_rel_db": -2.8
+    }
+   ],
+   "duration_s": 8.0,
+   "targets": {
+    "style_known": true,
+    "wpm_target": [
+     160,
+     180
+    ],
+    "wpm_in": true,
+    "wpm_dev": 0.0,
+    "pauses": {
+     "comma": {
+      "target": [
+       0.15,
+       0.3
+      ],
+      "median_s": 0.09,
+      "in": false
+     },
+     "full_stop": {
+      "target": [
+       0.3,
+       0.45
+      ],
+      "median_s": 0.27,
+      "in": false
+     }
+    }
+   },
+   "features": {
+    "artic_wpm": 187.8,
+    "wpm": 164.5,
+    "f0_median_hz": 145.8,
+    "f0_range_st": 10.19,
+    "f0_std_st": 3.81,
+    "pause_share": 0.124,
+    "full_stop_s": 0.27,
+    "word_contrast_db": 5.76,
+    "emph_level_db": 4.28,
+    "lufs_raw": -23.1
+   }
+  },
+  {
+   "style": "curiosity_suspense",
+   "audio": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/D_audio_styles/2_curiosity_suspense.mp3",
+   "words_source": "energy_dp_estimate",
+   "metrics": {
+    "words": 20,
+    "span_s": 7.18,
+    "wpm": 167.1,
+    "artic_wpm": 182.9,
+    "words_per_sentence": 4.0,
+    "pauses": {
+     "none": {
+      "n": 15,
+      "median_s": 0.0,
+      "p90_s": 0.042
+     },
+     "full_stop": {
+      "n": 4,
+      "median_s": 0.245,
+      "p90_s": 0.322
+     }
+    },
+    "interrupt_frac": 0.0,
+    "pause_share": 0.086,
+    "pitch": {
+     "median_hz": 158.6,
+     "std_st": 4.56,
+     "range_p10_p90_st": 12.43,
+     "voiced_frames": 393
+    },
+    "endings": {
+     "n": 5,
+     "statement_median_st": 0.02,
+     "question_median_st": null,
+     "exclaim_median_st": null,
+     "falling_frac": 0.4
+    },
+    "word_level": {
+     "contrast_p90_p10_db": 5.64,
+     "std_db": 2.35
+    },
+    "questions": 0,
+    "exclaims": 0
+   },
+   "raw": {
+    "lufs": -23.1,
+    "tp_dbtp": -6.5,
+    "lra": 2.3
+   },
+   "emphasis": {
+    "word": "LOW",
+    "start": 4.99,
+    "level_vs_take_db": 5.45,
+    "level_vs_sentence_db": 3.17,
+    "f0_vs_take_st": 3.98,
+    "f0_peak_vs_take_st": 4.68,
+    "duration_ratio": 1.13,
+    "level_rank": 1
+   },
+   "contour": [
+    {
+     "text": "The defense traps the ball.",
+     "level_db": 0.2,
+     "f0_st": -0.38,
+     "wpm": 220.6,
+     "level_rel_db": -3.7
+    },
+    {
+     "text": "The big rolls free.",
+     "level_db": 0.8,
+     "f0_st": -2.62,
+     "wpm": 214.3,
+     "level_rel_db": -3.1
+    },
+    {
+     "text": "Most players miss it.",
+     "level_db": 2.1,
+     "f0_st": 4.56,
+     "wpm": 250.0,
+     "level_rel_db": -1.8
+    },
+    {
+     "text": "Watch the LOW man.",
+     "level_db": 3.9,
+     "f0_st": 3.32,
+     "wpm": 193.5,
+     "level_rel_db": 0.0
+    },
+    {
+     "text": "He decides everything.",
+     "level_db": 1.7,
+     "f0_st": 1.37,
+     "wpm": 122.4,
+     "level_rel_db": -2.2
+    }
+   ],
+   "duration_s": 7.44,
+   "targets": {
+    "style_known": true,
+    "wpm_target": [
+     165,
+     205
+    ],
+    "wpm_in": true,
+    "wpm_dev": 0.0,
+    "pauses": {
+     "full_stop": {
+      "target": [
+       0.3,
+       0.45
+      ],
+      "median_s": 0.245,
+      "in": false
+     }
+    }
+   },
+   "features": {
+    "artic_wpm": 182.9,
+    "wpm": 167.1,
+    "f0_median_hz": 158.6,
+    "f0_range_st": 12.43,
+    "f0_std_st": 4.56,
+    "pause_share": 0.086,
+    "full_stop_s": 0.245,
+    "word_contrast_db": 5.64,
+    "emph_level_db": 5.45,
+    "lufs_raw": -23.1
+   }
+  },
+  {
+   "style": "documentary_storytelling",
+   "audio": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/D_audio_styles/3_documentary_storytelling.mp3",
+   "words_source": "energy_dp_estimate",
+   "metrics": {
+    "words": 21,
+    "span_s": 7.77,
+    "wpm": 162.2,
+    "artic_wpm": 193.8,
+    "words_per_sentence": 7.0,
+    "pauses": {
+     "none": {
+      "n": 16,
+      "median_s": 0.0,
+      "p90_s": 0.07
+     },
+     "comma": {
+      "n": 2,
+      "median_s": 0.24,
+      "p90_s": 0.312
+     },
+     "full_stop": {
+      "n": 2,
+      "median_s": 0.47,
+      "p90_s": 0.486
+     }
+    },
+    "interrupt_frac": 0.0,
+    "pause_share": 0.163,
+    "pitch": {
+     "median_hz": 129.9,
+     "std_st": 4.16,
+     "range_p10_p90_st": 11.89,
+     "voiced_frames": 383
+    },
+    "endings": {
+     "n": 1,
+     "statement_median_st": -4.02,
+     "question_median_st": null,
+     "exclaim_median_st": null,
+     "falling_frac": 1.0
+    },
+    "word_level": {
+     "contrast_p90_p10_db": 9.5,
+     "std_db": 3.89
+    },
+    "questions": 0,
+    "exclaims": 0
+   },
+   "raw": {
+    "lufs": -24.6,
+    "tp_dbtp": -3.8,
+    "lra": 2.0
+   },
+   "emphasis": {
+    "word": "LOW",
+    "start": 5.61,
+    "level_vs_take_db": 3.76,
+    "level_vs_sentence_db": 2.09,
+    "f0_vs_take_st": 2.47,
+    "f0_peak_vs_take_st": 3.78,
+    "duration_ratio": 0.97,
+    "level_rank": 2
+   },
+   "contour": [
+    {
+     "text": "The defense traps the ball, and the big ",
+     "level_db": 0.8,
+     "f0_st": -0.03,
+     "wpm": 196.7,
+     "level_rel_db": 0.0
+    },
+    {
+     "text": "Most players miss it.",
+     "level_db": -0.0,
+     "f0_st": 3.41,
+     "wpm": 224.3,
+     "level_rel_db": -0.8
+    },
+    {
+     "text": "Watch the LOW man, he decides everything",
+     "level_db": 0.8,
+     "f0_st": 2.47,
+     "wpm": 155.0,
+     "level_rel_db": 0.0
+    }
+   ],
+   "duration_s": 8.08,
+   "targets": {
+    "style_known": true,
+    "wpm_target": [
+     125,
+     155
+    ],
+    "wpm_in": false,
+    "wpm_dev": 7.2,
+    "pauses": {
+     "comma": {
+      "target": [
+       0.2,
+       0.35
+      ],
+      "median_s": 0.24,
+      "in": true
+     },
+     "full_stop": {
+      "target": [
+       0.45,
+       0.75
+      ],
+      "median_s": 0.47,
+      "in": true
+     }
+    }
+   },
+   "features": {
+    "artic_wpm": 193.8,
+    "wpm": 162.2,
+    "f0_median_hz": 129.9,
+    "f0_range_st": 11.89,
+    "f0_std_st": 4.16,
+    "pause_share": 0.163,
+    "full_stop_s": 0.47,
+    "word_contrast_db": 9.5,
+    "emph_level_db": 3.76,
+    "lufs_raw": -24.6
+   }
+  },
+  {
+   "style": "high_energy_social",
+   "audio": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/D_audio_styles/4_high_energy_social.mp3",
+   "words_source": "energy_dp_estimate",
+   "metrics": {
+    "words": 20,
+    "span_s": 7.21,
+    "wpm": 166.4,
+    "artic_wpm": 172.4,
+    "words_per_sentence": 4.0,
+    "pauses": {
+     "none": {
+      "n": 15,
+      "median_s": 0.0,
+      "p90_s": 0.06
+     },
+     "exclaim": {
+      "n": 1,
+      "median_s": 0.11,
+      "p90_s": 0.11
+     },
+     "full_stop": {
+      "n": 3,
+      "median_s": 0.21,
+      "p90_s": 0.242
+     }
+    },
+    "interrupt_frac": 0.0,
+    "pause_share": 0.035,
+    "pitch": {
+     "median_hz": 196.4,
+     "std_st": 3.75,
+     "range_p10_p90_st": 10.08,
+     "voiced_frames": 461
+    },
+    "endings": {
+     "n": 4,
+     "statement_median_st": -1.83,
+     "question_median_st": null,
+     "exclaim_median_st": -0.47,
+     "falling_frac": 0.5
+    },
+    "word_level": {
+     "contrast_p90_p10_db": 4.94,
+     "std_db": 2.45
+    },
+    "questions": 0,
+    "exclaims": 1
+   },
+   "raw": {
+    "lufs": -21.8,
+    "tp_dbtp": -6.5,
+    "lra": 0.9
+   },
+   "emphasis": {
+    "word": "LOW",
+    "start": 5.04,
+    "level_vs_take_db": 4.99,
+    "level_vs_sentence_db": 3.29,
+    "f0_vs_take_st": 1.78,
+    "f0_peak_vs_take_st": 2.36,
+    "duration_ratio": 1.05,
+    "level_rank": 1
+   },
+   "contour": [
+    {
+     "text": "The defense traps the ball!",
+     "level_db": 2.4,
+     "f0_st": 1.56,
+     "wpm": 205.5,
+     "level_rel_db": -2.0
+    },
+    {
+     "text": "The big rolls free.",
+     "level_db": 2.1,
+     "f0_st": -0.11,
+     "wpm": 206.9,
+     "level_rel_db": -2.3
+    },
+    {
+     "text": "Most players miss it.",
+     "level_db": 2.6,
+     "f0_st": 2.18,
+     "wpm": 205.1,
+     "level_rel_db": -1.8
+    },
+    {
+     "text": "Watch the LOW man.",
+     "level_db": 4.4,
+     "f0_st": 0.66,
+     "wpm": 195.1,
+     "level_rel_db": 0.0
+    },
+    {
+     "text": "He decides everything.",
+     "level_db": 2.0,
+     "f0_st": -0.75,
+     "wpm": 127.7,
+     "level_rel_db": -2.4
+    }
+   ],
+   "duration_s": 7.52,
+   "targets": {
+    "style_known": true,
+    "wpm_target": [
+     175,
+     205
+    ],
+    "wpm_in": false,
+    "wpm_dev": -8.6,
+    "pauses": {
+     "full_stop": {
+      "target": [
+       0.2,
+       0.35
+      ],
+      "median_s": 0.21,
+      "in": true
+     }
+    }
+   },
+   "features": {
+    "artic_wpm": 172.4,
+    "wpm": 166.4,
+    "f0_median_hz": 196.4,
+    "f0_range_st": 10.08,
+    "f0_std_st": 3.75,
+    "pause_share": 0.035,
+    "full_stop_s": 0.21,
+    "word_contrast_db": 4.94,
+    "emph_level_db": 4.99,
+    "lufs_raw": -21.8
+   }
+  },
+  {
+   "style": "educational_clarity",
+   "audio": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/D_audio_styles/5_educational_clarity.mp3",
+   "words_source": "energy_dp_estimate",
+   "metrics": {
+    "words": 21,
+    "span_s": 8.58,
+    "wpm": 146.9,
+    "artic_wpm": 171.4,
+    "words_per_sentence": 5.2,
+    "pauses": {
+     "none": {
+      "n": 16,
+      "median_s": 0.0,
+      "p90_s": 0.1
+     },
+     "comma": {
+      "n": 1,
+      "median_s": 0.15,
+      "p90_s": 0.15
+     },
+     "full_stop": {
+      "n": 3,
+      "median_s": 0.39,
+      "p90_s": 0.446
+     }
+    },
+    "interrupt_frac": 0.0,
+    "pause_share": 0.143,
+    "pitch": {
+     "median_hz": 138.0,
+     "std_st": 3.9,
+     "range_p10_p90_st": 10.74,
+     "voiced_frames": 448
+    },
+    "endings": {
+     "n": 2,
+     "statement_median_st": -6.31,
+     "question_median_st": null,
+     "exclaim_median_st": null,
+     "falling_frac": 1.0
+    },
+    "word_level": {
+     "contrast_p90_p10_db": 7.4,
+     "std_db": 2.81
+    },
+    "questions": 0,
+    "exclaims": 0
+   },
+   "raw": {
+    "lufs": -23.9,
+    "tp_dbtp": -7.3,
+    "lra": 1.3
+   },
+   "emphasis": {
+    "word": "LOW",
+    "start": 6.08,
+    "level_vs_take_db": 3.89,
+    "level_vs_sentence_db": 2.15,
+    "f0_vs_take_st": -1.02,
+    "f0_peak_vs_take_st": -0.72,
+    "duration_ratio": 1.42,
+    "level_rank": 1
+   },
+   "contour": [
+    {
+     "text": "The defense traps the ball, and the big ",
+     "level_db": 1.1,
+     "f0_st": -0.38,
+     "wpm": 185.8,
+     "level_rel_db": -1.1
+    },
+    {
+     "text": "Most players miss it.",
+     "level_db": 1.4,
+     "f0_st": 0.41,
+     "wpm": 201.7,
+     "level_rel_db": -0.8
+    },
+    {
+     "text": "Watch the LOW man.",
+     "level_db": 2.2,
+     "f0_st": -0.89,
+     "wpm": 167.8,
+     "level_rel_db": 0.0
+    },
+    {
+     "text": "He decides everything.",
+     "level_db": -0.7,
+     "f0_st": -2.12,
+     "wpm": 120.0,
+     "level_rel_db": -2.9
+    }
+   ],
+   "duration_s": 8.88,
+   "targets": {
+    "style_known": true,
+    "wpm_target": [
+     140,
+     165
+    ],
+    "wpm_in": true,
+    "wpm_dev": 0.0,
+    "pauses": {
+     "comma": {
+      "target": [
+       0.15,
+       0.3
+      ],
+      "median_s": 0.15,
+      "in": true
+     },
+     "full_stop": {
+      "target": [
+       0.35,
+       0.6
+      ],
+      "median_s": 0.39,
+      "in": true
+     }
+    }
+   },
+   "features": {
+    "artic_wpm": 171.4,
+    "wpm": 146.9,
+    "f0_median_hz": 138.0,
+    "f0_range_st": 10.74,
+    "f0_std_st": 3.9,
+    "pause_share": 0.143,
+    "full_stop_s": 0.39,
+    "word_contrast_db": 7.4,
+    "emph_level_db": 3.89,
+    "lufs_raw": -23.9
+   }
+  }
+ ],
+ "pairs": [
+  {
+   "a": "tactical_authority",
+   "b": "curiosity_suspense",
+   "diffs": {
+    "artic_wpm_rel": 0.026,
+    "wpm_rel": 0.016,
+    "f0_median_st": 1.457,
+    "f0_range_st": 2.24,
+    "f0_std_st": 0.75,
+    "pause_share": 0.038,
+    "full_stop_s": 0.025,
+    "word_contrast_db": 0.12,
+    "emph_level_db": 1.17,
+    "lufs_raw": 0.0
+   },
+   "above_jnd": [
+    "f0_median_st",
+    "f0_range_st",
+    "f0_std_st"
+   ],
+   "n_above": 3,
+   "verdict": "DISTINGUISHABLE BY THE NUMBERS"
+  },
+  {
+   "a": "tactical_authority",
+   "b": "educational_clarity",
+   "diffs": {
+    "artic_wpm_rel": 0.091,
+    "wpm_rel": 0.113,
+    "f0_median_st": 0.952,
+    "f0_range_st": 0.55,
+    "f0_std_st": 0.09,
+    "pause_share": 0.019,
+    "full_stop_s": 0.12,
+    "word_contrast_db": 1.64,
+    "emph_level_db": 0.39,
+    "lufs_raw": 0.8
+   },
+   "above_jnd": [
+    "artic_wpm_rel",
+    "full_stop_s",
+    "wpm_rel"
+   ],
+   "n_above": 3,
+   "verdict": "DISTINGUISHABLE BY THE NUMBERS"
+  },
+  {
+   "a": "tactical_authority",
+   "b": "high_energy_social",
+   "diffs": {
+    "artic_wpm_rel": 0.086,
+    "wpm_rel": 0.011,
+    "f0_median_st": 5.158,
+    "f0_range_st": 0.11,
+    "f0_std_st": 0.06,
+    "pause_share": 0.089,
+    "full_stop_s": 0.06,
+    "word_contrast_db": 0.82,
+    "emph_level_db": 0.71,
+    "lufs_raw": 1.3
+   },
+   "above_jnd": [
+    "artic_wpm_rel",
+    "f0_median_st",
+    "full_stop_s",
+    "pause_share"
+   ],
+   "n_above": 4,
+   "verdict": "DISTINGUISHABLE BY THE NUMBERS"
+  },
+  {
+   "a": "curiosity_suspense",
+   "b": "high_energy_social",
+   "diffs": {
+    "artic_wpm_rel": 0.059,
+    "wpm_rel": 0.004,
+    "f0_median_st": 3.701,
+    "f0_range_st": 2.35,
+    "f0_std_st": 0.81,
+    "pause_share": 0.051,
+    "full_stop_s": 0.035,
+    "word_contrast_db": 0.7,
+    "emph_level_db": 0.46,
+    "lufs_raw": 1.3
+   },
+   "above_jnd": [
+    "f0_median_st",
+    "f0_range_st",
+    "f0_std_st",
+    "pause_share"
+   ],
+   "n_above": 4,
+   "verdict": "DISTINGUISHABLE BY THE NUMBERS"
+  },
+  {
+   "a": "tactical_authority",
+   "b": "documentary_storytelling",
+   "diffs": {
+    "artic_wpm_rel": 0.031,
+    "wpm_rel": 0.014,
+    "f0_median_st": 1.999,
+    "f0_range_st": 1.7,
+    "f0_std_st": 0.35,
+    "pause_share": 0.039,
+    "full_stop_s": 0.2,
+    "word_contrast_db": 3.74,
+    "emph_level_db": 0.52,
+    "lufs_raw": 1.5
+   },
+   "above_jnd": [
+    "f0_median_st",
+    "f0_range_st",
+    "full_stop_s",
+    "lufs_raw",
+    "word_contrast_db"
+   ],
+   "n_above": 5,
+   "verdict": "DISTINGUISHABLE BY THE NUMBERS"
+  },
+  {
+   "a": "curiosity_suspense",
+   "b": "documentary_storytelling",
+   "diffs": {
+    "artic_wpm_rel": 0.058,
+    "wpm_rel": 0.03,
+    "f0_median_st": 3.456,
+    "f0_range_st": 0.54,
+    "f0_std_st": 0.4,
+    "pause_share": 0.077,
+    "full_stop_s": 0.225,
+    "word_contrast_db": 3.86,
+    "emph_level_db": 1.69,
+    "lufs_raw": 1.5
+   },
+   "above_jnd": [
+    "f0_median_st",
+    "full_stop_s",
+    "lufs_raw",
+    "pause_share",
+    "word_contrast_db"
+   ],
+   "n_above": 5,
+   "verdict": "DISTINGUISHABLE BY THE NUMBERS"
+  },
+  {
+   "a": "documentary_storytelling",
+   "b": "educational_clarity",
+   "diffs": {
+    "artic_wpm_rel": 0.123,
+    "wpm_rel": 0.099,
+    "f0_median_st": 1.047,
+    "f0_range_st": 1.15,
+    "f0_std_st": 0.26,
+    "pause_share": 0.02,
+    "full_stop_s": 0.08,
+    "word_contrast_db": 2.1,
+    "emph_level_db": 0.13,
+    "lufs_raw": 0.7
+   },
+   "above_jnd": [
+    "artic_wpm_rel",
+    "f0_median_st",
+    "full_stop_s",
+    "word_contrast_db",
+    "wpm_rel"
+   ],
+   "n_above": 5,
+   "verdict": "DISTINGUISHABLE BY THE NUMBERS"
+  },
+  {
+   "a": "high_energy_social",
+   "b": "educational_clarity",
+   "diffs": {
+    "artic_wpm_rel": 0.006,
+    "wpm_rel": 0.124,
+    "f0_median_st": 6.11,
+    "f0_range_st": 0.66,
+    "f0_std_st": 0.15,
+    "pause_share": 0.108,
+    "full_stop_s": 0.18,
+    "word_contrast_db": 2.46,
+    "emph_level_db": 1.1,
+    "lufs_raw": 2.1
+   },
+   "above_jnd": [
+    "f0_median_st",
+    "full_stop_s",
+    "lufs_raw",
+    "pause_share",
+    "word_contrast_db",
+    "wpm_rel"
+   ],
+   "n_above": 6,
+   "verdict": "DISTINGUISHABLE BY THE NUMBERS"
+  },
+  {
+   "a": "curiosity_suspense",
+   "b": "educational_clarity",
+   "diffs": {
+    "artic_wpm_rel": 0.065,
+    "wpm_rel": 0.129,
+    "f0_median_st": 2.409,
+    "f0_range_st": 1.69,
+    "f0_std_st": 0.66,
+    "pause_share": 0.057,
+    "full_stop_s": 0.145,
+    "word_contrast_db": 1.76,
+    "emph_level_db": 1.56,
+    "lufs_raw": 0.8
+   },
+   "above_jnd": [
+    "artic_wpm_rel",
+    "f0_median_st",
+    "f0_range_st",
+    "f0_std_st",
+    "full_stop_s",
+    "pause_share",
+    "wpm_rel"
+   ],
+   "n_above": 7,
+   "verdict": "DISTINGUISHABLE BY THE NUMBERS"
+  },
+  {
+   "a": "documentary_storytelling",
+   "b": "high_energy_social",
+   "diffs": {
+    "artic_wpm_rel": 0.117,
+    "wpm_rel": 0.026,
+    "f0_median_st": 7.157,
+    "f0_range_st": 1.81,
+    "f0_std_st": 0.41,
+    "pause_share": 0.128,
+    "full_stop_s": 0.26,
+    "word_contrast_db": 4.56,
+    "emph_level_db": 1.23,
+    "lufs_raw": 2.8
+   },
+   "above_jnd": [
+    "artic_wpm_rel",
+    "f0_median_st",
+    "f0_range_st",
+    "full_stop_s",
+    "lufs_raw",
+    "pause_share",
+    "word_contrast_db"
+   ],
+   "n_above": 7,
+   "verdict": "DISTINGUISHABLE BY THE NUMBERS"
+  }
+ ]
+}

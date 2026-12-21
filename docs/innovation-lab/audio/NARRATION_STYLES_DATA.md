@@ -17,6 +17,14 @@ Endings: F0 of the last 35 % of the sentence-final word minus the sentence media
 | e2al002 | E2A Learn lesson 002 (16:9 course) | educational_clarity | 780 | 157.8 | 164.0 | 6.3 | 0.08 | 0.04 |  | 140.2 | 4.11 | 11.04 | -0.4 | None | 11.43 |
 | e2al008 | E2A Learn lesson 008 | educational_clarity | 843 | 169.1 | 174.7 | 9.3 | 0.047 | 0.054 |  | 132.8 | 4.08 | 10.97 | 0.42 | None | 12.16 |
 | e2al012 | E2A Learn lesson 012 | educational_clarity, documentary_storytelling | 802 | 153.2 | 158.1 | 6.0 | 0.12 | 0.08 | 0.1 | 141.5 | 4.1 | 10.99 | 0.88 | -2.36 | 11.83 |
+| styles21_tactical_authority | REAL Lab take (21 Dec 2026, styles demo; not published) | tactical_authority | 21 | 164.5 | 187.8 | 5.2 | 0.27 | 0.09 |  | 145.8 | 3.81 | 10.19 | 3.04 | None | 5.76 |
+| styles21_curiosity_suspense | REAL Lab take (21 Dec 2026, styles demo; not published) | curiosity_suspense | 20 | 167.1 | 182.9 | 4.0 | 0.245 |  |  | 158.6 | 4.56 | 12.43 | 0.02 | None | 5.64 |
+| styles21_documentary_storytelling | REAL Lab take (21 Dec 2026, styles demo; not published) | documentary_storytelling | 21 | 162.2 | 193.8 | 7.0 | 0.47 | 0.24 |  | 129.9 | 4.16 | 11.89 | -4.02 | None | 9.5 |
+| styles21_high_energy_social | REAL Lab take (21 Dec 2026, styles demo; not published) | high_energy_social | 20 | 166.4 | 172.4 | 4.0 | 0.21 |  |  | 196.4 | 3.75 | 10.08 | -1.83 | None | 4.94 |
+| styles21_educational_clarity | REAL Lab take (21 Dec 2026, styles demo; not published) | educational_clarity | 21 | 146.9 | 171.4 | 5.2 | 0.39 | 0.15 |  | 138.0 | 3.9 | 10.74 | -6.31 | None | 7.4 |
+
+Rows with real=True / use_for_targets=False (e.g. styles21_*) are REAL directed takes measured with an energy
+alignment (script_align.py, not TTS / STT); they are listed but NOT used for the per-style targets below.
 
 ## Per style (min / median / max over the takes assigned to it)
 

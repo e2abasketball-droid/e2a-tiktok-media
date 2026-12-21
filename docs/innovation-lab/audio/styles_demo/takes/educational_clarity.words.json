@@ -1,0 +1,134 @@
+{
+ "align_source": "energy_dp_estimate",
+ "note": "Known-script energy alignment (script_align.py). NOT TTS alignment, NOT STT: it does not prove what was spoken.",
+ "speech_threshold_db": -42.3,
+ "cost": 5.9,
+ "words": [
+  {
+   "text": "The",
+   "type": "word",
+   "start": 0.08,
+   "end": 0.33
+  },
+  {
+   "text": "defense",
+   "type": "word",
+   "start": 0.33,
+   "end": 1.01
+  },
+  {
+   "text": "traps",
+   "type": "word",
+   "start": 1.01,
+   "end": 1.29
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 1.29,
+   "end": 1.49
+  },
+  {
+   "text": "ball,",
+   "type": "word",
+   "start": 1.49,
+   "end": 1.68
+  },
+  {
+   "text": "and",
+   "type": "word",
+   "start": 1.83,
+   "end": 2.15
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 2.25,
+   "end": 2.47
+  },
+  {
+   "text": "big",
+   "type": "word",
+   "start": 2.47,
+   "end": 2.7
+  },
+  {
+   "text": "rolls",
+   "type": "word",
+   "start": 2.7,
+   "end": 2.95
+  },
+  {
+   "text": "free.",
+   "type": "word",
+   "start": 3.02,
+   "end": 3.31
+  },
+  {
+   "text": "Most",
+   "type": "word",
+   "start": 3.77,
+   "end": 4.03
+  },
+  {
+   "text": "players",
+   "type": "word",
+   "start": 4.09,
+   "end": 4.4
+  },
+  {
+   "text": "miss",
+   "type": "word",
+   "start": 4.4,
+   "end": 4.7
+  },
+  {
+   "text": "it.",
+   "type": "word",
+   "start": 4.7,
+   "end": 4.96
+  },
+  {
+   "text": "Watch",
+   "type": "word",
+   "start": 5.35,
+   "end": 5.76
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 5.86,
+   "end": 6.08
+  },
+  {
+   "text": "LOW",
+   "type": "word",
+   "start": 6.08,
+   "end": 6.42
+  },
+  {
+   "text": "man.",
+   "type": "word",
+   "start": 6.42,
+   "end": 6.78
+  },
+  {
+   "text": "He",
+   "type": "word",
+   "start": 7.16,
+   "end": 7.44
+  },
+  {
+   "text": "decides",
+   "type": "word",
+   "start": 7.44,
+   "end": 7.98
+  },
+  {
+   "text": "everything.",
+   "type": "word",
+   "start": 8.14,
+   "end": 8.66
+  }
+ ]
+}

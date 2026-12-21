@@ -52,3 +52,12 @@ CUT_NARRATION, ABRUPT_END, LONG_SILENCE, CLIPPING, DISTORTION, MUSIC_LOUD, LEVEL
 HEURISTIC, HUMAN-LISTEN = HUMAN. Tests: `tools/tests/test_lab_audio_detectors.py` (28 synthetic positive/negative tests).
 Known: Scribe words read 40-120 ms late (AV_DESYNC WARN on E2A Learn takes); `edit-words.json` of Point Guard V002 is
 an edit timeline, so it correctly FAILS against the raw take.
+
+## 5. Real styles takes (wave 5, `audio5`) — see `styles_demo/STYLES_REPORT.md`
+- `script_align.py`: known-script energy alignment (0 credits) when TTS/Scribe words were not saved; labelled
+  `energy_dp_estimate` (NOT TTS, NOT STT). `--validate` vs real TTS alignment: median start error 50-100 ms on 8 takes.
+- `style_compare.py`: take_metrics + emphasis word + per-sentence contour + style targets + pairwise JND check.
+- `styles_pack.py process|mix|pack|all`: voice-dynamics --preserve -> -14 LUFS, detectors + narration validator; adaptive
+  music demo (library drop on the reveal, 1 SFX event, audio gate); comparison MP3 + 1080x1920 drawtext MP4.
+- Corpus: 5 `styles21_*` takes added as `real: true, synthetic: false, use_for_targets: false` (listed, not used for targets).
+- Tests: `tools/tests/test_lab_audio_styles.py`.

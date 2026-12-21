@@ -699,6 +699,301 @@
     "questions": 4,
     "exclaims": 0
    }
+  },
+  {
+   "id": "styles21_tactical_authority",
+   "status": "REAL Lab take (21 Dec 2026, styles demo; not published)",
+   "styles": [
+    "tactical_authority"
+   ],
+   "real": true,
+   "synthetic": false,
+   "directed_style": "tactical_authority",
+   "generation": "0bS6FbWVQrUHCSIyjiQe",
+   "align_source": "energy_dp_estimate",
+   "use_for_targets": false,
+   "audio": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/D_audio_styles/1_tactical_authority.mp3",
+   "words": "docs/innovation-lab/audio/styles_demo/takes/tactical_authority.words.json",
+   "metrics": {
+    "words": 21,
+    "span_s": 7.66,
+    "wpm": 164.5,
+    "artic_wpm": 187.8,
+    "words_per_sentence": 5.2,
+    "pauses": {
+     "none": {
+      "n": 16,
+      "median_s": 0.0,
+      "p90_s": 0.08
+     },
+     "comma": {
+      "n": 1,
+      "median_s": 0.09,
+      "p90_s": 0.09
+     },
+     "full_stop": {
+      "n": 3,
+      "median_s": 0.27,
+      "p90_s": 0.39
+     }
+    },
+    "interrupt_frac": 0.0,
+    "pause_share": 0.124,
+    "pitch": {
+     "median_hz": 145.8,
+     "std_st": 3.81,
+     "range_p10_p90_st": 10.19,
+     "voiced_frames": 426
+    },
+    "endings": {
+     "n": 1,
+     "statement_median_st": 3.04,
+     "question_median_st": null,
+     "exclaim_median_st": null,
+     "falling_frac": 0.0
+    },
+    "word_level": {
+     "contrast_p90_p10_db": 5.76,
+     "std_db": 2.74
+    },
+    "questions": 0,
+    "exclaims": 0
+   }
+  },
+  {
+   "id": "styles21_curiosity_suspense",
+   "status": "REAL Lab take (21 Dec 2026, styles demo; not published)",
+   "styles": [
+    "curiosity_suspense"
+   ],
+   "real": true,
+   "synthetic": false,
+   "directed_style": "curiosity_suspense",
+   "generation": "dg7KTTvCgNLcl7W8o7YV",
+   "align_source": "energy_dp_estimate",
+   "use_for_targets": false,
+   "audio": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/D_audio_styles/2_curiosity_suspense.mp3",
+   "words": "docs/innovation-lab/audio/styles_demo/takes/curiosity_suspense.words.json",
+   "metrics": {
+    "words": 20,
+    "span_s": 7.18,
+    "wpm": 167.1,
+    "artic_wpm": 182.9,
+    "words_per_sentence": 4.0,
+    "pauses": {
+     "none": {
+      "n": 15,
+      "median_s": 0.0,
+      "p90_s": 0.042
+     },
+     "full_stop": {
+      "n": 4,
+      "median_s": 0.245,
+      "p90_s": 0.322
+     }
+    },
+    "interrupt_frac": 0.0,
+    "pause_share": 0.086,
+    "pitch": {
+     "median_hz": 158.6,
+     "std_st": 4.56,
+     "range_p10_p90_st": 12.43,
+     "voiced_frames": 393
+    },
+    "endings": {
+     "n": 5,
+     "statement_median_st": 0.02,
+     "question_median_st": null,
+     "exclaim_median_st": null,
+     "falling_frac": 0.4
+    },
+    "word_level": {
+     "contrast_p90_p10_db": 5.64,
+     "std_db": 2.35
+    },
+    "questions": 0,
+    "exclaims": 0
+   }
+  },
+  {
+   "id": "styles21_documentary_storytelling",
+   "status": "REAL Lab take (21 Dec 2026, styles demo; not published)",
+   "styles": [
+    "documentary_storytelling"
+   ],
+   "real": true,
+   "synthetic": false,
+   "directed_style": "documentary_storytelling",
+   "generation": "PEKaXjcGr70lgeI5I5dj",
+   "align_source": "energy_dp_estimate",
+   "use_for_targets": false,
+   "audio": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/D_audio_styles/3_documentary_storytelling.mp3",
+   "words": "docs/innovation-lab/audio/styles_demo/takes/documentary_storytelling.words.json",
+   "metrics": {
+    "words": 21,
+    "span_s": 7.77,
+    "wpm": 162.2,
+    "artic_wpm": 193.8,
+    "words_per_sentence": 7.0,
+    "pauses": {
+     "none": {
+      "n": 16,
+      "median_s": 0.0,
+      "p90_s": 0.07
+     },
+     "comma": {
+      "n": 2,
+      "median_s": 0.24,
+      "p90_s": 0.312
+     },
+     "full_stop": {
+      "n": 2,
+      "median_s": 0.47,
+      "p90_s": 0.486
+     }
+    },
+    "interrupt_frac": 0.0,
+    "pause_share": 0.163,
+    "pitch": {
+     "median_hz": 129.9,
+     "std_st": 4.16,
+     "range_p10_p90_st": 11.89,
+     "voiced_frames": 383
+    },
+    "endings": {
+     "n": 1,
+     "statement_median_st": -4.02,
+     "question_median_st": null,
+     "exclaim_median_st": null,
+     "falling_frac": 1.0
+    },
+    "word_level": {
+     "contrast_p90_p10_db": 9.5,
+     "std_db": 3.89
+    },
+    "questions": 0,
+    "exclaims": 0
+   }
+  },
+  {
+   "id": "styles21_high_energy_social",
+   "status": "REAL Lab take (21 Dec 2026, styles demo; not published)",
+   "styles": [
+    "high_energy_social"
+   ],
+   "real": true,
+   "synthetic": false,
+   "directed_style": "high_energy_social",
+   "generation": "ITBqEIILHmTeIlFeCteA",
+   "align_source": "energy_dp_estimate",
+   "use_for_targets": false,
+   "audio": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/D_audio_styles/4_high_energy_social.mp3",
+   "words": "docs/innovation-lab/audio/styles_demo/takes/high_energy_social.words.json",
+   "metrics": {
+    "words": 20,
+    "span_s": 7.21,
+    "wpm": 166.4,
+    "artic_wpm": 172.4,
+    "words_per_sentence": 4.0,
+    "pauses": {
+     "none": {
+      "n": 15,
+      "median_s": 0.0,
+      "p90_s": 0.06
+     },
+     "exclaim": {
+      "n": 1,
+      "median_s": 0.11,
+      "p90_s": 0.11
+     },
+     "full_stop": {
+      "n": 3,
+      "median_s": 0.21,
+      "p90_s": 0.242
+     }
+    },
+    "interrupt_frac": 0.0,
+    "pause_share": 0.035,
+    "pitch": {
+     "median_hz": 196.4,
+     "std_st": 3.75,
+     "range_p10_p90_st": 10.08,
+     "voiced_frames": 461
+    },
+    "endings": {
+     "n": 4,
+     "statement_median_st": -1.83,
+     "question_median_st": null,
+     "exclaim_median_st": -0.47,
+     "falling_frac": 0.5
+    },
+    "word_level": {
+     "contrast_p90_p10_db": 4.94,
+     "std_db": 2.45
+    },
+    "questions": 0,
+    "exclaims": 1
+   }
+  },
+  {
+   "id": "styles21_educational_clarity",
+   "status": "REAL Lab take (21 Dec 2026, styles demo; not published)",
+   "styles": [
+    "educational_clarity"
+   ],
+   "real": true,
+   "synthetic": false,
+   "directed_style": "educational_clarity",
+   "generation": "kVc8zB4XzFDP3KuA8TVa",
+   "align_source": "energy_dp_estimate",
+   "use_for_targets": false,
+   "audio": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/D_audio_styles/5_educational_clarity.mp3",
+   "words": "docs/innovation-lab/audio/styles_demo/takes/educational_clarity.words.json",
+   "metrics": {
+    "words": 21,
+    "span_s": 8.58,
+    "wpm": 146.9,
+    "artic_wpm": 171.4,
+    "words_per_sentence": 5.2,
+    "pauses": {
+     "none": {
+      "n": 16,
+      "median_s": 0.0,
+      "p90_s": 0.1
+     },
+     "comma": {
+      "n": 1,
+      "median_s": 0.15,
+      "p90_s": 0.15
+     },
+     "full_stop": {
+      "n": 3,
+      "median_s": 0.39,
+      "p90_s": 0.446
+     }
+    },
+    "interrupt_frac": 0.0,
+    "pause_share": 0.143,
+    "pitch": {
+     "median_hz": 138.0,
+     "std_st": 3.9,
+     "range_p10_p90_st": 10.74,
+     "voiced_frames": 448
+    },
+    "endings": {
+     "n": 2,
+     "statement_median_st": -6.31,
+     "question_median_st": null,
+     "exclaim_median_st": null,
+     "falling_frac": 1.0
+    },
+    "word_level": {
+     "contrast_p90_p10_db": 7.4,
+     "std_db": 2.81
+    },
+    "questions": 0,
+    "exclaims": 0
+   }
   }
  ],
  "styles": {

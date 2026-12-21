@@ -202,7 +202,7 @@ def run_corpus(path):
 def aggregate(rows):
     out = {}
     for r in rows:
-        if 'metrics' not in r:
+        if 'metrics' not in r or r.get('use_for_targets') is False:   # directed demo takes: reported, not targets
             continue
         for s in r['styles']:
             out.setdefault(s, []).append(r)
@@ -243,6 +243,8 @@ def to_md(rep):
                  f"{m['words_per_sentence']} | {p('full_stop')} | {p('comma')} | {p('question')} | {m['pitch']['median_hz']} | "
                  f"{m['pitch']['std_st']} | {m['pitch']['range_p10_p90_st']} | {m['endings']['statement_median_st']} | "
                  f"{m['endings']['question_median_st']} | {m['word_level']['contrast_p90_p10_db']} |")
+    L += ['', 'Rows with real=True / use_for_targets=False (e.g. styles21_*) are REAL directed takes measured with an energy',
+          'alignment (script_align.py, not TTS / STT); they are listed but NOT used for the per-style targets below.']
     L += ['', '## Per style (min / median / max over the takes assigned to it)', '']
     for s, a in rep['styles'].items():
         L.append(f"### {s} ({a['n_takes']} takes: {', '.join(a['takes'])})")

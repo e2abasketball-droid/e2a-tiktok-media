@@ -1,0 +1,134 @@
+{
+ "align_source": "energy_dp_estimate",
+ "note": "Known-script energy alignment (script_align.py). NOT TTS alignment, NOT STT: it does not prove what was spoken.",
+ "speech_threshold_db": -42.5,
+ "cost": 6.47,
+ "words": [
+  {
+   "text": "The",
+   "type": "word",
+   "start": 0.11,
+   "end": 0.33
+  },
+  {
+   "text": "defense",
+   "type": "word",
+   "start": 0.33,
+   "end": 0.94
+  },
+  {
+   "text": "traps",
+   "type": "word",
+   "start": 0.94,
+   "end": 1.19
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 1.19,
+   "end": 1.4
+  },
+  {
+   "text": "ball,",
+   "type": "word",
+   "start": 1.4,
+   "end": 1.62
+  },
+  {
+   "text": "and",
+   "type": "word",
+   "start": 1.77,
+   "end": 2.07
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 2.15,
+   "end": 2.34
+  },
+  {
+   "text": "big",
+   "type": "word",
+   "start": 2.34,
+   "end": 2.59
+  },
+  {
+   "text": "rolls",
+   "type": "word",
+   "start": 2.59,
+   "end": 2.86
+  },
+  {
+   "text": "free.",
+   "type": "word",
+   "start": 2.86,
+   "end": 3.16
+  },
+  {
+   "text": "Most",
+   "type": "word",
+   "start": 3.65,
+   "end": 3.87
+  },
+  {
+   "text": "players",
+   "type": "word",
+   "start": 3.93,
+   "end": 4.3
+  },
+  {
+   "text": "miss",
+   "type": "word",
+   "start": 4.3,
+   "end": 4.48
+  },
+  {
+   "text": "it.",
+   "type": "word",
+   "start": 4.48,
+   "end": 4.72
+  },
+  {
+   "text": "Watch",
+   "type": "word",
+   "start": 5.17,
+   "end": 5.42
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 5.42,
+   "end": 5.61
+  },
+  {
+   "text": "LOW",
+   "type": "word",
+   "start": 5.61,
+   "end": 5.82
+  },
+  {
+   "text": "man,",
+   "type": "word",
+   "start": 5.82,
+   "end": 6.12
+  },
+  {
+   "text": "he",
+   "type": "word",
+   "start": 6.45,
+   "end": 6.72
+  },
+  {
+   "text": "decides",
+   "type": "word",
+   "start": 6.72,
+   "end": 7.24
+  },
+  {
+   "text": "everything.",
+   "type": "word",
+   "start": 7.37,
+   "end": 7.88
+  }
+ ]
+}
