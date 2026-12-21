@@ -61,3 +61,28 @@ Author run: 13/15 plays pass every gate (zoom, wing-pnr-drop fail qc2 BODY_YAW_R
 - Plays are slower than real (8-10 s for a PnR read) because beats are sequential and defenders wait instead of colliding.
 - Board title defaults to the first 60 chars of the text: pass `--name` (the rendered candidate shows the raw text as title).
 - Coverage names are not drawn as engine graphics (only defender paths + board `coverages`).
+
+## Owner sentence clean end to end (ownerfix, S2 wave 4)
+Status: VALIDADO AUTOMÁTICAMENTE (gates) / LISTO PARA REVISIÓN HUMANA (coach: is the X2 trail path a good chase?).
+- `tools/lab/bbintel/def_avoid.py` (new): defender path avoidance measured on the **engine** path (compiler.build_track +
+  feasible.EngineTrack = exact play.ts clamped spline). The scheduler model said 0.76 m for the owner DROP branch; the engine
+  blends consecutive legs into one spline and drew X2 through O2 at 0.55 m (TRUNK_INTERPENETRATION). Pairs with a defender
+  closer than `FIX_BELOW` 0.70 m (screener vs screened defender exempt around the screen window) get the defender's leg
+  re-planned: via BEHIND the attacker / around him / OVER or UNDER the screen spot, and/or a 0.1-0.7 s wait; duration >=
+  `Scheduler.feasible_dur` (feasible.py min time); later legs pushed only if they overlap; kept only if the closest pair
+  improves; legs before the lock (decision time / diverge_at) never move. Hooked into `text_to_board(..., avoid_defense=)`
+  and `branches.derive(..., avoid_defense=)`; default `'auto'` = only when a defender pair < `TRIGGER` 0.56 m, so every
+  installed wave-1/2 board is byte-identical (tested). Only `lab-s2-zoom` (never installed) is below the trigger and changes.
+  `python3 -I tools/lab/bbintel/def_avoid.py BOARD.json [--out F.json] [--force]`
+- Owner DROP: X2 leg `under+wait0.1` (waits for O2 to come off the screen, then trails him): 0.552 -> 0.841 m.
+- `text2play.snap_contiguous`: a leg starting within 1.5 ms of the previous end starts exactly at prev t0 + dur (float the
+  compiler computes) -> the BLITZ duplicate X2 track time (5.597 -> 5.597) from the owner sentence is gone.
+- Short passes (< 1.8 m, the blitz pocket pass, 1.5 m at 5.1 m/s) fly at 6.5 m/s (test-play: 6-14 m/s); longer passes unchanged.
+- New coverage `help_out` in branches.py: low man helps on a lane-line drive (driver stops at |x| 2.95 m, outside the restricted
+  area) -> new play `lab-s2-pnr-low-man-help-out` (all gates + bb_checks 0 ERROR). `lab-s2-pnr-low-man-help` stays (never
+  overwritten) and is marked superseded in situations.json (THREE_SECONDS ERROR O1 5.26 s).
+Measured (21 Dec): owner sentence pb2v `--turn-budget` all 5 phases PASS on DROP and SWITCH (factory WARN = script budget); the
+3-branch family (drop/switch/blitz) PASS on all three branches. Pipeline `--format three --render --turn-budget`: CANDIDATE
+(23.2 s 1080x1920, qc2 0 real ERROR, video_score 66.8/85). Tests: `tools/tests/test_lab_ownerfix.py`.
+Limits: avoidance only re-plans defenders (attackers: avoid_offense); it fixes pairs < 0.70 m, not every pair < 0.85 m;
+the chase path is geometric (no coach-taught over/under rule per coverage); the owner DROP read text still says "goes over".

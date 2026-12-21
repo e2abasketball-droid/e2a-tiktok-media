@@ -60,6 +60,8 @@ Owner sentence through pb2v (`--turn-budget`): phases 1-4 PASS; phase 5 BODY_YAW
 yaw events fixed); **still FAIL** on `TRUNK_INTERPENETRATION O2+X2` 4.87 s (0.10 s at the 0.10 s limit: X2 chases over the
 screen through the dribbler, centres 0.55 m apart) — a text2play scheduling issue for bbintel, not a turn.
 Without the flag pb2v writes byte-identical plays (compared on the owner sentence).
+**Update (ownerfix, wave 4)**: the TRUNK_INTERPENETRATION is fixed in bbintel (`tools/lab/bbintel/def_avoid.py`, engine-path defender
+avoidance): the owner sentence now passes pb2v `--turn-budget` phases 1-5 on DROP and SWITCH (and BLITZ of the 3-branch family).
 
 ## 4. Limits
 - Only qc2-flagged events (>= 4 frames above 1080 deg/s) are re-authored by default; shorter 2-3 frame spikes stay (e.g.

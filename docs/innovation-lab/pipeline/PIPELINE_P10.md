@@ -50,6 +50,13 @@ salidas con sha256, resumen, tiempos y versión de cada herramienta usada (sha25
 | frase del propietario («The player 3 has the ball up top… two possible offensive options appear») | reel | **FAILED at gates**: rama DROP, `QC2 BODY_YAW_RATE O4 8.4 s` (límite documentado de bbfix) | 8 s |
 | `low-man` (situación) | iq | **FAILED at qc**: `bb_checks` THREE_SECONDS, O1 5.26 s en la zona restringida en `lab-s2-pnr-low-man-help` (no lo detectaba ningún gate anterior) | 10 s |
 
+| frase del propietario (ownerfix, wave 4) | three `--render --turn-budget` | **CANDIDATE (rendered)**: drop/switch/blitz desde la frase, gates PASS (2 avisos), 23.2 s 1080x1920, qc2 0 ERROR real, video_score 66.8 / 85 | play 4 s, gates 6.5 s, render 43 s, qc 62 s |
+| `low-man` (ownerfix) | iq `--until gates` | gates PASS con la nueva `lab-s2-pnr-low-man-help-out`; `play:lab-s2-pnr-low-man-help` ahora **FAILED at gates** (bb_checks THREE_SECONDS) | 3 s |
+
+**ownerfix (S2 wave 4)**: la etapa gates ejecuta también `bb_checks.py` en CADA jugada (ERROR = bloqueante, HEURISTIC = aviso),
+así el fallo de 3 segundos aparece antes del render. `--turn-budget` (opt-in) aplica `tools/lab/motion/turn_budget.py` a las copias
+locales de las jugadas en la etapa play (como `pb2v --turn-budget`). El fallo de tiempo repetido de `branches.derive(blitz)` está corregido.
+
 Determinismo comprobado: los MP4 de v002 y v003 de `drop/three` tienen el mismo sha256 (`compare` no marca el mp4 como cambiado).
 Otros hallazgos de las pruebas (no corregidos aquí, no son archivos de este proyecto):
 - `branches.derive(..., blitz)` sobre la frase del propietario genera una pista de X2 con tiempo repetido (5.597 → 5.597): falla en la etapa play con `format three`.
