@@ -288,8 +288,8 @@ def not_goal_side(play):
 
 def spacing_3v2(play):
     """Owner 20 Dec (019 V3, 011 V4, 059 V3): in a 3 v 2 the ball attacks the middle, one teammate is wide in the corner and
-    the other stays near the rim. Flags 3 O vs 2 X plays where both off-ball attackers are outside 5 m when the ball
-    handler first comes within 8 m of the rim."""
+    the other stays near the rim. Flags 3 O vs 2 X plays where both off-ball attackers are outside 5 m at the decision
+    moment: the first pass, or the ball handler first within 6 m of the rim, whichever comes first."""
     pl = _play(play)
     O = [o for o in pl.O if o in pl.P]
     X = [x for x in pl.X if x in pl.P]
@@ -297,7 +297,8 @@ def spacing_3v2(play):
         return []
     for k, t in enumerate(pl.ts):
         h = pl.holder_at(t)
-        if h in pl.P and pl.P[h][k][1] < 14 and _dist(pl.P[h][k], RIM) <= 8.0:
+        first_pass = any(b['type'] == 'pass' and abs(b['t0'] - t) <= pl.dt / 2 for b in pl.ball)
+        if h in pl.P and pl.P[h][k][1] < 14 and (_dist(pl.P[h][k], RIM) <= 6.0 or first_pass):
             off = [o for o in O if o != h]
             d = sorted(_dist(pl.P[o][k], RIM) for o in off)
             if d[0] > TH['v3_outside']:
