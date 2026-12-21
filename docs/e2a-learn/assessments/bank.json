@@ -14158,7 +14158,7 @@
       ],
       "lesson_refs": [],
       "type": "hotspot",
-      "stem": "Freeze the play. O1 has the ball. One defender has left his man to help. Who?",
+      "stem": "Freeze the play. O1 has the ball. One defender has left his man to tag the roller. Who?",
       "context": "Double Drag in transition B",
       "media": {
         "kind": "situation",
@@ -14187,7 +14187,7 @@
           "id": "c",
           "text": "X4 (guards O4)",
           "correct": false,
-          "why": "No. X4 is 4.76 m from his man O4.",
+          "why": "No. X4 is 4.8 m from O4, but he is on the ball handler (0.7 m from O1), showing on the second drag screen: that is screen coverage, not the help on the roll.",
           "target": "X4"
         },
         {

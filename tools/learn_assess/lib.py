@@ -28,7 +28,11 @@ TACT_PLAYS = [os.path.join(REPO, 'template', 'tactical', 'plays'), os.path.join(
 LAB_ITEMS = os.path.join(LAB, 'tools', 'lab', 'learnlab', 'items.json')
 SITUATIONS_INTERACT = [os.path.join(REPO, 'interactive', 'learn-situations', 'situations.json'),
                        '/home/user/wt/interact/interactive/learn-situations/situations.json']
-ACADEMY = '/home/user/wt/academy/docs/e2a-learn/academy/academy.json'
+# review V005: the integrated repo copy first (the academy agent's worktree no longer exists, which silently
+# dropped academy_competencies and level floors on a rebuild); the old worktree path is kept as a fallback
+ACADEMY = next((p for p in (os.path.join(REPO, 'docs', 'e2a-learn', 'academy', 'academy.json'),
+                            '/home/user/wt/academy/docs/e2a-learn/academy/academy.json') if os.path.exists(p)),
+               os.path.join(REPO, 'docs', 'e2a-learn', 'academy', 'academy.json'))
 PROPS_DIRS = ['/tmp/learnreg/props_latest', '/tmp/learnreg/props_cur']
 LOGO = os.path.join(MAIN, 'template', 'public', 'brand', 'e2a-logo-2026.png')
 
