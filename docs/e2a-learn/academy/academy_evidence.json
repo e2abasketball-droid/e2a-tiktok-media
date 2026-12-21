@@ -1,0 +1,895 @@
+{
+  "schema": "e2a.learn.academy-evidence/v1",
+  "source": "term counts in episode.words of the master props (narration text); chapters.json titles",
+  "props_dir": "/tmp/learnreg/props_latest",
+  "episodes": {
+    "E2AL-001": {
+      "words": 693,
+      "version": "V7",
+      "terms": {
+        "help": 1,
+        "rotation": 1,
+        "closeout": 5,
+        "zone": 12,
+        "spacing": 1,
+        "high-post": 7,
+        "short-corner": 7,
+        "overload": 2,
+        "post": 8
+      }
+    },
+    "E2AL-002": {
+      "words": 840,
+      "version": "V6",
+      "terms": {
+        "help": 2,
+        "rotation": 4,
+        "closeout": 4,
+        "zone": 9,
+        "trap": 1,
+        "screen": 1,
+        "high-post": 6,
+        "short-corner": 4,
+        "overload": 1,
+        "hedge-show": 1,
+        "box-out": 3,
+        "post": 8
+      }
+    },
+    "E2AL-003": {
+      "words": 778,
+      "version": "V4",
+      "terms": {
+        "pick-and-roll": 6,
+        "help": 4,
+        "screen": 23,
+        "switch": 4,
+        "spacing": 3,
+        "hedge-show": 3
+      }
+    },
+    "E2AL-004": {
+      "words": 973,
+      "version": "V6",
+      "terms": {
+        "pick-and-roll": 5,
+        "help": 2,
+        "rotation": 4,
+        "closeout": 2,
+        "trap": 1,
+        "screen": 20,
+        "low-man": 6,
+        "switch": 7,
+        "spacing": 1,
+        "hedge-show": 16,
+        "mismatch": 3,
+        "advantage": 1,
+        "post": 2
+      }
+    },
+    "E2AL-005": {
+      "words": 1102,
+      "version": "V5",
+      "terms": {
+        "help": 1,
+        "rotation": 7,
+        "trap": 23,
+        "press": 10,
+        "spacing": 2,
+        "hedge-show": 1,
+        "denial": 1
+      }
+    },
+    "E2AL-006": {
+      "words": 778,
+      "version": "V4",
+      "terms": {
+        "help": 2,
+        "trap": 13,
+        "press": 3,
+        "screen": 1,
+        "spacing": 3,
+        "backdoor": 1,
+        "extra-pass": 1,
+        "advantage": 2
+      }
+    },
+    "E2AL-007": {
+      "words": 950,
+      "version": "V4",
+      "terms": {
+        "pick-and-roll": 3,
+        "help": 18,
+        "rotation": 2,
+        "closeout": 2,
+        "screen": 1,
+        "low-man": 1,
+        "spacing": 8,
+        "extra-pass": 3,
+        "high-post": 2,
+        "advantage": 4,
+        "post": 3
+      }
+    },
+    "E2AL-008": {
+      "words": 1095,
+      "version": "V3",
+      "terms": {
+        "help": 1,
+        "rotation": 6,
+        "closeout": 3,
+        "zone": 6,
+        "screen": 3,
+        "extra-pass": 1,
+        "high-post": 6,
+        "short-corner": 7,
+        "overload": 3,
+        "hedge-show": 1,
+        "denial": 1,
+        "advantage": 1,
+        "post": 14
+      }
+    },
+    "E2AL-009": {
+      "words": 1029,
+      "version": "V5",
+      "terms": {
+        "pick-and-roll": 2,
+        "help": 20,
+        "rotation": 10,
+        "closeout": 3,
+        "low-man": 25,
+        "spacing": 1,
+        "extra-pass": 1,
+        "denial": 1
+      }
+    },
+    "E2AL-010": {
+      "words": 899,
+      "version": "V5",
+      "terms": {
+        "help": 1,
+        "rotation": 3,
+        "zone": 1,
+        "trap": 24,
+        "press": 6
+      }
+    },
+    "E2AL-011": {
+      "words": 810,
+      "version": "V3",
+      "terms": {
+        "trap": 11,
+        "press": 5,
+        "advantage": 2
+      }
+    },
+    "E2AL-012": {
+      "words": 807,
+      "version": "V3",
+      "terms": {
+        "help": 3,
+        "rotation": 6,
+        "closeout": 3,
+        "zone": 3,
+        "high-post": 5,
+        "short-corner": 6,
+        "overload": 2,
+        "box-out": 2,
+        "post": 11
+      }
+    },
+    "E2AL-013": {
+      "words": 858,
+      "version": "V4",
+      "terms": {
+        "help": 2,
+        "rotation": 2,
+        "closeout": 1,
+        "zone": 4,
+        "trap": 13,
+        "high-post": 3,
+        "short-corner": 1,
+        "box-out": 1,
+        "denial": 1,
+        "post": 5
+      }
+    },
+    "E2AL-014": {
+      "words": 819,
+      "version": "V4",
+      "terms": {
+        "help": 2,
+        "rotation": 1,
+        "closeout": 2,
+        "zone": 9,
+        "trap": 10,
+        "spacing": 2,
+        "high-post": 9,
+        "short-corner": 6,
+        "denial": 1,
+        "advantage": 1,
+        "post": 9
+      }
+    },
+    "E2AL-015": {
+      "words": 823,
+      "version": "V2",
+      "terms": {
+        "help": 10,
+        "spacing": 3,
+        "backdoor": 3,
+        "hedge-show": 1,
+        "denial": 3,
+        "give-and-go": 2,
+        "advantage": 2
+      }
+    },
+    "E2AL-016": {
+      "words": 705,
+      "version": "V2",
+      "terms": {
+        "help": 11,
+        "rotation": 2,
+        "closeout": 15,
+        "low-man": 2
+      }
+    },
+    "E2AL-017": {
+      "words": 888,
+      "version": "V2",
+      "terms": {
+        "help": 7,
+        "rotation": 2,
+        "closeout": 1,
+        "screen": 5,
+        "spacing": 4,
+        "backdoor": 2,
+        "drive-and-kick": 1,
+        "extra-pass": 3,
+        "denial": 3,
+        "give-and-go": 3,
+        "advantage": 1
+      }
+    },
+    "E2AL-018": {
+      "words": 858,
+      "version": "V2",
+      "terms": {
+        "help": 3,
+        "rotation": 4,
+        "zone": 2,
+        "trap": 14,
+        "press": 1,
+        "switch": 8
+      }
+    },
+    "E2AL-019": {
+      "words": 884,
+      "version": "V2",
+      "terms": {
+        "help": 1,
+        "trap": 2,
+        "press": 3,
+        "screen": 4,
+        "switch": 3,
+        "backdoor": 1,
+        "hedge-show": 1,
+        "denial": 2,
+        "advantage": 2
+      }
+    },
+    "E2AL-020": {
+      "words": 699,
+      "version": "V2",
+      "terms": {
+        "help": 11,
+        "rotation": 3,
+        "closeout": 7,
+        "extra-pass": 3,
+        "hedge-show": 1,
+        "advantage": 4
+      }
+    },
+    "E2AL-021": {
+      "words": 785,
+      "version": "V2",
+      "terms": {
+        "pick-and-roll": 1,
+        "help": 18,
+        "screen": 25,
+        "switch": 1,
+        "spacing": 2,
+        "high-post": 2,
+        "post": 2
+      }
+    },
+    "E2AL-022": {
+      "words": 761,
+      "version": "V2",
+      "terms": {
+        "pick-and-roll": 1,
+        "help": 8,
+        "closeout": 1,
+        "screen": 43,
+        "switch": 5,
+        "backdoor": 3,
+        "hedge-show": 3
+      }
+    },
+    "E2AL-023": {
+      "words": 785,
+      "version": "V2",
+      "terms": {
+        "help": 2,
+        "closeout": 2,
+        "zone": 11,
+        "screen": 4,
+        "spacing": 2,
+        "high-post": 3,
+        "short-corner": 2,
+        "overload": 3,
+        "post": 6
+      }
+    },
+    "E2AL-024": {
+      "words": 805,
+      "version": "V2",
+      "terms": {
+        "pick-and-roll": 1,
+        "help": 1,
+        "closeout": 1,
+        "zone": 10,
+        "screen": 7,
+        "switch": 1,
+        "backdoor": 1,
+        "high-post": 4,
+        "hedge-show": 1,
+        "box-out": 2,
+        "post": 7
+      }
+    },
+    "E2AL-025": {
+      "words": 901,
+      "version": "V2",
+      "terms": {
+        "help": 1,
+        "zone": 1,
+        "trap": 9,
+        "press": 8
+      }
+    },
+    "E2AL-026": {
+      "words": 781,
+      "version": "V2",
+      "terms": {
+        "trap": 9,
+        "press": 10,
+        "spacing": 2,
+        "hedge-show": 1,
+        "advantage": 3
+      }
+    },
+    "E2AL-027": {
+      "words": 756,
+      "version": "V2",
+      "terms": {
+        "closeout": 1,
+        "trap": 1,
+        "screen": 37,
+        "switch": 1,
+        "backdoor": 2,
+        "extra-pass": 1
+      }
+    },
+    "E2AL-028": {
+      "words": 769,
+      "version": "V2",
+      "terms": {
+        "help": 9,
+        "rotation": 6,
+        "trap": 3,
+        "low-man": 1,
+        "denial": 3,
+        "advantage": 4,
+        "post": 8
+      }
+    },
+    "E2AL-029": {
+      "words": 734,
+      "version": "V2",
+      "terms": {
+        "pick-and-roll": 5,
+        "rotation": 3,
+        "closeout": 3,
+        "zone": 8,
+        "screen": 42,
+        "low-man": 2,
+        "high-post": 1,
+        "overload": 3,
+        "post": 2
+      }
+    },
+    "E2AL-030": {
+      "words": 762,
+      "version": "V2",
+      "terms": {
+        "pick-and-roll": 3,
+        "help": 2,
+        "closeout": 1,
+        "trap": 1,
+        "screen": 45,
+        "switch": 5,
+        "spacing": 1,
+        "backdoor": 2,
+        "mismatch": 1,
+        "advantage": 1
+      }
+    },
+    "E2AL-031": {
+      "words": 778,
+      "version": "V2",
+      "terms": {
+        "pick-and-roll": 2,
+        "help": 16,
+        "closeout": 2,
+        "trap": 1,
+        "screen": 16,
+        "low-man": 4,
+        "switch": 23,
+        "drive-and-kick": 2,
+        "mismatch": 11,
+        "advantage": 4,
+        "post": 6
+      }
+    },
+    "E2AL-032": {
+      "words": 777,
+      "version": "V2",
+      "terms": {
+        "pick-and-roll": 2,
+        "help": 4,
+        "rotation": 1,
+        "zone": 10,
+        "screen": 5,
+        "switch": 1,
+        "high-post": 3,
+        "short-corner": 4,
+        "overload": 1,
+        "hedge-show": 1,
+        "box-out": 1,
+        "denial": 1,
+        "post": 4
+      }
+    },
+    "E2AL-033": {
+      "words": 760,
+      "version": "V2",
+      "terms": {
+        "help": 3,
+        "zone": 8,
+        "screen": 9,
+        "backdoor": 1,
+        "high-post": 4,
+        "short-corner": 5,
+        "overload": 1,
+        "denial": 1,
+        "post": 5
+      }
+    },
+    "E2AL-034": {
+      "words": 747,
+      "version": "V2",
+      "terms": {
+        "pick-and-roll": 1,
+        "help": 9,
+        "rotation": 2,
+        "closeout": 1,
+        "trap": 6,
+        "screen": 6,
+        "low-man": 6,
+        "spacing": 1,
+        "extra-pass": 2,
+        "hedge-show": 4,
+        "advantage": 3
+      }
+    },
+    "E2AL-035": {
+      "words": 791,
+      "version": "V2",
+      "terms": {
+        "help": 1,
+        "rotation": 1,
+        "zone": 6,
+        "trap": 30,
+        "high-post": 4,
+        "post": 7
+      }
+    },
+    "E2AL-036": {
+      "words": 828,
+      "version": "V2",
+      "terms": {
+        "pick-and-roll": 1,
+        "help": 2,
+        "rotation": 1,
+        "trap": 24,
+        "screen": 1,
+        "drive-and-kick": 1,
+        "short-corner": 2,
+        "advantage": 1
+      }
+    },
+    "E2AL-037": {
+      "words": 565,
+      "version": "V2",
+      "terms": {
+        "pick-and-roll": 1,
+        "help": 3,
+        "screen": 17,
+        "switch": 3,
+        "spacing": 2,
+        "backdoor": 4,
+        "extra-pass": 1,
+        "mismatch": 1
+      }
+    },
+    "E2AL-038": {
+      "words": 821,
+      "version": "V2",
+      "terms": {
+        "pick-and-roll": 1,
+        "help": 2,
+        "closeout": 2,
+        "screen": 1,
+        "switch": 1,
+        "spacing": 1,
+        "drive-and-kick": 1,
+        "extra-pass": 2,
+        "advantage": 2
+      }
+    },
+    "E2AL-039": {
+      "words": 825,
+      "version": "V2",
+      "terms": {
+        "help": 2,
+        "rotation": 2,
+        "closeout": 3,
+        "zone": 17,
+        "trap": 3,
+        "screen": 2,
+        "spacing": 1,
+        "high-post": 7,
+        "short-corner": 11,
+        "overload": 12,
+        "advantage": 1,
+        "post": 9
+      }
+    },
+    "E2AL-040": {
+      "words": 757,
+      "version": "V2",
+      "terms": {
+        "pick-and-roll": 3,
+        "help": 3,
+        "closeout": 1,
+        "zone": 11,
+        "screen": 6,
+        "low-man": 1,
+        "switch": 7,
+        "spacing": 1,
+        "high-post": 4,
+        "overload": 1,
+        "box-out": 3,
+        "denial": 4,
+        "post": 5
+      }
+    },
+    "E2AL-041": {
+      "words": 700,
+      "version": "V2",
+      "terms": {
+        "pick-and-roll": 2,
+        "help": 6,
+        "rotation": 1,
+        "screen": 33,
+        "switch": 1,
+        "spacing": 3,
+        "backdoor": 3,
+        "hedge-show": 2,
+        "advantage": 3
+      }
+    },
+    "E2AL-042": {
+      "words": 760,
+      "version": "V2",
+      "terms": {
+        "pick-and-roll": 2,
+        "help": 5,
+        "zone": 3,
+        "screen": 12,
+        "switch": 4,
+        "spacing": 1,
+        "backdoor": 2,
+        "extra-pass": 2,
+        "high-post": 4,
+        "short-corner": 4,
+        "overload": 1,
+        "denial": 1,
+        "post": 5
+      }
+    },
+    "E2AL-043": {
+      "words": 793,
+      "version": "V2",
+      "terms": {
+        "rotation": 1,
+        "closeout": 4,
+        "zone": 3,
+        "press": 1,
+        "drive-and-kick": 1,
+        "high-post": 6,
+        "short-corner": 5,
+        "overload": 2,
+        "box-out": 1,
+        "post": 10
+      }
+    },
+    "E2AL-044": {
+      "words": 761,
+      "version": "V2",
+      "terms": {
+        "pick-and-roll": 3,
+        "help": 7,
+        "rotation": 1,
+        "closeout": 4,
+        "trap": 2,
+        "screen": 25,
+        "low-man": 5,
+        "switch": 9,
+        "spacing": 1,
+        "extra-pass": 1,
+        "hedge-show": 3,
+        "mismatch": 2,
+        "advantage": 2,
+        "post": 1
+      }
+    },
+    "E2AL-045": {
+      "words": 784,
+      "version": "V2",
+      "terms": {
+        "help": 2,
+        "rotation": 1,
+        "zone": 3,
+        "trap": 15,
+        "press": 6,
+        "high-post": 1,
+        "hedge-show": 2,
+        "post": 1
+      }
+    },
+    "E2AL-046": {
+      "words": 806,
+      "version": "V2",
+      "terms": {
+        "help": 2,
+        "rotation": 1,
+        "zone": 1,
+        "trap": 15,
+        "press": 3,
+        "switch": 4,
+        "spacing": 2,
+        "backdoor": 1,
+        "hedge-show": 1,
+        "advantage": 3
+      }
+    },
+    "E2AL-047": {
+      "words": 808,
+      "version": "V2",
+      "terms": {
+        "pick-and-roll": 2,
+        "help": 3,
+        "screen": 9,
+        "switch": 3,
+        "spacing": 1,
+        "backdoor": 3,
+        "hedge-show": 1,
+        "denial": 2,
+        "advantage": 2,
+        "post": 1
+      }
+    },
+    "E2AL-048": {
+      "words": 788,
+      "version": "V2",
+      "terms": {
+        "help": 7,
+        "rotation": 1,
+        "screen": 9,
+        "backdoor": 9,
+        "hedge-show": 1,
+        "denial": 9
+      }
+    },
+    "E2AL-049": {
+      "words": 779,
+      "version": "V2",
+      "terms": {
+        "help": 1,
+        "trap": 11,
+        "press": 11,
+        "hedge-show": 1,
+        "advantage": 3
+      }
+    },
+    "E2AL-050": {
+      "words": 813,
+      "version": "V2",
+      "terms": {
+        "pick-and-roll": 7,
+        "help": 9,
+        "screen": 22,
+        "low-man": 1,
+        "switch": 1,
+        "spacing": 5,
+        "backdoor": 3,
+        "extra-pass": 1,
+        "hedge-show": 1,
+        "denial": 1,
+        "advantage": 2
+      }
+    },
+    "E2AL-051": {
+      "words": 902,
+      "version": "V2",
+      "terms": {
+        "rotation": 4,
+        "closeout": 2,
+        "zone": 8,
+        "press": 1,
+        "high-post": 7,
+        "short-corner": 6,
+        "overload": 1,
+        "post": 14
+      }
+    },
+    "E2AL-052": {
+      "words": 688,
+      "version": "V2",
+      "terms": {
+        "pick-and-roll": 1,
+        "help": 8,
+        "rotation": 4,
+        "closeout": 2,
+        "switch": 1,
+        "box-out": 5,
+        "post": 1
+      }
+    },
+    "E2AL-053": {
+      "words": 926,
+      "version": "V2",
+      "terms": {
+        "pick-and-roll": 4,
+        "help": 1,
+        "rotation": 2,
+        "zone": 2,
+        "screen": 16,
+        "switch": 5,
+        "high-post": 4,
+        "overload": 1,
+        "hedge-show": 2,
+        "box-out": 1,
+        "post": 11
+      }
+    },
+    "E2AL-054": {
+      "words": 788,
+      "version": "V2",
+      "terms": {
+        "pick-and-roll": 2,
+        "help": 2,
+        "rotation": 2,
+        "zone": 1,
+        "trap": 5,
+        "press": 4,
+        "screen": 11,
+        "switch": 3,
+        "backdoor": 1,
+        "hedge-show": 2,
+        "denial": 4
+      }
+    },
+    "E2AL-055": {
+      "words": 791,
+      "version": "V2",
+      "terms": {
+        "help": 1,
+        "rotation": 1,
+        "trap": 3,
+        "press": 4,
+        "screen": 7,
+        "give-and-go": 1
+      }
+    },
+    "E2AL-056": {
+      "words": 787,
+      "version": "V2",
+      "terms": {
+        "pick-and-roll": 2,
+        "help": 4,
+        "rotation": 1,
+        "screen": 3,
+        "low-man": 4,
+        "switch": 5,
+        "backdoor": 3,
+        "hedge-show": 9,
+        "mismatch": 1,
+        "denial": 3,
+        "post": 1
+      }
+    },
+    "E2AL-057": {
+      "words": 798,
+      "version": "V2",
+      "terms": {
+        "help": 6,
+        "rotation": 2,
+        "closeout": 4,
+        "zone": 1,
+        "drive-and-kick": 1,
+        "high-post": 7,
+        "short-corner": 1,
+        "post": 15
+      }
+    },
+    "E2AL-058": {
+      "words": 778,
+      "version": "V3",
+      "terms": {
+        "help": 2,
+        "zone": 3,
+        "trap": 12,
+        "press": 6,
+        "spacing": 1
+      }
+    },
+    "E2AL-059": {
+      "words": 801,
+      "version": "V2",
+      "terms": {
+        "pick-and-roll": 1,
+        "help": 3,
+        "zone": 8,
+        "trap": 5,
+        "press": 9,
+        "screen": 1,
+        "switch": 3,
+        "drive-and-kick": 1,
+        "advantage": 1
+      }
+    },
+    "E2AL-060": {
+      "words": 833,
+      "version": "V2",
+      "terms": {
+        "pick-and-roll": 3,
+        "help": 10,
+        "rotation": 5,
+        "closeout": 1,
+        "screen": 5,
+        "low-man": 2,
+        "switch": 14,
+        "backdoor": 2,
+        "extra-pass": 2,
+        "mismatch": 10,
+        "denial": 1,
+        "advantage": 1,
+        "post": 11
+      }
+    }
+  }
+}

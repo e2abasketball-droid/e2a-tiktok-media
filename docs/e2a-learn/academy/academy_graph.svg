@@ -1,0 +1,526 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2530" height="1036" viewBox="0 0 2530 1036" font-family="Inter, Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#0B1C3D"/>
+<defs><marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#C9A24D" fill-opacity="0.8"/></marker></defs>
+<text x="40" y="56" font-family="Anton, Impact, sans-serif" font-size="40" fill="#FFFFFF" letter-spacing="1">E2A LEARN · ACADEMY STRUCTURE · PREREQUISITE GRAPH</text>
+<text x="40" y="86" font-size="16" fill="#C9A24D">Level by knowledge required. Arrows go from a prerequisite to the lesson that needs it. White cards = existing masters (60) · gold cards = new planned lessons (21). REVIEW_REQUIRED (coach).</text>
+<text x="40" y="128" font-family="Anton, Impact, sans-serif" font-size="26" fill="#C9A24D">L1 · FOUNDATION</text>
+<text x="830" y="128" font-size="14" fill="#FFFFFF" text-anchor="end">6 masters + 9 new · ~5.0h · EXAM-L1</text>
+<text x="870" y="128" font-family="Anton, Impact, sans-serif" font-size="26" fill="#C9A24D">L2 · INTERMEDIATE</text>
+<text x="1660" y="128" font-size="14" fill="#FFFFFF" text-anchor="end">28 masters + 8 new · ~11.5h · EXAM-L2</text>
+<text x="1700" y="128" font-family="Anton, Impact, sans-serif" font-size="26" fill="#C9A24D">L3 · ADVANCED</text>
+<text x="2490" y="128" font-size="14" fill="#FFFFFF" text-anchor="end">26 masters + 4 new · ~10.0h · EXAM-L3</text>
+<rect x="40" y="150" width="790" height="90" rx="8" fill="#FFFFFF" fill-opacity="0.06" stroke="#A9842F" stroke-opacity="0.35"/>
+<text x="50" y="170" font-size="13" font-weight="700" fill="#C9A24D">M1-1 · The language and logic of the game</text>
+<rect x="40" y="258" width="790" height="90" rx="8" fill="#FFFFFF" fill-opacity="0.06" stroke="#A9842F" stroke-opacity="0.35"/>
+<text x="50" y="278" font-size="13" font-weight="700" fill="#C9A24D">M1-2 · Spacing and moving without the ball</text>
+<rect x="40" y="366" width="790" height="90" rx="8" fill="#FFFFFF" fill-opacity="0.06" stroke="#A9842F" stroke-opacity="0.35"/>
+<text x="50" y="386" font-size="13" font-weight="700" fill="#C9A24D">M1-3 · Simple decisions with the ball</text>
+<rect x="40" y="474" width="790" height="90" rx="8" fill="#FFFFFF" fill-opacity="0.06" stroke="#A9842F" stroke-opacity="0.35"/>
+<text x="50" y="494" font-size="13" font-weight="700" fill="#C9A24D">M1-4 · Basic defense</text>
+<rect x="40" y="582" width="790" height="90" rx="8" fill="#FFFFFF" fill-opacity="0.06" stroke="#A9842F" stroke-opacity="0.35"/>
+<text x="50" y="602" font-size="13" font-weight="700" fill="#C9A24D">M1-5 · Roles and team play</text>
+<rect x="870" y="150" width="790" height="90" rx="8" fill="#FFFFFF" fill-opacity="0.06" stroke="#A9842F" stroke-opacity="0.35"/>
+<text x="880" y="170" font-size="13" font-weight="700" fill="#C9A24D">M2-1 · Reading advantages</text>
+<rect x="870" y="258" width="790" height="90" rx="8" fill="#FFFFFF" fill-opacity="0.06" stroke="#A9842F" stroke-opacity="0.35"/>
+<text x="880" y="278" font-size="13" font-weight="700" fill="#C9A24D">M2-2 · Screens, pick and roll and handoffs</text>
+<rect x="870" y="366" width="790" height="90" rx="8" fill="#FFFFFF" fill-opacity="0.06" stroke="#A9842F" stroke-opacity="0.35"/>
+<text x="880" y="386" font-size="13" font-weight="700" fill="#C9A24D">M2-3 · Off-ball screen actions</text>
+<rect x="870" y="474" width="790" height="146" rx="8" fill="#FFFFFF" fill-opacity="0.06" stroke="#A9842F" stroke-opacity="0.35"/>
+<text x="880" y="494" font-size="13" font-weight="700" fill="#C9A24D">M2-4 · Help, rotations and defending actions</text>
+<rect x="870" y="638" width="790" height="146" rx="8" fill="#FFFFFF" fill-opacity="0.06" stroke="#A9842F" stroke-opacity="0.35"/>
+<text x="880" y="658" font-size="13" font-weight="700" fill="#C9A24D">M2-5 · Zone defense and zone attack</text>
+<rect x="870" y="802" width="790" height="146" rx="8" fill="#FFFFFF" fill-opacity="0.06" stroke="#A9842F" stroke-opacity="0.35"/>
+<text x="880" y="822" font-size="13" font-weight="700" fill="#C9A24D">M2-6 · Pressure: breaking it and applying it</text>
+<rect x="1700" y="150" width="790" height="90" rx="8" fill="#FFFFFF" fill-opacity="0.06" stroke="#A9842F" stroke-opacity="0.35"/>
+<text x="1710" y="170" font-size="13" font-weight="700" fill="#C9A24D">M3-1 · Systems and advanced pick and roll</text>
+<rect x="1700" y="258" width="790" height="90" rx="8" fill="#FFFFFF" fill-opacity="0.06" stroke="#A9842F" stroke-opacity="0.35"/>
+<text x="1710" y="278" font-size="13" font-weight="700" fill="#C9A24D">M3-2 · Switching and mismatches</text>
+<rect x="1700" y="366" width="790" height="146" rx="8" fill="#FFFFFF" fill-opacity="0.06" stroke="#A9842F" stroke-opacity="0.35"/>
+<text x="1710" y="386" font-size="13" font-weight="700" fill="#C9A24D">M3-3 · Special zones and how to attack them</text>
+<rect x="1700" y="530" width="790" height="90" rx="8" fill="#FFFFFF" fill-opacity="0.06" stroke="#A9842F" stroke-opacity="0.35"/>
+<text x="1710" y="550" font-size="13" font-weight="700" fill="#C9A24D">M3-4 · Combination defenses</text>
+<rect x="1700" y="638" width="790" height="146" rx="8" fill="#FFFFFF" fill-opacity="0.06" stroke="#A9842F" stroke-opacity="0.35"/>
+<text x="1710" y="658" font-size="13" font-weight="700" fill="#C9A24D">M3-5 · Pressure systems and traps</text>
+<rect x="1700" y="802" width="790" height="90" rx="8" fill="#FFFFFF" fill-opacity="0.06" stroke="#A9842F" stroke-opacity="0.35"/>
+<text x="1710" y="822" font-size="13" font-weight="700" fill="#C9A24D">M3-6 · Manipulation, recognition and adaptation</text>
+<path d="M953,668 C953,646 1109,646 1109,668" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M123,332 C123,500 1109,500 1109,668" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M435,548 C435,608 953,608 953,668" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M279,548 C279,608 953,608 953,668" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1577,504 C1577,364 1939,364 1939,224" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M953,288 C953,256 1939,256 1939,224" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1109,288 C1109,256 1939,256 1939,224" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M435,504 C435,433 1577,433 1577,504" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1109,332 C1109,418 1577,418 1577,504" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1265,888 C1265,800 1939,800 1939,712" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1421,888 C1421,800 1939,800 1939,712" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M123,332 C123,582 1265,582 1265,832" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M953,832 C953,802 1265,802 1265,832" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1109,668 C1109,638 1421,638 1421,668" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1265,668 C1265,646 1421,646 1421,668" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M279,504 C279,482 435,482 435,504" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M435,548 C435,718 1265,718 1265,888" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1265,832 C1265,810 1421,810 1421,832" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M953,668 C953,638 1265,638 1265,668" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M953,668 C953,554 1783,554 1783,440" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1265,668 C1265,554 1783,554 1783,440" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1109,668 C1109,554 1939,554 1939,440" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1783,396 C1783,374 1939,374 1939,396" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M123,288 C123,266 279,266 279,288" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M123,332 C123,364 591,364 591,396" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M279,332 C279,364 591,364 591,396" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M435,332 C435,364 591,364 591,396" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M435,396 C435,374 591,374 591,396" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1265,888 C1265,828 1783,828 1783,768" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1109,888 C1109,828 1783,828 1783,768" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M279,332 C279,582 953,582 953,832" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M279,440 C279,636 953,636 953,832" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M123,288 C123,256 953,256 953,224" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M435,504 C435,364 953,364 953,224" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M279,504 C279,364 953,364 953,224" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M123,332 C123,364 1421,364 1421,396" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M435,504 C435,472 1421,472 1421,440" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M953,332 C953,364 1421,364 1421,396" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M435,504 C435,456 1109,456 1109,504" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M279,504 C279,448 1109,448 1109,504" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M953,440 C953,472 1109,472 1109,504" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1109,668 C1109,554 2251,554 2251,440" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M279,332 C279,364 2251,364 2251,396" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M2095,396 C2095,374 2251,374 2251,396" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M953,668 C953,554 2095,554 2095,440" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M435,504 C435,472 2095,472 2095,440" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1265,888 C1265,866 1421,866 1421,888" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1265,832 C1265,802 1577,802 1577,832" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M953,396 C953,374 1109,374 1109,396" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M435,504 C435,441 1421,441 1421,504" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1109,668 C1109,582 1783,582 1783,496" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1421,668 C1421,582 1783,582 1783,496" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M953,332 C953,392 1783,392 1783,452" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M279,332 C279,364 953,364 953,396" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M953,332 C953,364 953,364 953,396" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1577,504 C1577,418 1783,418 1783,332" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1109,288 C1109,240 1783,240 1783,288" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1421,288 C1421,256 1783,256 1783,288" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M953,668 C953,636 1783,636 1783,604" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1265,548 C1265,554 1783,554 1783,560" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1109,668 C1109,636 1939,636 1939,604" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1783,560 C1783,538 1939,538 1939,560" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1577,504 C1577,364 1783,364 1783,224" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M435,504 C435,364 1783,364 1783,224" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1109,288 C1109,256 1783,256 1783,224" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1265,888 C1265,800 1783,800 1783,712" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1783,440 C1783,554 1783,554 1783,668" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M953,832 C953,810 1109,810 1109,832" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M953,396 C953,310 2251,310 2251,224" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M953,288 C953,256 2251,256 2251,224" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M435,548 C435,554 1109,554 1109,560" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M279,548 C279,554 1109,554 1109,560" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1109,668 C1109,582 1939,582 1939,496" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1421,668 C1421,582 1939,582 1939,496" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1939,440 C1939,446 1939,446 1939,452" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1783,560 C1783,530 2095,530 2095,560" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M279,332 C279,364 1265,364 1265,396" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M953,332 C953,364 1265,364 1265,396" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1265,332 C1265,364 1265,364 1265,396" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1939,560 C1939,530 2251,530 2251,560" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M2095,560 C2095,538 2251,538 2251,560" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M953,712 C953,718 953,718 953,724" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1265,712 C1265,718 953,718 953,724" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1939,180 C1939,158 2095,158 2095,180" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1577,504 C1577,364 2095,364 2095,224" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1939,668 C1939,646 2095,646 2095,668" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1783,440 C1783,554 2095,554 2095,668" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1783,724 C1783,702 1939,702 1939,724" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M953,832 C953,800 1939,800 1939,768" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M953,288 C953,258 1265,258 1265,288" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1109,288 C1109,266 1265,266 1265,288" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M435,504 C435,448 1265,448 1265,504" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1109,504 C1109,482 1265,482 1265,504" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1421,832 C1421,772 2251,772 2251,712" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M2095,668 C2095,646 2251,646 2251,668" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1939,180 C1939,143 2407,143 2407,180" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1577,504 C1577,364 2407,364 2407,224" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1265,288 C1265,256 2407,256 2407,224" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1421,712 C1421,718 1109,718 1109,724" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M953,724 C953,702 1109,702 1109,724" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M435,504 C435,482 591,482 591,504" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M953,668 C953,554 2407,554 2407,440" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M2095,396 C2095,366 2407,366 2407,396" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M435,548 C435,718 1109,718 1109,888" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M123,548 C123,718 1109,718 1109,888" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M953,876 C953,882 953,882 953,888" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M435,332 C435,610 953,610 953,888" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1577,548 C1577,554 953,554 953,560" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1265,332 C1265,446 953,446 953,560" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M953,668 C953,623 1577,623 1577,668" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1265,888 C1265,800 2407,800 2407,712" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1577,668 C1577,612 2407,612 2407,668" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M953,712 C953,718 2095,718 2095,724" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1939,712 C1939,718 2095,718 2095,724" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1109,604 C1109,664 2095,664 2095,724" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1577,504 C1577,418 1939,418 1939,332" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1421,504 C1421,418 1939,418 1939,332" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M123,288 C123,258 435,258 435,288" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M279,288 C279,266 435,266 435,288" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M123,332 C123,364 435,364 435,396" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M123,396 C123,366 435,366 435,396" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M123,180 C123,158 279,158 279,180" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M123,224 C123,310 123,310 123,396" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M123,224 C123,364 123,364 123,504" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M123,332 C123,472 123,472 123,612" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M435,548 C435,580 279,580 279,612" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M123,396 C123,374 279,374 279,396" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M279,288 C279,240 953,240 953,288" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M435,504 C435,418 953,418 953,332" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M953,288 C953,266 1109,266 1109,288" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M435,396 C435,364 1109,364 1109,332" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M123,288 C123,225 1109,225 1109,288" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M435,396 C435,310 1265,310 1265,224" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M123,288 C123,256 1265,256 1265,224" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M123,288 C123,209 1421,209 1421,288" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M279,288 C279,217 1421,217 1421,288" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M435,504 C435,464 953,464 953,504" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M435,332 C435,418 953,418 953,504" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M435,396 C435,310 1109,310 1109,224" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M953,180 C953,158 1109,158 1109,180" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M123,612 C123,472 1577,472 1577,332" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1109,288 C1109,251 1577,251 1577,288" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M591,440 C591,500 1265,500 1265,560" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M435,548 C435,554 1265,554 1265,560" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M279,612 C279,608 1265,608 1265,604" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M953,224 C953,528 1939,528 1939,832" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1109,332 C1109,582 1939,582 1939,832" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1109,224 C1109,528 1939,528 1939,832" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1109,712 C1109,772 1783,772 1783,832" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M2095,440 C2095,636 1783,636 1783,832" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1783,604 C1783,718 1783,718 1783,832" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1783,832 C1783,802 2095,802 2095,832" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1577,548 C1577,690 2095,690 2095,832" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1109,224 C1109,528 2251,528 2251,832" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1265,224 C1265,528 2251,528 2251,832" fill="none" stroke="#C9A24D" stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>
+<g><title>E2AL-N04 Court Language: Areas, Spots and Basic Terms (L1, cat A)</title>
+<rect x="50" y="180" width="146" height="44" rx="6" fill="#C9A24D" stroke="#A9842F" stroke-width="1.4"/>
+<text x="57" y="197" font-size="11" font-weight="700" fill="#0B1C3D">N04 · A</text>
+<text x="57" y="214" font-size="10.5" fill="#0B1C3D">Court Language: Areas,…</text></g>
+<g><title>E2AL-N03 Reading the Game: Space, Time and Advantage (L1, cat A)</title>
+<rect x="206" y="180" width="146" height="44" rx="6" fill="#C9A24D" stroke="#A9842F" stroke-width="1.4"/>
+<text x="213" y="197" font-size="11" font-weight="700" fill="#0B1C3D">N03 · A</text>
+<text x="213" y="214" font-size="10.5" fill="#0B1C3D">Reading the Game: Space…</text></g>
+<g><title>E2AL-007 European Spacing Principles (L1, cat C)</title>
+<rect x="50" y="288" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="57" y="305" font-size="11" font-weight="700" fill="#C9A24D">007 · C</text>
+<text x="57" y="322" font-size="10.5" fill="#FFFFFF">European Spacing Princi…</text></g>
+<g><title>E2AL-015 The Art of Off Ball Movement (L1, cat B)</title>
+<rect x="206" y="288" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="213" y="305" font-size="11" font-weight="700" fill="#C9A24D">015 · B</text>
+<text x="213" y="322" font-size="10.5" fill="#FFFFFF">The Art of Off Ball Mov…</text></g>
+<g><title>E2AL-N01 Give and Go: Pass and Cut (L1, cat C)</title>
+<rect x="362" y="288" width="146" height="44" rx="6" fill="#C9A24D" stroke="#A9842F" stroke-width="1.4"/>
+<text x="369" y="305" font-size="11" font-weight="700" fill="#0B1C3D">N01 · C</text>
+<text x="369" y="322" font-size="10.5" fill="#0B1C3D">Give and Go: Pass and C…</text></g>
+<g><title>E2AL-N05 Triple Threat and the Catch: Ready to Shoot, Drive or Pass (L1, cat B)</title>
+<rect x="50" y="396" width="146" height="44" rx="6" fill="#C9A24D" stroke="#A9842F" stroke-width="1.4"/>
+<text x="57" y="413" font-size="11" font-weight="700" fill="#0B1C3D">N05 · B</text>
+<text x="57" y="430" font-size="10.5" fill="#0B1C3D">Triple Threat and the C…</text></g>
+<g><title>E2AL-N09 Dribble With a Purpose: Attack, Escape or Reset (L1, cat B)</title>
+<rect x="206" y="396" width="146" height="44" rx="6" fill="#C9A24D" stroke="#A9842F" stroke-width="1.4"/>
+<text x="213" y="413" font-size="11" font-weight="700" fill="#0B1C3D">N09 · B</text>
+<text x="213" y="430" font-size="10.5" fill="#0B1C3D">Dribble With a Purpose:…</text></g>
+<g><title>E2AL-N02 Drive and Kick: Create and Use the Advantage (L1, cat C)</title>
+<rect x="362" y="396" width="146" height="44" rx="6" fill="#C9A24D" stroke="#A9842F" stroke-width="1.4"/>
+<text x="369" y="413" font-size="11" font-weight="700" fill="#0B1C3D">N02 · C</text>
+<text x="369" y="430" font-size="10.5" fill="#0B1C3D">Drive and Kick: Create…</text></g>
+<g><title>E2AL-017 The Read and React Offense (L1, cat C)</title>
+<rect x="518" y="396" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="525" y="413" font-size="11" font-weight="700" fill="#C9A24D">017 · C</text>
+<text x="525" y="430" font-size="10.5" fill="#FFFFFF">The Read and React Offe…</text></g>
+<g><title>E2AL-N06 Guarding the Ball: Stance, Cushion and Containment (L1, cat D)</title>
+<rect x="50" y="504" width="146" height="44" rx="6" fill="#C9A24D" stroke="#A9842F" stroke-width="1.4"/>
+<text x="57" y="521" font-size="11" font-weight="700" fill="#0B1C3D">N06 · D</text>
+<text x="57" y="538" font-size="10.5" fill="#0B1C3D">Guarding the Ball: Stan…</text></g>
+<g><title>E2AL-016 Closeouts and Defensive Footwork (L1, cat D)</title>
+<rect x="206" y="504" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="213" y="521" font-size="11" font-weight="700" fill="#C9A24D">016 · D</text>
+<text x="213" y="538" font-size="10.5" fill="#FFFFFF">Closeouts and Defensive…</text></g>
+<g><title>E2AL-009 Help Defense and Rotations (L1, cat E)</title>
+<rect x="362" y="504" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="369" y="521" font-size="11" font-weight="700" fill="#C9A24D">009 · E</text>
+<text x="369" y="538" font-size="10.5" fill="#FFFFFF">Help Defense and Rotati…</text></g>
+<g><title>E2AL-052 Defensive Rebounding (L1, cat D)</title>
+<rect x="518" y="504" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="525" y="521" font-size="11" font-weight="700" fill="#C9A24D">052 · D</text>
+<text x="525" y="538" font-size="10.5" fill="#FFFFFF">Defensive Rebounding</text></g>
+<g><title>E2AL-N07 Positions as Roles: Handler, Wing, Big in Modern Basketball (L1, cat F)</title>
+<rect x="50" y="612" width="146" height="44" rx="6" fill="#C9A24D" stroke="#A9842F" stroke-width="1.4"/>
+<text x="57" y="629" font-size="11" font-weight="700" fill="#0B1C3D">N07 · F</text>
+<text x="57" y="646" font-size="10.5" fill="#0B1C3D">Positions as Roles: Han…</text></g>
+<g><title>E2AL-N08 Talk, Trust and Effort: Communication on Both Ends (L1, cat G)</title>
+<rect x="206" y="612" width="146" height="44" rx="6" fill="#C9A24D" stroke="#A9842F" stroke-width="1.4"/>
+<text x="213" y="629" font-size="11" font-weight="700" fill="#0B1C3D">N08 · G</text>
+<text x="213" y="646" font-size="10.5" fill="#0B1C3D">Talk, Trust and Effort:…</text></g>
+<g><title>E2AL-020 Attacking Defensive Closeouts (L2, cat B)</title>
+<rect x="880" y="180" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="887" y="197" font-size="11" font-weight="700" fill="#C9A24D">020 · B</text>
+<text x="887" y="214" font-size="10.5" fill="#FFFFFF">Attacking Defensive Clo…</text></g>
+<g><title>E2AL-N15 Shot Selection: What Is a Good Shot? (L2, cat A)</title>
+<rect x="1036" y="180" width="146" height="44" rx="6" fill="#C9A24D" stroke="#A9842F" stroke-width="1.4"/>
+<text x="1043" y="197" font-size="11" font-weight="700" fill="#0B1C3D">N15 · A</text>
+<text x="1043" y="214" font-size="10.5" fill="#0B1C3D">Shot Selection: What Is…</text></g>
+<g><title>E2AL-N12 Transition Offense: Run the Lanes and Read the Numbers (L2, cat C)</title>
+<rect x="1192" y="180" width="146" height="44" rx="6" fill="#C9A24D" stroke="#A9842F" stroke-width="1.4"/>
+<text x="1199" y="197" font-size="11" font-weight="700" fill="#0B1C3D">N12 · C</text>
+<text x="1199" y="214" font-size="10.5" fill="#0B1C3D">Transition Offense: Run…</text></g>
+<g><title>E2AL-N10 Setting and Using Screens: Angle, Timing and the Screener's Second Action (L2, cat C)</title>
+<rect x="880" y="288" width="146" height="44" rx="6" fill="#C9A24D" stroke="#A9842F" stroke-width="1.4"/>
+<text x="887" y="305" font-size="11" font-weight="700" fill="#0B1C3D">N10 · C</text>
+<text x="887" y="322" font-size="10.5" fill="#0B1C3D">Setting and Using Scree…</text></g>
+<g><title>E2AL-N11 Pick and Roll Basics: The Two-Player Game (L2, cat C)</title>
+<rect x="1036" y="288" width="146" height="44" rx="6" fill="#C9A24D" stroke="#A9842F" stroke-width="1.4"/>
+<text x="1043" y="305" font-size="11" font-weight="700" fill="#0B1C3D">N11 · C</text>
+<text x="1043" y="322" font-size="10.5" fill="#0B1C3D">Pick and Roll Basics: T…</text></g>
+<g><title>E2AL-047 The Dribble Handoff (L2, cat C)</title>
+<rect x="1192" y="288" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="1199" y="305" font-size="11" font-weight="700" fill="#C9A24D">047 · C</text>
+<text x="1199" y="322" font-size="10.5" fill="#FFFFFF">The Dribble Handoff</text></g>
+<g><title>E2AL-N13 Post Play Basics: Seal, Catch and Read the Help (L2, cat B)</title>
+<rect x="1348" y="288" width="146" height="44" rx="6" fill="#C9A24D" stroke="#A9842F" stroke-width="1.4"/>
+<text x="1355" y="305" font-size="11" font-weight="700" fill="#0B1C3D">N13 · B</text>
+<text x="1355" y="322" font-size="10.5" fill="#0B1C3D">Post Play Basics: Seal,…</text></g>
+<g><title>E2AL-N16 The Modern Big: Screener, Roller, Popper, Passer (L2, cat F)</title>
+<rect x="1504" y="288" width="146" height="44" rx="6" fill="#C9A24D" stroke="#A9842F" stroke-width="1.4"/>
+<text x="1511" y="305" font-size="11" font-weight="700" fill="#0B1C3D">N16 · F</text>
+<text x="1511" y="322" font-size="10.5" fill="#0B1C3D">The Modern Big: Screene…</text></g>
+<g><title>E2AL-030 The Stagger Screen (L2, cat C)</title>
+<rect x="880" y="396" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="887" y="413" font-size="11" font-weight="700" fill="#C9A24D">030 · C</text>
+<text x="887" y="430" font-size="10.5" fill="#FFFFFF">The Stagger Screen</text></g>
+<g><title>E2AL-027 The Floppy Action (L2, cat C)</title>
+<rect x="1036" y="396" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="1043" y="413" font-size="11" font-weight="700" fill="#C9A24D">027 · C</text>
+<text x="1043" y="430" font-size="10.5" fill="#FFFFFF">The Floppy Action</text></g>
+<g><title>E2AL-041 The Iverson Cut (L2, cat C)</title>
+<rect x="1192" y="396" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="1199" y="413" font-size="11" font-weight="700" fill="#C9A24D">041 · C</text>
+<text x="1199" y="430" font-size="10.5" fill="#FFFFFF">The Iverson Cut</text></g>
+<g><title>E2AL-021 The Hammer Action (L2, cat C)</title>
+<rect x="1348" y="396" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="1355" y="413" font-size="11" font-weight="700" fill="#C9A24D">021 · C</text>
+<text x="1355" y="430" font-size="10.5" fill="#FFFFFF">The Hammer Action</text></g>
+<g><title>E2AL-N14 Defending the Cutter: Jump to the Ball (L2, cat D)</title>
+<rect x="880" y="504" width="146" height="44" rx="6" fill="#C9A24D" stroke="#A9842F" stroke-width="1.4"/>
+<text x="887" y="521" font-size="11" font-weight="700" fill="#0B1C3D">N14 · D</text>
+<text x="887" y="538" font-size="10.5" fill="#0B1C3D">Defending the Cutter: J…</text></g>
+<g><title>E2AL-022 Defending Off Ball Screens (L2, cat D)</title>
+<rect x="1036" y="504" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="1043" y="521" font-size="11" font-weight="700" fill="#C9A24D">022 · D</text>
+<text x="1043" y="538" font-size="10.5" fill="#FFFFFF">Defending Off Ball Scre…</text></g>
+<g><title>E2AL-048 Defensive Denial and Top Lock (L2, cat D)</title>
+<rect x="1192" y="504" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="1199" y="521" font-size="11" font-weight="700" fill="#C9A24D">048 · D</text>
+<text x="1199" y="538" font-size="10.5" fill="#FFFFFF">Defensive Denial and To…</text></g>
+<g><title>E2AL-028 Post Defense and Double Teams (L2, cat D)</title>
+<rect x="1348" y="504" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="1355" y="521" font-size="11" font-weight="700" fill="#C9A24D">028 · D</text>
+<text x="1355" y="538" font-size="10.5" fill="#FFFFFF">Post Defense and Double…</text></g>
+<g><title>E2AL-004 Pick and Roll Defensive Coverages (L2, cat E)</title>
+<rect x="1504" y="504" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="1511" y="521" font-size="11" font-weight="700" fill="#C9A24D">004 · E</text>
+<text x="1511" y="538" font-size="10.5" fill="#FFFFFF">Pick and Roll Defensive…</text></g>
+<g><title>E2AL-056 Defending the Dribble Handoff (L2, cat E)</title>
+<rect x="880" y="560" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="887" y="577" font-size="11" font-weight="700" fill="#C9A24D">056 · E</text>
+<text x="887" y="594" font-size="10.5" fill="#FFFFFF">Defending the Dribble H…</text></g>
+<g><title>E2AL-038 Transition Defense (L2, cat E)</title>
+<rect x="1036" y="560" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="1043" y="577" font-size="11" font-weight="700" fill="#C9A24D">038 · E</text>
+<text x="1043" y="594" font-size="10.5" fill="#FFFFFF">Transition Defense</text></g>
+<g><title>E2AL-N17 Five Players, One Read: Collective Intelligence (L2, cat G)</title>
+<rect x="1192" y="560" width="146" height="44" rx="6" fill="#C9A24D" stroke="#A9842F" stroke-width="1.4"/>
+<text x="1199" y="577" font-size="11" font-weight="700" fill="#0B1C3D">N17 · G</text>
+<text x="1199" y="594" font-size="10.5" fill="#0B1C3D">Five Players, One Read:…</text></g>
+<g><title>E2AL-002 The 2-3 Zone Defense (L2, cat E)</title>
+<rect x="880" y="668" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="887" y="685" font-size="11" font-weight="700" fill="#C9A24D">002 · E</text>
+<text x="887" y="702" font-size="10.5" fill="#FFFFFF">The 2-3 Zone Defense</text></g>
+<g><title>E2AL-001 How to Attack a 2-3 Zone (L2, cat C)</title>
+<rect x="1036" y="668" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="1043" y="685" font-size="11" font-weight="700" fill="#C9A24D">001 · C</text>
+<text x="1043" y="702" font-size="10.5" fill="#FFFFFF">How to Attack a 2-3 Zone</text></g>
+<g><title>E2AL-012 The 3-2 Zone Defense (L2, cat E)</title>
+<rect x="1192" y="668" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="1199" y="685" font-size="11" font-weight="700" fill="#C9A24D">012 · E</text>
+<text x="1199" y="702" font-size="10.5" fill="#FFFFFF">The 3-2 Zone Defense</text></g>
+<g><title>E2AL-008 How to Attack a 3-2 Zone (L2, cat C)</title>
+<rect x="1348" y="668" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="1355" y="685" font-size="11" font-weight="700" fill="#C9A24D">008 · C</text>
+<text x="1355" y="702" font-size="10.5" fill="#FFFFFF">How to Attack a 3-2 Zone</text></g>
+<g><title>E2AL-057 The 2-1-2 Zone Defense (L2, cat E)</title>
+<rect x="1504" y="668" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="1511" y="685" font-size="11" font-weight="700" fill="#C9A24D">057 · E</text>
+<text x="1511" y="702" font-size="10.5" fill="#FFFFFF">The 2-1-2 Zone Defense</text></g>
+<g><title>E2AL-043 The 1-2-2 Half Court Zone Defense (L2, cat E)</title>
+<rect x="880" y="724" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="887" y="741" font-size="11" font-weight="700" fill="#C9A24D">043 · E</text>
+<text x="887" y="758" font-size="10.5" fill="#FFFFFF">The 1-2-2 Half Court Zo…</text></g>
+<g><title>E2AL-051 How to Attack a 1-2-2 Zone (L2, cat C)</title>
+<rect x="1036" y="724" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="1043" y="741" font-size="11" font-weight="700" fill="#C9A24D">051 · C</text>
+<text x="1043" y="758" font-size="10.5" fill="#FFFFFF">How to Attack a 1-2-2 Z…</text></g>
+<g><title>E2AL-019 Breaking Man to Man Full Court Pressure (L2, cat C)</title>
+<rect x="880" y="832" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="887" y="849" font-size="11" font-weight="700" fill="#C9A24D">019 · C</text>
+<text x="887" y="866" font-size="10.5" fill="#FFFFFF">Breaking Man to Man Ful…</text></g>
+<g><title>E2AL-036 Breaking Half Court Traps (L2, cat C)</title>
+<rect x="1036" y="832" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="1043" y="849" font-size="11" font-weight="700" fill="#C9A24D">036 · C</text>
+<text x="1043" y="866" font-size="10.5" fill="#FFFFFF">Breaking Half Court Tra…</text></g>
+<g><title>E2AL-006 Breaking a 1-2-1-1 Diamond Press (L2, cat C)</title>
+<rect x="1192" y="832" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="1199" y="849" font-size="11" font-weight="700" fill="#C9A24D">006 · C</text>
+<text x="1199" y="866" font-size="10.5" fill="#FFFFFF">Breaking a 1-2-1-1 Diam…</text></g>
+<g><title>E2AL-011 Breaking a 2-2-1 Full Court Press (L2, cat C)</title>
+<rect x="1348" y="832" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="1355" y="849" font-size="11" font-weight="700" fill="#C9A24D">011 · C</text>
+<text x="1355" y="866" font-size="10.5" fill="#FFFFFF">Breaking a 2-2-1 Full C…</text></g>
+<g><title>E2AL-026 Breaking a 1-2-2 Full Court Press (L2, cat C)</title>
+<rect x="1504" y="832" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="1511" y="849" font-size="11" font-weight="700" fill="#C9A24D">026 · C</text>
+<text x="1511" y="866" font-size="10.5" fill="#FFFFFF">Breaking a 1-2-2 Full C…</text></g>
+<g><title>E2AL-055 Press Break Using the Inbounder (L2, cat C)</title>
+<rect x="880" y="888" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="887" y="905" font-size="11" font-weight="700" fill="#C9A24D">055 · C</text>
+<text x="887" y="922" font-size="10.5" fill="#FFFFFF">Press Break Using the I…</text></g>
+<g><title>E2AL-054 The Full Court Man to Man Press (L2, cat E)</title>
+<rect x="1036" y="888" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="1043" y="905" font-size="11" font-weight="700" fill="#C9A24D">054 · E</text>
+<text x="1043" y="922" font-size="10.5" fill="#FFFFFF">The Full Court Man to M…</text></g>
+<g><title>E2AL-010 The 2-2-1 Full Court Press (L2, cat E)</title>
+<rect x="1192" y="888" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="1199" y="905" font-size="11" font-weight="700" fill="#C9A24D">010 · E</text>
+<text x="1199" y="922" font-size="10.5" fill="#FFFFFF">The 2-2-1 Full Court Pr…</text></g>
+<g><title>E2AL-025 The 1-2-2 Full Court Press (L2, cat E)</title>
+<rect x="1348" y="888" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="1355" y="905" font-size="11" font-weight="700" fill="#C9A24D">025 · E</text>
+<text x="1355" y="922" font-size="10.5" fill="#FFFFFF">The 1-2-2 Full Court Pr…</text></g>
+<g><title>E2AL-034 The Short Roll (L3, cat C)</title>
+<rect x="1710" y="180" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="1717" y="197" font-size="11" font-weight="700" fill="#C9A24D">034 · C</text>
+<text x="1717" y="214" font-size="10.5" fill="#FFFFFF">The Short Roll</text></g>
+<g><title>E2AL-003 The Spain Pick and Roll (L3, cat C)</title>
+<rect x="1866" y="180" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="1873" y="197" font-size="11" font-weight="700" fill="#C9A24D">003 · C</text>
+<text x="1873" y="214" font-size="10.5" fill="#FFFFFF">The Spain Pick and Roll</text></g>
+<g><title>E2AL-044 Defending the Spain Pick and Roll (L3, cat E)</title>
+<rect x="2022" y="180" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="2029" y="197" font-size="11" font-weight="700" fill="#C9A24D">044 · E</text>
+<text x="2029" y="214" font-size="10.5" fill="#FFFFFF">Defending the Spain Pic…</text></g>
+<g><title>E2AL-037 The Elevator Screen (L3, cat C)</title>
+<rect x="2178" y="180" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="2185" y="197" font-size="11" font-weight="700" fill="#C9A24D">037 · C</text>
+<text x="2185" y="214" font-size="10.5" fill="#FFFFFF">The Elevator Screen</text></g>
+<g><title>E2AL-050 The Horns Offense (L3, cat C)</title>
+<rect x="2334" y="180" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="2341" y="197" font-size="11" font-weight="700" fill="#C9A24D">050 · C</text>
+<text x="2341" y="214" font-size="10.5" fill="#FFFFFF">The Horns Offense</text></g>
+<g><title>E2AL-031 Attacking a Switching Defense (L3, cat C)</title>
+<rect x="1710" y="288" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="1717" y="305" font-size="11" font-weight="700" fill="#C9A24D">031 · C</text>
+<text x="1717" y="322" font-size="10.5" fill="#FFFFFF">Attacking a Switching D…</text></g>
+<g><title>E2AL-060 The Scram Switch and Mismatch Defense (L3, cat E)</title>
+<rect x="1866" y="288" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="1873" y="305" font-size="11" font-weight="700" fill="#C9A24D">060 · E</text>
+<text x="1873" y="322" font-size="10.5" fill="#FFFFFF">The Scram Switch and Mi…</text></g>
+<g><title>E2AL-013 The 1-3-1 Zone Defense (L3, cat E)</title>
+<rect x="1710" y="396" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="1717" y="413" font-size="11" font-weight="700" fill="#C9A24D">013 · E</text>
+<text x="1717" y="430" font-size="10.5" fill="#FFFFFF">The 1-3-1 Zone Defense</text></g>
+<g><title>E2AL-014 How to Attack a 1-3-1 Zone (L3, cat C)</title>
+<rect x="1866" y="396" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="1873" y="413" font-size="11" font-weight="700" fill="#C9A24D">014 · C</text>
+<text x="1873" y="430" font-size="10.5" fill="#FFFFFF">How to Attack a 1-3-1 Z…</text></g>
+<g><title>E2AL-024 The Matchup Zone Defense (L3, cat E)</title>
+<rect x="2022" y="396" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="2029" y="413" font-size="11" font-weight="700" fill="#C9A24D">024 · E</text>
+<text x="2029" y="430" font-size="10.5" fill="#FFFFFF">The Matchup Zone Defense</text></g>
+<g><title>E2AL-023 How to Attack a Matchup Zone (L3, cat C)</title>
+<rect x="2178" y="396" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="2185" y="413" font-size="11" font-weight="700" fill="#C9A24D">023 · C</text>
+<text x="2185" y="430" font-size="10.5" fill="#FFFFFF">How to Attack a Matchup…</text></g>
+<g><title>E2AL-053 The 2-3 Matchup Zone Defense (L3, cat E)</title>
+<rect x="2334" y="396" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="2341" y="413" font-size="11" font-weight="700" fill="#C9A24D">053 · E</text>
+<text x="2341" y="430" font-size="10.5" fill="#FFFFFF">The 2-3 Matchup Zone De…</text></g>
+<g><title>E2AL-029 Screening Against Zone Defense (L3, cat C)</title>
+<rect x="1710" y="452" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="1717" y="469" font-size="11" font-weight="700" fill="#C9A24D">029 · C</text>
+<text x="1717" y="486" font-size="10.5" fill="#FFFFFF">Screening Against Zone…</text></g>
+<g><title>E2AL-039 Zone Overload Offense (L3, cat C)</title>
+<rect x="1866" y="452" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="1873" y="469" font-size="11" font-weight="700" fill="#C9A24D">039 · C</text>
+<text x="1873" y="486" font-size="10.5" fill="#FFFFFF">Zone Overload Offense</text></g>
+<g><title>E2AL-032 The Box and One Defense (L3, cat E)</title>
+<rect x="1710" y="560" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="1717" y="577" font-size="11" font-weight="700" fill="#C9A24D">032 · E</text>
+<text x="1717" y="594" font-size="10.5" fill="#FFFFFF">The Box and One Defense</text></g>
+<g><title>E2AL-033 How to Attack a Box and One (L3, cat C)</title>
+<rect x="1866" y="560" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="1873" y="577" font-size="11" font-weight="700" fill="#C9A24D">033 · C</text>
+<text x="1873" y="594" font-size="10.5" fill="#FFFFFF">How to Attack a Box and…</text></g>
+<g><title>E2AL-040 The Triangle and Two Defense (L3, cat E)</title>
+<rect x="2022" y="560" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="2029" y="577" font-size="11" font-weight="700" fill="#C9A24D">040 · E</text>
+<text x="2029" y="594" font-size="10.5" fill="#FFFFFF">The Triangle and Two De…</text></g>
+<g><title>E2AL-042 How to Attack a Triangle and Two Defense (L3, cat C)</title>
+<rect x="2178" y="560" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="2185" y="577" font-size="11" font-weight="700" fill="#C9A24D">042 · C</text>
+<text x="2185" y="594" font-size="10.5" fill="#FFFFFF">How to Attack a Triangl…</text></g>
+<g><title>E2AL-035 The 1-3-1 Half Court Trap (L3, cat E)</title>
+<rect x="1710" y="668" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="1717" y="685" font-size="11" font-weight="700" fill="#C9A24D">035 · E</text>
+<text x="1717" y="702" font-size="10.5" fill="#FFFFFF">The 1-3-1 Half Court Tr…</text></g>
+<g><title>E2AL-005 Diamond Press (L3, cat E)</title>
+<rect x="1866" y="668" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="1873" y="685" font-size="11" font-weight="700" fill="#C9A24D">005 · E</text>
+<text x="1873" y="702" font-size="10.5" fill="#FFFFFF">Diamond Press</text></g>
+<g><title>E2AL-045 The 1-3-1 Three Quarter Court Press (L3, cat E)</title>
+<rect x="2022" y="668" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="2029" y="685" font-size="11" font-weight="700" fill="#C9A24D">045 · E</text>
+<text x="2029" y="702" font-size="10.5" fill="#FFFFFF">The 1-3-1 Three Quarter…</text></g>
+<g><title>E2AL-049 Breaking the 1-3-1 Three Quarter Court Press (L3, cat C)</title>
+<rect x="2178" y="668" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="2185" y="685" font-size="11" font-weight="700" fill="#C9A24D">049 · C</text>
+<text x="2185" y="702" font-size="10.5" fill="#FFFFFF">Breaking the 1-3-1 Thre…</text></g>
+<g><title>E2AL-058 The 2-1-2 Three Quarter Court Press (L3, cat E)</title>
+<rect x="2334" y="668" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="2341" y="685" font-size="11" font-weight="700" fill="#C9A24D">058 · E</text>
+<text x="2341" y="702" font-size="10.5" fill="#FFFFFF">The 2-1-2 Three Quarter…</text></g>
+<g><title>E2AL-018 The Run and Jump Press (L3, cat E)</title>
+<rect x="1710" y="724" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="1717" y="741" font-size="11" font-weight="700" fill="#C9A24D">018 · E</text>
+<text x="1717" y="758" font-size="10.5" fill="#FFFFFF">The Run and Jump Press</text></g>
+<g><title>E2AL-046 Breaking the Run and Jump Press (L3, cat C)</title>
+<rect x="1866" y="724" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="1873" y="741" font-size="11" font-weight="700" fill="#C9A24D">046 · C</text>
+<text x="1873" y="758" font-size="10.5" fill="#FFFFFF">Breaking the Run and Ju…</text></g>
+<g><title>E2AL-059 The 1-2-1-1 Press Into Half Court Defense (L3, cat E)</title>
+<rect x="2022" y="724" width="146" height="44" rx="6" fill="#0B1C3D" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="2029" y="741" font-size="11" font-weight="700" fill="#C9A24D">059 · E</text>
+<text x="2029" y="758" font-size="10.5" fill="#FFFFFF">The 1-2-1-1 Press Into…</text></g>
+<g><title>E2AL-N19 Which Defense Is That? Recognise Man, Zone, Matchup and Combination (L3, cat A)</title>
+<rect x="1710" y="832" width="146" height="44" rx="6" fill="#C9A24D" stroke="#A9842F" stroke-width="1.4"/>
+<text x="1717" y="849" font-size="11" font-weight="700" fill="#0B1C3D">N19 · A</text>
+<text x="1717" y="866" font-size="10.5" fill="#0B1C3D">Which Defense Is That?…</text></g>
+<g><title>E2AL-N18 Manipulating the Defense: Eyes, Fakes and Decoys (L3, cat A)</title>
+<rect x="1866" y="832" width="146" height="44" rx="6" fill="#C9A24D" stroke="#A9842F" stroke-width="1.4"/>
+<text x="1873" y="849" font-size="11" font-weight="700" fill="#0B1C3D">N18 · A</text>
+<text x="1873" y="866" font-size="10.5" fill="#0B1C3D">Manipulating the Defens…</text></g>
+<g><title>E2AL-N20 Adapting During the Game: What Is the Defense Taking Away? (L3, cat G)</title>
+<rect x="2022" y="832" width="146" height="44" rx="6" fill="#C9A24D" stroke="#A9842F" stroke-width="1.4"/>
+<text x="2029" y="849" font-size="11" font-weight="700" fill="#0B1C3D">N20 · G</text>
+<text x="2029" y="866" font-size="10.5" fill="#0B1C3D">Adapting During the Gam…</text></g>
+<g><title>E2AL-N21 Situational Basketball: Clock, Score and the Last Possession (L3, cat G)</title>
+<rect x="2178" y="832" width="146" height="44" rx="6" fill="#C9A24D" stroke="#A9842F" stroke-width="1.4"/>
+<text x="2185" y="849" font-size="11" font-weight="700" fill="#0B1C3D">N21 · G</text>
+<text x="2185" y="866" font-size="10.5" fill="#0B1C3D">Situational Basketball:…</text></g>
+<text x="40" y="1008" font-size="12" fill="#FFFFFF">Categories: A IQ fundamentals · B individual offense · C team offense · D individual defense · E team defense · F positions/roles · G collective intelligence &amp; mindset. Source: docs/e2a-learn/academy/academy.json</text>
+</svg>

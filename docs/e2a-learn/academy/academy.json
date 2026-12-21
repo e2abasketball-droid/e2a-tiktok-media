@@ -1,0 +1,2838 @@
+{
+  "schema": "e2a.learn.academy/v1",
+  "status": "REVIEW_REQUIRED (coach)",
+  "classification_rule": "Level by knowledge required (see academy_src.py docstring); prerequisites = lessons whose knowledge the narration assumes without teaching it.",
+  "levels": [
+    {
+      "id": "L1",
+      "name": "Foundation",
+      "objective": "Understand how basketball works as a team game: read space, time and advantage, space the floor, move without the ball, make simple decisions with the ball, defend the ball and the space, and speak the common language of the game.",
+      "prerequisites": [
+        "Basic rules of the game (FIBA Official Basketball Rules 2024: travelling, dribbling, fouls, 24 seconds)",
+        "No previous E2A Learn lesson"
+      ],
+      "competencies": [
+        {
+          "id": "L1-C1",
+          "name": "Read the game and speak its language",
+          "description": "Names court areas and roles, and recognises space, time and a numerical advantage before acting.",
+          "concepts": [
+            "court-terminology",
+            "reading-the-game",
+            "advantage-creation"
+          ]
+        },
+        {
+          "id": "L1-C2",
+          "name": "Space the floor and move without the ball",
+          "description": "Keeps spacing, fills empty spots, cuts with purpose and plays pass and cut.",
+          "concepts": [
+            "spacing-drive-kick",
+            "off-ball-cuts",
+            "give-and-go"
+          ]
+        },
+        {
+          "id": "L1-C3",
+          "name": "Make simple decisions with the ball",
+          "description": "Catches ready to shoot, drive or pass, dribbles with a purpose and uses drive and kick.",
+          "concepts": [
+            "triple-threat",
+            "dribble-purpose",
+            "spacing-drive-kick",
+            "advantage-creation"
+          ]
+        },
+        {
+          "id": "L1-C4",
+          "name": "Defend the ball and the space",
+          "description": "Contains the ball, closes out under control, helps and recovers, and finishes the possession with the rebound.",
+          "concepts": [
+            "on-ball-defense",
+            "closeouts",
+            "help-rotation",
+            "low-man",
+            "defensive-rebounding"
+          ]
+        },
+        {
+          "id": "L1-C5",
+          "name": "Play a role inside a team",
+          "description": "Understands positions as flexible roles and communicates on both ends.",
+          "concepts": [
+            "positions-roles",
+            "communication"
+          ]
+        }
+      ],
+      "modules": [
+        {
+          "id": "M1-1",
+          "name": "The language and logic of the game",
+          "lessons": [
+            "E2AL-N04",
+            "E2AL-N03"
+          ]
+        },
+        {
+          "id": "M1-2",
+          "name": "Spacing and moving without the ball",
+          "lessons": [
+            "E2AL-007",
+            "E2AL-015",
+            "E2AL-N01"
+          ]
+        },
+        {
+          "id": "M1-3",
+          "name": "Simple decisions with the ball",
+          "lessons": [
+            "E2AL-N05",
+            "E2AL-N09",
+            "E2AL-N02",
+            "E2AL-017"
+          ]
+        },
+        {
+          "id": "M1-4",
+          "name": "Basic defense",
+          "lessons": [
+            "E2AL-N06",
+            "E2AL-016",
+            "E2AL-009",
+            "E2AL-052"
+          ]
+        },
+        {
+          "id": "M1-5",
+          "name": "Roles and team play",
+          "lessons": [
+            "E2AL-N07",
+            "E2AL-N08"
+          ]
+        }
+      ],
+      "est_hours": 5.0,
+      "est_hours_formula": "video minutes x3 (watch, rewatch, quiz) + 1 h final assessment; planned lessons counted at 4:00",
+      "masters": 6,
+      "new_lessons": 9,
+      "final_assessment": "EXAM-L1"
+    },
+    {
+      "id": "L2",
+      "name": "Intermediate",
+      "objective": "Use and defend the actions that create advantages: screens, pick and roll, handoffs, off-ball screens, transition and pressure; help and rotate as five; read closeouts and help defenders and keep the advantage moving.",
+      "prerequisites": [
+        "Level 1 Foundation completed (EXAM-L1 recommended)"
+      ],
+      "competencies": [
+        {
+          "id": "L2-C1",
+          "name": "Read and keep the advantage",
+          "description": "Attacks closeouts, chooses good shots and plays the numbers in transition.",
+          "concepts": [
+            "attack-closeouts",
+            "shot-selection",
+            "transition-offense"
+          ]
+        },
+        {
+          "id": "L2-C2",
+          "name": "Set and use screens",
+          "description": "Sets legal, well-angled screens and reads the defender on off-ball screens and screen actions.",
+          "concepts": [
+            "screen-fundamentals",
+            "off-ball-screens-offense",
+            "stagger-screen",
+            "iverson-cut",
+            "hammer-action"
+          ]
+        },
+        {
+          "id": "L2-C3",
+          "name": "Play the two-player game",
+          "description": "Runs and reads pick and roll, the dribble handoff and the post as two-player actions, including the modern big's options.",
+          "concepts": [
+            "pnr-basics",
+            "pnr-offense-reads",
+            "dho",
+            "post-play",
+            "modern-big"
+          ]
+        },
+        {
+          "id": "L2-C4",
+          "name": "Help, rotate and defend actions",
+          "description": "Defends cutters, off-ball screens, the post, pick and roll, handoffs and transition with team rules.",
+          "concepts": [
+            "help-rotation",
+            "low-man",
+            "cutter-defense",
+            "off-ball-screen-defense",
+            "denial-top-lock",
+            "post-defense",
+            "pnr-coverages",
+            "transition-defense"
+          ]
+        },
+        {
+          "id": "L2-C5",
+          "name": "Zones and pressure: the base structures",
+          "description": "Plays and attacks the standard zones and presses, and escapes traps.",
+          "concepts": [
+            "zone-defense-principles",
+            "zone-2-3",
+            "zone-3-2",
+            "zone-1-2-2",
+            "zone-attack-principles",
+            "press-break-principles",
+            "trap-escape",
+            "ball-protection",
+            "press-traps-rotations"
+          ]
+        },
+        {
+          "id": "L2-C6",
+          "name": "Read as five",
+          "description": "Recognises the shared triggers that make five players react to the same picture.",
+          "concepts": [
+            "collective-reading"
+          ]
+        }
+      ],
+      "modules": [
+        {
+          "id": "M2-1",
+          "name": "Reading advantages",
+          "lessons": [
+            "E2AL-020",
+            "E2AL-N15",
+            "E2AL-N12"
+          ]
+        },
+        {
+          "id": "M2-2",
+          "name": "Screens, pick and roll and handoffs",
+          "lessons": [
+            "E2AL-N10",
+            "E2AL-N11",
+            "E2AL-047",
+            "E2AL-N13",
+            "E2AL-N16"
+          ]
+        },
+        {
+          "id": "M2-3",
+          "name": "Off-ball screen actions",
+          "lessons": [
+            "E2AL-030",
+            "E2AL-027",
+            "E2AL-041",
+            "E2AL-021"
+          ]
+        },
+        {
+          "id": "M2-4",
+          "name": "Help, rotations and defending actions",
+          "lessons": [
+            "E2AL-N14",
+            "E2AL-022",
+            "E2AL-048",
+            "E2AL-028",
+            "E2AL-004",
+            "E2AL-056",
+            "E2AL-038",
+            "E2AL-N17"
+          ]
+        },
+        {
+          "id": "M2-5",
+          "name": "Zone defense and zone attack",
+          "lessons": [
+            "E2AL-002",
+            "E2AL-001",
+            "E2AL-012",
+            "E2AL-008",
+            "E2AL-057",
+            "E2AL-043",
+            "E2AL-051"
+          ]
+        },
+        {
+          "id": "M2-6",
+          "name": "Pressure: breaking it and applying it",
+          "lessons": [
+            "E2AL-019",
+            "E2AL-036",
+            "E2AL-006",
+            "E2AL-011",
+            "E2AL-026",
+            "E2AL-055",
+            "E2AL-054",
+            "E2AL-010",
+            "E2AL-025"
+          ]
+        }
+      ],
+      "est_hours": 11.5,
+      "est_hours_formula": "video minutes x3 (watch, rewatch, quiz) + 1 h final assessment; planned lessons counted at 4:00",
+      "masters": 28,
+      "new_lessons": 8,
+      "final_assessment": "EXAM-L2"
+    },
+    {
+      "id": "L3",
+      "name": "Advanced",
+      "objective": "Understand and run systems, choose and beat advanced coverages and special defenses, handle complex rotations and pressure systems, make multiple reads, manipulate the defense and adapt decisions to the game context.",
+      "prerequisites": [
+        "Level 2 Intermediate completed (EXAM-L2 recommended)"
+      ],
+      "competencies": [
+        {
+          "id": "L3-C1",
+          "name": "Systems and advanced screening actions",
+          "description": "Runs consecutive actions and systems: Spain pick and roll, short roll, elevator, Horns.",
+          "concepts": [
+            "spain-pnr",
+            "short-roll",
+            "elevator-screen",
+            "horns"
+          ]
+        },
+        {
+          "id": "L3-C2",
+          "name": "Advanced coverages, switching and special defenses",
+          "description": "Chooses and executes advanced coverages, switching schemes, matchup and combination defenses.",
+          "concepts": [
+            "pnr-coverages",
+            "scram-switch",
+            "matchup-zone",
+            "zone-1-3-1",
+            "combination-defense"
+          ]
+        },
+        {
+          "id": "L3-C3",
+          "name": "Complex rotations and pressure systems",
+          "description": "Runs and breaks trapping systems, rotations behind the trap and the recovery into half court.",
+          "concepts": [
+            "press-diamond",
+            "press-traps-rotations",
+            "trap-escape"
+          ]
+        },
+        {
+          "id": "L3-C4",
+          "name": "Attack complex defenses",
+          "description": "Recognises the defense and attacks zones and special defenses with screens, overloads and decoys.",
+          "concepts": [
+            "screening-vs-zone",
+            "zone-attack-principles",
+            "defense-recognition"
+          ]
+        },
+        {
+          "id": "L3-C5",
+          "name": "Manipulate and adapt",
+          "description": "Moves defenders with eyes, fakes and decoys, adapts to what the defense takes away and manages game situations.",
+          "concepts": [
+            "defensive-manipulation",
+            "game-adaptation",
+            "situational-play"
+          ]
+        }
+      ],
+      "modules": [
+        {
+          "id": "M3-1",
+          "name": "Systems and advanced pick and roll",
+          "lessons": [
+            "E2AL-034",
+            "E2AL-003",
+            "E2AL-044",
+            "E2AL-037",
+            "E2AL-050"
+          ]
+        },
+        {
+          "id": "M3-2",
+          "name": "Switching and mismatches",
+          "lessons": [
+            "E2AL-031",
+            "E2AL-060"
+          ]
+        },
+        {
+          "id": "M3-3",
+          "name": "Special zones and how to attack them",
+          "lessons": [
+            "E2AL-013",
+            "E2AL-014",
+            "E2AL-024",
+            "E2AL-023",
+            "E2AL-053",
+            "E2AL-029",
+            "E2AL-039"
+          ]
+        },
+        {
+          "id": "M3-4",
+          "name": "Combination defenses",
+          "lessons": [
+            "E2AL-032",
+            "E2AL-033",
+            "E2AL-040",
+            "E2AL-042"
+          ]
+        },
+        {
+          "id": "M3-5",
+          "name": "Pressure systems and traps",
+          "lessons": [
+            "E2AL-035",
+            "E2AL-005",
+            "E2AL-045",
+            "E2AL-049",
+            "E2AL-058",
+            "E2AL-018",
+            "E2AL-046",
+            "E2AL-059"
+          ]
+        },
+        {
+          "id": "M3-6",
+          "name": "Manipulation, recognition and adaptation",
+          "lessons": [
+            "E2AL-N19",
+            "E2AL-N18",
+            "E2AL-N20",
+            "E2AL-N21"
+          ]
+        }
+      ],
+      "est_hours": 10.0,
+      "est_hours_formula": "video minutes x3 (watch, rewatch, quiz) + 1 h final assessment; planned lessons counted at 4:00",
+      "masters": 26,
+      "new_lessons": 4,
+      "final_assessment": "EXAM-L3"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "E2AL-001",
+      "title": "How to Attack a 2-3 Zone",
+      "level": "L2",
+      "category": "C",
+      "module": "M2-5",
+      "prerequisites": [
+        "E2AL-002",
+        "E2AL-007"
+      ],
+      "concepts": [
+        "zone-attack-principles",
+        "zone-2-3"
+      ],
+      "competencies": [
+        "L2-C5"
+      ],
+      "objectives": [
+        "Force two defenders to decide about one attacker.",
+        "Make the zone travel further and faster than it can.",
+        "Create a late or out-of-control closeout."
+      ],
+      "status": "MASTER",
+      "objectives_source": "lesson pack",
+      "prerequisite_evidence": "pack prereq 002; narration \"high post\"/\"short corner\" x7 assume the zone roles of 002",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-002",
+      "title": "The 2-3 Zone Defense",
+      "level": "L2",
+      "category": "E",
+      "module": "M2-5",
+      "prerequisites": [
+        "E2AL-009",
+        "E2AL-016"
+      ],
+      "concepts": [
+        "zone-2-3",
+        "zone-defense-principles"
+      ],
+      "competencies": [
+        "L2-C5"
+      ],
+      "objectives": [
+        "Protect the paint and limit penetration.",
+        "Take away easy shots inside; force contested shots outside.",
+        "Stay balanced as a unit."
+      ],
+      "status": "MASTER",
+      "objectives_source": "lesson pack",
+      "prerequisite_evidence": "pack prereq 016; rotations chapter assumes help (009)",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-003",
+      "title": "The Spain Pick and Roll",
+      "level": "L3",
+      "category": "C",
+      "module": "M3-1",
+      "prerequisites": [
+        "E2AL-004",
+        "E2AL-N10",
+        "E2AL-N11"
+      ],
+      "concepts": [
+        "spain-pnr",
+        "pnr-offense-reads"
+      ],
+      "competencies": [
+        "L3-C1"
+      ],
+      "objectives": [
+        "Make every defender decide; one wrong decision is enough.",
+        "Free the roller, the popping screener or the ball handler."
+      ],
+      "status": "MASTER",
+      "objectives_source": "lesson pack",
+      "prerequisite_evidence": "pack prereq 004 + legal screens; \"screen\" x23, coverage words assume 004",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-004",
+      "title": "Pick and Roll Defensive Coverages",
+      "level": "L2",
+      "category": "E",
+      "module": "M2-4",
+      "prerequisites": [
+        "E2AL-009",
+        "E2AL-N11"
+      ],
+      "concepts": [
+        "pnr-coverages",
+        "low-man"
+      ],
+      "competencies": [
+        "L2-C4"
+      ],
+      "objectives": [
+        "Choose the coverage that fits the ball handler, the screener, your personnel, the screen location, the spacing and the game situation."
+      ],
+      "status": "MASTER",
+      "objectives_source": "lesson pack",
+      "prerequisite_evidence": "pack prereq 009 (low man x6); assumes what a pick and roll is (no basic PnR master: gap N11)",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-005",
+      "title": "Diamond Press",
+      "level": "L3",
+      "category": "E",
+      "module": "M3-5",
+      "prerequisites": [
+        "E2AL-010",
+        "E2AL-025"
+      ],
+      "concepts": [
+        "press-diamond",
+        "press-traps-rotations"
+      ],
+      "competencies": [
+        "L3-C3"
+      ],
+      "objectives": [
+        "Force the first pass to the sideline and trap it.",
+        "Close the passing lanes and force hard decisions.",
+        "Burn backcourt seconds even without a steal.",
+        "Recognise when the press is broken and sprint back."
+      ],
+      "status": "MASTER",
+      "objectives_source": "lesson pack",
+      "prerequisite_evidence": "pack prereq 009 + 038; \"trap\" x23 assumes trap/rotation basics of the simpler zone presses",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-006",
+      "title": "Breaking a 1-2-1-1 Diamond Press",
+      "level": "L2",
+      "category": "C",
+      "module": "M2-6",
+      "prerequisites": [
+        "E2AL-007",
+        "E2AL-019"
+      ],
+      "concepts": [
+        "press-break-principles",
+        "trap-escape"
+      ],
+      "competencies": [
+        "L2-C5"
+      ],
+      "objectives": [
+        "Secure the first pass away from the corner.",
+        "Get the ball into the middle to beat the first line.",
+        "Escape traps without turnovers.",
+        "Cross half court in time and attack the advantage, or set up the half-court offense."
+      ],
+      "status": "MASTER",
+      "objectives_source": "lesson pack",
+      "prerequisite_evidence": "pack prereq 007 + pivoting; \"trap\" x13",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-007",
+      "title": "European Spacing Principles",
+      "level": "L1",
+      "category": "C",
+      "module": "M1-2",
+      "prerequisites": [],
+      "concepts": [
+        "spacing-drive-kick"
+      ],
+      "competencies": [
+        "L1-C2",
+        "L1-C3"
+      ],
+      "objectives": [
+        "Open driving and passing lanes.",
+        "Make one defender guard two attackers.",
+        "Create time to decide."
+      ],
+      "status": "MASTER",
+      "objectives_source": "lesson pack",
+      "prerequisite_evidence": "pack: none (foundation); root of the offensive graph",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-008",
+      "title": "How to Attack a 3-2 Zone",
+      "level": "L2",
+      "category": "C",
+      "module": "M2-5",
+      "prerequisites": [
+        "E2AL-001",
+        "E2AL-012"
+      ],
+      "concepts": [
+        "zone-attack-principles",
+        "zone-3-2"
+      ],
+      "competencies": [
+        "L2-C5"
+      ],
+      "objectives": [
+        "Make the corner catch force a decision.",
+        "Overload one side, then reverse.",
+        "Get the ball to the high post behind the top three and read the low defenders."
+      ],
+      "status": "MASTER",
+      "objectives_source": "lesson pack",
+      "prerequisite_evidence": "pack prereq 001; needs the 3-2 roles of 012",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-009",
+      "title": "Help Defense and Rotations",
+      "level": "L1",
+      "category": "E",
+      "module": "M1-4",
+      "prerequisites": [
+        "E2AL-016"
+      ],
+      "concepts": [
+        "help-rotation",
+        "low-man"
+      ],
+      "competencies": [
+        "L1-C4"
+      ],
+      "objectives": [
+        "Stop penetration before the restricted area.",
+        "Recover to shooters under control after the kick-out.",
+        "Rotate together and talk on every rotation."
+      ],
+      "status": "MASTER",
+      "objectives_source": "lesson pack",
+      "prerequisite_evidence": "pack prereq 016 + man positions (taught in-lesson: ball-you-man). Placed in L1: only L1 knowledge required and it is the root of the defensive graph (cited by 002, 004, 022, 028, 034, 038, 048)",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-010",
+      "title": "The 2-2-1 Full Court Press",
+      "level": "L2",
+      "category": "E",
+      "module": "M2-6",
+      "prerequisites": [
+        "E2AL-009"
+      ],
+      "concepts": [
+        "press-traps-rotations"
+      ],
+      "competencies": [
+        "L2-C5"
+      ],
+      "objectives": [
+        "Explain: Understanding the 2-2-1 Press",
+        "Recognise and apply: Individual Defensive Responsibilities",
+        "Recognise and apply: Controlling the First Line",
+        "Recognise and apply: The Sideline Trap"
+      ],
+      "status": "MASTER",
+      "objectives_source": "chapters.json (auto-phrased)",
+      "prerequisite_evidence": "\"trap\" x24; rotations behind trap assume 009",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-011",
+      "title": "Breaking a 2-2-1 Full Court Press",
+      "level": "L2",
+      "category": "C",
+      "module": "M2-6",
+      "prerequisites": [
+        "E2AL-006"
+      ],
+      "concepts": [
+        "press-break-principles",
+        "trap-escape"
+      ],
+      "competencies": [
+        "L2-C5"
+      ],
+      "objectives": [
+        "Move the ball before the press settles.",
+        "Catch between the lines and read the second line.",
+        "Attack the safety with width, or set up the half-court offense."
+      ],
+      "status": "MASTER",
+      "objectives_source": "lesson pack",
+      "prerequisite_evidence": "pack prereq 006",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-012",
+      "title": "The 3-2 Zone Defense",
+      "level": "L2",
+      "category": "E",
+      "module": "M2-5",
+      "prerequisites": [
+        "E2AL-002"
+      ],
+      "concepts": [
+        "zone-3-2",
+        "zone-defense-principles"
+      ],
+      "competencies": [
+        "L2-C5"
+      ],
+      "objectives": [
+        "Explain: Understanding the 3-2 Zone",
+        "Recognise and apply: Individual Responsibilities",
+        "Recognise and apply: Positioning & Ball Movement",
+        "Recognise and apply: Defending the Corners"
+      ],
+      "status": "MASTER",
+      "objectives_source": "chapters.json (auto-phrased)",
+      "prerequisite_evidence": "chapter \"3-2 VS 2-3\" assumes 002",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-013",
+      "title": "The 1-3-1 Zone Defense",
+      "level": "L3",
+      "category": "E",
+      "module": "M3-3",
+      "prerequisites": [
+        "E2AL-002",
+        "E2AL-012"
+      ],
+      "concepts": [
+        "zone-1-3-1",
+        "zone-defense-principles"
+      ],
+      "competencies": [
+        "L3-C2"
+      ],
+      "objectives": [
+        "Push the ball to the sideline, trap it and take away the easy pass.",
+        "Move all five on every pass, while the ball is in the air.",
+        "Protect the high post, the heart of the zone."
+      ],
+      "status": "MASTER",
+      "objectives_source": "lesson pack",
+      "prerequisite_evidence": "pack prereq 002 + 016; zone that traps (\"trap\" x13)",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-014",
+      "title": "How to Attack a 1-3-1 Zone",
+      "level": "L3",
+      "category": "C",
+      "module": "M3-3",
+      "prerequisites": [
+        "E2AL-001",
+        "E2AL-013"
+      ],
+      "concepts": [
+        "zone-attack-principles",
+        "zone-1-3-1"
+      ],
+      "competencies": [
+        "L3-C2",
+        "L3-C4"
+      ],
+      "objectives": [
+        "Line up in the gaps and between the lines.",
+        "Make the baseline defender cover two corners.",
+        "Turn the pass out of a trap into a 4 v 3 and a shot."
+      ],
+      "status": "MASTER",
+      "objectives_source": "lesson pack",
+      "prerequisite_evidence": "pack prereq 001 (+013 pairs well); level follows 013",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-015",
+      "title": "The Art of Off Ball Movement",
+      "level": "L1",
+      "category": "B",
+      "module": "M1-2",
+      "prerequisites": [
+        "E2AL-007"
+      ],
+      "concepts": [
+        "off-ball-cuts",
+        "spacing-drive-kick"
+      ],
+      "competencies": [
+        "L1-C2",
+        "L1-C3"
+      ],
+      "objectives": [
+        "Choose the cut from the defender: backdoor, V-cut, L-cut, 45-degree, baseline.",
+        "Relocate after every pass.",
+        "Move correctly during baseline and middle penetration."
+      ],
+      "status": "MASTER",
+      "objectives_source": "lesson pack",
+      "prerequisite_evidence": "pack: none; chapter \"COMBINING CUTS AND SPACING\" assumes 007",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-016",
+      "title": "Closeouts and Defensive Footwork",
+      "level": "L1",
+      "category": "D",
+      "module": "M1-4",
+      "prerequisites": [],
+      "concepts": [
+        "closeouts"
+      ],
+      "competencies": [
+        "L1-C4"
+      ],
+      "objectives": [
+        "Contest the shot without giving up the straight-line drive.",
+        "Push the drive into the help.",
+        "Help and still recover."
+      ],
+      "status": "MASTER",
+      "objectives_source": "lesson pack",
+      "prerequisite_evidence": "pack: none (foundation); teaches stance and footwork",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-017",
+      "title": "The Read and React Offense",
+      "level": "L1",
+      "category": "C",
+      "module": "M1-3",
+      "prerequisites": [
+        "E2AL-007",
+        "E2AL-015",
+        "E2AL-N01",
+        "E2AL-N02"
+      ],
+      "concepts": [
+        "spacing-drive-kick",
+        "off-ball-cuts"
+      ],
+      "competencies": [
+        "L1-C2",
+        "L1-C3"
+      ],
+      "objectives": [
+        "Explain: Principles Versus Set Plays",
+        "Recognise and apply: Starting with Correct Spacing",
+        "Recognise and apply: Pass and Cut",
+        "Recognise and apply: Filling Empty Spaces"
+      ],
+      "status": "MASTER",
+      "objectives_source": "chapters.json (auto-phrased)",
+      "prerequisite_evidence": "chapters pass and cut / drive and kick / extra pass combine L1 principles; L1 capstone",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-018",
+      "title": "The Run and Jump Press",
+      "level": "L3",
+      "category": "E",
+      "module": "M3-5",
+      "prerequisites": [
+        "E2AL-010",
+        "E2AL-054"
+      ],
+      "concepts": [
+        "press-traps-rotations"
+      ],
+      "competencies": [
+        "L3-C3"
+      ],
+      "objectives": [
+        "Explain: Understanding the Run and Jump Principles",
+        "Recognise and apply: Initial Man-to-man Positioning",
+        "Recognise and apply: Influencing the Ball Handler",
+        "Recognise and apply: When to Execute a Jump Switch"
+      ],
+      "status": "MASTER",
+      "objectives_source": "chapters.json (auto-phrased)",
+      "prerequisite_evidence": "man pressure (054) + traps (\"trap\" x14, \"switch\" x8)",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-019",
+      "title": "Breaking Man to Man Full Court Pressure",
+      "level": "L2",
+      "category": "C",
+      "module": "M2-6",
+      "prerequisites": [
+        "E2AL-015",
+        "E2AL-N09"
+      ],
+      "concepts": [
+        "press-break-principles",
+        "trap-escape",
+        "ball-protection"
+      ],
+      "competencies": [
+        "L2-C5"
+      ],
+      "objectives": [
+        "Recognise man-to-man pressure before the throw-in.",
+        "Create separation with a change of direction and catch facing the court.",
+        "Keep the dribble alive and escape jump switches and double teams.",
+        "Turn every jump or double team into a 4 v 3 or 3 v 2."
+      ],
+      "status": "MASTER",
+      "objectives_source": "lesson pack",
+      "prerequisite_evidence": "pack prereq 015 + dribbling with both hands",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-020",
+      "title": "Attacking Defensive Closeouts",
+      "level": "L2",
+      "category": "B",
+      "module": "M2-1",
+      "prerequisites": [
+        "E2AL-007",
+        "E2AL-009",
+        "E2AL-016"
+      ],
+      "concepts": [
+        "attack-closeouts",
+        "closeouts"
+      ],
+      "competencies": [
+        "L2-C1"
+      ],
+      "objectives": [
+        "Turn a small advantage into a good shot, a drive, or the right pass.",
+        "Beat the first defender, then read the help."
+      ],
+      "status": "MASTER",
+      "objectives_source": "lesson pack",
+      "prerequisite_evidence": "pack prereq 016; chapter \"READING THE HELP DEFENDER\" assumes 009; integrates three L1 lessons",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-021",
+      "title": "The Hammer Action",
+      "level": "L2",
+      "category": "C",
+      "module": "M2-3",
+      "prerequisites": [
+        "E2AL-007",
+        "E2AL-009",
+        "E2AL-N10"
+      ],
+      "concepts": [
+        "hammer-action",
+        "off-ball-screens-offense",
+        "spacing-drive-kick"
+      ],
+      "competencies": [
+        "L2-C2"
+      ],
+      "objectives": [
+        "Execute the four parts in one rhythm: baseline drive, help sinks, back screen on the helper with a fade, Hammer pass.",
+        "Read the four defensive answers: deep help, no help, switch, anticipation."
+      ],
+      "status": "MASTER",
+      "objectives_source": "lesson pack",
+      "prerequisite_evidence": "pack prereq 007 + 009 (baseline drive help)",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-022",
+      "title": "Defending Off Ball Screens",
+      "level": "L2",
+      "category": "D",
+      "module": "M2-4",
+      "prerequisites": [
+        "E2AL-009",
+        "E2AL-016",
+        "E2AL-030"
+      ],
+      "concepts": [
+        "off-ball-screen-defense",
+        "help-rotation"
+      ],
+      "competencies": [
+        "L2-C4"
+      ],
+      "objectives": [
+        "Recognise pindown, horizontal, back and stagger screens.",
+        "Choose the route from the shooter, the screen location and the team plan.",
+        "Two defenders, two jobs: the shooter's defender takes the route, the screener's defender calls it and helps."
+      ],
+      "status": "MASTER",
+      "objectives_source": "lesson pack",
+      "prerequisite_evidence": "pack prereq 009 + 016; curl/fade/stagger chapters assume the offensive reads of 030",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-023",
+      "title": "How to Attack a Matchup Zone",
+      "level": "L3",
+      "category": "C",
+      "module": "M3-3",
+      "prerequisites": [
+        "E2AL-001",
+        "E2AL-015",
+        "E2AL-024"
+      ],
+      "concepts": [
+        "zone-attack-principles",
+        "matchup-zone"
+      ],
+      "competencies": [
+        "L3-C2",
+        "L3-C4"
+      ],
+      "objectives": [
+        "Recognise a matchup zone with one test: watch the cutter's defender.",
+        "Force exchanges with cuts and punish them with fast ball movement.",
+        "Use overloads, skips and the high post to the short corner."
+      ],
+      "status": "MASTER",
+      "objectives_source": "lesson pack",
+      "prerequisite_evidence": "pack prereq 001 + 015; \"traditional zone vs matchup\" assumes 024",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-024",
+      "title": "The Matchup Zone Defense",
+      "level": "L3",
+      "category": "E",
+      "module": "M3-3",
+      "prerequisites": [
+        "E2AL-002",
+        "E2AL-009"
+      ],
+      "concepts": [
+        "matchup-zone",
+        "zone-defense-principles"
+      ],
+      "competencies": [
+        "L3-C2"
+      ],
+      "objectives": [
+        "Explain: What Is a Matchup Zone?",
+        "Recognise and apply: Initial Defensive Formation",
+        "Recognise and apply: Matching Offensive Players",
+        "Recognise and apply: Individual and Zonal Responsibilities"
+      ],
+      "status": "MASTER",
+      "objectives_source": "chapters.json (auto-phrased)",
+      "prerequisite_evidence": "hybrid: needs zone (002) and man (009) rules",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-025",
+      "title": "The 1-2-2 Full Court Press",
+      "level": "L2",
+      "category": "E",
+      "module": "M2-6",
+      "prerequisites": [
+        "E2AL-010"
+      ],
+      "concepts": [
+        "press-traps-rotations"
+      ],
+      "competencies": [
+        "L2-C5"
+      ],
+      "objectives": [
+        "Explain: Understanding the 1-2-2 Formation",
+        "Recognise and apply: Initial Full-court Positioning",
+        "Recognise and apply: Responsibilities of the First Defender",
+        "Recognise and apply: Responsibilities of the Second Line"
+      ],
+      "status": "MASTER",
+      "objectives_source": "chapters.json (auto-phrased)",
+      "prerequisite_evidence": "sideline traps and back line as in 010",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-026",
+      "title": "Breaking a 1-2-2 Full Court Press",
+      "level": "L2",
+      "category": "C",
+      "module": "M2-6",
+      "prerequisites": [
+        "E2AL-006"
+      ],
+      "concepts": [
+        "press-break-principles",
+        "trap-escape"
+      ],
+      "competencies": [
+        "L2-C5"
+      ],
+      "objectives": [
+        "Explain: Recognizing the 1-2-2 Press",
+        "Recognise and apply: Initial Offensive Alignment",
+        "Recognise and apply: Creating Multiple Inbound Options",
+        "Recognise and apply: Attacking the First Defensive Line"
+      ],
+      "status": "MASTER",
+      "objectives_source": "chapters.json (auto-phrased)",
+      "prerequisite_evidence": "press-break principles of 006",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-027",
+      "title": "The Floppy Action",
+      "level": "L2",
+      "category": "C",
+      "module": "M2-3",
+      "prerequisites": [
+        "E2AL-030"
+      ],
+      "concepts": [
+        "off-ball-screens-offense"
+      ],
+      "competencies": [
+        "L2-C2"
+      ],
+      "objectives": [
+        "Explain: Understanding the Floppy",
+        "Recognise and apply: Initial Alignment",
+        "Recognise and apply: Single-screen Side",
+        "Recognise and apply: Double-screen Side"
+      ],
+      "status": "MASTER",
+      "objectives_source": "chapters.json (auto-phrased)",
+      "prerequisite_evidence": "curl/fade/straight reads (\"screen\" x37) are taught first in 030",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-028",
+      "title": "Post Defense and Double Teams",
+      "level": "L2",
+      "category": "D",
+      "module": "M2-4",
+      "prerequisites": [
+        "E2AL-009"
+      ],
+      "concepts": [
+        "post-defense",
+        "help-rotation"
+      ],
+      "competencies": [
+        "L2-C4"
+      ],
+      "objectives": [
+        "Move the post higher, away from the block, with legal body contact.",
+        "Choose behind, three-quarter or full front from where he is.",
+        "Double team on a trigger and rotate behind it."
+      ],
+      "status": "MASTER",
+      "objectives_source": "lesson pack",
+      "prerequisite_evidence": "pack prereq 009 + legal contact",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-029",
+      "title": "Screening Against Zone Defense",
+      "level": "L3",
+      "category": "C",
+      "module": "M3-3",
+      "prerequisites": [
+        "E2AL-001",
+        "E2AL-008",
+        "E2AL-N10"
+      ],
+      "concepts": [
+        "zone-attack-principles",
+        "screening-vs-zone"
+      ],
+      "competencies": [
+        "L3-C4"
+      ],
+      "objectives": [
+        "Use the predictability of zone movement to screen the next area.",
+        "Use ball screens for the pass after the drive, not for the shot.",
+        "Screen the top line, the bottom line, the baseline runner and the rotations."
+      ],
+      "status": "MASTER",
+      "objectives_source": "lesson pack",
+      "prerequisite_evidence": "pack prereq 001 + 008/014 (how zones rotate)",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-030",
+      "title": "The Stagger Screen",
+      "level": "L2",
+      "category": "C",
+      "module": "M2-3",
+      "prerequisites": [
+        "E2AL-015",
+        "E2AL-N10"
+      ],
+      "concepts": [
+        "off-ball-screens-offense",
+        "stagger-screen"
+      ],
+      "competencies": [
+        "L2-C2"
+      ],
+      "objectives": [
+        "Free a shooter with two off-ball screens in a row and force the defense into a decision.",
+        "Read the four defender reactions: curl, straight out, fade, backdoor.",
+        "Punish a switch with the slip or the mismatch."
+      ],
+      "status": "MASTER",
+      "objectives_source": "lesson pack",
+      "prerequisite_evidence": "pack prereq 015 + legal stationary screens",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-031",
+      "title": "Attacking a Switching Defense",
+      "level": "L3",
+      "category": "C",
+      "module": "M3-2",
+      "prerequisites": [
+        "E2AL-004",
+        "E2AL-N11",
+        "E2AL-N13"
+      ],
+      "concepts": [
+        "scram-switch",
+        "pnr-offense-reads"
+      ],
+      "competencies": [
+        "L3-C2"
+      ],
+      "objectives": [
+        "Explain: Understanding the Switch",
+        "Recognise and apply: Recognizing Mismatches",
+        "Recognise and apply: Slipping the Screen",
+        "Recognise and apply: Ghost Screens"
+      ],
+      "status": "MASTER",
+      "objectives_source": "chapters.json (auto-phrased)",
+      "prerequisite_evidence": "\"switch\" x23, \"mismatch\" x11; seal/slip/ghost assume PnR (N11) and post play (N13)",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-032",
+      "title": "The Box and One Defense",
+      "level": "L3",
+      "category": "E",
+      "module": "M3-4",
+      "prerequisites": [
+        "E2AL-002",
+        "E2AL-048"
+      ],
+      "concepts": [
+        "combination-defense",
+        "zone-defense-principles"
+      ],
+      "competencies": [
+        "L3-C2"
+      ],
+      "objectives": [
+        "Explain: Understanding the Box-and-one",
+        "Recognise and apply: Individual Responsibilities",
+        "Recognise and apply: Defending the Targeted Player",
+        "Recognise and apply: Zone Rotations"
+      ],
+      "status": "MASTER",
+      "objectives_source": "chapters.json (auto-phrased)",
+      "prerequisite_evidence": "four-player zone (002) + denial chaser (048)",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-033",
+      "title": "How to Attack a Box and One",
+      "level": "L3",
+      "category": "C",
+      "module": "M3-4",
+      "prerequisites": [
+        "E2AL-001",
+        "E2AL-032"
+      ],
+      "concepts": [
+        "combination-defense",
+        "zone-attack-principles"
+      ],
+      "competencies": [
+        "L3-C2",
+        "L3-C4"
+      ],
+      "objectives": [
+        "Explain: How to Attack a Box-and-one",
+        "Recognise and apply: Recognizing the Defense",
+        "Recognise and apply: Attacking the Four-player Zone",
+        "Recognise and apply: The Targeted Player as a Decoy"
+      ],
+      "status": "MASTER",
+      "objectives_source": "chapters.json (auto-phrased)",
+      "prerequisite_evidence": "needs the box-and-one rules of 032 and zone attack of 001",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-034",
+      "title": "The Short Roll",
+      "level": "L3",
+      "category": "C",
+      "module": "M3-1",
+      "prerequisites": [
+        "E2AL-004",
+        "E2AL-009",
+        "E2AL-N11"
+      ],
+      "concepts": [
+        "short-roll",
+        "pnr-offense-reads"
+      ],
+      "competencies": [
+        "L3-C1"
+      ],
+      "objectives": [
+        "Beat blitz, aggressive hedge and high (level) coverages.",
+        "Play four on three after the catch."
+      ],
+      "status": "MASTER",
+      "objectives_source": "lesson pack",
+      "prerequisite_evidence": "pack prereq 004 + 009; counter to hedge/blitz (\"trap\" x6, \"low man\" x6)",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-035",
+      "title": "The 1-3-1 Half Court Trap",
+      "level": "L3",
+      "category": "E",
+      "module": "M3-5",
+      "prerequisites": [
+        "E2AL-010",
+        "E2AL-013"
+      ],
+      "concepts": [
+        "press-traps-rotations",
+        "zone-1-3-1"
+      ],
+      "competencies": [
+        "L3-C2",
+        "L3-C3"
+      ],
+      "objectives": [
+        "Explain: Understanding the Half-court Trap",
+        "Recognise and apply: Individual Responsibilities",
+        "Recognise and apply: Influencing the Ball",
+        "Recognise and apply: Trapping Near Half Court"
+      ],
+      "status": "MASTER",
+      "objectives_source": "chapters.json (auto-phrased)",
+      "prerequisite_evidence": "1-3-1 shape (013) + trap rotations; \"trap\" x30",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-036",
+      "title": "Breaking Half Court Traps",
+      "level": "L2",
+      "category": "C",
+      "module": "M2-6",
+      "prerequisites": [
+        "E2AL-019"
+      ],
+      "concepts": [
+        "trap-escape",
+        "press-break-principles"
+      ],
+      "competencies": [
+        "L2-C5"
+      ],
+      "objectives": [
+        "Recognise the four trap spots and the creeping second defender.",
+        "Escape with a live dribble or a legal pivot.",
+        "Turn the pass out of the trap into a 4 v 3."
+      ],
+      "status": "MASTER",
+      "objectives_source": "lesson pack",
+      "prerequisite_evidence": "pack prereq 019 + pivoting; chapter on the 1-3-1 trap relates to 035 (not required)",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-037",
+      "title": "The Elevator Screen",
+      "level": "L3",
+      "category": "C",
+      "module": "M3-1",
+      "prerequisites": [
+        "E2AL-030",
+        "E2AL-N10"
+      ],
+      "concepts": [
+        "off-ball-screens-offense",
+        "elevator-screen"
+      ],
+      "competencies": [
+        "L3-C1"
+      ],
+      "objectives": [
+        "Run the shooter through the gap between two side-by-side screeners and close the doors legally.",
+        "Read trail, anticipation, switch and aggressive help."
+      ],
+      "status": "MASTER",
+      "objectives_source": "lesson pack",
+      "prerequisite_evidence": "pack prereq 030 + legal screens (time and distance)",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-038",
+      "title": "Transition Defense",
+      "level": "L2",
+      "category": "E",
+      "module": "M2-4",
+      "prerequisites": [
+        "E2AL-009",
+        "E2AL-016"
+      ],
+      "concepts": [
+        "transition-defense"
+      ],
+      "competencies": [
+        "L2-C4"
+      ],
+      "objectives": [
+        "Win the first two seconds.",
+        "Protect the rim first, then find the shooters.",
+        "Delay until the trailers arrive."
+      ],
+      "status": "MASTER",
+      "objectives_source": "lesson pack",
+      "prerequisite_evidence": "pack prereq 016 + 009",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-039",
+      "title": "Zone Overload Offense",
+      "level": "L3",
+      "category": "C",
+      "module": "M3-3",
+      "prerequisites": [
+        "E2AL-001",
+        "E2AL-008",
+        "E2AL-014"
+      ],
+      "concepts": [
+        "zone-attack-principles",
+        "screening-vs-zone"
+      ],
+      "competencies": [
+        "L3-C4"
+      ],
+      "objectives": [
+        "Explain: Creating Multiple Simultaneous Threats",
+        "Recognise and apply: Overloading a 2-3 Zone",
+        "Recognise and apply: Overloading a 3-2 Zone",
+        "Recognise and apply: Overloading a 1-3-1 Zone"
+      ],
+      "status": "MASTER",
+      "objectives_source": "chapters.json (auto-phrased)",
+      "prerequisite_evidence": "overloads against 2-3, 3-2 and 1-3-1 (chapters) assume all three zone-attack lessons",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-040",
+      "title": "The Triangle and Two Defense",
+      "level": "L3",
+      "category": "E",
+      "module": "M3-4",
+      "prerequisites": [
+        "E2AL-032"
+      ],
+      "concepts": [
+        "combination-defense",
+        "zone-defense-principles"
+      ],
+      "competencies": [
+        "L3-C2"
+      ],
+      "objectives": [
+        "Explain: The Triangle-and-two",
+        "Recognise and apply: Formation Variations",
+        "Recognise and apply: The Chasers",
+        "Recognise and apply: The Zone Defenders"
+      ],
+      "status": "MASTER",
+      "objectives_source": "chapters.json (auto-phrased)",
+      "prerequisite_evidence": "second combination defense; compares with box-and-one",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-041",
+      "title": "The Iverson Cut",
+      "level": "L2",
+      "category": "C",
+      "module": "M2-3",
+      "prerequisites": [
+        "E2AL-015",
+        "E2AL-N10",
+        "E2AL-047"
+      ],
+      "concepts": [
+        "off-ball-screens-offense",
+        "iverson-cut"
+      ],
+      "competencies": [
+        "L2-C2"
+      ],
+      "objectives": [
+        "Move a perimeter player from one side to the other across two elbow screens.",
+        "Read trail, under, anticipation and switch.",
+        "Flow into pick and roll, handoff or a decoy action."
+      ],
+      "status": "MASTER",
+      "objectives_source": "lesson pack",
+      "prerequisite_evidence": "pack prereq 015 + legal screens; chapters \"into pick and roll / into handoff\" assume N11/047",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-042",
+      "title": "How to Attack a Triangle and Two Defense",
+      "level": "L3",
+      "category": "C",
+      "module": "M3-4",
+      "prerequisites": [
+        "E2AL-033",
+        "E2AL-040"
+      ],
+      "concepts": [
+        "combination-defense",
+        "zone-attack-principles"
+      ],
+      "competencies": [
+        "L3-C2",
+        "L3-C4"
+      ],
+      "objectives": [
+        "Explain: Recognizing the Defense",
+        "Recognise and apply: Attacking the Three-player Zone",
+        "Recognise and apply: Targets as Decoys",
+        "Recognise and apply: Screening the Individual Defenders"
+      ],
+      "status": "MASTER",
+      "objectives_source": "chapters.json (auto-phrased)",
+      "prerequisite_evidence": "triangle-and-two rules (040) + attacking a combination (033)",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-043",
+      "title": "The 1-2-2 Half Court Zone Defense",
+      "level": "L2",
+      "category": "E",
+      "module": "M2-5",
+      "prerequisites": [
+        "E2AL-002",
+        "E2AL-012"
+      ],
+      "concepts": [
+        "zone-1-2-2",
+        "zone-defense-principles"
+      ],
+      "competencies": [
+        "L2-C5"
+      ],
+      "objectives": [
+        "Explain: Understanding the 1-2-2",
+        "Recognise and apply: Individual Responsibilities",
+        "Recognise and apply: Defending the Top and Wings",
+        "Recognise and apply: Corner Coverage"
+      ],
+      "status": "MASTER",
+      "objectives_source": "chapters.json (auto-phrased)",
+      "prerequisite_evidence": "odd-front zone compared with 3-2 (012)",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-044",
+      "title": "Defending the Spain Pick and Roll",
+      "level": "L3",
+      "category": "E",
+      "module": "M3-1",
+      "prerequisites": [
+        "E2AL-003",
+        "E2AL-004"
+      ],
+      "concepts": [
+        "spain-pnr",
+        "pnr-coverages",
+        "low-man"
+      ],
+      "competencies": [
+        "L3-C1",
+        "L3-C2"
+      ],
+      "objectives": [
+        "See the clues and call it before the back screen arrives.",
+        "Execute drop, back-screen switch, switch everything or hedge/blitz with clear rules.",
+        "Choose the coverage from the personnel."
+      ],
+      "status": "MASTER",
+      "objectives_source": "lesson pack",
+      "prerequisite_evidence": "pack prereq 003 + 004",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-045",
+      "title": "The 1-3-1 Three Quarter Court Press",
+      "level": "L3",
+      "category": "E",
+      "module": "M3-5",
+      "prerequisites": [
+        "E2AL-005",
+        "E2AL-013"
+      ],
+      "concepts": [
+        "press-traps-rotations"
+      ],
+      "competencies": [
+        "L3-C3"
+      ],
+      "objectives": [
+        "Explain: Understanding Three-quarter Pressure",
+        "Recognise and apply: The Initial Alignment",
+        "Recognise and apply: Influencing the Ball",
+        "Recognise and apply: Creating the First Trap"
+      ],
+      "status": "MASTER",
+      "objectives_source": "chapters.json (auto-phrased)",
+      "prerequisite_evidence": "1-3-1 shape (013) + three-quarter trapping like the diamond (005)",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-046",
+      "title": "Breaking the Run and Jump Press",
+      "level": "L3",
+      "category": "C",
+      "module": "M3-5",
+      "prerequisites": [
+        "E2AL-018",
+        "E2AL-019"
+      ],
+      "concepts": [
+        "press-break-principles",
+        "trap-escape"
+      ],
+      "competencies": [
+        "L3-C3"
+      ],
+      "objectives": [
+        "Explain: Understanding the Run and Jump Press",
+        "Recognise and apply: Initial Offensive Spacing",
+        "Recognise and apply: Recognizing a Run and Jump Trigger",
+        "Recognise and apply: Passing Before the Trap"
+      ],
+      "status": "MASTER",
+      "objectives_source": "chapters.json (auto-phrased)",
+      "prerequisite_evidence": "needs the run and jump triggers of 018",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-047",
+      "title": "The Dribble Handoff",
+      "level": "L2",
+      "category": "C",
+      "module": "M2-2",
+      "prerequisites": [
+        "E2AL-N10",
+        "E2AL-N11"
+      ],
+      "concepts": [
+        "dho",
+        "pnr-offense-reads"
+      ],
+      "competencies": [
+        "L2-C3"
+      ],
+      "objectives": [
+        "Two defenders must solve one action and guard the exchange.",
+        "Create a small advantage, then make it bigger with the next action."
+      ],
+      "status": "MASTER",
+      "objectives_source": "lesson pack",
+      "prerequisite_evidence": "pack prereq legal screens + 004 helps; DHO = PnR family",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-048",
+      "title": "Defensive Denial and Top Lock",
+      "level": "L2",
+      "category": "D",
+      "module": "M2-4",
+      "prerequisites": [
+        "E2AL-009",
+        "E2AL-022"
+      ],
+      "concepts": [
+        "denial-top-lock",
+        "off-ball-screen-defense",
+        "help-rotation"
+      ],
+      "competencies": [
+        "L2-C4"
+      ],
+      "objectives": [
+        "Choose standard, gap or aggressive denial from the opponent and the team philosophy.",
+        "Top-lock pin-downs and staggers.",
+        "Recognise and stop the backdoor as a team."
+      ],
+      "status": "MASTER",
+      "objectives_source": "lesson pack",
+      "prerequisite_evidence": "pack prereq 009 + 022",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-049",
+      "title": "Breaking the 1-3-1 Three Quarter Court Press",
+      "level": "L3",
+      "category": "C",
+      "module": "M3-5",
+      "prerequisites": [
+        "E2AL-011",
+        "E2AL-045"
+      ],
+      "concepts": [
+        "press-break-principles",
+        "trap-escape"
+      ],
+      "competencies": [
+        "L3-C3"
+      ],
+      "objectives": [
+        "Explain: Recognizing Three-quarter Pressure",
+        "Recognise and apply: Initial Offensive Organization",
+        "Recognise and apply: Manipulating the First Defender",
+        "Recognise and apply: Occupying Spaces Between the Lines"
+      ],
+      "status": "MASTER",
+      "objectives_source": "chapters.json (auto-phrased)",
+      "prerequisite_evidence": "breaking the 1-3-1 three-quarter press assumes its rules (045)",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-050",
+      "title": "The Horns Offense",
+      "level": "L3",
+      "category": "C",
+      "module": "M3-1",
+      "prerequisites": [
+        "E2AL-003",
+        "E2AL-004",
+        "E2AL-047"
+      ],
+      "concepts": [
+        "horns",
+        "pnr-offense-reads",
+        "spain-pnr"
+      ],
+      "competencies": [
+        "L3-C1"
+      ],
+      "objectives": [
+        "Run Horns pick and roll, pick and pop, elbow entry, Spain, handoff and flare from one alignment.",
+        "Read the coverage first, then choose the action.",
+        "Flow from one action into the next."
+      ],
+      "status": "MASTER",
+      "objectives_source": "lesson pack",
+      "prerequisite_evidence": "chapters Horns PnR / pop / Spain / DHO / consecutive actions = a system; pack prereq 007 + 004",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-051",
+      "title": "How to Attack a 1-2-2 Zone",
+      "level": "L2",
+      "category": "C",
+      "module": "M2-5",
+      "prerequisites": [
+        "E2AL-008",
+        "E2AL-043"
+      ],
+      "concepts": [
+        "zone-attack-principles",
+        "zone-1-2-2"
+      ],
+      "competencies": [
+        "L2-C5"
+      ],
+      "objectives": [
+        "Recognise a half-court 1-2-2 (not the 3-2, not the full-court press).",
+        "Manipulate the top defender and attack the intermediate gaps.",
+        "Give each low defender two problems."
+      ],
+      "status": "MASTER",
+      "objectives_source": "lesson pack",
+      "prerequisite_evidence": "pack prereq 008",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-052",
+      "title": "Defensive Rebounding",
+      "level": "L1",
+      "category": "D",
+      "module": "M1-4",
+      "prerequisites": [
+        "E2AL-009"
+      ],
+      "concepts": [
+        "defensive-rebounding"
+      ],
+      "competencies": [
+        "L1-C4"
+      ],
+      "objectives": [
+        "Explain: Recognizing the Shot",
+        "Recognise and apply: Box-out Fundamentals",
+        "Recognise and apply: Rebounding Against Interior Players",
+        "Recognise and apply: Weak-side Rebounding"
+      ],
+      "status": "MASTER",
+      "objectives_source": "chapters.json (auto-phrased)",
+      "prerequisite_evidence": "box-out fundamentals; chapters weak-side / after rotations assume help positions (009)",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-053",
+      "title": "The 2-3 Matchup Zone Defense",
+      "level": "L3",
+      "category": "E",
+      "module": "M3-3",
+      "prerequisites": [
+        "E2AL-002",
+        "E2AL-024"
+      ],
+      "concepts": [
+        "matchup-zone",
+        "zone-2-3"
+      ],
+      "competencies": [
+        "L3-C2"
+      ],
+      "objectives": [
+        "Explain: Understanding the 2-3 Matchup Structure",
+        "Recognise and apply: Establishing the Defensive Rules",
+        "Recognise and apply: Matching the Offensive Alignment",
+        "Recognise and apply: Defending Cutters"
+      ],
+      "status": "MASTER",
+      "objectives_source": "chapters.json (auto-phrased)",
+      "prerequisite_evidence": "matchup rules of 024 on a 2-3",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-054",
+      "title": "The Full Court Man to Man Press",
+      "level": "L2",
+      "category": "E",
+      "module": "M2-6",
+      "prerequisites": [
+        "E2AL-009",
+        "E2AL-N06"
+      ],
+      "concepts": [
+        "press-traps-rotations"
+      ],
+      "competencies": [
+        "L2-C5"
+      ],
+      "objectives": [
+        "Explain: Understanding Full-court Individual Pressure",
+        "Recognise and apply: Initial Defensive Assignments",
+        "Recognise and apply: On-ball Containment",
+        "Recognise and apply: Turning the Ball Handler"
+      ],
+      "status": "MASTER",
+      "objectives_source": "chapters.json (auto-phrased)",
+      "prerequisite_evidence": "on-ball containment (N06) + off-ball responsibilities (009)",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-055",
+      "title": "Press Break Using the Inbounder",
+      "level": "L2",
+      "category": "C",
+      "module": "M2-6",
+      "prerequisites": [
+        "E2AL-019",
+        "E2AL-N01"
+      ],
+      "concepts": [
+        "press-break-principles"
+      ],
+      "competencies": [
+        "L2-C5"
+      ],
+      "objectives": [
+        "Explain: The Forgotten Offensive Player",
+        "Recognise and apply: Initial Inbound Positioning",
+        "Recognise and apply: Returning the Ball to the Inbounder",
+        "Recognise and apply: The Inbounder as a Reversal Player"
+      ],
+      "status": "MASTER",
+      "objectives_source": "chapters.json (auto-phrased)",
+      "prerequisite_evidence": "chapter \"GIVE-AND-GO ACTIONS\" assumes give and go (N01) and press break basics (019)",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-056",
+      "title": "Defending the Dribble Handoff",
+      "level": "L2",
+      "category": "E",
+      "module": "M2-4",
+      "prerequisites": [
+        "E2AL-004",
+        "E2AL-047"
+      ],
+      "concepts": [
+        "dho",
+        "pnr-coverages",
+        "low-man"
+      ],
+      "competencies": [
+        "L2-C3",
+        "L2-C4"
+      ],
+      "objectives": [
+        "Two defenders, two jobs: get past the giver's body; stop the ball without giving up the roll.",
+        "Execute chase over, under, switch, show/hedge and deny.",
+        "Choose the coverage from shooters, defenders and the spot."
+      ],
+      "status": "MASTER",
+      "objectives_source": "lesson pack",
+      "prerequisite_evidence": "pack prereq 047 + 004",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-057",
+      "title": "The 2-1-2 Zone Defense",
+      "level": "L2",
+      "category": "E",
+      "module": "M2-5",
+      "prerequisites": [
+        "E2AL-002"
+      ],
+      "concepts": [
+        "zone-defense-principles"
+      ],
+      "competencies": [
+        "L2-C5"
+      ],
+      "objectives": [
+        "Explain: Understanding the Formation",
+        "Recognise and apply: Individual Responsibilities",
+        "Recognise and apply: The Central Defender",
+        "Recognise and apply: Perimeter Coverage"
+      ],
+      "status": "MASTER",
+      "objectives_source": "chapters.json (auto-phrased)",
+      "prerequisite_evidence": "zone family; compares with 2-3",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-058",
+      "title": "The 2-1-2 Three Quarter Court Press",
+      "level": "L3",
+      "category": "E",
+      "module": "M3-5",
+      "prerequisites": [
+        "E2AL-010",
+        "E2AL-057"
+      ],
+      "concepts": [
+        "press-traps-rotations"
+      ],
+      "competencies": [
+        "L3-C3"
+      ],
+      "objectives": [
+        "Explain: Understanding the Pressing Structure",
+        "Recognise and apply: Front-line Responsibilities",
+        "Recognise and apply: The Central Interceptor",
+        "Recognise and apply: The Two Deep Defenders"
+      ],
+      "status": "MASTER",
+      "objectives_source": "chapters.json (auto-phrased)",
+      "prerequisite_evidence": "2-1-2 shape (057) + three-quarter trap rotations (010)",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-059",
+      "title": "The 1-2-1-1 Press Into Half Court Defense",
+      "level": "L3",
+      "category": "E",
+      "module": "M3-5",
+      "prerequisites": [
+        "E2AL-002",
+        "E2AL-005",
+        "E2AL-038"
+      ],
+      "concepts": [
+        "press-diamond",
+        "transition-defense"
+      ],
+      "competencies": [
+        "L3-C3"
+      ],
+      "objectives": [
+        "Explain: Connecting Two Defensive Systems",
+        "Recognise and apply: Recognizing When the Press Ends",
+        "Recognise and apply: Recovery Priorities",
+        "Recognise and apply: From the Diamond into a 2-3 Zone"
+      ],
+      "status": "MASTER",
+      "objectives_source": "chapters.json (auto-phrased)",
+      "prerequisite_evidence": "from the diamond (005) into 2-3 (002) or man; recovery as in 038",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-060",
+      "title": "The Scram Switch and Mismatch Defense",
+      "level": "L3",
+      "category": "E",
+      "module": "M3-2",
+      "prerequisites": [
+        "E2AL-004",
+        "E2AL-028"
+      ],
+      "concepts": [
+        "scram-switch",
+        "post-defense",
+        "help-rotation"
+      ],
+      "competencies": [
+        "L3-C2"
+      ],
+      "objectives": [
+        "Decide which mismatches need an answer.",
+        "Run the scram switch before the entry pass.",
+        "Survive in the post until help arrives; help and double when no exchange is available."
+      ],
+      "status": "MASTER",
+      "objectives_source": "lesson pack",
+      "prerequisite_evidence": "pack prereq 028 + 004",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-N01",
+      "title": "Give and Go: Pass and Cut",
+      "level": "L1",
+      "category": "C",
+      "module": "M1-2",
+      "prerequisites": [
+        "E2AL-007",
+        "E2AL-015"
+      ],
+      "concepts": [
+        "give-and-go",
+        "off-ball-cuts",
+        "reading-the-game"
+      ],
+      "competencies": [
+        "L1-C1",
+        "L1-C2"
+      ],
+      "objectives": [
+        "Explain why a player who passes and stands makes the defense easier.",
+        "Read the passer's defender after the pass: front cut, backdoor cut, or keep going and fill.",
+        "Use a change of pace and a target hand to finish the cut.",
+        "Refill the spot the cutter leaves so spacing survives."
+      ],
+      "status": "CANDIDATE",
+      "spec": "docs/e2a-learn/academy/lessons/N01.md",
+      "review": "REVIEW_REQUIRED (coach)",
+      "note": "Narrated pilot in production by the V005 lessons agent (spec docs/e2a-learn/academy/lessons/N01.md)"
+    },
+    {
+      "id": "E2AL-N02",
+      "title": "Drive and Kick: Create and Use the Advantage",
+      "level": "L1",
+      "category": "C",
+      "module": "M1-3",
+      "prerequisites": [
+        "E2AL-007",
+        "E2AL-N05"
+      ],
+      "concepts": [
+        "advantage-creation",
+        "spacing-drive-kick",
+        "reading-the-game"
+      ],
+      "competencies": [
+        "L1-C1",
+        "L1-C2",
+        "L1-C3"
+      ],
+      "objectives": [
+        "Define an advantage: one defender forced to guard two attackers.",
+        "Drive to make a help defender commit, then pass to the player he left.",
+        "Move off the ball on a drive: the top slides behind, the corner stays filled, cutters never take the driver's path.",
+        "Make the extra pass when the first closeout arrives."
+      ],
+      "status": "CANDIDATE",
+      "spec": "docs/e2a-learn/academy/lessons/N02.md",
+      "review": "REVIEW_REQUIRED (coach)",
+      "note": "Narrated pilot in production by the V005 lessons agent (spec docs/e2a-learn/academy/lessons/N02.md)"
+    },
+    {
+      "id": "E2AL-N03",
+      "title": "Reading the Game: Space, Time and Advantage",
+      "level": "L1",
+      "category": "A",
+      "module": "M1-1",
+      "prerequisites": [
+        "E2AL-N04"
+      ],
+      "concepts": [
+        "reading-the-game",
+        "advantage-creation"
+      ],
+      "competencies": [
+        "L1-C1",
+        "L1-C3"
+      ],
+      "objectives": [
+        "Explain what Basketball IQ means: seeing, deciding and acting before the defense.",
+        "Scan the floor before the catch: ball, defenders, open space.",
+        "Recognise 2-on-1 and 3-on-2 pictures in the half court.",
+        "Name the three questions of every decision: where is the space, how much time is there, who is free."
+      ],
+      "status": "PLANNED",
+      "spec": "docs/e2a-learn/academy/lessons/N03.md",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-N04",
+      "title": "Court Language: Areas, Spots and Basic Terms",
+      "level": "L1",
+      "category": "A",
+      "module": "M1-1",
+      "prerequisites": [],
+      "concepts": [
+        "court-terminology"
+      ],
+      "competencies": [
+        "L1-C1"
+      ],
+      "objectives": [
+        "Name the court areas used in every lesson: paint, block, elbow, short corner, wing, slot, corner, top.",
+        "Use strong side and weak side, ball side and help side, one pass away and two passes away.",
+        "Read an E2A Learn diagram: players, ball, passes, cuts, dribbles and screens.",
+        "Know the rule facts behind the court lines: three-point line, restricted area, three, eight and twenty-four seconds."
+      ],
+      "status": "PLANNED",
+      "spec": "docs/e2a-learn/academy/lessons/N04.md",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-N05",
+      "title": "Triple Threat and the Catch: Ready to Shoot, Drive or Pass",
+      "level": "L1",
+      "category": "B",
+      "module": "M1-3",
+      "prerequisites": [
+        "E2AL-N04"
+      ],
+      "concepts": [
+        "triple-threat",
+        "reading-the-game"
+      ],
+      "competencies": [
+        "L1-C1",
+        "L1-C3"
+      ],
+      "objectives": [
+        "Catch on balance with eyes on the rim and the floor.",
+        "Hold the triple-threat position and protect the ball with the body.",
+        "Use legal pivots to see the floor and create passing angles.",
+        "Choose shoot, drive or pass from the defender's distance."
+      ],
+      "status": "PLANNED",
+      "spec": "docs/e2a-learn/academy/lessons/N05.md",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-N06",
+      "title": "Guarding the Ball: Stance, Cushion and Containment",
+      "level": "L1",
+      "category": "D",
+      "module": "M1-4",
+      "prerequisites": [
+        "E2AL-N04"
+      ],
+      "concepts": [
+        "on-ball-defense"
+      ],
+      "competencies": [
+        "L1-C4"
+      ],
+      "objectives": [
+        "Take a balanced stance at the right cushion for a shooter and for a driver.",
+        "Slide and drop-step to stay between the ball and the basket.",
+        "Force the dribbler to one side without reaching.",
+        "Know when you have been beaten, run to recover, and trust the help."
+      ],
+      "status": "PLANNED",
+      "spec": "docs/e2a-learn/academy/lessons/N06.md",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-N07",
+      "title": "Positions as Roles: Handler, Wing, Big in Modern Basketball",
+      "level": "L1",
+      "category": "F",
+      "module": "M1-5",
+      "prerequisites": [
+        "E2AL-007"
+      ],
+      "concepts": [
+        "positions-roles",
+        "court-terminology"
+      ],
+      "competencies": [
+        "L1-C1",
+        "L1-C5"
+      ],
+      "objectives": [
+        "Explain why positions today are flexible roles, not fixed spots.",
+        "Describe what a handler, a wing and a big usually do on offense and on defense.",
+        "Show how one player changes role during a possession.",
+        "Connect each role to spacing spots: top, slots, wings, corners, dunker spot."
+      ],
+      "status": "PLANNED",
+      "spec": "docs/e2a-learn/academy/lessons/N07.md",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-N08",
+      "title": "Talk, Trust and Effort: Communication on Both Ends",
+      "level": "L1",
+      "category": "G",
+      "module": "M1-5",
+      "prerequisites": [
+        "E2AL-009"
+      ],
+      "concepts": [
+        "communication",
+        "collective-reading"
+      ],
+      "competencies": [
+        "L1-C5"
+      ],
+      "objectives": [
+        "Use the basic defensive calls: ball, help, screen, switch, shot.",
+        "Call on offense: where you want the ball, cut, reset.",
+        "Explain why talking makes rotations faster than eyes alone.",
+        "Recognise the effort habits a team trusts: sprint back, box out, help the helper."
+      ],
+      "status": "PLANNED",
+      "spec": "docs/e2a-learn/academy/lessons/N08.md",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-N09",
+      "title": "Dribble With a Purpose: Attack, Escape or Reset",
+      "level": "L1",
+      "category": "B",
+      "module": "M1-3",
+      "prerequisites": [
+        "E2AL-N05"
+      ],
+      "concepts": [
+        "dribble-purpose",
+        "reading-the-game"
+      ],
+      "competencies": [
+        "L1-C1",
+        "L1-C3"
+      ],
+      "objectives": [
+        "Explain the three purposes of a dribble: attack a gap, escape pressure, improve a passing angle.",
+        "Recognise a dribble with no purpose and its cost in time, spacing and turnovers.",
+        "Pass when a teammate is already open.",
+        "Keep the dribble alive under pressure instead of picking it up."
+      ],
+      "status": "PLANNED",
+      "spec": "docs/e2a-learn/academy/lessons/N09.md",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-N10",
+      "title": "Setting and Using Screens: Angle, Timing and the Screener's Second Action",
+      "level": "L2",
+      "category": "C",
+      "module": "M2-2",
+      "prerequisites": [
+        "E2AL-015",
+        "E2AL-009"
+      ],
+      "concepts": [
+        "screen-fundamentals",
+        "off-ball-screens-offense"
+      ],
+      "competencies": [
+        "L2-C2"
+      ],
+      "objectives": [
+        "Set a legal stationary screen with the right angle.",
+        "Wait for the screen and set up the defender before using it.",
+        "Read the defender: over the screen, under the screen, or switch.",
+        "Explain the screener's second action: roll, pop, slip or re-screen."
+      ],
+      "status": "PLANNED",
+      "spec": "docs/e2a-learn/academy/lessons/N10.md",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-N11",
+      "title": "Pick and Roll Basics: The Two-Player Game",
+      "level": "L2",
+      "category": "C",
+      "module": "M2-2",
+      "prerequisites": [
+        "E2AL-N10",
+        "E2AL-N02",
+        "E2AL-007"
+      ],
+      "concepts": [
+        "pnr-basics",
+        "pnr-offense-reads"
+      ],
+      "competencies": [
+        "L2-C3"
+      ],
+      "objectives": [
+        "Describe the pick and roll: a screen on the ball, two threats, two defenders.",
+        "Read the ball defender: over the screen, under the screen, or switch.",
+        "Read the big defender: score, pass to the roller, or pass to the popper.",
+        "Space the other three: corners filled, weak side ready, low man occupied."
+      ],
+      "status": "PLANNED",
+      "spec": "docs/e2a-learn/academy/lessons/N11.md",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-N12",
+      "title": "Transition Offense: Run the Lanes and Read the Numbers",
+      "level": "L2",
+      "category": "C",
+      "module": "M2-1",
+      "prerequisites": [
+        "E2AL-N02",
+        "E2AL-007"
+      ],
+      "concepts": [
+        "transition-offense",
+        "advantage-creation"
+      ],
+      "competencies": [
+        "L2-C1"
+      ],
+      "objectives": [
+        "Fill the lanes after a rebound or a steal: wide wings, middle ball, rim runner, trailer.",
+        "Play 2-on-1 and 3-on-2: attack to make one defender commit.",
+        "Know when to stop and flow into half-court offense.",
+        "Avoid the common errors: everyone in the middle, early contested shots."
+      ],
+      "status": "PLANNED",
+      "spec": "docs/e2a-learn/academy/lessons/N12.md",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-N13",
+      "title": "Post Play Basics: Seal, Catch and Read the Help",
+      "level": "L2",
+      "category": "B",
+      "module": "M2-2",
+      "prerequisites": [
+        "E2AL-007",
+        "E2AL-015"
+      ],
+      "concepts": [
+        "post-play",
+        "modern-big"
+      ],
+      "competencies": [
+        "L2-C3"
+      ],
+      "objectives": [
+        "Seal the defender and give a clear target.",
+        "Make the entry pass from the right angle.",
+        "Read the post defender and the help: score, kick out, or re-post.",
+        "Space around the post so a double team leaves a shooter open."
+      ],
+      "status": "PLANNED",
+      "spec": "docs/e2a-learn/academy/lessons/N13.md",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-N14",
+      "title": "Defending the Cutter: Jump to the Ball",
+      "level": "L2",
+      "category": "D",
+      "module": "M2-4",
+      "prerequisites": [
+        "E2AL-009",
+        "E2AL-N01"
+      ],
+      "concepts": [
+        "cutter-defense",
+        "help-rotation"
+      ],
+      "competencies": [
+        "L2-C4"
+      ],
+      "objectives": [
+        "Jump to the ball as soon as your player passes.",
+        "Stay between the cutter and the ball on a give and go.",
+        "Defend the backdoor cut when you deny.",
+        "Bump the cutter legally and recover."
+      ],
+      "status": "PLANNED",
+      "spec": "docs/e2a-learn/academy/lessons/N14.md",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-N15",
+      "title": "Shot Selection: What Is a Good Shot?",
+      "level": "L2",
+      "category": "A",
+      "module": "M2-1",
+      "prerequisites": [
+        "E2AL-N02",
+        "E2AL-020"
+      ],
+      "concepts": [
+        "shot-selection",
+        "reading-the-game"
+      ],
+      "competencies": [
+        "L2-C1"
+      ],
+      "objectives": [
+        "Rank shots by quality: open at the rim, open three, open mid-range, contested.",
+        "Use time, score and teammates to judge a shot.",
+        "Turn a good shot into a great shot with one more pass.",
+        "Recognise the shots a defense wants you to take."
+      ],
+      "status": "PLANNED",
+      "spec": "docs/e2a-learn/academy/lessons/N15.md",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-N16",
+      "title": "The Modern Big: Screener, Roller, Popper, Passer",
+      "level": "L2",
+      "category": "F",
+      "module": "M2-2",
+      "prerequisites": [
+        "E2AL-N07",
+        "E2AL-N11"
+      ],
+      "concepts": [
+        "modern-big",
+        "positions-roles",
+        "pnr-basics"
+      ],
+      "competencies": [
+        "L2-C3"
+      ],
+      "objectives": [
+        "Describe the offensive jobs of a modern big: screen, roll, pop, short roll, handoff, pass.",
+        "Choose roll or pop from the coverage and the spacing.",
+        "Describe the big's defensive jobs: protect the rim, play the coverage, rebound.",
+        "Explain why guards and wings also screen in modern basketball."
+      ],
+      "status": "PLANNED",
+      "spec": "docs/e2a-learn/academy/lessons/N16.md",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-N17",
+      "title": "Five Players, One Read: Collective Intelligence",
+      "level": "L2",
+      "category": "G",
+      "module": "M2-4",
+      "prerequisites": [
+        "E2AL-017",
+        "E2AL-009",
+        "E2AL-N08"
+      ],
+      "concepts": [
+        "collective-reading",
+        "communication"
+      ],
+      "competencies": [
+        "L2-C6"
+      ],
+      "objectives": [
+        "Explain shared triggers: a drive, a denial, a skip pass, a help rotation.",
+        "Show how all five offensive players react to one drive.",
+        "Show how all five defenders react to one skip pass.",
+        "Recognise when one player breaks the shared read."
+      ],
+      "status": "PLANNED",
+      "spec": "docs/e2a-learn/academy/lessons/N17.md",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-N18",
+      "title": "Manipulating the Defense: Eyes, Fakes and Decoys",
+      "level": "L3",
+      "category": "A",
+      "module": "M3-6",
+      "prerequisites": [
+        "E2AL-020",
+        "E2AL-N11",
+        "E2AL-N15"
+      ],
+      "concepts": [
+        "defensive-manipulation",
+        "reading-the-game"
+      ],
+      "competencies": [
+        "L3-C5"
+      ],
+      "objectives": [
+        "Use eyes and pass fakes to move a help defender.",
+        "Use a hesitation to freeze the big defender in pick and roll.",
+        "Use a decoy action to open the real one.",
+        "Recognise when the manipulation worked and finish the advantage."
+      ],
+      "status": "PLANNED",
+      "spec": "docs/e2a-learn/academy/lessons/N18.md",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-N19",
+      "title": "Which Defense Is That? Recognise Man, Zone, Matchup and Combination",
+      "level": "L3",
+      "category": "A",
+      "module": "M3-6",
+      "prerequisites": [
+        "E2AL-001",
+        "E2AL-024",
+        "E2AL-032"
+      ],
+      "concepts": [
+        "defense-recognition"
+      ],
+      "competencies": [
+        "L3-C4"
+      ],
+      "objectives": [
+        "Recognise the defense with the first pass and the first cut.",
+        "Tell man-to-man, zone, matchup and combination defenses apart by their reactions.",
+        "Choose the first attack once the defense is recognised.",
+        "Recognise a change of defense during the game."
+      ],
+      "status": "PLANNED",
+      "spec": "docs/e2a-learn/academy/lessons/N19.md",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-N20",
+      "title": "Adapting During the Game: What Is the Defense Taking Away?",
+      "level": "L3",
+      "category": "G",
+      "module": "M3-6",
+      "prerequisites": [
+        "E2AL-N19",
+        "E2AL-004"
+      ],
+      "concepts": [
+        "game-adaptation",
+        "defense-recognition"
+      ],
+      "competencies": [
+        "L3-C4",
+        "L3-C5"
+      ],
+      "objectives": [
+        "Identify what the defense takes away: the first option, the strong hand, the roll.",
+        "Choose the counter that the coverage leaves open.",
+        "Adjust the defense to the opponent's best action.",
+        "Use dead balls to reset reads, at concept level."
+      ],
+      "status": "PLANNED",
+      "spec": "docs/e2a-learn/academy/lessons/N20.md",
+      "review": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "E2AL-N21",
+      "title": "Situational Basketball: Clock, Score and the Last Possession",
+      "level": "L3",
+      "category": "G",
+      "module": "M3-6",
+      "prerequisites": [
+        "E2AL-N15",
+        "E2AL-N12"
+      ],
+      "concepts": [
+        "situational-play",
+        "shot-selection"
+      ],
+      "competencies": [
+        "L3-C5"
+      ],
+      "objectives": [
+        "Use the shot-clock and game-clock rules that shape the last possessions.",
+        "Choose a two-for-one or a hold for the last shot.",
+        "Decide when fouling might be considered, at concept level, with coach review.",
+        "Organise spacing for the last possession."
+      ],
+      "status": "PLANNED",
+      "spec": "docs/e2a-learn/academy/lessons/N21.md",
+      "review": "REVIEW_REQUIRED (coach)"
+    }
+  ],
+  "gaps": [
+    {
+      "level": "L1",
+      "topic": "Give and Go: Pass and Cut",
+      "category": "C",
+      "why": "Pass and cut is the first team-play principle; today it is only a chapter inside other lessons.",
+      "proposed_lesson": "E2AL-N01"
+    },
+    {
+      "level": "L1",
+      "topic": "Drive and Kick: Create and Use the Advantage",
+      "category": "C",
+      "why": "The advantage concept is assumed by most masters but never taught on its own.",
+      "proposed_lesson": "E2AL-N02"
+    },
+    {
+      "level": "L1",
+      "topic": "Reading the Game: Space, Time and Advantage",
+      "category": "A",
+      "why": "Category A (IQ fundamentals) has no master at all.",
+      "proposed_lesson": "E2AL-N03"
+    },
+    {
+      "level": "L1",
+      "topic": "Court Language: Areas, Spots and Basic Terms",
+      "category": "A",
+      "why": "Every master assumes this vocabulary; members starting from zero need it first.",
+      "proposed_lesson": "E2AL-N04"
+    },
+    {
+      "level": "L1",
+      "topic": "Triple Threat and the Catch: Ready to Shoot, Drive or Pass",
+      "category": "B",
+      "why": "Individual offense basics (category B) are missing at Foundation.",
+      "proposed_lesson": "E2AL-N05"
+    },
+    {
+      "level": "L1",
+      "topic": "Guarding the Ball: Stance, Cushion and Containment",
+      "category": "D",
+      "why": "Individual defense on the ball is not taught as its own topic.",
+      "proposed_lesson": "E2AL-N06"
+    },
+    {
+      "level": "L1",
+      "topic": "Positions as Roles: Handler, Wing, Big in Modern Basketball",
+      "category": "F",
+      "why": "Category F has no master.",
+      "proposed_lesson": "E2AL-N07"
+    },
+    {
+      "level": "L1",
+      "topic": "Talk, Trust and Effort: Communication on Both Ends",
+      "category": "G",
+      "why": "Category G (collective intelligence and mindset) has no master.",
+      "proposed_lesson": "E2AL-N08"
+    },
+    {
+      "level": "L1",
+      "topic": "Dribble With a Purpose: Attack, Escape or Reset",
+      "category": "B",
+      "why": "Simple decisions with the ball are thin at Foundation.",
+      "proposed_lesson": "E2AL-N09"
+    },
+    {
+      "level": "L2",
+      "topic": "Setting and Using Screens: Angle, Timing and the Screener's Second Action",
+      "category": "C",
+      "why": "No master teaches what a screen is and how to set it.",
+      "proposed_lesson": "E2AL-N10"
+    },
+    {
+      "level": "L2",
+      "topic": "Pick and Roll Basics: The Two-Player Game",
+      "category": "C",
+      "why": "There is no basic pick and roll master although 10+ lessons assume it.",
+      "proposed_lesson": "E2AL-N11"
+    },
+    {
+      "level": "L2",
+      "topic": "Transition Offense: Run the Lanes and Read the Numbers",
+      "category": "C",
+      "why": "Transition offense (owner L2 topic) has no master.",
+      "proposed_lesson": "E2AL-N12"
+    },
+    {
+      "level": "L2",
+      "topic": "Post Play Basics: Seal, Catch and Read the Help",
+      "category": "B",
+      "why": "Individual post offense is missing although post defense (028, 060) exists.",
+      "proposed_lesson": "E2AL-N13"
+    },
+    {
+      "level": "L2",
+      "topic": "Defending the Cutter: Jump to the Ball",
+      "category": "D",
+      "why": "The defensive answer to the most basic team action is not taught.",
+      "proposed_lesson": "E2AL-N14"
+    },
+    {
+      "level": "L2",
+      "topic": "Shot Selection: What Is a Good Shot?",
+      "category": "A",
+      "why": "Category A (IQ) needs an L2 decision lesson; shot quality claims are REVIEW_REQUIRED (coach).",
+      "proposed_lesson": "E2AL-N15"
+    },
+    {
+      "level": "L2",
+      "topic": "The Modern Big: Screener, Roller, Popper, Passer",
+      "category": "F",
+      "why": "Positions as modern roles at L2.",
+      "proposed_lesson": "E2AL-N16"
+    },
+    {
+      "level": "L2",
+      "topic": "Five Players, One Read: Collective Intelligence",
+      "category": "G",
+      "why": "Category G at L2: collective intelligence is the E2A positioning.",
+      "proposed_lesson": "E2AL-N17"
+    },
+    {
+      "level": "L3",
+      "topic": "Manipulating the Defense: Eyes, Fakes and Decoys",
+      "category": "A",
+      "why": "Owner L3 topic \"defensive manipulation\" has no dedicated lesson.",
+      "proposed_lesson": "E2AL-N18"
+    },
+    {
+      "level": "L3",
+      "topic": "Which Defense Is That? Recognise Man, Zone, Matchup and Combination",
+      "category": "A",
+      "why": "Adaptation (owner L3) needs recognition first.",
+      "proposed_lesson": "E2AL-N19"
+    },
+    {
+      "level": "L3",
+      "topic": "Adapting During the Game: What Is the Defense Taking Away?",
+      "category": "G",
+      "why": "Owner L3 topic \"adaptation / contextual decisions\" has no dedicated lesson.",
+      "proposed_lesson": "E2AL-N20"
+    },
+    {
+      "level": "L3",
+      "topic": "Situational Basketball: Clock, Score and the Last Possession",
+      "category": "G",
+      "why": "Contextual decisions (owner L3) need rules-based situational knowledge.",
+      "proposed_lesson": "E2AL-N21"
+    },
+    {
+      "level": "L1",
+      "topic": "Offensive balance and offensive rebounding: who crashes, who gets back",
+      "category": "A",
+      "why": "E2AL-038 teaches it from the defensive side only (TRANSITION DEFENSE STARTS ON OFFENSE).",
+      "proposed_lesson": null,
+      "status": "BACKLOG"
+    },
+    {
+      "level": "L2",
+      "topic": "Out-of-bounds plays (baseline and sideline throw-ins in the half court)",
+      "category": "C",
+      "why": "No master; plays blob-a-rim / blob-b-three exist in the engine.",
+      "proposed_lesson": null,
+      "status": "BACKLOG"
+    },
+    {
+      "level": "L2",
+      "topic": "Pack-line / gap help as a team defensive system (man-to-man shell drill logic)",
+      "category": "E",
+      "why": "E2AL-009 teaches help and rotations; no lesson on a complete man-to-man system.",
+      "proposed_lesson": null,
+      "status": "BACKLOG"
+    },
+    {
+      "level": "L2",
+      "topic": "Finishing at the rim against a help defender (reading the shot blocker)",
+      "category": "B",
+      "why": "Drives end in layups in many masters; reading the rim protector is never taught.",
+      "proposed_lesson": null,
+      "status": "BACKLOG"
+    },
+    {
+      "level": "L3",
+      "topic": "Defending the two-for-one and end-of-quarter defense",
+      "category": "E",
+      "why": "N21 covers the offensive side of situations only.",
+      "proposed_lesson": null,
+      "status": "BACKLOG"
+    },
+    {
+      "level": "L3",
+      "topic": "Motion offense systems beyond read and react (e.g. 4-out-1-in, 5-out motion rules)",
+      "category": "C",
+      "why": "E2AL-017 is the only principles-based offense; systems are action based (Horns, Floppy, Hammer).",
+      "proposed_lesson": null,
+      "status": "BACKLOG"
+    },
+    {
+      "level": "L1",
+      "topic": "Category coverage",
+      "category": "A,F,G",
+      "why": "Of the 60 masters 0 are category A (IQ fundamentals), 0 F (positions) and 0 G (mindset); 28 are zone or press lessons.",
+      "proposed_lesson": null
+    }
+  ]
+}

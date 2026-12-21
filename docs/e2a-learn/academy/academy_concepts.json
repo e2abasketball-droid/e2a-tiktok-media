@@ -1,0 +1,574 @@
+{
+  "schema": "e2a.learn.academy-concepts/v1",
+  "note": "Concepts added by the V005 academy agent for the E2A Learn academic structure. Kept in a separate array because content_build.py requires every entry of `concepts` to be taught by an existing pilot lesson pack; consumers should use concepts + academy_concepts. Source: docs/e2a-learn/academy/academy_src.py.",
+  "concepts": [
+    {
+      "id": "court-terminology",
+      "name": "Court language and diagrams",
+      "category": "Fundamentals · language",
+      "level": "Foundation",
+      "summary": "The names of court areas, sides and distances, and how to read an E2A Learn diagram.",
+      "key_points": [
+        "Paint, block, elbow, short corner, wing, slot, corner, top",
+        "Strong side and weak side follow the ball",
+        "One pass away and two passes away describe distance from the ball",
+        "Diagram symbols: pass, dribble, cut, screen"
+      ],
+      "glossary": [
+        "elbow",
+        "short-corner",
+        "wing",
+        "corner",
+        "slot",
+        "baseline",
+        "ball-side",
+        "help-side"
+      ],
+      "episodes": [],
+      "planned_lessons": [
+        "E2AL-N04",
+        "E2AL-N07"
+      ],
+      "source": "academy (V005)",
+      "status": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "reading-the-game",
+      "name": "Reading the game",
+      "category": "Fundamentals · IQ",
+      "level": "Foundation",
+      "summary": "Seeing ball, defenders and space before acting: every decision answers where the space is, how much time there is and who is free.",
+      "key_points": [
+        "Scan before the catch",
+        "Look for one defender guarding two",
+        "Decide early, act fast",
+        "The best option changes when the defense reacts"
+      ],
+      "glossary": [
+        "spacing",
+        "drive-and-kick"
+      ],
+      "episodes": [],
+      "planned_lessons": [
+        "E2AL-N01",
+        "E2AL-N02",
+        "E2AL-N03",
+        "E2AL-N05",
+        "E2AL-N09",
+        "E2AL-N15",
+        "E2AL-N18"
+      ],
+      "source": "academy (V005)",
+      "status": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "advantage-creation",
+      "name": "Creating and using an advantage",
+      "category": "Fundamentals · IQ",
+      "level": "Foundation",
+      "summary": "An advantage exists when the defense must use one player for two attackers; good offense creates it, keeps it with quick passes and finishes it.",
+      "key_points": [
+        "Create: drive, screen, cut or post",
+        "Keep: pass before the defense recovers",
+        "Finish: the open player scores",
+        "The extra pass beats the second rotation"
+      ],
+      "glossary": [
+        "drive-and-kick",
+        "extra-pass",
+        "closeout"
+      ],
+      "episodes": [],
+      "planned_lessons": [
+        "E2AL-N02",
+        "E2AL-N03",
+        "E2AL-N12"
+      ],
+      "source": "academy (V005)",
+      "status": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "give-and-go",
+      "name": "Give and go (pass and cut)",
+      "category": "Offense · movement",
+      "level": "Foundation",
+      "summary": "After passing, the passer cuts to the basket; the defender's reaction decides front cut, backdoor or fill.",
+      "key_points": [
+        "Never pass and stand",
+        "Defender does not jump to the ball: cut in front of him",
+        "Defender jumps to the ball: cut behind him (backdoor)",
+        "A teammate refills the spot you leave"
+      ],
+      "glossary": [
+        "backdoor-cut",
+        "relocation",
+        "spacing"
+      ],
+      "episodes": [],
+      "planned_lessons": [
+        "E2AL-N01"
+      ],
+      "source": "academy (V005)",
+      "status": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "triple-threat",
+      "name": "Triple threat and the catch",
+      "category": "Offense · individual",
+      "level": "Foundation",
+      "summary": "Catching ready to shoot, drive or pass, with balance, a protected ball and eyes on the floor.",
+      "key_points": [
+        "Catch on balance, knees bent",
+        "Ball protected near the hip and chest",
+        "Legal pivot to see the floor",
+        "Defender far: shoot; close: drive; help coming: pass"
+      ],
+      "glossary": [
+        "closeout",
+        "spacing"
+      ],
+      "episodes": [],
+      "planned_lessons": [
+        "E2AL-N05"
+      ],
+      "source": "academy (V005)",
+      "status": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "dribble-purpose",
+      "name": "Dribbling with a purpose",
+      "category": "Offense · individual",
+      "level": "Foundation",
+      "summary": "Every dribble should attack a gap, escape pressure or improve a passing angle; otherwise pass.",
+      "key_points": [
+        "Attack, escape or improve the angle",
+        "A dribble with no purpose costs time and spacing",
+        "Keep the dribble alive under pressure",
+        "Pass to the open teammate first"
+      ],
+      "glossary": [
+        "trap",
+        "spacing"
+      ],
+      "episodes": [],
+      "planned_lessons": [
+        "E2AL-N09"
+      ],
+      "source": "academy (V005)",
+      "status": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "on-ball-defense",
+      "name": "Guarding the ball",
+      "category": "Defense · individual",
+      "level": "Foundation",
+      "summary": "Staying between the dribbler and the basket at the right cushion, forcing him to one side without reaching.",
+      "key_points": [
+        "Balanced stance, active hands",
+        "Cushion depends on the shooter and the driver",
+        "Slide, do not cross the feet",
+        "Beaten: run to recover and trust the help"
+      ],
+      "glossary": [
+        "gap",
+        "help-side"
+      ],
+      "episodes": [],
+      "planned_lessons": [
+        "E2AL-N06"
+      ],
+      "source": "academy (V005)",
+      "status": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "defensive-rebounding",
+      "name": "Defensive rebounding",
+      "category": "Defense · individual",
+      "level": "Foundation",
+      "summary": "The defensive possession ends only with the rebound: find a body, make contact, then go to the ball.",
+      "key_points": [
+        "See the shot and call it",
+        "Find a body and box out",
+        "Weak-side defenders rebound the long side",
+        "Secure the ball and outlet"
+      ],
+      "glossary": [
+        "box-out",
+        "rebound",
+        "outlet"
+      ],
+      "episodes": [
+        "E2AL-052"
+      ],
+      "planned_lessons": [],
+      "source": "academy (V005)",
+      "status": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "positions-roles",
+      "name": "Positions as roles",
+      "category": "Roles · team",
+      "level": "Foundation",
+      "summary": "Modern positions are flexible roles (handler, wing, big) that change during a possession.",
+      "key_points": [
+        "Roles, not fixed spots",
+        "Every role spaces, cuts, screens and defends",
+        "Roles change in the same possession",
+        "Each role has spacing spots"
+      ],
+      "glossary": [
+        "corner",
+        "slot",
+        "dunker-spot",
+        "wing"
+      ],
+      "episodes": [],
+      "planned_lessons": [
+        "E2AL-N07",
+        "E2AL-N16"
+      ],
+      "source": "academy (V005)",
+      "status": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "communication",
+      "name": "Communication",
+      "category": "Mindset · team",
+      "level": "Foundation",
+      "summary": "Short, early calls (ball, help, screen, switch, shot) make five players act as one.",
+      "key_points": [
+        "Talk early and loud",
+        "Name the action: screen left, switch",
+        "Help the helper",
+        "Effort habits build trust"
+      ],
+      "glossary": [
+        "rotation",
+        "switch",
+        "box-out"
+      ],
+      "episodes": [],
+      "planned_lessons": [
+        "E2AL-N08",
+        "E2AL-N17"
+      ],
+      "source": "academy (V005)",
+      "status": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "screen-fundamentals",
+      "name": "Screen fundamentals",
+      "category": "Offense · screens",
+      "level": "Intermediate",
+      "summary": "A legal stationary screen with the right angle and timing; the user waits and reads, the screener has a second action.",
+      "key_points": [
+        "Stationary at contact (FIBA Art. 33.7)",
+        "Angle the screen to the defender's path",
+        "Wait for the screen",
+        "Screener rolls, pops, slips or re-screens"
+      ],
+      "glossary": [
+        "off-ball-screen",
+        "slip",
+        "re-screen",
+        "pop"
+      ],
+      "episodes": [],
+      "planned_lessons": [
+        "E2AL-N10"
+      ],
+      "source": "academy (V005)",
+      "status": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "pnr-basics",
+      "name": "Pick and roll basics",
+      "category": "Offense · pick and roll",
+      "level": "Intermediate",
+      "summary": "Ball screen that creates two threats for two defenders; the handler reads the ball and big defenders and the other three space the floor.",
+      "key_points": [
+        "Two threats, two defenders",
+        "Read over, under or switch",
+        "Roll or pop from the coverage",
+        "Corners filled, low man occupied"
+      ],
+      "glossary": [
+        "pick-and-roll",
+        "low-man",
+        "pop",
+        "drop-coverage"
+      ],
+      "episodes": [],
+      "planned_lessons": [
+        "E2AL-N11",
+        "E2AL-N16"
+      ],
+      "source": "academy (V005)",
+      "status": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "transition-offense",
+      "name": "Transition offense",
+      "category": "Offense · transition",
+      "level": "Intermediate",
+      "summary": "Running the lanes after a change of possession and attacking numerical advantages before the defense is set.",
+      "key_points": [
+        "Run wide lanes",
+        "Middle ball, rim runner, trailer",
+        "Make one defender commit in 2-on-1 and 3-on-2",
+        "Flow into half court when the advantage is gone"
+      ],
+      "glossary": [
+        "outlet",
+        "spacing"
+      ],
+      "episodes": [],
+      "planned_lessons": [
+        "E2AL-N12"
+      ],
+      "source": "academy (V005)",
+      "status": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "post-play",
+      "name": "Post play",
+      "category": "Offense · post",
+      "level": "Intermediate",
+      "summary": "Sealing, catching and reading in the post, with spacing that punishes a double team.",
+      "key_points": [
+        "Seal and give a target",
+        "Entry pass from the right angle",
+        "Read the double: kick out",
+        "Re-post after a pass"
+      ],
+      "glossary": [
+        "seal",
+        "high-low",
+        "double-team"
+      ],
+      "episodes": [],
+      "planned_lessons": [
+        "E2AL-N13"
+      ],
+      "source": "academy (V005)",
+      "status": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "cutter-defense",
+      "name": "Defending cutters",
+      "category": "Defense · individual",
+      "level": "Intermediate",
+      "summary": "After his player passes, the defender jumps to the ball to stay between the cutter and the ball.",
+      "key_points": [
+        "Jump to the ball on the pass",
+        "Ball-side position on the cut",
+        "Deny with backdoor awareness",
+        "Legal bump and recover"
+      ],
+      "glossary": [
+        "denial",
+        "ball-you-man",
+        "backdoor-cut"
+      ],
+      "episodes": [],
+      "planned_lessons": [
+        "E2AL-N14"
+      ],
+      "source": "academy (V005)",
+      "status": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "shot-selection",
+      "name": "Shot selection",
+      "category": "Fundamentals · IQ",
+      "level": "Intermediate",
+      "summary": "Judging shot quality by openness, location, time and score; one more pass turns good into great.",
+      "key_points": [
+        "Open rim and open three first",
+        "Contested early shots waste possessions",
+        "Time and score change the answer",
+        "One more pass"
+      ],
+      "glossary": [
+        "extra-pass",
+        "closeout"
+      ],
+      "episodes": [],
+      "planned_lessons": [
+        "E2AL-N15",
+        "E2AL-N21"
+      ],
+      "source": "academy (V005)",
+      "status": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "modern-big",
+      "name": "The modern big",
+      "category": "Roles · team",
+      "level": "Intermediate",
+      "summary": "The big as screener, roller, popper, short-roll passer and handoff hub, and as rim protector on defense.",
+      "key_points": [
+        "Screen, roll, pop, short roll, handoff",
+        "Choose roll or pop from coverage and spacing",
+        "Protect the rim, play coverage, rebound",
+        "Everyone screens in modern basketball"
+      ],
+      "glossary": [
+        "short-roll",
+        "pop",
+        "dho",
+        "drop-coverage"
+      ],
+      "episodes": [],
+      "planned_lessons": [
+        "E2AL-N13",
+        "E2AL-N16"
+      ],
+      "source": "academy (V005)",
+      "status": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "collective-reading",
+      "name": "Collective reading",
+      "category": "Mindset · team",
+      "level": "Intermediate",
+      "summary": "Five players reacting to the same trigger (drive, denial, skip, rotation) on offense and defense.",
+      "key_points": [
+        "Shared triggers",
+        "Everyone moves on a drive",
+        "Everyone rotates on a skip",
+        "One wrong read breaks the five"
+      ],
+      "glossary": [
+        "rotation",
+        "skip-pass",
+        "drive-and-kick"
+      ],
+      "episodes": [],
+      "planned_lessons": [
+        "E2AL-N08",
+        "E2AL-N17"
+      ],
+      "source": "academy (V005)",
+      "status": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "defensive-manipulation",
+      "name": "Manipulating the defense",
+      "category": "Fundamentals · IQ",
+      "level": "Advanced",
+      "summary": "Using eyes, fakes, hesitations and decoy actions to move defenders before attacking the space they leave.",
+      "key_points": [
+        "Eyes move help defenders",
+        "Pass fakes freeze closeouts",
+        "Hesitation freezes the big",
+        "Decoys open the real action"
+      ],
+      "glossary": [
+        "extra-pass",
+        "low-man"
+      ],
+      "episodes": [],
+      "planned_lessons": [
+        "E2AL-N18"
+      ],
+      "source": "academy (V005)",
+      "status": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "defense-recognition",
+      "name": "Recognising the defense",
+      "category": "Fundamentals · IQ",
+      "level": "Advanced",
+      "summary": "Identifying man, zone, matchup and combination defenses from their reactions to the first pass and cut.",
+      "key_points": [
+        "Watch who follows the cutter",
+        "Zones move on the pass, man follows the player",
+        "Matchup zones match then pass cutters",
+        "Combinations leave one or two in man"
+      ],
+      "glossary": [
+        "matchup-zone",
+        "overload"
+      ],
+      "episodes": [],
+      "planned_lessons": [
+        "E2AL-N19",
+        "E2AL-N20"
+      ],
+      "source": "academy (V005)",
+      "status": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "game-adaptation",
+      "name": "Adapting during the game",
+      "category": "Mindset · decisions",
+      "level": "Advanced",
+      "summary": "Noticing what the defense takes away and choosing the counter it leaves open, on both ends.",
+      "key_points": [
+        "What is taken away?",
+        "Counter what is left",
+        "Adjust the defense to their best action",
+        "Reset reads at dead balls"
+      ],
+      "glossary": [
+        "drop-coverage",
+        "switch"
+      ],
+      "episodes": [],
+      "planned_lessons": [
+        "E2AL-N20"
+      ],
+      "source": "academy (V005)",
+      "status": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "situational-play",
+      "name": "Situational basketball",
+      "category": "Mindset · decisions",
+      "level": "Advanced",
+      "summary": "Decisions driven by clock, score and rules: last shot, two-for-one, ball advance after timeout, fouling.",
+      "key_points": [
+        "Know the shot-clock and game-clock rules",
+        "Last-shot timing",
+        "Two-for-one",
+        "Foul decisions need coach review"
+      ],
+      "glossary": [
+        "inbound"
+      ],
+      "episodes": [],
+      "planned_lessons": [
+        "E2AL-N21"
+      ],
+      "source": "academy (V005)",
+      "status": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "combination-defense",
+      "name": "Combination defenses",
+      "category": "Defense · special",
+      "level": "Advanced",
+      "summary": "Defenses that mix man and zone: box-and-one and triangle-and-two.",
+      "key_points": [
+        "One or two chasers in man",
+        "The rest play a zone",
+        "Use them against one or two scorers",
+        "Attack the zone and use the targets as decoys"
+      ],
+      "glossary": [
+        "denial",
+        "overload"
+      ],
+      "episodes": [
+        "E2AL-032",
+        "E2AL-033",
+        "E2AL-040",
+        "E2AL-042"
+      ],
+      "planned_lessons": [],
+      "source": "academy (V005)",
+      "status": "REVIEW_REQUIRED (coach)"
+    }
+  ]
+}
