@@ -1,0 +1,13 @@
+{
+ "errors": [],
+ "checks": {
+  "situations": 9,
+  "quotes_checked_in_master_narration": 49,
+  "quotes_skipped_no_props": 0,
+  "playbooks_valid_roundtrip_exact": 9,
+  "plays": 26,
+  "test_play_checks_passed": 412,
+  "test_play_checks_failed": 0
+ },
+ "result": "PASS"
+}

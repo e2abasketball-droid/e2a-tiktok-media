@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E2A Basketball IQ Interactive - Decision Situations (prototype)</title>
+<style>
+:root { --navy:#0B1C3D; --navy2:#132a55; --gold:#C9A24D; --dgold:#A9842F; --white:#fff; --red:#C83A3A; --mut:#9fb0cc; }
+* { box-sizing: border-box; }
+html, body { margin:0; background:var(--navy); color:var(--white); font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+h1, h2, h3, .disp { font-family: Anton, Impact, 'Arial Narrow', sans-serif; letter-spacing: .02em; font-weight: 400; }
+header { display:flex; align-items:center; gap:12px; padding:10px 16px; border-bottom:1px solid #22396a; }
+header img { height:40px; }
+header .t { flex:1; } header h1 { margin:0; font-size:20px; } header .sub { color:var(--mut); font-size:12px; }
+.demo { font-size:11px; color:var(--navy); background:var(--gold); padding:2px 6px; border-radius:3px; font-weight:700; }
+main { max-width:1180px; margin:0 auto; padding:14px; }
+button { font:inherit; cursor:pointer; border-radius:8px; border:1px solid var(--gold); background:transparent; color:var(--white); padding:8px 12px; min-height:40px; }
+button:hover, button:focus-visible { background:#1d3566; outline:2px solid var(--gold); outline-offset:1px; }
+button.primary { background:var(--gold); color:var(--navy); font-weight:700; }
+button:disabled { opacity:.45; cursor:default; }
+.grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap:12px; }
+.card { background:var(--navy2); border:1px solid #22396a; border-radius:10px; padding:12px; text-align:left; width:100%; }
+.card h3 { margin:0 0 6px; font-size:18px; }
+.card .meta, .small { color:var(--mut); font-size:12px; }
+.pill { display:inline-block; font-size:11px; padding:1px 7px; border-radius:10px; border:1px solid var(--mut); margin-right:4px; color:var(--mut); }
+.pill.best { border-color:var(--gold); color:var(--gold); } .pill.good { border-color:#7fb3ff; color:#7fb3ff; } .pill.poor { border-color:var(--red); color:#ff8a8a; }
+#play { display:none; }
+.layout { display:grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap:16px; align-items:start; }
+@media (max-width: 860px) { .layout { grid-template-columns: 1fr; } header h1 { font-size:16px; } }
+.courtwrap { background:#08142d; border-radius:10px; padding:8px; }
+canvas { width:100%; height:auto; display:block; touch-action: manipulation; }
+.controls { display:flex; gap:8px; align-items:center; margin-top:8px; flex-wrap:wrap; }
+.controls input[type=range] { flex:1; min-width:140px; accent-color: var(--gold); }
+.time { font-variant-numeric: tabular-nums; color:var(--mut); font-size:13px; min-width:92px; text-align:right; }
+.prompt { background:var(--navy2); border-left:4px solid var(--gold); padding:10px 12px; border-radius:6px; margin:8px 0; }
+.choices { display:flex; flex-direction:column; gap:8px; margin:10px 0; }
+.choices button { text-align:left; display:flex; gap:10px; align-items:center; }
+.choices .k { display:inline-flex; width:26px; height:26px; border-radius:50%; background:var(--gold); color:var(--navy); align-items:center; justify-content:center; font-weight:700; flex:none; }
+.choices button.chosen { background:#1d3566; }
+.why { background:var(--navy2); border-radius:8px; padding:10px 12px; margin-top:8px; }
+.why h4 { margin:0 0 4px; font-family:Anton, Impact, sans-serif; font-weight:400; font-size:18px; }
+.lessons a, .lessons span.l { color:var(--gold); }
+.lessons li { margin:4px 0; font-size:13px; }
+.cmp { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:10px; margin-top:12px; }
+.cmp .cell { background:var(--navy2); border-radius:8px; padding:6px; }
+.cmp .cell h5 { margin:4px 0; font-size:13px; }
+.status { font-size:12px; color:var(--mut); margin-top:14px; border-top:1px solid #22396a; padding-top:8px; }
+.score { font-family:Anton, Impact, sans-serif; color:var(--gold); font-size:20px; }
+.hidden { display:none !important; }
+.legend { font-size:12px; color:var(--mut); display:flex; gap:12px; flex-wrap:wrap; margin-top:6px; }
+.legend i { display:inline-block; width:12px; height:12px; border-radius:50%; vertical-align:-2px; margin-right:4px; }
+.sr { position:absolute; left:-9999px; }
+</style>
+</head>
+<body>
+<header>
+  <img alt="E2A Sports Academy" src="__LOGO__">
+  <div class="t"><h1>BASKETBALL IQ INTERACTIVE</h1><div class="sub">Decision situations from E2A Learn masterclasses · watch, stop, decide, see the outcome</div></div>
+  <span class="demo" title="Prototype: not published, not owner-approved">PROTOTYPE · REVIEW REQUIRED</span>
+</header>
+<main>
+  <section id="home">
+    <p class="small">Each situation is a real play from an E2A Learn lesson. It stops at the key moment; you choose; the outcome of YOUR choice plays out (every outcome is an animated play, validated by the E2A play checks). Then compare all the options. Keys: <b>Space</b> play/pause · <b>1–4</b> choose · <b>←/→</b> scrub · <b>C</b> compare · <b>N</b> next · <b>Esc</b> back.</p>
+    <p>Progress: <span class="score" id="progress">0</span> <span class="small" id="progress2"></span> <button id="reset" class="small">Reset progress</button></p>
+    <div class="grid" id="list"></div>
+  </section>
+  <section id="play" aria-live="polite">
+    <div class="controls" style="margin-top:0"><button id="back">← All situations</button><span class="small" id="crumb"></span></div>
+    <h2 id="title" style="margin:8px 0 4px"></h2>
+    <div class="small" id="meta"></div>
+    <div class="layout">
+      <div>
+        <div class="courtwrap"><canvas id="cv" width="760" height="720" role="img" aria-label="2D court, basket at the top"></canvas></div>
+        <div class="controls">
+          <button id="btnPlay" class="primary" aria-label="Play or pause">Play</button>
+          <button id="btnReplay" aria-label="Replay from the start">Replay</button>
+          <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Scrub the play">
+          <span class="time" id="time">0.0 s</span>
+        </div>
+        <div class="legend"><span><i style="background:#C9A24D"></i>Offence</span><span><i style="background:#0B1C3D;border:2px solid #fff"></i>Defence</span><span><i style="background:#fff;border:2px solid #A9842F"></i>Ball</span><span id="pauseLbl">◆ decision moment</span></div>
+      </div>
+      <div>
+        <div class="prompt" id="prompt"></div>
+        <div class="small" id="role"></div>
+        <div class="choices" id="choices"></div>
+        <div id="result" class="hidden">
+          <div class="why" id="why"></div>
+          <div class="controls"><button id="btnCompare">Compare all options (C)</button><button id="btnNext" class="primary">Next situation (N)</button></div>
+        </div>
+        <div class="why lessons"><h4>From the lessons</h4><ul id="lessons" style="padding-left:18px;margin:4px 0"></ul></div>
+        <div class="status" id="status"></div>
+      </div>
+    </div>
+    <div id="compare" class="hidden"><h3>All options from the same moment</h3><div class="cmp" id="cmp"></div>
+      <div class="controls"><button id="cmpPlay" class="primary">Play all</button><input id="cmpScrub" type="range" min="0" max="1000" value="0" aria-label="Scrub all options"><span class="time" id="cmpTime"></span></div></div>
+  </section>
+</main>
+<script>
+const DOC = __DATA__;
+(() => {
+  const KEY = 'e2a_learn_situations_v1';
+  const $ = (id) => document.getElementById(id);
+  const S = DOC.situations, F = DOC.frames;
+  const byId = Object.fromEntries(S.map((s) => [s.id, s]));
+  let ST; try { ST = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { ST = {}; }
+  ST.done = ST.done || {};
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) {} };
+  const QW = { best: 1, good: 0.6, poor: 0 };
+  const fmt = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+
+  // ------------------------------------------------------------------ drawing
+  function view(play) { let y1 = 14; const f = F[play]; for (const row of f.P) for (let i = 1; i < row.length; i += 2) y1 = Math.max(y1, row[i] + 1.2); return Math.min(28.5, Math.ceil(y1)); }
+  function makeDrawer(cv) {
+    const g = cv.getContext('2d');
+    let Y1 = 14, sc = 1, PAD = 14;
+    function setView(y1) { Y1 = y1; const W = cv.width; sc = (W - 2 * PAD) / 15; const H = Math.round(2 * PAD + Y1 * sc); if (cv.height !== H) cv.height = H; }
+    const X = (sx) => PAD + (sx + 7.5) * sc, Y = (y) => PAD + y * sc;
+    function court() {
+      g.fillStyle = '#132a55'; g.fillRect(0, 0, cv.width, cv.height);
+      g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = Math.max(1.5, sc * 0.06);
+      g.strokeRect(X(-7.5), Y(0), 15 * sc, Y1 * sc);
+      g.fillStyle = 'rgba(11,28,61,.55)'; g.fillRect(X(-2.45), Y(0), 4.9 * sc, 5.8 * sc); g.strokeRect(X(-2.45), Y(0), 4.9 * sc, 5.8 * sc);
+      g.beginPath(); g.arc(X(0), Y(5.8), 1.8 * sc, 0, Math.PI); g.stroke();
+      g.beginPath(); g.moveTo(X(6.6), Y(0)); g.lineTo(X(6.6), Y(2.99)); const a0 = Math.atan2(2.99 - 1.575, 6.6); g.arc(X(0), Y(1.575), 6.75 * sc, a0, Math.PI - a0); g.lineTo(X(-6.6), Y(0)); g.stroke();
+      g.beginPath(); g.arc(X(0), Y(1.575), 1.25 * sc, 0, Math.PI); g.stroke();
+      if (Y1 > 14.5) { g.beginPath(); g.moveTo(X(-7.5), Y(14)); g.lineTo(X(7.5), Y(14)); g.stroke(); g.beginPath(); g.arc(X(0), Y(14), 1.8 * sc, 0, 2 * Math.PI); g.stroke(); }
+      if (Y1 > 22) { g.beginPath(); g.arc(X(0), Y(28 - 1.575), 6.75 * sc, Math.PI + a0, -a0); g.stroke(); g.strokeRect(X(-2.45), Y(28 - 5.8), 4.9 * sc, 5.8 * sc); }
+      g.strokeStyle = '#C9A24D'; g.lineWidth = Math.max(2, sc * 0.08); g.beginPath(); g.moveTo(X(-0.9), Y(1.2)); g.lineTo(X(0.9), Y(1.2)); g.stroke();
+      g.beginPath(); g.arc(X(0), Y(1.575), 0.23 * sc, 0, 2 * Math.PI); g.stroke();
+    }
+    function frameIdx(play, t) { const f = F[play]; return Math.max(0, Math.min(f.P.length - 1, Math.round(t * f.fps))); }
+    function draw(play, t, opt = {}) {
+      const f = F[play]; court();
+      const i = frameIdx(play, t), row = f.P[i], b = f.B[i];
+      // trails after the decision (outcome)
+      if (opt.trailFrom !== undefined && t > opt.trailFrom) {
+        const i0 = frameIdx(play, opt.trailFrom);
+        f.ids.forEach((id, k) => {
+          g.strokeStyle = id[0] === 'O' ? 'rgba(201,162,77,.55)' : 'rgba(255,255,255,.35)'; g.lineWidth = Math.max(1.5, sc * 0.05); g.setLineDash([]);
+          g.beginPath(); for (let j = i0; j <= i; j++) { const r = f.P[j]; j === i0 ? g.moveTo(X(r[2 * k]), Y(r[2 * k + 1])) : g.lineTo(X(r[2 * k]), Y(r[2 * k + 1])); } g.stroke();
+        });
+        g.strokeStyle = 'rgba(255,255,255,.8)'; g.setLineDash([sc * 0.25, sc * 0.2]);
+        g.beginPath(); for (let j = i0; j <= i; j++) { const r = f.B[j]; if (r[3] < 0) { j === i0 ? g.moveTo(X(r[0]), Y(r[1])) : g.lineTo(X(r[0]), Y(r[1])); } else g.moveTo(X(r[0]), Y(r[1])); } g.stroke(); g.setLineDash([]);
+      }
+      const R = Math.max(7, sc * 0.36);
+      f.ids.forEach((id, k) => {
+        const x = X(row[2 * k]), y = Y(row[2 * k + 1]), off = id[0] === 'O';
+        if (opt.focus && opt.focus.includes(id)) { g.strokeStyle = '#fff'; g.lineWidth = 2; g.setLineDash([4, 4]); g.beginPath(); g.arc(x, y, R * 1.75, 0, 2 * Math.PI); g.stroke(); g.setLineDash([]); }
+        g.beginPath(); g.arc(x, y, R, 0, 2 * Math.PI); g.fillStyle = off ? '#C9A24D' : '#0B1C3D'; g.fill();
+        g.lineWidth = Math.max(2, R * 0.18); g.strokeStyle = off ? '#A9842F' : '#ffffff'; g.stroke();
+        g.fillStyle = off ? '#0B1C3D' : '#ffffff'; g.font = `700 ${Math.round(R * 1.05)}px Inter, system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.fillText(off ? id.slice(1) : 'X' + id.slice(1), x, y + 1);
+        if (b[3] === k) { g.strokeStyle = '#ffffff'; g.lineWidth = 2; g.beginPath(); g.arc(x, y, R * 1.35, 0, 2 * Math.PI); g.stroke(); }
+      });
+      const br = Math.max(4, sc * 0.17) * (1 + Math.max(0, b[2] - 1.2) * 0.12);
+      g.beginPath(); g.arc(X(b[0]), Y(b[1]), br, 0, 2 * Math.PI); g.fillStyle = '#fff'; g.fill(); g.lineWidth = 2; g.strokeStyle = '#A9842F'; g.stroke();
+      if (opt.label) { g.fillStyle = 'rgba(11,28,61,.85)'; g.fillRect(8, cv.height - 34, cv.width - 16, 26); g.fillStyle = opt.labelColor || '#C9A24D'; g.font = `700 ${Math.max(12, Math.round(sc * 0.42))}px Inter, sans-serif`; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(opt.label, 16, cv.height - 21); }
+    }
+    return { setView, draw };
+  }
+
+  // ------------------------------------------------------------------ home
+  function renderHome() {
+    const L = $('list'); L.innerHTML = '';
+    S.forEach((s, n) => {
+      const d = ST.done[s.id];
+      const b = document.createElement('button'); b.className = 'card'; b.id = 'card-' + s.id;
+      b.innerHTML = `<h3>${n + 1}. ${esc(s.title)}</h3><div class="meta">${esc(s.level_name || s.level)} · ${s.lessons.map((l) => l.lesson).filter((v, i, a) => a.indexOf(v) === i).join(', ')}</div>
+        <div class="meta" style="margin-top:6px">${s.concepts.map((c) => `<span class="pill">${esc(c)}</span>`).join('')}</div>
+        <div class="meta" style="margin-top:6px">${d ? `Your pick: <span class="pill ${d.q}">${d.q}</span> ${d.seen ? '· compared' : ''}` : 'Not tried yet'}</div>`;
+      b.addEventListener('click', () => open(s.id));
+      L.append(b);
+    });
+    const done = Object.keys(ST.done).filter((k) => byId[k]);
+    const pts = done.reduce((a, k) => a + QW[ST.done[k].q], 0);
+    $('progress').textContent = `${done.length}/${S.length}`;
+    $('progress2').textContent = done.length ? `· decision score ${Math.round(100 * pts / done.length)} % (best = 100, good = 60, poor = 0)` : '';
+  }
+  function esc(x) { return String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+
+  // ------------------------------------------------------------------ situation player
+  const main = makeDrawer($('cv'));
+  let cur = null, playId = null, t = 0, playing = false, last = 0, phase = 'watch', chosen = null, stopAt = null;
+  function open(id) {
+    cur = byId[id]; chosen = null; phase = 'watch'; playId = cur.play; t = 0; stopAt = cur.pause_t;
+    $('home').style.display = 'none'; $('play').style.display = 'block'; $('compare').classList.add('hidden'); $('result').classList.add('hidden');
+    $('title').textContent = cur.title;
+    $('crumb').textContent = `${S.indexOf(cur) + 1} / ${S.length}`;
+    $('meta').textContent = `${cur.level_name || cur.level} · ${cur.concepts.join(', ')} · source: ${cur.base}`;
+    $('prompt').textContent = 'Watch the play. It stops at the decision moment.';
+    $('role').textContent = `You are: ${cur.role}`;
+    const C = $('choices'); C.innerHTML = '';
+    cur.choices.forEach((c, k) => {
+      const b = document.createElement('button'); b.id = 'choice-' + c.id; b.disabled = true; b.dataset.k = k + 1;
+      b.innerHTML = `<span class="k">${k + 1}</span><span>${esc(c.label)}</span>`;
+      b.addEventListener('click', () => choose(c)); C.append(b);
+    });
+    const ul = $('lessons'); ul.innerHTML = '';
+    cur.lessons.forEach((l) => { const li = document.createElement('li'); li.innerHTML = `<span class="l">${l.lesson} @ ${fmt(l.t)}</span> — “${esc(l.quote)}”`; ul.append(li); });
+    $('status').textContent = `${cur.review} · grades/explanations grounded in the lesson narration (timestamps: ${DOC.note ? 'see note' : ''}). Outcomes are animated plays that pass the E2A play validators; automated QC is not coach approval.`;
+    main.setView(view(playId)); startPlay();
+    window.scrollTo(0, 0);
+  }
+  function startPlay() { playing = true; last = performance.now(); $('btnPlay').textContent = 'Pause'; }
+  function pause() { playing = false; $('btnPlay').textContent = 'Play'; }
+  function atDecision() {
+    t = cur.pause_t; pause(); phase = 'decide'; stopAt = null;
+    $('prompt').textContent = cur.prompt;
+    document.querySelectorAll('#choices button').forEach((b) => { b.disabled = false; });
+    const first = document.querySelector('#choices button'); if (first) first.focus({ preventScroll: true });
+  }
+  function choose(c) {
+    if (phase !== 'decide' && phase !== 'outcome') return;
+    chosen = c; phase = 'outcome'; playId = c.outcome_play; t = cur.pause_t;
+    document.querySelectorAll('#choices button').forEach((b) => b.classList.toggle('chosen', b.id === 'choice-' + c.id));
+    const best = cur.choices.find((x) => x.quality === 'best');
+    $('why').innerHTML = `<h4>${c.quality === 'best' ? 'Best decision' : c.quality === 'good' ? 'Reasonable decision' : 'Poor decision'} <span class="pill ${c.quality}">${c.quality}</span></h4>
+      <p style="margin:4px 0"><b>What happens:</b> ${esc(c.result)}</p><p style="margin:4px 0"><b>Why:</b> ${esc(c.why)}</p>
+      ${c.quality !== 'best' ? `<p class="small" style="margin:4px 0">Best here: <b>${esc(best.label)}</b>. Use “Compare all options” to watch every outcome from the same moment.</p>` : ''}`;
+    $('result').classList.remove('hidden');
+    const prev = ST.done[cur.id]; ST.done[cur.id] = { q: c.quality, c: c.id, seen: prev ? prev.seen : false, n: (prev ? prev.n : 0) + 1, ts: Date.now() }; save();
+    main.setView(view(playId)); startPlay();
+  }
+  function tick(now) {
+    const dt = Math.min(0.1, (now - last) / 1000); last = now;
+    if (cur && $('play').style.display === 'block') {
+      const dur = F[playId].duration;
+      if (playing) {
+        t += dt;
+        if (stopAt !== null && t >= stopAt) atDecision();
+        else if (t >= dur) { t = dur; pause(); }
+      }
+      const lab = phase === 'decide' ? '◆ DECISION MOMENT — choose an option' : phase === 'outcome' && chosen ? `Outcome: ${chosen.label}` : '';
+      main.draw(playId, t, { trailFrom: phase === 'outcome' ? cur.pause_t : undefined, label: lab, labelColor: phase === 'outcome' && chosen && chosen.quality === 'poor' ? '#ff8a8a' : '#C9A24D' });
+      $('scrub').value = Math.round(1000 * t / dur);
+      $('time').textContent = `${t.toFixed(1)} / ${dur.toFixed(1)} s`;
+    }
+    if (cmp.on) cmpTick(dt);
+    requestAnimationFrame(tick);
+  }
+  $('btnPlay').addEventListener('click', () => {
+    if (playing) { pause(); return; }
+    if (phase === 'decide') return;
+    if (t >= F[playId].duration - 1e-3) t = phase === 'outcome' ? cur.pause_t : 0;
+    startPlay();
+  });
+  $('btnReplay').addEventListener('click', () => { if (!cur) return; if (phase === 'watch' || phase === 'decide') { phase = 'watch'; stopAt = cur.pause_t; playId = cur.play; } t = 0; startPlay(); });
+  $('scrub').addEventListener('input', (e) => {
+    pause(); let nt = F[playId].duration * e.target.value / 1000;
+    if (phase !== 'outcome' && nt > cur.pause_t) nt = cur.pause_t;   // no peeking past the decision before choosing
+    t = nt;
+  });
+  $('back').addEventListener('click', home);
+  $('btnNext').addEventListener('click', next);
+  $('btnCompare').addEventListener('click', compare);
+  $('reset').addEventListener('click', () => { ST = { done: {} }; save(); renderHome(); });
+  function home() { pause(); cmp.on = false; cur = null; $('play').style.display = 'none'; $('home').style.display = 'block'; renderHome(); }
+  function next() { const i = S.indexOf(cur); open(S[(i + 1) % S.length].id); }
+
+  // ------------------------------------------------------------------ compare all
+  const cmp = { on: false, t: 0, playing: false, cells: [] };
+  function compare() {
+    if (!chosen) return;
+    $('compare').classList.remove('hidden'); const box = $('cmp'); box.innerHTML = ''; cmp.cells = [];
+    cur.choices.forEach((c) => {
+      const cell = document.createElement('div'); cell.className = 'cell';
+      cell.innerHTML = `<h5><span class="pill ${c.quality}">${c.quality}</span> ${esc(c.label)}${chosen && chosen.id === c.id ? ' (your pick)' : ''}</h5>`;
+      const cv = document.createElement('canvas'); cv.width = 380; cv.height = 360; cv.setAttribute('aria-label', 'Outcome: ' + c.label); cell.append(cv);
+      const p = document.createElement('p'); p.className = 'small'; p.style.margin = '4px 0'; p.textContent = c.result; cell.append(p);
+      box.append(cell);
+      const d = makeDrawer(cv); d.setView(Math.max(...cur.choices.map((x) => view(x.outcome_play))));
+      cmp.cells.push({ c, d });
+    });
+    cmp.on = true; cmp.t = cur.pause_t; cmp.playing = true; $('cmpPlay').textContent = 'Pause all';
+    ST.done[cur.id].seen = true; save();
+    $('compare').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  const cmpDur = () => Math.max(...cur.choices.map((c) => F[c.outcome_play].duration));
+  function cmpTick(dt) {
+    if (cmp.playing) { cmp.t += dt; if (cmp.t >= cmpDur()) { cmp.t = cmpDur(); cmp.playing = false; $('cmpPlay').textContent = 'Play all'; } }
+    cmp.cells.forEach(({ c, d }) => d.draw(c.outcome_play, Math.min(cmp.t, F[c.outcome_play].duration), { trailFrom: cur.pause_t }));
+    $('cmpScrub').value = Math.round(1000 * (cmp.t - cur.pause_t) / Math.max(0.01, cmpDur() - cur.pause_t));
+    $('cmpTime').textContent = `${cmp.t.toFixed(1)} s`;
+  }
+  $('cmpPlay').addEventListener('click', () => { if (cmp.playing) { cmp.playing = false; $('cmpPlay').textContent = 'Play all'; } else { if (cmp.t >= cmpDur() - 1e-3) cmp.t = cur.pause_t; cmp.playing = true; $('cmpPlay').textContent = 'Pause all'; } });
+  $('cmpScrub').addEventListener('input', (e) => { cmp.playing = false; $('cmpPlay').textContent = 'Play all'; cmp.t = cur.pause_t + (cmpDur() - cur.pause_t) * e.target.value / 1000; });
+
+  // ------------------------------------------------------------------ keyboard
+  document.addEventListener('keydown', (e) => {
+    if (!cur) return;
+    if (e.target && e.target.tagName === 'INPUT' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) return;
+    if (e.key === ' ' && e.target.tagName !== 'BUTTON') { e.preventDefault(); $('btnPlay').click(); }
+    else if (/^[1-4]$/.test(e.key)) { const c = cur.choices[Number(e.key) - 1]; if (c && (phase === 'decide' || phase === 'outcome')) choose(c); }
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { pause(); const lim = phase === 'outcome' ? F[playId].duration : cur.pause_t; t = Math.max(0, Math.min(lim, t + (e.key === 'ArrowLeft' ? -0.2 : 0.2))); }
+    else if (e.key === 'c' || e.key === 'C') compare();
+    else if (e.key === 'n' || e.key === 'N') next();
+    else if (e.key === 'Escape') home();
+  });
+  renderHome();
+  requestAnimationFrame((n) => { last = n; tick(n); });
+  window.__E2A_SIT__ = { state: () => ({ phase, t, playId, chosen: chosen && chosen.id, cmp: cmp.on, id: cur && cur.id }), DOC };
+})();
+</script>
+</body>
+</html>
