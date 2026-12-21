@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 332 676" width="332" height="676" font-family="Inter, Arial, sans-serif">
+<defs><marker id="hg" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="5" orient="auto" viewBox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#C9A24D"/></marker><marker id="hw" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="5" orient="auto" viewBox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#FFFFFF"/></marker><marker id="hr" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="5" orient="auto" viewBox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#E5483A"/></marker></defs>
+<rect width="100%" height="100%" fill="#07142d"/>
+<text x="16" y="24" fill="#FFFFFF" font-size="14" font-weight="700">E2AL-010 · Reacting to Offensive Solutions</text>
+<rect x="16.0" y="50.0" width="300.0" height="560.0" fill="#0B1C3D" stroke="#8FA3C7" stroke-width="2"/>
+<line x1="16.0" y1="330.0" x2="316.0" y2="330.0" stroke="#8FA3C7" stroke-width="2"/>
+<circle cx="166.0" cy="330.0" r="36.0" fill="none" stroke="#8FA3C7" stroke-width="2"/>
+<rect x="117.0" y="494.0" width="98.0" height="116.0" fill="#13284f" stroke="#8FA3C7" stroke-width="2"/>
+<circle cx="166.0" cy="578.5" r="4.6" fill="none" stroke="#C9A24D" stroke-width="2.5"/>
+<line x1="34.0" y1="610.0" x2="34.0" y2="550.2" stroke="#8FA3C7" stroke-width="2"/>
+<line x1="298.0" y1="610.0" x2="298.0" y2="550.2" stroke="#8FA3C7" stroke-width="2"/>
+<path d="M 34.0 550.2 A 135.0 135.0 0 0 1 298.0 550.2" fill="none" stroke="#8FA3C7" stroke-width="2"/>
+<rect x="117.0" y="50.0" width="98.0" height="116.0" fill="#13284f" stroke="#8FA3C7" stroke-width="2"/>
+<circle cx="166.0" cy="81.5" r="4.6" fill="none" stroke="#C9A24D" stroke-width="2.5"/>
+<line x1="34.0" y1="50.0" x2="34.0" y2="109.8" stroke="#8FA3C7" stroke-width="2"/>
+<line x1="298.0" y1="50.0" x2="298.0" y2="109.8" stroke="#8FA3C7" stroke-width="2"/>
+<path d="M 34.0 109.8 A 135.0 135.0 0 0 0 298.0 109.8" fill="none" stroke="#8FA3C7" stroke-width="2"/>
+<path d="M 196.1 107.6 L 80.0 154.0" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#hw)"/>
+<path d="M 281.1 238.1 L 275.0 222.4 L 263.6 192.6 L 258.0 178.0" fill="none" stroke="#C9A24D" stroke-width="3" marker-end="url(#hg)"/>
+<path d="M 231.0 381.6 L 205.6 381.0 L 172.8 380.0 L 139.4 379.2 L 112.8 378.4 L 94.0 378.0" fill="none" stroke="#C9A24D" stroke-width="3" marker-end="url(#hg)"/>
+<path d="M 240.8 195.1 L 220.6 156.8 L 205.4 127.6 L 185.0 151.0 L 159.0 182.6 L 156.0 186.0" fill="none" stroke="#E5483A" stroke-width="3" marker-end="url(#hr)"/>
+<path d="M 166.5 210.7 L 137.8 179.4 L 122.0 162.0 L 99.2 168.8 L 95.0 170.0" fill="none" stroke="#E5483A" stroke-width="3" marker-end="url(#hr)"/>
+<path d="M 228.5 279.4 L 210.0 279.0 L 190.0 278.0" fill="none" stroke="#E5483A" stroke-width="3" marker-end="url(#hr)"/>
+<path d="M 125.1 317.2 L 108.2 289.8 L 85.8 266.0 L 74.0 256.0" fill="none" stroke="#E5483A" stroke-width="3" marker-end="url(#hr)"/>
+<path d="M 175.0 445.4 L 158.8 453.6 L 154.0 446.0" fill="none" stroke="#E5483A" stroke-width="3" marker-end="url(#hr)"/>
+<circle cx="285.2" cy="248.6" r="10" fill="#FFFFFF" stroke="#C9A24D" stroke-width="2.5"/>
+<text x="285.2" y="252.6" fill="#0B1C3D" font-size="12" font-weight="700" text-anchor="middle">1</text>
+<circle cx="86.6" cy="161.2" r="10" fill="#FFFFFF" stroke="#C9A24D" stroke-width="2.5"/>
+<text x="86.6" y="165.2" fill="#0B1C3D" font-size="12" font-weight="700" text-anchor="middle">2</text>
+<circle cx="160.8" cy="244.6" r="10" fill="#FFFFFF" stroke="#C9A24D" stroke-width="2.5"/>
+<text x="160.8" y="248.6" fill="#0B1C3D" font-size="12" font-weight="700" text-anchor="middle">3</text>
+<circle cx="210.0" cy="102.0" r="10" fill="#FFFFFF" stroke="#C9A24D" stroke-width="2.5"/>
+<text x="210.0" y="106.0" fill="#0B1C3D" font-size="12" font-weight="700" text-anchor="middle">4</text>
+<circle cx="220.0" cy="93.0" r="4.5" fill="#E8842A" stroke="#0B1C3D"/>
+<circle cx="246.0" cy="382.0" r="10" fill="#FFFFFF" stroke="#C9A24D" stroke-width="2.5"/>
+<text x="246.0" y="386.0" fill="#0B1C3D" font-size="12" font-weight="700" text-anchor="middle">5</text>
+<text x="247.8" y="213.4" fill="#E5483A" font-size="14" font-weight="800" text-anchor="middle">X1</text>
+<text x="176.6" y="226.8" fill="#E5483A" font-size="14" font-weight="800" text-anchor="middle">X2</text>
+<text x="240.8" y="284.6" fill="#E5483A" font-size="14" font-weight="800" text-anchor="middle">X3</text>
+<text x="133.0" y="335.0" fill="#E5483A" font-size="14" font-weight="800" text-anchor="middle">X4</text>
+<text x="185.8" y="445.0" fill="#E5483A" font-size="14" font-weight="800" text-anchor="middle">X5</text>
+<rect x="0" y="626" width="332" height="50" fill="#07142d"/><text x="10" y="641" fill="#C9A24D" font-size="11" font-weight="700">E2A LEARN</text><text x="80" y="641" fill="#FFFFFF" font-size="10">pass · cut / move · help / rotation</text><text x="10" y="656" fill="#8FA3C7" font-size="9">Play "s2-reverse" 6.4-12.5 s · shown at 2:54 of the E2AL-010</text><text x="10" y="668" fill="#8FA3C7" font-size="9">master · computed from play data · REVIEW_REQUIRED (coach)</text></svg>

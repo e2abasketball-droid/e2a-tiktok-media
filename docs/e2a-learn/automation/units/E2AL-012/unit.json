@@ -1,0 +1,2248 @@
+{
+  "schema": "e2a.learn.unit/v1",
+  "id": "E2AL-012",
+  "title": "The 3-2 Zone Defense",
+  "generated": "2026-12-21",
+  "status": "PENDING_HUMAN_REVIEW",
+  "status_note": "Built automatically from the props; texts are copied from the video, facts computed from play data. Tactical content REVIEW_REQUIRED (coach). Not approved for publication.",
+  "sources": {
+    "props": "012.json",
+    "video": "/mnt/project-files/E2A_LEARN/E2AL-012_3-2_ZONE_DEFENSE/V4/E2AL-012_The-3-2-Zone-Defense_16x9_1080p_master_V4.mp4",
+    "academy": "docs/e2a-learn/academy/academy.json (read from the V005 academy agent branch)"
+  },
+  "chapters": [
+    {
+      "n": 0,
+      "title": "Introduction",
+      "t": "0:00"
+    },
+    {
+      "n": 1,
+      "title": "Understanding the 3-2 Zone",
+      "t": "0:08"
+    },
+    {
+      "n": 2,
+      "title": "Individual Responsibilities",
+      "t": "0:41"
+    },
+    {
+      "n": 3,
+      "title": "Positioning & Ball Movement",
+      "t": "1:11"
+    },
+    {
+      "n": 4,
+      "title": "Defending the Corners",
+      "t": "1:56"
+    },
+    {
+      "n": 5,
+      "title": "Baseline & Short Corner",
+      "t": "2:30"
+    },
+    {
+      "n": 6,
+      "title": "Defending the High Post",
+      "t": "2:57"
+    },
+    {
+      "n": 7,
+      "title": "Defending Overloads",
+      "t": "3:29"
+    },
+    {
+      "n": 8,
+      "title": "Ball Reversal & Weak Side",
+      "t": "3:57"
+    },
+    {
+      "n": 9,
+      "title": "Defensive Rebounding",
+      "t": "4:18"
+    },
+    {
+      "n": 10,
+      "title": "3-2 vs 2-3",
+      "t": "4:41"
+    },
+    {
+      "n": 11,
+      "title": "Common Mistakes",
+      "t": "5:15"
+    },
+    {
+      "n": 12,
+      "title": "Complete Game Situations",
+      "t": "6:21"
+    }
+  ],
+  "summary": [
+    {
+      "chapter": "Introduction",
+      "t": "0:00",
+      "key_sentences": [
+        "The three-two zone defense.",
+        "Pressure the perimeter, without giving up the basket."
+      ],
+      "on_screen": [
+        "PRESSURE THE PERIMETER (without giving up the basket)"
+      ]
+    },
+    {
+      "chapter": "Understanding the 3-2 Zone",
+      "t": "0:08",
+      "key_sentences": [
+        "Three up top: a middle and two wings.",
+        "Two low, one each side of the lane.",
+        "The goals."
+      ],
+      "on_screen": [
+        "3 UP TOP",
+        "2 LOW (one each side of the lane)",
+        "The objectives: Contest shooters, Disrupt passing, Control penetration, Protect the paint by rotating",
+        "NOT FIVE PLAYERS GUARDING AREAS",
+        "ONE STRUCTURE · MOVES ON EVERY PASS"
+      ]
+    },
+    {
+      "chapter": "Individual Responsibilities",
+      "t": "0:41",
+      "key_sentences": [
+        "X1, the middle.",
+        "Owns the central lanes and drops to the high post.",
+        "X2 and X3, the wings."
+      ],
+      "on_screen": [
+        "Our model: Coaches teach it differently, The low defender takes the corner, All five share the same rules"
+      ]
+    },
+    {
+      "chapter": "Positioning & Ball Movement",
+      "t": "1:11",
+      "key_sentences": [
+        "Ball at the top.",
+        "X1 pressures, the wings sit wide of the elbows, the lows on the blocks.",
+        "Right wing."
+      ],
+      "on_screen": [
+        "THE SAME RULES · MIRRORED",
+        "EVERYBODY MOVES WHILE THE BALL IS IN THE AIR",
+        "EVERYONE SLIDES ONE SPOT"
+      ]
+    },
+    {
+      "chapter": "Defending the Corners",
+      "t": "1:56",
+      "key_sentences": [
+        "The corners are the hardest job.",
+        "When one low leaves the paint, the other must own it.",
+        "X5 closes out, X4 takes the post, X3 sinks into the gap."
+      ],
+      "on_screen": [
+        "THE HARDEST JOB",
+        "ONE LOW LEAVES · THE OTHER OWNS THE PAINT",
+        "THE BASELINE OPENS",
+        "A CLEAN LOOK",
+        "The trade-off: One low in the corner, One fewer body at the rim"
+      ]
+    },
+    {
+      "chapter": "Baseline & Short Corner",
+      "t": "2:30",
+      "key_sentences": [
+        "Offenses attack behind the top line.",
+        "Baseline cuts, short corners, seals, and the gap between the lows.",
+        "On a baseline cut, the near low takes it, then passes it on with a call."
+      ],
+      "on_screen": [
+        "Behind the top line: Baseline cuts, Short corners, Seals, The gap between the lows",
+        "OFFENSES ATTACK BEHIND THE TOP LINE",
+        "PROTECT THE RIM · DO NOT COLLAPSE",
+        "ALL FIVE SINK → OPEN SHOOTER"
+      ]
+    },
+    {
+      "chapter": "Defending the High Post",
+      "t": "2:57",
+      "key_sentences": [
+        "The high post sits behind X1.",
+        "Discourage the entry: X1 drops, the wings pinch.",
+        "If it gets in, X1 pressures and protects the rim."
+      ],
+      "on_screen": [
+        "THE SPACE BEHIND X1",
+        "X1 BETWEEN THE BALL AND THE RIM (the wings are ready to help)",
+        "NOT ONE ONLY-CORRECT ROTATION"
+      ]
+    },
+    {
+      "chapter": "Defending Overloads",
+      "t": "3:29",
+      "key_sentences": [
+        "The overload.",
+        "Wing, corner and short corner, all on one side.",
+        "Three threats."
+      ],
+      "on_screen": [
+        "WING · CORNER · SHORT CORNER (three threats on one side)",
+        "ONE PASS · LAYUP",
+        "Limitations: No zone takes everything, The weak side is thin, Make the skip late"
+      ]
+    },
+    {
+      "chapter": "Ball Reversal & Weak Side",
+      "t": "3:57",
+      "key_sentences": [
+        "Quick ball movement is the biggest test.",
+        "Reactive: the defenders wait for the catch.",
+        "Open shot."
+      ],
+      "on_screen": [
+        "QUICK BALL MOVEMENT (the biggest test)",
+        "OPEN SHOT",
+        "Balance: One on the ball, One at the rim, The rest in the lanes"
+      ]
+    },
+    {
+      "chapter": "Defensive Rebounding",
+      "t": "4:18",
+      "key_sentences": [
+        "Only two defenders start near the rim, so rebounding takes work.",
+        "On the shot, find the closest attacker, make legal contact, box out.",
+        "The top three take long rebounds."
+      ],
+      "on_screen": [
+        "ONLY TWO START NEAR THE RIM (rebounding takes work)",
+        "POSSESSION ENDS WITH OUR BALL",
+        "SECURE · OUTLET · RUN"
+      ]
+    },
+    {
+      "chapter": "3-2 vs 2-3",
+      "t": "4:41",
+      "key_sentences": [
+        "Same offense, two zones.",
+        "The three-two pressures the perimeter.",
+        "The two-three protects the paint and the boards."
+      ],
+      "on_screen": [
+        "NEITHER IS BETTER"
+      ]
+    },
+    {
+      "chapter": "Common Mistakes",
+      "t": "5:15",
+      "key_sentences": [
+        "Mistakes.",
+        "Standing still.",
+        "Move on the pass."
+      ],
+      "on_screen": [
+        "STANDING STILL",
+        "MOVE ON THE PASS",
+        "AN EMPTY CORNER",
+        "THE LOW DEFENDER TAKES IT",
+        "A FREE BASELINE DRIVE",
+        "TAKE THE BASELINE AWAY"
+      ]
+    },
+    {
+      "chapter": "Complete Game Situations",
+      "t": "6:21",
+      "key_sentences": [
+        "Three possessions.",
+        "First, quick passing.",
+        "Controlled closeouts take the shot away."
+      ],
+      "on_screen": [
+        "QUICK PASSING (controlled closeouts take the shot away)",
+        "CORNER & SHORT CORNER (the rotation arrives, the shot is contested)",
+        "OVERLOAD · X4 IS LATE (the short corner scores)"
+      ]
+    }
+  ],
+  "key_concepts": [
+    {
+      "id": "zone-3-2",
+      "name": "The 3-2 zone",
+      "key_points": [
+        "Pressure the wings and the high post",
+        "A wing drops all the way when the ball goes to the corner",
+        "Rebounding is the price"
+      ]
+    },
+    {
+      "id": "zone-defense-principles",
+      "name": "Zone defense principles",
+      "key_points": [
+        "Move while the ball is in the air",
+        "Protect the paint and the high post",
+        "Find a body and box out"
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "closeout",
+      "term": "Closeout",
+      "definition": "Running from help to a player who catches the ball: sprint, then short chopping steps, high hand, under control, so the shot is contested and the drive is contained.",
+      "status": "REVIEW_REQUIRED (coach)",
+      "evidence": "said in narration"
+    },
+    {
+      "id": "gap",
+      "term": "Gap (gap help)",
+      "definition": "The space between two offensive players (or two zone defenders). Gap help: a defender steps into the driving lane from the gap and recovers to his man.",
+      "status": "REVIEW_REQUIRED (coach)",
+      "evidence": "linked to episode"
+    },
+    {
+      "id": "help-side",
+      "term": "Help side / weak side",
+      "definition": "The half of the floor away from the ball. Weak-side defenders sink toward the middle to help; weak-side attackers relocate and cut.",
+      "status": "REVIEW_REQUIRED (coach)",
+      "evidence": "linked to episode"
+    },
+    {
+      "id": "rotation",
+      "term": "Rotation",
+      "definition": "The chain of defensive movements after help: each defender takes the next most dangerous player so that the helper's man is covered.",
+      "status": "REVIEW_REQUIRED (coach)",
+      "evidence": "said in narration"
+    },
+    {
+      "id": "front",
+      "term": "Front (post defense)",
+      "definition": "The post defender plays in front of the post player, between him and the ball, with weak-side help behind against the lob.",
+      "status": "REVIEW_REQUIRED (coach)",
+      "evidence": "linked to episode"
+    },
+    {
+      "id": "box-out",
+      "term": "Box out",
+      "definition": "After a shot, find the nearest opponent, make contact first and keep him behind you before going to the ball.",
+      "status": "REVIEW_REQUIRED (coach)",
+      "evidence": "said in narration"
+    },
+    {
+      "id": "high-post",
+      "term": "High post",
+      "definition": "The area around the free-throw line, between the top and the back line of a zone. A catch there makes the defense collapse.",
+      "status": "REVIEW_REQUIRED (coach)",
+      "evidence": "said in narration"
+    },
+    {
+      "id": "short-corner",
+      "term": "Short corner",
+      "definition": "The baseline area between the lane and the corner three-point line, behind the zone's back line.",
+      "status": "REVIEW_REQUIRED (coach)",
+      "evidence": "said in narration"
+    },
+    {
+      "id": "elbow",
+      "term": "Elbow",
+      "definition": "Where the free-throw line meets the side of the lane. Horns places one player at each elbow.",
+      "status": "REVIEW_REQUIRED (coach)",
+      "evidence": "said in narration"
+    },
+    {
+      "id": "baseline",
+      "term": "Baseline",
+      "definition": "The end line behind the basket; also the side of the floor a drive goes when it attacks along it.",
+      "status": "REVIEW_REQUIRED (coach)",
+      "evidence": "said in narration"
+    },
+    {
+      "id": "corner",
+      "term": "Corner",
+      "definition": "The area where the baseline meets the sideline: the shortest three, and the best place to trap.",
+      "status": "REVIEW_REQUIRED (coach)",
+      "evidence": "said in narration"
+    },
+    {
+      "id": "wing",
+      "term": "Wing",
+      "definition": "The perimeter area on each side between the top of the key and the corner; also the player who occupies it.",
+      "status": "REVIEW_REQUIRED (coach)",
+      "evidence": "said in narration"
+    },
+    {
+      "id": "skip-pass",
+      "term": "Skip pass",
+      "definition": "A pass over the defense from one side of the floor to the other, skipping the player in between; the natural answer to zones and traps.",
+      "status": "REVIEW_REQUIRED (coach)",
+      "evidence": "said in narration"
+    },
+    {
+      "id": "ball-reversal",
+      "term": "Ball reversal",
+      "definition": "Moving the ball from one side of the floor to the other to make the defense shift and find the weak side.",
+      "status": "REVIEW_REQUIRED (coach)",
+      "evidence": "linked to episode"
+    },
+    {
+      "id": "seal",
+      "term": "Seal",
+      "definition": "An attacker pins his defender with his body (often after a switch or a roll) to create a clear passing lane.",
+      "status": "REVIEW_REQUIRED (coach)",
+      "evidence": "said in narration"
+    },
+    {
+      "id": "overload",
+      "term": "Overload",
+      "definition": "Putting more attackers on one side of the floor than the defense has there, usually four on the ball side and one on the weak side.",
+      "status": "REVIEW_REQUIRED (coach)",
+      "evidence": "said in narration"
+    },
+    {
+      "id": "outlet",
+      "term": "Outlet pass",
+      "definition": "The first pass after a defensive rebound or against pressure, to start the attack.",
+      "status": "REVIEW_REQUIRED (coach)",
+      "evidence": "linked to episode"
+    },
+    {
+      "id": "sink",
+      "term": "Sink",
+      "definition": "A defender moves toward the paint or the gap, away from a man who is far from the ball.",
+      "status": "REVIEW_REQUIRED (coach)",
+      "evidence": "said in narration"
+    },
+    {
+      "id": "rebound",
+      "term": "Defensive rebound",
+      "definition": "Securing the missed shot after the box-out; a defensive stop ends only with the ball in your hands.",
+      "status": "REVIEW_REQUIRED (coach)",
+      "evidence": "linked to episode"
+    }
+  ],
+  "examples": [
+    {
+      "id": "E2AL-012-EX01",
+      "chapter": "Understanding the 3-2 Zone",
+      "master_time": "0:28",
+      "master_t": 28.61,
+      "play": "g1",
+      "play_window": [
+        0.0,
+        11.21
+      ],
+      "full_court": false,
+      "verdict": null,
+      "what_happens": "1 passes to 2; 2 passes to 1; 1 passes to 3; 5 moves 2.2 m without the ball; X2 rotates 2.8 m; X1 rotates 2.3 m; 2 finishes (shot)",
+      "diagram": "diagrams/E2AL-012_ex01_g1.svg",
+      "facts": {
+        "passes": [
+          [
+            "O1",
+            "O2",
+            0.7
+          ],
+          [
+            "O2",
+            "O1",
+            2.44
+          ],
+          [
+            "O1",
+            "O3",
+            4.02
+          ],
+          [
+            "O3",
+            "O2",
+            5.76
+          ]
+        ],
+        "cuts": [
+          [
+            "O5",
+            2.2
+          ]
+        ],
+        "rotations": [
+          [
+            "X1",
+            2.3
+          ],
+          [
+            "X2",
+            2.8
+          ],
+          [
+            "X4",
+            1.6
+          ]
+        ],
+        "shots": [
+          [
+            "O2",
+            7.56,
+            "shot"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "E2AL-012-EX02",
+      "chapter": "Individual Responsibilities",
+      "master_time": "0:41",
+      "master_t": 41.96,
+      "play": "rot",
+      "play_window": [
+        0.0,
+        3.74
+      ],
+      "full_court": false,
+      "verdict": null,
+      "what_happens": "1 passes to 2; X2 rotates 2.9 m; X1 rotates 2.5 m",
+      "diagram": "diagrams/E2AL-012_ex02_rot.svg",
+      "facts": {
+        "passes": [
+          [
+            "O1",
+            "O2",
+            2.0
+          ]
+        ],
+        "rotations": [
+          [
+            "X1",
+            2.5
+          ],
+          [
+            "X2",
+            2.9
+          ],
+          [
+            "X4",
+            1.7
+          ]
+        ]
+      }
+    },
+    {
+      "id": "E2AL-012-EX03",
+      "chapter": "Positioning & Ball Movement",
+      "master_time": "1:46",
+      "master_t": 106.33,
+      "play": "rot",
+      "play_window": [
+        10.03,
+        13.8
+      ],
+      "full_court": false,
+      "verdict": null,
+      "what_happens": "2 passes to 1; 1 passes to 3; X1 rotates 3.7 m; X3 rotates 3.4 m",
+      "diagram": "diagrams/E2AL-012_ex03_rot.svg",
+      "facts": {
+        "passes": [
+          [
+            "O2",
+            "O1",
+            10.33
+          ],
+          [
+            "O1",
+            "O3",
+            12.27
+          ]
+        ],
+        "rotations": [
+          [
+            "X1",
+            3.7
+          ],
+          [
+            "X3",
+            3.4
+          ],
+          [
+            "X2",
+            3.4
+          ],
+          [
+            "X5",
+            2.6
+          ],
+          [
+            "X4",
+            2.6
+          ]
+        ]
+      }
+    },
+    {
+      "id": "E2AL-012-EX04",
+      "chapter": "Defending the Corners",
+      "master_time": "2:15",
+      "master_t": 135.21,
+      "play": "c4-wild",
+      "play_window": [
+        0.6,
+        5.42
+      ],
+      "full_court": false,
+      "verdict": null,
+      "what_happens": "2 passes to 4; 4 passes to 5; 4 dribbles 2.5 m; 5 moves 2.2 m without the ball; X5 rotates 4.1 m; X4 rotates 3.9 m; 5 finishes (layup)",
+      "diagram": "diagrams/E2AL-012_ex04_c4-wild.svg",
+      "facts": {
+        "passes": [
+          [
+            "O2",
+            "O4",
+            0.8
+          ],
+          [
+            "O4",
+            "O5",
+            3.23
+          ]
+        ],
+        "dribbles": [
+          [
+            "O4",
+            1.95,
+            2.5
+          ]
+        ],
+        "cuts": [
+          [
+            "O5",
+            2.2
+          ]
+        ],
+        "rotations": [
+          [
+            "X2",
+            3.4
+          ],
+          [
+            "X5",
+            4.1
+          ],
+          [
+            "X4",
+            3.9
+          ]
+        ],
+        "shots": [
+          [
+            "O5",
+            4.72,
+            "layup"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "E2AL-012-EX05",
+      "chapter": "Baseline & Short Corner",
+      "master_time": "2:52",
+      "master_t": 172.17,
+      "play": "c5-collapse",
+      "play_window": [
+        0.0,
+        4.92
+      ],
+      "full_court": false,
+      "verdict": null,
+      "what_happens": "2 passes to 3; 2 dribbles 3.0 m; X2 rotates 2.7 m; X3 rotates 1.5 m; 3 finishes (shot)",
+      "diagram": "diagrams/E2AL-012_ex05_c5-collapse.svg",
+      "facts": {
+        "passes": [
+          [
+            "O2",
+            "O3",
+            2.0
+          ]
+        ],
+        "dribbles": [
+          [
+            "O2",
+            0.6,
+            3.0
+          ]
+        ],
+        "rotations": [
+          [
+            "X3",
+            1.5
+          ],
+          [
+            "X2",
+            2.7
+          ]
+        ],
+        "shots": [
+          [
+            "O3",
+            3.55,
+            "shot"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "E2AL-012-EX06",
+      "chapter": "Defending the High Post",
+      "master_time": "3:17",
+      "master_t": 197.41,
+      "play": "c6-drive",
+      "play_window": [
+        3.5,
+        6.48
+      ],
+      "full_court": false,
+      "verdict": null,
+      "what_happens": "5 passes to 2; 5 dribbles 2.2 m; X1 rotates 4.5 m; X3 rotates 2.8 m",
+      "diagram": "diagrams/E2AL-012_ex06_c6-drive.svg",
+      "facts": {
+        "passes": [
+          [
+            "O5",
+            "O2",
+            5.09
+          ]
+        ],
+        "dribbles": [
+          [
+            "O5",
+            3.47,
+            2.2
+          ]
+        ],
+        "rotations": [
+          [
+            "X1",
+            4.5
+          ],
+          [
+            "X3",
+            2.8
+          ],
+          [
+            "X2",
+            1.7
+          ]
+        ]
+      }
+    },
+    {
+      "id": "E2AL-012-EX07",
+      "chapter": "Defending Overloads",
+      "master_time": "3:46",
+      "master_t": 226.01,
+      "play": "c7-bad",
+      "play_window": [
+        0.7,
+        6.3
+      ],
+      "full_court": false,
+      "verdict": null,
+      "what_happens": "2 passes to 4; 4 passes to 5; 5 dribbles 1.6 m; X2 rotates 3.4 m; X5 rotates 2.7 m; 5 finishes (layup)",
+      "diagram": "diagrams/E2AL-012_ex07_c7-bad.svg",
+      "facts": {
+        "passes": [
+          [
+            "O2",
+            "O4",
+            0.9
+          ],
+          [
+            "O4",
+            "O5",
+            2.7
+          ]
+        ],
+        "dribbles": [
+          [
+            "O5",
+            3.42,
+            1.6
+          ]
+        ],
+        "rotations": [
+          [
+            "X2",
+            3.4
+          ],
+          [
+            "X5",
+            2.7
+          ]
+        ],
+        "shots": [
+          [
+            "O5",
+            5.6,
+            "layup"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "E2AL-012-EX08",
+      "chapter": "Ball Reversal & Weak Side",
+      "master_time": "4:02",
+      "master_t": 242.69,
+      "play": "c8-slow",
+      "play_window": [
+        0.4,
+        5.04
+      ],
+      "full_court": false,
+      "verdict": null,
+      "what_happens": "2 passes to 1; 1 passes to 3; X1 rotates 3.7 m; X3 rotates 3.4 m; 3 finishes (shot)",
+      "diagram": "diagrams/E2AL-012_ex08_c8-slow.svg",
+      "facts": {
+        "passes": [
+          [
+            "O2",
+            "O1",
+            0.6
+          ],
+          [
+            "O1",
+            "O3",
+            2.19
+          ]
+        ],
+        "rotations": [
+          [
+            "X1",
+            3.7
+          ],
+          [
+            "X3",
+            3.4
+          ],
+          [
+            "X2",
+            3.4
+          ],
+          [
+            "X5",
+            2.6
+          ],
+          [
+            "X4",
+            2.6
+          ]
+        ],
+        "shots": [
+          [
+            "O3",
+            3.77,
+            "shot"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "E2AL-012-EX09",
+      "chapter": "Defensive Rebounding",
+      "master_time": "4:36",
+      "master_t": 276.62,
+      "play": "c9-reb",
+      "play_window": [
+        2.6,
+        6.52
+      ],
+      "full_court": false,
+      "verdict": null,
+      "what_happens": "X2 passes to X1; 5 moves 4.1 m without the ball; 2 moves 3.8 m without the ball; X1 rotates 5.5 m",
+      "diagram": "diagrams/E2AL-012_ex09_c9-reb.svg",
+      "facts": {
+        "passes": [
+          [
+            "X2",
+            "X1",
+            5.02
+          ]
+        ],
+        "cuts": [
+          [
+            "O1",
+            2.6
+          ],
+          [
+            "O2",
+            3.8
+          ],
+          [
+            "O3",
+            2.5
+          ],
+          [
+            "O4",
+            3.5
+          ],
+          [
+            "O5",
+            4.1
+          ]
+        ],
+        "rotations": [
+          [
+            "X1",
+            5.5
+          ]
+        ]
+      }
+    },
+    {
+      "id": "E2AL-012-EX10",
+      "chapter": "3-2 vs 2-3",
+      "master_time": "4:50",
+      "master_t": 290.79,
+      "play": "c10-32",
+      "play_window": [
+        3.84,
+        6.33
+      ],
+      "full_court": false,
+      "verdict": null,
+      "what_happens": "2 passes to 4; X2 rotates 3.4 m; X5 rotates 3.2 m",
+      "diagram": "diagrams/E2AL-012_ex10_c10-32.svg",
+      "facts": {
+        "passes": [
+          [
+            "O2",
+            "O4",
+            4.14
+          ]
+        ],
+        "rotations": [
+          [
+            "X2",
+            3.4
+          ],
+          [
+            "X5",
+            3.2
+          ],
+          [
+            "X4",
+            2.7
+          ]
+        ]
+      }
+    },
+    {
+      "id": "E2AL-012-EX11",
+      "chapter": "Common Mistakes",
+      "master_time": "5:35",
+      "master_t": 335.87,
+      "play": "m-double",
+      "play_window": [
+        2.01,
+        4.55
+      ],
+      "full_court": false,
+      "verdict": "THE RIGHT WAY",
+      "what_happens": "2 passes to 4; 4 moves 3.3 m without the ball; 5 moves 2.5 m without the ball; X4 rotates 2.7 m; 4 finishes (layup)",
+      "diagram": "diagrams/E2AL-012_ex11_m-double.svg",
+      "facts": {
+        "passes": [
+          [
+            "O2",
+            "O4",
+            2.71
+          ]
+        ],
+        "cuts": [
+          [
+            "O4",
+            3.3
+          ],
+          [
+            "O5",
+            2.5
+          ]
+        ],
+        "rotations": [
+          [
+            "X4",
+            2.7
+          ]
+        ],
+        "shots": [
+          [
+            "O4",
+            4.15,
+            "layup"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "E2AL-012-EX12",
+      "chapter": "Complete Game Situations",
+      "master_time": "7:13",
+      "master_t": 433.45,
+      "play": "g3-good",
+      "play_window": [
+        0.0,
+        9.6
+      ],
+      "full_court": false,
+      "verdict": null,
+      "what_happens": "1 passes to 2; 2 passes to 4; 4 passes to 2; 5 moves 6.9 m without the ball; 3 moves 2.9 m without the ball; X4 rotates 3.3 m; X2 rotates 2.8 m; 2 finishes (shot)",
+      "diagram": "diagrams/E2AL-012_ex12_g3-good.svg",
+      "facts": {
+        "passes": [
+          [
+            "O1",
+            "O2",
+            0.8
+          ],
+          [
+            "O2",
+            "O4",
+            2.84
+          ],
+          [
+            "O4",
+            "O2",
+            5.03
+          ]
+        ],
+        "cuts": [
+          [
+            "O3",
+            2.9
+          ],
+          [
+            "O5",
+            6.9
+          ]
+        ],
+        "rotations": [
+          [
+            "X1",
+            2.5
+          ],
+          [
+            "X2",
+            2.8
+          ],
+          [
+            "X5",
+            1.6
+          ],
+          [
+            "X4",
+            3.3
+          ]
+        ],
+        "shots": [
+          [
+            "O2",
+            6.38,
+            "shot"
+          ]
+        ]
+      }
+    }
+  ],
+  "common_mistakes": [
+    {
+      "n": 1,
+      "label": "MISTAKE #1",
+      "master_time": "5:18",
+      "chapter": "Common Mistakes",
+      "shown_text": "STANDING STILL",
+      "right_way": true,
+      "fix_text": "MOVE ON THE PASS"
+    },
+    {
+      "n": 2,
+      "label": "MISTAKE #2",
+      "master_time": "5:23",
+      "chapter": "Common Mistakes",
+      "shown_text": "AN EMPTY CORNER",
+      "right_way": true,
+      "fix_text": "THE LOW DEFENDER TAKES IT"
+    },
+    {
+      "n": 3,
+      "label": "MISTAKE #3",
+      "master_time": "5:29",
+      "chapter": "Common Mistakes",
+      "shown_text": "A FREE BASELINE DRIVE",
+      "right_way": true,
+      "fix_text": "TAKE THE BASELINE AWAY"
+    },
+    {
+      "n": 4,
+      "label": "MISTAKE #4",
+      "master_time": "5:35",
+      "chapter": "Common Mistakes",
+      "shown_text": "BOTH LOWS ON ONE PLAYER",
+      "right_way": true,
+      "fix_text": "ONE GOES · ONE STAYS"
+    },
+    {
+      "n": 5,
+      "label": "MISTAKE #5",
+      "master_time": "5:42",
+      "chapter": "Common Mistakes",
+      "shown_text": "LOSING THE POST",
+      "right_way": true,
+      "fix_text": "SEE BALL AND PLAYER"
+    },
+    {
+      "n": 6,
+      "label": "MISTAKE #6",
+      "master_time": "5:48",
+      "chapter": "Common Mistakes",
+      "shown_text": "AN OPEN HIGH POST",
+      "right_way": true,
+      "fix_text": "X1 DROPS"
+    },
+    {
+      "n": 7,
+      "label": "MISTAKE #7",
+      "master_time": "5:54",
+      "chapter": "Common Mistakes",
+      "shown_text": "SLOW HELP",
+      "right_way": true,
+      "fix_text": "LEAVE ON THE PASS"
+    },
+    {
+      "n": 8,
+      "label": "MISTAKE #8",
+      "master_time": "6:00",
+      "chapter": "Common Mistakes",
+      "shown_text": "OVERPLAYING THE PERIMETER",
+      "right_way": true,
+      "fix_text": "KEEP THE RIM COVERED"
+    },
+    {
+      "n": 9,
+      "label": "MISTAKE #9",
+      "master_time": "6:06",
+      "chapter": "Common Mistakes",
+      "shown_text": "WILD CLOSEOUTS",
+      "right_way": true,
+      "fix_text": "SHORT STEPS"
+    },
+    {
+      "n": 10,
+      "label": "MISTAKE #10",
+      "master_time": "6:11",
+      "chapter": "Common Mistakes",
+      "shown_text": "SILENCE",
+      "right_way": true,
+      "fix_text": "CALL EVERY ROTATION"
+    },
+    {
+      "n": 11,
+      "label": "MISTAKE #11",
+      "master_time": "6:17",
+      "chapter": "Common Mistakes",
+      "shown_text": "NO BOX-OUT",
+      "right_way": true,
+      "fix_text": "FIND A BODY"
+    }
+  ],
+  "conclusions": [
+    "PRESSURE THE PERIMETER",
+    "PROTECT THE BASKET",
+    "COMMUNICATE CONSTANTLY",
+    "COVER THE CORNERS COLLECTIVELY",
+    "ANTICIPATE BALL MOVEMENT",
+    "ROTATE WITH DISCIPLINE",
+    "FINISH WITH A REBOUND"
+  ],
+  "questions": [
+    {
+      "id": "Q-UNIT-E2AL-012-EX01",
+      "level": "L2",
+      "concepts": [
+        "zone-3-2",
+        "zone-defense-principles"
+      ],
+      "competency": null,
+      "difficulty": 2,
+      "lessons": [
+        "E2AL-012"
+      ],
+      "type": "diagram",
+      "stem": "In this clip, which attacker finishes the play?",
+      "context": "Understanding the 3-2 Zone · E2AL-012 at 0:28",
+      "media": {
+        "kind": "svg",
+        "ref": "diagrams/E2AL-012_ex01_g1.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "1",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        },
+        {
+          "id": "b",
+          "text": "2",
+          "correct": true,
+          "why": "Shown in the animation at this moment."
+        },
+        {
+          "id": "c",
+          "text": "3",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        }
+      ],
+      "explanation": "Play data for this clip: 1 passes to 2; 2 passes to 1; 1 passes to 3; 5 moves 2.2 m without the ball; X2 rotates 2.8 m; X1 rotates 2.3 m; 2 finishes (shot).",
+      "source": "E2AL-012 master 0:28 (play \"g1\" 0.0-11.21 s)",
+      "review": "AUTO_VALIDATED",
+      "review_note": "Answer computed from the play data shown in the video; the teaching value of the question still needs a coach look."
+    },
+    {
+      "id": "Q-UNIT-E2AL-012-EX02",
+      "level": "L2",
+      "concepts": [
+        "zone-3-2",
+        "zone-defense-principles"
+      ],
+      "competency": null,
+      "difficulty": 2,
+      "lessons": [
+        "E2AL-012"
+      ],
+      "type": "diagram",
+      "stem": "In this clip, who receives the first pass?",
+      "context": "Individual Responsibilities · E2AL-012 at 0:41",
+      "media": {
+        "kind": "svg",
+        "ref": "diagrams/E2AL-012_ex02_rot.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "1",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        },
+        {
+          "id": "b",
+          "text": "2",
+          "correct": true,
+          "why": "Shown in the animation at this moment."
+        },
+        {
+          "id": "c",
+          "text": "3",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        }
+      ],
+      "explanation": "Play data for this clip: 1 passes to 2; X2 rotates 2.9 m; X1 rotates 2.5 m.",
+      "source": "E2AL-012 master 0:41 (play \"rot\" 0.0-3.74 s)",
+      "review": "AUTO_VALIDATED",
+      "review_note": "Answer computed from the play data shown in the video; the teaching value of the question still needs a coach look."
+    },
+    {
+      "id": "Q-UNIT-E2AL-012-EX03",
+      "level": "L2",
+      "concepts": [
+        "zone-3-2",
+        "zone-defense-principles"
+      ],
+      "competency": null,
+      "difficulty": 2,
+      "lessons": [
+        "E2AL-012"
+      ],
+      "type": "diagram",
+      "stem": "In this clip, who receives the first pass?",
+      "context": "Positioning & Ball Movement · E2AL-012 at 1:46",
+      "media": {
+        "kind": "svg",
+        "ref": "diagrams/E2AL-012_ex03_rot.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "1",
+          "correct": true,
+          "why": "Shown in the animation at this moment."
+        },
+        {
+          "id": "b",
+          "text": "2",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        },
+        {
+          "id": "c",
+          "text": "3",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        }
+      ],
+      "explanation": "Play data for this clip: 2 passes to 1; 1 passes to 3; X1 rotates 3.7 m; X3 rotates 3.4 m.",
+      "source": "E2AL-012 master 1:46 (play \"rot\" 10.03-13.8 s)",
+      "review": "AUTO_VALIDATED",
+      "review_note": "Answer computed from the play data shown in the video; the teaching value of the question still needs a coach look."
+    },
+    {
+      "id": "Q-UNIT-E2AL-012-EX04",
+      "level": "L2",
+      "concepts": [
+        "zone-3-2",
+        "zone-defense-principles"
+      ],
+      "competency": null,
+      "difficulty": 2,
+      "lessons": [
+        "E2AL-012"
+      ],
+      "type": "diagram",
+      "stem": "In this clip, which attacker finishes the play?",
+      "context": "Defending the Corners · E2AL-012 at 2:15",
+      "media": {
+        "kind": "svg",
+        "ref": "diagrams/E2AL-012_ex04_c4-wild.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "2",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        },
+        {
+          "id": "b",
+          "text": "4",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        },
+        {
+          "id": "c",
+          "text": "5",
+          "correct": true,
+          "why": "Shown in the animation at this moment."
+        }
+      ],
+      "explanation": "Play data for this clip: 2 passes to 4; 4 passes to 5; 4 dribbles 2.5 m; 5 moves 2.2 m without the ball; X5 rotates 4.1 m; X4 rotates 3.9 m; 5 finishes (layup).",
+      "source": "E2AL-012 master 2:15 (play \"c4-wild\" 0.6-5.42 s)",
+      "review": "AUTO_VALIDATED",
+      "review_note": "Answer computed from the play data shown in the video; the teaching value of the question still needs a coach look."
+    },
+    {
+      "id": "Q-UNIT-E2AL-012-EX05",
+      "level": "L2",
+      "concepts": [
+        "zone-3-2",
+        "zone-defense-principles"
+      ],
+      "competency": null,
+      "difficulty": 2,
+      "lessons": [
+        "E2AL-012"
+      ],
+      "type": "diagram",
+      "stem": "In this clip, which attacker finishes the play?",
+      "context": "Baseline & Short Corner · E2AL-012 at 2:52",
+      "media": {
+        "kind": "svg",
+        "ref": "diagrams/E2AL-012_ex05_c5-collapse.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "1",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        },
+        {
+          "id": "b",
+          "text": "2",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        },
+        {
+          "id": "c",
+          "text": "3",
+          "correct": true,
+          "why": "Shown in the animation at this moment."
+        }
+      ],
+      "explanation": "Play data for this clip: 2 passes to 3; 2 dribbles 3.0 m; X2 rotates 2.7 m; X3 rotates 1.5 m; 3 finishes (shot).",
+      "source": "E2AL-012 master 2:52 (play \"c5-collapse\" 0.0-4.92 s)",
+      "review": "AUTO_VALIDATED",
+      "review_note": "Answer computed from the play data shown in the video; the teaching value of the question still needs a coach look."
+    },
+    {
+      "id": "Q-UNIT-E2AL-012-EX06",
+      "level": "L2",
+      "concepts": [
+        "zone-3-2",
+        "zone-defense-principles"
+      ],
+      "competency": null,
+      "difficulty": 2,
+      "lessons": [
+        "E2AL-012"
+      ],
+      "type": "diagram",
+      "stem": "In this clip, who receives the first pass?",
+      "context": "Defending the High Post · E2AL-012 at 3:17",
+      "media": {
+        "kind": "svg",
+        "ref": "diagrams/E2AL-012_ex06_c6-drive.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "1",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        },
+        {
+          "id": "b",
+          "text": "2",
+          "correct": true,
+          "why": "Shown in the animation at this moment."
+        },
+        {
+          "id": "c",
+          "text": "5",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        }
+      ],
+      "explanation": "Play data for this clip: 5 passes to 2; 5 dribbles 2.2 m; X1 rotates 4.5 m; X3 rotates 2.8 m.",
+      "source": "E2AL-012 master 3:17 (play \"c6-drive\" 3.5-6.48 s)",
+      "review": "AUTO_VALIDATED",
+      "review_note": "Answer computed from the play data shown in the video; the teaching value of the question still needs a coach look."
+    },
+    {
+      "id": "Q-UNIT-E2AL-012-EX07",
+      "level": "L2",
+      "concepts": [
+        "zone-3-2",
+        "zone-defense-principles"
+      ],
+      "competency": null,
+      "difficulty": 2,
+      "lessons": [
+        "E2AL-012"
+      ],
+      "type": "diagram",
+      "stem": "In this clip, which attacker finishes the play?",
+      "context": "Defending Overloads · E2AL-012 at 3:46",
+      "media": {
+        "kind": "svg",
+        "ref": "diagrams/E2AL-012_ex07_c7-bad.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "2",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        },
+        {
+          "id": "b",
+          "text": "4",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        },
+        {
+          "id": "c",
+          "text": "5",
+          "correct": true,
+          "why": "Shown in the animation at this moment."
+        }
+      ],
+      "explanation": "Play data for this clip: 2 passes to 4; 4 passes to 5; 5 dribbles 1.6 m; X2 rotates 3.4 m; X5 rotates 2.7 m; 5 finishes (layup).",
+      "source": "E2AL-012 master 3:46 (play \"c7-bad\" 0.7-6.3 s)",
+      "review": "AUTO_VALIDATED",
+      "review_note": "Answer computed from the play data shown in the video; the teaching value of the question still needs a coach look."
+    },
+    {
+      "id": "Q-UNIT-E2AL-012-EX08",
+      "level": "L2",
+      "concepts": [
+        "zone-3-2",
+        "zone-defense-principles"
+      ],
+      "competency": null,
+      "difficulty": 2,
+      "lessons": [
+        "E2AL-012"
+      ],
+      "type": "diagram",
+      "stem": "In this clip, which attacker finishes the play?",
+      "context": "Ball Reversal & Weak Side · E2AL-012 at 4:02",
+      "media": {
+        "kind": "svg",
+        "ref": "diagrams/E2AL-012_ex08_c8-slow.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "1",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        },
+        {
+          "id": "b",
+          "text": "2",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        },
+        {
+          "id": "c",
+          "text": "3",
+          "correct": true,
+          "why": "Shown in the animation at this moment."
+        }
+      ],
+      "explanation": "Play data for this clip: 2 passes to 1; 1 passes to 3; X1 rotates 3.7 m; X3 rotates 3.4 m; 3 finishes (shot).",
+      "source": "E2AL-012 master 4:02 (play \"c8-slow\" 0.4-5.04 s)",
+      "review": "AUTO_VALIDATED",
+      "review_note": "Answer computed from the play data shown in the video; the teaching value of the question still needs a coach look."
+    },
+    {
+      "id": "Q-UNIT-E2AL-012-EX09",
+      "level": "L2",
+      "concepts": [
+        "zone-3-2",
+        "zone-defense-principles"
+      ],
+      "competency": null,
+      "difficulty": 2,
+      "lessons": [
+        "E2AL-012"
+      ],
+      "type": "diagram",
+      "stem": "In this clip, who receives the first pass?",
+      "context": "Defensive Rebounding · E2AL-012 at 4:36",
+      "media": {
+        "kind": "svg",
+        "ref": "diagrams/E2AL-012_ex09_c9-reb.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "X1",
+          "correct": true,
+          "why": "Shown in the animation at this moment."
+        },
+        {
+          "id": "b",
+          "text": "X2",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        },
+        {
+          "id": "c",
+          "text": "X3",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        }
+      ],
+      "explanation": "Play data for this clip: X2 passes to X1; 5 moves 4.1 m without the ball; 2 moves 3.8 m without the ball; X1 rotates 5.5 m.",
+      "source": "E2AL-012 master 4:36 (play \"c9-reb\" 2.6-6.52 s)",
+      "review": "AUTO_VALIDATED",
+      "review_note": "Answer computed from the play data shown in the video; the teaching value of the question still needs a coach look."
+    },
+    {
+      "id": "Q-UNIT-E2AL-012-EX10",
+      "level": "L2",
+      "concepts": [
+        "zone-3-2",
+        "zone-defense-principles"
+      ],
+      "competency": null,
+      "difficulty": 2,
+      "lessons": [
+        "E2AL-012"
+      ],
+      "type": "diagram",
+      "stem": "In this clip, who receives the first pass?",
+      "context": "3-2 vs 2-3 · E2AL-012 at 4:50",
+      "media": {
+        "kind": "svg",
+        "ref": "diagrams/E2AL-012_ex10_c10-32.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "1",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        },
+        {
+          "id": "b",
+          "text": "2",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        },
+        {
+          "id": "c",
+          "text": "4",
+          "correct": true,
+          "why": "Shown in the animation at this moment."
+        }
+      ],
+      "explanation": "Play data for this clip: 2 passes to 4; X2 rotates 3.4 m; X5 rotates 3.2 m.",
+      "source": "E2AL-012 master 4:50 (play \"c10-32\" 3.84-6.33 s)",
+      "review": "AUTO_VALIDATED",
+      "review_note": "Answer computed from the play data shown in the video; the teaching value of the question still needs a coach look."
+    },
+    {
+      "id": "Q-UNIT-E2AL-012-EX11",
+      "level": "L2",
+      "concepts": [
+        "zone-3-2",
+        "zone-defense-principles"
+      ],
+      "competency": null,
+      "difficulty": 2,
+      "lessons": [
+        "E2AL-012"
+      ],
+      "type": "diagram",
+      "stem": "In this clip, which attacker finishes the play?",
+      "context": "Common Mistakes · E2AL-012 at 5:35",
+      "media": {
+        "kind": "svg",
+        "ref": "diagrams/E2AL-012_ex11_m-double.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "2",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        },
+        {
+          "id": "b",
+          "text": "4",
+          "correct": true,
+          "why": "Shown in the animation at this moment."
+        },
+        {
+          "id": "c",
+          "text": "5",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        }
+      ],
+      "explanation": "Play data for this clip: 2 passes to 4; 4 moves 3.3 m without the ball; 5 moves 2.5 m without the ball; X4 rotates 2.7 m; 4 finishes (layup).",
+      "source": "E2AL-012 master 5:35 (play \"m-double\" 2.01-4.55 s)",
+      "review": "AUTO_VALIDATED",
+      "review_note": "Answer computed from the play data shown in the video; the teaching value of the question still needs a coach look."
+    },
+    {
+      "id": "Q-UNIT-E2AL-012-EX12",
+      "level": "L2",
+      "concepts": [
+        "zone-3-2",
+        "zone-defense-principles"
+      ],
+      "competency": null,
+      "difficulty": 2,
+      "lessons": [
+        "E2AL-012"
+      ],
+      "type": "diagram",
+      "stem": "In this clip, which attacker finishes the play?",
+      "context": "Complete Game Situations · E2AL-012 at 7:13",
+      "media": {
+        "kind": "svg",
+        "ref": "diagrams/E2AL-012_ex12_g3-good.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "1",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        },
+        {
+          "id": "b",
+          "text": "2",
+          "correct": true,
+          "why": "Shown in the animation at this moment."
+        },
+        {
+          "id": "c",
+          "text": "3",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        }
+      ],
+      "explanation": "Play data for this clip: 1 passes to 2; 2 passes to 4; 4 passes to 2; 5 moves 6.9 m without the ball; 3 moves 2.9 m without the ball; X4 rotates 3.3 m; X2 rotates 2.8 m; 2 finishes (shot).",
+      "source": "E2AL-012 master 7:13 (play \"g3-good\" 0.0-9.6 s)",
+      "review": "AUTO_VALIDATED",
+      "review_note": "Answer computed from the play data shown in the video; the teaching value of the question still needs a coach look."
+    },
+    {
+      "id": "Q-UNIT-E2AL-012-M01",
+      "level": "L2",
+      "concepts": [
+        "zone-3-2",
+        "zone-defense-principles"
+      ],
+      "competency": null,
+      "difficulty": 3,
+      "lessons": [
+        "E2AL-012"
+      ],
+      "type": "error_spot",
+      "stem": "MISTAKE #1 (5:18): what goes wrong?",
+      "context": "Common Mistakes",
+      "media": {
+        "kind": "none",
+        "ref": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "A FREE BASELINE DRIVE",
+          "correct": false,
+          "why": "This caption belongs to another mistake of the lesson."
+        },
+        {
+          "id": "b",
+          "text": "AN EMPTY CORNER",
+          "correct": false,
+          "why": "This caption belongs to another mistake of the lesson."
+        },
+        {
+          "id": "c",
+          "text": "STANDING STILL",
+          "correct": true,
+          "why": "Caption shown with this mistake in the video."
+        }
+      ],
+      "explanation": "MOVE ON THE PASS",
+      "source": "E2AL-012 master 5:18",
+      "review": "COACH_REVIEW",
+      "review_note": "Options are the video's own captions; a coach must confirm the wording teaches the mistake clearly."
+    },
+    {
+      "id": "Q-UNIT-E2AL-012-M02",
+      "level": "L2",
+      "concepts": [
+        "zone-3-2",
+        "zone-defense-principles"
+      ],
+      "competency": null,
+      "difficulty": 3,
+      "lessons": [
+        "E2AL-012"
+      ],
+      "type": "error_spot",
+      "stem": "MISTAKE #2 (5:23): what goes wrong?",
+      "context": "Common Mistakes",
+      "media": {
+        "kind": "none",
+        "ref": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "A FREE BASELINE DRIVE",
+          "correct": false,
+          "why": "This caption belongs to another mistake of the lesson."
+        },
+        {
+          "id": "b",
+          "text": "AN EMPTY CORNER",
+          "correct": true,
+          "why": "Caption shown with this mistake in the video."
+        },
+        {
+          "id": "c",
+          "text": "BOTH LOWS ON ONE PLAYER",
+          "correct": false,
+          "why": "This caption belongs to another mistake of the lesson."
+        }
+      ],
+      "explanation": "THE LOW DEFENDER TAKES IT",
+      "source": "E2AL-012 master 5:23",
+      "review": "COACH_REVIEW",
+      "review_note": "Options are the video's own captions; a coach must confirm the wording teaches the mistake clearly."
+    },
+    {
+      "id": "Q-UNIT-E2AL-012-M03",
+      "level": "L2",
+      "concepts": [
+        "zone-3-2",
+        "zone-defense-principles"
+      ],
+      "competency": null,
+      "difficulty": 3,
+      "lessons": [
+        "E2AL-012"
+      ],
+      "type": "error_spot",
+      "stem": "MISTAKE #3 (5:29): what goes wrong?",
+      "context": "Common Mistakes",
+      "media": {
+        "kind": "none",
+        "ref": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "A FREE BASELINE DRIVE",
+          "correct": true,
+          "why": "Caption shown with this mistake in the video."
+        },
+        {
+          "id": "b",
+          "text": "BOTH LOWS ON ONE PLAYER",
+          "correct": false,
+          "why": "This caption belongs to another mistake of the lesson."
+        },
+        {
+          "id": "c",
+          "text": "LOSING THE POST",
+          "correct": false,
+          "why": "This caption belongs to another mistake of the lesson."
+        }
+      ],
+      "explanation": "TAKE THE BASELINE AWAY",
+      "source": "E2AL-012 master 5:29",
+      "review": "COACH_REVIEW",
+      "review_note": "Options are the video's own captions; a coach must confirm the wording teaches the mistake clearly."
+    },
+    {
+      "id": "Q-UNIT-E2AL-012-M04",
+      "level": "L2",
+      "concepts": [
+        "zone-3-2",
+        "zone-defense-principles"
+      ],
+      "competency": null,
+      "difficulty": 3,
+      "lessons": [
+        "E2AL-012"
+      ],
+      "type": "error_spot",
+      "stem": "MISTAKE #4 (5:35): what goes wrong?",
+      "context": "Common Mistakes",
+      "media": {
+        "kind": "none",
+        "ref": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "AN OPEN HIGH POST",
+          "correct": false,
+          "why": "This caption belongs to another mistake of the lesson."
+        },
+        {
+          "id": "b",
+          "text": "BOTH LOWS ON ONE PLAYER",
+          "correct": true,
+          "why": "Caption shown with this mistake in the video."
+        },
+        {
+          "id": "c",
+          "text": "LOSING THE POST",
+          "correct": false,
+          "why": "This caption belongs to another mistake of the lesson."
+        }
+      ],
+      "explanation": "ONE GOES · ONE STAYS",
+      "source": "E2AL-012 master 5:35",
+      "review": "COACH_REVIEW",
+      "review_note": "Options are the video's own captions; a coach must confirm the wording teaches the mistake clearly."
+    },
+    {
+      "id": "Q-UNIT-E2AL-012-M05",
+      "level": "L2",
+      "concepts": [
+        "zone-3-2",
+        "zone-defense-principles"
+      ],
+      "competency": null,
+      "difficulty": 3,
+      "lessons": [
+        "E2AL-012"
+      ],
+      "type": "error_spot",
+      "stem": "MISTAKE #5 (5:42): what goes wrong?",
+      "context": "Common Mistakes",
+      "media": {
+        "kind": "none",
+        "ref": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "AN OPEN HIGH POST",
+          "correct": false,
+          "why": "This caption belongs to another mistake of the lesson."
+        },
+        {
+          "id": "b",
+          "text": "LOSING THE POST",
+          "correct": true,
+          "why": "Caption shown with this mistake in the video."
+        },
+        {
+          "id": "c",
+          "text": "SLOW HELP",
+          "correct": false,
+          "why": "This caption belongs to another mistake of the lesson."
+        }
+      ],
+      "explanation": "SEE BALL AND PLAYER",
+      "source": "E2AL-012 master 5:42",
+      "review": "COACH_REVIEW",
+      "review_note": "Options are the video's own captions; a coach must confirm the wording teaches the mistake clearly."
+    },
+    {
+      "id": "Q-UNIT-E2AL-012-M06",
+      "level": "L2",
+      "concepts": [
+        "zone-3-2",
+        "zone-defense-principles"
+      ],
+      "competency": null,
+      "difficulty": 3,
+      "lessons": [
+        "E2AL-012"
+      ],
+      "type": "error_spot",
+      "stem": "MISTAKE #6 (5:48): what goes wrong?",
+      "context": "Common Mistakes",
+      "media": {
+        "kind": "none",
+        "ref": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "AN OPEN HIGH POST",
+          "correct": true,
+          "why": "Caption shown with this mistake in the video."
+        },
+        {
+          "id": "b",
+          "text": "OVERPLAYING THE PERIMETER",
+          "correct": false,
+          "why": "This caption belongs to another mistake of the lesson."
+        },
+        {
+          "id": "c",
+          "text": "SLOW HELP",
+          "correct": false,
+          "why": "This caption belongs to another mistake of the lesson."
+        }
+      ],
+      "explanation": "X1 DROPS",
+      "source": "E2AL-012 master 5:48",
+      "review": "COACH_REVIEW",
+      "review_note": "Options are the video's own captions; a coach must confirm the wording teaches the mistake clearly."
+    },
+    {
+      "id": "Q-UNIT-E2AL-012-M07",
+      "level": "L2",
+      "concepts": [
+        "zone-3-2",
+        "zone-defense-principles"
+      ],
+      "competency": null,
+      "difficulty": 3,
+      "lessons": [
+        "E2AL-012"
+      ],
+      "type": "error_spot",
+      "stem": "MISTAKE #7 (5:54): what goes wrong?",
+      "context": "Common Mistakes",
+      "media": {
+        "kind": "none",
+        "ref": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "OVERPLAYING THE PERIMETER",
+          "correct": false,
+          "why": "This caption belongs to another mistake of the lesson."
+        },
+        {
+          "id": "b",
+          "text": "SLOW HELP",
+          "correct": true,
+          "why": "Caption shown with this mistake in the video."
+        },
+        {
+          "id": "c",
+          "text": "WILD CLOSEOUTS",
+          "correct": false,
+          "why": "This caption belongs to another mistake of the lesson."
+        }
+      ],
+      "explanation": "LEAVE ON THE PASS",
+      "source": "E2AL-012 master 5:54",
+      "review": "COACH_REVIEW",
+      "review_note": "Options are the video's own captions; a coach must confirm the wording teaches the mistake clearly."
+    },
+    {
+      "id": "Q-UNIT-E2AL-012-M08",
+      "level": "L2",
+      "concepts": [
+        "zone-3-2",
+        "zone-defense-principles"
+      ],
+      "competency": null,
+      "difficulty": 3,
+      "lessons": [
+        "E2AL-012"
+      ],
+      "type": "error_spot",
+      "stem": "MISTAKE #8 (6:00): what goes wrong?",
+      "context": "Common Mistakes",
+      "media": {
+        "kind": "none",
+        "ref": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "OVERPLAYING THE PERIMETER",
+          "correct": true,
+          "why": "Caption shown with this mistake in the video."
+        },
+        {
+          "id": "b",
+          "text": "SILENCE",
+          "correct": false,
+          "why": "This caption belongs to another mistake of the lesson."
+        },
+        {
+          "id": "c",
+          "text": "WILD CLOSEOUTS",
+          "correct": false,
+          "why": "This caption belongs to another mistake of the lesson."
+        }
+      ],
+      "explanation": "KEEP THE RIM COVERED",
+      "source": "E2AL-012 master 6:00",
+      "review": "COACH_REVIEW",
+      "review_note": "Options are the video's own captions; a coach must confirm the wording teaches the mistake clearly."
+    },
+    {
+      "id": "Q-UNIT-E2AL-012-M09",
+      "level": "L2",
+      "concepts": [
+        "zone-3-2",
+        "zone-defense-principles"
+      ],
+      "competency": null,
+      "difficulty": 3,
+      "lessons": [
+        "E2AL-012"
+      ],
+      "type": "error_spot",
+      "stem": "MISTAKE #9 (6:06): what goes wrong?",
+      "context": "Common Mistakes",
+      "media": {
+        "kind": "none",
+        "ref": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "NO BOX-OUT",
+          "correct": false,
+          "why": "This caption belongs to another mistake of the lesson."
+        },
+        {
+          "id": "b",
+          "text": "SILENCE",
+          "correct": false,
+          "why": "This caption belongs to another mistake of the lesson."
+        },
+        {
+          "id": "c",
+          "text": "WILD CLOSEOUTS",
+          "correct": true,
+          "why": "Caption shown with this mistake in the video."
+        }
+      ],
+      "explanation": "SHORT STEPS",
+      "source": "E2AL-012 master 6:06",
+      "review": "COACH_REVIEW",
+      "review_note": "Options are the video's own captions; a coach must confirm the wording teaches the mistake clearly."
+    },
+    {
+      "id": "Q-UNIT-E2AL-012-M10",
+      "level": "L2",
+      "concepts": [
+        "zone-3-2",
+        "zone-defense-principles"
+      ],
+      "competency": null,
+      "difficulty": 3,
+      "lessons": [
+        "E2AL-012"
+      ],
+      "type": "error_spot",
+      "stem": "MISTAKE #10 (6:11): what goes wrong?",
+      "context": "Common Mistakes",
+      "media": {
+        "kind": "none",
+        "ref": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "NO BOX-OUT",
+          "correct": false,
+          "why": "This caption belongs to another mistake of the lesson."
+        },
+        {
+          "id": "b",
+          "text": "SILENCE",
+          "correct": true,
+          "why": "Caption shown with this mistake in the video."
+        },
+        {
+          "id": "c",
+          "text": "STANDING STILL",
+          "correct": false,
+          "why": "This caption belongs to another mistake of the lesson."
+        }
+      ],
+      "explanation": "CALL EVERY ROTATION",
+      "source": "E2AL-012 master 6:11",
+      "review": "COACH_REVIEW",
+      "review_note": "Options are the video's own captions; a coach must confirm the wording teaches the mistake clearly."
+    },
+    {
+      "id": "Q-UNIT-E2AL-012-M11",
+      "level": "L2",
+      "concepts": [
+        "zone-3-2",
+        "zone-defense-principles"
+      ],
+      "competency": null,
+      "difficulty": 3,
+      "lessons": [
+        "E2AL-012"
+      ],
+      "type": "error_spot",
+      "stem": "MISTAKE #11 (6:17): what goes wrong?",
+      "context": "Common Mistakes",
+      "media": {
+        "kind": "none",
+        "ref": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "AN EMPTY CORNER",
+          "correct": false,
+          "why": "This caption belongs to another mistake of the lesson."
+        },
+        {
+          "id": "b",
+          "text": "NO BOX-OUT",
+          "correct": true,
+          "why": "Caption shown with this mistake in the video."
+        },
+        {
+          "id": "c",
+          "text": "STANDING STILL",
+          "correct": false,
+          "why": "This caption belongs to another mistake of the lesson."
+        }
+      ],
+      "explanation": "FIND A BODY",
+      "source": "E2AL-012 master 6:17",
+      "review": "COACH_REVIEW",
+      "review_note": "Options are the video's own captions; a coach must confirm the wording teaches the mistake clearly."
+    }
+  ],
+  "related_lessons": [
+    "E2AL-002",
+    "E2AL-008",
+    "E2AL-013",
+    "E2AL-043"
+  ],
+  "catalog_item": {
+    "id": "E2AL-012",
+    "title": "The 3-2 Zone Defense",
+    "description": "Masterclass: Understanding the 3-2 Zone, Individual Responsibilities, Positioning & Ball Movement, Defending the Corners, Baseline & Short Corner.",
+    "category": "E",
+    "level": "L2",
+    "duration_s": 461.9,
+    "language": "en",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-012_3-2_ZONE_DEFENSE/E2AL-012_thumbnail_1920x1080.jpg",
+    "objectives": [
+      "Explain: Understanding the 3-2 Zone",
+      "Recognise and apply: Individual Responsibilities",
+      "Recognise and apply: Positioning & Ball Movement",
+      "Recognise and apply: Defending the Corners"
+    ],
+    "order": 38,
+    "related": [
+      "E2AL-002",
+      "E2AL-008",
+      "E2AL-013",
+      "E2AL-043"
+    ],
+    "resources": {
+      "unit": "docs/e2a-learn/automation/units/E2AL-012/unit.json",
+      "diagrams": [
+        "diagrams/E2AL-012_ex01_g1.svg",
+        "diagrams/E2AL-012_ex02_rot.svg",
+        "diagrams/E2AL-012_ex03_rot.svg",
+        "diagrams/E2AL-012_ex04_c4-wild.svg",
+        "diagrams/E2AL-012_ex05_c5-collapse.svg",
+        "diagrams/E2AL-012_ex06_c6-drive.svg",
+        "diagrams/E2AL-012_ex07_c7-bad.svg",
+        "diagrams/E2AL-012_ex08_c8-slow.svg",
+        "diagrams/E2AL-012_ex09_c9-reb.svg",
+        "diagrams/E2AL-012_ex10_c10-32.svg",
+        "diagrams/E2AL-012_ex11_m-double.svg",
+        "diagrams/E2AL-012_ex12_g3-good.svg"
+      ]
+    },
+    "questions": [
+      "Q-UNIT-E2AL-012-EX01",
+      "Q-UNIT-E2AL-012-EX02",
+      "Q-UNIT-E2AL-012-EX03",
+      "Q-UNIT-E2AL-012-EX04",
+      "Q-UNIT-E2AL-012-EX05",
+      "Q-UNIT-E2AL-012-EX06",
+      "Q-UNIT-E2AL-012-EX07",
+      "Q-UNIT-E2AL-012-EX08",
+      "Q-UNIT-E2AL-012-EX09",
+      "Q-UNIT-E2AL-012-EX10",
+      "Q-UNIT-E2AL-012-EX11",
+      "Q-UNIT-E2AL-012-EX12",
+      "Q-UNIT-E2AL-012-M01",
+      "Q-UNIT-E2AL-012-M02",
+      "Q-UNIT-E2AL-012-M03",
+      "Q-UNIT-E2AL-012-M04",
+      "Q-UNIT-E2AL-012-M05",
+      "Q-UNIT-E2AL-012-M06",
+      "Q-UNIT-E2AL-012-M07",
+      "Q-UNIT-E2AL-012-M08",
+      "Q-UNIT-E2AL-012-M09",
+      "Q-UNIT-E2AL-012-M10",
+      "Q-UNIT-E2AL-012-M11"
+    ],
+    "video_location": "/mnt/project-files/E2A_LEARN/E2AL-012_3-2_ZONE_DEFENSE/V4/E2AL-012_The-3-2-Zone-Defense_16x9_1080p_master_V4.mp4",
+    "publication_status": "UNPUBLISHED",
+    "access": "MEMBERS"
+  }
+}

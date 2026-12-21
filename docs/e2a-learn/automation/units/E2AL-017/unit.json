@@ -1,0 +1,1835 @@
+{
+  "schema": "e2a.learn.unit/v1",
+  "id": "E2AL-017",
+  "title": "The Read and React Offense",
+  "generated": "2026-12-21",
+  "status": "PENDING_HUMAN_REVIEW",
+  "status_note": "Built automatically from the props; texts are copied from the video, facts computed from play data. Tactical content REVIEW_REQUIRED (coach). Not approved for publication.",
+  "sources": {
+    "props": "017.json",
+    "video": "/mnt/project-files/E2A_LEARN/E2AL-017_READ_AND_REACT/V3/E2AL-017_read-and-react_V3.mp4",
+    "academy": "docs/e2a-learn/academy/academy.json (read from the V005 academy agent branch)"
+  },
+  "chapters": [
+    {
+      "n": 0,
+      "title": "Introduction",
+      "t": "0:00"
+    },
+    {
+      "n": 1,
+      "title": "Introduction",
+      "t": "0:12"
+    },
+    {
+      "n": 2,
+      "title": "Principles Versus Set Plays",
+      "t": "0:34"
+    },
+    {
+      "n": 3,
+      "title": "Starting with Correct Spacing",
+      "t": "1:25"
+    },
+    {
+      "n": 4,
+      "title": "Pass and Cut",
+      "t": "1:53"
+    },
+    {
+      "n": 5,
+      "title": "Filling Empty Spaces",
+      "t": "2:20"
+    },
+    {
+      "n": 6,
+      "title": "Reading Defensive Denial",
+      "t": "2:51"
+    },
+    {
+      "n": 7,
+      "title": "Reacting to Dribble Penetration",
+      "t": "3:19"
+    },
+    {
+      "n": 8,
+      "title": "Drive and Kick",
+      "t": "4:43"
+    },
+    {
+      "n": 9,
+      "title": "Extra Pass",
+      "t": "5:07"
+    },
+    {
+      "n": 10,
+      "title": "Combining Multiple Offensive Reads",
+      "t": "5:32"
+    },
+    {
+      "n": 11,
+      "title": "Common Mistakes",
+      "t": "6:17"
+    },
+    {
+      "n": 12,
+      "title": "Key Takeaways",
+      "t": "7:19"
+    }
+  ],
+  "summary": [
+    {
+      "chapter": "Introduction",
+      "t": "0:00",
+      "key_sentences": [
+        "The read and react offense.",
+        "No memorized play can predict every defense.",
+        "So we teach players to read, and to react."
+      ],
+      "on_screen": [
+        "This lesson: No play predicts every defense, Read the defense, React together"
+      ]
+    },
+    {
+      "chapter": "Introduction",
+      "t": "0:12",
+      "key_sentences": [
+        "In European basketball, coaches talk about basketball IQ.",
+        "It is not talent.",
+        "It is decision making."
+      ],
+      "on_screen": [
+        "EUROPEAN BASKETBALL: BASKETBALL IQ",
+        "NOT TALENT · DECISION MAKING",
+        "THE DEFENSE ALWAYS GIVES SOMETHING",
+        "SEE IT FIRST · TAKE IT",
+        "The plan: A simple five-out start, A system of reads"
+      ]
+    },
+    {
+      "chapter": "Principles Versus Set Plays",
+      "t": "0:34",
+      "key_sentences": [
+        "A set play tells every player where to go.",
+        "It works, until the defense takes the first option away.",
+        "Principles tell players what to do when the defense moves."
+      ],
+      "on_screen": [
+        "SET PLAY: EVERY PLAYER HAS A ROUTE",
+        "THE DEFENSE TAKES THE FIRST OPTION AWAY",
+        "WHAT TO DO WHEN THE DEFENSE MOVES",
+        "SAME START · DIFFERENT ANSWERS",
+        "WING DENIED → BACKDOOR CUT",
+        "DEFENDER RELAXES → GIVE AND GO"
+      ]
+    },
+    {
+      "chapter": "Starting with Correct Spacing",
+      "t": "1:25",
+      "key_sentences": [
+        "Everything starts with correct spacing.",
+        "Five players on the perimeter, four to five meters apart.",
+        "Two wings, two corners, and the ball at the top."
+      ],
+      "on_screen": [
+        "FIVE ON THE PERIMETER · 4–5 M APART (teaching default: adjust to your players)",
+        "TWO WINGS · TWO CORNERS · BALL ON TOP",
+        "AN EMPTY PAINT FOR DRIVES AND CUTS",
+        "THE BALL MOVES, THE SPACING FOLLOWS",
+        "KEEP A PASSING LINE",
+        "GOOD SPACING: EVERY HELPER TRAVELS FURTHER (live distance from the play)"
+      ]
+    },
+    {
+      "chapter": "Pass and Cut",
+      "t": "1:53",
+      "key_sentences": [
+        "Pass and cut.",
+        "The first rule: after a pass, you move.",
+        "The guard passes to the wing."
+      ],
+      "on_screen": [
+        "RULE 1: AFTER A PASS, YOU MOVE",
+        "HIS DEFENDER TURNS HIS HEAD TO THE BALL",
+        "THAT IS THE MOMENT: CUT IN FRONT",
+        "THE RETURN PASS ARRIVES ON TIME",
+        "CUT ON THE PASS, NOT BEFORE",
+        "TIMING CREATES THE ADVANTAGE"
+      ]
+    },
+    {
+      "chapter": "Filling Empty Spaces",
+      "t": "2:20",
+      "key_sentences": [
+        "Filling empty spaces.",
+        "Every cut leaves a hole, and a teammate fills it.",
+        "This time, the defender jumps to the ball."
+      ],
+      "on_screen": [
+        "EVERY CUT LEAVES A HOLE · A TEAMMATE FILLS IT",
+        "THE DEFENDER JUMPS",
+        "CUT THROUGH · CLEAR TO THE WEAK-SIDE CORNER",
+        "CORNER → WING",
+        "WING → TOP",
+        "FIVE-OUT AGAIN"
+      ]
+    },
+    {
+      "chapter": "Reading Defensive Denial",
+      "t": "2:51",
+      "key_sentences": [
+        "Reading defensive denial.",
+        "The defender overplays the passing lane, his hand in the line.",
+        "Do not fight for the ball."
+      ],
+      "on_screen": [
+        "HAND IN THE PASSING LANE",
+        "DON'T FIGHT IT · ONE STEP UP",
+        "THEN CUT HARD BEHIND HIM",
+        "PASSER READS IT",
+        "BOUNCE PASS AWAY FROM THE DEFENDER",
+        "THE CORNER STAYS DEEP · HIS DEFENDER CANNOT HELP"
+      ]
+    },
+    {
+      "chapter": "Reacting to Dribble Penetration",
+      "t": "3:19",
+      "key_sentences": [
+        "Reacting to dribble penetration.",
+        "When the ball goes to the rim, everybody moves.",
+        "The ball-side wing slides down, into the helper's blind spot."
+      ],
+      "on_screen": [
+        "THE BALL GOES TO THE RIM · EVERYBODY MOVES",
+        "BALL-SIDE WING: SLIDE DOWN INTO THE HELPER'S BLIND SPOT",
+        "WEAK-SIDE WING: TO THE TOP · SAFETY OUTLET",
+        "CORNERS: WIDE AND DEEP",
+        "THEIR DEFENDERS MUST CHOOSE: HELP OR STAY HOME",
+        "NOBODY HELPS → THE DRIVER FINISHES"
+      ]
+    },
+    {
+      "chapter": "Drive and Kick",
+      "t": "4:43",
+      "key_sentences": [
+        "Drive and kick.",
+        "The drive pulls a defender out of position.",
+        "The wing's defender helps."
+      ],
+      "on_screen": [
+        "THE DRIVE PULLS A DEFENDER OUT OF POSITION",
+        "WING DEFENDER HELPS",
+        "KICK IT OUT BEFORE YOU ARE STOPPED",
+        "THE SHOOTER IS ALREADY SET · FEET BEHIND THE LINE",
+        "THE CLOSEOUT IS LATE · CATCH AND SHOOT"
+      ]
+    },
+    {
+      "chapter": "Extra Pass",
+      "t": "5:07",
+      "key_sentences": [
+        "The extra pass.",
+        "A good shot can become a great shot.",
+        "This time, the defense rotates."
+      ],
+      "on_screen": [
+        "A GOOD SHOT CAN BECOME A GREAT SHOT",
+        "THE CORNER DEFENDER CLOSES OUT TO THE WING",
+        "CORNER LEFT OPEN",
+        "ONE MORE PASS · OPEN SHOT",
+        "Shot quality: Drive → help, Kick → rotation, Extra pass → open shot, Make the defense run one more time"
+      ]
+    },
+    {
+      "chapter": "Combining Multiple Offensive Reads",
+      "t": "5:32",
+      "key_sentences": [
+        "Combining reads.",
+        "One possession, several decisions, at game speed.",
+        "Pass to the wing."
+      ],
+      "on_screen": [
+        "Nobody called a play: 1  Jumps to the ball → cut through, 2  Empty spots → fill, 3  Help → kick-out, 4  Rotation → extra pass, Five players, one read"
+      ]
+    },
+    {
+      "chapter": "Common Mistakes",
+      "t": "6:17",
+      "key_sentences": [
+        "Common mistakes.",
+        "Moving without purpose.",
+        "The weak-side wing drifts into the lane, and brings his defender."
+      ],
+      "on_screen": [
+        "MOVING WITHOUT PURPOSE",
+        "STAY IN YOUR SPACE: THE KICK-OUT IS OPEN",
+        "CUTTING INTO AN OCCUPIED SPACE",
+        "CUT TO THE EMPTY SPACE · TEAMMATES FILL",
+        "POOR TIMING: THE CUT COMES TOO EARLY",
+        "CUT WHEN THE PASSER CAN SEE YOU"
+      ]
+    },
+    {
+      "chapter": "Key Takeaways",
+      "t": "7:19",
+      "key_sentences": [
+        "Space the floor.",
+        "Pass and cut.",
+        "Fill the empty spot."
+      ],
+      "on_screen": []
+    }
+  ],
+  "key_concepts": [
+    {
+      "id": "spacing-drive-kick",
+      "name": "Spacing and drive-kick",
+      "key_points": [
+        "Four to five metres between attackers, corners filled",
+        "Off-ball players move into clear passing lines when the ball is driven",
+        "Relocate into the defender's blind side when he turns his head",
+        "Do not move when you already have an open window"
+      ]
+    },
+    {
+      "id": "off-ball-cuts",
+      "name": "Off-ball movement and cutting",
+      "key_points": [
+        "Cut with purpose and timing, not constantly",
+        "Backdoor when the defender overplays",
+        "Use the V-cut to get open on the perimeter",
+        "Fill the spot a cutter leaves"
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "closeout",
+      "term": "Closeout",
+      "definition": "Running from help to a player who catches the ball: sprint, then short chopping steps, high hand, under control, so the shot is contested and the drive is contained.",
+      "status": "REVIEW_REQUIRED (coach)",
+      "evidence": "said in narration"
+    },
+    {
+      "id": "help-side",
+      "term": "Help side / weak side",
+      "definition": "The half of the floor away from the ball. Weak-side defenders sink toward the middle to help; weak-side attackers relocate and cut.",
+      "status": "REVIEW_REQUIRED (coach)",
+      "evidence": "linked to episode"
+    },
+    {
+      "id": "ball-side",
+      "term": "Ball side / strong side",
+      "definition": "The half of the floor where the ball is. Zone and man defenders shift toward it; the offense loads or empties it to create advantages.",
+      "status": "REVIEW_REQUIRED (coach)",
+      "evidence": "linked to episode"
+    },
+    {
+      "id": "rotation",
+      "term": "Rotation",
+      "definition": "The chain of defensive movements after help: each defender takes the next most dangerous player so that the helper's man is covered.",
+      "status": "REVIEW_REQUIRED (coach)",
+      "evidence": "linked to episode"
+    },
+    {
+      "id": "denial",
+      "term": "Denial",
+      "definition": "Off-ball defense that takes away the catch: a hand and foot in the passing lane, so the scorer never receives comfortably.",
+      "status": "REVIEW_REQUIRED (coach)",
+      "evidence": "said in narration"
+    },
+    {
+      "id": "corner",
+      "term": "Corner",
+      "definition": "The area where the baseline meets the sideline: the shortest three, and the best place to trap.",
+      "status": "REVIEW_REQUIRED (coach)",
+      "evidence": "said in narration"
+    },
+    {
+      "id": "wing",
+      "term": "Wing",
+      "definition": "The perimeter area on each side between the top of the key and the corner; also the player who occupies it.",
+      "status": "REVIEW_REQUIRED (coach)",
+      "evidence": "said in narration"
+    },
+    {
+      "id": "extra-pass",
+      "term": "Extra pass",
+      "definition": "One more pass from an open player to a teammate who is more open, usually after a closeout.",
+      "status": "REVIEW_REQUIRED (coach)",
+      "evidence": "said in narration"
+    },
+    {
+      "id": "drive-and-kick",
+      "term": "Drive and kick",
+      "definition": "Penetration that draws help, followed by a pass out to the open perimeter player.",
+      "status": "REVIEW_REQUIRED (coach)",
+      "evidence": "said in narration"
+    },
+    {
+      "id": "backdoor-cut",
+      "term": "Backdoor cut",
+      "definition": "A cut behind an overplaying defender toward the basket.",
+      "status": "REVIEW_REQUIRED (coach)",
+      "evidence": "linked to episode"
+    },
+    {
+      "id": "safety",
+      "term": "Safety",
+      "definition": "The player who stays back behind the play. In a press, the deepest defender, deeper than the deepest attacker so nothing goes over the top; on offense, the safety outlet behind a drive.",
+      "status": "REVIEW_REQUIRED (coach)",
+      "evidence": "said in narration"
+    },
+    {
+      "id": "outlet",
+      "term": "Outlet pass",
+      "definition": "The first pass after a defensive rebound or against pressure, to start the attack.",
+      "status": "REVIEW_REQUIRED (coach)",
+      "evidence": "linked to episode"
+    },
+    {
+      "id": "spacing",
+      "term": "Spacing",
+      "definition": "Distances between attackers (four to five metres) that keep driving lanes open and make one defender unable to guard two.",
+      "status": "REVIEW_REQUIRED (coach)",
+      "evidence": "said in narration"
+    }
+  ],
+  "examples": [
+    {
+      "id": "E2AL-017-EX01",
+      "chapter": "Introduction",
+      "master_time": "0:00",
+      "master_t": 0.0,
+      "play": "game",
+      "play_window": [
+        0.0,
+        8.4
+      ],
+      "full_court": false,
+      "verdict": null,
+      "what_happens": "1 passes to 2; 2 passes to 3; 3 passes to 5; 3 dribbles 4.9 m; 1 moves 10.5 m without the ball; 3 moves 4.9 m without the ball; X1 rotates 7.6 m; X3 rotates 3.4 m",
+      "diagram": "diagrams/E2AL-017_ex01_game.svg",
+      "facts": {
+        "passes": [
+          [
+            "O1",
+            "O2",
+            0.7
+          ],
+          [
+            "O2",
+            "O3",
+            4.89
+          ],
+          [
+            "O3",
+            "O5",
+            8.36
+          ]
+        ],
+        "dribbles": [
+          [
+            "O3",
+            5.98,
+            4.9
+          ]
+        ],
+        "cuts": [
+          [
+            "O1",
+            10.5
+          ],
+          [
+            "O3",
+            4.9
+          ],
+          [
+            "O5",
+            3.2
+          ]
+        ],
+        "rotations": [
+          [
+            "X1",
+            7.6
+          ],
+          [
+            "X2",
+            1.9
+          ],
+          [
+            "X3",
+            3.4
+          ],
+          [
+            "X4",
+            1.8
+          ],
+          [
+            "X5",
+            3.4
+          ]
+        ]
+      }
+    },
+    {
+      "id": "E2AL-017-EX02",
+      "chapter": "Introduction",
+      "master_time": "0:22",
+      "master_t": 22.27,
+      "play": "game",
+      "play_window": [
+        7.63,
+        11.78
+      ],
+      "full_court": false,
+      "verdict": null,
+      "what_happens": "3 passes to 5; 5 passes to 1; 3 dribbles 1.6 m; 2 moves 2.7 m without the ball; 3 moves 1.6 m without the ball; X5 rotates 5.2 m; X1 rotates 1.7 m; 1 finishes (shot)",
+      "diagram": "diagrams/E2AL-017_ex02_game.svg",
+      "facts": {
+        "passes": [
+          [
+            "O3",
+            "O5",
+            8.36
+          ],
+          [
+            "O5",
+            "O1",
+            9.7
+          ]
+        ],
+        "dribbles": [
+          [
+            "O3",
+            5.98,
+            1.6
+          ]
+        ],
+        "cuts": [
+          [
+            "O2",
+            2.7
+          ],
+          [
+            "O3",
+            1.6
+          ],
+          [
+            "O5",
+            1.6
+          ]
+        ],
+        "rotations": [
+          [
+            "X1",
+            1.7
+          ],
+          [
+            "X4",
+            1.6
+          ],
+          [
+            "X5",
+            5.2
+          ]
+        ],
+        "shots": [
+          [
+            "O1",
+            10.71,
+            "shot"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "E2AL-017-EX03",
+      "chapter": "Principles Versus Set Plays",
+      "master_time": "1:08",
+      "master_t": 68.75,
+      "play": "fill",
+      "play_window": [
+        0.0,
+        6.03
+      ],
+      "full_court": false,
+      "verdict": "ANSWER B",
+      "what_happens": "1 passes to 2; 2 passes to 3; 1 moves 10.2 m without the ball; 5 moves 5.9 m without the ball; X1 rotates 6.7 m; X5 rotates 3.7 m",
+      "diagram": "diagrams/E2AL-017_ex03_fill.svg",
+      "facts": {
+        "passes": [
+          [
+            "O1",
+            "O2",
+            0.7
+          ],
+          [
+            "O2",
+            "O3",
+            4.94
+          ]
+        ],
+        "cuts": [
+          [
+            "O1",
+            10.2
+          ],
+          [
+            "O3",
+            4.9
+          ],
+          [
+            "O5",
+            5.9
+          ]
+        ],
+        "rotations": [
+          [
+            "X1",
+            6.7
+          ],
+          [
+            "X3",
+            3.1
+          ],
+          [
+            "X5",
+            3.7
+          ]
+        ]
+      }
+    },
+    {
+      "id": "E2AL-017-EX04",
+      "chapter": "Starting with Correct Spacing",
+      "master_time": "1:42",
+      "master_t": 102.39,
+      "play": "al5",
+      "play_window": [
+        0.5,
+        6.18
+      ],
+      "full_court": false,
+      "verdict": null,
+      "what_happens": "1 passes to 2; 2 passes to 1",
+      "diagram": "diagrams/E2AL-017_ex04_al5.svg",
+      "facts": {
+        "passes": [
+          [
+            "O1",
+            "O2",
+            0.8
+          ],
+          [
+            "O2",
+            "O1",
+            2.64
+          ]
+        ]
+      }
+    },
+    {
+      "id": "E2AL-017-EX05",
+      "chapter": "Pass and Cut",
+      "master_time": "2:06",
+      "master_t": 126.73,
+      "play": "gng",
+      "play_window": [
+        1.47,
+        5.64
+      ],
+      "full_court": false,
+      "verdict": null,
+      "what_happens": "2 passes to 1; 1 moves 5.7 m without the ball; 3 moves 2.2 m without the ball; X1 rotates 4.7 m; 1 finishes (layup)",
+      "diagram": "diagrams/E2AL-017_ex05_gng.svg",
+      "facts": {
+        "passes": [
+          [
+            "O2",
+            "O1",
+            2.71
+          ]
+        ],
+        "cuts": [
+          [
+            "O1",
+            5.7
+          ],
+          [
+            "O3",
+            2.2
+          ]
+        ],
+        "rotations": [
+          [
+            "X1",
+            4.7
+          ]
+        ],
+        "shots": [
+          [
+            "O1",
+            4.94,
+            "layup"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "E2AL-017-EX06",
+      "chapter": "Filling Empty Spaces",
+      "master_time": "2:51",
+      "master_t": 171.19,
+      "play": "bd",
+      "play_window": [
+        0.0,
+        1.0
+      ],
+      "full_court": false,
+      "verdict": null,
+      "what_happens": "set-up / positions only",
+      "diagram": "diagrams/E2AL-017_ex06_bd.svg",
+      "facts": {}
+    },
+    {
+      "id": "E2AL-017-EX07",
+      "chapter": "Reading Defensive Denial",
+      "master_time": "3:13",
+      "master_t": 193.67,
+      "play": "bd",
+      "play_window": [
+        1.2,
+        4.28
+      ],
+      "full_court": false,
+      "verdict": null,
+      "what_happens": "1 passes to 2; 2 moves 5.3 m without the ball; X2 rotates 5.5 m; X5 rotates 2.7 m; 2 finishes (layup)",
+      "diagram": "diagrams/E2AL-017_ex07_bd.svg",
+      "facts": {
+        "passes": [
+          [
+            "O1",
+            "O2",
+            1.9
+          ]
+        ],
+        "cuts": [
+          [
+            "O2",
+            5.3
+          ]
+        ],
+        "rotations": [
+          [
+            "X2",
+            5.5
+          ],
+          [
+            "X5",
+            2.7
+          ]
+        ],
+        "shots": [
+          [
+            "O2",
+            3.58,
+            "layup"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "E2AL-017-EX08",
+      "chapter": "Reacting to Dribble Penetration",
+      "master_time": "4:07",
+      "master_t": 247.98,
+      "play": "exch",
+      "play_window": [
+        2.35,
+        5.22
+      ],
+      "full_court": false,
+      "verdict": null,
+      "what_happens": "1 passes to 2; 4 moves 2.9 m without the ball; 2 moves 2.3 m without the ball; X2 rotates 3.6 m; X4 rotates 2.2 m; 2 finishes (shot)",
+      "diagram": "diagrams/E2AL-017_ex08_exch.svg",
+      "facts": {
+        "passes": [
+          [
+            "O1",
+            "O2",
+            2.72
+          ]
+        ],
+        "cuts": [
+          [
+            "O2",
+            2.3
+          ],
+          [
+            "O4",
+            2.9
+          ]
+        ],
+        "rotations": [
+          [
+            "X2",
+            3.6
+          ],
+          [
+            "X4",
+            2.2
+          ]
+        ],
+        "shots": [
+          [
+            "O2",
+            4.0,
+            "shot"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "E2AL-017-EX09",
+      "chapter": "Drive and Kick",
+      "master_time": "5:07",
+      "master_t": 307.35,
+      "play": "drv-extra",
+      "play_window": [
+        0.0,
+        2.4
+      ],
+      "full_court": false,
+      "verdict": null,
+      "what_happens": "1 passes to 2; 1 dribbles 5.0 m; 1 moves 5.0 m without the ball; 3 moves 2.9 m without the ball; X1 rotates 3.2 m; X3 rotates 1.9 m",
+      "diagram": "diagrams/E2AL-017_ex09_drv-extra.svg",
+      "facts": {
+        "passes": [
+          [
+            "O1",
+            "O2",
+            2.4
+          ]
+        ],
+        "dribbles": [
+          [
+            "O1",
+            0.0,
+            5.0
+          ]
+        ],
+        "cuts": [
+          [
+            "O1",
+            5.0
+          ],
+          [
+            "O2",
+            2.8
+          ],
+          [
+            "O3",
+            2.9
+          ]
+        ],
+        "rotations": [
+          [
+            "X1",
+            3.2
+          ],
+          [
+            "X3",
+            1.9
+          ],
+          [
+            "X5",
+            1.7
+          ]
+        ]
+      }
+    },
+    {
+      "id": "E2AL-017-EX10",
+      "chapter": "Extra Pass",
+      "master_time": "5:20",
+      "master_t": 320.83,
+      "play": "drv-extra",
+      "play_window": [
+        3.43,
+        6.02
+      ],
+      "full_court": false,
+      "verdict": null,
+      "what_happens": "2 passes to 4; 1 moves 4.0 m without the ball; X2 rotates 4.9 m; 4 finishes (shot)",
+      "diagram": "diagrams/E2AL-017_ex10_drv-extra.svg",
+      "facts": {
+        "passes": [
+          [
+            "O2",
+            "O4",
+            3.73
+          ]
+        ],
+        "cuts": [
+          [
+            "O1",
+            4.0
+          ]
+        ],
+        "rotations": [
+          [
+            "X2",
+            4.9
+          ]
+        ],
+        "shots": [
+          [
+            "O4",
+            4.75,
+            "shot"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "E2AL-017-EX11",
+      "chapter": "Combining Multiple Offensive Reads",
+      "master_time": "5:59",
+      "master_t": 359.71,
+      "play": "game",
+      "play_window": [
+        5.98,
+        9.3
+      ],
+      "full_court": false,
+      "verdict": null,
+      "what_happens": "3 passes to 5; 3 dribbles 4.9 m; 3 moves 4.9 m without the ball; 2 moves 3.4 m without the ball; X3 rotates 3.0 m; X4 rotates 1.8 m",
+      "diagram": "diagrams/E2AL-017_ex11_game.svg",
+      "facts": {
+        "passes": [
+          [
+            "O3",
+            "O5",
+            8.36
+          ]
+        ],
+        "dribbles": [
+          [
+            "O3",
+            5.98,
+            4.9
+          ]
+        ],
+        "cuts": [
+          [
+            "O2",
+            3.4
+          ],
+          [
+            "O3",
+            4.9
+          ],
+          [
+            "O5",
+            2.8
+          ]
+        ],
+        "rotations": [
+          [
+            "X1",
+            1.5
+          ],
+          [
+            "X2",
+            1.7
+          ],
+          [
+            "X3",
+            3.0
+          ],
+          [
+            "X4",
+            1.8
+          ],
+          [
+            "X5",
+            1.6
+          ]
+        ]
+      }
+    },
+    {
+      "id": "E2AL-017-EX12",
+      "chapter": "Common Mistakes",
+      "master_time": "6:34",
+      "master_t": 394.89,
+      "play": "m-occupied",
+      "play_window": [
+        0.0,
+        5.04
+      ],
+      "full_court": false,
+      "verdict": "CORRECT EXECUTION",
+      "what_happens": "1 passes to 2; 1 moves 9.6 m without the ball; X1 rotates 6.0 m; X3 rotates 1.5 m",
+      "diagram": "diagrams/E2AL-017_ex12_m-occupied.svg",
+      "facts": {
+        "passes": [
+          [
+            "O1",
+            "O2",
+            0.7
+          ]
+        ],
+        "cuts": [
+          [
+            "O1",
+            9.6
+          ]
+        ],
+        "rotations": [
+          [
+            "X1",
+            6.0
+          ],
+          [
+            "X3",
+            1.5
+          ]
+        ]
+      }
+    }
+  ],
+  "common_mistakes": [
+    {
+      "n": 1,
+      "label": "MISTAKE #1",
+      "master_time": "6:22",
+      "chapter": "Common Mistakes",
+      "shown_text": "MOVING WITHOUT PURPOSE",
+      "right_way": true,
+      "fix_text": "STAY IN YOUR SPACE: THE KICK-OUT IS OPEN"
+    },
+    {
+      "n": 2,
+      "label": "MISTAKE #2",
+      "master_time": "6:34",
+      "chapter": "Common Mistakes",
+      "shown_text": "CUTTING INTO AN OCCUPIED SPACE",
+      "right_way": true,
+      "fix_text": "CUT TO THE EMPTY SPACE · TEAMMATES FILL"
+    },
+    {
+      "n": 3,
+      "label": "MISTAKE #3",
+      "master_time": "6:47",
+      "chapter": "Common Mistakes",
+      "shown_text": "POOR TIMING: THE CUT COMES TOO EARLY",
+      "right_way": true,
+      "fix_text": "CUT WHEN THE PASSER CAN SEE YOU"
+    },
+    {
+      "n": 4,
+      "label": "MISTAKE #4",
+      "master_time": "6:59",
+      "chapter": "Common Mistakes",
+      "shown_text": "FORCING THE FIRST SHOT",
+      "right_way": true,
+      "fix_text": "KICK IT OUT: A BETTER SHOT"
+    },
+    {
+      "n": 5,
+      "label": "MISTAKE #5",
+      "master_time": "7:08",
+      "chapter": "Common Mistakes",
+      "shown_text": "IGNORING THE DENIAL",
+      "right_way": true,
+      "fix_text": "READ IT: CUT BACKDOOR"
+    }
+  ],
+  "conclusions": [
+    "SPACE THE FLOOR",
+    "PASS AND CUT",
+    "FILL THE EMPTY SPOT",
+    "READ THE DENIAL",
+    "REACT TO EVERY DRIVE",
+    "MAKE THE EXTRA PASS",
+    "LET THE DEFENSE DECIDE"
+  ],
+  "questions": [
+    {
+      "id": "Q-UNIT-E2AL-017-EX01",
+      "level": "L1",
+      "concepts": [
+        "spacing-drive-kick",
+        "off-ball-cuts"
+      ],
+      "competency": null,
+      "difficulty": 2,
+      "lessons": [
+        "E2AL-017"
+      ],
+      "type": "diagram",
+      "stem": "In this clip, who receives the first pass?",
+      "context": "Introduction · E2AL-017 at 0:00",
+      "media": {
+        "kind": "svg",
+        "ref": "diagrams/E2AL-017_ex01_game.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "1",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        },
+        {
+          "id": "b",
+          "text": "2",
+          "correct": true,
+          "why": "Shown in the animation at this moment."
+        },
+        {
+          "id": "c",
+          "text": "3",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        }
+      ],
+      "explanation": "Play data for this clip: 1 passes to 2; 2 passes to 3; 3 passes to 5; 3 dribbles 4.9 m; 1 moves 10.5 m without the ball; 3 moves 4.9 m without the ball; X1 rotates 7.6 m; X3 rotates 3.4 m.",
+      "source": "E2AL-017 master 0:00 (play \"game\" 0.0-8.4 s)",
+      "review": "AUTO_VALIDATED",
+      "review_note": "Answer computed from the play data shown in the video; the teaching value of the question still needs a coach look."
+    },
+    {
+      "id": "Q-UNIT-E2AL-017-EX02",
+      "level": "L1",
+      "concepts": [
+        "spacing-drive-kick",
+        "off-ball-cuts"
+      ],
+      "competency": null,
+      "difficulty": 2,
+      "lessons": [
+        "E2AL-017"
+      ],
+      "type": "diagram",
+      "stem": "In this clip, which attacker finishes the play?",
+      "context": "Introduction · E2AL-017 at 0:22",
+      "media": {
+        "kind": "svg",
+        "ref": "diagrams/E2AL-017_ex02_game.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "1",
+          "correct": true,
+          "why": "Shown in the animation at this moment."
+        },
+        {
+          "id": "b",
+          "text": "2",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        },
+        {
+          "id": "c",
+          "text": "3",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        }
+      ],
+      "explanation": "Play data for this clip: 3 passes to 5; 5 passes to 1; 3 dribbles 1.6 m; 2 moves 2.7 m without the ball; 3 moves 1.6 m without the ball; X5 rotates 5.2 m; X1 rotates 1.7 m; 1 finishes (shot).",
+      "source": "E2AL-017 master 0:22 (play \"game\" 7.63-11.78 s)",
+      "review": "AUTO_VALIDATED",
+      "review_note": "Answer computed from the play data shown in the video; the teaching value of the question still needs a coach look."
+    },
+    {
+      "id": "Q-UNIT-E2AL-017-EX03",
+      "level": "L1",
+      "concepts": [
+        "spacing-drive-kick",
+        "off-ball-cuts"
+      ],
+      "competency": null,
+      "difficulty": 2,
+      "lessons": [
+        "E2AL-017"
+      ],
+      "type": "diagram",
+      "stem": "In this clip, who receives the first pass?",
+      "context": "Principles Versus Set Plays · E2AL-017 at 1:08",
+      "media": {
+        "kind": "svg",
+        "ref": "diagrams/E2AL-017_ex03_fill.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "1",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        },
+        {
+          "id": "b",
+          "text": "2",
+          "correct": true,
+          "why": "Shown in the animation at this moment."
+        },
+        {
+          "id": "c",
+          "text": "3",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        }
+      ],
+      "explanation": "Play data for this clip: 1 passes to 2; 2 passes to 3; 1 moves 10.2 m without the ball; 5 moves 5.9 m without the ball; X1 rotates 6.7 m; X5 rotates 3.7 m.",
+      "source": "E2AL-017 master 1:08 (play \"fill\" 0.0-6.03 s)",
+      "review": "AUTO_VALIDATED",
+      "review_note": "Answer computed from the play data shown in the video; the teaching value of the question still needs a coach look."
+    },
+    {
+      "id": "Q-UNIT-E2AL-017-EX04",
+      "level": "L1",
+      "concepts": [
+        "spacing-drive-kick",
+        "off-ball-cuts"
+      ],
+      "competency": null,
+      "difficulty": 2,
+      "lessons": [
+        "E2AL-017"
+      ],
+      "type": "diagram",
+      "stem": "In this clip, who receives the first pass?",
+      "context": "Starting with Correct Spacing · E2AL-017 at 1:42",
+      "media": {
+        "kind": "svg",
+        "ref": "diagrams/E2AL-017_ex04_al5.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "1",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        },
+        {
+          "id": "b",
+          "text": "2",
+          "correct": true,
+          "why": "Shown in the animation at this moment."
+        },
+        {
+          "id": "c",
+          "text": "3",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        }
+      ],
+      "explanation": "Play data for this clip: 1 passes to 2; 2 passes to 1.",
+      "source": "E2AL-017 master 1:42 (play \"al5\" 0.5-6.18 s)",
+      "review": "AUTO_VALIDATED",
+      "review_note": "Answer computed from the play data shown in the video; the teaching value of the question still needs a coach look."
+    },
+    {
+      "id": "Q-UNIT-E2AL-017-EX05",
+      "level": "L1",
+      "concepts": [
+        "spacing-drive-kick",
+        "off-ball-cuts"
+      ],
+      "competency": null,
+      "difficulty": 2,
+      "lessons": [
+        "E2AL-017"
+      ],
+      "type": "diagram",
+      "stem": "In this clip, which attacker finishes the play?",
+      "context": "Pass and Cut · E2AL-017 at 2:06",
+      "media": {
+        "kind": "svg",
+        "ref": "diagrams/E2AL-017_ex05_gng.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "1",
+          "correct": true,
+          "why": "Shown in the animation at this moment."
+        },
+        {
+          "id": "b",
+          "text": "2",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        },
+        {
+          "id": "c",
+          "text": "3",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        }
+      ],
+      "explanation": "Play data for this clip: 2 passes to 1; 1 moves 5.7 m without the ball; 3 moves 2.2 m without the ball; X1 rotates 4.7 m; 1 finishes (layup).",
+      "source": "E2AL-017 master 2:06 (play \"gng\" 1.47-5.64 s)",
+      "review": "AUTO_VALIDATED",
+      "review_note": "Answer computed from the play data shown in the video; the teaching value of the question still needs a coach look."
+    },
+    {
+      "id": "Q-UNIT-E2AL-017-EX07",
+      "level": "L1",
+      "concepts": [
+        "spacing-drive-kick",
+        "off-ball-cuts"
+      ],
+      "competency": null,
+      "difficulty": 2,
+      "lessons": [
+        "E2AL-017"
+      ],
+      "type": "diagram",
+      "stem": "In this clip, which attacker finishes the play?",
+      "context": "Reading Defensive Denial · E2AL-017 at 3:13",
+      "media": {
+        "kind": "svg",
+        "ref": "diagrams/E2AL-017_ex07_bd.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "1",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        },
+        {
+          "id": "b",
+          "text": "2",
+          "correct": true,
+          "why": "Shown in the animation at this moment."
+        },
+        {
+          "id": "c",
+          "text": "3",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        }
+      ],
+      "explanation": "Play data for this clip: 1 passes to 2; 2 moves 5.3 m without the ball; X2 rotates 5.5 m; X5 rotates 2.7 m; 2 finishes (layup).",
+      "source": "E2AL-017 master 3:13 (play \"bd\" 1.2-4.28 s)",
+      "review": "AUTO_VALIDATED",
+      "review_note": "Answer computed from the play data shown in the video; the teaching value of the question still needs a coach look."
+    },
+    {
+      "id": "Q-UNIT-E2AL-017-EX08",
+      "level": "L1",
+      "concepts": [
+        "spacing-drive-kick",
+        "off-ball-cuts"
+      ],
+      "competency": null,
+      "difficulty": 2,
+      "lessons": [
+        "E2AL-017"
+      ],
+      "type": "diagram",
+      "stem": "In this clip, which attacker finishes the play?",
+      "context": "Reacting to Dribble Penetration · E2AL-017 at 4:07",
+      "media": {
+        "kind": "svg",
+        "ref": "diagrams/E2AL-017_ex08_exch.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "1",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        },
+        {
+          "id": "b",
+          "text": "2",
+          "correct": true,
+          "why": "Shown in the animation at this moment."
+        },
+        {
+          "id": "c",
+          "text": "4",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        }
+      ],
+      "explanation": "Play data for this clip: 1 passes to 2; 4 moves 2.9 m without the ball; 2 moves 2.3 m without the ball; X2 rotates 3.6 m; X4 rotates 2.2 m; 2 finishes (shot).",
+      "source": "E2AL-017 master 4:07 (play \"exch\" 2.35-5.22 s)",
+      "review": "AUTO_VALIDATED",
+      "review_note": "Answer computed from the play data shown in the video; the teaching value of the question still needs a coach look."
+    },
+    {
+      "id": "Q-UNIT-E2AL-017-EX09",
+      "level": "L1",
+      "concepts": [
+        "spacing-drive-kick",
+        "off-ball-cuts"
+      ],
+      "competency": null,
+      "difficulty": 2,
+      "lessons": [
+        "E2AL-017"
+      ],
+      "type": "diagram",
+      "stem": "In this clip, who receives the first pass?",
+      "context": "Drive and Kick · E2AL-017 at 5:07",
+      "media": {
+        "kind": "svg",
+        "ref": "diagrams/E2AL-017_ex09_drv-extra.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "1",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        },
+        {
+          "id": "b",
+          "text": "2",
+          "correct": true,
+          "why": "Shown in the animation at this moment."
+        },
+        {
+          "id": "c",
+          "text": "3",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        }
+      ],
+      "explanation": "Play data for this clip: 1 passes to 2; 1 dribbles 5.0 m; 1 moves 5.0 m without the ball; 3 moves 2.9 m without the ball; X1 rotates 3.2 m; X3 rotates 1.9 m.",
+      "source": "E2AL-017 master 5:07 (play \"drv-extra\" 0.0-2.4 s)",
+      "review": "AUTO_VALIDATED",
+      "review_note": "Answer computed from the play data shown in the video; the teaching value of the question still needs a coach look."
+    },
+    {
+      "id": "Q-UNIT-E2AL-017-EX10",
+      "level": "L1",
+      "concepts": [
+        "spacing-drive-kick",
+        "off-ball-cuts"
+      ],
+      "competency": null,
+      "difficulty": 2,
+      "lessons": [
+        "E2AL-017"
+      ],
+      "type": "diagram",
+      "stem": "In this clip, which attacker finishes the play?",
+      "context": "Extra Pass · E2AL-017 at 5:20",
+      "media": {
+        "kind": "svg",
+        "ref": "diagrams/E2AL-017_ex10_drv-extra.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "1",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        },
+        {
+          "id": "b",
+          "text": "2",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        },
+        {
+          "id": "c",
+          "text": "4",
+          "correct": true,
+          "why": "Shown in the animation at this moment."
+        }
+      ],
+      "explanation": "Play data for this clip: 2 passes to 4; 1 moves 4.0 m without the ball; X2 rotates 4.9 m; 4 finishes (shot).",
+      "source": "E2AL-017 master 5:20 (play \"drv-extra\" 3.43-6.02 s)",
+      "review": "AUTO_VALIDATED",
+      "review_note": "Answer computed from the play data shown in the video; the teaching value of the question still needs a coach look."
+    },
+    {
+      "id": "Q-UNIT-E2AL-017-EX11",
+      "level": "L1",
+      "concepts": [
+        "spacing-drive-kick",
+        "off-ball-cuts"
+      ],
+      "competency": null,
+      "difficulty": 2,
+      "lessons": [
+        "E2AL-017"
+      ],
+      "type": "diagram",
+      "stem": "In this clip, who receives the first pass?",
+      "context": "Combining Multiple Offensive Reads · E2AL-017 at 5:59",
+      "media": {
+        "kind": "svg",
+        "ref": "diagrams/E2AL-017_ex11_game.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "2",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        },
+        {
+          "id": "b",
+          "text": "3",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        },
+        {
+          "id": "c",
+          "text": "5",
+          "correct": true,
+          "why": "Shown in the animation at this moment."
+        }
+      ],
+      "explanation": "Play data for this clip: 3 passes to 5; 3 dribbles 4.9 m; 3 moves 4.9 m without the ball; 2 moves 3.4 m without the ball; X3 rotates 3.0 m; X4 rotates 1.8 m.",
+      "source": "E2AL-017 master 5:59 (play \"game\" 5.98-9.3 s)",
+      "review": "AUTO_VALIDATED",
+      "review_note": "Answer computed from the play data shown in the video; the teaching value of the question still needs a coach look."
+    },
+    {
+      "id": "Q-UNIT-E2AL-017-EX12",
+      "level": "L1",
+      "concepts": [
+        "spacing-drive-kick",
+        "off-ball-cuts"
+      ],
+      "competency": null,
+      "difficulty": 2,
+      "lessons": [
+        "E2AL-017"
+      ],
+      "type": "diagram",
+      "stem": "In this clip, who receives the first pass?",
+      "context": "Common Mistakes · E2AL-017 at 6:34",
+      "media": {
+        "kind": "svg",
+        "ref": "diagrams/E2AL-017_ex12_m-occupied.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "1",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        },
+        {
+          "id": "b",
+          "text": "2",
+          "correct": true,
+          "why": "Shown in the animation at this moment."
+        },
+        {
+          "id": "c",
+          "text": "3",
+          "correct": false,
+          "why": "Not what the play data shows for this clip."
+        }
+      ],
+      "explanation": "Play data for this clip: 1 passes to 2; 1 moves 9.6 m without the ball; X1 rotates 6.0 m; X3 rotates 1.5 m.",
+      "source": "E2AL-017 master 6:34 (play \"m-occupied\" 0.0-5.04 s)",
+      "review": "AUTO_VALIDATED",
+      "review_note": "Answer computed from the play data shown in the video; the teaching value of the question still needs a coach look."
+    },
+    {
+      "id": "Q-UNIT-E2AL-017-M01",
+      "level": "L1",
+      "concepts": [
+        "spacing-drive-kick",
+        "off-ball-cuts"
+      ],
+      "competency": null,
+      "difficulty": 3,
+      "lessons": [
+        "E2AL-017"
+      ],
+      "type": "error_spot",
+      "stem": "MISTAKE #1 (6:22): what goes wrong?",
+      "context": "Common Mistakes",
+      "media": {
+        "kind": "none",
+        "ref": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "CUTTING INTO AN OCCUPIED SPACE",
+          "correct": false,
+          "why": "This caption belongs to another mistake of the lesson."
+        },
+        {
+          "id": "b",
+          "text": "MOVING WITHOUT PURPOSE",
+          "correct": true,
+          "why": "Caption shown with this mistake in the video."
+        },
+        {
+          "id": "c",
+          "text": "POOR TIMING: THE CUT COMES TOO EARLY",
+          "correct": false,
+          "why": "This caption belongs to another mistake of the lesson."
+        }
+      ],
+      "explanation": "STAY IN YOUR SPACE: THE KICK-OUT IS OPEN",
+      "source": "E2AL-017 master 6:22",
+      "review": "COACH_REVIEW",
+      "review_note": "Options are the video's own captions; a coach must confirm the wording teaches the mistake clearly."
+    },
+    {
+      "id": "Q-UNIT-E2AL-017-M02",
+      "level": "L1",
+      "concepts": [
+        "spacing-drive-kick",
+        "off-ball-cuts"
+      ],
+      "competency": null,
+      "difficulty": 3,
+      "lessons": [
+        "E2AL-017"
+      ],
+      "type": "error_spot",
+      "stem": "MISTAKE #2 (6:34): what goes wrong?",
+      "context": "Common Mistakes",
+      "media": {
+        "kind": "none",
+        "ref": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "CUTTING INTO AN OCCUPIED SPACE",
+          "correct": true,
+          "why": "Caption shown with this mistake in the video."
+        },
+        {
+          "id": "b",
+          "text": "FORCING THE FIRST SHOT",
+          "correct": false,
+          "why": "This caption belongs to another mistake of the lesson."
+        },
+        {
+          "id": "c",
+          "text": "POOR TIMING: THE CUT COMES TOO EARLY",
+          "correct": false,
+          "why": "This caption belongs to another mistake of the lesson."
+        }
+      ],
+      "explanation": "CUT TO THE EMPTY SPACE · TEAMMATES FILL",
+      "source": "E2AL-017 master 6:34",
+      "review": "COACH_REVIEW",
+      "review_note": "Options are the video's own captions; a coach must confirm the wording teaches the mistake clearly."
+    },
+    {
+      "id": "Q-UNIT-E2AL-017-M03",
+      "level": "L1",
+      "concepts": [
+        "spacing-drive-kick",
+        "off-ball-cuts"
+      ],
+      "competency": null,
+      "difficulty": 3,
+      "lessons": [
+        "E2AL-017"
+      ],
+      "type": "error_spot",
+      "stem": "MISTAKE #3 (6:47): what goes wrong?",
+      "context": "Common Mistakes",
+      "media": {
+        "kind": "none",
+        "ref": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "FORCING THE FIRST SHOT",
+          "correct": false,
+          "why": "This caption belongs to another mistake of the lesson."
+        },
+        {
+          "id": "b",
+          "text": "IGNORING THE DENIAL",
+          "correct": false,
+          "why": "This caption belongs to another mistake of the lesson."
+        },
+        {
+          "id": "c",
+          "text": "POOR TIMING: THE CUT COMES TOO EARLY",
+          "correct": true,
+          "why": "Caption shown with this mistake in the video."
+        }
+      ],
+      "explanation": "CUT WHEN THE PASSER CAN SEE YOU",
+      "source": "E2AL-017 master 6:47",
+      "review": "COACH_REVIEW",
+      "review_note": "Options are the video's own captions; a coach must confirm the wording teaches the mistake clearly."
+    },
+    {
+      "id": "Q-UNIT-E2AL-017-M04",
+      "level": "L1",
+      "concepts": [
+        "spacing-drive-kick",
+        "off-ball-cuts"
+      ],
+      "competency": null,
+      "difficulty": 3,
+      "lessons": [
+        "E2AL-017"
+      ],
+      "type": "error_spot",
+      "stem": "MISTAKE #4 (6:59): what goes wrong?",
+      "context": "Common Mistakes",
+      "media": {
+        "kind": "none",
+        "ref": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "FORCING THE FIRST SHOT",
+          "correct": true,
+          "why": "Caption shown with this mistake in the video."
+        },
+        {
+          "id": "b",
+          "text": "IGNORING THE DENIAL",
+          "correct": false,
+          "why": "This caption belongs to another mistake of the lesson."
+        },
+        {
+          "id": "c",
+          "text": "MOVING WITHOUT PURPOSE",
+          "correct": false,
+          "why": "This caption belongs to another mistake of the lesson."
+        }
+      ],
+      "explanation": "KICK IT OUT: A BETTER SHOT",
+      "source": "E2AL-017 master 6:59",
+      "review": "COACH_REVIEW",
+      "review_note": "Options are the video's own captions; a coach must confirm the wording teaches the mistake clearly."
+    },
+    {
+      "id": "Q-UNIT-E2AL-017-M05",
+      "level": "L1",
+      "concepts": [
+        "spacing-drive-kick",
+        "off-ball-cuts"
+      ],
+      "competency": null,
+      "difficulty": 3,
+      "lessons": [
+        "E2AL-017"
+      ],
+      "type": "error_spot",
+      "stem": "MISTAKE #5 (7:08): what goes wrong?",
+      "context": "Common Mistakes",
+      "media": {
+        "kind": "none",
+        "ref": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "CUTTING INTO AN OCCUPIED SPACE",
+          "correct": false,
+          "why": "This caption belongs to another mistake of the lesson."
+        },
+        {
+          "id": "b",
+          "text": "IGNORING THE DENIAL",
+          "correct": true,
+          "why": "Caption shown with this mistake in the video."
+        },
+        {
+          "id": "c",
+          "text": "MOVING WITHOUT PURPOSE",
+          "correct": false,
+          "why": "This caption belongs to another mistake of the lesson."
+        }
+      ],
+      "explanation": "READ IT: CUT BACKDOOR",
+      "source": "E2AL-017 master 7:08",
+      "review": "COACH_REVIEW",
+      "review_note": "Options are the video's own captions; a coach must confirm the wording teaches the mistake clearly."
+    }
+  ],
+  "related_lessons": [
+    "E2AL-007",
+    "E2AL-015",
+    "E2AL-N01",
+    "E2AL-N02",
+    "E2AL-N17"
+  ],
+  "catalog_item": {
+    "id": "E2AL-017",
+    "title": "The Read and React Offense",
+    "description": "Masterclass: Principles Versus Set Plays, Starting with Correct Spacing, Pass and Cut, Filling Empty Spaces, Reading Defensive Denial.",
+    "category": "C",
+    "level": "L1",
+    "duration_s": 459.2,
+    "language": "en",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-017_READ_AND_REACT/E2AL-017_thumbnail_1920x1080.jpg",
+    "objectives": [
+      "Explain: Principles Versus Set Plays",
+      "Recognise and apply: Starting with Correct Spacing",
+      "Recognise and apply: Pass and Cut",
+      "Recognise and apply: Filling Empty Spaces"
+    ],
+    "order": 9,
+    "related": [
+      "E2AL-007",
+      "E2AL-015",
+      "E2AL-N01",
+      "E2AL-N02",
+      "E2AL-N17"
+    ],
+    "resources": {
+      "unit": "docs/e2a-learn/automation/units/E2AL-017/unit.json",
+      "diagrams": [
+        "diagrams/E2AL-017_ex01_game.svg",
+        "diagrams/E2AL-017_ex02_game.svg",
+        "diagrams/E2AL-017_ex03_fill.svg",
+        "diagrams/E2AL-017_ex04_al5.svg",
+        "diagrams/E2AL-017_ex05_gng.svg",
+        "diagrams/E2AL-017_ex06_bd.svg",
+        "diagrams/E2AL-017_ex07_bd.svg",
+        "diagrams/E2AL-017_ex08_exch.svg",
+        "diagrams/E2AL-017_ex09_drv-extra.svg",
+        "diagrams/E2AL-017_ex10_drv-extra.svg",
+        "diagrams/E2AL-017_ex11_game.svg",
+        "diagrams/E2AL-017_ex12_m-occupied.svg"
+      ]
+    },
+    "questions": [
+      "Q-UNIT-E2AL-017-EX01",
+      "Q-UNIT-E2AL-017-EX02",
+      "Q-UNIT-E2AL-017-EX03",
+      "Q-UNIT-E2AL-017-EX04",
+      "Q-UNIT-E2AL-017-EX05",
+      "Q-UNIT-E2AL-017-EX07",
+      "Q-UNIT-E2AL-017-EX08",
+      "Q-UNIT-E2AL-017-EX09",
+      "Q-UNIT-E2AL-017-EX10",
+      "Q-UNIT-E2AL-017-EX11",
+      "Q-UNIT-E2AL-017-EX12",
+      "Q-UNIT-E2AL-017-M01",
+      "Q-UNIT-E2AL-017-M02",
+      "Q-UNIT-E2AL-017-M03",
+      "Q-UNIT-E2AL-017-M04",
+      "Q-UNIT-E2AL-017-M05"
+    ],
+    "video_location": "/mnt/project-files/E2A_LEARN/E2AL-017_READ_AND_REACT/V3/E2AL-017_read-and-react_V3.mp4",
+    "publication_status": "UNPUBLISHED",
+    "access": "MEMBERS"
+  }
+}
