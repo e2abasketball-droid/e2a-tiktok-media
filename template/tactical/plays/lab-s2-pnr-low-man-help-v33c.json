@@ -1,0 +1,494 @@
+{
+ "id": "lab-s2-pnr-low-man-help-v33c",
+ "title": "1 has the ball at the top. 5 sets a ball screen for 1. \u2014 coverage branches \u2014 help: the low man X3 tags the roller -> kick-out",
+ "duration": 10.634,
+ "players": [
+  {
+   "id": "O1",
+   "team": "O",
+   "role": "Ball handler"
+  },
+  {
+   "id": "O2",
+   "team": "O",
+   "role": "Offense"
+  },
+  {
+   "id": "O3",
+   "team": "O",
+   "role": "Offense"
+  },
+  {
+   "id": "O4",
+   "team": "O",
+   "role": "Offense"
+  },
+  {
+   "id": "O5",
+   "team": "O",
+   "role": "Screener"
+  },
+  {
+   "id": "X1",
+   "team": "X",
+   "role": "On O1",
+   "guards": "O1"
+  },
+  {
+   "id": "X2",
+   "team": "X",
+   "role": "On O2",
+   "guards": "O2"
+  },
+  {
+   "id": "X3",
+   "team": "X",
+   "role": "On O3",
+   "guards": "O3"
+  },
+  {
+   "id": "X4",
+   "team": "X",
+   "role": "On O4",
+   "guards": "O4"
+  },
+  {
+   "id": "X5",
+   "team": "X",
+   "role": "On O5",
+   "guards": "O5"
+  }
+ ],
+ "tracks": {
+  "O1": [
+   [
+    0,
+    0.0,
+    8.6
+   ],
+   [
+    1.352,
+    0.0,
+    8.6
+   ],
+   [
+    2.301,
+    -1.113,
+    8.652
+   ],
+   [
+    2.72,
+    -2.0,
+    8.25
+   ],
+   [
+    4.822,
+    -1.111,
+    4.362
+   ],
+   [
+    10.634,
+    -1.111,
+    4.362
+   ]
+  ],
+  "O2": [
+   [
+    0,
+    -5.4,
+    6.4
+   ],
+   [
+    10.634,
+    -5.4,
+    6.4
+   ]
+  ],
+  "O3": [
+   [
+    0,
+    5.4,
+    6.4
+   ],
+   [
+    10.634,
+    5.4,
+    6.4
+   ]
+  ],
+  "O4": [
+   [
+    0,
+    -6.6,
+    1.2
+   ],
+   [
+    10.634,
+    -6.6,
+    1.2
+   ]
+  ],
+  "O5": [
+   [
+    0,
+    -2.45,
+    5.6
+   ],
+   [
+    0.883,
+    -1.685,
+    7.816
+   ],
+   [
+    1.352,
+    -0.8,
+    7.65
+   ],
+   [
+    3.031,
+    -0.8,
+    7.65
+   ],
+   [
+    3.955,
+    0.019,
+    8.55
+   ],
+   [
+    5.629,
+    2.919,
+    7.827
+   ],
+   [
+    10.634,
+    2.919,
+    7.827
+   ]
+  ],
+  "X1": [
+   [
+    0,
+    0.0,
+    7.5
+   ],
+   [
+    2.402,
+    0.0,
+    7.5
+   ],
+   [
+    3.099,
+    -0.119,
+    8.239
+   ],
+   [
+    3.984,
+    -1.0,
+    8.85
+   ],
+   [
+    5.005,
+    -0.913,
+    6.853
+   ],
+   [
+    6.592,
+    -0.913,
+    6.853
+   ],
+   [
+    7.192,
+    -0.844,
+    6.629
+   ],
+   [
+    10.634,
+    -0.844,
+    6.629
+   ]
+  ],
+  "X2": [
+   [
+    0,
+    -3.888,
+    5.049
+   ],
+   [
+    6.592,
+    -3.888,
+    5.049
+   ],
+   [
+    7.192,
+    -3.679,
+    4.941
+   ],
+   [
+    10.634,
+    -3.679,
+    4.941
+   ]
+  ],
+  "X3": [
+   [
+    0,
+    3.888,
+    5.049
+   ],
+   [
+    1.502,
+    3.888,
+    5.049
+   ],
+   [
+    4.822,
+    -0.555,
+    2.969
+   ],
+   [
+    6.592,
+    -0.555,
+    2.969
+   ],
+   [
+    7.192,
+    -0.373,
+    3.117
+   ],
+   [
+    7.342,
+    -0.373,
+    3.117
+   ],
+   [
+    7.685,
+    -0.206,
+    3.593
+   ],
+   [
+    9.034,
+    3.797,
+    4.967
+   ],
+   [
+    10.634,
+    3.797,
+    4.967
+   ]
+  ],
+  "X4": [
+   [
+    0,
+    -3.02,
+    1.813
+   ],
+   [
+    1.502,
+    -3.02,
+    1.813
+   ],
+   [
+    4.822,
+    -4.752,
+    1.305
+   ],
+   [
+    6.592,
+    -4.752,
+    1.305
+   ],
+   [
+    7.192,
+    -4.52,
+    1.342
+   ],
+   [
+    10.634,
+    -4.52,
+    1.342
+   ]
+  ],
+  "X5": [
+   [
+    0,
+    -1.764,
+    4.473
+   ],
+   [
+    0.15,
+    -1.764,
+    4.473
+   ],
+   [
+    1.352,
+    -0.576,
+    5.949
+   ],
+   [
+    1.502,
+    -0.576,
+    5.949
+   ],
+   [
+    2.867,
+    0.038,
+    2.431
+   ],
+   [
+    6.592,
+    0.038,
+    2.431
+   ],
+   [
+    7.192,
+    0.219,
+    2.579
+   ],
+   [
+    10.634,
+    0.219,
+    2.579
+   ]
+  ]
+ },
+ "ball": [
+  {
+   "type": "hold",
+   "player": "O1",
+   "from": 0.0,
+   "to": 1.352
+  },
+  {
+   "type": "hold",
+   "player": "O1",
+   "from": 1.352,
+   "to": 5.629,
+   "dribble": true
+  },
+  {
+   "type": "hold",
+   "player": "O1",
+   "from": 5.629,
+   "to": 6.122
+  },
+  {
+   "type": "pass",
+   "from": "O1",
+   "to": "O3",
+   "t0": 6.122,
+   "t1": 6.642,
+   "style": "chest"
+  },
+  {
+   "type": "hold",
+   "player": "O3",
+   "from": 6.642,
+   "to": 9.084
+  },
+  {
+   "type": "shot",
+   "player": "O3",
+   "t0": 9.084,
+   "t1": 10.284,
+   "make": true,
+   "three": true
+  }
+ ],
+ "actions": {
+  "X1": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 1.352,
+    "face": "O1"
+   },
+   {
+    "type": "stance",
+    "from": 1.352,
+    "to": 10.634,
+    "face": "O1"
+   }
+  ],
+  "X2": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 1.352,
+    "face": "O2"
+   },
+   {
+    "type": "stance",
+    "from": 1.352,
+    "to": 10.634,
+    "face": "O2"
+   }
+  ],
+  "X3": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 1.352,
+    "face": "O3"
+   },
+   {
+    "type": "stance",
+    "from": 1.352,
+    "to": 10.634,
+    "face": "O3"
+   }
+  ],
+  "X4": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 1.352,
+    "face": "O4"
+   },
+   {
+    "type": "stance",
+    "from": 1.352,
+    "to": 10.634,
+    "face": "O4"
+   }
+  ],
+  "X5": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 1.352,
+    "face": "O5"
+   },
+   {
+    "type": "stance",
+    "from": 1.352,
+    "to": 10.634,
+    "face": "O5"
+   }
+  ]
+ },
+ "claims": [],
+ "marks": {
+  "screen": 1.352,
+  "start": 0,
+  "decision": 1.352,
+  "pass1": 6.122,
+  "release": 9.084,
+  "end": 10.634
+ },
+ "screens": [],
+ "squareUp": true,
+ "shotReady": true,
+ "playbook": {
+  "schema": "e2a.playbook/v1",
+  "id": "lab-s2-pnr",
+  "branch": "HELP",
+  "status": "REVIEW_REQUIRED (coach)"
+ },
+ "mirrored_x": true,
+ "source": "E2A Innovation Lab Playbook Board export (interactive/playbook), converted by tools/lab/playbook/board_to_play.py",
+ "notes": [
+  "Board trajectories: v33 locomotion supplies the gait; REVIEW_REQUIRED (coach).",
+  "v33guard (Lab S2 w4, 2026-12-21): copy of lab-s2-pnr-low-man-help with v33='compile' (tracks/ball unchanged). The original is not V3.3-compiled, so under athleteRenderer v33 every player was legacy-fallback (qc2: BALL_PALM_GAP / floor ERRORs); compiled: qc2 0 ERROR."
+ ],
+ "v33": "compile"
+}

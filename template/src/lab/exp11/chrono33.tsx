@@ -25,7 +25,7 @@ import {SkinnedAthlete, useGlbs} from '../../t3d/SkinnedAthlete';
 import {PLAYER3D_V33, athleteV33} from '../../t3d/realism-v3-3/index.ts';
 import {camera3At, toCam} from '../../t3d/camera3d.ts';
 import type {CamKey3} from '../../t3d/camera3d.ts';
-import {useAssets} from '../../t3d/Probe';
+import {useAssetsCommitted as useAssets} from '../stable/useAssetsCommitted'; // v33guard S2w4: race-free (was t3d/Probe.useAssets)
 import {applyBrandTheme} from '../../t3d/brandTheme';
 import {LOGO, LOGO_ASPECT} from '../../brand';
 import type {ChronoPlan} from './chrono.ts';

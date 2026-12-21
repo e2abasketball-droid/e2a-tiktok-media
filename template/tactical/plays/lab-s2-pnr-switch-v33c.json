@@ -1,0 +1,468 @@
+{
+ "id": "lab-s2-pnr-switch-v33c",
+ "title": "1 has the ball at the top. 5 sets a ball screen for 1. \u2014 coverage branches \u2014 switch: X5 and X1 switch -> post-finish",
+ "duration": 8.431,
+ "players": [
+  {
+   "id": "O1",
+   "team": "O",
+   "role": "Ball handler"
+  },
+  {
+   "id": "O2",
+   "team": "O",
+   "role": "Offense"
+  },
+  {
+   "id": "O3",
+   "team": "O",
+   "role": "Offense"
+  },
+  {
+   "id": "O4",
+   "team": "O",
+   "role": "Offense"
+  },
+  {
+   "id": "O5",
+   "team": "O",
+   "role": "Screener"
+  },
+  {
+   "id": "X1",
+   "team": "X",
+   "role": "On O1",
+   "guards": "O1"
+  },
+  {
+   "id": "X2",
+   "team": "X",
+   "role": "On O2",
+   "guards": "O2"
+  },
+  {
+   "id": "X3",
+   "team": "X",
+   "role": "On O3",
+   "guards": "O3"
+  },
+  {
+   "id": "X4",
+   "team": "X",
+   "role": "On O4",
+   "guards": "O4"
+  },
+  {
+   "id": "X5",
+   "team": "X",
+   "role": "On O5",
+   "guards": "O5"
+  }
+ ],
+ "tracks": {
+  "O1": [
+   [
+    0,
+    0.0,
+    8.6
+   ],
+   [
+    1.352,
+    0.0,
+    8.6
+   ],
+   [
+    2.213,
+    -2.0,
+    8.25
+   ],
+   [
+    2.448,
+    -2.231,
+    8.104
+   ],
+   [
+    8.431,
+    -2.231,
+    8.104
+   ]
+  ],
+  "O2": [
+   [
+    0,
+    -5.4,
+    6.4
+   ],
+   [
+    8.431,
+    -5.4,
+    6.4
+   ]
+  ],
+  "O3": [
+   [
+    0,
+    5.4,
+    6.4
+   ],
+   [
+    8.431,
+    5.4,
+    6.4
+   ]
+  ],
+  "O4": [
+   [
+    0,
+    -6.6,
+    1.2
+   ],
+   [
+    8.431,
+    -6.6,
+    1.2
+   ]
+  ],
+  "O5": [
+   [
+    0,
+    -2.45,
+    5.6
+   ],
+   [
+    0.883,
+    -1.685,
+    7.816
+   ],
+   [
+    1.352,
+    -0.8,
+    7.65
+   ],
+   [
+    3.002,
+    -0.8,
+    7.65
+   ],
+   [
+    3.523,
+    -0.25,
+    6.65
+   ],
+   [
+    4.708,
+    -0.72,
+    2.7
+   ],
+   [
+    8.431,
+    -0.72,
+    2.7
+   ]
+  ],
+  "X1": [
+   [
+    0,
+    0.0,
+    7.5
+   ],
+   [
+    1.502,
+    0.0,
+    7.5
+   ],
+   [
+    3.074,
+    0.155,
+    3.1
+   ],
+   [
+    5.958,
+    0.155,
+    3.1
+   ],
+   [
+    6.558,
+    0.064,
+    2.86
+   ],
+   [
+    6.708,
+    0.064,
+    2.86
+   ],
+   [
+    7.531,
+    0.008,
+    1.563
+   ],
+   [
+    8.431,
+    0.008,
+    1.563
+   ]
+  ],
+  "X2": [
+   [
+    0,
+    -3.888,
+    5.049
+   ],
+   [
+    8.431,
+    -3.888,
+    5.049
+   ]
+  ],
+  "X3": [
+   [
+    0,
+    3.888,
+    5.049
+   ],
+   [
+    1.502,
+    3.888,
+    5.049
+   ],
+   [
+    4.708,
+    2.203,
+    4.325
+   ],
+   [
+    5.958,
+    2.203,
+    4.325
+   ],
+   [
+    6.558,
+    2.318,
+    4.12
+   ],
+   [
+    8.431,
+    2.318,
+    4.12
+   ]
+  ],
+  "X4": [
+   [
+    0,
+    -3.02,
+    1.813
+   ],
+   [
+    5.958,
+    -3.02,
+    1.813
+   ],
+   [
+    6.558,
+    -3.245,
+    1.747
+   ],
+   [
+    8.431,
+    -3.245,
+    1.747
+   ]
+  ],
+  "X5": [
+   [
+    0,
+    -1.764,
+    4.473
+   ],
+   [
+    0.15,
+    -1.764,
+    4.473
+   ],
+   [
+    1.352,
+    -0.576,
+    5.949
+   ],
+   [
+    1.502,
+    -0.576,
+    5.949
+   ],
+   [
+    2.47,
+    -1.7,
+    7.35
+   ],
+   [
+    3.07,
+    -1.875,
+    7.063
+   ],
+   [
+    4.708,
+    -1.875,
+    7.063
+   ],
+   [
+    5.389,
+    -1.02,
+    7.302
+   ],
+   [
+    5.958,
+    -1.02,
+    7.302
+   ],
+   [
+    6.558,
+    -0.957,
+    7.076
+   ],
+   [
+    8.431,
+    -0.957,
+    7.076
+   ]
+  ]
+ },
+ "ball": [
+  {
+   "type": "hold",
+   "player": "O1",
+   "from": 0.0,
+   "to": 1.352
+  },
+  {
+   "type": "hold",
+   "player": "O1",
+   "from": 1.352,
+   "to": 4.708,
+   "dribble": true
+  },
+  {
+   "type": "hold",
+   "player": "O1",
+   "from": 4.708,
+   "to": 5.488
+  },
+  {
+   "type": "pass",
+   "from": "O1",
+   "to": "O5",
+   "t0": 5.488,
+   "t1": 6.008,
+   "style": "bounce"
+  },
+  {
+   "type": "hold",
+   "player": "O5",
+   "from": 6.008,
+   "to": 7.581
+  },
+  {
+   "type": "layup",
+   "player": "O5",
+   "t0": 7.581,
+   "t1": 8.081,
+   "make": true
+  }
+ ],
+ "actions": {
+  "X1": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 1.352,
+    "face": "O1"
+   },
+   {
+    "type": "stance",
+    "from": 1.352,
+    "to": 8.431,
+    "face": "O1"
+   }
+  ],
+  "X2": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 1.352,
+    "face": "O2"
+   },
+   {
+    "type": "stance",
+    "from": 1.352,
+    "to": 8.431,
+    "face": "O2"
+   }
+  ],
+  "X3": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 1.352,
+    "face": "O3"
+   },
+   {
+    "type": "stance",
+    "from": 1.352,
+    "to": 8.431,
+    "face": "O3"
+   }
+  ],
+  "X4": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 1.352,
+    "face": "O4"
+   },
+   {
+    "type": "stance",
+    "from": 1.352,
+    "to": 8.431,
+    "face": "O4"
+   }
+  ],
+  "X5": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 1.352,
+    "face": "O5"
+   },
+   {
+    "type": "stance",
+    "from": 1.352,
+    "to": 8.431,
+    "face": "O5"
+   }
+  ]
+ },
+ "claims": [],
+ "marks": {
+  "screen": 1.352,
+  "start": 0,
+  "decision": 1.352,
+  "pass1": 5.488,
+  "release": 7.581,
+  "end": 8.431
+ },
+ "screens": [],
+ "squareUp": true,
+ "shotReady": true,
+ "playbook": {
+  "schema": "e2a.playbook/v1",
+  "id": "lab-s2-pnr",
+  "branch": "SWITCH",
+  "status": "REVIEW_REQUIRED (coach)"
+ },
+ "mirrored_x": true,
+ "source": "E2A Innovation Lab Playbook Board export (interactive/playbook), converted by tools/lab/playbook/board_to_play.py",
+ "notes": [
+  "Board trajectories: v33 locomotion supplies the gait; REVIEW_REQUIRED (coach).",
+  "v33guard (Lab S2 w4, 2026-12-21): copy of lab-s2-pnr-switch with v33='compile' (tracks/ball unchanged). The original is not V3.3-compiled, so under athleteRenderer v33 every player was legacy-fallback (qc2: BALL_PALM_GAP / floor ERRORs); compiled: qc2 0 ERROR."
+ ],
+ "v33": "compile"
+}
