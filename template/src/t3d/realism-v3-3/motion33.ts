@@ -29,7 +29,7 @@
 //               capped at 2.5 cm (V3.1 moved the shorts hem 13 cm -> the 3.75 s triangle); per-vertex clamps in the shader
 import type {V3} from '../../tactical/geometry.ts';
 import type {Play} from '../../tactical/play.ts';
-import {DUNK_DZ, posAt, sample} from '../../tactical/play.ts';
+import {DUNK_DZ, bakedAt, posAt, sample} from '../../tactical/play.ts';
 import type {Dims, Pose} from '../rig.ts';
 import {BALL_R, buildOf, dimsFor, heightOf} from '../rig.ts';
 import type {Q} from '../skelclip.ts';
@@ -591,7 +591,7 @@ const rebOf = (play: Play, id: string) => play.ball.find((e): e is RebEv => e.ty
 const shotOf = (play: Play, id: string, t: number) => play.ball.find((e): e is ShotEv => (e.type === 'shot' || e.type === 'layup') && e.player === id && Math.abs(e.t0 - t) < 0.02);
 
 // ---------------------------------------------------------------- flights (ballistic, from body-derived end points)
-type Flight = {t0: number; t1: number; P0: V3; P1: V3; style: string; ev: BallEvent; bank?: V3};
+type Flight = {t0: number; t1: number; P0: V3; P1: V3; style: string; ev: BallEvent; bank?: V3; path?: [number, number, number, number][]};
 const fcache = new Map<string, Flight>();
 const flightOf = (play: Play, ev: BallEvent, k: number): Flight => {
   const key = `${play.id}|${k}`;
@@ -615,6 +615,10 @@ const flightOf = (play: Play, ev: BallEvent, k: number): Flight => {
     const rb = bodyOf(play, ev.player, ev.t1);
     const P0 = engineBall(play, ev.t0);
     f = {t0: ev.t0, t1: ev.t1, P0, P1: ev.to && !rb ? ev.to : rb ? rebBallP(play, rb) : engineBall(play, ev.t1), style: 'reb', ev};
+    // (Lab rebchain, opt-in reb.path) chained bake: the flight follows the simulated keys; P1 stays the body-derived
+    // catch point (the keys were solved to end there, flightAt blends any residual in over the last REB_FIX s)
+    const pa = (ev as {path?: [number, number, number, number][]}).path;
+    if (pa?.length) f = {...f, P0: [pa[0][1], pa[0][2], pa[0][3]], path: pa};
   } else throw new Error('not a flight');
   fcache.set(key, f);
   return f;
@@ -626,7 +630,19 @@ const arc = (P0: V3, P1: V3, t0: number, t1: number, t: number): {p: V3; v: V3} 
   const v: V3 = [(P1[0] - P0[0]) / T, (P1[1] - P0[1]) / T, (P1[2] - P0[2]) / T + 0.5 * G * (T - 2 * tau)];
   return {p, v};
 };
+const REB_FIX = 0.25;
+const pathAt = (f: Flight, t: number): V3 => {
+  const pa = f.path!, k = pa[pa.length - 1];
+  const b = bakedAt(pa, clamp(t, f.t0, f.t1) - f.t0), w = smooth((t - (f.t1 - REB_FIX)) / REB_FIX);
+  return [b[0] + (f.P1[0] - k[1]) * w, b[1] + (f.P1[1] - k[2]) * w, b[2] + (f.P1[2] - k[3]) * w];
+};
 const flightAt = (play: Play, f: Flight, t: number): {p: V3; v: V3} => {
+  if (f.path) {
+    // (Lab rebchain) keyed chained rebound: velocity = one-sided difference over 1 ms (inside the flight)
+    const tb = Math.max(f.t0, Math.min(t, f.t1) - 1e-3), ta = tb + 1e-3;
+    const p = pathAt(f, t), a = pathAt(f, tb), z = pathAt(f, ta);
+    return {p, v: [(z[0] - a[0]) / 1e-3, (z[1] - a[1]) / 1e-3, (z[2] - a[2]) / 1e-3]};
+  }
   if (f.style === 'handoff' && f.ev.type === 'pass') {
     const u = clamp((t - f.t0) / (f.t1 - f.t0));
     const e = u * u * (3 - 2 * u);
