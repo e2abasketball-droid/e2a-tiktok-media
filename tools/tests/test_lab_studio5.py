@@ -2,6 +2,8 @@
 
 Fast tests (no render): white-label props, disclaimer always present, no E2A palette leak (props, TSX source, pixel detector),
 quote lines MEASURED vs ASSUMPTION, request validation, client flow end to end with --no-render (real pipeline run, ~10 s).
+formatskin (2026-12-21): the white-label renderer is FormatReel + optional `skin` (the ClubFormatReel fork was removed); the club
+block is props.skin.club. Opt-in render test (LAB_RENDER=1): one E2A still trips the pixel leak detector, skinned stills pass.
 """
 import json
 import os
@@ -20,7 +22,7 @@ import cost_estimator as ce  # noqa: E402
 import whitelabel_format as wl  # noqa: E402
 
 BR = os.path.join(REPO, 'template', 'src', 'lab', 'brands')
-TSX = os.path.join(REPO, 'template', 'src', 'lab', 'studio5', 'ClubFormatReel.tsx')
+TSX = os.path.join(REPO, 'template', 'src', 'lab', 'formats', 'FormatReel.tsx')
 CLUBS = ['DEMO_S5_VELMORA', 'DEMO_P10_E_SCHOOL', 'DEMO_P10_B_ACADEMY_V2']
 REQS = ['s5_velmora_three.json', 's5_kestrel_iq.json', 's5_talvero_wrongright.json']
 E2A_HEX = {v.upper() for v in wl.E2A_PALETTE.values()}
@@ -51,9 +53,11 @@ def test_whitelabel_props_pass_and_keep_the_edit(bid):
     assert all(q['pass'] for q in rep['qc']), rep['qc']
     for k in ('plays', 'plates', 'overlays', 'titles', 'cards', 'countdown', 'fx', 'lowerThirds', 'compare', 'duration', 'fps', 'view'):
         assert P[k] == src[k], k        # the basketball / edit is untouched; only skin + club are added
-    assert P['club']['name'] == brand(bid)['name'] and P['club']['crest'].endswith('_crest.png')
+    C = P['skin']['club']
+    assert 'club' not in P and wl.club_of(P) is C
+    assert C['name'] == brand(bid)['name'] and C['crest'].endswith('_crest.png')
     assert P['skin']['display'].split(',')[0].strip('"') == ident['fonts']['display']
-    assert P['club']['lowerThird'] and P['club']['lowerThird']['title'] == brand(bid)['name'].upper()
+    assert C['lowerThird'] and C['lowerThird']['title'] == brand(bid)['name'].upper()
 
 
 def test_three_clubs_have_clearly_different_skins():
@@ -66,7 +70,7 @@ def test_three_clubs_have_clearly_different_skins():
 def test_lower_third_never_overlaps_cards_or_compare():
     for kw in ({'cards': True}, {'compare': True}, {}):
         P, rep, _ = wl.whitelabel(fake_props(**kw), brand('DEMO_S5_VELMORA'))
-        lt = P['club']['lowerThird']
+        lt = P['skin']['club']['lowerThird']
         assert lt
         busy = [(c['start'], c['end']) for c in P['captions'] + P['cards'] + P['lowerThirds']]
         if P.get('compare'):
@@ -93,16 +97,16 @@ def test_refuses_real_clients_and_3d_formats():
 def test_disclaimer_always_in_props(bid):
     for kw in ({}, {'cards': True}, {'compare': True}):
         P, rep, _ = wl.whitelabel(fake_props(**kw), brand(bid))
-        assert P['club']['disclaimer'].startswith(wl.DISCLAIMER_ES)
+        assert P['skin']['club']['disclaimer'].startswith(wl.DISCLAIMER_ES)
         assert wl.DISCLAIMER_ES in rep['disclaimer']
 
 
 def test_disclaimer_drawn_on_every_frame_including_clean_twin():
     src = open(TSX).read()
-    reel = src[src.index('export const ClubFormatReel'):]
-    # the badge sits OUTSIDE the `p.clean ? null : <>...</>` block -> rendered in normal and clean frames
+    reel = src[src.index('export const FormatReel'):]
+    # the badge sits OUTSIDE the `p.clean ? null : <>...</>` block -> rendered in normal and clean frames (whenever a club is set)
     clean_block_end = reel.index('</>}')
-    assert reel.index('<DisclaimerBadge text={p.club.disclaimer} />') > clean_block_end
+    assert reel.index('{club ? <DisclaimerBadge text={club.disclaimer} /> : null}') > clean_block_end
     assert 'DisclaimerBadge' in src and "'DEMO CON MARCA FICTICIA'" in open(os.path.join(STUDIO, 'whitelabel_format.py')).read()
 
 
@@ -110,20 +114,43 @@ def test_disclaimer_drawn_on_every_frame_including_clean_twin():
 @pytest.mark.parametrize('bid', CLUBS)
 def test_no_e2a_colour_in_whitelabel_props(bid):
     P, rep, _ = wl.whitelabel(fake_props(cards=True), brand(bid))
-    blob = json.dumps({'skin': P['skin'], 'club': P['club']}).upper()
+    blob = json.dumps(P['skin']).upper()
     assert not [h for h in E2A_HEX if h in blob]
     assert not [i for i in rep['issues'] if i['check'] == 'e2a_palette_leak']
     for c in re.findall(r'#[0-9A-F]{6}', blob):
         assert not wl.e2a_near(c), (c, wl.e2a_near(c))
 
 
-def test_tsx_never_reads_the_e2a_palette_or_logo():
+def _skin_code():
+    """FormatReel source minus comments and minus the <e2a-look> block (the E2A default look + logo)"""
     src = open(TSX).read()
-    code = '\n'.join(l for l in src.splitlines() if not l.strip().startswith('//'))
-    assert "from '../mg/core'" not in code and 'MG.' not in code
-    assert 'e2a-logo' not in code and "import {E2A" not in code and 'brandkit' not in code.replace("import type {BrandConfig} from '../brandkit';", '')
+    a, b = src.index('// <e2a-look>'), src.index('// </e2a-look>')
+    assert a < b and src.count('// <e2a-look>') == 1
+    rest = src[:a] + src[b:]
+    return src[a:b], '\n'.join(l for l in rest.splitlines() if not l.strip().startswith('//'))
+
+
+def test_tsx_skin_path_never_reads_the_e2a_palette_or_logo():
+    e2a, code = _skin_code()
+    # the E2A palette / brand / logo are read ONLY inside the <e2a-look> block
+    assert 'MG.' not in code and 'e2a-logo' not in code and 'E2A,' not in code and 'brand: E2A' not in code
     assert not [h for h in E2A_HEX if h in code.upper()]
-    assert 'rgba(11,28,61' not in code     # the navy panel literal used by FormatReel / mg2
+    assert 'rgba(11,28,61' not in code     # the navy panel literal used by the E2A look / mg2
+    assert 'MG.navyDeep' in e2a and "staticFile('brand/e2a-logo-2026.png')" in e2a
+    # every skinned surface takes its look from lookOf(skin); the E2A-only mg2 components are used only off the skin path
+    reel = code[code.index('export const FormatReel'):]
+    assert "p.skin ? lookOf(p.skin, p.club) : E2A_LOOK" in reel
+    assert reel.index('inCmp && S.skinned ?') < reel.index('<CorrectWrong')
+    assert '{S.skinned ? <SkinLowerThird' in reel and reel.index('{S.skinned ? <SkinLowerThird') < reel.index('<SportsLowerThird')
+    assert '{club ? <ClubMark club={club} /> : S.skinned ? null : <E2ALogo />}' in reel
+    look = code[code.index('export const lookOf'):code.index('const LookCtx')]
+    assert 'E2A' not in look and 'MG' not in look
+
+
+def test_the_studio5_fork_is_gone():
+    assert not os.path.exists(os.path.join(REPO, 'template', 'src', 'lab', 'studio5', 'ClubFormatReel.tsx'))
+    assert 'ClubFormatReel' not in open(os.path.join(STUDIO, 'client_flow.py')).read()
+    assert "'src/lab/formats/entry.tsx'" in open(os.path.join(STUDIO, 'client_flow.py')).read()
 
 
 def test_skin_nudges_a_club_colour_that_equals_e2a_gold():
@@ -214,4 +241,36 @@ def test_client_flow_end_to_end_no_render(tmp_path):
     html = (tmp_path / 'showcase.html').read_text()
     assert html.count('DEMO CON MARCA FICTICIA') >= 2 and 'Velmora Basketball Club' in html
     P = json.loads((tmp_path / 'club_props.json').read_text())
-    assert P['format'] == 'three' and P['club']['disclaimer'].startswith('DEMO CON MARCA FICTICIA')
+    assert P['format'] == 'three' and P['skin']['club']['disclaimer'].startswith('DEMO CON MARCA FICTICIA')
+
+
+# ---------------------------------------------------------------- opt-in render: leak detector on real stills (LAB_RENDER=1)
+CHROME = '/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell'
+
+
+def _still(props, png, frame):
+    import subprocess
+    os.makedirs('/tmp/lab', exist_ok=True)
+    r = subprocess.run(['flock', '/tmp/lab/render.lock', 'npx', 'remotion', 'still', 'src/lab/formats/entry.tsx', 'FormatReel', png,
+                        f'--props={props}', f'--frame={frame}', '--gl=swangle', '--timeout=240000', f'--browser-executable={CHROME}', '--log=error'],
+                       cwd=os.path.join(REPO, 'template'), capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr[-800:]
+    return png
+
+
+@pytest.mark.skipif(os.environ.get('LAB_RENDER') != '1', reason='renders 3 stills (set LAB_RENDER=1)')
+def test_rendered_leak_check_trips_on_e2a_and_passes_on_skins(tmp_path):
+    sys.path.insert(0, os.path.join(REPO, 'tools', 'lab', 'formats'))
+    import subprocess
+    src = tmp_path / 'three.json'
+    subprocess.run([sys.executable, '-I', os.path.join(REPO, 'tools', 'lab', 'formats', 'build_format.py'), '--format', 'three',
+                    '--plays', 'lab-s2-pnr-drop,lab-s2-pnr-switch,lab-s2-pnr-blitz', '--out', str(src)], check=True, capture_output=True)
+    props = json.loads(src.read_text())
+    e2a = wl.leak_split(_still(str(src), str(tmp_path / 'e2a.png'), 130))
+    assert not e2a['pass'], e2a              # the detector sees the E2A look
+    for bid in ('DEMO_S5_VELMORA', 'DEMO_P10_E_SCHOOL'):
+        P, rep, _ = wl.whitelabel(props, brand(bid), f'lab/brands/{bid}_crest.png')
+        pp = tmp_path / f'{bid}.json'
+        pp.write_text(json.dumps(P))
+        sk = wl.leak_split(_still(str(pp), str(tmp_path / f'{bid}.png'), 130))
+        assert sk['pass'], (bid, sk)

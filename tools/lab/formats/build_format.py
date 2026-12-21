@@ -13,7 +13,7 @@ window computed over all plays of the episode), sequential comparisons only (no 
 red only on the defender at fault, closing question, 12-25 s.
 
   python3 -I tools/lab/formats/build_format.py --format iq --play horns-rp-b-stay-v3 --t 7.4 --out /tmp/iq.json
-  python3 -I tools/lab/formats/build_format.py --format wrongright --wrong lab-lm-wrong-v2 --right lab-lm-right-v3 --out /tmp/wr.json
+  python3 -I tools/lab/formats/build_format.py --format wrongright --out /tmp/wr.json   (default pair: LM_PAIR = lab-lm-wrong-v4 / -right-v4)
   python3 -I tools/lab/formats/build_format.py --format three --plays lab-s2-pnr-drop,lab-s2-pnr-switch,lab-s2-pnr-blitz --out /tmp/e.json
   add --validate (ball suite per play, 60 Hz) and/or --render OUT.mp4 (FormatReel, under /tmp/lab/render.lock, concurrency 2).
 """
@@ -43,6 +43,9 @@ MAX_OVERLAYS = 2
 DUR_RANGE = (12.0, 25.0)
 HOOK_MAX = 4.0
 TACTICAL = {'ring', 'lane', 'tape', 'arrow', 'shot'}
+# THE LAST MAN demo pair = the clean lmpair plays (tools/lab/lmpair, gates PASS). The old lab-lm-wrong-v2 / lab-lm-right-v3 fail the
+# standard gates (PIPELINE_P10.md) and are no longer the default anywhere in the formats (formatskin 2026-12-21).
+LM_PAIR = ('lab-lm-wrong-v4', 'lab-lm-right-v4')
 
 
 # ------------------------------------------------------------------------------------------------ data
@@ -143,18 +146,33 @@ def first_faulty_defender(fa, fb, thr=0.8, after=0.0):
     return best
 
 
-def sync_point(fa, fb, before, tol=0.05):
-    """latest time <= before at which every player matches in both plays within tol (the clips start here, so the
-    rewind lands on the same picture) -> (t, max diff before it)"""
-    sync, worst = 0.0, 0.0
+def sync_metrics(fa, fb, before, tol=0.05):
+    """sync point + the two prefix numbers, with names that say what they measure (formatskin fix):
+      sync_t                     latest time <= before at which every player matches in both plays within tol (the compare clips
+                                 start here, so the rewind lands on the same picture)
+      max_diff_to_sync_m         max player distance between the two plays over [0, sync_t]: what the shared hook claims is identical
+      max_diff_to_error_onset_m  max over [0, before] (before = the fault's 0.3 m deviation onset): includes the divergence AFTER the
+                                 sync point, so it is NOT a prefix-identity number (this is what the old max_diff_before_sync_m was)
+      identical_until_t          last frame of the leading run where every player matches within 1 mm (the exact fork)"""
+    sync, to_sync, worst, ident, run = 0.0, 0.0, 0.0, 0.0, True
     for a, b in zip(fa, fb):
         if a['t'] > before + 1e-6:
             break
         m = max(dist(v, b['P'][k]) for k, v in a['P'].items() if k in b['P'])
-        if m <= tol:
-            sync = round(a['t'], 3)
         worst = max(worst, m)
-    return sync, round(worst, 3)
+        run = run and m <= 1e-3
+        if run:
+            ident = round(a['t'], 3)
+        if m <= tol:
+            sync, to_sync = round(a['t'], 3), worst
+    return {'sync_t': sync, 'max_diff_to_sync_m': round(to_sync, 3), 'max_diff_to_error_onset_m': round(worst, 3),
+            'error_onset_t': round(before, 3), 'identical_until_t': ident}
+
+
+def sync_point(fa, fb, before, tol=0.05):
+    """-> (sync_t, max diff over [0, sync_t]) (see sync_metrics)"""
+    m = sync_metrics(fa, fb, before, tol)
+    return m['sync_t'], m['max_diff_to_sync_m']
 
 
 def deviation_time(fa, fb, who, thr=0.8, after=0.0):
@@ -395,7 +413,8 @@ def build_wrongright(wrong, right, fault=None, hook=None, setup=None, wrong_labe
     auto, E_auto = first_faulty_defender(fa, fb)
     who = fault or auto
     E = deviation_time(fa, fb, who, 0.8) or D0
-    S, pre_diff = sync_point(fa, fb, deviation_time(fa, fb, who, 0.3) or E)
+    SM = sync_metrics(fa, fb, deviation_time(fa, fb, who, 0.3) or E)
+    S = SM['sync_t']
     D0_first = D0
     D0 = S
     # the man the fault leaves open = first catch after the error in the wrong play
@@ -435,7 +454,10 @@ def build_wrongright(wrong, right, fault=None, hook=None, setup=None, wrong_labe
     if lesson:
         p['captions'].append({'start': C1 + 0.2, 'end': D, 'text': lesson})
     p['duration'] = D
-    p['meta'].update({'first_divergence_t': D0_first, 'sync_t': S, 'max_diff_before_sync_m': pre_diff, 'fault': who, 'fault_auto': auto,
+    p['meta'].update({'first_divergence_t': D0_first, 'sync_t': S, 'max_diff_to_sync_m': SM['max_diff_to_sync_m'],
+                      'max_diff_to_error_onset_m': SM['max_diff_to_error_onset_m'], 'error_onset_t': SM['error_onset_t'],
+                      'identical_until_t': SM['identical_until_t'],
+                      'fault': who, 'fault_auto': auto,
                       'mean_defender_dev_m': devs,
                       'error_t': E, 'open_man': rcv, 'catch_t': tcatch})
     return p
@@ -524,7 +546,7 @@ def main(argv=None):
     ap.add_argument('--options', help='iq: comma list of decision_sim option ids (pass:O5,shoot,...)')
     ap.add_argument('--labels', help='iq: id=LABEL;id=LABEL')
     ap.add_argument('--expect', help='iq: coached answer; the build fails if decision_sim v3 disagrees')
-    ap.add_argument('--wrong'); ap.add_argument('--right'); ap.add_argument('--fault')
+    ap.add_argument('--wrong', default=LM_PAIR[0]); ap.add_argument('--right', default=LM_PAIR[1]); ap.add_argument('--fault')
     ap.add_argument('--wrong-label'); ap.add_argument('--right-label'); ap.add_argument('--wrong-caption'); ap.add_argument('--right-caption')
     ap.add_argument('--why')
     ap.add_argument('--plays')

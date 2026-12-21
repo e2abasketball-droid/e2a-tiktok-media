@@ -1,5 +1,12 @@
 # Studio5: flujo comercial de cliente de punta a punta (Lab S2, ola 5, equipo F, rama `lab/studio5`)
 
+> **Actualización formatskin (2026-12-21, ola 6):** el fork `ClubFormatReel.tsx` se eliminó. La marca blanca es ahora la prop
+> opcional `skin` de `template/src/lab/formats/FormatReel.tsx` (paleta, fuentes, `skin.club` = escudo/marca, lower third del club,
+> disclaimer). Sin `skin` la salida E2A es idéntica píxel a píxel (19/19 md5); con `skin` es idéntica al antiguo fork (17/17 md5).
+> `client_flow.py` renderiza `FormatReel` desde `src/lab/formats/entry.tsx` (mismo bundle para el baseline E2A de la QC de fugas).
+> Guardia: `python3 -I tools/lab/formats/e2a_identity.py check`. Las menciones a `ClubFormatReel` de abajo son históricas.
+
+
 Estado: **PROTOTIPO FUNCIONAL**, probado de punta a punta con 3 clubes FICTICIOS (3 vídeos renderizados de verdad, 26 tests).
 Todo es demo con marca ficticia: nadie ha sido contactado, nada se ha publicado, no se ha generado voz.
 

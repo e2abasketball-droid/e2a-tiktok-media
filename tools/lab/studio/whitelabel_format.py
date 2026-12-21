@@ -3,11 +3,12 @@
 
   python3 -I tools/lab/studio/whitelabel_format.py <FormatReel props.json> <brand.json> --out club_props.json [--crest lab/brands/X.png]
 
-Input = the props written by tools/lab/pipeline/run.py (stage edit, build_format.py). Output = props for the composition
-ClubFormatReel (template/src/lab/studio5/entry.tsx): the SAME plays, timings, overlays, titles and captions, plus
-  skin   club palette for every surface (page, court board, panels, pills, accent, kicker, lower third, countdown, compare chips)
-         and the club's bundled display / body fonts (club_identity.resolve: bundled fonts only)
-  club   name lower third (placed in a window free of captions / cards / coverage lower thirds), crest (generated FICTIONAL
+Input = the props written by tools/lab/pipeline/run.py (stage edit, build_format.py). Output = props for the SAME composition
+FormatReel (template/src/lab/formats/entry.tsx) with its optional `skin` prop (formatskin 2026-12-21; the studio5 fork
+ClubFormatReel.tsx was removed): the SAME plays, timings, overlays, titles and captions, plus
+  skin       club palette for every surface (page, court board, panels, pills, accent, kicker, lower third, countdown, compare chips)
+             and the club's bundled display / body fonts (club_identity.resolve: bundled fonts only)
+  skin.club  name lower third (placed in a window free of captions / cards / coverage lower thirds), crest (generated FICTIONAL
          crest under template/public/lab/brands), disclaimer "DEMO CON MARCA FICTICIA" (drawn on every frame)
 QC (exit 2 on ERROR): contrast of every text/overlay pair, accent distinguishable from the white overlay tone, accent never in
 the red family (red = defensive errors only), no colour of the skin within RGB distance 24 of the E2A palette (navy/gold/
@@ -85,7 +86,7 @@ def hexes(obj):
 
 
 def derive_skin(ident, brand):
-    """club identity + resolved brand -> ClubSkin (all hex, see ClubFormatReel.tsx) + qc rows + issues"""
+    """club identity + resolved brand -> FormatSkin (all hex, see FormatReel.tsx FormatSkin) + qc rows + issues"""
     issues = []
     idc = ident['palette']['identity']
     # page background: the club colour taken deep (white text >= 10:1)
@@ -163,7 +164,8 @@ def free_window(props, dur=2.2, start=0.35):
 
 
 def whitelabel(props, brand, crest=None, overrides=None):
-    """FormatReel props + brand JSON -> (ClubFormatReel props, report). Pure (no rendering)."""
+    """FormatReel props + brand JSON -> (skinned FormatReel props, report, identity). Pure (no rendering).
+    The club block lives in P['skin']['club'] (FormatReel also still reads a legacy top-level P['club'])."""
     if not brand.get('is_demo', True):
         raise ValueError('whitelabel_format.py builds FICTIONAL demo identities only (is_demo true); a real club needs written authorisation')
     if props.get('format') not in FORMATS_2D:
@@ -194,8 +196,9 @@ def whitelabel(props, brand, crest=None, overrides=None):
     else:
         issues.append(('WARN', 'club_lower_third', 'no 2.2 s window free of captions / cards / lower thirds: the club name stays in the top mark only'))
     disclaimer = f"{DISCLAIMER_ES} · {ident['disclaimer'] or 'concept identity'}"
-    P['skin'] = skin
-    P['club'] = {'client_id': brand['client_id'], 'name': brand['name'], 'short': short, 'crest': crest, 'disclaimer': disclaimer, 'lowerThird': lt}
+    P.pop('club', None)
+    P['skin'] = dict(skin, club={'client_id': brand['client_id'], 'name': brand['name'], 'short': short, 'crest': crest, 'disclaimer': disclaimer,
+                                 'lowerThird': lt})
     P['id'] = f"wl-{brand['client_id'].lower()}-{props['id']}"[:120]
     P.setdefault('meta', {})['whitelabel'] = {'schema': SCHEMA, 'client_id': brand['client_id'], 'source_id': props['id']}
     if crest and not os.path.exists(os.path.join(REPO, 'template', 'public', crest)):
@@ -203,7 +206,7 @@ def whitelabel(props, brand, crest=None, overrides=None):
     texts = ' '.join(str(s.get(f, '')) for k in ('titles', 'captions', 'lowerThirds') for s in P.get(k, []) for f in ('text', 'kicker', 'title'))
     if re.search(r'\bE2A\b', texts):
         issues.append(('ERROR', 'e2a_text', 'on-screen text still says E2A'))
-    if DISCLAIMER_ES not in P['club']['disclaimer']:
+    if DISCLAIMER_ES not in P['skin']['club']['disclaimer']:
         issues.append(('ERROR', 'disclaimer', 'disclaimer missing'))
     status = 'ERROR' if any(l == 'ERROR' for l, _, _ in issues) else 'WARN' if issues else 'PASS'
     rep = {'schema': SCHEMA, 'status': status, 'client_id': brand['client_id'], 'name': brand['name'], 'format': props['format'],
@@ -211,6 +214,11 @@ def whitelabel(props, brand, crest=None, overrides=None):
            'e2a_text_replaced': replaced, 'disclaimer': disclaimer, 'identity_status': ident['status'],
            'issues': [{'level': l, 'check': c, 'note': n} for l, c, n in issues]}
     return P, rep, ident
+
+
+def club_of(props):
+    """the club block of skinned FormatReel props (skin.club; legacy studio5 props: top-level club) or None"""
+    return (props.get('skin') or {}).get('club') or props.get('club')
 
 
 def leak_ratio(img, d=PIXEL_LEAK_DIST, palette=None):

@@ -55,3 +55,16 @@ empty board under the title gradient (honest but plain); on detail the logo sits
 - wrongright episode with it: text_collisions 0, qc2 --visual-qa only the 2 documented n/a ERRORs (FLOOR_BAD_FRAMES 2D board,
   RT_AUDIO silent); pipeline10 `--idea play:lab-lm-wrong-v4,lab-lm-right-v4 --format wrongright --render` = CANDIDATE (rendered),
   video_score 69.1 / 85. Previews: `SHOWROOM/S2/F_lmpair/`. Tests: `tools/tests/test_lab_lmpair.py` (8).
+
+## formatskin (S2 ola 6, 2026-12-21, rama `lab/formatskin`)
+- `FormatReel` acepta una prop opcional `skin` (marca blanca: paleta, fuentes, `skin.club` = escudo + nombre, lower third del club,
+  disclaimer en todos los frames). Sin `skin` = look E2A **idéntico píxel a píxel** (19 stills, md5). Sustituye al fork
+  `studio5/ClubFormatReel.tsx` (borrado; `whitelabel_format.py` / `client_flow.py` portados, salida idéntica al fork en 17 stills).
+- Guardia de regresión: `python3 -I tools/lab/formats/e2a_identity.py check` (construye los 3 episodios, renderiza 19 frames y
+  compara md5 con `tools/lab/formats/e2a_identity.json`; `record` solo tras un cambio visual intencionado).
+- Last Man por defecto = par limpio `lab-lm-wrong-v4` / `lab-lm-right-v4` (`build_format.LM_PAIR`, `episodes.sh`, situación
+  «Low man» en `bbintel/situations.json`; `pipeline.stages.pick_wrongright` prefiere el gemelo con la misma cola, v4↔v4).
+- Métrica corregida en `meta` de wrongright: `max_diff_to_sync_m` (0..`sync_t`, lo que el hook compartido afirma idéntico),
+  `max_diff_to_error_onset_m` (0..`error_onset_t`, el número antiguo `max_diff_before_sync_m`, que incluía la divergencia
+  posterior al sync), `identical_until_t` (último frame con < 1 mm). Par v4: idéntico hasta 2.467 s, 0.043 m hasta el sync
+  2.600 s, 0.371 m hasta el inicio del error 2.800 s. Par antiguo v2/v3: 0.887 m ya antes del sync (difieren desde 0.13 s).

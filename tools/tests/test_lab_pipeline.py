@@ -48,6 +48,10 @@ def test_resolve_text_and_refusals():
 
 def test_wrongright_pair_picker():
     assert S.pick_wrongright(['lab-lm-right', 'lab-lm-right-v3', 'lab-lm-wrong']) == ['lab-lm-wrong', 'lab-lm-right']
+    # formatskin: the twin with the same tail wins (v4 with v4, even when an older right-v3 is listed first)
+    assert S.pick_wrongright(['lab-lm-right-v3', 'lab-lm-right', 'lab-lm-wrong-v4', 'lab-lm-right-v4']) == ['lab-lm-wrong-v4', 'lab-lm-right-v4']
+    low = S.find_situation('low man')
+    assert S.pick_wrongright(S.situation_pool(low)) == ['lab-lm-wrong-v4', 'lab-lm-right-v4']
     assert S.pick_wrongright(['e2al4-ice-good', 'e2al4-ice-bad']) == ['e2al4-ice-bad', 'e2al4-ice-good']
     assert S.pick_wrongright(['a', 'b']) is None
 
