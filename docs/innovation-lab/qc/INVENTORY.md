@@ -72,3 +72,15 @@ heuristics, voice-stem checks, one report with ERROR / HEURISTIC / HUMAN, and a 
 | `tools/lab/qc/audio_hook.py` | one entry for audio: audio_qc2 analyze + loudness/end + voice stem + any `DETECTORS` dict team D adds (in audio_qc2 or via `E2A_AUDIO_DETECTORS`) | **IN qc2** with `--audio-hook` |
 | `tools/lab/qc/video_score.py` | weighted score (25/20/15/15/10/10/5) from the checks above, OBJECTIVE / ESTIMATE / HUMAN-PENDING, covered weight reported | standalone |
 | `tools/lab/qc/regressions/cases_qa3.py` + `tools/tests/test_lab_qa3.py` | 44 synthetic cases (positive + controls) + 4 real-master cases (`E2A_QA3_REAL=1`) + 4 unit tests | tests |
+
+## 9. Session 2 wave 4 (team H qascore, 2026-12-21): video-kind profiles
+| Tool | What it does | Status |
+|---|---|---|
+| `tools/lab/qc/video_profiles.py` | kinds `3d_reel_with_audio`, `silent_3d_prototype`, `silent_2d_prototype`, `real_footage`: N/A sub-scores (narration_mix on silent clips, animation_realism on real footage) and N/A checks (FLOOR_* on 2D boards / real footage, RT_AUDIO + AUDIO_* on silent clips, RT_FORMAT 32-40.5 s window on demos) each with its reason; `auto` (audio stream + wood-floor pixel share, heuristic, never real footage); per-minute normalisation (floor 30 s) | used by video_score / qc2 |
+| `video_score.py --kind K` | N/A weight leaves the applicable weight (never counted as covered); qc-render-tech + qc-floor-flicker join the score; V3.3 skeleton solved when the kind has bodies (else realism covers only `ROOT_SHARE` = 50 % of its weight, declared split); per-minute score per sub-score and total; top 3 defects with time base (play / video); HUMAN review list; rhythm shot length not scored when no hard cut is detected. Without `--kind` the legacy run is unchanged | opt-in |
+| `qc2.py --kind K` | non-applicable findings become class `N/A` (kept with reason, not ERROR); no LISTEN / STT items on silent kinds | opt-in |
+| `tools/lab/qc/score_batch.py` + `manifests/s2_showroom.json` | scores a manifest of videos one at a time, 6-frame strip when none exists, `scores.json` + `SCORES.md` (Spanish) | standalone |
+| `tools/tests/test_lab_qascore.py` | 19 tests (profiles, N/A, coverage, per-minute, qc2 reclassification, reel-without-audio = ERROR) | tests |
+Known limits: plays are analysed whole even when a demo shows only a few seconds of them (play-time defects outside the clip
+still count); the play mapping of format demos is partly `[ASSUME]` (see the manifest `plays_note`); brand palette score is
+meaningless for white-label client demos; kind is declared by a person after looking at the strip (auto is a heuristic).

@@ -27,7 +27,9 @@ Session 2 (team H qa3), opt-in flags (default run unchanged):
   --visual-qa [--clean C --srt S]                      -> tools/lab/qc/visual_qa.py (track-free blink, glitch frames, cuts,
                          sharpness, burned-in text size / time / contrast / safe area / clipping)
   --audio-hook                                         -> tools/lab/qc/audio_hook.py (audio_qc2 + every DETECTORS entry team D adds)
-Score: tools/lab/qc/video_score.py.
+Wave 4 (qascore), opt-in: --kind K -> tools/lab/qc/video_profiles.py: checks that cannot apply to the kind (FLOOR_* on a 2D
+                         board, RT_AUDIO / audio checks on a silent prototype, ...) become class N/A with their reason.
+Score: tools/lab/qc/video_score.py (--kind too).
 """
 import argparse
 import collections
@@ -290,8 +292,10 @@ def to_md(rep):
     L += ['', '## Summary by check', '', '| class | check | source | n |', '|---|---|---|---|']
     for (cls, chk, src), n in sorted(collections.Counter((f['cls'], f['check'], f['source']) for f in rep['findings']).items()):
         L.append(f'| {cls} | {chk} | {src} | {n} |')
-    for cls in ('ERROR', 'HEURISTIC', 'HUMAN'):
+    for cls in ('ERROR', 'HEURISTIC', 'HUMAN', 'N/A'):
         rows = [f for f in rep['findings'] if f['cls'] == cls]
+        if cls == 'N/A' and not rows:
+            continue
         L += ['', f'## {cls} ({len(rows)})', '']
         if not rows:
             L.append('none')
@@ -417,8 +421,16 @@ def run(a):
         extra = [f for f in r if f['source'] not in ('audio_qc2.py', 'qc2', 'audio_hook.py')]
         findings += extra                       # audio_qc2 / loudness already ran above: only NEW detectors are added
         ran.append(f"audio_hook.py: {', '.join(m['ran'])}; {len(extra)} findings from added detectors")
-    findings += human_items(bool(a.mp4), bool(a.mp4 or a.mix or a.voice))
-    order = {'ERROR': 0, 'HEURISTIC': 1, 'HUMAN': 2}
+    prof = None
+    if getattr(a, 'kind', None):     # wave 4 qascore, opt-in: checks that cannot apply to this kind of video -> class N/A
+        import video_profiles as VP
+        prof = VP.profile(a.kind, VC.probe(a.mp4)['audio'] if a.mp4 else None)
+        keep, na = VP.split_na(findings, prof)
+        findings = keep + [dict(f, cls='N/A', note=f"{f['note']} [N/A for kind {a.kind}: {f['na_reason']}]") for f in na]
+        ran.append(f"video_profiles.py kind {a.kind}: {len(na)} findings N/A ({', '.join(sorted({f['check'] for f in na})) or 'none'})")
+    silent = prof is not None and prof['audio'] is False
+    findings += human_items(bool(a.mp4), bool(a.mp4 or a.mix or a.voice) and not silent)
+    order = {'ERROR': 0, 'HEURISTIC': 1, 'HUMAN': 2, 'N/A': 3}
     findings.sort(key=lambda f: (order[f['cls']], f['check'], f['t0'] or 0))
     counts = dict(collections.Counter(f['cls'] for f in findings))
     rep = {'subject': a.name or os.path.basename(a.play or a.mp4 or 'qc'), 'generated': time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime()),
@@ -454,6 +466,9 @@ def parser():
     ap.add_argument('--visual-qa', action='store_true', help='S2: run visual_qa.py on --mp4')
     ap.add_argument('--clean'); ap.add_argument('--srt')
     ap.add_argument('--audio-hook', action='store_true', help='S2: run audio_hook.py (new audio detectors)')
+    ap.add_argument('--kind', choices=['3d_reel_with_audio', 'silent_3d_prototype', 'silent_2d_prototype', 'real_footage'],
+                    help='wave 4: video-kind profile (tools/lab/qc/video_profiles.py); non-applicable checks become class N/A '
+                         '(kept in the report, not ERROR). Omit = unchanged behaviour')
     ap.add_argument('--name'); ap.add_argument('--out', required=True)
     return ap
 
