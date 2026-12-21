@@ -40,6 +40,10 @@ export const TH3 = {
   driveV: 2.5,        // m/s holder closing speed to the rim = drive
   driveRim: 6.5,      // m only drives that get inside this distance of the rim
   helpGrace: 0.5,     // s after the drive starts the helper must be on the help line (TH.helpLine)
+  helpOccupied: 1.5,  // m (vis3int) a defender this close to an off-ball attacker who is himself in the drive lane (within
+                      //   TH.helpLine of the holder->rim line: post / dunker spot) is guarding the lane already (fronting the
+                      //   post, dunker): he is not the designated helper, leaving him would give the dump-off
+  helpAttach: 1.0,    // s ... and he was already that close to the same attacker this long before the drive started
   deepPerim: 6.0,     // m own man at least this far from the rim = perimeter threat (closeout rule applies)
   deepMargin: 0.15,   // s closeout slower than pass + catch-and-shoot by more than this = TOO DEEP
   // post-screen window
@@ -237,8 +241,9 @@ export const positioningErrors = (play: Play, s: VIState, drives = drivesOf(play
   return out;
 };
 const helperCache = new WeakMap<Play, Map<string, string | undefined>>();
-/** designated helper of a drive: the off-ball defender (not the holder's nearest) closest to the holder->rim line at drive
- *  start + helpGrace (fixed for the whole drive, so the error never jumps from one defender to another) */
+/** designated helper of a drive: the off-ball defender (not the holder's nearest, not one already guarding an attacker who
+ *  stands in the drive lane) closest to the holder->rim line at drive start + helpGrace (fixed for the whole drive, so the
+ *  error never jumps from one defender to another) */
 export const driveHelper = (play: Play, dv: {holder: string; t0: number}): string | undefined => {
   let m = helperCache.get(play);
   if (!m) { m = new Map(); helperCache.set(play, m); }
@@ -247,7 +252,17 @@ export const driveHelper = (play: Play, dv: {holder: string; t0: number}): strin
   const s = flatS(play, Math.min(play.duration, dv.t0 + TH3.helpGrace));
   const hp = s.pos[dv.holder];
   const onBall = s.def.slice().sort((a, b) => dist(s.pos[a], hp) - dist(s.pos[b], hp))[0];
-  const h = s.def.filter((d) => d !== onBall).map((d) => ({d, g: segDist(s.pos[d], hp, RIM).d})).sort((a, b) => a.g - b.g || a.d.localeCompare(b.d))[0]?.d;
+  const cands = s.def.filter((d) => d !== onBall).map((d) => ({d, g: segDist(s.pos[d], hp, RIM).d})).sort((a, b) => a.g - b.g || a.d.localeCompare(b.d));
+  // vis3int fix (switch-b-drive): live occupancy, not the static `guards` matchups (they do not follow a switch). A defender on
+  // an attacker who stands in the drive lane is already in help position by guarding him; the help that can be late comes from
+  // the next defender. If every candidate is occupied, fall back to the nearest (previous rule).
+  // Narrow on purpose (only the SWITCH case): the defender whose assigned man is the driver (he switched off him) and who has
+  // been attached to an attacker standing in the drive lane since helpAttach s before the drive (post front after the switch).
+  // A tagger who rotates onto the roller, or a defender staying attached to his own back-screener, keeps the previous rule.
+  const s0 = flatS(play, Math.max(0, dv.t0 - TH3.helpAttach));
+  const occupied = (d: string) => s.matchups[d] === dv.holder && s.off.some((o) => o !== dv.holder && segDist(s.pos[o], hp, RIM).d < TH.helpLine
+    && dist(s.pos[o], s.pos[d]) < TH3.helpOccupied && dist(s0.pos[o], s0.pos[d]) < TH3.helpOccupied);
+  const h = (cands.find((c) => !occupied(c.d)) ?? cands[0])?.d;
   m.set(k, h);
   return h;
 };

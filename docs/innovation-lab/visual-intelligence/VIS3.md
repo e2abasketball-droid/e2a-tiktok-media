@@ -24,7 +24,7 @@ flock /tmp/lab/render.lock npx remotion still /tmp/lab/vis3/bundle VIS3Lab out.p
 python3 ../tools/lab/vis3_sheet.py <png dir> <sheet dir>
 ```
 In code: `<VIS3D play pt layers={['space']} variant={{space: 'D'}} yaw cam viewW viewH/>` inside `Scene3D`.
-`VIS3Gallery` can output a random black 3D frame (same issue as the VI 2.0 gallery); re-render those with `VIS3Lab`.
+`VIS3Gallery` random black frame: root cause found and fixed in wave 2 (`vis3int`, below).
 
 ## A/B/C verdicts (phone = 360x640 downscale; signal = mean change of the changed pixels, cover = % of frame changed)
 | Concept | A | B | C | D (round 2) | Verdict |
@@ -41,8 +41,62 @@ live gauge (veer2 O1–X5), space + superiority together (2-layer limit).
 
 ## Limitations (honest)
 - Space model = reach time only (no ball, no "value" weighting beyond a useful-area mask). Pocket keys move zone as pockets move.
-- Floor labels are occluded by players' bodies (no de-overlap / avoidPlayers port yet: reuse `vi/labelLayout.ts`).
-- HELP LATE: one designated helper per drive (nearest to the drive line at start + 0.5 s); in `switch-b-drive` it picks X1 (fronting the post) although the play calls X4 the late helper.
+- Floor labels: opt-in `deoverlap` + `avoidPlayers` since wave 2 (`vis3int`); default still clamp-only.
+- HELP LATE: one designated helper per drive (nearest to the drive line at start + 0.5 s, minus the switched post-fronter since wave 2).
 - TOO DEEP is conservative (closeout slower than pass + 0.5 s) and is suppressed for any VI rotation role.
 - Mismatch only on plays with `bodies` (12 plays). Cones/attention use the simulated rig heading, never gaze.
 - Phone metric has no player mask: "dims players" is judged by eye.
+
+
+## Wave 2 `vis3int` (branch `lab/vis3int`, 2026-12-21)
+
+### 1. Label layout port (opt-in) — `template/src/lab/vis3/labels.ts`
+`<VIS3D deoverlap avoidPlayers .../>` (also `VIS3Lab` props and `shot.vis3`). Labels are pushed in place as before and recorded;
+with `deoverlap` they go through `vi/labelLayout.deoverlapLabels` (fixed order: errors first, then the requested layer order,
+then key; continuous push, no per-frame state). `avoidPlayers` adds every player's standing body box (`bodyRect`) as an obstacle,
+so a label slides to the feet instead of sitting on a torso (also with a single label). Absent = clamp-only, as before.
+
+### 2. `shot.vis3` in Tactical3D (opt-in) — engine file touched: `template/src/t3d/Tactical3D.tsx`
+```json
+"vis3": {"layers": ["space"], "look": {"space": "D"}, "budget": 1, "scale": 1.3, "deoverlap": true, "avoidPlayers": true}
+```
+Fields: `layers`, `look` (A/B/C/D per layer), `budget`, `yaw`, `scale`, `spot`, `pair`, `focus`, `labels`, `deoverlap`,
+`avoidPlayers`. Rendered in its own keyed subtree (`vis3:<shot id>`) inside the main Scene3D and the split's first view (same
+places as `shot.vi`). **Combined budget** (`template/src/lab/vis3/budget.ts`): `shot.vi` keeps its live layers (its budget picks
+at that instant, else every listed layer), vis3 gets `min(vis3.budget ?? 2, 2 - viLive)` layers in listed order, so VI + vis3
+<= 2. **Pixel parity**: IntegDemo still f45 of the integ3 props (shot.vi, no vis3), bundle before vs after: md5 identical
+(`c12d56e2…`), max abs diff 0.
+
+### 3. VIS3Gallery random black frame — ROOT CAUSE + fix
+`t3d/Probe.useAssets` calls `setLogo(img)` and `continueRender(h)` in the same tick. React commits the logo later, so for a moment
+there is no pending delayRender while the comp still renders `null` (Scene3D not mounted, so its glb / ThreeCanvas handles are not
+taken yet). A screenshot taken in that window is an empty (black) page. `VIS3Gallery` remounts its child every frame
+(`key={f}`), reopening the window on every frame, hence "random". Same class as the earlier `useGlbs` fix (release only after
+commit). Fix (Lab only, engine hook unchanged): `template/src/lab/stable/useAssetsCommitted.ts` releases in a passive effect after
+the commit that renders with the logo; `VIS3Lab` uses it.
+Regression probe (2D, no WebGL): comp `VIS3AssetsRace` (`src/lab/vis3/raceProbe.tsx`) intercepts `window.remotion_renderReady`
+and logs whether the content is in the DOM at the instant the frame becomes ready. 12 remounting frames, concurrency 2: engine hook
+**7–9 frames ready while empty** (two runs), committed hook **0**. In those runs React still won the race on every pixel (0 empty
+frames in either mp4), which is why the black frame is intermittent; the probe measures the window, not luck.
+Other comps with the same pattern (not changed, engine/production): `VIGallery`/`VILab3D`, `Course3D`, `AnimLab`, `ChoreoLab`.
+
+### 4. HELP LATE X1 vs X4 in `switch-b-drive`
+Cause: the designated helper was "nearest off-ball defender to the drive line". After the switch, X1 fronts O5 in the lane (play
+claim: X1 near O5 at `deny`), so geometrically he is nearest, then drifts off the line as O1 drives past him. The static `guards`
+matchups do not follow the switch. The play says "X4 rotates late" (X4 role: "low man, late help").
+Fix (narrow, `layers.ts driveHelper`): skip a defender whose assigned man is the driver (he switched off him) and who has been
+within 1.5 m of an attacker standing in the drive lane since 1.0 s before the drive. Result: X4, HELP LATE 6.33–6.53 s (stable
+track 6.47–6.80 s). Scan of all 194 plays with drives, before vs after: **2 changed** — `switch-b-drive` X1→X4 (matches the play)
+and `gortat2-a-seal` X1→X4 (play: "X1 chases over and trails … X4 stays home; O1 layup", X4 role "low man: stays home or helps")
+→ **coach review**. Broader rules tried and rejected: occupancy without the switch condition changed 9 plays (X2→X1 in 6 Spain PnR
+plays: wrong, the tagger / back-screener's defender), + a "trailing defender" rule changed 27.
+
+### 5. Demo
+`python3 -I tools/lab/integ/gen_vis3int_props.py OUT --play lab-s2-pnr-hedge --t0 2.0 --t1 8.0 --switch 5.8` → cut planner
+(one elevated shot here: no shot event to cut to `player`), split at 5.8 s (same camera, continuous remap, no visible cut): space
+look D while the hedge opens the floor (9 → 21 m² of ≥ 0.5 s open space), then superiority look B on the 3v2 (5.9–7.5 s) with
+`deoverlap` + `avoidPlayers`; `stableOverlays: true`; comp `IntegDemo` (`src/lab/integ/entry.tsx`), render `--muted`.
+First try on `horns-rp-a-help` rejected before rendering the clip: its open space and its 2v1 peak at the same instant (6.3–7.2 s),
+so "space then superiority" showed an empty floor or a fading label (2 stills checked).
+
+Tests: `node --experimental-strip-types src/lab/vis3/vis3int.test.mts` (10), vis3 25, VI 21 + 22, project3d 6; `tsc` 0.

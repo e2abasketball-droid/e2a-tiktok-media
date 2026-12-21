@@ -6,6 +6,7 @@ import {Composition, registerRoot, useCurrentFrame} from 'remotion';
 import type {Play} from '../../tactical/play.ts';
 import {VIS3Lab, vis3Frames} from './VIS3Lab';
 import type {VIS3LabProps} from './VIS3Lab';
+import {VIS3AssetsRace} from './raceProbe';
 
 /** gallery: frame i = job i (frozen at t0). Plays are shared by id so the props stay small. One browser for every still. */
 type GalleryJob = Omit<VIS3LabProps, 'play'> & {playId: string};
@@ -23,6 +24,8 @@ export const VIS3Compositions: React.FC = () => (
   <Composition id="VIS3Gallery" component={VIS3Gallery as unknown as React.FC<Record<string, unknown>>} durationInFrames={1} fps={30} width={1080} height={1920}
     defaultProps={{plays: {}, jobs: []} as unknown as Record<string, unknown>}
     calculateMetadata={({props}) => ({durationInFrames: Math.max(1, (props as unknown as {jobs: unknown[]}).jobs.length)})} />
+  <Composition id="VIS3AssetsRace" component={VIS3AssetsRace as unknown as React.FC<Record<string, unknown>>} durationInFrames={12} fps={30} width={270} height={480}
+    defaultProps={{hook: 'engine'} as unknown as Record<string, unknown>} />
   </>
 );
 registerRoot(VIS3Compositions);

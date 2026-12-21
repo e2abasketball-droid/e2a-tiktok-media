@@ -15,6 +15,10 @@ import {Overlays3D, projector, setGold3} from './overlays3d';
 import {StableOverlays3D} from '../lab/stable/StableOverlays3D';
 import {VI3D} from '../lab/vi/VI3D';
 import type {VILayer, VI3DProps} from '../lab/vi/VI3D';
+import {VIS3D} from '../lab/vis3/VIS3D';
+import type {Vis3Layer, Vis3Variant} from '../lab/vis3/VIS3D';
+import type {SpotTarget} from '../lab/vis3/layers.ts';
+import {viLiveCount, vis3Allowed} from '../lab/vis3/budget.ts';
 import type {PlayWithActions} from './rig.ts';
 import {Scene3D} from './Scene';
 import type {AthleteRenderer} from './realism-v3/index.ts';
@@ -129,6 +133,13 @@ export type Shot3 = {
     ringFade?: boolean;
     /** Wave F (opt-in, pass-through to VI3D, needs deoverlap): player bodies are label de-overlap obstacles. Absent = off. */
     avoidPlayers?: boolean};
+  /** 2026-12-21 Lab S2 vis3int (opt-in): next-generation vis3 world-space layers (src/lab/vis3/VIS3D.tsx, docs/innovation-lab/
+   *  visual-intelligence/VIS3.md): open space, spotlight, superiority, mismatch, window... look = A/B/C/D treatment per layer
+   *  (phone winners: space D reels / C explainer, spotlight A or D, superiority B). Combined budget with shot.vi: shot.vi keeps
+   *  its live layers, vis3 gets the rest so the total stays <= 2 (src/lab/vis3/budget.ts). Shots without `vis3` render exactly
+   *  as before. */
+  vis3?: {layers: Vis3Layer[]; look?: Partial<Record<Vis3Layer, Vis3Variant>>; budget?: number; yaw?: number; scale?: number;
+    spot?: SpotTarget; pair?: [string, string]; focus?: string[]; labels?: boolean; deoverlap?: boolean; avoidPlayers?: boolean};
 };
 export type Episode3 = {
   id: string;
@@ -373,6 +384,16 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
         yaw={shot.vi.yaw ?? (Math.atan2(-(c.pos[0] - c.target[0]), c.pos[1] - c.target[1]) * 180) / Math.PI} cam={c} viewW={w} viewH={h} />
     </group>
   ) : null;
+  // 2026-12-21 Lab S2 vis3int (opt-in): shot.vis3 = vis3 layers in their own keyed subtree, within the combined budget with
+  // shot.vi (total <= 2). No shot.vis3 = nothing rendered (null child, as before).
+  const vis3Layers = shot.vis3 ? vis3Allowed(shot.vis3.layers, shot.vis3.budget, viLiveCount(play, shot.vi, pt)) : [];
+  const vis3For = (c: typeof cam, w: number, h: number) => shot.vis3 && vis3Layers.length ? (
+    <group key={`vis3:${shot.id}`}>
+      <VIS3D play={play} pt={pt} layers={vis3Layers} variant={shot.vis3.look} scale={shot.vis3.scale} spot={shot.vis3.spot} pair={shot.vis3.pair}
+        focus={shot.vis3.focus} labels={shot.vis3.labels} deoverlap={shot.vis3.deoverlap} avoidPlayers={shot.vis3.avoidPlayers}
+        yaw={shot.vis3.yaw ?? (Math.atan2(-(c.pos[0] - c.target[0]), c.pos[1] - c.target[1]) * 180) / Math.PI} cam={c} viewW={w} viewH={h} />
+    </group>
+  ) : null;
   const freezeOn = scr.some((s) => s.type === 'freeze' || s.type === 'grade');
   const fx = sceneFx(scr as unknown as {type: string; age: number; dur: number; amount?: number; dir?: number}[]);
   const subHide = (ep.subtitleHide ?? []).map(([a, b]) => [T(a), T(b)] as [number, number]);
@@ -398,6 +419,7 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
             athleteMotion={shot.athleteMotion} athleteMesh={shot.athleteMesh} neutral={shot.neutral} debug32={shot.debug32}>
             <OV play={play} pt={pt} items={ov} />
             {viFor(cam, W, H)}
+            {vis3For(cam, W, H)}
           </Scene3D>
         )}
         {!qcProbe && split && !panels && (
@@ -406,6 +428,7 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
               <Scene3D play={play} pt={pt} cam={split.cam1} W={split.w1} H={split.h1} hide={shot.hide} logo={courtLogo} env={shot.env ?? ep.env} faces={ep.faces} players3d={shot.players3d ?? ep.players3d} athleteRenderer={shot.athleteRenderer ?? ep.athleteRenderer}>
                 <OV play={play} pt={pt} items={ov} />
                 {viFor(split.cam1, split.w1, split.h1)}
+                {vis3For(split.cam1, split.w1, split.h1)}
               </Scene3D>
             </div>
             <div style={split.side ? {position: 'absolute', left: split.w1, top: 0, width: W - split.w1, height: H, overflow: 'hidden'} : {position: 'absolute', left: 0, top: split.h1, width: W, height: H - split.h1, overflow: 'hidden'}}>
