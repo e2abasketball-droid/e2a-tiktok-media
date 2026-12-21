@@ -109,3 +109,36 @@ Of the 24 P1 (all A-DROPOUT): 19 now have a V005 candidate version (0 dropouts a
 
 - `AUDIO_AUDIT.csv` (one row per video, all measurements); per-video JSON reports were produced in the session (`/tmp/libfix/aud/`), the CSV keeps every number used here.
 - Re-run: `python3 template/learn/tools/audio_audit_all.py audit <master or concat:parts> --words <props.json> --id E2AL-NNN --json out.json`.
+
+## Appendix — EXPERIMENT: mix rebuilt from the episode branch (videos without an accessible master)
+
+Status **EXPERIMENT** (not a verdict). For the BLOCKED videos the episode `_audio.sh` chain (`_voice.py` → voice-dynamics → limiter, committed take + committed music, generator replaced by the committed meta) was re-run from the branch files (0 credits) and the rebuilt `mix.final.wav` audited with the same tool. Validation: on 021/022 the rebuild nulls against the real V004 audio outside the fill windows (SNR 38.5 / 37.8 dB, corr 1.000); on 044/046/049 the body matches (corr 0.995–0.997) but the intro differs (corr ≈ 0.33), and 024 has a later `_v2_audio.sh` chain. Rebuilds reproduce the **pre-V004 V1 audio**: 021/022/044/046/049 show the dropout V004 already fixed, and 024/048 show none (V004 measured 0 on the real audio) — so the rebuild predicts the presence of the intro dropout in the source mix but **cannot** say what the current master contains. No candidate is built from it. 025, 039, 043: not rebuilt (no music or no take in git).
+
+| Video | Rebuild verdict | LUFS / TP | Dropouts (rebuild) | Reading |
+|---|---|---|---|---|
+| E2AL-003 | P1 | -14.8 / -1.6 | 0:03.08 110 ms -62.6 dB<br>0:03.23 60 ms -67.2 dB | likely affected — needs the master |
+| E2AL-006 | P1 | -15.3 / -1.5 | 0 | loudness of the rebuild only (no dropout) |
+| E2AL-016 | P1 | -14.4 / -2.2 | 0:04.02 50 ms -64.4 dB<br>0:07.82 60 ms -70.9 dB<br>0:09.32 110 ms -79.4 dB | likely affected — needs the master |
+| E2AL-021 | P1 | -14.4 / -2.3 | 0:07.52 130 ms -61.9 dB<br>0:07.69 70 ms -66.4 dB | V004 fixed (cand. valid) |
+| E2AL-022 | P1 | -14.2 / -2.2 | 0:03.96 50 ms -61.9 dB<br>0:04.25 40 ms -61.1 dB<br>0:05.28 120 ms -60.6 dB | V004 fixed (cand. valid) |
+| E2AL-023 | P1 | -14.4 / -2.3 | 0:06.85 50 ms -58.4 dB | likely affected — needs the master |
+| E2AL-024 | PASS_AUTO | -14.3 / -2.3 | 0 | agrees with V004 (0) |
+| E2AL-026 | P1 | -14.9 / -1.5 | 0:05.96 160 ms -62.4 dB<br>0:06.15 90 ms -66.2 dB<br>0:07.44 180 ms -74.8 dB<br>0:08.53 50 ms -56.9 dB | agrees with branch-mix audit |
+| E2AL-027 | P1 | -14.3 / -2.3 | 0:07.53 90 ms -65.6 dB | likely affected — needs the master |
+| E2AL-029 | P1 | -14.3 / -2.3 | 0:05.05 110 ms -61.8 dB<br>0:05.20 40 ms -61.9 dB<br>0:10.26 120 ms -61.3 dB<br>0:10.42 50 ms -62.3 dB<br>0:14.50 90 ms -79.6 dB<br>0:16.93 270 ms -72.9 dB<br>0:18.09 120 ms -59.6 dB | likely affected — needs the master |
+| E2AL-030 | PASS_AUTO | -14.3 / -2.3 | 0 | likely clean |
+| E2AL-031 | P1 | -14.3 / -2.3 | 0:03.99 90 ms -59.2 dB<br>0:06.58 140 ms -59.0 dB<br>0:07.83 50 ms -56.0 dB<br>0:09.21 120 ms -59.8 dB<br>0:09.37 90 ms -66.2 dB<br>0:10.56 70 ms -65.7 dB<br>0:10.67 90 ms -64.8 dB<br>0:15.73 120 ms -60.8 dB<br>0:15.89 40 ms -62.1 dB | likely affected — needs the master |
+| E2AL-032 | PASS_AUTO | -14.4 / -2.3 | 0 | likely clean |
+| E2AL-033 | PASS_AUTO | -14.4 / -2.3 | 0 | likely clean |
+| E2AL-034 | PASS_AUTO | -14.5 / -2.3 | 0 | likely clean |
+| E2AL-035 | P1 | -14.8 / -1.6 | 0:05.05 80 ms -63.8 dB<br>0:05.17 90 ms -66.4 dB<br>0:06.66 70 ms -76.0 dB | likely affected — needs the master |
+| E2AL-036 | P1 | -14.9 / -1.5 | 0:04.66 120 ms -60.6 dB<br>0:04.82 90 ms -61.1 dB<br>0:08.76 110 ms -67.3 dB<br>0:09.78 220 ms -61.7 dB | likely affected — needs the master |
+| E2AL-037 | PASS_AUTO | -14.4 / -2.3 | 0 | likely clean |
+| E2AL-038 | P1 | -14.9 / -1.6 | 0:04.73 140 ms -59.9 dB<br>0:08.81 230 ms -74.3 dB | likely affected — needs the master |
+| E2AL-040 | PASS_AUTO | -14.5 / -2.3 | 0 | likely clean |
+| E2AL-041 | PASS_AUTO | -14.4 / -2.3 | 0 | likely clean |
+| E2AL-042 | PASS_AUTO | -14.4 / -2.3 | 0 | likely clean |
+| E2AL-044 | P1 | -14.5 / -2.3 | 0:11.72 40 ms -62.6 dB<br>0:13.01 190 ms -74.6 dB | V004 fixed (cand. valid) |
+| E2AL-046 | P1 | -14.8 / -1.6 | 0:04.73 40 ms -61.8 dB<br>0:07.54 60 ms -63.8 dB<br>0:11.45 40 ms -60.1 dB | V004 fixed (cand. valid) |
+| E2AL-048 | PASS_AUTO | -14.5 / -2.3 | 0 | agrees with V004 (0) |
+| E2AL-049 | P1 | -14.8 / -1.6 | 0:07.36 160 ms -74.5 dB<br>0:09.78 140 ms -68.5 dB | V004 fixed (cand. valid) |

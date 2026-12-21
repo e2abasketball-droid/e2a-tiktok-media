@@ -56,7 +56,7 @@ Note: the V004 candidates of 021, 022, 044–047, 049 are stored only in `V004/M
 | E2AL-057 | V3 | `E2AL-057_2-1-2_ZONE_DEFENSE/V4` | wav | 0:02.1, 0:05.8 | 2 → 0 | -14.9 → -14.9 | -1.6 → -1.6 | 44.9 dB | `7e2c7e5aec3b1738…` | listen_0m02_0s_before_after.mp3 | PASS_AUTO (0 dropouts, -14.9 LUFS / -1.6 dBTP) |
 | E2AL-058 | V4 | `E2AL-058_212_THREE_QUARTER_PRESS/V5` | remux | 0:06.3, 0:07.4 | 3 → 0 | -15.0 → -15.0 | -2.3 → -2.2 | 43.2 dB | `754551f2edb87499…` | listen_0m06_3s_before_after.mp3 | PASS_AUTO (0 dropouts, -15.0 LUFS / -2.2 dBTP) |
 | E2AL-059 | V3 | `E2AL-059_PRESS_INTO_HALFCOURT/V4` | wav | 0:05.7 | 2 → 0 | -14.7 → -14.7 | -2.5 → -2.4 | 43.2 dB | `0c9deb12eddcee67…` | listen_0m05_6s_before_after.mp3 | PASS_AUTO (0 dropouts, -14.7 LUFS / -2.4 dBTP) |
-| E2AL-060 | V4 | `E2AL-060_SCRAM_SWITCH_MISMATCH_DEFENSE/V5` | wav | 0:04.9, 0:08.7, 0:12.6, 0:13.8, 0:15.1 | 7 → 0 | -14.2 → -14.2 | -2.3 → -2.3 | 44.3 dB | `7ec0f673e00a82da…` | listen_0m04_8s_before_after.mp3, listen_0m15_0s_before_after.mp3 | pending |
+| E2AL-060 | V4 | `E2AL-060_SCRAM_SWITCH_MISMATCH_DEFENSE/V5` | wav | 0:04.9, 0:08.7, 0:12.6, 0:13.8, 0:15.1 | 7 → 0 | -14.2 → -14.2 | -2.3 → -2.3 | 44.3 dB | `7ec0f673e00a82da…` | listen_0m04_8s_before_after.mp3, listen_0m15_0s_before_after.mp3 | PASS_AUTO (0 dropouts, -14.2 LUFS / -2.3 dBTP) |
 
 Full sha256 in each `ENTREGA_V<n>.md` / `evidence_v005.json`. The project folder may add a C2PA box to an uploaded MP4 (seen on 058 V5: joined-part sha differs from the produced file); decoded frames and audio are unchanged.
 
