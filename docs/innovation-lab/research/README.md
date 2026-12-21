@@ -10,6 +10,7 @@ changed. No footage, frames, faces or model weights are in the repo.
 | B | [Motion matching on the E2A mocap library](B-motion-matching.md) | DB = 2 clips / 184 frames; self-test replay OK (0.088 m traj err); on horns-rp-a-help MM skates 1.8-2.6 m/s vs engine 0.07-0.11 m/s, 51-58 DB jumps in 10.4 s | STOP until >= 10 min of E2A locomotion takes exist |
 | C | [Render benchmark](C-render-benchmark.md) | 45-frame VILab3D clip, 7 configs x 2 passes (Wave C factory2): concurrency 1-3 equal, angle = swangle, PNG frames same speed and 47 % smaller MP4 | RUN (measured) |
 | D | [Decision simulator](D-decision-simulator.md) | original 10: v0 5/10, **v1 7/10 (default)**, v1c 6/10; Wave C v2 (pass types + help recovery + lead pass): 6/10 original, 6/12 held-out (v1 4/12) -> not default; RTD check (`rtd_check.py`) | CONTINUE as QC / teaching aid |
+| S2 | [Tech radar, Project 9 (research9, 21 Dec)](S2_TECH_RADAR.md) | 30 technologies; 5 functional tests: Rapier deterministic, restitution err 0.7 % vs cannon-es +35-49 %; engine shot arc a = -13.3 m/s2 median (gravity-true arc: apex 4.27 m, entry 36 deg); CCD IK knees on pole side 53 % vs ik2 100 %; ByteTrack IDF1 0.74 (hard) vs SORT 0.50; Remotion pkgs OK; bpy Cycles 3.5-15 s/frame | ADOPT gravity shot arc (opt-in), TRIAL Rapier bake / ByteTrack / Remotion noise-shapes-Trail-fitText, REJECT cannon-es, CCDIK, 3D CameraMotionBlur |
 
 ## Commands
 ```
