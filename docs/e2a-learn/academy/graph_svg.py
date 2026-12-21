@@ -64,9 +64,15 @@ def render(academy):
             x1, y1 = pos[p]
             sx, sy = x1 + NODE_W / 2, y1 + NODE_H
             ex, ey = x2 + NODE_W / 2, y2
-            if abs(sy - ey) < 4 or ey < sy:
-                sy, ey = y1 + NODE_H / 2, y2 + NODE_H / 2
-                sx, ex = (x1 + NODE_W, x2) if x2 > x1 else (x1, x2 + NODE_W)
+            if abs(y1 - y2) < 4:  # same row: arc above the cards so the edge never crosses a card
+                sx, sy, ex, ey = x1 + NODE_W / 2, y1, x2 + NODE_W / 2, y2
+                lift = 14 + 0.05 * abs(ex - sx)
+                o.append('<path d="M%.0f,%.0f C%.0f,%.0f %.0f,%.0f %.0f,%.0f" fill="none" stroke="%s" '
+                         'stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>' % (
+                             sx, sy, sx, sy - lift, ex, ey - lift, ex, ey, GOLD))
+                continue
+            if ey < sy:
+                sy, ey = y1, y2 + NODE_H
             mid = (sy + ey) / 2
             o.append('<path d="M%.0f,%.0f C%.0f,%.0f %.0f,%.0f %.0f,%.0f" fill="none" stroke="%s" '
                      'stroke-opacity="0.38" stroke-width="1.3" marker-end="url(#arr)"/>' % (
