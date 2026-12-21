@@ -164,6 +164,14 @@ def overlay_budget(ep, fps=30):
     return worst, at
 
 
+def write_spans(target, meta):
+    """QC spans sidecar (showcase.props.json -> showcase.spans.json; the render of it goes next to it) =
+    `spans.py derive --props showcase.meta.json --format demo3d --key <play id>`"""
+    sys.path.insert(0, os.path.join(REPO, 'tools', 'lab', 'qc'))
+    import spans as SP
+    return SP.write_sidecar(target, meta, 'demo3d', key=meta['play'])
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('out'); ap.add_argument('--look2', action='store_true', help='premium look2 lights/AO/ss1.5 (slower render)')
@@ -174,6 +182,7 @@ def main():
     meta['max_overlays'] = {'n': worst, 'at': at}
     json.dump(props, open(os.path.join(a.out, 'showcase.props.json'), 'w'))
     json.dump(meta, open(os.path.join(a.out, 'showcase.meta.json'), 'w'), indent=1)
+    write_spans(os.path.join(a.out, 'showcase.props.json'), meta)
     print(json.dumps({k: meta[k] for k in ('play', 'dur', 'frames', 'shots', 'max_overlays')}))
     if worst > 2:
         print('OVERLAY BUDGET BROKEN', worst, at, file=sys.stderr)

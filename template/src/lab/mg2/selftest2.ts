@@ -8,7 +8,7 @@ import * as M from './index';
 import {FreezeWrap, FREEZE_MAX_PUSH} from '../mg/tactical';
 import {TwoReadsIntro} from '../mg/intros';
 import {MG} from '../mg/core';
-import {MG2_ITEMS, MG2_TOTAL, specName} from './gallery2';
+import {MG2_ITEMS, MG2_STARTS, MG2_TOTAL, itemFrames, specName} from './gallery2';
 import {MG2_SPECS, validateProps} from './specs';
 import type {Pt} from './core2';
 
@@ -99,6 +99,12 @@ const pl = MG2_ITEMS.find((i) => i.name === 'PassLine')!.props;
 const lane = M.laneCheck(M.ptAt(pl.from as M.Track, 0.6), M.ptAt(pl.to as M.Track, 1.15), (pl.defenders as M.Track[]).map((d) => M.ptAt(d, 0.6)));
 ok('demo pass lane measured', typeof lane.clear === 'boolean', lane.clear ? 'CLEAR' : `BLOCKED by X${lane.blocker + 1}`);
 
+// ------------------------------------------------------------------ gallery timeline (qcfix: 1-frame navy hole at 81.2 s)
+ok('gallery items contiguous (no gap / overlap between Sequences)', MG2_STARTS.every((s0, i) => i === 0 ? s0 === 0 : s0 === MG2_STARTS[i - 1] + itemFrames(MG2_ITEMS[i - 1])) &&
+  MG2_TOTAL === MG2_STARTS[MG2_STARTS.length - 1] + itemFrames(MG2_ITEMS[MG2_ITEMS.length - 1]));
+const tr = MG2_ITEMS.find((i) => specName(i.name) === 'TwoReadsIntro')!;
+ok('TwoReadsIntro gallery item: sequential is passed EXPLICITLY, content solid from frame 0', tr.props.mode === 'sequential' && tr.props.contentFade === false);
+
 // ------------------------------------------------------------------ static source checks (legibility at 360x640, palette)
 const dir = path.resolve('src/lab/mg2');
 if (fs.existsSync(dir)) {
@@ -113,6 +119,8 @@ if (fs.existsSync(dir)) {
   ok('no font below 22 px (>= 7 px at 360x640)', small.length === 0, small.join(','));
   const off = [...hexes].filter((h) => !allowed.has(h));
   ok('only brand palette hex colours (+ ball orange, black, warm light)', off.length === 0, off.join(','));
+  const intros = fs.readFileSync(path.resolve('src/lab/mg/intros.tsx'), 'utf8');
+  ok('TwoReadsIntro default mode stays split (session-1 default; sequential is opt-in)', /mode = 'split'/.test(intros) && !/mode = 'sequential'/.test(intros));
 } else console.log('SKIP static source checks (run from template/)');
 
 console.log(fails ? `${fails}/${n} FAILED` : `ALL PASS (${n})`);

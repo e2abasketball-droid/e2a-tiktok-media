@@ -226,8 +226,10 @@ def existing_floor_flicker(mp4, spans_path, td):
     fps = json.load(open(sp)).get('fps', 30)
     res = []
     if r['bad_frames']:
+        # bad_list is capped at 50 frames: the end comes from bad_last (all frames; older gate reports fall back to the list)
+        first, last = r.get('bad_first', r['bad_list'][0]), r.get('bad_last', r['bad_list'][-1])
         res.append(X('ERROR', 'FLOOR_BAD_FRAMES', 'qc-floor-flicker.py', f"{r['bad_frames']} dark/tiled frames: {r['bad_list'][:12]}",
-                     round(r['bad_list'][0] / fps, 3), round(r['bad_list'][-1] / fps, 3), value=r['bad_frames'], limit=0))
+                     round(first / fps, 3), round(last / fps, 3), value=r['bad_frames'], limit=0))
     for f in r['frozen']:
         if f['blinks']:
             res.append(X('ERROR', 'FLOOR_BLINK', 'qc-floor-flicker.py', f"frozen span {f['span']}: {f['blinks']} one-frame blinks at {f['blink_frames'][:10]}",

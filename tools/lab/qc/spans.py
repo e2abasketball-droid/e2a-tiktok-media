@@ -19,6 +19,10 @@ Three weaknesses of the wave-4 kind profiles, fixed here:
 
 Derive a spans file from the comps' own props (no guessing): `python3 -I tools/lab/qc/spans.py derive --props P --format
 format2|formatreel|demo3d [--key K]` prints JSON for the manifest entry's "spans" field.
+SIDECARS (qcfix, wave 7): the builders write the same JSON automatically next to what they make (X.mp4 -> X.spans.json,
+X.props.json -> X.spans.json): build_format.py (+ --render), build_format2.py (props_master + every Format2 render),
+demo3d/gen_showcase.py (showcase.spans.json), right3d/gen_episode.py (episode.spans.json, --format episode), pipeline render
+stage (FormatReel / Format2) and studio/client_flow.py (club render). Play keys are the PLAY IDS (a manifest may remap them).
 """
 import argparse
 import fnmatch
@@ -278,24 +282,86 @@ def from_demo3d(meta, key):
     return {'kind_spans': [], 'designed': [], 'play_windows': {key: pw}, 'source': 'derived from gen_showcase meta shot remaps'}
 
 
+def from_episode(meta, keymap=None):
+    """right3d gen_episode meta (several plays): plays {letter: id}, shots [{at, play: letter, remap}], dur.
+    Windows go under the play id (or keymap[letter] when given); a rewind shot (remap going backwards) is a reversed window."""
+    pw = {}
+    km = keymap if keymap is not None else dict(meta.get('plays') or {})
+    sh = meta['shots']
+    for i, s in enumerate(sh):
+        end = sh[i + 1]['at'] if i + 1 < len(sh) else meta['dur']
+        key = km.get(s['play'], s['play'])
+        r = s['remap']
+        for (l0, q0), (l1, q1) in zip(r[:-1], r[1:]):
+            if abs(q1 - q0) > 1e-6:
+                pw.setdefault(key, []).append({'p0': q0, 'p1': q1, 'v0': s['at'] + l0, 'v1': min(end, s['at'] + l1)})
+    return {'kind_spans': [], 'designed': [], 'play_windows': pw, 'source': 'derived from gen_episode meta shot remaps (per play)'}
+
+
+FORMATS = ('format2', 'formatreel', 'demo3d', 'episode')
+
+
+def derive(props, fmt, key=None, keymap=None):
+    """the exact dict `spans.py derive` prints for these props (validated with load())."""
+    if fmt == 'format2':
+        r = from_format2(props, key or 'P')
+    elif fmt == 'demo3d':
+        r = from_demo3d(props, key or 'P')
+    elif fmt == 'episode':
+        r = from_episode(props, keymap or None)
+    elif fmt == 'formatreel':
+        r = from_formatreel(props, keymap or {})
+    else:
+        raise ValueError(f'format {fmt!r}: one of {FORMATS}')
+    load(r)    # validate
+    return r
+
+
+def dumps(r):
+    return json.dumps(r, indent=1) + '\n'
+
+
+def sidecar_path(target):
+    """X.mp4 -> X.spans.json ; X.props.json / X.json -> X.spans.json (next to the render / the props it describes)"""
+    base, _ = os.path.splitext(target)
+    if base.endswith('.props'):
+        base = base[:-len('.props')]
+    return base + '.spans.json'
+
+
+def write_sidecar(target, props, fmt, key=None, keymap=None, quiet=False):
+    """always-on QC sidecar (qcfix wave 7): writes sidecar_path(target) with exactly what `spans.py derive` prints for the same
+    props / format / key / keymap. `props` = dict or JSON path. Never raises: a sidecar must not break a render (returns None
+    and prints a warning instead)."""
+    try:
+        P = json.load(open(props)) if isinstance(props, str) else props
+        out = sidecar_path(target)
+        txt = dumps(derive(P, fmt, key, keymap))      # derive first: no empty / partial sidecar on a bad props file
+        with open(out, 'w') as f:
+            f.write(txt)
+        return out
+    except Exception as e:     # noqa: BLE001
+        if not quiet:
+            print(f'[spans] sidecar not written for {target}: {type(e).__name__}: {e}', file=sys.stderr)
+        return None
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest='cmd', required=True)
     d = sub.add_parser('derive')
     d.add_argument('--props', required=True)
-    d.add_argument('--format', required=True, choices=['format2', 'formatreel', 'demo3d'])
+    d.add_argument('--format', required=True, choices=list(FORMATS))
     d.add_argument('--key', help='play key for format2 / demo3d')
-    d.add_argument('--keymap', nargs='*', help='formatreel: playId=KEY')
+    d.add_argument('--keymap', nargs='*', help='formatreel: playId=KEY ; episode: letter=KEY (default: the meta plays ids)')
+    d.add_argument('--write', metavar='TARGET', help='also write the sidecar next to TARGET (X.mp4 -> X.spans.json)')
     a = ap.parse_args()
     P = json.load(open(a.props))
-    if a.format == 'format2':
-        r = from_format2(P, a.key or 'P')
-    elif a.format == 'demo3d':
-        r = from_demo3d(P, a.key or 'P')
-    else:
-        r = from_formatreel(P, dict(kv.split('=', 1) for kv in (a.keymap or [])))
-    load(r)    # validate
+    r = derive(P, a.format, a.key, dict(kv.split('=', 1) for kv in (a.keymap or [])))
     print(json.dumps(r, indent=1))
+    if a.write:
+        with open(sidecar_path(a.write), 'w') as f:
+            f.write(dumps(r))
 
 
 if __name__ == '__main__':

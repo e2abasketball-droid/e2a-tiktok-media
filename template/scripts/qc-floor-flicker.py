@@ -45,6 +45,11 @@ def analyse(path, sp):
     for a, b in sp.get("exclude", []):
         excl[int(a * fps):int(b * fps) + 1] = True
     rep = {"file": path, "frames": n, "bad_frames": len(bad), "bad_list": bad[:50], "frozen": [], "shots": [], "cuts": []}
+    # bad_list keeps only the first 50 frames (listing cap); first / last / runs are computed over ALL bad frames (lab qcfix,
+    # 2026-12-21: bad_list[-1] was used as the end time and was wrong on long runs). Additive fields: pass/fail unchanged.
+    rep.update({"bad_first": bad[0] if bad else None, "bad_last": bad[-1] if bad else None,
+                "bad_first_t": round(bad[0] / fps, 3) if bad else None, "bad_last_t": round(bad[-1] / fps, 3) if bad else None,
+                "bad_runs": sum(1 for k, i in enumerate(bad) if k == 0 or i != bad[k - 1] + 1)})
     for a, b in sp["frozen"]:
         i0, i1 = int(round(a * fps)), min(n - 1, int(round(b * fps)))
         idx = [i for i in range(i0 + 1, i1) if not excl[i]]
@@ -98,7 +103,8 @@ if __name__ == "__main__":
         name, path = v.split("=", 1)
         r = analyse(path, sp)
         out[name] = r
-        print(f"== {name}: {r['frames']} frames, bad {r['bad_frames']}")
+        print(f"== {name}: {r['frames']} frames, bad {r['bad_frames']}"
+              + (f" (first {r['bad_first_t']} s, last {r['bad_last_t']} s, {r['bad_runs']} runs)" if r['bad_frames'] else ""))
         for f in r["frozen"]:
             print(f"  frozen {f['span']}: diff mean {f['diff_mean']} p99 {f['diff_p99']} max {f['diff_max']} blinks {f['blinks']} dips {len(f['dips'])} "
                   + " ".join(f"{d['series']}@{d['t']}({d['depth']})" for d in f["dips"][:8]))

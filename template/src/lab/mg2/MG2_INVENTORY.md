@@ -48,7 +48,7 @@ Every anchor prop typed `Track` accepts a fixed `[x,y]`, keyframes `[{t,p:[x,y]}
 | 28 | ParticleField | broadcast.tsx | PARTICLES | NEW | particle systems | seeded dust / embers with depth |
 | 29 | ParticleBurst | broadcast.tsx | PARTICLES | EXTEND | particle systems | pro Burst -> seeded sparks with drag + gravity |
 | 30 | FreezeWrap (improved) | ../mg/tactical.tsx | TIME | IMPROVED | freeze frame | + `push` (≤ 1.08), `flash`, `desaturate` (all opt-in; defaults = previous output) |
-| 31 | TwoReadsIntro (improved) | ../mg/intros.tsx | COMPARE | IMPROVED | two-action comparison | default `mode:'sequential'` (owner rule no split-screen gameplay); `mode:'split'` kept for non-gameplay |
+| 31 | TwoReadsIntro (improved) | ../mg/intros.tsx | COMPARE | IMPROVED | two-action comparison | opt-in `mode:'sequential'` (owner rule no split-screen gameplay: pass it for gameplay); default stays `mode:'split'` (session-1 look, restored by qcfix); `contentFade:false` = content solid from frame 0 (no navy frame after a cut) |
 
 Totals: 29 new components (15 NEW, 14 EXTEND) + 2 improved existing ones.
 
@@ -85,7 +85,7 @@ import {PlayerHighlight, BallHighlight, ScreenPulse, PlayerSpotlight, PlayerIsol
 <ScoreBug home={{abbr:'E2A', score:62, events:[{t:1.1, pts:3}], accent:true}} away={{abbr:'OPP', score:63}} clock={58.4}/>  // demo values only
 <ParticleField kind="dust"/>   <ParticleBurst at={rim} time={1.2}/>
 <FreezeWrap freezeAt={0.6} hold={1.5} focus={p} push={1.06} flash desaturate={0.8}><Plate/></FreezeWrap>
-<TwoReadsIntro left="HELP" right="STAY" leftContent={<A/>} rightContent={<B/>}/>   // sequential by default
+<TwoReadsIntro left="HELP" right="STAY" leftContent={<A/>} rightContent={<B/>} mode="sequential" contentFade={false}/>   // sequential is OPT-IN (default = split)
 ```
 
 ## Commands
