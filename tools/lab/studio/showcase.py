@@ -202,6 +202,55 @@ def build(prospect, out, brand_path=None, render=True, clip=None, bundle='/tmp/l
     return log
 
 
+
+# ------------------------------------------------------------------------------------------------ studio5: client page (HTML)
+def client_page(out_html, club, request, video, stills, sheet, quote, wl_report, pipeline_verdict, timings):
+    """one self-contained showcase page per club (relative links to the files in the same folder). No prices shown to the
+    prospect: the internal quote is linked as a separate file and labelled internal. Disclaimer at top and bottom."""
+    import html as H
+    e = H.escape
+    sk = wl_report['skin']
+    disc = wl_report['disclaimer']
+    sw = ''.join(f'<div class="sw"><i style="background:{c}"></i><b>{e(n)}</b><code>{c}</code></div>' for n, c in (
+        ('page', sk['bgDeep']), ('court', sk['board']['primary']), ('accent', sk['accent']), ('panel', sk['panelHex']), ('defence', sk['board']['defence'])))
+    st = ''.join(f'<figure><img src="{e(os.path.basename(p))}" alt="{e(lbl)}"><figcaption>{e(lbl)}</figcaption></figure>' for lbl, p in stills)
+    qrows = ''.join(f"<tr><td>{e(l['section'])}</td><td>{e(l['label'])}</td><td>{e(str(l['value']))} {e(l['unit'])}</td><td class='{l['tag']}'>{l['tag']}</td></tr>"
+                    for l in quote['lines'] if l['section'] in ('render', 'voice', 'option_3d'))
+    tim = ''.join(f'<li>{e(k)}: {e(str(v))}</li>' for k, v in timings.items())
+    req_text = request.get('input', {}).get('text') or request.get('input', {}).get('idea', '')
+    doc = f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(club['name'])} · demo de flujo de cliente (marca ficticia)</title>
+<style>
+body{{margin:0;font-family:Inter,Arial,sans-serif;background:#f5f4f1;color:#17191d}}
+header{{background:{sk['bgDeep']};color:#fff;padding:28px 32px;border-bottom:8px solid {sk['accent']}}}
+header h1{{margin:6px 0 0;font-size:30px}} .disc{{display:inline-block;background:#000a;color:#fff;font-weight:800;padding:6px 12px;border-radius:6px;letter-spacing:1px}}
+main{{max-width:1100px;margin:0 auto;padding:24px 32px}} section{{background:#fff;border-radius:12px;padding:20px 24px;margin:18px 0;box-shadow:0 2px 8px #0001}}
+.row{{display:flex;gap:24px;flex-wrap:wrap}} video{{width:320px;border-radius:10px;background:#000}} figure{{margin:0;width:170px}} figure img{{width:170px;border-radius:8px}}
+figcaption{{font-size:12px;color:#5e636b}} .sw{{display:inline-flex;align-items:center;gap:6px;margin:4px 14px 4px 0}} .sw i{{width:28px;height:28px;border-radius:6px;display:inline-block;border:1px solid #0002}}
+code{{font-size:12px;color:#5e636b}} table{{border-collapse:collapse;width:100%;font-size:13px}} td{{border-bottom:1px solid #eee;padding:5px 6px}}
+.MEASURED{{color:#0a7d33;font-weight:800}} .ASSUMPTION{{color:#a15c00;font-weight:800}} .DERIVED{{color:#555}} blockquote{{margin:0;padding:10px 14px;border-left:5px solid {sk['accent']};background:#fafafa}}
+ol li{{margin:4px 0}} footer{{text-align:center;padding:24px;color:#5e636b;font-size:13px}}
+</style></head><body>
+<header><span class="disc">{e(disc)}</span><h1>{e(club['name'])}: de la petición del entrenador al vídeo con su identidad</h1>
+<div>Demo del flujo comercial E2A Studio (Lab, prototipo) · formato {e(wl_report['format'])} · {wl_report['duration_s']} s · 9:16</div></header>
+<main>
+<section><h2>1 · Petición del entrenador (ficticia)</h2><blockquote>{e(req_text)}</blockquote>
+<p>Concepto: <b>{e(request.get('concept', ''))}</b> · id {e(request.get('request_id', ''))}</p></section>
+<section><h2>2 · Identidad del club aplicada</h2><div>{sw}</div>
+<p>Tipografía: <b>{e(sk['display'].split(',')[0])}</b> (títulos) / <b>{e(sk['body'].split(',')[0])}</b> (texto) · escudo generado (marca ficticia) · rótulo con el nombre del club.</p>
+<img src="{e(os.path.basename(sheet))}" style="max-width:100%;border-radius:10px" alt="identity sheet"></section>
+<section><h2>3 · Vídeo táctico producido por el pipeline</h2><div class="row">
+<video src="{e(os.path.basename(video))}" controls muted playsinline></video><div class="row" style="flex:1">{st}</div></div>
+<p>Pipeline (idea → jugada → validación baloncesto → edición): <b>{e(pipeline_verdict)}</b>. Vídeo SIN voz (la voz se genera solo con aprobación).</p></section>
+<section><h2>4 · Tiempos y coste de producción (medido vs supuesto)</h2><ul>{tim}</ul>
+<table>{qrows}</table><p>Presupuesto interno completo (no es una oferta): <a href="QUOTE.md">QUOTE.md</a> · <a href="quote.json">quote.json</a></p></section>
+<section><h2>5 · Qué falta para un cliente real</h2><ol><li>Autorización escrita del club para usar su nombre, colores y escudo (aquí todo es ficticio).</li>
+<li>Revisión del entrenador de la jugada y de los textos.</li><li>Voz (una toma Nathaniel, presupuesto con estimate_only) y música, solo con aprobación.</li>
+<li>Nada se ha enviado ni publicado.</li></ol></section>
+</main><footer>{e(disc)} · E2A Innovation Lab · prototipo funcional</footer></body></html>"""
+    open(out_html, 'w').write(doc)
+    return out_html
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--prospect', required=True, choices=sorted(DEMO_FOR)); ap.add_argument('--out', required=True)

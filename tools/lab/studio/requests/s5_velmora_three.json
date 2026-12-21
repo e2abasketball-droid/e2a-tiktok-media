@@ -1,0 +1,6 @@
+{"schema": "e2a.lab.client_request/v1", "request_id": "s5-velmora-01",
+ "concept": "Ball screen at the top: what each coverage gives up",
+ "note": "FICTIONAL demo request (Velmora Basketball Club does not exist). Nobody was contacted.",
+ "club": {"brand_json": "template/src/lab/brands/DEMO_S5_VELMORA.json"},
+ "input": {"text": "O1 has the ball up top. O5 sets a ball screen for O1. The defence switches the screen."},
+ "format": "three"}

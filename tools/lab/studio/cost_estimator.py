@@ -173,6 +173,89 @@ def to_md(E):
     return '\n'.join(L) + '\n'
 
 
+
+# ------------------------------------------------------------------------------------------------ studio5 client quote
+QUOTE_DISCLAIMER = ('PRESUPUESTO INTERNO INDICATIVO · DEMO CON MARCA FICTICIA · Lab prototype, not an offer for any real client · '
+                    'MEASURED = timed in Lab session 2 on this container, ASSUMPTION = editable in cost_assumptions.json')
+TAGS = ('MEASURED', 'ASSUMPTION', 'DERIVED')
+
+
+def client_quote(job, cfg, run_measured=None):
+    """studio5 client flow quote for ONE white-label video (+ optional 3D upgrade line), every line tagged.
+    job: {"name", "client_id", "format", "duration_s", "frames", "with_voice": bool, "include_3d_option": bool}
+    run_measured: {"render_s": float, "concurrency": int, "source": str} = the render this flow just timed (MEASURED)."""
+    M, A_ = cfg['measured_s2'], cfg['client_flow']
+    for k, v in M.items():
+        if not k.startswith('_') and (v.get('tag') != 'MEASURED' or not v.get('source')):
+            raise ValueError(f'measured_s2.{k} must carry tag MEASURED and a source')
+    lines = []
+
+    def add(section, label, value, tag, source, unit=''):
+        assert tag in TAGS
+        lines.append({'section': section, 'label': label, 'value': round(value, 4) if isinstance(value, float) else value, 'unit': unit,
+                      'tag': tag, 'source': source})
+        return value
+    dur = float(job['duration_s']); frames = int(job.get('frames') or round(dur * FPS))
+    r2 = M['render_2d_format']
+    add('render', 'video length', dur, 'MEASURED', 'pipeline edit stage (props duration)', 's')
+    lo = add('render', '2D render s per video second (fast, lock free)', r2['render_s_min'] / r2['video_s'], 'DERIVED',
+             f"render_s_min {r2['render_s_min']} / {r2['video_s']} s ({r2['source']})", 's/s')
+    hi = add('render', '2D render s per video second (incl. lock wait)', r2['render_s_max'] / r2['video_s'], 'DERIVED',
+             f"render_s_max {r2['render_s_max']} / {r2['video_s']} s ({r2['source']})", 's/s')
+    add('render', '2D render forecast for this video (min-max)', f'{lo * dur:.0f}-{hi * dur:.0f}', 'DERIVED', 'duration x s/s', 's')
+    if run_measured and run_measured.get('render_s'):
+        add('render', f"2D render measured on this run (concurrency {run_measured.get('concurrency', 2)})", float(run_measured['render_s']),
+            'MEASURED', run_measured.get('source', 'client_flow run'), 's')
+        render_s = float(run_measured['render_s'])
+    else:
+        render_s = hi * dur
+    revs = add('labour', 'revision rounds', A_['revision_rounds'], 'ASSUMPTION', 'config:client_flow.revision_rounds')
+    render_total = render_s * (1 + revs)
+    add('render', 'render total incl. one re-render per revision', render_total, 'DERIVED', 'render x (1 + revisions)', 's')
+    rc = add('cost', 'render hour cost', A_['render_hour_cost_eur'], 'ASSUMPTION', 'config:client_flow.render_hour_cost_eur', 'EUR/h')
+    render_cost = add('cost', 'render cost', render_total / 3600 * rc, 'DERIVED', 'render total h x cost/h', 'EUR')
+    voice_cost = 0.0
+    credits_lo = credits_hi = 0.0
+    if job.get('with_voice', True):
+        v = M['voice_credits_per_8s_take']
+        v5 = M['voice_credits_5_takes']
+        add('voice', 'credits per 8 s take (min-max)', f"{v['min']}-{v['max']}", 'MEASURED', v['source'], 'credits')
+        add('voice', 'credits per take, 5-take average', v5['value'] / v5['takes'], 'DERIVED', f"{v5['value']} / {v5['takes']} ({v5['source']})", 'credits')
+        takes = add('voice', 'voice takes for this video (owner rule: one take, re-edits reuse it)', A_['voice_takes_per_video'], 'ASSUMPTION',
+                    'config:client_flow.voice_takes_per_video')
+        credits_lo = add('voice', 'credits forecast (low)', v['min'] / v['take_s'] * dur * takes, 'DERIVED', 'min credits / 8 s x duration x takes', 'credits')
+        credits_hi = add('voice', 'credits forecast (high)', v['max'] / v['take_s'] * dur * takes, 'DERIVED', 'max credits / 8 s x duration x takes', 'credits')
+        cp = add('voice', 'credit price', A_['credit_price_eur'], 'ASSUMPTION', 'config:client_flow.credit_price_eur', 'EUR')
+        voice_cost = add('cost', 'voice cost (high forecast)', credits_hi * cp, 'DERIVED', 'credits high x credit price', 'EUR')
+    h = add('labour', 'identity setup (club_identity + white-label review, once)', A_['human_hours_identity_setup'], 'ASSUMPTION',
+            'config:client_flow.human_hours_identity_setup', 'h')
+    h += add('labour', 'per video: coach review, script, edit, QC', A_['human_hours_per_video'], 'ASSUMPTION', 'config:client_flow.human_hours_per_video', 'h')
+    h += add('labour', 'revision hours', A_['revision_hours_per_round'] * revs, 'DERIVED', 'config:client_flow.revision_hours_per_round x rounds', 'h')
+    h += add('labour', 'client management', A_['human_hours_client_management'], 'ASSUMPTION', 'config:client_flow.human_hours_client_management', 'h')
+    rate = add('cost', 'hourly rate', A_['hourly_rate_eur'], 'ASSUMPTION', 'config:client_flow.hourly_rate_eur', 'EUR/h')
+    labour = add('cost', 'labour cost', h * rate, 'DERIVED', 'hours x rate', 'EUR')
+    total = add('summary', 'total cost', labour + render_cost + voice_cost, 'DERIVED', 'labour + render + voice', 'EUR')
+    m = add('price', 'margin target', A_['margin_target'], 'ASSUMPTION', 'config:client_flow.margin_target')
+    price = add('price', 'indicative price (internal)', total / (1 - m), 'DERIVED', 'total / (1 - margin)', 'EUR')
+    opt = None
+    if job.get('include_3d_option'):
+        spf = M['render_3d_s_per_frame']
+        s3 = add('option_3d', '3D render s/frame', spf['value'], 'MEASURED', f"{spf['source']} (concurrency {spf['concurrency']})", 's/frame')
+        opt = add('option_3d', '3D version render time (same length)', s3 * frames, 'DERIVED', f'{frames} frames x s/frame', 's')
+    return {'schema': 'e2a.lab.client_quote/v1', 'name': job.get('name', 'quote'), 'client_id': job.get('client_id'), 'disclaimer': QUOTE_DISCLAIMER,
+            'currency': 'EUR', 'lines': lines,
+            'totals': {'human_hours': round(h, 2), 'render_s_total': round(render_total, 1), 'voice_credits': [round(credits_lo), round(credits_hi)],
+                       'total_cost': round(total, 2), 'indicative_price': round(price, 2), 'render_3d_option_s': round(opt, 1) if opt else None},
+            'counts': {t: sum(1 for l in lines if l['tag'] == t) for t in TAGS}}
+
+
+def quote_md(Q):
+    L = [f"# Presupuesto interno: {Q['name']}", '', f"**{Q['disclaimer']}**", '', '| total | valor |', '|---|---|']
+    L += [f'| {k} | {v} |' for k, v in Q['totals'].items()]
+    L += ['', f"Líneas por etiqueta: {Q['counts']}", '', '| sección | concepto | valor | etiqueta | fuente |', '|---|---|---|---|---|']
+    L += [f"| {l['section']} | {l['label']} | {l['value']} {l['unit']} | **{l['tag']}** | {l['source']} |" for l in Q['lines']]
+    return '\n'.join(L) + '\n'
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('job'); ap.add_argument('--config', default=DEFAULT_CONFIG); ap.add_argument('--json'); ap.add_argument('--md')

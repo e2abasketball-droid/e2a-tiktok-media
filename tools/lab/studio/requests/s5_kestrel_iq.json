@@ -1,0 +1,7 @@
+{"schema": "e2a.lab.client_request/v1", "request_id": "s5-kestrel-01",
+ "concept": "Low man help: find the open man after the pick and roll",
+ "note": "FICTIONAL demo request (Kestrel Bay College does not exist). Nobody was contacted.",
+ "club": {"brand_json": "template/src/lab/brands/DEMO_P10_E_SCHOOL.json"},
+ "input": {"text": "Our wing keeps forcing the shot when the low man helps on the roll. I want a quiz clip: what would you do?",
+           "idea": "low-man"},
+ "format": "iq"}
