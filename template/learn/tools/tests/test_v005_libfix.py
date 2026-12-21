@@ -111,6 +111,8 @@ def test_null_outside_windows():
     assert snr > 100 and lag == 0
     snr2, _, _, _ = AC.null_outside(y, z, [])
     assert snr2 < 40
+    sh = np.concatenate([np.zeros(37, np.float32), y])[:len(y)]
+    assert AC.null_outside(y, sh, [])[1] == 37
 
 
 def test_parse_windows():

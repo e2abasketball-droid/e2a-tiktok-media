@@ -67,7 +67,7 @@ def entrega(ev, a, ver, fixrep=None, audit=None):
               f"{ev['null_snr_outside_windows_db']} dB, lag {ev['lag_out_vs_in']})."]
     if fixrep:
         L += ['', '| Point | Words (‖ = hole) | Level in the hole before → after | Bed ref | Shift | Status |', '|---|---|---|---|---|---|']
-        wmap = {round(d['t'], 2): d.get('words', '') for d in (audit or {}).get('dropouts', [])}
+        wmap = {round(d['t'], 2): d.get('words', '').replace(' | ', ' ‖ ') for d in (audit or {}).get('dropouts', [])}
         for f in fixrep['fixes']:
             L.append(f"| {fmt(f['t'])} ({round((f['end'] - f['t']) * 1000)} ms) | {wmap.get(round(f['t'], 2), '')} | "
                      f"{f.get('before_mean_db')} → {f.get('after_mean_db')} dBFS (min {f.get('after_min_db')}) | {f.get('bed_ref_db')} | "

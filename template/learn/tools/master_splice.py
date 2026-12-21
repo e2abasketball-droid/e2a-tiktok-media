@@ -83,8 +83,11 @@ def cmd_render(a):
             f = os.path.join(a.work, f'w{k0:06d}_{c0:06d}-{c1:06d}.mp4')
             if os.path.exists(f) and os.path.getsize(f) > 0:
                 continue
-            cmd = ['flock', LOCK, 'timeout', '1190', 'npx', 'remotion', 'render', a.comp, f + '.part.mp4', f'--props={a.props}',
-                   f'--frames={c0}-{c1}', f'--public-dir={a.public_dir}', '--gl=swangle', f'--browser-executable={HS}',
+            # --bundle: a pre-built serve URL (npx remotion bundle ...): no 2 GB public-dir copy per chunk (V005)
+            src = [a.bundle, a.comp] if a.bundle else [a.comp]
+            pub = [] if a.bundle else [f'--public-dir={a.public_dir}']
+            cmd = ['flock', LOCK, 'timeout', '1190', 'npx', 'remotion', 'render'] + src + [f + '.part.mp4', f'--props={a.props}',
+                   f'--frames={c0}-{c1}'] + pub + ['--gl=swangle', f'--browser-executable={HS}',
                    f'--concurrency={a.conc}', '--timeout=240000', '--log=error', '--muted', '--codec=h264', '--crf=16',
                    '--pixel-format=yuv420p']
             subprocess.run(cmd, check=True, cwd=a.template)
@@ -194,6 +197,7 @@ def main(argv=None):
     ap.add_argument('--template')
     ap.add_argument('--public-dir')
     ap.add_argument('--comp', default='E2ALearn')
+    ap.add_argument('--bundle', help='render from this pre-built bundle (serve URL) instead of bundling per chunk')
     ap.add_argument('--chunk', type=int, default=225)
     ap.add_argument('--conc', type=int, default=2)
     ap.add_argument('--json')

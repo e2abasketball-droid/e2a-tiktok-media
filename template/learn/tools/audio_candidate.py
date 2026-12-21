@@ -51,8 +51,11 @@ def null_outside(x0, x1, windows, pad=0.1):
     """SNR (dB) of x0 vs x1 outside the windows, best lag within +-2000 samples, and the lag."""
     n = min(len(x0), len(x1))
     seg = slice(int(20 * SR), min(n, int(80 * SR)))
-    c = np.correlate(x1[seg][2000:-2000].astype(np.float64), x0[seg].astype(np.float64), 'valid')
-    lag = int(np.argmax(c)) - 2000
+    a0, a1 = x0[seg].astype(np.float64), x1[seg].astype(np.float64)
+    L = 1 << int(np.ceil(np.log2(len(a0) * 2)))
+    cc = np.fft.irfft(np.fft.rfft(a1, L) * np.conj(np.fft.rfft(a0, L)), L)   # cc[k] = sum x1[i+k] x0[i]
+    lags = np.r_[0:2001, -2000:0]
+    lag = int(lags[np.argmax(cc[lags])])
     d = x1[:n].astype(np.float64) - x0[:n].astype(np.float64)
     for a, b in windows:
         d[max(0, int((a - pad) * SR)):int((b + pad) * SR)] = 0
