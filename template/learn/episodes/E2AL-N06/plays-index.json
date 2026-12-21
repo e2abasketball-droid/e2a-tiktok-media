@@ -1,0 +1,33 @@
+{
+ "learn-n06-reach": {
+  "title": "E2AL-N06 mistake: too close, he reaches - crossover, beaten, a teammate must help, kick-out three",
+  "duration": 6.496,
+  "marks": {
+   "start": 0.0,
+   "reach": 1.05,
+   "drive": 1.5,
+   "beaten": 1.85,
+   "help": 2.2,
+   "kick": 3.3,
+   "kick_c": 3.876,
+   "shot": 4.226,
+   "shot_in": 5.296,
+   "end": 6.496
+  }
+ },
+ "learn-n06-game": {
+  "title": "E2AL-N06 game: arm's length, middle closed; slide, drop-step on the crossover, slide; he picks up near the sideline, hands up",
+  "duration": 7.724,
+  "marks": {
+   "start": 0.0,
+   "slide": 0.7,
+   "cross": 2.3,
+   "drop": 2.42,
+   "slide2": 3.116,
+   "pickup": 4.518,
+   "out": 5.718,
+   "out_c": 6.524,
+   "end": 7.724
+  }
+ }
+}
