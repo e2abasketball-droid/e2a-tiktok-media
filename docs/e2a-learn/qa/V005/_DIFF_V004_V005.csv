@@ -1,0 +1,223 @@
+status,episode,tc,code,class,who,play,evidence
+GONE,E2AL-004,2:41.8,T-3SEC,critical error,O5,e2al4-level-good,O5 3.1 s seguidos en la zona con control en pista delantera (hasta 2.10 m dentro) · visibles 3.1 s seguidos [jugada e2al4-level-good t=3.67-6.77]
+GONE,E2AL-004,2:46.2,T-3SEC,critical error,O5,e2al4-level-good,O5 3.1 s seguidos en la zona con control en pista delantera (hasta 2.10 m dentro) · visibles 3.1 s seguidos [jugada e2al4-level-good t=3.67-6.77]
+GONE,E2AL-010,3:37.7,B-DOUBLE-DRIBBLE,critical error,O1,e2al10-contain,"O1 bota, sujeta el balón 0.50 s y vuelve a botar (dobles: FIBA art. 24) [jugada e2al10-contain t=4.73-5.43]"
+GONE,E2AL-010,5:08.3,B-DOUBLE-DRIBBLE,critical error,O1,e2al10-contain,"O1 bota, sujeta el balón 0.50 s y vuelve a botar (dobles: FIBA art. 24) [jugada e2al10-contain t=4.73-5.43]"
+GONE,E2AL-010,5:41.6,B-DOUBLE-DRIBBLE,critical error,O1,e2al10-contain,"O1 bota, sujeta el balón 0.50 s y vuelve a botar (dobles: FIBA art. 24) [jugada e2al10-contain t=4.73-5.43]"
+GONE,E2AL-020,3:26.0,S-SUB-DESYNC,possible improvement,"finish,help",-,"el rótulo ""NO HELP → FINISH"" se ve 13.6 s después de que la voz termine a decir ""finish help"" (tolerancia 3.5 s después / 1.6 s antes)"
+GONE,E2AL-028,4:07.5,S-CAP-SHORT,minor technical error,-,-,"rótulo de 7 palabras solo 2.52 s (SYS-7 pide ≥ 2.7 s): ""2 ON 1 · SOMEONE IS ALWAYS OPEN"""
+GONE,E2AL-052,0:09.2,S-CAP-SHORT,minor technical error,-,-,"rótulo de 6 palabras solo 2.21 s (SYS-7 pide ≥ 2.4 s): ""THE OFFENSE GETS THE BALL BACK"""
+GONE,E2AL-052,2:10.6,S-CAP-SHORT,minor technical error,-,-,"rótulo de 7 palabras solo 2.16 s (SYS-7 pide ≥ 2.7 s): ""MANY MISSES COME OFF THE WEAK SIDE"""
+GONE,E2AL-053,6:14.9,S-SILENCE,requires human audio review,-,-,11.7 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+GONE,E2AL-055,0:54.9,S-CAP-SHORT,minor technical error,-,-,"rótulo de 9 palabras solo 3.10 s (SYS-7 pide ≥ 3.3 s): ""OR PASS TO A TEAMMATE ALSO BEHIND THE EN"""
+GONE,E2AL-056,0:37.0,S-CAP-SHORT,minor technical error,-,-,"rótulo de 13 palabras solo 4.37 s (SYS-7 pide ≥ 4.5 s): ""A BIG DRIBBLING AT A WING · NOT AT THE R"""
+GONE,E2AL-056,1:54.2,S-CAP-SHORT,minor technical error,-,-,"rótulo de 9 palabras solo 3.13 s (SYS-7 pide ≥ 3.3 s): ""HIS TEAMMATE STAYS BETWEEN THE GIVER AND"""
+GONE,E2AL-058,1:25.0,S-CAP-SHORT,minor technical error,-,-,"rótulo de 7 palabras solo 2.51 s (SYS-7 pide ≥ 2.7 s): ""IF NOT · STOP THE BALL IN FRONT"""
+GONE,E2AL-060,5:48.1,S-CAP-SHORT,minor technical error,-,-,"rótulo de 8 palabras solo 2.60 s (SYS-7 pide ≥ 3.0 s): ""THE BALL IS AWAY · CALL · FRONT · SPRINT"""
+GONE,E2AL-060,5:59.9,S-CAP-SHORT,minor technical error,-,-,"rótulo de 6 palabras solo 2.18 s (SYS-7 pide ≥ 2.4 s): ""EXCHANGE BEFORE THE SCREEN · NO MISMATCH"""
+KEPT,E2AL-001,4:46.4,S-SPLICE,requires human audio review,-,-,"hueco de 1.3 s en mitad de una frase (""the … rim.""): corte o pausa insertada (escuchar)"
+KEPT,E2AL-002,5:37.7,S-SILENCE,requires human audio review,-,-,15.3 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-004,0:31.7,S-CAP-SHORT,minor technical error,-,-,"rótulo de 8 palabras solo 2.83 s (SYS-7 pide ≥ 3.0 s): ""LOW MAN: PROTECT THE RIM · TAG THE ROLLE"""
+KEPT,E2AL-004,0:34.6,S-CAP-SHORT,minor technical error,-,-,"rótulo de 7 palabras solo 2.67 s (SYS-7 pide ≥ 2.7 s): ""WEAK SIDE: HELP · READY TO CLOSE OUT"""
+KEPT,E2AL-004,0:38.9,A-ACCEL,possible improvement,X1,e2al4-drop-good,X1 acelera/frena 23 m/s² (cambio de ritmo brusco) [jugada e2al4-drop-good t=3.00-3.33]
+KEPT,E2AL-004,0:40.0,A-ACCEL,possible improvement,X1,e2al4-drop-good,X1 acelera/frena 23 m/s² (cambio de ritmo brusco) [jugada e2al4-drop-good t=3.00-3.33]
+KEPT,E2AL-004,0:58.5,A-ACCEL,possible improvement,X1,e2al4-drop-good,X1 acelera/frena 23 m/s² (cambio de ritmo brusco) [jugada e2al4-drop-good t=3.00-3.33]
+KEPT,E2AL-004,0:59.6,A-ACCEL,possible improvement,X1,e2al4-drop-good,X1 acelera/frena 23 m/s² (cambio de ritmo brusco) [jugada e2al4-drop-good t=3.00-3.33]
+KEPT,E2AL-004,1:24.1,A-ACCEL,possible improvement,X1,e2al4-drop-pop,X1 acelera/frena 23 m/s² (cambio de ritmo brusco) [jugada e2al4-drop-pop t=3.00-3.33]
+KEPT,E2AL-004,1:39.7,A-ACCEL,possible improvement,X1,e2al4-drop-good,X1 acelera/frena 23 m/s² (cambio de ritmo brusco) [jugada e2al4-drop-good t=3.00-3.33]
+KEPT,E2AL-004,3:30.6,A-ACCEL,minor technical error,O1,e2al4-switch-bad,O1 acelera/frena 33 m/s² (cambio de ritmo brusco) [jugada e2al4-switch-bad t=2.77-2.97]
+KEPT,E2AL-004,4:54.8,A-ACCEL,minor technical error,X1,e2al4-ice-bad,X1 acelera/frena 29 m/s² (cambio de ritmo brusco) [jugada e2al4-ice-bad t=3.47-3.77]
+KEPT,E2AL-004,5:40.7,A-ACCEL,possible improvement,X1,e2al4-drop-good,X1 acelera/frena 23 m/s² (cambio de ritmo brusco) [jugada e2al4-drop-good t=3.00-3.33]
+KEPT,E2AL-004,5:48.5,S-SPLICE,requires human audio review,-,-,"hueco de 1.7 s en mitad de una frase (""the … roller.""): corte o pausa insertada (escuchar)"
+KEPT,E2AL-004,6:23.1,A-ACCEL,minor technical error,X1,e2al4-ice-bad,X1 acelera/frena 29 m/s² (cambio de ritmo brusco) [jugada e2al4-ice-bad t=3.47-3.77]
+KEPT,E2AL-004,6:34.2,A-ACCEL,minor technical error,O1,e2al4-switch-bad,O1 acelera/frena 33 m/s² (cambio de ritmo brusco) [jugada e2al4-switch-bad t=2.77-2.97]
+KEPT,E2AL-004,6:40.6,A-ACCEL,possible improvement,O1,e2al4-hedge-over,O1 acelera/frena 24 m/s² (cambio de ritmo brusco) [jugada e2al4-hedge-over t=2.83-3.07]
+KEPT,E2AL-004,7:18.3,A-ACCEL,possible improvement,X1,e2al4-drop-good,X1 acelera/frena 23 m/s² (cambio de ritmo brusco) [jugada e2al4-drop-good t=3.00-3.33]
+KEPT,E2AL-005,1:45.3,S-SUB-DESYNC,possible improvement,"catch,middle",-,"el rótulo ""CATCH IN THE MIDDLE"" se ve 13.8 s antes de que la voz empiece a decir ""catch middle"" (tolerancia 3.5 s después / 1.6 s antes)"
+KEPT,E2AL-005,7:43.4,S-SPLICE,requires human audio review,-,-,"hueco de 4.1 s en mitad de una frase (""first … trap.""): corte o pausa insertada (escuchar)"
+KEPT,E2AL-006,5:32.5,S-SILENCE,requires human audio review,-,-,7.2 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-007,0:09.4,A-TURN,minor technical error,X5,e2al7-dyn,"X5 cambia de rumbo > 110° en 0,25 s a > 3.5 m/s [jugada e2al7-dyn t=4.50-4.88]"
+KEPT,E2AL-007,0:09.5,A-ACCEL,minor technical error,X5,e2al7-dyn,X5 acelera/frena 44 m/s² (cambio de ritmo brusco) [jugada e2al7-dyn t=4.60-4.80]
+KEPT,E2AL-007,0:33.5,S-CAP-SHORT,minor technical error,-,-,"rótulo de 10 palabras solo 2.91 s (SYS-7 pide ≥ 3.6 s): ""THE HELP COMES FROM THE CORNER → THE COR"""
+KEPT,E2AL-007,0:50.8,S-CAP-SHORT,minor technical error,-,-,"rótulo de 6 palabras solo 2.14 s (SYS-7 pide ≥ 2.4 s): ""+ EMPTY PAINT · DRIVES AND CUTS"""
+KEPT,E2AL-007,0:59.9,S-CAP-SHORT,minor technical error,-,-,"rótulo de 5 palabras solo 1.90 s (SYS-7 pide ≥ 2.1 s): ""+ OCCUPIES THE RIM PROTECTOR"""
+KEPT,E2AL-007,1:08.9,S-CAP-SHORT,minor technical error,-,-,"rótulo de 3 palabras solo 1.22 s (SYS-7 pide ≥ 1.5 s): ""+ STRONG INSIDE"""
+KEPT,E2AL-007,1:34.2,A-TURN,minor technical error,X5,e2al7-dyn,"X5 cambia de rumbo > 110° en 0,25 s a > 3.5 m/s [jugada e2al7-dyn t=4.50-4.88]"
+KEPT,E2AL-007,1:34.3,A-ACCEL,minor technical error,X5,e2al7-dyn,X5 acelera/frena 44 m/s² (cambio de ritmo brusco) [jugada e2al7-dyn t=4.60-4.80]
+KEPT,E2AL-007,1:40.1,A-ACCEL,minor technical error,O2,e2al7-dyn,O2 acelera/frena 26 m/s² (cambio de ritmo brusco) [jugada e2al7-dyn t=8.93-9.20]
+KEPT,E2AL-007,1:41.2,A-ACCEL,minor technical error,X2,e2al7-dyn,X2 acelera/frena 28 m/s² (cambio de ritmo brusco) [jugada e2al7-dyn t=9.63-9.90]
+KEPT,E2AL-007,2:29.1,B-DOUBLE-DRIBBLE,requires coach review,O1,e2al7-mid-bad,"O1 bota, sujeta el balón 0.40 s y vuelve a botar (dobles: FIBA art. 24) [jugada e2al7-mid-bad t=2.31-2.90] · ojo: dentro de un error que se enseña (MISTAKE); confirmar que este fallo es el que se quiere mostrar"
+KEPT,E2AL-007,2:33.2,S-SUB-DESYNC,possible improvement,"baseline,drive",-,"el rótulo ""DRIVE TO THE BASELINE"" se ve 14.7 s antes de que la voz empiece a decir ""baseline drive"" (tolerancia 3.5 s después / 1.6 s antes)"
+KEPT,E2AL-007,2:50.8,S-SUB-DESYNC,possible improvement,"corner,defender,side",-,"el rótulo ""THE BALL-SIDE CORNER DEFENDER HELPS"" se ve 11.4 s antes de que la voz empiece a decir ""corner defender side"" (tolerancia 3.5 s después / 1.6 s antes)"
+KEPT,E2AL-007,3:03.6,S-CAP-SHORT,minor technical error,-,-,"rótulo de 6 palabras solo 2.35 s (SYS-7 pide ≥ 2.4 s): ""BIG: FAR SIDE OF THE RIM"""
+KEPT,E2AL-007,3:34.5,S-CAP-SHORT,minor technical error,-,-,"rótulo de 6 palabras solo 2.16 s (SYS-7 pide ≥ 2.4 s): ""OPTION 2: CORNER AND 45 EXCHANGE"""
+KEPT,E2AL-007,3:48.1,B-DOUBLE-DRIBBLE,critical error,O1,e2al7-bl-empty,"O1 bota, sujeta el balón 0.40 s y vuelve a botar (dobles: FIBA art. 24) [jugada e2al7-bl-empty t=2.54-3.14]"
+KEPT,E2AL-007,3:54.6,S-SUB-DESYNC,possible improvement,"corner,fills",-,"el rótulo ""COORDINATED: THE 45 FILLS THE CORNER"" se ve 6.2 s después de que la voz termine a decir ""corner fills"" (tolerancia 3.5 s después / 1.6 s antes)"
+KEPT,E2AL-007,6:32.2,B-DOUBLE-DRIBBLE,requires coach review,O1,e2al7-mid-bad,"O1 bota, sujeta el balón 0.40 s y vuelve a botar (dobles: FIBA art. 24) [jugada e2al7-mid-bad t=2.31-2.90] · ojo: dentro de un error que se enseña (MISTAKE); confirmar que este fallo es el que se quiere mostrar"
+KEPT,E2AL-007,6:37.4,B-DOUBLE-DRIBBLE,requires coach review,O1,e2al7-mid-static,"O1 bota, sujeta el balón 0.40 s y vuelve a botar (dobles: FIBA art. 24) [jugada e2al7-mid-static t=2.31-2.90] · ojo: dentro de un error que se enseña (MISTAKE); confirmar que este fallo es el que se quiere mostrar"
+KEPT,E2AL-007,7:01.4,S-SILENCE,requires human audio review,-,-,6.8 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-007,7:28.9,S-SILENCE,requires human audio review,-,-,7.8 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-008,6:22.2,S-CAP-SHORT,minor technical error,-,-,"rótulo de 4 palabras solo 1.62 s (SYS-7 pide ≥ 1.8 s): ""ONE AT A TIME"""
+KEPT,E2AL-008,6:46.3,S-SILENCE,requires human audio review,-,-,8.0 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-008,7:00.0,S-SILENCE,requires human audio review,-,-,7.5 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-008,7:13.5,S-SILENCE,requires human audio review,-,-,6.7 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-009,6:36.5,S-SILENCE,requires human audio review,-,-,9.5 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-009,7:08.0,S-SILENCE,requires human audio review,-,-,8.8 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-009,7:29.3,S-SILENCE,requires human audio review,-,-,9.0 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-010,3:14.1,S-SUB-DESYNC,possible improvement,"second,support,trap",-,"el rótulo ""SUPPORT → SECOND TRAP  ·  NO SUPPORT"" se ve 7.5 s antes de que la voz empiece a decir ""second support trap"" (tolerancia 3.5 s después / 1.6 s antes)"
+KEPT,E2AL-011,2:31.2,A-ACCEL,minor technical error,O5,e2al11-c6-early,O5 acelera/frena 32 m/s² (cambio de ritmo brusco) [jugada e2al11-c6-early t=3.27-3.47]
+KEPT,E2AL-011,4:25.5,A-ACCEL,minor technical error,O5,e2al11-c6-early,O5 acelera/frena 32 m/s² (cambio de ritmo brusco) [jugada e2al11-c6-early t=3.27-3.47]
+KEPT,E2AL-011,4:55.2,S-SILENCE,requires human audio review,-,-,8.3 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-011,5:15.7,A-ACCEL,minor technical error,O5,e2al11-p2,O5 acelera/frena 32 m/s² (cambio de ritmo brusco) [jugada e2al11-p2 t=3.27-3.47]
+KEPT,E2AL-011,5:25.1,A-ACCEL,minor technical error,O5,e2al11-p2,O5 acelera/frena 32 m/s² (cambio de ritmo brusco) [jugada e2al11-p2 t=3.27-3.47]
+KEPT,E2AL-012,0:35.0,S-SILENCE,requires human audio review,-,-,8.8 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-012,6:25.1,S-SILENCE,requires human audio review,-,-,11.7 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-012,6:40.5,S-SILENCE,requires human audio review,-,-,11.9 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-012,6:57.0,S-SILENCE,requires human audio review,-,-,11.7 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-012,7:12.9,S-SILENCE,requires human audio review,-,-,10.9 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-014,3:07.5,S-SUB-DESYNC,possible improvement,read,-,"el rótulo ""READ 2 · THE DUMP-OFF"" se ve 3.9 s después de que la voz termine a decir ""read"" (tolerancia 3.5 s después / 1.6 s antes)"
+KEPT,E2AL-015,4:38.6,S-SILENCE,requires human audio review,-,-,13.4 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-015,5:12.8,S-SILENCE,requires human audio review,-,-,8.1 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-016,4:48.8,S-SILENCE,requires human audio review,-,-,9.4 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-017,5:39.6,S-SILENCE,requires human audio review,-,-,9.5 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-019,4:54.7,S-SILENCE,requires human audio review,-,-,9.5 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-020,0:12.6,S-SUB-DESYNC,possible improvement,"closeouts,defensive",-,"el rótulo ""CLOSEOUTS AND DEFENSIVE FOOTWORK"" se ve 8.1 s después de que la voz termine a decir ""closeouts defensive"" (tolerancia 3.5 s después / 1.6 s antes)"
+KEPT,E2AL-024,0:14.8,S-SUB-DESYNC,possible improvement,"matchup,zone",-,"el rótulo ""HOW TO ATTACK A MATCHUP ZONE"" se ve 9.4 s después de que la voz termine a decir ""matchup zone"" (tolerancia 3.5 s después / 1.6 s antes)"
+KEPT,E2AL-024,5:33.9,S-SILENCE,requires human audio review,-,-,6.8 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-025,3:42.3,B-DOUBLE-DRIBBLE,minor technical error,O2,e2al25-reverse,"O2 bota, sujeta el balón 0.60 s y vuelve a botar (dobles: FIBA art. 24) [jugada e2al25-reverse t=9.63-10.43]"
+KEPT,E2AL-025,4:26.2,S-SUB-DESYNC,possible improvement,"court,half",-,"el rótulo ""THE 1-2-2 HALF-COURT ZONE"" se ve 4.9 s después de que la voz termine a decir ""court half"" (tolerancia 3.5 s después / 1.6 s antes)"
+KEPT,E2AL-026,4:25.0,S-SILENCE,requires human audio review,-,-,14.3 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-027,0:30.0,S-SPLICE,requires human audio review,the,-,"palabra de 27 ms (""the"") junto a un hueco de 0.5 s: posible resto de empalme (escuchar)"
+KEPT,E2AL-027,1:42.3,S-SILENCE,requires human audio review,-,-,7.1 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-027,2:06.8,S-SILENCE,requires human audio review,-,-,7.1 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-027,3:18.9,S-SILENCE,requires human audio review,-,-,7.0 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-027,3:44.3,S-SILENCE,requires human audio review,-,-,7.0 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-027,4:06.9,S-SILENCE,requires human audio review,-,-,6.9 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-028,4:21.2,S-CAP-SHORT,minor technical error,-,-,"rótulo de 5 palabras solo 2.04 s (SYS-7 pide ≥ 2.1 s): ""DO NOT STAND AND WATCH"""
+KEPT,E2AL-029,0:32.1,A-ACCEL,possible improvement,X1,e2al4-drop-good,X1 acelera/frena 23 m/s² (cambio de ritmo brusco) [jugada e2al4-drop-good t=3.00-3.33]
+KEPT,E2AL-029,5:22.1,S-SUB-DESYNC,possible improvement,screen,-,"el rótulo ""SCREEN AND STAND"" se ve 4.7 s después de que la voz termine a decir ""screen"" (tolerancia 3.5 s después / 1.6 s antes)"
+KEPT,E2AL-030,5:15.6,A-ACCEL,possible improvement,X2,e2al30-pnr,X2 acelera/frena 20 m/s² (cambio de ritmo brusco) [jugada e2al30-pnr t=7.80-8.17]
+KEPT,E2AL-031,3:12.1,B-DOUBLE-DRIBBLE,critical error,O1,e2al31-screenmm,"O1 bota, sujeta el balón 0.92 s y vuelve a botar (dobles: FIBA art. 24) [jugada e2al31-screenmm t=1.60-2.71]"
+KEPT,E2AL-031,3:15.7,B-DOUBLE-DRIBBLE,minor technical error,O1,e2al31-screenmm,"O1 bota, sujeta el balón 0.92 s y vuelve a botar (dobles: FIBA art. 24) [jugada e2al31-screenmm t=1.60-2.71]"
+KEPT,E2AL-031,5:23.6,S-SILENCE,requires human audio review,-,-,12.3 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-031,5:39.5,S-SILENCE,requires human audio review,-,-,12.8 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-031,5:47.2,S-SUB-DESYNC,possible improvement,"angle,seal",-,"el rótulo ""SEAL · LIFT FOR THE ANGLE · ENTRY FR"" se ve 9.2 s después de que la voz termine a decir ""angle seal"" (tolerancia 3.5 s después / 1.6 s antes)"
+KEPT,E2AL-031,5:56.3,S-SILENCE,requires human audio review,-,-,13.4 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-031,6:00.5,S-SUB-DESYNC,possible improvement,"help,kick,mismatch,open,shoote",-,"el rótulo ""HELP ON THE MISMATCH · KICK OUT · SW"" se ve 4.5 s después de que la voz termine a decir ""help kick mismatch open shooter swing"" (tolerancia 3.5 s después / 1.6 s antes)"
+KEPT,E2AL-032,0:12.1,S-SUB-DESYNC,possible improvement,"defenders,zone",-,"el rótulo ""FOUR DEFENDERS IN A BOX · ZONE"" se ve 3.9 s después de que la voz termine a decir ""defenders zone"" (tolerancia 3.5 s después / 1.6 s antes)"
+KEPT,E2AL-033,4:47.9,S-SILENCE,requires human audio review,-,-,9.3 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-033,5:07.1,S-SILENCE,requires human audio review,-,-,7.1 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-033,5:23.0,S-SILENCE,requires human audio review,-,-,11.2 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-034,4:58.0,S-SUB-DESYNC,possible improvement,"blitz,pass,pocket",-,"el rótulo ""BLITZ → POCKET PASS → DUMP-OFF"" se ve 4.1 s después de que la voz termine a decir ""blitz pass pocket"" (tolerancia 3.5 s después / 1.6 s antes)"
+KEPT,E2AL-034,5:24.5,S-SILENCE,requires human audio review,-,-,6.5 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-036,3:41.0,S-SPLICE,requires human audio review,The,-,"""trap."" y ""The"" se solapan 0.16 s en la alineación (posible empalme)"
+KEPT,E2AL-036,5:00.1,S-SILENCE,requires human audio review,-,-,7.3 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-036,5:26.6,S-SILENCE,requires human audio review,-,-,8.0 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-037,0:23.7,S-SILENCE,requires human audio review,-,-,6.2 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-037,4:02.2,S-SILENCE,requires human audio review,-,-,7.2 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-037,4:16.8,S-SILENCE,requires human audio review,-,-,7.8 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-037,4:31.7,S-SILENCE,requires human audio review,-,-,8.3 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-038,4:37.0,B-DOUBLE-DRIBBLE,critical error,O1,e2al38-c9-drag,"O1 bota, sujeta el balón 0.89 s y vuelve a botar (dobles: FIBA art. 24) [jugada e2al38-c9-drag t=2.80-3.89]"
+KEPT,E2AL-038,5:42.6,S-SILENCE,requires human audio review,-,-,6.8 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-040,2:36.8,B-DOUBLE-DRIBBLE,minor technical error,O1,e2al40-bscreen,"O1 bota, sujeta el balón 1.20 s y vuelve a botar (dobles: FIBA art. 24) [jugada e2al40-bscreen t=3.95-5.35]"
+KEPT,E2AL-040,4:57.3,B-DOUBLE-DRIBBLE,minor technical error,O1,e2al40-bscreen,"O1 bota, sujeta el balón 1.20 s y vuelve a botar (dobles: FIBA art. 24) [jugada e2al40-bscreen t=3.95-5.35]"
+KEPT,E2AL-041,0:26.6,S-SILENCE,requires human audio review,-,-,7.9 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-041,4:52.6,S-SILENCE,requires human audio review,-,-,6.9 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-041,5:06.8,S-SILENCE,requires human audio review,-,-,10.8 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-041,5:25.1,S-SILENCE,requires human audio review,-,-,8.0 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-042,4:35.8,S-SILENCE,requires human audio review,-,-,6.2 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-042,4:50.6,S-SILENCE,requires human audio review,-,-,6.1 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-042,5:03.5,S-SILENCE,requires human audio review,-,-,6.2 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-044,3:16.4,T-ARROW-ROUTE,requires coach review,X2,e2al44-lowman,la flecha de ruta se separa 7.4 m del recorrido real de X2
+KEPT,E2AL-044,3:17.8,T-ARROW-ROUTE,requires coach review,X4,e2al44-lowman,la flecha de ruta se separa 3.8 m del recorrido real de X4
+KEPT,E2AL-044,5:30.7,S-SILENCE,requires human audio review,-,-,10.8 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-044,5:33.2,S-SUB-DESYNC,possible improvement,"contested,drop",-,"el rótulo ""THE DROP IS LOW · THE SHOOTER IS ATT"" se ve 3.7 s después de que la voz termine a decir ""contested drop"" (tolerancia 3.5 s después / 1.6 s antes)"
+KEPT,E2AL-044,5:45.3,S-SILENCE,requires human audio review,-,-,10.9 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-044,5:60.0,S-SILENCE,requires human audio review,-,-,11.9 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-044,6:03.7,S-SUB-DESYNC,possible improvement,"blitz,corner,roll,short",-,"el rótulo ""THE OFFENSE BEATS THE BLITZ: SHORT R"" se ve 5.1 s después de que la voz termine a decir ""blitz corner roll short"" (tolerancia 3.5 s después / 1.6 s antes)"
+KEPT,E2AL-044,6:16.6,S-SILENCE,requires human audio review,-,-,11.7 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-045,0:16.2,S-SUB-DESYNC,possible improvement,"court,half,waits",-,"el rótulo ""HALF COURT: WAITS AT MIDCOURT"" se ve 5.3 s antes de que la voz empiece a decir ""court half waits"" (tolerancia 3.5 s después / 1.6 s antes)"
+KEPT,E2AL-045,1:15.5,S-SUB-DESYNC,possible improvement,"middle,sideline,take",-,"el rótulo ""TAKE THE MIDDLE · TURN HIM UP THE SI"" se ve 14.1 s después de que la voz termine a decir ""middle sideline take"" (tolerancia 3.5 s después / 1.6 s antes)"
+KEPT,E2AL-046,2:25.7,B-TRAVEL,requires coach review,O2,e2al46-sw-back,"O2 se desplaza 1.9 m sin botar tras recibir en carrera, antes de pasar o tirar (límite 1.2 m: posibles pasos) [jugada e2al46-sw-back t=6.02-6.57]"
+KEPT,E2AL-046,4:54.5,S-SILENCE,requires human audio review,-,-,21.5 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-047,6:25.6,S-SILENCE,requires human audio review,-,-,6.5 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-048,0:14.5,S-SUB-DESYNC,possible improvement,catch,-,"el rótulo ""NO COMFORTABLE CATCH"" se ve 7.3 s después de que la voz termine a decir ""catch"" (tolerancia 3.5 s después / 1.6 s antes)"
+KEPT,E2AL-048,5:07.2,S-SUB-DESYNC,possible improvement,"catch,easy",-,"el rótulo ""HAND IN THE LANE · SEES BOTH · NO EA"" se ve 6.3 s después de que la voz termine a decir ""catch easy"" (tolerancia 3.5 s después / 1.6 s antes)"
+KEPT,E2AL-049,4:40.3,S-SILENCE,requires human audio review,-,-,11.7 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-050,3:00.7,B-DOUBLE-DRIBBLE,minor technical error,O4,e2al50-keep,"O4 bota, sujeta el balón 0.72 s y vuelve a botar (dobles: FIBA art. 24) [jugada e2al50-keep t=3.62-4.54]"
+KEPT,E2AL-050,3:02.2,B-DOUBLE-DRIBBLE,critical error,O4,e2al50-keep,"O4 bota, sujeta el balón 0.72 s y vuelve a botar (dobles: FIBA art. 24) [jugada e2al50-keep t=3.62-4.54]"
+KEPT,E2AL-050,6:24.0,S-SILENCE,requires human audio review,-,-,6.3 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-052,0:43.5,S-CAP-SHORT,minor technical error,-,-,"rótulo de 6 palabras solo 2.36 s (SYS-7 pide ≥ 2.4 s): ""WHO IS COMING TO THE GLASS?"""
+KEPT,E2AL-052,2:31.5,S-CAP-SHORT,minor technical error,-,-,"rótulo de 7 palabras solo 2.60 s (SYS-7 pide ≥ 2.7 s): ""BOX OUT FIRST · THEN READ THE BALL"""
+KEPT,E2AL-052,3:34.4,S-CAP-SHORT,minor technical error,-,-,"rótulo de 3 palabras solo 1.39 s (SYS-7 pide ≥ 1.5 s): ""NOT DONE YET"""
+KEPT,E2AL-053,6:03.6,S-SILENCE,requires human audio review,-,-,11.2 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-053,6:24.3,S-SILENCE,requires human audio review,-,-,13.0 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-053,6:43.1,S-SILENCE,requires human audio review,-,-,11.7 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-054,0:05.8,S-CAP-SHORT,minor technical error,-,-,"rótulo de 4 palabras solo 1.76 s (SYS-7 pide ≥ 1.8 s): ""NOT GAMBLING FOR STEALS"""
+KEPT,E2AL-054,4:22.5,S-CAP-SHORT,minor technical error,-,-,"rótulo de 4 palabras solo 1.47 s (SYS-7 pide ≥ 1.8 s): ""SEE MAN AND BALL"""
+KEPT,E2AL-054,4:29.4,S-CAP-SHORT,minor technical error,-,-,"rótulo de 3 palabras solo 0.85 s (SYS-7 pide ≥ 1.5 s): ""NO BLIND JUMPS"""
+KEPT,E2AL-054,4:35.5,S-CAP-SHORT,minor technical error,-,-,"rótulo de 4 palabras solo 1.01 s (SYS-7 pide ≥ 1.8 s): ""STAY BEHIND THE BALL"""
+KEPT,E2AL-054,4:35.5,S-SUB-DESYNC,possible improvement,"ball,behind",-,"el rótulo ""STAY BEHIND THE BALL"" se ve 14.1 s después de que la voz termine a decir ""ball behind"" (tolerancia 3.5 s después / 1.6 s antes)"
+KEPT,E2AL-055,0:52.2,S-CAP-SHORT,minor technical error,-,-,"rótulo de 9 palabras solo 2.60 s (SYS-7 pide ≥ 3.3 s): ""ANYWHERE BEHIND THE ENDLINE · HE MAY RUN"""
+KEPT,E2AL-055,0:58.4,S-CAP-SHORT,minor technical error,-,-,"rótulo de 6 palabras solo 2.10 s (SYS-7 pide ≥ 2.4 s): ""FIVE SECONDS TO RELEASE THE BALL"""
+KEPT,E2AL-055,1:00.6,S-CAP-SHORT,minor technical error,-,-,"rótulo de 8 palabras solo 2.24 s (SYS-7 pide ≥ 3.0 s): ""NO STEP ONTO THE COURT WHILE RELEASING I"""
+KEPT,E2AL-055,1:14.3,S-CAP-SHORT,minor technical error,-,-,"rótulo de 11 palabras solo 3.28 s (SYS-7 pide ≥ 3.9 s): ""OUT OF BOUNDS HE CANNOT PLAY THE BALL: S"""
+KEPT,E2AL-055,2:33.7,S-CAP-SHORT,minor technical error,-,-,"rótulo de 9 palabras solo 2.64 s (SYS-7 pide ≥ 3.3 s): ""NEVER LEAVE THE BALL WITHOUT A PASS BEHI"""
+KEPT,E2AL-055,3:56.1,S-CAP-SHORT,minor technical error,-,-,"rótulo de 4 palabras solo 1.70 s (SYS-7 pide ≥ 1.8 s): ""STEP IN AT ONCE"""
+KEPT,E2AL-055,4:06.2,S-CAP-SHORT,minor technical error,-,-,"rótulo de 5 palabras solo 1.67 s (SYS-7 pide ≥ 2.1 s): ""MOVE OUT OF THE LANE"""
+KEPT,E2AL-055,4:19.0,S-CAP-SHORT,minor technical error,-,-,"rótulo de 5 palabras solo 1.99 s (SYS-7 pide ≥ 2.1 s): ""NO PASS BEHIND THE BALL"""
+KEPT,E2AL-055,4:19.0,S-SUB-DESYNC,possible improvement,"ball,pass",-,"el rótulo ""NO PASS BEHIND THE BALL"" se ve 4.5 s después de que la voz termine a decir ""ball pass"" (tolerancia 3.5 s después / 1.6 s antes)"
+KEPT,E2AL-055,4:24.4,S-CAP-SHORT,minor technical error,-,-,"rótulo de 7 palabras solo 1.09 s (SYS-7 pide ≥ 2.7 s): ""ILLEGAL THROW-IN · BALL TO THE OTHER TEA"""
+KEPT,E2AL-055,4:24.4,S-SUB-DESYNC,possible improvement,"ball,other,team",-,"el rótulo ""ILLEGAL THROW-IN · BALL TO THE OTHER"" se ve 4.4 s antes de que la voz empiece a decir ""ball other team"" (tolerancia 3.5 s después / 1.6 s antes)"
+KEPT,E2AL-055,4:38.7,S-SILENCE,requires human audio review,-,-,11.5 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-055,5:00.5,S-SILENCE,requires human audio review,-,-,8.8 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-055,5:19.8,S-SILENCE,requires human audio review,-,-,8.7 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-056,0:16.3,S-CAP-SHORT,minor technical error,-,-,"rótulo de 11 palabras solo 2.12 s (SYS-7 pide ≥ 3.9 s): ""THE DEFENSE DID NOTHING WRONG · AND STIL"""
+KEPT,E2AL-056,0:30.5,S-CAP-SHORT,minor technical error,-,-,"rótulo de 7 palabras solo 2.42 s (SYS-7 pide ≥ 2.7 s): ""LIKE A PICK AND ROLL · BUT FASTER"""
+KEPT,E2AL-056,0:50.3,S-CAP-SHORT,minor technical error,-,-,"rótulo de 5 palabras solo 1.40 s (SYS-7 pide ≥ 2.1 s): ""THE RECEIVER'S DEFENDER CALLS IT"""
+KEPT,E2AL-056,1:33.3,S-CAP-SHORT,minor technical error,-,-,"rótulo de 5 palabras solo 1.66 s (SYS-7 pide ≥ 2.1 s): ""IT TAKES AWAY THE DRIVE"""
+KEPT,E2AL-056,1:48.0,S-CAP-SHORT,minor technical error,-,-,"rótulo de 6 palabras solo 2.08 s (SYS-7 pide ≥ 2.4 s): ""X5 → THE RECEIVER · X2 → THE GIVER"""
+KEPT,E2AL-056,2:27.4,B-DOUBLE-DRIBBLE,minor technical error,O5,e2al56-deny,"O5 bota, sujeta el balón 1.65 s y vuelve a botar (dobles: FIBA art. 24) [jugada e2al56-deny t=1.55-3.40]"
+KEPT,E2AL-056,2:33.3,B-DOUBLE-DRIBBLE,requires coach review,O5,e2al56-deny,"O5 bota, sujeta el balón 1.65 s y vuelve a botar (dobles: FIBA art. 24) [jugada e2al56-deny t=1.55-3.40] · ojo: dentro de un error que se enseña (MISTAKE); confirmar que este fallo es el que se quiere mostrar"
+KEPT,E2AL-056,2:34.3,B-DOUBLE-DRIBBLE,requires coach review,O5,e2al56-deny,"O5 bota, sujeta el balón 1.65 s y vuelve a botar (dobles: FIBA art. 24) [jugada e2al56-deny t=1.55-3.40] · ojo: dentro de un error que se enseña (MISTAKE); confirmar que este fallo es el que se quiere mostrar"
+KEPT,E2AL-056,2:36.7,S-CAP-SHORT,minor technical error,-,-,"rótulo de 13 palabras solo 4.48 s (SYS-7 pide ≥ 4.5 s): ""THE LOW MAN WAITS IN THE LANE · STEPS IN"""
+KEPT,E2AL-056,2:36.8,B-DOUBLE-DRIBBLE,critical error,O5,e2al56-deny,"O5 bota, sujeta el balón 1.65 s y vuelve a botar (dobles: FIBA art. 24) [jugada e2al56-deny t=1.55-3.40]"
+KEPT,E2AL-056,2:40.9,B-DOUBLE-DRIBBLE,minor technical error,O5,e2al56-deny,"O5 bota, sujeta el balón 1.65 s y vuelve a botar (dobles: FIBA art. 24) [jugada e2al56-deny t=1.55-3.40]"
+KEPT,E2AL-056,3:05.6,S-CAP-SHORT,minor technical error,-,-,"rótulo de 3 palabras solo 1.06 s (SYS-7 pide ≥ 1.5 s): ""READ THE HANDS"""
+KEPT,E2AL-056,5:36.9,B-DOUBLE-DRIBBLE,critical error,O5,e2al56-g4,"O5 bota, sujeta el balón 1.65 s y vuelve a botar (dobles: FIBA art. 24) [jugada e2al56-g4 t=1.55-3.40]"
+KEPT,E2AL-056,5:40.1,B-DOUBLE-DRIBBLE,critical error,O5,e2al56-g4,"O5 bota, sujeta el balón 1.65 s y vuelve a botar (dobles: FIBA art. 24) [jugada e2al56-g4 t=1.55-3.40]"
+KEPT,E2AL-058,0:32.7,S-CAP-SHORT,minor technical error,-,-,"rótulo de 10 palabras solo 3.43 s (SYS-7 pide ≥ 3.6 s): ""NOT THE 2-1-2 ZONE · IT WAITS IN THE HAL"""
+KEPT,E2AL-058,1:02.0,S-CAP-SHORT,minor technical error,-,-,"rótulo de 7 palabras solo 2.23 s (SYS-7 pide ≥ 2.7 s): ""THE PARTNER CLOSES THE CENTRAL DRIVING L"""
+KEPT,E2AL-058,1:51.6,S-CAP-SHORT,minor technical error,-,-,"rótulo de 7 palabras solo 1.87 s (SYS-7 pide ≥ 2.7 s): ""THEY SEE EVERYTHING · CALL THE CUTTERS E"""
+KEPT,E2AL-058,2:09.2,S-CAP-SHORT,minor technical error,-,-,"rótulo de 5 palabras solo 1.99 s (SYS-7 pide ≥ 2.1 s): ""KNEE TO KNEE · NO GAP"""
+KEPT,E2AL-058,2:11.3,S-CAP-SHORT,minor technical error,-,-,"rótulo de 8 palabras solo 1.58 s (SYS-7 pide ≥ 3.0 s): ""HANDS UP · VERTICAL · EACH DEFENDER OWNS"""
+KEPT,E2AL-058,2:30.7,S-CAP-SHORT,minor technical error,-,-,"rótulo de 11 palabras solo 2.69 s (SYS-7 pide ≥ 3.9 s): ""WE GIVE THE PASS BACK · NEVER THE MIDDLE"""
+KEPT,E2AL-058,3:29.6,S-CAP-SHORT,minor technical error,-,-,"rótulo de 4 palabras solo 0.86 s (SYS-7 pide ≥ 1.8 s): ""THE PRESS IS OVER"""
+KEPT,E2AL-058,3:54.7,S-CAP-SHORT,minor technical error,-,-,"rótulo de 5 palabras solo 1.88 s (SYS-7 pide ≥ 2.1 s): ""STAY CLOSE ENOUGH TO HELP"""
+KEPT,E2AL-058,4:02.8,S-CAP-SHORT,minor technical error,-,-,"rótulo de 6 palabras solo 2.12 s (SYS-7 pide ≥ 2.4 s): ""THE INTERCEPTOR NEVER LEAVES THE MIDDLE"""
+KEPT,E2AL-058,4:09.5,S-CAP-SHORT,minor technical error,-,-,"rótulo de 8 palabras solo 2.96 s (SYS-7 pide ≥ 3.0 s): ""TRAP ONLY WHEN THE THREE BEHIND ARE READ"""
+KEPT,E2AL-059,1:40.4,S-SPLICE,requires human audio review,five,-,"""D"" y ""five"" se solapan 0.52 s en la alineación (posible empalme)"
+KEPT,E2AL-059,1:58.1,S-SPLICE,requires human audio review,four,-,"""D"" y ""four"" se solapan 0.48 s en la alineación (posible empalme)"
+KEPT,E2AL-059,3:06.4,B-DOUBLE-DRIBBLE,critical error,O1,e2al38-c9-drag,"O1 bota, sujeta el balón 0.89 s y vuelve a botar (dobles: FIBA art. 24) [jugada e2al38-c9-drag t=2.80-3.89]"
+KEPT,E2AL-060,0:04.2,S-CAP-SHORT,minor technical error,-,-,"rótulo de 2 palabras solo 0.90 s (SYS-7 pide ≥ 1.2 s): ""A SWITCH"""
+KEPT,E2AL-060,0:21.1,S-SPLICE,requires human audio review,and,-,"""pick"" y ""and"" se solapan 0.52 s en la alineación (posible empalme)"
+KEPT,E2AL-060,0:21.1,S-SPLICE,requires human audio review,roll,-,"""and"" y ""roll"" se solapan 0.52 s en la alineación (posible empalme)"
+KEPT,E2AL-060,0:55.5,S-CAP-SHORT,minor technical error,-,-,"rótulo de 6 palabras solo 1.64 s (SYS-7 pide ≥ 2.4 s): ""FROM THE WING: AN ENTRY ANGLE"""
+KEPT,E2AL-060,2:29.3,S-SPLICE,requires human audio review,quarter:,-,"""Three"" y ""quarter:"" se solapan 0.66 s en la alineación (posible empalme)"
+KEPT,E2AL-060,5:01.2,S-SUB-DESYNC,possible improvement,"open,post",-,"el rótulo ""TWO ON THE POST · THE WING IS OPEN"" se ve 8.3 s antes de que la voz empiece a decir ""open post"" (tolerancia 3.5 s después / 1.6 s antes)"
+KEPT,E2AL-060,5:37.1,S-CAP-SHORT,minor technical error,-,-,"rótulo de 7 palabras solo 2.61 s (SYS-7 pide ≥ 2.7 s): ""HELP FROM THE PASSER · NOT THE CORNER"""
+KEPT,E2AL-060,5:43.8,S-SPLICE,requires human audio review,legal,-,"""A"" y ""legal"" se solapan 0.38 s en la alineación (posible empalme)"
+KEPT,E2AL-060,6:07.7,S-SPLICE,requires human audio review,and,-,"""pick"" y ""and"" se solapan 0.46 s en la alineación (posible empalme)"
+KEPT,E2AL-060,6:07.7,S-SPLICE,requires human audio review,roll,-,"""and"" y ""roll"" se solapan 0.46 s en la alineación (posible empalme)"
+KEPT,E2AL-060,6:10.4,S-SILENCE,requires human audio review,-,-,10.4 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-060,6:23.8,S-SILENCE,requires human audio review,-,-,8.4 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-060,6:36.1,S-SILENCE,requires human audio review,-,-,7.5 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+KEPT,E2AL-060,6:46.2,S-SILENCE,requires human audio review,-,-,8.3 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+NEW,E2AL-011,5:16.1,S-SILENCE,requires human audio review,-,-,6.8 s sin voz (estándar visual: sin silencios > 2.9 s; ¿hay música o una pausa explicativa?)
+NEW,E2AL-015,4:08.6,T-ARROW-ROUTE,requires coach review,O5,e2al15-penbl,la flecha de ruta se separa 3.4 m del recorrido real de O5
+NEW,E2AL-017,4:33.5,T-ARROW-ROUTE,requires coach review,O1,e2al17-exch,la flecha de ruta se separa 2.9 m del recorrido real de O1
+NEW,E2AL-019,4:21.2,S-SPLICE,requires human audio review,Now,-,"""two."" y ""Now"" se solapan 0.03 s en la alineación (posible empalme)"
+NEW,E2AL-054,5:52.3,S-SPLICE,requires human audio review,E2A,-,"""gambling."" y ""E2A"" se solapan 0.14 s en la alineación (posible empalme)"
+NEW,E2AL-060,3:10.0,B-DOUBLE-DRIBBLE,requires coach review,O1,e2al60-prerev,"O1 bota, sujeta el balón 1.05 s y vuelve a botar (dobles: FIBA art. 24) [jugada e2al60-prerev t=5.41-6.66] · ojo: dentro de un error que se enseña (MISTAKE); confirmar que este fallo es el que se quiere mostrar"
+NEW,E2AL-060,3:10.2,B-DOUBLE-DRIBBLE,requires coach review,O1,e2al60-prerev,"O1 bota, sujeta el balón 1.05 s y vuelve a botar (dobles: FIBA art. 24) [jugada e2al60-prerev t=5.41-6.66] · ojo: dentro de un error que se enseña (MISTAKE); confirmar que este fallo es el que se quiere mostrar"
+NEW,E2AL-060,3:13.9,B-DOUBLE-DRIBBLE,minor technical error,O1,e2al60-prerev,"O1 bota, sujeta el balón 1.05 s y vuelve a botar (dobles: FIBA art. 24) [jugada e2al60-prerev t=5.41-6.66]"
