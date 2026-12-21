@@ -1,0 +1,1834 @@
+{
+ "episode": {
+  "series": "E2A WEEKLY",
+  "number": "001",
+  "period": "DEC 14–20, 2026",
+  "slug": "ep001",
+  "handle": "@e2a_basketball",
+  "total": 8
+ },
+ "fps": 30,
+ "durationSec": 77.541,
+ "voiceEnd": 75.841,
+ "stories": [
+  {
+   "n": 0,
+   "key": "hook",
+   "accent": "#C9A24D",
+   "start": 0.0,
+   "end": 9.121
+  },
+  {
+   "n": 1,
+   "key": "mil",
+   "league": "NBA",
+   "team": "MILWAUKEE BUCKS",
+   "accent": "#2E8B3E",
+   "headline": "$15M FINE",
+   "start": 9.121,
+   "end": 17.201
+  },
+  {
+   "n": 2,
+   "key": "curry",
+   "league": "NBA",
+   "team": "GOLDEN STATE WARRIORS",
+   "accent": "#FFC72C",
+   "headline": "CURRY KEEPS CLIMBING",
+   "start": 17.201,
+   "end": 25.841
+  },
+  {
+   "n": 3,
+   "key": "bos",
+   "league": "NBA",
+   "team": "BOSTON CELTICS",
+   "accent": "#1E9E4A",
+   "headline": "9 STRAIGHT WINS",
+   "start": 25.841,
+   "end": 32.001
+  },
+  {
+   "n": 4,
+   "key": "giannis",
+   "league": "NBA",
+   "team": "MIAMI HEAT",
+   "accent": "#D6213E",
+   "headline": "GIANNIS DOMINATES",
+   "start": 32.001,
+   "end": 38.881
+  },
+  {
+   "n": 5,
+   "key": "czv",
+   "league": "EUROLEAGUE",
+   "team": "CRVENA ZVEZDA",
+   "accent": "#E4002B",
+   "headline": "37 ASSISTS",
+   "start": 38.881,
+   "end": 49.361
+  },
+  {
+   "n": 6,
+   "key": "milan",
+   "league": "EUROLEAGUE",
+   "team": "OLIMPIA MILANO",
+   "accent": "#E31B23",
+   "headline": "MILAN IS BACK",
+   "start": 49.361,
+   "end": 55.481
+  },
+  {
+   "n": 7,
+   "key": "wnba",
+   "league": "WNBA",
+   "team": "2027 SEASON",
+   "accent": "#FF6A13",
+   "headline": "WNBA MAKES HISTORY",
+   "start": 55.481,
+   "end": 64.281
+  },
+  {
+   "n": 8,
+   "key": "ahly",
+   "league": "FIBA WBLA",
+   "team": "AL AHLY",
+   "accent": "#D4AF37",
+   "headline": "BACK-TO-BACK",
+   "start": 64.281,
+   "end": 71.121
+  },
+  {
+   "n": 9,
+   "key": "close",
+   "accent": "#C9A24D",
+   "start": 71.121,
+   "end": 77.541
+  }
+ ],
+ "shots": [
+  {
+   "type": "counter",
+   "img": "img/mil_fiserv1.jpg",
+   "focus": [
+    0.55,
+    0.5
+   ],
+   "prefix": "$",
+   "from": 0,
+   "to": 15000000,
+   "countEnd": 1.45,
+   "label": "IN FINES",
+   "accent": "#C9A24D",
+   "credit": "Fiserv Forum, Milwaukee · photo: SecretName101 / CC BY 4.0",
+   "start": 0.0,
+   "end": 2.481
+  },
+  {
+   "type": "photo",
+   "img": "img/czv_fen19.jpg",
+   "focus": [
+    0.5,
+    0.55
+   ],
+   "drift": "left",
+   "title": "HISTORY",
+   "kicker": "IN EUROPE",
+   "accent": "#E4002B",
+   "credit": "Belgrade, 2019 (file) · Sakhalinio / CC BY-SA 4.0",
+   "start": 2.481,
+   "end": 4.561
+  },
+  {
+   "type": "photo",
+   "img": "img/curry_oly.jpg",
+   "focus": [
+    0.5,
+    0.3
+   ],
+   "drift": "up",
+   "title": "ALL-TIME",
+   "kicker": "SCORING LIST",
+   "accent": "#FFC72C",
+   "credit": "Paris 2024 (file) · Clément Bardot / CC BY-SA 4.0",
+   "start": 4.561,
+   "end": 7.281
+  },
+  {
+   "type": "title",
+   "accent": "#C9A24D",
+   "strip": [
+    "img/mil_fiserv2.jpg",
+    "img/curry_oly.jpg",
+    "img/tatum_crop.jpg",
+    "img/mia_kaseya.jpg",
+    "img/czv_stark.jpg",
+    "img/mil_olimpia27.jpg",
+    "img/wnba_42.jpg",
+    "img/mpm_maputo.jpg"
+   ],
+   "start": 7.281,
+   "end": 9.001
+  },
+  {
+   "type": "index",
+   "story": 1,
+   "start": 9.001,
+   "end": 9.761
+  },
+  {
+   "type": "photo",
+   "img": "img/mil_fiserv2.jpg",
+   "focus": [
+    0.45,
+    0.5
+   ],
+   "drift": "right",
+   "title": "MILWAUKEE",
+   "kicker": "BUCKS",
+   "accent": "#2E8B3E",
+   "credit": "Fiserv Forum, 2022 (file) · Michael Barera / CC BY-SA 4.0",
+   "start": 9.761,
+   "end": 10.961
+  },
+  {
+   "type": "counter",
+   "img": "img/mil_fiserv1.jpg",
+   "focus": [
+    0.4,
+    0.5
+   ],
+   "prefix": "$",
+   "from": 0,
+   "to": 15000000,
+   "countEnd": 1.35,
+   "label": "$15M FINE",
+   "accent": "#2E8B3E",
+   "credit": "Fiserv Forum · SecretName101 / CC BY 4.0",
+   "start": 10.961,
+   "end": 12.881
+  },
+  {
+   "type": "picks",
+   "years": [
+    2031,
+    2032
+   ],
+   "vanishAt": 14.831,
+   "accent": "#2E8B3E",
+   "start": 12.881,
+   "end": 14.961
+  },
+  {
+   "type": "rule",
+   "title": "SALARY CAP",
+   "kicker": "CIRCUMVENTION RULES",
+   "lines": [
+    "Case: Gary Trent Jr.'s contract",
+    "GM Jon Horst suspended to Aug 31, 2027"
+   ],
+   "source": "NBA official release · Dec 19, 2026",
+   "accent": "#2E8B3E",
+   "start": 14.961,
+   "end": 17.081
+  },
+  {
+   "type": "index",
+   "story": 2,
+   "start": 17.081,
+   "end": 17.961
+  },
+  {
+   "type": "ladder",
+   "img": "img/curry_oly.jpg",
+   "cut": "cut/curry_oly.png",
+   "name": "STEPH CURRY",
+   "from": 19,
+   "to": 15,
+   "climbAt": 19.041,
+   "big": "15TH",
+   "accent": "#FFC72C",
+   "credit": "Paris 2024 (file) · Clément Bardot / CC BY-SA 4.0",
+   "start": 17.961,
+   "end": 20.561
+  },
+  {
+   "type": "headline",
+   "img": "img/curry_oly.jpg",
+   "cut": "cut/curry_oly.png",
+   "focus": [
+    0.5,
+    0.28
+   ],
+   "text": "CURRY KEEPS CLIMBING",
+   "sub": "15TH ALL-TIME · NBA SCORING LIST",
+   "accent": "#FFC72C",
+   "credit": "Paris 2024 (file) · Clément Bardot / CC BY-SA 4.0",
+   "start": 20.561,
+   "end": 23.361
+  },
+  {
+   "type": "statBig",
+   "value": 31,
+   "unit": "PTS",
+   "sub": "6 THREES · 30 MIN",
+   "arc": true,
+   "score": {
+    "a": "GSW",
+    "as": 116,
+    "b": "MIL",
+    "bs": 101,
+    "note": "DEC 20 · AT MILWAUKEE"
+   },
+   "accent": "#FFC72C",
+   "start": 23.361,
+   "end": 25.721
+  },
+  {
+   "type": "index",
+   "story": 3,
+   "start": 25.721,
+   "end": 26.521
+  },
+  {
+   "type": "streak",
+   "n": 9,
+   "label": "STRAIGHT WINS",
+   "lightAt": 27.281,
+   "accent": "#1E9E4A",
+   "start": 26.521,
+   "end": 28.481
+  },
+  {
+   "type": "statBig",
+   "img": "img/tatum_crop.jpg",
+   "cut": "cut/tatum_crop.png",
+   "focus": [
+    0.5,
+    0.25
+   ],
+   "value": 35,
+   "unit": "PTS",
+   "sub": "JAYSON TATUM",
+   "score": {
+    "a": "BOS",
+    "as": 118,
+    "b": "DET",
+    "bs": 115,
+    "note": "DEC 20 · TD GARDEN"
+   },
+   "accent": "#1E9E4A",
+   "credit": "Jan 2022 (file) · All-Pro Reels / CC BY-SA 2.0",
+   "start": 28.481,
+   "end": 31.881
+  },
+  {
+   "type": "index",
+   "story": 4,
+   "start": 31.881,
+   "end": 32.561
+  },
+  {
+   "type": "trio",
+   "img": "img/giannis_crop.jpg",
+   "cut": "cut/giannis_crop.png",
+   "headCrop": {
+    "w": 1920,
+    "x": -500,
+    "y": -30,
+    "h": 620,
+    "fade": [
+     68,
+     80
+    ]
+   },
+   "stats": [
+    {
+     "v": 33,
+     "u": "PTS",
+     "at": 33.361
+    },
+    {
+     "v": 10,
+     "u": "REB",
+     "at": 34.561
+    },
+    {
+     "v": 6,
+     "u": "BLK",
+     "at": 35.601,
+     "impact": true
+    }
+   ],
+   "tag": "FOR MIAMI",
+   "accent": "#D6213E",
+   "credit": "File photo 2022 (not from this game) · Erik Drost / CC BY 2.0",
+   "start": 32.561,
+   "end": 37.201
+  },
+  {
+   "type": "stamp",
+   "img": "img/mia_kaseya.jpg",
+   "text": "GOOD LUCK",
+   "sub": "GETTING TO THE RIM",
+   "score": {
+    "a": "MIA",
+    "as": 119,
+    "b": "SAC",
+    "bs": 107,
+    "note": "DEC 20 · MIAMI"
+   },
+   "accent": "#D6213E",
+   "credit": "Kaseya Center, 2025 (file) · Gatorfan252525 / CC BY-SA 4.0",
+   "start": 37.201,
+   "end": 38.761
+  },
+  {
+   "type": "index",
+   "story": 5,
+   "start": 38.761,
+   "end": 39.601
+  },
+  {
+   "type": "score",
+   "img": "img/czv_fen3.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "a": "CRVENA ZVEZDA",
+   "as": 113,
+   "b": "BESIKTAS",
+   "bs": 73,
+   "badge": "+40",
+   "badgeAt": 42.361,
+   "note": "EUROLEAGUE · ROUND 18 · BELGRADE",
+   "accent": "#E4002B",
+   "credit": "Belgrade, 2019 (file) · Sakhalinio / CC BY-SA 4.0",
+   "start": 39.601,
+   "end": 43.281
+  },
+  {
+   "type": "photo",
+   "img": "img/czv_stark.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "drift": "left",
+   "title": "BIGGEST WIN",
+   "kicker": "IN CLUB HISTORY",
+   "accent": "#E4002B",
+   "credit": "Štark Arena, Belgrade (file) · CC BY-SA 4.0",
+   "start": 43.281,
+   "end": 45.321
+  },
+  {
+   "type": "passes",
+   "count": 37,
+   "label": "ASSISTS",
+   "countEnd": 1.5,
+   "accent": "#E4002B",
+   "start": 45.321,
+   "end": 46.921
+  },
+  {
+   "type": "record",
+   "value": 37,
+   "record": 38,
+   "img": "img/czv_jones.jpg",
+   "cut": "cut/czv_jones.png",
+   "cutFade": [
+    40,
+    50
+   ],
+   "player": "CHRIS JONES",
+   "line": "19 PTS · 12 AST",
+   "accent": "#E4002B",
+   "credit": "File photo 2023 (other club) · Ruskyni / CC0",
+   "start": 46.921,
+   "end": 49.241
+  },
+  {
+   "type": "index",
+   "story": 6,
+   "start": 49.241,
+   "end": 50.081
+  },
+  {
+   "type": "headline",
+   "img": "img/mil_olimpia27.jpg",
+   "cut": "cut/mil_olimpia27.png",
+   "focus": [
+    0.5,
+    0.3
+   ],
+   "text": "MILAN IS BACK",
+   "hl": "#C9A24D",
+   "sub": "COACH LUCA BANCHI · NOW 8–10",
+   "score": {
+    "a": "EFES",
+    "as": 72,
+    "b": "MILAN",
+    "bs": 77,
+    "note": "DEC 18 · ISTANBUL"
+   },
+   "accent": "#E31B23",
+   "credit": "Olimpia Milano, Oct 2023 (file) · Sandro Halank / CC BY-SA 4.0",
+   "start": 50.081,
+   "end": 53.201
+  },
+  {
+   "type": "streak",
+   "n": 7,
+   "label": "STRAIGHT EUROLEAGUE WINS",
+   "lightAt": 53.201,
+   "line": true,
+   "accent": "#E31B23",
+   "start": 53.201,
+   "end": 55.361
+  },
+  {
+   "type": "index",
+   "story": 7,
+   "start": 55.361,
+   "end": 56.001
+  },
+  {
+   "type": "photo",
+   "img": "img/wnba_42.jpg",
+   "focus": [
+    0.5,
+    0.55
+   ],
+   "drift": "up",
+   "title": "2027",
+   "kicker": "SCHEDULE RELEASED",
+   "accent": "#FF6A13",
+   "credit": "2024 WNBA Finals (file) · Kew Gardens 613 / CC BY-SA 4.0",
+   "start": 56.001,
+   "end": 59.201
+  },
+  {
+   "type": "bigNum",
+   "img": "img/wnba_38.jpg",
+   "value": 15,
+   "unit": "TEAMS",
+   "sub": "31ST SEASON · TIPS OFF MAY 7",
+   "accent": "#FF6A13",
+   "credit": "2024 WNBA Finals (file) · Kew Gardens 613 / CC BY-SA 4.0",
+   "start": 59.201,
+   "end": 60.281
+  },
+  {
+   "type": "photo",
+   "img": "img/hou_toyota.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "drift": "right",
+   "title": "COMETS",
+   "kicker": "HOUSTON IS BACK",
+   "lines": [
+    "Original WNBA franchise",
+    "Opening night: vs NY Liberty, May 7"
+   ],
+   "accent": "#FF6A13",
+   "credit": "Toyota Center, Houston (file) · Ed Uthman / CC BY 2.0",
+   "start": 60.281,
+   "end": 61.841
+  },
+  {
+   "type": "bigNum",
+   "value": 50,
+   "unit": "GAMES PER TEAM",
+   "sub": "A WNBA RECORD",
+   "accent": "#FF6A13",
+   "start": 61.841,
+   "end": 64.181
+  },
+  {
+   "type": "index",
+   "story": 8,
+   "start": 64.181,
+   "end": 65.281
+  },
+  {
+   "type": "map",
+   "from": "MOZ",
+   "to": "EGY",
+   "fromCity": "Maputo",
+   "toCity": "Cairo",
+   "title": "BACK-TO-BACK",
+   "kicker": "AFRICAN CHAMPIONS",
+   "accent": "#D4AF37",
+   "start": 65.281,
+   "end": 67.881
+  },
+  {
+   "type": "score",
+   "img": "img/mpm_maputo.jpg",
+   "dim": 0.82,
+   "a": "AL AHLY",
+   "as": 111,
+   "b": "FERROVIÁRIO",
+   "bs": 82,
+   "trophy": true,
+   "note": "FIBA WBLA 2026 FINAL · CAIRO",
+   "accent": "#D4AF37",
+   "credit": "Maputo, 2019 (file) · Claus Wonnemann / CC BY-SA 4.0",
+   "start": 67.881,
+   "end": 71.121
+  },
+  {
+   "type": "montage",
+   "imgs": [
+    "img/mil_fiserv2.jpg",
+    "img/curry_oly.jpg",
+    "img/tatum_crop.jpg",
+    "img/mia_kaseya.jpg",
+    "img/czv_stark.jpg",
+    "img/mil_olimpia27.jpg",
+    "img/wnba_42.jpg",
+    "img/mpm_maputo.jpg"
+   ],
+   "accent": "#C9A24D",
+   "start": 71.121,
+   "end": 72.761
+  },
+  {
+   "type": "end",
+   "accent": "#C9A24D",
+   "start": 72.761,
+   "end": 77.541
+  }
+ ],
+ "overlays": [],
+ "sfx": [
+  {
+   "id": "01_impacts/impact_hook_sub_a",
+   "gain": -11,
+   "t": 0.0
+  },
+  {
+   "id": "03_quick_whooshes/whoosh_quick_a",
+   "gain": -15,
+   "t": 2.401
+  },
+  {
+   "id": "03_quick_whooshes/whoosh_quick_b",
+   "gain": -15,
+   "t": 4.481
+  },
+  {
+   "id": "07_reveals/reveal_bloom",
+   "gain": -13,
+   "t": 7.131
+  },
+  {
+   "id": "04_deep_whooshes/whoosh_deep_a",
+   "gain": -15,
+   "t": 8.971
+  },
+  {
+   "id": "02_clicks/click_tag_on",
+   "gain": -14,
+   "t": 12.881
+  },
+  {
+   "id": "09_decision_accents/accent_threat",
+   "gain": -16,
+   "t": 14.831
+  },
+  {
+   "id": "04_deep_whooshes/whoosh_deep_b",
+   "gain": -15,
+   "t": 17.051
+  },
+  {
+   "id": "10_musical_resolutions/resolve_hit_a",
+   "gain": -15,
+   "t": 19.041
+  },
+  {
+   "id": "03_quick_whooshes/whoosh_quick_air",
+   "gain": -15,
+   "t": 25.691
+  },
+  {
+   "id": "04_deep_whooshes/whoosh_deep_a",
+   "gain": -15,
+   "t": 31.851
+  },
+  {
+   "id": "01_impacts/impact_hook_sub_b",
+   "gain": -13,
+   "t": 35.601
+  },
+  {
+   "id": "09_decision_accents/accent_option_2",
+   "gain": -16,
+   "t": 37.201
+  },
+  {
+   "id": "04_deep_whooshes/whoosh_deep_b",
+   "gain": -15,
+   "t": 38.731
+  },
+  {
+   "id": "02_clicks/click_double_select",
+   "gain": -15,
+   "t": 46.921
+  },
+  {
+   "id": "03_quick_whooshes/whoosh_quick_a",
+   "gain": -15,
+   "t": 49.211
+  },
+  {
+   "id": "04_deep_whooshes/whoosh_deep_a",
+   "gain": -15,
+   "t": 55.331
+  },
+  {
+   "id": "08_subtle_transitions/transition_air_pass",
+   "gain": -14,
+   "t": 64.131
+  },
+  {
+   "id": "10_musical_resolutions/resolve_sting_final",
+   "gain": -14,
+   "t": 72.761
+  }
+ ],
+ "captions": [
+  {
+   "start": 0.161,
+   "end": 1.561,
+   "words": [
+    {
+     "t": "Fifteen",
+     "hl": true
+    },
+    {
+     "t": "million",
+     "hl": true
+    },
+    {
+     "t": "dollars",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 1.561,
+   "end": 2.481,
+   "words": [
+    {
+     "t": "in",
+     "hl": false
+    },
+    {
+     "t": "fines,",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 2.481,
+   "end": 4.321,
+   "words": [
+    {
+     "t": "basketball",
+     "hl": false
+    },
+    {
+     "t": "history",
+     "hl": false
+    },
+    {
+     "t": "in",
+     "hl": false
+    },
+    {
+     "t": "Europe,",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 4.321,
+   "end": 5.681,
+   "words": [
+    {
+     "t": "and",
+     "hl": false
+    },
+    {
+     "t": "Curry",
+     "hl": false
+    },
+    {
+     "t": "climbing",
+     "hl": false
+    },
+    {
+     "t": "the",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 5.681,
+   "end": 7.281,
+   "words": [
+    {
+     "t": "all-time",
+     "hl": false
+    },
+    {
+     "t": "scoring",
+     "hl": false
+    },
+    {
+     "t": "list.",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 7.281,
+   "end": 8.081,
+   "words": [
+    {
+     "t": "Here's",
+     "hl": false
+    },
+    {
+     "t": "what",
+     "hl": false
+    },
+    {
+     "t": "you",
+     "hl": false
+    },
+    {
+     "t": "missed",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 8.081,
+   "end": 9.121,
+   "words": [
+    {
+     "t": "this",
+     "hl": false
+    },
+    {
+     "t": "week.",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 9.121,
+   "end": 9.761,
+   "words": [
+    {
+     "t": "One.",
+     "hl": true
+    }
+   ]
+  },
+  {
+   "start": 9.761,
+   "end": 11.601,
+   "words": [
+    {
+     "t": "Milwaukee",
+     "hl": false
+    },
+    {
+     "t": "just",
+     "hl": false
+    },
+    {
+     "t": "lost",
+     "hl": false
+    },
+    {
+     "t": "fifteen",
+     "hl": true
+    }
+   ]
+  },
+  {
+   "start": 11.601,
+   "end": 12.561,
+   "words": [
+    {
+     "t": "million",
+     "hl": true
+    },
+    {
+     "t": "dollars,",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 12.561,
+   "end": 14.241,
+   "words": [
+    {
+     "t": "and",
+     "hl": false
+    },
+    {
+     "t": "two",
+     "hl": true
+    },
+    {
+     "t": "first-round",
+     "hl": true
+    },
+    {
+     "t": "picks,",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 14.241,
+   "end": 15.681,
+   "words": [
+    {
+     "t": "after",
+     "hl": false
+    },
+    {
+     "t": "breaking",
+     "hl": false
+    },
+    {
+     "t": "the",
+     "hl": false
+    },
+    {
+     "t": "NBA's",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 15.681,
+   "end": 17.201,
+   "words": [
+    {
+     "t": "salary",
+     "hl": false
+    },
+    {
+     "t": "cap",
+     "hl": false
+    },
+    {
+     "t": "rules.",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 17.201,
+   "end": 17.961,
+   "words": [
+    {
+     "t": "Two.",
+     "hl": true
+    }
+   ]
+  },
+  {
+   "start": 17.961,
+   "end": 19.041,
+   "words": [
+    {
+     "t": "Steph",
+     "hl": false
+    },
+    {
+     "t": "Curry",
+     "hl": false
+    },
+    {
+     "t": "is",
+     "hl": false
+    },
+    {
+     "t": "now",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 19.041,
+   "end": 20.561,
+   "words": [
+    {
+     "t": "fifteenth",
+     "hl": true
+    },
+    {
+     "t": "on",
+     "hl": false
+    },
+    {
+     "t": "the",
+     "hl": false
+    },
+    {
+     "t": "NBA's",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 20.561,
+   "end": 22.121,
+   "words": [
+    {
+     "t": "all-time",
+     "hl": false
+    },
+    {
+     "t": "scoring",
+     "hl": false
+    },
+    {
+     "t": "list.",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 22.121,
+   "end": 22.961,
+   "words": [
+    {
+     "t": "And",
+     "hl": false
+    },
+    {
+     "t": "he",
+     "hl": false
+    },
+    {
+     "t": "followed",
+     "hl": false
+    },
+    {
+     "t": "it",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 22.961,
+   "end": 24.401,
+   "words": [
+    {
+     "t": "up",
+     "hl": false
+    },
+    {
+     "t": "with",
+     "hl": false
+    },
+    {
+     "t": "thirty-one,",
+     "hl": true
+    }
+   ]
+  },
+  {
+   "start": 24.401,
+   "end": 25.841,
+   "words": [
+    {
+     "t": "against",
+     "hl": false
+    },
+    {
+     "t": "Milwaukee.",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 25.841,
+   "end": 26.521,
+   "words": [
+    {
+     "t": "Three.",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 26.521,
+   "end": 27.681,
+   "words": [
+    {
+     "t": "Boston",
+     "hl": false
+    },
+    {
+     "t": "has",
+     "hl": false
+    },
+    {
+     "t": "won",
+     "hl": false
+    },
+    {
+     "t": "nine",
+     "hl": true
+    }
+   ]
+  },
+  {
+   "start": 27.681,
+   "end": 28.321,
+   "words": [
+    {
+     "t": "straight,",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 28.321,
+   "end": 29.761,
+   "words": [
+    {
+     "t": "with",
+     "hl": false
+    },
+    {
+     "t": "Jayson",
+     "hl": false
+    },
+    {
+     "t": "Tatum",
+     "hl": false
+    },
+    {
+     "t": "dropping",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 29.761,
+   "end": 32.001,
+   "words": [
+    {
+     "t": "thirty-five",
+     "hl": true
+    },
+    {
+     "t": "against",
+     "hl": false
+    },
+    {
+     "t": "Detroit.",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 32.001,
+   "end": 32.561,
+   "words": [
+    {
+     "t": "Four.",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 32.561,
+   "end": 34.121,
+   "words": [
+    {
+     "t": "Giannis",
+     "hl": false
+    },
+    {
+     "t": "put",
+     "hl": false
+    },
+    {
+     "t": "up",
+     "hl": false
+    },
+    {
+     "t": "thirty-three",
+     "hl": true
+    }
+   ]
+  },
+  {
+   "start": 34.121,
+   "end": 34.561,
+   "words": [
+    {
+     "t": "points,",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 34.561,
+   "end": 35.921,
+   "words": [
+    {
+     "t": "ten",
+     "hl": true
+    },
+    {
+     "t": "rebounds",
+     "hl": false
+    },
+    {
+     "t": "and",
+     "hl": false
+    },
+    {
+     "t": "six",
+     "hl": true
+    }
+   ]
+  },
+  {
+   "start": 35.921,
+   "end": 37.201,
+   "words": [
+    {
+     "t": "blocks",
+     "hl": false
+    },
+    {
+     "t": "for",
+     "hl": false
+    },
+    {
+     "t": "Miami.",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 37.201,
+   "end": 37.921,
+   "words": [
+    {
+     "t": "Good",
+     "hl": false
+    },
+    {
+     "t": "luck",
+     "hl": false
+    },
+    {
+     "t": "getting",
+     "hl": false
+    },
+    {
+     "t": "to",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 37.921,
+   "end": 38.881,
+   "words": [
+    {
+     "t": "the",
+     "hl": false
+    },
+    {
+     "t": "rim.",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 38.881,
+   "end": 39.601,
+   "words": [
+    {
+     "t": "Five.",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 39.601,
+   "end": 40.321,
+   "words": [
+    {
+     "t": "In",
+     "hl": false
+    },
+    {
+     "t": "Europe,",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 40.321,
+   "end": 42.361,
+   "words": [
+    {
+     "t": "Red",
+     "hl": false
+    },
+    {
+     "t": "Star",
+     "hl": false
+    },
+    {
+     "t": "destroyed",
+     "hl": false
+    },
+    {
+     "t": "Besiktas",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 42.361,
+   "end": 43.281,
+   "words": [
+    {
+     "t": "by",
+     "hl": false
+    },
+    {
+     "t": "forty,",
+     "hl": true
+    }
+   ]
+  },
+  {
+   "start": 43.281,
+   "end": 44.281,
+   "words": [
+    {
+     "t": "the",
+     "hl": false
+    },
+    {
+     "t": "biggest",
+     "hl": false
+    },
+    {
+     "t": "win",
+     "hl": false
+    },
+    {
+     "t": "in",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 44.281,
+   "end": 45.161,
+   "words": [
+    {
+     "t": "club",
+     "hl": false
+    },
+    {
+     "t": "history,",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 45.161,
+   "end": 46.921,
+   "words": [
+    {
+     "t": "with",
+     "hl": false
+    },
+    {
+     "t": "thirty-seven",
+     "hl": true
+    },
+    {
+     "t": "assists.",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 46.921,
+   "end": 47.801,
+   "words": [
+    {
+     "t": "Just",
+     "hl": false
+    },
+    {
+     "t": "one",
+     "hl": true
+    },
+    {
+     "t": "short",
+     "hl": false
+    },
+    {
+     "t": "of",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 47.801,
+   "end": 49.361,
+   "words": [
+    {
+     "t": "the",
+     "hl": false
+    },
+    {
+     "t": "EuroLeague",
+     "hl": false
+    },
+    {
+     "t": "record.",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 49.361,
+   "end": 50.081,
+   "words": [
+    {
+     "t": "Six.",
+     "hl": true
+    }
+   ]
+  },
+  {
+   "start": 50.081,
+   "end": 51.881,
+   "words": [
+    {
+     "t": "Milan's",
+     "hl": false
+    },
+    {
+     "t": "turnaround",
+     "hl": false
+    },
+    {
+     "t": "continues",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 51.881,
+   "end": 53.201,
+   "words": [
+    {
+     "t": "under",
+     "hl": false
+    },
+    {
+     "t": "Luca",
+     "hl": false
+    },
+    {
+     "t": "Banchi.",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 53.201,
+   "end": 54.481,
+   "words": [
+    {
+     "t": "Seven",
+     "hl": true
+    },
+    {
+     "t": "straight",
+     "hl": false
+    },
+    {
+     "t": "EuroLeague",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 54.481,
+   "end": 55.481,
+   "words": [
+    {
+     "t": "wins.",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 55.481,
+   "end": 56.001,
+   "words": [
+    {
+     "t": "Seven.",
+     "hl": true
+    }
+   ]
+  },
+  {
+   "start": 56.001,
+   "end": 57.441,
+   "words": [
+    {
+     "t": "The",
+     "hl": false
+    },
+    {
+     "t": "WNBA",
+     "hl": false
+    },
+    {
+     "t": "dropped",
+     "hl": false
+    },
+    {
+     "t": "its",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 57.441,
+   "end": 59.201,
+   "words": [
+    {
+     "t": "2027",
+     "hl": false
+    },
+    {
+     "t": "schedule.",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 59.201,
+   "end": 60.281,
+   "words": [
+    {
+     "t": "Fifteen",
+     "hl": true
+    },
+    {
+     "t": "teams,",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 60.281,
+   "end": 61.401,
+   "words": [
+    {
+     "t": "the",
+     "hl": false
+    },
+    {
+     "t": "Houston",
+     "hl": false
+    },
+    {
+     "t": "Comets",
+     "hl": false
+    },
+    {
+     "t": "are",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 61.401,
+   "end": 61.721,
+   "words": [
+    {
+     "t": "back,",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 61.721,
+   "end": 62.881,
+   "words": [
+    {
+     "t": "and",
+     "hl": false
+    },
+    {
+     "t": "a",
+     "hl": false
+    },
+    {
+     "t": "record",
+     "hl": false
+    },
+    {
+     "t": "fifty",
+     "hl": true
+    }
+   ]
+  },
+  {
+   "start": 62.881,
+   "end": 64.281,
+   "words": [
+    {
+     "t": "games",
+     "hl": false
+    },
+    {
+     "t": "per",
+     "hl": false
+    },
+    {
+     "t": "team.",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 64.281,
+   "end": 65.281,
+   "words": [
+    {
+     "t": "And",
+     "hl": false
+    },
+    {
+     "t": "eight.",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 65.281,
+   "end": 66.561,
+   "words": [
+    {
+     "t": "Al",
+     "hl": false
+    },
+    {
+     "t": "Ahly",
+     "hl": false
+    },
+    {
+     "t": "are",
+     "hl": false
+    },
+    {
+     "t": "African",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 66.561,
+   "end": 67.881,
+   "words": [
+    {
+     "t": "champions",
+     "hl": false
+    },
+    {
+     "t": "again,",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 67.881,
+   "end": 69.121,
+   "words": [
+    {
+     "t": "after",
+     "hl": false
+    },
+    {
+     "t": "scoring",
+     "hl": false
+    },
+    {
+     "t": "one",
+     "hl": true
+    },
+    {
+     "t": "hundred",
+     "hl": true
+    }
+   ]
+  },
+  {
+   "start": 69.121,
+   "end": 70.241,
+   "words": [
+    {
+     "t": "and",
+     "hl": false
+    },
+    {
+     "t": "eleven",
+     "hl": true
+    },
+    {
+     "t": "points",
+     "hl": false
+    },
+    {
+     "t": "in",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 70.241,
+   "end": 71.121,
+   "words": [
+    {
+     "t": "the",
+     "hl": false
+    },
+    {
+     "t": "final.",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 71.121,
+   "end": 72.001,
+   "words": [
+    {
+     "t": "That's",
+     "hl": false
+    },
+    {
+     "t": "your",
+     "hl": false
+    },
+    {
+     "t": "basketball",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 72.001,
+   "end": 72.761,
+   "words": [
+    {
+     "t": "update.",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 72.761,
+   "end": 73.681,
+   "words": [
+    {
+     "t": "Follow",
+     "hl": false
+    },
+    {
+     "t": "E2A,",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 73.681,
+   "end": 74.641,
+   "words": [
+    {
+     "t": "and",
+     "hl": false
+    },
+    {
+     "t": "never",
+     "hl": false
+    },
+    {
+     "t": "miss",
+     "hl": false
+    },
+    {
+     "t": "what's",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 74.641,
+   "end": 76.341,
+   "words": [
+    {
+     "t": "happening",
+     "hl": false
+    },
+    {
+     "t": "on",
+     "hl": false
+    },
+    {
+     "t": "the",
+     "hl": false
+    },
+    {
+     "t": "court.",
+     "hl": false
+    }
+   ]
+  }
+ ],
+ "presenter": null,
+ "assets": {
+  "base": "weekly/ep001/"
+ },
+ "stats": {
+  "shots": 37,
+  "mean_shot": 2.1,
+  "max_shot": 4.78
+ }
+}

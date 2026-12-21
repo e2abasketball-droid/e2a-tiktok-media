@@ -14,6 +14,11 @@ import {ChoreoLab} from './t3d/ChoreoLab';
 import euroA from '../tactical/plays/euro-a.json';
 import {Tactical3D, tactical3dDuration} from './t3d/Tactical3D';
 import {E2ALearn} from './learn/E2ALearn';
+import {Weekly} from './weekly/Weekly';
+import type {WeeklyProps} from './weekly/Weekly';
+import {WeeklyCover} from './weekly/Cover';
+import type {CoverProps} from './weekly/Cover';
+import weeklyEp001 from '../weekly/episodes/ep001/props.json';
 import {staggerEpisode, staggerEpisodeV2} from './t3d/episode';
 import {Tactical, tacticalDuration} from './tactical/Tactical';
 import type {TacticalEpisode} from './tactical/edit';
@@ -35,6 +40,19 @@ const Daily: React.FC<DailyProps> = ({n, words}) => {
 
 export const Root: React.FC = () => (
   <>
+    {/* E2A Weekly (news series, 21 Dec 2026): props from tools/weekly/build_episode.py; render with --props=weekly/episodes/<ep>/props.json */}
+    <Composition
+      id="E2AWeekly"
+      component={Weekly}
+      durationInFrames={300}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={weeklyEp001 as unknown as WeeklyProps}
+      calculateMetadata={({props}) => ({fps: props.fps ?? 30, durationInFrames: Math.round(props.durationSec * (props.fps ?? 30))})}
+    />
+    <Composition id="E2AWeeklyCover" component={WeeklyCover} durationInFrames={1} fps={30} width={1080} height={1920}
+      defaultProps={{base: 'weekly/ep001/', img: 'img/mil_fiserv1.jpg', big: '$15M', big2: 'FINE', kicker: 'THIS WEEK IN BASKETBALL', accent: '#C9A24D', ep: '001', period: 'DEC 14–20, 2026'} as CoverProps} />
     {/* E2A Premium Sports Motion Graphics Library v1 (2026-12-13, Elevator V2): render with --props=<cinematic>.json */}
     <Composition
       id="E2ACinematic"

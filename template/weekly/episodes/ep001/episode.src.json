@@ -1,0 +1,91 @@
+{
+ "episode": {"series": "E2A WEEKLY", "number": "001", "period": "DEC 14–20, 2026", "slug": "ep001",
+             "handle": "@e2a_basketball", "total": 8},
+ "fps": 30, "tail": 1.7,
+ "assets": {"base": "weekly/ep001/"},
+ "presenter": null,
+ "captions": {"max_words": 4, "max_chars": 22,
+   "highlight": ["fifteen", "million", "thirty-one", "nine", "thirty-five", "thirty-three", "ten", "six", "forty", "thirty-seven",
+                 "seven", "fifteenth", "fifty", "eleven", "hundred", "one", "two", "first-round"]},
+ "stories": [
+  {"n": 0, "at": 0, "key": "hook", "accent": "#C9A24D"},
+  {"n": 1, "at": "One.", "key": "mil", "league": "NBA", "team": "MILWAUKEE BUCKS", "accent": "#2E8B3E", "headline": "$15M FINE"},
+  {"n": 2, "at": "Two. Steph", "key": "curry", "league": "NBA", "team": "GOLDEN STATE WARRIORS", "accent": "#FFC72C", "headline": "CURRY KEEPS CLIMBING"},
+  {"n": 3, "at": "Three.", "key": "bos", "league": "NBA", "team": "BOSTON CELTICS", "accent": "#1E9E4A", "headline": "9 STRAIGHT WINS"},
+  {"n": 4, "at": "Four.", "key": "giannis", "league": "NBA", "team": "MIAMI HEAT", "accent": "#D6213E", "headline": "GIANNIS DOMINATES"},
+  {"n": 5, "at": "Five.", "key": "czv", "league": "EUROLEAGUE", "team": "CRVENA ZVEZDA", "accent": "#E4002B", "headline": "37 ASSISTS"},
+  {"n": 6, "at": "Six. Milan's", "key": "milan", "league": "EUROLEAGUE", "team": "OLIMPIA MILANO", "accent": "#E31B23", "headline": "MILAN IS BACK"},
+  {"n": 7, "at": "Seven. The", "key": "wnba", "league": "WNBA", "team": "2027 SEASON", "accent": "#FF6A13", "headline": "WNBA MAKES HISTORY"},
+  {"n": 8, "at": "And eight.", "key": "ahly", "league": "FIBA WBLA", "team": "AL AHLY", "accent": "#D4AF37", "headline": "BACK-TO-BACK"},
+  {"n": 9, "at": "That's your basketball update", "key": "close", "accent": "#C9A24D"}
+ ],
+ "shots": [
+  {"at": 0, "type": "counter", "img": "img/mil_fiserv1.jpg", "focus": [0.55, 0.5], "prefix": "$", "from": 0, "to": 15000000, "countEnd": 1.45, "label": "IN FINES", "accent": "#C9A24D", "credit": "Fiserv Forum, Milwaukee · photo: SecretName101 / CC BY 4.0"},
+  {"at": "basketball history", "type": "photo", "img": "img/czv_fen19.jpg", "focus": [0.5, 0.55], "drift": "left", "title": "HISTORY", "kicker": "IN EUROPE", "accent": "#E4002B", "credit": "Belgrade, 2019 (file) · Sakhalinio / CC BY-SA 4.0"},
+  {"at": "Curry climbing", "type": "photo", "img": "img/curry_oly.jpg", "focus": [0.5, 0.3], "drift": "up", "title": "ALL-TIME", "kicker": "SCORING LIST", "accent": "#FFC72C", "credit": "Paris 2024 (file) · Clément Bardot / CC BY-SA 4.0"},
+  {"at": "Here's what you missed", "type": "title", "accent": "#C9A24D", "strip": ["img/mil_fiserv2.jpg", "img/curry_oly.jpg", "img/tatum_crop.jpg", "img/mia_kaseya.jpg", "img/czv_stark.jpg", "img/mil_olimpia27.jpg", "img/wnba_42.jpg", "img/mpm_maputo.jpg"]},
+
+  {"at": "One.-0.12", "type": "index", "story": 1},
+  {"at": "Milwaukee just lost", "type": "photo", "img": "img/mil_fiserv2.jpg", "focus": [0.45, 0.5], "drift": "right", "title": "MILWAUKEE", "kicker": "BUCKS", "accent": "#2E8B3E", "credit": "Fiserv Forum, 2022 (file) · Michael Barera / CC BY-SA 4.0"},
+  {"at": "fifteen million dollars#2", "type": "counter", "img": "img/mil_fiserv1.jpg", "focus": [0.4, 0.5], "prefix": "$", "from": 0, "to": 15000000, "countEnd": 1.35, "label": "$15M FINE", "accent": "#2E8B3E", "credit": "Fiserv Forum · SecretName101 / CC BY 4.0"},
+  {"at": "two first-round picks", "type": "picks", "years": [2031, 2032], "vanishAt": "after breaking@end-0.05", "accent": "#2E8B3E"},
+  {"at": "the NBA's salary cap", "type": "rule", "title": "SALARY CAP", "kicker": "CIRCUMVENTION RULES", "lines": ["Case: Gary Trent Jr.'s contract", "GM Jon Horst suspended to Aug 31, 2027"], "source": "NBA official release · Dec 19, 2026", "accent": "#2E8B3E"},
+
+  {"at": "Two. Steph-0.12", "type": "index", "story": 2},
+  {"at": "Steph Curry is now", "type": "ladder", "img": "img/curry_oly.jpg", "cut": "cut/curry_oly.png", "name": "STEPH CURRY", "from": 19, "to": 15, "climbAt": "fifteenth", "big": "15TH", "accent": "#FFC72C", "credit": "Paris 2024 (file) · Clément Bardot / CC BY-SA 4.0"},
+  {"at": "all-time scoring list.#2", "type": "headline", "img": "img/curry_oly.jpg", "cut": "cut/curry_oly.png", "focus": [0.5, 0.28], "text": "CURRY KEEPS CLIMBING", "sub": "15TH ALL-TIME · NBA SCORING LIST", "accent": "#FFC72C", "credit": "Paris 2024 (file) · Clément Bardot / CC BY-SA 4.0"},
+  {"at": "thirty-one", "type": "statBig", "value": 31, "unit": "PTS", "sub": "6 THREES · 30 MIN", "arc": true, "score": {"a": "GSW", "as": 116, "b": "MIL", "bs": 101, "note": "DEC 20 · AT MILWAUKEE"}, "accent": "#FFC72C"},
+
+  {"at": "Three.-0.12", "type": "index", "story": 3},
+  {"at": "Boston has", "type": "streak", "n": 9, "label": "STRAIGHT WINS", "lightAt": "nine straight", "accent": "#1E9E4A"},
+  {"at": "Jayson Tatum", "type": "statBig", "img": "img/tatum_crop.jpg", "cut": "cut/tatum_crop.png", "focus": [0.5, 0.25], "value": 35, "unit": "PTS", "sub": "JAYSON TATUM", "score": {"a": "BOS", "as": 118, "b": "DET", "bs": 115, "note": "DEC 20 · TD GARDEN"}, "accent": "#1E9E4A", "credit": "Jan 2022 (file) · All-Pro Reels / CC BY-SA 2.0"},
+
+  {"at": "Four.-0.12", "type": "index", "story": 4},
+  {"at": "Giannis put up", "type": "trio", "img": "img/giannis_crop.jpg", "cut": "cut/giannis_crop.png", "headCrop": {"w": 1920, "x": -500, "y": -30, "h": 620, "fade": [68, 80]}, "stats": [{"v": 33, "u": "PTS", "at": "thirty-three"}, {"v": 10, "u": "REB", "at": "ten rebounds"}, {"v": 6, "u": "BLK", "at": "six blocks", "impact": true}], "tag": "FOR MIAMI", "accent": "#D6213E", "credit": "File photo 2022 (not from this game) · Erik Drost / CC BY 2.0"},
+  {"at": "Good luck", "type": "stamp", "img": "img/mia_kaseya.jpg", "text": "GOOD LUCK", "sub": "GETTING TO THE RIM", "score": {"a": "MIA", "as": 119, "b": "SAC", "bs": 107, "note": "DEC 20 · MIAMI"}, "accent": "#D6213E", "credit": "Kaseya Center, 2025 (file) · Gatorfan252525 / CC BY-SA 4.0"},
+
+  {"at": "Five.-0.12", "type": "index", "story": 5},
+  {"at": "In Europe, Red", "type": "score", "img": "img/czv_fen3.jpg", "focus": [0.5, 0.5], "a": "CRVENA ZVEZDA", "as": 113, "b": "BESIKTAS", "bs": 73, "badge": "+40", "badgeAt": "by forty", "note": "EUROLEAGUE · ROUND 18 · BELGRADE", "accent": "#E4002B", "credit": "Belgrade, 2019 (file) · Sakhalinio / CC BY-SA 4.0"},
+  {"at": "the biggest win", "type": "photo", "img": "img/czv_stark.jpg", "focus": [0.5, 0.5], "drift": "left", "title": "BIGGEST WIN", "kicker": "IN CLUB HISTORY", "accent": "#E4002B", "credit": "Štark Arena, Belgrade (file) · CC BY-SA 4.0"},
+  {"at": "thirty-seven assists", "type": "passes", "count": 37, "label": "ASSISTS", "countEnd": 1.5, "accent": "#E4002B"},
+  {"at": "Just one short", "type": "record", "value": 37, "record": 38, "img": "img/czv_jones.jpg", "cut": "cut/czv_jones.png", "cutFade": [40, 50], "player": "CHRIS JONES", "line": "19 PTS · 12 AST", "accent": "#E4002B", "credit": "File photo 2023 (other club) · Ruskyni / CC0"},
+
+  {"at": "Six. Milan's-0.12", "type": "index", "story": 6},
+  {"at": "Milan's turnaround", "type": "headline", "img": "img/mil_olimpia27.jpg", "cut": "cut/mil_olimpia27.png", "focus": [0.5, 0.3], "text": "MILAN IS BACK", "hl": "#C9A24D", "sub": "COACH LUCA BANCHI · NOW 8–10", "score": {"a": "EFES", "as": 72, "b": "MILAN", "bs": 77, "note": "DEC 18 · ISTANBUL"}, "accent": "#E31B23", "credit": "Olimpia Milano, Oct 2023 (file) · Sandro Halank / CC BY-SA 4.0"},
+  {"at": "Seven straight", "type": "streak", "n": 7, "label": "STRAIGHT EUROLEAGUE WINS", "lightAt": "Seven straight", "line": true, "accent": "#E31B23"},
+
+  {"at": "Seven. The-0.12", "type": "index", "story": 7},
+  {"at": "The WNBA dropped", "type": "photo", "img": "img/wnba_42.jpg", "focus": [0.5, 0.55], "drift": "up", "title": "2027", "kicker": "SCHEDULE RELEASED", "accent": "#FF6A13", "credit": "2024 WNBA Finals (file) · Kew Gardens 613 / CC BY-SA 4.0"},
+  {"at": "Fifteen teams", "type": "bigNum", "img": "img/wnba_38.jpg", "value": 15, "unit": "TEAMS", "sub": "31ST SEASON · TIPS OFF MAY 7", "accent": "#FF6A13", "credit": "2024 WNBA Finals (file) · Kew Gardens 613 / CC BY-SA 4.0"},
+  {"at": "the Houston Comets", "type": "photo", "img": "img/hou_toyota.jpg", "focus": [0.5, 0.5], "drift": "right", "title": "COMETS", "kicker": "HOUSTON IS BACK", "lines": ["Original WNBA franchise", "Opening night: vs NY Liberty, May 7"], "accent": "#FF6A13", "credit": "Toyota Center, Houston (file) · Ed Uthman / CC BY 2.0"},
+  {"at": "a record fifty", "type": "bigNum", "value": 50, "unit": "GAMES PER TEAM", "sub": "A WNBA RECORD", "accent": "#FF6A13"},
+
+  {"at": "And eight.-0.1", "type": "index", "story": 8},
+  {"at": "Al Ahly are", "type": "map", "from": "MOZ", "to": "EGY", "fromCity": "Maputo", "toCity": "Cairo", "title": "BACK-TO-BACK", "kicker": "AFRICAN CHAMPIONS", "accent": "#D4AF37"},
+  {"at": "after scoring", "type": "score", "img": "img/mpm_maputo.jpg", "dim": 0.82, "a": "AL AHLY", "as": 111, "b": "FERROVIÁRIO", "bs": 82, "trophy": true, "note": "FIBA WBLA 2026 FINAL · CAIRO", "accent": "#D4AF37", "credit": "Maputo, 2019 (file) · Claus Wonnemann / CC BY-SA 4.0"},
+
+  {"at": "That's your basketball", "type": "montage", "imgs": ["img/mil_fiserv2.jpg", "img/curry_oly.jpg", "img/tatum_crop.jpg", "img/mia_kaseya.jpg", "img/czv_stark.jpg", "img/mil_olimpia27.jpg", "img/wnba_42.jpg", "img/mpm_maputo.jpg"], "accent": "#C9A24D"},
+  {"at": "Follow E2A", "type": "end", "accent": "#C9A24D"}
+ ],
+ "sfx": [
+  {"at": 0, "id": "01_impacts/impact_hook_sub_a", "gain": -11},
+  {"at": "basketball history-0.08", "id": "03_quick_whooshes/whoosh_quick_a", "gain": -15},
+  {"at": "Curry climbing-0.08", "id": "03_quick_whooshes/whoosh_quick_b", "gain": -15},
+  {"at": "Here's what you missed-0.15", "id": "07_reveals/reveal_bloom", "gain": -13},
+  {"at": "One.-0.15", "id": "04_deep_whooshes/whoosh_deep_a", "gain": -15},
+  {"at": "two first-round picks", "id": "02_clicks/click_tag_on", "gain": -14},
+  {"at": "after breaking@end-0.05", "id": "09_decision_accents/accent_threat", "gain": -16},
+  {"at": "Two. Steph-0.15", "id": "04_deep_whooshes/whoosh_deep_b", "gain": -15},
+  {"at": "fifteenth", "id": "10_musical_resolutions/resolve_hit_a", "gain": -15},
+  {"at": "Three.-0.15", "id": "03_quick_whooshes/whoosh_quick_air", "gain": -15},
+  {"at": "Four.-0.15", "id": "04_deep_whooshes/whoosh_deep_a", "gain": -15},
+  {"at": "six blocks", "id": "01_impacts/impact_hook_sub_b", "gain": -13},
+  {"at": "Good luck", "id": "09_decision_accents/accent_option_2", "gain": -16},
+  {"at": "Five.-0.15", "id": "04_deep_whooshes/whoosh_deep_b", "gain": -15},
+  {"at": "Just one short", "id": "02_clicks/click_double_select", "gain": -15},
+  {"at": "Six. Milan's-0.15", "id": "03_quick_whooshes/whoosh_quick_a", "gain": -15},
+  {"at": "Seven. The-0.15", "id": "04_deep_whooshes/whoosh_deep_a", "gain": -15},
+  {"at": "And eight.-0.15", "id": "08_subtle_transitions/transition_air_pass", "gain": -14},
+  {"at": "Follow E2A", "id": "10_musical_resolutions/resolve_sting_final", "gain": -14}
+ ]
+}

@@ -17,3 +17,6 @@ public/elevcurry/*.wav
 public/elevcurry/*.mp3
 # elevcurry V2: unlicensed broadcast compilation, third-party photo cut-out, team mark and 3D plates never committed
 public/elevcurry/v2/
+
+# E2A Weekly: third-party photos (CC licences, see weekly/episodes/*/LICENSES) stay out of this public repo
+public/weekly/
