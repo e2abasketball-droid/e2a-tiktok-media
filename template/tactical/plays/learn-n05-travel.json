@@ -872,6 +872,15 @@
    ]
   ]
  },
+ "kitSet": "iqfull",
+ "garment": "straps",
+ "v33look": 2,
+ "courtLook": {
+  "matte": 1.0,
+  "logoFlip": true,
+  "paint": "rgba(11,28,61,0.45)"
+ },
+ "noCeiling": true,
  "v005": {
   "copy_of": "rules4-travel",
   "fix": "the 2-player rules demo placed in a 5 v 5 shell so the generic validator applies; footwork keys unchanged"

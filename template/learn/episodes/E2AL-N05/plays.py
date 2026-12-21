@@ -72,6 +72,8 @@ def travel(d):
         d['tracks'][k] = [[0.0, x, y], [T, x, y]]
     for k in static:
         d['actions'][k] = [{'type': 'stance' if k.startswith('X') else 'face', 'face': 'ball', 'from': 0.0, 'to': T}]
+    # the E2A Learn look of the other lesson plays (light attack kits): visual only, the footwork keys are unchanged
+    d.update({'kitSet': 'iqfull', 'garment': 'straps', 'v33look': 2, 'courtLook': {'matte': 1.0, 'logoFlip': True, 'paint': 'rgba(11,28,61,0.45)'}, 'noCeiling': True})
     d['source'] = d.get('source', '') + ' | V005: placed in a 5 v 5 picture (eight static players added), footwork unchanged.'
 
 

@@ -174,7 +174,7 @@ def build(n):
             p = 3.0                                   # pause and decide
         pauses[str(i)] = p
     k = n.lower()
-    cfg = {'raw': f'v005-lessons2/{k}/take-raw.mp3', 'scribe': f'v005-lessons2/{k}/scribe-words.json', 'out': f'v005-lessons2/{k}/voice.wav',
+    cfg = {'raw': f'v005-lessons/{k}/take-raw.mp3', 'scribe': f'v005-lessons/{k}/scribe-words.json', 'out': f'v005-lessons/{k}/voice.wav',
            'lead': 4.0, 'outro_gap': 1.6, 'tail': 3.2, 'pauses': pauses,
            '_status': 'DRAFT pauses for the placeholder timing; the take does not exist (BLOCKED: voice credits)'}
     json.dump(cfg, open(os.path.join(d, 'voice-cfg.json'), 'w'), indent=1)

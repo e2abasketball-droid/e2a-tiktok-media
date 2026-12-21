@@ -145,7 +145,7 @@ def body(c):
     # ===================================================================================== 10 CHECK YOURSELF
     c.chapter(10, 32, 'CHECK YOURSELF', 'One question.')
     t0, t1 = c.span(32, 33)
-    clip('10-q', t0, t1, 'foot', [(t0, mfw['explode'] - 0.6), (W(32, 'half'), mfw['explode'] + 0.25), (t1, mfw['explode'] + 0.2501)], same(CAM_TOPC, t0, t1),
+    clip('10-q', t0, t1, 'foot', [(t0, mfw['explode'] - 0.6), (W(32, 'half'), mfw['explode'] + 0.25), (t1, mfw['explode'] + 0.2501)], same(CAM_LEFT, t0, t1),
          markers(t0, t1) + [ring('X1', W(32, 'half') - 0.2, t1, RED, 1.0, True)])
     item('name', W(33, 'Do'), t1, text='REACH OR RUN?', sub='he is half a step past you', kicker='QUICK CHECK', tone='white')
     t0, t1 = seg(34)

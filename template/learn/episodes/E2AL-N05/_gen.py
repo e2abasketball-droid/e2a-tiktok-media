@@ -117,7 +117,7 @@ def body(c):
     item('name', S(18), t1, text='TWO DEFENDERS CROWD YOU', sub='→ pivot away, find the open teammate', kicker='READ', tone='gold')
     t0, t1 = seg(19)
     clip('06-help', t0, t1, 'ex4', [(t0, m4['catch']), (W(19, 'help'), m4['help']), (W(19, 'Find'), m4['kick2']), (t1 - 0.2, m4['shot_in'] + 0.3)],
-         same(CAM_MAIN, t0, t1), markers(t0, t1) + c.passes('ex4', 3, 99, t0, t1) + [ring('O1', W(19, 'free') - 0.2, t1, GOLD, 1.0, True)])
+         same(CAM_LEFT, t0, t1), markers(t0, t1) + c.passes('ex4', 3, 99, t0, t1) + [ring('O1', W(19, 'free') - 0.2, t1, GOLD, 1.0, True)])
     item('name', S(19), t1, text='A SECOND DEFENDER HELPS', sub='→ pass to the free teammate', kicker='READ', tone='gold')
 
     # ===================================================================================== 7 COMMON MISTAKES
@@ -155,7 +155,7 @@ def body(c):
     # ===================================================================================== 10 CHECK YOURSELF
     c.chapter(10, 29, 'CHECK YOURSELF', 'One question.')
     t0, t1 = seg(29)
-    clip('10-q', t0, t1, 'ex2', [(t0, m2['kick'] - 0.3), (W(29, 'running'), m2['catch'] + 0.1), (t1, m2['catch'] + 0.1001)], same(CAM_EW, t0, t1),
+    clip('10-q', t0, t1, 'ex2', [(t0, m2['kick'] - 0.3), (W(29, 'running'), m2['catch'] + 0.1), (t1, m2['catch'] + 0.1001)], same(CAM_LEFT, t0, t1),
          markers(t0, t1) + c.passes('ex2', 0, 99, t0, t1) + [ring('X3', W(29, 'running') - 0.2, t1, RED, 1.0, True)])
     item('name', W(29, 'Shoot'), t1, text='SHOOT, DRIVE OR PASS?', sub='he is running at you, already close', kicker='QUICK CHECK', tone='white')
     t0, t1 = seg(30)

@@ -1,7 +1,7 @@
 {
- "raw": "v005-lessons2/n06/take-raw.mp3",
- "scribe": "v005-lessons2/n06/scribe-words.json",
- "out": "v005-lessons2/n06/voice.wav",
+ "raw": "v005-lessons/n06/take-raw.mp3",
+ "scribe": "v005-lessons/n06/scribe-words.json",
+ "out": "v005-lessons/n06/voice.wav",
  "lead": 4.0,
  "outro_gap": 1.6,
  "tail": 3.2,

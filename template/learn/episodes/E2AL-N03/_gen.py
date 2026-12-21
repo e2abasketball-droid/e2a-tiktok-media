@@ -77,7 +77,7 @@ def body(c):
          markers(t0, t1) + c.passes('base', 0, 99, t0, t1) + [ring('X3', t0, t1, RED, 1.05, True)], maxv=0.5)
     item('badge', S(10) - 0.1, t1, text='SLOW MOTION', tone='white')
     t0, t1 = seg(11)
-    clip('04-who', t0, t1, 'base', [(t0, 0.5), (W(11, 'helps'), mb['kick'] - 0.4), (t1 - 0.2, DUR['base'])], same(CAM_MAIN, t0, t1),
+    clip('04-who', t0, t1, 'base', [(t0, 0.5), (W(11, 'helps'), mb['kick'] - 0.4), (t1 - 0.2, DUR['base'])], same(CAM_LEFT, t0, t1),
          markers(t0, t1) + c.passes('base', 0, 99, t0, t1) + [ring('X3', W(11, 'helps') - 0.3, t1, RED, 1.0, True),
                                                             ring('O3', W(11, 'Find') - 0.2, t1, GOLD, 1.0, True)])
     item('name', W(8, 'First'), W(9, 'Second') - 0.1, text='WHERE IS THE SPACE?', sub='an area no defender controls', kicker='QUESTION 1', tone='gold')

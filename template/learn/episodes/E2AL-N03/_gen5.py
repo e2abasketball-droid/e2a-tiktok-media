@@ -262,13 +262,16 @@ class Lesson:
 
 def main(lesson, body):
     ap = argparse.ArgumentParser()
-    ap.add_argument('--words', default=None, help='fit.words.json of the real take (default: est.words.json PLACEHOLDER)')
+    ap.add_argument('--words', default=None, help='default: <ep>/fit.words.json if the real take was fitted, else est.words.json (PLACEHOLDER)')
     ap.add_argument('--voice', default=None)
     ap.add_argument('--music')
     ap.add_argument('--out', required=True)
     ap.add_argument('--meta')
     a = ap.parse_args()
-    ph = a.words is None
+    fit = os.path.join(lesson.D, 'fit.words.json')
+    if a.words is None and os.path.exists(fit) and os.path.getsize(fit) > 2:
+        a.words = fit
+    ph = a.words is None or a.words.endswith('est.words.json')
     wpath = a.words or os.path.join(lesson.D, 'est.words.json')
     voice = a.voice or (PLACEHOLDER_VOICE if ph else None)
     assert voice, '--voice is required with real words'
