@@ -1,0 +1,136 @@
+{
+  "schema": "e2a.learn.exams/v1",
+  "status": "FUNCTIONAL_PROTOTYPE - pass marks and retake policy are PROPOSALS pending owner decision",
+  "disclaimer": "Internal E2A Basketball IQ evaluations of demonstrated knowledge. Not official titles, federation licences or third-party accreditations. Paying for access never guarantees passing.",
+  "eligible_review": {
+    "demo": [
+      "AUTO_VALIDATED",
+      "COACH_REVIEW",
+      "COACH_APPROVED"
+    ],
+    "production": [
+      "AUTO_VALIDATED",
+      "COACH_APPROVED"
+    ],
+    "note": "The demo draws COACH_REVIEW items too; a real (non-demo) certificate may only use items that are AUTO_VALIDATED or approved by a coach (run `exam.py check --production` for the pool status)."
+  },
+  "difficulty_note": "difficulty 1-5 is one global scale across the three levels (1-2 easy, 3 medium, 4-5 hard); the mix of each exam follows what its level pool contains",
+  "scoring": {
+    "single": "1 point if the correct option is chosen, else 0",
+    "multi": "max(0, (correct options chosen - wrong options chosen) / number of correct options); 1 only for the exact set",
+    "order": "max(0, 2 * (pairs in the right relative order / all pairs) - 1): random order scores ~0, exact order 1",
+    "competency_score": "points / items of that competency in the form"
+  },
+  "exams": [
+    {
+      "id": "EXAM-L1",
+      "level": "L1",
+      "name": "E2A Basketball IQ - Foundation",
+      "items": 30,
+      "minutes": 40,
+      "levels_from": {
+        "L1": 1.0
+      },
+      "competency_min": {
+        "CMP-READ": 3,
+        "CMP-SPACE": 4,
+        "CMP-DEF": 4,
+        "CMP-RULES": 5,
+        "CMP-ACTIONS": 2,
+        "CMP-SYSTEMS": 1,
+        "CMP-ZONE": 0
+      },
+      "difficulty_mix": {
+        "easy": 0.85,
+        "medium": 0.15,
+        "hard": 0.0
+      },
+      "pass": {
+        "overall_pct": 75,
+        "competency_min_pct": 60,
+        "competency_rule_min_items": 3
+      },
+      "family_max": 3,
+      "pass_reasoning": "75 % overall shows the foundation is solid while allowing a few misses on a 30-item form; the 60 % floor per competency (with at least 3 items) stops a strong area from hiding a weak one (e.g. good offense reads but no understanding of the rules).",
+      "prerequisite": null
+    },
+    {
+      "id": "EXAM-L2",
+      "level": "L2",
+      "name": "E2A Basketball IQ - Intermediate",
+      "items": 40,
+      "minutes": 55,
+      "levels_from": {
+        "L2": 0.85,
+        "L1": 0.15
+      },
+      "competency_min": {
+        "CMP-READ": 4,
+        "CMP-SPACE": 0,
+        "CMP-ACTIONS": 5,
+        "CMP-ZONE": 5,
+        "CMP-DEF": 5,
+        "CMP-SYSTEMS": 5,
+        "CMP-RULES": 5
+      },
+      "difficulty_mix": {
+        "easy": 0.45,
+        "medium": 0.55,
+        "hard": 0.0
+      },
+      "pass": {
+        "overall_pct": 75,
+        "competency_min_pct": 60,
+        "competency_rule_min_items": 3
+      },
+      "family_max": 4,
+      "pass_reasoning": "Same standard as Foundation on harder content: 75 % overall, no competency below 60 %. 15 % of the items revisit Foundation content, because an intermediate player must still master it.",
+      "prerequisite": "EXAM-L1"
+    },
+    {
+      "id": "EXAM-L3",
+      "level": "L3",
+      "name": "E2A Basketball IQ - Advanced",
+      "items": 50,
+      "minutes": 75,
+      "levels_from": {
+        "L3": 0.85,
+        "L2": 0.15
+      },
+      "competency_min": {
+        "CMP-READ": 5,
+        "CMP-SPACE": 3,
+        "CMP-ACTIONS": 6,
+        "CMP-ZONE": 5,
+        "CMP-DEF": 6,
+        "CMP-SYSTEMS": 8,
+        "CMP-RULES": 5
+      },
+      "difficulty_mix": {
+        "easy": 0.05,
+        "medium": 0.4,
+        "hard": 0.55
+      },
+      "pass": {
+        "overall_pct": 75,
+        "competency_min_pct": 60,
+        "competency_rule_min_items": 3,
+        "hard_items_min_pct": 60
+      },
+      "family_max": 5,
+      "pass_reasoning": "Advanced adds a third condition: at least 60 % on the hard items (difficulty 4-5), so the level is earned on the difficult reads and not only on the medium ones.",
+      "prerequisite": "EXAM-L2"
+    }
+  ],
+  "retake": {
+    "wait_hours": 24,
+    "max_attempts_per_30_days": 3,
+    "max_overlap_with_previous_form": 0.3,
+    "policy": "Every retake is a DIFFERENT form (new seed; at most 30 % of the items of the previous form). Results show which lessons to review before trying again."
+  },
+  "anti_guessing": {
+    "min_seconds_per_item": 4,
+    "same_key_pattern_min_items": 8,
+    "effect": "a flagged attempt cannot produce a certificate (it is shown as \"not certifiable\", not as a fail)"
+  }
+}

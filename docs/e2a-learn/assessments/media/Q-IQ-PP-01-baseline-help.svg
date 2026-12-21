@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 478 496" width="478" height="496" font-family="Inter, Arial, sans-serif" role="img" aria-label="E2A Basketball IQ · Foundation">
+<defs><marker id="hg" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" viewBox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#C9A24D"/></marker></defs>
+<rect width="100%" height="100%" fill="#07142d"/>
+<text x="14" y="26" fill="#FFFFFF" font-size="15" font-weight="700">E2A Basketball IQ · Foundation</text>
+<rect x="14.0" y="40.0" width="450.0" height="420.0" fill="#0B1C3D" stroke="#8FA3C7" stroke-width="2"/>
+<rect x="165.5" y="286.0" width="147.0" height="174.0" fill="#13284f" stroke="#8FA3C7" stroke-width="2"/>
+<circle cx="239.0" cy="286.0" r="54.0" fill="none" stroke="#8FA3C7" stroke-width="2"/>
+<line x1="41.0" y1="460.0" x2="41.0" y2="370.3" stroke="#8FA3C7" stroke-width="2"/>
+<line x1="437.0" y1="460.0" x2="437.0" y2="370.3" stroke="#8FA3C7" stroke-width="2"/>
+<path d="M 41.0 370.3 A 202.5 202.5 0 0 1 437.0 370.3" fill="none" stroke="#8FA3C7" stroke-width="2"/>
+<line x1="212.0" y1="424.0" x2="266.0" y2="424.0" stroke="#FFFFFF" stroke-width="3"/>
+<circle cx="239.0" cy="412.8" r="6.9" fill="none" stroke="#C9A24D" stroke-width="2.5"/>
+<path d="M 182.0 197.5 L 181.4 198.8 L 174.8 212.3 L 161.2 244.8 L 150.3 279.2 L 141.4 329.1 L 143.9 369.7" fill="none" stroke="#C9A24D" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M 189.7 226.5 L 189.7 226.5 L 189.4 229.4 L 187.0 247.9 L 178.9 272.6 L 168.1 310.9 L 165.8 348.9" fill="none" stroke="#F08080" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M 117.5 361.7 L 117.1 362.0 L 110.8 368.0 L 96.6 381.5 L 84.9 392.7 L 74.8 403.3 L 73.5 408.8" fill="none" stroke="#F08080" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M 118.7 266.7 L 118.7 266.7 L 118.7 266.7 L 118.7 267.4 L 118.8 275.0 L 119.0 289.3 L 119.0 292.0" fill="none" stroke="#F08080" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M 317.8 269.0 L 317.8 269.0 L 317.8 269.0 L 318.7 272.0 L 322.2 282.8 L 327.5 299.5 L 329.0 304.0" fill="none" stroke="#F08080" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M 291.6 388.3 L 291.6 388.3 L 291.6 388.3 L 291.6 388.3 L 292.2 391.7 L 294.9 405.8 L 296.0 412.0" fill="none" stroke="#F08080" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="4 4"/>
+<circle cx="143.9" cy="369.7" r="12" fill="#FFFFFF" stroke="#C9A24D" stroke-width="2.5"/>
+<text x="143.9" y="374.7" fill="#0B1C3D" font-size="13" font-weight="700" text-anchor="middle">1</text>
+<circle cx="38.0" cy="421.0" r="12" fill="#FFFFFF" stroke="#C9A24D" stroke-width="2.5"/>
+<text x="38.0" y="426.0" fill="#0B1C3D" font-size="13" font-weight="700" text-anchor="middle">2</text>
+<circle cx="89.0" cy="257.5" r="12" fill="#FFFFFF" stroke="#C9A24D" stroke-width="2.5"/>
+<text x="89.0" y="262.5" fill="#0B1C3D" font-size="13" font-weight="700" text-anchor="middle">3</text>
+<circle cx="387.5" cy="253.0" r="12" fill="#FFFFFF" stroke="#C9A24D" stroke-width="2.5"/>
+<text x="387.5" y="258.0" fill="#0B1C3D" font-size="13" font-weight="700" text-anchor="middle">4</text>
+<circle cx="327.5" cy="428.5" r="12" fill="#FFFFFF" stroke="#C9A24D" stroke-width="2.5"/>
+<text x="327.5" y="433.5" fill="#0B1C3D" font-size="13" font-weight="700" text-anchor="middle">5</text>
+<circle cx="165.8" cy="348.9" r="12" fill="#0B1C3D" stroke="#F08080" stroke-width="2"/>
+<text x="165.8" y="353.9" fill="#F7B0B0" font-size="12" font-weight="800" text-anchor="middle">X1</text>
+<circle cx="73.5" cy="408.8" r="12" fill="#0B1C3D" stroke="#F08080" stroke-width="2"/>
+<text x="73.5" y="413.8" fill="#F7B0B0" font-size="12" font-weight="800" text-anchor="middle">X2</text>
+<circle cx="119.0" cy="292.0" r="12" fill="#0B1C3D" stroke="#F08080" stroke-width="2"/>
+<text x="119.0" y="297.0" fill="#F7B0B0" font-size="12" font-weight="800" text-anchor="middle">X3</text>
+<circle cx="329.0" cy="304.0" r="12" fill="#0B1C3D" stroke="#F08080" stroke-width="2"/>
+<text x="329.0" y="309.0" fill="#F7B0B0" font-size="12" font-weight="800" text-anchor="middle">X4</text>
+<circle cx="296.0" cy="412.0" r="12" fill="#0B1C3D" stroke="#F08080" stroke-width="2"/>
+<text x="296.0" y="417.0" fill="#F7B0B0" font-size="12" font-weight="800" text-anchor="middle">X5</text>
+<circle cx="154.0" cy="369.8" r="5.5" fill="#E8842A" stroke="#0B1C3D"/>
+<text x="14" y="488" fill="#8FA3C7" font-size="11">Freeze frame. Dashed lines = movement in the last 1.5 s. Rim at the bottom.</text>
+</svg>
