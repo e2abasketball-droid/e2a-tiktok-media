@@ -7,8 +7,8 @@
       "id": "SIT-pnr-drop",
       "level": "L2",
       "concepts": [
-        "pick-and-roll",
-        "drop-coverage"
+        "pnr-offense-reads",
+        "pnr-coverages"
       ],
       "competency": null,
       "difficulty": 3,
@@ -75,9 +75,9 @@
       "id": "SIT-pnr-blitz",
       "level": "L2",
       "concepts": [
-        "pick-and-roll",
-        "blitz",
-        "decision-making"
+        "pnr-offense-reads",
+        "pnr-coverages",
+        "reading-the-game"
       ],
       "competency": null,
       "difficulty": 3,
@@ -135,9 +135,8 @@
       "id": "SIT-low-man",
       "level": "L2",
       "concepts": [
-        "help-defense",
-        "pick-and-roll",
-        "rotation"
+        "help-rotation",
+        "pnr-offense-reads"
       ],
       "competency": null,
       "difficulty": 3,
@@ -186,8 +185,7 @@
       "id": "SIT-weakside-help",
       "level": "L1",
       "concepts": [
-        "help-defense",
-        "rotation"
+        "help-rotation"
       ],
       "competency": null,
       "difficulty": 2,
@@ -244,8 +242,8 @@
       "id": "SIT-attack-closeout",
       "level": "L1",
       "concepts": [
-        "closeout",
-        "decision-making"
+        "closeouts",
+        "reading-the-game"
       ],
       "competency": null,
       "difficulty": 2,
@@ -302,9 +300,8 @@
       "id": "SIT-x-out",
       "level": "L2",
       "concepts": [
-        "rotation",
-        "help-defense",
-        "closeout"
+        "help-rotation",
+        "closeouts"
       ],
       "competency": null,
       "difficulty": 3,
@@ -361,9 +358,9 @@
       "id": "SIT-three-on-two",
       "level": "L2",
       "concepts": [
-        "transition",
-        "numerical-advantage",
-        "press-break"
+        "transition-offense",
+        "advantage-creation",
+        "press-break-principles"
       ],
       "competency": null,
       "difficulty": 3,
@@ -420,9 +417,9 @@
       "id": "SIT-stagger-read",
       "level": "L2",
       "concepts": [
-        "off-ball-screens",
-        "stagger",
-        "reading-the-defense"
+        "off-ball-screens-offense",
+        "stagger-screen",
+        "defense-recognition"
       ],
       "competency": null,
       "difficulty": 3,
@@ -479,8 +476,8 @@
       "id": "SIT-low-man-closeout",
       "level": "L1",
       "concepts": [
-        "closeout",
-        "help-defense"
+        "closeouts",
+        "help-rotation"
       ],
       "competency": null,
       "difficulty": 2,

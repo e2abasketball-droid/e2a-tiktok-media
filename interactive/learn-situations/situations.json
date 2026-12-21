@@ -11,8 +11,8 @@
       "title": "Pick and roll vs a deep drop: what does the ball handler take?",
       "level": "L2",
       "concepts": [
-        "pick-and-roll",
-        "drop-coverage"
+        "pnr-offense-reads",
+        "pnr-coverages"
       ],
       "role": "O1, the ball handler",
       "base": "E2AL-044/drop",
@@ -113,9 +113,9 @@
       "title": "Pick and roll vs a blitz: where is the free man?",
       "level": "L2",
       "concepts": [
-        "pick-and-roll",
-        "blitz",
-        "decision-making"
+        "pnr-offense-reads",
+        "pnr-coverages",
+        "reading-the-game"
       ],
       "role": "O1, the ball handler being trapped",
       "base": "E2AL-044/blitz",
@@ -202,9 +202,8 @@
       "title": "Spain pick and roll: when does the low man leave the corner?",
       "level": "L2",
       "concepts": [
-        "help-defense",
-        "pick-and-roll",
-        "rotation"
+        "help-rotation",
+        "pnr-offense-reads"
       ],
       "role": "X4, the low man in the weak-side corner",
       "base": "E2AL-044/lowman",
@@ -272,8 +271,7 @@
       "title": "Middle drive: who helps, and how?",
       "level": "L1",
       "concepts": [
-        "help-defense",
-        "rotation"
+        "help-rotation"
       ],
       "role": "X1 (the nearest defender, one pass away) and X4 (the low man)",
       "base": "E2AL-009/mid-low",
@@ -354,8 +352,8 @@
       "title": "Attacking a closeout: the defender flies at you",
       "level": "L1",
       "concepts": [
-        "closeout",
-        "decision-making"
+        "closeouts",
+        "reading-the-game"
       ],
       "role": "O3, the wing receiving the kick-out",
       "base": "E2AL-020/ex2",
@@ -436,9 +434,8 @@
       "title": "Baseline drive, two shooters on the weak side: the rotation",
       "level": "L2",
       "concepts": [
-        "rotation",
-        "help-defense",
-        "closeout"
+        "help-rotation",
+        "closeouts"
       ],
       "role": "the weak side: X3 (high defender), X4 (low man) and the beaten defender",
       "base": "E2AL-009/xout",
@@ -514,9 +511,9 @@
       "title": "Three on two after the press: when do you pass?",
       "level": "L2",
       "concepts": [
-        "transition",
-        "numerical-advantage",
-        "press-break"
+        "transition-offense",
+        "advantage-creation",
+        "press-break-principles"
       ],
       "role": "O1, the ball handler in the middle",
       "base": "E2AL-026/c11-3v2",
@@ -587,9 +584,9 @@
       "title": "Advantage after a screen: read the stagger defender",
       "level": "L2",
       "concepts": [
-        "off-ball-screens",
-        "stagger",
-        "reading-the-defense"
+        "off-ball-screens-offense",
+        "stagger-screen",
+        "defense-recognition"
       ],
       "role": "O2, the shooter coming off the stagger",
       "base": "E2AL-030/fade",
@@ -675,8 +672,8 @@
       "title": "After the help: the low man closes out to the corner",
       "level": "L1",
       "concepts": [
-        "closeout",
-        "help-defense"
+        "closeouts",
+        "help-rotation"
       ],
       "role": "X4, the low man recovering to the corner shooter",
       "base": "E2AL-044/lowman",

@@ -2154,7 +2154,8 @@
       "module": "M1-1",
       "prerequisites": [],
       "concepts": [
-        "court-terminology"
+        "court-terminology",
+        "rules-game-court"
       ],
       "competencies": [
         "L1-C1"
@@ -2206,7 +2207,8 @@
         "E2AL-N04"
       ],
       "concepts": [
-        "on-ball-defense"
+        "on-ball-defense",
+        "rules-fouls"
       ],
       "competencies": [
         "L1-C4"
@@ -2285,7 +2287,8 @@
       ],
       "concepts": [
         "dribble-purpose",
-        "reading-the-game"
+        "reading-the-game",
+        "rules-violations"
       ],
       "competencies": [
         "L1-C1",
@@ -2313,7 +2316,8 @@
       ],
       "concepts": [
         "screen-fundamentals",
-        "off-ball-screens-offense"
+        "off-ball-screens-offense",
+        "rules-contact"
       ],
       "competencies": [
         "L2-C2"
@@ -2615,7 +2619,8 @@
       ],
       "concepts": [
         "situational-play",
-        "shot-selection"
+        "shot-selection",
+        "rules-shot-clock"
       ],
       "competencies": [
         "L3-C5"

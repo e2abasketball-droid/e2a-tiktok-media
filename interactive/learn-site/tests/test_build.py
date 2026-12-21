@@ -215,12 +215,12 @@ class TestBuild(unittest.TestCase):
 
     def test_proposed_concepts_are_warnings(self):
         s = copy.deepcopy(FULL)
-        s['bank']['proposed_concepts'] = {'rules-violations': 'Rules: violations'}
-        s['bank']['questions'][0]['concepts'] = ['rules-violations']
+        s['bank']['proposed_concepts'] = {'zz-proposed-demo': 'Proposed demo concept'}
+        s['bank']['questions'][0]['concepts'] = ['zz-proposed-demo']
         site, errors, warnings = run(s)
         self.assertEqual(errors, [])
         self.assertTrue(any('only PROPOSED' in w for w in warnings))
-        self.assertEqual(site['proposed_concepts'], [{'id': 'rules-violations', 'name': 'Rules: violations'}])
+        self.assertEqual(site['proposed_concepts'], [{'id': 'zz-proposed-demo', 'name': 'Proposed demo concept'}])
         s['bank']['questions'][1]['concepts'] = ['not-proposed']
         self.assertErr(s, "unknown concept 'not-proposed'")
 

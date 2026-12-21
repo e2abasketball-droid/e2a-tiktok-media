@@ -3,6 +3,103 @@
   "note": "Concepts added by the V005 academy agent for the E2A Learn academic structure. Kept in a separate array because content_build.py requires every entry of `concepts` to be taught by an existing pilot lesson pack; consumers should use concepts + academy_concepts. Source: docs/e2a-learn/academy/academy_src.py.",
   "concepts": [
     {
+      "id": "rules-game-court",
+      "name": "Rules: the game and the court",
+      "category": "Rules · FIBA 2024",
+      "level": "Foundation",
+      "summary": "Court lines, frontcourt and backcourt, throw-ins and team control as defined by the FIBA Official Basketball Rules 2024.",
+      "key_points": [
+        "Lines belong to the area they mark",
+        "Frontcourt and backcourt depend on the ball and the team in control",
+        "A throw-in must be released within 5 seconds",
+        "NBA rules differ in some details (REVIEW_REQUIRED)"
+      ],
+      "glossary": [],
+      "episodes": [],
+      "planned_lessons": [
+        "E2AL-N04"
+      ],
+      "source": "academy (V005)",
+      "status": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "rules-violations",
+      "name": "Rules: violations",
+      "category": "Rules · FIBA 2024",
+      "level": "Foundation",
+      "summary": "Travelling, illegal dribble, 3 seconds, 5 seconds closely guarded and backcourt violations (FIBA 2024).",
+      "key_points": [
+        "A player moving with the ball must dribble",
+        "No second dribble after ending one",
+        "3 seconds in the restricted area while the team controls the ball in the frontcourt",
+        "Closely guarded: 5 seconds to pass, shoot or dribble"
+      ],
+      "glossary": [],
+      "episodes": [],
+      "planned_lessons": [
+        "E2AL-N09"
+      ],
+      "source": "academy (V005)",
+      "status": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "rules-shot-clock",
+      "name": "Rules: time limits",
+      "category": "Rules · FIBA 2024",
+      "level": "Intermediate",
+      "summary": "The 8-second and 24-second rules and how the shot clock resets (FIBA 2024).",
+      "key_points": [
+        "8 seconds to bring the ball into the frontcourt",
+        "24 seconds to attempt a shot",
+        "Resets: 24 or 14 seconds depending on the situation"
+      ],
+      "glossary": [],
+      "episodes": [],
+      "planned_lessons": [
+        "E2AL-N21"
+      ],
+      "source": "academy (V005)",
+      "status": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "rules-fouls",
+      "name": "Rules: fouls",
+      "category": "Rules · FIBA 2024",
+      "level": "Intermediate",
+      "summary": "Personal, unsportsmanlike and technical fouls, team fouls and their penalties (FIBA 2024).",
+      "key_points": [
+        "Personal foul: illegal contact",
+        "Team fouls: from the 5th in a quarter, free throws",
+        "Unsportsmanlike and disqualifying fouls"
+      ],
+      "glossary": [],
+      "episodes": [],
+      "planned_lessons": [
+        "E2AL-N06"
+      ],
+      "source": "academy (V005)",
+      "status": "REVIEW_REQUIRED (coach)"
+    },
+    {
+      "id": "rules-contact",
+      "name": "Rules: contact and screens",
+      "category": "Rules · FIBA 2024",
+      "level": "Intermediate",
+      "summary": "Cylinder principle, legal guarding position and legal screens (FIBA 2024).",
+      "key_points": [
+        "Each player owns his cylinder",
+        "Legal guarding position: facing, both feet on the floor",
+        "A screener must be stationary and inside his cylinder"
+      ],
+      "glossary": [],
+      "episodes": [],
+      "planned_lessons": [
+        "E2AL-N10"
+      ],
+      "source": "academy (V005)",
+      "status": "REVIEW_REQUIRED (coach)"
+    },
+    {
       "id": "court-terminology",
       "name": "Court language and diagrams",
       "category": "Fundamentals · language",

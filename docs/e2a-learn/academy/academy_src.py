@@ -279,7 +279,7 @@ NEW = {
         why='Category A (IQ fundamentals) has no master at all.'),
     'E2AL-N04': dict(
         title='Court Language: Areas, Spots and Basic Terms', level='L1', category='A', module='M1-1',
-        prerequisites=[], concepts=['court-terminology'],
+        prerequisites=[], concepts=['court-terminology', 'rules-game-court'],
         objectives=['Name the court areas used in every lesson: paint, elbow, block, short corner, wing, slot, corner',
                     'Use strong side / weak side, ball side / help side, one pass away / two passes away',
                     'Read an E2A Learn diagram: players, ball, passes, cuts, screens and dribbles',
@@ -299,7 +299,7 @@ NEW = {
         why='Individual offense basics (category B) are missing at Foundation.'),
     'E2AL-N06': dict(
         title='Guarding the Ball: Stance, Cushion and Containment', level='L1', category='D', module='M1-4',
-        prerequisites=['E2AL-N04'], concepts=['on-ball-defense'],
+        prerequisites=['E2AL-N04'], concepts=['on-ball-defense', 'rules-fouls'],
         objectives=['Take a balanced stance at the right cushion for a shooter and a driver',
                     'Slide and drop-step to stay between the ball and the basket',
                     'Force the dribbler to one side without reaching',
@@ -329,7 +329,7 @@ NEW = {
         why='Category G (collective intelligence and mindset) has no master.'),
     'E2AL-N09': dict(
         title='Dribble With a Purpose: Attack, Escape or Reset', level='L1', category='B', module='M1-3',
-        prerequisites=['E2AL-N05'], concepts=['dribble-purpose', 'reading-the-game'],
+        prerequisites=['E2AL-N05'], concepts=['dribble-purpose', 'reading-the-game', 'rules-violations'],
         objectives=['Explain the three purposes of a dribble: attack a gap, escape pressure, improve a passing angle',
                     'Recognise a dribble with no purpose and its cost (time, spacing, turnovers)',
                     'Pass when a teammate is already open',
@@ -340,7 +340,7 @@ NEW = {
     'E2AL-N10': dict(
         title='Setting and Using Screens: Angle, Timing and the Screener\'s Second Action', level='L2',
         category='C', module='M2-2', prerequisites=['E2AL-015', 'E2AL-009'],
-        concepts=['screen-fundamentals', 'off-ball-screens-offense'],
+        concepts=['screen-fundamentals', 'off-ball-screens-offense', 'rules-contact'],
         objectives=['Set a legal stationary screen (FIBA Art. 33.7: screening) with the right angle',
                     'Wait for the screen and set up the defender before using it',
                     'Read the defender: go over, go under, switch',
@@ -455,7 +455,7 @@ NEW = {
         why='Owner L3 topic "adaptation / contextual decisions" has no dedicated lesson.'),
     'E2AL-N21': dict(
         title='Situational Basketball: Clock, Score and the Last Possession', level='L3', category='G', module='M3-6',
-        prerequisites=['E2AL-N15', 'E2AL-N12'], concepts=['situational-play', 'shot-selection'],
+        prerequisites=['E2AL-N15', 'E2AL-N12'], concepts=['situational-play', 'shot-selection', 'rules-shot-clock'],
         objectives=['Use the shot clock and game clock rules (FIBA Art. 29, 17.2.4 ball advance in the last 2 minutes)',
                     'Choose a two-for-one or a hold for the last shot',
                     'Decide when to foul and when not to (concept level, REVIEW_REQUIRED coach)',
@@ -468,6 +468,27 @@ NEW = {
 # Academy concepts (new ids). They are merged into content/concepts.json as `academy_concepts` (the `concepts` array is
 # validated by content_build.py against pilot lesson packs, which do not exist yet for the new lessons).
 ACADEMY_CONCEPTS = [
+    ('rules-game-court', 'Rules: the game and the court', 'Rules · FIBA 2024', 'Foundation',
+     'Court lines, frontcourt and backcourt, throw-ins and team control as defined by the FIBA Official Basketball Rules 2024.',
+     ['Lines belong to the area they mark', 'Frontcourt and backcourt depend on the ball and the team in control',
+      'A throw-in must be released within 5 seconds', 'NBA rules differ in some details (REVIEW_REQUIRED)'], []),
+    ('rules-violations', 'Rules: violations', 'Rules · FIBA 2024', 'Foundation',
+     'Travelling, illegal dribble, 3 seconds, 5 seconds closely guarded and backcourt violations (FIBA 2024).',
+     ['A player moving with the ball must dribble', 'No second dribble after ending one',
+      '3 seconds in the restricted area while the team controls the ball in the frontcourt',
+      'Closely guarded: 5 seconds to pass, shoot or dribble'], []),
+    ('rules-shot-clock', 'Rules: time limits', 'Rules · FIBA 2024', 'Intermediate',
+     'The 8-second and 24-second rules and how the shot clock resets (FIBA 2024).',
+     ['8 seconds to bring the ball into the frontcourt', '24 seconds to attempt a shot',
+      'Resets: 24 or 14 seconds depending on the situation'], []),
+    ('rules-fouls', 'Rules: fouls', 'Rules · FIBA 2024', 'Intermediate',
+     'Personal, unsportsmanlike and technical fouls, team fouls and their penalties (FIBA 2024).',
+     ['Personal foul: illegal contact', 'Team fouls: from the 5th in a quarter, free throws',
+      'Unsportsmanlike and disqualifying fouls'], []),
+    ('rules-contact', 'Rules: contact and screens', 'Rules · FIBA 2024', 'Intermediate',
+     'Cylinder principle, legal guarding position and legal screens (FIBA 2024).',
+     ['Each player owns his cylinder', 'Legal guarding position: facing, both feet on the floor',
+      'A screener must be stationary and inside his cylinder'], []),
     ('court-terminology', 'Court language and diagrams', 'Fundamentals · language', 'Foundation',
      'The names of court areas, sides and distances, and how to read an E2A Learn diagram.',
      ['Paint, block, elbow, short corner, wing, slot, corner, top', 'Strong side and weak side follow the ball',

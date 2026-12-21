@@ -94,7 +94,7 @@ def s_pnr_drop():
         'b': pb, 'c': pc, 'd': pd}
     meta = {
         'id': sid, 'title': 'Pick and roll vs a deep drop: what does the ball handler take?', 'level': 'L2',
-        'concepts': ['pick-and-roll', 'drop-coverage'], 'role': 'O1, the ball handler', 'base': f'E2AL-{ep}/drop', 'pause_t': T,
+        'concepts': ['pnr-offense-reads', 'pnr-coverages'], 'role': 'O1, the ball handler', 'base': f'E2AL-{ep}/drop', 'pause_t': T,
         'prompt': 'You are 1. The big drops deep under the screen, the roll is covered and the back screener\'s defender stays attached. What do you do?',
         'lessons': [L(ep, 94.7, 'The roll is covered. The pop is covered.'), L(ep, 98.3, 'The limitation: the pull-up jumper.'),
                     L('004', 76.5, 'But drop gives up space. A shooter pulls up in front of the big. Floaters live there too.'),
@@ -125,7 +125,7 @@ def s_help():
              'b': graft_choice(sid, 'b', ep, 'mid-low', 'm-norecover', T, 'Middle drive: the nearest defender helps all the way and stays (master E2AL-009 V6 mistake)', blend=0.8),
              'c': graft_choice(sid, 'c', ep, 'mid-low', 'mid-late', T, 'Middle drive: the low man waits under the basket (master E2AL-009 V6 mistake)', blend=0.8)}
     meta = {
-        'id': sid, 'title': 'Middle drive: who helps, and how?', 'level': 'L1', 'concepts': ['help-defense', 'rotation'],
+        'id': sid, 'title': 'Middle drive: who helps, and how?', 'level': 'L1', 'concepts': ['help-rotation'],
         'role': 'X1 (the nearest defender, one pass away) and X4 (the low man)', 'base': f'E2AL-{ep}/mid-low', 'pause_t': T,
         'prompt': 'The wing beats his defender and drives middle. You are the help: the nearest defender in the gap and the low man. What is the plan?',
         'lessons': [L(ep, 92.4, 'The ball handler beats his defender. Two defenders react: the nearest defender, and the low man.'),
@@ -156,7 +156,7 @@ def s_xout():
              'c': master_choice(sid, 'c', ep, 'xout-both', 'Two defenders take the corner (master E2AL-009 V6 mistake)')}
     meta = {
         'id': sid, 'title': 'Baseline drive, two shooters on the weak side: the rotation', 'level': 'L2',
-        'concepts': ['rotation', 'help-defense', 'closeout'], 'role': 'the weak side: X3 (high defender), X4 (low man) and the beaten defender',
+        'concepts': ['help-rotation', 'closeouts'], 'role': 'the weak side: X3 (high defender), X4 (low man) and the beaten defender',
         'base': f'E2AL-{ep}/xout', 'pause_t': T,
         'prompt': 'The low man has stopped the baseline drive. Two weak-side shooters, one defender between them, the ball is about to be kicked out. How do you rotate?',
         'lessons': [L(ep, 251.2, 'When the low man helps, two weak-side shooters are left, with one defender between them.'),
@@ -185,7 +185,7 @@ def s_lowman():
              'b': graft_choice(sid, 'b', ep, 'lowman', 'late', T, 'Low man waits: late weak-side help (master E2AL-044 mistake)')}
     meta = {
         'id': sid, 'title': 'Spain pick and roll: when does the low man leave the corner?', 'level': 'L2',
-        'concepts': ['help-defense', 'pick-and-roll', 'rotation'], 'role': 'X4, the low man in the weak-side corner',
+        'concepts': ['help-rotation', 'pnr-offense-reads'], 'role': 'X4, the low man in the weak-side corner',
         'base': f'E2AL-{ep}/lowman', 'pause_t': T,
         'prompt': 'You are X4, the low man. Both screen defenders are busy and five is turning to roll. Go now, or wait?',
         'lessons': [L(ep, 174.9, 'When the first defenders are occupied, the low man protects the basket.'),
@@ -211,7 +211,7 @@ def s_lowman_closeout():
              'b': graft_choice(sid, 'b', ep, 'lowman', 'fly', T, 'Uncontrolled closeout (master E2AL-044 mistake)')}
     meta = {
         'id': sid, 'title': 'After the help: the low man closes out to the corner', 'level': 'L1',
-        'concepts': ['closeout', 'help-defense'], 'role': 'X4, the low man recovering to the corner shooter',
+        'concepts': ['closeouts', 'help-rotation'], 'role': 'X4, the low man recovering to the corner shooter',
         'base': f'E2AL-{ep}/lowman', 'pause_t': T,
         'prompt': 'You stopped the roller; the ball is kicked out to your man in the corner. How do you close out?',
         'lessons': [L(ep, 190.1, 'Then he recovers to his shooter with a controlled closeout.'),
@@ -250,7 +250,7 @@ def s_closeout():
             e['contested'] = True
     meta = {
         'id': sid, 'title': 'Attacking a closeout: the defender flies at you', 'level': 'L1',
-        'concepts': ['closeout', 'decision-making'], 'role': 'O3, the wing receiving the kick-out',
+        'concepts': ['closeouts', 'reading-the-game'], 'role': 'O3, the wing receiving the kick-out',
         'base': f'E2AL-{ep}/ex2', 'pause_t': T,
         'prompt': 'You catch the kick-out. Your defender is sprinting at you, high hands, weight forward. Shoot, drive or hold?',
         'lessons': [L(ep, 59.9, 'Far and late: shoot. Fast and out of control: drive. Under control: attack the side he gives you.'),
@@ -303,7 +303,7 @@ def s_blitz():
     pc = c.finalize()
     meta = {
         'id': sid, 'title': 'Pick and roll vs a blitz: where is the free man?', 'level': 'L2',
-        'concepts': ['pick-and-roll', 'blitz', 'decision-making'], 'role': 'O1, the ball handler being trapped',
+        'concepts': ['pnr-offense-reads', 'pnr-coverages', 'reading-the-game'], 'role': 'O1, the ball handler being trapped',
         'base': f'E2AL-{ep}/blitz', 'pause_t': T,
         'prompt': 'Both defenders trap you above the screen. The back screener\'s defender has sunk to the short roll. What now?',
         'lessons': [L(ep, 154.8, 'Two defenders trap the ball. The back screen hits nobody.'),
@@ -348,7 +348,7 @@ def s_stagger():
     pc = c.finalize(end=T + 2.6)
     meta = {
         'id': sid, 'title': 'Advantage after a screen: read the stagger defender', 'level': 'L2',
-        'concepts': ['off-ball-screens', 'stagger', 'reading-the-defense'], 'role': 'O2, the shooter coming off the stagger',
+        'concepts': ['off-ball-screens-offense', 'stagger-screen', 'defense-recognition'], 'role': 'O2, the shooter coming off the stagger',
         'base': f'E2AL-{ep}/fade', 'pause_t': T,
         'prompt': 'You come off the first screen. Your defender anticipates and cuts under the screens, towards the wing. Which cut?',
         'lessons': [L(ep, 141.4, 'Now the most important part: read your defender.'),
@@ -406,7 +406,7 @@ def s_3v2():
     pc = c.finalize(end=10.6)
     meta = {
         'id': sid, 'title': 'Three on two after the press: when do you pass?', 'level': 'L2',
-        'concepts': ['transition', 'numerical-advantage', 'press-break'], 'role': 'O1, the ball handler in the middle',
+        'concepts': ['transition-offense', 'advantage-creation', 'press-break-principles'], 'role': 'O1, the ball handler in the middle',
         'base': f'E2AL-{ep}/c11-3v2', 'pause_t': T,
         'prompt': 'Two lines beaten: three of you against two defenders, the others are still behind the ball. What do you do?',
         'lessons': [L(ep, 233.7, 'Every line you beat leaves defenders behind the ball. Three attackers against two defenders. Fill the lanes, keep the width.'),
