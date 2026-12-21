@@ -51,10 +51,18 @@
           "quality": "poor",
           "why": "In this drop the back screener's defender stayed attached, ready for the closeout (E2AL-044 1:30): the pop is covered. Against a drop that leaves the popper alone (E2AL-003 2:57) this is the right pass: read his defender first.",
           "outcome_play": "learn-sit-pnr-drop-c"
+        },
+        {
+          "id": "d",
+          "text": "Keep driving: floater over the big",
+          "correct": false,
+          "quality": "good",
+          "why": "Floaters live in that space too (E2AL-004 1:16), so this is a reasonable answer for a guard with a good floater or no pull-up. Driving deeper brings you closer to the big, whose job is to protect the rim (E2AL-004 0:59): the pull-up is the cleaner shot. REVIEW_REQUIRED (coach): authored outcome.",
+          "outcome_play": "learn-sit-pnr-drop-d"
         }
       ],
       "explanation": "Against a deep, coordinated drop the roll and the pop are covered; the space between the big and the screen is the shot the drop gives up (E2AL-044 1:38, E2AL-004 1:16). It is still a contested two: take it if you can shoot it.",
-      "source": "E2AL-044 @ 1:34 \"The roll is covered. The pop is covered.\"; E2AL-044 @ 1:38 \"The limitation: the pull-up jumper.\"; E2AL-004 @ 1:16 \"But drop gives up space. A shooter pulls up in front of the big.\"",
+      "source": "E2AL-044 @ 1:34 \"The roll is covered. The pop is covered.\"; E2AL-044 @ 1:38 \"The limitation: the pull-up jumper.\"; E2AL-004 @ 1:16 \"But drop gives up space. A shooter pulls up in front of the big. Floaters live there too.\"",
       "review": "COACH_REVIEW",
       "scoring": {
         "best": 1.0,

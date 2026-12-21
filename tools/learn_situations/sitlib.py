@@ -257,7 +257,7 @@ class Branch(pk.Play):
         base = self.base
         END = r3(max([end or 0, self.tb + tail, base['duration'] if self.kept else 0]
                      + [mv.t + 0.3 for p, mv in self.m.items() if p not in self.kept]))
-        self.finish(END)
+        END = self.finish(END)
         d = self.to_dict()
         # master tracks for the kept players (extended to the end)
         for p in self.kept:

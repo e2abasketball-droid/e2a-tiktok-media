@@ -67,21 +67,37 @@ def s_pnr_drop():
     c.run('X5', [(-1.0, 2.6)], t0=2.9, speed=2.2)
     c.run('O2', [(-0.9, 7.6)], speed=3.2)
     c.run('X2', [(-1.0, 6.65)], speed=3.4, acc=7.5)
-    c.drive('O1', [(2.4, 6.4)], speed=1.8)
-    cat = c.pass_('O1', 'O2', 2.95, style='chest')
+    tend = c.drive('O1', [(2.6, 6.3)], speed=1.6, dec=6.0)
+    tp = max(2.95, tend + 0.05)
+    c.act('O1', {'type': 'face', 'face': 'O2', 'from': r3(tp - 0.45), 'to': r3(tp + 0.2)})
+    cat = c.pass_('O1', 'O2', tp, style='chest')
     c.run('X2', [(-0.95, 6.85)], t0=cat - 0.3, speed=1.5)
     c.run('X1', [(3.4, 6.8)], speed=2.4)
     c.stand('O2', cat + 1.3)
     pc = c.finalize(end=cat + 1.6)
+    # d: keep driving into the drop: floater over the big (contested)
+    d = Branch(base, T, f'learn-sit-{sid}-d', 'PnR vs drop: floater over the big')
+    d.keep('O2', 'O3', 'O4', 'X2', 'X3', 'X4', 'O5')
+    d.drive('O1', [(1.75, 5.05)], speed=3.0, dec=6.0)
+    d.run('X5', [(0.75, 4.15)], speed=2.2)
+    d.run('X1', [(2.6, 5.9)], speed=3.2)
+    rel = d.m['O1'].t + 0.45
+    d.stand('O1', rel)
+    d.shot('O1', rel, make=True, three=False, mark='floater')
+    d.notes.append('Floater modelled as a contested two-point jump shot (engine shot, three=false).')
+    pd = d.finalize()
+    for e in pd['ball']:
+        if e['type'] == 'shot':
+            e['contested'] = True
     plays = {
         'a': master_choice(sid, 'a', ep, 'drop', 'PnR vs drop: pull-up in front of the big (master E2AL-044 ch3)'),
-        'b': pb, 'c': pc}
+        'b': pb, 'c': pc, 'd': pd}
     meta = {
         'id': sid, 'title': 'Pick and roll vs a deep drop: what does the ball handler take?', 'level': 'L2',
         'concepts': ['pick-and-roll', 'drop-coverage'], 'role': 'O1, the ball handler', 'base': f'E2AL-{ep}/drop', 'pause_t': T,
         'prompt': 'You are 1. The big drops deep under the screen, the roll is covered and the back screener\'s defender stays attached. What do you do?',
         'lessons': [L(ep, 94.7, 'The roll is covered. The pop is covered.'), L(ep, 98.3, 'The limitation: the pull-up jumper.'),
-                    L('004', 76.5, 'But drop gives up space. A shooter pulls up in front of the big.'),
+                    L('004', 76.5, 'But drop gives up space. A shooter pulls up in front of the big. Floaters live there too.'),
                     L('003', 163.8, 'If he stays deep, one pulls up, or two pops.'),
                     L('004', 59.6, 'The big plays two on two, between the ball and the roller, until his teammate recovers.'),
                     L(ep, 90.3, 'The back screener\'s defender stays attached, ready for the closeout.')],
@@ -94,7 +110,10 @@ def s_pnr_drop():
              'why': 'The drop exists to protect the rim and the roll: the big is between the ball and the roller (E2AL-004 0:59, E2AL-044 1:34). A pass into the covered roll is a turnover.'},
             {'id': 'c', 'label': 'Kick it to the popping screener', 'quality': 'poor',
              'result': 'The pop is caught, but his defender is attached: no shot, the possession resets.',
-             'why': 'In this drop the back screener\'s defender stayed attached, ready for the closeout (E2AL-044 1:30): the pop is covered. Against a drop that leaves the popper alone (E2AL-003 2:43) this is the right pass: read his defender first.'}],
+             'why': 'In this drop the back screener\'s defender stayed attached, ready for the closeout (E2AL-044 1:30): the pop is covered. Against a drop that leaves the popper alone (E2AL-003 2:43) this is the right pass: read his defender first.'},
+            {'id': 'd', 'label': 'Keep driving: floater over the big', 'quality': 'good',
+             'result': 'A contested floater over the dropping big: it can go in, but it is a harder shot than the pull-up.',
+             'why': 'Floaters live in that space too (E2AL-004 1:16), so this is a reasonable answer for a guard with a good floater or no pull-up. Driving deeper brings you closer to the big, whose job is to protect the rim (E2AL-004 0:59): the pull-up is the cleaner shot. REVIEW_REQUIRED (coach): authored outcome.'}],
         'source': 'E2AL-044 "Defending the Spain Pick and Roll", master play drop (props 19 Dec); branches b/c authored (tools/learn_situations).',
         'review': 'REVIEW_REQUIRED (coach)'}
     return meta, plays
@@ -268,7 +287,8 @@ def s_blitz():
     b.stand('O1', T + 0.4)
     b.run('O5', [(0.7, 5.85)], speed=2.0)
     b.run('X2', [(1.5, 5.4), (1.35, 6.8)], t0=T, speed=3.8, acc=7.5)
-    t = b.intercept('O1', 'X2', 2.62, over=['X1', 'X5'])
+    b.act('O1', {'type': 'face', 'face': 'O5', 'from': T, 'to': 2.75})
+    t = b.intercept('O1', 'X2', 2.7, over=['X1', 'X5'])
     b.stand('X2', t + 0.8)
     pb = b.finalize()
     # c: try to split the trap: the two defenders close the gap, the ball is stripped
