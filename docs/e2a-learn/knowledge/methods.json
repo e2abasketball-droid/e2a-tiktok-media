@@ -1,0 +1,50 @@
+{
+  "schema": "e2a.knowledge.methods/v1",
+  "version": "1.0.0",
+  "generated": "2026-12-21",
+  "source": "tools/learn_knowledge/knowledge_src.py",
+  "items": [
+    {
+      "id": "m-drill-progression",
+      "method": "Drills in three stages: introductory -> decision making -> competitive / game situation, each with time and success criterion.",
+      "status": "STANDARD",
+      "source": "docs/e2a-learn/pilot-resources/build.py (STAGES)"
+    },
+    {
+      "id": "m-one-start-many-answers",
+      "method": "Same start, several answers (\"ONE START · FIVE ANSWERS\") to show decision making, summarised in a final table.",
+      "status": "OBSERVED_STANDARD",
+      "source": "020 V3 §1"
+    },
+    {
+      "id": "m-option-badge",
+      "method": "Mark alternatives with OPTION · NOT A RULE; show separation and spacing kept, and the new receiving options.",
+      "status": "OWNER_CORRECTION",
+      "source": "017 V3 CHANGES"
+    },
+    {
+      "id": "m-questions-from-play",
+      "method": "Comprehension questions derive their answer from the play data (who ends open, who helps, where the pass goes); anything not derivable is flagged COACH_REVIEW.",
+      "status": "STANDARD",
+      "source": "interactive/learn-iq build_scenarios selftest (V004); tools/learn_unit"
+    },
+    {
+      "id": "m-read-options",
+      "method": "Teach reads as \"if the defender does A -> option 1; if B -> option 2\" with the play animated for each read (e.g. 014 V5 reads 1/2; 019 V3 three reads).",
+      "status": "OWNER_CORRECTION",
+      "source": "014 V5 §2-3; 019 V3"
+    },
+    {
+      "id": "m-structure",
+      "method": "Masterclass structure: intro -> chapters (one idea each, chapter cards) -> common mistakes (MISTAKE #N / THE RIGHT WAY) -> three possessions at game speed and slow-motion replay -> key takeaways -> standard outro.",
+      "status": "OBSERVED_STANDARD",
+      "source": "chapters.json (656 chapters of 60 masters); 009 V6 / 019 V3 / 020 V3 chapter lists"
+    },
+    {
+      "id": "m-verdict-visual",
+      "method": "Verdict stamps large enough to understand without audio (red X MISTAKE, gold check CORRECT).",
+      "status": "STANDARD",
+      "source": "QUALITY_RULES 9"
+    }
+  ]
+}

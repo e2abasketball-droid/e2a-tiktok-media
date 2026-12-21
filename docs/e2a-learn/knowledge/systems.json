@@ -1,0 +1,86 @@
+{
+  "schema": "e2a.knowledge.systems/v1",
+  "version": "1.0.0",
+  "generated": "2026-12-21",
+  "source": "tools/learn_knowledge/knowledge_src.py",
+  "items": [
+    {
+      "id": "sys-3d-audits",
+      "what": "3D audits (tsx + v33 engine)",
+      "where": "template/learn/tools/leg_audit33.mts, ballgrip_audit.mts, ball_contact_audit.mts, pass_apex_audit.mts, motion_audit33.mts; template/scripts/frame-fit.mts, qc-realism-v33.mts",
+      "source": "learn_qa.py docstring"
+    },
+    {
+      "id": "sys-audio-tools",
+      "what": "Audio audits and fixes",
+      "where": "template/learn/tools/mix_dropout_audit.py / _fix.py / _master.py, splice_edge_audit.py / _fix.py, audio_review.py, take_map.py; tools/e2a_narration_validator.py, tools/e2a_script_integrity.py",
+      "source": "V004 report"
+    },
+    {
+      "id": "sys-engine-flags",
+      "what": "Opt-in engine flags that fixed owner corrections",
+      "where": "play.v33legs (+ v33legsJump, v33legsReach), v33faceUp, catchV2, shotFake, dribbleGuard, secure_catch; kits: matchup.py top_floor, manpress gap_help, horns ball_screen(drop_low)",
+      "source": "episode ENTREGA notes 006/008/011/014/052/053/054/050; QUALITY_RULES 17"
+    },
+    {
+      "id": "sys-episode-branches",
+      "what": "Per-episode source (plays.py, _gen, props, audio scripts) of the current versions",
+      "where": "one claude/project-thread-<x> branch per episode; map /tmp/v005/latest_commit_branch.txt; props of current versions /tmp/learnreg/props_latest/NNN.json + SOURCES.tsv",
+      "source": "/tmp/v005/COMMON.md"
+    },
+    {
+      "id": "sys-integration-branch",
+      "what": "Integration branch of all Learn tooling",
+      "where": "e2a-tiktok-media claude/project-thread-yavgx0 (head a03106c on 21 Dec)",
+      "source": "/tmp/v005/COMMON.md"
+    },
+    {
+      "id": "sys-k-detectors",
+      "what": "Prevention detectors added by the continuous learning system (K-codes), text lint, audio detectors",
+      "where": "tools/learn_knowledge/detectors.py, text_lint.py, audio_detectors.py",
+      "source": "this system (V005)"
+    },
+    {
+      "id": "sys-lab",
+      "what": "Innovation Lab reusable tools (separate history)",
+      "where": "branch claude/project-thread-r27ykq: tools/lab/pipeline/run.py (idea -> candidate), tools/lab/bbintel/, tools/lab/learnlab/",
+      "source": "/tmp/v005/COMMON.md"
+    },
+    {
+      "id": "sys-learn-qa",
+      "what": "Props QC scanner (43 + 20 detectors) + classifier + batch",
+      "where": "template/learn/tools/learn_qa.py, learn_qa_v3.py, learn_qa_classify.py, learn_qa_batch.py; doc template/learn/QA_SCANNER.md",
+      "source": "E2A_LEARN_V004_MASTER_REPORT.md"
+    },
+    {
+      "id": "sys-learn-unit",
+      "what": "One lesson -> educational unit (summary, concepts, glossary, diagrams, questions, catalog item)",
+      "where": "tools/learn_unit/build_unit.py; pipeline docs/e2a-learn/automation/PIPELINE.md",
+      "source": "this system (V005)"
+    },
+    {
+      "id": "sys-masters-tools",
+      "what": "Master editing without full re-render",
+      "where": "template/learn/tools/master_splice.py (re-render changed GOPs only), sys7_captions.py, v3_splice.py (HISTORIC: caused splice remnants)",
+      "source": "V004 report; INFORME_PALABRAS_CORTADAS"
+    },
+    {
+      "id": "sys-play-audits",
+      "what": "Play audits (2D)",
+      "where": "template/learn/tools/spacing_audit.py, ballhandling_audit.py, matchup_audit.py, lane3s_audit.py (prefer learn_qa T-3SEC: lane3s returns 0 silently on missing inputs)",
+      "source": "QUALITY_RULES.md; STATUS §3"
+    },
+    {
+      "id": "sys-project-folder",
+      "what": "Private deliverables (masters, renders, review packs)",
+      "where": "/mnt/project-files/E2A_LEARN/E2AL-NNN_*/V*/ (current = highest V); V005 deliverables /mnt/project-files/E2A_LEARN/V005/<TEAM>/; folder adds a C2PA box to MP4s (compare framemd5)",
+      "source": "/tmp/v005/COMMON.md"
+    },
+    {
+      "id": "sys-resources",
+      "what": "Lesson packs, diagrams, chapters",
+      "where": "docs/e2a-learn/pilot-resources/ (build.py schema e2a.learn.lesson/v2, court_svg.py, chapters.json); docs/e2a-learn/content/ (concepts, glossary, assessments)",
+      "source": "V004 report"
+    }
+  ]
+}

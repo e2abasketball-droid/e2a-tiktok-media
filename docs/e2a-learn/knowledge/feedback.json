@@ -1,0 +1,20 @@
+{
+  "schema": "e2a.knowledge.feedback/v1",
+  "version": "1.0.0",
+  "generated": "2026-12-21",
+  "structure": {
+    "fields": {
+      "id": "FB-YYYYMMDD-NN",
+      "date": "ISO date",
+      "from": "owner | coach | learner (role only, no personal data)",
+      "channel": "thread name / review file",
+      "video": "E2AL-NNN Vn + timestamp",
+      "text": "verbatim or faithful summary",
+      "type": "correction | preference | approval | question",
+      "linked_error": "ERR-... id (add with learn_knowledge.py add-error)",
+      "status": "OPEN | APPLIED | REJECTED"
+    },
+    "rule": "Record only real feedback with its source. Never invent feedback. Approvals must quote the owner message."
+  },
+  "items": []
+}

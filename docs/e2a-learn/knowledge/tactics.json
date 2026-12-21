@@ -1,0 +1,172 @@
+{
+  "schema": "e2a.knowledge.tactics/v1",
+  "version": "1.0.0",
+  "generated": "2026-12-21",
+  "source": "tools/learn_knowledge/knowledge_src.py",
+  "items": [
+    {
+      "id": "tac-3v2",
+      "rule": "3 v 2: the ball attacks the middle and forces a defender to stop it; one teammate wide in the corner, the other near the rim (low block, outside the lane). Two defenders, three problems: outside, inside and ball threat. Read the back defender: protects the rim -> corner; runs out -> inside; nobody stops the ball -> keep attacking.",
+      "status": "OWNER_CORRECTION",
+      "source": "owner 20 Dec 14:32Z, E2AL-019 V3 ENTREGA; E2AL-011 V4 correction 1",
+      "check": "K-3V2-SPACING"
+    },
+    {
+      "id": "tac-ball-realism",
+      "rule": "Players dribble when moving with the ball; passes have coherent trajectories; defenders react. A good-looking animation that teaches something wrong is a failure.",
+      "status": "OWNER_RULE",
+      "source": "/tmp/v005/COMMON.md owner rules"
+    },
+    {
+      "id": "tac-corners-occupied",
+      "rule": "Corners stay occupied on penetration; if a corner leaves, the nearest wing drops and fills it. \"A corner never stays empty.\"",
+      "status": "OWNER_CORRECTION",
+      "applies": [
+        "spacing",
+        "drive and kick"
+      ],
+      "source": "owner review 20 Dec 2026, E2AL-015 V3 ENTREGA items 3, 6, 8, 9 (project folder E2A_LEARN/E2AL-015_OFF_BALL_MOVEMENT/V3/)",
+      "check": "K-CORNER-EMPTY"
+    },
+    {
+      "id": "tac-cut-not-driver-path",
+      "rule": "Cuts never take the driver's path. Baseline drive: no baseline cut; the corner rises into the middle (between the restricted-area arc and the free-throw line) behind the helper and the wing fills the corner. Baseline and middle drives must look different.",
+      "status": "OWNER_CORRECTION",
+      "source": "owner review 20 Dec, E2AL-015 V3 items 4, 7; /tmp/v005/COMMON.md",
+      "check": "K-CUT-DRIVER-PATH"
+    },
+    {
+      "id": "tac-cut-timing",
+      "rule": "Cut behind the help after the helper commits; cutting before the help arrives lets the defender go with you (015 Mistake #2). Refill the corner.",
+      "status": "OWNER_CORRECTION",
+      "source": "E2AL-015 V3 item 9"
+    },
+    {
+      "id": "tac-drop-coverage",
+      "rule": "Drop coverage: the big drops low (free-throw line) and stays between the ball and the roller; the pull-up is the window the defense gives.",
+      "status": "OWNER_CORRECTION",
+      "source": "E2AL-050 V3 CHANGES (3:52 DROP)"
+    },
+    {
+      "id": "tac-gap-stunt",
+      "rule": "The nearest (gap) defender only stunts (one quick step, hands up) and recovers; he never abandons the nearest pass. Stunt <= 2.6 m from his man at the pass.",
+      "status": "OWNER_CORRECTION",
+      "source": "E2AL-009 V6 items 1, 6 + help_audit criteria; E2AL-013 V5 §2 (wing stunt vs X5 closeout: \"the stunt is a fake, the closeout is real\")",
+      "check": "K-HELP-COMMIT"
+    },
+    {
+      "id": "tac-handoff",
+      "rule": "DHO defence: sell down backpedalling facing the ball; chase over goes straight through the gap between receiver and passer to the goal side; going under settles with defensive steps; on the switch the passer's defender drops to the rim side BEFORE the exchange; on a fake hand-off the defender who calls SWITCH commits and the passer keeps it.",
+      "status": "OWNER_CORRECTION",
+      "source": "E2AL-056 V4 ENTREGA corrections 1-6"
+    },
+    {
+      "id": "tac-high-post-defense",
+      "rule": "3-2 zone, ball to the high post: X1 closes the ball-receiver line during the pass, then pressures from the rim side (~0.9 m, between the high post and the rim); the wings close to the elbows ready to help; the low defenders stay home.",
+      "status": "OWNER_CORRECTION",
+      "source": "E2AL-012 V4 §1"
+    },
+    {
+      "id": "tac-low-man",
+      "rule": "The main help against any penetration is the LOW MAN: he reads early and stops the ball BEFORE the restricted area; he never waits under the rim. After helping he stays with the driver (no second effort).",
+      "status": "OWNER_CORRECTION",
+      "source": "owner review 20 Dec (12 points), E2AL-009 V6 ENTREGA \"Sistema que enseña ahora todo el vídeo\"",
+      "check": "K-HELP-LATE"
+    },
+    {
+      "id": "tac-matchup-top-floor",
+      "rule": "2-3 matchup: top defenders follow a cutter across, hand him off and go straight back up (never below y 4.6 off the ball); the back-line defender reads a baseline screen early and beats the runner to the corner.",
+      "status": "OWNER_CORRECTION",
+      "source": "E2AL-053 V3 CHANGES items 2, 7"
+    },
+    {
+      "id": "tac-offball-adjust",
+      "rule": "Off-ball players adjust on drives: the weak-side wing slides up behind a middle drive; nobody stays static.",
+      "status": "OWNER_CORRECTION",
+      "source": "owner review 20 Dec, E2AL-015 V3 item 10",
+      "check": "K-DRIVE-STATIC"
+    },
+    {
+      "id": "tac-option-not-rule",
+      "rule": "Present alternative actions as options, not rules (badge OPTION · NOT A RULE), e.g. the wing-corner exchange with an indirect screen in 017.",
+      "status": "OWNER_CORRECTION",
+      "source": "owner thread \"Ampliar bloqueo indirecto del Learn 017\", E2AL-017 V3 CHANGES"
+    },
+    {
+      "id": "tac-post-elbow",
+      "rule": "Attacking the 1-2-2: in the right spacing the post sits HIGH at the elbow while the runner occupies the short corner (two attackers never on the same spot).",
+      "status": "OWNER_CORRECTION",
+      "source": "E2AL-051 V3 change 2",
+      "check": "spacing_audit CLOSE"
+    },
+    {
+      "id": "tac-press-gap-help",
+      "rule": "Full-court man press: the helper (D3) sits in the gap shifted toward the ball but always one step toward the basket relative to his man (1.1 m; 0.6 m with the ball far).",
+      "status": "OWNER_CORRECTION",
+      "source": "E2AL-054 V3 CHANGES item 1"
+    },
+    {
+      "id": "tac-press-trailers",
+      "rule": "After a beaten trap the three defenders return as trailers behind the ball line and arrive after the pass (the rotation must make sense).",
+      "status": "OWNER_CORRECTION",
+      "source": "E2AL-059 V3 §1"
+    },
+    {
+      "id": "tac-reverse-mismatch",
+      "rule": "Pre-switch can still leave the reverse mismatch (big on a quick guard): close the lane before the drive, cushion and control on the ball, every off-ball defender one step into the gap, rotation anticipated so the kick-out is contested.",
+      "status": "OWNER_CORRECTION",
+      "source": "E2AL-060 V4 §2"
+    },
+    {
+      "id": "tac-screener-opens-away",
+      "rule": "After a ball screen the screener opens to the side the ball leaves (away from the drive), never toward the attack; the inbounder after screening pops back to the open side as the outlet.",
+      "status": "OWNER_CORRECTION",
+      "source": "E2AL-054 V3 item 2; E2AL-055 V4 §2"
+    },
+    {
+      "id": "tac-screens-credible",
+      "rule": "Screens are legal (stationary at contact), physical (defenders go around, slowed, never through) and create a visible advantage.",
+      "status": "OWNER_RULE",
+      "source": "/tmp/v005/COMMON.md; QUALITY_RULES 19; E2AL-017 V3"
+    },
+    {
+      "id": "tac-short-corner",
+      "rule": "Zone, corner -> short corner pass: the MIDDLE defender plays the ball, the low/corner defender stays with the corner shooter, the rim is never empty (2-1-2). In the 3-2: X4 out to the short corner, X3 rotates to the rim, X5 stays with the corner shooter. Never show the short corner as open when the baseline defender stays home (1-3-1 version B).",
+      "status": "OWNER_CORRECTION",
+      "source": "owner threads 20 Dec: \"Corregir short corner del E2A Learn 057\" (057 V3 CHANGES), 012 V4 §2, 014 V5 §3",
+      "check": "K-SHORT-CORNER"
+    },
+    {
+      "id": "tac-strong-side-help",
+      "rule": "Attacking closeouts example 3: see the strong-side helper and drive anyway; make him commit to the ball; his man in the corner stays open; kick to the corner. \"The drive created the help, and the pass created the shot.\"",
+      "status": "OWNER_CORRECTION",
+      "source": "E2AL-020 V3 §1"
+    },
+    {
+      "id": "tac-switch-goal-side",
+      "rule": "Off-ball screen and switch: the defender who takes the cutter slides inside the cut and ends on the ball-defence spot between him and the rim (1.15 m).",
+      "status": "OWNER_CORRECTION",
+      "source": "E2AL-060 V4 §1",
+      "check": "K-NOT-GOAL-SIDE"
+    },
+    {
+      "id": "tac-x-out",
+      "rule": "X-out after the low man helps: the high defender drops to the corner / to the low man's man, the beaten defender recovers to the open wing, the low man stays with the driver. Valid 3-player variant: top defender rotates to the wing and the beaten defender sprints to the top (009 V5 scene 4:21 marked correct by the owner).",
+      "status": "OWNER_CORRECTION",
+      "source": "E2AL-009 V6 items 5, 11; E2AL-012 V4 §1 (drive read: the wing helps, X1 X-out)",
+      "check": "help_audit.py (branch 3kyk5w)"
+    },
+    {
+      "id": "tac-zone-1-3-1-wing",
+      "rule": "1-3-1 corner rule: on a corner skip the near wing fakes help (stunt) and goes back, the baseline defender makes the real closeout; the weak wing protects the rim.",
+      "status": "OWNER_CORRECTION",
+      "source": "E2AL-013 V5 §2; E2AL-014 V5 §2"
+    },
+    {
+      "id": "tac-zone-3-2-corners",
+      "rule": "The corners are the biggest weakness of the 3-2: after a high-post catch both side players drop to the corners; low defender runs out -> paint opens; stays -> corner three. Screening the low defender who owns the corner = one screen, two threats.",
+      "status": "OWNER_CORRECTION",
+      "source": "E2AL-008 V4 ENTREGA items 2-3"
+    }
+  ]
+}

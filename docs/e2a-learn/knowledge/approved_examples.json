@@ -1,0 +1,57 @@
+{
+  "schema": "e2a.knowledge.approved_examples/v1",
+  "version": "1.0.0",
+  "generated": "2026-12-21",
+  "source": "tools/learn_knowledge/knowledge_src.py",
+  "items": [
+    {
+      "id": "ex-001-outro",
+      "what": "E2AL-001 V7 outro line \"E2A Learn. More than a game.\" (Nathaniel take of 001)",
+      "status": "OWNER_REFERENCED (standard outro)",
+      "where": "project folder E2A_LEARN/OUTRO_ESTANDAR/e2a-learn-outro-ref.wav",
+      "source": "owner 20 Dec corrections of 010/012/018/020 (\"la frase del VÍDEO 1\")"
+    },
+    {
+      "id": "ex-006-v4-legs",
+      "what": "E2AL-006 V4 leg quality level (v33legs residual: short crossover steps, 1-2 frame slides)",
+      "status": "OWNER_REFERENCED (level accepted, cited by 059 V3)",
+      "where": "project folder E2A_LEARN/E2AL-006_BREAKING_DIAMOND_PRESS/V4/",
+      "source": "project folder E2A_LEARN/E2AL-059_PRESS_INTO_HALFCOURT/V3/ENTREGA_V3.md §2"
+    },
+    {
+      "id": "ex-009-v5-421",
+      "what": "E2AL-009 V5 scene 4:21: 3-player help variant (top defender to the wing, beaten defender sprints to the top)",
+      "status": "OWNER_REFERENCED (marked correct in the 20 Dec review)",
+      "where": "E2AL-009 V6 shows it as the variant",
+      "source": "project folder E2A_LEARN/E2AL-009_HELP_DEFENSE_ROTATIONS/V6/ENTREGA_V6.md"
+    },
+    {
+      "id": "ex-015-v2-corner-stays",
+      "what": "Corner that STAYS when staying is right (pin \"STAYS IN THE CORNER\")",
+      "status": "CORRECTED_VERSION (PENDING_HUMAN_REVIEW)",
+      "where": "E2AL-015 V3 0:22",
+      "source": "E2AL-015 V3 ENTREGA item 3"
+    },
+    {
+      "id": "ex-019-v3-3v2",
+      "what": "3 v 2 with corner + near-rim spacing and three reads of the back defender",
+      "status": "CORRECTED_VERSION (PENDING_HUMAN_REVIEW)",
+      "where": "E2AL-019 V3 4:09-5:20",
+      "source": "019 V3 ENTREGA"
+    },
+    {
+      "id": "ex-057-v3-short-corner",
+      "what": "2-1-2 short corner: the middle plays the ball, the low stays in the corner",
+      "status": "CORRECTED_VERSION (PENDING_HUMAN_REVIEW)",
+      "where": "E2AL-057 V3 2:18 (play e2al57-c5-short)",
+      "source": "057 V3 CHANGES"
+    },
+    {
+      "id": "ex-note",
+      "what": "NO E2A Learn video is owner-approved for publication (21 Dec 2026). \"Corrected version\" = the thread applied the owner correction; it still needs the owner/coach review.",
+      "status": "STATUS_NOTE",
+      "where": "-",
+      "source": "/tmp/v005/COMMON.md; STATUS doc (no OWNER_APPROVED)"
+    }
+  ]
+}
