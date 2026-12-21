@@ -36,6 +36,7 @@ OUT_ACADEMY = os.path.join(HERE, 'academy.json')
 OUT_CATALOG = os.path.join(HERE, 'catalog.json')
 OUT_EVIDENCE = os.path.join(HERE, 'academy_evidence.json')
 OUT_SVG = os.path.join(HERE, 'academy_graph.svg')
+OUT_MD = os.path.join(HERE, 'ACADEMY.md')
 STATUS = 'REVIEW_REQUIRED (coach)'
 LEVEL_RANK = {'L1': 1, 'L2': 2, 'L3': 3}
 RE_MASTER = re.compile(r'^E2AL-\d{3}$')
@@ -110,6 +111,7 @@ def assemble():
     bank = (load(BANK, {}) or {}).get('questions', [])
     locs = load(LOCATIONS, {})
     lv = lesson_level_map()
+    spec_objs = {x['id']: x['objectives'] for x in (load(NEW_JSON, {}) or {}).get('lessons', [])}
 
     lessons = []
     for mid, level, _name, ids in S.MODULES:
@@ -126,9 +128,10 @@ def assemble():
                                 'prerequisite_evidence': ev, 'review': STATUS})
             else:
                 n = S.NEW[lid]
+                objs = spec_objs.get(lid) or list(n['objectives'])
                 lessons.append({'id': lid, 'title': n['title'], 'level': level, 'category': n['category'],
                                 'module': mid, 'prerequisites': list(n['prerequisites']),
-                                'concepts': list(n['concepts']), 'competencies': [], 'objectives': list(n['objectives']),
+                                'concepts': list(n['concepts']), 'competencies': [], 'objectives': objs,
                                 'status': 'PLANNED', 'spec': 'docs/e2a-learn/academy/lessons/%s.md' % lid[5:],
                                 'review': STATUS})
     # lesson status overrides: specs that are production candidates
@@ -169,6 +172,9 @@ def assemble():
     for lid, n in S.NEW.items():
         gaps.append({'level': n['level'], 'topic': n['title'], 'category': n['category'], 'why': n['why'],
                      'proposed_lesson': lid})
+    for lvl, cat, topic, why in getattr(S, 'EXTRA_GAPS', []):
+        gaps.append({'level': lvl, 'topic': topic, 'category': cat, 'why': why, 'proposed_lesson': None,
+                     'status': 'BACKLOG'})
     gaps.append({'level': 'L1', 'topic': 'Category coverage', 'category': 'A,F,G',
                  'why': 'Of the 60 masters 0 are category A (IQ fundamentals), 0 F (positions) and 0 G (mindset); '
                         '28 are zone or press lessons.', 'proposed_lesson': None})
@@ -409,15 +415,19 @@ def main(argv):
         dump(OUT_ACADEMY, academy)
         dump(OUT_CATALOG, catalog)
         write_concepts(academy)
-        try:
-            with open(OUT_SVG, 'w') as f:
-                f.write(svg(academy))
-        except ImportError:
-            pass
+        with open(OUT_SVG, 'w') as f:
+            f.write(svg(academy))
+        import academy_md
+        with open(OUT_MD, 'w') as f:
+            f.write(academy_md.render(academy, catalog))
     elif cmd == 'check':
         for path, built in ((OUT_ACADEMY, academy), (OUT_CATALOG, catalog)):
             if load(path) != json.loads(json.dumps(built)):
                 E.append('%s is stale: rerun `build_academy.py build`' % os.path.basename(path))
+        import academy_md
+        for path, txt in ((OUT_SVG, svg(academy)), (OUT_MD, academy_md.render(academy, catalog))):
+            if not os.path.exists(path) or open(path).read() != txt:
+                E.append('%s is stale: rerun build' % os.path.basename(path))
         c = load(CONCEPTS, {})
         if c.get('academy_concepts') != json.loads(json.dumps(academy_concepts_block(academy))):
             E.append('concepts.json academy_concepts is stale: rerun build')

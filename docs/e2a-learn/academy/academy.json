@@ -2078,10 +2078,10 @@
         "L1-C2"
       ],
       "objectives": [
-        "Explain why a player who passes and stands makes the defense easier",
-        "Read the passer's defender after the pass: front cut, backdoor cut or keep going and fill",
-        "Use a change of pace and a target hand to finish the cut",
-        "Refill the spot the cutter leaves so spacing survives"
+        "Explain why a player who passes and stands makes the defense easier.",
+        "Read the passer's defender after the pass: front cut, backdoor cut, or keep going and fill.",
+        "Use a change of pace and a target hand to finish the cut.",
+        "Refill the spot the cutter leaves so spacing survives."
       ],
       "status": "CANDIDATE",
       "spec": "docs/e2a-learn/academy/lessons/N01.md",
@@ -2109,10 +2109,10 @@
         "L1-C3"
       ],
       "objectives": [
-        "Define an advantage: one defender forced to guard two attackers",
-        "Drive to make a help defender commit, then pass to the player he left",
-        "Move off the ball on a drive: lift, drift, fill the dunker spot, keep the corner",
-        "Make the extra pass when the first closeout arrives"
+        "Define an advantage: one defender forced to guard two attackers.",
+        "Drive to make a help defender commit, then pass to the player he left.",
+        "Move off the ball on a drive: the top slides behind, the corner stays filled, cutters never take the driver's path.",
+        "Make the extra pass when the first closeout arrives."
       ],
       "status": "CANDIDATE",
       "spec": "docs/e2a-learn/academy/lessons/N02.md",
@@ -2137,10 +2137,10 @@
         "L1-C3"
       ],
       "objectives": [
-        "Explain what Basketball IQ means: seeing, deciding and acting before the defense",
-        "Scan the floor before the catch: ball, defenders, open space",
-        "Recognise 2-on-1 and 3-on-2 pictures in the half court",
-        "Name the three questions of every decision: where is the space, how much time, who is free"
+        "Explain what Basketball IQ means: seeing, deciding and acting before the defense.",
+        "Scan the floor before the catch: ball, defenders, open space.",
+        "Recognise 2-on-1 and 3-on-2 pictures in the half court.",
+        "Name the three questions of every decision: where is the space, how much time is there, who is free."
       ],
       "status": "PLANNED",
       "spec": "docs/e2a-learn/academy/lessons/N03.md",
@@ -2160,10 +2160,10 @@
         "L1-C1"
       ],
       "objectives": [
-        "Name the court areas used in every lesson: paint, elbow, block, short corner, wing, slot, corner",
-        "Use strong side / weak side, ball side / help side, one pass away / two passes away",
-        "Read an E2A Learn diagram: players, ball, passes, cuts, screens and dribbles",
-        "Know the rule facts behind the court lines (three-point line, restricted area, 8 and 24 seconds)"
+        "Name the court areas used in every lesson: paint, block, elbow, short corner, wing, slot, corner, top.",
+        "Use strong side and weak side, ball side and help side, one pass away and two passes away.",
+        "Read an E2A Learn diagram: players, ball, passes, cuts, dribbles and screens.",
+        "Know the rule facts behind the court lines: three-point line, restricted area, three, eight and twenty-four seconds."
       ],
       "status": "PLANNED",
       "spec": "docs/e2a-learn/academy/lessons/N04.md",
@@ -2187,10 +2187,10 @@
         "L1-C3"
       ],
       "objectives": [
-        "Catch on balance with eyes on the rim and the floor",
-        "Hold the triple-threat position and protect the ball with the body",
-        "Use legal pivots (FIBA Art. 25) to see and pass",
-        "Choose shoot, drive or pass from the defender's distance"
+        "Catch on balance with eyes on the rim and the floor.",
+        "Hold the triple-threat position and protect the ball with the body.",
+        "Use legal pivots to see the floor and create passing angles.",
+        "Choose shoot, drive or pass from the defender's distance."
       ],
       "status": "PLANNED",
       "spec": "docs/e2a-learn/academy/lessons/N05.md",
@@ -2212,10 +2212,10 @@
         "L1-C4"
       ],
       "objectives": [
-        "Take a balanced stance at the right cushion for a shooter and a driver",
-        "Slide and drop-step to stay between the ball and the basket",
-        "Force the dribbler to one side without reaching",
-        "Know when you have been beaten and need help"
+        "Take a balanced stance at the right cushion for a shooter and for a driver.",
+        "Slide and drop-step to stay between the ball and the basket.",
+        "Force the dribbler to one side without reaching.",
+        "Know when you have been beaten, run to recover, and trust the help."
       ],
       "status": "PLANNED",
       "spec": "docs/e2a-learn/academy/lessons/N06.md",
@@ -2239,10 +2239,10 @@
         "L1-C5"
       ],
       "objectives": [
-        "Explain why positions today are flexible roles, not fixed spots",
-        "Describe what a handler, a wing and a big usually do on offense and defense",
-        "Show how one player changes role during a possession",
-        "Connect each role to spacing: corners, slots, dunker spot, top"
+        "Explain why positions today are flexible roles, not fixed spots.",
+        "Describe what a handler, a wing and a big usually do on offense and on defense.",
+        "Show how one player changes role during a possession.",
+        "Connect each role to spacing spots: top, slots, wings, corners, dunker spot."
       ],
       "status": "PLANNED",
       "spec": "docs/e2a-learn/academy/lessons/N07.md",
@@ -2265,10 +2265,10 @@
         "L1-C5"
       ],
       "objectives": [
-        "Use the basic defensive calls: ball, help, screen, switch, shot",
-        "Call on offense: where you want the ball, cut, reset",
-        "Explain why talk makes rotations faster than eyes alone",
-        "Recognise effort habits that the team trusts: sprint back, box out, help the helper"
+        "Use the basic defensive calls: ball, help, screen, switch, shot.",
+        "Call on offense: where you want the ball, cut, reset.",
+        "Explain why talking makes rotations faster than eyes alone.",
+        "Recognise the effort habits a team trusts: sprint back, box out, help the helper."
       ],
       "status": "PLANNED",
       "spec": "docs/e2a-learn/academy/lessons/N08.md",
@@ -2292,10 +2292,10 @@
         "L1-C3"
       ],
       "objectives": [
-        "Explain the three purposes of a dribble: attack a gap, escape pressure, improve a passing angle",
-        "Recognise a dribble with no purpose and its cost (time, spacing, turnovers)",
-        "Pass when a teammate is already open",
-        "Keep the dribble alive under pressure instead of picking it up"
+        "Explain the three purposes of a dribble: attack a gap, escape pressure, improve a passing angle.",
+        "Recognise a dribble with no purpose and its cost in time, spacing and turnovers.",
+        "Pass when a teammate is already open.",
+        "Keep the dribble alive under pressure instead of picking it up."
       ],
       "status": "PLANNED",
       "spec": "docs/e2a-learn/academy/lessons/N09.md",
@@ -2319,10 +2319,10 @@
         "L2-C2"
       ],
       "objectives": [
-        "Set a legal stationary screen (FIBA Art. 33.7: screening) with the right angle",
-        "Wait for the screen and set up the defender before using it",
-        "Read the defender: go over, go under, switch",
-        "Explain the screener's second action: roll, pop, slip or re-screen"
+        "Set a legal stationary screen with the right angle.",
+        "Wait for the screen and set up the defender before using it.",
+        "Read the defender: over the screen, under the screen, or switch.",
+        "Explain the screener's second action: roll, pop, slip or re-screen."
       ],
       "status": "PLANNED",
       "spec": "docs/e2a-learn/academy/lessons/N10.md",
@@ -2347,10 +2347,10 @@
         "L2-C3"
       ],
       "objectives": [
-        "Describe the pick and roll: screen on the ball, two threats, two defenders",
-        "Read the ball defender: over, under or switch",
-        "Read the big defender: scorer, pass to the roller or pocket pass",
-        "Space the other three: corners filled, weak-side lift, low man occupied"
+        "Describe the pick and roll: a screen on the ball, two threats, two defenders.",
+        "Read the ball defender: over the screen, under the screen, or switch.",
+        "Read the big defender: score, pass to the roller, or pass to the popper.",
+        "Space the other three: corners filled, weak side ready, low man occupied."
       ],
       "status": "PLANNED",
       "spec": "docs/e2a-learn/academy/lessons/N11.md",
@@ -2374,10 +2374,10 @@
         "L2-C1"
       ],
       "objectives": [
-        "Fill the lanes after a rebound or steal: wide wings, middle ball, rim runner, trailer",
-        "Play 2-on-1 and 3-on-2: attack to make one defender commit",
-        "Know when to stop and flow into half-court offense",
-        "Avoid the common errors: everyone in the middle, early contested shots"
+        "Fill the lanes after a rebound or a steal: wide wings, middle ball, rim runner, trailer.",
+        "Play 2-on-1 and 3-on-2: attack to make one defender commit.",
+        "Know when to stop and flow into half-court offense.",
+        "Avoid the common errors: everyone in the middle, early contested shots."
       ],
       "status": "PLANNED",
       "spec": "docs/e2a-learn/academy/lessons/N12.md",
@@ -2401,10 +2401,10 @@
         "L2-C3"
       ],
       "objectives": [
-        "Seal the defender and give a target",
-        "Make the entry pass from the right angle",
-        "Read the post defender and the help: score, kick out, re-post",
-        "Space around the post so a double team leaves a shooter open"
+        "Seal the defender and give a clear target.",
+        "Make the entry pass from the right angle.",
+        "Read the post defender and the help: score, kick out, or re-post.",
+        "Space around the post so a double team leaves a shooter open."
       ],
       "status": "PLANNED",
       "spec": "docs/e2a-learn/academy/lessons/N13.md",
@@ -2428,10 +2428,10 @@
         "L2-C4"
       ],
       "objectives": [
-        "Jump to the ball after your player passes",
-        "Stay between the cutter and the ball on a give and go",
-        "Defend the backdoor when you deny",
-        "Bump the cutter legally and recover"
+        "Jump to the ball as soon as your player passes.",
+        "Stay between the cutter and the ball on a give and go.",
+        "Defend the backdoor cut when you deny.",
+        "Bump the cutter legally and recover."
       ],
       "status": "PLANNED",
       "spec": "docs/e2a-learn/academy/lessons/N14.md",
@@ -2455,10 +2455,10 @@
         "L2-C1"
       ],
       "objectives": [
-        "Rank shots by quality: open rim, open three, open mid-range, contested",
-        "Use time, score and teammates to judge a shot",
-        "Turn a good shot into a great shot with one more pass",
-        "Recognise the shots a defense wants you to take"
+        "Rank shots by quality: open at the rim, open three, open mid-range, contested.",
+        "Use time, score and teammates to judge a shot.",
+        "Turn a good shot into a great shot with one more pass.",
+        "Recognise the shots a defense wants you to take."
       ],
       "status": "PLANNED",
       "spec": "docs/e2a-learn/academy/lessons/N15.md",
@@ -2483,10 +2483,10 @@
         "L2-C3"
       ],
       "objectives": [
-        "Describe the jobs of a modern big on offense: screen, roll, pop, short roll, handoff, pass",
-        "Choose roll or pop from the coverage and the spacing",
-        "Describe the big's defensive jobs: protect the rim, coverage, rebound",
-        "Explain why guards and wings also screen in modern basketball"
+        "Describe the offensive jobs of a modern big: screen, roll, pop, short roll, handoff, pass.",
+        "Choose roll or pop from the coverage and the spacing.",
+        "Describe the big's defensive jobs: protect the rim, play the coverage, rebound.",
+        "Explain why guards and wings also screen in modern basketball."
       ],
       "status": "PLANNED",
       "spec": "docs/e2a-learn/academy/lessons/N16.md",
@@ -2511,10 +2511,10 @@
         "L2-C6"
       ],
       "objectives": [
-        "Explain shared triggers: a drive, a denial, a skip pass, a help rotation",
-        "Show how all five offensive players react to one drive",
-        "Show how all five defenders react to one skip pass",
-        "Recognise when one player breaks the shared read"
+        "Explain shared triggers: a drive, a denial, a skip pass, a help rotation.",
+        "Show how all five offensive players react to one drive.",
+        "Show how all five defenders react to one skip pass.",
+        "Recognise when one player breaks the shared read."
       ],
       "status": "PLANNED",
       "spec": "docs/e2a-learn/academy/lessons/N17.md",
@@ -2539,10 +2539,10 @@
         "L3-C5"
       ],
       "objectives": [
-        "Use eyes and pass fakes to move a help defender",
-        "Use a hesitation to freeze the big in pick and roll",
-        "Use a decoy action to open the real one",
-        "Recognise when the manipulation worked and finish the advantage"
+        "Use eyes and pass fakes to move a help defender.",
+        "Use a hesitation to freeze the big defender in pick and roll.",
+        "Use a decoy action to open the real one.",
+        "Recognise when the manipulation worked and finish the advantage."
       ],
       "status": "PLANNED",
       "spec": "docs/e2a-learn/academy/lessons/N18.md",
@@ -2566,10 +2566,10 @@
         "L3-C4"
       ],
       "objectives": [
-        "Recognise the defense in the first pass and the first cut",
-        "Tell man, zone, matchup and combination defenses apart by their reactions",
-        "Choose the first attack once the defense is recognised",
-        "Recognise a change of defense during the game"
+        "Recognise the defense with the first pass and the first cut.",
+        "Tell man-to-man, zone, matchup and combination defenses apart by their reactions.",
+        "Choose the first attack once the defense is recognised.",
+        "Recognise a change of defense during the game."
       ],
       "status": "PLANNED",
       "spec": "docs/e2a-learn/academy/lessons/N19.md",
@@ -2594,10 +2594,10 @@
         "L3-C5"
       ],
       "objectives": [
-        "Identify what the defense takes away (the first option, the strong hand, the roll)",
-        "Choose the counter that the coverage leaves open",
-        "Adjust the defense to the opponent's best action",
-        "Use timeouts and dead balls to reset reads (concept level, no tactics claims)"
+        "Identify what the defense takes away: the first option, the strong hand, the roll.",
+        "Choose the counter that the coverage leaves open.",
+        "Adjust the defense to the opponent's best action.",
+        "Use dead balls to reset reads, at concept level."
       ],
       "status": "PLANNED",
       "spec": "docs/e2a-learn/academy/lessons/N20.md",
@@ -2621,10 +2621,10 @@
         "L3-C5"
       ],
       "objectives": [
-        "Use the shot clock and game clock rules (FIBA Art. 29, 17.2.4 ball advance in the last 2 minutes)",
-        "Choose a two-for-one or a hold for the last shot",
-        "Decide when to foul and when not to (concept level, REVIEW_REQUIRED coach)",
-        "Organise spacing for the last possession"
+        "Use the shot-clock and game-clock rules that shape the last possessions.",
+        "Choose a two-for-one or a hold for the last shot.",
+        "Decide when fouling might be considered, at concept level, with coach review.",
+        "Organise spacing for the last possession."
       ],
       "status": "PLANNED",
       "spec": "docs/e2a-learn/academy/lessons/N21.md",
@@ -2778,6 +2778,54 @@
       "category": "G",
       "why": "Contextual decisions (owner L3) need rules-based situational knowledge.",
       "proposed_lesson": "E2AL-N21"
+    },
+    {
+      "level": "L1",
+      "topic": "Offensive balance and offensive rebounding: who crashes, who gets back",
+      "category": "A",
+      "why": "E2AL-038 teaches it from the defensive side only (TRANSITION DEFENSE STARTS ON OFFENSE).",
+      "proposed_lesson": null,
+      "status": "BACKLOG"
+    },
+    {
+      "level": "L2",
+      "topic": "Out-of-bounds plays (baseline and sideline throw-ins in the half court)",
+      "category": "C",
+      "why": "No master; plays blob-a-rim / blob-b-three exist in the engine.",
+      "proposed_lesson": null,
+      "status": "BACKLOG"
+    },
+    {
+      "level": "L2",
+      "topic": "Pack-line / gap help as a team defensive system (man-to-man shell drill logic)",
+      "category": "E",
+      "why": "E2AL-009 teaches help and rotations; no lesson on a complete man-to-man system.",
+      "proposed_lesson": null,
+      "status": "BACKLOG"
+    },
+    {
+      "level": "L2",
+      "topic": "Finishing at the rim against a help defender (reading the shot blocker)",
+      "category": "B",
+      "why": "Drives end in layups in many masters; reading the rim protector is never taught.",
+      "proposed_lesson": null,
+      "status": "BACKLOG"
+    },
+    {
+      "level": "L3",
+      "topic": "Defending the two-for-one and end-of-quarter defense",
+      "category": "E",
+      "why": "N21 covers the offensive side of situations only.",
+      "proposed_lesson": null,
+      "status": "BACKLOG"
+    },
+    {
+      "level": "L3",
+      "topic": "Motion offense systems beyond read and react (e.g. 4-out-1-in, 5-out motion rules)",
+      "category": "C",
+      "why": "E2AL-017 is the only principles-based offense; systems are action based (Horns, Floppy, Hammer).",
+      "proposed_lesson": null,
+      "status": "BACKLOG"
     },
     {
       "level": "L1",

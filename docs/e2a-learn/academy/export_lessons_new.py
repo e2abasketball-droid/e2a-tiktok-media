@@ -53,10 +53,10 @@ def play_refs(spec):
 
 
 def play_status(pid, plays_dir=PLAYS_DIR):
+    if pid.startswith('learn-n0'):  # produced by the V005 lessons agent (stable status before/after integration)
+        return 'LESSONS_AGENT'
     if os.path.exists(os.path.join(plays_dir, pid + '.json')):
         return 'FOUND'
-    if pid.startswith('learn-n0'):
-        return 'LESSONS_AGENT'
     return 'NOT_FOUND'
 
 

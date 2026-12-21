@@ -572,3 +572,19 @@ ACADEMY_CONCEPTS = [
 
 # FREE_DEMO proposal (owner decides): one per module family, mostly Foundation, 8 lessons.
 FREE_DEMO = ['E2AL-007', 'E2AL-016', 'E2AL-015', 'E2AL-N01', 'E2AL-020', 'E2AL-002', 'E2AL-004', 'E2AL-019']
+
+# Further gaps seen in the analysis but NOT proposed as lessons this round (backlog, no spec yet).
+EXTRA_GAPS = [
+    ('L1', 'A', 'Offensive balance and offensive rebounding: who crashes, who gets back',
+     'E2AL-038 teaches it from the defensive side only (TRANSITION DEFENSE STARTS ON OFFENSE).'),
+    ('L2', 'C', 'Out-of-bounds plays (baseline and sideline throw-ins in the half court)',
+     'No master; plays blob-a-rim / blob-b-three exist in the engine.'),
+    ('L2', 'E', 'Pack-line / gap help as a team defensive system (man-to-man shell drill logic)',
+     'E2AL-009 teaches help and rotations; no lesson on a complete man-to-man system.'),
+    ('L2', 'B', 'Finishing at the rim against a help defender (reading the shot blocker)',
+     'Drives end in layups in many masters; reading the rim protector is never taught.'),
+    ('L3', 'E', 'Defending the two-for-one and end-of-quarter defense',
+     'N21 covers the offensive side of situations only.'),
+    ('L3', 'C', 'Motion offense systems beyond read and react (e.g. 4-out-1-in, 5-out motion rules)',
+     'E2AL-017 is the only principles-based offense; systems are action based (Horns, Floppy, Hammer).'),
+]
