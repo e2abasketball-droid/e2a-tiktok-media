@@ -1,0 +1,61 @@
+id,version,audio_source,verdict,I_lufs,TP_dbtp,LRA,sample_peak_dbfs,dropouts,silences_6s,narration_gaps_6s,last50ms_db,take_edge_flags,issues
+E2AL-001,V7,"branch mix.final.m4a (episode branch; ENTREGA claims = master audio, not verified against the master)",P1,-14.8,-1.4,4.1,-1.47,4,0,0,-135.1,,P1 A-DROPOUT: 0:07.88 40 ms -67.2 dBFS; 0:07.95 90 ms -66.9 dBFS; 0:09.14 90 ms -70.3 dBFS; 0:09.24 110 ms -71.7 dBFS
+E2AL-002,V6,"branch mix.final.m4a (episode branch; ENTREGA claims = master audio, not verified against the master)",P1,-14.7,-1.1,5.8,-1.09,3,0,1,-133.5,,P1 A-DROPOUT: 0:05.30 170 ms -71.8 dBFS; 0:07.70 140 ms -60.0 dBFS; 0:09.25 50 ms -75.6 dBFS
+E2AL-003,V4,none,BLOCKED,,,,,,,,,,current master not in the project folder nor in this container (deleted masters repo; copy only on the owner PC)
+E2AL-004,V7,project-folder master (current version),P1,-14.9,-1.7,4.7,-1.69,3,0,0,-130.1,,P1 A-DROPOUT: 0:08.51 50 ms -64.3 dBFS; 0:08.59 40 ms -59.5 dBFS; 0:10.05 110 ms -75.5 dBFS
+E2AL-005,V5,"branch mix.final.m4a (episode branch; ENTREGA claims = master audio, not verified against the master)",PASS_AUTO,-14.8,-1.5,4.3,-1.6,0,0,0,-131.9,,
+E2AL-006,V4,none,BLOCKED,,,,,,,,,,current master not in the project folder nor in this container (deleted masters repo; copy only on the owner PC)
+E2AL-007,V4,"branch mix.final.m4a (episode branch; ENTREGA claims = master audio, not verified against the master)",P1,-14.8,-1.4,6.1,-1.37,2,0,2,-134.4,,P1 A-DROPOUT: 0:05.64 80 ms -59.5 dBFS; 0:07.02 60 ms -60.2 dBFS
+E2AL-008,V4,project-folder master (current version),P1,-14.8,-1.5,4.3,-1.53,2,0,3,-135.2,,P1 A-DROPOUT: 0:08.88 60 ms -61.9 dBFS; 0:09.15 70 ms -63.6 dBFS
+E2AL-009,V6,project-folder master (current version),P1,-14.8,-2.9,6.8,-2.89,2,0,3,-130.8,,P1 A-DROPOUT: 0:10.40 50 ms -65.4 dBFS; 0:10.48 90 ms -59.6 dBFS
+E2AL-010,V6,project-folder master (current version),P1,-14.9,-1.1,3.1,-1.11,2,0,0,-132.8,,P1 A-DROPOUT: 0:05.40 60 ms -58.7 dBFS; 0:09.28 90 ms -62.6 dBFS
+E2AL-011,V4,project-folder master (current version),P1,-14.9,-1.2,3.8,-1.2,1,0,2,-137.2,,P1 A-DROPOUT: 0:05.48 100 ms -68.8 dBFS
+E2AL-012,V4,project-folder master (current version),P1,-14.8,-1.4,9.5,-1.42,1,0,5,-136.7,,P1 A-DROPOUT: 0:03.07 140 ms -78.1 dBFS
+E2AL-013,V5,project-folder master (current version),P1,-14.8,-1.6,6.0,-1.56,4,0,0,-132.7,,P1 A-DROPOUT: 0:03.07 200 ms -74.0 dBFS; 0:05.47 120 ms -60.3 dBFS; 0:09.43 100 ms -65.1 dBFS; 0:09.57 90 ms -66.3 dBFS
+E2AL-014,V5,project-folder master (current version),P1,-14.8,-1.7,7.7,-1.67,5,0,0,-132.3,,P1 A-DROPOUT: 0:05.92 40 ms -56.9 dBFS; 0:06.00 90 ms -65.1 dBFS; 0:12.35 140 ms -62.0 dBFS; 0:16.27 130 ms -59.7 dBFS; 0:16.44 90 ms -60.1 dBFS
+E2AL-015,V3,project-folder master (current version),PASS_AUTO,-14.4,-1.8,8.5,-1.81,0,0,2,-129.5,,
+E2AL-016,V2,none,BLOCKED,,,,,,,,,,current master not in the project folder nor in this container (deleted masters repo; copy only on the owner PC)
+E2AL-017,V3,project-folder master (current version),PASS_AUTO,-14.9,-1.5,6.4,-1.79,0,0,1,-131.4,,
+E2AL-018,V3,project-folder master (current version),P1,-14.8,-1.2,2.8,-1.19,2,0,0,-134.3,,P1 A-DROPOUT: 0:09.84 120 ms -65.9 dBFS; 0:10.00 50 ms -61.0 dBFS
+E2AL-019,V3,project-folder master (current version),P1,-14.8,-2.5,3.4,-2.54,2,0,1,-133.8,,P1 A-DROPOUT: 0:08.89 120 ms -59.1 dBFS; 0:10.17 150 ms -66.3 dBFS
+E2AL-020,V3,project-folder master (current version),P1,-14.4,-1.9,6.7,-1.88,1,0,0,-129.4,,P1 A-DROPOUT: 0:07.28 150 ms -60.5 dBFS
+E2AL-021,V2,V004 A-DROPOUT candidate (= current V2 video+audio except the intro fill windows),PASS_AUTO,-14.4,-1.5,5.8,-1.52,0,0,0,-130.0,,
+E2AL-022,V2,V004 A-DROPOUT candidate (= current V2 video+audio except the intro fill windows),PASS_AUTO,-14.3,-1.9,6.2,-1.94,0,0,0,-125.9,,
+E2AL-023,V2,none,BLOCKED,,,,,,,,,,current master not in the project folder nor in this container (deleted masters repo; copy only on the owner PC)
+E2AL-024,V2,none,BLOCKED,,,,,,,,,,current master not in the project folder nor in this container (deleted masters repo; copy only on the owner PC)
+E2AL-025,V2,none,BLOCKED,,,,,,,,,,current master not in the project folder nor in this container (deleted masters repo; copy only on the owner PC)
+E2AL-026,V2,"branch mix.final.m4a (episode branch; ENTREGA claims = master audio, not verified against the master)",P1,-14.9,-1.4,5.3,-1.43,4,0,1,-136.5,,P1 A-DROPOUT: 0:05.96 160 ms -62.6 dBFS; 0:06.15 90 ms -66.3 dBFS; 0:07.44 180 ms -74.7 dBFS; 0:08.53 50 ms -57.0 dBFS
+E2AL-027,V2,none,BLOCKED,,,,,,,,,,current master not in the project folder nor in this container (deleted masters repo; copy only on the owner PC)
+E2AL-028,V3,project-folder master (current version),PASS_AUTO,-14.5,-1.1,5.7,-1.2,0,0,0,-129.7,,
+E2AL-029,V2,none,BLOCKED,,,,,,,,,,current master not in the project folder nor in this container (deleted masters repo; copy only on the owner PC)
+E2AL-030,V2,none,BLOCKED,,,,,,,,,,current master not in the project folder nor in this container (deleted masters repo; copy only on the owner PC)
+E2AL-031,V2,none,BLOCKED,,,,,,,,,,current master not in the project folder nor in this container (deleted masters repo; copy only on the owner PC)
+E2AL-032,V2,none,BLOCKED,,,,,,,,,,current master not in the project folder nor in this container (deleted masters repo; copy only on the owner PC)
+E2AL-033,V2,none,BLOCKED,,,,,,,,,,current master not in the project folder nor in this container (deleted masters repo; copy only on the owner PC)
+E2AL-034,V2,none,BLOCKED,,,,,,,,,,current master not in the project folder nor in this container (deleted masters repo; copy only on the owner PC)
+E2AL-035,V2,none,BLOCKED,,,,,,,,,,current master not in the project folder nor in this container (deleted masters repo; copy only on the owner PC)
+E2AL-036,V2,none,BLOCKED,,,,,,,,,,current master not in the project folder nor in this container (deleted masters repo; copy only on the owner PC)
+E2AL-037,V2,none,BLOCKED,,,,,,,,,,current master not in the project folder nor in this container (deleted masters repo; copy only on the owner PC)
+E2AL-038,V2,none,BLOCKED,,,,,,,,,,current master not in the project folder nor in this container (deleted masters repo; copy only on the owner PC)
+E2AL-039,V2,none,BLOCKED,,,,,,,,,,current master not in the project folder nor in this container (deleted masters repo; copy only on the owner PC)
+E2AL-040,V2,none,BLOCKED,,,,,,,,,,current master not in the project folder nor in this container (deleted masters repo; copy only on the owner PC)
+E2AL-041,V2,none,BLOCKED,,,,,,,,,,current master not in the project folder nor in this container (deleted masters repo; copy only on the owner PC)
+E2AL-042,V2,none,BLOCKED,,,,,,,,,,current master not in the project folder nor in this container (deleted masters repo; copy only on the owner PC)
+E2AL-043,V2,none,BLOCKED,,,,,,,,,,current master not in the project folder nor in this container (deleted masters repo; copy only on the owner PC)
+E2AL-044,V2,V004 A-DROPOUT candidate (= current V2 video+audio except the intro fill windows),PASS_AUTO,-14.6,-2.6,12.8,-2.62,0,0,4,-129.6,,
+E2AL-045,V2,V004 A-DROPOUT candidate (= current V2 video+audio except the intro fill windows),PASS_AUTO,-14.9,-2.7,3.3,-2.71,0,0,0,-128.4,,
+E2AL-046,V2,V004 A-DROPOUT candidate (= current V2 video+audio except the intro fill windows),PASS_AUTO,-14.9,-1.5,3.7,-1.61,0,0,1,-132.1,,
+E2AL-047,V2,V004 A-DROPOUT candidate (= current V2 video+audio except the intro fill windows),PASS_AUTO,-14.7,-1.1,6.0,-1.58,0,0,1,-130.0,,
+E2AL-048,V2,none,BLOCKED,,,,,,,,,,current master not in the project folder nor in this container (deleted masters repo; copy only on the owner PC)
+E2AL-049,V2,V004 A-DROPOUT candidate (= current V2 video+audio except the intro fill windows),PASS_AUTO,-14.9,-5.5,3.8,-5.46,0,0,1,-128.0,,
+E2AL-050,V3,project-folder master (current version),P1,-14.6,-2.4,3.8,-2.4,4,0,1,-130.4,,P1 A-DROPOUT: 0:10.26 40 ms -62.0 dBFS; 0:13.97 120 ms -60.7 dBFS; 0:14.13 90 ms -65.1 dBFS; 0:15.50 140 ms -77.9 dBFS
+E2AL-051,V3,project-folder master (current version),P1,-13.9,-2.8,2.1,-2.98,1,0,0,-240.0,,P1 A-DROPOUT: 0:06.54 100 ms -77.8 dBFS
+E2AL-052,V4,project-folder master (current version),P1,-14.5,-2.3,4.3,-2.3,6,0,0,-130.3,,P1 A-DROPOUT: 0:05.48 50 ms -57.2 dBFS; 0:07.21 50 ms -70.3 dBFS; 0:08.21 60 ms -63.9 dBFS; 0:08.31 90 ms -66.2 dBFS; 0:10.82 60 ms -65.2 dBFS; 0:10.92 90 ms -64.6 dBFS
+E2AL-053,V3,project-folder master (current version),P1,-14.4,-2.0,8.6,-1.97,5,0,3,-131.6,,P1 A-DROPOUT: 0:03.07 60 ms -63.1 dBFS; 0:03.18 40 ms -65.2 dBFS; 0:06.90 150 ms -59.9 dBFS; 0:07.09 50 ms -66.1 dBFS; 0:08.17 80 ms -57.9 dBFS
+E2AL-054,V3,project-folder master (current version),PASS_AUTO,-15.0,-2.2,3.4,-2.23,0,0,0,-135.9,,
+E2AL-055,V4,project-folder master (current version),PASS_AUTO,-14.9,-2.8,4.1,-2.81,0,0,3,-135.0,,
+E2AL-056,V4,project-folder master (current version),P1,-14.6,-2.5,3.3,-2.58,4,0,0,-126.4,,P1 A-DROPOUT: 0:07.65 50 ms -57.1 dBFS; 0:10.26 120 ms -60.9 dBFS; 0:10.42 90 ms -67.9 dBFS; 0:13.02 180 ms -71.0 dBFS
+E2AL-057,V3,project-folder master (current version),P1,-14.9,-1.6,3.2,-1.64,2,0,0,-136.2,,P1 A-DROPOUT: 0:02.08 90 ms -77.9 dBFS; 0:05.82 110 ms -63.6 dBFS
+E2AL-058,V4,project-folder master (current version),P1,-15.0,-2.3,3.5,-2.32,3,0,0,-132.3,,P1 A-DROPOUT: 0:06.42 140 ms -66.0 dBFS; 0:07.51 60 ms -64.1 dBFS; 0:07.60 100 ms -64.0 dBFS
+E2AL-059,V3,project-folder master (current version),P1,-14.7,-2.5,2.9,-2.51,2,0,0,-131.3,,P1 A-DROPOUT: 0:05.68 90 ms -64.7 dBFS; 0:05.81 90 ms -65.4 dBFS
+E2AL-060,V4,project-folder master (current version),P1,-14.2,-2.3,5.5,-2.38,7,0,4,-128.9,,P1 A-DROPOUT: 0:04.92 50 ms -59.8 dBFS; 0:08.65 110 ms -59.4 dBFS; 0:08.80 250 ms -72.3 dBFS; 0:12.56 110 ms -60.4 dBFS; 0:12.71 90 ms -65.0 dBFS; 0:13.80 170 ms -64.4 dBFS; 0:15.10 80 ms -58.6 dBFS
