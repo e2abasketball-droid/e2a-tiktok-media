@@ -4,7 +4,7 @@
   "status": "FUNCTIONAL_PROTOTYPE",
   "review": "REVIEW_REQUIRED (coach) on every situation",
   "coords": "coach frame: sx metres right of the basket seen from half court, y metres from the baseline, rim (0, 1.575); engine x = -sx",
-  "note": "Plays and lesson timestamps come from the CURRENT master props (/tmp/learnreg/props_latest, 21 Dec inventory; versions per lesson in situations[].masters). If a master gets a new version, re-run author.py + validate.py.",
+  "note": "Plays and lesson timestamps come from the CURRENT master props (/tmp/learnreg/props_latest, 21 Dec inventory; versions per lesson in situations[].masters). If a master gets a new version, re-run author.py + sit_validate.py.",
   "situations": [
     {
       "id": "pnr-drop",

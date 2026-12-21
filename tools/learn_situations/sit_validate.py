@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """E2A Learn V005 - validator for interactive/learn-situations/situations.json and its branch plays.
 
-    python3 tools/learn_situations/validate.py [--no-node] [--report interactive/learn-situations/VALIDATION.json]
+    python3 tools/learn_situations/sit_validate.py [--no-node] [--report interactive/learn-situations/VALIDATION.json]
 
 Checks (all must pass):
   data      schema e2a.learn.situation/v1 (contract 4), unique ids, 2-4 choices, exactly one 'best', quality in
@@ -18,6 +18,8 @@ Checks (all must pass):
             the ball (reset on a shot); everyone in bounds is checked by test-play
   grounding every lesson quote is found in the master narration (props words) starting exactly at t (+-0.3 s): deep links land on the quote
   react     defenders react after the decision: some defender moves >= 0.5 m within 1.5 s after pause_t
+  playbook  the branches of each situation import into one e2a.playbook/v1 (tools/playbook importer): schema VALID,
+            compile round trip EXACT
   engine    template/scripts/test-play.mts PASS on every outcome play (speed, acceleration, overlaps, lanes, passes,
             shots, legal screens, claims) - skipped with --no-node
 """
@@ -245,6 +247,23 @@ def check_react(s, plays):
     return errs
 
 
+def check_playbook(s):
+    """the situation's branches import losslessly into one e2a.playbook/v1 (tools/playbook): schema VALID, round trip EXACT"""
+    sys.path.insert(0, os.path.join(REPO, 'tools', 'playbook'))
+    from importer import import_plays, load_play as pb_load, roundtrip_diff  # noqa: E402
+    from schema import validate_playbook  # noqa: E402
+    from compiler import compile_branch  # noqa: E402
+    specs = [os.path.join(PLAYS, c['outcome_play'] + '.json') for c in s['choices']]
+    pb = import_plays(specs, 'sit-' + s['id'], s['title'])
+    errs = [f'{s["id"]}: playbook {e}' for e in validate_playbook(pb)]
+    for spec, br in zip(specs, pb['branches']):
+        orig, _ = pb_load(spec)
+        d = roundtrip_diff(orig, compile_branch(pb, br['id']))
+        if d:
+            errs.append(f'{s["id"]}: playbook round trip {br["id"]} differs: {d}')
+    return errs, pb
+
+
 def run_node(files):
     tpl = os.path.join(REPO, 'template')
     rep = '/tmp/learn_sit_testplay.json'
@@ -277,6 +296,12 @@ def main(argv):
         for s in doc['situations']:
             E += check_diverge(s, plays)
             E += check_react(s, plays)
+        nb = 0
+        for s in doc['situations']:
+            pe, _ = check_playbook(s)
+            E += pe
+            nb += 1
+        n['playbooks_valid_roundtrip_exact'] = nb if not any('playbook' in e for e in E) else 0
         for p in plays.values():
             E += check_ball(p)
             E += check_three_seconds(p)

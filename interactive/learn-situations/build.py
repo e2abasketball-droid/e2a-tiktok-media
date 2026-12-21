@@ -4,7 +4,7 @@
     python3 interactive/learn-situations/build.py            # -> dist/e2a-learn-situations.html + exam_items.json
 Reads situations.json (contract 4) and the branch plays (template/tactical/plays/learn-sit-*.json), samples every play
 with the engine's own sample() (tools/learn_situations/dump_frames.mts, 20 fps) and inlines data + logo in one HTML.
-Refuses to build if tools/learn_situations/validate.py fails (run it first; --skip-validate for UI work only)."""
+Refuses to build if tools/learn_situations/sit_validate.py fails (run it first; --skip-validate for UI work only)."""
 import base64
 import io
 import json
@@ -60,7 +60,7 @@ def exam_items(doc):
 def main(argv):
     doc = json.load(open(os.path.join(HERE, 'situations.json')))
     if '--skip-validate' not in argv:
-        r = subprocess.run([sys.executable, os.path.join(REPO, 'tools', 'learn_situations', 'validate.py')], capture_output=True, text=True)
+        r = subprocess.run([sys.executable, os.path.join(REPO, 'tools', 'learn_situations', 'sit_validate.py')], capture_output=True, text=True)
         print(r.stdout.strip().splitlines()[-1])
         if r.returncode:
             print(r.stdout)

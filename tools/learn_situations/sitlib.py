@@ -25,7 +25,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
-sys.path.insert(0, os.path.join(REPO, 'template', 'learn', 'lib'))
+sys.path.append(os.path.join(REPO, 'template', 'learn', 'lib'))
 import playkit as pk  # noqa: E402
 
 PROPS_DIRS = ['/tmp/learnreg/props_latest', '/tmp/learnreg/props_cur']

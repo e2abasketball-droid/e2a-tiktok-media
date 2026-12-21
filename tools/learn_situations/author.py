@@ -21,7 +21,7 @@ REPO = sl.REPO
 PLAYS = os.path.join(REPO, 'template', 'tactical', 'plays')
 OUT = os.path.join(REPO, 'interactive', 'learn-situations', 'situations.json')
 PROPS_NOTE = ('Plays and lesson timestamps come from the CURRENT master props (/tmp/learnreg/props_latest, 21 Dec inventory; '
-              'versions per lesson in situations[].masters). If a master gets a new version, re-run author.py + validate.py.')
+              'versions per lesson in situations[].masters). If a master gets a new version, re-run author.py + sit_validate.py.')
 
 
 def L(ep, t, quote):
@@ -418,7 +418,7 @@ def _fmt(t):
 
 def _retime(meta):
     """the 'why' texts cite lesson moments as m:ss written from the lesson outline; snap each one to the exact start of
-    the nearest lesson-link quote (<= 15 s away) so the citation and the deep link agree (validate.py checks it)"""
+    the nearest lesson-link quote (<= 15 s away) so the citation and the deep link agree (sit_validate.py checks it)"""
     import re
     ts = [l['t'] for l in meta['lessons']]
 
