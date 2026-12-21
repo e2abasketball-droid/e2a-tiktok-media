@@ -1,0 +1,542 @@
+{
+ "_note": "V005 p0fix: ball events of the 11 plays as rendered in the current masters (props of the current version, see docs/e2a-learn/fixes/V005/P0/P0_DOUBLE_DRIBBLE.md); tracks are in the -v005 play files (unchanged by the fix)",
+ "balls": {
+  "e2al56-deny": [
+   {
+    "type": "hold",
+    "player": "O5",
+    "from": 0.0,
+    "to": 1.55,
+    "dribble": true,
+    "handSet": true,
+    "cross": [
+     0.3
+    ]
+   },
+   {
+    "type": "hold",
+    "player": "O5",
+    "from": 1.55,
+    "to": 3.2
+   },
+   {
+    "type": "hold",
+    "player": "O5",
+    "from": 3.2,
+    "to": 4.9,
+    "dribble": true
+   },
+   {
+    "type": "hold",
+    "player": "O5",
+    "from": 4.9,
+    "to": 6.178
+   }
+  ],
+  "e2al56-g4": [
+   {
+    "type": "hold",
+    "player": "O5",
+    "from": 0.0,
+    "to": 1.55,
+    "dribble": true,
+    "handSet": true
+   },
+   {
+    "type": "hold",
+    "player": "O5",
+    "from": 1.55,
+    "to": 3.2
+   },
+   {
+    "type": "hold",
+    "player": "O5",
+    "from": 3.2,
+    "to": 4.9,
+    "dribble": true,
+    "hand": -1
+   },
+   {
+    "type": "hold",
+    "player": "O5",
+    "from": 4.9,
+    "to": 6.178
+   }
+  ],
+  "e2al60-prerev": [
+   {
+    "type": "hold",
+    "player": "O1",
+    "from": 0.0,
+    "to": 5.41,
+    "dribble": true,
+    "cross": [
+     1.0,
+     5.11
+    ]
+   },
+   {
+    "type": "hold",
+    "player": "O1",
+    "from": 5.41,
+    "to": 6.46
+   },
+   {
+    "type": "hold",
+    "player": "O1",
+    "from": 6.46,
+    "to": 7.957,
+    "dribble": true
+   },
+   {
+    "type": "hold",
+    "player": "O1",
+    "from": 7.957,
+    "to": 8.207
+   },
+   {
+    "type": "pass",
+    "from": "O1",
+    "to": "O4",
+    "t0": 8.207,
+    "t1": 8.895,
+    "style": "chest",
+    "eyes": 0.35,
+    "ballistic": true
+   },
+   {
+    "type": "hold",
+    "player": "O4",
+    "from": 8.895,
+    "to": 9.695
+   },
+   {
+    "type": "shot",
+    "player": "O4",
+    "t0": 9.695,
+    "t1": 10.745,
+    "make": false,
+    "hit": 0.2,
+    "hitLat": 0.0,
+    "three": true,
+    "contested": true
+   }
+  ],
+  "e2al50-keep": [
+   {
+    "type": "hold",
+    "player": "O1",
+    "from": 0.0,
+    "to": 0.95,
+    "dribble": true,
+    "handSet": true,
+    "cross": [
+     0.9
+    ]
+   },
+   {
+    "type": "hold",
+    "player": "O1",
+    "from": 0.95,
+    "to": 1.4
+   },
+   {
+    "type": "pass",
+    "from": "O1",
+    "to": "O4",
+    "t0": 1.4,
+    "t1": 2.02,
+    "style": "chest",
+    "eyes": 0.35,
+    "ballistic": true
+   },
+   {
+    "type": "hold",
+    "player": "O4",
+    "from": 2.02,
+    "to": 2.42
+   },
+   {
+    "type": "hold",
+    "player": "O4",
+    "from": 2.42,
+    "to": 3.62,
+    "dribble": true
+   },
+   {
+    "type": "hold",
+    "player": "O4",
+    "from": 3.62,
+    "to": 4.02,
+    "pocket": true,
+    "present": {
+     "toward": "O3",
+     "from": 3.72,
+     "peak": 4.02,
+     "hold": 4.12,
+     "to": 4.42,
+     "amt": 0.14,
+     "dz": -0.05
+    }
+   },
+   {
+    "type": "hold",
+    "player": "O4",
+    "from": 4.02,
+    "to": 4.34
+   },
+   {
+    "type": "hold",
+    "player": "O4",
+    "from": 4.34,
+    "to": 6.723,
+    "dribble": true,
+    "hand": -1,
+    "cross": [
+     5.49
+    ]
+   },
+   {
+    "type": "hold",
+    "player": "O4",
+    "from": 6.723,
+    "to": 7.371
+   },
+   {
+    "type": "layup",
+    "player": "O4",
+    "t0": 7.371,
+    "t1": 7.771,
+    "make": true
+   }
+  ],
+  "e2al38-c9-drag": [
+   {
+    "type": "hold",
+    "player": "O1",
+    "from": 0.0,
+    "to": 0.3
+   },
+   {
+    "type": "hold",
+    "player": "O1",
+    "from": 0.3,
+    "to": 2.803,
+    "dribble": true,
+    "handSet": true,
+    "hand": -1
+   },
+   {
+    "type": "hold",
+    "player": "O1",
+    "from": 2.803,
+    "to": 3.692
+   },
+   {
+    "type": "hold",
+    "player": "O1",
+    "from": 3.692,
+    "to": 6.026,
+    "dribble": true,
+    "handSet": true
+   },
+   {
+    "type": "hold",
+    "player": "O1",
+    "from": 6.026,
+    "to": 6.326
+   },
+   {
+    "type": "pass",
+    "from": "O1",
+    "to": "O2",
+    "t0": 6.326,
+    "t1": 6.911,
+    "style": "chest",
+    "eyes": 0.35,
+    "ballistic": true
+   },
+   {
+    "type": "hold",
+    "player": "O2",
+    "from": 6.911,
+    "to": 8.717
+   }
+  ],
+  "e2al31-screenmm": [
+   {
+    "type": "hold",
+    "player": "O1",
+    "from": 0.0,
+    "to": 1.6,
+    "dribble": true,
+    "hand": -1
+   },
+   {
+    "type": "hold",
+    "player": "O1",
+    "from": 1.6,
+    "to": 2.515
+   },
+   {
+    "type": "hold",
+    "player": "O1",
+    "from": 2.515,
+    "to": 3.912,
+    "dribble": true
+   },
+   {
+    "type": "hold",
+    "player": "O1",
+    "from": 3.912,
+    "to": 4.188
+   },
+   {
+    "type": "pass",
+    "from": "O1",
+    "to": "O4",
+    "t0": 4.188,
+    "t1": 4.947,
+    "style": "chest",
+    "eyes": 0.35,
+    "ballistic": true
+   },
+   {
+    "type": "hold",
+    "player": "O4",
+    "from": 4.947,
+    "to": 5.497
+   },
+   {
+    "type": "shot",
+    "player": "O4",
+    "t0": 5.497,
+    "t1": 6.567,
+    "make": true,
+    "three": true
+   }
+  ],
+  "e2al40-bscreen": [
+   {
+    "type": "hold",
+    "player": "O1",
+    "from": 0.0,
+    "to": 2.35
+   },
+   {
+    "type": "hold",
+    "player": "O1",
+    "from": 2.35,
+    "to": 3.95,
+    "dribble": true
+   },
+   {
+    "type": "hold",
+    "player": "O1",
+    "from": 3.95,
+    "to": 5.15
+   },
+   {
+    "type": "hold",
+    "player": "O1",
+    "from": 5.15,
+    "to": 6.45,
+    "dribble": true,
+    "hand": -1
+   },
+   {
+    "type": "hold",
+    "player": "O1",
+    "from": 6.45,
+    "to": 8.502
+   }
+  ],
+  "e2al25-reverse": [
+   {
+    "type": "hold",
+    "player": "O4",
+    "from": 0.0,
+    "to": 1.0
+   },
+   {
+    "type": "pass",
+    "from": "O4",
+    "to": "O1",
+    "t0": 1.0,
+    "t1": 1.735,
+    "style": "chest",
+    "eyes": 0.35,
+    "ballistic": true
+   },
+   {
+    "type": "hold",
+    "player": "O1",
+    "from": 1.735,
+    "to": 3.235
+   },
+   {
+    "type": "pass",
+    "from": "O1",
+    "to": "O4",
+    "t0": 3.235,
+    "t1": 3.735,
+    "style": "chest",
+    "eyes": 0.35,
+    "ballistic": true
+   },
+   {
+    "type": "hold",
+    "player": "O4",
+    "from": 3.735,
+    "to": 4.735
+   },
+   {
+    "type": "pass",
+    "from": "O4",
+    "to": "O2",
+    "t0": 4.735,
+    "t1": 5.532,
+    "style": "chest",
+    "eyes": 0.35,
+    "ballistic": true
+   },
+   {
+    "type": "hold",
+    "player": "O2",
+    "from": 5.532,
+    "to": 6.132
+   },
+   {
+    "type": "hold",
+    "player": "O2",
+    "from": 6.132,
+    "to": 9.632,
+    "dribble": true,
+    "hand": -1
+   },
+   {
+    "type": "hold",
+    "player": "O2",
+    "from": 9.632,
+    "to": 10.232
+   },
+   {
+    "type": "hold",
+    "player": "O2",
+    "from": 10.232,
+    "to": 13.132,
+    "dribble": true,
+    "hand": -1
+   },
+   {
+    "type": "hold",
+    "player": "O2",
+    "from": 13.132,
+    "to": 15.955
+   }
+  ],
+  "e2al7-mid-bad": [
+   {
+    "type": "hold",
+    "player": "O1",
+    "from": 0.0,
+    "to": 2.305,
+    "dribble": true,
+    "cross": [
+     0.55
+    ]
+   },
+   {
+    "type": "hold",
+    "player": "O1",
+    "from": 2.305,
+    "to": 2.705
+   },
+   {
+    "type": "hold",
+    "player": "O1",
+    "from": 2.705,
+    "to": 3.877,
+    "dribble": true,
+    "hand": -1
+   },
+   {
+    "type": "hold",
+    "player": "O1",
+    "from": 3.877,
+    "to": 5.077
+   }
+  ],
+  "e2al7-mid-static": [
+   {
+    "type": "hold",
+    "player": "O1",
+    "from": 0.0,
+    "to": 2.305,
+    "dribble": true,
+    "cross": [
+     0.55
+    ]
+   },
+   {
+    "type": "hold",
+    "player": "O1",
+    "from": 2.305,
+    "to": 2.705
+   },
+   {
+    "type": "hold",
+    "player": "O1",
+    "from": 2.705,
+    "to": 3.877,
+    "dribble": true,
+    "hand": -1
+   },
+   {
+    "type": "hold",
+    "player": "O1",
+    "from": 3.877,
+    "to": 5.077
+   }
+  ],
+  "e2al7-bl-empty": [
+   {
+    "type": "hold",
+    "player": "O1",
+    "from": 0.0,
+    "to": 2.539,
+    "dribble": true,
+    "hand": -1,
+    "cross": [
+     0.55
+    ]
+   },
+   {
+    "type": "hold",
+    "player": "O1",
+    "from": 2.539,
+    "to": 2.939
+   },
+   {
+    "type": "hold",
+    "player": "O1",
+    "from": 2.939,
+    "to": 3.912,
+    "dribble": true,
+    "hand": -1
+   },
+   {
+    "type": "hold",
+    "player": "O1",
+    "from": 3.912,
+    "to": 4.089
+   },
+   {
+    "type": "hold",
+    "player": "O1",
+    "from": 4.089,
+    "to": 5.289
+   }
+  ]
+ }
+}
