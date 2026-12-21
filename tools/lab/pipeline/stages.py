@@ -646,8 +646,24 @@ def st_render(ctx):
         shutil.copyfile(max(cands, key=os.path.getsize), mp4)
     sec = round(time.time() - t0, 1)
     from_probe = probe(mp4)
+    outs = {'mp4': mp4}
+    sp = render_spans(ctx, fmt, mp4)
+    if sp:
+        outs['spans'] = sp
     return {'status': 'PASS', 'reason': f'{from_probe.get("duration")} s {from_probe.get("width")}x{from_probe.get("height")} in {sec} s (incl. lock wait)',
-            'summary': {**from_probe, 'render_s_incl_lock': sec}, 'outputs': {'mp4': mp4}, 'timings': {'render_s': sec}}
+            'summary': {**from_probe, 'render_s_incl_lock': sec}, 'outputs': outs, 'timings': {'render_s': sec}}
+
+
+def render_spans(ctx, fmt, mp4):
+    """QC spans sidecar next to the render (X.mp4 -> X.spans.json), same JSON as `spans.py derive` (qcfix wave 7). FormatReel: from the
+    edit props; Format2: build_format2.render_composite already wrote it for the master (same file name as the mp4); reel (pb2v): none
+    (its factory candidate has no FormatReel / Format2 props) -> None."""
+    sys.path.insert(0, os.path.join(LAB, 'qc'))
+    import spans as SP
+    if fmt in ('iq', 'wrongright', 'three'):
+        return SP.write_sidecar(mp4, ctx.out('edit', 'props'), 'formatreel')
+    sp = SP.sidecar_path(mp4)
+    return sp if os.path.exists(sp) else None
 
 
 def probe(mp4):

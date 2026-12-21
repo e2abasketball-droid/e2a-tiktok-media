@@ -36,7 +36,7 @@ export const MG2_SPECS: Spec[] = [
   {name: 'ParticleField', family: 'PARTICLES', origin: 'NEW', required: {}, optional: {kind: 'string', count: 'number', seed: 'number', area: 'object', color: 'string', opacity: 'number', duration: 'number'}},
   {name: 'ParticleBurst', family: 'PARTICLES', origin: 'EXTEND', required: {at: 'track'}, optional: {time: 'number', count: 'number', seed: 'number', spread: 'number', color: 'string', life: 'number', duration: 'number'}, note: 'extends pro Burst (fixed) with seeded physics'},
   {name: 'FreezeWrap', family: 'TIME', origin: 'IMPROVED', required: {freezeAt: 'number'}, optional: {children: 'node', hold: 'number', focus: 'pt', radius: 'number', dim: 'number', label: 'string', corners: 'boolean', push: 'number', flash: 'boolean', desaturate: 'number', duration: 'number'}, note: 'lib ../mg: + push / flash / desaturate (opt-in)'},
-  {name: 'TwoReadsIntro', family: 'COMPARE', origin: 'IMPROVED', required: {}, optional: {title: 'string', left: 'string', right: 'string', leftContent: 'node', rightContent: 'node', mode: 'string', switchAt: 'number', duration: 'number'}, note: 'lib ../mg: default now sequential (no split-screen gameplay)'},
+  {name: 'TwoReadsIntro', family: 'COMPARE', origin: 'IMPROVED', required: {}, optional: {title: 'string', left: 'string', right: 'string', leftContent: 'node', rightContent: 'node', mode: 'string', switchAt: 'number', contentFade: 'boolean', duration: 'number'}, note: 'lib ../mg: default split (session 1, unchanged); mode="sequential" is the explicit opt-in for gameplay (no split-screen gameplay)'},
 ];
 
 const isPt = (v: unknown) => Array.isArray(v) && v.length === 2 && v.every((n) => typeof n === 'number' && Number.isFinite(n));

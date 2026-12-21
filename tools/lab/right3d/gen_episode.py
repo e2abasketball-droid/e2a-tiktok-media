@@ -185,6 +185,14 @@ def fit_inputs(ep):
     return e, ep['words']
 
 
+def write_spans(target, meta):
+    """QC spans sidecar (episode.props.json -> episode.spans.json) = `spans.py derive --props episode.meta.json --format episode`
+    (windows per play id; the rewind shot is a reversed window)"""
+    sys.path.insert(0, os.path.join(REPO, 'tools', 'lab', 'qc'))
+    import spans as SP
+    return SP.write_sidecar(target, meta, 'episode')
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('out')
@@ -200,6 +208,7 @@ def main():
     meta['max_overlays'] = {'n': n, 'at': at}
     json.dump(props, open(os.path.join(a.out, 'episode.props.json'), 'w'))
     json.dump(meta, open(os.path.join(a.out, 'episode.meta.json'), 'w'), indent=1)
+    write_spans(os.path.join(a.out, 'episode.props.json'), meta)
     fe, fw = fit_inputs(props['episode'])
     json.dump(fe, open(os.path.join(a.out, 'fit_episode.json'), 'w'))
     json.dump(fw, open(os.path.join(a.out, 'fit_words.json'), 'w'))

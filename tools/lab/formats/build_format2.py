@@ -657,6 +657,13 @@ def render_plates(plan, out):
     return pub
 
 
+def write_spans(target, props):
+    """QC spans sidecar next to `target` (X.mp4 / X.json -> X.spans.json) = `spans.py derive --format format2 --key <play id>`"""
+    sys.path.insert(0, os.path.join(REPO, 'tools', 'lab', 'qc'))
+    import spans as SP
+    return SP.write_sidecar(target, props, 'format2', key=props['play']['id'])
+
+
 def render_composite(plan, out, pub, name):
     paths = {}
     for clean in (False, True):
@@ -664,6 +671,7 @@ def render_composite(plan, out, pub, name):
         json.dump(props_of(plan, clean), open(pp, 'w'))
         mp4 = os.path.join(out, f'{name}{"_CLEAN" if clean else ""}.mp4')
         remotion(['render', 'src/lab/formats2/entry.tsx', 'Format2', mp4, f'--props={pp}', f'--public-dir={pub}', '--crf=20'])
+        write_spans(mp4, props_of(plan, clean))
         paths['clean' if clean else 'master'] = mp4
     return paths
 
@@ -727,6 +735,7 @@ def main(argv=None):
     place_labels(plan, frames)
     errs = check_plan(plan) + check_layout(plan, frames)
     json.dump(props_of(plan), open(os.path.join(a.out, 'props_master.json'), 'w'))
+    write_spans(os.path.join(a.out, 'props_master.json'), props_of(plan))
     print(json.dumps({'format': a.format, 'play': play['id'], 'duration': plan['duration'], 'segments': len(plan['segs']),
                       'overlays': len(plan['overlays']), 'plan_errors': errs}, indent=1))
     if errs:

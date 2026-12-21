@@ -98,7 +98,7 @@ export const MG2_ITEMS: Item[] = [
     <div style={{position: 'absolute', top: 820, left: 0, right: 0, textAlign: 'center', fontFamily: MG.display, fontSize: 130, color: MG.white, textShadow: SHADOW}}>MORE THAN A GAME</div></>},
   {name: 'ParticleBurst', family: 'PARTICLES', props: {at: HOOP, time: 0.4}, render: (p) => plate(<><ParticleBurst {...(p as {at: Pt})} /><ParticleBurst at={dotPx('O', '4', 1.5)} time={1.5} seed={9} count={20} /></>)},
   {name: 'FreezeWrap+ (improved)', family: 'TIME', props: {freezeAt: 0.6, hold: 1.5, focus: dotPx('O', '4', 0.6), push: 1.06, flash: true, desaturate: 0.8}, render: (p) => <FreezeWrap {...(p as {freezeAt: number})}><CourtPlate /></FreezeWrap>},
-  {name: 'TwoReadsIntro (sequential)', family: 'COMPARE', props: {left: 'HELP', right: 'STAY', leftContent: <CourtPlate />, rightContent: <CourtPlate tone="dark" />, mode: 'sequential'}, render: R(TwoReadsIntro)},
+  {name: 'TwoReadsIntro (sequential)', family: 'COMPARE', props: {left: 'HELP', right: 'STAY', leftContent: <CourtPlate />, rightContent: <CourtPlate tone="dark" />, mode: 'sequential', contentFade: false}, render: R(TwoReadsIntro)},
 ];
 /** spec name of a gallery item (strip the "(improved)" suffixes) */
 export const specName = (n: string) => n.replace(/\+? ?\(.*\)$/, '').replace(/\+$/, '').trim();

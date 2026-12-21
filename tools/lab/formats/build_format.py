@@ -530,11 +530,21 @@ def validate_plays(pids):
     return res
 
 
+def write_spans(target, props):
+    """QC spans sidecar next to `target` (X.mp4 / X.json -> X.spans.json) = `spans.py derive --format formatreel` (keys = play ids)"""
+    sys.path.insert(0, os.path.join(LAB, 'qc'))
+    import spans as SP
+    return SP.write_sidecar(target, props, 'formatreel')
+
+
 def render(props_path, out_mp4):
     os.makedirs('/tmp/lab', exist_ok=True)
     cmd = ['flock', LOCK, 'npx', 'remotion', 'render', 'src/lab/formats/entry.tsx', 'FormatReel', out_mp4, f'--props={props_path}',
            '--gl=swangle', '--concurrency=2', '--timeout=240000', f'--browser-executable={CHROME}', '--muted', '--log=error']
-    return subprocess.run(cmd, cwd=TEMPLATE).returncode
+    rc = subprocess.run(cmd, cwd=TEMPLATE).returncode
+    if rc == 0 and os.path.exists(out_mp4):
+        write_spans(out_mp4, props_path)
+    return rc
 
 
 def main(argv=None):
@@ -572,6 +582,7 @@ def main(argv=None):
         p['meta']['ball_suite'] = validate_plays(p['meta']['plays'])
     os.makedirs(os.path.dirname(os.path.abspath(a.out)) or '.', exist_ok=True)
     json.dump(p, open(a.out, 'w'))
+    write_spans(a.out, p)
     summary = {k: v for k, v in p['meta'].items() if k not in ('ranking',)}
     print(json.dumps({'id': p['id'], 'duration': p['duration'], 'view': p['view'], **summary}, indent=1))
     if errs:

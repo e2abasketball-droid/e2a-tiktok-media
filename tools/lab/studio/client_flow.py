@@ -75,6 +75,13 @@ def bundle(out=BUNDLE, force=False):
     return out
 
 
+def write_spans(target, props):
+    """QC spans sidecar next to the club render (X.mp4 -> X.spans.json) = `spans.py derive --format formatreel` (keys = play ids)"""
+    sys.path.insert(0, os.path.join(LAB, 'qc'))
+    import spans as SP
+    return SP.write_sidecar(target, props, 'formatreel')
+
+
 def render(props, mp4, bdir, concurrency=2):
     """-> (rc, render_s inside the lock, lock_wait_s)"""
     os.makedirs('/tmp/lab', exist_ok=True)
@@ -237,6 +244,8 @@ def run(req_path, out, do_render=True, with_3d=False, bdir=BUNDLE):
         bundle(bdir)
         rc, rs, wait = render(wprops, mp4, bdir)
         info = probe(mp4) if rc == 0 and os.path.exists(mp4) else {}
+        if info:
+            rep['spans_sidecar'] = write_spans(mp4, P)
         rep['render'] = {'rc': rc, 'render_s_in_lock': rs, 'lock_wait_s': wait, 'concurrency': 2, **info}
         if stage('render', 'PASS' if info else 'FAIL', t0, **rep['render']) == 'FAIL':
             return finish('FAIL')
