@@ -233,7 +233,7 @@ class Branch(pk.Play):
         self._hold_to(t0)
         pa, pb = self.pos(a, t0), self.pos(x, t0 + (fl or 0.5))
         d = math.hypot(pa[0] - pb[0], pa[1] - pb[1])
-        fl = fl or max(0.15, d / 9.0)
+        fl = fl or max(0.08, d / 9.0)
         t1 = r3(t0 + fl)
         self.ball.append({'type': 'pass', 'from': a, 'to': x, 't0': r3(t0), 't1': t1, 'style': 'chest', 'intercept': True, 'eyes': 0.35, **({'overTrap': over} if over else {})})
         self.holder, self.tb = x, t1
@@ -290,7 +290,10 @@ class Branch(pk.Play):
         for k, v in base.items():
             if k not in ('id', 'title', 'duration', 'tracks', 'ball', 'actions', 'claims', 'marks', 'learnMeta', 'notes', 'zone', 'source', 'players', 'screens'):
                 d[k] = copy.deepcopy(v)
-        d.pop('zone', None) if 'zone' not in base else None
+        if 'zone' in base:
+            d['zone'] = copy.deepcopy(base['zone'])
+        else:
+            d.pop('zone', None)
         d['players'] = copy.deepcopy(base['players'])
         d['screens'] = [s for s in base.get('screens', []) if s.get('to', 0) <= self.T]
         d['source'] = base.get('source', '') + f' | E2A Learn V005 situation branch: master prefix to {self.T} s, then authored (tools/learn_situations).'

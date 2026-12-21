@@ -239,7 +239,156 @@ def s_closeout():
     return meta, plays
 
 
-SITUATIONS = [s_pnr_drop, s_help, s_xout, s_lowman, s_lowman_closeout, s_closeout]
+def s_blitz():
+    sid, ep, T = 'pnr-blitz', '044', 2.2
+    base, _ = load_master(ep, 'blitz')
+    # b: pocket pass to the short roll, but X2 has already sunk to it: deflected / intercepted
+    b = Branch(base, T, f'learn-sit-{sid}-b', 'PnR vs blitz: pocket pass into the covered short roll')
+    b.keep('O3', 'O4', 'X3', 'X4', 'O2')
+    b.stand('X1', T + 0.4)
+    b.stand('X5', T + 0.4)
+    b.stand('O1', T + 0.4)
+    b.run('O5', [(0.7, 5.85)], speed=2.0)
+    b.run('X2', [(1.5, 5.4), (1.35, 6.8)], t0=T, speed=3.8, acc=7.5)
+    t = b.intercept('O1', 'X2', 2.62, over=['X1', 'X5'])
+    b.stand('X2', t + 0.8)
+    pb = b.finalize()
+    # c: try to split the trap: the two defenders close the gap, the ball is stripped
+    c = Branch(base, T, f'learn-sit-{sid}-c', 'PnR vs blitz: splitting a closed trap, ball stripped')
+    c.keep('O3', 'O4', 'X3', 'X4', 'O2', 'O5', 'X2')
+    c.drive('O1', [(2.72, 9.5)], speed=1.8)
+    c.run('X5', [(2.0, 9.05)], speed=2.2)
+    c.run('X1', [(2.15, 10.25)], speed=1.5)
+    t = c.intercept('O1', 'X5', 2.62, fl=0.24, over=['X1'])
+    c.stand('X5', t + 1.0)
+    c.notes.append('The strip is modelled as a short pass caught by X5 (engine intercept=true).')
+    pc = c.finalize()
+    meta = {
+        'id': sid, 'title': 'Pick and roll vs a blitz: where is the free man?', 'level': 'L2',
+        'concepts': ['pick-and-roll', 'blitz', 'decision-making'], 'role': 'O1, the ball handler being trapped',
+        'base': f'E2AL-{ep}/blitz', 'pause_t': T,
+        'prompt': 'Both defenders trap you above the screen. The back screener\'s defender has sunk to the short roll. What now?',
+        'lessons': [L(ep, 154.8, 'Two defenders trap the ball. The back screen hits nobody.'),
+                    L(ep, 159.4, 'Behind the trap, four defend three. The back screener\'s defender sinks to the short roll.'),
+                    L(ep, 165.3, 'The pass out goes over the top, and the defense recovers.'),
+                    L(ep, 169.3, 'But a quick pass to the short roll beats it. The low man steps up, and the corner opens.'),
+                    L('004', 405.4, 'A split blitz. Close the gap.')],
+        'choices': [
+            {'id': 'a', 'label': 'Pass over the top to the popping screener', 'quality': 'best',
+             'result': 'The ball is out of the trap and safe with the free man; the defense has to recover.',
+             'why': 'Here the short roll is already taken (X2 sank to it), so the free man is the popper: get the ball out over the top (E2AL-044 2:45). In the master the defense then recovers: the next pass has to be quick to keep the 4 v 3 (REVIEW_REQUIRED (coach)).'},
+            {'id': 'b', 'label': 'Pocket pass to the short roll', 'quality': 'poor',
+             'result': 'X2 is waiting in front of the roller: the pocket pass is picked off.',
+             'why': 'A quick pass to the short roll beats a blitz when nobody has sunk to it (E2AL-044 2:49). Here the back screener\'s defender is already there (2:39): read who is free before you throw.'},
+            {'id': 'c', 'label': 'Split the trap on the dribble', 'quality': 'poor',
+             'result': 'The two trappers close the gap and strip the ball.',
+             'why': 'A good blitz is shoulder to shoulder and closes the gap (E2AL-004 6:45, 6:48). Splitting only works if the trap leaves a gap; this one does not. REVIEW_REQUIRED (coach): the strip is a modelled outcome, not a master clip.'}],
+        'source': 'E2AL-044 master blitz (a); b/c authored from the master at 2.2 s (tools/learn_situations).',
+        'review': 'REVIEW_REQUIRED (coach)'}
+    plays = {'a': master_choice(sid, 'a', ep, 'blitz', 'PnR vs blitz: pass out over the top (master E2AL-044 ch6)'), 'b': pb, 'c': pc}
+    return meta, plays
+
+
+def s_stagger():
+    sid, ep, T = 'stagger-read', '030', 4.0
+    base, _ = load_master(ep, 'fade')
+    keep = ('O3', 'X3', 'O4', 'X4', 'O5', 'X5', 'X1')
+    b = Branch(base, T, f'learn-sit-{sid}-b', 'Stagger: running to the wing anyway, the defender is there first')
+    b.keep(*keep)
+    b.run('O2', [(-4.6, 5.0), (-5.0, 6.4)], speed=4.6)
+    b.run('X2', [(-2.9, 3.9), (-4.35, 5.75)], t0=T + 0.1, speed=5.0)
+    b.stand('O1', T + 2.6)
+    pb = b.finalize(end=T + 2.8)
+    c = Branch(base, T, f'learn-sit-{sid}-c', 'Stagger: curling into a crowded lane')
+    c.keep(*keep)
+    c.run('O2', [(-2.9, 4.4), (-1.4, 4.7)], speed=4.2)
+    c.run('O2', [(-3.0, 4.35), (-4.7, 5.8)], t0=T + 1.7, speed=3.0)
+    c.run('X2', [(-2.0, 3.5), (-1.95, 3.9)], t0=T + 0.1, speed=3.6)
+    c.run('X2', [(-3.9, 4.9)], t0=T + 2.3, speed=3.0)
+    c.stand('O1', T + 2.4)
+    pc = c.finalize(end=T + 2.6)
+    meta = {
+        'id': sid, 'title': 'Advantage after a screen: read the stagger defender', 'level': 'L2',
+        'concepts': ['off-ball-screens', 'stagger', 'reading-the-defense'], 'role': 'O2, the shooter coming off the stagger',
+        'base': f'E2AL-{ep}/fade', 'pause_t': T,
+        'prompt': 'You come off the first screen. Your defender anticipates and cuts under the screens, towards the wing. Which cut?',
+        'lessons': [L(ep, 141.4, 'Now the most important part: read your defender.'),
+                    L(ep, 159.4, 'He cheats under the screens: fade.'),
+                    L(ep, 220.5, 'The fade. Your defender anticipates the route and cuts under the screens, to beat you to the wing.'),
+                    L(ep, 232.2, 'Read it, and fade to the corner. The screener seals his way back.'),
+                    L(ep, 214.2, 'If he chases from the very first screen, don\'t wait. Curl the first screen, into the middle of the lane.')],
+        'choices': [
+            {'id': 'a', 'label': 'Fade to the corner', 'quality': 'best',
+             'result': 'The screener seals, the pass goes over the top: long closeout, open corner three.',
+             'why': 'He cheats under the screens: fade (E2AL-030 2:39). The screener seals his way back and the pass goes over the top (3:52, 3:58).'},
+            {'id': 'b', 'label': 'Keep going straight to the wing', 'quality': 'poor',
+             'result': 'He beat you to the wing: the catch is denied, no shot.',
+             'why': 'Cutting under is exactly how he beats you to the wing (E2AL-030 3:40). Straight out is the answer when he gets caught on the screens and trails (2:33).'},
+            {'id': 'c', 'label': 'Curl into the lane', 'quality': 'poor',
+             'result': 'You curl into him and the screeners\' defenders: the lane is full, no pass.',
+             'why': 'The curl beats a defender who chases from behind (E2AL-030 3:34). This one is already inside, under the screens: curling runs into him.'}],
+        'source': 'E2AL-030 "The Stagger Screen": master fade (a); b/c authored from the master at 4.0 s.',
+        'review': 'REVIEW_REQUIRED (coach)'}
+    plays = {'a': master_choice(sid, 'a', ep, 'fade', 'Stagger: fade to the corner (master E2AL-030)'), 'b': pb, 'c': pc}
+    return meta, plays
+
+
+def s_3v2():
+    sid, ep, T = 'three-on-two', '026', 7.4
+    base, _ = load_master(ep, 'c11-3v2')
+
+    def set_defense(br, t0):
+        # the beaten defenders sprint back and the offense has to set up: no numbers any more
+        br.run('X1', [(-1.2, 8.6)], t0=t0, speed=5.5)
+        br.run('X2', [(-3.9, 6.9)], t0=t0, speed=5.5)
+        br.run('X3', [(0.3, 9.5), (-1.3, 3.2)], t0=t0, speed=5.5)
+        br.run('O3', [(-0.8, 11.0)], t0=t0, speed=4.5)
+        br.run('O4', [(1.5, 13.0)], t0=t0, speed=3.5)
+
+    b = Branch(base, T, f'learn-sit-{sid}-b', '3 v 2: slowing down, the defense gets back')
+    b.drive('O1', [(3.6, 9.1)], speed=2.0, t1=9.9)
+    b.run('X5', [(2.85, 8.1)], speed=3.0)
+    b.run('X4', [(0.4, 4.2)], speed=2.5)
+    b.run('O2', [(-5.6, 5.2)], speed=3.0)
+    b.run('O5', [(5.9, 2.6)], speed=3.0)
+    set_defense(b, T + 0.3)
+    pb = b.finalize(end=10.6)
+    c = Branch(base, T, f'learn-sit-{sid}-c', '3 v 2: early pass before anyone commits')
+    c.run('O2', [(-5.0, 5.4)], speed=3.0, acc=5.0)
+    c.run('O5', [(5.9, 2.6)], speed=3.0)
+    cat = c.pass_('O1', 'O2', 7.55, style='chest')
+    c.run('X4', [(-4.1, 5.0)], t0=7.75, speed=5.0)
+    c.run('X5', [(1.2, 8.6), (0.2, 4.6)], t0=7.75, speed=5.0)
+    c.run('O1', [(3.5, 8.1)], speed=3.0)
+    set_defense(c, T + 0.3)
+    c.stand('O2', cat + 2.0)
+    pc = c.finalize(end=10.6)
+    meta = {
+        'id': sid, 'title': 'Three on two after the press: when do you pass?', 'level': 'L2',
+        'concepts': ['transition', 'numerical-advantage', 'press-break'], 'role': 'O1, the ball handler in the middle',
+        'base': f'E2AL-{ep}/c11-3v2', 'pause_t': T,
+        'prompt': 'Two lines beaten: three of you against two defenders, the others are still behind the ball. What do you do?',
+        'lessons': [L(ep, 233.7, 'Every line you beat leaves defenders behind the ball. Three attackers against two defenders. Fill the lanes, keep the width.'),
+                    L(ep, 245.9, 'Make a defender commit, then pass. Three on two becomes two on one. Layup.'),
+                    L(ep, 254.2, 'Read the numbers. With an advantage, accelerate.'),
+                    L(ep, 257.5, 'Without it, slow down, keep the ball, and set up your offense.')],
+        'choices': [
+            {'id': 'a', 'label': 'Attack until a defender commits, then pass', 'quality': 'best',
+             'result': 'The top defender commits, 3 v 2 becomes 2 v 1: layup.',
+             'why': 'Make a defender commit, then pass. Three on two becomes two on one (E2AL-026 4:06). With an advantage, accelerate (4:14).'},
+            {'id': 'b', 'label': 'Slow down and set up the offense', 'quality': 'poor',
+             'result': 'The beaten defenders get back: 5 v 5 in the half court, the advantage is gone.',
+             'why': 'Slowing down is right WITHOUT numbers (E2AL-026 4:17). With a 3 v 2 it gives the defense time to recover.'},
+            {'id': 'c', 'label': 'Pass to the wing right away', 'quality': 'poor',
+             'result': 'Nobody committed: the bottom defender takes the wing, the other drops, the trailers arrive.',
+             'why': 'An early pass before a defender commits lets the two defenders split the three attackers without a rotation (E2AL-026 4:06: make one commit first). REVIEW_REQUIRED (coach): authored outcome.'}],
+        'source': 'E2AL-026 "Breaking a 1-2-2 Full Court Press": master c11-3v2 (a); b/c authored from the master at 7.4 s.',
+        'review': 'REVIEW_REQUIRED (coach)'}
+    plays = {'a': master_choice(sid, 'a', ep, 'c11-3v2', '3 v 2: make one commit, 2 v 1 (master E2AL-026)'), 'b': pb, 'c': pc}
+    return meta, plays
+
+
+SITUATIONS = [s_pnr_drop, s_blitz, s_lowman, s_help, s_closeout, s_xout, s_3v2, s_stagger, s_lowman_closeout]
 
 
 def build(only=None):

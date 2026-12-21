@@ -6865,29 +6865,155 @@
   }
  ],
  "actions": {
-  "X3": [
+  "O3": [
+   {
+    "type": "face",
+    "face": "ball",
+    "from": 0.0,
+    "to": 2.8
+   },
+   {
+    "type": "face",
+    "face": "ball",
+    "from": 2.8,
+    "to": 4.56
+   },
+   {
+    "type": "catchReady",
+    "face": "O4",
+    "from": 4.56,
+    "to": 5.64
+   },
+   {
+    "type": "face",
+    "face": "ball",
+    "from": 5.64,
+    "to": 5.86
+   },
+   {
+    "type": "face",
+    "face": "rim",
+    "from": 5.86,
+    "to": 7.48
+   },
+   {
+    "type": "face",
+    "face": "ball",
+    "from": 7.48,
+    "to": 8.372
+   }
+  ],
+  "X4": [
    {
     "type": "stance",
     "face": "ball",
     "from": 0.0,
-    "to": 2.72
+    "to": 1.04
    },
    {
-    "type": "closeout",
-    "face": "O4",
-    "from": 2.72,
-    "to": 2.8
-   },
-   {
-    "type": "closeout",
-    "face": "O4",
-    "from": 2.8,
-    "to": 3.84
+    "type": "face",
+    "face": "ball",
+    "from": 1.04,
+    "to": 2.5
    },
    {
     "type": "stance",
     "face": "ball",
-    "from": 3.84,
+    "from": 2.5,
+    "to": 2.8
+   },
+   {
+    "type": "face",
+    "face": "ball",
+    "from": 2.8,
+    "to": 4.8
+   },
+   {
+    "type": "stance",
+    "face": "ball",
+    "from": 4.8,
+    "to": 8.372
+   }
+  ],
+  "O5": [
+   {
+    "type": "face",
+    "face": "ball",
+    "from": 0.0,
+    "to": 2.8
+   },
+   {
+    "type": "face",
+    "face": "ball",
+    "from": 2.8,
+    "to": 8.372
+   }
+  ],
+  "O1": [
+   {
+    "type": "face",
+    "face": "ball",
+    "from": 0.0,
+    "to": 2.8
+   },
+   {
+    "type": "face",
+    "face": "ball",
+    "from": 2.8,
+    "to": 8.372
+   }
+  ],
+  "X5": [
+   {
+    "type": "stance",
+    "face": "ball",
+    "from": 0.0,
+    "to": 2.8
+   },
+   {
+    "type": "stance",
+    "face": "ball",
+    "from": 2.8,
+    "to": 8.372
+   }
+  ],
+  "O2": [
+   {
+    "type": "face",
+    "face": "ball",
+    "from": 0.0,
+    "to": 2.52
+   },
+   {
+    "type": "face",
+    "face": "O4",
+    "from": 2.52,
+    "to": 2.8
+   },
+   {
+    "type": "face",
+    "face": "O4",
+    "from": 2.8,
+    "to": 3.04
+   },
+   {
+    "type": "face",
+    "face": "ball",
+    "from": 3.04,
+    "to": 8.372
+   }
+  ],
+  "X1": [
+   {
+    "type": "stance",
+    "face": "ball",
+    "from": 0.0,
+    "to": 2.8
+   },
+   {
+    "type": "stance",
+    "face": "ball",
+    "from": 2.8,
     "to": 8.372
    }
   ],
@@ -6955,155 +7081,29 @@
     "to": 8.372
    }
   ],
-  "O5": [
+  "X3": [
    {
-    "type": "face",
+    "type": "stance",
     "face": "ball",
     "from": 0.0,
-    "to": 2.8
+    "to": 2.72
    },
    {
-    "type": "face",
-    "face": "ball",
-    "from": 2.8,
-    "to": 8.372
-   }
-  ],
-  "O3": [
-   {
-    "type": "face",
-    "face": "ball",
-    "from": 0.0,
-    "to": 2.8
-   },
-   {
-    "type": "face",
-    "face": "ball",
-    "from": 2.8,
-    "to": 4.56
-   },
-   {
-    "type": "catchReady",
+    "type": "closeout",
     "face": "O4",
-    "from": 4.56,
-    "to": 5.64
-   },
-   {
-    "type": "face",
-    "face": "ball",
-    "from": 5.64,
-    "to": 5.86
-   },
-   {
-    "type": "face",
-    "face": "rim",
-    "from": 5.86,
-    "to": 7.48
-   },
-   {
-    "type": "face",
-    "face": "ball",
-    "from": 7.48,
-    "to": 8.372
-   }
-  ],
-  "O2": [
-   {
-    "type": "face",
-    "face": "ball",
-    "from": 0.0,
-    "to": 2.52
-   },
-   {
-    "type": "face",
-    "face": "O4",
-    "from": 2.52,
+    "from": 2.72,
     "to": 2.8
    },
    {
-    "type": "face",
+    "type": "closeout",
     "face": "O4",
     "from": 2.8,
-    "to": 3.04
-   },
-   {
-    "type": "face",
-    "face": "ball",
-    "from": 3.04,
-    "to": 8.372
-   }
-  ],
-  "X1": [
-   {
-    "type": "stance",
-    "face": "ball",
-    "from": 0.0,
-    "to": 2.8
+    "to": 3.84
    },
    {
     "type": "stance",
     "face": "ball",
-    "from": 2.8,
-    "to": 8.372
-   }
-  ],
-  "X5": [
-   {
-    "type": "stance",
-    "face": "ball",
-    "from": 0.0,
-    "to": 2.8
-   },
-   {
-    "type": "stance",
-    "face": "ball",
-    "from": 2.8,
-    "to": 8.372
-   }
-  ],
-  "O1": [
-   {
-    "type": "face",
-    "face": "ball",
-    "from": 0.0,
-    "to": 2.8
-   },
-   {
-    "type": "face",
-    "face": "ball",
-    "from": 2.8,
-    "to": 8.372
-   }
-  ],
-  "X4": [
-   {
-    "type": "stance",
-    "face": "ball",
-    "from": 0.0,
-    "to": 1.04
-   },
-   {
-    "type": "face",
-    "face": "ball",
-    "from": 1.04,
-    "to": 2.5
-   },
-   {
-    "type": "stance",
-    "face": "ball",
-    "from": 2.5,
-    "to": 2.8
-   },
-   {
-    "type": "face",
-    "face": "ball",
-    "from": 2.8,
-    "to": 4.8
-   },
-   {
-    "type": "stance",
-    "face": "ball",
-    "from": 4.8,
+    "from": 3.84,
     "to": 8.372
    }
   ]
