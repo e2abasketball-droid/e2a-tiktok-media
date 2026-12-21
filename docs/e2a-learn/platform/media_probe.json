@@ -1,0 +1,530 @@
+{
+  "schema": "e2a.learn.media_probe/v1",
+  "generated": "2026-12-21T14:38:04+00:00",
+  "root": "/mnt/project-files/E2A_LEARN",
+  "note": "Read-only measurement; split masters read via concat: protocol, nothing joined.",
+  "episodes": [
+    {
+      "id": "E2AL-004",
+      "folder": "E2AL-004_PNR_DEFENSIVE_COVERAGES",
+      "current_version": "V7",
+      "master_in_folder": "single",
+      "master_files": [
+        "E2AL-004_Pick-and-Roll-Defensive-Coverages_16x9_1080p_master_V7.mp4"
+      ],
+      "srt_in_version": [],
+      "srt_in_root": [
+        "E2AL-004_pnr-defensive-coverages.en.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-004_thumbnail_1920x1080.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-004_description_and_chapters.md"
+      ],
+      "entrega": [
+        "ENTREGA_V7.md"
+      ],
+      "probe": {
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "duration_s": 464.83,
+        "size_bytes": 308433584,
+        "bitrate_kbps": 5308,
+        "streams": [
+          {
+            "type": "video",
+            "codec": "h264",
+            "profile": "High",
+            "width": 1920,
+            "height": 1080,
+            "pix_fmt": "yuvj420p",
+            "fps": "30/1",
+            "level": 40,
+            "bitrate_kbps": 5079
+          },
+          {
+            "type": "audio",
+            "codec": "aac",
+            "profile": "LC",
+            "sample_rate": "48000",
+            "channels": 1,
+            "bitrate_kbps": 221
+          }
+        ]
+      }
+    },
+    {
+      "id": "E2AL-009",
+      "folder": "E2AL-009_HELP_DEFENSE_ROTATIONS",
+      "current_version": "V6",
+      "master_in_folder": "single",
+      "master_files": [
+        "E2AL-009_Help-Defense-and-Rotations_16x9_1080p_master_V6.mp4"
+      ],
+      "srt_in_version": [
+        "E2AL-009_Help-Defense-and-Rotations_EN_V6.srt"
+      ],
+      "srt_in_root": [
+        "E2AL-009_Help-Defense-and-Rotations_EN.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-009_thumbnail.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-009_description_and_chapters.md",
+        "E2AL-009_description_and_chapters_V6.md"
+      ],
+      "entrega": [
+        "ENTREGA_V6.md"
+      ],
+      "probe": {
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "duration_s": 486.6,
+        "size_bytes": 326431046,
+        "bitrate_kbps": 5367,
+        "streams": [
+          {
+            "type": "video",
+            "codec": "h264",
+            "profile": "High",
+            "width": 1920,
+            "height": 1080,
+            "pix_fmt": "yuvj420p",
+            "fps": "30/1",
+            "level": 40,
+            "bitrate_kbps": 5141
+          },
+          {
+            "type": "audio",
+            "codec": "aac",
+            "profile": "LC",
+            "sample_rate": "48000",
+            "channels": 1,
+            "bitrate_kbps": 217
+          }
+        ]
+      }
+    },
+    {
+      "id": "E2AL-010",
+      "folder": "E2AL-010_221_PRESS",
+      "current_version": "V6",
+      "master_in_folder": "single",
+      "master_files": [
+        "E2AL-010_The-2-2-1-Full-Court-Press_16x9_1080p_master_V6.mp4"
+      ],
+      "srt_in_version": [
+        "E2AL-010_221-full-court-press_V6.en.srt"
+      ],
+      "srt_in_root": [
+        "E2AL-010_221-full-court-press.en.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-010_thumbnail_1920x1080.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-010_description_and_chapters.md"
+      ],
+      "entrega": [
+        "ENTREGA_V6.md"
+      ],
+      "probe": {
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "duration_s": 374.9,
+        "size_bytes": 225297193,
+        "bitrate_kbps": 4808,
+        "streams": [
+          {
+            "type": "video",
+            "codec": "h264",
+            "profile": "High",
+            "width": 1920,
+            "height": 1080,
+            "pix_fmt": "yuvj420p",
+            "fps": "30/1",
+            "level": 40,
+            "bitrate_kbps": 4576
+          },
+          {
+            "type": "audio",
+            "codec": "aac",
+            "profile": "LC",
+            "sample_rate": "48000",
+            "channels": 1,
+            "bitrate_kbps": 223
+          }
+        ]
+      }
+    },
+    {
+      "id": "E2AL-015",
+      "folder": "E2AL-015_OFF_BALL_MOVEMENT",
+      "current_version": "V3",
+      "master_in_folder": "single",
+      "master_files": [
+        "E2AL-015_The_Art_of_Off-Ball_Movement_V3.mp4"
+      ],
+      "srt_in_version": [
+        "E2AL-015_off-ball-movement.en.srt"
+      ],
+      "srt_in_root": [
+        "E2AL-015_off-ball-movement.en.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-015_thumbnail_1920x1080.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-015_description_and_chapters.md"
+      ],
+      "entrega": [
+        "ENTREGA_V3.md"
+      ],
+      "probe": {
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "duration_s": 431.23,
+        "size_bytes": 370599253,
+        "bitrate_kbps": 6875,
+        "streams": [
+          {
+            "type": "video",
+            "codec": "h264",
+            "profile": "High",
+            "width": 1920,
+            "height": 1080,
+            "pix_fmt": "yuv420p",
+            "fps": "30/1",
+            "level": 40,
+            "bitrate_kbps": 6655
+          },
+          {
+            "type": "audio",
+            "codec": "aac",
+            "profile": "LC",
+            "sample_rate": "48000",
+            "channels": 1,
+            "bitrate_kbps": 211
+          }
+        ]
+      }
+    },
+    {
+      "id": "E2AL-028",
+      "folder": "E2AL-028_POST_DEFENSE_DOUBLE_TEAMS",
+      "current_version": "V3",
+      "master_in_folder": "split",
+      "master_files": [
+        "E2AL-028_Post-Defense-and-Double-Teams_16x9_1080p_master_V3.mp4.part00",
+        "E2AL-028_Post-Defense-and-Double-Teams_16x9_1080p_master_V3.mp4.part01"
+      ],
+      "srt_in_version": [],
+      "srt_in_root": [
+        "E2AL-028_Post-Defense-and-Double-Teams_EN.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-028_thumbnail.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-028_description_and_chapters.md"
+      ],
+      "entrega": [
+        "ENTREGA.md"
+      ],
+      "probe": {
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "duration_s": 359.0,
+        "size_bytes": 324658484,
+        "bitrate_kbps": 7235,
+        "streams": [
+          {
+            "type": "video",
+            "codec": "h264",
+            "profile": "High",
+            "width": 1920,
+            "height": 1080,
+            "pix_fmt": "yuvj420p",
+            "fps": "30/1",
+            "level": 40,
+            "bitrate_kbps": 7009
+          },
+          {
+            "type": "audio",
+            "codec": "aac",
+            "profile": "LC",
+            "sample_rate": "48000",
+            "channels": 1,
+            "bitrate_kbps": 217
+          }
+        ]
+      }
+    },
+    {
+      "id": "E2AL-050",
+      "folder": "E2AL-050_HORNS_OFFENSE",
+      "current_version": "V3",
+      "master_in_folder": "split",
+      "master_files": [
+        "E2AL-050_The-Horns-Offense_16x9_1080p_master_V3.mp4.part0",
+        "E2AL-050_The-Horns-Offense_16x9_1080p_master_V3.mp4.part1"
+      ],
+      "srt_in_version": [
+        "E2AL-050_The-Horns-Offense_V3_EN.srt"
+      ],
+      "srt_in_root": [
+        "E2AL-050_horns-offense.en.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-050_thumbnail.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-050_description_and_chapters.md"
+      ],
+      "entrega": [
+        "ENTREGA_V3.md"
+      ],
+      "probe": {
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "duration_s": 407.8,
+        "size_bytes": 660865962,
+        "bitrate_kbps": 12965,
+        "streams": [
+          {
+            "type": "video",
+            "codec": "h264",
+            "profile": "High",
+            "width": 1920,
+            "height": 1080,
+            "pix_fmt": "yuvj420p",
+            "fps": "30/1",
+            "level": 40,
+            "bitrate_kbps": 12741
+          },
+          {
+            "type": "audio",
+            "codec": "aac",
+            "profile": "LC",
+            "sample_rate": "48000",
+            "channels": 1,
+            "bitrate_kbps": 215
+          }
+        ]
+      }
+    },
+    {
+      "id": "E2AL-052",
+      "folder": "E2AL-052_DEFENSIVE_REBOUNDING",
+      "current_version": "V4",
+      "master_in_folder": "split",
+      "master_files": [
+        "E2AL-052_Defensive-Rebounding_16x9_1080p_master_V4.mp4.part00",
+        "E2AL-052_Defensive-Rebounding_16x9_1080p_master_V4.mp4.part01",
+        "E2AL-052_Defensive-Rebounding_16x9_1080p_master_V4.mp4.part02"
+      ],
+      "srt_in_version": [],
+      "srt_in_root": [
+        "E2AL-052_defensive-rebounding.en.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-052_thumbnail.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-052_description_and_chapters.md"
+      ],
+      "entrega": [
+        "ENTREGA_V4.md"
+      ],
+      "probe": {
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "duration_s": 359.7,
+        "size_bytes": 560334115,
+        "bitrate_kbps": 12462,
+        "streams": [
+          {
+            "type": "video",
+            "codec": "h264",
+            "profile": "High",
+            "width": 1920,
+            "height": 1080,
+            "pix_fmt": "yuvj420p",
+            "fps": "30/1",
+            "level": 40,
+            "bitrate_kbps": 12238
+          },
+          {
+            "type": "audio",
+            "codec": "aac",
+            "profile": "LC",
+            "sample_rate": "48000",
+            "channels": 1,
+            "bitrate_kbps": 215
+          }
+        ]
+      }
+    },
+    {
+      "id": "E2AL-054",
+      "folder": "E2AL-054_FULL_COURT_MAN_PRESS",
+      "current_version": "V3",
+      "master_in_folder": "single",
+      "master_files": [
+        "E2AL-054_The-Full-Court-Man-to-Man-Press_16x9_1080p_master_V3.mp4"
+      ],
+      "srt_in_version": [
+        "E2AL-054_full-court-man-press_V3.en.srt"
+      ],
+      "srt_in_root": [
+        "E2AL-054_full-court-man-press.en.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-054_thumbnail.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-054_description_and_chapters.md"
+      ],
+      "entrega": [
+        "ENTREGA_V3.md"
+      ],
+      "probe": {
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "duration_s": 359.98,
+        "size_bytes": 378168842,
+        "bitrate_kbps": 8404,
+        "streams": [
+          {
+            "type": "video",
+            "codec": "h264",
+            "profile": "High",
+            "width": 1920,
+            "height": 1080,
+            "pix_fmt": "yuvj420p",
+            "fps": "30/1",
+            "level": 40,
+            "bitrate_kbps": 8175
+          },
+          {
+            "type": "audio",
+            "codec": "aac",
+            "profile": "LC",
+            "sample_rate": "48000",
+            "channels": 1,
+            "bitrate_kbps": 221
+          }
+        ]
+      }
+    },
+    {
+      "id": "E2AL-057",
+      "folder": "E2AL-057_2-1-2_ZONE_DEFENSE",
+      "current_version": "V3",
+      "master_in_folder": "single",
+      "master_files": [
+        "E2AL-057_The-2-1-2-Zone-Defense_16x9_1080p_master_V3.mp4"
+      ],
+      "srt_in_version": [
+        "E2AL-057_2-1-2-zone-defense_V3.en.srt"
+      ],
+      "srt_in_root": [
+        "E2AL-057_2-1-2-zone-defense.en.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-057_thumbnail_1920x1080.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-057_description_and_chapters.md"
+      ],
+      "entrega": [
+        "ENTREGA_V3.md"
+      ],
+      "probe": {
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "duration_s": 359.67,
+        "size_bytes": 511438054,
+        "bitrate_kbps": 11376,
+        "streams": [
+          {
+            "type": "video",
+            "codec": "h264",
+            "profile": "High",
+            "width": 1920,
+            "height": 1080,
+            "pix_fmt": "yuvj420p",
+            "fps": "30/1",
+            "level": 40,
+            "bitrate_kbps": 11147
+          },
+          {
+            "type": "audio",
+            "codec": "aac",
+            "profile": "LC",
+            "sample_rate": "48000",
+            "channels": 1,
+            "bitrate_kbps": 220
+          }
+        ]
+      }
+    },
+    {
+      "id": "E2AL-060",
+      "folder": "E2AL-060_SCRAM_SWITCH_MISMATCH_DEFENSE",
+      "current_version": "V4",
+      "master_in_folder": "split",
+      "master_files": [
+        "E2AL-060_The-Scram-Switch-and-Mismatch-Defense_16x9_1080p_master_V4.mp4.part00",
+        "E2AL-060_The-Scram-Switch-and-Mismatch-Defense_16x9_1080p_master_V4.mp4.part01",
+        "E2AL-060_The-Scram-Switch-and-Mismatch-Defense_16x9_1080p_master_V4.mp4.part02",
+        "E2AL-060_The-Scram-Switch-and-Mismatch-Defense_16x9_1080p_master_V4.mp4.part03"
+      ],
+      "srt_in_version": [
+        "E2AL-060_scram-switch-mismatch-defense_V4.en.srt"
+      ],
+      "srt_in_root": [
+        "E2AL-060_scram-switch-mismatch-defense.en.srt"
+      ],
+      "thumb_in_version": [],
+      "thumb_in_root": [
+        "E2AL-060_thumbnail.jpg"
+      ],
+      "chapters_file": [
+        "E2AL-060_description_and_chapters.md"
+      ],
+      "entrega": [
+        "ENTREGA_V4.md"
+      ],
+      "probe": {
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "duration_s": 439.53,
+        "size_bytes": 691238993,
+        "bitrate_kbps": 12581,
+        "streams": [
+          {
+            "type": "video",
+            "codec": "h264",
+            "profile": "High",
+            "width": 1920,
+            "height": 1080,
+            "pix_fmt": "yuvj420p",
+            "fps": "30/1",
+            "level": 40,
+            "bitrate_kbps": 12360
+          },
+          {
+            "type": "audio",
+            "codec": "aac",
+            "profile": "LC",
+            "sample_rate": "48000",
+            "channels": 1,
+            "bitrate_kbps": 212
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,344 @@
+{
+  "schema": "e2a.learn.academy/v1",
+  "levels": [
+    {
+      "id": "L1",
+      "name": "Foundation",
+      "objective": "[FIXTURE] objective of Foundation",
+      "prerequisites": [],
+      "competencies": [
+        {
+          "id": "L1-C1",
+          "name": "[FIXTURE] competency L1",
+          "description": "[FIXTURE]",
+          "concepts": [
+            "spacing-drive-kick",
+            "off-ball-cuts"
+          ]
+        }
+      ],
+      "modules": [
+        {
+          "id": "L1-M1",
+          "name": "[FIXTURE] module L1-1",
+          "lessons": [
+            "E2AL-007",
+            "E2AL-015",
+            "E2AL-N01"
+          ]
+        },
+        {
+          "id": "L1-M2",
+          "name": "[FIXTURE] module L1-2",
+          "lessons": [
+            "E2AL-016",
+            "E2AL-020"
+          ]
+        }
+      ],
+      "est_hours": 2,
+      "final_assessment": "EX-L1"
+    },
+    {
+      "id": "L2",
+      "name": "Intermediate",
+      "objective": "[FIXTURE] objective of Intermediate",
+      "prerequisites": [
+        "L1"
+      ],
+      "competencies": [
+        {
+          "id": "L2-C1",
+          "name": "[FIXTURE] competency L2",
+          "description": "[FIXTURE]",
+          "concepts": [
+            "zone-attack-principles",
+            "pnr-coverages"
+          ]
+        }
+      ],
+      "modules": [
+        {
+          "id": "L2-M1",
+          "name": "[FIXTURE] module L2-1",
+          "lessons": [
+            "E2AL-001",
+            "E2AL-004"
+          ]
+        },
+        {
+          "id": "L2-M2",
+          "name": "[FIXTURE] module L2-2",
+          "lessons": [
+            "E2AL-009",
+            "E2AL-047"
+          ]
+        }
+      ],
+      "est_hours": 2,
+      "final_assessment": "EX-L2"
+    },
+    {
+      "id": "L3",
+      "name": "Advanced",
+      "objective": "[FIXTURE] objective of Advanced",
+      "prerequisites": [
+        "L2"
+      ],
+      "competencies": [
+        {
+          "id": "L3-C1",
+          "name": "[FIXTURE] competency L3",
+          "description": "[FIXTURE]",
+          "concepts": [
+            "spain-pnr",
+            "horns"
+          ]
+        }
+      ],
+      "modules": [
+        {
+          "id": "L3-M1",
+          "name": "[FIXTURE] module L3-1",
+          "lessons": [
+            "E2AL-003",
+            "E2AL-044"
+          ]
+        },
+        {
+          "id": "L3-M2",
+          "name": "[FIXTURE] module L3-2",
+          "lessons": [
+            "E2AL-050"
+          ]
+        }
+      ],
+      "est_hours": 2,
+      "final_assessment": "EX-L3"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "E2AL-007",
+      "level": "L1",
+      "category": "C",
+      "module": "L1-M1",
+      "prerequisites": [],
+      "concepts": [
+        "spacing-drive-kick"
+      ],
+      "competencies": [
+        "L1-C1"
+      ],
+      "objectives": [
+        "[FIXTURE] objective"
+      ],
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-015",
+      "level": "L1",
+      "category": "B",
+      "module": "L1-M1",
+      "prerequisites": [
+        "E2AL-007"
+      ],
+      "concepts": [
+        "spacing-drive-kick"
+      ],
+      "competencies": [
+        "L1-C1"
+      ],
+      "objectives": [
+        "[FIXTURE] objective"
+      ],
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-016",
+      "level": "L1",
+      "category": "D",
+      "module": "L1-M2",
+      "prerequisites": [
+        "E2AL-015"
+      ],
+      "concepts": [
+        "spacing-drive-kick"
+      ],
+      "competencies": [
+        "L1-C1"
+      ],
+      "objectives": [
+        "[FIXTURE] objective"
+      ],
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-020",
+      "level": "L1",
+      "category": "B",
+      "module": "L1-M2",
+      "prerequisites": [
+        "E2AL-016"
+      ],
+      "concepts": [
+        "spacing-drive-kick"
+      ],
+      "competencies": [
+        "L1-C1"
+      ],
+      "objectives": [
+        "[FIXTURE] objective"
+      ],
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-001",
+      "level": "L2",
+      "category": "C",
+      "module": "L2-M1",
+      "prerequisites": [],
+      "concepts": [
+        "zone-attack-principles"
+      ],
+      "competencies": [
+        "L2-C1"
+      ],
+      "objectives": [
+        "[FIXTURE] objective"
+      ],
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-004",
+      "level": "L2",
+      "category": "E",
+      "module": "L2-M1",
+      "prerequisites": [
+        "E2AL-001"
+      ],
+      "concepts": [
+        "zone-attack-principles"
+      ],
+      "competencies": [
+        "L2-C1"
+      ],
+      "objectives": [
+        "[FIXTURE] objective"
+      ],
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-009",
+      "level": "L2",
+      "category": "E",
+      "module": "L2-M2",
+      "prerequisites": [
+        "E2AL-004"
+      ],
+      "concepts": [
+        "zone-attack-principles"
+      ],
+      "competencies": [
+        "L2-C1"
+      ],
+      "objectives": [
+        "[FIXTURE] objective"
+      ],
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-047",
+      "level": "L2",
+      "category": "C",
+      "module": "L2-M2",
+      "prerequisites": [
+        "E2AL-009"
+      ],
+      "concepts": [
+        "zone-attack-principles"
+      ],
+      "competencies": [
+        "L2-C1"
+      ],
+      "objectives": [
+        "[FIXTURE] objective"
+      ],
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-003",
+      "level": "L3",
+      "category": "C",
+      "module": "L3-M1",
+      "prerequisites": [],
+      "concepts": [
+        "spain-pnr"
+      ],
+      "competencies": [
+        "L3-C1"
+      ],
+      "objectives": [
+        "[FIXTURE] objective"
+      ],
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-044",
+      "level": "L3",
+      "category": "E",
+      "module": "L3-M1",
+      "prerequisites": [
+        "E2AL-003"
+      ],
+      "concepts": [
+        "spain-pnr"
+      ],
+      "competencies": [
+        "L3-C1"
+      ],
+      "objectives": [
+        "[FIXTURE] objective"
+      ],
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-050",
+      "level": "L3",
+      "category": "C",
+      "module": "L3-M2",
+      "prerequisites": [
+        "E2AL-044"
+      ],
+      "concepts": [
+        "spain-pnr"
+      ],
+      "competencies": [
+        "L3-C1"
+      ],
+      "objectives": [
+        "[FIXTURE] objective"
+      ],
+      "status": "MASTER"
+    },
+    {
+      "id": "E2AL-N01",
+      "title": "[FIXTURE] Planned lesson",
+      "level": "L1",
+      "category": "A",
+      "module": "L1-M1",
+      "prerequisites": [],
+      "concepts": [],
+      "competencies": [],
+      "objectives": [],
+      "status": "PLANNED"
+    }
+  ],
+  "gaps": [
+    {
+      "level": "L1",
+      "topic": "[FIXTURE]",
+      "why": "[FIXTURE]"
+    }
+  ]
+}

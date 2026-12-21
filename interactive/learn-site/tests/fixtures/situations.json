@@ -1,0 +1,104 @@
+{
+  "schema": "e2a.learn.situation/v1",
+  "situations": [
+    {
+      "id": "S-L1-1",
+      "title": "[FIXTURE] situation L1",
+      "level": "L1",
+      "concepts": [
+        "spacing-drive-kick"
+      ],
+      "lessons": [
+        "E2AL-007"
+      ],
+      "play": "fixture-play",
+      "pause_t": 2.0,
+      "prompt": "[FIXTURE] What is the best read?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Best",
+          "outcome_play": "x",
+          "result": "open shot",
+          "why": "x",
+          "quality": "best"
+        },
+        {
+          "id": "b",
+          "label": "Poor",
+          "outcome_play": "y",
+          "result": "turnover",
+          "why": "y",
+          "quality": "poor"
+        }
+      ],
+      "source": "[FIXTURE]"
+    },
+    {
+      "id": "S-L2-1",
+      "title": "[FIXTURE] situation L2",
+      "level": "L2",
+      "concepts": [
+        "zone-attack-principles"
+      ],
+      "lessons": [
+        "E2AL-001"
+      ],
+      "play": "fixture-play",
+      "pause_t": 2.0,
+      "prompt": "[FIXTURE] What is the best read?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Best",
+          "outcome_play": "x",
+          "result": "open shot",
+          "why": "x",
+          "quality": "best"
+        },
+        {
+          "id": "b",
+          "label": "Poor",
+          "outcome_play": "y",
+          "result": "turnover",
+          "why": "y",
+          "quality": "poor"
+        }
+      ],
+      "source": "[FIXTURE]"
+    },
+    {
+      "id": "S-L3-1",
+      "title": "[FIXTURE] situation L3",
+      "level": "L3",
+      "concepts": [
+        "spain-pnr"
+      ],
+      "lessons": [
+        "E2AL-003"
+      ],
+      "play": "fixture-play",
+      "pause_t": 2.0,
+      "prompt": "[FIXTURE] What is the best read?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Best",
+          "outcome_play": "x",
+          "result": "open shot",
+          "why": "x",
+          "quality": "best"
+        },
+        {
+          "id": "b",
+          "label": "Poor",
+          "outcome_play": "y",
+          "result": "turnover",
+          "why": "y",
+          "quality": "poor"
+        }
+      ],
+      "source": "[FIXTURE]"
+    }
+  ]
+}
