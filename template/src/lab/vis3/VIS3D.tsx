@@ -21,7 +21,9 @@ import {SP, contours, spaceField, useful} from './space.ts';
 import type {SpotTarget} from './layers.ts';
 import {cutSpace, gaugeTrack, influenceCones, mismatches, spotlightAt, vis3StateAt, vis3Timeline, wedgePhase} from './layers.ts';
 import type {LabelItem} from '../vi/labelLayout.ts';
-import {layoutVis3Labels, vis3LabelPrio} from './labels.ts';
+import {layoutVis3Labels, layoutVis3LabelsNear, vis3LabelPrio} from './labels.ts';
+import type {HoldOpts} from './hold.ts';
+import {heldGroup, heldStateAt, holdTrack} from './hold.ts';
 
 export type Vis3Layer = 'space' | 'spotlight' | 'superiority' | 'mismatch' | 'gauge' | 'wedge' | 'cones' | 'cut' | 'error' | 'window';
 export type Vis3Variant = 'A' | 'B' | 'C' | 'D';
@@ -35,14 +37,21 @@ export type VIS3DProps = {play: Play; pt: number; layers: Vis3Layer[];
   /** vis3int (opt-in, needs cam): screen-space de-overlap of the floor labels (vi/labelLayout.ts). Absent = off = as before. */
   deoverlap?: boolean;
   /** vis3int (opt-in, with deoverlap): every player's standing body is an obstacle, labels slide off the bodies. */
-  avoidPlayers?: boolean};
+  avoidPlayers?: boolean;
+  /** vis3polish (opt-in, with deoverlap): no room below -> nearest free side slot before going up (labels.ts deoverlapNear). */
+  nearLabels?: boolean;
+  /** vis3polish (opt-in): minimum hold / hysteresis of the superiority group (hold.ts). true = defaults. Absent = as before. */
+  supHold?: boolean | HoldOpts;
+  /** vis3polish (opt-in): global opacity multiplier 0..1 of the whole layer (cross-fade at a shot.vis3 change). Absent = 1. */
+  fade?: number};
 
 export const C3 = {gold: '#E8C25A', deepGold: '#C9A24D', white: '#FFFFFF', navy: '#0B1C3D', red: '#E5483A'};
 let K = 1;
+let FADE = 1; // vis3polish: layer opacity multiplier (1 = unchanged output)
 const clamp = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const smooth = (a: number, b: number, x: number) => { const u = clamp((x - a) / (b - a)); return u * u * (3 - 2 * u); };
-const mat = (color: string, opacity: number, map?: THREE.Texture, additive = false) => new THREE.MeshBasicMaterial({color, ...(map ? {map} : {}), transparent: true,
-  opacity: clamp(opacity), depthWrite: false, toneMapped: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
+const mat = (color: string, opacity: number, map?: THREE.Texture, additive = false, fade = FADE) => new THREE.MeshBasicMaterial({color, ...(map ? {map} : {}), transparent: true,
+  opacity: clamp(opacity * fade), depthWrite: false, toneMapped: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
   ...(additive ? {blending: THREE.AdditiveBlending} : {})});
 const geo = (pos: number[], idx: number[]) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); return g; };
 
@@ -133,16 +142,18 @@ const usefulW = (f: SpaceField, i: number) => {
 
 // ---------------------------------------------------------------- label (navy plate + white/gold text, clamped on screen)
 let CL: {pr: Projector; safe: SafeRect} | null = null;
-type LabelProps = {c: V2; text: string; yaw: number; color: string; a: number; size?: number; z?: number; plate?: boolean; plateColor?: string; noClamp?: boolean};
+type LabelProps = {c: V2; text: string; yaw: number; color: string; a: number; size?: number; z?: number; plate?: boolean; plateColor?: string; noClamp?: boolean;
+  /** vis3polish: scale / fade captured when the label was pushed (Label renders after its parent; two VIS3D can co-exist) */ k?: number; f?: number};
 /** floor half-extents of a label (same box as the plate drawn by <Label/>) */
 const labelBox = (text: string, s0: number) => { const size = s0 * K, t = textTex(text, '#FFFFFF', false); return {hw: (size * t.aspect * 0.98 + 0.22) / 2, hh: (size * 1.25) / 2}; };
-const Label: React.FC<LabelProps> = ({c: c0, text, yaw, color, a, size: s0 = 0.5, z = 0.02, plate = true, plateColor = C3.navy, noClamp}) => {
-  const size = s0 * K, {right, up} = yawAxes(yaw), t = textTex(text, color, false);
+const Label: React.FC<LabelProps> = ({c: c0, text, yaw, color, a, size: s0 = 0.5, z = 0.02, plate = true, plateColor = C3.navy, noClamp, k, f}) => {
+  const ff = f ?? FADE;
+  const size = s0 * (k ?? K), {right, up} = yawAxes(yaw), t = textTex(text, color, false);
   const c: V2 = CL && !noClamp ? clampFloorLabel(CL.pr, c0, right as V2, up as V2, (size * t.aspect * 0.98 + 0.22) / 2, (size * 1.25) / 2, z, CL.safe) : c0;
   return (
     <group>
-      {plate && <mesh geometry={floorQuad(c, right, up, size * t.aspect * 0.98 + 0.22, size * 1.25, z)} material={mat(plateColor, (plateColor === C3.navy ? 0.74 : 0.9) * a)} renderOrder={5} />}
-      <mesh geometry={floorQuad(c, right, up, size * t.aspect * 0.9, size * 0.9, z + 0.001)} material={mat('#FFFFFF', a, t.tex)} renderOrder={6} />
+      {plate && <mesh geometry={floorQuad(c, right, up, size * t.aspect * 0.98 + 0.22, size * 1.25, z)} material={mat(plateColor, (plateColor === C3.navy ? 0.74 : 0.9) * a, undefined, false, ff)} renderOrder={5} />}
+      <mesh geometry={floorQuad(c, right, up, size * t.aspect * 0.9, size * 0.9, z + 0.001)} material={mat('#FFFFFF', a, t.tex, false, ff)} renderOrder={6} />
     </group>
   );
 };
@@ -150,26 +161,29 @@ const Label: React.FC<LabelProps> = ({c: c0, text, yaw, color, a, size: s0 = 0.5
 // ---------------------------------------------------------------- spotlight shader (floor dim with a soft hole)
 const spotMat = (c: V2, r0: number, r1: number, a: number, col = C3.navy) => new THREE.ShaderMaterial({
   transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1,
-  uniforms: {uc: {value: new THREE.Vector2(c[0], -c[1])}, r0: {value: r0}, r1: {value: r1}, ua: {value: a}, col: {value: new THREE.Color(col)}},
+  uniforms: {uc: {value: new THREE.Vector2(c[0], -c[1])}, r0: {value: r0}, r1: {value: r1}, ua: {value: a * FADE}, col: {value: new THREE.Color(col)}},
   vertexShader: 'varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
   fragmentShader: 'uniform vec2 uc; uniform float r0; uniform float r1; uniform float ua; uniform vec3 col; varying vec3 vW; void main(){ float d = distance(vW.xz, uc); gl_FragColor = vec4(col, ua * smoothstep(r0, r1, d)); }',
 });
 /** vertical light shaft (open cone), alpha fading with height: cinematic "follow spot" (variant C) */
 const shaftMat = (a: number) => new THREE.ShaderMaterial({
   transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
-  uniforms: {ua: {value: a}, col: {value: new THREE.Color('#FFF1C9')}},
+  uniforms: {ua: {value: a * FADE}, col: {value: new THREE.Color('#FFF1C9')}},
   vertexShader: 'varying float vh; void main(){ vh = uv.y; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
   fragmentShader: 'uniform float ua; uniform vec3 col; varying float vh; void main(){ gl_FragColor = vec4(col * ua * (1.0 - vh) * (1.0 - vh), 1.0); }',
 });
 
 const WORD: Record<string, string> = {'help-late': 'HELP LATE', 'too-deep': 'TOO DEEP'};
 
-export const VIS3D: React.FC<VIS3DProps> = ({play, pt, layers: layers0, variant = {}, yaw = 0, scale = 1, cam, viewW = 1080, viewH = 1920, safe, spot, pair, focus, labels = true, deoverlap = false, avoidPlayers = false}) => {
+export const VIS3D: React.FC<VIS3DProps> = ({play, pt, layers: layers0, variant = {}, yaw = 0, scale = 1, cam, viewW = 1080, viewH = 1920, safe, spot, pair, focus, labels = true, deoverlap = false, avoidPlayers = false, nearLabels = false, supHold, fade}) => {
   K = scale;
+  FADE = fade === undefined ? 1 : clamp(fade);
   const layers = layers0.slice(0, 2); // owner rule: max 2 tactical overlays at once
   CL = cam ? {pr: makeProjector(cam, viewW, viewH), safe: safe ?? (viewW === 1080 && viewH === 1920 ? SAFE_9x16 : {left: viewW * 0.05, top: viewH * 0.06, right: viewW * 0.95, bottom: viewH * 0.9})} : null;
   const t = clamp(pt, 0, play.duration);
   const tl = React.useMemo(() => vis3Timeline(play, 15), [play]);
+  const holdKey = supHold ? JSON.stringify(supHold === true ? {} : supHold) : '';
+  const supHeld = React.useMemo(() => (holdKey ? holdTrack(tl.tracks.sup ?? [], tl.hz, JSON.parse(holdKey) as HoldOpts) : null), [tl, holdKey]);
   const s = viState(play, t);
   const P = (id: string) => s.pos[id];
   const keep = (id: string) => !focus || focus.includes(id);
@@ -180,7 +194,7 @@ export const VIS3D: React.FC<VIS3DProps> = ({play, pt, layers: layers0, variant 
   const lbl = labels;
   // labels are pushed in place (same tree order as before) and recorded for the optional de-overlap pass at the end
   const labelSlots: {i: number; node: React.ReactElement<LabelProps>}[] = [];
-  const pushLabel = (node: React.ReactElement<LabelProps>) => { labelSlots.push({i: els.length, node}); els.push(node); };
+  const pushLabel = (node0: React.ReactElement<LabelProps>) => { const node = React.cloneElement(node0, {k: K, f: FADE}); labelSlots.push({i: els.length, node}); els.push(node); };
 
   // ================= open-space map
   if (layers.includes('space')) {
@@ -232,10 +246,16 @@ export const VIS3D: React.FC<VIS3DProps> = ({play, pt, layers: layers0, variant 
 
   // ================= numerical superiority bubble
   if (layers.includes('superiority')) {
-    const st = vis3StateAt(tl, 'sup', t, 0.3, 0.35);
-    const lab = st.state ?? st.last;
+    let st: {state: string | null; alpha: number; last: string | null} = vis3StateAt(tl, 'sup', t, 0.3, 0.35);
+    let lab = st.state ?? st.last;
     const tk = tl.ticks[Math.round(t * tl.hz)] ?? tl.ticks[tl.n - 1];
-    const sup = tk.sup ?? tl.ticks.slice(0, Math.round(t * tl.hz)).reverse().find((x) => x.sup)?.sup;
+    let sup = tk.sup ?? tl.ticks.slice(0, Math.round(t * tl.hz)).reverse().find((x) => x.sup)?.sup;
+    let la = 1; // label alpha factor (vis3polish: dims, never to 0, while the held group changes its label)
+    if (supHeld) {
+      const hs = heldStateAt(supHeld, tl.hz, t, 0.3, 0.35);
+      st = hs; lab = hs.state ?? hs.last; la = 0.35 + 0.65 * hs.swapAlpha;
+      sup = heldGroup(tl.ticks.map((x) => x.sup), lab, Math.max(0, Math.min(tl.n - 1, Math.round(t * tl.hz)))) ?? undefined;
+    }
     if (lab && st.alpha > 0.01 && sup) {
       const a = st.alpha, att = sup.att.map(P), def = sup.def.map(P);
       const cA: V2 = [att.reduce((u, q) => u + q[0], 0) / att.length, att.reduce((u, q) => u + q[1], 0) / att.length];
@@ -245,18 +265,18 @@ export const VIS3D: React.FC<VIS3DProps> = ({play, pt, layers: layers0, variant 
         const h = padded([...att, ...def], 0.8);
         els.push(<mesh key="sup:fill" geometry={poly(h, 0.006)} material={mat(C3.gold, 0.16 * a)} renderOrder={1} />);
         els.push(<mesh key="sup:edge" geometry={segs(h.map((q, i) => [q, h[(i + 1) % h.length]] as [V2, V2]), 0.06, 0.008)} material={mat(C3.gold, 0.85 * a)} renderOrder={2} />);
-        if (lbl) pushLabel(<Label key="sup:l" c={toCam(cA, 1.6)} text={txt} yaw={yaw} color={C3.gold} a={a} size={0.8} />);
+        if (lbl) pushLabel(<Label key="sup:l" c={toCam(cA, 1.6)} text={txt} yaw={yaw} color={C3.gold} a={a * la} size={0.8} />);
       } else if (va === 'B') {
         for (let i = 0; i < att.length; i++) for (let j = i + 1; j < att.length; j++)
           els.push(<mesh key={`sup:link:${sup.att[i]}-${sup.att[j]}`} geometry={strip(att[i], att[j], 0.1, 0.009, 0, 0, 0.6, 0.6)} material={mat(C3.gold, 0.9 * a)} renderOrder={2} />);
         sup.att.forEach((o) => els.push(<mesh key={`sup:o:${o}`} geometry={ring(P(o), 0.55, 0.08, 0.01)} material={mat(C3.gold, 0.95 * a)} renderOrder={2} />));
         sup.def.forEach((d) => els.push(<mesh key={`sup:d:${d}`} geometry={ring(P(d), 0.55, 0.05, 0.01, 12)} material={mat(C3.white, 0.75 * a)} renderOrder={2} />));
-        if (lbl) pushLabel(<Label key="sup:l" c={toCam(cA, 1.6)} text={txt} yaw={yaw} color={C3.gold} a={a} size={0.62} />);
+        if (lbl) pushLabel(<Label key="sup:l" c={toCam(cA, 1.6)} text={txt} yaw={yaw} color={C3.gold} a={a * la} size={0.62} />);
       } else {
         // C: rings only + a big floor numeral without a plate
         sup.att.forEach((o) => els.push(<mesh key={`sup:o:${o}`} geometry={disc(P(o), 0.6, 0.007)} material={mat(C3.gold, 0.35 * a)} renderOrder={1} />));
         sup.def.forEach((d) => els.push(<mesh key={`sup:d:${d}`} geometry={ring(P(d), 0.6, 0.05, 0.01, 12)} material={mat(C3.white, 0.7 * a)} renderOrder={2} />));
-        if (lbl) pushLabel(<Label key="sup:l" c={toCam(cA, 1.9)} text={txt} yaw={yaw} color={C3.gold} a={a} size={1.25} plate={false} />);
+        if (lbl) pushLabel(<Label key="sup:l" c={toCam(cA, 1.9)} text={txt} yaw={yaw} color={C3.gold} a={a * la} size={1.25} plate={false} />);
       }
     }
   }
@@ -394,7 +414,7 @@ export const VIS3D: React.FC<VIS3DProps> = ({play, pt, layers: layers0, variant 
     const {right: rr, up: uu} = yawAxes(yaw);
     const items: LabelItem[] = labelSlots.map(({node}) => ({key: String(node.key), c: node.props.c, right: rr as V2, up: uu as V2,
       ...labelBox(node.props.text, node.props.size ?? 0.5), z: node.props.z ?? 0.02, prio: vis3LabelPrio(String(node.key), layers)}));
-    const pos = layoutVis3Labels(CL.pr, items, CL.safe, avoidPlayers ? {bodies: s.off.concat(s.def).map(P)} : {});
+    const pos = (nearLabels ? layoutVis3LabelsNear : layoutVis3Labels)(CL.pr, items, CL.safe, avoidPlayers ? {bodies: s.off.concat(s.def).map(P)} : {});
     for (const sl of labelSlots) els[sl.i] = React.cloneElement(sl.node, {c: pos[String(sl.node.key)] ?? sl.node.props.c, noClamp: true});
   }
 

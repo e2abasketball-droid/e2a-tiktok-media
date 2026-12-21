@@ -112,3 +112,40 @@ change (or keep the previous layer inside the budget) and a minimum hold for sup
 avoidPlayers on the 3v2 still (f135): the label leaves the defender's legs but takes the "push up" branch of labelLayout (no room
 below) and lands ~600 px higher, next to the shooter ring: readable, but a discrete branch (inherited from VI labelLayout).
 Showroom: `SHOWROOM/S2/B_vis3int/` (mp4, contact, label before/after, f160-179 strip, parity jpg, qc2 report, HELP LATE diff).
+
+## Wave 3 `vis3polish` (branch `lab/vis3polish`, 2026-12-21) — fixes of the wave-2 demo QC defects
+All opt-in (absent = byte-identical pixels, proven below). `shot.vis3` gains:
+```json
+"vis3": {"layers": ["superiority"], "look": {"superiority": "B"}, "deoverlap": true, "avoidPlayers": true,
+         "xfade": 0.4, "supHold": true, "nearLabels": true}
+```
+| Defect (wave 2) | Fix | Files |
+|---|---|---|
+| (a) POP at 3.8 s: the open-space layer vanished in one frame when `shot.vis3` changed at a cut | `xfade` (s, on the incoming or outgoing shot): layers only in the previous shot fade out, new ones fade in, layers kept with the same look/scale stay at full opacity; **sequential** (out, then in) when the sum would exceed the 2-overlay rule with the live VI layers; other play (real scene cut) = hard switch. VIS3D `fade` prop = opacity multiplier (module `FADE`, like `K`; labels capture `k`/`f` when pushed so two VIS3D instances can co-exist) | `budget.ts vis3XfadeAt`, `VIS3D.tsx`, `t3d/Tactical3D.tsx` |
+| (b) superiority FLICKER f165-177: stable track 3v2 → 3v1 (0.4 s) → 3v2, the fade restarted at each change and X5's ring followed the raw tick | `supHold` (true or `{hold, swap}`, default 0.8 s / 0.5 s): min hold before any change, a different group must persist `swap` s to replace a shown one; geometry alpha continuous across group changes, label dims to 35 % (never 0) for 0.3 s; rings drawn from the latest raw group with the HELD label | `hold.ts`, `VIS3D.tsx` |
+| (c) no room below → label pushed ~600 px up (labelLayout push-up branch) | `nearLabels`: if the push-down fits, exactly the base result; else a grid search (8 px) inside the safe area, hard = other labels, soft = bodies (2·√px² over the upper 60 % of a body, 0.5·√px² over the whole body; a floor label under shins/feet reads), small fixed left lean (0.2 px/px) to break the exact left/right tie, then a **soft-min** blend (τ 40 px) so the label slides between near-equal slots instead of flipping | `labels.ts deoverlapNear / layoutVis3LabelsNear / labelTorsoOverlap / labelDisplacement` |
+| (d) black-frame race in VIGallery, Course3D, AnimLab, ChoreoLab (Probe.useAssets: setLogo + continueRender in one tick) | they now import `lab/stable/useAssetsCommitted` (`as useAssets`; release after the commit). Pixels unchanged (only readiness timing). Not changed: `EXP11`, `Real3D` (wave-2 Lab comps, other owners) and Tactical3D's own `useLogo` (same pattern, production comp) | `lab/vi/VILab3D.tsx`, `course3d/Course3D.tsx`, `t3d/AnimLab.tsx`, `t3d/ChoreoLab.tsx` |
+
+Engine files touched (opt-in / no pixel change): `t3d/Tactical3D.tsx` (shot.vis3 `xfade`, `supHold`, `nearLabels` pass-through;
+the single-instance branch is the same JSX through `vis3One`), `course3d/Course3D.tsx`, `t3d/AnimLab.tsx`, `t3d/ChoreoLab.tsx`
+(hook import only). `vi/labelLayout.ts` NOT touched (VI unchanged).
+
+**Pixel parity (unflagged)**: bundle before (stash) vs after, `IntegDemo` stills: vis3int props (shot.vis3 without the new flags)
+f45 / f116 / f135 and integ3 props (shot.vi only) f45 → md5 identical for all 4, max abs diff 0 (integ3 f45 md5 `c12d56e2…`, the
+same as wave 2).
+
+Measure tool: `node --experimental-strip-types scripts/lab/vis3-label-track.mts PROPS.json [OUT.json]` = per-frame superiority
+label position, displacement from its (clamped) anchor and frame jump, base vs near, computed with the engine math (no render;
+label width estimated). Demo: `python3 -I tools/lab/integ/gen_vis3int_props.py OUT --polish` → `OUT/vis3polish.props.json`.
+
+Tests: `node --experimental-strip-types src/lab/vis3/vis3polish.test.mts` (17) + vis3 25 + vis3int 10 + VI 21/22 + project3d 6; `tsc` 0.
+
+Demo results (one render, 180 f, concurrency 2 under the lock), before = wave-2 mp4: overlay_flicker gold ROI 0,650,700,1050
+dropouts 1 → 0, gated jumps 10 → 5 (3 pre-existing f44-49 + f122/123 = the cross-fade itself); ROI 150,650,650,900 dropouts 1 → 0,
+gated 7 → 1; max 1-frame gold-coverage drop at the cut (f105-125) 78 % / 90 % → 16 % / 21 %; superiority changes/dips 4/2 → 2/0;
+label max displacement 1130 → 10 px, max frame jump 270 → 5 px (engine math, width estimated); qc2 `--visual-qa` HEURISTIC 36 → 35
+(visual_qa 20 → 19; the f170-175 superiority dropouts are gone); floor-flicker 0/0. Showroom `SHOWROOM/S2/B_vis3polish/` (mp4,
+contact, 3 before/after strips, parity jpg, label track, qc2 reports, README with the table).
+Limitations: the near fallback lets a floor label sit under shins/feet (by design) and leans left on an exact tie; its soft-min can
+briefly slide a label across a body when two slots swap (walker test: max jump 84 px vs 258 px for the base push-up). The race fix
+(d) is proven by the static probe + the wave-2 hook probe (7-9 → 0 ready-while-empty), not by rendering the four galleries.

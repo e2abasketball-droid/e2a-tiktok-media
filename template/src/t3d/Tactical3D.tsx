@@ -18,7 +18,7 @@ import type {VILayer, VI3DProps} from '../lab/vi/VI3D';
 import {VIS3D} from '../lab/vis3/VIS3D';
 import type {Vis3Layer, Vis3Variant} from '../lab/vis3/VIS3D';
 import type {SpotTarget} from '../lab/vis3/layers.ts';
-import {viLiveCount, vis3Allowed} from '../lab/vis3/budget.ts';
+import {viLiveCount, vis3Allowed, vis3XfadeAt} from '../lab/vis3/budget.ts';
 import type {PlayWithActions} from './rig.ts';
 import {Scene3D} from './Scene';
 import type {AthleteRenderer} from './realism-v3/index.ts';
@@ -139,7 +139,14 @@ export type Shot3 = {
    *  its live layers, vis3 gets the rest so the total stays <= 2 (src/lab/vis3/budget.ts). Shots without `vis3` render exactly
    *  as before. */
   vis3?: {layers: Vis3Layer[]; look?: Partial<Record<Vis3Layer, Vis3Variant>>; budget?: number; yaw?: number; scale?: number;
-    spot?: SpotTarget; pair?: [string, string]; focus?: string[]; labels?: boolean; deoverlap?: boolean; avoidPlayers?: boolean};
+    spot?: SpotTarget; pair?: [string, string]; focus?: string[]; labels?: boolean; deoverlap?: boolean; avoidPlayers?: boolean;
+    /** 2026-12-21 Lab S2 wave 3 vis3polish (opt-in, pass-through to VIS3D): superiority min hold (lab/vis3/hold.ts) and
+     *  near-anchor label fallback (lab/vis3/labels.ts deoverlapNear). Absent = off. */
+    supHold?: boolean | {hold?: number; swap?: number}; nearLabels?: boolean;
+    /** vis3polish (opt-in): seconds of cross-fade when shot.vis3 changes at a cut (set on the incoming OR outgoing shot): the
+     *  previous shot's vis3 layers fade out and these fade in (same play only; sequential out -> in when both together would
+     *  exceed the 2-overlay budget). Absent = hard switch, as before. */
+    xfade?: number};
 };
 export type Episode3 = {
   id: string;
@@ -387,13 +394,24 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
   // 2026-12-21 Lab S2 vis3int (opt-in): shot.vis3 = vis3 layers in their own keyed subtree, within the combined budget with
   // shot.vi (total <= 2). No shot.vis3 = nothing rendered (null child, as before).
   const vis3Layers = shot.vis3 ? vis3Allowed(shot.vis3.layers, shot.vis3.budget, viLiveCount(play, shot.vi, pt)) : [];
-  const vis3For = (c: typeof cam, w: number, h: number) => shot.vis3 && vis3Layers.length ? (
-    <group key={`vis3:${shot.id}`}>
-      <VIS3D play={play} pt={pt} layers={vis3Layers} variant={shot.vis3.look} scale={shot.vis3.scale} spot={shot.vis3.spot} pair={shot.vis3.pair}
-        focus={shot.vis3.focus} labels={shot.vis3.labels} deoverlap={shot.vis3.deoverlap} avoidPlayers={shot.vis3.avoidPlayers}
-        yaw={shot.vis3.yaw ?? (Math.atan2(-(c.pos[0] - c.target[0]), c.pos[1] - c.target[1]) * 180) / Math.PI} cam={c} viewW={w} viewH={h} />
+  // 2026-12-21 Lab S2 wave 3 vis3polish (opt-in): vis3.xfade on this or the previous shot = cross-fade of the vis3 layers at the cut
+  const prevL = laid[laid.indexOf(cur) - 1];
+  const vx = (shot.vis3?.xfade || prevL?.shot.vis3?.xfade) ? vis3XfadeAt(prevL && {id: prevL.shot.id, play: prevL.shot.play, vis3: prevL.shot.vis3},
+    {id: shot.id, play: shot.play, vis3: shot.vis3}, lt, viLiveCount(play, shot.vi, pt)) : null;
+  const vis3One = (v3: NonNullable<Shot3['vis3']>, ls: Vis3Layer[], key: string, c: typeof cam, w: number, h: number, fade?: number) => (
+    <group key={key}>
+      <VIS3D play={play} pt={pt} layers={ls} variant={v3.look} scale={v3.scale} spot={v3.spot} pair={v3.pair}
+        focus={v3.focus} labels={v3.labels} deoverlap={v3.deoverlap} avoidPlayers={v3.avoidPlayers} supHold={v3.supHold} nearLabels={v3.nearLabels} fade={fade}
+        yaw={v3.yaw ?? (Math.atan2(-(c.pos[0] - c.target[0]), c.pos[1] - c.target[1]) * 180) / Math.PI} cam={c} viewW={w} viewH={h} />
     </group>
-  ) : null;
+  );
+  const vis3For = (c: typeof cam, w: number, h: number) => vx && prevL ? (
+    <>
+      {vx.prevOnly.length > 0 && vx.outA > 0.001 && vis3One(prevL.shot.vis3!, vx.prevOnly as Vis3Layer[], `vis3:${prevL.shot.id}:out`, c, w, h, vx.outA)}
+      {vx.shared.length > 0 && shot.vis3 && vis3One(shot.vis3, vx.shared as Vis3Layer[], `vis3:${shot.id}:keep`, c, w, h)}
+      {vx.curOnly.length > 0 && shot.vis3 && vx.inA > 0.001 && vis3One(shot.vis3, vx.curOnly as Vis3Layer[], `vis3:${shot.id}`, c, w, h, vx.inA)}
+    </>
+  ) : shot.vis3 && vis3Layers.length ? vis3One(shot.vis3, vis3Layers, `vis3:${shot.id}`, c, w, h) : null;
   const freezeOn = scr.some((s) => s.type === 'freeze' || s.type === 'grade');
   const fx = sceneFx(scr as unknown as {type: string; age: number; dur: number; amount?: number; dir?: number}[]);
   const subHide = (ep.subtitleHide ?? []).map(([a, b]) => [T(a), T(b)] as [number, number]);

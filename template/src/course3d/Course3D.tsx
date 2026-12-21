@@ -9,7 +9,8 @@ import type {PlayWithActions} from '../t3d/rig.ts';
 import {Scene3D} from '../t3d/Scene';
 import {camera3At} from '../t3d/camera3d.ts';
 import type {CamKey3} from '../t3d/camera3d.ts';
-import {useAssets} from '../t3d/Probe';
+// vis3polish (Lab, 2026-12-21): race-free asset hook (release after commit), pixels unchanged; see lab/stable/useAssetsCommitted.ts
+import {useAssetsCommitted as useAssets} from '../lab/stable/useAssetsCommitted';
 import '../theme';
 
 export type Course3DProps = {play: PlayWithActions; from: number; to: number; cam?: CamKey3[]; mirrorX?: boolean};
