@@ -29,6 +29,8 @@ import os
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'motion'))
+if os.path.dirname(os.path.abspath(__file__)) not in sys.path:  # same-folder modules (def_avoid) when loaded by file path
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import feasible as fz  # noqa: E402  (tools/lab/motion/feasible.py: human min time of a curved path)
 
 HOOP = (0.0, 1.575)
