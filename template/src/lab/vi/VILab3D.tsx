@@ -9,7 +9,8 @@ import {Scene3D} from '../../t3d/Scene';
 import type {PlayWithActions} from '../../t3d/rig.ts';
 import {camera3At} from '../../t3d/camera3d.ts';
 import type {CamKey3} from '../../t3d/camera3d.ts';
-import {useAssets} from '../../t3d/Probe';
+// vis3polish: race-free asset hook (release after commit; fixes the random black frame of VIGallery, see useAssetsCommitted.ts)
+import {useAssetsCommitted as useAssets} from '../stable/useAssetsCommitted';
 import {applyBrandTheme} from '../../t3d/brandTheme';
 import type {AthleteRenderer} from '../../t3d/realism-v3/index.ts';
 import type {VILayer} from './VI3D';

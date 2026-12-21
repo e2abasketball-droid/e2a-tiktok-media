@@ -119,7 +119,8 @@ test('gallery race fix: Lab comp uses the committed assets hook, which releases 
 test('Tactical3D: shot.vis3 is opt-in (null child without it) and goes through the combined budget', () => {
   const t3 = fs.readFileSync(path.join(SRC, 't3d', 'Tactical3D.tsx'), 'utf8');
   assert.match(t3, /const vis3Layers = shot\.vis3 \? vis3Allowed\(shot\.vis3\.layers, shot\.vis3\.budget, viLiveCount\(play, shot\.vi, pt\)\) : \[\];/);
-  assert.match(t3, /shot\.vis3 && vis3Layers\.length \? \([\s\S]*?\) : null;/);
+  // vis3polish: the single-instance branch is now `vis3One(...)` (same JSX), after the opt-in xfade branch
+  assert.match(t3, /shot\.vis3 && vis3Layers\.length \? vis3One\(shot\.vis3, vis3Layers, `vis3:\$\{shot\.id\}`, c, w, h\) : null;/);
 });
 
 console.log(`\n${n} vis3int tests passed`);

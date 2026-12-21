@@ -6,6 +6,10 @@ obstacles), + episode.stableOverlays. The planner's first shot is split (same ca
 
   python3 -I tools/lab/integ/gen_vis3int_props.py OUT_DIR [--play lab-s2-pnr-hedge --t0 2.0 --t1 8.0 --dur 6.0 --switch 5.8]
   -> OUT_DIR/plan.json, OUT_DIR/vis3int.props.json (comp IntegDemo, entry template/src/lab/integ/entry.tsx, render --muted)
+
+Wave 3 vis3polish (opt-in): --polish adds the fixes for the wave-2 QC defects: vis3.xfade 0.4 s on the incoming superiority
+shot (space fades out instead of vanishing at 3.8 s), supHold (minimum hold of the superiority group, no 3v2 -> 3v1 -> 3v2
+re-read) and nearLabels (no-room-below label goes sideways, not 600 px up) -> OUT_DIR/vis3polish.props.json.
 """
 import argparse, copy, json, os, sys
 
@@ -57,6 +61,7 @@ def main():
     ap.add_argument('out'); ap.add_argument('--play', default='lab-s2-pnr-hedge')
     ap.add_argument('--t0', type=float, default=2.0); ap.add_argument('--t1', type=float, default=8.0)
     ap.add_argument('--dur', type=float, default=6.0); ap.add_argument('--switch', type=float, default=5.8)
+    ap.add_argument('--polish', action='store_true', help='wave 3: xfade + supHold + nearLabels (opt-in fixes)')
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     p = cp.plan(a.play, a.t0, a.t1, a.dur)
@@ -70,11 +75,17 @@ def main():
             shots += [{**x, 'vis3': dict(SPACE)}, {**y, 'vis3': dict(SUP)}]
         else:
             shots.append({**s, 'vis3': dict(SPACE if p1 <= a.switch else {**SUP, 'scale': 1.0 if fam.get(s['id']) == 'player' else 1.3})})
+    if a.polish:
+        for s in shots:
+            if 'superiority' in s['vis3']['layers']:
+                s['vis3'] = {**s['vis3'], 'xfade': 0.4, 'supHold': True, 'nearLabels': True}
     shots = [{**s, 'env': 'cinema', 'athleteRenderer': 'v33'} for s in shots]
     props = build(p['play'], shots, p['dur'], env='cinema')
     props['episode'].update({'id': 'lab-vis3int-' + a.play, 'title': 'LAB vis3int: shot.vis3 space D -> superiority B, cut planner',
                              'stableOverlays': True})
-    json.dump(props, open(os.path.join(a.out, 'vis3int.props.json'), 'w'))
+    if a.polish:
+        props['episode'].update({'id': 'lab-vis3polish-' + a.play, 'title': 'LAB vis3polish: xfade + supHold + nearLabels'})
+    json.dump(props, open(os.path.join(a.out, 'vis3polish.props.json' if a.polish else 'vis3int.props.json'), 'w'))
     print(json.dumps({'shots': [(s['id'], s['at'], s['remap'], s['vis3']['layers']) for s in shots],
                       'checks_pass': p['checks']['pass'], 'frames': round(p['dur'] * 30)}))
 
