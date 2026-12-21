@@ -38,6 +38,11 @@ TACTICAL = {'ring', 'spot', 'pass', 'dist', 'arrow', 'zone'}
 BANNED = [r'\bthinks?\b', r'\bthought\b', r'\bsees?\b', r'\bsaw\b', r'\blooks? at\b', r'\beyes?\b', r'\bgaze\b', r'\bwatching\b',
           r'\bprobabilit', r'\bchance\b', r'\blikely\b', r'\bodds\b', r'\d+\s*%']
 MOTTO = 'MORE THAN A GAME'
+READOUT_LOW_Y = 440            # detail readouts: under the title (ends 402), above the players (they occupy y 830-1650 in the detail
+                               # camera). v1 1110 touched the first subtitle line; 1050 clears it but covers X2 in the replay (check_layout)
+TITLE_TOP = 262                # Format2 Title top (v1 250 touched the freeze tag, 200-244)
+LOWER_CARD_Y = 230             # lower thirds sit in the top band (stands / above the board), never over the court
+EURO_BOARD_SCALE = 0.86        # euro 2D board never edge-to-edge (v1 = 1.0 put the corners and their labels at the frame edge)
 
 
 def load_play(pid):
@@ -200,9 +205,9 @@ def plan_detail(play, F):
                     zoom={'focus': scr, 'scale': 1.3, 'at': 0.2, 'zin': 0.6, 'hold': 3.2, 'zout': 0.4}))
     titles.append({'t0': t + 0.1, 't1': t + 4.3, 'kicker': 'THE DETAIL', 'title': 'THE SCREEN ANGLE'})
     ovs.append(ov(t + 0.3, t + 4.4, 'ring', a=scr, label='SCREENER'))
-    reads.append({'t0': t + 0.6, 't1': t + 2.5, 'value': f"{w['blockGap']:.2f} m", 'label': f"SCREENER FROM {dfd}'S PATH", 'y': 1110})
+    reads.append({'t0': t + 0.6, 't1': t + 2.5, 'value': f"{w['blockGap']:.2f} m", 'label': f"SCREENER FROM {dfd}'S PATH", 'y': READOUT_LOW_Y})
     subs.append(tx(t + 0.6, t + 2.5, f"He sets it {w['blockGap']:.2f} m from {dfd}'s path."))
-    reads.append({'t0': t + 2.5, 't1': t + 4.4, 'value': f"{body['offDeg']}°", 'label': f'BODY FROM SQUARE TO {dfd}', 'y': 1110})
+    reads.append({'t0': t + 2.5, 't1': t + 4.4, 'value': f"{body['offDeg']}°", 'label': f'BODY FROM SQUARE TO {dfd}', 'y': READOUT_LOW_Y})
     subs.append(tx(t + 2.5, t + 4.4, f"Body {body['offDeg']}° off square to {dfd}."))
     t += 4.4
     # slow motion of what the defender does next (authored in the play notes) + the live gap from data
@@ -219,7 +224,7 @@ def plan_detail(play, F):
     segs.append(seg(t, t + rp, 'seq', tgo, seq_t1))
     if win:
         tw = t + (win['t0'] - tgo)
-        reads.append({'t0': tw - 0.4, 't1': t + rp, 'value': f"{win['dur']:.1f} s", 'label': f"BACKDOOR WINDOW · GAP UP TO {m1(win['peak'])} M", 'y': 1110})
+        reads.append({'t0': tw - 0.4, 't1': t + rp, 'value': f"{win['dur']:.1f} s", 'label': f"BACKDOOR WINDOW · GAP UP TO {m1(win['peak'])} M", 'y': READOUT_LOW_Y})
         subs.append(tx(t + 0.1, tw - 0.4, 'Normal speed.'))
         subs.append(tx(tw - 0.4, t + rp, f"The window lasts {win['dur']:.1f} s."))
     t += rp
@@ -239,14 +244,18 @@ def plan_euro(play, F):
     driver = F['drive']['holder'] if F['drive'] else ps['from']
     helper = next((h['id'] for h in F['nearPasserAtRelease'] if h['id'] == cw['nearest']), F['nearPasserAtRelease'][0]['id'])
     wide = cams_mobile([0.0, 5.0], dist=22.5, pitch=55, fov=54)
+    # RULE 1 still: the camera is pulled toward the weak corner so the filled corner sits inside the frame (v1 used the wide
+    # still: the corner and its FILLED label were at / past the frame edge). 3D view: court +x is on screen LEFT.
+    corner_cam = cams_mobile([spot[0] * 0.55, spot[1] + 3.2], dist=17.5, pitch=56, fov=54)
     stills = {'wide0': {'src': 'stills/wide0.jpeg', 'pt': 0.0, 'cams': wide, 'layers': []},
+              'corner': {'src': 'stills/corner.jpeg', 'pt': 0.0, 'cams': corner_cam, 'layers': []},
               'catch': {'src': 'stills/catch.jpeg', 'pt': round(ps['t1'], 2), 'cams': cams_mobile([mv['to'][0] + 2.5, mv['to'][1] + 2.5], dist=13, pitch=52), 'layers': []}}
     segs, ovs, subs, titles, reads, cards = [], [], [], [], [], []
     segs.append(seg(0, 3.0, 'still', 0.0, still='wide0', dim=0.5, push={'scale': 1.05, 'focus': driver}))
     cards.append({'t0': 0.15, 't1': 3.0, 'type': 'cinematic', 'title': 'EUROPEAN BASKETBALL EXPLAINED', 'kicker': 'E2A FORMAT · PROTOTYPE', 'sub': 'Spacing on a drive: two rules.'})
     t = 3.0
-    segs.append(seg(t, t + 3.4, 'still', 0.0, still='wide0', push={'scale': 1.06, 'focus': filler or driver}))
-    cards.append({'t0': t + 0.1, 't1': t + 3.4, 'type': 'lower', 'kicker': 'RULE 1', 'title': 'KEEP THE CORNERS FILLED'})
+    segs.append(seg(t, t + 3.4, 'still', 0.0, still='corner', push={'scale': 1.04, 'focus': filler or driver}))
+    cards.append({'t0': t + 0.1, 't1': t + 3.4, 'type': 'lower', 'kicker': 'RULE 1', 'title': 'KEEP THE CORNERS FILLED', 'y': LOWER_CARD_Y})
     ovs.append(ov(t + 0.4, t + 3.4, 'zone', spot=spot, rM=1.3))
     if filler:
         ovs.append(ov(t + 0.4, t + 3.4, 'ring', a=filler, label='FILLED'))
@@ -257,7 +266,7 @@ def plan_euro(play, F):
     rate = 0.6
     bd = (b1 - b0) / rate
     segs.append(seg(t, t + bd, 'board', b0, b1))
-    cards.append({'t0': t + 0.1, 't1': t + 2.6, 'type': 'lower', 'kicker': 'RULE 2', 'title': 'ON A DRIVE, MOVE'})
+    cards.append({'t0': t + 0.1, 't1': t + 2.6, 'type': 'lower', 'kicker': 'RULE 2', 'title': 'ON A DRIVE, MOVE', 'y': LOWER_CARD_Y})
     tl = lambda pt: t + (pt - b0) / rate
     d0 = F['drive']['t0'] if F['drive'] else b0
     ovs.append(ov(tl(d0) - 0.2, tl(ps['t0']) - 0.3, 'arrow', a=mv['id'], path=[F['tMove'] or d0, ps['t0']], label='DRIFT'))
@@ -265,7 +274,7 @@ def plan_euro(play, F):
     subs.append(tx(t + 0.2, tl(d0) + 0.6, 'Rule 2: on a drive, everyone moves.'))
     subs.append(tx(tl(d0) + 0.6, tl(ps['t0']) - 0.3, f"The wing drifts to the corner: {m1(mv['metres'])} m."))
     ovs.append(ov(tl(ps['t0']) - 0.3, t + bd, 'pass', a=ps['from'], b=ps['to'], label='KICK-OUT'))
-    ovs.append(ov(tl(ps['t0']) - 0.3, t + bd, 'ring', a=helper, team='X', label='HELPED ON THE DRIVE'))
+    ovs.append(ov(tl(ps['t0']) - 0.3, t + bd, 'ring', a=helper, team='X', label='HELPED'))
     subs.append(tx(tl(ps['t0']) - 0.3, t + bd, f'{helper} helped. The corner is free.'))
     t += bd
     # 3D still at the catch: the result, measured
@@ -277,7 +286,7 @@ def plan_euro(play, F):
     segs.append(seg(t, t + 2.2, 'still', stills['catch']['pt'], still='catch'))
     cards.append({'t0': t, 't1': t + 2.2, 'type': 'end', 'title': 'SPACE IS A HABIT.', 'sub': MOTTO})
     t += 2.2
-    return {'format': 'euro', 'duration': round(t, 3), 'stills': stills, 'segs': segs, 'overlays': ovs, 'subs': subs,
+    return {'format': 'euro', 'duration': round(t, 3), 'stills': stills, 'boardScale': EURO_BOARD_SCALE, 'segs': segs, 'overlays': ovs, 'subs': subs,
             'titles': titles, 'readouts': reads, 'cards': cards, 'tag': 'LAB PROTOTYPE · SILENT'}
 
 
@@ -366,6 +375,224 @@ def check_plan(plan):
             if o.get(k) and o[k] not in names and o[k] != 'ball':
                 errs.append(f'unknown player {o[k]}')
     return errs
+
+
+# ------------------------------------------------------------------------------------------------ layout: labels + text (formatsfix)
+# Rect models of the mg2 labels and the Format2 text layers (keep in sync with mg2/focus.tsx, mg2/court.tsx, Format2.tsx).
+# Overlay anchors come from template/src/lab/formats2/probe.mts (same geometry module as the render: formats2/geom.ts).
+FRAME_PAD = 8
+PLAYER_R = 34
+
+
+def probe(plan, step=2):
+    import tempfile
+    with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False) as f:
+        json.dump(props_of(plan), f)
+        path = f.name
+    try:
+        out = subprocess.run(['node', '--experimental-strip-types', '--no-warnings', 'src/lab/formats2/probe.mts', path, str(step)],
+                             cwd=TEMPLATE, capture_output=True, text=True, timeout=600)
+        if out.returncode:
+            raise RuntimeError(out.stderr[-2000:])
+        return json.loads(out.stdout)
+    finally:
+        os.remove(path)
+
+
+def _xf(r, tr):
+    return (r[0] * tr['s'] + tr['tx'], r[1] * tr['s'] + tr['ty'], r[2] * tr['s'] + tr['tx'], r[3] * tr['s'] + tr['ty'])
+
+
+def _inter(a, b, pad=0.0):
+    w = min(a[2], b[2]) - max(a[0], b[0]) + pad
+    h = min(a[3], b[3]) - max(a[1], b[1]) + pad
+    return w * h if w > 0 and h > 0 else 0.0
+
+
+def label_rect(e, ls=(0, 0)):
+    """plate-space rect of an overlay label (None when the overlay draws no label)"""
+    lab = e.get('label')
+    k = e['kind']
+    dx, dy = ls
+    if k == 'ring' and lab:
+        x, y = e['at']
+        w = len(lab) * (34 * 0.62 + 3) + 32
+        n = math.ceil(w / 440)                       # the chip sits in a 440 px box: longer labels wrap DOWNWARD
+        w = min(w, 440)
+        return (x - w / 2 + dx, y - 256 + dy, x + w / 2 + dx, y - 256 + 53 + (n - 1) * 47 + dy)
+    if k == 'pass':
+        lab = lab or 'LANE OPEN'
+        (ax, ay), (bx, by) = e['a'], e['b']
+        ang = math.atan2(by - ay, bx - ax)
+        nx, ny = -math.sin(ang) * 60, math.cos(ang) * 60
+        cx = (ax + bx) / 2 - (-nx if ny < 0 else nx) * 1.9 + dx
+        top = (ay + by) / 2 - abs(ny) * 1.9 - 30 + dy
+        w = len(lab) * (32 * 0.62 + 3) + 28
+        n = math.ceil(w / 440)
+        w = min(w, 440)
+        return (cx - w / 2, top, cx + w / 2, top + 50 + (n - 1) * 44)
+    if k == 'dist':
+        (ax, ay), (bx, by) = e['a'], e['b']
+        ang = math.atan2(by - ay, bx - ax)
+        nx, ny = -math.sin(ang), math.cos(ang)
+        side = 1 if ny < 0 else -1
+        cx = (ax + bx) / 2 + nx * 70 * side + dx
+        top = (ay + by) / 2 + ny * 70 * side - 46 + dy
+        w = max(len(f"{e.get('m', 0):.1f} m") * 54 * 0.5, len(lab or '') * (24 * 0.66 + 3)) + 38
+        return (cx - w / 2, top, cx + w / 2, top + 118)
+    if k == 'arrow' and lab:
+        x, y = e['tip']
+        w = len(lab) * 54 * 0.5
+        return (x - w / 2 + dx, y - 110 + dy, x + w / 2 + dx, y - 110 + 81 + dy)
+    if k == 'zone' and lab:
+        x, y = e['c']
+        w = len(lab) * 56 * 0.5
+        top = y - e['ry'] - 80 + dy
+        return (x - w / 2 + dx, top, x + w / 2 + dx, top + 84)
+    return None
+
+
+def anchors_of(e):
+    return [tuple(e[k]) for k in ('at', 'a', 'b', 'tip', 'c') if e.get(k)]
+
+
+def text_rects(plan, t):
+    """screen-space text boxes of Format2 at comp time t: [(name, rect)] (master only; the CLEAN twin has none)"""
+    out = []
+    on = lambda x: x['t0'] <= t < x['t1']
+    for x in plan['titles']:
+        if on(x):
+            w = min(850, len(x['title']) * 92 * 0.47)
+            lines = max(1, math.ceil(len(x['title']) * 92 * 0.47 / 850))
+            out.append((f"title {x['title']!r}", (70, TITLE_TOP, 70 + w, TITLE_TOP + (42 if x.get('kicker') else 0) + lines * 92 + 6)))
+    for r in plan.get('readouts', []):
+        if on(r):
+            y = r.get('y', 470)
+            lab_w = min(520, len(r['label']) * 34 * 0.7)
+            out.append((f"readout {r['value']!r}", (70, y, 70 + len(r['value']) * 110 * 0.5 + 18 + lab_w, y + 165)))
+    for x in plan['subs']:
+        if on(x):
+            out.append((f"subtitle {x['text'][:22]!r}", (80, 1290, 940, 1290 + wrap_lines(x['text']) * 66)))
+    for c in plan.get('cards', []):
+        if on(c) and c['type'] == 'lower':
+            y = c.get('y', 800)
+            out.append((f"lower third {c['title']!r}", (60, y, 930, y + 216)))
+        if on(c) and c['type'] == 'cinematic':
+            lines = max(1, math.ceil(len(c['title']) * 112 * 0.47 / 860))
+            out.append((f"opening card", (70, 640, 930, 640 + 50 + lines * 114 + 32 + (74 if c.get('sub') else 0))))
+    for sgm in plan['segs']:
+        if sgm.get('freezeTag') and on(sgm):
+            w = len(sgm['freezeTag']) * 28 * 0.7 + 24
+            out.append(('freeze tag', (1080 - 170 - w, 200, 1080 - 170, 244)))
+    return out
+
+
+def _player_boxes(fr):
+    return [(pid, (q[0] * fr['tr']['s'] + fr['tr']['tx'] - PLAYER_R, q[1] * fr['tr']['s'] + fr['tr']['ty'] - PLAYER_R,
+                   q[0] * fr['tr']['s'] + fr['tr']['tx'] + PLAYER_R, q[1] * fr['tr']['s'] + fr['tr']['ty'] + PLAYER_R)) for pid, q in fr['players'].items()]
+
+
+def _board_rect(plan):
+    size = round(1080 * plan.get('boardScale', 1))
+    h = size * 14 / 15
+    left, top = round((1080 - size) / 2), round((1920 - h) / 2)
+    return (left, top, left + size, top + h)
+
+
+def check_layout(plan, frames=None):
+    """text-collision / safe-area check -> list of errors. Catches: a label clipped by the frame edge, two labels on top of each
+    other, a label on a text layer, text layers touching each other (16 px margin), a text card covering the court (any
+    player on a 3D plate, the board box on a board plate, or a tactical anchor), a highlighted player at the frame edge."""
+    frames = frames if frames is not None else probe(plan)
+    errs = {}
+
+    def add(key, msg):
+        errs.setdefault(key, msg)
+    for fr in frames:
+        t, tr = fr['t'], fr['tr']
+        ovs = {e['i']: e for e in fr['ovs']}
+        labs = []
+        for i, e in ovs.items():
+            r = label_rect(e, tuple(plan['overlays'][i].get('ls') or (0, 0)))
+            if r:
+                labs.append((e.get('label') or e['kind'], _xf(r, tr)))
+            if e['kind'] in ('ring', 'zone'):
+                for a in anchors_of(e):
+                    x = a[0] * tr['s'] + tr['tx']
+                    if not 40 <= x <= 1040:
+                        add(('edge', i), f"ANCHOR of {e['kind']} {e.get('label')!r} at the frame edge (x={x:.0f}) t={t:.2f}")
+        texts = text_rects(plan, t)
+        for n, r in labs:
+            if r[0] < FRAME_PAD or r[2] > 1080 - FRAME_PAD or r[1] < FRAME_PAD or r[3] > 1920 - FRAME_PAD:
+                add(('clip', n), f'LABEL {n!r} clipped by the frame edge at t={t:.2f} ({r[0]:.0f}..{r[2]:.0f})')
+            for tn, tr_ in texts:
+                if _inter(r, tr_) > 16:
+                    add(('lt', n, tn), f'LABEL {n!r} overlaps {tn} at t={t:.2f}')
+        for i, (n1, r1) in enumerate(labs):
+            for n2, r2 in labs[i + 1:]:
+                if _inter(r1, r2) > 16:
+                    add(('ll', n1, n2), f'LABELS {n1!r} and {n2!r} overlap at t={t:.2f}')
+        for i, (n1, r1) in enumerate(texts):
+            for n2, r2 in texts[i + 1:]:
+                if _inter(r1, r2, pad=16) > 0:
+                    add(('tt', n1, n2), f'TEXT {n1} touches {n2} at t={t:.2f}')
+            if n1.startswith(('lower third', 'readout', 'title')):
+                if fr['plate'] == 'board' and n1.startswith('lower third') and _inter(r1, _board_rect(plan)) > 0:
+                    add(('court', n1), f'TEXT {n1} covers the court (board) at t={t:.2f}')
+                elif fr['plate'] != 'board':
+                    hit = [pid for pid, b in _player_boxes(fr) if _inter(r1, b) > 0]
+                    if hit:
+                        add(('court', n1), f'TEXT {n1} covers player(s) {",".join(hit)} at t={t:.2f}')
+                for e in ovs.values():
+                    for a in anchors_of(e):
+                        x, y = a[0] * tr['s'] + tr['tx'], a[1] * tr['s'] + tr['ty']
+                        if r1[0] <= x <= r1[2] and r1[1] <= y <= r1[3]:
+                            add(('anch', n1, e['i']), f"TEXT {n1} covers the {e['kind']} anchor at t={t:.2f}")
+    return sorted(errs.values())
+
+
+def place_labels(plan, frames=None):
+    """choose a label shift `ls` (plate px) per overlay: inside the frame, off other labels and text. Deterministic."""
+    frames = frames if frames is not None else probe(plan)
+    by_i = {}
+    for fr in frames:
+        for e in fr['ovs']:
+            by_i.setdefault(e['i'], []).append((fr, e))
+    placed = {}                                                    # i -> {t: rect}
+    for i in sorted(by_i, key=lambda k: plan['overlays'][k]['t0']):
+        samples = by_i[i]
+        rects0 = [(fr, label_rect(e)) for fr, e in samples]
+        rects0 = [(fr, r) for fr, r in rects0 if r]
+        if not rects0:
+            continue
+        # horizontal shift that brings the worst sample inside the frame
+        lo = max(0.0, max(FRAME_PAD + 4 - _xf(r, fr['tr'])[0] for fr, r in rects0) / max(1.0, rects0[0][0]['tr']['s']))
+        hi = max(0.0, max(_xf(r, fr['tr'])[2] - (1080 - FRAME_PAD - 4) for fr, r in rects0) / max(1.0, rects0[0][0]['tr']['s']))
+        dx0 = lo - hi
+        cands = [(dx0, 0), (dx0, -70), (dx0, 70), (dx0, 140), (dx0 + 160, 0), (dx0 - 160, 0), (dx0, -140), (dx0, 210)]
+        best = None
+        for c in cands:
+            cost, rr = 0.0, {}
+            for fr, e in samples:
+                r = label_rect(e, c)
+                if not r:
+                    continue
+                r = _xf(r, fr['tr'])
+                rr[fr['t']] = r
+                cost += 50 * max(0, FRAME_PAD - r[0]) + 50 * max(0, r[2] - 1080 + FRAME_PAD) + 50 * max(0, FRAME_PAD - r[1])
+                for j, other in placed.items():
+                    if fr['t'] in other:
+                        cost += _inter(r, other[fr['t']])
+                for _, tr_ in text_rects(plan, fr['t']):
+                    cost += 2 * _inter(r, tr_)
+            if best is None or cost < best[0] - 1e-6:
+                best = (cost, c, rr)
+        placed[i] = best[2]
+        if abs(best[1][0]) > 0.5 or abs(best[1][1]) > 0.5:
+            plan['overlays'][i]['ls'] = [round(best[1][0], 1), round(best[1][1], 1)]
+        else:
+            plan['overlays'][i].pop('ls', None)
+    return plan
 
 
 def props_of(plan, clean=False):
@@ -496,7 +723,9 @@ def main(argv=None):
     F = facts(a.format, path)
     json.dump(F, open(os.path.join(a.out, 'facts.json'), 'w'), indent=1)
     plan = build_plan(a.format, play, F)
-    errs = check_plan(plan)
+    frames = probe(plan)
+    place_labels(plan, frames)
+    errs = check_plan(plan) + check_layout(plan, frames)
     json.dump(props_of(plan), open(os.path.join(a.out, 'props_master.json'), 'w'))
     print(json.dumps({'format': a.format, 'play': play['id'], 'duration': plan['duration'], 'segments': len(plan['segs']),
                       'overlays': len(plan['overlays']), 'plan_errors': errs}, indent=1))

@@ -114,3 +114,61 @@ def test_srt(tmp_path, plans):
     B.write_srt(plan, str(p))
     txt = p.read_text()
     assert txt.count('-->') == len(plan['subs']) and '00:00:0' in txt
+
+
+# ------------------------------------------------------------------ formatsfix: text-collision / safe-area check (probe.mts geometry)
+@pytest.fixture(scope='module')
+def placed(plans):
+    out = {}
+    for f in FORMATS:
+        play, F, _ = plans[f]
+        plan = B.build_plan(f, play, F)
+        frames = B.probe(plan)
+        B.place_labels(plan, frames)
+        out[f] = (plan, frames)
+    return out
+
+
+@pytest.mark.parametrize('fmt', FORMATS)
+def test_v2_layout_clean(placed, fmt):
+    plan, frames = placed[fmt]
+    assert B.check_layout(plan, frames) == []
+    assert B.check_plan(plan) == []
+
+
+def test_detail_v1_readout_position_is_caught(placed):
+    plan = copy.deepcopy(placed['detail'][0])
+    for r in plan['readouts']:
+        r['y'] = 1110                                   # v1
+    errs = B.check_layout(plan)
+    assert any('readout' in e and 'touches subtitle' in e for e in errs)
+    assert all(r['y'] == B.READOUT_LOW_Y for r in placed['detail'][0]['readouts'])
+
+
+def test_euro_v1_defects_are_caught(placed):
+    plan = copy.deepcopy(placed['euro'][0])
+    plan['boardScale'] = 1.0                             # v1: edge-to-edge board
+    for c in plan['cards']:
+        c.pop('y', None)                                # v1: lower thirds at y 800
+    for s in plan['segs']:
+        if s.get('still') == 'corner':
+            s['still'] = 'wide0'                        # v1: RULE 1 on the wide still
+    for o in plan['overlays']:
+        o.pop('ls', None)
+    errs = B.check_layout(plan)
+    assert any("'FILLED'" in e and ('clipped' in e or 'frame edge' in e) for e in errs)
+    assert any("'DRIFT' clipped" in e for e in errs)
+    assert any('lower third' in e and 'covers' in e for e in errs)
+
+
+def test_label_rect_wraps_long_chips():
+    one = B.label_rect({'kind': 'ring', 'label': 'HELPED', 'at': [540, 900]})
+    two = B.label_rect({'kind': 'ring', 'label': 'HELPED ON THE DRIVE', 'at': [540, 900]})
+    assert one[3] - one[1] < two[3] - two[1] and two[2] - two[0] <= 440
+
+
+def test_euro_board_not_edge_to_edge(placed):
+    plan = placed['euro'][0]
+    assert plan['boardScale'] < 1
+    x0, _, x1, _ = B._board_rect(plan)
+    assert x0 >= 60 and x1 <= 1020

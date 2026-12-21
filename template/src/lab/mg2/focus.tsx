@@ -7,10 +7,11 @@ import {ptAt, pulseLevel, roleColour, tagSide} from './core2';
 import type {Pt, Team, Track} from './core2';
 
 // ---------------------------------------------------------------------------------------------- 1 player highlight
-export type PlayerHighlightProps = {at: Track; team?: Team; error?: boolean; label?: string; radius?: number; squash?: number; delay?: number; lift?: number; duration?: number};
+export type PlayerHighlightProps = {at: Track; team?: Team; error?: boolean; label?: string; radius?: number; squash?: number; delay?: number; lift?: number; duration?: number;
+  /** opt-in label shift in px (default none = unchanged) */ labelShift?: [number, number]};
 /** <PlayerHighlight at={feetTrack} team="O" label="SHOOTER"/> : floor ring at the player's FEET (ellipse squashed for the camera tilt),
  *  a one-shot pulse on entry, a slow rotating gold arc, optional chip above the head. Follows the track every frame. */
-export const PlayerHighlight: React.FC<PlayerHighlightProps> = ({at, team = 'O', error = false, label, radius = 62, squash = 0.42, delay = 0, lift = 200, duration = 2.5}) => {
+export const PlayerHighlight: React.FC<PlayerHighlightProps> = ({at, team = 'O', error = false, label, radius = 62, squash = 0.42, delay = 0, lift = 200, duration = 2.5, labelShift}) => {
   const t = useT();
   const a = inOut(t - delay, duration - delay, 0.15, 0.25);
   if (t < delay || a <= 0) return null;
@@ -33,7 +34,7 @@ export const PlayerHighlight: React.FC<PlayerHighlightProps> = ({at, team = 'O',
         </g>
       </svg>
       {label ? (
-        <div style={{position: 'absolute', left: x - 220, width: 440, top: y - lift - 56 + (1 - e) * 20, textAlign: 'center', opacity: e}}>
+        <div style={{position: 'absolute', left: x - 220 + (labelShift?.[0] ?? 0), width: 440, top: y - lift - 56 + (1 - e) * 20 + (labelShift?.[1] ?? 0), textAlign: 'center', opacity: e}}>
           <span style={{fontFamily: MG.body, fontWeight: 900, fontSize: 34, letterSpacing: 3, color: error ? MG.white : MG.navy, background: col, padding: '6px 16px', borderRadius: 8}}>{label}</span>
         </div>
       ) : null}

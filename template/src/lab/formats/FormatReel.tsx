@@ -21,7 +21,11 @@ import {SportsLowerThird} from '../mg2/broadcast';
 type Win = {start: number; end: number};
 export type PlateSpec = Win & {play: string; t0: number; t1: number; dim?: number; focus?: string[]};
 export type OverlaySpec = Win & {k: 'ring' | 'lane' | 'tape' | 'arrow'; who?: string; tone?: 'gold' | 'white' | 'red'; label?: string;
-  from?: string; to?: string | [number, number]; status?: 'open' | 'closed'; by?: string | null; a?: string; b?: string};
+  from?: string; to?: string | [number, number]; status?: 'open' | 'closed'; by?: string | null; a?: string; b?: string;
+  /** label offset in board px, chosen by tools/lab/formats/reel_layout.py place_labels (pill clears players, pills and text) */
+  lp?: [number, number]};
+/** written by reel_layout.layout_of (Python = single source of truth); layoutOf() below is the fallback for old props */
+export type LayoutSpec = {scale: number; h: number; ymax: number; left: number; top: number; bottom: number; cardsTop: number; captionTop: number};
 export type TitleSpec = Win & {text: string; kicker?: string; role?: string};
 export type CaptionSpec = Win & {text: string};
 export type CardsSpec = Win & {items: {key: string; label: string}[]; highlight: (Win & {index: number; tag: string; tone: 'bad' | 'best'})[]};
@@ -31,7 +35,9 @@ export type FormatReelProps = {
   plates: PlateSpec[]; overlays: OverlaySpec[]; titles: TitleSpec[]; captions: CaptionSpec[]; cards: CardsSpec[];
   countdown: {start: number; n: number}[]; fx: (Win & {k: 'rewind'})[]; lowerThirds: (Win & {kicker?: string; title: string})[];
   compare: null | (Win & {wrong: Clip; right: Clip; switchAt: number; hold: number; rewind: number; why: string; wrongLabel: string; rightLabel: string});
-  meta?: Record<string, unknown>;
+  meta?: Record<string, unknown>; layout?: LayoutSpec;
+  /** text-free twin (cover / QC frames): no titles, captions, cards, countdown, lower thirds, labels, logo, compare chips */
+  clean?: boolean;
 };
 
 export const W = 1080;
@@ -42,14 +48,15 @@ const inWin = (w: Win, t: number) => t >= w.start && t < w.end;
 const fade = (w: Win, t: number, k = 0.2) => Math.max(0, Math.min(1, (t - w.start) / k, (w.end - t) / k));
 
 /** layout per format: IQ shrinks the board so the 3 option cards and the caption fit above the reel UI (y < 1500) */
-export const layoutOf = (p: Pick<FormatReelProps, 'format' | 'view' | 'cards'>) => {
+export const layoutOf = (p: Pick<FormatReelProps, 'format' | 'view' | 'cards'> & {layout?: LayoutSpec}) => {
+  if (p.layout) return p.layout;
   const scale = p.cards.length ? 0.84 : 0.9;   // never edge-to-edge: players near the sidelines stay clear of the reel UI
   const h = p.view.ymax * PXM * scale;
   const left = (W - W * scale) / 2;
   const bottom = BOARD_TOP + h;
   const cardsTop = bottom + 22;
   const captionTop = p.cards.length ? cardsTop + 3 * 78 + 2 * 10 + 16 : bottom + 40;
-  return {scale, h, left, bottom, cardsTop, captionTop};
+  return {scale, h, ymax: p.view.ymax, left, top: BOARD_TOP, bottom, cardsTop, captionTop};
 };
 
 const activePlate = (plates: PlateSpec[], t: number) => plates.find((p) => inWin(p, t)) ?? (t >= (plates[plates.length - 1]?.end ?? 0) ? plates[plates.length - 1] : plates[0]);
@@ -59,11 +66,13 @@ export const plateTime = (p: PlateSpec, t: number) => {
 };
 
 // ------------------------------------------------------------------------------------------------ overlays (court space)
-const Pill: React.FC<{x: number; y: number; text: string; tone: keyof typeof TONE; size?: number}> = ({x, y, text, tone, size = 34}) => {
+// geometry mirrored by tools/lab/formats/reel_layout.py pill_rect (keep in sync)
+const Pill: React.FC<{x: number; y: number; text: string; tone: keyof typeof TONE; size?: number; lp?: [number, number]; hb?: number}> = ({x, y: y0, text, tone, size = 34, lp, hb = 1e9}) => {
   const w = text.length * size * 0.66 + 28;
   const bg = TONE[tone];
   const fg = tone === 'red' ? MG.white : MG.navy;
-  const cx = Math.max(w / 2 + 6, Math.min(W - w / 2 - 6, x));
+  const cx = Math.max(w / 2 + 6, Math.min(W - w / 2 - 6, x + (lp?.[0] ?? 0)));
+  const y = Math.max(0.95 * size + 6, Math.min(hb - 0.4 * size - 6, y0 + (lp?.[1] ?? 0)));
   return (
     <g>
       <rect x={cx - w / 2} y={y - size * 0.95} width={w} height={size * 1.35} rx={8} fill={bg} stroke={MG.navyDeep} strokeOpacity={0.5} strokeWidth={3} />
@@ -72,7 +81,8 @@ const Pill: React.FC<{x: number; y: number; text: string; tone: keyof typeof TON
   );
 };
 
-const drawOverlay = (o: OverlaySpec, t: number, f: ReturnType<typeof sample>, px: (x: number, y: number) => [number, number], s: number) => {
+const drawOverlay = (o: OverlaySpec, t: number, f: ReturnType<typeof sample>, px: (x: number, y: number) => [number, number], s: number, hb: number, clean = false) => {
+  const LP = {lp: o.lp, hb};
   const P = (id?: string | null) => (id && f.players[id] ? px(f.players[id].pos[0], f.players[id].pos[1]) : null);
   const op = fade(o, t);
   const tone = (o.tone ?? 'gold') as keyof typeof TONE;
@@ -86,7 +96,7 @@ const drawOverlay = (o: OverlaySpec, t: number, f: ReturnType<typeof sample>, px
       <g key={key} opacity={op}>
         <circle cx={p[0]} cy={p[1]} r={0.78 * s * pulse} fill="none" stroke={MG.navyDeep} strokeOpacity={0.55} strokeWidth={14} />
         <circle cx={p[0]} cy={p[1]} r={0.78 * s * pulse} fill={col} fillOpacity={0.16} stroke={col} strokeWidth={8} />
-        {o.label ? <Pill x={p[0]} y={p[1] - 1.05 * s} text={o.label} tone={tone} /> : null}
+        {o.label && !clean ? <Pill x={p[0]} y={p[1] - 1.05 * s} text={o.label} tone={tone} {...LP} /> : null}
       </g>
     );
   }
@@ -113,7 +123,7 @@ const drawOverlay = (o: OverlaySpec, t: number, f: ReturnType<typeof sample>, px
             <path d="M-16,-16 L16,16 M16,-16 L-16,16" stroke={MG.white} strokeWidth={8} strokeLinecap="round" transform={`translate(0 ${-1.15 * s})`} />
           </g>
         ) : null}
-        {k >= 1 ? <Pill x={mid[0]} y={mid[1] - 0.7 * s} text={open ? 'LANE OPEN' : 'LANE CLOSED'} tone={open ? 'gold' : 'white'} size={30} /> : null}
+        {k >= 1 && !clean ? <Pill x={mid[0]} y={mid[1] - 0.7 * s} text={open ? 'LANE OPEN' : 'LANE CLOSED'} tone={open ? 'gold' : 'white'} size={30} {...LP} /> : null}
       </g>
     );
   }
@@ -126,7 +136,7 @@ const drawOverlay = (o: OverlaySpec, t: number, f: ReturnType<typeof sample>, px
       <g key={key} opacity={op}>
         <line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={MG.navyDeep} strokeOpacity={0.5} strokeWidth={11} />
         <line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={col} strokeWidth={5} strokeDasharray="10 8" />
-        <Pill x={mid[0]} y={mid[1] - 0.45 * s} text={`${o.label ? o.label + ' ' : ''}${m.toFixed(1)} M`} tone={tone} size={28} />
+        {clean ? null : <Pill x={mid[0]} y={mid[1] - 0.45 * s} text={`${o.label ? o.label + ' ' : ''}${m.toFixed(1)} M`} tone={tone} size={28} {...LP} />}
       </g>
     );
   }
@@ -143,7 +153,7 @@ const drawOverlay = (o: OverlaySpec, t: number, f: ReturnType<typeof sample>, px
       <g key={key} opacity={op}>
         <line x1={a[0]} y1={a[1]} x2={e[0]} y2={e[1]} stroke={col} strokeWidth={10} strokeLinecap="round" />
         <polygon points={`${e[0] + 26 * Math.cos(ang)},${e[1] + 26 * Math.sin(ang)} ${e[0] - 18 * Math.cos(ang - 1.1)},${e[1] - 18 * Math.sin(ang - 1.1)} ${e[0] - 18 * Math.cos(ang + 1.1)},${e[1] - 18 * Math.sin(ang + 1.1)}`} fill={col} />
-        {o.label ? <Pill x={(a[0] + e[0]) / 2 + 0.9 * s} y={(a[1] + e[1]) / 2} text={o.label} tone={tone} size={30} /> : null}
+        {o.label && !clean ? <Pill x={(a[0] + e[0]) / 2 + 0.9 * s} y={(a[1] + e[1]) / 2} text={o.label} tone={tone} size={30} {...LP} /> : null}
       </g>
     );
   }
@@ -151,7 +161,7 @@ const drawOverlay = (o: OverlaySpec, t: number, f: ReturnType<typeof sample>, px
 };
 
 /** the court plate + its tactical overlays at local time t (seconds) */
-export const CourtClip: React.FC<{clip: Clip; plays: Record<string, Play>; ymax: number; scale: number; t?: number}> = ({clip, plays, ymax, scale, t: tIn}) => {
+export const CourtClip: React.FC<{clip: Clip; plays: Record<string, Play>; ymax: number; scale: number; t?: number; clean?: boolean}> = ({clip, plays, ymax, scale, t: tIn, clean = false}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = tIn ?? f / fps;
@@ -166,7 +176,7 @@ export const CourtClip: React.FC<{clip: Clip; plays: Record<string, Play>; ymax:
       <div style={{position: 'absolute', top: BOARD_TOP, left: (W - W * scale) / 2, width: W, height: h, overflow: 'hidden', transform: `scale(${scale})`, transformOrigin: 'top left',
         borderTop: `4px solid ${MG.goldDeep}`, borderBottom: `4px solid ${MG.goldDeep}`}}>
         <Board play={play} t={pt} size={W} brand={E2A} dim={pl.dim ?? 0} dimExcept={pl.focus}
-          over={({px, s, f: fr}) => <g>{ovs.map((o) => drawOverlay(o, t, fr, px, s))}</g>} />
+          over={({px, s, f: fr}) => <g>{ovs.map((o) => drawOverlay(o, t, fr, px, s, h, clean))}</g>} />
       </div>
     </AbsoluteFill>
   );
@@ -261,16 +271,21 @@ export const FormatReel: React.FC<FormatReelProps> = (p) => {
   const ask = p.countdown.some((c) => t >= c.start && t < c.start + c.n);
   return (
     <AbsoluteFill style={{background: MG.navyDeep}}>
-      {inCmp ? (
+      {inCmp && p.clean ? (
         <Sequence from={cmpFrom} durationInFrames={cmpDur}>
-          <CorrectWrong wrong={<CourtClip clip={cmp!.wrong} plays={p.plays} ymax={p.view.ymax} scale={L.scale} />}
-            right={<CourtClip clip={cmp!.right} plays={p.plays} ymax={p.view.ymax} scale={L.scale} />}
+          <CourtClip clip={cmp!.wrong} plays={p.plays} ymax={L.ymax} scale={L.scale} clean />
+        </Sequence>
+      ) : inCmp ? (
+        <Sequence from={cmpFrom} durationInFrames={cmpDur}>
+          <CorrectWrong wrong={<CourtClip clip={cmp!.wrong} plays={p.plays} ymax={L.ymax} scale={L.scale} />}
+            right={<CourtClip clip={cmp!.right} plays={p.plays} ymax={L.ymax} scale={L.scale} />}
             switchAt={cmp!.switchAt} hold={cmp!.hold} rewind={cmp!.rewind} defensive={false} why={cmp!.why}
             wrongLabel={cmp!.wrongLabel} rightLabel={cmp!.rightLabel} />
         </Sequence>
       ) : (
-        <CourtClip clip={{plates: p.plates, overlays: p.overlays}} plays={p.plays} ymax={p.view.ymax} scale={L.scale} t={t} />
+        <CourtClip clip={{plates: p.plates, overlays: p.overlays}} plays={p.plays} ymax={L.ymax} scale={L.scale} t={t} clean={p.clean} />
       )}
+      {p.clean ? null : <>
       {p.fx.filter((w) => inWin(w, t)).map((w, i) => <RewindFx key={i} w={w} t={t} y={BOARD_TOP + L.h / 2 - 60} />)}
       {titles.map((s, i) => <Title key={i} s={s} t={t} width={ask ? 720 : 870} />)}
       {p.countdown.map((c, i) => <Countdown key={i} start={c.start} n={c.n} t={t} />)}
@@ -282,6 +297,7 @@ export const FormatReel: React.FC<FormatReelProps> = (p) => {
       ))}
       {caps.map((s, i) => <Caption key={i} s={s} t={t} top={L.captionTop} />)}
       <Logo />
+      </>}
     </AbsoluteFill>
   );
 };

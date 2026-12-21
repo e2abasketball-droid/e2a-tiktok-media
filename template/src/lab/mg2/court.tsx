@@ -12,11 +12,11 @@ const pathD = (p: Pt[]) => p.map((q, i) => `${i ? 'L' : 'M'}${q[0].toFixed(1)},$
 
 // ---------------------------------------------------------------------------------------------- 7 movement arrow
 export type MoveKind = 'cut' | 'drive' | 'relocate' | 'sprint';
-export type MovementArrowProps = {points: Pt[]; kind?: MoveKind; at?: number; draw?: number; color?: string; width?: number; flow?: boolean; label?: string; duration?: number};
+export type MovementArrowProps = {points: Pt[]; kind?: MoveKind; at?: number; draw?: number; color?: string; width?: number; flow?: boolean; label?: string; duration?: number; labelShift?: [number, number]};
 /** <MovementArrow points={[[300,1200],[420,900],[700,820]]} kind="drive"/> : broadcast-telestrator arrow: a TAPERED filled ribbon
  *  (thin at the start, full at the head) with chevrons that flow along it once drawn. Different from PathReveal (constant stroke,
  *  pass/screen/dribble notation): this one shows player movement energy. drive = gold, cut = gold, relocate = white, sprint = gold + speed ticks. */
-export const MovementArrow: React.FC<MovementArrowProps> = ({points, kind = 'cut', at = 0, draw = 0.8, color, width = 34, flow = true, label, duration = 2.5}) => {
+export const MovementArrow: React.FC<MovementArrowProps> = ({points, kind = 'cut', at = 0, draw = 0.8, color, width = 34, flow = true, label, duration = 2.5, labelShift}) => {
   const t = useT();
   const a = inOut(t, duration, 0.08, 0.25);
   const col = color ?? (kind === 'relocate' ? MG.white : MG.gold);
@@ -70,7 +70,7 @@ export const MovementArrow: React.FC<MovementArrowProps> = ({points, kind = 'cut
         {chevrons}
         {ticks}
       </svg>
-      {label ? <div style={{position: 'absolute', left: tip[0] - 220, width: 440, top: tip[1] - 110, textAlign: 'center', fontFamily: MG.display, fontSize: 54, color: col,
+      {label ? <div style={{position: 'absolute', left: tip[0] - 220 + (labelShift?.[0] ?? 0), width: 440, top: tip[1] - 110 + (labelShift?.[1] ?? 0), textAlign: 'center', fontFamily: MG.display, fontSize: 54, color: col,
         textShadow: SHADOW, opacity: prog(t, at + draw * 0.8, at + draw + 0.2)}}>{label}</div> : null}
     </AbsoluteFill>
   );
@@ -79,11 +79,11 @@ export const movementArrowDuration = (p: Partial<MovementArrowProps>, fps = 30) 
 
 // ---------------------------------------------------------------------------------------------- 8 pass line (measured lane)
 export type PassKind = 'chest' | 'bounce' | 'lob';
-export type PassLineProps = {from: Track; to: Track; at?: number; flight?: number; kind?: PassKind; defenders?: Track[]; laneHalf?: number; showLane?: boolean; label?: string; duration?: number};
+export type PassLineProps = {from: Track; to: Track; at?: number; flight?: number; kind?: PassKind; defenders?: Track[]; laneHalf?: number; showLane?: boolean; label?: string; duration?: number; labelShift?: [number, number]};
 /** <PassLine from={passer} to={receiver} defenders={[x2, x4]} at={0.4}/> : the lane corridor is measured at release (laneCheck):
  *  CLEAR = gold corridor + "LANE OPEN"; BLOCKED = white corridor, ✕ on the blocking defender (a good defensive play is not red).
  *  Then the ball travels (chest straight, bounce via a floor point, lob arced) and the receiver gets a catch pop. */
-export const PassLine: React.FC<PassLineProps> = ({from, to, at = 0.4, flight = 0.55, kind = 'chest', defenders = [], laneHalf = 60, showLane = true, label, duration = 2.5}) => {
+export const PassLine: React.FC<PassLineProps> = ({from, to, at = 0.4, flight = 0.55, kind = 'chest', defenders = [], laneHalf = 60, showLane = true, label, duration = 2.5, labelShift}) => {
   const t = useT();
   const a = inOut(t, duration, 0.1, 0.25);
   const rel = Math.min(t, at);
@@ -119,7 +119,7 @@ export const PassLine: React.FC<PassLineProps> = ({from, to, at = 0.4, flight = 
         ) : null}
         {caught ? <circle cx={B[0]} cy={B[1]} r={40 + 60 * pop} fill="none" stroke={col} strokeWidth={7} opacity={1 - pop} /> : null}
       </svg>
-      <div style={{position: 'absolute', left: (A[0] + B[0]) / 2 - (ny < 0 ? -nx : nx) * 1.9 - 220, width: 440, top: (A[1] + B[1]) / 2 - Math.abs(ny) * 1.9 - 30, textAlign: 'center', opacity: prog(t, at * 0.6, at)}}>
+      <div style={{position: 'absolute', left: (A[0] + B[0]) / 2 - (ny < 0 ? -nx : nx) * 1.9 - 220 + (labelShift?.[0] ?? 0), width: 440, top: (A[1] + B[1]) / 2 - Math.abs(ny) * 1.9 - 30 + (labelShift?.[1] ?? 0), textAlign: 'center', opacity: prog(t, at * 0.6, at)}}>
         <span style={{fontFamily: MG.body, fontWeight: 900, fontSize: 32, letterSpacing: 3, color: MG.navy, background: col, padding: '6px 14px', borderRadius: 8}}>
           {label ?? (lane.clear ? 'LANE OPEN' : 'LANE CLOSED')}
         </span>
@@ -184,11 +184,11 @@ export const ballTrajectoryDuration = (p: Partial<BallTrajectoryProps>, fps = 30
 
 // ---------------------------------------------------------------------------------------------- 10 distance indicator
 export type DistanceTone = 'space' | 'neutral' | 'error';
-export type DistanceIndicatorProps = {a: Track; b: Track; pxPerMetre?: number; metres?: (t: number) => number; tone?: DistanceTone; label?: string; at?: number; decimals?: number; duration?: number};
+export type DistanceIndicatorProps = {a: Track; b: Track; pxPerMetre?: number; metres?: (t: number) => number; tone?: DistanceTone; label?: string; at?: number; decimals?: number; duration?: number; labelShift?: [number, number]};
 /** <DistanceIndicator a={shooter} b={closestDefender} tone="space"/> : a measuring tape between two moving points with metre ticks and a
  *  LIVE value (px / pxPerMetre, or a `metres(t)` function from court coordinates, e.g. project3d court distance). space = gold
  *  (offensive room), neutral = white, error = red (defender too far: defensive error only). */
-export const DistanceIndicator: React.FC<DistanceIndicatorProps> = ({a: TA, b: TB, pxPerMetre = 72, metres, tone = 'space', label, at = 0, decimals = 1, duration = 2.5}) => {
+export const DistanceIndicator: React.FC<DistanceIndicatorProps> = ({a: TA, b: TB, pxPerMetre = 72, metres, tone = 'space', label, at = 0, decimals = 1, duration = 2.5, labelShift}) => {
   const t = useT();
   const al = inOut(t - at, duration - at, 0.15, 0.25);
   if (t < at || al <= 0) return null;
@@ -218,7 +218,7 @@ export const DistanceIndicator: React.FC<DistanceIndicatorProps> = ({a: TA, b: T
         {cap(A, 'a')}
         {k >= 1 ? cap(B, 'b') : null}
       </svg>
-      <div style={{position: 'absolute', left: mid[0] + nx * 70 * side - 160, width: 320, top: mid[1] + ny * 70 * side - 46, textAlign: 'center', opacity: prog(t, at + 0.3, at + 0.55)}}>
+      <div style={{position: 'absolute', left: mid[0] + nx * 70 * side - 160 + (labelShift?.[0] ?? 0), width: 320, top: mid[1] + ny * 70 * side - 46 + (labelShift?.[1] ?? 0), textAlign: 'center', opacity: prog(t, at + 0.3, at + 0.55)}}>
         <div style={{display: 'inline-block', background: 'rgba(11,28,61,0.9)', border: `3px solid ${col}`, borderRadius: 12, padding: '4px 16px'}}>
           <span style={{fontFamily: MG.display, fontSize: 54, color: col}}>{m.toFixed(decimals)} m</span>
           {label ? <div style={{fontFamily: MG.body, fontWeight: 800, fontSize: 24, letterSpacing: 3, color: MG.white, marginTop: -4}}>{label}</div> : null}
@@ -304,10 +304,10 @@ export const numbersAdvantageDuration = (p: Partial<NumbersAdvantageProps>, fps 
 
 // ---------------------------------------------------------------------------------------------- 13 court zone
 export type ZoneShape = {kind: 'poly'; pts: Pt[]} | {kind: 'ellipse'; c: Pt; rx: number; ry: number};
-export type CourtZoneProps = {shape: ZoneShape; style?: 'hatch' | 'fill' | 'grid'; color?: string; label?: string; at?: number; sweep?: number; duration?: number};
+export type CourtZoneProps = {shape: ZoneShape; style?: 'hatch' | 'fill' | 'grid'; color?: string; label?: string; at?: number; sweep?: number; duration?: number; labelShift?: [number, number]};
 /** <CourtZone shape={{kind:'ellipse', c:[700,700], rx:200, ry:90}} style="hatch" label="GAP"/> : a floor area painted with a sweep
  *  reveal and a slowly moving hatch / grid texture (space you want the viewer to SEE). Gold by default. */
-export const CourtZone: React.FC<CourtZoneProps> = ({shape, style = 'hatch', color = MG.gold, label, at = 0.1, sweep = 0.5, duration = 2.5}) => {
+export const CourtZone: React.FC<CourtZoneProps> = ({shape, style = 'hatch', color = MG.gold, label, at = 0.1, sweep = 0.5, duration = 2.5, labelShift}) => {
   const t = useT();
   const a = inOut(t, duration, 0.1, 0.25);
   const k = prog(t, at, at + sweep);
@@ -334,7 +334,7 @@ export const CourtZone: React.FC<CourtZoneProps> = ({shape, style = 'hatch', col
           {el({fill: 'none', stroke: color, strokeWidth: 6} as React.SVGProps<SVGElement>)}
         </g>
       </svg>
-      {label ? <div style={{position: 'absolute', left: cx - 220, width: 440, top: box[1] - 80, textAlign: 'center', fontFamily: MG.display, fontSize: 56, color,
+      {label ? <div style={{position: 'absolute', left: cx - 220 + (labelShift?.[0] ?? 0), width: 440, top: box[1] - 80 + (labelShift?.[1] ?? 0), textAlign: 'center', fontFamily: MG.display, fontSize: 56, color,
         textShadow: SHADOW, opacity: prog(t, at + sweep * 0.7, at + sweep + 0.2)}}>{label}</div> : null}
     </AbsoluteFill>
   );
