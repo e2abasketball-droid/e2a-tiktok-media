@@ -1,0 +1,56 @@
+{
+  "E2AL-007": [
+    {
+      "desc": "TRUE double dribble (O1, 0.4 s pick-up then re-dribble) in plays mid-bad, mid-static, bl-empty; master 2:29.1, 3:48.1, 6:32.2, 6:37.4. Short (12 frames) but a real stop; the taught mistake is spacing, not the dribble",
+      "evidence": "props ball: hold dribble 0-2.31 / hold 2.31-2.71 / hold dribble 2.71-3.88 (mid-bad); O1 static 0.00 m during the hold; template/src/tactical/play.ts (a hold without dribble = ball rendered in the hand; a dribble ends with the ball back in the hand)"
+    }
+  ],
+  "E2AL-025": [
+    {
+      "desc": "TRUE double dribble (O2, 0.6 s pick-up then re-dribble) in play reverse, master 3:42.3",
+      "evidence": "props ball: O2 dribble 6.13-9.63 / hold 9.63-10.23 / dribble 10.23-13.13; template/src/tactical/play.ts (a hold without dribble = ball rendered in the hand; a dribble ends with the ball back in the hand)"
+    }
+  ],
+  "E2AL-031": [
+    {
+      "desc": "TRUE double dribble (O1, 0.92 s) in play screenmm, master 3:12.1-3:15.7",
+      "evidence": "props ball: dribble 0-1.6 / hold 1.6-2.52 / dribble 2.52-3.91; template/src/tactical/play.ts (a hold without dribble = ball rendered in the hand; a dribble ends with the ball back in the hand)"
+    }
+  ],
+  "E2AL-038": [
+    {
+      "desc": "TRUE double dribble (O1, 0.89 s) in play c9-drag, master 4:37.0",
+      "evidence": "props ball: dribble 0.3-2.8 / hold 2.8-3.69 / dribble 3.69-6.03; template/src/tactical/play.ts (a hold without dribble = ball rendered in the hand; a dribble ends with the ball back in the hand)"
+    }
+  ],
+  "E2AL-040": [
+    {
+      "desc": "TRUE double dribble (O1, 1.2 s) in play bscreen, master 2:36.8 and 4:57.3",
+      "evidence": "props ball: dribble 2.35-3.95 / hold 3.95-5.15 / dribble 5.15-6.45; template/src/tactical/play.ts (a hold without dribble = ball rendered in the hand; a dribble ends with the ball back in the hand)"
+    }
+  ],
+  "E2AL-050": [
+    {
+      "desc": "TRUE double dribble (O4, 0.72 s: pocket/present 0.4 s + 0.32 s hold, then re-dribble) in play keep, master 3:00.7-3:03.2 (V3 unchanged here)",
+      "evidence": "props ball: dribble 2.42-3.62 / hold pocket 3.62-4.02 / hold 4.02-4.34 / dribble 4.34-6.72; stills V005/INVENTORY/double_dribble_stills (inconclusive at this camera distance); template/src/tactical/play.ts (a hold without dribble = ball rendered in the hand; a dribble ends with the ball back in the hand)"
+    }
+  ],
+  "E2AL-056": [
+    {
+      "desc": "TRUE double dribble (O5, 1.65 s) in plays deny and g4, 7 appearances: 2:27.4-2:40.9 and 5:36.9-5:40.1 (unchanged in V4)",
+      "evidence": "props ball: dribble 0-1.55 / hold 1.55-3.2 / dribble 3.2-4.9; stills V005/INVENTORY/double_dribble_stills/E2AL-056_* (camera too wide to see the ball, context only); template/src/tactical/play.ts (a hold without dribble = ball rendered in the hand; a dribble ends with the ball back in the hand)"
+    }
+  ],
+  "E2AL-059": [
+    {
+      "desc": "TRUE double dribble (O1, 0.89 s) in play e2al38-c9-drag (copied from 038), master 3:06.4",
+      "evidence": "same play data as E2AL-038; template/src/tactical/play.ts (a hold without dribble = ball rendered in the hand; a dribble ends with the ball back in the hand)"
+    }
+  ],
+  "E2AL-060": [
+    {
+      "desc": "NEW in V3/V4: TRUE double dribble (O1, 1.05 s) in the new play prerev, master 3:10.0-3:14.1 (slow motion: ~2.6 s on screen)",
+      "evidence": "props ball: dribble 0-5.41 / hold 5.41-6.46 / dribble 6.46-7.96; stills V005/INVENTORY/double_dribble_stills/E2AL-060_* (context); template/src/tactical/play.ts (a hold without dribble = ball rendered in the hand; a dribble ends with the ball back in the hand)"
+    }
+  ]
+}

@@ -434,7 +434,13 @@ def check_words(props, end, vf):
             vf('SUBS', 'S-SPLICE', 'warn', 'low', 'audio', w['start'] - 0.2, w['end'] + 0.2, w.get('text', ''),
                f'palabra de {d * 1000:.0f} ms ("{w.get("text", "")}") junto a un hueco de {max(gp, gn):.1f} s: posible resto de empalme (escuchar)')
         if i and w['start'] < words[i - 1]['end'] - 0.03:
-            vf('SUBS', 'S-SPLICE', 'warn', 'medium', 'audio', words[i - 1]['start'], w['end'], w.get('text', ''),
+            # V005: two display words with the SAME aligned span are one aligned token split for display
+            # ("pick-and-roll" -> pick / and / roll; "D-five" -> D / five): not a splice -> info, never dropped
+            same = abs(w['start'] - words[i - 1]['start']) < 0.002 and abs(w['end'] - words[i - 1]['end']) < 0.002
+            vf('SUBS', 'S-SPLICE', 'info' if same else 'warn', 'low' if same else 'medium', 'audio', words[i - 1]['start'], w['end'],
+               w.get('text', ''),
+               f'"{words[i - 1].get("text", "")}" y "{w.get("text", "")}" comparten el mismo tramo alineado (una palabra compuesta '
+               f'partida para el rótulo, no un empalme)' if same else
                f'"{words[i - 1].get("text", "")}" y "{w.get("text", "")}" se solapan {words[i - 1]["end"] - w["start"]:.2f} s en la alineación (posible empalme)')
         if i and gp > TH3['splice_mid_gap'] and not END_PUNCT.search(words[i - 1].get('text', '').strip()) \
                 and not words[i - 1].get('text', '').strip().endswith(','):

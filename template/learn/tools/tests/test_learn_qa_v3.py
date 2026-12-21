@@ -307,6 +307,19 @@ class Splice(unittest.TestCase):
         w = words(['pick', 'and', 'roll']); w[1]['start'] = w[0]['start'] + 0.05
         self.assertIn('S-SPLICE', codes(episode(base_play(), words=w)))
 
+    def test_same_span_split_token_is_info(self):
+        # V005 regression (E2AL-060 0:21.1 "pick"/"and"/"roll", 059 "D"/"five"): one aligned token split for display
+        w = words(['a', 'pick', 'and', 'roll'])
+        for k in (2, 3):
+            w[k]['start'], w[k]['end'] = w[1]['start'], w[1]['end']
+        self.assertNotIn('S-SPLICE', codes(episode(base_play(), words=w)))
+        self.assertIn('S-SPLICE', codes(episode(base_play(), words=w), ('info',)))
+
+    def test_partial_overlap_still_warns(self):
+        # V005: a real overlap (E2AL-054 "gambling." / "E2A" outro splice) keeps its warn
+        w = words(['not', 'gambling.', 'E2A']); w[2]['start'] = w[1]['end'] - 0.14
+        self.assertIn('S-SPLICE', codes(episode(base_play(), words=w)))
+
     def test_mid_sentence_gap(self):
         w = words(['the', 'ball', 'goes', 'inside.']); w[3]['start'] += 1.5; w[3]['end'] += 1.5
         self.assertIn('S-SPLICE', codes(episode(base_play(), words=w)))

@@ -1,0 +1,186 @@
+{
+  "004": {
+    "human_review": "PENDING_HUMAN_REVIEW (owner review of V7: 3-second fix O5 lane 3.1 -> 2.25 s; V7 is the current version, no newer folder; QC V005 T-3SEC 0)"
+  },
+  "009": {
+    "human_review": "PENDING_HUMAN_REVIEW (V6 = NEW narration take 2,847 cr + rebuilt plays on 20 Dec; the old C-009-4 listen of V5 is superseded: listen to V6 instead)",
+    "audio": "V6 new take; V004 A-DROPOUT candidate was built on V5 = STALE",
+    "issues": [
+      {
+        "code": "LISTEN",
+        "severity": "P1",
+        "desc": "Full listen of the V6 master (new take, owner corrections)",
+        "evidence": "ENTREGA_V6.md"
+      }
+    ]
+  },
+  "024": {
+    "human_review": "PENDING_HUMAN_REVIEW (listen still pending: voice cut 0:14 \"We attacked it.\"; V2 unchanged since 13 Dec)",
+    "issues": [
+      {
+        "code": "LISTEN",
+        "severity": "P1",
+        "desc": "Owner listen of the voice cut at 0:14 still pending (V2 unchanged)",
+        "evidence": "ENTREGA_V2.md; no newer version"
+      }
+    ]
+  },
+  "026": {
+    "human_review": "PENDING_HUMAN_REVIEW (listen still pending: voice cut naturalness; V2 unchanged since 13 Dec; clip V2/E2AL-026_V2_voice_cut_check.mp3)",
+    "issues": [
+      {
+        "code": "LISTEN",
+        "severity": "P1",
+        "desc": "Owner listen of the V2 voice cut still pending",
+        "evidence": "V2/E2AL-026_V2_voice_cut_check.mp3; no newer version"
+      }
+    ]
+  },
+  "054": {
+    "human_review": "PENDING_HUMAN_REVIEW (V3 20 Dec: same take, outro line swapped for the E2AL-001 one; the C-054-2 mix listen is still pending and now includes the new outro)",
+    "issues": [
+      {
+        "code": "LISTEN",
+        "severity": "P1",
+        "desc": "C-054-2 mix listen still pending (V3 keeps the V2 mix up to 5:52.7 + new outro)",
+        "evidence": "ENTREGA_V3.md: mix identical to V2 up to 352.7 s"
+      }
+    ]
+  },
+  "055": {
+    "human_review": "PENDING_HUMAN_REVIEW (V4 audio = V2 bit-identical, md5 795ca83c…: the C-055-2 voice-cut listen is still pending)",
+    "issues": [
+      {
+        "code": "LISTEN",
+        "severity": "P1",
+        "desc": "C-055-2 voice cut listen still pending (V4 audio = V2 bit-identical)",
+        "evidence": "ENTREGA_V4.md md5 795ca83c226ced780ee4b72e25c416b6"
+      }
+    ]
+  },
+  "056": {
+    "human_review": "PENDING_HUMAN_REVIEW (V4 changed the audio: 3:08 beep inside the take replaced by music bed; C-056-2 listen still pending, now on V4)",
+    "issues": [
+      {
+        "code": "LISTEN",
+        "severity": "P1",
+        "desc": "C-056-2 mix listen pending, now on the V4 audio (beep removal at 3:08)",
+        "evidence": "ENTREGA_V4.md item 7"
+      }
+    ]
+  },
+  "018": {
+    "audio": "V3 = outro swap only; V004 A-DROPOUT candidate built on V2 = STALE"
+  },
+  "011": {
+    "audio": "V4 voice patch; V004 A-DROPOUT candidate built on the pre-20 Dec master = STALE"
+  },
+  "019": {
+    "audio": "V3 new lines; V004 A-DROPOUT candidate STALE"
+  },
+  "020": {
+    "audio": "V3 voice patch; V004 A-DROPOUT candidate STALE"
+  },
+  "051": {
+    "audio": "V3 voice patch; V004 A-DROPOUT candidate STALE"
+  },
+  "057": {
+    "audio": "V3 mix rebuilt; V004 A-DROPOUT candidate STALE"
+  },
+  "050": {
+    "audio": "V3 audio = V2 bit-identical: the V004 A-DROPOUT candidate audio can be remuxed onto the V3 video",
+    "deps": "V004/MASTERS_AUDIO/E2AL-050 candidate (remux -map 0:v -map 1:a -c copy)"
+  },
+  "052": {
+    "audio": "V4 audio = V3/V2 bit-identical: V004 A-DROPOUT candidate audio remuxable onto V4 video",
+    "deps": "V004/MASTERS_AUDIO/E2AL-052 candidate (remux)"
+  },
+  "058": {
+    "audio": "V4 audio identical to the V004 candidate base: remuxable",
+    "deps": "V004/MASTERS_AUDIO/E2AL-058 candidate (remux)"
+  },
+  "021": {
+    "audio": "V004 A-DROPOUT candidate (built on the current V2) still valid; owner listen pending",
+    "deps": "V004/MASTERS_AUDIO/E2AL-021 candidate (labelled V3) awaiting owner listen",
+    "issues": [
+      {
+        "code": "A-DROPOUT",
+        "severity": "P1",
+        "desc": "Intro mix dropout in the current V2 (owner deferred); candidate fix exists",
+        "evidence": "V004/MASTERS_AUDIO/A_DROPOUT_TABLE.md (measured on this same V2 master; master not in the cloud now)"
+      }
+    ]
+  },
+  "022": {
+    "audio": "V004 A-DROPOUT candidate (built on the current V2) still valid; owner listen pending",
+    "deps": "V004/MASTERS_AUDIO/E2AL-022 candidate (labelled V3) awaiting owner listen",
+    "issues": [
+      {
+        "code": "A-DROPOUT",
+        "severity": "P1",
+        "desc": "Intro mix dropout in the current V2 (owner deferred); candidate fix exists",
+        "evidence": "V004/MASTERS_AUDIO/A_DROPOUT_TABLE.md (measured on this same V2 master; master not in the cloud now)"
+      }
+    ]
+  },
+  "044": {
+    "audio": "V004 A-DROPOUT candidate (built on the current V2) still valid; owner listen pending",
+    "deps": "V004/MASTERS_AUDIO/E2AL-044 candidate (labelled V3) awaiting owner listen",
+    "issues": [
+      {
+        "code": "A-DROPOUT",
+        "severity": "P1",
+        "desc": "Intro mix dropout in the current V2 (owner deferred); candidate fix exists",
+        "evidence": "V004/MASTERS_AUDIO/A_DROPOUT_TABLE.md (measured on this same V2 master; master not in the cloud now)"
+      }
+    ]
+  },
+  "045": {
+    "audio": "V004 A-DROPOUT candidate (built on the current V2) still valid; owner listen pending",
+    "deps": "V004/MASTERS_AUDIO/E2AL-045 candidate (labelled V3) awaiting owner listen",
+    "issues": [
+      {
+        "code": "A-DROPOUT",
+        "severity": "P1",
+        "desc": "Intro mix dropout in the current V2 (owner deferred); candidate fix exists",
+        "evidence": "V004/MASTERS_AUDIO/A_DROPOUT_TABLE.md (measured on this same V2 master; master not in the cloud now)"
+      }
+    ]
+  },
+  "046": {
+    "audio": "V004 A-DROPOUT candidate (built on the current V2) still valid; owner listen pending",
+    "deps": "V004/MASTERS_AUDIO/E2AL-046 candidate (labelled V3) awaiting owner listen",
+    "issues": [
+      {
+        "code": "A-DROPOUT",
+        "severity": "P1",
+        "desc": "Intro mix dropout in the current V2 (owner deferred); candidate fix exists",
+        "evidence": "V004/MASTERS_AUDIO/A_DROPOUT_TABLE.md (measured on this same V2 master; master not in the cloud now)"
+      }
+    ]
+  },
+  "047": {
+    "audio": "V004 A-DROPOUT candidate (built on the current V2) still valid; owner listen pending",
+    "deps": "V004/MASTERS_AUDIO/E2AL-047 candidate (labelled V3) awaiting owner listen",
+    "issues": [
+      {
+        "code": "A-DROPOUT",
+        "severity": "P1",
+        "desc": "Intro mix dropout in the current V2 (owner deferred); candidate fix exists",
+        "evidence": "V004/MASTERS_AUDIO/A_DROPOUT_TABLE.md (measured on this same V2 master; master not in the cloud now)"
+      }
+    ]
+  },
+  "049": {
+    "audio": "V004 A-DROPOUT candidate (built on the current V2) still valid; owner listen pending",
+    "deps": "V004/MASTERS_AUDIO/E2AL-049 candidate (labelled V3) awaiting owner listen",
+    "issues": [
+      {
+        "code": "A-DROPOUT",
+        "severity": "P1",
+        "desc": "Intro mix dropout in the current V2 (owner deferred); candidate fix exists",
+        "evidence": "V004/MASTERS_AUDIO/A_DROPOUT_TABLE.md (measured on this same V2 master; master not in the cloud now)"
+      }
+    ]
+  }
+}
