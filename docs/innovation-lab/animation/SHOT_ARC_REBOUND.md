@@ -115,3 +115,30 @@ no tip-outs, no spin); the catch is always a two-hand overhead V3.3 catch with a
 rebound, no one-hand tap); scene design (who boxes out) and the miss parameters were chosen by a scan, the chain only
 decides who reaches the ball. `rebArc` overlay/title did not show in the stills (not investigated). Not for production
 without owner review (needs `shotArc` approval too).
+
+## 6. Rebound clips + frame-by-frame motion check (Lab rebclip, S2 wave 7)
+
+    python3 -I tools/lab/shotarc/clip_props_v33.py --play <reb play> --out p.json      # release -> catch -> landing -> first action, <= 4.5 s
+    cd template && npx tsx scripts/lab-qc-motion-dump.mts tactical/plays/<play>.json md.json 120
+    python3 -I tools/lab/shotarc/rebclip_motion.py --play <play> --mdump md.json --opp <box-out opponent>
+    python3 -I tools/lab/shotarc/gen_rebclip_plays.py        # zone32d-c-rebchain-def-lj (new id)
+    python3 -I tools/lab/shotarc/test_rebclip.py [--fast]    # 41/41 PASS (29 with --fast)
+
+- **Invisible ring / rebArc / title in the wave-6 stills (fixed, props only)**: every Tactical3D overlay is age-faded
+  (fade-in 0.25 s, ring grow 0.3 s) and the stills were rendered at `--frame=0` with overlays starting at 0 -> alpha 0.
+  `still_props_v33.py` now starts them at shot-local -0.5 s. No engine change.
+- `rebclip_motion.py`: palms vs ball (PALM_GAP > 0.19 m from the centre while owner), joint/ball teleport per 120 Hz frame,
+  jump take-off / apex / landing from the ankles vs the ballistic air time, landing owner, capsule body gap rebounder vs
+  opponents (INTERPENETRATION < 0). Exit 1 on errors.
+- Defects found in `zone32d-c-rebchain-def` (wave 6): (1) X5 pelvis drops to 0.15 m (sits on the floor) at 2.80-2.95 s,
+  caused only by the `reb` event (compile33 merges the box-out move with the chain's 0.27 m approach drift and cuts it at the
+  jump stop); base play has pelvis >= 0.94 m; (2) jump too high (ankles +0.79 m, pelvis 1.82 m); (3) right elbow swivel
+  snap 30 m/s. `zone32d-c-rebchain-def-lj` = same chain with `h_max 0.55` (catch z 2.71, H 0.464) + existing opt-in
+  `v33still` X5 [3.15, 3.75] + `finalize(tol 0.10)` (hands re-solved, 8.5 cm re-blended): pelvis >= 0.70 m, ankles +0.57 m,
+  air time ratio 0.99, palms 0.134 m, elbow max 15 m/s. qc2 X5 MV_* 9 -> 4 (PELVIS_LOW, FOOT_SLIDE, 2 PELVIS_POP gone);
+  ERROR ACCEL 6 = base tracks; ball suite 14/15 (= wave 6). test-play 24/25: Realism-V2 hook ball (legacy, not the V3.3
+  render) steps 0.14 m one frame 0.28 s after the catch (16.2 m/s; wave-6 def has the same step at 14.6 m/s).
+- Clips (V3.3, cinema, 1080x1920, 79-85 s render each at concurrency 3) + frame strips -> `SHOWROOM/S2/C_rebclip/`.
+  qc2 --visual-qa --kind silent_3d_prototype: floor flicker 0 bad / 0 blinks; LOCAL_BLINK/DROPOUT heuristics = camera dolly
+  (checked on crops). Remaining: O4 elbow swivel 20 m/s for 1-2 frames (engine arm IK, untouched); box-out has no body
+  contact (min gap 0.49 m).

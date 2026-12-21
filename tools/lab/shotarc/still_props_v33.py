@@ -7,6 +7,8 @@
       --gl=swangle --concurrency=2 --timeout=240000 --browser-executable=<headless shell>
 --at catch = the reb event's t1 (+ --dt). The camera orbits the catch point; a gold ring marks the rebounder and the
 existing `rebArc` overlay draws the flight of the reb event (= the chained path) up to the frozen time.
+Lab rebclip (S2 wave 7) fix: overlays/title start at shot-local -0.5 s. Before, they started at 0 and the still was
+rendered at --frame=0, where every Tactical3D overlay has age 0 -> fade-in alpha 0 (ring/rebArc/title invisible).
 """
 import argparse
 import json
@@ -15,6 +17,8 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 PLAYS = os.path.join(ROOT, 'template', 'tactical', 'plays')
+# overlays are age-faded (fade-in 0.25 s, ring grow 0.3 s): starting them before frame 0 makes frame 0 fully visible
+PRE = -0.5
 
 
 def main():
@@ -36,10 +40,10 @@ def main():
     rig = {'type': 'orbit', 'target': tgt, 'dist': a.dist, 'pitch': a.pitch, 'yaw': a.yaw, 'fov': a.fov}
     shot = {'id': 'still', 'name': 'rebchain still', 'at': 0.0, 'play': 'P', 'remap': [[0, t], [2.0, t]],
             'camera': [{'at': 0, 'rig': rig}],
-            'ov3': [{'type': 'ring', 'player': reb['player'], 'color': '#C9A24D', 'size': 1.0, 'pulse': False, 'from': 0, 'to': 2.0},
-                    {'type': 'rebArc', 't0': reb['t0'], 't1': reb['t1'], 'ahead': 0.0, 'color': '#FFE3A3', 'size': 0.03, 'from': 0, 'to': 2.0}]}
+            'ov3': [{'type': 'ring', 'player': reb['player'], 'color': '#C9A24D', 'size': 1.0, 'pulse': False, 'from': PRE, 'to': 2.0},
+                    {'type': 'rebArc', 't0': reb['t0'], 't1': reb['t1'], 'ahead': 0.0, 'color': '#FFE3A3', 'size': 0.03, 'from': PRE, 'to': 2.0}]}
     if a.title:
-        shot['screen'] = [{'type': 'title', 'lines': a.title.split('|'), 'gold': [0], 'reveal': 'none', 'from': 0, 'to': 2.0, 'y': 230, 'size': 80, 'noOut': True}]
+        shot['screen'] = [{'type': 'title', 'lines': a.title.split('|'), 'gold': [0], 'reveal': 'none', 'from': PRE, 'to': 2.0, 'y': 230, 'size': 80, 'noOut': True}]
     ep = {'id': 'rebchain-still', 'title': a.play, 'fps': 30, 'voice': 'bhbs/silence.wav', 'tail': 1.0, 'autoSfx': False, 'pinV2': True, 'env': 'cinema',
           'athleteRenderer': 'v33', 'words': [{'text': '.', 'start': 0.0, 'end': 0.5}], 'subtitleGroups': [], 'keywords': [],
           'subtitleHide': [[0, 2.0]], 'shots': [shot], 'plays': {'P': play}}
