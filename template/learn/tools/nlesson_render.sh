@@ -7,7 +7,7 @@ set -e
 EP=$1; K=$2; CH=${CH:-450}; CONC=${CONC:-2}
 HS=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell
 PUB=${PUBLIC_DIR:-/home/user/e2a-tiktok-media/template/public}
-W=/tmp/v005les/render-$K; B=/tmp/v005les/bundle
+W=/tmp/v005les/render-$K; B=/tmp/v005les/bundle-$K   # per lesson: the bundle copies public/ at build time (a shared bundle missed the N02 mix)
 mkdir -p $W
 P=$EP/props.json
 if [ ! -f $B/index.html ]; then
