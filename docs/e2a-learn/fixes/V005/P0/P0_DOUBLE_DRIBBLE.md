@@ -60,7 +60,20 @@ proposal for the kit owner = end the wait with `dribble=True` instead of a plain
 ## 4. Candidates rendered (masters in the project folder) — PRODUCTION_CANDIDATE / PENDING_HUMAN_REVIEW
 Changed GOPs only (`master_splice.py --bundle`), audio copied bit for bit from the base, frames outside the windows
 decode-identical. Base = the highest existing candidate (fixes stack). Details + sha256 in each ENTREGA.
-See the table in the final section (filled after each render).
+Reproducibility of each source checked first (still of a frame from the unchanged props vs the master frame: PSNR 41.9–42.7 dB).
+
+| Lesson | Base (why) | New | Windows (frames) | Outside frames identical | Audio md5 identical | Loudness | sha256 (produced file) | Where |
+|---|---|---|---|---|---|---|---|---|
+| 056 | V5 (libfix SYS-7 captions on V4) | **V6** | 4330–4949, 10060–10268 | 9974 / 0 diff | yes | −14.6 LUFS → −14.6 | `c9990ee1df7083e0cd3dda5ee525885225b52f8e8b4fc814936926d0a89c53ce` | `E2AL-056_DEFENDING_DHO/V6/` |
+| 060 | V5 (libfix A-DROPOUT audio; video = V4) | **V6** | 5400–6299 | 12286 / 0 diff | yes | −14.2 → −14.2 | `187dbfcd79bd58c4d09f47d6529ff155c2d7737b6e34394795eab9b5f739128f` | `E2AL-060_SCRAM_SWITCH_MISMATCH_DEFENSE/V6/` |
+| 050 | V4 (libfix A-DROPOUT audio; video = V3) | **V5** | 5116–5649 | 11700 / 0 diff | yes | −14.6 → −14.6 | `8d6bfb009e19591caa44803ddb2f06583d1f14d43bc4562b4ae1bf044c8d2868` | `E2AL-050_HORNS_OFFENSE/V5/` |
+| 059 | V4 (libfix A-DROPOUT audio; video = V3) | **V5** | 5400–5849 | 10335 / 0 diff | yes | −14.7 → −14.7 | `0eba2b8798c15eaee90bc63d2f2a39e96099ce9b659b5a4155b84f71f87649c6` | parts only in `E2AL-059_PRESS_INTO_HALFCOURT/V5/` (folder full, see below); full package `/tmp/p0fix/deliver059_V5/` |
+
+Project folder: at 21:03Z it started refusing writes ("No space left on device"; 400 MB, then any size). 056/060/050 were
+delivered complete before that. 059 V5: the 5 × 100 MB parts + .sha256 are there (part00 carries the folder's C2PA box,
+parts 01–04 byte-identical) but JOIN_PARTS.txt, qc/, props and ENTREGA_V5.md are only in `/tmp/p0fix/deliver059_V5/`
+(container) — upload when the folder accepts writes. Coach review points: 050 (the two-hand handoff 'present' is replaced
+by a fake with the dribble alive) and the general look of a stationary live dribble while the handler waits.
 
 ## 5. BLOCKED (masters only on the owner's PC): 038 V2, 031 V2, 040 V2, 025 V2, 007 V4
 Data + props fixed and validated; before/after stills (same engine, 20 Dec bundle of 056's source, before = current props,
