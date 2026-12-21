@@ -60,3 +60,38 @@ Results (21 Dec, 1 render each): detail v2 (3D sequence re-rendered: the v1 plat
 3D still `corner`), layout check 0 / 0 (v1: 7 / 8 findings); qc2 --visual-qa: only the 2 not-applicable ERRORs (FLOOR_BAD_FRAMES on
 the composite, RT_AUDIO silent); HEURISTIC detail 25 (v1 18: LOCAL_DROPOUT 7 -> 12 on the moving 3D plate, fade overlaps), euro 13
 (v1 12). mind was NOT re-rendered (no reported defect; its v1 props pass the new check); its cover uses the v1 CLEAN twin.
+
+## format2skin (S2 wave 7): white-label skin for the 3D formats + brand3d plates
+Status: **PROTOTYPE FUNCIONAL** (stills only; no 3D video rendered). Engine files untouched (only their opt-in registries are used).
+- `template/src/lab/formats2/Format2.tsx`: optional `skin` prop (type `F2Skin`). Every colour / font goes through ONE resolved
+  `F2Look`: `E2A_LOOK` (the only place that reads MG / E2A / the E2A logo, between `<e2a-look>` markers) or `lookOf(skin)`.
+  Skin = club palette, bundled club fonts (display size fitted with `displayK`), club mark top-left, club name lower third (free
+  window, top band y 230), topic lower thirds in the club look (instead of mg2 SportsLowerThird), crest on the end card (instead of
+  the E2A logo), Spanish disclaimer `DEMO CON MARCA FICTICIA` on EVERY frame incl. the clean twin.
+- `template/src/lab/formats2/mgPalette.ts`: the mg2 overlays read `MG`; a skin swaps those tokens at render (same pattern as the
+  engine `applyBrandTheme`); with no skin it is a no-op (E2A path never writes MG). mg / mg2 sources not edited.
+- **E2A identity**: `python3 -I tools/lab/formats/e2a_identity.py check --target all` -> 38/38 md5 identical (19 FormatReel + 19
+  Format2 stills: mind / detail / euro + clean twins). Format2 baseline recorded with the pre-change Format2 (244f010f) and re-checked
+  after the change (twice). Plates = deterministic placeholders (`tools/lab/formats/format2_fixture.py`): no 3D render, no /tmp plates.
+- `tools/lab/studio/whitelabel_format.py`: `whitelabel()` dispatches mind | detail | euro (Format2 props with `segs`) to
+  `whitelabel_format2()`: skin from the same `derive_skin` QC, mg2 tokens, "E2A" -> club short, E2A motto -> club tagline,
+  disclaimer, refuses real brands.
+- **The plate gap**: the 3D plates (court, kits, stands, centre logo, vis3 layer plates) are rendered by vis3 `VIS3Lab`, which forces
+  the E2A theme. New Lab comp `F2PlateGallery` (`formats2/plates3d.tsx`, entry `plates_entry.tsx`) = the same render + optional
+  `brand3d` {brand, crest}: brandDerive kits + theme + court look (as LabBrand3D), crest at centre court, vis3 floor-layer tokens (C3)
+  in the club accent. `tools/lab/formats/gen_format2_plates.py <props> --frames F,.. --out DIR [--brand B.json]` renders only the plates
+  those stills need (sequence frame by segPt / seqFrame maths, stills, layer stills; slow-motion frames refused). Measured: 2-3 plates
+  in 12-16 s, 1 plate ~7 s (gallery, concurrency 2, plus a one-off ~720 MB bundle of template/public).
+- `tools/lab/studio/client_flow.py`: accepts mind | detail | euro. No 3D video: `--no-render --stills [--plates placeholder|e2a|brand3d]`
+  renders 3 Format2 stills + 1 E2A baseline of the same props and runs the pixel leak check (E2A must trip, skin must pass; with
+  `--plates e2a` the skin is expected to fail = the gap). Demo request `tools/lab/studio/requests/f2_velmora_mind.json`.
+- Measured (21 Dec): client_flow mind / Velmora / brand3d: PASS in 203 s (stills stage 201 s incl. bundle); E2A baseline gold 0.0067
+  navy 0.207 (detected), skinned stills gold 0 navy <= 0.0017 (pass). Skin over real E2A plates: navy 0.005-0.047, gold 0.003-0.004
+  (fails); skin over brand3d plates: all pass.
+- Limits: the three builders' plans are play-specific (detail expects a screen / hand-off, euro a drive + drift): through the
+  pipeline only mind built for the tested gate-passing plays (lab-s2-flare-v33c, lab-s2-backdoor-text-v33c); detail / euro crashed
+  on other plays (pre-existing), and their default plays (chicago-b-backdoor, e2al15-drift, horns-rp-a-help) are blocked by the current
+  basketball gates. Mind subtitles are written for a ball screen (text is not adapted to the flare play). The pipeline edit stage does
+  not call place_labels / check_layout (a LANE label sat near the left edge in the flare still). mg2 still draws small near-black navy
+  literals (label outlines, distance chip) in skins (measured navy <= 0.4 %, under the 2 % limit).
+- Tests: `python3 -m pytest -q tools/tests/test_lab_format2skin.py` (21 + 1 opt-in render with LAB_RENDER=1).

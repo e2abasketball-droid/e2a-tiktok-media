@@ -66,5 +66,27 @@
   "three_650": "8f9bc38f9ac37a317443cd3715bed1a8",
   "wr_clean_40": "139bc7b68008ce45fe45a5973a264646",
   "wr_clean_200": "8067696aa9050154f8aed27b05c645e5"
+ },
+ "format2_props": "format2_fixture.plans() (build_format2 mind/detail/euro + detail/euro clean twins), placeholder plates",
+ "format2_frames": {
+  "mind_45": "b73685b338ce3af3e1b537c539172d8a",
+  "mind_170": "dd10bb93a5915d9f249c6fbf03cba6d6",
+  "mind_280": "059b58425b3ea96468ab503b83fe6e6b",
+  "mind_340": "8d7ce3902d138366862492530f639e4f",
+  "mind_520": "f65cb3eaa3d76e254ed3982295eaa41f",
+  "detail_100": "9883268bb23a2e624257e1b6c7ae6975",
+  "detail_200": "0088e61f651c71d82548320f56df2d86",
+  "detail_270": "33bdd8224818613a71e266491b2dd862",
+  "detail_400": "443feb4d593c7f80540d4d9743c6753e",
+  "detail_560": "2f2070429505da7385a3caf83b66ce08",
+  "euro_60": "cf76363dbea17c6581433dee1070c88c",
+  "euro_140": "c4aa80124dcc5747859d1cd057c13a77",
+  "euro_300": "478208350c6c993b3834c52f1c3c3093",
+  "euro_400": "9671413950c92103fcff0ae96cc94eac",
+  "euro_480": "219e32f126e91ab4cd3b6f9aa060d08f",
+  "euro_560": "b9700c3db0e644fa217287290d266aa9",
+  "detail_clean_270": "e657ade34141eddea1e3cbd4b5a9a1d1",
+  "euro_clean_300": "90eecedd4c3ccdd7fe96e9ac94472bd6",
+  "euro_clean_560": "c4d7447d12abd0d9f4a1c9c48a91e538"
  }
 }

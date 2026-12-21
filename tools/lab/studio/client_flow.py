@@ -2,6 +2,7 @@
 """E2A Lab S2 / studio5: ONE end-to-end commercial demo flow, "a (fictional) club sends a coach request" -> delivery folder.
 
   python3 -I tools/lab/studio/client_flow.py tools/lab/studio/requests/s5_velmora_three.json --out DIR [--no-render] [--with-3d-stills]
+  python3 -I tools/lab/studio/client_flow.py tools/lab/studio/requests/f2_velmora_detail.json --out DIR --no-render --stills [--plates brand3d]
 
 Stages (each reuses an existing Lab tool; nothing re-implemented):
   1 request    e2a.lab.client_request/v1: club brand JSON (FICTIONAL, is_demo true) + the coach's words (input.text) + optional
@@ -17,6 +18,12 @@ Stages (each reuses an existing Lab tool; nothing re-implemented):
                [+ 3D play still of LabClubIdentity with --with-3d-stills])
   8 quote      cost_estimator.client_quote: MEASURED (session-2 timings + this run) vs ASSUMPTION lines -> QUOTE.md / quote.json
   9 showcase   showcase.client_page -> showcase.html (video, stills, identity, measured costs, what is missing for a real club)
+format2skin (2026-12-21): the 3D formats mind | detail | euro (composition Format2) are accepted too: stage 3 builds Format2
+props (build_format2 via the pipeline), stage 4 adds the Format2 skin; NO video for them (3D plates cost ~1.5 s/frame): --stills
+renders 3 Format2 STILLS (club lower third / overlay moment / end card) + 1 E2A baseline still of the same props, and runs the pixel
+leak check on them (E2A must trip, skinned must pass). --plates placeholder (default: deterministic placeholder plates, proves the
+composite) | e2a (real 3D plates, E2A court + kits: the plate gap stays visible and the leak check reports it) | brand3d (real 3D
+plates re-skinned with the brand3d court / kits / crest, gen_format2_plates.py).
 Writes DIR/CLIENT_FLOW.json + README.md. Exit 0 = delivered, 1 = a stage failed (report still written), 2 = bad request.
 Never contacts anyone, never publishes, never generates voice (the quote only forecasts the credits).
 """
@@ -59,8 +66,8 @@ def load_request(path):
     for k in ('request_id', 'club', 'input', 'format'):
         if k not in r:
             raise ValueError(f'request needs "{k}"')
-    if r['format'] not in wl.FORMATS_2D:
-        raise ValueError(f"format {r['format']!r}: the client flow renders 2D formats {wl.FORMATS_2D}")
+    if r['format'] not in wl.FORMATS_2D + wl.FORMATS_3D:
+        raise ValueError(f"format {r['format']!r}: the client flow handles {wl.FORMATS_2D + wl.FORMATS_3D}")
     if not (r['input'].get('text') or r['input'].get('idea')):
         raise ValueError('input needs "text" (coach words) and/or "idea"')
     brand = json.load(open(_abs(r['club']['brand_json'])))
@@ -171,7 +178,61 @@ def identity_card(out_jpg, brand, ident, rep, stills, crest, still3d=None):
     return out_jpg
 
 
-def run(req_path, out, do_render=True, with_3d=False, bdir=BUNDLE):
+def f2_frames(P):
+    """3 informative Format2 frames: club lower third, the first overlay moment outside slow motion / layer fades, the end card"""
+    fps = 30
+    lt = P['skin']['club'].get('lowerThird')
+    picks = [('club lower third', int(((lt['t0'] + lt['t1']) / 2) * fps) if lt else 30)]
+    for o in sorted(P['overlays'], key=lambda o: o['t0']):
+        f = int(((o['t0'] + o['t1']) / 2) * fps)
+        s = next((x for x in P['segs'] if x['t0'] <= f / fps < x['t1']), None)
+        if s and not s.get('slow'):
+            picks.append(('overlay ' + str(o.get('label') or o['kind']).split(' ')[0].lower(), f))
+            break
+    end = [c for c in P.get('cards', []) if c['type'] == 'end']
+    picks.append(('end card', int((end[0]['t0'] + 1.0) * fps) if end else int(P['duration'] * fps) - 15))
+    return picks
+
+
+def f2_stills(src, P, out, plates='placeholder', brand=None, crest=None):
+    """Format2 stills of the skinned props + 1 E2A baseline of the SAME props (no skin) and the pixel leak check on each"""
+    sys.path.insert(0, os.path.join(LAB, 'formats'))
+    import format2_fixture as fx
+    picks = f2_frames(P)
+    base_f = picks[1][1] if len(picks) > 2 else picks[0][1]
+    real = None
+    info = {'plates': plates}
+    if plates in ('e2a', 'brand3d'):
+        import gen_format2_plates as gp
+        frames = sorted({f for _, f in picks})
+        pdir = os.path.join(out, f'plates_{plates}')
+        info['plate_render'] = gp.render(P, frames, pdir, brand if plates == 'brand3d' else None, crest if plates == 'brand3d' else None)
+        real = {'club': pdir}
+        if plates == 'e2a':
+            real['e2a'] = pdir
+        else:
+            edir = os.path.join(out, 'plates_e2a')
+            info['plate_render_e2a_baseline'] = gp.render(P, [base_f], edir)
+            real['e2a'] = edir
+    sdir = os.path.join(out, '_stills')
+    res = fx.stills({'club': P, 'e2a': src}, [('club', f) for _, f in picks] + [('e2a', base_f)], sdir, real, extra=[crest] if crest else ())
+    stills = []
+    for (lab, f) in picks:
+        dst = os.path.join(out, f"still_{lab.replace(' ', '_')}.png")
+        shutil.move(res[f'club_{f}'], dst)
+        stills.append((lab, dst))
+    base_png = os.path.join(out, 'still_e2a_baseline.png')
+    shutil.move(res[f'e2a_{base_f}'], base_png)
+    shutil.rmtree(sdir, ignore_errors=True)
+    splits = {lab: wl.leak_split(p) for lab, p in stills}
+    base = wl.leak_split(base_png)
+    info.update({'frames': {lab: f for lab, f in picks}, 'e2a_baseline_frame': base_f, 'leak': splits, 'e2a_baseline': base,
+                 'baseline_detected': not base['pass'], 'skinned_pass': all(x['pass'] for x in splits.values()),
+                 'limits': {'gold': wl.GOLD_MAX, 'navy': wl.NAVY_MAX}})
+    return stills, info
+
+
+def run(req_path, out, do_render=True, with_3d=False, bdir=BUNDLE, do_stills=False, plates='placeholder'):
     t_all = time.monotonic()
     os.makedirs(out, exist_ok=True)
     rep = {'schema': 'e2a.lab.client_flow/v1', 'request': os.path.relpath(req_path, REPO) if req_path.startswith(REPO) else req_path,
@@ -238,7 +299,24 @@ def run(req_path, out, do_render=True, with_3d=False, bdir=BUNDLE):
     mp4 = os.path.join(out, f'{slug}_{req["format"]}_whitelabel.mp4')
     run_measured = None
     stills = []
-    if do_render:
+    is3d = req['format'] in wl.FORMATS_3D
+    if is3d:
+        # 5 render: never a 3D video here; 6 qc on stills (--stills)
+        stage('render', 'SKIPPED', time.monotonic(), reason='3D format: stills only (--stills), no video in the client flow')
+        if do_stills:
+            t0 = time.monotonic()
+            try:
+                stills, info = f2_stills(src, P, out, plates, brand, crest)
+            except (RuntimeError, ValueError, subprocess.CalledProcessError) as e:
+                stage('stills', 'FAIL', t0, error=str(e)[:400])
+                return finish('FAIL')
+            rep['stills'] = info
+            # plates 'e2a' keep the E2A court / kits: the skinned stills are EXPECTED to fail the pixel check (the plate gap)
+            ok = info['baseline_detected'] and (info['skinned_pass'] or plates == 'e2a')
+            note = 'plate gap: real E2A plates keep the E2A court / kits (expected leak)' if plates == 'e2a' and not info['skinned_pass'] else ''
+            if stage('stills', 'PASS' if ok else 'FAIL', t0, **{k: v for k, v in info.items() if k != 'plate_render'}, note=note) == 'FAIL':
+                return finish('FAIL')
+    elif do_render:
         # 5 render
         t0 = time.monotonic()
         bundle(bdir)
@@ -302,7 +380,10 @@ def run(req_path, out, do_render=True, with_3d=False, bdir=BUNDLE):
     # 9 showcase page
     t0 = time.monotonic()
     timings = {'pipeline (idea -> props)': f"{rep['stages'][2]['seconds']} s"}
-    if do_render:
+    if 'stills' in rep:
+        st_ = next(x for x in rep['stages'] if x['stage'] == 'stills')
+        timings[f"Format2 stills ({rep['stills']['plates']} plates, incl. E2A baseline)"] = f"{st_['seconds']} s (MEASURED)"
+    if do_render and 'render' in rep:
         timings['render 2D (inside the lock, concurrency 2)'] = f"{rep['render']['render_s_in_lock']} s for {rep['render']['duration_s']} s of video (MEASURED)"
         timings['lock wait'] = f"{rep['render']['lock_wait_s']} s"
     html = sc.client_page(os.path.join(out, 'showcase.html'), brand, req, mp4, stills, sheet, Q, wrep, rep['pipeline_verdict'], timings)
@@ -328,8 +409,10 @@ def main(argv=None):
     ap.add_argument('request'); ap.add_argument('--out', required=True)
     ap.add_argument('--no-render', action='store_true'); ap.add_argument('--with-3d-stills', action='store_true')
     ap.add_argument('--bundle', default=BUNDLE)
+    ap.add_argument('--stills', action='store_true', help='3D formats: Format2 stills + pixel leak check (no video)')
+    ap.add_argument('--plates', choices=['placeholder', 'e2a', 'brand3d'], default='placeholder', help='plates of the 3D-format stills')
     a = ap.parse_args(argv)
-    rep = run(os.path.abspath(a.request), os.path.abspath(a.out), not a.no_render, a.with_3d_stills, a.bundle)
+    rep = run(os.path.abspath(a.request), os.path.abspath(a.out), not a.no_render, a.with_3d_stills, a.bundle, a.stills, a.plates)
     print(f"{rep.get('client_id')}: {rep['status']} in {rep.get('seconds')} s -> {a.out}/README.md")
     for s in rep['stages']:
         print(f"  {s['stage']:<10} {s['status']:<8} {s['seconds']} s")

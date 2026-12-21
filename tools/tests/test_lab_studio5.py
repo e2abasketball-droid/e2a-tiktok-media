@@ -85,6 +85,7 @@ def test_e2a_word_replaced_in_on_screen_text():
 
 
 def test_refuses_real_clients_and_3d_formats():
+    # format2skin: a 3D format is accepted only with Format2 props (segs); FormatReel-shaped props with format 'mind' still raise
     b = dict(brand('DEMO_S5_VELMORA'), is_demo=False)
     with pytest.raises(ValueError):
         wl.whitelabel(fake_props(), b)
@@ -225,7 +226,7 @@ def test_demo_requests_are_valid_and_fictional(req):
 def test_bad_request_rejected(tmp_path):
     p = tmp_path / 'r.json'
     p.write_text(json.dumps({'request_id': 'x', 'club': {'brand_json': 'template/src/lab/brands/DEMO_S5_VELMORA.json'}, 'input': {'text': 'a'},
-                             'format': 'mind'}))
+                             'format': 'reel'}))     # format2skin: mind | detail | euro are accepted now; reel is not
     with pytest.raises(ValueError):
         cf.load_request(str(p))
     assert cf.main([str(p), '--out', str(tmp_path / 'o'), '--no-render']) == 2
