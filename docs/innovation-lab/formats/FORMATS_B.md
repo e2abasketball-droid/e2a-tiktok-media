@@ -56,3 +56,7 @@ uses its own mirrored `BoardView` / `boardPx` so 2D and 3D agree (Board.tsx unto
   262 (clear of the freeze tag); euro: RULE 1 on a new `corner` still (camera pulled toward the weak corner), lower thirds at y 230
   (stands / above the board), 2D board at 0.86 width centred (`boardScale`), ring label `HELPED` (the long chip wrapped onto KICK-OUT).
 - Tests: `python3 -m pytest -q tools/tests/test_lab_build_format2.py` (19).
+Results (21 Dec, 1 render each): detail v2 (3D sequence re-rendered: the v1 plates had been cleaned from /tmp) and euro v2 (one new
+3D still `corner`), layout check 0 / 0 (v1: 7 / 8 findings); qc2 --visual-qa: only the 2 not-applicable ERRORs (FLOOR_BAD_FRAMES on
+the composite, RT_AUDIO silent); HEURISTIC detail 25 (v1 18: LOCAL_DROPOUT 7 -> 12 on the moving 3D plate, fade overlaps), euro 13
+(v1 12). mind was NOT re-rendered (no reported defect; its v1 props pass the new check); its cover uses the v1 CLEAN twin.

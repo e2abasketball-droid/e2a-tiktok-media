@@ -33,3 +33,13 @@ FLOOR_BAD_FRAMES is a 3D wood-floor detector and fires on the navy 2D board (not
   the Format2 CLEAN twin) -> existing `FactoryCover` (Anton auto-fit, IG reel + 4:5/3:4 safe areas, 2026 logo) -> `cover_guides`
   safe-area sheet. The cover title is no longer drawn over the video's own titles/subtitles and the logo sits on court, not text.
 - Tests: `python3 -m pytest -q tools/tests/test_lab_formats.py` (18).
+- QC helper: `tools/lab/formats/qc_sheet.py sheet MP4 OUT.jpg` (12 frames at 360x640) / `srt PROPS OUT.srt`.
+
+### Results (21 Dec, real renders, 1 render each; previews `SHOWROOM/S2/P5_formats/*_v2*`)
+| Video | Layout check | qc2 --visual-qa | Notes |
+|---|---|---|---|
+| iq v2 | 0 (v1: 5 incl. YOU/CONTEST overlap) | ERROR = FLOOR_BAD_FRAMES + RT_AUDIO only (not applicable: 2D navy board, silent); 12 HEURISTIC (planned freezes, 1 LOCAL_DROPOUT at the planned YOU -> BEST READ ring swap 13.5 s, B caption 23.7 cps) | caption "0.9 m" = tape |
+| wr v2 | 0 (v1: empty band 343 px + 3 labels on players) | same 2 n/a ERRORs, 10 HEURISTIC | board shows the court to 14 m |
+| three v2 | 0 (v1: empty band 346 px + SWITCH on X1) | same 2 n/a ERRORs, 17 HEURISTIC | |
+Covers (6, clean frames, FactoryCover): `*_v2_cover.jpg` + `*_v2_cover_safe_areas.jpg` + `covers_v2_sheet.jpg`. The 2D covers show an
+empty board under the title gradient (honest but plain); on detail the logo sits on a player (cover time choice, human review).
