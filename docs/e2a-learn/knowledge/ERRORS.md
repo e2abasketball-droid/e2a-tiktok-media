@@ -587,7 +587,7 @@ Evidence paths starting with `E2AL-` are in the private project folder `/mnt/pro
 - **Test:** `template/learn/tools/tests/test_learn_qa_v3.py::RepeatPlay::test_same_animation_as_mistake_and_correct`
 - **Detector limits:** Track identity within 0.08 m; a different play that teaches nothing different is not caught.
 - **Validation:** VALIDATED_AUTO (existing test)
-- **Evidence:** E2AL-009_HELP_DEFENSE_ROTATIONS/V6/ENTREGA_V6.md item 8; /tmp/v005/COMMON.md owner rules
+- **Evidence:** E2AL-009_HELP_DEFENSE_ROTATIONS/V6/ENTREGA_V6.md item 8; V005 session brief (COMMON) owner rules
 
 ### ERR-TEXT-XREF · Other videos cited by number ("In lesson sixteen", "E2AL-022")
 
@@ -853,7 +853,7 @@ Evidence paths starting with `E2AL-` are in the private project folder `/mnt/pro
 - **Test:** `template/learn/tools/tests/test_regression_edit_audio.py::test_err_av_music_too_loud`
 - **Detector limits:** Needs separate voice and music stems on the same timeline.
 - **Validation:** VALIDATED_AUTO (new detector)
-- **Evidence:** docs/e2a-video-memory/12-lessons-rejected.md §1 "Music only 4-9 dB under voice"; /tmp/v005/COMMON.md owner rules
+- **Evidence:** docs/e2a-video-memory/12-lessons-rejected.md §1 "Music only 4-9 dB under voice"; V005 session brief (COMMON) owner rules
 
 ### ERR-AV-BOUNCE-SFX · Ball-bounce / sneaker sound effects
 
@@ -946,7 +946,7 @@ Evidence paths starting with `E2AL-` are in the private project folder `/mnt/pro
 - **Test:** none (PROCESS_RULE)
 - **Detector limits:** Inventory agent responsibility.
 - **Validation:** PROCESS_RULE
-- **Evidence:** /tmp/v005/COMMON.md project facts
+- **Evidence:** V005 session brief (COMMON) project facts
 
 ### ERR-PROC-SCRIBE-EARLY · STT started before the TTS finished (charged twice / wrong file)
 

@@ -26,13 +26,13 @@
       "id": "sys-episode-branches",
       "what": "Per-episode source (plays.py, _gen, props, audio scripts) of the current versions",
       "where": "one claude/project-thread-<x> branch per episode; map /tmp/v005/latest_commit_branch.txt; props of current versions /tmp/learnreg/props_latest/NNN.json + SOURCES.tsv",
-      "source": "/tmp/v005/COMMON.md"
+      "source": "V005 session brief (COMMON)"
     },
     {
       "id": "sys-integration-branch",
       "what": "Integration branch of all Learn tooling",
       "where": "e2a-tiktok-media claude/project-thread-yavgx0 (head a03106c on 21 Dec)",
-      "source": "/tmp/v005/COMMON.md"
+      "source": "V005 session brief (COMMON)"
     },
     {
       "id": "sys-k-detectors",
@@ -44,7 +44,7 @@
       "id": "sys-lab",
       "what": "Innovation Lab reusable tools (separate history)",
       "where": "branch claude/project-thread-r27ykq: tools/lab/pipeline/run.py (idea -> candidate), tools/lab/bbintel/, tools/lab/learnlab/",
-      "source": "/tmp/v005/COMMON.md"
+      "source": "V005 session brief (COMMON)"
     },
     {
       "id": "sys-learn-qa",
@@ -74,7 +74,7 @@
       "id": "sys-project-folder",
       "what": "Private deliverables (masters, renders, review packs)",
       "where": "/mnt/project-files/E2A_LEARN/E2AL-NNN_*/V*/ (current = highest V); V005 deliverables /mnt/project-files/E2A_LEARN/V005/<TEAM>/; folder adds a C2PA box to MP4s (compare framemd5)",
-      "source": "/tmp/v005/COMMON.md"
+      "source": "V005 session brief (COMMON)"
     },
     {
       "id": "sys-resources",

@@ -32,13 +32,13 @@
       "id": "cr-mistake-correct",
       "pref": "Mistake/correct comparisons show a REAL error from the same situation, each with MISTAKE #N and THE RIGHT WAY, both narrated; understandable without audio.",
       "status": "OWNER_RULE",
-      "source": "/tmp/v005/COMMON.md; QUALITY_RULES 9, 16; 053 V3"
+      "source": "V005 session brief (COMMON); QUALITY_RULES 9, 16; 053 V3"
     },
     {
       "id": "cr-narration-matches-picture",
       "pref": "Narration never contradicts the picture; graphics point at the player who actually does the action.",
       "status": "OWNER_RULE",
-      "source": "/tmp/v005/COMMON.md; 010 V6; 059 V3"
+      "source": "V005 session brief (COMMON); 010 V6; 059 V3"
     },
     {
       "id": "cr-no-formula",
@@ -50,13 +50,13 @@
       "id": "cr-one-screen-one-focus",
       "pref": "ONE SCREEN, ONE FOCUS: no split-screen or picture-in-picture during gameplay; one visual idea at a time; max 2 tactical overlays.",
       "status": "OWNER_RULE",
-      "source": "/tmp/v005/COMMON.md; CLAUDE.md rule 5 (visual standard)"
+      "source": "V005 session brief (COMMON); CLAUDE.md rule 5 (visual standard)"
     },
     {
       "id": "cr-positioning",
       "pref": "E2A Learn positioning: \"Develop your Basketball IQ. Understand the game. Make better decisions.\" Two products only: LEARN and CERTIFICATIONS (internal evaluations, never official titles).",
       "status": "OWNER_RULE",
-      "source": "/tmp/v005/COMMON.md (V005 brief)"
+      "source": "V005 session brief (COMMON) (V005 brief)"
     },
     {
       "id": "cr-principles-not-dogma",

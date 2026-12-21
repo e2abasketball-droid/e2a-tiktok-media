@@ -15,7 +15,7 @@
       "id": "tac-ball-realism",
       "rule": "Players dribble when moving with the ball; passes have coherent trajectories; defenders react. A good-looking animation that teaches something wrong is a failure.",
       "status": "OWNER_RULE",
-      "source": "/tmp/v005/COMMON.md owner rules"
+      "source": "V005 session brief (COMMON) owner rules"
     },
     {
       "id": "tac-corners-occupied",
@@ -32,7 +32,7 @@
       "id": "tac-cut-not-driver-path",
       "rule": "Cuts never take the driver's path. Baseline drive: no baseline cut; the corner rises into the middle (between the restricted-area arc and the free-throw line) behind the helper and the wing fills the corner. Baseline and middle drives must look different.",
       "status": "OWNER_CORRECTION",
-      "source": "owner review 20 Dec, E2AL-015 V3 items 4, 7; /tmp/v005/COMMON.md",
+      "source": "owner review 20 Dec, E2AL-015 V3 items 4, 7; V005 session brief (COMMON)",
       "check": "K-CUT-DRIVER-PATH"
     },
     {
@@ -127,7 +127,7 @@
       "id": "tac-screens-credible",
       "rule": "Screens are legal (stationary at contact), physical (defenders go around, slowed, never through) and create a visible advantage.",
       "status": "OWNER_RULE",
-      "source": "/tmp/v005/COMMON.md; QUALITY_RULES 19; E2AL-017 V3"
+      "source": "V005 session brief (COMMON); QUALITY_RULES 19; E2AL-017 V3"
     },
     {
       "id": "tac-short-corner",

@@ -58,7 +58,8 @@ def code_map(errors):
 # ------------------------------------------------------------------------------------------------ suite
 def cmd_suite(a):
     errors = load_errors()
-    files = sorted({e['test']['path'] for e in errors if e.get('test')})
+    files = sorted({e['test']['path'] for e in errors if e.get('test')} |
+                   {os.path.relpath(f, ROOT) for f in glob.glob(os.path.join(ROOT, 'template/learn/tools/tests/test_regression_*.py'))})
     xml = tempfile.NamedTemporaryFile(suffix='.xml', delete=False).name
     r = subprocess.run([sys.executable, '-m', 'pytest', '-q', '-p', 'no:cacheprovider', f'--junitxml={xml}'] + [os.path.join(ROOT, f) for f in files],
                        cwd=ROOT, capture_output=True, text=True)
@@ -104,6 +105,25 @@ def cmd_suite(a):
 
 
 # ------------------------------------------------------------------------------------------------ check
+RUN_TOOLS = ('learn_qa.py', 'learn_qa_v3.py', 'detectors.py', 'text_lint.py', 'audio_detectors.py')
+AUDIO_CODES = {'K-BEEP', 'K-MUSIC-LOUD', 'K-LOUDNESS'}
+
+
+def needs_input(e, have_audio, have_srt):
+    """Return 'NOT_CHECKED (...)' when this check run could not evaluate the rule, else None.
+    A rule must never read PASS just because its input (master audio, SRT, external tool) was not given."""
+    d = e.get('detector') or {}
+    tool = str(d.get('tool') or '')
+    codes = CODE_RE.findall(str(d.get('code') or ''))
+    if not tool.endswith(RUN_TOOLS) or d.get('branch'):
+        return f'NOT_CHECKED (run {os.path.basename(tool) or "manual"})'
+    if not have_audio and codes and all(c in AUDIO_CODES or c.startswith('F-') for c in codes):
+        return 'NOT_CHECKED (needs --audio / master)'
+    if not have_srt and codes and all(c.startswith('K-SRT') for c in codes):
+        return 'NOT_CHECKED (needs SRT)'
+    return None
+
+
 def find_inputs(path):
     if os.path.isfile(path):
         return path, []
@@ -159,7 +179,8 @@ def cmd_check(a):
         if e['id'] not in auto_ids and e['id'] not in status:
             continue
         s = status.get(e['id'])
-        st = 'PASS' if not s else ('FAIL (gate)' if s['gate'] else ('REVIEW' if s['warn+'] else 'INFO'))
+        need = needs_input(e, bool(a.audio), bool(srts))
+        st = need if (need and not s) else 'PASS' if not s else ('FAIL (gate)' if s['gate'] else ('REVIEW' if s['warn+'] else 'INFO'))
         lines.append(f'| {e["id"]} | {st} | {s["warn+"] if s else 0} | {s["info"] if s else 0} | {", ".join(sorted(s["codes"])) if s else ""} |')
     lines += ['', '## Blocking findings', ''] + [f'- {Q.mmss(f.get("t0", 0))} `{f["code"]}` {f.get("who", "")}: {f["msg"]}' for f in gate[:80]]
     md = '\n'.join(lines) + '\n'

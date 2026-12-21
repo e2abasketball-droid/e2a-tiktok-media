@@ -54,7 +54,7 @@ TACTICS = [
     dict(id='tac-offball-adjust', rule='Off-ball players adjust on drives: the weak-side wing slides up behind a middle drive; nobody stays static.', status='OWNER_CORRECTION',
          source='owner review 20 Dec, E2AL-015 V3 item 10', check='K-DRIVE-STATIC'),
     dict(id='tac-cut-not-driver-path', rule='Cuts never take the driver\'s path. Baseline drive: no baseline cut; the corner rises into the middle (between the restricted-area arc and the free-throw line) behind the helper and the wing fills the corner. Baseline and middle drives must look different.', status='OWNER_CORRECTION',
-         source='owner review 20 Dec, E2AL-015 V3 items 4, 7; /tmp/v005/COMMON.md', check='K-CUT-DRIVER-PATH'),
+         source='owner review 20 Dec, E2AL-015 V3 items 4, 7; V005 session brief (COMMON)', check='K-CUT-DRIVER-PATH'),
     dict(id='tac-cut-timing', rule='Cut behind the help after the helper commits; cutting before the help arrives lets the defender go with you (015 Mistake #2). Refill the corner.', status='OWNER_CORRECTION', source='E2AL-015 V3 item 9'),
     dict(id='tac-low-man', rule='The main help against any penetration is the LOW MAN: he reads early and stops the ball BEFORE the restricted area; he never waits under the rim. After helping he stays with the driver (no second effort).', status='OWNER_CORRECTION',
          source='owner review 20 Dec (12 points), E2AL-009 V6 ENTREGA "Sistema que enseña ahora todo el vídeo"', check='K-HELP-LATE'),
@@ -80,21 +80,21 @@ TACTICS = [
     dict(id='tac-matchup-top-floor', rule='2-3 matchup: top defenders follow a cutter across, hand him off and go straight back up (never below y 4.6 off the ball); the back-line defender reads a baseline screen early and beats the runner to the corner.', status='OWNER_CORRECTION', source='E2AL-053 V3 CHANGES items 2, 7'),
     dict(id='tac-strong-side-help', rule='Attacking closeouts example 3: see the strong-side helper and drive anyway; make him commit to the ball; his man in the corner stays open; kick to the corner. "The drive created the help, and the pass created the shot."', status='OWNER_CORRECTION', source='E2AL-020 V3 §1'),
     dict(id='tac-option-not-rule', rule='Present alternative actions as options, not rules (badge OPTION · NOT A RULE), e.g. the wing-corner exchange with an indirect screen in 017.', status='OWNER_CORRECTION', source='owner thread "Ampliar bloqueo indirecto del Learn 017", E2AL-017 V3 CHANGES'),
-    dict(id='tac-screens-credible', rule='Screens are legal (stationary at contact), physical (defenders go around, slowed, never through) and create a visible advantage.', status='OWNER_RULE', source='/tmp/v005/COMMON.md; QUALITY_RULES 19; E2AL-017 V3'),
-    dict(id='tac-ball-realism', rule='Players dribble when moving with the ball; passes have coherent trajectories; defenders react. A good-looking animation that teaches something wrong is a failure.', status='OWNER_RULE', source='/tmp/v005/COMMON.md owner rules'),
+    dict(id='tac-screens-credible', rule='Screens are legal (stationary at contact), physical (defenders go around, slowed, never through) and create a visible advantage.', status='OWNER_RULE', source='V005 session brief (COMMON); QUALITY_RULES 19; E2AL-017 V3'),
+    dict(id='tac-ball-realism', rule='Players dribble when moving with the ball; passes have coherent trajectories; defenders react. A good-looking animation that teaches something wrong is a failure.', status='OWNER_RULE', source='V005 session brief (COMMON) owner rules'),
 ]
 
 CREATIVE = [
-    dict(id='cr-one-screen-one-focus', pref='ONE SCREEN, ONE FOCUS: no split-screen or picture-in-picture during gameplay; one visual idea at a time; max 2 tactical overlays.', status='OWNER_RULE', source='/tmp/v005/COMMON.md; CLAUDE.md rule 5 (visual standard)'),
+    dict(id='cr-one-screen-one-focus', pref='ONE SCREEN, ONE FOCUS: no split-screen or picture-in-picture during gameplay; one visual idea at a time; max 2 tactical overlays.', status='OWNER_RULE', source='V005 session brief (COMMON); CLAUDE.md rule 5 (visual standard)'),
     dict(id='cr-clarity-first', pref='Clarity > framework: dynamic editing must improve tactical understanding, never obscure it; one tactical camera per idea, no gratuitous orbits.', status='OWNER_RULE', source='CLAUDE.md rule 6; 12-lessons-rejected.md'),
-    dict(id='cr-mistake-correct', pref='Mistake/correct comparisons show a REAL error from the same situation, each with MISTAKE #N and THE RIGHT WAY, both narrated; understandable without audio.', status='OWNER_RULE', source='/tmp/v005/COMMON.md; QUALITY_RULES 9, 16; 053 V3'),
-    dict(id='cr-narration-matches-picture', pref='Narration never contradicts the picture; graphics point at the player who actually does the action.', status='OWNER_RULE', source='/tmp/v005/COMMON.md; 010 V6; 059 V3'),
+    dict(id='cr-mistake-correct', pref='Mistake/correct comparisons show a REAL error from the same situation, each with MISTAKE #N and THE RIGHT WAY, both narrated; understandable without audio.', status='OWNER_RULE', source='V005 session brief (COMMON); QUALITY_RULES 9, 16; 053 V3'),
+    dict(id='cr-narration-matches-picture', pref='Narration never contradicts the picture; graphics point at the player who actually does the action.', status='OWNER_RULE', source='V005 session brief (COMMON); 010 V6; 059 V3'),
     dict(id='cr-cite-by-title', pref='Other videos are cited by title, never by number (SYS-11).', status='OWNER_RULE', source='owner 13 Dec (SYS-11), 020 V2 _voice.py comment'),
     dict(id='cr-brand', pref='Navy #0B1C3D, gold #C9A24D, deep gold #A9842F, white; red only for errors; Anton + Inter; 2026 E2A Sports Academy logo (never redraw, never the old white logo).', status='OWNER_RULE', source='CLAUDE.md rule 4'),
     dict(id='cr-language', pref='Videos in English (US spelling, SYS-10); talk to the owner in Spanish; no AI labels unless required.', status='OWNER_RULE', source='CLAUDE.md rule 9; SYS-10'),
     dict(id='cr-principles-not-dogma', pref='Present debatable variants as "a common version; coaches adjust the details"; avoid absolute claims.', status='OWNER_CORRECTION', source='CORRECTION_TRACKER.csv 001-01/02/04'),
     dict(id='cr-no-formula', pref='Content type -> framework; do not reuse the same hook/structure for every video.', status='OWNER_RULE', source='12-lessons-rejected.md (formula fatigue); CLAUDE.md rule 6'),
-    dict(id='cr-positioning', pref='E2A Learn positioning: "Develop your Basketball IQ. Understand the game. Make better decisions." Two products only: LEARN and CERTIFICATIONS (internal evaluations, never official titles).', status='OWNER_RULE', source='/tmp/v005/COMMON.md (V005 brief)'),
+    dict(id='cr-positioning', pref='E2A Learn positioning: "Develop your Basketball IQ. Understand the game. Make better decisions." Two products only: LEARN and CERTIFICATIONS (internal evaluations, never official titles).', status='OWNER_RULE', source='V005 session brief (COMMON) (V005 brief)'),
 ]
 
 AV_NORMS = [
@@ -104,7 +104,7 @@ AV_NORMS = [
     dict(id='av-narrator', norm='Narrator Nathaniel (ElevenLabs 9rR45HW0vcBmpCbkc4m9, eleven_v4), one continuous take, no voice settings; re-edits reuse the take; patches = one patch take cut inside measured silences.', status='OWNER_RULE', source='CLAUDE.md rules 1, 8'),
     dict(id='av-outro', norm='Standard Learn outro = E2AL-001\'s line "E2A Learn. More than a game." (template/public/learn/outro/e2a-learn-outro-ref.wav, outro_standard.py on branch vzmecj), starting when the end card is fully on screen (~0.18 s after), said once. Never generate a new outro.', status='OWNER_RULE', source='owner 20 Dec (010/012/014/018/020/051/054 corrections); ' + PF + 'OUTRO_ESTANDAR/README.md', check='K-OUTRO'),
     dict(id='av-stt', norm='Real STT (Scribe) of every new audio part and of the master\'s last 10 s; TTS alignment is not proof.', status='OWNER_RULE', source='CLAUDE.md rule 8'),
-    dict(id='av-subtitles-style', norm='White minimal subtitles: no boxes, no karaoke.', status='OWNER_RULE', source='/tmp/v005/COMMON.md'),
+    dict(id='av-subtitles-style', norm='White minimal subtitles: no boxes, no karaoke.', status='OWNER_RULE', source='V005 session brief (COMMON)'),
     dict(id='av-sys3', norm='SYS-3: captions never cover the ball or the ball carrier (caption_cover.place_captions).', status='STANDARD', source='048 V2 CHANGES; caption_cover.py (episode branches)'),
     dict(id='av-sys4-5', norm='SYS-4: bottom captions at bottom 112 px without touching the legend; SYS-5: caption sub-line bold 700 22 px in the original red #E5483A.', status='STANDARD', source='016/017/019 V2 notes (00_SISTEMICOS)'),
     dict(id='av-sys6', norm='SYS-6: SRT <= 42 characters x 2 lines, cues 1.0-7.0 s, orphan tails merged.', status='STANDARD', source='048 V2 CHANGES; srt.py', check='K-SRT'),
@@ -116,8 +116,8 @@ AV_NORMS = [
 ]
 
 SYSTEMS = [
-    dict(id='sys-integration-branch', what='Integration branch of all Learn tooling', where='e2a-tiktok-media claude/project-thread-yavgx0 (head a03106c on 21 Dec)', source='/tmp/v005/COMMON.md'),
-    dict(id='sys-episode-branches', what='Per-episode source (plays.py, _gen, props, audio scripts) of the current versions', where='one claude/project-thread-<x> branch per episode; map /tmp/v005/latest_commit_branch.txt; props of current versions /tmp/learnreg/props_latest/NNN.json + SOURCES.tsv', source='/tmp/v005/COMMON.md'),
+    dict(id='sys-integration-branch', what='Integration branch of all Learn tooling', where='e2a-tiktok-media claude/project-thread-yavgx0 (head a03106c on 21 Dec)', source='V005 session brief (COMMON)'),
+    dict(id='sys-episode-branches', what='Per-episode source (plays.py, _gen, props, audio scripts) of the current versions', where='one claude/project-thread-<x> branch per episode; map /tmp/v005/latest_commit_branch.txt; props of current versions /tmp/learnreg/props_latest/NNN.json + SOURCES.tsv', source='V005 session brief (COMMON)'),
     dict(id='sys-learn-qa', what='Props QC scanner (43 + 20 detectors) + classifier + batch', where='template/learn/tools/learn_qa.py, learn_qa_v3.py, learn_qa_classify.py, learn_qa_batch.py; doc template/learn/QA_SCANNER.md', source='E2A_LEARN_V004_MASTER_REPORT.md'),
     dict(id='sys-k-detectors', what='Prevention detectors added by the continuous learning system (K-codes), text lint, audio detectors', where='tools/learn_knowledge/detectors.py, text_lint.py, audio_detectors.py', source='this system (V005)'),
     dict(id='sys-play-audits', what='Play audits (2D)', where='template/learn/tools/spacing_audit.py, ballhandling_audit.py, matchup_audit.py, lane3s_audit.py (prefer learn_qa T-3SEC: lane3s returns 0 silently on missing inputs)', source='QUALITY_RULES.md; STATUS §3'),
@@ -127,8 +127,8 @@ SYSTEMS = [
     dict(id='sys-engine-flags', what='Opt-in engine flags that fixed owner corrections', where='play.v33legs (+ v33legsJump, v33legsReach), v33faceUp, catchV2, shotFake, dribbleGuard, secure_catch; kits: matchup.py top_floor, manpress gap_help, horns ball_screen(drop_low)', source='episode ENTREGA notes 006/008/011/014/052/053/054/050; QUALITY_RULES 17'),
     dict(id='sys-resources', what='Lesson packs, diagrams, chapters', where='docs/e2a-learn/pilot-resources/ (build.py schema e2a.learn.lesson/v2, court_svg.py, chapters.json); docs/e2a-learn/content/ (concepts, glossary, assessments)', source='V004 report'),
     dict(id='sys-learn-unit', what='One lesson -> educational unit (summary, concepts, glossary, diagrams, questions, catalog item)', where='tools/learn_unit/build_unit.py; pipeline docs/e2a-learn/automation/PIPELINE.md', source='this system (V005)'),
-    dict(id='sys-lab', what='Innovation Lab reusable tools (separate history)', where='branch claude/project-thread-r27ykq: tools/lab/pipeline/run.py (idea -> candidate), tools/lab/bbintel/, tools/lab/learnlab/', source='/tmp/v005/COMMON.md'),
-    dict(id='sys-project-folder', what='Private deliverables (masters, renders, review packs)', where='/mnt/project-files/E2A_LEARN/E2AL-NNN_*/V*/ (current = highest V); V005 deliverables /mnt/project-files/E2A_LEARN/V005/<TEAM>/; folder adds a C2PA box to MP4s (compare framemd5)', source='/tmp/v005/COMMON.md'),
+    dict(id='sys-lab', what='Innovation Lab reusable tools (separate history)', where='branch claude/project-thread-r27ykq: tools/lab/pipeline/run.py (idea -> candidate), tools/lab/bbintel/, tools/lab/learnlab/', source='V005 session brief (COMMON)'),
+    dict(id='sys-project-folder', what='Private deliverables (masters, renders, review packs)', where='/mnt/project-files/E2A_LEARN/E2AL-NNN_*/V*/ (current = highest V); V005 deliverables /mnt/project-files/E2A_LEARN/V005/<TEAM>/; folder adds a C2PA box to MP4s (compare framemd5)', source='V005 session brief (COMMON)'),
 ]
 
 APPROVED_EXAMPLES = [
@@ -138,7 +138,7 @@ APPROVED_EXAMPLES = [
     dict(id='ex-015-v2-corner-stays', what='Corner that STAYS when staying is right (pin "STAYS IN THE CORNER")', status='CORRECTED_VERSION (PENDING_HUMAN_REVIEW)', where='E2AL-015 V3 0:22', source='E2AL-015 V3 ENTREGA item 3'),
     dict(id='ex-057-v3-short-corner', what='2-1-2 short corner: the middle plays the ball, the low stays in the corner', status='CORRECTED_VERSION (PENDING_HUMAN_REVIEW)', where='E2AL-057 V3 2:18 (play e2al57-c5-short)', source='057 V3 CHANGES'),
     dict(id='ex-019-v3-3v2', what='3 v 2 with corner + near-rim spacing and three reads of the back defender', status='CORRECTED_VERSION (PENDING_HUMAN_REVIEW)', where='E2AL-019 V3 4:09-5:20', source='019 V3 ENTREGA'),
-    dict(id='ex-note', what='NO E2A Learn video is owner-approved for publication (21 Dec 2026). "Corrected version" = the thread applied the owner correction; it still needs the owner/coach review.', status='STATUS_NOTE', where='-', source='/tmp/v005/COMMON.md; STATUS doc (no OWNER_APPROVED)'),
+    dict(id='ex-note', what='NO E2A Learn video is owner-approved for publication (21 Dec 2026). "Corrected version" = the thread applied the owner correction; it still needs the owner/coach review.', status='STATUS_NOTE', where='-', source='V005 session brief (COMMON); STATUS doc (no OWNER_APPROVED)'),
 ]
 
 METHODS = [

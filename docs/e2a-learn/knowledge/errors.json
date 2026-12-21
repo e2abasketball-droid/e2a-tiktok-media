@@ -373,7 +373,7 @@
       "validation": "VALIDATED_AUTO (new detector)",
       "evidence": [
         "docs/e2a-video-memory/12-lessons-rejected.md §1 \"Music only 4-9 dB under voice\"",
-        "/tmp/v005/COMMON.md owner rules"
+        "V005 session brief (COMMON) owner rules"
       ]
     },
     {
@@ -1017,7 +1017,7 @@
       "validation": "VALIDATED_AUTO (existing test)",
       "evidence": [
         "E2AL-009_HELP_DEFENSE_ROTATIONS/V6/ENTREGA_V6.md item 8",
-        "/tmp/v005/COMMON.md owner rules"
+        "V005 session brief (COMMON) owner rules"
       ]
     },
     {
@@ -1210,7 +1210,7 @@
       "detector_limits": "Inventory agent responsibility.",
       "validation": "PROCESS_RULE",
       "evidence": [
-        "/tmp/v005/COMMON.md project facts"
+        "V005 session brief (COMMON) project facts"
       ]
     },
     {
