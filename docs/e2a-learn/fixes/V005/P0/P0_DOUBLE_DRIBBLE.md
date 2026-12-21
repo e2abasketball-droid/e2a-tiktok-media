@@ -1,0 +1,68 @@
+# P0 — double dribble in the play data (V005 p0fix, 21 Dec 2026)
+
+Rule: FIBA Official Basketball Rules 2024, Art. 24.1.3 — a player shall not dribble a second time after his first dribble
+has ended (NBA: same principle, "discontinued dribble"). Source of the finding: wave-1 inventory
+(`docs/e2a-learn/inventory/FIX_LIST.md` P0 #1–8, detector `learn_qa_v3.py` B-DOUBLE-DRIBBLE).
+
+## 1. Verification (true or false positive?)
+- Renderer: `template/src/tactical/play.ts` `ballAtRaw` draws a `hold` WITHOUT `dribble` as a ball held in the hands
+  (hand / pocket spot, no bounce) and the v33 rig (`src/t3d/realism-v3-3/compile33.ts`) ends a `dribbleRun` with a
+  'gather' pose at its end. So `dribble -> hold (>= 0.15 s) -> dribble` of the same player IS drawn as pick-up + re-dribble.
+- Frames of the current masters (read through the .part files, `cat | ffmpeg -i pipe:`), crops in
+  `/mnt/project-files/E2A_LEARN/V005/FIXES/P0/verify_*_master_crops.jpg`:
+  - 056 V5: O5 holds the ball at the hip, standing, at 2:37.8 / 2:38.7 / 2:39.6 / 2:41.6, low ball again at 2:42.3.
+  - 060 V5: O1 dribbles at 3:09.5, ball held at 3:10.9 / 3:12.6, dribbles again at 3:14.3.
+  - 050 V4: O4 presents the ball with two hands toward O3 at 3:01.1, held at 3:02.4 / 3:02.8, dribbles again at 3:03.4.
+  - 059 V4: O1 ball held at his side at 3:07.2 / 3:07.6, dribbles again at 3:08.3.
+- Verdict: **all 9 lessons / 11 plays are TRUE positives** (no detector change needed). The 5 owner-PC lessons use the same
+  renderer semantics and the same data pattern (checked on the props; before stills rendered from the data).
+- Library scan (`p0_live_dribble.py scan` on the 60 current props): exactly these 11 plays. One look-alike is NOT a double
+  dribble and is left alone: E2AL-031 `rescreen` starts with a zero-length `dribble` hold (0.0–0.0 s, a kit hand marker,
+  no bounce drawn) then the ball held, then the FIRST real dribble (legal). The tool and the detector both require the first
+  dribble to last >= 0.1 s.
+
+## 2. Fix (data only, minimal) — `template/learn/tools/p0_live_dribble.py`
+Dribble A + held B + dribble C of the same player → ONE live dribble from A.from to C.to (the precedent is compile33's
+dribbleGuard "merges back-to-back dribbles into ONE live dribble"). Tracks, passes, shots, marks, camera, overlays, captions,
+words and timing are untouched. Hand continuity: A's hand and crossovers are kept, C's crossovers too; when A ends on one
+hand and C starts on the other a crossover is added in the middle of B. A pocket/present (two-hand handoff offer) inside B
+is dropped (offering the ball with two hands ends the dribble; the fake now happens with the dribble alive).
+
+| Lesson | Play | Player | Held (play s) | Merged live dribble | Crossover added | Narration check |
+|---|---|---|---|---|---|---|
+| 056 | `deny`, `g4` | O5 (giver) | 1.55–3.20 (1.65) | 0.00–4.90 | 2.38 | "the giver's defender pressures the ball, so the pass is hard to make" — OK |
+| 060 | `prerev` | O1 | 5.41–6.46 (1.05) | 0.00–7.96 | — | "a big defender on a quick guard ... cushion ... controls the drive" — OK |
+| 050 | `keep` | O4 | 3.62–4.34 (0.72; pocket/present dropped) | 2.42–6.72 | 3.98 | "Fake handoff: keep it, and drive the gap." — OK (dribble-handoff fake with the dribble alive) |
+| 038, 059 | `c9-drag` | O1 | 2.80–3.69 (0.89) | 0.30–6.03 | 3.25 | "An early ball screen. The big calls it ..." — OK |
+| 031 | `screenmm` | O1 | 1.60–2.52 (0.92) | 0.00–3.91 | 2.06 | "A shooter sets a ball screen on the slow big" — OK |
+| 040 | `bscreen` | O1 | 3.95–5.15 (1.20) | 2.35–6.45 | 4.55 | "Ball screen between them: the chasers switch" / "call the switch early" (zone defence; the handler is not the subject) — OK |
+| 025 | `reverse` | O2 | 9.63–10.23 (0.60) | 6.13–13.13 | — | "If the reversal is fast, do not trap. Contain, push the ball wide again" (O2 = the new ball handler) — OK |
+| 007 | `mid-bad`, `mid-static`, `bl-empty` | O1 | 2.31–2.71 / 2.54–2.94 (0.40) | 0.00–3.88 / 0.00–3.91 | — / 2.74 | "Nobody runs toward the ball" / "Leaving it empty ... the drive has no outlet" — spacing lesson; `mid-bad`/`mid-static` are taught SPACING mistakes, the pick-up was never the taught error — OK |
+
+Fixed data on the branch: `template/tactical/plays/<play>-v005.json` (11 files; the original play files are untouched
+because other versions use them) and `template/learn/episodes/E2AL-0NN/e2al0NN.props.p0v005.json` (9 files = the props of
+the CURRENT version of each lesson — source in `/tmp/learnreg/props_latest/SOURCES.tsv`; 056 = libfix's V5 props — with only
+these plays changed). Note: the episode generators (`plays.py` + kits in `template/learn/lib/`) still produce the pattern
+if they are re-run; re-apply `p0_live_dribble.py fix` after a regeneration or fix the kit (not in this agent's paths:
+proposal for the kit owner = end the wait with `dribble=True` instead of a plain `hold`).
+
+## 3. Validation (real results)
+- learn_qa V3 (current props → fixed props): B-DOUBLE-DRIBBLE 056 7→0, 060 3→0, 050 2→0, 059 1→0, 038 1→0, 031 2→0,
+  040 2→0, 025 1→0, 007 4→0; every other finding count identical (no new finding).
+- `scripts/test-play.mts` on the 11 fixed plays: 9 PASS; 007 `mid-bad`/`mid-static` keep ONE pre-existing failure that is
+  not ball related (acceleration 24.5 m/s² O1@1.19 s, same before and after); 007 `bl-empty` went FAIL→PASS (ball speed
+  17.7 m/s at the old pick-up gone).
+- Tests: `template/learn/tools/tests/test_regression_double_dribble_v005.py` (10 tests: original balls of the 11 plays are
+  flagged by learn_qa V3 and the tool, the -v005 files are clean and reproducible, hand/crossover, pocket drop, threshold,
+  zero-length marker, other-player cases). Full suite: `python3 -m unittest discover -s template/learn/tools/tests -p
+  'test_*.py'` → 200 tests OK.
+
+## 4. Candidates rendered (masters in the project folder) — PRODUCTION_CANDIDATE / PENDING_HUMAN_REVIEW
+Changed GOPs only (`master_splice.py --bundle`), audio copied bit for bit from the base, frames outside the windows
+decode-identical. Base = the highest existing candidate (fixes stack). Details + sha256 in each ENTREGA.
+See the table in the final section (filled after each render).
+
+## 5. BLOCKED (masters only on the owner's PC): 038 V2, 031 V2, 040 V2, 025 V2, 007 V4
+Data + props fixed and validated; before/after stills (same engine, 20 Dec bundle of 056's source, before = current props,
+after = fixed props): `/mnt/project-files/E2A_LEARN/V005/FIXES/P0/stills_before_after/` (17 pairs) and `stills_full/`.
+Exact re-render recipe: `RECIPES.md`.
