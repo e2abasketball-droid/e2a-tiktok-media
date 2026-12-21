@@ -33,6 +33,28 @@ def silences(mp4, clip_s, thr_db=-45, min_s=2.9):
     return [round(s, 2) for s in st if s < clip_s - 0.5]
 
 
+def dropouts(mp4, t1, thr_db=-55.0, min_ms=40):
+    """digital dropouts in the voiced part [0.05, t1]: runs of 10 ms windows below thr_db lasting >= min_ms (same
+    criterion as template/learn/tools/mix_dropout_audit.py: < -55 dBFS, >= 40 ms)"""
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', mp4, '-vn', '-ac', '1', '-ar', '48000', '-f', 'f32le', '-'], capture_output=True).stdout
+    a = np.frombuffer(raw, np.float32)
+    win = 480
+    n = len(a) // win
+    rms = np.sqrt((a[:n * win].reshape(n, win) ** 2).mean(axis=1) + 1e-12)
+    db = 20 * np.log10(rms)
+    out, run = [], 0
+    for i in range(int(0.05 * 100), min(n, int(t1 * 100))):
+        if db[i] < thr_db:
+            run += 1
+        else:
+            if run * 10 >= min_ms:
+                out.append(round((i - run) / 100, 2))
+            run = 0
+    if run * 10 >= min_ms:
+        out.append(round((min(n, int(t1 * 100)) - run) / 100, 2))
+    return out
+
+
 def run_qc(cut_dir):
     meta = json.load(open([os.path.join(cut_dir, f) for f in os.listdir(cut_dir) if f.endswith('.cut.json')][0]))
     mp4 = meta['mp4']
@@ -47,6 +69,7 @@ def run_qc(cut_dir):
     clip_n = int(round(meta['clip_s'] * fps))
     end_diff = float(np.abs(F[-5] - F[max(0, clip_n - 5)]).mean()) if len(F) > clip_n else 0.0
     sil = silences(mp4, meta['clip_s'])
+    drop = dropouts(mp4, meta['audio']['fade_start'])
     checks = {
         'format': {'pass': tech['width'] == 1080 and tech['height'] == 1920 and tech['fps'] >= 29.9 and tech['vcodec'] == 'h264'
                    and tech['acodec'] == 'aac', **tech},
@@ -55,6 +78,7 @@ def run_qc(cut_dir):
         'no_mid_word_cut': {'pass': not bound, 'problems': bound},
         'captions_match_words': {'pass': not meta['caption_errors'], 'errors': meta['caption_errors']},
         'decoder_complete': {'pass': meta.get('decoder_short_frames', 0) == 0, 'short_frames': meta.get('decoder_short_frames', 0)},
+        'no_audio_dropout': {'pass': not drop, 'at_s': drop},
         'end_card_present': {'pass': end_diff > 3.0, 'mean_luma_diff': round(end_diff, 1)},
     }
     warnings = []
