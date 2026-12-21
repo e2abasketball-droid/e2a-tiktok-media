@@ -17,19 +17,20 @@ Honesty: existing ids were matched by id/title keyword and family knowledge, **n
 | offense | Horns | EXISTS (approved library; not re-validated in this session) | `horns-rp-a-help`, `horns-rp-b-stay`, `horns-rp-a-help-v3`, `horns-rp-b-stay-v3`, `v4-horns-twist` | - |
 | offense | Iverson | EXISTS (approved library; not re-validated in this session) | `iverson-a-catch`, `iverson-b-backdoor`, `ivcut-classic`, `ivcut-variant` | - |
 | offense | Chicago | EXISTS (approved library; not re-validated in this session) | `chicago-a-take`, `chicago-b-backdoor`, `chicago-v2-a-trail`, `chicago-v2-b-under`, `chicago-v3-trail-drive` | - |
-| offense | Zoom | EXISTS (approved library; not re-validated in this session) | `chicago-a-take`, `chicago-v2-a-trail` | `lab-s2-zoom` FAIL |
+| offense | Zoom | EXISTS (approved library; not re-validated in this session) | `chicago-a-take`, `chicago-v2-a-trail` | `lab-s2-zoom` FAIL (qc2 BODY_YAW_RATE: screener's standing 180-deg open-up after the down screen) |
 | offense | Pistol | EXISTS (approved library; not re-validated in this session) | `pistol-a-under`, `pistol-b-over` | - |
-| offense | Flare | EXISTS (approved library; not re-validated in this session) | `floppy-b-fade`, `e2al30-fade` | `lab-s2-flare` FAIL |
-| offense | Split | MISSING (lab-s2 attempt failed validation) | - | `lab-s2-split` FAIL |
-| offense | Backdoor | EXISTS (approved library; not re-validated in this session) | `chicago-b-backdoor`, `iverson-b-backdoor`, `e2al15-bd`, `e2al6-c3-backdoor` | `lab-s2-backdoor-text` FAIL |
+| offense | Flare | EXISTS + NEW LAB PLAY (bbfix S2) | `floppy-b-fade`, `e2al30-fade` | `lab-s2-flare` PASS |
+| offense | Split | NEW (lab-s2, validated, bbfix S2) | - | `lab-s2-split` PASS |
+| offense | Backdoor | EXISTS + NEW LAB PLAY (bbfix S2) | `chicago-b-backdoor`, `iverson-b-backdoor`, `e2al15-bd`, `e2al6-c3-backdoor` | `lab-s2-backdoor-text` PASS |
 | offense | Empty-corner PnR | EXISTS (approved library; not re-validated in this session) | `nbaeu-empty-el`, `nbaeu-empty-nba` | - |
 | offense | Veer | EXISTS (approved library; not re-validated in this session) | `veer-help`, `veer-stay`, `veer2-stay`, `veer2-switch` | - |
+| offense | Wing PnR after a swing (owner example) | NEW (lab-s2, validated: SWITCH read; DROP read fails qc2) | - | `lab-s2-wing-pnr-switch` PASS, `lab-s2-wing-pnr-drop` FAIL (qc2 BODY_YAW_RATE O4 at the pull-up) |
 | offense | Shallow cut | NEW (lab-s2, validated) | - | `lab-s2-shallow-cut` PASS |
 | defense | Drop | EXISTS + NEW LAB PLAY | `e2al4-drop-good`, `e2al4-drop-pullup`, `e2al4-drop-pop`, `ram-a-drop`, `spain-d-drop` | `lab-s2-pnr-drop` PASS |
 | defense | Blitz | EXISTS + NEW LAB PLAY | `e2al4-blitz-good`, `e2al4-blitz-short`, `e2al4-blitz-split`, `iq02-beat-the-blitz`, `ram-b-blitz` | `lab-s2-pnr-blitz` PASS |
 | defense | Hedge | EXISTS + NEW LAB PLAY | `e2al4-hedge-good`, `e2al4-hedge-late`, `e2al3-c5-hedge`, `e2al34-hedge` | `lab-s2-pnr-hedge` PASS |
 | defense | Switch | EXISTS + NEW LAB PLAY | `e2al4-switch-good`, `e2al4-switch-bad`, `switch-a-seal`, `switch-b-drive`, `e2al3-c5-switch` | `lab-s2-pnr-switch` PASS |
-| defense | Ice | EXISTS (approved library; not re-validated in this session) | `e2al4-ice-good`, `e2al4-ice-bad`, `e2al4-ice-pop`, `v4-ice-contain`, `v4-ice-reject` | - |
+| defense | Ice | EXISTS + NEW LAB PLAY (bbfix S2) | `e2al4-ice-good`, `e2al4-ice-bad`, `e2al4-ice-pop`, `v4-ice-contain`, `v4-ice-reject` | `lab-s2-pnr-ice` PASS |
 | defense | Weak | MISSING | - | - |
 | defense | Show and recover | EXISTS + NEW LAB PLAY | `e2al41-pnr-show`, `e2al4-hedge-good` | `lab-s2-pnr-hedge` PASS |
 | defense | Peel switch | MISSING | - | - |
@@ -37,7 +38,7 @@ Honesty: existing ids were matched by id/title keyword and family knowledge, **n
 | defense | Pre-switch | MISSING | - | - |
 | defense | X-out | EXISTS (approved library; not re-validated in this session) | `xout`, `xout-read`, `xout2`, `xout2-read`, `e2al9-xout` | - |
 | defense | Nail help | EXISTS + NEW LAB PLAY | `e2al7-mid-x2`, `e2al7-mid-x5`, `e2al9-mid-commit` | `lab-s2-nail-help` PASS |
-| defense | Low man | EXISTS (approved library; not re-validated in this session) | `lab-lm-right`, `lab-lm-right-v3`, `lab-lm-wrong`, `e2al9-pnr-tag` | - |
+| defense | Low man | EXISTS + NEW LAB PLAY (bbfix S2) | `lab-lm-right`, `lab-lm-right-v3`, `lab-lm-wrong`, `e2al9-pnr-tag` | `lab-s2-pnr-low-man-help` PASS |
 | defense | Closeouts | EXISTS (approved library; not re-validated in this session) | `e2al9-close-good`, `e2al9-close-bad` | - |
 | defense | Transition D | EXISTS (approved library; not re-validated in this session) | `ddtr-a-roll`, `ddtr-b-skip`, `e2al11-p1`, `e2al11-c7-r1` | - |
 | defense | Zone rotations | EXISTS (approved library; not re-validated in this session) | `z23-main`, `zone23-a-nail`, `zone23-b-skip`, `zone32-a-cut`, `zone131-a-corner-trap` | - |
@@ -114,4 +115,12 @@ Honesty: existing ids were matched by id/title keyword and family knowledge, **n
 
 ## Still missing (no canonical play, no validated lab-s2 play)
 
-- **Split** (lab-s2-split authored, fails BODY_OVERLAP: the passer's screen path crosses his own defender), **Zoom/Flare as named plays** (lab-s2-zoom, lab-s2-flare fail BODY_OVERLAP), **Weak**, **Peel switch**, **Pre-switch** (not modelled by the coverage engine yet), lab-s2-backdoor-text, lab-s2-pnr-low-man-help, lab-s2-pnr-ice (BODY_OVERLAP). Their boards stay in the author work dir for a fix pass.
+- **Weak**, **Peel switch**, **Pre-switch** (not modelled by the coverage engine yet).
+- `lab-s2-zoom` (qc2 BODY_YAW_RATE: the down screener stands and the rig snaps his 180-degree open-up to the ball in ~0.25 s;
+  an engine-facing issue, not a collision) and `lab-s2-wing-pnr-drop` (qc2 BODY_YAW_RATE of the roller at the pull-up + factory
+  BALL_PALM_GAP). Their boards stay in the author work dir.
+
+bbfix S2 (2026-12-21): attacker collision avoidance (text2play `avoid_offense`, see TEXT2PLAY_BRANCHES.md) fixed Flare, Split,
+text Backdoor, low-man help, ice and the owner's wing PnR (SWITCH read); installed `lab-s2-flare`, `lab-s2-split`,
+`lab-s2-backdoor-text`, `lab-s2-pnr-low-man-help`, `lab-s2-pnr-ice`, `lab-s2-wing-pnr-switch` (all gates PASS: board_to_play,
+test-play, run_ball_suite, ball_state V2, qc2 --no-skeleton, lint_play).

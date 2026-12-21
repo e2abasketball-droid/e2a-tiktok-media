@@ -335,9 +335,29 @@ def plan_move(p_from, p_to, t_arrive, via=None, t_start=None, v0=0.0, v1=0.0, L=
     return plan_path(path, t_arrive, t_start, v0, v1, L, who)
 
 
-def go_feasible(mover, t_arrive, pts, t_start=None, L=LIMITS):
+# ------------------------------------------------------------------ screen-set rule (S2 bbfix, OPT-IN)
+SCREEN_SET_LEAD = 0.15   # s: states.py SCREEN_NOT_SET wants the screener still (<= 0.3 m/s) >= 0.15 s before contact
+SCREEN_SET_MARGIN = 0.05  # s: the engine spline's slow tail before the arrival key is still "moving" at 30 Hz sampling
+
+
+def screen_arrival(t_contact, screen_set_lead=SCREEN_SET_LEAD, margin=SCREEN_SET_MARGIN):
+    """latest arrival key for a screener whose screen is hit at t_contact."""
+    return t_contact - screen_set_lead - margin
+
+
+def plan_screen(p_from, p_to, t_contact, via=None, t_start=None, screen_set_lead=SCREEN_SET_LEAD, L=LIMITS, who=''):
+    """plan_move for a SCREENER: arrive (at rest) screen_set_lead (+ margin) before the screen contact, so the screen is
+    set, not moving (states.py SCREEN_NOT_SET). t_start None = as late as possible."""
+    return plan_move(p_from, p_to, screen_arrival(t_contact, screen_set_lead), via=via, t_start=t_start, L=L, who=who)
+
+
+def go_feasible(mover, t_arrive, pts, t_start=None, L=LIMITS, screen_contact=None, screen_set_lead=None):
     """learn/lib/playkit.Mover adapter: plan from the mover's current spot through pts, append the keys, return t_arrive.
-    Raises ValueError with the plain report when the move is infeasible (the generator must change the choreography)."""
+    Raises ValueError with the plain report when the move is infeasible (the generator must change the choreography).
+    Opt-in screen rule (default off = unchanged): screen_contact=<t> + screen_set_lead=0.15 caps the arrival at
+    screen_arrival(t, lead) so the screener is set before contact."""
+    if screen_contact is not None and screen_set_lead is not None:
+        t_arrive = min(t_arrive, screen_arrival(screen_contact, screen_set_lead))
     pts = [tuple(p) for p in pts]
     t0 = mover.t if t_start is None else t_start
     pl = plan_move(mover.pos, pts[-1], t_arrive, via=pts[:-1], t_start=t0, L=L, who=getattr(mover, 'name', ''))
