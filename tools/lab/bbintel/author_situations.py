@@ -46,7 +46,10 @@ TEXT_SITUATIONS = {
 OWNER_EXAMPLE = TEXT_SITUATIONS['lab-s2-wing-pnr'][1]
 PNR_BASE = '1 has the ball at the top. 5 sets a ball screen for 1.'
 PNR_COVERAGES = {'lab-s2-pnr-drop': 'drop', 'lab-s2-pnr-switch': 'switch', 'lab-s2-pnr-blitz': 'blitz',
-                 'lab-s2-pnr-hedge': 'hedge', 'lab-s2-pnr-low-man-help': 'help', 'lab-s2-pnr-ice': 'ice'}
+                 'lab-s2-pnr-hedge': 'hedge', 'lab-s2-pnr-low-man-help': 'help', 'lab-s2-pnr-ice': 'ice',
+                 # ownerfix S2 w4: low man re-authored without the 3-seconds violation (bb_checks THREE_SECONDS O1 5.26 s in
+                 # lab-s2-pnr-low-man-help, kept as is: plays are never overwritten)
+                 'lab-s2-pnr-low-man-help-out': 'help_out'}
 
 
 def run(cmd, cwd=REPO, timeout=300):

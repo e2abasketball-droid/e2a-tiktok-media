@@ -116,7 +116,8 @@ S = {
                   'nail help, recover', 'help', 'drive stopped at the elbow', 'kick-out to the helper\'s man', 'helps too far', 'help arrow',
                   ['e2al7-mid-x2', 'e2al7-mid-x5', 'e2al9-mid-commit'], ['lab-s2-nail-help']),
     'Low man': ('D', 'Weak-side low defender tags the roller', 'weak-side corner/dunker defender', 'on the roll', 'tag the roll, recover', 'help',
-                'roll stopped', 'kick to the corner', 'no tag', 'tag ring', ['lab-lm-right', 'lab-lm-right-v3', 'lab-lm-wrong', 'e2al9-pnr-tag'], ['lab-s2-pnr-low-man-help']),
+                'roll stopped', 'kick to the corner', 'no tag', 'tag ring', ['lab-lm-right', 'lab-lm-right-v3', 'lab-lm-wrong', 'e2al9-pnr-tag'],
+                ['lab-s2-pnr-low-man-help-out', 'lab-s2-pnr-low-man-help']),   # ownerfix: -out first (no 3-seconds violation)
     'Closeouts': ('D', 'Close out to a shooter under control', 'helper to the catch', 'on the pass', 'sprint, chop, contest', 'closeout', 'shot contested',
                   'drive vs the closeout', 'flying closeout', 'closeout arrow', ['e2al9-close-good', 'e2al9-close-bad'], []),
     'Transition D': ('D', 'Get back: protect the rim, stop the ball, match up', 'full court', 'on the change of possession', 'sprint back, stop ball',

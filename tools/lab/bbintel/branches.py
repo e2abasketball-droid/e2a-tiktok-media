@@ -44,6 +44,7 @@ COVERAGE_TEXT = {
     'hedge': ('{sx} hedges and recovers', '{h} keeps the dribble and hits {s} rolling'),
     'ice': ('{tx} ices, {sx} drops low', '{h} goes baseline: pull-up jumper'),
     'help': ('the low man {lx} tags the roller', 'Kick-out to {w} in the weak-side corner'),
+    'help_out': ('the low man {lx} helps on the lane-line drive', 'Kick-out to {w} in the weak-side corner'),
 }
 
 
@@ -174,11 +175,25 @@ def continuation(sch, cov):
                  {'type': 'coverage', 'who': lx, 'coverage': 'help', 'phrase': f'{lx} helps'}],
                 [{'type': 'pass', 'from': h, 'to': w, 'style': 'chest', 'phrase': 'kick-out'}],
                 [{'type': 'shot', 'pid': w, 'kind': 'shot', 'phrase': f'{w} shoots'}]], ('kick-out', w)
-    raise BranchError(f'unknown coverage {cov} (drop, switch, blitz, hedge, ice, help)')
+    if cov == 'help_out':
+        # ownerfix S2 w4: 'help' re-authored without the 3-seconds violation of lab-s2-pnr-low-man-help (O1 5.26 s in the
+        # restricted area, bb_checks THREE_SECONDS): the driver attacks DOWN THE LANE LINE and stops just outside the
+        # restricted area (|x| = 2.95 m, lane half-width 2.45 m), draws the low man and kicks it out (FIBA Art. 26).
+        sd = t2p.side_of(lat[0]) or side
+        down = [sd * 2.95, 4.4]
+        return [[{'type': 'use_screen', 'pid': h, 'dir': None, 'xy': down, 'reject': False, 'phrase': f'{h} drives the lane line'},
+                 {'type': 'screener_move', 'pid': s, 'kind': 'pop', 'xy': toward_hoop([-side * 3.0, 8.0], 6.9), 'phrase': f'{s} pops'},
+                 {'type': 'coverage', 'who': lx, 'coverage': 'help', 'phrase': f'{lx} helps'}],
+                [{'type': 'pass', 'from': h, 'to': w, 'style': 'chest', 'phrase': 'kick-out'}],
+                [{'type': 'shot', 'pid': w, 'kind': 'shot', 'phrase': f'{w} shoots'}]], ('kick-out', w)
+    raise BranchError(f'unknown coverage {cov} (drop, switch, blitz, hedge, ice, help, help_out)')
 
 
-def derive(pb, coverages, base_id=None, avoid_offense='auto'):
-    """-> (new board with one branch per coverage, info)"""
+def derive(pb, coverages, base_id=None, avoid_offense='auto', avoid_defense='auto'):
+    """-> (new board with one branch per coverage, info).
+    avoid_defense (ownerfix S2 w4, def_avoid.py): defender legs after T re-planned on the ENGINE path (chase behind / around
+    the handler and screener, wait) — 'auto' only when a defender pair comes closer than def_avoid.TRIGGER (wave-1/2 boards
+    byte-identical), True always, False never."""
     pb = copy.deepcopy(pb)
     base_id = base_id or pb.get('default_branch') or pb['branches'][0]['id']
     flat = resolve_branch(pb, base_id)
@@ -234,7 +249,7 @@ def derive(pb, coverages, base_id=None, avoid_offense='auto'):
         b = {'id': bid, 'label': f'{cov}: {cue.format(**fmt)} -> {answer[0]}',
              'read': {'by': 'defense', 'cue': cue.format(**fmt), 'answer': ans.format(**fmt)}, 'duration': dur,
              'roles': base.get('roles', {}), 'guards': base.get('guards', {}),
-             'movements': {p['id']: copy.deepcopy(sch.mv.get(p['id'], [])) for p in pb['players']},
+             'movements': {p['id']: t2p.snap_contiguous(copy.deepcopy(sch.mv.get(p['id'], []))) for p in pb['players']},
              'ball': copy.deepcopy(sch.ball), 'screens': [],
              'coverages': [c for c in sch.coverages if c.get('defender')],
              'phases': [{'id': f'{bid.lower()}{i + 1}', 'name': ph['name'], 'from': round(max(ph['from'], T), 3), 'to': round(min(ph['to'], dur), 3)}
@@ -274,6 +289,13 @@ def derive(pb, coverages, base_id=None, avoid_offense='auto'):
     pb.setdefault('review_notes', []).append(f'branches.py: shared prefix to the ball screen at {T} s, one branch per coverage: '
                                              + ', '.join(coverages))
     pb.setdefault('source', {})['branches'] = {'decision_t': T, 'coverages': list(coverages)}
+    if avoid_defense:
+        import def_avoid as da  # noqa: E402  (same folder)
+        pb, dinfo = da.avoid_defense(pb, avoid_defense, locks={b['id']: T for b in pb['branches']})
+        info['def_avoid'] = dinfo
+        if dinfo['used']:
+            info['warnings'].append('defender path avoidance used (engine path): ' + ', '.join(
+                f"{k} {v[0]:.2f}->{dinfo['after'][k][0]:.2f} m" for k, v in dinfo['before'].items() if dinfo['after'][k] != v))
     return pb, info
 
 

@@ -203,6 +203,8 @@ def st_play(ctx):
         for b in brs:
             plays.append(b['id'])
             outputs['play:' + b['id']] = b['path']
+    if getattr(ctx.args, 'turn_budget', False):
+        info['turn_budget'] = apply_turn_budget([outputs['play:' + p] for p in plays])
     if fmt == 'three' and len(plays) != 3:
         raise StageFail(f'format three needs 3 plays, got {len(plays)}: {plays}')
     if fmt == 'wrongright' and len(plays) != 2:
@@ -211,6 +213,26 @@ def st_play(ctx):
     info['sha256'] = {p: sha256_file(local_play_path(ctx, p))[:16] for p in plays}
     outputs['plays'] = wjson(os.path.join(ctx.d('play'), 'plays.json'), {'plays': plays, 'kind': idea['kind']})
     return {'status': 'PASS', 'reason': f'{len(plays)} play(s): {", ".join(plays)}', 'summary': info, 'outputs': outputs}
+
+
+def apply_turn_budget(paths):
+    """opt-in (--turn-budget, ownerfix S2 w4; same as pb2v --turn-budget): tools/lab/motion/turn_budget.py pivot ramps
+    (qc2 BODY_YAW_RATE) + catchV2 on legacy held-ball shots (BALL_PALM_GAP) on the PIPELINE-LOCAL play files (the canonical
+    files are never written). catchV2 changes the sampler: when one play needs it, every play gets it (shared prefix)."""
+    import turn_budget as TB
+    Ps = [json.load(open(p)) for p in paths]
+    cv2 = any(TB.palm_fix(copy.deepcopy(P))[0] for P in Ps)
+    out = {}
+    for path, P in zip(paths, Ps):
+        _, palm = TB.palm_fix(P)
+        if cv2 and not P.get('catchV2'):
+            P['catchV2'] = True
+            palm = 'catchV2 set to match the other plays (same sampler for the shared prefix)'
+        P1, log, before, after, _ = TB.fix_play(P)
+        wjson(path, P1)
+        out[P1['id']] = {'version': TB.VERSION, 'palm': palm, 'yaw_err_before': len(before), 'yaw_err_after': len(after),
+                         'ramps': len(log)}
+    return out
 
 
 # ================================================================================================ 3 gates
@@ -264,6 +286,20 @@ def gate_play(path, work, fix_screens=False):
     g['checks']['qc2_motion'] = {'rc': rc, 'counts': q['counts'] if q else None}
     g['blocking'] += [f'QC2 {f["check"]} {f.get("player") or f.get("who") or ""} {f.get("t0")}-{f.get("t1")} s: value {f.get("value")} > limit '
                       f'{f.get("limit")} ({f.get("note") or f.get("msg") or ""})'[:200] for f in qerr[:4]]
+    # ownerfix S2 w4: basketball rules / context checks (bb_checks.py: THREE_SECONDS, MOVING_SCREEN, OUT_OF_BOUNDS ...) at the
+    # GATES too, on EVERY play (fail early: they used to run only in the qc stage, on the first play, after the render).
+    # ERROR (proven by the data + a FIBA number) blocks; HEURISTIC / HUMAN are advisory.
+    try:
+        import bb_checks as BB
+        bbf, _ = BB.run_all(P, D)
+        g['checks']['bb_checks'] = {c: sum(1 for f in bbf if f['cls'] == c) for c in ('ERROR', 'HEURISTIC', 'HUMAN')}
+        g['blocking'] += [f'BB_CHECKS {f["check"]} {f.get("player") or ""} {f.get("t0")}-{f.get("t1")} s: {f.get("note")}'[:220]
+                          for f in bbf if f['cls'] == 'ERROR'][:4]
+        g['advisory'] += [f'BB_CHECKS {f["check"]} {f.get("player") or ""} {f.get("t0")} s: {f.get("note")}'[:200]
+                          for f in bbf if f['cls'] == 'HEURISTIC'][:6]
+    except Exception as e:  # a crash of the checker is blocking, never a silent pass
+        g['checks']['bb_checks'] = {'crash': f'{type(e).__name__}: {e}'[:200]}
+        g['blocking'].append(f'BB_CHECKS_CRASH {type(e).__name__}: {e}'[:200])
     if os.path.exists(dump):
         os.remove(dump)
     return g
@@ -825,13 +861,14 @@ STAGE_SPECS = {
     # stages.py itself is hashed only into the package record: hashing it into every stage would re-run (and re-render) everything
     # after any edit of this file; the reused tools' own files are what change a stage's result.
     'idea': {'fn': st_idea, 'params': _p('idea', 'format'), 'tools': ['tools/lab/bbintel/situations.json']},
-    'play': {'fn': st_play, 'params': _p('format'), 'tools': ['tools/lab/bbintel/text2play.py', 'tools/lab/bbintel/branches.py',
-                                                              'tools/lab/playbook/board_to_play.py']},
+    'play': {'fn': st_play, 'params': lambda a: {'format': a.format, 'turn_budget': bool(getattr(a, 'turn_budget', False))},
+             'tools': ['tools/lab/bbintel/text2play.py', 'tools/lab/bbintel/branches.py', 'tools/lab/bbintel/def_avoid.py',
+                       'tools/lab/playbook/board_to_play.py', 'tools/lab/motion/turn_budget.py']},
     'gates': {'fn': st_gates, 'params': _p('fix_screens', 'waive'), 'tools': ['tools/lab/playbook/board_to_play.py', 'tools/lab/run_ball_suite.py',
                                                                       'tools/lab/ball/ball_state.py', 'tools/lab/motion/lint_play.py',
                                                                       'tools/lab/motion/feasible.py', 'tools/lab/motion/states.py',
                                                                       'tools/lab/motion/screen_set_fix.py', 'tools/lab/qc/qc2.py',
-                                                                      'template/scripts/test-play.mts']},
+                                                                      'tools/lab/qc/bb_checks.py', 'template/scripts/test-play.mts']},
     'script': {'fn': st_script, 'params': _p('style', 'format'), 'tools': ['tools/lab/audio/narration_styles.py', 'tools/lab/audio/direct_script.py',
                                                                            'tools/lab/audio/direction_templates.json', 'tools/lab/studio/cost_estimator.py',
                                                                            'tools/lab/studio/cost_assumptions.json']},

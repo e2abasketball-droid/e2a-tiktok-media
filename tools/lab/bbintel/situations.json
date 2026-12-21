@@ -816,11 +816,19 @@
    ],
    "new_plays": [
     {
+     "id": "lab-s2-pnr-low-man-help-out",
+     "installed": true,
+     "validator": "PASS (board_to_play + test-play + run_ball_suite + ball_state V2 + qc2 + lint_play + bb_checks 0 ERROR)",
+     "source": "branches.py",
+     "text": "1 has the ball at the top. 5 sets a ball screen for 1. (+ branches.py coverage help_out: lane-line drive, low man helps, kick-out)"
+    },
+    {
      "id": "lab-s2-pnr-low-man-help",
      "installed": true,
      "validator": "PASS (board_to_play + test-play + run_ball_suite + ball_state V2 + qc2 + lint_play)",
      "source": "branches.py",
-     "text": "1 has the ball at the top. 5 sets a ball screen for 1. (+ branches.py coverage help)"
+     "text": "1 has the ball at the top. 5 sets a ball screen for 1. (+ branches.py coverage help)",
+     "note": "ownerfix S2 w4: bb_checks THREE_SECONDS ERROR (O1 5.26 s in the restricted area); superseded by lab-s2-pnr-low-man-help-out (kept, never overwritten)"
     }
    ],
    "validator_status": "EXISTS + NEW LAB PLAY",

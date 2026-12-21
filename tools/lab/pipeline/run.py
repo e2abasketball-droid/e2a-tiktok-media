@@ -244,6 +244,8 @@ def main(argv=None):
     ap.add_argument('--style', default=None, help='narration style (tools/lab/audio/direction_templates.json styles); default per format')
     ap.add_argument('--fix-screens', action='store_true',
                     help='gates: re-time SCREEN_NOT_SET screeners with tools/lab/motion/screen_set_fix.py (new pipeline-local play ids)')
+    ap.add_argument('--turn-budget', action='store_true',
+                    help='play: opt-in tools/lab/motion/turn_budget.py on the pipeline-local plays (as pb2v --turn-budget)')
     ap.add_argument('--waive', action='append', default=[], metavar='CHECK=reason',
                     help='gates: waive blocking findings containing CHECK, with a written reason (recorded, listed for human approval)')
     a = ap.parse_args(argv)

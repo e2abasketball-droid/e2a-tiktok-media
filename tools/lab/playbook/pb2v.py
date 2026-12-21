@@ -971,6 +971,7 @@ def main(argv=None):
     except (OSError, ValueError) as ex:
         print(f'pb2v: cannot read the board file {a.board}: {ex}')
         return 2
+    a.board, a.out = os.path.abspath(a.board), os.path.abspath(a.out)   # ownerfix: the engine dump runs with cwd=template
     res = run(a.board, a.out, a.render, a.branch, min(9.0, a.max_s), a.until, a.two_reads)
     print_summary(res)
     print(f"report: {os.path.join(a.out, 'PB2V_REPORT.md')}")

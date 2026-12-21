@@ -1000,6 +1000,10 @@ class Scheduler:
             # flight <= 0.52 s: play.ts turns a STANDING receiver to the basket while the ball has no holder and squares
             # him back to the passer only from t1 - 0.55 s; a longer flight = a 180-degree snap (qc2 BODY_YAW_RATE)
             fl = max(0.3, min(0.52, d / PASS_SPEED), d / 13.5)  # and <= 13.5 m/s (test-play: 6-14 m/s)
+            if d / fl < 6.0:
+                # ownerfix S2 w4: a SHORT pass (< 1.8 m, e.g. the blitz pocket pass from the owner sentence, 1.5 m) at the 0.3 s
+                # floor is < 6 m/s = test-play FAIL; it flies at 6.5 m/s instead (only passes that failed before change)
+                fl = d / 6.5
             if t_rel + fl < rcv_ready + 0.6:
                 t_rel = rcv_ready + 0.6 - fl  # the receiver is set and already facing the ball before it arrives
             # release just after a 60 Hz sample (the validators read the frame at round(t0*60): it must still be the
@@ -1646,6 +1650,26 @@ def describe_beat(bt):
     return ', '.join(words)[:60] or 'beat'
 
 
+def snap_contiguous(legs, tol=0.0015):
+    """ownerfix S2 w4: a leg that starts within `tol` of the previous leg's end (after r3 rounding in a repair / shift)
+    starts EXACTLY at prev t0 + prev dur (the float the compiler computes). Otherwise compiler.build_track writes a
+    standing waypoint with the same 3-decimal time as the last point (duplicate track time, e.g. BLITZ X2 from the owner
+    sentence) or refuses a leg that starts 0.0005 s before the previous one ends. Returns a new list (legs untouched)."""
+    out = []
+    prev_end = None
+    for m in legs:
+        if prev_end is not None and 't0' in m and 'dur' in m and m['t0'] != prev_end and abs(m['t0'] - prev_end) < tol:
+            m = dict(m, t0=prev_end)
+        out.append(m)
+        if 't0' in m and 'dur' in m:
+            prev_end = m['t0'] + m['dur']
+        elif m.get('kind') == 'hold' and 't1' in m:
+            prev_end = m['t1']
+        elif m.get('points'):
+            prev_end = m['points'][-1][0]
+    return out
+
+
 def branch_dict(sch, bid, label, read, duration=None, inherits=None, diverge_at=None, only_after=None):
     dur = r3(duration if duration is not None else max(sch.t, sch.ball_t + 0.3))
     # close the ball timeline to the end
@@ -1664,7 +1688,7 @@ def branch_dict(sch, bid, label, read, duration=None, inherits=None, diverge_at=
     for pid, legs in sch.mv.items():
         keep = [m for m in legs if only_after is None or m['t0'] >= only_after - 1e-6]
         if keep or only_after is None:
-            mv[pid] = keep
+            mv[pid] = snap_contiguous(keep)
     def _t0(e):
         return e['from'] if e['type'] in ('hold', 'dribble') else e['t0']
     ball = [e for e in sch.ball if only_after is None or _t0(e) >= only_after - 1e-6]
@@ -1705,10 +1729,13 @@ def _sep_d(sch, t0=None):
     return sch.min_sep(t0)[0] if getattr(sch, '_start', None) else 9.0
 
 
-def text_to_board(text, play_id=None, name=None, coverage_default='drop', auto_coverages=('drop', 'switch'), avoid_offense='auto'):
+def text_to_board(text, play_id=None, name=None, coverage_default='drop', auto_coverages=('drop', 'switch'), avoid_offense='auto',
+                  avoid_defense='auto'):
     """avoid_offense: False = wave-1 scheduler (only defenders wait / detour); True = attackers wait / bend too (S2 bbfix);
     'auto' (default) = wave-1 first and, only if two bodies come closer than SEP_OK in the model, the avoiding scheduler
-    (keeps every board that already validated byte-identical)."""
+    (keeps every board that already validated byte-identical).
+    avoid_defense (ownerfix S2 w4): def_avoid.py re-plans defender legs on the ENGINE path; 'auto' = only if a defender pair
+    comes closer than def_avoid.TRIGGER (same byte-identical guarantee), True / False."""
     def build(avoid):
         parser = Parser(text)
         parsed = parser.parse()
@@ -1735,7 +1762,7 @@ def text_to_board(text, play_id=None, name=None, coverage_default='drop', auto_c
                            'describe the options: "Option A: ... Option B: ..." or "If X5 drops, ...; if X5 switches, ..."')
         import branches as brmod  # noqa: E402  (same folder)
         pb = assemble(pid, name or text[:60], [branch_dict(sch, 'BASE', 'shared set', None)], start, holder, sch, text, parser)
-        pb, info = brmod.derive(pb, list(auto_coverages), avoid_offense=avoid_offense)
+        pb, info = brmod.derive(pb, list(auto_coverages), avoid_offense=avoid_offense, avoid_defense=avoid_defense)
         parser.warnings.extend(info.get('warnings', []))
         pb['source']['parse_warnings'] = parser.warnings
         return pb
@@ -1781,7 +1808,14 @@ def text_to_board(text, play_id=None, name=None, coverage_default='drop', auto_c
                         b['movements'][p] = []
             branches.append(b)
             sch_last = s2
-    return assemble(pid, name or text[:60], branches, start, holder, sch, text, parser)
+    pb = assemble(pid, name or text[:60], branches, start, holder, sch, text, parser)
+    if avoid_defense:
+        import def_avoid as da  # noqa: E402  (same folder)
+        pb2, dinfo = da.avoid_defense(pb, avoid_defense)
+        if dinfo['used']:
+            pb = pb2
+            pb['source']['parse_warnings'].append('defender path avoidance used (engine path)')
+    return pb
 
 
 def parsed_label(parsed):
