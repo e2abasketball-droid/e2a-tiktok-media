@@ -100,3 +100,15 @@ First try on `horns-rp-a-help` rejected before rendering the clip: its open spac
 so "space then superiority" showed an empty floor or a fading label (2 stills checked).
 
 Tests: `node --experimental-strip-types src/lab/vis3/vis3int.test.mts` (10), vis3 25, VI 21 + 22, project3d 6; `tsc` 0.
+
+Demo results (180 frames, concurrency 2 under the lock, ~30 min): qc2 `--visual-qa` → ERROR 1 = `RT_AUDIO` (muted render, expected);
+HEURISTIC 36 (13 ACCEL + 2 yaw + 1 skate motion tolerances of the play, RT_FORMAT, 18 LOCAL_DROPOUT + 2 LOCAL_BLINK in the player
+area: ball / gold jersey trim tiles, rows 15-23); HUMAN 7. floor-flicker 0 bad / 0 blinks; overlay_key_audit 0 hand-overs.
+overlay_flicker `auto` (gold): superiority ring ROI 0 blinks / 0 dropouts / 0 jumps; space ROI 1 blink f43-46 (the open pocket is
+born under O5, coverage includes his jersey trim); label ROI **gated jump f114 = the space layer vanishes in one frame at the
+s0a→s0b split (no cross-fade between shot.vis3 layers: visible pop)** and f165-177 the superiority group re-reads (3v2 ends at
+7.5 s, then a short different group fades in/out): both real defects for a reel. Next: fade-out of a vis3 layer at a shot.vis3
+change (or keep the previous layer inside the budget) and a minimum hold for superiority groups.
+avoidPlayers on the 3v2 still (f135): the label leaves the defender's legs but takes the "push up" branch of labelLayout (no room
+below) and lands ~600 px higher, next to the shooter ring: readable, but a discrete branch (inherited from VI labelLayout).
+Showroom: `SHOWROOM/S2/B_vis3int/` (mp4, contact, label before/after, f160-179 strip, parity jpg, qc2 report, HELP LATE diff).
