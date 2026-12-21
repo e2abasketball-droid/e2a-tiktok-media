@@ -809,8 +809,9 @@
    "common_errors": "no tag",
    "visual_representation": "tag ring",
    "canonical_play_ids": [
+    "lab-lm-wrong-v4",
+    "lab-lm-right-v4",
     "lab-lm-right",
-    "lab-lm-right-v3",
     "lab-lm-wrong",
     "e2al9-pnr-tag"
    ],

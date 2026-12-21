@@ -9,8 +9,8 @@ Stages (each reuses an existing Lab tool; nothing re-implemented):
   2 identity   club_identity.py on the reference spec -> identity.json / IDENTITY.md (kits, fonts, court, palette, QC)
   3 pipeline   tools/lab/pipeline/run.py --until edit (idea -> play -> basketball gates -> script draft -> FormatReel props);
                2D formats only (iq | wrongright | three): cheap renders
-  4 whitelabel whitelabel_format.py -> ClubFormatReel props (club palette, fonts, crest, name lower third, disclaimer) + QC
-  5 render     ClubFormatReel (template/src/lab/studio5/entry.tsx) under /tmp/lab/render.lock, concurrency 2, muted; the render
+  4 whitelabel whitelabel_format.py -> FormatReel props + `skin` (club palette, fonts, crest, name lower third, disclaimer) + QC
+  5 render     FormatReel with skin (template/src/lab/formats/entry.tsx; formatskin: the studio5 fork was removed) under /tmp/lab/render.lock, concurrency 2, muted; the render
                time INSIDE the lock is measured (MEASURED line of the quote), lock wait reported apart
   6 qc         frames from the MP4: E2A-palette pixel ratio (must be < 0.1 %), size / duration / frames via ffprobe
   7 sheet      per-club identity sheet (Pillow: crest, palette, kits, fonts set in the real font files, video stills
@@ -43,7 +43,7 @@ import whitelabel_format as wl  # noqa: E402
 
 CHROME = '/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell'
 LOCK = '/tmp/lab/render.lock'
-BUNDLE = '/tmp/lab/studio5/bundle'
+BUNDLE = '/tmp/lab/formats/bundle_skin'
 REF_SPEC = os.path.join(LAB, 'factory', 'specs', 'p1-horns-two-reads.json')
 FONT_FILE = {'Anton': 'anton.woff2', 'Inter': 'inter.woff2', 'Barlow Condensed': 'fonts/e2a/BarlowCondensed-800.woff2',
              'Barlow Semi Condensed': 'fonts/e2a/BarlowSemiCondensed-600.woff2', 'Archivo': 'fonts/e2a/Archivo-var.woff2',
@@ -71,7 +71,7 @@ def load_request(path):
 
 def bundle(out=BUNDLE, force=False):
     if force or not os.path.exists(os.path.join(out, 'index.html')):
-        subprocess.run(['npx', 'remotion', 'bundle', 'src/lab/studio5/entry.tsx', '--out-dir', out], cwd=TEMPLATE, check=True, capture_output=True)
+        subprocess.run(['npx', 'remotion', 'bundle', 'src/lab/formats/entry.tsx', '--out-dir', out], cwd=TEMPLATE, check=True, capture_output=True)
     return out
 
 
@@ -80,7 +80,7 @@ def render(props, mp4, bdir, concurrency=2):
     os.makedirs('/tmp/lab', exist_ok=True)
     marker = mp4 + '.lockstart'
     t0 = time.time()
-    inner = (f'date +%s.%N > "{marker}" && exec npx remotion render "{bdir}" ClubFormatReel "{mp4}" --props="{props}" --gl=swangle '
+    inner = (f'date +%s.%N > "{marker}" && exec npx remotion render "{bdir}" FormatReel "{mp4}" --props="{props}" --gl=swangle '
              f'--concurrency={concurrency} --timeout=240000 --browser-executable={CHROME} --muted --log=error')
     rc = subprocess.run(['flock', LOCK, 'bash', '-c', inner], cwd=TEMPLATE).returncode
     t1 = time.time()
@@ -248,9 +248,9 @@ def run(req_path, out, do_render=True, with_3d=False, bdir=BUNDLE):
         os.makedirs(fdir, exist_ok=True)
         dur = info['duration_s']
         splits = [wl.leak_split(frame_at(mp4, 0.2 + (dur - 0.5) * i / 9, os.path.join(fdir, f'f{i}.png'))) for i in range(10)]
-        # baseline: the SAME props rendered by the E2A FormatReel (one still) must trip the detector, proving it can see a leak
+        # baseline: the SAME props without skin (= E2A look, same composition, same bundle) must trip the detector, proving it can see a leak
         base_png = os.path.join(fdir, 'e2a_baseline.png')
-        rb = subprocess.run(['flock', LOCK, 'npx', 'remotion', 'still', 'src/lab/formats/entry.tsx', 'FormatReel', base_png, f'--props={props_src}',
+        rb = subprocess.run(['flock', LOCK, 'npx', 'remotion', 'still', bdir, 'FormatReel', base_png, f'--props={props_src}',
                              f'--frame={int(dur * 15)}', '--gl=swangle', '--timeout=240000', f'--browser-executable={CHROME}', '--log=error'],
                             cwd=TEMPLATE, capture_output=True, text=True)
         base = wl.leak_split(base_png) if rb.returncode == 0 and os.path.exists(base_png) else None

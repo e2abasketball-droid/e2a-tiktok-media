@@ -85,14 +85,17 @@ def situation_pool(s):
 
 
 def pick_wrongright(pool):
+    """first wrong|bad play of the pool + its right|good twin (same stem). The twin with the SAME tail wins (formatskin:
+    lab-lm-wrong-v4 pairs with lab-lm-right-v4, never with an older lab-lm-right-v3 listed before it)."""
     for w in pool:
         m = re.search(r'(wrong|bad)', w)
         if not m:
             continue
-        stem = w[:m.start()]
-        for r in pool:
-            if r != w and r.startswith(stem) and re.search(r'(right|good)', r[len(stem):]):
-                return [w, r]
+        stem, tail = w[:m.start()], w[m.end():]
+        twins = [r for r in pool if r != w and r.startswith(stem) and re.search(r'(right|good)', r[len(stem):])]
+        if twins:
+            same = [r for r in twins if r[len(stem):][re.search(r'(right|good)', r[len(stem):]).end():] == tail]
+            return [w, (same or twins)[0]]
     return None
 
 

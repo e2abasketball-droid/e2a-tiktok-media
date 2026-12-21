@@ -48,6 +48,19 @@ def test_sync_point():
     assert 1.2 <= s <= 1.9 and worst == pytest.approx(0.5)
 
 
+def test_sync_metrics_measure_to_the_sync_point_not_to_the_error():
+    # identical until 1.0, drift of 0.02 m (under tol) until 1.5, then X3 leaves (0.6 m at 1.8): the error onset window ends at 1.9
+    a = track(3, lambda t: {'O2': (0, 5), 'X3': (0, 3)})
+    b = track(3, lambda t: {'O2': (0, 5), 'X3': (0 if t <= 1.0 else 0.02 if t < 1.5 else 2 * (t - 1.5), 3)})
+    m = bf.sync_metrics(a, b, 1.9)
+    assert abs(m['identical_until_t'] - 1.0) < 0.04
+    assert 1.5 <= m['sync_t'] < 1.55                      # last frame within 0.05 m
+    assert m['max_diff_to_sync_m'] == pytest.approx(0.04, abs=0.021)   # only the sub-tolerance drift
+    assert m['max_diff_to_error_onset_m'] == pytest.approx(0.8, abs=0.07)  # the old (misleading) number: includes the divergence
+    assert m['error_onset_t'] == 1.9
+    assert bf.sync_point(a, b, 1.9) == (m['sync_t'], m['max_diff_to_sync_m'])
+
+
 def test_view_window_clamped_and_time_limited():
     a = track(2, lambda t: {'O1': (0, 6 if t < 1 else 13)})
     assert bf.view_window([a], t0=0, t1=0.9) == pytest.approx(8.5)     # floor
@@ -109,12 +122,36 @@ def test_build_iq_horns():
 
 @node
 def test_build_wrongright_lm():
-    p = bf.build_wrongright('lab-lm-wrong-v2', 'lab-lm-right-v3')
+    p = bf.build_wrongright(*bf.LM_PAIR)
     m = p['meta']
+    assert bf.LM_PAIR == ('lab-lm-wrong-v4', 'lab-lm-right-v4') and m['plays'] == list(bf.LM_PAIR)
     assert m['fault'] == 'X3' and m['open_man'] == 'O3' and bf.check_rules(p) == []
     reds = [o for o in p['compare']['wrong']['overlays'] + p['compare']['right']['overlays'] if o.get('tone') == 'red']
     assert reds and all(o['who'] == 'X3' for o in reds)
     assert p['compare']['wrong']['plates'][0]['t0'] == p['compare']['right']['plates'][0]['t0'] == m['sync_t']
+
+
+@node
+def test_lm_v4_pair_sync_metrics_are_honest():
+    m = bf.build_wrongright(*bf.LM_PAIR)['meta']
+    assert 'max_diff_before_sync_m' not in m                   # the misleading name is gone
+    # lmpair: 0.000 m up to the fork (GUESS at 2.429 s); at 30 Hz the last identical frame is 2.467
+    assert 2.4 <= m['identical_until_t'] <= m['sync_t'] <= m['error_onset_t'] <= m['error_t']
+    assert m['max_diff_to_sync_m'] <= 0.05 < m['max_diff_to_error_onset_m']
+    # the old failing pair really differs from 0.13 s: its prefix number is large, and now it says so under the right name
+    old = bf.build_wrongright('lab-lm-wrong-v2', 'lab-lm-right-v3')['meta']
+    assert old['identical_until_t'] < 0.2 and old['max_diff_to_sync_m'] > 0.5
+
+
+def test_v4_pair_is_the_default_everywhere():
+    sh = open(os.path.join(REPO, 'tools', 'lab', 'formats', 'episodes.sh')).read()
+    assert '--wrong lab-lm-wrong-v4 --right lab-lm-right-v4' in sh and 'lab-lm-wrong-v2' not in sh and 'lab-lm-right-v3' not in sh
+    src = open(bf.__file__).read()
+    assert "default=LM_PAIR[0]" in src and "default=LM_PAIR[1]" in src and 'lab-lm-wrong-v2 --right' not in src
+    sit = json.load(open(os.path.join(REPO, 'tools', 'lab', 'bbintel', 'situations.json')))
+    lm = next(x for x in sit['situations'] if x['name'] == 'Low man')
+    ids = lm['canonical_play_ids']
+    assert ids[:2] == list(bf.LM_PAIR) and 'lab-lm-right-v3' not in ids
 
 
 @node
@@ -204,7 +241,7 @@ def test_v1_iq_defects_are_caught_and_v2_is_clean():
 
 @node
 def test_v2_wr_and_three_pass_the_layout_check():
-    wr = bf.finalize(bf.build_wrongright('lab-lm-wrong-v2', 'lab-lm-right-v3', wrong_label='GUESSES', right_label='STAYS BETWEEN'))
+    wr = bf.finalize(bf.build_wrongright(*bf.LM_PAIR, wrong_label='GUESSES', right_label='STAYS BETWEEN'))
     assert bf.check_rules(wr, bf.dump) == []
     th = bf.finalize(bf.build_three(['lab-s2-pnr-drop', 'lab-s2-pnr-switch', 'lab-s2-pnr-blitz']))
     assert bf.check_rules(th, bf.dump) == []
