@@ -139,3 +139,13 @@ label position, displacement from its (clamped) anchor and frame jump, base vs n
 label width estimated). Demo: `python3 -I tools/lab/integ/gen_vis3int_props.py OUT --polish` → `OUT/vis3polish.props.json`.
 
 Tests: `node --experimental-strip-types src/lab/vis3/vis3polish.test.mts` (17) + vis3 25 + vis3int 10 + VI 21/22 + project3d 6; `tsc` 0.
+
+Demo results (one render, 180 f, concurrency 2 under the lock), before = wave-2 mp4: overlay_flicker gold ROI 0,650,700,1050
+dropouts 1 → 0, gated jumps 10 → 5 (3 pre-existing f44-49 + f122/123 = the cross-fade itself); ROI 150,650,650,900 dropouts 1 → 0,
+gated 7 → 1; max 1-frame gold-coverage drop at the cut (f105-125) 78 % / 90 % → 16 % / 21 %; superiority changes/dips 4/2 → 2/0;
+label max displacement 1130 → 10 px, max frame jump 270 → 5 px (engine math, width estimated); qc2 `--visual-qa` HEURISTIC 36 → 35
+(visual_qa 20 → 19; the f170-175 superiority dropouts are gone); floor-flicker 0/0. Showroom `SHOWROOM/S2/B_vis3polish/` (mp4,
+contact, 3 before/after strips, parity jpg, label track, qc2 reports, README with the table).
+Limitations: the near fallback lets a floor label sit under shins/feet (by design) and leans left on an exact tie; its soft-min can
+briefly slide a label across a body when two slots swap (walker test: max jump 84 px vs 258 px for the base push-up). The race fix
+(d) is proven by the static probe + the wave-2 hook probe (7-9 → 0 ready-while-empty), not by rendering the four galleries.
