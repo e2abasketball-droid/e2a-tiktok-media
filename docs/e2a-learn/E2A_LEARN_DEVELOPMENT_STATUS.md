@@ -4,13 +4,30 @@ Documento central de control y reanudación de los Master Prompts **"E2A Learn A
 (19 dic 2026) y **"E2A Learn Overnight Development" V002** (20 dic 2026). Única fuente de estado. Se actualiza al cerrar cada
 lote. Solo se marca "hecho" con evidencia verificable. La aprobación técnica automática (QC_PASS) NO es aprobación del propietario.
 
-- Última actualización: **2026-12-20 ≈14:45 UTC · checkpoint CP-05 (sesión V004, 12 frentes)**. Informe: `E2A_LEARN_V004_MASTER_REPORT.md`.
+- Última actualización: **2026-12-21 ≈22:00 UTC · checkpoint CP-06 (sesión V005, 10 h, producto comercial)**. Informe: `E2A_LEARN_V005_MASTER_REPORT.md`.
+- Anterior: CP-05 (sesión V004, 20 dic).
 - Anterior: CP-04 (noche V002: QC V2.1, 11 lecciones, IQ V02, plataforma V01, laboratorio visual)
 - Informe de la noche: `E2A_LEARN_OVERNIGHT_REPORT_V002.md` (misma carpeta).
 - Copias: repo de medios `e2a-tiktok-media`, rama `claude/project-thread-yavgx0`, carpeta `docs/e2a-learn/` ·
   Knowledge Hub (PR, rama `claude/project-thread-yavgx0`) · carpeta del proyecto `E2A_LEARN/E2A_LEARN_DEVELOPMENT/`.
 - Reglas que se mantienen: nada publicado, nada fusionado sin el propietario, ningún máster aprobado borrado,
   0 € de gasto. ElevenLabs: ≈1.326 cr en V004 (3 reels, permiso permanente). **E2AL-056 V2: audio intacto hasta la escucha C-056-2.**
+
+## 0.B Tabla V005 (CP-06, 21 dic)
+| Proyecto | Resultado | Estado |
+|---|---|---|
+| 1 Auditoría biblioteca | 198 hallazgos; 19 candidatos audio, 3 SYS-7, P0 dobles en 056/060/050/059 (5 bloqueados) | CANDIDATO · PENDIENTE ESCUCHA |
+| 2 Aprendizaje continuo | 67 errores (53 con test), 87 entradas | VALIDADO AUTO |
+| 3 Lecciones nuevas | N01, N02 V2 narradas (2.895 cr); N03/N05/N06 listas para voz | LISTO PARA REVISIÓN / BLOQUEADO (cr) |
+| 4 Estándar educativo | 10 partes + lesson_lint | VALIDADO AUTO |
+| 5 Academia L1/L2/L3 | 81 lecciones, 17 módulos, 28 huecos | LISTO PARA REVISIÓN |
+| 6 Recursos y diagramas | 146 SVG, lecciones N01–N21 | VALIDADO AUTO |
+| 7 Certificaciones | banco 240, generador, certificados DEMO ficticios | PROTOTIPO FUNCIONAL |
+| 8 Situaciones | 9 situaciones, 26 desenlaces | PROTOTIPO FUNCIONAL · REVISIÓN ENTRENADOR |
+| 9 Plataforma | web 2 secciones, alojamiento (no LFS), estructura comercial TBD | PROTOTIPO FUNCIONAL |
+| 10 Captación | 6 reels, 10 stories, 3 comparativas, 20 CTA, quiz 13 | PENDIENTE REVISIÓN HUMANA |
+| 11 Pipeline | automation/PIPELINE.md, learn_unit | VALIDADO AUTO |
+| 12 QC independiente | 36 hallazgos; 3 P1 corregidos | VALIDADO AUTO |
 
 ## 0.A Tabla de tareas V004 (CP-05, 20 dic)
 | TASK_ID | Estado | Versión | Evidencia | Próxima acción |
@@ -204,3 +221,4 @@ Tabla V1 → vigente por código: `qa/_COMPARE_V1_VS_CURRENT.md`.
 - **CP-03 · 19 dic 2026:** fase 6: simulador Basketball IQ con 7 preguntas validadas, artefacto privado.
 - **CP-04 · 20 dic 2026 (noche V002):** tabla TASK_ID; learn_qa V2.1 (29 tests, chequeo de archivo); 11 lecciones; IQ V02
   (15 preguntas, niveles); plataforma V01; laboratorio visual v1. Nada publicado, nada fusionado, 0 créditos, 0 €.
+- **CP-06 · 21 dic 2026 (sesión V005):** 13 agentes / 3 oleadas integrados en yavgx0; ver tabla 0.B e informe V005. Nada publicado, nada fusionado en producción, 2.895 cr ElevenLabs (autorizados), 0 €. Carpeta del proyecto llena desde 21:03Z.
