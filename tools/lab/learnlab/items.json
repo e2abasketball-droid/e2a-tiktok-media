@@ -14,17 +14,26 @@
   "advanced": 4
  },
  "counts": {
-  "items": 51,
-  "read": 33,
-  "who_left": 8,
+  "items": 81,
   "coach_eye": 10,
+  "coverage": 9,
+  "def_read": 2,
+  "read": 43,
+  "who_left": 11,
+  "who_open": 4,
+  "wrong_right": 2,
   "by_level": {
-   "foundation": 14,
-   "intermediate": 25,
-   "advanced": 12
+   "foundation": 23,
+   "intermediate": 39,
+   "advanced": 19
   },
-  "coach_review": 22,
-  "rejected": 2
+  "coach_review": 35,
+  "rejected": 2,
+  "eligible_by_level": {
+   "foundation": 16,
+   "intermediate": 22,
+   "advanced": 8
+  }
  },
  "items": [
   {
@@ -5736,6 +5745,3257 @@
    ],
    "status": "AUTO_AGREE",
    "review": "REVIEW_REQUIRED (coach)"
+  },
+  {
+   "id": "L5-R01-lab-s2-pnr-drop-v33c",
+   "kind": "read",
+   "level": "foundation",
+   "concept": "pnr_coverage",
+   "situation": {
+    "play": "lab-s2-pnr-drop-v33c",
+    "t": 6.4,
+    "mark": "release",
+    "clip_from": 0.0,
+    "freeze_t": 6.4,
+    "answer_replay": [
+     6.4,
+     7.9
+    ]
+   },
+   "prompt": "Ball screen at the top. The big drops deep. You are O1 with the ball. Watch X1. What is the best read?",
+   "focus": [
+    "X1"
+   ],
+   "options": [
+    {
+     "id": "a",
+     "act": "pass:O3",
+     "label": "Pass to O3 (left wing, offense)",
+     "correct": false,
+     "sim_value": 0.746,
+     "feedback": "Not the best read. O3: nearest defender X3 at 3.84 m, lane available (X3 2.11 m from the line)."
+    },
+    {
+     "id": "b",
+     "act": "pass:O2",
+     "label": "Pass to O2 (right wing, offense)",
+     "correct": false,
+     "sim_value": 0.778,
+     "feedback": "Not the best read. O2: nearest defender X2 at 2.03 m, lane threatened (X2 1.27 m from the line)."
+    },
+    {
+     "id": "c",
+     "act": "shoot",
+     "label": "Shoot it from the right mid-range",
+     "correct": true,
+     "sim_value": 0.8,
+     "feedback": "Yes. O1 now: nearest defender X1 2.14 m, closing -0.38 m/s = shot window open."
+    }
+   ],
+   "answer": "c",
+   "answer_act": "shoot",
+   "justification": "The validated play does it: \"1 has the ball at the top. 5 sets a ball screen for 1. \u2014 coverage branches \u2014 drop: X5 drops, X1 goes over the screen -> pull-up\". v33guard (Lab S2 w4, 2026-12-21): copy of lab-s2-pnr-drop with v33='compile' (tracks/ball unchanged). The original is not V3.3-compiled, so under athleteRenderer v33 every player was legacy-fallback (qc2: BALL_PALM_GAP / floor ERRORs); compiled: qc2 0 ERROR.",
+   "visual_explanation": {
+    "freeze_t": 6.4,
+    "vi_layers": [
+     "shot",
+     "closeout"
+    ],
+    "focus": [
+     "X1",
+     "O1"
+    ],
+    "max_overlays": 2,
+    "then_play_to": 7.9
+   },
+   "linked_learn": null,
+   "checks": {
+    "play_validator": {
+     "validator": "template/scripts/test-play.mts",
+     "passed": 11,
+     "failed": 0,
+     "ok": true,
+     "failing": []
+    },
+    "play_sha256": "d23a42bc1901ada64fda4565d1f71642d873d6cc50214d8ba888d63cff11555c",
+    "answer_evidence": {
+     "holder": "O1",
+     "event": "shot",
+     "event_t0": 6.497,
+     "held_s": 0.1,
+     "rim_d_before": 5.0,
+     "rim_d_at_event": 5.0,
+     "moved_m": 0.0
+    },
+    "decision_sim": {
+     "model": "v3",
+     "ranking_offered": [
+      [
+       0.8,
+       "shoot"
+      ],
+      [
+       0.778,
+       "pass:O2"
+      ],
+      [
+       0.746,
+       "pass:O3"
+      ]
+     ],
+     "best_offered": "shoot",
+     "margin": 0.022,
+     "jitter_best": {
+      "-0.2": "shoot",
+      "+0.2": "released"
+     },
+     "top_all": "shoot"
+    },
+    "vi": {
+     "holder_shot": "open",
+     "nearest": "X1",
+     "d": 2.14
+    }
+   },
+   "flags": [
+    "SIM_CLOSE",
+    "SOURCE_LAB_BOARD"
+   ],
+   "status": "AUTO_AGREE",
+   "review": "REVIEW_REQUIRED (coach)",
+   "source": "learn5 (S2 wave 5)"
+  },
+  {
+   "id": "L5-R02-lab-s2-wing-pnr-drop-tb-v33c",
+   "kind": "read",
+   "level": "foundation",
+   "concept": "pnr_coverage",
+   "situation": {
+    "play": "lab-s2-wing-pnr-drop-tb-v33c",
+    "t": 8.2667,
+    "mark": "release",
+    "clip_from": 0.0,
+    "freeze_t": 8.2667,
+    "answer_replay": [
+     8.2667,
+     9.78
+    ]
+   },
+   "prompt": "Side ball screen on the wing. The big drops. You are O2 with the ball. Watch X2. What is the best read?",
+   "focus": [
+    "X2"
+   ],
+   "options": [
+    {
+     "id": "a",
+     "act": "shoot",
+     "label": "Shoot it from the left mid-range",
+     "correct": true,
+     "sim_value": 0.8,
+     "feedback": "Yes. O2 now: nearest defender X2 2.13 m, closing -0.51 m/s = shot window open."
+    },
+    {
+     "id": "b",
+     "act": "drive",
+     "label": "Drive it to the rim",
+     "correct": false,
+     "sim_value": 0.46,
+     "feedback": "Not the best read. O2 drive: on-ball separation 2.13 m from X2."
+    },
+    {
+     "id": "c",
+     "act": "pass:O3",
+     "label": "Pass to O3 (top, ball handler)",
+     "correct": false,
+     "sim_value": 0.778,
+     "feedback": "Not the best read. O3: nearest defender X3 at 1.97 m, lane threatened (X3 1.32 m from the line)."
+    }
+   ],
+   "answer": "a",
+   "answer_act": "shoot",
+   "justification": "The validated play does it: \"wing-pnr \u2014 coverage branches \u2014 drop: X4 drops, X2 goes over the screen -> pull-up\". v33guard (Lab S2 w4, 2026-12-21): copy of lab-s2-wing-pnr-drop-tb with v33='compile' (tracks/ball unchanged). The original is not V3.3-compiled, so under athleteRenderer v33 every player was legacy-fallback (qc2: BALL_PALM_GAP / floor ERRORs); compiled: qc2 0 ERROR.",
+   "visual_explanation": {
+    "freeze_t": 8.2667,
+    "vi_layers": [
+     "shot",
+     "closeout"
+    ],
+    "focus": [
+     "X2",
+     "O2"
+    ],
+    "max_overlays": 2,
+    "then_play_to": 9.78
+   },
+   "linked_learn": null,
+   "checks": {
+    "play_validator": {
+     "validator": "template/scripts/test-play.mts",
+     "passed": 14,
+     "failed": 0,
+     "ok": true,
+     "failing": []
+    },
+    "play_sha256": "6a5dc7ecb7cf6a625c4c03d5e9673de6afa07d83194ac2b4660b54f882aed005",
+    "answer_evidence": {
+     "holder": "O2",
+     "event": "shot",
+     "event_t0": 8.378,
+     "held_s": 0.11,
+     "rim_d_before": 5.0,
+     "rim_d_at_event": 5.0,
+     "moved_m": 0.0
+    },
+    "decision_sim": {
+     "model": "v3",
+     "ranking_offered": [
+      [
+       0.8,
+       "shoot"
+      ],
+      [
+       0.778,
+       "pass:O3"
+      ],
+      [
+       0.46,
+       "drive"
+      ]
+     ],
+     "best_offered": "shoot",
+     "margin": 0.022,
+     "jitter_best": {
+      "-0.2": "shoot",
+      "+0.2": "released"
+     },
+     "top_all": "shoot"
+    },
+    "vi": {
+     "holder_shot": "open",
+     "nearest": "X2",
+     "d": 2.13
+    }
+   },
+   "flags": [
+    "SIM_CLOSE",
+    "SOURCE_LAB_BOARD"
+   ],
+   "status": "AUTO_AGREE",
+   "review": "REVIEW_REQUIRED (coach)",
+   "source": "learn5 (S2 wave 5)"
+  },
+  {
+   "id": "L5-R03-lab-board-pnr-switch-or-drop-a",
+   "kind": "read",
+   "level": "foundation",
+   "concept": "pnr_coverage",
+   "situation": {
+    "play": "lab-board-pnr-switch-or-drop-a",
+    "t": 3.6333,
+    "mark": "@3.728",
+    "clip_from": 0.0,
+    "freeze_t": 3.6333,
+    "answer_replay": [
+     3.6333,
+     5.33
+    ]
+   },
+   "prompt": "Pick and roll. The defence switches. You are O1 with the ball. Watch X5. What is the best read?",
+   "focus": [
+    "X5"
+   ],
+   "options": [
+    {
+     "id": "a",
+     "act": "pass:O2",
+     "label": "Pass to O2 (right wing, attacker)",
+     "correct": false,
+     "sim_value": 0.56,
+     "feedback": "Not the best read. O2: nearest defender X2 at 1.2 m, lane closed (X5 0.56 m from the line)."
+    },
+    {
+     "id": "b",
+     "act": "pass:O5",
+     "label": "Pass to O5 (paint, attacker)",
+     "correct": true,
+     "sim_value": 0.5,
+     "feedback": "Yes. O5: nearest defender X1 at 1.57 m, lane threatened (X1 1.39 m from the line). At the catch his shot window is tight (X1 1.75 m)."
+    },
+    {
+     "id": "c",
+     "act": "drive",
+     "label": "Drive it to the rim",
+     "correct": false,
+     "sim_value": 0.789,
+     "feedback": "Not the best read. O1 drive: on-ball separation 0.86 m from X5."
+    }
+   ],
+   "answer": "b",
+   "answer_act": "pass:O5",
+   "justification": "The validated play does it: \"PnR switch or drop \u2014 X5 switches onto the ball \u2192 Roll: the small is behind the big, layup\". Board trajectories: v33 locomotion supplies the gait; REVIEW_REQUIRED (coach).",
+   "visual_explanation": {
+    "freeze_t": 3.6333,
+    "vi_layers": [
+     "lanes",
+     "advantage"
+    ],
+    "focus": [
+     "X5",
+     "O5"
+    ],
+    "max_overlays": 2,
+    "then_play_to": 5.33
+   },
+   "linked_learn": null,
+   "checks": {
+    "play_validator": {
+     "validator": "template/scripts/test-play.mts",
+     "passed": 15,
+     "failed": 0,
+     "ok": true,
+     "failing": []
+    },
+    "play_sha256": "f96dab9035459adf8191366207672712bebe129ebaab8117740e7763b4e6336b",
+    "answer_evidence": {
+     "holder": "O1",
+     "event": "pass",
+     "event_t0": 3.728,
+     "held_s": 0.09,
+     "rim_d_before": 5.75,
+     "rim_d_at_event": 5.75,
+     "moved_m": 0.0
+    },
+    "decision_sim": {
+     "model": "v3",
+     "ranking_offered": [
+      [
+       0.789,
+       "drive"
+      ],
+      [
+       0.56,
+       "pass:O2"
+      ],
+      [
+       0.5,
+       "pass:O5"
+      ]
+     ],
+     "best_offered": "drive",
+     "margin": 0.229,
+     "jitter_best": {
+      "-0.2": "drive",
+      "+0.2": "released"
+     },
+     "top_all": "drive"
+    },
+    "vi": {
+     "lane_status": "threatened",
+     "lane_by": "X1",
+     "receiver_shot_at_catch": "tight",
+     "receiver_zone_at_catch": "paint"
+    }
+   },
+   "flags": [
+    "SIM_DISAGREE",
+    "SOURCE_LAB_BOARD"
+   ],
+   "status": "COACH_REVIEW",
+   "review": "REVIEW_REQUIRED (coach)",
+   "source": "learn5 (S2 wave 5)"
+  },
+  {
+   "id": "L5-R04-lab-s2-flare-v33c",
+   "kind": "read",
+   "level": "foundation",
+   "concept": "flare",
+   "situation": {
+    "play": "lab-s2-flare-v33c",
+    "t": 4.6333,
+    "mark": "pass1",
+    "clip_from": 0.0,
+    "freeze_t": 4.6333,
+    "answer_replay": [
+     4.6333,
+     6.32
+    ]
+   },
+   "prompt": "Flare screen for the shooter. You are O1 with the ball. Watch X2. What is the best read?",
+   "focus": [
+    "X2"
+   ],
+   "options": [
+    {
+     "id": "a",
+     "act": "shoot",
+     "label": "Shoot it from the left wing",
+     "correct": false,
+     "sim_value": 0.778,
+     "feedback": "Not the best read. O1 now: nearest defender X1 1.1 m, closing 0 m/s = shot window tight."
+    },
+    {
+     "id": "b",
+     "act": "pass:O2",
+     "label": "Pass to O2 (right wing, offense)",
+     "correct": true,
+     "sim_value": 0.435,
+     "feedback": "Yes. O2: nearest defender X2 at 3.69 m, lane available (X2 2.37 m from the line). At the catch his shot window is open (X2 3.69 m)."
+    },
+    {
+     "id": "c",
+     "act": "drive",
+     "label": "Drive it to the rim",
+     "correct": false,
+     "sim_value": 0.954,
+     "feedback": "Not the best read. O1 drive: on-ball separation 1.1 m from X1."
+    }
+   ],
+   "answer": "b",
+   "answer_act": "pass:O2",
+   "justification": "The validated play does it: \"flare \u2014 from text\". v33guard (Lab S2 w4, 2026-12-21): copy of lab-s2-flare with v33='compile' (tracks/ball unchanged). The original is not V3.3-compiled, so under athleteRenderer v33 every player was legacy-fallback (qc2: BALL_PALM_GAP / floor ERRORs); compiled: qc2 0 ERROR.",
+   "visual_explanation": {
+    "freeze_t": 4.6333,
+    "vi_layers": [
+     "lanes",
+     "advantage"
+    ],
+    "focus": [
+     "X2",
+     "O2"
+    ],
+    "max_overlays": 2,
+    "then_play_to": 6.32
+   },
+   "linked_learn": null,
+   "checks": {
+    "play_validator": {
+     "validator": "template/scripts/test-play.mts",
+     "passed": 16,
+     "failed": 0,
+     "ok": true,
+     "failing": []
+    },
+    "play_sha256": "73cfaf9eb1a6f45d315eb0b68647ccb9b7c01d98ed64c846d49df296c899446e",
+    "answer_evidence": {
+     "holder": "O1",
+     "event": "pass",
+     "event_t0": 4.722,
+     "held_s": 0.09,
+     "rim_d_before": 7.06,
+     "rim_d_at_event": 7.06,
+     "moved_m": 0.0
+    },
+    "decision_sim": {
+     "model": "v3",
+     "ranking_offered": [
+      [
+       0.954,
+       "drive"
+      ],
+      [
+       0.778,
+       "shoot"
+      ],
+      [
+       0.435,
+       "pass:O2"
+      ]
+     ],
+     "best_offered": "drive",
+     "margin": 0.176,
+     "jitter_best": {
+      "-0.2": "drive",
+      "+0.2": "released"
+     },
+     "top_all": "drive"
+    },
+    "vi": {
+     "lane_status": "available",
+     "lane_by": "X2",
+     "receiver_shot_at_catch": "open",
+     "receiver_zone_at_catch": "right wing"
+    }
+   },
+   "flags": [
+    "SIM_DISAGREE",
+    "SOURCE_LAB_BOARD"
+   ],
+   "status": "COACH_REVIEW",
+   "review": "REVIEW_REQUIRED (coach)",
+   "source": "learn5 (S2 wave 5)"
+  },
+  {
+   "id": "L5-R05-lab-s2-pnr-switch-v33c",
+   "kind": "read",
+   "level": "intermediate",
+   "concept": "pnr_coverage",
+   "situation": {
+    "play": "lab-s2-pnr-switch-v33c",
+    "t": 5.4,
+    "mark": "pass1",
+    "clip_from": 0.0,
+    "freeze_t": 5.4,
+    "answer_replay": [
+     5.4,
+     7.09
+    ]
+   },
+   "prompt": "Ball screen at the top. The defence switches. You are O1 with the ball. Watch X5. What is the best read?",
+   "focus": [
+    "X5"
+   ],
+   "options": [
+    {
+     "id": "a",
+     "act": "pass:O2",
+     "label": "Pass to O2 (right wing, offense)",
+     "correct": false,
+     "sim_value": 1.037,
+     "feedback": "Not the best read. O2: nearest defender X2 at 2.03 m, lane available (X2 1.91 m from the line)."
+    },
+    {
+     "id": "b",
+     "act": "pass:O5",
+     "label": "Pass to O5 (paint, screener)",
+     "correct": true,
+     "sim_value": 0.5,
+     "feedback": "Yes. O5: nearest defender X1 at 0.96 m, lane threatened (X5 0.95 m from the line). At the catch his shot window is contested (X1 0.96 m)."
+    },
+    {
+     "id": "c",
+     "act": "drive",
+     "label": "Drive it to the rim",
+     "correct": false,
+     "sim_value": 1.095,
+     "feedback": "Not the best read. O1 drive: on-ball separation 1.45 m from X5."
+    }
+   ],
+   "answer": "b",
+   "answer_act": "pass:O5",
+   "justification": "The validated play does it: \"1 has the ball at the top. 5 sets a ball screen for 1. \u2014 coverage branches \u2014 switch: X5 and X1 switch -> post-finish\". v33guard (Lab S2 w4, 2026-12-21): copy of lab-s2-pnr-switch with v33='compile' (tracks/ball unchanged). The original is not V3.3-compiled, so under athleteRenderer v33 every player was legacy-fallback (qc2: BALL_PALM_GAP / floor ERRORs); compiled: qc2 0 ERROR.",
+   "visual_explanation": {
+    "freeze_t": 5.4,
+    "vi_layers": [
+     "lanes",
+     "advantage"
+    ],
+    "focus": [
+     "X5",
+     "O5"
+    ],
+    "max_overlays": 2,
+    "then_play_to": 7.09
+   },
+   "linked_learn": null,
+   "checks": {
+    "play_validator": {
+     "validator": "template/scripts/test-play.mts",
+     "passed": 14,
+     "failed": 0,
+     "ok": true,
+     "failing": []
+    },
+    "play_sha256": "ca2a28b9a6b2f844c8bd21950c78c3b9b045fa3dda2bbe9a262ad31b6c85dd4b",
+    "answer_evidence": {
+     "holder": "O1",
+     "event": "pass",
+     "event_t0": 5.488,
+     "held_s": 0.09,
+     "rim_d_before": 6.9,
+     "rim_d_at_event": 6.9,
+     "moved_m": 0.0
+    },
+    "decision_sim": {
+     "model": "v3",
+     "ranking_offered": [
+      [
+       1.095,
+       "drive"
+      ],
+      [
+       1.037,
+       "pass:O2"
+      ],
+      [
+       0.5,
+       "pass:O5"
+      ]
+     ],
+     "best_offered": "drive",
+     "margin": 0.058,
+     "jitter_best": {
+      "-0.2": "drive",
+      "+0.2": "released"
+     },
+     "top_all": "drive"
+    },
+    "vi": {
+     "lane_status": "threatened",
+     "lane_by": "X5",
+     "receiver_shot_at_catch": "contested",
+     "receiver_zone_at_catch": "paint"
+    }
+   },
+   "flags": [
+    "SIM_DISAGREE",
+    "SIM_CLOSE",
+    "SOURCE_LAB_BOARD"
+   ],
+   "status": "COACH_REVIEW",
+   "review": "REVIEW_REQUIRED (coach)",
+   "source": "learn5 (S2 wave 5)"
+  },
+  {
+   "id": "L5-R06-lab-s2-pnr-ice-v33c",
+   "kind": "read",
+   "level": "intermediate",
+   "concept": "pnr_coverage",
+   "situation": {
+    "play": "lab-s2-pnr-ice-v33c",
+    "t": 6,
+    "mark": "release",
+    "clip_from": 0.0,
+    "freeze_t": 6,
+    "answer_replay": [
+     6,
+     7.5
+    ]
+   },
+   "prompt": "Ball screen at the top. The defence ices it. You are O1 with the ball. Watch X1. What is the best read?",
+   "focus": [
+    "X1"
+   ],
+   "options": [
+    {
+     "id": "a",
+     "act": "pass:O4",
+     "label": "Pass to O4 (right corner, offense)",
+     "correct": false,
+     "sim_value": 0.778,
+     "feedback": "Not the best read. O4: nearest defender X4 at 1.85 m, lane threatened (X4 1.35 m from the line)."
+    },
+    {
+     "id": "b",
+     "act": "pass:O2",
+     "label": "Pass to O2 (right wing, offense)",
+     "correct": false,
+     "sim_value": 0.778,
+     "feedback": "Not the best read. O2: nearest defender X2 at 1.95 m, lane threatened (X2 1.48 m from the line)."
+    },
+    {
+     "id": "c",
+     "act": "shoot",
+     "label": "Shoot it from the right mid-range",
+     "correct": true,
+     "sim_value": 0.8,
+     "feedback": "Yes. O1 now: nearest defender X1 2.19 m, closing -0.51 m/s = shot window open."
+    }
+   ],
+   "answer": "c",
+   "answer_act": "shoot",
+   "justification": "The validated play does it: \"1 has the ball at the top. 5 sets a ball screen for 1. \u2014 coverage branches \u2014 ice: X1 ices, X5 drops low -> pull-up\". v33guard (Lab S2 w4, 2026-12-21): copy of lab-s2-pnr-ice with v33='compile' (tracks/ball unchanged). The original is not V3.3-compiled, so under athleteRenderer v33 every player was legacy-fallback (qc2: BALL_PALM_GAP / floor ERRORs); compiled: qc2 0 ERROR.",
+   "visual_explanation": {
+    "freeze_t": 6,
+    "vi_layers": [
+     "shot",
+     "closeout"
+    ],
+    "focus": [
+     "X1",
+     "O1"
+    ],
+    "max_overlays": 2,
+    "then_play_to": 7.5
+   },
+   "linked_learn": null,
+   "checks": {
+    "play_validator": {
+     "validator": "template/scripts/test-play.mts",
+     "passed": 10,
+     "failed": 0,
+     "ok": true,
+     "failing": []
+    },
+    "play_sha256": "b03414b4c24cf6248357544f156f2d8dcf4317936bcaaa1d1f6d8cba07552ef7",
+    "answer_evidence": {
+     "holder": "O1",
+     "event": "shot",
+     "event_t0": 6.099,
+     "held_s": 0.1,
+     "rim_d_before": 5.03,
+     "rim_d_at_event": 5.03,
+     "moved_m": 0.0
+    },
+    "decision_sim": {
+     "model": "v3",
+     "ranking_offered": [
+      [
+       0.8,
+       "shoot"
+      ],
+      [
+       0.778,
+       "pass:O2"
+      ],
+      [
+       0.778,
+       "pass:O4"
+      ]
+     ],
+     "best_offered": "shoot",
+     "margin": 0.022,
+     "jitter_best": {
+      "-0.2": "shoot",
+      "+0.2": "released"
+     },
+     "top_all": "shoot"
+    },
+    "vi": {
+     "holder_shot": "open",
+     "nearest": "X1",
+     "d": 2.19
+    }
+   },
+   "flags": [
+    "SIM_CLOSE",
+    "SOURCE_LAB_BOARD"
+   ],
+   "status": "AUTO_AGREE",
+   "review": "REVIEW_REQUIRED (coach)",
+   "source": "learn5 (S2 wave 5)"
+  },
+  {
+   "id": "L5-R07-lab-s2-pnr-blitz-v33c",
+   "kind": "read",
+   "level": "intermediate",
+   "concept": "pnr_coverage",
+   "situation": {
+    "play": "lab-s2-pnr-blitz-v33c",
+    "t": 4.5333,
+    "mark": "pass1",
+    "clip_from": 0.0,
+    "freeze_t": 4.5333,
+    "answer_replay": [
+     4.5333,
+     6.24
+    ]
+   },
+   "prompt": "Ball screen at the top. Two defenders come to the ball. You are O1 with the ball. Watch X5. What is the best read?",
+   "focus": [
+    "X5"
+   ],
+   "options": [
+    {
+     "id": "a",
+     "act": "pass:O5",
+     "label": "Pass to O5 (paint, screener)",
+     "correct": true,
+     "sim_value": 1.071,
+     "feedback": "Yes. O5: nearest defender X1 at 2.92 m, lane interceptable (X1 0.89 m from the line). At the catch his shot window is open (X1 2.91 m)."
+    },
+    {
+     "id": "b",
+     "act": "pass:O2",
+     "label": "Pass to O2 (right wing, offense)",
+     "correct": false,
+     "sim_value": 1.037,
+     "feedback": "Not the best read. O2: nearest defender X2 at 2.03 m, lane closed (X5 0.55 m from the line)."
+    },
+    {
+     "id": "c",
+     "act": "shoot",
+     "label": "Shoot it from the right wing",
+     "correct": false,
+     "sim_value": 0.778,
+     "feedback": "Not the best read. O1 now: nearest defender X5 1.05 m, closing 0 m/s = shot window tight."
+    }
+   ],
+   "answer": "a",
+   "answer_act": "pass:O5",
+   "justification": "The validated play does it: \"1 has the ball at the top. 5 sets a ball screen for 1. \u2014 coverage branches \u2014 blitz: X5 and X1 trap O1 -> kick-out\". v33guard (Lab S2 w4, 2026-12-21): copy of lab-s2-pnr-blitz with v33='compile' (tracks/ball unchanged). The original is not V3.3-compiled, so under athleteRenderer v33 every player was legacy-fallback (qc2: BALL_PALM_GAP / floor ERRORs); compiled: qc2 0 ERROR.",
+   "visual_explanation": {
+    "freeze_t": 4.5333,
+    "vi_layers": [
+     "lanes",
+     "advantage"
+    ],
+    "focus": [
+     "X5",
+     "O5"
+    ],
+    "max_overlays": 2,
+    "then_play_to": 6.24
+   },
+   "linked_learn": null,
+   "checks": {
+    "play_validator": {
+     "validator": "template/scripts/test-play.mts",
+     "passed": 18,
+     "failed": 0,
+     "ok": true,
+     "failing": []
+    },
+    "play_sha256": "b04e38ce28ad52e6110574573ac2023d6a0effd66d9fb34af0a3881556271355",
+    "answer_evidence": {
+     "holder": "O1",
+     "event": "pass",
+     "event_t0": 4.638,
+     "held_s": 0.1,
+     "rim_d_before": 7.12,
+     "rim_d_at_event": 7.12,
+     "moved_m": 0.0
+    },
+    "decision_sim": {
+     "model": "v3",
+     "ranking_offered": [
+      [
+       1.071,
+       "pass:O5"
+      ],
+      [
+       1.037,
+       "pass:O2"
+      ],
+      [
+       0.778,
+       "shoot"
+      ]
+     ],
+     "best_offered": "pass:O5",
+     "margin": 0.034,
+     "jitter_best": {
+      "-0.2": "pass:O5",
+      "+0.2": "released"
+     },
+     "top_all": "pass:O5"
+    },
+    "vi": {
+     "lane_status": "interceptable",
+     "lane_by": "X1",
+     "receiver_shot_at_catch": "open",
+     "receiver_zone_at_catch": "paint"
+    }
+   },
+   "flags": [
+    "SIM_CLOSE",
+    "VI_LANE_DISAGREE",
+    "SOURCE_LAB_BOARD"
+   ],
+   "status": "COACH_REVIEW",
+   "review": "REVIEW_REQUIRED (coach)",
+   "source": "learn5 (S2 wave 5)"
+  },
+  {
+   "id": "L5-R08-lab-s2-shallow-cut-v33c",
+   "kind": "read",
+   "level": "intermediate",
+   "concept": "shallow_cut",
+   "situation": {
+    "play": "lab-s2-shallow-cut-v33c",
+    "t": 5.4333,
+    "mark": "pass1",
+    "clip_from": 0.0,
+    "freeze_t": 5.4333,
+    "answer_replay": [
+     5.4333,
+     7.14
+    ]
+   },
+   "prompt": "Shallow cut, then the ball moves. You are O1 with the ball. Watch X2. What is the best read?",
+   "focus": [
+    "X2"
+   ],
+   "options": [
+    {
+     "id": "a",
+     "act": "drive",
+     "label": "Drive it to the rim",
+     "correct": false,
+     "sim_value": 0.954,
+     "feedback": "Not the best read. O1 drive: on-ball separation 1.1 m from X1."
+    },
+    {
+     "id": "b",
+     "act": "shoot",
+     "label": "Shoot it from the right wing",
+     "correct": false,
+     "sim_value": 0.778,
+     "feedback": "Not the best read. O1 now: nearest defender X1 1.1 m, closing 0 m/s = shot window tight."
+    },
+    {
+     "id": "c",
+     "act": "pass:O2",
+     "label": "Pass to O2 (left wing, offense)",
+     "correct": true,
+     "sim_value": 0.435,
+     "feedback": "Yes. O2: nearest defender X2 at 3.71 m, lane available (X2 2.55 m from the line). At the catch his shot window is open (X2 3.7 m)."
+    }
+   ],
+   "answer": "c",
+   "answer_act": "pass:O2",
+   "justification": "The validated play does it: \"shallow \u2014 from text\". v33guard (Lab S2 w4, 2026-12-21): copy of lab-s2-shallow-cut with v33='compile' (tracks/ball unchanged). The original is not V3.3-compiled, so under athleteRenderer v33 every player was legacy-fallback (qc2: BALL_PALM_GAP / floor ERRORs); compiled: qc2 0 ERROR.",
+   "visual_explanation": {
+    "freeze_t": 5.4333,
+    "vi_layers": [
+     "lanes",
+     "advantage"
+    ],
+    "focus": [
+     "X2",
+     "O2"
+    ],
+    "max_overlays": 2,
+    "then_play_to": 7.14
+   },
+   "linked_learn": null,
+   "checks": {
+    "play_validator": {
+     "validator": "template/scripts/test-play.mts",
+     "passed": 15,
+     "failed": 0,
+     "ok": true,
+     "failing": []
+    },
+    "play_sha256": "d3dafe2994ca3d924ac4d13262c2f6adf47d739211af57107694bff499f783fe",
+    "answer_evidence": {
+     "holder": "O1",
+     "event": "pass",
+     "event_t0": 5.538,
+     "held_s": 0.1,
+     "rim_d_before": 7.24,
+     "rim_d_at_event": 7.24,
+     "moved_m": 0.0
+    },
+    "decision_sim": {
+     "model": "v3",
+     "ranking_offered": [
+      [
+       0.954,
+       "drive"
+      ],
+      [
+       0.778,
+       "shoot"
+      ],
+      [
+       0.435,
+       "pass:O2"
+      ]
+     ],
+     "best_offered": "drive",
+     "margin": 0.176,
+     "jitter_best": {
+      "-0.2": "drive",
+      "+0.2": "released"
+     },
+     "top_all": "drive"
+    },
+    "vi": {
+     "lane_status": "available",
+     "lane_by": "X2",
+     "receiver_shot_at_catch": "open",
+     "receiver_zone_at_catch": "left wing"
+    }
+   },
+   "flags": [
+    "SIM_DISAGREE",
+    "SOURCE_LAB_BOARD"
+   ],
+   "status": "COACH_REVIEW",
+   "review": "REVIEW_REQUIRED (coach)",
+   "source": "learn5 (S2 wave 5)"
+  },
+  {
+   "id": "L5-R09-lab-s2-pnr-blitz-v33c",
+   "kind": "read",
+   "level": "advanced",
+   "concept": "pnr_coverage",
+   "situation": {
+    "play": "lab-s2-pnr-blitz-v33c",
+    "t": 5.9667,
+    "mark": "@6.055",
+    "clip_from": 0.0,
+    "freeze_t": 5.9667,
+    "answer_replay": [
+     5.9667,
+     7.65
+    ]
+   },
+   "prompt": "After the trap you catch the short roll in the middle. You are O5 with the ball. Watch X3. What is the best read?",
+   "focus": [
+    "X3"
+   ],
+   "options": [
+    {
+     "id": "a",
+     "act": "pass:O2",
+     "label": "Pass to O2 (right wing, offense)",
+     "correct": false,
+     "sim_value": 0.778,
+     "feedback": "Not the best read. O2: nearest defender X2 at 2.03 m, lane threatened (X2 1 m from the line)."
+    },
+    {
+     "id": "b",
+     "act": "drive",
+     "label": "Drive it to the rim",
+     "correct": false,
+     "sim_value": 1.116,
+     "feedback": "Not the best read. O5 drive: on-ball separation 2.67 m from X1."
+    },
+    {
+     "id": "c",
+     "act": "pass:O3",
+     "label": "Pass to O3 (left wing, offense)",
+     "correct": true,
+     "sim_value": 0.778,
+     "feedback": "Yes. O3: nearest defender X3 at 4.07 m, lane threatened (X3 1.56 m from the line). At the catch his shot window is open (X3 4.07 m)."
+    },
+    {
+     "id": "d",
+     "act": "shoot",
+     "label": "Shoot it now, in the paint",
+     "correct": false,
+     "sim_value": 0.9,
+     "feedback": "Not the best read. O5 now: nearest defender X1 2.67 m, closing 0 m/s = shot window open."
+    }
+   ],
+   "answer": "c",
+   "answer_act": "pass:O3",
+   "justification": "The validated play does it: \"1 has the ball at the top. 5 sets a ball screen for 1. \u2014 coverage branches \u2014 blitz: X5 and X1 trap O1 -> kick-out\". v33guard (Lab S2 w4, 2026-12-21): copy of lab-s2-pnr-blitz with v33='compile' (tracks/ball unchanged). The original is not V3.3-compiled, so under athleteRenderer v33 every player was legacy-fallback (qc2: BALL_PALM_GAP / floor ERRORs); compiled: qc2 0 ERROR.",
+   "visual_explanation": {
+    "freeze_t": 5.9667,
+    "vi_layers": [
+     "lanes",
+     "advantage"
+    ],
+    "focus": [
+     "X3",
+     "O3"
+    ],
+    "max_overlays": 2,
+    "then_play_to": 7.65
+   },
+   "linked_learn": null,
+   "checks": {
+    "play_validator": {
+     "validator": "template/scripts/test-play.mts",
+     "passed": 18,
+     "failed": 0,
+     "ok": true,
+     "failing": []
+    },
+    "play_sha256": "b04e38ce28ad52e6110574573ac2023d6a0effd66d9fb34af0a3881556271355",
+    "answer_evidence": {
+     "holder": "O5",
+     "event": "pass",
+     "event_t0": 6.055,
+     "held_s": 0.09,
+     "rim_d_before": 3.9,
+     "rim_d_at_event": 3.9,
+     "moved_m": 0.0
+    },
+    "decision_sim": {
+     "model": "v3",
+     "ranking_offered": [
+      [
+       1.116,
+       "drive"
+      ],
+      [
+       0.9,
+       "shoot"
+      ],
+      [
+       0.778,
+       "pass:O2"
+      ],
+      [
+       0.778,
+       "pass:O3"
+      ]
+     ],
+     "best_offered": "drive",
+     "margin": 0.216,
+     "jitter_best": {
+      "-0.2": "drive",
+      "+0.2": "released"
+     },
+     "top_all": "drive"
+    },
+    "vi": {
+     "lane_status": "threatened",
+     "lane_by": "X3",
+     "receiver_shot_at_catch": "open",
+     "receiver_zone_at_catch": "left wing"
+    }
+   },
+   "flags": [
+    "SIM_DISAGREE",
+    "SOURCE_LAB_BOARD"
+   ],
+   "status": "COACH_REVIEW",
+   "review": "REVIEW_REQUIRED (coach)",
+   "source": "learn5 (S2 wave 5)"
+  },
+  {
+   "id": "L5-R10-lab-s2-pnr-low-man-help-out",
+   "kind": "read",
+   "level": "advanced",
+   "concept": "pnr_coverage",
+   "situation": {
+    "play": "lab-s2-pnr-low-man-help-out",
+    "t": 5.5,
+    "mark": "pass1",
+    "clip_from": 0.0,
+    "freeze_t": 5.5,
+    "answer_replay": [
+     5.5,
+     7.19
+    ]
+   },
+   "prompt": "Ball screen, then a drive down the lane line. You are O1 with the ball. Watch X3. What is the best read?",
+   "focus": [
+    "X3"
+   ],
+   "options": [
+    {
+     "id": "a",
+     "act": "pass:O3",
+     "label": "Pass to O3 (left wing, offense)",
+     "correct": true,
+     "sim_value": 1.037,
+     "feedback": "Yes. O3: nearest defender X1 at 7.19 m, lane available (X3 1.72 m from the line). At the catch his shot window is open (X1 7.19 m)."
+    },
+    {
+     "id": "b",
+     "act": "shoot",
+     "label": "Shoot it from the right mid-range",
+     "correct": false,
+     "sim_value": 0.8,
+     "feedback": "Not the best read. O1 now: nearest defender X2 1.14 m, closing 0 m/s = shot window tight."
+    },
+    {
+     "id": "c",
+     "act": "pass:O2",
+     "label": "Pass to O2 (right wing, offense)",
+     "correct": false,
+     "sim_value": 1.037,
+     "feedback": "Not the best read. O2: nearest defender X2 at 2.03 m, lane closed (X2 0.09 m from the line)."
+    },
+    {
+     "id": "d",
+     "act": "drive",
+     "label": "Drive it to the rim",
+     "correct": false,
+     "sim_value": 0.954,
+     "feedback": "Not the best read. O1 drive: on-ball separation 1.14 m from X2."
+    }
+   ],
+   "answer": "a",
+   "answer_act": "pass:O3",
+   "justification": "The validated play does it: \"1 has the ball at the top. 5 sets a ball screen for 1. \u2014 coverage branches \u2014 help_out: the low man X3 helps on the lane-line drive -> kick-out\". Board trajectories: v33 locomotion supplies the gait; REVIEW_REQUIRED (coach).",
+   "visual_explanation": {
+    "freeze_t": 5.5,
+    "vi_layers": [
+     "lanes",
+     "advantage"
+    ],
+    "focus": [
+     "X3",
+     "O3"
+    ],
+    "max_overlays": 2,
+    "then_play_to": 7.19
+   },
+   "linked_learn": null,
+   "checks": {
+    "play_validator": {
+     "validator": "template/scripts/test-play.mts",
+     "passed": 16,
+     "failed": 0,
+     "ok": true,
+     "failing": []
+    },
+    "play_sha256": "19adaaae3b2eaaf307c99b07d7fda3340163a2af8aeb9e404a4c299e68b4d5be",
+    "answer_evidence": {
+     "holder": "O1",
+     "event": "pass",
+     "event_t0": 5.588,
+     "held_s": 0.09,
+     "rim_d_before": 4.08,
+     "rim_d_at_event": 4.08,
+     "moved_m": 0.0
+    },
+    "decision_sim": {
+     "model": "v3",
+     "ranking_offered": [
+      [
+       1.037,
+       "pass:O2"
+      ],
+      [
+       1.037,
+       "pass:O3"
+      ],
+      [
+       0.954,
+       "drive"
+      ],
+      [
+       0.8,
+       "shoot"
+      ]
+     ],
+     "best_offered": "pass:O2",
+     "margin": 0.0,
+     "jitter_best": {
+      "-0.2": "pass:O2",
+      "+0.2": "released"
+     },
+     "top_all": "pass:O2"
+    },
+    "vi": {
+     "lane_status": "available",
+     "lane_by": "X3",
+     "receiver_shot_at_catch": "open",
+     "receiver_zone_at_catch": "left wing"
+    }
+   },
+   "flags": [
+    "SIM_DISAGREE",
+    "SIM_CLOSE",
+    "SOURCE_LAB_BOARD"
+   ],
+   "status": "COACH_REVIEW",
+   "review": "REVIEW_REQUIRED (coach)",
+   "source": "learn5 (S2 wave 5)"
+  },
+  {
+   "id": "L5-W01-lab-board-pnr-switch-or-drop-a",
+   "kind": "who_left",
+   "level": "intermediate",
+   "concept": "pnr_coverage",
+   "situation": {
+    "play": "lab-board-pnr-switch-or-drop-a",
+    "t": 3.6333,
+    "mark": "@3.728",
+    "clip_from": 0.0,
+    "freeze_t": 3.6333,
+    "answer_replay": [
+     3.6333,
+     5.33
+    ]
+   },
+   "prompt": "Freeze the play. O1 has the ball. One defender has left his man to help. Who?",
+   "focus": [
+    "O1"
+   ],
+   "options": [
+    {
+     "id": "a",
+     "act": "X5",
+     "label": "X5 (guards O5)",
+     "correct": true,
+     "feedback": "Yes. X5 is 4.81 m from his man O5; VI role: on-ball."
+    },
+    {
+     "id": "b",
+     "act": "X1",
+     "label": "X1 (guards O1)",
+     "correct": false,
+     "feedback": "No. X1 is 4.36 m from his man O1; VI role: tag."
+    },
+    {
+     "id": "c",
+     "act": "X2",
+     "label": "X2 (guards O2)",
+     "correct": false,
+     "feedback": "No. X2 is 1.2 m from his man O2; VI role: none."
+    }
+   ],
+   "answer": "a",
+   "answer_act": "X5",
+   "justification": "X5 guards O5 (play matchup) and is 4.81 m from him at the freeze: that is why the read is pass:O5.",
+   "visual_explanation": {
+    "freeze_t": 3.6333,
+    "vi_layers": [
+     "roles",
+     "advantage"
+    ],
+    "focus": [
+     "X5",
+     "O5"
+    ],
+    "max_overlays": 2,
+    "then_play_to": 5.33
+   },
+   "linked_learn": null,
+   "checks": {
+    "play_validator": {
+     "validator": "template/scripts/test-play.mts",
+     "passed": 15,
+     "failed": 0,
+     "ok": true,
+     "failing": []
+    },
+    "play_sha256": "f96dab9035459adf8191366207672712bebe129ebaab8117740e7763b4e6336b",
+    "answer_evidence": {
+     "guard": "X5",
+     "receiver": "O5",
+     "guard_to_man_m": 4.81,
+     "min_m": 3.0
+    },
+    "decision_sim": null,
+    "vi": {
+     "committed_help": [
+      "X1"
+     ],
+     "guard_roles": [
+      "on-ball"
+     ]
+    }
+   },
+   "flags": [
+    "SOURCE_LAB_BOARD"
+   ],
+   "status": "AUTO_AGREE",
+   "review": "REVIEW_REQUIRED (coach)",
+   "derived_from": "L5-R03-lab-board-pnr-switch-or-drop-a",
+   "source": "learn5 (S2 wave 5)"
+  },
+  {
+   "id": "L5-W02-lab-s2-flare-v33c",
+   "kind": "who_left",
+   "level": "intermediate",
+   "concept": "flare",
+   "situation": {
+    "play": "lab-s2-flare-v33c",
+    "t": 4.6333,
+    "mark": "pass1",
+    "clip_from": 0.0,
+    "freeze_t": 4.6333,
+    "answer_replay": [
+     4.6333,
+     6.32
+    ]
+   },
+   "prompt": "Freeze the play. O1 has the ball. One defender has left his man to help. Who?",
+   "focus": [
+    "O1"
+   ],
+   "options": [
+    {
+     "id": "a",
+     "act": "X1",
+     "label": "X1 (guards O1)",
+     "correct": false,
+     "feedback": "No. X1 is 1.1 m from his man O1; VI role: on-ball."
+    },
+    {
+     "id": "b",
+     "act": "X2",
+     "label": "X2 (guards O2)",
+     "correct": true,
+     "feedback": "Yes. X2 is 3.69 m from his man O2; VI role: last-man."
+    },
+    {
+     "id": "c",
+     "act": "X4",
+     "label": "X4 (guards O4)",
+     "correct": false,
+     "feedback": "No. X4 is 1.32 m from his man O4; VI role: low-man."
+    }
+   ],
+   "answer": "b",
+   "answer_act": "X2",
+   "justification": "X2 guards O2 (play matchup) and is 3.69 m from him at the freeze: that is why the read is pass:O2.",
+   "visual_explanation": {
+    "freeze_t": 4.6333,
+    "vi_layers": [
+     "roles",
+     "advantage"
+    ],
+    "focus": [
+     "X2",
+     "O2"
+    ],
+    "max_overlays": 2,
+    "then_play_to": 6.32
+   },
+   "linked_learn": null,
+   "checks": {
+    "play_validator": {
+     "validator": "template/scripts/test-play.mts",
+     "passed": 16,
+     "failed": 0,
+     "ok": true,
+     "failing": []
+    },
+    "play_sha256": "73cfaf9eb1a6f45d315eb0b68647ccb9b7c01d98ed64c846d49df296c899446e",
+    "answer_evidence": {
+     "guard": "X2",
+     "receiver": "O2",
+     "guard_to_man_m": 3.69,
+     "min_m": 3.0
+    },
+    "decision_sim": null,
+    "vi": {
+     "committed_help": [
+      "X3"
+     ],
+     "guard_roles": [
+      "last-man"
+     ]
+    }
+   },
+   "flags": [
+    "VI_ROLE_DISAGREE",
+    "SOURCE_LAB_BOARD"
+   ],
+   "status": "COACH_REVIEW",
+   "review": "REVIEW_REQUIRED (coach)",
+   "derived_from": "L5-R04-lab-s2-flare-v33c",
+   "source": "learn5 (S2 wave 5)"
+  },
+  {
+   "id": "L5-W03-lab-s2-pnr-switch-v33c",
+   "kind": "who_left",
+   "level": "intermediate",
+   "concept": "pnr_coverage",
+   "situation": {
+    "play": "lab-s2-pnr-switch-v33c",
+    "t": 5.4,
+    "mark": "pass1",
+    "clip_from": 0.0,
+    "freeze_t": 5.4,
+    "answer_replay": [
+     5.4,
+     7.09
+    ]
+   },
+   "prompt": "Freeze the play. O1 has the ball. One defender has left his man to help. Who?",
+   "focus": [
+    "O1"
+   ],
+   "options": [
+    {
+     "id": "a",
+     "act": "X2",
+     "label": "X2 (guards O2)",
+     "correct": false,
+     "feedback": "No. X2 is 2.03 m from his man O2; VI role: none."
+    },
+    {
+     "id": "b",
+     "act": "X5",
+     "label": "X5 (guards O5)",
+     "correct": true,
+     "feedback": "Yes. X5 is 4.61 m from his man O5; VI role: on-ball."
+    },
+    {
+     "id": "c",
+     "act": "X1",
+     "label": "X1 (guards O1)",
+     "correct": false,
+     "feedback": "No. X1 is 5.54 m from his man O1; VI role: tag."
+    }
+   ],
+   "answer": "b",
+   "answer_act": "X5",
+   "justification": "X5 guards O5 (play matchup) and is 4.61 m from him at the freeze: that is why the read is pass:O5.",
+   "visual_explanation": {
+    "freeze_t": 5.4,
+    "vi_layers": [
+     "roles",
+     "advantage"
+    ],
+    "focus": [
+     "X5",
+     "O5"
+    ],
+    "max_overlays": 2,
+    "then_play_to": 7.09
+   },
+   "linked_learn": null,
+   "checks": {
+    "play_validator": {
+     "validator": "template/scripts/test-play.mts",
+     "passed": 14,
+     "failed": 0,
+     "ok": true,
+     "failing": []
+    },
+    "play_sha256": "ca2a28b9a6b2f844c8bd21950c78c3b9b045fa3dda2bbe9a262ad31b6c85dd4b",
+    "answer_evidence": {
+     "guard": "X5",
+     "receiver": "O5",
+     "guard_to_man_m": 4.61,
+     "min_m": 3.0
+    },
+    "decision_sim": null,
+    "vi": {
+     "committed_help": [
+      "X1"
+     ],
+     "guard_roles": [
+      "on-ball"
+     ]
+    }
+   },
+   "flags": [
+    "SOURCE_LAB_BOARD"
+   ],
+   "status": "AUTO_AGREE",
+   "review": "REVIEW_REQUIRED (coach)",
+   "derived_from": "L5-R05-lab-s2-pnr-switch-v33c",
+   "source": "learn5 (S2 wave 5)"
+  },
+  {
+   "id": "L5-O01-lab-s2-pnr-hedge-v33c",
+   "kind": "who_open",
+   "level": "intermediate",
+   "concept": "pnr_coverage",
+   "situation": {
+    "play": "lab-s2-pnr-hedge-v33c",
+    "t": 5.233,
+    "mark": "pass1",
+    "clip_from": 0.0,
+    "freeze_t": 5.233,
+    "answer_replay": [
+     5.23,
+     7.23
+    ]
+   },
+   "linked_learn": null,
+   "review": "REVIEW_REQUIRED (coach)",
+   "source": "learn5 (S2 wave 5)",
+   "prompt": "Ball screen at the top, the big jumps out. Freeze: O1 has the ball. Who is the open player?",
+   "focus": [
+    "O1"
+   ],
+   "justification": "The validated play passes to O5 at 5.338 s (\"1 has the ball at the top. 5 sets a ball screen for 1. \u2014 coverage branches \u2014 hedge: X5 hed\"); VI separation at the freeze confirms who is free.",
+   "visual_explanation": {
+    "freeze_t": 5.2333,
+    "vi_layers": [
+     "advantage",
+     "lanes"
+    ],
+    "focus": [
+     "O5"
+    ],
+    "max_overlays": 2,
+    "then_play_to": 6.86
+   },
+   "options": [
+    {
+     "act": "O4",
+     "label": "O4 (right corner)",
+     "feedback": "Not the open one. O4: nearest defender X4 at 3.63 m.",
+     "id": "a",
+     "correct": false
+    },
+    {
+     "act": "O5",
+     "label": "O5 (paint)",
+     "feedback": "Yes. O5: nearest defender X3 at 2.26 m. At the catch his shot window is open.",
+     "id": "b",
+     "correct": true
+    },
+    {
+     "act": "O3",
+     "label": "O3 (left wing)",
+     "feedback": "Not the open one. O3: nearest defender X3 at 3.83 m.",
+     "id": "c",
+     "correct": false
+    }
+   ],
+   "answer": "b",
+   "answer_act": "O5",
+   "checks": {
+    "play_validator": {
+     "validator": "template/scripts/test-play.mts",
+     "passed": 14,
+     "failed": 0,
+     "ok": true,
+     "failing": []
+    },
+    "play_sha256": "fc5ae416e7372eca2001afec51eca72177b48f8847bb3e2699ef833b0ab4da9f",
+    "answer_evidence": {
+     "holder": "O1",
+     "pass": {
+      "to": "O5",
+      "t0": 5.338,
+      "t1": 5.858
+     },
+     "rule": "receiver of the next pass"
+    },
+    "decision_sim": null,
+    "vi": {
+     "separation_offered": {
+      "O5": 2.26,
+      "O3": 3.83,
+      "O4": 3.63
+     },
+     "max_separation": "O3",
+     "receiver_shot_at_catch": "open"
+    }
+   },
+   "flags": [
+    "VI_SEP_DISAGREE",
+    "SOURCE_LAB_BOARD"
+   ],
+   "status": "COACH_REVIEW"
+  },
+  {
+   "id": "L5-O02-lab-s2-nail-help-v33c",
+   "kind": "who_open",
+   "level": "intermediate",
+   "concept": "nail_help",
+   "situation": {
+    "play": "lab-s2-nail-help-v33c",
+    "t": 1.867,
+    "mark": "pass1",
+    "clip_from": 0.0,
+    "freeze_t": 1.867,
+    "answer_replay": [
+     1.87,
+     3.87
+    ]
+   },
+   "linked_learn": null,
+   "review": "REVIEW_REQUIRED (coach)",
+   "source": "learn5 (S2 wave 5)",
+   "prompt": "Drive from the top, the defence helps. Freeze: O1 has the ball. Who is the open player?",
+   "focus": [
+    "O1"
+   ],
+   "justification": "The validated play passes to O2 at 1.972 s (\"nail \u2014 from text\"); VI separation at the freeze confirms who is free.",
+   "visual_explanation": {
+    "freeze_t": 1.8667,
+    "vi_layers": [
+     "advantage",
+     "lanes"
+    ],
+    "focus": [
+     "O2"
+    ],
+    "max_overlays": 2,
+    "then_play_to": 3.38
+   },
+   "options": [
+    {
+     "act": "O3",
+     "label": "O3 (left wing)",
+     "feedback": "Not the open one. O3: nearest defender X3 at 3.91 m.",
+     "id": "a",
+     "correct": false
+    },
+    {
+     "act": "O2",
+     "label": "O2 (top)",
+     "feedback": "Yes. O2: nearest defender X2 at 4.22 m. At the catch his shot window is open.",
+     "id": "b",
+     "correct": true
+    },
+    {
+     "act": "O4",
+     "label": "O4 (left corner)",
+     "feedback": "Not the open one. O4: nearest defender X4 at 3.9 m.",
+     "id": "c",
+     "correct": false
+    }
+   ],
+   "answer": "b",
+   "answer_act": "O2",
+   "checks": {
+    "play_validator": {
+     "validator": "template/scripts/test-play.mts",
+     "passed": 15,
+     "failed": 0,
+     "ok": true,
+     "failing": []
+    },
+    "play_sha256": "079dee63d9175989c0d0dd6d2e09695a0d60764db8555f70ae9444cdddda84f2",
+    "answer_evidence": {
+     "holder": "O1",
+     "pass": {
+      "to": "O2",
+      "t0": 1.972,
+      "t1": 2.385
+     },
+     "rule": "receiver of the next pass"
+    },
+    "decision_sim": null,
+    "vi": {
+     "separation_offered": {
+      "O2": 4.22,
+      "O3": 3.91,
+      "O4": 3.9
+     },
+     "max_separation": "O2",
+     "receiver_shot_at_catch": "open"
+    }
+   },
+   "flags": [
+    "SOURCE_LAB_BOARD"
+   ],
+   "status": "AUTO_AGREE"
+  },
+  {
+   "id": "L5-O03-lab-s2-zoom-tb-v33c",
+   "kind": "who_open",
+   "level": "intermediate",
+   "concept": "zoom",
+   "situation": {
+    "play": "lab-s2-zoom-tb-v33c",
+    "t": 5.833,
+    "mark": "@5.94",
+    "clip_from": 0.0,
+    "freeze_t": 5.833,
+    "answer_replay": [
+     5.83,
+     7.83
+    ]
+   },
+   "linked_learn": null,
+   "review": "REVIEW_REQUIRED (coach)",
+   "source": "learn5 (S2 wave 5)",
+   "prompt": "Zoom action into a hand-off. Freeze: O1 has the ball. Who is the open player?",
+   "focus": [
+    "O1"
+   ],
+   "justification": "The validated play passes to O2 at 5.94 s (\"zoom \u2014 from text\"); VI separation at the freeze confirms who is free.",
+   "visual_explanation": {
+    "freeze_t": 5.8333,
+    "vi_layers": [
+     "advantage",
+     "lanes"
+    ],
+    "focus": [
+     "O2"
+    ],
+    "max_overlays": 2,
+    "then_play_to": 7.19
+   },
+   "options": [
+    {
+     "act": "O5",
+     "label": "O5 (left corner)",
+     "feedback": "Not the open one. O5: nearest defender X5 at 3.95 m.",
+     "id": "a",
+     "correct": false
+    },
+    {
+     "act": "O3",
+     "label": "O3 (left wing)",
+     "feedback": "Not the open one. O3: nearest defender X3 at 3.86 m.",
+     "id": "b",
+     "correct": false
+    },
+    {
+     "act": "O2",
+     "label": "O2 (right wing)",
+     "feedback": "Yes. O2: nearest defender X1 at 1.72 m. At the catch his shot window is tight.",
+     "id": "c",
+     "correct": true
+    }
+   ],
+   "answer": "c",
+   "answer_act": "O2",
+   "checks": {
+    "play_validator": {
+     "validator": "template/scripts/test-play.mts",
+     "passed": 16,
+     "failed": 0,
+     "ok": true,
+     "failing": []
+    },
+    "play_sha256": "307dea9922c601ea4f377837b5844561af75bd2d814975123ed79bed0811b3d3",
+    "answer_evidence": {
+     "holder": "O1",
+     "pass": {
+      "to": "O2",
+      "t0": 5.94,
+      "t1": 6.19
+     },
+     "rule": "receiver of the next pass"
+    },
+    "decision_sim": null,
+    "vi": {
+     "separation_offered": {
+      "O2": 1.72,
+      "O5": 3.95,
+      "O3": 3.86
+     },
+     "max_separation": "O5",
+     "receiver_shot_at_catch": "tight"
+    }
+   },
+   "flags": [
+    "VI_SEP_DISAGREE",
+    "SOURCE_LAB_BOARD"
+   ],
+   "status": "COACH_REVIEW"
+  },
+  {
+   "id": "L5-O04-lab-lm-wrong-v4",
+   "kind": "who_open",
+   "level": "foundation",
+   "concept": "help_defense",
+   "situation": {
+    "play": "lab-lm-wrong-v4",
+    "t": 2.867,
+    "mark": "kick",
+    "clip_from": 0.0,
+    "freeze_t": 2.867,
+    "answer_replay": [
+     2.87,
+     4.87
+    ]
+   },
+   "linked_learn": null,
+   "review": "REVIEW_REQUIRED (coach)",
+   "source": "learn5 (S2 wave 5)",
+   "prompt": "The driver kicks it out against two defenders splitting three shooters. Freeze: O2 has the ball. Who is the open player?",
+   "focus": [
+    "O2"
+   ],
+   "justification": "The validated play passes to O3 at 2.979 s (\"Too early: the split defender guesses the corner, the wing is open\"); VI separation at the freeze confirms who is free.",
+   "visual_explanation": {
+    "freeze_t": 2.8667,
+    "vi_layers": [
+     "advantage",
+     "lanes"
+    ],
+    "focus": [
+     "O3"
+    ],
+    "max_overlays": 2,
+    "then_play_to": 4.9
+   },
+   "options": [
+    {
+     "act": "O4",
+     "label": "O4 (left corner)",
+     "feedback": "Not the open one. O4: nearest defender X3 at 3.16 m.",
+     "id": "a",
+     "correct": false
+    },
+    {
+     "act": "O1",
+     "label": "O1 (top)",
+     "feedback": "Not the open one. O1: nearest defender X1 at 2.44 m.",
+     "id": "b",
+     "correct": false
+    },
+    {
+     "act": "O3",
+     "label": "O3 (left wing)",
+     "feedback": "Yes. O3: nearest defender X3 at 3.59 m. At the catch his shot window is open.",
+     "id": "c",
+     "correct": true
+    }
+   ],
+   "answer": "c",
+   "answer_act": "O3",
+   "checks": {
+    "play_validator": {
+     "validator": "template/scripts/test-play.mts",
+     "passed": 16,
+     "failed": 0,
+     "ok": true,
+     "failing": []
+    },
+    "play_sha256": "a0712c590c06c7d3c3ae4f2520db36c2cc626cfc8a8003662058da99199eb7b8",
+    "answer_evidence": {
+     "holder": "O2",
+     "pass": {
+      "to": "O3",
+      "t0": 2.979,
+      "t1": 3.904
+     },
+     "rule": "receiver of the next pass"
+    },
+    "decision_sim": null,
+    "vi": {
+     "separation_offered": {
+      "O3": 3.59,
+      "O4": 3.16,
+      "O1": 2.44
+     },
+     "max_separation": "O3",
+     "receiver_shot_at_catch": "open"
+    }
+   },
+   "flags": [
+    "SOURCE_LAB_BOARD"
+   ],
+   "status": "AUTO_AGREE"
+  },
+  {
+   "id": "L5-V01-lab-board-pnr-switch-or-drop-a",
+   "kind": "coverage",
+   "level": "foundation",
+   "concept": "pnr_coverage",
+   "situation": {
+    "play": "lab-board-pnr-switch-or-drop-a",
+    "t": 3.4,
+    "mark": "step2",
+    "clip_from": 0.0,
+    "freeze_t": 3.4,
+    "answer_replay": [
+     1.4,
+     4.9
+    ]
+   },
+   "linked_learn": null,
+   "review": "REVIEW_REQUIRED (coach)",
+   "source": "learn5 (S2 wave 5)",
+   "prompt": "Ball screen: O5 screens for O1. Watch X5 and X1. Which coverage is the defence playing?",
+   "focus": [
+    "X5",
+    "X1"
+   ],
+   "justification": "The board is the SWITCH branch of the coverage family (\"PnR switch or drop \u2014 X5 switches onto the ball \u2192 Roll: the small is behind the big, layup\"). Geometry check: ['switch'] (trap 0.0 s, switch 0.8 s, deep 0.87 s).",
+   "visual_explanation": {
+    "freeze_t": 3.4,
+    "vi_layers": [
+     "pnr",
+     "roles"
+    ],
+    "focus": [
+     "X5",
+     "X1"
+    ],
+    "max_overlays": 2,
+    "then_play_to": 4.9
+   },
+   "options": [
+    {
+     "act": "ice",
+     "label": "Ice: the ball is pushed away from the screen, the big stays low",
+     "feedback": "No. At the freeze X5 is 0.86 m from O1, X1 is 4.18 m from O1; X5 is 5.4 m from the rim, O1 5.8 m.",
+     "id": "a",
+     "correct": false
+    },
+    {
+     "act": "hedge",
+     "label": "Hedge: the big jumps out high, then recovers to his man",
+     "feedback": "No. At the freeze X5 is 0.86 m from O1, X1 is 4.18 m from O1; X5 is 5.4 m from the rim, O1 5.8 m.",
+     "id": "b",
+     "correct": false
+    },
+    {
+     "act": "switch",
+     "label": "Switch: the two defenders swap men",
+     "feedback": "Yes. At the freeze X5 is 0.86 m from O1, X1 is 4.18 m from O1; X5 is 5.4 m from the rim, O1 5.8 m.",
+     "id": "c",
+     "correct": true
+    }
+   ],
+   "answer": "c",
+   "answer_act": "switch",
+   "checks": {
+    "play_validator": {
+     "validator": "template/scripts/test-play.mts",
+     "passed": 15,
+     "failed": 0,
+     "ok": true,
+     "failing": []
+    },
+    "play_sha256": "f96dab9035459adf8191366207672712bebe129ebaab8117740e7763b4e6336b",
+    "answer_evidence": {
+     "source": "playbook.branch / title of the board",
+     "branch": "switch",
+     "roles": {
+      "handler": "O1",
+      "screener": "O5",
+      "ball_defender": "X1",
+      "screener_defender": "X5"
+     }
+    },
+    "decision_sim": null,
+    "vi": {},
+    "geometry": {
+     "classes": [
+      "switch"
+     ],
+     "trap_s": 0.0,
+     "switch_s": 0.8,
+     "deep_s": 0.87,
+     "handler_lateral_m": 1.9,
+     "window": [
+      1.4,
+      3.4
+     ],
+     "rule": "trap: S and B < 1.5 m of H; switch: S < 1.5 m, B > 3.0 m; deep: S 1.5 m nearer the rim than H; ice: deep and H ends >= 3.0 m sideways from the screen spot; each >= 0.3 s. Written for these lab boards: a consistency check, not an independent classifier."
+    },
+    "judgement_note": null
+   },
+   "flags": [
+    "SOURCE_LAB_BOARD"
+   ],
+   "status": "AUTO_AGREE"
+  },
+  {
+   "id": "L5-V02-lab-board-pnr-switch-or-drop-b",
+   "kind": "coverage",
+   "level": "foundation",
+   "concept": "pnr_coverage",
+   "situation": {
+    "play": "lab-board-pnr-switch-or-drop-b",
+    "t": 3.267,
+    "mark": "step2",
+    "clip_from": 0.0,
+    "freeze_t": 3.267,
+    "answer_replay": [
+     1.4,
+     4.77
+    ]
+   },
+   "linked_learn": null,
+   "review": "REVIEW_REQUIRED (coach)",
+   "source": "learn5 (S2 wave 5)",
+   "prompt": "Ball screen: O5 screens for O1. Watch X5 and X1. Which coverage is the defence playing?",
+   "focus": [
+    "X5",
+    "X1"
+   ],
+   "justification": "The board is the DROP branch of the coverage family (\"PnR switch or drop \u2014 X5 drops, X1 chases over the top \u2192 Pull up in the gap\"). Geometry check: ['drop'] (trap 0.0 s, switch 0.0 s, deep 1.9 s).",
+   "visual_explanation": {
+    "freeze_t": 3.2667,
+    "vi_layers": [
+     "pnr",
+     "roles"
+    ],
+    "focus": [
+     "X5",
+     "X1"
+    ],
+    "max_overlays": 2,
+    "then_play_to": 4.77
+   },
+   "options": [
+    {
+     "act": "switch",
+     "label": "Switch: the two defenders swap men",
+     "feedback": "No. At the freeze X5 is 2.78 m from O1, X1 is 2.48 m from O1; X5 is 2.7 m from the rim, O1 5.5 m.",
+     "id": "a",
+     "correct": false
+    },
+    {
+     "act": "ice",
+     "label": "Ice: the ball is pushed away from the screen, the big stays low",
+     "feedback": "No. At the freeze X5 is 2.78 m from O1, X1 is 2.48 m from O1; X5 is 2.7 m from the rim, O1 5.5 m.",
+     "id": "b",
+     "correct": false
+    },
+    {
+     "act": "drop",
+     "label": "Drop: the big sinks toward the rim, the ball defender chases",
+     "feedback": "Yes. At the freeze X5 is 2.78 m from O1, X1 is 2.48 m from O1; X5 is 2.7 m from the rim, O1 5.5 m.",
+     "id": "c",
+     "correct": true
+    }
+   ],
+   "answer": "c",
+   "answer_act": "drop",
+   "checks": {
+    "play_validator": {
+     "validator": "template/scripts/test-play.mts",
+     "passed": 11,
+     "failed": 0,
+     "ok": true,
+     "failing": []
+    },
+    "play_sha256": "bde05dcc246de8f3e5ae5959ca88dcedff3ca6a8b4e935f53d6996f8d9f7e447",
+    "answer_evidence": {
+     "source": "playbook.branch / title of the board",
+     "branch": "drop",
+     "roles": {
+      "handler": "O1",
+      "screener": "O5",
+      "ball_defender": "X1",
+      "screener_defender": "X5"
+     }
+    },
+    "decision_sim": null,
+    "vi": {},
+    "geometry": {
+     "classes": [
+      "drop"
+     ],
+     "trap_s": 0.0,
+     "switch_s": 0.0,
+     "deep_s": 1.9,
+     "handler_lateral_m": 1.7,
+     "window": [
+      1.4,
+      3.267
+     ],
+     "rule": "trap: S and B < 1.5 m of H; switch: S < 1.5 m, B > 3.0 m; deep: S 1.5 m nearer the rim than H; ice: deep and H ends >= 3.0 m sideways from the screen spot; each >= 0.3 s. Written for these lab boards: a consistency check, not an independent classifier."
+    },
+    "judgement_note": null
+   },
+   "flags": [
+    "SOURCE_LAB_BOARD"
+   ],
+   "status": "AUTO_AGREE"
+  },
+  {
+   "id": "L5-V03-lab-s2-pnr-drop-v33c",
+   "kind": "coverage",
+   "level": "foundation",
+   "concept": "pnr_coverage",
+   "situation": {
+    "play": "lab-s2-pnr-drop-v33c",
+    "t": 3.367,
+    "mark": "decision",
+    "clip_from": 0.0,
+    "freeze_t": 3.367,
+    "answer_replay": [
+     1.35,
+     4.85
+    ]
+   },
+   "linked_learn": null,
+   "review": "REVIEW_REQUIRED (coach)",
+   "source": "learn5 (S2 wave 5)",
+   "prompt": "Ball screen: O5 screens for O1. Watch X5 and X1. Which coverage is the defence playing?",
+   "focus": [
+    "X5",
+    "X1"
+   ],
+   "justification": "The board is the DROP branch of the coverage family (\"1 has the ball at the top. 5 sets a ball screen for 1. \u2014 coverage branches \u2014 drop: X5 drops, X1 goes\"). Geometry check: ['drop'] (trap 0.0 s, switch 0.0 s, deep 2.0 s).",
+   "visual_explanation": {
+    "freeze_t": 3.3667,
+    "vi_layers": [
+     "pnr",
+     "roles"
+    ],
+    "focus": [
+     "X5",
+     "X1"
+    ],
+    "max_overlays": 2,
+    "then_play_to": 4.85
+   },
+   "options": [
+    {
+     "act": "switch",
+     "label": "Switch: the two defenders swap men",
+     "feedback": "No. At the freeze X5 is 2.6 m from O1, X1 is 2.43 m from O1; X5 is 2.4 m from the rim, O1 5.0 m.",
+     "id": "a",
+     "correct": false
+    },
+    {
+     "act": "drop",
+     "label": "Drop: the big sinks toward the rim, the ball defender chases",
+     "feedback": "Yes. At the freeze X5 is 2.6 m from O1, X1 is 2.43 m from O1; X5 is 2.4 m from the rim, O1 5.0 m.",
+     "id": "b",
+     "correct": true
+    },
+    {
+     "act": "blitz",
+     "label": "Blitz: two defenders trap the ball",
+     "feedback": "No. At the freeze X5 is 2.6 m from O1, X1 is 2.43 m from O1; X5 is 2.4 m from the rim, O1 5.0 m.",
+     "id": "c",
+     "correct": false
+    }
+   ],
+   "answer": "b",
+   "answer_act": "drop",
+   "checks": {
+    "play_validator": {
+     "validator": "template/scripts/test-play.mts",
+     "passed": 11,
+     "failed": 0,
+     "ok": true,
+     "failing": []
+    },
+    "play_sha256": "d23a42bc1901ada64fda4565d1f71642d873d6cc50214d8ba888d63cff11555c",
+    "answer_evidence": {
+     "source": "playbook.branch / title of the board",
+     "branch": "drop",
+     "roles": {
+      "handler": "O1",
+      "screener": "O5",
+      "ball_defender": "X1",
+      "screener_defender": "X5"
+     }
+    },
+    "decision_sim": null,
+    "vi": {},
+    "geometry": {
+     "classes": [
+      "drop"
+     ],
+     "trap_s": 0.0,
+     "switch_s": 0.0,
+     "deep_s": 2.0,
+     "handler_lateral_m": 1.05,
+     "window": [
+      1.367,
+      3.333
+     ],
+     "rule": "trap: S and B < 1.5 m of H; switch: S < 1.5 m, B > 3.0 m; deep: S 1.5 m nearer the rim than H; ice: deep and H ends >= 3.0 m sideways from the screen spot; each >= 0.3 s. Written for these lab boards: a consistency check, not an independent classifier."
+    },
+    "judgement_note": null
+   },
+   "flags": [
+    "SOURCE_LAB_BOARD"
+   ],
+   "status": "AUTO_AGREE"
+  },
+  {
+   "id": "L5-V04-lab-s2-pnr-switch-v33c",
+   "kind": "coverage",
+   "level": "foundation",
+   "concept": "pnr_coverage",
+   "situation": {
+    "play": "lab-s2-pnr-switch-v33c",
+    "t": 3.367,
+    "mark": "decision",
+    "clip_from": 0.0,
+    "freeze_t": 3.367,
+    "answer_replay": [
+     1.35,
+     4.85
+    ]
+   },
+   "linked_learn": null,
+   "review": "REVIEW_REQUIRED (coach)",
+   "source": "learn5 (S2 wave 5)",
+   "prompt": "Ball screen: O5 screens for O1. Watch X5 and X1. Which coverage is the defence playing?",
+   "focus": [
+    "X5",
+    "X1"
+   ],
+   "justification": "The board is the SWITCH branch of the coverage family (\"1 has the ball at the top. 5 sets a ball screen for 1. \u2014 coverage branches \u2014 switch: X5 and X1 switc\"). Geometry check: ['switch'] (trap 0.0 s, switch 1.2 s, deep 0.57 s).",
+   "visual_explanation": {
+    "freeze_t": 3.3667,
+    "vi_layers": [
+     "pnr",
+     "roles"
+    ],
+    "focus": [
+     "X5",
+     "X1"
+    ],
+    "max_overlays": 2,
+    "then_play_to": 4.85
+   },
+   "options": [
+    {
+     "act": "switch",
+     "label": "Switch: the two defenders swap men",
+     "feedback": "Yes. At the freeze X5 is 1.1 m from O1, X1 is 5.54 m from O1; X5 is 5.8 m from the rim, O1 6.9 m.",
+     "id": "a",
+     "correct": true
+    },
+    {
+     "act": "blitz",
+     "label": "Blitz: two defenders trap the ball",
+     "feedback": "No. At the freeze X5 is 1.1 m from O1, X1 is 5.54 m from O1; X5 is 5.8 m from the rim, O1 6.9 m.",
+     "id": "b",
+     "correct": false
+    },
+    {
+     "act": "ice",
+     "label": "Ice: the ball is pushed away from the screen, the big stays low",
+     "feedback": "No. At the freeze X5 is 1.1 m from O1, X1 is 5.54 m from O1; X5 is 5.8 m from the rim, O1 6.9 m.",
+     "id": "c",
+     "correct": false
+    }
+   ],
+   "answer": "a",
+   "answer_act": "switch",
+   "checks": {
+    "play_validator": {
+     "validator": "template/scripts/test-play.mts",
+     "passed": 14,
+     "failed": 0,
+     "ok": true,
+     "failing": []
+    },
+    "play_sha256": "ca2a28b9a6b2f844c8bd21950c78c3b9b045fa3dda2bbe9a262ad31b6c85dd4b",
+    "answer_evidence": {
+     "source": "playbook.branch / title of the board",
+     "branch": "switch",
+     "roles": {
+      "handler": "O1",
+      "screener": "O5",
+      "ball_defender": "X1",
+      "screener_defender": "X5"
+     }
+    },
+    "decision_sim": null,
+    "vi": {},
+    "geometry": {
+     "classes": [
+      "switch"
+     ],
+     "trap_s": 0.0,
+     "switch_s": 1.2,
+     "deep_s": 0.57,
+     "handler_lateral_m": 1.43,
+     "window": [
+      1.367,
+      3.333
+     ],
+     "rule": "trap: S and B < 1.5 m of H; switch: S < 1.5 m, B > 3.0 m; deep: S 1.5 m nearer the rim than H; ice: deep and H ends >= 3.0 m sideways from the screen spot; each >= 0.3 s. Written for these lab boards: a consistency check, not an independent classifier."
+    },
+    "judgement_note": null
+   },
+   "flags": [
+    "SOURCE_LAB_BOARD"
+   ],
+   "status": "AUTO_AGREE"
+  },
+  {
+   "id": "L5-V05-lab-s2-wing-pnr-drop-tb-v33c",
+   "kind": "coverage",
+   "level": "intermediate",
+   "concept": "pnr_coverage",
+   "situation": {
+    "play": "lab-s2-wing-pnr-drop-tb-v33c",
+    "t": 4.667,
+    "mark": "decision",
+    "clip_from": 0.0,
+    "freeze_t": 4.667,
+    "answer_replay": [
+     2.66,
+     6.16
+    ]
+   },
+   "linked_learn": null,
+   "review": "REVIEW_REQUIRED (coach)",
+   "source": "learn5 (S2 wave 5)",
+   "prompt": "Ball screen: O4 screens for O2. Watch X4 and X2. Which coverage is the defence playing?",
+   "focus": [
+    "X4",
+    "X2"
+   ],
+   "justification": "The board is the DROP branch of the coverage family (\"wing-pnr \u2014 coverage branches \u2014 drop: X4 drops, X2 goes over the screen -> pull-up\"). Geometry check: ['drop'] (trap 0.0 s, switch 0.0 s, deep 2.0 s).",
+   "visual_explanation": {
+    "freeze_t": 4.6667,
+    "vi_layers": [
+     "pnr",
+     "roles"
+    ],
+    "focus": [
+     "X4",
+     "X2"
+    ],
+    "max_overlays": 2,
+    "then_play_to": 6.16
+   },
+   "options": [
+    {
+     "act": "drop",
+     "label": "Drop: the big sinks toward the rim, the ball defender chases",
+     "feedback": "Yes. At the freeze X4 is 3.73 m from O2, X2 is 1.18 m from O2; X4 is 2.4 m from the rim, O2 6.1 m.",
+     "id": "a",
+     "correct": true
+    },
+    {
+     "act": "ice",
+     "label": "Ice: the ball is pushed away from the screen, the big stays low",
+     "feedback": "No. At the freeze X4 is 3.73 m from O2, X2 is 1.18 m from O2; X4 is 2.4 m from the rim, O2 6.1 m.",
+     "id": "b",
+     "correct": false
+    },
+    {
+     "act": "blitz",
+     "label": "Blitz: two defenders trap the ball",
+     "feedback": "No. At the freeze X4 is 3.73 m from O2, X2 is 1.18 m from O2; X4 is 2.4 m from the rim, O2 6.1 m.",
+     "id": "c",
+     "correct": false
+    }
+   ],
+   "answer": "a",
+   "answer_act": "drop",
+   "checks": {
+    "play_validator": {
+     "validator": "template/scripts/test-play.mts",
+     "passed": 14,
+     "failed": 0,
+     "ok": true,
+     "failing": []
+    },
+    "play_sha256": "6a5dc7ecb7cf6a625c4c03d5e9673de6afa07d83194ac2b4660b54f882aed005",
+    "answer_evidence": {
+     "source": "playbook.branch / title of the board",
+     "branch": "drop",
+     "roles": {
+      "handler": "O2",
+      "screener": "O4",
+      "ball_defender": "X2",
+      "screener_defender": "X4"
+     }
+    },
+    "decision_sim": null,
+    "vi": {},
+    "geometry": {
+     "classes": [
+      "drop"
+     ],
+     "trap_s": 0.0,
+     "switch_s": 0.0,
+     "deep_s": 2.0,
+     "handler_lateral_m": 1.14,
+     "window": [
+      2.667,
+      4.633
+     ],
+     "rule": "trap: S and B < 1.5 m of H; switch: S < 1.5 m, B > 3.0 m; deep: S 1.5 m nearer the rim than H; ice: deep and H ends >= 3.0 m sideways from the screen spot; each >= 0.3 s. Written for these lab boards: a consistency check, not an independent classifier."
+    },
+    "judgement_note": null
+   },
+   "flags": [
+    "SOURCE_LAB_BOARD"
+   ],
+   "status": "AUTO_AGREE"
+  },
+  {
+   "id": "L5-V06-lab-s2-wing-pnr-switch-v33c",
+   "kind": "coverage",
+   "level": "intermediate",
+   "concept": "pnr_coverage",
+   "situation": {
+    "play": "lab-s2-wing-pnr-switch-v33c",
+    "t": 4.667,
+    "mark": "decision",
+    "clip_from": 0.0,
+    "freeze_t": 4.667,
+    "answer_replay": [
+     2.66,
+     6.16
+    ]
+   },
+   "linked_learn": null,
+   "review": "REVIEW_REQUIRED (coach)",
+   "source": "learn5 (S2 wave 5)",
+   "prompt": "Ball screen: O4 screens for O2. Watch X4 and X2. Which coverage is the defence playing?",
+   "focus": [
+    "X4",
+    "X2"
+   ],
+   "justification": "The board is the SWITCH branch of the coverage family (\"wing-pnr \u2014 coverage branches \u2014 switch: X4 and X2 switch -> post-finish\"). Geometry check: ['switch'] (trap 0.0 s, switch 0.6 s, deep 1.07 s).",
+   "visual_explanation": {
+    "freeze_t": 4.6667,
+    "vi_layers": [
+     "pnr",
+     "roles"
+    ],
+    "focus": [
+     "X4",
+     "X2"
+    ],
+    "max_overlays": 2,
+    "then_play_to": 6.16
+   },
+   "options": [
+    {
+     "act": "ice",
+     "label": "Ice: the ball is pushed away from the screen, the big stays low",
+     "feedback": "No. At the freeze X4 is 0.83 m from O2, X2 is 4.62 m from O2; X4 is 5.6 m from the rim, O2 6.1 m.",
+     "id": "a",
+     "correct": false
+    },
+    {
+     "act": "switch",
+     "label": "Switch: the two defenders swap men",
+     "feedback": "Yes. At the freeze X4 is 0.83 m from O2, X2 is 4.62 m from O2; X4 is 5.6 m from the rim, O2 6.1 m.",
+     "id": "b",
+     "correct": true
+    },
+    {
+     "act": "drop",
+     "label": "Drop: the big sinks toward the rim, the ball defender chases",
+     "feedback": "No. At the freeze X4 is 0.83 m from O2, X2 is 4.62 m from O2; X4 is 5.6 m from the rim, O2 6.1 m.",
+     "id": "c",
+     "correct": false
+    }
+   ],
+   "answer": "b",
+   "answer_act": "switch",
+   "checks": {
+    "play_validator": {
+     "validator": "template/scripts/test-play.mts",
+     "passed": 17,
+     "failed": 0,
+     "ok": true,
+     "failing": []
+    },
+    "play_sha256": "55bcc61f68de64a944d908d1f8f7ec3569173ff029000f52af5bb8a1dce79580",
+    "answer_evidence": {
+     "source": "playbook.branch / title of the board",
+     "branch": "switch",
+     "roles": {
+      "handler": "O2",
+      "screener": "O4",
+      "ball_defender": "X2",
+      "screener_defender": "X4"
+     }
+    },
+    "decision_sim": null,
+    "vi": {},
+    "geometry": {
+     "classes": [
+      "switch"
+     ],
+     "trap_s": 0.0,
+     "switch_s": 0.6,
+     "deep_s": 1.07,
+     "handler_lateral_m": 1.23,
+     "window": [
+      2.667,
+      4.633
+     ],
+     "rule": "trap: S and B < 1.5 m of H; switch: S < 1.5 m, B > 3.0 m; deep: S 1.5 m nearer the rim than H; ice: deep and H ends >= 3.0 m sideways from the screen spot; each >= 0.3 s. Written for these lab boards: a consistency check, not an independent classifier."
+    },
+    "judgement_note": null
+   },
+   "flags": [
+    "SOURCE_LAB_BOARD"
+   ],
+   "status": "AUTO_AGREE"
+  },
+  {
+   "id": "L5-V07-lab-s2-pnr-blitz-v33c",
+   "kind": "coverage",
+   "level": "intermediate",
+   "concept": "pnr_coverage",
+   "situation": {
+    "play": "lab-s2-pnr-blitz-v33c",
+    "t": 3.367,
+    "mark": "decision",
+    "clip_from": 0.0,
+    "freeze_t": 3.367,
+    "answer_replay": [
+     1.35,
+     4.85
+    ]
+   },
+   "linked_learn": null,
+   "review": "REVIEW_REQUIRED (coach)",
+   "source": "learn5 (S2 wave 5)",
+   "prompt": "Ball screen: O5 screens for O1. Watch X5 and X1. Which coverage is the defence playing?",
+   "focus": [
+    "X5",
+    "X1"
+   ],
+   "justification": "The board is the BLITZ branch of the coverage family (\"1 has the ball at the top. 5 sets a ball screen for 1. \u2014 coverage branches \u2014 blitz: X5 and X1 trap O\"). Geometry check: ['blitz', 'hedge'] (trap 0.67 s, switch 0.0 s, deep 0.6 s).",
+   "visual_explanation": {
+    "freeze_t": 3.3667,
+    "vi_layers": [
+     "pnr",
+     "roles"
+    ],
+    "focus": [
+     "X5",
+     "X1"
+    ],
+    "max_overlays": 2,
+    "then_play_to": 4.85
+   },
+   "options": [
+    {
+     "act": "ice",
+     "label": "Ice: the ball is pushed away from the screen, the big stays low",
+     "feedback": "No. At the freeze X5 is 1.05 m from O1, X1 is 1.05 m from O1; X5 is 6.4 m from the rim, O1 7.1 m.",
+     "id": "a",
+     "correct": false
+    },
+    {
+     "act": "switch",
+     "label": "Switch: the two defenders swap men",
+     "feedback": "No. At the freeze X5 is 1.05 m from O1, X1 is 1.05 m from O1; X5 is 6.4 m from the rim, O1 7.1 m.",
+     "id": "b",
+     "correct": false
+    },
+    {
+     "act": "blitz",
+     "label": "Blitz: two defenders trap the ball",
+     "feedback": "Yes. At the freeze X5 is 1.05 m from O1, X1 is 1.05 m from O1; X5 is 6.4 m from the rim, O1 7.1 m.",
+     "id": "c",
+     "correct": true
+    }
+   ],
+   "answer": "c",
+   "answer_act": "blitz",
+   "checks": {
+    "play_validator": {
+     "validator": "template/scripts/test-play.mts",
+     "passed": 18,
+     "failed": 0,
+     "ok": true,
+     "failing": []
+    },
+    "play_sha256": "b04e38ce28ad52e6110574573ac2023d6a0effd66d9fb34af0a3881556271355",
+    "answer_evidence": {
+     "source": "playbook.branch / title of the board",
+     "branch": "blitz",
+     "roles": {
+      "handler": "O1",
+      "screener": "O5",
+      "ball_defender": "X1",
+      "screener_defender": "X5"
+     }
+    },
+    "decision_sim": null,
+    "vi": {},
+    "geometry": {
+     "classes": [
+      "blitz",
+      "hedge"
+     ],
+     "trap_s": 0.67,
+     "switch_s": 0.0,
+     "deep_s": 0.6,
+     "handler_lateral_m": 1.8,
+     "window": [
+      1.367,
+      3.333
+     ],
+     "rule": "trap: S and B < 1.5 m of H; switch: S < 1.5 m, B > 3.0 m; deep: S 1.5 m nearer the rim than H; ice: deep and H ends >= 3.0 m sideways from the screen spot; each >= 0.3 s. Written for these lab boards: a consistency check, not an independent classifier."
+    },
+    "judgement_note": null
+   },
+   "flags": [
+    "SOURCE_LAB_BOARD"
+   ],
+   "status": "AUTO_AGREE"
+  },
+  {
+   "id": "L5-V08-lab-s2-pnr-hedge-v33c",
+   "kind": "coverage",
+   "level": "advanced",
+   "concept": "pnr_coverage",
+   "situation": {
+    "play": "lab-s2-pnr-hedge-v33c",
+    "t": 3.367,
+    "mark": "decision",
+    "clip_from": 0.0,
+    "freeze_t": 3.367,
+    "answer_replay": [
+     1.35,
+     4.85
+    ]
+   },
+   "linked_learn": null,
+   "review": "REVIEW_REQUIRED (coach)",
+   "source": "learn5 (S2 wave 5)",
+   "prompt": "Ball screen: O5 screens for O1. Watch X5 and X1. Which coverage is the defence playing?",
+   "focus": [
+    "X5",
+    "X1"
+   ],
+   "justification": "The board is the HEDGE branch of the coverage family (\"1 has the ball at the top. 5 sets a ball screen for 1. \u2014 coverage branches \u2014 hedge: X5 hedges and re\"). Geometry check: ['blitz', 'hedge'] (trap 0.67 s, switch 0.0 s, deep 0.7 s).",
+   "visual_explanation": {
+    "freeze_t": 3.3667,
+    "vi_layers": [
+     "pnr",
+     "roles"
+    ],
+    "focus": [
+     "X5",
+     "X1"
+    ],
+    "max_overlays": 2,
+    "then_play_to": 4.85
+   },
+   "options": [
+    {
+     "act": "switch",
+     "label": "Switch: the two defenders swap men",
+     "feedback": "No. At the freeze X5 is 1.05 m from O1, X1 is 1.05 m from O1; X5 is 6.0 m from the rim, O1 6.6 m.",
+     "id": "a",
+     "correct": false
+    },
+    {
+     "act": "ice",
+     "label": "Ice: the ball is pushed away from the screen, the big stays low",
+     "feedback": "No. At the freeze X5 is 1.05 m from O1, X1 is 1.05 m from O1; X5 is 6.0 m from the rim, O1 6.6 m.",
+     "id": "b",
+     "correct": false
+    },
+    {
+     "act": "hedge",
+     "label": "Hedge: the big jumps out high, then recovers to his man",
+     "feedback": "Yes. At the freeze X5 is 1.05 m from O1, X1 is 1.05 m from O1; X5 is 6.0 m from the rim, O1 6.6 m.",
+     "id": "c",
+     "correct": true
+    },
+    {
+     "act": "drop",
+     "label": "Drop: the big sinks toward the rim, the ball defender chases",
+     "feedback": "No. At the freeze X5 is 1.05 m from O1, X1 is 1.05 m from O1; X5 is 6.0 m from the rim, O1 6.6 m.",
+     "id": "d",
+     "correct": false
+    }
+   ],
+   "answer": "c",
+   "answer_act": "hedge",
+   "checks": {
+    "play_validator": {
+     "validator": "template/scripts/test-play.mts",
+     "passed": 14,
+     "failed": 0,
+     "ok": true,
+     "failing": []
+    },
+    "play_sha256": "fc5ae416e7372eca2001afec51eca72177b48f8847bb3e2699ef833b0ab4da9f",
+    "answer_evidence": {
+     "source": "playbook.branch / title of the board",
+     "branch": "hedge",
+     "roles": {
+      "handler": "O1",
+      "screener": "O5",
+      "ball_defender": "X1",
+      "screener_defender": "X5"
+     }
+    },
+    "decision_sim": null,
+    "vi": {},
+    "geometry": {
+     "classes": [
+      "blitz",
+      "hedge"
+     ],
+     "trap_s": 0.67,
+     "switch_s": 0.0,
+     "deep_s": 0.7,
+     "handler_lateral_m": 1.49,
+     "window": [
+      1.367,
+      3.333
+     ],
+     "rule": "trap: S and B < 1.5 m of H; switch: S < 1.5 m, B > 3.0 m; deep: S 1.5 m nearer the rim than H; ice: deep and H ends >= 3.0 m sideways from the screen spot; each >= 0.3 s. Written for these lab boards: a consistency check, not an independent classifier."
+    },
+    "judgement_note": "at the freeze a hedge looks like a trap; blitz is not offered, the call is still a coaching definition"
+   },
+   "flags": [
+    "COACH_JUDGEMENT",
+    "SOURCE_LAB_BOARD"
+   ],
+   "status": "COACH_REVIEW"
+  },
+  {
+   "id": "L5-V09-lab-s2-pnr-ice-v33c",
+   "kind": "coverage",
+   "level": "advanced",
+   "concept": "pnr_coverage",
+   "situation": {
+    "play": "lab-s2-pnr-ice-v33c",
+    "t": 4.367,
+    "mark": "decision",
+    "clip_from": 0.0,
+    "freeze_t": 4.367,
+    "answer_replay": [
+     1.35,
+     5.85
+    ]
+   },
+   "linked_learn": null,
+   "review": "REVIEW_REQUIRED (coach)",
+   "source": "learn5 (S2 wave 5)",
+   "prompt": "Ball screen: O5 screens for O1. Watch X5 and X1. Which coverage is the defence playing?",
+   "focus": [
+    "X5",
+    "X1"
+   ],
+   "justification": "The board is the ICE branch of the coverage family (\"1 has the ball at the top. 5 sets a ball screen for 1. \u2014 coverage branches \u2014 ice: X1 ices, X5 drops \"). Geometry check: ['ice'] (trap 0.2 s, switch 0.0 s, deep 1.83 s).",
+   "visual_explanation": {
+    "freeze_t": 4.3667,
+    "vi_layers": [
+     "pnr",
+     "roles"
+    ],
+    "focus": [
+     "X5",
+     "X1"
+    ],
+    "max_overlays": 2,
+    "then_play_to": 5.85
+   },
+   "options": [
+    {
+     "act": "switch",
+     "label": "Switch: the two defenders swap men",
+     "feedback": "No. At the freeze X5 is 1.21 m from O1, X1 is 1.07 m from O1; X5 is 4.3 m from the rim, O1 5.0 m.",
+     "id": "a",
+     "correct": false
+    },
+    {
+     "act": "ice",
+     "label": "Ice: the ball is pushed away from the screen, the big stays low",
+     "feedback": "Yes. At the freeze X5 is 1.21 m from O1, X1 is 1.07 m from O1; X5 is 4.3 m from the rim, O1 5.0 m.",
+     "id": "b",
+     "correct": true
+    },
+    {
+     "act": "drop",
+     "label": "Drop: the big sinks toward the rim, the ball defender chases",
+     "feedback": "No. At the freeze X5 is 1.21 m from O1, X1 is 1.07 m from O1; X5 is 4.3 m from the rim, O1 5.0 m.",
+     "id": "c",
+     "correct": false
+    },
+    {
+     "act": "blitz",
+     "label": "Blitz: two defenders trap the ball",
+     "feedback": "No. At the freeze X5 is 1.21 m from O1, X1 is 1.07 m from O1; X5 is 4.3 m from the rim, O1 5.0 m.",
+     "id": "d",
+     "correct": false
+    }
+   ],
+   "answer": "b",
+   "answer_act": "ice",
+   "checks": {
+    "play_validator": {
+     "validator": "template/scripts/test-play.mts",
+     "passed": 10,
+     "failed": 0,
+     "ok": true,
+     "failing": []
+    },
+    "play_sha256": "b03414b4c24cf6248357544f156f2d8dcf4317936bcaaa1d1f6d8cba07552ef7",
+    "answer_evidence": {
+     "source": "playbook.branch / title of the board",
+     "branch": "ice",
+     "roles": {
+      "handler": "O1",
+      "screener": "O5",
+      "ball_defender": "X1",
+      "screener_defender": "X5"
+     }
+    },
+    "decision_sim": null,
+    "vi": {},
+    "geometry": {
+     "classes": [
+      "ice"
+     ],
+     "trap_s": 0.2,
+     "switch_s": 0.0,
+     "deep_s": 1.83,
+     "handler_lateral_m": 3.7,
+     "window": [
+      1.367,
+      4.333
+     ],
+     "rule": "trap: S and B < 1.5 m of H; switch: S < 1.5 m, B > 3.0 m; deep: S 1.5 m nearer the rim than H; ice: deep and H ends >= 3.0 m sideways from the screen spot; each >= 0.3 s. Written for these lab boards: a consistency check, not an independent classifier."
+    },
+    "judgement_note": "ice vs drop from a top view is a coaching definition (handler pushed sideways); geometric rule is thin"
+   },
+   "flags": [
+    "COACH_JUDGEMENT",
+    "SOURCE_LAB_BOARD"
+   ],
+   "status": "COACH_REVIEW"
+  },
+  {
+   "id": "L5-X01-lab-lm-wrong-v4",
+   "kind": "wrong_right",
+   "level": "intermediate",
+   "concept": "help_defense",
+   "situation": {
+    "play": "lab-lm-wrong-v4",
+    "t": 3.233,
+    "mark": "kick",
+    "clip_from": 0.0,
+    "freeze_t": 3.233,
+    "answer_replay": [
+     1.93,
+     5.1
+    ]
+   },
+   "linked_learn": null,
+   "review": "REVIEW_REQUIRED (coach)",
+   "source": "learn5 (S2 wave 5)",
+   "prompt": "O2 drove, the low man X4 stepped up, X3 splits the two weak-side shooters. The kick-out is in the air. Right or wrong defence?",
+   "focus": [
+    "X3",
+    "X4"
+   ],
+   "justification": "Clip \"Too early: the split defender guesses the corner, the wing is open\". The pair is identical until 2.429 s; measured at the wing catch: O3 free by 4.1 m (wrong) vs 2.1 m (right).",
+   "visual_explanation": {
+    "freeze_t": 3.2333,
+    "vi_layers": [
+     "roles",
+     "closeout"
+    ],
+    "focus": [
+     "X3",
+     "O3"
+    ],
+    "max_overlays": 2,
+    "then_play_to": 5.1
+   },
+   "options": [
+    {
+     "act": "wrong_guess",
+     "label": "Wrong: the split defender guessed the corner too early and left the wing open",
+     "feedback": "Yes. In the wrong clip X3 went to the corner: O3 catches 4.1 m free.",
+     "id": "a",
+     "correct": true
+    },
+    {
+     "act": "wrong_nohelp",
+     "label": "Wrong: the low man never stepped up to stop the drive",
+     "feedback": "No. The low man did step up: X4 1.99 m from the driver when set.",
+     "id": "b",
+     "correct": false
+    },
+    {
+     "act": "right",
+     "label": "Right: the split defender stays between the two shooters and closes out on the catch",
+     "feedback": "No. In the right clip X3 is 2.1 m from O3 at the catch: contest.",
+     "id": "c",
+     "correct": false
+    }
+   ],
+   "answer": "a",
+   "answer_act": "wrong_guess",
+   "checks": {
+    "play_validator": {
+     "validator": "template/scripts/test-play.mts",
+     "passed": 16,
+     "failed": 0,
+     "ok": true,
+     "failing": []
+    },
+    "play_sha256": "a0712c590c06c7d3c3ae4f2520db36c2cc626cfc8a8003662058da99199eb7b8",
+    "answer_evidence": {
+     "source": "Last Man pair titles (lab/lmpair)",
+     "pair": {
+      "wrong": "lab-lm-wrong-v4",
+      "right": "lab-lm-right-v4"
+     }
+    },
+    "decision_sim": null,
+    "vi": {
+     "pair_measure": {
+      "wrong": {
+       "t_catch": 3.904,
+       "O3_sep_m": 4.1,
+       "O3_nearest": "X3",
+       "O3_shot": null,
+       "lowman_X4_to_driver_O2_m": 1.99
+      },
+      "right": {
+       "t_catch": 3.904,
+       "O3_sep_m": 2.1,
+       "O3_nearest": "X3",
+       "O3_shot": null,
+       "lowman_X4_to_driver_O2_m": 1.99
+      }
+     }
+    }
+   },
+   "flags": [
+    "SOURCE_LAB_BOARD"
+   ],
+   "status": "AUTO_AGREE"
+  },
+  {
+   "id": "L5-X02-lab-lm-right-v4",
+   "kind": "wrong_right",
+   "level": "advanced",
+   "concept": "help_defense",
+   "situation": {
+    "play": "lab-lm-right-v4",
+    "t": 3.233,
+    "mark": "kick",
+    "clip_from": 0.0,
+    "freeze_t": 3.233,
+    "answer_replay": [
+     1.93,
+     5.1
+    ]
+   },
+   "linked_learn": null,
+   "review": "REVIEW_REQUIRED (coach)",
+   "source": "learn5 (S2 wave 5)",
+   "prompt": "O2 drove, the low man X4 stepped up, X3 splits the two weak-side shooters. The kick-out is in the air. Right or wrong defence?",
+   "focus": [
+    "X3",
+    "X4"
+   ],
+   "justification": "Clip \"Split two: stay between, read the pass, close out; the low man recovers\". The pair is identical until 2.429 s; measured at the wing catch: O3 free by 4.1 m (wrong) vs 2.1 m (right).",
+   "visual_explanation": {
+    "freeze_t": 3.2333,
+    "vi_layers": [
+     "roles",
+     "closeout"
+    ],
+    "focus": [
+     "X3",
+     "O3"
+    ],
+    "max_overlays": 2,
+    "then_play_to": 5.1
+   },
+   "options": [
+    {
+     "act": "wrong_nohelp",
+     "label": "Wrong: the low man never stepped up to stop the drive",
+     "feedback": "No. The low man did step up: X4 1.99 m from the driver when set.",
+     "id": "a",
+     "correct": false
+    },
+    {
+     "act": "wrong_guess",
+     "label": "Wrong: the split defender guessed the corner too early and left the wing open",
+     "feedback": "No. In the wrong clip X3 went to the corner: O3 catches 4.1 m free.",
+     "id": "b",
+     "correct": false
+    },
+    {
+     "act": "right",
+     "label": "Right: the split defender stays between the two shooters and closes out on the catch",
+     "feedback": "Yes. In the right clip X3 is 2.1 m from O3 at the catch: contest.",
+     "id": "c",
+     "correct": true
+    }
+   ],
+   "answer": "c",
+   "answer_act": "right",
+   "checks": {
+    "play_validator": {
+     "validator": "template/scripts/test-play.mts",
+     "passed": 12,
+     "failed": 0,
+     "ok": true,
+     "failing": []
+    },
+    "play_sha256": "0299e83e418b81c5ba93988d3428e3bb9aee8f44b69aa89b495bc16694983ba8",
+    "answer_evidence": {
+     "source": "Last Man pair titles (lab/lmpair)",
+     "pair": {
+      "wrong": "lab-lm-wrong-v4",
+      "right": "lab-lm-right-v4"
+     }
+    },
+    "decision_sim": null,
+    "vi": {
+     "pair_measure": {
+      "wrong": {
+       "t_catch": 3.904,
+       "O3_sep_m": 4.1,
+       "O3_nearest": "X3",
+       "O3_shot": null,
+       "lowman_X4_to_driver_O2_m": 1.99
+      },
+      "right": {
+       "t_catch": 3.904,
+       "O3_sep_m": 2.1,
+       "O3_nearest": "X3",
+       "O3_shot": null,
+       "lowman_X4_to_driver_O2_m": 1.99
+      }
+     }
+    }
+   },
+   "flags": [
+    "SOURCE_LAB_BOARD"
+   ],
+   "status": "AUTO_AGREE"
+  },
+  {
+   "id": "L5-D01-lab-lm-right-v4",
+   "kind": "def_read",
+   "level": "advanced",
+   "concept": "help_defense",
+   "situation": {
+    "play": "lab-lm-right-v4",
+    "t": 2.4,
+    "mark": "FORK",
+    "clip_from": 0.0,
+    "freeze_t": 2.4,
+    "answer_replay": [
+     2.4,
+     4.4
+    ]
+   },
+   "linked_learn": null,
+   "review": "REVIEW_REQUIRED (coach)",
+   "source": "learn5 (S2 wave 5)",
+   "prompt": "O2 is driving, the low man X4 has stepped up. You are X3, between the wing O3 and the corner O4. What should X3 do now?",
+   "focus": [
+    "X3"
+   ],
+   "justification": "Both clips are identical until this moment (FORK). Measured at the wing catch: stay between -> O3 2.1 m from X3; jump to the corner -> 4.1 m free.",
+   "visual_explanation": {
+    "freeze_t": 2.4,
+    "vi_layers": [
+     "roles",
+     "rotations"
+    ],
+    "focus": [
+     "X3",
+     "O3"
+    ],
+    "max_overlays": 2,
+    "then_play_to": 4.9
+   },
+   "options": [
+    {
+     "act": "stay_between",
+     "label": "Stay between the two shooters, read the pass, close out on the catch",
+     "feedback": "Yes. Then O3 catches with X3 2.1 m away and X3 closes out.",
+     "id": "a",
+     "correct": true
+    },
+    {
+     "act": "help_driver",
+     "label": "Leave both shooters and help on the driver",
+     "feedback": "No. X4 already stopped the drive; leaving both shooters gives up two open shots (not simulated).",
+     "id": "b",
+     "correct": false
+    },
+    {
+     "act": "jump_corner",
+     "label": "Jump to the corner shooter now",
+     "feedback": "No. That is the wrong clip: the pass goes to the wing, O3 is 4.1 m free and shoots.",
+     "id": "c",
+     "correct": false
+    }
+   ],
+   "answer": "a",
+   "answer_act": "stay_between",
+   "checks": {
+    "play_validator": {
+     "validator": "template/scripts/test-play.mts",
+     "passed": 12,
+     "failed": 0,
+     "ok": true,
+     "failing": []
+    },
+    "play_sha256": "0299e83e418b81c5ba93988d3428e3bb9aee8f44b69aa89b495bc16694983ba8",
+    "answer_evidence": {
+     "source": "Last Man pair: right clip label + measured outcome of both branches",
+     "X3_to_O3_at_catch": {
+      "right": 2.11,
+      "wrong": 4.1
+     },
+     "distractor_not_simulated": "help_driver"
+    },
+    "decision_sim": null,
+    "vi": {
+     "pair_measure": {
+      "wrong": {
+       "t_catch": 3.904,
+       "O3_sep_m": 4.1,
+       "O3_nearest": "X3",
+       "O3_shot": null,
+       "lowman_X4_to_driver_O2_m": 1.99
+      },
+      "right": {
+       "t_catch": 3.904,
+       "O3_sep_m": 2.1,
+       "O3_nearest": "X3",
+       "O3_shot": null,
+       "lowman_X4_to_driver_O2_m": 1.99
+      }
+     }
+    }
+   },
+   "flags": [
+    "SOURCE_LAB_BOARD"
+   ],
+   "status": "AUTO_AGREE"
+  },
+  {
+   "id": "L5-D02-lab-s2-pnr-low-man-help-out",
+   "kind": "def_read",
+   "level": "advanced",
+   "concept": "help_defense",
+   "situation": {
+    "play": "lab-s2-pnr-low-man-help-out",
+    "t": 1.9,
+    "mark": "decision",
+    "clip_from": 0.0,
+    "freeze_t": 1.9,
+    "answer_replay": [
+     1.9,
+     3.9
+    ]
+   },
+   "linked_learn": null,
+   "review": "REVIEW_REQUIRED (coach)",
+   "source": "learn5 (S2 wave 5)",
+   "prompt": "Ball screen at the top, O1 turns the corner toward the lane line. You are X3 on the weak side. What should X3 do?",
+   "focus": [
+    "X3",
+    "O1"
+   ],
+   "justification": "Board \"1 has the ball at the top. 5 sets a ball screen for 1. \u2014 coverage branches \u2014 help_out: the low man X3 helps on\": the low man helps and the offence kicks to O3. Whether to help or stay home depends on scouting (shooter quality, score): coach review.",
+   "visual_explanation": {
+    "freeze_t": 1.9,
+    "vi_layers": [
+     "roles",
+     "rotations"
+    ],
+    "focus": [
+     "X3",
+     "O1"
+    ],
+    "max_overlays": 2,
+    "then_play_to": 6.39
+   },
+   "options": [
+    {
+     "act": "stay_home",
+     "label": "Stay home on your man",
+     "feedback": "No. Then nobody stops O1 at the rim: the big dropped with the roller.",
+     "id": "a",
+     "correct": false
+    },
+    {
+     "act": "switch_roller",
+     "label": "Switch onto the roller",
+     "feedback": "No. X5 is already with the roller; two defenders on O5 leave the lane open.",
+     "id": "b",
+     "correct": false
+    },
+    {
+     "act": "help",
+     "label": "Step up and help on the drive, outside the restricted area",
+     "feedback": "Yes. In the play X3 leaves O3 (2.3 -> 7.7 m) and stops the drive 2.0 m from the rim; the price is the kick-out to O3.",
+     "id": "c",
+     "correct": true
+    }
+   ],
+   "answer": "c",
+   "answer_act": "help",
+   "checks": {
+    "play_validator": {
+     "validator": "template/scripts/test-play.mts",
+     "passed": 16,
+     "failed": 0,
+     "ok": true,
+     "failing": []
+    },
+    "play_sha256": "19adaaae3b2eaaf307c99b07d7fda3340163a2af8aeb9e404a4c299e68b4d5be",
+    "answer_evidence": {
+     "source": "playbook.branch HELP_OUT + X3 tracks",
+     "X3_to_O3_m": [
+      2.3,
+      7.68
+     ],
+     "X3_rim_m_before_pass": 2.04,
+     "measured_action": "help"
+    },
+    "decision_sim": null,
+    "vi": {}
+   },
+   "flags": [
+    "COACH_JUDGEMENT",
+    "SOURCE_LAB_BOARD"
+   ],
+   "status": "COACH_REVIEW"
   }
  ],
  "rejected": [
@@ -5754,5 +9014,17 @@
   "rtd": [],
   "learn_iq_v03": [],
   "note": ""
+ },
+ "learn5": {
+  "generator": "tools/lab/learnlab/gen_items_s2.py",
+  "new_items": 30,
+  "level_rule": "foundation = one visible cue, 3 options (shot vs drop, simple pass, plain switch/drop); intermediate = a coverage-dependent read or a who_left/who_open with 3 options; advanced = second-side reads, a read after a trap, help/split decisions, hedge/ice; 4 options",
+  "kinds_added": [
+   "who_open",
+   "coverage",
+   "wrong_right",
+   "def_read"
+  ],
+  "note": "L5 items sit on lab boards (flag SOURCE_LAB_BOARD, informational): the plays pass the engine gates but are REVIEW_REQUIRED (coach). COACH_JUDGEMENT = the right answer is a coaching call -> COACH_REVIEW."
  }
 }

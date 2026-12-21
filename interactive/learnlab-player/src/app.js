@@ -8,9 +8,10 @@
   const manual = /[?&]clock=manual/.test(location.search);
   const cv = $('court'), ctx = cv.getContext('2d');
   const S = {g: 0, p: 0, t: 0, playing: false, speed: 1, arrows: true, graphics: true, trails: false, compare: false,
-    sel: null, loop: null, cmpIdx: 0};
+    sel: null, loop: null, cmpIdx: 0, chosen: true};
   const group = () => D.groups[S.g];
   const play = () => group().plays[S.p];
+  const view = () => group().view || 'family';      // family (wave 1) | branch | wrongright | single (learn5)
 
   // ---------------------------------------------------------------- sampling (linear between dump frames)
   function frameAt(pl, t) {
@@ -36,7 +37,9 @@
     if (S.sel) K.path(ctx, v, trail(pl, S.sel, 0, pl.duration), 'rgba(201,162,77,0.35)', [4, 6]);
     if (S.trails) for (const id in f.P) K.path(ctx, v, trail(pl, id, S.t - 1.2, S.t), team[id] === 'O' ? 'rgba(201,162,77,0.55)' : 'rgba(255,255,255,0.4)');
     if (S.arrows) for (const id in f.P) {
-      const fut = frameAt(pl, Math.min(pl.duration, S.t + 1.2)).P[id];
+      // branch / wrong-right views: before the fork the arrows never look past it (they would give the branch away)
+      const lim = (view() === 'branch' || view() === 'wrongright') && S.t < group().fork ? group().fork : pl.duration;
+      const fut = frameAt(pl, Math.min(lim, S.t + 1.2)).P[id];
       const d = Math.hypot(fut[0] - f.P[id][0], fut[1] - f.P[id][1]);
       if (d > 0.8) K.arrow(ctx, v, f.P[id], fut, team[id] === 'O' ? K.C.gold : 'rgba(255,255,255,0.8)', [7, 6], Math.max(1.5, v.s * 0.05));
     }
@@ -50,11 +53,17 @@
         }
       }
     }
-    for (const id in f.P) K.player(ctx, v, id, f.P[id], {halo: S.sel === id});
+    if (view() === 'wrongright' && S.t > group().fork) {      // ghost of the other clip's focus defender(s) after the fork
+      const other = group().plays[1 - S.p], go = frameAt(other, Math.min(other.duration, S.t));
+      for (const id of group().focus || []) if (go.P[id]) { K.path(ctx, v, [go.P[id], f.P[id]], 'rgba(255,255,255,0.35)', [3, 4]); K.player(ctx, v, id, go.P[id], {dim: true}); }
+    }
+    const focus = (view() === 'branch' || view() === 'wrongright') ? (group().focus || []) : [];
+    for (const id in f.P) K.player(ctx, v, id, f.P[id], {halo: S.sel === id || focus.includes(id), haloColor: S.sel === id ? K.C.gold : (play().wr === 'wrong' && S.t > group().fork ? K.C.red : K.C.white)});
     K.ball(ctx, v, f.B);
     $('clock').textContent = `${S.t.toFixed(2)} s`;
     $('scrub').value = Math.round(1000 * S.t / pl.duration);
     explainAt();
+    renderOutcome();
   }
 
   // ---------------------------------------------------------------- panels
@@ -70,21 +79,53 @@
     h.textContent = m ? `${m.label} (${m.t.toFixed(2)} s)` : 'Start of the play';
     h.style.fontWeight = '700';
     const p = document.createElement('div');
-    p.textContent = says || pl.notes.join(' ');
+    const pending = view() === 'branch' && !S.chosen;   // before the choice nothing may name the branch
+    p.textContent = pending ? `Same start for every branch until ${group().fork.toFixed(2)} s. Watch ${(group().focus || []).join(' and ')}: then choose.` : (says || pl.notes.join(' '));
     if (!says) p.style.opacity = '0.8';
     $('explain').append(h, p);
     if (S.loop) { const l = document.createElement('div'); l.className = 'flag'; l.textContent = `Looping ${S.loop[0].toFixed(1)}-${S.loop[1].toFixed(1)} s`; $('explain').append(l); }
   }
+  function renderOutcome() {
+    const g = group(), pl = play(), vw = view();
+    $('outcomeCard').style.display = (vw === 'branch' || vw === 'wrongright') ? '' : 'none';
+    if (vw !== 'branch' && vw !== 'wrongright') return;
+    const before = S.t < g.fork - 1e-6;
+    $('outcomeTitle').textContent = vw === 'branch' ? `Same start until ${g.fork.toFixed(2)} s · ${g.choose || 'Choose the branch'}` : `Identical until ${g.fork.toFixed(2)} s · Wrong / Right`;
+    const box = $('outcome');
+    if (vw === 'branch' && !S.chosen) { box.textContent = before ? 'Play: the clip stops at the decision. Then choose.' : 'Choose a coverage to see the outcome.'; return; }
+    box.innerHTML = '';
+    box.append(Object.assign(document.createElement('div'), {textContent: `${pl.branch_label}${pl.branch_detail ? ': ' + pl.branch_detail : ''}`, style: 'font-weight:700'}));
+    box.append(Object.assign(document.createElement('div'), {textContent: before ? 'Outcome after the fork.' : `Outcome: ${pl.outcome}`, className: before ? 'small' : ''}));
+  }
+  function renderChoose() {
+    const g = group(), vw = view(), box = $('choose');
+    box.innerHTML = ''; box.className = '';
+    if (vw === 'branch') {
+      const row = document.createElement('div'); row.className = 'pick' + (!S.chosen && S.t >= g.fork - 1e-6 ? ' pulse' : '');
+      g.plays.forEach((q, i) => { const b = document.createElement('button'); b.textContent = q.branch_label; b.title = q.title; b.dataset.branch = i;
+        b.className = S.chosen && i === S.p ? 'sel' : ''; b.addEventListener('click', () => api.chooseBranch(i)); row.append(b); });
+      box.append(row);
+    } else if (vw === 'wrongright') {
+      const row = document.createElement('div'); row.className = 'wr';
+      g.plays.forEach((q, i) => { const b = document.createElement('button'); b.textContent = q.wr === 'wrong' ? 'Wrong defence' : 'Right defence';
+        b.id = q.wr === 'wrong' ? 'btnWrong' : 'btnRight'; b.className = (i === S.p ? 'sel ' : '') + q.wr; b.addEventListener('click', () => api.setWR(q.wr)); row.append(b); });
+      box.append(row);
+    }
+  }
   function renderPlayPanels() {
     const g = group(), pl = play();
     $('branches').innerHTML = '';
-    g.plays.forEach((q, i) => {
+    renderChoose();
+    if (view() === 'family') g.plays.forEach((q, i) => {
       const b = document.createElement('button'); b.textContent = `Branch ${String.fromCharCode(65 + i)}`;
       b.title = q.title; b.className = i === S.p ? 'sel' : ''; b.addEventListener('click', () => api.load(S.g, i));
       $('branches').append(b);
     });
-    $('meta').textContent = `${pl.title} · ${pl.id} · validator ${pl.validator.passed}/${pl.validator.passed + pl.validator.failed} PASS` +
-      (g.e2al ? ` · E2A Learn ${g.e2al}` : '') + ` · branches fork at ${g.fork.toFixed(2)} s`;
+    const pending = view() === 'branch' && !S.chosen;
+    $('meta').textContent = pending ? `${g.plays.length} branches, same start until ${g.fork.toFixed(2)} s · validator PASS on every branch` +
+      (g.source ? ` · ${g.source}` : '') : `${pl.title} · ${pl.id} · validator ${pl.validator.passed}/${pl.validator.passed + pl.validator.failed} PASS` +
+      (g.e2al ? ` · E2A Learn ${g.e2al}` : '') + (g.plays.length > 1 ? ` · branches fork at ${g.fork.toFixed(2)} s` : '') +
+      (g.source ? ` · ${g.source}` : '');
     $('moments').innerHTML = '';
     pl.moments.forEach((m, i) => {
       const li = document.createElement('li');
@@ -99,7 +140,7 @@
   }
   function renderQuiz() {
     const pl = play(), box = $('quiz'); box.innerHTML = '';
-    $('quizCard').style.display = pl.items.length ? '' : 'none';
+    $('quizCard').style.display = pl.items.length && !(view() === 'branch' && !S.chosen) ? '' : 'none';
     pl.items.forEach((it) => {
       const wrap = document.createElement('div');
       const go = document.createElement('button'); go.textContent = `Freeze at ${it.t.toFixed(2)} s (${it.level})`;
@@ -133,8 +174,11 @@
     if (!manual) requestAnimationFrame(tick);
   }
   function advance(dt) {
-    const pl = play();
+    const pl = play(), t0 = S.t;
     S.t += dt;
+    if (view() === 'branch' && !S.chosen && t0 < group().fork && S.t >= group().fork) {   // decision point: stop, ask
+      S.t = group().fork; S.playing = false; $('btnPlay').textContent = 'Play'; renderChoose(); banner(); return;
+    }
     if (S.loop && S.t > S.loop[1]) S.t = S.loop[0];
     if (S.t >= pl.duration) {
       if (S.compare && group().plays.length > 1) {      // sequential compare: next branch, from just before the fork
@@ -144,12 +188,20 @@
     }
   }
   function banner() {
-    $('banner').textContent = S.compare ? `Compare · Branch ${String.fromCharCode(65 + S.p)} of ${group().plays.length}: ${play().title}` : play().title;
+    const b = $('banner'); b.className = '';
+    if (view() === 'branch' && !S.chosen && S.t >= group().fork - 1e-6) { b.textContent = `Decision at ${group().fork.toFixed(2)} s: ${group().choose || 'choose a branch'}`; return; }
+    if (view() === 'wrongright') { b.className = play().wr; b.textContent = `${play().wr === 'wrong' ? 'WRONG' : 'RIGHT'} · ${play().title}`; return; }
+    if (view() === 'branch' && !S.chosen) { b.textContent = `${group().name} · same start`; return; }
+    if (view() === 'branch' && S.chosen) { b.textContent = `${play().branch_label} · ${play().title}`; return; }
+    b.textContent = S.compare ? `Compare · Branch ${String.fromCharCode(65 + S.p)} of ${group().plays.length}: ${play().title}` : play().title;
   }
 
   // ---------------------------------------------------------------- API (UI + tests)
   const api = {
-    load(g, p) { S.g = g; S.p = p || 0; S.cmpIdx = S.p; S.t = 0; S.loop = null; S.sel = null; $('btnLoopOff').disabled = true; renderPlayPanels(); banner(); draw(); },
+    load(g, p) { S.g = g; S.p = p || 0; S.cmpIdx = S.p; S.t = 0; S.loop = null; S.sel = null; S.chosen = view() !== 'branch'; $('btnLoopOff').disabled = true; renderPlayPanels(); banner(); draw(); },
+    chooseBranch(i) { S.p = i; S.cmpIdx = i; S.chosen = true; S.loop = null; S.t = Math.max(0, group().fork - 0.6); renderPlayPanels(); banner(); api.play(); draw(); },
+    setWR(which) { const i = group().plays.findIndex((q) => q.wr === which); if (i < 0) return; S.p = i; S.t = Math.min(play().duration, S.t); renderPlayPanels(); banner(); draw(); },
+    toggleWR() { api.setWR(play().wr === 'wrong' ? 'right' : 'wrong'); },
     setTime(t) { S.t = Math.max(0, Math.min(play().duration, t)); draw(); },
     step(dt) { advance(dt); draw(); },
     play() { if (S.t >= play().duration - 1e-6 && !S.loop) S.t = 0; S.playing = true; $('btnPlay').textContent = 'Pause'; },
@@ -160,7 +212,7 @@
     loopMoment(i) { const m = play().moments[i]; S.loop = [Math.max(0, m.t - 1.2), Math.min(play().duration, m.t + 1.2)]; S.t = S.loop[0]; $('btnLoopOff').disabled = false; api.play(); draw(); },
     loopOff() { S.loop = null; $('btnLoopOff').disabled = true; draw(); },
     compare(on) { api.toggle('compare', on); },
-    state() { return JSON.parse(JSON.stringify({g: S.g, p: S.p, t: S.t, playing: S.playing, speed: S.speed, arrows: S.arrows, graphics: S.graphics, trails: S.trails, compare: S.compare, sel: S.sel, loop: S.loop, play: play().id})); },
+    state() { return JSON.parse(JSON.stringify({g: S.g, p: S.p, t: S.t, playing: S.playing, speed: S.speed, arrows: S.arrows, graphics: S.graphics, trails: S.trails, compare: S.compare, sel: S.sel, loop: S.loop, play: play().id, view: view(), chosen: S.chosen, wr: play().wr || null, fork: group().fork})); },
     data: D,
   };
   window.__player = api;
@@ -189,6 +241,7 @@
     if (e.code === 'Space') { e.preventDefault(); S.playing ? api.pause() : api.play(); }
     if (e.key === 'ArrowRight') api.setTime(S.t + 1 / D.hz);
     if (e.key === 'ArrowLeft') api.setTime(S.t - 1 / D.hz);
+    if ((e.key === 'w' || e.key === 'W') && view() === 'wrongright') api.toggleWR();
   });
   api.load(0, 0);
   if (!manual) requestAnimationFrame(tick);

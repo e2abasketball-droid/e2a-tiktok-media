@@ -32,6 +32,53 @@ GROUPS = [
     ('Short roll vs the blitz', ['e2al34-r1', 'e2al34-r3'], 'E2AL-034'),
 ]
 FORK_M = 0.15
+# learn5 (S2 wave 5): new lab plays. view 'branch' = same start, choose the coverage, see the outcome; 'wrongright' = the
+# Last Man pair with a wrong/right toggle (identical until the fork); 'single' = one play. The -v33c copies are used
+# (tracks + ball identical to the originals, checked in the tests; they are the clean v33-compiled set).
+GROUPS_S2 = [
+    {'name': 'PnR coverage branches: choose the coverage', 'view': 'branch', 'choose': 'Which coverage?', 'focus': ['X1', 'X5'],
+     'pids': ['lab-s2-pnr-drop-v33c', 'lab-s2-pnr-switch-v33c', 'lab-s2-pnr-blitz-v33c', 'lab-s2-pnr-hedge-v33c', 'lab-s2-pnr-ice-v33c',
+              'lab-s2-pnr-low-man-help-out']},
+    {'name': 'Owner sentence: wing PnR, drop or switch', 'view': 'branch', 'choose': 'Which coverage?', 'focus': ['X2', 'X4'],
+     'pids': ['lab-s2-wing-pnr-drop-tb-v33c', 'lab-s2-wing-pnr-switch-v33c']},
+    {'name': 'Board: PnR switch or drop', 'view': 'branch', 'choose': 'Which coverage?', 'focus': ['X1', 'X5'],
+     'pids': ['lab-board-pnr-switch-or-drop-a', 'lab-board-pnr-switch-or-drop-b']},
+    {'name': 'Last Man: wrong vs right (split defender X3)', 'view': 'wrongright', 'focus': ['X3'],
+     'pids': ['lab-lm-wrong-v4', 'lab-lm-right-v4']},
+    {'name': 'Flare screen (from text)', 'view': 'single', 'pids': ['lab-s2-flare-v33c']},
+    {'name': 'Split action (from text)', 'view': 'single', 'pids': ['lab-s2-split-v33c']},
+    {'name': 'Backdoor cut (from text)', 'view': 'single', 'pids': ['lab-s2-backdoor-text-v33c']},
+    {'name': 'Zoom action (from text)', 'view': 'single', 'pids': ['lab-s2-zoom-tb-v33c']},
+    {'name': 'Shallow cut (from text)', 'view': 'single', 'pids': ['lab-s2-shallow-cut-v33c']},
+    {'name': 'Nail help (from text)', 'view': 'single', 'pids': ['lab-s2-nail-help-v33c']},
+]
+BRANCH_NAMES = {'DROP': 'Drop', 'SWITCH': 'Switch', 'BLITZ': 'Blitz', 'HEDGE': 'Hedge', 'ICE': 'Ice', 'HELP_OUT': 'Low man helps'}
+
+
+def branch_meta(play, pid):
+    """branch label + outcome text from the play file (title + ball script), never typed per play"""
+    title = play['title']
+    seg = title.split(' — ')[-1]
+    detail, _, result = seg.partition('->') if '->' in seg else seg.partition('→')
+    br = ((play.get('playbook') or {}).get('branch') or '').upper()
+    if pid.startswith('lab-lm-'):
+        label = 'Wrong' if title.lower().startswith('too early') else 'Right'
+    elif br in BRANCH_NAMES:
+        label = BRANCH_NAMES[br]
+    else:
+        m = re.search(r'\bX\d (switches|drops)', title)
+        label = {'switches': 'Switch', 'drops': 'Drop'}.get(m.group(1)) if m else br.title()
+    chain = []
+    for b in play['ball']:
+        if b['type'] == 'pass':
+            chain.append(f"{b['from']} passes to {b['to']}")
+        elif b['type'] in ('shot', 'layup', 'dunk', 'floater'):
+            chain.append(f"{b['player']} " + {'shot': 'shoots', 'layup': 'finishes with a layup', 'dunk': 'dunks',
+                                                  'floater': 'shoots a floater'}[b['type']])
+    says = [c['says'] for c in play.get('claims', []) if c.get('says')]
+    outcome = (result.strip().capitalize() + '. ' if result.strip() else '') + (says[0].capitalize() + '. ' if says else '') + \
+        ', '.join(chain) + '.'
+    return {'branch_label': label, 'branch_detail': re.sub(r'^\w+:\s*', '', detail.strip()), 'outcome': outcome.strip()}
 
 
 def r2(x):
@@ -117,6 +164,27 @@ def build_data():
             continue
         forks = [0.0] + [fork_time(recs[0], r) for r in recs[1:]]
         groups.append({'name': name, 'e2al': e2al, 'plays': recs, 'fork': min(forks[1:]) if len(forks) > 1 else 0.0})
+    for g in GROUPS_S2:
+        recs = []
+        for pid in g['pids']:
+            v = validate(pid)
+            if not v['ok']:
+                refused.append({'play': pid, 'validator': v}); continue
+            r = play_record(pid, items); r['validator'] = v
+            r.update(branch_meta(json.load(open(os.path.join(PLAYS, f'{pid}.json'))), pid))
+            if g['view'] == 'wrongright':
+                r['wr'] = r['branch_label'].lower()
+            recs.append(r)
+        if not recs:
+            continue
+        forks = [fork_time(recs[0], r) for r in recs[1:]]
+        measured = min(forks) if forks else 0.0
+        # an authored FORK mark shared by every branch (Last Man pair: 2.429 s) is the fork; the measured divergence
+        # (first frame > FORK_M apart) is kept as a check and must not come before it
+        marks = {json.load(open(os.path.join(PLAYS, f"{r['id']}.json"))).get('marks', {}).get('FORK') for r in recs}
+        fork = float(marks.pop()) if len(marks) == 1 and None not in marks and len(recs) > 1 else measured
+        groups.append({'name': g['name'], 'e2al': None, 'plays': recs, 'fork': fork, 'fork_measured': measured, 'view': g['view'],
+                       'choose': g.get('choose'), 'focus': g.get('focus', []), 'source': 'lab S2 boards (REVIEW_REQUIRED coach)'})
     return {'schema': 'e2a.lab.learnlab.player/v1', 'hz': HZ, 'groups': groups, 'refused': refused,
             'note': 'positions from the engine dump of each validated play; quiz items REVIEW_REQUIRED (coach)'}
 

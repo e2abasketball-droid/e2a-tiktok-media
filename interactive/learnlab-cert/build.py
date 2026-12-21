@@ -44,6 +44,7 @@ def build_data():
             t_end = s['freeze_t']
             t_start = max(0.0, t_end - 6.0)
             pool.append({'id': it['id'], 'kind': it['kind'], 'level': it['level'], 'concept': it['concept'], 'play': s['play'],
+                         'difficulty': CF.difficulty(it),
                          'freeze_t': t_end, 'prompt': it['prompt'], 'focus': it['focus'],
                          'options': [{'act': o['act'], 'label': o['label'], 'correct': o['correct'], 'feedback': o['feedback']}
                                      for o in it['options']],

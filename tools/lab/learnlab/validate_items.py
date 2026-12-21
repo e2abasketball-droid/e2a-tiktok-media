@@ -20,11 +20,14 @@ import re
 import subprocess
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import s2_kinds as S2K  # noqa: E402
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 PLAYS = os.path.join(REPO, 'template', 'tactical', 'plays')
 LEVELS = ('foundation', 'intermediate', 'advanced')
-KINDS = ('read', 'who_left', 'coach_eye')
+KINDS = ('read', 'who_left', 'coach_eye', 'who_open', 'coverage', 'wrong_right', 'def_read')   # last four: learn5 (S2 w5)
 VI_LAYERS = {'lanes', 'attention', 'roles', 'advantage', 'closeout', 'shot', 'spacing', 'drive', 'screen', 'pnr', 'corners',
              'rotations'}
 FINISH = ('layup', 'dunk', 'floater')
@@ -34,7 +37,8 @@ def ball_answer(play, item):
     """re-derive the read from the play's ball script: first non-hold event by the holder at/after the mark"""
     ev = item['checks']['answer_evidence']
     h = ev['holder']
-    t_mark = float(play['marks'][item['situation']['mark']])
+    mk = item['situation']['mark']
+    t_mark = float(mk[1:]) if mk.startswith('@') else float(play['marks'][mk])
     e = next((b for b in play['ball'] if b['type'] != 'hold' and (b.get('from') or b.get('player')) == h
               and b.get('t0', 0) >= t_mark - 0.05), None)
     if e is None:
@@ -144,12 +148,56 @@ def check_item(it, errs, deep_cache=None):
             bad('coach_eye answer is not the play itself')
         if 'NO_AUTOMATIC_CROSSCHECK' not in it['flags']:
             bad('coach_eye must declare NO_AUTOMATIC_CROSSCHECK')
-    if any(f.endswith('DISAGREE') for f in it['flags']) and it['status'] != 'COACH_REVIEW':
+    elif it['kind'] in ('who_open', 'coverage', 'wrong_right', 'def_read'):
+        check_s2(it, play, pid, bad)
+    review_flags = [f for f in it['flags'] if f.endswith('DISAGREE') or f == 'COACH_JUDGEMENT']
+    if review_flags and it['status'] != 'COACH_REVIEW':
         bad('flagged disagreement but status is not COACH_REVIEW')
-    if it['status'] == 'COACH_REVIEW' and not any(f.endswith('DISAGREE') for f in it['flags']):
+    if it['status'] == 'COACH_REVIEW' and not review_flags:
         bad('COACH_REVIEW without a disagreement flag')
     if 'REVIEW_REQUIRED' not in it['review']:
         bad('review must stay REVIEW_REQUIRED (coach)')
+
+
+def check_s2(it, play, pid, bad):
+    """learn5 kinds: re-derive the answer from the play file and check that the recorded checks agree with the flags"""
+    k, ans, flags, c = it['kind'], it['answer_act'], it['flags'], it['checks']
+    if k == 'who_open':
+        ev = c['answer_evidence']
+        e = S2K.next_pass(play, ev['holder'], it['situation']['t'] + 0.1 - 1e-3)
+        if not e or e['type'] != 'pass' or e['to'] != ans:
+            bad(f"who_open answer {ans} is not the receiver of the next pass ({e and e.get('to')})")
+        sep = c['vi']['separation_offered']
+        if set(sep) != {o['act'] for o in it['options']}:
+            bad('who_open: VI separation not recorded for every option')
+        elif (max(sep, key=sep.get) != ans) != ('VI_SEP_DISAGREE' in flags):
+            bad('VI_SEP_DISAGREE flag does not match the recorded separation (disagreement hidden or invented)')
+    elif k == 'coverage':
+        exp = S2K.coverage_answer(play)
+        if exp != ans:
+            bad(f'coverage answer {ans} != the board branch ({exp})')
+        acts = {o['act'] for o in it['options']}
+        if not acts <= set(S2K.COVERAGES):
+            bad(f'unknown coverage option {acts - set(S2K.COVERAGES)}')
+        if any((a, b) in S2K.AMBIGUOUS for a in acts for b in acts):
+            bad('coverage options offer a pair the freeze frame cannot separate (blitz + hedge)')
+        if re.search(rf'\b{ans}\b', it['prompt'], re.I):
+            bad('prompt leaks the coverage')
+        if (ans not in c['geometry']['classes']) != ('GEOM_DISAGREE' in flags):
+            bad('GEOM_DISAGREE flag does not match the recorded geometry (disagreement hidden or invented)')
+    elif k == 'wrong_right':
+        if S2K.wrong_right_answer(play) != ans:
+            bad(f'wrong_right answer {ans} != the clip label ({S2K.wrong_right_answer(play)})')
+        m = c['vi']['pair_measure']
+        if (m['wrong']['O3_sep_m'] <= m['right']['O3_sep_m']) and 'MEASURE_DISAGREE' not in flags:
+            bad('wrong_right: measured outcome contradicts the pair but MEASURE_DISAGREE is missing')
+    elif k == 'def_read':
+        exp = S2K.def_read_answer(play, pid)
+        if exp != ans:
+            bad(f'def_read answer {ans} != what the play label says ({exp})')
+        ev = c['answer_evidence']
+        if 'measured_action' in ev and (ev['measured_action'] != ans) != ('MEASURE_DISAGREE' in flags):
+            bad('def_read: MEASURE_DISAGREE flag does not match the measured action')
 
 
 def validate(doc, deep=False):
@@ -160,8 +208,8 @@ def validate(doc, deep=False):
     ids = [i.get('id') for i in items]
     if len(ids) != len(set(ids)):
         errs.append('duplicate item ids')
-    if not 30 <= len(items) <= 60:
-        errs.append(f'{len(items)} items (expected 30-60)')
+    if not 30 <= len(items) <= 120:
+        errs.append(f'{len(items)} items (expected 30-120)')
     keys = [(i['kind'], i['situation']['play'], round(i['situation']['t'], 1)) for i in items]
     if len(keys) != len(set(keys)):
         errs.append('duplicate situation (same kind + play + moment)')

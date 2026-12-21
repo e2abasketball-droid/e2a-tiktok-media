@@ -57,3 +57,31 @@ python3 -I interactive/learnlab-player/build.py   # dist/e2a-playbook-player.htm
 The play files call x < 0 the offence's RIGHT ("Right corner" at x = -6.6) while VI `zoneOf` names x < 0 "L". learnlab
 labels use the play-author convention and the player/quiz draw basket-up mirrored so "right" is on the screen right. The
 existing Read the Defense drawing (`X = x + 7.5`) shows "Right corner" players on the screen LEFT: worth a check by its owner.
+
+## learn5 (S2 wave 5): 30 new visual items, rebalanced pools, branch views
+Status: items VALIDADO AUTOMÁTICAMENTE (validate_items PASS, --deep PASS) / LISTO PARA REVISIÓN HUMANA (coach: 13 of 30 are
+COACH_REVIEW); certificate rebalance VALIDADO AUTOMÁTICAMENTE (tests); player PROTOTIPO FUNCIONAL (Playwright 21/21 + 17/17).
+- `tools/lab/learnlab/gen_items_s2.py` appends 30 items `L5-*` to `items.json` (the 51 wave-1 items are kept identical,
+  tested). Plays: the wave-4 lab boards (`lab-s2-*-v33c`, `lab-s2-pnr-low-man-help-out`, `lab-board-pnr-switch-or-drop-a/b`,
+  `lab-lm-wrong-v4` / `lab-lm-right-v4`), every one PASS in test-play.mts. `python3 -I tools/lab/learnlab/gen_items_s2.py`
+- Kinds: `read` (10, gen_items.build_read: decision_sim v3 + VI checks), `who_left` (3, derived), and new (`s2_kinds.py`):
+  `coverage` (9: drop/switch/blitz/hedge/ice; answer = the board's branch, cross-checked by a geometric rule on the engine
+  dump, GEOM_DISAGREE; blitz and hedge are never offered together because a freeze frame cannot separate them),
+  `who_open` (4: receiver of the next pass, VI separation check VI_SEP_DISAGREE), `wrong_right` (2: Last Man pair, measured
+  O3 separation at the catch wrong vs right), `def_read` (2: "what should X3 do?", at FORK of the Last Man pair and on the
+  help_out board).
+- Honesty: every L5 item carries `SOURCE_LAB_BOARD` (the plays are lab boards, REVIEW_REQUIRED coach, not Learn masters).
+  `COACH_JUDGEMENT` (hedge, ice, help-vs-stay) forces COACH_REVIEW. The sim prefers "drive" on many lab-board reads:
+  those reads are COACH_REVIEW with the flag visible (7 of 10 reads). The geometric coverage rule was written for these
+  boards: it is a consistency check, not an independent classifier.
+- Certificates: `certify.difficulty(item)` (kind + options + level + close sim margin; a proxy until real answer stats
+  exist) and `make_form` now draws half from the easier and half from the harder half of the pool (JS page mirrors it).
+  `certify.pool_report()`: eligible own/pool = foundation 16/16, intermediate 22/38, advanced 8/30 (each >= 1.5x form,
+  mean difficulty 0.43 < 0.51 < 0.63). Advanced is still the thinnest pool (8 own-level AUTO_AGREE items).
+- Player: 10 new groups (31 plays). Branch view (PnR coverage family x6, owner sentence wing PnR drop/switch, board
+  switch-or-drop): the clip stops at the shared fork, nothing names the branch before the choice (arrows never look past
+  the fork), choose a coverage -> that branch plays from 0.6 s before the fork + outcome card. Last Man: wrong/right toggle
+  keeps the clock (identical frame before FORK 2.429 s), ghost of the other clip's X3 after the fork, key W.
+  The cert quiz no longer shows the play id during a question (ids like lab-lm-wrong-v4 gave the answer away).
+- Tests: `tools/tests/test_learnlab5.py` (19), `interactive/learnlab-player/tests/test_player5.js` (21).
+- Screenshots: SHOWROOM/S2/G_learn5/ (6 jpg, deviceScaleFactor 1).

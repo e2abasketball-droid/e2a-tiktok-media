@@ -61,8 +61,15 @@
     const rule = D.rules[level], r = rng(`${level}:${seed}`), prev = new Set(previous || []);
     const own = D.pool.filter((p) => p.level === level);
     const rest = rule.pool_levels.slice(1).flatMap((lv) => D.pool.filter((p) => p.level === lv));
+    // difficulty balance (mirrors certify.make_form): split at the median difficulty, shuffle each half, interleave hard/easy
+    const balanced = (pool) => {
+      const srt = pool.slice().sort((a, b) => (a.difficulty - b.difficulty) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+      const h = Math.floor(srt.length / 2), easy = shuffle(srt.slice(0, h), r), hard = shuffle(srt.slice(h), r), out = [];
+      for (let n = 0; n < Math.max(easy.length, hard.length); n++) { if (n < hard.length) out.push(hard[n]); if (n < easy.length) out.push(easy[n]); }
+      return out;
+    };
     const draw = (pool, k) => {
-      const fresh = shuffle(pool.filter((p) => !prev.has(p.id)), r), old = shuffle(pool.filter((p) => prev.has(p.id)), r);
+      const fresh = balanced(pool.filter((p) => !prev.has(p.id))), old = balanced(pool.filter((p) => prev.has(p.id)));
       const maxOld = prev.size ? Math.floor(rule.n_items * D.retake_max_overlap) : k;
       const pick = fresh.slice(0, k); return pick.concat(old.slice(0, Math.min(maxOld, k - pick.length)));
     };
@@ -178,8 +185,9 @@
       opts.append(b);
     });
     next.addEventListener('click', () => { if (S.idx < S.form.items.length - 1) { S.idx++; question(); } else finish(); });
-    app.append(el('div', {className: 'card'}, el('div', {className: 'small', textContent: `${D.titles[S.form.level]} · question ${S.idx + 1} of ${S.form.items.length} · ${p.play} @ ${p.freeze_t.toFixed(2)} s`}),
+    app.append(el('div', {className: 'card'}, el('div', {className: 'small', textContent: `${D.titles[S.form.level]} · question ${S.idx + 1} of ${S.form.items.length} · freeze at ${p.freeze_t.toFixed(2)} s`}),
       cv, el('p', {textContent: p.prompt, style: 'font-weight:600'}), opts, next));
+    // (learn5) the play id is not shown during the quiz: ids like lab-lm-wrong-v4 would give the answer away
     playClip(cv, p);
   }
   function finish(seconds) {

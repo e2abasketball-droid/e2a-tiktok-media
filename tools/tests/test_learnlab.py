@@ -32,8 +32,8 @@ def errs(d):
 # ---------------------------------------------------------------- 7.1 items
 def test_items_validate(doc):
     assert errs(doc) == []
-    assert 30 <= len(doc['items']) <= 60
-    assert {i['kind'] for i in doc['items']} == {'read', 'who_left', 'coach_eye'}
+    assert 30 <= len(doc['items']) <= 120
+    assert {'read', 'who_left', 'coach_eye'} <= {i['kind'] for i in doc['items']}
 
 
 def test_every_item_is_on_a_validated_play(doc):
