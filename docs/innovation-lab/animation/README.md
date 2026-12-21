@@ -128,3 +128,5 @@ reads better. This is a short visual check, not an owner review.
 
 ## Next step (Wave D): generator-side feasibility
 See `GENERATOR_RULES.md`: `tools/lab/motion/feasible.py` (plan a move before writing it), `lint_play.py` (infeasible segments + fixes), v3 fixes.
+
+- **Shot arc + rebound bake (S2 wave 3, shotarc):** opt-in `play.shotArc = 'gravity'` and shot `missPath` bake — see [SHOT_ARC_REBOUND.md](SHOT_ARC_REBOUND.md).
