@@ -8,7 +8,9 @@ offers 2-3 choices; each choice's outcome is a full engine play (master continua
 prefix, or an authored branch, sitlib.Branch). Grades and "why" texts are grounded in the lesson narration (quoted with
 the master timestamp) or flagged REVIEW_REQUIRED (coach).
 """
+import copy
 import json
+import math
 import os
 import sys
 
@@ -276,36 +278,125 @@ def s_closeout():
     return meta, plays
 
 
+GATHER, PASS_T0, PASS_T1 = 2.55, 2.85, 3.45   # blitz (V005 polish): dribble alive to 2.55, pick-up + load, pass over the top
+
+
+def blitz_trap_hold(base):
+    """V005 polish (review R24): in master E2AL-044/blitz X5 reaches the trap at ~1.6 s and starts recovering at 1.72 s,
+    BEFORE the pass out (2.6 s), and O1 picks up his dribble at 2.25 s: at the old decision frame (2.2 s) no trap was
+    visible and the popper had not separated yet. Here X5 holds the trap (shoulder to shoulder with X1, ~1 m off the ball)
+    until the pass, then runs the master's own recovery path (same shape, delayed, blended from the trap spot); O1 keeps a
+    live dribble to 2.55 s (splitting is a legal option at the pause), picks up (0.3 s, the engine's pick-up blend) and
+    throws the master's overhead pass over the trap 0.25 s later than the master (flight 0.6 s instead of 0.7 s).
+    Everything else is the master. Engine frame (x = -coach sx)."""
+    b = copy.deepcopy(base)
+    tr = b['tracks']['X5']
+    t_hold, t_rec, spot = 1.72, PASS_T0 - 0.04, (-2.47, 9.08)
+    pre = [w for w in tr if w[0] <= t_hold + 1e-9]
+    x0, y0 = pre[-1][1], pre[-1][2]
+    ss = lambda u: u * u * (3 - 2 * u)
+    hold = []
+    t = t_hold + 0.04
+    while t < t_rec - 1e-9:
+        u = ss(min(1.0, (t - t_hold) / 0.6))
+        hold.append([round(t, 4), round(x0 + (spot[0] - x0) * u, 4), round(y0 + (spot[1] - y0) * u, 4)])
+        t += 0.04
+    dt, t_end = t_rec - t_hold, 3.6          # master recovery: 1.72 -> 3.6 s
+    ox, oy = spot[0] - x0, spot[1] - y0
+    rec = []
+    for w in tr:
+        if w[0] < t_hold - 1e-9 or w[0] > t_end + 1e-9:
+            continue
+        k = 1 - ss(min(1.0, (w[0] - t_hold) / (t_end - t_hold)))
+        rec.append([round(w[0] + dt, 4), round(w[1] + ox * k, 4), round(w[2] + oy * k, 4)])
+    rec = [w for w in rec if w[0] > hold[-1][0] + 1e-9]
+    trk = pre + hold + rec
+    if trk[-1][0] < b['duration']:
+        trk.append([b['duration'], trk[-1][1], trk[-1][2]])
+    b['tracks']['X5'] = trk
+    ball = []
+    for e in b['ball']:
+        e = dict(e)
+        if e['type'] == 'hold' and e['player'] == 'O1':
+            if e.get('dribble'):
+                e['to'] = GATHER
+            elif e['from'] == 2.25:
+                e['from'], e['to'] = GATHER, PASS_T0 - 0.05
+            else:
+                e['from'], e['to'] = PASS_T0 - 0.05, PASS_T0
+        elif e['type'] == 'pass' and e['from'] == 'O1':
+            e['t0'], e['t1'] = PASS_T0, PASS_T1
+        elif e['type'] == 'hold' and e['player'] == 'O2' and e['from'] == 3.3:
+            e['from'] = PASS_T1
+        ball.append(e)
+    b['ball'] = ball
+    sh = PASS_T0 - 2.6
+    acts = b.get('actions', {})
+    for a in acts.get('O1', []):
+        if a.get('face') == 'O2':
+            a['from'], a['to'] = r3(a['from'] + sh), r3(a['to'] + sh)
+        elif a['from'] == 2.82:
+            a['from'] = r3(2.82 + sh)
+        elif a['to'] == 2.28:
+            a['to'] = r3(2.28 + sh)
+    for a in acts.get('O2', []):
+        if a['type'] == 'catchReady':
+            a['to'] = r3(PASS_T1 + 0.06)
+        elif a['from'] == 3.36:
+            a['from'] = r3(PASS_T1 + 0.06)
+    mk = b.get('marks', {})
+    b['marks'] = {**mk, 'p_out': PASS_T0, 'p_out_c': PASS_T1, 'recover': r3(mk.get('recover', 2.9) + sh), 'trap_hold': t_hold, 'x5_recover': r3(t_rec)}
+    b['source'] = b.get('source', '') + ' | V005 polish: X5 holds the trap until the pass, O1 dribbles to 2.55 s, pass out at 2.85 s (tools/learn_situations/author.py blitz_trap_hold).'
+    return b
+
+
+def blitz_decision_t(base, step=0.05):
+    """first moment (before the gather) where the read is visible: both trappers within 1.3 m of the ball, X2 sunk to the
+    short roll (<= 1.2 m) and the popper separated from him (>= 1.8 m)"""
+    tr = base['tracks']
+    d = lambda p, q, t: math.dist(sl.ppos(tr[p], t), sl.ppos(tr[q], t))
+    t = 1.5
+    while t <= GATHER - 0.03 + 1e-9:
+        if d('X1', 'O1', t) <= 1.3 and d('X5', 'O1', t) <= 1.3 and d('X2', 'O5', t) <= 1.2 and d('X2', 'O2', t) >= 1.8:
+            return round(t, 2)
+        t += step
+    raise ValueError('blitz: no frame shows the trap and the free popper before the gather')
+
+
 def s_blitz():
-    sid, ep, T = 'pnr-blitz', '044', 2.2
-    base, _ = load_master(ep, 'blitz')
+    sid, ep = 'pnr-blitz', '044'
+    base = blitz_trap_hold(load_master(ep, 'blitz')[0])
+    T = blitz_decision_t(base)
     # b: pocket pass to the short roll, but X2 has already sunk to it: deflected / intercepted
     b = Branch(base, T, f'learn-sit-{sid}-b', 'PnR vs blitz: pocket pass into the covered short roll')
     b.keep('O3', 'O4', 'X3', 'X4', 'O2')
-    b.stand('X1', T + 0.4)
+    b.run('X1', [(2.25, 10.55)], speed=1.2)
     b.stand('X5', T + 0.4)
     b.stand('O1', T + 0.4)
     b.run('O5', [(0.7, 5.85)], speed=2.0)
-    b.run('X2', [(1.5, 5.4), (1.35, 6.8)], t0=T, speed=3.8, acc=7.5)
-    b.act('O1', {'type': 'face', 'face': 'O5', 'from': T, 'to': 2.75})
-    t = b.intercept('O1', 'X2', 2.7, over=['X1', 'X5'])
+    b.run('X2', [(1.3, 5.6), (1.55, 7.2)], t0=T, speed=3.8, acc=7.5)
+    b.act('O1', {'type': 'face', 'face': 'O5', 'from': T, 'to': r3(T + 0.5)})
+    t = b.intercept('O1', 'X2', r3(T + 0.45), over=['X1', 'X5'])
     b.stand('X2', t + 0.8)
     pb = b.finalize()
     # c: try to split the trap: the two defenders close the gap, the ball is stripped
     c = Branch(base, T, f'learn-sit-{sid}-c', 'PnR vs blitz: splitting a closed trap, ball stripped')
     c.keep('O3', 'O4', 'X3', 'X4', 'O2', 'O5', 'X2')
-    c.drive('O1', [(2.72, 9.5)], speed=1.8)
-    c.run('X5', [(2.0, 9.05)], speed=2.2)
-    c.run('X1', [(2.15, 10.25)], speed=1.5)
-    t = c.intercept('O1', 'X5', 2.62, fl=0.24, over=['X1'])
+    c.drive('O1', [(2.7, 9.6)], speed=1.8)
+    c.run('X5', [(2.05, 9.25)], speed=2.2)
+    c.run('X1', [(2.25, 10.3)], speed=1.5)
+    t = c.intercept('O1', 'X5', r3(T + 0.35), fl=0.1, over=['X1'])
     c.stand('X5', t + 1.0)
     c.notes.append('The strip is modelled as a short pass caught by X5 (engine intercept=true).')
     pc = c.finalize()
+    a = sl.master_branch(base, f'learn-sit-{sid}-a', 'PnR vs blitz: pass out over the top (master E2AL-044 ch6, X5 holds the trap)')
+    a['learnMeta'] = {**base.get('learnMeta', {}), 'master': f'E2AL-{ep}/blitz', 'kind': 'master',
+                      'adjusted': 'X5 holds the trap until the pass; O1 dribbles to 2.55 s; pass out 2.85-3.45 s (master 2.6-3.3) (V005 polish, review R24)'}
     meta = {
         'id': sid, 'title': 'Pick and roll vs a blitz: where is the free man?', 'level': 'L2',
         'concepts': ['pnr-offense-reads', 'pnr-coverages', 'reading-the-game'], 'role': 'O1, the ball handler being trapped',
         'base': f'E2AL-{ep}/blitz', 'pause_t': T,
-        'prompt': 'Both defenders trap you above the screen. The back screener\'s defender has sunk to the short roll. What now?',
+        'prompt': 'Both defenders trap you above the screen, your dribble is alive. The back screener\'s defender has sunk to the short roll. What now?',
         'lessons': [L(ep, 154.8, 'Two defenders trap the ball. The back screen hits nobody.'),
                     L(ep, 159.4, 'Behind the trap, four defend three. The back screener\'s defender sinks to the short roll.'),
                     L(ep, 165.3, 'The pass out goes over the top, and the defense recovers.'),
@@ -322,9 +413,10 @@ def s_blitz():
             {'id': 'c', 'label': 'Split the trap on the dribble', 'quality': 'poor',
              'result': 'The two trappers close the gap and strip the ball.',
              'why': 'A good blitz is shoulder to shoulder and closes the gap (E2AL-004 6:45, 6:48). Splitting only works if the trap leaves a gap; this one does not. REVIEW_REQUIRED (coach): the strip is a modelled outcome, not a master clip.'}],
-        'source': 'E2AL-044 master blitz (a); b/c authored from the master at 2.2 s (tools/learn_situations).',
+        'source': (f'E2AL-044 master blitz (a, with X5 holding the trap until the pass: V005 polish, review R24); b/c authored '
+                   f'from it at {T} s, the first moment the trap and the free popper are both visible (tools/learn_situations).'),
         'review': 'REVIEW_REQUIRED (coach)'}
-    plays = {'a': master_choice(sid, 'a', ep, 'blitz', 'PnR vs blitz: pass out over the top (master E2AL-044 ch6)'), 'b': pb, 'c': pc}
+    plays = {'a': a, 'b': pb, 'c': pc}
     return meta, plays
 
 

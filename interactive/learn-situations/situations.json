@@ -119,8 +119,8 @@
       ],
       "role": "O1, the ball handler being trapped",
       "base": "E2AL-044/blitz",
-      "pause_t": 2.2,
-      "prompt": "Both defenders trap you above the screen. The back screener's defender has sunk to the short roll. What now?",
+      "pause_t": 2.5,
+      "prompt": "Both defenders trap you above the screen, your dribble is alive. The back screener's defender has sunk to the short roll. What now?",
       "lessons": [
         {
           "lesson": "E2AL-044",
@@ -179,7 +179,7 @@
           "outcome_play": "learn-sit-pnr-blitz-c"
         }
       ],
-      "source": "E2AL-044 master blitz (a); b/c authored from the master at 2.2 s (tools/learn_situations).",
+      "source": "E2AL-044 master blitz (a, with X5 holding the trap until the pass: V005 polish, review R24); b/c authored from it at 2.5 s, the first moment the trap and the free popper are both visible (tools/learn_situations).",
       "review": "REVIEW_REQUIRED (coach)",
       "play": "learn-sit-pnr-blitz-a",
       "masters": {

@@ -406,7 +406,10 @@ def build(words, voice, music=None):
     t0, t1 = seg(32)
     clip('10-q', t0, t1, 'rise', [(t0, 0.0), (W(32, 'helps'), mr['help'] + 0.3), (t1, mr['help'] + 0.3001)], same(CAM_MAIN, t0, t1),
          markers(t0, t1) + [ring('X5', W(32, 'helps') - 0.3, t1, RED, 1.0, True), ring('O5', W(32, 'You', 1) - 0.1, t1, GOLD, 1.0, True)])
-    item('name', W(32, 'Do'), t1, text='BASELINE OR MIDDLE?', sub='you are the weak-side corner', kicker='QUICK CHECK', tone='white')
+    # V2 (review R01): lower-left, 96 px: the top-left block covered O5, the weak-side corner the question is about.
+    # Clearance checked per frame by projecting every player (min gap 109 px, name_clear.py in the V2 ENTREGA).
+    item('name', W(32, 'Do'), t1, text='BASELINE OR MIDDLE?', sub='you are the weak-side corner', kicker='QUICK CHECK', tone='white',
+         place='bl', size=96)
     t0, t1 = seg(33)
     clip('10-a', t0, t1, 'rise', [(t0, mr['help'] + 0.3), (t1 - 0.3, mr['shot_in'] + 0.3)], same(CAM_BL, t0, t1),
          markers(t0, t1) + passes('rise', 0, 99, t0, t1) + [proute('O5', mr['cut'], mr['p_cut_c'], mr['cut'], mr['p_cut_c']),

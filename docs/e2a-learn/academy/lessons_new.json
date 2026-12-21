@@ -757,8 +757,8 @@
         "rules-game-court"
       ],
       "target_duration_s": 240,
-      "words": 608,
-      "wpm": 152.0,
+      "words": 616,
+      "wpm": 154.0,
       "objectives": [
         "Name the court areas used in every lesson: paint, block, elbow, short corner, wing, slot, corner, top.",
         "Use strong side and weak side, ball side and help side, one pass away and two passes away.",
@@ -789,7 +789,7 @@
         {
           "section": 5,
           "name": "Key details",
-          "text": "Some lines come from the rules. Under FIBA rules, the three-point line is six point seven five metres from the centre of the basket. The arc under the basket is the no-charge semicircle, the restricted area. An attacker may not stay in the paint for more than three seconds while his team controls the ball. The offense has eight seconds to bring the ball past the centre line, and twenty-four seconds to shoot. The NBA line is longer, and the NBA also has a defensive three-second rule."
+          "text": "Some lines come from the rules. Under FIBA rules, the three-point line is six point seven five metres from the basket, a little less in the corners. The arc under the basket is the no-charge semicircle. FIBA calls the paint the restricted area. An attacker may not stay there for more than three seconds while his team controls the ball in the frontcourt. The offense has eight seconds to bring the ball past the centre line, and twenty-four seconds to shoot. The NBA line is longer, and the NBA also has a defensive three-second rule."
         },
         {
           "section": 6,
@@ -956,7 +956,8 @@
         "one pass away": "distance from the ball in passes.",
         "two passes away": "distance from the ball in passes.",
         "screen": "a legal block on a teammate's defender, shown as a short bar.",
-        "restricted area": "the no-charge semicircle under the basket."
+        "restricted area": "in FIBA rules, the painted area (the paint, FIBA Art. 2 and 26); the NBA uses the name for the no-charge arc.",
+        "no-charge semicircle": "the arc under the basket where a defender cannot draw a charge (FIBA Art. 2 and 33.10)."
       },
       "overlap": [
         {
@@ -2407,7 +2408,7 @@
         "pop": "the screener moves to the basket / to the three-point line.",
         "slip": "the screener leaves early for the basket before contact.",
         "re-screen": "screening again after the defender got through.",
-        "cylinder": "the space a player occupies on the floor (FIBA Art. 33.1)."
+        "cylinder": "the imaginary cylinder a player occupies, from the floor up (FIBA Art. 33.1)."
       },
       "overlap": [
         {
@@ -4909,8 +4910,8 @@
         "rules-shot-clock"
       ],
       "target_duration_s": 260,
-      "words": 654,
-      "wpm": 150.9,
+      "words": 655,
+      "wpm": 151.2,
       "objectives": [
         "Use the shot-clock and game-clock rules that shape the last possessions.",
         "Choose a two-for-one or a hold for the last shot.",
@@ -4941,7 +4942,7 @@
         {
           "section": 5,
           "name": "Key details",
-          "text": "Know the throw-in rule. Under FIBA rules, a timeout in the last two minutes of the fourth quarter or overtime changes the throw-in. The team with the ball may take it from the throw-in line in its frontcourt. That saves time and distance. Know your timeouts. Space the floor for the last shot, so the best player has room and a teammate is ready for the kick-out. And finish the possession with a shot, not a turnover."
+          "text": "Know the throw-in rule. Under FIBA rules, your team's timeout in the last two minutes of the fourth quarter or overtime, with the ball in your backcourt, changes the throw-in. The coach may take it from the throw-in line in the frontcourt. That saves time and distance, but the shot clock is reset to fourteen. Know your timeouts. Space the floor for the last shot, so the best player has room and a teammate is ready for the kick-out. And finish the possession with a shot, not a turnover."
         },
         {
           "section": 6,
@@ -4956,7 +4957,7 @@
         {
           "section": 8,
           "name": "Game application",
-          "text": "A tied game, the ball, and twenty-two seconds left. The team calls a timeout and takes the throw-in in the frontcourt. The shot clock is off, because the game clock is shorter. The handler waits at the top. With eight seconds left, the pick and roll starts. The help comes, and the kick-out goes to the corner. A shot with three seconds left. If it misses, the opponent has almost no time."
+          "text": "A tied game, the ball, and twenty-two seconds left. After a timeout, the throw-in comes from the frontcourt. Now the shot clock shows fourteen, so the team cannot hold to the end. With thirteen seconds left, the pick and roll starts. The help comes, and the kick-out goes to the corner. A shot with nine seconds left, inside the shot clock."
         },
         {
           "section": 9,
@@ -5031,7 +5032,7 @@
           "section": "8",
           "camera": "High broadcast, real speed",
           "players / play": "v4-corner-help with clock overlay",
-          "overlays (max 2)": "Game clock",
+          "overlays (max 2)": "Game clock 0:22 + shot clock 14",
           "caption": "THE LAST POSSESSION"
         },
         {
@@ -5093,7 +5094,7 @@
         "(mcq) Under FIBA Art. 29, the shot clock is A) 24 seconds (correct) B) 30 seconds.",
         "(decision) 35 seconds left in the quarter, your ball. A) Good early shot for a two-for-one (correct) B) Hold for the last shot.",
         "(decision) Tie game, 20 seconds left, your ball. A) Shoot at once B) Attack late, leaving little time (correct).",
-        "(mcq) After a timeout in the last 2:00 of the fourth quarter, FIBA Art. 17.2.4 allows A) a throw-in from the throw-in line in the frontcourt (correct) B) a free throw.",
+        "(mcq) After your team's timeout in the last 2:00 of the fourth quarter, with the ball in your backcourt, FIBA Art. 17.2.4 allows A) a throw-in from the throw-in line in the frontcourt (correct) B) a free throw.",
         "(mcq) Who decides foul strategy at the end of games? A) Any player B) The team plan and the coach (correct)."
       ],
       "common_mistakes": [

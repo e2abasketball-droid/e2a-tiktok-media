@@ -19,7 +19,7 @@ and the chosen outcome plays as a real animated branch play (not text), with the
 | id | lesson(s) | pause | choices |
 |---|---|---|---|
 | pnr-drop | E2AL-044, 004, 003 | 2.6 s | pull-up best · floater good · forced roll pass poor · pop poor |
-| pnr-blitz | E2AL-044, 004 | 2.2 s | pass over the top best · pocket pass poor · split poor |
+| pnr-blitz | E2AL-044, 004 | 2.5 s (V005 polish: trap visible, X5 holds it until the pass) | pass over the top best · pocket pass poor · split poor |
 | low-man | E2AL-044 | 1.6 s | on-time low man best · late poor |
 | weakside-help | E2AL-009 (V6) | 1.0 s | stunt + low man best · no recover poor · late poor |
 | attack-closeout | E2AL-020 | 2.95 s | drive best · contested shot poor · hold poor |

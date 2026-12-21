@@ -49,7 +49,9 @@ export type LearnItem = Timed &
        /** panels per row (wraps; default all in one row) */ cols?: number;
        /** closing line under the panels, shown from `noteAge` seconds into the item */ note?: string; noteSub?: string; noteAge?: number}
     /** 2026-12-08 E2AL-004: big coverage name card over the court (lower-left), e.g. DROP / HEDGE */
-    | {type: 'name'; text: string; sub?: string; tone?: 'gold' | 'white' | 'red'; kicker?: string}
+    | {type: 'name'; text: string; sub?: string; tone?: 'gold' | 'white' | 'red'; kicker?: string;
+       // V005 polish: optional placement (default top-left, unchanged) and title size (default 112 px)
+       place?: 'tl' | 'tr' | 'bl' | 'br'; size?: number}
     /** 2026-12-10 E2AL-034 (additive): temporary numerical advantage chip (top centre), e.g. "4 v 3". A gold bar drains from
      *  `from` to `gone` (GLOBAL s); at `gone` the chip turns red and reads `goneLabel` (the advantage has disappeared).
      *  Without `gone` it stays gold for the whole item. */
@@ -349,11 +351,15 @@ const Name: React.FC<{s: Extract<LearnItem, {type: 'name'}>; age: number; dur: n
   const o = fade(age, dur, 0.35, 0.4);
   const u = easeOut(age / 0.5);
   const c = toneCol(s.tone);
+  const pl = s.place ?? 'tl';
+  const right = pl === 'tr' || pl === 'br';
+  const pos: React.CSSProperties = {position: 'absolute', opacity: o, transform: `translateX(${(1 - u) * (right ? 40 : -40)}px)`,
+    ...(right ? {right: 64, textAlign: 'right'} : {left: 64}), ...(pl === 'bl' || pl === 'br' ? {bottom: 130} : {top: 150})};
   return (
-    <div style={{position: 'absolute', left: 64, top: 150, opacity: o, transform: `translateX(${(1 - u) * -40}px)`}}>
+    <div style={pos}>
       <div style={{font: `700 20px ${INTER}`, letterSpacing: 8, color: c, marginBottom: 6}}>{s.kicker ?? 'COVERAGE'}</div>
-      <div style={{font: `400 112px/0.95 ${ANTON}`, color: WHITE, letterSpacing: 3, textShadow: '0 6px 26px rgba(0,0,0,0.5)'}}>{s.text}</div>
-      <div style={{height: 4, width: 180 * easeOut((age - 0.2) / 0.6), background: c, margin: '14px 0 10px'}} />
+      <div style={{font: `400 ${s.size ?? 112}px/0.95 ${ANTON}`, color: WHITE, letterSpacing: 3, textShadow: '0 6px 26px rgba(0,0,0,0.5)'}}>{s.text}</div>
+      <div style={{height: 4, width: 180 * easeOut((age - 0.2) / 0.6), background: c, margin: right ? '14px 0 10px auto' : '14px 0 10px'}} />
       {s.sub && <div style={{font: `600 26px ${INTER}`, color: 'rgba(255,255,255,0.9)', letterSpacing: 1, maxWidth: 640, textShadow: '0 2px 10px rgba(0,0,0,0.6)'}}>{s.sub}</div>}
     </div>
   );

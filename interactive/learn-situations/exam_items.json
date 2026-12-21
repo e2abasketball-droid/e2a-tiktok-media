@@ -86,14 +86,14 @@
         "E2AL-044"
       ],
       "type": "animation",
-      "stem": "Both defenders trap you above the screen. The back screener's defender has sunk to the short roll. What now?",
-      "context": "Pick and roll vs a blitz: where is the free man? (you are O1, the ball handler being trapped). The play stops at 2.2 s.",
+      "stem": "Both defenders trap you above the screen, your dribble is alive. The back screener's defender has sunk to the short roll. What now?",
+      "context": "Pick and roll vs a blitz: where is the free man? (you are O1, the ball handler being trapped). The play stops at 2.5 s.",
       "media": {
         "kind": "situation",
         "ref": "pnr-blitz",
         "player": "interactive/learn-situations/dist/e2a-learn-situations.html",
         "play": "learn-sit-pnr-blitz-a",
-        "pause_t": 2.2
+        "pause_t": 2.5
       },
       "options": [
         {
