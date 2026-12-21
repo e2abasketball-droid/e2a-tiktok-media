@@ -17,7 +17,7 @@ import {Scene3D} from '../../t3d/Scene';
 import type {PlayWithActions} from '../../t3d/rig.ts';
 import type {Cam3, Orbit} from '../../t3d/camera3d.ts';
 import {toCam} from '../../t3d/camera3d.ts';
-import {useAssets} from '../../t3d/Probe';
+import {useAssetsCommitted as useAssets} from '../stable/useAssetsCommitted'; // v33guard S2w4: race-free (was t3d/Probe.useAssets)
 import {applyBrandTheme} from '../../t3d/brandTheme';
 import {makeProjector} from '../project3d';
 import type {V3} from '../project3d';

@@ -19,7 +19,7 @@ import {poseAt} from '../../t3d/rig.ts';
 import {Athlete, SKINS, W3, kitOf} from '../../t3d/Athlete';
 import {camera3At, toCam} from '../../t3d/camera3d.ts';
 import type {Cam3, CamKey3} from '../../t3d/camera3d.ts';
-import {useAssets} from '../../t3d/Probe';
+import {useAssetsCommitted as useAssets} from '../stable/useAssetsCommitted'; // v33guard S2w4: race-free (was t3d/Probe.useAssets)
 import {applyBrandTheme} from '../../t3d/brandTheme';
 import {floorQuad, textTex, yawAxes} from '../../t3d/telestration3d';
 import type {V2} from '../vi/analytics.ts';

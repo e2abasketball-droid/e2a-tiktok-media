@@ -553,21 +553,28 @@ const releaseSpot = (play: Play, ev: PassEv): V3 => {
   return add(add(pb.chest, mul(d, 0.44)), [0, 0, ev.style === 'overhead' ? 0.42 : -0.06]);
 };
 /** hand-off: the passer presents the ball at hip height toward the receiver; the receiver takes it into a low pocket */
+/** v33guard (Lab S2 w4, 2026-12-21, CRASH-ONLY guard): a hand-off whose passer (or receiver) has no V3.3 clip
+ *  (legacy-fallback: play not compiled, or that player not in the compiled set) used to throw on `bodyOf(...)!` (null).
+ *  The missing body is replaced by its track position at pelvis height, exactly the fallback the receiver side already
+ *  used. When both bodies exist the arithmetic is unchanged (parity: scripts/lab-v33guard-dump.mts, identical hashes). */
+const trackPelvis = (play: Play, id: string, t: number): V3 => {
+  const q = posAt(play.tracks[id], clamp(t, 0, play.duration));
+  return [q[0], q[1], 1] as V3;
+};
 const presentSpot = (play: Play, ev: PassEv, t: number): V3 => {
-  const pb = bodyOf(play, ev.from, t)!;
+  const pb = bodyOf(play, ev.from, t);
   const rb = bodyOf(play, ev.to, t);
-  const to = rb ? rb.pelvis : (() => {
-    const q = posAt(play.tracks[ev.to], clamp(t, 0, play.duration));
-    return [q[0], q[1], 1] as V3;
-  })();
-  const d = flat(sub(to, pb.pelvis));
-  return add(add(pb.pelvis, mul(d, 0.42)), [0, 0, 0.12]);
+  const to = rb ? rb.pelvis : trackPelvis(play, ev.to, t);
+  const pp = pb ? pb.pelvis : trackPelvis(play, ev.from, t);
+  const d = flat(sub(to, pp));
+  return add(add(pp, mul(d, 0.42)), [0, 0, 0.12]);
 };
 const takeSpot = (play: Play, ev: PassEv, t: number): V3 => {
-  const rb = bodyOf(play, ev.to, t)!;
+  const rb = bodyOf(play, ev.to, t);
   const pb = bodyOf(play, ev.from, t);
-  const d = pb ? flat(sub(pb.pelvis, rb.pelvis)) : fwd(rb.chestYaw);
-  return add(add(rb.pelvis, mul(d, 0.36)), [0, 0, 0.16]);
+  const rp = rb ? rb.pelvis : trackPelvis(play, ev.to, t);
+  const d = pb ? flat(sub(pb.pelvis, rp)) : rb ? fwd(rb.chestYaw) : flat(sub(trackPelvis(play, ev.from, t), rp));
+  return add(add(rp, mul(d, 0.36)), [0, 0, 0.16]);
 };
 /** Rebound IQ (2026-12-04): the overhead catch point of a two-hand rebound (both arms up, slightly in front of the head)
  *  and the 'chin it' spot (ball protected under the chin, elbows out) */
