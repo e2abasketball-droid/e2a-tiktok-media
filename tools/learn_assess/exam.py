@@ -13,6 +13,7 @@ Paying never guarantees a pass: the result depends only on the answers.
 import argparse
 import hashlib
 import json
+import math
 import os
 import sys
 
@@ -107,6 +108,11 @@ class Rng:
 
 
 # ------------------------------------------------------------------------------------------------ forms
+def r1(x):
+    """round half up to 1 decimal (same as Math.round(x * 10) / 10 in exam.js)"""
+    return math.floor(x * 10 + 0.5) / 10
+
+
 def load_bank():
     return lib.jload(lib.BANK)
 
@@ -232,7 +238,7 @@ def grade(form, answers, seconds=None, bank=None, bp=None):
     rows, per_c, hard = [], {}, [0.0, 0]
     for it in form['items']:
         q = by[it['id']]
-        s = round(score_item(q, answers.get(it['id'])), 4)
+        s = math.floor(score_item(q, answers.get(it['id'])) * 10000 + 0.5) / 10000
         rows.append({'id': q['id'], 'score': s, 'competency': q['competency'], 'concepts': q['concepts'], 'lessons': q['lessons'],
                      'lesson_refs': q.get('lesson_refs', []), 'difficulty': q['difficulty']})
         pc = per_c.setdefault(q['competency'], [0.0, 0])
@@ -243,8 +249,8 @@ def grade(form, answers, seconds=None, bank=None, bp=None):
             hard[1] += 1
     n = len(rows)
     pts = sum(r['score'] for r in rows)
-    pct = round(100.0 * pts / n, 1) if n else 0.0
-    comp = {c: {'pct': round(100.0 * v[0] / v[1], 1), 'items': v[1]} for c, v in sorted(per_c.items())}
+    pct = r1(100.0 * pts / n) if n else 0.0
+    comp = {c: {'pct': r1(100.0 * v[0] / v[1]), 'items': v[1]} for c, v in sorted(per_c.items())}
     rule = ex['pass']
     reasons = []
     if pct < rule['overall_pct']:
@@ -252,7 +258,7 @@ def grade(form, answers, seconds=None, bank=None, bp=None):
     for c, v in comp.items():
         if v['items'] >= rule['competency_rule_min_items'] and v['pct'] < rule['competency_min_pct']:
             reasons.append('%s %.1f %% < %d %%' % (c, v['pct'], rule['competency_min_pct']))
-    hard_pct = round(100.0 * hard[0] / hard[1], 1) if hard[1] else None
+    hard_pct = r1(100.0 * hard[0] / hard[1]) if hard[1] else None
     if rule.get('hard_items_min_pct') and hard[1] and hard_pct < rule['hard_items_min_pct']:
         reasons.append('hard items %.1f %% < %d %%' % (hard_pct, rule['hard_items_min_pct']))
     flags = []
@@ -278,7 +284,7 @@ def grade(form, answers, seconds=None, bank=None, bp=None):
                         e['refs'].append({'t': ref['master_time_s'], 'chapter': ref.get('chapter')})
     lessons = sorted(review.values(), key=lambda e: (-e['missed'], e['lesson']))
     passed = not reasons and not flags
-    return {'form_id': form['form_id'], 'exam': ex['id'], 'level': ex['level'], 'n': n, 'points': round(pts, 3), 'pct': pct,
+    return {'form_id': form['form_id'], 'exam': ex['id'], 'level': ex['level'], 'n': n, 'points': math.floor(pts * 1000 + 0.5) / 1000, 'pct': pct,
             'competencies': comp, 'hard_pct': hard_pct, 'passed': passed, 'fail_reasons': reasons, 'flags': flags,
             'certifiable': not flags, 'strengths': strengths, 'improve': weak, 'lessons_to_review': lessons[:8], 'rows': rows}
 

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E2A Basketball IQ Certifications · prototype</title>
+<style>
+@font-face{font-family:Anton;src:url(data:font/woff2;base64,__ANTON__) format('woff2')}
+@font-face{font-family:Inter;src:url(data:font/woff2;base64,__INTER__) format('woff2');font-weight:100 900}
+:root{--navy:#0B1C3D;--navy2:#13284F;--navy3:#1B3466;--gold:#C9A24D;--deep:#A9842F;--white:#fff;--red:#E5483A;--ok:#7fd49a}
+*{box-sizing:border-box}html,body{margin:0;background:var(--navy);color:#fff;font:15px/1.5 Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+header{position:sticky;top:0;z-index:5;background:rgba(11,28,61,.96);padding:8px 14px;border-bottom:2px solid var(--gold);display:flex;align-items:center;gap:10px}
+header img{height:36px}header b{font-family:Anton,Impact,sans-serif;letter-spacing:1px;font-size:19px;font-weight:400}
+header .sp{flex:1}.pill{font-size:11px;color:var(--gold);border:1px solid var(--deep);border-radius:12px;padding:2px 9px;white-space:nowrap}
+main{max-width:780px;margin:0 auto;padding:12px 14px 60px}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.5px;margin:6px 0}
+h1{font-size:30px;line-height:1.1}h2{color:var(--gold);font-size:22px}h3{font-size:17px}
+.hero{padding:16px 0 6px}.hero p{margin:4px 0;color:#d9deea}
+.card{background:var(--navy2);border-radius:12px;padding:14px;margin:10px 0}
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.lv{border:1px solid #2a4478}.lv .n{font-family:Anton,Impact;font-size:13px;color:var(--gold);letter-spacing:2px}
+.meta{font-size:13px;color:#c5cde0}.meta b{color:#fff}
+button{background:var(--navy3);color:#fff;border:0;border-radius:8px;padding:11px 16px;font:inherit;cursor:pointer;min-height:44px}
+button.primary{background:var(--gold);color:var(--navy);font-weight:700}button.ghost{background:transparent;border:1px solid var(--deep);color:var(--gold)}
+button:disabled{opacity:.45;cursor:default}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;margin:7px 0;background:var(--navy3);border:2px solid transparent}
+.opt .k{flex:none;width:26px;height:26px;border-radius:50%;background:#0d2149;color:var(--gold);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+.opt.sel{border-color:var(--gold)}.opt.sel .k{background:var(--gold);color:var(--navy)}
+.bar{height:6px;background:#233c6e;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#c5cde0;margin:6px 0}
+.media{margin:8px 0;text-align:center}.media svg{width:100%;height:auto;max-width:520px;border-radius:8px}
+canvas.court{width:100%;max-width:440px;border-radius:8px}
+.stem{font-size:17px;font-weight:600;margin:8px 0 2px}.ctx{color:#c5cde0;font-size:14px;margin:2px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.right{justify-content:flex-end}
+.ok{color:var(--ok)}.no{color:#ff8a80}.warn{color:var(--gold)}.small{font-size:12px;color:#c5cde0}
+.comp{margin:6px 0}.comp .l{display:flex;justify-content:space-between;font-size:13px}
+.big{font-family:Anton,Impact;font-size:52px;line-height:1}
+.disc{font-size:12px;color:#c5cde0;border-left:3px solid var(--gold);padding-left:8px;margin:10px 0}
+.review{border-top:1px solid #2a4478;padding:8px 0}.review summary{cursor:pointer}
+input[type=text],textarea{font:inherit;padding:10px;border-radius:8px;border:1px solid #2a4478;background:#0d2149;color:#fff;width:100%}
+textarea{min-height:120px;font-size:12px}
+.cert svg{width:100%;height:auto;border-radius:6px}
+.ord{display:flex;gap:6px;align-items:center}.ord .num{color:var(--gold);font-weight:700;width:18px}
+footer{max-width:780px;margin:0 auto;padding:10px 14px 30px;font-size:11px;color:#9aa6bf}
+@media (max-width:480px){h1{font-size:25px}.big{font-size:42px}header .pill{display:none}}
+</style>
+</head>
+<body>
+<header><img alt="E2A Sports Academy" src="data:image/png;base64,__LOGO__"><b>BASKETBALL IQ</b><span class="sp"></span><span class="pill">PROTOTYPE · DEMO</span></header>
+<main id="app"></main>
+<footer>E2A Basketball IQ Certifications are internal E2A evaluations of demonstrated knowledge. They are not official titles, federation licences or third-party accreditations. Paying never guarantees passing. Prices: TBD (owner decision). Prototype: certificates are DEMO – NOT VALID; items marked COACH_REVIEW are pending coach review.</footer>
+<script>window.E2A_CERTIFY = /*__DATA__*/null;</script>
+<script>/*__CORE__*/</script>
+<script>/*__COURT__*/</script>
+<script>/*__APP__*/</script>
+</body>
+</html>
