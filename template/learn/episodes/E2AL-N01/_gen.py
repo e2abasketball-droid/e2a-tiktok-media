@@ -235,7 +235,7 @@ def build(words, voice, music=None):
     item('caption', W(0, 'Most'), W(0, 'Good') - 0.1, text='MOST PLAYERS WATCH', tone='white')
     item('caption', W(0, 'Good'), t1, text='GOOD PLAYERS CUT')
     t0, t1 = seg(1)
-    clip('01-gng', t0, t1, 'front', [(t0, mf['plant'] + 0.25), (t1 - 0.3, mf['layup_in'] + 0.3)], same(CAM_R, t0, t1),
+    clip('01-gng', t0, t1, 'front', [(t0, mf['plant'] + 0.25), (t1 - 0.3, mf['layup_in'] + 0.3)], [key(t0, CAM_R), key(W(1, 'Pass') - 0.3, CAM_LEFT), key(t1, push(CAM_LEFT, 0.97), 'linear')],
          markers(t0, t1) + passes('front', 2, 99, t0, t1) + [proute('O1', mf['cut'], mf['gather'], mf['plant'], mf['layup'])])
     item('point', W(1, 'Pass') - 0.3, t1 + 0.1, heading='The give and go', side='left', items=[
         {'text': 'Pass', 'at': r3(W(1, 'Pass') - 0.05)}, {'text': 'Cut to the basket', 'at': r3(W(1, 'cut') - 0.05)},
