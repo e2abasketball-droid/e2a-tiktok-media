@@ -13,6 +13,7 @@ Manifest entry: {"name", "mp4", "kind", "group" (session2 | reference), optional
       --out /mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/H_qascore/ [--only SLUG ...] [--reuse]
 """
 import argparse
+import collections
 import glob
 import json
 import os
@@ -101,6 +102,7 @@ def summary_row(e, sl, rep, strip, made):
             'plays': e.get('plays'), 'plays_note': e.get('plays_note'), 'note': e.get('note'), 'review': e.get('review'),
             'report': os.path.join('runs', sl, 'video_score.md'), 'strip': strip, 'strip_made_here': made,
             'runtime_s': rep.get('runtime_s'), 'errors': error_checks(rep), 'gone': gone_reasons(rep),
+            'outside_shown': dict(collections.Counter(f['cls'] for f in (rep.get('spans') or {}).get('outside_shown_findings', []))),
             'spans_declared': bool(rep.get('spans')), 'spans': {k: v for k, v in (rep.get('spans') or {}).items() if k in ('kind_spans', 'designed', 'source', 'play_shown')}, 'engine_isolation': rep.get('engine_isolation')}
 
 
@@ -168,26 +170,29 @@ def before_after_md(rows, before):
          '| video | sobre 100 antes | sobre 100 despues | ERROR antes | ERROR que desaparecen (motivo) | ERROR que siguen |', '|---|---|---|---|---|---|']
     for r in rows:
         b = before.get(r['slug'])
-        gone = []
-        for chk, why in sorted(r['gone'].items()):
-            cats = sorted({c for c, _ in why})
-            gone.append(f"{chk} ({', '.join(cats)})")
-        if b is None:
-            L.append(f"| {r['name']} | NUEVO | {r['score_over_covered']} | - | {'; '.join(gone) or '-'} | {fmt_counts(r['errors'])} |")
+        nout = r.get('outside_shown') or {}
+        out_txt = (f" [+ fuera del tramo mostrado: {nout.get('ERROR', 0)} ERROR, {nout.get('HEURISTIC', 0)} HEURISTIC]" if nout else '')
+        if b is None:     # new video: only what the wave-6 spans removed (the wave-4 kind N/A is the normal behaviour)
+            gone = [f"{chk} ({', '.join(sorted({c for c, _ in why if c != 'no aplica al tipo'}))})" for chk, why in sorted(r['gone'].items())
+                    if any(c != 'no aplica al tipo' for c, _ in why)]
+            L.append(f"| {r['name']} | NUEVO | {r['score_over_covered']} | - | {'; '.join(gone) or '-'}{out_txt} | {fmt_counts(r['errors'])} |")
             continue
         vanished = {k: v for k, v in b['errors'].items() if k not in r['errors']}
-        unexplained = [k for k in vanished if k not in r['gone']]
-        g = '; '.join(gone) or '-'
-        if unexplained:
-            g += f" ; sin motivo declarado (cambio de medida/tipo): {', '.join(unexplained)}"
-        L.append(f"| {r['name']} | {b['score_over_covered']} | {r['score_over_covered']} | {fmt_counts(b['errors'])} | {g} | {fmt_counts(r['errors'])} |")
+        fewer = {k: (v, r['errors'][k]) for k, v in b['errors'].items() if k in r['errors'] and r['errors'][k] < v}
+        gone = []
+        for chk, n in sorted(vanished.items()):
+            cats = sorted({c for c, _ in r['gone'].get(chk, [])}) or ['sin motivo declarado: cambio de medida o de tipo']
+            gone.append(f"{chk} x{n} ({', '.join(cats)})")
+        gone += [f"{chk} {a}->{c} ({', '.join(sorted({x for x, _ in r['gone'].get(chk, [])})) or 'cambio de medida'})" for chk, (a, c) in fewer.items()]
+        L.append(f"| {r['name']} | {b['score_over_covered']} | {r['score_over_covered']} | {fmt_counts(b['errors'])} | {'; '.join(gone) or '-'}{out_txt} | {fmt_counts(r['errors'])} |")
     return L + ['']
 
 
-def to_md(rows, manifest, before=None):
+def to_md(rows, manifest, before=None, preface=None):
     L = ['# E2A Video Score: todos los videos demo de la sesion 2 + masters de referencia', '',
          f'Generado {time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime())} con `tools/lab/qc/score_batch.py` '
          f'(manifiesto `{manifest}`) sobre `video_score.py --kind`. Datos completos: `scores.json`; un informe por video en `runs/<slug>/`.', '',
+         *([open(preface).read().rstrip(), ''] if preface else []),
          '## Como leer esta tabla', '',
          '- **Puntuacion / peso cubierto**: puntos sobre el peso que las comprobaciones automaticas cubren de verdad. Lo que no se mide no '
          'lleva numero (PENDIENTE HUMANO) y lo que no aplica a ese tipo de video (N/A) se quita del peso aplicable: nunca cuenta como aprobado.',
@@ -270,6 +275,7 @@ def main():
     ap.add_argument('--out', required=True)
     ap.add_argument('--only', nargs='*', help='slugs to (re)run; the summary still covers every entry with a stored report')
     ap.add_argument('--reuse', action='store_true', help='reuse runs/<slug>/video_score.json when present')
+    ap.add_argument('--preface', help='Markdown file inserted at the top of SCORES.md (run summary written by a person / agent)')
     ap.add_argument('--before', help='earlier reports (dir of <slug>.json / runs/<slug>/video_score.json, or a compact JSON) for the '
                                      'before / after table; a compact copy is written to OUT/before.json')
     a = ap.parse_args()
@@ -291,7 +297,7 @@ def main():
     if before and not (a.before and os.path.abspath(a.before) == os.path.abspath(os.path.join(a.out, 'before.json'))):
         json.dump(before, open(os.path.join(a.out, 'before.json'), 'w'), indent=1, default=float)
     open(os.path.join(a.out, 'SCORES.md'), 'w').write(to_md(rows, os.path.relpath(a.manifest, VS.REPO) if a.manifest.startswith(VS.REPO) else a.manifest,
-                                                         before))
+                                                         before, a.preface))
     print(f'[score_batch] {len(rows)} videos -> {a.out}')
 
 

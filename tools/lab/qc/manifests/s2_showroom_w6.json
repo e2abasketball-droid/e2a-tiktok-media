@@ -251,7 +251,8 @@
      "t1": 1.25,
      "checks": [
       "BLACK_FRAMES",
-      "RT_BLACK"
+      "RT_BLACK",
+      "FLOOR_BAD_FRAMES"
      ],
      "why": "lime-slash stinger wipes in over black between the brand card and the court"
     },
@@ -260,7 +261,8 @@
      "t1": 4.2,
      "checks": [
       "BLACK_FRAMES",
-      "RT_BLACK"
+      "RT_BLACK",
+      "FLOOR_BAD_FRAMES"
      ],
      "why": "lime-slash stinger over black before the end card"
     }
@@ -1337,6 +1339,6 @@
   "group": "session2",
   "kind": "narrated_2d_with_audio",
   "mp4": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/D_audio_styles/STYLES_COMPARISON.mp4",
-  "note": "text cards + 5 REAL voice takes back to back (no court, no play): new kind narrated_2d_with_audio; the 5 takes are raw-level comparison audio, not a -14 LUFS master, so loudness findings are expected and say nothing about a delivered reel"
+  "note": "text cards + 5 REAL voice takes back to back (no court, no play): new kind narrated_2d_with_audio (audio applies in full: measured -14.5 LUFS / TP -1.4 dBFS on the MP4); no play -> tactical / realism HUMAN-PENDING; listening HUMAN"
  }
 ]
