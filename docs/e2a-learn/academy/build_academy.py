@@ -28,10 +28,9 @@ REGISTRY = os.path.join(LEARN, 'E2A_LEARN_REGISTRY.json')
 CHAPTERS = os.path.join(LEARN, 'pilot-resources', 'chapters.json')
 PACKS = os.path.join(LEARN, 'pilot-resources', 'out', 'lessons.json')
 CONCEPTS = os.path.join(LEARN, 'content', 'concepts.json')
-INVENTORY = os.path.join(LEARN, 'inventory', 'inventory.json')
-BANK = os.path.join(LEARN, 'assessments', 'bank.json')
 LOCATIONS = os.path.join(HERE, 'locations.json')
 NEW_JSON = os.path.join(HERE, 'lessons_new.json')
+QUESTIONS = os.path.join(HERE, 'questions_by_lesson.json')
 OUT_ACADEMY = os.path.join(HERE, 'academy.json')
 OUT_CATALOG = os.path.join(HERE, 'catalog.json')
 OUT_EVIDENCE = os.path.join(HERE, 'academy_evidence.json')
@@ -107,9 +106,9 @@ def assemble():
     registry = {e['id']: e for e in load(REGISTRY, [])}
     chapters = load(CHAPTERS, {})
     packs = {l['id']: l for l in (lambda d: d['lessons'] if isinstance(d, dict) else d)(load(PACKS, []))}
-    inv = {v['id']: v for v in (load(INVENTORY, {}) or {}).get('videos', [])}
-    bank = (load(BANK, {}) or {}).get('questions', [])
     locs = load(LOCATIONS, {})
+    inv = {k: v for k, v in locs.items() if isinstance(v, dict)}
+    qmap = (load(QUESTIONS, {}) or {}).get('by_lesson', {})
     lv = lesson_level_map()
     spec_objs = {x['id']: x['objectives'] for x in (load(NEW_JSON, {}) or {}).get('lessons', [])}
 
@@ -190,10 +189,7 @@ def assemble():
     for l in lessons:
         for p in l['prerequisites']:
             needed_by.setdefault(p, []).append(l['id'])
-    qs = {}
-    for q in bank:
-        for lid in q.get('lessons', []):
-            qs.setdefault(lid, []).append(q['id'])
+    qs = qmap
     items = []
     for l in sorted(lessons, key=lambda l: order[l['id']]):
         lid = l['id']
@@ -203,8 +199,7 @@ def assemble():
             chs = [c['title'] for c in chapters.get(lid, []) if not GENERIC_CH.match(c['title'])]
             desc = (' '.join(pack['summary']['principles'][:2]) if pack and pack.get('summary', {}).get('principles')
                     else 'Masterclass: ' + ', '.join(title_case(c) for c in chs[:5]) + '.')
-            video = loc.get('master') or ('%s (current version folder; master file not stored there, see ENTREGA)'
-                                          % loc.get('version_folder')) if loc else 'NOT_RENDERED'
+            video = loc.get('master') or loc.get('version_folder') or 'NOT_RENDERED'
             resources = {'chapters': 'docs/e2a-learn/pilot-resources/chapters.json#%s' % lid}
             if pack:
                 resources['lesson_pack'] = 'docs/e2a-learn/pilot-resources/out/%s.json' % lid
@@ -223,7 +218,12 @@ def assemble():
                       [210, 300], 'language': 'en', 'thumbnail': thumb, 'objectives': l['objectives'],
                       'order': order[lid], 'related': sorted(set(l['prerequisites']) | set(needed_by.get(lid, []))),
                       'resources': resources, 'questions': sorted(qs.get(lid, [])), 'video_location': video,
-                      'current_version': version, 'publication_status': 'UNPUBLISHED',
+                      'current_version': version,
+                      'master_in_project_folder': bool(RE_MASTER.match(lid) and locs.get(lid, {}).get('master')),
+                      'master_note': (None if not RE_MASTER.match(lid) or locs.get(lid, {}).get('master') else
+                                      locs.get(lid, {}).get('inventory_master_location') or
+                                      'master file not in the version folder (see ENTREGA)'),
+                      'publication_status': 'UNPUBLISHED',
                       'access': 'FREE_DEMO' if lid in S.FREE_DEMO else 'MEMBERS',
                       'access_note': 'FREE_DEMO is a PROPOSAL for the owner' if lid in S.FREE_DEMO else None,
                       'status': l['status']})
@@ -400,8 +400,39 @@ def dump(path, obj):
         f.write('\n')
 
 
+def import_inputs(argv):
+    """Snapshot other agents' data into this folder (provenance recorded), so build stays reproducible:
+    --inventory inventory.json (durations, versions, master locations) and --bank bank.json (question ids)."""
+    locs = load(LOCATIONS, {})
+    if '--inventory' in argv:
+        p = argv[argv.index('--inventory') + 1]
+        inv = load(p)
+        for v in inv['videos']:
+            e = locs.setdefault(v['id'], {})
+            e['duration_s'] = v.get('duration_s')
+            e['inventory_version'] = v.get('current_version')
+            e['inventory_master_location'] = v.get('master_location')
+        locs['_inventory_source'] = {'path': 'docs/e2a-learn/inventory/inventory.json (V005 inventory agent)',
+                                     'generated': inv.get('generated')}
+        dump(LOCATIONS, locs)
+    if '--bank' in argv:
+        p = argv[argv.index('--bank') + 1]
+        bank = load(p)
+        by = {}
+        for q in bank['questions']:
+            for lid in q.get('lessons', []):
+                by.setdefault(lid, []).append(q['id'])
+        dump(QUESTIONS, {'schema': 'e2a.learn.questions-by-lesson/v1',
+                         'source': 'docs/e2a-learn/assessments/bank.json (V005 assess agent), %d questions'
+                                   % len(bank['questions']),
+                         'by_lesson': {k: sorted(v) for k, v in sorted(by.items())}})
+
+
 def main(argv):
     cmd = argv[1] if len(argv) > 1 else 'check'
+    if cmd == 'import':
+        import_inputs(argv)
+        cmd = 'build'
     academy, catalog, registry, chapters = assemble()
     concept_ids = all_concept_ids()
     E = validate(academy, catalog, registry, chapters, concept_ids) + lint_new_json()
@@ -409,7 +440,7 @@ def main(argv):
         if E:
             print('\n'.join('ERROR ' + e for e in E))
             raise SystemExit('build refused: %d errors' % len(E))
-        props = argv[argv.index('--props') + 1] if '--props' in argv else '/tmp/learnreg/props_cur'
+        props = argv[argv.index('--props') + 1] if '--props' in argv else ('/tmp/learnreg/props_latest' if os.path.isdir('/tmp/learnreg/props_latest') else '/tmp/learnreg/props_cur')
         if os.path.isdir(props):
             dump(OUT_EVIDENCE, evidence(props, registry))
         dump(OUT_ACADEMY, academy)

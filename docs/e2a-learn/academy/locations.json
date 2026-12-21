@@ -1,588 +1,772 @@
 {
- "E2AL-001": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-001_ATTACK_2-3_ZONE/",
-  "version": "V7",
-  "master": null,
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-001_ATTACK_2-3_ZONE/V7/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-001_ATTACK_2-3_ZONE/E2AL-001_thumbnail_1920x1080.jpg",
-  "entrega": [
-   "/mnt/project-files/E2A_LEARN/E2AL-001_ATTACK_2-3_ZONE/V7/ENTREGA_V7.md"
-  ]
- },
- "E2AL-002": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-002_2-3_ZONE_DEFENSE/",
-  "version": "V6",
-  "master": null,
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-002_2-3_ZONE_DEFENSE/V6/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-002_2-3_ZONE_DEFENSE/E2AL-002_thumbnail_1920x1080.jpg",
-  "entrega": [
-   "/mnt/project-files/E2A_LEARN/E2AL-002_2-3_ZONE_DEFENSE/V6/ENTREGA_V6.md"
-  ]
- },
- "E2AL-003": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-003_SPAIN_PICK_AND_ROLL/",
-  "version": "V4",
-  "master": null,
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-003_SPAIN_PICK_AND_ROLL/V4/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-003_SPAIN_PICK_AND_ROLL/E2AL-003_thumbnail_1920x1080.jpg",
-  "entrega": [
-   "/mnt/project-files/E2A_LEARN/E2AL-003_SPAIN_PICK_AND_ROLL/V4/ENTREGA_V4.md"
-  ]
- },
- "E2AL-004": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-004_PNR_DEFENSIVE_COVERAGES/",
-  "version": "V7",
-  "master": "/mnt/project-files/E2A_LEARN/E2AL-004_PNR_DEFENSIVE_COVERAGES/V7/E2AL-004_Pick-and-Roll-Defensive-Coverages_16x9_1080p_master_V7.mp4",
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-004_PNR_DEFENSIVE_COVERAGES/V7/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-004_PNR_DEFENSIVE_COVERAGES/E2AL-004_thumbnail_1920x1080.jpg",
-  "entrega": [
-   "/mnt/project-files/E2A_LEARN/E2AL-004_PNR_DEFENSIVE_COVERAGES/V7/ENTREGA_V7.md"
-  ]
- },
- "E2AL-005": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-005_DIAMOND_PRESS/",
-  "version": "V5",
-  "master": null,
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-005_DIAMOND_PRESS/V5/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-005_DIAMOND_PRESS/E2AL-005_thumbnail_1920x1080.jpg",
-  "entrega": []
- },
- "E2AL-006": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-006_BREAKING_DIAMOND_PRESS/",
-  "version": "V4",
-  "master": null,
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-006_BREAKING_DIAMOND_PRESS/V4/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-006_BREAKING_DIAMOND_PRESS/E2AL-006_thumbnail_1920x1080.jpg",
-  "entrega": [
-   "/mnt/project-files/E2A_LEARN/E2AL-006_BREAKING_DIAMOND_PRESS/V4/ENTREGA_V4.md"
-  ]
- },
- "E2AL-007": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-007_EUROPEAN_SPACING/",
-  "version": "V4",
-  "master": null,
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-007_EUROPEAN_SPACING/V4/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-007_EUROPEAN_SPACING/E2AL-007_thumbnail_1920x1080.jpg",
-  "entrega": [
-   "/mnt/project-files/E2A_LEARN/E2AL-007_EUROPEAN_SPACING/V4/ENTREGA_V4.md"
-  ]
- },
- "E2AL-008": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-008_ATTACK_3-2_ZONE/",
-  "version": "V4",
-  "master": "/mnt/project-files/E2A_LEARN/E2AL-008_ATTACK_3-2_ZONE/V4/E2AL-008_How-to-Attack-a-3-2-Zone_16x9_1080p_master_V4.mp4",
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-008_ATTACK_3-2_ZONE/V4/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-008_ATTACK_3-2_ZONE/E2AL-008_thumbnail_1920x1080.jpg",
-  "entrega": [
-   "/mnt/project-files/E2A_LEARN/E2AL-008_ATTACK_3-2_ZONE/V4/ENTREGA_V4.md"
-  ]
- },
- "E2AL-009": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-009_HELP_DEFENSE_ROTATIONS/",
-  "version": "V6",
-  "master": "/mnt/project-files/E2A_LEARN/E2AL-009_HELP_DEFENSE_ROTATIONS/V6/E2AL-009_Help-Defense-and-Rotations_16x9_1080p_master_V6.mp4",
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-009_HELP_DEFENSE_ROTATIONS/V6/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-009_HELP_DEFENSE_ROTATIONS/E2AL-009_thumbnail.jpg",
-  "entrega": [
-   "/mnt/project-files/E2A_LEARN/E2AL-009_HELP_DEFENSE_ROTATIONS/V6/ENTREGA_V6.md"
-  ]
- },
- "E2AL-010": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-010_221_PRESS/",
-  "version": "V6",
-  "master": "/mnt/project-files/E2A_LEARN/E2AL-010_221_PRESS/V6/E2AL-010_The-2-2-1-Full-Court-Press_16x9_1080p_master_V6.mp4",
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-010_221_PRESS/V6/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-010_221_PRESS/E2AL-010_thumbnail_1920x1080.jpg",
-  "entrega": [
-   "/mnt/project-files/E2A_LEARN/E2AL-010_221_PRESS/V6/ENTREGA_V6.md"
-  ]
- },
- "E2AL-011": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-011_BREAKING_221_PRESS/",
-  "version": "V4",
-  "master": "/mnt/project-files/E2A_LEARN/E2AL-011_BREAKING_221_PRESS/V4/E2AL-011_breaking-221-press_master_V4.mp4",
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-011_BREAKING_221_PRESS/V4/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-011_BREAKING_221_PRESS/E2AL-011_thumbnail_1920x1080.jpg",
-  "entrega": [
-   "/mnt/project-files/E2A_LEARN/E2AL-011_BREAKING_221_PRESS/V4/ENTREGA_V4.md"
-  ]
- },
- "E2AL-012": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-012_3-2_ZONE_DEFENSE/",
-  "version": "V4",
-  "master": "/mnt/project-files/E2A_LEARN/E2AL-012_3-2_ZONE_DEFENSE/V4/E2AL-012_The-3-2-Zone-Defense_16x9_1080p_master_V4.mp4",
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-012_3-2_ZONE_DEFENSE/V4/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-012_3-2_ZONE_DEFENSE/E2AL-012_thumbnail_1920x1080.jpg",
-  "entrega": [
-   "/mnt/project-files/E2A_LEARN/E2AL-012_3-2_ZONE_DEFENSE/V4/ENTREGA_V4.md"
-  ]
- },
- "E2AL-013": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-013_1-3-1_ZONE_DEFENSE/",
-  "version": "V5",
-  "master": "/mnt/project-files/E2A_LEARN/E2AL-013_1-3-1_ZONE_DEFENSE/V5/E2AL-013_the-1-3-1-zone-defense_master_V5.mp4",
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-013_1-3-1_ZONE_DEFENSE/V5/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-013_1-3-1_ZONE_DEFENSE/E2AL-013_thumbnail_1920x1080.jpg",
-  "entrega": [
-   "/mnt/project-files/E2A_LEARN/E2AL-013_1-3-1_ZONE_DEFENSE/V5/ENTREGA_V5.md"
-  ]
- },
- "E2AL-014": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-014_ATTACK_1-3-1_ZONE/",
-  "version": "V5",
-  "master": "/mnt/project-files/E2A_LEARN/E2AL-014_ATTACK_1-3-1_ZONE/V5/E2AL-014_How-to-Attack-a-1-3-1-Zone_16x9_1080p_master_V5.mp4",
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-014_ATTACK_1-3-1_ZONE/V5/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-014_ATTACK_1-3-1_ZONE/E2AL-014_thumbnail_1920x1080.jpg",
-  "entrega": [
-   "/mnt/project-files/E2A_LEARN/E2AL-014_ATTACK_1-3-1_ZONE/V5/ENTREGA_V5.md"
-  ]
- },
- "E2AL-015": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-015_OFF_BALL_MOVEMENT/",
-  "version": "V3",
-  "master": "/mnt/project-files/E2A_LEARN/E2AL-015_OFF_BALL_MOVEMENT/V3/E2AL-015_The_Art_of_Off-Ball_Movement_V3.mp4",
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-015_OFF_BALL_MOVEMENT/V3/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-015_OFF_BALL_MOVEMENT/E2AL-015_thumbnail_1920x1080.jpg",
-  "entrega": [
-   "/mnt/project-files/E2A_LEARN/E2AL-015_OFF_BALL_MOVEMENT/V3/ENTREGA_V3.md"
-  ]
- },
- "E2AL-016": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-016_CLOSEOUTS_DEFENSIVE_FOOTWORK/",
-  "version": "V2",
-  "master": null,
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-016_CLOSEOUTS_DEFENSIVE_FOOTWORK/V2/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-016_CLOSEOUTS_DEFENSIVE_FOOTWORK/E2AL-016_thumbnail.jpg",
-  "entrega": [
-   "/mnt/project-files/E2A_LEARN/E2AL-016_CLOSEOUTS_DEFENSIVE_FOOTWORK/V2/ENTREGA_V2.md"
-  ]
- },
- "E2AL-017": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-017_READ_AND_REACT/",
-  "version": "V3",
-  "master": "/mnt/project-files/E2A_LEARN/E2AL-017_READ_AND_REACT/V3/E2AL-017_read-and-react_V3.mp4",
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-017_READ_AND_REACT/V3/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-017_READ_AND_REACT/E2AL-017_thumbnail_1920x1080.jpg",
-  "entrega": [
-   "/mnt/project-files/E2A_LEARN/E2AL-017_READ_AND_REACT/V3/ENTREGA_V3.md"
-  ]
- },
- "E2AL-018": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-018_RUN_AND_JUMP_PRESS/",
-  "version": "V3",
-  "master": "/mnt/project-files/E2A_LEARN/E2AL-018_RUN_AND_JUMP_PRESS/V3/E2AL-018_The-Run-and-Jump-Press_16x9_1080p_master_V3.mp4",
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-018_RUN_AND_JUMP_PRESS/V3/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-018_RUN_AND_JUMP_PRESS/E2AL-018_thumbnail_1920x1080.jpg",
-  "entrega": [
-   "/mnt/project-files/E2A_LEARN/E2AL-018_RUN_AND_JUMP_PRESS/V3/ENTREGA_V3.md"
-  ]
- },
- "E2AL-019": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-019_BREAKING_MAN_PRESS/",
-  "version": "V3",
-  "master": "/mnt/project-files/E2A_LEARN/E2AL-019_BREAKING_MAN_PRESS/V3/E2AL-019_Breaking-Man-to-Man-Full-Court-Pressure_16x9_1080p_master_V3.mp4",
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-019_BREAKING_MAN_PRESS/V3/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-019_BREAKING_MAN_PRESS/E2AL-019_thumbnail_1920x1080.jpg",
-  "entrega": [
-   "/mnt/project-files/E2A_LEARN/E2AL-019_BREAKING_MAN_PRESS/V3/ENTREGA_V3.md"
-  ]
- },
- "E2AL-020": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-020_ATTACKING_CLOSEOUTS/",
-  "version": "V3",
-  "master": "/mnt/project-files/E2A_LEARN/E2AL-020_ATTACKING_CLOSEOUTS/V3/E2AL-020_Attacking-Defensive-Closeouts_16x9_1080p_master_V3.mp4",
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-020_ATTACKING_CLOSEOUTS/V3/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-020_ATTACKING_CLOSEOUTS/E2AL-020_thumbnail.jpg",
-  "entrega": [
-   "/mnt/project-files/E2A_LEARN/E2AL-020_ATTACKING_CLOSEOUTS/V3/ENTREGA_V3.md"
-  ]
- },
- "E2AL-021": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-021_HAMMER_ACTION/",
-  "version": "V2",
-  "master": null,
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-021_HAMMER_ACTION/V2/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-021_HAMMER_ACTION/E2AL-021_thumbnail.jpg",
-  "entrega": []
- },
- "E2AL-022": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-022_DEFENDING_OFF_BALL_SCREENS/",
-  "version": "V2",
-  "master": null,
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-022_DEFENDING_OFF_BALL_SCREENS/V2/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-022_DEFENDING_OFF_BALL_SCREENS/E2AL-022_thumbnail.jpg",
-  "entrega": [
-   "/mnt/project-files/E2A_LEARN/E2AL-022_DEFENDING_OFF_BALL_SCREENS/V2/ENTREGA_V2.md"
-  ]
- },
- "E2AL-023": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-023_ATTACK_MATCHUP_ZONE/",
-  "version": "V2",
-  "master": null,
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-023_ATTACK_MATCHUP_ZONE/V2/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-023_ATTACK_MATCHUP_ZONE/E2AL-023_thumbnail.jpg",
-  "entrega": [
-   "/mnt/project-files/E2A_LEARN/E2AL-023_ATTACK_MATCHUP_ZONE/V2/ENTREGA_V2.md"
-  ]
- },
- "E2AL-024": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-024_MATCHUP_ZONE_DEFENSE/",
-  "version": "V2",
-  "master": null,
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-024_MATCHUP_ZONE_DEFENSE/V2/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-024_MATCHUP_ZONE_DEFENSE/E2AL-024_thumbnail.jpg",
-  "entrega": [
-   "/mnt/project-files/E2A_LEARN/E2AL-024_MATCHUP_ZONE_DEFENSE/V2/ENTREGA_V2.md"
-  ]
- },
- "E2AL-025": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-025_122_PRESS/",
-  "version": "V2",
-  "master": null,
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-025_122_PRESS/V2/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-025_122_PRESS/E2AL-025_thumbnail_1920x1080.jpg",
-  "entrega": [
-   "/mnt/project-files/E2A_LEARN/E2AL-025_122_PRESS/V2/ENTREGA_V2.md"
-  ]
- },
- "E2AL-026": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-026_BREAKING_122_PRESS/",
-  "version": "V2",
-  "master": null,
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-026_BREAKING_122_PRESS/V2/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-026_BREAKING_122_PRESS/E2AL-026_thumbnail_1920x1080.jpg",
-  "entrega": []
- },
- "E2AL-027": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-027_FLOPPY_ACTION/",
-  "version": "V2",
-  "master": null,
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-027_FLOPPY_ACTION/V2/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-027_FLOPPY_ACTION/E2AL-027_thumbnail.jpg",
-  "entrega": [
-   "/mnt/project-files/E2A_LEARN/E2AL-027_FLOPPY_ACTION/V2/ENTREGA_V2.md"
-  ]
- },
- "E2AL-028": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-028_POST_DEFENSE_DOUBLE_TEAMS/",
-  "version": "V3",
-  "master": "/mnt/project-files/E2A_LEARN/E2AL-028_POST_DEFENSE_DOUBLE_TEAMS/V3/E2AL-028_Post-Defense-and-Double-Teams_16x9_1080p_master_V3.mp4.part01 (split parts, see JOIN/sha256)",
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-028_POST_DEFENSE_DOUBLE_TEAMS/V3/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-028_POST_DEFENSE_DOUBLE_TEAMS/E2AL-028_thumbnail.jpg",
-  "entrega": [
-   "/mnt/project-files/E2A_LEARN/E2AL-028_POST_DEFENSE_DOUBLE_TEAMS/V3/ENTREGA.md"
-  ]
- },
- "E2AL-029": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-029_SCREENING_AGAINST_ZONE/",
-  "version": "V2",
-  "master": null,
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-029_SCREENING_AGAINST_ZONE/V2/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-029_SCREENING_AGAINST_ZONE/E2AL-029_thumbnail.jpg",
-  "entrega": []
- },
- "E2AL-030": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-030_STAGGER_SCREEN/",
-  "version": "V2",
-  "master": null,
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-030_STAGGER_SCREEN/V2/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-030_STAGGER_SCREEN/E2AL-030_thumbnail.jpg",
-  "entrega": []
- },
- "E2AL-031": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-031_ATTACKING_SWITCHING_DEFENSE/",
-  "version": "V2",
-  "master": null,
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-031_ATTACKING_SWITCHING_DEFENSE/V2/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-031_ATTACKING_SWITCHING_DEFENSE/E2AL-031_thumbnail.jpg",
-  "entrega": [
-   "/mnt/project-files/E2A_LEARN/E2AL-031_ATTACKING_SWITCHING_DEFENSE/V2/ENTREGA_V2.md"
-  ]
- },
- "E2AL-032": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-032_BOX_AND_ONE_DEFENSE/",
-  "version": "V2",
-  "master": null,
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-032_BOX_AND_ONE_DEFENSE/V2/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-032_BOX_AND_ONE_DEFENSE/E2AL-032_thumbnail.jpg",
-  "entrega": [
-   "/mnt/project-files/E2A_LEARN/E2AL-032_BOX_AND_ONE_DEFENSE/V2/ENTREGA_V2.md"
-  ]
- },
- "E2AL-033": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-033_ATTACK_BOX_AND_ONE/",
-  "version": "V2",
-  "master": null,
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-033_ATTACK_BOX_AND_ONE/V2/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-033_ATTACK_BOX_AND_ONE/E2AL-033_thumbnail.jpg",
-  "entrega": [
-   "/mnt/project-files/E2A_LEARN/E2AL-033_ATTACK_BOX_AND_ONE/V2/ENTREGA_V2.md"
-  ]
- },
- "E2AL-034": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-034_SHORT_ROLL/",
-  "version": "V2",
-  "master": null,
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-034_SHORT_ROLL/V2/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-034_SHORT_ROLL/E2AL-034_thumbnail.jpg",
-  "entrega": []
- },
- "E2AL-035": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-035_131_HALF_COURT_TRAP/",
-  "version": "V2",
-  "master": null,
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-035_131_HALF_COURT_TRAP/V2/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-035_131_HALF_COURT_TRAP/E2AL-035_thumbnail_1920x1080.jpg",
-  "entrega": [
-   "/mnt/project-files/E2A_LEARN/E2AL-035_131_HALF_COURT_TRAP/V2/ENTREGA_V2.md"
-  ]
- },
- "E2AL-036": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-036_BREAKING_HALF_COURT_TRAPS/",
-  "version": "V2",
-  "master": null,
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-036_BREAKING_HALF_COURT_TRAPS/V2/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-036_BREAKING_HALF_COURT_TRAPS/E2AL-036_thumbnail_1920x1080.jpg",
-  "entrega": [
-   "/mnt/project-files/E2A_LEARN/E2AL-036_BREAKING_HALF_COURT_TRAPS/V2/ENTREGA_V2.md"
-  ]
- },
- "E2AL-037": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-037_ELEVATOR_SCREEN/",
-  "version": "V2",
-  "master": null,
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-037_ELEVATOR_SCREEN/V2/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-037_ELEVATOR_SCREEN/E2AL-037_thumbnail.jpg",
-  "entrega": [
-   "/mnt/project-files/E2A_LEARN/E2AL-037_ELEVATOR_SCREEN/V2/ENTREGA_V2.md"
-  ]
- },
- "E2AL-038": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-038_TRANSITION_DEFENSE/",
-  "version": "V2",
-  "master": null,
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-038_TRANSITION_DEFENSE/V2/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-038_TRANSITION_DEFENSE/E2AL-038_thumbnail_1920x1080.jpg",
-  "entrega": []
- },
- "E2AL-039": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-039_ZONE_OVERLOAD_OFFENSE/",
-  "version": "V2",
-  "master": null,
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-039_ZONE_OVERLOAD_OFFENSE/V2/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-039_ZONE_OVERLOAD_OFFENSE/E2AL-039_thumbnail.jpg",
-  "entrega": [
-   "/mnt/project-files/E2A_LEARN/E2AL-039_ZONE_OVERLOAD_OFFENSE/V2/ENTREGA_V2.md"
-  ]
- },
- "E2AL-040": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-040_TRIANGLE_AND_TWO_DEFENSE/",
-  "version": "V2",
-  "master": null,
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-040_TRIANGLE_AND_TWO_DEFENSE/V2/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-040_TRIANGLE_AND_TWO_DEFENSE/E2AL-040_thumbnail.jpg",
-  "entrega": [
-   "/mnt/project-files/E2A_LEARN/E2AL-040_TRIANGLE_AND_TWO_DEFENSE/V2/ENTREGA_V2.md"
-  ]
- },
- "E2AL-041": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-041_IVERSON_CUT/",
-  "version": "V2",
-  "master": null,
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-041_IVERSON_CUT/V2/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-041_IVERSON_CUT/E2AL-041_thumbnail.jpg",
-  "entrega": [
-   "/mnt/project-files/E2A_LEARN/E2AL-041_IVERSON_CUT/V2/ENTREGA_V2.md"
-  ]
- },
- "E2AL-042": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-042_ATTACK_TRIANGLE_AND_TWO/",
-  "version": "V2",
-  "master": null,
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-042_ATTACK_TRIANGLE_AND_TWO/V2/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-042_ATTACK_TRIANGLE_AND_TWO/E2AL-042_thumbnail_1920x1080.jpg",
-  "entrega": [
-   "/mnt/project-files/E2A_LEARN/E2AL-042_ATTACK_TRIANGLE_AND_TWO/V2/ENTREGA_V2.md"
-  ]
- },
- "E2AL-043": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-043_122_HALF_COURT_ZONE/",
-  "version": "V2",
-  "master": null,
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-043_122_HALF_COURT_ZONE/V2/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-043_122_HALF_COURT_ZONE/E2AL-043_thumbnail_1920x1080.jpg",
-  "entrega": [
-   "/mnt/project-files/E2A_LEARN/E2AL-043_122_HALF_COURT_ZONE/V2/ENTREGA_V2.md"
-  ]
- },
- "E2AL-044": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-044_DEFENDING_SPAIN_PNR/",
-  "version": "V2",
-  "master": null,
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-044_DEFENDING_SPAIN_PNR/V2/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-044_DEFENDING_SPAIN_PNR/E2AL-044_thumbnail.jpg",
-  "entrega": [
-   "/mnt/project-files/E2A_LEARN/E2AL-044_DEFENDING_SPAIN_PNR/V2/ENTREGA_V2.md"
-  ]
- },
- "E2AL-045": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-045_131_THREE_QUARTER_PRESS/",
-  "version": "V2",
-  "master": null,
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-045_131_THREE_QUARTER_PRESS/V2/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-045_131_THREE_QUARTER_PRESS/E2AL-045_thumbnail_1920x1080.jpg",
-  "entrega": [
-   "/mnt/project-files/E2A_LEARN/E2AL-045_131_THREE_QUARTER_PRESS/V2/ENTREGA_V2.md"
-  ]
- },
- "E2AL-046": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-046_BREAKING_RUN_AND_JUMP_PRESS/",
-  "version": "V2",
-  "master": null,
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-046_BREAKING_RUN_AND_JUMP_PRESS/V2/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-046_BREAKING_RUN_AND_JUMP_PRESS/E2AL-046_thumbnail.jpg",
-  "entrega": [
-   "/mnt/project-files/E2A_LEARN/E2AL-046_BREAKING_RUN_AND_JUMP_PRESS/V2/ENTREGA_V2.md"
-  ]
- },
- "E2AL-047": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-047_DRIBBLE_HANDOFF/",
-  "version": "V2",
-  "master": null,
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-047_DRIBBLE_HANDOFF/V2/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-047_DRIBBLE_HANDOFF/E2AL-047_thumbnail.jpg",
-  "entrega": [
-   "/mnt/project-files/E2A_LEARN/E2AL-047_DRIBBLE_HANDOFF/V2/ENTREGA_V2.md"
-  ]
- },
- "E2AL-048": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-048_DENIAL_AND_TOP_LOCK/",
-  "version": "V2",
-  "master": null,
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-048_DENIAL_AND_TOP_LOCK/V2/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-048_DENIAL_AND_TOP_LOCK/E2AL-048_thumbnail.jpg",
-  "entrega": [
-   "/mnt/project-files/E2A_LEARN/E2AL-048_DENIAL_AND_TOP_LOCK/V2/ENTREGA_V2.md"
-  ]
- },
- "E2AL-049": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-049_BREAKING_131_THREE_QUARTER_PRESS/",
-  "version": "V2",
-  "master": null,
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-049_BREAKING_131_THREE_QUARTER_PRESS/V2/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-049_BREAKING_131_THREE_QUARTER_PRESS/E2AL-049_thumbnail_1920x1080.jpg",
-  "entrega": [
-   "/mnt/project-files/E2A_LEARN/E2AL-049_BREAKING_131_THREE_QUARTER_PRESS/V2/ENTREGA_V2.md"
-  ]
- },
- "E2AL-050": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-050_HORNS_OFFENSE/",
-  "version": "V3",
-  "master": "/mnt/project-files/E2A_LEARN/E2AL-050_HORNS_OFFENSE/V3/E2AL-050_V3_PREVIEW_cambios_3m48-4m20.mp4",
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-050_HORNS_OFFENSE/V3/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-050_HORNS_OFFENSE/E2AL-050_thumbnail.jpg",
-  "entrega": [
-   "/mnt/project-files/E2A_LEARN/E2AL-050_HORNS_OFFENSE/V3/ENTREGA_V3.md"
-  ]
- },
- "E2AL-051": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-051_ATTACK_122_ZONE/",
-  "version": "V3",
-  "master": "/mnt/project-files/E2A_LEARN/E2AL-051_ATTACK_122_ZONE/V3/E2AL-051_How-to-Attack-a-1-2-2-Zone_16x9_1080p_master_V3.mp4",
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-051_ATTACK_122_ZONE/V3/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-051_ATTACK_122_ZONE/E2AL-051_thumbnail_1920x1080.jpg",
-  "entrega": [
-   "/mnt/project-files/E2A_LEARN/E2AL-051_ATTACK_122_ZONE/V3/ENTREGA_V3.md"
-  ]
- },
- "E2AL-052": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-052_DEFENSIVE_REBOUNDING/",
-  "version": "V4",
-  "master": "/mnt/project-files/E2A_LEARN/E2AL-052_DEFENSIVE_REBOUNDING/V4/E2AL-052_Defensive-Rebounding_16x9_1080p_master_V4.mp4.part01 (split parts, see JOIN/sha256)",
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-052_DEFENSIVE_REBOUNDING/V4/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-052_DEFENSIVE_REBOUNDING/E2AL-052_thumbnail.jpg",
-  "entrega": [
-   "/mnt/project-files/E2A_LEARN/E2AL-052_DEFENSIVE_REBOUNDING/V4/ENTREGA_V4.md"
-  ]
- },
- "E2AL-053": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-053_2-3_MATCHUP_ZONE/",
-  "version": "V3",
-  "master": "/mnt/project-files/E2A_LEARN/E2AL-053_2-3_MATCHUP_ZONE/V3/E2AL-053_The-2-3-Matchup-Zone-Defense_16x9_1080p_master_V3.mp4",
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-053_2-3_MATCHUP_ZONE/V3/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-053_2-3_MATCHUP_ZONE/E2AL-053_thumbnail_1920x1080.jpg",
-  "entrega": [
-   "/mnt/project-files/E2A_LEARN/E2AL-053_2-3_MATCHUP_ZONE/V3/ENTREGA_V3.md"
-  ]
- },
- "E2AL-054": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-054_FULL_COURT_MAN_PRESS/",
-  "version": "V3",
-  "master": "/mnt/project-files/E2A_LEARN/E2AL-054_FULL_COURT_MAN_PRESS/V3/E2AL-054_The-Full-Court-Man-to-Man-Press_16x9_1080p_master_V3.mp4",
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-054_FULL_COURT_MAN_PRESS/V3/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-054_FULL_COURT_MAN_PRESS/E2AL-054_thumbnail.jpg",
-  "entrega": [
-   "/mnt/project-files/E2A_LEARN/E2AL-054_FULL_COURT_MAN_PRESS/V3/ENTREGA_V3.md"
-  ]
- },
- "E2AL-055": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-055_PRESS_BREAK_INBOUNDER/",
-  "version": "V4",
-  "master": "/mnt/project-files/E2A_LEARN/E2AL-055_PRESS_BREAK_INBOUNDER/V4/E2AL-055_Press-Break-Using-the-Inbounder_16x9_1080p_master_V4.mp4",
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-055_PRESS_BREAK_INBOUNDER/V4/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-055_PRESS_BREAK_INBOUNDER/E2AL-055_thumbnail_1920x1080.jpg",
-  "entrega": [
-   "/mnt/project-files/E2A_LEARN/E2AL-055_PRESS_BREAK_INBOUNDER/V4/ENTREGA_V4.md"
-  ]
- },
- "E2AL-056": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-056_DEFENDING_DHO/",
-  "version": "V4",
-  "master": "/mnt/project-files/E2A_LEARN/E2AL-056_DEFENDING_DHO/V4/E2AL-056_Defending-the-Dribble-Handoff_16x9_1080p_master_V4.mp4.part01 (split parts, see JOIN/sha256)",
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-056_DEFENDING_DHO/V4/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-056_DEFENDING_DHO/E2AL-056_thumbnail.jpg",
-  "entrega": [
-   "/mnt/project-files/E2A_LEARN/E2AL-056_DEFENDING_DHO/V4/ENTREGA_V4.md"
-  ]
- },
- "E2AL-057": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-057_2-1-2_ZONE_DEFENSE/",
-  "version": "V3",
-  "master": "/mnt/project-files/E2A_LEARN/E2AL-057_2-1-2_ZONE_DEFENSE/V3/E2AL-057_The-2-1-2-Zone-Defense_16x9_1080p_master_V3.mp4",
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-057_2-1-2_ZONE_DEFENSE/V3/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-057_2-1-2_ZONE_DEFENSE/E2AL-057_thumbnail_1920x1080.jpg",
-  "entrega": [
-   "/mnt/project-files/E2A_LEARN/E2AL-057_2-1-2_ZONE_DEFENSE/V3/ENTREGA_V3.md"
-  ]
- },
- "E2AL-058": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-058_212_THREE_QUARTER_PRESS/",
-  "version": "V4",
-  "master": "/mnt/project-files/E2A_LEARN/E2AL-058_212_THREE_QUARTER_PRESS/V4/E2AL-058_The-2-1-2-Three-Quarter-Court-Press_16x9_1080p_master_V4.mp4.part01 (split parts, see JOIN/sha256)",
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-058_212_THREE_QUARTER_PRESS/V4/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-058_212_THREE_QUARTER_PRESS/E2AL-058_thumbnail_1920x1080.jpg",
-  "entrega": [
-   "/mnt/project-files/E2A_LEARN/E2AL-058_212_THREE_QUARTER_PRESS/V4/ENTREGA.md"
-  ]
- },
- "E2AL-059": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-059_PRESS_INTO_HALFCOURT/",
-  "version": "V3",
-  "master": "/mnt/project-files/E2A_LEARN/E2AL-059_PRESS_INTO_HALFCOURT/V3/E2AL-059_The-1-2-1-1-Press-Into-Half-Court-Defense_16x9_1080p_master_V3.mp4",
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-059_PRESS_INTO_HALFCOURT/V3/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-059_PRESS_INTO_HALFCOURT/E2AL-059_thumbnail_1920x1080.jpg",
-  "entrega": [
-   "/mnt/project-files/E2A_LEARN/E2AL-059_PRESS_INTO_HALFCOURT/V3/ENTREGA_V3.md"
-  ]
- },
- "E2AL-060": {
-  "folder": "/mnt/project-files/E2A_LEARN/E2AL-060_SCRAM_SWITCH_MISMATCH_DEFENSE/",
-  "version": "V4",
-  "master": "/mnt/project-files/E2A_LEARN/E2AL-060_SCRAM_SWITCH_MISMATCH_DEFENSE/V4/E2AL-060_The-Scram-Switch-and-Mismatch-Defense_16x9_1080p_master_V4.mp4.part01 (split parts, see JOIN/sha256)",
-  "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-060_SCRAM_SWITCH_MISMATCH_DEFENSE/V4/",
-  "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-060_SCRAM_SWITCH_MISMATCH_DEFENSE/E2AL-060_thumbnail.jpg",
-  "entrega": [
-   "/mnt/project-files/E2A_LEARN/E2AL-060_SCRAM_SWITCH_MISMATCH_DEFENSE/V4/ENTREGA_V4.md"
-  ]
- }
+  "E2AL-001": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-001_ATTACK_2-3_ZONE/",
+    "version": "V7",
+    "master": null,
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-001_ATTACK_2-3_ZONE/V7/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-001_ATTACK_2-3_ZONE/E2AL-001_thumbnail_1920x1080.jpg",
+    "entrega": [
+      "/mnt/project-files/E2A_LEARN/E2AL-001_ATTACK_2-3_ZONE/V7/ENTREGA_V7.md"
+    ],
+    "duration_s": 308.525,
+    "inventory_version": "V7",
+    "inventory_master_location": "NOT_IN_CLOUD: only the owner-PC copy (old e2a-learn-masters repo deleted 20 Dec; new repo empty / LFS budget)"
+  },
+  "E2AL-002": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-002_2-3_ZONE_DEFENSE/",
+    "version": "V6",
+    "master": null,
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-002_2-3_ZONE_DEFENSE/V6/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-002_2-3_ZONE_DEFENSE/E2AL-002_thumbnail_1920x1080.jpg",
+    "entrega": [
+      "/mnt/project-files/E2A_LEARN/E2AL-002_2-3_ZONE_DEFENSE/V6/ENTREGA_V6.md"
+    ],
+    "duration_s": 403.191,
+    "inventory_version": "V6",
+    "inventory_master_location": "NOT_IN_CLOUD: only the owner-PC copy (old e2a-learn-masters repo deleted 20 Dec; new repo empty / LFS budget)"
+  },
+  "E2AL-003": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-003_SPAIN_PICK_AND_ROLL/",
+    "version": "V4",
+    "master": null,
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-003_SPAIN_PICK_AND_ROLL/V4/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-003_SPAIN_PICK_AND_ROLL/E2AL-003_thumbnail_1920x1080.jpg",
+    "entrega": [
+      "/mnt/project-files/E2A_LEARN/E2AL-003_SPAIN_PICK_AND_ROLL/V4/ENTREGA_V4.md"
+    ],
+    "duration_s": 348.373,
+    "inventory_version": "V4",
+    "inventory_master_location": "NOT_IN_CLOUD: only the owner-PC copy (old e2a-learn-masters repo deleted 20 Dec; new repo empty / LFS budget)"
+  },
+  "E2AL-004": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-004_PNR_DEFENSIVE_COVERAGES/",
+    "version": "V7",
+    "master": "/mnt/project-files/E2A_LEARN/E2AL-004_PNR_DEFENSIVE_COVERAGES/V7/E2AL-004_Pick-and-Roll-Defensive-Coverages_16x9_1080p_master_V7.mp4",
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-004_PNR_DEFENSIVE_COVERAGES/V7/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-004_PNR_DEFENSIVE_COVERAGES/E2AL-004_thumbnail_1920x1080.jpg",
+    "entrega": [
+      "/mnt/project-files/E2A_LEARN/E2AL-004_PNR_DEFENSIVE_COVERAGES/V7/ENTREGA_V7.md"
+    ],
+    "duration_s": 464.832,
+    "inventory_version": "V7",
+    "inventory_master_location": "project-folder:E2A_LEARN/E2AL-004_PNR_DEFENSIVE_COVERAGES/V7/E2AL-004_Pick-and-Roll-Defensive-Coverages_16x9_1080p_master_V7.mp4"
+  },
+  "E2AL-005": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-005_DIAMOND_PRESS/",
+    "version": "V5",
+    "master": null,
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-005_DIAMOND_PRESS/V5/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-005_DIAMOND_PRESS/E2AL-005_thumbnail_1920x1080.jpg",
+    "entrega": [],
+    "duration_s": 503.121,
+    "inventory_version": "V5",
+    "inventory_master_location": "NOT_IN_CLOUD: only the owner-PC copy (old e2a-learn-masters repo deleted 20 Dec; new repo empty / LFS budget)"
+  },
+  "E2AL-006": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-006_BREAKING_DIAMOND_PRESS/",
+    "version": "V4",
+    "master": null,
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-006_BREAKING_DIAMOND_PRESS/V4/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-006_BREAKING_DIAMOND_PRESS/E2AL-006_thumbnail_1920x1080.jpg",
+    "entrega": [
+      "/mnt/project-files/E2A_LEARN/E2AL-006_BREAKING_DIAMOND_PRESS/V4/ENTREGA_V4.md"
+    ],
+    "duration_s": 417.752,
+    "inventory_version": "V4",
+    "inventory_master_location": "NOT_IN_CLOUD: only the owner-PC copy (old e2a-learn-masters repo deleted 20 Dec; new repo empty / LFS budget)"
+  },
+  "E2AL-007": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-007_EUROPEAN_SPACING/",
+    "version": "V4",
+    "master": null,
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-007_EUROPEAN_SPACING/V4/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-007_EUROPEAN_SPACING/E2AL-007_thumbnail_1920x1080.jpg",
+    "entrega": [
+      "/mnt/project-files/E2A_LEARN/E2AL-007_EUROPEAN_SPACING/V4/ENTREGA_V4.md"
+    ],
+    "duration_s": 482.87,
+    "inventory_version": "V4",
+    "inventory_master_location": "NOT_IN_CLOUD: only the owner-PC copy (old e2a-learn-masters repo deleted 20 Dec; new repo empty / LFS budget)"
+  },
+  "E2AL-008": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-008_ATTACK_3-2_ZONE/",
+    "version": "V4",
+    "master": "/mnt/project-files/E2A_LEARN/E2AL-008_ATTACK_3-2_ZONE/V4/E2AL-008_How-to-Attack-a-3-2-Zone_16x9_1080p_master_V4.mp4",
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-008_ATTACK_3-2_ZONE/V4/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-008_ATTACK_3-2_ZONE/E2AL-008_thumbnail_1920x1080.jpg",
+    "entrega": [
+      "/mnt/project-files/E2A_LEARN/E2AL-008_ATTACK_3-2_ZONE/V4/ENTREGA_V4.md"
+    ],
+    "duration_s": 469.717,
+    "inventory_version": "V4",
+    "inventory_master_location": "project-folder:E2A_LEARN/E2AL-008_ATTACK_3-2_ZONE/V4/E2AL-008_How-to-Attack-a-3-2-Zone_16x9_1080p_master_V4.mp4"
+  },
+  "E2AL-009": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-009_HELP_DEFENSE_ROTATIONS/",
+    "version": "V6",
+    "master": "/mnt/project-files/E2A_LEARN/E2AL-009_HELP_DEFENSE_ROTATIONS/V6/E2AL-009_Help-Defense-and-Rotations_16x9_1080p_master_V6.mp4",
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-009_HELP_DEFENSE_ROTATIONS/V6/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-009_HELP_DEFENSE_ROTATIONS/E2AL-009_thumbnail.jpg",
+    "entrega": [
+      "/mnt/project-files/E2A_LEARN/E2AL-009_HELP_DEFENSE_ROTATIONS/V6/ENTREGA_V6.md"
+    ],
+    "duration_s": 486.613,
+    "inventory_version": "V6",
+    "inventory_master_location": "project-folder:E2A_LEARN/E2AL-009_HELP_DEFENSE_ROTATIONS/V6/E2AL-009_Help-Defense-and-Rotations_16x9_1080p_master_V6.mp4"
+  },
+  "E2AL-010": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-010_221_PRESS/",
+    "version": "V6",
+    "master": "/mnt/project-files/E2A_LEARN/E2AL-010_221_PRESS/V6/E2AL-010_The-2-2-1-Full-Court-Press_16x9_1080p_master_V6.mp4",
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-010_221_PRESS/V6/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-010_221_PRESS/E2AL-010_thumbnail_1920x1080.jpg",
+    "entrega": [
+      "/mnt/project-files/E2A_LEARN/E2AL-010_221_PRESS/V6/ENTREGA_V6.md"
+    ],
+    "duration_s": 374.869,
+    "inventory_version": "V6",
+    "inventory_master_location": "project-folder:E2A_LEARN/E2AL-010_221_PRESS/V6/E2AL-010_The-2-2-1-Full-Court-Press_16x9_1080p_master_V6.mp4"
+  },
+  "E2AL-011": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-011_BREAKING_221_PRESS/",
+    "version": "V4",
+    "master": "/mnt/project-files/E2A_LEARN/E2AL-011_BREAKING_221_PRESS/V4/E2AL-011_breaking-221-press_master_V4.mp4",
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-011_BREAKING_221_PRESS/V4/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-011_BREAKING_221_PRESS/E2AL-011_thumbnail_1920x1080.jpg",
+    "entrega": [
+      "/mnt/project-files/E2A_LEARN/E2AL-011_BREAKING_221_PRESS/V4/ENTREGA_V4.md"
+    ],
+    "duration_s": 369.856,
+    "inventory_version": "V4",
+    "inventory_master_location": "project-folder:E2A_LEARN/E2AL-011_BREAKING_221_PRESS/V4/E2AL-011_breaking-221-press_master_V4.mp4"
+  },
+  "E2AL-012": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-012_3-2_ZONE_DEFENSE/",
+    "version": "V4",
+    "master": "/mnt/project-files/E2A_LEARN/E2AL-012_3-2_ZONE_DEFENSE/V4/E2AL-012_The-3-2-Zone-Defense_16x9_1080p_master_V4.mp4",
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-012_3-2_ZONE_DEFENSE/V4/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-012_3-2_ZONE_DEFENSE/E2AL-012_thumbnail_1920x1080.jpg",
+    "entrega": [
+      "/mnt/project-files/E2A_LEARN/E2AL-012_3-2_ZONE_DEFENSE/V4/ENTREGA_V4.md"
+    ],
+    "duration_s": 466.176,
+    "inventory_version": "V4",
+    "inventory_master_location": "project-folder:E2A_LEARN/E2AL-012_3-2_ZONE_DEFENSE/V4/E2AL-012_The-3-2-Zone-Defense_16x9_1080p_master_V4.mp4"
+  },
+  "E2AL-013": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-013_1-3-1_ZONE_DEFENSE/",
+    "version": "V5",
+    "master": "/mnt/project-files/E2A_LEARN/E2AL-013_1-3-1_ZONE_DEFENSE/V5/E2AL-013_the-1-3-1-zone-defense_master_V5.mp4",
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-013_1-3-1_ZONE_DEFENSE/V5/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-013_1-3-1_ZONE_DEFENSE/E2AL-013_thumbnail_1920x1080.jpg",
+    "entrega": [
+      "/mnt/project-files/E2A_LEARN/E2AL-013_1-3-1_ZONE_DEFENSE/V5/ENTREGA_V5.md"
+    ],
+    "duration_s": 387.136,
+    "inventory_version": "V5",
+    "inventory_master_location": "project-folder:E2A_LEARN/E2AL-013_1-3-1_ZONE_DEFENSE/V5/E2AL-013_the-1-3-1-zone-defense_master_V5.mp4"
+  },
+  "E2AL-014": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-014_ATTACK_1-3-1_ZONE/",
+    "version": "V5",
+    "master": "/mnt/project-files/E2A_LEARN/E2AL-014_ATTACK_1-3-1_ZONE/V5/E2AL-014_How-to-Attack-a-1-3-1-Zone_16x9_1080p_master_V5.mp4",
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-014_ATTACK_1-3-1_ZONE/V5/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-014_ATTACK_1-3-1_ZONE/E2AL-014_thumbnail_1920x1080.jpg",
+    "entrega": [
+      "/mnt/project-files/E2A_LEARN/E2AL-014_ATTACK_1-3-1_ZONE/V5/ENTREGA_V5.md"
+    ],
+    "duration_s": 409.152,
+    "inventory_version": "V5",
+    "inventory_master_location": "project-folder:E2A_LEARN/E2AL-014_ATTACK_1-3-1_ZONE/V5/E2AL-014_How-to-Attack-a-1-3-1-Zone_16x9_1080p_master_V5.mp4"
+  },
+  "E2AL-015": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-015_OFF_BALL_MOVEMENT/",
+    "version": "V3",
+    "master": "/mnt/project-files/E2A_LEARN/E2AL-015_OFF_BALL_MOVEMENT/V3/E2AL-015_The_Art_of_Off-Ball_Movement_V3.mp4",
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-015_OFF_BALL_MOVEMENT/V3/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-015_OFF_BALL_MOVEMENT/E2AL-015_thumbnail_1920x1080.jpg",
+    "entrega": [
+      "/mnt/project-files/E2A_LEARN/E2AL-015_OFF_BALL_MOVEMENT/V3/ENTREGA_V3.md"
+    ],
+    "duration_s": 431.211,
+    "inventory_version": "V3",
+    "inventory_master_location": "project-folder:E2A_LEARN/E2AL-015_OFF_BALL_MOVEMENT/V3/E2AL-015_The_Art_of_Off-Ball_Movement_V3.mp4"
+  },
+  "E2AL-016": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-016_CLOSEOUTS_DEFENSIVE_FOOTWORK/",
+    "version": "V2",
+    "master": null,
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-016_CLOSEOUTS_DEFENSIVE_FOOTWORK/V2/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-016_CLOSEOUTS_DEFENSIVE_FOOTWORK/E2AL-016_thumbnail.jpg",
+    "entrega": [
+      "/mnt/project-files/E2A_LEARN/E2AL-016_CLOSEOUTS_DEFENSIVE_FOOTWORK/V2/ENTREGA_V2.md"
+    ],
+    "duration_s": 327.122,
+    "inventory_version": "V2",
+    "inventory_master_location": "NOT_IN_CLOUD: only the owner-PC copy (old e2a-learn-masters repo deleted 20 Dec; new repo empty / LFS budget)"
+  },
+  "E2AL-017": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-017_READ_AND_REACT/",
+    "version": "V3",
+    "master": "/mnt/project-files/E2A_LEARN/E2AL-017_READ_AND_REACT/V3/E2AL-017_read-and-react_V3.mp4",
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-017_READ_AND_REACT/V3/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-017_READ_AND_REACT/E2AL-017_thumbnail_1920x1080.jpg",
+    "entrega": [
+      "/mnt/project-files/E2A_LEARN/E2AL-017_READ_AND_REACT/V3/ENTREGA_V3.md"
+    ],
+    "duration_s": 463.168,
+    "inventory_version": "V3",
+    "inventory_master_location": "project-folder:E2A_LEARN/E2AL-017_READ_AND_REACT/V3/E2AL-017_read-and-react_V3.mp4"
+  },
+  "E2AL-018": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-018_RUN_AND_JUMP_PRESS/",
+    "version": "V3",
+    "master": "/mnt/project-files/E2A_LEARN/E2AL-018_RUN_AND_JUMP_PRESS/V3/E2AL-018_The-Run-and-Jump-Press_16x9_1080p_master_V3.mp4",
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-018_RUN_AND_JUMP_PRESS/V3/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-018_RUN_AND_JUMP_PRESS/E2AL-018_thumbnail_1920x1080.jpg",
+    "entrega": [
+      "/mnt/project-files/E2A_LEARN/E2AL-018_RUN_AND_JUMP_PRESS/V3/ENTREGA_V3.md"
+    ],
+    "duration_s": 335.189,
+    "inventory_version": "V3",
+    "inventory_master_location": "project-folder:E2A_LEARN/E2AL-018_RUN_AND_JUMP_PRESS/V3/E2AL-018_The-Run-and-Jump-Press_16x9_1080p_master_V3.mp4"
+  },
+  "E2AL-019": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-019_BREAKING_MAN_PRESS/",
+    "version": "V3",
+    "master": "/mnt/project-files/E2A_LEARN/E2AL-019_BREAKING_MAN_PRESS/V3/E2AL-019_Breaking-Man-to-Man-Full-Court-Pressure_16x9_1080p_master_V3.mp4",
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-019_BREAKING_MAN_PRESS/V3/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-019_BREAKING_MAN_PRESS/E2AL-019_thumbnail_1920x1080.jpg",
+    "entrega": [
+      "/mnt/project-files/E2A_LEARN/E2AL-019_BREAKING_MAN_PRESS/V3/ENTREGA_V3.md"
+    ],
+    "duration_s": 390.101,
+    "inventory_version": "V3",
+    "inventory_master_location": "project-folder:E2A_LEARN/E2AL-019_BREAKING_MAN_PRESS/V3/E2AL-019_Breaking-Man-to-Man-Full-Court-Pressure_16x9_1080p_master_V3.mp4"
+  },
+  "E2AL-020": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-020_ATTACKING_CLOSEOUTS/",
+    "version": "V3",
+    "master": "/mnt/project-files/E2A_LEARN/E2AL-020_ATTACKING_CLOSEOUTS/V3/E2AL-020_Attacking-Defensive-Closeouts_16x9_1080p_master_V3.mp4",
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-020_ATTACKING_CLOSEOUTS/V3/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-020_ATTACKING_CLOSEOUTS/E2AL-020_thumbnail.jpg",
+    "entrega": [
+      "/mnt/project-files/E2A_LEARN/E2AL-020_ATTACKING_CLOSEOUTS/V3/ENTREGA_V3.md"
+    ],
+    "duration_s": 331.819,
+    "inventory_version": "V3",
+    "inventory_master_location": "project-folder:E2A_LEARN/E2AL-020_ATTACKING_CLOSEOUTS/V3/E2AL-020_Attacking-Defensive-Closeouts_16x9_1080p_master_V3.mp4"
+  },
+  "E2AL-021": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-021_HAMMER_ACTION/",
+    "version": "V2",
+    "master": null,
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-021_HAMMER_ACTION/V2/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-021_HAMMER_ACTION/E2AL-021_thumbnail.jpg",
+    "entrega": [],
+    "duration_s": 335.981,
+    "inventory_version": "V2",
+    "inventory_master_location": "NOT_IN_CLOUD: only the owner-PC copy (old e2a-learn-masters repo deleted 20 Dec; new repo empty / LFS budget)"
+  },
+  "E2AL-022": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-022_DEFENDING_OFF_BALL_SCREENS/",
+    "version": "V2",
+    "master": null,
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-022_DEFENDING_OFF_BALL_SCREENS/V2/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-022_DEFENDING_OFF_BALL_SCREENS/E2AL-022_thumbnail.jpg",
+    "entrega": [
+      "/mnt/project-files/E2A_LEARN/E2AL-022_DEFENDING_OFF_BALL_SCREENS/V2/ENTREGA_V2.md"
+    ],
+    "duration_s": 355.832,
+    "inventory_version": "V2",
+    "inventory_master_location": "NOT_IN_CLOUD: only the owner-PC copy (old e2a-learn-masters repo deleted 20 Dec; new repo empty / LFS budget)"
+  },
+  "E2AL-023": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-023_ATTACK_MATCHUP_ZONE/",
+    "version": "V2",
+    "master": null,
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-023_ATTACK_MATCHUP_ZONE/V2/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-023_ATTACK_MATCHUP_ZONE/E2AL-023_thumbnail.jpg",
+    "entrega": [
+      "/mnt/project-files/E2A_LEARN/E2AL-023_ATTACK_MATCHUP_ZONE/V2/ENTREGA_V2.md"
+    ],
+    "duration_s": 359.533,
+    "inventory_version": "V2",
+    "inventory_master_location": "NOT_IN_CLOUD: only the owner-PC copy (old e2a-learn-masters repo deleted 20 Dec; new repo empty / LFS budget)"
+  },
+  "E2AL-024": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-024_MATCHUP_ZONE_DEFENSE/",
+    "version": "V2",
+    "master": null,
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-024_MATCHUP_ZONE_DEFENSE/V2/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-024_MATCHUP_ZONE_DEFENSE/E2AL-024_thumbnail.jpg",
+    "entrega": [
+      "/mnt/project-files/E2A_LEARN/E2AL-024_MATCHUP_ZONE_DEFENSE/V2/ENTREGA_V2.md"
+    ],
+    "duration_s": 362.612,
+    "inventory_version": "V2",
+    "inventory_master_location": "NOT_IN_CLOUD: only the owner-PC copy (old e2a-learn-masters repo deleted 20 Dec; new repo empty / LFS budget)"
+  },
+  "E2AL-025": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-025_122_PRESS/",
+    "version": "V2",
+    "master": null,
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-025_122_PRESS/V2/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-025_122_PRESS/E2AL-025_thumbnail_1920x1080.jpg",
+    "entrega": [
+      "/mnt/project-files/E2A_LEARN/E2AL-025_122_PRESS/V2/ENTREGA_V2.md"
+    ],
+    "duration_s": 351.506,
+    "inventory_version": "V2",
+    "inventory_master_location": "NOT_IN_CLOUD: only the owner-PC copy (old e2a-learn-masters repo deleted 20 Dec; new repo empty / LFS budget)"
+  },
+  "E2AL-026": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-026_BREAKING_122_PRESS/",
+    "version": "V2",
+    "master": null,
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-026_BREAKING_122_PRESS/V2/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-026_BREAKING_122_PRESS/E2AL-026_thumbnail_1920x1080.jpg",
+    "entrega": [],
+    "duration_s": 383.809,
+    "inventory_version": "V2",
+    "inventory_master_location": "NOT_IN_CLOUD: only the owner-PC copy (old e2a-learn-masters repo deleted 20 Dec; new repo empty / LFS budget)"
+  },
+  "E2AL-027": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-027_FLOPPY_ACTION/",
+    "version": "V2",
+    "master": null,
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-027_FLOPPY_ACTION/V2/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-027_FLOPPY_ACTION/E2AL-027_thumbnail.jpg",
+    "entrega": [
+      "/mnt/project-files/E2A_LEARN/E2AL-027_FLOPPY_ACTION/V2/ENTREGA_V2.md"
+    ],
+    "duration_s": 369.583,
+    "inventory_version": "V2",
+    "inventory_master_location": "NOT_IN_CLOUD: only the owner-PC copy (old e2a-learn-masters repo deleted 20 Dec; new repo empty / LFS budget)"
+  },
+  "E2AL-028": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-028_POST_DEFENSE_DOUBLE_TEAMS/",
+    "version": "V3",
+    "master": "/mnt/project-files/E2A_LEARN/E2AL-028_POST_DEFENSE_DOUBLE_TEAMS/V3/E2AL-028_Post-Defense-and-Double-Teams_16x9_1080p_master_V3.mp4.part01 (split parts, see JOIN/sha256)",
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-028_POST_DEFENSE_DOUBLE_TEAMS/V3/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-028_POST_DEFENSE_DOUBLE_TEAMS/E2AL-028_thumbnail.jpg",
+    "entrega": [
+      "/mnt/project-files/E2A_LEARN/E2AL-028_POST_DEFENSE_DOUBLE_TEAMS/V3/ENTREGA.md"
+    ],
+    "duration_s": 358.976,
+    "inventory_version": "V3",
+    "inventory_master_location": "project-folder:E2A_LEARN/E2AL-028_POST_DEFENSE_DOUBLE_TEAMS/V3/ (2 parts, join with cat)"
+  },
+  "E2AL-029": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-029_SCREENING_AGAINST_ZONE/",
+    "version": "V2",
+    "master": null,
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-029_SCREENING_AGAINST_ZONE/V2/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-029_SCREENING_AGAINST_ZONE/E2AL-029_thumbnail.jpg",
+    "entrega": [],
+    "duration_s": 355.84,
+    "inventory_version": "V2",
+    "inventory_master_location": "NOT_IN_CLOUD: only the owner-PC copy (old e2a-learn-masters repo deleted 20 Dec; new repo empty / LFS budget)"
+  },
+  "E2AL-030": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-030_STAGGER_SCREEN/",
+    "version": "V2",
+    "master": null,
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-030_STAGGER_SCREEN/V2/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-030_STAGGER_SCREEN/E2AL-030_thumbnail.jpg",
+    "entrega": [],
+    "duration_s": 418.202,
+    "inventory_version": "V2",
+    "inventory_master_location": "NOT_IN_CLOUD: only the owner-PC copy (old e2a-learn-masters repo deleted 20 Dec; new repo empty / LFS budget)"
+  },
+  "E2AL-031": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-031_ATTACKING_SWITCHING_DEFENSE/",
+    "version": "V2",
+    "master": null,
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-031_ATTACKING_SWITCHING_DEFENSE/V2/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-031_ATTACKING_SWITCHING_DEFENSE/E2AL-031_thumbnail.jpg",
+    "entrega": [
+      "/mnt/project-files/E2A_LEARN/E2AL-031_ATTACKING_SWITCHING_DEFENSE/V2/ENTREGA_V2.md"
+    ],
+    "duration_s": 390.922,
+    "inventory_version": "V2",
+    "inventory_master_location": "NOT_IN_CLOUD: only the owner-PC copy (old e2a-learn-masters repo deleted 20 Dec; new repo empty / LFS budget)"
+  },
+  "E2AL-032": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-032_BOX_AND_ONE_DEFENSE/",
+    "version": "V2",
+    "master": null,
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-032_BOX_AND_ONE_DEFENSE/V2/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-032_BOX_AND_ONE_DEFENSE/E2AL-032_thumbnail.jpg",
+    "entrega": [
+      "/mnt/project-files/E2A_LEARN/E2AL-032_BOX_AND_ONE_DEFENSE/V2/ENTREGA_V2.md"
+    ],
+    "duration_s": 352.64,
+    "inventory_version": "V2",
+    "inventory_master_location": "NOT_IN_CLOUD: only the owner-PC copy (old e2a-learn-masters repo deleted 20 Dec; new repo empty / LFS budget)"
+  },
+  "E2AL-033": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-033_ATTACK_BOX_AND_ONE/",
+    "version": "V2",
+    "master": null,
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-033_ATTACK_BOX_AND_ONE/V2/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-033_ATTACK_BOX_AND_ONE/E2AL-033_thumbnail.jpg",
+    "entrega": [
+      "/mnt/project-files/E2A_LEARN/E2AL-033_ATTACK_BOX_AND_ONE/V2/ENTREGA_V2.md"
+    ],
+    "duration_s": 361.501,
+    "inventory_version": "V2",
+    "inventory_master_location": "NOT_IN_CLOUD: only the owner-PC copy (old e2a-learn-masters repo deleted 20 Dec; new repo empty / LFS budget)"
+  },
+  "E2AL-034": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-034_SHORT_ROLL/",
+    "version": "V2",
+    "master": null,
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-034_SHORT_ROLL/V2/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-034_SHORT_ROLL/E2AL-034_thumbnail.jpg",
+    "entrega": [],
+    "duration_s": 349.322,
+    "inventory_version": "V2",
+    "inventory_master_location": "NOT_IN_CLOUD: only the owner-PC copy (old e2a-learn-masters repo deleted 20 Dec; new repo empty / LFS budget)"
+  },
+  "E2AL-035": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-035_131_HALF_COURT_TRAP/",
+    "version": "V2",
+    "master": null,
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-035_131_HALF_COURT_TRAP/V2/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-035_131_HALF_COURT_TRAP/E2AL-035_thumbnail_1920x1080.jpg",
+    "entrega": [
+      "/mnt/project-files/E2A_LEARN/E2AL-035_131_HALF_COURT_TRAP/V2/ENTREGA_V2.md"
+    ],
+    "duration_s": 360.32,
+    "inventory_version": "V2",
+    "inventory_master_location": "NOT_IN_CLOUD: only the owner-PC copy (old e2a-learn-masters repo deleted 20 Dec; new repo empty / LFS budget)"
+  },
+  "E2AL-036": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-036_BREAKING_HALF_COURT_TRAPS/",
+    "version": "V2",
+    "master": null,
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-036_BREAKING_HALF_COURT_TRAPS/V2/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-036_BREAKING_HALF_COURT_TRAPS/E2AL-036_thumbnail_1920x1080.jpg",
+    "entrega": [
+      "/mnt/project-files/E2A_LEARN/E2AL-036_BREAKING_HALF_COURT_TRAPS/V2/ENTREGA_V2.md"
+    ],
+    "duration_s": 356.715,
+    "inventory_version": "V2",
+    "inventory_master_location": "NOT_IN_CLOUD: only the owner-PC copy (old e2a-learn-masters repo deleted 20 Dec; new repo empty / LFS budget)"
+  },
+  "E2AL-037": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-037_ELEVATOR_SCREEN/",
+    "version": "V2",
+    "master": null,
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-037_ELEVATOR_SCREEN/V2/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-037_ELEVATOR_SCREEN/E2AL-037_thumbnail.jpg",
+    "entrega": [
+      "/mnt/project-files/E2A_LEARN/E2AL-037_ELEVATOR_SCREEN/V2/ENTREGA_V2.md"
+    ],
+    "duration_s": 300.042,
+    "inventory_version": "V2",
+    "inventory_master_location": "NOT_IN_CLOUD: only the owner-PC copy (old e2a-learn-masters repo deleted 20 Dec; new repo empty / LFS budget)"
+  },
+  "E2AL-038": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-038_TRANSITION_DEFENSE/",
+    "version": "V2",
+    "master": null,
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-038_TRANSITION_DEFENSE/V2/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-038_TRANSITION_DEFENSE/E2AL-038_thumbnail_1920x1080.jpg",
+    "entrega": [],
+    "duration_s": 418.886,
+    "inventory_version": "V2",
+    "inventory_master_location": "NOT_IN_CLOUD: only the owner-PC copy (old e2a-learn-masters repo deleted 20 Dec; new repo empty / LFS budget)"
+  },
+  "E2AL-039": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-039_ZONE_OVERLOAD_OFFENSE/",
+    "version": "V2",
+    "master": null,
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-039_ZONE_OVERLOAD_OFFENSE/V2/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-039_ZONE_OVERLOAD_OFFENSE/E2AL-039_thumbnail.jpg",
+    "entrega": [
+      "/mnt/project-files/E2A_LEARN/E2AL-039_ZONE_OVERLOAD_OFFENSE/V2/ENTREGA_V2.md"
+    ],
+    "duration_s": 361.97,
+    "inventory_version": "V2",
+    "inventory_master_location": "NOT_IN_CLOUD: only the owner-PC copy (old e2a-learn-masters repo deleted 20 Dec; new repo empty / LFS budget)"
+  },
+  "E2AL-040": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-040_TRIANGLE_AND_TWO_DEFENSE/",
+    "version": "V2",
+    "master": null,
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-040_TRIANGLE_AND_TWO_DEFENSE/V2/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-040_TRIANGLE_AND_TWO_DEFENSE/E2AL-040_thumbnail.jpg",
+    "entrega": [
+      "/mnt/project-files/E2A_LEARN/E2AL-040_TRIANGLE_AND_TWO_DEFENSE/V2/ENTREGA_V2.md"
+    ],
+    "duration_s": 358.933,
+    "inventory_version": "V2",
+    "inventory_master_location": "NOT_IN_CLOUD: only the owner-PC copy (old e2a-learn-masters repo deleted 20 Dec; new repo empty / LFS budget)"
+  },
+  "E2AL-041": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-041_IVERSON_CUT/",
+    "version": "V2",
+    "master": null,
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-041_IVERSON_CUT/V2/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-041_IVERSON_CUT/E2AL-041_thumbnail.jpg",
+    "entrega": [
+      "/mnt/project-files/E2A_LEARN/E2AL-041_IVERSON_CUT/V2/ENTREGA_V2.md"
+    ],
+    "duration_s": 355.931,
+    "inventory_version": "V2",
+    "inventory_master_location": "NOT_IN_CLOUD: only the owner-PC copy (old e2a-learn-masters repo deleted 20 Dec; new repo empty / LFS budget)"
+  },
+  "E2AL-042": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-042_ATTACK_TRIANGLE_AND_TWO/",
+    "version": "V2",
+    "master": null,
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-042_ATTACK_TRIANGLE_AND_TWO/V2/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-042_ATTACK_TRIANGLE_AND_TWO/E2AL-042_thumbnail_1920x1080.jpg",
+    "entrega": [
+      "/mnt/project-files/E2A_LEARN/E2AL-042_ATTACK_TRIANGLE_AND_TWO/V2/ENTREGA_V2.md"
+    ],
+    "duration_s": 338.482,
+    "inventory_version": "V2",
+    "inventory_master_location": "NOT_IN_CLOUD: only the owner-PC copy (old e2a-learn-masters repo deleted 20 Dec; new repo empty / LFS budget)"
+  },
+  "E2AL-043": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-043_122_HALF_COURT_ZONE/",
+    "version": "V2",
+    "master": null,
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-043_122_HALF_COURT_ZONE/V2/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-043_122_HALF_COURT_ZONE/E2AL-043_thumbnail_1920x1080.jpg",
+    "entrega": [
+      "/mnt/project-files/E2A_LEARN/E2AL-043_122_HALF_COURT_ZONE/V2/ENTREGA_V2.md"
+    ],
+    "duration_s": 360.289,
+    "inventory_version": "V2",
+    "inventory_master_location": "NOT_IN_CLOUD: only the owner-PC copy (old e2a-learn-masters repo deleted 20 Dec; new repo empty / LFS budget)"
+  },
+  "E2AL-044": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-044_DEFENDING_SPAIN_PNR/",
+    "version": "V2",
+    "master": null,
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-044_DEFENDING_SPAIN_PNR/V2/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-044_DEFENDING_SPAIN_PNR/E2AL-044_thumbnail.jpg",
+    "entrega": [
+      "/mnt/project-files/E2A_LEARN/E2AL-044_DEFENDING_SPAIN_PNR/V2/ENTREGA_V2.md"
+    ],
+    "duration_s": 405.982,
+    "inventory_version": "V2",
+    "inventory_master_location": "NOT_IN_CLOUD: only the owner-PC copy (old e2a-learn-masters repo deleted 20 Dec; new repo empty / LFS budget)"
+  },
+  "E2AL-045": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-045_131_THREE_QUARTER_PRESS/",
+    "version": "V2",
+    "master": null,
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-045_131_THREE_QUARTER_PRESS/V2/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-045_131_THREE_QUARTER_PRESS/E2AL-045_thumbnail_1920x1080.jpg",
+    "entrega": [
+      "/mnt/project-files/E2A_LEARN/E2AL-045_131_THREE_QUARTER_PRESS/V2/ENTREGA_V2.md"
+    ],
+    "duration_s": 357.454,
+    "inventory_version": "V2",
+    "inventory_master_location": "NOT_IN_CLOUD: only the owner-PC copy (old e2a-learn-masters repo deleted 20 Dec; new repo empty / LFS budget)"
+  },
+  "E2AL-046": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-046_BREAKING_RUN_AND_JUMP_PRESS/",
+    "version": "V2",
+    "master": null,
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-046_BREAKING_RUN_AND_JUMP_PRESS/V2/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-046_BREAKING_RUN_AND_JUMP_PRESS/E2AL-046_thumbnail.jpg",
+    "entrega": [
+      "/mnt/project-files/E2A_LEARN/E2AL-046_BREAKING_RUN_AND_JUMP_PRESS/V2/ENTREGA_V2.md"
+    ],
+    "duration_s": 357.721,
+    "inventory_version": "V2",
+    "inventory_master_location": "NOT_IN_CLOUD: only the owner-PC copy (old e2a-learn-masters repo deleted 20 Dec; new repo empty / LFS budget)"
+  },
+  "E2AL-047": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-047_DRIBBLE_HANDOFF/",
+    "version": "V2",
+    "master": null,
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-047_DRIBBLE_HANDOFF/V2/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-047_DRIBBLE_HANDOFF/E2AL-047_thumbnail.jpg",
+    "entrega": [
+      "/mnt/project-files/E2A_LEARN/E2AL-047_DRIBBLE_HANDOFF/V2/ENTREGA_V2.md"
+    ],
+    "duration_s": 410.672,
+    "inventory_version": "V2",
+    "inventory_master_location": "NOT_IN_CLOUD: only the owner-PC copy (old e2a-learn-masters repo deleted 20 Dec; new repo empty / LFS budget)"
+  },
+  "E2AL-048": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-048_DENIAL_AND_TOP_LOCK/",
+    "version": "V2",
+    "master": null,
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-048_DENIAL_AND_TOP_LOCK/V2/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-048_DENIAL_AND_TOP_LOCK/E2AL-048_thumbnail.jpg",
+    "entrega": [
+      "/mnt/project-files/E2A_LEARN/E2AL-048_DENIAL_AND_TOP_LOCK/V2/ENTREGA_V2.md"
+    ],
+    "duration_s": 357.322,
+    "inventory_version": "V2",
+    "inventory_master_location": "NOT_IN_CLOUD: only the owner-PC copy (old e2a-learn-masters repo deleted 20 Dec; new repo empty / LFS budget)"
+  },
+  "E2AL-049": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-049_BREAKING_131_THREE_QUARTER_PRESS/",
+    "version": "V2",
+    "master": null,
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-049_BREAKING_131_THREE_QUARTER_PRESS/V2/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-049_BREAKING_131_THREE_QUARTER_PRESS/E2AL-049_thumbnail_1920x1080.jpg",
+    "entrega": [
+      "/mnt/project-files/E2A_LEARN/E2AL-049_BREAKING_131_THREE_QUARTER_PRESS/V2/ENTREGA_V2.md"
+    ],
+    "duration_s": 359.795,
+    "inventory_version": "V2",
+    "inventory_master_location": "NOT_IN_CLOUD: only the owner-PC copy (old e2a-learn-masters repo deleted 20 Dec; new repo empty / LFS budget)"
+  },
+  "E2AL-050": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-050_HORNS_OFFENSE/",
+    "version": "V3",
+    "master": "/mnt/project-files/E2A_LEARN/E2AL-050_HORNS_OFFENSE/V3/E2AL-050_V3_PREVIEW_cambios_3m48-4m20.mp4",
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-050_HORNS_OFFENSE/V3/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-050_HORNS_OFFENSE/E2AL-050_thumbnail.jpg",
+    "entrega": [
+      "/mnt/project-files/E2A_LEARN/E2AL-050_HORNS_OFFENSE/V3/ENTREGA_V3.md"
+    ],
+    "duration_s": 407.787,
+    "inventory_version": "V3",
+    "inventory_master_location": "project-folder:E2A_LEARN/E2AL-050_HORNS_OFFENSE/V3/ (2 parts, join with cat)"
+  },
+  "E2AL-051": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-051_ATTACK_122_ZONE/",
+    "version": "V3",
+    "master": "/mnt/project-files/E2A_LEARN/E2AL-051_ATTACK_122_ZONE/V3/E2AL-051_How-to-Attack-a-1-2-2-Zone_16x9_1080p_master_V3.mp4",
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-051_ATTACK_122_ZONE/V3/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-051_ATTACK_122_ZONE/E2AL-051_thumbnail_1920x1080.jpg",
+    "entrega": [
+      "/mnt/project-files/E2A_LEARN/E2AL-051_ATTACK_122_ZONE/V3/ENTREGA_V3.md"
+    ],
+    "duration_s": 339.605,
+    "inventory_version": "V3",
+    "inventory_master_location": "project-folder:E2A_LEARN/E2AL-051_ATTACK_122_ZONE/V3/E2AL-051_How-to-Attack-a-1-2-2-Zone_16x9_1080p_master_V3.mp4"
+  },
+  "E2AL-052": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-052_DEFENSIVE_REBOUNDING/",
+    "version": "V4",
+    "master": "/mnt/project-files/E2A_LEARN/E2AL-052_DEFENSIVE_REBOUNDING/V4/E2AL-052_Defensive-Rebounding_16x9_1080p_master_V4.mp4.part01 (split parts, see JOIN/sha256)",
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-052_DEFENSIVE_REBOUNDING/V4/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-052_DEFENSIVE_REBOUNDING/E2AL-052_thumbnail.jpg",
+    "entrega": [
+      "/mnt/project-files/E2A_LEARN/E2AL-052_DEFENSIVE_REBOUNDING/V4/ENTREGA_V4.md"
+    ],
+    "duration_s": 359.701,
+    "inventory_version": "V4",
+    "inventory_master_location": "project-folder:E2A_LEARN/E2AL-052_DEFENSIVE_REBOUNDING/V4/ (3 parts, join with cat)"
+  },
+  "E2AL-053": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-053_2-3_MATCHUP_ZONE/",
+    "version": "V3",
+    "master": "/mnt/project-files/E2A_LEARN/E2AL-053_2-3_MATCHUP_ZONE/V3/E2AL-053_The-2-3-Matchup-Zone-Defense_16x9_1080p_master_V3.mp4",
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-053_2-3_MATCHUP_ZONE/V3/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-053_2-3_MATCHUP_ZONE/E2AL-053_thumbnail_1920x1080.jpg",
+    "entrega": [
+      "/mnt/project-files/E2A_LEARN/E2AL-053_2-3_MATCHUP_ZONE/V3/ENTREGA_V3.md"
+    ],
+    "duration_s": 442.283,
+    "inventory_version": "V3",
+    "inventory_master_location": "project-folder:E2A_LEARN/E2AL-053_2-3_MATCHUP_ZONE/V3/E2AL-053_The-2-3-Matchup-Zone-Defense_16x9_1080p_master_V3.mp4"
+  },
+  "E2AL-054": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-054_FULL_COURT_MAN_PRESS/",
+    "version": "V3",
+    "master": "/mnt/project-files/E2A_LEARN/E2AL-054_FULL_COURT_MAN_PRESS/V3/E2AL-054_The-Full-Court-Man-to-Man-Press_16x9_1080p_master_V3.mp4",
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-054_FULL_COURT_MAN_PRESS/V3/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-054_FULL_COURT_MAN_PRESS/E2AL-054_thumbnail.jpg",
+    "entrega": [
+      "/mnt/project-files/E2A_LEARN/E2AL-054_FULL_COURT_MAN_PRESS/V3/ENTREGA_V3.md"
+    ],
+    "duration_s": 360.0,
+    "inventory_version": "V3",
+    "inventory_master_location": "project-folder:E2A_LEARN/E2AL-054_FULL_COURT_MAN_PRESS/V3/E2AL-054_The-Full-Court-Man-to-Man-Press_16x9_1080p_master_V3.mp4"
+  },
+  "E2AL-055": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-055_PRESS_BREAK_INBOUNDER/",
+    "version": "V4",
+    "master": "/mnt/project-files/E2A_LEARN/E2AL-055_PRESS_BREAK_INBOUNDER/V4/E2AL-055_Press-Break-Using-the-Inbounder_16x9_1080p_master_V4.mp4",
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-055_PRESS_BREAK_INBOUNDER/V4/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-055_PRESS_BREAK_INBOUNDER/E2AL-055_thumbnail_1920x1080.jpg",
+    "entrega": [
+      "/mnt/project-files/E2A_LEARN/E2AL-055_PRESS_BREAK_INBOUNDER/V4/ENTREGA_V4.md"
+    ],
+    "duration_s": 356.373,
+    "inventory_version": "V4",
+    "inventory_master_location": "project-folder:E2A_LEARN/E2AL-055_PRESS_BREAK_INBOUNDER/V4/E2AL-055_Press-Break-Using-the-Inbounder_16x9_1080p_master_V4.mp4"
+  },
+  "E2AL-056": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-056_DEFENDING_DHO/",
+    "version": "V4",
+    "master": "/mnt/project-files/E2A_LEARN/E2AL-056_DEFENDING_DHO/V4/E2AL-056_Defending-the-Dribble-Handoff_16x9_1080p_master_V4.mp4.part01 (split parts, see JOIN/sha256)",
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-056_DEFENDING_DHO/V4/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-056_DEFENDING_DHO/E2AL-056_thumbnail.jpg",
+    "entrega": [
+      "/mnt/project-files/E2A_LEARN/E2AL-056_DEFENDING_DHO/V4/ENTREGA_V4.md"
+    ],
+    "duration_s": 360.128,
+    "inventory_version": "V4",
+    "inventory_master_location": "project-folder:E2A_LEARN/E2AL-056_DEFENDING_DHO/V4/ (3 parts, join with cat)"
+  },
+  "E2AL-057": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-057_2-1-2_ZONE_DEFENSE/",
+    "version": "V3",
+    "master": "/mnt/project-files/E2A_LEARN/E2AL-057_2-1-2_ZONE_DEFENSE/V3/E2AL-057_The-2-1-2-Zone-Defense_16x9_1080p_master_V3.mp4",
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-057_2-1-2_ZONE_DEFENSE/V3/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-057_2-1-2_ZONE_DEFENSE/E2AL-057_thumbnail_1920x1080.jpg",
+    "entrega": [
+      "/mnt/project-files/E2A_LEARN/E2AL-057_2-1-2_ZONE_DEFENSE/V3/ENTREGA_V3.md"
+    ],
+    "duration_s": 359.68,
+    "inventory_version": "V3",
+    "inventory_master_location": "project-folder:E2A_LEARN/E2AL-057_2-1-2_ZONE_DEFENSE/V3/E2AL-057_The-2-1-2-Zone-Defense_16x9_1080p_master_V3.mp4"
+  },
+  "E2AL-058": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-058_212_THREE_QUARTER_PRESS/",
+    "version": "V4",
+    "master": "/mnt/project-files/E2A_LEARN/E2AL-058_212_THREE_QUARTER_PRESS/V4/E2AL-058_The-2-1-2-Three-Quarter-Court-Press_16x9_1080p_master_V4.mp4.part01 (split parts, see JOIN/sha256)",
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-058_212_THREE_QUARTER_PRESS/V4/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-058_212_THREE_QUARTER_PRESS/E2AL-058_thumbnail_1920x1080.jpg",
+    "entrega": [
+      "/mnt/project-files/E2A_LEARN/E2AL-058_212_THREE_QUARTER_PRESS/V4/ENTREGA.md"
+    ],
+    "duration_s": 359.616,
+    "inventory_version": "V4",
+    "inventory_master_location": "project-folder:E2A_LEARN/E2AL-058_212_THREE_QUARTER_PRESS/V4/ (3 parts, join with cat)"
+  },
+  "E2AL-059": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-059_PRESS_INTO_HALFCOURT/",
+    "version": "V3",
+    "master": "/mnt/project-files/E2A_LEARN/E2AL-059_PRESS_INTO_HALFCOURT/V3/E2AL-059_The-1-2-1-1-Press-Into-Half-Court-Defense_16x9_1080p_master_V3.mp4",
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-059_PRESS_INTO_HALFCOURT/V3/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-059_PRESS_INTO_HALFCOURT/E2AL-059_thumbnail_1920x1080.jpg",
+    "entrega": [
+      "/mnt/project-files/E2A_LEARN/E2AL-059_PRESS_INTO_HALFCOURT/V3/ENTREGA_V3.md"
+    ],
+    "duration_s": 359.509,
+    "inventory_version": "V3",
+    "inventory_master_location": "project-folder:E2A_LEARN/E2AL-059_PRESS_INTO_HALFCOURT/V3/E2AL-059_The-1-2-1-1-Press-Into-Half-Court-Defense_16x9_1080p_master_V3.mp4"
+  },
+  "E2AL-060": {
+    "folder": "/mnt/project-files/E2A_LEARN/E2AL-060_SCRAM_SWITCH_MISMATCH_DEFENSE/",
+    "version": "V4",
+    "master": "/mnt/project-files/E2A_LEARN/E2AL-060_SCRAM_SWITCH_MISMATCH_DEFENSE/V4/E2AL-060_The-Scram-Switch-and-Mismatch-Defense_16x9_1080p_master_V4.mp4.part01 (split parts, see JOIN/sha256)",
+    "version_folder": "/mnt/project-files/E2A_LEARN/E2AL-060_SCRAM_SWITCH_MISMATCH_DEFENSE/V4/",
+    "thumbnail": "/mnt/project-files/E2A_LEARN/E2AL-060_SCRAM_SWITCH_MISMATCH_DEFENSE/E2AL-060_thumbnail.jpg",
+    "entrega": [
+      "/mnt/project-files/E2A_LEARN/E2AL-060_SCRAM_SWITCH_MISMATCH_DEFENSE/V4/ENTREGA_V4.md"
+    ],
+    "duration_s": 439.531,
+    "inventory_version": "V4",
+    "inventory_master_location": "project-folder:E2A_LEARN/E2AL-060_SCRAM_SWITCH_MISMATCH_DEFENSE/V4/ (4 parts, join with cat)"
+  },
+  "_inventory_source": {
+    "path": "docs/e2a-learn/inventory/inventory.json (V005 inventory agent)",
+    "generated": "2026-12-21T14:55:57Z"
+  }
 }

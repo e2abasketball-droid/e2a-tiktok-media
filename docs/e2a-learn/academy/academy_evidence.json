@@ -1,7 +1,7 @@
 {
   "schema": "e2a.learn.academy-evidence/v1",
   "source": "term counts in episode.words of the master props (narration text); chapters.json titles",
-  "props_dir": "/tmp/learnreg/props_cur",
+  "props_dir": "/tmp/learnreg/props_latest",
   "episodes": {
     "E2AL-001": {
       "words": 693,
@@ -112,32 +112,33 @@
       }
     },
     "E2AL-008": {
-      "words": 843,
+      "words": 1095,
       "version": "V3",
       "terms": {
         "help": 1,
-        "rotation": 5,
+        "rotation": 6,
         "closeout": 3,
-        "zone": 5,
+        "zone": 6,
+        "screen": 3,
         "extra-pass": 1,
-        "high-post": 1,
+        "high-post": 6,
         "short-corner": 7,
         "overload": 3,
         "hedge-show": 1,
         "denial": 1,
         "advantage": 1,
-        "post": 9
+        "post": 14
       }
     },
     "E2AL-009": {
-      "words": 878,
+      "words": 1029,
       "version": "V5",
       "terms": {
         "pick-and-roll": 2,
-        "help": 22,
-        "rotation": 11,
-        "closeout": 5,
-        "low-man": 12,
+        "help": 20,
+        "rotation": 10,
+        "closeout": 3,
+        "low-man": 25,
         "spacing": 1,
         "extra-pass": 1,
         "denial": 1
@@ -155,7 +156,7 @@
       }
     },
     "E2AL-011": {
-      "words": 784,
+      "words": 810,
       "version": "V3",
       "terms": {
         "trap": 11,
@@ -164,10 +165,10 @@
       }
     },
     "E2AL-012": {
-      "words": 802,
+      "words": 807,
       "version": "V3",
       "terms": {
-        "help": 1,
+        "help": 3,
         "rotation": 6,
         "closeout": 3,
         "zone": 3,
@@ -179,10 +180,12 @@
       }
     },
     "E2AL-013": {
-      "words": 801,
+      "words": 858,
       "version": "V4",
       "terms": {
+        "help": 2,
         "rotation": 2,
+        "closeout": 1,
         "zone": 4,
         "trap": 13,
         "high-post": 3,
@@ -193,7 +196,7 @@
       }
     },
     "E2AL-014": {
-      "words": 765,
+      "words": 819,
       "version": "V4",
       "terms": {
         "help": 2,
@@ -202,18 +205,18 @@
         "zone": 9,
         "trap": 10,
         "spacing": 2,
-        "high-post": 6,
+        "high-post": 9,
         "short-corner": 6,
         "denial": 1,
         "advantage": 1,
-        "post": 6
+        "post": 9
       }
     },
     "E2AL-015": {
-      "words": 768,
+      "words": 823,
       "version": "V2",
       "terms": {
-        "help": 8,
+        "help": 10,
         "spacing": 3,
         "backdoor": 3,
         "hedge-show": 1,
@@ -233,13 +236,14 @@
       }
     },
     "E2AL-017": {
-      "words": 778,
+      "words": 888,
       "version": "V2",
       "terms": {
         "help": 7,
         "rotation": 2,
         "closeout": 1,
-        "spacing": 3,
+        "screen": 5,
+        "spacing": 4,
         "backdoor": 2,
         "drive-and-kick": 1,
         "extra-pass": 3,
@@ -261,7 +265,7 @@
       }
     },
     "E2AL-019": {
-      "words": 799,
+      "words": 884,
       "version": "V2",
       "terms": {
         "help": 1,
@@ -276,10 +280,10 @@
       }
     },
     "E2AL-020": {
-      "words": 691,
+      "words": 699,
       "version": "V2",
       "terms": {
-        "help": 10,
+        "help": 11,
         "rotation": 3,
         "closeout": 7,
         "extra-pass": 3,
@@ -739,7 +743,7 @@
       }
     },
     "E2AL-051": {
-      "words": 896,
+      "words": 902,
       "version": "V2",
       "terms": {
         "rotation": 4,
@@ -749,7 +753,7 @@
         "high-post": 7,
         "short-corner": 6,
         "overload": 1,
-        "post": 15
+        "post": 14
       }
     },
     "E2AL-052": {
@@ -766,14 +770,15 @@
       }
     },
     "E2AL-053": {
-      "words": 800,
+      "words": 926,
       "version": "V2",
       "terms": {
         "pick-and-roll": 4,
+        "help": 1,
         "rotation": 2,
         "zone": 2,
         "screen": 16,
-        "switch": 4,
+        "switch": 5,
         "high-post": 4,
         "overload": 1,
         "hedge-show": 2,
@@ -828,7 +833,7 @@
       }
     },
     "E2AL-057": {
-      "words": 797,
+      "words": 798,
       "version": "V2",
       "terms": {
         "help": 6,
@@ -868,19 +873,19 @@
       }
     },
     "E2AL-060": {
-      "words": 762,
+      "words": 833,
       "version": "V2",
       "terms": {
         "pick-and-roll": 3,
-        "help": 9,
-        "rotation": 4,
+        "help": 10,
+        "rotation": 5,
         "closeout": 1,
         "screen": 5,
         "low-man": 2,
-        "switch": 13,
+        "switch": 14,
         "backdoor": 2,
         "extra-pass": 2,
-        "mismatch": 9,
+        "mismatch": 10,
         "denial": 1,
         "advantage": 1,
         "post": 11
