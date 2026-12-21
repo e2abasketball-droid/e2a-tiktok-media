@@ -68,4 +68,12 @@ Short captions per video: 055 9, 058 9, 056 6, 007 5, 054 3, 060 3, 052 2, 004 1
 
 ## Rendered candidates
 
-See the end of this file (filled after the renders) and `SYS7_RENDERS.md`.
+Rendered for the 3 videos with the most short captions (055, 058, 056) with `master_splice.py` (changed GOPs only, `--bundle`, chunk 225, concurrency 2, under `flock /tmp/e2a_render.lock`). Source reproducibility was checked first (stills of unchanged frames from the original props vs the master: PSNR 35.9 / 35.9 / 37.7 dB, visually identical). Each candidate keeps the base audio bit for bit. Status of all three: **PRODUCTION_CANDIDATE / PENDING_HUMAN_REVIEW** (the wordings are editorial; coach must confirm rule accuracy, e.g. 055 throw-in texts).
+
+| Video | Base → candidate | Captions changed | splice verify | Outside windows different | Loudness (unchanged) | Folder |
+|---|---|---|---|---|---|---|
+| E2AL-055 | V4 → V5 | 9 | ok (10688 = 10688 frames, audio identical) | 0 / 8376 | −14.9 LUFS / −2.8 dBTP | `E2AL-055_PRESS_BREAK_INBOUNDER/V5` |
+| E2AL-056 | V4 → V5 | 6 | ok (10803 = 10803, audio identical) | 0 / 9022 | −14.6 / −2.5 | `E2AL-056_DEFENDING_DHO/V5` (keeps the V4 intro dropouts: owner listen C-056-2 pending) |
+| E2AL-058 | V5 (V005 audio fix) → V6 | 9 | ok (10788 = 10788, audio identical) | 0 / 8577 | −15.0 / −2.2 | `E2AL-058_212_THREE_QUARTER_PRESS/V6` |
+
+Each folder: master in .partNN + `.sha256` + `JOIN_PARTS.txt`, `ENTREGA_V<n>.md`, render props, `qc/` before/after stills per caption, `splice_verify.json`, `evidence_v005.json`. The other videos (007, 054, 060, 052, 004, 008) are proposals only.
