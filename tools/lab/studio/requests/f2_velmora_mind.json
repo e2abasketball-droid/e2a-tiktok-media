@@ -1,0 +1,6 @@
+{"schema": "e2a.lab.client_request/v1", "request_id": "f2-velmora-mind-01",
+ "concept": "Inside the player's mind: the flare screen read, step by step",
+ "note": "FICTIONAL demo request (Velmora Basketball Club does not exist). Nobody was contacted.",
+ "club": {"brand_json": "template/src/lab/brands/DEMO_S5_VELMORA.json"},
+ "input": {"text": "Put my players inside the handler's head on our flare action: what are the two looks before the pass?", "idea": "play:lab-s2-flare-v33c"},
+ "format": "mind"}

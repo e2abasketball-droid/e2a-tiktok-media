@@ -14,6 +14,10 @@ QC (exit 2 on ERROR): contrast of every text/overlay pair, accent distinguishabl
 the red family (red = defensive errors only), no colour of the skin within RGB distance 24 of the E2A palette (navy/gold/
 deep gold/navy deep + legacy theme navy/gold), no "E2A" left in on-screen text, disclaimer present, demo brands only.
 `leak_ratio(image)` measures E2A-palette pixels in rendered frames (used by client_flow.py on the real MP4).
+format2skin (2026-12-21): the 3D formats (mind | detail | euro, composition Format2) are white-labelled too: whitelabel() dispatches
+to whitelabel_format2() -> Format2 props + `skin` (F2Skin in template/src/lab/formats2/Format2.tsx: palette, fonts, mg2 overlay
+tokens, club mark, name lower third, crest on the end card, disclaimer on every frame incl. the clean twin). The 3D PLATES keep the
+E2A court / kits unless they are rendered with the brand3d option (tools/lab/formats/gen_format2_plates.py --brand).
 """
 import argparse
 import copy
@@ -43,6 +47,7 @@ DISPLAY_W = {'Anton': 400, 'Inter': 800, 'Barlow Condensed': 800, 'Barlow Semi C
 DISPLAY_K = {'Anton': 0.47, 'Inter': 0.72, 'Barlow Condensed': 0.48, 'Barlow Semi Condensed': 0.55, 'Archivo': 0.72, 'Archivo Black': 0.80, 'Inter Tight': 0.72}
 BODY_W = {'Anton': 400, 'Inter': 600, 'Barlow Condensed': 700, 'Barlow Semi Condensed': 600, 'Archivo': 600, 'Archivo Black': 400, 'Inter Tight': 600}
 FORMATS_2D = ('iq', 'wrongright', 'three')
+FORMATS_3D = ('mind', 'detail', 'euro')
 
 
 def dist(a, b):
@@ -168,6 +173,8 @@ def whitelabel(props, brand, crest=None, overrides=None):
     The club block lives in P['skin']['club'] (FormatReel also still reads a legacy top-level P['club'])."""
     if not brand.get('is_demo', True):
         raise ValueError('whitelabel_format.py builds FICTIONAL demo identities only (is_demo true); a real club needs written authorisation')
+    if props.get('format') in FORMATS_3D:
+        return whitelabel_format2(props, brand, crest, overrides)
     if props.get('format') not in FORMATS_2D:
         raise ValueError(f"format {props.get('format')!r} is not a 2D FormatReel format {FORMATS_2D}")
     ident, rb = ci.resolve(brand, overrides or {})
@@ -212,6 +219,90 @@ def whitelabel(props, brand, crest=None, overrides=None):
     rep = {'schema': SCHEMA, 'status': status, 'client_id': brand['client_id'], 'name': brand['name'], 'format': props['format'],
            'source_id': props['id'], 'duration_s': props['duration'], 'skin': skin, 'qc': qc, 'club_lower_third': lt,
            'e2a_text_replaced': replaced, 'disclaimer': disclaimer, 'identity_status': ident['status'],
+           'issues': [{'level': l, 'check': c, 'note': n} for l, c, n in issues]}
+    return P, rep, ident
+
+
+F2_TEXT = (('titles', ('title', 'kicker')), ('subs', ('text',)), ('cards', ('title', 'kicker', 'sub')), ('readouts', ('label',)),
+           ('overlays', ('label',)))
+MOTTO = 'MORE THAN A GAME'      # the E2A motto (end card sub of build_format2): never on a club reel
+
+
+def f2_free_window(props, dur=1.6, start=0.3):
+    """first window of `dur` s free of titles, readouts, opening / lower cards, freeze tags and the end card (club lower third, top band)"""
+    busy = [(x['t0'], x['t1']) for x in props.get('titles', [])] + [(x['t0'], x['t1']) for x in props.get('readouts', []) or []]
+    busy += [(c['t0'], c['t1']) for c in props.get('cards', []) or []]
+    busy += [(s['t0'], s['t1']) for s in props['segs'] if s.get('freezeTag')]
+    end = min([c['t0'] for c in props.get('cards', []) or [] if c['type'] == 'end'] + [props['duration']]) - 0.1
+    t = start
+    while t + dur <= end:
+        clash = [b for b in busy if b[0] < t + dur + 0.05 and b[1] > t - 0.05]
+        if not clash:
+            return round(t, 2), round(t + dur, 2)
+        t = max(b[1] for b in clash) + 0.1
+    return None
+
+
+def whitelabel_format2(props, brand, crest=None, overrides=None):
+    """Format2 props (mind | detail | euro, build_format2) + brand JSON -> (skinned Format2 props, report, identity). Pure."""
+    if not brand.get('is_demo', True):
+        raise ValueError('whitelabel_format2 builds FICTIONAL demo identities only (is_demo true)')
+    if props.get('format') not in FORMATS_3D or 'segs' not in props:
+        raise ValueError(f"not Format2 props (format {props.get('format')!r}, needs segs): use whitelabel() for FormatReel")
+    ident, rb = ci.resolve(brand, overrides or {})
+    sk, qc, issues = derive_skin(ident, rb)
+    P = copy.deepcopy(props)
+    short = brand['short'].upper()
+    replaced = 0
+    tagline = ((brand.get('v2') or {}).get('tagline') or brand['name']).upper()
+    for key, fields in F2_TEXT:
+        for s in P.get(key, []) or []:
+            for f in fields:
+                v = s.get(f)
+                if not isinstance(v, str):
+                    continue
+                if v.strip().upper() == MOTTO:
+                    s[f] = tagline
+                    replaced += 1
+                elif re.search(r'\bE2A\b', v):
+                    s[f] = re.sub(r'\bE2A\b', short, v)
+                    replaced += 1
+    if isinstance(P.get('tag'), str) and re.search(r'\bE2A\b', P['tag']):
+        P['tag'] = re.sub(r'\bE2A\b', short, P['tag'])
+    win = f2_free_window(P) or f2_free_window(P, dur=1.2)
+    lt = None
+    if win:
+        lt = {'kicker': {'club': 'CLUB TACTICS', 'academy': 'ACADEMY LAB', 'school': 'SCHOOL TEAM'}.get(rb['v2'].get('kind', 'club'), 'TACTICS'),
+              'title': brand['name'].upper(), 't0': win[0], 't1': win[1], 'y': 230}
+    else:
+        issues.append(('WARN', 'club_lower_third', 'no 1.2 s window free of titles / cards / readouts / freeze tags: club name in the top mark only'))
+    disclaimer = f"{DISCLAIMER_ES} · {ident['disclaimer'] or 'concept identity'}"
+    r, g, b = ob.rgb(sk['bgDeep'])
+    light = away_from_e2a(ob.mix(sk['accent'], '#FFFFFF', 0.3))
+    f2 = {'bgDeep': sk['bgDeep'], 'gradeRgb': f'{r},{g},{b}', 'accent': sk['accent'], 'onAccent': sk['onAccent'], 'ink': sk['ink'], 'soft': '#FFFFFF',
+          'panel': sk['panel'], 'error': sk['error'], 'display': sk['display'], 'displayW': sk['displayW'], 'displayK': sk['displayK'], 'body': sk['body'],
+          'bodyW': sk['bodyW'], 'upper': True, 'board': {k: v for k, v in sk['board'].items() if k != 'error'},
+          'mg': {'navy': sk['onAccent'], 'navyDeep': sk['bgDeep'], 'gold': sk['accent'], 'goldDeep': sk['accentDeep'], 'goldLight': light,
+                 'red': sk['error'], 'display': sk['display'], 'body': sk['body']},
+          'club': {'client_id': brand['client_id'], 'name': brand['name'], 'short': short, 'crest': crest, 'disclaimer': disclaimer, 'lowerThird': lt}}
+    P['skin'] = f2
+    P['tag'] = (P.get('tag') or '').replace('LAB PROTOTYPE', 'DEMO') or None
+    P.setdefault('meta', {})
+    P['meta'] = dict(P['meta'] or {}, whitelabel={'schema': SCHEMA, 'client_id': brand['client_id'], 'source_format': props['format'],
+                                                   'plates': 'E2A court/kits unless rendered with gen_format2_plates.py --brand'})
+    if crest and not os.path.exists(os.path.join(REPO, 'template', 'public', crest)):
+        issues.append(('ERROR', 'crest', f'{crest} not found under template/public'))
+    texts = ' '.join(str(s.get(f, '')) for k, fs in F2_TEXT for s in P.get(k, []) or [] for f in fs) + ' ' + str(P.get('tag') or '')
+    if re.search(r'\bE2A\b', texts) or MOTTO in texts.upper():
+        issues.append(('ERROR', 'e2a_text', 'on-screen text still says E2A / the E2A motto'))
+    leaks = sorted({(c.upper(), e2a_near(c)) for c in hexes({k: v for k, v in f2.items() if k not in ('error', 'club')}) if e2a_near(c)})
+    for c, k in leaks:
+        issues.append(('ERROR', 'e2a_palette_leak', f'skin colour {c} is the E2A {k}'))
+    status = 'ERROR' if any(l == 'ERROR' for l, _, _ in issues) else 'WARN' if issues else 'PASS'
+    rep = {'schema': SCHEMA, 'status': status, 'client_id': brand['client_id'], 'name': brand['name'], 'format': props['format'],
+           'composition': 'Format2', 'source_id': (props.get('play') or {}).get('id'), 'duration_s': props['duration'], 'skin': sk, 'skin_f2': f2,
+           'qc': qc, 'club_lower_third': lt, 'e2a_text_replaced': replaced, 'disclaimer': disclaimer, 'identity_status': ident['status'],
+           'plates_note': 'the 3D plates (court, kits, stands) carry the E2A look unless rendered with gen_format2_plates.py --brand',
            'issues': [{'level': l, 'check': c, 'note': n} for l, c, n in issues]}
     return P, rep, ident
 
