@@ -39,7 +39,11 @@ TEXT_SITUATIONS = {
                          '1 drives to the right elbow while X2 helps. 1 passes to 2. 2 shoots a three.'),
     'lab-s2-backdoor-text': ('backdoor', '1 has the ball at the top. 2 is at the right wing. 3 is at the left wing. 2 backdoor cuts. '
                              '1 passes to 2. 2 lays it up.'),
+    # bbfix S2: the owner's own sentence (wing PnR after a pass + weak-side cut, auto options drop / switch -> 2 plays)
+    'lab-s2-wing-pnr': ('wing-pnr', 'The player 3 has the ball up top, passes to player 2, cuts to the weak side, player 4 sets a screen '
+                                    'and then two possible offensive options appear'),
 }
+OWNER_EXAMPLE = TEXT_SITUATIONS['lab-s2-wing-pnr'][1]
 PNR_BASE = '1 has the ball at the top. 5 sets a ball screen for 1.'
 PNR_COVERAGES = {'lab-s2-pnr-drop': 'drop', 'lab-s2-pnr-switch': 'switch', 'lab-s2-pnr-blitz': 'blitz',
                  'lab-s2-pnr-hedge': 'hedge', 'lab-s2-pnr-low-man-help': 'help', 'lab-s2-pnr-ice': 'ice'}
@@ -80,7 +84,8 @@ def install_as(src, new_id, install):
     dst = os.path.join(PLAYS, new_id + '.json')
     if install:
         if os.path.exists(dst):
-            raise SystemExit(f'refusing to overwrite {dst}')
+            print(f'  {new_id}: already installed, NOT overwritten ({os.path.relpath(dst, REPO)})')
+            return dst_tmp, None
         shutil.copy(dst_tmp, dst)
     return dst_tmp, dst
 
@@ -109,24 +114,29 @@ def main(argv=None):
             print(f'{new_id:28s} PARSE ERROR {e}')
             continue
         json.dump(pb, open(os.path.join(w, new_id + '.playbook.json'), 'w'), indent=1)
+        if pb['source'].get('collision'):
+            row['collision'] = pb['source']['collision']
         rep = convert_one(pb, w)
-        r = rep['branches'][0] if rep['branches'] else {}
-        row['board_to_play'] = {'ok': r.get('ok'), 'test_play': (r.get('test_play') or {}).get('summary'),
-                                'ball_suite': (r.get('ball_suite') or {}).get('row'), 'schema': rep['schema_errors'][:3],
-                                'structure': r.get('structure_errors'), 'human_fail': r.get('human_fail')}
-        if r.get('ok'):
-            tmp, dst = install_as(r['path'], new_id, False)
-            g = gates(tmp, w)
-            row['gates'] = g
-            row['ok'] = g['ok']
-            if row['ok'] and a.install:
-                install_as(r['path'], new_id, True)
-                row['installed'] = os.path.relpath(dst, REPO)
-        else:
-            row['ok'] = False
-        report[new_id] = row
-        print(f"{new_id:28s} {'PASS' if row['ok'] else 'FAIL'}  {row['board_to_play']['test_play']}  {row['board_to_play']['ball_suite']}  "
-              f"{('qc2 rc ' + str(row['gates']['qc2_rc']) + ' lint rc ' + str(row['gates']['lint_rc']) + ' bsV2 ' + str(row['gates']['ball_state_v2']['fail'])) if row.get('gates') else ''}")
+        multi = len(rep['branches']) > 1
+        for r in (rep['branches'] or [{}]):
+            bid = new_id + ('-' + str(r.get('branch', '')).lower() if multi else '')
+            row_b = dict(row) if multi else row
+            row_b['board_to_play'] = {'ok': r.get('ok'), 'test_play': (r.get('test_play') or {}).get('summary'),
+                                      'ball_suite': (r.get('ball_suite') or {}).get('row'), 'schema': rep['schema_errors'][:3],
+                                      'structure': r.get('structure_errors'), 'human_fail': r.get('human_fail')}
+            if r.get('ok'):
+                tmp, dst = install_as(r['path'], bid, False)
+                g = gates(tmp, w)
+                row_b['gates'] = g
+                row_b['ok'] = g['ok']
+                if row_b['ok'] and a.install:
+                    _, done = install_as(r['path'], bid, True)
+                    row_b['installed'] = os.path.relpath(done, REPO) if done else 'exists (not overwritten)'
+            else:
+                row_b['ok'] = False
+            report[bid] = row_b
+            print(f"{bid:28s} {'PASS' if row_b['ok'] else 'FAIL'}  {row_b['board_to_play']['test_play']}  {row_b['board_to_play']['ball_suite']}  "
+                  f"{('qc2 rc ' + str(row_b['gates']['qc2_rc']) + ' lint rc ' + str(row_b['gates']['lint_rc']) + ' bsV2 ' + str(row_b['gates']['ball_state_v2']['fail'])) if row_b.get('gates') else ''}")
     # PnR coverage family from one base (branch engine)
     covs = [(k, v) for k, v in PNR_COVERAGES.items() if not only or v in only or k in only or 'pnr' in only]
     if covs:
@@ -148,8 +158,8 @@ def main(argv=None):
                 row['gates'] = g
                 row['ok'] = g['ok']
                 if row['ok'] and a.install:
-                    install_as(r['path'], new_id, True)
-                    row['installed'] = os.path.relpath(dst, REPO)
+                    _, done = install_as(r['path'], new_id, True)
+                    row['installed'] = os.path.relpath(done, REPO) if done else 'exists (not overwritten)'
             else:
                 row['ok'] = False
             report[new_id] = row

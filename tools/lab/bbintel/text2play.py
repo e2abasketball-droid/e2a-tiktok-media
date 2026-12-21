@@ -25,7 +25,11 @@ import copy
 import json
 import math
 import re
+import os
 import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'motion'))
+import feasible as fz  # noqa: E402  (tools/lab/motion/feasible.py: human min time of a curved path)
 
 HOOP = (0.0, 1.575)
 XMAX, YMIN, YMAX = 7.2, 0.45, 11.0
@@ -232,7 +236,7 @@ class Parser:
 
     def split_options(self, s):
         """-> (prefix text, [(label, cond, text)])"""
-        m = re.search(r'(?:,|\.|;)?\s*(?:then |and )?(?:two|2|three|3) options (?:appear|open|come up|arise)\s*[:.]?', s)
+        m = re.search(r'(?:,|\.|;)?\s*(?:and then |then |and )?(?:two|2|three|3) (?:(?:possible|different|offensive|attacking|main|clear) )*options (?:appear|open(?: up)?|come up|arise|are available)\s*[:.]?', s)
         opts_txt, prefix, auto = None, s, False
         if m:
             prefix, opts_txt = s[:m.start()], s[m.end():].strip()
@@ -535,7 +539,7 @@ def leg_time(L, kind='move'):
 class Scheduler:
     """Builds one timed board branch from beats. State: pos, holder, guards; outputs movements, ball, screens, phases."""
 
-    def __init__(self, start, holder, guards=None, t0=0.0, coverage_default='drop'):
+    def __init__(self, start, holder, guards=None, t0=0.0, coverage_default='drop', avoid_offense=False):
         self.pos = {k: list(v) for k, v in start.items()}
         self.holder = holder
         self.guards = dict(guards or {f'X{i}': f'O{i}' for i in range(1, 6)})
@@ -552,6 +556,8 @@ class Scheduler:
         self.finished = False
         self.shooter = None
         self.answer = None
+        self.avoid_offense = avoid_offense   # S2 bbfix: attackers wait / bend around bodies too (False = wave-1 behaviour)
+        self.avoid_log = []
 
     # ---------------------------------------------- primitives
     def ctx(self):
@@ -604,6 +610,289 @@ class Scheduler:
             cur = m['to']
         return list(cur)
 
+    # ---------------------------------------------- S2 bbfix: attacker collision avoidance (wait / bend, feasible timing)
+    CLEAR = 0.8       # m centre-to-centre kept by a new leg against every body (test-play 0.5, BODY_OVERLAP 0.6, + margin)
+
+    def _sep(self, pid, ta, tb, step=1 / 30, skip=()):
+        """closest approach of pid to any other body over [ta, tb] with everyone's CURRENT legs -> (d, other, t)."""
+        worst = (9.0, None, None)
+        n = max(1, int(math.ceil((tb - ta) / step)))
+        for i in range(n + 1):
+            t = ta + (tb - ta) * i / n
+            p = self.pos_at(pid, t)
+            for o in self.pos:
+                if o == pid or o in skip:
+                    continue
+                q = self.pos_at(o, t)
+                d = dist(p, q)
+                if d < worst[0]:
+                    worst = (d, o, t)
+        return worst
+
+    def min_sep(self, t0=None, t1=None, step=1 / 30):
+        """closest pair over [t0, t1] (default: from the first leg's start state to the end) -> (d, a, b, t)."""
+        t0 = 0.0 if t0 is None else t0
+        t1 = max(self.t, self.ball_t) if t1 is None else t1
+        ks = sorted(self.pos)
+        worst = (9.0, None, None, None)
+        n = max(1, int(math.ceil((t1 - t0) / step)))
+        for i in range(n + 1):
+            t = t0 + (t1 - t0) * i / n
+            P = {k: self.pos_at(k, t) for k in ks}
+            for ia, a in enumerate(ks):
+                for b in ks[ia + 1:]:
+                    d = dist(P[a], P[b])
+                    if d < worst[0]:
+                        worst = (d, a, b, t)
+        return worst
+
+    # ---------------------------------------------- S2 bbfix: per-beat repair (whole-beat separation, any pair)
+    def _leg_start(self, pid, i):
+        return list(self.mv[pid][i - 1]['to']) if i > 0 else list(self._start[pid])
+
+    def _shift_from(self, pid, i, w):
+        for m in self.mv[pid][i:]:
+            m['t0'] = r3(m['t0'] + w)
+        self.busy[pid] += w
+
+    def repair_beat(self, t, t_end, locked=(), deadline=None, clear=0.65, iters=8):
+        """after a beat is scheduled: while two bodies come closer than `clear` (model), re-plan the leg of one of them that is
+        moving at that moment: wait (players not in a ball event), bend around the other body (feasible.py time), or for a
+        defender stop short. A change is kept only if the beat's closest pair improves (no new overlap elsewhere)."""
+        if not self.avoid_offense or not getattr(self, '_start', None):
+            return
+        for _ in range(iters):
+            d, a, b, tc = self.min_sep(t, t_end + 0.3, step=1 / 20)
+            if d >= clear:
+                return
+            best = None
+            for pid, other in ((a, b), (b, a)):
+                idx = [i for i, m in enumerate(self.mv[pid]) if m['t0'] >= t - 1e-6 and m['t0'] - 0.05 <= tc <= m['t0'] + m['dur'] + 0.05]
+                if not idx and pid in DEF:
+                    # a standing defender steps off the attacker's line (inserted short leg, free time slot only)
+                    cand = self._step_off(pid, other, tc, t)
+                    if cand:
+                        snap = self._snap(pid)
+                        for mv_new, pos_new, busy_new in cand:
+                            self.mv[pid], self.pos[pid], self.busy[pid] = mv_new, pos_new, busy_new
+                            d2 = self.min_sep(t, t_end + 0.3, step=1 / 20)[0]
+                            if best is None or d2 > best[0] + 1e-6:
+                                best = (d2, pid, copy.deepcopy(self.mv[pid]), list(self.pos[pid]), self.busy[pid], 'step', None)
+                        self._restore(pid, snap)
+                    continue
+                if not idx or self.mv[pid][idx[0]]['kind'] == 'screen_set':
+                    continue
+                i = idx[0]
+                snap = self._snap(pid)
+                opts = []
+                if pid not in locked:
+                    opts += [('wait', w) for w in (0.15, 0.3, 0.5, 0.75, 1.0)]
+                q = self.pos_at(other, tc)
+                p0 = self.pos_at(pid, tc)
+                nrm = unit((p0[0] - q[0], p0[1] - q[1])) if dist(p0, q) > 0.05 else (1.0, 0.0)
+                for off in (0.9, 1.2, 1.5):
+                    for sg in (1, -1, 0):
+                        nn = nrm if sg == 1 else ((-nrm[1], nrm[0]) if sg == -1 else (nrm[1], -nrm[0]))
+                        opts.append(('bend', clamp_pt([q[0] + nn[0] * off, q[1] + nn[1] * off])))
+                if pid in DEF:
+                    opts += [('short', 0.5), ('short', 0.9)]
+                for kind, val in opts:
+                    self._restore(pid, snap)
+                    m = self.mv[pid][i]
+                    if kind == 'wait':
+                        self._shift_from(pid, i, val)
+                    elif kind == 'bend':
+                        a0 = self._leg_start(pid, i)
+                        pts = [list(v) for v in m['via']] + [list(m['to'])]
+                        # insert by projection order along the leg
+                        poly = [a0] + pts
+                        k = min(range(len(poly) - 1), key=lambda j: seg_dist(val, poly[j], poly[j + 1]))
+                        pts.insert(k, val)
+                        pl = [a0] + pts
+                        if any(self._turn(pl, j) > 100 for j in range(1, len(pl) - 1)):
+                            continue
+                        nd = max(m['dur'], self.feasible_dur(a0, pts, m['kind']))
+                        m['via'] = [list(map(r3, v)) for v in pts[:-1]]
+                        if nd > m['dur'] + 1e-6:
+                            dd = nd - m['dur']
+                            m['dur'] = r3(nd)
+                            self._shift_from(pid, i + 1, dd)
+                            if i == len(self.mv[pid]) - 1:
+                                self.busy[pid] = m['t0'] + m['dur']
+                    elif kind == 'short':
+                        a0 = self._leg_start(pid, i)
+                        tgt = m['to']
+                        L = dist(a0, tgt)
+                        if L < val + 0.3 or m['via']:
+                            continue
+                        u = unit((tgt[0] - a0[0], tgt[1] - a0[1]))
+                        m['to'] = [r3(tgt[0] - u[0] * val), r3(tgt[1] - u[1] * val)]
+                        if i == len(self.mv[pid]) - 1:
+                            self.pos[pid] = list(m['to'])
+                    last = self.mv[pid][-1]
+                    if deadline is not None and pid in locked and last['t0'] + last['dur'] > snap[2] + 1e-6:
+                        continue
+                    if deadline is not None and pid in DEF and kind == 'wait' and last['t0'] + last['dur'] > deadline:
+                        continue
+                    d2 = self.min_sep(t, t_end + 0.3, step=1 / 20)[0]
+                    if best is None or d2 > best[0] + 1e-6:
+                        best = (d2, pid, copy.deepcopy(self.mv[pid]), list(self.pos[pid]), self.busy[pid], kind, val)
+                self._restore(pid, snap)
+            if best is None or best[0] <= d + 0.02:
+                self.avoid_log.append({'repair': 'unresolved', 'pair': [a, b], 't': r3(tc), 'sep': r3(d)})
+                return
+            _, pid, mv, pos, busy, kind, val = best
+            self.mv[pid], self.pos[pid], self.busy[pid] = mv, pos, busy
+            self.avoid_log.append({'repair': kind, 'pid': pid, 'pair': [a, b], 't': r3(tc), 'from': r3(d), 'to': r3(best[0])})
+
+    def _step_off(self, pid, other, tc, t_beat):
+        """candidate (mv, pos, busy) where a standing defender takes a 0.6-0.9 m step away from `other` before tc."""
+        out = []
+        legs = self.mv[pid]
+        prev_end = max([m['t0'] + m['dur'] for m in legs if m['t0'] + m['dur'] <= tc + 1e-6] + [t_beat])
+        nxt = [i for i, m in enumerate(legs) if m['t0'] > tc]
+        nxt_t0 = legs[nxt[0]]['t0'] if nxt else None
+        p = self.pos_at(pid, tc)
+        q = self.pos_at(other, tc)
+        q2 = self.pos_at(other, tc + 0.2)
+        vel = unit((q2[0] - q[0], q2[1] - q[1])) if dist(q, q2) > 0.02 else unit((p[0] - q[0], p[1] - q[1]))
+        n = (-vel[1], vel[0])
+        if (p[0] - q[0]) * n[0] + (p[1] - q[1]) * n[1] < 0:
+            n = (-n[0], -n[1])
+        for dirv in (n, unit((n[0] - vel[0] * 0.5, n[1] - vel[1] * 0.5)), unit((p[0] - q[0] + 1e-6, p[1] - q[1]))):
+            for L in (0.6, 0.9):
+                tgt = clamp_pt([p[0] + dirv[0] * L, p[1] + dirv[1] * L])
+                d = leg_time(dist(p, tgt), 'recover')
+                t0 = max(prev_end, tc - d - 0.25)
+                if nxt_t0 is not None and t0 + d > nxt_t0 - 1e-3:
+                    continue
+                leg = {'kind': 'recover', 't0': r3(t0), 'via': [], 'to': list(tgt), 'dur': r3(d)}
+                mv = copy.deepcopy(legs)
+                k = nxt[0] if nxt else len(mv)
+                mv.insert(k, leg)
+                pos = list(self.pos[pid]) if nxt else list(tgt)
+                busy = max(self.busy[pid], t0 + d)
+                out.append((mv, pos, busy))
+        return out
+
+    def _snap(self, pid):
+        return (copy.deepcopy(self.mv[pid]), list(self.pos[pid]), self.busy[pid])
+
+    def _restore(self, pid, snap):
+        self.mv[pid], self.pos[pid], self.busy[pid] = copy.deepcopy(snap[0]), list(snap[1]), snap[2]
+
+    def feasible_dur(self, a, pts, kind):
+        """leg duration >= the scheduler's leg_time AND the feasible.py human minimum time of the (curved) path."""
+        poly = [a] + [list(p) for p in pts]
+        L = sum(dist(p, q) for p, q in zip(poly, poly[1:]))
+        d = leg_time(L, kind)
+        if len(poly) > 2 and L > 0.3:
+            try:
+                d = max(d, 1.15 * fz.min_time(fz.make_path(poly[0], poly[-1], via=poly[1:-1])),
+                        1.3 * fz.min_time(fz.Path(poly)))  # the engine draws the via as a corner: the polyline's turn caps the speed
+            except Exception:  # degenerate geometry: keep the scheduler time
+                pass
+        return d
+
+    def _bends(self, pid, pts, t_s, dur):
+        """via candidates around the closest body on the run (both sides, 2 offsets, turn <= 75 deg)."""
+        a = self.pos[pid]
+        poly = [a] + [list(p) for p in pts]
+        out = []
+        L = sum(dist(p, q) for p, q in zip(poly, poly[1:])) or 1e-9
+        w, wq, wp, wu = self._closest(pid, poly, t_s, dur)
+        if wq is None:
+            return out
+        dirv = unit((poly[-1][0] - a[0], poly[-1][1] - a[1]))
+        n = (-dirv[1], dirv[0])
+        acc, k = 0.0, 0
+        for k in range(len(poly) - 1):
+            acc += dist(poly[k], poly[k + 1])
+            if acc >= wu * L:
+                break
+        for off in (1.05, 1.4):
+            for sg in (1, -1):
+                if dist(wp, wq) > 0.05 and sg == 1:
+                    nn = unit((wp[0] - wq[0], wp[1] - wq[1]))
+                else:
+                    nn = (n[0] * sg, n[1] * sg)
+                v = clamp_pt([wq[0] + nn[0] * off, wq[1] + nn[1] * off])
+                if dist(v, a) < 0.4 or dist(v, poly[-1]) < 0.4:
+                    continue
+                new = [list(p) for p in pts]
+                new.insert(k, v)
+                pl = [a] + new
+                # the new corner turns <= 75 deg; its neighbours' turns are not made sharper than max(75, as written)
+                ok = self._turn(pl, k + 1) <= 75
+                for j in (k, k + 2):
+                    if 0 < j < len(pl) - 1:
+                        jo = j if j < k + 1 else j - 1
+                        ok = ok and self._turn(pl, j) <= max(100, self._turn(poly, jo) + 1e-6)
+                if ok:
+                    out.append(new)
+                elif len(pts) > 1:
+                    # or the bend REPLACES the written via next to it (one corner instead of two)
+                    for drop in (k, k + 1):
+                        if drop < len(new) - 1 and drop != k:
+                            alt = [q for i_, q in enumerate(new) if i_ != drop]
+                            if all(self._turn([a] + alt, j) <= 100 for j in range(1, len(alt))):
+                                out.append(alt)
+        return out
+
+    @staticmethod
+    def _turn(pl, j):
+        if j <= 0 or j >= len(pl) - 1:
+            return 0.0
+        p0, p1, p2 = pl[j - 1], pl[j], pl[j + 1]
+        a1 = math.atan2(p1[1] - p0[1], p1[0] - p0[0])
+        a2 = math.atan2(p2[1] - p1[1], p2[0] - p1[0])
+        return math.degrees(abs((a2 - a1 + math.pi) % (2 * math.pi) - math.pi))
+
+    def off_leg(self, pid, kind, pts, t0, dur=0, max_wait=1.0, hold_after=0.4, clear=None):
+        """add an attacker's leg that keeps `clear` metres from every body: first as written, then bent around the closest
+        body, then waiting (0.15..max_wait s), then bent + waiting; the best one if none is clear (logged). With
+        avoid_offense False it is exactly add_leg (wave-1 behaviour)."""
+        if not self.avoid_offense:
+            return self.add_leg(pid, kind, pts, t0, dur)
+        clear = clear or self.CLEAR
+        snap = self._snap(pid)
+        t_s = max(t0, self.busy[pid])
+        base_d = max(dur, self.feasible_dur(self.pos[pid], pts, kind))
+        cands = [(0.0, [list(p) for p in pts])]
+        tried, best = 0, None
+        waits = [0.0, 0.15, 0.3, 0.45, 0.6, 0.8, 1.0]
+        waits = [w for w in waits if w <= max_wait + 1e-9]
+        bends = self._bends(pid, pts, t_s, base_d)
+        order = [(0.0, cands[0][1])] + [(0.0, b) for b in bends] + [(w, cands[0][1]) for w in waits[1:]] + \
+                [(w, b) for w in waits[1:] for b in bends]
+        for wait, path in order:
+            tried += 1
+            d_ = max(dur, self.feasible_dur(self.pos[pid], path, kind))
+            end = self.add_leg(pid, kind, path, t_s + wait, d_)
+            if not self.mv[pid] or end <= t_s + wait:  # nothing written (already there)
+                self._restore(pid, snap)
+                return self.add_leg(pid, kind, pts, t0, dur)
+            leg = self.mv[pid][-1]
+            # attackers vs attackers: hard `clear`; vs defenders (scheduled AFTER the offence each beat, and they wait /
+            # detour themselves) a softer 0.55 m against where they stand now
+            so = self._sep(pid, leg['t0'], leg['t0'] + leg['dur'] + hold_after, skip=DEF)
+            sd = self._sep(pid, leg['t0'], leg['t0'] + leg['dur'] + hold_after, skip=OFF)
+            self._restore(pid, snap)
+            score = min(so[0], sd[0] + clear - 0.55)
+            sep = so if so[0] <= sd[0] + clear - 0.55 else sd
+            if best is None or score > best[4] + 1e-6:
+                best = (sep, wait, path, d_, score)
+            if score >= clear:
+                break
+        sep, wait, path, d_, score = best
+        if wait or len(path) != len(pts):
+            self.avoid_log.append({'pid': pid, 'kind': kind, 't': r3(t_s), 'wait': r3(wait), 'bent': len(path) != len(pts),
+                                   'sep': r3(sep[0]), 'vs': sep[1]})
+        if score < clear:
+            self.avoid_log.append({'pid': pid, 'kind': kind, 't': r3(t_s), 'unresolved': True, 'sep': r3(sep[0]), 'vs': sep[1],
+                                   'at': r3(sep[2] or 0)})
+        return self.add_leg(pid, kind, path, t_s + wait, d_)
+
     def write_ball_until(self, t, kind=None):
         """extend the holder's hold/dribble up to t (kind None = decide from motion)."""
         if t <= self.ball_t + 1e-6:
@@ -654,7 +943,7 @@ class Scheduler:
                     via = [[0.0, max(2.4, min(self.pos[pid][1], dest[1]) - 0.4)]]  # cut through the lane to the weak side
                 if pid == self.holder:
                     holder_moves = True
-                ends.append(self.add_leg(pid, a['kind'], via + [dest], t, 0))
+                ends.append(self.off_leg(pid, a['kind'], via + [dest], t, 0))
             elif ty == 'dribble':
                 pid = a['pid']
                 dest = list(a['xy']) if a.get('xy') else parser.spot(a['spot'], pid, self.ctx())
@@ -666,7 +955,7 @@ class Scheduler:
                     dest = [HOOP[0] + u[0] * 1.2, max(1.6, HOOP[1] + u[1] * 1.2)]
                 dest = self.free_spot(dest, pid)
                 holder_moves = True
-                ends.append(self.add_leg(pid, 'dribble', [dest], t, 0))
+                ends.append(self.off_leg(pid, 'dribble', [dest], t, 0))
             elif ty == 'screen':
                 ends.append(self.do_screen(a, t, parser))
             elif ty == 'use_screen':
@@ -741,6 +1030,8 @@ class Scheduler:
             dend = self.defend(prev, t, t0, shot_by=pid, gap=(1.2 if kind == 'layup' else 2.05))
             if self._shot_wait:
                 t0 = max(t0, self._shot_wait + 0.05)  # the release waits until the contest/recovery positions are reached
+            if self.avoid_offense:
+                self.repair_beat(t, t0 + dur, locked={pid} | set(OFF), deadline=t0)
             self.write_ball_until(t0)
             ev = {'type': kind, 'player': pid, 't0': r3(t0), 't1': r3(t0 + dur), 'make': True}
             if kind == 'shot':
@@ -752,6 +1043,8 @@ class Scheduler:
             self.shooter = pid
             self.answer = ('layup' if kind == 'layup' else ('three' if three else 'pull-up' if shot.get('pullup') else 'jumper'), pid)
             self.t = t0 + dur + 0.35
+            if self.avoid_offense:  # a repaired defender leg may end after the release: the play lasts until he stops
+                self.t = max(self.t, max((m['t0'] + m['dur'] for k in self.mv for m in self.mv[k][-1:]), default=0.0) + 0.05)
             if name:
                 self.phases.append({'name': name, 'from': t, 'to': self.t})
             return
@@ -762,12 +1055,38 @@ class Scheduler:
             scr = self.last_screen['screener']
             legs = [m for m in self.mv[scr] if m['t0'] >= t - 1e-6]
             if legs and legs[0]['t0'] < self._cov_end - 0.3:
-                shift = self._cov_end - 0.3 - legs[0]['t0']
-                for m in legs:
-                    m['t0'] = r3(m['t0'] + shift)
-                self.busy[scr] += shift
+                need = self._cov_end - 0.3 - legs[0]['t0']
+                shifts = [need] if not self.avoid_offense else [need, need + 0.3, need + 0.6, need * 0.5, 0.0, need + 1.0]
+                snap = self._snap(scr)
+                best = None
+                for shift in shifts:
+                    self._restore(scr, snap)
+                    for m in self.mv[scr]:
+                        if m['t0'] >= t - 1e-6:
+                            m['t0'] = r3(m['t0'] + shift)
+                    self.busy[scr] = snap[2] + shift
+                    if not self.avoid_offense:
+                        break
+                    sep = self._sep(scr, t, self.busy[scr] + 0.4)
+                    if best is None or sep[0] > best[0] + 1e-6:
+                        best = (sep[0], shift)
+                    if sep[0] >= self.CLEAR:
+                        best = (sep[0], shift)
+                        break
+                if self.avoid_offense:
+                    self._restore(scr, snap)
+                    for m in self.mv[scr]:
+                        if m['t0'] >= t - 1e-6:
+                            m['t0'] = r3(m['t0'] + best[1])
+                    self.busy[scr] = snap[2] + best[1]
+                    if best[0] < self.CLEAR:
+                        self.avoid_log.append({'pid': scr, 'kind': 'screen_hold', 't': r3(t), 'unresolved': True, 'sep': r3(best[0])})
                 off_end = max(off_end, self.busy[scr])
         end = max(off_end, dend if dend else 0)
+        if self.avoid_offense:
+            locked = {self.holder} | {p['from'] for p in passes} | {p['to'] for p in passes} | {a.get('from') for a in acts if a['type'] == 'handoff'}
+            self.repair_beat(t, end, locked=locked)
+            end = max(end, max(m['t0'] + m['dur'] for k in self.mv for m in self.mv[k][-1:]) if any(self.mv.values()) else end)
         self.write_ball_until(end)
         if name:
             self.phases.append({'name': name, 'from': t, 'to': end})
@@ -839,7 +1158,13 @@ class Scheduler:
             pre = clamp_pt([S[0] + app[0] * 0.9, S[1] + app[1] * 0.9])
             if dist(self.pos[sc], pre) > 1.2 and seg_dist(D, self.pos[sc], S) < 0.9:
                 via = [pre]
-        end = self.add_leg(sc, 'screen_set', via + [S], t, 0)
+                if self._turn([self.pos[sc], pre, S], 1) > 100:
+                    # bbfix S2: a > 100 deg hook into the screen spot = a body-yaw spike (qc2): come in on the bisector
+                    back = unit((self.pos[sc][0] - S[0], self.pos[sc][1] - S[1]))
+                    bis = unit((app[0] + back[0], app[1] + back[1]))
+                    pre2 = clamp_pt([S[0] + bis[0] * 0.9, S[1] + bis[1] * 0.9])
+                    via = [pre2] if self._turn([self.pos[sc], pre2, S], 1) <= 100 and seg_dist(D, pre2, S) >= 0.6 else []
+        end = self.off_leg(sc, 'screen_set', via + [S], t, 0, clear=0.7)
         if ud:
             self.screens.append({'screener': sc, 'target': ud, 'user': user, 'from': r3(end + 0.02), 'to': r3(end + 0.6), 'kind': kind})
         self.last_screen = {'screener': sc, 'user': user, 'kind': kind, 'spot': S, 'side': self._screen_side, 't': end, 'target': ud,
@@ -877,11 +1202,13 @@ class Scheduler:
         pp, th = ls.get('perp') or (side, 0.0), ls.get('to_h') or (0.0, -1.0)
         if a['reject'] or pp is None:
             via = []
+        elif ls['kind'] == 'flare' and self.avoid_offense:
+            via = []  # bbfix S2: a flare user FADES away from the screener (the wave-1 via ran him around/through it)
         else:
             via = [[S[0] + pp[0] * 1.2 - th[0] * 0.6, S[1] + pp[1] * 1.2 - th[1] * 0.6]]
         kind = 'dribble' if pid == self.holder else ('curl' if 'curl' in a['phrase'] else 'cut')
         t0 = max(t, ls['t'])
-        end = self.add_leg(pid, kind, via + [dest], t0, 0)
+        end = self.off_leg(pid, kind, via + [dest], t0, 0)
         self.marks.setdefault('decision', r3(t0))
         cov = None
         for who, c in cover.items():
@@ -924,6 +1251,8 @@ class Scheduler:
         # the screener releases when the handler has cleared him (no walking through the ball handler)
         pts = [self.pos[pid]] + via + [dest]
         L = sum(dist(p, q) for p, q in zip(pts, pts[1:]))
+        if self.avoid_offense:
+            return self.off_leg(pid, a['kind'], via + [dest], t0, 0)
         for delay in (0.0, 0.2, 0.4, 0.6, 0.8, 1.0):
             w, _, _, _ = self._closest(pid, pts, max(t0, self.busy[pid]) + delay, leg_time(L, a['kind']))
             if w >= 0.8:
@@ -1219,10 +1548,42 @@ def initial_spots(parsed, parser):
     mentioned = set(start)
     # a ball screener without a spot starts at the elbow on the side away from the other players (4-out 1-in feel)
     first_scr = next((a for bt in parsed['beats'] for a in bt if a['type'] == 'screen'), None)
-    if first_scr and first_scr['screener'] not in start and (first_scr['kind'] in (None, 'ball')):
-        h = start.get(parsed['holder'] or 'O1', [0, 8.6])
-        sgn = -1 if h[0] > 1.0 else 1
-        start[first_scr['screener']] = [2.45 * sgn, 5.6]
+    place_scr = bool(first_scr and first_scr['screener'] not in start and (first_scr['kind'] in (None, 'ball')))
+    for pid in OFF:
+        if pid in start or (place_scr and pid == first_scr['screener']):
+            continue
+        cands = [DEFAULT_SPOTS[pid]] + [(w, s) for w in ('top', 'wing', 'corner', 'slot') for s in ((0,) if w == 'top' else (1, -1))]
+        for w, s in cands:
+            p = list(CENTER[w]) if w in CENTER else [SIDED[w][0] * s, SIDED[w][1]]
+            if all(dist(p, q) > 2.2 for q in start.values()):
+                start[pid] = p
+                break
+        ctx['pos'][pid] = start[pid]
+    if place_scr:
+        # who has the ball when the screen comes (passes before it move the ball): bbfix S2
+        hid = parsed['holder'] or 'O1'
+        for bt in parsed['beats']:
+            if any(a is first_scr for a in bt):
+                break
+            for a in bt:
+                if a['type'] in ('pass', 'handoff'):
+                    hid = a['to']
+        if first_scr.get('user') and first_scr['user'] != hid:
+            hid = first_scr['user']
+        h = start.get(hid)
+        if h is None and hid in DEFAULT_SPOTS:
+            w, sg = DEFAULT_SPOTS[hid]
+            h = list(CENTER[w]) if w in CENTER else [SIDED[w][0] * sg, SIDED[w][1]]
+        h = h or [0, 8.6]
+        if hid != (parsed['holder'] or 'O1') and abs(h[0]) > 1.5:
+            # side ball screen after a pass: the screener comes from the elbow on the SAME side (no walk across the top)
+            sgn = 1 if h[0] > 0 else -1
+        else:
+            sgn = -1 if h[0] > 1.0 else 1
+        cand = [2.45 * sgn, 5.6]
+        if any(dist(cand, q) < 1.6 for q in start.values()):
+            cand = [2.45 * -sgn, 5.6]
+        start[first_scr['screener']] = cand
     for pid in OFF:
         if pid in start:
             continue
@@ -1252,9 +1613,9 @@ def default_defence_start(start, holder):
     return out
 
 
-def schedule(parsed, parser, start, holder, beats, t0=0.0, sch=None, coverage_default='drop'):
+def schedule(parsed, parser, start, holder, beats, t0=0.0, sch=None, coverage_default='drop', avoid_offense=False):
     if sch is None:
-        sch = Scheduler(start, holder, coverage_default=coverage_default)
+        sch = Scheduler(start, holder, coverage_default=coverage_default, avoid_offense=avoid_offense)
         sch._start = {k: list(v) for k, v in start.items()}
         sch.t = 0.0
     parser.cur_holder = sch.holder
@@ -1337,15 +1698,33 @@ def roles_for(start, holder, screens):
     return r
 
 
-def text_to_board(text, play_id=None, name=None, coverage_default='drop', auto_coverages=('drop', 'switch')):
-    parser = Parser(text)
-    parsed = parser.parse()
-    start_o = initial_spots(parsed, parser)
-    holder = parsed['holder'] or parser.cur_holder or 'O1'
-    if not parsed['holder']:
-        parser.warnings.append(f'ball holder not stated: {holder}')
-    start = {**start_o, **default_defence_start(start_o, holder)}
-    sch = schedule(parsed, parser, start, holder, parsed['beats'], coverage_default=coverage_default)
+SEP_OK = 0.45  # m: model (smoothstep) separation under which the scheduler is re-run with attacker avoidance (engine overlap 0.5 / 0.6)
+
+
+def _sep_d(sch, t0=None):
+    return sch.min_sep(t0)[0] if getattr(sch, '_start', None) else 9.0
+
+
+def text_to_board(text, play_id=None, name=None, coverage_default='drop', auto_coverages=('drop', 'switch'), avoid_offense='auto'):
+    """avoid_offense: False = wave-1 scheduler (only defenders wait / detour); True = attackers wait / bend too (S2 bbfix);
+    'auto' (default) = wave-1 first and, only if two bodies come closer than SEP_OK in the model, the avoiding scheduler
+    (keeps every board that already validated byte-identical)."""
+    def build(avoid):
+        parser = Parser(text)
+        parsed = parser.parse()
+        start_o = initial_spots(parsed, parser)
+        holder = parsed['holder'] or parser.cur_holder or 'O1'
+        if not parsed['holder']:
+            parser.warnings.append(f'ball holder not stated: {holder}')
+        start = {**start_o, **default_defence_start(start_o, holder)}
+        sch = schedule(parsed, parser, start, holder, parsed['beats'], coverage_default=coverage_default, avoid_offense=avoid)
+        return parser, parsed, start_o, holder, start, sch
+    parser, parsed, start_o, holder, start, sch = build(avoid_offense is True)
+    if avoid_offense == 'auto' and _sep_d(sch) < SEP_OK:
+        alt = build(True)
+        if _sep_d(alt[5]) > _sep_d(sch):
+            parser, parsed, start_o, holder, start, sch = alt
+            parser.warnings.append('attacker collision avoidance used (wave-1 schedule had bodies < %.2f m)' % SEP_OK)
     pid = play_id or ('lab-t2p-' + re.sub(r'[^a-z0-9]+', '-', (name or text).lower()).strip('-')[:40])
     branches = []
     T = r3(sch.t)
@@ -1356,7 +1735,7 @@ def text_to_board(text, play_id=None, name=None, coverage_default='drop', auto_c
                            'describe the options: "Option A: ... Option B: ..." or "If X5 drops, ...; if X5 switches, ..."')
         import branches as brmod  # noqa: E402  (same folder)
         pb = assemble(pid, name or text[:60], [branch_dict(sch, 'BASE', 'shared set', None)], start, holder, sch, text, parser)
-        pb, info = brmod.derive(pb, list(auto_coverages))
+        pb, info = brmod.derive(pb, list(auto_coverages), avoid_offense=avoid_offense)
         parser.warnings.extend(info.get('warnings', []))
         pb['source']['parse_warnings'] = parser.warnings
         return pb
@@ -1378,8 +1757,17 @@ def text_to_board(text, play_id=None, name=None, coverage_default='drop', auto_c
                 if s2.last_screen and getattr(s2, 'screen_cov', None) is None:
                     s2.screen_cov = (o['cond']['coverage'], s2.t)
             parser.cur_holder = s2.holder
+            s2_0 = copy.deepcopy(s2)
             for bt in beats:
                 s2.run_beat(bt, parser, describe_beat(bt))
+            if avoid_offense == 'auto' and not s2.avoid_offense and _sep_d(s2, T) < SEP_OK:
+                s3 = s2_0
+                s3.avoid_offense = True
+                parser.cur_holder = s3.holder
+                for bt in beats:
+                    s3.run_beat(bt, parser, describe_beat(bt))
+                if _sep_d(s3, T) > _sep_d(s2, T):
+                    s2 = s3
             read = {'by': 'defense' if o['cond'] else 'offense',
                     'cue': (o['cond']['text'].upper().replace('X', 'X', 1) if o['cond'] else f'option {o["label"]}'),
                     'answer': o['text'][:120]}
@@ -1410,6 +1798,10 @@ def assemble(pid, name, branches, start, holder, sch, text, parser):
           'source': {'kind': 'text2play', 'version': 1, 'text': text, 'parse_warnings': parser.warnings, 'lang': parser.lang},
           'court': {'type': 'half', 'units': 'm', 'frame': 'engine', 'coach_x_sign': 1}, 'format': '5v5', 'defense': 'man',
           'players': [{'id': p, 'team': p[0]} for p in OFF + DEF], 'default_branch': branches[0]['id'], 'branches': branches}
+    if getattr(sch, 'avoid_offense', False):  # only when used (wave-1 boards stay byte-identical)
+        ms = sch.min_sep() if getattr(sch, '_start', None) else (9.0, None, None, None)
+        pb['source']['collision'] = {'avoid_offense': True, 'model_min_sep': [r3(ms[0]), ms[1], ms[2], r3(ms[3] or 0)],
+                                     'log': [e for e in sch.avoid_log if e.get('unresolved') or e.get('repair') == 'unresolved'][:12]}
     return pb
 
 

@@ -17,6 +17,12 @@ PLAYS = os.path.join(REPO, 'template', 'tactical', 'plays')
 # name: (side, objective, spots, timing, moves, defence, advantages, reads, errors, visual, existing ids, new lab-s2 ids)
 S = {
     # ------------------------------------------------------------- offence
+    'Wing PnR after a swing (owner example)': ('O', 'Pass to the wing, passer cuts to the weak side, the big comes from the same-side elbow to set a side ball screen; two reads',
+                  'handler top passes to the wing, big at the same-side elbow, passer cuts weak side', 'screen arrives once the cutter has cleared',
+                  'swing pass -> weak-side cut -> side ball screen -> drive middle', 'drop (pull-up) or switch (post the mismatch)',
+                  'pull-up vs drop; seal + post entry vs switch', 'X4 drops -> pull-up; X4 switches -> roll, seal, post entry',
+                  'screener walks across the top; cutter stays in the lane', 'two-option branch card',
+                  [], ['lab-s2-wing-pnr-switch', 'lab-s2-wing-pnr-drop']),
     'Spain PnR': ('O', 'Ball screen with a back screen on the roller\'s defender: the big rolls free or the shooter pops',
                   'handler top, big screens high, shooter back-screens X5 from the slot', 'back screen lands as the handler comes off',
                   'ball screen -> roll; 3rd man back-screens the big\'s defender -> pops to the arc',
@@ -90,7 +96,7 @@ S = {
     'Switch': ('D', 'Defenders exchange assignments at the screen', 'level switch', 'switch at contact', 'X5 takes the handler, X1 the roller', 'switch',
                'no drive gap', 'mismatch post / seal', 'late switch', 'switch arrows', ['e2al4-switch-good', 'e2al4-switch-bad', 'switch-a-seal', 'switch-b-drive', 'e2al3-c5-switch'], ['lab-s2-pnr-switch']),
     'Ice': ('D', 'Force the side ball screen to the baseline', 'X1 top side, X5 low', 'ice as the screen arrives', 'X1 jumps top side, X5 drops low', 'ice',
-            'no middle drive', 'baseline pull-up / pop', 'X5 not low enough', 'force arrow', ['e2al4-ice-good', 'e2al4-ice-bad', 'e2al4-ice-pop', 'v4-ice-contain', 'v4-ice-reject'], []),
+            'no middle drive', 'baseline pull-up / pop', 'X5 not low enough', 'force arrow', ['e2al4-ice-good', 'e2al4-ice-bad', 'e2al4-ice-pop', 'v4-ice-contain', 'v4-ice-reject'], ['lab-s2-pnr-ice']),
     'Weak': ('D', 'Force the handler to his weak hand (away from the screen)', 'on-ball shades the strong hand', 'before the screen',
              'X1 forces weak hand, X5 drops', 'weak', 'handler on his weak hand', 'reject the screen', 'shading lost', 'force arrow', [], []),
     'Show and recover': ('D', 'Big shows high to stop the ball, then recovers to the roller', 'big above the screen', 'show then recover',
@@ -110,7 +116,7 @@ S = {
                   'nail help, recover', 'help', 'drive stopped at the elbow', 'kick-out to the helper\'s man', 'helps too far', 'help arrow',
                   ['e2al7-mid-x2', 'e2al7-mid-x5', 'e2al9-mid-commit'], ['lab-s2-nail-help']),
     'Low man': ('D', 'Weak-side low defender tags the roller', 'weak-side corner/dunker defender', 'on the roll', 'tag the roll, recover', 'help',
-                'roll stopped', 'kick to the corner', 'no tag', 'tag ring', ['lab-lm-right', 'lab-lm-right-v3', 'lab-lm-wrong', 'e2al9-pnr-tag'], []),
+                'roll stopped', 'kick to the corner', 'no tag', 'tag ring', ['lab-lm-right', 'lab-lm-right-v3', 'lab-lm-wrong', 'e2al9-pnr-tag'], ['lab-s2-pnr-low-man-help']),
     'Closeouts': ('D', 'Close out to a shooter under control', 'helper to the catch', 'on the pass', 'sprint, chop, contest', 'closeout', 'shot contested',
                   'drive vs the closeout', 'flying closeout', 'closeout arrow', ['e2al9-close-good', 'e2al9-close-bad'], []),
     'Transition D': ('D', 'Get back: protect the rim, stop the ball, match up', 'full court', 'on the change of possession', 'sprint back, stop ball',
