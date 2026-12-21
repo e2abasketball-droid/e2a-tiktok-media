@@ -65,28 +65,26 @@
       "L3/COACH_REVIEW": 12
     },
     "by_level_type": {
-      "L1/animation": 2,
-      "L1/decision": 12,
+      "L1/decision": 9,
       "L1/error_spot": 3,
-      "L1/hotspot": 7,
+      "L1/hotspot": 11,
       "L1/mcq": 33,
-      "L1/multi": 2,
+      "L1/multi": 3,
       "L1/order": 1,
-      "L2/animation": 3,
+      "L2/animation": 4,
       "L2/decision": 28,
-      "L2/diagram": 3,
-      "L2/error_spot": 6,
-      "L2/hotspot": 12,
+      "L2/diagram": 2,
+      "L2/error_spot": 9,
+      "L2/hotspot": 11,
       "L2/mcq": 19,
-      "L2/multi": 2,
       "L2/order": 7,
-      "L3/animation": 8,
-      "L3/decision": 22,
-      "L3/diagram": 8,
-      "L3/error_spot": 13,
-      "L3/hotspot": 13,
+      "L3/animation": 9,
+      "L3/decision": 25,
+      "L3/diagram": 9,
+      "L3/error_spot": 10,
+      "L3/hotspot": 10,
       "L3/mcq": 19,
-      "L3/multi": 13,
+      "L3/multi": 14,
       "L3/order": 4
     },
     "by_origin": {
@@ -106,70 +104,6 @@
     }
   },
   "questions": [
-    {
-      "id": "Q-IQ-CM-01-crowded",
-      "level": "L1",
-      "level_name": "Foundation",
-      "concepts": [
-        "spacing-drive-kick"
-      ],
-      "competency": "CMP-SPACE",
-      "difficulty": 1,
-      "lessons": [
-        "E2AL-007",
-        "E2AL-015",
-        "E2AL-021"
-      ],
-      "lesson_refs": [
-        {
-          "episode": "E2AL-007",
-          "master_time_s": 369.92,
-          "chapter": "SPACING DURING PICK AND ROLL",
-          "version_note": "time re-anchored on the current-version narration (props_latest)",
-          "props": "props_latest"
-        }
-      ],
-      "type": "error_spot",
-      "stem": "Coach Mode. This possession contains a mistake. What is the teaching point?",
-      "context": "Pick and roll, frozen when the drive gets stuck.",
-      "media": {
-        "kind": "situation",
-        "ref": "IQV03:CM-01-crowded",
-        "play": "iq:E2AL-007/crowd",
-        "t": 1.97,
-        "t_start": 0.0,
-        "svg": "media/Q-IQ-CM-01-crowded.svg"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": "O2 and O3 share one space, so X2 guards both",
-          "correct": true,
-          "why": "Yes. Two players in one space: one defender guards both. Too close to the ball handler. Measured: O2-O3 2.0 m; nearest defender to O3 is X2 (0.9 m); nearest defender to O2 is X2 (1.2 m)."
-        },
-        {
-          "id": "b",
-          "text": "The roller O5 is too close to the ball",
-          "correct": false,
-          "why": "O5 is far from the ball; the problem is the two perimeter players. Measured: O5-O1 5.6 m."
-        },
-        {
-          "id": "c",
-          "text": "The weak-side wing O4 drifted into the lane",
-          "correct": false,
-          "why": "O4 is outside the lane. Measured: O4 at (5.0,6.9)."
-        }
-      ],
-      "explanation": "A pick and roll is a five-player action. Two players in one space let one defender guard both.",
-      "source": "E2AL-007 master narration at 373.6 s (chapter \"COMMON MISTAKES\"): \"action. Two players in one space: one defender guards both.\" | play E2AL-007/crowd t=1.97 s (answer computed from the play tracks by interactive/learn-iq, V03)",
-      "review": "AUTO_VALIDATED",
-      "review_basis": "answer computed from / checked against the master play tracks (interactive/learn-iq build, selftest 434 corruptions caught); narration quoted from the master",
-      "origin": {
-        "file": "interactive/learn-iq/scenarios.json",
-        "id": "CM-01-crowded",
-        "mode": "coach"
-      }
-    },
     {
       "id": "Q-IQ-CM-10-overrun",
       "level": "L1",
@@ -234,68 +168,354 @@
       }
     },
     {
-      "id": "Q-IQ-DR-05-front-lob",
+      "id": "Q-IQ-CM-11-no-rim",
       "level": "L1",
       "level_name": "Foundation",
       "concepts": [
-        "post-defense",
-        "help-rotation"
+        "transition-defense"
       ],
-      "competency": "CMP-DEF",
+      "competency": "CMP-SYSTEMS",
       "difficulty": 2,
       "lessons": [
-        "E2AL-028",
-        "E2AL-060",
-        "E2AL-009"
+        "E2AL-038"
       ],
       "lesson_refs": [
         {
-          "episode": "E2AL-028",
-          "master_time_s": 115.93,
-          "chapter": "FULL-FRONT DENIAL",
+          "episode": "E2AL-038",
+          "master_time_s": 303.25,
+          "chapter": "COMMON MISTAKES",
+          "version_note": "time re-anchored on the current-version narration (props_latest)",
+          "props": "props_latest"
+        }
+      ],
+      "type": "error_spot",
+      "stem": "Coach Mode. This possession contains a mistake. What is the teaching point?",
+      "context": "The defense is running back.",
+      "media": {
+        "kind": "situation",
+        "ref": "IQV03:CM-11-no-rim",
+        "play": "iq:E2AL-038/m-norim",
+        "t": 2.894,
+        "t_start": 0.0,
+        "svg": "media/Q-IQ-CM-11-no-rim.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Nobody is protecting the basket when the ball goes ahead to O5",
+          "correct": true,
+          "why": "Yes. Nobody protecting the basket. The first one back takes the rim. Measured: next ball event: O1 passes to O5; X1-rim 6.5 m; X2-rim 3.5 m; X3-rim 5.1 m; X4-rim 3.7 m; X5-rim 11.8 m."
+        },
+        {
+          "id": "b",
+          "text": "Two defenders stop the ball and leave a runner",
+          "correct": false,
+          "why": "Only one defender is near the ball. Measured: X2-O1 10.1 m."
+        },
+        {
+          "id": "c",
+          "text": "O1 beats his man off the dribble",
+          "correct": false,
+          "why": "O1 passes ahead. Measured: next ball event: O1 passes to O5."
+        }
+      ],
+      "explanation": "In transition the first defender back takes the rim; then stop the ball, then match up.",
+      "source": "E2AL-038 master narration at 307.1 s (chapter \"COMMON MISTAKES\"): \"the runner. Nobody protecting the basket. The first one back takes the rim.\" | play E2AL-038/m-norim t=2.89 s (answer computed from the play tracks by interactive/learn-iq, V03)",
+      "review": "AUTO_VALIDATED",
+      "review_basis": "answer computed from / checked against the master play tracks (interactive/learn-iq build, selftest 434 corruptions caught); narration quoted from the master",
+      "origin": {
+        "file": "interactive/learn-iq/scenarios.json",
+        "id": "CM-11-no-rim",
+        "mode": "coach"
+      }
+    },
+    {
+      "id": "Q-IQ-DR-08-drop-low-man",
+      "level": "L1",
+      "level_name": "Foundation",
+      "concepts": [
+        "pnr-coverages",
+        "help-rotation"
+      ],
+      "competency": "CMP-SYSTEMS",
+      "difficulty": 2,
+      "lessons": [
+        "E2AL-004",
+        "E2AL-044",
+        "E2AL-056"
+      ],
+      "lesson_refs": [
+        {
+          "episode": "E2AL-004",
+          "master_time_s": 32.66,
+          "chapter": "UNDERSTANDING PICK AND ROLL DEFENSE",
           "version_note": "time re-anchored on the current-version narration (props_latest)",
           "props": "props_latest"
         }
       ],
       "type": "decision",
-      "stem": "Who takes the lob away?",
-      "context": "X5 is fronting the post. The only pass left is the lob.",
+      "stem": "Who protects the rim and tags the roller?",
+      "context": "Drop coverage. The roller is diving to the rim.",
       "media": {
         "kind": "situation",
-        "ref": "IQV03:DR-05-front-lob",
-        "play": "iq:E2AL-028/front",
-        "t": 1.1,
+        "ref": "IQV03:DR-08-drop-low-man",
+        "play": "iq:E2AL-004/drop-good",
+        "t": 2.55,
         "t_start": 0.0,
-        "svg": "media/Q-IQ-DR-05-front-lob.svg"
+        "svg": "media/Q-IQ-DR-08-drop-low-man.svg"
       },
       "options": [
         {
           "id": "a",
-          "text": "X4, the weak-side defender in the paint",
+          "text": "X3, the low man",
           "correct": true,
-          "why": "Yes. That is why the weak-side defender must be in the paint: he comes and takes the lob away. Measured: X4->O5 3.1->1.5 m; X4-O5 1.5 m."
+          "why": "Yes. Behind them, the low man protects the rim and tags the roller. It is a five-player job. Measured: X3->O5 8.2->1.5 m; X3-O5 1.5 m."
         },
         {
           "id": "b",
-          "text": "X5 turns and chases the lob",
+          "text": "X4 at the top",
           "correct": false,
-          "why": "The fronting defender is on the wrong side; he cannot recover in time. Measured: X5->rim 3.2->3.2 m; X5-rim 3.2 m."
+          "why": "X4 helps and stays ready to close out. Measured: X4->O5 4.8->3.4 m; X4-O5 3.4 m."
         },
         {
           "id": "c",
-          "text": "X3 from the top of the zone",
+          "text": "X2 from the far corner",
           "correct": false,
-          "why": "X3 is too far away and stays home. Measured: X3->O5 4.7->4.7 m; X3-O5 4.7 m."
+          "why": "X2 stays home and ready to close out. Measured: X2->O5 8.0->5.3 m; X2-O5 5.3 m."
         }
       ],
-      "explanation": "Fronting the post only works with weak-side help in the paint ready for the lob.",
-      "source": "E2AL-028 master narration at 119.7 s (chapter \"FULL-FRONT DENIAL\"): \"left is the lob. That is why the weak-side defender must be in the paint. Here he comes, and takes the lob away.\" | play E2AL-028/front t=1.10 s (answer computed from the play tracks by interactive/learn-iq, V03)",
+      "explanation": "In drop, the big contains two on two; behind them the low man protects the rim and tags the roller.",
+      "source": "E2AL-004 master narration at 36.3 s (chapter \"UNDERSTANDING PICK AND ROLL DEFENSE\"): \"the rim and tags the roller. The other two help, and stay ready to close out. It is a five-player job.\" | play E2AL-004/drop-good t=2.55 s (answer computed from the play tracks by interactive/learn-iq, V03)",
       "review": "AUTO_VALIDATED",
       "review_basis": "answer computed from / checked against the master play tracks (interactive/learn-iq build, selftest 434 corruptions caught); narration quoted from the master",
       "origin": {
         "file": "interactive/learn-iq/scenarios.json",
-        "id": "DR-05-front-lob",
+        "id": "DR-08-drop-low-man",
         "mode": "defense"
+      }
+    },
+    {
+      "id": "Q-IQ-FA-01-zone-late-skip",
+      "level": "L1",
+      "level_name": "Foundation",
+      "concepts": [
+        "zone-attack-principles"
+      ],
+      "competency": "CMP-ZONE",
+      "difficulty": 3,
+      "lessons": [
+        "E2AL-001",
+        "E2AL-008",
+        "E2AL-014"
+      ],
+      "lesson_refs": [
+        {
+          "episode": "E2AL-001",
+          "master_time_s": 191.28,
+          "chapter": "BALL REVERSAL & OVERLOADING",
+          "version_note": "time re-anchored on the current-version narration (props_latest)",
+          "props": "props_latest"
+        }
+      ],
+      "type": "hotspot",
+      "stem": "Freeze frame. O3 has the ball. Which attacker has the biggest advantage right now?",
+      "context": "The ball is on the strong side of the 2-3 zone. Watch how far the weak side has to travel.",
+      "media": {
+        "kind": "situation",
+        "ref": "IQV03:FA-01-zone-late-skip",
+        "play": "iq:E2AL-001/c5-skip",
+        "t": 5.666,
+        "t_start": 1.666,
+        "svg": "media/Q-IQ-FA-01-zone-late-skip.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "target": "O1",
+          "text": "O1 (top of the key)",
+          "correct": false,
+          "why": "No. O1: nearest defender X2 at 2.5 m."
+        },
+        {
+          "id": "b",
+          "target": "O2",
+          "text": "O2 (left corner)",
+          "correct": true,
+          "why": "Yes. O2: nearest defender X4 at 5.6 m. Clearly the most open (next best 3.1 m less)."
+        },
+        {
+          "id": "c",
+          "target": "O4",
+          "text": "O4 (nail / middle)",
+          "correct": false,
+          "why": "No. O4: nearest defender X2 at 0.6 m."
+        },
+        {
+          "id": "d",
+          "target": "O5",
+          "text": "O5 (right short corner / dunker spot)",
+          "correct": false,
+          "why": "No. O5: nearest defender X3 at 1.8 m."
+        }
+      ],
+      "explanation": "The zone shifted to the ball and the weak side is late: the skip pass reaches O2 before the defender does.",
+      "source": "E2AL-001 master narration at 195.1 s (chapter \"BALL REVERSAL & OVERLOADING\"): \"travel. When it is late, a skip pass reaches the weak side first. An overload\" | play E2AL-001/c5-skip t=5.67 s (answer computed from the play tracks by interactive/learn-iq, V03)",
+      "review": "AUTO_VALIDATED",
+      "review_basis": "answer computed from / checked against the master play tracks (interactive/learn-iq build, selftest 434 corruptions caught); narration quoted from the master",
+      "origin": {
+        "file": "interactive/learn-iq/scenarios.json",
+        "id": "FA-01-zone-late-skip",
+        "mode": "find"
+      }
+    },
+    {
+      "id": "Q-IQ-FA-02-spain-help-lift",
+      "level": "L1",
+      "level_name": "Foundation",
+      "concepts": [
+        "pnr-offense-reads",
+        "help-rotation"
+      ],
+      "competency": "CMP-READ",
+      "difficulty": 3,
+      "lessons": [
+        "E2AL-003",
+        "E2AL-034",
+        "E2AL-047"
+      ],
+      "lesson_refs": [
+        {
+          "episode": "E2AL-003",
+          "master_time_s": 220.86,
+          "chapter": "THE OTHER TWO PLAYERS",
+          "version_note": "time re-anchored on the current-version narration (props_latest)",
+          "props": "props_latest"
+        }
+      ],
+      "type": "hotspot",
+      "stem": "Freeze frame. O1 has the ball. Which attacker has the biggest advantage right now?",
+      "context": "The weak-side defender helps on the roller. The weak side lifts.",
+      "media": {
+        "kind": "situation",
+        "ref": "IQV03:FA-02-spain-help-lift",
+        "play": "iq:E2AL-003/e2al3-c6-help",
+        "t": 2.9,
+        "t_start": 0.0,
+        "svg": "media/Q-IQ-FA-02-spain-help-lift.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "target": "O2",
+          "text": "O2 (nail / middle)",
+          "correct": false,
+          "why": "No. O2: nearest defender X2 at 2.0 m."
+        },
+        {
+          "id": "b",
+          "target": "O3",
+          "text": "O3 (left corner)",
+          "correct": false,
+          "why": "No. O3: nearest defender X3 at 1.8 m."
+        },
+        {
+          "id": "c",
+          "target": "O4",
+          "text": "O4 (right mid-range (inside the arc))",
+          "correct": true,
+          "why": "Yes. O4: nearest defender X4 at 4.5 m. Clearly the most open (next best 2.5 m less)."
+        },
+        {
+          "id": "d",
+          "target": "O5",
+          "text": "O5 (high post / free-throw line)",
+          "correct": false,
+          "why": "No. O5: nearest defender X2 at 1.2 m."
+        }
+      ],
+      "explanation": "The weak-side defender helped on the roller. Four lifts, and the kick-out punishes the help with an open shot.",
+      "source": "E2AL-003 master narration at 223.7 s (chapter \"THE OTHER TWO PLAYERS\"): \"Here, the weak-side defender helps on the roller. Four lifts, one kicks it out, and the help is punished with an\" | play E2AL-003/e2al3-c6-help t=2.90 s (answer computed from the play tracks by interactive/learn-iq, V03)",
+      "review": "AUTO_VALIDATED",
+      "review_basis": "answer computed from / checked against the master play tracks (interactive/learn-iq build, selftest 434 corruptions caught); narration quoted from the master",
+      "origin": {
+        "file": "interactive/learn-iq/scenarios.json",
+        "id": "FA-02-spain-help-lift",
+        "mode": "find"
+      }
+    },
+    {
+      "id": "Q-IQ-FA-03-press-safety-up",
+      "level": "L1",
+      "level_name": "Foundation",
+      "concepts": [
+        "press-break-principles",
+        "spacing-drive-kick"
+      ],
+      "competency": "CMP-ZONE",
+      "difficulty": 3,
+      "lessons": [
+        "E2AL-006",
+        "E2AL-011",
+        "E2AL-019"
+      ],
+      "lesson_refs": [
+        {
+          "episode": "E2AL-006",
+          "master_time_s": 184.0,
+          "chapter": "ESCAPING TRAPS",
+          "version_note": "time re-anchored on the current-version narration (props_latest)",
+          "props": "props_latest"
+        }
+      ],
+      "type": "hotspot",
+      "stem": "Freeze frame. O1 has the ball. Which attacker has the biggest advantage right now?",
+      "context": "Breaking the 1-2-1-1. The safety has stepped up to the trap.",
+      "media": {
+        "kind": "situation",
+        "ref": "IQV03:FA-03-press-safety-up",
+        "play": "iq:E2AL-006/c6-s3",
+        "t": 4.05,
+        "t_start": 0.05,
+        "svg": "media/Q-IQ-FA-03-press-safety-up.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "target": "O2",
+          "text": "O2 (backcourt)",
+          "correct": true,
+          "why": "Yes. O2: nearest defender X3 at 6.8 m. Clearly the most open (next best 4.0 m less)."
+        },
+        {
+          "id": "b",
+          "target": "O3",
+          "text": "O3 (backcourt)",
+          "correct": false,
+          "why": "No. O3: nearest defender X3 at 1.6 m."
+        },
+        {
+          "id": "c",
+          "target": "O4",
+          "text": "O4 (backcourt)",
+          "correct": false,
+          "why": "No. O4: nearest defender X1 at 2.8 m."
+        },
+        {
+          "id": "d",
+          "target": "O5",
+          "text": "O5 (backcourt)",
+          "correct": false,
+          "why": "No. O5: nearest defender X5 at 1.4 m."
+        }
+      ],
+      "explanation": "When the safety steps up, nobody is left deep: throw over the first line to the player behind the press.",
+      "source": "E2AL-006 master narration at 188.0 s (chapter \"ESCAPING TRAPS\"): \"gap. Solution three: the safety steps up. Throw over the first line.\" | play E2AL-006/c6-s3 t=4.05 s (answer computed from the play tracks by interactive/learn-iq, V03)",
+      "review": "AUTO_VALIDATED",
+      "review_basis": "answer computed from / checked against the master play tracks (interactive/learn-iq build, selftest 434 corruptions caught); narration quoted from the master",
+      "origin": {
+        "file": "interactive/learn-iq/scenarios.json",
+        "id": "FA-03-press-safety-up",
+        "mode": "find"
       }
     },
     {
@@ -448,6 +668,81 @@
       }
     },
     {
+      "id": "Q-IQ-FA-10-131-weak-shooter",
+      "level": "L1",
+      "level_name": "Foundation",
+      "concepts": [
+        "press-traps-rotations",
+        "zone-attack-principles"
+      ],
+      "competency": "CMP-SYSTEMS",
+      "difficulty": 2,
+      "lessons": [
+        "E2AL-035",
+        "E2AL-005",
+        "E2AL-001"
+      ],
+      "lesson_refs": [
+        {
+          "episode": "E2AL-035",
+          "master_time_s": 258.88,
+          "chapter": "COMMON MISTAKES",
+          "version_note": "time re-anchored on the current-version narration (props_latest)",
+          "props": "props_latest"
+        }
+      ],
+      "type": "hotspot",
+      "stem": "Freeze frame. O1 has the ball. Which attacker has the biggest advantage right now?",
+      "context": "The 1-3-1 half-court trap closes on the ball.",
+      "media": {
+        "kind": "situation",
+        "ref": "IQV03:FA-10-131-weak-shooter",
+        "play": "iq:E2AL-035/m_shooter",
+        "t": 5.233,
+        "t_start": 1.233,
+        "svg": "media/Q-IQ-FA-10-131-weak-shooter.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "target": "O2",
+          "text": "O2 (left wing)",
+          "correct": false,
+          "why": "No. O2: nearest defender X5 at 1.4 m."
+        },
+        {
+          "id": "b",
+          "target": "O3",
+          "text": "O3 (right wing)",
+          "correct": true,
+          "why": "Yes. O3: nearest defender X2 at 8.1 m. Clearly the most open (next best 1.4 m less)."
+        },
+        {
+          "id": "c",
+          "target": "O4",
+          "text": "O4 (left corner)",
+          "correct": false,
+          "why": "No. O4: nearest defender X2 at 6.7 m."
+        },
+        {
+          "id": "d",
+          "target": "O5",
+          "text": "O5 (right mid-range (inside the arc))",
+          "correct": false,
+          "why": "No. O5: nearest defender X2 at 3.2 m."
+        }
+      ],
+      "explanation": "The trap pulled the zone to the ball and nobody stayed with the weak-side shooter: skip pass, open three.",
+      "source": "E2AL-035 master narration at 262.0 s (chapter \"COMMON MISTAKES\"): \"Close the gap. Losing the weak-side shooter. Skip pass, open three.\" | play E2AL-035/m_shooter t=5.23 s (answer computed from the play tracks by interactive/learn-iq, V03)",
+      "review": "AUTO_VALIDATED",
+      "review_basis": "answer computed from / checked against the master play tracks (interactive/learn-iq build, selftest 434 corruptions caught); narration quoted from the master",
+      "origin": {
+        "file": "interactive/learn-iq/scenarios.json",
+        "id": "FA-10-131-weak-shooter",
+        "mode": "find"
+      }
+    },
+    {
       "id": "Q-IQ-FA-13-silent-recovery",
       "level": "L1",
       "level_name": "Foundation",
@@ -520,136 +815,6 @@
         "file": "interactive/learn-iq/scenarios.json",
         "id": "FA-13-silent-recovery",
         "mode": "find"
-      }
-    },
-    {
-      "id": "Q-IQ-IQ-03-help-big",
-      "level": "L1",
-      "level_name": "Foundation",
-      "concepts": [
-        "spacing-drive-kick",
-        "help-rotation"
-      ],
-      "competency": "CMP-SPACE",
-      "difficulty": 2,
-      "lessons": [
-        "E2AL-007",
-        "E2AL-015",
-        "E2AL-021"
-      ],
-      "lesson_refs": [
-        {
-          "episode": "E2AL-007",
-          "master_time_s": 123.3,
-          "chapter": "SPACING DURING MIDDLE PENETRATION",
-          "version_note": "time re-anchored on the current-version narration (props_latest)",
-          "props": "props_latest"
-        }
-      ],
-      "type": "decision",
-      "stem": "Middle drive. Watch who helps. You are O1. Where does the ball go?",
-      "context": "Weak-side help read (A)",
-      "media": {
-        "kind": "situation",
-        "ref": "IQV03:IQ-03-help-big",
-        "play": "iq:E2AL-007/mid-x5",
-        "t": 1.975,
-        "t_start": 0.0,
-        "svg": "media/Q-IQ-IQ-03-help-big.svg"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": "Drop it off to O5",
-          "correct": true,
-          "why": "Yes. The big's defender X5 stepped up to stop you, so the drop-off to O5 is open."
-        },
-        {
-          "id": "b",
-          "text": "Kick it out to O2",
-          "correct": false,
-          "why": "X2 stayed with O2. The kick-out is covered this time; the help came from the big."
-        },
-        {
-          "id": "c",
-          "text": "Keep going to the rim",
-          "correct": false,
-          "why": "X5 is already in front of you. The help left someone open: find him."
-        }
-      ],
-      "explanation": "Yes. The big's defender X5 stepped up to stop you, so the drop-off to O5 is open.",
-      "source": "E2AL-007 master narration at 126.8 s (chapter \"SPACING DURING MIDDLE PENETRATION\"): \"into a clear passing line, not up and behind the drive. The big moves into the\" | play E2AL-007/mid-x5 t=1.98 s (answer computed from the play tracks by interactive/learn-iq, V03)",
-      "review": "AUTO_VALIDATED",
-      "review_basis": "answer computed from / checked against the master play tracks (interactive/learn-iq build, selftest 434 corruptions caught); narration quoted from the master",
-      "origin": {
-        "file": "interactive/learn-iq/scenarios.json",
-        "id": "IQ-03-help-big",
-        "mode": "wwyd"
-      }
-    },
-    {
-      "id": "Q-IQ-IQ-03b-help-wing",
-      "level": "L1",
-      "level_name": "Foundation",
-      "concepts": [
-        "spacing-drive-kick",
-        "help-rotation"
-      ],
-      "competency": "CMP-SPACE",
-      "difficulty": 2,
-      "lessons": [
-        "E2AL-007",
-        "E2AL-015",
-        "E2AL-021"
-      ],
-      "lesson_refs": [
-        {
-          "episode": "E2AL-007",
-          "master_time_s": 135.15,
-          "chapter": "SPACING DURING MIDDLE PENETRATION",
-          "version_note": "time re-anchored on the current-version narration (props_latest)",
-          "props": "props_latest"
-        }
-      ],
-      "type": "decision",
-      "stem": "Same drive. Watch the help again. Where does the ball go now?",
-      "context": "Weak-side help read (B)",
-      "media": {
-        "kind": "situation",
-        "ref": "IQV03:IQ-03b-help-wing",
-        "play": "iq:E2AL-007/mid-x2",
-        "t": 2.005,
-        "t_start": 0.0,
-        "svg": "media/Q-IQ-IQ-03b-help-wing.svg"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": "Drop it off to O5",
-          "correct": false,
-          "why": "X5 stayed home with O5. The drop-off is covered this time."
-        },
-        {
-          "id": "b",
-          "text": "Kick it out to O2",
-          "correct": true,
-          "why": "Yes. The wing's defender X2 helped on the drive, so the kick-out to O2 is open."
-        },
-        {
-          "id": "c",
-          "text": "Keep going to the rim",
-          "correct": false,
-          "why": "X2 has come to meet you. The help left a shooter: find him."
-        }
-      ],
-      "explanation": "Yes. The wing's defender X2 helped on the drive, so the kick-out to O2 is open.",
-      "source": "E2AL-007 master narration at 139.1 s (chapter \"SPACING DURING MIDDLE PENETRATION\"): \"is open. If the wing's defender helps, the kick-out is open.\" | play E2AL-007/mid-x2 t=2.00 s (answer computed from the play tracks by interactive/learn-iq, V03)",
-      "review": "AUTO_VALIDATED",
-      "review_basis": "answer computed from / checked against the master play tracks (interactive/learn-iq build, selftest 434 corruptions caught); narration quoted from the master",
-      "origin": {
-        "file": "interactive/learn-iq/scenarios.json",
-        "id": "IQ-03b-help-wing",
-        "mode": "wwyd"
       }
     },
     {
@@ -780,131 +945,81 @@
       }
     },
     {
-      "id": "Q-IQ-PP-01-baseline-help",
+      "id": "Q-IQ-PV-04-32-zone-sinks",
       "level": "L1",
       "level_name": "Foundation",
       "concepts": [
+        "zone-defense-principles",
         "spacing-drive-kick"
       ],
-      "competency": "CMP-SPACE",
-      "difficulty": 1,
+      "competency": "CMP-SYSTEMS",
+      "difficulty": 2,
       "lessons": [
-        "E2AL-007",
-        "E2AL-015",
-        "E2AL-021"
+        "E2AL-012",
+        "E2AL-002",
+        "E2AL-013"
       ],
       "lesson_refs": [
         {
-          "episode": "E2AL-007",
-          "master_time_s": 170.82,
-          "chapter": "SPACING DURING BASELINE PENETRATION",
+          "episode": "E2AL-012",
+          "master_time_s": 172.42,
+          "chapter": "BASELINE & SHORT CORNER",
           "version_note": "time re-anchored on the current-version narration (props_latest)",
           "props": "props_latest"
         }
       ],
-      "type": "animation",
-      "stem": "Pause. What happens next in this possession?",
-      "context": "Baseline drive. Watch the ball-side corner defender.",
+      "type": "multi",
+      "stem": "O2 has the ball. Select EVERY teammate he can pass to right now (open lane and open receiver).",
+      "context": "All five defenders sink to protect the rim.",
       "media": {
         "kind": "situation",
-        "ref": "IQV03:PP-01-baseline-help",
-        "play": "iq:E2AL-007/bl-along",
-        "t": 1.989,
+        "ref": "IQV03:PV-04-32-zone-sinks",
+        "play": "iq:E2AL-012/c5-collapse",
+        "t": 1.798,
         "t_start": 0.0,
-        "svg": "media/Q-IQ-PP-01-baseline-help.svg"
+        "svg": "media/Q-IQ-PV-04-32-zone-sinks.svg"
       },
       "options": [
         {
           "id": "a",
-          "text": "The pass along the baseline finds O2 in the corner",
+          "target": "O1",
+          "text": "Pass to O1 (top of the key)",
           "correct": true,
-          "why": "Yes. The ball-side corner helped: catch and shoot. Measured: next ball event: O1 passes to O2."
+          "why": "Yes. Lane open: 2.19 m clear of the nearest defender (X1), receiver free by 4.3 m. Acceptable; it is open, but the play's pass goes to the shooter the collapse left furthest from help."
         },
         {
           "id": "b",
-          "text": "O1 finishes at the rim",
-          "correct": false,
-          "why": "The help is there; the ball moves. Measured: next ball event: O1 passes to O2."
+          "target": "O3",
+          "text": "Pass to O3 (right wing)",
+          "correct": true,
+          "why": "Yes. Lane open: 1.33 m clear of the nearest defender (X1), receiver free by 5.1 m. This is the pass the play makes."
         },
         {
           "id": "c",
-          "text": "O1 kicks it back out to O3",
+          "target": "O4",
+          "text": "Pass to O4 (left corner)",
           "correct": false,
-          "why": "The open man is in the corner the help left. Measured: next ball event: O1 passes to O2."
+          "why": "No. Closed: X3 is 0.65 m from the passing line (needs >= 1.0 m) or the receiver is covered (5.0 m)."
+        },
+        {
+          "id": "d",
+          "target": "O5",
+          "text": "Pass to O5 (right corner)",
+          "correct": false,
+          "why": "No. Closed: X2 is 0.10 m from the passing line (needs >= 1.0 m) or the receiver is covered (6.4 m)."
         }
       ],
-      "explanation": "When the ball-side corner defender helps on a baseline drive, the pass along the baseline finds the corner.",
-      "source": "E2AL-007 master narration at 172.6 s (chapter \"SPACING DURING BASELINE PENETRATION\"): \"Here, the corner defender jumps to stop the drive. The pass along the baseline finds the corner:\" | play E2AL-007/bl-along t=1.99 s (answer computed from the play tracks by interactive/learn-iq, V03)",
+      "explanation": "If all five sink, the shooters are open. Protect the rim, but do not collapse. Several lanes are open; the play passes to O3.",
+      "source": "E2AL-012 master narration at 176.2 s (chapter \"BASELINE & SHORT CORNER\"): \"Protect the rim, but do not collapse. If all five sink, the shooters are open.\" | play E2AL-012/c5-collapse t=1.80 s (answer computed from the play tracks by interactive/learn-iq, V03)",
       "review": "AUTO_VALIDATED",
       "review_basis": "answer computed from / checked against the master play tracks (interactive/learn-iq build, selftest 434 corruptions caught); narration quoted from the master",
       "origin": {
         "file": "interactive/learn-iq/scenarios.json",
-        "id": "PP-01-baseline-help",
-        "mode": "predict"
-      }
-    },
-    {
-      "id": "Q-IQ-PP-09-denied-backdoor",
-      "level": "L1",
-      "level_name": "Foundation",
-      "concepts": [
-        "off-ball-cuts"
-      ],
-      "competency": "CMP-SPACE",
-      "difficulty": 1,
-      "lessons": [
-        "E2AL-017",
-        "E2AL-015"
-      ],
-      "lesson_refs": [
-        {
-          "episode": "E2AL-017",
-          "master_time_s": 40.12,
-          "chapter": "PRINCIPLES VERSUS SET PLAYS",
-          "version_note": "time re-anchored on the current-version narration (props_latest)",
-          "props": "props_latest"
-        }
-      ],
-      "type": "animation",
-      "stem": "Pause. What happens next in this possession?",
-      "context": "The guard wants to pass to the wing, but the wing is denied.",
-      "media": {
-        "kind": "situation",
-        "ref": "IQV03:PP-09-denied-backdoor",
-        "play": "iq:E2AL-017/bd",
-        "t": 1.0,
-        "t_start": 0.0,
-        "svg": "media/Q-IQ-PP-09-denied-backdoor.svg"
+        "id": "PV-04-32-zone-sinks",
+        "mode": "pass"
       },
-      "options": [
-        {
-          "id": "a",
-          "text": "O2 cuts backdoor and gets the ball near the rim",
-          "correct": true,
-          "why": "Yes. If the wing is denied, he cuts backdoor. Measured: next ball event: O1 passes to O2; O2-rim 2.5 m."
-        },
-        {
-          "id": "b",
-          "text": "O2 keeps asking for the ball on the wing",
-          "correct": false,
-          "why": "He cuts. Measured: O2-rim 2.5 m."
-        },
-        {
-          "id": "c",
-          "text": "O1 drives instead",
-          "correct": false,
-          "why": "O1 hits the cutter. Measured: next ball event: O1 passes to O2."
-        }
-      ],
-      "explanation": "Read and react rule: a denied wing cuts backdoor.",
-      "source": "E2AL-017 master narration at 43.6 s (chapter \"PRINCIPLES VERSUS SET PLAYS\"): \"until the defense takes the first option away. Principles tell players what to do when the defense\" | play E2AL-017/bd t=1.00 s (answer computed from the play tracks by interactive/learn-iq, V03)",
-      "review": "AUTO_VALIDATED",
-      "review_basis": "answer computed from / checked against the master play tracks (interactive/learn-iq build, selftest 434 corruptions caught); narration quoted from the master",
-      "origin": {
-        "file": "interactive/learn-iq/scenarios.json",
-        "id": "PP-09-denied-backdoor",
-        "mode": "predict"
-      }
+      "rule": "lane viable = no defender within 1.0 m of the pass segment (first/last 1.6 m ignored) and receiver >= 1.2 m from his nearest defender",
+      "scoring": "partial: +1/k per correct option chosen, -1/k per wrong option chosen, floor 0 (k = number of correct options)"
     },
     {
       "id": "Q-IQ-PV-05-gap-kick",
@@ -1457,114 +1572,58 @@
       }
     },
     {
-      "id": "Q-LAB-LL-R007-blob-a-rim",
+      "id": "Q-LAB-LL-R001-ddrag-a-pop",
       "level": "L1",
       "level_name": "Foundation",
       "concepts": [
-        "off-ball-screens-offense"
+        "pnr-offense-reads"
       ],
-      "competency": "CMP-ACTIONS",
-      "difficulty": 2,
+      "competency": "CMP-READ",
+      "difficulty": 3,
       "lessons": [
-        "E2AL-021",
-        "E2AL-030",
-        "E2AL-037"
+        "E2AL-003",
+        "E2AL-034",
+        "E2AL-047"
       ],
       "lesson_refs": [],
       "type": "decision",
-      "stem": "Baseline out of bounds, box set. You are O3 with the ball. Watch X5. What is the best read?",
-      "context": "BLOB box (A)",
+      "stem": "Double drag. Four pops, Five rolls. You are O1 with the ball. Watch X4. What is the best read?",
+      "context": "Double drag A",
       "media": {
         "kind": "situation",
-        "ref": "LAB:LL-R007-blob-a-rim",
-        "play": "tac:blob-a-rim",
-        "t": 2.1667,
+        "ref": "LAB:LL-R001-ddrag-a-pop",
+        "play": "tac:ddrag-a-pop",
+        "t": 3.4333,
         "t_start": 0.0,
-        "svg": "media/Q-LAB-LL-R007-blob-a-rim.svg"
+        "svg": "media/Q-LAB-LL-R001-ddrag-a-pop.svg"
       },
       "options": [
         {
           "id": "a",
-          "text": "Pass to O1 (left wing, safety)",
-          "correct": false,
-          "why": "Not the best read. O1: nearest defender X1 at 0.77 m, lane closed (X2 0.11 m from the line)."
-        },
-        {
-          "id": "b",
-          "text": "Pass to O5 (paint, left block)",
-          "correct": true,
-          "why": "Yes. O5: nearest defender X5 at 0.65 m, lane threatened (X3 1.19 m from the line). At the catch his shot window is contested (X5 1.19 m)."
-        },
-        {
-          "id": "c",
-          "text": "Pass to O2 (paint, right elbow)",
-          "correct": false,
-          "why": "Not the best read. O2: nearest defender X5 at 0.58 m, lane threatened (X3 1.07 m from the line)."
-        }
-      ],
-      "explanation": "The validated play does it: \"BLOB box (A): X4 stays home, O2 screens for O5, O3 -> O5, layup\".",
-      "source": "play blob-a-rim (BLOB box (A): X4 stays home, O2 screens for O5, O3 -> O5, layup), t=2.17 s; validated by template/scripts/test-play.mts",
-      "review": "AUTO_VALIDATED",
-      "review_basis": "answer = what the validated play does; decision model and visual-intelligence checks agree",
-      "origin": {
-        "file": "innovation-lab tools/lab/learnlab/items.json (branch claude/project-thread-r27ykq)",
-        "id": "LL-R007-blob-a-rim",
-        "kind": "read"
-      }
-    },
-    {
-      "id": "Q-LAB-LL-R010-flex-b-rim",
-      "level": "L1",
-      "level_name": "Foundation",
-      "concepts": [
-        "off-ball-screens-offense"
-      ],
-      "competency": "CMP-ACTIONS",
-      "difficulty": 2,
-      "lessons": [
-        "E2AL-021",
-        "E2AL-030",
-        "E2AL-037"
-      ],
-      "lesson_refs": [],
-      "type": "decision",
-      "stem": "Flex cut. You are O2 with the ball. Watch X3. What is the best read?",
-      "context": "Flex B",
-      "media": {
-        "kind": "situation",
-        "ref": "LAB:LL-R010-flex-b-rim",
-        "play": "tac:flex-b-rim",
-        "t": 2.6667,
-        "t_start": 0.0,
-        "svg": "media/Q-LAB-LL-R010-flex-b-rim.svg"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": "Shoot it from the right wing",
-          "correct": false,
-          "why": "Not the best read. O2 now: nearest defender X2 1 m, closing 0 m/s = shot window tight."
-        },
-        {
-          "id": "b",
-          "text": "Pass to O3 (paint, left corner)",
-          "correct": true,
-          "why": "Yes. O3: nearest defender X5 at 1.33 m, lane available (X1 1.98 m from the line). At the catch his shot window is open (X3 2.12 m)."
-        },
-        {
-          "id": "c",
           "text": "Drive it to the rim",
           "correct": false,
-          "why": "Not the best read. O2 drive: on-ball separation 1 m from X2."
+          "why": "Not the best read. O1 drive: on-ball separation 0.61 m from X5."
+        },
+        {
+          "id": "b",
+          "text": "Pass to O4 (right wing, first screener)",
+          "correct": true,
+          "why": "Yes. O4: nearest defender X4 at 4.59 m, lane threatened (X1 1.12 m from the line). At the catch his shot window is open (X4 4.36 m)."
+        },
+        {
+          "id": "c",
+          "text": "Pass to O5 (paint, second screener)",
+          "correct": false,
+          "why": "Not the best read. O5: nearest defender X4 at 0.84 m, lane available."
         }
       ],
-      "explanation": "The validated play does it: \"Flex B: X5 stays home, the cutter is open at the rim\". X5 stays with O5; X3 is caught on the flex screen; O2 hits O3 in stride, layup.",
-      "source": "play flex-b-rim (Flex B: X5 stays home, the cutter is open at the rim), t=2.67 s; validated by template/scripts/test-play.mts",
+      "explanation": "The validated play does it: \"Double drag A: help takes the roll, the pop is open\". O4 pops behind the arc, O5 rolls; X4 sinks to the roll; O1 hits O4 for three.",
+      "source": "play ddrag-a-pop (Double drag A: help takes the roll, the pop is open), t=3.43 s; validated by template/scripts/test-play.mts",
       "review": "AUTO_VALIDATED",
       "review_basis": "answer = what the validated play does; decision model and visual-intelligence checks agree",
       "origin": {
         "file": "innovation-lab tools/lab/learnlab/items.json (branch claude/project-thread-r27ykq)",
-        "id": "LL-R010-flex-b-rim",
+        "id": "LL-R001-ddrag-a-pop",
         "kind": "read"
       }
     },
@@ -3828,6 +3887,70 @@
       }
     },
     {
+      "id": "Q-IQ-CM-01-crowded",
+      "level": "L2",
+      "level_name": "Intermediate",
+      "concepts": [
+        "spacing-drive-kick"
+      ],
+      "competency": "CMP-SPACE",
+      "difficulty": 1,
+      "lessons": [
+        "E2AL-007",
+        "E2AL-015",
+        "E2AL-021"
+      ],
+      "lesson_refs": [
+        {
+          "episode": "E2AL-007",
+          "master_time_s": 369.92,
+          "chapter": "SPACING DURING PICK AND ROLL",
+          "version_note": "time re-anchored on the current-version narration (props_latest)",
+          "props": "props_latest"
+        }
+      ],
+      "type": "error_spot",
+      "stem": "Coach Mode. This possession contains a mistake. What is the teaching point?",
+      "context": "Pick and roll, frozen when the drive gets stuck.",
+      "media": {
+        "kind": "situation",
+        "ref": "IQV03:CM-01-crowded",
+        "play": "iq:E2AL-007/crowd",
+        "t": 1.97,
+        "t_start": 0.0,
+        "svg": "media/Q-IQ-CM-01-crowded.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "O2 and O3 share one space, so X2 guards both",
+          "correct": true,
+          "why": "Yes. Two players in one space: one defender guards both. Too close to the ball handler. Measured: O2-O3 2.0 m; nearest defender to O3 is X2 (0.9 m); nearest defender to O2 is X2 (1.2 m)."
+        },
+        {
+          "id": "b",
+          "text": "The roller O5 is too close to the ball",
+          "correct": false,
+          "why": "O5 is far from the ball; the problem is the two perimeter players. Measured: O5-O1 5.6 m."
+        },
+        {
+          "id": "c",
+          "text": "The weak-side wing O4 drifted into the lane",
+          "correct": false,
+          "why": "O4 is outside the lane. Measured: O4 at (5.0,6.9)."
+        }
+      ],
+      "explanation": "A pick and roll is a five-player action. Two players in one space let one defender guard both.",
+      "source": "E2AL-007 master narration at 373.6 s (chapter \"COMMON MISTAKES\"): \"action. Two players in one space: one defender guards both.\" | play E2AL-007/crowd t=1.97 s (answer computed from the play tracks by interactive/learn-iq, V03)",
+      "review": "AUTO_VALIDATED",
+      "review_basis": "answer computed from / checked against the master play tracks (interactive/learn-iq build, selftest 434 corruptions caught); narration quoted from the master",
+      "origin": {
+        "file": "interactive/learn-iq/scenarios.json",
+        "id": "CM-01-crowded",
+        "mode": "coach"
+      }
+    },
+    {
       "id": "Q-IQ-CM-03-help-stays",
       "level": "L2",
       "level_name": "Intermediate",
@@ -3888,6 +4011,135 @@
       "origin": {
         "file": "interactive/learn-iq/scenarios.json",
         "id": "CM-03-help-stays",
+        "mode": "coach"
+      }
+    },
+    {
+      "id": "Q-IQ-CM-04-double-cutter",
+      "level": "L2",
+      "level_name": "Intermediate",
+      "concepts": [
+        "zone-defense-principles",
+        "help-rotation"
+      ],
+      "competency": "CMP-SYSTEMS",
+      "difficulty": 3,
+      "lessons": [
+        "E2AL-024",
+        "E2AL-002",
+        "E2AL-013"
+      ],
+      "lesson_refs": [
+        {
+          "episode": "E2AL-024",
+          "master_time_s": 284.73,
+          "chapter": "COMMON MISTAKES",
+          "version_note": "time re-anchored on the current-version narration (props_latest)",
+          "props": "props_latest"
+        }
+      ],
+      "type": "error_spot",
+      "stem": "Coach Mode. This possession contains a mistake. What is the teaching point?",
+      "context": "A cutter crosses the matchup zone.",
+      "media": {
+        "kind": "situation",
+        "ref": "IQV03:CM-04-double-cutter",
+        "play": "iq:E2AL-024/cut-double",
+        "t": 5.77,
+        "t_start": 1.77,
+        "svg": "media/Q-IQ-CM-04-double-cutter.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Two defenders (X4 and X5) end up on the same cutter O5",
+          "correct": true,
+          "why": "Yes. Two defenders follow the same cutter; his teammate is left alone for an easy shot. Measured: X4-O5 1.9 m; X5-O5 1.4 m."
+        },
+        {
+          "id": "b",
+          "text": "Nobody picks up the cutter O5",
+          "correct": false,
+          "why": "The cutter is covered twice. Measured: O5 open 1.4 m (X5)."
+        },
+        {
+          "id": "c",
+          "text": "X1 leaves the ball handler",
+          "correct": false,
+          "why": "X1 stays on the ball. Measured: X1-O1 1.2 m."
+        }
+      ],
+      "explanation": "Matchup rule: pass the cutter on with a call. Two on one man means nobody on the shooter.",
+      "source": "E2AL-024 master narration at 288.6 s (chapter \"COMMON MISTAKES\"): \"defenders follow the same cutter. His teammate is left alone, for an easy shot.\" | play E2AL-024/cut-double t=5.77 s (answer computed from the play tracks by interactive/learn-iq, V03)",
+      "review": "AUTO_VALIDATED",
+      "review_basis": "answer computed from / checked against the master play tracks (interactive/learn-iq build, selftest 434 corruptions caught); narration quoted from the master",
+      "origin": {
+        "file": "interactive/learn-iq/scenarios.json",
+        "id": "CM-04-double-cutter",
+        "mode": "coach"
+      }
+    },
+    {
+      "id": "Q-IQ-CM-08-both-lows",
+      "level": "L2",
+      "level_name": "Intermediate",
+      "concepts": [
+        "zone-defense-principles"
+      ],
+      "competency": "CMP-SYSTEMS",
+      "difficulty": 3,
+      "lessons": [
+        "E2AL-012",
+        "E2AL-002",
+        "E2AL-013"
+      ],
+      "lesson_refs": [
+        {
+          "episode": "E2AL-012",
+          "master_time_s": 333.4,
+          "chapter": "COMMON MISTAKES",
+          "version_note": "time re-anchored on the current-version narration (props_latest)",
+          "props": "props_latest"
+        }
+      ],
+      "type": "error_spot",
+      "stem": "Coach Mode. This possession contains a mistake. What is the teaching point?",
+      "context": "The ball is on the wing of the 3-2.",
+      "media": {
+        "kind": "situation",
+        "ref": "IQV03:CM-08-both-lows",
+        "play": "iq:E2AL-012/m-double",
+        "t": 2.609,
+        "t_start": 0.0,
+        "svg": "media/Q-IQ-CM-08-both-lows.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Both low defenders go to O5, and O4 dives free",
+          "correct": true,
+          "why": "Yes. Both lows on one player. One goes, one stays. Measured: X4-O5 1.2 m; X5-O5 1.1 m; next ball event: O2 passes to O4."
+        },
+        {
+          "id": "b",
+          "text": "X3 leaves the ball",
+          "correct": false,
+          "why": "X3 is on the ball. Measured: X3-O2 1.2 m."
+        },
+        {
+          "id": "c",
+          "text": "The top defender X1 drops to the rim",
+          "correct": false,
+          "why": "X1 stays at the top of the zone. Measured: X1-rim 4.8 m."
+        }
+      ],
+      "explanation": "In the 3-2, when one low defender goes, the other stays home in the middle.",
+      "source": "E2AL-012 master narration at 336.6 s (chapter \"COMMON MISTAKES\"): \"Take the baseline away. Both lows on one player.\" | play E2AL-012/m-double t=2.61 s (answer computed from the play tracks by interactive/learn-iq, V03)",
+      "review": "AUTO_VALIDATED",
+      "review_basis": "answer computed from / checked against the master play tracks (interactive/learn-iq build, selftest 434 corruptions caught); narration quoted from the master",
+      "origin": {
+        "file": "interactive/learn-iq/scenarios.json",
+        "id": "CM-08-both-lows",
         "mode": "coach"
       }
     },
@@ -3957,21 +4209,22 @@
       }
     },
     {
-      "id": "Q-IQ-CM-11-no-rim",
+      "id": "Q-IQ-CM-12-zone-double",
       "level": "L2",
       "level_name": "Intermediate",
       "concepts": [
-        "transition-defense"
+        "zone-defense-principles"
       ],
       "competency": "CMP-SYSTEMS",
-      "difficulty": 2,
+      "difficulty": 3,
       "lessons": [
-        "E2AL-038"
+        "E2AL-002",
+        "E2AL-013"
       ],
       "lesson_refs": [
         {
-          "episode": "E2AL-038",
-          "master_time_s": 303.25,
+          "episode": "E2AL-002",
+          "master_time_s": 278.54,
           "chapter": "COMMON MISTAKES",
           "version_note": "time re-anchored on the current-version narration (props_latest)",
           "props": "props_latest"
@@ -3979,655 +4232,173 @@
       ],
       "type": "error_spot",
       "stem": "Coach Mode. This possession contains a mistake. What is the teaching point?",
-      "context": "The defense is running back.",
+      "context": "The ball is on the wing of the 2-3.",
       "media": {
         "kind": "situation",
-        "ref": "IQV03:CM-11-no-rim",
-        "play": "iq:E2AL-038/m-norim",
-        "t": 2.894,
+        "ref": "IQV03:CM-12-zone-double",
+        "play": "iq:E2AL-002/m-double",
+        "t": 2.436,
         "t_start": 0.0,
-        "svg": "media/Q-IQ-CM-11-no-rim.svg"
+        "svg": "media/Q-IQ-CM-12-zone-double.svg"
       },
       "options": [
         {
           "id": "a",
-          "text": "Nobody is protecting the basket when the ball goes ahead to O5",
+          "text": "X4 joins X2 on the wing, and the corner O4 is left open",
           "correct": true,
-          "why": "Yes. Nobody protecting the basket. The first one back takes the rim. Measured: next ball event: O1 passes to O5; X1-rim 6.5 m; X2-rim 3.5 m; X3-rim 5.1 m; X4-rim 3.7 m; X5-rim 11.8 m."
+          "why": "Yes. Two defenders on the same player, by accident. One takes the ball, one holds the area. Measured: X2-O2 1.3 m; X4-O2 1.9 m; X4-O4 4.6 m; O4 open 4.6 m (X4)."
         },
         {
           "id": "b",
-          "text": "Two defenders stop the ball and leave a runner",
+          "text": "X1 leaves O1 open at the top",
           "correct": false,
-          "why": "Only one defender is near the ball. Measured: X2-O1 10.1 m."
+          "why": "X1 is with O1. Measured: O1 open 2.5 m (X1)."
         },
         {
           "id": "c",
-          "text": "O1 beats his man off the dribble",
+          "text": "The low defenders leave the rim",
           "correct": false,
-          "why": "O1 passes ahead. Measured: next ball event: O1 passes to O5."
+          "why": "X3 holds the rim. Measured: X3-rim 1.4 m."
         }
       ],
-      "explanation": "In transition the first defender back takes the rim; then stop the ball, then match up.",
-      "source": "E2AL-038 master narration at 307.1 s (chapter \"COMMON MISTAKES\"): \"the runner. Nobody protecting the basket. The first one back takes the rim.\" | play E2AL-038/m-norim t=2.89 s (answer computed from the play tracks by interactive/learn-iq, V03)",
+      "explanation": "Unless it is a called trap, one defender takes the ball and one holds the area.",
+      "source": "E2AL-002 master narration at 280.9 s (chapter \"COMMON MISTAKES\"): \"Two defenders on the same player, by accident.\" | play E2AL-002/m-double t=2.44 s (answer computed from the play tracks by interactive/learn-iq, V03)",
       "review": "AUTO_VALIDATED",
       "review_basis": "answer computed from / checked against the master play tracks (interactive/learn-iq build, selftest 434 corruptions caught); narration quoted from the master",
       "origin": {
         "file": "interactive/learn-iq/scenarios.json",
-        "id": "CM-11-no-rim",
+        "id": "CM-12-zone-double",
         "mode": "coach"
       }
     },
     {
-      "id": "Q-IQ-DR-01-xout",
+      "id": "Q-IQ-DR-05-front-lob",
       "level": "L2",
       "level_name": "Intermediate",
       "concepts": [
-        "help-rotation",
-        "closeouts"
-      ],
-      "competency": "CMP-DEF",
-      "difficulty": 3,
-      "lessons": [
-        "E2AL-009",
-        "E2AL-022",
-        "E2AL-028"
-      ],
-      "lesson_refs": [
-        {
-          "episode": "E2AL-009",
-          "master_time_s": 233.04,
-          "chapter": "THE X-OUT",
-          "version_note": "time re-anchored on the current-version narration (props_latest)",
-          "props": "props_latest"
-        }
-      ],
-      "type": "decision",
-      "stem": "Who closes out to the corner?",
-      "context": "The low man stopped the drive. The ball is kicked to the far corner; one defender is between two weak-side shooters.",
-      "media": {
-        "kind": "situation",
-        "ref": "IQV03:DR-01-xout",
-        "play": "iq:E2AL-009/xout",
-        "t": 2.83,
-        "t_start": 0.0,
-        "svg": "media/Q-IQ-DR-01-xout.svg"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": "X3, the high defender, closes out to the corner",
-          "correct": true,
-          "why": "Yes. The X-out: the high defender closes out to the corner, the low man runs out to the wing. Measured: X3->O4 5.3->2.2 m; X3-O4 2.2 m."
-        },
-        {
-          "id": "b",
-          "text": "X4, the low man, sprints to the corner",
-          "correct": false,
-          "why": "The low man is protecting the rim; his job is the wing on the next pass. Measured: X4->O4 9.0->5.9 m; X4-O4 5.9 m."
-        },
-        {
-          "id": "c",
-          "text": "Nobody: X3 stays with O3 on the wing",
-          "correct": false,
-          "why": "Then O4 shoots an open corner three. Measured: X3-O3 3.8 m."
-        }
-      ],
-      "explanation": "Sometimes two weak-side players are exposed and one defender is between them. The high defender closes out to the corner; the low man runs out to the wing.",
-      "source": "E2AL-009 master narration at 236.0 s (chapter \"THE X-OUT\"): \"and one defender is between them. The X-out. The high defender closes out to the corner. The low man\" | play E2AL-009/xout t=2.83 s (answer computed from the play tracks by interactive/learn-iq, V03)",
-      "review": "AUTO_VALIDATED",
-      "review_basis": "answer computed from / checked against the master play tracks (interactive/learn-iq build, selftest 434 corruptions caught); narration quoted from the master",
-      "origin": {
-        "file": "interactive/learn-iq/scenarios.json",
-        "id": "DR-01-xout",
-        "mode": "defense"
-      }
-    },
-    {
-      "id": "Q-IQ-DR-02-deep-drive",
-      "level": "L2",
-      "level_name": "Intermediate",
-      "concepts": [
+        "post-defense",
         "help-rotation"
       ],
       "competency": "CMP-DEF",
-      "difficulty": 3,
+      "difficulty": 2,
       "lessons": [
-        "E2AL-009",
-        "E2AL-022",
-        "E2AL-028"
-      ],
-      "lesson_refs": [
-        {
-          "episode": "E2AL-009",
-          "master_time_s": 225.28,
-          "chapter": "MIDDLE-DRIVE ROTATION",
-          "version_note": "time re-anchored on the current-version narration (props_latest)",
-          "props": "props_latest"
-        }
-      ],
-      "type": "decision",
-      "stem": "Who stops the ball at the rim?",
-      "context": "Middle drive. The gap help is beaten and the driver is getting deep.",
-      "media": {
-        "kind": "situation",
-        "ref": "IQV03:DR-02-deep-drive",
-        "play": "iq:E2AL-009/mid-deep2",
-        "t": 1.3,
-        "t_start": 0.0,
-        "svg": "media/Q-IQ-DR-02-deep-drive.svg"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": "X3, the low man, steps up to the rim",
-          "correct": true,
-          "why": "Yes. The low man steps up and protects the rim; the weak side rotates down behind him. Measured: X3->rim 3.8->2.1 m; X3-rim 2.1 m."
-        },
-        {
-          "id": "b",
-          "text": "X1 keeps chasing from the gap",
-          "correct": false,
-          "why": "X1 is already beaten. Chasing from behind does not protect the rim. Measured: X1->O2 3.2->2.7 m; X1-O2 2.7 m."
-        },
-        {
-          "id": "c",
-          "text": "X5 leaves his man in the corner",
-          "correct": false,
-          "why": "X5 is the furthest away; the lowest weak-side defender is the low man. Measured: X5->rim 5.7->6.0 m; X5-rim 6.0 m."
-        }
-      ],
-      "explanation": "If the drive beats the gap help and gets deep, the low man steps up and protects the rim, and the weak side rotates down behind him.",
-      "source": "E2AL-009 master narration at 202.7 s (chapter \"MIDDLE-DRIVE ROTATION\"): \"else has to rotate. But if the drive beats the gap help and gets deep, the low man steps up and protects\" | play E2AL-009/mid-deep2 t=1.30 s (answer computed from the play tracks by interactive/learn-iq, V03)",
-      "review": "AUTO_VALIDATED",
-      "review_basis": "answer computed from / checked against the master play tracks (interactive/learn-iq build, selftest 434 corruptions caught); narration quoted from the master",
-      "origin": {
-        "file": "interactive/learn-iq/scenarios.json",
-        "id": "DR-02-deep-drive",
-        "mode": "defense"
-      }
-    },
-    {
-      "id": "Q-IQ-DR-06-extra-rotation",
-      "level": "L2",
-      "level_name": "Intermediate",
-      "concepts": [
-        "help-rotation",
-        "closeouts"
-      ],
-      "competency": "CMP-DEF",
-      "difficulty": 3,
-      "lessons": [
-        "E2AL-007",
-        "E2AL-009",
-        "E2AL-022"
-      ],
-      "lesson_refs": [
-        {
-          "episode": "E2AL-007",
-          "master_time_s": 266.06,
-          "chapter": "DRIVE, KICK AND EXTRA PASS",
-          "version_note": "time re-anchored on the current-version narration (props_latest)",
-          "props": "props_latest"
-        }
-      ],
-      "type": "decision",
-      "stem": "Who rotates up to O2?",
-      "context": "X2 helped on the drive and the ball is kicked to his man O2.",
-      "media": {
-        "kind": "situation",
-        "ref": "IQV03:DR-06-extra-rotation",
-        "play": "iq:E2AL-007/mid-extra",
-        "t": 2.355,
-        "t_start": 0.0,
-        "svg": "media/Q-IQ-DR-06-extra-rotation.svg"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": "X4 rotates up (X-out)",
-          "correct": true,
-          "why": "Yes. Another defender rotates up to the shooter. The offense answers with the extra pass. Measured: X4->O2 4.9->1.5 m; X4-O2 1.5 m."
-        },
-        {
-          "id": "b",
-          "text": "X2 recovers to his own man",
-          "correct": false,
-          "why": "X2 is too deep in the help to get back in time. Measured: X2->O2 4.7->5.3 m; X2-O2 5.3 m."
-        },
-        {
-          "id": "c",
-          "text": "X5 leaves the big",
-          "correct": false,
-          "why": "X5 stays near the rim. Measured: X5->O2 6.4->6.4 m; X5-O2 6.4 m."
-        }
-      ],
-      "explanation": "Drive, kick and rotation: when a defender rotates up, make the extra pass.",
-      "source": "E2AL-007 master narration at 269.9 s (chapter \"DRIVE, KICK AND EXTRA PASS\"): \"him, attack the closeout. If another defender rotates, make the extra\" | play E2AL-007/mid-extra t=2.35 s (answer computed from the play tracks by interactive/learn-iq, V03)",
-      "review": "AUTO_VALIDATED",
-      "review_basis": "answer computed from / checked against the master play tracks (interactive/learn-iq build, selftest 434 corruptions caught); narration quoted from the master",
-      "origin": {
-        "file": "interactive/learn-iq/scenarios.json",
-        "id": "DR-06-extra-rotation",
-        "mode": "defense"
-      }
-    },
-    {
-      "id": "Q-IQ-DR-07-long-closeout",
-      "level": "L2",
-      "level_name": "Intermediate",
-      "concepts": [
-        "closeouts",
-        "help-rotation"
-      ],
-      "competency": "CMP-DEF",
-      "difficulty": 3,
-      "lessons": [
-        "E2AL-016",
-        "E2AL-020",
+        "E2AL-028",
+        "E2AL-060",
         "E2AL-009"
       ],
       "lesson_refs": [
         {
-          "episode": "E2AL-016",
-          "master_time_s": 214.78,
-          "chapter": "THE LONG ROTATION",
+          "episode": "E2AL-028",
+          "master_time_s": 115.93,
+          "chapter": "FULL-FRONT DENIAL",
           "version_note": "time re-anchored on the current-version narration (props_latest)",
           "props": "props_latest"
         }
       ],
       "type": "decision",
-      "stem": "Who takes the far-corner shooter?",
-      "context": "The low man stopped the baseline drive. The ball goes to the far corner.",
+      "stem": "Who takes the lob away?",
+      "context": "X5 is fronting the post. The only pass left is the lob.",
       "media": {
         "kind": "situation",
-        "ref": "IQV03:DR-07-long-closeout",
-        "play": "iq:E2AL-016/long",
-        "t": 3.3,
+        "ref": "IQV03:DR-05-front-lob",
+        "play": "iq:E2AL-028/front",
+        "t": 1.1,
         "t_start": 0.0,
-        "svg": "media/Q-IQ-DR-07-long-closeout.svg"
+        "svg": "media/Q-IQ-DR-05-front-lob.svg"
       },
       "options": [
         {
           "id": "a",
-          "text": "X3 runs the long closeout to the corner",
+          "text": "X4, the weak-side defender in the paint",
           "correct": true,
-          "why": "Yes. Over that distance, don't slide: turn and run, then arrive under control. Measured: X3->O4 5.7->1.6 m; X3-O4 1.6 m."
+          "why": "Yes. That is why the weak-side defender must be in the paint: he comes and takes the lob away. Measured: X4->O5 3.1->1.5 m; X4-O5 1.5 m."
         },
         {
           "id": "b",
-          "text": "X1 sprints from the top",
+          "text": "X5 turns and chases the lob",
           "correct": false,
-          "why": "X1 rotates up to the wing. Measured: X1->O4 8.3->5.6 m; X1-O4 5.6 m."
+          "why": "The fronting defender is on the wrong side; he cannot recover in time. Measured: X5->rim 3.2->3.2 m; X5-rim 3.2 m."
         },
         {
           "id": "c",
-          "text": "X5 crosses the lane",
+          "text": "X3 from the top of the zone",
           "correct": false,
-          "why": "X5 stays with his man on the other side. Measured: X5->O4 12.8->12.8 m; X5-O4 12.8 m."
+          "why": "X3 is too far away and stays home. Measured: X3->O5 4.7->4.7 m; X3-O5 4.7 m."
         }
       ],
-      "explanation": "The longest closeout comes after a rotation: turn and run, then chop the feet.",
-      "source": "E2AL-016 master narration at 218.7 s (chapter \"THE LONG ROTATION\"): \"The low man stops the baseline drive, and the ball goes to the far corner. Over that distance, don't slide.\" | play E2AL-016/long t=3.30 s (answer computed from the play tracks by interactive/learn-iq, V03)",
+      "explanation": "Fronting the post only works with weak-side help in the paint ready for the lob.",
+      "source": "E2AL-028 master narration at 119.7 s (chapter \"FULL-FRONT DENIAL\"): \"left is the lob. That is why the weak-side defender must be in the paint. Here he comes, and takes the lob away.\" | play E2AL-028/front t=1.10 s (answer computed from the play tracks by interactive/learn-iq, V03)",
       "review": "AUTO_VALIDATED",
       "review_basis": "answer computed from / checked against the master play tracks (interactive/learn-iq build, selftest 434 corruptions caught); narration quoted from the master",
       "origin": {
         "file": "interactive/learn-iq/scenarios.json",
-        "id": "DR-07-long-closeout",
+        "id": "DR-05-front-lob",
         "mode": "defense"
       }
     },
     {
-      "id": "Q-IQ-DR-08-drop-low-man",
+      "id": "Q-IQ-DR-11-short-roll-stepup",
       "level": "L2",
       "level_name": "Intermediate",
       "concepts": [
-        "pnr-coverages",
-        "help-rotation"
-      ],
-      "competency": "CMP-SYSTEMS",
-      "difficulty": 2,
-      "lessons": [
-        "E2AL-004",
-        "E2AL-044",
-        "E2AL-056"
-      ],
-      "lesson_refs": [
-        {
-          "episode": "E2AL-004",
-          "master_time_s": 32.66,
-          "chapter": "UNDERSTANDING PICK AND ROLL DEFENSE",
-          "version_note": "time re-anchored on the current-version narration (props_latest)",
-          "props": "props_latest"
-        }
-      ],
-      "type": "decision",
-      "stem": "Who protects the rim and tags the roller?",
-      "context": "Drop coverage. The roller is diving to the rim.",
-      "media": {
-        "kind": "situation",
-        "ref": "IQV03:DR-08-drop-low-man",
-        "play": "iq:E2AL-004/drop-good",
-        "t": 2.55,
-        "t_start": 0.0,
-        "svg": "media/Q-IQ-DR-08-drop-low-man.svg"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": "X3, the low man",
-          "correct": true,
-          "why": "Yes. Behind them, the low man protects the rim and tags the roller. It is a five-player job. Measured: X3->O5 8.2->1.5 m; X3-O5 1.5 m."
-        },
-        {
-          "id": "b",
-          "text": "X4 at the top",
-          "correct": false,
-          "why": "X4 helps and stays ready to close out. Measured: X4->O5 4.8->3.4 m; X4-O5 3.4 m."
-        },
-        {
-          "id": "c",
-          "text": "X2 from the far corner",
-          "correct": false,
-          "why": "X2 stays home and ready to close out. Measured: X2->O5 8.0->5.3 m; X2-O5 5.3 m."
-        }
-      ],
-      "explanation": "In drop, the big contains two on two; behind them the low man protects the rim and tags the roller.",
-      "source": "E2AL-004 master narration at 36.3 s (chapter \"UNDERSTANDING PICK AND ROLL DEFENSE\"): \"the rim and tags the roller. The other two help, and stay ready to close out. It is a five-player job.\" | play E2AL-004/drop-good t=2.55 s (answer computed from the play tracks by interactive/learn-iq, V03)",
-      "review": "AUTO_VALIDATED",
-      "review_basis": "answer computed from / checked against the master play tracks (interactive/learn-iq build, selftest 434 corruptions caught); narration quoted from the master",
-      "origin": {
-        "file": "interactive/learn-iq/scenarios.json",
-        "id": "DR-08-drop-low-man",
-        "mode": "defense"
-      }
-    },
-    {
-      "id": "Q-IQ-DR-09-rotate-up",
-      "level": "L2",
-      "level_name": "Intermediate",
-      "concepts": [
-        "help-rotation"
-      ],
-      "competency": "CMP-DEF",
-      "difficulty": 3,
-      "lessons": [
-        "E2AL-009",
-        "E2AL-022",
-        "E2AL-028"
-      ],
-      "lesson_refs": [
-        {
-          "episode": "E2AL-009",
-          "master_time_s": 28.26,
-          "chapter": "FIVE-PLAYER RESPONSIBILITY",
-          "version_note": "time re-anchored on the current-version narration (props_latest)",
-          "props": "props_latest"
-        }
-      ],
-      "type": "decision",
-      "stem": "Who rotates up to take the wing O3?",
-      "context": "The low man stopped the baseline drive and the ball is kicked to the far corner.",
-      "media": {
-        "kind": "situation",
-        "ref": "IQV03:DR-09-rotate-up",
-        "play": "iq:E2AL-009/base-rot",
-        "t": 2.83,
-        "t_start": 0.0,
-        "svg": "media/Q-IQ-DR-09-rotate-up.svg"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": "X1 rotates up from the top",
-          "correct": true,
-          "why": "Yes. The others rotate, and talk: X1 rotates up and takes the wing. Measured: X1->O3 5.6->1.0 m; X1-O3 1.0 m."
-        },
-        {
-          "id": "b",
-          "text": "X3 stays on the wing",
-          "correct": false,
-          "why": "X3 is the one closing out to the corner. Measured: X3->O3 4.9->4.3 m; X3-O3 4.3 m."
-        },
-        {
-          "id": "c",
-          "text": "X4 leaves the drive to run there",
-          "correct": false,
-          "why": "X4 is stopping the driver. Measured: X4->O3 8.1->8.1 m; X4-O3 8.1 m."
-        }
-      ],
-      "explanation": "The low man stops the drive. The others rotate, and talk. Five players, one defense.",
-      "source": "E2AL-009 master narration at 31.9 s (chapter \"FIVE-PLAYER RESPONSIBILITY\"): \"The low man stops the drive. The others rotate, and talk. Five players, one defense.\" | play E2AL-009/base-rot t=2.83 s (answer computed from the play tracks by interactive/learn-iq, V03)",
-      "review": "AUTO_VALIDATED",
-      "review_basis": "answer computed from / checked against the master play tracks (interactive/learn-iq build, selftest 434 corruptions caught); narration quoted from the master",
-      "origin": {
-        "file": "interactive/learn-iq/scenarios.json",
-        "id": "DR-09-rotate-up",
-        "mode": "defense"
-      }
-    },
-    {
-      "id": "Q-IQ-FA-01-zone-late-skip",
-      "level": "L2",
-      "level_name": "Intermediate",
-      "concepts": [
-        "zone-attack-principles"
-      ],
-      "competency": "CMP-ZONE",
-      "difficulty": 3,
-      "lessons": [
-        "E2AL-001",
-        "E2AL-008",
-        "E2AL-014"
-      ],
-      "lesson_refs": [
-        {
-          "episode": "E2AL-001",
-          "master_time_s": 191.28,
-          "chapter": "BALL REVERSAL & OVERLOADING",
-          "version_note": "time re-anchored on the current-version narration (props_latest)",
-          "props": "props_latest"
-        }
-      ],
-      "type": "hotspot",
-      "stem": "Freeze frame. O3 has the ball. Which attacker has the biggest advantage right now?",
-      "context": "The ball is on the strong side of the 2-3 zone. Watch how far the weak side has to travel.",
-      "media": {
-        "kind": "situation",
-        "ref": "IQV03:FA-01-zone-late-skip",
-        "play": "iq:E2AL-001/c5-skip",
-        "t": 5.666,
-        "t_start": 1.666,
-        "svg": "media/Q-IQ-FA-01-zone-late-skip.svg"
-      },
-      "options": [
-        {
-          "id": "a",
-          "target": "O1",
-          "text": "O1 (top of the key)",
-          "correct": false,
-          "why": "No. O1: nearest defender X2 at 2.5 m."
-        },
-        {
-          "id": "b",
-          "target": "O2",
-          "text": "O2 (left corner)",
-          "correct": true,
-          "why": "Yes. O2: nearest defender X4 at 5.6 m. Clearly the most open (next best 3.1 m less)."
-        },
-        {
-          "id": "c",
-          "target": "O4",
-          "text": "O4 (nail / middle)",
-          "correct": false,
-          "why": "No. O4: nearest defender X2 at 0.6 m."
-        },
-        {
-          "id": "d",
-          "target": "O5",
-          "text": "O5 (right short corner / dunker spot)",
-          "correct": false,
-          "why": "No. O5: nearest defender X3 at 1.8 m."
-        }
-      ],
-      "explanation": "The zone shifted to the ball and the weak side is late: the skip pass reaches O2 before the defender does.",
-      "source": "E2AL-001 master narration at 195.1 s (chapter \"BALL REVERSAL & OVERLOADING\"): \"travel. When it is late, a skip pass reaches the weak side first. An overload\" | play E2AL-001/c5-skip t=5.67 s (answer computed from the play tracks by interactive/learn-iq, V03)",
-      "review": "AUTO_VALIDATED",
-      "review_basis": "answer computed from / checked against the master play tracks (interactive/learn-iq build, selftest 434 corruptions caught); narration quoted from the master",
-      "origin": {
-        "file": "interactive/learn-iq/scenarios.json",
-        "id": "FA-01-zone-late-skip",
-        "mode": "find"
-      }
-    },
-    {
-      "id": "Q-IQ-FA-02-spain-help-lift",
-      "level": "L2",
-      "level_name": "Intermediate",
-      "concepts": [
-        "pnr-offense-reads",
+        "short-roll",
         "help-rotation"
       ],
       "competency": "CMP-READ",
       "difficulty": 3,
       "lessons": [
-        "E2AL-003",
         "E2AL-034",
-        "E2AL-047"
+        "E2AL-009",
+        "E2AL-022"
       ],
       "lesson_refs": [
         {
-          "episode": "E2AL-003",
-          "master_time_s": 220.86,
-          "chapter": "THE OTHER TWO PLAYERS",
+          "episode": "E2AL-034",
+          "master_time_s": 9.84,
+          "chapter": "THE SHORT ROLL",
           "version_note": "time re-anchored on the current-version narration (props_latest)",
           "props": "props_latest"
         }
       ],
-      "type": "hotspot",
-      "stem": "Freeze frame. O1 has the ball. Which attacker has the biggest advantage right now?",
-      "context": "The weak-side defender helps on the roller. The weak side lifts.",
+      "type": "decision",
+      "stem": "Who steps up to the short roller?",
+      "context": "O5 catches on the short roll behind the blitz: four on three.",
       "media": {
         "kind": "situation",
-        "ref": "IQV03:FA-02-spain-help-lift",
-        "play": "iq:E2AL-003/e2al3-c6-help",
-        "t": 2.9,
-        "t_start": 0.0,
-        "svg": "media/Q-IQ-FA-02-spain-help-lift.svg"
+        "ref": "IQV03:DR-11-short-roll-stepup",
+        "play": "iq:E2AL-034/r2",
+        "t": 4.494,
+        "t_start": 0.494,
+        "svg": "media/Q-IQ-DR-11-short-roll-stepup.svg"
       },
       "options": [
         {
           "id": "a",
-          "target": "O2",
-          "text": "O2 (nail / middle)",
-          "correct": false,
-          "why": "No. O2: nearest defender X2 at 2.0 m."
+          "text": "X4, the low man",
+          "correct": true,
+          "why": "Yes. The low man steps up, and that opens the dump-off behind him. Measured: X4->O5 4.9->1.6 m; X4-O5 1.6 m."
         },
         {
           "id": "b",
-          "target": "O3",
-          "text": "O3 (left corner)",
+          "text": "X3 from the corner",
           "correct": false,
-          "why": "No. O3: nearest defender X3 at 1.8 m."
+          "why": "X3 stays home in the corner. Measured: X3->O5 6.9->6.4 m; X3-O5 6.4 m."
         },
         {
           "id": "c",
-          "target": "O4",
-          "text": "O4 (right mid-range (inside the arc))",
-          "correct": true,
-          "why": "Yes. O4: nearest defender X4 at 4.5 m. Clearly the most open (next best 2.5 m less)."
-        },
-        {
-          "id": "d",
-          "target": "O5",
-          "text": "O5 (high post / free-throw line)",
+          "text": "X2 from the far corner",
           "correct": false,
-          "why": "No. O5: nearest defender X2 at 1.2 m."
+          "why": "X2 is too far away. Measured: X2->O5 6.5->5.8 m; X2-O5 5.8 m."
         }
       ],
-      "explanation": "The weak-side defender helped on the roller. Four lifts, and the kick-out punishes the help with an open shot.",
-      "source": "E2AL-003 master narration at 223.7 s (chapter \"THE OTHER TWO PLAYERS\"): \"Here, the weak-side defender helps on the roller. Four lifts, one kicks it out, and the help is punished with an\" | play E2AL-003/e2al3-c6-help t=2.90 s (answer computed from the play tracks by interactive/learn-iq, V03)",
+      "explanation": "Behind a blitz the low man must step up to the short roll; the offense then reads him (dump-off or kick).",
+      "source": "E2AL-034 master narration at 13.8 s (chapter \"THE SHORT ROLL\"): \"roll. The screener stops in the space behind the pressure, catches, and plays four on three. When\" | play E2AL-034/r2 t=4.49 s (answer computed from the play tracks by interactive/learn-iq, V03)",
       "review": "AUTO_VALIDATED",
       "review_basis": "answer computed from / checked against the master play tracks (interactive/learn-iq build, selftest 434 corruptions caught); narration quoted from the master",
       "origin": {
         "file": "interactive/learn-iq/scenarios.json",
-        "id": "FA-02-spain-help-lift",
-        "mode": "find"
-      }
-    },
-    {
-      "id": "Q-IQ-FA-03-press-safety-up",
-      "level": "L2",
-      "level_name": "Intermediate",
-      "concepts": [
-        "press-break-principles",
-        "spacing-drive-kick"
-      ],
-      "competency": "CMP-ZONE",
-      "difficulty": 3,
-      "lessons": [
-        "E2AL-006",
-        "E2AL-011",
-        "E2AL-019"
-      ],
-      "lesson_refs": [
-        {
-          "episode": "E2AL-006",
-          "master_time_s": 184.0,
-          "chapter": "ESCAPING TRAPS",
-          "version_note": "time re-anchored on the current-version narration (props_latest)",
-          "props": "props_latest"
-        }
-      ],
-      "type": "hotspot",
-      "stem": "Freeze frame. O1 has the ball. Which attacker has the biggest advantage right now?",
-      "context": "Breaking the 1-2-1-1. The safety has stepped up to the trap.",
-      "media": {
-        "kind": "situation",
-        "ref": "IQV03:FA-03-press-safety-up",
-        "play": "iq:E2AL-006/c6-s3",
-        "t": 4.05,
-        "t_start": 0.05,
-        "svg": "media/Q-IQ-FA-03-press-safety-up.svg"
-      },
-      "options": [
-        {
-          "id": "a",
-          "target": "O2",
-          "text": "O2 (backcourt)",
-          "correct": true,
-          "why": "Yes. O2: nearest defender X3 at 6.8 m. Clearly the most open (next best 4.0 m less)."
-        },
-        {
-          "id": "b",
-          "target": "O3",
-          "text": "O3 (backcourt)",
-          "correct": false,
-          "why": "No. O3: nearest defender X3 at 1.6 m."
-        },
-        {
-          "id": "c",
-          "target": "O4",
-          "text": "O4 (backcourt)",
-          "correct": false,
-          "why": "No. O4: nearest defender X1 at 2.8 m."
-        },
-        {
-          "id": "d",
-          "target": "O5",
-          "text": "O5 (backcourt)",
-          "correct": false,
-          "why": "No. O5: nearest defender X5 at 1.4 m."
-        }
-      ],
-      "explanation": "When the safety steps up, nobody is left deep: throw over the first line to the player behind the press.",
-      "source": "E2AL-006 master narration at 188.0 s (chapter \"ESCAPING TRAPS\"): \"gap. Solution three: the safety steps up. Throw over the first line.\" | play E2AL-006/c6-s3 t=4.05 s (answer computed from the play tracks by interactive/learn-iq, V03)",
-      "review": "AUTO_VALIDATED",
-      "review_basis": "answer computed from / checked against the master play tracks (interactive/learn-iq build, selftest 434 corruptions caught); narration quoted from the master",
-      "origin": {
-        "file": "interactive/learn-iq/scenarios.json",
-        "id": "FA-03-press-safety-up",
-        "mode": "find"
+        "id": "DR-11-short-roll-stepup",
+        "mode": "defense"
       }
     },
     {
@@ -4705,79 +4476,6 @@
       }
     },
     {
-      "id": "Q-IQ-FA-06-xout-wrong",
-      "level": "L2",
-      "level_name": "Intermediate",
-      "concepts": [
-        "help-rotation"
-      ],
-      "competency": "CMP-DEF",
-      "difficulty": 3,
-      "lessons": [
-        "E2AL-009",
-        "E2AL-022",
-        "E2AL-028"
-      ],
-      "lesson_refs": [
-        {
-          "episode": "E2AL-009",
-          "master_time_s": 254.81,
-          "chapter": "THE X-OUT",
-          "version_note": "master time from the 19 Dec props (pre-20 Dec versions may be shifted a few seconds)"
-        }
-      ],
-      "type": "hotspot",
-      "stem": "Freeze frame. O4 has the ball. Which attacker has the biggest advantage right now?",
-      "context": "The defense rotates after the kick to the corner. Watch both defenders.",
-      "media": {
-        "kind": "situation",
-        "ref": "IQV03:FA-06-xout-wrong",
-        "play": "iq:E2AL-009/xout-wrong",
-        "t": 4.603,
-        "t_start": 0.603,
-        "svg": "media/Q-IQ-FA-06-xout-wrong.svg"
-      },
-      "options": [
-        {
-          "id": "a",
-          "target": "O1",
-          "text": "O1 (top of the key)",
-          "correct": false,
-          "why": "No. O1: nearest defender X1 at 2.1 m."
-        },
-        {
-          "id": "b",
-          "target": "O2",
-          "text": "O2 (left short corner / dunker spot)",
-          "correct": false,
-          "why": "No. O2: nearest defender X2 at 1.1 m."
-        },
-        {
-          "id": "c",
-          "target": "O3",
-          "text": "O3 (right wing)",
-          "correct": true,
-          "why": "Yes. O3: nearest defender X4 at 3.9 m. Clearly the most open (next best 1.8 m less)."
-        },
-        {
-          "id": "d",
-          "target": "O5",
-          "text": "O5 (left corner)",
-          "correct": false,
-          "why": "No. O5: nearest defender X5 at 1.1 m."
-        }
-      ],
-      "explanation": "Both defenders took the corner. Nobody went to the wing, so the next pass finds O3 wide open.",
-      "source": "E2AL-009 master narration at 254.8 s (chapter \"THE X-OUT\"): \"The wrong rotation. Both defenders take the corner, and the wing is open.\" | play E2AL-009/xout-wrong t=4.60 s (answer computed from the play tracks by interactive/learn-iq, V03)",
-      "review": "AUTO_VALIDATED",
-      "review_basis": "answer computed from / checked against the master play tracks (interactive/learn-iq build, selftest 434 corruptions caught); narration quoted from the master",
-      "origin": {
-        "file": "interactive/learn-iq/scenarios.json",
-        "id": "FA-06-xout-wrong",
-        "mode": "find"
-      }
-    },
-    {
       "id": "Q-IQ-FA-08-matchup-double",
       "level": "L2",
       "level_name": "Intermediate",
@@ -4849,81 +4547,6 @@
       "origin": {
         "file": "interactive/learn-iq/scenarios.json",
         "id": "FA-08-matchup-double",
-        "mode": "find"
-      }
-    },
-    {
-      "id": "Q-IQ-FA-10-131-weak-shooter",
-      "level": "L2",
-      "level_name": "Intermediate",
-      "concepts": [
-        "press-traps-rotations",
-        "zone-attack-principles"
-      ],
-      "competency": "CMP-SYSTEMS",
-      "difficulty": 2,
-      "lessons": [
-        "E2AL-035",
-        "E2AL-005",
-        "E2AL-001"
-      ],
-      "lesson_refs": [
-        {
-          "episode": "E2AL-035",
-          "master_time_s": 258.88,
-          "chapter": "COMMON MISTAKES",
-          "version_note": "time re-anchored on the current-version narration (props_latest)",
-          "props": "props_latest"
-        }
-      ],
-      "type": "hotspot",
-      "stem": "Freeze frame. O1 has the ball. Which attacker has the biggest advantage right now?",
-      "context": "The 1-3-1 half-court trap closes on the ball.",
-      "media": {
-        "kind": "situation",
-        "ref": "IQV03:FA-10-131-weak-shooter",
-        "play": "iq:E2AL-035/m_shooter",
-        "t": 5.233,
-        "t_start": 1.233,
-        "svg": "media/Q-IQ-FA-10-131-weak-shooter.svg"
-      },
-      "options": [
-        {
-          "id": "a",
-          "target": "O2",
-          "text": "O2 (left wing)",
-          "correct": false,
-          "why": "No. O2: nearest defender X5 at 1.4 m."
-        },
-        {
-          "id": "b",
-          "target": "O3",
-          "text": "O3 (right wing)",
-          "correct": true,
-          "why": "Yes. O3: nearest defender X2 at 8.1 m. Clearly the most open (next best 1.4 m less)."
-        },
-        {
-          "id": "c",
-          "target": "O4",
-          "text": "O4 (left corner)",
-          "correct": false,
-          "why": "No. O4: nearest defender X2 at 6.7 m."
-        },
-        {
-          "id": "d",
-          "target": "O5",
-          "text": "O5 (right mid-range (inside the arc))",
-          "correct": false,
-          "why": "No. O5: nearest defender X2 at 3.2 m."
-        }
-      ],
-      "explanation": "The trap pulled the zone to the ball and nobody stayed with the weak-side shooter: skip pass, open three.",
-      "source": "E2AL-035 master narration at 262.0 s (chapter \"COMMON MISTAKES\"): \"Close the gap. Losing the weak-side shooter. Skip pass, open three.\" | play E2AL-035/m_shooter t=5.23 s (answer computed from the play tracks by interactive/learn-iq, V03)",
-      "review": "AUTO_VALIDATED",
-      "review_basis": "answer computed from / checked against the master play tracks (interactive/learn-iq build, selftest 434 corruptions caught); narration quoted from the master",
-      "origin": {
-        "file": "interactive/learn-iq/scenarios.json",
-        "id": "FA-10-131-weak-shooter",
         "mode": "find"
       }
     },
@@ -5365,6 +4988,71 @@
       }
     },
     {
+      "id": "Q-IQ-IQ-03-help-big",
+      "level": "L2",
+      "level_name": "Intermediate",
+      "concepts": [
+        "spacing-drive-kick",
+        "help-rotation"
+      ],
+      "competency": "CMP-SPACE",
+      "difficulty": 2,
+      "lessons": [
+        "E2AL-007",
+        "E2AL-015",
+        "E2AL-021"
+      ],
+      "lesson_refs": [
+        {
+          "episode": "E2AL-007",
+          "master_time_s": 123.3,
+          "chapter": "SPACING DURING MIDDLE PENETRATION",
+          "version_note": "time re-anchored on the current-version narration (props_latest)",
+          "props": "props_latest"
+        }
+      ],
+      "type": "decision",
+      "stem": "Middle drive. Watch who helps. You are O1. Where does the ball go?",
+      "context": "Weak-side help read (A)",
+      "media": {
+        "kind": "situation",
+        "ref": "IQV03:IQ-03-help-big",
+        "play": "iq:E2AL-007/mid-x5",
+        "t": 1.975,
+        "t_start": 0.0,
+        "svg": "media/Q-IQ-IQ-03-help-big.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Drop it off to O5",
+          "correct": true,
+          "why": "Yes. The big's defender X5 stepped up to stop you, so the drop-off to O5 is open."
+        },
+        {
+          "id": "b",
+          "text": "Kick it out to O2",
+          "correct": false,
+          "why": "X2 stayed with O2. The kick-out is covered this time; the help came from the big."
+        },
+        {
+          "id": "c",
+          "text": "Keep going to the rim",
+          "correct": false,
+          "why": "X5 is already in front of you. The help left someone open: find him."
+        }
+      ],
+      "explanation": "Yes. The big's defender X5 stepped up to stop you, so the drop-off to O5 is open.",
+      "source": "E2AL-007 master narration at 126.8 s (chapter \"SPACING DURING MIDDLE PENETRATION\"): \"into a clear passing line, not up and behind the drive. The big moves into the\" | play E2AL-007/mid-x5 t=1.98 s (answer computed from the play tracks by interactive/learn-iq, V03)",
+      "review": "AUTO_VALIDATED",
+      "review_basis": "answer computed from / checked against the master play tracks (interactive/learn-iq build, selftest 434 corruptions caught); narration quoted from the master",
+      "origin": {
+        "file": "interactive/learn-iq/scenarios.json",
+        "id": "IQ-03-help-big",
+        "mode": "wwyd"
+      }
+    },
+    {
       "id": "Q-IQ-IQ-04-closeout",
       "level": "L2",
       "level_name": "Intermediate",
@@ -5490,6 +5178,71 @@
       }
     },
     {
+      "id": "Q-IQ-IQ-09-spain-pop",
+      "level": "L2",
+      "level_name": "Intermediate",
+      "concepts": [
+        "pnr-offense-reads",
+        "spain-pnr"
+      ],
+      "competency": "CMP-READ",
+      "difficulty": 3,
+      "lessons": [
+        "E2AL-003",
+        "E2AL-034",
+        "E2AL-047"
+      ],
+      "lesson_refs": [
+        {
+          "episode": "E2AL-003",
+          "master_time_s": 140.88,
+          "chapter": "THE THREE MAIN READS",
+          "version_note": "time re-anchored on the current-version narration (props_latest)",
+          "props": "props_latest"
+        }
+      ],
+      "type": "decision",
+      "stem": "Spain pick and roll. X2 leaves the back screener to stop the roll. You are O1. Where does the ball go?",
+      "context": "Spain pick and roll: read two",
+      "media": {
+        "kind": "situation",
+        "ref": "IQV03:IQ-09-spain-pop",
+        "play": "iq:E2AL-003/e2al3-r2",
+        "t": 3.05,
+        "t_start": 0.0,
+        "svg": "media/Q-IQ-IQ-09-spain-pop.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "To O2, popping for the three",
+          "correct": true,
+          "why": "Yes. X2 left to stop the roll, so the back screener pops open behind the arc."
+        },
+        {
+          "id": "b",
+          "text": "To O5 on the roll",
+          "correct": false,
+          "why": "X2 dropped onto the roll: that pass is now covered."
+        },
+        {
+          "id": "c",
+          "text": "Keep it and attack the space",
+          "correct": false,
+          "why": "Attacking the space is read three (X5 escapes to the roll). Here X2 helped: punish him."
+        }
+      ],
+      "explanation": "Yes. X2 left to stop the roll, so the back screener pops open behind the arc.",
+      "source": "E2AL-003 master narration at 144.8 s (chapter \"THE THREE MAIN READS\"): \"Read two. Two's defender leaves to stop the roll. Two pops to the arc, and catches for an open three.\" | play E2AL-003/e2al3-r2 t=3.05 s (answer computed from the play tracks by interactive/learn-iq, V03)",
+      "review": "AUTO_VALIDATED",
+      "review_basis": "answer computed from / checked against the master play tracks (interactive/learn-iq build, selftest 434 corruptions caught); narration quoted from the master",
+      "origin": {
+        "file": "interactive/learn-iq/scenarios.json",
+        "id": "IQ-09-spain-pop",
+        "mode": "wwyd"
+      }
+    },
+    {
       "id": "Q-IQ-IQ-11-zone-highpost",
       "level": "L2",
       "level_name": "Intermediate",
@@ -5554,66 +5307,128 @@
       }
     },
     {
-      "id": "Q-IQ-PP-02-baseline-cut",
+      "id": "Q-IQ-IQ-13-2v1-defense",
       "level": "L2",
       "level_name": "Intermediate",
       "concepts": [
-        "off-ball-cuts",
-        "spacing-drive-kick"
+        "transition-defense"
       ],
-      "competency": "CMP-SPACE",
-      "difficulty": 2,
+      "competency": "CMP-SYSTEMS",
+      "difficulty": 3,
       "lessons": [
-        "E2AL-015",
-        "E2AL-007",
-        "E2AL-021"
+        "E2AL-038"
       ],
       "lesson_refs": [
         {
-          "episode": "E2AL-015",
-          "master_time_s": 244.08,
-          "chapter": "MOVING DURING PENETRATION",
-          "version_note": "master time from the 19 Dec props (pre-20 Dec versions may be shifted a few seconds)"
+          "episode": "E2AL-038",
+          "master_time_s": 128.85,
+          "chapter": "DEFENDING THE 2-ON-1",
+          "version_note": "time re-anchored on the current-version narration (props_latest)",
+          "props": "props_latest"
         }
       ],
-      "type": "animation",
-      "stem": "Pause. What happens next in this possession?",
-      "context": "Baseline drive, the weak side moves.",
+      "type": "decision",
+      "stem": "Two on one. You are X1, the only defender back. What do you do?",
+      "context": "2 v 1 (defending)",
       "media": {
         "kind": "situation",
-        "ref": "IQV03:PP-02-baseline-cut",
-        "play": "iq:E2AL-015/penbl",
-        "t": 2.25,
+        "ref": "IQV03:IQ-13-2v1-defense",
+        "play": "iq:E2AL-038/c4-hold",
+        "t": 2.223,
         "t_start": 0.0,
-        "svg": "media/Q-IQ-PP-02-baseline-cut.svg"
+        "svg": "media/Q-IQ-IQ-13-2v1-defense.svg"
       },
       "options": [
         {
           "id": "a",
-          "text": "O5 cuts along the baseline and gets the ball",
+          "text": "Fake at the ball, then drop and protect the rim",
           "correct": true,
-          "why": "Yes. His man helps, so the baseline cut is open. Measured: next ball event: O2 passes to O5."
+          "why": "Yes. Start in the paint, fake at the ball, then drop. Make him decide early and buy time for the trailer."
         },
         {
           "id": "b",
-          "text": "O2 pulls up for a jumper",
+          "text": "Commit to the ball handler",
           "correct": false,
-          "why": "The help is coming; the pass beats it. Measured: next ball event: O2 passes to O5."
+          "why": "Commit too soon, and one pass makes it a layup."
         },
         {
           "id": "c",
-          "text": "O2 kicks it to O3 at the top",
+          "text": "Run out to O2 on the wing",
           "correct": false,
-          "why": "The cut is the open option. Measured: next ball event: O2 passes to O5."
+          "why": "Then nobody protects the basket and O1 walks in. The basket comes first."
         }
       ],
-      "explanation": "The corner reads his man: he helps, so the baseline cut is open.",
-      "source": "E2AL-015 master narration at 244.1 s (chapter \"MOVING DURING PENETRATION\"): \"The weak-side corner reads his man. He helps, so the baseline cut is open.\" | play E2AL-015/penbl t=2.25 s (answer computed from the play tracks by interactive/learn-iq, V03)",
+      "explanation": "Yes. Start in the paint, fake at the ball, then drop. Make him decide early and buy time for the trailer.",
+      "source": "E2AL-038 master narration at 132.6 s (chapter \"DEFENDING THE 2-ON-1\"): \"Read the ball handler. Fake at the ball, then drop. Make him decide early.\" | play E2AL-038/c4-hold t=2.22 s (answer computed from the play tracks by interactive/learn-iq, V03)",
       "review": "AUTO_VALIDATED",
       "review_basis": "answer computed from / checked against the master play tracks (interactive/learn-iq build, selftest 434 corruptions caught); narration quoted from the master",
       "origin": {
         "file": "interactive/learn-iq/scenarios.json",
-        "id": "PP-02-baseline-cut",
+        "id": "IQ-13-2v1-defense",
+        "mode": "wwyd"
+      }
+    },
+    {
+      "id": "Q-IQ-PP-01-baseline-help",
+      "level": "L2",
+      "level_name": "Intermediate",
+      "concepts": [
+        "spacing-drive-kick"
+      ],
+      "competency": "CMP-SPACE",
+      "difficulty": 1,
+      "lessons": [
+        "E2AL-007",
+        "E2AL-015",
+        "E2AL-021"
+      ],
+      "lesson_refs": [
+        {
+          "episode": "E2AL-007",
+          "master_time_s": 170.82,
+          "chapter": "SPACING DURING BASELINE PENETRATION",
+          "version_note": "time re-anchored on the current-version narration (props_latest)",
+          "props": "props_latest"
+        }
+      ],
+      "type": "animation",
+      "stem": "Pause. What happens next in this possession?",
+      "context": "Baseline drive. Watch the ball-side corner defender.",
+      "media": {
+        "kind": "situation",
+        "ref": "IQV03:PP-01-baseline-help",
+        "play": "iq:E2AL-007/bl-along",
+        "t": 1.989,
+        "t_start": 0.0,
+        "svg": "media/Q-IQ-PP-01-baseline-help.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "The pass along the baseline finds O2 in the corner",
+          "correct": true,
+          "why": "Yes. The ball-side corner helped: catch and shoot. Measured: next ball event: O1 passes to O2."
+        },
+        {
+          "id": "b",
+          "text": "O1 finishes at the rim",
+          "correct": false,
+          "why": "The help is there; the ball moves. Measured: next ball event: O1 passes to O2."
+        },
+        {
+          "id": "c",
+          "text": "O1 kicks it back out to O3",
+          "correct": false,
+          "why": "The open man is in the corner the help left. Measured: next ball event: O1 passes to O2."
+        }
+      ],
+      "explanation": "When the ball-side corner defender helps on a baseline drive, the pass along the baseline finds the corner.",
+      "source": "E2AL-007 master narration at 172.6 s (chapter \"SPACING DURING BASELINE PENETRATION\"): \"Here, the corner defender jumps to stop the drive. The pass along the baseline finds the corner:\" | play E2AL-007/bl-along t=1.99 s (answer computed from the play tracks by interactive/learn-iq, V03)",
+      "review": "AUTO_VALIDATED",
+      "review_basis": "answer computed from / checked against the master play tracks (interactive/learn-iq build, selftest 434 corruptions caught); narration quoted from the master",
+      "origin": {
+        "file": "interactive/learn-iq/scenarios.json",
+        "id": "PP-01-baseline-help",
         "mode": "predict"
       }
     },
@@ -5678,6 +5493,69 @@
       "origin": {
         "file": "interactive/learn-iq/scenarios.json",
         "id": "PP-05-horns-blitz",
+        "mode": "predict"
+      }
+    },
+    {
+      "id": "Q-IQ-PP-09-denied-backdoor",
+      "level": "L2",
+      "level_name": "Intermediate",
+      "concepts": [
+        "off-ball-cuts"
+      ],
+      "competency": "CMP-SPACE",
+      "difficulty": 1,
+      "lessons": [
+        "E2AL-017",
+        "E2AL-015"
+      ],
+      "lesson_refs": [
+        {
+          "episode": "E2AL-017",
+          "master_time_s": 40.12,
+          "chapter": "PRINCIPLES VERSUS SET PLAYS",
+          "version_note": "time re-anchored on the current-version narration (props_latest)",
+          "props": "props_latest"
+        }
+      ],
+      "type": "animation",
+      "stem": "Pause. What happens next in this possession?",
+      "context": "The guard wants to pass to the wing, but the wing is denied.",
+      "media": {
+        "kind": "situation",
+        "ref": "IQV03:PP-09-denied-backdoor",
+        "play": "iq:E2AL-017/bd",
+        "t": 1.0,
+        "t_start": 0.0,
+        "svg": "media/Q-IQ-PP-09-denied-backdoor.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "O2 cuts backdoor and gets the ball near the rim",
+          "correct": true,
+          "why": "Yes. If the wing is denied, he cuts backdoor. Measured: next ball event: O1 passes to O2; O2-rim 2.5 m."
+        },
+        {
+          "id": "b",
+          "text": "O2 keeps asking for the ball on the wing",
+          "correct": false,
+          "why": "He cuts. Measured: O2-rim 2.5 m."
+        },
+        {
+          "id": "c",
+          "text": "O1 drives instead",
+          "correct": false,
+          "why": "O1 hits the cutter. Measured: next ball event: O1 passes to O2."
+        }
+      ],
+      "explanation": "Read and react rule: a denied wing cuts backdoor.",
+      "source": "E2AL-017 master narration at 43.6 s (chapter \"PRINCIPLES VERSUS SET PLAYS\"): \"until the defense takes the first option away. Principles tell players what to do when the defense\" | play E2AL-017/bd t=1.00 s (answer computed from the play tracks by interactive/learn-iq, V03)",
+      "review": "AUTO_VALIDATED",
+      "review_basis": "answer computed from / checked against the master play tracks (interactive/learn-iq build, selftest 434 corruptions caught); narration quoted from the master",
+      "origin": {
+        "file": "interactive/learn-iq/scenarios.json",
+        "id": "PP-09-denied-backdoor",
         "mode": "predict"
       }
     },
@@ -5901,235 +5779,248 @@
       }
     },
     {
-      "id": "Q-IQ-PR-11-tag-drop",
+      "id": "Q-IQ-PV-01-23-collapse",
       "level": "L2",
       "level_name": "Intermediate",
       "concepts": [
-        "help-rotation",
-        "pnr-coverages"
-      ],
-      "competency": "CMP-DEF",
-      "difficulty": 3,
-      "lessons": [
-        "E2AL-009",
-        "E2AL-022",
-        "E2AL-028"
-      ],
-      "lesson_refs": [
-        {
-          "episode": "E2AL-009",
-          "master_time_s": 163.12,
-          "chapter": "BASELINE-DRIVE ROTATION",
-          "version_note": "time re-anchored on the current-version narration (props_latest)",
-          "props": "props_latest"
-        }
-      ],
-      "type": "diagram",
-      "stem": "Ball screen. Which coverage is the defense playing?",
-      "context": "Pick and roll from Help Defense and Rotations. Watch the big, then the low man.",
-      "media": {
-        "kind": "situation",
-        "ref": "IQV03:PR-11-tag-drop",
-        "play": "iq:E2AL-009/pnr-tag",
-        "t": 3.45,
-        "t_start": 0.0,
-        "svg": "media/Q-IQ-PR-11-tag-drop.svg"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": "Blitz (trap)",
-          "correct": false,
-          "why": "No. Blitz (trap) means both defenders jump the ball handler to take the ball out of his hands. The tracks show drop instead."
-        },
-        {
-          "id": "b",
-          "text": "Drop",
-          "correct": true,
-          "why": "Yes. Drop means the screener's defender stays deep, between the ball and the rim. That is what the tracks show."
-        },
-        {
-          "id": "c",
-          "text": "Hedge (show)",
-          "correct": false,
-          "why": "No. Hedge (show) means the big jumps out high to stop the ball, then recovers to the screener. The tracks show drop instead."
-        },
-        {
-          "id": "d",
-          "text": "Ice",
-          "correct": false,
-          "why": "No. Ice means the on-ball defender pushes the ball away from the screen, toward the sideline, and the big sits low. The tracks show drop instead."
-        }
-      ],
-      "explanation": "The big stays deep (drop); the low man tags the roller so the big can recover.",
-      "source": "E2AL-009 master narration at 141.2 s (chapter \"THE LOW MAN\"): \"edge of the paint. In the pick and roll, he tags the roller, so the big can recover. When he helps,\" | play E2AL-009/pnr-tag t=3.45 s (answer computed from the play tracks by interactive/learn-iq, V03)",
-      "review": "AUTO_VALIDATED",
-      "review_basis": "answer computed from / checked against the master play tracks (interactive/learn-iq build, selftest 434 corruptions caught); narration quoted from the master",
-      "origin": {
-        "file": "interactive/learn-iq/scenarios.json",
-        "id": "PR-11-tag-drop",
-        "mode": "pnr"
-      },
-      "measured": {
-        "retreat_m": 0.1,
-        "baseline_descent_m": 2.75,
-        "x1_middle_side_m": -0.31,
-        "big_depth_0_1s_max": -3.04,
-        "big_ball_min_0.6_1.5": 2.18
-      }
-    },
-    {
-      "id": "Q-IQ-PV-02-open-window",
-      "level": "L2",
-      "level_name": "Intermediate",
-      "concepts": [
+        "zone-attack-principles",
         "spacing-drive-kick"
       ],
-      "competency": "CMP-SPACE",
+      "competency": "CMP-ZONE",
       "difficulty": 3,
       "lessons": [
-        "E2AL-007",
-        "E2AL-015",
-        "E2AL-021"
+        "E2AL-001",
+        "E2AL-008",
+        "E2AL-014"
       ],
       "lesson_refs": [
         {
-          "episode": "E2AL-007",
-          "master_time_s": 99.55,
-          "chapter": "DYNAMIC SPACING",
+          "episode": "E2AL-001",
+          "master_time_s": 155.52,
+          "chapter": "THE HIGH POST & THE SHORT CORNER",
           "version_note": "time re-anchored on the current-version narration (props_latest)",
           "props": "props_latest"
         }
       ],
-      "type": "multi",
-      "stem": "O2 has the ball. Select EVERY teammate he can pass to right now (open lane and open receiver).",
-      "context": "The defense helps. Find the open window.",
+      "type": "hotspot",
+      "stem": "O4 has the ball. Tap the teammate you pass to.",
+      "context": "O4 caught at the high post. The top defenders collapse on him.",
       "media": {
         "kind": "situation",
-        "ref": "IQV03:PV-02-open-window",
-        "play": "iq:E2AL-007/dyn",
-        "t": 9.94,
-        "t_start": 5.94,
-        "svg": "media/Q-IQ-PV-02-open-window.svg"
-      },
-      "options": [
-        {
-          "id": "a",
-          "target": "O1",
-          "text": "Pass to O1 (right corner)",
-          "correct": false,
-          "why": "No. Closed: X1 is 0.12 m from the passing line (needs >= 1.0 m) or the receiver is covered (3.1 m)."
-        },
-        {
-          "id": "b",
-          "target": "O3",
-          "text": "Pass to O3 (left wing)",
-          "correct": true,
-          "why": "Yes. Lane open: 1.27 m clear of the nearest defender (X2), receiver free by 1.5 m. Acceptable; it is open, but the inside pass punishes the help closer to the rim."
-        },
-        {
-          "id": "c",
-          "target": "O4",
-          "text": "Pass to O4 (left corner)",
-          "correct": false,
-          "why": "No. Closed: X4 is 0.09 m from the passing line (needs >= 1.0 m) or the receiver is covered (1.7 m)."
-        },
-        {
-          "id": "d",
-          "target": "O5",
-          "text": "Pass to O5 (right slot)",
-          "correct": true,
-          "why": "Yes. Lane open: 1.88 m clear of the nearest defender (X5), receiver free by 4.5 m. This is the pass the play makes."
-        }
-      ],
-      "explanation": "The defense helped; the open window is to O5. Move with purpose and stay balanced. Several lanes are open; the play passes to O5.",
-      "source": "E2AL-007 master narration at 101.6 s (chapter \"DYNAMIC SPACING\"): \"The defense helps, find the open window. Move with purpose, and stay balanced.\" | play E2AL-007/dyn t=9.94 s (answer computed from the play tracks by interactive/learn-iq, V03)",
-      "review": "AUTO_VALIDATED",
-      "review_basis": "answer computed from / checked against the master play tracks (interactive/learn-iq build, selftest 434 corruptions caught); narration quoted from the master",
-      "origin": {
-        "file": "interactive/learn-iq/scenarios.json",
-        "id": "PV-02-open-window",
-        "mode": "pass"
-      },
-      "rule": "lane viable = no defender within 1.0 m of the pass segment (first/last 1.6 m ignored) and receiver >= 1.2 m from his nearest defender",
-      "scoring": "partial: +1/k per correct option chosen, -1/k per wrong option chosen, floor 0 (k = number of correct options)"
-    },
-    {
-      "id": "Q-IQ-PV-04-32-zone-sinks",
-      "level": "L2",
-      "level_name": "Intermediate",
-      "concepts": [
-        "zone-defense-principles",
-        "spacing-drive-kick"
-      ],
-      "competency": "CMP-SYSTEMS",
-      "difficulty": 2,
-      "lessons": [
-        "E2AL-012",
-        "E2AL-002",
-        "E2AL-013"
-      ],
-      "lesson_refs": [
-        {
-          "episode": "E2AL-012",
-          "master_time_s": 172.42,
-          "chapter": "BASELINE & SHORT CORNER",
-          "version_note": "time re-anchored on the current-version narration (props_latest)",
-          "props": "props_latest"
-        }
-      ],
-      "type": "multi",
-      "stem": "O2 has the ball. Select EVERY teammate he can pass to right now (open lane and open receiver).",
-      "context": "All five defenders sink to protect the rim.",
-      "media": {
-        "kind": "situation",
-        "ref": "IQV03:PV-04-32-zone-sinks",
-        "play": "iq:E2AL-012/c5-collapse",
-        "t": 1.798,
+        "ref": "IQV03:PV-01-23-collapse",
+        "play": "iq:E2AL-001/c4-r3",
+        "t": 3.782,
         "t_start": 0.0,
-        "svg": "media/Q-IQ-PV-04-32-zone-sinks.svg"
+        "svg": "media/Q-IQ-PV-01-23-collapse.svg"
       },
       "options": [
         {
           "id": "a",
           "target": "O1",
           "text": "Pass to O1 (top of the key)",
-          "correct": true,
-          "why": "Yes. Lane open: 2.19 m clear of the nearest defender (X1), receiver free by 4.3 m. Acceptable; it is open, but the play's pass goes to the shooter the collapse left furthest from help."
+          "correct": false,
+          "why": "No. Closed: X1 is 0.73 m from the passing line (needs >= 1.0 m) or the receiver is covered (2.7 m)."
         },
         {
           "id": "b",
-          "target": "O3",
-          "text": "Pass to O3 (right wing)",
+          "target": "O2",
+          "text": "Pass to O2 (left wing)",
           "correct": true,
-          "why": "Yes. Lane open: 1.33 m clear of the nearest defender (X1), receiver free by 5.1 m. This is the pass the play makes."
+          "why": "Yes. Lane open: 1.47 m clear of the nearest defender (X2), receiver free by 3.4 m. This is the pass the play makes."
         },
         {
           "id": "c",
-          "target": "O4",
-          "text": "Pass to O4 (left corner)",
+          "target": "O3",
+          "text": "Pass to O3 (right wing)",
           "correct": false,
-          "why": "No. Closed: X3 is 0.65 m from the passing line (needs >= 1.0 m) or the receiver is covered (5.0 m)."
+          "why": "No. Closed: X1 is 0.81 m from the passing line (needs >= 1.0 m) or the receiver is covered (5.3 m)."
         },
         {
           "id": "d",
           "target": "O5",
-          "text": "Pass to O5 (right corner)",
+          "text": "Pass to O5 (left short corner / dunker spot)",
           "correct": false,
-          "why": "No. Closed: X2 is 0.10 m from the passing line (needs >= 1.0 m) or the receiver is covered (6.4 m)."
+          "why": "No. Closed: X2 is 0.53 m from the passing line (needs >= 1.0 m) or the receiver is covered (2.4 m)."
         }
       ],
-      "explanation": "If all five sink, the shooters are open. Protect the rim, but do not collapse. Several lanes are open; the play passes to O3.",
-      "source": "E2AL-012 master narration at 176.2 s (chapter \"BASELINE & SHORT CORNER\"): \"Protect the rim, but do not collapse. If all five sink, the shooters are open.\" | play E2AL-012/c5-collapse t=1.80 s (answer computed from the play tracks by interactive/learn-iq, V03)",
+      "explanation": "Read three: the top defenders collapse, so four passes back out to the open shooter.",
+      "source": "E2AL-001 master narration at 159.4 s (chapter \"THE HIGH POST & THE SHORT CORNER\"): \"corner. Read three. The top defenders collapse. Four passes back out to the open shooter.\" | play E2AL-001/c4-r3 t=3.78 s (answer computed from the play tracks by interactive/learn-iq, V03)",
       "review": "AUTO_VALIDATED",
       "review_basis": "answer computed from / checked against the master play tracks (interactive/learn-iq build, selftest 434 corruptions caught); narration quoted from the master",
       "origin": {
         "file": "interactive/learn-iq/scenarios.json",
-        "id": "PV-04-32-zone-sinks",
+        "id": "PV-01-23-collapse",
         "mode": "pass"
       },
-      "rule": "lane viable = no defender within 1.0 m of the pass segment (first/last 1.6 m ignored) and receiver >= 1.2 m from his nearest defender",
-      "scoring": "partial: +1/k per correct option chosen, -1/k per wrong option chosen, floor 0 (k = number of correct options)"
+      "rule": "lane viable = no defender within 1.0 m of the pass segment (first/last 1.6 m ignored) and receiver >= 1.2 m from his nearest defender"
+    },
+    {
+      "id": "Q-IQ-PV-11-t2-kick",
+      "level": "L2",
+      "level_name": "Intermediate",
+      "concepts": [
+        "zone-attack-principles"
+      ],
+      "competency": "CMP-ZONE",
+      "difficulty": 3,
+      "lessons": [
+        "E2AL-042",
+        "E2AL-001",
+        "E2AL-008"
+      ],
+      "lesson_refs": [
+        {
+          "episode": "E2AL-042",
+          "master_time_s": 137.84,
+          "chapter": "ATTACKING THROUGH THE HIGH POST",
+          "version_note": "time re-anchored on the current-version narration (props_latest)",
+          "props": "props_latest"
+        }
+      ],
+      "type": "hotspot",
+      "stem": "O5 has the ball. Tap the teammate you pass to.",
+      "context": "The ball is in the high post. The weak side helps.",
+      "media": {
+        "kind": "situation",
+        "ref": "IQV03:PV-11-t2-kick",
+        "play": "iq:E2AL-042/hp-kick",
+        "t": 3.408,
+        "t_start": 0.0,
+        "svg": "media/Q-IQ-PV-11-t2-kick.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "target": "O1",
+          "text": "Pass to O1 (left wing)",
+          "correct": false,
+          "why": "No. Closed: X1 is 0.48 m from the passing line (needs >= 1.0 m) or the receiver is covered (1.1 m)."
+        },
+        {
+          "id": "b",
+          "target": "O2",
+          "text": "Pass to O2 (left corner)",
+          "correct": false,
+          "why": "No. Closed: X2 is 0.48 m from the passing line (needs >= 1.0 m) or the receiver is covered (2.1 m)."
+        },
+        {
+          "id": "c",
+          "target": "O3",
+          "text": "Pass to O3 (right wing)",
+          "correct": true,
+          "why": "Yes. Lane open: 1.18 m clear of the nearest defender (X5), receiver free by 4.3 m. This is the pass the play makes."
+        },
+        {
+          "id": "d",
+          "target": "O4",
+          "text": "Pass to O4 (right corner)",
+          "correct": false,
+          "why": "No. Closed: X5 is 0.23 m from the passing line (needs >= 1.0 m) or the receiver is covered (5.4 m)."
+        }
+      ],
+      "explanation": "If a low defender steps up, hit the cutter behind him; if the weak side helps, kick it out.",
+      "source": "E2AL-042 master narration at 141.7 s (chapter \"ATTACKING THROUGH THE HIGH POST\"): \"steps up, hit the baseline cutter behind him. If the weak side helps, kick it out. Or put it on the\" | play E2AL-042/hp-kick t=3.41 s (answer computed from the play tracks by interactive/learn-iq, V03)",
+      "review": "AUTO_VALIDATED",
+      "review_basis": "answer computed from / checked against the master play tracks (interactive/learn-iq build, selftest 434 corruptions caught); narration quoted from the master",
+      "origin": {
+        "file": "interactive/learn-iq/scenarios.json",
+        "id": "PV-11-t2-kick",
+        "mode": "pass"
+      },
+      "rule": "lane viable = no defender within 1.0 m of the pass segment (first/last 1.6 m ignored) and receiver >= 1.2 m from his nearest defender"
+    },
+    {
+      "id": "Q-IQ-SP-04-131-attack",
+      "level": "L2",
+      "level_name": "Intermediate",
+      "concepts": [
+        "zone-attack-principles",
+        "spacing-drive-kick"
+      ],
+      "competency": "CMP-ZONE",
+      "difficulty": 3,
+      "lessons": [
+        "E2AL-014",
+        "E2AL-001",
+        "E2AL-008"
+      ],
+      "lesson_refs": [
+        {
+          "episode": "E2AL-014",
+          "master_time_s": 63.6,
+          "chapter": "OFFENSIVE POSITIONING",
+          "version_note": "time re-anchored on the current-version narration (props_latest)",
+          "props": "props_latest"
+        }
+      ],
+      "type": "hotspot",
+      "stem": "Where should O3 stand? Pick the spot that gives the best spacing (O4 is already shown in its correct spot).",
+      "context": "The highlighted attacker(s) drifted out of position. Put them where the play has them.",
+      "media": {
+        "kind": "situation",
+        "ref": "IQV03:SP-04-131-attack",
+        "play": "iq:E2AL-014/e2al14-c3-good",
+        "t": 1.0,
+        "t_start": 0.0,
+        "svg": "media/Q-IQ-SP-04-131-attack.svg",
+        "hide": [
+          "O3"
+        ]
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Spot A - right wing",
+          "correct": false,
+          "why": "No. Spot A (right wing): team spacing 4.24 m (mean distance to the nearest teammate); worse than the play's spot (5.71 m).",
+          "xy": [
+            5.0,
+            6.9
+          ]
+        },
+        {
+          "id": "b",
+          "text": "Spot B - left corner",
+          "correct": true,
+          "why": "Yes. Spot B (left corner): team spacing 5.71 m (mean distance to the nearest teammate); that matches the play's own spot.",
+          "xy": [
+            -6.85,
+            1.25
+          ]
+        },
+        {
+          "id": "c",
+          "text": "Spot C - top of the key",
+          "correct": false,
+          "why": "No. Spot C (top of the key): team spacing 3.97 m (mean distance to the nearest teammate); O1 is only 2.3 m away, so one defender can guard two.",
+          "xy": [
+            0.0,
+            9.0
+          ]
+        },
+        {
+          "id": "d",
+          "text": "Spot D - left wing",
+          "correct": false,
+          "why": "No. Spot D (left wing): team spacing 4.75 m (mean distance to the nearest teammate); worse than the play's spot (5.71 m).",
+          "xy": [
+            -5.0,
+            6.9
+          ]
+        }
+      ],
+      "explanation": "Two guards beside the chaser, one in the high post, and two in the corners: the baseline defender cannot cover both corners.",
+      "source": "E2AL-014 master narration at 65.9 s (chapter \"OFFENSIVE POSITIONING\"): \"Two guards beside the chaser. One player in the high post, behind the middle line. And\" | play E2AL-014/e2al14-c3-good t=1.00 s (answer computed from the play tracks by interactive/learn-iq, V03)",
+      "review": "AUTO_VALIDATED",
+      "review_basis": "answer computed from / checked against the master play tracks (interactive/learn-iq build, selftest 434 corruptions caught); narration quoted from the master",
+      "origin": {
+        "file": "interactive/learn-iq/scenarios.json",
+        "id": "SP-04-131-attack",
+        "mode": "spacing"
+      },
+      "measured": {
+        "reference_spacing_m": 5.71
+      }
     },
     {
       "id": "Q-IQ-WW-01-extra-pass",
@@ -6193,69 +6084,6 @@
       "origin": {
         "file": "interactive/learn-iq/scenarios.json",
         "id": "WW-01-extra-pass",
-        "mode": "wwyd"
-      }
-    },
-    {
-      "id": "Q-IQ-WW-04-anticipation-backdoor",
-      "level": "L2",
-      "level_name": "Intermediate",
-      "concepts": [
-        "off-ball-cuts"
-      ],
-      "competency": "CMP-SPACE",
-      "difficulty": 2,
-      "lessons": [
-        "E2AL-041",
-        "E2AL-015"
-      ],
-      "lesson_refs": [
-        {
-          "episode": "E2AL-041",
-          "master_time_s": 134.88,
-          "chapter": "READING DEFENSIVE REACTIONS",
-          "version_note": "time re-anchored on the current-version narration (props_latest)",
-          "props": "props_latest"
-        }
-      ],
-      "type": "decision",
-      "stem": "You are O2. What do you do?",
-      "context": "O2 runs the Iverson cut. His defender jumps the receiving spot.",
-      "media": {
-        "kind": "situation",
-        "ref": "IQV03:WW-04-anticipation-backdoor",
-        "play": "iq:E2AL-041/anticip",
-        "t": 3.703,
-        "t_start": 0.0,
-        "svg": "media/Q-IQ-WW-04-anticipation-backdoor.svg"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": "Plant and cut backdoor behind him",
-          "correct": true,
-          "why": "Yes. He anticipates the receiving spot: plant, and cut backdoor behind him. Measured: next ball event: O1 passes to O2; O2-rim 2.6 m."
-        },
-        {
-          "id": "b",
-          "text": "Keep running to the receiving spot",
-          "correct": false,
-          "why": "He is waiting there: the pass gets stolen. Measured: O2-rim 2.6 m."
-        },
-        {
-          "id": "c",
-          "text": "Stop and post him up",
-          "correct": false,
-          "why": "Standing still lets him recover. Measured: O2 moves 1.8 m."
-        }
-      ],
-      "explanation": "When the defender anticipates the Iverson cut, plant and go backdoor.",
-      "source": "E2AL-041 master narration at 138.8 s (chapter \"READING DEFENSIVE REACTIONS\"): \"and shoot. He anticipates the receiving spot. Plant, and cut backdoor behind him.\" | play E2AL-041/anticip t=3.70 s (answer computed from the play tracks by interactive/learn-iq, V03)",
-      "review": "AUTO_VALIDATED",
-      "review_basis": "answer computed from / checked against the master play tracks (interactive/learn-iq build, selftest 434 corruptions caught); narration quoted from the master",
-      "origin": {
-        "file": "interactive/learn-iq/scenarios.json",
-        "id": "WW-04-anticipation-backdoor",
         "mode": "wwyd"
       }
     },
@@ -6428,56 +6256,226 @@
       }
     },
     {
-      "id": "Q-LAB-LL-R005-blindpig-a-layup",
+      "id": "Q-LAB-LL-R002-ddrag-b-roll",
       "level": "L2",
       "level_name": "Intermediate",
       "concepts": [
-        "off-ball-cuts"
+        "pnr-offense-reads"
       ],
-      "competency": "CMP-SPACE",
-      "difficulty": 2,
+      "competency": "CMP-READ",
+      "difficulty": 3,
       "lessons": [
-        "E2AL-015"
+        "E2AL-003",
+        "E2AL-034",
+        "E2AL-047"
       ],
       "lesson_refs": [],
       "type": "decision",
-      "stem": "Blind pig: high-post flash vs a denial. You are O4 with the ball. Watch X2. What is the best read?",
-      "context": "Blind Pig A",
+      "stem": "Double drag. Four pops, Five rolls. You are O1 with the ball. Watch X5. What is the best read?",
+      "context": "Double drag B",
       "media": {
         "kind": "situation",
-        "ref": "LAB:LL-R005-blindpig-a-layup",
-        "play": "tac:blindpig-a-layup",
-        "t": 3.2667,
+        "ref": "LAB:LL-R002-ddrag-b-roll",
+        "play": "tac:ddrag-b-roll",
+        "t": 3.9667,
         "t_start": 0.0,
-        "svg": "media/Q-LAB-LL-R005-blindpig-a-layup.svg"
+        "svg": "media/Q-LAB-LL-R002-ddrag-b-roll.svg"
       },
       "options": [
         {
           "id": "a",
-          "text": "Drive it to the rim",
-          "correct": false,
-          "why": "Not the best read. O4 drive: on-ball separation 1.03 m from X4."
+          "text": "Pass to O5 (paint, second screener)",
+          "correct": true,
+          "why": "Yes. O5: nearest defender X5 at 2.75 m, lane available (X4 4.91 m from the line). At the catch his shot window is open (X5 3.59 m)."
         },
         {
           "id": "b",
-          "text": "Pass to O2 (right mid-range, right slot)",
-          "correct": true,
-          "why": "Yes. O2: nearest defender X2 at 1.16 m, lane available. At the catch his shot window is contested (X2 1.69 m)."
+          "text": "Drive it to the rim",
+          "correct": false,
+          "why": "Not the best read. O1 drive: on-ball separation 0.62 m from X5."
         },
         {
           "id": "c",
-          "text": "Shoot it from the right mid-range",
+          "text": "Shoot it from the left mid-range",
           "correct": false,
-          "why": "Not the best read. O4 now: nearest defender X4 1.03 m, closing 0 m/s = shot window tight."
+          "why": "Not the best read. O1 now: nearest defender X5 0.62 m, closing 0 m/s = shot window contested."
         }
       ],
-      "explanation": "The validated play does it: \"Blind Pig A: deny, high-post flash, backdoor, layup\". O4 chins it, head first, bounce pass into space; O2 finishes in stride. No screens.",
-      "source": "play blindpig-a-layup (Blind Pig A: deny, high-post flash, backdoor, layup), t=3.27 s; validated by template/scripts/test-play.mts",
+      "explanation": "The validated play does it: \"Double drag B: X4 stays with the pop, hit the roll\". X4 stays with O4; X5 contains O1; O1 bounces it to O5 rolling; layup.",
+      "source": "play ddrag-b-roll (Double drag B: X4 stays with the pop, hit the roll), t=3.97 s; validated by template/scripts/test-play.mts",
       "review": "AUTO_VALIDATED",
       "review_basis": "answer = what the validated play does; decision model and visual-intelligence checks agree",
       "origin": {
         "file": "innovation-lab tools/lab/learnlab/items.json (branch claude/project-thread-r27ykq)",
-        "id": "LL-R005-blindpig-a-layup",
+        "id": "LL-R002-ddrag-b-roll",
+        "kind": "read"
+      }
+    },
+    {
+      "id": "Q-LAB-LL-R007-blob-a-rim",
+      "level": "L2",
+      "level_name": "Intermediate",
+      "concepts": [
+        "off-ball-screens-offense"
+      ],
+      "competency": "CMP-ACTIONS",
+      "difficulty": 2,
+      "lessons": [
+        "E2AL-021",
+        "E2AL-030",
+        "E2AL-037"
+      ],
+      "lesson_refs": [],
+      "type": "decision",
+      "stem": "Baseline out of bounds, box set. You are O3 with the ball. Watch X5. What is the best read?",
+      "context": "BLOB box (A)",
+      "media": {
+        "kind": "situation",
+        "ref": "LAB:LL-R007-blob-a-rim",
+        "play": "tac:blob-a-rim",
+        "t": 2.1667,
+        "t_start": 0.0,
+        "svg": "media/Q-LAB-LL-R007-blob-a-rim.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Pass to O1 (left wing, safety)",
+          "correct": false,
+          "why": "Not the best read. O1: nearest defender X1 at 0.77 m, lane closed (X2 0.11 m from the line)."
+        },
+        {
+          "id": "b",
+          "text": "Pass to O5 (paint, left block)",
+          "correct": true,
+          "why": "Yes. O5: nearest defender X5 at 0.65 m, lane threatened (X3 1.19 m from the line). At the catch his shot window is contested (X5 1.19 m)."
+        },
+        {
+          "id": "c",
+          "text": "Pass to O2 (paint, right elbow)",
+          "correct": false,
+          "why": "Not the best read. O2: nearest defender X5 at 0.58 m, lane threatened (X3 1.07 m from the line)."
+        }
+      ],
+      "explanation": "The validated play does it: \"BLOB box (A): X4 stays home, O2 screens for O5, O3 -> O5, layup\".",
+      "source": "play blob-a-rim (BLOB box (A): X4 stays home, O2 screens for O5, O3 -> O5, layup), t=2.17 s; validated by template/scripts/test-play.mts",
+      "review": "AUTO_VALIDATED",
+      "review_basis": "answer = what the validated play does; decision model and visual-intelligence checks agree",
+      "origin": {
+        "file": "innovation-lab tools/lab/learnlab/items.json (branch claude/project-thread-r27ykq)",
+        "id": "LL-R007-blob-a-rim",
+        "kind": "read"
+      }
+    },
+    {
+      "id": "Q-LAB-LL-R010-flex-b-rim",
+      "level": "L2",
+      "level_name": "Intermediate",
+      "concepts": [
+        "off-ball-screens-offense"
+      ],
+      "competency": "CMP-ACTIONS",
+      "difficulty": 2,
+      "lessons": [
+        "E2AL-021",
+        "E2AL-030",
+        "E2AL-037"
+      ],
+      "lesson_refs": [],
+      "type": "decision",
+      "stem": "Flex cut. You are O2 with the ball. Watch X3. What is the best read?",
+      "context": "Flex B",
+      "media": {
+        "kind": "situation",
+        "ref": "LAB:LL-R010-flex-b-rim",
+        "play": "tac:flex-b-rim",
+        "t": 2.6667,
+        "t_start": 0.0,
+        "svg": "media/Q-LAB-LL-R010-flex-b-rim.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Shoot it from the right wing",
+          "correct": false,
+          "why": "Not the best read. O2 now: nearest defender X2 1 m, closing 0 m/s = shot window tight."
+        },
+        {
+          "id": "b",
+          "text": "Pass to O3 (paint, left corner)",
+          "correct": true,
+          "why": "Yes. O3: nearest defender X5 at 1.33 m, lane available (X1 1.98 m from the line). At the catch his shot window is open (X3 2.12 m)."
+        },
+        {
+          "id": "c",
+          "text": "Drive it to the rim",
+          "correct": false,
+          "why": "Not the best read. O2 drive: on-ball separation 1 m from X2."
+        }
+      ],
+      "explanation": "The validated play does it: \"Flex B: X5 stays home, the cutter is open at the rim\". X5 stays with O5; X3 is caught on the flex screen; O2 hits O3 in stride, layup.",
+      "source": "play flex-b-rim (Flex B: X5 stays home, the cutter is open at the rim), t=2.67 s; validated by template/scripts/test-play.mts",
+      "review": "AUTO_VALIDATED",
+      "review_basis": "answer = what the validated play does; decision model and visual-intelligence checks agree",
+      "origin": {
+        "file": "innovation-lab tools/lab/learnlab/items.json (branch claude/project-thread-r27ykq)",
+        "id": "LL-R010-flex-b-rim",
+        "kind": "read"
+      }
+    },
+    {
+      "id": "Q-LAB-LL-R011-gortat-a-seal",
+      "level": "L2",
+      "level_name": "Intermediate",
+      "concepts": [
+        "pnr-offense-reads"
+      ],
+      "competency": "CMP-READ",
+      "difficulty": 3,
+      "lessons": [
+        "E2AL-003",
+        "E2AL-034",
+        "E2AL-047"
+      ],
+      "lesson_refs": [],
+      "type": "decision",
+      "stem": "Gortat screen: the big seals the drop defender. You are O1 with the ball. Watch X5. What is the best read?",
+      "context": "Gortat A",
+      "media": {
+        "kind": "situation",
+        "ref": "LAB:LL-R011-gortat-a-seal",
+        "play": "tac:gortat-a-seal",
+        "t": 4.0,
+        "t_start": 0.0,
+        "svg": "media/Q-LAB-LL-R011-gortat-a-seal.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Shoot it now, in the paint",
+          "correct": false,
+          "why": "Not the best read. O1 now: nearest defender X5 1.85 m, closing 0 m/s = shot window open."
+        },
+        {
+          "id": "b",
+          "text": "Drive it to the rim",
+          "correct": true,
+          "why": "Yes. O1 drive: on-ball separation 1.85 m from X5."
+        },
+        {
+          "id": "c",
+          "text": "Pass to O5 (paint, big)",
+          "correct": false,
+          "why": "Not the best read. O5: nearest defender X5 at 0.79 m, lane threatened (X5 99 m from the line)."
+        }
+      ],
+      "explanation": "The validated play does it: \"Gortat A: the drop big gets sealed, layup\". O5 rolls and screens X5 in the paint (stationary); X4 stays home; O1 layup.",
+      "source": "play gortat-a-seal (Gortat A: the drop big gets sealed, layup), t=4.00 s; validated by template/scripts/test-play.mts",
+      "review": "AUTO_VALIDATED",
+      "review_basis": "answer = what the validated play does; decision model and visual-intelligence checks agree",
+      "origin": {
+        "file": "innovation-lab tools/lab/learnlab/items.json (branch claude/project-thread-r27ykq)",
+        "id": "LL-R011-gortat-a-seal",
         "kind": "read"
       }
     },
@@ -6532,61 +6530,6 @@
       "origin": {
         "file": "innovation-lab tools/lab/learnlab/items.json (branch claude/project-thread-r27ykq)",
         "id": "LL-R014-hammer-b-rim",
-        "kind": "read"
-      }
-    },
-    {
-      "id": "Q-LAB-LL-R019-e2al20-ex4",
-      "level": "L2",
-      "level_name": "Intermediate",
-      "concepts": [
-        "closeouts"
-      ],
-      "competency": "CMP-DEF",
-      "difficulty": 2,
-      "lessons": [
-        "E2AL-020",
-        "E2AL-016"
-      ],
-      "lesson_refs": [],
-      "type": "decision",
-      "stem": "Drive and kick, the defence rotates. You are O3 with the ball. Watch X1. What is the best read?",
-      "context": "E2AL-020 example 4",
-      "media": {
-        "kind": "situation",
-        "ref": "LAB:LL-R019-e2al20-ex4",
-        "play": "tac:e2al20-ex4",
-        "t": 5.6667,
-        "t_start": 0.0,
-        "svg": "media/Q-LAB-LL-R019-e2al20-ex4.svg"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": "Pass to O1 (top, top)",
-          "correct": true,
-          "why": "Yes. O1: nearest defender X2 at 3.45 m, lane available (X2 2.91 m from the line). At the catch his shot window is open (X2 3.4 m)."
-        },
-        {
-          "id": "b",
-          "text": "Drive it to the rim",
-          "correct": false,
-          "why": "Not the best read. O3 drive: on-ball separation 0.9 m from X1."
-        },
-        {
-          "id": "c",
-          "text": "Shoot it now, in the paint",
-          "correct": false,
-          "why": "Not the best read. O3 now: nearest defender X1 0.9 m, closing -0.65 m/s = shot window contested."
-        }
-      ],
-      "explanation": "The validated play does it: \"E2AL-020 example 4: beat him middle, the top defender helps, kick-out three\". Generated by learn/lib/helpkit.py.",
-      "source": "E2AL-020 (source lesson) | play e2al20-ex4 (E2AL-020 example 4: beat him middle, the top defender helps, kick-out three), t=5.67 s; validated by template/scripts/test-play.mts",
-      "review": "AUTO_VALIDATED",
-      "review_basis": "answer = what the validated play does; decision model and visual-intelligence checks agree",
-      "origin": {
-        "file": "innovation-lab tools/lab/learnlab/items.json (branch claude/project-thread-r27ykq)",
-        "id": "LL-R019-e2al20-ex4",
         "kind": "read"
       }
     },
@@ -6697,6 +6640,65 @@
         "file": "innovation-lab tools/lab/learnlab/items.json (branch claude/project-thread-r27ykq)",
         "id": "LL-R032-e2al41-under",
         "kind": "read"
+      }
+    },
+    {
+      "id": "Q-LAB-LL-W001-ddrag-a-pop",
+      "level": "L2",
+      "level_name": "Intermediate",
+      "concepts": [
+        "pnr-offense-reads"
+      ],
+      "competency": "CMP-READ",
+      "difficulty": 3,
+      "lessons": [
+        "E2AL-003",
+        "E2AL-034",
+        "E2AL-047"
+      ],
+      "lesson_refs": [],
+      "type": "hotspot",
+      "stem": "Freeze the play. O1 has the ball. One defender has left his man to help. Who?",
+      "context": "Double drag A",
+      "media": {
+        "kind": "situation",
+        "ref": "LAB:LL-W001-ddrag-a-pop",
+        "play": "tac:ddrag-a-pop",
+        "t": 3.4333,
+        "t_start": 0.0,
+        "svg": "media/Q-LAB-LL-W001-ddrag-a-pop.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "X1 (guards O1)",
+          "correct": false,
+          "why": "No. X1 is 1.62 m from his man O1.",
+          "target": "X1"
+        },
+        {
+          "id": "b",
+          "text": "X4 (guards O4)",
+          "correct": true,
+          "why": "Yes. X4 is 4.6 m from his man O4.",
+          "target": "X4"
+        },
+        {
+          "id": "c",
+          "text": "X5 (guards O5)",
+          "correct": false,
+          "why": "No. X5 is 2.4 m from his man O5.",
+          "target": "X5"
+        }
+      ],
+      "explanation": "X4 guards O4 (play matchup) and is 4.6 m from him at the freeze: that is why the read is pass:O4.",
+      "source": "play ddrag-a-pop (Double drag A: help takes the roll, the pop is open), t=3.43 s; validated by template/scripts/test-play.mts",
+      "review": "AUTO_VALIDATED",
+      "review_basis": "answer = what the validated play does; decision model and visual-intelligence checks agree",
+      "origin": {
+        "file": "innovation-lab tools/lab/learnlab/items.json (branch claude/project-thread-r27ykq)",
+        "id": "LL-W001-ddrag-a-pop",
+        "kind": "who_left"
       }
     },
     {
@@ -9018,71 +9020,6 @@
       }
     },
     {
-      "id": "Q-IQ-CM-04-double-cutter",
-      "level": "L3",
-      "level_name": "Advanced",
-      "concepts": [
-        "zone-defense-principles",
-        "help-rotation"
-      ],
-      "competency": "CMP-SYSTEMS",
-      "difficulty": 3,
-      "lessons": [
-        "E2AL-024",
-        "E2AL-002",
-        "E2AL-013"
-      ],
-      "lesson_refs": [
-        {
-          "episode": "E2AL-024",
-          "master_time_s": 284.73,
-          "chapter": "COMMON MISTAKES",
-          "version_note": "time re-anchored on the current-version narration (props_latest)",
-          "props": "props_latest"
-        }
-      ],
-      "type": "error_spot",
-      "stem": "Coach Mode. This possession contains a mistake. What is the teaching point?",
-      "context": "A cutter crosses the matchup zone.",
-      "media": {
-        "kind": "situation",
-        "ref": "IQV03:CM-04-double-cutter",
-        "play": "iq:E2AL-024/cut-double",
-        "t": 5.77,
-        "t_start": 1.77,
-        "svg": "media/Q-IQ-CM-04-double-cutter.svg"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": "Two defenders (X4 and X5) end up on the same cutter O5",
-          "correct": true,
-          "why": "Yes. Two defenders follow the same cutter; his teammate is left alone for an easy shot. Measured: X4-O5 1.9 m; X5-O5 1.4 m."
-        },
-        {
-          "id": "b",
-          "text": "Nobody picks up the cutter O5",
-          "correct": false,
-          "why": "The cutter is covered twice. Measured: O5 open 1.4 m (X5)."
-        },
-        {
-          "id": "c",
-          "text": "X1 leaves the ball handler",
-          "correct": false,
-          "why": "X1 stays on the ball. Measured: X1-O1 1.2 m."
-        }
-      ],
-      "explanation": "Matchup rule: pass the cutter on with a call. Two on one man means nobody on the shooter.",
-      "source": "E2AL-024 master narration at 288.6 s (chapter \"COMMON MISTAKES\"): \"defenders follow the same cutter. His teammate is left alone, for an easy shot.\" | play E2AL-024/cut-double t=5.77 s (answer computed from the play tracks by interactive/learn-iq, V03)",
-      "review": "AUTO_VALIDATED",
-      "review_basis": "answer computed from / checked against the master play tracks (interactive/learn-iq build, selftest 434 corruptions caught); narration quoted from the master",
-      "origin": {
-        "file": "interactive/learn-iq/scenarios.json",
-        "id": "CM-04-double-cutter",
-        "mode": "coach"
-      }
-    },
-    {
       "id": "Q-IQ-CM-05-chasing",
       "level": "L3",
       "level_name": "Advanced",
@@ -9277,130 +9214,132 @@
       }
     },
     {
-      "id": "Q-IQ-CM-08-both-lows",
+      "id": "Q-IQ-DR-01-xout",
       "level": "L3",
       "level_name": "Advanced",
       "concepts": [
-        "zone-defense-principles"
+        "help-rotation",
+        "closeouts"
       ],
-      "competency": "CMP-SYSTEMS",
+      "competency": "CMP-DEF",
       "difficulty": 3,
       "lessons": [
-        "E2AL-012",
-        "E2AL-002",
-        "E2AL-013"
+        "E2AL-009",
+        "E2AL-022",
+        "E2AL-028"
       ],
       "lesson_refs": [
         {
-          "episode": "E2AL-012",
-          "master_time_s": 333.4,
-          "chapter": "COMMON MISTAKES",
+          "episode": "E2AL-009",
+          "master_time_s": 233.04,
+          "chapter": "THE X-OUT",
           "version_note": "time re-anchored on the current-version narration (props_latest)",
           "props": "props_latest"
         }
       ],
-      "type": "error_spot",
-      "stem": "Coach Mode. This possession contains a mistake. What is the teaching point?",
-      "context": "The ball is on the wing of the 3-2.",
+      "type": "decision",
+      "stem": "Who closes out to the corner?",
+      "context": "The low man stopped the drive. The ball is kicked to the far corner; one defender is between two weak-side shooters.",
       "media": {
         "kind": "situation",
-        "ref": "IQV03:CM-08-both-lows",
-        "play": "iq:E2AL-012/m-double",
-        "t": 2.609,
+        "ref": "IQV03:DR-01-xout",
+        "play": "iq:E2AL-009/xout",
+        "t": 2.83,
         "t_start": 0.0,
-        "svg": "media/Q-IQ-CM-08-both-lows.svg"
+        "svg": "media/Q-IQ-DR-01-xout.svg"
       },
       "options": [
         {
           "id": "a",
-          "text": "Both low defenders go to O5, and O4 dives free",
+          "text": "X3, the high defender, closes out to the corner",
           "correct": true,
-          "why": "Yes. Both lows on one player. One goes, one stays. Measured: X4-O5 1.2 m; X5-O5 1.1 m; next ball event: O2 passes to O4."
+          "why": "Yes. The X-out: the high defender closes out to the corner, the low man runs out to the wing. Measured: X3->O4 5.3->2.2 m; X3-O4 2.2 m."
         },
         {
           "id": "b",
-          "text": "X3 leaves the ball",
+          "text": "X4, the low man, sprints to the corner",
           "correct": false,
-          "why": "X3 is on the ball. Measured: X3-O2 1.2 m."
+          "why": "The low man is protecting the rim; his job is the wing on the next pass. Measured: X4->O4 9.0->5.9 m; X4-O4 5.9 m."
         },
         {
           "id": "c",
-          "text": "The top defender X1 drops to the rim",
+          "text": "Nobody: X3 stays with O3 on the wing",
           "correct": false,
-          "why": "X1 stays at the top of the zone. Measured: X1-rim 4.8 m."
+          "why": "Then O4 shoots an open corner three. Measured: X3-O3 3.8 m."
         }
       ],
-      "explanation": "In the 3-2, when one low defender goes, the other stays home in the middle.",
-      "source": "E2AL-012 master narration at 336.6 s (chapter \"COMMON MISTAKES\"): \"Take the baseline away. Both lows on one player.\" | play E2AL-012/m-double t=2.61 s (answer computed from the play tracks by interactive/learn-iq, V03)",
+      "explanation": "Sometimes two weak-side players are exposed and one defender is between them. The high defender closes out to the corner; the low man runs out to the wing.",
+      "source": "E2AL-009 master narration at 236.0 s (chapter \"THE X-OUT\"): \"and one defender is between them. The X-out. The high defender closes out to the corner. The low man\" | play E2AL-009/xout t=2.83 s (answer computed from the play tracks by interactive/learn-iq, V03)",
       "review": "AUTO_VALIDATED",
       "review_basis": "answer computed from / checked against the master play tracks (interactive/learn-iq build, selftest 434 corruptions caught); narration quoted from the master",
       "origin": {
         "file": "interactive/learn-iq/scenarios.json",
-        "id": "CM-08-both-lows",
-        "mode": "coach"
+        "id": "DR-01-xout",
+        "mode": "defense"
       }
     },
     {
-      "id": "Q-IQ-CM-12-zone-double",
+      "id": "Q-IQ-DR-02-deep-drive",
       "level": "L3",
       "level_name": "Advanced",
       "concepts": [
-        "zone-defense-principles"
+        "help-rotation"
       ],
-      "competency": "CMP-SYSTEMS",
+      "competency": "CMP-DEF",
       "difficulty": 3,
       "lessons": [
-        "E2AL-002",
-        "E2AL-013"
+        "E2AL-009",
+        "E2AL-022",
+        "E2AL-028"
       ],
       "lesson_refs": [
         {
-          "episode": "E2AL-002",
-          "master_time_s": 278.54,
-          "chapter": "COMMON MISTAKES",
+          "episode": "E2AL-009",
+          "master_time_s": 225.28,
+          "chapter": "MIDDLE-DRIVE ROTATION",
           "version_note": "time re-anchored on the current-version narration (props_latest)",
           "props": "props_latest"
         }
       ],
-      "type": "error_spot",
-      "stem": "Coach Mode. This possession contains a mistake. What is the teaching point?",
-      "context": "The ball is on the wing of the 2-3.",
+      "type": "decision",
+      "stem": "Who stops the ball at the rim?",
+      "context": "Middle drive. The gap help is beaten and the driver is getting deep.",
       "media": {
         "kind": "situation",
-        "ref": "IQV03:CM-12-zone-double",
-        "play": "iq:E2AL-002/m-double",
-        "t": 2.436,
+        "ref": "IQV03:DR-02-deep-drive",
+        "play": "iq:E2AL-009/mid-deep2",
+        "t": 1.3,
         "t_start": 0.0,
-        "svg": "media/Q-IQ-CM-12-zone-double.svg"
+        "svg": "media/Q-IQ-DR-02-deep-drive.svg"
       },
       "options": [
         {
           "id": "a",
-          "text": "X4 joins X2 on the wing, and the corner O4 is left open",
+          "text": "X3, the low man, steps up to the rim",
           "correct": true,
-          "why": "Yes. Two defenders on the same player, by accident. One takes the ball, one holds the area. Measured: X2-O2 1.3 m; X4-O2 1.9 m; X4-O4 4.6 m; O4 open 4.6 m (X4)."
+          "why": "Yes. The low man steps up and protects the rim; the weak side rotates down behind him. Measured: X3->rim 3.8->2.1 m; X3-rim 2.1 m."
         },
         {
           "id": "b",
-          "text": "X1 leaves O1 open at the top",
+          "text": "X1 keeps chasing from the gap",
           "correct": false,
-          "why": "X1 is with O1. Measured: O1 open 2.5 m (X1)."
+          "why": "X1 is already beaten. Chasing from behind does not protect the rim. Measured: X1->O2 3.2->2.7 m; X1-O2 2.7 m."
         },
         {
           "id": "c",
-          "text": "The low defenders leave the rim",
+          "text": "X5 leaves his man in the corner",
           "correct": false,
-          "why": "X3 holds the rim. Measured: X3-rim 1.4 m."
+          "why": "X5 is the furthest away; the lowest weak-side defender is the low man. Measured: X5->rim 5.7->6.0 m; X5-rim 6.0 m."
         }
       ],
-      "explanation": "Unless it is a called trap, one defender takes the ball and one holds the area.",
-      "source": "E2AL-002 master narration at 280.9 s (chapter \"COMMON MISTAKES\"): \"Two defenders on the same player, by accident.\" | play E2AL-002/m-double t=2.44 s (answer computed from the play tracks by interactive/learn-iq, V03)",
+      "explanation": "If the drive beats the gap help and gets deep, the low man steps up and protects the rim, and the weak side rotates down behind him.",
+      "source": "E2AL-009 master narration at 202.7 s (chapter \"MIDDLE-DRIVE ROTATION\"): \"else has to rotate. But if the drive beats the gap help and gets deep, the low man steps up and protects\" | play E2AL-009/mid-deep2 t=1.30 s (answer computed from the play tracks by interactive/learn-iq, V03)",
       "review": "AUTO_VALIDATED",
       "review_basis": "answer computed from / checked against the master play tracks (interactive/learn-iq build, selftest 434 corruptions caught); narration quoted from the master",
       "origin": {
         "file": "interactive/learn-iq/scenarios.json",
-        "id": "CM-12-zone-double",
-        "mode": "coach"
+        "id": "DR-02-deep-drive",
+        "mode": "defense"
       }
     },
     {
@@ -9534,6 +9473,200 @@
       }
     },
     {
+      "id": "Q-IQ-DR-06-extra-rotation",
+      "level": "L3",
+      "level_name": "Advanced",
+      "concepts": [
+        "help-rotation",
+        "closeouts"
+      ],
+      "competency": "CMP-DEF",
+      "difficulty": 3,
+      "lessons": [
+        "E2AL-007",
+        "E2AL-009",
+        "E2AL-022"
+      ],
+      "lesson_refs": [
+        {
+          "episode": "E2AL-007",
+          "master_time_s": 266.06,
+          "chapter": "DRIVE, KICK AND EXTRA PASS",
+          "version_note": "time re-anchored on the current-version narration (props_latest)",
+          "props": "props_latest"
+        }
+      ],
+      "type": "decision",
+      "stem": "Who rotates up to O2?",
+      "context": "X2 helped on the drive and the ball is kicked to his man O2.",
+      "media": {
+        "kind": "situation",
+        "ref": "IQV03:DR-06-extra-rotation",
+        "play": "iq:E2AL-007/mid-extra",
+        "t": 2.355,
+        "t_start": 0.0,
+        "svg": "media/Q-IQ-DR-06-extra-rotation.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "X4 rotates up (X-out)",
+          "correct": true,
+          "why": "Yes. Another defender rotates up to the shooter. The offense answers with the extra pass. Measured: X4->O2 4.9->1.5 m; X4-O2 1.5 m."
+        },
+        {
+          "id": "b",
+          "text": "X2 recovers to his own man",
+          "correct": false,
+          "why": "X2 is too deep in the help to get back in time. Measured: X2->O2 4.7->5.3 m; X2-O2 5.3 m."
+        },
+        {
+          "id": "c",
+          "text": "X5 leaves the big",
+          "correct": false,
+          "why": "X5 stays near the rim. Measured: X5->O2 6.4->6.4 m; X5-O2 6.4 m."
+        }
+      ],
+      "explanation": "Drive, kick and rotation: when a defender rotates up, make the extra pass.",
+      "source": "E2AL-007 master narration at 269.9 s (chapter \"DRIVE, KICK AND EXTRA PASS\"): \"him, attack the closeout. If another defender rotates, make the extra\" | play E2AL-007/mid-extra t=2.35 s (answer computed from the play tracks by interactive/learn-iq, V03)",
+      "review": "AUTO_VALIDATED",
+      "review_basis": "answer computed from / checked against the master play tracks (interactive/learn-iq build, selftest 434 corruptions caught); narration quoted from the master",
+      "origin": {
+        "file": "interactive/learn-iq/scenarios.json",
+        "id": "DR-06-extra-rotation",
+        "mode": "defense"
+      }
+    },
+    {
+      "id": "Q-IQ-DR-07-long-closeout",
+      "level": "L3",
+      "level_name": "Advanced",
+      "concepts": [
+        "closeouts",
+        "help-rotation"
+      ],
+      "competency": "CMP-DEF",
+      "difficulty": 3,
+      "lessons": [
+        "E2AL-016",
+        "E2AL-020",
+        "E2AL-009"
+      ],
+      "lesson_refs": [
+        {
+          "episode": "E2AL-016",
+          "master_time_s": 214.78,
+          "chapter": "THE LONG ROTATION",
+          "version_note": "time re-anchored on the current-version narration (props_latest)",
+          "props": "props_latest"
+        }
+      ],
+      "type": "decision",
+      "stem": "Who takes the far-corner shooter?",
+      "context": "The low man stopped the baseline drive. The ball goes to the far corner.",
+      "media": {
+        "kind": "situation",
+        "ref": "IQV03:DR-07-long-closeout",
+        "play": "iq:E2AL-016/long",
+        "t": 3.3,
+        "t_start": 0.0,
+        "svg": "media/Q-IQ-DR-07-long-closeout.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "X3 runs the long closeout to the corner",
+          "correct": true,
+          "why": "Yes. Over that distance, don't slide: turn and run, then arrive under control. Measured: X3->O4 5.7->1.6 m; X3-O4 1.6 m."
+        },
+        {
+          "id": "b",
+          "text": "X1 sprints from the top",
+          "correct": false,
+          "why": "X1 rotates up to the wing. Measured: X1->O4 8.3->5.6 m; X1-O4 5.6 m."
+        },
+        {
+          "id": "c",
+          "text": "X5 crosses the lane",
+          "correct": false,
+          "why": "X5 stays with his man on the other side. Measured: X5->O4 12.8->12.8 m; X5-O4 12.8 m."
+        }
+      ],
+      "explanation": "The longest closeout comes after a rotation: turn and run, then chop the feet.",
+      "source": "E2AL-016 master narration at 218.7 s (chapter \"THE LONG ROTATION\"): \"The low man stops the baseline drive, and the ball goes to the far corner. Over that distance, don't slide.\" | play E2AL-016/long t=3.30 s (answer computed from the play tracks by interactive/learn-iq, V03)",
+      "review": "AUTO_VALIDATED",
+      "review_basis": "answer computed from / checked against the master play tracks (interactive/learn-iq build, selftest 434 corruptions caught); narration quoted from the master",
+      "origin": {
+        "file": "interactive/learn-iq/scenarios.json",
+        "id": "DR-07-long-closeout",
+        "mode": "defense"
+      }
+    },
+    {
+      "id": "Q-IQ-DR-09-rotate-up",
+      "level": "L3",
+      "level_name": "Advanced",
+      "concepts": [
+        "help-rotation"
+      ],
+      "competency": "CMP-DEF",
+      "difficulty": 3,
+      "lessons": [
+        "E2AL-009",
+        "E2AL-022",
+        "E2AL-028"
+      ],
+      "lesson_refs": [
+        {
+          "episode": "E2AL-009",
+          "master_time_s": 28.26,
+          "chapter": "FIVE-PLAYER RESPONSIBILITY",
+          "version_note": "time re-anchored on the current-version narration (props_latest)",
+          "props": "props_latest"
+        }
+      ],
+      "type": "decision",
+      "stem": "Who rotates up to take the wing O3?",
+      "context": "The low man stopped the baseline drive and the ball is kicked to the far corner.",
+      "media": {
+        "kind": "situation",
+        "ref": "IQV03:DR-09-rotate-up",
+        "play": "iq:E2AL-009/base-rot",
+        "t": 2.83,
+        "t_start": 0.0,
+        "svg": "media/Q-IQ-DR-09-rotate-up.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "X1 rotates up from the top",
+          "correct": true,
+          "why": "Yes. The others rotate, and talk: X1 rotates up and takes the wing. Measured: X1->O3 5.6->1.0 m; X1-O3 1.0 m."
+        },
+        {
+          "id": "b",
+          "text": "X3 stays on the wing",
+          "correct": false,
+          "why": "X3 is the one closing out to the corner. Measured: X3->O3 4.9->4.3 m; X3-O3 4.3 m."
+        },
+        {
+          "id": "c",
+          "text": "X4 leaves the drive to run there",
+          "correct": false,
+          "why": "X4 is stopping the driver. Measured: X4->O3 8.1->8.1 m; X4-O3 8.1 m."
+        }
+      ],
+      "explanation": "The low man stops the drive. The others rotate, and talk. Five players, one defense.",
+      "source": "E2AL-009 master narration at 31.9 s (chapter \"FIVE-PLAYER RESPONSIBILITY\"): \"The low man stops the drive. The others rotate, and talk. Five players, one defense.\" | play E2AL-009/base-rot t=2.83 s (answer computed from the play tracks by interactive/learn-iq, V03)",
+      "review": "AUTO_VALIDATED",
+      "review_basis": "answer computed from / checked against the master play tracks (interactive/learn-iq build, selftest 434 corruptions caught); narration quoted from the master",
+      "origin": {
+        "file": "interactive/learn-iq/scenarios.json",
+        "id": "DR-09-rotate-up",
+        "mode": "defense"
+      }
+    },
+    {
       "id": "Q-IQ-DR-10-rescreen-tag",
       "level": "L3",
       "level_name": "Advanced",
@@ -9599,68 +9732,76 @@
       }
     },
     {
-      "id": "Q-IQ-DR-11-short-roll-stepup",
+      "id": "Q-IQ-FA-06-xout-wrong",
       "level": "L3",
       "level_name": "Advanced",
       "concepts": [
-        "short-roll",
         "help-rotation"
       ],
-      "competency": "CMP-READ",
+      "competency": "CMP-DEF",
       "difficulty": 3,
       "lessons": [
-        "E2AL-034",
         "E2AL-009",
-        "E2AL-022"
+        "E2AL-022",
+        "E2AL-028"
       ],
       "lesson_refs": [
         {
-          "episode": "E2AL-034",
-          "master_time_s": 9.84,
-          "chapter": "THE SHORT ROLL",
-          "version_note": "time re-anchored on the current-version narration (props_latest)",
-          "props": "props_latest"
+          "episode": "E2AL-009",
+          "master_time_s": 254.81,
+          "chapter": "THE X-OUT",
+          "version_note": "master time from the 19 Dec props (pre-20 Dec versions may be shifted a few seconds)"
         }
       ],
-      "type": "decision",
-      "stem": "Who steps up to the short roller?",
-      "context": "O5 catches on the short roll behind the blitz: four on three.",
+      "type": "hotspot",
+      "stem": "Freeze frame. O4 has the ball. Which attacker has the biggest advantage right now?",
+      "context": "The defense rotates after the kick to the corner. Watch both defenders.",
       "media": {
         "kind": "situation",
-        "ref": "IQV03:DR-11-short-roll-stepup",
-        "play": "iq:E2AL-034/r2",
-        "t": 4.494,
-        "t_start": 0.494,
-        "svg": "media/Q-IQ-DR-11-short-roll-stepup.svg"
+        "ref": "IQV03:FA-06-xout-wrong",
+        "play": "iq:E2AL-009/xout-wrong",
+        "t": 4.603,
+        "t_start": 0.603,
+        "svg": "media/Q-IQ-FA-06-xout-wrong.svg"
       },
       "options": [
         {
           "id": "a",
-          "text": "X4, the low man",
-          "correct": true,
-          "why": "Yes. The low man steps up, and that opens the dump-off behind him. Measured: X4->O5 4.9->1.6 m; X4-O5 1.6 m."
+          "target": "O1",
+          "text": "O1 (top of the key)",
+          "correct": false,
+          "why": "No. O1: nearest defender X1 at 2.1 m."
         },
         {
           "id": "b",
-          "text": "X3 from the corner",
+          "target": "O2",
+          "text": "O2 (left short corner / dunker spot)",
           "correct": false,
-          "why": "X3 stays home in the corner. Measured: X3->O5 6.9->6.4 m; X3-O5 6.4 m."
+          "why": "No. O2: nearest defender X2 at 1.1 m."
         },
         {
           "id": "c",
-          "text": "X2 from the far corner",
+          "target": "O3",
+          "text": "O3 (right wing)",
+          "correct": true,
+          "why": "Yes. O3: nearest defender X4 at 3.9 m. Clearly the most open (next best 1.8 m less)."
+        },
+        {
+          "id": "d",
+          "target": "O5",
+          "text": "O5 (left corner)",
           "correct": false,
-          "why": "X2 is too far away. Measured: X2->O5 6.5->5.8 m; X2-O5 5.8 m."
+          "why": "No. O5: nearest defender X5 at 1.1 m."
         }
       ],
-      "explanation": "Behind a blitz the low man must step up to the short roll; the offense then reads him (dump-off or kick).",
-      "source": "E2AL-034 master narration at 13.8 s (chapter \"THE SHORT ROLL\"): \"roll. The screener stops in the space behind the pressure, catches, and plays four on three. When\" | play E2AL-034/r2 t=4.49 s (answer computed from the play tracks by interactive/learn-iq, V03)",
+      "explanation": "Both defenders took the corner. Nobody went to the wing, so the next pass finds O3 wide open.",
+      "source": "E2AL-009 master narration at 254.8 s (chapter \"THE X-OUT\"): \"The wrong rotation. Both defenders take the corner, and the wing is open.\" | play E2AL-009/xout-wrong t=4.60 s (answer computed from the play tracks by interactive/learn-iq, V03)",
       "review": "AUTO_VALIDATED",
       "review_basis": "answer computed from / checked against the master play tracks (interactive/learn-iq build, selftest 434 corruptions caught); narration quoted from the master",
       "origin": {
         "file": "interactive/learn-iq/scenarios.json",
-        "id": "DR-11-short-roll-stepup",
-        "mode": "defense"
+        "id": "FA-06-xout-wrong",
+        "mode": "find"
       }
     },
     {
@@ -10020,6 +10161,71 @@
       }
     },
     {
+      "id": "Q-IQ-IQ-03b-help-wing",
+      "level": "L3",
+      "level_name": "Advanced",
+      "concepts": [
+        "spacing-drive-kick",
+        "help-rotation"
+      ],
+      "competency": "CMP-SPACE",
+      "difficulty": 2,
+      "lessons": [
+        "E2AL-007",
+        "E2AL-015",
+        "E2AL-021"
+      ],
+      "lesson_refs": [
+        {
+          "episode": "E2AL-007",
+          "master_time_s": 135.15,
+          "chapter": "SPACING DURING MIDDLE PENETRATION",
+          "version_note": "time re-anchored on the current-version narration (props_latest)",
+          "props": "props_latest"
+        }
+      ],
+      "type": "decision",
+      "stem": "Same drive. Watch the help again. Where does the ball go now?",
+      "context": "Weak-side help read (B)",
+      "media": {
+        "kind": "situation",
+        "ref": "IQV03:IQ-03b-help-wing",
+        "play": "iq:E2AL-007/mid-x2",
+        "t": 2.005,
+        "t_start": 0.0,
+        "svg": "media/Q-IQ-IQ-03b-help-wing.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Drop it off to O5",
+          "correct": false,
+          "why": "X5 stayed home with O5. The drop-off is covered this time."
+        },
+        {
+          "id": "b",
+          "text": "Kick it out to O2",
+          "correct": true,
+          "why": "Yes. The wing's defender X2 helped on the drive, so the kick-out to O2 is open."
+        },
+        {
+          "id": "c",
+          "text": "Keep going to the rim",
+          "correct": false,
+          "why": "X2 has come to meet you. The help left a shooter: find him."
+        }
+      ],
+      "explanation": "Yes. The wing's defender X2 helped on the drive, so the kick-out to O2 is open.",
+      "source": "E2AL-007 master narration at 139.1 s (chapter \"SPACING DURING MIDDLE PENETRATION\"): \"is open. If the wing's defender helps, the kick-out is open.\" | play E2AL-007/mid-x2 t=2.00 s (answer computed from the play tracks by interactive/learn-iq, V03)",
+      "review": "AUTO_VALIDATED",
+      "review_basis": "answer computed from / checked against the master play tracks (interactive/learn-iq build, selftest 434 corruptions caught); narration quoted from the master",
+      "origin": {
+        "file": "interactive/learn-iq/scenarios.json",
+        "id": "IQ-03b-help-wing",
+        "mode": "wwyd"
+      }
+    },
+    {
       "id": "Q-IQ-IQ-07-dho-slip",
       "level": "L3",
       "level_name": "Advanced",
@@ -10148,71 +10354,6 @@
       }
     },
     {
-      "id": "Q-IQ-IQ-09-spain-pop",
-      "level": "L3",
-      "level_name": "Advanced",
-      "concepts": [
-        "pnr-offense-reads",
-        "spain-pnr"
-      ],
-      "competency": "CMP-READ",
-      "difficulty": 3,
-      "lessons": [
-        "E2AL-003",
-        "E2AL-034",
-        "E2AL-047"
-      ],
-      "lesson_refs": [
-        {
-          "episode": "E2AL-003",
-          "master_time_s": 140.88,
-          "chapter": "THE THREE MAIN READS",
-          "version_note": "time re-anchored on the current-version narration (props_latest)",
-          "props": "props_latest"
-        }
-      ],
-      "type": "decision",
-      "stem": "Spain pick and roll. X2 leaves the back screener to stop the roll. You are O1. Where does the ball go?",
-      "context": "Spain pick and roll: read two",
-      "media": {
-        "kind": "situation",
-        "ref": "IQV03:IQ-09-spain-pop",
-        "play": "iq:E2AL-003/e2al3-r2",
-        "t": 3.05,
-        "t_start": 0.0,
-        "svg": "media/Q-IQ-IQ-09-spain-pop.svg"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": "To O2, popping for the three",
-          "correct": true,
-          "why": "Yes. X2 left to stop the roll, so the back screener pops open behind the arc."
-        },
-        {
-          "id": "b",
-          "text": "To O5 on the roll",
-          "correct": false,
-          "why": "X2 dropped onto the roll: that pass is now covered."
-        },
-        {
-          "id": "c",
-          "text": "Keep it and attack the space",
-          "correct": false,
-          "why": "Attacking the space is read three (X5 escapes to the roll). Here X2 helped: punish him."
-        }
-      ],
-      "explanation": "Yes. X2 left to stop the roll, so the back screener pops open behind the arc.",
-      "source": "E2AL-003 master narration at 144.8 s (chapter \"THE THREE MAIN READS\"): \"Read two. Two's defender leaves to stop the roll. Two pops to the arc, and catches for an open three.\" | play E2AL-003/e2al3-r2 t=3.05 s (answer computed from the play tracks by interactive/learn-iq, V03)",
-      "review": "AUTO_VALIDATED",
-      "review_basis": "answer computed from / checked against the master play tracks (interactive/learn-iq build, selftest 434 corruptions caught); narration quoted from the master",
-      "origin": {
-        "file": "interactive/learn-iq/scenarios.json",
-        "id": "IQ-09-spain-pop",
-        "mode": "wwyd"
-      }
-    },
-    {
       "id": "Q-IQ-IQ-10-spain-space",
       "level": "L3",
       "level_name": "Advanced",
@@ -10278,65 +10419,67 @@
       }
     },
     {
-      "id": "Q-IQ-IQ-13-2v1-defense",
+      "id": "Q-IQ-PP-02-baseline-cut",
       "level": "L3",
       "level_name": "Advanced",
       "concepts": [
-        "transition-defense"
+        "off-ball-cuts",
+        "spacing-drive-kick"
       ],
-      "competency": "CMP-SYSTEMS",
-      "difficulty": 3,
+      "competency": "CMP-SPACE",
+      "difficulty": 2,
       "lessons": [
-        "E2AL-038"
+        "E2AL-015",
+        "E2AL-007",
+        "E2AL-021"
       ],
       "lesson_refs": [
         {
-          "episode": "E2AL-038",
-          "master_time_s": 128.85,
-          "chapter": "DEFENDING THE 2-ON-1",
-          "version_note": "time re-anchored on the current-version narration (props_latest)",
-          "props": "props_latest"
+          "episode": "E2AL-015",
+          "master_time_s": 244.08,
+          "chapter": "MOVING DURING PENETRATION",
+          "version_note": "master time from the 19 Dec props (pre-20 Dec versions may be shifted a few seconds)"
         }
       ],
-      "type": "decision",
-      "stem": "Two on one. You are X1, the only defender back. What do you do?",
-      "context": "2 v 1 (defending)",
+      "type": "animation",
+      "stem": "Pause. What happens next in this possession?",
+      "context": "Baseline drive, the weak side moves.",
       "media": {
         "kind": "situation",
-        "ref": "IQV03:IQ-13-2v1-defense",
-        "play": "iq:E2AL-038/c4-hold",
-        "t": 2.223,
+        "ref": "IQV03:PP-02-baseline-cut",
+        "play": "iq:E2AL-015/penbl",
+        "t": 2.25,
         "t_start": 0.0,
-        "svg": "media/Q-IQ-IQ-13-2v1-defense.svg"
+        "svg": "media/Q-IQ-PP-02-baseline-cut.svg"
       },
       "options": [
         {
           "id": "a",
-          "text": "Fake at the ball, then drop and protect the rim",
+          "text": "O5 cuts along the baseline and gets the ball",
           "correct": true,
-          "why": "Yes. Start in the paint, fake at the ball, then drop. Make him decide early and buy time for the trailer."
+          "why": "Yes. His man helps, so the baseline cut is open. Measured: next ball event: O2 passes to O5."
         },
         {
           "id": "b",
-          "text": "Commit to the ball handler",
+          "text": "O2 pulls up for a jumper",
           "correct": false,
-          "why": "Commit too soon, and one pass makes it a layup."
+          "why": "The help is coming; the pass beats it. Measured: next ball event: O2 passes to O5."
         },
         {
           "id": "c",
-          "text": "Run out to O2 on the wing",
+          "text": "O2 kicks it to O3 at the top",
           "correct": false,
-          "why": "Then nobody protects the basket and O1 walks in. The basket comes first."
+          "why": "The cut is the open option. Measured: next ball event: O2 passes to O5."
         }
       ],
-      "explanation": "Yes. Start in the paint, fake at the ball, then drop. Make him decide early and buy time for the trailer.",
-      "source": "E2AL-038 master narration at 132.6 s (chapter \"DEFENDING THE 2-ON-1\"): \"Read the ball handler. Fake at the ball, then drop. Make him decide early.\" | play E2AL-038/c4-hold t=2.22 s (answer computed from the play tracks by interactive/learn-iq, V03)",
+      "explanation": "The corner reads his man: he helps, so the baseline cut is open.",
+      "source": "E2AL-015 master narration at 244.1 s (chapter \"MOVING DURING PENETRATION\"): \"The weak-side corner reads his man. He helps, so the baseline cut is open.\" | play E2AL-015/penbl t=2.25 s (answer computed from the play tracks by interactive/learn-iq, V03)",
       "review": "AUTO_VALIDATED",
       "review_basis": "answer computed from / checked against the master play tracks (interactive/learn-iq build, selftest 434 corruptions caught); narration quoted from the master",
       "origin": {
         "file": "interactive/learn-iq/scenarios.json",
-        "id": "IQ-13-2v1-defense",
-        "mode": "wwyd"
+        "id": "PP-02-baseline-cut",
+        "mode": "predict"
       }
     },
     {
@@ -11474,80 +11617,158 @@
       }
     },
     {
-      "id": "Q-IQ-PV-01-23-collapse",
+      "id": "Q-IQ-PR-11-tag-drop",
       "level": "L3",
       "level_name": "Advanced",
       "concepts": [
-        "zone-attack-principles",
-        "spacing-drive-kick"
+        "help-rotation",
+        "pnr-coverages"
       ],
-      "competency": "CMP-ZONE",
+      "competency": "CMP-DEF",
       "difficulty": 3,
       "lessons": [
-        "E2AL-001",
-        "E2AL-008",
-        "E2AL-014"
+        "E2AL-009",
+        "E2AL-022",
+        "E2AL-028"
       ],
       "lesson_refs": [
         {
-          "episode": "E2AL-001",
-          "master_time_s": 155.52,
-          "chapter": "THE HIGH POST & THE SHORT CORNER",
+          "episode": "E2AL-009",
+          "master_time_s": 163.12,
+          "chapter": "BASELINE-DRIVE ROTATION",
           "version_note": "time re-anchored on the current-version narration (props_latest)",
           "props": "props_latest"
         }
       ],
-      "type": "hotspot",
-      "stem": "O4 has the ball. Tap the teammate you pass to.",
-      "context": "O4 caught at the high post. The top defenders collapse on him.",
+      "type": "diagram",
+      "stem": "Ball screen. Which coverage is the defense playing?",
+      "context": "Pick and roll from Help Defense and Rotations. Watch the big, then the low man.",
       "media": {
         "kind": "situation",
-        "ref": "IQV03:PV-01-23-collapse",
-        "play": "iq:E2AL-001/c4-r3",
-        "t": 3.782,
+        "ref": "IQV03:PR-11-tag-drop",
+        "play": "iq:E2AL-009/pnr-tag",
+        "t": 3.45,
         "t_start": 0.0,
-        "svg": "media/Q-IQ-PV-01-23-collapse.svg"
+        "svg": "media/Q-IQ-PR-11-tag-drop.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Blitz (trap)",
+          "correct": false,
+          "why": "No. Blitz (trap) means both defenders jump the ball handler to take the ball out of his hands. The tracks show drop instead."
+        },
+        {
+          "id": "b",
+          "text": "Drop",
+          "correct": true,
+          "why": "Yes. Drop means the screener's defender stays deep, between the ball and the rim. That is what the tracks show."
+        },
+        {
+          "id": "c",
+          "text": "Hedge (show)",
+          "correct": false,
+          "why": "No. Hedge (show) means the big jumps out high to stop the ball, then recovers to the screener. The tracks show drop instead."
+        },
+        {
+          "id": "d",
+          "text": "Ice",
+          "correct": false,
+          "why": "No. Ice means the on-ball defender pushes the ball away from the screen, toward the sideline, and the big sits low. The tracks show drop instead."
+        }
+      ],
+      "explanation": "The big stays deep (drop); the low man tags the roller so the big can recover.",
+      "source": "E2AL-009 master narration at 141.2 s (chapter \"THE LOW MAN\"): \"edge of the paint. In the pick and roll, he tags the roller, so the big can recover. When he helps,\" | play E2AL-009/pnr-tag t=3.45 s (answer computed from the play tracks by interactive/learn-iq, V03)",
+      "review": "AUTO_VALIDATED",
+      "review_basis": "answer computed from / checked against the master play tracks (interactive/learn-iq build, selftest 434 corruptions caught); narration quoted from the master",
+      "origin": {
+        "file": "interactive/learn-iq/scenarios.json",
+        "id": "PR-11-tag-drop",
+        "mode": "pnr"
+      },
+      "measured": {
+        "retreat_m": 0.1,
+        "baseline_descent_m": 2.75,
+        "x1_middle_side_m": -0.31,
+        "big_depth_0_1s_max": -3.04,
+        "big_ball_min_0.6_1.5": 2.18
+      }
+    },
+    {
+      "id": "Q-IQ-PV-02-open-window",
+      "level": "L3",
+      "level_name": "Advanced",
+      "concepts": [
+        "spacing-drive-kick"
+      ],
+      "competency": "CMP-SPACE",
+      "difficulty": 3,
+      "lessons": [
+        "E2AL-007",
+        "E2AL-015",
+        "E2AL-021"
+      ],
+      "lesson_refs": [
+        {
+          "episode": "E2AL-007",
+          "master_time_s": 99.55,
+          "chapter": "DYNAMIC SPACING",
+          "version_note": "time re-anchored on the current-version narration (props_latest)",
+          "props": "props_latest"
+        }
+      ],
+      "type": "multi",
+      "stem": "O2 has the ball. Select EVERY teammate he can pass to right now (open lane and open receiver).",
+      "context": "The defense helps. Find the open window.",
+      "media": {
+        "kind": "situation",
+        "ref": "IQV03:PV-02-open-window",
+        "play": "iq:E2AL-007/dyn",
+        "t": 9.94,
+        "t_start": 5.94,
+        "svg": "media/Q-IQ-PV-02-open-window.svg"
       },
       "options": [
         {
           "id": "a",
           "target": "O1",
-          "text": "Pass to O1 (top of the key)",
+          "text": "Pass to O1 (right corner)",
           "correct": false,
-          "why": "No. Closed: X1 is 0.73 m from the passing line (needs >= 1.0 m) or the receiver is covered (2.7 m)."
+          "why": "No. Closed: X1 is 0.12 m from the passing line (needs >= 1.0 m) or the receiver is covered (3.1 m)."
         },
         {
           "id": "b",
-          "target": "O2",
-          "text": "Pass to O2 (left wing)",
+          "target": "O3",
+          "text": "Pass to O3 (left wing)",
           "correct": true,
-          "why": "Yes. Lane open: 1.47 m clear of the nearest defender (X2), receiver free by 3.4 m. This is the pass the play makes."
+          "why": "Yes. Lane open: 1.27 m clear of the nearest defender (X2), receiver free by 1.5 m. Acceptable; it is open, but the inside pass punishes the help closer to the rim."
         },
         {
           "id": "c",
-          "target": "O3",
-          "text": "Pass to O3 (right wing)",
+          "target": "O4",
+          "text": "Pass to O4 (left corner)",
           "correct": false,
-          "why": "No. Closed: X1 is 0.81 m from the passing line (needs >= 1.0 m) or the receiver is covered (5.3 m)."
+          "why": "No. Closed: X4 is 0.09 m from the passing line (needs >= 1.0 m) or the receiver is covered (1.7 m)."
         },
         {
           "id": "d",
           "target": "O5",
-          "text": "Pass to O5 (left short corner / dunker spot)",
-          "correct": false,
-          "why": "No. Closed: X2 is 0.53 m from the passing line (needs >= 1.0 m) or the receiver is covered (2.4 m)."
+          "text": "Pass to O5 (right slot)",
+          "correct": true,
+          "why": "Yes. Lane open: 1.88 m clear of the nearest defender (X5), receiver free by 4.5 m. This is the pass the play makes."
         }
       ],
-      "explanation": "Read three: the top defenders collapse, so four passes back out to the open shooter.",
-      "source": "E2AL-001 master narration at 159.4 s (chapter \"THE HIGH POST & THE SHORT CORNER\"): \"corner. Read three. The top defenders collapse. Four passes back out to the open shooter.\" | play E2AL-001/c4-r3 t=3.78 s (answer computed from the play tracks by interactive/learn-iq, V03)",
+      "explanation": "The defense helped; the open window is to O5. Move with purpose and stay balanced. Several lanes are open; the play passes to O5.",
+      "source": "E2AL-007 master narration at 101.6 s (chapter \"DYNAMIC SPACING\"): \"The defense helps, find the open window. Move with purpose, and stay balanced.\" | play E2AL-007/dyn t=9.94 s (answer computed from the play tracks by interactive/learn-iq, V03)",
       "review": "AUTO_VALIDATED",
       "review_basis": "answer computed from / checked against the master play tracks (interactive/learn-iq build, selftest 434 corruptions caught); narration quoted from the master",
       "origin": {
         "file": "interactive/learn-iq/scenarios.json",
-        "id": "PV-01-23-collapse",
+        "id": "PV-02-open-window",
         "mode": "pass"
       },
-      "rule": "lane viable = no defender within 1.0 m of the pass segment (first/last 1.6 m ignored) and receiver >= 1.2 m from his nearest defender"
+      "rule": "lane viable = no defender within 1.0 m of the pass segment (first/last 1.6 m ignored) and receiver >= 1.2 m from his nearest defender",
+      "scoring": "partial: +1/k per correct option chosen, -1/k per wrong option chosen, floor 0 (k = number of correct options)"
     },
     {
       "id": "Q-IQ-PV-03-32-overload-wing",
@@ -12010,81 +12231,6 @@
       "scoring": "partial: +1/k per correct option chosen, -1/k per wrong option chosen, floor 0 (k = number of correct options)"
     },
     {
-      "id": "Q-IQ-PV-11-t2-kick",
-      "level": "L3",
-      "level_name": "Advanced",
-      "concepts": [
-        "zone-attack-principles"
-      ],
-      "competency": "CMP-ZONE",
-      "difficulty": 3,
-      "lessons": [
-        "E2AL-042",
-        "E2AL-001",
-        "E2AL-008"
-      ],
-      "lesson_refs": [
-        {
-          "episode": "E2AL-042",
-          "master_time_s": 137.84,
-          "chapter": "ATTACKING THROUGH THE HIGH POST",
-          "version_note": "time re-anchored on the current-version narration (props_latest)",
-          "props": "props_latest"
-        }
-      ],
-      "type": "hotspot",
-      "stem": "O5 has the ball. Tap the teammate you pass to.",
-      "context": "The ball is in the high post. The weak side helps.",
-      "media": {
-        "kind": "situation",
-        "ref": "IQV03:PV-11-t2-kick",
-        "play": "iq:E2AL-042/hp-kick",
-        "t": 3.408,
-        "t_start": 0.0,
-        "svg": "media/Q-IQ-PV-11-t2-kick.svg"
-      },
-      "options": [
-        {
-          "id": "a",
-          "target": "O1",
-          "text": "Pass to O1 (left wing)",
-          "correct": false,
-          "why": "No. Closed: X1 is 0.48 m from the passing line (needs >= 1.0 m) or the receiver is covered (1.1 m)."
-        },
-        {
-          "id": "b",
-          "target": "O2",
-          "text": "Pass to O2 (left corner)",
-          "correct": false,
-          "why": "No. Closed: X2 is 0.48 m from the passing line (needs >= 1.0 m) or the receiver is covered (2.1 m)."
-        },
-        {
-          "id": "c",
-          "target": "O3",
-          "text": "Pass to O3 (right wing)",
-          "correct": true,
-          "why": "Yes. Lane open: 1.18 m clear of the nearest defender (X5), receiver free by 4.3 m. This is the pass the play makes."
-        },
-        {
-          "id": "d",
-          "target": "O4",
-          "text": "Pass to O4 (right corner)",
-          "correct": false,
-          "why": "No. Closed: X5 is 0.23 m from the passing line (needs >= 1.0 m) or the receiver is covered (5.4 m)."
-        }
-      ],
-      "explanation": "If a low defender steps up, hit the cutter behind him; if the weak side helps, kick it out.",
-      "source": "E2AL-042 master narration at 141.7 s (chapter \"ATTACKING THROUGH THE HIGH POST\"): \"steps up, hit the baseline cutter behind him. If the weak side helps, kick it out. Or put it on the\" | play E2AL-042/hp-kick t=3.41 s (answer computed from the play tracks by interactive/learn-iq, V03)",
-      "review": "AUTO_VALIDATED",
-      "review_basis": "answer computed from / checked against the master play tracks (interactive/learn-iq build, selftest 434 corruptions caught); narration quoted from the master",
-      "origin": {
-        "file": "interactive/learn-iq/scenarios.json",
-        "id": "PV-11-t2-kick",
-        "mode": "pass"
-      },
-      "rule": "lane viable = no defender within 1.0 m of the pass segment (first/last 1.6 m ignored) and receiver >= 1.2 m from his nearest defender"
-    },
-    {
       "id": "Q-IQ-PV-13-122-kick-short",
       "level": "L3",
       "level_name": "Advanced",
@@ -12390,99 +12536,6 @@
       },
       "rule": "lane viable = no defender within 1.0 m of the pass segment (first/last 1.6 m ignored) and receiver >= 1.2 m from his nearest defender",
       "scoring": "partial: +1/k per correct option chosen, -1/k per wrong option chosen, floor 0 (k = number of correct options)"
-    },
-    {
-      "id": "Q-IQ-SP-04-131-attack",
-      "level": "L3",
-      "level_name": "Advanced",
-      "concepts": [
-        "zone-attack-principles",
-        "spacing-drive-kick"
-      ],
-      "competency": "CMP-ZONE",
-      "difficulty": 3,
-      "lessons": [
-        "E2AL-014",
-        "E2AL-001",
-        "E2AL-008"
-      ],
-      "lesson_refs": [
-        {
-          "episode": "E2AL-014",
-          "master_time_s": 63.6,
-          "chapter": "OFFENSIVE POSITIONING",
-          "version_note": "time re-anchored on the current-version narration (props_latest)",
-          "props": "props_latest"
-        }
-      ],
-      "type": "hotspot",
-      "stem": "Where should O3 stand? Pick the spot that gives the best spacing (O4 is already shown in its correct spot).",
-      "context": "The highlighted attacker(s) drifted out of position. Put them where the play has them.",
-      "media": {
-        "kind": "situation",
-        "ref": "IQV03:SP-04-131-attack",
-        "play": "iq:E2AL-014/e2al14-c3-good",
-        "t": 1.0,
-        "t_start": 0.0,
-        "svg": "media/Q-IQ-SP-04-131-attack.svg",
-        "hide": [
-          "O3"
-        ]
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": "Spot A - right wing",
-          "correct": false,
-          "why": "No. Spot A (right wing): team spacing 4.24 m (mean distance to the nearest teammate); worse than the play's spot (5.71 m).",
-          "xy": [
-            5.0,
-            6.9
-          ]
-        },
-        {
-          "id": "b",
-          "text": "Spot B - left corner",
-          "correct": true,
-          "why": "Yes. Spot B (left corner): team spacing 5.71 m (mean distance to the nearest teammate); that matches the play's own spot.",
-          "xy": [
-            -6.85,
-            1.25
-          ]
-        },
-        {
-          "id": "c",
-          "text": "Spot C - top of the key",
-          "correct": false,
-          "why": "No. Spot C (top of the key): team spacing 3.97 m (mean distance to the nearest teammate); O1 is only 2.3 m away, so one defender can guard two.",
-          "xy": [
-            0.0,
-            9.0
-          ]
-        },
-        {
-          "id": "d",
-          "text": "Spot D - left wing",
-          "correct": false,
-          "why": "No. Spot D (left wing): team spacing 4.75 m (mean distance to the nearest teammate); worse than the play's spot (5.71 m).",
-          "xy": [
-            -5.0,
-            6.9
-          ]
-        }
-      ],
-      "explanation": "Two guards beside the chaser, one in the high post, and two in the corners: the baseline defender cannot cover both corners.",
-      "source": "E2AL-014 master narration at 65.9 s (chapter \"OFFENSIVE POSITIONING\"): \"Two guards beside the chaser. One player in the high post, behind the middle line. And\" | play E2AL-014/e2al14-c3-good t=1.00 s (answer computed from the play tracks by interactive/learn-iq, V03)",
-      "review": "AUTO_VALIDATED",
-      "review_basis": "answer computed from / checked against the master play tracks (interactive/learn-iq build, selftest 434 corruptions caught); narration quoted from the master",
-      "origin": {
-        "file": "interactive/learn-iq/scenarios.json",
-        "id": "SP-04-131-attack",
-        "mode": "spacing"
-      },
-      "measured": {
-        "reference_spacing_m": 5.71
-      }
     },
     {
       "id": "Q-IQ-SP-06-122-alignment",
@@ -12922,6 +12975,69 @@
       }
     },
     {
+      "id": "Q-IQ-WW-04-anticipation-backdoor",
+      "level": "L3",
+      "level_name": "Advanced",
+      "concepts": [
+        "off-ball-cuts"
+      ],
+      "competency": "CMP-SPACE",
+      "difficulty": 2,
+      "lessons": [
+        "E2AL-041",
+        "E2AL-015"
+      ],
+      "lesson_refs": [
+        {
+          "episode": "E2AL-041",
+          "master_time_s": 134.88,
+          "chapter": "READING DEFENSIVE REACTIONS",
+          "version_note": "time re-anchored on the current-version narration (props_latest)",
+          "props": "props_latest"
+        }
+      ],
+      "type": "decision",
+      "stem": "You are O2. What do you do?",
+      "context": "O2 runs the Iverson cut. His defender jumps the receiving spot.",
+      "media": {
+        "kind": "situation",
+        "ref": "IQV03:WW-04-anticipation-backdoor",
+        "play": "iq:E2AL-041/anticip",
+        "t": 3.703,
+        "t_start": 0.0,
+        "svg": "media/Q-IQ-WW-04-anticipation-backdoor.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Plant and cut backdoor behind him",
+          "correct": true,
+          "why": "Yes. He anticipates the receiving spot: plant, and cut backdoor behind him. Measured: next ball event: O1 passes to O2; O2-rim 2.6 m."
+        },
+        {
+          "id": "b",
+          "text": "Keep running to the receiving spot",
+          "correct": false,
+          "why": "He is waiting there: the pass gets stolen. Measured: O2-rim 2.6 m."
+        },
+        {
+          "id": "c",
+          "text": "Stop and post him up",
+          "correct": false,
+          "why": "Standing still lets him recover. Measured: O2 moves 1.8 m."
+        }
+      ],
+      "explanation": "When the defender anticipates the Iverson cut, plant and go backdoor.",
+      "source": "E2AL-041 master narration at 138.8 s (chapter \"READING DEFENSIVE REACTIONS\"): \"and shoot. He anticipates the receiving spot. Plant, and cut backdoor behind him.\" | play E2AL-041/anticip t=3.70 s (answer computed from the play tracks by interactive/learn-iq, V03)",
+      "review": "AUTO_VALIDATED",
+      "review_basis": "answer computed from / checked against the master play tracks (interactive/learn-iq build, selftest 434 corruptions caught); narration quoted from the master",
+      "origin": {
+        "file": "interactive/learn-iq/scenarios.json",
+        "id": "WW-04-anticipation-backdoor",
+        "mode": "wwyd"
+      }
+    },
+    {
       "id": "Q-IQ-WW-05-floppy-mismatch",
       "level": "L3",
       "level_name": "Advanced",
@@ -13333,170 +13449,111 @@
       }
     },
     {
-      "id": "Q-LAB-LL-R001-ddrag-a-pop",
+      "id": "Q-LAB-LL-R005-blindpig-a-layup",
       "level": "L3",
       "level_name": "Advanced",
       "concepts": [
-        "pnr-offense-reads"
+        "off-ball-cuts"
       ],
-      "competency": "CMP-READ",
-      "difficulty": 3,
+      "competency": "CMP-SPACE",
+      "difficulty": 2,
       "lessons": [
-        "E2AL-003",
-        "E2AL-034",
-        "E2AL-047"
+        "E2AL-015"
       ],
       "lesson_refs": [],
       "type": "decision",
-      "stem": "Double drag. Four pops, Five rolls. You are O1 with the ball. Watch X4. What is the best read?",
-      "context": "Double drag A",
+      "stem": "Blind pig: high-post flash vs a denial. You are O4 with the ball. Watch X2. What is the best read?",
+      "context": "Blind Pig A",
       "media": {
         "kind": "situation",
-        "ref": "LAB:LL-R001-ddrag-a-pop",
-        "play": "tac:ddrag-a-pop",
-        "t": 3.4333,
+        "ref": "LAB:LL-R005-blindpig-a-layup",
+        "play": "tac:blindpig-a-layup",
+        "t": 3.2667,
         "t_start": 0.0,
-        "svg": "media/Q-LAB-LL-R001-ddrag-a-pop.svg"
+        "svg": "media/Q-LAB-LL-R005-blindpig-a-layup.svg"
       },
       "options": [
         {
           "id": "a",
           "text": "Drive it to the rim",
           "correct": false,
-          "why": "Not the best read. O1 drive: on-ball separation 0.61 m from X5."
+          "why": "Not the best read. O4 drive: on-ball separation 1.03 m from X4."
         },
         {
           "id": "b",
-          "text": "Pass to O4 (right wing, first screener)",
+          "text": "Pass to O2 (right mid-range, right slot)",
           "correct": true,
-          "why": "Yes. O4: nearest defender X4 at 4.59 m, lane threatened (X1 1.12 m from the line). At the catch his shot window is open (X4 4.36 m)."
+          "why": "Yes. O2: nearest defender X2 at 1.16 m, lane available. At the catch his shot window is contested (X2 1.69 m)."
         },
         {
           "id": "c",
-          "text": "Pass to O5 (paint, second screener)",
+          "text": "Shoot it from the right mid-range",
           "correct": false,
-          "why": "Not the best read. O5: nearest defender X4 at 0.84 m, lane available."
+          "why": "Not the best read. O4 now: nearest defender X4 1.03 m, closing 0 m/s = shot window tight."
         }
       ],
-      "explanation": "The validated play does it: \"Double drag A: help takes the roll, the pop is open\". O4 pops behind the arc, O5 rolls; X4 sinks to the roll; O1 hits O4 for three.",
-      "source": "play ddrag-a-pop (Double drag A: help takes the roll, the pop is open), t=3.43 s; validated by template/scripts/test-play.mts",
+      "explanation": "The validated play does it: \"Blind Pig A: deny, high-post flash, backdoor, layup\". O4 chins it, head first, bounce pass into space; O2 finishes in stride. No screens.",
+      "source": "play blindpig-a-layup (Blind Pig A: deny, high-post flash, backdoor, layup), t=3.27 s; validated by template/scripts/test-play.mts",
       "review": "AUTO_VALIDATED",
       "review_basis": "answer = what the validated play does; decision model and visual-intelligence checks agree",
       "origin": {
         "file": "innovation-lab tools/lab/learnlab/items.json (branch claude/project-thread-r27ykq)",
-        "id": "LL-R001-ddrag-a-pop",
+        "id": "LL-R005-blindpig-a-layup",
         "kind": "read"
       }
     },
     {
-      "id": "Q-LAB-LL-R002-ddrag-b-roll",
+      "id": "Q-LAB-LL-R019-e2al20-ex4",
       "level": "L3",
       "level_name": "Advanced",
       "concepts": [
-        "pnr-offense-reads"
+        "closeouts"
       ],
-      "competency": "CMP-READ",
-      "difficulty": 3,
+      "competency": "CMP-DEF",
+      "difficulty": 2,
       "lessons": [
-        "E2AL-003",
-        "E2AL-034",
-        "E2AL-047"
+        "E2AL-020",
+        "E2AL-016"
       ],
       "lesson_refs": [],
       "type": "decision",
-      "stem": "Double drag. Four pops, Five rolls. You are O1 with the ball. Watch X5. What is the best read?",
-      "context": "Double drag B",
+      "stem": "Drive and kick, the defence rotates. You are O3 with the ball. Watch X1. What is the best read?",
+      "context": "E2AL-020 example 4",
       "media": {
         "kind": "situation",
-        "ref": "LAB:LL-R002-ddrag-b-roll",
-        "play": "tac:ddrag-b-roll",
-        "t": 3.9667,
+        "ref": "LAB:LL-R019-e2al20-ex4",
+        "play": "tac:e2al20-ex4",
+        "t": 5.6667,
         "t_start": 0.0,
-        "svg": "media/Q-LAB-LL-R002-ddrag-b-roll.svg"
+        "svg": "media/Q-LAB-LL-R019-e2al20-ex4.svg"
       },
       "options": [
         {
           "id": "a",
-          "text": "Pass to O5 (paint, second screener)",
+          "text": "Pass to O1 (top, top)",
           "correct": true,
-          "why": "Yes. O5: nearest defender X5 at 2.75 m, lane available (X4 4.91 m from the line). At the catch his shot window is open (X5 3.59 m)."
+          "why": "Yes. O1: nearest defender X2 at 3.45 m, lane available (X2 2.91 m from the line). At the catch his shot window is open (X2 3.4 m)."
         },
         {
           "id": "b",
           "text": "Drive it to the rim",
           "correct": false,
-          "why": "Not the best read. O1 drive: on-ball separation 0.62 m from X5."
+          "why": "Not the best read. O3 drive: on-ball separation 0.9 m from X1."
         },
         {
           "id": "c",
-          "text": "Shoot it from the left mid-range",
-          "correct": false,
-          "why": "Not the best read. O1 now: nearest defender X5 0.62 m, closing 0 m/s = shot window contested."
-        }
-      ],
-      "explanation": "The validated play does it: \"Double drag B: X4 stays with the pop, hit the roll\". X4 stays with O4; X5 contains O1; O1 bounces it to O5 rolling; layup.",
-      "source": "play ddrag-b-roll (Double drag B: X4 stays with the pop, hit the roll), t=3.97 s; validated by template/scripts/test-play.mts",
-      "review": "AUTO_VALIDATED",
-      "review_basis": "answer = what the validated play does; decision model and visual-intelligence checks agree",
-      "origin": {
-        "file": "innovation-lab tools/lab/learnlab/items.json (branch claude/project-thread-r27ykq)",
-        "id": "LL-R002-ddrag-b-roll",
-        "kind": "read"
-      }
-    },
-    {
-      "id": "Q-LAB-LL-R011-gortat-a-seal",
-      "level": "L3",
-      "level_name": "Advanced",
-      "concepts": [
-        "pnr-offense-reads"
-      ],
-      "competency": "CMP-READ",
-      "difficulty": 3,
-      "lessons": [
-        "E2AL-003",
-        "E2AL-034",
-        "E2AL-047"
-      ],
-      "lesson_refs": [],
-      "type": "decision",
-      "stem": "Gortat screen: the big seals the drop defender. You are O1 with the ball. Watch X5. What is the best read?",
-      "context": "Gortat A",
-      "media": {
-        "kind": "situation",
-        "ref": "LAB:LL-R011-gortat-a-seal",
-        "play": "tac:gortat-a-seal",
-        "t": 4.0,
-        "t_start": 0.0,
-        "svg": "media/Q-LAB-LL-R011-gortat-a-seal.svg"
-      },
-      "options": [
-        {
-          "id": "a",
           "text": "Shoot it now, in the paint",
           "correct": false,
-          "why": "Not the best read. O1 now: nearest defender X5 1.85 m, closing 0 m/s = shot window open."
-        },
-        {
-          "id": "b",
-          "text": "Drive it to the rim",
-          "correct": true,
-          "why": "Yes. O1 drive: on-ball separation 1.85 m from X5."
-        },
-        {
-          "id": "c",
-          "text": "Pass to O5 (paint, big)",
-          "correct": false,
-          "why": "Not the best read. O5: nearest defender X5 at 0.79 m, lane threatened (X5 99 m from the line)."
+          "why": "Not the best read. O3 now: nearest defender X1 0.9 m, closing -0.65 m/s = shot window contested."
         }
       ],
-      "explanation": "The validated play does it: \"Gortat A: the drop big gets sealed, layup\". O5 rolls and screens X5 in the paint (stationary); X4 stays home; O1 layup.",
-      "source": "play gortat-a-seal (Gortat A: the drop big gets sealed, layup), t=4.00 s; validated by template/scripts/test-play.mts",
+      "explanation": "The validated play does it: \"E2AL-020 example 4: beat him middle, the top defender helps, kick-out three\". Generated by learn/lib/helpkit.py.",
+      "source": "E2AL-020 (source lesson) | play e2al20-ex4 (E2AL-020 example 4: beat him middle, the top defender helps, kick-out three), t=5.67 s; validated by template/scripts/test-play.mts",
       "review": "AUTO_VALIDATED",
       "review_basis": "answer = what the validated play does; decision model and visual-intelligence checks agree",
       "origin": {
         "file": "innovation-lab tools/lab/learnlab/items.json (branch claude/project-thread-r27ykq)",
-        "id": "LL-R011-gortat-a-seal",
+        "id": "LL-R019-e2al20-ex4",
         "kind": "read"
       }
     },
@@ -13558,65 +13615,6 @@
         "file": "innovation-lab tools/lab/learnlab/items.json (branch claude/project-thread-r27ykq)",
         "id": "LL-R029-tri-help",
         "kind": "read"
-      }
-    },
-    {
-      "id": "Q-LAB-LL-W001-ddrag-a-pop",
-      "level": "L3",
-      "level_name": "Advanced",
-      "concepts": [
-        "pnr-offense-reads"
-      ],
-      "competency": "CMP-READ",
-      "difficulty": 3,
-      "lessons": [
-        "E2AL-003",
-        "E2AL-034",
-        "E2AL-047"
-      ],
-      "lesson_refs": [],
-      "type": "hotspot",
-      "stem": "Freeze the play. O1 has the ball. One defender has left his man to help. Who?",
-      "context": "Double drag A",
-      "media": {
-        "kind": "situation",
-        "ref": "LAB:LL-W001-ddrag-a-pop",
-        "play": "tac:ddrag-a-pop",
-        "t": 3.4333,
-        "t_start": 0.0,
-        "svg": "media/Q-LAB-LL-W001-ddrag-a-pop.svg"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": "X1 (guards O1)",
-          "correct": false,
-          "why": "No. X1 is 1.62 m from his man O1.",
-          "target": "X1"
-        },
-        {
-          "id": "b",
-          "text": "X4 (guards O4)",
-          "correct": true,
-          "why": "Yes. X4 is 4.6 m from his man O4.",
-          "target": "X4"
-        },
-        {
-          "id": "c",
-          "text": "X5 (guards O5)",
-          "correct": false,
-          "why": "No. X5 is 2.4 m from his man O5.",
-          "target": "X5"
-        }
-      ],
-      "explanation": "X4 guards O4 (play matchup) and is 4.6 m from him at the freeze: that is why the read is pass:O4.",
-      "source": "play ddrag-a-pop (Double drag A: help takes the roll, the pop is open), t=3.43 s; validated by template/scripts/test-play.mts",
-      "review": "AUTO_VALIDATED",
-      "review_basis": "answer = what the validated play does; decision model and visual-intelligence checks agree",
-      "origin": {
-        "file": "innovation-lab tools/lab/learnlab/items.json (branch claude/project-thread-r27ykq)",
-        "id": "LL-W001-ddrag-a-pop",
-        "kind": "who_left"
       }
     },
     {

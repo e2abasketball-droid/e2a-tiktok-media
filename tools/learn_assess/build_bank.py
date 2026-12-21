@@ -208,7 +208,18 @@ def select(items):
     free.sort(key=quality_key)
     surplus = free[sum(slots.values()):]
     free = free[:sum(slots.values())]
-    free.sort(key=lambda i: (i['_h'], i['id']))
+    # stratified by competency: every competency is split across the three levels by its own hardness percentile, so each
+    # level gets every competency (an exam needs per-competency minimums), then the global slice gives 60/80/100
+    for i in free:
+        i['competency'] = i.get('competency') or (sources.CONCEPT2CMP.get(i['concepts'][0], 'CMP-READ') if i['concepts'] else 'CMP-READ')
+    groups = collections.defaultdict(list)
+    for i in free:
+        groups[i['competency']].append(i)
+    for g in groups.values():
+        g.sort(key=lambda i: (i['_h'], i['id']))
+        for r, i in enumerate(g):
+            i['_p'] = (r + 0.5) / len(g)
+    free.sort(key=lambda i: (round(i['_p'], 3), i['_h'], i['id']))
     n1, n2 = slots['L1'], slots['L2']
     for n, i in enumerate(free):
         i['level'] = 'L1' if n < n1 else ('L2' if n < n1 + n2 else 'L3')
