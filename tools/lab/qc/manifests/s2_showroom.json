@@ -78,7 +78,8 @@
   "group": "session2",
   "kind": "silent_2d_prototype",
   "mp4": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/B2_mg2/MG2Gallery.mp4",
-  "note": "mixed: 3D court in the first shot, then 2D boards with motion-graphics components; declared 2D (most of the runtime)"
+  "note": "mixed: 3D court in the first shot, then 2D boards with motion-graphics components; declared 2D (most of the runtime)",
+  "review": "agent eye check: BLACK_FRAMES at 64.1 s = the LetterboxSlit transition demo (designed black), LOCAL_BLINK at 59.3-60.3 s = ChevronWipe transition demo: probable designed effects, HUMAN confirm"
  },
  {
   "name": "B vis3 CLIP1 space dots horns",
@@ -147,7 +148,8 @@
   "group": "session2",
   "kind": "silent_3d_prototype",
   "mp4": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/F_studio3/club_identity/club_identity_vantryx.mp4",
-  "note": "white-label demo: E2A palette is NOT expected (brand score not meaningful for a client brand)"
+  "note": "white-label demo: E2A palette is NOT expected (brand score not meaningful for a client brand)",
+  "review": "agent eye check: the frame at 1.15 s is fully black (a cut-to-black between brand cards, probably designed); FLOOR_BAD_FRAMES on the client floor; brand palette is the client one, not E2A: HUMAN decides"
  },
  {
   "name": "I experimental E1 pressure terrain",
@@ -222,7 +224,8 @@
   "plays": {
    "C": "chicago-b-backdoor"
   },
-  "plays_note": "build_format2 DEFAULT_PLAY"
+  "plays_note": "build_format2 DEFAULT_PLAY",
+  "review": "agent eye check of 1 frame at 18.6 s: FLOOR_BAD_FRAMES 17.87-19.50 s is the dark E2A end card over a dimmed court, probable false positive"
  },
  {
   "name": "P5 formats DETAIL chicago-b-backdoor v2",
@@ -232,7 +235,8 @@
   "plays": {
    "C": "chicago-b-backdoor"
   },
-  "plays_note": "build_format2 DEFAULT_PLAY"
+  "plays_note": "build_format2 DEFAULT_PLAY",
+  "review": "same end card as v1 (17.9-19.5 s): probable FLOOR_BAD_FRAMES false positive (not re-checked by eye)"
  },
  {
   "name": "P5 formats EURO e2al15-drift",
@@ -242,7 +246,8 @@
   "plays": {
    "E": "e2al15-drift"
   },
-  "plays_note": "build_format2 DEFAULT_PLAY"
+  "plays_note": "build_format2 DEFAULT_PLAY",
+  "review": "agent eye check of 1 frame at 7.0 s: FLOOR_BAD_FRAMES 6.40-8.03 s is the 2D board segment inside this 3D format (mixed video), probable false positive of the 3D floor gate"
  },
  {
   "name": "P5 formats EURO e2al15-drift v2",
@@ -252,7 +257,8 @@
   "plays": {
    "E": "e2al15-drift"
   },
-  "plays_note": "build_format2 DEFAULT_PLAY"
+  "plays_note": "build_format2 DEFAULT_PLAY",
+  "review": "same 2D board segment at 6.4-8.0 s as v1: probable FLOOR_BAD_FRAMES false positive (not re-checked by eye)"
  },
  {
   "name": "P5 formats MIND horns-rp-a-help",
@@ -262,7 +268,8 @@
   "plays": {
    "H": "horns-rp-a-help"
   },
-  "plays_note": "build_format2 DEFAULT_PLAY"
+  "plays_note": "build_format2 DEFAULT_PLAY",
+  "review": "FLOOR_BAD_FRAMES 16.5-18.2 s falls on the end card like DETAIL (not checked by eye)"
  },
  {
   "name": "P5 formats THREE outcomes PnR",

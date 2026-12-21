@@ -38,7 +38,7 @@ def slug(s):
 def existing_strip(mp4, out_dir, sl):
     mine = os.path.join(out_dir, f'{sl}_strip6.jpg')
     if os.path.exists(mine):
-        return mine, False
+        return mine, True          # made by an earlier run of this tool
     stem = os.path.splitext(os.path.basename(mp4))[0]
     for f in sorted(glob.glob(os.path.join(os.path.dirname(mp4), stem + '*.jpg'))):
         b = os.path.basename(f).lower()
@@ -93,7 +93,7 @@ def summary_row(e, sl, rep, strip, made):
             'top_defects': rep.get('top_defects', []),
             'not_applicable': sorted({f['check'] for f in rep.get('not_applicable_findings', [])}),
             'human_review': rep.get('human_review', []), 'skeleton': rep.get('skeleton'),
-            'plays': e.get('plays'), 'plays_note': e.get('plays_note'), 'note': e.get('note'),
+            'plays': e.get('plays'), 'plays_note': e.get('plays_note'), 'note': e.get('note'), 'review': e.get('review'),
             'report': os.path.join('runs', sl, 'video_score.md'), 'strip': strip, 'strip_made_here': made,
             'runtime_s': rep.get('runtime_s')}
 
@@ -120,7 +120,9 @@ def to_md(rows, manifest):
          '- Tipos: `3d_reel_with_audio` (reel entregado, todo aplica), `silent_3d_prototype` (demo 3D muda: narracion N/A),',
          '  `silent_2d_prototype` (pizarra 2D muda: narracion y suelo 3D N/A, sin esqueleto), `real_footage` (camara real o sustituto: '
          'realismo de animacion N/A). El tipo lo declara el manifiesto tras mirar la tira de fotogramas.',
-         '- Tiempos de los defectos: "jugada" = segundos del archivo de jugada (no del video editado), "video" = segundos del MP4.', '']
+         '- Tiempos de los defectos: "jugada" = segundos del archivo de jugada (no del video editado), "video" = segundos del MP4.',
+         '- Limite conocido: la jugada se analiza ENTERA aunque la demo muestre solo unos segundos (un clip de 4 s hereda los defectos de toda '
+         'su jugada). Videos mixtos (3D con tramos de pizarra 2D o tarjeta final oscura) disparan FLOOR_BAD_FRAMES en esos tramos: ver notas.', '']
     for grp, title in (('reference', 'Masters de referencia (escala)'), ('session2', 'Videos demo de la sesion 2')):
         R = [r for r in rows if r['group'] == grp]
         if not R:
@@ -161,6 +163,8 @@ def to_md(rows, manifest):
             extra.append('esqueleto V3.3: ' + ', '.join(f'{k} {v}' for k, v in r['skeleton'].items()))
         if r.get('note'):
             extra.append(r['note'])
+        if r.get('review'):
+            extra.append('REVISION VISUAL DEL AGENTE (no es medida): ' + r['review'])
         L.append(f"- **{r['name']}** (`{r['report']}`, tira `{os.path.basename(r['strip']) if r['strip'] else '-'}`): " + '; '.join(extra))
     return '\n'.join(L) + '\n'
 
@@ -182,6 +186,8 @@ def main():
             continue
         print(f'[score_batch] {e["name"]} ({e["kind"]})', flush=True)
         sl, rep, strip, made = run_one(e, a.out, reuse)
+        if strip and os.path.abspath(strip).startswith(os.path.abspath(a.out)):
+            strip = os.path.relpath(strip, a.out)
         rows.append(summary_row(e, sl, rep, strip, made))
         json.dump(rows, open(os.path.join(a.out, 'scores.json'), 'w'), indent=1, default=float)
     open(os.path.join(a.out, 'SCORES.md'), 'w').write(to_md(rows, os.path.relpath(a.manifest, VS.REPO) if a.manifest.startswith(VS.REPO) else a.manifest))
