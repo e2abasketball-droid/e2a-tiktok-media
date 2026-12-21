@@ -344,6 +344,22 @@ KIND2TYPE = {'read': 'decision', 'who_left': 'hotspot', 'coach_eye': 'error_spot
 LAB_LEVEL = {'foundation': 'L1', 'intermediate': 'L2', 'advanced': 'L3'}
 
 
+# Review V005 (TEAM J) answer-ambiguity fixes, applied at import (the Innovation Lab file is read-only).
+# LL-W002: at the freeze (t=2.77 s) TWO defenders are away from their man: X3 (3.07 m, tagging the roll) and X4
+# (4.77 m from O4, but 0.7 m from the ball handler O1: he is showing on the second drag screen). The old stem
+# "One defender has left his man to help. Who?" made X4 defensible, and X4's feedback quoted a larger distance than the
+# key. The stem now names the help on the roll, and X4's feedback explains why he is not the answer.
+LAB_FIXES = {
+    'LL-W002-ddtr-b-skip': {
+        'stem': 'Freeze the play. O1 has the ball. One defender has left his man to tag the roller. Who?',
+        'why': {
+            'X4 (guards O4)': 'No. X4 is 4.8 m from O4, but he is on the ball handler (0.7 m from O1), showing on the '
+                              'second drag screen: that is screen coverage, not the help on the roll.',
+        },
+    },
+}
+
+
 def _clean_fb(s):
     s = re.sub(r';?\s*VI role: [a-z\-]+\.?', '.', s or '')
     s = s.replace('..', '.').strip()
@@ -377,6 +393,11 @@ def lab_candidates():
                 o['why'] = 'No. That mistake belongs to a different clip of the same lesson; in this clip it does not happen.'
             if o['why'] == 'Yes.':
                 o['why'] = 'Yes. This is the mistake the clip shows.'
+        fix = LAB_FIXES.get(it['id'])
+        if fix:
+            for o in opts:
+                if o['text'] in fix.get('why', {}):
+                    o['why'] = fix['why'][o['text']]
         src = 'play %s (%s), t=%.2f s; validated by template/scripts/test-play.mts' % (pid, play.get('title', ''), t)
         if ep:
             src = '%s (%s lesson) | ' % (ep, ll.get('link', 'related')) + src
@@ -387,7 +408,7 @@ def lab_candidates():
             'concepts': concepts,
             'competency': None,
             'lessons': lessons_for(concepts, ep),
-            'stem': it['prompt'],
+            'stem': (fix or {}).get('stem', it['prompt']),
             'context': (play.get('title') or '').split(':')[0] if it['kind'] not in ('coach_eye', 'wrong_right') else '',
             'media': {'kind': 'situation', 'ref': 'LAB:' + it['id'], 'play': 'tac:' + pid, 't': t,
                       't_start': float(sit.get('clip_from', 0.0))},
