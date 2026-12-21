@@ -1,0 +1,277 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -19.03,
+ "voice_in": {
+  "I": -24.9,
+  "LRA": 6.7,
+  "TP": -4.8
+ },
+ "voice_out": {
+  "I": -16.3,
+  "LRA": 6.6,
+  "TP": -1.9
+ },
+ "lines": [
+  {
+   "text": "You just passed the ball. Now what? Most players stand and watch. Good players cut.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.52,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.56
+  },
+  {
+   "text": "This is the give and go. Pass to a teammate, cut to the basket, and get the ball back.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.86,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.03
+  },
+  {
+   "text": "It is the simplest two-player action in basketball, and it works at every level.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.47,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.51
+  },
+  {
+   "text": "Here is the problem. After your pass, your defender relaxes. He turns his head to watch the ball.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.07,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.1
+  },
+  {
+   "text": "If you stand still, he is free to help. Your teammate tries to drive, and the lane is already closed.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.01,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.04
+  },
+  {
+   "text": "Now watch the give and go. The point guard passes to the wing.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.32,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.52
+  },
+  {
+   "text": "His defender turns to the ball. The passer cuts in front of him, gets the ball back, and finishes.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.61,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.34
+  },
+  {
+   "text": "Two players, two passes, one easy basket.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.48,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.5
+  },
+  {
+   "text": "Step one: pass, and take one step away. That step sells your defender.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.28,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.43
+  },
+  {
+   "text": "Step two: plant your foot and cut hard to the basket. Change your speed.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.76,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.11
+  },
+  {
+   "text": "Step three: cut in front of him, between your defender and the ball. Show a target hand.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.96,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.03
+  },
+  {
+   "text": "Step four: the receiver passes on time. The ball meets the cutter in stride. Two steps, and the layup.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.72,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.29
+  },
+  {
+   "text": "Three details make it work. Timing: cut the moment his eyes leave you.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.6,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.39
+  },
+  {
+   "text": "Speed: slow to set him up, fast to go by him.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.64,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.25
+  },
+  {
+   "text": "Spacing: keep the paint empty, and a teammate fills the spot you left.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.04,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.07
+  },
+  {
+   "text": "Your defender decides which cut you make.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.15,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.15
+  },
+  {
+   "text": "If he turns his head and stays flat, cut in front of him.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.05,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.17
+  },
+  {
+   "text": "If he jumps to the ball to take the return pass away, cut behind him. Backdoor, with a bounce pass.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.04,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.15
+  },
+  {
+   "text": "If he drops and stays between you and the ball, there is no pass. Keep going, fill the empty corner, and your team refills the top.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.86,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.22
+  },
+  {
+   "text": "Mistake one: pass and stand. Your defender helps, and the drive is dead.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.3,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.47
+  },
+  {
+   "text": "The right way: pass, then cut.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.09,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.36
+  },
+  {
+   "text": "Mistake two: the same speed all the way. He stays attached, and the pass is never there.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.51,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.47
+  },
+  {
+   "text": "The right way: walk him away, then explode.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.4,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.5
+  },
+  {
+   "text": "Mistake three: a front cut into a defender who already jumped to the ball. You run straight into him.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.05,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.03
+  },
+  {
+   "text": "The right way: he jumped to the ball, so go behind him.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.02,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.04
+  },
+  {
+   "text": "Now at game speed.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.82,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.94
+  },
+  {
+   "text": "The first cut is taken away, so the cutter keeps going, and the floor refills.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.11,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.12
+  },
+  {
+   "text": "The ball swings. The new passer hits the wing. His defender turns his head, and it is give and go on the other side.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.27,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.76
+  },
+  {
+   "text": "Pass and cut. Read your defender: in front if he relaxes, behind if he jumps to the ball, through if he stays between. Change your speed, and keep the floor spaced.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.04,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.03
+  },
+  {
+   "text": "Quick check. You pass, and your defender jumps to the ball side. Where do you cut?",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.18,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.25
+  },
+  {
+   "text": "Behind him. Backdoor.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.55,
+   "gain_db": 1.02,
+   "level_out_rel_db": -1.97
+  },
+  {
+   "text": "E2A Learn. More than a game.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.28,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.75
+  }
+ ],
+ "mix": {
+  "I": -14.6,
+  "LRA": 8.5,
+  "TP": -1.5
+ }
+}
