@@ -8,6 +8,8 @@ import type {Play} from '../../tactical/play.ts';
 import {Exp11Lab, exp11Frames} from './EXP11';
 import type {Exp11Props} from './EXP11';
 import {CourtLab} from './court3d';
+import {Chrono33Lab} from './chrono33';
+import type {Chrono33Props} from './chrono33';
 import type {CourtLabProps} from './court3d';
 
 type Job = Omit<Exp11Props, 'play' | 'variants'> & {playId: string; variantIds?: string[]};
@@ -26,6 +28,14 @@ const Exp11CourtGallery: React.FC<{jobs: CourtLabProps[]}> = ({jobs}) => {
   return j ? <CourtLab key={f} {...j} /> : null;
 };
 
+/** wave 3 (chrono33): v33 chronophotography stills / covers, frame i = job i (props: tools/lab/exp11/make_jobs.py cover.json, ghosts.json) */
+type CJob = Omit<Chrono33Props, 'play'> & {playId: string};
+const Chrono33Gallery: React.FC<{plays: Record<string, Play>; jobs: CJob[]}> = ({plays, jobs}) => {
+  const f = useCurrentFrame();
+  const j = jobs[Math.min(jobs.length - 1, f)];
+  return j ? <Chrono33Lab key={f} {...j} play={plays[j.playId]} /> : null;
+};
+
 export const Exp11Compositions: React.FC = () => (
   <>
     <Composition id="Exp11Gallery" component={Exp11Gallery as unknown as React.FC<Record<string, unknown>>} durationInFrames={1} fps={30} width={1080} height={1920}
@@ -36,6 +46,9 @@ export const Exp11Compositions: React.FC = () => (
       calculateMetadata={({props}) => ({durationInFrames: exp11Frames((props as unknown as {job: Job}).job)})} />
     <Composition id="Exp11CourtGallery" component={Exp11CourtGallery as unknown as React.FC<Record<string, unknown>>} durationInFrames={1} fps={30} width={1080} height={1920}
       defaultProps={{jobs: []} as unknown as Record<string, unknown>}
+      calculateMetadata={({props}) => ({durationInFrames: Math.max(1, (props as unknown as {jobs: unknown[]}).jobs.length)})} />
+    <Composition id="Chrono33Gallery" component={Chrono33Gallery as unknown as React.FC<Record<string, unknown>>} durationInFrames={1} fps={30} width={1080} height={1920}
+      defaultProps={{plays: {}, jobs: []} as unknown as Record<string, unknown>}
       calculateMetadata={({props}) => ({durationInFrames: Math.max(1, (props as unknown as {jobs: unknown[]}).jobs.length)})} />
   </>
 );

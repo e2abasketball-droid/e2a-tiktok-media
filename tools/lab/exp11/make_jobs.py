@@ -2,7 +2,9 @@
 """E2A Innovation Lab S2 / exp11: build the props of the Experimental Lab previews (gallery stills + clips).
 
     python3 -I tools/lab/exp11/make_jobs.py --out /tmp/lab/exp11/props
-writes gallery.json (Exp11Gallery: one frame per still) and clip_terrain.json / clip_tree.json (Exp11Clip).
+writes gallery.json (Exp11Gallery: one frame per still) and clip_terrain.json / clip_tree.json (Exp11Clip);
+wave 3 (chrono33): cover.json (Chrono33Gallery: v33 chronophotography covers, with / without title, from covers.json)
+and ghosts.json (Chrono33Gallery: legacy vs v33 ghosts, same play / camera, close-up).
 Only reads canonical plays (template/tactical/plays); never writes them.
 """
 import argparse
@@ -63,6 +65,20 @@ def main(argv=None):
     clip_d = dict(mode='tree', playId='lab-s2-pnr-blitz', variantIds=VARIANTS, t0=1.352, t1=8.4, rate=1.4, hold=0.9, fly=True,
                   cams=CAMS['TREE'], tag='EXP 3 · DECISION TREE', legend='chosen branch: BLITZ')
     json.dump({'plays': {v: plays[v] for v in VARIANTS}, 'job': clip_d}, open(os.path.join(a.out, 'clip_tree.json'), 'w'))
+    covers = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'covers.json')))
+    cj = []
+    for c in covers:
+        base = {k: c[k] for k in ('playId', 't0', 't1', 'players', 'cover')}
+        cj.append(dict(base, name=c['name'] + '_title', kicker=c['kicker'], title=c['title']))
+        cj.append(dict(base, name=c['name'] + '_clean'))
+    cp = {i: load(i) for i in sorted({c['playId'] for c in covers})}
+    json.dump({'plays': cp, 'jobs': cj}, open(os.path.join(a.out, 'cover.json'), 'w'))
+    close = [orbit([-0.9, 7.0, 0.9], 9.5, 58, -18, 40)]   # close 3/4: where the wave-2 ghosts read as flat silhouettes
+    gj = [dict(name=f'G_{g}', playId='lab-s2-pnr-blitz', t0=1.35, t1=6.6, players=['O1', 'X5', 'X1', 'O5'], ghosts=g, cams=close,
+               tag='CHRONO · ' + ('V33 GHOSTS' if g == 'v33' else 'WAVE-2 GHOSTS'),
+               legend='team kits + numbers, translucent, older = fainter' if g == 'v33' else 'legacy rig, one flat team tint')
+          for g in ('legacy', 'v33')]
+    json.dump({'plays': {'lab-s2-pnr-blitz': plays['lab-s2-pnr-blitz']}, 'jobs': gj}, open(os.path.join(a.out, 'ghosts.json'), 'w'))
     court = []
     for sc in ('handball', 'futsal'):
         court.append(dict(scene=sc, orbit={'target': [0, 8.0, 0.5], 'dist': 44, 'pitch': 30, 'yaw': 0, 'fov': 44}, tag='EXP 4 · SPORT-AGNOSTIC'))

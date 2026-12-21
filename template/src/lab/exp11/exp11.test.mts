@@ -11,7 +11,10 @@ import {sample} from '../../tactical/play.ts';
 import {viState} from '../vi/analytics.ts';
 import {openArea, spaceField} from '../vis3/space.ts';
 import {TR, heightOf, terrainAt, terrainColumns, terrainOf, terrainRings, usefulW} from './terrain.ts';
-import {CH, arcLength, chronoPlan, keyPlayers, minGhostGap, pathOf, strobeTimes} from './chrono.ts';
+import {CH, alpha33, arcLength, chronoPlan, keyPlayers, minGhostGap, pathOf, strobeTimes} from './chrono.ts';
+import {COVER, TREE_SAFE, chronoPoints, fitOrbit, labelAspect, labelRects, overshoot, project, treeCamFit, treeKeepPoints, yawOf} from './frame33.ts';
+import {camera3At, toCam} from '../../t3d/camera3d.ts';
+import type {CamKey3} from '../../t3d/camera3d.ts';
 import {FUTSAL, HANDBALL, SCENES, distToGoalLine, fieldOn, primPoints} from './courts.ts';
 import type {CourtSpec} from './courts.ts';
 import {along, buildTree, divergence, labelAnchors, outcomeOf, revealAt, simplify} from './dtree.ts';
@@ -184,6 +187,89 @@ test('rules-aware useful space: handball goal area is never terrain (attackers m
 test('futsal: the spinning pivot owns space toward the back post; terrain peak is offence space', () => {
   const fu = SCENES.futsal, f = fieldOn(fu.spec, fu.bodies), t = terrainOf(f, 1, fu.spec.useful, 1);
   assert.ok(t.volume > 5 && t.peak.h > 0.3);
+});
+
+// ================================================================ WAVE 3 (chrono33): v33 ghosts, cover mode, tree camera
+const VARIDS = ['lab-s2-pnr-drop', 'lab-s2-pnr-switch', 'lab-s2-pnr-blitz', 'lab-s2-pnr-hedge'];
+const VAR_BLITZ = () => load('lab-s2-pnr-blitz');
+const TREE_OV: CamKey3[] = [{at: 0, rig: {type: 'orbit', target: [1.4, 4.4, 0.5], dist: 22, pitch: 26, yaw: 0, fov: 50}}];
+/** the 6 s tree clip exactly as make_jobs.py writes it (t0 1.352, t1 8.4, rate 1.4, hold 0.9) and Exp11Lab plays it */
+const CLIP = {t0: 1.352, t1: 8.4, rate: 1.4, hold: 0.9};
+const clipPts = () => { const nF = Math.ceil((((CLIP.t1 - CLIP.t0) / CLIP.rate) + CLIP.hold) * 30) + 1;
+  return Array.from({length: nF}, (_, f) => Math.min(CLIP.t1, CLIP.t0 + Math.max(0, f / 30 - CLIP.hold) * CLIP.rate)); };
+test('project(): matches the pinhole (target at screen centre, up is up, behind = z < 0)', () => {
+  const cam = toCam({target: [0, 5, 0], dist: 10, pitch: 40, yaw: 0, fov: 40});
+  const c = project(cam, [0, 5, 0]); assert.ok(Math.abs(c.x - 540) < 1e-6 && Math.abs(c.y - 960) < 1e-6 && c.z > 0);
+  assert.ok(project(cam, [0, 5, 2]).y < 960, 'higher point higher on screen');
+  assert.ok(project(cam, [0, 2, 0]).y < 960, 'basket side (y -> endline) at the top with yaw 0');
+  assert.ok(project(cam, cam.pos.map((v, i) => v + (cam.pos[i] - cam.target[i])) as [number, number, number]).z < 0);
+});
+test('labelAspect is conservative vs the textTex plate (>= (0.45 em/char + 0.7) / 1.5) and grows with the text', () => {
+  for (const t of ['DECISION 1.35 s', 'BLITZ → KICK-OUT', 'DROP → PULL-UP']) assert.ok(labelAspect(t) >= ((0.45 * [...t.replace(/ /g, '')].length) + 0.7) / 1.5, t);
+  assert.ok(labelAspect('BLITZ → KICK-OUT TO THE CORNER') > labelAspect('BLITZ → KICK-OUT'));
+});
+test('decision tree FIXED camera: every label plate (root + 4 branches), branch end and the root inside TREE_SAFE on EVERY frame of the 6 s clip', () => {
+  const tr = buildTree(VARIDS.map(load)), chosen = 'lab-s2-pnr-blitz';
+  const pts = clipPts();
+  assert.ok(pts.length >= 170 && pts.length <= 185, `clip frames ${pts.length}`);
+  let worst = 0, prevD = -1, maxJump = 0;
+  for (const pt of pts) {
+    const ov = camera3At(VAR_BLITZ(), TREE_OV, pt, pt);
+    const cam = treeCamFit(tr, chosen, pt, ov);
+    const keep = treeKeepPoints(tr, chosen, yawOf(cam));
+    worst = Math.max(worst, overshoot(cam, keep, TREE_SAFE));
+    const d = Math.hypot(cam.pos[0] - cam.target[0], cam.pos[1] - cam.target[1], cam.pos[2] - cam.target[2]);
+    if (prevD > 0) maxJump = Math.max(maxJump, Math.abs(d - prevD));
+    prevD = d;
+  }
+  assert.equal(worst, 0, `labels out of the safe area by ${worst.toFixed(1)} px`);
+  assert.ok(maxJump < 0.25, `camera distance jumps ${maxJump.toFixed(3)} m between frames`);
+});
+test('decision tree LEGACY chase (wave 2) really did lose the tree: some frame has a label outside the safe area (the bug this fixes)', () => {
+  const tr = buildTree(VARIDS.map(load)), chosen = 'lab-s2-pnr-blitz';
+  const b = tr.branches.find((x) => x.id === chosen)!;
+  // wave-2 chase at the end of the clip (u = 1): 6.5 m back, z 10.5, fov 46, looking ahead on the branch
+  const end = b.path[b.path.length - 1];
+  const target: [number, number, number] = [end[0] * 0.8, end[1] * 0.85 + 0.3, 0.3];
+  const cam = {pos: [target[0], target[1] - 6.5 + 4.5, 10.5] as [number, number, number], target, up: [0, 0, 1] as [number, number, number], fov: 46};
+  assert.ok(overshoot(cam, treeKeepPoints(tr, chosen, yawOf(cam)), TREE_SAFE) > 0);
+});
+test('labelRects: plates inside |x| <= 5.4, chosen plate taller, corners form the plate (w x h)', () => {
+  const tr = buildTree(VARIDS.map(load));
+  const rs = labelRects(tr, 'lab-s2-pnr-blitz', 0);
+  assert.equal(rs.length, 5);
+  for (const r of rs) for (const c of r.corners) assert.ok(Math.abs(c[0]) <= 5.4 + 1e-9, `${r.key} ${c}`);
+  assert.ok(rs.find((r) => r.key === 'lab-s2-pnr-blitz')!.h > rs.find((r) => r.key === 'lab-s2-pnr-drop')!.h);
+  const r = rs[1]; assert.ok(Math.abs(Math.hypot(r.corners[1][0] - r.corners[0][0], r.corners[1][1] - r.corners[0][1]) - r.w) < 1e-9);
+});
+/** the cover jobs of tools/lab/exp11/make_jobs.py (kept identical: id, window, players, camera base) */
+const COVERS: [string, number, number, {pitch: number; yaw: number; fov: number}, string[]][] = JSON.parse(fs.readFileSync(path.join(here, '..', '..', '..', '..', 'tools', 'lab', 'exp11', 'covers.json'), 'utf8'))
+  .map((c: {playId: string; t0: number; t1: number; cover: {pitch: number; yaw: number; fov: number}; players: string[]}) => [c.playId, c.t0, c.t1, c.cover, c.players]);
+test('v33 chrono: fewer ghosts (<= CH.maxGhostsV33 per player), still >= 1.2 m apart, alpha33 ramps inside [aOld33, aNew33]', () => {
+  assert.equal(COVERS.length, 3);
+  for (const [id, t0, t1, , players] of COVERS) {
+    const p = load(id), pl = chronoPlan(p, t0, t1, {maxGhosts: CH.maxGhostsV33, players});
+    assert.ok(pl.ghosts.length >= 4, `${id} ghosts ${pl.ghosts.length}`);
+    for (const k of pl.players) assert.ok(pl.ghosts.filter((g) => g.id === k).length <= CH.maxGhostsV33);
+    assert.ok(minGhostGap(p, pl) >= CH.minGap, `${id} gap`);
+    for (const g of pl.ghosts) { const a = alpha33(g.alpha); assert.ok(a >= CH.aOld33 - 1e-9 && a <= CH.aNew33 + 1e-9); }
+  }
+  assert.equal(alpha33(CH.aOld), CH.aOld33); assert.equal(alpha33(CH.aNew), CH.aNew33);
+  // default plan unchanged (wave-2 stills reproduce)
+  assert.equal(chronoPlan(load('spain-d-drop'), 0.4, 2.6).ghosts.length, chronoPlan(load('spain-d-drop'), 0.4, 2.6, {maxGhosts: CH.maxGhosts}).ghosts.length);
+});
+test('cover mode: every ghost, bead, the ball and every live player inside the content zone; title zone (top 720 px) EMPTY; frame filled', () => {
+  for (const [id, t0, t1, base, players] of COVERS) {
+    const p = load(id), pl = chronoPlan(p, t0, t1, {maxGhosts: CH.maxGhostsV33, players});
+    const pts = chronoPoints(p, pl);
+    const {orbit, bbox} = fitOrbit(pts, base, COVER.content);
+    const cam = toCam(orbit);
+    assert.equal(overshoot(cam, pts, COVER.content), 0, `${id} content overshoot`);
+    for (const q of pts) assert.ok(project(cam, q).y > COVER.title.y1, `${id} point in title zone`);
+    const fill = Math.max((bbox.x1 - bbox.x0) / (COVER.content.x1 - COVER.content.x0), (bbox.y1 - bbox.y0) / (COVER.content.y1 - COVER.content.y0));
+    assert.ok(fill > 0.85, `${id} fill ${fill.toFixed(2)}`);
+    assert.deepEqual(fitOrbit(pts, base, COVER.content).orbit, orbit, 'deterministic');
+  }
 });
 
 console.log(`# ${n} tests passed`);

@@ -33,6 +33,7 @@ import type {ChronoPlan} from './chrono.ts';
 import {chronoPlan} from './chrono.ts';
 import type {Tree} from './dtree.ts';
 import {along, buildTree, labelAnchors, revealAt} from './dtree.ts';
+import {treeCamFit} from './frame33.ts';
 
 export const CX = {gold: '#E8C25A', deepGold: '#C9A24D', white: '#FFFFFF', navy: '#0B1C3D', ball: '#E0772E', ghostO: '#FFF4D6', ghostX: '#8FA6D6'};
 const clamp = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -251,7 +252,8 @@ export type Exp11Props = {mode: Exp11Mode; play: Play;
   /** tree mode: every branch-engine variant (play = the chosen one) */ variants?: Play[];
   t0: number; t1: number; rate: number;
   /** seconds of build-up (grow 0 -> 1) at t0 before the play runs */ hold?: number;
-  cams: CamKey3[]; fly?: boolean; chronoT?: [number, number]; chronoPlayers?: string[]; build?: boolean;
+  cams: CamKey3[];
+  /** tree mode: true = FIXED chase (wave 3 treeCamFit: whole tree in the safe area every frame); 'legacy' = wave-2 chase */ fly?: boolean | 'legacy'; chronoT?: [number, number]; chronoPlayers?: string[]; build?: boolean;
   surface?: boolean; tag?: string; caption?: string; legend?: string};
 export const exp11Frames = (p: {t0: number; t1: number; rate: number; hold?: number}, fps = 30) =>
   (p.rate > 0 ? Math.max(1, Math.ceil((((p.t1 - p.t0) / p.rate) + (p.hold ?? 0)) * fps) + 1) : 1);
@@ -268,7 +270,7 @@ export const Exp11Lab: React.FC<Exp11Props> = (p) => {
   const plan = useMemo(() => (p.mode === 'chrono' && !p.build ? chronoPlan(p.play, p.chronoT?.[0] ?? p.t0, p.chronoT?.[1] ?? p.t1, {players: p.chronoPlayers}) : null), [p.mode, p.play, p.chronoT, p.chronoPlayers, p.build, p.t0, p.t1]);
   if (!logo) return null;
   let cam = camera3At(p.play, p.cams, pt, pt);
-  if (tree && p.fly) cam = treeCam(tree, p.play.id, pt, cam);
+  if (tree && p.fly) cam = p.fly === 'legacy' ? treeCam(tree, p.play.id, pt, cam) : treeCamFit(tree, p.play.id, pt, cam, undefined, width, height);
   const yaw = (Math.atan2(-(cam.pos[0] - cam.target[0]), cam.pos[1] - cam.target[1]) * 180) / Math.PI;
   const cplan = p.mode === 'chrono' ? plan ?? chronoPlan(p.play, p.chronoT?.[0] ?? p.t0, p.chronoT?.[1] ?? p.t1, {players: p.chronoPlayers, upTo: pt}) : null;
   return (

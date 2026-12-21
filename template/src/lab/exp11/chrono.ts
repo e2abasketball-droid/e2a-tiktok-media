@@ -16,6 +16,9 @@ export const CH = {
   maxBeads: 14,      // ball
   minTravel: 1.5,    // m a player must travel in the window to be a "key player"
   aOld: 0.22, aNew: 0.62, // ghost opacity: oldest -> newest
+  sepAny: 0.77,      // m wave 3: minimum distance of a ghost to ANY other ghost of the same player and to the live body
+  maxGhostsV33: 5,   // wave 3 (chrono33): v33 skinned ghosts per player (cost: one skinned instance + depth pre-pass each)
+  aOld33: 0.3, aNew33: 0.72, // v33 ghost opacity: lit kit materials read at higher alpha without hiding the floor
 };
 
 /** positions of a path f(t) on [t0, t1] at CH.dt (inclusive ends) */
@@ -80,13 +83,23 @@ const ramp = (k: number, n: number) => (n <= 1 ? CH.aNew : CH.aOld + ((CH.aNew -
 
 /** the whole time-slice of [t0, t1]. `upTo` (build-up animation, default t1): only ghosts/beads at or before upTo are
  *  returned, so the stroboscope "draws itself" as the action plays. The live body (t == upTo) is never ghosted. */
-export const chronoPlan = (play: Play, t0: number, t1: number, opts: {players?: string[]; upTo?: number} = {}): ChronoPlan => {
+/** `maxGhosts` (default CH.maxGhosts): fewer ghosts per player (the v33 ghosts are full skinned meshes: CH.maxGhostsV33) */
+export const chronoPlan = (play: Play, t0: number, t1: number, opts: {players?: string[]; upTo?: number; maxGhosts?: number} = {}): ChronoPlan => {
   const ids = opts.players ?? keyPlayers(play, t0, t1);
   const upTo = opts.upTo ?? t1;
   const ghosts: Ghost[] = [];
   for (const id of ids) {
-    const ts = strobeTimes((t) => { const p = sample(play, t).players[id].pos; return [p[0], p[1], 0]; }, t0, t1, CH.minGap * 2.2, CH.maxGhosts, true);
-    ts.forEach((t, k) => { if (t < upTo - 0.12) ghosts.push({id, t, alpha: ramp(k, ts.length), order: k}); });
+    const ts = strobeTimes((t) => { const p = sample(play, t).players[id].pos; return [p[0], p[1], 0]; }, t0, t1, CH.minGap * 2.2, opts.maxGhosts ?? CH.maxGhosts, true);
+    // wave 3: a path that comes BACK (closeout and recover, cut and replace) puts two ghosts on the same spot even when
+    // evenly spaced in arc length: keep a ghost only if it is >= CH.sepAny from every kept ghost and from the live body
+    const live = sample(play, Math.min(upTo, t1)).players[id].pos;
+    const kept: number[][] = [];
+    ts.forEach((t, k) => {
+      if (t >= upTo - 0.12) return;
+      const q = sample(play, t).players[id].pos;
+      if (Math.hypot(q[0] - live[0], q[1] - live[1]) < CH.sepAny || kept.some((o) => Math.hypot(q[0] - o[0], q[1] - o[1]) < CH.sepAny)) return;
+      kept.push(q); ghosts.push({id, t, alpha: ramp(k, ts.length), order: k});
+    });
   }
   const bt = strobeTimes((t) => sample(play, t).ball.pos as V3, t0, t1, CH.ballGap, CH.maxBeads);
   const beads = bt.map((t, k) => ({t, p: sample(play, t).ball.pos as V3, alpha: ramp(k, bt.length)})).filter((b) => b.t < upTo - 0.05);
@@ -102,4 +115,10 @@ export const minGhostGap = (play: Play, plan: ChronoPlan): number => {
     for (let i = 1; i < g.length; i++) m = Math.min(m, Math.hypot(g[i][0] - g[i - 1][0], g[i][1] - g[i - 1][1]));
   }
   return m;
+};
+
+/** v33 ghost opacity: the same oldest->newest ramp re-mapped to [CH.aOld33, CH.aNew33] */
+export const alpha33 = (a: number) => {
+  const u = CH.aNew > CH.aOld ? Math.max(0, Math.min(1, (a - CH.aOld) / (CH.aNew - CH.aOld))) : 1;
+  return Math.round((CH.aOld33 + (CH.aNew33 - CH.aOld33) * u) * 1000) / 1000;
 };
