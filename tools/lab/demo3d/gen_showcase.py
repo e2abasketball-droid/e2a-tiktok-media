@@ -43,6 +43,7 @@ GUESS, KICK, CATCH, SHOT, SHOT_IN = 2.429, 2.979, 3.904, 4.404, 5.474
 OV_T1, OV_DUR = 4.0, 5.95          # overhead: play 0 -> 4.0 over 5.95 s (0.672x), cut on the catch-and-shoot gather (release - 0.4 s)
 HOOK_END = 4.0                     # beat change (split, same camera): hook, drive 2v1 + the guess | open space + kick-out
 OBL_P0, OBL_P1, OBL_DUR = 2.2, 5.6, 4.4   # oblique replay of the guess -> make (0.773x)
+HOOK_PRE = -0.6                    # hook title already fully on at frame 0 (anchor before the clip start; retention)
 CLOSE_DUR = 1.9                    # closing question on the frozen guess frame (elevated camera)
 
 SPACE = {'layers': ['space'], 'look': {'space': 'D'}, 'scale': 1.3, 'xfade': 0.4}
@@ -83,7 +84,7 @@ def build(look2=False):
                   'ov3': [{'type': 'marker', 'player': 'X3', 'team': 'defense', 'from': round(t_help + 0.3, 3), 'to': round(t_guess - 0.25, 3)},
                           {'type': 'marker', 'player': 'X3', 'team': 'defense', 'color': RED, 'ripple': False,
                            'from': round(t_guess - 0.25, 3), 'to': HOOK_END}],
-                  'screen': [{'type': 'title', 'lines': ['ONE GUESS.', 'OPEN THREE.'], 'gold': [1], 'from': 0.0, 'to': HOOK_END - 0.1,
+                  'screen': [{'type': 'title', 'lines': ['ONE GUESS.', 'OPEN THREE.'], 'gold': [1], 'from': HOOK_PRE, 'to': HOOK_END - 0.1,
                               'y': 252, 'size': 96},
                              {'type': 'pin', 'player': 'X3', 'text': 'GUESSES', 'tone': 'tagRed', 'from': round(t_guess - 0.1, 3),
                               'to': HOOK_END - 0.05, 'size': 40}]})
@@ -108,7 +109,7 @@ def build(look2=False):
                           {'type': 'passLane', 'src': 'O2', 'dst': 'O3', 'color': WHITE, 'dstAt': CATCH,
                            'from': round(t_rel2 - 0.05, 3), 'to': round(t_catch2 + 0.1, 3)},
                           {'type': 'marker', 'player': 'O3', 'team': 'attack', 'from': round(t_catch2 + 0.15, 3), 'to': round(t_in2 + 0.3, 3)}],
-                  'screen': [{'type': 'title', 'lines': ['TOO EARLY.'], 'gold': [], 'from': 0.15, 'to': round(t_rel2 + 0.4, 3), 'y': 252, 'size': 92},
+                  'screen': [{'type': 'title', 'lines': ['TOO EARLY.'], 'gold': [], 'from': 0.15, 'to': round(t_rel2 + 0.4, 3), 'y': 1310, 'size': 92},
                              {'type': 'pin', 'player': 'O3', 'text': 'OPEN', 'tone': 'white', 'from': round(t_catch2 + 0.2, 3),
                               'to': round(t_catch2 + 1.0, 3), 'size': 40},
                              {'type': 'chip', 'text': 'THREE.', 'tone': 'gold', 'align': 'left', 'size': 64,
@@ -138,7 +139,7 @@ def build(look2=False):
     meta = {'play': PLAY, 'dur': dur, 'frames': round(dur * 30), 'look2': look2,
             'shots': [{'id': s['id'], 'at': s['at'], 'remap': s['remap'], 'vis3': (s.get('vis3') or {}).get('layers'),
                        'yaw': s['camera'][0]['rig']['yaw'], 'pitch': s['camera'][0]['rig']['pitch']} for s in shots],
-            'planner_checks': plan['checks'], 'planner_chosen': ov.get('chosen'), 'oblique_chosen': obl['chosen'],
+            'planner_checks': plan['checks'], 'overhead_chosen': ov.get('chosen'), 'oblique_chosen': obl['chosen'],
             'oblique_report': obl['report']}
     return {'episode': ep}, meta
 
