@@ -1,0 +1,197 @@
+{
+  "note": "Fragment sources: first/last sentence of each self-contained idea in the CURRENT master (20 Dec versions). Titles = the master's own chapter wording. Levels come from docs/e2a-learn/academy/academy.json (academy agent, branch v005/academy, first version 21 Dec).",
+  "fragments": [
+    {
+      "id": "F01-read-your-defender",
+      "episode": "E2AL-015",
+      "lesson": "The Art of Off-Ball Movement",
+      "cut": true,
+      "first": "Before you move, read three things",
+      "last": "Your defender tells you which one.",
+      "title": "Read your defender first",
+      "idea": "Denial -> backdoor, straight up -> V-cut, sag -> stay wide: the defender decides the cut.",
+      "cta": [
+        "Develop your Basketball IQ.",
+        "Go deeper with E2A Learn."
+      ],
+      "level": "L1",
+      "module": "M1-2"
+    },
+    {
+      "id": "F02-backdoor-cut",
+      "episode": "E2AL-015",
+      "lesson": "The Art of Off-Ball Movement",
+      "cut": true,
+      "first": "The backdoor cut.",
+      "last": "Spacing keeps the lane open for the cut.",
+      "title": "The backdoor cut",
+      "idea": "Answer to denial: step up, plant, cut behind; bounce pass away from the defender; needs an empty paint.",
+      "cta": [
+        "Understand the game.",
+        "The full lesson is in E2A Learn."
+      ],
+      "level": "L1",
+      "module": "M1-2"
+    },
+    {
+      "id": "F03-baseline-cut",
+      "episode": "E2AL-015",
+      "lesson": "The Art of Off-Ball Movement",
+      "cut": false,
+      "first": "Baseline cuts.",
+      "last": "Too early, and the help is still there.",
+      "title": "The weak-side baseline cut",
+      "idea": "Middle drive -> corner defender steps up -> cut behind him, wing refills the corner; timing.",
+      "cta": [
+        "Develop your Basketball IQ.",
+        "Go deeper with E2A Learn."
+      ],
+      "level": "L1",
+      "module": "M1-2"
+    },
+    {
+      "id": "F04-read-before-the-catch",
+      "episode": "E2AL-020",
+      "lesson": "Attacking Defensive Closeouts",
+      "cut": true,
+      "first": "So the decision starts before the catch.",
+      "last": "Feet set, knees bent, hands ready, eyes on the defender.",
+      "title": "Read the closeout before the catch",
+      "idea": "Far and late: shoot. Fast and out of control: drive. Under control: attack the side he gives you.",
+      "cta": [
+        "Make better decisions.",
+        "Go deeper with E2A Learn."
+      ],
+      "level": "L2",
+      "module": "M2-1"
+    },
+    {
+      "id": "F05-flying-closeout",
+      "episode": "E2AL-020",
+      "lesson": "Attacking Defensive Closeouts",
+      "cut": false,
+      "first": "Example two.",
+      "last": "Not around him, and not into him.",
+      "title": "Beat the flying closeout",
+      "idea": "A defender running too fast cannot stop: drive past his shoulder / opposite his momentum.",
+      "cta": [
+        "Develop your Basketball IQ.",
+        "Go deeper with E2A Learn."
+      ],
+      "level": "L2",
+      "module": "M2-1"
+    },
+    {
+      "id": "F06-drive-creates-help",
+      "episode": "E2AL-020",
+      "lesson": "Attacking Defensive Closeouts",
+      "cut": true,
+      "first": "Example three.",
+      "last": "and the pass created the shot.",
+      "title": "The drive creates the help",
+      "idea": "Controlled closeout shows baseline into help: drive anyway, make the helper commit, kick to the corner.",
+      "cta": [
+        "Make better decisions.",
+        "Go deeper with E2A Learn."
+      ],
+      "level": "L2",
+      "module": "M2-1"
+    },
+    {
+      "id": "F07-ball-you-man",
+      "episode": "E2AL-009",
+      "lesson": "Help Defense & Defensive Rotations",
+      "cut": false,
+      "first": "Off the ball, see three things.",
+      "last": "Watch the driving lanes, not only the dribble.",
+      "title": "Ball, you, man",
+      "idea": "Off-ball defensive position: closer to the ball than your man, between him and the basket, pointing both.",
+      "cta": [
+        "Understand the game.",
+        "Go deeper with E2A Learn."
+      ],
+      "level": "L1",
+      "module": "M1-4"
+    },
+    {
+      "id": "F08-stunt-or-full-help",
+      "episode": "E2AL-009",
+      "lesson": "Help Defense & Defensive Rotations",
+      "cut": true,
+      "first": "The ball handler beats his defender.",
+      "last": "An open three.",
+      "title": "Stunt or full help?",
+      "idea": "Nearest defender stunts and recovers; the low man gives the full help before the restricted area; leaving the closest pass early = open three.",
+      "cta": [
+        "Develop your Basketball IQ.",
+        "Go deeper with E2A Learn."
+      ],
+      "level": "L1",
+      "module": "M1-4"
+    },
+    {
+      "id": "F09-box-out-sequence",
+      "episode": "E2AL-052",
+      "lesson": "Defensive Rebounding and Box-Out Principles",
+      "cut": true,
+      "first": "The box-out is a sequence.",
+      "last": "hands free for the ball.",
+      "title": "The box-out is a sequence",
+      "idea": "Locate, contact, hold, pursue; what is legal and what is a foul (holding / pushing).",
+      "cta": [
+        "Understand the game.",
+        "Go deeper with E2A Learn."
+      ],
+      "level": "L1",
+      "module": "M1-4"
+    },
+    {
+      "id": "F10-reading-denial",
+      "episode": "E2AL-017",
+      "lesson": "The Read and React Offense",
+      "cut": false,
+      "first": "Reading defensive denial.",
+      "last": "Denial becomes a layup.",
+      "title": "Denial becomes a layup",
+      "idea": "Read the overplay, take him up, cut behind; passer reads the cut; the corner stays deep so his defender cannot help.",
+      "cta": [
+        "Make better decisions.",
+        "Go deeper with E2A Learn."
+      ],
+      "level": "L1",
+      "module": "M1-3"
+    },
+    {
+      "id": "F11-five-out-spacing",
+      "episode": "E2AL-017",
+      "lesson": "The Read and React Offense",
+      "cut": false,
+      "first": "Everything starts with correct spacing.",
+      "last": "Good spacing makes every help defender travel further.",
+      "title": "Everything starts with spacing",
+      "idea": "Five-out: 4-5 m apart, empty paint, spacing moves with the ball.",
+      "cta": [
+        "Understand the game.",
+        "Go deeper with E2A Learn."
+      ],
+      "level": "L1",
+      "module": "M1-3"
+    },
+    {
+      "id": "F12-drop-coverage",
+      "episode": "E2AL-004",
+      "lesson": "Pick and Roll Defensive Coverages",
+      "cut": false,
+      "first": "Drop coverage.",
+      "last": "and if the screener pops, the big is too deep to close out.",
+      "title": "What drop coverage gives up",
+      "idea": "Drop protects the rim and limits the roll, but gives up the pull-up, the floater and the pop.",
+      "cta": [
+        "Develop your Basketball IQ.",
+        "Go deeper with E2A Learn."
+      ],
+      "level": "L2",
+      "module": "M2-4"
+    }
+  ]
+}

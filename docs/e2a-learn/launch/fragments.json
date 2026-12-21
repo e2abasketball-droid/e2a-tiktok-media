@@ -1,0 +1,379 @@
+{
+  "schema": "e2a.learn.launch.fragments/v1",
+  "note": "Fragment sources: first/last sentence of each self-contained idea in the CURRENT master (20 Dec versions). Titles = the master's own chapter wording. Levels come from docs/e2a-learn/academy/academy.json (academy agent, branch v005/academy, first version 21 Dec).",
+  "fragments": [
+    {
+      "id": "F01-read-your-defender",
+      "episode": "E2AL-015",
+      "lesson": "The Art of Off-Ball Movement",
+      "cut": true,
+      "first": "Before you move, read three things",
+      "last": "Your defender tells you which one.",
+      "title": "Read your defender first",
+      "idea": "Denial -> backdoor, straight up -> V-cut, sag -> stay wide: the defender decides the cut.",
+      "cta": [
+        "Develop your Basketball IQ.",
+        "Go deeper with E2A Learn."
+      ],
+      "level": "L1",
+      "module": "M1-2",
+      "in": 27.442,
+      "out": 62.762,
+      "duration_s": 35.32,
+      "chapters": [
+        2
+      ],
+      "first_word_s": 27.842,
+      "last_word_end_s": 62.262,
+      "gap_before_s": 2.72,
+      "gap_after_s": 2.92,
+      "words": 65,
+      "narration": "Before you move, read three things: your defender, the pressure, and the ball. He denies, with a hand in the passing lane. Go behind him: backdoor. He plays you straight up. Walk him in, and come back out: a V-cut. He sags off toward the paint. Stay wide. The catch is already there. Same player, same spot, three decisions. Your defender tells you which one.",
+      "props": "/tmp/learnreg/props_latest/015.json",
+      "ends_on_sentence": true,
+      "duration_ok": true
+    },
+    {
+      "id": "F02-backdoor-cut",
+      "episode": "E2AL-015",
+      "lesson": "The Art of Off-Ball Movement",
+      "cut": true,
+      "first": "The backdoor cut.",
+      "last": "Spacing keeps the lane open for the cut.",
+      "title": "The backdoor cut",
+      "idea": "Answer to denial: step up, plant, cut behind; bounce pass away from the defender; needs an empty paint.",
+      "cta": [
+        "Understand the game.",
+        "The full lesson is in E2A Learn."
+      ],
+      "level": "L1",
+      "module": "M1-2",
+      "in": 94.742,
+      "out": 121.721,
+      "duration_s": 26.98,
+      "chapters": [
+        4
+      ],
+      "first_word_s": 95.142,
+      "last_word_end_s": 121.221,
+      "gap_before_s": 2.88,
+      "gap_after_s": 3.09,
+      "words": 60,
+      "narration": "The backdoor cut. The answer to denial. Your defender jumps into the passing lane. Take a step up, so he commits. Then plant, and cut hard behind him, to the rim. The passer reads the same denial: a bounce pass, away from the defender. It only works if the paint is empty. Spacing keeps the lane open for the cut.",
+      "props": "/tmp/learnreg/props_latest/015.json",
+      "ends_on_sentence": true,
+      "duration_ok": true
+    },
+    {
+      "id": "F03-baseline-cut",
+      "episode": "E2AL-015",
+      "lesson": "The Art of Off-Ball Movement",
+      "cut": false,
+      "first": "Baseline cuts.",
+      "last": "Too early, and the help is still there.",
+      "title": "The weak-side baseline cut",
+      "idea": "Middle drive -> corner defender steps up -> cut behind him, wing refills the corner; timing.",
+      "cta": [
+        "Develop your Basketball IQ.",
+        "Go deeper with E2A Learn."
+      ],
+      "level": "L1",
+      "module": "M1-2",
+      "in": 173.762,
+      "out": 197.838,
+      "duration_s": 24.08,
+      "chapters": [
+        7
+      ],
+      "first_word_s": 174.162,
+      "last_word_end_s": 197.338,
+      "gap_before_s": 3.08,
+      "gap_after_s": 3.231,
+      "words": 57,
+      "narration": "Baseline cuts. The weak-side corner is the hardest player to guard. When the drive goes middle, his defender steps up to stop it. That is the moment. Cut along the baseline, behind his back, and the wing drops to fill the corner. Arrive when the driver can see you. Too early, and the help is still there.",
+      "props": "/tmp/learnreg/props_latest/015.json",
+      "ends_on_sentence": true,
+      "duration_ok": true
+    },
+    {
+      "id": "F04-read-before-the-catch",
+      "episode": "E2AL-020",
+      "lesson": "Attacking Defensive Closeouts",
+      "cut": true,
+      "first": "So the decision starts before the catch.",
+      "last": "Feet set, knees bent, hands ready, eyes on the defender.",
+      "title": "Read the closeout before the catch",
+      "idea": "Far and late: shoot. Fast and out of control: drive. Under control: attack the side he gives you.",
+      "cta": [
+        "Make better decisions.",
+        "Go deeper with E2A Learn."
+      ],
+      "level": "L2",
+      "module": "M2-1",
+      "in": 61.83,
+      "out": 87.007,
+      "duration_s": 25.18,
+      "chapters": [
+        3
+      ],
+      "first_word_s": 62.23,
+      "last_word_end_s": 86.507,
+      "gap_before_s": 3.36,
+      "gap_after_s": 3.133,
+      "words": 66,
+      "narration": "So the decision starts before the catch. While the pass is in the air, look at your defender. How far is he? How fast is he coming? Where are his hands, and where are his feet? Far and late: shoot. Fast and out of control: drive. Under control: attack the side he gives you. Catch ready. Feet set, knees bent, hands ready, eyes on the defender.",
+      "props": "/tmp/learnreg/props_latest/020.json",
+      "ends_on_sentence": true,
+      "duration_ok": true
+    },
+    {
+      "id": "F05-flying-closeout",
+      "episode": "E2AL-020",
+      "lesson": "Attacking Defensive Closeouts",
+      "cut": false,
+      "first": "Example two.",
+      "last": "Not around him, and not into him.",
+      "title": "Beat the flying closeout",
+      "idea": "A defender running too fast cannot stop: drive past his shoulder / opposite his momentum.",
+      "cta": [
+        "Develop your Basketball IQ.",
+        "Go deeper with E2A Learn."
+      ],
+      "level": "L2",
+      "module": "M2-1",
+      "in": 114.23,
+      "out": 148.701,
+      "duration_s": 34.47,
+      "chapters": [
+        5,
+        6
+      ],
+      "first_word_s": 114.63,
+      "last_word_end_s": 148.201,
+      "gap_before_s": 3.539,
+      "gap_after_s": 3.229,
+      "words": 83,
+      "narration": "Example two. This time the defender flies out to take away the shot. He is running too fast to stop. High hands, weight forward. Catch, and drive past his shoulder, into the space he just left. The help arrives late. Finish at the rim. Watch his momentum. He is running toward the sideline, and he cannot change direction. Attack the opposite way, past his hip, before he can plant his feet. Drive close to his body. Not around him, and not into him.",
+      "props": "/tmp/learnreg/props_latest/020.json",
+      "ends_on_sentence": true,
+      "duration_ok": true
+    },
+    {
+      "id": "F06-drive-creates-help",
+      "episode": "E2AL-020",
+      "lesson": "Attacking Defensive Closeouts",
+      "cut": true,
+      "first": "Example three.",
+      "last": "and the pass created the shot.",
+      "title": "The drive creates the help",
+      "idea": "Controlled closeout shows baseline into help: drive anyway, make the helper commit, kick to the corner.",
+      "cta": [
+        "Make better decisions.",
+        "Go deeper with E2A Learn."
+      ],
+      "level": "L2",
+      "module": "M2-1",
+      "in": 171.6,
+      "out": 194.913,
+      "duration_s": 23.31,
+      "chapters": [
+        8
+      ],
+      "first_word_s": 172.0,
+      "last_word_end_s": 194.413,
+      "gap_before_s": 3.157,
+      "gap_after_s": 3.432,
+      "words": 60,
+      "narration": "Example three. The defender closes out under control, and takes away the middle. He shows you the baseline, but the help is waiting there. See the helper, and drive anyway. Make him commit to the ball. His man in the corner stays open. Pass to the corner. Open three. The drive created the help, and the pass created the shot.",
+      "props": "/tmp/learnreg/props_latest/020.json",
+      "ends_on_sentence": true,
+      "duration_ok": true
+    },
+    {
+      "id": "F07-ball-you-man",
+      "episode": "E2AL-009",
+      "lesson": "Help Defense & Defensive Rotations",
+      "cut": false,
+      "first": "Off the ball, see three things.",
+      "last": "Watch the driving lanes, not only the dribble.",
+      "title": "Ball, you, man",
+      "idea": "Off-ball defensive position: closer to the ball than your man, between him and the basket, pointing both.",
+      "cta": [
+        "Understand the game.",
+        "Go deeper with E2A Learn."
+      ],
+      "level": "L1",
+      "module": "M1-4",
+      "in": 37.34,
+      "out": 58.109,
+      "duration_s": 20.77,
+      "chapters": [
+        2
+      ],
+      "first_word_s": 37.74,
+      "last_word_end_s": 57.609,
+      "gap_before_s": 2.831,
+      "gap_after_s": 2.551,
+      "words": 54,
+      "narration": "Off the ball, see three things. Your man. The ball. The basket. Ball, you, man. Closer to the ball than your man, between him and the basket. One hand points at the ball, one at your man. See both, and you can help and still recover. Watch the driving lanes, not only the dribble.",
+      "props": "/tmp/learnreg/props_latest/009.json",
+      "ends_on_sentence": true,
+      "duration_ok": true
+    },
+    {
+      "id": "F08-stunt-or-full-help",
+      "episode": "E2AL-009",
+      "lesson": "Help Defense & Defensive Rotations",
+      "cut": true,
+      "first": "The ball handler beats his defender.",
+      "last": "An open three.",
+      "title": "Stunt or full help?",
+      "idea": "Nearest defender stunts and recovers; the low man gives the full help before the restricted area; leaving the closest pass early = open three.",
+      "cta": [
+        "Develop your Basketball IQ.",
+        "Go deeper with E2A Learn."
+      ],
+      "level": "L1",
+      "module": "M1-4",
+      "in": 94.36,
+      "out": 128.72,
+      "duration_s": 34.36,
+      "chapters": [
+        4
+      ],
+      "first_word_s": 94.76,
+      "last_word_end_s": 128.22,
+      "gap_before_s": 3.143,
+      "gap_after_s": 1.28,
+      "words": 91,
+      "narration": "The ball handler beats his defender. Two defenders react: the nearest defender, and the low man. The nearest defender stunts: one quick step in, then straight back. The driver hesitates, and his defender recovers. A stunt is not a full help. When the drive keeps coming, the low man gives the full help, and stops the ball before the restricted area. The stunting defender is already back on the closest pass. The others get ready to rotate. Leave the closest pass too early, and the pass beats you. An open three.",
+      "props": "/tmp/learnreg/props_latest/009.json",
+      "ends_on_sentence": true,
+      "duration_ok": true
+    },
+    {
+      "id": "F09-box-out-sequence",
+      "episode": "E2AL-052",
+      "lesson": "Defensive Rebounding and Box-Out Principles",
+      "cut": true,
+      "first": "The box-out is a sequence.",
+      "last": "hands free for the ball.",
+      "title": "The box-out is a sequence",
+      "idea": "Locate, contact, hold, pursue; what is legal and what is a foul (holding / pushing).",
+      "cta": [
+        "Understand the game.",
+        "Go deeper with E2A Learn."
+      ],
+      "level": "L1",
+      "module": "M1-4",
+      "in": 62.422,
+      "out": 98.968,
+      "duration_s": 36.55,
+      "chapters": [
+        3
+      ],
+      "first_word_s": 62.822,
+      "last_word_end_s": 98.468,
+      "gap_before_s": 1.116,
+      "gap_after_s": 1.234,
+      "words": 74,
+      "narration": "The box-out is a sequence. Locate your opponent. See him, step toward him. Make contact with your back and forearm, legally, inside your cylinder. Wide base, low hips, arms up. Hold the space. Then release, and pursue the ball. Boxing out does not allow holding, pushing, or displacing an opponent. Wrong: hands grab the jersey. Or arms push him out of the way. Foul. Right: body contact, feet moving, hands free for the ball.",
+      "props": "/tmp/learnreg/props_latest/052.json",
+      "ends_on_sentence": true,
+      "duration_ok": true
+    },
+    {
+      "id": "F10-reading-denial",
+      "episode": "E2AL-017",
+      "lesson": "The Read and React Offense",
+      "cut": false,
+      "first": "Reading defensive denial.",
+      "last": "Denial becomes a layup.",
+      "title": "Denial becomes a layup",
+      "idea": "Read the overplay, take him up, cut behind; passer reads the cut; the corner stays deep so his defender cannot help.",
+      "cta": [
+        "Make better decisions.",
+        "Go deeper with E2A Learn."
+      ],
+      "level": "L1",
+      "module": "M1-3",
+      "in": 172.902,
+      "out": 200.102,
+      "duration_s": 27.2,
+      "chapters": [
+        6
+      ],
+      "first_word_s": 173.302,
+      "last_word_end_s": 199.602,
+      "gap_before_s": 2.413,
+      "gap_after_s": 2.52,
+      "words": 58,
+      "narration": "Reading defensive denial. The defender overplays the passing lane, his hand in the line. Do not fight for the ball. Take him one step up, then cut hard behind him to the basket. The passer reads the cut. A bounce pass, away from the defender. The corner stays deep, so his defender cannot help. Denial becomes a layup.",
+      "props": "/tmp/learnreg/props_latest/017.json",
+      "ends_on_sentence": true,
+      "duration_ok": true
+    },
+    {
+      "id": "F11-five-out-spacing",
+      "episode": "E2AL-017",
+      "lesson": "The Read and React Offense",
+      "cut": false,
+      "first": "Everything starts with correct spacing.",
+      "last": "Good spacing makes every help defender travel further.",
+      "title": "Everything starts with spacing",
+      "idea": "Five-out: 4-5 m apart, empty paint, spacing moves with the ball.",
+      "cta": [
+        "Understand the game.",
+        "Go deeper with E2A Learn."
+      ],
+      "level": "L1",
+      "module": "M1-3",
+      "in": 87.888,
+      "out": 113.587,
+      "duration_s": 25.7,
+      "chapters": [
+        3
+      ],
+      "first_word_s": 88.288,
+      "last_word_end_s": 113.087,
+      "gap_before_s": 2.926,
+      "gap_after_s": 2.435,
+      "words": 56,
+      "narration": "Everything starts with correct spacing. Five players on the perimeter, four to five meters apart. Two wings, two corners, and the ball at the top. The paint stays empty, for drives and cuts. When the ball moves, the spacing moves with it. Each player keeps a passing line. Good spacing makes every help defender travel further.",
+      "props": "/tmp/learnreg/props_latest/017.json",
+      "ends_on_sentence": true,
+      "duration_ok": true
+    },
+    {
+      "id": "F12-drop-coverage",
+      "episode": "E2AL-004",
+      "lesson": "Pick and Roll Defensive Coverages",
+      "cut": false,
+      "first": "Drop coverage.",
+      "last": "and if the screener pops, the big is too deep to close out.",
+      "title": "What drop coverage gives up",
+      "idea": "Drop protects the rim and limits the roll, but gives up the pull-up, the floater and the pop.",
+      "cta": [
+        "Develop your Basketball IQ.",
+        "Go deeper with E2A Learn."
+      ],
+      "level": "L2",
+      "module": "M2-4",
+      "in": 50.233,
+      "out": 88.023,
+      "duration_s": 37.79,
+      "chapters": [
+        2
+      ],
+      "first_word_s": 50.263,
+      "last_word_end_s": 87.523,
+      "gap_before_s": 0.08,
+      "gap_after_s": 2.085,
+      "words": 91,
+      "narration": "Drop coverage. The screener's defender stays below the screen. The ball handler's defender fights over the top, and chases from behind. The big plays two on two, between the ball and the roller, until his teammate recovers. The goal: protect the rim, limit the roll, keep the big near the paint. Here, the defense wins. The ball goes back out. But drop gives up space. A shooter pulls up in front of the big. Floaters live there too. And if the screener pops, the big is too deep to close out.",
+      "props": "/tmp/learnreg/props_latest/004.json",
+      "ends_on_sentence": true,
+      "duration_ok": true
+    }
+  ]
+}
