@@ -112,7 +112,8 @@ def lines_of(text, maxw=24):
     """group sentences into narration lines (each <= maxw words, except a single long sentence)"""
     out, cur = [], []
     for s in sentences(text):
-        if cur and len(' '.join(cur + [s]).split()) > maxw:
+        brk = s.startswith('Mistake ') or s in ('Two.', 'Three.')     # each mistake / picture starts its own line
+        if cur and (brk or len(' '.join(cur + [s]).split()) > maxw):
             out.append(' '.join(cur))
             cur = []
         cur.append(s)
@@ -141,8 +142,14 @@ def build(n):
     lines, first = [], []
     for k in range(1, 11):
         first.append(len(lines))
-        for ln in lines_of(' '.join(secs[str(k)].split())):
-            lines.append([f'tag:{TAG}', ln])
+        body = ' '.join(secs[str(k)].split())
+        parts = [body]
+        if k == 10 and 'Pause and decide.' in body:      # the answer is its own line, after a thinking pause
+            q, a = body.split('Pause and decide.', 1)
+            parts = [q + 'Pause and decide.', a.strip()]
+        for part in parts:
+            for ln in lines_of(part):
+                lines.append([f'tag:{TAG}', ln])
     title = re.search(r'^# E2AL-\S+\s*[—-]\s*(.+)$', t, re.M).group(1).strip()
     sj = {'id': f'E2AL-{n}', 'title': title,
           'note': (f'E2A Learn {n} (V005 wave 2, lessons2). Final script = {n}_FINAL.md (academy spec adapted to the picture). '
@@ -152,6 +159,25 @@ def build(n):
     d = os.path.join(EP, f'E2AL-{n}')
     os.makedirs(d, exist_ok=True)
     json.dump(sj, open(os.path.join(d, 'script.json'), 'w'), indent=1)
+    # draft teaching pauses (seconds after line k), same scale as E2AL-N02 voice-cfg.json: applied only where the real take
+    # has a measured silence (learn/tools/nlesson_voice.py); the placeholder timing uses them as they are
+    pauses = {}
+    for i in range(len(lines) - 1):
+        nxt_first = (i + 1) in first
+        sec = max(j for j, f0 in enumerate(first) if f0 <= i) + 1
+        p = 1.3 if nxt_first else 0.5
+        if sec == 7:
+            p = 1.6                                   # each mistake clip plays out
+        if sec == 8 and i == first[7]:
+            p = 3.0                                   # game speed: the possession plays without words
+        if sec == 10 and i == first[9]:
+            p = 3.0                                   # pause and decide
+        pauses[str(i)] = p
+    k = n.lower()
+    cfg = {'raw': f'v005-lessons2/{k}/take-raw.mp3', 'scribe': f'v005-lessons2/{k}/scribe-words.json', 'out': f'v005-lessons2/{k}/voice.wav',
+           'lead': 4.0, 'outro_gap': 1.6, 'tail': 3.2, 'pauses': pauses,
+           '_status': 'DRAFT pauses for the placeholder timing; the take does not exist (BLOCKED: voice credits)'}
+    json.dump(cfg, open(os.path.join(d, 'voice-cfg.json'), 'w'), indent=1)
     words = sum(len(l[1].split()) for l in lines)
     chars = sum(len(l[1]) for l in lines)
     print(n, len(lines), 'lines', words, 'words', chars, 'chars', 'first', first)

@@ -1,0 +1,99 @@
+{
+ "lesson": "E2AL-N05",
+ "plays": {
+  "e2al16-triple": {
+   "test_play": "15/15",
+   "test_play_fail": [],
+   "validate_man": "9/9",
+   "validate_man_fail": [],
+   "ballhandling": [],
+   "spacing": []
+  },
+  "learn-n05-poor": {
+   "test_play": "16/16",
+   "test_play_fail": [],
+   "validate_man": "9/9",
+   "validate_man_fail": [],
+   "ballhandling": [],
+   "spacing": []
+  },
+  "e2al20-ex1": {
+   "test_play": "16/16",
+   "test_play_fail": [],
+   "validate_man": "10/10",
+   "validate_man_fail": [],
+   "ballhandling": [],
+   "spacing": []
+  },
+  "e2al20-ex2": {
+   "test_play": "15/15",
+   "test_play_fail": [],
+   "validate_man": "10/10",
+   "validate_man_fail": [],
+   "ballhandling": [],
+   "spacing": []
+  },
+  "e2al20-ex4": {
+   "test_play": "19/19",
+   "test_play_fail": [],
+   "validate_man": "10/10",
+   "validate_man_fail": [],
+   "ballhandling": [],
+   "spacing": []
+  },
+  "learn-n05-travel": {
+   "test_play": "12/12",
+   "test_play_fail": [],
+   "validate_man": "9/9",
+   "validate_man_fail": [],
+   "ballhandling": [
+    "learn-n05-travel       TRAVEL  O1 1.05-5.2  0.58 m with the ball, no dribble, before the end (allowed 0.45 m)"
+   ],
+   "spacing": []
+  },
+  "e2al19-c10-pivot": {
+   "test_play": "18/18",
+   "test_play_fail": [],
+   "validate_man": "9/9",
+   "validate_man_fail": [],
+   "ballhandling": [],
+   "spacing": [
+    "e2al19-c10-pivot       CLOSE  O1-O3    5.3-5.85  1.27 m apart"
+   ]
+  },
+  "learn-n05-ex3-v005": {
+   "test_play": "14/14",
+   "test_play_fail": [],
+   "validate_man": "10/10",
+   "validate_man_fail": [],
+   "ballhandling": [],
+   "spacing": []
+  },
+  "learn-n05-fake-v005": {
+   "test_play": "14/14",
+   "test_play_fail": [],
+   "validate_man": "10/10",
+   "validate_man_fail": [],
+   "ballhandling": [],
+   "spacing": []
+  }
+ },
+ "unexpected": [],
+ "expected": [
+  {
+   "play": "learn-n05-travel",
+   "tool": "ballhandling",
+   "finding": "learn-n05-travel       TRAVEL  O1 1.05-5.2  0.58 m with the ball, no dribble, before the end (allowed 0.45 m)",
+   "why": "the taught violation: the pivot foot is lifted and put down again (FIBA Art. 25)"
+  },
+  {
+   "play": "e2al19-c10-pivot",
+   "tool": "spacing",
+   "finding": "e2al19-c10-pivot       CLOSE  O1-O3    5.3-5.85  1.27 m apart",
+   "why": "after the outlet; N05 uses this play only up to 4.66 s (outlet_c + 0.6)"
+  }
+ ],
+ "lint": "PASS N05_FINAL.md  554 words, 138.5 wpm, avg sentence 8.0  (0 errors, 0 warnings)",
+ "learn_qa": "[learn_qa] e2al-n05-triple-threat: 8 hallazgos, 0 error/high",
+ "status": "VALIDATED_AUTO + PENDING_HUMAN_REVIEW (coach)"
+}
