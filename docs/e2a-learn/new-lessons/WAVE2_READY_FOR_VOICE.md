@@ -79,3 +79,14 @@ draft pauses of `voice-cfg.json`. The real Nathaniel take is usually faster (N02
 the placeholder durations (294–315 s) overstate the final length; N06 should land under 5:00 with the real take, otherwise
 trim pauses first. Props built on placeholder words carry `episode.timingPlaceholder = true` and a silent placeholder voice
 (`v005-lessons2/placeholder-silence.wav`, untracked): never a master.
+
+## Animatic (EXPERIMENT, silent, placeholder timing)
+11 stills per lesson at the key scenes (`learn/tools/stills_multi.mts`, one bundle, under `flock /tmp/e2a_render.lock`,
+scale 0.5) + a contact sheet per lesson: `/mnt/project-files/E2A_LEARN/V005/NEW_LESSONS/N03-N05/N0x/` (with the final spec,
+the placeholder props and `validation.json`). Seen on the stills, to fix in the real edit:
+- N05 06-crowd (`e2al19-c10-pivot`, full-court backcourt trap): the name card covers part of the far court; the framing of a
+  backcourt play from the half-court camera family looks odd → give it its own camera or a shorter card.
+- N03 03-scan: the gold "open space" glow is faint at the top-down freeze → larger radius or `openSpace` instead of `glow`.
+- learn_qa: only info findings (explanatory freezes: question, summary, top-down line), 0 error/high in all three.
+- lane3s audit: `e2al17-game` (reused, E2AL-017 master play, N03 opening) has an attacker 2.8 s in the lane in game time
+  (FIBA 3 s not exceeded but at the margin) → coach to confirm, or open N03 with another clip.
