@@ -114,7 +114,7 @@ def s_pnr_drop():
             {'id': 'd', 'label': 'Keep driving: floater over the big', 'quality': 'good',
              'result': 'A contested floater over the dropping big: it can go in, but it is a harder shot than the pull-up.',
              'why': 'Floaters live in that space too (E2AL-004 1:16), so this is a reasonable answer for a guard with a good floater or no pull-up. Driving deeper brings you closer to the big, whose job is to protect the rim (E2AL-004 0:59): the pull-up is the cleaner shot. REVIEW_REQUIRED (coach): authored outcome.'}],
-        'source': 'E2AL-044 "Defending the Spain Pick and Roll", master play drop (props 19 Dec); branches b/c authored (tools/learn_situations).',
+        'source': 'E2AL-044 "Defending the Spain Pick and Roll", master play drop (props 19 Dec); branches b/c/d authored (tools/learn_situations).',
         'review': 'REVIEW_REQUIRED (coach)'}
     return meta, plays
 

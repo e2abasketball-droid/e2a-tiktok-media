@@ -378,7 +378,7 @@ def graft(base, sib, T, new_id, title, blend=0.6):
     _, post = _split_events(sib['ball'], T)
     d['ball'] = pre + post
     acts = {}
-    for p in set(base.get('actions', {})) | set(sib.get('actions', {})):
+    for p in sorted(set(base.get('actions', {})) | set(sib.get('actions', {}))):
         a = [dict(x, to=min(x['to'], T)) for x in base.get('actions', {}).get(p, []) if x['from'] < T - 1e-9]
         a += [dict(x, **{'from': max(x['from'], T)}) for x in sib.get('actions', {}).get(p, []) if x['to'] > T + 1e-9]
         acts[p] = a
