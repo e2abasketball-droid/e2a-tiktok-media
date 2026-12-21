@@ -1,0 +1,99 @@
+{
+ "lesson": "E2AL-N06",
+ "plays": {
+  "e2al16-stance": {
+   "test_play": "12/12",
+   "test_play_fail": [],
+   "validate_man": "9/9",
+   "validate_man_fail": [],
+   "ballhandling": [],
+   "spacing": []
+  },
+  "learn-n06-reach": {
+   "test_play": "17/17",
+   "test_play_fail": [],
+   "validate_man": "10/10",
+   "validate_man_fail": [],
+   "ballhandling": [],
+   "spacing": []
+  },
+  "e2al16-footwork": {
+   "test_play": "12/12",
+   "test_play_fail": [],
+   "validate_man": "9/9",
+   "validate_man_fail": [],
+   "ballhandling": [],
+   "spacing": []
+  },
+  "e2al16-shooter": {
+   "test_play": "15/15",
+   "test_play_fail": [],
+   "validate_man": "9/9",
+   "validate_man_fail": [],
+   "ballhandling": [],
+   "spacing": []
+  },
+  "e2al16-driver": {
+   "test_play": "15/15",
+   "test_play_fail": [],
+   "validate_man": "9/9",
+   "validate_man_fail": [],
+   "ballhandling": [],
+   "spacing": []
+  },
+  "e2al16-influence": {
+   "test_play": "15/15",
+   "test_play_fail": [],
+   "validate_man": "9/9",
+   "validate_man_fail": [],
+   "ballhandling": [],
+   "spacing": []
+  },
+  "e2al16-m-overrun": {
+   "test_play": "14/14",
+   "test_play_fail": [],
+   "validate_man": "9/10",
+   "validate_man_fail": [
+    "FAIL e2al16-m-overrun | defence active (near his man or in help, every second) | [('X3', 'O3', 4.0, 4.3), ('X3', 'O3', 5.0, 3.4)]"
+   ],
+   "ballhandling": [],
+   "spacing": []
+  },
+  "e2al16-m-upright": {
+   "test_play": "11/11",
+   "test_play_fail": [],
+   "validate_man": "9/10",
+   "validate_man_fail": [
+    "FAIL e2al16-m-upright | defence active (near his man or in help, every second) | [('X1', 'O1', 5.0, 3.3)]"
+   ],
+   "ballhandling": [],
+   "spacing": []
+  },
+  "learn-n06-game": {
+   "test_play": "14/14",
+   "test_play_fail": [],
+   "validate_man": "9/9",
+   "validate_man_fail": [],
+   "ballhandling": [],
+   "spacing": []
+  }
+ },
+ "unexpected": [],
+ "expected": [
+  {
+   "play": "e2al16-m-overrun",
+   "tool": "validate_man",
+   "finding": "FAIL e2al16-m-overrun | defence active (near his man or in help, every second) | [('X3', 'O3', 4.0, 4.3), ('X3', 'O3', 5.0, 3.4)]",
+   "why": "the taught mistake: the overrunning defender is beaten and trails (N05/N06 mistake clip)"
+  },
+  {
+   "play": "e2al16-m-upright",
+   "tool": "validate_man",
+   "finding": "FAIL e2al16-m-upright | defence active (near his man or in help, every second) | [('X1', 'O1', 5.0, 3.3)]",
+   "why": "the taught mistake: the upright defender is beaten by one step and trails"
+  }
+ ],
+ "lint": "PASS N06_FINAL.md  596 words, 149.0 wpm, avg sentence 8.9  (0 errors, 0 warnings)",
+ "learn_qa": "[learn_qa] e2al-n06-guarding-the-ball: 9 hallazgos, 0 error/high",
+ "status": "VALIDATED_AUTO + PENDING_HUMAN_REVIEW (coach)"
+}

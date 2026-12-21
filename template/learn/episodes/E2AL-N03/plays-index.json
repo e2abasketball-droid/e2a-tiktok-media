@@ -1,0 +1,53 @@
+{
+ "learn-n03-game": {
+  "title": "E2AL-N03 read before the catch: the corner defender drifted into the paint -> swing, catch and pass to the corner, open three",
+  "duration": 5.692,
+  "marks": {
+   "start": 0.0,
+   "scan": 0.35,
+   "swing": 1.1,
+   "swing_c": 1.873,
+   "catch": 1.873,
+   "corner": 2.373,
+   "corner_c": 3.122,
+   "shot": 3.422,
+   "shot_in": 4.492,
+   "end": 5.692
+  }
+ },
+ "learn-n03-predet-v005": {
+  "title": "E2AL-N03 mistake: the planned shot - decided before the catch, the closeout was already there",
+  "duration": 7.602,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.7,
+   "kick": 2.328,
+   "kick_c": 2.922,
+   "catch": 2.922,
+   "shot": 3.372,
+   "rim": 4.422,
+   "reb": 5.9,
+   "end": 7.602
+  },
+  "copy_of": "e2al20-m-predet",
+  "fix": "ball speed 18.4 m/s at the rebound hand-off -> rebound flight 1.48 s and chin pose at the new catch (generic validator PASS)"
+ },
+ "learn-n03-force-v005": {
+  "title": "E2AL-N03 mistake: forcing the shot when there is no advantage",
+  "duration": 5.621,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.6,
+   "slide": 0.95,
+   "safety": 1.05,
+   "help": 1.15,
+   "force": 2.951,
+   "rim": 3.871,
+   "contest": 2.651,
+   "reb": 4.421,
+   "end": 5.621
+  },
+  "copy_of": "e2al17-drv-force",
+  "fix": "the forced shot is the taught mistake: shot marked contested (validator opt-in) + a claim that it is contested"
+ }
+}

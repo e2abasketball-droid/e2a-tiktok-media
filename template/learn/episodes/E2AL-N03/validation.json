@@ -1,0 +1,98 @@
+{
+ "lesson": "E2AL-N03",
+ "plays": {
+  "e2al17-game": {
+   "test_play": "25/25",
+   "test_play_fail": [],
+   "validate_man": "10/10",
+   "validate_man_fail": [],
+   "ballhandling": [],
+   "spacing": []
+  },
+  "e2al20-m-hold": {
+   "test_play": "15/15",
+   "test_play_fail": [],
+   "validate_man": "9/9",
+   "validate_man_fail": [],
+   "ballhandling": [],
+   "spacing": []
+  },
+  "e2al20-base": {
+   "test_play": "12/12",
+   "test_play_fail": [],
+   "validate_man": "9/9",
+   "validate_man_fail": [],
+   "ballhandling": [],
+   "spacing": []
+  },
+  "e2al20-ex2": {
+   "test_play": "15/15",
+   "test_play_fail": [],
+   "validate_man": "10/10",
+   "validate_man_fail": [],
+   "ballhandling": [],
+   "spacing": []
+  },
+  "e2al38-c4-commit": {
+   "test_play": "14/14",
+   "test_play_fail": [],
+   "validate_man": "9/9",
+   "validate_man_fail": [],
+   "ballhandling": [],
+   "spacing": []
+  },
+  "e2al17-drv-extra": {
+   "test_play": "19/19",
+   "test_play_fail": [],
+   "validate_man": "10/10",
+   "validate_man_fail": [],
+   "ballhandling": [],
+   "spacing": []
+  },
+  "e2al17-al5": {
+   "test_play": "15/15",
+   "test_play_fail": [],
+   "validate_man": "9/9",
+   "validate_man_fail": [],
+   "ballhandling": [],
+   "spacing": []
+  },
+  "e2al20-m-into": {
+   "test_play": "15/15",
+   "test_play_fail": [],
+   "validate_man": "9/9",
+   "validate_man_fail": [],
+   "ballhandling": [],
+   "spacing": []
+  },
+  "learn-n03-predet-v005": {
+   "test_play": "15/15",
+   "test_play_fail": [],
+   "validate_man": "9/9",
+   "validate_man_fail": [],
+   "ballhandling": [],
+   "spacing": []
+  },
+  "learn-n03-force-v005": {
+   "test_play": "10/10",
+   "test_play_fail": [],
+   "validate_man": "9/9",
+   "validate_man_fail": [],
+   "ballhandling": [],
+   "spacing": []
+  },
+  "learn-n03-game": {
+   "test_play": "20/20",
+   "test_play_fail": [],
+   "validate_man": "10/10",
+   "validate_man_fail": [],
+   "ballhandling": [],
+   "spacing": []
+  }
+ },
+ "unexpected": [],
+ "expected": [],
+ "lint": "PASS N03_FINAL.md  568 words, 136.3 wpm, avg sentence 6.3  (0 errors, 0 warnings)",
+ "learn_qa": "[learn_qa] e2al-n03-reading-the-game: 16 hallazgos, 0 error/high",
+ "status": "VALIDATED_AUTO + PENDING_HUMAN_REVIEW (coach)"
+}

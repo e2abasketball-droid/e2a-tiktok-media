@@ -1,0 +1,65 @@
+{
+ "learn-n05-poor": {
+  "title": "E2AL-N05 mistake: a poor catch - standing straight, turned to the passer; the defender steps up and reaches, only a pass back",
+  "duration": 4.796,
+  "marks": {
+   "start": 0.0,
+   "swing": 0.9,
+   "swing_c": 1.673,
+   "catch": 1.673,
+   "reach": 2.023,
+   "back": 2.823,
+   "back_c": 3.596,
+   "end": 4.796
+  }
+ },
+ "learn-n05-travel": {
+  "title": "E2AL-N05 travelling (FIBA Art. 25): legal front pivot, then the pivot foot is lifted and put back down (5 v 5 picture)",
+  "duration": 5.2,
+  "marks": {
+   "pass": 0.45,
+   "catch": 1.05,
+   "pivot0": 1.6,
+   "pivot1": 2.3,
+   "lift": 3.0,
+   "land": 3.42,
+   "end": 5.2
+  },
+  "copy_of": "rules4-travel",
+  "fix": "the 2-player rules demo placed in a 5 v 5 shell so the generic validator applies; footwork keys unchanged"
+ },
+ "learn-n05-fake-v005": {
+  "title": "E2AL-N05 shot fake: the hard closeout bites, one strong first step, drive, pull-up",
+  "duration": 8.017,
+  "marks": {
+   "start": 0.0,
+   "drive": 3.802,
+   "kick": 2.328,
+   "kick_c": 2.922,
+   "catch": 2.922,
+   "fake": 3.322,
+   "shot": 5.897,
+   "shot_in": 6.817,
+   "end": 8.017
+  },
+  "copy_of": "e2al20-fake",
+  "fix": "ball 28.3 m/s at the pull-up gather -> faces the rim from 5.40 s; pull-up contested at 1.63 m -> X4 / X3 kept further (open)"
+ },
+ "learn-n05-ex3-v005": {
+  "title": "E2AL-N05 controlled closeout takes the drive away: side step and pull-up",
+  "duration": 7.011,
+  "marks": {
+   "start": 0.0,
+   "drive": 3.342,
+   "kick": 2.328,
+   "kick_c": 2.922,
+   "catch": 2.922,
+   "sidestep": 4.311,
+   "shot": 4.891,
+   "shot_in": 5.811,
+   "end": 7.011
+  },
+  "copy_of": "e2al20-ex3",
+  "fix": "O3 open 1.74 m (limit 1.8) at the pull-up -> X3 ends 0.15 m further"
+ }
+}
