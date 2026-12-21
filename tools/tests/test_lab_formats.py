@@ -133,3 +133,87 @@ def test_cli_writes_props(tmp_path):
     assert rc == 0
     d = json.load(open(out))
     assert set(d['plays']) == {'lab-s2-pnr-drop', 'lab-s2-pnr-switch', 'lab-s2-pnr-blitz'} and 12 <= d['duration'] <= 25
+
+
+# ------------------------------------------------------------------ formatsfix: layout + label placement + text-collision check
+import reel_layout as RL  # noqa: E402
+
+
+def _synth(players, overlays, captions=None, cards=None, dur=2.0, ymax=9.0):
+    """props on one synthetic static play: players {id: (x, y)}"""
+    frames = [{'t': round(i / 30, 4), 'P': {k: [v[0], v[1], 0, 0, 0, 0] for k, v in players.items()}} for i in range(int(dur * 30) + 1)]
+    p = {'format': 'x', 'fps': 30, 'duration': dur, 'view': {'ymax': ymax}, 'plays': {'P': {'duration': dur}},
+         'plates': [{'start': 0, 'end': dur, 'play': 'P', 't0': 0, 't1': dur}], 'overlays': overlays, 'titles': [],
+         'captions': captions or [], 'cards': cards or [], 'countdown': [], 'lowerThirds': [], 'compare': None, 'meta': {}}
+    p['layout'] = RL.layout_of(p)
+    return p, (lambda pid: frames)
+
+
+def test_layout_fills_the_dead_band():
+    p, _ = _synth({'O1': (0, 6)}, [], captions=[{'start': 0, 'end': 2, 'text': 'One line.'}])
+    L = p['layout']
+    assert L['ymax'] > 9.0 and L['captionTop'] + 2 * RL.CAP['lh'] <= RL.CONTENT_BOTTOM + 1
+    # v1 layout (board = view only) left a ~340 px empty band above the reel UI: the check reports it
+    v1 = dict(L, h=9.0 * 72 * 0.9, ymax=9.0, bottom=400 + 9.0 * 72 * 0.9, captionTop=400 + 9.0 * 72 * 0.9 + 40)
+    p['layout'] = v1
+    assert any('EMPTY BAND' in e for e in RL.text_collisions(p, lambda pid: _synth({'O1': (0, 6)}, [])[1](pid)))
+
+
+def test_text_collision_catches_label_on_label_and_placement_fixes_it():
+    # the IQ defect: the holder's YOU pill and the CONTEST tape pill of a 0.9 m tape sit on top of each other
+    ovs = [{'k': 'ring', 'who': 'O1', 'tone': 'gold', 'label': 'YOU', 'start': 0, 'end': 2},
+           {'k': 'tape', 'a': 'O1', 'b': 'X5', 'tone': 'white', 'label': 'CONTEST', 'start': 0, 'end': 2}]
+    p, fo = _synth({'O1': (0, 6.0), 'X5': (0.0, 5.1)}, ovs)
+    errs = RL.text_collisions(p, fo)
+    assert any('overlap' in e or 'covers player' in e for e in errs)
+    RL.place_labels(p, fo)
+    assert RL.text_collisions(p, fo) == []
+    assert any(o['lp'] != [0, 0] for o in p['overlays'])
+
+
+def test_label_clipped_at_the_endline_is_moved_inside():
+    # a ring on a player near the endline: the default pill (above him) would leave the board
+    ovs = [{'k': 'ring', 'who': 'X3', 'tone': 'white', 'label': 'SWITCH', 'start': 0, 'end': 2}]
+    p, fo = _synth({'X3': (6.8, 0.3), 'O3': (7.0, 1.2)}, ovs)
+    assert any('clipped' in e or 'covers player' in e for e in RL.text_collisions(p, fo))
+    RL.place_labels(p, fo)
+    assert RL.text_collisions(p, fo) == []
+
+
+def test_caption_into_reel_ui_and_text_overlap():
+    long = 'word ' * 30
+    p, fo = _synth({'O1': (0, 6)}, [], captions=[{'start': 0, 'end': 2, 'text': long.strip()}])
+    assert any('reel UI' in e for e in RL.text_collisions(p, fo))
+
+
+@node
+def test_v1_iq_defects_are_caught_and_v2_is_clean():
+    p = bf.build_iq('horns-rp-b-stay-v3', 7.4, ['pass:O5', 'pass:O4', 'shoot'], expect='pass:O5')
+    sc = 0.84
+    h = p['view']['ymax'] * 72 * sc
+    p['layout'] = {'scale': sc, 'h': h, 'ymax': p['view']['ymax'], 'left': (1080 - 1080 * sc) / 2, 'top': 400, 'bottom': 400 + h,
+                   'cardsTop': 422 + h, 'captionTop': 422 + h + 270}          # v1 geometry, no label offsets
+    v1 = RL.text_collisions(p, bf.dump)
+    assert any('"YOU" and "CONTEST 0.9 M" overlap' in e for e in v1)
+    bf.finalize(p)
+    assert bf.check_rules(p, bf.dump) == []
+    # caption and on-screen tape agree on the rounding (0.88 m -> "0.9")
+    cap = next(c['text'] for c in p['captions'] if c['text'].startswith('C:'))
+    assert '0.9 m' in cap and '0.88' not in cap
+
+
+@node
+def test_v2_wr_and_three_pass_the_layout_check():
+    wr = bf.finalize(bf.build_wrongright('lab-lm-wrong-v2', 'lab-lm-right-v3', wrong_label='GUESSES', right_label='STAYS BETWEEN'))
+    assert bf.check_rules(wr, bf.dump) == []
+    th = bf.finalize(bf.build_three(['lab-s2-pnr-drop', 'lab-s2-pnr-switch', 'lab-s2-pnr-blitz']))
+    assert bf.check_rules(th, bf.dump) == []
+    assert th['layout']['ymax'] > th['view']['ymax']                      # the board fills the old dead band
+
+
+@node
+def test_cli_clean_twin(tmp_path):
+    out = tmp_path / 'c.json'
+    assert bf.main(['--format', 'three', '--plays', 'lab-s2-pnr-drop,lab-s2-pnr-switch,lab-s2-pnr-blitz', '--out', str(out), '--clean']) == 0
+    d = json.load(open(out))
+    assert d['clean'] is True and 'layout' in d

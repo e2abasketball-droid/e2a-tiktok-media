@@ -40,3 +40,19 @@ light wood: fixed with a wrapping opening card and a soft navy scene grade under
 A first euro composite failed once on a 404 of a just-copied still (Remotion retried successfully on the re-run).
 The Lab `Board.tsx` draws +x on the right, the 3D cameras (viewer behind the offence, basket up) show +x on the LEFT: `Format2`
 uses its own mirrored `BoardView` / `boardPx` so 2D and 3D agree (Board.tsx untouched; worth fixing for any comp that mixes them).
+
+## formatsfix (wave 3): text-collision / safe-area check + fixes
+- `template/src/lab/formats2/geom.ts` (new): the pure geometry of the composite (board mapping, segment time, projector anchors,
+  zoom / push transform), used by `Format2.tsx` AND by `probe.mts` (new, node, no render: per sampled frame the transform, every
+  player's position and each overlay's anchors). `build_format2.py check_layout` turns that into rectangles (mg2 label models incl.
+  chip wrapping at 440 px, title / readout / subtitle / lower-third / freeze-tag boxes) and fails on: label clipped by the frame,
+  labels overlapping, label on text, text touching text (16 px), a text card covering the court (players on a 3D plate, the board
+  box on a board plate, or a tactical anchor), a highlighted player at the frame edge. `place_labels` picks an `ls` shift per
+  overlay (mg2 components got an OPT-IN `labelShift` prop: default unchanged). Both run in `main` before any render.
+- On the v1 props the check reports exactly the reported defects (detail readouts touching subtitles; euro FILLED clipped and the
+  corner at the frame edge, DRIFT clipped, lower thirds over the court; plus KICK-OUT/HELPED overlap and the title touching the
+  freeze tag) and nothing on mind.
+- Fixes: detail readouts at y 440 under the title (1050 clears the subtitle but covers X2 in the replay, per the check); titles at
+  262 (clear of the freeze tag); euro: RULE 1 on a new `corner` still (camera pulled toward the weak corner), lower thirds at y 230
+  (stands / above the board), 2D board at 0.86 width centred (`boardScale`), ring label `HELPED` (the long chip wrapped onto KICK-OUT).
+- Tests: `python3 -m pytest -q tools/tests/test_lab_build_format2.py` (19).

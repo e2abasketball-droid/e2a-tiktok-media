@@ -25,6 +25,9 @@ import subprocess
 import sys
 import tempfile
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import reel_layout as RL  # noqa: E402  (layout + label placement + text-collision / safe-area check)
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 LAB = os.path.dirname(HERE)
 TOOLS = os.path.dirname(LAB)
@@ -187,8 +190,9 @@ def overlay_peak(overlays):
     return peak
 
 
-def check_rules(props):
-    """owner-rule checks on a built episode -> list of error strings (empty = OK)"""
+def check_rules(props, frames_of=None):
+    """owner-rule checks on a built episode -> list of error strings (empty = OK). With frames_of (play id -> engine frames)
+    the layout is checked too: labels covering players / each other / text, text outside the frame or in the reel UI."""
     err = []
     d = props['duration']
     if not DUR_RANGE[0] <= d <= DUR_RANGE[1]:
@@ -215,7 +219,16 @@ def check_rules(props):
     for c in props['captions']:
         if len(c['text']) > 84:
             err.append(f"CAPTION too long ({len(c['text'])} chars): {c['text'][:40]}")
+    if frames_of is not None and props.get('plays'):
+        err += RL.text_collisions(props, frames_of)
     return err
+
+
+def finalize(props):
+    """layout (board fills the space down to the text stack) + label placement (pills clear players, pills and text)"""
+    props['layout'] = RL.layout_of(props)
+    RL.place_labels(props, dump)
+    return props
 
 
 # ------------------------------------------------------------------------------------------------ text helpers
@@ -230,7 +243,7 @@ def short_reason(o):
         st = w.get('status', 'contested')
         zone = {'three': 'three', 'mid': 'mid-range jumper', 'short': 'short jumper', 'rim': 'finish'}.get(w.get('zone'), 'shot')
         if 'nearest' in w:
-            return st.upper(), f"{w['nearest']} is {w['d']} m away: a {st} {zone}."
+            return st.upper(), f"{w['nearest']} is {w['d']:.1f} m away: a {st} {zone}."   # same rounding as the on-screen tape (x.x M)
         return st.upper(), f"A {st} {zone}."
     if o['id'] == 'drive':
         st = w.get('status', 'contested')
@@ -517,6 +530,7 @@ def main(argv=None):
     ap.add_argument('--plays')
     ap.add_argument('--hook'); ap.add_argument('--setup'); ap.add_argument('--question'); ap.add_argument('--lesson')
     ap.add_argument('--validate', action='store_true', help='ball suite per play (60 Hz)')
+    ap.add_argument('--clean', action='store_true', help='text-free twin (no titles, captions, cards, labels, logo): cover / QC frames')
     ap.add_argument('--render', metavar='MP4')
     a = ap.parse_args(argv)
     if a.format == 'iq':
@@ -527,7 +541,10 @@ def main(argv=None):
                              a.why, a.question, a.id, lesson=a.lesson)
     else:
         p = build_three(a.plays.split(','), a.hook, a.setup, a.question, a.id, lesson=a.lesson)
-    errs = check_rules(p)
+    finalize(p)
+    if a.clean:
+        p['clean'] = True
+    errs = check_rules(p, dump)
     p['meta']['rule_errors'] = errs
     if a.validate:
         p['meta']['ball_suite'] = validate_plays(p['meta']['plays'])

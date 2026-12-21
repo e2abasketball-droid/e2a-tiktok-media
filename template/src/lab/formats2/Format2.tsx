@@ -15,16 +15,14 @@ import '../../theme';
 import type {Play} from '../../tactical/play.ts';
 import {sample} from '../../tactical/play.ts';
 import type {CamKey3} from '../../t3d/camera3d.ts';
-import {camera3At} from '../../t3d/camera3d.ts';
-import {makeProjector} from '../project3d';
-import {toPx} from '../Board';
+import {anchorFor, boardBox, boardPx, courtAnchor, frameTransform, segPt} from './geom.ts';
 import {E2A} from '../brandkit';
 import {MG, SHADOW} from '../mg/core';
 import {PlayerHighlight, PlayerSpotlight} from '../mg2/focus';
 import {CourtZone, DistanceIndicator, MovementArrow, PassLine} from '../mg2/court';
-import {SlowMoTreatment, slowSource, zoomAmount} from '../mg2/time';
+import {SlowMoTreatment} from '../mg2/time';
 import {SportsLowerThird} from '../mg2/broadcast';
-import {zoomTransform, zoomed} from '../mg2/core2';
+import {zoomed} from '../mg2/core2';
 import type {Pt} from '../mg2/core2';
 
 export type F2Seq = {dir: string; t0: number; n: number; cams: CamKey3[]; pattern?: string};
@@ -36,48 +34,24 @@ export type F2Seg = {t0: number; t1: number; plate: 'seq' | 'still' | 'board'; p
   zoom?: F2Zoom; push?: {scale: number; focus: string}; slow?: {rate: number; tag: string}; dim?: number; flash?: boolean; freezeTag?: string};
 export type F2OvKind = 'ring' | 'spot' | 'pass' | 'dist' | 'arrow' | 'zone';
 export type F2Overlay = {t0: number; t1: number; kind: F2OvKind; a?: string; b?: string; label?: string; team?: 'O' | 'X'; error?: boolean;
-  tone?: 'space' | 'neutral' | 'error'; path?: [number, number]; spot?: [number, number]; rM?: number; defenders?: string[]};
+  tone?: 'space' | 'neutral' | 'error'; path?: [number, number]; spot?: [number, number]; rM?: number; defenders?: string[];
+  /** label shift in plate px (build_format2.place_labels: keeps the label inside the frame and off other text / labels) */
+  ls?: [number, number]};
 export type F2Text = {t0: number; t1: number; text: string};
 export type F2Title = {t0: number; t1: number; title: string; kicker?: string};
 export type F2Readout = {t0: number; t1: number; value: string; label: string; y?: number};
-export type F2Card = {t0: number; t1: number; type: 'cinematic' | 'lower' | 'end'; title: string; kicker?: string; sub?: string};
+export type F2Card = {t0: number; t1: number; type: 'cinematic' | 'lower' | 'end'; title: string; kicker?: string; sub?: string; y?: number};
 export type Format2Props = {format: 'mind' | 'detail' | 'euro'; duration: number; play: Play; seq?: F2Seq; stills?: Record<string, F2Still>;
-  segs: F2Seg[]; overlays: F2Overlay[]; subs: F2Text[]; titles: F2Title[]; readouts?: F2Readout[]; cards?: F2Card[]; clean?: boolean; tag?: string};
+  segs: F2Seg[]; overlays: F2Overlay[]; subs: F2Text[]; titles: F2Title[]; readouts?: F2Readout[]; cards?: F2Card[]; clean?: boolean; tag?: string;
+  /** euro 2D board size as a fraction of the frame width (default 1 = edge-to-edge, the v1 look) */
+  boardScale?: number};
 
 const W = 1080, H = 1920, FPS = 30;
-const BOARD_TOP = Math.round((H - W * (14 / 15)) / 2);
-/** board mapping in the SAME orientation as the 3D cameras (viewer behind the offence, basket up => court +x on screen LEFT).
- *  src/lab/Board.tsx draws +x on the right (a mirror of the 3D view), so mixing it with 3D plates would flip the players. */
-export const boardPx = (size: number) => { const px = toPx(size); return (x: number, y: number): [number, number] => px(-x, y); };
+export {boardPx, segPt};
 const pad = (n: number, k = 3) => String(n).padStart(k, '0');
-
-/** play time at comp time t inside a segment (slow segments: SlowMoTreatment's integer source-frame mapping) */
-export const segPt = (s: F2Seg, t: number) => {
-  if (s.slow) return s.pt0 + slowSource(Math.round((t - s.t0) * FPS), s.slow.rate) / FPS;
-  if (s.t1 <= s.t0 || s.pt1 === s.pt0) return s.pt0;
-  return s.pt0 + ((t - s.t0) / (s.t1 - s.t0)) * (s.pt1 - s.pt0);
-};
 export const seqFrame = (seq: F2Seq, pt: number) => Math.max(0, Math.min(seq.n - 1, Math.round((pt - seq.t0) * FPS)));
 const seqSrc = (seq: F2Seq, i: number) => staticFile(`${seq.dir}/${(seq.pattern ?? 'f[frame].jpeg').replace('[frame]', pad(i))}`);
-
 type Anchor = (id: string, z?: number) => Pt;
-const anchorFor = (p: Format2Props, s: F2Seg, pt: number): Anchor => {
-  const f = sample(p.play, pt);
-  const posOf = (id: string): [number, number, number] => (id === 'ball' ? [f.ball.pos[0], f.ball.pos[1], f.ball.pos[2]] : [f.players[id].pos[0], f.players[id].pos[1], 0]);
-  if (s.plate === 'board') {
-    const px = boardPx(W);
-    return (id, _z = 0) => { const q = posOf(id); const [x, y] = px(q[0], q[1]); return [x, y + BOARD_TOP]; };
-  }
-  const cams = s.plate === 'still' && s.still ? p.stills![s.still].cams : p.seq!.cams;
-  const pr = makeProjector(camera3At(p.play, cams, pt, pt), W, H);
-  return (id, z = 0) => { const q = posOf(id); const r = pr.project([q[0], q[1], id === 'ball' ? q[2] : z]); return [r.x, r.y]; };
-};
-const courtAnchor = (p: Format2Props, s: F2Seg, pt: number) => {
-  if (s.plate === 'board') { const px = boardPx(W); return (x: number, y: number): Pt => { const [a, b] = px(x, y); return [a, b + BOARD_TOP]; }; }
-  const cams = s.plate === 'still' && s.still ? p.stills![s.still].cams : p.seq!.cams;
-  const pr = makeProjector(camera3At(p.play, cams, pt, pt), W, H);
-  return (x: number, y: number): Pt => { const r = pr.project([x, y, 0]); return [r.x, r.y]; };
-};
 
 /** 2D board (same look as src/lab/Board.tsx: brand E2A, canonical sampler) in the 3D orientation (see boardPx) */
 const BoardView: React.FC<{play: Play; t: number; size: number}> = ({play, t, size}) => {
@@ -125,11 +99,11 @@ const BoardView: React.FC<{play: Play; t: number; size: number}> = ({play, t, si
 
 /** the plate image for a segment at play time pt (no overlays) */
 const PlateAt: React.FC<{p: Format2Props; s: F2Seg; pt: number}> = ({p, s, pt}) => {
-  if (s.plate === 'board') return (
+  if (s.plate === 'board') { const B = boardBox(p); return (
     <AbsoluteFill style={{background: MG.navyDeep}}>
-      <div style={{position: 'absolute', top: BOARD_TOP, left: 0}}><BoardView play={p.play} t={pt} size={W} /></div>
+      <div style={{position: 'absolute', top: B.top, left: B.left}}><BoardView play={p.play} t={pt} size={B.size} /></div>
     </AbsoluteFill>
-  );
+  ); }
   if (s.plate === 'still') return <Img src={staticFile(p.stills![s.still!].src)} style={{width: W, height: H}} />;
   return <Img src={seqSrc(p.seq!, seqFrame(p.seq!, pt))} style={{width: W, height: H}} />;
 };
@@ -140,27 +114,28 @@ const SeqFromPt: React.FC<{p: Format2Props; s: F2Seg}> = ({p, s}) => {
 };
 
 const Overlay: React.FC<{o: F2Overlay; A: Anchor; C: (x: number, y: number) => Pt; play: Play; pt: number; dur: number}> = ({o, A, C, play, pt, dur}) => {
+  const ls = o.ls;
   switch (o.kind) {
-    case 'ring': return <PlayerHighlight at={A(o.a!)} team={o.team ?? 'O'} error={!!o.error} label={o.label} duration={dur} />;
+    case 'ring': return <PlayerHighlight at={A(o.a!)} team={o.team ?? 'O'} error={!!o.error} label={o.label} duration={dur} labelShift={ls} />;
     case 'spot': return <PlayerSpotlight at={A(o.a!)} label={o.label} team={o.team ?? 'O'} duration={dur} beam={false} />;
-    case 'pass': return <PassLine from={A(o.a!, 1.3)} to={A(o.b!, 1.3)} defenders={(o.defenders ?? []).map((d) => A(d, 1.0))} label={o.label} at={0.15} flight={0.5} duration={dur} />;
+    case 'pass': return <PassLine from={A(o.a!, 1.3)} to={A(o.b!, 1.3)} defenders={(o.defenders ?? []).map((d) => A(d, 1.0))} label={o.label} at={0.15} flight={0.5} duration={dur} labelShift={ls} />;
     case 'dist': {
       const f = sample(play, pt);
       const m = Math.hypot(f.players[o.a!].pos[0] - f.players[o.b!].pos[0], f.players[o.a!].pos[1] - f.players[o.b!].pos[1]);
-      return <DistanceIndicator a={A(o.a!)} b={A(o.b!)} metres={() => m} tone={o.tone ?? 'space'} label={o.label} duration={dur} />;
+      return <DistanceIndicator a={A(o.a!)} b={A(o.b!)} metres={() => m} tone={o.tone ?? 'space'} label={o.label} duration={dur} labelShift={ls} />;
     }
     case 'arrow': {
       const [p0, p1] = o.path ?? [pt, pt + 1];
       const pts: Pt[] = [];
       for (let i = 0; i <= 12; i++) { const q = sample(play, p0 + ((p1 - p0) * i) / 12).players[o.a!].pos; pts.push(C(q[0], q[1])); }
-      return <MovementArrow points={pts} kind="relocate" label={o.label} at={0.1} draw={0.8} duration={dur} />;
+      return <MovementArrow points={pts} kind="relocate" label={o.label} at={0.1} draw={0.8} duration={dur} labelShift={ls} />;
     }
     case 'zone': {
       const c = C(o.spot![0], o.spot![1]);
       const r = o.rM ?? 1.2;
       const ex = C(o.spot![0] + r, o.spot![1]), ey = C(o.spot![0], o.spot![1] + r);
       return <CourtZone shape={{kind: 'ellipse', c, rx: Math.max(40, Math.hypot(ex[0] - c[0], ex[1] - c[1])), ry: Math.max(26, Math.hypot(ey[0] - c[0], ey[1] - c[1]))}}
-        style={o.error ? 'fill' : 'hatch'} color={o.error ? MG.red : MG.gold} label={o.label} duration={dur} />;
+        style={o.error ? 'fill' : 'hatch'} color={o.error ? MG.red : MG.gold} label={o.label} duration={dur} labelShift={ls} />;
     }
     default: return null;
   }
@@ -171,7 +146,7 @@ const Sub: React.FC<{text: string; a: number}> = ({text, a}) => (
     lineHeight: 1.18, color: MG.soft, textShadow: SHADOW, opacity: a}}>{text}</div>
 );
 const Title: React.FC<{t: F2Title; a: number}> = ({t, a}) => (
-  <div style={{position: 'absolute', left: 70, right: 160, top: 250, opacity: a}}>
+  <div style={{position: 'absolute', left: 70, right: 160, top: 262, opacity: a}}>
     {t.kicker ? <div style={{fontFamily: MG.body, fontWeight: 900, fontSize: 30, letterSpacing: 6, color: MG.gold, textShadow: SHADOW}}>{t.kicker}</div> : null}
     <div style={{fontFamily: MG.display, fontSize: 92, lineHeight: 1.0, color: MG.white, textTransform: 'uppercase', textShadow: SHADOW, marginTop: 6}}>{t.title}</div>
   </div>
@@ -207,14 +182,7 @@ export const Format2: React.FC<Format2Props> = (p) => {
   const A = anchorFor(p, s, pt);
   const C = courtAnchor(p, s, pt);
   // 2D camera of the composite (plate + overlays together, so anchors stay glued): tactical zoom or a slow push (Ken Burns)
-  let tr = {s: 1, tx: 0, ty: 0};
-  if (s.zoom) {
-    const z = zoomAmount(t - s.t0, s.zoom.at, s.zoom.zin ?? 0.5, s.zoom.hold, s.zoom.zout ?? 0.5);
-    tr = zoomTransform(A(s.zoom.focus), 1 + (Math.min(1.35, s.zoom.scale) - 1) * z, W, H);
-  } else if (s.push) {
-    const k = (t - s.t0) / Math.max(0.1, s.t1 - s.t0);
-    tr = zoomTransform(A(s.push.focus), 1 + (Math.min(1.08, s.push.scale) - 1) * k * k * (3 - 2 * k), W, H);
-  }
+  const tr = frameTransform(s, t, A);
   const ovs = p.overlays.filter((o) => t >= o.t0 && t < o.t1);
   const layerA = s.layerStill ? fade(t, s.layerIn ?? s.t0, s.layerOut ?? s.t1, 0.3) : 0;
   const plate = s.slow
@@ -253,7 +221,7 @@ export const Format2: React.FC<Format2Props> = (p) => {
         <Sequence key={`card${c.t0}`} from={Math.round(c.t0 * fps)} durationInFrames={Math.round((c.t1 - c.t0) * fps)} layout="none">
           <AbsoluteFill>
             {c.type === 'cinematic' ? <OpenCard c={c} t={t} /> : null}
-            {c.type === 'lower' ? <SportsLowerThird variant="topic" kicker={c.kicker} title={c.title} sub={c.sub} duration={c.t1 - c.t0} y={800} /> : null}
+            {c.type === 'lower' ? <SportsLowerThird variant="topic" kicker={c.kicker} title={c.title} sub={c.sub} duration={c.t1 - c.t0} y={c.y ?? 800} /> : null}
             {c.type === 'end' ? (
               <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', flexDirection: 'column', paddingTop: 300}}>
                 <div style={{fontFamily: MG.display, fontSize: 70, color: MG.white, marginTop: 40, opacity: fade(t, c.t0 + 0.2, c.t1 + 1, 0.3)}}>{c.title}</div>
