@@ -1,0 +1,1493 @@
+{
+  "schema": "e2a.learn.qbank/v1",
+  "questions": [
+    {
+      "id": "Q-L1-01",
+      "level": "L1",
+      "concepts": [
+        "off-ball-cuts"
+      ],
+      "competency": "L1-C1",
+      "difficulty": 2,
+      "lessons": [
+        "E2AL-015"
+      ],
+      "type": "decision",
+      "stem": "[FIXTURE] L1 question 1 (decision)",
+      "context": "[FIXTURE] context",
+      "media": {
+        "kind": "situation",
+        "ref": "S-L1-1"
+      },
+      "explanation": "[FIXTURE] explanation",
+      "source": "E2AL-015 [FIXTURE]",
+      "review": "COACH_REVIEW",
+      "options": [
+        {
+          "id": "a",
+          "text": "Right answer",
+          "correct": true,
+          "why": "x"
+        },
+        {
+          "id": "b",
+          "text": "Wrong answer 1",
+          "correct": false,
+          "why": "x"
+        },
+        {
+          "id": "c",
+          "text": "Wrong answer 2",
+          "correct": false,
+          "why": "x"
+        }
+      ]
+    },
+    {
+      "id": "Q-L1-02",
+      "level": "L1",
+      "concepts": [
+        "closeouts"
+      ],
+      "competency": "L1-C1",
+      "difficulty": 3,
+      "lessons": [
+        "E2AL-016"
+      ],
+      "type": "multi",
+      "stem": "[FIXTURE] L1 question 2 (multi)",
+      "context": "[FIXTURE] context",
+      "media": {
+        "kind": "none"
+      },
+      "explanation": "[FIXTURE] explanation",
+      "source": "E2AL-016 [FIXTURE]",
+      "review": "COACH_REVIEW",
+      "options": [
+        {
+          "id": "a",
+          "text": "Right A",
+          "correct": true,
+          "why": "x"
+        },
+        {
+          "id": "b",
+          "text": "Right B",
+          "correct": true,
+          "why": "x"
+        },
+        {
+          "id": "c",
+          "text": "Wrong C",
+          "correct": false,
+          "why": "x"
+        }
+      ]
+    },
+    {
+      "id": "Q-L1-03",
+      "level": "L1",
+      "concepts": [
+        "spacing-drive-kick"
+      ],
+      "competency": "L1-C1",
+      "difficulty": 4,
+      "lessons": [
+        "E2AL-020"
+      ],
+      "type": "order",
+      "stem": "[FIXTURE] L1 question 3 (order)",
+      "context": "[FIXTURE] context",
+      "media": {
+        "kind": "none"
+      },
+      "explanation": "[FIXTURE] explanation",
+      "source": "E2AL-020 [FIXTURE]",
+      "review": "COACH_REVIEW",
+      "options": [
+        {
+          "id": "a",
+          "text": "First",
+          "correct": true,
+          "why": ""
+        },
+        {
+          "id": "b",
+          "text": "Second",
+          "correct": true,
+          "why": ""
+        },
+        {
+          "id": "c",
+          "text": "Third",
+          "correct": true,
+          "why": ""
+        }
+      ]
+    },
+    {
+      "id": "Q-L1-04",
+      "level": "L1",
+      "concepts": [
+        "off-ball-cuts"
+      ],
+      "competency": "L1-C1",
+      "difficulty": 5,
+      "lessons": [
+        "E2AL-007"
+      ],
+      "type": "diagram",
+      "stem": "[FIXTURE] L1 question 4 (diagram)",
+      "context": "[FIXTURE] context",
+      "media": {
+        "kind": "svg",
+        "ref": "E2AL-001_drill1.svg"
+      },
+      "explanation": "[FIXTURE] explanation",
+      "source": "E2AL-007 [FIXTURE]",
+      "review": "COACH_REVIEW",
+      "options": [
+        {
+          "id": "a",
+          "text": "Right answer",
+          "correct": true,
+          "why": "x"
+        },
+        {
+          "id": "b",
+          "text": "Wrong answer 1",
+          "correct": false,
+          "why": "x"
+        },
+        {
+          "id": "c",
+          "text": "Wrong answer 2",
+          "correct": false,
+          "why": "x"
+        }
+      ]
+    },
+    {
+      "id": "Q-L1-05",
+      "level": "L1",
+      "concepts": [
+        "closeouts"
+      ],
+      "competency": "L1-C1",
+      "difficulty": 1,
+      "lessons": [
+        "E2AL-015"
+      ],
+      "type": "mcq",
+      "stem": "[FIXTURE] L1 question 5 (mcq)",
+      "context": "[FIXTURE] context",
+      "media": {
+        "kind": "none"
+      },
+      "explanation": "[FIXTURE] explanation",
+      "source": "E2AL-015 [FIXTURE]",
+      "review": "COACH_REVIEW",
+      "options": [
+        {
+          "id": "a",
+          "text": "Right answer",
+          "correct": true,
+          "why": "x"
+        },
+        {
+          "id": "b",
+          "text": "Wrong answer 1",
+          "correct": false,
+          "why": "x"
+        },
+        {
+          "id": "c",
+          "text": "Wrong answer 2",
+          "correct": false,
+          "why": "x"
+        }
+      ]
+    },
+    {
+      "id": "Q-L1-06",
+      "level": "L1",
+      "concepts": [
+        "spacing-drive-kick"
+      ],
+      "competency": "L1-C1",
+      "difficulty": 2,
+      "lessons": [
+        "E2AL-016"
+      ],
+      "type": "mcq",
+      "stem": "[FIXTURE] L1 question 6 (mcq)",
+      "context": "[FIXTURE] context",
+      "media": {
+        "kind": "none"
+      },
+      "explanation": "[FIXTURE] explanation",
+      "source": "E2AL-016 [FIXTURE]",
+      "review": "COACH_REVIEW",
+      "options": [
+        {
+          "id": "a",
+          "text": "Right answer",
+          "correct": true,
+          "why": "x"
+        },
+        {
+          "id": "b",
+          "text": "Wrong answer 1",
+          "correct": false,
+          "why": "x"
+        },
+        {
+          "id": "c",
+          "text": "Wrong answer 2",
+          "correct": false,
+          "why": "x"
+        }
+      ]
+    },
+    {
+      "id": "Q-L1-07",
+      "level": "L1",
+      "concepts": [
+        "off-ball-cuts"
+      ],
+      "competency": "L1-C1",
+      "difficulty": 3,
+      "lessons": [
+        "E2AL-020"
+      ],
+      "type": "decision",
+      "stem": "[FIXTURE] L1 question 7 (decision)",
+      "context": "[FIXTURE] context",
+      "media": {
+        "kind": "situation",
+        "ref": "S-L1-1"
+      },
+      "explanation": "[FIXTURE] explanation",
+      "source": "E2AL-020 [FIXTURE]",
+      "review": "COACH_REVIEW",
+      "options": [
+        {
+          "id": "a",
+          "text": "Right answer",
+          "correct": true,
+          "why": "x"
+        },
+        {
+          "id": "b",
+          "text": "Wrong answer 1",
+          "correct": false,
+          "why": "x"
+        },
+        {
+          "id": "c",
+          "text": "Wrong answer 2",
+          "correct": false,
+          "why": "x"
+        }
+      ]
+    },
+    {
+      "id": "Q-L1-08",
+      "level": "L1",
+      "concepts": [
+        "closeouts"
+      ],
+      "competency": "L1-C1",
+      "difficulty": 4,
+      "lessons": [
+        "E2AL-007"
+      ],
+      "type": "multi",
+      "stem": "[FIXTURE] L1 question 8 (multi)",
+      "context": "[FIXTURE] context",
+      "media": {
+        "kind": "none"
+      },
+      "explanation": "[FIXTURE] explanation",
+      "source": "E2AL-007 [FIXTURE]",
+      "review": "COACH_REVIEW",
+      "options": [
+        {
+          "id": "a",
+          "text": "Right A",
+          "correct": true,
+          "why": "x"
+        },
+        {
+          "id": "b",
+          "text": "Right B",
+          "correct": true,
+          "why": "x"
+        },
+        {
+          "id": "c",
+          "text": "Wrong C",
+          "correct": false,
+          "why": "x"
+        }
+      ]
+    },
+    {
+      "id": "Q-L1-09",
+      "level": "L1",
+      "concepts": [
+        "spacing-drive-kick"
+      ],
+      "competency": "L1-C1",
+      "difficulty": 5,
+      "lessons": [
+        "E2AL-015"
+      ],
+      "type": "order",
+      "stem": "[FIXTURE] L1 question 9 (order)",
+      "context": "[FIXTURE] context",
+      "media": {
+        "kind": "none"
+      },
+      "explanation": "[FIXTURE] explanation",
+      "source": "E2AL-015 [FIXTURE]",
+      "review": "COACH_REVIEW",
+      "options": [
+        {
+          "id": "a",
+          "text": "First",
+          "correct": true,
+          "why": ""
+        },
+        {
+          "id": "b",
+          "text": "Second",
+          "correct": true,
+          "why": ""
+        },
+        {
+          "id": "c",
+          "text": "Third",
+          "correct": true,
+          "why": ""
+        }
+      ]
+    },
+    {
+      "id": "Q-L1-10",
+      "level": "L1",
+      "concepts": [
+        "off-ball-cuts"
+      ],
+      "competency": "L1-C1",
+      "difficulty": 1,
+      "lessons": [
+        "E2AL-016"
+      ],
+      "type": "diagram",
+      "stem": "[FIXTURE] L1 question 10 (diagram)",
+      "context": "[FIXTURE] context",
+      "media": {
+        "kind": "svg",
+        "ref": "E2AL-001_drill1.svg"
+      },
+      "explanation": "[FIXTURE] explanation",
+      "source": "E2AL-016 [FIXTURE]",
+      "review": "COACH_REVIEW",
+      "options": [
+        {
+          "id": "a",
+          "text": "Right answer",
+          "correct": true,
+          "why": "x"
+        },
+        {
+          "id": "b",
+          "text": "Wrong answer 1",
+          "correct": false,
+          "why": "x"
+        },
+        {
+          "id": "c",
+          "text": "Wrong answer 2",
+          "correct": false,
+          "why": "x"
+        }
+      ]
+    },
+    {
+      "id": "Q-L1-11",
+      "level": "L1",
+      "concepts": [
+        "closeouts"
+      ],
+      "competency": "L1-C1",
+      "difficulty": 2,
+      "lessons": [
+        "E2AL-020"
+      ],
+      "type": "mcq",
+      "stem": "[FIXTURE] L1 question 11 (mcq)",
+      "context": "[FIXTURE] context",
+      "media": {
+        "kind": "none"
+      },
+      "explanation": "[FIXTURE] explanation",
+      "source": "E2AL-020 [FIXTURE]",
+      "review": "COACH_REVIEW",
+      "options": [
+        {
+          "id": "a",
+          "text": "Right answer",
+          "correct": true,
+          "why": "x"
+        },
+        {
+          "id": "b",
+          "text": "Wrong answer 1",
+          "correct": false,
+          "why": "x"
+        },
+        {
+          "id": "c",
+          "text": "Wrong answer 2",
+          "correct": false,
+          "why": "x"
+        }
+      ]
+    },
+    {
+      "id": "Q-L1-12",
+      "level": "L1",
+      "concepts": [
+        "spacing-drive-kick"
+      ],
+      "competency": "L1-C1",
+      "difficulty": 3,
+      "lessons": [
+        "E2AL-007"
+      ],
+      "type": "mcq",
+      "stem": "[FIXTURE] L1 question 12 (mcq)",
+      "context": "[FIXTURE] context",
+      "media": {
+        "kind": "none"
+      },
+      "explanation": "[FIXTURE] explanation",
+      "source": "E2AL-007 [FIXTURE]",
+      "review": "COACH_REVIEW",
+      "options": [
+        {
+          "id": "a",
+          "text": "Right answer",
+          "correct": true,
+          "why": "x"
+        },
+        {
+          "id": "b",
+          "text": "Wrong answer 1",
+          "correct": false,
+          "why": "x"
+        },
+        {
+          "id": "c",
+          "text": "Wrong answer 2",
+          "correct": false,
+          "why": "x"
+        }
+      ]
+    },
+    {
+      "id": "Q-L2-01",
+      "level": "L2",
+      "concepts": [
+        "pnr-coverages"
+      ],
+      "competency": "L2-C1",
+      "difficulty": 2,
+      "lessons": [
+        "E2AL-004"
+      ],
+      "type": "decision",
+      "stem": "[FIXTURE] L2 question 1 (decision)",
+      "context": "[FIXTURE] context",
+      "media": {
+        "kind": "situation",
+        "ref": "S-L2-1"
+      },
+      "explanation": "[FIXTURE] explanation",
+      "source": "E2AL-004 [FIXTURE]",
+      "review": "COACH_REVIEW",
+      "options": [
+        {
+          "id": "a",
+          "text": "Right answer",
+          "correct": true,
+          "why": "x"
+        },
+        {
+          "id": "b",
+          "text": "Wrong answer 1",
+          "correct": false,
+          "why": "x"
+        },
+        {
+          "id": "c",
+          "text": "Wrong answer 2",
+          "correct": false,
+          "why": "x"
+        }
+      ]
+    },
+    {
+      "id": "Q-L2-02",
+      "level": "L2",
+      "concepts": [
+        "help-rotation"
+      ],
+      "competency": "L2-C1",
+      "difficulty": 3,
+      "lessons": [
+        "E2AL-009"
+      ],
+      "type": "multi",
+      "stem": "[FIXTURE] L2 question 2 (multi)",
+      "context": "[FIXTURE] context",
+      "media": {
+        "kind": "none"
+      },
+      "explanation": "[FIXTURE] explanation",
+      "source": "E2AL-009 [FIXTURE]",
+      "review": "COACH_REVIEW",
+      "options": [
+        {
+          "id": "a",
+          "text": "Right A",
+          "correct": true,
+          "why": "x"
+        },
+        {
+          "id": "b",
+          "text": "Right B",
+          "correct": true,
+          "why": "x"
+        },
+        {
+          "id": "c",
+          "text": "Wrong C",
+          "correct": false,
+          "why": "x"
+        }
+      ]
+    },
+    {
+      "id": "Q-L2-03",
+      "level": "L2",
+      "concepts": [
+        "zone-attack-principles"
+      ],
+      "competency": "L2-C1",
+      "difficulty": 4,
+      "lessons": [
+        "E2AL-047"
+      ],
+      "type": "order",
+      "stem": "[FIXTURE] L2 question 3 (order)",
+      "context": "[FIXTURE] context",
+      "media": {
+        "kind": "none"
+      },
+      "explanation": "[FIXTURE] explanation",
+      "source": "E2AL-047 [FIXTURE]",
+      "review": "COACH_REVIEW",
+      "options": [
+        {
+          "id": "a",
+          "text": "First",
+          "correct": true,
+          "why": ""
+        },
+        {
+          "id": "b",
+          "text": "Second",
+          "correct": true,
+          "why": ""
+        },
+        {
+          "id": "c",
+          "text": "Third",
+          "correct": true,
+          "why": ""
+        }
+      ]
+    },
+    {
+      "id": "Q-L2-04",
+      "level": "L2",
+      "concepts": [
+        "pnr-coverages"
+      ],
+      "competency": "L2-C1",
+      "difficulty": 5,
+      "lessons": [
+        "E2AL-001"
+      ],
+      "type": "diagram",
+      "stem": "[FIXTURE] L2 question 4 (diagram)",
+      "context": "[FIXTURE] context",
+      "media": {
+        "kind": "svg",
+        "ref": "E2AL-001_drill1.svg"
+      },
+      "explanation": "[FIXTURE] explanation",
+      "source": "E2AL-001 [FIXTURE]",
+      "review": "COACH_REVIEW",
+      "options": [
+        {
+          "id": "a",
+          "text": "Right answer",
+          "correct": true,
+          "why": "x"
+        },
+        {
+          "id": "b",
+          "text": "Wrong answer 1",
+          "correct": false,
+          "why": "x"
+        },
+        {
+          "id": "c",
+          "text": "Wrong answer 2",
+          "correct": false,
+          "why": "x"
+        }
+      ]
+    },
+    {
+      "id": "Q-L2-05",
+      "level": "L2",
+      "concepts": [
+        "help-rotation"
+      ],
+      "competency": "L2-C1",
+      "difficulty": 1,
+      "lessons": [
+        "E2AL-004"
+      ],
+      "type": "mcq",
+      "stem": "[FIXTURE] L2 question 5 (mcq)",
+      "context": "[FIXTURE] context",
+      "media": {
+        "kind": "none"
+      },
+      "explanation": "[FIXTURE] explanation",
+      "source": "E2AL-004 [FIXTURE]",
+      "review": "COACH_REVIEW",
+      "options": [
+        {
+          "id": "a",
+          "text": "Right answer",
+          "correct": true,
+          "why": "x"
+        },
+        {
+          "id": "b",
+          "text": "Wrong answer 1",
+          "correct": false,
+          "why": "x"
+        },
+        {
+          "id": "c",
+          "text": "Wrong answer 2",
+          "correct": false,
+          "why": "x"
+        }
+      ]
+    },
+    {
+      "id": "Q-L2-06",
+      "level": "L2",
+      "concepts": [
+        "zone-attack-principles"
+      ],
+      "competency": "L2-C1",
+      "difficulty": 2,
+      "lessons": [
+        "E2AL-009"
+      ],
+      "type": "mcq",
+      "stem": "[FIXTURE] L2 question 6 (mcq)",
+      "context": "[FIXTURE] context",
+      "media": {
+        "kind": "none"
+      },
+      "explanation": "[FIXTURE] explanation",
+      "source": "E2AL-009 [FIXTURE]",
+      "review": "COACH_REVIEW",
+      "options": [
+        {
+          "id": "a",
+          "text": "Right answer",
+          "correct": true,
+          "why": "x"
+        },
+        {
+          "id": "b",
+          "text": "Wrong answer 1",
+          "correct": false,
+          "why": "x"
+        },
+        {
+          "id": "c",
+          "text": "Wrong answer 2",
+          "correct": false,
+          "why": "x"
+        }
+      ]
+    },
+    {
+      "id": "Q-L2-07",
+      "level": "L2",
+      "concepts": [
+        "pnr-coverages"
+      ],
+      "competency": "L2-C1",
+      "difficulty": 3,
+      "lessons": [
+        "E2AL-047"
+      ],
+      "type": "decision",
+      "stem": "[FIXTURE] L2 question 7 (decision)",
+      "context": "[FIXTURE] context",
+      "media": {
+        "kind": "situation",
+        "ref": "S-L2-1"
+      },
+      "explanation": "[FIXTURE] explanation",
+      "source": "E2AL-047 [FIXTURE]",
+      "review": "COACH_REVIEW",
+      "options": [
+        {
+          "id": "a",
+          "text": "Right answer",
+          "correct": true,
+          "why": "x"
+        },
+        {
+          "id": "b",
+          "text": "Wrong answer 1",
+          "correct": false,
+          "why": "x"
+        },
+        {
+          "id": "c",
+          "text": "Wrong answer 2",
+          "correct": false,
+          "why": "x"
+        }
+      ]
+    },
+    {
+      "id": "Q-L2-08",
+      "level": "L2",
+      "concepts": [
+        "help-rotation"
+      ],
+      "competency": "L2-C1",
+      "difficulty": 4,
+      "lessons": [
+        "E2AL-001"
+      ],
+      "type": "multi",
+      "stem": "[FIXTURE] L2 question 8 (multi)",
+      "context": "[FIXTURE] context",
+      "media": {
+        "kind": "none"
+      },
+      "explanation": "[FIXTURE] explanation",
+      "source": "E2AL-001 [FIXTURE]",
+      "review": "COACH_REVIEW",
+      "options": [
+        {
+          "id": "a",
+          "text": "Right A",
+          "correct": true,
+          "why": "x"
+        },
+        {
+          "id": "b",
+          "text": "Right B",
+          "correct": true,
+          "why": "x"
+        },
+        {
+          "id": "c",
+          "text": "Wrong C",
+          "correct": false,
+          "why": "x"
+        }
+      ]
+    },
+    {
+      "id": "Q-L2-09",
+      "level": "L2",
+      "concepts": [
+        "zone-attack-principles"
+      ],
+      "competency": "L2-C1",
+      "difficulty": 5,
+      "lessons": [
+        "E2AL-004"
+      ],
+      "type": "order",
+      "stem": "[FIXTURE] L2 question 9 (order)",
+      "context": "[FIXTURE] context",
+      "media": {
+        "kind": "none"
+      },
+      "explanation": "[FIXTURE] explanation",
+      "source": "E2AL-004 [FIXTURE]",
+      "review": "COACH_REVIEW",
+      "options": [
+        {
+          "id": "a",
+          "text": "First",
+          "correct": true,
+          "why": ""
+        },
+        {
+          "id": "b",
+          "text": "Second",
+          "correct": true,
+          "why": ""
+        },
+        {
+          "id": "c",
+          "text": "Third",
+          "correct": true,
+          "why": ""
+        }
+      ]
+    },
+    {
+      "id": "Q-L2-10",
+      "level": "L2",
+      "concepts": [
+        "pnr-coverages"
+      ],
+      "competency": "L2-C1",
+      "difficulty": 1,
+      "lessons": [
+        "E2AL-009"
+      ],
+      "type": "diagram",
+      "stem": "[FIXTURE] L2 question 10 (diagram)",
+      "context": "[FIXTURE] context",
+      "media": {
+        "kind": "svg",
+        "ref": "E2AL-001_drill1.svg"
+      },
+      "explanation": "[FIXTURE] explanation",
+      "source": "E2AL-009 [FIXTURE]",
+      "review": "COACH_REVIEW",
+      "options": [
+        {
+          "id": "a",
+          "text": "Right answer",
+          "correct": true,
+          "why": "x"
+        },
+        {
+          "id": "b",
+          "text": "Wrong answer 1",
+          "correct": false,
+          "why": "x"
+        },
+        {
+          "id": "c",
+          "text": "Wrong answer 2",
+          "correct": false,
+          "why": "x"
+        }
+      ]
+    },
+    {
+      "id": "Q-L2-11",
+      "level": "L2",
+      "concepts": [
+        "help-rotation"
+      ],
+      "competency": "L2-C1",
+      "difficulty": 2,
+      "lessons": [
+        "E2AL-047"
+      ],
+      "type": "mcq",
+      "stem": "[FIXTURE] L2 question 11 (mcq)",
+      "context": "[FIXTURE] context",
+      "media": {
+        "kind": "none"
+      },
+      "explanation": "[FIXTURE] explanation",
+      "source": "E2AL-047 [FIXTURE]",
+      "review": "COACH_REVIEW",
+      "options": [
+        {
+          "id": "a",
+          "text": "Right answer",
+          "correct": true,
+          "why": "x"
+        },
+        {
+          "id": "b",
+          "text": "Wrong answer 1",
+          "correct": false,
+          "why": "x"
+        },
+        {
+          "id": "c",
+          "text": "Wrong answer 2",
+          "correct": false,
+          "why": "x"
+        }
+      ]
+    },
+    {
+      "id": "Q-L2-12",
+      "level": "L2",
+      "concepts": [
+        "zone-attack-principles"
+      ],
+      "competency": "L2-C1",
+      "difficulty": 3,
+      "lessons": [
+        "E2AL-001"
+      ],
+      "type": "mcq",
+      "stem": "[FIXTURE] L2 question 12 (mcq)",
+      "context": "[FIXTURE] context",
+      "media": {
+        "kind": "none"
+      },
+      "explanation": "[FIXTURE] explanation",
+      "source": "E2AL-001 [FIXTURE]",
+      "review": "COACH_REVIEW",
+      "options": [
+        {
+          "id": "a",
+          "text": "Right answer",
+          "correct": true,
+          "why": "x"
+        },
+        {
+          "id": "b",
+          "text": "Wrong answer 1",
+          "correct": false,
+          "why": "x"
+        },
+        {
+          "id": "c",
+          "text": "Wrong answer 2",
+          "correct": false,
+          "why": "x"
+        }
+      ]
+    },
+    {
+      "id": "Q-L3-01",
+      "level": "L3",
+      "concepts": [
+        "horns"
+      ],
+      "competency": "L3-C1",
+      "difficulty": 2,
+      "lessons": [
+        "E2AL-044"
+      ],
+      "type": "decision",
+      "stem": "[FIXTURE] L3 question 1 (decision)",
+      "context": "[FIXTURE] context",
+      "media": {
+        "kind": "situation",
+        "ref": "S-L3-1"
+      },
+      "explanation": "[FIXTURE] explanation",
+      "source": "E2AL-044 [FIXTURE]",
+      "review": "COACH_REVIEW",
+      "options": [
+        {
+          "id": "a",
+          "text": "Right answer",
+          "correct": true,
+          "why": "x"
+        },
+        {
+          "id": "b",
+          "text": "Wrong answer 1",
+          "correct": false,
+          "why": "x"
+        },
+        {
+          "id": "c",
+          "text": "Wrong answer 2",
+          "correct": false,
+          "why": "x"
+        }
+      ]
+    },
+    {
+      "id": "Q-L3-02",
+      "level": "L3",
+      "concepts": [
+        "pnr-offense-reads"
+      ],
+      "competency": "L3-C1",
+      "difficulty": 3,
+      "lessons": [
+        "E2AL-050"
+      ],
+      "type": "multi",
+      "stem": "[FIXTURE] L3 question 2 (multi)",
+      "context": "[FIXTURE] context",
+      "media": {
+        "kind": "none"
+      },
+      "explanation": "[FIXTURE] explanation",
+      "source": "E2AL-050 [FIXTURE]",
+      "review": "COACH_REVIEW",
+      "options": [
+        {
+          "id": "a",
+          "text": "Right A",
+          "correct": true,
+          "why": "x"
+        },
+        {
+          "id": "b",
+          "text": "Right B",
+          "correct": true,
+          "why": "x"
+        },
+        {
+          "id": "c",
+          "text": "Wrong C",
+          "correct": false,
+          "why": "x"
+        }
+      ]
+    },
+    {
+      "id": "Q-L3-03",
+      "level": "L3",
+      "concepts": [
+        "spain-pnr"
+      ],
+      "competency": "L3-C1",
+      "difficulty": 4,
+      "lessons": [
+        "E2AL-003"
+      ],
+      "type": "order",
+      "stem": "[FIXTURE] L3 question 3 (order)",
+      "context": "[FIXTURE] context",
+      "media": {
+        "kind": "none"
+      },
+      "explanation": "[FIXTURE] explanation",
+      "source": "E2AL-003 [FIXTURE]",
+      "review": "COACH_REVIEW",
+      "options": [
+        {
+          "id": "a",
+          "text": "First",
+          "correct": true,
+          "why": ""
+        },
+        {
+          "id": "b",
+          "text": "Second",
+          "correct": true,
+          "why": ""
+        },
+        {
+          "id": "c",
+          "text": "Third",
+          "correct": true,
+          "why": ""
+        }
+      ]
+    },
+    {
+      "id": "Q-L3-04",
+      "level": "L3",
+      "concepts": [
+        "horns"
+      ],
+      "competency": "L3-C1",
+      "difficulty": 5,
+      "lessons": [
+        "E2AL-044"
+      ],
+      "type": "diagram",
+      "stem": "[FIXTURE] L3 question 4 (diagram)",
+      "context": "[FIXTURE] context",
+      "media": {
+        "kind": "svg",
+        "ref": "E2AL-001_drill1.svg"
+      },
+      "explanation": "[FIXTURE] explanation",
+      "source": "E2AL-044 [FIXTURE]",
+      "review": "COACH_REVIEW",
+      "options": [
+        {
+          "id": "a",
+          "text": "Right answer",
+          "correct": true,
+          "why": "x"
+        },
+        {
+          "id": "b",
+          "text": "Wrong answer 1",
+          "correct": false,
+          "why": "x"
+        },
+        {
+          "id": "c",
+          "text": "Wrong answer 2",
+          "correct": false,
+          "why": "x"
+        }
+      ]
+    },
+    {
+      "id": "Q-L3-05",
+      "level": "L3",
+      "concepts": [
+        "pnr-offense-reads"
+      ],
+      "competency": "L3-C1",
+      "difficulty": 1,
+      "lessons": [
+        "E2AL-050"
+      ],
+      "type": "mcq",
+      "stem": "[FIXTURE] L3 question 5 (mcq)",
+      "context": "[FIXTURE] context",
+      "media": {
+        "kind": "none"
+      },
+      "explanation": "[FIXTURE] explanation",
+      "source": "E2AL-050 [FIXTURE]",
+      "review": "COACH_REVIEW",
+      "options": [
+        {
+          "id": "a",
+          "text": "Right answer",
+          "correct": true,
+          "why": "x"
+        },
+        {
+          "id": "b",
+          "text": "Wrong answer 1",
+          "correct": false,
+          "why": "x"
+        },
+        {
+          "id": "c",
+          "text": "Wrong answer 2",
+          "correct": false,
+          "why": "x"
+        }
+      ]
+    },
+    {
+      "id": "Q-L3-06",
+      "level": "L3",
+      "concepts": [
+        "spain-pnr"
+      ],
+      "competency": "L3-C1",
+      "difficulty": 2,
+      "lessons": [
+        "E2AL-003"
+      ],
+      "type": "mcq",
+      "stem": "[FIXTURE] L3 question 6 (mcq)",
+      "context": "[FIXTURE] context",
+      "media": {
+        "kind": "none"
+      },
+      "explanation": "[FIXTURE] explanation",
+      "source": "E2AL-003 [FIXTURE]",
+      "review": "COACH_REVIEW",
+      "options": [
+        {
+          "id": "a",
+          "text": "Right answer",
+          "correct": true,
+          "why": "x"
+        },
+        {
+          "id": "b",
+          "text": "Wrong answer 1",
+          "correct": false,
+          "why": "x"
+        },
+        {
+          "id": "c",
+          "text": "Wrong answer 2",
+          "correct": false,
+          "why": "x"
+        }
+      ]
+    },
+    {
+      "id": "Q-L3-07",
+      "level": "L3",
+      "concepts": [
+        "horns"
+      ],
+      "competency": "L3-C1",
+      "difficulty": 3,
+      "lessons": [
+        "E2AL-044"
+      ],
+      "type": "decision",
+      "stem": "[FIXTURE] L3 question 7 (decision)",
+      "context": "[FIXTURE] context",
+      "media": {
+        "kind": "situation",
+        "ref": "S-L3-1"
+      },
+      "explanation": "[FIXTURE] explanation",
+      "source": "E2AL-044 [FIXTURE]",
+      "review": "COACH_REVIEW",
+      "options": [
+        {
+          "id": "a",
+          "text": "Right answer",
+          "correct": true,
+          "why": "x"
+        },
+        {
+          "id": "b",
+          "text": "Wrong answer 1",
+          "correct": false,
+          "why": "x"
+        },
+        {
+          "id": "c",
+          "text": "Wrong answer 2",
+          "correct": false,
+          "why": "x"
+        }
+      ]
+    },
+    {
+      "id": "Q-L3-08",
+      "level": "L3",
+      "concepts": [
+        "pnr-offense-reads"
+      ],
+      "competency": "L3-C1",
+      "difficulty": 4,
+      "lessons": [
+        "E2AL-050"
+      ],
+      "type": "multi",
+      "stem": "[FIXTURE] L3 question 8 (multi)",
+      "context": "[FIXTURE] context",
+      "media": {
+        "kind": "none"
+      },
+      "explanation": "[FIXTURE] explanation",
+      "source": "E2AL-050 [FIXTURE]",
+      "review": "COACH_REVIEW",
+      "options": [
+        {
+          "id": "a",
+          "text": "Right A",
+          "correct": true,
+          "why": "x"
+        },
+        {
+          "id": "b",
+          "text": "Right B",
+          "correct": true,
+          "why": "x"
+        },
+        {
+          "id": "c",
+          "text": "Wrong C",
+          "correct": false,
+          "why": "x"
+        }
+      ]
+    },
+    {
+      "id": "Q-L3-09",
+      "level": "L3",
+      "concepts": [
+        "spain-pnr"
+      ],
+      "competency": "L3-C1",
+      "difficulty": 5,
+      "lessons": [
+        "E2AL-003"
+      ],
+      "type": "order",
+      "stem": "[FIXTURE] L3 question 9 (order)",
+      "context": "[FIXTURE] context",
+      "media": {
+        "kind": "none"
+      },
+      "explanation": "[FIXTURE] explanation",
+      "source": "E2AL-003 [FIXTURE]",
+      "review": "COACH_REVIEW",
+      "options": [
+        {
+          "id": "a",
+          "text": "First",
+          "correct": true,
+          "why": ""
+        },
+        {
+          "id": "b",
+          "text": "Second",
+          "correct": true,
+          "why": ""
+        },
+        {
+          "id": "c",
+          "text": "Third",
+          "correct": true,
+          "why": ""
+        }
+      ]
+    },
+    {
+      "id": "Q-L3-10",
+      "level": "L3",
+      "concepts": [
+        "horns"
+      ],
+      "competency": "L3-C1",
+      "difficulty": 1,
+      "lessons": [
+        "E2AL-044"
+      ],
+      "type": "diagram",
+      "stem": "[FIXTURE] L3 question 10 (diagram)",
+      "context": "[FIXTURE] context",
+      "media": {
+        "kind": "svg",
+        "ref": "E2AL-001_drill1.svg"
+      },
+      "explanation": "[FIXTURE] explanation",
+      "source": "E2AL-044 [FIXTURE]",
+      "review": "COACH_REVIEW",
+      "options": [
+        {
+          "id": "a",
+          "text": "Right answer",
+          "correct": true,
+          "why": "x"
+        },
+        {
+          "id": "b",
+          "text": "Wrong answer 1",
+          "correct": false,
+          "why": "x"
+        },
+        {
+          "id": "c",
+          "text": "Wrong answer 2",
+          "correct": false,
+          "why": "x"
+        }
+      ]
+    },
+    {
+      "id": "Q-L3-11",
+      "level": "L3",
+      "concepts": [
+        "pnr-offense-reads"
+      ],
+      "competency": "L3-C1",
+      "difficulty": 2,
+      "lessons": [
+        "E2AL-050"
+      ],
+      "type": "mcq",
+      "stem": "[FIXTURE] L3 question 11 (mcq)",
+      "context": "[FIXTURE] context",
+      "media": {
+        "kind": "none"
+      },
+      "explanation": "[FIXTURE] explanation",
+      "source": "E2AL-050 [FIXTURE]",
+      "review": "COACH_REVIEW",
+      "options": [
+        {
+          "id": "a",
+          "text": "Right answer",
+          "correct": true,
+          "why": "x"
+        },
+        {
+          "id": "b",
+          "text": "Wrong answer 1",
+          "correct": false,
+          "why": "x"
+        },
+        {
+          "id": "c",
+          "text": "Wrong answer 2",
+          "correct": false,
+          "why": "x"
+        }
+      ]
+    },
+    {
+      "id": "Q-L3-12",
+      "level": "L3",
+      "concepts": [
+        "spain-pnr"
+      ],
+      "competency": "L3-C1",
+      "difficulty": 3,
+      "lessons": [
+        "E2AL-003"
+      ],
+      "type": "mcq",
+      "stem": "[FIXTURE] L3 question 12 (mcq)",
+      "context": "[FIXTURE] context",
+      "media": {
+        "kind": "none"
+      },
+      "explanation": "[FIXTURE] explanation",
+      "source": "E2AL-003 [FIXTURE]",
+      "review": "COACH_REVIEW",
+      "options": [
+        {
+          "id": "a",
+          "text": "Right answer",
+          "correct": true,
+          "why": "x"
+        },
+        {
+          "id": "b",
+          "text": "Wrong answer 1",
+          "correct": false,
+          "why": "x"
+        },
+        {
+          "id": "c",
+          "text": "Wrong answer 2",
+          "correct": false,
+          "why": "x"
+        }
+      ]
+    }
+  ]
+}

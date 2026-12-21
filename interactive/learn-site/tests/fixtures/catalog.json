@@ -1,0 +1,267 @@
+{
+  "schema": "e2a.learn.catalog/v1",
+  "items": [
+    {
+      "id": "E2AL-007",
+      "title": "[FIXTURE] E2AL-007",
+      "description": "[FIXTURE] description E2AL-007",
+      "category": "C",
+      "level": "L1",
+      "duration_s": null,
+      "language": "en",
+      "thumbnail": null,
+      "objectives": [
+        "[FIXTURE] objective"
+      ],
+      "order": 1,
+      "related": [],
+      "resources": {},
+      "questions": [
+        "Q-L1-01"
+      ],
+      "video_location": "private (project folder)",
+      "publication_status": "UNPUBLISHED",
+      "access": "FREE_DEMO"
+    },
+    {
+      "id": "E2AL-015",
+      "title": "[FIXTURE] E2AL-015",
+      "description": "[FIXTURE] description E2AL-015",
+      "category": "B",
+      "level": "L1",
+      "duration_s": null,
+      "language": "en",
+      "thumbnail": null,
+      "objectives": [
+        "[FIXTURE] objective"
+      ],
+      "order": 2,
+      "related": [],
+      "resources": {},
+      "questions": [
+        "Q-L1-01"
+      ],
+      "video_location": "private (project folder)",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS"
+    },
+    {
+      "id": "E2AL-016",
+      "title": "[FIXTURE] E2AL-016",
+      "description": "[FIXTURE] description E2AL-016",
+      "category": "D",
+      "level": "L1",
+      "duration_s": null,
+      "language": "en",
+      "thumbnail": null,
+      "objectives": [
+        "[FIXTURE] objective"
+      ],
+      "order": 3,
+      "related": [],
+      "resources": {},
+      "questions": [
+        "Q-L1-01"
+      ],
+      "video_location": "private (project folder)",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS"
+    },
+    {
+      "id": "E2AL-020",
+      "title": "[FIXTURE] E2AL-020",
+      "description": "[FIXTURE] description E2AL-020",
+      "category": "B",
+      "level": "L1",
+      "duration_s": null,
+      "language": "en",
+      "thumbnail": null,
+      "objectives": [
+        "[FIXTURE] objective"
+      ],
+      "order": 4,
+      "related": [],
+      "resources": {},
+      "questions": [
+        "Q-L1-01"
+      ],
+      "video_location": "private (project folder)",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS"
+    },
+    {
+      "id": "E2AL-001",
+      "title": "[FIXTURE] E2AL-001",
+      "description": "[FIXTURE] description E2AL-001",
+      "category": "C",
+      "level": "L2",
+      "duration_s": null,
+      "language": "en",
+      "thumbnail": null,
+      "objectives": [
+        "[FIXTURE] objective"
+      ],
+      "order": 5,
+      "related": [],
+      "resources": {},
+      "questions": [
+        "Q-L2-01"
+      ],
+      "video_location": "private (project folder)",
+      "publication_status": "UNPUBLISHED",
+      "access": "FREE_DEMO"
+    },
+    {
+      "id": "E2AL-004",
+      "title": "[FIXTURE] E2AL-004",
+      "description": "[FIXTURE] description E2AL-004",
+      "category": "E",
+      "level": "L2",
+      "duration_s": null,
+      "language": "en",
+      "thumbnail": null,
+      "objectives": [
+        "[FIXTURE] objective"
+      ],
+      "order": 6,
+      "related": [],
+      "resources": {},
+      "questions": [
+        "Q-L2-01"
+      ],
+      "video_location": "private (project folder)",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS"
+    },
+    {
+      "id": "E2AL-009",
+      "title": "[FIXTURE] E2AL-009",
+      "description": "[FIXTURE] description E2AL-009",
+      "category": "E",
+      "level": "L2",
+      "duration_s": null,
+      "language": "en",
+      "thumbnail": null,
+      "objectives": [
+        "[FIXTURE] objective"
+      ],
+      "order": 7,
+      "related": [],
+      "resources": {},
+      "questions": [
+        "Q-L2-01"
+      ],
+      "video_location": "private (project folder)",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS"
+    },
+    {
+      "id": "E2AL-047",
+      "title": "[FIXTURE] E2AL-047",
+      "description": "[FIXTURE] description E2AL-047",
+      "category": "C",
+      "level": "L2",
+      "duration_s": null,
+      "language": "en",
+      "thumbnail": null,
+      "objectives": [
+        "[FIXTURE] objective"
+      ],
+      "order": 8,
+      "related": [],
+      "resources": {},
+      "questions": [
+        "Q-L2-01"
+      ],
+      "video_location": "private (project folder)",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS"
+    },
+    {
+      "id": "E2AL-003",
+      "title": "[FIXTURE] E2AL-003",
+      "description": "[FIXTURE] description E2AL-003",
+      "category": "C",
+      "level": "L3",
+      "duration_s": null,
+      "language": "en",
+      "thumbnail": null,
+      "objectives": [
+        "[FIXTURE] objective"
+      ],
+      "order": 9,
+      "related": [],
+      "resources": {},
+      "questions": [
+        "Q-L3-01"
+      ],
+      "video_location": "private (project folder)",
+      "publication_status": "UNPUBLISHED",
+      "access": "FREE_DEMO"
+    },
+    {
+      "id": "E2AL-044",
+      "title": "[FIXTURE] E2AL-044",
+      "description": "[FIXTURE] description E2AL-044",
+      "category": "E",
+      "level": "L3",
+      "duration_s": null,
+      "language": "en",
+      "thumbnail": null,
+      "objectives": [
+        "[FIXTURE] objective"
+      ],
+      "order": 10,
+      "related": [],
+      "resources": {},
+      "questions": [
+        "Q-L3-01"
+      ],
+      "video_location": "private (project folder)",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS"
+    },
+    {
+      "id": "E2AL-050",
+      "title": "[FIXTURE] E2AL-050",
+      "description": "[FIXTURE] description E2AL-050",
+      "category": "C",
+      "level": "L3",
+      "duration_s": null,
+      "language": "en",
+      "thumbnail": null,
+      "objectives": [
+        "[FIXTURE] objective"
+      ],
+      "order": 11,
+      "related": [],
+      "resources": {},
+      "questions": [
+        "Q-L3-01"
+      ],
+      "video_location": "private (project folder)",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS"
+    },
+    {
+      "id": "E2AL-N01",
+      "title": "[FIXTURE] Planned lesson",
+      "description": "[FIXTURE] description E2AL-N01",
+      "category": "A",
+      "level": "L1",
+      "duration_s": null,
+      "language": "en",
+      "thumbnail": null,
+      "objectives": [
+        "[FIXTURE] objective"
+      ],
+      "order": 12,
+      "related": [],
+      "resources": {},
+      "questions": [],
+      "video_location": "NOT_RENDERED",
+      "publication_status": "UNPUBLISHED",
+      "access": "MEMBERS"
+    }
+  ]
+}

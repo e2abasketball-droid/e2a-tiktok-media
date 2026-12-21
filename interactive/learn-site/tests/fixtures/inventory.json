@@ -1,0 +1,31 @@
+{
+  "schema": "e2a.learn.inventory/v1",
+  "generated": "2026-12-21T00:00:00Z",
+  "videos": [
+    {
+      "id": "E2AL-001",
+      "title": "[FIXTURE] inventory title 001",
+      "category": "C",
+      "level": "L2",
+      "current_version": "V7",
+      "master_location": "private",
+      "duration_s": 300.0,
+      "sha256": null,
+      "audio_status": "x",
+      "graphics_status": "x",
+      "tactical_status": "x",
+      "rules_status": "x",
+      "human_review": "pending",
+      "known_issues": [
+        {
+          "code": "FX-1",
+          "severity": "P2",
+          "desc": "[FIXTURE]",
+          "evidence": "[FIXTURE]"
+        }
+      ],
+      "dependencies": [],
+      "next_action": "[FIXTURE]"
+    }
+  ]
+}
