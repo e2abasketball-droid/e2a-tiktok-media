@@ -184,3 +184,6 @@ engine dump, test-play.mts, run_ball_suite):
 installed. spain-e-switch's test-play claim FAIL (X1-O5 1.70 m) is pre-existing and identical. 18 `-ss` plays installed.
 Classification: VALIDADO AUTOMÁTICAMENTE (geometry/physics); the fly starts (spain x4, chicago-v3 x2) need a human look.
 Still at player height (one before/after): SHOWROOM/S2/A_bbfix/screen_set_spain-d-drop_before_after.jpg.
+
+motionfix S2 (2026-12-21): `hammer-b-rim-ss`'s BODY_YAW_RATE regression (and the approved play's own O4 open-up snap) fixed
+by turn_budget.py -> `hammer-b-rim-ss-tb` installed (qc2 ERR 2 = the O1 ACCEL of the source; yaw 0). See TURN_BUDGET.md.

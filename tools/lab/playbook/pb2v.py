@@ -239,9 +239,37 @@ def _base_details(play_path, dump_path):
     return out
 
 
+TURN_BUDGET = False   # opt-in (--turn-budget, motionfix S2): pivot ramps + catchV2 on legacy held-ball shots, default off
+
+
+def _turn_budget(r, force_cv2=False):
+    """opt-in: tools/lab/motion/turn_budget.py on a compiled branch play (in place, generated file in DIR/plays), then
+    test-play again (catchV2 changes the sampler). Returns the info row."""
+    sys.path.insert(0, os.path.join(REPO, 'tools', 'lab', 'motion'))
+    import turn_budget as TB
+    P = json.load(open(r['path']))
+    palm_ok, palm = TB.palm_fix(P)
+    if force_cv2 and not P.get('catchV2'):
+        P['catchV2'] = True
+        palm = 'catchV2 set to match the other branches (same sampler for the shared prefix)'
+    P1, log, before, after, _ = TB.fix_play(P)
+    json.dump(P1, open(r['path'], 'w'), indent=1)
+    r['test_play'] = b2p.test_play(r['path'])
+    return {'version': TB.VERSION, 'palm': palm, 'yaw_err_before': len(before), 'yaw_err_after': len(after),
+            'ramps': [{k: x.get(k) for k in ('player', 'ok', 'ramp', 'pre_rotation_s', 'planned_peak', 'reason')} for x in log]}
+
+
 def phase_play(pb, out):
     pdir = os.path.join(out, 'plays')
     rep = b2p.convert(pb, pdir, run_engine=True, install=False, view_match=True)
+    if TURN_BUDGET:
+        sys.path.insert(0, os.path.join(REPO, 'tools', 'lab', 'motion'))
+        import turn_budget as TB
+        ok = [r for r in rep['branches'] if r.get('path') and not r.get('compile_error') and not r.get('dump_error')]
+        # catchV2 changes the sampler: when one branch needs it, every branch gets it (identical shared prefix)
+        cv2 = any(TB.palm_fix(json.load(open(r['path'])))[0] for r in ok)
+        for r in ok:
+            r['turn_budget'] = _turn_budget(r, force_cv2=cv2)
     errs, info = [], {'board_to_play': {k: v for k, v in rep.items() if k != 'branches'}, 'branches': {}}
     for e in rep['schema_errors']:
         errs.append(err('play', 'SCHEMA', e, fix_for('SCHEMA'), source='board_to_play.py'))
@@ -250,6 +278,8 @@ def phase_play(pb, out):
         bid = r['branch']
         b = branch_by_id(pb, bid)
         bi = {'id': r.get('id'), 'play': r.get('path'), 'ok_board_to_play': r['ok']}
+        if r.get('turn_budget'):
+            bi['turn_budget'] = r['turn_budget']
         info['branches'][bid] = bi
         if r.get('compile_error'):
             errs.append(err('play', 'COMPILE', r['compile_error'], fix_for('SCHEMA'), bid, where=f'branch {bid}', source='compiler.py'))
@@ -931,7 +961,11 @@ def main(argv=None):
     ap.add_argument('--until', choices=PHASES + ['two_reads'], help='stop after this phase')
     ap.add_argument('--two-reads', action='store_true', help='candidate = shared setup once, MG card + branch A, MG card + branch B '
                     '(same camera, <= 12 s, silent, 9:16); replaces phases 4-5')
+    ap.add_argument('--turn-budget', action='store_true', help='opt-in (motionfix): pivot ramps for standing turns '
+                    '(qc2 BODY_YAW_RATE) + catchV2 on legacy held-ball shots (BALL_PALM_GAP), tools/lab/motion/turn_budget.py')
     a = ap.parse_args(argv)
+    global TURN_BUDGET
+    TURN_BUDGET = a.turn_budget
     try:
         json.load(open(a.board))
     except (OSError, ValueError) as ex:

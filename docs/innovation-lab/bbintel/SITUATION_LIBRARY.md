@@ -124,3 +124,8 @@ bbfix S2 (2026-12-21): attacker collision avoidance (text2play `avoid_offense`, 
 text Backdoor, low-man help, ice and the owner's wing PnR (SWITCH read); installed `lab-s2-flare`, `lab-s2-split`,
 `lab-s2-backdoor-text`, `lab-s2-pnr-low-man-help`, `lab-s2-pnr-ice`, `lab-s2-wing-pnr-switch` (all gates PASS: board_to_play,
 test-play, run_ball_suite, ball_state V2, qc2 --no-skeleton, lint_play).
+
+motionfix S2 (2026-12-21): the BODY_YAW_RATE blockers are fixed by `tools/lab/motion/turn_budget.py` (pivot ramps, see
+docs/innovation-lab/animation/TURN_BUDGET.md): installed `lab-s2-zoom-tb` and `lab-s2-wing-pnr-drop-tb` (+catchV2 for the
+pull-up BALL_PALM_GAP), every author gate PASS. Still open: `lab-s2-zoom` cannot be solved by V3.3 (hand-off crash in
+motion33 presentSpot), and the owner-sentence DROP branch has a pre-existing TRUNK_INTERPENETRATION O2+X2 in pb2v phase 5.
