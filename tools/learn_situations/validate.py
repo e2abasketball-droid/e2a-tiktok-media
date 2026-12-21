@@ -11,7 +11,8 @@ Checks (all must pass):
             0.01 s, tolerance 1 mm; same ball holder at pause_t; ball events that end by pause_t - 0.05 identical)
             and the branches really diverge after it (each pair differs by > 0.5 m somewhere after pause_t)
   ball      possession: every pass leaves the current holder and the next event belongs to the receiver; shots and
-            layups by the holder; no carry: a held (not dribbled) ball covers <= 1.9 m (legal gather), else = travel
+            layups by the holder; no carry: a held (not dribbled) ball covers <= 1.9 m (legal gather; 2.6 m when it ends in a layup: catch
+            on the move + two steps, FIBA Art. 25.2.1), else = travel
   fiba      offensive 3 seconds (FIBA 2024 Art. 26): no attacker in the restricted area > 3.0 s while his team controls
             the ball (reset on a shot); everyone in bounds is checked by test-play
   react     defenders react after the decision: some defender moves >= 0.5 m within 1.5 s after pause_t
@@ -153,7 +154,9 @@ def check_ball(p):
             holder = e['player']
             if not e.get('dribble'):
                 L = plen(p['tracks'][e['player']], e['from'], e['to'])
-                if L > 1.9:
+                nx = ev[i + 1] if i + 1 < len(ev) else None
+                lim = 2.6 if nx is not None and nx['type'] == 'layup' else 1.9   # catch on the move + two-step gather
+                if L > lim:
                     errs.append(f'{p["id"]}: {e["player"]} carries the ball {L:.2f} m without dribbling ({e["from"]}-{e["to"]}): travel')
         elif e['type'] == 'pass':
             if holder is not None and e['from'] != holder:

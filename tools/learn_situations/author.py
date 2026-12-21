@@ -15,7 +15,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import sitlib as sl  # noqa: E402
-from sitlib import Branch, load_master  # noqa: E402
+from sitlib import Branch, load_master, r3  # noqa: E402
 
 REPO = sl.REPO
 PLAYS = os.path.join(REPO, 'template', 'tactical', 'plays')
@@ -146,7 +146,100 @@ def s_xout():
     return meta, plays
 
 
-SITUATIONS = [s_pnr_drop, s_help, s_xout]
+def s_lowman():
+    sid, ep, T = 'low-man', '044', 1.6
+    plays = {'a': master_choice(sid, 'a', ep, 'lowman', 'Low man leaves early and meets the roller (master E2AL-044 ch7)'),
+             'b': graft_choice(sid, 'b', ep, 'lowman', 'late', T, 'Low man waits: late weak-side help (master E2AL-044 mistake)')}
+    meta = {
+        'id': sid, 'title': 'Spain pick and roll: when does the low man leave the corner?', 'level': 'L2',
+        'concepts': ['help-defense', 'pick-and-roll', 'rotation'], 'role': 'X4, the low man in the weak-side corner',
+        'base': f'E2AL-{ep}/lowman', 'pause_t': T,
+        'prompt': 'You are X4, the low man. Both screen defenders are busy and five is turning to roll. Go now, or wait?',
+        'lessons': [L(ep, 174.9, 'When the first defenders are occupied, the low man protects the basket.'),
+                    L(ep, 180.5, 'He leaves the corner as the roller turns, not after the catch.'),
+                    L(ep, 185.6, 'He meets the roller early, outside the restricted area.'),
+                    L(ep, 276.9, 'Late weak-side help. The roller is already at the rim.')],
+        'choices': [
+            {'id': 'a', 'label': 'Leave now: meet the roller early', 'quality': 'best',
+             'result': 'You meet five outside the restricted area; the ball goes out to the corner and you recover with a controlled closeout.',
+             'why': 'He leaves the corner as the roller turns, not after the catch, and meets him early, outside the restricted area (E2AL-044 3:00, 3:05). The kick-out to your corner is the price: recover with a controlled closeout (3:10).'},
+            {'id': 'b', 'label': 'Wait for the catch, then help', 'quality': 'poor',
+             'result': 'Five catches on the move and scores before you arrive.',
+             'why': 'Late weak-side help: the roller is already at the rim (E2AL-044 4:37). Help that starts after the catch is too late.'}],
+        'source': 'E2AL-044 "Defending the Spain Pick and Roll": master lowman to the pause, then the sibling master late (X4 differs by 0.16 m at the pause, C1 blend 0.6 s).',
+        'review': 'REVIEW_REQUIRED (coach)'}
+    return meta, plays
+
+
+def s_lowman_closeout():
+    sid, ep, T = 'low-man-closeout', '044', 3.3
+    plays = {'a': master_choice(sid, 'a', ep, 'lowman', 'Controlled closeout (master E2AL-044 ch7)'),
+             'b': graft_choice(sid, 'b', ep, 'lowman', 'fly', T, 'Uncontrolled closeout (master E2AL-044 mistake)')}
+    meta = {
+        'id': sid, 'title': 'After the help: the low man closes out to the corner', 'level': 'L1',
+        'concepts': ['closeout', 'help-defense'], 'role': 'X4, the low man recovering to the corner shooter',
+        'base': f'E2AL-{ep}/lowman', 'pause_t': T,
+        'prompt': 'You stopped the roller; the ball is kicked out to your man in the corner. How do you close out?',
+        'lessons': [L(ep, 190.1, 'Then he recovers to his shooter with a controlled closeout.'),
+                    L(ep, 285.3, 'An uncontrolled closeout. One fake, and he drives past.'),
+                    L(ep, 290.2, 'The right way: short steps, high hands, stay in front.')],
+        'choices': [
+            {'id': 'a', 'label': 'Sprint, then short steps and high hands', 'quality': 'best',
+             'result': 'You arrive balanced and in front: no clean shot, no drive.',
+             'why': 'The extra pass: sprint, and close out under control (E2AL-044 3:46). Short steps, high hands, stay in front (4:50).'},
+            {'id': 'b', 'label': 'Fly at him to block the shot', 'quality': 'poor',
+             'result': 'One shot fake and he drives past you along the baseline.',
+             'why': 'An uncontrolled closeout. One fake, and he drives past (E2AL-044 4:45).'}],
+        'source': 'E2AL-044: master plays lowman and fly are identical until 3.3 s (no blend needed).',
+        'review': 'REVIEW_REQUIRED (coach)'}
+    return meta, plays
+
+
+def s_closeout():
+    sid, ep, T = 'attack-closeout', '020', 2.95
+    base, _ = load_master(ep, 'ex2')
+    b = Branch(base, T, f'learn-sit-{sid}-b', 'Attacking a flying closeout: shot anyway, contested miss')
+    for p in ('O1', 'O2', 'O4', 'O5', 'X1', 'X2', 'X4'):
+        b.stand(p, T + 0.6)
+    b.run('X3', [(-4.45, 6.0)], speed=5.0, acc=7.5, dec=7.0)
+    b.stand('O3', 3.3)
+    rim = b.miss('O3', 3.3, hit=0.18)
+    b.run('X5', [(0.35, 2.35)], t0=3.5, speed=2.5)
+    b.run('X4', [(-1.0, 2.5)], t0=3.6, speed=2.0)
+    b.ball.append({'type': 'hold', 'player': 'X5', 'from': r3(rim + 0.55), 'to': r3(rim + 1.6), 'rebound': 0.6})
+    b.holder, b.tb = 'X5', r3(rim + 1.6)
+    b.act('X5', {'type': 'chin', 'from': r3(rim + 0.55), 'to': r3(rim + 1.4), 'face': 'ball'})
+    pb = b.finalize()
+    for e in pb['ball']:
+        if e['type'] == 'shot':
+            e['contested'] = True
+    meta = {
+        'id': sid, 'title': 'Attacking a closeout: the defender flies at you', 'level': 'L1',
+        'concepts': ['closeout', 'decision-making'], 'role': 'O3, the wing receiving the kick-out',
+        'base': f'E2AL-{ep}/ex2', 'pause_t': T,
+        'prompt': 'You catch the kick-out. Your defender is sprinting at you, high hands, weight forward. Shoot, drive or hold?',
+        'lessons': [L(ep, 59.9, 'Far and late: shoot. Fast and out of control: drive. Under control: attack the side he gives you.'),
+                    L(ep, 112.3, 'This time the defender flies out to take away the shot. He is running too fast to stop. Catch, and drive past his shoulder.'),
+                    L(ep, 255.3, 'Predetermining the decision. He shoots, no matter what the defender does.'),
+                    L(ep, 267.1, 'Holding the ball too long. The advantage disappears.')],
+        'choices': [
+            {'id': 'a', 'label': 'Drive past his shoulder', 'quality': 'best',
+             'result': 'He cannot stop: you go by, the help arrives late, layup.',
+             'why': 'Fast and out of control: drive. He is running too fast to stop; drive past his shoulder, into the space he just left (E2AL-020 1:52). Attack his hip, not his chest (4:40).'},
+            {'id': 'b', 'label': 'Shoot it anyway', 'quality': 'poor',
+             'result': 'A contested jumper over high hands: miss, defensive rebound.',
+             'why': 'He closes out to take away the shot; shooting over him is predetermining the decision (E2AL-020 4:15). Far and late is the shot, not this.'},
+            {'id': 'c', 'label': 'Hold it and look', 'quality': 'poor',
+             'result': 'He recovers, the defense is set again, the ball goes back out.',
+             'why': 'Holding the ball too long: the advantage disappears (E2AL-020 4:27). Shoot, drive or pass in less than a second (4:31).'}],
+        'source': 'E2AL-020 "Attacking Defensive Closeouts": master ex2 (a), master ex2 to the pause then sibling master m-hold (c, C1 blend 0.7 s), authored contested miss (b).',
+        'review': 'REVIEW_REQUIRED (coach)'}
+    plays = {'a': master_choice(sid, 'a', ep, 'ex2', 'Flying closeout: drive past his shoulder (master E2AL-020)'), 'b': pb,
+             'c': graft_choice(sid, 'c', ep, 'ex2', 'm-hold', T, 'Flying closeout: holding the ball (master E2AL-020 m-hold)', blend=0.7)}
+    return meta, plays
+
+
+SITUATIONS = [s_pnr_drop, s_help, s_xout, s_lowman, s_lowman_closeout, s_closeout]
 
 
 def build(only=None):
