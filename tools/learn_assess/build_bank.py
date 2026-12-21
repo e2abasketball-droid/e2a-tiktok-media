@@ -197,7 +197,54 @@ def dedupe(items):
     return kept, dropped
 
 
+# ------------------------------------------------------------------------------------------------ academy reconciliation
+# Academy (docs/e2a-learn/academy/academy.json, academy agent) levels lessons by KNOWLEDGE REQUIRED. An item may not sit
+# below the lowest academy level of the lessons that teach it (an L1 exam must only test what L1 lessons teach): that is
+# the item's knowledge floor. Item hardness then decides between floor and above.
+# Provisional CMP-* (exam blueprints) map to academy competencies per level; lesson competencies win when present.
+CMP2ACADEMY = {
+    'L1': {'CMP-READ': 'L1-C1', 'CMP-SPACE': 'L1-C2', 'CMP-ACTIONS': 'L1-C3', 'CMP-DEF': 'L1-C4', 'CMP-ZONE': 'L1-C4',
+           'CMP-SYSTEMS': 'L1-C5', 'CMP-RULES': 'L1-C1'},
+    'L2': {'CMP-READ': 'L2-C1', 'CMP-SPACE': 'L2-C6', 'CMP-ACTIONS': 'L2-C3', 'CMP-DEF': 'L2-C4', 'CMP-ZONE': 'L2-C5',
+           'CMP-SYSTEMS': 'L2-C6', 'CMP-RULES': 'L2-C1'},
+    'L3': {'CMP-READ': 'L3-C5', 'CMP-SPACE': 'L3-C4', 'CMP-ACTIONS': 'L3-C1', 'CMP-DEF': 'L3-C2', 'CMP-ZONE': 'L3-C4',
+           'CMP-SYSTEMS': 'L3-C1', 'CMP-RULES': 'L3-C5'},
+}
+
+
+def academy():
+    if not os.path.exists(lib.ACADEMY):
+        return None
+    a = lib.jload(lib.ACADEMY)
+    return {'lessons': {l['id']: l for l in a.get('lessons', [])},
+            'competencies': {c['id']: c.get('name', '') for lv in a.get('levels', []) for c in lv.get('competencies', [])},
+            'status': a.get('status', '')}
+
+
+ACAD = academy()
+
+
+def floor_level(it):
+    if not ACAD:
+        return 'L1'
+    lv = [ACAD['lessons'][l]['level'] for l in it.get('lessons', []) if l in ACAD['lessons']]
+    return min(lv) if lv else 'L1'
+
+
+def academy_competencies(q):
+    if not ACAD:
+        return []
+    cs = sorted({c for l in q['lessons'] if l in ACAD['lessons'] for c in ACAD['lessons'][l].get('competencies', [])
+                 if c.startswith(q['level'] + '-')})
+    return cs or [CMP2ACADEMY[q['level']][q['competency']]]
+
+
 def select(items):
+    for i in items:
+        i['_floor'] = floor_level(i)
+        if i.get('level') and LEVEL_CMP_ORDER.index(i['level']) < LEVEL_CMP_ORDER.index(i['_floor']):
+            i['_raised'] = '%s->%s' % (i['level'], i['_floor'])
+            i['level'] = i['_floor']
     fixed = [i for i in items if i.get('level')]
     free = [i for i in items if not i.get('level')]
     for i in free:
@@ -220,9 +267,19 @@ def select(items):
         for r, i in enumerate(g):
             i['_p'] = (r + 0.5) / len(g)
     free.sort(key=lambda i: (round(i['_p'], 3), i['_h'], i['id']))
-    n1, n2 = slots['L1'], slots['L2']
-    for n, i in enumerate(free):
-        i['level'] = 'L1' if n < n1 else ('L2' if n < n1 + n2 else 'L3')
+    # fill L1 then L2 in percentile order, skipping items whose knowledge floor is above the level being filled
+    rest = list(free)
+    for lv in ('L1', 'L2'):
+        take = [i for i in rest if LEVEL_CMP_ORDER.index(i['_floor']) <= LEVEL_CMP_ORDER.index(lv)][:slots[lv]]
+        if len(take) < slots[lv]:
+            raise SystemExit('not enough %s-eligible items (knowledge floor): %d < %d' % (lv, len(take), slots[lv]))
+        ids = {id(i) for i in take}
+        for i in take:
+            i['level'] = lv
+        rest = [i for i in rest if id(i) not in ids]
+    for i in rest:
+        i['level'] = 'L3'
+    for i in free:
         i['difficulty'] = to_difficulty(i['_h'])
     return fixed + free, surplus
 
@@ -238,6 +295,9 @@ def finalize(it):
          'lesson_refs': [it['lesson_time']] if it.get('lesson_time') else [], 'type': it['type'], 'stem': it['stem'],
          'context': it.get('context', ''), 'media': m, 'options': it['options'], 'explanation': it['explanation'],
          'source': it['source'], 'review': it['review'], 'review_basis': it.get('review_basis', ''), 'origin': it['origin']}
+    q['academy_competencies'] = academy_competencies(q)
+    if it.get('_raised'):
+        q['level_note'] = 'level raised %s: academy level of its lesson(s) (knowledge floor)' % it['_raised']
     for k in ('rule', 'measured', 'geom'):
         if it.get(k):
             q[k] = it[k]
@@ -296,14 +356,19 @@ def build(write=True):
                       'official titles, federation licences or third-party accreditations.',
         'levels': lib.LEVELS,
         'competencies': sources.COMPETENCIES,
-        'competency_source': 'provisional (assess agent); to be reconciled with docs/e2a-learn/academy/academy.json',
+        'competency_source': ('CMP-* = assess blueprint competencies (provisional); academy_competencies = academy.json '
+                              'competencies (lesson competencies at the item level, else CMP2ACADEMY map). Item level >= '
+                              'lowest academy level of its lessons. Academy status: %s' % (ACAD['status'] if ACAD else 'academy.json not found')),
+        'academy_competencies': ACAD['competencies'] if ACAD else {},
         'proposed_concepts': RULE_CONCEPTS,
         'rulebook': 'FIBA Official Basketball Rules 2024 (article numbers); NBA differences noted per item; text not live-verified',
         'counts': {},
         'questions': bank_q,
     }
     bank['counts'] = counts(bank_q)
-    report = {'candidates': dict(n_cands), 'duplicates_dropped': dropped, 'surplus_not_selected': [i['id'] for i in surplus]}
+    report = {'academy': lib.ACADEMY if ACAD else None,
+              'levels_raised_by_knowledge_floor': sorted(i['id'] for i in chosen if i.get('_raised')),
+              'candidates': dict(n_cands), 'duplicates_dropped': dropped, 'surplus_not_selected': [i['id'] for i in surplus]}
     if write:
         for f in os.listdir(lib.MEDIA_DIR) if os.path.isdir(lib.MEDIA_DIR) else []:
             if f.endswith('.svg'):
@@ -322,6 +387,7 @@ def counts(qs):
     c = {'total': len(qs), 'by_level': collections.Counter(q['level'] for q in qs),
          'by_type': collections.Counter(q['type'] for q in qs), 'by_review': collections.Counter(q['review'] for q in qs),
          'by_competency': collections.Counter(q['competency'] for q in qs),
+         'by_level_academy_competency': collections.Counter('%s/%s' % (q['level'], c) for q in qs for c in q.get('academy_competencies', [])),
          'by_level_review': collections.Counter('%s/%s' % (q['level'], q['review']) for q in qs),
          'by_level_type': collections.Counter('%s/%s' % (q['level'], q['type']) for q in qs),
          'by_origin': collections.Counter(q['origin']['file'].split(' ')[0] for q in qs),

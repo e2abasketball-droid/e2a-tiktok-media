@@ -37,6 +37,15 @@ def valid_episode_ids():
     return ids
 
 
+def academy_lessons():
+    if os.path.exists(lib.ACADEMY):
+        try:
+            return {l['id']: l for l in lib.jload(lib.ACADEMY).get('lessons', [])}
+        except Exception:
+            return {}
+    return {}
+
+
 def validate(bank, media_root=None, check_dups=True):
     E, W = [], []
     if bank.get('schema') != 'e2a.learn.qbank/v1':
@@ -189,6 +198,19 @@ def validate(bank, media_root=None, check_dups=True):
                     if three != bool(o['correct']):
                         E.append('%s: spot %s geometry says %s points' % (qid, lab.group(1), 3 if three else 2))
     # ---------------------------------------------------------------- coverage
+    # academy reconciliation: knowledge floor + academy competencies must exist
+    acad = academy_lessons()
+    acomp = set((bank.get('academy_competencies') or {}).keys())
+    order = list(lib.LEVELS)
+    for q in qs:
+        lv = [acad[l]['level'] for l in q.get('lessons', []) if l in acad]
+        if lv and q.get('level') in order and order.index(q['level']) < order.index(min(lv)):
+            E.append('%s: level %s below the academy level of its lessons (%s)' % (q.get('id'), q['level'], min(lv)))
+        for c in q.get('academy_competencies', []):
+            if acomp and c not in acomp:
+                E.append('%s: unknown academy competency %s' % (q.get('id'), c))
+            elif not c.startswith(str(q.get('level')) + '-'):
+                E.append('%s: academy competency %s is not of level %s' % (q.get('id'), c, q.get('level')))
     by_lv = {lv: [q for q in qs if q.get('level') == lv] for lv in lib.LEVELS}
     for lv, n in MIN_PER_LEVEL.items():
         if len(by_lv[lv]) < n:

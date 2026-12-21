@@ -83,6 +83,20 @@ class Bank(unittest.TestCase):
     def test_bad_level(self):
         self._corrupt(lambda b: first(b, lambda q: True).update(level='L4'), 'bad level')
 
+    def test_below_academy_knowledge_floor(self):
+        b = copy.deepcopy(BANK)
+        acad = V.academy_lessons()
+        if not acad:
+            self.skipTest('academy.json not available')
+        q = first(b, lambda q: q['level'] == 'L3' and any(acad.get(l, {}).get('level') == 'L3' for l in q['lessons']))
+        q['level'] = 'L1'
+        self.assertTrue(any('academy level' in e for e in errs(b)))
+
+    def test_unknown_academy_competency(self):
+        b = copy.deepcopy(BANK)
+        first(b, lambda q: q['level'] == 'L2')['academy_competencies'] = ['L2-C99']
+        self.assertTrue(any('academy competency' in e for e in errs(b)))
+
     def test_media_leak(self):
         q = first(BANK, lambda q: q['media'].get('svg'))
         p = os.path.join(lib.OUT_DIR, q['media']['svg'])

@@ -1,4 +1,25 @@
 {
+  "academy": "/home/user/wt/academy/docs/e2a-learn/academy/academy.json",
+  "levels_raised_by_knowledge_floor": [
+    "Q-LSN-A-CLOSEOUTS-1-7",
+    "Q-LSN-E2AL-019-0",
+    "Q-LSN-E2AL-019-1",
+    "Q-LSN-E2AL-019-2",
+    "Q-LSN-E2AL-019-3",
+    "Q-LSN-E2AL-019-4",
+    "Q-LSN-E2AL-020-0",
+    "Q-LSN-E2AL-020-1",
+    "Q-LSN-E2AL-038-0",
+    "Q-LSN-E2AL-038-1",
+    "Q-LSN-E2AL-050-0",
+    "Q-ORD-stack-three",
+    "Q-RULE-backcourt-pass",
+    "Q-RULE-centre-line",
+    "Q-RULE-closely-guarded",
+    "Q-RULE-eight-seconds",
+    "Q-RULE-pivot-travel",
+    "Q-RULE-throw-in-five"
+  ],
   "candidates": {
     "rule": 33,
     "order": 12,

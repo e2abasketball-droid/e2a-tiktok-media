@@ -42,7 +42,8 @@ BLUEPRINTS = {
     'exams': [
         {'id': 'EXAM-L1', 'level': 'L1', 'name': 'E2A Basketball IQ - Foundation', 'items': 30, 'minutes': 40,
          'levels_from': {'L1': 1.0}, 'competency_min': {'CMP-READ': 3, 'CMP-SPACE': 4, 'CMP-DEF': 4, 'CMP-RULES': 5, 'CMP-ACTIONS': 2,
-                                                         'CMP-SYSTEMS': 3, 'CMP-ZONE': 2},
+                                                         'CMP-SYSTEMS': 1, 'CMP-ZONE': 0},
+         # academy.json teaches zones at L2 (L2-C5): no zone minimum at Foundation (knowledge floor)
          'difficulty_mix': {'easy': 0.85, 'medium': 0.15, 'hard': 0.0},
          'pass': {'overall_pct': 75, 'competency_min_pct': 60, 'competency_rule_min_items': 3},
          'family_max': 3,
@@ -51,8 +52,9 @@ BLUEPRINTS = {
                            'offense reads but no understanding of the rules).',
          'prerequisite': None},
         {'id': 'EXAM-L2', 'level': 'L2', 'name': 'E2A Basketball IQ - Intermediate', 'items': 40, 'minutes': 55,
-         'levels_from': {'L2': 0.85, 'L1': 0.15}, 'competency_min': {'CMP-READ': 4, 'CMP-SPACE': 3, 'CMP-ACTIONS': 5, 'CMP-ZONE': 5,
+         'levels_from': {'L2': 0.85, 'L1': 0.15}, 'competency_min': {'CMP-READ': 4, 'CMP-SPACE': 0, 'CMP-ACTIONS': 5, 'CMP-ZONE': 5,
                                                                       'CMP-DEF': 5, 'CMP-SYSTEMS': 5, 'CMP-RULES': 5},
+         # academy.json teaches spacing at L1 (L1-C2); at L2 it is revisited only through the 15 % Foundation share
          'difficulty_mix': {'easy': 0.45, 'medium': 0.55, 'hard': 0.0},
          'pass': {'overall_pct': 75, 'competency_min_pct': 60, 'competency_rule_min_items': 3},
          'family_max': 4,
