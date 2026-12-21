@@ -177,3 +177,11 @@ merged, and passed as windowed smart_camera subjects `X4@a-b` (new opt-in spec s
 lab-lm-right-v2 1.9-5.9 s (integ2 layers, budget 2): VI defenders in the 9:16 safe area 96.0 % -> 100 %, median player height
 8.66 % -> 8.14 % (all 10: 8.63 -> 8.21). Bench: `tools/lab/camera/vi_bench.py`. Demo props: `tools/lab/integ/gen_integ3_props.py`.
 Tests: +2 JS (analytics.test.mts, 21 pass), +4 pytest (37 pass in cut planner + smart camera). Showroom: `SHOWROOM/visual_intelligence/integ3/`.
+
+## 9. Session 2 wave 2 (`lab/vis3int`): `shot.vis3` (opt-in)
+
+**Engine (opt-in)**: `template/src/t3d/Tactical3D.tsx` `Shot3.vis3 = {layers, look, budget, yaw, scale, spot, pair, focus, labels,
+deoverlap, avoidPlayers}` renders `VIS3D` (`src/lab/vis3/VIS3D.tsx`) in its own keyed subtree next to `shot.vi` (main view and split
+view 1). Combined budget (`src/lab/vis3/budget.ts`): VI keeps its live layers, vis3 gets `min(vis3.budget ?? 2, 2 - viLive)`.
+No `shot.vis3` = a `null` child. Pixel proof: integ3 props still f45, bundle before vs after: md5 identical, max abs diff 0.
+Details, label layout port, gallery black-frame root cause and HELP LATE fix: `visual-intelligence/VIS3.md` § Wave 2 `vis3int`.
