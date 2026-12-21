@@ -90,7 +90,9 @@ def find_decision(base):
 
 def scheduler_from(base, pos, busy, holder, ball_t, T, screen):
     sch = t2p.Scheduler(pos, holder)
-    sch._start = {k: list(v) for k, v in base['start'].items()}
+    # pos_at() replays legs from _start: the post-T legs start from the state AT T (bbfix S2: was the play start, so a
+    # player standing still after T was seen at his opening spot by every collision check)
+    sch._start = {k: list(v) for k, v in pos.items()}
     sch.t = T
     sch.busy = {k: max(v, 0.0) for k, v in busy.items()}
     sch.mv = {k: [] for k in pos}
@@ -135,6 +137,8 @@ def continuation(sch, cov):
                 [{'type': 'shot', 'pid': h, 'kind': 'shot', 'pullup': True, 'phrase': f'{h} pulls up'}]], ('pull-up', h)
     if cov == 'switch':
         out = toward_hoop([H[0] + side * 2.4, H[1]], 6.9)
+        if abs(H[0]) > 1.5:  # side PnR (bbfix S2): come off the screen past the screener, not back behind him
+            out = toward_hoop([sch.pos[s][0] + side * 2.2, H[1]], 6.9)
         seal = [(H[0] + side * 2.4) * 0.3, 2.7]
         return [[{'type': 'use_screen', 'pid': h, 'dir': None, 'xy': out, 'reject': False, 'phrase': f'{h} uses the screen'},
                  {'type': 'screener_move', 'pid': s, 'kind': 'roll', 'xy': seal, 'phrase': f'{s} rolls and seals'},
@@ -173,7 +177,7 @@ def continuation(sch, cov):
     raise BranchError(f'unknown coverage {cov} (drop, switch, blitz, hedge, ice, help)')
 
 
-def derive(pb, coverages, base_id=None):
+def derive(pb, coverages, base_id=None, avoid_offense='auto'):
     """-> (new board with one branch per coverage, info)"""
     pb = copy.deepcopy(pb)
     base_id = base_id or pb.get('default_branch') or pb['branches'][0]['id']
@@ -196,13 +200,27 @@ def derive(pb, coverages, base_id=None):
     out_br, info = [], {'decision_t': T, 'screen': screen, 'branches': {}, 'warnings': []}
     first = None
     for k, cov in enumerate(coverages):
-        sch = scheduler_from(base, pos, busy, holder, ball_t, T, screen)
-        sch.write_ball_until(T, 'hold')  # the shared prefix owns the ball timeline up to T exactly
-        n_pre = len(sch.ball)
-        sch.merge_barrier = T
-        beats, answer = continuation(sch, cov)
-        for bt in beats:
-            sch.run_beat(bt, parser, t2p.describe_beat(bt))
+        def run_cov(avoid):
+            sch = scheduler_from(base, pos, busy, holder, ball_t, T, screen)
+            sch.avoid_offense = avoid
+            if not avoid:
+                sch._start = {kk: list(v) for kk, v in base['start'].items()}  # wave-1 byte-identical (legacy _start)
+            sch.write_ball_until(T, 'hold')  # the shared prefix owns the ball timeline up to T exactly
+            n_pre = len(sch.ball)
+            sch.merge_barrier = T
+            beats, answer = continuation(sch, cov)
+            parser.cur_holder = holder
+            for bt in beats:
+                sch.run_beat(bt, parser, t2p.describe_beat(bt))
+            sch._start = {kk: list(v) for kk, v in pos.items()}  # measure with the true state at T
+            return sch, n_pre, answer
+        # bbfix S2: wave-1 scheduler first; attackers wait / bend only if the model shows two bodies < SEP_OK
+        sch, n_pre, answer = run_cov(avoid_offense is True)
+        if avoid_offense == 'auto' and sch.min_sep(T)[0] < t2p.SEP_OK:
+            alt = run_cov(True)
+            if alt[0].min_sep(T)[0] > sch.min_sep(T)[0]:
+                sch, n_pre, answer = alt
+                info['warnings'].append(f'{cov}: attacker collision avoidance used')
         ls = sch.last_screen
         h, s = ls['user'], ls['screener']
         tx = screen.get('target')
@@ -244,7 +262,9 @@ def derive(pb, coverages, base_id=None):
         if 'start' not in b and first != bid:
             pass
         out_br.append(b)
-        info['branches'][bid] = {'coverage': cov, 'answer': answer[0], 'finisher': answer[1], 'duration': dur}
+        info['branches'][bid] = {'coverage': cov, 'answer': answer[0], 'finisher': answer[1], 'duration': dur,
+                                 'avoid_log': list(getattr(sch, 'avoid_log', [])), 'avoid_offense': sch.avoid_offense,
+                                 'model_min_sep': [round(v, 3) if isinstance(v, float) else v for v in sch.min_sep(T)]}
     # screens are inherited by the derived branches through the first one (window ends <= T + 0.6)
     for b in out_br[1:]:
         b['screens'] = []

@@ -220,3 +220,9 @@ rendered window — the known test-play acceleration FAIL (micro knots) that `te
 
 Tests: `tools/tests/test_lab_factory_lint.py` (10: gate blocking / waiver / window / dedupe / switch-off, horns flag-off
 byte-identity + -gf invariants + lint clean, playkit flag off/on). `pytest tools/tests -k lab`: 263 passed.
+
+## Screen-set rule (bbfix S2, opt-in)
+A screener must ARRIVE (at rest) at least 0.15 s before the screen contact (states.py SCREEN_NOT_SET). Generators opt in with
+`feasible.plan_screen(p_from, p_to, t_contact, ..., screen_set_lead=0.15)` or `go_feasible(mover, t, pts, screen_contact=t_c,
+screen_set_lead=0.15)` (arrival capped at `screen_arrival(t_c) = t_c - 0.15 - 0.05`). Existing plays: `tools/lab/motion/screen_set_fix.py`
+(see MOTION_STATES_DEFENSE.md §3).

@@ -145,3 +145,42 @@ Showroom `S2/C_motion6/`: `pistol-b-over_traces.jpg`, `hammer-a-skip_traces.jpg`
 `pistol-b-over_strip.jpg` (real Tactical3D v33 through IntegDemo: top view t = 2.9 / 3.9 s + player-height view t = 2.9 s,
 before/after), `hammer-a-skip_strip.jpg` (top view t = 1.9 s). The 3D top view is mirrored in x relative to the 2D traces
 (engine camera convention, yaw 0). 8 stills rendered in total; human review needed to judge whether the slides read natural.
+
+
+## 3. SCREEN_NOT_SET fix (bbfix, S2 wave 2, 2026-12-21)
+Generator rule (OPT-IN, default behaviour unchanged): `feasible.screen_arrival(t_contact, screen_set_lead=0.15)` = contact - 0.15 -
+0.05 s margin (spline tail), `feasible.plan_screen(...)`, and `go_feasible(..., screen_contact=t, screen_set_lead=0.15)`.
+Fixer: `python3 -I tools/lab/motion/screen_set_fix.py --defects --out-dir DIR --validate [--install]` re-times ONLY the screener's
+approach run (same engine-sampled path) so he arrives by `screen_arrival`: **shift** (whole run earlier, identical speed, eats
+standing time), **compress** (feasible under LIMITS / QC_SAFE), or **fly** (a run that starts at t = 0 starts already moving: the
+'fly' first waypoint play.ts supports; v0 <= 5 m/s, QC_SAFE). Ball events, claims, screens/actions, paths and other players are
+untouched; new ids `<id>-ss` (never overwrites). Before -> after on the 19 plays (states, lint_play, qc2 --no-skeleton on the
+engine dump, test-play.mts, run_ball_suite):
+
+| play | new id | method (screener) | SCREEN_NOT_SET | states ERR | lint_play ERR | qc2 ERR | test-play | ball suite | installed |
+|---|---|---|---|---|---|---|---|---|---|
+| spain-a-roll | spain-a-roll-ss | fly O5 | 1 -> 0 | 1 -> 0 | 1 -> 1 | 1 -> 1 | 21/21 -> 21/21 | 13/15 -> 13/15 | yes |
+| spain-b-pop | spain-b-pop-ss | fly O5 | 1 -> 0 | 1 -> 0 | 4 -> 4 | 4 -> 4 | 22/22 -> 22/22 | 13/15 -> 13/15 | yes |
+| spain-d-drop | spain-d-drop-ss | fly O5 | 1 -> 0 | 1 -> 0 | 0 -> 0 | 1 -> 1 | 16/16 -> 16/16 | 15/15 -> 15/15 | yes |
+| spain-e-switch | spain-e-switch-ss | fly O5 | 1 -> 0 | 1 -> 0 | 0 -> 0 | 0 -> 0 | 18/19 -> 18/19 | 15/15 -> 15/15 | yes |
+| hammer-a-skip | hammer-a-skip-ss | shift O4 | 1 -> 0 | 1 -> 0 | 2 -> 2 | 2 -> 2 | 21/21 -> 21/21 | 15/15 -> 15/15 | yes |
+| hammer-b-rim | hammer-b-rim-ss | shift O4 | 1 -> 0 | 1 -> 0 | 2 -> 2 | 3 -> 4 | 16/16 -> 16/16 | 15/15 -> 15/15 | no (qc2 +1 BODY_YAW_RATE O4) |
+| horns-rp-a-help | horns-rp-a-help-ss | shift O5 | 1 -> 0 | 2 -> 1 | 6 -> 6 | 6 -> 6 | 25/25 -> 25/25 | 15/15 -> 15/15 | yes |
+| horns-rp-b-stay | horns-rp-b-stay-ss | shift O5 | 1 -> 0 | 1 -> 0 | 4 -> 4 | 4 -> 4 | 24/24 -> 24/24 | 15/15 -> 15/15 | yes |
+| chicago-v3-trail-drive | chicago-v3-trail-drive-ss | fly O4 | 1 -> 0 | 1 -> 0 | 2 -> 2 | 2 -> 2 | 23/23 -> 23/23 | 15/15 -> 15/15 | yes |
+| chicago-v3-under-three | chicago-v3-under-three-ss | fly O4 | 1 -> 0 | 1 -> 0 | 1 -> 1 | 1 -> 1 | 23/23 -> 23/23 | 15/15 -> 15/15 | yes |
+| pistol-a-under | pistol-a-under-ss | shift O5 | 1 -> 0 | 1 -> 0 | 0 -> 0 | 4 -> 4 | 22/22 -> 22/22 | 15/15 -> 15/15 | yes |
+| pistol-b-over | pistol-b-over-ss | shift O5 | 1 -> 0 | 1 -> 0 | 0 -> 0 | 4 -> 4 | 25/25 -> 25/25 | 15/15 -> 15/15 | yes |
+| slip-b-pullup | slip-b-pullup-ss | shift O5 | 1 -> 0 | 1 -> 0 | 1 -> 1 | 1 -> 1 | 17/17 -> 17/17 | 15/15 -> 15/15 | yes |
+| horns-rp-a-help-v2 | horns-rp-a-help-v2-ss | shift O5 | 1 -> 0 | 1 -> 0 | 2 -> 2 | 2 -> 2 | 25/25 -> 25/25 | 15/15 -> 15/15 | yes |
+| horns-rp-a-help-v3 | horns-rp-a-help-v3-ss | shift O5 | 1 -> 0 | 1 -> 0 | 0 -> 0 | 0 -> 0 | 25/25 -> 25/25 | 15/15 -> 15/15 | yes |
+| horns-rp-a-help-gf | horns-rp-a-help-gf-ss | shift O5 | 1 -> 0 | 2 -> 1 | 0 -> 0 | 0 -> 0 | 25/25 -> 25/25 | 15/15 -> 15/15 | yes |
+| horns-rp-b-stay-v2 | horns-rp-b-stay-v2-ss | shift O5 | 1 -> 0 | 1 -> 0 | 4 -> 4 | 4 -> 4 | 24/24 -> 24/24 | 15/15 -> 15/15 | yes |
+| horns-rp-b-stay-v3 | horns-rp-b-stay-v3-ss | shift O5 | 1 -> 0 | 1 -> 0 | 0 -> 0 | 0 -> 0 | 24/24 -> 24/24 | 15/15 -> 15/15 | yes |
+| horns-rp-b-stay-gf | horns-rp-b-stay-gf-ss | shift O5 | 1 -> 0 | 1 -> 0 | 0 -> 0 | 0 -> 0 | 24/24 -> 24/24 | 15/15 -> 15/15 | yes |
+
+19/19 SCREEN_NOT_SET cleared; 0 new test-play / ball-suite / lint failures; states ERR never increases (horns-rp-a-help(-gf) 2 -> 1);
+1 regression: hammer-b-rim-ss gains a qc2 BODY_YAW_RATE on O4 (the screener now stands longer and the rig snaps his turn) - not
+installed. spain-e-switch's test-play claim FAIL (X1-O5 1.70 m) is pre-existing and identical. 18 `-ss` plays installed.
+Classification: VALIDADO AUTOMÁTICAMENTE (geometry/physics); the fly starts (spain x4, chicago-v3 x2) need a human look.
+Still at player height (one before/after): SHOWROOM/S2/A_bbfix/screen_set_spain-d-drop_before_after.jpg.

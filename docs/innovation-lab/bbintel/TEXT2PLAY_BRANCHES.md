@@ -37,10 +37,27 @@ all dumps are identical up to T.
 - pb2v phases 1-4 PASS for 3 descriptions (PnR roll, nail help, Spanish PnR). One `--render`: PASS (factory WARN script budget), 6.03 s 1080x1920 silent candidate.
 - 6 new canonical plays installed (lab-s2-shallow-cut, lab-s2-nail-help, lab-s2-pnr-drop/switch/blitz/hedge). 6 attempts fail BODY_OVERLAP (see SITUATION_LIBRARY.md).
 
+## Attacker collision avoidance (bbfix, S2 wave 2)
+`text_to_board(..., avoid_offense='auto'|True|False)`, `branches.derive(..., avoid_offense=...)`. Default `auto`: the wave-1 schedule
+is built first; only if two bodies come closer than `SEP_OK` = 0.45 m in the scheduler's model is the avoiding scheduler run (and
+kept if better) - every board that already validated is byte-identical (tested). With avoidance:
+- every attacker leg (`Scheduler.off_leg`) keeps 0.8 m from attackers / 0.55 m from where defenders stand: as written, else bent
+  around the closest body (two offsets, both sides, new corner <= 75 deg), else waits 0.15-1.0 s, else bent + wait; durations
+  >= `feasible_dur` = max(leg_time, 1.15 x feasible.py min time of the Catmull path, 1.3 x min time of the polyline the engine draws).
+- after each beat `repair_beat` re-plans the leg moving at the closest-pair moment (any pair): wait (players not in a ball event),
+  bend, stop short (defender), or an inserted 0.6-0.9 m step-off for a standing defender; kept only if the beat's closest pair improves.
+- the screener's post-coverage hold shift is chosen among 6 shifts by separation; a flare user fades directly away (the wave-1 via ran
+  him around the screener); a > 100-degree hook into the screen spot comes in on the bisector.
+- `source.collision` on the board: model min separation + unresolved log.
+- Fixes: `branches.scheduler_from` replayed post-T legs from the play START (collision checks saw standing players at their opening
+  spots); the owner's literal sentence ("The player 3 ... and then two possible offensive options appear") now parses; a ball screener
+  without a spot after a pass starts at the elbow on the new handler's side.
+Measured: owner sentence pb2v phases 1-4 PASS (phase 5 factory FAIL on the DROP branch: BALL_PALM_GAP + BODY_YAW_RATE).
+Author run: 13/15 plays pass every gate (zoom, wing-pnr-drop fail qc2 BODY_YAW_RATE). Tests: tools/tests/test_lab_bbfix_avoid.py.
+
 ## Known limits
-- Offensive movers are not routed around defenders (only defenders wait/detour): off-ball screens (zoom, flare, split), backdoor and wing PnR still produce BODY_OVERLAP in some layouts.
-  The owner's example ("3 has the ball up top, passes to 2, cuts to the weak side, 4 sets a screen, then two options appear") PARSES and builds a valid board (schema PASS, 2 inherited branches)
-  but fails pb2v phase 2 on BODY_OVERLAP (wing PnR: screener's long walk from the elbow + roll through the handler's lane).
+- (wave 1, fixed by bbfix) Offensive movers were not routed around defenders. Remaining: the separation model is smoothstep legs, not the engine spline (0.45 m model threshold, engine 0.5/0.6 m); engine facing snaps (BODY_YAW_RATE) are not modelled.
+  The owner's example now passes pb2v phases 1-4 (was: BODY_OVERLAP in phase 2); phase 5 still FAILs on the DROP branch.
 - Plays are slower than real (8-10 s for a PnR read) because beats are sequential and defenders wait instead of colliding.
 - Board title defaults to the first 60 chars of the text: pass `--name` (the rendered candidate shows the raw text as title).
 - Coverage names are not drawn as engine graphics (only defender paths + board `coverages`).

@@ -1,9 +1,42 @@
 {
  "schema": "e2a.lab.situations/v1",
  "generated_by": "tools/lab/bbintel/build_situations.py",
- "count": 34,
+ "count": 35,
  "dropped_missing_ids": [],
  "situations": [
+  {
+   "name": "Wing PnR after a swing (owner example)",
+   "side": "offense",
+   "status": "NEW (lab-s2, validated)",
+   "objective": "Pass to the wing, passer cuts to the weak side, the big comes from the same-side elbow to set a side ball screen; two reads",
+   "spots": "handler top passes to the wing, big at the same-side elbow, passer cuts weak side",
+   "timing": "screen arrives once the cutter has cleared",
+   "moves": "swing pass -> weak-side cut -> side ball screen -> drive middle",
+   "defensive_behavior": "drop (pull-up) or switch (post the mismatch)",
+   "advantages": "pull-up vs drop; seal + post entry vs switch",
+   "reads": "X4 drops -> pull-up; X4 switches -> roll, seal, post entry",
+   "common_errors": "screener walks across the top; cutter stays in the lane",
+   "visual_representation": "two-option branch card",
+   "canonical_play_ids": [],
+   "new_plays": [
+    {
+     "id": "lab-s2-wing-pnr-switch",
+     "installed": true,
+     "validator": "PASS (board_to_play + test-play + run_ball_suite + ball_state V2 + qc2 + lint_play)",
+     "source": "text2play",
+     "text": "The player 3 has the ball up top, passes to player 2, cuts to the weak side, player 4 sets a screen and then two possible offensive options appear"
+    },
+    {
+     "id": "lab-s2-wing-pnr-drop",
+     "installed": false,
+     "validator": "FAIL: \"| lab-board-lab-s2-wing-pnr-drop | - | 15/15 |\"",
+     "source": "text2play",
+     "text": "The player 3 has the ball up top, passes to player 2, cuts to the weak side, player 4 sets a screen and then two possible offensive options appear"
+    }
+   ],
+   "validator_status": "NEW (lab-s2, validated)",
+   "note": "generic coaching knowledge, not live-verified; REVIEW_REQUIRED (coach)"
+  },
   {
    "name": "Spain PnR",
    "side": "offense",
@@ -259,7 +292,7 @@
     {
      "id": "lab-s2-zoom",
      "installed": false,
-     "validator": "FAIL: \"| lab-board-lab-s2-zoom-a | BODY_OVERLAP | 14/15 |\"",
+     "validator": "FAIL: \"| lab-board-lab-s2-zoom-a | - | 15/15 |\"",
      "source": "text2play",
      "text": "1 has the ball at the right slot. 2 is in the right corner. 4 is at the right block. 4 sets a down screen for 2. 2 uses the screen to the right wing. 1 hands off to 2. 2 drives to the rim. 2 lays it up."
     }
@@ -291,7 +324,7 @@
   {
    "name": "Flare",
    "side": "offense",
-   "status": "EXISTS (approved library; not re-validated in this session)",
+   "status": "EXISTS + NEW LAB PLAY",
    "objective": "Screen away from the ball: the shooter fades to the wing",
    "spots": "shooter at the slot, screener inside him",
    "timing": "flare as the ball swings",
@@ -308,19 +341,19 @@
    "new_plays": [
     {
      "id": "lab-s2-flare",
-     "installed": false,
-     "validator": "FAIL: \"| lab-board-lab-s2-flare-a | BODY_OVERLAP | 14/15 |\"",
+     "installed": true,
+     "validator": "PASS (board_to_play + test-play + run_ball_suite + ball_state V2 + qc2 + lint_play)",
      "source": "text2play",
      "text": "1 has the ball at the left slot. 2 is at the right slot. 4 is at the right elbow. 3 is in the left corner. 5 is at the left block. 4 sets a flare screen for 2. 2 uses the screen to the right wing. 1 passes to 2. 2 shoots a three."
     }
    ],
-   "validator_status": "EXISTS (approved library; not re-validated in this session)",
+   "validator_status": "EXISTS + NEW LAB PLAY",
    "note": "generic coaching knowledge, not live-verified; REVIEW_REQUIRED (coach)"
   },
   {
    "name": "Split",
    "side": "offense",
-   "status": "MISSING (lab-s2 attempt failed validation)",
+   "status": "NEW (lab-s2, validated)",
    "objective": "Post entry, then the passer screens for the other perimeter player (split action)",
    "spots": "big on the block, passer at the wing, guard at the top",
    "timing": "screen right after the entry",
@@ -334,19 +367,19 @@
    "new_plays": [
     {
      "id": "lab-s2-split",
-     "installed": false,
-     "validator": "FAIL: \"| lab-board-lab-s2-split-a | BODY_OVERLAP | 14/15 |\"",
+     "installed": true,
+     "validator": "PASS (board_to_play + test-play + run_ball_suite + ball_state V2 + qc2 + lint_play)",
      "source": "text2play",
      "text": "1 has the ball at the right wing. 5 is at the right block. 2 is at the top. 3 is at the left wing. 4 is in the left corner. 1 passes to 5. 1 sets a screen for 2. 2 uses the screen to the right wing. 5 passes to 2. 2 shoots a three."
     }
    ],
-   "validator_status": "MISSING (lab-s2 attempt failed validation)",
+   "validator_status": "NEW (lab-s2, validated)",
    "note": "generic coaching knowledge, not live-verified; REVIEW_REQUIRED (coach)"
   },
   {
    "name": "Backdoor",
    "side": "offense",
-   "status": "EXISTS (approved library; not re-validated in this session)",
+   "status": "EXISTS + NEW LAB PLAY",
    "objective": "Overplayed wing cuts behind his defender to the rim",
    "spots": "wing denied on the wing, handler at the top",
    "timing": "cut when the defender's eyes leave",
@@ -365,13 +398,13 @@
    "new_plays": [
     {
      "id": "lab-s2-backdoor-text",
-     "installed": false,
-     "validator": "FAIL: \"| lab-board-lab-s2-backdoor-text-a | BODY_OVERLAP | 14/15 |\"",
+     "installed": true,
+     "validator": "PASS (board_to_play + test-play + run_ball_suite + ball_state V2 + qc2 + lint_play)",
      "source": "text2play",
      "text": "1 has the ball at the top. 2 is at the right wing. 3 is at the left wing. 2 backdoor cuts. 1 passes to 2. 2 lays it up."
     }
    ],
-   "validator_status": "EXISTS (approved library; not re-validated in this session)",
+   "validator_status": "EXISTS + NEW LAB PLAY",
    "note": "generic coaching knowledge, not live-verified; REVIEW_REQUIRED (coach)"
   },
   {
@@ -576,7 +609,7 @@
   {
    "name": "Ice",
    "side": "defense",
-   "status": "EXISTS (approved library; not re-validated in this session)",
+   "status": "EXISTS + NEW LAB PLAY",
    "objective": "Force the side ball screen to the baseline",
    "spots": "X1 top side, X5 low",
    "timing": "ice as the screen arrives",
@@ -593,8 +626,16 @@
     "v4-ice-contain",
     "v4-ice-reject"
    ],
-   "new_plays": [],
-   "validator_status": "EXISTS (approved library; not re-validated in this session)",
+   "new_plays": [
+    {
+     "id": "lab-s2-pnr-ice",
+     "installed": true,
+     "validator": "PASS (board_to_play + test-play + run_ball_suite + ball_state V2 + qc2 + lint_play)",
+     "source": "branches.py",
+     "text": "1 has the ball at the top. 5 sets a ball screen for 1. (+ branches.py coverage ice)"
+    }
+   ],
+   "validator_status": "EXISTS + NEW LAB PLAY",
    "note": "generic coaching knowledge, not live-verified; REVIEW_REQUIRED (coach)"
   },
   {
@@ -757,7 +798,7 @@
   {
    "name": "Low man",
    "side": "defense",
-   "status": "EXISTS (approved library; not re-validated in this session)",
+   "status": "EXISTS + NEW LAB PLAY",
    "objective": "Weak-side low defender tags the roller",
    "spots": "weak-side corner/dunker defender",
    "timing": "on the roll",
@@ -773,8 +814,16 @@
     "lab-lm-wrong",
     "e2al9-pnr-tag"
    ],
-   "new_plays": [],
-   "validator_status": "EXISTS (approved library; not re-validated in this session)",
+   "new_plays": [
+    {
+     "id": "lab-s2-pnr-low-man-help",
+     "installed": true,
+     "validator": "PASS (board_to_play + test-play + run_ball_suite + ball_state V2 + qc2 + lint_play)",
+     "source": "branches.py",
+     "text": "1 has the ball at the top. 5 sets a ball screen for 1. (+ branches.py coverage help)"
+    }
+   ],
+   "validator_status": "EXISTS + NEW LAB PLAY",
    "note": "generic coaching knowledge, not live-verified; REVIEW_REQUIRED (coach)"
   },
   {
