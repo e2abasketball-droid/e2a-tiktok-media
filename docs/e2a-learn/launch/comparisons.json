@@ -1,0 +1,20 @@
+{
+  "note": "Intro vs advanced pairs on one theme. Levels from academy.json (v005/academy). Phrases are the masters' own narration (current versions).",
+  "pairs": [
+    {"id": "P1-team-help", "theme": "Helping as five",
+     "free_vs_paid": "Free: the low man rule in one clip. Paid: the full rotation system, the X-out, then switching defenses and the scram (L3).",
+     "sides": [
+       {"episode": "E2AL-009", "lesson": "Help Defense & Defensive Rotations", "level": "L1", "phrase": "When the drive keeps coming, the low man gives the full help"},
+       {"episode": "E2AL-060", "lesson": "The Scram Switch and Mismatch Defense", "level": "L3", "phrase": "The scram switch is an off-ball exchange of assignments."}]},
+    {"id": "P2-corner-kick", "theme": "The corner stays: kick-out for three",
+     "free_vs_paid": "Free: why the corner stays home on a drive. Paid: reading the closeout and the helper to create that shot on purpose (L2).",
+     "sides": [
+       {"episode": "E2AL-015", "lesson": "The Art of Off-Ball Movement", "level": "L1", "phrase": "If his defender helps, the pass back to the corner is an open three."},
+       {"episode": "E2AL-020", "lesson": "Attacking Defensive Closeouts", "level": "L2", "phrase": "His man in the corner stays open."}]},
+    {"id": "P3-zone-attack", "theme": "Attacking a zone: gaps, high post, short corner",
+     "free_vs_paid": "Free: the zone's soft spots. Paid: the same spots against a 1-3-1 with traps, skips and multiple reads (L3).",
+     "sides": [
+       {"episode": "E2AL-008", "lesson": "How to Attack a 3-2 Zone", "level": "L2", "phrase": "One player fills the corner, one works the short corner"},
+       {"episode": "E2AL-014", "lesson": "How to Attack a 1-3-1 Zone", "level": "L3", "phrase": "Now the open spots are the high post and the weak-side wing."}]}
+  ]
+}

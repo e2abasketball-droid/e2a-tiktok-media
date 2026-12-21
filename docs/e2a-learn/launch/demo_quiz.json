@@ -1,0 +1,563 @@
+{
+  "schema": "e2a.learn.launch.demo_quiz/v1",
+  "source_bank": "docs/e2a-learn/assessments/bank.json (branch v005/assess)",
+  "status": "FUNCTIONAL_PROTOTYPE",
+  "questions": [
+    {
+      "n": 1,
+      "id": "Q-LSN-E2AL-015-0",
+      "theme": "Read your defender",
+      "level": "L1",
+      "type": "mcq",
+      "lessons": [
+        "E2AL-015"
+      ],
+      "stem": "Your defender has a hand in the passing lane and denies you on the wing.",
+      "context": "",
+      "media": {
+        "kind": "none",
+        "ref": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "V-cut back out",
+          "correct": false,
+          "why": "No. A V-cut back out runs into the hand that is already denying the lane."
+        },
+        {
+          "id": "b",
+          "text": "Go behind him: backdoor",
+          "correct": true,
+          "why": "Yes. He overplays the lane, so the space is behind him: plant and cut backdoor."
+        },
+        {
+          "id": "c",
+          "text": "Stand still and call for the ball",
+          "correct": false,
+          "why": "No. Standing still lets him keep the denial for free."
+        }
+      ],
+      "explanation": "He denies, so go behind him: take a step up so he commits, plant, and cut hard to the rim. The passer throws a bounce pass away from the defender.",
+      "source": "E2AL-015 master narration at 99.1 s (props_latest): \"Your defender jumps into the passing lane. Take a step up, so he commits. Then plant, and cut hard behind him, to the rim. The passer reads the same denial: a bounce pass, away\"",
+      "review": "AUTO_VALIDATED"
+    },
+    {
+      "n": 2,
+      "id": "Q-LSN-E2AL-015-1",
+      "theme": "Read your defender",
+      "level": "L1",
+      "type": "mcq",
+      "lessons": [
+        "E2AL-015"
+      ],
+      "stem": "Your defender sags off you toward the paint while you stand wide on the wing.",
+      "context": "",
+      "media": {
+        "kind": "none",
+        "ref": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Cut to the rim",
+          "correct": false,
+          "why": "No. Cutting to the rim takes you into the help he is already giving."
+        },
+        {
+          "id": "b",
+          "text": "Stay wide: the catch is already there",
+          "correct": true,
+          "why": "Yes. He sagged off, so the catch is already there on the wing."
+        },
+        {
+          "id": "c",
+          "text": "Run to the ball",
+          "correct": false,
+          "why": "No. Running to the ball shortens the pass for the defense and crowds the passer."
+        }
+      ],
+      "explanation": "He sags off, so stay wide: the catch is already there. Cutting into him runs into the help.",
+      "source": "E2AL-015 master narration at 341.0 s (props_latest): \"Cutting without reading the defender. He is already in help, and the cut runs into him. The right way: he sags, so stay wide and catch. Poor timing.\"",
+      "review": "AUTO_VALIDATED"
+    },
+    {
+      "n": 3,
+      "id": "Q-IQ-SP-02-corners-deep",
+      "theme": "Spacing",
+      "level": "L1",
+      "type": "hotspot",
+      "lessons": [
+        "E2AL-007",
+        "E2AL-015",
+        "E2AL-021"
+      ],
+      "stem": "Where should O3 stand? Pick the spot that gives the best spacing (O4 is already shown in its correct spot).",
+      "context": "The highlighted attacker(s) drifted out of position. Put them where the play has them.",
+      "media": {
+        "kind": "situation",
+        "ref": "IQV03:SP-02-corners-deep",
+        "play": "iq:E2AL-007/mid-corner",
+        "t": 0.9,
+        "t_start": 0.0,
+        "svg": "media/Q-IQ-SP-02-corners-deep.svg",
+        "hide": [
+          "O3"
+        ]
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Spot A - right wing",
+          "correct": false,
+          "why": "No. Spot A (right wing): team spacing 3.63 m (mean distance to the nearest teammate); O2 is only 3.0 m away, so one defender can guard two."
+        },
+        {
+          "id": "b",
+          "text": "Spot B - left mid-range (inside the arc)",
+          "correct": false,
+          "why": "No. Spot B (left mid-range (inside the arc)): team spacing 3.76 m (mean distance to the nearest teammate); worse than the play's spot (5.02 m)."
+        },
+        {
+          "id": "c",
+          "text": "Spot C - left corner",
+          "correct": true,
+          "why": "Yes. Spot C (left corner): team spacing 5.02 m (mean distance to the nearest teammate); that matches the play's own spot."
+        },
+        {
+          "id": "d",
+          "text": "Spot D - top of the key",
+          "correct": false,
+          "why": "No. Spot D (top of the key): team spacing 2.93 m (mean distance to the nearest teammate); O1 is only 2.3 m away, so one defender can guard two."
+        }
+      ],
+      "explanation": "Before the drive the corners stay wide and deep, keeping their defenders honest and the passing lanes clear.",
+      "source": "E2AL-007 master narration at 32.1 s (chapter \"WHY SPACING MATTERS\"): \"floor. The driving lane opens, and the passing lanes are clear. The help comes from the corner, so the\" | play E2AL-007/mid-corner t=0.90 s (answer computed from the play tracks by interactive/learn-iq, V03)",
+      "review": "AUTO_VALIDATED"
+    },
+    {
+      "n": 4,
+      "id": "Q-IQ-FA-04-corner-help",
+      "theme": "Spacing",
+      "level": "L1",
+      "type": "hotspot",
+      "lessons": [
+        "E2AL-007",
+        "E2AL-015",
+        "E2AL-021"
+      ],
+      "stem": "Freeze frame. O1 has the ball. Which attacker has the biggest advantage right now?",
+      "context": "Middle penetration in a four-out, one-in spacing.",
+      "media": {
+        "kind": "situation",
+        "ref": "IQV03:FA-04-corner-help",
+        "play": "iq:E2AL-007/mid-corner",
+        "t": 2.105,
+        "t_start": 0.0,
+        "svg": "media/Q-IQ-FA-04-corner-help.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "O2 (right wing)",
+          "correct": false,
+          "why": "No. O2: nearest defender X2 at 2.6 m."
+        },
+        {
+          "id": "b",
+          "text": "O3 (left corner)",
+          "correct": false,
+          "why": "No. O3: nearest defender X3 at 3.2 m."
+        },
+        {
+          "id": "c",
+          "text": "O4 (right corner)",
+          "correct": true,
+          "why": "Yes. O4: nearest defender X5 at 5.0 m. Clearly the most open (next best 1.8 m less)."
+        },
+        {
+          "id": "d",
+          "text": "O5 (right short corner / dunker spot)",
+          "correct": false,
+          "why": "No. O5: nearest defender X5 at 1.3 m."
+        }
+      ],
+      "explanation": "The help comes from the corner, so the corner is open: wide and deep spacing makes that pass easy.",
+      "source": "E2AL-007 master narration at 34.5 s (chapter \"WHY SPACING MATTERS\"): \"lane opens, and the passing lanes are clear. The help comes from the corner, so the corner is open, and with the forty-five filled,\" | play E2AL-007/mid-corner t=2.10 s (answer computed from the play tracks by interactive/learn-iq, V03)",
+      "review": "AUTO_VALIDATED"
+    },
+    {
+      "n": 5,
+      "id": "Q-LSN-E2AL-020-0",
+      "theme": "Attacking closeouts",
+      "level": "L1",
+      "type": "mcq",
+      "lessons": [
+        "E2AL-020"
+      ],
+      "stem": "The pass is in the air to you. What do you look at?",
+      "context": "",
+      "media": {
+        "kind": "none",
+        "ref": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "The ball, all the way into your hands",
+          "correct": false,
+          "why": "No. Watching only the ball means you decide too late."
+        },
+        {
+          "id": "b",
+          "text": "Your defender: distance, speed, hands, feet",
+          "correct": true,
+          "why": "Yes. Distance, speed, hands and feet of your defender decide shoot, drive or pass."
+        },
+        {
+          "id": "c",
+          "text": "The rim, to line up the shot",
+          "correct": false,
+          "why": "No. The rim does not move; your defender does."
+        }
+      ],
+      "explanation": "The decision starts before the catch: how far is he, how fast is he coming, where are his hands and feet.",
+      "source": "E2AL-020 master narration at 62.2 s (props_latest): \"So the decision starts before the catch. While the pass is in the air, look at your defender. How far is he? How fast is he coming? Where are his hands, and where are his feet? Far and late: shoot. Fast and out\"",
+      "review": "AUTO_VALIDATED"
+    },
+    {
+      "n": 6,
+      "id": "Q-LSN-E2AL-020-1",
+      "theme": "Attacking closeouts",
+      "level": "L1",
+      "type": "mcq",
+      "lessons": [
+        "E2AL-020"
+      ],
+      "stem": "Your defender helped deep and is late. You are set.",
+      "context": "",
+      "media": {
+        "kind": "none",
+        "ref": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Catch and drive past him",
+          "correct": false,
+          "why": "No. Driving when you are open and set wastes the shot."
+        },
+        {
+          "id": "b",
+          "text": "Catch, rise, shoot in one motion",
+          "correct": true,
+          "why": "Yes. Far and late: catch, rise and shoot in one motion."
+        },
+        {
+          "id": "c",
+          "text": "Catch and swing it to the next man",
+          "correct": false,
+          "why": "No. Swinging it gives up a good shot."
+        }
+      ],
+      "explanation": "Far and late: shoot. If you have the shot, take it.",
+      "source": "E2AL-020 master narration at 92.0 s (props_latest): \"deep, and he is late. The shooter is already set. Catch, rise, shoot, in one motion. Watch it again, slowly. Feet ready before the ball arrives. The ball goes straight from the catch to the shot.\"",
+      "review": "AUTO_VALIDATED"
+    },
+    {
+      "n": 7,
+      "id": "Q-IQ-CM-10-overrun",
+      "theme": "Closeouts (coach mode)",
+      "level": "L1",
+      "type": "error_spot",
+      "lessons": [
+        "E2AL-016",
+        "E2AL-020"
+      ],
+      "stem": "Coach Mode. This possession contains a mistake. What is the teaching point?",
+      "context": "Skip pass, closeout.",
+      "media": {
+        "kind": "situation",
+        "ref": "IQV03:CM-10-overrun",
+        "play": "iq:E2AL-016/m-overrun",
+        "t": 3.31,
+        "t_start": 0.0,
+        "svg": "media/Q-IQ-CM-10-overrun.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "X3 overruns the shooter and O3 drives right past him",
+          "correct": true,
+          "why": "Yes. Overrunning the shooter: he drives right past you. Measured: O3 moves 3.9 m; X3-O3 3.7 m."
+        },
+        {
+          "id": "b",
+          "text": "X3 arrives late and O3 shoots right away",
+          "correct": false,
+          "why": "O3 does not shoot right away; he drives. Measured: O3 moves 3.9 m."
+        },
+        {
+          "id": "c",
+          "text": "X3 stops the drive but fouls",
+          "correct": false,
+          "why": "X3 is nowhere near the drive. Measured: X3-O3 3.7 m."
+        }
+      ],
+      "explanation": "Arrive too fast and the shooter drives past you; arrive low, under control, with your weight back.",
+      "source": "E2AL-016 master narration at 21.0 s (chapter \"INTRO\"): \"one second to get there. Arrive too fast, and the shooter drives past you. Arrive too slow, and he shoots an\" | play E2AL-016/m-overrun t=3.31 s (answer computed from the play tracks by interactive/learn-iq, V03)",
+      "review": "AUTO_VALIDATED"
+    },
+    {
+      "n": 8,
+      "id": "Q-LSN-A-HELP-1-7",
+      "theme": "Help defense",
+      "level": "L1",
+      "type": "mcq",
+      "lessons": [
+        "E2AL-009"
+      ],
+      "stem": "Off the ball you hear the call \"ball, you, man\". Where should you be?",
+      "context": "",
+      "media": {
+        "kind": "none",
+        "ref": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Between the ball and your man, closer to the ball and between him and the basket, seeing both",
+          "correct": true,
+          "why": "Yes. Ball-you-man: closer to the ball, between him and the basket, seeing both."
+        },
+        {
+          "id": "b",
+          "text": "Face-guarding your man with your back to the ball",
+          "correct": false,
+          "why": "No. Back to the ball you cannot help and cannot see a cut."
+        },
+        {
+          "id": "c",
+          "text": "Right next to your man so he cannot catch",
+          "correct": false,
+          "why": "No. Glued to your man you are no help on the drive."
+        }
+      ],
+      "explanation": "Ball-you-man: closer to the ball than your man, between him and the basket, one hand to the ball and one to your man, so you can help and still recover.",
+      "source": "E2AL-009 master narration at 40.2 s (props_latest): \"man. The ball. The basket. Ball, you, man. Closer to the ball than your man, between him and the basket. One hand points at the ball, one at your man. See both, and you can help and still recover.\"",
+      "review": "AUTO_VALIDATED"
+    },
+    {
+      "n": 9,
+      "id": "Q-LSN-E2AL-009-0",
+      "theme": "Help defense",
+      "level": "L1",
+      "type": "mcq",
+      "lessons": [
+        "E2AL-009"
+      ],
+      "stem": "You guard a player two passes away. Where are you?",
+      "context": "Team rule of the lesson: two passes away = help side.",
+      "media": {
+        "kind": "none",
+        "ref": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Touching your man",
+          "correct": false,
+          "why": "No. Touching your man two passes away gives up all help."
+        },
+        {
+          "id": "b",
+          "text": "Help side, between your man and the middle",
+          "correct": true,
+          "why": "Yes. Two passes away is help side, between your man and the middle."
+        },
+        {
+          "id": "c",
+          "text": "At the three-point line",
+          "correct": false,
+          "why": "No. At the three-point line you cannot help on a drive."
+        }
+      ],
+      "explanation": "Two passes away is help side, between your man and the middle of the floor (in this system, one foot in the paint).",
+      "source": "E2AL-009 master narration at 69.2 s (props_latest): \"deny instead, with a hand in the lane. That depends on your philosophy, the opponent, and the scouting report. Two passes away: help side, between your man and the middle of the floor. In this system, that means one foot in the paint;\"",
+      "review": "AUTO_VALIDATED"
+    },
+    {
+      "n": 10,
+      "id": "Q-LSN-E2AL-009-2",
+      "theme": "Help defense",
+      "level": "L2",
+      "type": "mcq",
+      "lessons": [
+        "E2AL-009"
+      ],
+      "stem": "Baseline drive from the wing. You are the low man.",
+      "context": "",
+      "media": {
+        "kind": "none",
+        "ref": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Wait at the rim for the layup",
+          "correct": false,
+          "why": "No. Waiting at the rim invites the layup or a foul in the restricted area."
+        },
+        {
+          "id": "b",
+          "text": "Meet the ball outside the restricted area",
+          "correct": true,
+          "why": "Yes. The low man meets the ball before the restricted area; then the weak side rotates."
+        },
+        {
+          "id": "c",
+          "text": "Stay with your man in the weak-side corner",
+          "correct": false,
+          "why": "No. Staying in the corner gives the driver the rim."
+        }
+      ],
+      "explanation": "On a baseline drive the low man meets the ball before the restricted area; then the weak side rotates.",
+      "source": "E2AL-009 master narration at 141.1 s (props_latest): \"drops behind him, and the rotation is on. The low man: the lowest weak-side defender, the last layer. On a baseline drive, he meets the ball before the restricted area.\"",
+      "review": "AUTO_VALIDATED"
+    },
+    {
+      "n": 11,
+      "id": "Q-IQ-DR-08-drop-low-man",
+      "theme": "Pick and roll defense",
+      "level": "L1",
+      "type": "decision",
+      "lessons": [
+        "E2AL-004",
+        "E2AL-044",
+        "E2AL-056"
+      ],
+      "stem": "Who protects the rim and tags the roller?",
+      "context": "Drop coverage. The roller is diving to the rim.",
+      "media": {
+        "kind": "situation",
+        "ref": "IQV03:DR-08-drop-low-man",
+        "play": "iq:E2AL-004/drop-good",
+        "t": 2.55,
+        "t_start": 0.0,
+        "svg": "media/Q-IQ-DR-08-drop-low-man.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "X3, the low man",
+          "correct": true,
+          "why": "Yes. Behind them, the low man protects the rim and tags the roller. It is a five-player job. Measured: X3->O5 8.2->1.5 m; X3-O5 1.5 m."
+        },
+        {
+          "id": "b",
+          "text": "X4 at the top",
+          "correct": false,
+          "why": "X4 helps and stays ready to close out. Measured: X4->O5 4.8->3.4 m; X4-O5 3.4 m."
+        },
+        {
+          "id": "c",
+          "text": "X2 from the far corner",
+          "correct": false,
+          "why": "X2 stays home and ready to close out. Measured: X2->O5 8.0->5.3 m; X2-O5 5.3 m."
+        }
+      ],
+      "explanation": "In drop, the big contains two on two; behind them the low man protects the rim and tags the roller.",
+      "source": "E2AL-004 master narration at 36.3 s (chapter \"UNDERSTANDING PICK AND ROLL DEFENSE\"): \"the rim and tags the roller. The other two help, and stay ready to close out. It is a five-player job.\" | play E2AL-004/drop-good t=2.55 s (answer computed from the play tracks by interactive/learn-iq, V03)",
+      "review": "AUTO_VALIDATED"
+    },
+    {
+      "n": 12,
+      "id": "Q-IQ-IQ-04-closeout",
+      "theme": "Decision making",
+      "level": "L2",
+      "type": "decision",
+      "lessons": [
+        "E2AL-020",
+        "E2AL-016"
+      ],
+      "stem": "O3 catches. X3 is flying out with high hands. You are O3. Best read?",
+      "context": "Attacking a closeout",
+      "media": {
+        "kind": "situation",
+        "ref": "IQV03:IQ-04-closeout",
+        "play": "iq:E2AL-020/ex2",
+        "t": 3.272,
+        "t_start": 0.0,
+        "svg": "media/Q-IQ-IQ-04-closeout.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Shoot it right away",
+          "correct": false,
+          "why": "He is coming fast with high hands to take away the shot. Far and late is when you shoot; this is not that."
+        },
+        {
+          "id": "b",
+          "text": "Drive past his shoulder",
+          "correct": true,
+          "why": "Yes. He is running too fast to stop. Attack past his hip, into the space he left; the help arrives late."
+        },
+        {
+          "id": "c",
+          "text": "Swing it back to O1",
+          "correct": false,
+          "why": "The closeout already gave you the advantage. Passing it away gives the defense time to recover."
+        }
+      ],
+      "explanation": "Yes. He is running too fast to stop. Attack past his hip, into the space he left; the help arrives late.",
+      "source": "E2AL-020 master narration at 7.7 s: \"defensive closeouts. The defense is recovering. Your job is to make it pay.\" | play E2AL-020/ex2 t=3.27 s (answer computed from the play tracks by interactive/learn-iq, V03)",
+      "review": "AUTO_VALIDATED"
+    },
+    {
+      "n": 13,
+      "id": "Q-IQ-WW-01-extra-pass",
+      "theme": "Decision making",
+      "level": "L2",
+      "type": "decision",
+      "lessons": [
+        "E2AL-020",
+        "E2AL-016",
+        "E2AL-007"
+      ],
+      "stem": "You are O1. A defender rotated up to you. Best read?",
+      "context": "The first advantage created a second rotation: another defender rotated up to close out.",
+      "media": {
+        "kind": "situation",
+        "ref": "IQV03:WW-01-extra-pass",
+        "play": "iq:E2AL-020/ex5",
+        "t": 7.1,
+        "t_start": 3.1,
+        "svg": "media/Q-IQ-WW-01-extra-pass.svg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "One more pass to O2",
+          "correct": true,
+          "why": "Yes. His own man is open now. One more pass. Measured: next ball event: O1 passes to O2."
+        },
+        {
+          "id": "b",
+          "text": "Shoot over the closeout",
+          "correct": false,
+          "why": "A contested shot with a teammate open. Measured: next ball event: O1 passes to O2."
+        },
+        {
+          "id": "c",
+          "text": "Drive to the rim",
+          "correct": false,
+          "why": "The help is set; the extra pass is faster. Measured: next ball event: O1 passes to O2."
+        }
+      ],
+      "explanation": "Another defender rotates up to close out. But now his own man is open: one more pass.",
+      "source": "E2AL-020 master narration at 243.9 s (chapter \"MAKING THE EXTRA PASS\"): \"goes to the top. Another defender rotates up to close out. But now, his own man is open.\" | play E2AL-020/ex5 t=7.10 s (answer computed from the play tracks by interactive/learn-iq, V03)",
+      "review": "AUTO_VALIDATED"
+    }
+  ]
+}
