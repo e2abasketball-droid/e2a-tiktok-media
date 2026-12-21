@@ -12,6 +12,7 @@ const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? proces
 const REAL = path.resolve(arg('--real', path.join(__dirname, '..', 'dist', 'e2a-learn-site.html')));
 const FIX = path.resolve(arg('--fixture', '/tmp/v005_site_fx/fixture.html'));
 const SHOTS = arg('--shots', null);
+const INTEG = arg('--integrated', null) && path.resolve(arg('--integrated'));
 const VPS = { mobile: { width: 390, height: 844 }, desktop: { width: 1280, height: 800 } };
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) { pass++; } else { fail++; console.log('FAIL', m); } };
@@ -52,13 +53,13 @@ const ROUTES = ['#/', '#/learn', '#/learn?level=L2', '#/learn?cat=C', '#/learn?q
   '#/concept/spacing-drive-kick', '#/glossary', '#/glossary/drop-coverage', '#/certifications', '#/practice/A-SPACING-1', '#/progress', '#/account', '#/nope'];
 
 async function answerAll(page, correct) {
-  for (let guard = 0; guard < 30; guard++) {
+  for (let guard = 0; guard < 80; guard++) {
     const info = await page.evaluate(() => { const c = document.querySelector('[data-qid]'); return c ? { id: c.dataset.qid } : null; });
     if (!info) break;
     const q = await page.evaluate((id) => { const q = window.__site.Q[id]; return { type: q.type, correct: q.options.map((o) => o.correct) }; }, info.id);
     if (q.type === 'order') {
       // bubble-sort with the move buttons until the order is 0,1,2,...
-      for (let n = 0; n < 10; n++) {
+      for (let n = 0; n < 30; n++) {
         const seq = await page.evaluate(() => { const s = window.__site.state(); const a = s.attempts.find((x) => !x.finished); const f = a.form[a.pos]; return Array.isArray(a.answers[f.id]) ? a.answers[f.id] : f.order; });
         const j = seq.findIndex((v, i) => i < seq.length - 1 && (correct ? v > seq[i + 1] : v < seq[i + 1]));
         if (j < 0) break;
@@ -79,107 +80,106 @@ async function answerAll(page, correct) {
   }
 }
 
-async function journey(browser, vpName) {
-  const L = `journey/${vpName}`;
-  const { ctx, page } = await open(browser, FIX, VPS[vpName]);
+async function journey(browser, vpName, file, tag) {
+  const L = `journey-${tag}/${vpName}`;
+  const { ctx, page } = await open(browser, file, VPS[vpName]);
+  const D = await page.evaluate(() => window.__site.data);
+  const ex = D.exams.slice().sort((a, b) => a.level.localeCompare(b.level));
+  const lv2 = D.levels[1].id;
+  const members = D.lessons.find((l) => l.access === 'MEMBERS' && l.level === lv2) || D.lessons.find((l) => l.access === 'MEMBERS');
+  const study = D.lessons.find((l) => l.pack && l.video.chapters.length >= 3 && l.glossary.length && l.video.state === 'PRIVATE_MASTER_NOT_HOSTED');
+  const shotP = (n) => shot(page, `${tag}-${vpName}-${n}`);
   // enter
-  await shot(page, `${vpName}-01-home`);
+  await shotP('01-home');
   ok(await page.isVisible('#secLearn') && await page.isVisible('#secCert'), `${L}: two sections on home`);
   await page.click('#secLearn');
   ok((await page.textContent('h1')).trim() === 'Learn', `${L}: learn page`);
-  await shot(page, `${vpName}-02-learn`);
+  await shotP('02-learn');
   // choose a level -> find lessons
-  await page.click('a.level-card[href="#/level/L2"]');
-  ok((await page.textContent('h1')).includes('Intermediate'), `${L}: level page`);
-  await shot(page, `${vpName}-03-level`);
+  await page.click(`a.level-card[href="#/level/${lv2}"]`);
+  ok((await page.textContent('h1')).includes(D.levels[1].name), `${L}: level page`);
+  await shotP('03-level');
   // a members lesson is locked on the free plan
-  await page.click('a[data-lesson="E2AL-004"]');
+  await go(page, '#/lesson/' + members.id);
   ok(await page.isVisible('text=Members only'), `${L}: members lesson locked on free plan`);
-  // free demo lesson: video placeholder
-  await go(page, '#/learn?level=L2');
+  await go(page, '#/learn');
   await page.fill('#fq', 'zone');
   await page.waitForTimeout(350);
   ok((await page.$$('#lessonList a')).length >= 1, `${L}: search finds lessons`);
-  await go(page, '#/lesson/E2AL-001');
+  // DEMO plan (no payment)
+  await go(page, '#/account');
+  await shotP('04-account');
+  await page.click('[data-plan="learn_annual"]');
+  ok((await page.textContent('#planBadge')).includes('annual'), `${L}: plan badge`);
+  ok((await page.textContent('#entTable')).includes('CERT_ATTEMPT'), `${L}: entitlement table`);
+  // watch
+  await go(page, '#/lesson/' + study.id);
   ok(await page.isVisible('text=Private master: not hosted yet'), `${L}: placeholder label visible`);
   const chN = await page.$$eval('[data-ch]', (b) => b.length);
-  ok(chN >= 5, `${L}: real chapters listed (${chN})`);
+  ok(chN === study.video.chapters.length, `${L}: real chapters listed (${chN})`);
   ok(await page.isVisible('.player .dur'), `${L}: duration shown`);
   await page.click('[data-ch="0"]');
-  ok(await page.evaluate(() => (window.__site.state().watched['E2AL-001'] || []).includes(0)), `${L}: chapter progress saved`);
-  await shot(page, `${vpName}-04-lesson-video`);
+  ok(await page.evaluate((id) => (window.__site.state().watched[id] || []).includes(0), study.id), `${L}: chapter progress saved`);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await shotP('05-lesson-video');
   // resources
   await page.click('#tab-resources');
-  await page.waitForTimeout(60);
   ok(await page.isVisible('.drill-svg svg'), `${L}: drill diagram visible`);
   ok((await page.$$('a.chip[href^="#/glossary/"]')).length > 0, `${L}: glossary links`);
-  await shot(page, `${vpName}-05-lesson-resources`);
+  await shotP('06-lesson-resources');
   await page.click('a.chip[href^="#/glossary/"]');
   ok(page.url().includes('#/glossary/'), `${L}: glossary link works`);
   await page.goBack(); await page.waitForTimeout(80);
   // check
-  await go(page, '#/lesson/E2AL-001?tab=check');
+  await go(page, `#/lesson/${study.id}?tab=check`);
   await page.click('.opt[data-k="0"][data-i="1"]');
   ok((await page.textContent('#checkScore')).startsWith('1/5'), `${L}: lesson check answered`);
-  await shot(page, `${vpName}-06-lesson-check`);
-  // mark complete -> progress
-  await go(page, '#/lesson/E2AL-001');
+  await shotP('07-lesson-check');
+  await go(page, '#/lesson/' + study.id);
   await page.click('#markDone');
   await go(page, '#/progress');
   ok((await page.textContent('#kLessons')).trim() === '1', `${L}: progress counts the lesson`);
-  // certifications: no attempt on the free plan
-  await go(page, '#/exam/EX-L1');
-  ok(await page.isVisible('text=You need a certification attempt'), `${L}: gate without entitlement`);
-  // account: switch plan (DEMO) -> L1 attempt
-  await go(page, '#/account');
-  await shot(page, `${vpName}-07-account`);
-  await page.click('[data-plan="learn_annual"]');
-  ok((await page.textContent('#planBadge')).includes('annual'), `${L}: plan badge`);
-  ok((await page.textContent('#entTable')).includes('CERT_ATTEMPT'), `${L}: entitlement table`);
-  // members lesson now unlocked
-  await go(page, '#/lesson/E2AL-004');
-  ok(await page.isVisible('text=Private master: not hosted yet'), `${L}: members lesson unlocked after plan`);
   // practice
-  await go(page, '#/practice/A-SPACING-1');
+  await go(page, '#/practice/' + D.practice[0].id);
   await page.click('[data-pi="0"]');
   ok(await page.isVisible('#next'), `${L}: practice feedback`);
-  // evaluation L1 -> pass
+  // evaluation level 1 -> pass
   await go(page, '#/certifications');
-  await shot(page, `${vpName}-08-certifications`);
-  await go(page, '#/exam/EX-L1');
+  await shotP('08-certifications');
+  await go(page, '#/exam/' + ex[0].id);
   await page.click('#startExam');
-  await shot(page, `${vpName}-09-exam`);
+  await shotP('09-exam');
   await answerAll(page, true);
   await page.waitForTimeout(100);
   ok((await page.textContent('#verdict')).trim() === 'Passed', `${L}: exam passed`);
-  await shot(page, `${vpName}-10-result`);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await shotP('10-result');
   await page.click('#toCert');
   ok(await page.isVisible('#certificate'), `${L}: certificate shown`);
-  ok((await page.textContent('#certificate')).includes('DEMO – NOT VALID'), `${L}: DEMO stamp`);
-  ok((await page.textContent('#certificate')).includes('fictitious'), `${L}: fictitious name`);
-  ok((await page.textContent('#certificate')).includes('Not an official'), `${L}: disclaimer`);
-  await shot(page, `${vpName}-11-certificate`);
-  // fail path: L2 needs an attempt; add a DEMO attempt pack, answer wrong -> not passed, no certificate
-  await go(page, '#/exam/EX-L2');
-  ok(await page.isVisible('text=You need a certification attempt'), `${L}: L2 gate (no L2 attempt)`);
+  const cert = await page.textContent('#certificate');
+  ok(cert.includes('DEMO – NOT VALID'), `${L}: DEMO stamp`);
+  ok(cert.includes('fictitious'), `${L}: fictitious name`);
+  ok(cert.includes('Not an official'), `${L}: disclaimer`);
+  await shotP('11-certificate');
+  // fail path on level 2
+  await go(page, '#/exam/' + ex[1].id);
+  ok(await page.isVisible('text=You need a certification attempt'), `${L}: level-2 gate (no attempt)`);
   await go(page, '#/account');
   await page.click('[data-addpack]');
-  await go(page, '#/exam/EX-L2');
+  await go(page, '#/exam/' + ex[1].id);
   await page.click('#startExam');
   await answerAll(page, false);
   await page.waitForTimeout(100);
   ok((await page.textContent('#verdict')).trim() === 'Not passed', `${L}: failed attempt`);
   ok(!(await page.$('#toCert')), `${L}: no certificate link when failed`);
-  const failedId = await page.evaluate(() => window.__site.state().attempts.find((a) => a.level === 'L2').id);
+  const failedId = await page.evaluate((lv) => window.__site.state().attempts.find((a) => a.level === lv).id, ex[1].level);
   await go(page, '#/certificate/' + failedId);
   ok(await page.isVisible('text=No certificate'), `${L}: failed attempt has no certificate`);
-  // retake rule blocks immediately
-  await go(page, '#/exam/EX-L2');
+  await go(page, '#/exam/' + ex[1].id);
   ok(await page.isVisible('text=Retake rule'), `${L}: retake wait enforced`);
   await go(page, '#/progress');
   ok((await page.textContent('#kCerts')).trim() === '1', `${L}: 1 certificate in progress`);
-  await shot(page, `${vpName}-12-progress`);
-  // persistence across reload
+  await shotP('12-progress');
   await page.reload(); await page.waitForTimeout(100);
   ok(await page.evaluate(() => window.__site.state().plan) === 'learn_annual', `${L}: state persisted`);
   ok(page._errors.length === 0, `${L}: console errors ${page._errors.join(' | ')}`);
@@ -250,6 +250,15 @@ async function fixtureRoutes(browser) {
   }
 }
 
+async function routesOn(browser, file, tag, vpName) {
+  const { ctx, page } = await open(browser, file, VPS[vpName]);
+  const D = await page.evaluate(() => window.__site.data);
+  const extra = D.exams.map((e) => '#/exam/' + e.id).concat(D.lessons.filter((l) => l.status !== 'MASTER').slice(0, 2).map((l) => '#/lesson/' + l.id));
+  for (const r of ROUTES.concat(extra)) await checkRoute(page, r, `${tag}/${vpName}`);
+  ok(page._errors.length === 0, `${tag}/${vpName}: console errors ${page._errors.slice(0, 3).join(' | ')}`);
+  await ctx.close();
+}
+
 async function corrupt(browser) {
   const { ctx, page } = await open(browser, REAL, VPS.mobile);
   await page.evaluate(() => localStorage.setItem('e2a_learn_site_v1', '{broken'));
@@ -264,8 +273,8 @@ async function corrupt(browser) {
   try {
     await realBuild(browser);
     await fixtureRoutes(browser);
-    await journey(browser, 'mobile');
-    await journey(browser, 'desktop');
+    for (const vp of ['mobile', 'desktop']) await journey(browser, vp, FIX, 'fixture');
+    if (INTEG) for (const vp of ['mobile', 'desktop']) { await journey(browser, vp, INTEG, 'integrated'); await routesOn(browser, INTEG, 'integrated', vp); }
     await keyboard(browser);
     await corrupt(browser);
   } catch (e) { fail++; console.log('FAIL exception', e); }

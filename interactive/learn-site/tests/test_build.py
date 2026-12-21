@@ -183,6 +183,69 @@ class TestBuild(unittest.TestCase):
         for p in B.PLANS:
             self.assertIn('TBD', p['price'])
 
+    def test_assess_v005_exam_format(self):
+        s = copy.deepcopy(FULL)
+        s['exams']['exams'] = [
+            {'id': 'EXAM-L1', 'level': 'L1', 'name': 'Foundation', 'items': 6, 'minutes': 40, 'levels_from': {'L1': 1.0},
+             'pass': {'overall_pct': 75, 'competency_min_pct': 60, 'competency_rule_min_items': 3}, 'prerequisite': None},
+            {'id': 'EXAM-L2', 'level': 'L2', 'name': 'Intermediate', 'items': 6, 'levels_from': {'L2': 0.8, 'L1': 0.2},
+             'pass': {'overall_pct': 75}, 'prerequisite': 'EXAM-L1'}]
+        s['academy']['levels'][0]['final_assessment'] = 'EXAM-L1'
+        s['academy']['levels'][1]['final_assessment'] = 'EXAM-L2'
+        s['academy']['levels'][2]['final_assessment'] = None
+        site, errors, _ = run(s)
+        self.assertEqual(errors, [])
+        e1, e2 = site['exams']
+        self.assertEqual((e1['n_items'], e1['pass_pct'], e1['time_limit_min'], e1['competency_min_pct']), (6, 75, 40, 60))
+        self.assertEqual(len(e2['pool']), 24)          # L2 + L1 questions
+        self.assertEqual(e2['requires'], 'L1')          # exam id -> level
+
+    def test_prerequisite_unknown_exam(self):
+        s = copy.deepcopy(FULL); s['exams']['exams'][1]['requires'] = 'EXAM-NOPE'
+        self.assertErr(s, "neither a level id nor an exam id")
+
+    def test_external_situation_needs_svg(self):
+        s = copy.deepcopy(FULL)
+        q = next(q for q in s['bank']['questions'] if q['media']['kind'] == 'situation')
+        q['media'] = {'kind': 'situation', 'ref': 'IQV03:XX-01'}
+        self.assertErr(s, "external situation 'IQV03:XX-01' has no \"svg\" rendering")
+        q['media']['svg'] = 'E2AL-001_drill2.svg'
+        _, errors, _ = run(s)
+        self.assertEqual(errors, [])
+
+    def test_proposed_concepts_are_warnings(self):
+        s = copy.deepcopy(FULL)
+        s['bank']['proposed_concepts'] = {'rules-violations': 'Rules: violations'}
+        s['bank']['questions'][0]['concepts'] = ['rules-violations']
+        site, errors, warnings = run(s)
+        self.assertEqual(errors, [])
+        self.assertTrue(any('only PROPOSED' in w for w in warnings))
+        self.assertEqual(site['proposed_concepts'], [{'id': 'rules-violations', 'name': 'Rules: violations'}])
+        s['bank']['questions'][1]['concepts'] = ['not-proposed']
+        self.assertErr(s, "unknown concept 'not-proposed'")
+
+    def test_order_positions(self):
+        s = copy.deepcopy(FULL)
+        q = next(q for q in s['bank']['questions'] if q['type'] == 'order')
+        for o, p in zip(q['options'], (3, 1, 2)):
+            o['position'] = p
+        site, errors, _ = run(s)
+        self.assertEqual(errors, [])
+        self.assertEqual([o['text'] for o in site['questions'][q['id']]['options']], ['Second', 'Third', 'First'])
+        q['options'][0]['position'] = 7
+        self.assertErr(s, 'order positions must be')
+
+    def test_situation_lesson_objects_and_glossary_concepts(self):
+        s = copy.deepcopy(FULL)
+        sit = s['situations']['situations'][0]
+        sit['lessons'] = [{'lesson': 'E2AL-007', 't': 10.0, 'quote': 'x'}]
+        sit['concepts'] = ['drop-coverage']   # a glossary id
+        site, errors, warnings = run(s)
+        self.assertEqual(errors, [])
+        self.assertTrue(any('glossary term id used as a concept' in w for w in warnings))
+        sit['lessons'] = [{'lesson': 'E2AL-999'}]
+        self.assertErr(s, "unknown lesson 'E2AL-999'")
+
     def test_strip_svg(self):
         self.assertEqual(B.strip_svg({'a': [{'svg': '<svg/>', 'b': 1}]}), {'a': [{'svg': '(svg omitted)', 'b': 1}]})
 

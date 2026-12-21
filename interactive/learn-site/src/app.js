@@ -13,7 +13,7 @@
   const LES = new Map(D.lessons.map((l) => [l.id, l]));
   const LEV = new Map(D.levels.map((l) => [l.id, l]));
   const CAT = new Map(D.categories.map((c) => [c.id, c]));
-  const CON = new Map(D.concepts.map((c) => [c.id, c]));
+  const CON = new Map(D.concepts.map((c) => [c.id, c]).concat((D.proposed_concepts || []).map((c) => [c.id, { ...c, proposed: true, summary: 'Proposed concept (question bank); not yet in the concept library.', key_points: [], lessons: [], glossary: [] }])));
   const GL = new Map(D.glossary.map((g) => [g.id, g]));
   const Q = D.questions;
   const EX = new Map(D.exams.map((e) => [e.id, e]));
@@ -70,7 +70,13 @@
     const srt = ex.pool.slice().sort((a, b) => ((Q[a].difficulty || 3) - (Q[b].difficulty || 3)) || (a < b ? -1 : 1));
     const h = Math.floor(srt.length / 2), easy = shuffle(srt.slice(0, h), r), hard = shuffle(srt.slice(h), r), bal = [];
     for (let i = 0; i < Math.max(easy.length, hard.length); i++) { if (i < hard.length) bal.push(hard[i]); if (i < easy.length) bal.push(easy[i]); }
-    const pick = bal.filter((q) => !prev.has(q)).concat(bal.filter((q) => prev.has(q))).slice(0, ex.n_items);
+    const order = bal.filter((q) => !prev.has(q)).concat(bal.filter((q) => prev.has(q)));
+    let pick;
+    if (ex.levels_from) { // weighted by level (exams.json levels_from), rest filled from the remaining pool
+      pick = [];
+      for (const [lv, w] of Object.entries(ex.levels_from)) pick.push(...order.filter((q) => Q[q].level === lv).slice(0, Math.round(w * ex.n_items)));
+      pick = pick.slice(0, ex.n_items); for (const q of order) { if (pick.length >= ex.n_items) break; if (!pick.includes(q)) pick.push(q); }
+    } else pick = order.slice(0, ex.n_items);
     return shuffle(pick, r).map((id) => ({ id, order: shuffle(Q[id].options.map((o, i) => i), r) }));
   }
   function isRight(q, ans) {
@@ -86,8 +92,12 @@
     if (att.seconds / n < R.min_s_per_item) flags.push('TOO_FAST');
     const keys = att.form.map((f) => JSON.stringify(att.answers[f.id]));
     if (n >= 6 && new Set(keys).size === 1) flags.push('SAME_ANSWER_PATTERN');
-    const ex = EX.get(att.exam);
-    Object.assign(att, { correct, n, pct, pass_pct: ex.pass_pct, flags, passed: pct >= ex.pass_pct && !flags.length });
+    const ex = EX.get(att.exam), weak = [];
+    if (ex.competency_min_pct) { // per-competency floor (exams.json pass.competency_min_pct), only with enough items
+      const by = {}; att.form.forEach((f) => { const c = Q[f.id].competency || '-'; const b = by[c] || (by[c] = [0, 0]); b[1]++; if (isRight(Q[f.id], att.answers[f.id])) b[0]++; });
+      for (const [c, [r, k]] of Object.entries(by)) if (k >= (ex.competency_rule_min_items || 3) && 100 * r / k < ex.competency_min_pct) weak.push(c);
+    }
+    Object.assign(att, { correct, n, pct, pass_pct: ex.pass_pct, flags, weak, passed: pct >= ex.pass_pct && !flags.length && !weak.length });
   }
   function hash(s) { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36).toUpperCase(); }
 
@@ -283,14 +293,14 @@
     const prac = D.practice;
     return `${crumbs(['Home', '#/'], ['Certifications'])}<h1>Certifications</h1>
       <p>Three automated Basketball IQ evaluations. You pass on what you understand, never on what you pay: a fee buys an
-      <b>attempt</b>, not a result.</p><p class="small mute">${esc(R.disclaimer)}</p>
+      <b>attempt</b>, not a result.</p><p class="small mute">${esc(R.exams_disclaimer || R.disclaimer) + (R.exams_disclaimer ? " " + esc(R.disclaimer) : "")}</p>
       ${srcState('bank') !== 'loaded' ? `<div class="empty" role="status"><b>Question bank not loaded</b><br>bank.json (assessments agent) is missing: the certification exams have no questions in this build. Practice sets below still work.</div>` : ''}
       ${srcState('exams') !== 'loaded' ? '<p><span class="chip warn">Exam blueprints: fallback rules (exams.json not loaded; owner decision pending)</span></p>' : ''}
       <div class="grid g3">${D.exams.map((e) => {
         const [ok, why] = examGate(e); const best = S.attempts.filter((a) => a.exam === e.id).sort((a, b) => b.pct - a.pct)[0];
         return `<section class="card level-card" id="${esc(e.id)}"><div class="lv">${esc(e.level)}</div><h3>${esc(e.title)}</h3>
           <dl class="kv"><dt>Questions</dt><dd>${e.n_items} (pool ${e.pool.length})</dd><dt>Pass mark</dt><dd>${e.pass_pct} %</dd>
-          <dt>Requires</dt><dd>${e.requires ? esc(levelName(e.requires)) + ' certificate' : 'nothing'}</dd>${e.time_limit_min ? `<dt>Time</dt><dd>${e.time_limit_min} min</dd>` : ''}
+          <dt>Requires</dt><dd>${e.requires ? esc(levelName(e.requires)) + ' certificate' : 'nothing'}</dd>${e.time_limit_min ? `<dt>Time</dt><dd>${e.time_limit_min} min (guide; not enforced in the prototype)</dd>` : ''}${e.competency_min_pct ? `<dt>Floor</dt><dd>${e.competency_min_pct} % in every competency (≥ ${e.competency_rule_min_items} items)</dd>` : ''}
           <dt>Attempts left</dt><dd>${attemptsLeft(e.level)} (DEMO)</dd><dt>Status</dt><dd>${passed(e.level) ? '<b style="color:var(--ok)">PASSED</b>' : best ? `best ${best.pct} %` : 'not attempted'}</dd></dl>
           <p class="small mute">${esc(e.source)}</p>
           ${passed(e.level) ? `<a class="btn primary" href="#/certificate/${esc(S.attempts.find((a) => a.level === e.level && a.passed).id)}">View certificate</a>`
@@ -397,7 +407,7 @@
     a.form.forEach((f) => (Q[f.id].concepts || ['general']).forEach((c) => { const b = byConcept[c] || (byConcept[c] = [0, 0]); b[1]++; if (isRight(Q[f.id], a.answers[f.id])) b[0]++; }));
     return `${crumbs(['Certifications', '#/certifications'], ['Result'])}<h1>Result</h1>
       <p class="verdict ${a.passed ? 'ok' : 'no'}" id="verdict">${a.passed ? 'Passed' : 'Not passed'}</p>
-      <p><b>${a.pct} %</b> (${a.correct}/${a.n}) · pass mark ${a.pass_pct} %${a.flags.length ? ` · <span style="color:var(--err)">${a.flags.join(', ')}: not certifiable</span>` : ''}</p>
+      <p><b>${a.pct} %</b> (${a.correct}/${a.n}) · pass mark ${a.pass_pct} %${a.flags.length ? ` · <span style="color:var(--err)">${a.flags.join(', ')}: not certifiable</span>` : ''}${(a.weak || []).length ? ` · <span style="color:var(--err)">below the ${ex.competency_min_pct} % floor in: ${a.weak.map((c) => esc(D.competencies[c] || c)).join(', ')}</span>` : ''}</p>
       <div class="meter" aria-hidden="true"><span style="width:${a.pct}%"></span></div>
       <h2>By concept</h2><div class="tablewrap"><table class="t"><thead><tr><th>Concept</th><th>Correct</th></tr></thead><tbody>${Object.entries(byConcept).map(([c, [r, n]]) => `<tr><td>${CON.has(c) ? `<a href="#/concept/${esc(c)}">${esc(CON.get(c).name)}</a>` : esc(c)}</td><td>${r}/${n}</td></tr>`).join('')}</tbody></table></div>
       <h2>Review</h2>${a.form.map((f, i) => { const q = Q[f.id], ok = isRight(q, a.answers[f.id]); return `<details class="card" style="margin-bottom:8px"><summary>${ok ? '✓' : '✗'} ${i + 1}. ${esc(q.stem)}</summary>

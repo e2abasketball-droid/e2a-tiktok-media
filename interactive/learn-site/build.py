@@ -96,7 +96,7 @@ def txt(x):
     return x.strip() if isinstance(x, str) else ''
 
 
-def build(src, svg_dir):
+def build(src, svg_dir, bank_dir=None):
     """src: dict of loaded documents (None = missing). Returns (site, errors, warnings)."""
     v = LP.V()
     srcs = {}
@@ -351,13 +351,18 @@ def build(src, svg_dir):
         w = f'situation {s["id"]}'
         if s.get('level') is not None and s['level'] not in LEVEL_IDS:
             v.err(f'{w}: level must be one of {LEVEL_IDS}')
-        ref_lessons(f'{w} lessons', s.get('lessons', []))
-        ref_concepts(w, s.get('concepts', []))
+        s_lessons = [x.get('lesson') if isinstance(x, dict) else x for x in s.get('lessons', [])]
+        ref_lessons(f'{w} lessons', s_lessons)
+        s_con = s.get('concepts', [])
+        gl_as_concept = [c for c in s_con if c not in co and c in gl]
+        for c in gl_as_concept:
+            v.warn(f'{w}: {c!r} is a glossary term id used as a concept (contract 4 expects concept ids)')
+        ref_concepts(w, [c for c in s_con if c not in gl_as_concept])
         ch = s.get('choices', [])
         if not ch or not any(x.get('quality') == 'best' for x in ch):
             v.err(f'{w}: needs choices with one "best"')
         situations.append({'id': s['id'], 'title': txt(s.get('title')), 'level': s.get('level'),
-                           'prompt': txt(s.get('prompt')), 'lessons': s.get('lessons', []),
+                           'prompt': txt(s.get('prompt')), 'lessons': s_lessons,
                            'concepts': s.get('concepts', []),
                            'choices': [{'id': x.get('id'), 'label': x.get('label'), 'quality': x.get('quality'),
                                         'why': x.get('why'), 'result': x.get('result')} for x in ch],
@@ -366,6 +371,11 @@ def build(src, svg_dir):
 
     # ---------------- question bank ----------------
     questions = {}
+    bank_doc = src.get('bank') if isinstance(src.get('bank'), dict) else {}
+    proposed = bank_doc.get('proposed_concepts') or {}
+    if isinstance(proposed, list):
+        proposed = {(c.get('id') if isinstance(c, dict) else c): (c.get('name', '') if isinstance(c, dict) else '') for c in proposed}
+    competencies = bank_doc.get('competencies') if isinstance(bank_doc.get('competencies'), dict) else {}
     for q in bank.values():
         w = f'question {q["id"]}'
         if q.get('level') not in LEVEL_IDS:
@@ -373,8 +383,15 @@ def build(src, svg_dir):
         if q.get('type') not in QTYPES:
             v.err(f'{w}: type {q.get("type")!r} must be one of {sorted(QTYPES)}')
         ref_lessons(f'{w} lessons', q.get('lessons', []))
-        ref_concepts(w, q.get('concepts', []))
+        q_prop = [c for c in q.get('concepts', []) if c in proposed and c not in co]
+        for c in q_prop:
+            v.warn(f'{w}: concept {c!r} is only PROPOSED by the bank (not yet in concepts.json)')
+        ref_concepts(w, [c for c in q.get('concepts', []) if c not in q_prop])
         opts = q.get('options', [])
+        if q.get('type') == 'order' and opts and all(isinstance(o.get('position'), int) for o in opts):
+            if sorted(o['position'] for o in opts) != list(range(1, len(opts) + 1)):
+                v.err(f'{w}: order positions must be 1..{len(opts)}')
+            opts = sorted(opts, key=lambda o: o['position'])   # array order = correct sequence (UI contract)
         if len(opts) < 2 or not any(o.get('correct') is True for o in opts):
             v.err(f'{w}: needs >= 2 options and at least one correct')
         if q.get('type') in ('mcq', 'decision', 'error_spot', 'hotspot', 'diagram', 'animation') and \
@@ -382,28 +399,37 @@ def build(src, svg_dir):
             v.err(f'{w}: single-answer type needs exactly one correct option')
         media = q.get('media') or {'kind': 'none'}
         svg = None
-        if media.get('kind') == 'situation':
-            if sit_list is None:
-                v.warn(f'{w}: situation {media.get("ref")!r} not checked (situations.json missing)')
-            elif media.get('ref') not in sit_by_id:
-                v.err(f'{w}: unknown situation {media.get("ref")!r}')
-        elif media.get('kind') == 'svg':
-            ref = media.get('ref') or ''
+
+        def load_svg(ref):
             if ref.lstrip().startswith('<svg'):
-                svg = LP.scope_svg(ref, f'q{len(questions)}-')
-            else:
-                f = (svg_dir / Path(ref).name) if ref else None
-                if f is None or not f.exists():
-                    v.err(f'{w}: svg media {ref!r} not found')
-                else:
-                    svg = LP.scope_svg(f.read_text(encoding='utf-8'), f'q{len(questions)}-')
+                return LP.scope_svg(ref, f'q{len(questions)}-')
+            for base in (bank_dir, svg_dir):
+                f = (base / ref) if base and ref else None
+                if f is not None and f.is_file():
+                    return LP.scope_svg(f.read_text(encoding='utf-8'), f'q{len(questions)}-')
+            v.err(f'{w}: svg media {ref!r} not found')
+            return None
+        ref = media.get('ref')
+        if media.get('kind') == 'situation':
+            if isinstance(ref, str) and ':' in ref:   # external source (e.g. IQV03:, LAB:): needs its own rendering
+                if not media.get('svg'):
+                    v.err(f'{w}: external situation {ref!r} has no "svg" rendering')
+            elif sit_list is None:
+                v.warn(f'{w}: situation {ref!r} not checked (situations.json missing)')
+            elif ref not in sit_by_id:
+                v.err(f'{w}: unknown situation {ref!r}')
+            if media.get('svg'):
+                svg = load_svg(media['svg'])
+        elif media.get('kind') == 'svg':
+            svg = load_svg(ref or '')
+        elif media.get('kind') not in (None, 'none'):
+            v.err(f'{w}: media kind {media.get("kind")!r} must be svg|situation|none')
         questions[q['id']] = {'id': q['id'], 'level': q.get('level'), 'type': q.get('type'), 'stem': txt(q.get('stem')),
                               'context': txt(q.get('context')), 'difficulty': q.get('difficulty'),
                               'lessons': q.get('lessons', []), 'concepts': q.get('concepts', []),
                               'competency': q.get('competency'),
-                              'media': {'kind': media.get('kind', 'none'), 'ref': media.get('ref') if not svg else None,
-                                        'svg': svg},
-                              'options': [{'id': o.get('id'), 'text': o.get('text'), 'correct': bool(o.get('correct')),
+                              'media': {'kind': media.get('kind', 'none'), 'ref': media.get('ref'), 'svg': svg},
+                              'options': [{'id': o.get('id'), 'text': o.get('text') or o.get('target'), 'correct': bool(o.get('correct')),
                                            'why': o.get('why', '')} for o in opts],
                               'explanation': txt(q.get('explanation')), 'source': q.get('source'),
                               'review': q.get('review')}
@@ -433,6 +459,12 @@ def build(src, svg_dir):
             if lv not in LEVEL_IDS:
                 v.err(f'{w}: level must be one of {LEVEL_IDS}'); continue
             pool = list(e.get('questions') or e.get('pool') or [])
+            lf = e.get('levels_from') if isinstance(e.get('levels_from'), dict) else None
+            if not pool and lf:
+                bad = [k for k in lf if k not in LEVEL_IDS]
+                if bad:
+                    v.err(f'{w}: levels_from has unknown levels {bad}')
+                pool = [q for q in questions if questions[q]['level'] in lf]
             for sec in e.get('sections', []) or []:
                 pool += list(sec.get('questions', []))
             if not pool and isinstance(e.get('pool_levels'), list):
@@ -443,12 +475,12 @@ def build(src, svg_dir):
                 if q not in questions:
                     v.err(f'{w}: unknown question {q!r}')
             pool = [q for q in dict.fromkeys(pool) if q in questions]
-            n = e.get('n_items') or e.get('num_questions') or len(pool)
+            n = e.get('n_items') or e.get('num_questions') or (e['items'] if isinstance(e.get('items'), int) else None) or len(pool)
             pp = e.get('pass_pct')
             if pp is None and isinstance(e.get('pass_mark'), (int, float)):
                 pp = e['pass_mark'] * 100 if e['pass_mark'] <= 1 else e['pass_mark']
             if pp is None and isinstance(e.get('pass'), dict):
-                pv = e['pass'].get('overall', e['pass'].get('score_pct', e['pass'].get('pass_pct')))
+                pv = next((e['pass'][k] for k in ('overall_pct', 'overall', 'score_pct', 'pass_pct') if k in e['pass']), None)
                 pp = pv * 100 if isinstance(pv, (int, float)) and pv <= 1 else pv
             if not isinstance(pp, (int, float)) or not 0 < pp <= 100:
                 v.err(f'{w}: pass criteria missing (pass_pct / pass_mark / pass.overall)'); pp = LAB_RULES[lv]['pass_pct']
@@ -456,10 +488,17 @@ def build(src, svg_dir):
                 v.err(f'{w}: pool has {len(pool)} questions but the exam needs {n}')
             req = e.get('requires', e.get('prerequisite'))
             if req is not None and req not in LEVEL_IDS:
-                v.err(f'{w}: requires must be a level id')
-            exams.append({'id': e['id'], 'level': lv, 'title': txt(e.get('title')) or f'{dict(LEVELS)[lv]} certification',
-                          'n_items': n, 'pass_pct': pp, 'requires': req, 'pool': pool,
-                          'time_limit_min': e.get('time_limit_min'), 'criteria': e.get('criteria') or e.get('pass'),
+                req_ex = next((x for x in ex_list if x.get('id') == req), None)
+                if req_ex is None:
+                    v.err(f'{w}: requires/prerequisite {req!r} is neither a level id nor an exam id')
+                req = req_ex.get('level') if req_ex else None
+            crit = e.get('criteria') or (e.get('pass') if isinstance(e.get('pass'), dict) else None) or {}
+            exams.append({'id': e['id'], 'level': lv,
+                          'title': txt(e.get('title')) or txt(e.get('name')) or f'{dict(LEVELS)[lv]} certification',
+                          'n_items': n, 'pass_pct': pp, 'requires': req, 'pool': pool, 'levels_from': lf,
+                          'time_limit_min': e.get('time_limit_min') or e.get('minutes'),
+                          'competency_min_pct': crit.get('competency_min_pct'),
+                          'competency_rule_min_items': crit.get('competency_rule_min_items', 3),
                           'source': 'exams.json'})
         st('exams', 'loaded', len(exams))
     else:
@@ -467,7 +506,8 @@ def build(src, svg_dir):
             pool = [q for q in questions if questions[q]['level'] == lv]
             exams.append({'id': f'FALLBACK-{lv}', 'level': lv, 'title': f'{dict(LEVELS)[lv]} certification',
                           'n_items': min(rule['n_items'], len(pool)), 'pass_pct': rule['pass_pct'],
-                          'requires': rule['requires'], 'pool': pool, 'time_limit_min': None, 'criteria': None,
+                          'requires': rule['requires'], 'pool': pool, 'time_limit_min': None, 'levels_from': None,
+                          'competency_min_pct': None, 'competency_rule_min_items': 3,
                           'source': 'fallback blueprint (Innovation Lab certify.py rules; owner decision pending)'})
         st('exams', 'missing', None, 'fallback blueprints from the lab rules')
     for L in levels:
@@ -485,8 +525,9 @@ def build(src, svg_dir):
                                          for c in co.values()],
         'glossary': [{'id': t['id'], 'term': t.get('term'), 'definition': t.get('definition'),
                       'related': t.get('related', []), 'episodes': t.get('episodes', [])} for t in gl.values()],
-        'questions': questions, 'exams': exams, 'practice': practice, 'situations': situations,
-        'cert_rules': CERT_RULES, 'plans': PLANS, 'sources': srcs,
+        'questions': questions, 'exams': exams, 'competencies': competencies,
+        'proposed_concepts': [{'id': k, 'name': n} for k, n in sorted(proposed.items())], 'practice': practice, 'situations': situations,
+        'cert_rules': dict(CERT_RULES, exams_disclaimer=(ex_doc or {}).get('disclaimer') if isinstance(ex_doc, dict) else None), 'plans': PLANS, 'sources': srcs,
     }
     for l in lessons:  # gaps are visible: lesson ids referenced by levels but missing would have errored above
         assert l['id'] in les_by_id
@@ -543,7 +584,7 @@ def main(argv=None):
     src['content'] = {k: load(cdir / f'{k}.json', v, k) for k in ('glossary', 'concepts', 'assessments')}
     if a.concepts:
         src['content']['concepts'] = load(a.concepts, v, 'concepts')
-    site, errors, warnings = build(src, Path(a.svg_dir) if a.svg_dir else Path(a.lessons).parent)
+    site, errors, warnings = build(src, Path(a.svg_dir) if a.svg_dir else Path(a.lessons).parent, Path(a.bank).parent)
     errors = v.errors + errors
     for w in v.warnings + warnings:
         print('warning:', w)
