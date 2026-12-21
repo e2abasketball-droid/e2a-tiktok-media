@@ -1,0 +1,50 @@
+{
+ "zo-main": {
+  "title": "Zone Overload: step-up screen, the low defender steps up, double pin, baseline runner finishes",
+  "duration": 7.808,
+  "marks": {
+   "start": 0.0,
+   "STEPUP_MOVE": 0.2,
+   "STEPUP_SET": 1.567,
+   "USE_SCREEN": 1.95,
+   "DRIVE_END": 4.625,
+   "stepup": 1.567,
+   "stepup_hit": 2.37,
+   "FORK": 2.7,
+   "X3_STEP": 2.7,
+   "X3_SET": 3.544,
+   "PIN_MID_SET": 3.578,
+   "PIN_LOW_SET": 3.77,
+   "pinMid": 3.578,
+   "pinMid_hit": 4.218,
+   "pinLow": 3.77,
+   "pinLow_hit": 4.44,
+   "DOUBLE_PIN": 4.44,
+   "CUT": 3.97,
+   "pass": 4.99,
+   "pass_c": 5.61,
+   "CATCH": 5.61,
+   "layup": 6.208,
+   "layup_in": 6.608,
+   "gather": 5.61,
+   "end": 7.808
+  }
+ },
+ "zo-stay": {
+  "title": "Second read: the low defender stays home, the guard keeps attacking the gap (pull-up two)",
+  "duration": 6.42,
+  "marks": {
+   "start": 0.0,
+   "STEPUP_SET": 1.567,
+   "USE_SCREEN": 1.95,
+   "PULLUP_SET": 3.94,
+   "stepup": 1.567,
+   "stepup_hit": 2.37,
+   "FORK": 2.7,
+   "X3_STAY": 2.7,
+   "pullup": 4.3,
+   "pullup_in": 5.22,
+   "end": 6.42
+  }
+ }
+}
