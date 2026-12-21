@@ -19,8 +19,7 @@
   },
   "duration_s": {
    "N/A_PLANNED": 21,
-   "OK": 49,
-   "STALE": 11
+   "OK": 60
   },
   "language": {
    "OK": 81
@@ -42,7 +41,8 @@
    "OK": 81
   },
   "questions": {
-   "EMPTY_LIST": 81
+   "EMPTY_LIST": 28,
+   "OK": 53
   },
   "video_location": {
    "OK": 81
@@ -150,7 +150,7 @@
     "order": "OK",
     "related": "OK",
     "resources": "OK",
-    "questions": "EMPTY_LIST",
+    "questions": "OK",
     "video_location": "OK",
     "publication_status": "OK",
     "access": "OK",
@@ -158,15 +158,12 @@
     "chapters": "OK",
     "lesson_pack": "OK"
    },
-   "complete": 15,
+   "complete": 16,
    "of": 16,
    "notes": [
-    "thumbnail is episode-level, may predate V4",
-    "no question ids yet (bank pending)"
+    "thumbnail is episode-level, may predate V4"
    ],
-   "missing": [
-    "questions"
-   ]
+   "missing": []
   },
   {
    "id": "E2AL-015",
@@ -178,14 +175,14 @@
     "description": "OK",
     "category": "OK",
     "level": "OK",
-    "duration_s": "STALE",
+    "duration_s": "OK",
     "language": "OK",
     "thumbnail": "OK",
     "objectives": "OK",
     "order": "OK",
     "related": "OK",
     "resources": "OK",
-    "questions": "EMPTY_LIST",
+    "questions": "OK",
     "video_location": "OK",
     "publication_status": "OK",
     "access": "OK",
@@ -193,18 +190,13 @@
     "chapters": "OK",
     "lesson_pack": "OK"
    },
-   "complete": 14,
+   "complete": 16,
    "of": 16,
    "notes": [
-    "duration 416.1 s vs current master 431.23 s (ffprobe)",
     "thumbnail is episode-level, may predate V3",
-    "description shorter than 80 characters",
-    "no question ids yet (bank pending)"
+    "description shorter than 80 characters"
    ],
-   "missing": [
-    "duration_s",
-    "questions"
-   ]
+   "missing": []
   },
   {
    "id": "E2AL-N01",
@@ -344,14 +336,14 @@
     "description": "OK",
     "category": "OK",
     "level": "OK",
-    "duration_s": "STALE",
+    "duration_s": "OK",
     "language": "OK",
     "thumbnail": "OK",
     "objectives": "OK",
     "order": "OK",
     "related": "OK",
     "resources": "OK",
-    "questions": "EMPTY_LIST",
+    "questions": "OK",
     "video_location": "OK",
     "publication_status": "OK",
     "access": "OK",
@@ -359,16 +351,12 @@
     "chapters": "OK",
     "lesson_pack": "MISSING"
    },
-   "complete": 14,
+   "complete": 16,
    "of": 16,
    "notes": [
-    "duration 414.1 s vs current master 463.17 s (ffprobe)",
-    "thumbnail is episode-level, may predate V3",
-    "no question ids yet (bank pending)"
+    "thumbnail is episode-level, may predate V3"
    ],
    "missing": [
-    "duration_s",
-    "questions",
     "lesson_pack"
    ]
   },
@@ -421,7 +409,7 @@
     "order": "OK",
     "related": "OK",
     "resources": "OK",
-    "questions": "EMPTY_LIST",
+    "questions": "OK",
     "video_location": "OK",
     "publication_status": "OK",
     "access": "OK",
@@ -429,15 +417,12 @@
     "chapters": "OK",
     "lesson_pack": "OK"
    },
-   "complete": 15,
+   "complete": 16,
    "of": 16,
    "notes": [
-    "thumbnail is episode-level, may predate V2",
-    "no question ids yet (bank pending)"
+    "thumbnail is episode-level, may predate V2"
    ],
-   "missing": [
-    "questions"
-   ]
+   "missing": []
   },
   {
    "id": "E2AL-009",
@@ -449,14 +434,14 @@
     "description": "OK",
     "category": "OK",
     "level": "OK",
-    "duration_s": "STALE",
+    "duration_s": "OK",
     "language": "OK",
     "thumbnail": "OK",
     "objectives": "OK",
     "order": "OK",
     "related": "OK",
     "resources": "OK",
-    "questions": "EMPTY_LIST",
+    "questions": "OK",
     "video_location": "OK",
     "publication_status": "OK",
     "access": "OK",
@@ -464,17 +449,12 @@
     "chapters": "OK",
     "lesson_pack": "OK"
    },
-   "complete": 14,
+   "complete": 16,
    "of": 16,
    "notes": [
-    "duration 429.1 s vs current master 486.6 s (ffprobe)",
-    "thumbnail is episode-level, may predate V6",
-    "no question ids yet (bank pending)"
+    "thumbnail is episode-level, may predate V6"
    ],
-   "missing": [
-    "duration_s",
-    "questions"
-   ]
+   "missing": []
   },
   {
    "id": "E2AL-052",
@@ -587,14 +567,14 @@
     "description": "OK",
     "category": "OK",
     "level": "OK",
-    "duration_s": "STALE",
+    "duration_s": "OK",
     "language": "OK",
     "thumbnail": "OK",
     "objectives": "OK",
     "order": "OK",
     "related": "OK",
     "resources": "OK",
-    "questions": "EMPTY_LIST",
+    "questions": "OK",
     "video_location": "OK",
     "publication_status": "OK",
     "access": "OK",
@@ -602,17 +582,12 @@
     "chapters": "OK",
     "lesson_pack": "OK"
    },
-   "complete": 14,
+   "complete": 16,
    "of": 16,
    "notes": [
-    "duration 329.1 s vs current master 331.83 s (ffprobe)",
-    "thumbnail is episode-level, may predate V3",
-    "no question ids yet (bank pending)"
+    "thumbnail is episode-level, may predate V3"
    ],
-   "missing": [
-    "duration_s",
-    "questions"
-   ]
+   "missing": []
   },
   {
    "id": "E2AL-N15",
@@ -759,7 +734,7 @@
     "order": "OK",
     "related": "OK",
     "resources": "OK",
-    "questions": "EMPTY_LIST",
+    "questions": "OK",
     "video_location": "OK",
     "publication_status": "OK",
     "access": "OK",
@@ -767,15 +742,12 @@
     "chapters": "OK",
     "lesson_pack": "OK"
    },
-   "complete": 15,
+   "complete": 16,
    "of": 16,
    "notes": [
-    "thumbnail is episode-level, may predate V2",
-    "no question ids yet (bank pending)"
+    "thumbnail is episode-level, may predate V2"
    ],
-   "missing": [
-    "questions"
-   ]
+   "missing": []
   },
   {
    "id": "E2AL-N13",
@@ -858,7 +830,7 @@
     "order": "OK",
     "related": "OK",
     "resources": "OK",
-    "questions": "EMPTY_LIST",
+    "questions": "OK",
     "video_location": "OK",
     "publication_status": "OK",
     "access": "OK",
@@ -866,16 +838,13 @@
     "chapters": "OK",
     "lesson_pack": "OK"
    },
-   "complete": 15,
+   "complete": 16,
    "of": 16,
    "notes": [
     "thumbnail is episode-level, may predate V2",
-    "description shorter than 80 characters",
-    "no question ids yet (bank pending)"
+    "description shorter than 80 characters"
    ],
-   "missing": [
-    "questions"
-   ]
+   "missing": []
   },
   {
    "id": "E2AL-027",
@@ -894,7 +863,7 @@
     "order": "OK",
     "related": "OK",
     "resources": "OK",
-    "questions": "EMPTY_LIST",
+    "questions": "OK",
     "video_location": "OK",
     "publication_status": "OK",
     "access": "OK",
@@ -902,14 +871,12 @@
     "chapters": "OK",
     "lesson_pack": "MISSING"
    },
-   "complete": 15,
+   "complete": 16,
    "of": 16,
    "notes": [
-    "thumbnail is episode-level, may predate V2",
-    "no question ids yet (bank pending)"
+    "thumbnail is episode-level, may predate V2"
    ],
    "missing": [
-    "questions",
     "lesson_pack"
    ]
   },
@@ -930,7 +897,7 @@
     "order": "OK",
     "related": "OK",
     "resources": "OK",
-    "questions": "EMPTY_LIST",
+    "questions": "OK",
     "video_location": "OK",
     "publication_status": "OK",
     "access": "OK",
@@ -938,16 +905,13 @@
     "chapters": "OK",
     "lesson_pack": "OK"
    },
-   "complete": 15,
+   "complete": 16,
    "of": 16,
    "notes": [
     "thumbnail is episode-level, may predate V2",
-    "description shorter than 80 characters",
-    "no question ids yet (bank pending)"
+    "description shorter than 80 characters"
    ],
-   "missing": [
-    "questions"
-   ]
+   "missing": []
   },
   {
    "id": "E2AL-021",
@@ -966,7 +930,7 @@
     "order": "OK",
     "related": "OK",
     "resources": "OK",
-    "questions": "EMPTY_LIST",
+    "questions": "OK",
     "video_location": "OK",
     "publication_status": "OK",
     "access": "OK",
@@ -974,15 +938,12 @@
     "chapters": "OK",
     "lesson_pack": "OK"
    },
-   "complete": 15,
+   "complete": 16,
    "of": 16,
    "notes": [
-    "thumbnail is episode-level, may predate V2",
-    "no question ids yet (bank pending)"
+    "thumbnail is episode-level, may predate V2"
    ],
-   "missing": [
-    "questions"
-   ]
+   "missing": []
   },
   {
    "id": "E2AL-N14",
@@ -1033,7 +994,7 @@
     "order": "OK",
     "related": "OK",
     "resources": "OK",
-    "questions": "EMPTY_LIST",
+    "questions": "OK",
     "video_location": "OK",
     "publication_status": "OK",
     "access": "OK",
@@ -1041,16 +1002,13 @@
     "chapters": "OK",
     "lesson_pack": "OK"
    },
-   "complete": 15,
+   "complete": 16,
    "of": 16,
    "notes": [
     "thumbnail is episode-level, may predate V2",
-    "description shorter than 80 characters",
-    "no question ids yet (bank pending)"
+    "description shorter than 80 characters"
    ],
-   "missing": [
-    "questions"
-   ]
+   "missing": []
   },
   {
    "id": "E2AL-048",
@@ -1069,7 +1027,7 @@
     "order": "OK",
     "related": "OK",
     "resources": "OK",
-    "questions": "EMPTY_LIST",
+    "questions": "OK",
     "video_location": "OK",
     "publication_status": "OK",
     "access": "OK",
@@ -1077,16 +1035,13 @@
     "chapters": "OK",
     "lesson_pack": "OK"
    },
-   "complete": 15,
+   "complete": 16,
    "of": 16,
    "notes": [
     "thumbnail is episode-level, may predate V2",
-    "description shorter than 80 characters",
-    "no question ids yet (bank pending)"
+    "description shorter than 80 characters"
    ],
-   "missing": [
-    "questions"
-   ]
+   "missing": []
   },
   {
    "id": "E2AL-028",
@@ -1105,7 +1060,7 @@
     "order": "OK",
     "related": "OK",
     "resources": "OK",
-    "questions": "EMPTY_LIST",
+    "questions": "OK",
     "video_location": "OK",
     "publication_status": "OK",
     "access": "OK",
@@ -1113,15 +1068,13 @@
     "chapters": "OK",
     "lesson_pack": "OK"
    },
-   "complete": 15,
+   "complete": 16,
    "of": 16,
    "notes": [
     "thumbnail is episode-level, may predate V3",
-    "description shorter than 80 characters",
-    "no question ids yet (bank pending)"
+    "description shorter than 80 characters"
    ],
    "missing": [
-    "questions",
     "captions_srt"
    ]
   },
@@ -1142,7 +1095,7 @@
     "order": "OK",
     "related": "OK",
     "resources": "OK",
-    "questions": "EMPTY_LIST",
+    "questions": "OK",
     "video_location": "OK",
     "publication_status": "OK",
     "access": "OK",
@@ -1150,15 +1103,13 @@
     "chapters": "OK",
     "lesson_pack": "OK"
    },
-   "complete": 15,
+   "complete": 16,
    "of": 16,
    "notes": [
     "thumbnail is episode-level, may predate V7",
-    "description shorter than 80 characters",
-    "no question ids yet (bank pending)"
+    "description shorter than 80 characters"
    ],
    "missing": [
-    "questions",
     "captions_srt"
    ]
   },
@@ -1179,7 +1130,7 @@
     "order": "OK",
     "related": "OK",
     "resources": "OK",
-    "questions": "EMPTY_LIST",
+    "questions": "OK",
     "video_location": "OK",
     "publication_status": "OK",
     "access": "OK",
@@ -1187,15 +1138,13 @@
     "chapters": "OK",
     "lesson_pack": "OK"
    },
-   "complete": 15,
+   "complete": 16,
    "of": 16,
    "notes": [
     "thumbnail is episode-level, may predate V4",
-    "description shorter than 80 characters",
-    "no question ids yet (bank pending)"
+    "description shorter than 80 characters"
    ],
    "missing": [
-    "questions",
     "captions_srt"
    ]
   },
@@ -1216,7 +1165,7 @@
     "order": "OK",
     "related": "OK",
     "resources": "OK",
-    "questions": "EMPTY_LIST",
+    "questions": "OK",
     "video_location": "OK",
     "publication_status": "OK",
     "access": "OK",
@@ -1224,15 +1173,12 @@
     "chapters": "OK",
     "lesson_pack": "OK"
    },
-   "complete": 15,
+   "complete": 16,
    "of": 16,
    "notes": [
-    "thumbnail is episode-level, may predate V2",
-    "no question ids yet (bank pending)"
+    "thumbnail is episode-level, may predate V2"
    ],
-   "missing": [
-    "questions"
-   ]
+   "missing": []
   },
   {
    "id": "E2AL-N17",
@@ -1283,7 +1229,7 @@
     "order": "OK",
     "related": "OK",
     "resources": "OK",
-    "questions": "EMPTY_LIST",
+    "questions": "OK",
     "video_location": "OK",
     "publication_status": "OK",
     "access": "OK",
@@ -1291,14 +1237,12 @@
     "chapters": "OK",
     "lesson_pack": "OK"
    },
-   "complete": 15,
+   "complete": 16,
    "of": 16,
    "notes": [
-    "thumbnail is episode-level, may predate V6",
-    "no question ids yet (bank pending)"
+    "thumbnail is episode-level, may predate V6"
    ],
    "missing": [
-    "questions",
     "captions_srt"
    ]
   },
@@ -1319,7 +1263,7 @@
     "order": "OK",
     "related": "OK",
     "resources": "OK",
-    "questions": "EMPTY_LIST",
+    "questions": "OK",
     "video_location": "OK",
     "publication_status": "OK",
     "access": "OK",
@@ -1327,14 +1271,12 @@
     "chapters": "OK",
     "lesson_pack": "OK"
    },
-   "complete": 15,
+   "complete": 16,
    "of": 16,
    "notes": [
-    "thumbnail is episode-level, may predate V7",
-    "no question ids yet (bank pending)"
+    "thumbnail is episode-level, may predate V7"
    ],
    "missing": [
-    "questions",
     "captions_srt"
    ]
   },
@@ -1355,7 +1297,7 @@
     "order": "OK",
     "related": "OK",
     "resources": "OK",
-    "questions": "EMPTY_LIST",
+    "questions": "OK",
     "video_location": "OK",
     "publication_status": "OK",
     "access": "OK",
@@ -1363,14 +1305,12 @@
     "chapters": "OK",
     "lesson_pack": "MISSING"
    },
-   "complete": 15,
+   "complete": 16,
    "of": 16,
    "notes": [
-    "thumbnail is episode-level, may predate V4",
-    "no question ids yet (bank pending)"
+    "thumbnail is episode-level, may predate V4"
    ],
    "missing": [
-    "questions",
     "lesson_pack"
    ]
   },
@@ -1384,14 +1324,14 @@
     "description": "OK",
     "category": "OK",
     "level": "OK",
-    "duration_s": "STALE",
+    "duration_s": "OK",
     "language": "OK",
     "thumbnail": "OK",
     "objectives": "OK",
     "order": "OK",
     "related": "OK",
     "resources": "OK",
-    "questions": "EMPTY_LIST",
+    "questions": "OK",
     "video_location": "OK",
     "publication_status": "OK",
     "access": "OK",
@@ -1399,17 +1339,12 @@
     "chapters": "OK",
     "lesson_pack": "OK"
    },
-   "complete": 14,
+   "complete": 16,
    "of": 16,
    "notes": [
-    "duration 372.3 s vs current master 469.73 s (ffprobe)",
-    "thumbnail is episode-level, may predate V4",
-    "no question ids yet (bank pending)"
+    "thumbnail is episode-level, may predate V4"
    ],
-   "missing": [
-    "duration_s",
-    "questions"
-   ]
+   "missing": []
   },
   {
    "id": "E2AL-057",
@@ -1464,7 +1399,7 @@
     "order": "OK",
     "related": "OK",
     "resources": "OK",
-    "questions": "EMPTY_LIST",
+    "questions": "OK",
     "video_location": "OK",
     "publication_status": "OK",
     "access": "OK",
@@ -1472,14 +1407,12 @@
     "chapters": "OK",
     "lesson_pack": "MISSING"
    },
-   "complete": 15,
+   "complete": 16,
    "of": 16,
    "notes": [
-    "thumbnail is episode-level, may predate V2",
-    "no question ids yet (bank pending)"
+    "thumbnail is episode-level, may predate V2"
    ],
    "missing": [
-    "questions",
     "lesson_pack"
    ]
   },
@@ -1500,7 +1433,7 @@
     "order": "OK",
     "related": "OK",
     "resources": "OK",
-    "questions": "EMPTY_LIST",
+    "questions": "OK",
     "video_location": "OK",
     "publication_status": "OK",
     "access": "OK",
@@ -1508,16 +1441,13 @@
     "chapters": "OK",
     "lesson_pack": "OK"
    },
-   "complete": 15,
+   "complete": 16,
    "of": 16,
    "notes": [
     "thumbnail is episode-level, may predate V3",
-    "description shorter than 80 characters",
-    "no question ids yet (bank pending)"
+    "description shorter than 80 characters"
    ],
-   "missing": [
-    "questions"
-   ]
+   "missing": []
   },
   {
    "id": "E2AL-019",
@@ -1529,14 +1459,14 @@
     "description": "OK",
     "category": "OK",
     "level": "OK",
-    "duration_s": "STALE",
+    "duration_s": "OK",
     "language": "OK",
     "thumbnail": "OK",
     "objectives": "OK",
     "order": "OK",
     "related": "OK",
     "resources": "OK",
-    "questions": "EMPTY_LIST",
+    "questions": "OK",
     "video_location": "OK",
     "publication_status": "OK",
     "access": "OK",
@@ -1544,18 +1474,13 @@
     "chapters": "OK",
     "lesson_pack": "OK"
    },
-   "complete": 14,
+   "complete": 16,
    "of": 16,
    "notes": [
-    "duration 360.0 s vs current master 390.09 s (ffprobe)",
     "thumbnail is episode-level, may predate V3",
-    "description shorter than 80 characters",
-    "no question ids yet (bank pending)"
+    "description shorter than 80 characters"
    ],
-   "missing": [
-    "duration_s",
-    "questions"
-   ]
+   "missing": []
   },
   {
    "id": "E2AL-036",
@@ -1574,7 +1499,7 @@
     "order": "OK",
     "related": "OK",
     "resources": "OK",
-    "questions": "EMPTY_LIST",
+    "questions": "OK",
     "video_location": "OK",
     "publication_status": "OK",
     "access": "OK",
@@ -1582,16 +1507,13 @@
     "chapters": "OK",
     "lesson_pack": "OK"
    },
-   "complete": 15,
+   "complete": 16,
    "of": 16,
    "notes": [
     "thumbnail is episode-level, may predate V2",
-    "description shorter than 80 characters",
-    "no question ids yet (bank pending)"
+    "description shorter than 80 characters"
    ],
-   "missing": [
-    "questions"
-   ]
+   "missing": []
   },
   {
    "id": "E2AL-006",
@@ -1610,7 +1532,7 @@
     "order": "OK",
     "related": "OK",
     "resources": "OK",
-    "questions": "EMPTY_LIST",
+    "questions": "OK",
     "video_location": "OK",
     "publication_status": "OK",
     "access": "OK",
@@ -1618,15 +1540,12 @@
     "chapters": "OK",
     "lesson_pack": "OK"
    },
-   "complete": 15,
+   "complete": 16,
    "of": 16,
    "notes": [
-    "thumbnail is episode-level, may predate V4",
-    "no question ids yet (bank pending)"
+    "thumbnail is episode-level, may predate V4"
    ],
-   "missing": [
-    "questions"
-   ]
+   "missing": []
   },
   {
    "id": "E2AL-011",
@@ -1638,14 +1557,14 @@
     "description": "OK",
     "category": "OK",
     "level": "OK",
-    "duration_s": "STALE",
+    "duration_s": "OK",
     "language": "OK",
     "thumbnail": "OK",
     "objectives": "OK",
     "order": "OK",
     "related": "OK",
     "resources": "OK",
-    "questions": "EMPTY_LIST",
+    "questions": "OK",
     "video_location": "OK",
     "publication_status": "OK",
     "access": "OK",
@@ -1653,17 +1572,12 @@
     "chapters": "OK",
     "lesson_pack": "OK"
    },
-   "complete": 14,
+   "complete": 16,
    "of": 16,
    "notes": [
-    "duration 366.1 s vs current master 369.84 s (ffprobe)",
-    "thumbnail is episode-level, may predate V4",
-    "no question ids yet (bank pending)"
+    "thumbnail is episode-level, may predate V4"
    ],
-   "missing": [
-    "duration_s",
-    "questions"
-   ]
+   "missing": []
   },
   {
    "id": "E2AL-026",
@@ -1682,7 +1596,7 @@
     "order": "OK",
     "related": "OK",
     "resources": "OK",
-    "questions": "EMPTY_LIST",
+    "questions": "OK",
     "video_location": "OK",
     "publication_status": "OK",
     "access": "OK",
@@ -1690,14 +1604,12 @@
     "chapters": "OK",
     "lesson_pack": "MISSING"
    },
-   "complete": 15,
+   "complete": 16,
    "of": 16,
    "notes": [
-    "thumbnail is episode-level, may predate V2",
-    "no question ids yet (bank pending)"
+    "thumbnail is episode-level, may predate V2"
    ],
    "missing": [
-    "questions",
     "lesson_pack"
    ]
   },
@@ -1718,7 +1630,7 @@
     "order": "OK",
     "related": "OK",
     "resources": "OK",
-    "questions": "EMPTY_LIST",
+    "questions": "OK",
     "video_location": "OK",
     "publication_status": "OK",
     "access": "OK",
@@ -1726,14 +1638,12 @@
     "chapters": "OK",
     "lesson_pack": "MISSING"
    },
-   "complete": 15,
+   "complete": 16,
    "of": 16,
    "notes": [
-    "thumbnail is episode-level, may predate V4",
-    "no question ids yet (bank pending)"
+    "thumbnail is episode-level, may predate V4"
    ],
    "missing": [
-    "questions",
     "lesson_pack"
    ]
   },
@@ -1754,7 +1664,7 @@
     "order": "OK",
     "related": "OK",
     "resources": "OK",
-    "questions": "EMPTY_LIST",
+    "questions": "OK",
     "video_location": "OK",
     "publication_status": "OK",
     "access": "OK",
@@ -1762,14 +1672,12 @@
     "chapters": "OK",
     "lesson_pack": "MISSING"
    },
-   "complete": 15,
+   "complete": 16,
    "of": 16,
    "notes": [
-    "thumbnail is episode-level, may predate V3",
-    "no question ids yet (bank pending)"
+    "thumbnail is episode-level, may predate V3"
    ],
    "missing": [
-    "questions",
     "lesson_pack"
    ]
   },
@@ -1862,7 +1770,7 @@
     "order": "OK",
     "related": "OK",
     "resources": "OK",
-    "questions": "EMPTY_LIST",
+    "questions": "OK",
     "video_location": "OK",
     "publication_status": "OK",
     "access": "OK",
@@ -1870,15 +1778,12 @@
     "chapters": "OK",
     "lesson_pack": "OK"
    },
-   "complete": 15,
+   "complete": 16,
    "of": 16,
    "notes": [
-    "thumbnail is episode-level, may predate V2",
-    "no question ids yet (bank pending)"
+    "thumbnail is episode-level, may predate V2"
    ],
-   "missing": [
-    "questions"
-   ]
+   "missing": []
   },
   {
    "id": "E2AL-003",
@@ -1897,7 +1802,7 @@
     "order": "OK",
     "related": "OK",
     "resources": "OK",
-    "questions": "EMPTY_LIST",
+    "questions": "OK",
     "video_location": "OK",
     "publication_status": "OK",
     "access": "OK",
@@ -1905,15 +1810,12 @@
     "chapters": "OK",
     "lesson_pack": "OK"
    },
-   "complete": 15,
+   "complete": 16,
    "of": 16,
    "notes": [
-    "thumbnail is episode-level, may predate V4",
-    "no question ids yet (bank pending)"
+    "thumbnail is episode-level, may predate V4"
    ],
-   "missing": [
-    "questions"
-   ]
+   "missing": []
   },
   {
    "id": "E2AL-044",
@@ -1932,7 +1834,7 @@
     "order": "OK",
     "related": "OK",
     "resources": "OK",
-    "questions": "EMPTY_LIST",
+    "questions": "OK",
     "video_location": "OK",
     "publication_status": "OK",
     "access": "OK",
@@ -1940,16 +1842,13 @@
     "chapters": "OK",
     "lesson_pack": "OK"
    },
-   "complete": 15,
+   "complete": 16,
    "of": 16,
    "notes": [
     "thumbnail is episode-level, may predate V2",
-    "description shorter than 80 characters",
-    "no question ids yet (bank pending)"
+    "description shorter than 80 characters"
    ],
-   "missing": [
-    "questions"
-   ]
+   "missing": []
   },
   {
    "id": "E2AL-037",
@@ -1968,7 +1867,7 @@
     "order": "OK",
     "related": "OK",
     "resources": "OK",
-    "questions": "EMPTY_LIST",
+    "questions": "OK",
     "video_location": "OK",
     "publication_status": "OK",
     "access": "OK",
@@ -1976,16 +1875,13 @@
     "chapters": "OK",
     "lesson_pack": "OK"
    },
-   "complete": 15,
+   "complete": 16,
    "of": 16,
    "notes": [
     "thumbnail is episode-level, may predate V2",
-    "description shorter than 80 characters",
-    "no question ids yet (bank pending)"
+    "description shorter than 80 characters"
    ],
-   "missing": [
-    "questions"
-   ]
+   "missing": []
   },
   {
    "id": "E2AL-050",
@@ -2004,7 +1900,7 @@
     "order": "OK",
     "related": "OK",
     "resources": "OK",
-    "questions": "EMPTY_LIST",
+    "questions": "OK",
     "video_location": "OK",
     "publication_status": "OK",
     "access": "OK",
@@ -2012,16 +1908,13 @@
     "chapters": "OK",
     "lesson_pack": "OK"
    },
-   "complete": 15,
+   "complete": 16,
    "of": 16,
    "notes": [
     "thumbnail is episode-level, may predate V3",
-    "description shorter than 80 characters",
-    "no question ids yet (bank pending)"
+    "description shorter than 80 characters"
    ],
-   "missing": [
-    "questions"
-   ]
+   "missing": []
   },
   {
    "id": "E2AL-031",
@@ -2040,7 +1933,7 @@
     "order": "OK",
     "related": "OK",
     "resources": "OK",
-    "questions": "EMPTY_LIST",
+    "questions": "OK",
     "video_location": "OK",
     "publication_status": "OK",
     "access": "OK",
@@ -2048,14 +1941,12 @@
     "chapters": "OK",
     "lesson_pack": "MISSING"
    },
-   "complete": 15,
+   "complete": 16,
    "of": 16,
    "notes": [
-    "thumbnail is episode-level, may predate V2",
-    "no question ids yet (bank pending)"
+    "thumbnail is episode-level, may predate V2"
    ],
    "missing": [
-    "questions",
     "lesson_pack"
    ]
   },
@@ -2069,14 +1960,14 @@
     "description": "OK",
     "category": "OK",
     "level": "OK",
-    "duration_s": "STALE",
+    "duration_s": "OK",
     "language": "OK",
     "thumbnail": "OK",
     "objectives": "OK",
     "order": "OK",
     "related": "OK",
     "resources": "OK",
-    "questions": "EMPTY_LIST",
+    "questions": "OK",
     "video_location": "OK",
     "publication_status": "OK",
     "access": "OK",
@@ -2084,18 +1975,13 @@
     "chapters": "OK",
     "lesson_pack": "OK"
    },
-   "complete": 14,
+   "complete": 16,
    "of": 16,
    "notes": [
-    "duration 409.6 s vs current master 439.53 s (ffprobe)",
     "thumbnail is episode-level, may predate V4",
-    "description shorter than 80 characters",
-    "no question ids yet (bank pending)"
+    "description shorter than 80 characters"
    ],
-   "missing": [
-    "duration_s",
-    "questions"
-   ]
+   "missing": []
   },
   {
    "id": "E2AL-013",
@@ -2107,14 +1993,14 @@
     "description": "OK",
     "category": "OK",
     "level": "OK",
-    "duration_s": "STALE",
+    "duration_s": "OK",
     "language": "OK",
     "thumbnail": "OK",
     "objectives": "OK",
     "order": "OK",
     "related": "OK",
     "resources": "OK",
-    "questions": "EMPTY_LIST",
+    "questions": "OK",
     "video_location": "OK",
     "publication_status": "OK",
     "access": "OK",
@@ -2122,18 +2008,13 @@
     "chapters": "OK",
     "lesson_pack": "OK"
    },
-   "complete": 14,
+   "complete": 16,
    "of": 16,
    "notes": [
-    "duration 367.8 s vs current master 387.13 s (ffprobe)",
     "thumbnail is episode-level, may predate V5",
-    "description shorter than 80 characters",
-    "no question ids yet (bank pending)"
+    "description shorter than 80 characters"
    ],
-   "missing": [
-    "duration_s",
-    "questions"
-   ]
+   "missing": []
   },
   {
    "id": "E2AL-014",
@@ -2145,14 +2026,14 @@
     "description": "OK",
     "category": "OK",
     "level": "OK",
-    "duration_s": "STALE",
+    "duration_s": "OK",
     "language": "OK",
     "thumbnail": "OK",
     "objectives": "OK",
     "order": "OK",
     "related": "OK",
     "resources": "OK",
-    "questions": "EMPTY_LIST",
+    "questions": "OK",
     "video_location": "OK",
     "publication_status": "OK",
     "access": "OK",
@@ -2160,17 +2041,12 @@
     "chapters": "OK",
     "lesson_pack": "OK"
    },
-   "complete": 14,
+   "complete": 16,
    "of": 16,
    "notes": [
-    "duration 384.4 s vs current master 409.14 s (ffprobe)",
-    "thumbnail is episode-level, may predate V5",
-    "no question ids yet (bank pending)"
+    "thumbnail is episode-level, may predate V5"
    ],
-   "missing": [
-    "duration_s",
-    "questions"
-   ]
+   "missing": []
   },
   {
    "id": "E2AL-024",
@@ -2189,7 +2065,7 @@
     "order": "OK",
     "related": "OK",
     "resources": "OK",
-    "questions": "EMPTY_LIST",
+    "questions": "OK",
     "video_location": "OK",
     "publication_status": "OK",
     "access": "OK",
@@ -2197,14 +2073,12 @@
     "chapters": "OK",
     "lesson_pack": "MISSING"
    },
-   "complete": 15,
+   "complete": 16,
    "of": 16,
    "notes": [
-    "thumbnail is episode-level, may predate V2",
-    "no question ids yet (bank pending)"
+    "thumbnail is episode-level, may predate V2"
    ],
    "missing": [
-    "questions",
     "lesson_pack"
    ]
   },
@@ -2225,7 +2099,7 @@
     "order": "OK",
     "related": "OK",
     "resources": "OK",
-    "questions": "EMPTY_LIST",
+    "questions": "OK",
     "video_location": "OK",
     "publication_status": "OK",
     "access": "OK",
@@ -2233,15 +2107,12 @@
     "chapters": "OK",
     "lesson_pack": "OK"
    },
-   "complete": 15,
+   "complete": 16,
    "of": 16,
    "notes": [
-    "thumbnail is episode-level, may predate V2",
-    "no question ids yet (bank pending)"
+    "thumbnail is episode-level, may predate V2"
    ],
-   "missing": [
-    "questions"
-   ]
+   "missing": []
   },
   {
    "id": "E2AL-053",
@@ -2253,14 +2124,14 @@
     "description": "OK",
     "category": "OK",
     "level": "OK",
-    "duration_s": "STALE",
+    "duration_s": "OK",
     "language": "OK",
     "thumbnail": "OK",
     "objectives": "OK",
     "order": "OK",
     "related": "OK",
     "resources": "OK",
-    "questions": "EMPTY_LIST",
+    "questions": "OK",
     "video_location": "OK",
     "publication_status": "OK",
     "access": "OK",
@@ -2268,16 +2139,12 @@
     "chapters": "OK",
     "lesson_pack": "MISSING"
    },
-   "complete": 14,
+   "complete": 16,
    "of": 16,
    "notes": [
-    "duration 414.2 s vs current master 442.27 s (ffprobe)",
-    "thumbnail is episode-level, may predate V3",
-    "no question ids yet (bank pending)"
+    "thumbnail is episode-level, may predate V3"
    ],
    "missing": [
-    "duration_s",
-    "questions",
     "lesson_pack"
    ]
   },
@@ -2298,7 +2165,7 @@
     "order": "OK",
     "related": "OK",
     "resources": "OK",
-    "questions": "EMPTY_LIST",
+    "questions": "OK",
     "video_location": "OK",
     "publication_status": "OK",
     "access": "OK",
@@ -2306,16 +2173,13 @@
     "chapters": "OK",
     "lesson_pack": "OK"
    },
-   "complete": 15,
+   "complete": 16,
    "of": 16,
    "notes": [
     "thumbnail is episode-level, may predate V2",
-    "description shorter than 80 characters",
-    "no question ids yet (bank pending)"
+    "description shorter than 80 characters"
    ],
-   "missing": [
-    "questions"
-   ]
+   "missing": []
   },
   {
    "id": "E2AL-039",
@@ -2334,7 +2198,7 @@
     "order": "OK",
     "related": "OK",
     "resources": "OK",
-    "questions": "EMPTY_LIST",
+    "questions": "OK",
     "video_location": "OK",
     "publication_status": "OK",
     "access": "OK",
@@ -2342,14 +2206,12 @@
     "chapters": "OK",
     "lesson_pack": "MISSING"
    },
-   "complete": 15,
+   "complete": 16,
    "of": 16,
    "notes": [
-    "thumbnail is episode-level, may predate V2",
-    "no question ids yet (bank pending)"
+    "thumbnail is episode-level, may predate V2"
    ],
    "missing": [
-    "questions",
     "lesson_pack"
    ]
   },
@@ -2406,7 +2268,7 @@
     "order": "OK",
     "related": "OK",
     "resources": "OK",
-    "questions": "EMPTY_LIST",
+    "questions": "OK",
     "video_location": "OK",
     "publication_status": "OK",
     "access": "OK",
@@ -2414,14 +2276,12 @@
     "chapters": "OK",
     "lesson_pack": "MISSING"
    },
-   "complete": 15,
+   "complete": 16,
    "of": 16,
    "notes": [
-    "thumbnail is episode-level, may predate V2",
-    "no question ids yet (bank pending)"
+    "thumbnail is episode-level, may predate V2"
    ],
    "missing": [
-    "questions",
     "lesson_pack"
    ]
   },
@@ -2442,7 +2302,7 @@
     "order": "OK",
     "related": "OK",
     "resources": "OK",
-    "questions": "EMPTY_LIST",
+    "questions": "OK",
     "video_location": "OK",
     "publication_status": "OK",
     "access": "OK",
@@ -2450,14 +2310,12 @@
     "chapters": "OK",
     "lesson_pack": "MISSING"
    },
-   "complete": 15,
+   "complete": 16,
    "of": 16,
    "notes": [
-    "thumbnail is episode-level, may predate V2",
-    "no question ids yet (bank pending)"
+    "thumbnail is episode-level, may predate V2"
    ],
    "missing": [
-    "questions",
     "lesson_pack"
    ]
   },
@@ -2478,7 +2336,7 @@
     "order": "OK",
     "related": "OK",
     "resources": "OK",
-    "questions": "EMPTY_LIST",
+    "questions": "OK",
     "video_location": "OK",
     "publication_status": "OK",
     "access": "OK",
@@ -2486,14 +2344,12 @@
     "chapters": "OK",
     "lesson_pack": "MISSING"
    },
-   "complete": 15,
+   "complete": 16,
    "of": 16,
    "notes": [
-    "thumbnail is episode-level, may predate V2",
-    "no question ids yet (bank pending)"
+    "thumbnail is episode-level, may predate V2"
    ],
    "missing": [
-    "questions",
     "lesson_pack"
    ]
   },
@@ -2514,7 +2370,7 @@
     "order": "OK",
     "related": "OK",
     "resources": "OK",
-    "questions": "EMPTY_LIST",
+    "questions": "OK",
     "video_location": "OK",
     "publication_status": "OK",
     "access": "OK",
@@ -2522,14 +2378,12 @@
     "chapters": "OK",
     "lesson_pack": "MISSING"
    },
-   "complete": 15,
+   "complete": 16,
    "of": 16,
    "notes": [
-    "thumbnail is episode-level, may predate V2",
-    "no question ids yet (bank pending)"
+    "thumbnail is episode-level, may predate V2"
    ],
    "missing": [
-    "questions",
     "lesson_pack"
    ]
   },
@@ -2550,7 +2404,7 @@
     "order": "OK",
     "related": "OK",
     "resources": "OK",
-    "questions": "EMPTY_LIST",
+    "questions": "OK",
     "video_location": "OK",
     "publication_status": "OK",
     "access": "OK",
@@ -2558,15 +2412,12 @@
     "chapters": "OK",
     "lesson_pack": "OK"
    },
-   "complete": 15,
+   "complete": 16,
    "of": 16,
    "notes": [
-    "thumbnail is episode-level, may predate V5",
-    "no question ids yet (bank pending)"
+    "thumbnail is episode-level, may predate V5"
    ],
-   "missing": [
-    "questions"
-   ]
+   "missing": []
   },
   {
    "id": "E2AL-045",
@@ -2585,7 +2436,7 @@
     "order": "OK",
     "related": "OK",
     "resources": "OK",
-    "questions": "EMPTY_LIST",
+    "questions": "OK",
     "video_location": "OK",
     "publication_status": "OK",
     "access": "OK",
@@ -2593,14 +2444,12 @@
     "chapters": "OK",
     "lesson_pack": "MISSING"
    },
-   "complete": 15,
+   "complete": 16,
    "of": 16,
    "notes": [
-    "thumbnail is episode-level, may predate V2",
-    "no question ids yet (bank pending)"
+    "thumbnail is episode-level, may predate V2"
    ],
    "missing": [
-    "questions",
     "lesson_pack"
    ]
   },
@@ -2621,7 +2470,7 @@
     "order": "OK",
     "related": "OK",
     "resources": "OK",
-    "questions": "EMPTY_LIST",
+    "questions": "OK",
     "video_location": "OK",
     "publication_status": "OK",
     "access": "OK",
@@ -2629,14 +2478,12 @@
     "chapters": "OK",
     "lesson_pack": "MISSING"
    },
-   "complete": 15,
+   "complete": 16,
    "of": 16,
    "notes": [
-    "thumbnail is episode-level, may predate V2",
-    "no question ids yet (bank pending)"
+    "thumbnail is episode-level, may predate V2"
    ],
    "missing": [
-    "questions",
     "lesson_pack"
    ]
   },
@@ -2731,7 +2578,7 @@
     "order": "OK",
     "related": "OK",
     "resources": "OK",
-    "questions": "EMPTY_LIST",
+    "questions": "OK",
     "video_location": "OK",
     "publication_status": "OK",
     "access": "OK",
@@ -2739,14 +2586,12 @@
     "chapters": "OK",
     "lesson_pack": "MISSING"
    },
-   "complete": 15,
+   "complete": 16,
    "of": 16,
    "notes": [
-    "thumbnail is episode-level, may predate V2",
-    "no question ids yet (bank pending)"
+    "thumbnail is episode-level, may predate V2"
    ],
    "missing": [
-    "questions",
     "lesson_pack"
    ]
   },
@@ -2767,7 +2612,7 @@
     "order": "OK",
     "related": "OK",
     "resources": "OK",
-    "questions": "EMPTY_LIST",
+    "questions": "OK",
     "video_location": "OK",
     "publication_status": "OK",
     "access": "OK",
@@ -2775,14 +2620,12 @@
     "chapters": "OK",
     "lesson_pack": "MISSING"
    },
-   "complete": 15,
+   "complete": 16,
    "of": 16,
    "notes": [
-    "thumbnail is episode-level, may predate V3",
-    "no question ids yet (bank pending)"
+    "thumbnail is episode-level, may predate V3"
    ],
    "missing": [
-    "questions",
     "lesson_pack"
    ]
   },
